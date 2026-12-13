@@ -5,7 +5,9 @@
 //  Pour chaque changement d'une fonction : les lignes qu'avait AJOUTÉES le changement précédent doivent se retrouver dans
 //  le corps FINAL (une perte réparée plus loin, p. ex. 640700 puis 730300, ne compte pas). Sinon la re-pose est partie
 //  d'un corps ancien — sauf exception RELUE et motivée ci-dessous (réécriture voulue d'une ligne, retour voulu).
-//  Cas réels du jour : 640700 (PT409 de 627100), 696000 (garde T16), 730000 (démarrage d'Ablauf de 661000).
+//  Cas réels du jour : 640700 (PT409 de 627100), 696000 (garde T16), 730000 (démarrage d'Ablauf de 661000), 670100 (garde
+//  S-KOMM-10 de 423130, perdue à la PREMIÈRE re-pose du jour : Q7t-2 juge aussi cette première re-pose contre l'histoire
+//  d'avant le 13.12 — les deux derniers corps de chaque fonction avant le 13.12 entrent dans son histoire).
 //  ERFUNDENE DATEN : aucune donnée, seulement le catalogue.
 // ============================================================
 import { describe, it, expect } from "vitest";
@@ -28,6 +30,8 @@ const RELUES = Object.freeze({
     "N1 : l'appel de garde passe de netz_verteilung_an() à netz_eine_verteilung_an() (même clé qu'en 696000)",
   "zwilling_szenario_annehmen(uuid) | 20261213730300_q6_annehmen_t7.sql":
     "730300 repart du corps de t7 627100 (arbitrage Z1) : la trace de 640700 est remplacée par celle de 627100, qui la contient plus le résultat simulé",
+  "app_state_datei_waisen_berechnen() | 20261213500300_n5_waisen_vorfilter.sql":
+    "N5 réécrit les 3 lignes de 20261130030000 sous le pré-filtre (v_muster) : la recherche strpos, la liste des colonnes regroupée par table, la requête dynamique avec $2 — chacune annotée « N5 20261213500300 »",
 });
 
 const lignen = (d) => new Set(String(d || "").split("\n").map((x) => x.trim()).filter((x) => x && !x.startsWith("--")));
@@ -40,16 +44,39 @@ describe("Q7t — chaque fonction re-posée part du dernier corps", () => {
       await db.exec(SUPABASE_STANDARDRECHTE);
       const ALLE = `select p.oid::regprocedure::text sig, pg_get_functiondef(p.oid) d from pg_proc p join pg_namespace n on n.oid = p.pronamespace
         where n.nspname = 'public' and p.prokind = 'f'`;
+      // Q7t-2 (Z1, 670100) : l'histoire d'AVANT le 13.12 compte aussi — les deux derniers corps de chaque fonction avant le
+      // 13.12 entrent dans son histoire. La première re-pose du jour est ainsi jugée contre le dernier changement d'avant
+      // (670100 repartait de 20261029180800 et perdait la garde S-KOMM-10 de 20261111423130, écrite en MAJUSCULES : seul le
+      // catalogue, jamais le texte, voit toutes les poses). Relevé économe : une empreinte par fonction après chaque
+      // migration, le corps entier seulement quand l'empreinte change.
+      const HASH = `select p.oid::regprocedure::text sig, md5(pg_get_function_arguments(p.oid) || p.prorettype::text || p.prosecdef::text
+          || coalesce(p.proconfig::text, '') || p.prosrc) h
+        from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.prokind = 'f'`;
+      const DEF = `select p.oid::regprocedure::text sig, pg_get_functiondef(p.oid) d from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+        where n.nspname = 'public' and p.prokind = 'f' and p.oid::regprocedure::text = any($1)`;
+      const hash = new Map();      // sig -> empreinte
+      const vorher = new Map();    // sig -> { alt, altM, neu, neuM } : les deux derniers corps d'avant le 13.12
       let stand = null;            // sig -> corps
       const verlauf = new Map();   // sig -> [{ m, d }]
       for (const f of migrationsListe()) {
         const heute = f.startsWith("20261213");
-        if (heute && stand === null) stand = new Map((await db.query(ALLE)).rows.map((r) => [r.sig, r.d]));
+        if (heute && stand === null) stand = new Map([...vorher].map(([sig, v]) => [sig, v.neu]));
         await db.exec(ohneSupabaseExtension(fs.readFileSync(path.join(MIG, f), "utf8")));
-        if (!heute) continue;
-        for (const r of (await db.query(ALLE)).rows) {
+        const geaendert = (await db.query(HASH)).rows.filter((r) => hash.get(r.sig) !== r.h);
+        if (!geaendert.length) continue;
+        for (const r of geaendert) hash.set(r.sig, r.h);
+        const defs = (await db.query(DEF, [geaendert.map((r) => r.sig)])).rows;
+        for (const r of defs) {
+          if (!heute) {
+            const v = vorher.get(r.sig);
+            vorher.set(r.sig, { alt: v?.neu ?? null, altM: v?.neuM ?? null, neu: r.d, neuM: f });
+            continue;
+          }
           if (stand.get(r.sig) === r.d) continue;
-          if (!verlauf.has(r.sig)) verlauf.set(r.sig, [{ m: "(avant le 13.12)", d: stand.get(r.sig) ?? null }]);
+          if (!verlauf.has(r.sig)) {
+            const v = vorher.get(r.sig);
+            verlauf.set(r.sig, [{ m: `${v?.altM ?? "(aucun)"} (avant le 13.12)`, d: v?.alt ?? null }, { m: `${v?.neuM ?? "(aucun)"} (avant le 13.12)`, d: v?.neu ?? null }]);
+          }
           verlauf.get(r.sig).push({ m: f, d: r.d });
           stand.set(r.sig, r.d);
         }
