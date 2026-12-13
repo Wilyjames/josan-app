@@ -1,0 +1,208 @@
+# Lot N3 — circuits métier (Z1, 13.12.2026)
+
+Branche `z1/n3-circuits-1213`, partie de `z1/zwilling-fusion-1213` (43fec33572).
+Toutes les règles neuves sont sous une clé neuve, **éteinte par défaut**, avec sa fiche dans `docs/schalter/`.
+
+- Aucun calcul de paie n'a été touché : rien sous `src/modules/lohn/**`, `src/lib/lohn*.js` ni `AbwesenheitenView.jsx`.
+- Aucune clé interdite n'a été allumée ni utilisée. L'ArbZG n'a pas été traité (hors lot).
+- Aucun fichier de `src/App.jsx` n'a été touché, aucun écran n'a été créé ni modifié.
+- La cloche « LN akzeptiert » (`abrechenbarGlocke.js`) n'a pas été touchée.
+- Migrations : quatre fichiers neufs et additifs, chacun avec son inverse qui n'efface rien. Aucune n'a été appliquée nulle part.
+
+Commits : 42578e617b, 6f7b9a1ba9, a7bbbf67dc, 01230d76c6, 7b3072e348, a0dfe44281, plus le commit de ce rapport.
+
+## Les clés du lot
+
+| clé | constat corrigé | fiche |
+|---|---|---|
+| `business:lv_verbrauch_alarm_1213` | HAUT 2 : alarme LV sur la consommation | business-lv-verbrauch-alarm-1213.md |
+| `business:lv_alarm_server_1213` | HAUT 3 : alarme LV au serveur, job quotidien | business-lv-alarm-server-1213.md |
+| `fix:rechnung_bezahlt_eine_quelle_1213` | HAUT 4 : une seule source « payée » | fix-rechnung-bezahlt-eine-quelle-1213.md |
+| `business:rechnung_ueberfaellig_1213` | HAUT 5 : relance tant que ni payée ni stornée, règle « Rechnung überfällig » | business-rechnung-ueberfaellig-1213.md |
+| `business:rechnung_fehlt_alle_wochen_1213` (+ `business:rechnung_fehlt_fenster_tage`, 90 j par défaut) | HAUT 6 et MOYEN storno | business-rechnung-fehlt-alle-wochen-1213.md |
+| `fix:abschluss_ln_dokumente_1213` | HAUT 8 : porte de clôture et LN-documents | fix-abschluss-ln-dokumente-1213.md |
+| `business:bg_unfallanzeige_frist_1213` | HAUT 9 : BG-Unfallanzeige sous 3 jours | business-bg-unfallanzeige-frist-1213.md |
+| `fix:glocke_prioritaet_zusage_au_1213` | MOYEN : « Zusage aufgehoben » et rappel AU J+3 | fix-glocke-prioritaet-zusage-au-1213.md |
+
+HAUT 1 (ArbZG) : non traité, sur ordre. HAUT 7 (cloche « LN akzeptiert ») : confié à un autre agent.
+
+## Circuit par circuit
+
+### (a) Planung → Einsatz → Ist → LN → LN akzeptiert → Rechnung → Zahlung → enveloppe LV
+
+**Ce qui cassait**
+- LV : le reste d'une position ne baissait qu'au paiement. L'alarme venait des semaines trop tard, ou jamais.
+- L'alarme ne tournait que dans un navigateur ouvert.
+- « Rechnung fehlt » ne regardait que la semaine affichée et ne comptait pas au menu.
+- Une facture stornée laissait le RE-Haken : plus aucun signal.
+- Une facture échue sortait du signal après 60 jours.
+- « Payée » avait deux vérités (Tracker contre Statistik et réseau).
+
+**Corrections**
+- `src/modules/projekte/lvVerbrauch1213.js` (neuf) : la consommation compte tous les LN saisis (sans facture, RE offen ou payé), plus le « geleistet » si l'appelant le passe. La famille `lv-verbrauch:` va à `dispo:projektmanager` et `dispo:chefin`, en `wichtig`, ou `kritisch` au-delà du LV.
+  - Branchée dans `LvWaechter.jsx:45` et `lvVerbrauchLauf1213.js`.
+  - Ajoutée à la file `lv_alarm` dans `useC2Quellen.js`.
+- `supabase/migrations/20261213200000_n3_lv_verbrauch_server.sql` : `n3_lv_verbrauch_ticken`, pg_cron quotidien.
+  - Mêmes ids, textes et priorités que le navigateur.
+  - Retrait sans DELETE, plafond de 500 cloches.
+  - Sous la clé serveur, le navigateur se tait.
+- `src/modules/ln/rechnungKreis1213.js` (neuf) :
+  - `rechnungFehltAlleWochen` : tout Kasten à LN accepté sans RE, dans la fenêtre réglable. Un storno sans facture de remplacement le fait revenir.
+  - `rechnungUeberfaelligListe` : compte en jours, sans limite de 60 jours.
+  - `rechnregMitZahlung` / `bezahltVon` : la source unique « payée ».
+- `src/lib/entscheidungen.js` :
+  - `rechnung_fehlt` reçoit `auchSchalter` et `pastilleSchalter` : elle s'allume et compte au menu sous la clé N3.
+  - Nouvelle règle `rechnung_ueberfaellig` (chefin, écran `finanzen`, comptée).
+- `src/hooks/useC2Quellen.js` : les sources N3, montées seulement sous leur clé et pour un profil qui a l'écran.
+- `src/modules/statistik/components/StatistikBereich.jsx:268` (une ligne) + `src/modules/ln/useRechnregEineQuelle1213.js` : la Statistik lit aussi le Zahlungseingang de la Zuordnung.
+- `supabase/migrations/20261213200100_netz_n3_rechnung_eine_quelle.sql` : `tagesbericht_netz_ereignisse_rechnung` lit la Zuordnung payée (clé HAUT 4) et lève la borne de 60 jours (clé HAUT 5).
+
+**Bancs**
+- `n3-circuits-1213/a-geld-kreislauf.test.js` : 12 tests.
+  - Plan, Zeitbefund, puis LN angefordert → eingereicht → akzeptiert.
+  - Rechnung fehlt sur une semaine passée, puis fenêtre ; règle chez lnb, comptée au menu « plan ».
+  - RE posée → plus rien ; storno → revient.
+  - Überfällig à 195 jours, règle chez la chefin, comptée sous « finanzen ».
+  - Zahlung : überfällig se tait, Statistik « bezahlt » avec l'encaissé, Tracker à la même date.
+  - LV : alarme Verbrauch `wichtig` avant le paiement, `kritisch` au-delà, Nachtrag accordé → plus due. Destinataires = profils réels, badge vérifié par `istOffen`.
+- `a-lv-verbrauch-server-pglite.test.js` : 7 tests. AUS, horloge, magasin vide, parité avec le navigateur, destinataires = `glocke_empfaenger`, un fait = une sonnerie, retrait sans DELETE, droits, inverse.
+- `a-rechnung-netz-pglite.test.js` : 4 tests. AUS à l'identique, source unique, 100 jours, parité client, droits, inverse = corps de 20261129900900 à l'octet.
+
+**Ce qui reste**
+- Le Tracker ne lit pas le seul statut « bez. » du registre sans date (décision E2 : un LN compte au paiement daté).
+- La consommation « geleistet sans LN » n'est comptée que si l'appelant la passe : LvWaechter ne la passe pas.
+- L'alarme « payée » (`lv-alarm:`) reste au navigateur. Elle sonne toujours après celle de la consommation.
+- Le propriétaire de « Rechnung überfällig » (chefin ou Statistiker) reste à trancher. Changer = une ligne.
+
+### (b) Urlaub / Krank → Vertretung / Ersatz → cloches
+
+**Ce qui cassait**
+- « Deine Zusage ist aufgehoben » partait au MA en `normal`, rangé info, non compté.
+- Le 1er rappel AU (J+3) partait en `normal`, au client comme au serveur.
+
+**Corrections**
+- `src/modules/bestaetigung/absenz.js:131` et `src/modules/abwesenheit/logic.js:413` : `wichtig` sous la clé. La table `AU_MAHN_STUFEN` n'est pas modifiée.
+- `supabase/migrations/20261213200300_n3_au_prioritaet.sql` : `_au_fehlt_soll` dit la même chose au serveur. Seule la ligne de priorité change, sous la clé.
+
+**Bancs**
+- `b-abwesenheit-vertretung.test.js` : 6 tests.
+  - Conflit Urlaub ↔ Schicht confirmée.
+  - Cloche Einsatzleitung `wichtig`, comptée.
+  - Cloche MA : AUS non comptée, AN comptée, se vide à la lecture.
+  - Liste des Ersatzleute ; la confirmation de l'absent n'est pas reprise.
+  - Rappels AU 3 / 7 / 14 jours, escalade Verwaltung + Lohn, plus rien quand l'AU arrive, aucun mot médical.
+- `b-abwesenheit-vertretung-pglite.test.js` : 3 tests. Serveur info → wichtig, parité client, J+7 et J+14 inchangés, droits, inverse.
+
+**Ce qui reste**
+- Aucune proposition automatique de remplaçant n'est jouée ici : c'est le lot fix3 (B4).
+
+### (c) Arbeitsunfall → Verbandbuch → déclaration BG
+
+**Ce qui cassait** : aucune règle, aucune cloche, aucun cron pour la BG-Unfallanzeige sous 3 jours.
+
+**Corrections**
+- `src/modules/arbeitsunfall/bgFrist1213.js` (neuf).
+- Règle `bg_anzeige_frist` dans `entscheidungen.js` : Verwaltung, écran `medizinisch`, comptée. Sa source est lue seulement avec `lesen.verbandbuch` ; un refus se tait.
+- `supabase/migrations/20261213200200_n3_bg_frist.sql` : `n3_bg_frist_ticken`, pg_cron quotidien.
+  - Verwaltung dès la déclaration (`wichtig`, puis `kritisch` après l'échéance), GF dès J+3 (`kritisch`).
+  - Retrait dès que la décision BG est posée.
+  - Aucun nom, aucun corps, aucun Hergang, aucun mot « arbeitsunfähig » dans les textes.
+
+**Banc** : `c-arbeitsunfall-bg-pglite.test.js`, 8 tests.
+- Cloches de la déclaration sans rien de médical.
+- État du Verbandbuch, échéance J+3, routage de la règle et comptage.
+- Tick serveur AUS, J+1, J+3, J+4.
+- Décision posée par la porte du Verbandbuch → retrait sans DELETE.
+- Droits et inverse.
+
+**Ce qui reste**
+- Le concept §11 dit que le Fuhrpark reçoit les accidents ; le code a raison de ne pas le faire. C'est le concept à corriger (BAS).
+
+### (d) Material (Bestand, Mindestbestand, Ausgabe)
+
+**Banc** : `d-material-kreislauf.test.js`, 13 tests.
+- Bestand → Ausgabe → Rückgabe → defekt → réparé.
+- Cloche Mindestbestand `dispo:material`, `wichtig` puis `kritisch` à zéro.
+- Cloches des gestes ; file `bestand_niedrig`.
+- Serveur `material_bestand_ticken` : parité, mise à jour en place, retrait.
+
+**Ce qui cassait** : rien de cassé trouvé.
+
+**Constat** : la règle de file `bestand_niedrig` ne compte pas au menu (`pastille: false`, voulu par la règle C2).
+
+### (e) Kraftstoff (Anfrage, Auszahlung, Tankbeleg)
+
+**Banc** : `e-kraftstoff-kreislauf.test.js`, 8 tests.
+- Demande sans Schicht confirmée : refusée.
+- Freigabe → transaction → Beleg « fehlt ».
+- Relances 3 / 7 / 14 jours.
+- Beleg déposé : la chasse s'arrête.
+- Serveur `_ks_beleg_mahnungen_soll` identique au navigateur.
+
+**Constat, non corrigé** : deux cloches qui appellent une action ne comptent jamais au badge.
+- « Tankbeleg eingereicht — bitte prüfen » est en info (`kraftstoff/repository.js:816`).
+- Le rappel J+3 est en `normal` (`kraftstoff/logic.js:830`).
+- Même famille que le MOYEN AU ; à traiter sous une clé si la propriétaire le veut.
+
+### (f) Fuhrpark (Fahrzeug, TÜV, Schaden)
+
+**Banc** : `f-fuhrpark-kreislauf.test.js`, 12 tests.
+- Écran TÜV, paliers 60 / 30 / 7 / 0 / abgelaufen, destinataires.
+- File `fahrzeug_tuev_laeuft_ab`, comptée.
+- Serveur `_fz_tuev_soll` / `fuhrpark_glocken_ticken`.
+- Panne : cycle complet ; Unfall.
+
+**Constats, non corrigés**
+- `fuhrpark_glocken_ticken` ne retire jamais une cloche TÜV après renouvellement (migration 20261130020000, « aucun retrait »). Seul un navigateur Fuhrpark ouvert range.
+- Une panne déclarée laisse le véhicule « verfuegbar » (`fuhrpark/repository.js:1512`) : il reste attribuable sans signal.
+
+### (g) Unterkunft et Fahrgemeinschaft
+
+**Banc** : `g-unterkunft-fahrgemeinschaft-kreislauf.test.js`, 13 tests.
+- Einquartieren, lit doublé, capacité, 🏠 par Schicht.
+- File `unterkunft_fehlt` (« — » jamais 0 quand une source est muette).
+- Places libres ; Planänderung (conducteur ou passager retiré).
+- `aktualitaetPruefen`, cloches.
+
+**Ce qui cassait (constaté, non corrigé)**
+- La cloche « Unterkunft-Bedarf offen » ne compte que les réservations (Zuordnungen), pas les lits attribués (`unterkunft/logic.js:1431-1434`, `glocken.js:88` ; le serveur aussi : 20261111305000 l.108).
+- Scénario : deux personnes logées sans réservation. La cloche dit « 2 ohne Unterkunft », la file ne signale rien.
+- La correction existe déjà côté navigateur sous la clé `unterkunft:plan_kreis_1208` (éteinte). Le serveur reste à aligner.
+- La cloche est en priorité « warnung », traitée comme info : elle ne compte pas.
+
+### (h) Monatsabschluss (porte de clôture seulement)
+
+**Ce qui cassait** : la porte ne voyait pas les LN-documents. L'écran LN disait « LN liegt vor », la clôture « LN fehlt ».
+
+**Corrections** dans `src/modules/abschluss/logic.js`.
+- `lnVorhandenLautBox` reçoit `dokumente`, comme `ln/hooks.js:203`.
+- `lnDokumentDeckt` : un LNW accepté au Postfach (règle R9), ou une pièce dérivée du plan rangée sous le Kasten (ou au sid dérivé), couvre la Schicht.
+- `abschlussPruefung` reçoit le paramètre `dokumente`, ou lit le cache de la Dokumentenablage par `src/modules/abschluss/lnDokumente1213.js` (chargement paresseux, importé par `abschluss/repository.js:10`).
+- Aucun chiffre de paie, aucun autre point de la clôture ne bouge (vérifié par le banc).
+
+**Banc** : `h-monatsabschluss-tor.test.js`, 6 tests.
+
+**Ce qui reste**
+- Le Lohn-Monat (`lohn/**`, intouchable) ne passe pas les documents : la porte les lit dans le cache. Si le cache est vide, elle compte comme hier jusqu'au calcul suivant.
+- Sans les semaines (clé `ln:vorbereitet_nur_auf_wunsch`), une pièce dérivée est jugée au niveau du Kasten.
+
+## MOYEN de l'audit non traités (et pourquoi)
+
+- **Justificatif périmé le jour de la Schicht, blocage à l'envoi du plan.** Il faut un geste d'écran et une décision (refus ou motif GF), dans la Planung : hors circuits, à confier avec le lot écrans.
+- **« LN der KW fehlt » au serveur pour les modes autres que infrago_buero.** Non fait, faute de temps. La règle client existe.
+- **« Stunden ohne LV-Position ».** Le calcul vit dans le modèle des groupes LV d'Offenbach (`sollLvGruppen1212.js`), propre à quatre projets. Une règle générale demande une décision sur la base.
+- **Base de calcul LV affichée sur chaque carte.** C'est un écran : non fait (exigence ultra premium, lot écrans).
+
+## Bancs : résultats chiffrés
+
+**Bancs du lot** (`src/__tests__/n3-circuits-1213/`, 11 fichiers, 92 tests) : 92/92 en UTC et 92/92 en Europe/Berlin.
+
+**Bancs qui citent les fichiers touchés** (701 fichiers, choisis par nom de fichier ou de fonction cité), première passe UTC :
+- 690 fichiers verts, 3 sautés, 8 rouges. Tests : 9 655 verts, 4 en échec attendu, 205 sautés.
+- Les 8 rouges venaient du lot. Ils sont corrigés et repassés au vert :
+  - 4 bancs PGlite à monde partiel : la garde d'une migration levait. La migration 200100 prend `netz_` dans son nom, comme ses voisines, et 200300 n'a plus de garde qui lève.
+  - 3 bancs lohn qui moquent `storage` : un import tiré par `abschluss/repository.js`. La source des documents est maintenant chargée paresseusement ; aucun banc lohn n'a été modifié.
+  - `vertretung-pglite` : la liste des migrations « hors du monde » reçoit mes quatre migrations, selon la convention écrite du banc (« ajout trié »).
+- Repasse UTC des 9 fichiers concernés, plus les 15 bancs-gardes des migrations, plus les bancs du lot : tout vert (26 fichiers, 252 tests).
+
+**Passe Europe/Berlin** (724 fichiers : les 701, les bancs-gardes et le lot) : voir la section suivante.
