@@ -8,11 +8,13 @@ import { r36An } from "./schalter.js";
 import { gerettet, gerettetText } from "./gedaechtnis.js";
 import { Z36_CSS } from "./stil.js";
 import { premiumUeberallAn } from "../premium/schalter.js"; import { GerettetPremium } from "../premium/R36Premium.jsx";   // Z1 D1 (13.12)
+import { bilanzGemessenAn } from "./bilanzGemessen.js"; import BilanzGemessen from "./BilanzGemessen.jsx";   // Z1 ligne 150 (13.12) : les heures mesurées, clé zwilling:bilanz_gemessen_1213 (AUS : la carte d'hier)
 
 /** @param {{ bilanz?: object, vorher?: Array, an?: boolean }} p — `bilanz` : `bilanzDerWoche(...)` ; `vorher` : la photo. */
 export default function BilanzStunden({ bilanz = null, vorher = null, an = undefined }) {
   const ein = an === undefined ? r36An() : !!an;
   if (!ein) return null;
+  if (bilanzGemessenAn()) return <BilanzGemessen bilanz={bilanz} />;   // ligne 150 : des heures mesurées, ligne par ligne
   const g = gerettet(bilanz, vorher);
   if (premiumUeberallAn()) return <GerettetPremium g={g} />;   // Z1 D1 : AUS → la suite, d'hier
   const ton = !g.gemessen ? "grau" : g.stunden != null ? "ok" : "info";
