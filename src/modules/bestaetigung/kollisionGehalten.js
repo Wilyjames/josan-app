@@ -15,6 +15,7 @@
 //  Ce module ne fait que LIRE la file (ausstehendeSchreibungen, ausstandEintrag) : aucun keying, aucune écriture.
 // ============================================================
 import { tt } from "../../i18n.js";
+import { fehlerKlartext } from "../../lib/fehlerKlartext.js";
 import { WARTET_TEXT } from "../../lib/ehrlicheRueckmeldung.js";
 import { schalterAn } from "../../lib/schalterKarte.js";
 import { ausstandEintrag, ausstehendeSchreibungen } from "../../lib/storage.js";
@@ -67,7 +68,7 @@ export function antwortFehlerText(err) {
   if (/^Kollision(?: \(veraltet\))?: \S+$/.test(t)) return tt(ANTWORT_PLAN_GEAENDERT);
   if (/^Keine Berechtigung — .*fremder Eintrag\b/.test(t)) return tt(ANTWORT_FREMDE_SCHICHT);
   if (/^Nicht gespeichert: \S+ — der Server hat die Änderung nicht übernommen\./.test(t)) return tt(ANTWORT_NICHT_GESPEICHERT);
-  return tt(err.message);
+  return tt(fehlerKlartext(err));   // J2 (13.12, Z1 d) : l'erreur ordinaire en allemand clair (lib/fehlerKlartext.js), jamais le rohtext
 }
 
 /** n°97 — « Ganze Woche bestätigen » : TOUTES les Schichten du clic (`liste`) sont-elles portées « bestaetigt » par la

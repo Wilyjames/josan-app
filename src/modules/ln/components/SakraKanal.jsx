@@ -198,7 +198,7 @@ export default function SakraKanal({ data, mich, toast }) {
                 </JosanWahl>
                 {ziele.map((z) => (
                   <span key={z.id || z.name} className="wchip">@ {z.name}
-                    <button className="linkbtn" style={{ marginLeft: 4 }}
+                    <button className="linkbtn" style={{ marginLeft: 4 }} aria-label={tt("Entfernen")}
                       onClick={() => { neueGeste();
                         setZiele((l) => l.filter((x) => (x.id || x.name) !== (z.id || z.name))); }}>✕</button></span>))}
                 {/* Bloc 8 : rattacher le message à une BAUSTELLE (sans Schicht précise). */}

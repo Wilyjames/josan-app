@@ -1,6 +1,6 @@
-// Z1 · HOTFIX 4 (13.12.2026) — le statut par FORME et couleur (langage commun du Zwilling, repris par D1).
-// ● in Ordnung · ▲ Achtung · ■ Handeln · ○ nicht gemessen.
-export const FORM = Object.freeze({ ok: "●", orange: "▲", rot: "■", grau: "○" });
+// Z1 · HOTFIX 4 (13.12.2026) — le statut par FORME et couleur (langage commun du Zwilling, kit D1 : ZpStatus).
+// Les tons des Lagen → les états du kit : ok ● · orange ▲ (warn) · rot ■ (gefahr) · info · grau ○ pointillé (ungemessen).
+export const STAND = Object.freeze({ ok: "ok", orange: "warn", rot: "gefahr", info: "info", grau: "ungemessen" });
 
 /** Le ton d'un compte : 0 → ok, au-delà → orange (ou `schwer` → rot) ; non mesuré → null. */
 export function tonVon(n, { schwer = false, nullIstGut = true } = {}) {
@@ -9,6 +9,5 @@ export function tonVon(n, { schwer = false, nullIstGut = true } = {}) {
   return schwer ? "rot" : "orange";
 }
 
-
-/** Une Lage montre 4 chiffres clés au plus (2 × 2 au téléphone). */
+/** Une Lage montre 4 chiffres clés au plus. */
 export const ZAHLEN_MAX = 4;

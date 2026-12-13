@@ -117,6 +117,10 @@ const SPAETER_KLASSIERT = Object.freeze({
   zwilling_autonomie_beleg: "20261213500610_n5_zwilling_klassen_rest.sql",
   zwilling_eine_hand_spur: "20261213500610_n5_zwilling_klassen_rest.sql",
   zwilling_kette_woche: "20261213500610_n5_zwilling_klassen_rest.sql",
+  // Z1 (13.12) : les deux tables des Träger (121300, HOTFIX 2) sont nées sans classe ; 121300 est posée en staging,
+  // donc migration neuve 121310 (contrôle B4 de la pose).
+  zwilling_profil_traeger: "20261213121310_zwilling_traeger_klassen_nachtrag.sql",
+  zwilling_profil_traeger_verlauf: "20261213121310_zwilling_traeger_klassen_nachtrag.sql",
 });
 
 /** Les tables nées après la photographie de masse : celles dont la classe ne

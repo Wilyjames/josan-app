@@ -78,3 +78,51 @@ Les gestes Panne, Check-in, Dokument et Kann nicht sont prouvés sur la base seu
 7. **La tuile « Krankmeldung »** dit « an Verwaltung & Lohnbuchhaltung ». En réalité, la cloche part aussi vers l'Einsatzleitung (kritisch), la Geschäftsführung, le Teamleiter et le master.
 8. **Le bandeau « STAGING · TEST »** chevauche les onglets Tank et Material. Il n'existe que dans le build staging.
 9. **Les champs date du MA** (Urlaub, Krank, Nachweise) sont le `DatumFeld` maison du 04.09 : un sélecteur natif sous un calque allemand. Le banc les compte à part.
+
+## 5. HF5 bis — « Dein Stand » = la chaîne du MA (commit 51c2b19d9a)
+
+Correction de Z1 d'après le concept, ch. 6. La clé reste `ma:zwilling_einfach_1213` ; fiche mise à jour.
+
+- **La carte.** Une ligne par maillon : Schicht, Fahrt (véhicule, permis), Unterkunft, Material, Dokumente (la pièce qui expire et la Schicht perdue, à signer, Aushänge).
+  - Puis une seule action, avec son bouton.
+  - Tout bon : « Alles bereit für Mo 14.12. ».
+  - Pas lu : « noch nicht bekannt ».
+- **Les lectures** sont celles que l'app du MA fait déjà, dans ses parts. Le banc PGlite (droits de prod) prouve qu'il ne voit ni le permis, ni le véhicule, ni la Belegung d'un collègue.
+- **Le vrai Heute dans l'app construite**, clé allumée sur la base du banc, est capturé en clair et en sombre. La carte a aussi été capturée seule, dans ses trois états, à 390, 1440 et 2560 px.
+- **Fusion de D1** (a71e178e9b). Il ne reste qu'une version MA : clé allumée, la carte « keine Funktion » et la bande de D1 ne sont pas montées.
+- **Rouge à signaler, il ne vient pas de HF5 bis.** Depuis la fusion D1 + zwilling-fusion, `vite build` échoue : `assets/` contient 141 fichiers, au-dessus de `MAX_ASSETS` = 140 (`public/sw.js`). Ma carte n'ajoute aucun fichier. Mes captures utilisent une construction locale où la limite était relevée le temps de la commande ; `public/sw.js` n'a pas été modifié.
+- **Pas fait dans cette passe :**
+  - après un Einreichen, « wer bearbeitet / was passiert jetzt » ;
+  - le montant de Kraftstoff proposé d'après le trajet.
+- **À décider.** L'action « Als Nächstes » est la première de la liste « Für dich ». Ce n'est pas forcément le maillon le plus grave : par exemple, un permis non hinterlegt n'y apparaît pas.
+
+## 6. Suite Z1 (13.12, après Q8) — points 0, a à f
+
+- **0) La chaîne du MA** (`ma:zwilling_einfach_1213`) : déjà faite, commit **51c2b19d9a** (§5). Fusion D1 : **a71e178e9b** (pas « a76e… » comme écrit par erreur dans mon message). Fusion `z1/zwilling-fusion-1213` : 3a9daadfd1.
+- **a) `fix:nur_hauptprofil_1213`** : laissé (HF2).
+- **b) Ancien MaChat** (`App.jsx` l.21407 et 21419, couche **Z1MACHAT**, 2 lignes modifiées, 0 ajoutée).
+  - L'envoi garde la promesse de `setMsgs`. Le toast attend `rueckmeldung(zusage, "state:msgs")` :
+    - écrit → « Gesendet … » ;
+    - dans la file ou hors ligne → « Gespeichert … — wird gesendet, sobald wieder Netz da ist » ;
+    - refusé → rien (la porte a déjà dit le refus).
+  - Couche déclarée dans `_patchStand.js` et `docs/tagesbericht/Z1MACHAT-APP-PATCH.md`. Chaîne app-kopplung / erfassungs-stand / tb-ersatz-bericht-tag mise à jour.
+  - Le banc P007-4 lisait l'ancienne forme de la ligne. Son extracteur suit la nouvelle forme. Les deux cas d'hier sont identiques, et deux cas sont ajoutés (file, refus). Banc PGlite ⑤ter (réseau mort, téléphone en ligne).
+- **c) `woche_bestaetigen` en mode tables : c'est un défaut, prouvé au banc.**
+  - Preuve PGlite (droits de prod, client réel) : 2 Schichten montrées, le serveur en confirme **7**, le magasin de lecture 2.
+  - Correction sous la clé neuve **`bestaetigung:woche_nur_gezeigt_1213`** (éteinte). Allumée : seulement les Schichten montrées, une par une par `schicht_bestaetigen` (même juge serveur) ; les 5 autres restent `offen`.
+  - Aucune migration. Fiche : `docs/schalter/bestaetigung-woche-nur-gezeigt-1213.md`. Banc : `ma-woche-tables-pglite.test.js`.
+- **d) Les `catch` qui montraient `e.message`** passent par `fehlerKlartext` :
+  - `antwortFehlerText` (dernière branche) ;
+  - ProfilMaquette : sauvegarde, panne, anfrage, et les autres `catch` du même fichier (9 en tout) ;
+  - App `submit` des Anträge, l.19765, couche **Z1KLARTEXT** (1 ligne modifiée) : le texte va aussi à la feuille (`fehler`), qui l'affichait brut.
+  - Le toast d'App passait déjà par `fehlerKlartext` (`toastText`) : à l'écran, la phrase est la même qu'avant pour les toasts.
+  - Trois témoins de m8-nuit-1121 attendaient le rohtext de `antwortFehlerText`. Ils attendent maintenant `fehlerKlartext(texte)`, la phrase que le toast montrait déjà.
+  - Banc : `ma-klartext-catch.test.js`, qui exécute la vraie ligne d'App.
+- **e) La puce « Benachrichtigungen aus » (Team)** : plus aucune coupure.
+  - À 390 px, le texte n'avait que 94 px sur les 150 nécessaires, à cause de la marge laissée au bouton flottant.
+  - Le bandeau peut maintenant passer à la ligne : le texte garde sa largeur, et « Einschalten » et ✕ descendent à droite. À 1440 et 2560, rien ne bouge.
+  - Mesuré dans le navigateur (scène `browser/team-push.html`, vrai TeamChats) en clair et en sombre : texte entier partout. Seules des lignes existantes de `team-b1.css` sont modifiées (le fichier est à sa borne).
+- **f) La tuile Krankmeldung** dit maintenant « an Verwaltung, Lohnbuchhaltung, Einsatzleitung, Geschäftsführung, Teamleiter & Administrator ». La feuille dit la même liste.
+  - C'est la liste exacte des cloches. Le banc joue le vrai bloc de `submit`. LN-Management absent.
+  - Le libellé du fil de routage (`einreichenAbteilungLabel`) ne change pas.
+  - Reste dans l'ancienne app : la modale Antrag d'App.jsx dit encore « Kommt an: Verwaltung & Lohnbuchhaltung » (`antragZiel("krank").kommtAn`). Non touchée, ce serait une couche de plus : à décider.

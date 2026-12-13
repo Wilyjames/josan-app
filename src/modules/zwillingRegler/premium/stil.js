@@ -63,9 +63,7 @@ export const ZP_CSS = `
 .zp-kette-legende{display:none;margin:-6px 0 0;font-size:var(--fs-sm);font-weight:700;color:var(--tinte);overflow-wrap:anywhere}
 @container zp (max-width:560px){.zp-kette{overflow:visible}.zp-glied{min-width:0;padding:0 1px}.zp-glied-name,.zp-glied-wert{display:none}.zp-knoten{width:28px;height:28px}.zp-glied::before{top:13px;left:calc(-50% + 15px);right:calc(50% + 15px)}.zp-kette-legende{display:block}}
 .zp-glied-wert{font-size:var(--fs-xs);font-weight:700;color:var(--tx-muted);font-variant-numeric:tabular-nums}
-.zp-glied[data-stand=gefahr] .zp-kette-legende{display:none;margin:-6px 0 0;font-size:var(--fs-sm);font-weight:700;color:var(--tinte);overflow-wrap:anywhere}
-@container zp (max-width:560px){.zp-kette{overflow:visible}.zp-glied{min-width:0;padding:0 1px}.zp-glied-name,.zp-glied-wert{display:none}.zp-knoten{width:28px;height:28px}.zp-glied::before{top:13px;left:calc(-50% + 15px);right:calc(50% + 15px)}.zp-kette-legende{display:block}}
-.zp-glied-wert{color:var(--st-gefahr)}
+.zp-glied[data-stand=ok] .zp-glied-wert{color:var(--st-ok)}.zp-glied[data-stand=warn] .zp-glied-wert{color:var(--st-warn)}.zp-glied[data-stand=gefahr] .zp-glied-wert{color:var(--st-gefahr)}.zp-glied[data-ich]:not([data-stand=gefahr]) .zp-glied-wert{color:var(--akzent-tx)}
 .zp-st{display:inline-flex;align-items:center;gap:6px;flex:0 1 auto;max-width:100%;min-height:26px;padding:4px 10px 4px 7px;border-radius:13px;font-size:var(--fs-sm);font-weight:700;line-height:1.25;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;background:var(--grund);color:var(--tx-body)}
 .zp-st svg{flex:none}
 .zp-st[data-stand=ok]{background:var(--st-ok-fl);color:var(--st-ok)}
@@ -138,8 +136,8 @@ export const ZP_CSS = `
 .zp-chip[data-ton=akzent]{border-color:transparent;background:var(--akzent-weich);color:var(--akzent-tx)}
 .zp-meldung{margin:0;padding:10px 14px;border-radius:12px;font-size:var(--fs-md);font-weight:600;background:var(--st-ok-fl);color:var(--st-ok)}
 .zp-meldung[data-fehler]{background:var(--st-gefahr-fl);color:var(--st-gefahr)}
-.zp-schleier{position:fixed;inset:0;z-index:1200;background:color-mix(in srgb,#000 40%,transparent)}
-.zp-tiroir{container-type:inline-size;container-name:zp;box-sizing:border-box;position:fixed;z-index:1201;top:0;right:0;bottom:0;width:min(460px,100vw);display:flex;flex-direction:column;gap:18px;padding:18px 18px 28px;overflow-y:auto;overscroll-behavior:contain;background:var(--grund);color:var(--tinte);border-left:1px solid var(--linie);box-shadow:-16px 0 40px color-mix(in srgb,#000 22%,transparent)}
+.zp-schleier{position:fixed;inset:0;z-index:1200;background:var(--schleier)}
+.zp-tiroir{container-type:inline-size;container-name:zp;box-sizing:border-box;position:fixed;z-index:1201;top:0;right:0;bottom:0;width:min(460px,100vw);display:flex;flex-direction:column;gap:18px;padding:18px 18px 28px;overflow-y:auto;overscroll-behavior:contain;background:var(--grund);color:var(--tinte);border-left:1px solid var(--linie);box-shadow:-16px 0 40px color-mix(in srgb,var(--schleier) 45%,transparent)}
 .zp-tiroir *,.zp-tiroir *::before,.zp-tiroir *::after{box-sizing:border-box}
 .zp-tiroir>*{flex:none}
 .zp-tiroir-kopf{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;min-width:0}
@@ -174,4 +172,39 @@ export const ZP_CSS = `
 .zp-warum[open]>summary{background:var(--grund)}
 .zp-warum>.zp-ursachen{margin-top:10px}
 @media(pointer:coarse){.zp-aktion[data-art=leise]{min-height:44px}}
+/* D1 · 2560 (13.12) : la chaîne cliquable (Leitstand), le sélecteur de période, la grille large */
+.zp-glied>button{all:unset;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;padding:6px 4px 8px;border-radius:14px;cursor:pointer;text-align:center}
+.zp-glied>button:hover{background:var(--grund)}
+.zp-glied>button[aria-pressed=true]{background:var(--akzent-weich)}
+.zp-glied>button:focus-visible{outline:2px solid var(--akzent);outline-offset:2px}
+.zp-glied:has(>button)::before{top:21px}
+.zp-glied-fuss{font-size:var(--fs-xs);font-weight:700;color:var(--tx-muted);font-variant-numeric:tabular-nums}
+.zp-glied-fuss[data-ton=gefahr]{color:var(--st-gefahr)}.zp-glied-fuss[data-ton=ok]{color:var(--st-ok)}
+.zp-glied-gross{font-size:var(--fs-xl);font-weight:800;color:var(--tinte);font-variant-numeric:tabular-nums;line-height:1.1}
+.zp-glied-gross[data-ungemessen]{font-size:var(--fs-sm);font-weight:650;color:var(--tx-muted)}
+@container zp (max-width:560px){.zp-glied-gross,.zp-glied-fuss{display:none}.zp-glied:has(>button)::before{top:19px}}
+.zp-umschalter{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border:1px solid var(--linie-weich);border-radius:999px;background:var(--grund);max-width:100%}
+.zp-umschalter button{min-height:36px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:var(--tx-body);font:inherit;font-size:var(--fs-sm);font-weight:650;cursor:pointer;white-space:nowrap}
+.zp-umschalter button[aria-pressed=true]{background:var(--tinte);color:var(--flaeche)}
+.zp-umschalter button:focus-visible{outline:2px solid var(--akzent);outline-offset:2px}
+@media(pointer:coarse){.zp-umschalter button{min-height:44px}}
+@container zp (max-width:560px){.zp-umschalter{display:flex;flex-wrap:nowrap;width:100%}.zp-umschalter button{flex:1 1 0;min-width:0;padding:0 6px;white-space:normal;line-height:1.2}}
+.zp-raster[data-drei]{grid-template-columns:minmax(0,1fr)}
+@container zp (min-width:860px){.zp-raster[data-drei]{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.zp-raster[data-drei]>:nth-child(3){grid-column:1/-1}}
+@container zp (min-width:1500px){.zp-raster[data-drei]{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr)}.zp-raster[data-drei]>:nth-child(3){grid-column:auto}}
+@container zp (min-width:860px) and (max-width:1499px){.zp-raster[data-stapel]{align-items:start}.zp-raster[data-stapel]>:first-child{grid-row:span 2}.zp-raster[data-stapel]>:nth-child(3){grid-column:2}}   /* Z1 HF3 : 1440, la colonne de droite s'empile (poids puis conditions) — plus de trou sous les poids */
+.zp-oben{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:stretch;min-width:0}
+@container zp (min-width:1500px){.zp-oben{grid-template-columns:minmax(0,1fr) minmax(0,2.2fr)}}
+.zp-detail{display:flex;flex-direction:column;gap:12px;min-width:0;padding:16px 18px;border:1px solid var(--linie-weich);border-radius:16px;background:var(--grund)}
+.zp-detail>h3{margin:0;font-size:var(--fs-md);font-weight:750;color:var(--tinte)}
+.zp-detail p{margin:0;font-size:var(--fs-sm);line-height:1.45;color:var(--tx-body);overflow-wrap:anywhere}
+.zp-feld{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 12px;border:1px solid var(--linie);border-radius:999px;background:var(--flaeche);font-size:var(--fs-sm);color:var(--tx-body)}
+.zp-feld input{width:4rem;border:0;background:transparent;color:var(--tinte);font:inherit;text-align:right;outline:none}
+.zp-feld:focus-within{outline:2px solid var(--akzent);outline-offset:2px}
+.zp-reihe{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0}
+/* D1 · 2560 (13.12) : sur très grande carte, une liste hors grille passe sur deux colonnes ; peu de tuiles ne s'étirent pas */
+@container zp (min-width:1500px){.zp-liste:not(.zp-raster .zp-liste):not(.zp-detail .zp-liste):has(>.zp-zeile:nth-child(3)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.zp-liste:not(.zp-raster .zp-liste):not(.zp-detail .zp-liste):has(>.zp-zeile:nth-child(3))>.zp-zeile:nth-child(2){border-top:0}.zp-liste:not(.zp-raster .zp-liste):not(.zp-detail .zp-liste):has(>.zp-zeile:nth-child(3))>.zp-zeile:nth-child(even){border-left:1px solid var(--linie-weich)}.zp-liste:not(.zp-raster .zp-liste):not(.zp-detail .zp-liste):has(>.zp-zeile:nth-child(3))>.zp-zeile:last-child:nth-child(odd){grid-column:1/-1}.zp-zahlen:not(:has(>:nth-child(3))){grid-template-columns:repeat(auto-fill,minmax(20rem,1fr))}}
+.zp-raster>:only-child{grid-column:1/-1}
+@container zp (min-width:1500px){.zp-raster[data-drei]:not(:has(>:nth-child(3))){grid-template-columns:repeat(2,minmax(0,1fr))}}
+.zp-raster:empty{display:none}
 `;
