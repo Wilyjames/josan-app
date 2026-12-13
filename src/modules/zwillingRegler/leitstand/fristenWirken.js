@@ -16,6 +16,13 @@ export const FRISTEN_HALTEN_MS = 10 * 60 * 1000;
 let FRISTEN = null;
 let GELESEN_AM = 0;
 let LAEUFT = null;
+let VERWEIGERT = false;
+/** La session ouverte par l'onglet « Mitarbeiter » (choix rangé par AuthGate, josan:anmelde-welt) : zwilling_fristen_wirksam
+ *  est une porte du bureau (zwilling_leitstand_garde) — elle y répond 403. Sans choix rangé : comme avant. */
+function maWelt() {
+  try { const w = JSON.parse(globalThis.localStorage?.getItem("josan:anmelde-welt") || "null"); return !!(w && w.welt === "mitarbeiter"); } catch { return false; }
+}
+export function _fristenVerweigertZuruecksetzen() { VERWEIGERT = false; }
 
 /** Pose les Fristen lues (bancs, ou après une lecture) ; null les oublie. */
 export function fristenSetzen(liste, jetzt = Date.now()) {
@@ -29,13 +36,14 @@ async function lesen() {
     const { supabase } = await import("../../../supabase.js");
     const { data, error } = await supabase.rpc("zwilling_fristen_wirksam", {});
     if (!error && data && Array.isArray(data.fristen)) fristenSetzen(data.fristen);
+    else if (error && (error.code === "42501" || Number(error.status) === 403)) VERWEIGERT = true;   // N2 13.12 : la porte du bureau a dit non — on ne redemande plus (la valeur d'hier reste)
   } catch { /* la valeur d'hier reste */ }
   finally { LAEUFT = null; }
 }
 
 /** Lance une lecture en arrière-plan si la clé est allumée et que le cache est vide ou trop vieux. */
 export function fristenAuffrischen(jetzt = Date.now()) {
-  if (!fristenWirkenAn() || LAEUFT) return;
+  if (!fristenWirkenAn() || LAEUFT || VERWEIGERT || maWelt()) return;   // N2 13.12 (passe ÉCRANS pose 2) : la vue Mitarbeiter ne lit jamais la porte du bureau (403 à chaque onglet)
   if (FRISTEN && jetzt - GELESEN_AM < FRISTEN_HALTEN_MS) return;
   if (typeof window === "undefined") return;
   LAEUFT = lesen();
