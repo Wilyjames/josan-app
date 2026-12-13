@@ -10,7 +10,7 @@
 import { useWurzelMarke, unterSecKind } from "../../gemeinsam/wurzelMarke.js";
 import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
-import { useQuery } from "@tanstack/react-query"; import { useSinnMelden, statistikKonstate } from "../../zwillingZustand/assistenten.js"; import { heuteIso as sinnHeute } from "../../../lib/dates.js"; import { useStatistikBauen } from "../../zwillingRegler/q3/planStunden.js";   // Z1 fix 4 (zeilenneutral)
+import { useQuery } from "@tanstack/react-query"; import { useSinnMelden, statistikKonstate } from "../../zwillingZustand/assistenten.js"; import { heuteIso as sinnHeute } from "../../../lib/dates.js";   // Z1 fix 4 (zeilenneutral)
 import { tt } from "../../../i18n.js"; import Hinweis from "../../../components/Hinweis.jsx";   // MOBIL-B (30.11.2026) · P2-5 : le `title` au tap et au focus
 import { fuenfMaengelAn } from "../../../lib/fuenfMaengel.js";   // M9 (01.12) : ui:fuenf_maengel_1201 — le clic souris sur la puce Status déplie la ligne (hier : rien)
 // BUGS-947 L13 : l'analyseur de nombres allemands vient de `lib/format.js`
@@ -79,7 +79,7 @@ export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurze
 
   const qE = useQuery({ queryKey: ["statistik", "entscheidungen"], queryFn: () => entscheidungRepository.liste() });
   const qR = useQuery({ queryKey: ["statistik", "wirtschaftregeln"], queryFn: () => wirtschaftRegelnRepository.lesen() });
-  const entscheidungen = useMemo(() => qE.data || [], [qE.data]); const q3StatBauen = useStatistikBauen(statistikKonstate, sinnHeute); useSinnMelden("statistik_entscheidungen", q3StatBauen, qE.isSuccess && Array.isArray(qE.data) ? qE.data : null);   // Z1 fix 4 (zwilling:alle_sinne_1213, AUS : rien ne part)
+  const entscheidungen = useMemo(() => qE.data || [], [qE.data]); useSinnMelden("statistik_entscheidungen", (l) => statistikKonstate(l, sinnHeute()), qE.isSuccess && Array.isArray(qE.data) ? qE.data : null);   // Z1 fix 4 (zwilling:alle_sinne_1213, AUS : rien ne part)
   const regeln = qR.data || WIRTSCHAFT_REGELN_STANDARD;
 
   // §F — les Erlöse encore OUVERTS : les Forderungen (fakturiert, nicht

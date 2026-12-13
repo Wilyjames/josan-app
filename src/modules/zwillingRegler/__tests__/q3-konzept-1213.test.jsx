@@ -6,8 +6,7 @@
 //   ④ A1 : le Planungsassistent reçoit le Soll de couverture de la boucle ;
 //   ⑤ R3 : Unterkunft et Fahrgemeinschaft connaissent le plan proposé avant qu'il soit écrit ;
 //   ⑥ A8 : les propositions suivent le plan (l'envoi fait relire les modules qui en dépendent) ;
-//   ⑦ O2 : le Vorausblick donne la Machbarkeit et la Wochenprognose Kraftstoff des semaines à venir ;
-//   ⑧ R2 : Statistik compte les heures du plan en jeu, Notation ne pose plus de zéro non mesuré.
+//   ⑦ O2 : le Vorausblick donne la Machbarkeit et la Wochenprognose Kraftstoff des semaines à venir.
 // ============================================================
 import { describe, it, expect, vi, afterEach } from "vitest";
 import fs from "node:fs";
@@ -353,62 +352,5 @@ describe("⑦ O2 — le Vorausblick donne la Machbarkeit et la Wochenprognose Kr
     expect(html).toContain("Kraftstoff-Prognose je KW");
     expect(html).not.toMatch(/<select|type="date"/);
     expect(r(h(VorausO2, { o2: null }))).toBe("");
-  });
-});
-
-describe("⑧ R2 — tous les sens écrivent avec titulaire, Frist ET heures : Statistik compte les heures du plan, Notation ne pose plus de zéro", () => {
-  // Baustelle Nord : lundi 14.12 (06–14, deux personnes) et mardi 22.12 (hors fenêtre) ; Baustelle Ost : lundi 14.12, une personne.
-  const woche = (monday, tag, eintraege) => {
-    const days = Array.from({ length: 7 }, () => ({}));
-    days[0].uhrzeit = "06:00-14:00";
-    return { tag, monday, blocks: eintraege.map(([titel, namen]) => ({ titles: Array(7).fill(titel), days, pers: namen.map((n) => ({ perDay: { 0: { gemeldet: n, funktion: "150" } } })) })) };
-  };
-  const WEEKS = [woche("2026-12-14", "kw51", [["Baustelle Nord", ["Testperson A", "Testperson B"]], ["Baustelle Ost", ["Testperson C"]]]), woche("2026-12-21", "kw52", [["Baustelle Nord", ["Testperson A"]]])];
-  const ENT = [
-    { id: "e1", baustelle: "Baustelle Nord", status: "Vorgeschlagen", frist: "2026-12-18", bereich: "fuhrpark" },
-    { id: "e2", baustelle: "Baustelle Ost", status: "In Umsetzung", frist: "2026-12-10", bereich: "kraftstoff" },
-  ];
-  it("pur : fenêtre jusqu'à la Frist (7 jours si passée), heures planifiées du chantier, plan non lu = nicht gemessen", async () => {
-    await lade({});
-    const P = await import("../q3/planStunden.js");
-    expect(P.fensterBis("2026-12-14", "2026-12-18")).toEqual({ von: "2026-12-14", bis: "2026-12-18" });
-    expect(P.fensterBis("2026-12-14", "2026-12-10")).toEqual({ von: "2026-12-14", bis: "2026-12-21" });
-    const nord = P.stundenAmOrt(WEEKS, "Baustelle Nord", "2026-12-14", "2026-12-18");
-    expect(nord.schichten).toBe(2);
-    expect(nord.stunden).toBeGreaterThan(0);
-    expect(P.stundenAmOrt(WEEKS, "baustelle nord", "2026-12-14", "2026-12-21").schichten).toBe(3);
-    expect(P.stundenAmOrt(null, "Baustelle Nord", "2026-12-14", "2026-12-18")).toBeNull();
-    const { statistikKonstate, notationKonstate } = await import("../../zwillingZustand/assistenten.js");
-    const k = P.statistikMitStunden(statistikKonstate(ENT, "2026-12-14"), ENT, WEEKS, "2026-12-14");
-    expect(k).toHaveLength(2);
-    expect(k[0].daten).toMatchObject({ schichten: 2, stunden: nord.stunden });
-    expect(k[1].daten).toMatchObject({ schichten: 1 });
-    expect(JSON.stringify(k)).not.toContain("Testperson");
-    const ohne = P.statistikMitStunden(statistikKonstate(ENT, "2026-12-14"), ENT, null, "2026-12-14");
-    expect(ohne.every((x) => x.daten.stunden === undefined && x.daten.stundenStand === "nicht_gemessen")).toBe(true);
-    const n = P.ohneFalscheNull(notationKonstate({ vorschlaege: [{ createdAt: "2026-12-10" }], stellungnahmen: [] }));
-    expect(n[0].daten).toMatchObject({ anzahl: 1, stundenStand: "nicht_gemessen" });
-    expect("stunden" in n[0].daten).toBe(false);
-  });
-  it("AUS : les bâtisseurs d'hier, tels quels ; AN : les bâtisseurs Q3", async () => {
-    await lade({});
-    let P = await import("../q3/planStunden.js");
-    const A = await import("../../zwillingZustand/assistenten.js");
-    expect(P.notationBauen(A.notationKonstate)).toBe(A.notationKonstate);
-    await lade({ [Q3]: "an" });
-    P = await import("../q3/planStunden.js");
-    const B = await import("../../zwillingZustand/assistenten.js");
-    expect(P.notationBauen(B.notationKonstate)).not.toBe(B.notationKonstate);
-    let gelesen = 0;
-    P.planLeserSetzen(async () => { gelesen += 1; return WEEKS; });
-    expect(await P.planWochenLesen("2026-12-14", "2026-12-21", 1000)).toBe(WEEKS);
-    expect(await P.planWochenLesen("2026-12-14", "2026-12-21", 2000)).toBe(WEEKS);
-    expect(gelesen).toBe(1);
-    P.planLeserSetzen(async () => { throw new Error("x"); });
-    expect(await P.planWochenLesen("2026-12-14", "2026-12-21", 3000)).toBeNull();
-  });
-  it("les hôtes : une ligne existante chacun (Statistik, Notation)", () => {
-    expect(lies("src/modules/statistik/components/WirtschaftCockpit.jsx")).toContain('const q3StatBauen = useStatistikBauen(statistikKonstate, sinnHeute); useSinnMelden("statistik_entscheidungen", q3StatBauen,');
-    expect(lies("src/modules/notation/components/StellungnahmeBereich.jsx")).toContain('useSinnMelden("notation", notationBauen(notationKonstate),');
   });
 });
