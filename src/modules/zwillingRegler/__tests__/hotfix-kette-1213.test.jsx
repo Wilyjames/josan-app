@@ -2,7 +2,7 @@
 //  Z1 · HOTFIX HF1 (13.12.2026) — BANC « KETTE DER STUNDE » SUR LES CHIFFRES EXACTS DE LA CAPTURE DE LA PROD.
 //   ① AUS (les deux clés éteintes) : le rendu est À L'OCTET celui du composant d'avant le hotfix (référence figée
 //      hotfix-kette-1213.aus-gold.json, rendue depuis StundenKette.jsx du commit f42baf4965) — et il montre bien le défaut :
-//      Durchgeführt 0 h, Engpass Durchgeführt, Nachgewiesen 0 h « ohne Verlust », System « in Ordnung ».
+//      Durchgeführt 0 h, Engpass Durchgeführt, Nachgewiesen 0 h « ohne Verlust » (System : « nicht gemessen » depuis le correctif fix1 du 13.12, seul écart re-rendu).
 //   ② fix:stundenkette_wahrheit_1213 : 1.052 / 1.032 / 964,8 inchangés ; plus aucun 0 trompeur ; le goulot est Bestätigt ;
 //      la Lücke = beauftragt − dernier maillon mesuré (87,2 h, jamais plus que beauftragt) ; System « nicht gemessen » ;
 //      file non lue ⇒ aucune condition « in Ordnung » ; les heures bloquées viennent des 4 semaines À VENIR.
@@ -51,7 +51,7 @@ describe("① AUS : à l'octet comme avant le hotfix — et le défaut de la cap
     expect(ansicht(M, datenVon(W.erfasst()))).toBe(GOLD.erfasst);
     expect(r(h(M.StundenKetteAnsicht, { daten: { weeks: null }, heute: W.HEUTE }))).toBe(GOLD.leer);
   });
-  it("le défaut reproduit, chiffre par chiffre : 1.052 / 1.032 −20 / 964,8 −67,2 / 0 h Engpass / 0 h « ohne Verlust » / System in Ordnung", async () => {
+  it("le défaut reproduit, chiffre par chiffre : 1.052 / 1.032 −20 / 964,8 −67,2 / 0 h Engpass / 0 h « ohne Verlust » (System : nicht gemessen depuis fix1)", async () => {
     const M = await lade(BASIS);
     const html = ansicht(M, datenVon());
     expect(glied(html, "beauftragt")).toContain("1.052 h");
@@ -61,7 +61,8 @@ describe("① AUS : à l'octet comme avant le hotfix — et le défaut de la cap
     expect(glied(html, "nachgewiesen")).toMatch(/ 0 h ohne Verlust/);
     expect(text(html)).toContain("Engpass: Durchgeführt");
     expect(text(html)).toContain("gerade eben");
-    expect(text((html.split('data-bedingung="system"')[1] || "").split("</li>")[0])).toContain("in Ordnung");
+    // fusion fix1 (13.12, audit A) : une condition sans règle n'est plus « in Ordnung » même AUS — « nicht gemessen » (référence re-rendue, seul écart)
+    expect(text((html.split('data-bedingung="system"')[1] || "").split("</li>")[0])).toContain("nicht gemessen");
   });
 });
 

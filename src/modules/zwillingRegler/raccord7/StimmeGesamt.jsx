@@ -11,6 +11,7 @@ import { useMemo } from "react";
 import { tt } from "../../../i18n.js";
 import { warumKette } from "../etape5/gesten.js";
 import { stimmeGesamt } from "./stimme.js";
+import { premiumUeberallAn } from "../premium/schalter.js"; import StimmePremium from "../premium/StimmePremium.jsx";   // Z1 D1 (13.12)
 
 const CSS = `
 .zsg{display:flex;flex-direction:column;gap:8px;min-width:0}
@@ -38,6 +39,7 @@ export default function StimmeGesamt({ st = null, onGehZu = null, jetzt = undefi
     : tt(s.ungemessen ? "Noch nicht alles gemessen" : "Bei dir ist alles im grünen Bereich");
   const kette = s.beste ? warumKette(s.beste, { schutz: s.schutz }).slice(1).filter((k) => k.text && k.text !== s.beste.text).slice(0, 2) : [];
   const ziel = s.beste && s.beste.ziel ? s.beste.ziel : null;
+  if (premiumUeberallAn()) return <StimmePremium s={s} gesamt kette={kette} anker="josan-tiroir-zwilling-gesamt" anteil={g && g.gelesen && g.anteil != null ? g.anteil : null} glied={g && g.glied ? g.glied : ""} onBeste={s.beste && ziel && typeof onGehZu === "function" ? () => onGehZu({ view: ziel, anker: s.beste.anker || null }) : null} />;   // Z1 D1 : AUS → la suite, d'hier
   return (
     <section className="jt-zwilling zsg" data-anker="josan-tiroir-zwilling-gesamt" aria-label={tt("Zwilling · deine ganze Liste")}>
       <style>{CSS}</style>

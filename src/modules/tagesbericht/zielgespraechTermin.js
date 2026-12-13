@@ -11,7 +11,7 @@
 //  Pur, sauf `terminFaden` (charge la règle du fil) et `terminVorschlagen` (un appel RPC). Jamais en démo (aucun faux envoi).
 // ============================================================
 import { demoAktiv } from "./repository.js";
-import { tagesberichtZielgespraechTerminAn } from "./schalter.js";
+import { tagesberichtZielgespraechTerminAn } from "./schalter.js"; import { fehlerKlartext } from "../../lib/fehlerKlartext.js";   // N1 (13.12)
 
 export const TERMIN_TITEL = "Gespräch";
 export const TERMIN_ORT_MAX = 60;
@@ -90,7 +90,7 @@ export async function terminVorschlagen({ personId, datum, zeit, ort, id = termi
     const faden = await terminFaden(ich, personId);
     if (!faden) return { fehler: "Kein gemeinsamer Chat-Faden" };
     const { data, error } = await supabase.rpc("dispo_chat_termin_anlegen", { p_faden: faden, p_id: id, p_titel: TERMIN_TITEL, p_beginn: e.beginn, p_ort: e.ort });
-    if (error) return { fehler: error.message || "Termin nicht gesendet" };
+    if (error) return { fehler: (error.message && fehlerKlartext(error)) || "Termin nicht gesendet" };   // N1 : jamais le texte technique brut
     return { ok: true, id: data || id };
   } catch (x) {
     return { fehler: (x && x.message) || "Termin nicht gesendet" };

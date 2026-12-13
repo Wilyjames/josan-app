@@ -18,7 +18,8 @@ import { entscheidungenFuerOhneVeroeffentlichung } from "../../../lib/entscheidu
 import { lektionKurz } from "../../../lib/smart/erfahrungSaetze.js";
 import { useErfahrungLageQuellen } from "../../erfahrung/hooks.js";
 import { raccord7An } from "../raccord7/schalter.js";
-import { R7_GESTEN, schichtBesetzungImpakt, urlaubImpakt, einsaetzeImZeitraum } from "../raccord7/stimme.js";   // Z1 raccordement 7 (13.12) : deux formulaires d'App.jsx, clé zwilling:raccord_7_1213 (AUS : rien)
+import { R7_GESTEN, schichtBesetzungImpakt, urlaubImpakt, einsaetzeImZeitraum } from "../raccord7/stimme.js";
+import { premiumUeberallAn } from "../premium/schalter.js"; import ImpaktPremium from "../premium/ImpaktPremium.jsx";   // Z1 D1 (13.12)   // Z1 raccordement 7 (13.12) : deux formulaires d'App.jsx, clé zwilling:raccord_7_1213 (AUS : rien)
 
 const CSS = `
 .ziv{margin:8px 0 0;border:1px solid var(--linie-weich);border-radius:12px;background:linear-gradient(120deg,color-mix(in oklab,var(--akzent) 5%,var(--flaeche)),var(--flaeche) 60%);color:var(--tinte);min-width:0;box-sizing:border-box}
@@ -79,6 +80,7 @@ export function impaktSatz(i) {
 }
 
 function Karte({ i, lektionen }) {
+  if (premiumUeberallAn()) return <ImpaktPremium i={i} lektionen={lektionen} />;   // Z1 D1 : AUS → la suite, d'hier
   const lehren = (Array.isArray(lektionen) ? lektionen : []).slice(0, 2);
   // Un rang ne se montre que si les options diffèrent vraiment par leur effet : deux options égales ne se classent pas.
   const gestuft = new Set(i.optionen.map((o) => `${o.offeneStunden ?? "?"}|${o.rot || 0}`)).size > 1;

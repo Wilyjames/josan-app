@@ -18,6 +18,10 @@ import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { BUERO_PROFILE } from "../stand.js";
 import { katalogLesen, zeileSetzen, vertretungSetzen, refusText, REFUS_SONST } from "../laden.js";
+import { nurHauptprofilAn, traegerLesen, traegerSetzen, traegerOrdnung, QUELLE } from "../traeger.js";   // Z1 HOTFIX 2 : fix:nur_hauptprofil_1213 (AUS : pas d'onglet)
+import { premiumUeberallAn } from "../premium/schalter.js"; import { VerteilungKartePremium, VerteilungZahlenPremium, VertretungGruppen } from "../premium/VerteilungPremium.jsx";   // Z1 D1 (13.12) : zwilling:premium_ueberall_1213 (AUS : rien d'ici)
+import { ueberallAn } from "../ueberall.js";   // correctif audit 13.12 (zwilling:katalog_ueberall_1213) : la Vertretung proposée
+import { vorschlagFuer, offeneVorschlaege } from "../vertretungVorschlag.js";
 
 export const VR_TITEL = "Verteilung nach Katalog";
 export const VR_SATZ = "Wer welche Entscheidung, Aktion und Meldung der App bekommt — eine Tabelle für alle Module.";
@@ -26,7 +30,8 @@ export const LEITUNG = Object.freeze(["chefin", "master"]);
 const ART = Object.freeze({ entscheidung: "Entscheidung", aktion: "Aktion", meldung: "Meldung" });
 const BEREICH = Object.freeze({ kommunikation: "Kommunikation", ablaeufe: "Abläufe", planung: "Planung", konformitaet: "Konformität",
   leistung: "Leistung", ressourcen: "Ressourcen", terrain: "Terrain", geld: "Geld", zentral: "Zentral" });
-const HERKUNFT = Object.freeze({ inhaberin: "Von der Geschäftsführung gewählt", administrator: "Vom Administrator geändert", vorschlag: "Vorschlag" });
+const HERKUNFT = Object.freeze({ inhaberin: "Entscheidung der Inhaberin", administrator: "Vom Administrator geändert", vorschlag: "Vorschlag" });   // correctif 13.12 (audit A) : la marque se lit sur chaque ligne
+const NUR_INHABERIN = "Entscheidung der Inhaberin: nur die Geschäftsführung kann diese Zeile ändern.";
 const EXTRA = Object.freeze({ mitarbeiter: "Mitarbeitende", sakra: "SAKRA", cockpit: "Ganzes Cockpit" });
 export const profilName = (p) => DROLE_LABEL[p] || EXTRA[p] || p;
 const SEITE = 40;
@@ -117,6 +122,13 @@ const CSS = `
 .zvr-filter .zvr-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1 * var(--tbd-s4));padding-inline:var(--tbd-s4);scroll-padding-inline:var(--tbd-s4)}
 .zvr-filter .zvr-chips::-webkit-scrollbar{display:none}.zvr-filter .zvr-chips>li{flex:none}.zvr-zahlen{gap:var(--tbd-s1) var(--tbd-s4)}}
 .zvr-ueber .zvr-panel:focus,.zvr-ueber .zvr-panel:focus-visible{outline:none !important;box-shadow:var(--tbd-schatten-hoch)}
+.zvr-ueber[data-hf2] .zvr-panel{width:min(2400px,100%);container-type:inline-size;container-name:zvrp}
+@media(min-width:900px){.zvr-ueber[data-hf2] .zvr-panel{width:min(2400px,calc(100% - 48px))}}
+.zvr-ueber[data-hf2] .zvr-vertretung{grid-template-columns:minmax(0,1fr)}
+@container zvrp (min-width:1100px){.zvr-ueber[data-hf2] .zvr-vertretung{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container zvrp (min-width:1700px){.zvr-ueber[data-hf2] .zvr-vertretung{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@container zvrp (min-width:1600px){.zvr-ueber[data-hf2] .zvr-liste{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}}
+@container zvrp (min-width:2200px){.zvr-ueber[data-hf2] .zvr-liste{grid-template-columns:repeat(3,minmax(0,1fr))}}
 `;
 
 const Lupe = () => (
@@ -131,12 +143,15 @@ const Verteiler = () => (
 /** La carte d'entrée (Geschäftsführung, Administrator). `offenStart` : bancs et captures. */
 export function VerteilungKarte({ lesen = katalogLesen, setzen = zeileSetzen, vSetzen = vertretungSetzen, offenStart = false } = {}) {
   const [offen, setOffen] = useState(offenStart);
+  const prem = premiumUeberallAn();   // Z1 D1 : zwilling:premium_ueberall_1213 — AUS : la carte d'hier, même portail (n°301)
   return (
-    <section className="zvr-karte" data-anker="zwilling.verteilung.karte" aria-label={tt(VR_TITEL)}>
+    <section className={prem ? undefined : "zvr-karte"} data-anker="zwilling.verteilung.karte" aria-label={tt(VR_TITEL)}>
       <style>{CSS}</style>
+      {prem ? <VerteilungKartePremium titel={tt(VR_TITEL)} satz={tt("Entscheidungen, Aktionen und Meldungen den Profilen zuordnen — und die Vertretung jedes Profils festlegen.")} oeffnen={() => setOffen(true)} /> : <>
       <span className="zvr-karte-ikon"><Verteiler /></span>
       <div><h3>{tt(VR_TITEL)}</h3><p>{tt("Entscheidungen, Aktionen und Meldungen den Profilen zuordnen — und die Vertretung jedes Profils festlegen.")}</p></div>
       <button type="button" className="zvr-knopf" data-haupt="" data-geste="verteilung-oeffnen" onClick={() => setOffen(true)}>{tt("Verteilung öffnen")}</button>
+      </>}
       {offen && typeof document !== "undefined"
         ? createPortal(<VerteilungPanel lesen={lesen} setzen={setzen} vSetzen={vSetzen} schliessen={() => setOffen(false)} />, document.body) : null}
     </section>
@@ -144,7 +159,8 @@ export function VerteilungKarte({ lesen = katalogLesen, setzen = zeileSetzen, vS
 }
 
 /** Le panneau plein écran. */
-export function VerteilungPanel({ lesen = katalogLesen, setzen = zeileSetzen, vSetzen = vertretungSetzen, schliessen = () => {}, start = null } = {}) {
+export function VerteilungPanel({ lesen = katalogLesen, setzen = zeileSetzen, vSetzen = vertretungSetzen, schliessen = () => {}, start = null,
+  traegerAn = nurHauptprofilAn(), tLesen = traegerLesen, tSetzen = traegerSetzen, tStart = null } = {}) {
   const [daten, setDaten] = useState(start);
   const [tab, setTab] = useState("zeilen");
   const [meldung, setMeldung] = useState(null);
@@ -170,7 +186,7 @@ export function VerteilungPanel({ lesen = katalogLesen, setzen = zeileSetzen, vS
   }), [zeilen]);
 
   return (
-    <div className="tb-modul zvr-ueber" data-design="ja" data-anker="zwilling.verteilung" onMouseDown={(e) => { if (e.target === e.currentTarget) schliessen(); }}>
+    <div className="tb-modul zvr-ueber" data-design="ja" data-anker="zwilling.verteilung" {...(traegerAn ? { "data-hf2": "ja" } : {})} onMouseDown={(e) => { if (e.target === e.currentTarget) schliessen(); }}>
       <style>{CSS}</style>
       <div className="zvr-panel" role="dialog" aria-modal="true" aria-labelledby="zvr-titel" tabIndex={-1} ref={zu}>
         <header className="zvr-kopf">
@@ -180,7 +196,7 @@ export function VerteilungPanel({ lesen = katalogLesen, setzen = zeileSetzen, vS
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
             </button>
           </div>
-          {ok ? (
+          {ok && premiumUeberallAn() ? <VerteilungZahlenPremium zahlen={zahlen} darf={darf} vertretungen={daten.vertretungen || []} /> : ok ? (   /* Z1 D1 : AUS → la ligne d'hier */
             <ul className="zvr-zahlen" aria-label={tt("Überblick")}>
               <li><strong>{zahlen.gesamt}</strong>{tt("Zeilen")}</li>
               <li><strong>{zahlen.inhaberin}</strong>{tt("von der Geschäftsführung gewählt")}</li>
@@ -189,7 +205,7 @@ export function VerteilungPanel({ lesen = katalogLesen, setzen = zeileSetzen, vS
             </ul>
           ) : null}
           <div className="zvr-tabs" role="tablist" aria-label={tt("Bereiche")}>
-            {[["zeilen", "Zeilen"], ["vertretung", "Vertretung"], ["verlauf", "Verlauf"]].map(([k, l]) => (
+            {[["zeilen", "Zeilen"], ...(traegerAn ? [["traeger", "Träger"]] : []), ["vertretung", "Vertretung"], ["verlauf", "Verlauf"]].map(([k, l]) => (
               <button key={k} type="button" role="tab" className="zvr-tab" aria-selected={tab === k} data-tab={k} onClick={() => { setTab(k); setMeldung(null); }}>{tt(l)}</button>
             ))}
           </div>
@@ -203,16 +219,17 @@ export function VerteilungPanel({ lesen = katalogLesen, setzen = zeileSetzen, vS
               <p><button type="button" className="zvr-knopf" onClick={laden}>{tt("Erneut laden")}</button></p>
             </div>
           ) : null}
-          {ok && tab === "zeilen" ? <Zeilen zeilen={zeilen} darf={darf} setzen={setzen} melden={setMeldung} neu={laden} /> : null}
-          {ok && tab === "vertretung" ? <Vertretungen liste={daten.vertretungen || []} darf={darf} vSetzen={vSetzen} melden={setMeldung} neu={laden} /> : null}
+          {ok && tab === "zeilen" ? <Zeilen zeilen={zeilen} darf={darf} chefin={ok && Array.isArray(daten.ich) && daten.ich.includes("chefin")} setzen={setzen} melden={setMeldung} neu={laden} /> : null}
+          {ok && tab === "vertretung" ? (premiumUeberallAn() ? <><p className="zvr-mehr">{tt("Ist an einem Tag niemand des Profils da (Abwesenheit im Tagesbericht), bekommt die Vertretung, was das Profil bekommen hätte.")}</p><VertretungGruppen liste={daten.vertretungen || []} karten={(l) => <Vertretungen liste={l} darf={darf} vSetzen={vSetzen} melden={setMeldung} neu={laden} />} /></> : <Vertretungen liste={daten.vertretungen || []} darf={darf} vSetzen={vSetzen} melden={setMeldung} neu={laden} />) : null}
           {ok && tab === "verlauf" ? <Verlauf liste={daten.verlauf || []} zeilen={zeilen} /> : null}
+          {ok && traegerAn && tab === "traeger" ? <TraegerTab lesen={tLesen} setzen={tSetzen} melden={setMeldung} start={tStart} /> : null}
         </div>
       </div>
     </div>
   );
 }
 
-function Zeilen({ zeilen, darf, setzen, melden, neu }) {
+function Zeilen({ zeilen, darf, chefin = false, setzen, melden, neu }) {
   const [suche, setSuche] = useState("");
   const [art, setArt] = useState("");
   const [bereich, setBereich] = useState("");
@@ -248,7 +265,7 @@ function Zeilen({ zeilen, darf, setzen, melden, neu }) {
       {!gefiltert.length ? <p className="zvr-leer">{tt("Keine Zeile passt zu dieser Suche.")}</p> : null}
       <ul className="zvr-liste">
         {sicht.map((z) => (
-          <Zeile key={z.id} z={z} darf={darf} offen={offen === z.id} oeffnen={() => setOffen(offen === z.id ? null : z.id)}
+          <Zeile key={z.id} z={z} darf={darf} gesperrt={z.herkunft === "inhaberin" && !chefin} offen={offen === z.id} oeffnen={() => setOffen(offen === z.id ? null : z.id)}
             speichern={async (profile, grund) => {
               const r = await setzen({ id: z.id, profile, grund });
               if (r && r.fehler) { melden({ fehler: true, text: tt(refusText(r)) }); return false; }
@@ -265,7 +282,7 @@ function Zeilen({ zeilen, darf, setzen, melden, neu }) {
   );
 }
 
-function Zeile({ z, darf, offen, oeffnen, speichern }) {
+function Zeile({ z, darf, gesperrt = false, offen, oeffnen, speichern }) {
   const [wahl, setWahl] = useState(() => new Set(z.v));
   const [grund, setGrund] = useState("");
   const [laeuft, setLaeuft] = useState(false);
@@ -282,15 +299,15 @@ function Zeile({ z, darf, offen, oeffnen, speichern }) {
     <li className="zvr-zeile" data-zeile={z.id} {...(offen ? { "data-offen": "" } : {})}>
       <div className="zvr-zeile-oben">
         <span className="zvr-marke" data-art={z.art}>{tt(ART[z.art] || z.art)}</span>
-        {z.herkunft !== "vorschlag" ? <span className="zvr-marke" data-herkunft={z.herkunft}>{tt(HERKUNFT[z.herkunft])}</span> : null}
+        {HERKUNFT[z.herkunft] ? <span className="zvr-marke" data-herkunft={z.herkunft}>{tt(HERKUNFT[z.herkunft])}</span> : null}
         <span className="zvr-wo" title={`${BEREICH[z.d] || z.d} · ${z.b || z.m}`}>{BEREICH[z.d] || z.d} · {z.b || z.m}</span>
       </div>
       <h4>{z.e}</h4>
       <div className="zvr-zeile-unten">
         <ul className="zvr-profile" aria-label={tt("Bekommt")}>{z.v.map((p) => <li key={p}>{tt(profilName(p))}</li>)}</ul>
-        {darf ? <button type="button" className="zvr-knopf" aria-expanded={offen} data-geste="zeile-aendern" onClick={oeffnen}>{tt(offen ? "Schließen" : "Ändern")}</button> : null}
+        {darf ? <button type="button" className="zvr-knopf" aria-expanded={offen && !gesperrt} data-geste="zeile-aendern" onClick={gesperrt ? undefined : oeffnen} disabled={gesperrt} title={gesperrt ? tt(NUR_INHABERIN) : undefined}>{tt(offen && !gesperrt ? "Schließen" : "Ändern")}</button> : null}
       </div>
-      {offen ? (
+      {offen && !gesperrt ? (
         <div className="zvr-editor">
           <ul className="zvr-chips" aria-label={tt("Profile")}>
             <li><button type="button" className="zvr-chip" aria-pressed={cockpit} onClick={() => kippen("cockpit")}>{tt(EXTRA.cockpit)}</button></li>
@@ -313,9 +330,46 @@ function Zeile({ z, darf, offen, oeffnen, speichern }) {
   );
 }
 
-function Vertretungen({ liste, darf, vSetzen, melden, neu }) {
+// Correctif audit (13.12, clé zwilling:katalog_ueberall_1213) : la feuille de la proposition, rendue SEULEMENT clé
+// allumée (clé éteinte, la feuille d'hier reste au caractère près).
+const CSS_VORSCHLAG = `
+.zvr-vorschlag-kopf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--tbd-s3);padding:var(--tbd-s4);border:1px solid color-mix(in oklab,var(--tbd-gold) 45%,var(--tbd-line-weich));border-radius:var(--tbd-r-l);background:linear-gradient(135deg,color-mix(in oklab,var(--tbd-gold) 9%,var(--tbd-card)),var(--tbd-card) 70%);min-width:0}
+.zvr-vorschlag-kopf p{margin:0;flex:1 1 260px;min-width:0;font-size:var(--tbd-t-sm);line-height:1.45;color:var(--tbd-body)}
+.zvr-vorschlag-kopf strong{color:var(--tbd-ink)}
+.zvr-kennzahlen{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--tbd-s3);margin:0;padding:0;list-style:none;min-width:0}
+.zvr-kennzahl{display:flex;flex-direction:column;gap:2px;padding:var(--tbd-s3) var(--tbd-s4);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-l);background:var(--tbd-card);min-width:0}
+.zvr-kennzahl b{font-size:var(--fs-4xl);line-height:1.1;font-weight:700;letter-spacing:-.02em;color:var(--tbd-ink);font-variant-numeric:tabular-nums}
+.zvr-kennzahl small{font-size:var(--tbd-t-sm);font-weight:600;color:var(--tbd-muted)}
+.zvr-kennzahl span{font-size:var(--tbd-t-xs);font-weight:600;color:var(--tbd-muted);overflow-wrap:anywhere}
+.zvr-kennzahl[data-ton=vorschlag]{border-color:color-mix(in oklab,var(--tbd-gold) 50%,var(--tbd-line-weich));background:color-mix(in oklab,var(--tbd-gold) 8%,var(--tbd-card))}
+.zvr-kennzahl[data-ton=vorschlag] b{color:var(--tbd-gold-tief)}
+.zvr-kennzahl[data-ton=frei] b{color:var(--tbd-gefahr)}
+@media(max-width:640px){.zvr-kennzahlen{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--tbd-s2)}.zvr-kennzahl b{font-size:var(--fs-3xl)}}
+.zvr-marke[data-ton=vorschlag]{background:var(--tbd-gold-blass);border-color:transparent;color:var(--tbd-gold-tief)}
+.zvr-v-vorschlag{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--tbd-s2);padding:var(--tbd-s2) var(--tbd-s3);border:1px dashed color-mix(in oklab,var(--tbd-gold) 55%,var(--tbd-line));border-radius:var(--tbd-r);background:color-mix(in oklab,var(--tbd-gold) 5%,var(--tbd-card));min-width:0}
+.zvr-v-vorschlag span{min-width:0;font-size:var(--tbd-t-sm);color:var(--tbd-body);overflow-wrap:anywhere}
+.zvr-v-vorschlag b{color:var(--tbd-ink)}
+@media(max-width:640px){.zvr-vorschlag-kopf>.zvr-knopf,.zvr-v-vorschlag>.zvr-knopf{flex:1 1 100%}}
+`;
+
+export function Vertretungen({ liste, darf, vSetzen, melden, neu }) {
   const [offen, setOffen] = useState(null);
   const [laeuft, setLaeuft] = useState(false);
+  const vor = ueberallAn();
+  const offeneV = vor ? offeneVorschlaege(liste) : [];
+  const alleUebernehmen = async () => {
+    setLaeuft(true);
+    try {
+      let n = 0;
+      for (const x of offeneV) {
+        const r = await vSetzen({ profil: x.profil, vertretung: x.vorschlag });
+        if (r && r.fehler) { melden({ fehler: true, text: tt(refusText(r)) }); await neu(); return; }
+        n += 1;
+      }
+      melden({ fehler: false, text: `${tt("Vorschläge übernommen")}: ${n}` });
+      setOffen(null); await neu();
+    } finally { setLaeuft(false); }
+  };
   const setze = async (profil, v) => {
     setLaeuft(true);
     try {
@@ -327,7 +381,22 @@ function Vertretungen({ liste, darf, vSetzen, melden, neu }) {
   };
   return (
     <>
-      <p className="zvr-mehr">{tt("Ist an einem Tag niemand des Profils da (Abwesenheit im Tagesbericht), bekommt die Vertretung, was das Profil bekommen hätte.")}</p>
+      {vor ? <style>{CSS_VORSCHLAG}</style> : null}
+      <p className="zvr-mehr">{tt(vor ? "Ist an einem Tag niemand des Profils da (Abwesenheit im Tagesbericht oder genehmigte Abwesenheit), bekommt die Vertretung, was das Profil bekommen hätte. Der Grund einer Abwesenheit wird nie gezeigt." : "Ist an einem Tag niemand des Profils da (Abwesenheit im Tagesbericht), bekommt die Vertretung, was das Profil bekommen hätte.")}</p>
+      {vor ? (
+        <ul className="zvr-kennzahlen" aria-label={tt("Vertretung auf einen Blick")} data-anker="zwilling.verteilung.kennzahlen">
+          <li className="zvr-kennzahl"><b>{liste.filter((x) => x.vertretung).length}<small> / {liste.length}</small></b><span>{tt("Profile mit Vertretung")}</span></li>
+          <li className="zvr-kennzahl" data-ton="vorschlag"><b>{offeneV.length}</b><span>{tt(offeneV.length === 1 ? "Vorschlag offen" : "Vorschläge offen")}</span></li>
+          <li className="zvr-kennzahl"><b>{liste.filter((x) => x.abwesend).length}</b><span>{tt("heute abwesend")}</span></li>
+          <li className="zvr-kennzahl" {...(liste.some((x) => x.abwesend && !x.vertretung) ? { "data-ton": "frei" } : {})}><b>{liste.filter((x) => x.abwesend && !x.vertretung).length}</b><span>{tt("abwesend ohne Vertretung")}</span></li>
+        </ul>
+      ) : null}
+      {vor && offeneV.length ? (
+        <div className="zvr-vorschlag-kopf" data-anker="zwilling.verteilung.vorschlag">
+          <p><strong>{offeneV.length} {tt(offeneV.length === 1 ? "Vorschlag" : "Vorschläge")}</strong> — {tt("für Profile ohne Vertretung: das Nachbarprofil desselben Bereichs. Gespeichert wird erst nach Bestätigung.")}</p>
+          {darf ? <button type="button" className="zvr-knopf" data-haupt="" data-geste="vorschlaege-uebernehmen" disabled={laeuft} title={laeuft ? tt("Wird gespeichert …") : undefined} onClick={alleUebernehmen}>{tt("Alle Vorschläge übernehmen")}</button> : null}
+        </div>
+      ) : null}
       <ul className="zvr-vertretung">
         {liste.map((x) => (
           <li key={x.profil} className="zvr-v-karte" data-vertretung-profil={x.profil}>
@@ -340,6 +409,12 @@ function Vertretungen({ liste, darf, vSetzen, melden, neu }) {
               </span>
             </div>
             <p className="zvr-v-wahl">{tt("Vertretung")}: <b>{x.vertretung ? tt(profilName(x.vertretung)) : tt("keine")}</b></p>
+            {vor && vorschlagFuer(x) ? (
+              <div className="zvr-v-vorschlag" data-vorschlag={vorschlagFuer(x)}>
+                <span><span className="zvr-marke" data-ton="vorschlag">{tt("Vorschlag")}</span> <b>{tt(profilName(vorschlagFuer(x)))}</b></span>
+                {darf ? <button type="button" className="zvr-knopf" data-geste="vorschlag-uebernehmen" disabled={laeuft} title={laeuft ? tt("Wird gespeichert …") : undefined} onClick={() => setze(x.profil, vorschlagFuer(x))}>{tt("Übernehmen")}</button> : null}
+              </div>
+            ) : null}
             {darf ? (
               offen === x.profil ? (
                 <ul className="zvr-chips" aria-label={tt("Vertretung wählen")}>
@@ -378,6 +453,114 @@ function Verlauf({ liste, zeilen }) {
         </li>
       ))}
     </ul>
+  );
+}
+
+// ------------------------------------------------------------
+//  Z1 HOTFIX 2 (13.12.2026) — L'ONGLET « TRÄGER » (clé fix:nur_hauptprofil_1213 ; AUS : jamais rendu). Ici, à côté de la
+//  feuille zvr-* qu'il emploie. Pour chaque profil : qui le porte, d'où (von der Inhaberin gewählt / Hauptprofil / über
+//  Zweitprofil), l'alerte « Ohne Hauptträger » (ces profils en tête, un bandeau les nomme) ; la Leitung choisit les comptes
+//  par puces (jamais un <select>) ; « Wahl aufheben » rend le profil à la règle du profil principal. Le serveur juge tout.
+// ------------------------------------------------------------
+const TON = Object.freeze({ inhaberin: { "data-herkunft": "inhaberin" }, haupt: { "data-art": "aktion" }, neben: { "data-art": "entscheidung" }, ohne: { "data-ton": "frei" } });
+
+export function TraegerTab({ lesen = traegerLesen, setzen = traegerSetzen, melden = () => {}, start = null } = {}) {
+  const [daten, setDaten] = useState(start);
+  const [offen, setOffen] = useState(null);
+  const [wahl, setWahl] = useState(() => new Set());
+  const [laeuft, setLaeuft] = useState(false);
+  const laden = useCallback(async () => { const r = await lesen(); setDaten(r); return r; }, [lesen]);
+  useEffect(() => {
+    if (start) return undefined;
+    let lebt = true;
+    lesen().then((r) => { if (lebt) setDaten(r); });
+    return () => { lebt = false; };
+  }, [lesen, start]);
+
+  const ok = daten && !daten.fehler;
+  const darf = ok && daten.darf_regeln === true;
+  const namen = useMemo(() => new Map((ok ? daten.konten : []).map((k) => [k.id, k.name || tt("Konto")])), [ok, daten]);
+  const profile = ok ? traegerOrdnung(daten.profile) : [];
+  const ohne = profile.filter((p) => p.quelle === "ohne");
+  const gewaehlt = profile.filter((p) => p.quelle === "inhaberin").length;
+
+  if (!daten) return <p className="zvr-leer" role="status">{tt("Wird geladen …")}</p>;
+  if (!ok) {
+    return (
+      <div className="zvr-leer">
+        <p className="zvr-meldung" data-ton="fehler" role="alert">{tt("Die Träger konnten nicht gelesen werden.")}</p>
+        <p><button type="button" className="zvr-knopf" onClick={laden}>{tt("Erneut laden")}</button></p>
+      </div>
+    );
+  }
+
+  const oeffnen = (p) => { setOffen(p.profil); setWahl(new Set(p.gewaehlt.map((g) => g.konto))); };
+  const speichern = async (profil, konten) => {
+    setLaeuft(true);
+    try {
+      const r = await setzen({ profil, konten });
+      if (r && r.fehler) { melden({ fehler: true, text: tt(refusText(r)) }); return; }
+      melden({ fehler: false, text: konten.length ? `${tt("Träger gespeichert")}: ${tt(profilName(profil))}` : `${tt("Wahl aufgehoben")}: ${tt(profilName(profil))}` });
+      setOffen(null); await laden();
+    } finally { setLaeuft(false); }
+  };
+
+  return (
+    <>
+      {ohne.length ? (
+        <p className="zvr-meldung" data-ton="fehler" role="alert" data-anker="zwilling.traeger.ohne">
+          <b>{ohne.length} {tt(ohne.length === 1 ? "Profil ohne Hauptträger" : "Profile ohne Hauptträger")}:</b> {ohne.map((p) => tt(profilName(p.profil))).join(", ")}.
+          {" "}{tt("Ihre Aufgaben bleiben beim Profil, bis jemand gewählt ist.")}
+        </p>
+      ) : (
+        <p className="zvr-meldung" data-ton="ok" role="status">{tt("Jedes Profil hat einen Träger.")}</p>
+      )}
+      <ul className="zvr-zahlen" aria-label={tt("Träger")}>
+        <li><strong>{profile.length}</strong>{tt("Profile")}</li>
+        <li><strong>{gewaehlt}</strong>{tt("von der Inhaberin gewählt")}</li>
+        <li><strong>{ohne.length}</strong>{tt("ohne Hauptträger")}</li>
+      </ul>
+      <p className="zvr-mehr">{tt("Aufgaben gehen nur an das Hauptprofil eines Kontos. Hat ein Profil niemanden als Hauptprofil, tragen es die Konten mit diesem Zweitprofil — außer Geschäftsführung und Administrator. Eine Wahl der Inhaberin geht immer vor.")}</p>
+      <ul className="zvr-vertretung" data-anker="zwilling.traeger">
+        {profile.map((p) => (
+          <li key={p.profil} className="zvr-v-karte" data-traeger-profil={p.profil} data-quelle={p.quelle}>
+            <div className="zvr-v-kopf">
+              <strong>{tt(profilName(p.profil))}</strong>
+              <span className="zvr-v-stand"><span className="zvr-marke" {...TON[p.quelle]}>{tt(QUELLE[p.quelle] || p.quelle)}</span></span>
+            </div>
+            {p.konten.length ? (
+              <ul className="zvr-profile" aria-label={tt("Träger")}>{p.konten.map((k) => <li key={k}>{namen.get(k) || tt("Konto")}</li>)}</ul>
+            ) : (
+              <p className="zvr-v-wahl">{tt("Niemand trägt dieses Profil.")}</p>
+            )}
+            <p className="zvr-mehr">{p.haupt} {tt("mit Hauptprofil")} · {p.neben} {tt("mit Zweitprofil")}</p>
+            {darf ? (
+              offen === p.profil ? (
+                <div className="zvr-editor">
+                  <ul className="zvr-chips" aria-label={tt("Träger wählen")}>
+                    {daten.konten.map((k) => (
+                      <li key={k.id}><button type="button" className="zvr-chip" aria-pressed={wahl.has(k.id)} disabled={laeuft}
+                        onClick={() => { const n = new Set(wahl); if (n.has(k.id)) n.delete(k.id); else n.add(k.id); setWahl(n); }}>
+                        {k.name || tt("Konto")} <small>{tt(profilName(k.drole))}</small></button></li>
+                    ))}
+                  </ul>
+                  <div className="zvr-reihe">
+                    <button type="button" className="zvr-knopf" disabled={laeuft} onClick={() => setOffen(null)}>{tt("Abbrechen")}</button>
+                    {p.gewaehlt.length ? <button type="button" className="zvr-knopf" disabled={laeuft} data-geste="traeger-aufheben" onClick={() => speichern(p.profil, [])}>{tt("Wahl aufheben")}</button> : null}
+                    <button type="button" className="zvr-knopf" data-haupt="" data-geste="traeger-speichern" disabled={laeuft || !wahl.size}
+                      title={!wahl.size ? tt("Mindestens ein Konto wählen.") : undefined} onClick={() => speichern(p.profil, [...wahl])}>{tt(laeuft ? "Wird gespeichert …" : "Speichern")}</button>
+                  </div>
+                </div>
+              ) : (
+                <div className="zvr-reihe" style={{ justifyContent: "flex-start" }}>
+                  <button type="button" className="zvr-knopf" {...(p.quelle === "ohne" ? { "data-haupt": "" } : {})} data-geste="traeger-waehlen" onClick={() => oeffnen(p)}>{tt("Träger wählen")}</button>
+                </div>
+              )
+            ) : null}
+          </li>
+        ))}
+      </ul>
+    </>
   );
 }
 

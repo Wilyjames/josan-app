@@ -74,9 +74,14 @@ Josan voll d'aujourd'hui, au caractère près (banc : 4 profils × 20 questions 
 - Banc : `src/lib/assistent/wissen/__tests__/voll-handeln-1213.test.js` (la base d'aujourd'hui s'extrait par `git archive <base> src` dans `$Z1_BASE`, défaut `/dev/shm/z1tmp/base/src`).
 - Scène : `src/modules/assistent/__tests__/browser/josan-voll.html?voll=1` (portes du Regler inventées : `josan-voll-regler.js`).
 
-## Limite connue
+## J3 (13.12.2026) — les trois manques levés
 
-Les lignes 8636d4653c, 7b889101aa, 5cea2bb215 et b1feaac1e1 n'ont aucun niveau réglé : niveau 2. Clé allumée, « Erinnern », « Nachricht senden », « Verfügbarkeit fragen », « Im Plan schreiben » et « Unterkunft entscheiden » sont donc seulement PRÉPARÉS tant que la Geschäftsführung ne les met pas au niveau 3. Le serveur exige pour cela 10 exécutions mesurées en 28 jours (`zwilling_autonomie_messung`), et rien n'écrit encore cette mesure pour les Aufträge de Josan.
+1. **Chaque « Ja » est mesuré.** Après chaque « Ja » exécuté, le livre des ordres (`auftragAusfuehren`, crochet d'une ligne) appelle la porte `jaMessen` (`vollHandelnTueren.js`, offerte seulement sous la clé) → RPC `zwilling_josan_ja_messen(auftrag, lauf, ausgang, vorbereitet)` (migration `20261213153000_josan_voll_messung_baustelle.sql`). Issues : `ausgefuehrt` (réussi), `abgebrochen` (une étape a refusé ou échoué : compte en erreur), `korrigiert` (l'humain demande « Rückgängig » : crochet d'une ligne dans `rueckgaengigAusfuehren`). Le serveur déduit la ligne du catalogue de l'Auftrag, juge le droit (bureau ; compte actif pour Tankbeleg/Antrag), compte un fait une fois (journal `zwilling_josan_ja`, RLS, nie löschen) et écrit `zwilling_autonomie_messung`. Le « Ja » d'une préparation (niveau 2) se mesure aussi, marqué `vorbereitet`.
+   **La montée n'est jamais automatique** : la mesure ne touche pas `zwilling_autonomie`. Après 10 « Ja » réussis (≤ 10 % corrigés ou annulés) en 28 jours, la ligne PEUT passer au niveau 3 ; c'est la Geschäftsführung qui le pose dans le Regler (`zwilling_autonomie_setzen`, inchangé). Banc PGlite : `src/modules/assistent/__tests__/j3-ja-messung-baustelle-pglite.test.js`.
+2. **Le simulateur connaît les Baustellen.** Sorte `baustelle_stopp` dans `zwilling_szenario_vorschau` / `zwilling_szenario_speichern` : l'appareil apporte des nombres (heures beauftragt/geplant et Schichten sur 4 semaines, personnes libérées, LV = numéros de commande du plan, Unterkunft liée, Fahrzeuge libérés ; aucun nom de personne), le serveur les borne et calcule les profils touchés sur le catalogue. « Als Szenario speichern » après « Ja » : toujours en **Übung** (le serveur refuse l'Entwurf, 0A000) — un stopp se décide dans le plan.
+3. **Une personne nommée qui fait défaut** (« Was wäre, wenn <Name> ausfällt? ») : ses heures du plan sur 4 semaines, les Schichten à couvrir (jour, Baustelle, Funktion), la proposition de la semaine (`wasWaereWenn`) en une ligne, le geste « Ersatz suchen ». Aucun motif, aucune donnée de santé. Sans la vue « plan » (Mitarbeiter), la question reste à FACH.SIMULATION.
+
+Inverse : `supabase/rollback/20261213153000_josan_voll_messung_baustelle_inverse.sql` (portes fermées, textes d'hier, contrainte resserrée NOT VALID ; rien n'est effacé).
 
 ## Retour
 
