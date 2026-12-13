@@ -24,7 +24,7 @@ export function ausfaelleAusAbgleich(week, faelle) {
     if (!f || f.schichtKey == null || f.day == null) continue;
     const tag = isoDay(dayDate(week.monday, f.day));
     if (!tag) continue;
-    const schichtRef = kurzHash(`${week.tag}|${f.day}|${f.schichtKey}`);
+    const schichtRef = kurzHash((objektSchluesselAn() && schichtKetteAusAbgleich(week.tag, f.schichtKey, f.day)) || `${week.tag}|${f.day}|${f.schichtKey}`);   // Z1 N3 339 (2) : AN → clé t7
     if (gesehen.has(schichtRef)) continue;   // deux absences sur la même Schicht : UN fait
     gesehen.add(schichtRef);
     out.push({ schichtRef, tag, handelt: "einsatzleiter" });
@@ -81,3 +81,4 @@ export async function ausfallBrueckeLaden() {
   GEWOLLT = true;
   return REPO ? ausfallBrueckeSetzen(REPO) : false;
 }
+import { objektSchluesselAn, schichtKetteAusAbgleich } from "./objektSchluessel1213.js";   // Z1 N3 (13.12) ligne 339 (2) — AUS : la clé d'hier
