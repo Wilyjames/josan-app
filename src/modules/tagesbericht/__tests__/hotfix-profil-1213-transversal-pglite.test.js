@@ -29,6 +29,9 @@ const lies = (f) => fs.readFileSync(path.join(CWD, f), "utf8");
 const MIGRATION = "20261213670000_zwilling_nur_hauptprofil_glocke.sql";
 const MIG = lies(`supabase/migrations/${MIGRATION}`);
 const INV = lies(`supabase/rollback/${MIGRATION.replace(".sql", "_inverse.sql")}`);
+const KANAELE = "20261213670100_zwilling_nur_hauptprofil_kanaele.sql";   // décision Z1 (13.12) : les canaux suivent aussi la clé
+const MIG_K = lies(`supabase/migrations/${KANAELE}`);
+const INV_K = lies(`supabase/rollback/${KANAELE.replace(".sql", "_inverse.sql")}`);
 const FIX = "fix:nur_hauptprofil_1213";
 const AB = "20261213121300";
 
@@ -50,6 +53,7 @@ const DROLES_ERLAUBT = {
   zwilling_traeger_lesen: "l'écran Träger : montre combien de comptes ont le profil en secondaire (lecture, aucune distribution)",
   zwilling_profil_konten: "branche AUS (corps d'hier) ; AN : zwilling_hp_konten",
   glocke_empfaenger: "branche AUS (corps d'hier) ; AN : zwilling_hp_konten pour « dispo:<profil du bureau> »",
+  eigene_meldungs_kanaele: "branche AUS, profils hors bureau ou résolus à personne (comme hier) ; AN : zwilling_hp_konto_profile",
 };
 const DROLE_GLEICH_ERLAUBT = {
   ...DROLES_ERLAUBT,
@@ -97,7 +101,7 @@ describe("① garde statique : aucune distribution neuve par l'addition des drol
     const fehler = [];
     for (const f of F.filter((x) => /\bdroles\b/.test(x.body))) {
       if (!DROLES_ERLAUBT[f.name]) fehler.push(`${f.datei} · ${f.name} lit droles (distribution neuve ? elle doit suivre zwilling_hp_traeger)`);
-      else if (["zwilling_profil_konten", "glocke_empfaenger"].includes(f.name) && !MIT_SCHALTER.test(f.body)) fehler.push(`${f.datei} · ${f.name} sans la clé`);
+      else if (["zwilling_profil_konten", "glocke_empfaenger", "eigene_meldungs_kanaele"].includes(f.name) && !MIT_SCHALTER.test(f.body)) fehler.push(`${f.datei} · ${f.name} sans la clé`);
     }
     expect(fehler).toEqual([]);
   });
@@ -159,6 +163,8 @@ const schalter = (o) => q(`insert into public.app_config (key, value) values ('r
   on conflict (key) do update set value = public.app_config.value || excluded.value`, [J(o)]);
 const ohne = (k) => q("update public.app_config set value = value - $1 where key = 'read_from'", [k]);
 const glocke = async (an) => (await q("select coalesce(array_agg(g order by g), '{}') r from public.glocke_empfaenger($1) g", [an]))[0].r;
+const kanaele = async (k) => { const r = await als(k, "select public.eigene_meldungs_kanaele() r"); return Array.isArray(r) ? [...r].sort() : r; };
+const dispo = (liste) => liste.filter((x) => x.startsWith("dispo:")).map((x) => x.slice(6)).sort();
 const arr = async (fn, p) => (await q(`select coalesce((select array_agg(x order by x) from unnest(public.${fn}($1)) x), '{}') r`, [p]))[0].r;
 
 const ADRESSEN = [...ALLE.map((p) => `dispo:${p}`), "dispo", "dispo:mitarbeiter", "ma:*", "konto:" + "00000000-0000-4000-8000-000044440001", "dispo:"];
@@ -166,12 +172,13 @@ async function aufnahme() {
   const out = {};
   for (const a of ADRESSEN) out[`glocke:${a}`] = await glocke(a);
   for (const p of ALLE) out[`haupt:${p}`] = await arr("zwilling_hauptprofil_konten", p);
+  for (const n of NAMEN) out[`kanaele:${n}`] = await kanaele(n);
   return out;
 }
 
 let VORHER;
 beforeAll(async () => {
-  W = await weltAufbauen({ ohne: [MIGRATION] });
+  W = await weltAufbauen({ ohne: [MIGRATION, KANAELE] });
   await q("update public.profiles set aktiv = false where id = any ($1::uuid[])", [DROLES.map((d) => KONTEN[d].sub)]);
   for (const n of NAMEN) {
     await q("insert into auth.users (id, email) values ($1, $2)", [PROD[n].sub, `${n}@hf2t.test`]);
@@ -181,11 +188,12 @@ beforeAll(async () => {
   await schalter({ "zwilling:katalog_verteilung_1213": "an", "zwilling:regler_1213": "an" });
   VORHER = await aufnahme();
   await W.exec(MIG);
+  await W.exec(MIG_K);
 }, 900000);
 afterAll(async () => { if (W) await W.close(); });
 
 describe("② clé AUS : à l'octet ; l'addition d'hier = 69", () => {
-  it("absente puis « aus » : glocke_empfaenger (toutes adresses) et zwilling_hauptprofil_konten identiques", async () => {
+  it("absente puis « aus » : glocke_empfaenger (toutes adresses), zwilling_hauptprofil_konten, canaux des 20 comptes identiques", async () => {
     await ohne(FIX);
     expect(await aufnahme()).toEqual(VORHER);
     await schalter({ [FIX]: "aus" });
@@ -197,6 +205,7 @@ describe("② clé AUS : à l'octet ; l'addition d'hier = 69", () => {
     for (const p of ALLE) n += (await arr("zwilling_profil_konten", p)).length;
     expect(n).toBe(69);
     for (const p of ALLE) expect(wer(VORHER[`glocke:dispo:${p}`])).toContain("master1");
+    expect(dispo(VORHER["kanaele:master1"])).toEqual([...ALLE].sort());   // hier : les 15 canaux du maître
   });
 });
 
@@ -236,6 +245,33 @@ describe("② clé AN : toute distribution par profil = le Träger résolu (somm
     for (const p of ALLE) if (wer(await glocke(`dispo:${p}`)).includes("master1")) bei.push(p);
     expect(bei).toEqual(["master", "unterkunft"]);
   });
+  it("canaux (lignes SANS destinataire, policy de Q7) : « dispo:<p> » seulement si je suis le Träger résolu de p, ou si p est résolu à personne", async () => {
+    const unbesetzt = [];
+    for (const p of ALLE) if ((await arr("zwilling_hp_konten", p)).length === 0) unbesetzt.push(p);
+    expect(unbesetzt).toEqual(["unterkunft"]);
+    for (const n of NAMEN) {
+      const soll = [];
+      for (const p of ALLE) {
+        const hp = await arr("zwilling_hp_konten", p);
+        if (hp.includes(sub(n)) || (hp.length === 0 && dispo(VORHER[`kanaele:${n}`]).includes(p))) soll.push(p);
+      }
+      const jetzt = await kanaele(n);
+      expect(dispo(jetzt), n).toEqual(soll.sort());
+      expect(jetzt.filter((x) => !x.startsWith("dispo:")), n).toEqual(VORHER[`kanaele:${n}`].filter((x) => !x.startsWith("dispo:")));
+    }
+    expect(dispo(await kanaele("master1"))).toEqual(["master", "unterkunft"]);   // hier : 15
+    expect(dispo(await kanaele("material2"))).toEqual(["fuhrpark", "kraftstoff", "material"]);
+    expect(dispo(await kanaele("master2"))).toEqual(["master", "statistiker"]);   // le choix de la propriétaire
+  });
+  it("une ligne SANS destinataire à dispo:fuhrpark : lue par ses Träger résolus, plus par le maître", async () => {
+    await q("insert into public.notifications (an, quelle_id, typ, titel) values ('dispo:fuhrpark', 'hf2t:kanal:1', 'nachricht', 'Test')");
+    const sieht = async (k) => als(k, "select count(*)::int r from public.notifications where quelle_id = 'hf2t:kanal:1'");
+    expect(await sieht("material1")).toBe(1);
+    expect(await sieht("master1")).toBe(0);
+    await ohne(FIX);
+    expect(await sieht("master1")).toBe(1);   // AUS : comme hier
+    await schalter({ [FIX]: "an" });
+  });
   it("les autres adresses (dispo, ma:*, konto:, dispo:mitarbeiter) : inchangées", async () => {
     for (const a of ["dispo", "dispo:mitarbeiter", "ma:*", "konto:00000000-0000-4000-8000-000044440001", "dispo:"]) expect(await glocke(a), a).toEqual(VORHER[`glocke:${a}`]);
   });
@@ -251,6 +287,7 @@ describe("② clé AN : toute distribution par profil = le Träger résolu (somm
 describe("③ inverse", () => {
   it("rend les corps d'hier (clé AN sans effet ensuite)", async () => {
     await W.exec(INV);
+    await W.exec(INV_K);
     expect(await aufnahme()).toEqual(VORHER);
     const inv = INV.split("\n").filter((l) => !l.trim().startsWith("--")).join("\n");
     expect(inv).not.toMatch(/\bdelete\s+from\b|\b(drop|truncate)\b/i);
