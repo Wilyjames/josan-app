@@ -81,6 +81,14 @@ async function alleWochen() {
 export async function messungLesen(profil, { heute = null, lv = null, porten = messungPorten(), wochen = alleWochen } = {}) {
   const r = await porten.lesen();
   const lokal = {};
+  if (profil === "projektmanager" && lv && Array.isArray(lv.projekte)) {
+    try {
+      const logik = await import("../../projekte/logic.js");
+      const weeks = await wochen();
+      const m = ausserLvMessen(lv.projekte, { weeks, nachtraege: Array.isArray(lv.nachtraege) ? lv.nachtraege : [], heute, logik });
+      if (m) lokal.ausser_lv = m;
+    } catch { /* la source manque : « nicht gemessen » */ }
+  }
   if (profil === "master") {
     try { const mod = await import("./schalterManifest.json"); const m = schalterFicheMessen(mod.default || mod); if (m) lokal.schalter_fiche = m; } catch { /* idem */ }
   }
