@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-12-11T01:42:44.044Z",
+ "erzeugtAm": "2026-12-13T08:57:12.926Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -24,13 +24,13 @@
   ]
  },
  "summe": {
-  "liens": 6855,
+  "liens": 6862,
   "joursEcrits": 28,
   "joursAttendus": 21,
   "gestes": 8118,
-  "gestesPorteurs": 6064,
-  "liensOuverts": 6855,
-  "liensFermes": 973,
+  "gestesPorteurs": 6067,
+  "liensOuverts": 6862,
+  "liensFermes": 980,
   "liensSansGeste": 0,
   "portesSansGeste": 0,
   "portesEcriture": 619,
@@ -502,7 +502,9 @@
      "tor": "projektierungRepository.loeschen",
      "akteur": "einsatzleiter",
      "deckt": [
+      "lien:projektierungRepository.loeschen>kv:projektierung:dossier:*",
       "lien:projektierungRepository.loeschen>kv:state:eventlog",
+      "lien:projektierungRepository.loeschen>kv:state:projektierung_index",
       "lien:projektierungRepository.loeschen>lokal:verlauf:offen",
       "lien:projektierungRepository.loeschen>tabelle:app_state",
       "lien:projektierungRepository.loeschen>tabelle:event_log",
@@ -519,6 +521,7 @@
      "akteur": "einsatzleiter",
      "deckt": [
       "lien:projektierungRepository.regelwerkSpeichern>kv:state:eventlog",
+      "lien:projektierungRepository.regelwerkSpeichern>kv:state:projektierung_regelwerk",
       "lien:projektierungRepository.regelwerkSpeichern>lokal:verlauf:offen",
       "lien:projektierungRepository.regelwerkSpeichern>tabelle:app_state",
       "lien:projektierungRepository.regelwerkSpeichern>tabelle:event_log",
@@ -535,6 +538,7 @@
      "akteur": "einsatzleiter",
      "deckt": [
       "lien:projektierungRepository.regelwerkZuruecksetzen>kv:state:eventlog",
+      "lien:projektierungRepository.regelwerkZuruecksetzen>kv:state:projektierung_regelwerk",
       "lien:projektierungRepository.regelwerkZuruecksetzen>lokal:verlauf:offen",
       "lien:projektierungRepository.regelwerkZuruecksetzen>tabelle:app_state",
       "lien:projektierungRepository.regelwerkZuruecksetzen>tabelle:event_log",
@@ -739,6 +743,7 @@
      "akteur": "einsatzleiter",
      "deckt": [
       "lien:projektierungRepository.indexNeuAufbauen>kv:state:eventlog",
+      "lien:projektierungRepository.indexNeuAufbauen>kv:state:projektierung_index",
       "lien:projektierungRepository.indexNeuAufbauen>lokal:verlauf:offen",
       "lien:projektierungRepository.indexNeuAufbauen>tabelle:app_state",
       "lien:projektierungRepository.indexNeuAufbauen>tabelle:event_log",
@@ -1400,6 +1405,7 @@
      "akteur": "einsatzleiter",
      "deckt": [
       "lien:projektierungRepository.indexNeuAufbauen>kv:state:eventlog",
+      "lien:projektierungRepository.indexNeuAufbauen>kv:state:projektierung_index",
       "lien:projektierungRepository.indexNeuAufbauen>lokal:verlauf:offen",
       "lien:projektierungRepository.indexNeuAufbauen>tabelle:app_state",
       "lien:projektierungRepository.indexNeuAufbauen>tabelle:event_log",
@@ -1415,7 +1421,9 @@
      "tor": "projektierungRepository.loeschen",
      "akteur": "einsatzleiter",
      "deckt": [
+      "lien:projektierungRepository.loeschen>kv:projektierung:dossier:*",
       "lien:projektierungRepository.loeschen>kv:state:eventlog",
+      "lien:projektierungRepository.loeschen>kv:state:projektierung_index",
       "lien:projektierungRepository.loeschen>lokal:verlauf:offen",
       "lien:projektierungRepository.loeschen>tabelle:app_state",
       "lien:projektierungRepository.loeschen>tabelle:event_log",
@@ -1432,6 +1440,7 @@
      "akteur": "einsatzleiter",
      "deckt": [
       "lien:projektierungRepository.regelwerkSpeichern>kv:state:eventlog",
+      "lien:projektierungRepository.regelwerkSpeichern>kv:state:projektierung_regelwerk",
       "lien:projektierungRepository.regelwerkSpeichern>lokal:verlauf:offen",
       "lien:projektierungRepository.regelwerkSpeichern>tabelle:app_state",
       "lien:projektierungRepository.regelwerkSpeichern>tabelle:event_log",
@@ -1448,6 +1457,7 @@
      "akteur": "einsatzleiter",
      "deckt": [
       "lien:projektierungRepository.regelwerkZuruecksetzen>kv:state:eventlog",
+      "lien:projektierungRepository.regelwerkZuruecksetzen>kv:state:projektierung_regelwerk",
       "lien:projektierungRepository.regelwerkZuruecksetzen>lokal:verlauf:offen",
       "lien:projektierungRepository.regelwerkZuruecksetzen>tabelle:app_state",
       "lien:projektierungRepository.regelwerkZuruecksetzen>tabelle:event_log",
@@ -1463,7 +1473,9 @@
      "tor": "projektierungRepository.speichern",
      "akteur": "einsatzleiter",
      "deckt": [
+      "lien:projektierungRepository.speichern>kv:projektierung:dossier:*",
       "lien:projektierungRepository.speichern>kv:state:eventlog",
+      "lien:projektierungRepository.speichern>kv:state:projektierung_index",
       "lien:projektierungRepository.speichern>lokal:verlauf:offen",
       "lien:projektierungRepository.speichern>tabelle:app_state",
       "lien:projektierungRepository.speichern>tabelle:event_log",
@@ -3877,6 +3889,7 @@
      "akteur": "gf",
      "deckt": [
       "lien:projektierungRepository.indexNeuAufbauen>kv:state:eventlog",
+      "lien:projektierungRepository.indexNeuAufbauen>kv:state:projektierung_index",
       "lien:projektierungRepository.indexNeuAufbauen>lokal:verlauf:offen",
       "lien:projektierungRepository.indexNeuAufbauen>tabelle:app_state",
       "lien:projektierungRepository.indexNeuAufbauen>tabelle:event_log",
@@ -3892,7 +3905,9 @@
      "tor": "projektierungRepository.loeschen",
      "akteur": "gf",
      "deckt": [
+      "lien:projektierungRepository.loeschen>kv:projektierung:dossier:*",
       "lien:projektierungRepository.loeschen>kv:state:eventlog",
+      "lien:projektierungRepository.loeschen>kv:state:projektierung_index",
       "lien:projektierungRepository.loeschen>lokal:verlauf:offen",
       "lien:projektierungRepository.loeschen>tabelle:app_state",
       "lien:projektierungRepository.loeschen>tabelle:event_log",
@@ -3909,6 +3924,7 @@
      "akteur": "gf",
      "deckt": [
       "lien:projektierungRepository.regelwerkSpeichern>kv:state:eventlog",
+      "lien:projektierungRepository.regelwerkSpeichern>kv:state:projektierung_regelwerk",
       "lien:projektierungRepository.regelwerkSpeichern>lokal:verlauf:offen",
       "lien:projektierungRepository.regelwerkSpeichern>tabelle:app_state",
       "lien:projektierungRepository.regelwerkSpeichern>tabelle:event_log",
@@ -3925,6 +3941,7 @@
      "akteur": "gf",
      "deckt": [
       "lien:projektierungRepository.regelwerkZuruecksetzen>kv:state:eventlog",
+      "lien:projektierungRepository.regelwerkZuruecksetzen>kv:state:projektierung_regelwerk",
       "lien:projektierungRepository.regelwerkZuruecksetzen>lokal:verlauf:offen",
       "lien:projektierungRepository.regelwerkZuruecksetzen>tabelle:app_state",
       "lien:projektierungRepository.regelwerkZuruecksetzen>tabelle:event_log",
@@ -3940,7 +3957,9 @@
      "tor": "projektierungRepository.speichern",
      "akteur": "gf",
      "deckt": [
+      "lien:projektierungRepository.speichern>kv:projektierung:dossier:*",
       "lien:projektierungRepository.speichern>kv:state:eventlog",
+      "lien:projektierungRepository.speichern>kv:state:projektierung_index",
       "lien:projektierungRepository.speichern>lokal:verlauf:offen",
       "lien:projektierungRepository.speichern>tabelle:app_state",
       "lien:projektierungRepository.speichern>tabelle:event_log",
@@ -11126,6 +11145,7 @@
      "akteur": "statistiker",
      "deckt": [
       "lien:projektierungRepository.indexNeuAufbauen>kv:state:eventlog",
+      "lien:projektierungRepository.indexNeuAufbauen>kv:state:projektierung_index",
       "lien:projektierungRepository.indexNeuAufbauen>lokal:verlauf:offen",
       "lien:projektierungRepository.indexNeuAufbauen>tabelle:app_state",
       "lien:projektierungRepository.indexNeuAufbauen>tabelle:event_log",
@@ -11141,7 +11161,9 @@
      "tor": "projektierungRepository.loeschen",
      "akteur": "statistiker",
      "deckt": [
+      "lien:projektierungRepository.loeschen>kv:projektierung:dossier:*",
       "lien:projektierungRepository.loeschen>kv:state:eventlog",
+      "lien:projektierungRepository.loeschen>kv:state:projektierung_index",
       "lien:projektierungRepository.loeschen>lokal:verlauf:offen",
       "lien:projektierungRepository.loeschen>tabelle:app_state",
       "lien:projektierungRepository.loeschen>tabelle:event_log",
@@ -11158,6 +11180,7 @@
      "akteur": "statistiker",
      "deckt": [
       "lien:projektierungRepository.regelwerkSpeichern>kv:state:eventlog",
+      "lien:projektierungRepository.regelwerkSpeichern>kv:state:projektierung_regelwerk",
       "lien:projektierungRepository.regelwerkSpeichern>lokal:verlauf:offen",
       "lien:projektierungRepository.regelwerkSpeichern>tabelle:app_state",
       "lien:projektierungRepository.regelwerkSpeichern>tabelle:event_log",
@@ -11174,6 +11197,7 @@
      "akteur": "statistiker",
      "deckt": [
       "lien:projektierungRepository.regelwerkZuruecksetzen>kv:state:eventlog",
+      "lien:projektierungRepository.regelwerkZuruecksetzen>kv:state:projektierung_regelwerk",
       "lien:projektierungRepository.regelwerkZuruecksetzen>lokal:verlauf:offen",
       "lien:projektierungRepository.regelwerkZuruecksetzen>tabelle:app_state",
       "lien:projektierungRepository.regelwerkZuruecksetzen>tabelle:event_log",
@@ -11189,7 +11213,9 @@
      "tor": "projektierungRepository.speichern",
      "akteur": "statistiker",
      "deckt": [
+      "lien:projektierungRepository.speichern>kv:projektierung:dossier:*",
       "lien:projektierungRepository.speichern>kv:state:eventlog",
+      "lien:projektierungRepository.speichern>kv:state:projektierung_index",
       "lien:projektierungRepository.speichern>lokal:verlauf:offen",
       "lien:projektierungRepository.speichern>tabelle:app_state",
       "lien:projektierungRepository.speichern>tabelle:event_log",
@@ -19423,6 +19449,7 @@
     "projekteRepository.nachtragStatus>tabelle:rechte_katalog",
     "projekteRepository.nachtragStatus>tabelle:role_permissions",
     "projektierungRepository.indexNeuAufbauen>kv:state:eventlog",
+    "projektierungRepository.indexNeuAufbauen>kv:state:projektierung_index",
     "projektierungRepository.indexNeuAufbauen>lokal:verlauf:offen",
     "projektierungRepository.indexNeuAufbauen>tabelle:app_state",
     "projektierungRepository.indexNeuAufbauen>tabelle:event_log",
@@ -19431,7 +19458,9 @@
     "projektierungRepository.indexNeuAufbauen>tabelle:papierkorb",
     "projektierungRepository.indexNeuAufbauen>tabelle:rechte_katalog",
     "projektierungRepository.indexNeuAufbauen>tabelle:role_permissions",
+    "projektierungRepository.loeschen>kv:projektierung:dossier:*",
     "projektierungRepository.loeschen>kv:state:eventlog",
+    "projektierungRepository.loeschen>kv:state:projektierung_index",
     "projektierungRepository.loeschen>lokal:verlauf:offen",
     "projektierungRepository.loeschen>tabelle:app_state",
     "projektierungRepository.loeschen>tabelle:event_log",
@@ -19441,6 +19470,7 @@
     "projektierungRepository.loeschen>tabelle:rechte_katalog",
     "projektierungRepository.loeschen>tabelle:role_permissions",
     "projektierungRepository.regelwerkSpeichern>kv:state:eventlog",
+    "projektierungRepository.regelwerkSpeichern>kv:state:projektierung_regelwerk",
     "projektierungRepository.regelwerkSpeichern>lokal:verlauf:offen",
     "projektierungRepository.regelwerkSpeichern>tabelle:app_state",
     "projektierungRepository.regelwerkSpeichern>tabelle:event_log",
@@ -19450,6 +19480,7 @@
     "projektierungRepository.regelwerkSpeichern>tabelle:rechte_katalog",
     "projektierungRepository.regelwerkSpeichern>tabelle:role_permissions",
     "projektierungRepository.regelwerkZuruecksetzen>kv:state:eventlog",
+    "projektierungRepository.regelwerkZuruecksetzen>kv:state:projektierung_regelwerk",
     "projektierungRepository.regelwerkZuruecksetzen>lokal:verlauf:offen",
     "projektierungRepository.regelwerkZuruecksetzen>tabelle:app_state",
     "projektierungRepository.regelwerkZuruecksetzen>tabelle:event_log",
@@ -19458,7 +19489,9 @@
     "projektierungRepository.regelwerkZuruecksetzen>tabelle:papierkorb",
     "projektierungRepository.regelwerkZuruecksetzen>tabelle:rechte_katalog",
     "projektierungRepository.regelwerkZuruecksetzen>tabelle:role_permissions",
+    "projektierungRepository.speichern>kv:projektierung:dossier:*",
     "projektierungRepository.speichern>kv:state:eventlog",
+    "projektierungRepository.speichern>kv:state:projektierung_index",
     "projektierungRepository.speichern>lokal:verlauf:offen",
     "projektierungRepository.speichern>tabelle:app_state",
     "projektierungRepository.speichern>tabelle:event_log",
@@ -32181,6 +32214,7 @@
      "akteur": "einsatzleiter",
      "deckt": [
       "lien:projektierungRepository.indexNeuAufbauen>kv:state:eventlog",
+      "lien:projektierungRepository.indexNeuAufbauen>kv:state:projektierung_index",
       "lien:projektierungRepository.indexNeuAufbauen>lokal:verlauf:offen",
       "lien:projektierungRepository.indexNeuAufbauen>tabelle:app_state",
       "lien:projektierungRepository.indexNeuAufbauen>tabelle:event_log",
@@ -32196,7 +32230,9 @@
      "tor": "projektierungRepository.loeschen",
      "akteur": "einsatzleiter",
      "deckt": [
+      "lien:projektierungRepository.loeschen>kv:projektierung:dossier:*",
       "lien:projektierungRepository.loeschen>kv:state:eventlog",
+      "lien:projektierungRepository.loeschen>kv:state:projektierung_index",
       "lien:projektierungRepository.loeschen>lokal:verlauf:offen",
       "lien:projektierungRepository.loeschen>tabelle:app_state",
       "lien:projektierungRepository.loeschen>tabelle:event_log",
@@ -32213,6 +32249,7 @@
      "akteur": "einsatzleiter",
      "deckt": [
       "lien:projektierungRepository.regelwerkSpeichern>kv:state:eventlog",
+      "lien:projektierungRepository.regelwerkSpeichern>kv:state:projektierung_regelwerk",
       "lien:projektierungRepository.regelwerkSpeichern>lokal:verlauf:offen",
       "lien:projektierungRepository.regelwerkSpeichern>tabelle:app_state",
       "lien:projektierungRepository.regelwerkSpeichern>tabelle:event_log",
@@ -32229,6 +32266,7 @@
      "akteur": "einsatzleiter",
      "deckt": [
       "lien:projektierungRepository.regelwerkZuruecksetzen>kv:state:eventlog",
+      "lien:projektierungRepository.regelwerkZuruecksetzen>kv:state:projektierung_regelwerk",
       "lien:projektierungRepository.regelwerkZuruecksetzen>lokal:verlauf:offen",
       "lien:projektierungRepository.regelwerkZuruecksetzen>tabelle:app_state",
       "lien:projektierungRepository.regelwerkZuruecksetzen>tabelle:event_log",
@@ -32244,7 +32282,9 @@
      "tor": "projektierungRepository.speichern",
      "akteur": "einsatzleiter",
      "deckt": [
+      "lien:projektierungRepository.speichern>kv:projektierung:dossier:*",
       "lien:projektierungRepository.speichern>kv:state:eventlog",
+      "lien:projektierungRepository.speichern>kv:state:projektierung_index",
       "lien:projektierungRepository.speichern>lokal:verlauf:offen",
       "lien:projektierungRepository.speichern>tabelle:app_state",
       "lien:projektierungRepository.speichern>tabelle:event_log",
@@ -46336,6 +46376,7 @@
     "projekteRepository.varianteVerwerfen>tabelle:rechte_katalog",
     "projekteRepository.varianteVerwerfen>tabelle:role_permissions",
     "projektierungRepository.indexNeuAufbauen>kv:state:eventlog",
+    "projektierungRepository.indexNeuAufbauen>kv:state:projektierung_index",
     "projektierungRepository.indexNeuAufbauen>lokal:verlauf:offen",
     "projektierungRepository.indexNeuAufbauen>tabelle:app_state",
     "projektierungRepository.indexNeuAufbauen>tabelle:event_log",
@@ -46344,7 +46385,9 @@
     "projektierungRepository.indexNeuAufbauen>tabelle:papierkorb",
     "projektierungRepository.indexNeuAufbauen>tabelle:rechte_katalog",
     "projektierungRepository.indexNeuAufbauen>tabelle:role_permissions",
+    "projektierungRepository.loeschen>kv:projektierung:dossier:*",
     "projektierungRepository.loeschen>kv:state:eventlog",
+    "projektierungRepository.loeschen>kv:state:projektierung_index",
     "projektierungRepository.loeschen>lokal:verlauf:offen",
     "projektierungRepository.loeschen>tabelle:app_state",
     "projektierungRepository.loeschen>tabelle:event_log",
@@ -46354,6 +46397,7 @@
     "projektierungRepository.loeschen>tabelle:rechte_katalog",
     "projektierungRepository.loeschen>tabelle:role_permissions",
     "projektierungRepository.regelwerkSpeichern>kv:state:eventlog",
+    "projektierungRepository.regelwerkSpeichern>kv:state:projektierung_regelwerk",
     "projektierungRepository.regelwerkSpeichern>lokal:verlauf:offen",
     "projektierungRepository.regelwerkSpeichern>tabelle:app_state",
     "projektierungRepository.regelwerkSpeichern>tabelle:event_log",
@@ -46363,6 +46407,7 @@
     "projektierungRepository.regelwerkSpeichern>tabelle:rechte_katalog",
     "projektierungRepository.regelwerkSpeichern>tabelle:role_permissions",
     "projektierungRepository.regelwerkZuruecksetzen>kv:state:eventlog",
+    "projektierungRepository.regelwerkZuruecksetzen>kv:state:projektierung_regelwerk",
     "projektierungRepository.regelwerkZuruecksetzen>lokal:verlauf:offen",
     "projektierungRepository.regelwerkZuruecksetzen>tabelle:app_state",
     "projektierungRepository.regelwerkZuruecksetzen>tabelle:event_log",
@@ -46371,7 +46416,9 @@
     "projektierungRepository.regelwerkZuruecksetzen>tabelle:papierkorb",
     "projektierungRepository.regelwerkZuruecksetzen>tabelle:rechte_katalog",
     "projektierungRepository.regelwerkZuruecksetzen>tabelle:role_permissions",
+    "projektierungRepository.speichern>kv:projektierung:dossier:*",
     "projektierungRepository.speichern>kv:state:eventlog",
+    "projektierungRepository.speichern>kv:state:projektierung_index",
     "projektierungRepository.speichern>lokal:verlauf:offen",
     "projektierungRepository.speichern>tabelle:app_state",
     "projektierungRepository.speichern>tabelle:event_log",
@@ -82651,6 +82698,48 @@
      ]
     },
     {
+     "id": "2026-12-02|master|lesung|projektierungRepository.auflisten#kontrolle",
+     "tor": "projektierungRepository.auflisten",
+     "akteur": "master",
+     "relit": [
+      "lien:projektierungRepository.indexNeuAufbauen>kv:state:projektierung_index",
+      "lien:projektierungRepository.loeschen>kv:projektierung:dossier:*",
+      "lien:projektierungRepository.loeschen>kv:state:projektierung_index",
+      "lien:projektierungRepository.regelwerkSpeichern>kv:state:projektierung_regelwerk",
+      "lien:projektierungRepository.regelwerkZuruecksetzen>kv:state:projektierung_regelwerk",
+      "lien:projektierungRepository.speichern>kv:projektierung:dossier:*",
+      "lien:projektierungRepository.speichern>kv:state:projektierung_index"
+     ]
+    },
+    {
+     "id": "2026-12-02|master|lesung|projektierungRepository.laden#kontrolle",
+     "tor": "projektierungRepository.laden",
+     "akteur": "master",
+     "relit": [
+      "lien:projektierungRepository.indexNeuAufbauen>kv:state:projektierung_index",
+      "lien:projektierungRepository.loeschen>kv:projektierung:dossier:*",
+      "lien:projektierungRepository.loeschen>kv:state:projektierung_index",
+      "lien:projektierungRepository.regelwerkSpeichern>kv:state:projektierung_regelwerk",
+      "lien:projektierungRepository.regelwerkZuruecksetzen>kv:state:projektierung_regelwerk",
+      "lien:projektierungRepository.speichern>kv:projektierung:dossier:*",
+      "lien:projektierungRepository.speichern>kv:state:projektierung_index"
+     ]
+    },
+    {
+     "id": "2026-12-02|master|lesung|projektierungRepository.regelwerkLesen#kontrolle",
+     "tor": "projektierungRepository.regelwerkLesen",
+     "akteur": "master",
+     "relit": [
+      "lien:projektierungRepository.indexNeuAufbauen>kv:state:projektierung_index",
+      "lien:projektierungRepository.loeschen>kv:projektierung:dossier:*",
+      "lien:projektierungRepository.loeschen>kv:state:projektierung_index",
+      "lien:projektierungRepository.regelwerkSpeichern>kv:state:projektierung_regelwerk",
+      "lien:projektierungRepository.regelwerkZuruecksetzen>kv:state:projektierung_regelwerk",
+      "lien:projektierungRepository.speichern>kv:projektierung:dossier:*",
+      "lien:projektierungRepository.speichern>kv:state:projektierung_index"
+     ]
+    },
+    {
      "id": "2026-12-02|master|lesung|qmFreigabeRepository.liste#kontrolle",
      "tor": "qmFreigabeRepository.liste",
      "akteur": "master",
@@ -86430,6 +86519,13 @@
     "projekteRepository.varianteSpeichern>kv:state:projekte",
     "projekteRepository.varianteVerwerfen>kv:state:notifv2",
     "projekteRepository.varianteVerwerfen>kv:state:projekte",
+    "projektierungRepository.indexNeuAufbauen>kv:state:projektierung_index",
+    "projektierungRepository.loeschen>kv:projektierung:dossier:*",
+    "projektierungRepository.loeschen>kv:state:projektierung_index",
+    "projektierungRepository.regelwerkSpeichern>kv:state:projektierung_regelwerk",
+    "projektierungRepository.regelwerkZuruecksetzen>kv:state:projektierung_regelwerk",
+    "projektierungRepository.speichern>kv:projektierung:dossier:*",
+    "projektierungRepository.speichern>kv:state:projektierung_index",
     "qmFreigabeRepository.freigabeErteilen>kv:state:notifv2",
     "qmFreigabeRepository.freigabeErteilen>kv:state:qm_freigaben",
     "qmFreigabeRepository.freigabeZurueckziehen>kv:state:notifv2",
@@ -100970,6 +101066,7 @@
      "akteur": "einsatzleiter",
      "deckt": [
       "lien:projektierungRepository.indexNeuAufbauen>kv:state:eventlog",
+      "lien:projektierungRepository.indexNeuAufbauen>kv:state:projektierung_index",
       "lien:projektierungRepository.indexNeuAufbauen>lokal:verlauf:offen",
       "lien:projektierungRepository.indexNeuAufbauen>tabelle:app_state",
       "lien:projektierungRepository.indexNeuAufbauen>tabelle:event_log",
@@ -100985,7 +101082,9 @@
      "tor": "projektierungRepository.loeschen",
      "akteur": "einsatzleiter",
      "deckt": [
+      "lien:projektierungRepository.loeschen>kv:projektierung:dossier:*",
       "lien:projektierungRepository.loeschen>kv:state:eventlog",
+      "lien:projektierungRepository.loeschen>kv:state:projektierung_index",
       "lien:projektierungRepository.loeschen>lokal:verlauf:offen",
       "lien:projektierungRepository.loeschen>tabelle:app_state",
       "lien:projektierungRepository.loeschen>tabelle:event_log",
@@ -101002,6 +101101,7 @@
      "akteur": "einsatzleiter",
      "deckt": [
       "lien:projektierungRepository.regelwerkSpeichern>kv:state:eventlog",
+      "lien:projektierungRepository.regelwerkSpeichern>kv:state:projektierung_regelwerk",
       "lien:projektierungRepository.regelwerkSpeichern>lokal:verlauf:offen",
       "lien:projektierungRepository.regelwerkSpeichern>tabelle:app_state",
       "lien:projektierungRepository.regelwerkSpeichern>tabelle:event_log",
@@ -101018,6 +101118,7 @@
      "akteur": "einsatzleiter",
      "deckt": [
       "lien:projektierungRepository.regelwerkZuruecksetzen>kv:state:eventlog",
+      "lien:projektierungRepository.regelwerkZuruecksetzen>kv:state:projektierung_regelwerk",
       "lien:projektierungRepository.regelwerkZuruecksetzen>lokal:verlauf:offen",
       "lien:projektierungRepository.regelwerkZuruecksetzen>tabelle:app_state",
       "lien:projektierungRepository.regelwerkZuruecksetzen>tabelle:event_log",
@@ -101033,7 +101134,9 @@
      "tor": "projektierungRepository.speichern",
      "akteur": "einsatzleiter",
      "deckt": [
+      "lien:projektierungRepository.speichern>kv:projektierung:dossier:*",
       "lien:projektierungRepository.speichern>kv:state:eventlog",
+      "lien:projektierungRepository.speichern>kv:state:projektierung_index",
       "lien:projektierungRepository.speichern>lokal:verlauf:offen",
       "lien:projektierungRepository.speichern>tabelle:app_state",
       "lien:projektierungRepository.speichern>tabelle:event_log",
@@ -112409,6 +112512,7 @@
     "projekteRepository.varianteVerwerfen>tabelle:rechte_katalog",
     "projekteRepository.varianteVerwerfen>tabelle:role_permissions",
     "projektierungRepository.indexNeuAufbauen>kv:state:eventlog",
+    "projektierungRepository.indexNeuAufbauen>kv:state:projektierung_index",
     "projektierungRepository.indexNeuAufbauen>lokal:verlauf:offen",
     "projektierungRepository.indexNeuAufbauen>tabelle:app_state",
     "projektierungRepository.indexNeuAufbauen>tabelle:event_log",
@@ -112417,7 +112521,9 @@
     "projektierungRepository.indexNeuAufbauen>tabelle:papierkorb",
     "projektierungRepository.indexNeuAufbauen>tabelle:rechte_katalog",
     "projektierungRepository.indexNeuAufbauen>tabelle:role_permissions",
+    "projektierungRepository.loeschen>kv:projektierung:dossier:*",
     "projektierungRepository.loeschen>kv:state:eventlog",
+    "projektierungRepository.loeschen>kv:state:projektierung_index",
     "projektierungRepository.loeschen>lokal:verlauf:offen",
     "projektierungRepository.loeschen>tabelle:app_state",
     "projektierungRepository.loeschen>tabelle:event_log",
@@ -112427,6 +112533,7 @@
     "projektierungRepository.loeschen>tabelle:rechte_katalog",
     "projektierungRepository.loeschen>tabelle:role_permissions",
     "projektierungRepository.regelwerkSpeichern>kv:state:eventlog",
+    "projektierungRepository.regelwerkSpeichern>kv:state:projektierung_regelwerk",
     "projektierungRepository.regelwerkSpeichern>lokal:verlauf:offen",
     "projektierungRepository.regelwerkSpeichern>tabelle:app_state",
     "projektierungRepository.regelwerkSpeichern>tabelle:event_log",
@@ -112436,6 +112543,7 @@
     "projektierungRepository.regelwerkSpeichern>tabelle:rechte_katalog",
     "projektierungRepository.regelwerkSpeichern>tabelle:role_permissions",
     "projektierungRepository.regelwerkZuruecksetzen>kv:state:eventlog",
+    "projektierungRepository.regelwerkZuruecksetzen>kv:state:projektierung_regelwerk",
     "projektierungRepository.regelwerkZuruecksetzen>lokal:verlauf:offen",
     "projektierungRepository.regelwerkZuruecksetzen>tabelle:app_state",
     "projektierungRepository.regelwerkZuruecksetzen>tabelle:event_log",
@@ -112444,7 +112552,9 @@
     "projektierungRepository.regelwerkZuruecksetzen>tabelle:papierkorb",
     "projektierungRepository.regelwerkZuruecksetzen>tabelle:rechte_katalog",
     "projektierungRepository.regelwerkZuruecksetzen>tabelle:role_permissions",
+    "projektierungRepository.speichern>kv:projektierung:dossier:*",
     "projektierungRepository.speichern>kv:state:eventlog",
+    "projektierungRepository.speichern>kv:state:projektierung_index",
     "projektierungRepository.speichern>lokal:verlauf:offen",
     "projektierungRepository.speichern>tabelle:app_state",
     "projektierungRepository.speichern>tabelle:event_log",
@@ -147136,6 +147246,9 @@
     "notificationsRepository.sende>lokal:josan.glocke.warteschlange",
     "notificationsRepository.sende>tabelle:notifications",
     "planungRepository.writeIndex>kv:plan:index",
+    "projektierungRepository.indexNeuAufbauen>kv:state:projektierung_index",
+    "projektierungRepository.loeschen>kv:state:projektierung_index",
+    "projektierungRepository.speichern>kv:state:projektierung_index",
     "rechnungRepository.ablehnen>kv:state:rechnungzuordnung",
     "rechnungRepository.aufheben>kv:state:rechnungzuordnung",
     "rechnungRepository.bestaetigen>kv:state:rechnungzuordnung",
