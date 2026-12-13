@@ -1,6 +1,6 @@
 # Liste d'allumage finale — prochaine pose (13.12.2026)
 
-Tenue par C. Présence vérifiée sur `z1/pose-candidate-1213` @5c449d7681, par `git grep` et `git ls-tree`. La liste est régénérée à chaque nouvelle tête de la candidate.
+Tenue par C. Présence vérifiée sur `z1/pose-candidate-1213` @71bdb31a92, par `git grep` et `git ls-tree`. La liste est régénérée à chaque nouvelle tête de la candidate.
 
 Chaque clé s'allume par `read_from["<clé>"] = "an"`. Elle s'éteint par « aus » ou en retirant la ligne, ce qui rend l'écran d'hier.
 **Aucune clé interdite** (contrôle par script contre la liste des règles). Aucune clé de santé. La paie n'est pas touchée.
@@ -83,7 +83,7 @@ Plus, en pose 2 : les migrations 640100 à 640700 du 3e tour de `zwilling:q6_kon
 
 ## Pose 2 — état exact sur la fusion
 
-Contrôle sur `z1/zwilling-fusion-1213` @d75bacf660 (même méthode). Une clé « pas encore fusionnée » attend l'entrée de sa branche ; sa pose 2 ne peut pas partir sans elle.
+Contrôle sur `z1/zwilling-fusion-1213` @71c11dfa94 (même méthode). Une clé « pas encore fusionnée » attend l'entrée de sa branche ; sa pose 2 ne peut pas partir sans elle.
 
 | rang | clé | code sur la fusion | fiche sur la fusion | migrations de la fusion qui nomment la clé | remarque |
 |---|---|---|---|---|---|
@@ -119,7 +119,7 @@ Contrôle sur `z1/zwilling-fusion-1213` @d75bacf660 (même méthode). Une clé �
 | 27 w | `zwilling:lohn_pruefung_1213` | oui (1 fichiers) | **non** | — | HF1 22bb0a23ff + branchement Z1 0ba64d75d7 (ligne 155, ordre de la propriétaire ; contrôle de paie avant et après par Z1) |
 | 27 k | `zwilling:q5_t7_1213` | oui (11 fichiers) | oui | 627100, 730300, 730400 | t7 (lignes Q5 : 347, puis 332-349) |
 
-### Migrations sur la fusion absentes de la candidate (78)
+### Migrations sur la fusion absentes de la candidate (79)
 
 Toutes additives, à poser avant d'allumer les clés de la pose 2, dans l'ordre des noms :
 
@@ -201,12 +201,13 @@ Toutes additives, à poser avant d'allumer les clés de la pose 2, dans l'ordre 
 - `20261213736100_zwilling_profilziel_soll.sql`
 - `20261213740100_zwilling_q1_glocke_anker.sql`
 - `20261213740200_zwilling_q1_soll_garde.sql`
+- `20261213750000_q7w_search_path_rest.sql`
 
-### Séquence prête — pose 2 depuis la fusion @d75bacf660
+### Séquence prête — pose 2 depuis la fusion @71c11dfa94
 
 Préparation seulement : rien n'est posé ni allumé par cette session.
 
-1. Poser les 78 migrations ci-dessus dans l'ordre des noms (inverse de chacune dans `supabase/rollback/` : toutes présentes).
+1. Poser les 79 migrations ci-dessus dans l'ordre des noms (inverse de chacune dans `supabase/rollback/` : toutes présentes).
 2. Allumer, dans cet ordre, les clés dont le code est sur la fusion :
    - rang 19 b : `zwilling:eine_verteilung_1213`
    - rang 24 e : `zwilling:q1_konzept_1213`
@@ -240,12 +241,12 @@ Préparation seulement : rien n'est posé ni allumé par cette session.
    - rang 27 k : `zwilling:q5_t7_1213`
 3. Clés déjà en pose 1 dont la fusion apporte du code neuf (aucune bascule de plus, l'état allumé change) : `fix:stundenkette_wahrheit_1213` (HF1 : lignes 11-13, 29, 31, 44, 161 ; HF2 « Meine Ziele » 14fc8ab14f), `zwilling:modul_verhalten_1213` (F5b, dont 338), `zwilling:q6_konzept_1213` (HF3, 640100-640800, 730300, 730400), `zwilling:fristen_wirken_1213` (HF1 ligne 12) — vérifier l'état à chaque tête de fusion.
 4. En attente de leur branche (1) : `zwilling:was_waere_ueberall_1213`.
-5. Migrations des branches de lot (numéros fixés par Z1) — chacune marquée « sur la fusion » si elle est déjà dans les 78 ci-dessus, sinon « attendue » :
+5. Migrations des branches de lot (numéros fixés par Z1) — chacune marquée « sur la fusion » si elle est déjà dans les 79 ci-dessus, sinon « attendue » :
    - `20261213640700` : HF3 le REND au texte fusionné (aucun changement par rapport à la fusion) ; — **sur la fusion**
    - `20261213640800` : HF3, ligne 159 (simulation d'un événement N3) ; — **sur la fusion**
    - `20261213691000` : HF4, `zwilling:verteilung_sofort_1213` (ligne 185) ; — **sur la fusion**
    - `20261213627100` : t7, `zwilling:q5_t7_1213` — numéro antérieur, déjà fixé avant la règle ; à poser avec sa branche ; — **sur la fusion**
-   - `20261213750000` : t6 (ex-720500, f2bf7e6d3c ; Q7w-2 64f51ed8eb) — vide le search_path des 11 dernières SECURITY DEFINER du 13.12 (alter seul, inverse sans effacement) ; — **attendue**
+   - `20261213750000` : t6 (ex-720500, f2bf7e6d3c ; Q7w-2 64f51ed8eb) — vide le search_path des 11 dernières SECURITY DEFINER du 13.12 (alter seul, inverse sans effacement) ; — **sur la fusion**
    - `20261213730000` : N4, `zwilling:material_objekt_1213` (ligne 189) ; corrigée SUR PLACE par HF1 (non posée, branche z1/n4-730000-hauptprofil-1213 @28b545d0c4, à auditer) : ajout côté écriture qui met la garde profil principal au vert — t6 confirme qu'aucune règle n'était effacée ; 740300 annulée ; — **sur la fusion**
    - `20261213730200` : t2, ligne 80 « par qui, quand » (ex-628000, renommée eb62a91b12) ; — **sur la fusion**
    - `20261213730300` : HF3, correction de 166 (annehmen sur le corps de t7 627100) — 2f3f253fb2 ; — **sur la fusion**
@@ -261,11 +262,12 @@ Préparation seulement : rien n'est posé ni allumé par cette session.
    - `20261213731400` : N3, lignes 19 et 94 (n3_krank_ausfall : Krankmeldung ⇒ Ausfall sans motif ⇒ remplacement, sans clé santé) — 0daa9b9efd, ordre de la propriétaire ; **BLOQUÉE** (t6 Q7x 0b52512e79 : le déclencheur lit mitarbeiterId avant la garde maId/nom, falsification possible) — correction N3 2fc9f730ec, réaudit t6 attendu : ne pas poser avant son verdict ; — **sur la fusion**
    - `20261213736100` : HF1, ligne 13 (zwilling_profilziel_soll, search_path vide) — 594453de7d ; numéro confirmé par Z1 (15:17) ; classe tabellen_klassen « system » ajoutée par HF1 789e434a13 (fichier non posé, correction en place) ; — **sur la fusion**
    - `20261213740200` : HF2, ligne 21 (zwilling_q1_soll_garde : garde « pas de Soll sans mesure fraîche » dans zwilling_soll_setzen) — 97b47be4f7 ; numéro confirmé par Z1 (16:15) ; droit de zwilling_q1_konzept_an réservé à service_role par Z1 (89ef32f351 + efadf5b75b, branche z1/fusion-fixes-1213 ; q7c vert) ; — **sur la fusion**
-   - `20261213740400` : F5b, band / eineHand (`zwilling:band_handeln_1213`, ligne 7) — renumérotée par Z1 (740300 reste rendue), pas encore poussée ; — **attendue**
+   - `20261213740400` : F5b, band / eineHand (`zwilling:band_handeln_1213`, ligne 7) — renumérotée 740400 par Z1 (740300 reste rendue), mais la branche `z1/f5b-module-1213` porte encore `20261213740200_zwilling_band_eine_hand.sql`, en COLLISION avec HF2 740200 (q1_soll_garde, déjà sur la fusion) — relevé t6 Q7z ; renommage à faire avant versement ; — **attendue**
    - `20261213740100` : HF2, ligne 9 (zwilling_q1_glocke_anker : insert dans zwilling_anker, on conflict do nothing) — 31c49e923c. — **sur la fusion**
 
 Correctif Z1 9d6d037099 (z1/fusion-fixes-1213) : 670100, garde S-KOMM-10 rendue (rouge de sécurité trouvé par t1). t6 Q7y (c916af158a) : t7 @0f9a68cd2d conforme.
-**INCIDENT PROD (Z1, 13.12 16:58 UTC)** : l'app de la propriétaire a planté sur téléphone (limite d'erreur « Dieser Bereich konnte nicht geladen werden ») juste après l'allumage du groupe 3 de la pose 1. Z1 a remis sur « aus » les 20 clés allumées l'après-midi (G1, G2, G3) ; l'app remarche, paie identique ; les 11 clés du matin restent « an ». PORTE-3 cherche la clé en cause en local. (Note de C, à confirmer par Z1 : la pose 2 devrait attendre que la cause soit trouvée.)
+**INCIDENT PROD (Z1, 13.12 16:58 UTC)** : l'app de la propriétaire a planté sur téléphone (limite d'erreur « Dieser Bereich konnte nicht geladen werden ») juste après l'allumage du groupe 3 de la pose 1. Z1 a remis sur « aus » les 20 clés allumées l'après-midi (G1, G2, G3) ; l'app remarche, paie identique ; les 11 clés du matin restent « an ». PORTE-3 cherche la clé en cause en local. Z1 (17:08) confirme : la pose 2 attend la cause. Clés en cause possibles : G1 josan:voll_handeln_1213, fix:stundenkette_wahrheit_1213, zwilling:raccord_7_1213, zwilling:modul_verhalten_1213, zwilling:alle_sinne_1213 ; G2 zwilling:kette_premium_1213, zwilling:leitstand_voll_1213, zwilling:fristen_wirken_1213, zwilling:katalog_ueberall_1213, zwilling:raccord_36_1213 ; G3 zwilling:regler_premium_1213, josan:wissen_kette_1213, ma:zwilling_einfach_1213, zwilling:concept_reste_1213, zwilling:q6_konzept_1213. **Suspect reproduit par C (17:15, candidate 71bdb31a92)** : `ma:zwilling_einfach_1213` — `src/modules/maHeute/components/DeinStand.jsx:121-122` lit `sm.fahrzeug.du` hors du try ; `schichtModell` (`src/lib/planNachricht.js:222`) rend un objet sans `fahrzeug` pour une Schicht qui n'a pas lieu, et `nextShifts` garde « Ausfallschicht bezahlt » (wirk.zaehlt) ⇒ TypeError dans MaHeute (accueil du Mitarbeiter). Même code sur la fusion 71c11dfa94 (introduit par 51c2b19d9a). Transmis à PORTE-3 ; correction à faire par un lot, pas par C.
+Audit t6 Q7z (3b8db7356d) : 670100@140e8825ee conforme ; Q7t étendu à la première re-pose du jour (Q7t-2) ; pose 2 couverte, arbre fusionné vert ; Q10 Übungswelt et F5b (fond) conformes. À corriger à la fusion : (1) collision des deux `20261213740200` (F5b band_eine_hand / HF2 q1_soll_garde) — Z1 renumérote ; (2) l'inverse de N1 696300 rend l'ancien corps de 670100, sans S-KOMM-10 ; (3) bloquants ouverts : N3 731400 (mitarbeiterId) et HF2 zwilling_q1_konzept_an.
 État prod (Z1, 16:13) : les 28 migrations de la pose 1 sont posées, paie identique ; front en déploiement ; puis 20 clés une par une (11 déjà allumées). md5 (Q10 bade41e589 + c7a85cb55b) à verser ensemble dans FUSION.
 Audit t6 Q7u (dd7c5ab1dc) : 740100 conforme ; arbre fusionné 25/25. HF3 2f3d83f01e corrige les 6 rouges de bancs du merge F2b (CSS F2b posé seulement clé allumée) ; b148930b13 : un seul simulateur (Vergleich F2b par simulierenQ6). À auditer : 730000 corrigée sur place (HF1), 731400 (N3).
 Audit t6 Q7s (541d5efd4b) : arbre fusionné q7c + t38r16 24/24, AUCUN rouge de sécurité ; 700000 et 730400 (HF3 18656cdaeb), 730600 (t3 c55fbaa6d9), 736100, 730500 corrigée : conformes. Hors sécurité : 6 rouges de bancs chez HF3 après le merge de F2b (signalés à HF3 et Z1). 730900 rendue par N3 (rien de commité). t6 Q7t (230004bdc6) : chaque fonction re-posée part du dernier corps ; trois re-poses parties d'un corps ancien, toutes réparées (640700→730300, 730000→730700, 696000→696150) ; le cas fakten_melden × 121300 n'est pas reproduit par t6.
