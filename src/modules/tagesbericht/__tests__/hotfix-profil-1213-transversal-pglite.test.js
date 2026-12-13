@@ -112,21 +112,40 @@ describe("① garde statique : aucune distribution neuve par l'addition des drol
     const fehler = F.filter((x) => /\.drole\s*(=|\bin\b|\bis\b)/.test(x.body) && !DROLE_GLEICH_ERLAUBT[x.name]).map((f) => `${f.datei} · ${f.name}`);
     expect(fehler, "un profil → ses comptes passe par zwilling_hp_konten / zwilling_profil_konten / glocke_empfaenger").toEqual([]);
   });
-  it("témoin N3 : les quatre portes N3 ne lisent `.drole =` que sur l'appelant (p.id = auth.uid(), ou ich := auth.uid())", () => {
+  // le témoin : chaque `X.drole =` doit suivre `X.id = auth.uid()` (ou `X.id = ich`, ich := auth.uid()) dans LA MÊME requête —
+  // aucun `select` ni `from` entre les deux (sinon un alias réutilisé dans une sous-requête voisine passerait ; audit t6 15:03)
+  const appelantFehler = (name, body) => {
+    const fehler = [];
+    const ichIstAppelant = /\bich\s+uuid\s*:=\s*auth\.uid\(\)/.test(body);
+    const treffer = [...body.matchAll(/(\w+)\.drole\s*(=|\bin\b|\bis\b)/g)];
+    if (!treffer.length) fehler.push(`${name} : plus aucune garde (motif à revoir)`);
+    for (const m of treffer) {
+      const davor = body.slice(Math.max(0, m.index - 300), m.index);
+      const ids = [...davor.matchAll(new RegExp(`\\b${m[1]}\\.id\\s*=\\s*(auth\\.uid\\(\\)|ich\\b)`, "g"))];
+      const id = ids.pop();
+      const zwischen = id ? davor.slice(id.index + id[0].length) : "";
+      if (!id || (id[1] === "ich" && !ichIstAppelant) || /\b(select|from)\b/i.test(zwischen)) fehler.push(`${name} : ${m[1]}.drole lu sans ${m[1]}.id = auth.uid() dans la même requête`);
+    }
+    return fehler;
+  };
+  it("témoin N3 : les quatre portes N3 ne lisent `.drole =` que sur l'appelant (p.id = auth.uid(), ou ich := auth.uid()), dans la même requête", () => {
     const fehler = [];
     for (const name of N3_APPELANT) {
       const f = F.filter((x) => x.name === name).pop();
       if (!f) { fehler.push(`${name} : introuvable`); continue; }
-      const ichIstAppelant = /\bich\s+uuid\s*:=\s*auth\.uid\(\)/.test(f.body);
-      const treffer = [...f.body.matchAll(/(\w+)\.drole\s*(=|\bin\b|\bis\b)/g)];
-      if (!treffer.length) fehler.push(`${name} : plus aucune garde (motif à revoir)`);
-      for (const m of treffer) {
-        const davor = f.body.slice(Math.max(0, m.index - 300), m.index);
-        const id = new RegExp(`\\b${m[1]}\\.id\\s*=\\s*(auth\\.uid\\(\\)|ich\\b)`).exec(davor);
-        if (!id || (id[1] === "ich" && !ichIstAppelant)) fehler.push(`${f.datei} · ${name} : ${m[1]}.drole lu sans ${m[1]}.id = auth.uid()`);
-      }
+      fehler.push(...appelantFehler(`${f.datei} · ${name}`, f.body));
     }
     expect(fehler).toEqual([]);
+  });
+  it("témoin N3 : il casse sur un alias réutilisé dans une sous-requête voisine, et sur un `ich` qui n'est pas l'appelant", () => {
+    const gut = "ich uuid := auth.uid(); if not exists (select 1 from public.profiles p where p.id = ich and p.role = 'disposition' and p.drole in ('chefin')) then";
+    expect(appelantFehler("gut", gut)).toEqual([]);
+    expect(appelantFehler("gut2", "if exists (select 1 from public.profiles p where p.id = auth.uid() and p.drole = 'master') then")).toEqual([]);
+    const nachbar = "if exists (select 1 from public.profiles p where p.id = auth.uid()) and exists (select 1 from public.profiles p where p.drole = 'chefin') then";
+    expect(appelantFehler("nachbar", nachbar)).toEqual(["nachbar : p.drole lu sans p.id = auth.uid() dans la même requête"]);
+    const unter = "select 1 from public.profiles p where p.id = auth.uid() and exists (select 1 from public.profiles q, public.profiles p where p.drole = 'lohn')";
+    expect(appelantFehler("unter", unter)).toEqual(["unter : p.drole lu sans p.id = auth.uid() dans la même requête"]);
+    expect(appelantFehler("fremd", "ich uuid := p_uid; select 1 from public.profiles p where p.id = ich and p.drole = 'chefin'")).toEqual(["fremd : p.drole lu sans p.id = auth.uid() dans la même requête"]);
   });
   it("les profils d'un compte (zwilling_konto_profile) : en garde de droit, sinon revus et sous la clé", () => {
     const fehler = [];
