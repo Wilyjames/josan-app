@@ -99,7 +99,7 @@ Captures (dans `docs/z1-rapports/hotfix-digzw-1213/`, réduites) : `<écran>-ava
   audit) : **UTC** 2 254 verts, 21 rouges (les 20 préexistants ci-dessus + `schrift-einheitlich` : VerteilungRegler,
   leitstand/*, chez D1) ; **Europe/Berlin** : identique.
 - `hotfix-digzw-1213-browser.test.js` (32 cas, dont le repli expert ; 10 onglets × 2560×1080/1920×1080/1440/390 × clair/sombre) :
-  **UTC 32/32** (passe complète sur le code final) ; Berlin 31/31 à la passe précédente (avant le cas du repli).
+  **UTC 32/32, Europe/Berlin 32/32** (passes complètes sur le code final).
 
 ## 7. Commits
 
