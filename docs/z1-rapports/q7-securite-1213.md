@@ -144,3 +144,52 @@ Les 6 rouges de classes Zwilling relevés au premier passage sont tombés avec l
 - Commits sur `z1/rouge-t6-1213`, tous signés Z1 sauf le merge adaef0f685 (déjà signalé).
 
 Aucun fichier de paie, aucun App.jsx, aucune clé, aucun écran touchés.
+
+---
+
+# Q7b — Contre-audit sécurité des migrations du 13.12 arrivées après Q7
+
+Branche `z1/rouge-t6-1213`, fusionnée avec `z1/zwilling-fusion-1213` @095a96c556 (merge signé Z1).
+Banc : `src/__tests__/q7-securite-1213/q7b-migrationen-1213-pglite.test.js`, sur le même monde PGlite que Q7 (18 comptes).
+
+## Périmètre
+
+Les huit migrations demandées : 20261213120000 (alle_sinne), 121300 (nur_hauptprofil, Träger), 121310 (classes des Träger), 140000 (leitstand_voll), 153000 (josan_voll_messung), 170000 (concept_reste), 600400 (client_fehler_meldung), 610000 (nur_hauptprofil_ueberall).
+
+Le banc inclut **d'office** toute migration `2026121363xxxx` (MESURE) et `2026121364xxxx` (HF3) dès qu'elle arrive dans le dépôt. **Aucune n'y était au moment de l'audit** : la branche `z1/mesure-1213` n'existe pas encore sur le dépôt, et je n'ai trouvé aucune migration HF3 du jour.
+
+## Verdicts
+
+| contrôle | résultat |
+|---|---|
+| Fonctions SECURITY DEFINER de ces migrations : search_path | toutes à `''` (vide), **sauf** `client_fehler_zaehlen` et `client_fehler_meldungen` (600400), en `public, pg_temp` → **corrigé** (20261213650000) |
+| Exécutables par anon ou par PUBLIC | aucune |
+| Exécutables par authenticated → garde de l'appelant | toutes : `zwilling_*_garde`, `zwilling_konto_profile`, `zwilling_darf_regeln`, `zwilling_regler_leitung`, `authorize('config.write')`, `auth.uid()` |
+| Lecture de paie individuelle ou de santé | aucune table de paie ni de santé lue ; `app_state` lu seulement sur `state:ketten` et `state:koordination` |
+| Tables neuves (`zwilling_profil_traeger`, `…_verlauf`, `zwilling_kette_woche`, `zwilling_autonomie_beleg`, `zwilling_josan_ja`, `zwilling_eine_hand_spur`) | RLS armée, aucune policy, aucun droit direct : accès par RPC seulement |
+| Inverses | tous présents ; aucun `delete`, `truncate` ni `drop table` |
+
+**Matrice exécutée, les 11 clés du jour allumées** (23 RPC × 18 comptes) :
+- MA1, MA2 et le compte sans profil reçoivent 42501 partout. Deux exceptions sont voulues, et refusent toujours une entrée vide :
+  - `client_fehler_zaehlen`, ouvert à tout compte connecté ;
+  - `zwilling_josan_ja_messen`, ouvert au Mitarbeiter pour deux lignes Josan seulement.
+- Fonctions de la Leitung (`zwilling_dossier_lesen`, `zwilling_regler_titulare`, `zwilling_profil_traeger_setzen`, `zwilling_leitstand_soll_setzen`, `client_fehler_meldungen`) : seuls master et chefin passent ; les 13 autres profils reçoivent 42501.
+- Les autres fonctions sont ouvertes au bureau entier, comme le dit leur garde.
+- Aucun refus brut : chaque refus est un code SQLSTATE.
+
+**client_fehler (600400) : aucune donnée personnelle ne passe-t-elle ?**
+- Prouvé de bout en bout. Un message de refus contenant un e-mail, un texte cité, un montant et un nom inventé est enregistré sous la forme « Keine Berechtigung für … abgelehnt » : sans e-mail, sans texte cité, sans nombre, sans « € », sans le nom.
+- La lecture des messages reste à master et chefin.
+- Risque résiduel (faible, non corrigé) : la liste blanche reprend les mots du code (allemand et français). Aucun des noms de famille ou prénoms allemands les plus courants n'y figure ; mesuré dans le bac à sable, sans aucun nom écrit dans le dépôt. Seuls passent des noms communs du vocabulaire (Kunde, Stamm, Wetter…), rarement des noms de famille et jamais accompagnés d'un identifiant.
+
+## Correction
+
+`supabase/migrations/20261213650000_q7b_client_fehler_search_path.sql` : `alter function … set search_path = ''` pour `client_fehler_zaehlen(jsonb)` et `client_fehler_meldungen(int)`.
+- Leurs corps nomment déjà chaque objet par son schéma : rien d'autre ne change (corps, droits, entrée, sortie).
+- Inverse : `supabase/rollback/20261213650000_q7b_client_fehler_search_path_inverse.sql` (rend `public, pg_temp`, n'efface rien).
+- Le banc rejoue l'inverse et voit le retour en arrière (il mord), puis réapplique la migration.
+
+## Reste (signalé, non corrigé)
+
+1. **`zwilling_kette_woche_schreiben` (140000)** : tout compte du bureau peut écrire le premier, une seule fois, les heures d'une semaine close (de 0 à 100000). C'est la conception écrite (« le premier compte du bureau qui ouvre le Leitstand »). Mais ces heures nourrissent le Soll : un compte pourrait fausser l'historique. C'est un risque d'**intégrité**, pas de confidentialité. Pour le fermer, il faudrait que le serveur calcule lui-même la semaine, ou réserver l'écriture à la Leitung. Décision à Z1.
+2. **`zwilling_autonomie_melden` et `zwilling_eine_hand_messen`** : ouverts au bureau entier, ils écrivent des mesures (une par fait, clé unique). Même nature, intégrité seulement.
