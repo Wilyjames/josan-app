@@ -4,7 +4,8 @@
 //   ② l'onglet actif du Planungs-Assistent lisible en sombre (constat Q3 : 1,03:1 → 12,6:1, mesuré dans la scène) ;
 //   ③ G5 : le plan envoyé tire les modules ensemble ;
 //   ④ A1 : le Planungsassistent reçoit le Soll de couverture de la boucle ;
-//   ⑤ R3 : Unterkunft et Fahrgemeinschaft connaissent le plan proposé avant qu'il soit écrit.
+//   ⑤ R3 : Unterkunft et Fahrgemeinschaft connaissent le plan proposé avant qu'il soit écrit ;
+//   ⑥ A8 : les propositions suivent le plan (l'envoi fait relire les modules qui en dépendent).
 // ============================================================
 import { describe, it, expect, vi, afterEach } from "vitest";
 import fs from "node:fs";
@@ -256,5 +257,38 @@ describe("⑤ R3 — Unterkunft et Fahrgemeinschaft connaissent le plan proposé
     expect(u).toContain('<ImVorschlag modul="unterkunft" />');
     const f = lies("src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx");
     expect(f).toContain('<ImVorschlag modul="fahrgemeinschaft" />');
+  });
+});
+
+describe("⑥ A8 — les propositions suivent le plan : l'envoi fait relire les modules qui en dépendent", () => {
+  const client = () => { const l = []; return { l, invalidateQueries: (x) => { l.push(x.queryKey); } }; };
+  it("AUS : rien n'est invalidé", async () => {
+    await lade({});
+    const { vorschlaegeNachziehen } = await import("../q3/nachziehen.js");
+    const c = client();
+    expect(vorschlaegeNachziehen(c)).toEqual([]);
+    expect(c.l).toEqual([]);
+  });
+  it("AN : chaque module par sa racine ciblée ; un module qui refuse ne bloque pas les autres", async () => {
+    await lade({ [Q3]: "an" });
+    const { vorschlaegeNachziehen } = await import("../q3/nachziehen.js");
+    const c = client();
+    expect(vorschlaegeNachziehen(c)).toEqual(["fahrgemeinschaft", "unterkunft", "material", "kraftstoff"]);
+    expect(c.l).toEqual([["fahrgemeinschaft", "vorschlaege"], ["unterkunft", "entscheidung-roh"], ["material"], ["kraftstoff", "leitstand"]]);
+    let n = 0;
+    const halb = { invalidateQueries: () => { n += 1; if (n === 2) throw new Error("x"); } };
+    expect(vorschlaegeNachziehen(halb)).toEqual(["fahrgemeinschaft", "material", "kraftstoff"]);
+    expect(vorschlaegeNachziehen(null)).toEqual([]);
+  });
+  it("AN : l'envoi réussi fait relire, et la carte « Mitgezogen » le dit", async () => {
+    await lade({ [Q3]: "an" });
+    const { sendungMelden, sendungJetzt } = await import("../q3/mitgezogenStand.js");
+    const c = client();
+    expect(sendungMelden({ tag: "KW51" }, [{ name: "Testperson A", baustelle: "Baustelle Nord" }], new Date("2026-12-13T08:00:00Z"), c)).toBe(true);
+    expect(c.l).toHaveLength(4);
+    expect(sendungJetzt().nachgezogen).toEqual(["fahrgemeinschaft", "unterkunft", "material", "kraftstoff"]);
+    const { default: Mitgezogen } = await import("../q3/Mitgezogen.jsx");
+    const html = r(h(Mitgezogen, { weekTag: "KW51" }));
+    expect(html).toContain("Vorschläge neu gelesen: Fahrgemeinschaft, Unterkunft, Material, Kraftstoff");
   });
 });

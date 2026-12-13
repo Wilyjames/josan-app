@@ -44,6 +44,15 @@ chapitres 7 et 8 (organes, raccordements, grands groupes), trouvé par le contre
   `PlanungsPanel.jsx` (le hook après le classement r36), de `unterkunft/components/UnterkunftBereich.jsx` et de
   `fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx` (+ l'import sur une ligne d'imports existante chacun).
 
+- **A8 (ch. 7) — les propositions suivent le plan** : un changement de plan prévenait les profils (Planänderung) sans
+  rien faire relire. Après un envoi RÉUSSI de « Plan an alle senden », les lectures dont dépendent les propositions sont
+  invalidées par leur racine ciblée — `["fahrgemeinschaft","vorschlaege"]` (Fahrgemeinschaft recalcule à l'ouverture ;
+  la recomposition de F5b, lecture pure, suit ces données), `["unterkunft","entscheidung-roh"]`, `["material"]`,
+  `["kraftstoff","leitstand"]` — et la carte « Mit dem Plan mitgezogen » écrit « Vorschläge neu gelesen: … ». Aucune
+  écriture, aucun recalcul serveur. Fuhrpark : aucune proposition liée au plan dans l'app, rien à relire (dit dans G5).
+  Fichiers : `q3/nachziehen.js` ; `q3/mitgezogenStand.js` (appel dans `sendungMelden`, déjà posé à l'envoi par G5) ;
+  `q3/Mitgezogen.jsx`. Aucun hôte de plus.
+
 **Bancs** : `src/modules/zwillingRegler/__tests__/q3-konzept-1213.test.jsx`. Scènes : `zwillingRegler/__tests__/browser/raccord36.html?v=assistent&q3=1`, `raccord36.html?v=vorschlag&q3=1` (`&soll=start` : lecture tombée), `zwillingRegler/__tests__/browser/q3.html?v=mitgezogen|imvorschlag` (`&dark=1`, `&an=0`).
 Captures : `docs/z1-rapports/captures-q3k-1213/`.
 

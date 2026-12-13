@@ -9,10 +9,13 @@ import { useSendung } from "./mitgezogenStand.js";
 import { mitziehen } from "./mitziehen.js";
 import { useZwillingStand } from "../etape5/zwillingStand.js";
 import { Z36_CSS } from "../r36/stil.js";
+import { NACHZIEHEN } from "./nachziehen.js";
+
+const WORT = Object.freeze(Object.fromEntries(NACHZIEHEN.map((n) => [n.modul, n.wort])));
 
 const TON = Object.freeze({ offen: "warn", frei: "ok", ungemessen: "grau" });
 
-export function MitgezogenKarte({ zeilen, weekTag, orte = [] }) {
+export function MitgezogenKarte({ zeilen, weekTag, orte = [], nachgezogen = [] }) {
   if (!Array.isArray(zeilen) || !zeilen.length) return null;
   const offen = zeilen.filter((z) => z.stand === "offen").length;
   return (
@@ -32,6 +35,7 @@ export function MitgezogenKarte({ zeilen, weekTag, orte = [] }) {
           </li>
         ))}
       </ul>
+      {nachgezogen.length ? <p className="z36-fuss" data-anker="zwilling.q3.nachgezogen">{tt("Vorschläge neu gelesen")}: {nachgezogen.map((m) => tt(WORT[m] || m)).join(", ")}</p> : null}
     </section>
   );
 }
@@ -50,5 +54,5 @@ export default function Mitgezogen({ weekTag }) {
   const sendung = useSendung();
   const z = useZwillingStand();
   if (!q3An() || !sendung || !weekTag || sendung.weekTag !== String(weekTag)) return null;
-  return <MitgezogenKarte zeilen={mitziehen(z && z.welt, sendung.baustellen)} weekTag={sendung.weekTag} orte={sendung.baustellen} />;
+  return <MitgezogenKarte zeilen={mitziehen(z && z.welt, sendung.baustellen)} weekTag={sendung.weekTag} orte={sendung.baustellen} nachgezogen={sendung.nachgezogen || []} />;
 }
