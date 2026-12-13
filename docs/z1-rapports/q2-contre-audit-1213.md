@@ -161,14 +161,14 @@ Preuve = banc(s) lancé(s) ici, UTC puis Europe/Berlin (compteurs au §1), ou ca
 | 6.V5 | Rechte, Konto : compte sans Personalakte, titulaire sans le droit | `profil-regelkreis-1213.test.jsx` (`konto_akte`) | **PARTIEL** — compte sans Akte ; titulaire/Vertretung sans droit : **MANQUE** |
 | 6.V6 | Verlauf, Rückgängig, Papierkorb : rejouer, prouver, annuler | `concept-reste-1213-pglite.test.js` ④, `concept-reste-1213-rest.test.jsx` R6 | **PARTIEL** — Dossier ; Rückgängig reste « geplant » (F5b) |
 | 6.K1 | Notifications : une par événement et par profil, regroupée, triée, s'éteint seule | `katalog-ueberall-1213*.test.*` (3), `ein-zustand-1213-pglite.test.js` | **PARTIEL** — profil principal et extinction prouvés ; regroupement et tri par heures : **MANQUE** |
-| 6.K2 | Chat : message lié à sa Schicht ; problème → événement | — | **MANQUE** |
+| 6.K2 | Chat : message lié à sa Schicht ; problème → événement | **`src/modules/zwillingRegler/__tests__/q2-chat-problem-1213.test.jsx`** 6/6 UTC et Berlin (source, règle, hook) ; voisins (bancs citant entscheidungen, useC2Quellen, kompass, anker, catalogue, chat/logic : 143 fichiers) 2232/2232 Berlin, 2067/2067 UTC (banc-spielen exige Berlin) | **CORRIGÉ Q2** (`zwilling:q2_konzept_1213`) : règle `problem_gemeldet` — chaque « Problem melden » non lu devient un fait de la file (Einsatzleitung), lié à la Schicht unique que le plan donne à la personne ce jour-là (sinon « ohne Schicht ») ; texte libre jamais repris ; sans pastille de plus ; App.jsx 0 ligne |
 | 6.K3 | Assistent : voix du Zwilling, exécution après « Ja » | `gruppe-zwilling-1213.test.js`, `voll-handeln-1213.test.js`, `j3-ja-messung-baustelle-pglite.test.js` | **OK** |
 | 6.K4 | Smart, Erfahrung : leçons rappelées quand la situation revient | `raccord-36-1213.test.jsx`, `erfahrung-verbunden.test.js` | **PARTIEL** — Machbarkeit et Ketten seulement |
 | 6.K5 | Diagnose : fraîcheur, erreurs, prévisions contre réel | — | **PARTIEL / EN COURS F5b** (6aaeec31e0 santé) ; prévisions contre réel : **MANQUE** |
 
 ## 6. Ce qui reste (manques non corrigés ici, avec la cause)
 
-Manquent partout, F5b et J2 compris : Chat (6.K2), qualification et Einweisung du
+Manquent partout, F5b et J2 compris : qualification et Einweisung du
 collègue dans le Tausch (6.P5), Checkliste par Schicht (6.T6),
 Behinderung → Nachtrag (6.T7), goulot par titulaire (6.A1), titulaire sans le droit (6.V5), regroupement et tri des
 notifications (6.K1), prévisions comparées au réel (5.4, 6.K5), correction automatique des seuils (5.11).

@@ -88,13 +88,26 @@ l'écran le dit. Fichiers : `src/modules/zwillingRegler/q2/notationFakten.js`, `
 Répartition avec MESURE (ligne 124, z1/mesure-1213), arbitrée par Z1 : une seule source qui PROPOSE — ce bloc
 (`faktVorschlagen` → `notenVorschlaege`) ; MESURE COMPTE (proposé, décidé, délai). Même fait = même clé (quelle + refId).
 
+**AN (9) — 6.K2 Chat, le problème déclaré devient un événement de la boucle, lié à sa Schicht** : « Problem melden »
+(chat/einreichen.js → fil Disposition, thème « problem ») écrivait un message que seul l'avertissement du Cockpit comptait.
+Sous la clé, la règle `problem_gemeldet` (lib/entscheidungen.js, `Q2_REGELN`, `nurWennGefragt`, `pastille: false` : le
+Cockpit l'annonce déjà) entre dans la file : un fait par message « problem » non lu du Mitarbeiter (la définition du
+Cockpit), chez l'Einsatzleitung (`besitzer`), ziel `msgs`. Chaque fait est lié à la Schicht que le PLAN donne à la personne
+ce jour-là (`chat/logic.js#maSchichten`, le fil `s_<KW>_b<block>_t<tag>`) : une seule ce jour → Baustelle et Schicht nommées ;
+aucune ou plusieurs → « ohne Schicht » (jamais devinée). Le texte libre ne sort jamais (il peut porter une donnée de santé).
+Source livrée par `useC2Quellen` (state:msgs, la clé de cache `["q2","msgs"]`) seulement sous la clé ET pour un profil qui
+lit le thème « problem » (`themenVon`) ; AUS : le même objet gelé vide, aucune requête. Fichiers :
+`src/modules/zwillingRegler/q2/chatProblem.js` ; `src/lib/entscheidungen.js` (2 lignes modifiées, le tableau `Q2_REGELN` ajouté) ;
+`src/hooks/useC2Quellen.js` (3 lignes modifiées, 4 ajoutées). App.jsx : 0 ligne. Pas d'écran neuf : le fait vit dans la file
+(Entscheidungsfeld, Kompass, Regelkreis).
+
 **AUS** (absente, « aus », mal écrite) : les trois sortes d'hier, au caractère près ; le Brett d'hier, au caractère près
 (aucune lecture du plan).
 
 **Hors clé (correction d'affichage)** : `reglerPremium/stil.js` — à 390 px, l'écart sous un chiffre (« −96 ») était coupé
 quand la marque « besser » le précédait ; il passe à la ligne.
 
-**Bancs** : `src/modules/zwillingRegler/__tests__/q2-konzept-1213.test.jsx`, `src/modules/anschlaege/__tests__/q2-aushang-schichten-gefahr-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-abwesenheit-prognose-1213.test.jsx`, `src/modules/dispoteam/__tests__/q2-nachricht-aufgabe-1213.test.js`, `src/modules/tagesbericht/__tests__/q2-ziele-des-tages-1213.test.jsx`, `src/modules/abschluss/__tests__/q2-abschluss-hindernisse-1213.test.jsx`, `src/modules/verwaltung/__tests__/q2-anforderung-erfuellt-1213.test.js`, `src/modules/notation/__tests__/q2-notation-fakten-1213.test.jsx`. Scène du Brett : `src/modules/anschlaege/__tests__/browser/q2-brett.html?q2=1&auf=1`. Scène : `hotfix-regler.html?tab=vergleich&premium=1&q2=1&nb=1`.
+**Bancs** : `src/modules/zwillingRegler/__tests__/q2-konzept-1213.test.jsx`, `src/modules/anschlaege/__tests__/q2-aushang-schichten-gefahr-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-abwesenheit-prognose-1213.test.jsx`, `src/modules/dispoteam/__tests__/q2-nachricht-aufgabe-1213.test.js`, `src/modules/tagesbericht/__tests__/q2-ziele-des-tages-1213.test.jsx`, `src/modules/abschluss/__tests__/q2-abschluss-hindernisse-1213.test.jsx`, `src/modules/verwaltung/__tests__/q2-anforderung-erfuellt-1213.test.js`, `src/modules/notation/__tests__/q2-notation-fakten-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-chat-problem-1213.test.jsx`. Scène du Brett : `src/modules/anschlaege/__tests__/browser/q2-brett.html?q2=1&auf=1`. Scène : `hotfix-regler.html?tab=vergleich&premium=1&q2=1&nb=1`.
 Captures : `docs/z1-rapports/captures-q2-1213/` (2560×1080, 1920×1080, 1440, 390 ; clair et sombre).
 
 **Retour** : retirer la clé de `read_from`. Rien côté serveur.
