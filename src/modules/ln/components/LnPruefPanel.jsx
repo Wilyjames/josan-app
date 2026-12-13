@@ -24,7 +24,7 @@ import { klickbar } from "../../koordination/logic.js";
 // boîte de LECTURE (`gefahr: false`, un seul bouton « Schließen ») qui montre
 // les chiffres qui composent l'estimation.
 import { frage } from "../../../lib/frage.js";
-import { useAssistentMelden, useEreignisseMelden, lnPruefscoreKonstate, lnAbgelehntEreignisse } from "../../zwillingZustand/assistenten.js";   // Z1 étape 2b (zwilling:ein_zustand_1213, AUS : rien ne part)
+import { useAssistentMelden, useEreignisseMelden, lnPruefscoreKonstate, lnAbgelehntEreignisse } from "../../zwillingZustand/assistenten.js"; import { lnPruefBauen } from "../../zwillingRegler/q3/lnFakten.js";   // Z1 étape 2b (zwilling:ein_zustand_1213, AUS : rien ne part)
 
 const STUFE_FARBE = { sauber: "gruen", kleine_abweichung: "grau",
   pruefen: "orange", kritisch: "rot", ungeprueft: "grau" };
@@ -72,7 +72,7 @@ export default function LnPruefPanel({ liste = [], alleWochen = [], stundensatz 
       { baustelle: e.title, anr: e.anr, personen: e.team, stunden: e.stunden || 0 }) }))
     .filter((x) => x.s.unterschiede.length), [liste]);
   // Z1 · étape 2b : le score part dans la file du Zwilling (une liste encore vide n'est pas une mesure) ; un LN abgelehnt est un événement.
-  useAssistentMelden("ln_pruefscore", lnPruefscoreKonstate, (liste || []).length ? scores : null);
+  useAssistentMelden("ln_pruefscore", lnPruefBauen(lnPruefscoreKonstate), (liste || []).length ? scores : null);
   useEreignisseMelden(lnAbgelehntEreignisse, liste);
 
   // ============================================================
