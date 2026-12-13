@@ -103,7 +103,8 @@ const antwortFehler = [];
 page.on("response", async (res) => {
   if (res.status() < 400) return;
   let body = ""; try { body = (await res.text()).slice(0, 240); } catch { /* corps illisible */ }
-  antwortFehler.push({ schirm: AKTUELL.name, status: res.status(), pfad: res.url().replace(FAKE, "").split("?")[0], body });
+  const anfrage = String(res.request().postData() || "").replace(/"value":\s*(\{|\[)[\s\S]*$/, '"value":…').slice(0, 200);
+  antwortFehler.push({ schirm: AKTUELL.name, status: res.status(), methode: res.request().method(), pfad: res.url().replace(FAKE, "").split("?")[0], query: res.url().split("?")[1] || "", anfrage, body });
 });
 
 async function ruhe(ms = 900) {
