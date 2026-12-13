@@ -55,11 +55,14 @@ const DROLES_ERLAUBT = {
   glocke_empfaenger: "branche AUS (corps d'hier) ; AN : zwilling_hp_konten pour « dispo:<profil du bureau> »",
   eigene_meldungs_kanaele: "branche AUS, profils hors bureau ou résolus à personne (comme hier) ; AN : zwilling_hp_konto_profile",
 };
+const N3_APPELANT = ["n3_prognose_ist_darf", "n3_traeger_ohne_recht", "n3_engpass_traeger", "n3_ereignis_starts_lesen"];
 const DROLE_GLEICH_ERLAUBT = {
   ...DROLES_ERLAUBT,
   zwilling_profil_traeger_setzen: "la trace « von_profil » de qui a choisi (drole du compte qui règle), aucune distribution",
   zwilling_hp_hauptprofil: "le profil principal d'un compte (la règle elle-même)",
   zwilling_hauptprofil_konten: "branche AUS (corps de 110000, drole seul) ; AN : zwilling_hp_konten",
+  // Z1 N3 (13.12, accord Z1 15:01) : les quatre portes N3 lisent drole SEULEMENT pour le droit de l'appelant — témoin ci-dessous
+  ...Object.fromEntries(N3_APPELANT.map((n) => [n, "garde de droit : l'appelant par son profil principal (p.id = auth.uid()), aucune distribution"])),
 };
 // les profils d'un compte, seulement en GARDE DE DROIT (« a-t-il un profil du bureau », « est-il chefin / Leitung »)
 const GARDE = [
@@ -108,6 +111,22 @@ describe("① garde statique : aucune distribution neuve par l'addition des drol
   it("lire `.drole =` d'un profil (le principal SANS le Träger choisi) : seulement les fonctions revues", () => {
     const fehler = F.filter((x) => /\.drole\s*(=|\bin\b|\bis\b)/.test(x.body) && !DROLE_GLEICH_ERLAUBT[x.name]).map((f) => `${f.datei} · ${f.name}`);
     expect(fehler, "un profil → ses comptes passe par zwilling_hp_konten / zwilling_profil_konten / glocke_empfaenger").toEqual([]);
+  });
+  it("témoin N3 : les quatre portes N3 ne lisent `.drole =` que sur l'appelant (p.id = auth.uid(), ou ich := auth.uid())", () => {
+    const fehler = [];
+    for (const name of N3_APPELANT) {
+      const f = F.filter((x) => x.name === name).pop();
+      if (!f) { fehler.push(`${name} : introuvable`); continue; }
+      const ichIstAppelant = /\bich\s+uuid\s*:=\s*auth\.uid\(\)/.test(f.body);
+      const treffer = [...f.body.matchAll(/(\w+)\.drole\s*(=|\bin\b|\bis\b)/g)];
+      if (!treffer.length) fehler.push(`${name} : plus aucune garde (motif à revoir)`);
+      for (const m of treffer) {
+        const davor = f.body.slice(Math.max(0, m.index - 300), m.index);
+        const id = new RegExp(`\\b${m[1]}\\.id\\s*=\\s*(auth\\.uid\\(\\)|ich\\b)`).exec(davor);
+        if (!id || (id[1] === "ich" && !ichIstAppelant)) fehler.push(`${f.datei} · ${name} : ${m[1]}.drole lu sans ${m[1]}.id = auth.uid()`);
+      }
+    }
+    expect(fehler).toEqual([]);
   });
   it("les profils d'un compte (zwilling_konto_profile) : en garde de droit, sinon revus et sous la clé", () => {
     const fehler = [];
