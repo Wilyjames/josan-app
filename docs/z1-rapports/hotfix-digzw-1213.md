@@ -143,3 +143,14 @@ clé éteinte. **Corrigé dans le code** (`c096792ae7`), pas dans le banc.
 
 Re-rendu des 6 références (md5 et longueurs, seul écart : `--fs-3xl` de Q9) : préparé, **non poussé** — la réécriture des empreintes a été
 bloquée par la garde de cette session ; à faire sur accord (ou par Z1).
+
+Bancs après fusion `761aef9d64` (t0 + t3) et correctifs (`c096792ae7`, `b0a9c2e94a`) : 94 fichiers, UTC et Berlin identiques —
+2156 verts / 20 rouges (les seuls 20 ci-dessus, écart Q9) / 1 sauté ; design.schrift-einheitlich et design.klassen-existieren **verts** ;
+banc navigateur hotfix-digzw-1213-browser 32/32 UTC et Berlin.
+
+## 9. Übersicht à 2560×1080 (défaut vu par HF3)
+
+Le héros restait seul dans une colonne gauche étroite, vide sur toute la hauteur. Désormais (≥ 1800 px, Übersicht seulement) la Lage
+est un bandeau pleine largeur en tête ; ≥ 2200 px, « Heute » et « Offene Punkte » côte à côte dessous, le Team-Cockpit pleine largeur.
+Héros + Heute + Offene Punkte tiennent dans 1080. 1440 et 390 inchangés. Captures `cockpit-nachher-2560x1080-hell.jpg`,
+`cockpit-nachher-1920x1080-dunkel.jpg` ; banc navigateur : bandeau ≥ 98 % de la largeur, contenu dessous et commençant dans 1080.
