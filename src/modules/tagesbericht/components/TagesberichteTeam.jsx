@@ -87,6 +87,7 @@ import { digzwPremiumAn } from "../../zwillingRegler/premium/schalter.js";
 import { ZwRuhig } from "../../zwillingRegler/premium/Lage.jsx";
 import UebersichtLage, { LageAus, StammLage } from "./DigZwLage.jsx";
 import { useCockpitBefund } from "../digzwBefund.js";
+import { DIGZW_CSS } from "../digzwStil.js";
 import { kalenderLage, berichteLage, standLage, auftraegeLage, vertretungLage, zieleLage, lernenLage, ablaufLage } from "../digzwLage.js";
 import { cockpitDaten } from "./TeamCockpit.jsx";
 import { breitAttr, breitStil } from "../bueroBreite.jsx";   // M3 hotfix 08.12 : toute la largeur sous zwilling:mein_fokus_1208 (AUS : {} / null)
@@ -281,7 +282,9 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
   const heute = heuteVorgabe || heuteIso();
   const premium = digzwPremiumAn();   // HF4 (13.12) : AUS → rien ne change plus bas
   const [lagen, setLagen] = useState({});
-  const [signaleOffen, setSignaleOffen] = useState(false);   // HF4 : « Signale im Stamm bearbeiten » ouvre le repli des Signale
+  const [signaleOffen, setSignaleOffen] = useState(false);
+  // HF4 (moniteur 2560 × 1080) : au-delà de 2200 px les Signale ont leur colonne à côté du Stamm — dépliés d'office
+  const [breitBild] = useState(() => { try { return premium && typeof window !== "undefined" && window.matchMedia("(min-width: 2200px)").matches; } catch { return false; } });   // HF4 : « Signale im Stamm bearbeiten » ouvre le repli des Signale
   const melden = useMemo(() => Object.fromEntries(["stand", "auftraege", "vertretung", "ziele", "vorschlaege", "ablauf"]
     .map((k) => [k, (l) => setLagen((alt) => (alt[k] === l ? alt : { ...alt, [k]: l }))])), []);
   const mitStand = erinnerungAn();
@@ -456,7 +459,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
         {reiter === "stamm" ? <>{designAn() && stammFokus
           ? <StammEditor key={`fokus:${stammFokus.profil_id}`} konten={stammKonten} fokus={stammFokus} onZurueck={() => setReiter("lesen")} />
           : <StammEditor konten={stammKonten} />}
-          {signaleAn() ? <ZwRuhig n={1} label="Signale aus dem Cockpit zuordnen" start={signaleOffen} anker="digzw.signale"><SignaleReferenz heute={heute} /></ZwRuhig> : null}<HinweisAngaben heute={heute} /></> : null}
+          {signaleAn() ? <ZwRuhig n={1} label="Signale aus dem Cockpit zuordnen" start={signaleOffen || breitBild} anker="digzw.signale"><SignaleReferenz heute={heute} /></ZwRuhig> : null}<HinweisAngaben heute={heute} /></> : null}
         {reiter === "stand" ? <ErfassungsStand heute={heute} bandMelden={false} onLage={melden.stand} /> : null}
         {reiter === "auftraege" ? <AuftraegeLeitung heute={heute} onLage={melden.auftraege} /> : null}
         {reiter === "vorschlaege" ? <LernVorschlaege heute={heute} namen={namen} onLage={melden.vorschlaege} /> : null}
@@ -464,6 +467,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
         {reiter === "ziele" ? <><ZieleTeam heute={heute} namen={namen} onLage={melden.ziele} />{zielgespraechAn() ? <ZielgespraecheTeam heute={heute} namen={namen} /> : null}</> : null}
         {reiter === "ablauf" ? <AblaufVerwaltung heute={heute} {...(ablaufProps || {})} onLage={melden.ablauf} /> : null}
       </>
+      <style data-anker="digzw.stil">{DIGZW_CSS}</style>
     </div>
   ) : null;
 
