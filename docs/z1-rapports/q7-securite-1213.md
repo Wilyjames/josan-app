@@ -826,3 +826,137 @@ Réécritures **voulues** (relues, en exception) :
   - Le modus « training » passe au simulateur et au serveur (`zwilling_szenario_speichern` accepte `p_modus` = training).
   - Les derniers corps d'`annehmen` (730300, 730400) refusent une Übung côté serveur (0A000). Le refus du client n'est pas la seule barrière.
   - `sessionStorage` (`josan_tutorial`) ne porte que l'ordre de mission du tutoriel. Aucune donnée personnelle.
+
+## Q7x-2 — N3 731400 corrigée (@457ef23f5c, au-dessus de 2fc9f730ec) : falsification fermée, conforme
+
+- **Le correctif** :
+  - une entrée dont `maId` et `mitarbeiterId` sont présents et différents est écartée ;
+  - l'identifiant passe avant le nom, et le nom ne sert que sans aucun identifiant ;
+  - écrite par un compte `mitarbeiter`, une absence ne compte qu'à **son** `profiles.mitarbeiter_id`.
+- **Sonde rejouée** (PGlite, compte Mitarbeiter ma1 par `app_state_eigen_schreiben`, Schichten de ma2 au plan) :
+  - B (`mitarbeiterId` d'autrui, la falsification de Q7x) : accepté par la garde, **0 fait** (3 avant le correctif).
+  - E (sans `maId`, `mitarbeiterId` d'autrui, nom à soi), la variante que N3 a fermée en plus : 0 fait.
+  - A, C et F (nom ou `maId` d'autrui) : refusés par la garde.
+  - D (honnête, sans Schicht) : 0 fait.
+  - **G** (ma2, sa propre Krankmeldung) : **3 faits** — le chemin légitime marche.
+- **Élargissement des statuts** (`beantragt`, `in_pruefung`, `pruefung`, `rueckfrage`) : **sûr**.
+  - Ce sont des états d'avant décision, comme `eingereicht`, déjà compté. `abgelehnt` et `storniert` restent hors du compte.
+  - La dédoublonnage par personne et par période ignore le statut : passer d'un statut à l'autre ne crée aucun second fait.
+  - Un Mitarbeiter ne peut pas poser ces statuts lui-même (la garde refuse `in_pruefung`, sonde H) : seul le bureau les écrit.
+  - Aucun lecteur nouveau. Le fait reste sans motif.
+- **Bancs** sur 457ef23f5c avec mes migrations : banc de N3 (témoin ⑦ compris), q7c et q7w verts en UTC et en Berlin.
+  - Q7t-2 y signale `eigene_meldungs_kanaele | 670100`. La branche de N3 porte l'ancienne 670100, sans 696300 : c'est le défaut de 670100 corrigé en 140e8825ee, pas N3. Il disparaît sur l'arbre fusionné.
+- **Pour FUSION** : la fusion d75bacf660 porte encore l'ancienne 731400 (03f7dbe59f, signalé par C). Elle doit prendre 457ef23f5c.
+
+## Q7aa — passe sur efadf5b75b (z1/fusion-fixes-1213) : 740200 corrigée ; 731400 encore ancienne ; inverse de 696300 confirmé
+
+- **740200 @89ef32f351** (Z1) : `zwilling_q1_konzept_an()` est retirée à authenticated et accordée à service_role seul. **Conforme.** Le banc de HF2 est adapté (l. 76).
+- **efadf5b75b + 750000**, en UTC et en Berlin :
+  - verts : q7c, Q7t-2, q7w, `q1-soll-garde` ;
+  - 2 rouges dans `n1-kanaele-konto-inaktiv` (N1 696300) : « corps de 670100 + la garde » et « l'inverse = le corps de 670100 ».
+  - C'est la conséquence attendue de 670100 @140e8825ee (= 9d6d037099), qui porte déjà la garde. Ces rouges confirment Q7z : **l'inverse de 696300 rend l'ancien corps, sans S-KOMM-10**. N1 doit adapter l'inverse et son banc.
+- **731400 sur efadf5b75b = 0daa9b9efd**, l'ancien corps **avec la falsification**. Il faut prendre 457ef23f5c (Q7x-2).
+
+## Q7ab — HF3 d83c43827d (731200) et cae6d93731 (730400) ; F5b 740400 ; Q10 700bc5827b ; arbre fusionné à jour
+
+- **HF3 cae6d93731** (730400 corrigée sur place) : `zwilling_q6_ablauf_stand` passe de `sql` à `plpgsql`. **Conforme.**
+  - Même requête, même search_path vide, service_role seul.
+  - Le corps n'est plus lu à la pose : celle-ci ne dépend plus de l'ordre des tables Tagesbericht.
+- **HF3 d83c43827d** (731200 corrigée sur place) : dans `zwilling_frist_rejeu` et `_zaehlen`, « fuhrpark » devient deux règles, `fahrzeug_tuev_laeuft_ab#2` et `fuehrerschein_laeuft_ab#2`. **Conforme.**
+  - Gardes, droits, search_path vide et lecture seule sont inchangés.
+  - Le banc est **plus strict** : « fuhrpark » doit désormais être refusé (22023), et la somme des deux règles redonne les chiffres d'hier.
+- **Branche de HF3** (tête d83c43827d) avec mes migrations : `q2-frist-rejeu`, `q6-union-sortes`, `q6-weitere`, q7c, Q7t-2 et q7w verts en UTC et en Berlin. vertretung est rouge seulement parce que son registre ne contient pas 750000 (artefact).
+- **F5b 740400** (tête de z1/f5b-module-1213) : contenu identique à l'octet à 740200@08ce3de9e6, déjà conforme (Q7z). Plus aucun 740200 sur la branche de F5b. **La collision est levée.**
+- **Q10 700bc5827b** (Übungswelt rebâtie sur 72c9ca29b9) : **conforme**, client seul.
+  - `uebernehmen` et `angewendet` sont refusés en plus (0A000), sans appel serveur. Le serveur refuse de toute façon une Übung.
+- **Arbre fusionné à jour** avec 670100@140e8825ee, 731400@457ef23f5c, 740200@89ef32f351, 740400 (F5b), 730400 et 731200@d83c43827d et 750000 : q7c, Q7t-2 et q7w **24/24 en UTC et en Berlin**.
+- **Encore ouvert** : l'inverse de N1 696300, qui rend l'ancien corps de 670100 sans S-KOMM-10. Le banc N1 est rouge sur efadf5b75b (Q7aa). N1 est inactif : à confier par Z1.
+
+## Q7ac — correctifs de l'incident prod 16:58 (z1/pose-candidate-1213) : 30cba4f30a et 7753802f0f, client seul — conformes
+
+- **30cba4f30a** (`sinnBauen`, assistenten.js) : `useSinnMelden` et `sinnAbgleichen` n'appellent plus le bâtisseur sur une source `null`/`undefined`, et rattrapent son exception (avertissement console).
+  - **Aucun constat perdu quand la source est valide** : le bâtisseur est appelé à l'identique.
+  - Seuls `null` et `undefined` sont écartés. `0`, `""` et `false` passent encore.
+  - Les 7 appelants passent `null` pour « pas encore chargé ». Les 7 bâtisseurs rendaient déjà `null` sur une source absente : fahrgemeinschaft, plausibilität, material, notation, projektierung, statistik, unterkunft. Le résultat est donc identique, sans réconciliation dans les deux cas.
+  - Seules les deux lambdas qui levaient sur `null` (`m.inventar`, `a.liste`) ne sont plus appelées. C'est la cause de l'écran en erreur.
+  - Une exception sur source valide donnait l'écran en erreur, donc aucun constat non plus. Elle donne désormais aucun constat, avec un avertissement.
+- **7753802f0f** (`DeinStand.jsx`) : `sm.fahrzeug` absent (Ausfallschicht bezahlt) ne lève plus. Quand `fahrzeug` existe, la sortie est identique.
+- **Paie** : seuls `assistenten.js`, `DeinStand.jsx` et deux bancs neufs sont touchés. Ni lohn*, ni AbwesenheitenView, ni App.jsx, ni `supabase/`.
+- **Bancs** (tête 7753802f0f) : les deux bancs neufs et les voisins qui lisent assistenten et DeinStand, 13 fichiers, **691/691 en UTC et en Berlin**.
+
+## Q7ad — generalprobe n5 (rouge de PORTE-4 sur d75bacf660), rejouée sur la tête de FUSION 6ad0172098
+
+- **(c) fonctions SECURITY DEFINER exécutables par un client « sans contrôle »**. Sur d75bacf660, **3** fonctions :
+  1. `zwilling_q1_konzept_an()` (HF2 20261213740200) : **vrai trou**. Accordée à authenticated, sans contrôle ; elle ne rend que l'état d'une clé. **Corrigé** par Z1 (89ef32f351, service_role seul) : elle n'apparaît plus sur la tête de FUSION.
+  2. et 3. `zwilling_f2b_anwenden()` et `zwilling_f2b_zurueck()` (F2b 20261213700000) : **le banc retarde**.
+     - Leur première instruction est `perform public.netz_frist_mindest_gf()` (20261208021000). Elle passe service_role et un compte chefin actif (`auth.uid()`), et lève sinon.
+     - Le motif `kontrolle` du banc ne reconnaît pas ce nom, et la garde n'est pas en `*_garde`.
+     - Exécuté par q7c (Q7k) sur la tête de FUSION, 18 comptes : chefin passe ou reçoit 55000, les 17 autres reçoivent 42501. **Pas de trou.**
+  - **Aucune de ces fonctions n'est liée à une clé interdite.** Les clés interdites sont le point (d), distinct.
+- **(d) clés interdites nommées** : **ni l'une ni l'autre n'est allumée ni dépendance nouvelle.**
+  - `20261213620200 (N1) : netz:testmodus_1201`. `netz_motor_schalter` lit les trois clés du moteur comme le corps du 01.12 (20261201001000), avec un cache par instruction en plus. Elle est **service_role seul** et n'écrit aucune clé. La lecture est d'hier, pas nouvelle.
+  - `20261213731400 (N3) : rechte:gesundheit_lesen_katalog_1122`. Ce n'est **qu'un commentaire** (« n'est ni lue ni allumée »). Le banc cherche dans le texte brut.
+- **(b) inverses** :
+  - `20261213650300 (t6) : cron.unschedule(unknown) does not exist`. **De moi** : l'inverse testait `cron.job` mais pas `cron.unschedule`. La doublure de banc a `cron.job` et `cron.schedule` seuls.
+    - **Corrigé en place** (inverse jamais joué) : `to_regprocedure('cron.unschedule(text)')` est désormais exigé, comme la pose le fait pour `cron.schedule`. Sinon, avis seulement. Il n'efface toujours rien.
+  - Ce rouge masquait le suivant. Une fois levé, **`netz_verteilung_an()` ne retrouve pas son corps d'avant** :
+    - l'inverse de N1 **696000** la laisse sur le corps de 696000, qui lit `zwilling:eine_verteilung_1213` ;
+    - le corps de prod (20261204200500) lit `netz:verteilung_1204`.
+    - Après un retour complet, T16 suivrait la mauvaise clé. Pas de droit ouvert (service_role seul), mais **un retour infidèle**.
+    - **À corriger** (N1 archivé → FUSION, en place, inverse jamais joué) : l'inverse de 696000 doit re-poser le corps de 200500 pour `netz_verteilung_an()`, avec les mêmes revoke et grant.
+- **Inverse de 696300** (Q7z) : **pas encore corrigé** sur 6ad0172098. Il n'a pas la garde S-KOMM-10, et le banc N1 `reseau-n1-kanaele-konto-inaktiv` y est rouge (2).
+- **Le reste sur 6ad0172098** (+ mon inverse corrigé) : q7c, Q7t-2 et q7w **24/24 en UTC et en Berlin**. Banc `q7b-kette-woche-mahnen` vert dans les deux fuseaux.
+- **Prescriptions** (décision Z1 pour les bancs d'autrui) :
+  - (c) F2b : ajouter `netz_frist_mindest_gf\(` au motif `kontrolle` de generalprobe. C'est une garde réelle, exécutée par q7c (la même ligne est dans `_q7-migaudit.js` depuis Q7k). Ce n'est pas un affaiblissement : le nom désigne une garde vérifiée.
+  - (d) 731400 : N3 ou FUSION reformule le commentaire sans nommer la clé (rien d'autre ne change).
+  - (d) 620200 : exception motivée dans generalprobe, sur le modèle de 110700 (« lue comme le 01.12, service_role seul, jamais allumée »), à décider par Z1.
+  - (b) : FUSION corrige l'inverse de 696000 (netz_verteilung_an → corps de 200500) et celui de 696300 (corps de 670100 corrigée).
+
+## Q7ae — passe finale sur la tête de FUSION d3a3e0af2f ; N2 ligne 150 (abb7fdf47e) ; F5b 740500 (77c775af5d)
+
+- **d3a3e0af2f** (+ q7 de t6), en UTC et en Berlin :
+  - verts : q7c, Q7t-2, q7w et **`reseau-n1-kanaele-konto-inaktiv`**. L'inverse de 696300 est **corrigé** (garde S-KOMM-10). 89ef32f351 est présent ; 20261213750000 est présent.
+  - **generalprobe n5 reste rouge**, avec les mêmes points qu'en Q7ad. Les 4 prescriptions approuvées par Z1 **ne sont pas encore sur cette tête** :
+    - (b) mon inverse 650300 corrigé (fecc963990) manque, et l'inverse de 696000 rend encore le corps de 696000 pour `netz_verteilung_an` ;
+    - (c) le motif du banc pour `netz_frist_mindest_gf` ;
+    - (d) le commentaire de 731400 et l'exception motivée de 620200.
+  - **Aucun vrai trou** : le seul (`zwilling_q1_konzept_an`) est corrigé. **Verdict de pose : en attente** de la tête suivante de FUSION, avec les 4 prescriptions et generalprobe vert.
+- **N2 abb7fdf47e** (ligne 150, `zwilling:bilanz_gemessen_1213`, client seul) : **CONFORME**.
+  - **Lecture seule** : le plan (`wochenImFenster`, même lecture qu'avant) et `state:ist`, par le stockage du client. Le serveur rend à chaque profil ce qu'il lit déjà (projections r35) : rien de neuf n'est ouvert.
+  - **Paie** : aucun calcul changé. `arbzgArbeitsMinuten` (lib/arbzg.js, pas un fichier de paie) est seulement appelé. Une Ist qui ne vit que dans la Lohnabrechnung est **comptée « nur über die Lohnabrechnung messbar »** et pas lue au-delà de sa présence. Ni lohn*, ni AbwesenheitenView, ni App.jsx, ni `supabase/`.
+  - **Sortie** : par cas (le texte du fait, déjà montré par la Bilanz), heures **agrégées sur le trupp** de la Schicht, nombres et raisons. **Aucun nom**, aucun identifiant de personne.
+  - **Profils** : la carte reste dans `BilanzWoche` (même audience qu'hier).
+  - **AUS** : la seule ligne ajoutée à `BilanzStunden` rend tôt sous la clé ; sinon la carte d'hier. Pas de hook avant ce retour : l'ordre des hooks est sûr.
+  - **stundenKetteLaden.js** : seul le mot `export` est ajouté.
+  - Bancs : 11 fichiers, **390/390 en UTC et en Berlin**.
+- **F5b 740500 @77c775af5d** : **CONFORME**.
+  - Une ligne `zwilling_anker` (`band`, `ln_fehlt` → ba5bb34441), sous la garde `herkunft ≠ inhaberin`, en `on conflict do nothing`. Elle repose sur le contrôle `art` élargi par 740400.
+  - Aucune fonction ni droit touché. L'inverse (`select 1;`) n'efface rien, et la ligne est neutralisée par la clé AUS et l'inverse de 740400.
+
+## Q7af — étape 2 de FUSION, 2888d602fc (pose 1 + les 4 prescriptions) : VERT
+
+- Présents :
+  - 89ef32f351 (`zwilling_q1_konzept_an` en service_role seul) ;
+  - mon inverse 650300 (identique à fecc963990) ;
+  - l'inverse de 696000, qui re-pose `netz_verteilung_an()` sur `netz:verteilung_1204` (200500) ;
+  - le commentaire de 731400 sans la clé ;
+  - 20261213750000.
+- generalprobe (c) : `netz_frist_mindest_gf\(` est ajouté au motif `kontrolle`.
+- generalprobe (d) : l'exception de 620200 est **étroite**. Elle exige la lecture du 01.12, service_role seul et aucune écriture de `app_config`, avec **deux témoins** : ouverte à authenticated → refusée ; écrivant la clé → refusée. Ce n'est pas un affaiblissement.
+- **generalprobe n5, reseau-n1-kanaele-konto-inaktiv, q7c, Q7t-2, q7w : 5 fichiers, 44/44 en UTC et en Berlin.**
+  - (b) vert : chaque fonction retrouve son corps d'avant après les inverses, `netz_verteilung_an` comprise.
+  - (c) vert : aucune fonction SECURITY DEFINER exécutable par un client sans contrôle.
+  - (d) vert : aucune clé interdite hors des deux exceptions motivées.
+- **Verdict de sécurité sur 2888d602fc : CONFORME, aucun trou ouvert.** Les étapes suivantes (HF3, INV, N2, F5b) seront rejouées en delta.
+
+## Q7ag — w4-reihenfolge-31-32 « même catalogue » rouge (attribué par FUSION à 750000) : corrigé dans le banc, sans affaiblir
+
+- **Cause** : le monde B du banc rejoue les W4-3.2 après tout le reste, sauf les migrations de `NACH_32`, qui passent après elles comme en Production. 750000 (ALTER … `search_path = ''`) n'était pas dans `NACH_32`.
+  - Dans B, elle passait donc **avant** les W4-3.2.
+  - Leur rejeu remettait `public, pg_temp` sur `tankbeleg_einreichen` et `app_state_datei_waisen_berechnen`.
+  - C'est le même cas que 650000 et 200500, que FUSION a déjà ajoutées.
+- **Correctif** : `NACH_32.push("20261213750000")`, une ligne au milieu de la liste, pour ne pas croiser les lignes ajoutées par FUSION après 500300.
+  - Dans B, 750000 passe désormais après les W4-3.2, **comme en Production** (elle est la dernière migration).
+  - Le banc compare toujours tout le catalogue entre A et B : la garde n'est pas touchée, et le réglage vide reste exigé.
+- **Constaté** sur la tête de FUSION c6e8ce7736 : sans la ligne, « même catalogue » rouge (reproduit) ; avec elle, **3/3 en UTC et en Berlin**.
+- Sur ma branche seule, ce banc reste rouge pour la raison d'avant (600400 ; FUSION l'a réglée par sa propre ligne 600400). Il n'est vert qu'avec la ligne de FUSION.

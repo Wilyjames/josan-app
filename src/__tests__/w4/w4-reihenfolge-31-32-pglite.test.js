@@ -41,6 +41,7 @@ NACH_32.push("20261111429942");   // M2 zero-abschluss-oeffnen (12.11) : greffe 
 NACH_32.push("20261112418520");   // komm-propre ba-09 (M1.ba-12, 12.11) : 418520 (mitarbeiter_umbenennen, warueck_verwaltung) redéfinit des fonctions posées après la 3.2 — après, comme en Production
 NACH_32.push("20261112431180");   // Anträge eigene (M2.reste-partiel, 12.11) : 431180 reprend le corps de app_state_spec_recht de 428500 : elle la suit
 NACH_32.push("20261112402160");   // T23 (12.11) : 402160 redéfinit edge_drossel_zaehlen et la contrainte edge_drossel_bereich_check de lot L 111800 (dans NACH_32) — après, comme en Production
+NACH_32.push("20261213750000");   // t6 Q7w (13.12) : 750000 vide le search_path (ALTER) de tankbeleg_einreichen (200500), app_state_datei_waisen_berechnen (500300) et de neuf autres, toutes posées après la 3.2 (dans NACH_32) — après, comme en Production
 NACH_32.push("20261113432250");   // FIX-AU-01 (M1.ba-04, 12.11) : 432250 greffe une ligne dans app_state_datei_gesundheit (corps de lot L 111940, après la 3.2) — après, comme en Production
 NACH_32.push("20261113432950");   // D5 (M1.ba-22, 13.11) : 432950 redéfinit mitarbeiter_umbenennen (corps de 418520, après la 3.2) — après, comme en Production
 NACH_32.push("20261113432270");   // G20 (M1.ba-15, 13.11) : 432270 redéfinit app_state_ma_kvd_nk_sicht (nk:zweite_meldung), posée après la 3.2 — après, comme en Production
