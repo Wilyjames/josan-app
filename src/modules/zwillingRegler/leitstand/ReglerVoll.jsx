@@ -141,7 +141,7 @@ export function GliederTab({ daten, lesen = null, zuFrist = () => {} }) {
                   <div key={t} style={{ minWidth: 0, padding: "var(--tbd-s2) var(--tbd-s3)", border: "1px solid var(--tbd-line-weich)", borderRadius: "var(--tbd-r)", background: "var(--tbd-bg)" }}>
                     <div style={{ fontSize: "var(--tbd-t-xs)", fontWeight: 650, color: "var(--tbd-muted)" }}>{tt(t)}</div>
                     <div style={{ fontSize: "var(--tbd-t-lg)", fontWeight: 700, color: "var(--tbd-ink)", fontVariantNumeric: "tabular-nums" }}>{v}</div>
-                    <div style={{ fontSize: 11, color: "var(--tbd-muted)", overflowWrap: "anywhere" }}>{tt(u)}</div>
+                    <div style={{ fontSize: "var(--fs-xs)", color: "var(--tbd-muted)", overflowWrap: "anywhere" }}>{tt(u)}</div>
                   </div>
                 ))}
               </div>

@@ -48,3 +48,39 @@ Retouche après relecture : le titre ne répète plus deux fois les mêmes heure
 
 ## Commits
 cb601fdfb4 (migration, inverse, PGlite) · client et bancs · vertretung-pglite · scène, fiche, captures, rapport (voir `git log z1/j3-josan-1213`).
+
+---
+
+# J3 · suite (13.12.2026) — la carte de réponse à 2560 px, les conditions de la Kette à venir
+
+Partie de `z1/zwilling-fusion-1213` (a50bf171f5, puis 7e0a28726b fusionnée).
+
+## 1. La carte de réponse de Josan sur la largeur du moniteur — clé neuve `josan:antwort_breit_1213` (AUS)
+- `src/modules/assistent/antwortPremium/AntwortBreit.jsx` : la MÊME carte, rangée selon la largeur de la carte (container query, sans `ui:responsive_gesamt`) :
+  - en tête : l'en-tête Josan et « Verstanden » ;
+  - à gauche : la réponse (phrase de tête ou tuiles D16, Quelle, blocs, « Woher? ») ;
+  - à droite : « Zu beachten », Rückfrage, Relais, gestes.
+  - Dès 1700 px : les blocs passent en grille, une liste de 4 faits ou plus passe sur deux colonnes, les gestes se partagent la colonne. Sous 1100 px : l'écran d'hier.
+- Branché dans `AntwortPremium.jsx` (D16), deux appels. **AssistentFrage.jsx : 951 lignes, aucune ajoutée.** Fiche : `docs/schalter/josan-antwort-breit-1213.md`.
+- Mesuré à 2560 : carte de 2438 px, réponse 1493 px, colonne d'action 878 px ; plus de grand vide à droite. Toute réponse tient sans défilement à 1080 px de haut.
+- Banc `j3-antwort-breit` 6/6 : AUS au caractère près ; texte et ordre inchangés ; rappels d'origine ; classes reconnues présentes dans AssistentFrage ; carte sans hook ; jetons existants seulement. D16 : 33/33 inchangé.
+
+## 2. Les conditions de la Kette sur les 4 semaines À VENIR (reste de fix1), sous `josan:wissen_kette_1213`
+- `gruppe-zwilling.js` (réponse « Kette der Stunde ») et `gruppe-zwilling-kette.js` (Engpass, « Welche Bedingungen blockieren Stunden? », Regelkreise) mesurent les conditions sur `bedingungsEinsaetze`, la même mesure que l'écran de la chaîne. La chaîne elle-même reste sur cette semaine et la précédente. Clé éteinte : la mesure d'hier.
+- `s6-kette-erfahrung` : je reprends le lecteur pur de t4 (cherry-pick de 35630f6490 : `gruppe-zwilling.js` nommé, ses deux imports purs figés). Aucun import de la mémoire ajouté.
+- Banc `j3-kette-kommend` 3/3. Avec la clé :
+  - 22.12 → 15 Std. ;
+  - 08.12 (passé) → 1 Fall ;
+  - 19.01 (au-delà des 4 semaines) → 1 Fall.
+
+  Clé éteinte : l'inverse (08.12 → 15 Std.). Rouge avant le correctif : 22.12 donnait « 1 Fall ».
+
+## Bancs (UTC puis Europe/Berlin)
+| Ensemble | UTC | Berlin |
+|---|---|---|
+| src/lib/assistent + src/modules/assistent + src/lib/erfahrung + src/modules/zwillingRegler | 2217/2218 | 2217/2218 |
+
+Reste rouge, **pas de ce lot** : `s6-kette-erfahrung` ⑥. `modules/zwillingRegler/r36/LehrenNebenan.jsx` et `r36/gedaechtnis.js` importent la mémoire sans être nommés dans la liste du garde (lot r36).
+
+## Captures
+32 captures relues dans `docs/z1-rapports/captures-j3b-josan-1213/` : stopp, personne, Regelkreis (tuiles D16) et Bedingungen, à 2560, 1920, 1440 et 390, en clair et en sombre. Aucun débordement, aucune erreur de console.

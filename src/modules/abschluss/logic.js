@@ -21,7 +21,7 @@ import { clean } from "../../lib/format.js";
 import { tt } from "../../i18n.js";
 import { lnKey, lnRecMitInhalt, lnVorhanden } from "../ln/logic.js";
 import { lnBaustellenboxen } from "../ln/management.js";   // 12.11 abschluss-ln-box : la règle de l'écran 07, pas une copie
-import { kastenHatAngenommenesDokument } from "../ln/rechnungLnPflicht.js"; import { abgeleiteteLnIndex, abgeleiteterLn } from "../../lib/dokument/abgeleitet.js"; import { abgeleiteteSid } from "../../lib/schichtId.js"; import { N3_SCHALTER, n3An } from "../../lib/business1213.js";
+import { kastenHatAngenommenesDokument } from "../ln/lnDokumentAngenommen.js"; import { abgeleiteteLnIndex, abgeleiteterLn } from "../../lib/dokument/abgeleitet.js"; import { abgeleiteteSid } from "../../lib/schichtId.js"; import { N3_SCHALTER, n3An } from "../../lib/business1213.js";
 
 // ============================================================
 //  Z1 · LOT N3 (13.12.2026) — audit app-BUSINESS-1213, HAUT 8 : LA PORTE DE CLÔTURE VOIT LES LN-DOCUMENTS.
