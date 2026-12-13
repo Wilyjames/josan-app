@@ -131,7 +131,7 @@ describe("③ l'écran", () => {
     const html = await panel(CLE);
     expect(html).toContain('class="zrg-raster"');
     expect(html.split("Keine Schritte in den letzten 4 Wochen").length - 1).toBe(23);
-    expect(html).not.toMatch(/class="zp[ "-]/);
+    expect(html).not.toMatch(/class="zpl[ "-]/);
     expect(html).not.toContain("Gesamtziel");
   });
   it("clé AN : objectif général, liste triée, UNE ligne repliée, aucune carte vide, ni <select> ni champ date", async () => {
@@ -159,7 +159,7 @@ describe("③ l'écran", () => {
   it("les cinq onglets AN se rendent, avec leurs états vides élégants", async () => {
     for (const tabStart of ["szenarien", "uebersicht", "verlauf"]) {
       const html = await panel(PREMIUM, { tabStart });
-      expect(html).toContain('class="zp"');
+      expect(html).toContain('class="zpl"');
       expect(html.match(/.{60}(<select|type="date").{20}/g), tabStart).toBeNull();
     }
     expect(await panel(PREMIUM, { tabStart: "verlauf", leer: true })).toContain("Noch keine Einstellung");

@@ -7,7 +7,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { refusText } from "../etape7/stand.js";
-import { Held, Teil, Kennzahl, Marke, Leer, Skelett } from "../premium/bausteine.jsx";
+import { Held, Teil, Kennzahl, Marke, Leer, Skelett } from "../premium/leitstandBausteine.jsx";
 import { prozent, signiert } from "../premium/zahlen.js";
 import { trendAus, besterHebel, fristVergleich, kwVon } from "./modell.js";
 
@@ -43,9 +43,9 @@ export default function ZielDetailPremium({ modell, P, darf, melden, neu, zuruec
     Promise.resolve(P.ziel(modell)).then((r) => { if (lebt) setZ(r); }, () => { if (lebt) setZ({ fehler: true, code: "" }); });
     return () => { lebt = false; };
   }, [start, P, modell]);
-  const zurueckKnopf = <button type="button" className="zp-knopf" data-leise="" onClick={zurueck} style={{ alignSelf: "flex-start", justifySelf: "start" }}>← {tt("Alle Ziele")}</button>;
+  const zurueckKnopf = <button type="button" className="zpl-knopf" data-leise="" onClick={zurueck} style={{ alignSelf: "flex-start", justifySelf: "start" }}>← {tt("Alle Ziele")}</button>;
   if (!z) return <>{zurueckKnopf}<Skelett zeilen={3} /></>;
-  if (z.fehler) return <>{zurueckKnopf}<Leer ton="fehler" ikon="fehler" role="alert" titel={tt("Dieses Ziel konnte nicht gelesen werden")} text={tt(refusText(z))} aktion={<button type="button" className="zp-knopf" onClick={holen}>{tt("Erneut laden")}</button>} /></>;
+  if (z.fehler) return <>{zurueckKnopf}<Leer ton="fehler" ikon="fehler" role="alert" titel={tt("Dieses Ziel konnte nicht gelesen werden")} text={tt(refusText(z))} aktion={<button type="button" className="zpl-knopf" onClick={holen}>{tt("Erneut laden")}</button>} /></>;
 
   const ist = z.ist && z.ist.quote != null ? Number(z.ist.quote) : null;
   const sollWert = z.soll ? Number(z.soll.wert) : null;
@@ -84,29 +84,29 @@ export default function ZielDetailPremium({ modell, P, darf, melden, neu, zuruec
           : <>{z.ist.anzahl} {tt("Schritte in 4 Wochen")}, {z.ist.spaet} {tt("zu spät")}. {hebel ? <><b>{tt("Was hilft?")}</b> {hebel.text}.</> : gap != null && gap < 0 ? tt("Unten die Fristen der Schritte durchspielen.") : tt("Im Soll.")}</>}
         zahl={ist == null ? "—" : prozent(ist)} zahlText={tt("fristgerecht")}
         zahlFuss={gap == null ? null : `${signiert(gap, tt("Pkt."))} ${tt(gap < 0 ? "unter Soll" : "zum Soll")}`} fussTon={gap == null ? null : gap < 0 ? "gefahr" : "ok"} />
-      <ul className="zp-zahlen" aria-label={tt("Ziel")}>
+      <ul className="zpl-zahlen" aria-label={tt("Ziel")}>
         <Kennzahl anker="soll" label="Soll" wert={sollWert != null ? prozent(sollWert) : "—"} fuss={tt(HERKUNFT[z.soll && z.soll.herkunft] || "")} />
         <Kennzahl anker="erreichbar" label="Erreichbar" wert={z.erreichbar != null ? prozent(z.erreichbar) : "—"} fuss={tt(z.erreichbar != null ? "Mittel der 4 besten Wochen" : "Zu wenig Verlauf")} />
         <Kennzahl anker="trend" label="Tendenz" wert={trend ? signiert(trend.delta, tt("Pkt.")) : "—"} fuss={tt(trend ? "letzte 4 Wochen gegen die 4 davor" : "Zu wenig Verlauf")} ton={trend && trend.delta <= -1 ? "gefahr" : null} />
         <Kennzahl anker="schritte" label="Stellschrauben" wert={(z.parameter || []).length} fuss={tt("Fristen der Schritte")} ton="nacht" />
       </ul>
       {(z.wochen || []).length ? (
-        <section className="zp-karte" aria-label={tt("Verlauf")}>
-          <Teil auge="12 Wochen" titel={tt("Fristgerecht je Woche")} rechts={<p className="zp-legende" aria-hidden="true"><span><i className="zp-b-ist" />{tt("im Soll")}</span><span><i className="zp-b-verlust" />{tt("unter Soll")}</span><span><i className="zp-l-soll" />{tt("Soll")}</span></p>} />
+        <section className="zpl-karte" aria-label={tt("Verlauf")}>
+          <Teil auge="12 Wochen" titel={tt("Fristgerecht je Woche")} rechts={<p className="zpl-legende" aria-hidden="true"><span><i className="zpl-b-ist" />{tt("im Soll")}</span><span><i className="zpl-b-verlust" />{tt("unter Soll")}</span><span><i className="zpl-l-soll" />{tt("Soll")}</span></p>} />
           <Wochen wochen={z.wochen} soll={sollWert} />
         </section>
       ) : null}
       {darf ? (
-        <section className="zp-karte" aria-label={tt("Soll")}>
+        <section className="zpl-karte" aria-label={tt("Soll")}>
           <Teil auge="Soll" titel={tt("Das Soll dieses Ziels")} rechts={z.soll && z.soll.herkunft === "leitung" ? <Marke ton="gold">{tt("von der Leitung")}</Marke> : null} />
           <div className="zr-soll">
             <label className="zr-feld">{tt("Soll setzen (%)")}<input type="text" inputMode="decimal" value={soll} onChange={(e) => setSoll(e.target.value.replace(/[^\d,.]/g, ""))} aria-label={tt("Soll in Prozent")} placeholder={sollWert != null ? String(sollWert).replace(".", ",") : ""} />%</label>
-            <button type="button" className="zp-knopf" data-haupt="" disabled={laeuft || !sollOk} title={!laeuft && soll !== "" && !sollOk ? tt("Bitte einen Wert zwischen 0 und 100 % eingeben.") : undefined} onClick={() => sollSetzen(Number(soll.replace(",", ".")))}>{tt("Speichern")}</button>
-            {z.soll && z.soll.herkunft === "leitung" ? <button type="button" className="zp-knopf" disabled={laeuft} onClick={() => sollSetzen(null)}>{tt("Wieder ableiten")}</button> : null}
+            <button type="button" className="zpl-knopf" data-haupt="" disabled={laeuft || !sollOk} title={!laeuft && soll !== "" && !sollOk ? tt("Bitte einen Wert zwischen 0 und 100 % eingeben.") : undefined} onClick={() => sollSetzen(Number(soll.replace(",", ".")))}>{tt("Speichern")}</button>
+            {z.soll && z.soll.herkunft === "leitung" ? <button type="button" className="zpl-knopf" disabled={laeuft} onClick={() => sollSetzen(null)}>{tt("Wieder ableiten")}</button> : null}
           </div>
         </section>
       ) : null}
-      <section className="zp-karte" aria-label={tt("Stellschrauben")}>
+      <section className="zpl-karte" aria-label={tt("Stellschrauben")}>
         <Teil auge="Stellschrauben" titel={tt("Jede Frist mit ihrer Wirkung — nachgespielt auf den letzten 4 Wochen")} />
         {(z.parameter || []).length ? (
           <ul className="zr-hebel">
@@ -135,7 +135,7 @@ export default function ZielDetailPremium({ modell, P, darf, melden, neu, zuruec
         ) : <Leer ikon="leer" titel={tt("Noch keine einstellbare Frist")} text={tt("Dieses Ziel bekommt Stellschrauben, sobald sein Ablauf Fristen je Schritt hat.")} />}
       </section>
       {gewaehlt.length ? (
-        <section className="zp-karte" data-anker="zwilling.regler.simulation" aria-label={tt("Durchspielen")}>
+        <section className="zpl-karte" data-anker="zwilling.regler.simulation" aria-label={tt("Durchspielen")}>
           <Teil auge="Durchspielen" titel={tt("Vorher und nachher")} rechts={<Marke ton="info">{gewaehlt.length} {tt(gewaehlt.length === 1 ? "Änderung" : "Änderungen")}</Marke>} />
           {vergleich ? (
             <div className="zr-vergleich">
@@ -144,11 +144,11 @@ export default function ZielDetailPremium({ modell, P, darf, melden, neu, zuruec
               <div className="zr-seite" data-nachher=""><span>{tt("Mit der Auswahl")}</span><b>{vergleich.nachher.quote != null ? prozent(vergleich.nachher.quote) : "—"}</b><small>{vergleich.nachher.spaet} {tt("von")} {vergleich.nachher.anzahl} {tt("zu spät")}</small>
                 <span className="zr-effekt" data-ton={vergleich.deltaSpaet < 0 ? "gut" : vergleich.deltaSpaet > 0 ? "schlecht" : undefined}>{vergleich.deltaSpaet === 0 ? tt("kein Unterschied") : `${signiert(vergleich.deltaSpaet)} ${tt("zu spät")}`}{vergleich.deltaQuote != null && vergleich.deltaQuote !== 0 ? ` · ${signiert(vergleich.deltaQuote, tt("Pkt."))}` : ""}</span></div>
             </div>
-          ) : <p className="zp-text">{tt("Die Auswahl wird auf den echten Schritten der letzten vier Wochen nachgespielt.")}</p>}
-          <div className="zp-reihe" data-ende="">
-            <button type="button" className="zp-knopf" disabled={laeuft} data-geste="simulieren" onClick={simulieren} {...(sim ? {} : { "data-haupt": "" })}>{tt("Durchspielen")}</button>
-            {sim ? <button type="button" className="zp-knopf" disabled={laeuft} onClick={() => speichern("training", false)}>{tt("Als Übung speichern")}</button> : null}
-            {sim && darf ? <button type="button" className="zp-knopf" data-haupt="" disabled={laeuft} data-geste="uebernehmen" onClick={() => speichern("entwurf", true)}>{tt("Übernehmen")}</button> : null}
+          ) : <p className="zpl-text">{tt("Die Auswahl wird auf den echten Schritten der letzten vier Wochen nachgespielt.")}</p>}
+          <div className="zpl-reihe" data-ende="">
+            <button type="button" className="zpl-knopf" disabled={laeuft} data-geste="simulieren" onClick={simulieren} {...(sim ? {} : { "data-haupt": "" })}>{tt("Durchspielen")}</button>
+            {sim ? <button type="button" className="zpl-knopf" disabled={laeuft} onClick={() => speichern("training", false)}>{tt("Als Übung speichern")}</button> : null}
+            {sim && darf ? <button type="button" className="zpl-knopf" data-haupt="" disabled={laeuft} data-geste="uebernehmen" onClick={() => speichern("entwurf", true)}>{tt("Übernehmen")}</button> : null}
           </div>
         </section>
       ) : null}

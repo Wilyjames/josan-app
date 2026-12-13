@@ -5,7 +5,7 @@
 // ============================================================
 import { tt } from "../../../i18n.js";
 import { refusText } from "../etape7/stand.js";
-import { PremiumStil, Leer, Skelett } from "../premium/bausteine.jsx";
+import { PremiumStil, Leer, Skelett } from "../premium/leitstandBausteine.jsx";
 import { reglerPremiumAn } from "./schalter.js";
 
 export { default as ZielePremium } from "./ZielePremium.jsx";
@@ -22,7 +22,7 @@ export function Wahl({ p: Premium, a: Alt, ...props }) {
 //  Les états du panneau entier : lecture en cours, échec. `…Heute` : le rendu d'aujourd'hui, à l'octet.
 // ------------------------------------------------------------
 export const LadenHeute = () => <p className="zrg-leer" role="status">{tt("Wird geladen …")}</p>;
-export const LadenPremium = () => <div className="zp"><PremiumStil /><Skelett zeilen={4} /></div>;
+export const LadenPremium = () => <div className="zpl"><PremiumStil /><Skelett zeilen={4} /></div>;
 export function FehlerHeute({ daten, laden }) {
   return (
     <div className="zrg-leer"><p className="zrg-meldung" data-ton="fehler" role="alert">{tt(daten.code === "55000" ? refusText(daten) : "Der Regler konnte nicht gelesen werden.")}</p>
@@ -31,10 +31,10 @@ export function FehlerHeute({ daten, laden }) {
 }
 export function FehlerPremium({ daten, laden }) {
   return (
-    <div className="zp"><PremiumStil />
+    <div className="zpl"><PremiumStil />
       <Leer ton="fehler" ikon="fehler" role="alert" titel={tt(daten.code === "55000" ? refusText(daten) : "Der Regler konnte nicht gelesen werden.")}
         text={tt(daten.code === "55000" ? "Sobald die Leitung ihn einschaltet, stehen hier Ziele, Szenarien und Selbstständigkeit." : "Die Verbindung ist gerade gestört. Nichts wurde verändert.")}
-        aktion={daten.code === "55000" ? null : <button type="button" className="zp-knopf" data-haupt="" onClick={laden}>{tt("Erneut laden")}</button>} />
+        aktion={daten.code === "55000" ? null : <button type="button" className="zpl-knopf" data-haupt="" onClick={laden}>{tt("Erneut laden")}</button>} />
     </div>
   );
 }

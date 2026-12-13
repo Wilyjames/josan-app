@@ -8,7 +8,7 @@
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { profilName } from "../components/VerteilungRegler.jsx";
-import { Held, Kennzahl, Teil, Marke, Leer, Filter } from "../premium/bausteine.jsx";
+import { Held, Kennzahl, Teil, Marke, Leer, Filter } from "../premium/leitstandBausteine.jsx";
 import { ReglerHuelle } from "./ZielePremium.jsx";
 import { uebersicht, verlaufGruppen, VERLAUF_ARTEN } from "./modell.js";
 
@@ -28,17 +28,17 @@ export function UebersichtPremium({ daten }) {
         text={tt("Wer jedes Profil trägt, wer es vertritt, eigene Fristen, wie viele Katalogzeilen es bekommt und auf welcher Stufe.")}
         zahl={String(u.ohneVertretung)} zahlText={tt(u.ohneVertretung === 1 ? "Profil ohne Vertretung" : "Profile ohne Vertretung")}
         zahlFuss={u.abwesend ? `${u.abwesend} ${tt("heute abwesend")}` : tt("heute niemand abwesend")} fussTon={u.abwesend ? "gefahr" : "ok"} />
-      <ul className="zp-zahlen" aria-label={tt("Kennzahlen")}>
+      <ul className="zpl-zahlen" aria-label={tt("Kennzahlen")}>
         <Kennzahl label="Profile" wert={u.profile} fuss={`${u.konten} ${tt("Konten")}`} />
         <Kennzahl label="Heute abwesend" wert={u.abwesend} ton={u.abwesend ? "gefahr" : null} fuss={tt(u.abwesend ? "Vertretung prüfen" : "alle da")} />
         <Kennzahl label="Katalogzeilen" wert={u.zeilen.toLocaleString("de-DE")} fuss={tt("verteilt auf die Profile")} />
         <Kennzahl label="Eigene Fristen" wert={u.fristen} fuss={tt("je Profil eingestellt")} ton="nacht" />
       </ul>
-      <section className="zp-karte" aria-label={tt("Profile")}>
+      <section className="zpl-karte" aria-label={tt("Profile")}>
         <Teil auge="Profile" titel={tt("Wer trägt, wer vertritt")} />
         <Filter label="Filter" wert={filter} setzen={setFilter} optionen={[["alle", "Alle", u.profile], ["abwesend", "Heute abwesend", u.abwesend], ["ohne", "Ohne Vertretung", u.ohneVertretung]]} />
         {zeilen.length ? (
-          <ul className="zp-tabelle">
+          <ul className="zpl-tabelle">
             <li data-kopf="" className="zr-ue-kopf"><span>{tt("Profil")}</span><span>{tt("Konten")}</span><span>{tt("Vertretung")}</span><span>{tt("Fristen")}</span><span>{tt("Zeilen und Stufen")}</span></li>
             {zeilen.map((x) => {
               const st = x.stufen || {};
@@ -47,7 +47,7 @@ export function UebersichtPremium({ daten }) {
                 <li key={x.profil} className="zr-ue-zeile" data-matrix={x.profil} {...(x.abwesend ? { "data-abwesend": "" } : {})}>
                   <span className="zr-ue-profil"><b>{tt(profilName(x.profil))}</b>{x.abwesend ? <small><Marke ton="warn">{tt("heute abwesend")}</Marke></small> : null}</span>
                   <span><span className="zr-schmal-label">{tt("Konten")} </span><b>{x.konten}</b></span>
-                  <span className="zr-ue-vertretung">{x.vertretung ? <><span className="zr-schmal-label">{tt("Vertretung")}: </span>{tt(profilName(x.vertretung))}</> : <span className="zp-leise" title={tt("keine Vertretung")}><span className="zr-schmal-label">{tt("Vertretung")}: </span>—</span>}</span>
+                  <span className="zr-ue-vertretung">{x.vertretung ? <><span className="zr-schmal-label">{tt("Vertretung")}: </span>{tt(profilName(x.vertretung))}</> : <span className="zpl-leise" title={tt("keine Vertretung")}><span className="zr-schmal-label">{tt("Vertretung")}: </span>—</span>}</span>
                   <span><span className="zr-schmal-label">{tt("Fristen")} </span><b>{x.fristen}</b></span>
                   <span className="zr-ue-zeilen">
                     <span><span>{Object.entries(st).map(([s, n]) => `${tt("Stufe")} ${s}: ${n}`).join(" · ") || tt("keine Stufen")}</span><b>{x.zeilen} {tt("Zeilen")}</b></span>
@@ -59,7 +59,7 @@ export function UebersichtPremium({ daten }) {
               );
             })}
           </ul>
-        ) : <Leer ikon="leer" titel={tt(filter === "abwesend" ? "Heute fehlt niemand" : "Jedes Profil hat eine Vertretung")} text={tt("Mit „Alle“ siehst du wieder jedes Profil.")} aktion={<button type="button" className="zp-knopf" onClick={() => setFilter("alle")}>{tt("Alle zeigen")}</button>} />}
+        ) : <Leer ikon="leer" titel={tt(filter === "abwesend" ? "Heute fehlt niemand" : "Jedes Profil hat eine Vertretung")} text={tt("Mit „Alle“ siehst du wieder jedes Profil.")} aktion={<button type="button" className="zpl-knopf" onClick={() => setFilter("alle")}>{tt("Alle zeigen")}</button>} />}
       </section>
     </ReglerHuelle>
   );
@@ -78,8 +78,8 @@ export function VerlaufPremium({ liste = [], ziele = [], heute = null }) {
   }
   return (
     <ReglerHuelle anker="zwilling.regler.premium.verlauf">
-      <section className="zp-karte" aria-label={tt("Verlauf")}>
-        <Teil auge="Verlauf" titel={tt("Jede Einstellung, nachvollziehbar")} rechts={<span className="zp-leise">{liste.length} {tt(liste.length === 1 ? "Eintrag" : "Einträge")}</span>} />
+      <section className="zpl-karte" aria-label={tt("Verlauf")}>
+        <Teil auge="Verlauf" titel={tt("Jede Einstellung, nachvollziehbar")} rechts={<span className="zpl-leise">{liste.length} {tt(liste.length === 1 ? "Eintrag" : "Einträge")}</span>} />
         <Filter label="Filter" wert={filter} setzen={setFilter}
           optionen={[["alle", "Alle", v.anzahl.alle], ...Object.keys(VERLAUF_ARTEN).filter((k) => v.anzahl[k]).map((k) => [k, { frist: "Fristen", soll: "Soll", autonomie: "Selbstständigkeit", szenario: "Szenarien" }[k], v.anzahl[k]])]} />
         {v.gruppen.length ? (
@@ -92,7 +92,7 @@ export function VerlaufPremium({ liste = [], ziele = [], heute = null }) {
                     <li key={`${z.am}:${i}`} className="zr-ereignis" data-art={z.art}>
                       <div>
                         <b>{tt(z.titel)}{z.was ? ` · ${tt(z.was)}` : ""}</b>
-                        {z.wechsel ? <span className="zr-wechsel">{z.neu ? <span className="zp-leise">{tt("neu")}:</span> : <><s>{tt(z.vorherText)}</s><span aria-hidden="true">→</span></>}<b>{tt(z.nachherText)}</b></span> : null}
+                        {z.wechsel ? <span className="zr-wechsel">{z.neu ? <span className="zpl-leise">{tt("neu")}:</span> : <><s>{tt(z.vorherText)}</s><span aria-hidden="true">→</span></>}<b>{tt(z.nachherText)}</b></span> : null}
                         <small>{tt(profilName(z.von_profil))}{z.grund ? ` · „${z.grund}“` : ""}</small>
                       </div>
                       <time dateTime={z.am}>{z.uhr} {tt("Uhr")}</time>
@@ -102,7 +102,7 @@ export function VerlaufPremium({ liste = [], ziele = [], heute = null }) {
               </li>
             ))}
           </ol>
-        ) : <Leer ikon="verlauf" titel={tt("Nichts in dieser Auswahl")} aktion={<button type="button" className="zp-knopf" onClick={() => setFilter("alle")}>{tt("Alle zeigen")}</button>} />}
+        ) : <Leer ikon="verlauf" titel={tt("Nichts in dieser Auswahl")} aktion={<button type="button" className="zpl-knopf" onClick={() => setFilter("alle")}>{tt("Alle zeigen")}</button>} />}
       </section>
     </ReglerHuelle>
   );

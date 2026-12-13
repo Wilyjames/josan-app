@@ -9,7 +9,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { STUFEN, refusText } from "../etape7/stand.js";
-import { Held, Teil, Marke, Leer, Skelett, Filter, Suche } from "../premium/bausteine.jsx";
+import { Held, Teil, Marke, Leer, Skelett, Filter, Suche } from "../premium/leitstandBausteine.jsx";
 import { ReglerHuelle } from "./ZielePremium.jsx";
 import { naechsteStufe, stufenVerteilung } from "./modell.js";
 
@@ -20,7 +20,7 @@ const KURZ = { 1: "Melden", 2: "Vorschlagen", 3: "Nach Ja", 4: "Selbst", 5: "Ler
 function Leiter({ z, darf, laeuft, setze }) {
   const n = naechsteStufe(z);
   return (
-    <ol className="zp-leiter" aria-label={tt("Stufe")}>
+    <ol className="zpl-leiter" aria-label={tt("Stufe")}>
       {[1, 2, 3, 4, 5].map((s) => {
         const zustand = s < z.stufe ? "erreicht" : s === z.stufe ? "aktuell" : s > z.grenze || s === 5 ? "gesperrt" : s === n.stufe && n.zustand === "bereit" ? "naechste" : "offen";
         const gesperrt = s === 5 || s > z.grenze || (s > 2 && s > z.stufe && s > ((z.verlauf && z.verlauf.erlaubt) || 2));
@@ -29,8 +29,8 @@ function Leiter({ z, darf, laeuft, setze }) {
         return (
           <li key={s}>
             {darf ? (
-              <button type="button" className="zp-stufe" data-zustand={zustand} aria-pressed={z.stufe === s} disabled={laeuft || gesperrt || s === z.stufe} title={titel} onClick={() => setze(z, s)}>{inhalt}</button>
-            ) : <span className="zp-stufe" data-zustand={zustand} title={titel}>{inhalt}</span>}
+              <button type="button" className="zpl-stufe" data-zustand={zustand} aria-pressed={z.stufe === s} disabled={laeuft || gesperrt || s === z.stufe} title={titel} onClick={() => setze(z, s)}>{inhalt}</button>
+            ) : <span className="zpl-stufe" data-zustand={zustand} title={titel}>{inhalt}</span>}
           </li>
         );
       })}
@@ -59,7 +59,7 @@ export default function AutonomiePremium({ P, melden, start = null }) {
       && (!q || norm(`${z.e} ${z.b} ${z.m}`).includes(q)));
   }, [zeilen, suche, filter]);
   if (!d) return <ReglerHuelle anker="zwilling.regler.premium.autonomie"><Skelett zeilen={4} /></ReglerHuelle>;
-  if (d.fehler) return <ReglerHuelle anker="zwilling.regler.premium.autonomie"><Leer ton="fehler" ikon="fehler" role="alert" titel={tt("Die Selbstständigkeit konnte nicht gelesen werden")} text={tt(refusText(d))} aktion={<button type="button" className="zp-knopf" onClick={holen}>{tt("Erneut laden")}</button>} /></ReglerHuelle>;
+  if (d.fehler) return <ReglerHuelle anker="zwilling.regler.premium.autonomie"><Leer ton="fehler" ikon="fehler" role="alert" titel={tt("Die Selbstständigkeit konnte nicht gelesen werden")} text={tt(refusText(d))} aktion={<button type="button" className="zpl-knopf" onClick={holen}>{tt("Erneut laden")}</button>} /></ReglerHuelle>;
   const darf = d.darf_autonomie === true;
   const setze = async (z, n) => {
     setLaeuft(z.id);
@@ -71,7 +71,7 @@ export default function AutonomiePremium({ P, melden, start = null }) {
       <Held auge="Selbstständigkeit" satz={tt("Wie viel der Zwilling allein tun darf — Zeile für Zeile.")}
         text={tt("Alles beginnt bei Stufe 1 oder 2. Höher geht es erst mit gemessenem Verlauf; Lohn bleibt bei 1. Nichts läuft von allein ohne diese Einstellung.")}
         zahl={String(vert.bereit)} zahlText={tt(vert.bereit === 1 ? "Zeile bereit für mehr" : "Zeilen bereit für mehr")} zahlFuss={`${vert.gesamt} ${tt("Zeilen im Katalog")}`} />
-      <section className="zp-karte" aria-label={tt("Verteilung")}>
+      <section className="zpl-karte" aria-label={tt("Verteilung")}>
         <Teil auge="Verteilung" titel={tt("Die fünf Stufen")} />
         <div className="zr-verteilung" role="img" aria-label={[1, 2, 3, 4].map((n) => `${tt("Stufe")} ${n}: ${vert.je[n]}`).join(", ")}>
           {[1, 2, 3, 4].map((n) => (vert.je[n] ? <i key={n} className={`zr-v${n}`} style={{ width: breite(n) }} /> : null))}
@@ -83,8 +83,8 @@ export default function AutonomiePremium({ P, melden, start = null }) {
           ))}
         </ul>
       </section>
-      <section className="zp-karte" aria-label={tt("Zeilen")}>
-        <Teil auge="Katalog" titel={tt("Jede Zeile und was ihr zur nächsten Stufe fehlt")} rechts={<span className="zp-leise">{gefiltert.length} {tt("von")} {zeilen.length}</span>} />
+      <section className="zpl-karte" aria-label={tt("Zeilen")}>
+        <Teil auge="Katalog" titel={tt("Jede Zeile und was ihr zur nächsten Stufe fehlt")} rechts={<span className="zpl-leise">{gefiltert.length} {tt("von")} {zeilen.length}</span>} />
         <Suche wert={suche} setzen={(x) => { setSuche(x); setAnzahl(SEITE); }} platzhalter="Suchen: Eintrag, Bildschirm, Modul …" />
         <Filter label="Filter" wert={filter} setzen={(x) => { setFilter(x); setAnzahl(SEITE); }}
           optionen={[["alle", "Alle", zeilen.length], ["bereit", "Bereit für mehr", vert.bereit], ["1", "Stufe 1", vert.je[1]], ["2", "Stufe 2", vert.je[2]], ["3", "Stufe 3", vert.je[3]], ["4", "Stufe 4", vert.je[4]]]} />
@@ -105,14 +105,14 @@ export default function AutonomiePremium({ P, melden, start = null }) {
                   <div className="zr-auto-rechts">
                     <Leiter z={z} darf={darf} laeuft={laeuft === z.id} setze={setze} />
                     <span className="zr-fehlt" data-zustand={n.zustand === "bereit" && n.stufe <= 2 ? "frei" : n.zustand}>{tt(n.zustand === "bereit" && n.stufe <= 2 ? `Stufe ${n.stufe} jederzeit möglich.` : n.text)}</span>
-                    <span className="zp-leise">{tt("Verlauf 4 Wochen")}: {z.verlauf.ausgefuehrt} {tt("ausgeführt")} · {z.verlauf.korrigiert} {tt("korrigiert")} · {z.verlauf.fehler} {tt("Fehler")}</span>
+                    <span className="zpl-leise">{tt("Verlauf 4 Wochen")}: {z.verlauf.ausgefuehrt} {tt("ausgeführt")} · {z.verlauf.korrigiert} {tt("korrigiert")} · {z.verlauf.fehler} {tt("Fehler")}</span>
                   </div>
                 </li>
               );
             })}
           </ul>
-        ) : <Leer ikon="leer" titel={tt("Keine Zeile passt")} text={tt("Suche oder Filter lockern — zum Beispiel „Alle“ wählen.")} aktion={<button type="button" className="zp-knopf" onClick={() => { setSuche(""); setFilter("alle"); }}>{tt("Filter zurücksetzen")}</button>} />}
-        {gefiltert.length > anzahl ? <div className="zp-reihe" style={{ justifyContent: "center" }}><button type="button" className="zp-knopf" onClick={() => setAnzahl(anzahl + SEITE)}>{tt("Weitere Zeilen zeigen")} ({gefiltert.length - anzahl})</button></div> : null}
+        ) : <Leer ikon="leer" titel={tt("Keine Zeile passt")} text={tt("Suche oder Filter lockern — zum Beispiel „Alle“ wählen.")} aktion={<button type="button" className="zpl-knopf" onClick={() => { setSuche(""); setFilter("alle"); }}>{tt("Filter zurücksetzen")}</button>} />}
+        {gefiltert.length > anzahl ? <div className="zpl-reihe" style={{ justifyContent: "center" }}><button type="button" className="zpl-knopf" onClick={() => setAnzahl(anzahl + SEITE)}>{tt("Weitere Zeilen zeigen")} ({gefiltert.length - anzahl})</button></div> : null}
       </section>
     </ReglerHuelle>
   );

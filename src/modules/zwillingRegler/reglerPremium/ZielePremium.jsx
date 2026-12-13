@@ -14,7 +14,7 @@ import { stundenKetteAn } from "../stundenKette.js";
 import { useStundenKetteDaten, sollSetzen as echtesSollSetzen } from "../stundenKetteLaden.js";
 import { sollJeGlieder } from "../components/StundenKette.jsx";
 import { ketteBerechnen, standText } from "../kettePremium/wahrheit.js";
-import { PremiumStil, Held, Teil, Balken, Marke, Trend, Aufklapper, Leer } from "../premium/bausteine.jsx";
+import { PremiumStil, Held, Teil, Balken, Marke, Trend, Aufklapper, Leer } from "../premium/leitstandBausteine.jsx";
 import { prozent, anteil, std, signiert } from "../premium/zahlen.js";
 import { REGLER_CSS } from "./stil.js";
 import { ketteZiele, ablaufZiele, gesamtziel, ruhigText } from "./modell.js";
@@ -25,7 +25,7 @@ const berlinHeute = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Eu
 const DETAILS_MAX = 12;   // les objectifs actifs dont on lit la tendance et le levier (les pires d'abord)
 
 export function ReglerHuelle({ children, anker }) {
-  return <div className="zp" data-anker={anker}><PremiumStil /><style>{REGLER_CSS}</style>{children}</div>;
+  return <div className="zpl" data-anker={anker}><PremiumStil /><style>{REGLER_CSS}</style>{children}</div>;
 }
 
 function ZielZeile({ z, oeffnen }) {
@@ -36,7 +36,7 @@ function ZielZeile({ z, oeffnen }) {
         <span className="zr-ziel-name"><b>{z.name}</b><small>{z.anzahl} {tt(z.anzahl === 1 ? "Schritt" : "Schritte")} · {z.spaet} {tt("zu spät")} · {tt("letzte 4 Wochen")}</small></span>
         <Balken basis={100} ist={z.ist} soll={z.soll} istTon={unter ? (z.gap < -10 ? "gefahr" : "warn") : "gut"} label={`${tt("Ist")} ${prozent(z.ist)}, ${tt("Soll")} ${prozent(z.soll)}`} />
         <span className="zr-ziel-zahl"><b>{prozent(z.ist)}</b><small {...(unter ? { "data-ton": "gefahr" } : {})}>{signiert(z.gap, tt("Pkt."))} · {tt("Soll")} {prozent(z.soll)}</small></span>
-        <span className="zr-ziel-trend">{z.trend ? <Trend werte={z.trend.werte} delta={z.trend.delta} /> : <span className="zp-leise">{tt(z.geladen ? "zu wenig Verlauf" : "")}</span>}</span>
+        <span className="zr-ziel-trend">{z.trend ? <Trend werte={z.trend.werte} delta={z.trend.delta} /> : <span className="zpl-leise">{tt(z.geladen ? "zu wenig Verlauf" : "")}</span>}</span>
         <span className="zr-ziel-hilft">
           <span>{z.hebel ? <><b>{tt("Was hilft?")}</b> {z.hebel.text}</> : unter ? tt("Die Fristen der Schritte ansehen und durchspielen.") : tt("Im Soll — die Fristen halten.")}</span>
           <i>{tt("Stellschrauben")} →</i>
@@ -109,17 +109,17 @@ export default function ZielePremium({ daten, P, melden, neu, zielStart = null, 
       )}
 
       {an ? (
-        <section className="zp-karte" aria-label={tt("Kette der Stunde")}>
+        <section className="zpl-karte" aria-label={tt("Kette der Stunde")}>
           <Teil auge="Kette der Stunde" titel={tt("Ist gegen Soll, Glied für Glied")}
-            rechts={<p className="zp-legende" aria-hidden="true"><span><i className="zp-b-ist" />{tt("Ist")}</span><span><i className="zp-b-offen" />{tt("noch nicht erfasst")}</span><span><i className="zp-b-verlust" />{tt("Verlust")}</span><span><i className="zp-l-soll" />{tt("Soll")}</span></p>} />
-          {!kd ? <p className="zp-leise" role="status">{tt("Die Kette wird gemessen …")}</p>
-            : !km ? <Leer ton="fehler" ikon="fehler" role="alert" titel={tt("Der Wochenplan konnte nicht gelesen werden")} text={tt("Keine Zahl wird geschätzt, solange der Plan fehlt.")} aktion={<button type="button" className="zp-knopf" onClick={kNeu}>{tt("Erneut messen")}</button>} />
+            rechts={<p className="zpl-legende" aria-hidden="true"><span><i className="zpl-b-ist" />{tt("Ist")}</span><span><i className="zpl-b-offen" />{tt("noch nicht erfasst")}</span><span><i className="zpl-b-verlust" />{tt("Verlust")}</span><span><i className="zpl-l-soll" />{tt("Soll")}</span></p>} />
+          {!kd ? <p className="zpl-leise" role="status">{tt("Die Kette wird gemessen …")}</p>
+            : !km ? <Leer ton="fehler" ikon="fehler" role="alert" titel={tt("Der Wochenplan konnte nicht gelesen werden")} text={tt("Keine Zahl wird geschätzt, solange der Plan fehlt.")} aktion={<button type="button" className="zpl-knopf" onClick={kNeu}>{tt("Erneut messen")}</button>} />
               : <KettenZielBand modell={km} darf={!!(kd.soll && kd.soll.darf_regeln === true)} setzen={(kette && kette.setzen) || echtesSollSetzen} neu={kNeu} />}
-          {km ? <p className="zp-leise">{tt("Ein Glied antippen: was hilft, wo man es erledigt, und das Soll mit seiner Herkunft.")}</p> : null}
+          {km ? <p className="zpl-leise">{tt("Ein Glied antippen: was hilft, wo man es erledigt, und das Soll mit seiner Herkunft.")}</p> : null}
         </section>
       ) : null}
 
-      <section className="zp-karte" aria-label={tt("Abläufe")} data-anker="zwilling.regler.ablaeufe">
+      <section className="zpl-karte" aria-label={tt("Abläufe")} data-anker="zwilling.regler.ablaeufe">
         <Teil auge="Abläufe" titel={tt("Schritte in ihrer Frist — die größte Lücke zuerst")}
           rechts={ab.aktiv.length ? <Marke ton={ab.unterSoll ? "gefahr-leise" : "ok"}>{ab.unterSoll ? `${ab.unterSoll} ${tt("unter Soll")}` : tt("alle im Soll")}</Marke> : null} />
         {ab.aktiv.length ? <ul className="zr-ziele">{ab.aktiv.map((z) => <ZielZeile key={z.modell} z={z} oeffnen={setModell} />)}</ul>
@@ -128,7 +128,7 @@ export default function ZielePremium({ daten, P, melden, neu, zielStart = null, 
         {ab.ruhig.length ? (
           <Aufklapper offen={ruhigAuf} setzen={setRuhigAuf} anker="zwilling.regler.ablaeufe.ruhig" titel={tt(ruhigText(ab.ruhig.length))}
             unter={ab.ruhig.slice(0, 4).map((z) => z.name).join(" · ") + (ab.ruhig.length > 4 ? " …" : "")}>
-            <ul className="zp-wolke" aria-label={tt("Abläufe ohne Schritte")}>
+            <ul className="zpl-wolke" aria-label={tt("Abläufe ohne Schritte")}>
               {ab.ruhig.map((z) => <li key={z.modell}><button type="button" data-ziel={z.modell} title={z.name} onClick={() => setModell(z.modell)}>{z.name}</button></li>)}
             </ul>
           </Aufklapper>

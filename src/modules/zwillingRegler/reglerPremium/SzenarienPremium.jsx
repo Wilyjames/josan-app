@@ -10,7 +10,7 @@ import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { BUERO_PROFILE } from "../stand.js";
 import { profilName } from "../components/VerteilungRegler.jsx";
-import { Held, Teil, Marke, Leer, Balken } from "../premium/bausteine.jsx";
+import { Held, Teil, Marke, Leer, Balken } from "../premium/leitstandBausteine.jsx";
 import { signiert } from "../premium/zahlen.js";
 import { ReglerHuelle } from "./ZielePremium.jsx";
 import { ersatzVergleich, fristVergleich, berlinTag, berlinUhr } from "./modell.js";
@@ -21,7 +21,7 @@ function ErsatzErgebnis({ sim, kompakt = false }) {
   const v = ersatzVergleich(sim, BUERO_PROFILE);
   if (!v) return null;
   return (
-    <div className="zp" style={{ gap: "var(--tbd-s4)" }} data-anker="zwilling.regler.ersatz.ergebnis">
+    <div className="zpl" style={{ gap: "var(--tbd-s4)" }} data-anker="zwilling.regler.ersatz.ergebnis">
       <div className="zr-vergleich" {...(kompakt ? { "data-kompakt": "" } : {})}>
         <div className="zr-seite"><span>{tt("Heute")}</span><b>{v.ohne.vorher}</b><small>{kompakt ? tt("ohne Empfänger") : tt(v.ohne.vorher === 1 ? "Katalogzeile ohne Empfänger" : "Katalogzeilen ohne Empfänger")}</small></div>
         <span className="zr-pfeil" aria-hidden="true">→</span>
@@ -30,7 +30,7 @@ function ErsatzErgebnis({ sim, kompakt = false }) {
       </div>
       {v.zeilen.length ? (
         <>
-          {kompakt ? null : <div className="zp-teil"><p className="zp-auge">{tt("Wer mehr oder weniger bekommt")}</p><p className="zp-legende" aria-hidden="true"><span><i className="zp-b-verlust" />{tt("heute")}</span><span><i className="zp-b-ist" />{tt("mit dem Szenario")}</span></p></div>}
+          {kompakt ? null : <div className="zpl-teil"><p className="zpl-auge">{tt("Wer mehr oder weniger bekommt")}</p><p className="zpl-legende" aria-hidden="true"><span><i className="zpl-b-verlust" />{tt("heute")}</span><span><i className="zpl-b-ist" />{tt("mit dem Szenario")}</span></p></div>}
           <ul className="zr-zeilen">
             {v.zeilen.slice(0, kompakt ? 4 : 15).map((z) => (
               <li key={z.profil} data-profil={z.profil}>
@@ -44,14 +44,14 @@ function ErsatzErgebnis({ sim, kompakt = false }) {
             ))}
           </ul>
         </>
-      ) : <p className="zp-text">{tt("Keine Verschiebung zwischen den Profilen.")}</p>}
+      ) : <p className="zpl-text">{tt("Keine Verschiebung zwischen den Profilen.")}</p>}
     </div>
   );
 }
 
 function FristErgebnis({ sim }) {
   const v = fristVergleich(sim && sim.modelle ? sim.modelle[0] : sim);
-  if (!v) return <p className="zp-text">{tt("Keine Schritte in den letzten 4 Wochen")}</p>;
+  if (!v) return <p className="zpl-text">{tt("Keine Schritte in den letzten 4 Wochen")}</p>;
   return (
     <div className="zr-vergleich">
       <div className="zr-seite"><span>{tt("Heute")}</span><b>{v.vorher.spaet}</b><small>{tt("von")} {v.vorher.anzahl} {tt("Schritten zu spät")}</small></div>
@@ -100,16 +100,16 @@ export default function SzenarienPremium({ daten, P, melden, neu }) {
         zahl={liste.length ? String(offeneEntwuerfe) : null} zahlText={liste.length ? tt(offeneEntwuerfe === 1 ? "offener Entwurf" : "offene Entwürfe") : null}
         zahlFuss={liste.length ? `${liste.length} ${tt(liste.length === 1 ? "Szenario gespeichert" : "Szenarien gespeichert")}` : null} />
 
-      <section className="zp-karte" data-anker="zwilling.regler.ersatz" aria-label={tt("Ersatz-Simulation")}>
+      <section className="zpl-karte" data-anker="zwilling.regler.ersatz" aria-label={tt("Ersatz-Simulation")}>
         <Teil auge="Ersatz-Simulation" titel={tt("Wer fehlt?")} rechts={abw.length ? <Marke ton="gefahr-leise">{abw.length} {tt("abwesend")}</Marke> : null} />
         <ul className="zr-profilwahl" aria-label={tt("Abwesend")}>
           {BUERO_PROFILE.map((p) => <li key={p}><button type="button" className="zr-profil" aria-pressed={abw.includes(p)} data-profil={p} onClick={() => kippen(p)}>{tt(profilName(p))}</button></li>)}
         </ul>
         {abw.length ? <div style={{ display: "flex", flexDirection: "column", gap: "var(--tbd-s1)" }}>{abw.map((p) => (
-          <div key={p} className="zp-reihe">
+          <div key={p} className="zpl-reihe">
             <Marke ton="gefahr-leise">{tt(profilName(p))}</Marke>
-            <span className="zp-text">→ {vt[p] === undefined ? tt("eingestellte Vertretung") : vt[p] ? tt(profilName(vt[p])) : tt("keine Vertretung")}</span>
-            <button type="button" className="zp-knopf" data-leise="" aria-expanded={offen === p} onClick={() => setOffen(offen === p ? null : p)}>{tt("Vertretung wählen")}</button>
+            <span className="zpl-text">→ {vt[p] === undefined ? tt("eingestellte Vertretung") : vt[p] ? tt(profilName(vt[p])) : tt("keine Vertretung")}</span>
+            <button type="button" className="zpl-knopf" data-leise="" aria-expanded={offen === p} onClick={() => setOffen(offen === p ? null : p)}>{tt("Vertretung wählen")}</button>
             {offen === p ? (
               <ul className="zr-profilwahl" aria-label={tt("Vertretung")} style={{ flexBasis: "100%" }}>
                 <li><button type="button" className="zr-profil" aria-pressed={vt[p] === null} onClick={() => { setSim(null); setVt((v) => ({ ...v, [p]: null })); setOffen(null); }}>{tt("Keine")}</button></li>
@@ -120,16 +120,16 @@ export default function SzenarienPremium({ daten, P, melden, neu }) {
             ) : null}
           </div>
         ))}</div> : null}
-        {sim ? <ErsatzErgebnis sim={sim} /> : <p className="zp-leise">{tt(abw.length ? "„Durchspielen“ zeigt vorher und nachher." : "Zuerst mindestens ein Profil wählen, das fehlt.")}</p>}
-        <div className="zp-reihe" data-ende="">
-          <button type="button" className="zp-knopf" {...(sim ? {} : { "data-haupt": "" })} disabled={laeuft || !abw.length} title={!laeuft && !abw.length ? tt("Zuerst mindestens eine abwesende Person wählen.") : undefined} data-geste="ersatz-simulieren" onClick={rechnen}>{tt("Durchspielen")}</button>
-          {sim ? <button type="button" className="zp-knopf" disabled={laeuft} onClick={() => speichern("training")}>{tt("Als Übung speichern")}</button> : null}
-          {sim && darf ? <button type="button" className="zp-knopf" data-haupt="" disabled={laeuft} onClick={() => speichern("entwurf")}>{tt("Als Entwurf speichern")}</button> : null}
+        {sim ? <ErsatzErgebnis sim={sim} /> : <p className="zpl-leise">{tt(abw.length ? "„Durchspielen“ zeigt vorher und nachher." : "Zuerst mindestens ein Profil wählen, das fehlt.")}</p>}
+        <div className="zpl-reihe" data-ende="">
+          <button type="button" className="zpl-knopf" {...(sim ? {} : { "data-haupt": "" })} disabled={laeuft || !abw.length} title={!laeuft && !abw.length ? tt("Zuerst mindestens eine abwesende Person wählen.") : undefined} data-geste="ersatz-simulieren" onClick={rechnen}>{tt("Durchspielen")}</button>
+          {sim ? <button type="button" className="zpl-knopf" disabled={laeuft} onClick={() => speichern("training")}>{tt("Als Übung speichern")}</button> : null}
+          {sim && darf ? <button type="button" className="zpl-knopf" data-haupt="" disabled={laeuft} onClick={() => speichern("entwurf")}>{tt("Als Entwurf speichern")}</button> : null}
         </div>
       </section>
 
-      <section className="zp-karte" aria-label={tt("Gespeicherte Szenarien")} data-anker="zwilling.regler.szenarien.liste">
-        <Teil auge="Gespeichert" titel={tt("Zwei Szenarien nebeneinander")} rechts={liste.length > 1 ? <span className="zp-leise">{tt("A und B markieren")}</span> : null} />
+      <section className="zpl-karte" aria-label={tt("Gespeicherte Szenarien")} data-anker="zwilling.regler.szenarien.liste">
+        <Teil auge="Gespeichert" titel={tt("Zwei Szenarien nebeneinander")} rechts={liste.length > 1 ? <span className="zpl-leise">{tt("A und B markieren")}</span> : null} />
         {!liste.length ? (
           <Leer ikon="leer" titel={tt("Noch kein Szenario gespeichert")} text={tt("Spiel oben eine Abwesenheit durch und speichere sie als Übung oder Entwurf — dann lassen sich zwei Szenarien hier nebeneinander vergleichen.")} />
         ) : (
@@ -143,9 +143,9 @@ export default function SzenarienPremium({ daten, P, melden, neu }) {
                     <div key={k} className="zr-sz" data-wahl="">
                       <span className="zr-sz-buchstabe">{k}</span>
                       <div><h4>{s.titel}</h4>
-                        {!s.eingaben ? <p className="zp-leise">{tt("Dieses Szenario hat keine gespeicherte Eingabe zum Nachspielen.")}</p>
-                          : !r ? <p className="zp-leise" role="status">{tt("Wird nachgespielt …")}</p>
-                            : r.fehler ? <p className="zp-meldung" data-ton="fehler">{tt("Nicht nachspielbar — bitte erneut versuchen.")}</p>
+                        {!s.eingaben ? <p className="zpl-leise">{tt("Dieses Szenario hat keine gespeicherte Eingabe zum Nachspielen.")}</p>
+                          : !r ? <p className="zpl-leise" role="status">{tt("Wird nachgespielt …")}</p>
+                            : r.fehler ? <p className="zpl-meldung" data-ton="fehler">{tt("Nicht nachspielbar — bitte erneut versuchen.")}</p>
                               : s.art === "vertretung" ? <ErsatzErgebnis sim={r} kompakt /> : <FristErgebnis sim={r} />}
                       </div>
                     </div>
@@ -160,17 +160,17 @@ export default function SzenarienPremium({ daten, P, melden, neu }) {
                   <li key={s.id} className="zr-sz" data-szenario={s.id} {...(k ? { "data-wahl": "" } : {})}>
                     <button type="button" className="zr-sz-buchstabe" style={{ border: 0, cursor: "pointer", font: "inherit" }} aria-pressed={!!k} aria-label={tt(k ? `Als ${k} markiert — abwählen` : "Zum Vergleich markieren")} onClick={() => markieren(s.id)} title={tt("Zum Vergleich markieren")}>{k || "A/B"}</button>
                     <div>
-                      <div className="zp-reihe">
+                      <div className="zpl-reihe">
                         <Marke ton={s.modus === "training" ? "info" : "warn"}>{tt(s.modus === "training" ? "Übung" : "Entwurf")}</Marke>
                         {s.angenommen_am ? <Marke ton="ok">{tt("übernommen")}</Marke> : null}
                         {s.verworfen_am ? <Marke>{tt("verworfen")}</Marke> : null}
-                        <span className="zp-leise">{wann(s.erstellt_am)}</span>
+                        <span className="zpl-leise">{wann(s.erstellt_am)}</span>
                       </div>
                       <h4>{s.titel}</h4>
                       {!s.angenommen_am && !s.verworfen_am && ((s.meins || darf) || (darf && s.modus === "entwurf")) ? (
-                        <div className="zp-reihe">
-                          {(s.meins || darf) ? <button type="button" className="zp-knopf" data-leise="" disabled={laeuft} onClick={async () => { const r = await P.verwerfen(s.id); melden(r, "Verworfen."); if (!r.fehler) await neu(); }}>{tt("Verwerfen")}</button> : null}
-                          {darf && s.modus === "entwurf" ? <button type="button" className="zp-knopf" data-haupt="" disabled={laeuft} onClick={async () => { const r = await P.annehmen(s.id); melden(r, "Übernommen — genau wie durchgespielt."); if (!r.fehler) await neu(); }}>{tt("Übernehmen")}</button> : null}
+                        <div className="zpl-reihe">
+                          {(s.meins || darf) ? <button type="button" className="zpl-knopf" data-leise="" disabled={laeuft} onClick={async () => { const r = await P.verwerfen(s.id); melden(r, "Verworfen."); if (!r.fehler) await neu(); }}>{tt("Verwerfen")}</button> : null}
+                          {darf && s.modus === "entwurf" ? <button type="button" className="zpl-knopf" data-haupt="" disabled={laeuft} onClick={async () => { const r = await P.annehmen(s.id); melden(r, "Übernommen — genau wie durchgespielt."); if (!r.fehler) await neu(); }}>{tt("Übernehmen")}</button> : null}
                         </div>
                       ) : null}
                     </div>

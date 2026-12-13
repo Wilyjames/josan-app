@@ -13,7 +13,7 @@ import { profilName } from "../components/VerteilungRegler.jsx";
 import { SOLL_QUELLEN } from "../stundenKette.js";
 import { refusText } from "../stundenKetteLaden.js";
 import { zuAnsicht } from "./navigation.js";
-import { Balken, Marke } from "../premium/bausteine.jsx";
+import { Balken, Marke } from "../premium/leitstandBausteine.jsx";
 import { std, anteil, signiert } from "../premium/zahlen.js";
 
 const gueltig = (s) => { const n = Number(String(s || "").replace(",", ".")); return s !== "" && Number.isFinite(n) && n >= 0 && n <= 100; };
@@ -37,7 +37,7 @@ function GliedDetail({ z, basis, darf, setzen, neu }) {
         <span aria-hidden="true">?</span>
         <div><b>{tt("Was hilft?")}</b><p>{tt(z.hebel.text)}</p></div>
       </div>
-      <p className="zp-text">
+      <p className="zpl-text">
         {z.status === "gemessen"
           ? <>{tt("Ist")} <b>{std(z.istH)}</b> {tt("von")} {std(basis)}{z.offenH > 0 ? <> · <b>{std(z.offenH)}</b> {tt("noch nicht erfasst")}</> : null}{z.verlustH > 0 ? <> · {tt("an diesem Glied verloren")}: <b>{std(z.verlustH)}</b></> : null}.</>
           : z.status === "nicht_erfasst"
@@ -45,21 +45,21 @@ function GliedDetail({ z, basis, darf, setzen, neu }) {
             : <>{tt("Dieses Glied hat noch keine Messquelle. Es zählt weder als Verlust noch als erfüllt.")}</>}
         {z.sollAnteil != null ? <> {tt("Soll")}: <b>{anteil(z.sollAnteil)}</b>{z.sollH != null ? ` (${std(z.sollH)})` : ""} · {tt(quelleText(z.sollQuelle))}.</> : null}
       </p>
-      <div className="zp-reihe">
-        {z.hebel.view ? <button type="button" className="zp-knopf" data-haupt="" data-geste="kette-hebel" data-view={z.hebel.view} onClick={() => zuAnsicht(z.hebel.view)}>{tt(z.hebel.knopf)} →</button> : null}
+      <div className="zpl-reihe">
+        {z.hebel.view ? <button type="button" className="zpl-knopf" data-haupt="" data-geste="kette-hebel" data-view={z.hebel.view} onClick={() => zuAnsicht(z.hebel.view)}>{tt(z.hebel.knopf)} →</button> : null}
         {darf && z.sollAnteil != null ? (
           <div className="zr-soll">
             {z.sollQuelle !== "leitung"
-              ? <button type="button" className="zp-knopf" data-geste="kette-soll-bestaetigen" disabled={laeuft} onClick={() => geste("bestaetigen", z.sollAnteil)}>{tt("Soll übernehmen")}</button>
-              : <button type="button" className="zp-knopf" data-geste="kette-soll-zuruecksetzen" disabled={laeuft} onClick={() => geste("zuruecksetzen", null)}>{tt("Wieder ableiten")}</button>}
+              ? <button type="button" className="zpl-knopf" data-geste="kette-soll-bestaetigen" disabled={laeuft} onClick={() => geste("bestaetigen", z.sollAnteil)}>{tt("Soll übernehmen")}</button>
+              : <button type="button" className="zpl-knopf" data-geste="kette-soll-zuruecksetzen" disabled={laeuft} onClick={() => geste("zuruecksetzen", null)}>{tt("Wieder ableiten")}</button>}
             <label className="zr-feld">{tt("Neues Soll")}<input type="text" inputMode="decimal" value={entwurf} placeholder={String(Math.round(z.sollAnteil * 1000) / 10).replace(".", ",")} aria-label={tt("Neues Soll in Prozent")}
               onChange={(e) => setEntwurf(e.target.value.replace(/[^0-9.,]/g, ""))} />%</label>
-            <button type="button" className="zp-knopf" data-geste="kette-soll-ersetzen" disabled={laeuft || !gueltig(entwurf)} title={!laeuft && !gueltig(entwurf) ? tt("Bitte einen Wert zwischen 0 und 100 % eingeben.") : undefined}
+            <button type="button" className="zpl-knopf" data-geste="kette-soll-ersetzen" disabled={laeuft || !gueltig(entwurf)} title={!laeuft && !gueltig(entwurf) ? tt("Bitte einen Wert zwischen 0 und 100 % eingeben.") : undefined}
               onClick={() => geste("ersetzen", Number(entwurf.replace(",", ".")) / 100)}>{tt("Ersetzen")}</button>
           </div>
         ) : null}
       </div>
-      {meldung ? <p className="zp-meldung" data-ton={meldung.fehler ? "fehler" : "ok"} role={meldung.fehler ? "alert" : "status"}>{meldung.text}</p> : null}
+      {meldung ? <p className="zpl-meldung" data-ton={meldung.fehler ? "fehler" : "ok"} role={meldung.fehler ? "alert" : "status"}>{meldung.text}</p> : null}
     </div>
   );
 }
