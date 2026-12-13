@@ -17,6 +17,8 @@ import { freigabeImpakt, tauschImpakt, planSendenImpakt, bestaetigungImpakt } fr
 import { entscheidungenFuerOhneVeroeffentlichung } from "../../../lib/entscheidungen.js";
 import { lektionKurz } from "../../../lib/smart/erfahrungSaetze.js";
 import { useErfahrungLageQuellen } from "../../erfahrung/hooks.js";
+import { raccord7An } from "../raccord7/schalter.js";
+import { R7_GESTEN, schichtBesetzungImpakt, urlaubImpakt, einsaetzeImZeitraum } from "../raccord7/stimme.js";   // Z1 raccordement 7 (13.12) : deux formulaires d'App.jsx, clé zwilling:raccord_7_1213 (AUS : rien)
 
 const CSS = `
 .ziv{margin:8px 0 0;border:1px solid var(--linie-weich);border-radius:12px;background:linear-gradient(120deg,color-mix(in oklab,var(--akzent) 5%,var(--flaeche)),var(--flaeche) 60%);color:var(--tinte);min-width:0;box-sizing:border-box}
@@ -49,6 +51,7 @@ const CSS = `
 .ziv-pille[data-ton=ok]{background:var(--st-ok-fl);color:var(--st-ok)}
 .ziv-pille[data-ton=info]{background:var(--st-info-fl);color:var(--st-info)}
 .ziv-fuss{margin:0;font-size:11.5px;line-height:1.45;color:var(--tx-muted)}
+.antrag-btns>.ziv,.k2-teamwrap>.ziv{flex:1 1 100%;width:100%}
 @media(pointer:coarse){.ziv>summary{min-height:44px}}
 `;
 
@@ -145,18 +148,18 @@ function MitErfahrung({ i }) {
 }
 
 /**
- * @param {{ geste?: "freigabe"|"tausch"|"plan_senden"|"bestaetigung", f?: object, antrag?: object, lage?: object, einsaetze?: Array,
+ * @param {{ geste?: "freigabe"|"tausch"|"plan_senden"|"bestaetigung"|"schicht_besetzung"|"urlaub", f?: object, antrag?: object, lage?: object, einsaetze?: Array, schicht?: object, weeks?: Array,
  *           an?: boolean, welt?: object, profil?: string, lektionen?: Array }} p
  * `an`, `welt`, `profil`, `lektionen` : bancs et scènes ; sinon la clé, le stand déposé par la bande et l'Erfahrung.
  */
-export default function ImpaktVorschau({ geste = "", f = null, antrag = null, lage = null, einsaetze = null, an = undefined, welt = undefined, profil = undefined, lektionen = undefined } = {}) {
-  const ein = an === undefined ? modulBandAn() : !!an;
+export default function ImpaktVorschau({ geste = "", f = null, antrag = null, lage = null, einsaetze = null, an = undefined, welt = undefined, profil = undefined, lektionen = undefined, schicht = null, weeks = null } = {}) {
+  const ein = an === undefined ? (R7_GESTEN.includes(geste) ? raccord7An() : modulBandAn()) : !!an;   // R7 : « schicht_besetzung » et « urlaub » suivent leur propre clé
   const stand = useZwillingStand();
   const w = welt !== undefined ? welt : (stand && stand.welt) || null;
   const p = profil !== undefined ? profil : (stand && stand.profil) || "";
   // L'empreinte de ce qui compte : un tableau recréé à chaque rendu par l'hôte ne relance pas le calcul.
   const sig = JSON.stringify([geste, f, antrag, lage && lage.zuSenden, lage && Array.isArray(lage.einsaetze) ? lage.einsaetze.length : null,
-    Array.isArray(einsaetze) ? einsaetze.map((e) => e && [e.id, e.sid, e.von, e.bis, e.uhrzeit, e.baustelle, e.status]) : null]);
+    Array.isArray(einsaetze) ? einsaetze.map((e) => e && [e.id, e.sid, e.von, e.bis, e.uhrzeit, e.baustelle, e.status]) : null, schicht]);
   const i = useMemo(() => {
     if (!ein) return null;
     let faelle = [];
@@ -165,8 +168,11 @@ export default function ImpaktVorschau({ geste = "", f = null, antrag = null, la
     if (geste === "tausch") return tauschImpakt({ antrag, welt: w, faelle });
     if (geste === "plan_senden") return planSendenImpakt({ lage, welt: w, faelle });
     if (geste === "bestaetigung") return bestaetigungImpakt({ einsaetze, welt: w, faelle });
+    if (geste === "schicht_besetzung") return schichtBesetzungImpakt({ schicht, faelle });
+    if (geste === "urlaub") return urlaubImpakt({ antrag, faelle, einsaetze: Array.isArray(einsaetze) ? einsaetze
+      : einsaetzeImZeitraum(weeks, { name: antrag && antrag.name, maId: antrag && antrag.maId, von: antrag && antrag.von, bis: antrag && (antrag.bis || antrag.von) }) });
     return null;
-  }, [ein, sig, w, p]);   // eslint-disable-line react-hooks/exhaustive-deps
+  }, [ein, sig, w, p, weeks]);   // eslint-disable-line react-hooks/exhaustive-deps
   if (!i) return null;
   return lektionen !== undefined ? <Karte i={i} lektionen={lektionen} /> : <MitErfahrung i={i} />;
 }

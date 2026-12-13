@@ -65,7 +65,8 @@ export const SCHICHTEN = Object.freeze([
   { wer: "MEINZWILLING", doc: "MEINZWILLING-APP-PATCH.md", de: "de MEINZWILLING", feld: "meinzwilling", extrait: true },
   { wer: "RECHNUNGNR", doc: "RECHNUNGNR-APP-PATCH.md", de: "de RECHNUNGNR", feld: "rechnungnr", extrait: true },
   { wer: "Z1MODULBAND", doc: "Z1MODULBAND-APP-PATCH.md", de: "de Z1MODULBAND", feld: "z1modulband", extrait: true },
-  { wer: "Z1LUECKEN", doc: "Z1LUECKEN-APP-PATCH.md", de: "de Z1LUECKEN", feld: "z1luecken", extrait: true },   // Z1 étapes 6 et 7 (13.12) : l.225 (imports), 5697 (Vorausblick), 6130 (vue Regler) — après Z1MODULBAND   // Z1 étape 5 (13.12) : l.80 (import), 5683 (bande Zwilling sous ZentraleBand) — clé zwilling:modul_band_1213   // M10-L (06.12, mission 21 pt 4, oui de principe M3 06:00Z) : l.17071, 17347, 17353 — après MEINZWILLING (lignes disjointes)   // Mein digitaler Zwilling (05.12, arbitrage M3 13:20Z) : l.719, 6129 — après MOBILB (lignes disjointes)
+  { wer: "Z1LUECKEN", doc: "Z1LUECKEN-APP-PATCH.md", de: "de Z1LUECKEN", feld: "z1luecken", extrait: true },
+  { wer: "Z1R7", doc: "Z1R7-APP-PATCH.md", de: "de Z1R7", feld: "z1r7", extrait: true },   // Z1 raccordement 7 (13.12) : l.266 (imports), 10947 (Einsatztabelle), 13596 (Urlaub), 19961 (Heute MA) — clé zwilling:raccord_7_1213, après Z1LUECKEN   // Z1 étapes 6 et 7 (13.12) : l.225 (imports), 5697 (Vorausblick), 6130 (vue Regler) — après Z1MODULBAND   // Z1 étape 5 (13.12) : l.80 (import), 5683 (bande Zwilling sous ZentraleBand) — clé zwilling:modul_band_1213   // M10-L (06.12, mission 21 pt 4, oui de principe M3 06:00Z) : l.17071, 17347, 17353 — après MEINZWILLING (lignes disjointes)   // Mein digitaler Zwilling (05.12, arbitrage M3 13:20Z) : l.719, 6129 — après MOBILB (lignes disjointes)
 ]);
 /** Les lignes que chaque patch nomme, par fichier (la forme des docs, épinglée). */
 export const GENANNT = Object.freeze({
@@ -85,6 +86,7 @@ export const GENANNT = Object.freeze({
   MEINZWILLING: { app: [719, 6129], entete: [], gate: [] },
   RECHNUNGNR: { app: [17071, 17347, 17353], entete: [], gate: [] },
   Z1MODULBAND: { app: [80, 5683], entete: [], gate: [] },
+  Z1R7: { app: [266, 10947, 13596, 19961], entete: [], gate: [] },   // Z1 raccordement 7 (13.12) : après Z1LUECKEN (lignes disjointes)
   Z1LUECKEN: { app: [225, 5697, 6130], entete: [], gate: [] },   // Z1 étapes 6 et 7 (13.12) : après Z1MODULBAND   // Z1 étape 5 (13.12) : après RECHNUNGNR   // M10-L (06.12) : après MEINZWILLING (lignes disjointes)   // Mein digitaler Zwilling (05.12) : après MOBILB (lignes disjointes)
 });
 

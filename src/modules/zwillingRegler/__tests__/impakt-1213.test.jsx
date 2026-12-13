@@ -58,7 +58,8 @@ describe("① AUS = hier", () => {
     const p = lies("src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx");
     expect(p).toMatch(/\{n > 0 && <ImpaktVorschau geste="plan_senden" lage=\{lage\} \/>\}/);
     expect(lies("src/modules/smart/components/JosanTiroir.jsx")).toMatch(/<ZwillingStimme onGehZu=\{onGehZu\} \/>/);
-    expect(lies("src/legacy/App.jsx")).not.toMatch(/ImpaktVorschau|ZwillingStimme|zwillingStand/);
+    // Z1 R7 (13.12) : App.jsx porte l'aperçu sur les seules lignes de sa couche Z1R7 (docs/tagesbericht/Z1R7-APP-PATCH.md), sous zwilling:raccord_7_1213
+    expect(lies("src/legacy/App.jsx").split("\n").map((z, i) => (/ImpaktVorschau|ZwillingStimme|zwillingStand/.test(z) ? i + 1 : null)).filter(Boolean)).toEqual([266, 10947, 13596]);
   });
 });
 
@@ -211,7 +212,7 @@ describe("⑧ le rendu", () => {
     expect(impaktSatz(freigabeImpakt({ f: { antragId: "x", schichten: [{ baustelle: "b" }] } }))).toBe("1 Schicht · Stunden nicht im Plan · 4 Profile betroffen");
   });
   it("la liste des formulaires : trois raccordés, les autres nommés", () => {
-    expect(IMPAKT_FORMULARE.filter((x) => x.stand === "angebunden").length).toBe(3);
+    expect(IMPAKT_FORMULARE.filter((x) => x.stand === "angebunden" && !x.schalter).length).toBe(3);   // + deux sous zwilling:raccord_7_1213 (Z1 R7)
     expect(IMPAKT_FORMULARE.filter((x) => x.stand === "offen").length).toBeGreaterThan(3);
     for (const x of IMPAKT_FORMULARE) expect(fs.existsSync(path.join(WURZEL, x.datei))).toBe(true);
   });

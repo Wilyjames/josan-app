@@ -15,10 +15,10 @@ du formulaire et sa question habituelle.
 | Bestätigung | Rückmeldung erfassen — ganze Woche bestätigt / abgelehnt | `src/modules/bestaetigung/components/UnbestaetigtBoard.jsx` | raccordé |
 | Anträge | Schichttausch genehmigen / ablehnen (Vorschuss : jamais, paie) | `src/modules/antraege/components/SonstigeAntraegeBereich.jsx` | raccordé |
 | Wochenplan | Plan an alle senden | `src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx` | raccordé |
-| Wochenplan | Person in eine Schicht setzen / herausnehmen (Einsatztabelle) | `src/legacy/App.jsx` | reste (fichier sous arbitrage) |
+| Wochenplan | Person in eine Schicht setzen / herausnehmen (Einsatztabelle) | `src/legacy/App.jsx` | raccordé sous `zwilling:raccord_7_1213` (couche Z1R7, l.10947 ; fiche docs/schalter/zwilling-raccord-7-1213.md) |
 | Wochenplan | Schicht-Detail (A-Nummer, Kunde, Einweisung) | `src/modules/einsatzsteuerung/components/SchichtDetail.jsx` | reste |
 | Abwesenheiten | Einsatz freigeben / ablehnen (Urlaub trifft geplante Schicht) | `src/modules/abwesenheit/components/AbwesenheitenView.jsx` | reste : calcul prêt (`freigabeImpakt`, scène `?g=freigabe`), non posé — le fichier est sous la garde d'invariance de la paie (`hint-err-warn-paie-chromium` ⑥ : une ligne au plus, className seul) |
-| Abwesenheiten | Urlaubsantrag genehmigen (Verwaltung) | `src/legacy/App.jsx` | reste |
+| Abwesenheiten | Urlaubsantrag genehmigen (Verwaltung) | `src/legacy/App.jsx` | raccordé sous `zwilling:raccord_7_1213` (couche Z1R7, l.13596) |
 | Durchführung | Präsenz feststellen | `src/modules/durchfuehrung/components/PraesenzKontrolle.jsx` | reste |
 | Unterkunft | Bett zuweisen | `src/modules/unterkunft` | reste |
 | Fahrgemeinschaft | Fahrgemeinschaft ändern | `src/modules/fahrgemeinschaft` | reste |
@@ -50,8 +50,9 @@ n'entre pas dans la Lage.
 La bande dépose son état (`etape5/zwillingStand.js`) ; le tiroir du Josan-Knopf le dit tel quel
 (`etape5/ZwillingStimme.jsx`, section « Zwilling auf diesem Schirm » : compte, meilleure action, Warum). Rien n'est
 recalculé, aucune seconde bande n'est montée. Écran sans bande (vues du Zwilling) : la section se tait.
-**Reste** : « Frage an Josan » ne répond pas encore avec la chaîne de l'heure et les scénarios ; Lage et Mein Zwilling
-restent deux écrans ; la Mitarbeiter-App n'a ni bande ni tiroir.
+**Reste** : « Frage an Josan » ne répond pas encore avec la chaîne de l'heure et les scénarios.
+**Fait sous `zwilling:raccord_7_1213`** (13.12) : Lage et Mein Zwilling réunis en un accueil ; sur un écran sans bande, le tiroir
+dit la file entière du profil ; la Mitarbeiter-App a sa bande et son tiroir (lecture) — docs/schalter/zwilling-raccord-7-1213.md.
 
 ## Bancs et captures
 - `src/modules/zwillingRegler/__tests__/impakt-1213.test.jsx` (UTC et Europe/Berlin).

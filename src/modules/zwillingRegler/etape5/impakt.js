@@ -211,9 +211,9 @@ export const IMPAKT_FORMULARE = Object.freeze([
   { modul: "unbest", geste: "Rückmeldung erfassen — ganze Woche bestätigt / abgelehnt", datei: "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx", stand: "angebunden" },
   { modul: "antr", geste: "Schichttausch genehmigen / ablehnen", datei: "src/modules/antraege/components/SonstigeAntraegeBereich.jsx", stand: "angebunden" },
   { modul: "plan", geste: "Plan an alle senden", datei: "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx", stand: "angebunden" },
-  { modul: "plan", geste: "Person in eine Schicht setzen / herausnehmen (Einsatztabelle)", datei: "src/legacy/App.jsx", stand: "offen" },
+  { modul: "plan", geste: "Person in eine Schicht setzen / herausnehmen (Einsatztabelle)", datei: "src/legacy/App.jsx", stand: "angebunden", schalter: "zwilling:raccord_7_1213" },   // Z1 R7 (13.12) : couche Z1R7, l.10947
   { modul: "plan", geste: "Schicht-Detail ändern (A-Nummer, Kunde, Einweisung)", datei: "src/modules/einsatzsteuerung/components/SchichtDetail.jsx", stand: "offen" },
-  { modul: "abwesenheiten", geste: "Urlaubsantrag genehmigen (Verwaltung)", datei: "src/legacy/App.jsx", stand: "offen" },
+  { modul: "abwesenheiten", geste: "Urlaubsantrag genehmigen (Verwaltung)", datei: "src/legacy/App.jsx", stand: "angebunden", schalter: "zwilling:raccord_7_1213" },   // Z1 R7 (13.12) : couche Z1R7, l.13596
   { modul: "abwesenheiten", geste: "Einsatz freigeben / ablehnen (Urlaub trifft geplante Schicht)", datei: "src/modules/abwesenheit/components/AbwesenheitenView.jsx", stand: "offen", grund: "Datei unter der Lohn-Invarianzwache (hint-err-warn-paie-chromium ⑥) — gebaut (freigabeImpakt), nicht eingehängt" },
   { modul: "durchfuehrung", geste: "Präsenz feststellen", datei: "src/modules/durchfuehrung/components/PraesenzKontrolle.jsx", stand: "offen" },
   { modul: "unterkunft", geste: "Bett zuweisen", datei: "src/modules/unterkunft", stand: "offen" },

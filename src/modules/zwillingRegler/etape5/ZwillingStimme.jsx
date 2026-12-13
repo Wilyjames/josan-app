@@ -10,6 +10,7 @@ import { tt } from "../../../i18n.js";
 import { modulBandAn } from "./schalter.js";
 import { useZwillingStand } from "./zwillingStand.js";
 import { warumKette } from "./gesten.js";
+import { raccord7An } from "../raccord7/schalter.js"; import StimmeGesamt from "../raccord7/StimmeGesamt.jsx";   // Z1 raccordement 7 (13.12) : écran sans bande → la file entière (clé zwilling:raccord_7_1213 ; AUS : rien)
 
 const CSS = `
 .zst{display:flex;flex-direction:column;gap:8px;min-width:0}
@@ -22,13 +23,13 @@ const CSS = `
 @media(pointer:coarse){.zst-k{min-height:44px}}
 `;
 
-/** @param {{ onGehZu?: Function, an?: boolean, stand?: object }} p — `an`, `stand` : bancs et scènes. */
-export default function ZwillingStimme({ onGehZu = null, an = undefined, stand = undefined } = {}) {
+/** @param {{ onGehZu?: Function, an?: boolean, stand?: object, an7?: boolean }} p — `an`, `stand`, `an7` : bancs et scènes. */
+export default function ZwillingStimme({ onGehZu = null, an = undefined, stand = undefined, an7 = undefined } = {}) {
   const ein = an === undefined ? modulBandAn() : !!an;
   const geteilt = useZwillingStand();
   const st = stand !== undefined ? stand : geteilt;
   const s = ein && st && st.band ? st.band : null;
-  if (!s) return null;
+  if (!s) return (an7 === undefined ? raccord7An() : !!an7) && st && !st.band ? <StimmeGesamt st={st} onGehZu={onGehZu} /> : null;
   const satz = s.anzahl
     ? `${s.anzahl} ${tt(s.anzahl === 1 ? "Punkt wartet hier" : "Punkte warten hier")}${s.stunden != null ? ` · ${s.stunden} ${tt("Std. im Spiel")}` : ""}`
     : tt(s.ungemessen ? "Noch nicht alles gemessen" : "Hier ist alles im grünen Bereich");
