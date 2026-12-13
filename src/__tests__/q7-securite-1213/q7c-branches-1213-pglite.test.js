@@ -31,7 +31,7 @@ const HF = ["glocke_empfaenger(text)", "eigene_meldungs_kanaele()", "konten_hotf
 const KEYS = ["zwilling:ein_zustand_1213", "zwilling:katalog_verteilung_1213", "zwilling:regler_1213", "zwilling:alle_sinne_1213",
   "zwilling:leitstand_voll_1213", "josan:voll_handeln_1213", "fix:nur_hauptprofil_1213", "zwilling:messung_alles_1213",
   "verwaltung:konten_hotfix_1213", "diag:fehler_zaehler",
-  "n3:q2_reste_1213", "zwilling:eine_verteilung_1213"];   // jamais les clés interdites (netz:testmodus_1201…)
+  "n3:q2_reste_1213", "zwilling:eine_verteilung_1213", "zwilling:q3_konzept_1213"];   // jamais les clés interdites (netz:testmodus_1201…)
 /** Ouvertes à tout compte connecté, par construction (refus d'entrée vide vérifié pour les deux premières). */
 const OFFEN_FUER_ALLE = ["client_fehler_zaehlen", "zwilling_josan_ja_messen",
   "eigene_meldungs_kanaele",    // les canaux de l'appelant lui-même ; la policy notifications_select l'appelle pour tout compte
@@ -279,6 +279,15 @@ describe("Q7l — une fonction re-posée garde les lignes posées avant elle (co
     { fn: "zwilling_ereignis_melden(text,text,text,text,date)", marke: "n3_ereignis_start(v_id)", von: "20261213661000_" },
     { fn: "netz_verteilung_an()", marke: "netz:verteilung_1204", von: "20261204200500_" },
   ];
+  it("la contrainte des sortes de scénario garde chaque sorte qu'une migration de l'arbre a ajoutée (F2b, HF3, J3…)", async () => {
+    const def = (await db.query(`select pg_get_constraintdef(oid) d from pg_constraint where conname = 'zwilling_szenario_art_check'`)).rows[0]?.d || "";
+    const sorten = new Set();
+    for (const f of fs.readdirSync(MIG).filter((x) => x.startsWith("20261213"))) {
+      const t = fs.readFileSync(`${MIG}/${f}`, "utf8").replace(/--[^\n]*/g, "");
+      for (const m of t.matchAll(/zwilling_szenario_art_check\s+check\s*\(\s*art\s+in\s*\(([^)]*)\)/gi)) for (const q of m[1].matchAll(/'([a-z_]+)'/g)) sorten.add(q[1]);
+    }
+    expect([...sorten].filter((x) => !def.includes(`'${x}'`)).sort(), def).toEqual([]);
+  });
   it.each(ERHALTEN)("$fn garde « $marke » (posée par $von)", async ({ fn, marke, von }) => {
     if (!fs.readdirSync(MIG).some((f) => f.startsWith(von))) return;
     const r = (await db.query(`select pg_get_functiondef(to_regprocedure($1)) d`, [`public.${fn}`])).rows[0];
