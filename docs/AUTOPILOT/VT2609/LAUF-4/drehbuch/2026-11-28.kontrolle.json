@@ -366,7 +366,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouer le même appel décale de nouveau d'un cran : la porte n'est pas idempotente ; seul le cas sans entrée à partir de abBi n'écrit rien et rend 0",
-     "quelle": "src/modules/bestaetigung/repository.js:479"
+     "quelle": "src/modules/bestaetigung/repository.js:495"
     },
     {
      "porte": "bestaetigungRepository.bloeckeVerschieben",
@@ -376,7 +376,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "bestaetigungen_verschoben",
-     "quelle": "src/modules/bestaetigung/repository.js:420"
+     "quelle": "src/modules/bestaetigung/repository.js:436"
     },
     {
      "porte": "bestaetigungRepository.bloeckeVerschieben",
@@ -37321,7 +37321,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "ohne_grund",
-    "quelle": "src/modules/bestaetigung/repository.js:576"
+    "quelle": "src/modules/bestaetigung/repository.js:592"
    },
    "lesen": [
     {
@@ -37343,7 +37343,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "ohne_grund",
-     "quelle": "src/modules/bestaetigung/repository.js:576"
+     "quelle": "src/modules/bestaetigung/repository.js:592"
     }
    ],
    "deckt": [
@@ -37570,7 +37570,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/bestaetigung/repository.js:444"
+    "quelle": "src/modules/bestaetigung/repository.js:460"
    },
    "lesen": [
     {
@@ -37592,7 +37592,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/bestaetigung/repository.js:444"
+     "quelle": "src/modules/bestaetigung/repository.js:460"
     }
    ],
    "deckt": [
