@@ -18,6 +18,7 @@
 //  Pur. Aucune donnée de paie, aucune donnée de santé.
 // ============================================================
 import { PROFIL_REGELKREISE, STUNDEN_JE_FALL } from "../etape4/profilRegelkreis.js";
+import { messungAn } from "../messung/schalter.js";   // MESURE · ligne 44
 import { extraZiele, messungZiel, messungFaelle, quelleZeile, nochKeineMessung, offeneGesten, MESSUNG_SCHWELLEN } from "../messung/ziele.js";   // MESURE (13.12) : clé zwilling:messung_alles_1213, seulement si ctx.messung
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
@@ -182,6 +183,7 @@ export function stundenVoll(fall, einsaetze) {
   if (Number.isFinite(echt) && echt >= 0 && fall.stunden !== null && fall.stunden !== "") return { h: echt, art: "gemessen" };
   const p = planStunden(fall || {}, einsaetze);
   if (p != null) return { h: p, art: "plan" };
+  if (messungAn()) return null;   // MESURE · ligne 44 : plus de forfait « 8 h par cas » — sans Schicht, les heures sont inconnues, jamais inventées
   const je = STUNDEN_JE_FALL[fall && fall.regel];
   return je == null ? null : { h: je * anzahl(fall), art: "geschaetzt" };
 }

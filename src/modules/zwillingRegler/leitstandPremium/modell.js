@@ -17,7 +17,7 @@ export function leitstandRechnen(daten, faelle = [], heute, zeitraum = "woche") 
   if (!daten || !Array.isArray(daten.weeks)) return null;
   const fenster = zeitraumFenster(zeitraum, heute);
   const w = daten.weeks.filter((x) => isoVonWoche(x) === fenster.montag);
-  const v = ketteVoll(w, { lnState: daten.lnState, istState: daten.istState, projekte: daten.projekte, bis: fenster.bis, stand: daten.stand, vorschau: fenster.vorschau, historie: daten.historie });
+  const v = ketteVoll(w, { lnState: daten.lnState, istState: daten.istState, projekte: daten.projekte, bis: fenster.bis, stand: daten.stand, vorschau: fenster.vorschau, historie: daten.historie, ...(daten.wahr ? { wahr: daten.wahr } : {}) });   // MESURE · ligne 44
   const bed = bedingungenMessen(faelle, v.einsaetze);
   const soll = sollJeGliederVoll(daten.soll ? daten.soll.soll : [], anteileAusHistorie(daten.historie ? daten.historie.zeilen : []), { gemessen: v.gemessen });
   const aus = ausnahmen(faelle, { einsaetze: v.einsaetze, katalogProfile: (regel) => katalogProfileFuerRegel(regel) })
@@ -33,5 +33,13 @@ export function heldSatz(r) {
   const basis = k.glieder[0] && k.glieder[0].gemessen ? k.glieder[0].wirksam : null;
   const eng = k.engpass ? k.glieder[k.engpass - 1] : null;
   if (basis == null) return { art: "leer", basis: null, luecke: null, eng: null };
+  // MESURE · ligne 44 (sous la clé : les maillons portent leur offen) : ce qui est encore en route n'est pas « arrivé ».
+  // Le chiffre du héros = la part CONFIRMÉE au bout de la chaîne ; « die Kette hält » ne se dit pas tant que des heures sont offen.
+  const gem = k.glieder.filter((g) => g.gemessen);
+  const letzte = gem.length ? gem[gem.length - 1] : null;
+  if (letzte && typeof letzte.offen === "number" && letzte.offen > 0) {
+    const ende = typeof letzte.wirksam === "number" ? letzte.wirksam : 0;
+    return { art: eng ? "engpass" : "offen", basis, luecke: k.luecke, eng, offen: letzte.offen, anteil: basis > 0 ? Math.max(0, Math.min(1, ende / basis)) : null };
+  }
   return { art: eng ? "engpass" : "ok", basis, luecke: k.luecke, eng, anteil: basis > 0 && k.luecke != null ? Math.max(0, 1 - k.luecke / basis) : null };
 }
