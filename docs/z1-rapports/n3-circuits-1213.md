@@ -205,4 +205,8 @@ HAUT 1 (ArbZG) : non traité, sur ordre. HAUT 7 (cloche « LN akzeptiert ») : c
   - `vertretung-pglite` : la liste des migrations « hors du monde » reçoit mes quatre migrations, selon la convention écrite du banc (« ajout trié »).
 - Repasse UTC des 9 fichiers concernés, plus les 15 bancs-gardes des migrations, plus les bancs du lot : tout vert (26 fichiers, 252 tests).
 
-**Passe Europe/Berlin** (724 fichiers : les 701, les bancs-gardes et le lot) : voir la section suivante.
+**Passe Europe/Berlin** (724 fichiers : les 701, les 15 bancs-gardes et le lot), sur la tête a0dfe44281 :
+- 721 fichiers verts, 3 sautés, **0 rouge**.
+- Tests : 10 094 verts, 4 en échec attendu, 31 sautés.
+
+**Ce qui reste rouge** : rien dans le périmètre passé. La suite entière (10 264 fichiers) n'a pas été repassée ici : c'est le lot R.
