@@ -72,6 +72,7 @@ function GliedZeile({ g, offen, setOffen, fristen, zuFrist, still = false, quer 
                       <small>{tt("wirkt auf")} {p.wirkt.map((n) => tt(GLIEDER[n - 1].label)).join(" → ")}</small></span>
                     <span className="zrv-hebel-wert">{f ? <><b>{wertText(f.wert, f.einheit)}</b><small>{tt("eingestellt")}</small></> : <><b>{wertText(p.hier, p.einheit)}</b><small>{tt("Standard")}</small></>}</span>
                     <button type="button" className="zpl-knopf" data-geste="glied-frist" onClick={() => zuFrist({ art: p.art, element: p.element, einheit: p.einheit })}>{tt("Frist einstellen")}</button>
+                    {q6An() ? <HebelRejeu p={p} /> : null}{/* Q6 15.11 : le rejeu serveur — AUS : rien */}
                   </li>
                 );
               })}
@@ -161,6 +162,7 @@ export default function GliederPremium({ daten, lesen = null, zuFrist = () => {}
       </section> : null}
       {gz ? <GesamtKarte z={gz} darf={!!(ls.soll && ls.soll.darf_regeln === true)} porten={porten} neu={neu} /> : null}
       <section className="zpl-karte zrv-liste" aria-label={tt("Glieder")} data-anker="zwilling.regler.glieder">
+        {q6An() ? <style>{EINSTELLEN_CSS}</style> : null}
         <Teil auge="Glieder" titel={tt("Jedes Glied mit seinen Stellschrauben")}
           rechts={<p className="zpl-legende" aria-hidden="true"><span><i className="zpl-b-ist" />{tt("Ist")}</span><span><i className="zpl-l-soll" />{tt("Soll")}</span></p>} />
         <ul className="zrv-glieder">
@@ -171,3 +173,4 @@ export default function GliederPremium({ daten, lesen = null, zuFrist = () => {}
     </ReglerHuelle>
   );
 }
+import { q6An } from "../q6/schalter.js"; import { HebelRejeu } from "../q6/HebelRejeu.jsx"; import { EINSTELLEN_CSS } from "../q6/stil.js";   // Z1 · Q6 15.11 (13.12) : durchspielen par le serveur

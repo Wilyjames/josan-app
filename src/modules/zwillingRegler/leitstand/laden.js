@@ -39,6 +39,7 @@ export function leitstandPorten(rpc = echtesRpc) {
   return {
     historieLesen: () => t("zwilling_kette_woche_lesen", {}),
     historieSpanne: (wochen = HISTORIE_WOCHEN) => t("zwilling_kette_woche_spanne", { p_wochen: wochen }),   // Q6 15.6 (clé zwilling:q6_konzept_1213)
+    hebelRejeu: (element, wert, tage = 28) => t("zwilling_hebel_rejeu", { p_element: element, p_wert: wert, p_tage: tage }),   // Q6 15.11 (clé zwilling:q6_konzept_1213)
     historieSchreiben: (montag, glieder) => t("zwilling_kette_woche_schreiben", { p_montag: montag, p_glieder: glieder }),
     async sollSetzen({ ziel, geste, wert = null, einheit = null, abgeleitet = null }) {
       const r = await t("zwilling_leitstand_soll_setzen", { p_ziel: ziel, p_geste: geste, p_wert: wert, p_einheit: einheit, p_abgeleitet: abgeleitet });
