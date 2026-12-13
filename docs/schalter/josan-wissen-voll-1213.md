@@ -42,3 +42,23 @@ Fichiers : `src/lib/assistent/wissen/gruppe-kaufmaennisch.js` (16 domaines, lect
 | `kf_rechnungen` — chantiers actifs sans facture (statut seul) | finanzen, ln | `welt.file.rechnungFehlt` · `rechnungOffenListe` |
 
 Non couvert : Lexoffice (ce sont les Tankbelege du Kraftstoff, hors de ce groupe) ; le LN-Prüfscore n'est lu que si l'état Zwilling (`zwilling:ein_zustand_1213`) est allumé et que le panneau l'a publié.
+
+## Groupe zwilling
+
+Josan est la voix du Zwilling (concept Zwilling 1213, ch. 7, raccordement 7). Fichiers : `src/lib/assistent/wissen/gruppe-zwilling.js`, `src/modules/assistent/wissen/quellen-zwilling.js`, banc `src/lib/assistent/wissen/__tests__/gruppe-zwilling-1213.test.js`.
+
+| id | vue (droit) | source(s) `welt.wissen` | ce que Josan répond |
+|---|---|---|---|
+| `zwilling_stundenkette` | `gfcockpit` | `zwillingSoll` (`sollLesen`) + `welt.data.weeks`, `welt.lnState`, la file | « Wo verlieren wir diese Woche Stunden? » : la Lücke, le goulot, les maillons qui perdent le plus avec leur profil titulaire, les conditions en heures bloquées (étape 3, `wochenMessen`, `ketteSumme`, `bedingungenMessen`) |
+| `zwilling_vorausblick` | `lage` | `zwillingAblaufKontrolle` (`ablaufKontrolleLesen`) + `bedarfsprognose` sur `welt.data` | « Was droht? / Was kommt? » : écarts des Abläufe avec « Warum », semaines à découvert sur 4 semaines (étape 6) |
+| `zwilling_mein_offen` | `lage` | la file (`entscheidungenFuer`), `zwillingMeinZwilling`, `zwillingMeineAblaeufe`, `zwillingKatalog`, `zwillingZustand` | « Was ist für mich offen? » : Kompass, étapes d'Ablauf et Aufträge, étapes du catalogue, Vertretung du jour (étapes 1 et 2) |
+| `zwilling_regler` | `lage` | `zwillingRegler`, `zwillingAutonomie` (`reglerPorten`) | objectifs Ist/Soll, Stufe d'autonomie (ligne nommée comprise), scénarios en attente ; « Was wäre wenn » : renvoi vers `FACH.SIMULATION` (le simulateur commun `zwilling_szenario_vorschau` demande des entrées, il n'est pas lisible d'avance) |
+| `zwilling_erfahrung` | `lage` | `zwillingLehren` (`lehrenRepository.liste`) | les leçons qui valent pour les chantiers de la semaine, ou pour le chantier nommé (`lektionenFuerLage`) |
+| `zwilling_ketten` | `lage` | `zwillingKetten` (`kettenRepository.liste`) | ce qui court, ce qui attend ce profil, ce qui attend les autres profils (`kettenLage`) |
+| `zwilling_netz` | `lage` | `zwillingMeinZwilling` (`tagesberichtRepository.meinZwillingLesen`) | Signale, Aufträge, étapes, Vertretung (fonctions seulement, aucun nom) |
+| `zwilling_bilanz` | `koord` | `zwillingBilanzWochen` (`bilanzRepository.wochen`) + la file | la Bilanz de la semaine en cas ; les heures sauvées : dites « noch nicht gemessen » (aucune source ne les compte aujourd'hui) |
+| `zwilling_diagnose` | `lage` | toutes les sources ci-dessus | les parties du Zwilling allumées, lues, leur fraîcheur (`frische`, « veraltet » après 24 h) |
+
+- Clé du Zwilling éteinte, refus du serveur ou vue absente : la source vaut `null`, Josan dit « nicht gelesen ».
+- Les faits protégés (`ZWILLING_GESCHUETZT`, `GESCHUETZT` de l'étape 2, Arbeitsunfall) ne sont ni recopiés ni comptés.
+- Aucun montant, aucun taux, aucune donnée de santé ; un titulaire est toujours un profil.
