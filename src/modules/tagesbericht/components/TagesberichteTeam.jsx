@@ -46,7 +46,8 @@ import { tagesberichtDialogAn } from "../schalter.js";
 // E3 (25.11.2026) : l'onglet « Ziele », SEULEMENT sous la clé tagesbericht:ziele (AUS : les onglets d'hier, mêmes objets).
 import { tagesberichtZieleAn } from "../schalter.js";
 import ZieleTeam from "./ZieleTeam.jsx";
-import AblaufVerwaltung from "./AblaufVerwaltung.jsx";
+import { faul } from "../../../components/FaulerBildschirm.jsx";
+const AblaufVerwaltung = faul(() => import("./AblaufVerwaltung.jsx"));   // Z1 Q11 (13.12) : l'onglet « Abläufe » (clé tagesbericht:ablauf, jamais la première vue : Cockpit) dans SON morceau — plus de la moitié du Tagesbericht (réseau, régleur, simulations) ; chargé au premier clic sur l'onglet, aucun préchargement ; même écran une fois chargé
 // E4 (25.11.2026) : les Zielgespräche sous l'onglet « Ziele », SEULEMENT sous la clé tagesbericht:zielgespraech.
 import { tagesberichtZielgespraechAn } from "../schalter.js";
 import ZielgespraecheTeam from "./ZielgespraecheTeam.jsx";
