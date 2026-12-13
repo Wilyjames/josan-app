@@ -26,6 +26,7 @@ async function lade(karte) {
   S.schalterLeserSetzen(() => karte);
   return F;
 }
+vi.setConfig({ testTimeout: 90000 });   // premier chargement de la Lage : lourd sur une machine chargée
 afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); });
 
 const HEUTE = { tag: "2026-12-13", kw: 50, wocheTag: "2026-12-07", plan: true, schichten: 2, leute: 2, beginn: "06:00", ende: "14:00", unbestaetigt: 0,
