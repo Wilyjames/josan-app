@@ -11,6 +11,7 @@
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { NICHT_GEMESSEN, ZU_WENIG_VERLAUF } from "../etape6/vorausblick.js";
+import { abwesenheitKacheln, ABW_HINWEIS } from "../q2/abwesenheitPrognose.js";   // Z1 · Q2 (13.12) : d.abwesenheit n'existe que clé zwilling:q2_konzept_1213 AN
 import { Zp, ZpKarte, ZpKopf, ZpZahlen, ZpZahl, ZpAbschnitt, ZpListe, ZpZeile, ZpStatus, ZpLeer, ZpFehler, ZpAktion } from "./Teile.jsx";
 
 const ZEIGEN = 4;
@@ -51,6 +52,18 @@ export default function VorausblickPremium({ d }) {
                 </ZpZahlen>
               )}
             {gemessen && fehlend.length ? <div><ZpStatus stand="ungemessen">{tt("Teilweise gemessen — nicht gelesen:")} {fehlend.map((f) => tt(QUELLE_TEXT[f] || f)).join(", ")}</ZpStatus></div> : null}
+          </ZpAbschnitt>
+        ) : null}
+        {d && d.abwesenheit ? (
+          <ZpAbschnitt titel={tt("Abwesenheiten je KW")} anker="zwilling.vorausblick.abwesenheit">
+            {d.abwesenheit.stand !== "gemessen" ? <ZpLeer ungemessen titel={tt("Nicht gemessen")} text={tt("Die Anträge sind nicht geladen.")} /> : (
+              <>
+                <ZpZahlen label={tt("Abwesenheiten je KW")}>
+                  {abwesenheitKacheln(d.abwesenheit).map((k) => <ZpZahl key={k.montag} label={`${tt("KW")} ${k.kw}`} ton={k.ton} wert={k.wert} fuss={tt(k.fuss)} />)}
+                </ZpZahlen>
+                <div><ZpStatus stand="info">{tt(ABW_HINWEIS)}</ZpStatus>{d.abwesenheit.planGelesen ? null : <> <ZpStatus stand="ungemessen">{tt("Betroffene Schichten nicht gemessen — der Wochenplan ist nicht geladen.")}</ZpStatus></>}</div>
+              </>
+            )}
           </ZpAbschnitt>
         ) : null}
         <div className="zp-raster" data-drei="">
