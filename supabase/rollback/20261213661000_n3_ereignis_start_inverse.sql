@@ -1,6 +1,7 @@
 -- =============================================================================
 -- INVERSE de 20261213661000_n3_ereignis_start.sql — JAMAIS JOUÉ D'OFFICE (acte humain, à la main).
--- REFUSE (55000) tant que n3:q2_reste_1213 est « an » (éteindre D'ABORD).
+-- REFUSE (55000) tant que n3:q2_reste_1213 est « an » (éteindre D'ABORD), et tant qu'un des trois corps qu'il réécrit n'est
+-- plus celui que 20261213661000 a posé (730000 / 730700 par-dessus : jouer d'abord leurs inverses).
 -- Rend les trois corps d'hier À L'OCTET (zwilling_ereignis_melden et zwilling_ausfall_melden de 20261213110500,
 -- netz_motor_ereignisse de 20261204200230), puis retire les six fonctions neuves. La table public.n3_ereignis_start, ses
 -- lignes et sa classe RESTENT (une trace est une donnée) ; les propositions déjà posées dans la file du Netz restent aussi
@@ -10,6 +11,18 @@ do $inv$
 begin
   if coalesce((select value ->> 'n3:q2_reste_1213' from public.app_config where key = 'read_from'), '') = 'an' then
     raise exception 'Inverse 20261213661000 refusé : n3:q2_reste_1213 est an' using errcode = '55000';
+  end if;
+  -- INV (13.12, ordre Z1) : un inverse n'efface jamais en silence un corps plus récent. Chacun des trois corps que cet
+  -- inverse réécrit doit être celui que 20261213661000 a posé (md5 « posé »), ou déjà celui qu'il va écrire (md5 « hier » :
+  -- rien à perdre) ; sinon une migration posée par-dessus l'a redéfini (20261213730000 / 20261213730700 pour
+  -- zwilling_ereignis_melden) : jouer d'abord SON inverse, puis celui-ci.
+  if exists (select 1 from (values
+        ('public.zwilling_ereignis_melden(text, text, text, text, date)', '0d48ec9c167bb57f0fc43baa28b6e9d0', '9e94ae127903087ddf74d56b65e9eeb7'),
+        ('public.zwilling_ausfall_melden(text, date, text)', 'c8319918be12a10881b903ea50abd3ef', '09d2742869e40c97c34346f24ca0d45b'),
+        ('public.netz_motor_ereignisse()', '9a386f0a2c39d926b3823ce4ac2d6b5e', '98a02d6ea9ba83ff986d9ab28b014f42')) v(f, gesetzt, gestern)
+      join pg_catalog.pg_proc p on p.oid = to_regprocedure(v.f)
+     where md5(p.prosrc) not in (v.gesetzt, v.gestern)) then
+    raise exception 'Inverse 20261213661000 refusé : un corps posé par 20261213661000 a été redéfini par une migration plus récente (20261213730700 ?) — jouer d''abord son inverse' using errcode = '55000';
   end if;
 end
 $inv$;

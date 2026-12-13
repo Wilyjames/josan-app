@@ -33,7 +33,8 @@
 -- lignes marquées « -- N3 A5 » SEULEMENT (le banc le prouve : corps sans ces lignes = celui d'hier). Clé AUS : la porte
 -- d'hier (la ligne ajoutée rend sans rien lire), la lage du moteur d'hier. Aucune table de paie lue, aucun DELETE.
 -- Droits : les portes gardent leur garde (zwilling_zustand_garde, qui tient le plan pour « ausfall ») ; la lecture
--- n3_ereignis_starts_lesen : Geschäftsführung, Administrator, Einsatzleitung PAR LEUR PROFIL PRINCIPAL ; 42501 sinon.
+-- n3_ereignis_starts_lesen : Geschäftsführung, Administrator, Einsatzleitung PAR LEUR PROFIL PRINCIPAL ; 42501 sinon ;
+-- clé netz:qv_vorschlaege_1203 AN : l'Einsatzleitung ne voit que les Abläufe de ses fonctions (règle du Netz), la Leitung tout.
 -- ROLLBACK : supabase/rollback/20261213661000_n3_ereignis_start_inverse.sql (rend les trois corps d'hier, garde la table).
 -- BANCS : src/__tests__/n3-q2-1213/7-ereignis-start-pglite.test.js, 7-ereignis-start-file.test.js
 -- =============================================================================
@@ -163,11 +164,28 @@ create or replace function public.n3_ereignis_starts_lesen()
 returns jsonb language plpgsql stable security definer set search_path = '' as $$
 declare
   ich uuid := auth.uid();
+  v_drole text;
+  v_rollen text[];
+  v_fel text[];
+  v_fabt text[];
 begin
   if not public.n3_ereignis_start_an() then raise exception 'Ausgeschaltet' using errcode = '55000'; end if;
   if ich is null or not exists (select 1 from public.profiles p where p.id = ich and p.role = 'disposition' and coalesce(p.aktiv, true)
                                    and p.drole in ('chefin', 'master', 'einsatzleiter')) then
     raise exception 'Nur Geschäftsführung, Administrator oder Einsatzleitung' using errcode = '42501';
+  end if;
+  v_drole := (select pr.drole from public.profiles pr where pr.id = ich);   -- INV : la garde est passée, le profil principal de l'appelant
+  -- INV (13.12, ordre Z1) : clé netz:qv_vorschlaege_1203 AN → l'Einsatzleitung ne voit que les départs des Abläufe de ses
+  -- fonctions, avec la règle de tagesbericht_netz_vorschlaege_lesen (20261203000200) : une étape de l'Ablauf tenue par une
+  -- fonction de l'Einsatzleitung, ou par une fonction d'une de ses Abteilungen à l'étape même du départ. La Leitung
+  -- (Geschäftsführung, Administrator) garde tout ; clé AUS : tout, comme hier.
+  if v_drole not in ('chefin', 'master') and public.netz_qv_vorschlaege_an() then
+    v_rollen := coalesce(public.aktuelle_rollen(), '{}');
+    select coalesce(array_agg(fa.funktion_id) filter (where public.rolle_aus_drole('disposition', fa.rolle)::text = 'einsatzleiter'), '{}'),
+           coalesce(array_agg(fa.funktion_id) filter (where public.rolle_aus_drole('disposition', fa.rolle)::text = any (v_rollen)), '{}')
+      into v_fel, v_fabt
+      from public.tagesbericht_funktion_abteilungen fa
+      join public.tagesbericht_funktionen f on f.id = fa.funktion_id;
   end if;
   return jsonb_build_object('starts', coalesce((
     select jsonb_agg(jsonb_build_object(
@@ -176,7 +194,15 @@ begin
              'stand', coalesce((select v.stand from public.tagesbericht_netz_vorschlaege v where v.id = s.vorschlag_id), 'ohne'),
              'gestartet', exists (select 1 from public.netz_motor_vorgaenge g where g.ablauf_id = s.ablauf_id and g.anlass = s.anlass and g.nr = s.nr),
              'am', s.angelegt_am) order by s.angelegt_am desc)
-      from (select * from public.n3_ereignis_start order by angelegt_am desc limit 50) s), '[]'::jsonb));
+      from (select * from public.n3_ereignis_start e
+             where v_fel is null
+                or exists (select 1 from public.tagesbericht_ablaeufe a
+                             cross join lateral jsonb_array_elements(a.schritte) with ordinality st(value, i)
+                            where a.id = e.ablauf_id
+                              and (st.value ->> 'funktion_id' = any (v_fel)
+                                   or (st.value ->> 'funktion_id' = any (v_fabt)
+                                       and coalesce(case when jsonb_typeof(st.value -> 'nr') = 'number' then (st.value ->> 'nr')::numeric end, st.i::numeric) = e.nr)))
+             order by e.angelegt_am desc limit 50) s), '[]'::jsonb));
 end;
 $$;
 revoke all on function public.n3_ereignis_starts_lesen() from public, anon;

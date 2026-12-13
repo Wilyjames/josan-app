@@ -4,11 +4,11 @@
  "auftrag": "#36 6494173344",
  "zaehler": {
   "tor": 59,
-  "admin_fest": 64,
+  "admin_fest": 65,
   "empfaenger": 73,
-  "kein_recht": 55,
+  "kein_recht": 54,
   "standardliste": 33,
-  "zuordnung": 36
+  "zuordnung": 37
  },
  "stellen": [
   {
@@ -3611,7 +3611,7 @@
   {
    "sig": "sql:funktion:n3_ereignis_starts_lesen#and p.drole in ('chefin', 'master', 'einsatzleiter')) then#1",
    "art": "sql",
-   "ort": "sql:funktion:n3_ereignis_starts_lesen():7",
+   "ort": "sql:funktion:n3_ereignis_starts_lesen():11",
    "rollen": [
     "chefin",
     "master",
@@ -3619,7 +3619,7 @@
    ],
    "einordnung": "admin_fest",
    "recht": "—",
-   "notiz": "13.12.2026 · INV (base z1/zwilling-fusion-1213, pose 2) : N3 20261213661000 · n3_ereignis_starts_lesen : lecture seule (50 derniers départs, sans nom ni motif), Geschäftsführung / Administrator / Einsatzleitung par le profil PRINCIPAL, sinon 42501 ; clé AUS → 55000. Même porte que le client (ES_LESER). Passage à role_permissions : lot à part, avec l'accord de la propriétaire. Aucun droit changé, rien d'élargi."
+   "notiz": "13.12.2026 · INV (ordre Z1, 20261213661000 corrigée en place, non posée) : n3_ereignis_starts_lesen : la même porte d'entrée qu'avant (Geschäftsführung / Administrator / Einsatzleitung par le profil PRINCIPAL d'un compte du bureau actif, sinon 42501 ; clé n3 AUS → 55000), lecture seule ; même porte que le client (ES_LESER). Passage à role_permissions : lot à part, avec l'accord de la propriétaire. Aucun droit changé, rien d'élargi."
   },
   {
    "sig": "sql:funktion:n3_prognose_ist_darf#and p.drole = any (array['master', 'chefin', 'teamleiter', 'einsatzleiter', 'statistiker', 'kraftstoff', 'fuhrpark',#1",
@@ -3680,13 +3680,24 @@
    "notiz": "13.12.2026 · INV (base z1/zwilling-fusion-1213, pose 2) : N3 20261213200500 (fix:ks_glocken_badge_1213) : la même cloche « Tankbeleg eingereicht » au profil kraftstoff que la ligne d'avant ('info') ; seule la PRIORITÉ lit la clé (AN : 'wichtig'). Destinataire inchangé. Aucun droit changé, rien d'élargi."
   },
   {
+   "sig": "sql:funktion:n3_ereignis_starts_lesen#select coalesce(array_agg(fa.funktion_id) filter (where public.rolle_aus_drole('disposition', fa.rolle)::text = 'einsatzleiter'), '{}'),#1",
+   "art": "sql",
+   "ort": "sql:funktion:n3_ereignis_starts_lesen():20",
+   "rollen": [
+    "einsatzleiter"
+   ],
+   "einordnung": "admin_fest",
+   "recht": "—",
+   "notiz": "13.12.2026 · INV (ordre Z1, 20261213661000 corrigée en place, non posée) : n3_ereignis_starts_lesen, clé netz:qv_vorschlaege_1203 AN : les fonctions de l'Einsatzleitung (et de ses Abteilungen) qui bornent les départs qu'elle voit — la même ligne et la même règle que tagesbericht_netz_vorschlaege_lesen (admin_fest, décision M3 du 04.12). RESTREINT la lecture (avant : les 50 derniers départs de tous les Abläufe) ; la Leitung garde tout. Aucun droit élargi."
+  },
+  {
    "sig": "src/modules/zwillingRegler/etape5/wasWaereJeAnsicht.js#verwendung#BUERO_PROFILE.includes(drole)#1",
    "art": "verwendung",
    "ort": "src/modules/zwillingRegler/etape5/wasWaereJeAnsicht.js:186",
    "rollen": [],
-   "einordnung": "kein_recht",
+   "einordnung": "zuordnung",
    "recht": "—",
-   "notiz": "13.12.2026 · Z1 fusion (F5b ligne 201, « Was wäre wenn? ») : dans la simulation d'une absence (Vertretung), le profil supposé absent est celui de l'écran s'il est un profil de bureau, sinon celui de l'entrée ou le premier de BUERO_PROFILE — un choix de scénario simulé, ne décide d'aucun accès. Aucun droit changé, rien d'élargi."
+   "notiz": "13.12.2026 · INV (tête FUSION d3a3e0af2f) : wasWaereJeAnsicht.vorbelegung — BUERO_PROFILE de zwillingRegler/stand.js : pré-remplit l'absent d'un scénario « Was wäre, wenn » avec le profil qui regarde s'il est un profil du bureau, sinon le profil de l'entrée ; valeur par défaut d'un formulaire, ne décide d'aucun accès. Aucun droit changé, rien d'élargi."
   }
  ],
  "nachtraege": [
@@ -3866,9 +3877,9 @@
   },
   {
    "am": "2026-12-13",
-   "basis": "z1/zwilling-fusion-1213 @ 4ae32e55bd",
+   "basis": "z1/inv-gardes-1213",
    "stellen": 1,
-   "grund": "Z1 fusion : F5b ligne 201 (wasWaereJeAnsicht.js, BUERO_PROFILE.includes(drole)) — profil supposé absent dans la simulation « Was wäre wenn? », ne décide d'aucun accès ; kein_recht 54 → 55 ; rien d'élargi"
+   "grund": "INV (ordre Z1) : n3_ereignis_starts_lesen resserrée sous la clé qv (Einsatzleitung = Abläufe de ses fonctions) ; la porte d'entrée réécrite (même règle), la ligne de filtre inscrite comme son modèle du Netz ; rien d'élargi"
   }
  ]
 }
