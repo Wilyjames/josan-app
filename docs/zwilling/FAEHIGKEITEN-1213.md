@@ -28,7 +28,7 @@ oder nicht anwendbar. Im Zweifel steht `·`.
 
 | Schirm | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | Σ |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| `plan` Einsatzsteuerung · Wochenplan | ✓ | ✓ | · | ✓ | · | ✓ | ✓ | ✓ | · | ✓ | ✓ | ½ | 8 |
+| `plan` Einsatzsteuerung · Wochenplan | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | ✓ | ✓ | ½ | 10 |
 | `unbest` Bestätigung | ✓ | ✓ | ✓ | ✓ | · | ✓ | ✓ | ✓ | · | ✓ | ✓ | ½ | 9 |
 | `bestaetigungen` Bestätigung | ✓ | ✓ | ✓ | ✓ | · | ✓ | ✓ | · | · | ✓ | · | ½ | 7 |
 | `durchfuehrung` Durchführung · Zeitbefund | ✓ | ✓ | · | · | ✓ | ✓ | · | · | · | ✓ | · | ½ | 5 |
@@ -143,15 +143,15 @@ oder nicht anwendbar. Im Zweifel steht `·`.
 
 ## Summen
 
-63 Schirme mit Bande (die 9 Zwilling-Ansichten ohne Bande zählen hier nicht), 300 belegte Felder.
+63 Schirme mit Bande (die 9 Zwilling-Ansichten ohne Bande zählen hier nicht), 302 belegte Felder.
 
 | Nr. | Fähigkeit | Schirme ✓ |
 |:-:|---|:-:|
 | 1 | Sehen | 63 / 63 |
 | 2 | Verstehen | 63 / 63 |
-| 3 | Ablauf prüfen | 9 / 63 |
+| 3 | Ablauf prüfen | 10 / 63 |
 | 4 | Vorhersagen | 27 / 63 |
-| 5 | Auffälliges erkennen | 8 / 63 |
+| 5 | Auffälliges erkennen | 9 / 63 |
 | 6 | Empfehlen | 63 / 63 |
 | 7 | Simulieren | 11 / 63 |
 | 8 | Optimieren | 4 / 63 |
@@ -225,6 +225,8 @@ Schirme mit den wenigsten Fähigkeiten (3): `lohn`, `lohnauto`, `lohnmonat`, `lo
 | `nk_wirksamkeit` | 5 | wiederkehr: dieselbe Abweichung am selben Objekt nach der gemeldeten Maßnahme wiedergekommen | `src/modules/zwillingRegler/verhalten/qmZwilling.js` | `abweichungen` |
 | `periode_prognose` | 4 | periodeBefund: Stunden gemessen und bis zum Ende der Periode aus dem Plan vorhergesagt | `src/modules/zwillingRegler/verhalten/periodeZwilling.js` | `quartal`, `monat` |
 | `plan_abdeckung` | 4 | abdeckungBefund: Abdeckung der nächsten Wochen, Bedarf gegen einsetzbare Personen | `src/modules/zwillingRegler/verhalten/appZwilling.js` | `plan` |
+| `plan_ablauf` | 3 | planAblaufBefund prüft die nächste Woche gegen das Modell (angelegt, besetzt, gesendet, zugesagt): Schritt fehlt; verspätet nur die Zusage nach BESTAETIGUNG_FRIST_H oder der Frist plan_bestaetigt | `src/modules/zwillingRegler/verhalten/planZwilling.js` | `plan` |
+| `plan_auffaellig` | 5 | planAuffaelligBefund vergleicht die geplanten Stunden je Baustelle und je Person mit dem Median der letzten 8 Wochen (Schwellen genannt); ohne Gewohnheit nicht gemessen | `src/modules/zwillingRegler/verhalten/planZwilling.js` | `plan` |
 | `plan_ersatz_wirkung` | 6, 8 | ersatzNachWirkung: für jeden Ausfall die drei Vorschläge des Servers, nach Wirkung gereiht | `src/modules/zwillingRegler/verhalten/ersatzNachWirkung.js` | `plan` |
 | `projekte_huelle` | 4, 5, 6 | projekteBefund sagt die LV-Hülle bis zum Ende voraus, meldet Funktionen außerhalb des LV (funktionAusserhalbLv) und schlägt den Nachtrag rechtzeitig vor | `src/modules/zwillingRegler/verhalten/projekteZwilling.js` | `projekte` |
 | `psa_vor_schicht` | 4 | psaBefund: Quittung gegen den Tag der künftigen Schicht, Lager unter Mindestbestand | `src/modules/zwillingRegler/verhalten/personalZwilling.js` | `psakleidung` |

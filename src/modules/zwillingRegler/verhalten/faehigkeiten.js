@@ -63,6 +63,8 @@ export const VERHALTEN_FAEHIGKEITEN = Object.freeze({
   periode_prognose: { f: ["vorhersagen"], warum: "periodeBefund: Stunden gemessen und bis zum Ende der Periode aus dem Plan vorhergesagt" },
   plan_abdeckung: { f: ["vorhersagen"], warum: "abdeckungBefund: Abdeckung der nächsten Wochen, Bedarf gegen einsetzbare Personen" },
   plan_ersatz_wirkung: { f: ["optimieren", "empfehlen"], warum: "ersatzNachWirkung: für jeden Ausfall die drei Vorschläge des Servers, nach Wirkung gereiht" },
+  plan_ablauf: { f: ["ablauf"], warum: "planAblaufBefund prüft die nächste Woche gegen das Modell (angelegt, besetzt, gesendet, zugesagt): Schritt fehlt; verspätet nur die Zusage nach BESTAETIGUNG_FRIST_H oder der Frist plan_bestaetigt" },
+  plan_auffaellig: { f: ["auffaellig"], warum: "planAuffaelligBefund vergleicht die geplanten Stunden je Baustelle und je Person mit dem Median der letzten 8 Wochen (Schwellen genannt); ohne Gewohnheit nicht gemessen" },
   antr_tausch_vorschuss: { f: ["simulieren"], warum: "antrBefund rechnet die Wirkung des Tauschs vor der Entscheidung (tauschImpakt: Stunden, schließt/öffnet Fälle)" },
   finanzen_wirtschaftlichkeit: { f: ["vorhersagen"], warum: "wirtschaftBefund: Wirtschaftlichkeit je Baustelle gemessen und vorhergesagt" },
   bilanz_verhindert: { f: ["nachvollziehen"], warum: "verhindertBefund belegt aus Momentaufnahme und Verlauf, welcher Fall vor Schichtbeginn geschlossen wurde" },

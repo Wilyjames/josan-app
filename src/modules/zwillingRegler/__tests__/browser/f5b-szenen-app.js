@@ -6,6 +6,7 @@ import ErsatzNachWirkung from "../../verhalten/ErsatzNachWirkung.jsx";
 import WaErinnerung from "../../verhalten/WaErinnerung.jsx";
 import { wirtschaftBefund } from "../../verhalten/geldZwilling.js";
 import { kettenBefund } from "../../verhalten/leitungZwilling.js";
+import { planAblaufBefund, planAuffaelligBefund } from "../../verhalten/planZwilling.js";
 
 const HEUTE = "2026-12-13";
 const LANG = "Baustelle West an der Autobahnausfahrt mit langem Namen";
@@ -82,8 +83,31 @@ for (const [tag, gesendet] of [["30.11-06.12.26", "2026-11-30T08:00:00Z"], ["23.
 const wE = (id, name, tag, von = "07:00") => ({ id, name, tag, von, uhrzeit: `${von}-15:00`, baustelle: "Baustelle Nord" });
 const WA_EINS = [wE("a1", "Anna Beispiel", 3), wE("b1", "Bero Probe", 4), wE("c1", "Carl Muster", 3, "06:00"), wE("d1", "Dora Test", 1)];
 
+// plan — Ablauf der nächsten Woche (KW 52 ab Mo 21.12.) et Gewohnheit des 8 semaines (planZwilling.js)
+const plusT = (iso, n) => { const d = new Date(`${iso}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const tagV = (mo) => { const so = plusT(mo, 6); return `${mo.slice(8, 10)}.${mo.slice(5, 7)}-${so.slice(8, 10)}.${so.slice(5, 7)}.${so.slice(2, 4)}`; };
+const wocheP = (mo, schichten) => ({ tag: tagV(mo), monday: mo, blocks: schichten.map(([d, bst, wer, uhr = "07:00-15:00"]) => ({
+  titles: Array.from({ length: 7 }, (_, i) => (i === d ? bst : "")),
+  days: Array.from({ length: 7 }, (_, i) => ({ status: i === d ? "Erfolgreich" : "", uhrzeit: i === d ? uhr : "" })),
+  pers: wer.map(([n, id]) => ({ perDay: Array.from({ length: 7 }, (_, i) => (i === d ? { funktion: "100 SiPo", gemeldet: n, abgerechnet: "", maId: id || "" } : {})) })),
+})) });
+const MO52 = "2026-12-21";
+const NAECHSTE = wocheP(MO52, [[0, "Baustelle Nord", [["Anna Beispiel", "m1"], ["Carl Muster", "m3"]]], [1, LANG, [["Bero Probe", "m2"], ["", ""]]], [2, "Baustelle Süd", [["Dora Test", "m4"], ["", ""]]], [3, "Baustelle Nord", [["Emil Versuch", "m5"]]]]);
+const WA52 = { [`${NAECHSTE.tag}_anna beispiel`]: "2026-12-15T08:00:00Z", [`${NAECHSTE.tag}_carl muster`]: "2026-12-15T08:00:00Z", [`${NAECHSTE.tag}_bero probe`]: "2026-12-16T07:00:00Z", [`${NAECHSTE.tag}_dora test`]: "2026-12-15T08:00:00Z" };
+const ST52 = new Map([[`${NAECHSTE.tag}_0_0_0`, { st: "offen" }], [`${NAECHSTE.tag}_0_0_1`, { st: "bestaetigt" }], [`${NAECHSTE.tag}_1_1_0`, { st: "offen" }], [`${NAECHSTE.tag}_2_2_0`, { st: "abgelehnt" }], [`${NAECHSTE.tag}_3_3_0`, { st: "offen" }]]);
+const FERTIG = wocheP(MO52, [[0, "Baustelle Nord", [["Anna Beispiel", "m1"]]]]);
+const REF = (mo) => wocheP(mo, [...[0, 1, 2, 3, 4].map((d) => [d, "Baustelle Nord", [["Anna Beispiel", "m1"], ["Bero Probe", "m2"]]]), ...[0, 1, 2].map((d) => [d, LANG, [["Dora Test", "m4"]]]), ...[1, 2, 3].map((d) => [d, "Baustelle Ost", [["Carl Muster", "m3"]]])]);
+const REFS8 = Array.from({ length: 8 }, (_, i) => REF(plusT(MO52, -7 * (8 - i))));
+const ZIEL52 = wocheP(MO52, [...[0, 1, 2, 3, 4].map((d) => [d, "Baustelle Nord", [["Anna Beispiel", "m1"], ["Bero Probe", "m2"], ["Emil Versuch", "m5"]]]), [5, "Baustelle Süd", [["Anna Beispiel", "m1"]], "06:00-18:00"], [6, "Baustelle Süd", [["Anna Beispiel", "m1"]], "06:00-18:00"], [1, "Baustelle Ost", [["Carl Muster", "m3"]]]]);
+const PLAN_AUFF = [
+  { rechne: planAblaufBefund, daten: { weeks: [NAECHSTE], heute: "2026-12-16", jetzt: "2026-12-16T12:00:00Z", statusMap: ST52, waState: WA52, fristen: null, oeffnen: () => {} }, ueber: "Zwilling · Ablauf der nächsten Woche" },
+  { rechne: planAblaufBefund, daten: { weeks: [FERTIG], heute: "2026-12-16", jetzt: "2026-12-16T12:00:00Z", statusMap: new Map([[`${FERTIG.tag}_0_0_0`, { st: "bestaetigt" }]]), waState: { [`${FERTIG.tag}_anna beispiel`]: "2026-12-15T08:00:00Z" } }, ueber: "Zwilling · Ablauf der nächsten Woche" },
+  { rechne: planAuffaelligBefund, daten: { weeks: [...REFS8, ZIEL52], week: ZIEL52 }, ueber: "Zwilling · Gewohnheit der Woche" },
+  { rechne: planAuffaelligBefund, daten: { weeks: [...REFS8.slice(6), ZIEL52], week: ZIEL52 }, ueber: "Zwilling · Gewohnheit der Woche" },
+];
+
 export const SZENEN_APP = {
-  plan: [{ rechne: abdeckungBefund, daten: { abdeckung: ABDECKUNG, oeffnen: () => {} }, ueber: "Zwilling · Abdeckung der nächsten Wochen" }, { rechne: abdeckungBefund, daten: { abdeckung: { stand: "gemessen", fehlend: [], wochen: [kw(51), kw(52)] } }, ueber: "Zwilling · Abdeckung der nächsten Wochen" }, ...ERSATZ_SZENE],
+  plan: [{ rechne: abdeckungBefund, daten: { abdeckung: ABDECKUNG, oeffnen: () => {} }, ueber: "Zwilling · Abdeckung der nächsten Wochen" }, { rechne: abdeckungBefund, daten: { abdeckung: { stand: "gemessen", fehlend: [], wochen: [kw(51), kw(52)] } }, ueber: "Zwilling · Abdeckung der nächsten Wochen" }, ...ERSATZ_SZENE, ...PLAN_AUFF],
   antr: [{ rechne: antrBefund, daten: ANTR, ueber: "Zwilling · Vor der Entscheidung" }, { rechne: antrBefund, daten: { antraege: [] }, ueber: "Zwilling · Vor der Entscheidung" }],
   finanzen: [{ rechne: wirtschaftBefund, daten: { zeilen: RZ, einsaetze: EIN, heute: HEUTE, von: "2026-01-01", bis: "2026-12-31" }, ueber: "Zwilling · Wirtschaftlichkeit" }],
   bilanz: [{ rechne: verhindertBefund, daten: { bilanz: BILANZ, einsaetze: EIN_B }, ueber: "Zwilling · Verhindert diese Woche" }, { rechne: verhindertBefund, daten: { bilanz: null }, ueber: "Zwilling · Verhindert diese Woche" }],

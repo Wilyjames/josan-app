@@ -18,7 +18,7 @@ banc `modul-band-1213` (et `modul-verhalten-1213` pour les comportements) ; capt
 
 | écran | domaine | module | ce que le Zwilling y fera (ch. 6) | comportement | statut | fil | Was wäre wenn? | vérifié |
 |---|---|---|---|---|---|---|---|---|
-| plan | Planung | Einsatzsteuerung · Wochenplan | Wirkung jeder Änderung vor dem Speichern, Abdeckung der nächsten Wochen, Ersatz nach Wirkung gereiht. | `plan_wirkung_vor_speichern` (à coder), `plan_abdeckung`, `plan_ersatz_wirkung` | geplant | schicht, baustelle | plan | banc + capture |
+| plan | Planung | Einsatzsteuerung · Wochenplan | Wirkung jeder Änderung vor dem Speichern, Abdeckung der nächsten Wochen, Ersatz nach Wirkung gereiht. | `plan_wirkung_vor_speichern` (à coder), `plan_abdeckung`, `plan_ersatz_wirkung`, `plan_ablauf`, `plan_auffaellig` | geplant | schicht, baustelle | plan | banc + capture |
 | unbest | Planung | Bestätigung | Bestätigungen mit Risiko zuerst; Schichten, die bis Montag nicht halten, werden vorher gemeldet. | `bestaetigung_risiko` | fait sous zwilling:modul_verhalten_1213 | schicht, baustelle | plan | banc + capture |
 | bestaetigungen | Planung | Bestätigung | Bestätigungen mit Risiko zuerst; Schichten, die bis Montag nicht halten, werden vorher gemeldet. | `bestaetigung_akte_risiko` | fait sous zwilling:modul_verhalten_1213 | schicht, baustelle | plan | banc |
 | durchfuehrung | Planung | Durchführung · Zeitbefund | Nur Widersprüche zwischen Plan und Ist; was übereinstimmt, wird gesammelt zur Feststellung vorgeschlagen. Plan, Präsenz und gemeldete Stunden abgeglichen; die Freigabe wird vorgeschlagen, wenn alles übereinstimmt. | `durchfuehrung_abgleich`, `zeitbefund_abgleich` | fait sous zwilling:modul_verhalten_1213 | schicht, baustelle | — | banc + capture |
