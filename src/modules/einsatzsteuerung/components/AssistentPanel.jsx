@@ -38,11 +38,11 @@
 // ============================================================
 import { useRef, useState } from "react"; import { useNachDemZeichnen } from "../../../lib/nachDemZeichnen.js";
 import { tapSperre } from "../tapSperre.js";   // Revue M1 11.11 : double tap = une seule écriture
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { useSinnMelden, planungHerkunft, planungKonstate } from "../../zwillingZustand/assistenten.js";
 import { kandidatErklaerung, erklaerungSumme, gewichtsUebersicht, RICHTUNG } from "../../../lib/planungsErklaerung.js";
 import { VORSCHLAG_ART, HINDERNIS } from "../../../lib/planungsVorschlaege.js";
 import { sperrText } from "../logic.js";
-import { funktionsKuerzel, funktionsCode } from "../../../lib/funktionen.js"; import { r36An } from "../../zwillingRegler/r36/schalter.js"; import WirkungsRang from "../../zwillingRegler/r36/WirkungsRang.jsx";   // Z1 raccordement 3 (13.12) : onglet « Wirkung », clé zwilling:raccord_36_1213 (AUS : rien)
+import { funktionsKuerzel, funktionsCode } from "../../../lib/funktionen.js"; import { r36An } from "../../zwillingRegler/r36/schalter.js"; import WirkungsRang from "../../zwillingRegler/r36/WirkungsRang.jsx"; import LehrenNebenan from "../../zwillingRegler/r36/LehrenNebenan.jsx"; import { q3An } from "../../zwillingRegler/q3/schalter.js"; import { Q3_TAB_CSS } from "../../zwillingRegler/q3/stil.js";   // Z1 raccordement 3 (13.12) : onglet « Wirkung », clé zwilling:raccord_36_1213 (AUS : rien) · Q3 (13.12) : LehrenNebenan — le Planungsassistent lit les leçons d'Erfahrung (même clé, AUS : rien) · Q3 (13.12) : onglet actif lisible en sombre (clé zwilling:q3_konzept_1213, AUS : rien)
 
 const TAGE = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
 
@@ -192,7 +192,7 @@ export default function AssistentPanel({
   //  n ont pas repondu, l onglet paraît et il le DIT.
   // ------------------------------------------------------------
   bedarf: bedarfQuelle = null,
-}) { const bedarf = useNachDemZeichnen(bedarfQuelle);   // R3.4 : une FONCTION (le Wochenplan) se calcule après le premier dessin ; d'ici là `rechnet`
+}) { const bedarf = useNachDemZeichnen(bedarfQuelle); useSinnMelden(planungHerkunft({ datum: erklaerungOpt && erklaerungOpt.datum, baustelle, kunde }) || "planung_ohne_tag", planungKonstate, { vorschlaege, datum: erklaerungOpt && erklaerungOpt.datum, baustelle, kunde, nurLesen });   /* Z1 ligne 8 (zwilling:alle_sinne_1213, AUS : rien n'est bâti) : les manques du Planungsassistent → file du Zwilling */   // R3.4 : une FONCTION (le Wochenplan) se calcule après le premier dessin ; d'ici là `rechnet`
   const [offen, setOffen] = useState(offenStart);        // le candidat deplie
   const [sektion, setSektion] = useState(sektionStart);
   const breite = fensterBreite();
@@ -290,7 +290,7 @@ export default function AssistentPanel({
       </div>
 
       {/* ---------- LES TROIS SECTIONS ---------- */}
-      <div className="w4a-seg seg" data-anker="w4-assistent-sektionen" role="tablist">
+      {q3An() ? <style data-anker="q3-tab-stil">{Q3_TAB_CSS}</style> : null}<div className="w4a-seg seg" data-anker="w4-assistent-sektionen" role="tablist">
         {[["vorschlaege", "Vorschläge", gezeigteVorschlaege.length],
           ["kandidaten", "Kandidaten", kandidaten.length],
           ["warum", "Warum", null],
@@ -521,7 +521,7 @@ export default function AssistentPanel({
           cote de la capacite et N EST PAS soustrait du deficit : combler un
           trou avec des gens qu on n a pas appeles serait une promesse.
           ============================================================ */}
-      {sektion === "wirkung" && r36An() ? <WirkungsRang kandidaten={kandidaten} ctx={ctx} adresse={(erklaerungOpt && erklaerungOpt.adresse) || ""} baustelle={baustelle} onEinplanen={onEinplanen} pruefe={pruefe} nurLesen={lesen} /> : null}{sektion === "bedarf" && bedarf && (
+      {sektion === "wirkung" && r36An() ? <><WirkungsRang kandidaten={kandidaten} ctx={ctx} adresse={(erklaerungOpt && erklaerungOpt.adresse) || ""} baustelle={baustelle} onEinplanen={onEinplanen} pruefe={pruefe} nurLesen={lesen} /><LehrenNebenan ort="planungsassistent" baustelle={baustelle} kunde={kunde} funktion={funktion} /></> : null}{sektion === "bedarf" && bedarf && (
         <div className="w4a-liste" data-anker="vorschau.bedarf">
           {bedarf.rechnet ? <div className="empty" data-anker="vorschau.bedarf.rechnet" aria-busy="true">{tt("Bedarf wird berechnet…")}</div> : !Array.isArray(bedarf.zeilen)
             ? (

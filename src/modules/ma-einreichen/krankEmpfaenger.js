@@ -7,7 +7,7 @@
 //  (DROLE_LABEL). Le LN-Management (lnb) n'y est pas (zwilling fix1 : aucun droit santé). Pur, aucun réseau.
 //  Banc : src/__tests__/q8-ma-app-1213/ma-krank-empfaenger.test.js (la liste = les cloches réelles, PGlite).
 // ============================================================
-import { antragGlockenEmpfaenger } from "../antraege/logic.js";
+import { antragGlockenEmpfaenger, antragZiel } from "../antraege/logic.js";
 import { DROLE_ORDER, DROLE_LABEL } from "../../lib/roles.js";
 
 /** = ANTRAG_ZIELE.krank de legacy/App.jsx (`["dispo:einsatzleiter"]`), épinglé par le banc. */
@@ -26,4 +26,11 @@ export function krankEmpfaengerText() {
   const namen = krankEmpfaengerProfile().map((d) => DROLE_LABEL[d] || d);
   if (namen.length <= 1) return namen[0] || "";
   return namen.slice(0, -1).join(", ") + " & " + namen[namen.length - 1];
+}
+
+/** La modale Antrag de l'ancienne App (Z1, 13.12) : antragZiel(typ), mais pour la Krankmeldung « Kommt an » nomme
+ *  exactement les profils que la cloche atteint (krankEmpfaengerText) — la même source que la tuile du MA. */
+export function antragZielMitGlocke(typ) {
+  const z = antragZiel(typ);
+  return String(typ || "") === "krank" ? { ...z, kommtAn: krankEmpfaengerText() } : z;
 }

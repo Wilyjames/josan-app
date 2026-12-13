@@ -1,0 +1,160 @@
+{
+ "bericht": [
+  {
+   "w": 2560,
+   "dark": 0,
+   "hscroll": false,
+   "selects": 0,
+   "dates": 0,
+   "roh": false,
+   "vorschlaege": 4,
+   "schreib": 0,
+   "tab": true,
+   "fehler": []
+  },
+  {
+   "w": 2560,
+   "dark": 1,
+   "hscroll": false,
+   "selects": 0,
+   "dates": 0,
+   "roh": false,
+   "vorschlaege": 4,
+   "schreib": 0,
+   "tab": true,
+   "fehler": []
+  },
+  {
+   "w": 1920,
+   "dark": 0,
+   "hscroll": false,
+   "selects": 0,
+   "dates": 0,
+   "roh": false,
+   "vorschlaege": 4,
+   "schreib": 0,
+   "tab": true,
+   "fehler": []
+  },
+  {
+   "w": 1920,
+   "dark": 1,
+   "hscroll": false,
+   "selects": 0,
+   "dates": 0,
+   "roh": false,
+   "vorschlaege": 4,
+   "schreib": 0,
+   "tab": true,
+   "fehler": []
+  },
+  {
+   "w": 1440,
+   "dark": 0,
+   "hscroll": false,
+   "selects": 0,
+   "dates": 0,
+   "roh": false,
+   "vorschlaege": 4,
+   "schreib": 0,
+   "tab": true,
+   "fehler": []
+  },
+  {
+   "w": 1440,
+   "dark": 1,
+   "hscroll": false,
+   "selects": 0,
+   "dates": 0,
+   "roh": false,
+   "vorschlaege": 4,
+   "schreib": 0,
+   "tab": true,
+   "fehler": []
+  },
+  {
+   "w": 390,
+   "dark": 0,
+   "hscroll": false,
+   "selects": 0,
+   "dates": 0,
+   "roh": false,
+   "vorschlaege": 4,
+   "schreib": 0,
+   "tab": true,
+   "fehler": []
+  },
+  {
+   "w": 390,
+   "dark": 1,
+   "hscroll": false,
+   "selects": 0,
+   "dates": 0,
+   "roh": false,
+   "vorschlaege": 4,
+   "schreib": 0,
+   "tab": true,
+   "fehler": []
+  }
+ ],
+ "kontrolle": {
+  "vor": {
+   "hscroll": false,
+   "selects": 0,
+   "dates": 0,
+   "roh": false,
+   "vorschlaege": 4,
+   "schreib": 0,
+   "tab": true
+  },
+  "nachVerwerfen": {
+   "hscroll": false,
+   "selects": 0,
+   "dates": 0,
+   "roh": false,
+   "vorschlaege": 3,
+   "schreib": 0,
+   "tab": true
+  },
+  "ja": {
+   "schreib": [
+    {
+     "port": "fristSetzen",
+     "a": {
+      "art": "schritt",
+      "element": "aufnahme#1",
+      "portee": "firma",
+      "ref": "",
+      "wert": 4,
+      "einheit": "werktage",
+      "grund": "Vorgeschlagene Schwelle: 92 % der letzten 12 Schritte waren in 4 Werktagen erledigt (11 von 12)."
+     }
+    }
+   ],
+   "meldung": "Übernommen — der neue Wert gilt ab jetzt und steht im Verlauf."
+  },
+  "nachReload": {
+   "hscroll": false,
+   "selects": 0,
+   "dates": 0,
+   "roh": false,
+   "vorschlaege": 3,
+   "schreib": 0,
+   "tab": true
+  },
+  "lohn": {
+   "knoepfe": 0,
+   "text": true
+  },
+  "aus": {
+   "hscroll": false,
+   "selects": 0,
+   "dates": 0,
+   "roh": false,
+   "vorschlaege": 0,
+   "schreib": 0,
+   "tab": false
+  },
+  "fehler": []
+ }
+}

@@ -10,8 +10,11 @@
 //     APRÈS, en AUS : aucun « ⚠ ArbZG », aucun title « Arbeitszeitgesetz », aucune pastille de repos,
 //     aucune phrase « Arbeitszeitgesetz » / « Ruhezeit » dans la page.
 //   STAMMDATEN (chefin, master, einsatzleiter) : ④ la section « Arbeitszeitregelung (ArbZG-Prüfung) — an / aus ».
-//     APRÈS : chefin et master la voient (Jetzt: Aus.) ; einsatzleiter ne la voit pas ; chefin clique « An »
-//     (⑤, Jetzt: An., la clé vaut « an » au serveur) puis « Aus » (⑥, la clé vaut « aus »).
+//     APRÈS : chefin et master la voient (Jetzt: Aus.) ; einsatzleiter ne la voit pas.
+//     Z1 audit-fix 13.12 (e75909c02d) : planung:arbzg_streng est une clé VERROUILLÉE par la propriétaire (src/lib/gesperrteSchalter.js,
+//     migration 20261213110000) — elle ne s'allume plus depuis l'app. Hier ⑤/⑥ la chefin cliquait « An » (la clé valait « an ») puis
+//     « Aus » ; ce geste est désormais interdit. ⑤ : « An » grisé (disabled, title « Von der Inhaberin gesperrt »), la note
+//     arbzg-regelung-gesperrt visible, Jetzt: Aus., la clé reste ABSENTE au serveur ; aucune écriture (PORTE-2, rouge-t4 13.12).
 //  AVANT (prod 1e9ec7af02 + copie de ce banc) : seulement les captures, le défilement et les comptes (befund).
 //  Captures : RENDU_DIR=<dossier> → arbzg-<n>-<rolle>-<breite>-<theme>.png. DONNÉES INVENTÉES.
 // ============================================================
@@ -211,14 +214,15 @@ describe("hotfix Arbeitszeitregelung 13.11 — rendu (plan et Stammdaten)", () =
           expect(await sek.count()).toBe(1);
           await expect.poll(async () => (await page.locator('[data-testid="arbzg-regelung-stand"]').first().textContent()) || "", { timeout: 30000 }).toMatch(/Jetzt: Aus\./);
           if (rolle !== "chefin") return;
-          await page.locator('[data-testid="arbzg-regelung-an"]').first().click();
-          await expect.poll(async () => (await page.locator('[data-testid="arbzg-regelung-stand"]').first().textContent()) || "", { timeout: 30000 }).toMatch(/Jetzt: An\./);
+          //  Z1 audit-fix 13.12 : la clé est verrouillée — « An » grisé, la note visible, rien n'est écrit (hier : clic « An » puis « Aus »).
+          const anKnopf = page.locator('[data-testid="arbzg-regelung-an"]').first();
+          await expect.poll(async () => anKnopf.isDisabled(), { timeout: 30000 }).toBe(true);
+          expect(await anKnopf.getAttribute("title")).toBe("Von der Inhaberin gesperrt");
+          expect(await anKnopf.getAttribute("data-gesperrt")).toBe("ja");
+          expect((await page.locator('[data-testid="arbzg-regelung-gesperrt"]').first().textContent()) || "").toMatch(/Von der Inhaberin gesperrt/);
+          expect((await page.locator('[data-testid="arbzg-regelung-stand"]').first().textContent()) || "").toMatch(/Jetzt: Aus\./);
           expect(await bild(page, k(5, rolle), breite, theme)).toBeLessThanOrEqual(breite);
-          expect((await admin("select value->>'planung:arbzg_streng' as v from public.app_config where key = 'read_from'"))[0].v).toBe("an");
-          await page.locator('[data-testid="arbzg-regelung-aus"]').first().click();
-          await expect.poll(async () => (await page.locator('[data-testid="arbzg-regelung-stand"]').first().textContent()) || "", { timeout: 30000 }).toMatch(/Jetzt: Aus\./);
-          expect(await bild(page, k(6, rolle), breite, theme)).toBeLessThanOrEqual(breite);
-          expect((await admin("select value->>'planung:arbzg_streng' as v from public.app_config where key = 'read_from'"))[0].v).toBe("aus");
+          expect((await admin("select value->>'planung:arbzg_streng' as v from public.app_config where key = 'read_from'"))[0]?.v ?? null).toBe(null);
         }
       } finally { await schalter(null); await ctx.close(); }
     }, 600000);

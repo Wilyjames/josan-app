@@ -40,10 +40,19 @@ import BilanzWoche from "../../smart/components/BilanzWoche.jsx";
 import { zwillingMelden } from "../etape5/zwillingStand.js";
 import { ZWILLING_SPEICHER } from "../../einsatzsteuerung/zwillingBlase.js";
 import { wochenbildEintragen } from "../../../lib/smart/bilanzWoche.js";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { LEHREN_QK } from "../../../lib/erfahrung/repository.js";
 
 const WURZEL = path.resolve(__dirname, "../../../..");
 const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
 const an = () => KARTE.an.add(R36_SCHALTER);
+/** Q3 (13.12) : l'hôte AN monte « Aus der Erfahrung », qui lit les leçons par react-query (même clé que la Lage) :
+ *  rendu sous un QueryClient, les leçons posées d'avance (`lehren`, sinon une liste vide), aucune lecture réseau. */
+const mitQuery = (el, lehren = []) => {
+  const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  qc.setQueryData([...LEHREN_QK, "lage"], lehren);
+  return h(QueryClientProvider, { client: qc }, el);
+};
 
 // Données inventées : trois personnes, un chantier.
 const SD = { mitarbeiter: [
@@ -88,6 +97,7 @@ describe("① AUS = hier", () => {
     expect(lage).toMatch(/\{r36An\(\) \? <RadarKurzKarte [^]*: <RadarKarte r=\{radar\}/);
     expect(lies("src/modules/ketten/components/ErsatzKetteHost.jsx")).toContain('<LehrenNebenan ort="kette"');
     expect(lies("src/modules/projekte/components/MachbarkeitPanel.jsx")).toContain('<LehrenNebenan ort="machbarkeit"');
+    expect(panel).toContain('<LehrenNebenan ort="planungsassistent"');   // Q3 : raccordement 6, le Planungsassistent lit les leçons
   });
   it("App.jsx, la paie et AbwesenheitenView ne sont pas touchés par ce lot", () => {
     for (const f of ["src/modules/zwillingRegler/r36/klassement.js", "src/modules/zwillingRegler/r36/gedaechtnis.js"]) {
@@ -224,14 +234,37 @@ describe("⑦ les hôtes AN", () => {
   it("Planungs-Assistent : onglet « Wirkung », rang et raison ; le bouton refusé dit pourquoi", () => {
     an();
     zwillingMelden({ profil: "einsatzleiter", view: "plan", welt: WELT, band: null });
-    const html = r(h(AssistentPanel, { kandidaten: ["Testperson B", "Testperson A"], ctx: CTX, baustelle: "Baustelle Nord",
+    const html = r(mitQuery(h(AssistentPanel, { kandidaten: ["Testperson B", "Testperson A"], ctx: CTX, baustelle: "Baustelle Nord",
       erklaerungOpt: { adresse: ADR }, sektionStart: "wirkung", onEinplanen: () => {},
-      pruefe: (n) => (n === "Testperson B" ? { erlaubt: false, grund: "Nachweis fehlt" } : { erlaubt: true }) }));
+      pruefe: (n) => (n === "Testperson B" ? { erlaubt: false, grund: "Nachweis fehlt" } : { erlaubt: true }) })));
     expect(html).toContain('data-anker="w4-sektion-wirkung"');
     expect(html).toContain('data-anker="w4-wirkung"');
     expect(html.indexOf("Testperson A")).toBeLessThan(html.indexOf("Testperson B"));
     expect(html).toMatch(/disabled=""[^>]*title="Nachweis fehlt"|title="Nachweis fehlt"[^>]*disabled=""/);
     expect(html).toContain("Material am Ort nicht bereit");
+  });
+  it("Q3 · raccordement 6 : le Planungs-Assistent lit les leçons d'Erfahrung (même client ou même fonction), à côté du rang", () => {
+    an();
+    zwillingMelden({ profil: "einsatzleiter", view: "plan", welt: WELT, band: null });
+    const LEHREN = [
+      { id: "l1", bereich: "unterkunft", text: "Beim Kunden A das Hotel früh buchen.", geltung: { kunde: "Kunde A" }, stand: "offen", am: "2026-11-01", quelle: { verlaufIds: ["v1"] } },
+      { id: "l3", bereich: "ln", text: "Beim Kunden B unterschreibt nur die Bauleitung.", geltung: { kunde: "Kunde B" }, stand: "offen", am: "2026-11-03", quelle: { verlaufIds: ["v3"] } },
+    ];
+    const props = { kandidaten: ["Testperson A"], ctx: CTX, baustelle: "Baustelle Nord", kunde: "Kunde A",
+      erklaerungOpt: { adresse: ADR }, sektionStart: "wirkung", onEinplanen: () => {} };
+    const html = r(mitQuery(h(AssistentPanel, props), LEHREN));
+    expect(html).toContain('data-anker="w4-wirkung"');
+    expect(html).toMatch(/data-anker="zwilling\.lehren" data-ort="planungsassistent"|data-ort="planungsassistent"[^>]*data-anker="zwilling\.lehren"/);
+    expect(html).toContain("Beim Kunden A das Hotel früh buchen.");
+    expect(html).not.toContain("Kunden B");
+    expect(html.indexOf('data-anker="w4-wirkung"')).toBeLessThan(html.indexOf("Beim Kunden A"));
+    // le magasin muet : rien n'est supposé, et la carte le dit
+    expect(r(mitQuery(h(AssistentPanel, props), null))).toContain('data-anker="zwilling.lehren-stumm"');
+    // AUS : ni onglet, ni carte, ni lecture
+    KARTE.an.delete(R36_SCHALTER);
+    const aus = r(h(AssistentPanel, props));
+    expect(aus).not.toContain("zwilling.lehren");
+    expect(aus).not.toContain("w4-sektion-wirkung");
   });
   it("Vorschlag du Planungsassistent : la Lücke en heures et le rang de chaque proposition", () => {
     an();

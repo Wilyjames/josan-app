@@ -74,7 +74,7 @@ export const PREMIUM_CSS = `
 
 /* — MARQUES et BOUTONS — */
 .zpl-marke{display:inline-flex;align-items:center;gap:6px;min-height:24px;padding:0 10px;border-radius:999px;border:1px solid var(--tbd-line-weich);background:var(--tbd-bg);font-size:var(--tbd-t-xs);font-weight:650;color:var(--tbd-body);white-space:nowrap}
-.zpl-marke[data-ton=gefahr]{background:var(--tbd-gefahr);border-color:transparent;color:#fff}
+.zpl-marke[data-ton=gefahr]{background:var(--tbd-gefahr);border-color:transparent;color:var(--tbd-card,#fff)}
 .zpl-marke[data-ton=gefahr-leise]{background:var(--tbd-gefahr-fl);border-color:transparent;color:var(--tbd-gefahr)}
 .zpl-marke[data-ton=warn]{background:var(--tbd-warn-fl);border-color:transparent;color:var(--tbd-warn)}
 .zpl-marke[data-ton=ok]{background:var(--tbd-ok-fl);border-color:transparent;color:var(--tbd-ok)}

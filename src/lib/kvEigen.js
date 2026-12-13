@@ -59,13 +59,13 @@ const ZU_SCHWER = (error, status) => !!error && (error.code === "57014" || [500,
 
 /** La mémoire « lu en part » d'un magasin : `merken`, `hat`, `vergessen`. */
 export function eigenGedaechtnis() {
-  const gelesen = new Set(); const verborgen = new Set(); const basis = new Map(); const leer = new Set();   // M3.perf-double (12.11.2026) : + « part constatée VIDE » — la prochaine lecture fait partir la part AVEC la ligne (prise seulement si la ligne revient absente)   // 046-1 (11.11.2026) : + « ligne constatée cachée » (ganzStattTeil) · SANS COLLISION 1 : + la part LUE (texte, version) — la base du rappel (lib/kvEigenZeile.js)
+  const gelesen = new Set(); const verborgen = new Set(); const basis = new Map(); const leer = new Set(); const sichtbar = new Set();   // Q11 (13.12.2026) : + « ligne vue LISIBLE » — sans elle, une clé encore inconnue part avec la part anticipée   // M3.perf-double (12.11.2026) : + « part constatée VIDE » — la prochaine lecture fait partir la part AVEC la ligne (prise seulement si la ligne revient absente)   // 046-1 (11.11.2026) : + « ligne constatée cachée » (ganzStattTeil) · SANS COLLISION 1 : + la part LUE (texte, version) — la base du rappel (lib/kvEigenZeile.js)
   const k = (konto, key) => String(konto || "") + "|" + key;
   return {
     merken: (konto, key, teil) => { gelesen.add(k(konto, key)); leer.delete(k(konto, key)); basisMerken(basis, k(konto, key), teil); },
     hat: (konto, key) => gelesen.has(k(konto, key)), basis: (konto, key, v) => basisNehmen(basis, k(konto, key), v), geschrieben: (konto, key, json, v) => basisGeschrieben(basis, k(konto, key), json, v),
     vergessen: (konto, key) => { gelesen.delete(k(konto, key)); basis.delete(k(konto, key)); verborgen.delete(k(konto, key)); leer.delete(k(konto, key)); }, leer: (konto, key) => leer.has(k(konto, key)), leerMerken: (konto, key) => { if (leer.size > 500) leer.clear(); leer.add(k(konto, key)); },   // M3.perf-double : ne change rien de ce qui est lu, seulement QUAND la part part
-    verborgen: (konto, key) => verborgen.has(k(konto, key)), verborgenMerken: (konto, key) => { verborgen.add(k(konto, key)); },
+    verborgen: (konto, key) => verborgen.has(k(konto, key)), verborgenMerken: (konto, key) => { verborgen.add(k(konto, key)); }, sichtbar: (konto, key) => sichtbar.has(k(konto, key)), sichtbarMerken: (konto, key) => { if (sichtbar.size > 500) sichtbar.clear(); sichtbar.add(k(konto, key)); },
   };
 }
 

@@ -1,0 +1,30 @@
+MEIN REGELKREIS · FUHRPARK
+
+Hält Fahrzeuge und Fahrer in Ordnung; erhält auch die Arbeitsunfälle.
+0 h
+nichts überfällig
+Bedingung: Fahrzeug und Fahrer
+Alles erledigt — dein Glied hält.
+Meine Ziele
+
+0 geplante Fahrzeuge mit abgelaufenem TÜV
+
+erreicht
+
+0 geplante Fahrer ohne gültigen Führerschein
+
+erreicht
+
+Jeder Schaden und jeder Arbeitsunfall bearbeitet
+
+Quelle: Schadensmeldungen (Status) und Verbandbuch (bearbeitet)
+
+erreicht
+Danach
+nach freigegebenen Stunden
+Nichts weiter offen.
+Deine Hebel
+Fahrzeug zuordnen / entziehen
+Übergabe dokumentieren
+Schaden bearbeiten
+Arbeitsunfall als bearbeitet markieren

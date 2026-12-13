@@ -10,7 +10,7 @@ import { tt } from "../../../i18n.js";
 import { profilName } from "../components/VerteilungRegler.jsx";
 import { Held, Kennzahl, Teil, Marke, Leer, Filter } from "../premium/leitstandBausteine.jsx";
 import { ReglerHuelle } from "./ZielePremium.jsx";
-import { uebersicht, verlaufGruppen, VERLAUF_ARTEN } from "./modell.js"; import { Titulare, ZieleJeProfil } from "../conceptReste/ReglerReste.jsx"; import { conceptResteAn } from "../conceptReste/schalter.js";   // Z1 C-reste (13.12) : zwilling:concept_reste_1213 — AUS : rien
+import { uebersicht, verlaufGruppen, VERLAUF_ARTEN } from "./modell.js"; import { Titulare, ZieleJeProfil } from "../conceptReste/TitulareZiele.jsx"; import { conceptResteAn } from "../conceptReste/schalter.js";   // Z1 C-reste (13.12) : zwilling:concept_reste_1213 — AUS : rien
 
 const berlinHeute = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });
 

@@ -87,7 +87,8 @@ describe("① ② le fichier, la clé, les droits", () => {
     const H = helfer(W);
     await H.ohne(CLE);
     expect(await H.als("chefin", LESEN)).toBe("55000");
-    expect(await H.als("einsatzleiter", "select public.zwilling_eine_hand_messen('neuer_auftrag#2', '0123456789abcdef|neuer_auftrag#2|1', 'ausgefuehrt') r")).toBe("55000");
+    // Z1 Q7b-2 (650100) : la mesure est à la Leitung ou au serveur — la clé éteinte se lit sur chefin ; einsatzleiter : 42501
+    expect(await H.als("chefin", "select public.zwilling_eine_hand_messen('neuer_auftrag#2', '0123456789abcdef|neuer_auftrag#2|1', 'ausgefuehrt') r")).toBe("55000");
     await H.schalter({ [CLE]: "an" });
     for (const k of ["ma", "inaktiv", "ohne", "anon"]) expect(await H.als(k, LESEN), k).toBe("42501");
     for (const f of ["zwilling_alle_sinne_an()", "zwilling_eine_hand_garde()", "zwilling_eine_hand_stufe('214fb46656')", "zwilling_eine_hand_netz('material_qr')"])
@@ -134,7 +135,9 @@ describe("④ une seule main", () => {
   it("une étape mesurée UNE fois ; clé hachée exigée ; sans ligne : rien", async () => {
     const H = helfer(W);
     await H.schalter({ [CLE]: "an" });
-    const M = (el, k, e) => H.als("einsatzleiter", "select public.zwilling_eine_hand_messen($1, $2, $3) r", [el, k, e]);
+    // Z1 Q7b-2 (650100) : la mesure est à la Leitung ou au serveur ; un compte du bureau hors Leitung n'écrit plus rien
+    expect(await H.als("einsatzleiter", "select public.zwilling_eine_hand_messen('neuer_auftrag#2', '0123456789abcdef|neuer_auftrag#2|8', 'ausgefuehrt') r")).toBe("42501");
+    const M = (el, k, e) => H.als("chefin", "select public.zwilling_eine_hand_messen($1, $2, $3) r", [el, k, e]);
     const vor = (await H.q("select count(*)::int n from public.zwilling_autonomie_messung where katalog_id = '37130478e9'"))[0].n;
     expect(await M("neuer_auftrag#2", "0123456789abcdef|neuer_auftrag#2|7", "ausgefuehrt")).toMatchObject({ gemessen: true, katalog_id: "37130478e9" });
     expect(await M("neuer_auftrag#2", "0123456789abcdef|neuer_auftrag#2|7", "ausgefuehrt")).toMatchObject({ gemessen: false, grund: "schon_gemessen" });

@@ -29,7 +29,7 @@
 import { useState } from "react"; import { useKeinAnschnitt } from "../../../lib/feldPassung.js";
 import { tt } from "../../../i18n.js"; import { anzeigeTag } from "../../../lib/dates.js";   // 04.11 : « 2026-11-04 » se lit « 04.11.2026 » (UI allemande)
 import { dimension, dimensionWort } from "../../../lib/smart/dimensionen.js";
-import { BEIFAHRER_GRUND } from "../../../lib/smart/beifahrer.js";
+import { BEIFAHRER_GRUND } from "../../../lib/smart/beifahrer.js"; import { warumErstesAn } from "../warumErstes.js"; import { BandWarumKette } from "./WarumErstes.jsx";   // N4 13.12 · ligne 208 (zwilling:warum_erstes_1213, AUS : rien)
 
 /** L'emblème de la couche : un « J » dans un cercle, dessiné sur place pour
  *  qu'aucune image ne se charge et qu'il suive la couleur d'accent. */
@@ -81,11 +81,11 @@ function Satz({ s, offen, onWarum, onGehZu, onSpaeter, onDossier = null }) {
       </div>
       {offen
         ? <div className="jd-warum" data-anker="josan-warum-text">
-          {s.ursache ? <p>{tt(s.ursache)}</p> : null}
+          {warumErstesAn() ? <BandWarumKette s={s} /> : s.ursache ? <p>{tt(s.ursache)}</p> : null}
           {d ? <p className="jd-warum-dim">{tt(d.satz)}</p> : null}
           {s.verantwortlichLabel
             ? <p><span className="jd-k">{tt("Verantwortlich")}:</span> {tt(s.verantwortlichLabel)}</p> : null}
-          {s.frist ? <p><span className="jd-k">{tt("Frist")}:</span> <span className="jd-wert">{anzeigeTag(s.frist)}</span></p> : null}
+          {s.frist && !(warumErstesAn() && /^\d{4}-\d{2}-\d{2}/.test(s.frist)) ? <p><span className="jd-k">{tt("Frist")}:</span> <span className="jd-wert">{anzeigeTag(s.frist)}</span></p> : null}
           {s.abschluss
             ? <p><span className="jd-k">{tt("Abgeschlossen, wenn")}:</span> {tt(s.abschluss)}</p> : null}
           {/* 07.10.2026 · lot F (concept V2 §8) — LA PAGE DU DOSSIER : l'événement

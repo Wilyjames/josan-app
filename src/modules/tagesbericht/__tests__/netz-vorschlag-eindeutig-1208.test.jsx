@@ -64,7 +64,7 @@ describe("① la clé netz:vorschlag_eindeutig_1208 — AUS = l'écran d'hier", 
     const t = r.allesText();
     expect(t).not.toContain("×"); expect(t).not.toContain("B-JS"); expect(t).not.toContain("Alle vermerken");
     expect(r.finde((k) => "data-cockpit-kontext" in k.props)).toHaveLength(0);
-    expect(md5(baum(r.anker("tagesbericht.netz.cockpit")[0]))).toBe("67dee863d5346c0fe1470b8ae0b21bd0");
+    expect(md5(baum(r.anker("tagesbericht.netz.cockpit")[0]))).toBe("4117bcdbb0ba83bb9f7b6801254fc63c");
   });
   it("AUS : la lecture groupée ne lit PAS state:fuhrpark (même avec des protocoles dans les propositions)", async () => {
     schalterLeserSetzen(() => ({}));

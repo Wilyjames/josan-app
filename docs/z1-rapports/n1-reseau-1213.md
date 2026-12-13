@@ -242,15 +242,15 @@ Préfixes à 14 chiffres 600100–600400 : libres dans la fusion.
   août — avant le garde d'octobre), qui pose **toujours** `unsicher` (tableau, vide si tout est lu) ; aucun autre
   écrivain de `ocrTickets` dans `src/`. Avec `unsicher: []`, la règle « ticket » refuse (écriture réelle 23514
   `(ticket)`), « einkauf » aussi. **Aucune migration.**
-- Épinglé : `n1-tankbeleg-ticket-regel-pglite.test.js` ④ rougit si un ticket naît un jour sans `unsicher` (il faudrait
+- Épinglé : `reseau-n1-tankbeleg-ticket-regel-pglite.test.js` ④ rougit si un ticket naît un jour sans `unsicher` (il faudrait
   alors rendre `tankbeleg_doppel_gelesen` sûre face au NULL : `not coalesce(…, false)`).
 
 ### 6.3 Bancs de la suite
 
 | banc | ce qu'il prouve |
 |---|---|
-| `n1-client-fehler-meldung-pglite.test.js` (6) | message gardé et nettoyé, netz sans message, précédent gardé ; client hostile nettoyé par le serveur ; lecture config.write / 42501 ; miroir client = serveur + liste blanche identique et régénérable ; inverse ; client (envoi `m`, réponse PostgREST, carte) |
-| `n1-tankbeleg-ticket-regel-pglite.test.js` (4) | ticket et einkauf refusent (OCR réel) ; « unsicher » respecté ; divergence latente épinglée ; l'OCR pose toujours `unsicher` |
+| `reseau-n1-client-fehler-meldung-pglite.test.js` (6) | message gardé et nettoyé, netz sans message, précédent gardé ; client hostile nettoyé par le serveur ; lecture config.write / 42501 ; miroir client = serveur + liste blanche identique et régénérable ; inverse ; client (envoi `m`, réponse PostgREST, carte) |
+| `reseau-n1-tankbeleg-ticket-regel-pglite.test.js` (4) | ticket et einkauf refusent (OCR réel) ; « unsicher » respecté ; divergence latente épinglée ; l'OCR pose toujours `unsicher` |
 
 ### 6.4 Signalé (hors N1)
 

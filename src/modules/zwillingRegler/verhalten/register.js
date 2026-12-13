@@ -11,6 +11,7 @@
 //                livré et monté sur les écrans listés (le banc modul-verhalten-1213 le vérifie fichier par fichier).
 // ============================================================
 import { modulVerhaltenAn } from "./schalter.js";
+import { leitstandAn } from "../leitstand/schalter.js";
 
 export const VERHALTEN = Object.freeze({
   band: Object.freeze({ codiert: true, ohneSchalter: true, text: "Was die Bande selbst zeigt" }),
@@ -64,13 +65,14 @@ export const VERHALTEN = Object.freeze({
   fuhrpark_fahrten_plan: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/fuhrparkGeldZwilling.js", montiert: ["src/modules/fuhrpark/components/FuhrparkBereich.jsx"], text: "Fahrten gegen den Plan abgeglichen" }),
   fuhrpark_kosten_prognose: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/fuhrparkGeldZwilling.js", montiert: ["src/modules/fuhrpark/components/FuhrparkBereich.jsx"], text: "Kosten je Fahrzeug, gemessen und vorhergesagt" }),
   bestaetigung_akte_risiko: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/personalZwilling.js", montiert: ["src/modules/verwaltung/components/VerwaltungBereich.jsx"], text: "Bestätigungen der kommenden Woche, Risiko zuerst (Regel der Bestätigung); Schichten, die bis Montag nicht halten, gemeldet" }),
-  urlaub_wirkung: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/personalZwilling.js", montiert: ["src/modules/verwaltung/components/VerwaltungBereich.jsx"], text: "Zu jedem offenen Urlaubsantrag: Schichten und Stunden im Plan, mögliche Vertretungen, Optionen" }),
+  urlaub_wirkung: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/personalZwilling.js", montiert: ["src/modules/verwaltung/components/VerwaltungBereich.jsx", "src/modules/zwillingRegler/f5bAppHosts.js"], text: "Zu jedem offenen Urlaubsantrag: Schichten und Stunden im Plan, mögliche Vertretungen, Optionen" }),
   stamm_nachweis_ein_austritt: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/personalZwilling.js", montiert: ["src/modules/stammdaten/StammdatenSchirm.jsx"], text: "Nachweise gegen den künftigen Plan; Eintritt mit offener Aufnahme, Austritt mit neu zu besetzenden Schichten" }),
   nachweis_gegen_plan: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/personalZwilling.js", montiert: ["src/modules/verwaltung/components/VerwaltungBereich.jsx"], text: "Jeder Nachweis gegen den Tag seiner Schicht und deren Funktion geprüft, bevor er abläuft" }),
   unterweisung_vor_schicht: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/personalZwilling.js", montiert: ["src/modules/verwaltung/components/VerwaltungBereich.jsx"], text: "Abgelaufene Unterweisung vor der Schicht rot; fehlende Pflichtthemen nicht gemessen (kein Katalog)" }),
   psa_vor_schicht: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/personalZwilling.js", montiert: ["src/modules/verwaltung/components/VerwaltungBereich.jsx"], text: "PSA-Quittung gegen den Tag der Schicht und Lager unter Mindestbestand als Bedingung vor der Schicht" }),
   vorsorge_vor_schicht: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/personalZwilling.js", montiert: ["src/modules/verwaltung/components/VerwaltungBereich.jsx"], text: "Fällige Vorsorge gegen den Tag der Schicht, nur Datum, ohne Gesundheitsangaben" }),
   dokumentation_objekt: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/alarmZwilling.js", montiert: ["src/modules/dokumentation/components/DokumentationBereich.jsx"], text: "Jede archivierte Dokumentation an ihrem Objekt (Fokus: Mitarbeiter oder Fahrzeug); ein Fokus ohne erkanntes Objekt wird gemeldet" }),
+  notation_fakten: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/NotationZwilling.jsx", montiert: ["src/modules/notation/components/StellungnahmeBereich.jsx"], text: "Objektive Punkte aus erfassten Fakten vorgeschlagen (Tankbeleg fehlt seit 7 Tagen, Nachweis abgelaufen und nicht erneuert) — nur Vorschläge, die Entscheidung bleibt beim Menschen; LN-Verspätung je Person wird nicht erfasst und so gesagt" }),   // ligne 202 (13.12) : le comportement de Q2 6.V4
   dokumentation_leitfaeden: Object.freeze({ codiert: false, text: "Leitfäden an ihrem Objekt (die App führt keine Leitfäden)" }),
   datencenter_eingang_objekt: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/alarmZwilling.js", montiert: ["src/modules/datencenter/components/DatencenterView.jsx"], text: "Jedes neue Dokument an seinem Objekt (Baustelle, Schicht, Mitarbeiter, Fahrzeug) und die offene Anfrage, die es erfüllt; Schließen auf Knopfdruck" }),
   abwesenheit_ersatz: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/alarmZwilling.js", montiert: ["src/modules/bestaetigung/components/UnbestaetigtBoard.jsx"], text: "Eine gemeldete Abwesenheit (Grund nie gelesen) macht die Schichten der nächsten 14 Tage frei; Ersatz mit gleicher Funktion, frei, einsetzbar vorgeschlagen, mit gemessener Wirkung (freie Stunden, Nachweis ändert sich, Fahrt neu ordnen, Bett frei; nicht gelesen = nicht gemessen) — an den Einsatzleiter" }),
@@ -79,6 +81,9 @@ export const VERHALTEN = Object.freeze({
   arbeitsunfall_gf_alarm: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/alarmZwilling.js", montiert: ["src/modules/koordination/components/GfCockpit.jsx"], text: "Arbeitsunfall direkt an die Geschäftsführung: Tag und Baustelle jeder Meldung der letzten 14 Tage, ohne Gesundheitsangaben" }),
   band_handeln: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/bandHandeln.js", montiert: ["src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx"], text: "Die beste Aktion der Bande läuft selbst, wenn ihre Katalogzeile auf Stufe 3 steht (eine Hand), sie eine Schreibung des Moduls mit sicherem Rückweg hat und nie Lohn, Abwesenheit, Gesundheit, Unfall oder Übung betrifft — einmal, im Verlauf, mit Rückgängig (Schalter zwilling:band_handeln_1213)" }),   // Z1 Fähigkeit 9 (13.12) : nicht in VERHALTEN_JE_VIEW — der Satz eines Schirms ändert sich nicht
   zeitbefund_abgleich: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/planIstAbgleich.js", montiert: ["src/modules/zeitbefund/components/Zeiterfassung.jsx"], text: "Plan, Präsenz, Check-in per Telefon, LN, Durchführung und gemeldete Stunden abgeglichen; nur Abweichungen; Freigabe vorgeschlagen" }),
+  // Leitung — HF3 annexe 5 (13.12) : le Leitstand dans le Zahlen-Cockpit ; exige AUSSI la clé du Leitstand (`mitLeitstand`)
+  gf_kette: Object.freeze({ codiert: true, mitLeitstand: true, datei: "src/modules/zwillingRegler/verhalten/GfKette.jsx", montiert: ["src/modules/koordination/components/GfCockpit.jsx"], text: "Die Kette der Stunde und ihre Ausnahmen, im Zahlen-Cockpit" }),
+  // WhatsApp — UNE entrée (arbitrage Z1, 13.12) : bestaetigung_erinnerung de F5b, montée par f5bAppHosts.js ; wa_erinnerung de HF3 tombe.
 });
 
 /** Les comportements que la phrase de CET écran annonce. Absent : rien de codé (phrase « geplant »). */
@@ -92,12 +97,14 @@ export const VERHALTEN_JE_VIEW = Object.freeze({
   material: Object.freeze(["material_bestand"]),
   fuel: Object.freeze(["kraftstoff_plan"]),
   dokumentation: Object.freeze(["dokumentation_objekt", "dokumentation_leitfaeden"]),
+  notation: Object.freeze(["notation_fakten"]),   // ligne 202 (13.12)
   datencenter: Object.freeze(["datencenter_eingang_objekt"]),
   ziele: Object.freeze(["ziele_ist"]),
   todos: Object.freeze(["meine_aufgaben_wirkung"]),
   kosten: Object.freeze(["kosten_je_baustelle_prognose"]),
   bestaetigungen: Object.freeze(["bestaetigung_akte_risiko"]),
   urlaubverw: Object.freeze(["urlaub_wirkung"]),
+  abwesenheiten: Object.freeze(["urlaub_wirkung"]),   // ligne 202 ④ (13.12) : même panneau, App.jsx l.5839 (couche Z1L202) ; AbwesenheitenView intouché
   stamm: Object.freeze(["stamm_nachweis_ein_austritt"]),
   dokumente: Object.freeze(["nachweis_gegen_plan"]),
   schulungen: Object.freeze(["unterweisung_vor_schicht"]),
@@ -133,6 +140,7 @@ export const VERHALTEN_JE_VIEW = Object.freeze({
   ...Object.fromEntries(["fzliste", "fzzuord", "fzprotokoll", "fzfuehrerschein", "fzadac", "fzwartung", "fzereignis", "fzversicherung"].map((v) => [v, Object.freeze(["fuhrpark_plan"])])),
   postfach: Object.freeze(["ln_postfach_erwartet"]),
   durchfuehrung: Object.freeze(["durchfuehrung_abgleich", "zeitbefund_abgleich"]),
+  gfcockpit: Object.freeze(["gf_kette"]),
   lohn: Object.freeze(["band"]),
   lohnauto: Object.freeze(["band"]),
   lohnmonat: Object.freeze(["band"]),
@@ -143,6 +151,7 @@ export const VERHALTEN_JE_VIEW = Object.freeze({
 export function verhaltenDa(id, o = {}) {
   const v = VERHALTEN[id];
   if (!v || !v.codiert) return false;
+  if (v.mitLeitstand && !(o.leitstand === undefined ? leitstandAn() : !!o.leitstand)) return false;   // HF3 : la chaîne exige aussi le Leitstand
   return v.ohneSchalter ? true : modulVerhaltenAn(o);
 }
 

@@ -1,0 +1,53 @@
+MEIN REGELKREIS · LOHNBUCHHALTUNG
+
+Erhält alles, was Stunden, Abwesenheiten und Geld ändert. Die Lohnberechnung ändert der Zwilling nie.
+1
+Ziel mit Abweichung
+1
+Bestellt
+2
+Geplant
+3
+Bestätigt
+4
+Durchgeführt
+5
+Nachgewiesen
+6
+Freigegeben
+7
+Bilanz
+Keine Aktion offen.
+Die Abweichungen stehen unter „Meine Ziele“.
+Meine Ziele
+1 Abweichung
+
+Monatsabschluss zum geplanten Datum
+
+erreicht
+
+Keine Ist-Zeit am Wochenende ohne Freigabe
+
+Frist: bis Wochenende
+
+erreicht
+
+Keine fehlende AU nach 3 Tagen
+
+Quelle: Abwesenheiten (Krankmeldung ohne AU, ab 3 Tagen) · 28 Tage: 3 Krankmeldungen, 14 Fehltage
+
+1 Fall
+
+Vorschüsse binnen 2 Werktagen entschieden
+
+Frist: nach 2 Werktage · 1 im Takt · Quelle: Anträge (Vorschuss: Status und Datum)
+
+erreicht
+Danach
+nach freigegebenen Stunden
+Nichts weiter offen.
+Deine Hebel
+Ist-Zeit „Freigeben“
+Vorschuss genehmigen / ablehnen
+Genehmigten Vorschuss vom Lohn abziehen
+Urlaubskonto prüfen

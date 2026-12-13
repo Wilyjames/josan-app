@@ -362,7 +362,7 @@ const _projekteRepositoryRoh = {
     if (schon) return { ...schon, schonVorhanden: true };
     await logEreignis({ domaene: "projekte", aktion: "projekt_angelegt", akteur,
       ref: { projektId: neu.id, kunde: neu.kunde, pnr: neu.pnr }, nachher: neu.titel || neu.pnr });
-    await invalidiere();
+    await invalidiere(); n3Emittieren(projektEreignis(neu));   // Z1 N3 A5 (n3:q2_reste_1213) : neuer_auftrag, référence hachée, jamais attendu (AUS : rien)
     return neu;
   },
 
@@ -945,3 +945,4 @@ function nachweisDifferenz(jetzt, basis, neu) {
     const out = j.filter((x) => !weg.has(k(x))); const da = new Set(out.map(k)); for (const x of nn) if (!bK.has(k(x)) && !da.has(k(x))) { out.push(x); da.add(k(x)); } return out; };
   return nachtragNachweis({ dateien: eine(jetzt.dateien, basis.dateien, neu.dateien), einsaetze: eine(jetzt.einsaetze, basis.einsaetze, neu.einsaetze), lnIds: eine(jetzt.lnIds, basis.lnIds, neu.lnIds) });
 }
+import { n3Emittieren, projektEreignis } from "../zwillingZustand/n3Emittenten1213.js";   // Z1 N3 A5 — import en bas : aucune ligne du haut ne bouge

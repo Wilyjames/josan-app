@@ -15,7 +15,7 @@ import { leitstandRechnen } from "../leitstandPremium/modell.js";
 import { Held, Teil, Marke, Filter, Leer, Skelett } from "../premium/leitstandBausteine.jsx";
 import { anteil } from "../premium/zahlen.js";
 import { ReglerHuelle } from "../reglerPremium/ZielePremium.jsx";
-import { einstellZeilen, MAX_ELEMENTE } from "./einstellen.js";
+import { einstellZeilen, MAX_ELEMENTE, titulareKarte } from "./einstellen.js";
 import { EINSTELLEN_CSS } from "./stil.js";
 
 const profilName = (p) => tt(DROLE_LABEL[p] || p);
@@ -40,7 +40,7 @@ function ZielElement({ z, darf, LP, melden, neu }) {
       {darf ? (
         <span className="zqe-el-tun">
           <label className="zqe-feld"><input type="text" inputMode="decimal" value={entwurf} placeholder={g.soll && g.soll.wert != null ? String(Math.round(g.soll.wert * 1000) / 10).replace(".", ",") : ""} aria-label={`${tt("Soll")} ${tt(g.label)} (%)`} onChange={(e) => setEntwurf(e.target.value)} /><span aria-hidden="true">%</span></label>
-          <button type="button" className="zpl-knopf" data-geste="einstellen-ziel" disabled={!gueltig || laeuft} onClick={setzen}>{tt("Setzen")}</button>
+          <button type="button" className="zpl-knopf" data-geste="einstellen-ziel" title={!gueltig ? tt("Bitte einen Wert zwischen 0 und 100 % eingeben.") : undefined} disabled={!gueltig || laeuft} onClick={setzen}>{tt("Setzen")}</button>
         </span>
       ) : null}
     </div>
@@ -81,7 +81,21 @@ function StufeElement({ z, zuTab }) {
   );
 }
 
-export default function EinstellenPremium({ daten, P, melden = () => {}, neu: reglerNeu = () => {}, zuTab = () => {}, lesen = null, porten = null }) {
+/** 15.14 : qui porte le profil — les noms quand le serveur les donne (Leitung), sinon le nombre de comptes d'hier. */
+function Traeger({ liste, konten }) {
+  if (Array.isArray(liste)) {
+    return (
+      <p className="zqe-traeger" data-anker="zwilling.regler.einstellen.titulare">
+        <b>{tt("Getragen von")}</b>
+        {liste.length ? liste.map((x, i) => <span key={i} {...(x.abwesend ? { "data-abwesend": "" } : {})}>{x.name}{x.abwesend ? ` · ${tt("abwesend")}` : ""}</span>)
+          : <span data-leer="">{tt("niemand — das Profil ist unbesetzt")}</span>}
+      </p>
+    );
+  }
+  return Number.isFinite(konten) ? <p className="zqe-traeger"><b>{tt("Konten")}</b><span>{konten}</span></p> : null;
+}
+
+export default function EinstellenPremium({ daten, P, melden = () => {}, neu: reglerNeu = () => {}, zuTab = () => {}, lesen = null, porten = null, titulareStart = null }) {
   const heute = (daten && daten.tag) || berlinTag(new Date());
   const { daten: ls, neu } = useLeitstandDaten(heute, { lesen, profil: "regler" });
   const LP = useMemo(() => porten || leitstandPorten(), [porten]);
@@ -91,6 +105,13 @@ export default function EinstellenPremium({ daten, P, melden = () => {}, neu: re
     (async () => { try { const r = P && P.autonomieLesen ? await P.autonomieLesen() : null; if (lebt) setAuto(r && !r.fehler && Array.isArray(r.zeilen) ? r.zeilen : []); } catch { if (lebt) setAuto([]); } })();
     return () => { lebt = false; };
   }, [P]);
+  // 15.14 : le titulaire nommé (zwilling_q6_titulare, Leitung seulement) ; refus ou absence de porte : on garde le nombre de comptes
+  const [titulare, setTitulare] = useState(() => titulareKarte(titulareStart));
+  useEffect(() => {
+    let lebt = true;
+    (async () => { try { const t = LP && LP.titulare ? await LP.titulare() : null; if (lebt && Array.isArray(t)) setTitulare(titulareKarte(t)); } catch { /* le nombre de comptes reste */ } })();
+    return () => { lebt = false; };
+  }, [LP]);
   const r = useMemo(() => (ls ? leitstandRechnen(ls, [], heute, "woche") : null), [ls, heute]);
   const matrix = useMemo(() => (daten && Array.isArray(daten.matrix) ? daten.matrix : []), [daten]);
   const zeilen = useMemo(() => einstellZeilen(matrix, { glieder: r ? r.kette.glieder : [], soll: r ? r.soll : {}, autonomie: auto }), [matrix, r, auto]);
@@ -110,6 +131,7 @@ export default function EinstellenPremium({ daten, P, melden = () => {}, neu: re
         {zeilen.map((z) => (
           <li key={z.profil} className="zpl-karte zqe-karte" data-profil={z.profil} data-elemente={z.elemente.length}>
             <Teil titel={profilName(z.profil)} rechts={z.glied ? <Marke>{`${tt("Glied")} ${z.glied.nr}`}</Marke> : null} />
+            <Traeger liste={titulare ? titulare.get(z.profil) : null} konten={(matrix.find((m) => m.profil === z.profil) || {}).konten} />
             <div className="zqe-elemente">
               {z.elemente.includes("ziel") ? <ZielElement z={z} darf={darf} LP={LP} melden={melden} neu={neu} /> : null}
               {z.elemente.includes("vertretung") ? <VertretungElement z={z} alle={matrix.map((m) => m.profil)} darf={darf} melden={melden} neu={reglerNeu} /> : null}

@@ -18,6 +18,11 @@
 //  Pur. Aucune donnée de paie, aucune donnée de santé.
 // ============================================================
 import { PROFIL_REGELKREISE, STUNDEN_JE_FALL } from "../etape4/profilRegelkreis.js";
+import { faktTrifft } from "../stundenKette.js"; import { wahrheitAn } from "../kettePremium/wahrheit.js";   // ligne 44 (HF1)
+import { messungAn } from "../messung/schalter.js";   // MESURE · ligne 49
+import { q1KonzeptAn, nachEngpass } from "../q1Konzept/q1Konzept.js";   // Q1 #47 (zwilling:q1_konzept_1213) : le goulot d'abord ; AUS : rien
+import { extraZiele, messungZiel, messungFaelle, quelleZeile, nochKeineMessung, offeneGesten, MESSUNG_SCHWELLEN } from "../messung/ziele.js";   // MESURE (13.12) : clé zwilling:messung_alles_1213, seulement si ctx.messung
+import { QUELLE_ZIELE_F2B, QUELLEN_F2B, QUELLE_VORBEHALT } from "./quellenF2b.js";   // lot F2B : les objectifs restés sans source
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 const isoTag = (s) => { const t = txt(s).slice(0, 10); return /^\d{4}-\d{2}-\d{2}$/.test(t) ? t : null; };
@@ -46,20 +51,12 @@ export const QUELLE_ZIELE = Object.freeze({
   "lohn:vorschuss_2t": "vorschuss",
   "chefin:entscheidung_2t": "vorschuss",   // la part « Vorschuss » de l'objectif GF, en plus de ses règles
   "projektmanager:nachtrag_frueh": "lv_erschoepft",
+  ...QUELLE_ZIELE_F2B,   // lot F2B : diagnose, schalter_fiche, ausser_lv, schaden, Unterkunft ×2, wirtschaft, miete, fahrt_person
 });
 
 /** Pourquoi un objectif reste sans mesure (dit à l'écran, jamais « erreicht »). */
 export const OHNE_QUELLE = Object.freeze({
   "lohn:au_3t": "Gesundheitsdaten werden vom Zwilling nicht gelesen.",
-  "master:diagnose": "Das Diagnose-Protokoll ist für den Zwilling nicht lesbar.",
-  "master:schalter_fiche": "Die Fiches liegen nicht in der App.",
-  "projektmanager:ausser_lv": "Stunden je Funktion außerhalb des LV werden noch nicht gezählt.",
-  "fuhrpark:schaden": "Schäden und Arbeitsunfälle haben in der App keinen Bearbeitungsstand.",
-  "unterkunft:anpassung": "Buchungsänderungen nach einer Planänderung werden nicht protokolliert.",
-  "unterkunft:leer": "Belegung und Vertrag werden noch nicht gegeneinander gelesen.",
-  "statistiker:wirtschaft": "Der Stand der Wirtschaftlichkeit je Baustelle hat kein Datum.",
-  "material:miete": "Mietmaterial hat in der App kein Rückgabedatum.",
-  "fahrgemeinschaft:fahrt_person": "Die Antworten der Mitarbeiter-App je Person werden noch nicht gelesen.",
 });
 
 /** Les paires fusionnées, séparées : l'objectif d'hier → ses deux objectifs. */
@@ -112,16 +109,17 @@ const montag = (iso) => { const d = new Date(`${iso}T12:00:00Z`); d.setUTCDate(d
 const plus = (iso, n) => { const d = new Date(`${iso}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 
 /** La valeur réglée (zwilling_frist, sorte objektiv) : portée profil d'abord, puis firma. */
-export function fristFuer(fristen, profil, ziel) {
+export function fristFuer(fristen, profil, ziel, projekt = null) {   // projekt : Q1 #67 (zwilling:q1_konzept_1213) — l'appelant ne le passe que clé AN
   const l = (Array.isArray(fristen) ? fristen : []).filter((f) => f && f.art === "objektiv" && f.element === ziel && f.aktiv !== false);
-  const p = l.find((f) => f.portee === "profil" && f.portee_ref === profil) || l.find((f) => f.portee === "firma");
+  const pk = (Array.isArray(projekt) ? projekt : [projekt]).map((x) => (x == null ? "" : String(x).trim())).filter(Boolean);
+  const p = l.find((f) => f.portee === "profil" && f.portee_ref === profil) || (pk.length && l.find((f) => f.portee === "projekt" && pk.includes(f.portee_ref))) || l.find((f) => f.portee === "firma");
   return p ? { wert: Number(p.wert), einheit: p.einheit, herkunft: p.herkunft || "leitung" } : null;
 }
 
 /** Le seuil qui vaut pour un objectif : réglé, sinon le concept ; null : tout cas ouvert compte. */
-export function schwelleFuer(profil, ziel, fristen) {
+export function schwelleFuer(profil, ziel, fristen, projekt = null) {
   const s = SCHWELLEN[`${profil}:${ziel}`];
-  const f = fristFuer(fristen, profil, ziel);
+  const f = fristFuer(fristen, profil, ziel, projekt);
   if (!s && !f) return null;
   return { art: s ? s.art : "alter", wert: f ? f.wert : s.wert, einheit: f ? f.einheit : s.einheit, quelle: f ? "leitung" : "konzept" };
 }
@@ -161,10 +159,32 @@ export function planStunden(fall, einsaetze = []) {
   if (!treffer.length) return null;
   return R1(treffer.reduce((s, x) => s + x.stunden, 0));
 }
+/** MESURE · ligne 198 (13.12, clé zwilling:messung_alles_1213) — l'objectif d'un profil de CONDITION descend du plan :
+ *  un cas relié à des Schichten planifiées doit être réglé au plus tard 1 Werktag avant la PREMIÈRE d'entre elles (encore
+ *  à venir, ou déjà passée : en retard). → { frist, schicht } ou null (cas sans Schicht : la Frist fixe du concept reste). */
+export function planFrist(fall, einsaetze = [], heute = "") {
+  const treffer = (einsaetze || []).filter((x) => x && x.geplant !== false && isoTag(x.iso) && ((fall.sid && x.sid && String(fall.sid) === x.sid)
+    || (!fall.sid && fall.baustelle && fall.tag && x.baustelle === txt(fall.baustelle) && x.iso === String(fall.tag).slice(0, 10)
+      && (!fall.person || txt(x.e && x.e.name) === txt(fall.person)))));
+  if (!treffer.length) return null;
+  const kommend = treffer.map((x) => x.iso).filter((d) => !heute || d >= heute).sort();
+  const erste = kommend[0] || treffer.map((x) => x.iso).sort()[0];
+  let frist = erste, n = 0;
+  while (n < 1) { frist = plus(frist, -1); const w = new Date(tagMs(frist)).getUTCDay(); if (w >= 1 && w <= 5) n += 1; }
+  return { frist, schicht: erste };
+}
 /** Les heures d'un fait : portées par le fait, sinon le plan, sinon le forfait d'hier (geschätzt) ; null : pas d'heures. */
 export function stundenVoll(fall, einsaetze) {
   const echt = Number(fall && fall.stunden);
   if (Number.isFinite(echt) && echt >= 0 && fall.stunden !== null && fall.stunden !== "") return { h: echt, art: "gemessen" };
+  if (wahrheitAn() || messungAn()) {   // MESURE · ligne 49 : sous la clé messung aussi — la même mesure que le Kompass / Radar / bande (effekt.js)
+    // ligne 44 (HF1, fix:stundenkette_wahrheit_1213) : une seule unité — les heures des Schichten que le fait nomme, lues
+    //   comme la chaîne les lit (faktTrifft : sid, chantier + jour, betroffen, personne) ; aucune Schicht nommée → pas
+    //   d'heures (« Std. unbekannt »), jamais le forfait de 8 h mélangé aux heures mesurées.
+    const f = fall || {};
+    const t = (einsaetze || []).filter((x) => x && x.geplant !== false && faktTrifft(f, x, true));
+    return t.length ? { h: R1(t.reduce((a, x) => a + (x.stunden || 0), 0)), art: "plan" } : null;
+  }
   const p = planStunden(fall || {}, einsaetze);
   if (p != null) return { h: p, art: "plan" };
   const je = STUNDEN_JE_FALL[fall && fall.regel];
@@ -202,6 +222,7 @@ export const QUELLEN_MESSEN = Object.freeze({
     for (const m of meldungen) { const id = txt(m && m.id); if (/:jetzt-erschoepft:/.test(id)) ids.add(id.replace(/:[^:]+$/, "")); }
     return { faelle: [...ids].map((id) => ({ id: `lv:${id}`, text: "LV-Position erschöpft ohne Nachtrag" })) };
   },
+  ...QUELLEN_F2B,   // lot F2B (quellenF2b.js)
 });
 
 // ------------------------------------------------------------
@@ -240,12 +261,17 @@ export function profilZieleVoll(profil, kompass, ctx = {}) {
   const quellen = ctx.quellen || {};
   const einsaetze = ctx.einsaetze || [];
   const gezaehlt = new Map();   // id du fait → heures (un fait qui mesure deux objectifs ne compte qu'une fois)
-  const ziele = d.ziele.map((zl) => {
+  // MESURE (13.12, clé zwilling:messung_alles_1213) : ctx.messung = la lecture zwilling_messung_lesen (+ sources de l'écran).
+  // Absent (clé AUS) : M null, chaque ligne ci-dessous rend exactement ce qu'elle rendait.
+  const M = ctx.messung && typeof ctx.messung === "object" ? ctx.messung : null;
+  const ziele = (M ? [...d.ziele, ...extraZiele(profil)] : d.ziele).map((zl) => {
     const key = `${profil}:${zl.id}`;
-    const schwelle = schwelleFuer(profil, zl.id, ctx.fristen);
-    const quelle = QUELLE_ZIELE[key];
-    const basis = { id: zl.id, text: zl.text, schwelle, faelle: null, spaet: null, imTakt: null, unbekannt: 0, stunden: null, stundenArt: null, grund: null };
-    if (!zl.regeln.length && !quelle) return { ...basis, stand: "nicht_messbar", grund: OHNE_QUELLE[key] || "Für dieses Ziel gibt es in der App noch keine Quelle." };
+    const mdef = M ? messungZiel(profil, zl.id) : null;
+    let schwelle = schwelleFuer(profil, zl.id, ctx.fristen);
+    if (!schwelle && mdef && MESSUNG_SCHWELLEN[key]) schwelle = { ...MESSUNG_SCHWELLEN[key], quelle: "konzept" };
+    const quelle = mdef ? null : QUELLE_ZIELE[key];
+    const basis = { id: zl.id, text: zl.text, schwelle, faelle: null, spaet: null, imTakt: null, unbekannt: 0, stunden: null, stundenArt: null, grund: null, vorbehalt: QUELLE_VORBEHALT[key] || null };
+    if (!zl.regeln.length && !quelle && !mdef) return { ...basis, stand: "nicht_messbar", grund: OHNE_QUELLE[key] || "Für dieses Ziel gibt es in der App noch keine Quelle." };
     let faelle = [];
     let messbar = false;
     if (zl.regeln.length) {
@@ -267,31 +293,73 @@ export function profilZieleVoll(profil, kompass, ctx = {}) {
       messbar = true;
     }
     if (quelle) {
-      const m = QUELLEN_MESSEN[quelle] ? QUELLEN_MESSEN[quelle](quellen[quelle], { heute }) : null;
+      const m = QUELLEN_MESSEN[quelle] ? QUELLEN_MESSEN[quelle](quellen[quelle], { heute, einsaetze }) : null;
       if (m) { faelle.push(...m.faelle); messbar = true; }
       else if (!zl.regeln.length) return { ...basis, stand: "nicht_gemessen", grund: "Die Quelle ist gerade nicht gelesen." };
+    }
+    if (mdef) {
+      const m = messungFaelle(mdef, M);
+      const qz = quelleZeile(mdef, m);
+      basis.grund = qz; basis.quelle = mdef.quelle; basis.gesten = [];
+      if (!m) { if (!zl.regeln.length) return { ...basis, stand: "nicht_gemessen", grund: `${qz} · gerade nicht gelesen` }; }
+      else if (m.leer) { if (!zl.regeln.length) return { ...basis, stand: "nicht_gemessen", grund: `${nochKeineMessung(m.seit)} · ${qz}` }; }
+      else { faelle.push(...m.faelle); messbar = true; basis.gesten = offeneGesten(m.faelle); }
     }
     if (!messbar) return { ...basis, stand: "nicht_gemessen" };
     let spaet = 0, imTakt = 0, unbekannt = 0, stunden = null, art = null;
     const RANG = { gemessen: 0, plan: 1, geschaetzt: 2 };
+    // Ligne 198 : sous la clé, un profil de condition juge chaque cas relié au plan sur la Frist DESCENDUE du plan.
+    const ausPlan = !!(M && PROFIL_REGELKREISE[profil] && PROFIL_REGELKREISE[profil].bedingung && zl.regeln.length);
+    let planN = 0, festN = 0;
     for (const f of faelle) {
-      const s = istSpaet(f, schwelle, { heute, jetzt: ctx.jetzt });
+      const pf = ausPlan ? planFrist(f, einsaetze, heute) : null;
+      if (ausPlan) { if (pf) planN += anzahl(f); else festN += anzahl(f); }
+      const fp = q1KonzeptAn() ? [f && f.projekt, f && f.baustelle].filter(Boolean) : [];   // Q1 #67 : la Frist du projet du fait ; AUS : la même pour tous
+      const s = pf ? { spaet: heute >= pf.frist, unbekannt: false } : istSpaet(f, fp.length ? (schwelleFuer(profil, zl.id, ctx.fristen, fp) || schwelle) : schwelle, { heute, jetzt: ctx.jetzt });
       const n = anzahl(f);
       if (!s.spaet) { imTakt += n; continue; }
       spaet += n; if (s.unbekannt) unbekannt += n;
       const hh = stundenVoll(f, einsaetze);
       if (hh) { stunden = R1((stunden || 0) + hh.h); art = art == null || RANG[hh.art] > RANG[art] ? hh.art : art; if (f.id) gezaehlt.set(f.id, { f, hh }); }
     }
+    if (ausPlan && planN) {
+      const fz = `Frist aus dem Plan: 1 Werktag vor der ersten betroffenen Schicht (${planN} ${planN === 1 ? "Fall" : "Fälle"})${festN ? ` · feste Frist des Konzepts (${festN} ${festN === 1 ? "Fall" : "Fälle"} ohne Schicht)` : ""}`;
+      basis.grund = basis.grund ? `${fz} · ${basis.grund}` : fz;
+      basis.sollQuelle = "plan";
+    }
     return { ...basis, stand: spaet ? "abweichung" : "erreicht", faelle: spaet + imTakt, spaet, imTakt, unbekannt, stunden, stundenArt: art };
   });
+  if (q1KonzeptAn()) for (const z of ziele) { const zl = d.ziele.find((x) => x.id === z.id); z.hebel = zielHebel(profil, z.id, { profilHebel: HEBEL[profil], regeln: zl.regeln }); z.ohneHebel = !z.hebel.length; }   // Q1 #22 : les leviers de CET objectif ; AUS : rien
   let stunden = null, stundenArt = null;
   for (const { hh } of gezaehlt.values()) { stunden = R1((stunden || 0) + hh.h); if (stundenArt !== "geschaetzt") stundenArt = hh.art === "geschaetzt" ? "geschaetzt" : (stundenArt || hh.art); }
   const faelle = aufgaben.reduce((s, a) => s + anzahl(a), 0);
-  const aktionen = aufgaben.map((a) => ({ a, hh: stundenVoll(a, einsaetze) }))
-    .sort((x, y) => ((y.hh ? y.hh.h : -1) - (x.hh ? x.hh.h : -1)) || ((y.a.rang || 0) - (x.a.rang || 0)) || String(x.a.id).localeCompare(String(y.a.id)))
+  // MESURE (Z1 13:45, suite de la ligne 198 ; clé zwilling:messung_alles_1213) : « Jetzt zuerst » range d'abord les cas en
+  // retard ou dont la Frist tombe — Frist du plan (0), puis Frist fixe (1) —, puis ceux encore dans les temps (2) ; ensuite
+  // seulement par heures. Un cas dans les temps ne passe jamais devant un cas en retard. AUS (M null) : le tri d'hier.
+  const dringRang = (a) => {
+    if (!M) return 0;
+    const zl = d.ziele.find((z) => z.regeln.includes(a.regel));
+    const pf = PROFIL_REGELKREISE[profil] && PROFIL_REGELKREISE[profil].bedingung && zl ? planFrist(a, einsaetze, heute) : null;
+    if (pf) return heute >= pf.frist ? 0 : 2;
+    if (!zl) return 1;
+    const sw = schwelleFuer(profil, zl.id, ctx.fristen) || (MESSUNG_SCHWELLEN[`${profil}:${zl.id}`] ? { ...MESSUNG_SCHWELLEN[`${profil}:${zl.id}`] } : null);
+    return istSpaet(a, sw, { heute, jetzt: ctx.jetzt }).spaet ? 1 : 2;
+  };
+  const sortiert = aufgaben.map((a) => ({ a, hh: stundenVoll(a, einsaetze), dr: dringRang(a) }))
+    .sort((x, y) => ((y.hh ? y.hh.h : -1) - (x.hh ? x.hh.h : -1)) || ((y.a.rang || 0) - (x.a.rang || 0)) || String(x.a.id).localeCompare(String(y.a.id)));
+  // Q1 #47 : le goulot d'abord (clé q1) ; puis (MESURE, clé messung) l'urgence d'abord — tri stable : dans un même rang,
+  // l'ordre du goulot et des heures reste. AUS des deux : le tri d'hier.
+  const aktionen = (ctx.engpass && q1KonzeptAn() ? nachEngpass(sortiert, ctx.engpass, (x) => x.a.regel) : sortiert).slice().sort((x, y) => x.dr - y.dr)
     .slice(0, 3)
     .map(({ a, hh }) => ({ id: a.id, regel: a.regel, text: a.text, anzahl: anzahl(a), stunden: hh ? hh.h : null, stundenArt: hh ? hh.art : null, aktion: a.aktion || null }));
   const alleWahr = gelesen && !aufgaben.length && !stumm.size && ziele.every((x) => x.stand === "erreicht");
   return { profil, rolle: d.def.rolle, glied: d.def.glied || null, glieder: d.def.glieder || (d.def.glied ? [d.def.glied] : []), bedingung: d.def.bedingung || null,
-    regler: d.def.regler === true, gelesen, ziele, stunden, stundenArt, faelle, aktionen, hebel: HEBEL[profil] || [], gewicht: ctx.gewicht || null, alleWahr };
+    regler: d.def.regler === true, gelesen, ziele, stunden, stundenArt, faelle, aktionen, hebel: q1KonzeptAn() ? hebelMitGeste(HEBEL[profil]) : (HEBEL[profil] || []), gewicht: ctx.gewicht || null, alleWahr,
+    ...(M ? { messung: true } : {}) };
+}
+import { hebelMitGeste, zielHebel, zielSollGrund } from "../q1Konzept/aktoren.js";   // Q1 #17 (zwilling:q1_konzept_1213) : le levier vers un geste ; AUS : rien
+/** Q1 #22 (zwilling:q1_konzept_1213) : le refus de poser un Soll (Frist « objektiv ») sur un objectif sans levier. AUS ou autre sorte : null. */
+export function zielOhneHebelGrund(art, element) {
+  if (!q1KonzeptAn() || art !== "objektiv") return null;
+  return zielSollGrund(element, { regelkreise: PROFIL_REGELKREISE, hebel: HEBEL });
 }

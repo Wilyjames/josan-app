@@ -22,7 +22,7 @@ banc `modul-band-1213` (et `modul-verhalten-1213` pour les comportements) ; capt
 | unbest | Planung | Bestätigung | Bestätigungen mit Risiko zuerst; Schichten, die bis Montag nicht halten, werden vorher gemeldet. | `bestaetigung_risiko` | fait sous zwilling:modul_verhalten_1213 | schicht, baustelle | plan | banc + capture |
 | bestaetigungen | Planung | Bestätigung | Bestätigungen mit Risiko zuerst; Schichten, die bis Montag nicht halten, werden vorher gemeldet. | `bestaetigung_akte_risiko` | fait sous zwilling:modul_verhalten_1213 | schicht, baustelle | plan | banc |
 | durchfuehrung | Planung | Durchführung · Zeitbefund | Nur Widersprüche zwischen Plan und Ist; was übereinstimmt, wird gesammelt zur Feststellung vorgeschlagen. Plan, Präsenz und gemeldete Stunden abgeglichen; die Freigabe wird vorgeschlagen, wenn alles übereinstimmt. | `durchfuehrung_abgleich`, `zeitbefund_abgleich` | fait sous zwilling:modul_verhalten_1213 | schicht, baustelle | — | banc + capture |
-| abwesenheiten | Planung | Abwesenheit | Zu jedem Antrag: betroffene Schichten und Stunden, Abdeckung, Optionen. | — | geplant | schicht | plan | banc |
+| abwesenheiten | Planung | Abwesenheit | Zu jedem Antrag: betroffene Schichten und Stunden, Abdeckung, Optionen. | `urlaub_wirkung` | fait sous zwilling:modul_verhalten_1213 | schicht | plan | banc |
 | urlaubverw | Planung | Abwesenheit | Zu jedem Antrag: betroffene Schichten und Stunden, Abdeckung, Optionen. | `urlaub_wirkung` | fait sous zwilling:modul_verhalten_1213 | schicht | plan | banc |
 | antr | Planung | Anträge | Tausch: Qualifikation, Einweisung und Wirkung vor der Entscheidung. Vorschuss: nur der Weg zum richtigen Profil, nie die Rechnung. | `antr_tausch_vorschuss` | fait sous zwilling:modul_verhalten_1213 | schicht | — | banc |
 | wa | Planung | Bestätigung · Planversand | Erinnerung zum richtigen Zeitpunkt, nach den Antwortgewohnheiten. | `bestaetigung_erinnerung` | fait sous zwilling:modul_verhalten_1213 | schicht, baustelle | — | banc |
@@ -74,12 +74,12 @@ banc `modul-band-1213` (et `modul-verhalten-1213` pour les comportements) ; capt
 | qmcockpit | Verwaltung & Konformität | QM | Kontrollen dorthin, wo das Risiko am höchsten ist. | `kontrolle_risiko` | fait sous zwilling:modul_verhalten_1213 | baustelle | — | banc |
 | ueberwachung | Verwaltung & Konformität | Überwachung | Kontrollen dorthin, wo das Risiko am höchsten ist. | `kontrolle_risiko` | fait sous zwilling:modul_verhalten_1213 | baustelle | — | banc |
 | dokumentation | Verwaltung & Konformität | Dokumentation | Nachweise und Leitfäden an ihrem Objekt. | `dokumentation_objekt`, `dokumentation_leitfaeden` (à coder) | geplant | — | — | banc |
-| notation | Verwaltung & Konformität | Notation | Objektive Punkte aus den erfassten Fakten vorgeschlagen. | — | geplant | — | — | banc |
+| notation | Verwaltung & Konformität | Notation | Objektive Punkte aus den erfassten Fakten vorgeschlagen. | `notation_fakten` | fait sous zwilling:modul_verhalten_1213 | — | — | banc |
 | verlauf | Verwaltung & Konformität | Verlauf | Das Gedächtnis des Zwillings: nachspielen, belegen, rückgängig machen. | `verlauf_gedaechtnis`, `verlauf_rueckgaengig` | fait sous zwilling:modul_verhalten_1213 | — | — | banc |
 | speicher | Verwaltung & Konformität | Papierkorb | Das Gedächtnis des Zwillings: nachspielen, belegen, rückgängig machen. | `speicher_belege`, `speicher_rueckgaengig` (à coder) | geplant | — | — | banc |
 | diagnose | Kommunikation & Smart | Diagnose | Die Gesundheit des Zwillings: Frische der Messungen, Fehler, Vorhersage gegen Ist. | `diagnose_gesundheit`, `diagnose_vorhersage` | fait sous zwilling:modul_verhalten_1213 | — | — | banc |
 | cockpit | Leitung | Cockpit | Die Kette der Stunde und ihre Ausnahmen. | `cockpit_stundenkette` | fait sous zwilling:modul_verhalten_1213 | schicht, baustelle | tagesberichte_team | banc |
-| gfcockpit | Leitung | Cockpit | Die Kette der Stunde und ihre Ausnahmen. | — | geplant | schicht, baustelle | tagesberichte_team | banc |
+| gfcockpit | Leitung | Cockpit | Die Kette der Stunde und ihre Ausnahmen. | `gf_kette` | fait sous zwilling:modul_verhalten_1213 et la clé du Leitstand | schicht, baustelle | tagesberichte_team | banc |
 | ziele | Leitung | Ziele | Jedes Ziel mit seinem Ist, gemessen, nie erfasst. | `ziele_ist` | fait sous zwilling:modul_verhalten_1213 | — | — | banc |
 | lage | Zwilling | Lage | vue du Zwilling elle-même — pas de seconde bande | — | — | — | — | banc |
 | entscheidungen | Zwilling | Kompass | vue du Zwilling elle-même — pas de seconde bande | — | — | — | — | banc |

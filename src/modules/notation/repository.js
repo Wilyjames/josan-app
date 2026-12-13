@@ -28,7 +28,7 @@ import {
   // 05.09.2026 — décision n°20 : la ponctualité est une PROPOSITION jugée par
   // un humain. `vorschlagEntscheiden` (l.409) appelait cette porte de logic.js
   // sans que la vague coupée en ait posé l'import.
-  vorschlagEntscheidungFehler, schuldStand,   // AUDIT2-1113 A2-gestes-13
+  vorschlagEntscheidungFehler, schuldStand, deltaFuer,   // AUDIT2-1113 A2-gestes-13 ; deltaFuer : Z1 Q2 6.V4
 } from "./logic.js";
 // 04.09.2026 — R6 : le verrou du mois clos. Une note est DATÉE ; un mois
 // photographié ne se réécrit pas par la bande (règle posée par Proprietaire).
@@ -510,6 +510,34 @@ const kv = {
   },
 
   // ============================================================
+  //  Z1 · Q2 6.V4 (13.12.2026, clé zwilling:q2_konzept_1213) — UN FAIT ENREGISTRÉ DEVIENT UNE PROPOSITION.
+  //  Le même chemin que la ponctualité (décision n°20) : la machine propose, un homme tranche
+  //  (`ereignisEntscheiden`). Seulement les sources objectives du barème que l'écran sait lire
+  //  (zwillingRegler/q2/notationFakten.js) ; une par fait (quelle + refId) ; 0 point = rien ; aucune cloche
+  //  au Mitarbeiter (la note est interne). Appelée seulement par l'écran Notation, sous la clé.
+  // ============================================================
+  async faktVorschlagen({ mitarbeiterId, quelle, refTabelle = null, refId, notiz = "", seit = null } = {}) {
+    if (!mitarbeiterId) throw new Error("Mitarbeiter fehlt");
+    if (!["tankbeleg_fehlt", "dokument_verspaetung"].includes(quelle)) throw new Error("Unbekannte Quelle");
+    if (!clean(refId)) throw new Error("Ohne erfassten Fakt kein Vorschlag");
+    const S = norm(await sGet(NOTATION_KEY, null));
+    const liste = S.notenVorschlaege || [];
+    const da = liste.find((v) => v && v.quelle === quelle && v.refId === refId && v.mitarbeiterId === mitarbeiterId);
+    if (da) return da;
+    if ((S.bewertungEreignisse || []).some((e) => e && e.quelle === quelle && e.refId === refId && e.mitarbeiterId === mitarbeiterId)) return null;
+    const delta = deltaFuer(quelle, S.regeln);
+    if (!delta) return null;
+    const neu = { id: uid(), mitarbeiterId, quelle, delta, refTabelle: refTabelle || null, refId,
+      notiz: clean(notiz) || null, am: seit || null, status: "vorgeschlagen", createdAt: jetzt(),
+      entschiedenAm: null, entschiedenVon: null, begruendung: null, ereignisId: null };
+    await sSet(NOTATION_KEY, { ...S, notenVorschlaege: [...liste, neu] });
+    const offenVorher = liste.filter((v) => v && v.status === "vorgeschlagen").length;
+    await spure({ aktion: "notenvorschlag_erstellt", ref: neu.id, vorher: String(offenVorher), nachher: String(offenVorher + 1),
+      details: { mitarbeiterId, quelle, delta, refId } });
+    return neu;
+  },
+
+  // ============================================================
   //  L'AUTRE MOITIÉ DE LA DÉCISION 20 : LA MAIN QUI TRANCHE.
   //
   //  Même forme que `schuldEntscheiden` (08.08.2026) — un motif obligatoire
@@ -555,11 +583,11 @@ const kv = {
     // emportait aussi les autres points `puenktlichkeit` du même pointage.
     if (v.status === "angenommen" && v.ereignisId)
       await kv.bewertungZuruecknehmen({ mitarbeiterId: v.mitarbeiterId,
-        quelle: "puenktlichkeit", refId: v.refId, ereignisId: v.ereignisId });
+        quelle: v.quelle || "puenktlichkeit", refId: v.refId, ereignisId: v.ereignisId });   // Z1 Q2 6.V4 : la source de la proposition (toutes celles d'hier : puenktlichkeit)
     let ereignisId = null;
     if (entscheidung === "angenommen") {
       const e = await kv.bewertungHinzufuegen({
-        mitarbeiterId: v.mitarbeiterId, quelle: "puenktlichkeit", delta: v.delta,
+        mitarbeiterId: v.mitarbeiterId, quelle: v.quelle || "puenktlichkeit", delta: v.delta,   // Z1 Q2 6.V4 : idem
         refTabelle: v.refTabelle || "checkins", refId: v.refId || null,
         notiz: `${v.notiz} — angenommen: ${clean(begruendung)}`,
         erstelltVon: wer || null, clientRequestId: "vorschlag:" + v.id,   // mod-notation 1111 ② : le geste rejoué (collision sur l'écriture du statut, plus bas) retrouve SON point au lieu d'en poser un second
@@ -1120,6 +1148,7 @@ const _notationRepositoryRoh = {
    *  rejuge (l.441 : un « angenommen » repris avant de trancher autrement).
    *  La décision, elle, se rejuge par le même geste — comme la Schuldfrage. */
   async ereignisEntscheiden(a) { maSperre(); return kv.ereignisEntscheiden(a); },
+  async faktVorschlagen(a) { maSperre(); return kv.faktVorschlagen(a); },   // Z1 Q2 6.V4
   async stellungnahmeSpeichern(a) { maSperre(); return kv.stellungnahmeSpeichern(a); },
   async stellungnahmeAntworten(a) { await eigeneAntwortPruefen(a); return kv.stellungnahmeAntworten(a); },   // R33 E3 : le compte Mitarbeiter ne répond que pour lui-même (antwortIdentitaet.js)
   // 05.09.2026 (ÉCART ABBILDUNG) — la LECTURE ÉTROITE du téléphone : ce que

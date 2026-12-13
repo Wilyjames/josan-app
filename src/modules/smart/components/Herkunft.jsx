@@ -17,7 +17,7 @@
 // ============================================================
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
-import { HERKUNFT_STAND, fehlendeQuellen } from "../../../lib/smart/herkunft.js";
+import { HERKUNFT_STAND, fehlendeQuellen } from "../../../lib/smart/herkunft.js"; import { warumErstesAn } from "../warumErstes.js"; import { HerkunftZeitleiste } from "./WarumErstes.jsx";   // N4 13.12 · ligne 208 (zwilling:warum_erstes_1213, AUS : rien)
 
 /** Le mot de l'état, pour l'œil : mesuré, en partie, pas mesuré. */
 const STAND_WORT = Object.freeze({
@@ -37,7 +37,7 @@ const datumZeit = (iso) => {
 
 const zahlText = (z) => (z === null || z === undefined || !Number.isFinite(Number(z)) ? "—" : String(z));
 
-export default function Herkunft({ herkunft, titel = "", onSimulation = null }) {
+export default function Herkunft({ herkunft, titel = "", onSimulation = null, erstes = null }) {
   const [offen, setOffen] = useState(false);
   if (!herkunft) return null;
   const fehlt = fehlendeQuellen(herkunft);
@@ -95,7 +95,7 @@ export default function Herkunft({ herkunft, titel = "", onSimulation = null }) 
             </ul>
           </section>
 
-          {herkunft.rechnung.length ? (
+          {warumErstesAn() ? <HerkunftZeitleiste herkunft={herkunft} erstes={erstes} /> : null}{herkunft.rechnung.length ? (
             <section className="hk-abschnitt" data-anker="herkunft.rechnung">
               <h4 className="hk-h">{tt("Rechnung")}</h4>
               <ul className="hk-liste">

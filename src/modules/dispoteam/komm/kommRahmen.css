@@ -952,7 +952,7 @@ html[data-komm-voll] .jd-knopf:is(:hover,:focus-visible){opacity:1}
 #komm-maquette.teamapp .km-on-p:hover{background:color-mix(in srgb,var(--ab,var(--st-ok,#2e8b57)) 7%,transparent);transform:translateY(-1px)}
 #komm-maquette.teamapp .km-on-p:focus-visible{outline:2px solid var(--st-ok,#2e8b57);outline-offset:1px}
 #komm-maquette.teamapp .km-on-p .av{position:relative;width:42px;height:42px;font-size:var(--fs-md);font-weight:700;color:#fff;
-  background:linear-gradient(145deg,color-mix(in srgb,var(--ab,var(--akzent)) 74%,#fff),var(--ab,var(--akzent)) 70%,color-mix(in srgb,var(--ab,var(--akzent)) 82%,var(--tm-nacht)));
+  background:linear-gradient(145deg,color-mix(in srgb,var(--ab,var(--akzent)) 90%,var(--tm-nacht)),color-mix(in srgb,var(--ab,var(--akzent)) 76%,var(--tm-nacht)));/* Q10 (13.12) : l initiale blanche (texte, 12,8 px gras) lisait 4,0:1 sur le disque eclairci vers le blanc ; un leger voile de nuit au lieu du blanc : >= 5,4:1 mesure (de jour --ab = --km-av-* de kommRubriken.css, oklch L <= 0,578 ; de nuit une autre regle pose le fond) */
   box-shadow:0 0 0 2px var(--flaeche),0 0 0 4px color-mix(in srgb,var(--ab,var(--akzent)) 45%,transparent),0 8px 16px -10px color-mix(in srgb,var(--ab,var(--akzent)) 80%,transparent)}
 #komm-maquette.teamapp .km-on-n{max-width:58px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--fs-sm);font-weight:550;color:color-mix(in srgb,var(--tm-nacht) 78%,transparent)}
 #komm-maquette.teamapp :is(.km-on-p,.row[data-online]) .av::after{content:"";position:absolute;right:-2px;bottom:-2px;width:12px;height:12px;border-radius:50%;pointer-events:none;
@@ -1478,7 +1478,7 @@ html[data-komm-voll] #komm-maquette.teamapp,html[data-komm-voll] #komm-maquette.
 #komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anf-text{gap:3px}
 #komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anf-text b{font-size:16px;line-height:21px;font-weight:400;color:var(--wa-tx)}
 #komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anf.u .dt-anf-text b{font-weight:500}
-#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anf-text small{font-size:14px;line-height:20px;color:var(--wa-meta)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anf-text small{font-size:14px;line-height:20px;color:var(--wa-meta)}#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anf-text small[data-ton="rot"]{color:var(--st-gefahr);font-weight:600}#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anf-text small[data-ton="orange"]{color:var(--st-warn)}
 #komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anf-frist{padding:2px 10px;background:var(--km-feld);font-size:12px;font-weight:500;color:var(--wa-meta)}
 #komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anf-frist.u{background:color-mix(in srgb,var(--st-gefahr) 10%,transparent);color:color-mix(in srgb,var(--st-gefahr) 82%,var(--wa-tx))}
 #komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anf-detail{gap:10px;padding:0 12px 14px;font-size:14.2px;line-height:19px;color:var(--wa-tx)}
@@ -1893,6 +1893,8 @@ html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp #right .
 /* ① + ⑩ · l'heure et l'aperçu des lignes de la liste (l. 1350-1352, 1384-1385, 1431-1433) */
 #komm-maquette#komm-maquette#komm-maquette.teamapp :is(#clist,#left) .row:is(.row,[aria-current="true"],:hover):not(.unread) :is(.tm,.pv){color:var(--w1-leise)}
 #komm-maquette#komm-maquette#komm-maquette.teamapp :is(#clist,#left) .row:is(.row,[aria-current="true"],:hover).unread .pv{color:var(--w1-leise)}   /* l'aperçu garde le gris du redessin (l. 1350) : seule l'heure porte l'accent des non-lus */
+/* Q10 (13.12) : Team › Anforderungen, de jour — les puces de filtre et les gris de la liste (« 1 von 3 · von dir », la Frist, « Erledigt », « Keine ») étaient en --wa-meta #667781 sur #f6f4ee = 4,22:1 ; même encre que la liste des chats (--w1-leise, ≥ 4,5). Puce active, texte rouge et Frist urgente inchangés. */
+#komm-maquette#komm-maquette#komm-maquette.teamapp :is(.dt-chip:not([aria-pressed="true"]),.dt-anf-text small:not([data-ton]),.dt-anf-frist:not(.u),.dt-anf-erledigt summary,.dt-anforderungen .dt-keine){color:var(--w1-leise)}
 html:not([data-theme=dark]) #komm-maquette#komm-maquette#komm-maquette.teamapp :is(#clist,#left) .row:is(.row,[aria-current="true"],:hover).unread .tm{color:color-mix(in srgb,var(--wa-knopf) 68%,var(--tm-nacht))}
 [data-theme=dark] #komm-maquette#komm-maquette#komm-maquette.teamapp :is(#clist,#left) .row:is(.row,[aria-current="true"],:hover).unread .tm{color:color-mix(in srgb,var(--wa-knopf) 86%,var(--tm-auf-nacht))}
 

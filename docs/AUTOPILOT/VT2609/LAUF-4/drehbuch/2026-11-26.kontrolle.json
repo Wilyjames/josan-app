@@ -3058,7 +3058,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "répéter la même réponse réécrit la même clé schichten[schichtKey] de l'entrée tag_nom : une seule entrée par Schicht, seul l'horodatage ts change",
-     "quelle": "src/modules/bestaetigung/repository.js:195"
+     "quelle": "src/modules/bestaetigung/repository.js:196"
     },
     {
      "porte": "bestaetigungRepository.antwort",
@@ -3068,7 +3068,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "schicht_bestaetigt",
-     "quelle": "src/modules/bestaetigung/repository.js:211"
+     "quelle": "src/modules/bestaetigung/repository.js:212"
     },
     {
      "porte": "bestaetigungRepository.antwort",
@@ -3497,7 +3497,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "répéter la confirmation réécrit les mêmes clés schichten[schichtKey] et l'union gedeckt.schluessel reste sans doublon : une seule entrée par Schicht",
-     "quelle": "src/modules/bestaetigung/repository.js:245"
+     "quelle": "src/modules/bestaetigung/repository.js:246"
     },
     {
      "porte": "bestaetigungRepository.wocheBestaetigen",
@@ -3507,7 +3507,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "woche_bestaetigt",
-     "quelle": "src/modules/bestaetigung/repository.js:230"
+     "quelle": "src/modules/bestaetigung/repository.js:231"
     },
     {
      "porte": "bestaetigungRepository.wocheBestaetigen",
@@ -3894,7 +3894,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "seul le vert bascule et un fall offen (tag|nom|schichtKey) n'est pas recréé : rejouée, la porte n'écrit rien",
-     "quelle": "src/modules/bestaetigung/repository.js:833"
+     "quelle": "src/modules/bestaetigung/repository.js:834"
     },
     {
      "porte": "rueckRepository.abwesenheitAbgleichen",
@@ -3904,7 +3904,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "abwesenheit_abgeglichen",
-     "quelle": "src/modules/bestaetigung/repository.js:850"
+     "quelle": "src/modules/bestaetigung/repository.js:851"
     },
     {
      "porte": "rueckRepository.abwesenheitAbgleichen",
@@ -45101,7 +45101,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur une rangée déjà effacée, la porte relit conf2, ne change rien (geaendert vide) et rend les compteurs à zéro sans écrire ni tracer",
-     "quelle": "src/modules/bestaetigung/repository.js:553"
+     "quelle": "src/modules/bestaetigung/repository.js:554"
     },
     {
      "porte": "bestaetigungRepository.zeileEntfernt",
@@ -45111,7 +45111,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "bestaetigungen_verschoben",
-     "quelle": "src/modules/bestaetigung/repository.js:453"
+     "quelle": "src/modules/bestaetigung/repository.js:454"
     },
     {
      "porte": "bestaetigungRepository.zeileEntfernt",
@@ -45257,7 +45257,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, la porte relit conf2, ne trouve plus la clé et rend sans écrire ; aucune seconde ligne de Verlauf",
-     "quelle": "src/modules/bestaetigung/repository.js:402"
+     "quelle": "src/modules/bestaetigung/repository.js:403"
     },
     {
      "porte": "bestaetigungRepository.zuruecknehmen",
@@ -45267,7 +45267,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "bestaetigung_zurueckgenommen",
-     "quelle": "src/modules/bestaetigung/repository.js:413"
+     "quelle": "src/modules/bestaetigung/repository.js:414"
     },
     {
      "porte": "bestaetigungRepository.zuruecknehmen",

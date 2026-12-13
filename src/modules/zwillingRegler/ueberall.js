@@ -80,7 +80,7 @@ function zielVon(ziele, zeile) {
   return { profile, konten };
 }
 function umleitenEine(n, ziele, ersetzen, mehrere, out) {
-  const zeile = n && typeof n === "object" ? glockeZeile(n.typ) : null;
+  const zeile = n && typeof n === "object" ? glockeZeileQ1(n.typ) : null;   // Q1 #9 : clé AUS = glockeZeile
   const alt = zeile ? bueroAdresse(n.an) : null;
   const z = zeile ? zielVon(ziele, zeile) : null;
   if (!alt || !z || !z.profile.length) { out.push(n); return; }
@@ -155,7 +155,7 @@ export function katalogGlockeAnbringen(repo, { backend = () => "", an = ueberall
   const ein = () => { try { return an() === true; } catch { return false; } };
   const gleich = (lot) => ({ lot, von: lot.map((_, i) => i) });
   const umleiten = async (lot) => {
-    const ids = lot.map((n) => (n && typeof n === "object" ? glockeZeile(n.typ) : null)).filter((z, i) => z && bueroAdresse(lot[i].an));
+    const ids = lot.map((n) => (n && typeof n === "object" ? glockeZeileQ1(n.typ) : null)).filter((z, i) => z && bueroAdresse(lot[i].an));   // Q1 #9 : clé AUS = glockeZeile
     if (!ids.length) return gleich(lot);
     let ziele;
     try { ziele = await zieleLesen(ids, rpc ? { rpc } : {}); } catch { return gleich(lot); }
@@ -201,3 +201,4 @@ export function katalogGlockeAnbringen(repo, { backend = () => "", an = ueberall
   Object.defineProperty(repo, "__katalogUeberall", { value: true, enumerable: false });
   return repo;
 }
+import { glockeZeileQ1 } from "./q1Konzept/glockeAnker.js";   // HF2 Q1 #9 (zwilling:q1_konzept_1213) — import en bas (aucune ligne décalée)

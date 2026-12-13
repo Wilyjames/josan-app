@@ -121,7 +121,7 @@ describe("CLÉ AN (l'état livré) — les écrans de la clé", () => {
     expect(K.kontoFixPerMail({ role: "disposition", email: "probe@x.invalid", mitarbeiter_id: null }, NEU, FICHEN)).toBe(false);
   });
   it("AN · G11 / G7 / C7 / C6 sont branchés sous kontoFixAn() ; aucun « Verknüpfen » Dispo à l'écran", () => {
-    expect(SCHIRM).toContain('{kontoFixAn()&&!verwaist&&nichtVerknuepft(a)&&<span className="fns" data-anker="stammdaten.konto-nicht-verknuepft"');
+    expect(SCHIRM).toContain('{kontoFixAn()&&!verwaist&&(khfAn?appNichtVerknuepft(a,sd.mitarbeiter):nichtVerknuepft(a))&&<span className="fns" data-anker="stammdaten.konto-nicht-verknuepft"');   // Z1 HOTFIX 5 (13.12) : clé verwaltung:konten_hotfix_1213 AUS → nichtVerknuepft(a), comme avant
     expect(SCHIRM).toMatch(/kontoFixAn\(\)\?tt\("„Einladen“ sendet eine E-Mail; die Person legt selbst ihr Passwort fest\. Das Konto hängt an dieser Personalakte \(nicht am Namen\)/);
     expect(SCHIRM).toContain("emailWarnungen(");
     expect(SCHIRM).not.toContain("konto-verknuepfen");

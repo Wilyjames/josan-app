@@ -89,8 +89,10 @@ export function useBestaetigung(week, name, { onLegacy, ausser = null, maId = nu
   );
 
   return useMemo(() => {
-    const refresh = () =>
-      queryClient.invalidateQueries({ queryKey: ["bestaetigung", tag || "?"] });
+    const refresh = () => Promise.all([
+      queryClient.invalidateQueries({ queryKey: ["bestaetigung", tag || "?"] }),
+      queryClient.invalidateQueries({ queryKey: ["zwilling", "verhalten", "conf2"] }),   // rouge-t4 (13.12) : l'image du risque (fix 5, useBestaetigungRisiko) relit les réponses tout de suite ; clé AUS : requête inactive, sans effet (hier : —)
+    ]).then(([r]) => r);
 
     const antworten = async (e, status, grund) => {
       // La règle « après la fin de la Schicht, le MA ne se confirme plus
@@ -205,6 +207,7 @@ export function useUnbestaetigt(week, { waState } = {}) {
     const refresh = () => Promise.all([   // SIM5 (revue O4 ⑥) : attendable — le bouton ne se rouvre qu'après la relecture
       queryClient.invalidateQueries({ queryKey: ["unbestaetigt", tag || "?"] }),
       queryClient.invalidateQueries({ queryKey: ["bestaetigung", tag || "?"] }),
+      queryClient.invalidateQueries({ queryKey: ["zwilling", "verhalten", "conf2"] }),   // rouge-t4 (13.12) : idem (hier : —)
     ]);
     const offeneRueck = daten.rueck.filter((r) => r.st === "offen");
     const offeneFaelle = daten.faelle.filter((f) => f.status === "offen");

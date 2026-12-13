@@ -12,7 +12,7 @@ import ZwillingModulBand from "../../etape5/ZwillingModulBand.jsx";
 const q = new URLSearchParams(location.search);
 setDemo(true);
 if (q.get("dark") === "1") document.documentElement.dataset.theme = "dark";
-_readFromFuerBank({ "smart.verbunden_alle": "ein", ...(q.get("an") === "0" ? {} : { "zwilling:modul_band_1213": "an" }), ...(q.get("prem") === "1" ? { "zwilling:premium_ueberall_1213": "an" } : {}) });   // Z1 D1 : ?prem=1
+_readFromFuerBank({ "smart.verbunden_alle": "ein", ...(q.get("an") === "0" ? {} : { "zwilling:modul_band_1213": "an" }), ...(q.get("prem") === "1" ? { "zwilling:premium_ueberall_1213": "an" } : {}), ...(q.get("sim") === "1" ? { "zwilling:q6_konzept_1213": "an" } : {}) });   // Z1 D1 : ?prem=1 · Q6 l.87 : ?sim=1
 const s = document.createElement("style"); s.textContent = css; document.head.appendChild(s);
 
 const v = q.get("v") || "plan";
@@ -27,13 +27,13 @@ const FAELLE = {
   ],
   unterkunft: [f("u1", { regel: "unterkunft_fehlt", text: "Unterkunft fehlt", ursache: "Für die geplante Schicht ist keine Unterkunft reserviert.", baustelle: "Baustelle Nord", tag: "2026-12-16", anzahl: 2 })],
   lohnmonat: [f("l1", { regel: "monat_nicht_abschliessbar", text: "Monat lässt sich so nicht abschließen", ursache: "Offene Abschlusspunkte ab dem 25.", anzahl: 4 })],
-  material: [],
+  material: q.get("sim") === "1" ? [f("m1", { regel: "material_nicht_bereit", text: "Material nicht bereit", ursache: "Für die Baustelle ist kein Material reserviert.", baustelle: "Baustelle Nord", anzahl: 1 })] : [],
 };
 createRoot(document.getElementById("root")).render(
   <div className="shell">
     <aside className="side no-print" aria-label="Menü (Attrappe)" />
     <main className="main"><div className="content">
-      <ZwillingModulBand view={v} drole="chefin" welt={{}} ansichten={["plan", "unterkunft", "material", "lohnmonat"]} go={() => {}} faelle={FAELLE[v]} jetzt="2026-12-13T08:00:00Z" listeOffen={q.get("liste") === "1" || q.get("warum") === "1"} />
+      <ZwillingModulBand view={v} drole="chefin" welt={{}} ansichten={["plan", "unterkunft", "material", "lohnmonat", ...(q.get("sim") === "1" ? ["zwilling_regler"] : [])]} go={() => {}} faelle={FAELLE[v]} jetzt="2026-12-13T08:00:00Z" listeOffen={q.get("liste") === "1" || q.get("warum") === "1"} />
       <div style={{ height: 240, borderRadius: 14, border: "1px dashed var(--linie)", display: "grid", placeItems: "center", color: "var(--tx-muted)", fontSize: 13 }}>Bildschirm des Moduls</div>
     </div></main>
   </div>,

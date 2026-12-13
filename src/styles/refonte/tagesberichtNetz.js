@@ -19,4 +19,6 @@ export const REFONTE_TAGESBERICHT_NETZ_CSS = `
 [data-theme=dark] .shell .tb-modul[data-design] :is([data-anker="tagesbericht.team.auftraege"],[data-anker="tagesbericht.ablauf"]){--tb3r-sek:var(--tx-muted);--tb3r-sek-fl:var(--flaeche-hoch)}
 .shell .tb-netz-ic{display:inline-block;flex:0 0 auto;vertical-align:-.2em}
 .shell button.tb-hinweis > .tb-netz-ic{margin-inline-end:.35em}
+/* Q10 (13.12) : en sombre, le bouton principal or des écrans Team (« Auftrag senden », Abläufe, Stamm…) prenait --tbd-ink (clair) sur l'or = 1,5:1 ; l'encre de l'or, comme partout (--akzent-tinte). tagesbericht.js est figé à l'octet avant le bloc premium, d'où la règle ici, plus spécifique (0,6,0 > 0,5,0). */
+[data-theme=dark] .tb-modul[data-design] .tb-knopf.tb-knopf-prim.tb-knopf-prim{color:var(--akzent-tinte)}
 `;

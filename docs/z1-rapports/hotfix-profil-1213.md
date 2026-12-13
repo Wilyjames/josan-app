@@ -106,7 +106,7 @@ Base : `origin/z1/zwilling-fusion-1213` fusionnée (323b43e5d2). Migration `2026
 - **Matrice du Regler** : `zwilling_profil_konten` suit la clé (AN : comptes résolus — choisis par la propriétaire, sinon
   profil principal, sinon secondaire hors direction ; AUS : corps d'hier). `zwilling_regler_lesen` n'est **pas réécrite** :
   elle lit `cardinality(zwilling_profil_konten(b))`, dans le corps 090000 comme dans celui de N1 (600300, absent de la
-  fusion) — la matrice suit donc la clé quel que soit le corps posé. Sur les comptes de prod (PGlite) : 65 → 27 comptes ;
+  fusion) — la matrice suit donc la clé quel que soit le corps posé. Sur les comptes de prod (PGlite) : 69 → 27 comptes (rectifié : 69, et non 65 annoncé le 13.12 au matin) ;
   le compte maître est compté une fois (master), le compte direction choisi pour Statistiker y est compté.
 - **Ablauf-Kontrolle** (corps 120000) : ce que je vois = mon profil principal ; Träger personne = son profil principal ;
   « la Leitung voit tout » inchangé.
@@ -118,3 +118,23 @@ Base : `origin/z1/zwilling-fusion-1213` fusionnée (323b43e5d2). Migration `2026
   verte après exclusion de 610000 du monde du banc 121300 ; HF2 complets 57 + 51 — UTC et Europe/Berlin.
 - **Captures** Regler (`?s=regler`) 390/1440/2560 clair/sombre avant/après : aucun débordement. À 2560, la colonne de tête
   de l'écran HF3 est étroite (texte coupé) — mise en page HF3, non touchée ici.
+
+## Revue transversale (13.12) — « profil principal seulement » sur tout ce qui arrive
+
+Migration `20261213670000_zwilling_nur_hauptprofil_glocke.sql` (+ inverse, corps d'hier). Banc
+`hotfix-profil-1213-transversal-pglite.test.js` : garde statique (serveur ≥ 121300 et client) + PGlite sur les 20 comptes
+de prod (somme d'hier **69** — rectifie le « 65 » annoncé plus haut ; clé AN **27**).
+
+| Lot / branche | Distribution par profil trouvée | Suit le Träger ? | Suite |
+|---|---|---|---|
+| Fusion · `glocke_empfaenger` (r35, unique chemin des copies depuis Q7) | « dispo:<profil> » → drole, droles, tout master | non | **corrigé** 670000 sous la clé (profil sans Träger → destinataires d'hier) |
+| Fusion · `zwilling_hauptprofil_konten` (cloches du catalogue, 110000) | drole seul, sans le choix | non (Fuhrpark, Kraftstoff, Unterkunft : personne) | **corrigé** 670000 sous la clé |
+| Fusion · N3 `n3_lv_verbrauch_ticken`, `n3_bg_frist_ticken` | via `glocke_empfaenger` | oui (par 670000) | — |
+| Fusion · concept-reste `zwilling_regler_titulare`, N1 `zwilling_regler_lesen` (600300) | via `zwilling_profil_konten` | oui (610000) | — |
+| Fusion · gardes (`leitstand_garde`, `josan_ja_messen`, `vertretung_setzen`) | `zwilling_konto_profile` en garde de droit | sans objet | — |
+| F5b `z1/f5b-module-1213` (54a96c400a) | panneaux par `drole` (client) | oui | rien |
+| J2 `z1/j2-josan-1213` (e60bcfc76e) | noms de profils de la cloche Krank (texte) ; livraison par `glocke_empfaenger` | oui (par 670000) | rien |
+| N3 `z1/n3-circuits-1213` (9598858cd6) | cloches via `glocke_empfaenger` | oui (par 670000) | rien |
+| Q10, t2 (Q2) | déjà dans la fusion ; aucune distribution par profil | sans objet | — |
+| MESURE `z1/mesure-1213` | branche absente du dépôt au 13.12 | à revoir à son arrivée | le banc transversal rougira si besoin |
+| Client « Meine Schritte » (`ablaufSicht.js`, `rollen`) | drole + droles envoyés | serveur borné au profil actif (034100/034200, clé `zwilling:mein_fokus_1208`) | rien |

@@ -41,19 +41,20 @@ Exceptions nommées à la ligne dans le banc, avec leur raison :
 - `DiagnoseView.jsx` : le journal « FEHLER & BUGS » de la Diagnose (Master seul), dont la fonction est de montrer
   l'erreur JavaScript telle quelle.
 
-### ② Tailles de police hors de l'échelle `--fs-*` — 57 corrections
+### ② Tailles de police hors de l'échelle `--fs-*` — 56 corrections
 
 Le banc `design.schrift-einheitlich` ne voit que `font-size:Npx` : 104 tailles déjà corrigées au lot précédent.
 
 Ici, les formes qu'il ne voyait pas :
-- **54 tailles en `rem`** (absolues, comme le px), converties au palier le plus proche (rem × 16 px, égalité → palier
+- **53 tailles en `rem`** (absolues, comme le px), converties au palier le plus proche (rem × 16 px, égalité → palier
   inférieur) dans :
   - `zwillingMa/ZwillingMaAnsicht.jsx` (17) ;
   - `dispoteam/komm/kommRahmen.css` (12) ;
   - `zwillingRegler/etape6/components/Vorausblick.jsx` (11) ;
   - `…/etape6/components/AblaufKontrolle.jsx` (9) ;
-  - `gemeinsam/BildZuschnitt.jsx` (4) ;
-  - `tagesbericht/components/NetzCockpit.jsx` (1).
+  - `gemeinsam/BildZuschnitt.jsx` (4).
+
+  L'icône du Netz-Cockpit (1.5rem) reste telle quelle (voir les bancs).
 
   Écart au plus 1,4 px.
 - **3 px cachés dans le raccourci `font:`** des bandeaux posés hors de la feuille de l'app : `main.jsx` (bandeau
@@ -80,7 +81,7 @@ ne les juge pas. Le banc empêche désormais un mot anglais d'entrer.
 Kette der Stunde : 4 jeux de clés × 5 mondes (prod, relevé, LN non lu, plan non lu, chargement) × file lue/non lue,
 aucun poison. Les 96 écrans de module : `audit-schirm-rendu` (vert).
 
-## Le banc-garde neuf — `src/__tests__/q9-textes-garde-1213.test.jsx` (10 cas)
+## Le banc-garde neuf — `src/__tests__/q9-textes-garde-1213.test.jsx` (11 cas)
 
 - ① message brut :
   - trois formes : `setX(e.message)`, le détour `const m = e.message …; setX(m)`, et `{e.message}` dans le JSX ;
@@ -92,4 +93,19 @@ aucun poison. Les 96 écrans de module : `audit-schirm-rendu` (vert).
 
 ## Bancs (UTC puis Europe/Berlin)
 
-Voir la fin de ce rapport (complétée après la course).
+- Banc-garde `q9-textes-garde-1213` : **11/11 verts** dans les deux fuseaux.
+- 208 fichiers de bancs : ceux qui citent un fichier touché, plus tous les bancs design, `audit-schirm-rendu`,
+  `i1-fehlerklartext-deckt-die-module`, `r07-nackt-englisch` et HF1. Première course : **2795/2812** dans les deux fuseaux.
+  Les 16 rouges étaient tous dus à un seul changement : l'icône du **Netz-Cockpit** passée de 1.5rem à `var(--fs-3xl)`.
+  Le DOM de cet écran est figé à l'octet par quatre bancs AUS d'autres lots (`zwilling-kette-fusion-1204`,
+  `zwilling-verantwortung-1204`, `zwilling-verteilung-1204`, `netz-vorschlag-eindeutig-1208`). Ce n'est pas un texte :
+  l'icône garde 1.5rem, avec une exception nommée à la ligne (`f84b45906b`). Les quatre bancs repassent au vert
+  (71/71 avec la garde, UTC et Berlin). Recaler leurs empreintes, si on veut aussi cette icône sur l'échelle, appartient
+  à la PORTE.
+- Contrôle large : **les 536 fichiers de bancs à empreinte** du dépôt (md5, « à l'octet », gold), actuel contre la base
+  `d2c5f14db9`, en UTC.
+  - Actuel : 6853 verts, 6 rouges dans 4 fichiers ; base : 6842 verts, 6 rouges.
+  - **Les mêmes 4 fichiers rouges des deux côtés** : `t18-worker-tabellen-pglite`, `a16c-ordre-de-pose-1204-pglite`,
+    `g6-inverse-gardes-1204-pglite`, `concept-reste-1213-aus`. Ils sont déjà rouges sur la fusion, et Q9 n'y est pour
+    rien. Ils sont signalés, pas corrigés ici (hors périmètre « textes »).
+  - **Aucun rouge nouveau.**

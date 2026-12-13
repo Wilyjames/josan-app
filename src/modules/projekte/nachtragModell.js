@@ -75,7 +75,7 @@ export const ntNummer = (code, i) => `NT-${code}-${String(i).padStart(3, "0")}`;
 /** Les paramètres du modèle (défauts du classeur, Parameter D5–D10). Un seuil absent ou invalide prend le défaut. */
 export function modellParameter(p = {}) {
   const z = (k) => (istZahl(p && p[k]) && num(p[k]) >= 0 ? num(p[k]) : MODELL_STANDARD[k]);
-  return { alarm: z("alarm"), warn: z("warn"), ziel: z("ziel"), mwst: z("mwst"), toleranzEur: z("toleranzEur"), nachfassenTage: z("nachfassenTage"),
+  return { alarm: z("alarm"), warn: z("warn"), ziel: z("ziel"), mwst: z("mwst"), toleranzEur: z("toleranzEur"), nachfassenTage: istZahl(p && p.nachfassenTage) && num(p.nachfassenTage) >= 0 ? num(p.nachfassenTage) : q1FristWirkt("relance", "nachtrag", NACHFASSEN_TAGE, { einheit: "tage", ...((p && p.fristPortee) || {}) }),   // Q1 #66 (zwilling:q1_konzept_1213) : projet, puis Frist du Regler, puis 14 ; AUS : z()
     beginn: tagNr(txt(p && p.beginn)) !== null ? txt(p.beginn) : "", ende: tagNr(txt(p && p.ende)) !== null ? txt(p.ende) : "" };
 }
 
@@ -357,7 +357,8 @@ export function nachtragModell(projekt, { nachtraege = [], param = {}, heute = "
 export function modellStand(projekt, daten = {}, { heute = "", lnVerbrauch = null } = {}) {   // lnVerbrauch : ln_stand_massgeblich_1211 (AUS absent)
   const tp = trackerParam(projekt); const w = w6Parameter(projekt || {});
   const t = (projekt && projekt.tracker) || {};
-  const param = { ...tp, auftraggeber: w.auftraggeber, nachfassenTage: t.nachfassenTage };
+  const fp = q1Portee({ projekt: [projekt && projekt.id, projekt && projekt.titel] });   // Q1 #67 (zwilling:q1_konzept_1213) : la Frist du projet ; AUS : {} (aucun champ ajouté)
+  const param = { ...tp, auftraggeber: w.auftraggeber, nachfassenTage: t.nachfassenTage, ...(Object.keys(fp).length ? { fristPortee: fp } : {}) };
   const stand = nachtragModell(trackerProjekt(projekt, { reg: daten.reg || [], zuordnung: daten.zuordnung || {} }, tp), { nachtraege: daten.nachtraege || [], param, heute, ...(lnVerbrauch ? { lnVerbrauch } : {}) });
   return { ...stand, vertrag: { auftraggeber: w.auftraggeber, vergabeNr: w.vergabeNr, massnahme: w.massnahme } };
 }
@@ -395,3 +396,4 @@ export function ntAntragZuNachtrag({ projektId, los, rang = 0, antrag, nachtraeg
     positionen: pos, begruendung: txt(begruendung) || ntNr, ntNr };
 }
 export { STATUS, LN_STATUS };
+import { q1FristWirkt, q1Portee } from "../zwillingRegler/leitstand/fristenWirken.js";   // Z1 HF2 Q1 ② (zwilling:q1_konzept_1213) — import en bas (aucune ligne décalée)

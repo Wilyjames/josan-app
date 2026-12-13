@@ -10,7 +10,7 @@
 //  ③ LA FEUILLE : un seul bloc « M8 design3b », chaque règle sous .tb-modul[data-design], et la règle de chaque planche.
 //  Aucune personne réelle : la démo de la maison (noms inventés, uuid inventés).
 // ============================================================
-import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import { describe, it, expect, vi, beforeEach, afterEach, beforeAll } from "vitest";
 import { createHash } from "node:crypto";
 import { appendFileSync } from "node:fs";
 
@@ -35,7 +35,8 @@ vi.mock("../hooks.js", async (orig) => ({
 import { renderToStaticMarkup } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
 import { demoSpeicherErstellen } from "../demo.js";
-import TagesberichteTeam from "../components/TagesberichteTeam.jsx";
+import TagesberichteTeam, { ablaufVorladen } from "../components/TagesberichteTeam.jsx";
+beforeAll(() => ablaufVorladen());   // Z1 Q11 (13.12) : l'onglet Abläufe est chargé à la demande (faul) ; le banc attend son morceau comme l'utilisateur, puis compare LES MÊMES empreintes
 import { ErfassungsStandAnsicht } from "../components/ErfassungsStand.jsx";
 import { TAGESBERICHT_CSS } from "../../../styles/tagesbericht.js";
 

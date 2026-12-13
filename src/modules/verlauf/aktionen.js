@@ -1192,6 +1192,7 @@ export const AKTION_LABEL = {
   // et son Unterlagenkasten (constat VT2609 n°12). Le code naît avec son
   // libellé : K-1676 ② l'a réclamé le soir même, et il avait raison.
   dokument_angefordert: "Dokument angefordert",
+  anforderung_erfuellt: "Anforderung erfüllt",   // Z1 Q2 6.V2 (13.12) : la pièce reçue ferme la demande (Verwaltung / Datencenter)
   // 30.09.2026 — F2, update 13 du concept (Wortlaut 219) : la décision
   // d'Unterkunft s'enregistre, se reprend avec son motif, et ses seuils de la
   // clause 224 se règlent. Trois codes, trois libellés, cinq langues : sans
@@ -1375,6 +1376,8 @@ export const AKTION_LABEL = {
   sollbesetzung_entfernt_zurueck: "Entfernen der Sollbesetzung rückgängig gemacht",   // T29 (12.11)
   woche_archiviert: "Woche archiviert",   // kraftstoff/repository.js
   zwilling_soll: "Sollwert im Zwilling gesetzt",   // Z1 (13.12) : zwillingRegler/stundenKetteLaden.js (étape 7, geste Soll) — banc k1676 ②
+  zwilling_profil_traeger: "Träger eines Profils im Zwilling gewählt",   // t7 (13.12) : zwillingRegler/traeger.js (HF2, onglet Träger) — banc k1676 ②
+  zwilling_vorhersage_festgehalten: "Vorhersage im Zwilling festgehalten",   // Z1 fusion (13.12) : zwillingRegler/verhalten/vorhersageRepository.js (F5b, festhalten) — banc k1676 ②
   // 23.10.2026 · O1 — DEUX CODES QUE LE DEPOT EMETTAIT SANS LIBELLE, et le
   // journal les montrait donc en code nu (banc k1676 clause ②, rouge du
   // train 3). Ils ne sont PAS a leur place alphabetique : `aus_schicht_behalten`

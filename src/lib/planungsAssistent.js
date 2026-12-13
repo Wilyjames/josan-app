@@ -359,7 +359,7 @@ export const GEWICHT = {
 // personne est deja sur cette Schicht. Faux par defaut, donc inerte tant que
 // personne ne le passe.
 export function kandidatScore(name, ctx = {}, { datum = null, tag = null, funktion = null,
-  adresse = null, gewichte = null, bereitsGeplant = false } = {}) {
+  adresse = null, gewichte = null, bereitsGeplant = false, ohneSatz = false } = {}) {
   const G = gewichte || GEWICHT;
   // `noten` (l ancienne etoile) N EST PLUS LU : D1 l a sortie du score. Le
   // lint l a signale des la bascule — c est la preuve qu elle est reelle et
@@ -393,7 +393,8 @@ export function kandidatScore(name, ctx = {}, { datum = null, tag = null, funkti
     : 0;
   // E2b (décision 43) : le tarif d'un candidat se lit au barème du JOUR qu'on
   // planifie (`datum`), celui que la paie appliquera à cette Schicht.
-  const satz = m ? rateFor(sd, m.id, funktion, datum) : 0;
+  // N3 (n3:q2_reste_1213, Z1 13.12) : `ohneSatz` — aucun tarif lu, `rateFor` n'est pas appelé (faux par défaut : rien ne bouge).
+  const satz = (m && !ohneSatz) ? rateFor(sd, m.id, funktion, datum) : 0;
   // n°321 : les trois cartes ci-dessous sont indexées PAR NOM et remplies
   // depuis le plan ; `name` arrive ici depuis les Stammdaten. Même autorité
   // des deux côtés, sinon la charge du mois, celle de la semaine et
@@ -533,7 +534,7 @@ export function tuerLage(week, tag, ctx = {}, { funktion = null } = {}) {
 /** Le filtre par titre, puis le classement — la part qui ne touche PAS à la
  *  porte. Sortie sur une COPIE : `frei` est désormais partagé entre les deux
  *  classements de `kandidatenBefund`, et `sort` trie en place. */
-function rangliste(frei, ctx, { datum, tag, funktion, adresse, alleZeigen, gewichte }) {
+function rangliste(frei, ctx, { datum, tag, funktion, adresse, alleZeigen, gewichte, ohneSatz = false }) {
   const { sd = {}, qualis = null } = ctx;
   // ----------------------------------------------------------
   //  n°409 — LE TITRE RECULE, IL N'EFFACE PLUS.
@@ -576,7 +577,7 @@ function rangliste(frei, ctx, { datum, tag, funktion, adresse, alleZeigen, gewic
   // personne ne choisit de strategie. C'est la meme precaution qu'a
   // l'introduction du parametre : une option qui change le tri par defaut
   // change des decisions deja prises, sans que personne l'ait demande.
-  const punkte = new Map(frei.map((n) => [n, kandidatScore(n, ctx, { datum, tag, funktion, adresse, gewichte })]));   // 27.10.2026 : chaque score UNE fois (le tri en recalculait deux par comparaison : n·log n appels, mesuré 110–340 ms par rendu)
+  const punkte = new Map(frei.map((n) => [n, kandidatScore(n, ctx, { datum, tag, funktion, adresse, gewichte, ohneSatz })]));   // 27.10.2026 : chaque score UNE fois (le tri en recalculait deux par comparaison : n·log n appels, mesuré 110–340 ms par rendu)
   const sortiert = frei.slice().sort((a, b) => punkte.get(b) - punkte.get(a));
   if (alleZeigen || !funktion) return sortiert;
   // Deux étages, un seul parcours, ordre stable à l'intérieur de chacun. Si
@@ -624,7 +625,7 @@ function arbzgHintanstellen(liste, week, tag, ctx, ziel) {
  *  est un filtre dangereux — et depuis le n°409, un RECUL silencieux l'est
  *  tout autant : personne ne sort de la liste, donc l'écran doit dire pourquoi
  *  un nom se trouve derrière les autres. */
-export function kandidatenBefund(week, tag, ctx = {}, { funktion = null, adresse = null, gewichte = null, ziel = null } = {}) {
+export function kandidatenBefund(week, tag, ctx = {}, { funktion = null, adresse = null, gewichte = null, ziel = null, ohneSatz = false } = {}) {
   // UNE seule interrogation de la porte pour les deux classements. Avant, les
   // deux appels à `freieKandidaten` la refaisaient chacun pour les mêmes 69
   // personnes — et surtout, aucun des deux ne rapportait ce qu'elle avait dit.
@@ -635,7 +636,7 @@ export function kandidatenBefund(week, tag, ctx = {}, { funktion = null, adresse
   // uniquement pour mesurer ce que le filtre avait retiré ; il ne retire plus
   // rien, il reclasse. Le second appel était donc devenu un calcul complet
   // pour une différence toujours nulle.
-  const arbzgR = arbzgHintanstellen(rangliste(lage.frei, ctx, { datum, tag, funktion, adresse, alleZeigen: false, gewichte }), week, tag, ctx, ziel);   // FAUTE-A2-plan-05
+  const arbzgR = arbzgHintanstellen(rangliste(lage.frei, ctx, { datum, tag, funktion, adresse, alleZeigen: false, gewichte, ohneSatz }), week, tag, ctx, ziel);   // FAUTE-A2-plan-05
   const kandidaten = arbzgR.liste;
   const { qualis = null, sd = {} } = ctx;
   const stand = (n) => qualifikationFuer(qualis, n, funktion, datum,

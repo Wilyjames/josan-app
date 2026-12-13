@@ -25,6 +25,7 @@ elles reposent sur le Richtwert de 8 h par Schicht ; absentes quand l'assistant 
 | Statistik (Entscheidungscenter) | `statistikKonstate` | `statistik/components/WirtschaftCockpit.jsx` | profil du domaine + statistiker | Frist de la décision | 0 |
 | Notation | `notationKonstate` | `notation/components/StellungnahmeBereich.jsx` | einsatzleiter | plus ancien + 7 jours | 0 |
 | Projektierung (Besetzungsabgleich) | `projektierungKonstate` | `projektierung/components/SchichtProjektierung.jsx` | einsatzleiter, projektmanager | jour de la Schicht | rôles manquants × durée |
+| Planungsassistent (ligne 8, 13.12) | `planungKonstate` (groupe `planungHerkunft` : un par jour × Kasten, haché) | `einsatzsteuerung/components/AssistentPanel.jsx` (ce que le panneau reçoit déjà ; lecteur seul : rien) | einsatzleiter | jour de la Schicht | non comptées (le panneau ne lit pas l'heure) |
 | Lohn-Prüfassistent | `lohnPruefKonstate` | **non branché** | rôle verantwortlich | — | — |
 
 Jamais de montant ni de nom : identifiants hachés, textes des assistants eux-mêmes (pas le texte libre d'un cas), la
@@ -33,6 +34,14 @@ Notation ne publie que des nombres. Le Lohn-Prüfassistent ne publie que `{ ursa
 `PRUEF_URSACHE` sans toucher au module ; le seul écran qui tient les points est celui de la paie
 (`src/modules/lohn/**`, intouchable) : l'appel `useSinnMelden("lohn_pruefassistent", (p) => lohnPruefKonstate(p, PRUEF_URSACHE), punkte)`
 reste à poser par qui a le droit d'y toucher.
+
+Planungsassistent : seuls les MANQUES partent — fonction ouverte (« Offene Funktion wie sonst besetzen » et « Funktion
+ohne Namen », orange) et Sakra absent (« Sakra wie sonst » et « Kein Sakra im Team », rouge, un seul par Kasten) ; les
+propositions de confort (Stammteam, personne habituelle) ne sont pas des constats. Ni la personne proposée ni le client
+ne partent. Le serveur ferme les faits d'un groupe absents du passage : le groupe est donc UN jour × UN Kasten — publier
+lundi ne ferme jamais mardi. « Kein Stil erkennbar » = rien mesuré : rien ne part, rien ne se ferme. Limite : un manque
+ne se ferme que quand le panneau de ce jour est rouvert (le panneau est le seul endroit qui calcule ces propositions).
+Banc : `src/modules/zwillingZustand/__tests__/planungsassistent-konstate-1213.test.jsx`.
 
 Serveur : `zwilling_daten_filtern` garde en plus `stunden` (nombre 0–100000, arrondi au dixième) et `geschaetzt`.
 

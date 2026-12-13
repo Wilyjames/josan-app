@@ -1,6 +1,4 @@
 {
- "src/legacy/App.jsx": 7,
  "src/modules/einsatzsteuerung/components/WochePruefen.jsx": 1,
- "src/modules/lohn/components/LohnBereich.jsx": 3,
- "src/modules/mitteilungen/MsgsView.jsx": 2
+ "src/modules/lohn/components/LohnBereich.jsx": 3
 }

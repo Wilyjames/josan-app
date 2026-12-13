@@ -167,7 +167,9 @@ describe("③ les objectifs du ch. 11", () => {
     expect(tl.ziele.find((x) => x.id === "ziele_zu")).toMatchObject({ stand: "abweichung", spaet: 1 });
     const st = profilZieleVoll("statistiker", K([]), { heute: "2026-12-14", quellen: { befunde: [{ id: "b", status: "abgeschlossen", wirkung: { satz: "x" } }] } });
     expect(st.ziele.find((x) => x.id === "befund").stand).toBe("erreicht");
-    expect(st.ziele.find((x) => x.id === "wirtschaft")).toMatchObject({ stand: "nicht_messbar", grund: OHNE_QUELLE["statistiker:wirtschaft"] });
+    // lot F2B : la Wirtschaftlichkeit a une source (Baustellen actives sans projet) — non lue ici : « nicht gemessen », jamais « erreicht »
+    expect(st.ziele.find((x) => x.id === "wirtschaft")).toMatchObject({ stand: "nicht_gemessen" });
+    expect(OHNE_QUELLE["statistiker:wirtschaft"]).toBeUndefined();
     const lo = profilZieleVoll("lohn", K([]), { heute: "2026-12-14", quellen: { vorschuss: [{ id: "v", typ: "vorschuss", status: "offen", createdAt: "2026-12-01T09:00:00Z", betrag: 999 }] } });
     expect(lo.ziele.find((x) => x.id === "vorschuss_2t")).toMatchObject({ stand: "abweichung", spaet: 1 });
     expect(JSON.stringify(lo)).not.toContain("999");

@@ -24,6 +24,7 @@
 //  LAUF4_BANC_SCHREIBEN=1 elles s'écrivent sous docs/AUTOPILOT/VT2609/LAUF-4/
 //  (les essais dans BANC-ESSAI/, le Drehbuch au dossier du lauf).
 // ============================================================
+import { tzZurueck } from "./_tz-berlin.js";   // Z1-HF4 (13.12) : EN PREMIER — le banc fixe lui-même Europe/Berlin (le Drehbuch est berlinois), indépendant du TZ du lanceur
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { readFileSync, existsSync, mkdtempSync, rmSync } from "node:fs";
 import { join } from "node:path";
@@ -119,6 +120,7 @@ beforeAll(async () => {
 }, 300000);
 afterAll(() => {
   vi.useRealTimers();
+  tzZurueck();
   try { rmSync(TMP, { recursive: true, force: true }); } catch { /* le dossier temporaire part avec la machine */ }
 });
 

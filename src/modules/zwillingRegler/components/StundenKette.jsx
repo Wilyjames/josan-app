@@ -11,10 +11,11 @@ import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { GLIEDER, STARTWERTE, sollAbleiten, sollJeGlied, frische, frischeText, SOLL_QUELLEN } from "../stundenKette.js";
 import { sollSetzen, refusText, useStundenKetteDaten } from "../stundenKetteLaden.js";
-import { ketteBerechnen, standText, kettePremiumAn } from "../kettePremium/wahrheit.js"; import KettePremium from "../kettePremium/KettePremium.jsx";   // HF1 (13.12) : fix:stundenkette_wahrheit_1213 · zwilling:kette_premium_1213
+import { ketteBerechnen, standText, kettePremiumAn, wahrheitAn } from "../kettePremium/wahrheit.js"; import KettePremium from "../kettePremium/KettePremium.jsx"; import { lvZeileText } from "../kettePremium/lvBeobachter.js"; import VertragListe, { LnFaktenListe } from "../kettePremium/VertragListe.jsx"; import { useMitLnFakten } from "../kettePremium/useLnFakten.js";   // HF1 (13.12) : fix:stundenkette_wahrheit_1213 · zwilling:kette_premium_1213
 import KetteReste, { BedingungenInOrdnung } from "../conceptReste/KetteReste.jsx"; import { conceptResteAn } from "../conceptReste/schalter.js";   // Z1 C16 (13.12) : zwilling:concept_reste_1213 — AUS : rien
 
-export const SK_TITEL = "Kette der Stunde";
+export const SK_TITEL = "Kette der Stunde";   // Q10 (13.12, ordre Z1) : sous fix:stundenkette_wahrheit_1213, la marque « Engpass » prend l'encre de la carte (sombre : 2,25 -> 6,7:1) ; AUS : la feuille d'hier à l'octet
+const zskCss = () => (wahrheitAn() ? CSS.replace(".zsk-marke[data-ton=engpass]{background:var(--tbd-gefahr);border-color:transparent;color:#fff}", ".zsk-marke[data-ton=engpass]{background:var(--tbd-gefahr);border-color:transparent;color:var(--tbd-card,#fff)}") : CSS);
 const fmt = (h) => (h == null ? "—" : `${new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 }).format(h)} h`);
 const pz = (a) => `${new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 }).format(a * 100)} %`;
 const QUELLE_KURZ = Object.freeze({ leitung: "Leitung", vertrag: "Vertrag", fristen: "Fristen", gesamt: "Gesamt-Soll", historie: "Historie", start: "Startwert" });
@@ -110,12 +111,13 @@ function StundenKetteAlt({ daten, faelle = [], heute, jetzt = new Date(), darf =
   const [meldung, setMeldung] = useState(null);
   const [laeuft, setLaeuft] = useState(false);
   const [entwurf, setEntwurf] = useState("");
-  const rechnung = useMemo(() => ketteBerechnen(daten, faelle, heute), [daten, faelle, heute]);   // HF1 : AUS = wochenMessen + ketteSumme + bedingungenMessen, comme hier
+  const mitF = useMitLnFakten(daten);   // ligne 161
+  const rechnung = useMemo(() => ketteBerechnen(mitF, faelle, heute), [mitF, faelle, heute]);   // HF1 : AUS = wochenMessen + ketteSumme + bedingungenMessen, comme hier
   const soll = useMemo(() => sollJeGlieder(daten && daten.soll ? daten.soll.soll : []), [daten]);
 
   const huelle = (kind) => (
     <section className="tb-modul zsk" data-design="ja" data-anker="zwilling.stundenkette" aria-label={tt(SK_TITEL)}>
-      <style>{CSS}</style>
+      <style>{zskCss()}</style>
       <header className="zsk-kopf"><div><h2>{tt(SK_TITEL)}</h2>{kind}</div></header>
     </section>
   );
@@ -139,7 +141,7 @@ function StundenKetteAlt({ daten, faelle = [], heute, jetzt = new Date(), darf =
 
   return (
     <section className="tb-modul zsk" data-design="ja" data-anker="zwilling.stundenkette" aria-label={tt(SK_TITEL)}>
-      <style>{CSS}</style>
+      <style>{zskCss()}</style>
       <header className="zsk-kopf">
         <div>
           <h2>{tt(SK_TITEL)}</h2>
@@ -180,12 +182,28 @@ function StundenKetteAlt({ daten, faelle = [], heute, jetzt = new Date(), darf =
           {sel.gemessen
             ? <p>{tt("Ist")}: <b>{fmt(sel.wirksam)}</b>{sel.quelle ? ` · ${tt("Quelle")}: ${tt(sel.quelle)}` : ""}{sel.nr > 1 ? ` · ${tt("Verlust")}: ${fmt(sel.verlust)}` : ""}</p>
             : <p>{tt("Dieses Glied wird hier noch nicht gemessen — es zählt weder als Verlust noch als erfüllt.")}</p>}
+          {sel.stufen ? (   /* MESURE · ligne 30 : les sous-étapes du LN (clé zwilling:messung_alles_1213) */
+            <>
+              <h4>{tt("LN-Schritte")}</h4>
+              <ul className="zsk-liste" data-anker="zwilling.stundenkette.ln_stufen">{sel.stufen.stufen.map((x) => <li key={x.key} data-stufe={x.key}><span>{tt(x.label)}</span><b>{fmt(x.stunden)}</b></li>)}</ul>
+              <p>{tt("Quelle")}: {tt(sel.stufen.quelle)}</p>
+            </>
+          ) : null}
+          {sel.lvBeobachter ? (   /* MESURE · ligne 20 : l'enveloppe LV estimée dès le plan confirmé (clé zwilling:messung_alles_1213) */
+            <>
+              <h4>{tt("Beobachter — LV-Hülle aus dem bestätigten Plan")}</h4>
+              <ul className="zsk-liste" data-anker="zwilling.stundenkette.lv_beobachter">{sel.lvBeobachter.projekte.slice(0, 8).map((z) => <li key={z.id} data-lv-projekt={z.id}><span title={`${z.titel} — ${lvZeileText(z, fmt)}`}>{z.titel}</span><b>≈ {fmt(z.schaetzungH)} / {fmt(z.lvH)} · {tt("geschätzt")}</b></li>)}</ul>
+              <p>{tt("Eine Schätzung ist keine Messung: sie zählt nicht in Lücke und Engpass.")} {tt("Quelle")}: {tt(sel.lvBeobachter.quelle)}</p>
+            </>
+          ) : null}
           {sel.jeProjekt && sel.jeProjekt.length ? (
             <>
               <h4>{tt("Verlust je Baustelle")}</h4>
               <ul className="zsk-liste">{sel.jeProjekt.slice(0, 8).map((p) => <li key={p.projekt}><span title={p.projekt}>{p.projekt}</span><b>− {fmt(p.verlust)}</b></li>)}</ul>
             </>
           ) : null}
+          <VertragListe g={sel} mehr={kette.mehr || 0} />
+          <LnFaktenListe g={sel} />
           {selSoll ? (
             <>
               <h4>{tt("Soll")}</h4>

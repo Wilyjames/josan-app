@@ -14,7 +14,7 @@
 //  Écran de paie (`schutz: "lohn"`) : seuls le nombre et le libellé des blocages ; aucune personne, aucun objet.
 // ============================================================
 import { entscheidungenFuer, entscheidungRang } from "../../../lib/entscheidungen.js";
-import { modulFuer } from "./modulKarte.js";
+import { modulFuer } from "./modulKarte.js"; import { gemeinsamerSimulator } from "../q6/simAbsicht.js";   // Z1 · Q6 l.87 (13.12)
 import { REGEL_AUSLOESER } from "./regelAusloeser.js";
 import { satzStand } from "../verhalten/register.js";   // fix 5 : « geplant » tant que le comportement n'est pas codé
 
@@ -67,7 +67,7 @@ export function fadenObjekt(e, erlaubt = ["schicht", "baustelle"]) {
 export function simulatorFuer(view, ansichten) {
   const m = modulFuer(view);
   const s = m && m.simulator;
-  return s && Array.isArray(ansichten) && ansichten.includes(s.view) && s.view !== view ? s : null;
+  return (s && Array.isArray(ansichten) && ansichten.includes(s.view) && s.view !== view ? s : null) || gemeinsamerSimulator(m, view, ansichten);   // Q6 l.87 : sinon le simulateur commun (AUS : null, comme hier)
 }
 
 /**

@@ -1,0 +1,35 @@
+MEIN REGELKREIS · VERWALTUNG
+
+Hält die Akten: Personen, Kunden, Baustellen, Nachweise.
+0 h
+nichts überfällig
+Bedingung: Person in Ordnung
+Keine Aktion offen.
+Einige Ziele sind noch nicht gemessen.
+Meine Ziele
+
+Kein Nachweis läuft vor einer geplanten Schicht ab
+
+erreicht
+
+Kein Mitarbeiter „nicht planbar“ wegen unvollständiger Akte
+
+erreicht
+
+Stammdaten vollständig für jede geplante Person
+
+erreicht
+
+Jeder Arbeitsunfall im Verbandbuch bearbeitet
+
+Noch keine Messung seit 01.12.2026 · Quelle: Verbandbuch (bearbeitet)
+
+nicht gemessen
+Danach
+nach freigegebenen Stunden
+Nichts weiter offen.
+Deine Hebel
+Nachweis erneuern
+Mitarbeiter anlegen / ändern
+BG-Unfallanzeige erstattet
+AU-Bescheinigung hochladen

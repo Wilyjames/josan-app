@@ -50,8 +50,10 @@ async function messen(width, height, mobile, theme) {
       const sek = document.querySelector(".kme");
       const liste = document.querySelector('[data-anker="kraftstoff.ma-eingang-liste"]');
       // la page : le panneau juste sous la barre du haut collante
-      window.scrollTo(0, 0);
-      window.scrollTo(0, liste.getBoundingClientRect().top - leiste.getBoundingClientRect().bottom - 8);
+      // Z1-HF4 (13.12) : html{scroll-behavior:smooth} (styles.js) rend window.scrollTo(x, y) ANIMÉ et asynchrone — la mesure qui suit
+      // lisait la page non défilée, ou à mi-course selon la charge (banc instable). behavior:"instant" : la position voulue, tout de suite.
+      window.scrollTo({ top: 0, behavior: "instant" });
+      window.scrollTo({ top: liste.getBoundingClientRect().top - leiste.getBoundingClientRect().bottom - 8, behavior: "instant" });
       // la liste : la 1re carte du 1er groupe glisse SOUS son en-tête collé
       liste.scrollTop = 0;
       const k0 = liste.querySelector(".kme-tag"), z0 = liste.querySelector(".kme-zeile");
@@ -68,7 +70,7 @@ async function messen(width, height, mobile, theme) {
       const ck = kopf ? getComputedStyle(kopf) : null;
       const zeilenFond = getComputedStyle(liste.querySelector(".kme-zeile")).backgroundColor;
       // la page défile : la liste passe sous la barre du haut, qui reste dessus
-      window.scrollTo(0, window.scrollY + lb.top - leiste.getBoundingClientRect().top + 10);
+      window.scrollTo({ top: window.scrollY + lb.top - leiste.getBoundingClientRect().top + 10, behavior: "instant" });
       const bb = leiste.getBoundingClientRect();
       const oben = document.elementFromPoint(bb.left + bb.width / 2, bb.top + bb.height / 2);
       const dok = document.documentElement;

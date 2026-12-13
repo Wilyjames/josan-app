@@ -35,6 +35,14 @@ La carte reste celle d'hier quand elle n'a rien à mettre à droite, ou quand sa
 
 Plus D16, 33 tests, inchangés.
 
+## Les onglets au téléphone (arbitrage Z1, 13.12, revue d'intégration)
+
+- Au téléphone (≤ 640 px ou doigt), refonte/szene.js met la rangée « Heute · Unterhaltung · Aufträge · Favoriten · Verlauf » sur UNE ligne qui défile ; « Verlauf » sortait du cadre.
+- Sous la clé, la rangée passe à la ligne : rien ne défile, chaque onglet est entier, cible ≥ 44 px. À la souris, rien ne change.
+- Une seule feuille (`REITER_CSS`), posée par `reiterUmbruch()` clé allumée, retirée clé éteinte.
+- AssistentFrage.jsx : 0 ligne ajoutée, deux lignes modifiées (l'import, et l'appel juste après `<nav className="ja-reiter" …>`, qui ne rend rien). Toujours 951 lignes.
+- Banc navigateur : `src/modules/assistent/__tests__/integration-josan-reiter-1213-browser.test.jsx` (390 et 360 px, témoin sans la feuille, 1440 px inchangé, la feuille suit la clé).
+
 ## Retour
 
 `read_from` sans la clé (ou ≠ « an »). Rien en base.

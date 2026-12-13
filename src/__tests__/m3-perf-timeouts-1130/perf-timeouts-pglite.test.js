@@ -96,7 +96,7 @@ describe("⓪ la pose de 20261130030000", () => {
       ["dokumente_ablauf_pruefen", true, "v", false, false],
       ["event_log_partitionen_vorbereiten", true, "v", false, false],
     ]);
-    for (const x of r) expect(x.cfg, x.proname).toBe('{"search_path=public, pg_temp"}');
+    for (const x of r) expect(x.cfg, x.proname).toBe(x.proname === "app_state_datei_waisen_berechnen" ? '{"search_path=\\"\\""}' : '{"search_path=public, pg_temp"}');   // Z1 Q7w (13.12) : 20261213750000 vide le search_path (plus strict que « public, pg_temp »)
   });
   it("aucun DELETE, aucun statement_timeout, aucun index, aucun cron dans la migration", () => {
     const ohneKommentar = MIG_SQL.replace(/--[^\n]*/g, "");

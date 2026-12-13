@@ -25,6 +25,9 @@ const txt = (v) => String(v == null ? "" : v).trim();
 /** L'horizon de la Vorschau du Fuhrpark : le seuil « dringend » du module
  *  (30 jours), le même que l'écran « TÜV & Wartung » colore en rouge. */
 export const FUHRPARK_HORIZONT_TAGE = WARTUNG_WARNUNG.dringend;
+/** L'avance qui AGIT (TÜV, Führerschein) — lue ici et par le texte de la règle (entscheidungen.js) : Frist « vorwarnung/fuhrpark »
+ *  sous zwilling:q1_konzept_1213 + zwilling:fristen_wirken_1213, sinon 30 jours (HF2 Q1 #65). */
+export const fuhrparkHorizontTage = () => q1FristWirkt("vorwarnung", "fuhrpark", FUHRPARK_HORIZONT_TAGE, { einheit: "tage", profil: "fuhrpark" });
 
 /**
  *  LE TÜV QUI ARRIVE : chaque véhicule EN SERVICE dont le TÜV est dépassé ou
@@ -33,10 +36,11 @@ export const FUHRPARK_HORIZONT_TAGE = WARTUNG_WARNUNG.dringend;
  *  stillgelegt ne roule pas : il ne fait pas de tâche.
  *  @returns {Array|null}
  */
-export function fahrzeugTuevQuelle({ fahrzeuge = null, jetzt = null } = {}) {
+export function fahrzeugTuevQuelle({ fahrzeuge = null, jetzt = null, weeks = null, mitarbeiter = null, zuordnungen = null } = {}) {
   if (!Array.isArray(fahrzeuge)) return null;
   const now = jetzt instanceof Date && !isNaN(jetzt) ? jetzt : new Date();
   const out = [];
+  const bediente = bedienteSchichten({ weeks, mitarbeiter, zuordnungen, now });   // HF1 ligne C #37 : null = non demandé
   for (const f of fahrzeuge) {
     if (!f || txt(f.status) === "stillgelegt") continue;
     const name = txt(f.kennzeichen) || txt(f.name);
@@ -46,10 +50,34 @@ export function fahrzeugTuevQuelle({ fahrzeuge = null, jetzt = null } = {}) {
     }
     const info = tuevWartungInfo(f.tuevBis, now);
     if (!info) { out.push({ id: txt(f.id), name, stand: "unbekannt", frist: txt(f.tuevBis) }); continue; }
-    if (info.tage > FUHRPARK_HORIZONT_TAGE) continue;
-    out.push({ id: txt(f.id), name, stand: info.stufe, frist: txt(f.tuevBis).slice(0, 10) });
+    if (info.tage > fuhrparkHorizontTage()) continue;   // Q1 #65/#70 (zwilling:q1_konzept_1213) : l'avance réglée ; AUS : 30 j
+    const frist = txt(f.tuevBis).slice(0, 10);
+    out.push({ id: txt(f.id), name, stand: info.stufe, frist,
+      ...(bediente ? { betroffen: (bediente.get(txt(f.id)) || []).filter((b) => b.tag >= frist) } : {}) });   // HF1 #37 : les Schichten conduites avec ce véhicule après son TÜV
   }
   return out;
+}
+
+/** HF1 (13.12, ligne C #37, sous fix:stundenkette_wahrheit_1213 — l'appelant ne passe le plan que clé allumée) : les Schichten
+ *  planifiées de l'horizon, rangées par le véhicule que leur personne tient ce jour-là (Zuordnung du Fuhrpark, la même lecture
+ *  que le permis). Sans plan, sans personnes ou sans Zuordnungen : null (la forme d'hier, sans `betroffen`). */
+function bedienteSchichten({ weeks, mitarbeiter, zuordnungen, now }) {
+  if (!Array.isArray(weeks) || !Array.isArray(mitarbeiter) || !Array.isArray(zuordnungen)) return null;
+  const heute = isoDay(now);
+  const ende = (() => { const d = new Date(`${heute}T12:00:00`); d.setDate(d.getDate() + fuhrparkHorizontTage()); return isoDay(d); })();   // Q1 #65/#70 : le même horizon que la liste
+  const je = new Map();
+  for (const e of allEinsaetze({ weeks })) {
+    if (!geplanteSchicht(e)) continue;
+    const tag = isoDay(dayDate(e.monday, e.tag));
+    if (!tag || tag < heute || tag > ende) continue;
+    const ma = mitarbeiter.find((m) => m && gleicherName(m.name, e.name));
+    const fz = ma && txt(ma.id) ? fahrzeugFuerMitarbeiterAm(zuordnungen, ma.id, tag) : null;
+    if (!fz) continue;
+    const l = je.get(txt(fz)) || [];
+    l.push({ baustelle: txt(e.baustelle), tag, sid: txt(e.sid), name: txt(ma.name) });
+    je.set(txt(fz), l);
+  }
+  return je;
 }
 
 /**
@@ -68,7 +96,7 @@ export function fuehrerscheinQuelle({
     || !fuehrerscheine || typeof fuehrerscheine !== "object") return null;
   const now = jetzt instanceof Date && !isNaN(jetzt) ? jetzt : new Date();
   const heute = isoDay(now);
-  const ende = (() => { const d = new Date(`${heute}T12:00:00`); d.setDate(d.getDate() + FUHRPARK_HORIZONT_TAGE); return isoDay(d); })();
+  const ende = (() => { const d = new Date(`${heute}T12:00:00`); d.setDate(d.getDate() + fuhrparkHorizontTage()); return isoDay(d); })();   // Q1 #65/#70
   const je = new Map();
   for (const e of allEinsaetze({ weeks })) {
     if (!geplanteSchicht(e)) continue;
@@ -89,3 +117,4 @@ export function fuehrerscheinQuelle({
   }
   return [...je.values()];
 }
+import { q1FristWirkt } from "../../modules/zwillingRegler/leitstand/fristenWirken.js";   // Z1 HF2 Q1 ② (zwilling:q1_konzept_1213) — import en bas (aucune ligne décalée)

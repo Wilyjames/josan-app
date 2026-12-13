@@ -15,6 +15,9 @@ import { weltAufbauen, als, KONTEN, code } from "../../../__tests__/team-t2k/_we
 import { migrationsListe, spielen } from "../../../__tests__/bugs947/l15/_pglite-dekor.js";
 
 const MIG = "20261113432240_t01_arbeitsunfall_verbandbuch.sql";
+// t7 (13.12.2026) : 20261213200200_n3_bg_frist (lot N3) s'arrête si les colonnes de 20261130160200 manquent — et 160200 ne
+// pose rien sans la table de MIG. Le monde « sans MIG » laisse donc N3 de côté : c'est le monde de ce banc avant N3.
+const N3 = migrationsListe().includes("20261213200200_n3_bg_frist.sql") ? ["20261213200200_n3_bg_frist.sql"] : [];
 let db, rechteVorher;
 const q = async (sql, p) => (await db.query(sql, p)).rows;
 const schalter = (an) => q(`insert into public.app_config (key, value) values ('read_from', $1::jsonb)
@@ -32,7 +35,7 @@ const RECHTE = "select permission, rolle::text r from public.role_permissions or
 
 beforeAll(async () => {
   expect(migrationsListe()).toContain(MIG);
-  db = await weltAufbauen({ ohne: [MIG] });
+  db = await weltAufbauen({ ohne: [MIG, ...N3] });   // rouge-t4 / t7 (13.12) : 20261213200200 (N3, cloche BG) exige la table de MIG — la base est aussi sans elle
   rechteVorher = await q(RECHTE);
   await spielen(db, MIG);
   await q("update public.profiles set aktiv = true where id = $1", [KONTEN.alt.sub]);   // une Verwaltung active

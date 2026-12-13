@@ -86,7 +86,9 @@ describe("③ historique hebdomadaire", () => {
     const H = helfer(W);
     await H.schalter({ [LS]: "an" });
     const mo = await montagHeute(H);
-    const schreib = (m, g) => H.als("einsatzleiter", "select public.zwilling_kette_woche_schreiben($1::date, $2::jsonb) r", [m, J(g)]);
+    // Z1 Q7b-2 (650100) : l'historique s'écrit par la Leitung ou le serveur ; einsatzleiter (bureau, hors Leitung) : 42501
+    expect(await H.als("einsatzleiter", "select public.zwilling_kette_woche_schreiben($1::date, $2::jsonb) r", [minus(mo, 7), J({ 1: 10 })])).toBe("42501");
+    const schreib = (m, g) => H.als("chefin", "select public.zwilling_kette_woche_schreiben($1::date, $2::jsonb) r", [m, J(g)]);
     expect(await schreib(mo, { 1: 10 })).toBe("22023");                 // semaine en cours : pas close
     expect(await schreib(minus(mo, 3), { 1: 10 })).toBe("22023");       // pas un lundi
     expect(await schreib(minus(mo, 7), { 9: 10 })).toBe("22023");       // maillon inconnu
@@ -120,7 +122,9 @@ describe("⑤ autonomie", () => {
     await H.schalter({ [LS]: "an", "zwilling:regler_1213": "an" });
     const id = (await H.q(`select id from public.zwilling_katalog where art = 'aktion' and modul <> 'lohn' and domaene <> 'geld'
       and id not in (select katalog_id from public.zwilling_anker) and id not in (select katalog_id from public.zwilling_autonomie_messung) limit 1`))[0].id;
-    const melden = (ref, e = "ausgefuehrt", k = "einsatzleiter") => H.als(k, "select public.zwilling_autonomie_melden($1, $2, $3) r", [id, ref, e]);
+    // Z1 Q7b-2 (650100) : la pièce d'autonomie s'écrit par la Leitung ou le serveur ; einsatzleiter : 42501
+    expect(await H.als("einsatzleiter", "select public.zwilling_autonomie_melden($1, 'fall:0', 'ausgefuehrt') r", [id])).toBe("42501");
+    const melden = (ref, e = "ausgefuehrt", k = "chefin") => H.als(k, "select public.zwilling_autonomie_melden($1, $2, $3) r", [id, ref, e]);
     expect(await melden("x", "gut")).toBe("22023");
     expect(await H.als("chefin", "select public.zwilling_autonomie_setzen($1, 3, 'Banc') r", [id])).toBe("23P01");
     const r1 = await melden("fall:1");

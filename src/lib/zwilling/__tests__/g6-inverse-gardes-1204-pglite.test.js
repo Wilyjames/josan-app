@@ -55,7 +55,21 @@ const INT6_NACH = ["20261205101300"];   // D78 : posée juste après 201960, dan
 // M40-P8 (06.12, réponse M10 Q3) : S80 objet stable, posée APRÈS l'int7 (elle redéfinit netz_plan_s80_fakten de 202140). Ajout de liste :
 // absente du monde SANS, inverse jouée avant celles de l'int7, rejouée après ; aucune assertion retirée, aucune borne relevée.
 const INT7_NACH = ["20261206100000", "20261206110300", "20261206120500", "20261207070500", "20261207210500", "20261208000500", "20261208000700", "20261208003400", "20261208010500", "20261208020500", "20261208021000", "20261208021500", "20261208022000", "20261208023000", "20261208034000", "20261208034100"];   // rot-o (11.12, PIN) : + 20261208003400 (exige 202100 de l'int7), 20261208034000 (exige 201990 de l'int6 et 20261207210500) et 20261208034100 (exige 034000 et 210500) — ajout de liste, ordre numérique, comme 8714e20720 ; aucune assertion touchée   // MOTIF train-1208d : + 20261208023000 (lot DP, son inverse en premier, rejouée en dernier) — ajout de liste   // M3-V3 (08.12) : + 20261208000500 et 20261208000700 (garde Lohn + Profil-Verteilung v3, exigent les lots 2 et 3) — ajout de liste ;   // PROFIL (06.12) lot 1 : 20261206120500 (repose ticken et ausfuehren de l'int6) posée après ; son inverse se joue en premier ; ajout de liste   // M40-W2 (06.12) : 20261206110300 (redéfinit deux corps de 200310) posée après ; son inverse se joue en premier ; ajout de liste   // M3-P2 (07.12) lot 2 : + 20261207070500 (repose les corps du lot 1), posée après, son inverse avant — ajout de liste   // M3-NE (08.12) : + 20261208010500 (faits de fin, repose ticken et ausfuehren après 20261207070500 et exige 20261207210500) — ajout de liste
+// N1 (13.12, ordre Z1 « plus aucun rouge ») : posées après le 04.12, elles exigent des aides créées par les 34 (42883 sinon) ; le monde
+// « sans les 34 » les écarte aussi (ajout de liste ; aucune assertion retirée) : 20261213200000 (N3, _mat_js_s / _mat_js_zahl).
+// 20261208034200 redéfinit tagesbericht_mein_zwilling_profil_schritte (de 021500, dans les 34) ; 20261213120000 (Z1 fix 4) redéfinit netz_motor_stufe (int6) ; 610000, 620100, 696400 redéfinissent ses fonctions : défaites d'abord
+// dans la chaîne à rebours, rejouées après. Leurs inverses n'effacent rien (règle) : les fonctions qu'elles CRÉENT restent après la
+// chaîne et n'existent pas dans le monde SANS — ② les écarte (NEU_NACH), et seulement elles.
+const SANS_AUCH = ["20261208034200_zwilling_meine_schritte_profil_aktiv.sql", "20261213120000_zwilling_alle_sinne.sql", "20261213200000_n3_lv_verbrauch_server.sql", "20261213610000_zwilling_nur_hauptprofil_ueberall.sql",
+  "20261213620100_n1_eine_hand_regler_einmal.sql", "20261213696400_n1_alle_sinne_einmal.sql",
+  "20261213122000_rouge_t4_alle_sinne_einmal.sql", "20261213661000_n3_ereignis_start.sql"]   // Z1 fusion : + 122000 (rouge-t4, repose netz_motor_stufe après 120000) et 661000 (N3 A5, repose netz_motor_ereignisse de 200230), présentes sur la fusion — même règle.filter((f) => fs.existsSync(path.join(process.cwd(), "supabase/migrations", f)));
 const POSE_REEL = [...INT5, ...PROD_ZWISCHEN, ...INT6, ...INT6_NACH, ...INT7, ...INT7_NACH];   // M40-I7B : l'int7 après l'int6 ; M40-P8 : puis 20261206100000
+// Z1 HF1 (13.12, « zéro rouge ») : les deux mondes s'arrêtent à la FIN de la pose qu'ils éprouvent (la dernière de POSE_REEL).
+// Des migrations posées bien après (12–13.12) redéfinissent des fonctions de cette pose (20261213120000 : netz_motor_stufe) ou
+// EXIGENT ses objets (20261213200000 : _mat_js_* de 200140, garde 42883 — le monde SANS tombait, les 5 tests étaient sautés).
+// Retirer l'int5 sous elles n'a pas de sens : la chaîne à rebours se joue sur le monde tel qu'il était au bout de la pose. Ces lots
+// ont leurs propres bancs. Aucune assertion retirée, aucune borne changée ; seule la fin du monde du banc est fixée.
+const BIS = () => `${datei([...POSE_REEL].sort().at(-1))}.sql`;
 const TICKEN = "public.material_bestand_ticken(timestamptz)";
 const MD5_200140 = "941feaa8110d330275720c205f29c491";   // corps posé par 20261204200140 (D77 b)
 const R201960 = "20261204201960";   // K1-1 : dans l'ordre réel, son inverse refuse (corps = M12 après 101300⁻¹)
@@ -94,10 +108,10 @@ async function passeRendu() {
 const body = async (f) => (await db.query("select string_agg(p.prosrc, E'\\n--\\n' order by p.oid) s from pg_catalog.pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname = $1", [f])).rows[0].s;
 
 beforeAll(async () => {
-  const w = await weltAufbauen({ ohne: POSE_REEL.map((n) => `${datei(n)}.sql`) });   // le monde SANS les 34 migrations (D77 : et sans 100000)
+  const w = await weltAufbauen({ ohne: [...POSE_REEL.map((n) => `${datei(n)}.sql`), ...SANS_AUCH] });   // N1 (13.12, ordre Z1) : + SANS_AUCH   // le monde SANS les 34 migrations (D77 : et sans 100000)
   sans = await funktionen(w);
   await w.close();
-  db = await weltAufbauen();
+  db = await weltAufbauen({ bis: BIS() });
 }, 3_600_000);
 afterAll(async () => { await db?.close(); });
 
@@ -118,6 +132,7 @@ describe("décision M10 120 : 100050⁻¹, 201900⁻¹, 201910⁻¹ gardés cont
     const vorher = await funktionen(db);
     await db.exec("begin");
     try {
+      for (const f of [...SANS_AUCH].reverse()) await db.exec(lies(`supabase/rollback/${f.replace(/\.sql$/, "")}_inverse.sql`));   // N1 (13.12) : posées après les 34, défaites d'abord (ordre inverse strict)
       for (const n of [...POSE_REEL].reverse()) {   // D77 (a) : 100000⁻¹ entre l'int6 et l'int5
         if (n === R201960) { await refusM12(); continue; }   // K1-1 : 55000 à sa place, rien d'écrit ; le train20 rend ensuite
         if (n === "20261205100000") await passeRendu();   // M3 16:04Z : après 100910⁻¹ et 100200⁻¹, 201960⁻¹ passe (corps = ceux qu'il rend)
@@ -127,8 +142,22 @@ describe("décision M10 120 : 100050⁻¹, 201900⁻¹, 201910⁻¹ gardés cont
         const b = await body(f);
         expect({ f, marke: !!b && marken.some((m) => b.includes(m)) }).toEqual({ f, marke: false });
       }
-      expect(await funktionen(db)).toEqual(sans);   // ② monde SANS, à l'octet (fonctions publiques)
+      // N1 (13.12, ordre Z1) : netz_verteilung_an() est la garde de 200500 (int6) ; 20261213696150 la RE-POSE avec ce corps, mot pour mot
+      // (correctif de 696000). Dans le monde SANS (sans 200500), c'est donc 696150 qui la crée ; dans la chaîne à rebours, 200500⁻¹ l'ôte.
+      // Exigé ici à la place de l'égalité pour cette seule fonction : absente après la chaîne ; dans SANS, le corps de 200500 à l'octet.
+      const nachKette = await funktionen(db);
+      expect(nachKette["netz_verteilung_an()"]).toBeUndefined();
+      const t16 = lies(`supabase/migrations/${datei("20261204200500")}.sql`);
+      const t16Korpus = t16.slice(t16.indexOf("as $$", t16.indexOf("create or replace function public.netz_verteilung_an()")) + 5, t16.indexOf("$$;", t16.indexOf("create or replace function public.netz_verteilung_an()")));
+      expect(sans["netz_verteilung_an()"]?.s).toBe(t16Korpus);
+      const { ["netz_verteilung_an()"]: _t16, ...sansOhneT16 } = sans;
+      const NEU_NACH = new Set(SANS_AUCH.flatMap((f) => [...lies(`supabase/migrations/${f}`).matchAll(/create or replace function public\.([a-z_0-9]+)\(/gi)].map((m) => m[1])));
+      const uebrig = Object.keys(nachKette).filter((k) => !(k in sans));
+      expect(uebrig.filter((k) => !NEU_NACH.has(k.slice(0, k.indexOf("(")))), "restées après la chaîne sans venir de SANS_AUCH").toEqual([]);
+      for (const k of uebrig) delete nachKette[k];
+      expect(nachKette).toEqual(sansOhneT16);   // ② monde SANS, à l'octet (fonctions publiques)
       for (const n of POSE_REEL) await db.exec(mig(n));   // ③ re-aller, dans l'ordre de pose réel (D77)
+      for (const f of SANS_AUCH) await db.exec(lies(`supabase/migrations/${f}`));   // N1 (13.12) : puis rejouées après les 34
       expect(await funktionen(db)).toEqual(vorher);
     } finally { await db.exec("rollback"); }
   }, 1_800_000);

@@ -1513,7 +1513,7 @@ const kv = {
       beschreibung: clean(beschreibung), kosten: null, fotoId: fotoId || null,
       panneStatus: "gemeldet", meldungVon: clean(maName) || null, meldungMaId: maId || null,
       clientRequestId: ruf, createdAt: new Date().toISOString() };
-    await sSet(FUHRPARK_KEY, { ...S, ereignisse: [...S.ereignisse, neu] });
+    await sSet(FUHRPARK_KEY, { ...S, ...(panneWerkstattAn() ? { fahrzeuge: fahrzeugeNachPanne(S.fahrzeuge, fahrzeugId, neu.id) } : {}), ereignisse: [...S.ereignisse, neu] });   // Z1 N3 (13.12) : business:fz_panne_werkstatt_1213 — la panne met le véhicule en Werkstatt (AUS : hier)
     // 03.09.2026 — dette des écritures muettes (n°158) : la panne ouvre un
     // cycle qui finit par une facture à la Leitung. Son PREMIER pas — qui a
     // signalé quoi, sur quelle voiture, quel jour — est ce que la suite citera.
@@ -1602,7 +1602,7 @@ const kv = {
     const neu = { ...alt, ...("kosten" in (patch || {}) && !leer(patch.kosten) ? { kosten: +patch.kosten } : {}),
       ...(patch?.rechnungDateiId ? { rechnungDateiId: patch.rechnungDateiId, rechnungDateiName: patch.rechnungDateiName || null } : {}),
       ...(status ? { panneStatus: status } : {}), ...reparaturFreigabeFelder(patch) };
-    await sSet(FUHRPARK_KEY, { ...S, ereignisse: S.ereignisse.map((e) => (e.id === id ? neu : e)) });
+    await sSet(FUHRPARK_KEY, { ...S, ...(status === "erledigt" && panneWerkstattAn() ? { fahrzeuge: fahrzeugeNachReparatur(S.fahrzeuge, alt.fahrzeugId, alt.id) } : {}), ereignisse: S.ereignisse.map((e) => (e.id === id ? neu : e)) });   // Z1 N3 (13.12) : réparée → de nouveau verfuegbar (si encore en Werkstatt pour CETTE panne)
     const fz = S.fahrzeuge.find((f) => f.id === alt.fahrzeugId);
     const kz = fz ? fz.kennzeichen : alt.fahrzeugId; reparaturFreigabeMelden(fpMelden, neu, kz);
     // 03.09.2026 — dette des écritures muettes (n°158) + Q7. `an_leitung`
@@ -2209,4 +2209,4 @@ function fzGegenteilWeg(fahrzeug, neuMaId, altMaId, bis) {
   try { Promise.resolve(notificationsRepository.zurueckziehenAlle(ids)).catch((e) => console.warn("[fuhrpark] Gegenteil-Glocke", e)); }
   catch (e) { console.warn("[fuhrpark] Gegenteil-Glocke", e); }
 }
-
+import { panneWerkstattAn, fahrzeugeNachPanne, fahrzeugeNachReparatur } from "./panneWerkstatt1213.js";   // Z1 N3 (13.12) — import en bas (aucune ligne citée ne bouge)

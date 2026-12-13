@@ -32,28 +32,28 @@
   },
   "render": {
     "lernen_cockpit": {
-      "md5": "a06a2fe75acce8e02e24aa60c9bfe791",
-      "laenge": 25741
+      "md5": "8b24b07be2592b7fa25b7df1c8361e5e",
+      "laenge": 25818
     },
     "lernen_cockpitNichtGelesen": {
-      "md5": "0317b2091dea9bf848442ce0be73dac0",
-      "laenge": 19475
+      "md5": "640f9e8e5a2a68dcfaf62545b1931a9d",
+      "laenge": 19552
     },
     "lernen_cockpitOhneMessungKey": {
-      "md5": "ee0b0bf3eb55fd280e14f66b662ca811",
-      "laenge": 18479
+      "md5": "0e25c59b9ee5e766832eae4a8f4d06fe",
+      "laenge": 18556
     },
     "lernen_tab": {
-      "md5": "7b10c80493c83afb5390b2fad873d6b4",
-      "laenge": 25802
+      "md5": "083a464894544f115daa5f2bb3894cdc",
+      "laenge": 25879
     },
     "qv2_leitung_tab": {
       "md5": "ce30fd8c889fbac96ba44f64c3fa0aae",
       "laenge": 11697
     },
     "qv2_leitung_cockpit": {
-      "md5": "e707aa0d69b979eae4e11d4e1bdc3e81",
-      "laenge": 24239
+      "md5": "a065784933702d441e327177c190e183",
+      "laenge": 24330
     },
     "qv2_el_schritte": {
       "md5": "ebb7f278e4b8993a86dfbe36434ff6e3",
@@ -79,5 +79,15 @@
       "md5": "d41d8cd98f00b204e9800998ecf8427e",
       "laenge": 0
     }
+  },
+  "nachtrag_1213": {
+    "grund": "Nachtrag rouge-t4 13.12 : seules les empreintes des rendus du Cockpit (NetzCockpit) sont reprises ; la seule difference avec la base, verifiee caractere par caractere, est le lot Q9 2c14212052 (textes visibles, sans cle) : font-size 1.5rem -> var(--fs-3xl). Toutes les autres empreintes restent celles de la base.",
+    "szenen": [
+      "lernen_cockpit",
+      "lernen_cockpitNichtGelesen",
+      "lernen_cockpitOhneMessungKey",
+      "lernen_tab",
+      "qv2_leitung_cockpit"
+    ]
   }
 }

@@ -14,19 +14,22 @@ import { GLIEDER } from "../stundenKette.js";
 import { fristGefunden } from "../leitstand/fristenWirken.js";
 import { anteileAusHistorie, sollJeGliederVoll } from "../leitstand/kette.js";
 import { useLeitstandDaten, leitstandPorten } from "../leitstand/laden.js";
-import { GLIED_PARAMETER } from "../leitstand/ReglerVoll.jsx";
+import { GLIED_PARAMETER } from "../leitstand/ReglerVoll.jsx"; import WeitereStellschrauben from "../leitstand/WeitereStellschrauben.jsx"; import { fristenWirkenAn } from "../leitstand/schalter.js";   // HF1 ligne 12
 import { Held, Teil, Balken, Marke, Trend, Leer, Skelett } from "../premium/leitstandBausteine.jsx";
 import { ZpKette, ZpStatus, ZpErst, ZpAktion } from "../premium/Teile.jsx";
 import { anteil, signiert, NF } from "../premium/zahlen.js";
 import { ReglerHuelle } from "./ZielePremium.jsx";
 import { gliederZiele, gliedTrend, querWirkung, gesamtZiel } from "./modellVoll.js";
+import { q1SollOptionen } from "../q1Konzept/rechnen.js";   // Q1 batch ① (zwilling:q1_konzept_1213) ; AUS : {}
 
+// Q6 l.209 : la même mesure que dans chaque maillon (q6/wirkung.js), dite en une phrase
+const wirktSatz = (w) => `${tt(w.gemessen ? "wirkt auf (gemessen)" : "wirkt auf (angenommen)")} ${w.wirkt.map((x) => tt(GLIEDER[x.nr - 1] ? GLIEDER[x.nr - 1].label : String(x.nr))).join(" → ")}`;
 const QK = Object.freeze({ leitung: "von der Leitung", vertrag: "aus dem Vertrag", fristen: "aus Fristen", gesamt: "aus dem Gesamt-Soll", historie: "bester gehaltener Wert", start: "Startwert" });
 const EINHEIT = Object.freeze({ werktage: ["Werktag", "Werktage"], tage: ["Tag", "Tage"], stunden: ["Stunde", "Stunden"] });
 const wertText = (n, e) => `${NF.format(Number(n))} ${tt((EINHEIT[e] || [e, e])[Number(n) === 1 ? 0 : 1])}`;
 const STAND_TEXT = Object.freeze({ ok: "im Soll", warn: "knapp unter Soll", gefahr: "unter Soll", ungemessen: "nicht gemessen" });
 
-function GliedZeile({ g, offen, setOffen, fristen, zuFrist, still = false, quer = null }) {
+export function GliedZeile({ g, offen, setOffen, fristen, zuFrist, still = false, quer = null, anteile = null }) {   // exportée pour le banc (Q6 l.209)
   const t = gliedTrend(g.verlauf);
   const hebel = GLIED_PARAMETER[g.nr] || [];
   const leer = g.stand === "ungemessen";
@@ -69,9 +72,11 @@ function GliedZeile({ g, offen, setOffen, fristen, zuFrist, still = false, quer 
                 return (
                   <li key={`${p.art}:${p.element}`} data-hebel={`${p.art}:${p.element}`}>
                     <span className="zrv-hebel-text"><b>{tt(p.text)}</b>
-                      <small>{tt("wirkt auf")} {p.wirkt.map((n) => tt(GLIEDER[n - 1].label)).join(" → ")}</small></span>
+                      {q6An() && anteile ? <WirktAuf w={wirkungGemessen(anteile, g.nr, p)} />   /* Q6 l.209 : mesuré sur le Verlauf (AUS : la liste écrite) */
+                        : <small>{tt("wirkt auf")} {p.wirkt.map((n) => tt(GLIEDER[n - 1].label)).join(" → ")}</small>}</span>
                     <span className="zrv-hebel-wert">{f ? <><b>{wertText(f.wert, f.einheit)}</b><small>{tt("eingestellt")}</small></> : <><b>{wertText(p.hier, p.einheit)}</b><small>{tt("Standard")}</small></>}</span>
                     <button type="button" className="zpl-knopf" data-geste="glied-frist" onClick={() => zuFrist({ art: p.art, element: p.element, einheit: p.einheit })}>{tt("Frist einstellen")}</button>
+                    {q6An() ? <HebelRejeu p={p} /> : null}{/* Q6 15.11 : le rejeu serveur — AUS : rien */}
                   </li>
                 );
               })}
@@ -110,7 +115,7 @@ function GesamtKarte({ z, darf, porten, neu }) {
         <div className="zrv-wert">
           <input className="zrv-feld" type="text" inputMode="decimal" value={entwurf} onChange={(e) => setEntwurf(e.target.value.replace(/[^0-9.,]/g, ""))} placeholder={z.erreichbar != null ? NF.format(Math.round(z.erreichbar * 1000) / 10) : tt("Wert")} aria-label={tt("Neues Gesamt-Soll in Prozent")} />
           <span className="zpl-leise">%</span>
-          <button type="button" className="zpl-knopf" data-haupt="" data-geste="gesamt-soll" disabled={laeuft || !gueltig} onClick={setzen}>{tt("Gesamt-Soll setzen")}</button>
+          <button type="button" className="zpl-knopf" data-haupt="" data-geste="gesamt-soll" title={!gueltig ? tt("Bitte einen Wert zwischen 0 und 100 % eingeben.") : undefined} disabled={laeuft || !gueltig} onClick={setzen}>{tt("Gesamt-Soll setzen")}</button>
         </div>
       ) : <p className="zpl-leise">{tt("Nur die Leitung setzt das Gesamt-Soll.")}</p>}
       {meldung ? <p className="zpl-leise" role={meldung.fehler ? "alert" : "status"} {...(meldung.fehler ? { "data-ton": "fehler" } : {})}>{meldung.text}</p> : null}
@@ -123,7 +128,7 @@ export default function GliederPremium({ daten, lesen = null, zuFrist = () => {}
   const { daten: ls, neu } = useLeitstandDaten(heute, { lesen, profil: "regler" });
   const fristen = daten && Array.isArray(daten.fristen) ? daten.fristen : [];
   const anteile = useMemo(() => anteileAusHistorie(ls && ls.historie ? ls.historie.zeilen : []), [ls]);
-  const soll = useMemo(() => sollJeGliederVoll(ls && ls.soll ? ls.soll.soll : [], anteile), [ls, anteile]);
+  const soll = useMemo(() => sollJeGliederVoll(ls && ls.soll ? ls.soll.soll : [], anteile, q1SollOptionen(ls, heute)), [ls, anteile, heute]);   // Q1 #55/195 : rangs 2 et 3 (clé AUS : {})
   const m = useMemo(() => gliederZiele(anteile, soll), [anteile, soll]);
   const gz = useMemo(() => gesamtZiel(anteile, ls && ls.soll ? ls.soll.soll : []), [anteile, ls]);
   const [offen, setOffen] = useState(undefined);
@@ -149,7 +154,7 @@ export default function GliederPremium({ daten, lesen = null, zuFrist = () => {}
         return (
           <section className="zpl-karte zrv-erst" aria-label={tt("Jetzt zuerst")} data-anker="zwilling.regler.glieder.erst">
             <ZpErst titel={tt(p.text)}
-              grund={`${tt("Stärkster Hebel auf")} „${tt(eng.label)}“ · ${tt("gilt")} ${wertText(f ? f.wert : p.hier, f ? f.einheit : p.einheit)}${f ? "" : ` (${tt("Standard")})`} · ${tt("wirkt auf")} ${p.wirkt.map((n) => tt(GLIEDER[n - 1].label)).join(" → ")}`}
+              grund={`${tt("Stärkster Hebel auf")} „${tt(eng.label)}“ · ${tt("gilt")} ${wertText(f ? f.wert : p.hier, f ? f.einheit : p.einheit)}${f ? "" : ` (${tt("Standard")})`} · ${q6An() ? wirktSatz(wirkungGemessen(anteile, eng.nr, p)) : `${tt("wirkt auf")} ${p.wirkt.map((n) => tt(GLIEDER[n - 1].label)).join(" → ")}`}`}
               knopf={<ZpAktion data-geste="glied-erst" onClick={() => zuFrist({ art: p.art, element: p.element, einheit: p.einheit })}>{tt("Frist einstellen")}</ZpAktion>} />
           </section>
         );
@@ -161,13 +166,16 @@ export default function GliederPremium({ daten, lesen = null, zuFrist = () => {}
       </section> : null}
       {gz ? <GesamtKarte z={gz} darf={!!(ls.soll && ls.soll.darf_regeln === true)} porten={porten} neu={neu} /> : null}
       <section className="zpl-karte zrv-liste" aria-label={tt("Glieder")} data-anker="zwilling.regler.glieder">
+        {q6An() ? <style>{EINSTELLEN_CSS}</style> : null}
         <Teil auge="Glieder" titel={tt("Jedes Glied mit seinen Stellschrauben")}
           rechts={<p className="zpl-legende" aria-hidden="true"><span><i className="zpl-b-ist" />{tt("Ist")}</span><span><i className="zpl-l-soll" />{tt("Soll")}</span></p>} />
         <ul className="zrv-glieder">
-          {m.glieder.map((g) => <GliedZeile key={g.nr} g={g} offen={auf === g.nr} setOffen={setOffen} fristen={fristen} zuFrist={zuFrist} still={!m.gemessen} quer={querWirkung(anteile, g.nr)} />)}
+          {m.glieder.map((g) => <GliedZeile key={g.nr} g={g} offen={auf === g.nr} setOffen={setOffen} fristen={fristen} zuFrist={zuFrist} still={!m.gemessen} quer={querWirkung(anteile, g.nr)} anteile={anteile} />)}
         </ul>
         <p className="zpl-leise">{tt("Ist und Soll als Anteil der beauftragten Stunden. Ein Glied antippen: Herkunft des Solls und jede Stellschraube.")}</p>
       </section>
+      {fristenWirkenAn() ? <section className="zpl-karte"><WeitereStellschrauben fristen={fristen} zuFrist={zuFrist} /></section> : null}{/* HF1 ligne 12 (zwilling:fristen_wirken_1213 ; AUS : rien) */}
     </ReglerHuelle>
   );
 }
+import { q6An } from "../q6/schalter.js"; import { wirkungGemessen } from "../q6/wirkung.js"; import { WirktAuf } from "../q6/WirktAuf.jsx"; import { HebelRejeu } from "../q6/HebelRejeu.jsx"; import { EINSTELLEN_CSS } from "../q6/stil.js";   // Z1 · Q6 15.11 (13.12) : durchspielen par le serveur

@@ -45,7 +45,10 @@ describe("PARCOURS 094 · Administrator · QR-Verfolgung · Transferieren (1366 
     await menge.fill("");   // le champ arrive pré-rempli avec tout ce qui est dehors (30)
     await menge.click();
     await page.keyboard.type("2,5", { delay: 20 });
-    await leiste.locator("label", { hasText: "Empfänger" }).locator("select").selectOption({ index: 1 });
+    // 13.12 (Z1, PORTE) : audit-fix d630e07714 a remplacé le <select> « Empfänger » par <JosanWahl> (aucun <select> à l'écran).
+    // Même geste qu'avant (« la 1re personne proposée ») : ouvrir la liste maison, choisir la 1re option active et non vide.
+    await leiste.locator("label", { hasText: "Empfänger" }).locator(".jw-knopf").click();
+    await page.locator("[role=option]:not([disabled])").filter({ hasNotText: "—" }).first().click();
     const frei = leiste.locator("input:not([list]):not([type=file]), textarea");
     for (let i = 0; i < await frei.count(); i++) {
       if (/Menge/.test(await frei.nth(i).evaluate((e) => (e.closest("label") && e.closest("label").innerText) || ""))) continue;

@@ -109,7 +109,7 @@ oder nicht anwendbar. Im Zweifel steht `·`.
 | `qmcockpit` QM | ✓ | ✓ | · | · | · | ✓ | ✓ | · | · | ✓ | · | ½ | 5 |
 | `ueberwachung` Überwachung | ✓ | ✓ | · | · | · | ✓ | ✓ | · | · | ✓ | · | ½ | 5 |
 | `dokumentation` Dokumentation | ✓ | ✓ | · | · | · | ✓ | ✓ | · | · | · | · | ½ | 4 |
-| `notation` Notation | ✓ | ✓ | · | · | · | ✓ | · | · | · | · | · | ½ | 3 |
+| `notation` Notation | ✓ | ✓ | · | · | ✓ | ✓ | · | · | · | ✓ | · | ½ | 5 |
 | `verlauf` Verlauf | ✓ | ✓ | · | · | · | ✓ | · | · | · | ✓ | · | ½ | 4 |
 | `speicher` Papierkorb | ✓ | ✓ | ✓ | · | · | ✓ | · | · | · | · | · | ½ | 4 |
 
@@ -124,7 +124,7 @@ oder nicht anwendbar. Im Zweifel steht `·`.
 | Schirm | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | Σ |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | `cockpit` Cockpit | ✓ | ✓ | · | · | ✓ | ✓ | ✓ | ✓ | · | ✓ | · | ½ | 7 |
-| `gfcockpit` Cockpit | ✓ | ✓ | · | · | · | ✓ | ✓ | · | · | ✓ | · | ½ | 5 |
+| `gfcockpit` Cockpit | ✓ | ✓ | · | · | ✓ | ✓ | ✓ | · | · | ✓ | · | ½ | 6 |
 | `ziele` Ziele | ✓ | ✓ | · | · | · | ✓ | ✓ | · | · | · | · | ½ | 4 |
 
 ### Zwilling
@@ -143,7 +143,7 @@ oder nicht anwendbar. Im Zweifel steht `·`.
 
 ## Summen
 
-63 Schirme mit Bande (die 9 Zwilling-Ansichten ohne Bande zählen hier nicht), 348 belegte Felder.
+63 Schirme mit Bande (die 9 Zwilling-Ansichten ohne Bande zählen hier nicht), 351 belegte Felder.
 
 | Nr. | Fähigkeit | Schirme ✓ |
 |:-:|---|:-:|
@@ -151,16 +151,16 @@ oder nicht anwendbar. Im Zweifel steht `·`.
 | 2 | Verstehen | 63 / 63 |
 | 3 | Ablauf prüfen | 10 / 63 |
 | 4 | Vorhersagen | 27 / 63 |
-| 5 | Auffälliges erkennen | 9 / 63 |
+| 5 | Auffälliges erkennen | 11 / 63 |
 | 6 | Empfehlen | 63 / 63 |
 | 7 | Simulieren | 56 / 63 |
 | 8 | Optimieren | 4 / 63 |
 | 9 | Handeln | 1 / 63 |
-| 10 | Nachvollziehen | 49 / 63 |
+| 10 | Nachvollziehen | 50 / 63 |
 | 11 | Lernen | 3 / 63 |
 | 12 | Antworten & Üben | 0 / 63 (+ 63 ½) |
 
-Schirme mit den wenigsten Fähigkeiten (3): `lohn`, `lohnauto`, `lohnmonat`, `loehne`, `notation`.
+Schirme mit den wenigsten Fähigkeiten (3): `lohn`, `lohnauto`, `lohnmonat`, `loehne`.
 
 ## Legende und Quellen
 
@@ -210,6 +210,7 @@ Schirme mit den wenigsten Fähigkeiten (3): `lohn`, `lohnauto`, `lohnmonat`, `lo
 | `fuhrpark_fahrten_plan` | 5 | fzFahrtenBefund: erfasste Fahrten gegen den Plan, Abweichungen gemeldet | `src/modules/zwillingRegler/verhalten/fuhrparkGeldZwilling.js` | `fzfahrten` |
 | `fuhrpark_kosten_prognose` | 4 | fzKostenBefund: Kosten je Fahrzeug gemessen und vorhergesagt | `src/modules/zwillingRegler/verhalten/fuhrparkGeldZwilling.js` | `fzkosten` |
 | `fuhrpark_plan` | 4, 6 | fuhrparkLage schlägt das Fahrzeug aus dem Plan vor und prüft TÜV, Führerschein und Versicherung gegen die künftigen Schichten | `src/modules/zwillingRegler/verhalten/fuhrparkZwilling.js` | `fzliste`, `fzzuord`, `fzprotokoll`, `fzfuehrerschein`, `fzadac`, `fzwartung`, `fzereignis`, `fzversicherung` |
+| `gf_kette` | 5 | GfKette: der Leitstand im Zahlen-Cockpit — die Kette der Stunde und ihre Ausnahmen, nach Stunden geordnet | `src/modules/zwillingRegler/verhalten/GfKette.jsx` | `gfcockpit` |
 | `kontrolle_risiko` | 6 | kontrollRisikoBefund reiht die Baustellen nach gemessenem Risiko: Kontrolle zuerst dort | `src/modules/zwillingRegler/verhalten/qmZwilling.js` | `qmcockpit`, `ueberwachung` |
 | `kosten_je_baustelle_prognose` | 4 | kostenBefund: Kosten je Einsatztag × geplante Einsatztage | `src/modules/zwillingRegler/verhalten/geldZwilling.js` | `statkosten`, `kosten` |
 | `kosten_zuordnung_vorschlag` | 6 | zuordnungBefund: offene Kosten-Zuordnungen vorgeschlagen | `src/modules/zwillingRegler/verhalten/geldZwilling.js` | `statzuord` |
@@ -224,6 +225,7 @@ Schirme mit den wenigsten Fähigkeiten (3): `lohn`, `lohnauto`, `lohnmonat`, `lo
 | `nachricht_aufgabe` | 6 | anfrageAufgabe schlägt die Aufgabe vor; angelegt wird sie erst auf Klick (keine Autonomiestufe) | `src/modules/zwillingRegler/verhalten/aufgabenZwilling.js` | `msgs` |
 | `nachweis_gegen_plan` | 4 | nachweisBefund: jeder Nachweis gegen den Tag seiner künftigen Schicht, bevor er abläuft | `src/modules/zwillingRegler/verhalten/personalZwilling.js` | `dokumente` |
 | `nk_wirksamkeit` | 5 | wiederkehr: dieselbe Abweichung am selben Objekt nach der gemeldeten Maßnahme wiedergekommen | `src/modules/zwillingRegler/verhalten/qmZwilling.js` | `abweichungen` |
+| `notation_fakten` | 5, 10 | NotationFakten zeigt die offenen und geschlossenen Fakten der Schicht mit Frist und Regel (erste_am, letzte_am, geschlossen_am) | `src/modules/zwillingRegler/verhalten/NotationZwilling.jsx` | `notation` |
 | `periode_prognose` | 4 | periodeBefund: Stunden gemessen und bis zum Ende der Periode aus dem Plan vorhergesagt | `src/modules/zwillingRegler/verhalten/periodeZwilling.js` | `quartal`, `monat` |
 | `plan_abdeckung` | 4 | abdeckungBefund: Abdeckung der nächsten Wochen, Bedarf gegen einsetzbare Personen | `src/modules/zwillingRegler/verhalten/appZwilling.js` | `plan` |
 | `plan_ablauf` | 3 | planAblaufBefund prüft die nächste Woche gegen das Modell (angelegt, besetzt, gesendet, zugesagt): Schritt fehlt; verspätet nur die Zusage nach BESTAETIGUNG_FRIST_H oder der Frist plan_bestaetigt | `src/modules/zwillingRegler/verhalten/planZwilling.js` | `plan` |
@@ -237,7 +239,7 @@ Schirme mit den wenigsten Fähigkeiten (3): `lohn`, `lohnauto`, `lohnmonat`, `lo
 | `tagesbericht_vorbelegt` | 6 | tagesberichtBefund schlägt den Text des Tages vor; übernommen wird er auf Klick | `src/modules/zwillingRegler/verhalten/aufgabenZwilling.js` | `berichte` |
 | `unterkunft_plan` | 5 | unterkunftBefund meldet bezahltes leeres Bett, Buchung ohne Plan und Überbelegung; der Vergleich Unterkunft/Tankgeld ist NICHT diese Regel | `src/modules/zwillingRegler/verhalten/unterkunftZwilling.js` | `unterkunft` |
 | `unterweisung_vor_schicht` | 4 | unterweisungBefund: abgelaufene Unterweisung vor der künftigen Schicht | `src/modules/zwillingRegler/verhalten/personalZwilling.js` | `schulungen` |
-| `urlaub_wirkung` | 6, 7 | urlaubBefund: Schichten und Stunden des Antrags im Plan vor der Entscheidung, mögliche Vertretungen und Optionen | `src/modules/zwillingRegler/verhalten/personalZwilling.js` | `urlaubverw` |
+| `urlaub_wirkung` | 6, 7 | urlaubBefund: Schichten und Stunden des Antrags im Plan vor der Entscheidung, mögliche Vertretungen und Optionen | `src/modules/zwillingRegler/verhalten/personalZwilling.js` | `abwesenheiten`, `urlaubverw` |
 | `verlauf_gedaechtnis` | 10 | verlaufBefund: Spur eines Objekts nachspielen, Einträge ohne Urheber belegen | `src/modules/zwillingRegler/verhalten/gedaechtnisZwilling.js` | `verlauf` |
 | `verlauf_rueckgaengig` | 10 | rueckwegBefund: der Rückweg einer Verlaufsspur (Papierkorb, Rücknahme), mit Rückfrage — keine selbstständige Ausführung | `src/modules/zwillingRegler/verhalten/rueckwegZwilling.js` | `verlauf` |
 | `vorsorge_vor_schicht` | 4 | Fällige Vorsorge gegen den Tag der künftigen Schicht (nur Datum) | `src/modules/zwillingRegler/verhalten/personalZwilling.js` | `medizinisch` |

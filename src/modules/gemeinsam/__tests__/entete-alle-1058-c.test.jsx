@@ -37,6 +37,9 @@ function ohne1058c(rel, s) {
     s = s.replace(/ import \{ enteteVueAn \} from "\.\.\/\.\.\/gemeinsam\/enteteModell\.js";[^\n]*?\*\//, "");
   }
   if (rel.endsWith("Lage.jsx")) {
+    // N4 (13.12, clé zwilling:warum_erstes_1213, ligne 208) : « Seit wann » sur la Herkunft des comptes de la file — pas de 1058-c : retiré (paires exactes).
+    s = s.replace(' import { warumErstesAn, erstesDerDimension, DIM_FILE } from "../warumErstes.js"; import { zustandStand } from "../../zwillingZustand/zustand.js";   // N4 13.12 · ligne 208', "");
+    s = s.replace(" {...(warumErstesAn() && DIM_FILE.includes(d.id) ? { erstes: () => erstesDerDimension(d.id, (zustandStand() || {}).fakten) } : {})} />", " />");
     s = s.replace(/import \{ enteteVueAn \} from "\.\.\/\.\.\/gemeinsam\/enteteModell\.js";[^\n]*\n/, "");
     s = s.replace('{enteteVueAn("lage") ? null : <><header ', "<header ").replace("</header></>}", "</header>");
     // audit modC (08.12, acb10eb60a) : « Wartet auf dein Ja » n'ouvre l'assistant que s'il est au menu vivant — pas de 1058-c : retiré aussi (paires exactes).

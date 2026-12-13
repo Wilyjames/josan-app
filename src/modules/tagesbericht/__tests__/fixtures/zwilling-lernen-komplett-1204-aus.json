@@ -72,20 +72,21 @@
       "laenge": 853
     },
     "cockpitLernen": {
-      "md5": "a06a2fe75acce8e02e24aa60c9bfe791",
-      "laenge": 25741
+      "md5": "8b24b07be2592b7fa25b7df1c8361e5e",
+      "laenge": 25818
     },
     "cockpitLernenNichtGelesen": {
-      "md5": "0317b2091dea9bf848442ce0be73dac0",
-      "laenge": 19475
+      "md5": "640f9e8e5a2a68dcfaf62545b1931a9d",
+      "laenge": 19552
     },
     "cockpitEntlastung": {
-      "md5": "81c99880a894a8edde402d98fcaaf521",
-      "laenge": 26594
+      "md5": "0c35aee4406fd42c312fed7783117efd",
+      "laenge": 26671
     },
     "tabLernen": {
-      "md5": "7b10c80493c83afb5390b2fad873d6b4",
-      "laenge": 25802
+      "md5": "083a464894544f115daa5f2bb3894cdc",
+      "laenge": 25879
     }
-  }
+  },
+  "regelt_1213_q9": "13.12.2026 (t7, décision Z1) : regelé pour Q9 2c14212052 (« 57 tailles hors échelle sur --fs-* ») — dans NetzCockpit.jsx l'icône des lignes passe de font-size:1.5rem à var(--fs-3xl), rien d'autre. Preuve : cette seule ligne retirée (arbre jetable), le banc est vert sur l'ancienne empreinte. Scènes regelées (md5 avant → après) : cockpitLernen a06a2fe7… → 8b24b07b… ; cockpitLernenNichtGelesen 0317b209… → 640f9e8e… ; cockpitEntlastung 81c99880… → 0c35aee4… ; tabLernen 7b10c804… → 083a4648…. Les autres scènes : inchangées."
 }

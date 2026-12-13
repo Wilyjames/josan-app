@@ -273,7 +273,10 @@ export const REGLER_CSS = `
 
 /* — FRISTEN — */
 .zrv-fristen-raster{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--tbd-s5);align-items:start;min-width:0}
-@container zpl (min-width:1000px){.zrv-fristen-raster{grid-template-columns:minmax(0,1.7fr) minmax(380px,1fr);grid-template-rows:auto 1fr}.zrv-fristen-raster>.zpl-held{grid-column:2;grid-row:1}.zrv-fristen-raster>.zrv-form{grid-column:2;grid-row:2}.zrv-fristen-raster>[data-anker="zwilling.regler.fristen"]{grid-column:1;grid-row:1/span 2}}
+@container zpl (min-width:1000px){.zrv-fristen-raster{grid-template-columns:minmax(0,1.7fr) minmax(380px,1fr);grid-template-rows:auto 1fr}.zrv-fristen-raster>.zpl-held{grid-column:2;grid-row:1}.zrv-fristen-raster>.zrv-form{grid-column:2;grid-row:2}.zrv-fristen-raster>[data-anker="zwilling.regler.fristen"]{grid-column:1;grid-row:1/span 2}}@container zpl (min-width:1000px){.zrv-fristen-raster>.zpl-held{grid-template-columns:minmax(0,1fr);align-items:start;gap:var(--tbd-s4)}.zrv-fristen-raster>.zpl-held .zpl-held-zahl{align-items:flex-start;text-align:left;min-width:0}}/* Q10 : la colonne de droite (380-725 px) gardait 12rem au chiffre et 90 px au titre à 1440 (« eingesteIlt » coupé) — empilé comme Autonomie/Übersicht */
+/* Revue d'intégration 13.12 : dans la colonne de droite (380–400 px), le Held suivait la largeur de TOUTE la page (container zpl ≥ 760 px) :
+   texte et chiffre côte à côte, le chiffre à 12rem, le titre à ~90 px (« Standa-rd. »). Dans cette colonne, il s'empile toujours. */
+@container zpl (min-width:1000px){.zrv-fristen-raster>.zpl-held{grid-template-columns:minmax(0,1fr);gap:var(--tbd-s3)}.zrv-fristen-raster>.zpl-held>.zpl-held-zahl{align-items:flex-start;text-align:left;min-width:0}}
 .zrv-fristen{display:flex;flex-direction:column;gap:var(--tbd-s2);margin:0;padding:0;list-style:none}
 .zrv-frist{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:var(--tbd-s2) var(--tbd-s4);padding:var(--tbd-s3) var(--tbd-s4);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-l);background:var(--tbd-card);min-width:0}
 .zrv-frist[data-eigen]{border-left:4px solid var(--tbd-gold)}

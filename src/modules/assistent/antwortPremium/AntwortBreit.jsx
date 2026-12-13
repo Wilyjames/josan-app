@@ -60,6 +60,32 @@ export function breitStilEinsetzen() {
   } catch { /* sans feuille : la colonne d'hier */ }
 }
 
+// Arbitrage Z1 (13.12, revue d'intégration) : au téléphone (≤ 640 px ou doigt), la rangée des onglets de Josan
+// (Heute · Unterhaltung · Aufträge · Favoriten · Verlauf) ne défile plus à l'horizontale — refonte/szene.js la met sur
+// UNE ligne qui défile, et « Verlauf » sortait du cadre. Sous la clé, elle passe à la ligne ; chaque onglet garde ses
+// 44 px de cible et son texte entier. Clé éteinte : aucune feuille (retirée si elle était posée), la rangée d'hier.
+export const REITER_CSS = `
+@media (max-width:640px),(pointer:coarse){
+  :root .shell .content .ja-reiter[data-anker="assistent.reiter"][data-anker],.ja-reiter[data-anker="assistent.reiter"][data-anker]{flex-wrap:wrap;overflow-x:visible;column-gap:var(--sp-4);row-gap:0;max-width:100%}
+  :root .shell .content .ja-reiter[data-anker="assistent.reiter"][data-anker]>.ja-reit,.ja-reiter[data-anker="assistent.reiter"][data-anker]>.ja-reit{flex:0 0 auto;min-height:var(--tap,44px);white-space:nowrap}
+}
+`;
+const REITER_ID = "jab-reiter-1213";
+/** Pose (clé allumée) ou retire (clé éteinte) la feuille de la rangée des onglets ; ne rend rien. */
+export function reiterUmbruch() {
+  try {
+    if (typeof document === "undefined") return null;
+    const da = document.getElementById(REITER_ID);
+    if (!antwortBreitAn()) { if (da) da.remove(); return null; }
+    if (da) return null;
+    const s = document.createElement("style");
+    s.id = REITER_ID;
+    s.textContent = REITER_CSS;
+    document.head.appendChild(s);
+  } catch { /* sans feuille : la rangée d'hier */ }
+  return null;
+}
+
 /**
  *  Range la carte rendue par `Standard` (un <article>) en tête + deux colonnes. `null` si la carte n'a pas la forme
  *  attendue, ou s'il n'y a rien à mettre à droite (la carte d'hier suffit).

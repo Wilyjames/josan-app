@@ -188,7 +188,7 @@ export const ZP_CSS = `
 .zp-umschalter button[aria-pressed=true]{background:var(--tinte);color:var(--flaeche)}
 .zp-umschalter button:focus-visible{outline:2px solid var(--akzent);outline-offset:2px}
 @media(pointer:coarse){.zp-umschalter button{min-height:44px}}
-@container zp (max-width:560px){.zp-umschalter{display:flex;flex-wrap:nowrap;width:100%}.zp-umschalter button{flex:1 1 0;min-width:0;padding:0 6px;white-space:normal;line-height:1.2}}
+@container zp (max-width:560px){.zp-umschalter{display:flex;flex-wrap:nowrap;width:100%}.zp-umschalter button{flex:1 1 0;min-width:0;padding:0 6px;white-space:normal;line-height:1.2;hyphens:auto;overflow-wrap:anywhere}}
 .zp-raster[data-drei]{grid-template-columns:minmax(0,1fr)}
 @container zp (min-width:860px){.zp-raster[data-drei]{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.zp-raster[data-drei]>:nth-child(3){grid-column:1/-1}}
 @container zp (min-width:1500px){.zp-raster[data-drei]{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr)}.zp-raster[data-drei]>:nth-child(3){grid-column:auto}}

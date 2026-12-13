@@ -8,10 +8,10 @@
 //  Styles propres (préfixe zcr-), jetons de l'app, clair et sombre, 390 à 1440 px.
 // ============================================================
 import { useEffect, useMemo, useState } from "react";
-import { StoerungMelden } from "./ReglerReste.jsx";
+import { StoerungMelden } from "./StoerungMelden.jsx";   // Z1-HF4 (13.12) : plus ReglerReste.jsx (cycle d'import)
 import { tt } from "../../../i18n.js";
 import { warumLebendig, zeitDe } from "./warum.js";
-import { fadenObjekte, objektFaden, FADEN_ART } from "./faden.js";
+import { fadenObjekte, objektFaden, FADEN_ART } from "./faden.js"; import { useObjektVerlaufSpur, mitVerlaufSpur } from "../q2rest/objektVerlauf.js";   // Z1 N3 (13.12) ligne 339 (1) : n3:q2_reste_1213 — AUS : rien
 import { berlinTag } from "../../../lib/dates.js";
 
 export const ZCR_CSS = `
@@ -149,11 +149,11 @@ export function ObjektFadenPanel({ faden, go = null }) {
 /** Les boutons du fil (Schicht, Person, Projekt) sous un fait de la bande. */
 export function FadenKnoepfe({ e, schutz = null, schichten = null, faelle = null, fakten = null, heute = "", go = null, offenStart = null }) {
   const objekte = fadenObjekte(e, { schutz });
-  const [offen, setOffen] = useState(offenStart);
+  const [offen, setOffen] = useState(offenStart); const spur = useObjektVerlaufSpur(objekte.find((x) => x.art === offen) || null, schichten, { uebersetzen: tt });   // Z1 N3 339 (1) : AUS → null
   const faden = useMemo(() => {
     const o = objekte.find((x) => x.art === offen);
-    return o ? objektFaden(o, { schichten, faelle, fakten, heute }) : null;
-  }, [offen, schichten, faelle, fakten, heute, e]); // eslint-disable-line react-hooks/exhaustive-deps
+    return o ? mitVerlaufSpur(objektFaden(o, { schichten, faelle, fakten, heute }), spur) : null;
+  }, [offen, schichten, faelle, fakten, heute, e, spur]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!objekte.length) return null;
   return (
     <div className="zcr-faden" data-geste="faden">
