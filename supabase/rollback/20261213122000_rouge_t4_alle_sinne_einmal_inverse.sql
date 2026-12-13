@@ -1,5 +1,5 @@
 -- =============================================================================
--- INVERSE de 20261213700000_rouge_t4_alle_sinne_einmal.sql — JAMAIS JOUÉ D'OFFICE (acte à la main).
+-- INVERSE de 20261213122000_rouge_t4_alle_sinne_einmal.sql — JAMAIS JOUÉ D'OFFICE (acte à la main).
 -- Rend netz_motor_stufe au corps de 20261213120000 (lecture de la clé à chaque élément) et netz_schutz_cache au corps de
 -- 20261202000480. N'EFFACE RIEN : la fonction
 -- zwilling_alle_sinne_tx() reste (elle ne lit que la clé, n'écrit aucune donnée, n'est appelée par personne après l'inverse).
