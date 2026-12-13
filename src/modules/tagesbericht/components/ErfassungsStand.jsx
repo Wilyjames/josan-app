@@ -187,7 +187,7 @@ export function ErfassungsStandAnsicht({ art = "woche", onArt = () => {}, stand 
 /** @param {{ heute?: string, konto?: { id?: string, email?: string, name?: string }|null, start?: string, bandMelden?: boolean }} props
  *  `heute` et `start` servent aux bancs ; `konto` = le compte connecté (l'expéditeur du message Team) ;
  *  `bandMelden` (défaut true) : false = n'annonce rien à la bande (onglet d'un autre écran), ligne de titre en repli. */
-export default function ErfassungsStand({ heute: heuteVorgabe, konto = null, start = "woche", bandMelden = true } = {}) {
+export default function ErfassungsStand({ heute: heuteVorgabe, konto = null, start = "woche", bandMelden = true, onLage = null } = {}) {   // HF4 (13.12) : onLage, la Lage premium (clé zwilling:digzw_premium_1213 ; absent : rien)
   const heute = heuteVorgabe || heuteIso();
   const [art, setArt] = useState(STAND_ZEITRAEUME.some((z) => z.key === start) ? start : "woche");
   const [konten, setKonten] = useState(null);
@@ -206,6 +206,12 @@ export default function ErfassungsStand({ heute: heuteVorgabe, konto = null, sta
   const { stand, laedt, fehler } = useStand(p.von, p.bis);
   const { erinnern, vermerken, laeuft } = useErinnern();
   const namen = useMemo(() => namenAusKonten(konten), [konten]);
+  useEffect(() => {   // HF4 : la Lage premium lit ce que l'écran montre (même période, même liste) ; sans onLage : rien
+    if (typeof onLage !== "function") return;
+    const z = STAND_ZEITRAEUME.find((x) => x.key === art);
+    onLage({ ...(fehler || !stand ? {} : standListe(stand, namen)), laedt: !!laedt && !stand, fehler: fehler ? (fehler.fehler || String(fehler)) : null,
+      zeitraum: z ? tt(standZeitraumLabel(z, tagesberichtStandSiebenAn(), standVormonat(heute, tagesberichtStandMonatAn()))) : "" });
+  }, [onLage, stand, laedt, fehler, namen, art, heute]);
   let ich = (konto && konto.id) || null;
   if (!ich) { try { ich = kontoAktuell() || null; } catch { ich = null; } }
 
@@ -228,6 +234,6 @@ export default function ErfassungsStand({ heute: heuteVorgabe, konto = null, sta
     <ErfassungsStandAnsicht art={art} onArt={(x) => { setArt(x); setVorschau(null); setMeldung(null); }}
       stand={stand} laedt={laedt} fehler={fehler} namen={namen} ich={ich} vorschau={vorschau}
       onVorschau={(id) => { setMeldung(null); setVorschau(id); }} onSenden={senden} onAbbrechen={() => setVorschau(null)}
-      onNachtragen={nachtragen} laeuft={laeuft} meldung={meldung} bandAn={bandAn} vormonat={standVormonat(heute, tagesberichtStandMonatAn())} /* M9 (01.12) : + vormonat (hier : sans) */ />
+      onNachtragen={nachtragen} laeuft={laeuft} meldung={meldung} bandAn={bandAn || typeof onLage === "function" /* HF4 : la Lage premium porte le titre */} vormonat={standVormonat(heute, tagesberichtStandMonatAn())} /* M9 (01.12) : + vormonat (hier : sans) */ />
   );
 }

@@ -12,7 +12,7 @@ import { planungRepository, wochenLesen } from "../../data/repositories/planung.
 import { weekEinsaetze } from "../../lib/woche.js";
 import { dayDate, today0 } from "../../lib/dates.js";
 import { clean, gleicherName } from "../../lib/format.js"; import { baustellenAdresse } from "../../lib/baustellen-adresse.js";
-import { kraftstoffRepository, kraftstoffKorrektur, kraftstoffAusnahme } from "./repository.js";
+import { kraftstoffRepository, kraftstoffKorrektur, kraftstoffAusnahme, FUELREQ_KEY } from "./repository.js"; import { leseFehlerFuer } from "../../lib/leseFehler.js";   // Z1 audit-fix 13.12 : Leitstand lu / non lu (modèle fuhrpark/hooks.js leseFehler)
 import { schichtWaehlbar, schichtWochenImFenster, schichtAuswahl } from "./logic.js";
 // Bloc 17 : « une Tank-Anfrage ne peut être créée que pour une Schicht
 // CONFIRMÉE » — l'état Bestätigung voyage avec chaque Schicht proposée.
@@ -170,7 +170,7 @@ export function useLeitstand({ enabled = true, bearbeiter, rolle = null, schreib
     enabled: !!enabled,
   });
   const daten = q.data || { anfragen: [], bewegungen: [], konten: {}, chats: [], rueckzahlungen: [],
-    lohnabzuege: [], belegverluste: [] };
+    lohnabzuege: [], belegverluste: [] }; const lf = leseFehlerFuer(FUELREQ_KEY);   // Z1 audit-fix 13.12 : `sGet` ne jette pas — lecture tombée sans anfragen = pas « 0 offen »
 
   return useMemo(() => {
     const refresh = () => {
@@ -202,8 +202,8 @@ export function useLeitstand({ enabled = true, bearbeiter, rolle = null, schreib
       refresh();
       return r;
     };
-    return {
-      laedt: q.isLoading,
+    const fehler = (!!q.isError && q.data === undefined) || (!!lf && !(daten.anfragen || []).length); return {
+      laedt: q.isLoading, fehler, gelesen: !!q.isSuccess && !fehler, erneut: () => q.refetch().then(() => {}, () => {}),   // Z1 audit-fix 13.12 : « gelesen » ≠ « leer »
       anfragen: daten.anfragen,
       bewegungen: daten.bewegungen,
       konten: daten.konten,
@@ -283,7 +283,7 @@ export function useLeitstand({ enabled = true, bearbeiter, rolle = null, schreib
       tankbelegWiederherstellen: revision((a) => kraftstoffRepository.tankbelegWiederherstellen(a)),
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [q.data, q.isLoading, bearbeiter, rolle, schreibRechte]);
+  }, [q.data, q.isLoading, q.isSuccess, q.isError, q.refetch, lf, bearbeiter, rolle, schreibRechte]);
 }
 
 /** Badge de la sidebar Dispo : anfragen eingereicht + Belege zu prüfen. */

@@ -77,6 +77,8 @@ function ohne1058c(rel, s) {
     s = s.replace(/\n\n\/\/ M3 c3ox \(29\.11\) : un instant SANS fuseau[^\n]*\nfunction c3oxUtc\(x\) \{[^\n]*\}\n$/, "\n");
   }
   if (rel.endsWith("ProjektierungBereich.jsx")) {
+    // Z1 audit-fix 13.12 (audit B MOYEN) : liste non lue → la kennzahl dit « — » — pas de 1058-c : retiré aussi (paire exacte).
+    s = s.replace('kennzahl={{ wert: listeNichtGelesen ? "—" : liste.length, label: "Projektierungen" }}   /* Z1 audit-fix 13.12 : liste non lue → « — », pas « 0 » */', 'kennzahl={{ wert: liste.length, label: "Projektierungen" }}');
     s = s.replace(' import { enteteVueAn, useModulBandMelden } from "../../gemeinsam/enteteModell.js";   /* n°1058-c · ui:entete_alle_1123 */', "");
     s = s.replace(/\n {2}\/\/ n°1058-c · ui:entete_alle_1123 \(AUS[^]*?\} : null\);/, "");
     s = s.replace('{bandAn ? null : <ModulKopf anker="projektierung"', '<ModulKopf anker="projektierung"').replace("]} />}", "]} />");

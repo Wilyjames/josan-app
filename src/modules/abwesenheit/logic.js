@@ -15,7 +15,7 @@
 // 05.09.2026 · S23 (confirmation KONF2) — `istTagesDatum` est LE juge de forme
 // des jours de la maison ; la porte des absences ne s'en écrit pas un second,
 // elle l'appelle.
-import { isoDay, dateLabel, istTagesDatum, berlinDatum, berlinTag, berlinTageDiff } from "../../lib/dates.js"; import { namensSchluessel } from "../../lib/format.js";   // audit ba-16 MA-05 : UNE règle de nom (celle de la liste du MA)
+import { isoDay, dateLabel, istTagesDatum, berlinDatum, berlinTag, berlinTageDiff } from "../../lib/dates.js"; import { namensSchluessel } from "../../lib/format.js"; import { N3_SCHALTER, n3An } from "../../lib/business1213.js";   // audit ba-16 MA-05 : UNE règle de nom (celle de la liste du MA) ; Z1 N3 (13.12) : la clé des priorités
 // 02.09.2026, agents — « Le bandeau des absences dit “Urlaub” là où la paie dit
 // “Krank” » : le barème « un jour porte UNE catégorie » existe déjà, et il ne
 // doit en exister QU'UN — celui du Nachweis (n°111, n°235, « Krank statt
@@ -410,7 +410,7 @@ export function krankOhneAU(antraege, heute = new Date()) {
         return Number.isFinite(d) ? d : 0;
       };
       const tage = Math.max(0, tageDiff(tag(a.von), h));
-      const stufe = [...AU_MAHN_STUFEN].reverse().find((s) => tage >= s.tage) || null;
+      const stufe0 = [...AU_MAHN_STUFEN].reverse().find((s) => tage >= s.tage) || null; const stufe = stufe0 && stufe0.prioritaet === "normal" && n3An(N3_SCHALTER.prioritaet) ? { ...stufe0, prioritaet: "wichtig" } : stufe0;   // Z1 N3 (13.12) : fix:glocke_prioritaet_zusage_au_1213 — le 1er rappel (J+3) compte (AUS : l'étage d'hier, le même objet)
       // Tant que l'arrêt court (ou finit aujourd'hui), rien n'est clos.
       const tageNachEnde = tageDiff(bis, h);
       const abgeschlossen = tageNachEnde > AU_ABSCHLUSS_TAGE;

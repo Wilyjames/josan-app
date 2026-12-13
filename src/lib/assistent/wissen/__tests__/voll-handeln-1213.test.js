@@ -167,13 +167,16 @@ describe("③ des réponses de domaine aux gestes", () => {
 });
 
 describe("④ « Was wäre wenn » : la chaîne en heures et le simulateur commun", () => {
-  it("lit un profil ou une Baustelle ; une personne reste à FACH.SIMULATION", () => {
+  // J3 (13.12) : l'ordre de la propriétaire veut les heures d'une personne nommée qui fait défaut — la personne n'est plus
+  // laissée à FACH.SIMULATION sous la clé (sauf sans la vue « plan ») ; voir j3-josan-voll.test.js.
+  it("lit un profil, une Baustelle ou une personne (J3) ; sans la vue plan, la personne reste à FACH.SIMULATION", () => {
     const w = welt();
     expect(szenarioErkennen("Was wäre, wenn die Einsatzleitung ausfällt?", w)).toEqual({ art: "profil", profil: "einsatzleiter" });
     expect(szenarioErkennen("Was wäre wenn Bahnhof Muster stoppt?", w)).toEqual({ art: "baustelle", baustelle: "Bahnhof Muster" });
-    expect(szenarioErkennen("Was wäre, wenn Max Muster ausfällt?", w)).toBeNull();
+    expect(szenarioErkennen("Was wäre, wenn Max Muster ausfällt?", w)).toEqual({ art: "person", person: "Max Muster" });
     expect(szenarioErkennen("Die Einsatzleitung fällt aus", w)).toBeNull();
-    expect(frageStellen("Was wäre, wenn Max Muster ausfällt?", CHEFIN, w).frage).toBe("simulation");
+    expect(frageStellen("Was wäre, wenn Max Muster ausfällt?", CHEFIN, w).frage).toBe("wissen:zwilling_szenario");
+    expect(frageStellen("Was wäre, wenn Max Muster ausfällt?", { drole: null, person: { name: "Muster Anna", maId: "m3" } }, w).frage).toBe("simulation");
   });
   it("un profil : les heures de ses maillons, puis la lecture du simulateur et le geste « Als Szenario speichern »", async () => {
     const w = welt();
@@ -214,11 +217,13 @@ describe("④ « Was wäre wenn » : la chaîne en heures et le simulateur commu
     expect(e2.antwort.zeilen.at(-1).text).toBe("Gemeinsamer Simulator: Der Regler ist gerade ausgeschaltet.");
     expect(e2.antwort.auftraege).toBeUndefined();
   });
-  it("une Baustelle : les heures du plan qui tombent, sans geste d'enregistrement", () => {
+  // J3 (13.12) : le simulateur commun connaît désormais « baustelle_stopp » — la limite d'hier (« noch keine Baustellen »,
+  // pas d'enregistrement) est levée par l'ordre ; le détail est dans j3-josan-voll.test.js.
+  it("une Baustelle : les heures du plan qui tombent, puis le simulateur commun (baustelle_stopp)", () => {
     const e = frageStellen("Was wäre wenn Gleis Beispiel stoppt?", CHEFIN, welt());
     expect(e.antwort.kopf).toMatch(/^Stopp Gleis Beispiel: [\d,]+ Std\. der Kette der Stunde fallen/);
-    expect(e.antwort.grenze).toMatch(/noch keine Baustellen/);
-    expect(e.antwort.szenario).toBeUndefined();
+    expect(e.antwort.grenze).toMatch(/nur als Übung/);
+    expect(e.antwort.szenario).toMatchObject({ art: "baustelle_stopp", rechnen: true });
   });
   it("profilStunden : les heures arrivées au maillon d'avant", () => {
     const k = { glieder: [{ nr: 1, profil: "projektmanager", gemessen: true, wirksam: 40 }, { nr: 2, profil: "einsatzleiter", label: "Geplant", gemessen: true, wirksam: 30 }] };

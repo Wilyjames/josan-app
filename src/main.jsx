@@ -43,7 +43,7 @@ if (IST_STAGING && typeof document !== "undefined") {
     "max-width:calc(100vw - 16px)", "box-sizing:border-box",
     `background:rgba(${AMBER_RGB.join(",")},.88)`, "border:1px solid rgba(255,255,255,.38)",
     "border-radius:999px", "box-shadow:0 2px 8px rgba(19,26,38,.16)",
-    "color:#fff", "font:700 10px/16px system-ui,sans-serif", "padding:2px 7px",
+    "color:#fff", "font:700 var(--fs-xxs,10px)/16px system-ui,sans-serif", "padding:2px 7px",
     "letter-spacing:.04em", "pointer-events:none", "user-select:none", "opacity:.78",
   ].join(";"));
   const poser = () => document.body && document.body.appendChild(b);

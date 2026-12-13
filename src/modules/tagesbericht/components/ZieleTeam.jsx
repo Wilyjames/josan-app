@@ -12,7 +12,7 @@
 //  Aucun tri, rang, couleur ni comparaison entre personnes ; aucun export par personne.
 // ============================================================
 import DatumFeld from "../../../components/DatumFeld.jsx";   // la date de la maison (agenten-datumfeld ③), jamais un input nu
-import { useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { DiktatFuer } from "./DiktatKnopf.jsx";   // F4b : le micro en ligne (clé tagesbericht:diktat_online ; éteinte : rien)
 import { heuteIso } from "../../../lib/dates.js";
@@ -225,7 +225,7 @@ function EntwicklungszielForm({ personen, heute, schreiben }) {
 /**
  * @param {{ heute:string, namen?:Record<string,string> }} props — namen : profil_id → nom (liste des comptes, lecture seule).
  */
-export default function ZieleTeam({ heute: heuteProp, namen = {} }) {
+export default function ZieleTeam({ heute: heuteProp, namen = {}, onLage = null }) {   // HF4 (13.12) : onLage (absent : rien)
   const heute = heuteProp || heuteIso();   // audit-schirm-rendu : sans prop, le jour de Berlin (jamais une chute)
   const [anker, setAnker] = useState(heute);
   const q = quartalVon(anker) || quartalVon(heute);
@@ -244,6 +244,7 @@ export default function ZieleTeam({ heute: heuteProp, namen = {} }) {
   const liste = (daten && Array.isArray(daten.ziele)) ? daten.ziele : [];
   const funktionsziele = liste.filter((z) => z.art === "funktion").sort((a, b) => pos(a.funktion_id) - pos(b.funktion_id) || String(a.titel).localeCompare(String(b.titel), "de"));
   const entwicklung = liste.filter((z) => z.art === "person");
+  useEffect(() => { if (typeof onLage === "function") onLage({ quartal: q.label, funktionsziele: ((daten && daten.ziele) || []).filter((z) => z.art === "funktion"), funktionen, entwicklung: ((daten && daten.ziele) || []).filter((z) => z.art === "person"), laedt: !!laedt && !daten, fehler: fehler ? (fehler.fehler || String(fehler)) : null }); }, [onLage, q.label, daten, funktionen, laedt, fehler]);   // HF4
   const jaugeVon = (id) => ((jauge && jauge.ziele) || []).find((x) => x.ziel_id === id) || null;
   const fName = (id) => (funktionen.find((f) => f.id === id) || {}).name || id;
 
