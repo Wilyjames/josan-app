@@ -12,7 +12,7 @@
 //    · ueberwachung  — Überwachung der zugewiesenen Aufgaben (Organisation)
 // ============================================================
 import { useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import FilterSuche from "../../suche/FilterSuche.jsx";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { KoordZwillingPanel } from "../../zwillingRegler/verhalten/QmZwilling.jsx";   /* Z1 F5b (13.12) : clé zwilling:modul_verhalten_1213 (AUS : rien) */
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { isoDay, dateLabel, berlinZeit } from "../../../lib/dates.js";
@@ -1840,13 +1840,13 @@ export default function TeamleiterBereich({ view, toast, akteur = "teamleiter", 
   if (ko.laedt) return <KoordSkelett />;
 
   switch (view) {
-    case "todosall":     return <AlleAufgaben ko={ko} toast={toast} akteur={akteur} startRolle={todosRolle} />;
+    case "todosall":     return <><KoordZwillingPanel view="todosall" ko={ko} welt={welt} profil={akteur} /><AlleAufgaben ko={ko} toast={toast} akteur={akteur} startRolle={todosRolle} /></>;
     case "ziele":        return <ZieleTab ko={ko} toast={toast} akteur={akteur} mitarbeiter={mitarbeiter || []} />;
-    case "ueberwachung": return <UeberwachungTab ko={ko} toast={toast} akteur={akteur}
+    case "ueberwachung": return <><KoordZwillingPanel view="ueberwachung" ko={ko} welt={welt} profil={akteur} nks={nkQ.data === undefined || nkQ.isError ? null : nkQ.data} goto={goto} istErreichbar={istErreichbar} /><UeberwachungTab ko={ko} toast={toast} akteur={akteur}
       istErreichbar={istErreichbar} welt={welt} goto={goto}
-      onAbteilung={(r) => { setTodosRolle(r); goto("todosall"); }} />;
+      onAbteilung={(r) => { setTodosRolle(r); goto("todosall"); }} /></>;
     case "koord":
-    default:             return <KoordCockpit ko={ko} kz={kz} welt={welt} istErreichbar={istErreichbar} goto={goto} toast={toast} akteur={akteur} person={person} />;
+    default:             return <><KoordZwillingPanel view="koord" ko={ko} welt={welt} profil={akteur} /><KoordCockpit ko={ko} kz={kz} welt={welt} istErreichbar={istErreichbar} goto={goto} toast={toast} akteur={akteur} person={person} /></>;
   }
 }
 

@@ -27,9 +27,9 @@ banc `modul-band-1213` (et `modul-verhalten-1213` pour les comportements) ; capt
 | antr | Planung | Anträge | Tausch: Qualifikation, Einweisung und Wirkung vor der Entscheidung. Vorschuss: nur der Weg zum richtigen Profil, nie die Rechnung. | — | geplant | schicht | — | banc |
 | wa | Planung | Bestätigung · Planversand | Erinnerung zum richtigen Zeitpunkt, nach den Antwortgewohnheiten. | `bestaetigung_erinnerung` | fait sous zwilling:modul_verhalten_1213 | schicht, baustelle | — | banc |
 | msgs | Planung | Dispoteam | Eine Nachricht wird eine Aufgabe an ihrem Objekt; offene Anfragen nach Wirkung gereiht. | — | geplant | schicht, baustelle | — | banc |
-| koord | Abläufe & Koordination | Koordination | Aufgaben entstehen aus einer Abweichung und schließen sich zur Abnahme vor, wenn sie verschwunden ist. | — | geplant | schicht, baustelle | tagesberichte_team | banc |
+| koord | Abläufe & Koordination | Koordination | Aufgaben entstehen aus einer Abweichung und schließen sich zur Abnahme vor, wenn sie verschwunden ist. | `aufgabe_abweichung` | fait sous zwilling:modul_verhalten_1213 | schicht, baustelle | tagesberichte_team | banc |
 | todos | Abläufe & Koordination | Aufgaben | Aufgaben entstehen aus einer Abweichung, hängen an ihrem Objekt und werden nach Wirkung gereiht. | — | geplant | schicht, baustelle | — | banc |
-| todosall | Abläufe & Koordination | Aufgaben | Aufgaben entstehen aus einer Abweichung, hängen an ihrem Objekt und werden nach Wirkung gereiht. | — | geplant | schicht, baustelle | — | banc |
+| todosall | Abläufe & Koordination | Aufgaben | Aufgaben entstehen aus einer Abweichung, hängen an ihrem Objekt und werden nach Wirkung gereiht. | `aufgaben_wirkung` | fait sous zwilling:modul_verhalten_1213 | schicht, baustelle | — | banc |
 | berichte | Abläufe & Koordination | Berichte | Kritische Berichte mit ihrer Ursachenkette; der Tagesbericht ist mit dem vorbelegt, was wirklich getan wurde. | — | geplant | schicht, baustelle | — | banc |
 | ln | LN & Projekte | Leistungsnachweise | LN aus Plan und Durchführung vorbereitet, vor dem Versand geprüft, Rücklauf vorhergesagt. | `ln_vorbereitet_geprueft` | fait sous zwilling:modul_verhalten_1213 | schicht, baustelle | — | banc |
 | postfach | LN & Projekte | LN-Postfach | Erwartete LN, die noch nicht da sind, mit dem richtigen Zeitpunkt zum Nachfassen. | `ln_postfach_erwartet` | fait sous zwilling:modul_verhalten_1213 | schicht, baustelle | — | banc |
@@ -69,10 +69,10 @@ banc `modul-band-1213` (et `modul-verhalten-1213` pour les comportements) ; capt
 | psakleidung | Verwaltung & Konformität | PSA | Fehlende Ausrüstung als Bedingung vor der Schicht. | — | geplant | — | — | banc |
 | medizinisch | Verwaltung & Konformität | Vorsorge | Fällige Vorsorge vor der Schicht — ohne Gesundheitsangaben in der Bande. | — | geplant | — | — | banc |
 | datencenter | Verwaltung & Konformität | Datencenter | Ein eingegangenes Dokument hängt sich an sein Objekt und schließt die passende Anfrage. | — | geplant | — | — | banc |
-| auditmappe | Verwaltung & Konformität | Audit | Eine Nichtkonformität ist mit ihrer Ursache in der Kette verbunden. | — | geplant | baustelle | — | banc |
-| abweichungen | Verwaltung & Konformität | Abweichungen | Die Wirksamkeit einer Maßnahme wird gemessen: ist die Abweichung wiedergekommen? | — | geplant | baustelle | — | banc |
-| qmcockpit | Verwaltung & Konformität | QM | Kontrollen dorthin, wo das Risiko am höchsten ist. | — | geplant | baustelle | — | banc |
-| ueberwachung | Verwaltung & Konformität | Überwachung | Kontrollen dorthin, wo das Risiko am höchsten ist. | — | geplant | baustelle | — | banc |
+| auditmappe | Verwaltung & Konformität | Audit | Eine Nichtkonformität ist mit ihrer Ursache in der Kette verbunden. | `mappe_ursache` | fait sous zwilling:modul_verhalten_1213 | baustelle | — | banc |
+| abweichungen | Verwaltung & Konformität | Abweichungen | Die Wirksamkeit einer Maßnahme wird gemessen: ist die Abweichung wiedergekommen? | `nk_wirksamkeit` | fait sous zwilling:modul_verhalten_1213 | baustelle | — | banc |
+| qmcockpit | Verwaltung & Konformität | QM | Kontrollen dorthin, wo das Risiko am höchsten ist. | `kontrolle_risiko` | fait sous zwilling:modul_verhalten_1213 | baustelle | — | banc |
+| ueberwachung | Verwaltung & Konformität | Überwachung | Kontrollen dorthin, wo das Risiko am höchsten ist. | `kontrolle_risiko` | fait sous zwilling:modul_verhalten_1213 | baustelle | — | banc |
 | dokumentation | Verwaltung & Konformität | Dokumentation | Nachweise und Leitfäden an ihrem Objekt. | — | geplant | — | — | banc |
 | notation | Verwaltung & Konformität | Notation | Objektive Punkte aus den erfassten Fakten vorgeschlagen. | — | geplant | — | — | banc |
 | verlauf | Verwaltung & Konformität | Verlauf | Das Gedächtnis des Zwillings: nachspielen, belegen, rückgängig machen. | — | geplant | — | — | banc |

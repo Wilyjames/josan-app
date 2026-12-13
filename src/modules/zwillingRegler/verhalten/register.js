@@ -29,6 +29,11 @@ export const VERHALTEN = Object.freeze({
   projektierung_bedarf: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/projekteZwilling.js", montiert: ["src/modules/projektierung/components/ProjektierungBereich.jsx"], text: "Bedarf an Personen, Funktionen und Material aus dem gelesenen Sicherungsplan, gegen die Vorplanung" }),
   kraftstoff_plan: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/kraftstoffZwilling.js", montiert: ["src/modules/kraftstoff/components/KraftstoffLeitstand.jsx", "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx"], text: "Anfrage und Tankbeleg gegen die geplante Fahrt, Verbrauch gegen das Fahrzeug, geprüfte Belege gesammelt an Lexoffice — Betrag nur im Kraftstoff-Leitstand und in der eigenen Anfrage" }),
   periode_prognose: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/periodeZwilling.js", montiert: ["src/legacy/App.jsx"], text: "Monat und Quartal: Stunden gemessen (Status der Schichten) und bis zum Ende vorhergesagt (Plan), ohne Beträge" }),
+  nk_wirksamkeit: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/qmZwilling.js", montiert: ["src/modules/audit/components/NkRegister.jsx"], text: "Wirksamkeit gemessen: nach der gemeldeten Maßnahme wird geprüft, ob dieselbe Abweichung am selben Objekt wiedergekommen ist" }),
+  mappe_ursache: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/qmZwilling.js", montiert: ["src/modules/audit/components/AuditMappe.jsx"], text: "Jede Abweichung der Mappe mit ihrer Ursache (fünf Warum) und dem Glied „Abweichungen“ ihrer Nachweiskette" }),
+  kontrolle_risiko: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/qmZwilling.js", montiert: ["src/modules/audit/components/QmUebersicht.jsx", "src/modules/koordination/components/TeamleiterBereich.jsx"], text: "Baustellen nach gemessenem Risiko gereiht (Abweichung hoch, wiedergekommen, rote Fakten, offene Abweichungen, orange Fakten): Kontrolle zuerst dort" }),
+  aufgabe_abweichung: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/qmZwilling.js", montiert: ["src/modules/koordination/components/TeamleiterBereich.jsx"], text: "Abweichung ohne Aufgabe vorgeschlagen; Aufgabe zur Abnahme vorgeschlagen, wenn ihr Fakt verschwunden ist und die Quelle geantwortet hat" }),
+  aufgaben_wirkung: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/qmZwilling.js", montiert: ["src/modules/koordination/components/TeamleiterBereich.jsx"], text: "Offene Aufgaben nach der Wirkung ihrer Abweichung gereiht, dann nach Frist; Aufgabe ohne Objekt genannt" }),
   zeitbefund_abgleich: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/planIstAbgleich.js", montiert: ["src/modules/zeitbefund/components/Zeiterfassung.jsx"], text: "Plan, Präsenz, Check-in per Telefon, LN, Durchführung und gemeldete Stunden abgeglichen; nur Abweichungen; Freigabe vorgeschlagen" }),
 });
 
@@ -42,6 +47,12 @@ export const VERHALTEN_JE_VIEW = Object.freeze({
   // projektierung : pas de fiche dans etape5/modulKarte.js (module derrière projektierung:modul) — le comportement projektierung_bedarf reste au registre, monté sur son écran.
   material: Object.freeze(["material_bestand"]),
   fuel: Object.freeze(["kraftstoff_plan"]),
+  abweichungen: Object.freeze(["nk_wirksamkeit"]),
+  auditmappe: Object.freeze(["mappe_ursache"]),
+  qmcockpit: Object.freeze(["kontrolle_risiko"]),
+  ueberwachung: Object.freeze(["kontrolle_risiko"]),
+  koord: Object.freeze(["aufgabe_abweichung"]),
+  todosall: Object.freeze(["aufgaben_wirkung"]),
   monat: Object.freeze(["periode_prognose"]),
   quartal: Object.freeze(["periode_prognose"]),
   matverfolgung: Object.freeze(["material_rueckgaben"]),
