@@ -27,7 +27,7 @@
 // ============================================================
 import { kompassFuerProfil, KOMPASS_HEIMAT } from "../kompass.js";
 import { dimensionVonRegel } from "./dimensionen.js";
-import { erfahrungSaetze } from "./erfahrungSaetze.js";
+import { erfahrungSaetze } from "./erfahrungSaetze.js"; import { schalterAn } from "../../data/backendFlag.js";   // Z1-HF4 l. 208 : clé zwilling:warum_ueberall_1213
 
 const txt = (v) => String(v == null ? "" : v).trim();
 
@@ -107,6 +107,16 @@ export function namenVon(a) {
   return aus;
 }
 
+// Z1-HF4 (13.12) — l. 208 : clé AN, la phrase garde l'objet de sa tâche (Schicht, chantier, personne, heure de la source)
+// pour que « Warum? » remonte au premier événement (conceptReste/WarumUeberall.jsx). AUS : {}.
+function warumObjekt(x) {
+  let an = false;
+  try { an = schalterAn("zwilling:warum_ueberall_1213") === true; } catch { an = false; }
+  if (!an) return {};
+  return { sid: txt(x.sid) || null, baustelle: txt(x.baustelle) || null, person: txt(x.person) || null,
+    beleg: x.beleg && x.beleg.zeit ? { zeit: String(x.beleg.zeit) } : null, nichtGemessen: !!x.nichtGemessen };
+}
+
 /** Une phrase de la bande, tirée d'une tâche du Kompass. */
 export function satzVon(a) {
   const x = a || {};
@@ -130,7 +140,7 @@ export function satzVon(a) {
     frist: txt(x.frist) || null,
     abschluss: txt(x.abschluss) || null,
     // Ce qu'un report a besoin de savoir pour reconnaître le fait plus tard.
-    stand: x.stand, schwereRoh: x.schwere, anzahlRoh: x.anzahl,
+    stand: x.stand, schwereRoh: x.schwere, anzahlRoh: x.anzahl, ...warumObjekt(x),   // Z1-HF4 l. 208 (AUS : {} — la phrase d'hier)
   };
 }
 

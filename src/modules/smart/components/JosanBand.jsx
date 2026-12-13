@@ -29,7 +29,7 @@
 import { useState } from "react"; import { useKeinAnschnitt } from "../../../lib/feldPassung.js";
 import { tt } from "../../../i18n.js"; import { anzeigeTag } from "../../../lib/dates.js";   // 04.11 : « 2026-11-04 » se lit « 04.11.2026 » (UI allemande)
 import { dimension, dimensionWort } from "../../../lib/smart/dimensionen.js";
-import { BEIFAHRER_GRUND } from "../../../lib/smart/beifahrer.js";
+import { BEIFAHRER_GRUND } from "../../../lib/smart/beifahrer.js"; import WarumUeberall from "../../zwillingRegler/conceptReste/WarumUeberall.jsx";   // Z1-HF4 l. 208
 
 /** L'emblème de la couche : un « J » dans un cercle, dessiné sur place pour
  *  qu'aucune image ne se charge et qu'il suive la couleur d'accent. */
@@ -81,7 +81,7 @@ function Satz({ s, offen, onWarum, onGehZu, onSpaeter, onDossier = null }) {
       </div>
       {offen
         ? <div className="jd-warum" data-anker="josan-warum-text">
-          {s.ursache ? <p>{tt(s.ursache)}</p> : null}
+          {s.ursache ? <p>{tt(s.ursache)}</p> : null}<WarumUeberall s={s} />{/* Z1-HF4 l. 208 : zwilling:warum_ueberall_1213 (AUS : null) */}
           {d ? <p className="jd-warum-dim">{tt(d.satz)}</p> : null}
           {s.verantwortlichLabel
             ? <p><span className="jd-k">{tt("Verantwortlich")}:</span> {tt(s.verantwortlichLabel)}</p> : null}
