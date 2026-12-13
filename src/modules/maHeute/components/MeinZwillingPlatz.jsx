@@ -21,6 +21,7 @@ import { tt } from "../../../i18n.js";
 import { schalterAn } from "../../../lib/schalterKarte.js";
 import { meinZwillingAn, tagesberichtKartenAnkunft } from "../../tagesbericht/schalter.js";
 import { IC } from "../../ma-design/icons.jsx";
+import { premiumUeberallAn } from "../../zwillingRegler/premium/schalter.js"; import MeinZwillingMaPremium from "../../zwillingRegler/premium/MeinZwillingMaPremium.jsx";   // Z1 D1 (13.12)
 import { maEinfachAn } from "./DeinStand.jsx";
 
 export const MEIN_ZWILLING_MA_SCHALTER = "zwilling:mein_zwilling_ma_1205";
@@ -73,5 +74,5 @@ export default function MeinZwillingPlatz({ nurLesen = false }) {
   const an = useSyncExternalStore(tagesberichtKartenAnkunft, stand, stand) === 1;
   if (!an || nurLesen) return null;
   if (maEinfachAn()) return null;   // HOTFIX 5 (13.12, ma:zwilling_einfach_1213) : pas de « Funktion / Abläufe / Vertretungen » chez le Mitarbeiter
-  return <MeinZwillingMaKarte />;
+  return premiumUeberallAn() ? <MeinZwillingMaPremium titel={MZMA_TITEL} satz={MZMA_SATZ} unter={MZMA_UNTER} /> : <MeinZwillingMaKarte />;   // Z1 D1 (13.12) : zwilling:premium_ueberall_1213 — AUS : la carte d'hier
 }

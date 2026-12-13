@@ -28,7 +28,7 @@ import { entscheidungenFuer } from "../../entscheidungen.js";
 import { kompassFuerProfil } from "../../kompass.js";
 import { istGeschuetzt } from "./gruppe-zwilling.js";
 import {
-  GLIEDER, BEDINGUNGEN, STARTWERTE, stundenKetteAn, ketteSumme, wochenMessen, bedingungenMessen, sollAbleiten, sollJeGlied, frische, frischeText,
+  GLIEDER, BEDINGUNGEN, STARTWERTE, stundenKetteAn, ketteSumme, wochenMessen, bedingungenMessen, bedingungsEinsaetze, sollAbleiten, sollJeGlied, frische, frischeText,
 } from "../../../modules/zwillingRegler/stundenKette.js";
 import { montagVon } from "../../../modules/zwillingRegler/stundenKetteLaden.js";
 import { PROFIL_REGELKREISE, GLIEDER as KREIS_GLIEDER, profilRegelkreis, gliedText, regelkreisAn } from "../../../modules/zwillingRegler/etape4/profilRegelkreis.js";
@@ -109,7 +109,11 @@ export function ketteMessen(welt, titel = "Kette der Stunde") {
     const istAnteil = g.gemessen && basis ? g.wirksam / basis : null;
     return { ...g, soll: s, sollH, istAnteil, rot: !!(g.gemessen && sollH != null && g.wirksam < sollH) };
   });
-  return { gelesen: true, kette, basis, soll, m, q, glieder };
+  // J3 (13.12, reste de fix1) : les conditions bloquent des heures À VENIR — les Schichten d'aujourd'hui aux 4 semaines
+  // suivantes (bedingungsEinsaetze, la même mesure que l'écran de la chaîne), pas les deux semaines passées.
+  let kommend = [];
+  try { kommend = bedingungsEinsaetze(weeks, heute, { lnState: welt.lnState && typeof welt.lnState === "object" ? welt.lnState : null, stand: q.stand || null }); } catch { kommend = []; }
+  return { gelesen: true, kette, basis, soll, m, q, glieder, kommend };
 }
 const stand = (k, welt) => `Stand der Messung: ${frischeText(frische(k.q.stand, jetztVon(welt))).replace(/\.$/, "")}.`;
 const sollQuelle = (k) => (!k.q.soll ? "Das Soll der Leitung ist nicht gelesen; es gelten die Startwerte." : "");
@@ -166,7 +170,7 @@ export function bedingungErkennen(text) {
 function bedingungenFuer(p, welt, k) {
   try {
     const faelle = welt.file ? entscheidungenFuer(p.drole, welt.file).filter((e) => !istGeschuetzt(e)) : [];
-    return bedingungenMessen(faelle, k.m.einsaetze);
+    return bedingungenMessen(faelle, k.kommend);   // J3 : les 4 semaines à venir (hier : k.m.einsaetze, les deux semaines passées)
   } catch { return []; }
 }
 
@@ -229,7 +233,7 @@ export function leseBedingungen(p, welt) {
   const genannt = bedingungErkennen(p.text);
   // Une seule fois, pas sur chaque ligne : ce qui est compté en Fälle et pourquoi.
   const inFaellen = rot.some((b) => b.stunden == null);
-  const grenze = `Gezählt sind nur Stunden einer geplanten Schicht, die ein Fall trifft; jede Stunde einmal.${inFaellen ? " Ohne solche Schicht steht der Fall in Fällen, nicht in Stunden." : ""} ${stand(k, welt)}`;
+  const grenze = `Gezählt sind nur Stunden einer geplanten Schicht von heute bis in vier Wochen, die ein Fall trifft; jede Stunde einmal.${inFaellen ? " Ohne solche Schicht steht der Fall in Fällen, nicht in Stunden." : ""} ${stand(k, welt)}`;
   if (genannt) {
     const b = bed.find((x) => x.key === genannt.key);
     if (b) return antwort(b.faelle ? `${b.label} ist rot: ${b.stunden != null ? `${std(b.stunden)} geplante Stunden blockiert (${zahlWort(b.faelle, "Fall", "Fälle")})` : `${zahlWort(b.faelle, "Fall", "Fälle")}, nicht in Stunden messbar`}. Zuständig: ${profil(b.profil)}.` : `${b.label} ist grün: nichts offen. Zuständig: ${profil(b.profil)}.`, [z(b)], { ziel: KETTE_ZIEL, grenze });

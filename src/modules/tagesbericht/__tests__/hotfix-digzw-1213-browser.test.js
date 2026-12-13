@@ -3,8 +3,10 @@
 //  browser/hotfix-digzw-1213.html : le vrai écran (vue tagesberichte_team, Leitung) sur la démo de la maison (10.12.2026,
 //  4 personnes) et, pour « Abläufe », sur les données du banc jumeau (?ablauf=1). Données inventées, aucun réseau.
 //   ① clé AUS : aucun nœud premium sur les 10 onglets ;
-//   ② clé AN : chaque onglet porte UNE Lage, 390 et 1440, clair et sombre : aucun débordement, aucune erreur de page,
-//      4 chiffres clés au plus, aucune tuile « 0 » non mesurée ;
+//   ② clé AN : chaque onglet porte UNE Lage, à 2560×1080 (moniteur du bureau, WORTLAUT 489), 1920×1080, 1440 et 390,
+//      clair et sombre : aucun débordement, aucune erreur de page, 4 chiffres clés au plus, aucune tuile « 0 » non mesurée ;
+//      ≥ 1800 px : la largeur est prise (panneau ≥ 90 % de la fenêtre), la Lage en colonne latérale à gauche, entière
+//      dans les 1080 px de haut, et le contenu à sa droite ;
 //   ③ chaque action principale fait ce qu'elle dit (exécutée) ; le repli « ohne Befund » s'ouvre ;
 //      « Signale im Stamm bearbeiten » ouvre le Stamm sur les Signale dépliés.
 // ============================================================
@@ -31,7 +33,7 @@ beforeAll(async () => {
 afterAll(async () => { if (browser) await browser.close(); if (server) await server.close(); });
 
 async function seite(team, { p = 1, breite = 1440, dark = 0 } = {}) {
-  const page = await browser.newPage({ viewport: { width: breite, height: 900 } });
+  const page = await browser.newPage({ viewport: { width: breite, height: breite >= 1920 ? 1080 : 900 } });
   const fehler = [];
   page.on("pageerror", (e) => fehler.push(e.message));
   page.on("console", (m) => { if (m.type() === "error" && /Maximum update depth|Each child in a list|unique "key"|props object containing a "key"/.test(m.text())) fehler.push(m.text()); });
@@ -64,7 +66,7 @@ describe("HF4 digzw · ① clé AUS", () => {
 describe("HF4 digzw · ② clé AN : 390 et 1440, clair et sombre", () => {
   for (const r of REITER) {
     it(`${r} : une Lage, aucun débordement, aucune erreur`, async () => {
-      for (const breite of [390, 1440]) for (const dark of [0, 1]) {
+      for (const breite of [390, 1440, 1920, 2560]) for (const dark of [0, 1]) {
         const { page, fehler } = await seite(r, { breite, dark });
         await page.waitForTimeout(600);
         expect(await page.locator("[data-zw-lage]").count()).toBe(1);
@@ -72,19 +74,29 @@ describe("HF4 digzw · ② clé AN : 390 et 1440, clair et sombre", () => {
           const lage = document.querySelector("[data-zw-lage]");
           const r = lage.getBoundingClientRect();
           const zu = [...lage.querySelectorAll("*")].some((e) => e.getBoundingClientRect().right > r.right + 1);
+          const panel = document.querySelector('[data-digzw="premium"]').getBoundingClientRect();
+          const zweite = [...document.querySelector('[data-digzw="premium"]').children].find((e) => e !== lage && e.tagName !== "STYLE");
           return { ueber: document.documentElement.scrollWidth - window.innerWidth, zu,
-            zahlen: lage.querySelectorAll(".zvh-zahl").length, titel: lage.querySelector(".zvh-titel").textContent,
-            ungemessenNull: [...lage.querySelectorAll('.zvh-zahl[data-gemessen="nein"] b')].some((b) => b.textContent === "0") };
+            zahlen: lage.querySelectorAll(".zp-zahl").length, titel: lage.querySelector(".zp-titel").textContent,
+            ungemessenNull: [...lage.querySelectorAll('.zp-zahl[data-ton="ungemessen"] b')].some((b) => b.textContent === "0"),
+            breit: panel.width / window.innerWidth, lageRechts: r.right, lageUnten: r.bottom,
+            daneben: zweite ? zweite.getBoundingClientRect().left >= r.right - 1 : true };
         });
         expect(m.ueber, `${r} ${breite} ${dark}`).toBeLessThanOrEqual(0);
         expect(m.zu, `${r} ${breite} ${dark} : un élément sort de la Lage`).toBe(false);
         expect(m.zahlen).toBeLessThanOrEqual(4);
         expect(m.titel.length).toBeGreaterThan(5);
         expect(m.ungemessenNull).toBe(false);
+        if (breite >= 1920) {
+          expect(m.breit, `${r} ${breite} : la largeur`).toBeGreaterThan(0.9);
+          expect(m.lageRechts, `${r} ${breite} : Lage en colonne`).toBeLessThan(700);
+          expect(m.daneben, `${r} ${breite} : contenu à droite de la Lage`).toBe(true);
+          expect(m.lageUnten, `${r} ${breite} : la Lage tient dans 1080`).toBeLessThanOrEqual(1080);
+        }
         expect(fehler, `${r} ${breite} ${dark}`).toEqual([]);
         await page.close();
       }
-    }, 300000);
+    }, 600000);
   }
 });
 
@@ -185,7 +197,7 @@ describe("HF4 digzw · ③ chaque action principale fait ce qu'elle dit", () => 
   it("Abläufe : « Zu den Entscheidungen » met le focus sur « Ja, machen » de la première carte", async () => {
     const { page } = await seite("ablauf");
     await page.waitForSelector('[data-anker="digzw.haupt"]');
-    expect(await page.locator(".zvh-titel").textContent()).toMatch(/Entscheidung(en)? (wartet|warten) auf dich/);
+    expect(await page.locator(".zp-titel").first().textContent()).toMatch(/Entscheidung(en)? (wartet|warten) auf dich/);
     expect(await page.locator('[data-cockpit="status"]').count()).toBe(0);
     await haupt(page).click();
     const a = await aktiv(page);

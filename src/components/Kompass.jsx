@@ -29,6 +29,7 @@ import { anzeigeTag } from "../lib/dates.js";   // AUD-D19-G1-007 (04.11.2026) :
 import {
   NICHT_GEMESSEN, OHNE_VERANTWORTLICHEN, OHNE_FRIST, OHNE_ABSCHLUSS,
 } from "../lib/kompass.js";
+import { premiumUeberallAn } from "../modules/zwillingRegler/premium/schalter.js"; import KompassPremium from "../modules/zwillingRegler/premium/KompassPremium.jsx";   // Z1 D1 (13.12) : zwilling:premium_ueberall_1213 (AUS : rien d'ici)
 
 /** Une ligne qui NOMME un manque. Elle ne remplace pas une valeur : elle dit
  *  qu'il n'y en a pas, ce qui n'est pas la même chose qu'un vide. */
@@ -129,6 +130,7 @@ export default function Kompass({
   kompass = null, titel = "Kompass", onGehZu = null,
   onVertagen = null, onAblehnen = null,
 }) {
+  if (premiumUeberallAn()) return <KompassPremium kompass={kompass} titel={titel} onGehZu={onGehZu} onVertagen={onVertagen} onAblehnen={onAblehnen} />;   // Z1 D1 : AUS → la suite, d'hier
   // LA FILE PEUT NE PAS AVOIR ÉTÉ LUE. On ne rend PAS « rien à faire » : sur
   // la voie comme au bureau, un homme qui lit « aucune tâche » se comporte
   // autrement que celui qui lit « la file n'a pas été lue ».

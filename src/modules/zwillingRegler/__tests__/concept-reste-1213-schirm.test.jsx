@@ -65,7 +65,7 @@ describe("② le fil ouvert", () => {
     const html = r(h(FadenKnoepfe, { e: FAELLE[1], schichten: S, faelle: FAELLE, fakten: FAKTEN.fakten, heute: HEUTE, go: () => {}, offenStart: "person" }));
     const t = text(html);
     expect(t).toContain("Person: Person A (erfunden)");
-    expect(t).toContain("8 Schichten · 60 h");
+    expect(t).toContain("8 Schichten 60 h geplant 22,5 h im Spiel");   // les chiffres clés en tuiles
     expect(t).toContain("Durchführung festgestellt");
     expect(t).toContain("Leistungsnachweis eingegangen");
     expect(t).toContain("Nachweis läuft ab");
@@ -98,16 +98,19 @@ describe("③ la Kette der Stunde", () => {
     const { setDurchfuehrung } = await import("../../../lib/woche.js");
     setDurchfuehrung(DURCH_STATE);   // l'état des constats, tel que l'app le charge
     const html = r(h(KetteReste, { daten, faelle: FAELLE, heute: HEUTE, jetzt: new Date(JETZT), offen: 4, soll: sollJeGlieder([]), durchState: DURCH_STATE, projektStart: "Baustelle Nord (erfunden)", onGehZu: () => {} }));
-    expect(html.match(/class="zkr-feu"/g)).toHaveLength(6);
+    expect(html.match(/class="zkr-feu"/g)).toHaveLength(4);   // un feu par maillon mesuré (2 à 5)
+    expect(text(html)).toContain("Nicht gemessen: 6. Freigegeben, 7. Bilanz");   // les autres en une ligne, pas répétés
     expect(html).toContain('data-anker="zwilling.kette.drill"');
     const t = text(html);
-    expect(t).toContain("8 Schichten verloren · 60 h");
+    expect(t).toContain("60 h 8 Schichten verloren");
     expect(t).toContain("Einsatzleitung");
     expect(t).toContain("Durchführung feststellen");
     expect(t).toContain("Leistungsnachweis fehlt");
     expect(t).toContain("Totzeit je Regelkreis");
     expect(t).toContain("11 Std.");                       // Schicht → Durchführung, médiane
-    expect(t).toContain("die Schätzung trägt diese Schleife");
+    expect(t).toContain("über Grenze");
+    expect(t.match(/trägt die Schätzung die Schleife/g)).toHaveLength(1);   // une seule fois, pas trois
+    expect(t).toContain("Schwächstes Glied gegen Soll");
     sauber(html);
   });
   it("dans l'écran monté : la chaîne porte le bloc sous la clé", async () => {
@@ -116,6 +119,8 @@ describe("③ la Kette der Stunde", () => {
     const html = r(h(StundenKetteAnsicht, { daten: { weeks: WEEKS, lnState: LN_STATE, soll: { soll: [] }, stand: "2026-12-12T06:00:00.000Z" }, faelle: FAELLE, heute: HEUTE, jetzt: new Date(JETZT), darf: true, durchState: DURCH_STATE }));
     expect(html).toContain('data-anker="zwilling.kette.reste"');
     expect(html).toContain('data-anker="zwilling.kette.veraltet"');   // mesure de la veille : « veraltet »
+    expect(html.match(/data-bedingung="/g)).toHaveLength(3);          // seulement les conditions ouvertes en cartes
+    expect(text(html).match(/in Ordnung/gi)).toHaveLength(1);         // les autres en une ligne, jamais « in Ordnung » ×5
     sauber(html);
   });
 });
@@ -130,7 +135,8 @@ describe("④ Mein Regelkreis", () => {
     const t = text(r(h(RF, { drole: "einsatzleiter", kompass, jetzt: JETZT, serverStand: "2026-12-13T07:20:00Z" })));
     expect(t).toContain("veraltet · vor 40 Min.");
     expect(t).toContain("Quelle antwortet nicht");
-    expect(t).toContain("Quelle: Einsatzsteuerung");
+    expect(t).toContain("Quellen: Einsatzsteuerung");
+    expect(t.match(/0 unbesetzte Schichten/g)).toBeNull();   // les objectifs ne sont pas répétés ; seules les exceptions
     const PR = (await import("../etape4/ProfilRegelkreis.jsx")).default;
     const html = r(h(PR, { drole: "einsatzleiter", kompass: { gelesen: true, aufgaben: FAELLE, stumm: [] } }));
     expect(html).toContain('data-anker="zwilling.regelkreis.frische"');
@@ -146,7 +152,7 @@ describe("⑤ la matrice du Regler", () => {
     expect(html.match(/data-anker="zwilling.regler.ziele"/g)).toHaveLength(2);
     const t = text(html);
     expect(t).toContain("LN der Woche spätestens 3 Werktage danach versendet");
-    expect(t).toContain("Startwert Kap. 11");
+    expect(t.match(/Startwerte Kap. 11/g)).toHaveLength(2);   // une fois par carte, pas par objectif
     expect(t).toContain("Keine fehlende AU nach 3 Tagen");
     expect(t).toContain("noch nicht messbar");
     expect(t).toContain("Totzeit · Schicht → Leistungsnachweis eingegangen: 43 Std.");

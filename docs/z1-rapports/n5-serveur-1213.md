@@ -107,11 +107,9 @@ métier voulu. Reste côté client (hors N5) : vérifier que l'écran montre ce 
 
 ## Procédure du registre (c'est Z1 qui pose)
 
-1. **433820 et 433830 : ENREGISTRER, ne pas rejouer.** Leurs corps sont en prod (`sicherung_tabelle_ablegen` existe,
-   `sicherung_aufbewahrung_markieren` porte « 433830 »). Les deux sont rejouables (if not exists, create or replace,
-   on conflict) et sans paie, mais il n'y a rien à rejouer. Avant N5 500100 (qui en dépend) :
-   `begin; select 1 from pg_proc where proname = 'sicherung_tabelle_ablegen'; select position('433830' in prosrc) > 0 from pg_proc where proname = 'sicherung_aufbewahrung_markieren';`
-   puis, si les deux sont vrais : `insert into supabase_migrations.schema_migrations (version, name) values ('20261113433820', 'sicherung_tabellen_in_teilen'), ('20261113433830', 'sicherung_aufbewahrung_7_12') on conflict (version) do nothing; commit;`
+1. **433820 et 433830 : RE-POSER avec `scripts/v10/balayage/migration-anwenden.mjs`.** Leurs corps sont déjà en
+   prod, et la répétition générale prouve que le rejeu ne change aucun corps. L'outil applique, inscrit puis relit
+   la ligne de registre. Pas d'insert à la main : la décision 7 du 01.10 l'interdit. Commandes : `pose-serveur-1213.md` §2.
 2. **20261105030100 (E4) : POSER en prod, RE-POSER en staging.** Elle remplace « 10 minutes » par « 5 minutes » dans
    trois corps (`verlauf_anhaengen`, `eventlog_kv_eintrag`, `verlauf_uebernahme_aus_kv`) par remplacement contrôlé
    (exactement une occurrence, sinon erreur ; déjà remplacé → NOTICE) : idempotente. Aucune table de paie, aucun
@@ -162,3 +160,19 @@ timeout vus une fois viennent de la charge (bancs PGlite parallèles), pas du co
 4. `app_state_eigen_viele_lesen` : rien d'anormal au banc ; si les timeouts persistent après la pose, relire
    `pg_stat_statements` remis à zéro et la taille des clés demandées par appel (64 au plus).
 5. pg_net : vérifier après la pose le NOTICE (droits restés ouverts) et les schémas exposés de l'API.
+
+## Répétition générale de la pose (demande de Z1, 09:31Z)
+
+Banc `src/__tests__/n5-serveur-1213/pose-generalprobe-pglite.test.js`, 10/10 en UTC et en Europe/Berlin. Sur un
+monde « prod » (registre de l'audit), on pose le registre (433820/433830 rejouées : 0 corps changé ; E4 030100),
+puis les 19 migrations neuves du 13.12. Résultats :
+- aucune erreur, aucun avertissement ;
+- état final identique au rejeu complet ;
+- inverses dans l'ordre inverse : rien effacé, corps d'avant rendus ;
+- 34 fonctions SECURITY DEFINER neuves, toutes gardées ; 4 tables neuves, toutes sous RLS ;
+- aucune clé interdite utilisée ; paie inchangée ;
+- variante B (aucune migration du 13.12 en prod) : même état final.
+
+Procédure pas à pas : `docs/z1-rapports/pose-serveur-1213.md`. Correction de ma procédure de registre :
+433820/433830 se **re-posent** avec `migration-anwenden.mjs` (rejeu sans effet, prouvé), au lieu d'un insert à la
+main que la décision 7 du 01.10 interdit.

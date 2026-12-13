@@ -6,6 +6,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { tt } from "../../../../i18n.js";
 import { kontrolleAn, ablaufKontrolleLesen, ART, befundZeile, traegerText, ursacheText, sortieren } from "../kontrolle.js";
+import { premiumUeberallAn } from "../../premium/schalter.js"; import KontrollePremium from "../../premium/KontrollePremium.jsx";   // Z1 D1 (13.12)
 
 export const AK_TITEL = "Ablauf-Kontrolle";
 const ZEIGEN = 4;
@@ -89,6 +90,7 @@ export default function AblaufKontrolle({ lesen = ablaufKontrolleLesen, start = 
     return () => { lebt = false; };
   }, [an, lesen, start]);
   if (!an) return null;
+  if (premiumUeberallAn()) return <KontrollePremium d={d} laden={laden} />;   // Z1 D1 : zwilling:premium_ueberall_1213 — AUS : la suite, d'hier
   const befunde = d && !d.fehler ? sortieren(d.befunde) : [];
   const n = (art) => befunde.filter((b) => b.art === art).length;
   const sicht = alle ? befunde : befunde.slice(0, ZEIGEN);
