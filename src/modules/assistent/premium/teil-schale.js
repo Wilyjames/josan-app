@@ -22,7 +22,7 @@ ${P} [data-anker="assistent.ki-schalter-knopf"]::before{content:"";flex:none;wid
 ${P} [data-anker="assistent.ki-schalter-knopf"][aria-pressed="true"]::before{background:var(--akzent);box-shadow:0 0 0 .1875rem color-mix(in oklab,var(--akzent) 30%,transparent)}
 ${P} [data-anker="assistent.ki-schalter-knopf"]:hover:not(:disabled){border-color:var(--akzent)}
 ${P} [data-anker="assistent.ki-schalter-knopf"]:focus-visible{outline:.125rem solid var(--akzent);outline-offset:.125rem}
-${P} .ja-reiter{display:flex;flex-wrap:nowrap;align-self:flex-start;gap:.25rem;max-width:100%;margin:var(--sp-1) 0 0;padding:.3125rem;border:1px solid var(--linie-weich);border-radius:10rem;background:var(--grund);overflow-x:auto;scrollbar-width:none}
+${P} .ja-reiter{display:flex;flex-wrap:wrap;align-self:flex-start;gap:.25rem;max-width:100%;margin:var(--sp-1) 0 0;padding:.3125rem;border:1px solid var(--linie-weich);border-radius:1.5rem;background:var(--grund);overflow:visible}
 ${P} .ja-reiter>.ja-reit{flex:0 0 auto;width:auto;min-height:2.5rem;padding:0 1.125rem;border:0;border-radius:10rem;background:transparent;color:var(--tx-muted);font-size:var(--fs-md);font-weight:650;line-height:1.2;white-space:nowrap;text-align:center}
 ${P} .ja-reiter>.ja-reit:hover{color:var(--tinte)}
 ${P} .ja-reiter>.ja-reit.ja-reit-an{background:var(--rfa-nacht);color:var(--rfa-nacht-tx);font-weight:750;box-shadow:0 .25rem .75rem -.375rem color-mix(in srgb,var(--rfa-nacht) 80%,transparent)}
