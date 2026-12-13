@@ -682,6 +682,8 @@ html[data-komm-voll] .jd-knopf:is(:hover,:focus-visible){opacity:1}
 #komm-maquette.teamapp #clist .row .nm{font-weight:600;letter-spacing:-.006em}
 #komm-maquette.teamapp #clist .row .tm{font-variant-numeric:tabular-nums;letter-spacing:.02em}
 #komm-maquette.teamapp #clist .row .av{background:linear-gradient(145deg,color-mix(in srgb,var(--ab,var(--akzent)) 78%,#fff),var(--ab,var(--akzent)));box-shadow:0 2px 6px -2px color-mix(in srgb,var(--ab,var(--tm-nacht)) 75%,transparent),inset 0 1px 0 color-mix(in srgb,#fff 34%,transparent)}
+/* Q10 (13.12) : sur ce disque pastel (couleur + 22 % de blanc), l initiale blanche tombait a 2,0-3,0:1 ; l encre de nuit de la maison (--kp-nuit) y tient >= 6:1, dans les deux themes */
+#komm-maquette.teamapp #clist .row .av{color:var(--kp-nuit)}
 #komm-maquette.teamapp #clist .row:not([aria-current="true"]):hover{background-image:linear-gradient(100deg,color-mix(in srgb,var(--c,var(--akzent)) 3%,transparent) 0%,color-mix(in srgb,var(--c,var(--akzent)) 2%,transparent) 70%)}
 #komm-maquette.teamapp #clist .row[aria-current="true"]{background-image:linear-gradient(100deg,color-mix(in srgb,var(--c,var(--akzent)) 14%,transparent) 0%,color-mix(in srgb,var(--c,var(--akzent)) 3%,transparent) 58%,color-mix(in srgb,var(--c,var(--akzent)) 3%,transparent) 100%);box-shadow:inset 4px 0 0 var(--c,var(--akzent)),0 3px 12px -4px color-mix(in srgb,var(--c,var(--akzent)) 55%,transparent)}
 #komm-maquette.teamapp #clist .row[aria-current="true"] .nm{font-weight:var(--fw-stark,700);color:var(--kp-tinte)}

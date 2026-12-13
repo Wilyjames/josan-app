@@ -46,7 +46,7 @@ import { useUnbestaetigt } from "../../bestaetigung/hooks.js";
 import { belegFehlt } from "../../kraftstoff/logic.js";
 import { laeuftAbListe } from "../../verwaltung/logic.js";
 import { lnManagementListe, arbeitsliste } from "../../ln/management.js";
-import { getFehler, clearFehler, aufFehler, DIAG_MAX } from "../errorLog.js";
+import { getFehler, clearFehler, aufFehler, DIAG_MAX } from "../errorLog.js"
 import { backupHerunterladen, backupWiederherstellen, backupPruefen, dashboardsZuruecksetzen, dashboardResetAudit,
   letztesResetBackup, letztesResetBackupWiederherstellen, adminProtokolleLoeschen,
   // 04.09.2026 — une restauration s'annule : la photo d'avant, et le retour.
@@ -373,7 +373,7 @@ export default function DiagnoseView(props) {
       setServerSpeicher({ status: "ok", daten: supabaseSpeicherStatistik(data), fehler: "" });
     }).catch((error) => {
       if (lebt) setServerSpeicher({ status: "fehler", daten: null,
-        fehler: error?.message || "Server nicht erreichbar" });
+        fehler: fehlerKlartext(error?.message || "Server nicht erreichbar") });
     });
     return () => { lebt = false; };
   }, [bump]);

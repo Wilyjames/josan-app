@@ -1,0 +1,330 @@
+// ============================================================
+//  MESURE (Z1, 13.12.2026) — les migrations 2026121363xxxx sur l'arbre ENTIER (PGlite). Clé zwilling:messung_alles_1213.
+//   ① les fichiers : additifs (aucun DELETE/DROP/ALTER d'une table existante), seules des fonctions NEUVES, tables neuves
+//      avec RLS et ligne tabellen_klassen, inverses sans effacement
+//   ② clé AUS (absente, « aus ») : lecture et geste refusés (55000), rien écrit ; aucune fonction existante redéfinie
+//   ③ droits : non connecté, Mitarbeiter, compte sans profil, compte désactivé → 42501 ; un compte ne reçoit QUE les
+//      mesures de son profil PRINCIPAL (un secondaire « lohn » ne voit rien du Lohn) ; les fonctions d'objectif ne
+//      s'appellent pas directement
+//   ④ chaque objectif mesuré sur des données inventées : les cas attendus, au chiffre près, sans nom ni montant
+//   ⑤ donnée vide → basis 0 (l'écran dit « Noch keine Messung seit … ») ; « seit » posé une fois
+//   ⑥ les gestes : profil principal seul, puis le cas se ferme ; inverses
+//  DONNÉES INVENTÉES.
+// ============================================================
+import fs from "node:fs";
+import path from "node:path";
+import process from "node:process";
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { weltAufbauen, KONTEN } from "../../../../__tests__/m2-s-droits/_welt.js";
+
+const J = (x) => JSON.stringify(x);
+const lies = (f) => fs.readFileSync(path.join(process.cwd(), f), "utf8");
+export const MIGS = fs.readdirSync(path.join(process.cwd(), "supabase/migrations")).filter((f) => /^2026121363\d{4}_zwilling_messung_/.test(f)).sort();
+const KEY = "zwilling:messung_alles_1213";
+const hat = (n) => MIGS.some((f) => f.includes(`_zwilling_messung_${n}.sql`));   // un objectif = sa migration (un commit par objectif)
+const NAMEN_VERBOTEN = /Anna|Arndt|Bernd|Baum|Hergang|Knie|Betrag|1234|Grippe/;
+
+const berlin = (d = new Date()) => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(d);
+const HEUTE = berlin();
+const tag = (n) => { const d = new Date(`${HEUTE}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const vor = (n) => new Date(Date.now() - n * 86400000).toISOString();
+
+const EXTRA = {
+  verwlohn: { sub: "00000000-0000-4000-8000-000063000001", drole: "verwaltung", droles: ["verwaltung", "lohn"] },
+};
+const sub = (k) => (EXTRA[k] ? EXTRA[k].sub : KONTEN[k].sub);
+
+let W;
+const q = async (sql, p) => (await W.query(sql, p)).rows;
+const als = async (k, sql, p) => {
+  await W.exec("begin");
+  try {
+    if (k !== "anon") await q("select set_config('request.jwt.claims', $1, true)", [J({ sub: sub(k), role: "authenticated" })]);
+    await W.exec(`set local role ${k === "anon" ? "anon" : "authenticated"}`);
+    const r = (await q(sql, p))[0].r;
+    await W.exec("commit");
+    return r;
+  } catch (e) { await W.exec("rollback"); return `${e.code}`; }
+};
+const schalter = (o) => q(`insert into public.app_config (key, value) values ('read_from', $1::jsonb)
+  on conflict (key) do update set value = public.app_config.value || excluded.value`, [J(o)]);
+const ohne = (k) => q("update public.app_config set value = value - $1 where key = 'read_from'", [k]);
+const kv = (key, v) => q("insert into public.app_state (key, value) values ($1, $2) on conflict (key) do update set value = excluded.value", [key, J(v)]);
+const lesen = (k) => als(k, "select public.zwilling_messung_lesen() r");
+
+const FUNKTIONEN_VORHER = async () => (await q(`select p.proname || '(' || pg_get_function_identity_arguments(p.oid) || ')' as f, md5(pg_get_functiondef(p.oid)) as h
+  from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' order by 1`)).map((r) => `${r.f}:${r.h}`);
+let VORHER;
+
+beforeAll(async () => {
+  W = await weltAufbauen({ ohne: MIGS });
+  for (const [n, k] of Object.entries(EXTRA)) {
+    await q("insert into auth.users (id, email) values ($1, $2)", [k.sub, `${n}@mess.test`]);
+    await q("insert into public.profiles (id, email, role, drole, droles, name, aktiv) values ($1, $2, 'disposition', $3, $4, $5, true)", [k.sub, `${n}@mess.test`, k.drole, k.droles, `Konto ${n}`]);
+  }
+  VORHER = await FUNKTIONEN_VORHER();
+  for (const f of MIGS) await W.exec(lies(`supabase/migrations/${f}`));
+}, 900000);
+afterAll(async () => { if (W) await W.close(); });
+
+describe("① les fichiers", () => {
+  it("migrations additives ; seules des fonctions neuves ; inverses sans effacement", async () => {
+    expect(MIGS[0]).toBe("20261213630000_zwilling_messung_alles.sql");
+    for (const f of MIGS) {
+      const code = lies(`supabase/migrations/${f}`).split("\n").filter((l) => !l.trim().startsWith("--")).join("\n");
+      expect(code, f).not.toMatch(/\bdelete\s+from\b|\b(drop|truncate)\b|\balter table (?!public\.zwilling_messung_(beginn|geste) enable row level security)/i);
+      const inv = lies(`supabase/rollback/${f.replace(".sql", "_inverse.sql")}`).split("\n").filter((l) => !l.trim().startsWith("--")).join("\n");
+      expect(inv, f).not.toMatch(/\bdelete\s+from\b|\b(drop|truncate)\b/i);
+    }
+    const nachher = await FUNKTIONEN_VORHER();
+    const alt = new Set(VORHER);
+    const vorNamen = new Set(VORHER.map((x) => x.split(":")[0]));
+    const geaendert = nachher.filter((x) => !alt.has(x)).map((x) => x.split(":")[0]).filter((f) => vorNamen.has(f));
+    expect(geaendert).toEqual([]);   // aucune fonction existante redéfinie
+  });
+  it("tables neuves : RLS, aucun droit direct, ligne tabellen_klassen", async () => {
+    for (const t of ["zwilling_messung_beginn", "zwilling_messung_geste"]) {
+      expect((await q("select relrowsecurity r from pg_class where oid = $1::regclass", [`public.${t}`]))[0].r).toBe(true);
+      expect((await q("select count(*)::int r from public.tabellen_klassen where tabelle = $1", [t]))[0].r).toBe(1);
+      expect(await als("chefin", `select count(*)::int r from public.${t}`)).toBe("42501");
+    }
+  });
+  it("chaque migration est dans la liste de vertretung-pglite", () => {
+    const v = lies("src/modules/tagesbericht/__tests__/vertretung-pglite.test.js");
+    for (const f of MIGS) expect(v).toContain(`"${f}"`);
+  });
+});
+
+describe("② clé AUS", () => {
+  it("absente puis « aus » : lecture et geste refusés (55000), rien écrit", async () => {
+    await ohne(KEY);
+    expect(await lesen("lohn")).toBe("55000");
+    expect(await als("statistiker", "select public.zwilling_messung_geste_setzen('wirtschaft_geprueft', 'p1') r")).toBe("55000");
+    await schalter({ [KEY]: "aus" });
+    expect(await lesen("master")).toBe("55000");
+    expect((await q("select count(*)::int r from public.zwilling_messung_beginn"))[0].r).toBe(0);
+    expect((await q("select count(*)::int r from public.zwilling_messung_geste"))[0].r).toBe(0);
+  });
+});
+
+describe("③ droits", () => {
+  it("anon, Mitarbeiter, sans profil, désactivé : 42501 ; fonctions d'objectif non appelables", async () => {
+    await schalter({ [KEY]: "an" });
+    for (const k of ["anon", "ma", "ohne", "inaktiv"]) expect(await lesen(k), k).toBe(k === "anon" ? "42501" : "42501");
+    expect(await als("lohn", "select public.zwilling_messung_q_au_3t('lohn') r")).toBe("42501");
+    expect(await als("master", "select public.zwilling_messung_kv('state:antraege') r")).toBe("42501");
+  });
+  it("profil principal seulement : verwaltung (+ lohn en secondaire) ne reçoit que « unfall »", async () => {
+    await kv("state:antraege", []);
+    const r = await lesen("verwlohn");
+    expect(r.profil).toBe("verwaltung");
+    expect(Object.keys(r.quellen)).toEqual(hat("unfall_verwaltung") ? ["unfall"] : []);
+  });
+  it("le Träger résolu, jamais le drole seul (revue HF2) : lesen(profil) jugé par zwilling_verteil_profile", async () => {
+    const FIX = "fix:nur_hauptprofil_1213";
+    // clé fix AUS : les profils d'hier du compte (drole + droles) — verwlohn lit « lohn »
+    expect((await als("verwlohn", "select public.zwilling_messung_lesen('lohn') r")).profil).toBe("lohn");
+    expect(await als("verwlohn", "select public.zwilling_messung_lesen('fuhrpark') r")).toBe("42501");
+    // clé fix AN : lohn a son titulaire principal, verwlohn n'en est plus le Träger
+    await schalter({ [FIX]: "an" });
+    expect(await als("verwlohn", "select public.zwilling_messung_lesen('lohn') r")).toBe("42501");
+    // le Träger choisi par la propriétaire : un compte Material reçoit la mesure du Fuhrpark, le titulaire principal non
+    await q("insert into public.zwilling_profil_traeger (profil, konto) values ('fuhrpark', $1)", [KONTEN.material.sub]);
+    expect((await als("material", "select public.zwilling_messung_lesen('fuhrpark') r")).profil).toBe("fuhrpark");
+    expect(await als("fuhrpark", "select public.zwilling_messung_lesen('fuhrpark') r")).toBe("42501");
+    expect((await lesen("material")).profil).toBe("material");   // sans argument : son profil principal
+    await q("update public.zwilling_profil_traeger set entfernt_am = now() where profil = 'fuhrpark'");
+    await ohne(FIX);
+  });
+  it("un profil sans objectif mesuré ici (lnb) : aucune source", async () => {
+    expect((await lesen("lnb")).quellen).toEqual({});
+  });
+});
+
+describe("④ chaque objectif", () => {
+  beforeAll(async () => {
+    await schalter({ [KEY]: "an" });
+    // 254
+    await q("insert into public.client_fehler_zaehler (tag, ziel, sqlstate, n) values ($1, 'rpc:a', '23514', 3), ($2, 'rpc:b', '42501', 1), ($3, 'rpc:c', '22023', 1), ($4, 'rpc:c', '22023', 1), ($5, 'rpc:d', '23514', 9)",
+      [tag(0), tag(-1), tag(-2), tag(-3), tag(-10)]);
+    // 268
+    await kv("state:antraege", [
+      { id: "k1", typ: "krank", status: "genehmigt", von: tag(-5), bis: tag(2), name: "Anna Arndt", grund: "Grippe" },
+      { id: "k2", typ: "krank", status: "genehmigt", von: tag(-6), bis: tag(-1), fileId: "f-1" },
+      { id: "k3", typ: "krank", status: "genehmigt", von: tag(-1), bis: tag(3) },
+      { id: "k4", typ: "krank", status: "beantragt", von: tag(-9), bis: tag(-2) },
+      { id: "k5", typ: "urlaub", status: "genehmigt", von: tag(-9), bis: tag(-2) },
+      { id: "k6", typ: "krank", status: "genehmigt", von: tag(-60), bis: tag(-50) },
+      { id: "k7", typ: "krank", status: "genehmigt", von: tag(-4), bis: tag(-4), auVorhanden: true, deletedAt: "2026-01-01" },
+    ]);
+    // 299 / 276
+    await kv("state:fuhrpark", { fahrzeuge: [], ereignisse: [
+      { id: "e1", typ: "panne", schadenArt: "unfall", panneStatus: "gemeldet", createdAt: vor(3), beschreibung: "Knie" },
+      { id: "e2", typ: "panne", panneStatus: "erledigt", createdAt: vor(9) },
+      { id: "e3", typ: "unfall", datum: tag(-40), beschreibung: "Parkschaden" },
+    ] });
+    await q(`insert into public.arbeitsunfaelle (id, profil, ma_id, ma_name, unfall_am, baustelle, hergang, koerperteil, erste_hilfe, arbeitsunfaehig, gemeldet_am, bearbeitet_am, archiviert_am)
+      values ('00000000-0000-4000-8000-0000630000a1', $1, 'anna-a', 'Anna Arndt', now(), 'B1', 'Hergang lang', 'Knie', true, true, now() - interval '2 days', null, null),
+             ('00000000-0000-4000-8000-0000630000a2', $1, 'bernd-b', 'Bernd Baum', now(), 'B1', 'Hergang', 'Hand', false, false, now() - interval '5 days', now(), null),
+             ('00000000-0000-4000-8000-0000630000a3', $1, 'bernd-b', 'Bernd Baum', now(), 'B1', 'Hergang', 'Hand', false, false, now() - interval '50 days', null, now())`, [KONTEN.ma.sub]);
+    // 324
+    await kv("state:nichtkonformitaeten", [
+      { id: "NK-1", herkunft: { art: "ereignis", ref: "arbeitsunfall:00000000-0000-4000-8000-0000630000a1" }, bewertung: null, abschluss: null, erfasstAm: vor(4) },
+      { id: "NK-2", herkunft: { art: "ereignis", ref: "arbeitsunfall:x2" }, bewertung: { stufe: "mittel" }, abschluss: null, erfasstAm: vor(8) },
+      { id: "NK-3", herkunft: { art: "audit", ref: "audit:1" }, bewertung: null, abschluss: null, erfasstAm: vor(1) },
+    ]);
+    // 305
+    await kv("state:material", { bewegungen: [], miete: [
+      { id: "m1", bezeichnung: "Bauzaun 20 m", beginn: tag(-20), rueckgabeGeplant: tag(-2), preis: 1234 },
+      { id: "m2", bezeichnung: "Rüttler", beginn: tag(-20), rueckgabeGeplant: tag(-2), rueckgabeIst: tag(-3) },
+      { id: "m3", bezeichnung: "Kran", beginn: tag(-20), rueckgabeGeplant: tag(5) },
+      { id: "m4", bezeichnung: "Alt", beginn: tag(-90), rueckgabeGeplant: tag(-60), archiv: { art: "storniert" } },
+    ] });
+    // 311
+    await kv("state:unterkunft", { unterkuenfte: [
+      { id: "u1", name: "Haus Nord", belegungen: [{ von: tag(-28), bis: tag(-15), name: "Anna Arndt" }] },
+      { id: "u2", name: "Haus Süd", belegungen: [{ von: tag(-40), bis: "", name: "Bernd Baum" }] },
+    ] });
+    await kv("state:unterkunft_vertraege", { vertraege: [
+      { id: "v1", unterkunftId: "u1", von: tag(-60), bis: "", status: "Aktiv", betrag: 1234 },
+      { id: "v2", unterkunftId: "u2", von: tag(-60), bis: "", status: "Aktiv" },
+      { id: "v3", unterkunftId: "u1", von: tag(-60), bis: "", status: "Storniert" },
+    ] });
+    // 310
+    await q(`insert into public.zwilling_fakten (id, quelle, herkunft, regel, objekt_art, objekt_ref, titel, frist, inhaber, erste_am, letzte_am)
+      values ('ereignis:planaenderung:aa', 'ereignis', 'planaenderung', 'planaenderung', 'projekt', 'aa', 'Planänderung · KW 50', $1, '{unterkunft}', now() - interval '3 days', now() - interval '3 days'),
+             ('ereignis:planaenderung:bb', 'ereignis', 'planaenderung', 'planaenderung', 'projekt', 'bb', 'Planänderung · KW 51', $1, '{unterkunft}', now() - interval '1 day', now() - interval '1 day'),
+             ('ereignis:planaenderung:cc', 'ereignis', 'planaenderung', 'planaenderung', 'projekt', 'cc', 'Planänderung · KW 40', $1, '{unterkunft}', now() - interval '60 days', now() - interval '60 days')`, [tag(1)]);
+    // 315
+    await kv("state:fahrgemeinschaften", { fahrgemeinschaften: [
+      { id: "g1", datum: tag(1), status: "Bestätigt", fahrer: { maId: "f1", name: "Fahrer" }, mitfahrer: [{ maId: "anna-a", name: "Anna Arndt" }, { maId: "bernd-b", name: "Bernd Baum" }, { name: "Carla Cord" }],
+        empfangen: { "bernd-b": vor(0.1) }, absagen: { "carla cord": { grund: "krank" } } },
+      { id: "g2", datum: tag(5), status: "Bestätigt", fahrer: { maId: "f1" }, mitfahrer: [{ maId: "anna-a" }] },
+      { id: "g3", datum: tag(0), status: "Abgelehnt", fahrer: { maId: "f1" }, mitfahrer: [{ maId: "anna-a" }] },
+    ] });
+    // 327
+    await kv("state:projekte", [{ id: "p1", titel: "A7 Nord" }, { id: "p2", titel: "B3 Süd" }, { id: "p3", titel: "Alt", archiviert: true }]);
+    // 241
+    await kv("state:sonstige_antraege", { antraege: [
+      { id: "s1", typ: "vorschuss", status: "offen", createdAt: vor(4), betrag: 1234, name: "Anna Arndt" },
+      { id: "s2", typ: "vorschuss", status: "genehmigt", createdAt: vor(9) },
+      { id: "s3", typ: "sonderfall", status: "offen", createdAt: vor(1) },
+    ] });
+  });
+
+  it.runIf(hat("diagnose"))("254 Admin : même erreur ≥ 2× en 7 jours (rpc:a 3×, rpc:c 2× ; rpc:b 1×, rpc:d hors fenêtre)", async () => {
+    const r = await lesen("master");
+    expect(r.profil).toBe("master");
+    expect(r.quellen.diagnose.basis).toBe(5);
+    expect(r.quellen.diagnose.faelle.map((f) => f.text)).toEqual(["Wiederholter Fehler: 3× in 7 Tagen", "Wiederholter Fehler: 2× in 7 Tagen"]);
+    expect(J(r)).not.toMatch(/rpc:/);
+    expect(r.quellen.diagnose.seit).toBe(HEUTE);
+  });
+  it.runIf(hat("au"))("268 Lohn : un seul cas (k1 : 5 jours sans AU) ; faits d'absence 28 jours ; rien de personnel", async () => {
+    const r = (await lesen("lohn")).quellen;
+    expect(r.au_3t.faelle).toHaveLength(1);
+    expect(r.au_3t.faelle[0].text).toBe("Abwesenheit ohne AU-Bescheinigung seit 5 Tagen");
+    expect(r.au_3t.basis).toBe(4);   // k1, k2, k3, k6 (k4 beantragt, k5 Urlaub, k7 gelöscht)
+    expect(r.au_3t.fakten).toEqual({ abwesenheiten_28t: 3, tage_28t: 6 + 6 + 2 });
+    expect(J(r)).not.toMatch(NAMEN_VERBOTEN);
+    expect(J(r)).not.toMatch(/"k1"/);
+  });
+  it.runIf(hat("vorschuss"))("241 Lohn et GF : Vorschuss en attente (statut, date ; jamais le montant)", async () => {
+    const l = (await lesen("lohn")).quellen.vorschuss;
+    const c = (await lesen("chefin")).quellen.vorschuss;
+    expect(l).toEqual(c);
+    expect(l.basis).toBe(2);
+    expect(l.faelle).toHaveLength(1);
+    expect(J(l)).not.toMatch(NAMEN_VERBOTEN);
+  });
+  it.runIf(hat("schaden"))("299 / 300 Fuhrpark : Schaden e1 ouvert + Arbeitsunfall a1 non bearbeitet ; rien du registre", async () => {
+    const r = (await lesen("fuhrpark")).quellen.schaden;
+    expect(r.basis).toBe(2 + 2);
+    expect(r.faelle.map((f) => f.text).sort()).toEqual(["Arbeitsunfall noch nicht als bearbeitet markiert", "Schaden gemeldet, noch nicht erledigt"]);
+    expect(J(r)).not.toMatch(NAMEN_VERBOTEN);
+  });
+  it.runIf(hat("unfall_verwaltung") && hat("unfall_qm"))("276 Verwaltung : a1 non bearbeitet ; 324 QM : NK-1 sans bewertung", async () => {
+    const v = (await lesen("verwaltung")).quellen.unfall;
+    expect([v.basis, v.faelle.length]).toEqual([2, 1]);
+    const m = (await lesen("qm")).quellen.unfall_ursache;
+    expect([m.basis, m.faelle.length]).toEqual([2, 1]);
+    expect(J(v) + J(m)).not.toMatch(NAMEN_VERBOTEN);
+  });
+  it.runIf(hat("miete"))("305 Material : m1 en retard de 2 jours (m2 rendu, m3 futur, m4 archivé) ; aucun prix", async () => {
+    const r = (await lesen("material")).quellen.miete;
+    expect(r.basis).toBe(3);
+    expect(r.faelle.map((f) => f.text)).toEqual(["Mietmaterial seit 2 Tagen überfällig · Bauzaun 20 m"]);
+    expect(J(r)).not.toMatch(/1234/);
+  });
+  it.runIf(hat("unterkunft_leer"))("311 Unterkunft : Haus Nord payé sans occupant depuis la fin de sa Belegung (14 nuits) ; Haus Süd occupé", async () => {
+    const r = (await lesen("unterkunft")).quellen.leer;
+    expect(r.basis).toBe(2);
+    const naechte = r.faelle.reduce((s, f) => s + Number(/: (\d+) N/.exec(f.text)[1]), 0);
+    expect(naechte).toBe(14);
+    expect(r.faelle.every((f) => f.text.startsWith("Haus Nord · KW "))).toBe(true);
+    expect(J(r)).not.toMatch(NAMEN_VERBOTEN);
+  });
+  it.runIf(hat("unterkunft_anpassung"))("310 Unterkunft : deux Planänderungen récentes sans geste (cc trop vieille)", async () => {
+    const r = (await lesen("unterkunft")).quellen.anpassung;
+    expect(r.basis).toBe(3);
+    expect(r.faelle.map((f) => f.ref)).toEqual(["ereignis:planaenderung:aa", "ereignis:planaenderung:bb"]);
+    expect(r.faelle.every((f) => f.geste === "belegung_angepasst")).toBe(true);
+  });
+  it.runIf(hat("fahrt_person"))("315 Fahrgemeinschaft : demain, Anna sans « Ich komme », Carla absagt ; g2 trop loin, g3 abgelehnt ; sans nom", async () => {
+    const r = (await lesen("fahrgemeinschaft")).quellen.fahrt_person;
+    expect(r.basis).toBe(4);
+    expect(r.faelle.map((f) => f.text).sort()).toEqual(["Mitfahrt abgesagt — Fahrt fehlt", "Mitfahrt ohne „Ich komme“"]);
+    expect(J(r)).not.toMatch(/Anna|Carla|anna-a/);
+  });
+  it.runIf(hat("wirtschaft"))("327 Statistiker : deux chantiers actifs, jamais vérifiés", async () => {
+    const r = (await lesen("statistiker")).quellen.wirtschaft;
+    expect(r.basis).toBe(2);
+    expect(r.faelle.map((f) => [f.ref, f.seit, f.text])).toEqual([["p1", null, "A7 Nord · noch nie geprüft"], ["p2", null, "B3 Süd · noch nie geprüft"]]);
+  });
+});
+
+describe("⑤ donnée vide et « seit »", () => {
+  it.runIf(hat("miete"))("magasin vide → basis 0 ; illisible → la source manque (jamais un zéro)", async () => {
+    await kv("state:material", { miete: [] });
+    const r = (await lesen("material")).quellen.miete;
+    expect([r.basis, r.faelle.length]).toEqual([0, 0]);
+    await q("update public.app_state set value = 'kaputt{' where key = 'state:material'");
+    expect((await lesen("material")).quellen).toEqual({});
+  });
+  it.runIf(hat("diagnose"))("« seit » posé une fois, jamais avancé", async () => {
+    await q("update public.zwilling_messung_beginn set seit = '2026-12-01T08:00:00Z' where quelle = 'diagnose'");
+    expect((await lesen("master")).quellen.diagnose.seit).toBe("2026-12-01");
+  });
+});
+
+describe("⑥ gestes", () => {
+  it("le mauvais profil, un secondaire, une ref invalide : refusés", async () => {
+    expect(await als("lohn", "select public.zwilling_messung_geste_setzen('belegung_angepasst', 'ereignis:planaenderung:aa') r")).toBe("42501");
+    expect(await als("chefin", "select public.zwilling_messung_geste_setzen('wirtschaft_geprueft', 'p1') r")).toBe("42501");
+    expect(await als("statistiker", "select public.zwilling_messung_geste_setzen('wirtschaft_geprueft', 'p 1; drop') r")).toBe("22023");
+    expect(await als("statistiker", "select public.zwilling_messung_geste_setzen('anderes', 'p1') r")).toBe("22023");
+  });
+  it.runIf(hat("unterkunft_anpassung"))("Belegung angepasst → le cas aa se ferme ; un nouvel envoi le rouvre", async () => {
+    const r = await als("unterkunft", "select public.zwilling_messung_geste_setzen('belegung_angepasst', 'ereignis:planaenderung:aa') r");
+    expect(r.ok).toBe(true);
+    expect((await lesen("unterkunft")).quellen.anpassung.faelle.map((f) => f.ref)).toEqual(["ereignis:planaenderung:bb"]);
+    await q("update public.zwilling_fakten set letzte_am = now() + interval '1 minute' where id = 'ereignis:planaenderung:aa'");
+    expect((await lesen("unterkunft")).quellen.anpassung.faelle.map((f) => f.ref)).toEqual(["ereignis:planaenderung:bb", "ereignis:planaenderung:aa"]);
+  });
+  it.runIf(hat("wirtschaft"))("Wirtschaftlichkeit geprüft → p1 porte sa date", async () => {
+    await als("statistiker", "select public.zwilling_messung_geste_setzen('wirtschaft_geprueft', 'p1') r");
+    const f = (await lesen("statistiker")).quellen.wirtschaft.faelle;
+    expect(f[0].ref).toBe("p2");
+    expect(f[1].ref).toBe("p1");
+    expect(f[1].seit).toBeTruthy();
+    expect(f[1].text).toBe("A7 Nord");
+  });
+  it.runIf(hat("wirtschaft"))("inverses : la source disparaît (null), rien n'est effacé", async () => {
+    const n = (await q("select count(*)::int r from public.zwilling_messung_geste"))[0].r;
+    await W.exec(lies("supabase/rollback/20261213630800_zwilling_messung_wirtschaft_inverse.sql"));
+    expect((await lesen("statistiker")).quellen).toEqual({});
+    await W.exec(lies("supabase/rollback/20261213630000_zwilling_messung_alles_inverse.sql"));
+    expect(await lesen("statistiker")).toBe("42501");
+    expect((await q("select count(*)::int r from public.zwilling_messung_geste"))[0].r).toBe(n);
+  });
+});

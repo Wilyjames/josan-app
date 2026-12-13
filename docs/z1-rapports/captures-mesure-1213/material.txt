@@ -1,0 +1,32 @@
+MEIN REGELKREIS · MATERIALWIRTSCHAFT
+
+Bringt das richtige Material auf die Baustelle und holt es zurück.
+1
+Ziel mit Abweichung
+Bedingung: Material
+Keine Aktion offen.
+Die Abweichungen stehen unter „Meine Ziele“.
+Meine Ziele
+1 Abweichung
+
+Material vor jeder Schicht bereit
+
+erreicht
+
+Rückgaben nach jedem Baustellenende
+
+erreicht
+
+Kein Mietmaterial verspätet zurückgegeben
+
+Quelle: Mietmaterial (geplante Rückgabe)
+
+1 Fall
+Danach
+nach freigegebenen Stunden
+Nichts weiter offen.
+Deine Hebel
+Bereitstellung bestätigen
+Rückgabe buchen
+Nachbestellen prüfen
+Material einem Einsatz zuordnen

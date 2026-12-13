@@ -192,8 +192,11 @@ describe("④ l'écran dit ces unités, et le contrat de la barre ne bouge pas",
   });
 
   it("chaque champ de période porte un nom lisible pour qui n'a pas d'yeux", () => {
-    for (const t of ["month", "number"])
-      expect(BARRE, `type ${t}`).toContain(`type="${t}"`);
+    expect(BARRE, "type number").toContain('type="number"');
+    // N2 (13.12.2026) : le mois n'est plus un `type="month"` nu (peint dans la langue de l'appareil) mais MonatFeld,
+    // le champ de la maison — même valeur « AAAA-MM », même nom lisible (aria-label passé à l'input couvert).
+    expect(BARRE).not.toContain('type="month"');
+    expect(BARRE).toContain('<MonatFeld className="inp" aria-label={tt("Monat")}');
     // MOBIL-B (30.11.2026) · P2-8 : la KW n'est plus un `type="week"` (inconnu d'iOS Safari) mais KwWahl
     // (année + numéro), qui porte ses deux noms lui-même (« Jahr der KW », « Woche (KW) ») — banc mobil-b/kw-wahl.
     expect(BARRE).not.toContain('type="week"');

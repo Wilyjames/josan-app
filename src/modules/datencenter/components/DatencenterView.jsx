@@ -774,7 +774,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
                           {" "}
                           <button className="linkbtn" onClick={() => { setFondFehler(""); setBearbeiten({ id: d.id, name: d.name, kategorie: d.kategorie, urspruenglich: { name: d.name, kategorie: d.kategorie } }); }}>✎ {tt("Bearbeiten")}</button>
                           {" "}
-                          <button className="linkbtn del" onClick={() => entfernen(d)}>🗑</button>
+                          <button className="linkbtn del" aria-label={tt("Löschen")} onClick={() => entfernen(d)}>🗑</button>
                           {(d.bearbStatus === "archiviert" || d.bearbStatus === "geloescht") && <>
                             {" "}
                             <button className="linkbtn" onClick={() => suiviWiederherstellen(d)}>

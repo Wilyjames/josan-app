@@ -79,6 +79,16 @@ ${D} .antr-btns button{background:var(--akzent-weich);border-color:color-mix(in 
 ${D} .antr-btns button span{color:var(--tinte)}
 ${D} .antr-list{background:var(--flaeche);border-color:var(--linie)}
 ${D} .antr-item{border-bottom-color:var(--linie)}
+/* Q10 (13.12) · MONITEUR DU BUREAU (2560 x 1080, Wortlaut 489) : « Anträge » etait une colonne de 1180 px
+   centree, deux grands vides de part et d autre. Des 1800 px : toute la largeur, les neuf tuiles en 3 x 3 a
+   gauche, la liste des demandes a droite. Sous 1800 px : rien ne change. */
+@media (min-width:1800px){
+.maapp .macontent:has(>[data-anker="ma-antr"]){max-width:none}
+${S} [data-anker="ma-antr"]:has(>.antr-list){display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);column-gap:var(--sp-6);align-items:start}
+${S} [data-anker="ma-antr"]>.antr-btns.four{grid-template-columns:repeat(3,minmax(0,1fr))}
+${S} [data-anker="ma-antr"]>.antr-btns.four button:last-child:nth-child(odd){grid-column:auto;min-height:104px}
+${S} [data-anker="ma-antr"]>.antr-list{margin-top:0}
+}
 
 /* ⑥ CHAT — Abteilungen als klare Zeilen mit Symbolfeld und Pfeil,
    Baustellen-Chats als Karten, Blasen weicher, Eingabe groß. */
