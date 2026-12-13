@@ -329,3 +329,27 @@ Correspondance : Neuer Auftrag → `neue_baustelle` ; Baustellenende → `bauste
 | `7-ereignis-start-file.test.js` : corps d'hier à l'octet, inverse, additif, plage 6609xx–6619xx | 12 |
 | `7-ereignis-start-karte.test.jsx` : porte, mots, écran | 9 |
 | captures `a5-ereignis-start-*` (2560, 1920, 1440, 390 ; clair et sombre ; relues, 0 débordement) | 8 |
+
+### A5 suite — les écrans existants émettent leurs événements (SYNC Z1 13:45)
+
+Sous la même clé (`n3:q2_reste_1213`, et seulement si `zwilling:ein_zustand_1213` est allumée, comme la porte elle-même), quatre écrans existants émettent maintenant leur événement par le RPC existant `zwilling_ereignis_melden`. Un module commun, `src/modules/zwillingZustand/n3Emittenten1213.js`, le fait pour les quatre :
+
+| événement | geste qui l'émet | objet (référence hachée, jamais en clair) |
+|---|---|---|
+| neuer_auftrag | création d'un projet (`projekteRepository.anlegen`, après l'écriture ; le double clic qui rend le même projet n'émet rien) | l'id du projet |
+| baustellenende | « Archivieren » d'une Baustelle dans le panneau des Baustellen (la clôture de l'app ; « Zurückholen » n'émet rien) | le nom normalisé de la Baustelle |
+| aufnahme | « + Mitarbeiter » (`neuerMitarbeiterMitSpur`, l'unique porte de création de fiche ; le double clic n'émet rien) | l'id de la fiche |
+| nachweis_ablauf | chaque pièce de la Vorschau des Nachweise (Verwaltung), avec son échéance en `frist` | l'id du dossier (personne + pièce) |
+
+Ni nom, ni Kunde, ni Projekt-Nr, ni type de pièce, ni motif ne partent. Une seule émission par objet : le poste ne réémet pas, le serveur est idempotent sur l'id du fait, et le départ de l'Ablauf est tracé une fois. Un émetteur ne fait jamais échouer le geste : il n'est pas attendu et ne lève pas. Clé éteinte : rien n'est bâti, aucun appel. La Planänderung reste nommée et n'a pas d'Ablauf. App.jsx : 0 ligne. Dans les quatre fichiers touchés, l'import est ajouté en bas et l'appel sur une ligne existante : aucune ligne du haut ne bouge.
+
+Aucun écran ne change d'aspect (l'émission est silencieuse) ; ce qu'elle déclenche se voit dans la carte « Vom Ereignis gestartet » (captures `a5-ereignis-start-*`).
+
+| banc (UTC et Berlin) | tests |
+|---|---|
+| `8-emit-modul.test.js` : AUS, bâtisseurs, une fois par objet, panne | 6 |
+| `8-emit-neuer-auftrag.test.js` : création réelle d'un projet (magasin de démonstration) | 4 |
+| `8-emit-aufnahme.test.js` : création réelle d'une fiche | 4 |
+| `8-emit-baustellenende.test.jsx` : clic réel sur « Archivieren » du panneau | 4 |
+| `8-emit-nachweis.test.jsx` : le crochet de la Vorschau, et son appel dans l'écran | 3 |
+
