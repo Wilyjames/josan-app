@@ -6,6 +6,7 @@
 // ============================================================
 import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useRef, useState } from "react"; import { fz4Toast, fzI } from "../fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier) ; lot 4 (clé fuhrpark:emoji_lot4_1205 ; AUS : hier)
 import { tt } from "../../../i18n.js";
+import DatumZeitFeld from "../../../components/DatumZeitFeld.jsx";   // N2 13.12 : date + heure de la maison, plus de datetime-local natif
 import { clean } from "../../../lib/format.js";
 import { queryClient } from "../../../data/queryClient.js";
 import { fuhrparkRepository } from "../repository.js";
@@ -68,7 +69,7 @@ export default function SchadenMelden({ fp = {}, fahrgemeinschaften = [], fahrte
         </div>
         {verletztHinweis && <p className="mx-hint2" role="note" data-anker="fuhrpark-unfall-verletzt">{tt(verletztHinweis)}</p>}
         <label className="mx-fld">{tt("Wann? (darf in der Vergangenheit liegen)")}
-          <input className="mx-inp2" type="datetime-local" max={lokal(new Date(jetzt))} value={zeit} onChange={(e) => setZeit(e.target.value)} /></label>
+          <DatumZeitFeld max={lokal(new Date(jetzt))} value={zeit} onChange={(e) => setZeit(e.target.value)} /></label>
         {alt && <label className="mx-fld">{tt("Warum erst jetzt? (Pflicht, älter als 7 Tage)")}<input className="mx-inp2" value={spaet} onChange={(e) => setSpaet(e.target.value)} /></label>}
         <label className="mx-fld">{tt("Wo? (optional)")}<input className="mx-inp2" value={ort} onChange={(e) => setOrt(e.target.value)} /></label>
         <label className="mx-fld">{tt(SCHADEN_TEXTE.beschreibungPflicht)}<textarea className="mx-inp2" rows={3} value={text} onChange={(e) => setText(e.target.value)} /></label>

@@ -9,6 +9,7 @@
 import { klartextBreit } from "../../../lib/klartextBreit.js"; import { createElement, useRef, useState } from "react"; import { josanFormularAn } from "../josanFormular.js"; import JosanProtokollSheet from "../josanSheet.jsx"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { fz4Toast, fzI, fzT, lot3An } from "../fzIkon.jsx"; import { gemI } from "../../gemeinsam/emojiGemeinsam.jsx";   // FIX-TANK 08.11 (n°15) : 🚗 / 🪪 → icônes au trait   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier) ; lot 4 (clé fuhrpark:emoji_lot4_1205 ; AUS : hier)
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
+import DatumZeitFeld from "../../../components/DatumZeitFeld.jsx";   // N2 13.12 : date + heure de la maison, plus de datetime-local natif
 import { clean } from "../../../lib/format.js";
 import { saveFile } from "../../../lib/files.js";
 import { fzDeepLink } from "../../../lib/qr.js";
@@ -188,7 +189,7 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
                 on signait au doigt, et le refus tombait après. Le PV révoqué
                 ne compte plus (letztesProtokoll). */}
             {zeitAn && <label className="lbl" data-anker="fz-prot-zeitpunkt">{tt("Zeitpunkt der Übergabe")}
-              <input className="inp" type="datetime-local" value={zeitLokal} max={isoNachLokal(new Date(offenSeit + 5 * 60000).toISOString())} onChange={(e) => setZeitLokal(e.target.value)} />
+              <DatumZeitFeld value={zeitLokal} max={isoNachLokal(new Date(offenSeit + 5 * 60000).toISOString())} onChange={(e) => setZeitLokal(e.target.value)} />
               <span className="hint">{tt(zeitLokal ? "Nachträglich erfasst — Erfassung und angegebene Zeit werden beide gespeichert." : "Leer = jetzt.")}</span></label>}
             {zeitAn && nachtrag && <label className="lbl" data-anker="fz-prot-zeitpunkt-grund">{tt("Begründung für die nachträgliche Erfassung")} *
               <input className="inp" value={zeitGrund} onChange={(e) => setZeitGrund(e.target.value)} placeholder={tt("z. B. Übergabe gestern Abend, Telefon ohne Netz")} /></label>}

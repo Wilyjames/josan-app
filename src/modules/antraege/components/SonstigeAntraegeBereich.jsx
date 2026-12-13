@@ -30,6 +30,7 @@ import {
 } from "../logic.js";
 // §7 — la timeline et le chemin autorisé : une seule source pour l'écran
 // et pour le repository.
+import DatumZeitFeld from "../../../components/DatumZeitFeld.jsx";   // N2 13.12 : date + heure de la maison, plus de datetime-local natif
 import { antragTimeline, ANTRAG_UEBERGANG, liegengebliebene, tauschUmsetzbarFehler, tauschKollegeFehler } from "../timeline.js"; import ImpaktVorschau from "../../zwillingRegler/etape5/ImpaktVorschau.jsx";   // Z1 5b (13.12) : aperçu d'impact, clé zwilling:modul_band_1213
 
 const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
@@ -424,7 +425,7 @@ function CheckinKorrektur({ c, sa, drole, toast }) {
   return (
     <div className="kf-lt-form kf-revision">
       <label className="lbl" {...bezug("son-1").lbl}>{tt("Tatsächliche Ankunft")}</label>
-      <input {...bezug("son-1").feld} className="inp" type="datetime-local" value={am}
+      <DatumZeitFeld {...bezug("son-1").feld} value={am}
         onChange={(e) => setAm(e.target.value)} />
       <label className="lbl" {...bezug("son-2").lbl}>{tt("Grund (Pflicht)")}</label>
       <textarea {...bezug("son-2").feld} className="inp ta" rows={2} value={grund}

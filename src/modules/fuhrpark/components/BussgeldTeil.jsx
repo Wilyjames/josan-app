@@ -15,6 +15,7 @@
 // ============================================================
 import { useEffect, useMemo, useState } from "react"; import { fz4Toast, fzI } from "../fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier) ; lot 4 (clé fuhrpark:emoji_lot4_1205 ; AUS : hier)
 import { tt } from "../../../i18n.js";
+import ZeitFeld from "../../../components/ZeitFeld.jsx";
 import { frage } from "../../../lib/frage.js";
 import { clean, euro } from "../../../lib/format.js";
 import { heuteIso, berlinDatum } from "../../../lib/dates.js";
@@ -54,7 +55,7 @@ export function BussgeldFormTeil({ form = {}, setForm, fp = {}, mitarbeiter = []
     <div className="fp-form" data-anker="fuhrpark-bussgeld-form" style={{ gridColumn: "1 / -1" }}>
       {form.typ === "bussgeld" &&
         <label className="lbl">{tt("Uhrzeit der Tat")} *
-          <input type="time" className="inp" value={form.uhrzeit || ""} onChange={(e) => setForm({ ...form, uhrzeit: e.target.value })} /></label>}{/* pas ZeitFeld : il importe zeitFeld.css, que le paquet du Fuhrpark (bancs p099, rolldown) refuse */}
+          <ZeitFeld value={form.uhrzeit || ""} onChange={(e) => setForm({ ...form, uhrzeit: e.target.value })} /></label>}{/* N2 13.12 : ZeitFeld de la maison (le paquet des bancs p099 rend les .css vides) */}
       <div className="lbl" style={{ gridColumn: "1 / -1" }} data-testid="bussgeld-fahrer-vorschlag">
         {tt("Fahrer zu dieser Zeit")}:{" "}
         {vorschlag && vorschlag.maId

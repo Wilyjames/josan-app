@@ -11,6 +11,8 @@ import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
 import { gespraechMaEingabe } from "../gespraechTermin.js";
+import DatumZeitFeld from "../../../components/DatumZeitFeld.jsx";   // N2 13.12 : plus de datetime-local natif (gabarit du navigateur, pas en allemand)
+import ZeitFeld from "../../../components/ZeitFeld.jsx";
 
 const GESPRAECH_ORT_MAX = 60;   // la borne du serveur (gespraech_termin_ma_anlegen)
 
@@ -45,10 +47,10 @@ export default function GespraechTerminDialog({ name = "", onFertig }) {
         <div className="frage-b">
           <p className="frage-t">{tt("Das Gespräch ist genehmigt. Mit Termin sieht der Mitarbeiter ihn unter „Anträge“ und bekommt eine Benachrichtigung. Ohne Termin entsteht eine Aufgabe „Gespräch vereinbaren“.")}</p>
           <label className="lbl" htmlFor="gespraech-termin-beginn">{tt("Datum und Uhrzeit")}</label>
-          <input id="gespraech-termin-beginn" ref={ersterRef} className="inp frage-voll" type="datetime-local" value={lokal}
+          <DatumZeitFeld id="gespraech-termin-beginn" ref={ersterRef} className="frage-voll" value={lokal}
             onChange={(e) => { setLokal(e.target.value); setFehler(""); }} data-anker="gespraech-termin-beginn" />
           <label className="lbl" htmlFor="gespraech-termin-ende">{tt("Ende (optional)")}</label>
-          <input id="gespraech-termin-ende" className="inp frage-voll" type="time" value={bis}
+          <ZeitFeld id="gespraech-termin-ende" className="inp frage-voll" value={bis}
             onChange={(e) => { setBis(e.target.value); setFehler(""); }} data-anker="gespraech-termin-ende" />
           <label className="lbl" htmlFor="gespraech-termin-ort">{tt("Ort (optional)")}</label>
           <input id="gespraech-termin-ort" className="inp frage-voll" maxLength={GESPRAECH_ORT_MAX} value={ort}

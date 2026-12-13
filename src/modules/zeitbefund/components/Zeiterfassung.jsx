@@ -1128,7 +1128,7 @@ export const ZeiterfassungZeile = memo(function ZeiterfassungZeile({ z, darf, re
     ? (ohneSchicht ? tt("Diese Zeile hat keine Schicht — hier gibt es keine Zelle zu füllen.") : (spaetSperre ? tt(spaetSperre) : ""))
     : sperrGrund; const sperrIst = istSperre == null ? sperrGrund : (ohneSchicht ? tt("Diese Zeile hat keine Schicht — hier gibt es keine Zelle zu füllen.") : (istSperre || (spaetSperre ? tt(spaetSperre) : "")));   // EXT-20 : la case Ist du Mitarbeiter suit SA règle (sa case, la Schicht du Sakra, jamais une case geprüft)
 
-  const IstFeld = sicht === "sakra" ? ZeitFeld : "input"; const istKlasse = sicht === "sakra" ? "inp ze-zf" : "inp ze-inp";   // 09.11 2c
+  const IstFeld = ZeitFeld; const istKlasse = sicht === "sakra" ? "inp ze-zf" : "inp ze-inp";   // 09.11 2c · N2 13.12 (audit app-A) : le champ d heure de la maison dans TOUTES les vues, plus d input[time] nu côté Dispo
   const zid = (sp) => zellId(z.id, sp);
   const aktiv = (sp) => (zelle === zid(sp) ? " ze-zelle-an" : "");
   // La case DÉPLIÉE (Entrée) : elle appartient à cette ligne, et elle nomme
@@ -1160,7 +1160,7 @@ export const ZeiterfassungZeile = memo(function ZeiterfassungZeile({ z, darf, re
         <div className="ze-zeit" data-zelle={zid("ist")} tabIndex={0}
           onFocus={() => setZelle(zid("ist"))}>
           {/* 09.11 MA-DESIGN-2c (APRÈS-A, recette MA réelle) : chez la Sakra (Plan MA), le champ d'heure de la maison
-              (ZeitFeld : « 07:00 Uhr » + icône), jamais l'input[time] nu du navigateur. Les vues Dispo gardent le leur. */}
+              (ZeitFeld : « 07:00 Uhr » + icône), jamais l'input[time] nu du navigateur. N2 13.12 : les vues Dispo aussi. */}
           <IstFeld className={istKlasse} type="time" value={von} aria-label={tt("Ist von")}
             data-anker="ze-ist-von" disabled={!!sperrIst || laeuft}
             title={sperrIst} onChange={(e) => setVon(e.target.value)} />

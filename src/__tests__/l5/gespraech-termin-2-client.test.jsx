@@ -258,7 +258,7 @@ describe("⑤ l'état vu par le décideur et le MA ; la carte Heute", () => {
   });
   it("la boîte « verschieben » : pré-remplie, « Abbrechen », pas de liste de comptes", () => {
     const h = renderToStaticMarkup(createElement(Dialog2, { modus: "verschieben", name: "Testa Muster", vorher: { lokal: "2026-12-15T23:30", bis: "23:45", ort: "Büro" }, onFertig: () => {} }));
-    expect(h).toContain('value="2026-12-15T23:30"');
+    expect(h).toContain('value="2026-12-15"'); expect(h).toContain('value="23:30"');   // N2 13.12 : la date et l'heure dans les champs de la maison (DatumZeitFeld), même valeur pré-remplie « 2026-12-15T23:30 »
     expect(h).toContain('value="23:45"');
     expect(h).toContain("Abbrechen");
     expect(h).toContain("Gesprächstermin verschieben");

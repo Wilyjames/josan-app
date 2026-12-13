@@ -148,11 +148,13 @@ describe("③ l'écran du MA (Anträge › MaAntragAktionen) et la boîte du dé
     gt.gespraechTermineVergessen();
     expect(await gt.gespraechTermineLesen({ client: client({ data: null, error: { code: "42501" } }) })).toEqual([]);
   });
-  it("la boîte : un champ datetime-local, une fin, un lieu ≤ 60 ; le Thema n'y est pas", () => {
+  it("la boîte : date et heure (champs de la maison, N2 13.12 : plus de datetime-local natif), une fin, un lieu ≤ 60 ; le Thema n'y est pas", () => {
     expect(dlg).not.toBe(null);
     const h = renderToStaticMarkup(createElement(dlg.default, { name: "Testa Muster", onFertig: () => {} }));
-    expect(h).toContain('type="datetime-local"');
-    expect(h).toContain('type="time"');
+    expect(h).not.toContain('type="datetime-local"');   // N2 13.12 : le gabarit natif est peint dans la langue de l'appareil
+    expect(h).toContain('class="datum-zeit-feld');
+    expect(h).toContain('class="datum-feld');
+    expect(h).toContain('class="zeit-feld');
     expect(h).toContain('maxLength="60"');
     expect(h).toContain("Testa Muster");
     expect(h).not.toContain("Thema privat");
