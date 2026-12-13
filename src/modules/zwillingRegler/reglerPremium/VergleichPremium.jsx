@@ -13,7 +13,7 @@ import { DROLE_LABEL } from "../../../lib/roles.js";
 import { berlinTag, dayDate, isoDay } from "../../../lib/dates.js";
 import { BUERO_PROFILE } from "../stand.js";
 import { ketteVoll } from "../leitstand/kette.js";
-import { useLeitstandDaten } from "../leitstand/laden.js";
+import { useLeitstandDaten, leitstandPorten } from "../leitstand/laden.js";
 import { SIM_ARTEN, simulieren, vorschauZeilen, vergleichen } from "../leitstand/simulator.js";
 import { zeitraumFenster } from "../leitstand/ausnahmen.js";
 import { Held, Teil, Leer, Skelett } from "../premium/leitstandBausteine.jsx";
@@ -23,11 +23,23 @@ import { ReglerHuelle } from "./ZielePremium.jsx";
 import { vergleichUrteil } from "./modellVoll.js";
 import { q2An } from "../q2/schalter.js";   // Q2 (13.12) : « Neue Baustelle » sous zwilling:q2_konzept_1213 (AUS : les trois sortes d'hier)
 import { NEUE_BAUSTELLE, neueBaustelleSimulieren } from "../q2/neueBaustelle.js";
+import { q6An } from "../q6/schalter.js";   // Q6 l.136/143 : « Einstellung testen » dans le même simulateur (AUS : rien)
+import { SIM_ARTEN_Q6, einstellungZeilen } from "../leitstand/simulator.js";
+import { FRISTEN_KATALOG } from "../leitstand/fristenWirken.js";
 
 const ARTEN_HIER = ["ausfall_personal", "plan_baustelle", "vertretung"];
-const artenHier = () => (q2An() ? [...SIM_ARTEN.filter((a) => ARTEN_HIER.includes(a.key)), NEUE_BAUSTELLE] : SIM_ARTEN.filter((a) => ARTEN_HIER.includes(a.key)));
+const artenHier = () => [...(q2An() ? [...SIM_ARTEN.filter((a) => ARTEN_HIER.includes(a.key)), NEUE_BAUSTELLE] : SIM_ARTEN.filter((a) => ARTEN_HIER.includes(a.key))), ...(q6An() ? SIM_ARTEN_Q6.filter((a) => a.key === "einstellung") : [])];
+const SCHRAUBEN = FRISTEN_KATALOG.filter((f) => f.art === "objektiv" || f.art === "vorwarnung");
+const schraube = (el) => SCHRAUBEN.find((f) => f.element === el) || null;
+const FEHLER_GRUND = Object.freeze({   // Q6 : jamais un résultat muet — la raison en clair
+  nur_traeger: "Nur Geschäftsführung oder Lohnbüro sehen die Vorschuss-Anträge.",
+  messung_aus: "Die Messung der Vorschüsse ist gerade ausgeschaltet.",
+  keine_regel_in_der_file: "Diese Stellschraube hat noch keine Quelle auf dem Server.",
+  nicht_gelesen: "Der Server konnte das Szenario gerade nicht durchspielen.",
+});
+const werteFuer = (f) => (f && f.einheit === "stunden" ? [24, 48, 72, 96] : [1, 2, 3, 5]);
 const zahl = (x) => (x == null ? "—" : NF.format(x));
-const bereit = (w) => (w.art === "ausfall_personal" ? !!w.funktion && !!w.anzahl : w.art === "plan_baustelle" ? !!w.baustelle : w.art === "vertretung" ? (w.abwesend || []).length > 0 : w.art === "neue_baustelle" ? !!w.personen && !!w.tage : w.art === "gespeichert" ? !!w.id : false);
+const bereit = (w) => (w.art === "ausfall_personal" ? !!w.funktion && !!w.anzahl : w.art === "plan_baustelle" ? !!w.baustelle : w.art === "vertretung" ? (w.abwesend || []).length > 0 : w.art === "neue_baustelle" ? !!w.personen && !!w.tage : w.art === "gespeichert" ? !!w.id : w.art === "einstellung" ? !!w.element && w.wert != null : false);
 
 function Chips({ label, children }) {
   return <ul className="zrv-chips" aria-label={tt(label)}>{children}</ul>;
@@ -83,6 +95,18 @@ function Seite({ name, w, setW, optionen, gespeichert }) {
             ) : null}
           </>
         ) : null}
+        {art === "einstellung" ? (
+          <>
+            <span className="zrv-feldname">{tt("Welche Stellschraube?")}</span>
+            <Chips label="Stellschraube">{SCHRAUBEN.map((f) => <Chip key={f.element} an={w.element === f.element} onClick={() => setW({ art, element: f.element })}>{tt(f.wo)}</Chip>)}</Chips>
+            {w.element ? (
+              <>
+                <span className="zrv-feldname">{tt("Welcher Wert?")} <small>{tt("heute")}: {schraube(w.element).hier} {tt(schraube(w.element).einheit === "stunden" ? "h" : schraube(w.element).einheit === "werktage" ? "WT" : "T")}</small></span>
+                <Chips label="Wert">{werteFuer(schraube(w.element)).map((k) => <Chip key={k} an={w.wert === k} onClick={() => setW({ ...w, wert: k })}>{k}</Chip>)}</Chips>
+              </>
+            ) : null}
+          </>
+        ) : null}
         {art === "gespeichert" ? <Chips label="Szenario">{gespeichert.map((s) => <Chip key={s.id} an={w.id === s.id} onClick={() => setW({ ...w, id: s.id })}>{s.titel}</Chip>)}</Chips> : null}
       </div>
     </section>
@@ -108,6 +132,7 @@ export default function VergleichPremium({ daten, P, lesen = null }) {
   const [b, setB] = useState({ art: "ausfall_personal", anzahl: 1 });
   const [erg, setErg] = useState(null);
   const [laeuft, setLaeuft] = useState(false);
+  const [fehlt, setFehlt] = useState([]);
   const gespeichert = (daten && Array.isArray(daten.szenarien) ? daten.szenarien : []).filter((s) => s.ergebnis && (s.art === "vertretung" || s.art === "frist"));
   const naechste = useMemo(() => {
     const f = zeitraumFenster("naechste", heute);
@@ -124,19 +149,24 @@ export default function VergleichPremium({ daten, P, lesen = null }) {
     if (w.art === "gespeichert") { const s = gespeichert.find((x) => x.id === w.id); return s ? vorschauZeilen(s.art, s.ergebnis) : null; }
     if (w.art === "vertretung") return vorschauZeilen("vertretung", await P.vorschau("vertretung", { abwesend: w.abwesend || [], vertretung: {} }));
     if (w.art === "neue_baustelle") return neueBaustelleSimulieren(w, { week: naechste });
+    if (w.art === "einstellung") return einstellungZeilen(await (P && P.hebelRejeu ? P : leitstandPorten()).hebelRejeu(w.element, w.wert, 28));
     return simulieren(w.art, w, { week: naechste });
   };
-  const beide = async () => { setLaeuft(true); try { setErg(vergleichen(await rechnen(a), await rechnen(b))); } finally { setLaeuft(false); } };
-  const planNoetig = (w) => w.art !== "vertretung" && w.art !== "gespeichert";
+  const beide = async () => { setLaeuft(true); try { const ra = await rechnen(a), rb = await rechnen(b); setErg(vergleichen(ra, rb)); setFehlt([["A", ra], ["B", rb]].filter(([, x]) => x && x.fehler && FEHLER_GRUND[x.fehler]).map(([n, x]) => `${n}: ${tt(FEHLER_GRUND[x.fehler])}`)); } finally { setLaeuft(false); } };
+  const planNoetig = (w) => w.art !== "vertretung" && w.art !== "gespeichert" && w.art !== "einstellung";
   const grund = !naechste && (planNoetig(a) || planNoetig(b)) ? "Der Plan der nächsten Woche ist nicht gelesen." : !bereit(a) || !bereit(b) ? "Zuerst beide Szenarien vollständig wählen." : null;
   if (!ls) return <ReglerHuelle anker="zwilling.regler.premium.vergleich"><Skelett zeilen={4} /></ReglerHuelle>;
-  const u = erg ? vergleichUrteil(erg) : null;
+  const u0 = erg ? vergleichUrteil(erg) : null;
+  // Q6 : une seule colonne durchgespielt (l'autre refusée) — jamais « gleich stark » ; la raison est dite sous le titre
+  const nur = fehlt.length === 1 ? (fehlt[0].startsWith("A") ? "B" : "A") : null;
+  const u = u0 && nur ? { ...u0, satz: nur === "A" ? "Nur Szenario A ließ sich durchspielen." : "Nur Szenario B ließ sich durchspielen." } : u0;
+  const mitEinstellung = a.art === "einstellung" || b.art === "einstellung";
   return (
     <ReglerHuelle anker="zwilling.regler.premium.vergleich">
       <Held auge="Vergleich" anker="zwilling.regler.vergleich.held"
-        satz={u ? tt(u.satz) : tt("Zwei Szenarien nebeneinander — welches kostet weniger Stunden?")}
-        text={tt("Auf dem Plan der nächsten Woche gerechnet. Durchspielen ändert nichts — weder Plan noch Fristen.")}
-        zahl={u ? `${u.a} : ${u.b}` : null} zahlText={u ? tt("Messgrößen besser, A : B") : null} />
+        satz={u && fehlt.length > 1 ? tt("Keines der Szenarien ließ sich durchspielen.") : u ? tt(u.satz) : tt("Zwei Szenarien nebeneinander — welches kostet weniger Stunden?")}
+        text={tt(mitEinstellung ? "Plan der nächsten Woche, Stellschrauben auf den echten Fällen der letzten 4 Wochen. Durchspielen ändert nichts — weder Plan noch Fristen." : "Auf dem Plan der nächsten Woche gerechnet. Durchspielen ändert nichts — weder Plan noch Fristen.")}
+        zahl={u && !fehlt.length ? `${u.a} : ${u.b}` : null} zahlText={u && !fehlt.length ? tt("Messgrößen besser, A : B") : null} />
       <section className="zpl-karte" aria-label={tt("Szenarien wählen")} data-anker="zwilling.regler.vergleich">
         <Teil auge="Szenarien" titel={tt("A und B wählen")} />
         {!naechste ? <Leer ikon="fehler" titel={tt("Der Plan der nächsten Woche ist noch nicht gelesen")} text={tt("Ausfall und Baustelle brauchen ihn. Büro-Vertretung und gespeicherte Szenarien gehen auch so.")} /> : null}
@@ -152,13 +182,14 @@ export default function VergleichPremium({ daten, P, lesen = null }) {
       {erg ? (
         <section className="zpl-karte" aria-label={tt("Ergebnis nebeneinander")} data-anker="zwilling.regler.vergleich.ergebnis">
           <Teil auge="Ergebnis" titel={tt("Jede Messgröße: heute, mit A, mit B")}
-            rechts={u.a !== u.b ? <ZpStatus stand="ok">{tt(u.a > u.b ? "A hält mehr" : "B hält mehr")}</ZpStatus> : <ZpStatus stand="info">{tt("gleichauf")}</ZpStatus>} />
+            rechts={nur ? <ZpStatus stand="info">{tt(nur === "A" ? "nur A" : "nur B")}</ZpStatus> : fehlt.length > 1 ? null : u.a !== u.b ? <ZpStatus stand="ok">{tt(u.a > u.b ? "A hält mehr" : "B hält mehr")}</ZpStatus> : <ZpStatus stand="info">{tt("gleichauf")}</ZpStatus>} />
+          {fehlt.length ? <p className="zpl-leise" role="note" data-anker="zwilling.regler.vergleich.grund">{fehlt.join(" · ")}</p> : null}
           {erg.length ? (
             <div className="zrv-vtab" role="table" aria-label={tt("Ergebnis nebeneinander")}>
               <div className="zrv-vzeile zrv-vkopf" role="row">{["Messgröße", "Heute", "A", "B"].map((x) => <span key={x} role="columnheader">{tt(x)}</span>)}</div>
               {erg.map((z) => (
                 <div key={z.key} className="zrv-vzeile" role="row">
-                  <span role="cell" className="zrv-v-name">{tt(z.profil ? DROLE_LABEL[z.label] || z.label : z.label)}{z.einheit === "h" ? <small>{tt("in Stunden")}</small> : null}</span>
+                  <span role="cell" className="zrv-v-name">{tt(z.profil ? DROLE_LABEL[z.label] || z.label : z.label)}{z.einheit === "h" ? <small>{tt("in Stunden")}</small> : z.einheit === "%" ? <small>{tt("in Prozent")}</small> : null}</span>
                   <span role="cell" className="zrv-v-wert" data-spalte="heute"><b>{zahl(z.heute)}</b></span>
                   <span role="cell"><Wert z={z} k="a" /></span>
                   <span role="cell"><Wert z={z} k="b" /></span>

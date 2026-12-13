@@ -41,6 +41,9 @@ const porten = {
   lesen: async () => (q.get("fehler") === "1" ? { fehler: true, code: "" } : LESEN), ziel: async (m) => R.detail(m), autonomieLesen: async () => AUTO,
   vorschau: async (art, e) => R.vorschau(art, e), speichern: async () => ({ id: "neu" }), annehmen: async () => ({ angenommen: true }), verwerfen: async () => ({}),
   fristSetzen: async () => ({}), sollSetzen: async () => ({}), autonomieSetzen: async () => ({}),
+  // Q6 l.136 : « Einstellung testen » (rejeu serveur inventé) ; vorschuss_2t refusé (messung_aus) pour montrer la raison
+  hebelRejeu: async (el, w) => (el === "vorschuss_2t" ? { gemessen: false, grund: "messung_aus" }
+    : { gemessen: true, quelle: "faelle", heute: { anzahl: 12, spaet: 5, quote: 58.3 }, simuliert: { anzahl: 12, spaet: Math.max(0, 6 - w), quote: Math.round(((12 - Math.max(0, 6 - w)) / 12) * 1000) / 10 } }),
 };
 const kette = { heute: K.HEUTE, setzen: async () => ({}), lesen: async () => ({ weeks: K.wochen(), lnState: K.lnState(), soll: { soll: [], darf_regeln: LEITUNG }, stand: K.JETZT, durch: {}, ist: {}, anwesen: {}, zukunft: K.zukunft() }) };
 const tab = q.get("tab") || "ziele";
@@ -74,5 +77,15 @@ if (tab === "vergleich" && q.get("nb") === "1") spaeter(() => {
   spaeter(() => klick('[data-szenario-seite="B"] .zrv-chip', (b) => b.textContent === "4"), 140);
   spaeter(() => klick('[data-szenario-seite="B"] [aria-label="Tage"] .zrv-chip', (b) => b.textContent === "5"), 200);
   spaeter(() => klick('[data-geste="vergleich-rechnen"]'), 280);
+}, 400);
+// Q6 l.136/143 : ?q6=1&es=1 — A « Einstellung testen » Plan vor Wochenbeginn = 3 T, B Vorschüsse = 1 WT (refus : la raison s'affiche)
+if (tab === "vergleich" && q.get("es") === "1") spaeter(() => {
+  klick('[data-szenario-seite="A"] .zrv-chip', (b) => b.textContent === "Einstellung testen");
+  spaeter(() => klick('[data-szenario-seite="A"] .zrv-chip', (b) => b.textContent.startsWith("Ziel Einsatzleitung: Plan")), 60);
+  spaeter(() => klick('[data-szenario-seite="A"] [aria-label="Wert"] .zrv-chip', (b) => b.textContent === "3"), 120);
+  spaeter(() => klick('[data-szenario-seite="B"] .zrv-chip', (b) => b.textContent === "Einstellung testen"), 180);
+  spaeter(() => klick('[data-szenario-seite="B"] .zrv-chip', (b) => b.textContent.startsWith("Ziel Lohn")), 240);
+  spaeter(() => klick('[data-szenario-seite="B"] [aria-label="Wert"] .zrv-chip', (b) => b.textContent === "1"), 300);
+  spaeter(() => klick('[data-geste="vergleich-rechnen"]'), 380);
 }, 400);
 if (tab === "fristen" && q.get("sim") === "1") spaeter(() => klick('[data-frist="objektiv:plan_bestaetigt"] .zpl-knopf, [data-frist="objektiv:plan_bestaetigt"] .zrg-knopf'), 300);
