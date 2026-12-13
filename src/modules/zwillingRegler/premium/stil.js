@@ -192,6 +192,7 @@ export const ZP_CSS = `
 .zp-raster[data-drei]{grid-template-columns:minmax(0,1fr)}
 @container zp (min-width:860px){.zp-raster[data-drei]{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.zp-raster[data-drei]>:nth-child(3){grid-column:1/-1}}
 @container zp (min-width:1500px){.zp-raster[data-drei]{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr)}.zp-raster[data-drei]>:nth-child(3){grid-column:auto}}
+@container zp (min-width:860px) and (max-width:1499px){.zp-raster[data-stapel]{align-items:start}.zp-raster[data-stapel]>:first-child{grid-row:span 2}.zp-raster[data-stapel]>:nth-child(3){grid-column:2}}   /* Z1 HF3 : 1440, la colonne de droite s'empile (poids puis conditions) — plus de trou sous les poids */
 .zp-oben{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:stretch;min-width:0}
 @container zp (min-width:1500px){.zp-oben{grid-template-columns:minmax(0,1fr) minmax(0,2.2fr)}}
 .zp-detail{display:flex;flex-direction:column;gap:12px;min-width:0;padding:16px 18px;border:1px solid var(--linie-weich);border-radius:16px;background:var(--grund)}

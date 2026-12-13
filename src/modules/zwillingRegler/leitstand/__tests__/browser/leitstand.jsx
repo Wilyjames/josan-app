@@ -12,6 +12,7 @@ import { setDurchfuehrung } from "../../../../../lib/woche.js";
 import { namensSchluessel } from "../../../../../lib/format.js";
 import { LeitstandAnsicht } from "../../Leitstand.jsx";
 import { ProfilZieleVollAnsicht } from "../../ProfilZieleVoll.jsx";
+import { LeitstandPremiumAnsicht } from "../../../leitstandPremium/LeitstandPremium.jsx";
 import { profilZieleVoll } from "../../ziele.js";
 import { leitstandLeserSetzen } from "../../laden.js";
 import { ReglerPanel } from "../../../etape7/ReglerSeite.jsx";
@@ -19,7 +20,7 @@ import { ReglerPanel } from "../../../etape7/ReglerSeite.jsx";
 const q = new URLSearchParams(location.search);
 setDemo(true);
 if (q.get("dark") === "1") document.documentElement.dataset.theme = "dark";
-const karte = { "zwilling:leitstand_voll_1213": "an", "zwilling:fristen_wirken_1213": "an", "zwilling:regler_1213": "an", "zwilling:stundenkette_1213": "an", ...(q.get("prem") === "1" ? { "zwilling:premium_ueberall_1213": "an" } : {}), ...(q.get("q6") === "1" ? { "zwilling:q6_konzept_1213": "an", "zwilling:regler_premium_1213": "an" } : {}) };   // Z1 D1 : ?prem=1
+const karte = { "zwilling:leitstand_voll_1213": "an", "zwilling:fristen_wirken_1213": "an", "zwilling:regler_1213": "an", "zwilling:stundenkette_1213": "an", ...(q.get("premium") === "1" ? { "zwilling:leitstand_premium_1213": "an" } : {}), ...(q.get("prem") === "1" ? { "zwilling:premium_ueberall_1213": "an" } : {}), ...(q.get("q6") === "1" ? { "zwilling:q6_konzept_1213": "an", "zwilling:regler_premium_1213": "an" } : {}) };
 schalterLeserSetzen(() => karte); _readFromFuerBank(karte);
 const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
@@ -67,8 +68,11 @@ function Szene() {
     return <ProfilZieleVollAnsicht drole="einsatzleiter" r={r} onGehZu={() => {}} />;
   }
   if (s === "glieder" || s === "fristen" || s === "vergleich") return <ReglerPanel seite start={REGLER} tabStart={s} porten={porten} />;
-  return <LeitstandAnsicht daten={DATEN} faelle={FAELLE} heute="2026-12-10" darf zeitraumStart={q.get("z") || "woche"} offenStart={q.get("glied") ? Number(q.get("glied")) : null} onGehZu={() => {}} porten={{ autonomieMelden: async () => ({}), sollSetzen: async () => ({}) }} />;
+  if (q.get("montiert") === "1") return <LeitstandMontiert faelle={FAELLE} heute="2026-12-10" darf onGehZu={() => {}} />;   // ?montiert=1 : l'export par défaut, comme dans Lage (le choix des clés y est fait)
+  const Ansicht = q.get("premium") === "1" ? LeitstandPremiumAnsicht : LeitstandAnsicht;   // ?premium=1 : zwilling:leitstand_premium_1213
+  return <Ansicht daten={DATEN} faelle={FAELLE} heute="2026-12-10" darf zeitraumStart={q.get("z") || "woche"} offenStart={q.get("glied") ? Number(q.get("glied")) : null} onGehZu={() => {}} porten={{ autonomieMelden: async () => ({}), sollSetzen: async () => ({}) }} />;
 }
 createRoot(document.getElementById("root")).render(
   <div className="shell"><aside className="side no-print" aria-label="Menü (Attrappe)" /><main className="main"><div className="content"><Szene /></div></main></div>,
 );
+import LeitstandMontiert from "../../Leitstand.jsx";   // Z1 HF3 : ?montiert=1

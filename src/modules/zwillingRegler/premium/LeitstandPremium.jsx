@@ -144,7 +144,7 @@ export default function LeitstandPremium({ s }) {
           </div>
         ) : null}
       </ZpKarte>
-      <div className="zp-raster" data-drei="">
+      <div className="zp-raster" data-drei="" data-stapel="">
         <ZpKarte label={tt("Ausnahmen")}>
           <ZpAbschnitt titel={`${tt("Ausnahmen")} · ${tt("nach Stunden")}`} zahl={aus.length ? `${aus.length}` : null}>
             {aus.length ? (

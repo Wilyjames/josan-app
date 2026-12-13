@@ -195,6 +195,10 @@ const SERVEUR_SQL = new Map([
   // tagesbericht/netzSteuerung.js. Repliés sur [] côté client pour la forme AUS (clé verlauf éteinte : pas de verlauf).
   ["ohne_traeger",    ["supabase/migrations/20261201003000_netz_zwilling_verlauf.sql", 86]],
   ["ohne_vertretung", ["supabase/migrations/20261201003000_netz_zwilling_verlauf.sql", 88]],
+  // 13.12.2026 · Z1 HF3 (relevé t3) : `zwilling_vertretung_last` rend `je_profil` (nombre de lignes par profil, coalesce
+  // … '{}'), que `zwilling_szenario_vorschau` renvoie sous `heute` et `simuliert` ; lu par leitstand/simulator.js,
+  // reglerPremium/modell.js et lib/assistent/wissen/szenario.js. Le repli {} côté client ne sert qu'à la forme d'un refus.
+  ["je_profil",       ["supabase/migrations/20261213090000_zwilling_regler.sql", 571]],
 ]);
 function preuveServeur(champ) {
   const p = SERVEUR_SQL.get(champ);
