@@ -18,7 +18,7 @@ import { tt, activeLocale } from "../../../i18n.js";
 import { DAUER_STAND } from "../../../lib/assistent/dauerauftraege.js";
 import { rhythmusWorte, WOCHENTAGE } from "../../../lib/assistent/heute.js";
 // Clause 459 : la liste de choix de la maison, jamais un select natif.
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import VorbereitungenServer from "./VorbereitungenServer.jsx"; import { dauerauftragServerAn } from "../dauerauftragServer.js";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import VorbereitungenServer from "./VorbereitungenServer.jsx"; import { dauerauftragServerAn } from "../dauerauftragServer.js"; import { assistentPremiumAn } from "../premium/Stil.jsx";   // Z1 · AP-A (13.12) : josan:assistent_premium_1213 — AN : deux attributs pour la feuille (zéro, état) ; AUS : rien
 
 const datum = (iso) => {
   const d = new Date(String(iso || ""));
@@ -43,6 +43,8 @@ export default function HeuteReiter({ lage, dauerListe = null, onVorbereiten = n
   const [tag, setTag] = useState("4");
   const [uhrzeit, setUhrzeit] = useState("15:00");
   const [fehler, setFehler] = useState(null);
+  const ap = assistentPremiumAn();
+  const null0 = (z) => (ap && z === 0 ? "" : undefined);
   const l = lage || {};
   const morgen = l.morgen || null;
   const abend = l.abend || { saetze: [] };
@@ -66,7 +68,7 @@ export default function HeuteReiter({ lage, dauerListe = null, onVorbereiten = n
             {morgen.lesungen.map((x) => (
               <li key={x.wort} className="jah-zeile">
                 <span>{tt(x.wort)}</span>
-                {x.gemessen ? <span className="ja-zahl">{x.zahl}</span> : <span className="jah-nicht" title={x.fehlt ? tt(x.fehlt) : ""}>{tt("nicht gemessen")}</span>}
+                {x.gemessen ? <span className="ja-zahl" data-null={null0(x.zahl)}>{x.zahl}</span> : <span className="jah-nicht" title={x.fehlt ? tt(x.fehlt) : ""}>{tt("nicht gemessen")}</span>}
               </li>
             ))}
           </ul>}
@@ -78,7 +80,7 @@ export default function HeuteReiter({ lage, dauerListe = null, onVorbereiten = n
           {abend.saetze.map((s) => (
             <li key={s.id} className={"jah-zeile" + (s.grenze ? " jah-grenze" : "")}>
               <span>{tt(s.text)}</span>
-              {Number.isFinite(s.zahl) ? <span className="ja-zahl">{s.zahl}</span> : null}
+              {Number.isFinite(s.zahl) ? <span className="ja-zahl" data-null={null0(s.zahl)}>{s.zahl}</span> : null}
             </li>
           ))}
         </ul>
@@ -109,7 +111,7 @@ export default function HeuteReiter({ lage, dauerListe = null, onVorbereiten = n
               <li key={a.id} className={"jah-zeile jah-" + a.stand}>
                 <span className="jah-satz">{a.satz}</span>
                 <Rhythmus r={a.rhythmus} />
-                <span className="jah-rh">{tt(a.stand === DAUER_STAND.AKTIV ? "aktiv" : a.stand === DAUER_STAND.PAUSIERT ? "pausiert" : "beendet")}</span>
+                <span className="jah-rh" data-stand={ap ? a.stand : undefined}>{tt(a.stand === DAUER_STAND.AKTIV ? "aktiv" : a.stand === DAUER_STAND.PAUSIERT ? "pausiert" : "beendet")}</span>
                 {typeof onStand === "function" && a.stand !== DAUER_STAND.BEENDET ? (
                   <span className="jah-gesten">
                     <button type="button" className="ja-btn" data-anker="assistent.dauer.pause"
