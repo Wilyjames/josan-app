@@ -5192,9 +5192,11 @@
     ],
     "20261213731000": [
       "funktion:zwilling_mein_zwilling_profil_lesen()",
+      "funktion:zwilling_mein_zwilling_spiegeln()",
       "funktion:zwilling_mz_auftraege_spiegeln()",
       "funktion:zwilling_q2_mz_an()",
       "koerper:zwilling_mein_zwilling_profil_lesen()",
+      "koerper:zwilling_mein_zwilling_spiegeln()",
       "koerper:zwilling_mz_auftraege_spiegeln()",
       "koerper:zwilling_q2_mz_an()"
     ],
