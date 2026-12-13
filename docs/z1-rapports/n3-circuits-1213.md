@@ -452,3 +452,13 @@ Sha : 0daa9b9efd.
   - `k1676-aktionen` (le code de Verlauf `zwilling_profil_traeger` de HF2, sans libellé).
 
 Sha : 4711b5269b.
+
+**Audit t6 (Q7x) sur 731400 — falsification fermée.**
+- **La faille** : le déclencheur identifiait la personne par `coalesce(mitarbeiterId, maId)`, alors que la garde d'écriture du Mitarbeiter ne juge que `maId` et le nom. Un Mitarbeiter pouvait donc écrire sa Krankmeldung avec `mitarbeiterId` = un collègue, et des Ausfall naissaient sur les Schichten de ce collègue.
+- **La correction**, dans la migration (posée nulle part) :
+  - une entrée dont `maId` et `mitarbeiterId` sont présents et différents est écartée ;
+  - la personne est identifiée par `maId` d'abord ;
+  - le nom ne sert que si aucun identifiant n'est présent.
+- **Statuts** : une Krankmeldung compte aussi en `beantragt`, `in_pruefung`, `pruefung` et `rueckfrage`, que la garde de forme accepte. Avant, une Krankmeldung déclarée « beantragt » par un Mitarbeiter était ignorée.
+- **Témoin ⑦** : le compte Mitarbeiter écrit la variante falsifiée par `app_state_eigen_schreiben`. La porte la laisse passer, et aucun fait n'apparaît. La même Krankmeldung, honnête, donne le fait de sa propre Schicht seulement. Le témoin est rouge sur l'ancien corps.
+- **Bancs** : 12-krank-ausfall 16/16 ; avec les voisins, 40 fichiers et 359 tests, verts en UTC et à Berlin.
