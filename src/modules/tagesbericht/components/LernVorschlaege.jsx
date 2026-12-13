@@ -154,7 +154,8 @@ export default function LernVorschlaege({ heute: heuteVorgabe, namen = {}, weite
     namen: alleNamen, heute,
   }), [l.quellen, l.entscheide, stamm, alleNamen, heute]);
   const darf = !!(l.entscheide && l.entscheide.darf_entscheiden === true);
-  useEffect(() => { if (typeof onLage === "function") onLage({ vorschlaege, darf, laedt: !!l.laedt, fehler: l.fehler ? (l.fehler.fehler || String(l.fehler)) : null }); }, [onLage, vorschlaege, darf, l.laedt, l.fehler]);   // HF4
+  const lageSig = onLage ? vorschlaege.map(idVon).join("\n") : "";   // HF4 : la liste change de référence à chaque rendu (weitereNamen = []) — on compare son contenu
+  useEffect(() => { if (typeof onLage === "function") onLage({ vorschlaege, darf, laedt: !!l.laedt, fehler: l.fehler ? (l.fehler.fehler || String(l.fehler)) : null }); }, [onLage, lageSig, darf, l.laedt, l.fehler]);   // eslint-disable-line react-hooks/exhaustive-deps -- HF4 : le contenu (lageSig), pas la référence
 
   const onSenden = async (modus, v) => {
     const r = await entscheiden({ modus, vorschlag: v, titel: offen && offen.titel, grund: offen && offen.grund, annehmen: l.annehmen, ablehnen: l.ablehnen });
