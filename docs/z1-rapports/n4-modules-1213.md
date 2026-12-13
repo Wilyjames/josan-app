@@ -155,9 +155,19 @@ Rouge préexistant de la fusion, corrigé : `lauf4/kontrollen` ⑦. Deux citatio
 | 130 | f67951657e | leçons rappelées à l'Ausgabe d'un chantier, clé `zwilling:material_lehren_1213` |
 | — | 11fd520429 | registres lauf4 régénérés après la 130 |
 | 208, 135 | 0e77a283c6 | `.mv-warum` et `.mv-wirkung` définies dans la feuille Material (design.klassen-existieren) |
+| 203 (suite : raccordements 3 et 7) | 48fb7ee436 | Erfahrung dans le brouillon de la semaine, clé existante `zwilling:ort_im_rang_1213` |
 
 Rouges que je n'ai pas corrigés parce qu'ils ne viennent pas de mes commits ; tous deux sont déjà corrigés sur
 `z1/zwilling-fusion-1213` :
 - `s6-kette-erfahrung` ⑥ : r36/gedaechtnis.js et LehrenNebenan.jsx, corrigé par rouge-t4 dfde10f1d9 ;
 - `audit-knopf-ohne-grund` : 12 boutons de zwillingRegler, corrigé par `fix:zwilling_knopf_grund_1213`.
+
+**Verdict final (tête 48fb7ee436, UTC et Europe/Berlin).**
+- Bancs N4, lauf4, raccord-36 : 158/158 dans les deux fuseaux.
+- Les 8 bancs PlanungsPanel et raccord-36 : verts dans les deux fuseaux.
+- Bancs voisins de la 208 et de la 130 (79 fichiers) : verts, sauf `s6-kette-erfahrung` (rouge de fusion ci-dessus ; sa
+  version de fusion passe sur cet arbre, 26/26).
+- Gardes de migration (46 fichiers) : 677/680. Les 3 rouges (`ausfall-1213` ③ ×2, `ein-zustand-1213` ⑥) viennent de
+  730700, qui appelle `n3_ereignis_start` de N3 661000, absente de cette branche. Avec 661000 dans l'arbre : 31/31.
+  Décision de Z1 : (a), la fusion verse N3 avant ou avec N4 ; rien n'est changé ici.
 
