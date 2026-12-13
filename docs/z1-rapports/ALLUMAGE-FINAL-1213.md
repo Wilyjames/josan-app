@@ -1,6 +1,6 @@
 # Liste d'allumage finale — prochaine pose (13.12.2026)
 
-Tenue par C. Présence vérifiée sur `z1/pose-candidate-1213` @2e7314f193, par `git grep` et `git ls-tree`. La liste est régénérée à chaque nouvelle tête de la candidate.
+Tenue par C. Présence vérifiée sur `z1/pose-candidate-1213` @76df04f499, par `git grep` et `git ls-tree`. La liste est régénérée à chaque nouvelle tête de la candidate.
 
 Chaque clé s'allume par `read_from["<clé>"] = "an"`. Elle s'éteint par « aus » ou en retirant la ligne, ce qui rend l'écran d'hier.
 **Aucune clé interdite** (contrôle par script contre la liste des règles). Aucune clé de santé. La paie n'est pas touchée.
@@ -218,8 +218,8 @@ Préparée par FUSION, auditée par t6. Rien n'est posé ni allumé par cette se
 - `zwilling:grenzen_l7_1213` (nouvelle clé, allumée par ordre de la propriétaire) — L7 98fad4ec74, branche `z1/l7-grenzen-1213` : lignes 68, 85, 201. La correction de 731200 faite EN PLACE par L7 devient une **migration neuve** de la pose 3, puisque 731200 part telle quelle avec la pose 2 ;
 - `zwilling:eine_seite_rueckbau_1213` (nouvelle clé, avec `zwilling:regler_eine_seite_1213`) — E8 defc51dab7, branche `z1/e8-eine-seite-1213` : lignes 372, 385 ; 5 cartes de réglage passent au Regler (Übersicht › Erweitert), cachées au Cockpit pour chefin et master ; aucun code supprimé ;
 - `zwilling:stufe5_1213` (nouvelle clé) — A5 d6b7e35398, branche `z1/a5-stufe5-1213` : ligne 351, niveau 5 « Beobachter » ; migration additive `20261213775000_zwilling_stufe5.sql` (+ inverse) à poser avant la clé, à auditer par t6 ;
-- R214 a39b43b67a (`z1/r214-rueckbau-1213`) : retrait du code de la carte « Verteilung übernehmen » derrière `zwilling:alt_rueckbau_1213` (déjà an) — simulation 1007 clés identique ;
-- écrans de l'Assistent (Z1) — à venir.
+- R214 a39b43b67a : retrait du code de la carte « Verteilung übernehmen » — **déjà versé dans la candidate** par Z1 (2923e27a47), donc avec le prochain déploiement, pas en pose 3 ;
+- écrans de l'Assistent : `josan:assistent_premium_1213` (AP-A, AP-B, AP-C assemblés) — **déjà dans la candidate** (0c48ca4dee, f858218fd1 ; tête 76df04f499), avec le prochain déploiement.
 
 ### Séquence prête — pose 2 depuis la fusion @de93525e50
 
