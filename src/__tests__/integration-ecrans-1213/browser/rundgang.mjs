@@ -151,7 +151,12 @@ async function messen(name) {
     }
     const blatt = [...document.querySelectorAll("body *")].filter((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && vis(e) && !e.closest("svg"))
       .filter((e) => (typeof e.checkVisibility !== "function" || e.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })))
-      .map((e) => { const rg = document.createRange(); rg.selectNodeContents(e); return { e, r: geschnitten(e, rg.getBoundingClientRect()), zeilen: [...rg.getClientRects()].map((q) => geschnitten(e, q)).filter((q) => q.width > 1 && q.height > 1) }; })
+      .map((e) => {   // seulement les nœuds texte PROPRES de l'élément (le texte d'un enfant coupé en « … » est mesuré chez l'enfant)
+        const zeilen = [];
+        for (const n of e.childNodes) { if (n.nodeType !== 3 || !n.textContent.trim()) continue; const rg = document.createRange(); rg.selectNodeContents(n); for (const q of rg.getClientRects()) { const g = geschnitten(e, q); if (g.width > 1 && g.height > 1) zeilen.push(g); } }
+        const r = zeilen.length ? zeilen.reduce((a, q) => ({ left: Math.min(a.left, q.left), top: Math.min(a.top, q.top), right: Math.max(a.right, q.right), bottom: Math.max(a.bottom, q.bottom) }), { left: Infinity, top: Infinity, right: -Infinity, bottom: -Infinity }) : { left: 0, top: 0, right: 0, bottom: 0 };
+        return { e, r: { ...r, width: Math.max(0, r.right - r.left), height: Math.max(0, r.bottom - r.top) }, zeilen };
+      })
       .filter((x) => x.r.width > 1 && x.r.height > 1);
     // une barre fixe ou collante (navigation du bas, en-tête, champ de Josan) recouvre par construction ce qui défile dessous
     const klebt = (e) => { for (let p = e; p && p !== document.body; p = p.parentElement) { const ps = getComputedStyle(p).position; if (ps === "fixed" || ps === "sticky") return true; } return false; };
@@ -286,7 +291,8 @@ if (process.argv.includes("--selbsttest")) {
     <div style="width:${BREITE + 300}px">breit</div></body>`);
   const rot = await messen("selbsttest-rot");
   await page.setContent(`<body style="margin:0"><div class="zp-karte"><span>Eins</span></div><div class="zpl-zeile"><span>Zwei</span></div>
-    <div class="zp-zu" style="height:0;overflow:hidden"><span>verdeckt</span></div><span>danach</span></body>`);
+    <div class="zp-zu" style="height:0;overflow:hidden"><span>verdeckt</span></div><span>danach</span>
+    <div style="display:flex;gap:4px"><button style="width:50px">Mo<span style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Karlsruhe Gbf</span></button><button style="width:50px">Di<span style="display:block">frei</span></button></div></body>`);
   const gruen = await messen("selbsttest-gruen");
   const ok = rot.kits.length > 0 && rot.texte.length > 0 && rot.ueberlauf && !gruen.kits.length && !gruen.texte.length && !gruen.ueberlauf;
   console.log(JSON.stringify({ ok, rot: { kits: rot.kits, texte: rot.texte, ueberlauf: rot.ueberlauf }, gruen: { kits: gruen.kits, texte: gruen.texte, ueberlauf: gruen.ueberlauf } }));
