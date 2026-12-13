@@ -290,4 +290,4 @@ Toutes sous la clé `n3:q2_reste_1213`. Bancs dans `src/__tests__/n3-q2-1213/`, 
 
 Fiche : `docs/schalter/n3-q2-reste-1213.md` (9878d248ef).
 
-Attribuées à N3 par C, en cours : 6.P1, 6.T2 (impact au bureau seulement ; la suite « wer bearbeitet » est faite par J2), 6.T3, 6.A1, 6.V5, 6.T7.
+Attribuées à N3 par C, en cours : 6.P1, 6.T2 (impact au bureau seulement ; la suite « wer bearbeitet » est faite par J2), 6.A1, 6.V5, 6.T7. (6.T3, ligne 101 : retirée de N3, faite par J2 — z1/j2-josan-1213 @ 4d3066e560.)
