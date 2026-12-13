@@ -24,7 +24,7 @@ import { wahrheitAn } from "../kettePremium/wahrheit.js";
 import { ausnahmen, zustandKacheln, ZEITRAEUME, zeitraumFenster, ausnahmenDeckel } from "./ausnahmen.js";
 import { leitstandPorten, refusText, useLeitstandDaten } from "./laden.js";
 import { leitstandAn } from "./schalter.js";
-import { premiumUeberallAn } from "../premium/schalter.js"; import LeitstandPremium from "../premium/LeitstandPremium.jsx";   // Z1 D1 (13.12)
+import { premiumUeberallAn } from "../premium/schalter.js"; import LeitstandPremium from "../premium/LeitstandPremium.jsx"; import { VorwocheUebungTor } from "../uebung/VorwocheUebung.jsx";   // Z1 D1 (13.12)
 
 export const LS_TITEL = "Leitstand";
 const nf = (x, d = 1) => new Intl.NumberFormat("de-DE", { maximumFractionDigits: d }).format(x);
@@ -336,7 +336,7 @@ export default function Leitstand({ faelle = [], heute = "", darf = false, drole
   const { daten, neu } = useLeitstandDaten(heute, { lesen, profil: drole });
   if (!an) return null;
   const Ansicht = leitstandPremiumAn() ? LeitstandPremiumAnsicht : LeitstandAnsicht;   // Z1 (13.12) : zwilling:leitstand_premium_1213 — AUS : la vue d'hier
-  return <Ansicht daten={daten} faelle={faelle} heute={heute} darf={darf && !!(daten && daten.soll && daten.soll.darf_regeln)} neu={neu} onGehZu={onGehZu} />;
+  return <><Ansicht daten={daten} faelle={faelle} heute={heute} darf={darf && !!(daten && daten.soll && daten.soll.darf_regeln)} neu={neu} onGehZu={onGehZu} /><VorwocheUebungTor daten={daten} faelle={faelle} heute={heute} /></>;   // J2 13.12 (tableau C l. 82) : Übung mit der Vorwoche — zwilling:vorwoche_uebung_1213 (AUS : rien)
 }
 import { AusnahmeAlter } from "../q6/Frische.jsx";   // Z1 · Q6 (13.12) : l'âge de chaque exception (zwilling:q6_konzept_1213 ; AUS : rien)
 import { leitstandPremiumAn } from "../leitstandPremium/schalter.js"; import { LeitstandPremiumAnsicht } from "../leitstandPremium/LeitstandPremium.jsx";   // Z1 · Leitstand ultra premium (13.12)
