@@ -49,7 +49,9 @@ describe("① les trois cartes qui doublent le catalogue", () => {
     expect(katalogErsetzt()).toBe(true);
   });
   it("katalogErsetzt vient du même module que la carte Verteilung (une seule règle)", () => {
-    expect(quelle()).toContain('import { verteilungHier, katalogErsetzt } from "../zwillingVerteilung.js";');
+    // R214 (13.12) retire la carte Verteilung et son import verteilungHier : katalogErsetzt reste importé du même module (une seule règle).
+    expect(quelle()).toContain('import { katalogErsetzt } from "../zwillingVerteilung.js";');
+    expect(quelle()).not.toMatch(/function katalogErsetzt|const katalogErsetzt/);
     expect(quelle().split("katalogErsetzt()").length - 1).toBe(3);
   });
 });
