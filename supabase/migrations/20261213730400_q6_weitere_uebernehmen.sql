@@ -23,12 +23,16 @@ alter table public.zwilling_szenario add constraint zwilling_szenario_art_check
 
 -- La base d'un « ablauf_ausfall » : qui tient et qui remplace la Funktion (Zuordnungen) et les absences de ces personnes
 -- (Fenster). Une empreinte, jamais un nom ni un identifiant en sortie.
+-- HF3 (13.12, correction sur place : 730400 n'est posée nulle part) : plpgsql et non sql — le corps n'est lu qu'à l'appel ;
+-- la pose ne dépend plus de l'ordre où tagesbericht_zuordnungen / _fenster sont posées (bancs pglite de Tagesbericht).
 create or replace function public.zwilling_q6_ablauf_stand(p_funktion text)
-returns text language sql stable security definer set search_path = '' as $$
-  select md5(coalesce((select jsonb_agg(jsonb_build_array(z.id, z.art, z.gueltig_ab, z.gueltig_bis, z.archiviert_am, z.geaendert_am) order by z.id)
+returns text language plpgsql stable security definer set search_path = '' as $$
+begin
+  return md5(coalesce((select jsonb_agg(jsonb_build_array(z.id, z.art, z.gueltig_ab, z.gueltig_bis, z.archiviert_am, z.geaendert_am) order by z.id)
                          from public.tagesbericht_zuordnungen z where z.funktion_id = p_funktion), '[]'::jsonb)::text
              || coalesce((select max(f.geaendert_am)::text from public.tagesbericht_fenster f
                            where f.profil_id in (select z.profil_id from public.tagesbericht_zuordnungen z where z.funktion_id = p_funktion)), ''));
+end;
 $$;
 
 -- « fahrgemeinschaft » : {"woche": t, "datum": "YYYY-MM-DD", "baustelle": t (≤ 120), "szenario": A–D,

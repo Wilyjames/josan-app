@@ -155,8 +155,8 @@ export function ReglerKarte({ porten = null, offenStart = false } = {}) {
 
 /** Le panneau plein écran. `start` / `tabStart` : bancs et captures. */
 export function ReglerPanel({ porten = null, schliessen = () => {}, start = null, tabStart = "ziele", zielStart = null, autonomieStart = null, seite = false, kette = null } = {}) {
-  const P = useMemo(() => porten || reglerPorten(), [porten]);
-  const [daten, setDaten] = useState(start);
+  const P = useMemo(() => uebungsPorten(porten || reglerPorten()), [porten]);   // Q10 : dans l'Übungswelt du tutoriel, rien n'est annehmbar (leitstand/uebungswelt.js ; clé éteinte : P lui-même)
+  const [daten, setDaten] = useState(() => (P.uebung ? ohneRechte(start) : start));
   const [tab, setTab] = useState(tabStart);
   const [meldung, setMeldung] = useState(null);
   const [fristStart, setFristStart] = useState(null);   // Z1 (13.12) : « Frist einstellen » depuis l'onglet Glieder
@@ -196,7 +196,7 @@ export function ReglerPanel({ porten = null, schliessen = () => {}, start = null
           {daten && daten.fehler ? <Wahl p={FehlerPremium} a={FehlerHeute} daten={daten} laden={laden} /> : null}
           {ok && tab === "ziele" ? <Wahl p={ZielePremium} a={Ziele} daten={daten} P={P} melden={melden} neu={laden} zielStart={zielStart} kette={kette} /> : null}
           {ok && tab === "szenarien" ? <Wahl p={SzenarienPremium} a={Szenarien} daten={daten} P={P} melden={melden} neu={laden} /> : null}
-          {ok && tab === "autonomie" ? <Wahl p={AutonomiePremium} a={Autonomie} P={P} melden={melden} start={autonomieStart} /> : null}
+          {ok && tab === "autonomie" ? <Wahl p={AutonomiePremium} a={Autonomie} P={P} melden={melden} start={P.uebung ? ohneRechte(autonomieStart) : autonomieStart} /> : null}
           {ok && tab === "uebersicht" ? <Wahl p={UebersichtPremium} a={Uebersicht} daten={daten} /> : null}{ok && tab === "uebersicht" && eineSeiteAn() ? <EineSeite daten={daten} P={P} melden={melden} neu={laden} zuTab={(k) => { setTab(k); setMeldung(null); }} /> : null}{ok && tab === "uebersicht" && eineSeiteAn() ? <SollZiele daten={daten} melden={melden} /> : null}
           {ok && tab === "schwellen" && schwellenAn() ? <SchwellenVorschlaege daten={daten} P={P} melden={melden} neu={laden} /> : null}{/* N3 · Q2 reste (13.12), point 3 : n3:q2_reste_1213 — AUS : ni onglet ni lecture */}
           {ok && tab === "einstellen" && q6An() ? <EinstellenPremium daten={daten} P={P} melden={melden} neu={laden} zuTab={(k) => { setTab(k); setMeldung(null); }} /> : null}
@@ -511,6 +511,6 @@ export function ReglerAnsicht(props = {}) {
   if (!reglerAn()) return null;
   return <ReglerPanel {...simAbsichtNehmen()} {...props} seite />;   /* Q6 l.87 : « Et si ? » depuis un écran ouvre « Szenarien » (AUS : {}) */
 }
-import { leitstandAn, fristenWirkenAn } from "../leitstand/schalter.js"; import { FristenTab, GliederTab, VergleichTab } from "../leitstand/ReglerVoll.jsx"; import { useNetzStufen, NetzStufe } from "../leitstand/NetzStufe.jsx";   // Z1 corrections après l'audit (13.12) — import en bas
+import { leitstandAn, fristenWirkenAn } from "../leitstand/schalter.js"; import { uebungsPorten, ohneRechte } from "../leitstand/uebungswelt.js"; import { FristenTab, GliederTab, VergleichTab } from "../leitstand/ReglerVoll.jsx"; import { useNetzStufen, NetzStufe } from "../leitstand/NetzStufe.jsx";   // Z1 corrections après l'audit (13.12) — import en bas
 import { q6An } from "../q6/schalter.js"; import EinstellenPremium from "../q6/Einstellen.jsx"; import { simAbsichtNehmen } from "../q6/simAbsicht.js"; import { q6UebernehmenArt } from "../q6/weitere.js"; import { eineSeiteAn } from "../eineSeite/eineSeite.js"; import EineSeite from "../eineSeite/EineSeite.jsx"; import SollZiele from "../eineSeite/SollZiele.jsx";   // HF1 ligne 13 (13.12) : Soll des objectifs de profil et des conditions, même clé   // Z1 · Q6 (13.12) : l'onglet « Einstellen » (≤ 3 réglages par profil)
 import { schwellenAn } from "../q2rest/schwellenVorschlag.js"; import SchwellenVorschlaege from "../q2rest/SchwellenVorschlaege.jsx";   // N3 · Q2 reste (13.12), point 3 : « Vorgeschlagene Schwellen » (clé n3:q2_reste_1213)

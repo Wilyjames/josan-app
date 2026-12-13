@@ -8,11 +8,11 @@
 --
 -- CE QUI CHANGE (clé AN seulement). Un déclencheur APRÈS écriture de « state:antraege » (le magasin des absences) compare
 -- l'état d'avant et celui d'après. Pour chaque absence qui NAÎT ou DEVIENT valable, ou dont la période change :
---   · Krankmeldung (« krank ») : dès sa création (« eingereicht ») ou son accord (« genehmigt ») ;
+--   · Krankmeldung (« krank ») : dès sa création (« eingereicht », « beantragt », en examen, « rueckfrage ») ou son accord ;
 --   · Urlaub et « abwesend » : à leur accord seulement (comme le pont du poste, qui émet pour TOUTE absence accordée :
 --     le fait ne permet donc pas de déduire un motif — 20261213110500 ①) ;
--- il cherche les Schichten de la personne (la copie serveur plan:week:<semaine>, cellule du Kasten : maId / abMaId, sinon
--- le nom de la cellule), d'aujourd'hui (Berlin) à la fin de l'absence, hors Schicht stornée, et écrit pour chacune UN fait
+-- il cherche les Schichten de la personne (la copie serveur plan:week:<semaine>, cellule du Kasten : maId / abMaId ; le
+-- nom seulement si l'absence ne porte AUCUN identifiant ; maId et mitarbeiterId différents : l'absence est écartée ; écrite par un Mitarbeiter : seulement à SON identifiant — t6/C), d'aujourd'hui (Berlin) à la fin de l'absence, hors Schicht stornée, et écrit pour chacune UN fait
 -- « ausfall » dans la file du Zwilling — LA MÊME LIGNE que zwilling_ausfall_melden (id ereignis:ausfall:schicht:<réf>,
 -- réf = kurzHash « schicht:<semaine>|<bloc>|<jour> », la clé t7 que le poste hache aussi sous cette clé : poste et serveur
 -- écrivent le MÊME fait, jamais deux). Puis n3_ereignis_start (20261213661000) démarre la chaîne de remplacement
@@ -79,10 +79,15 @@ declare
   v_prof text[];
   v_fehlt text;
   v_treffer boolean;
+  v_ma_ich text;
+  v_ist_ma boolean := false;
 begin
   if not public.n3_ereignis_start_an() then return null; end if;
   begin
     v_ich := auth.uid();
+    -- t6 / C (Q7x) : un Mitarbeiter qui écrit n'identifie que LUI-MÊME — l'identité de l'absence doit être la sienne
+    select p.mitarbeiter_id, (p.role::text = 'mitarbeiter') into v_ma_ich, v_ist_ma from public.profiles p where p.id = v_ich;
+    v_ist_ma := coalesce(v_ist_ma, false);
     v_heute := (now() at time zone 'Europe/Berlin')::date;
     begin
       v_neu := coalesce(nullif(regexp_replace(coalesce(new.value, ''), '(?<!\\)((?:\\\\)*)\\u0000', '\1', 'g'), ''), '[]')::jsonb;
@@ -103,12 +108,18 @@ begin
           from (select e, 1 as k from jsonb_array_elements(v_neu) e union all select e, 0 from jsonb_array_elements(v_alt) e) u
          where jsonb_typeof(e) = 'object'
            and coalesce(e ->> 'deletedAt', '') = ''
-           and ((e ->> 'typ' = 'krank' and e ->> 'status' in ('eingereicht', 'genehmigt'))
+           and ((e ->> 'typ' = 'krank' and e ->> 'status' in ('eingereicht', 'beantragt', 'in_pruefung', 'pruefung', 'rueckfrage', 'genehmigt'))
                 or (e ->> 'typ' in ('urlaub', 'abwesend') and e ->> 'status' = 'genehmigt'))
+           -- t6 (Q7x) : la garde d'écriture du Mitarbeiter ne juge que maId et le nom — une entrée dont maId et
+           -- mitarbeiterId sont présents ET différents n'identifie personne de sûr : écartée
+           and not (coalesce(btrim(e ->> 'maId'), '') <> '' and coalesce(btrim(e ->> 'mitarbeiterId'), '') <> ''
+                    and btrim(e ->> 'maId') <> btrim(e ->> 'mitarbeiterId'))
       ), sig as (
         select distinct neu,
-               nullif(btrim(coalesce(nullif(e ->> 'mitarbeiterId', ''), e ->> 'maId', '')), '') as mk,
-               lower(regexp_replace(btrim(coalesce(e ->> 'name', '')), '\s+', ' ', 'g')) as nk,
+               nullif(btrim(coalesce(nullif(btrim(e ->> 'maId'), ''), e ->> 'mitarbeiterId', '')), '') as mk,
+               -- t6 : le nom ne sert que si AUCUN identifiant n'est présent (comme app_state_ma_antraege_sicht)
+               case when coalesce(btrim(e ->> 'maId'), '') = '' and coalesce(btrim(e ->> 'mitarbeiterId'), '') = ''
+                    then lower(regexp_replace(btrim(coalesce(e ->> 'name', '')), '\s+', ' ', 'g')) else '' end as nk,
                public.zwilling_datum_sicher(left(e ->> 'von', 10)) as von,
                public.zwilling_datum_sicher(left(coalesce(nullif(e ->> 'bis', ''), e ->> 'von'), 10)) as bis
           from roh
@@ -116,6 +127,7 @@ begin
       select n.mk, n.nk, n.von, n.bis from sig n
        where n.neu and n.von is not null and n.bis is not null and n.bis >= n.von and n.bis >= v_heute
          and n.bis - n.von <= 366 and (n.mk is not null or n.nk <> '')
+         and (not v_ist_ma or (nullif(btrim(v_ma_ich), '') is not null and n.mk = btrim(v_ma_ich)))   -- t6 / C : un Mitarbeiter, son identifiant seul
          and not exists (select 1 from sig o where not o.neu and o.mk is not distinct from n.mk and o.nk = n.nk
                                                and o.von = n.von and o.bis = n.bis)
     loop
@@ -141,7 +153,7 @@ begin
               continue when jsonb_typeof(r) <> 'array' or jsonb_typeof(r -> d) <> 'array';
               c := r -> d;
               if (a.mk is not null and (btrim(coalesce(c ->> 4, '')) = a.mk or btrim(coalesce(c ->> 5, '')) = a.mk))
-                 or (a.nk <> '' and (lower(regexp_replace(btrim(coalesce(c ->> 1, '')), '\s+', ' ', 'g')) = a.nk
+                 or (a.mk is null and a.nk <> '' and (lower(regexp_replace(btrim(coalesce(c ->> 1, '')), '\s+', ' ', 'g')) = a.nk
                                      or lower(regexp_replace(btrim(coalesce(c ->> 2, '')), '\s+', ' ', 'g')) = a.nk)) then
                 v_treffer := true;
                 exit;

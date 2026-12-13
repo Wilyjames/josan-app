@@ -35,7 +35,7 @@ export function ZpWarum({ e, schutz }) {
   );
 }
 
-export default function BandPremium({ s, view, drole, welt, go, listeOffen = false, prognose = null }) {   // Z1 Q2 ligne 83 : `prognose` (AUS : null, la bande d'hier)
+export default function BandPremium({ s, view, drole, welt, go, listeOffen = false, prognose = null, wasWaere = null }) {   // Z1 Q2 ligne 83 : `prognose` (AUS : null, la bande d'hier) ; Z1 Zeile 201 : wasWaere { offen, umschalten, panel } (clé zwilling:was_waere_ueberall_1213) ; AUS : absent
   const [liste, setListe] = useState(!!listeOffen);
   const [alle, setAlle] = useState(false);
   const lohn = s.schutz === "lohn";
@@ -57,13 +57,14 @@ export default function BandPremium({ s, view, drole, welt, go, listeOffen = fal
               {s.ungemessen ? <ZpZahl label={tt("nicht gemessen")} wert={String(s.ungemessen)} ton="ungemessen" fuss={tt("nichts wird angenommen")} /> : null}
             </ZpZahlen>
           </div>
-          {s.beste || s.faelle.length || s.simulator ? (
+          {s.beste || s.faelle.length || s.simulator || wasWaere ? (
             <div className="zp-band-gesten">
               {s.beste ? <ZpAktion data-geste="beste-aktion" onClick={() => gehe(s.beste)}>{tt("Zuerst")}: {tt(s.beste.text)}</ZpAktion> : null}
               {s.faelle.length ? <ZpAktion art="sek" aria-expanded={liste} data-geste="liste" onClick={() => setListe(!liste)}>{tt(liste ? "Liste schließen" : `Was hier ansteht (${s.faelle.length})`)}</ZpAktion> : null}
-              {s.simulator ? <ZpAktion art="leise" data-geste="was-waere-wenn" onClick={() => { simAbsichtSetzen(s.simulator); if (typeof go === "function") go(s.simulator.view); }}>{tt(s.simulator.text)}</ZpAktion> : null}
+              {wasWaere ? <ZpAktion art="leise" aria-expanded={wasWaere.offen} data-geste="was-waere-inline" onClick={wasWaere.umschalten}>{tt("Was wäre wenn?")}</ZpAktion> : s.simulator ? <ZpAktion art="leise" data-geste="was-waere-wenn" onClick={() => { simAbsichtSetzen(s.simulator); if (typeof go === "function") go(s.simulator.view); }}>{tt(s.simulator.text)}</ZpAktion> : null}
             </div>
           ) : null}
+          {wasWaere ? wasWaere.panel : null}
           {s.faelle.length && liste ? (
             <>
               <ZpListe label={tt("Was hier ansteht · nach Wirkung")}>

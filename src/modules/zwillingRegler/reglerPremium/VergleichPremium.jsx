@@ -14,7 +14,7 @@ import { berlinTag, dayDate, isoDay } from "../../../lib/dates.js";
 import { BUERO_PROFILE } from "../stand.js";
 import { ketteVoll } from "../leitstand/kette.js";
 import { useLeitstandDaten, leitstandPorten } from "../leitstand/laden.js";
-import { SIM_ARTEN, simulieren, vorschauZeilen, vergleichen } from "../leitstand/simulator.js";
+import { SIM_ARTEN, simulieren, vorschauZeilen, vergleichen, UEBUNG_SATZ } from "../leitstand/simulator.js"; import { simModus, alsUebung } from "../leitstand/uebungswelt.js";
 import { zeitraumFenster } from "../leitstand/ausnahmen.js";
 import { Held, Teil, Leer, Skelett } from "../premium/leitstandBausteine.jsx";
 import { ZpStatus } from "../premium/Teile.jsx";
@@ -209,7 +209,8 @@ export default function VergleichPremium({ daten, P, lesen = null, neu = null })
     return () => { aus = true; };
   }, []);
   const optionen = useMemo(() => ({ ...planOptionen, unterkuenfte: !ukQuelle ? LEER_UK : (ukQuelle.unterkuenfte || []).filter((u) => u && u.id).map((u) => ({ id: u.id, name: String(u.name || u.adresse || u.id) })).slice(0, 16) }), [planOptionen, ukQuelle]);
-  const rechnen = async (w) => {
+  const rechnen = async (w) => alsUebung(await rechnenRoh(w));   // Q10 : Übungswelt du tutoriel → Übung (simulator.js#mitModus) ; AUS : inchangé
+  const rechnenRoh = async (w) => {
     if (w.art === "gespeichert") { const s = gespeichert.find((x) => x.id === w.id); return s ? vorschauZeilen(s.art, s.ergebnis) : null; }
     if (w.art === "vertretung") return vorschauZeilen("vertretung", await P.vorschau("vertretung", { abwesend: w.abwesend || [], vertretung: {} }));
     if (w.art === "neue_baustelle") return neueBaustelleSimulieren(w, { week: naechste });
@@ -268,7 +269,7 @@ export default function VergleichPremium({ daten, P, lesen = null, neu = null })
     <ReglerHuelle anker="zwilling.regler.premium.vergleich">
       <Held auge="Vergleich" anker="zwilling.regler.vergleich.held"
         satz={u && fehlt.length > 1 ? tt("Keines der Szenarien ließ sich durchspielen.") : u ? tt(u.satz) : tt("Zwei Szenarien nebeneinander — welches kostet weniger Stunden?")}
-        text={tt(mitEreignis ? "Ketten aus dem Katalog, ab heute in Werktagen gerechnet. Durchspielen ändert nichts — es startet nichts." : mitEinstellung ? "Plan der nächsten Woche, Stellschrauben auf den echten Fällen der letzten 4 Wochen. Durchspielen ändert nichts — weder Plan noch Fristen." : "Auf dem Plan der nächsten Woche gerechnet. Durchspielen ändert nichts — weder Plan noch Fristen.")}
+        text={tt(simModus() ? UEBUNG_SATZ : mitEreignis ? "Ketten aus dem Katalog, ab heute in Werktagen gerechnet. Durchspielen ändert nichts — es startet nichts." : mitEinstellung ? "Plan der nächsten Woche, Stellschrauben auf den echten Fällen der letzten 4 Wochen. Durchspielen ändert nichts — weder Plan noch Fristen." : "Auf dem Plan der nächsten Woche gerechnet. Durchspielen ändert nichts — weder Plan noch Fristen.")}
         zahl={u && !fehlt.length && !u.ohneRang ? `${u.a} : ${u.b}` : null} zahlText={u && !fehlt.length && !u.ohneRang ? tt("Messgrößen besser, A : B") : null} />
       <section className="zpl-karte" aria-label={tt("Szenarien wählen")} data-anker="zwilling.regler.vergleich">
         <Teil auge="Szenarien" titel={tt("A und B wählen")} />

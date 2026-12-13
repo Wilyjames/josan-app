@@ -753,3 +753,76 @@ Réécritures **voulues** (relues, en exception) :
 - **Renumérotée (Z1)** : 720500 → **20261213750000**, inverse renommé de même. La règle veut un horodatage postérieur à toutes les migrations existantes (730000…740200, 731400).
   - `alter function … set search_path` ne remplace aucun corps : chaque fonction garde son dernier corps de l'arbre fusionné.
   - Registre vertretung, banc q7w et les deux épingles relues suivent le nouveau nom.
+
+## Q7x — N3 731400 (z1/n3-circuits-1213 @0daa9b9efd, `n3_krank_ausfall`) : UNE FALSIFICATION À FERMER
+
+- **Conforme** :
+  - `n3_abwesenheit_ausfall()` (déclencheur) : SECURITY DEFINER, search_path vide, EXECUTE retiré à tous.
+  - `n3_kurz_hash` : service_role seul.
+  - Clé AUS (`n3_ereignis_start_an()` = `n3:q2_reste_1213`) : la fonction rend à la première ligne, sans rien lire.
+  - Le fait ne porte ni type, ni motif, ni nom, ni maId : une référence hachée, une date, « Ausfall · fehlt von–bis ».
+  - `melder` n'est rendu par aucune lecture (`zwilling_fakten_lesen` ne le sort pas ; pas de select direct).
+  - La garde 42501 de `zwilling_ereignis_melden` sur « krankmeldung » n'est pas redéfinie.
+  - Inverse : refusé sous la clé, puis corps vide ; n'efface rien.
+  - Aucune table de paie ; AbwesenheitenView et lohn* non touchés.
+  - Banc de N3 14/14 ; q7c, q7t et q7w verts avec mes migrations, en UTC et en Berlin. vertretung rouge = artefact de registre.
+- **Écart (intégrité, sonde PGlite sur le monde q7)**.
+  - Le déclencheur identifie la personne par `coalesce(mitarbeiterId, maId)`, **ou** par le nom. La garde d'écriture des Mitarbeiter (`app_state_ma_pruefen`, porte `app_state_eigen_schreiben`) ne juge que `maId` et le nom.
+  - Sonde : ma1 écrit **sa propre** Krankmeldung (`maId` = le sien, nom = le sien) avec en plus `mitarbeiterId` = celui de ma2.
+    - L'écriture est acceptée (`{"version": 1}`).
+    - **3 faits Ausfall** naissent sur les Schichten de ma2, et la chaîne `abwesenheit_ersatz` part.
+  - Variantes refusées par la garde (42501, aucun fait) : nom d'autrui ; `maId` d'autrui. L'entrée honnête de ma1 (sans Schicht) : aucun fait.
+  - Aucune donnée ne sort, mais **un Mitarbeiter peut déclarer absent un collègue** auprès de la chaîne de remplacement.
+  - **À corriger par N3** (fichier 73xxxx, hors de ma plage). L'identité doit être celle que la garde juge :
+    - écarter l'entrée dont `maId` et `mitarbeiterId` sont tous deux présents et différents ;
+    - prendre le nom seulement quand aucun identifiant n'est présent (comme `app_state_ma_antraege_sicht`).
+  - Témoin à ajouter au banc de N3 : la variante ci-dessus, écrite par un compte Mitarbeiter, ne doit produire aucun fait.
+- **Note mineure** : une Krankmeldung émet dès « eingereicht », un Urlaub seulement à l'accord.
+  - Un fait né avant tout accord trahit donc « krank » à qui saurait qu'aucun accord n'a eu lieu.
+  - Les lecteurs des faits (einsatzleiter…) ne lisent pas `state:antraege` (0 ligne à la sonde) : risque faible, à garder en tête.
+
+## Q7y — t7 lignes 144 + 188 (z1/rouge-t7-1213 @0f9a68cd2d) : conforme
+
+- **731000** (migration et inverse) : identiques à l'octet aux fichiers relus en Q7q (md5 8b459b83 / 691b7b8a). Le verdict tient :
+  - lecture definer, search_path vide, gardes tagesbericht_konto puis zwilling_zustand_garde, clé AUS → 55000 ;
+  - miroir sans texte libre ni nom, aucun droit pour authenticated ;
+  - inverse sans effacement.
+- **Écran** (d71d0b69b6, 976ad839ed, 31f8ff193c, 4cabb6a81e) :
+  - une seule méthode de dépôt (`rpc("zwilling_mein_zwilling_profil_lesen")`, bloquée en démo) ;
+  - `meinZwillingProfil.js` n'affiche que des noms de **profil** ; aucun stockage navigateur ;
+  - App.jsx, lohn*, AbwesenheitenView et KATALOG ne sont pas touchés.
+- **Bancs** :
+  - d95a065ef1 : ajout trié au registre vertretung.
+  - ce5b40f632 : contrat RPC, ajout.
+  - **e5f01e4730** : la garde K2 de `rechte-ma ⑤` est bornée à la fenêtre de son lot (≤ 20261212235959), sur décision Z1 (voie b).
+    - Un témoin montre qu'une migration fictive dans la fenêtre la rend rouge.
+    - Les migrations « mein_zwilling » du 13.12 restent couvertes par q7c (Q7q). Ce n'est pas un affaiblissement de la couverture.
+
+## Q7z — 670100 corrigée (@140e8825ee) ; pourquoi q7t ne l'avait pas vue ; Q7t-2 ; F5b 740200 ; Q10 Übungswelt
+
+- **670100 @140e8825ee** (`eigene_meldungs_kanaele`) : **conforme**.
+  - Le corps part de 423130 : la garde S-KOMM-10 `where not (komm_schalter_an('komm:konto_inaktiv_zu') and not komm_konto_aktiv())` est rendue.
+  - L'inverse est égal à 423130 ; rien n'est effacé.
+  - Le nouveau corps est celui de N1 696300 à la seule ligne `search_path` près : `public, pg_temp` ici, `''` dans 696300, qui suit.
+  - Banc transversal de HF2 ②, q7t et q7c verts sur la branche avec mes migrations, en UTC et en Berlin. Seul rouge de q7c : 740200 de HF2, déjà signalé.
+- **Pourquoi q7t ne l'a pas vue — deux angles morts, de moi** :
+  1. q7t comparait les re-poses **entre** migrations du 13.12. La **première** re-pose du jour d'une fonction n'était jugée contre aucun corps d'avant le 13.12. C'est l'angle mort noté en Q7w-2, et 670100 y tombait exactement.
+  2. Mon contrôle à part de cet angle (Q7w-2, « 18 signalements, aucune base périmée ») cherchait les définitions d'avant le 13.12 **dans le texte**, sensible à la casse. 423130 écrit `CREATE OR REPLACE FUNCTION` en majuscules, et le dernier corps vu était donc 20261029180800. Le constat « aucune base périmée » était faux pour cette fonction.
+  - Sur l'arbre fusionné, N1 696300 réparait la perte plus loin. q7t ne compte pas une perte réparée plus loin, et le banc restait vert. Sur la branche de 670100, la perte était réelle.
+- **Q7t-2** (banc `q7t-reposes-dernier-corps-pglite`) : les **deux derniers corps d'avant le 13.12** de chaque fonction entrent dans son histoire, relevés **au catalogue** (empreinte après chaque migration, corps entier quand elle change ; ni texte ni casse).
+  - Témoin : sur l'arbre fusionné sans 696300, Q7t-2 signale `eigene_meldungs_kanaele() | 670100 : perd 1 ligne de 20261111423130 — « where not (public.komm_schalter_an(… »`. L'ancien q7t ne le voyait pas.
+  - Nouveau signalement relu : `app_state_datei_waisen_berechnen | 500300`. N5 réécrit les 3 lignes de 20261130030000 sous le pré-filtre `v_muster`, chacune annotée. Ajouté à RELUES avec son motif.
+  - **Toute la pose 2 couverte**. L'arbre fusionné est mis à jour avec 670100@140e8825ee, N3 731400@0daa9b9efd, HF2 740200@97b47be4f7, F5b 740200@08ce3de9e6 et 750000. Résultat : q7t **vert** en UTC et en Berlin (environ 58 s).
+  - q7c sur cet arbre : seul rouge, `zwilling_q1_konzept_an` (HF2, en attente). q7b, dont la portée est la seule branche t6, voit les lectures du Verbandbuch et les portes 55000 de MESURE, motivées dans q7c : artefact de portée.
+- **Suite de 670100 — l'inverse de N1 696300** : il rend « le corps de 670100 mot pour mot », c'est-à-dire l'**ancien**, sans la garde S-KOMM-10.
+  - Avec 670100 corrigée, jouer cet inverse retirerait la garde : un compte désactivé retrouverait ses canaux.
+  - **À corriger par N1** : l'inverse de 696300 doit rendre le corps de 670100@140e8825ee (garde comprise).
+- **F5b 740200 @08ce3de9e6** (`zwilling_band_eine_hand`) : **conforme sur le fond, numéro en collision**.
+  - Le contrôle `zwilling_anker_art_check` est l'union de 030000 et 110000, plus `band`. Aucune ligne touchée ; une ligne neuve `on conflict do nothing`, avec la garde `herkunft ≠ inhaberin`.
+  - `zwilling_eine_hand_lesen` = corps de 120000 (seule définition) + la clé `band`. Même garde (`zwilling_eine_hand_garde`), mêmes droits, search_path vide.
+  - L'inverse rend 120000 et n'efface rien. Les fichiers client (LnPostfach, bande) ne touchent ni lohn* ni App.jsx.
+  - **Collision** : `20261213740200` est déjà pris par HF2 (`zwilling_q1_soll_garde`). Supabase tient une ligne par version (horodatage) : deux fichiers au même numéro ne se posent pas tous les deux. L'un des deux doit changer de numéro (décision Z1).
+- **Q10 Übungswelt @0d0a618641** : **conforme**, client seul (aucun fichier `supabase/`, ni App.jsx, ni lohn*).
+  - Le modus « training » passe au simulateur et au serveur (`zwilling_szenario_speichern` accepte `p_modus` = training).
+  - Les derniers corps d'`annehmen` (730300, 730400) refusent une Übung côté serveur (0A000). Le refus du client n'est pas la seule barrière.
+  - `sessionStorage` (`josan_tutorial`) ne porte que l'ordre de mission du tutoriel. Aucune donnée personnelle.

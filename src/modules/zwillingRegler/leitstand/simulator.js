@@ -132,6 +132,11 @@ function planWeg(art, eingaben, vor) {
  * @returns { art, zeilen:[{key,label,einheit,heute,simuliert,hoeherBesser}], betroffen:[…], fehler? }
  */
 export function simulieren(art, eingaben = {}, ctx = {}) {
+  // Q10 (13.12) · Übungswelt du tutoriel (l.136/143/211) : `ctx.modus === "training"` → le même résultat marqué Übung
+  // (mitModus : jamais annehmbar). Sans modus : le résultat d'hier, au caractère près.
+  return mitModus(simulierenRoh(art, eingaben, ctx || {}), ctx);
+}
+function simulierenRoh(art, eingaben, ctx) {
   if (art === "ausfall_personal" || art === "plan_baustelle") {
     if (!ctx.week) return { art, fehler: "plan_fehlt", zeilen: [] };
     const vor = ketteVoll([ctx.week], { ...(ctx.opt || {}), vorschau: true });
@@ -177,7 +182,8 @@ export function simulieren(art, eingaben = {}, ctx = {}) {
 }
 
 /** Le résultat du serveur (frist, vertretung) mis dans la même forme. */
-export function vorschauZeilen(art, r) {
+export function vorschauZeilen(art, r, modus = null) {
+  if (modus === "training") return mitModus(vorschauZeilen(art, r), { modus });   // Q10 : Übungswelt
   if (!r || r.fehler) return { art, fehler: "nicht_gelesen", zeilen: [] };
   if (art === "vertretung") {
     const zeilen = [{ key: "ohne", label: "Zeilen ohne Empfänger", einheit: "", heute: r.heute.ohne_empfaenger, simuliert: r.simuliert.ohne_empfaenger, hoeherBesser: false }];
@@ -246,7 +252,7 @@ export function simKopie(q = {}) {
   return { ...o, weeks: Array.isArray(o.weeks) ? klon(o.weeks) : null, week: o.week ? klon(o.week) : null, kopie: true };
 }
 
-const mitModus = (r, ctx) => (ctx && ctx.modus === "training" ? { ...r, modus: "training", annehmbar: false, satz: r.satz || UEBUNG_SATZ } : r);
+export const mitModus = (r, ctx) => (ctx && ctx.modus === "training" ? { ...r, modus: "training", annehmbar: false, satz: r.satz || UEBUNG_SATZ } : r);
 
 /** Ersatz et Machbarkeit (client) ; l'Einstellung vient du serveur → einstellungZeilen. */
 export function simulierenQ6(art, eingaben = {}, ctx = {}) {

@@ -1,5 +1,6 @@
 -- =============================================================================
--- INVERSE de 20261213696300_n1_kanaele_konto_inaktiv : le corps de 20261213670100, mot pour mot. Rien d'effacé.
+-- INVERSE de 20261213696300_n1_kanaele_konto_inaktiv : le corps de 20261213670100 CORRIGÉE (garde S-KOMM-10 comprise, Z1 13.12
+-- après l'audit t6 Q7z), mot pour mot. Rien d'effacé. Jouer cet inverse ne rend jamais ses canaux à un compte désactivé.
 -- =============================================================================
 
 create or replace function public.eigene_meldungs_kanaele()
@@ -31,4 +32,6 @@ as $$
     union all
     select 'global'
   ) s
+  -- S-KOMM-10 (interrupteur komm:konto_inaktiv_zu, 20261111423120/423130) : un compte désactivé n'a plus de canal — gardé (Z1 13.12, t1)
+  where not (public.komm_schalter_an('komm:konto_inaktiv_zu') and not public.komm_konto_aktiv())
 $$;

@@ -92,7 +92,25 @@ export const FRISTEN_KATALOG = Object.freeze([
   { art: "objektiv", element: "ruecklauf_2t", einheit: "werktage", hier: 2, wo: "Ziel LN: Rücklauf geprüft" },
   { art: "objektiv", element: "beleg_48h", einheit: "stunden", hier: 48, wo: "Ziel Kraftstoff: Tankbeleg geprüft" },
   { art: "objektiv", element: "nk_5t", einheit: "werktage", hier: 5, wo: "Ziel QM: Nichtkonformität bewertet" },
-  // lot F2B : les Fristen que le SERVEUR lit aussi (migration 20261213700000 ; clé AUS = la valeur d'hier)
+]);
+
+// ------------------------------------------------------------
+//  Z1 · HF2 · Q1 CHANTIER ② « FRISTEN » (zwilling:q1_konzept_1213, AUS par défaut) — PARTIEL #65, #66, #70.
+//  Les sortes « relance », « veraltet » et l'avance d'alerte des documents reçoivent leur Frist connue ET leur lecteur ;
+//  la valeur codée d'hier reste le Standard. Clé AUS : le catalogue et chaque lecteur d'hier, à l'identique.
+// ------------------------------------------------------------
+import { q1KonzeptAn } from "../q1Konzept/q1Konzept.js";
+
+// ------------------------------------------------------------
+//  HF3 (décision Z1, 13.12) — les Fristen de F2B (celles que le SERVEUR lit aussi, migration 20261213700000 : relances du
+//  Netz, « Aufgabe eskaliert », confirmations, paliers TÜV / Führerschein) sous leur clé propre zwilling:f2b_fristen_1213
+//  (fiche docs/schalter/zwilling-f2b-fristen-1213.md ; à allumer avec zwilling:fristen_wirken_1213, qui pose les greffes).
+//  Clé AUS : le catalogue d'hier (les 11), à l'identique.
+//  TÜV / Führerschein : UNE source — le palier « dringend » (#2, 30 jours) de F2B ; Q1 le lit (fuhrparkHorizontTage).
+// ------------------------------------------------------------
+export const F2B_FRISTEN_SCHALTER = "zwilling:f2b_fristen_1213";
+export const f2bFristenAn = () => { try { return schalterAn(F2B_FRISTEN_SCHALTER) === true; } catch { return false; } };
+export const F2B_FRISTEN = Object.freeze([
   { art: "relance", element: "netz:erinnerung", einheit: "werktage", hier: 1, wo: "Netz: Erinnerung nach Fristablauf" },
   { art: "relance", element: "netz:vertretung", einheit: "werktage", hier: 2, wo: "Netz: an die Vertretung" },
   { art: "relance", element: "netz:leitung", einheit: "werktage", hier: 3, wo: "Netz: an die Leitung" },
@@ -109,24 +127,22 @@ export const FRISTEN_KATALOG = Object.freeze([
   { art: "vorwarnung", element: "fuehrerschein_laeuft_ab#2", einheit: "tage", hier: 30, wo: "Fuhrpark: Führerschein, zweite Vorwarnung" },
   { art: "vorwarnung", element: "fuehrerschein_laeuft_ab#3", einheit: "tage", hier: 7, wo: "Fuhrpark: Führerschein, letzte Vorwarnung" },
 ]);
-
-// ------------------------------------------------------------
-//  Z1 · HF2 · Q1 CHANTIER ② « FRISTEN » (zwilling:q1_konzept_1213, AUS par défaut) — PARTIEL #65, #66, #70.
-//  Les sortes « relance », « veraltet » et l'avance d'alerte des documents reçoivent leur Frist connue ET leur lecteur ;
-//  la valeur codée d'hier reste le Standard. Clé AUS : le catalogue et chaque lecteur d'hier, à l'identique.
-// ------------------------------------------------------------
-import { q1KonzeptAn } from "../q1Konzept/q1Konzept.js";
+/** Le palier « dringend » de F2B : l'avance d'alerte du TÜV et du Führerschein lue par l'app (Q1 #65/#70). */
+export const FUHRPARK_FRIST_ELEMENT = Object.freeze({ tuev: "fahrzeug_tuev_laeuft_ab#2", fuehrerschein: "fuehrerschein_laeuft_ab#2" });
 
 /** Les Fristen connues ajoutées par Q1 (chacune a son lecteur dans l'app — nommé dans « wo »). */
 export const Q1_FRISTEN = Object.freeze([
   { art: "vorwarnung", element: "nachweis", einheit: "tage", hier: 30, wo: "Vorschau: Nachweise vor Ablauf melden (ohne Einstellung: Stammdaten, sonst 30 Tage)" },
-  { art: "vorwarnung", element: "fuhrpark", einheit: "tage", hier: 30, wo: "Fuhrpark: TÜV und Führerschein vor Ablauf melden" },
   { art: "relance", element: "nachtrag", einheit: "tage", hier: 14, wo: "Projekte: Nachtrag ohne Entscheidung nachfassen (ohne Einstellung im Projekt)" },
   { art: "veraltet", element: "messung", einheit: "stunden", hier: 24, wo: "Zwilling: Messung gilt als veraltet" },
 ]);
 
-/** Le catalogue montré par le Regler : celui d'hier, plus les Fristen de Q1 sous la clé. */
-export const fristenKatalog = () => (q1KonzeptAn() ? [...FRISTEN_KATALOG, ...Q1_FRISTEN] : FRISTEN_KATALOG);
+/** Le catalogue montré par le Regler : celui d'hier, plus les Fristen de F2B et de Q1, chacune sous sa clé (toutes
+ *  éteintes : FRISTEN_KATALOG lui-même). */
+export const fristenKatalog = () => {
+  const f2b = f2bFristenAn(), q1 = q1KonzeptAn();
+  return f2b || q1 ? [...FRISTEN_KATALOG, ...(f2b ? F2B_FRISTEN : []), ...(q1 ? Q1_FRISTEN : [])] : FRISTEN_KATALOG;
+};
 
 /** fristWirkt, seulement sous la clé Q1 (les lecteurs ajoutés par Q1) : AUS, la valeur d'hier telle quelle. */
 export function q1FristWirkt(art, element, hier, opt = {}) {

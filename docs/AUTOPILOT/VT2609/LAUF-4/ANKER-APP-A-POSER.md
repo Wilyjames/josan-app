@@ -7,7 +7,7 @@ vérifiées par `node scripts/v10/lauf4/leser-anker-poser.mjs`. Il remplace
 | table | tête de la mesure | noms | citations |
 |---|---|---|---|
 | `ANKER-LECTEUR-K7` (woche3 + stoerung) | `30855b13d` | 5 | 9 |
-| `ANKER-LECTEUR-KONTROLLE` (kontrolle) | `30855b13d` | 55 | 535 |
+| `ANKER-LECTEUR-KONTROLLE` (kontrolle) | `30855b13d` | 56 | 542 |
 | `ANKER-LECTEUR-V3` (v3) | `30855b13d` | 123 | 541 |
 
 Verdict : `node scripts/v10/lauf4/leser-anker.mjs --pruefen` (puis `--lots kontrolle`, `--lots v3`),
@@ -33,7 +33,7 @@ l’ancre (`[data-anker="antrag"][data-id="…"]`), ce que `selektorVon` accepte
 
 | forme | lignes |
 |---|---|
-| `data-anker="…"` littéral | 6 121 |
+| `data-anker="…"` littéral | 6 123 |
 | dont au schéma K16 (`data-id` à côté) | 239 |
 | `data-anker={… + …}` **cuite** | 514 |
 | `data-testid={… + …}` **cuite** | 124 |
@@ -46,8 +46,8 @@ dans une pose neuve.
 
 | | |
 |---|---|
-| lignes dans les trois tables | 183 |
-| noms distincts | 160 |
+| lignes dans les trois tables | 184 |
+| noms distincts | 161 |
 | dont cités dans plus d’un lot | 23 |
 | **ancres d’app à poser** | **42 noms, 229 citations** |
 | dont sur un écran que le Drehbuch ne déclare pas sans écran | **228** |
@@ -94,8 +94,8 @@ même prise désigne tous ses appels à la fois. Les appels sont comptés dans `
 Appels :
 
 - `src/legacy/App.jsx:5744`
-- `src/modules/zwillingRegler/verhalten/faehigkeiten.js:119`
-- `src/modules/zwillingRegler/verhalten/faehigkeiten.js:143`
+- `src/modules/zwillingRegler/verhalten/faehigkeiten.js:121`
+- `src/modules/zwillingRegler/verhalten/faehigkeiten.js:145`
 
 Ce qu’il faut pouvoir lire : l'ELEMENT RACINE de l'ecran « unbest », avec le nom de la vue lui-meme (`data-anker="unbest"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja
 
