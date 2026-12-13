@@ -19,8 +19,8 @@ const S = {
     background: "var(--flaeche, #fff)", color: "var(--tm-nacht, #1b2537)",
     boxShadow: "0 30px 60px -30px rgba(0,0,0,.45), inset 0 0 0 1px color-mix(in srgb, var(--tm-nacht, #1b2537) 6%, transparent)",
     backgroundImage: "linear-gradient(140deg, color-mix(in srgb, var(--tm-name-5, #7a4fb5) 5%, transparent), color-mix(in srgb, var(--tm-name-3, #2f6db3) 4%, transparent) 55%, color-mix(in srgb, var(--akzent, #c9a44c) 3%, transparent))" },
-  t: { fontWeight: 700, fontSize: "1rem", alignSelf: "flex-start" },
-  h: { fontSize: ".78rem", opacity: .65, alignSelf: "flex-start", marginTop: -8 },
+  t: { fontWeight: 700, fontSize: "var(--fs-lg)", alignSelf: "flex-start" },
+  h: { fontSize: "var(--fs-sm)", opacity: .65, alignSelf: "flex-start", marginTop: -8 },
   feld: { position: "relative", borderRadius: 18, overflow: "hidden", touchAction: "none", cursor: "grab",
     background: "#fff", boxShadow: "inset 0 0 0 1px color-mix(in srgb, var(--tm-nacht, #1b2537) 10%, transparent)" },
   maske: { position: "absolute", inset: 0, pointerEvents: "none", borderRadius: 18,
@@ -98,10 +98,10 @@ export default function BildZuschnitt({ datei, onFertig, onAbbrechen, tt = (s) =
           <span style={{ ...S.maske, background: "radial-gradient(circle at 50% 50%, transparent " + (V / 2 - 1) + "px, color-mix(in srgb, var(--tm-nacht, #1b2537) 42%, transparent) " + (V / 2) + "px)" }} /><span style={S.ring} />
         </div>
         <label style={S.zoom}>
-          <span aria-hidden="true" style={{ fontSize: ".8rem" }}>−</span>
+          <span aria-hidden="true" style={{ fontSize: "var(--fs-md)" }}>−</span>
           <input type="range" min={1} max={ZOOM_MAX} step={0.01} value={b.zoom} onChange={(e) => setzen({ zoom: Number(e.target.value) })}
             aria-label={tt("Zoom")} style={{ flex: 1, accentColor: "var(--akzent, #c9a44c)" }} data-anker="bild.zuschnitt.zoom" />
-          <span aria-hidden="true" style={{ fontSize: "1rem" }}>+</span>
+          <span aria-hidden="true" style={{ fontSize: "var(--fs-lg)" }}>+</span>
         </label>
         <div style={{ display: "flex", gap: 10, alignSelf: "stretch", justifyContent: "flex-end" }}>
           <button type="button" style={{ ...S.knopf, background: dunkel ? "rgba(255,255,255,.1)" : "rgba(27,37,55,.07)", color: tinte }}

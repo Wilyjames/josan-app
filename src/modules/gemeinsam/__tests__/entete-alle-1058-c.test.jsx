@@ -47,8 +47,9 @@ function ohne1058c(rel, s) {
     // Z1 raccordement 7 (13.12, clé zwilling:raccord_7_1213) : l'accueil réunit Lage et Mein Zwilling — pas de 1058-c : retiré aussi (paires exactes).
     s = s.replace('\nimport ZwillingAccueil from "../../zwillingRegler/raccord7/ZwillingAccueil.jsx"; import { raccord7An } from "../../zwillingRegler/raccord7/schalter.js";   // Z1 raccordement 7 (13.12) : import en bas (les lignes du haut sont citées par numéro)\n', "\n");
     s = s.replace("      {raccord7An() ? <ZwillingAccueil drole={drole} kompass={k} onGehZu={onGehZu} /> : null}{/* Z1 raccordement 7 (13.12) : zwilling:raccord_7_1213 — Lage et Mein Zwilling, un seul accueil — AUS : rien */}\n", "");
-    s = s.replace('import ProfilRegelkreis from "../../zwillingRegler/etape4/ProfilRegelkreis.jsx"; import { regelkreisAn } from "../../zwillingRegler/etape4/profilRegelkreis.js";   // Z1 étape 4 (13.12)\n', "");
     s = s.replace("      {regelkreisAn() ? <ProfilRegelkreis drole={drole} kompass={k} onGehZu={onGehZu} /> : null}{/* Z1 étape 4 (13.12) : zwilling:profil_regelkreis_1213 — AUS : rien */}\n", "");
+    s = s.replace('import ProfilRegelkreis from "../../zwillingRegler/etape4/ProfilRegelkreis.jsx"; import { regelkreisAn, regelkreisRuhig } from "../../zwillingRegler/etape4/profilRegelkreis.js";   // Z1 étape 4 (13.12) ; correctif 13.12 : « ruhig » seulement si la boucle est vraie\n', "");
+    s = s.replace("      {regelkreisAn() ? <ProfilRegelkreis drole={drole} kompass={k} lesen={l.regelkreisLesen || null} onGehZu={onGehZu} /> : null}{/* Z1 étape 4 (13.12) : zwilling:profil_regelkreis_1213 — AUS : rien */}\n", "");
     s = s.replace('import Vorausblick from "../../zwillingRegler/etape6/components/Vorausblick.jsx";   // Z1 étape 6 (13.12) : même clé\n', "");
     s = s.replace("  vorausblick = null,   // Z1 étape 6 (13.12) : les sources de l'hôte pour le Vorausblick (clé zwilling:ablauf_kontrolle_1213 ; absent : rien)\n", "");
     s = s.replace("      <Vorausblick quellen={vorausblick} />{/* Z1 étape 6 : Vorausblick, même clé — AUS ou sans sources : null */}\n", "");
@@ -76,6 +77,8 @@ function ohne1058c(rel, s) {
     s = s.replace(/\n\n\/\/ M3 c3ox \(29\.11\) : un instant SANS fuseau[^\n]*\nfunction c3oxUtc\(x\) \{[^\n]*\}\n$/, "\n");
   }
   if (rel.endsWith("ProjektierungBereich.jsx")) {
+    // Z1 audit-fix 13.12 (audit B MOYEN) : liste non lue → la kennzahl dit « — » — pas de 1058-c : retiré aussi (paire exacte).
+    s = s.replace('kennzahl={{ wert: listeNichtGelesen ? "—" : liste.length, label: "Projektierungen" }}   /* Z1 audit-fix 13.12 : liste non lue → « — », pas « 0 » */', 'kennzahl={{ wert: liste.length, label: "Projektierungen" }}');
     s = s.replace(' import { enteteVueAn, useModulBandMelden } from "../../gemeinsam/enteteModell.js";   /* n°1058-c · ui:entete_alle_1123 */', "");
     s = s.replace(/\n {2}\/\/ n°1058-c · ui:entete_alle_1123 \(AUS[^]*?\} : null\);/, "");
     s = s.replace('{bandAn ? null : <ModulKopf anker="projektierung"', '<ModulKopf anker="projektierung"').replace("]} />}", "]} />");

@@ -18,6 +18,7 @@ import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { BUERO_PROFILE } from "../stand.js";
 import { katalogLesen, zeileSetzen, vertretungSetzen, refusText, REFUS_SONST } from "../laden.js";
+import { premiumUeberallAn } from "../premium/schalter.js"; import { VerteilungKartePremium, VerteilungZahlenPremium, VertretungGruppen } from "../premium/VerteilungPremium.jsx";   // Z1 D1 (13.12) : zwilling:premium_ueberall_1213 (AUS : rien d'ici)
 import { ueberallAn } from "../ueberall.js";   // correctif audit 13.12 (zwilling:katalog_ueberall_1213) : la Vertretung proposée
 import { vorschlagFuer, offeneVorschlaege } from "../vertretungVorschlag.js";
 
@@ -28,7 +29,8 @@ export const LEITUNG = Object.freeze(["chefin", "master"]);
 const ART = Object.freeze({ entscheidung: "Entscheidung", aktion: "Aktion", meldung: "Meldung" });
 const BEREICH = Object.freeze({ kommunikation: "Kommunikation", ablaeufe: "Abläufe", planung: "Planung", konformitaet: "Konformität",
   leistung: "Leistung", ressourcen: "Ressourcen", terrain: "Terrain", geld: "Geld", zentral: "Zentral" });
-const HERKUNFT = Object.freeze({ inhaberin: "Von der Geschäftsführung gewählt", administrator: "Vom Administrator geändert", vorschlag: "Vorschlag" });
+const HERKUNFT = Object.freeze({ inhaberin: "Entscheidung der Inhaberin", administrator: "Vom Administrator geändert", vorschlag: "Vorschlag" });   // correctif 13.12 (audit A) : la marque se lit sur chaque ligne
+const NUR_INHABERIN = "Entscheidung der Inhaberin: nur die Geschäftsführung kann diese Zeile ändern.";
 const EXTRA = Object.freeze({ mitarbeiter: "Mitarbeitende", sakra: "SAKRA", cockpit: "Ganzes Cockpit" });
 export const profilName = (p) => DROLE_LABEL[p] || EXTRA[p] || p;
 const SEITE = 40;
@@ -133,12 +135,15 @@ const Verteiler = () => (
 /** La carte d'entrée (Geschäftsführung, Administrator). `offenStart` : bancs et captures. */
 export function VerteilungKarte({ lesen = katalogLesen, setzen = zeileSetzen, vSetzen = vertretungSetzen, offenStart = false } = {}) {
   const [offen, setOffen] = useState(offenStart);
+  const prem = premiumUeberallAn();   // Z1 D1 : zwilling:premium_ueberall_1213 — AUS : la carte d'hier, même portail (n°301)
   return (
-    <section className="zvr-karte" data-anker="zwilling.verteilung.karte" aria-label={tt(VR_TITEL)}>
+    <section className={prem ? undefined : "zvr-karte"} data-anker="zwilling.verteilung.karte" aria-label={tt(VR_TITEL)}>
       <style>{CSS}</style>
+      {prem ? <VerteilungKartePremium titel={tt(VR_TITEL)} satz={tt("Entscheidungen, Aktionen und Meldungen den Profilen zuordnen — und die Vertretung jedes Profils festlegen.")} oeffnen={() => setOffen(true)} /> : <>
       <span className="zvr-karte-ikon"><Verteiler /></span>
       <div><h3>{tt(VR_TITEL)}</h3><p>{tt("Entscheidungen, Aktionen und Meldungen den Profilen zuordnen — und die Vertretung jedes Profils festlegen.")}</p></div>
       <button type="button" className="zvr-knopf" data-haupt="" data-geste="verteilung-oeffnen" onClick={() => setOffen(true)}>{tt("Verteilung öffnen")}</button>
+      </>}
       {offen && typeof document !== "undefined"
         ? createPortal(<VerteilungPanel lesen={lesen} setzen={setzen} vSetzen={vSetzen} schliessen={() => setOffen(false)} />, document.body) : null}
     </section>
@@ -182,7 +187,7 @@ export function VerteilungPanel({ lesen = katalogLesen, setzen = zeileSetzen, vS
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
             </button>
           </div>
-          {ok ? (
+          {ok && premiumUeberallAn() ? <VerteilungZahlenPremium zahlen={zahlen} darf={darf} vertretungen={daten.vertretungen || []} /> : ok ? (   /* Z1 D1 : AUS → la ligne d'hier */
             <ul className="zvr-zahlen" aria-label={tt("Überblick")}>
               <li><strong>{zahlen.gesamt}</strong>{tt("Zeilen")}</li>
               <li><strong>{zahlen.inhaberin}</strong>{tt("von der Geschäftsführung gewählt")}</li>
@@ -205,8 +210,8 @@ export function VerteilungPanel({ lesen = katalogLesen, setzen = zeileSetzen, vS
               <p><button type="button" className="zvr-knopf" onClick={laden}>{tt("Erneut laden")}</button></p>
             </div>
           ) : null}
-          {ok && tab === "zeilen" ? <Zeilen zeilen={zeilen} darf={darf} setzen={setzen} melden={setMeldung} neu={laden} /> : null}
-          {ok && tab === "vertretung" ? <Vertretungen liste={daten.vertretungen || []} darf={darf} vSetzen={vSetzen} melden={setMeldung} neu={laden} /> : null}
+          {ok && tab === "zeilen" ? <Zeilen zeilen={zeilen} darf={darf} chefin={ok && Array.isArray(daten.ich) && daten.ich.includes("chefin")} setzen={setzen} melden={setMeldung} neu={laden} /> : null}
+          {ok && tab === "vertretung" ? (premiumUeberallAn() ? <><p className="zvr-mehr">{tt("Ist an einem Tag niemand des Profils da (Abwesenheit im Tagesbericht), bekommt die Vertretung, was das Profil bekommen hätte.")}</p><VertretungGruppen liste={daten.vertretungen || []} karten={(l) => <Vertretungen liste={l} darf={darf} vSetzen={vSetzen} melden={setMeldung} neu={laden} />} /></> : <Vertretungen liste={daten.vertretungen || []} darf={darf} vSetzen={vSetzen} melden={setMeldung} neu={laden} />) : null}
           {ok && tab === "verlauf" ? <Verlauf liste={daten.verlauf || []} zeilen={zeilen} /> : null}
         </div>
       </div>
@@ -214,7 +219,7 @@ export function VerteilungPanel({ lesen = katalogLesen, setzen = zeileSetzen, vS
   );
 }
 
-function Zeilen({ zeilen, darf, setzen, melden, neu }) {
+function Zeilen({ zeilen, darf, chefin = false, setzen, melden, neu }) {
   const [suche, setSuche] = useState("");
   const [art, setArt] = useState("");
   const [bereich, setBereich] = useState("");
@@ -250,7 +255,7 @@ function Zeilen({ zeilen, darf, setzen, melden, neu }) {
       {!gefiltert.length ? <p className="zvr-leer">{tt("Keine Zeile passt zu dieser Suche.")}</p> : null}
       <ul className="zvr-liste">
         {sicht.map((z) => (
-          <Zeile key={z.id} z={z} darf={darf} offen={offen === z.id} oeffnen={() => setOffen(offen === z.id ? null : z.id)}
+          <Zeile key={z.id} z={z} darf={darf} gesperrt={z.herkunft === "inhaberin" && !chefin} offen={offen === z.id} oeffnen={() => setOffen(offen === z.id ? null : z.id)}
             speichern={async (profile, grund) => {
               const r = await setzen({ id: z.id, profile, grund });
               if (r && r.fehler) { melden({ fehler: true, text: tt(refusText(r)) }); return false; }
@@ -267,7 +272,7 @@ function Zeilen({ zeilen, darf, setzen, melden, neu }) {
   );
 }
 
-function Zeile({ z, darf, offen, oeffnen, speichern }) {
+function Zeile({ z, darf, gesperrt = false, offen, oeffnen, speichern }) {
   const [wahl, setWahl] = useState(() => new Set(z.v));
   const [grund, setGrund] = useState("");
   const [laeuft, setLaeuft] = useState(false);
@@ -284,15 +289,15 @@ function Zeile({ z, darf, offen, oeffnen, speichern }) {
     <li className="zvr-zeile" data-zeile={z.id} {...(offen ? { "data-offen": "" } : {})}>
       <div className="zvr-zeile-oben">
         <span className="zvr-marke" data-art={z.art}>{tt(ART[z.art] || z.art)}</span>
-        {z.herkunft !== "vorschlag" ? <span className="zvr-marke" data-herkunft={z.herkunft}>{tt(HERKUNFT[z.herkunft])}</span> : null}
+        {HERKUNFT[z.herkunft] ? <span className="zvr-marke" data-herkunft={z.herkunft}>{tt(HERKUNFT[z.herkunft])}</span> : null}
         <span className="zvr-wo" title={`${BEREICH[z.d] || z.d} · ${z.b || z.m}`}>{BEREICH[z.d] || z.d} · {z.b || z.m}</span>
       </div>
       <h4>{z.e}</h4>
       <div className="zvr-zeile-unten">
         <ul className="zvr-profile" aria-label={tt("Bekommt")}>{z.v.map((p) => <li key={p}>{tt(profilName(p))}</li>)}</ul>
-        {darf ? <button type="button" className="zvr-knopf" aria-expanded={offen} data-geste="zeile-aendern" onClick={oeffnen}>{tt(offen ? "Schließen" : "Ändern")}</button> : null}
+        {darf ? <button type="button" className="zvr-knopf" aria-expanded={offen && !gesperrt} data-geste="zeile-aendern" onClick={gesperrt ? undefined : oeffnen} disabled={gesperrt} title={gesperrt ? tt(NUR_INHABERIN) : undefined}>{tt(offen && !gesperrt ? "Schließen" : "Ändern")}</button> : null}
       </div>
-      {offen ? (
+      {offen && !gesperrt ? (
         <div className="zvr-editor">
           <ul className="zvr-chips" aria-label={tt("Profile")}>
             <li><button type="button" className="zvr-chip" aria-pressed={cockpit} onClick={() => kippen("cockpit")}>{tt(EXTRA.cockpit)}</button></li>

@@ -20,6 +20,8 @@ import { ketteBauen } from "../../zwillingMa/kette.js";
 import { useZwillingQuellen } from "../../zwillingMa/quellen.js";
 import { raccord7An } from "./schalter.js";
 import { maStand, naechsteSchicht } from "./stimme.js";
+import { premiumUeberallAn } from "../premium/schalter.js"; import MaZwillingPremium from "../premium/MaZwillingPremium.jsx";   // Z1 D1 (13.12)
+import { maEinfachAn } from "../../maHeute/components/DeinStand.jsx";
 
 const CSS = `
 .mzw{display:flex;flex-direction:column;gap:10px;margin:0 0 14px;padding:12px 14px;border:1px solid var(--linie-weich,var(--linie));border-radius:16px;background:linear-gradient(120deg,color-mix(in oklab,var(--akzent) 7%,var(--flaeche)),var(--flaeche) 60%);color:var(--tinte);min-width:0;max-width:100%;box-sizing:border-box}
@@ -125,7 +127,8 @@ export function MaTiroir({ s, naechste, onZu }) {
 }
 
 /** Le rendu, à partir d'un stand déjà calculé (bancs, scènes). */
-export function MaZwillingDarstellung({ s = null, naechste = null, offen: offenStart = false }) {
+export const MaZwillingDarstellung = (p) => (premiumUeberallAn() ? <MaZwillingPremium {...p} /> : <MaZwillingDarstellungHier {...p} />);   // Z1 D1 (13.12) : zwilling:premium_ueberall_1213 — AUS : le rendu d'hier
+function MaZwillingDarstellungHier({ s = null, naechste = null, offen: offenStart = false }) {
   const [offen, setOffen] = useState(!!offenStart);
   const n = s ? s.aufgaben.length : null, b = s ? s.betrifft.length : null;
   return (
@@ -160,5 +163,6 @@ function MitQuellen({ daten, me, name }) {
 export default function MaZwilling({ daten = null, me = null, name = "", nurLesen = false, an = undefined } = {}) {
   const ein = an === undefined ? raccord7An() : !!an;
   if (!ein || nurLesen || !name) return null;
+  if (maEinfachAn()) return null;   // HOTFIX 5 (13.12, ma:zwilling_einfach_1213) : « Dein Stand » sur Heute remplace la bande et le tiroir (mots de bureau)
   return <MitQuellen daten={daten} me={me} name={name} />;
 }

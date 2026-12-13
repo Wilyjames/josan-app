@@ -16,7 +16,7 @@
 //  donner elle-meme.
 // ============================================================
 import { useEffect, useState } from "react";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { fehlerKlartext } from "../../../lib/fehlerKlartext.js";   // Z1 audit-fix 13.12
 import { getPushStatus, subscribeToPush, unsubscribeFromPush, pushProbeSenden } from "../push.js";
 import { pushAbdeckungLesen, abdeckungSatz } from "../pushAbdeckung.js";   // 06.11. rappels-push P4
 import { nichtStoerenLesen, nichtStoerenSetzen, nichtStoerenToast, NICHT_STOEREN_AUSNAHMEN } from "../nichtStoeren.js";   // 07.11. ma-checkin-ns (g)
@@ -43,7 +43,7 @@ function PushOptInKern({ toast }) {
       if (r.ok) { if (toast) toast(tt("Benachrichtigungen aktiviert ✓")); }
       else if (r.grund === "verweigert") { if (toast) toast(tt("Vom Browser blockiert — bitte Benachrichtigungen in den Browser-Einstellungen erlauben."), "warn"); }
       else if (toast) toast(tt(HINWEIS[r.grund] || "Aktivierung fehlgeschlagen"), "warn");
-    } catch (err) { if (toast) toast(String(err && err.message || err), "err"); }
+    } catch (err) { if (toast) toast(fehlerKlartext(err), "err"); }
     setBusy(false); lade();
   };
 
@@ -52,7 +52,7 @@ function PushOptInKern({ toast }) {
     try {
       await unsubscribeFromPush();
       if (toast) toast(tt("Benachrichtigungen ausgeschaltet"));
-    } catch (err) { if (toast) toast(String(err && err.message || err), "err"); }
+    } catch (err) { if (toast) toast(fehlerKlartext(err), "err"); }
     setBusy(false); lade();
   };
 
@@ -65,7 +65,7 @@ function PushOptInKern({ toast }) {
       if (r && r.ok) { if (toast) toast(tt("Testbenachrichtigung angefordert — sie kommt in spätestens einer Minute.")); }
       else if (r && r.grund === "zu_oft") { if (toast) toast(tt("Zu viele Versuche — bitte einen Moment warten und erneut versuchen."), "warn"); }
       else { if (toast) toast(tt("Aktivierung fehlgeschlagen"), "warn"); lade(); }
-    } catch (err) { if (toast) toast(String(err && err.message || err), "err"); }
+    } catch (err) { if (toast) toast(fehlerKlartext(err), "err"); }
     setBusy(false);
   };
 
