@@ -15,7 +15,7 @@ Concept Zwilling 1213, étape 8 (« Retrait de l'ancien »). La propriétaire a 
 - **Retour** : `read_from["zwilling:alt_rueckbau_1213"]` ≠ « an ».
 
 ## Étape 8 complète (correctif du 13.12.2026, audits A 14 et B 8)
-- La carte « Verteilung übernehmen » (`zwilling:verteilung_1204`, Cockpit), qui doublait le catalogue (qui reçoit quelles étapes, Vertretungen, Abteilungen), se cache quand cette clé ET `zwilling:katalog_verteilung_1213` sont AN (`katalogErsetzt`, `src/modules/tagesbericht/zwillingVerteilung.js`). Aucun fichier supprimé. « Funktion einstellen » (Höchstlast des 17 Funktionen du Tagesbericht) ne double pas le catalogue (profils de l'app) : elle reste.
+- La carte « Verteilung übernehmen » (`zwilling:verteilung_1204`, Cockpit), qui doublait le catalogue (qui reçoit quelles étapes, Vertretungen, Abteilungen), se cachait quand cette clé ET `zwilling:katalog_verteilung_1213` sont AN (`katalogErsetzt`, `src/modules/tagesbericht/zwillingVerteilung.js`). « Funktion einstellen » (Höchstlast des 17 Funktionen du Tagesbericht) ne double pas le catalogue (profils de l'app) : elle reste.
 - « Meine Schritte » (`MeinZwillingFokus.jsx`, et la même liste chez Josan) lit `zwilling_meine_ablaeufe` SEUL : une étape d'hier (moteur, Netz) n'entre que si le catalogue la donne, et garde alors son geste ; les Aufträge restent.
 - Banc : `src/modules/zwillingRegler/etape8/__tests__/alt-rueckbau-karten-1213.test.js`.
 
@@ -28,3 +28,9 @@ Concept Zwilling 1213, étape 8 (« Retrait de l'ancien »). La propriétaire a 
   - Steuerung : le réglage global (tous les signaux) ; le réglage par type de signal ; le réglage par fonction (toutes ses étapes d'un coup) ; l'historique des versions avec « Zurücksetzen » (motif obligatoire) ; « Automatisch ohne Schutz » et « Einstufung » (classement frei / geschützt) ; « Schritt steuern » ; la simulation en Echtbetrieb et « Drucken ».
   - Verbindungen : « Ja / Nein / Zurücknehmen » par Verbindung (la Geschäftsführung décide quel lien du réseau peut proposer), avec son plafond (« Lohn: bleibt aus »).
   - Le Regler couvre : la Frist de chaque étape et ses variantes, les Szenarien, le niveau 1–5 de chaque ligne du catalogue (limite, historique), l'Übersicht, le Verlauf.
+
+## Retrait du code (R214, 13.12.2026, ligne 214 du concept, § M4.8)
+- La semaine d'observation est remplacée, sur décision de la propriétaire, par une simulation complète faite AVANT le retrait : les 1007 clés « an » de la prod, les 16 profils (15 du bureau et le Mitarbeiter), les écrans du Zwilling (Lage avec Leitstand, Regler et ses onglets, Wochenbilanz, Mein Zwilling, Heute, Cockpit des Abläufe), à 390 et à 1440 ; résultat identique avant et après.
+- Retiré : la carte « Verteilung übernehmen » (`src/modules/tagesbericht/components/VerteilungKarte.jsx`) et sa ligne de montage dans `NetzCockpit.jsx`, avec sa scène et ses deux bancs navigateur.
+- Reste : son style, au caractère près, dans `src/modules/tagesbericht/verteilungStil.jsx` (repris par « Profil-Verteilung ») ; la logique pure et le dépôt (`zwillingVerteilung.js`, `verteilungDienst.js`) avec leurs bancs.
+- Clé éteinte : le Cockpit rend ce qu'il rendait avant la carte, à l'octet (empreintes md5 de la base ecb654f141, `zwilling-verteilung-1204-aus.test.jsx`) ; la distribution passe par le catalogue du Regler (« Verteilung nach Katalog »).

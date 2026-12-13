@@ -5,8 +5,8 @@
 //      dans NetzCockpit) : Leitung (onglet Abläufe ; Cockpit AN ; Cockpit AN avec R, L, QV-2 allumés) et Büro (Cockpit plein) —
 //      sous clé absente, « aus », « AN », « true » (seul « an » allume) ; sous « an » avec tagesbericht:netz éteint : le rendu
 //      sans la clé, à l'octet ;
-//   ② sous « an » : l'onglet sans Cockpit et le Büro ne changent pas ; la Leitung (Cockpit + Steuerung) voit la carte repliée
-//      en plus, et rien d'autre (aucune lecture, aucune liste, aucun bouton d'écriture avant « Vorschlag lesen »).
+//   ② sous « an » (R214, 13.12.2026, clé zwilling:alt_rueckbau_1213 : la carte est retirée, le catalogue du Regler distribue) :
+//      les 4 rendus restent ceux d'hier, à l'octet — aucune carte, nulle part.
 //  DONNÉES INVENTÉES.
 // ============================================================
 import fs from "node:fs";
@@ -34,21 +34,15 @@ describe("ZWILLING · Verteilung übernehmen — AUS", () => {
     for (const [n, f] of Object.entries(FAELLE)) expect(f({ [VERTEILUNG_SCHALTER]: "an", "tagesbericht:netz": "aus" }), n).toBe(f({ "tagesbericht:netz": "aus" }));
   });
 
-  it("② AN : onglet sans Cockpit et Büro inchangés ; Leitung + Cockpit : la carte repliée en plus, seule différence", () => {
+  it("② AN (R214, 13.12.2026 : la carte est retirée, clé zwilling:alt_rueckbau_1213) : les 4 rendus d'hier à l'octet, aucune carte", () => {
     const an = { [VERTEILUNG_SCHALTER]: "an" };
-    for (const n of ["leitung_tab", "buero_cockpit_voll"]) expect(md5(FAELLE[n](an)), n).toBe(BASIS.md5[n]);
-    for (const n of ["leitung_cockpit", "leitung_cockpit_voll"]) {
+    for (const n of Object.keys(FAELLE)) {
       const h = FAELLE[n](an);
-      if (!h.includes('data-cockpit="verteilung"')) { expect(md5(h), n).toBe(BASIS.md5[n]); continue; }   // sans le droit de la Steuerung : rien
-      expect(md5(h), n).not.toBe(BASIS.md5[n]);
-      expect(h.match(/data-cockpit="verteilung"/g), n).toHaveLength(1);
-      expect(h).toContain("Verteilung übernehmen");
-      expect(h).toContain('data-verteilung-geste="lesen"');
-      expect(h).not.toContain('data-verteilung="liste"');
-      expect(h).not.toContain('data-verteilung-geste="uebernehmen"');
-      expect(h.replace(KARTE_RE, ""), n).toHaveLength(BASIS.laenge[n]);
-      expect(md5(h.replace(KARTE_RE, "")), n).toBe(BASIS.md5[n]);
+      expect(md5(h), n).toBe(BASIS.md5[n]);
+      expect(h.length, n).toBe(BASIS.laenge[n]);
+      expect(h, n).not.toContain('data-cockpit="verteilung"');
+      expect(h, n).not.toContain("Verteilung übernehmen");
+      expect(KARTE_RE.test(h), n).toBe(false);
     }
-    expect(FAELLE.leitung_cockpit_voll(an)).toContain('data-cockpit="verteilung"');   // le Cockpit plein a la Steuerung : la carte y est
   });
 });

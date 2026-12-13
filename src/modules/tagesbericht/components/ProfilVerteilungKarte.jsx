@@ -1,7 +1,7 @@
 // ============================================================
 //  ZWILLING · « PROFIL-VERTEILUNG (v3) » DANS LE COCKPIT (M3-P3, 07.12, lot 3 profil ; M3-V3, 08.12 : v3 ; clé netz:profil_verteilung_1207).
 //  Monté par NetzCockpit (UNE ligne) pour la Leitung seulement (profilVerteilungHier : clé, Steuerung, rôle) — même place et
-//  même style que la Verteilung T16 (VerteilungKarte : ses styles sont repris tels quels).
+//  même style que la Verteilung T16 (verteilungStil.jsx : ses styles sont repris tels quels).
 //  Repliée : un titre, une phrase, « Vorschlag lesen » — AUCUN appel avant ce clic.
 //   · « Vorschlag lesen » : UNE lecture (netz_profil_verteilung_lesen) ; illisible → « nicht gelesen », jamais « in Ordnung ».
 //     Compteurs, puis par Ablauf : chaque étape avant → après (le serveur juge ; le client ne juge rien) ; la liste
@@ -13,7 +13,7 @@ import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
 import { istFehler } from "../repository.js"; import { berlinTag } from "../../../lib/dates.js"; import { frage } from "../../../lib/frage.js"; import { auditFix1208An } from "../auditFix1208.js";   // M3 audit-fix 08.12 (24)
-import { VERTEILUNG_STIL as S, VerteilungChevron as Chevron } from "./VerteilungKarte.jsx";
+import { VERTEILUNG_STIL as S, VerteilungChevron as Chevron } from "../verteilungStil.jsx";
 import { PROFIL_VERTEILUNG_TEXT as T, profilVerteilungRepository, profilVerteilungGrund, profilVerteilungZiel,
   profilVerteilungGruppen } from "../profilVerteilung.js";
 
