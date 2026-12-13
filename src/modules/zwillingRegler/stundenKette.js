@@ -63,7 +63,6 @@ const zahl = (x) => (typeof x === "number" && Number.isFinite(x) ? x : null);
  */
 export function ketteRechnen(messung = {}) {
   const roh = (messung && messung.glieder) || {};
-  if (Object.values(roh).some((m) => m && typeof m.offen === "number")) return ketteRechnenOffen(roh);   // MESURE · ligne 44 (sous la clé seulement)
   let vorher = null;   // la dernière valeur mesurée (bornée)
   const glieder = GLIEDER.map((g) => {
     const m = roh[g.nr] || {};
@@ -87,38 +86,6 @@ export function ketteRechnen(messung = {}) {
   return { glieder, basis, ende, luecke, engpass: engpass ? engpass.nr : null, vollstaendig: gem.length === GLIEDER.length };
 }
 
-/**
- * MESURE · ligne 44 (clé zwilling:messung_alles_1213) — la chaîne d'un projet quand les maillons portent leurs heures
- * « offen » à part (leitstand/kette.js#wocheMessenWahr) : la borne suit Ist + offen, la perte n'est que ce qui a quitté
- * la chaîne (« nein »), l'Ist affiché reste les heures « ja ». Un maillon sans heure jugée (que de l'offen) n'est pas
- * mesuré. Les pertes restent NON arrondies ici (`verlustRoh`) : la somme s'arrondit une fois (ketteSumme).
- */
-function ketteRechnenOffen(roh) {
-  let vorher = null;
-  const glieder = GLIEDER.map((g) => {
-    const m = roh[g.nr] || {};
-    const h = zahl(m.stunden);
-    const o = zahl(m.offen) || 0;
-    // comme la Kette der Stunde : jugé dès qu'une heure est « ja » ou perdue ; que de l'offen → pas encore mesuré
-    const gemessen = h !== null && h >= 0 && (h > 0 || o === 0 || g.nr <= 3 || (vorher !== null && vorher - (h + o) > 1e-9));
-    let wirksam = null, verlustRoh = 0;
-    if (gemessen) {
-      const unterwegs = vorher === null ? h + o : Math.min(h + o, vorher);
-      verlustRoh = vorher === null ? 0 : Math.max(0, vorher - unterwegs);
-      vorher = unterwegs;
-      wirksam = Math.max(0, Math.min(h, unterwegs));
-    }
-    return { ...g, stunden: gemessen ? R1(h) : null, wirksam: wirksam === null ? null : R1(wirksam), offen: R1(o), verlust: R1(verlustRoh), verlustRoh, gemessen,
-      quelle: m.quelle || null, stand: m.stand || null, geschaetzt: m.geschaetzt === true, ...(m.huelle ? { huelle: m.huelle } : {}) };
-  });
-  const gem = glieder.filter((g) => g.gemessen);
-  const lueckeRoh = glieder.reduce((s, g) => s + g.verlustRoh, 0);
-  let engpass = null;
-  for (const g of glieder) if (g.verlust > 0 && (!engpass || g.verlust > engpass.verlust)) engpass = g;
-  return { glieder, basis: gem.length ? gem[0].wirksam : null, ende: gem.length ? gem[gem.length - 1].wirksam : null,
-    luecke: gem.length ? R1(lueckeRoh) : null, lueckeRoh, engpass: engpass ? engpass.nr : null, vollstaendig: gem.length === GLIEDER.length, offen: true };
-}
-
 /** La chaîne de plusieurs projets, additionnée maillon par maillon ; l'écart général = Σ des écarts des projets. */
 export function ketteSumme(jeProjekt = {}) {
   const projekte = Object.entries(jeProjekt).map(([projekt, messung]) => ({ projekt, ...ketteRechnen(messung) }));
@@ -135,31 +102,9 @@ export function ketteSumme(jeProjekt = {}) {
         .map((p) => ({ projekt: p.projekt, verlust: p.glieder[g.nr - 1].verlust })).sort((a, b) => b.verlust - a.verlust) };
   });
   const luecke = projekte.length ? R1(projekte.reduce((s, p) => s + (p.luecke || 0), 0)) : null;
-  if (projekte.some((p) => p.offen === true)) return ketteSummeOffen(glieder, projekte);   // MESURE · ligne 44 (sous la clé seulement)
   let engpass = null;
   for (const g of glieder) if (g.verlust > 0 && (!engpass || g.verlust > engpass.verlust)) engpass = g;
   return { glieder, luecke, engpass: engpass ? engpass.nr : null, projekte };
-}
-
-/** MESURE · ligne 44 — la somme quand les projets portent leur offen : pertes et Lücke arrondies UNE fois (sur les pertes
- *  cumulées, comme la Kette der Stunde : les pertes affichées se télescopent exactement sur la Lücke affichée). */
-function ketteSummeOffen(glieder, projekte) {
-  let kum = 0, kumR = 0;
-  const g2 = glieder.map((g) => {
-    const teile = projekte.map((p) => p.glieder[g.nr - 1]);
-    kum += teile.reduce((s, t) => s + (t.verlustRoh || 0), 0);
-    const kR = R1(kum);
-    const verlust = g.gemessen ? R1(kR - kumR) : 0;
-    if (g.gemessen) kumR = kR;
-    const huelle = teile.filter((t) => t.huelle).reduce((s, t) => s + t.huelle.stunden, 0);
-    return { ...g, verlust, offen: R1(teile.reduce((s, t) => s + (t.offen || 0), 0)),
-      ...(teile.some((t) => t.huelle) ? { huelle: { stunden: R1(huelle), quelle: teile.find((t) => t.huelle).huelle.quelle } } : {}) };
-  });
-  const gem = g2.filter((g) => g.gemessen);
-  const luecke = gem.length ? R1(g2.reduce((s, g) => s + g.verlust, 0)) : null;
-  let engpass = null;
-  for (const g of g2) if (g.verlust > 0 && (!engpass || g.verlust > engpass.verlust)) engpass = g;
-  return { glieder: g2, luecke, engpass: engpass ? engpass.nr : null, projekte };
 }
 
 // ------------------------------------------------------------

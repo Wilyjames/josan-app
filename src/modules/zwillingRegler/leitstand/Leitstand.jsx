@@ -131,7 +131,7 @@ export function LeitstandAnsicht({ daten, faelle = [], heute, jetzt = new Date()
   const r = useMemo(() => {
     if (!daten || !Array.isArray(daten.weeks)) return null;
     const w = daten.weeks.filter((x) => isoVonWoche(x) === fenster.montag);
-    const v = ketteVoll(w, { lnState: daten.lnState, istState: daten.istState, projekte: daten.projekte, bis: fenster.bis, stand: daten.stand, vorschau: fenster.vorschau, historie: daten.historie, ...(daten.wahr ? { wahr: daten.wahr } : {}) });   // MESURE · ligne 44
+    const v = ketteVoll(w, { lnState: daten.lnState, istState: daten.istState, projekte: daten.projekte, bis: fenster.bis, stand: daten.stand, vorschau: fenster.vorschau, historie: daten.historie });
     const bed = bedingungenMessen(faelle, v.einsaetze);
     const soll = sollJeGliederVoll(daten.soll ? daten.soll.soll : [], anteileAusHistorie(daten.historie ? daten.historie.zeilen : []), { gemessen: v.gemessen });
     const aus = ausnahmen(faelle, { einsaetze: v.einsaetze, katalogProfile: (regel) => katalogProfileFuerRegel(regel) });
@@ -204,7 +204,7 @@ export function LeitstandAnsicht({ daten, faelle = [], heute, jetzt = new Date()
                 onClick={() => { setOffen(offen === g.nr ? null : g.nr); setEntwurf(""); setMeldung(null); }}>
                 <span className="zlv-gk"><span>{tt(g.label)}</span><span className="zlv-nr">{g.nr}</span></span>
                 {g.gemessen ? <span className="zlv-ist">{fmt(g.wirksam)}</span> : <span className="zlv-ist" data-leer="">{tt("nicht gemessen")}</span>}
-                {g.gemessen && g.nr > 1 ? <span className="zlv-verl" {...(g.verlust ? {} : { "data-null": "" })}>{g.verlust ? `− ${fmt(g.verlust)}` : tt("ohne Verlust")}{g.offen > 0 ? ` · ${fmt(g.offen)} ${tt("noch nicht erfasst")}` : ""}</span> : null}
+                {g.gemessen && g.nr > 1 ? <span className="zlv-verl" {...(g.verlust ? {} : { "data-null": "" })}>{g.verlust ? `− ${fmt(g.verlust)}` : tt("ohne Verlust")}</span> : null}
                 <span className="zlv-meta">
                   {kette.engpass === g.nr ? <span className="zlv-marke" data-ton="engpass">{tt("Engpass")}</span> : null}
                   {g.geschaetzt ? <span className="zlv-marke" data-ton="info">{tt("geschätzt")}</span> : null}

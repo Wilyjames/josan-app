@@ -18,7 +18,6 @@
 // ============================================================
 import { messungAn } from "../messung/schalter.js";   // MESURE · ligne 53
 import { ketteSchaetzen, istSchaetzung } from "../messung/schaetzung.js";
-import { schichtWeg } from "../kettePremium/wahrheit.js";   // MESURE · ligne 44 : une seule unité (le chemin d'une Schicht de la Kette der Stunde)
 import { weekEinsaetze, geplanteSchicht } from "../../../lib/woche.js";
 import { dayDate, isoDay } from "../../../lib/dates.js";
 import { istKeinName } from "../../../lib/dispo/wocheErsetzenPlan.js";
@@ -99,11 +98,10 @@ const sidVon = (week, e) => {
  * @returns { jeProjekt: { [projekt]: messung }, einsaetze: [{ e, sid, iso, stunden, projekt, baustelle, geplant, bis }] }
  *   `bis` : le dernier maillon atteint par la Schicht (1..7) parmi les maillons mesurés.
  */
-export function wocheMessenVoll(week, { lnState = null, istState = null, projekte = [], bis = null, stand = null, vorschau = false, wahr = null } = {}) {
+export function wocheMessenVoll(week, { lnState = null, istState = null, projekte = [], bis = null, stand = null, vorschau = false } = {}) {
   const jeProjekt = {};
   const einsaetze = [];
   if (!week || !Array.isArray(week.blocks)) return { jeProjekt, einsaetze };
-  if (wahr && typeof wahr === "object" && !vorschau) return wocheMessenWahr(week, { wahr, istState, projekte, bis, stand });
   const lnGelesen = !vorschau && !!(lnState && typeof lnState === "object");
   const istGelesen = !vorschau && !!(istState && typeof istState === "object");
   const proj = aktiveProjekte(projekte);
@@ -167,77 +165,6 @@ export function wocheMessenVoll(week, { lnState = null, istState = null, projekt
   return { jeProjekt, einsaetze };
 }
 
-/**
- * MESURE · ligne 44 (clé zwilling:messung_alles_1213) — « l'écart remonte dans une seule unité » : la semaine du Leitstand
- * mesurée comme la Kette der Stunde. `wahr` = les magasins du constat lus explicitement ({ durch, ist, anwesen, ln },
- * chacun null = pas lu). Chaque Schicht suit `schichtWeg` (ja / offen / nein) : un maillon porte ses heures « ja » et ses
- * heures « offen » (encore en route) à part ; seul « nein » est une perte. Maillon 1 = toutes les Schichten du plan (la
- * même base que la Kette der Stunde ; l'enveloppe du contrat reste lisible à côté, `huelle`). Maillon 6 (statut du
- * Zeitbefund) et 7 (Abrufe du LV, bornés par les heures nachgewiesen) : jamais une perte, le reste est offen.
- * Le Leitstand et la Kette der Stunde ont alors la même Lücke sur la même période (banc).
- */
-function wocheMessenWahr(week, { wahr, istState = null, projekte = [], bis = null, stand = null }) {
-  const jeProjekt = {};
-  const einsaetze = [];
-  const q = { durch: wahr.durch || null, ist: wahr.ist || null, anwesen: wahr.anwesen || null, ln: wahr.ln || null };
-  const gelesen4 = !!(q.durch || q.ist || q.anwesen || q.ln), gelesen5 = !!q.ln;
-  const istGelesen = !!(istState && typeof istState === "object");
-  const proj = aktiveProjekte(projekte);
-  const montag = (() => { const d = dayDate(week.monday, 0); return d ? isoDay(d) : null; })();
-  const Q = { 1: "Wochenplan (alle Schichten, auch Ausfälle)", 2: "Wochenplan (geplante Schichten)", 3: "Bestätigungen",
-    4: [q.durch ? "Durchführung" : null, q.ist ? "Ist-Zeiten" : null, q.anwesen ? "Anwesenheit" : null, q.ln ? "LN" : null].filter(Boolean).join(", "),
-    5: "Leistungsnachweise", 6: "Zeitbefund (Status der Freigabe)" };
-  for (const e of weekEinsaetze(week)) {
-    const d = dayDate(week.monday, e.tag);
-    const iso = d ? isoDay(d) : null;
-    if (!iso || (bis && iso > bis)) continue;
-    const stunden = (Number(e.net) || 0) / 60;
-    if (stunden <= 0 || istKeinName(e.name)) continue;
-    const p = proj.find((x) => { try { return gehoertZuProjekt(x, e); } catch { return false; } }) || null;
-    const schluessel = p ? txt(p.titel) || txt(p.id) : (txt(e.baustelle) || "—");
-    const weg = schichtWeg(e, week.tag, q);
-    const m = (jeProjekt[schluessel] ||= { glieder: {}, projektId: p ? p.id : null, montag, nachgewiesen: 0 });
-    const add = (nr, s) => {
-      const g = (m.glieder[nr] ||= { stunden: 0, offen: 0, quelle: Q[nr], stand });
-      if (s === "ja") g.stunden += stunden; else if (s === "offen") g.offen += stunden;
-    };
-    add(1, "ja");
-    for (const nr of [2, 3]) add(nr, weg[nr]);
-    if (gelesen4) add(4, weg[4]);
-    if (gelesen5) add(5, weg[5]);
-    const unterwegs5 = gelesen5 ? (weg[5] === "ja" || weg[5] === "offen") : (gelesen4 ? (weg[4] === "ja" || weg[4] === "offen") : (weg[3] === "ja"));
-    if (weg[5] === "ja") m.nachgewiesen += stunden;
-    let freigegeben = false;
-    if (istGelesen && unterwegs5) {
-      const r = istState[e.id];
-      const marke = r && typeof r === "object" ? txt(r.st != null ? r.st : r.abgleich) : "";
-      freigegeben = marke === "ok";
-      add(6, freigegeben ? "ja" : "offen");
-    }
-    if (!m.unterwegs) m.unterwegs = 0;
-    if (unterwegs5) m.unterwegs += stunden;
-    einsaetze.push({ e, sid: sidVon(week, e), iso, stunden, projekt: schluessel, baustelle: txt(e.baustelle) || "—", geplant: weg[2] === "ja",
-      // « passé » = pas perdu (ja ou encore en route) : verlusteJeGlied ne range que les vraies pertes, comme la Kette der Stunde
-      stufen: { 2: weg[2] === "ja", 3: weg[3] === "ja", 4: weg[4] === "ja" || weg[4] === "offen", 5: weg[5] === "ja" || weg[5] === "offen", 6: unterwegs5 } });
-  }
-  for (const m of Object.values(jeProjekt)) {
-    const p = m.projektId != null ? proj.find((x) => x.id === m.projektId) : null;
-    if (p && montag) {
-      const soll = projektSoll(p);
-      const anteil = soll ? wochenAnteil(p, montag) : null;
-      if (soll && anteil != null && m.glieder[1]) m.glieder[1].huelle = { stunden: R1(soll.stunden * anteil), quelle: soll.quelle === "lv" ? "LV-Hülle, anteilig je Woche" : "Soll je Funktion (Projekt), anteilig je Woche" };
-      const b = bilanzStunden(p, montag, bis && bis < plusTage(montag, 6) ? bis : plusTage(montag, 6));
-      if (b != null) { const ja = Math.min(b, m.nachgewiesen); m.glieder[7] = { stunden: ja, offen: Math.max(0, m.unterwegs - ja), quelle: "LV-Tracker (Abrufe der LN, nur Mengen)", stand }; }
-    }
-  }
-  // comme la Kette der Stunde : dès qu'un Abruf est lu, un chantier sans LV en heures reste « offen » au maillon 7 (jamais perdu)
-  if (Object.values(jeProjekt).some((m) => m.glieder[7])) {
-    for (const m of Object.values(jeProjekt)) if (!m.glieder[7]) m.glieder[7] = { stunden: 0, offen: m.unterwegs || 0, quelle: "LV-Tracker (Abrufe der LN, nur Mengen)", stand };
-  }
-  for (const m of Object.values(jeProjekt)) { delete m.nachgewiesen; delete m.unterwegs; }
-  return { jeProjekt, einsaetze };
-}
-
 /** Plusieurs semaines : additionnées par projet. */
 export function wochenMessenVoll(weeks = [], opt = {}) {
   const jeProjekt = {};
@@ -248,11 +175,8 @@ export function wochenMessenVoll(weeks = [], opt = {}) {
     for (const [k, v] of Object.entries(m.jeProjekt)) {
       const z = (jeProjekt[k] ||= { glieder: {}, projektId: v.projektId });
       for (const [nr, g] of Object.entries(v.glieder)) {
-        const neu = !z.glieder[nr];
         const t = (z.glieder[nr] ||= { ...g, stunden: 0 });
         t.stunden += g.stunden;
-        if (typeof g.offen === "number") t.offen = (neu ? 0 : (t.offen || 0)) + g.offen;   // MESURE · ligne 44 (offen : sous la clé seulement)
-        if (g.huelle) t.huelle = neu ? { ...g.huelle } : { ...g.huelle, stunden: R1(((t.huelle && t.huelle.stunden) || 0) + g.huelle.stunden) };
         t.geschaetzt = t.geschaetzt || g.geschaetzt === true;
       }
     }

@@ -49,9 +49,6 @@ const DATEN = { weeks: [VOR, DIESE, NAECHSTE], lnState: LN, istState: IST, proje
 // ?mess=1 (MESURE ligne 53) : ni LN ni Ist-Zeit lus — les maillons 5 et 6 reçoivent l'estimation de l'observateur
 // (historique), marquée « geschätzt » ; le maillon 4 reste mesuré (Durchführung constatée).
 if (q.get("mess") === "1") { DATEN.lnState = null; DATEN.istState = null; }
-// ?einheit=1 (MESURE ligne 44) : clé messung + les magasins du constat (comme la Kette der Stunde) — le Leitstand dit la même
-// Lücke ; « noch nicht erfasst » n'est plus une perte.
-if (q.get("einheit") === "1") { karte["zwilling:messung_alles_1213"] = "an"; _readFromFuerBank(karte); DATEN.wahr = { durch: D, ist: null, anwesen: null, ln: LN }; }
 leitstandLeserSetzen(async () => DATEN);
 const FAELLE = [
   { id: "f1", regel: "einweisung_fehlt", text: "Einweisung fehlt", sid: "s-nKW50-erfunden-1", aktion: { view: "durchfuehrung" }, verantwortlich: "qm", stand: "2026-12-06" },

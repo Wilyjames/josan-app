@@ -109,17 +109,6 @@ export async function leitstandLesen(heute, { porten = leitstandPorten(), profil
   const messung = mitMessung
     ? await (messungLeser ? messungLeser({ profil, heute, lv }) : import("../messung/laden.js").then((m) => m.messungLesen(profil, { heute, lv }))).catch(() => null)
     : null;
-  // MESURE · ligne 44 : les magasins du constat, lus comme la Kette der Stunde (une lecture tombée = null, jamais {}) ;
-  // le Leitstand mesure alors chaque Schicht par le même chemin (une seule unité, une seule Lücke).
-  let wahr = null;
-  if (mitMessung) {
-    try {
-      const { sGetStand } = await import("../../../lib/storage.js");
-      const eins = async (k) => { try { const r = await sGetStand(k, null); return r && !r.gefallen && r.wert && typeof r.wert === "object" ? r.wert : null; } catch { return null; } };
-      const [durch, anwesen] = await Promise.all([eins("state:durchfuehrung"), eins("state:anwesen")]);
-      wahr = { durch, ist: ist && typeof ist === "object" ? ist : null, anwesen, ln: lnState && typeof lnState === "object" ? lnState : null };
-    } catch { wahr = null; }
-  }
   let lvMeldungen = null;
   if (lv && Array.isArray(lv.projekte)) {
     try {
@@ -143,7 +132,7 @@ export async function leitstandLesen(heute, { porten = leitstandPorten(), profil
       lv_erschoepft: lvMeldungen || undefined,
     },
     stand: new Date().toISOString(),
-    ...(mitMessung ? { messung, ...(wahr ? { wahr } : {}) } : {}),
+    ...(mitMessung ? { messung } : {}),
   };
 }
 
@@ -155,7 +144,7 @@ export async function vorwocheSichern(daten, heute, { porten = leitstandPorten()
   const { dayDate, isoDay } = await import("../../../lib/dates.js");
   const w = daten.weeks.filter((x) => { const m = x && x.monday ? dayDate(x.monday, 0) : null; return m && isoDay(m) === vor; });
   if (!w.length) return null;
-  const v = ketteVoll(w, { lnState: daten.lnState, istState: daten.istState, projekte: daten.projekte, bis: plus(vor, 6), stand: daten.stand, ...(daten.wahr ? { wahr: daten.wahr } : {}) });   // MESURE · ligne 44
+  const v = ketteVoll(w, { lnState: daten.lnState, istState: daten.istState, projekte: daten.projekte, bis: plus(vor, 6), stand: daten.stand });
   if (!v.gemessen.has(1)) return null;
   return porten.historieSchreiben(vor, wochenZeile(vor, v.kette).glieder);
 }
