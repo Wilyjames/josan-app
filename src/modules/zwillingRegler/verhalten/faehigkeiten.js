@@ -16,7 +16,8 @@
 // ============================================================
 import { MODUL_KARTE } from "../etape5/modulKarte.js";
 import { VERHALTEN, VERHALTEN_JE_VIEW } from "./register.js";
-import { bandHandelnViews, BAND_HANDLUNGEN } from "./bandHandeln.js";   // Z1 Fähigkeit 9 (13.12) : ✓ nur, wo eine Aktion der Bande wirklich selbst laufen kann
+import { bandHandelnViews, BAND_HANDLUNGEN } from "./bandHandeln.js";
+import { WAS_WAERE_JE_ANSICHT, wasWaereViews, ART_NAME } from "../etape5/wasWaereJeAnsicht.js";   // Z1 Zeile 201 (13.12) : ✓ Simulieren, wo die Bande „Was wäre wenn?“ auf dem Schirm selbst durchspielt   // Z1 Fähigkeit 9 (13.12) : ✓ nur, wo eine Aktion der Bande wirklich selbst laufen kann
 
 export const FAEHIGKEITEN = Object.freeze([
   Object.freeze({ id: "sehen", nr: 1, name: "Sehen", text: "Ein lebendiger Stand dessen, was man ansieht" }),
@@ -40,6 +41,7 @@ export const QUELLE = Object.freeze({
   impakt: "src/modules/zwillingRegler/etape5/ImpaktVorschau.jsx",
   verbunden: "src/modules/smart/components/VerbundenKnopf.jsx",
   app: "src/legacy/App.jsx",
+  wasWaere: "src/modules/zwillingRegler/etape5/WasWaerePanel.jsx",
 });
 
 /**
@@ -177,6 +179,7 @@ function bandBelege(view, m, fid) {
   if (fid === "verstehen") b.push({ art: "bande", quelle: QUELLE.gesten, wie: lohn ? "Bande: „Warum?“ an jedem Punkt, ohne erstes Ereignis (Lohnschutz)" : "Bande: „Warum?“ an jedem Punkt, Ursachenkette bis zum ersten Ereignis (warumKette)" });
   if (fid === "empfehlen") b.push({ art: "bande", quelle: QUELLE.band, wie: "Bande: „Zuerst“ — der erste Punkt nach Wirkung öffnet seine Stelle" });
   if (fid === "simulieren" && m.simulator) b.push({ art: "simulator", quelle: QUELLE.band, wie: `Bande: „${m.simulator.text}“ (wenn das Profil ${m.simulator.view} erreicht)` });
+  if (fid === "simulieren" && wasWaereViews().includes(view)) b.push({ art: "was_waere", quelle: QUELLE.wasWaere, wie: `Bande: „Was wäre wenn?“ auf dem Schirm — ${WAS_WAERE_JE_ANSICHT[view].arten.map((a) => ART_NAME[a]).join(", ")}; gemeinsamer Simulator auf einer Kopie, nichts wird geändert (Schalter zwilling:was_waere_ueberall_1213)` });
   if (fid === "simulieren" && IMPAKT_JE_VIEW[view]) b.push({ art: "impakt", quelle: IMPAKT_JE_VIEW[view].datei, wie: `Wirkungsvorschau vor „${IMPAKT_JE_VIEW[view].text}“` });
   if (fid === "nachvollziehen" && !lohn && Array.isArray(m.faden) && m.faden.length) b.push({ art: "faden", quelle: QUELLE.band, wie: `Bande: „Verbunden“ — der Faden von ${m.faden.map((f) => (f === "schicht" ? "Schicht" : "Baustelle")).join(" und ")}` });
   if (fid === "lernen" && IMPAKT_JE_VIEW[view]) b.push({ art: "impakt", quelle: QUELLE.impakt, wie: `Wirkungsvorschau vor „${IMPAKT_JE_VIEW[view].text}“: die Lektion aus der Erfahrung, die hier gilt (Schwellen korrigiert sie nicht)` });
