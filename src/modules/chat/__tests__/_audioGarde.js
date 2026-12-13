@@ -16,7 +16,9 @@ export function dispoNurEntwurf(patch) {
   const weg = zeilen.filter((z) => z[0] === "-").map((z) => z.slice(1).trim()).sort();
   const neu = zeilen.filter((z) => z[0] === "+").map((z) => z.slice(1).trim()
     .replace("todayMitternacht, brouillonNachSenden,", "todayMitternacht,")
-    .replace("setTxt((jetzt) => brouillonNachSenden(t, jetzt));", 'setTxt("");')).sort();
+    .replace("setTxt((jetzt) => brouillonNachSenden(t, jetzt));", 'setTxt("");')
+    // Q10 (13.12, ordre Z1) : le nom accessible du bouton d'envoi « ➤ » (attributs seuls) — retiré mot pour mot.
+    .replace(' aria-label={tt("Senden")} title={tt("Senden")} disabled={busy || !txt.trim()} onClick={senden}>', " disabled={busy || !txt.trim()} onClick={senden}>")).sort();
   return JSON.stringify(weg) === JSON.stringify(neu);
 }
 

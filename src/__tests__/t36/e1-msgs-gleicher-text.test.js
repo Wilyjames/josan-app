@@ -28,6 +28,10 @@ const RUECKBAU = [
   ['<MsgsZwillingPanel msgs={msgs} mitarbeiter={mas} weeks={data.weeks} sichtbar={vis} oeffnen={(id)=>{setSel(id);setMobV("thread");}}/>', '', "MsgsZwillingPanel"],
   // Z1 F5b groupe « aufgaben » (13.12, même clé) : « Als Aufgabe anlegen » par anfrage ouverte, posé juste après — retiré avant l'empreinte.
   ['<AnfrageAufgabenZwilling msgs={msgs} mitarbeiter={mas} weeks={data.weeks} sichtbar={vis} drole={drole} schreibRechte={brettRechte} toast={toast}/>', '', "AnfrageAufgabenZwilling"],
+  // Q10 (13.12, ordre Z1) : un NOM ACCESSIBLE sur deux boutons à icône seule (attributs seuls, aucun comportement) —
+  // défaits ici mot pour mot : le reste du corps doit rester l'empreinte de la base.
+  ['<button className="linkbtn" aria-label={tt("Abbrechen")} onClick={()=>setEditId(null)}>✕</button>', '<button className="linkbtn" onClick={()=>setEditId(null)}>✕</button>', null],
+  ['<button className="btn-prim sendbtn" aria-label={tt("Senden")} title={tt("Senden")} onClick={send}>{I.send}</button>', '<button className="btn-prim sendbtn" onClick={send}>{I.send}</button>', null],
 ];
 const roh = analyse("MsgsView", MODUL);
 const a = (() => {

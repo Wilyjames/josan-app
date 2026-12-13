@@ -52,7 +52,7 @@ export function C2Menu({ onAktion, nurLesen = false }) { useC2Escape(onAktion);
                 </svg>
               </span>
               <span>
-                <b>Krankmeldung</b>
+                <b>Krank&shy;meldung</b>
                 <small>{"an " + krankEmpfaengerText()}</small>
               </span>
             </button>
