@@ -6,6 +6,9 @@ const P = 'body[data-ap="1213"] .shell .ja.ja-gross';
 const KI = '[data-anker="assistent.ki-schalter"]';
 // Le Katalog « Was kann ich dich fragen? » posé sous l'écran (KatalogSchirm.jsx) : même langue que les cartes de Heute.
 const K = 'body[data-ap="1213"] .shell .kat-wrap';
+// « Wörterbuch der Firma » (WoerterbuchSchirm.jsx) et « Josan denkt mit » (JosanBand.jsx) — seulement tant que l'écran Assistent est monté (body[data-ap]).
+const W = 'body[data-ap="1213"] .shell .wb.card';
+const JB = 'body[data-ap="1213"] .shell .jd-band:not(.jd-band-zeile)';
 const SCHATTEN = "0 .0625rem .125rem color-mix(in srgb,var(--tinte) 6%,transparent),0 .625rem 1.75rem color-mix(in srgb,var(--tinte) 7%,transparent)";
 
 export default `
@@ -74,6 +77,29 @@ ${K} .kat-gesperrt{opacity:1}
 ${K} .kat-gesperrt .kat-satz,${K} .kat-traeger{color:var(--tx-muted)}
 ${K} .kat-traeger{font-size:var(--fs-sm)}
 @media (min-width:120rem){${K}{grid-template-columns:repeat(2,minmax(0,1fr))}}
+${W}{gap:var(--sp-4);padding:1.25rem 1.375rem;border:1px solid var(--linie-weich);border-radius:1.125rem;background:var(--flaeche);box-shadow:${SCHATTEN}}
+${W} .wb-t{display:flex;align-items:center;gap:.75rem;margin:0;font-size:var(--fs-xl);font-weight:750;line-height:1.25;color:var(--tinte)}
+${W} .wb-t::before{content:"";flex:none;width:.25rem;height:1.25rem;border-radius:.125rem;background:var(--akzent)}
+${W}>.wb-hinweis{margin:-.5rem 0 0;font-size:var(--fs-sm);line-height:1.5;color:var(--tx-muted)}
+${W} .wb-block{display:flex;flex-direction:column;gap:.625rem;padding:1rem;border:1px solid var(--linie-weich);border-radius:.875rem;background:var(--grund)}
+${W} .wb-h{gap:.625rem;margin:0;font-size:var(--fs-md);font-weight:750;color:var(--tinte)}
+${W} .wb-zahl{display:inline-flex;align-items:center;justify-content:center;min-width:1.75rem;height:1.5rem;padding:0 .5rem;border-radius:10rem;background:var(--flaeche);border:1px solid var(--linie-weich);color:var(--tx-body);font-size:var(--fs-sm);font-weight:750;font-variant-numeric:tabular-nums}
+${W} .wb-leer{margin:0;font-size:var(--fs-sm);color:var(--tx-muted)}
+${W} .wb-suche{width:100%;max-width:28rem;min-height:2.75rem;padding:0 1rem;border:1px solid var(--linie);border-radius:.75rem;background:var(--flaeche);font-size:var(--fs-md)}
+${W} .wb-suche:focus{outline:none;border-color:var(--akzent);box-shadow:0 0 0 .1875rem color-mix(in oklab,var(--akzent) 28%,transparent)}
+${W} .wb-liste{gap:0;max-height:none;overflow:visible;padding:0;-webkit-mask-image:none;mask-image:none;border:1px solid var(--linie-weich);border-radius:.75rem;background:var(--flaeche)}
+${W} .wb-zeile{padding:.625rem .875rem;border:0;border-top:1px solid var(--linie-weich)}
+${W} .wb-zeile:first-child{border-top:0}
+${W} .wb-wort{font-weight:700;color:var(--tinte)}
+${W} .wb-her{font-size:var(--fs-sm);color:var(--tx-muted)}
+${JB}{gap:.75rem;padding:1.125rem 1.375rem;border:1px solid var(--linie-weich);border-radius:1.125rem;background:var(--flaeche);box-shadow:${SCHATTEN};overflow:hidden}
+${JB}::before{height:.1875rem;border-radius:0;background:linear-gradient(90deg,var(--akzent),color-mix(in oklab,var(--akzent) 25%,transparent))}
+${JB}.jd-band-stumm::before{background:var(--linie)}
+${JB} .jd-kopf{gap:.625rem;padding-bottom:0;font-size:var(--fs-md);font-weight:750;letter-spacing:0;text-transform:none;color:var(--tinte)}
+${JB} .jd-leer{margin:0;font-size:var(--fs-md);line-height:1.5;color:var(--tx-body)}
+${JB} .jd-anderswo{display:flex;flex-wrap:wrap;align-items:center;gap:.625rem 1rem;padding:.75rem .875rem .75rem 1rem;border-radius:.875rem;background:var(--grund)}
+${JB} .jd-anderswo .sm-chip{display:inline-flex;align-items:center;justify-content:center;min-width:1.75rem;height:1.5rem;padding:0 .5rem;border-radius:10rem;background:var(--rfa-nacht,var(--tinte));color:var(--rfa-nacht-tx,var(--flaeche));font-size:var(--fs-sm);font-weight:750;font-variant-numeric:tabular-nums}
+${JB} .jd-anderswo .jd-g{min-height:2.5rem;padding:0 1.125rem;border-radius:.75rem;font-size:var(--fs-sm);font-weight:750}
 @media (max-width:38.75rem){
 ${P}>${KI}{position:static;justify-content:flex-start}
 ${P}:has(>${KI}) .ja-buehne{padding-right:var(--sp-4)}
