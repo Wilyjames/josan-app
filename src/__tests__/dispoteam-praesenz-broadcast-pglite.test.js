@@ -111,7 +111,10 @@ describe("MJ-B · Broadcast borné sur dispo-praesenz (vraies policies)", () => 
   it("⑤ rejouable : exactement les policies attendues", async () => {
     const f = migrationsListe().find((x) => String(x).includes("20261106150100_dispoteam_gruppe"));
     await spielen(db, f); await spielen(db, f);
-    expect(await policies()).toEqual(["dispo_praesenz_broadcast_lesen", "dispo_praesenz_broadcast_senden", "dispo_praesenz_lesen", "dispo_praesenz_senden", "ext04_kanal_lesen"]);
+    // 13.12 (Z1 fusion, même correction que 0b298bf0d2 sur le jumeau w4/dispo-praesenz-kanal ⑤) : + zwilling_echtzeit_lesen de
+    // 20261213730500 (HF1 ligne 11) — topic « zwilling » seul, message vide {} (« relis »), lecture par compte connecté, aucune
+    // écriture ; ne touche pas le topic dispo-praesenz (darfSenden(TEST) reste false ci-dessous).
+    expect(await policies()).toEqual(["dispo_praesenz_broadcast_lesen", "dispo_praesenz_broadcast_senden", "dispo_praesenz_lesen", "dispo_praesenz_senden", "ext04_kanal_lesen", "zwilling_echtzeit_lesen"]);
     expect(await darfSenden(DISPO, TOPIC, "broadcast")).toBe(true);
     expect(await darfSenden(TEST, TOPIC, "broadcast")).toBe(false);
   });
