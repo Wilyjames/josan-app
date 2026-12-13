@@ -16,6 +16,8 @@ import RadarKurzKarte from "../../r36/RadarKurzKarte.jsx";
 import BilanzStunden from "../../r36/BilanzStunden.jsx";
 import { zwillingMelden } from "../../etape5/zwillingStand.js";
 import { ZWILLING_SPEICHER } from "../../../einsatzsteuerung/zwillingBlase.js";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { LEHREN_QK } from "../../../../lib/erfahrung/repository.js";
 
 const q = new URLSearchParams(location.search);
 setDemo(true);
@@ -35,6 +37,12 @@ const WELT = { unterkunftFehlt: [{ baustelle: "Baustelle Nord", sid: "s1" }], fa
   materialNichtBereit: [], lvAlarm: [{ id: "p1", name: "Baustelle Nord Los 2" }] };
 zwillingMelden({ profil: "einsatzleiter", view: "plan", welt: WELT, band: null });
 
+// Q3 (13.12) : les leçons d'Erfahrung, posées d'avance dans le cache (le Planungs-Assistent les lit maintenant aussi).
+const LEHREN = [
+  { id: "l1", bereich: "unterkunft", text: "Beim Kunden A das Hotel spätestens zehn Tage vorher buchen — kurzfristig ist in der Messewoche nichts frei.", geltung: { kunde: "Kunde A" }, stand: "offen", am: "2026-11-01", quelle: { verlaufIds: ["v1"] } },
+  { id: "l2", bereich: "material", text: "Für 100 SI immer zwei Warnleuchten zusätzlich mitnehmen.", geltung: { funktion: "100 SI" }, stand: "offen", am: "2026-11-02", quelle: { verlaufIds: ["v2"] } },
+  { id: "l3", bereich: "ln", text: "Beim Kunden A unterschreibt nur die Bauleitung den Nachweis.", geltung: { kunde: "Kunde A", art: "Gleisbau" }, stand: "offen", am: "2026-11-03", quelle: { verlaufIds: ["v3"] } },
+  ];
 const v = q.get("v") || "assistent";
 let inhalt;
 if (v === "assistent") {
@@ -52,11 +60,6 @@ if (v === "assistent") {
   const ctxFuer = () => ({ sd: SD, stammdaten: SD, qualis: [], monatsMinuten: {}, wochenMinuten: {}, arbzg: {}, verfuegbar: () => "" });
   inhalt = <PlanungsPanel week={week} ctxFuer={ctxFuer} stammdaten={SD} />;
 } else {
-  const LEHREN = [
-    { id: "l1", bereich: "unterkunft", text: "Beim Kunden A das Hotel spätestens zehn Tage vorher buchen — kurzfristig ist in der Messewoche nichts frei.", geltung: { kunde: "Kunde A" }, stand: "offen", am: "2026-11-01", quelle: { verlaufIds: ["v1"] } },
-    { id: "l2", bereich: "material", text: "Für 100 SI immer zwei Warnleuchten zusätzlich mitnehmen.", geltung: { funktion: "100 SI" }, stand: "offen", am: "2026-11-02", quelle: { verlaufIds: ["v2"] } },
-    { id: "l3", bereich: "ln", text: "Beim Kunden A unterschreibt nur die Bauleitung den Nachweis.", geltung: { kunde: "Kunde A", art: "Gleisbau" }, stand: "offen", am: "2026-11-03", quelle: { verlaufIds: ["v3"] } },
-  ];
   inhalt = <>
     <div className="kf-host" style={{ marginBottom: 12 }}>
       <div className="kf-item-h"><b className="kf-item-t">Ersatz vorbereiten</b></div>
@@ -68,4 +71,6 @@ if (v === "assistent") {
     <BilanzStunden bilanz={{ angenommen: { gelesen: true, liste: [{ id: "a" }, { id: "b" }, { id: "c" }] } }} vorher={[{ id: "a" }]} />
   </>;
 }
-createRoot(document.getElementById("root")).render(inhalt);
+const qc = new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: Infinity } } });
+qc.setQueryData([...LEHREN_QK, "lage"], LEHREN);
+createRoot(document.getElementById("root")).render(<QueryClientProvider client={qc}>{inhalt}</QueryClientProvider>);
