@@ -102,10 +102,16 @@ chapitres 7 et 8 (organes, raccordements, grands groupes), trouvé par le contre
   chantier) et les Fahrgemeinschaften encore proposées dans les 14 jours (Schichten planifiées du chantier ce jour-là),
   rangées par `nachEffektSortieren` (le tri du jumeau). Une source non lue = « nicht gelesen », jamais zéro ; plan non lu =
   heures inconnues, rangées après. Lectures : `conceptPlanLesen`, `["material","inventar"]`,
-  `["fahrgemeinschaft","vorschlaege"]` (les clés des modules, relues par A8 à l'envoi). Netz et Notation ne sont pas dans la
-  liste : les propositions Netz (`tagesbericht_netz_vorschlaege`) ne portent qu'une clé d'objet technique (`anlass`), ni
-  Schicht, ni chantier, ni jour — les mesurer demanderait une lecture serveur neuve (ligne serveur, hors t3) ; celles de
-  Notation décident d'une Stellungnahme, sans Schicht. Reste O3 dit tel quel.
+  `["fahrgemeinschaft","vorschlaege"]` (les clés des modules, relues par A8 à l'envoi). **Netz** (suite, décision Z1 14:43) : la
+  migration `20261213730600_q3_netz_wirkung.sql` pose `zwilling_q3_netz_wirkung()` — LECTURE SEULE, mêmes droits que
+  `tagesbericht_netz_vorschlaege_lesen()` (qu'elle appelle), clé Q3 lue au serveur (`zwilling_q3_konzept_an`) : pour chaque
+  proposition visible, la Schicht que nomme la Glocke de son Anlass (`notifications.ref_tabelle` = `schichten` ou
+  `zuweisungen`, ou l'objet = id de Schicht), ses heures von → bis (minuit compris), sa Baustelle et son jour ; horaire
+  absent = heures inconnues ; Schicht stornée ignorée ; autre objet = « Anlass ohne Schicht — nicht messbar ». Aucun nom,
+  aucun texte de Glocke. La carte lit cette fonction comme 4ᵉ source (« Netz ») ; refus, droit absent ou fonction absente =
+  « nicht gelesen ». Inverse : `supabase/rollback/20261213730600_q3_netz_wirkung_inverse.sql` (les deux fonctions tombent,
+  rien d'effacé). Banc : `q3-netz-wirkung-pglite.test.js` ; liste de `vertretung-pglite`. **Notation** reste une limite
+  nommée : une proposition y décide d'une Stellungnahme, sans Schicht (non touchée, décision Z1).
   Une seule clé : le tri par effet DANS le module Material (N4, `material/vorschlagEffekt.js`, « Betrifft n Schichten ·
   h Std. ») suit lui aussi `zwilling:q3_konzept_1213` (`MATERIAL_KLASSEMENT_SCHALTER`) ; `zwilling:material_klassement_1213`
   n'allume plus rien et sort de la pose 2. Fichiers : `q3/alleVorschlaege.js`, `q3/AlleVorschlaege.jsx` ;

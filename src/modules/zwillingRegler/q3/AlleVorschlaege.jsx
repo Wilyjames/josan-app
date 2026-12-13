@@ -3,24 +3,27 @@
 //  « Alle Vorschläge nach Wirkung » de l'onglet « Vorschlag » du Planungsassistent : Personal, Material et Fahrgemeinschaft
 //  dans UNE liste rangée par heures en jeu (q3/alleVorschlaege.js). Lit une fois par séance, avec les MÊMES lectures et les
 //  MÊMES clés de cache que les modules (A8 les fait relire à l'envoi du plan) : le plan (conceptPlanLesen), Material
-//  (["material","inventar"]), les Vorschläge Fahrgemeinschaft (["fahrgemeinschaft","vorschlaege"]). Rien n'est écrit.
+//  (["material","inventar"]), les Vorschläge Fahrgemeinschaft (["fahrgemeinschaft","vorschlaege"]), et les propositions du
+//  Netz mesurées au serveur (zwilling_q3_netz_wirkung : refus, droit ou fonction absente = « nicht gelesen »). Rien n'est écrit.
 // ============================================================
 import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { q3An } from "./schalter.js";
-import { personalEintraege, materialEintraege, fahrgemeinschaftEintraege, alleNachWirkung, eintragWirkung, MODUL_WORT } from "./alleVorschlaege.js";
+import { personalEintraege, materialEintraege, fahrgemeinschaftEintraege, netzEintraege, alleNachWirkung, eintragWirkung, MODUL_WORT } from "./alleVorschlaege.js";
 import { Z36_CSS } from "../r36/stil.js";
 
 const sicher = (p) => Promise.resolve().then(p).catch(() => null);
 async function echtLesen() {
   const [{ queryClient }, { berlinTag }] = await Promise.all([import("../../../data/queryClient.js"), import("../../../lib/dates.js")]);
   const heute = berlinTag(new Date());
-  const [plan, mat, fg] = await Promise.all([
+  const [plan, mat, fg, netz] = await Promise.all([
     sicher(async () => (await import("../conceptReste/laden.js")).conceptPlanLesen({ heute })),
     sicher(async () => { const { materialRepository } = await import("../../material/repository.js");
       return queryClient.fetchQuery({ queryKey: ["material", "inventar"], queryFn: () => materialRepository.uebersicht() }); }),
     sicher(async () => { const { fgVorschlagRepository } = await import("../../fahrgemeinschaft/repository.js");
       return queryClient.fetchQuery({ queryKey: ["fahrgemeinschaft", "vorschlaege"], queryFn: () => fgVorschlagRepository.liste() }); }),
+    sicher(async () => { const { supabase } = await import("../../../supabase.js");
+      const { data, error } = await supabase.rpc("zwilling_q3_netz_wirkung", {}); return error ? null : data; }),
   ]);
   const weeks = plan && Array.isArray(plan.weeks) ? plan.weeks : null;
   let material = null;
@@ -29,14 +32,14 @@ async function echtLesen() {
     material = { vorschlaege: materialVorschlaege(mat.inventar || [], mat.bewegungen || [], weeks || [], { entscheidungen: mat.vorschlagEntscheidungen || {}, rueckgaben: mat.rueckgaben || [] }),
       inventar: mat.inventar || [], bewegungen: mat.bewegungen || [] };
   }
-  return { heute, weeks, material, fahrgemeinschaft: Array.isArray(fg) ? fg : null };
+  return { heute, weeks, material, fahrgemeinschaft: Array.isArray(fg) ? fg : null, netz: Array.isArray(netz) ? netz : null };
 }
 let LESER = echtLesen;
 let LESUNG = null;
 /** Bancs et scènes : un lecteur sans réseau. Remet le cache à zéro. */
 export function alleVorschlaegeLeserSetzen(fn) { LESER = typeof fn === "function" ? fn : echtLesen; LESUNG = null; }
 function lesen() {
-  if (!LESUNG) LESUNG = Promise.resolve().then(() => LESER()).catch(() => ({ heute: "", weeks: null, material: null, fahrgemeinschaft: null }));
+  if (!LESUNG) LESUNG = Promise.resolve().then(() => LESER()).catch(() => ({ heute: "", weeks: null, material: null, fahrgemeinschaft: null, netz: null }));
   return LESUNG;
 }
 
@@ -47,6 +50,7 @@ export function alleRechnen(d, zeilen) {
     personal: personalEintraege(zeilen),
     material: q.material ? materialEintraege(q.material.vorschlaege, { weeks: q.weeks, inventar: q.material.inventar, bewegungen: q.material.bewegungen, heute: q.heute }) : null,
     fahrgemeinschaft: fahrgemeinschaftEintraege(q.fahrgemeinschaft, { weeks: q.weeks, heute: q.heute }),
+    netz: netzEintraege(q.netz),
   });
 }
 
@@ -69,6 +73,7 @@ export const Q3_ALLE_CSS = `
 .q3-alle-modul{align-self:flex-start;display:inline-flex;align-items:center;min-height:20px;padding:0 8px;border-radius:999px;background:var(--akzent-weich);color:var(--akzent-tx);font-size:var(--fs-xs);font-weight:700;letter-spacing:.02em}
 .q3-alle-modul[data-modul=personal]{background:var(--st-info-fl, var(--linie-weich));color:var(--st-info)}
 .q3-alle-modul[data-modul=fahrgemeinschaft]{background:var(--st-ok-fl, var(--linie-weich));color:var(--st-ok)}
+.q3-alle-modul[data-modul=netz]{background:var(--st-warn-fl, var(--linie-weich));color:var(--st-warn)}
 .q3-alle-h{align-self:center;font-size:var(--fs-sm);font-weight:650;color:var(--tinte);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
 .q3-alle-h[data-null]{font-weight:500;color:var(--tx-muted);white-space:normal;max-width:9.5rem}
 @media (max-width:520px){.q3-alle-z{grid-template-columns:auto minmax(0,1fr)}.q3-alle-h{grid-column:2;text-align:left}.q3-alle-h[data-null]{max-width:none}}

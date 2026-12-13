@@ -7,7 +7,9 @@
 //   · Material         : les Vorschläge du radar, mesurés par N4 (`materialVorschlaegeNachWirkung` : Schichten planifiées
 //                        des 14 prochains jours au chantier qu'ils touchent) ;
 //   · Fahrgemeinschaft : les Vorschläge encore ouverts (« Vorschlag »), en heures des Schichten planifiées de leur chantier
-//                        ce jour-là (la règle « chantier + jour » du jumeau, conceptReste/effekt.js).
+//                        ce jour-là (la règle « chantier + jour » du jumeau, conceptReste/effekt.js) ;
+//   · Netz             : les propositions du réseau que l'appelant peut voir, mesurées AU SERVEUR (zwilling_q3_netz_wirkung,
+//                        migration 20261213730600 : la Schicht que nomme la Glocke de l'Anlass, ses heures von → bis).
 //  Le tri est celui du jumeau (`nachEffektSortieren` : plus d'heures d'abord, inconnu après, ordre d'origine à égalité).
 //  Une source non lue reste « nicht gelesen » et ne compte pas pour zéro. Pur. Aucun montant, aucune écriture.
 // ============================================================
@@ -22,8 +24,11 @@ const norm = (v) => txt(v).toLowerCase().replace(/\s+/g, " ");
 const R1 = (x) => Math.round((Number(x) || 0) * 10) / 10;
 const tagKurz = (iso) => (/^\d{4}-\d{2}-\d{2}/.test(txt(iso)) ? `${iso.slice(8, 10)}.${iso.slice(5, 7)}.` : "");
 
-export const MODUL_WORT = Object.freeze({ personal: "Personal", material: "Material", fahrgemeinschaft: "Fahrgemeinschaft" });
-export const MODUL_VIEW = Object.freeze({ personal: null, material: "material", fahrgemeinschaft: "fahrgemeinschaft" });
+export const MODUL_WORT = Object.freeze({ personal: "Personal", material: "Material", fahrgemeinschaft: "Fahrgemeinschaft", netz: "Netz" });
+export const MODUL_VIEW = Object.freeze({ personal: null, material: "material", fahrgemeinschaft: "fahrgemeinschaft", netz: null });
+const TUN_WORT = Object.freeze({ starten: "Ablauf starten", melden: "Schritt melden", beenden: "Ablauf beenden" });
+const NETZ_GRUND = Object.freeze({ ohne_schicht: "Anlass ohne Schicht — nicht messbar", ohne_objekt: "Anlass ohne Objekt — nicht messbar",
+  ohne_uhrzeit: "Uhrzeit der Schicht fehlt — Stunden unbekannt" });
 
 /** Personal : une entrée par ligne du brouillon (candidat ou poste vide). `zeilen` null = brouillon non calculé. */
 export function personalEintraege(zeilen) {
@@ -65,15 +70,25 @@ export function fahrgemeinschaftEintraege(vorschlaege, { weeks = null, heute = "
   });
 }
 
+/** Netz : ce que rend zwilling_q3_netz_wirkung() (null = non lu : clé, droit ou Netz éteint). */
+export function netzEintraege(liste) {
+  if (!Array.isArray(liste)) return null;
+  return liste.filter((v) => v && txt(v.id)).map((v) => ({ modul: "netz", key: `netz|${txt(v.id)}`, offen: false,
+    titel: `${TUN_WORT[txt(v.tun)] || "Netz-Vorschlag"}: ${txt(v.ablauf_name) || "Ablauf"}`,
+    detail: [txt(v.baustelle), tagKurz(txt(v.ab))].filter(Boolean).join(" · "),
+    stunden: v.gemessen && v.stunden != null && Number.isFinite(Number(v.stunden)) ? R1(v.stunden) : null,
+    schichten: v.gemessen ? Number(v.schichten) || 0 : null, ab: txt(v.ab) || null, grund: txt(v.grund) || null }));
+}
+
 /**
  *  La liste unique. Chaque source : un tableau d'entrées ou null (non lue).
  *  → { eintraege (triées par effet), quellen: { personal|material|fahrgemeinschaft: { gelesen, anzahl, stunden } },
  *      gemessen (entrées avec heures), ungemessen }
  */
-export function alleNachWirkung({ personal = null, material = null, fahrgemeinschaft = null } = {}) {
+export function alleNachWirkung({ personal = null, material = null, fahrgemeinschaft = null, netz = null } = {}) {
   const quellen = {};
   const alle = [];
-  for (const [modul, l] of [["personal", personal], ["material", material], ["fahrgemeinschaft", fahrgemeinschaft]]) {
+  for (const [modul, l] of [["personal", personal], ["material", material], ["fahrgemeinschaft", fahrgemeinschaft], ["netz", netz]]) {
     if (!Array.isArray(l)) { quellen[modul] = { gelesen: false, anzahl: 0, stunden: null }; continue; }
     const mit = l.filter((e) => e.stunden != null);
     quellen[modul] = { gelesen: true, anzahl: l.length, stunden: mit.length ? R1(mit.reduce((a, e) => a + e.stunden, 0)) : null };
@@ -85,6 +100,7 @@ export function alleNachWirkung({ personal = null, material = null, fahrgemeinsc
 
 /** La phrase d'effet d'une entrée, en allemand. */
 export function eintragWirkung(e) {
+  if (e && e.modul === "netz" && e.stunden == null) return NETZ_GRUND[e.grund] || "Wirkung nicht gemessen";
   if (!e || e.stunden == null) return e && e.modul === "personal" ? "Stunden der Schicht unbekannt" : "Wirkung nicht gemessen";
   if (e.modul !== "personal" && !e.schichten) return `Keine geplante Schicht in den nächsten ${EFFEKT_TAGE} Tagen`;
   const h = `${String(e.stunden).replace(".", ",")} Std.`;
