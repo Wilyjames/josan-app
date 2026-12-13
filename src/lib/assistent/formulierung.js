@@ -354,7 +354,7 @@ export function formulieren(ergebnis, sprache = "de") {
   if (a.art === "wissen") {
     const q = a.titel || "Josan";
     satz(a.kopf || "", null, "frage", !a.gemessen, { kopf: true, quelleText: q });
-    for (const z of a.zeilen || []) satz(z.text, null, "frage", false, { block: true, quelleText: q });
+    for (const z of a.zeilen || []) satz(z.text, null, "frage", false, { block: a.domain === "hilfe" ? "beispiele" : true, quelleText: q });   // « Was kannst du? » : des exemples, pas des faits
     if (a.grenze) satz(a.grenze, null, "frage", true, { quelleText: q });
     const gesten = a.ziel && a.ziel.view
       ? [{ id: `wissen_${a.domain}`, art: "navigation", label: `${q} öffnen`, ziel: a.ziel }] : [];

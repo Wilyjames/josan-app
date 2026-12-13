@@ -65,7 +65,8 @@ export function wissenStellen(text, kontext = null, welt = null) {
     return { ...kopf, frage: "wissen:hilfe", parameter: {},
       antwort: { art: "wissen", domain: "hilfe", gemessen: true,
         kopf: `Ich lese für dich ${erlaubt.length} Bereiche der App. Frag mich zum Beispiel:`,
-        zeilen: erlaubt.slice(0, 40).map((d) => ({ text: `${d.titel}: „${d.beispiel}“` })) } };
+        zeilen: [...erlaubt.slice(0, 40).map((d) => ({ text: `${d.titel}: „${d.beispiel}“` })),
+          ...(erlaubt.length > 40 ? [{ text: `… und ${erlaubt.length - 40} weitere Bereiche: frag einfach in deinen Worten.` }] : [])] } };
   }
   const d = domainErkennen(text);
   const zeit = (() => { try { return zeitAus(text, welt && welt.jetzt); } catch { return null; } })();
@@ -93,7 +94,7 @@ export function wissenStellen(text, kontext = null, welt = null) {
     return { ...kopf, frage: "wissen:ueberblick", parameter: { absicht: absichten[0] },
       antwort: { art: "wissen", domain: "ueberblick", gemessen: true,
         kopf: zeilen.length ? `Das ist gerade offen in deinem Bereich (${zeilen.length} Bereiche):` : "In deinem Bereich ist gerade nichts offen, soweit gelesen.",
-        zeilen: zeilen.slice(0, 20),
+        zeilen: zeilen.length > 20 ? [...zeilen.slice(0, 20), { text: `… und ${zeilen.length - 20} weitere Bereiche` }] : zeilen,   // la tête compte tout : la liste le dit aussi
         ...(nicht ? { grenze: `${nicht} Bereiche sind auf diesem Gerät noch nicht gelesen.` } : {}) } };
   }
   return null;

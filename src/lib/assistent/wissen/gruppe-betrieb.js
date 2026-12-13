@@ -704,7 +704,7 @@ const benachrichtigungen = {
     const zeilen = [];
     if (G.kritisch) zeilen.push({ text: `Kritisch: ${G.kritisch}` });
     if (G.wichtig) zeilen.push({ text: `Wichtig: ${G.wichtig}` });
-    if (p.ueberblick) return antwort(`Glocke: ${G.ungelesen} ungelesen`, G.ungelesen ? (zeilen.length ? zeilen : [{ text: `${G.ungelesen} ungelesen` }]) : []);
+    if (p.ueberblick) return antwort(`Benachrichtigungen: ${G.ungelesen} ungelesen`, G.ungelesen ? (zeilen.length ? zeilen : [{ text: `${G.ungelesen} ungelesen` }]) : []);
     return antwort(G.ungelesen ? `Du hast ${zahlWort(G.ungelesen, "ungelesene Benachrichtigung", "ungelesene Benachrichtigungen")}.` : "Keine ungelesenen Benachrichtigungen.", zeilen,
       { grenze: "Öffne die Glocke oben, um sie zu lesen." });
   },
