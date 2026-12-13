@@ -23,6 +23,7 @@ import { ketteVoll, verlusteJeGlied, anteileAusHistorie, sollJeGliederVoll, prof
 import { ausnahmen, zustandKacheln, ZEITRAEUME, zeitraumFenster } from "./ausnahmen.js";
 import { leitstandPorten, refusText, useLeitstandDaten } from "./laden.js";
 import { leitstandAn } from "./schalter.js";
+import { premiumUeberallAn } from "../premium/schalter.js"; import LeitstandPremium from "../premium/LeitstandPremium.jsx";   // Z1 D1 (13.12)
 
 export const LS_TITEL = "Leitstand";
 const nf = (x, d = 1) => new Intl.NumberFormat("de-DE", { maximumFractionDigits: d }).format(x);
@@ -137,6 +138,7 @@ export function LeitstandAnsicht({ daten, faelle = [], heute, jetzt = new Date()
     const gewichte = profilSollAusGesamt(v.kette, soll, bed);
     return { ...v, bed, soll, aus, gewichte, kacheln: zustandKacheln({ kette: v.kette, bed, aus }) };
   }, [daten, faelle, fenster.montag, fenster.bis, fenster.vorschau]);
+  if (premiumUeberallAn()) return <LeitstandPremium s={{ daten, r, faelle, jetzt, darf, P, neu, onGehZu, zeitraum, setZeitraum, offen, setOffen, entwurf, setEntwurf, laeuft, setLaeuft, meldung, setMeldung }} />;   // Z1 D1 : zwilling:premium_ueberall_1213 — AUS : la suite, d'hier
 
   const huelle = (kind) => (
     <section className="tb-modul zlv" data-design="ja" data-anker="zwilling.leitstand" aria-label={tt(LS_TITEL)}>
