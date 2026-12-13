@@ -305,4 +305,27 @@ Deux régressions des points 1 et 2, trouvées à la vérification et corrigées
 - `design.klassen-existieren` : le banc lit maintenant `glockeBuendel1213.css` (19ef6a5718) ;
 - `audit-schirm-rendu` : les rendus nus ne tombent plus (34ffa6d5e7).
 
-**À valider par le coordinateur (6.T2) :** les remplaçants sont classés par `kandidatenBefund` du Planungsassistent, dont le score lit `rateFor` (tarif). C'est une lecture par la fonction existante : aucun calcul de paie neuf, aucun montant affiché.
+**6.T2, tarif (décision Z1 13:05 : NON à `rateFor`) :** le classement des remplaçants ne lit plus aucun tarif. `kandidatenBefund` et `kandidatScore` prennent un paramètre `ohneSatz` (faux par défaut : aucun classement existant ne bouge) ; la carte du bureau le passe à vrai, et `rateFor` n'est alors jamais appelé. Preuve : `6-ersatz-ohne-tarif.test.js` (5), un espion sur `rateFor` — appelé sans le paramètre (l'espion entend), jamais avec, ni dans `kandidatenBefund`, ni dans `kandidatScore`, ni sur le chemin complet de la carte. Bancs : 37 fichiers, 519 tests verts en UTC et en Berlin. Sha 81dc577ed6 (ligne 100 réglée).
+
+### A5 = ligne 159 de C (concept ch. 7, manque 1) — l'événement du journal démarre son Ablauf
+
+Le manque, dit par C : un événement du journal (`zwilling_fakten`, portes `zwilling_ereignis_melden` et `zwilling_ausfall_melden`) prévenait les bons profils, mais l'Ablauf de l'étape 6 qui lui correspond se lançait ensuite à la main. Le manque (2), la simulation sur la copie commune, est à HF3.
+
+Ce qui est fait (clé `n3:q2_reste_1213`, migration `20261213661000_n3_ereignis_start.sql`) :
+- quand l'événement arrive (ou se rouvre), la porte qui l'écrit pose la proposition « starten » de l'Ablauf correspondant dans la file du Netz. Le moteur du Netz en fait ce qu'il fait de toute proposition, avec les niveaux d'autonomie existants (`netz_motor_stufe`, et « une seule main » quand sa clé est allumée) : au niveau 2 ou plus il démarre seul, en dessous la proposition attend le Ja de la Leitung ;
+- la paie reste au niveau 0, jamais automatique. L'Ablauf d'absence (`abwesenheit_ersatz`) est classé paie par le garde existant du Netz : une Schicht découverte ne démarre donc jamais seule son remplacement, elle attend un Ja ;
+- un même événement ne lance jamais deux fois la même Kette : table de trace `n3_ereignis_start` (clé fait + geste + Ablauf), plus l'index unique de la file du Netz ;
+- le fait fermé ferme la proposition (le moteur lit le groupe « zwilling » dans `netz_motor_ereignisse`) ;
+- aucun motif d'absence, aucun type, aucune donnée de santé n'est lu ni écrit. `krankmeldung` et `arbeitsunfall` restent refusés par la porte et ne démarrent rien ;
+- clé éteinte : rien ne démarre, les portes et la lage du moteur sont celles d'hier (les trois corps redéfinis = corps en vigueur à l'octet + lignes « -- N3 A5 », prouvé par banc ; l'inverse les rend à l'octet et garde la table).
+
+Correspondance : Neuer Auftrag → `neue_baustelle` ; Baustellenende → `baustellenende` ; Aufnahme → `neueinstellung` ; Nachweis läuft ab → `nachweis_ablauf` ; Schicht ohne Besetzung → `abwesenheit_ersatz` (niveau 0) ; LN abgelehnt → « melden » à l'étape 4 de `ln_anforderung`. **Limites :** `planaenderung` n'a aucun Ablauf au catalogue, donc rien n'est démarré. Aujourd'hui, seuls `planaenderung`, `ln_abgelehnt` et `ausfall` sont émis par l'app ; Neuer Auftrag, Baustellenende, Aufnahme et Nachweis sont acceptés par la porte mais aucun écran ne les émet encore. Leur départ est prêt et prouvé au banc ; il jouera dès qu'ils seront émis. Dans le monde du banc, le moteur tourne en mode test (comme en prod tant que la décision écrite manque) : le départ de niveau 2 y est un geste « würde starten », le Vorgang n'est pas ouvert.
+
+Écran : carte « Vom Ereignis gestartet » sous l'Ablauf-Kontrolle (GF, Administrator, Einsatzleitung par leur profil principal) : chaque événement, son Ablauf, son heure, et où il en est (gestartet, wartet auf Ja, Stufe 0, Ja, Nein, geschlossen) ; « Zu den Vorschlägen » ouvre l'onglet des Abläufe, rien n'est décidé sur la carte.
+
+| preuve | tests |
+|---|---|
+| `7-ereignis-start-pglite.test.js` (arbre entier des migrations) : AUS, départ, une seule fois, correspondance sans santé, niveaux du moteur, lecture, inverse | 14 |
+| `7-ereignis-start-file.test.js` : corps d'hier à l'octet, inverse, additif, plage 6609xx–6619xx | 12 |
+| `7-ereignis-start-karte.test.jsx` : porte, mots, écran | 9 |
+| captures `a5-ereignis-start-*` (2560, 1920, 1440, 390 ; clair et sombre ; relues, 0 débordement) | 8 |

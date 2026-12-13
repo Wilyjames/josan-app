@@ -7,7 +7,7 @@ import { useCallback, useEffect, useState } from "react";
 import { tt } from "../../../../i18n.js";
 import { kontrolleAn, ablaufKontrolleLesen, ART, befundZeile, traegerText, ursacheText, sortieren } from "../kontrolle.js";
 import { premiumUeberallAn } from "../../premium/schalter.js"; import KontrollePremium from "../../premium/KontrollePremium.jsx";   // Z1 D1 (13.12)
-import { engpassAn } from "../../q2rest/engpassTraeger.js"; import EngpassKarte from "../../q2rest/EngpassKarte.jsx";   // Z1 · N3 6.A1 (13.12) : Engpass je Träger, clé n3:q2_reste_1213 (AUS : rien lu, rien rendu de plus)
+import { engpassAn } from "../../q2rest/engpassTraeger.js"; import EngpassKarte from "../../q2rest/EngpassKarte.jsx"; import EreignisStartKarte from "../../q2rest/EreignisStartKarte.jsx";   // Z1 · N3 6.A1 (13.12) : Engpass je Träger, clé n3:q2_reste_1213 (AUS : rien lu, rien rendu de plus)   // N3 A5 : + EreignisStartKarte (même clé)
 
 export const AK_TITEL = "Ablauf-Kontrolle";
 const ZEIGEN = 4;
@@ -78,8 +78,8 @@ function Befund({ b }) {
   );
 }
 
-/** @param {{ lesen?: Function, start?: object, engpass?: object }} props — `lesen`/`start`/`engpass` : bancs et scène */
-export default function AblaufKontrolle({ lesen = ablaufKontrolleLesen, start = null, engpass = null } = {}) {   // engpass : props de la carte N3 6.A1 (scène)
+/** @param {{ lesen?: Function, start?: object, engpass?: object, ereignisStart?: object }} props — `lesen`/`start`/`engpass`/`ereignisStart` : bancs et scène */
+export default function AblaufKontrolle({ lesen = ablaufKontrolleLesen, start = null, engpass = null, ereignisStart = null } = {}) {   // engpass : props de la carte N3 6.A1 (scène) ; ereignisStart : carte N3 A5 (scène)
   const an = kontrolleAn();
   const [d, setD] = useState(start);
   const [alle, setAlle] = useState(false);
@@ -91,7 +91,7 @@ export default function AblaufKontrolle({ lesen = ablaufKontrolleLesen, start = 
     return () => { lebt = false; };
   }, [an, lesen, start]);
   if (!an) return null;
-  const mitEngpass = (karte) => (engpassAn() ? <>{karte}<EngpassKarte {...(engpass || {})} /></> : karte);   // N3 6.A1 : AUS → la carte d'hier, seule
+  const mitEngpass = (karte) => (engpassAn() ? <>{karte}<EngpassKarte {...(engpass || {})} /><EreignisStartKarte {...(ereignisStart || {})} /></> : karte);   // N3 6.A1 : AUS → la carte d'hier, seule ; N3 A5 : + Vom Ereignis gestartet
   if (premiumUeberallAn()) return mitEngpass(<KontrollePremium d={d} laden={laden} />);   // Z1 D1 : zwilling:premium_ueberall_1213 — AUS : la suite, d'hier
   const befunde = d && !d.fehler ? sortieren(d.befunde) : [];
   const n = (art) => befunde.filter((b) => b.art === art).length;
