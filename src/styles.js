@@ -14417,7 +14417,7 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
  padding-bottom:var(--sp-3);border-bottom:1px solid var(--linie-weich)}
 .w4a-filter{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center;min-width:0}
 .w4a-filter .chip-pick{min-height:var(--tap)}
-.w4a-seg{margin-bottom:0}
+.w4a-seg{margin-bottom:0}[data-theme="dark"] .w4a-seg .chip-pick.on{color:var(--nacht-elfenbein)}/* Q10 : onglet actif du Planungs-Assistent en sombre, fond --navy (.seg button.on) + encre sombre de .chip-pick.on = 1,1:1 */
 
 .w4a-liste{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
 
