@@ -36,6 +36,8 @@ Le Leitstand complet (`zwilling:leitstand_voll_1213`) doit être allumé pour qu
 allumée aussi :
 - **Avance d'alerte des documents** : « Vorwarnung · fuhrpark » (TÜV, et l'horizon des Schichten regardées pour le Führerschein),
   « Vorwarnung · nachweis » (Vorschau des Nachweise, avant le réglage des Stammdaten). La validité d'un document ne se règle pas.
+  Le texte de la règle « TÜV eines Fahrzeugs läuft ab » dit l'avance qui agit, lue au même endroit que la règle
+  (`fuhrparkHorizontTage()`) ; clé AUS ou aucune Frist : « in den nächsten 30 Tagen », le texte d'hier à l'octet.
 - **Erinnerung** : « nachtrag » (Nachtrag sans décision à relancer ; le réglage du projet passe devant). **Veraltet nach** :
   « messung » (âge au-delà duquel une mesure du Zwilling est « veraltet »).
 - **Avant « Speichern »** (onglets Fristen, d'hier et premium) : Schritt → rejeu serveur des 4 dernières semaines ; Ziel

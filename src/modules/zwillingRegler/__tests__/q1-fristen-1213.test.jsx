@@ -76,6 +76,24 @@ describe("② #65 / #70 · l'avance d'alerte des documents se règle et agit", (
     expect(fahrzeugTuevQuelle({ fahrzeuge: FZ, jetzt: JETZT })).toEqual([expect.objectContaining({ id: "f1", stand: "bald", frist: "2027-01-27" })]);
     expect(fahrzeugTuevQuelle({ fahrzeuge: [{ ...FZ[0], tuevBis: "2027-03-01" }], jetzt: JETZT })).toEqual([]);   // 78 jours : au-delà de 60
   });
+
+  it("le texte de la règle TÜV dit l'avance qui agit ; clé AUS : le texte d'hier à l'octet", async () => {
+    const HIER = "Der TÜV eines Fahrzeugs im Einsatz ist abgelaufen oder läuft in den nächsten 30 Tagen ab.";
+    const ursache = async () => (await import("../../../lib/entscheidungen.js")).ENTSCHEIDUNG_REGELN.find((x) => x.regel === "fahrzeug_tuev_laeuft_ab").ursache;
+    for (const karte of [{}, { [FR]: "an" }, { [Q1]: "an" }]) {
+      await lade(karte);
+      (await import("../leitstand/fristenWirken.js")).fristenSetzen(GESETZT);
+      expect(await ursache()).toBe(HIER);
+    }
+    await lade({ [FR]: "an", [Q1]: "an" });
+    const W = await import("../leitstand/fristenWirken.js");
+    W.fristenSetzen([]);
+    expect(await ursache()).toBe(HIER);
+    W.fristenSetzen(GESETZT);
+    expect(await ursache()).toBe("Der TÜV eines Fahrzeugs im Einsatz ist abgelaufen oder läuft in den nächsten 60 Tagen ab.");
+    W.fristenSetzen([{ art: "vorwarnung", element: "fuhrpark", portee: "firma", wert: 1, einheit: "tage" }]);
+    expect(await ursache()).toBe("Der TÜV eines Fahrzeugs im Einsatz ist abgelaufen oder läuft bis morgen ab.");
+  });
   it("Führerschein : l'horizon des Schichten regardées suit la même Frist", async () => {
     await lade({ [FR]: "an", [Q1]: "an" });
     const W = await import("../leitstand/fristenWirken.js");
