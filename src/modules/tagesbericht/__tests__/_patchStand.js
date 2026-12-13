@@ -72,6 +72,7 @@ export const SCHICHTEN = Object.freeze([
   { wer: "Z1KLARTEXT", doc: "Z1KLARTEXT-APP-PATCH.md", de: "de Z1KLARTEXT", feld: "z1klartext", extrait: true },   // J2 (13.12, Z1 d) : l.19765 — l'erreur du submit des Anträge (toast et fehler de la feuille) passe par fehlerKlartext — après Z1MACHAT (ligne disjointe)
   { wer: "N2ECRANS", doc: "N2ECRANS-APP-PATCH.md", de: "de N2ECRANS", feld: "n2ecrans", extrait: true },   // Z1 lot N2 écrans (13.12) : l.738 (import MonatFeld), 13912 (mois de LohnView) — après Z1R7 (lignes disjointes), aucune clé
   { wer: "F5B", doc: "F5B-APP-PATCH.md", de: "de F5B", feld: "f5b", extrait: true },   // Z1 F5b (13.12) : l.79 (import ZwVh) et les écrans hôtes — clé zwilling:modul_verhalten_1213, après N2ECRANS
+  { wer: "Z1WIRKUNG", doc: "Z1WIRKUNG-APP-PATCH.md", de: "de Z1WIRKUNG", feld: "z1wirkung", extrait: true },   // Z1 ligne 202 ⑤ (13.12) : l.525 (import planWirkungMerken), 2410 (updateWeek annonce le geste) — clé zwilling:plan_wirkung_1213, après F5B
 ]);
 /** Les lignes que chaque patch nomme, par fichier (la forme des docs, épinglée). */
 export const GENANNT = Object.freeze({
@@ -97,6 +98,7 @@ export const GENANNT = Object.freeze({
   Z1KLARTEXT: { app: [19765], entete: [], gate: [] },   // J2 (13.12, Z1 d) : après Z1MACHAT (ligne disjointe)
   N2ECRANS: { app: [738, 13912], entete: [], gate: [] },   // Z1 lot N2 écrans (13.12) : après Z1R7 (lignes disjointes)
   F5B: { app: [79, 5719, 5723, 5724, 5731, 5732, 5733, 5825, 13065, 17268], entete: [], gate: [] },   // Z1 F5b (13.12) : après N2ECRANS (lignes disjointes) ; M11 groupe « app » : + l.5719 (cockpit), 5724 (plan), 5733 (bilanz), 5825 (antr), 17268 (finanzen)
+  Z1WIRKUNG: { app: [525, 2410], entete: [], gate: [] },   // Z1 ligne 202 ⑤ (13.12) : après F5B (lignes disjointes)
   Z1LUECKEN: { app: [225, 5697, 6130], entete: [], gate: [] },   // Z1 étapes 6 et 7 (13.12) : après Z1MODULBAND   // Z1 étape 5 (13.12) : après RECHNUNGNR   // M10-L (06.12) : après MEINZWILLING (lignes disjointes)   // Mein digitaler Zwilling (05.12) : après MOBILB (lignes disjointes)
 });
 
