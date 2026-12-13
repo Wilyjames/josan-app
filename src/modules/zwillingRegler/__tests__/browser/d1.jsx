@@ -1,7 +1,7 @@
 // ============================================================
 //  Z1 · D1 (13.12.2026) — SCÈNE « Zwilling premium überall » (captures AVANT/APRÈS). DONNÉES INVENTÉES, aucun réseau.
 //  Les VRAIS composants sous la VRAIE feuille de l'app. ?p=0 : clé zwilling:premium_ueberall_1213 éteinte (l'écran d'hier).
-//  ?v=ma|ma-tiroir|ma-leer|ma-platz   ?dark=1
+//  ?v=ma|ma-tiroir|ma-leer|ma-platz|kompass|kompass-leer|kompass-stumm   ?dark=1
 // ============================================================
 import { createRoot } from "react-dom/client";
 import { css } from "../../../../styles.js";
@@ -10,6 +10,7 @@ import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
 import { _readFromFuerBank } from "../../../../data/backendFlag.js";
 import { MaZwillingDarstellung } from "../../raccord7/MaZwilling.jsx";
 import MeinZwillingPlatz from "../../../maHeute/components/MeinZwillingPlatz.jsx";
+import Kompass from "../../../../components/Kompass.jsx";
 
 const q = new URLSearchParams(location.search);
 setDemo(true);
@@ -38,6 +39,17 @@ if (v === "ma" || v === "ma-tiroir") inhalt = <div className="maapp" style={{ ma
 else if (v === "ma-leer") inhalt = <div className="maapp" style={{ maxWidth: 720, padding: 12 }}><MaZwillingDarstellung s={LEER_S} naechste={null} /></div>;
 else if (v === "ma-platz") inhalt = <div className="maapp" style={{ maxWidth: 720, padding: 12 }}><MeinZwillingPlatz /></div>;
 
+const KA = (id, regel, text, schwere, extra = {}) => ({ id, regel, text, schwere, ic: "•", aktion: { view: "plan", anker: null }, verantwortlichLabel: "Einsatzleitung", frist: "2026-12-15", abschluss: "Die Schicht ist besetzt und bestätigt.", ...extra });
+const KOMPASS = { gelesen: true, ohneVerantwortlichen: 1, ohneFrist: 2, aufschuebeGelesen: true,
+  aufgaben: [KA("e1", "schicht_problem", "Schicht ohne Besetzung", "rot", { anzahl: 2, baustelle: "Baustelle Nord", tag: "2026-12-14" }),
+    KA("e2", "einweisung_fehlt", "Einweisung fehlt", "orange", { baustelle: "Baustelle Ost", person: "Testperson C", fristFehlt: true }),
+    KA("e3", "schicht_unbestaetigt", "Schicht unbestätigt", "orange", { anzahl: 3, verantwortlichFehlt: true, fristFehlt: true }),
+    KA("e4", "rechnung_fehlt", "Rechnung fehlt", "info", { baustelle: "Baustelle West", aufschub: { abgelehnt: { grund: "Kunde zahlt nach Abnahme" }, ablehnungen: [{}, {}] } })],
+  vertagt: [KA("e5", "lv_alarm", "LV-Hülle läuft aus", "info", { aufschub: { vertagt: { bis: "2026-12-20", grund: "Nachtrag in Prüfung" } } })],
+  stumm: [{ id: "s1", regel: "ln_fehlt", text: "Leistungsnachweis fehlt" }] };
+if (v === "kompass") inhalt = <section className="lage start-seite sx"><Kompass kompass={KOMPASS} onGehZu={() => {}} onVertagen={() => {}} onAblehnen={() => {}} /></section>;
+else if (v === "kompass-leer") inhalt = <section className="lage start-seite sx"><Kompass kompass={{ gelesen: true, aufgaben: [], vertagt: [], stumm: [], ohneVerantwortlichen: 0, ohneFrist: 0 }} onGehZu={() => {}} /></section>;
+else if (v === "kompass-stumm") inhalt = <section className="lage start-seite sx"><Kompass kompass={{ gelesen: false }} /></section>;
 const MA = v.startsWith("ma");
 createRoot(document.getElementById("root")).render(MA ? inhalt : (
   <div className="shell">

@@ -358,6 +358,31 @@ describe("Aperçu d'impact (etape5/ImpaktVorschau.jsx)", () => {
   });
 });
 
+describe("Kompass (components/Kompass.jsx)", () => {
+  const KA = (id, schwere, extra = {}) => ({ id, regel: "r" + id, text: `Aufgabe ${id}`, schwere, ic: "•", aktion: { view: "plan", anker: null }, verantwortlichLabel: "Einsatzleitung", frist: "2026-12-15", abschluss: "Erledigt.", ...extra });
+  const K = { gelesen: true, ohneVerantwortlichen: 1, ohneFrist: 1, aufgaben: [KA("1", "rot", { anzahl: 2 }), KA("2", "orange", { verantwortlichFehlt: true, fristFehlt: true })], vertagt: [KA("3", "info")], stumm: [] };
+  it("AUS : le Kompass d'hier (kp-)", async () => {
+    await lade({});
+    const { default: Ko } = await import("../../../components/Kompass.jsx");
+    expect(r(h(Ko, { kompass: K, onGehZu: () => {} }))).toContain('class="kp"');
+  });
+  it("AN : un chiffre fort, une ligne par tâche, UN « Öffnen » principal, le manque en pointillés ; non lu = « nicht gemessen », jamais 0", async () => {
+    await lade(P);
+    const { default: Ko } = await import("../../../components/Kompass.jsx");
+    const html = r(h(Ko, { kompass: K, onGehZu: () => {}, onVertagen: () => {}, onAblehnen: () => {} }));
+    expect(html).toContain('class="zp"');
+    expect(html).toMatch(/<b data-ton="gefahr">2<\/b><span>offene Entscheidungen/);
+    expect(html.match(/data-art="prim"/g)).toHaveLength(1);
+    expect(html).toContain("Aufgabe 1 ×2");
+    expect(html).toContain('data-anker="kompass-ohne-verantwortlichen"');
+    expect(html).toContain("vertagte Entscheidung");
+    sauber(html);
+    const nie = r(h(Ko, { kompass: { gelesen: false } }));
+    expect(nie).toContain("nicht gemessen");
+    expect(nie).not.toMatch(/>0</);
+  });
+});
+
 describe("④ fichiers de la coque intouchés", () => {
   it("App.jsx ne cite pas la clé ; la clé a sa fiche", () => {
     expect(lies("src/legacy/App.jsx")).not.toContain("premium_ueberall_1213");

@@ -32,10 +32,10 @@ function Schritt({ s, erst }) {
   return (
     <ZpZeile erst={erst} titel={s.titel || tt("Ohne Titel")} data-kette={s.kette_id} data-befund={s.arten.map((b) => b.art).join(" ")}
       meta={`${s.name} · ${tt("Schritt")} ${s.nr}/${s.anzahl} · ${tt("Träger")}: ${tt(traegerText(s.traeger))}`}
-      rechts={s.ursachen.length ? <ZpAktion art="leise" aria-expanded={auf} aria-controls={id} data-geste="warum" onClick={() => setAuf(!auf)}>{tt(auf ? "Weniger" : "Warum?")}</ZpAktion> : null}
       mehr={(
         <>
-          <div className="zp-chips">{s.arten.map((b) => <ZpStatus key={b.art} stand={(ART[b.art] || ART.uebersprungen).ton}>{tt(befundZeile(b))}</ZpStatus>)}</div>
+          <div className="zp-chips">{s.arten.map((b) => <ZpStatus key={b.art} stand={(ART[b.art] || ART.uebersprungen).ton}>{tt(befundZeile(b))}</ZpStatus>)}
+            {s.ursachen.length ? <ZpAktion art="leise" aria-expanded={auf} aria-controls={id} data-geste="warum" onClick={() => setAuf(!auf)}>{tt(auf ? "Weniger" : "Warum?")}</ZpAktion> : null}</div>
           {auf ? <ol className="zp-ursachen" id={id} aria-label={tt("Ursachenkette")}>{s.ursachen.map((u, i) => <li key={i} data-ursache={u.art}>{tt(ursacheText(u))}</li>)}</ol> : null}
         </>
       )} />

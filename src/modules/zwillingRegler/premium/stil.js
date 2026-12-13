@@ -40,7 +40,7 @@ export const ZP_CSS = `
 .zp-zahl[data-ton=warn]{border-color:color-mix(in oklab,var(--st-warn) 35%,var(--linie-weich));background:var(--st-warn-fl)}
 .zp-zahl[data-ton=warn]>b{color:var(--st-warn)}
 .zp-zahl[data-ton=ok]>b{color:var(--st-ok)}
-@container zp (max-width:560px){.zp-zahlen{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.zp-zahlen:has(>:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}.zp-zahlen:has(>:nth-child(3):last-child)>.zp-zahl{padding:10px 8px}.zp-zahlen>:only-child{grid-column:1/-1}.zp-zahl{padding:10px 12px}.zp-zahl>b{font-size:var(--fs-3xl)}.zp-zeile-mehr{order:2}.zp-zeile-rechts{order:3}}
+@container zp (max-width:560px){.zp-zahlen{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.zp-zahlen:has(>:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}.zp-zahlen:has(>:nth-child(3):last-child)>.zp-zahl{padding:10px 8px}.zp-zahlen>:only-child{grid-column:1/-1}.zp-zahl{padding:10px 12px}.zp-zahl>b{font-size:var(--fs-3xl)}}
 .zp-zahl[data-ton=akzent]>b{color:var(--akzent-tx)}
 .zp-zahl[data-ton=ungemessen]{border-style:dashed;background:transparent}
 .zp-zahl[data-ton=ungemessen]>b{font-size:var(--fs-2xl);color:var(--tx-muted);font-weight:700}
