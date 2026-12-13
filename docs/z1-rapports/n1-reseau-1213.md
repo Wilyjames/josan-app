@@ -222,7 +222,7 @@ Préfixes à 14 chiffres 600100–600400 : libres dans la fusion.
 - **Client** : `fehlerMerken(ziel, sqlstate, meldung)` ; la réponse PostgREST passe son `message` ; l'envoi porte
   `m`. **Lecture** : la carte Diagnose « Fehler · SQLSTATE » montre, sous chaque ligne, « ↳ Meldung: … ».
 - `lib/fehlerZaehler.js` reste **sans import** (garde `interaktion.backup-portee`) : la liste blanche lui est POSÉE par
-  `src/supabase.js` (2 lignes ajoutées en fin de fichier, `fehlerWortschatzSetzen`). Sans liste, aucun message ne part
+  `src/supabase.js` (ligne 3, sur la ligne d'import existante — aucune ligne ajoutée, `fehlerWortschatzSetzen`). Sans liste, aucun message ne part
   — c'est exactement ce que vérifie le banc du 30.11 `fehler-zaehler-client.test.js`, **resté intact** (une première
   version le modifiait ; annulée). Ce banc a d'ailleurs montré qu'un premier nettoyage (guillemets + chiffres
   seulement) laissait passer un nom sans guillemets : d'où la liste blanche.
@@ -257,4 +257,4 @@ Préfixes à 14 chiffres 600100–600400 : libres dans la fusion.
 - **Build** : `r355-css-kommentare-build.test.js` ⑧(3) est rouge sur la fusion `11aa36ead8` **elle-même** (worktree à
   part, sans aucune modification N1) : « assets/ hat 141 Dateien > MAX_ASSETS 140 (public/sw.js) ». N1 n'ajoute aucun
   asset (même 141 sur la branche). À trancher dans la fusion (le lot qui a ajouté le 141ᵉ fichier).
-- Fichier partagé touché : `src/supabase.js` (2 lignes en fin de fichier, aucune ligne existante déplacée).
+- Fichier partagé touché : `src/supabase.js` (ligne 3 seulement, même nombre de lignes ; la fin du fichier, que des bancs évaluent, est intacte).

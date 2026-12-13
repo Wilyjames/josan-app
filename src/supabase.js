@@ -1,6 +1,6 @@
 // Client Supabase + "mode Team" + temps réel.
 // L'app stocke ses données dans app_state (clé -> valeur), centralisé et partagé.
-import { createClient } from "@supabase/supabase-js"; import { intentFuer } from "./lib/schreibIntent.js"; import { kollisionMerken } from "./lib/kollisionSpur.js"; import { fehlerZaehlerFetch, fehlerZaehlerSenderSetzen } from "./lib/fehlerZaehler.js";   // EXT-33 S03 · 29.10 Kollisions-Spur
+import { createClient } from "@supabase/supabase-js"; import { intentFuer } from "./lib/schreibIntent.js"; import { kollisionMerken } from "./lib/kollisionSpur.js"; import { fehlerZaehlerFetch, fehlerZaehlerSenderSetzen, fehlerWortschatzSetzen } from "./lib/fehlerZaehler.js"; import { FEHLER_WORTSCHATZ } from "./lib/fehlerWortschatz.js"; fehlerWortschatzSetzen(FEHLER_WORTSCHATZ);   /* N1 (13.12) : la liste blanche des messages de refus (sans elle, aucun message) */   // EXT-33 S03 · 29.10 Kollisions-Spur
 import { umgebungVonHost } from "./lib/umgebung.js"; import { HOSTS_PRODUKTION } from "./lib/umgebung.js"; import { nullZeilenIstRefus, nurLesenRefus } from "./lib/nullZeilenRefus.js"; // T6-S (23.10) : module-feuille, sans import
 // n°342 — le statut du canal temps réel, lu au lieu d'être jeté. Module-feuille
 // sans aucun import : rien à craindre de l'ordre d'évaluation des chunks (n°98).
@@ -1234,7 +1234,3 @@ fehlerZaehlerSenderSetzen(async (eintraege) => {
   if (error) throw mitStatus(error, status);
   return data;
 });
-// N1 (13.12.2026, lot réseau) : la liste blanche des messages de refus (mots écrits par le code) pour le compteur —
-// sans elle, lib/fehlerZaehler.js n'envoie aucun message. Ajouté EN FIN DE FICHIER (supabase.js cité par numéro de ligne).
-import { FEHLER_WORTSCHATZ } from "./lib/fehlerWortschatz.js"; import { fehlerWortschatzSetzen } from "./lib/fehlerZaehler.js";
-fehlerWortschatzSetzen(FEHLER_WORTSCHATZ);
