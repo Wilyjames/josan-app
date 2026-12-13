@@ -8,7 +8,7 @@
   "empfaenger": 73,
   "kein_recht": 54,
   "standardliste": 33,
-  "zuordnung": 36
+  "zuordnung": 37
  },
  "stellen": [
   {
@@ -3689,6 +3689,15 @@
    "einordnung": "admin_fest",
    "recht": "—",
    "notiz": "13.12.2026 · INV (ordre Z1, 20261213661000 corrigée en place, non posée) : n3_ereignis_starts_lesen, clé netz:qv_vorschlaege_1203 AN : les fonctions de l'Einsatzleitung (et de ses Abteilungen) qui bornent les départs qu'elle voit — la même ligne et la même règle que tagesbericht_netz_vorschlaege_lesen (admin_fest, décision M3 du 04.12). RESTREINT la lecture (avant : les 50 derniers départs de tous les Abläufe) ; la Leitung garde tout. Aucun droit élargi."
+  },
+  {
+   "sig": "src/modules/zwillingRegler/etape5/wasWaereJeAnsicht.js#verwendung#BUERO_PROFILE.includes(drole)#1",
+   "art": "verwendung",
+   "ort": "src/modules/zwillingRegler/etape5/wasWaereJeAnsicht.js:186",
+   "rollen": [],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "13.12.2026 · INV (tête FUSION d3a3e0af2f) : wasWaereJeAnsicht.vorbelegung — BUERO_PROFILE de zwillingRegler/stand.js : pré-remplit l'absent d'un scénario « Was wäre, wenn » avec le profil qui regarde s'il est un profil du bureau, sinon le profil de l'entrée ; valeur par défaut d'un formulaire, ne décide d'aucun accès. Aucun droit changé, rien d'élargi."
   }
  ],
  "nachtraege": [
