@@ -267,9 +267,10 @@ export function verlaufZiel(h, namen = {}) {
 export function verlaufWert(x) {
   if (!x) return "—";
   if (x.wert != null) {
+    if (x.einheit === "anteil") return `${String(R1(Number(x.wert) * 100)).replace(".", ",")} %`;   // une part 0..1 (Soll de la chaîne)
     const w = String(R1(Number(x.wert))).replace(".", ",");
     if (!x.einheit) return `${w} %`;
-    return `${w} ${x.einheit === "werktage" ? (Number(x.wert) === 1 ? "Werktag" : "Werktage") : x.einheit === "tage" ? "Tage" : x.einheit === "anteil" ? "" : "Stunden"}`.trim();
+    return `${w} ${x.einheit === "werktage" ? (Number(x.wert) === 1 ? "Werktag" : "Werktage") : x.einheit === "tage" ? "Tage" : "Stunden"}`;
   }
   if (x.stufe != null) return `Stufe ${x.stufe}`;
   return x.titel || "—";
@@ -279,7 +280,7 @@ export function verlaufWert(x) {
 export function verlaufGruppen(liste = [], { heute, filter = "alle", namen = {} } = {}) {
   const gestern = (() => { const d = new Date(`${heute}T12:00:00Z`); d.setUTCDate(d.getUTCDate() - 1); return d.toISOString().slice(0, 10); })();
   const zeilen = (liste || []).filter((h) => filter === "alle" || h.art === filter)
-    .map((h) => ({ ...h, tag: berlinTag(h.am), uhr: berlinUhr(h.am), titel: VERLAUF_ARTEN[h.art] || "Einstellung", was: verlaufZiel(h, namen), vorherText: verlaufWert(h.vorher), nachherText: verlaufWert(h.nachher) }))
+    .map((h) => ({ ...h, tag: berlinTag(h.am), uhr: berlinUhr(h.am), titel: VERLAUF_ARTEN[h.art] || "Einstellung", was: verlaufZiel(h, namen), vorherText: verlaufWert(h.vorher), nachherText: verlaufWert(h.nachher), neu: !h.vorher, wechsel: h.art !== "szenario" }))
     .sort((a, b) => String(b.am).localeCompare(String(a.am)));
   const gruppen = [];
   for (const z of zeilen) {

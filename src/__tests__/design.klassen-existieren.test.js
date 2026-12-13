@@ -79,7 +79,7 @@ const STYLE_MA = lesen("src/modules/ma-profil/profilStil.js") + lesen("src/modul
   // Z1 (13.12) : trois feuilles posées à l'exécution, donc absentes de `css` — kf-lexoffice-1212.css (import de LeitstandLexoffice.jsx:21 et
   // LexofficeVerweis.jsx:9), lnPostfachDesign1212.css (import de LnEingangTafel.jsx:45, racine `ln-p1212`), et la feuille `zrg-*` du Regler
   // (const CSS de ReglerSeite.jsx, posée en <style> ; KettenZiele.jsx n'est rendu que dans ReglerSeite.jsx:212). Une classe qu'elles ne définissent pas reste rouge.
-  + lesen("src/modules/kraftstoff/kf-lexoffice-1212.css") + lesen("src/modules/ln/lnPostfachDesign1212.css") + lesen("src/modules/zwillingRegler/etape7/ReglerSeite.jsx");   // B1+B5 (29.11) : importée par BelegAblehnen/BelegTeilannahme · M9 (29.11) : erfahrungWahl.css, importée par ErfahrungAbschnitt.jsx
+  + lesen("src/modules/kraftstoff/kf-lexoffice-1212.css") + lesen("src/modules/ln/lnPostfachDesign1212.css") + lesen("src/modules/zwillingRegler/etape7/ReglerSeite.jsx") + lesen("src/modules/zwillingRegler/premium/stil.js") + lesen("src/modules/zwillingRegler/reglerPremium/stil.js");   // HOTFIX 3 (13.12) : feuilles premium `zp-*`/`zr-*`, posées en <style> par PremiumStil et ReglerHuelle   // B1+B5 (29.11) : importée par BelegAblehnen/BelegTeilannahme · M9 (29.11) : erfahrungWahl.css, importée par ErfahrungAbschnitt.jsx
 
 
 function jsx(dir) {

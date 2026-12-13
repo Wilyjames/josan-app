@@ -35,8 +35,8 @@ export function UebersichtPremium({ daten }) {
         <Kennzahl label="Eigene Fristen" wert={u.fristen} fuss={tt("je Profil eingestellt")} ton="nacht" />
       </ul>
       <section className="zp-karte" aria-label={tt("Profile")}>
-        <Teil auge="Profile" titel={tt("Wer trägt, wer vertritt")}
-          rechts={<Filter label="Filter" wert={filter} setzen={setFilter} optionen={[["alle", "Alle", u.profile], ["abwesend", "Heute abwesend", u.abwesend], ["ohne", "Ohne Vertretung", u.ohneVertretung]]} />} />
+        <Teil auge="Profile" titel={tt("Wer trägt, wer vertritt")} />
+        <Filter label="Filter" wert={filter} setzen={setFilter} optionen={[["alle", "Alle", u.profile], ["abwesend", "Heute abwesend", u.abwesend], ["ohne", "Ohne Vertretung", u.ohneVertretung]]} />
         {zeilen.length ? (
           <ul className="zp-tabelle">
             <li data-kopf="" className="zr-ue-kopf"><span>{tt("Profil")}</span><span>{tt("Konten")}</span><span>{tt("Vertretung")}</span><span>{tt("Fristen")}</span><span>{tt("Zeilen und Stufen")}</span></li>
@@ -47,7 +47,7 @@ export function UebersichtPremium({ daten }) {
                 <li key={x.profil} className="zr-ue-zeile" data-matrix={x.profil} {...(x.abwesend ? { "data-abwesend": "" } : {})}>
                   <span className="zr-ue-profil"><b>{tt(profilName(x.profil))}</b>{x.abwesend ? <small><Marke ton="warn">{tt("heute abwesend")}</Marke></small> : null}</span>
                   <span><span className="zr-schmal-label">{tt("Konten")} </span><b>{x.konten}</b></span>
-                  <span className="zr-ue-vertretung">{x.vertretung ? <><span className="zr-schmal-label">{tt("Vertretung")}: </span>{tt(profilName(x.vertretung))}</> : <Marke ton="leer">{tt("keine Vertretung")}</Marke>}</span>
+                  <span className="zr-ue-vertretung">{x.vertretung ? <><span className="zr-schmal-label">{tt("Vertretung")}: </span>{tt(profilName(x.vertretung))}</> : <span className="zp-leise" title={tt("keine Vertretung")}><span className="zr-schmal-label">{tt("Vertretung")}: </span>—</span>}</span>
                   <span><span className="zr-schmal-label">{tt("Fristen")} </span><b>{x.fristen}</b></span>
                   <span className="zr-ue-zeilen">
                     <span><span>{Object.entries(st).map(([s, n]) => `${tt("Stufe")} ${s}: ${n}`).join(" · ") || tt("keine Stufen")}</span><b>{x.zeilen} {tt("Zeilen")}</b></span>
@@ -92,7 +92,7 @@ export function VerlaufPremium({ liste = [], ziele = [], heute = null }) {
                     <li key={`${z.am}:${i}`} className="zr-ereignis" data-art={z.art}>
                       <div>
                         <b>{tt(z.titel)}{z.was ? ` · ${tt(z.was)}` : ""}</b>
-                        <span className="zr-wechsel"><s>{tt(z.vorherText)}</s><span aria-hidden="true">→</span><b>{tt(z.nachherText)}</b></span>
+                        {z.wechsel ? <span className="zr-wechsel">{z.neu ? <span className="zp-leise">{tt("neu")}:</span> : <><s>{tt(z.vorherText)}</s><span aria-hidden="true">→</span></>}<b>{tt(z.nachherText)}</b></span> : null}
                         <small>{tt(profilName(z.von_profil))}{z.grund ? ` · „${z.grund}“` : ""}</small>
                       </div>
                       <time dateTime={z.am}>{z.uhr} {tt("Uhr")}</time>

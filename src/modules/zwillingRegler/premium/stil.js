@@ -92,7 +92,7 @@ export const PREMIUM_CSS = `
 .zp-reihe[data-ende]{justify-content:flex-end}
 @media(pointer:coarse){.zp-knopf{min-height:44px}}
 
-/* — FILTRES (contrôle segmenté, jamais de <select>) et RECHERCHE — */
+/* — FILTRES (contrôle segmenté, jamais de liste déroulante) et RECHERCHE — */
 .zp-filter{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:4px;border-radius:14px;background:var(--tbd-line-weich);width:max-content;max-width:100%}
 .zp-filter button{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 var(--tbd-s3);border:0;border-radius:10px;background:transparent;color:var(--tbd-body);font:inherit;font-size:var(--tbd-t-sm);font-weight:600;cursor:pointer;white-space:nowrap}
 .zp-filter button small{font-size:var(--tbd-t-xs);font-weight:650;color:var(--tbd-muted)}
@@ -141,7 +141,7 @@ export const PREMIUM_CSS = `
 .zp-leiter>li{display:flex;min-width:0}
 .zp-stufe{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:2px;width:100%;min-height:44px;padding:6px 8px;border:1px solid var(--tbd-line-weich);border-radius:10px;background:var(--tbd-bg);color:var(--tbd-muted);font:inherit;font-size:var(--tbd-t-xs);font-weight:650;text-align:left;cursor:default}
 .zp-stufe b{font-size:var(--tbd-t-sm);font-weight:800;line-height:1}
-.zp-stufe span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.zp-stufe span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--fs-xxs);font-weight:650;letter-spacing:-.01em}
 .zp-stufe[data-zustand=erreicht]{border-color:transparent;background:color-mix(in oklab,var(--tbd-ink) 82%,var(--tbd-card));color:var(--tbd-card)}
 .zp-stufe[data-zustand=aktuell]{border-color:transparent;background:var(--tbd-ink);color:var(--tbd-card);box-shadow:0 0 0 3px color-mix(in oklab,var(--tbd-gold) 55%,transparent)}
 .zp-stufe[data-zustand=naechste]{border:1px dashed var(--tbd-gold);background:var(--tbd-gold-blass);color:var(--tbd-gold-tief)}

@@ -67,8 +67,11 @@ export const lesen = (darf = true, leer = false) => ({
 export function vorschau(art, eingaben) {
   if (art === "frist") {
     const f = (eingaben && eingaben.fristen) || [];
-    const sp = Math.max(0, 5 - f.length * 3);
-    return { modelle: [{ modell: "abwesenheit_ersatz", heute: rj(42, 5), simuliert: rj(42, sp) }] };
+    const m = (f[0] && f[0].modell) || "abwesenheit_ersatz";
+    const z = ZIELE.find((x) => x.modell === m) || AKTIV[0];
+    const v = (detail(m).parameter || []).flatMap((p) => (p.varianten || []).filter((x) => f.some((g) => g.nr === p.nr && g.wert === x.wert)).map((x) => x.rejeu));
+    const sp = v.length ? Math.min(...v.map((x) => x.spaet)) : z.ist.spaet;
+    return { modelle: [{ modell: m, heute: z.ist, simuliert: rj(z.ist.anzahl, sp) }] };
   }
   const abw = (eingaben && eingaben.abwesend) || [];
   const vt = (eingaben && eingaben.vertretung) || {};

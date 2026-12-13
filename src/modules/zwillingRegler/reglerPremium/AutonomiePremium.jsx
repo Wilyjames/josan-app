@@ -4,7 +4,7 @@
 //   · Chaque ligne : une ÉCHELLE de 5 marches lisible (atteint / actuel / suivante / verrouillé) et, en clair, ce qui manque
 //     pour monter d'un niveau (règles du serveur : 3 = ≥ 10 exécutions, ≤ 10 % corrigées ; 4 = ≥ 30, ≤ 5 %, aucune erreur).
 //   · La Geschäftsführung règle en touchant une marche ; les mêmes refus qu'aujourd'hui (5, au-dessus de la limite, sans
-//     historique : jamais cliquables). Filtres segmentés et recherche ; aucun <select>.
+//     historique : jamais cliquables). Filtres segmentés et recherche ; aucune liste déroulante.
 // ============================================================
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
