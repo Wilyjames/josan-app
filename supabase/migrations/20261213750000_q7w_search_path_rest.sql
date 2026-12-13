@@ -1,13 +1,15 @@
 -- =============================================================================
--- 20261213720500 · Q7w — CONTRE-AUDIT : search_path VIDE pour les onze fonctions SECURITY DEFINER du 13.12 qui gardaient
+-- 20261213750000 · Q7w — CONTRE-AUDIT : search_path VIDE pour les onze fonctions SECURITY DEFINER du 13.12 qui gardaient
 -- « public, pg_temp » (balayage de TOUTES les migrations du jour, pas seulement des branches : t6, 13.12.2026).
 -- Banc : src/__tests__/q7-securite-1213/q7w-search-path-rest-pglite.test.js. Rapport : docs/z1-rapports/q7-securite-1213.md.
--- Inverse : supabase/rollback/20261213720500_q7w_search_path_rest_inverse.sql (rend « public, pg_temp »).
+-- Inverse : supabase/rollback/20261213750000_q7w_search_path_rest_inverse.sql (rend « public, pg_temp »).
 --
 -- Mêmes règles que 720000 : chaque corps nomme déjà ses objets par leur schéma (vérifié au catalogue : aucune table ni
 -- fonction publique non qualifiée), le banc exécute les fonctions sous le réglage vide. Corps, droits, entrées et sorties :
 -- inchangés. Aucune clé, aucune donnée touchée. Une fonction absente de l'arbre (branche non fusionnée) : rien n'est fait.
 -- Aucune migration postérieure du jour ne re-pose ces fonctions (vérifié sur l'arbre fusionné).
+-- Numéro 750000 (Z1) : postérieur à TOUTES les migrations des branches z1/* (730000…740200, 731400). Un `alter function … set
+-- search_path` ne remplace aucun corps : chaque fonction garde son DERNIER corps de l'arbre fusionné, quel qu'il soit.
 -- =============================================================================
 do $q7w$
 declare

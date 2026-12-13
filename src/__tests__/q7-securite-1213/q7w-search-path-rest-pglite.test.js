@@ -1,5 +1,5 @@
 // ============================================================
-//  Q7w · 20261213720500 — les onze fonctions SECURITY DEFINER du 13.12 restées en « public, pg_temp » passent au
+//  Q7w · 20261213750000 — les onze fonctions SECURITY DEFINER du 13.12 restées en « public, pg_temp » passent au
 //  search_path vide. ① chacune présente tourne avec search_path vide, corps et droits inchangés ; ② aucune fonction
 //  SECURITY DEFINER touchée par une migration du 13.12 ne garde un search_path non vide (balayage de TOUTES les
 //  migrations du jour, plus seulement des branches) ; ③ l'inverse rend « public, pg_temp », puis la migration réappliquée.
@@ -11,7 +11,7 @@ import fs from "node:fs";
 import { q7Welt } from "./_q7.js";
 import { MIG, objekteDerMigration, funktionUrteil } from "./_q7-migaudit.js";
 
-const NEU = "20261213720500_q7w_search_path_rest.sql";
+const NEU = "20261213750000_q7w_search_path_rest.sql";
 const SIGS = ["arbzg_regelung_setzen(boolean)", "tankbeleg_einreichen(uuid,uuid,numeric,numeric,text)", "konto_gueltig_sperre_nachziehen()",
   "sicherung_tabellen_schreiben_schlank(uuid)", "sicherung_schlank_rotieren(date,integer,integer)", "sicherung_taeglich(date)",
   "wiederherstellung_tabellen(uuid,boolean)", "dokument_sperrregel()", "app_state_datei_waisen_berechnen()", "kv_zeilen_lesen(text[])",
