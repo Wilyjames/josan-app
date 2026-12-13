@@ -101,8 +101,11 @@ describe("③ l'aperçu Urlaub (raccord 7)", () => {
     expect(hier).toContain("Was diese Entscheidung bewirkt");
     an(Q2_SCHALTER);
     const x = r(h(ImpaktVorschau, P));
-    expect(x.startsWith(hier)).toBe(true);
-    expect(x.slice(hier.length)).toMatch(/^<section class="zae" data-anker="zwilling.abwesenheit-ersatz"/);
+    const karte = x.slice(0, x.indexOf('<section class="zae"'));   // la carte AN porte aussi la 3e option (ligne 89) : sans elle, celle d'hier
+    expect(hier).not.toContain("zwilling.abwesenheit-ersatz");
+    expect((karte.match(/class="ziv-o"/g) || []).length).toBe(3);   // Genehmigen, Ablehnen, In Prüfung lassen (ligne 89)
+    expect(karte).toContain("Was diese Entscheidung bewirkt");
+    expect(x.slice(karte.length)).toMatch(/^<section class="zae" data-anker="zwilling.abwesenheit-ersatz"/);
     expect(x).toContain("15.12. · Baustelle Nord · Gleis 3");
   });
   it("aucune Schicht dans la période : rien de plus", () => {
