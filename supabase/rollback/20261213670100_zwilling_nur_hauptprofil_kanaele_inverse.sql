@@ -1,5 +1,5 @@
 -- =============================================================================
--- INVERSE de 20261213670100_zwilling_nur_hauptprofil_kanaele : le corps d'hier (20261029180800), mot pour mot.
+-- INVERSE de 20261213670100_zwilling_nur_hauptprofil_kanaele : le corps d'hier (20261111423130, garde S-KOMM-10 comprise), mot pour mot.
 -- Rien d'effacé.
 -- =============================================================================
 
@@ -26,4 +26,6 @@ as $$
     union all
     select 'global'
   ) s
+  -- S-KOMM-10 (interrupteur komm:konto_inaktiv_zu) : un compte désactivé n'a plus de canal
+  where not (public.komm_schalter_an('komm:konto_inaktiv_zu') and not public.komm_konto_aktiv())
 $$;
