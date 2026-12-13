@@ -41,6 +41,7 @@ existants du module. La matrice complète par compte est produite par le banc (`
 | `zwilling_*` (fakten, ereignis, katalog, regler, soll, szenario, autonomie, verteilung, vertretung, meine_ablaeufe, ablauf_kontrolle) | 26 | la file serveur du Zwilling et ses réglages | 15 Büro (« Nur für das Büro » pour MA/inactif/sans profil) ; réglages : GF + Administrator |
 | `josan_*` | 7 | mémoire de l'assistant (Verlauf, Favoriten, Wachen), avis « hilfreich » | le titulaire du compte (clé `josan.gedaechtnis` / `josan.lernen`) |
 | `kv_zeilen_*`, `app_state_eigen_*` | 39 | lecture/écriture par ligne et « en part » du stockage partagé | tous les comptes connectés, chaque clé selon sa règle de part (sans part : 42501 nommé) |
+| `smart_relais_*` (stellen, beantworten, lage) | 3 | le Relais (« Staffelstab ») : la question relayée rangée côté serveur jusqu'à la réponse ; la Lage du profil cible | RESULTAT_RELAIS |
 | `push_*` | 7 | abonnement push, essai, couverture | comptes actifs (service inconnu : 22023 nommé) |
 
 Fonctions appelées seulement par le cron (non exécutables par `authenticated`) et jouées par le banc ④ :

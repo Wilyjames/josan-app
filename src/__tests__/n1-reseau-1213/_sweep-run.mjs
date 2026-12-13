@@ -4,7 +4,7 @@
 // SQLSTATE, le début du message et la durée. DONNÉES INVENTÉES.
 import { KONTEN } from "../m2-s-droits/_welt.js";
 
-export const NETZ_MUSTER = "^(netz_|glocke|waechter|relais|tagesbericht_|ablauf|benachrichtig|notif|zwilling_|josan_|kv_zeilen|app_state_eigen|push_)";
+export const NETZ_MUSTER = "^(netz_|glocke|waechter|relais|smart_relais|tagesbericht_|ablauf|benachrichtig|notif|zwilling_|josan_|kv_zeilen|app_state_eigen|push_)";   // smart_relais : le Relais (staffelstab)
 export const KONTO_LISTE = [...Object.keys(KONTEN), "anon"];
 
 const LEER = { text: "", jsonb: "{}", json: "{}", date: "2026-12-13", uuid: "00000000-0000-4000-8000-00000000abcd",
@@ -78,7 +78,7 @@ export function alleSchalter(migrationsTexte) {
   for (const m of text.matchAll(/->> *'([a-z_]+[:.][a-z0-9_:.]+)' *\)? *(?:=|in) *\(? *'([a-z_]+)'/g)) if (!(m[1] in o) && m[2] !== "aus") o[m[1]] = m[2];
   for (const m of text.matchAll(/'((?:netz|tagesbericht|zwilling|josan|glocke|waechter|push|ablauf|relais|kette|ketten|komm|bestaetigung|smart):[a-z0-9_]+)'/g)) if (!(m[1] in o)) o[m[1]] = "an";
   for (const m of text.matchAll(/(?:netz_motor_schalter|app_state_schalter_an|komm_schalter_an)\('([a-z_]+[:.][a-z0-9_:.]+)'/g)) if (!(m[1] in o)) o[m[1]] = "an";
-  o["josan.gedaechtnis"] = "ein"; o["josan.lernen"] = "ein";
+  o["josan.gedaechtnis"] = "ein"; o["josan.lernen"] = "ein"; o["smart.staffelstab_lage"] = "ein";
   for (const k of VERBOTEN) delete o[k];
   return o;
 }
