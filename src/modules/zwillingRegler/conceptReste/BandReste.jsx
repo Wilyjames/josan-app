@@ -8,6 +8,7 @@
 //  Styles propres (préfixe zcr-), jetons de l'app, clair et sombre, 390 à 1440 px.
 // ============================================================
 import { useEffect, useMemo, useState } from "react";
+import { StoerungMelden } from "./ReglerReste.jsx";
 import { tt } from "../../../i18n.js";
 import { warumLebendig, zeitDe } from "./warum.js";
 import { fadenObjekte, objektFaden, FADEN_ART } from "./faden.js";
@@ -162,6 +163,7 @@ export function FadenKnoepfe({ e, schutz = null, schichten = null, faelle = null
         </button>
       ))}
       {offen ? <ObjektFadenPanel faden={faden} go={go} /> : null}
+      {offen === "schicht" ? <StoerungMelden e={{ sid: e.sid, fahrzeug: e.fahrzeug }} schutz={schutz} /> : null}
     </div>
   );
 }
