@@ -19,6 +19,7 @@
 // ============================================================
 import { PROFIL_REGELKREISE, STUNDEN_JE_FALL } from "../etape4/profilRegelkreis.js";
 import { faktTrifft } from "../stundenKette.js"; import { wahrheitAn } from "../kettePremium/wahrheit.js";   // ligne 44 (HF1)
+import { messungAn } from "../messung/schalter.js";   // MESURE · ligne 49
 import { q1KonzeptAn, nachEngpass } from "../q1Konzept/q1Konzept.js";   // Q1 #47 (zwilling:q1_konzept_1213) : le goulot d'abord ; AUS : rien
 import { extraZiele, messungZiel, messungFaelle, quelleZeile, nochKeineMessung, offeneGesten, MESSUNG_SCHWELLEN } from "../messung/ziele.js";   // MESURE (13.12) : clé zwilling:messung_alles_1213, seulement si ctx.messung
 
@@ -182,7 +183,7 @@ export function planFrist(fall, einsaetze = [], heute = "") {
 export function stundenVoll(fall, einsaetze) {
   const echt = Number(fall && fall.stunden);
   if (Number.isFinite(echt) && echt >= 0 && fall.stunden !== null && fall.stunden !== "") return { h: echt, art: "gemessen" };
-  if (wahrheitAn()) {
+  if (wahrheitAn() || messungAn()) {   // MESURE · ligne 49 : sous la clé messung aussi — la même mesure que le Kompass / Radar / bande (effekt.js)
     // ligne 44 (HF1, fix:stundenkette_wahrheit_1213) : une seule unité — les heures des Schichten que le fait nomme, lues
     //   comme la chaîne les lit (faktTrifft : sid, chantier + jour, betroffen, personne) ; aucune Schicht nommée → pas
     //   d'heures (« Std. unbekannt »), jamais le forfait de 8 h mélangé aux heures mesurées.

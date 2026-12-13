@@ -14,6 +14,8 @@
 //  Chaque heure n'est comptée qu'une fois par fait. Pur : ni React, ni réseau.
 // ============================================================
 import { gleicherName, clean } from "../../../lib/format.js";
+import { faktTrifft } from "../stundenKette.js";   // MESURE · ligne 49 : le lecteur de la chaîne (HF1)
+import { messungAn } from "../messung/schalter.js";
 
 const txt = (v) => clean(v == null ? "" : String(v));
 const R1 = (x) => Math.round(x * 10) / 10;
@@ -47,12 +49,25 @@ export function schichtenDesFakts(e, schichten = [], { heute = "" } = {}) {
   return treffer.filter((s) => (seen.has(s.id) ? false : (seen.add(s.id), true)));
 }
 
+/**
+ * MESURE · ligne 49 (clé zwilling:messung_alles_1213) — « trois actions triées par heures débloquées » : le Leitstand
+ * (leitstand/ziele.js#stundenVoll, HF1 ligne 44) et le Kompass / Radar / bande (ce fichier) mesuraient les heures d'un même
+ * fait de deux façons. Sous la clé : UN lecteur, celui de la chaîne — `faktTrifft` (sid, chantier + jour, betroffen,
+ * personne) sur les Schichten planifiées ; chaque Schicht comptée une fois. Le fait qui porte ses heures garde les siennes.
+ */
+function schichtenNachKette(e, schichten = []) {
+  if (!e || !Array.isArray(schichten)) return [];
+  const seen = new Set();
+  return schichten.filter((s) => s && s.geplant && faktTrifft(e, { ...s, e: { name: s.name } }, true))
+    .filter((s) => (seen.has(s.id) ? false : (seen.add(s.id), true)));
+}
+
 /** Les heures en jeu d'un fait : { h, quelle: "fakt"|"plan", schichten } ou null (inconnues). */
 export function stundenFuerFakt(e, schichten = [], opt = {}) {
   if (!e) return null;
   const eigen = zahl(e.stunden);
   if (eigen != null && eigen >= 0) return { h: R1(eigen), quelle: "fakt", schichten: null };
-  const t = schichtenDesFakts(e, schichten, opt);
+  const t = messungAn() ? schichtenNachKette(e, schichten) : schichtenDesFakts(e, schichten, opt);
   if (!t.length) return null;
   return { h: R1(t.reduce((a, s) => a + (s.stunden || 0), 0)), quelle: "plan", schichten: t.length };
 }

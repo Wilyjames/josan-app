@@ -38,5 +38,14 @@ export function heldSatz(r) {
   const basis = k.glieder[0] && k.glieder[0].gemessen ? k.glieder[0].wirksam : null;
   const eng = k.engpass ? k.glieder[k.engpass - 1] : null;
   if (basis == null) return { art: "leer", basis: null, luecke: null, eng: null };
+  // ligne 44 (fix:stundenkette_wahrheit_1213, repris par MESURE) : ce qui est encore offen au dernier maillon mesuré n'est pas
+  // « arrivé » — le chiffre du héros = la part PROUVÉE au bout de la chaîne ; « die Kette hält » ne se dit pas tant que des
+  // heures sont offen. AUS (aucun offen posé) : la phrase d'hier.
+  const gem = k.glieder.filter((g) => g.gemessen);
+  const letzte = gem.length ? gem[gem.length - 1] : null;
+  if (wahrheitAn() && letzte && letzte.offen > 0) {
+    const ende = typeof letzte.ist === "number" ? letzte.ist : Math.max(0, (letzte.wirksam || 0) - letzte.offen);
+    return { art: eng ? "engpass" : "offen", basis, luecke: k.luecke, eng, offen: letzte.offen, anteil: basis > 0 ? Math.max(0, Math.min(1, ende / basis)) : null };
+  }
   return { art: eng ? "engpass" : "ok", basis, luecke: k.luecke, eng, anteil: basis > 0 && k.luecke != null ? Math.max(0, 1 - k.luecke / basis) : null };
 }
