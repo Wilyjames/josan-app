@@ -4619,6 +4619,70 @@
       "spalte:zwilling_profilziel_soll.wert",
       "spalte:zwilling_profilziel_soll.ziel",
       "tabelle:zwilling_profilziel_soll"
+    ],
+    "20261213121300": [
+      "constraint:zwilling_profil_traeger.zwilling_profil_traeger_herkunft_check",
+      "constraint:zwilling_profil_traeger.zwilling_profil_traeger_pkey",
+      "constraint:zwilling_profil_traeger_verlauf.zwilling_profil_traeger_verlauf_pkey",
+      "funktion:zwilling_hp_konten(p_profil text)",
+      "funktion:zwilling_hp_konto_profile(p_uid uuid)",
+      "funktion:zwilling_hp_schritt_empfaenger(p_d jsonb, p_tmap jsonb, p_nr integer, p_kat text[])",
+      "funktion:zwilling_hp_schritt_profil(p_funktion_id text, p_todo jsonb)",
+      "funktion:zwilling_hp_traeger(p_profil text)",
+      "funktion:zwilling_nur_hauptprofil_an()",
+      "funktion:zwilling_profil_traeger_setzen(p_profil text, p_konten uuid[])",
+      "funktion:zwilling_traeger_lesen()",
+      "funktion:zwilling_verteil_konten(p_profil text)",
+      "funktion:zwilling_verteil_profile(p_uid uuid)",
+      "index:zwilling_profil_traeger_aktiv_idx",
+      "index:zwilling_profil_traeger_pkey",
+      "index:zwilling_profil_traeger_verlauf_pkey",
+      "koerper:zwilling_hp_konten(p_profil text)",
+      "koerper:zwilling_hp_konto_profile(p_uid uuid)",
+      "koerper:zwilling_hp_schritt_empfaenger(p_d jsonb, p_tmap jsonb, p_nr integer, p_kat text[])",
+      "koerper:zwilling_hp_schritt_profil(p_funktion_id text, p_todo jsonb)",
+      "koerper:zwilling_hp_traeger(p_profil text)",
+      "koerper:zwilling_nur_hauptprofil_an()",
+      "koerper:zwilling_profil_traeger_setzen(p_profil text, p_konten uuid[])",
+      "koerper:zwilling_traeger_lesen()",
+      "koerper:zwilling_verteil_konten(p_profil text)",
+      "koerper:zwilling_verteil_profile(p_uid uuid)",
+      "recht:zwilling_profil_traeger anon",
+      "recht:zwilling_profil_traeger authenticated",
+      "recht:zwilling_profil_traeger service_role",
+      "recht:zwilling_profil_traeger_verlauf anon",
+      "recht:zwilling_profil_traeger_verlauf authenticated",
+      "recht:zwilling_profil_traeger_verlauf service_role",
+      "spalte:zwilling_profil_traeger.entfernt_am",
+      "spalte:zwilling_profil_traeger.entfernt_von",
+      "spalte:zwilling_profil_traeger.gesetzt_am",
+      "spalte:zwilling_profil_traeger.gesetzt_von",
+      "spalte:zwilling_profil_traeger.herkunft",
+      "spalte:zwilling_profil_traeger.id",
+      "spalte:zwilling_profil_traeger.konto",
+      "spalte:zwilling_profil_traeger_verlauf.am",
+      "spalte:zwilling_profil_traeger_verlauf.id",
+      "spalte:zwilling_profil_traeger_verlauf.von_profil"
+    ],
+    "20261213121310": [
+      "spalte:zwilling_profil_traeger.profil",
+      "spalte:zwilling_profil_traeger_verlauf.nachher",
+      "spalte:zwilling_profil_traeger_verlauf.profil",
+      "spalte:zwilling_profil_traeger_verlauf.von",
+      "spalte:zwilling_profil_traeger_verlauf.vorher",
+      "tabelle:zwilling_profil_traeger",
+      "tabelle:zwilling_profil_traeger_verlauf"
+    ],
+    "20261213122000": [
+      "funktion:zwilling_alle_sinne_tx()",
+      "koerper:zwilling_alle_sinne_tx()"
+    ],
+    "20261213600200": [
+      "funktion:kraftstoff_beleg_doppel_vorpruefen(p_beleg jsonb)",
+      "koerper:kraftstoff_beleg_doppel_vorpruefen(p_beleg jsonb)"
+    ],
+    "20261213600300": [
+      "index:zwilling_autonomie_messung_katalog_am_idx"
     ]
   },
   "jamais": {
