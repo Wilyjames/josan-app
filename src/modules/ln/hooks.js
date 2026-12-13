@@ -5,7 +5,7 @@
 //  pour que l'état React legacy (lnState) relise state:ln — la clé v1
 //  garde ainsi UN seul contenu, partagé par la vue v1 et le module.
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react"; import { lnPapierMehrfachAblegen, lnPapierMehrfachText } from "../../lib/lnPapierMehrfach.js"; import { ablageZiele as ablageZieleP3, lnPlanMarkeSetzen as lnPlanMarkeP3 } from "../dateien/logic.js";   // HOTFIX LN-PAPIER phase 3 (ligne neutre : fichier cité par numéro de ligne)
+import { useEffect, useMemo, useRef, useState } from "react"; import { bandKontextSetzen } from "../zwillingRegler/verhalten/bandKontext.js"; /* Z1 F5b Fähigkeit 9 (13.12) */ import { lnPapierMehrfachAblegen, lnPapierMehrfachText } from "../../lib/lnPapierMehrfach.js"; import { ablageZiele as ablageZieleP3, lnPlanMarkeSetzen as lnPlanMarkeP3 } from "../dateien/logic.js";   // HOTFIX LN-PAPIER phase 3 (ligne neutre : fichier cité par numéro de ligne)
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js"; import { lnAusgabeRueckgabe } from "./ausgabeRueckgabe.js";
 import { prepFile, saveFile } from "../../lib/files.js"; import { lnPapierDatei, lnPapierErhaltenDarf, lnFotosAlsPdf } from "../../lib/lnPapier.js"; /* 23.10.2026 · Wortlaut « uniquement et exclusivement en pdf » : un ecran n'est pas une garde, et ce hook est l'etage que TOUT appelant du module traverse avant le magasin */ import { nurPdfPruefen } from "../../lib/dokument/nurPdf.js";
@@ -228,7 +228,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       weeks: (data && data.weeks) || [] };
   }, [lnState, setLnState, updateWeek, msgs, setMsgs, akteur, sd, wi, data]);
 
-  return useMemo(() => {
+  const ergebnis = useMemo(() => {   // Z1 F5b Fähigkeit 9 (13.12) : rendu après le relais de la bande (fin du hook)
     const sakraId = (name) => { const m = maByName(ref.current.sd || { mitarbeiter: [] }, name); return m ? m.id : null; };
     const sakraSprache = (name) => { const m = maByName(ref.current.sd || { mitarbeiter: [] }, name); return (m && m.sprache) || "de"; };
     const sync = (ln) => { if (ref.current.setLnState) ref.current.setLnState(ln); };
@@ -1350,7 +1350,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
     // `alleWochenListe` (S154-4) : la liste de TOUTES les semaines, que le
     // panneau du §8.1 lit pour le Mehrerlöspotenzial.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [liste, alleWochenListe, boxen, ausgabeRueckgabe, qualitaet, tankbelege, verlaufQ.data, verlaufQ.isLoading, abgleich, rechnungFremdeWochen, rechnreg, data]);
+  }, [liste, alleWochenListe, boxen, ausgabeRueckgabe, qualitaet, tankbelege, verlaufQ.data, verlaufQ.isLoading, abgleich, rechnungFremdeWochen, rechnreg, data]); useEffect(() => bandKontextSetzen("ln", "ln_fehlt", (fakt) => { const bs = String((fakt && fakt.baustelle) || "").trim().toLowerCase(); if (!bs || !Array.isArray(ergebnis.boxen)) return null; const offen = (box) => (ergebnis.anfragen || []).some((a) => a && a.key === box.key && a.status === "offen"); const treffer = ergebnis.boxen.filter((b) => b && b.needsLn && !(b.tage || []).some((t) => t && ["eingereicht", "abgelehnt"].includes(t.lnStatus)) && String(b.title || "").trim().toLowerCase() === bs && (!fakt.tag || (b.tage || []).some((t) => t && t.dd && isoDay(t.dd) === fakt.tag))); if (treffer.length !== 1 || offen(treffer[0])) return null; const box = treffer[0]; return { box, offen: () => offen(box), anfordern: () => ergebnis.lnAnfordern(box) }; }), [ergebnis]); return ergebnis;   /* Z1 F5b Fähigkeit 9 (13.12) : la box du fait ln_fehlt pour la bande (verhalten/bandKontext.js) — la box que l'écran Zeitraum montre (même Baustelle, le jour du fait dans la box, une seule, sans demande ouverte) et la porte du bouton « LN anfordern » ; clé zwilling:band_handeln_1213 AUS : rien ne la lit */
 }
 
 // ============================================================

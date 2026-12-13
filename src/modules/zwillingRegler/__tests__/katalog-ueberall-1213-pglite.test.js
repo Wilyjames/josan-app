@@ -130,14 +130,14 @@ describe("① ② le fichier, les rattachements, le catalogue intact", () => {
     // de 110000 ne connaît pas. Rejouer 110000 SEULE sur l'arbre entier n'est donc plus un état atteignable ; on rejoue
     // l'arbre DANS L'ORDRE à partir de 110000 : la ligne de bande est mise de côté (banc seulement), 110000 rejouée,
     // puis 740400 rejouée la rend. Les comptes d'hier restent exigés à l'identique, et la ligne de bande revient.
-    const band = await H.q("select art, element, katalog_id, sicher, notiz from public.zwilling_anker where art = 'band'");
-    expect(band).toHaveLength(1);
+    const band = await H.q("select art, element, katalog_id, sicher, notiz from public.zwilling_anker where art = 'band' order by element");
+    expect(band).toHaveLength(2);   // 740400 (ln_unterschrift_fehlt) et 740500 (ln_fehlt)
     await H.q("delete from public.zwilling_anker where art = 'band'");
     await W.exec(MIG);
     expect(await arten()).toMatchObject({ regel: 46, modell: 53, kette: 36, glocke: 133 + HF2_Q1_9.length, ereignis: 7 });
     expect(await rattachements(H)).toEqual(ERWARTET);
-    await W.exec(fs.readFileSync(path.join(process.cwd(), "supabase/migrations/20261213740400_zwilling_band_eine_hand.sql"), "utf8"));
-    expect(await H.q("select art, element, katalog_id, sicher, notiz from public.zwilling_anker where art = 'band'")).toEqual(band);
+    for (const f of ["20261213740400_zwilling_band_eine_hand.sql", "20261213740500_zwilling_band_ln_anfordern.sql"]) await W.exec(fs.readFileSync(path.join(process.cwd(), "supabase/migrations", f), "utf8"));
+    expect(await H.q("select art, element, katalog_id, sicher, notiz from public.zwilling_anker where art = 'band' order by element")).toEqual(band);
     expect(await kat()).toEqual({ n: 1535, i: 91, g: 0 });
   });
   it("TÉMOIN (HF2 Q1 #9) : une 38e ligne — nommée « HF2 Q1 #9 » ou non — casse le compte ; les 37 seules le tiennent", async () => {
