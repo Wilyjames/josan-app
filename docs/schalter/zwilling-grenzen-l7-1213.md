@@ -2,7 +2,8 @@
 
 **Clé** : `read_from["zwilling:grenzen_l7_1213"] = "an"` (AUS par défaut). Z1, L7 (13.12.2026) — les limites encore ouvertes
 du concept (rapport de C, points 5, 6 et 7) levées **sans toucher la paie**. Clé lue côté client ET par la migration
-`20261213731200_q2_frist_rejeu.sql` (corrigée sur place : non posée en prod, pose 2) → entrée dans `ETAT-CIBLE.json`.
+`20261213760000_l7_frist_rejeu.sql` (migration neuve, pose 3 : 731200 est posée avec la pose 2 dans sa version d'avant L7 ;
+les deux fonctions y sont redéfinies à l'identique de L7) → entrée dans `ETAT-CIBLE.json`.
 
 **AUS** (absente, ≠ « an », carte illisible) : comportement d'hier, identique (prouvé par les bancs `l7-grenzen-1213*`,
 `q2-frist-rejeu-1213*`, `was-waere-ueberall-1213`).
@@ -27,5 +28,5 @@ seulement, comme MESURE (630900) et Q6 (640600) le font déjà.
 **Matrice des capacités** (`verhalten/faehigkeiten.js`, pure, sans clé) : décrit l'état AUS (56/63) ; clé AN, la bande joue
 « Was wäre » sur 59/63 écrans (les 4 Lohn restent hors, par garde).
 
-**Rollback** : clé AUS. Serveur : `supabase/rollback/20261213731200_q2_frist_rejeu_inverse.sql` (retire les deux fonctions,
-n'efface aucune donnée).
+**Rollback** : clé AUS. Serveur : `supabase/rollback/20261213760000_l7_frist_rejeu_inverse.sql` (remet les deux fonctions
+dans leur corps de 731200, n'efface aucune donnée).

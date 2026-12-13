@@ -3370,8 +3370,8 @@
    "prod": null,
    "staging": null,
    "fiche": "docs/schalter/zwilling-grenzen-l7-1213.md",
-   "migration": "20261213731200_q2_frist_rejeu.sql",
-   "bemerkung": "13.12 (Z1 L7) : garde lue par 20261213731200_q2_frist_rejeu.sql (correction sur place, non posée en prod) ; null = clé absente = AUS. Non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici.",
+   "migration": "20261213760000_l7_frist_rejeu.sql",
+   "bemerkung": "13.12 (Z1 L7) : garde lue par 20261213760000_l7_frist_rejeu.sql (migration neuve : 731200 est posée avec la pose 2, corps d'avant L7) ; null = clé absente = AUS. Non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici.",
    "valeur_ein": "an"
   },
   {

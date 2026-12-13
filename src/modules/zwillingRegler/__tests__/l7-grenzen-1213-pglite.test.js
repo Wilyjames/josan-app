@@ -1,5 +1,6 @@
 // ============================================================
-//  Z1 · L7 (13.12.2026) — 20261213731200_q2_frist_rejeu corrigée SUR PLACE (non posée en prod), clé zwilling:grenzen_l7_1213.
+//  Z1 · L7 (13.12.2026) — migration NEUVE 20261213760000_l7_frist_rejeu (731200 est posée avec la pose 2, corps d'avant L7 ;
+//  le changement de L7 y est porté à l'identique), clé zwilling:grenzen_l7_1213.
 //   ① clé ÉTEINTE : les réponses d'hier (veraltet tage 0 sur les faits ouverts d'aujourd'hui ; vorschuss_2t « keine_daten »)
 //   ② veraltet, clé AN : les 4 dernières semaines réelles ; « spaet » = veraltet certain (letzte_am + valeur → clôture)
 //   ③ vorschuss_2t, clé AN : date de la demande et date de la décision (state:sonstige_antraege) ; jamais un montant ni
@@ -14,7 +15,7 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, KONTEN } from "../../../__tests__/m2-s-droits/_welt.js";
 
 const J = (x) => JSON.stringify(x);
-const MIGRATION = "20261213731200_q2_frist_rejeu.sql";
+const MIGRATION = "20261213760000_l7_frist_rejeu.sql";   // pose 3 : migration neuve (731200 posée avec la pose 2)
 const lies = (f) => fs.readFileSync(path.join(process.cwd(), f), "utf8");
 const MIG = lies(`supabase/migrations/${MIGRATION}`);
 const INV = lies(`supabase/rollback/${MIGRATION.replace(".sql", "_inverse.sql")}`);
