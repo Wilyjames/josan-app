@@ -331,3 +331,13 @@ export function bilanzSchluss(projekte = [], heute = "", fn = {}) {
   }
   return out.sort((a, b) => (a.urteil === "nachtrag" ? 0 : 1) - (b.urteil === "nachtrag" ? 0 : 1));
 }
+
+/** Q1 #61 : la date d'un Soll, en allemand (clé AN ; AUS : ""). Réglé ou dérivé d'un réglage : « seit TT.MM.JJJJ ». */
+export function sollDatumText(s) {
+  if (!q1KonzeptAn() || !s) return "";
+  const d = typeof s.stand === "string" ? s.stand.slice(0, 10) : "";
+  if (/^\d{4}-\d{2}-\d{2}$/.test(d)) return `seit ${d.slice(8, 10)}.${d.slice(5, 7)}.${d.slice(0, 4)}`;
+  if (s.quelle === "historie") return "heute aus dem Verlauf berechnet";
+  if (s.quelle === "start") return "Startwert, ohne Datum";
+  return "ohne Datum";
+}

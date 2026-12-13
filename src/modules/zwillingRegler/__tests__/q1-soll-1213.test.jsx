@@ -209,3 +209,27 @@ describe("⑤ #5 · l'objectif de chaque profil est sa part de l'objectif géné
     expect(r(h(ProfilZieleVollAnsicht, { drole: "einsatzleiter", r: ohne, porten: {} }))).not.toContain("zwilling.regelkreis.budget");
   });
 });
+
+describe("⑥ #61 · chaque Soll dit son origine, sa date et ce qui est atteignable", () => {
+  it("clé AN : « seit TT.MM.JJJJ » pour un Soll réglé ou dérivé d'un réglage ; Startwert / Verlauf dits sans date ; AUS : rien", async () => {
+    await lade({ [Q1]: "an" });
+    const { sollDatumText } = await import("../q1Konzept/q1Konzept.js");
+    const { sollJeGliederVoll } = await import("../leitstand/kette.js");
+    const soll = sollJeGliederVoll([{ ziel: "glied:3", wert: 0.9, einheit: "anteil", art: "ersetzt", stand: "2026-12-01T09:00:00Z" }], {}, {});
+    expect(sollDatumText(soll[3])).toBe("seit 01.12.2026");
+    expect(sollDatumText(soll[2])).toBe("Startwert, ohne Datum");
+    expect(sollDatumText({ quelle: "historie", wert: 0.9 })).toBe("heute aus dem Verlauf berechnet");
+    const { gliederZiele } = await import("../reglerPremium/modellVoll.js");
+    expect(typeof gliederZiele).toBe("function");
+    await lade({});
+    const Q = await import("../q1Konzept/q1Konzept.js");
+    expect(Q.sollDatumText(soll[3])).toBe("");
+  });
+
+  it("les deux onglets « Glieder » montrent la date à côté de l'origine (clé AN seulement)", async () => {
+    const fs = await import("node:fs");
+    const path = await import("node:path");
+    expect(fs.readFileSync(path.resolve(__dirname, "../leitstand/ReglerVoll.jsx"), "utf8")).toMatch(/t === "Soll" && sollDatumText\(s\)/);
+    expect(fs.readFileSync(path.resolve(__dirname, "../reglerPremium/GliederPremium.jsx"), "utf8")).toMatch(/g\.quelle && sollDatumText\(g\)/);
+  });
+});

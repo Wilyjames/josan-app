@@ -146,7 +146,7 @@ export function GliederTab({ daten, lesen = null, zuFrist = () => {} }) {
                   <div key={t} style={{ minWidth: 0, padding: "var(--tbd-s2) var(--tbd-s3)", border: "1px solid var(--tbd-line-weich)", borderRadius: "var(--tbd-r)", background: "var(--tbd-bg)" }}>
                     <div style={{ fontSize: "var(--tbd-t-xs)", fontWeight: 650, color: "var(--tbd-muted)" }}>{tt(t)}</div>
                     <div style={{ fontSize: "var(--tbd-t-lg)", fontWeight: 700, color: "var(--tbd-ink)", fontVariantNumeric: "tabular-nums" }}>{v}</div>
-                    <div style={{ fontSize: "var(--fs-xs)", color: "var(--tbd-muted)", overflowWrap: "anywhere" }}>{tt(u)}</div>
+                    <div style={{ fontSize: "var(--fs-xs)", color: "var(--tbd-muted)", overflowWrap: "anywhere" }}>{tt(u)}{t === "Soll" && sollDatumText(s) ? ` · ${tt(sollDatumText(s))}` : null}</div>
                   </div>
                 ))}
               </div>
@@ -250,3 +250,4 @@ export function VergleichTab({ daten, P, lesen = null }) {
     </>
   );
 }
+import { sollDatumText } from "../q1Konzept/q1Konzept.js";   // Q1 #61 (zwilling:q1_konzept_1213) : la date du Soll ; AUS : ""
