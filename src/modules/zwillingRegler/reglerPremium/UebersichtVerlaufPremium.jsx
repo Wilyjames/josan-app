@@ -50,7 +50,7 @@ export function UebersichtPremium({ daten }) {
                   <span className="zr-ue-vertretung">{x.vertretung ? <><span className="zr-schmal-label">{tt("Vertretung")}: </span>{tt(profilName(x.vertretung))}</> : <span className="zpl-leise" title={tt("keine Vertretung")}><span className="zr-schmal-label">{tt("Vertretung")}: </span>—</span>}</span>
                   <span><span className="zr-schmal-label">{tt("Fristen")} </span><b>{x.fristen}</b></span>
                   <span className="zr-ue-zeilen">
-                    <span><span>{Object.entries(st).map(([s, n]) => `${tt("Stufe")} ${s}: ${n}`).join(" · ") || tt("keine Stufen")}</span><b>{x.zeilen} {tt("Zeilen")}</b></span>
+                    <span><span>{Object.entries(st).map(([s, n]) => `${tt("Stufe")}\u00a0${s}:\u00a0${n}`).join(" · ") || tt("keine Stufen")}</span><b>{x.zeilen} {tt("Zeilen")}</b></span>
                     <span className="zr-verteilung" style={{ height: 8, width: `${Math.max(8, (Number(x.zeilen) / u.maxZeilen) * 100)}%` }} role="img" aria-label={`${x.zeilen} ${tt("Zeilen")}`}>
                       {[1, 2, 3, 4].map((n) => (st[n] ? <i key={n} className={`zr-v${n}`} style={{ width: `${(st[n] / summe) * 100}%` }} /> : null))}
                     </span>
