@@ -16,7 +16,7 @@
 // ============================================================
 /* eslint-disable react-refresh/only-export-components -- la période de deux semaines est exportée pour le banc d3-vertretung */
 import DatumFeld from "../../../components/DatumFeld.jsx";   // la date de la maison (agenten-datumfeld ③), jamais un input nu
-import { useId, useState } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { berlinTagPlus } from "../../../lib/dates.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : jamais de liste native
@@ -167,13 +167,15 @@ export function VertretungsplanAnsicht({ daten, laedt = false, fehler = null, na
 }
 
 /** Le conteneur : deux semaines à partir du lundi de la semaine choisie. */
-export default function Vertretungsplan({ heute, namen = {} }) {
+export default function Vertretungsplan({ heute, namen = {}, onLage = null }) {   // HF4 (13.12) : onLage (clé zwilling:digzw_premium_1213 ; absent : rien)
   const [anker, setAnker] = useState(heute);
   const [formular, setFormular] = useState({ profil_id: "", von: heute, bis: heute });
   const [meldung, setMeldung] = useState(null);
   const { von, bis } = planZeitraum(anker);
   const { plan, laedt, fehler } = useVertretungsplan(von, bis, { an: vertretungAnSicher() });
   const { schreiben, laeuft } = useFensterSchreiben();
+  const projiziert = useMemo(() => (onLage ? planProjizieren(plan, { heute }) : null), [onLage, plan, heute]);   // HF4
+  useEffect(() => { if (typeof onLage === "function") onLage({ daten: projiziert, heute, laedt: !!laedt, fehler: fehler ? (fehler.fehler || String(fehler)) : null, zeitraum: `${tagKurz(von)} – ${tagKurz(bis)}` }); }, [onLage, projiziert, heute, laedt, fehler, von, bis]);   // HF4
   const onEintragen = async (f) => {
     const fenster = { profil_id: f.profil_id, von: f.von || heute, bis: f.bis || f.von || heute };
     if (!(await rueckwirkendBestaetigt(fenster, heute))) return;
