@@ -234,3 +234,8 @@ Décision de Z1 sur le reste n° 1 et 2 : à fermer.
 Le banc q7b ① et ② inclut 650100 ; les quatre fonctions sont classées « Leitung seulement ».
 
 **Effet pour l'exploitation (à savoir)** : l'historique hebdomadaire n'est plus écrit par « le premier compte du bureau qui ouvre le Leitstand », mais par la première ouverture d'une chefin ou d'un master, ou par un job serveur. Il n'existe aucun job aujourd'hui, et je n'en ai pas créé. De même, les mesures d'autonomie et d'« eine Hand » ne comptent plus que les gestes de la Leitung ou du serveur.
+
+**Bancs Q7b-2** (81 fichiers : voisins Q7b et tous les bancs qui touchent ces trois écritures) :
+- 1er passage : 79/81 en UTC comme en Berlin. Rouges : `leitstand-voll-1213` ③④⑤ et `alle-sinne-1213` ①④⑥. Ils figeaient l'écriture par einsatzleiter ; ④ et ⑥ étaient rouges en cascade, puisque rien n'avait été écrit avant.
+- Correction : l'écrivain devient chefin, et chaque banc vérifie en plus qu'einsatzleiter reçoit 42501. Aucune assertion n'est retirée.
+- Après correction : les 2 fichiers passent, 19/19 tests dans les deux fuseaux. Les 79 autres étaient verts et n'ont pas changé.
