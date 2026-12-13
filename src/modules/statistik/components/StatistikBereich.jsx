@@ -16,7 +16,7 @@ import { KAT_LABEL } from "../kostenKategorien.js"; import { fahrzeugHerkunftTex
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../../data/queryClient.js"; import { mieteNichtGemessen, materialAusCache, MIETE_NICHT_GEMESSEN_TITEL, MIETE_NICHT_GEMESSEN_TEXT } from "../mieteNichtGemessen.js";   // audit 05.12 D4 (M11) : affichage seulement
-import ZentraleKopf from "../../gemeinsam/ZentraleKopf.jsx"; import { tt, activeLocale } from "../../../i18n.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";   // M3 audit-fix 08.12 (16)
+import { fehlerKlartext } from "../../../lib/fehlerKlartext.js";   /* N2 13.12 : le motif du serveur en allemand, jamais brut (« upstream timeout ») */ import ZentraleKopf from "../../gemeinsam/ZentraleKopf.jsx"; import { tt, activeLocale } from "../../../i18n.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";   // M3 audit-fix 08.12 (16)
 import { frage } from "../../../lib/frage.js";
 import { buildGeld } from "../../../lib/geld.js"; import { useLohnPforte } from "../lohnPforte.js";   // LAUF 4 · R2
 // n°108 : les Nachträge GENEHMIGT remontent chez le Statistiker — le pont.
@@ -1464,7 +1464,7 @@ export function RentabilitaetTab({ ctx, goto }) { const sortlMarke = useWurzelMa
             </>
           )}
           {ctx.rentab.ablageFehler && (
-            <div className="hint st-warnhint" role="alert">⚠️ {tt("Lohnkosten konnten nicht für die Statistik abgelegt werden — Profile ohne Lohnsätze sehen für diesen Zeitraum keinen Lohn.")} ({ctx.rentab.ablageFehler})</div>
+            <div className="hint st-warnhint" role="alert">⚠️ {tt("Lohnkosten konnten nicht für die Statistik abgelegt werden — Profile ohne Lohnsätze sehen für diesen Zeitraum keinen Lohn.")} ({fehlerKlartext(ctx.rentab.ablageFehler)})</div>
           )}
           {!!res.summe.defizitaer && (
             <div className="hint st-warnhint">⚠️ {res.summe.defizitaer} {tt("Baustelle(n) im Minus — im Reiter „Wirtschaft“ prüfen.")}</div>

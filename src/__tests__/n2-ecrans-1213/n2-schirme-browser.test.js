@@ -16,7 +16,7 @@
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs"; import path from "node:path";
-import { start, messen, urteil, KONTEN } from "./buehne.mjs";
+import { start, messen, urteil, KONTEN, maOeffnen, MA_MENU } from "./buehne.mjs";
 
 const ALLE = KONTEN.map((k) => k.drole);
 const PROFILE = (process.env.N2_PROFILE || ALLE.join(",")).split(",").filter(Boolean);
@@ -41,11 +41,12 @@ async function rundgang(drole, { breite, dunkel, panne }) {
   if (panne) K.log.panne = (pfad, m) => /^\/rest\/v1\//.test(pfad) && (m === "GET" || /\/rpc\//.test(pfad));
   const views = await p.evaluate((MA) => (MA ? [...new Set([...document.querySelectorAll('[data-anker^="ma-tab-"]')].map((b) => b.getAttribute("data-anker")))]
     : [...document.querySelectorAll("nav.side-nav [data-view]")].map((b) => b.dataset.view)), MA);
+  if (MA) views.push(...MA_MENU);
   const befund = {};
   for (const v of ["__start", ...views]) {
     K.log.konsole.length = 0; const n0 = K.log.reqs.length;
-    if (v !== "__start") await p.evaluate(([v, MA]) => { const b = document.querySelector(MA ? `[data-anker="${v}"]` : `nav.side-nav [data-view="${v}"]`); if (b) b.click(); }, [v, MA]);
-    await p.waitForTimeout(2000);
+    if (v !== "__start" && MA) await maOeffnen(p, v);
+    else if (v !== "__start") { await p.evaluate((v) => { const b = document.querySelector(`nav.side-nav [data-view="${v}"]`); if (b) b.click(); }, v); await p.waitForTimeout(2000); }
     const m = await messen(p);
     const f = urteil(m, K.log.konsole).filter((x) => !(x.startsWith("console:") && (panne || DOUBLE.some((re) => re.test(x)))));
     if (!panne) f.push(...K.log.reqs.slice(n0).filter((x) => x.st >= 400 && !DOUBLE.some((re) => re.test(x.p))).map((x) => `requête ${x.st} ${x.m} ${x.p.slice(0, 80)}`));

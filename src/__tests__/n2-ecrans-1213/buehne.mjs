@@ -39,8 +39,6 @@ export async function start({ seed } = {}) {
   async function konto(drole, { breite = 1440, hoehe = 900, dunkel = false } = {}) {
     const k = KONTEN.find((x) => x.drole === drole); const rest = new PgRest(db, nutzer);
     const ctx = await browser.newContext({ viewport: { width: breite, height: hoehe }, serviceWorkers: "block", locale: "de-DE", timezoneId: "Europe/Berlin" });
-    if (dunkel) await ctx.addInitScript(() => { const r = document.documentElement; const setz = () => { if (r.dataset.theme !== "dark") r.dataset.theme = "dark"; };
-      setz(); new MutationObserver(setz).observe(r, { attributes: true, attributeFilter: ["data-theme"] }); });
     const page = await ctx.newPage(); const log = { reqs: [], konsole: [], fremd: [], offline: false, panne: null };
     await ctx.routeWebSocket(/.*/, (ws) => { ws.onMessage((roh) => { let m; try { m = JSON.parse(String(roh)); } catch { return; } const arr = Array.isArray(m);
       const [jr, ref, topic, event, payload] = arr ? m : [m.join_ref, m.ref, m.topic, m.event, m.payload];
@@ -75,6 +73,21 @@ export async function start({ seed } = {}) {
     await page.evaluate(() => document.querySelector("form button[type=submit]").click());
     await page.waitForSelector(drole === "mitarbeiter" ? ".ma-nav, nav, [data-anker^='ma-']" : "nav.side-nav", { timeout: 90000 });
     await page.waitForTimeout(2500);
+    // Le sombre par le geste de l'utilisateur (bouton « Hell / Dunkel » de la coque, ou du profil MA) : forcer
+    // data-theme de l'extérieur ne suffit pas (mesuré : l'app repeint d'après app:ui).
+    if (dunkel) {
+      const ok = await page.evaluate(() => { if (document.documentElement.dataset.theme === "dark") return true;
+        const b = [...document.querySelectorAll('button[aria-label="Hell / Dunkel"], button[title="Hell / Dunkel"]')][0]; if (b) b.click(); return !!b; });
+      if (!ok) {   // App MA : le bouton vit dans le profil (« Auf dunkel umschalten »)
+        await maOeffnen(page, "menu:ma-avatar");
+        await page.evaluate(() => { const b = [...document.querySelectorAll("button, [role=radio], [role=tab], label, span")].find((x) => /^(Dunkel|🌙 Auf dunkel umschalten)$/.test((x.innerText || "").trim())); if (b) b.click(); });
+        await page.waitForTimeout(800);
+        await page.evaluate(() => { const h = document.querySelector('[data-anker="ma-tab-heute"], [data-anker="ma-tab-plan"]'); if (h) h.click(); });
+      }
+      await page.waitForTimeout(600);
+      log.dunkel = await page.evaluate(() => document.documentElement.dataset.theme === "dark");
+      if (!log.dunkel) log.konsole.push("BANC: le thème sombre n'a pas pu être posé");
+    }
     return { page, ctx, log, k };
   }
   return { db, konto, browser, APP, close: async () => { await browser.close(); server.close(); } };
@@ -86,6 +99,19 @@ export async function start({ seed } = {}) {
 //  Invalid Date), texte technique brut, mots anglais d'interface, champs natifs interdits (un champ natif COUVERT
 //  par le calque de la maison — DatumFeld, MonatFeld (.datum-feld), ZeitFeld (.zeit-feld) — est le composant de choix de l'app).
 // ---------------------------------------------------------------------------------------------
+/** App MA : un onglet (« ma-tab-plan ») ou une entrée du menu de tête (« menu:ma-avatar », « menu:ma-kopf-lage »). */
+export async function maOeffnen(page, v) {
+  if (v.startsWith("menu:")) {
+    await page.evaluate(() => { const m = document.querySelector('[data-anker="ma-kopf-menu"]'); if (m) m.click(); });
+    await page.waitForTimeout(900);
+    v = v.slice(5);
+  }
+  const ok = await page.evaluate((v) => { const b = document.querySelector(`[data-anker="${v}"]`); if (b) b.click(); return !!b; }, v);
+  await page.waitForTimeout(1500);
+  return ok;
+}
+export const MA_MENU = ["menu:ma-avatar", "menu:ma-kopf-lage"];
+
 export const GIFTE = /(^|[^\w-])(undefined|NaN|null|\[object Object\]|Invalid Date)(?![\w-])/;
 export const TECHNIK = /(permission denied|Failed to fetch|TypeError|ReferenceError|PGRST\d|violates|does not exist|upstream timeout|JWT|status code|\b57014\b|\b42501\b|SyntaxError|Cannot read propert)/i;
 export const ENGLISCH = /\b(Loading\.\.\.|Loading …|No data|Something went wrong|Error:|Submit|Cancel|Save changes|Not found|Try again|Unknown error|Retry)\b/;

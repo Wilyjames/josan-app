@@ -1026,7 +1026,7 @@ export function AlleAufgaben({ ko, toast, akteur, startRolle = "" }) {
           {/* Les quatre tuiles de la maison : l'étiquette en petites capitales
               AU-DESSUS, le chiffre seul sur sa ligne, la sous-ligne grise en
               dessous. Chacune POSE son filtre — au clic et au clavier. */}
-          {!aufGelesen && !ko.laedt && <div className="warnrow" role="alert" data-anker="koordination.aufgaben-nicht-gelesen">{tt("Aufgaben nicht gelesen — die Liste konnte nicht geladen werden. Die Zahlen sind nicht gemessen, nicht null.")}</div>}{/* N2 13.12 */}<div className="kpis taa-kpis">
+          {!aufGelesen && !ko.laedt && <div className="warnrow" role="alert" data-anker="koordination.aufgaben-nicht-gelesen">{tt("Aufgaben nicht gelesen — die Liste konnte nicht geladen werden. Die Zahlen sind nicht gemessen.")}</div>}{/* N2 13.12 */}<div className="kpis taa-kpis">
             {TAA_KPIS.map((k) => {
               const an = kpiAktiv(k);
               return (
