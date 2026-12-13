@@ -3283,6 +3283,26 @@
    "fiche": "docs/schalter/zwilling-concept-reste-1213.md",
    "migration": "20261213170000_zwilling_concept_reste.sql",
    "bemerkung": "13.12 (rouge-t1, couverture T12) : garde lue par 20261213170000_zwilling_concept_reste.sql, entrée ajoutée à l’état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). La migration ne s’ouvre que sur « an » ; non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "zwilling:material_objekt_1213",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/zwilling-material-objekt-1213.md",
+   "migration": "20261213730000_n4_zwilling_objekt_material.sql",
+   "bemerkung": "13.12 (rouge-t3, couverture T12) : garde lue par 20261213730000_n4_zwilling_objekt_material.sql (N4, zwilling_material_objekt_an()), entrée ajoutée à l’état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). La migration ne s’ouvre que sur « an » ; non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "zwilling:q3_konzept_1213",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/zwilling-q3-konzept-1213.md",
+   "migration": "20261213730600_q3_netz_wirkung.sql",
+   "bemerkung": "13.12 (rouge-t3, couverture T12) : garde lue par 20261213730600_q3_netz_wirkung.sql (Q3, zwilling_q3_konzept_an()), entrée ajoutée à l’état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). La migration ne s’ouvre que sur « an » ; non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici."
   }
  ]
 }
