@@ -9,6 +9,7 @@
 //   ⑦ O2 : le Vorausblick donne la Machbarkeit et la Wochenprognose Kraftstoff des semaines à venir ;
 //   ⑩ 147/169 : le plan envoyé fait relire le Fuhrpark (véhicules affectés aux besoins « Auto »), sinon « nicht gemessen ».
 //   ⑪ 167 : une Schicht relie personne, chantier, position du LV, LN et heures (drill-down de la Kette).
+//   ⑫ 138 / O6 : la Bilanz « Gerettete Stunden » mesure les heures sur les Schichten du plan, plus seulement les cas.
 // ============================================================
 import { describe, it, expect, vi, afterEach } from "vitest";
 import fs from "node:fs";
@@ -475,5 +476,59 @@ describe("⑪ 167 — une Schicht relie personne, chantier, position du LV, LN e
     expect(c).toMatch(/\{ kundenStammdaten: sd\.kundenStammdaten \}/);
     expect(c).not.toMatch(/lohn/i);
     expect(lies("src/modules/zwillingRegler/q3/schichtLv.js")).not.toMatch(/from "[^"]*lohn/i);
+  });
+});
+
+describe("⑫ 138 / O6 — la Bilanz « Gerettete Stunden » mesure les heures sur les Schichten du plan", () => {
+  const S = (id, sid, iso, stunden, name, baustelle = "Baustelle Nord") => ({ id, sid, iso, stunden, name, baustelle, geplant: true });
+  const PLAN = [S("e1", "s-1", "2026-12-08", 7.5, "Testperson A"), S("e2", "s-2", "2026-12-08", 7.5, "Testperson B"),
+    S("e3", "s-3", "2026-12-09", 8, "Testperson A", "Baustelle Süd")];
+  // quatre cas « angenommen und erledigt » : l'un porte ses heures, l'un nomme sa Schicht (sid, dans la photo), l'un nomme
+  // chantier + jour (deux Schichten), l'un ne nomme rien de mesurable.
+  const BILANZ = { angenommen: { gelesen: true, liste: [{ id: "f1", stunden: 3 }, { id: "f2" }, { id: "f3", baustelle: "Baustelle Nord", tag: "2026-12-08" }, { id: "f4" }] } };
+  const VORHER = [{ id: "f2", sid: "s-3", person: "Testperson A" }, { id: "f4", text: "ohne Bezug" }];
+
+  it("pur : la règle unique du jumeau (stundenFuerFakt) — fait, puis Schichten du plan ; sinon « nicht messbar », jamais un zéro", async () => {
+    await lade({ [Q3]: "an" });
+    const B = await import("../q3/bilanzPlan.js");
+    const g = B.gerettetMitPlan(BILANZ, VORHER, PLAN);
+    expect(g).toMatchObject({ gemessen: true, faelle: 4, mitStunden: 3, stunden: 26, ausFakt: { n: 1, h: 3 }, ausPlan: { n: 2, h: 23 }, ohne: 1, planGelesen: true });
+    expect(B.planHerkunftText(g).replace(/ /g, " ")).toBe("Gemessen: 3 Std. aus 1 Fall selbst · 23 Std. aus den Schichten des Plans (2 Fälle) · 1 Fall ohne Schicht im Plan — nicht messbar");
+    // plan non lu : la Bilanz d'hier (heures des faits seulement), dit
+    const blind = B.gerettetMitPlan(BILANZ, VORHER, null);
+    expect([blind.stunden, blind.mitStunden, blind.ohne]).toEqual([3, 1, 3]);
+    expect(B.planHerkunftText(blind)).toBe("Wochenplan nicht gelesen — nur Stunden, die die Fälle selbst tragen");
+    // la Bilanz non lue reste non mesurée ; mêmes champs que gerettet d'hier
+    const { gerettet } = await import("../r36/gedaechtnis.js");
+    expect(B.gerettetMitPlan(null, null, PLAN)).toMatchObject({ gemessen: false, faelle: null, stunden: null });
+    expect(Object.keys(gerettet(BILANZ, VORHER)).every((k) => k in g)).toBe(true);
+    expect(gerettet(BILANZ, VORHER).stunden).toBe(3);   // hier : un seul cas portait ses heures
+  });
+
+  it("AUS : la carte d'hier au caractère près, aucune lecture ; AN : les heures du plan et leur origine", async () => {
+    await lade({ "zwilling:raccord_36_1213": "an" });
+    let gelesen = 0;
+    const P0 = await import("../q3/BilanzPlan.jsx");
+    P0.bilanzPlanLeserSetzen(() => { gelesen += 1; return PLAN; });
+    const { default: K0 } = await import("../r36/BilanzStunden.jsx");
+    const aus = r(h(K0, { bilanz: BILANZ, vorher: VORHER }));
+    expect(aus).toContain("3 Std. gerettet (aus 1 von 4 Fällen; die übrigen ohne Stunden)");
+    expect(aus).not.toContain("zwilling.q3");
+    expect(gelesen).toBe(0);
+    await lade({ "zwilling:raccord_36_1213": "an", [Q3]: "an" });
+    const { BilanzPlanZeile } = await import("../q3/BilanzPlan.jsx");
+    const { gerettetMitPlan } = await import("../q3/bilanzPlan.js");
+    const html = r(h(BilanzPlanZeile, { g: gerettetMitPlan(BILANZ, VORHER, PLAN) })).replace(/ /g, " ");
+    expect(html).toContain("23 Std. aus den Schichten des Plans (2 Fälle)");
+    expect(r(h(BilanzPlanZeile, { g: gerettetMitPlan({ angenommen: { gelesen: true, liste: [] } }, null, PLAN) }))).toBe("");
+  });
+
+  it("l'hôte : BilanzStunden (l'import, le crochet, le calcul, la ligne) et GerettetPremium (`zusatz`, absent = hier) ; BilanzWoche intouché", () => {
+    const k = lies("src/modules/zwillingRegler/r36/BilanzStunden.jsx");
+    expect(k).toMatch(/const g = q3 && plan !== undefined \? gerettetMitPlan\(bilanz, vorher, plan\) : gerettet\(bilanz, vorher\);/);
+    expect(k).toMatch(/\{q3 \? <BilanzPlanZeile g=\{g\} \/> : null\}/);
+    expect(k).toMatch(/<GerettetPremium g=\{g\} zusatz=\{<BilanzPlanZeile g=\{g\} \/>\} \/> : <GerettetPremium g=\{g\} \/>/);   // premium : la ligne dans la carte
+    expect(lies("src/modules/zwillingRegler/premium/R36Premium.jsx")).toMatch(/export function GerettetPremium\(\{ g, zusatz = null \}\)/);
+    expect(lies("src/modules/zwillingRegler/q3/bilanzPlan.js")).toMatch(/import \{ stundenFuerFakt \} from "\.\.\/conceptReste\/effekt\.js";/);
   });
 });

@@ -83,6 +83,17 @@ chapitres 7 et 8 (organes, raccordements, grands groupes), trouvé par le contre
   `q3/schichtLv.js`, `q3/SchichtLv.jsx` ; `conceptReste/KetteReste.jsx` (l'import et une ligne). Scène :
   `zwillingRegler/__tests__/browser/concept-reste.html?t=kette&q3=1` (`&lv=0` : projets non lus).
 
+- **Ligne 138 / O6 (ch. 7, organe mémoire) — la Bilanz compte des heures mesurées, plus seulement des cas** : « Gerettete
+  Stunden » (r36, `zwilling:raccord_36_1213`) disait « nicht messbar — n Fälle » dès qu'un fait fermé ne portait pas ses
+  heures. AN : chaque cas « angenommen und erledigt » est mesuré par la règle unique du jumeau (`stundenFuerFakt`,
+  conceptReste/effekt.js — celle du drill-down et du tri par effet) : les heures du fait, sinon les heures planifiées des
+  Schichten qu'il nomme (sid, betroffen, personne, chantier + jour) ; sans Schicht trouvée, le cas reste « nicht messbar »,
+  jamais un zéro, jamais estimé. Une ligne dit l'origine (« Gemessen: x Std. aus n Fällen selbst · y Std. aus den
+  Schichten des Plans · k ohne Schicht im Plan »). Plan lu une fois par séance par `conceptPlanLesen` (même lecture que le
+  reste du concept, −2 à +4 semaines) ; non lu → la Bilanz d'hier, et c'est dit. Fichiers : `q3/bilanzPlan.js`,
+  `q3/BilanzPlan.jsx` ; `r36/BilanzStunden.jsx` (import, crochet, calcul, ligne) ; `premium/R36Premium.jsx`
+  (`GerettetPremium` accepte `zusatz`, absent = hier). Scène : `raccord36.html?v=lage&q3=1` (`&prem=1`, `&plan=0`).
+
 **Bancs** : `src/modules/zwillingRegler/__tests__/q3-konzept-1213.test.jsx`. Scènes : `zwillingRegler/__tests__/browser/raccord36.html?v=assistent&q3=1`, `raccord36.html?v=vorschlag&q3=1` (`&soll=start` : lecture tombée), `zwillingRegler/__tests__/browser/q3.html?v=mitgezogen|imvorschlag` (`&dark=1`, `&an=0`).
 Scène O2 : `zwillingRegler/etape6/__tests__/browser/vorausblick.html?s=o2`.
 Captures : `docs/z1-rapports/captures-q3k-1213/`.
