@@ -16,7 +16,7 @@ import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { sollJeGlied, frische, frischeText, SOLL_QUELLEN } from "../stundenKette.js";
 import { sollSetzen, refusText } from "../stundenKetteLaden.js";
-import { ketteBerechnen, standText, bedingungenOrdnen } from "./wahrheit.js";
+import { ketteBerechnen, standText, bedingungenOrdnen } from "./wahrheit.js"; import VertragListe from "./VertragListe.jsx";   // ligne 26
 import { PremiumDrill, PremiumSeite } from "../conceptReste/PremiumReste.jsx"; import { conceptResteAn } from "../conceptReste/schalter.js";   // Z1 C-reste (13.12) : zwilling:concept_reste_1213 — AUS : rien
 
 export const KP_TITEL = "Kette der Stunde";
@@ -264,6 +264,7 @@ export default function KettePremium({ daten, faelle = [], heute, jetzt = new Da
             </ul>
           </>
         ) : null}
+        <VertragListe g={g} mehr={kette.mehr || 0} />
         {conceptResteAn() ? <PremiumDrill g={g} daten={daten} faelle={faelle} heute={heute} von={zeitraum ? zeitraum.von : ""} wahr={!!rechnung.wahr} jetzt={jetzt} onGehZu={onGehZu} durchState={durchState} /> : null}
         {s ? (
           <>

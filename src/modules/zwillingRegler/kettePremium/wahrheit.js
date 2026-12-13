@@ -25,6 +25,7 @@ import { dayDate, isoDay, isoWeek, berlinTagPlus } from "../../../lib/dates.js";
 import { istKeinName } from "../../../lib/dispo/wocheErsetzenPlan.js";
 import { dwKey, dsKey } from "../../durchfuehrung/logic.js";
 import { praesenzBrancheVon } from "../../zeitbefund/adapter.js";
+import { vertragFenster } from "./vertrag.js";   // ligne 26 : le Soll du contrat au maillon 1
 import { GLIEDER, BEDINGUNGEN, wochenMessen, ketteSumme, bedingungenMessen, bedingungsEinsaetze, faktTrifft, bedingungInStunden } from "../stundenKette.js";
 
 export const WAHRHEIT_SCHALTER = "fix:stundenkette_wahrheit_1213";
@@ -130,10 +131,30 @@ export function ketteWahrMessen(weeks = [], { von = null, bis = null, durch = nu
  * Les 7 maillons, la Lücke, le goulot — sur les chiffres AFFICHÉS (arrondis une fois), qui se télescopent exactement.
  *   Ist      = heures « ja » ;  offen = heures encore en route (« noch nicht erfasst ») ; verlust = heures perdues À ce maillon.
  *   Un maillon sans aucune heure jugée (que des offen) ou sans source lue n'est pas mesuré : ni perte, ni goulot, ni zéro.
- *   Lücke = Σ verlust = beauftragt − (Ist + offen) du dernier maillon mesuré.
+ *   Lücke = Σ verlust = beauftragt + mehr − (Ist + offen) du dernier maillon mesuré (mehr : plan au-delà du Soll du contrat, ligne 26).
  */
-export function ketteWahrRechnen(mess) {
-  const { summe, jeBaustelle, quellen, gelesen } = mess;
+export function ketteWahrRechnen(mess, vertrag = null) {
+  const { quellen: q0, gelesen } = mess;
+  let { summe, jeBaustelle } = mess;
+  let quellen = q0, mehr = 0, beauftragt = null;
+  // Ligne 26 (HF1) : le maillon 1 = le Soll du contrat (par projet, par poste), là où il existe ; ailleurs le plan.
+  //   Soll > plan : l'écart est perdu AU maillon 2 (« nicht geplant »). Plan > Soll : « über dem Soll geplant » (`mehr`),
+  //   jamais une perte négative. La Lücke reste Σ des pertes affichées.
+  const vp = vertrag && Array.isArray(vertrag.projekte) ? vertrag.projekte.filter((p) => p && p.soll > 0) : [];
+  if (vp.length) {
+    const kopie = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, { ...v }]));
+    summe = kopie(summe);
+    jeBaustelle = Object.fromEntries(Object.entries(jeBaustelle).map(([b, v]) => [b, kopie(v)]));
+    const leer = () => Object.fromEntries(GLIEDER.map((g) => [g.nr, { ja: 0, offen: 0, nein: 0 }]));
+    for (const p of vp) {
+      const delta = p.soll - p.plan;
+      const b = (jeBaustelle[p.baustelle] ||= leer());
+      summe[1].ja += delta; b[1].ja += delta;
+      if (delta > 0) { summe[2].nein += delta; b[2].nein += delta; } else mehr += -delta;
+    }
+    quellen = { ...quellen, 1: "Soll des LV je Projekt und Funktion (anteilig im Zeitraum) · sonst Wochenplan" };
+    beauftragt = vp.map((p) => ({ projekt: p.projekt, baustelle: p.baustelle, soll: R1(p.soll), plan: R1(p.plan), ohneSoll: R1(p.ohneSoll || 0), posten: p.posten }));
+  }
   let kumNein = 0, kumNeinR = 0;
   const glieder = GLIEDER.map((g) => {
     const s = summe[g.nr];
@@ -145,10 +166,10 @@ export function ketteWahrRechnen(mess) {
     const kR = R1(kumNein);
     const verlust = gemessen && g.nr > 1 ? R1(kR - kumNeinR) : 0;
     if (gemessen) kumNeinR = kR;
-    const teile = Object.entries(jeBaustelle).map(([projekt, v]) => ({ projekt, ja: R1(v[g.nr].ja), offen: R1(v[g.nr].offen), verlust: R1(v[g.nr].nein) }))
+    const teile = Object.entries(jeBaustelle).map(([projekt, v]) => ({ projekt, ja: R1(Math.max(0, v[g.nr].ja)), offen: R1(v[g.nr].offen), verlust: R1(v[g.nr].nein) }))
       .filter((t) => t.ja || t.offen || t.verlust).sort((a, b) => b.verlust - a.verlust || b.offen - a.offen || b.ja - a.ja);
     return { ...g, status, gemessen, stunden: gemessen ? R1(s.ja) : null, wirksam: gemessen ? R1(s.ja) : null, offen: R1(s.offen),
-      verlust, quelle: quellen[g.nr] || null, geschaetzt: false, teile,
+      verlust, quelle: quellen[g.nr] || null, geschaetzt: g.nr === 1 && !!beauftragt, teile, ...(g.nr === 1 && beauftragt ? { vertrag: beauftragt } : {}),
       jeProjekt: teile.filter((t) => t.verlust > 0).map((t) => ({ projekt: t.projekt, verlust: t.verlust })) };
   });
   const gem = glieder.filter((g) => g.gemessen);
@@ -159,7 +180,8 @@ export function ketteWahrRechnen(mess) {
   let engpass = null;
   for (const g of gem) if (g.verlust > 0 && (!engpass || g.verlust > engpass.verlust)) engpass = g;
   return { glieder, basis, ende: letzte ? letzte.wirksam : null, letzte: letzte ? letzte.nr : null, luecke, offen,
-    engpass: engpass ? engpass.nr : null, vollstaendig: gem.length === GLIEDER.length, schichten: mess.schichten };
+    engpass: engpass ? engpass.nr : null, vollstaendig: gem.length === GLIEDER.length, schichten: mess.schichten,
+    ...(beauftragt ? { mehr: R1(mehr) } : {}) };
 }
 
 // ------------------------------------------------------------
@@ -273,5 +295,6 @@ export function ketteBerechnen(daten, faelle, heute) {
     durch: istObjekt(daten.durch) ? daten.durch : null, ist: istObjekt(daten.ist) ? daten.ist : null,
     anwesen: istObjekt(daten.anwesen) ? daten.anwesen : null, ln: istObjekt(daten.lnState) ? daten.lnState : null });
   const zuk = z && Array.isArray(daten.zukunft) ? zukunftSchichten(daten.zukunft, z.zukunft) : null;
-  return { wahr: true, kette: ketteWahrRechnen(mess), bed: bedingungenWahr(Array.isArray(faelle) ? faelle : null, zuk), zeitraum: z };
+  const vertrag = z && Array.isArray(daten.projekte) ? vertragFenster(daten.weeks, daten.projekte, { von: z.von, bis: z.bis }) : null;   // ligne 26
+  return { wahr: true, kette: ketteWahrRechnen(mess, vertrag), bed: bedingungenWahr(Array.isArray(faelle) ? faelle : null, zuk), zeitraum: z };
 }

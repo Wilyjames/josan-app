@@ -87,11 +87,12 @@ export async function wahrLesen(montag, heute, { stand = null } = {}) {
   const lies = stand || (await import("../../lib/storage.js")).sGetStand;
   const eins = async (k) => { try { const r = await lies(k, null); return r && !r.gefallen && r.wert && typeof r.wert === "object" ? r.wert : null; } catch { return null; } };
   const bis = new Date(`${montag}T12:00:00Z`); bis.setUTCDate(bis.getUTCDate() + 7 * 4);
-  const [durch, ist, anwesen, lnState, zukunft] = await Promise.all([
+  const [durch, ist, anwesen, lnState, zukunft, projekte] = await Promise.all([
     eins("state:durchfuehrung"), eins("state:ist"), eins("state:anwesen"), eins("state:ln"),
     wochenImFenster(montag, bis.toISOString().slice(0, 10)).catch(() => null),
+    eins("state:projekte"),   // ligne 26 : le Soll du contrat au maillon 1 (lecture tombée : null → le plan, comme avant)
   ]);
-  return { durch, ist, anwesen, lnState, zukunft, heute };
+  return { durch, ist, anwesen, lnState, zukunft, heute, projekte: Array.isArray(projekte) ? projekte : null };
 }
 
 /**
