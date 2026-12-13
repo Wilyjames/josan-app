@@ -58,11 +58,16 @@ Frist, chiffre par groupe) ; **une ligne par étape** : Frist · pourquoi (« De
 téléphone, carte empilée. Plus de cartes de hauteurs disparates : aucune rangée à trous (mesuré). État vide centré.
 Uniquement jetons `--tbd-*` (préfixe `tb-wbl-` : `tb-mzp-` existait déjà dans la feuille de l'app).
 
-**Verteilung** : onglet « Träger » (sha ed1b41eaac, sous `fix:nur_hauptprofil_1213`) : bandeau « N Profil(e) ohne
+**Verteilung** : onglet « Träger » (sha ed1b41eaac puis 7d5364adef, sous `fix:nur_hauptprofil_1213`) : bandeau « N Profil(e) ohne
 Hauptträger: … », profils sans Träger en tête, marques « Von der Inhaberin gewählt / Hauptprofil / Über Zweitprofil »,
 choix des comptes par puces (jamais `<select>`), « Wahl aufheben ».
 
-Captures relues (AVANT/APRÈS, 390 et 1440, clair et sombre, + Träger) : AVANT reproduit la capture (6 étapes étrangères,
+Exigence du moniteur 21:9 du bureau (2560 × 1080, sha 7d5364adef) : au-delà de 1500 px de conteneur, les groupes
+d'urgence se placent côte à côte en colonnes (auto-fit : autant de colonnes que de groupes, ni colonne étroite ni trou),
+l'essentiel tient en 1080 px ; Träger/Vertretung en 1 / 3 / 5 colonnes (15 profils : aucune case vide), le panneau va
+jusqu'à 2400 px sous la clé. Sans `ui:responsive_gesamt`.
+
+Captures relues (AVANT/APRÈS, 390, 1440, 1920 et 2560, clair et sombre, + Träger) : AVANT reproduit la capture (6 étapes étrangères,
 cartes à trous) ; APRÈS, master ne voit que ses étapes, lignes alignées, contraste ≥ 4,5 partout.
 `src/App.jsx` : aucune ligne touchée. Paie : rien touché.
 
@@ -72,8 +77,13 @@ cartes à trous) ; APRÈS, master ne voit que ses étapes, lignes alignées, con
 |---|---|---|
 | hotfix-profil-1213-pglite (serveur) | 22/22 | 22/22 |
 | hotfix-profil-1213.test.jsx (AUS à l'octet contre l'empreinte d'avant, premium, Träger) | 19/19 | 19/19 |
-| hotfix-profil-1213-browser (Chromium, 390/1440, clair/sombre) | 16/16 | 16/16 |
-| bancs liés (fichiers et fonctions touchés, design, App) : RESULTAT_LIES | | |
+| hotfix-profil-1213-browser (Chromium, 390/1440/1920/2560 × 1080, clair/sombre) | 32/32 | 32/32 (16/16 avant l'ajout 21:9) |
+| 275 bancs liés (fichiers et fonctions touchés, Zwilling, Vertretung, design, App) | 273/275 fichiers, 5246 tests verts | 273/275, 5246 verts |
+
+Les 2 rouges restants : `design.klassen-existieren` et `design.schrift-einheitlich`, **déjà rouges sur la base
+5707997baf** (vérifié dans un worktree), pour r36/*, StundenKette, LnStandKarte, raccord7, etape5 et `.zvr-zu` 20px
+(ancien) ; aucune entrée de ce hotfix n'y reste (mes 3 entrées corrigées : export par défaut de FokusPremium, onglet Träger
+dans VerteilungRegler.jsx, taille au jeton).
 
 Rouge rencontré : `vertretung-pglite.test.js` (liste des migrations postérieures à D1) — ajout de 121300 à la liste,
 comme pour les six migrations du 13.12 ; assertion inchangée (sha 7786e015ba).
