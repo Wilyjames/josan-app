@@ -9,7 +9,7 @@ Mit dem Schalter AN hängt sie an drei weiteren:
 
 Nur Vorschau: nichts wird geschrieben, nichts veröffentlicht. Keine Beträge, keine Gesundheitsdaten.
 Eine unbekannte Zahl bleibt unbekannt („nicht bekannt“), nie 0.
-„Präsenz feststellen“ ist nicht dabei (führt zur Lohnabrechnung — offen, mit Z1 zu klären).
+„Präsenz feststellen“ ist nicht dabei: außerhalb des Umfangs (führt zur Lohnabrechnung, Entscheidung Z1).
 
 ## Schalter
 - `app_config.read_from["zwilling:impakt_mehr_1213"] = "an"` → AN.

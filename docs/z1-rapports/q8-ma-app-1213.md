@@ -229,7 +229,7 @@ Mes messages à Z1 portaient deux sha faux (« 9e8f2e1c24 », « 1ca2c5c3e5 »).
 - Rien n'est écrit. Aucun montant, aucune donnée de santé. Un chiffre inconnu reste « nicht bekannt », jamais 0.
 - Le registre `IMPAKT_FORMULARE` marque ces trois formulaires « angebunden ». Restent « offen » : abwesenheiten (fichier sous la garde de paie) et durchfuehrung.
 - Le banc `impakt-1213` disait « plus de 3 offen » ; il vérifie maintenant la liste exacte des restes (le reste voulu a changé : justifié dans le commit).
-- « Präsenz feststellen » n'est pas pris : ce geste mène à la paie. À décider avec Z1.
+- « Präsenz feststellen » : HORS PORTÉE (décision Z1, 13:25) — ce geste mène à la paie.
 - Clé éteinte : les trois formulaires d'hier, caractère pour caractère. Aucune migration.
 - Fiche : `docs/schalter/zwilling-impakt-mehr-1213.md`.
 - Banc : `src/modules/zwillingRegler/__tests__/impakt-mehr-1213.test.jsx` (5 tests) + `impakt-1213`, UTC + Berlin.
