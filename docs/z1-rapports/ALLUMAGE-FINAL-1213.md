@@ -200,6 +200,7 @@ Préparation seulement : rien n'est posé ni allumé par cette session.
    - `20261213640800` : HF3, ligne 159 (simulation d'un événement N3) ;
    - `20261213691000` : HF4, `zwilling:verteilung_sofort_1213` (ligne 185) ;
    - `20261213627100` : t7, `zwilling:q5_t7_1213` — numéro antérieur, déjà fixé avant la règle ; à poser avec sa branche ;
+   - `20261213720500` : t6 (Q7w-2, 64f51ed8eb) — vide le search_path des 11 dernières SECURITY DEFINER du 13.12 (alter seul, inverse sans effacement) ;
    - `20261213730000` : N4, `zwilling:material_objekt_1213` (ligne 189) ; corrigée SUR PLACE par HF1 (non posée, branche z1/n4-730000-hauptprofil-1213 @28b545d0c4, à auditer) : ajout côté écriture qui met la garde profil principal au vert — t6 confirme qu'aucune règle n'était effacée ; 740300 annulée ;
    - `20261213730200` : t2, ligne 80 « par qui, quand » (ex-628000, renommée eb62a91b12) ;
    - `20261213730300` : HF3, correction de 166 (annehmen sur le corps de t7 627100) — 2f3f253fb2 ;
@@ -214,7 +215,7 @@ Préparation seulement : rien n'est posé ni allumé par cette session.
    - `20261213731200` : t2, ligne 68 (q2_frist_rejeu, lecture seule) — cb5d0b97f0, conforme t6 ef670e15c7 ;
    - `20261213731400` : N3, lignes 19 et 94 (n3_krank_ausfall : Krankmeldung ⇒ Ausfall sans motif ⇒ remplacement, sans clé santé) — 0daa9b9efd, ordre de la propriétaire ; audit t6 en cours ;
    - `20261213736100` : HF1, ligne 13 (zwilling_profilziel_soll, search_path vide) — 594453de7d ; numéro confirmé par Z1 (15:17) ; classe tabellen_klassen « system » ajoutée par HF1 789e434a13 (fichier non posé, correction en place) ;
-   - `20261213740200` : HF2, ligne 21 (zwilling_q1_soll_garde : garde « pas de Soll sans mesure fraîche » dans zwilling_soll_setzen) — 97b47be4f7 ; numéro confirmé par Z1 (16:15) ; à auditer ;
+   - `20261213740200` : HF2, ligne 21 (zwilling_q1_soll_garde : garde « pas de Soll sans mesure fraîche » dans zwilling_soll_setzen) — 97b47be4f7 ; numéro confirmé par Z1 (16:15) ; t6 : droit de zwilling_q1_konzept_an à resserrer vers service_role (q7c rouge sinon), demandé à HF2 ;
    - `20261213740400` : F5b, band / eineHand (`zwilling:band_handeln_1213`, ligne 7) — renumérotée par Z1 (740300 reste rendue), pas encore poussée ;
    - `20261213740100` : HF2, ligne 9 (zwilling_q1_glocke_anker : insert dans zwilling_anker, on conflict do nothing) — 31c49e923c.
 
