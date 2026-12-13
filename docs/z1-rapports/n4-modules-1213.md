@@ -101,3 +101,22 @@ Chaque rouge est corrigé à sa cause. Aucun banc n'est sauté ni assoupli.
 Bancs lauf4 et design (265 fichiers) :
 - **UTC** : 2 360 verts, 0 rouge réel. Les 4 fichiers banc-befunde, banc-doublon, banc-last et banc-spielen refusent de tourner hors Berlin : c'est leur garde de fuseau, voulue.
 - **Europe/Berlin** : 265 fichiers verts sur 265, 2 539 tests verts, 5 sautés, 0 rouge.
+
+## 8. Faux zéros : Material-QR et Kraftstoff Leitstand (rapport N2)
+
+Règle appliquée : un chiffre n'est jamais inventé. Si la donnée n'est pas lue, ou pas encore chargée, l'écran le dit ; si elle est lue, il montre le vrai chiffre.
+
+La correction est sous la clé `fix:kein_falscher_null_1213` (AUS par défaut ; AUS = l'écran d'hier à l'octet). Doc : `docs/schalter/fix-kein-falscher-null-1213.md`.
+
+- **Material-QR** : sur une lecture tombée ou en cours, l'écran affichait « 0 Artikelarten draußen · 0 Stück · 0 Baustellen », un anneau à 0, quatre tuiles à 0, « Rückgaben offen (0) » et « Alles zurück im Lager — nichts offen ». Avec la clé AN :
+  - l'en-tête dit « Inventar nicht gelesen » (ou « Wird geladen … ») et l'anneau « — » ;
+  - le corps est remplacé par un seul état de la maison, « Material-Inventar nicht gelesen » avec « Erneut laden ».
+- **Kraftstoff Leitstand** : sur une lecture tombée, l'écran affichait encore « Neu von Mitarbeitern (0) », « Anfragen — Freigabe (0 offen) » et « Keine Kraftstoff-Anfragen ». Avec la clé AN :
+  - l'en-tête dit « Kraftstoff-Anfragen nicht gelesen » (ou « Wird geladen … ») ;
+  - les onglets qui comptent des anfragen sont remplacés par un seul état avec « Erneut laden » ;
+  - l'onglet Einstellungen reste ouvrable.
+  La tête « — / 0 offen » avait déjà été corrigée par un audit-fix d'un autre lot ; ses phrases sont gardées à la lettre.
+- **Nouveaux fichiers** : `src/lib/keinFalscherNull.js` (lecteur de la clé) et `src/components/NichtGelesenZustand.jsx` (l'état). Le nombre de lignes de `KraftstoffLeitstand.jsx` et de `MaterialVerfolgung.jsx` ne change pas. Les paires du banc lexoffice-tab sont déclarées et le md5 attendu reste le même.
+- **Banc** `c-kein-falscher-null.test.jsx` (9 tests) : rouge sur le code d'avant (les 5 cas AN), vert après.
+- **Registres lauf4 régénérés** (kontrollen, liens, ancres) : les lignes de DiagnoseView ont bougé avec la fusion, et le code de ce lot a changé.
+- **Captures** : 390, 1440, 1920 et 2560, en clair et en sombre, lecture tombée et chargement, plus AUS pour comparer. Aucun débordement, aucun chiffre.
