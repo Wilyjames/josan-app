@@ -84,3 +84,60 @@ export function fokusGruppen(eintraege) {
   }
   return [...m.values()];
 }
+
+// ------------------------------------------------------------
+//  Z1 HOTFIX 2 (13.12, clé zwilling:fokus_premium_1213) — « Was bei dir liegt » ultra premium : groupé par urgence,
+//  chaque carte dit POURQUOI elle est là. Fonctions pures ajoutées ; rien de ce qui précède ne change (clé AUS : non appelées).
+// ------------------------------------------------------------
+const PROFIL_NAME = Object.freeze({ master: "Administrator", chefin: "Geschäftsführung", teamleiter: "Teamleiter", einsatzleiter: "Einsatzleitung",
+  statistiker: "Statistiker", kraftstoff: "Kraftstoff", fuhrpark: "Fuhrpark", verwaltung: "Verwaltung", lohn: "Lohnbuchhaltung",
+  material: "Materialwirtschaft", lnb: "LN-Management", projektmanager: "Projektmanager", unterkunft: "Unterkunft",
+  fahrgemeinschaft: "Fahrgemeinschaft", qm: "Qualitätsmanagement" });
+export const profilText = (p) => PROFIL_NAME[p] || String(p || "");
+
+export const STUFEN = Object.freeze([
+  { stufe: "ueberfaellig", titel: "Überfällig", satz: "Frist vorbei — zuerst erledigen" },
+  { stufe: "heute", titel: "Heute", satz: "Heute fällig" },
+  { stufe: "woche", titel: "Diese Woche", satz: "Bis Sonntag fällig" },
+  { stufe: "spaeter", titel: "Später", satz: "Frist nach dieser Woche" },
+  { stufe: "ohne", titel: "Ohne Frist", satz: "Keine Frist gesetzt" },
+]);
+
+/** Les groupes d'urgence, dans l'ordre (en retard d'abord) ; un groupe vide n'est pas rendu. */
+export function fokusStufen(eintraege) {
+  return STUFEN.map((s) => ({ ...s, eintraege: liste(eintraege).filter((e) => e.status === s.stufe) })).filter((s) => s.eintraege.length);
+}
+
+/** Jours de retard (≥ 1) d'une Frist dépassée, sinon 0. */
+export function tageUeber(frist, heute) {
+  const f = iso(frist); const h = iso(heute);
+  if (!f || !h) return 0;
+  return Math.max(0, tagNr(h) - tagNr(f));
+}
+
+/** Le libellé de Frist d'une carte premium. */
+export function fristText(e, heute) {
+  if (e.status === "ueberfaellig") {
+    const t = tageUeber(e.frist, heute);
+    return `${tt("Überfällig")} · ${t} ${tt(t === 1 ? "Tag" : "Tage")}`;
+  }
+  return BADGE[e.status] ? BADGE[e.status](e.frist) : "";
+}
+
+/** Pourquoi cette carte est chez moi : { text, vertretung } — jamais vide. */
+export function fokusGrund(e) {
+  const z = (e && e.z) || {};
+  if (e.art === "katalog") {
+    if (z.vertretung) return { text: `${tt("In Vertretung für")} ${tt(profilText(z.profil))}`, vertretung: true };
+    if (z.traeger_quelle === "inhaberin") return { text: `${tt("Von der Inhaberin zugeteilt")}: ${tt(profilText(z.profil))}`, vertretung: false };
+    return { text: `${tt("Dein Profil")}: ${tt(profilText(z.profil))}`, vertretung: false };
+  }
+  if (e.art === "auftrag") {
+    return z.als === "vertretung"
+      ? { text: `${tt("Auftrag")} · ${tt("in Vertretung")}`, vertretung: true }
+      : { text: `${tt("Auftrag der Geschäftsführung")}`, vertretung: false };
+  }
+  if (z.via === "profil" && z.profil) return { text: `${tt("Dein Profil")}: ${tt(profilText(z.profil))}`, vertretung: false };
+  if (z.als === "vertretung") return { text: `${tt("In Vertretung")}${z.funktion ? `: ${z.funktion}` : ""}`, vertretung: true };
+  return { text: z.funktion ? `${tt("Deine Funktion")}: ${z.funktion}` : tt("Dein Schritt"), vertretung: false };
+}
