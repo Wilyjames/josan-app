@@ -7,6 +7,9 @@ const zahl = (n) => (n === null || n === undefined ? null : Number(n).toLocaleSt
 const prozent = (q) => (q === null || q === undefined || Number.isNaN(Number(q)) ? null : `${Math.round(Number(q) * 100)} %`);
 const stunden = (h) => (h === null || h === undefined ? null : `${Number(h).toLocaleString("de-DE", { maximumFractionDigits: 1 })} h`);
 const wort = (n, eins, viele) => (n === 1 ? eins : viele);
+/** Revue d'intégration 13.12 : un total SANS aucun Soll-Tag ni jour saisi (personne n'a de Tagesbericht dans la période)
+ *  ne mesure rien — « nicht gemessen », jamais « 0 offene Tage · 0 h · Lückenlos / Alles erfasst ». */
+export const gesamtGemessen = (g) => (g && (Number(g.soll) > 0 || Number(g.erfasst) > 0) ? g : null);
 
 /** Le geste « aller à » : défile jusqu'à l'élément et lui donne le focus (un bouton, un champ). Rend true s'il existe. */
 export function zuAnker(selektor) {
@@ -29,7 +32,7 @@ export function uebersichtLage(d, gesten = {}) {
   const fehlen = n - ab;
   const gesehen = d.gesehen instanceof Set ? d.gesehen : new Set();
   const ungelesen = liste.filter((x) => x && x.abgegeben && !gesehen.has(x.profil_id));
-  const g = d.gesamt || null;
+  const g = gesamtGemessen(d.gesamt || null);
   const offen = g ? Number(g.offen) || 0 : null;
   const ung = d.ungedeckt || null;
   const ton = ung && ung.heute > 0 ? "rot" : (fehlen > 0 || (offen || 0) > 0) ? "orange" : (n || g) ? "ok" : "grau";
@@ -60,7 +63,7 @@ export function uebersichtLage(d, gesten = {}) {
 
 // ---------------------------------------------------------------- ② Kalender
 export function kalenderLage({ gesamt = null, personen = 0, periode = "" }, gesten = {}) {
-  const g = gesamt;
+  const g = gesamtGemessen(gesamt);
   const offen = g ? Number(g.offen) || 0 : null;
   const ton = !g ? "grau" : offen ? (g.quote !== null && g.quote < 0.8 ? "rot" : "orange") : "ok";
   return {

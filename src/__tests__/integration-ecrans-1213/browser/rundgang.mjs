@@ -131,7 +131,7 @@ async function messen(name) {
     // le rectangle réellement visible : coupé par chaque ancêtre qui masque son débordement (accordéon fermé, carrousel)
     const geschnitten = (e, r0) => {
       let r = { left: r0.left, top: r0.top, right: r0.right, bottom: r0.bottom };
-      for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) {
+      for (let p = e; p && p !== document.body; p = p.parentElement) {
         const cs = getComputedStyle(p);
         if (cs.overflowX !== "visible" || cs.overflowY !== "visible" || cs.contain.includes("paint")) {
           const q = p.getBoundingClientRect();
