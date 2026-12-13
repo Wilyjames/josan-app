@@ -8,6 +8,7 @@
 // ============================================================
 import { useEffect, useSyncExternalStore } from "react";
 import { verteilungAn, verteilungStandSetzen, verteilungAbonnieren, verteilungVersion } from "./stand.js";
+import { schalterAn } from "../../data/backendFlag.js";   // Z1-HF4 (13.12) : clé zwilling:verteilung_sofort_1213
 
 export const NEU_LESEN_MS = 5 * 60 * 1000;
 
@@ -36,6 +37,28 @@ export function verteilungNeuLesen(opt) {
   return laufend;
 }
 
+// Z1-HF4 (13.12) — contre-audit l. 185 : l'effet IMMÉDIAT sur tous les postes. Clé NEUVE zwilling:verteilung_sofort_1213
+// (AUS : rien de ceci ne tourne — la relecture de 5 min d'hier). AN : toutes les 30 s, un tampon court du serveur
+// (zwilling_verteilung_stempel, qui change à chaque réglage du catalogue, d'une Vertretung ou d'un Träger) ; le catalogue
+// n'est relu que s'il a changé. Tampon illisible : rien ne se passe (la relecture de 5 min reste).
+export const SOFORT_SCHALTER = "zwilling:verteilung_sofort_1213";
+export const STEMPEL_MS = 30 * 1000;
+export const sofortAn = () => { try { return schalterAn(SOFORT_SCHALTER) === true; } catch { return false; } };
+let letzterStempel = null;
+export function _stempelZuruecksetzen() { letzterStempel = null; }
+/** Un tour : lit le tampon ; relit le catalogue s'il a changé depuis le tour d'avant. Rend true si une relecture est partie. */
+export async function stempelPruefen({ rpc = echtesRpc, an = sofortAn, neu = verteilungNeuLesen } = {}) {
+  if (!an()) return false;
+  let s;
+  try { s = await rpc("zwilling_verteilung_stempel", {}); } catch { return false; }
+  if (typeof s !== "string" || !s) return false;
+  const vorher = letzterStempel;
+  letzterStempel = s;
+  if (vorher === null || vorher === s) return false;
+  await neu();
+  return true;
+}
+
 /** Le crochet de la coque : rend la version de l'état (la coque se repeint quand le catalogue arrive). */
 export function useZwillingVerteilung() {
   const an = verteilungAn();
@@ -45,9 +68,10 @@ export function useZwillingVerteilung() {
     const lies = () => { if (!aus) verteilungNeuLesen(); };
     lies();
     const t = setInterval(lies, NEU_LESEN_MS);
+    const st = sofortAn() ? setInterval(() => { if (!aus) stempelPruefen(); }, STEMPEL_MS) : null;   // Z1-HF4 l. 185 (AUS : null)
     const sicht = () => { if (typeof document !== "undefined" && document.visibilityState === "visible") lies(); };
     if (typeof document !== "undefined") document.addEventListener("visibilitychange", sicht);
-    return () => { aus = true; clearInterval(t); if (typeof document !== "undefined") document.removeEventListener("visibilitychange", sicht); };
+    return () => { aus = true; clearInterval(t); if (st) clearInterval(st); if (typeof document !== "undefined") document.removeEventListener("visibilitychange", sicht); };
   }, [an]);
   return useSyncExternalStore(verteilungAbonnieren, verteilungVersion, verteilungVersion);
 }
