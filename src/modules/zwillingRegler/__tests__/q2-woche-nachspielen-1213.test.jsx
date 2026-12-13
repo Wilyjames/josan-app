@@ -14,7 +14,7 @@ import { renderToStaticMarkup as r } from "react-dom/server";
 import { _readFromFuerBank } from "../../../data/backendFlag.js";
 import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
 import { Q2_SCHALTER } from "../q2/schalter.js";
-import { freieWoche, freiesFenster, verfuegbareWochen, wocheSchritte, freiZeitraum, damalsUndHeute, kwVon, montagDesZeitraums } from "../q2/wocheNachspielen.js";
+import { freieWoche, freiesFenster, verfuegbareWochen, wocheSchritte, freiZeitraum, damalsUndHeute, kwVon, montagDesZeitraums, werUndWann, werUndWannText } from "../q2/wocheNachspielen.js";
 import { zeitraumFenster } from "../leitstand/ausnahmen.js";
 import { LeitstandAnsicht } from "../leitstand/Leitstand.jsx";
 import { LeitstandPremiumAnsicht } from "../leitstandPremium/LeitstandPremium.jsx";
@@ -74,6 +74,18 @@ describe("① le calcul pur", () => {
 const klassisch = (p = {}) => r(h(LeitstandAnsicht, { daten: DATEN, faelle: FAELLE, heute: HEUTE, jetzt: new Date(`${HEUTE}T10:00:00Z`), onGehZu: () => {}, ...p }));
 const premium = (p = {}) => r(h(LeitstandPremiumAnsicht, { daten: DATEN, faelle: FAELLE, heute: HEUTE, jetzt: new Date(`${HEUTE}T10:00:00Z`), onGehZu: () => {}, ...p }));
 
+describe("①b par qui, quand (20261213628000)", () => {
+  it("l'instant, le PROFIL de l'auteur (jamais un nom), ses Vertretungen ; lecture d'avant : null", () => {
+    const z = [{ montag: "2026-11-30", glied: 1, stunden: 320, geschrieben_am: "2026-12-07T07:14:00Z", durch_profil: "einsatzleiter", in_vertretung: ["chefin"] }];
+    const w = werUndWann(z);
+    expect(w).toEqual({ am: "2026-12-07T07:14:00Z", profil: "einsatzleiter", vertretung: ["chefin"] });
+    expect(werUndWannText(w, (p) => ({ einsatzleiter: "Einsatzleitung", chefin: "Geschäftsführung" })[p])).toBe("Gesichert am 07.12.2026, 08:14 · von: Einsatzleitung (in Vertretung für: Geschäftsführung)");
+    expect(werUndWannText({ am: "2026-12-07T07:14:00Z", profil: null, vertretung: [] })).toBe("Gesichert am 07.12.2026, 08:14 · von: einem Büroprofil");
+    expect(werUndWann([{ montag: "2026-11-30", glied: 1, stunden: 1 }])).toBe(null);
+    expect(damalsUndHeute({ zeilen: z }, "2026-11-30", null).wer).toEqual(w);
+  });
+});
+
 describe("② le Leitstand, rendu réel", () => {
   it("AUS : l'écran d'hier à l'octet (classique, D1 premium, Leitstand premium) ; `woche:…` n'ouvre rien", () => {
     for (const [f, extra] of [[klassisch, {}], [klassisch, { "zwilling:premium_ueberall_1213": "an" }], [premium, {}]]) {
@@ -100,6 +112,9 @@ describe("② le Leitstand, rendu réel", () => {
       expect(x).toContain("Damals gesichert, heute nachgespielt");
       expect(x).toContain("320 h");   // ce qui avait été gesichert (historique inventé : 320 h beauftragt)
       expect(x).toContain("Beauftragt");
+      expect(x).toContain("Wer und wann gesichert hat: vom Server nicht geliefert.");   // l'historique inventé n'a pas ces champs : l'écran le dit
+      const mit = { ...DATEN, historie: { zeilen: DATEN.historie.zeilen.map((z2) => ({ ...z2, geschrieben_am: "2026-12-07T07:14:00Z", durch_profil: "einsatzleiter", in_vertretung: [] })) } };
+      expect(f({ zeitraumStart: "woche:2026-11-30", daten: mit })).toContain("Gesichert am 07.12.2026, 08:14 · von: Einsatzleitung");
       const y = f({ zeitraumStart: "woche:2026-11-23" });
       expect(y).toMatch(/data-geste="frueher" disabled=""/);
     }
