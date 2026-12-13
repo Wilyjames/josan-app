@@ -11,16 +11,8 @@ import { zustandAn } from "./zustand.js";
 import { assistentMelden, ereignisMelden } from "./laden.js";
 import { schalterAn } from "../../data/backendFlag.js";
 
-/** Empreinte courte, stable, [0-9a-f]{16} (FNV-1a 32 bits, deux passes) : un identifiant sûr pour le serveur. */
-export function kurzHash(s) {
-  const t = String(s == null ? "" : s);
-  const fnv = (seed) => {
-    let h = seed >>> 0;
-    for (let i = 0; i < t.length; i += 1) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
-    return h.toString(16).padStart(8, "0");
-  };
-  return fnv(2166136261) + fnv(374761393);
-}
+import { kurzHash } from "./kurzHash.js";   // Z1-HF4 (13.12) : sortie à l'identique (conceptReste/objekte.js la lit sans tirer ce module : plus de cycle zwillingRegler ↔ zwillingZustand)
+export { kurzHash };
 
 const letzte = new Map();
 const gemeldet = new Set();

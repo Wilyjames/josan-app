@@ -10,9 +10,8 @@
 import { useEffect, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
-import { useTitulare, dossierLesen, dossierAlsVerlauf } from "./reglerReste.js";
+import { dossierLesen, dossierAlsVerlauf } from "./reglerReste.js";
 import { Wahl, VerlaufPremium } from "../reglerPremium/index.jsx";
-import ReglerMatrixZiele from "./ReglerMatrixZiele.jsx";
 
 const profilText = (p) => tt(DROLE_LABEL[p] || p || "");
 const zeit = (iso) => { try { return new Date(iso).toLocaleString("de-DE", { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }); } catch { return ""; } };
@@ -28,22 +27,7 @@ const BREIT = `
 `;
 export function ReglerBreit() { return <style>{BREIT}</style>; }
 
-/** R10 : qui tient le profil. `liste` : bancs et scènes ; sinon la lecture commune. */
-export function Titulare({ profil, konten = null, liste = undefined }) {
-  const gelesen = useTitulare(liste === undefined);
-  const t = liste !== undefined ? liste : gelesen;
-  const z = Array.isArray(t) ? t.find((x) => x.profil === profil) : null;
-  return (
-    <span className="zrr-tit" data-anker="zwilling.regler.titulare" data-profil={profil}>
-      <style>{CSS}</style>
-      {z ? (z.titulare.length
-        ? z.titulare.map((x, i) => <span key={i} title={x.name} {...(x.abwesend ? { "data-abwesend": "" } : {})}>{x.name}{x.abwesend ? ` · ${tt("abwesend")}` : ""}</span>)
-        : <em>{tt("Niemand trägt dieses Profil")}</em>)
-        : t && t.fehler ? <small>{konten != null ? `${konten} ${tt(konten === 1 ? "Konto" : "Konten")} · ` : ""}{tt("Namen nicht gelesen")}</small>
-          : <small>{konten != null ? `${konten} ${tt(konten === 1 ? "Konto" : "Konten")}` : "–"}</small>}
-    </span>
-  );
-}
+export { Titulare, ZieleJeProfil } from "./TitulareZiele.jsx";   // Z1-HF4 (13.12) : R10 et les objectifs par profil déplacés À L'IDENTIQUE — UebersichtVerlaufPremium ne tire plus ReglerReste (cycle ReglerReste ↔ reglerPremium/index rompu)
 
 const ART = Object.freeze({ frist: "Frist", soll: "Soll", autonomie: "Selbstständigkeit", szenario: "Szenario übernommen" });
 const QUELLE = Object.freeze({ regler: "Regler", kette: "Kette der Stunde" });
@@ -101,18 +85,5 @@ export function DossierWahl({ ersatz = [], ziele = [], heute = null, start = und
   return <Wahl p={VerlaufPremium} a={Dossier} liste={liste} ziele={ziele} heute={heute} ersatz={ersatz} start={d} />;
 }
 
-/** Les objectifs de chaque profil (ch. 11) sous le tableau premium de la Übersicht — la matrice d'hier les avait par carte. */
-export function ZieleJeProfil({ profile = [] }) {
-  if (!profile.length) return null;
-  return (
-    <section className="zrr-ziele" aria-label={tt("Ziele je Profil")} data-anker="zwilling.regler.ziele-je-profil">
-      <style>{CSS}</style>
-      <h3>{tt("Ziele je Profil")}<small>{tt("Startwerte Kap. 11, solange nichts festgelegt ist")}</small></h3>
-      <ul>
-        {profile.map((p) => <li key={p}><b>{profilText(p)}</b><ReglerMatrixZiele profil={p} /></li>)}
-      </ul>
-    </section>
-  );
-}
 
 export { StoerungMelden } from "./StoerungMelden.jsx";   // Z1-HF4 (13.12) : R2 déplacé (BandReste n'importe plus ReglerReste → plus de cycle via reglerPremium/index.jsx)
