@@ -9,7 +9,8 @@ Le jumeau numérique de Josan GmbH, conçu comme une boucle de régulation. Conc
 
 Aujourd'hui le Zwilling est un écran de tâches. Il devient le régulateur de l'entreprise : on lui donne un objectif (Soll), il mesure la réalité (Ist), il calcule l'écart, et il agit par les leviers que l'app possède déjà, jusqu'à ce que l'écart disparaisse.
 
-- Chaque profil a sa boucle : ses objectifs, sa mesure, ses leviers.
+- Une seule boucle générale traverse toute l'app : elle suit l'heure de sécurisation, de la commande jusqu'au bilan.
+- Chaque profil tient un maillon de cette boucle : ses objectifs en descendent, ses écarts y remontent.
 - Chaque décision de l'app arrive aux bons profils, par une règle unique et lisible.
 - Tous les modules sont branchés : chacun mesure pour le Zwilling et agit pour lui.
 - Un changement à un endroit se propage partout où il a un effet, au même instant.
@@ -42,7 +43,62 @@ Le schéma de la propriétaire est le modèle. Trois éléments le complètent p
 - Le goulot commande : la ressource rare, par exemple les Sakra qualifiés, fixe le rythme et est protégée en premier.
 
 
-## 3. Ce que font les grands groupes, et ce que Josan en reprend
+## 3. La boucle générale : une seule boucle pour toute l'app
+
+Les boucles des profils ne sont pas posées côte à côte. Elles sont les maillons d'une seule boucle, celle de l'entreprise. Ce qui la traverse de bout en bout est partout la même chose : l'heure de sécurisation. Josan vend des heures. Chaque module de l'app sert soit à faire avancer une heure, soit à la rendre possible.
+
+(Schéma : le régulateur général envoie le Soll général vers la chaîne Commandée → Planifiée → Confirmée → Effectuée → Prouvée → Validée → Bilan ; l'Ist et l'écart remontent au régulateur ; les Conditions alimentent la chaîne par en dessous.)
+
+
+### Le Soll général tient en une phrase
+
+« Chaque heure commandée est planifiée, confirmée, effectuée, prouvée et validée, dans l'enveloppe du contrat et avec toutes ses conditions en règle. » C'est le seul objectif que la propriétaire fixe tout en haut. Tous les autres en découlent.
+
+
+### La chaîne de l'heure
+
+| Maillon | Ce que l'app mesure | Profil qui tient le maillon | Module |
+|---|---|---|---|
+| 1. Commandée | Heures du Soll LV, par projet et par fonction. | Projektmanager | Projekte |
+| 2. Planifiée | Heures posées dans le Wochenplan. | Einsatzleitung | Einsatzsteuerung |
+| 3. Confirmée | Schichten confirmées par l'employé. | Einsatzleitung | Bestätigung |
+| 4. Effectuée | Schichten constatées « durchgeführt ». | Einsatzleitung, Sakra | Durchführung |
+| 5. Prouvée | LN signé, libéré, envoyé, Rücklauf contrôlé. | LN-Management | LN |
+| 6. Validée | Ist-Zeit libérée, mois clos. | Lohnbuchhaltung | Zeitbefund, Abschluss |
+| 7. Bilan | Consommation de l'enveloppe LV, Wirtschaftlichkeit. | Projektmanager, Statistiker | Projekte, Statistik |
+
+Le bilan referme la boucle : il dit si le Soll du maillon 1 tient encore, s'il faut un Nachtrag, et il corrige la planification des semaines suivantes.
+
+
+### Les conditions
+
+Une heure n'avance que si toutes ses conditions sont au vert. Une condition rouge n'est donc pas un problème local d'un profil : c'est un écart de la boucle générale, compté en heures bloquées.
+
+| Condition | Profil | Exemple d'écart, traduit en heures |
+|---|---|---|
+| Personne en règle | Verwaltung | Un Nachweis expire lundi : les heures planifiées de cette personne à partir de lundi sont bloquées. |
+| Personne instruite | Qualitätsmanagement | Einweisung manquante : la Schicht ne peut pas être tenue. |
+| Véhicule et conducteur | Fuhrpark | TÜV expiré : les Schichten desservies par ce véhicule sont à risque. |
+| Trajet | Fahrgemeinschaft | Groupe sans conducteur après un changement de plan. |
+| Logement | Unterkunft | Schicht éloignée sans décision Unterkunft ou Tankgeld. |
+| Matériel | Materialwirtschaft | Bereitstellung non confirmée avant la Schicht. |
+| Carburant | Kraftstoff | Tankgeld-Anfrage bloquée pour un trajet planifié. |
+| Système | Administrator | Compte ou droit manquant : la personne ne peut ni confirmer ni signer. |
+
+
+### Comment la boucle générale tient toutes les autres
+
+- Le Soll descend. La propriétaire règle le Soll général. Le Zwilling en déduit le Soll de chaque maillon et de chaque condition. Les objectifs des profils du chapitre 7 ne sont plus indépendants : ce sont les parts de chaque profil dans l'objectif général.
+- L'écart remonte dans une seule unité. Chaque écart d'un profil est traduit en heures bloquées ou perdues. Deux Nachweise expirés, un LN non signé et une Schicht à découvert deviennent comparables.
+- Les écarts s'additionnent. L'écart général est la somme des pertes de chaque maillon. On descend d'un clic : écart général, maillon, projet, profil, action. Rien n'est compté deux fois, rien n'échappe.
+- Le goulot commande. Le maillon le plus faible de la semaine fixe la priorité de tous les profils. Si la preuve est en retard, les actions qui débloquent des LN passent devant chez tout le monde.
+- Les effets croisés sont connus. Chaque action du catalogue porte ses effets sur les autres maillons. Un remplaçant venu de loin couvre la Schicht mais demande un logement et consomme l'enveloppe LV plus vite. Les options sont classées par leur effet sur la boucle générale, pas sur le chiffre d'un seul profil.
+- Une seule liste de priorités. Les trois actions du jour de chaque profil sont triées par heures débloquées pour toute la chaîne.
+
+> Ce qui ne se traduit pas en heures (Tankbelege envoyés à Lexoffice, droits, qualité des données) reste mesuré dans sa propre unité et apparaît comme condition de gestion. Le concept ne force pas une conversion qui serait fausse.
+
+
+## 4. Ce que font les grands groupes, et ce que Josan en reprend
 
 | Référence | Principe | Repris dans le Zwilling |
 |---|---|---|
@@ -58,7 +114,7 @@ Le schéma de la propriétaire est le modèle. Trois éléments le complètent p
 > Les sources sont listées en fin de document. Les rapports Gartner sont payants : seuls leurs résumés publics ont été lus.
 
 
-## 4. L'app telle qu'elle est : le terrain de la régulation
+## 5. L'app telle qu'elle est : le terrain de la régulation
 
 L'inventaire a lu les 73 dossiers de modules et l'ancien écran central. Il en sort 1535 lignes. Une ligne est une décision (accepter, refuser, libérer), une action (saisir, envoyer, attribuer) ou une alerte qui demande à quelqu'un d'agir.
 
@@ -77,7 +133,7 @@ L'inventaire a lu les 73 dossiers de modules et l'ancien écran central. Il en s
 Les modules purement techniques (navigation, coque, recherche, tutoriels, permissions de l'appareil) ne contiennent aucune décision. Ce que l'app ne fait pas n'apparaît nulle part dans ce concept : pas de relance de factures, pas de comptabilité externe, pas de commande de matériel. Le seul lien avec Lexoffice est l'envoi des Tankbelege, dans le module Kraftstoff.
 
 
-## 5. Qui reçoit quoi
+## 6. Qui reçoit quoi
 
 La distribution suit les 15 profils de l'app, plus l'employé lui-même et le Sakra sur place. Une ligne peut aller à plusieurs profils. Les règles ci-dessous sont tirées des réponses de la propriétaire.
 
@@ -126,9 +182,9 @@ La distribution suit les 15 profils de l'app, plus l'employé lui-même et le Sa
 Aujourd'hui quatre mécanismes décident séparément qui reçoit quoi : le Kompass, la bande « Josan denkt mit », « Meine Schritte » et le moteur des Abläufe. Ils sont remplacés par une seule table, le catalogue, lue par tous. Les étapes d'argent ne sont plus masquées à leur titulaire : elles restent protégées par les droits, comme aujourd'hui.
 
 
-## 6. Les boucles, profil par profil
+## 7. Les boucles, profil par profil
 
-Chaque profil reçoit sa boucle. Les objectifs ci-dessous sont des valeurs de départ, à régler par la propriétaire. Tous se mesurent avec les données que l'app possède déjà, et tous les leviers cités existent dans le catalogue.
+Chaque profil tient un maillon ou une condition de la boucle générale, et reçoit sa boucle. Les objectifs ci-dessous sont des valeurs de départ, à régler par la propriétaire. Tous se mesurent avec les données que l'app possède déjà, et tous les leviers cités existent dans le catalogue.
 
 ### Geschäftsführung (275 lignes)
 
@@ -389,21 +445,23 @@ Mesure la rentabilité et prépare les chiffres des autres boucles.
 - Rechnung bezahlt / offen markieren
 
 
-## 7. Quatre boucles en cascade
+## 8. La même boucle, à quatre vitesses
 
-Les boucles des profils s'emboîtent. Chaque niveau fixe le Soll du niveau en dessous ; la propriétaire règle le niveau du haut.
+La boucle générale tourne à quatre vitesses. Chaque vitesse fixe le Soll de la vitesse en dessous ; la propriétaire règle celle du haut.
 
-| Boucle | Rythme | Soll | Leviers | Temps mort |
+| Vitesse | Rythme | Ce que la boucle règle | Leviers | Temps mort |
 |---|---|---|---|---|
-| Entreprise | mois | Projets dans leur contrat, boucles des profils au vert. | Décisions de la Geschäftsführung, Strategie, Kontingent. | semaines |
-| Projet | semaine | Enveloppe LV consommée au rythme du chantier ; LN envoyé à temps. | Nachtrag, répartition des fonctions, relance du Rücklauf. | 7 à 14 jours |
-| Profil | jour | Objectifs du chapitre 6. | Les actions du profil, Vertretung, délégation. | 1 à 3 jours |
-| Schicht | heure | Aucune Schicht à découvert, plan confirmé. | Ersatz, relance, véhicule, Fahrgemeinschaft. | minutes |
+| Entreprise | mois | Le Soll général : part des heures commandées qui arrivent au bilan, dans les contrats. | Décisions de la Geschäftsführung, Strategie, Kontingent. | semaines |
+| Projet | semaine | La chaîne de l'heure d'un projet : enveloppe LV, preuve à temps. | Nachtrag, répartition des fonctions, relance du Rücklauf. | 7 à 14 jours |
+| Profil | jour | Le maillon ou la condition du profil (chapitre 7). | Les actions du profil, Vertretung, délégation. | 1 à 3 jours |
+| Schicht | heure | Une heure précise : couverte, confirmée, conditions au vert. | Ersatz, relance, véhicule, Fahrgemeinschaft. | minutes |
+
+Une cinquième boucle, lente, apprend : chaque mois le Zwilling compare ses prévisions à ce qui s'est passé, corrige ses seuils et propose un nouveau Soll général.
 
 Un canal d'alarme direct existe en plus : un Arbeitsunfall ou un risque de sécurité arrive immédiatement à la Geschäftsführung, sans passer par les niveaux.
 
 
-## 8. Tout est relié : la propagation
+## 9. Tout est relié : la propagation
 
 Chaque geste dans l'app devient un événement. Le Zwilling connaît les objets qu'il touche et prévient tous les profils concernés au même instant. L'app possède déjà des chaînes de ce type ; elles deviennent le modèle général.
 
@@ -424,7 +482,7 @@ Chaque geste dans l'app devient un événement. Le Zwilling connaît les objets 
 Un scénario est une copie de la situation où le Zwilling applique les mêmes actions qu'en vrai. On compare deux scénarios côte à côte, on retient l'un, et ses actions s'exécutent. Ce qui a été simulé est exactement ce qui sera fait, avec la trace de la décision.
 
 
-## 9. L'autonomie, action par action
+## 10. L'autonomie, action par action
 
 | Niveau | Rôle de l'humain | Le Zwilling | Exemple |
 |---|---|---|---|
@@ -437,14 +495,15 @@ Un scénario est une copie de la situation où le Zwilling applique les mêmes a
 Chaque ligne du catalogue reçoit un niveau, réglé par la propriétaire. Tout commence au niveau 1 ou 2. Une action ne monte d'un niveau qu'après un historique mesuré : nombre d'exécutions, corrections humaines, erreurs. Les actions du Zwilling sont journalisées comme celles d'un collaborateur.
 
 
-## 10. Trois écrans
+## 11. Trois écrans
 
 
-### Leitstand : les exceptions d'abord
+### Leitstand : la boucle générale, puis les exceptions
 
-(Maquette Leitstand : quatre tuiles d'état, puis les exceptions classées, chacune avec ses options.)
+(Maquette Leitstand : la chaîne de l'heure avec son goulot, quatre tuiles d'état, puis les exceptions classées, chacune avec ses options.)
 
-- Peu d'exceptions, classées par effet. Une alerte sans action possible n'est pas affichée.
+- En tête, la boucle générale : la chaîne de l'heure de la semaine, le goulot marqué. Un clic sur un maillon ouvre ses pertes par projet, par profil, par action.
+- Peu d'exceptions, classées par heures en jeu. Une alerte sans action possible n'est pas affichée.
 - Chaque exception montre les profils touchés, deux ou trois options et un bouton.
 - Chaque chiffre porte sa fraîcheur. Un curseur de temps rejoue une semaine passée ou montre la prévision.
 
@@ -453,14 +512,14 @@ Chaque ligne du catalogue reçoit un niveau, réglé par la propriétaire. Tout 
 
 (Maquette Mein Zwilling : les objectifs du profil avec leur état, puis trois actions au plus.)
 
-Chaque profil voit ses objectifs, leur état, et trois actions au plus. « Alles erledigt » ne s'affiche que si c'est vrai.
+Chaque profil voit ses objectifs, leur état, leur poids dans la boucle générale, et trois actions au plus, triées par heures débloquées. « Alles erledigt » ne s'affiche que si c'est vrai.
 
 
 ### Regler : un objectif, tous ses paramètres
 
 (Maquette Regler : Ist, Soll, valeur atteignable, puis la liste des paramètres avec leur effet simulé.)
 
-On saisit un objectif. Le Zwilling montre l'Ist, ce qui est atteignable, et tous les paramètres qui agissent dessus, avec leur effet rejoué sur les quatre dernières semaines. On coche, on valide, la boucle tourne. C'est la réponse à « pouvoir entrer un objectif en fonction d'un Ist et avoir tous les paramètres possibles pour l'atteindre ».
+On saisit un objectif, le Soll général ou celui d'un maillon. Le Zwilling montre l'Ist, ce qui est atteignable, et tous les paramètres qui agissent dessus, avec leur effet rejoué sur les quatre dernières semaines et leurs effets croisés sur les autres maillons. On coche, on valide, la boucle tourne. C'est la réponse à « pouvoir entrer un objectif en fonction d'un Ist et avoir tous les paramètres possibles pour l'atteindre ».
 
 
 ### Le paramétrage tient sur une page
@@ -468,7 +527,7 @@ On saisit un objectif. Le Zwilling montre l'Ist, ce qui est atteignable, et tous
 Une matrice : profil, titulaire, Vertretung, objectifs, niveau d'autonomie. Tout est prérempli depuis ce concept et depuis les données actuelles. Il faut trois réglages au plus par profil. Les dizaines de cartes de réglage actuelles disparaissent.
 
 
-## 11. Un lundi matin, de bout en bout
+## 12. Un lundi matin, de bout en bout
 
 | Heure | Ce qui se passe |
 |---|---|
@@ -480,19 +539,19 @@ Une matrice : profil, titulaire, Vertretung, objectifs, niveau d'autonomie. Tout
 | 05:52 | Le remplaçant confirme. Le Leitstand repasse au vert. L'événement rejoint l'historique qui sert aux prochaines prévisions. |
 
 
-## 12. Mise en œuvre
+## 13. Mise en œuvre
 
-Une boucle fermée à la fois. Chaque étape arrive avec sa clé, sur staging puis en prod, avec la paie contrôlée identique avant et après.
+D'abord la boucle générale, ensuite ses maillons. Chaque étape arrive avec sa clé, sur staging puis en prod, avec la paie contrôlée identique avant et après.
 
 | Étape | Contenu | Résultat visible |
 |---|---|---|
 | 1 | Le catalogue devient la table de distribution unique : profils par ligne, Vertretung, fin du masquage des étapes d'argent. | Chaque profil reçoit ses Abläufe et ses alertes. « Alles erledigt » dit vrai. |
-| 2 | Le journal d'événements : chaque module émet ses événements, reliés aux objets touchés. | La propagation du chapitre 8 fonctionne pour tous les modules. |
-| 3 | Première boucle fermée : plan, confirmation, Durchführung, LN. Soll, Ist, écart, actions. | Mein Zwilling de l'Einsatzleitung et du LN-Management. |
-| 4 | Les boucles des 13 autres profils, avec leurs objectifs de départ. | Mein Zwilling pour chaque profil ; Leitstand complet. |
+| 2 | Le journal d'événements et le modèle unique : chaque module émet ses événements, reliés aux mêmes objets (personne, Schicht, chantier, position LV, véhicule, logement, LN). | La propagation du chapitre 9 fonctionne pour tous les modules. |
+| 3 | La boucle générale : la chaîne de l'heure mesurée de bout en bout, par projet et par semaine, avec ses conditions et son goulot. | Le Leitstand montre la chaîne ; on voit où les heures se perdent. |
+| 4 | Les 15 profils branchés comme maillons et conditions : Soll descendu du Soll général, écarts en heures, priorités communes. | Mein Zwilling pour chaque profil, trié par effet sur la boucle générale. |
 | 5 | L'observateur et les prévisions : enveloppes LV, couverture des semaines à venir. | Les alertes arrivent avant l'écart. |
-| 6 | Le Regler, les scénarios et les niveaux d'autonomie. | On règle un objectif et ses paramètres sur une page. |
-| 7 | Retrait des anciennes cartes et des quatre anciens mécanismes de distribution. | Un seul Zwilling. |
+| 6 | Le Regler, les effets croisés, les scénarios et les niveaux d'autonomie. | On règle le Soll général ou un maillon sur une page. |
+| 7 | Retrait des anciennes cartes et des quatre anciens mécanismes de distribution. | Un seul Zwilling, une seule boucle. |
 
 
 ### Ce qui existe déjà et sert de base
@@ -515,7 +574,8 @@ Une boucle fermée à la fois. Chaque étape arrive avec sa clé, sur staging pu
 
 - 91 lignes sur 1535 portent le choix de la propriétaire. Les autres sont des propositions : contrôlées contre ses réponses, elles tombent juste 64 fois sur 91, et à un profil près 79 fois sur 91.
 - L'inventaire a repéré les actions par recherche dans le code, pas par lecture ligne à ligne de chaque fichier. Quelques actions peuvent manquer ou apparaître deux fois.
-- Les objectifs chiffrés du chapitre 6 sont des valeurs de départ, pas des mesures.
+- La traduction des écarts en heures et les effets croisés entre maillons sont à construire : l'app possède les données, pas encore ce calcul.
+- Les objectifs chiffrés du chapitre 7 sont des valeurs de départ, pas des mesures.
 - Les maquettes montrent des chiffres d'exemple.
 
 
