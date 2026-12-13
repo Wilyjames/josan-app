@@ -8,6 +8,7 @@
 //   ⑥ A8 : les propositions suivent le plan (l'envoi fait relire les modules qui en dépendent) ;
 //   ⑦ O2 : le Vorausblick donne la Machbarkeit et la Wochenprognose Kraftstoff des semaines à venir ;
 //   ⑩ 147/169 : le plan envoyé fait relire le Fuhrpark (véhicules affectés aux besoins « Auto »), sinon « nicht gemessen ».
+//   ⑪ 167 : une Schicht relie personne, chantier, position du LV, LN et heures (drill-down de la Kette).
 // ============================================================
 import { describe, it, expect, vi, afterEach } from "vitest";
 import fs from "node:fs";
@@ -399,5 +400,80 @@ describe("⑩ 147/169 — le plan changé fait relire le Fuhrpark : véhicules a
     const F = await import("../q3/fuhrparkMit.js");
     expect(F.FUHRPARK_QK).toEqual(["fuhrpark", "uebersicht"]);
     expect(lies("src/modules/fuhrpark/hooks.js")).toContain('queryKey: ["fuhrpark", "uebersicht"]');
+  });
+});
+
+describe("⑪ 167 — une Schicht relie personne, chantier, position du LV, LN et heures (drill-down de la Kette)", () => {
+  // KW51 : lundi 14.12, Baustelle Nord (Projekt-Nr P-1, Kunde « InfraGO Test » : gabarit déduit du nom), quatre personnes le lundi.
+  const WOCHE = (kunde = "InfraGO Test") => {
+    const days = Array.from({ length: 7 }, () => ({}));
+    days[0] = { uhrzeit: "06:00-14:00", kunde, pnr: "P-1" };
+    const pd = (n, funktion, extra = {}) => ({ perDay: { 0: { gemeldet: n, funktion, ...extra } } });
+    return { tag: "KW51-erfunden", monday: "2026-12-14", blocks: [{ titles: Array(7).fill("Baustelle Nord"), days,
+      pers: [pd("Testperson A", "100"), pd("Testperson B", "150"), pd("Testperson C", "200"), pd("Testperson D", "150", { lnwBuchstabe: "A" })] }] };
+  };
+  const PROJ = [{ id: "p1", titel: "Projekt Nord", pnr: "P-1", lose: [{ id: "l1", projektNr: "L-1", positionen: [{ nr: "01.02.0010." }] }] }];
+  const nach = (st) => Object.fromEntries(st.zeilen.map((z) => [z.name, z.lv]));
+
+  it("pur : projet, Los, lettre (surcharge, sinon la table du Kunde) et position présente dans le LV — sinon le motif", async () => {
+    await lade({ [Q3]: "an" });
+    const L = await import("../q3/schichtLv.js");
+    const st = L.schichtenMitLv({ weeks: [WOCHE()], baustelle: "Baustelle Nord", heute: "2026-12-15", projekte: PROJ, sd: {}, lnState: {} });
+    const m = nach(st);
+    expect(m["Testperson A"]).toMatchObject({ gemessen: true, projekt: "Projekt Nord", los: "L-1", buchstabe: "A", position: "01.02.0010", grund: null });
+    expect(m["Testperson B"]).toMatchObject({ buchstabe: "C", position: "01.01.0010", grund: "nicht_im_lv" });
+    expect(m["Testperson C"]).toMatchObject({ buchstabe: "H", position: null, grund: "ohne_position" });
+    expect(m["Testperson D"]).toMatchObject({ buchstabe: "A", position: "01.02.0010", grund: null });
+    expect([st.zeilen.length, st.zugeordnet, st.stundenGesamt, st.zeilen[0].ln]).toEqual([4, 2, 30, "kein LN"]);
+    expect(st.stundenZugeordnet).toBe(15);   // 7,5 h je Schicht (Pause des Plans)
+    // après « heute » : rien ; autre Baustelle : rien
+    expect(L.schichtenMitLv({ weeks: [WOCHE()], baustelle: "Baustelle Nord", heute: "2026-12-13", projekte: PROJ, sd: {} }).zeilen).toEqual([]);
+    expect(L.schichtenMitLv({ weeks: [WOCHE()], baustelle: "Baustelle Süd", heute: "2026-12-15", projekte: PROJ, sd: {} }).zeilen).toEqual([]);
+  });
+
+  it("pur : jamais deviné — projets non lus = nicht gemessen ; Kunde sans gabarit, deux projets, Los ambigu = le motif", async () => {
+    await lade({ [Q3]: "an" });
+    const L = await import("../q3/schichtLv.js");
+    const blind = L.schichtenMitLv({ weeks: [WOCHE()], baustelle: "Baustelle Nord", heute: "2026-12-15", projekte: null, sd: {} });
+    expect([blind.gemessen, blind.zugeordnet, blind.zeilen.every((z) => z.lv.gemessen === false), blind.zeilen[0].ln]).toEqual([false, 0, true, "LN nicht gelesen"]);
+    const ohneSd = nach(L.schichtenMitLv({ weeks: [WOCHE()], baustelle: "Baustelle Nord", heute: "2026-12-15", projekte: PROJ, sd: null }));
+    expect([ohneSd["Testperson A"].gemessen, ohneSd["Testperson D"].grund]).toEqual([false, null]);   // la surcharge se lit sans Stammdaten
+    expect(nach(L.schichtenMitLv({ weeks: [WOCHE("Kunde ohne Vorlage")], baustelle: "Baustelle Nord", heute: "2026-12-15", projekte: PROJ, sd: {} }))["Testperson A"].grund).toBe("kunde_offen");
+    expect(nach(L.schichtenMitLv({ weeks: [WOCHE()], baustelle: "Baustelle Nord", heute: "2026-12-15", projekte: [...PROJ, { ...PROJ[0], id: "p2" }], sd: {} }))["Testperson A"].grund).toBe("mehrere_projekte");
+    const zweiLose = [{ ...PROJ[0], lose: [{ id: "l1", positionen: [] }, { id: "l2", positionen: [] }] }];
+    expect(nach(L.schichtenMitLv({ weeks: [WOCHE()], baustelle: "Baustelle Nord", heute: "2026-12-15", projekte: zweiLose, sd: {} }))["Testperson A"].grund).toBe("kein_los");
+    expect(nach(L.schichtenMitLv({ weeks: [WOCHE()], baustelle: "Baustelle Nord", heute: "2026-12-15", projekte: [], sd: {} }))["Testperson A"].grund).toBe("kein_projekt");
+    expect(L.lnText({ st: "geprueft" }, true)).toBe("LN geprüft");
+    expect(L.lnText({ st: "irgendwas" }, true)).toBe("LN in Arbeit");
+  });
+
+  it("AUS : aucun nœud, aucune lecture ; AN : la carte dit les positions et les motifs en allemand", async () => {
+    await lade({});
+    let gelesen = 0;
+    const A = await import("../q3/SchichtLv.jsx");
+    A.schichtLvLeserSetzen(() => { gelesen += 1; return { projekte: PROJ, sd: {} }; });
+    expect(r(h(A.default, { weeks: [WOCHE()], baustelle: "Baustelle Nord", heute: "2026-12-15" }))).toBe("");
+    expect(gelesen).toBe(0);
+    await lade({ [Q3]: "an" });
+    const B = await import("../q3/SchichtLv.jsx");
+    const L = await import("../q3/schichtLv.js");
+    const st = L.schichtenMitLv({ weeks: [WOCHE()], baustelle: "Baustelle Nord", heute: "2026-12-15", projekte: PROJ, sd: {}, lnState: {} });
+    const html = r(h(B.SchichtLvKarte, { stand: st })).replace(/ /g, " ");
+    for (const t of ["Schichten und LV-Position", "2 von 4 zugeordnet · 15 Std. von 30 Std.", "LV 01.02.0010", "Position nicht im LV des Loses · 01.01.0010",
+      "Buchstabe ohne LV-Position", "Projekt Nord · Los L-1", "LN-Buchstabe A", "kein LN", "Mo 14.12."]) expect(html).toContain(t);
+    expect(html.replace(/<style>[^<]*<\/style>/, "").replace(/<[^>]+>/g, " ")).not.toMatch(/nicht_im_lv|ohne_position|undefined|null/);   // le texte lu, sans les attributs
+    const blind = r(h(B.SchichtLvKarte, { stand: L.schichtenMitLv({ weeks: [WOCHE()], baustelle: "Baustelle Nord", heute: "2026-12-15", projekte: null, sd: null }) }));
+    expect(blind).toContain("Projekte nicht gelesen — nicht gemessen");
+    expect(blind).toContain("LV-Position nicht gemessen");
+  });
+
+  it("l'hôte : deux lignes dans KetteReste (l'import et la carte sous les profils) ; pas de lecture hors projets et fiche Kunden", () => {
+    const k = lies("src/modules/zwillingRegler/conceptReste/KetteReste.jsx");
+    expect(k).toMatch(/import SchichtLv from "\.\.\/q3\/SchichtLv\.jsx";/);
+    expect(k).toMatch(/<SchichtLv weeks=\{daten\.weeks\} baustelle=\{projekt\} heute=\{heute\} lnState=\{daten\.lnState\} \/>/);
+    const c = lies("src/modules/zwillingRegler/q3/SchichtLv.jsx");
+    expect(c).toMatch(/\{ kundenStammdaten: sd\.kundenStammdaten \}/);
+    expect(c).not.toMatch(/lohn/i);
+    expect(lies("src/modules/zwillingRegler/q3/schichtLv.js")).not.toMatch(/from "[^"]*lohn/i);
   });
 });

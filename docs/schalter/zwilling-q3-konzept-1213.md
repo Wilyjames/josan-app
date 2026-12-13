@@ -71,6 +71,18 @@ chapitres 7 et 8 (organes, raccordements, grands groupes), trouvé par le contre
   roulant, TÜV, places ; permis non lu ici, dit). Fuhrpark illisible → « nicht gemessen ». Fichiers : `q3/fuhrparkMit.js` ;
   `q3/mitgezogenStand.js`, `q3/nachziehen.js`, `q3/Mitgezogen.jsx`. Aucun hôte de plus.
 
+- **Ligne 167 (ch. 8 Celonis) — une Schicht relie personne, chantier, position du LV, LN et heures** : la position du LV
+  n'était reliée que par les alarmes LV. AN : dans le drill-down de la « Kette der Stunde » (Leitstand, glied → projet), sous
+  les profils, la carte « Schichten und LV-Position » liste les Schichten du chantier jusqu'à aujourd'hui (personne, fonction,
+  heures, LN) avec leur projet, leur Los, la lettre du LN et la position du LV. Aucune règle neuve : `gehoertZuProjekt`
+  (Projekt-Nr, A-Nr, Baustelle rattachée), `losFuerLn`, la surcharge `lnwBuchstabe` de la Schicht sinon `rollenCodeFuer`
+  sur le Kunde réglé (`kundeEntscheidung` : jamais la proposition incertaine), `ABRUF_TABELLE` (décision 102 ; K seulement
+  sous `projekte:ln_stand_massgeblich_1211`), puis présence dans le LV du Los. Sinon le motif, en allemand (« Kunde ohne
+  LN-Vorlage », « Position nicht im LV des Loses » …) ; projets non lus → « nicht gemessen ». Lecture, une fois par séance :
+  `state:projekte` et, des Stammdaten, `kundenStammdaten` seul. Rien d'écrit, aucune donnée de paie. Fichiers :
+  `q3/schichtLv.js`, `q3/SchichtLv.jsx` ; `conceptReste/KetteReste.jsx` (l'import et une ligne). Scène :
+  `zwillingRegler/__tests__/browser/concept-reste.html?t=kette&q3=1` (`&lv=0` : projets non lus).
+
 **Bancs** : `src/modules/zwillingRegler/__tests__/q3-konzept-1213.test.jsx`. Scènes : `zwillingRegler/__tests__/browser/raccord36.html?v=assistent&q3=1`, `raccord36.html?v=vorschlag&q3=1` (`&soll=start` : lecture tombée), `zwillingRegler/__tests__/browser/q3.html?v=mitgezogen|imvorschlag` (`&dark=1`, `&an=0`).
 Scène O2 : `zwillingRegler/etape6/__tests__/browser/vorausblick.html?s=o2`.
 Captures : `docs/z1-rapports/captures-q3k-1213/`.
