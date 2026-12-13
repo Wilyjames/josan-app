@@ -20,7 +20,8 @@ import { MIG, objekteDerMigration, inverseDerMigration, funktionUrteil, tabelleU
 
 const FEST = ["20261213120000_zwilling_alle_sinne.sql", "20261213121300_zwilling_nur_hauptprofil.sql", "20261213121310_zwilling_traeger_klassen_nachtrag.sql",
   "20261213140000_zwilling_leitstand_voll.sql", "20261213153000_josan_voll_messung_baustelle.sql", "20261213170000_zwilling_concept_reste.sql",
-  "20261213600400_n1_client_fehler_meldung.sql", "20261213610000_zwilling_nur_hauptprofil_ueberall.sql", "20261213650000_q7b_client_fehler_search_path.sql"];
+  "20261213600400_n1_client_fehler_meldung.sql", "20261213610000_zwilling_nur_hauptprofil_ueberall.sql", "20261213650000_q7b_client_fehler_search_path.sql",
+  "20261213650100_q7b_messung_nur_server_leitung.sql"];
 const LISTE = [...FEST, ...fs.readdirSync(MIG).filter((f) => /^202612136[34]\d{4}_.*\.sql$/.test(f)).sort()];
 const KEYS = ["zwilling:ein_zustand_1213", "zwilling:katalog_verteilung_1213", "zwilling:regler_1213", "zwilling:schliessen_katalog_1213",
   "zwilling:alle_sinne_1213", "zwilling:leitstand_voll_1213", "zwilling:fristen_wirken_1213", "zwilling:concept_reste_1213",
@@ -28,7 +29,9 @@ const KEYS = ["zwilling:ein_zustand_1213", "zwilling:katalog_verteilung_1213", "
 /** Ouvertes à tout compte connecté, par construction : le compteur d'erreurs du client ; deux lignes Josan du Mitarbeiter. */
 const OFFEN_FUER_ALLE = ["client_fehler_zaehlen", "zwilling_josan_ja_messen"];
 /** Réservées à la Leitung (Geschäftsführung, Administrator). */
-const NUR_LEITUNG = ["zwilling_dossier_lesen", "zwilling_regler_titulare", "zwilling_profil_traeger_setzen", "zwilling_leitstand_soll_setzen", "client_fehler_meldungen"];
+const NUR_LEITUNG = ["zwilling_dossier_lesen", "zwilling_regler_titulare", "zwilling_profil_traeger_setzen", "zwilling_leitstand_soll_setzen", "client_fehler_meldungen",
+  // 20261213650100 : les écritures de mesure (le serveur ou la Leitung)
+  "zwilling_kette_woche_schreiben", "zwilling_autonomie_melden", "zwilling_eine_hand_messen", "zwilling_kette_woche_korrigieren"];
 const LEITUNG = ["master", "chefin"];
 const PAIE_SANTE_TAB = /(from|join|update|into)\s+public\.(lohn_abrechnungen|lohn_abrechnungsstand|lohn_exporte|lohn_freigaben|lohn_klaerungsfaelle|lohn_nachweis_azk|lohn_stundensaetze|lohnsatz_kv_eintraege|lohn_kv_eintraege|lohnkosten_kv_perioden|medizinisch_zugriffe|personalakte_dokumente|personalakte_kv_dokumente|arbeitsunfaelle|ma_dokumente)\b/i;
 
@@ -41,7 +44,7 @@ beforeAll(async () => {
 afterAll(async () => { if (db) await db.close(); });
 
 describe("Q7b ① — les objets des migrations du jour, sur le catalogue", () => {
-  it("la liste est complète (8 migrations nommées + 650000, plus MESURE/HF3 présentes)", () => {
+  it("la liste est complète (8 migrations nommées + 650000/650100, plus MESURE/HF3 présentes)", () => {
     for (const m of FEST) expect(fs.existsSync(`${MIG}/${m}`), m).toBe(true);
     expect(funktionen.size).toBeGreaterThan(40);
   });
