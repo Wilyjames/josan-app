@@ -1,0 +1,276 @@
+// ============================================================
+//  Z1 · HOTFIX HF1 (13.12.2026) — LA VÉRITÉ DES CHIFFRES DE « KETTE DER STUNDE ».
+//  Clé `fix:stundenkette_wahrheit_1213` (AUS par défaut ; AUS = la mesure d'hier, à l'octet).
+//
+//  CE QUE LA CAPTURE DE LA PROD MONTRAIT, ET POURQUOI (rapport docs/z1-rapports/hotfix-kette-1213.md) :
+//   ① « Durchgeführt 0 h » : la mesure d'hier (stundenKette.js#wocheMessen) lisait le constat dans l'état de module de
+//     lib/woche.js. L'app le pose au démarrage même quand la lecture de `state:durchfuehrung` tombe ou qu'aucun constat
+//     n'existe encore (repli `{}`) : chaque Schicht porte alors `konstatOffen`, la mesure se croit « lue », et compte 0 h.
+//     Ici : les trois magasins du constat sont lus EXPLICITEMENT (Durchführung, Ist-Zeiten, Anwesenheit) — un LN prouvé
+//     prouve aussi la Durchführung — et une Schicht sans aucun constat est « noch nicht erfasst », jamais une perte.
+//   ② « Nachgewiesen 0 h · ohne Verlust » : chaque maillon était borné par le précédent ; borné par un faux 0, il valait 0,
+//     et sa perte 0. Ici : trois états par Schicht et par maillon (ja / offen / verloren), chaque heure suit UN chemin.
+//   ③ « Lücke 1.052,1 h » > « 1.052 h beauftragt » : l'écart additionnait des pertes arrondies chantier par chantier.
+//     Ici : Lücke = beauftragt − (dernier maillon MESURÉ + ce qui y est encore offen), arrondie une seule fois ; les
+//     pertes affichées se télescopent exactement sur les chiffres affichés.
+//   ④ « System in Ordnung » : une condition sans règle n'était jamais mesurée. Ici : « nicht gemessen » ; une condition
+//     n'est « in Ordnung » que si la file a été lue, et elle dit sur quoi elle a été vérifiée (Schichten des 4 semaines
+//     à venir, période, heure).
+//   ⑤ La période et l'heure de la mesure sont dites en clair (KW, dates, « Stand 08:14 Uhr »).
+//  Fichier PUR : ni React, ni réseau. Paie : rien n'est lu de la paie (le maillon 6 reste « nicht gemessen »).
+// ============================================================
+import { schalterAn } from "../../../data/backendFlag.js";
+import { weekEinsaetze, geplanteSchicht, NICHT_DURCHGEFUEHRT } from "../../../lib/woche.js";
+import { dayDate, isoDay, isoWeek, berlinTagPlus } from "../../../lib/dates.js";
+import { istKeinName } from "../../../lib/dispo/wocheErsetzenPlan.js";
+import { dwKey, dsKey } from "../../durchfuehrung/logic.js";
+import { praesenzBrancheVon } from "../../zeitbefund/adapter.js";
+import { GLIEDER, BEDINGUNGEN, wochenMessen, ketteSumme, bedingungenMessen } from "../stundenKette.js";
+
+export const WAHRHEIT_SCHALTER = "fix:stundenkette_wahrheit_1213";
+export const PREMIUM_SCHALTER = "zwilling:kette_premium_1213";
+export const wahrheitAn = () => { try { return schalterAn(WAHRHEIT_SCHALTER) === true; } catch { return false; } };
+export const kettePremiumAn = () => { try { return schalterAn(PREMIUM_SCHALTER) === true; } catch { return false; } };
+
+/** Les 4 semaines à venir sur lesquelles les conditions se mesurent (concept : une condition bloque des heures FUTURES). */
+export const ZUKUNFT_TAGE = 28;
+
+const R1 = (x) => Math.round(x * 10) / 10;
+const txt = (v) => (v == null ? "" : String(v)).trim();
+const LN_BELEGT = new Set(["akzeptiert", "unterschrieben", "abgeleitet"]);
+const istObjekt = (x) => !!x && typeof x === "object";
+
+/** Le statut d'un maillon : `gemessen` (au moins une heure jugée), `nicht_erfasst` (source lue, rien encore constaté),
+ *  `nicht_gelesen` (source pas lue), `ohne_quelle` (l'app n'a pas de source pour ce maillon). */
+export const STATUS_TEXT = Object.freeze({
+  gemessen: "gemessen",
+  nicht_erfasst: "noch nicht erfasst",
+  nicht_gelesen: "nicht gemessen",
+  ohne_quelle: "nicht gemessen",
+});
+
+function schichtSid(week, e) {
+  const b = week && Array.isArray(week.blocks) ? week.blocks[e.block] : null;
+  const d = b && b.days ? b.days[e.tag] : null;
+  return d && d.sid ? String(d.sid) : null;
+}
+
+/**
+ * Le chemin d'UNE Schicht à travers les maillons 1 à 5 : pour chaque maillon "ja" | "offen" | "nein" | null (déjà perdue).
+ * `q` : les magasins lus ({ durch, ist, anwesen, ln }) — `null` = pas lu.
+ */
+export function schichtWeg(e, weekTag, q) {
+  // Une Schicht constatée « nicht durchgeführt » sort des Schichten qui comptent dans lib/woche.js (wirk = NICHT_DURCHGEFUEHRT) :
+  // elle était pourtant planifiée — sa perte appartient au maillon 4, pas au maillon 2.
+  const geplant = geplanteSchicht(e) || e.wirk === NICHT_DURCHGEFUEHRT;
+  const bestaetigt = geplant && !e.unbestaetigt;
+  const w = { 1: "ja", 2: geplant ? "ja" : "nein", 3: null, 4: null, 5: null };
+  if (!geplant) return w;
+  w[3] = bestaetigt ? "ja" : "nein";
+  if (!bestaetigt) return w;
+  const lnRec = istObjekt(q.ln) ? q.ln[`${weekTag}|${e.block}|${e.tag}`] : null;
+  const lnBelegt = istObjekt(lnRec) && LN_BELEGT.has(txt(lnRec.st));
+  const dRec = istObjekt(q.durch) ? q.durch[dwKey(weekTag, e.name)] : null;
+  const dst = istObjekt(dRec) && istObjekt(dRec.schichten) && istObjekt(dRec.schichten[dsKey(e)]) ? txt(dRec.schichten[dsKey(e)].st) : "";
+  const istRec = istObjekt(q.ist) ? q.ist[e.id] : null;
+  const istErfasst = istObjekt(istRec) && !!txt(istRec.von) && !!txt(istRec.bis);
+  const praesenz = istObjekt(q.anwesen) ? praesenzBrancheVon(q.anwesen[e.id]).status : "offen";
+  // ④ Durchgeführt : le constat de l'Einsatzleitung d'abord ; sans lui, une Ist-Zeit relevée, une présence « anwesend » ou un
+  //   LN prouvé sont des preuves de Durchführung. « nicht durchgeführt » (ou « abwesend » sans Ist) : une perte. Sinon : offen.
+  if (dst === "durchgefuehrt" || (dst !== "nicht_durchgefuehrt" && (istErfasst || praesenz === "anwesend" || lnBelegt))) w[4] = "ja";
+  else if (dst === "nicht_durchgefuehrt" || praesenz === "abwesend") w[4] = "nein";
+  else w[4] = "offen";
+  // ⑤ Nachgewiesen : un LN prouvé (ou la case « LN » cochée : aucun LN exigé). Un LN manquant ou renvoyé à corriger peut
+  //   encore arriver : offen, jamais une perte inventée. Une Durchführung encore offen laisse le LN offen.
+  if (w[4] === "nein") return w;
+  if (w[4] === "offen") { w[5] = "offen"; return w; }
+  w[5] = e.ln === true || lnBelegt ? "ja" : "offen";
+  return w;
+}
+
+/**
+ * Mesure la chaîne sur des semaines du plan, jours ÉCHUS seulement (≤ `bis`), à partir de `von` (ISO, inclus).
+ * @returns { summe: { [nr]: {ja, offen, nein} }, jeBaustelle: { [bst]: { [nr]: {ja, offen, nein} } }, schichten, quellen }
+ */
+export function ketteWahrMessen(weeks = [], { von = null, bis = null, durch = null, ist = null, anwesen = null, ln = null } = {}) {
+  const q = { durch, ist, anwesen, ln };
+  const leer = () => Object.fromEntries(GLIEDER.map((g) => [g.nr, { ja: 0, offen: 0, nein: 0 }]));
+  const summe = leer();
+  const jeBaustelle = {};
+  let schichten = 0;
+  for (const week of weeks || []) {
+    if (!week || !Array.isArray(week.blocks)) continue;
+    for (const e of weekEinsaetze(week)) {
+      const d = dayDate(week.monday, e.tag);
+      const iso = d ? isoDay(d) : null;
+      if (!iso || (bis && iso > bis) || (von && iso < von)) continue;
+      const stunden = (Number(e.net) || 0) / 60;
+      if (stunden <= 0 || istKeinName(e.name)) continue;
+      schichten += 1;
+      const bst = txt(e.baustelle) || "—";
+      const b = (jeBaustelle[bst] ||= leer());
+      const weg = schichtWeg(e, week.tag, q);
+      for (const g of GLIEDER) {
+        const s = weg[g.nr];
+        if (!s) continue;
+        summe[g.nr][s] += stunden; b[g.nr][s] += stunden;
+      }
+    }
+  }
+  const quellen = {
+    1: "Wochenplan (alle Schichten, auch Ausfälle)", 2: "Wochenplan (geplante Schichten)", 3: "Bestätigungen",
+    4: [durch ? "Durchführung" : null, ist ? "Ist-Zeiten" : null, anwesen ? "Anwesenheit" : null, ln ? "LN" : null].filter(Boolean).join(", ") || null,
+    5: ln ? "Leistungsnachweise" : null, 6: null, 7: null,
+  };
+  const gelesen = { 1: true, 2: true, 3: true, 4: !!(durch || ist || anwesen || ln), 5: !!ln, 6: false, 7: false };
+  return { summe, jeBaustelle, schichten, quellen, gelesen };
+}
+
+/**
+ * Les 7 maillons, la Lücke, le goulot — sur les chiffres AFFICHÉS (arrondis une fois), qui se télescopent exactement.
+ *   Ist      = heures « ja » ;  offen = heures encore en route (« noch nicht erfasst ») ; verlust = heures perdues À ce maillon.
+ *   Un maillon sans aucune heure jugée (que des offen) ou sans source lue n'est pas mesuré : ni perte, ni goulot, ni zéro.
+ *   Lücke = Σ verlust = beauftragt − (Ist + offen) du dernier maillon mesuré.
+ */
+export function ketteWahrRechnen(mess) {
+  const { summe, jeBaustelle, quellen, gelesen } = mess;
+  let kumNein = 0, kumNeinR = 0;
+  const glieder = GLIEDER.map((g) => {
+    const s = summe[g.nr];
+    kumNein += s.nein;
+    const status = !gelesen[g.nr] ? (g.nr >= 6 ? "ohne_quelle" : "nicht_gelesen")
+      : (s.ja + s.nein > 0 || g.nr <= 3) ? "gemessen" : (s.offen > 0 ? "nicht_erfasst" : "gemessen");
+    const gemessen = status === "gemessen";
+    // la perte affichée : la différence des pertes cumulées arrondies → la somme des pertes affichées = la Lücke affichée
+    const kR = R1(kumNein);
+    const verlust = gemessen && g.nr > 1 ? R1(kR - kumNeinR) : 0;
+    if (gemessen) kumNeinR = kR;
+    const teile = Object.entries(jeBaustelle).map(([projekt, v]) => ({ projekt, ja: R1(v[g.nr].ja), offen: R1(v[g.nr].offen), verlust: R1(v[g.nr].nein) }))
+      .filter((t) => t.ja || t.offen || t.verlust).sort((a, b) => b.verlust - a.verlust || b.offen - a.offen || b.ja - a.ja);
+    return { ...g, status, gemessen, stunden: gemessen ? R1(s.ja) : null, wirksam: gemessen ? R1(s.ja) : null, offen: R1(s.offen),
+      verlust, quelle: quellen[g.nr] || null, geschaetzt: false, teile,
+      jeProjekt: teile.filter((t) => t.verlust > 0).map((t) => ({ projekt: t.projekt, verlust: t.verlust })) };
+  });
+  const gem = glieder.filter((g) => g.gemessen);
+  const basis = gem.length ? gem[0].wirksam : null;
+  const letzte = gem.length ? gem[gem.length - 1] : null;
+  const luecke = gem.length ? R1(gem.reduce((s, g) => s + g.verlust, 0)) : null;
+  const offen = letzte ? letzte.offen : null;
+  let engpass = null;
+  for (const g of gem) if (g.verlust > 0 && (!engpass || g.verlust > engpass.verlust)) engpass = g;
+  return { glieder, basis, ende: letzte ? letzte.wirksam : null, letzte: letzte ? letzte.nr : null, luecke, offen,
+    engpass: engpass ? engpass.nr : null, vollstaendig: gem.length === GLIEDER.length, schichten: mess.schichten };
+}
+
+// ------------------------------------------------------------
+//  LA PÉRIODE ET L'HEURE, en clair.
+// ------------------------------------------------------------
+const kwVon = (iso) => isoWeek(new Date(`${iso}T12:00:00Z`));
+const dm = (iso) => `${iso.slice(8, 10)}.${iso.slice(5, 7)}.`;
+const dmy = (iso) => `${dm(iso)}${iso.slice(0, 4)}`;
+/** « KW 49–50 », ou « KW 51 – KW 1 » quand l'année change. */
+function kwSpanne(von, bis) {
+  const a = kwVon(von), b = kwVon(bis);
+  return a === b ? `KW ${a}` : b < a ? `KW ${a} – KW ${b}` : `KW ${a}–${b}`;
+}
+/** Le lundi (ISO) de la semaine d'un jour ISO. */
+export function montagIso(tag) {
+  const d = new Date(`${String(tag).slice(0, 10)}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
+  return d.toISOString().slice(0, 10);
+}
+/** La période mesurée : du lundi de la semaine précédente à aujourd'hui (jours échus), et les 4 semaines à venir. */
+export function zeitraum(heute) {
+  const h = String(heute || "").slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(h)) return null;
+  const von = berlinTagPlus(montagIso(h), -7);
+  const zVon = berlinTagPlus(h, 1), zBis = berlinTagPlus(h, ZUKUNFT_TAGE);
+  const kw = kwSpanne(von, h), zkw = kwSpanne(zVon, zBis);
+  return {
+    von, bis: h, kw, text: `${kw} · ${dm(von)}–${dmy(h)}`,
+    zukunft: { von: zVon, bis: zBis, kw: zkw, text: `${zkw} · ${dm(zVon)}–${dmy(zBis)}` },
+  };
+}
+const UHR = new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" });
+const TAG = new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit", year: "numeric" });
+/** « Stand 08:14 Uhr » (heute) ou « Stand 12.12.2026, 18:02 Uhr » — l'heure réelle de la mesure, jamais « gerade eben » seul. */
+export function standText(stand, jetzt = new Date()) {
+  const t = stand ? new Date(stand) : null;
+  if (!t || Number.isNaN(t.getTime())) return "Stand unbekannt";
+  const j = jetzt instanceof Date ? jetzt : new Date(jetzt);
+  const gleich = !Number.isNaN(j.getTime()) && TAG.format(t) === TAG.format(j);
+  return gleich ? `Stand ${UHR.format(t)} Uhr` : `Stand ${TAG.format(t)}, ${UHR.format(t)} Uhr`;
+}
+
+// ------------------------------------------------------------
+//  LES CONDITIONS, mesurées sur le plan des 4 semaines À VENIR.
+// ------------------------------------------------------------
+/** Les Schichten à venir (heute < jour ≤ heute + 28), qui comptent (geplanteSchicht). */
+export function zukunftSchichten(weeks = [], { von, bis }) {
+  const aus = [];
+  for (const week of weeks || []) {
+    if (!week || !Array.isArray(week.blocks)) continue;
+    for (const e of weekEinsaetze(week)) {
+      const d = dayDate(week.monday, e.tag);
+      const iso = d ? isoDay(d) : null;
+      if (!iso || iso < von || iso > bis) continue;
+      const stunden = (Number(e.net) || 0) / 60;
+      if (stunden <= 0 || istKeinName(e.name) || !geplanteSchicht(e)) continue;
+      aus.push({ e, sid: schichtSid(week, e), iso, stunden, baustelle: txt(e.baustelle) || "—" });
+    }
+  }
+  return aus;
+}
+
+/**
+ * @param faelle  la file (Kompass) — `null` : pas lue (aucune condition ne peut se dire « in Ordnung »).
+ * @param zukunft zukunftSchichten(...) — `null` : plan à venir pas lu (les heures bloquées ne se comptent pas).
+ * @returns [{ key, label, profil, status: "blockiert"|"faelle"|"ok"|"nicht_gemessen", faelle, stunden, grund, geprueft }]
+ */
+export function bedingungenWahr(faelle, zukunft) {
+  const lesbar = Array.isArray(faelle);
+  const plan = Array.isArray(zukunft) ? zukunft : null;
+  return BEDINGUNGEN.map((b) => {
+    const basis = { key: b.key, label: b.label, profil: b.profil, faelle: 0, stunden: null, geprueft: plan ? plan.length : null };
+    if (!b.regeln.length) return { ...basis, status: "nicht_gemessen", grund: "Keine Regel misst diese Bedingung bisher." };
+    if (!lesbar) return { ...basis, status: "nicht_gemessen", grund: "Aufgabenliste nicht gelesen." };
+    const eigene = faelle.filter((f) => f && b.regeln.includes(f.regel) && !f.nichtGemessen);
+    const zahl = eigene.reduce((s, f) => s + (Number(f.anzahl) || 1), 0);
+    if (!zahl) return { ...basis, status: "ok", grund: null };
+    let stunden = 0;
+    const gezaehlt = new Set();
+    if (plan && b.stunden) for (const f of eigene) {
+      for (const x of plan) {
+        const trifft = (f.sid && x.sid === String(f.sid))
+          || (!f.sid && f.baustelle && f.tag && x.baustelle === txt(f.baustelle) && x.iso === String(f.tag).slice(0, 10) && (!f.person || txt(x.e.name) === txt(f.person)));
+        if (trifft && !gezaehlt.has(x.e.id)) { gezaehlt.add(x.e.id); stunden += x.stunden; }
+      }
+    }
+    return stunden > 0 ? { ...basis, status: "blockiert", faelle: zahl, stunden: R1(stunden), grund: null }
+      : { ...basis, status: "faelle", faelle: zahl, grund: null };
+  });
+}
+
+/** L'ordre de lecture : ce qui bloque d'abord (heures décroissantes), puis les Fälle, puis le non-mesuré, puis l'ordre. */
+export function bedingungenOrdnen(bed = []) {
+  const rang = { blockiert: 0, faelle: 1, nicht_gemessen: 2, ok: 3 };
+  return [...bed].sort((a, b) => rang[a.status] - rang[b.status] || (b.stunden || 0) - (a.stunden || 0) || b.faelle - a.faelle);
+}
+
+// ------------------------------------------------------------
+//  LE CALCUL DE L'ÉCRAN : une seule entrée pour la vue d'hier et la vue premium.
+//  Clé `fix:stundenkette_wahrheit_1213` AUS : exactement le calcul d'hier (wochenMessen + ketteSumme + bedingungenMessen).
+// ------------------------------------------------------------
+export function ketteBerechnen(daten, faelle, heute) {
+  if (!daten || !Array.isArray(daten.weeks)) return null;
+  if (!wahrheitAn()) {
+    const m = wochenMessen(daten.weeks, { lnState: daten.lnState, bis: heute, stand: daten.stand || null });
+    return { kette: ketteSumme(m.jeProjekt), bed: bedingungenMessen(faelle, m.einsaetze) };
+  }
+  const z = zeitraum(heute);
+  const mess = ketteWahrMessen(daten.weeks, { von: z ? z.von : null, bis: heute || null,
+    durch: istObjekt(daten.durch) ? daten.durch : null, ist: istObjekt(daten.ist) ? daten.ist : null,
+    anwesen: istObjekt(daten.anwesen) ? daten.anwesen : null, ln: istObjekt(daten.lnState) ? daten.lnState : null });
+  const zuk = z && Array.isArray(daten.zukunft) ? zukunftSchichten(daten.zukunft, z.zukunft) : null;
+  return { wahr: true, kette: ketteWahrRechnen(mess), bed: bedingungenWahr(Array.isArray(faelle) ? faelle : null, zuk), zeitraum: z };
+}
