@@ -231,6 +231,10 @@ async function schritt(x) {
     await ruhe(1200); return ok;
   }
   if (art === "start") { await page.goto(APP, { waitUntil: "commit" }); await ruhe(2500); return true; }
+  if (art === "zeige") {   // fait défiler jusqu'au premier texte `a` et capture la fenêtre seule (sans les artefacts des barres collantes)
+    const ok = await page.evaluate((t) => { const el = [...document.querySelectorAll("body *")].find((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.includes(t))); if (!el) return false; el.scrollIntoView({ block: "center" }); return true; }, a);
+    await warten(300); await page.screenshot({ path: path.join(AUS, `${b || "zeige"}-${konto.drole}-${BREITE}.png`) }); return ok;
+  }
   if (art === "warte") { await warten(Number(a) || 500); return true; }
   if (art === "tippe") {   // une vraie frappe (Playwright fill), dans le dernier champ visible
     const loc = page.locator(`${a.split(",").map((x) => x.trim() + " >> visible=true").join(", ")}`)[c === "erst" ? "first" : "last"]();
