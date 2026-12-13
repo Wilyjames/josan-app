@@ -290,4 +290,19 @@ Toutes sous la clé `n3:q2_reste_1213`. Bancs dans `src/__tests__/n3-q2-1213/`, 
 
 Fiche : `docs/schalter/n3-q2-reste-1213.md` (9878d248ef).
 
-Attribuées à N3 par C, en cours : 6.P1, 6.T2 (impact au bureau seulement ; la suite « wer bearbeitet » est faite par J2), 6.A1, 6.V5, 6.T7. (6.T3, ligne 101 : retirée de N3, faite par J2 — z1/j2-josan-1213 @ 4d3066e560.)
+
+Lignes attribuées à N3 par C puis livrées (même clé ; 6.T3, ligne 101, retirée de N3 et faite par J2 : z1/j2-josan-1213 @ 4d3066e560) :
+
+| ligne Q2 | ce qui est fait | preuve (banc, UTC et Berlin) | sha |
+|---|---|---|---|
+| 6.P1 | volet d'impact : lit au mauvais chantier ou resté réservé, Einweisung Pflicht non enregistrée, matériel nominatif (« Schicht besetzen » de l'Einsatztabelle non couvert : App.jsx gelé) | `5-impakt-folgen.test.jsx` ; captures `p1-impakt-*`, `p1-impakt-alt-*` | e68a48b894 (fusion 802c193f8e) |
+| 6.T2 | impact au bureau seulement (la suite « wer bearbeitet » est faite par J2) : Schicht, heures, couverture avant/après, 3 remplaçants ; Vorschuss sans montant | `6-einreichen-impakt.test.jsx` ; captures `t2-impakt-*` | e68a48b894 (fusion 802c193f8e) |
+| 6.A1 | « Engpass je Träger » (migration 20261213660900, lecture, GF et Admin) | `5-engpass-traeger-pglite.test.js` (8), `5-engpass-traeger.test.jsx` (6) ; captures `a1-engpass-*` | d8d1da6a7b (fusion f0a6ea7886, liste dbd0d03d18) |
+| 6.V5 | « Träger ohne Recht » (migration 20261213660700, lecture, GF et Admin, règle de file) | `6-traeger-ohne-recht-pglite.test.js` (9), `6-traeger-ohne-recht-file.test.jsx` (5) ; captures `v5-rechte-*` | d5fe14ff9f (fusion abafcbe0d2, liste 2816399583) |
+| 6.T7 | Behinderung du Bautagebuch → candidat Nachtrag `bh:<id>`, la décision reste humaine | `6-behinderung-nachtrag.test.js` (5) ; captures `t7-behinderung-*` | 024e00cf71 (fusion f0a6ea7886) |
+
+Deux régressions des points 1 et 2, trouvées à la vérification et corrigées selon la convention écrite de chaque banc :
+- `design.klassen-existieren` : le banc lit maintenant `glockeBuendel1213.css` (19ef6a5718) ;
+- `audit-schirm-rendu` : les rendus nus ne tombent plus (34ffa6d5e7).
+
+**À valider par le coordinateur (6.T2) :** les remplaçants sont classés par `kandidatenBefund` du Planungsassistent, dont le score lit `rateFor` (tarif). C'est une lecture par la fonction existante : aucun calcul de paie neuf, aucun montant affiché.

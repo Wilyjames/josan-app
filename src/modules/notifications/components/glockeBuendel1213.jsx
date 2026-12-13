@@ -26,6 +26,7 @@ const PFEIL = (
 
 export default function BuendelZeile({ b, Zeile, now = new Date(), onOeffnen, onAktion, onKorrigieren, startAuf = false }) {
   const [auf, setAuf] = useState(!!startAuf);   // `startAuf` : le banc rend le paquet déplié (le panneau ne le passe jamais)
+  if (!b || typeof b !== "object" || typeof Zeile !== "function") return null;   // rendu nu (aucun paquet, aucune ligne) : rien à peindre — audit-schirm-rendu
   const klasse = prioKlasse(b.prioritaet);
   const frist = b.offen && b.deadline ? relFrist(b.deadline, now) : null;
   const tag = buendelTagWort(b.tag, now);

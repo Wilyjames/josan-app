@@ -126,6 +126,6 @@ export function MaTauschZusage({ a, children }) {
   const gesperrt = !!(urteil && urteil.sperren.length);
   return (<>
     <TauschPruefungMa urteil={urteil} />
-    {children(gesperrt)}
+    {typeof children === "function" ? children(gesperrt) : null}
   </>);
 }
