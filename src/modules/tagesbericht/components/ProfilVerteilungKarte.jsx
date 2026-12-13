@@ -13,7 +13,7 @@ import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
 import { istFehler } from "../repository.js"; import { berlinTag } from "../../../lib/dates.js"; import { frage } from "../../../lib/frage.js"; import { auditFix1208An } from "../auditFix1208.js";   // M3 audit-fix 08.12 (24)
-import { VERTEILUNG_STIL as S, VerteilungChevron as Chevron } from "./verteilungStil.jsx";
+import { VERTEILUNG_STIL as S, VerteilungChevron as Chevron } from "../verteilungStil.jsx";
 import { PROFIL_VERTEILUNG_TEXT as T, profilVerteilungRepository, profilVerteilungGrund, profilVerteilungZiel,
   profilVerteilungGruppen } from "../profilVerteilung.js";
 

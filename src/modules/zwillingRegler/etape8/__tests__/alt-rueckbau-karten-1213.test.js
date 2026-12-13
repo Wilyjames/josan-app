@@ -40,9 +40,9 @@ describe("① la carte qui double le catalogue", () => {
     const cockpit = fs.readFileSync("src/modules/tagesbericht/components/NetzCockpit.jsx", "utf8");
     expect(cockpit).not.toMatch(/(?<!Profil)VerteilungKarte|verteilungHier/);
     expect(cockpit).toContain("<ProfilVerteilungKarte />");
-    expect(fs.readFileSync("src/modules/tagesbericht/components/ProfilVerteilungKarte.jsx", "utf8")).toContain('from "./verteilungStil.jsx"');
+    expect(fs.readFileSync("src/modules/tagesbericht/components/ProfilVerteilungKarte.jsx", "utf8")).toContain('from "../verteilungStil.jsx"');
     expect(fs.existsSync("src/modules/tagesbericht/zwillingVerteilung.js")).toBe(true);
-    expect(fs.readFileSync("src/modules/tagesbericht/components/verteilungStil.jsx", "utf8")).toContain("export { S as VERTEILUNG_STIL, Chevron as VerteilungChevron };");
+    expect(fs.readFileSync("src/modules/tagesbericht/verteilungStil.jsx", "utf8")).toContain("export { S as VERTEILUNG_STIL, Chevron as VerteilungChevron };");
   });
 });
 
