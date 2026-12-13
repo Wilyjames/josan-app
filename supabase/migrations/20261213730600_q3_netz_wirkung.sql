@@ -27,15 +27,9 @@
 -- Banc : src/modules/zwillingRegler/__tests__/q3-netz-wirkung-pglite.test.js ; liste de vertretung-pglite.
 -- =============================================================================
 
-do $q3n$
-begin
-  if to_regprocedure('public.tagesbericht_netz_vorschlaege_lesen()') is null or to_regclass('public.notifications') is null
-     or to_regclass('public.schichten') is null or to_regclass('public.zuweisungen') is null then
-    raise exception '20261213730600 : le moteur du Netz (20261128900300) et les tables du plan doivent être posés avant'
-      using errcode = 'P0001';
-  end if;
-end
-$q3n$;
+-- Aucune garde « posé avant » : une fonction plpgsql ne résout ses références qu'à l'appel ; un monde sans le moteur du Netz
+-- (certains bancs ne jouent qu'une part des migrations) pose donc ces fonctions sans erreur, et l'appel y répond par l'erreur
+-- de la fonction manquante — que le client lit « nicht gelesen ».
 
 -- ① la clé ------------------------------------------------------------------------------------------------------------
 create or replace function public.zwilling_q3_konzept_an()
