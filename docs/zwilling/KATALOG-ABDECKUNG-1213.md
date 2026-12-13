@@ -71,26 +71,3 @@ Engendré depuis `src/modules/zwillingRegler/anker.js` et `docs/ZWILLING-1213/KA
 | terrain | 161 | 17 |
 | geld | 132 | 0 |
 | zentral | 113 | 0 |
-
-## Couverture complète — Z1-HF4 (13.12.2026, audit A l. 183)
-
-Le tableau du haut ne comptait ni les cloches (fix3) ni les événements ni les signaux du Netz. Engendré par
-`node scripts/zwilling/katalog-abdeckung-voll.mjs` ; le banc `katalog-abdeckung-voll-1213` le compare au code à chaque passage.
-
-<!-- abdeckung-voll:debut -->
-| | nombre |
-|---|---|
-| lignes du catalogue | 1535 |
-| lignes de la propriétaire (eig) | 91 |
-| règles de la file rattachées | 46 / 46 |
-| modèles d’Ablauf rattachés | 53 / 53 |
-| étapes des chaînes rattachées | 36 / 36 |
-| types de cloche (Glocke) rattachés | 133 / 133 (dont 1 non sûr, 18 paie/absence/santé au chemin d'hier, 31 destinataire nommé par l'acte) |
-| événements de la file rattachés | 7 / 7 (dont 2 absence/santé, profils d'hier) |
-| signaux du Netz (faits « plan:… ») rattachés par leur règle | 5 / 6 (sans règle : `baustelle_abgeschlossen`) |
-| lignes distinctes portant un rattachement | 262 |
-| lignes sans élément de code rattaché (vivent par le catalogue seul) | 1273 |
-<!-- abdeckung-voll:fin -->
-
-- Le signal `plan:baustelle_abgeschlossen` n'est pas une règle de la file : son pendant est l'événement `baustellenende`
-  (ligne `2e2d73e535`) ; aucun rattachement n'est inventé pour le fait du Netz lui-même.
