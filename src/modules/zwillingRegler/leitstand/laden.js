@@ -11,6 +11,7 @@
 // ============================================================
 import { useEffect, useState } from "react";
 import { leitstandAn, fristenWirkenAn } from "./schalter.js";
+import { q1KonzeptAn } from "../q1Konzept/q1Konzept.js";   // Q1 #42
 import { montagVon, montageZwischen, tagFuerMontag, sollLesen } from "../stundenKetteLaden.js";
 import { wochenZeile, ketteVoll } from "./kette.js";
 
@@ -103,6 +104,25 @@ export async function leitstandLesen(heute, { porten = leitstandPorten(), profil
     profil === "statistiker" ? sicher(sGet("state:statistik_befunde", null)) : Promise.resolve(null),
     profil === "lohn" || profil === "chefin" ? sicher((async () => { const { sonstigeAntraegeRepository } = await import("../../antraege/repository.js"); return sonstigeAntraegeRepository.uebersicht(); })()) : Promise.resolve(null),
   ]);
+  // Q1 #42 (zwilling:q1_konzept_1213) : qui est actif sans compte dans l'app (push_erreichbarkeit, plan.select) — les CLÉS seules
+  let kontoFehltMa;
+  if (leitung && q1KonzeptAn()) {
+    const e = await sicher((async () => { const { erreichbarkeitLesen } = await import("../../notifications/erreichbarkeit.js"); return erreichbarkeitLesen(); })());
+    kontoFehltMa = e && Array.isArray(e.ohne_konto) ? e.ohne_konto.map((x) => String((x && x.ma) || "")).filter(Boolean) : null;
+  }
+  // Q1 #56 (zwilling:q1_konzept_1213) : le Versandtermin des LN (ln_mail_einstellungen : projet, actif, Zeitplan) — rang 2 du
+  // Soll du maillon 5. Lu seulement si le versand automatique existe (ln:mail_ms_1203) ; refusé ou absent : null.
+  let lnVersand;
+  if (q1KonzeptAn()) {
+    lnVersand = await sicher((async () => {
+      const { lnMailAn } = await import("../../projekte/lnVersand/lnVersandDaten.js");
+      if (!lnMailAn()) return null;
+      const { supabase } = await import("../../../supabase.js");
+      const { data, error } = await supabase.from("ln_mail_einstellungen").select("projekt_key,aktiv,plan");
+      return error || !Array.isArray(data) ? null : data.map((x) => ({ projekt_key: String(x.projekt_key), aktiv: x.aktiv === true, plan: x.plan && typeof x.plan === "object" ? x.plan : {} }));
+    })());
+    if (lnVersand === undefined) lnVersand = null;
+  }
   let lvMeldungen = null;
   if (lv && Array.isArray(lv.projekte)) {
     try {
@@ -119,6 +139,8 @@ export async function leitstandLesen(heute, { porten = leitstandPorten(), profil
     soll: soll && !soll.fehler ? soll : null,
     historie: hist && !hist.fehler ? hist : null,
     fristen: fr && !fr.fehler && Array.isArray(fr.fristen) ? fr.fristen : null,
+    ...(kontoFehltMa !== undefined ? { kontoFehltMa } : {}),   // Q1 #42 : clé AN seulement (AUS : la forme d'hier)
+    ...(lnVersand !== undefined ? { lnVersand } : {}),         // Q1 #56 : clé AN seulement
     quellen: {
       ziele: koord && Array.isArray(koord.ziele) ? koord.ziele : undefined,
       befunde: bef && Array.isArray(bef.befunde) ? bef.befunde : undefined,

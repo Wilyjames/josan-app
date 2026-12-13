@@ -22,6 +22,7 @@ import { schalterAn } from "../../data/backendFlag.js";
 import { weekEinsaetze, geplanteSchicht } from "../../lib/woche.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
 import { istKeinName } from "../../lib/dispo/wocheErsetzenPlan.js";
+import { q1KonzeptAn, SYSTEM_REGELN } from "./q1Konzept/q1Konzept.js";   // Q1 #42
 
 export const STUNDENKETTE_SCHALTER = "zwilling:stundenkette_1213";
 export const stundenKetteAn = () => { try { return schalterAn(STUNDENKETTE_SCHALTER) === true; } catch { return false; } };
@@ -111,7 +112,7 @@ export function ketteSumme(jeProjekt = {}) {
 //  ② LA FRAÎCHEUR : chaque valeur montre son âge ; trop vieille, elle se dit « veraltet ».
 // ------------------------------------------------------------
 export const FRISCH_STUNDEN = 24;
-export function frische(stand, jetzt = new Date(), grenzeStunden = FRISCH_STUNDEN) {
+export function frische(stand, jetzt = new Date(), grenzeStunden = q1FristWirkt("veraltet", "messung", FRISCH_STUNDEN, { einheit: "stunden" })) {   // Q1 #66 : AUS, 24 h
   const t = stand ? Date.parse(stand) : NaN;
   const j = jetzt instanceof Date ? jetzt.getTime() : Date.parse(jetzt);
   if (!Number.isFinite(t) || !Number.isFinite(j)) return { stufe: "unbekannt", minuten: null };
@@ -257,7 +258,9 @@ export function wochenMessen(weeks = [], opt = {}) {
  */
 export function bedingungenMessen(faelle = [], einsaetze = []) {
   const geplant = einsaetze.filter((x) => x.geplant);
-  return BEDINGUNGEN.map((b) => {
+  const q1 = q1KonzeptAn();   // Q1 #42 (zwilling:q1_konzept_1213) : System = « konto_fehlt », en heures bloquées ; AUS : rien
+  return BEDINGUNGEN.map((b0) => {
+    const b = q1 && b0.key === "system" ? { ...b0, regeln: SYSTEM_REGELN, stunden: true } : b0;
     // correctif 13.12 (audit A) : une condition sans règle (System) n'est pas mesurée — « nicht gemessen », jamais « in Ordnung »
     if (!b.regeln.length) return { key: b.key, label: b.label, profil: b.profil, faelle: null, stunden: null, einheit: null, gemessen: false };
     const eigene = (faelle || []).filter((f) => f && b.regeln.includes(f.regel) && !f.nichtGemessen);
@@ -286,3 +289,4 @@ export function bedingungsEinsaetze(weeks = [], heute = "", opt = {}) {
   const ende = bis.toISOString().slice(0, 10);
   return wochenMessen(weeks, { ...opt, bis: ende }).einsaetze.filter((x) => x.iso >= heute && x.iso <= ende);
 }
+import { q1FristWirkt } from "./leitstand/fristenWirken.js";   // Z1 HF2 Q1 ② (zwilling:q1_konzept_1213) — import en bas

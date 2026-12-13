@@ -23,6 +23,7 @@ import { sollLvGruppen } from "../../projekte/sollLvGruppen1212.js";
 import { trackerParameter } from "../../projekte/trackerEinstellungen.js";
 import { gehoertZuProjekt } from "../../projekte/logic.js";
 import { GLIEDER, BEDINGUNGEN, STARTWERTE, ketteSumme, sollAbleiten, historienSoll, sollJeGlied } from "../stundenKette.js";
+import { q1KonzeptAn, gesamtAbgeleitet, verlustBudget } from "../q1Konzept/q1Konzept.js";   // Q1 (zwilling:q1_konzept_1213) : rangs 2-4 du Soll, budgets des profils ; AUS : rien
 
 const R1 = (x) => Math.round(x * 10) / 10;
 const txt = (v) => (v == null ? "" : String(v)).trim();
@@ -253,22 +254,46 @@ export function anteileAusHistorie(zeilen = []) {
 }
 
 /** Le Soll de chaque maillon (part du maillon 1) dans l'ordre des 6 sources, avec l'historique et le contrat. */
-export function sollJeGliederVoll(serverSoll = [], anteile = {}, { vertrag = {}, gemessen = null } = {}) {
+export function sollJeGliederVoll(serverSoll = [], anteile = {}, { vertrag = {}, gemessen = null, fristen = null } = {}) {
+  const q1 = q1KonzeptAn();
+  const rang3 = fristen && q1 ? fristen : {};   // Q1 #57 : { [nr]: { wert, stand } } (q1Konzept.fristenSoll)
   const leit = new Map((serverSoll || []).map((s) => [s.ziel, s]));
   const gesamt = leit.get("gesamt");
+  // Q1 #25/#58 : le Soll général descendu à chaque maillon 2-7 (clé AUS : copié sur les maillons ≥ 5, comme hier)
+  const abgeleitet = q1 && gesamt && gesamt.einheit === "anteil" ? gesamtAbgeleitet(gesamt.wert, STARTWERTE) : null;
+  // Q1 #56 : rang 2 sous la clé aussi sous la forme { [nr]: { wert, stand } } (q1Konzept.vertragSoll) ; hier : { [nr]: wert }
+  const vertragVon = (nr) => {
+    const v = vertrag ? vertrag[nr] : null;
+    if (v == null) return null;
+    if (typeof v === "object") return q1 && v.wert != null ? { wert: Number(v.wert), stand: v.stand || null } : null;
+    return { wert: v };
+  };
   const out = {};
   for (const g of GLIEDER) {
     if (g.nr === 1) continue;
     const l = leit.get(`glied:${g.nr}`);
     const s = sollAbleiten({
       leitung: l && l.einheit === "anteil" ? { wert: Number(l.wert), stand: l.stand, bestaetigt: l.art === "bestaetigt" } : null,
-      vertrag: vertrag[g.nr] != null ? { wert: vertrag[g.nr] } : null,
-      gesamt: gesamt && g.nr >= 5 && gesamt.einheit === "anteil" ? { wert: Number(gesamt.wert), stand: gesamt.stand } : null,
+      vertrag: vertragVon(g.nr),
+      fristen: rang3[g.nr] && rang3[g.nr].wert != null ? { wert: Number(rang3[g.nr].wert), stand: rang3[g.nr].stand || null } : null,
+      gesamt: abgeleitet ? { wert: abgeleitet[g.nr], stand: gesamt.stand, abgeleitet: true }
+        : gesamt && g.nr >= 5 && gesamt.einheit === "anteil" ? { wert: Number(gesamt.wert), stand: gesamt.stand } : null,
       historie: historienSoll(anteile[g.nr] || []) != null ? { wert: historienSoll(anteile[g.nr] || []) } : null,
       start: STARTWERTE[g.nr] != null ? { wert: STARTWERTE[g.nr] } : null,
     });
     if (!s) continue;
     out[g.nr] = { ...s, ...sollBewertung(anteile[g.nr] || [], s.wert), messbar: gemessen ? gemessen.has(g.nr) : true };
+  }
+  // Q1 (décision Z1 « goulot = écart au Soll ») : la chaîne est cumulative — un maillon ne doit jamais plus que celui d'avant.
+  // Clé AN : chaque Soll est plafonné par le Soll du maillon précédent (gedeckelt = le maillon qui le plafonne). AUS : rien.
+  if (q1) {
+    let vorher = null, von = null;
+    for (const g of GLIEDER) {
+      const o = out[g.nr];
+      if (!o) continue;
+      if (vorher != null && Number(o.wert) > vorher) out[g.nr] = { ...o, wert: vorher, gedeckelt: von, ...sollBewertung(anteile[g.nr] || [], vorher) };
+      vorher = Number(out[g.nr].wert); von = g.nr;
+    }
   }
   return out;
 }
@@ -314,6 +339,26 @@ export function profilSollAusGesamt(kette, soll = {}, bedingungen = []) {
     if (!b || b.stunden == null || !(b.stunden > 0)) continue;
     const o = (out[b.profil] ||= { soll_h: 0, ist_h: 0, verlust_h: 0, gewicht: 0, glieder: [] });
     o.blockiert_h = R1((o.blockiert_h || 0) + b.stunden);
+  }
+  // Q1 #5 (zwilling:q1_konzept_1213) : l'objectif de chaque profil = sa part de l'objectif général — la perte permise de ses
+  // maillons en heures (budget_h, descendue du Soll de la chaîne) ; une condition (et le Teamleiter) : 0 h bloquée permise,
+  // car le Soll général veut « toutes ses conditions en règle ». Clé AUS : la forme d'hier, sans ces champs.
+  if (q1KonzeptAn()) {
+    const budget = verlustBudget(soll, basis);
+    for (const g of kette.glieder) {
+      if (g.nr === 1 || !g.gemessen || !out[g.profil]) continue;
+      const o = out[g.profil];
+      o.budget_h = R1((o.budget_h || 0) + (budget[g.nr] || 0));
+      if (soll[g.nr]) o.soll_quelle = soll[g.nr].quelle || null;
+    }
+    for (const b of bedingungen || []) {
+      if (!b || !b.profil || b.gemessen === false) continue;
+      const o = (out[b.profil] ||= { soll_h: 0, ist_h: 0, verlust_h: 0, gewicht: 0, glieder: [] });
+      if (o.budget_h == null) o.budget_h = 0;
+      o.blockiert_soll_h = 0;
+      if (!o.soll_quelle) o.soll_quelle = "gesamt";
+      if (o.blockiert_h == null) o.blockiert_h = 0;
+    }
   }
   const summe = Object.values(out).reduce((s, o) => s + o.verlust_h + (o.blockiert_h || 0), 0) || luecke;
   for (const o of Object.values(out)) o.gewicht = summe > 0 ? Math.round(((o.verlust_h + (o.blockiert_h || 0)) / summe) * 1000) / 1000 : 0;

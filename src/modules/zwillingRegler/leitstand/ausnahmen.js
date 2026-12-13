@@ -10,6 +10,7 @@
 // ============================================================
 import { BEDINGUNGEN, GLIEDER } from "../stundenKette.js";
 import { stundenVoll } from "./ziele.js";
+import { q1KonzeptAn, nachEngpass } from "../q1Konzept/q1Konzept.js";   // Q1 #47 (zwilling:q1_konzept_1213) : le goulot d'abord ; AUS : rien
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 const R1 = (x) => Math.round(x * 10) / 10;
@@ -33,6 +34,8 @@ export const OPTIONEN = Object.freeze({
   aufgabe_ueberfaellig: [["Aufgabe übernehmen", "todosall"], ["Neu zuweisen", "todosall"]],
   aufgabe_blockiert: [["Blockade lösen", "todosall"], ["Neu zuweisen", "todosall"]],
 });
+// Q1 #42 (zwilling:q1_konzept_1213) : le fait « konto_fehlt » et ses options n'existent que sous la clé ; AUS : le catalogue d'hier.
+const Q1_OPTIONEN = Object.freeze({ konto_fehlt: [["Konto anlegen", "konto"], ["Ersatz einplanen", "plan"]] });
 
 /** Les profils qu'une règle touche : le catalogue (katalogProfile), sinon la condition, sinon le responsable du fait. */
 export function profileDerRegel(regel, { katalogProfile = null, verantwortlich = null } = {}) {
@@ -48,7 +51,7 @@ export function profileDerRegel(regel, { katalogProfile = null, verantwortlich =
  * @param ctx       { einsaetze, katalogProfile, max }
  * @returns [{ regel, text, ic, stunden, stundenArt, faelle, profile, optionen:[{text, view, anker}], erste }]
  */
-export function ausnahmen(faelle = [], { einsaetze = [], katalogProfile = null, max = 6 } = {}) {
+export function ausnahmen(faelle = [], { einsaetze = [], katalogProfile = null, max = 6, engpass = null, kette = null } = {}) {
   const je = new Map();
   (Array.isArray(faelle) ? faelle : []).forEach((a, i) => {
     if (!a || !a.aktion || !txt(a.aktion.view)) return;   // sans action possible : pas montré
@@ -60,15 +63,22 @@ export function ausnahmen(faelle = [], { einsaetze = [], katalogProfile = null, 
     if (hh) { g.stunden = R1((g.stunden || 0) + hh.h); g.stundenArt = g.stundenArt === "geschaetzt" || hh.art === "geschaetzt" ? "geschaetzt" : (g.stundenArt || hh.art); }
     je.set(r, g);
   });
-  return [...je.values()]
-    .sort((x, y) => ((y.stunden == null ? -1 : y.stunden) - (x.stunden == null ? -1 : x.stunden)) || (y.faelle - x.faelle) || (x.pos - y.pos))
+  const sortiert = [...je.values()]
+    .sort((x, y) => ((y.stunden == null ? -1 : y.stunden) - (x.stunden == null ? -1 : x.stunden)) || (y.faelle - x.faelle) || (x.pos - y.pos));
+  return (engpass && q1KonzeptAn() ? nachEngpass(sortiert, engpass) : sortiert)
     .slice(0, Math.max(0, max))
     .map((g) => {
-      const eigen = OPTIONEN[g.regel] || [];
+      const eigen = OPTIONEN[g.regel] || (q1KonzeptAn() ? Q1_OPTIONEN[g.regel] : null) || [];
       const erste = { text: "Jetzt lösen", view: g.erste.aktion.view, anker: g.erste.aktion.anker || null };
       const weitere = eigen.filter(([, v]) => v !== erste.view || eigen.length === 1).map(([text, view]) => ({ text, view, anker: null }));
       const optionen = [erste, ...weitere].slice(0, 3);
       if (optionen.length < 2) optionen.push({ text: "In die Aufgabenliste", view: "todosall", anker: null });
+      if (q1KonzeptAn()) for (const o of optionen) o.katalog = optionZeile(g.regel, o.text, (REGEL_ANKER[g.regel] || {}).id);   // Q1 #17 : la ligne du geste ; AUS : rien
+      if (q1KonzeptAn()) {   // Q1 #48 : l'effet de chaque geste sur les autres maillons ; les autres options classées par leur effet sur la boucle générale
+        for (const o of optionen) { o.wirkung = katalogWirkung(katalogZeile(o.katalog)); o.gewicht = wirkungGewicht(o.wirkung, kette); }
+        const rest = optionen.slice(1).map((o, i) => [o, i]).sort(([a, i], [b, j]) => (b.gewicht - a.gewicht) || (i - j)).map(([o]) => o);
+        optionen.splice(1, rest.length, ...rest);
+      }
       return { regel: g.regel, text: g.text, ic: g.ic, stunden: g.stunden, stundenArt: g.stundenArt, faelle: g.faelle,
         profile: profileDerRegel(g.regel, { katalogProfile, verantwortlich: g.verantwortlich }), optionen, erste: g.erste };
     });
@@ -84,8 +94,8 @@ export function zustandKacheln({ kette = null, bed = [], aus = [] } = {}) {
   return [
     { key: "luecke", titel: "Lücke der Woche", wert: kette && kette.luecke != null ? kette.luecke : null, einheit: "h", ton: kette && kette.luecke > 0 ? "gefahr" : "ok",
       unter: kette && kette.luecke != null ? "beauftragt, aber nicht bis zum Ende der Kette" : "nicht gemessen" },
-    { key: "engpass", titel: "Engpass", wert: engpass ? engpass.label : null, einheit: "", ton: engpass ? "warn" : "ok",
-      unter: engpass ? `${R1((kette.glieder[engpass.nr - 1] || {}).verlust || 0).toLocaleString("de-DE")} h verloren` : "kein Glied verliert" },
+    { key: "engpass", titel: "Engpass", wert: engpass ? engpass.label : (kette && "engpassLuecke" in kette && kette.glieder && kette.glieder[0] && kette.glieder[0].gemessen ? "Keiner" : null), einheit: "", ton: engpass ? "warn" : "ok",
+      unter: engpass ? (kette.engpassLuecke != null ? `${R1(kette.engpassLuecke).toLocaleString("de-DE")} h unter Soll` : `${R1((kette.glieder[engpass.nr - 1] || {}).verlust || 0).toLocaleString("de-DE")} h verloren`) : (kette && "engpassLuecke" in kette ? "kein Glied unter Soll" : "kein Glied verliert") },   // Q1 #47 : engpassLuecke n'existe que clé AN
     { key: "bedingungen", titel: "Bedingungen", wert: R1(bedH), einheit: "h", ton: bedOffen ? ton(bedH || 1) : "ok",
       unter: bedOffen ? `${bedOffen} offen` : "alle in Ordnung" },
     { key: "ausnahmen", titel: "Ausnahmen", wert: R1(ausH), einheit: "h", ton: aus.length ? ton(ausH || 1) : "ok",
@@ -116,3 +126,7 @@ export function zeitraumFenster(key, heute) {
 export function wocheMitMontag(weeks, montag, isoVonWoche) {
   return (Array.isArray(weeks) ? weeks : []).find((w) => { try { return isoVonWoche(w) === montag; } catch { return false; } }) || null;
 }
+import { optionZeile } from "../q1Konzept/aktoren.js";   // Q1 #17 (zwilling:q1_konzept_1213)
+import { REGEL_ANKER } from "../anker.js";
+import { katalogWirkung, wirkungGewicht } from "../q1Konzept/wirkung.js";   // Q1 #48 (zwilling:q1_konzept_1213)
+import { katalogZeile } from "../q1Konzept/katalogAuszug.js";

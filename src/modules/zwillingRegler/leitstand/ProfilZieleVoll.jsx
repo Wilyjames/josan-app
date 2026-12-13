@@ -26,6 +26,8 @@ const STAND = Object.freeze({
   erreicht: { text: "erreicht", ton: "ok" }, abweichung: { text: "Abweichung", ton: "gefahr" },
   nicht_gemessen: { text: "nicht gemessen", ton: "warn" }, nicht_messbar: { text: "noch nicht messbar", ton: "neutral" },
 });
+import { q1KonzeptAn, engpassNachSoll } from "../q1Konzept/q1Konzept.js";
+import { q1SollOptionen, organisationBedingung } from "../q1Konzept/rechnen.js";   // Q1 batch ① (zwilling:q1_konzept_1213) ; AUS : rien
 const h = (x) => `${Number(x).toLocaleString("de-DE", { maximumFractionDigits: 1 })} h`;
 const EINHEIT = { werktage: "Werktage", tage: "Tage", stunden: "Std." };
 const EINHEIT_1 = { werktage: "Werktag", tage: "Tag", stunden: "Std." };
@@ -94,7 +96,7 @@ export function ProfilZieleVollAnsicht({ drole, r, onGehZu = null, porten = null
     if (P && anker && a.id != null && i === 0) { try { P.autonomieMelden(anker.id, String(a.id), "ausgefuehrt"); } catch { /* la mesure n'empêche jamais le geste */ } }
     onGehZu({ view: a.aktion.view, anker: a.aktion.anker || null });
   } : undefined);
-  if (premiumUeberallAn()) return <ProfilZieleVollPremium drole={drole} r={r} geh={geh} meta={(x) => [x.schwelle ? `${tt("Frist")}: ${schwelleText(x.schwelle)}${x.schwelle.quelle === "leitung" ? ` (${tt("von der Leitung")})` : ""}` : "", x.imTakt ? `${x.imTakt} ${tt("im Takt")}` : "", x.unbekannt ? `${x.unbekannt} ${tt("ohne Datum")}` : "", x.grund ? tt(x.grund) : ""].filter(Boolean).join(" · ")} />;   // Z1 D1 : zwilling:premium_ueberall_1213 — AUS : la suite, d'hier
+  if (premiumUeberallAn()) return <ProfilZieleVollPremium drole={drole} r={r} geh={geh} meta={(x) => [x.schwelle ? `${tt("Frist")}: ${schwelleText(x.schwelle)}${x.schwelle.quelle === "leitung" ? ` (${tt("von der Leitung")})` : ""}` : "", x.imTakt ? `${x.imTakt} ${tt("im Takt")}` : "", x.unbekannt ? `${x.unbekannt} ${tt("ohne Datum")}` : "", x.grund ? tt(x.grund) : "", Array.isArray(x.hebel) ? (x.hebel.length ? `${tt("Hebel")}: ${x.hebel.slice(0, 2).map((t) => tt(t.text)).join(" · ")}` : tt("Kein Hebel im Katalog — dieses Ziel wird nicht geregelt.")) : ""].filter(Boolean).join(" · ")} />;   // Z1 D1 : zwilling:premium_ueberall_1213 — AUS : la suite, d'hier
   return (
     <div className="tb-modul zpv" data-design="ja" data-anker="zwilling.regelkreis" data-voll="" data-profil={drole}>
       <style>{CSS}</style>
@@ -107,6 +109,7 @@ export function ProfilZieleVollAnsicht({ drole, r, onGehZu = null, porten = null
               <span className="zpv-chip">{tt(gliedText(r))}</span>
               {r.gewicht && r.gewicht.gewicht > 0 ? <span className="zpv-chip" data-ton="info" data-anker="zwilling.regelkreis.gewicht">{tt("Gewicht im Gesamtziel")}: {Math.round(r.gewicht.gewicht * 100)} %</span> : null}
               {r.gewicht && r.gewicht.soll_h > 0 ? <span className="zpv-chip" data-ton="info">{tt("Soll aus dem Gesamtziel")}: {h(r.gewicht.soll_h)}</span> : null}
+              {r.gewicht && r.gewicht.budget_h != null ? <span className="zpv-chip" data-ton="info" data-anker="zwilling.regelkreis.budget">{tt("Erlaubter Verlust aus dem Gesamtziel")}: {h(r.gewicht.budget_h)}</span> : null}
             </span>
           </div>
           <div className="zpv-last" data-anker="zwilling.regelkreis.last">
@@ -134,6 +137,7 @@ export function ProfilZieleVollAnsicht({ drole, r, onGehZu = null, porten = null
                       {x.grund ? `${x.schwelle || x.imTakt ? " · " : ""}${tt(x.grund)}` : ""}
                     </small>
                   ) : null}
+                  {Array.isArray(x.hebel) ? <small data-hebel={x.hebel.length ? "" : "fehlt"}>{x.hebel.length ? `${tt("Hebel")}: ${x.hebel.slice(0, 2).map((t) => tt(t.text)).join(" · ")}` : tt("Kein Hebel im Katalog — dieses Ziel wird nicht geregelt.")}</small> : null}{/* Q1 #22 : AUS → rien */}
                 </li>
               ))}
             </ul>
@@ -181,12 +185,12 @@ export default function ProfilZieleVoll({ drole = "", kompass = null, onGehZu = 
     const mo = heute ? montagVon(heute) : "";
     const diese = weeks.filter((w) => { const m = w && w.monday ? dayDate(w.monday, 0) : null; return m && isoDay(m) === mo; });
     const kw = ketteVoll(diese, { lnState: daten && daten.lnState, istState: daten && daten.istState, projekte: daten ? daten.projekte : [], bis: heute || null, stand: daten && daten.stand });
-    const soll = sollJeGliederVoll(daten && daten.soll ? daten.soll.soll : [], anteileAusHistorie(daten && daten.historie ? daten.historie.zeilen : []), { gemessen: kw.gemessen });
-    const eigene = bedingungenMessen(kompass && kompass.gelesen ? kompass.aufgaben : [], kw.einsaetze).filter((b) => b.profil === drole);
+    const soll = sollJeGliederVoll(daten && daten.soll ? daten.soll.soll : [], anteileAusHistorie(daten && daten.historie ? daten.historie.zeilen : []), { gemessen: kw.gemessen, ...q1SollOptionen(daten, heute, v.einsaetze) });   // Q1 #55/195 : rangs 2 et 3 (clé AUS : {})
+    const eigene = [...bedingungenMessen(kompass && kompass.gelesen ? kompass.aufgaben : [], kw.einsaetze), ...(q1KonzeptAn() ? [organisationBedingung(kompass && kompass.gelesen ? kompass.aufgaben : [], kw.einsaetze)] : [])].filter((b) => b.profil === drole);   // Q1 #5 : le Teamleiter
     const gewicht = daten ? (profilSollAusGesamt(kw.kette, soll, eigene)[drole] || null) : null;
     const stand = verteilungStand();
     const gibt = (regel) => !stand || katalogProfileFuerRegel(regel, stand) == null || katalogGibt(drole, regel, stand);
-    return profilZieleVoll(drole, kompass, { heute, jetzt: new Date().toISOString(), fristen: daten ? daten.fristen : null, quellen: daten ? daten.quellen : {}, einsaetze: v.einsaetze, katalogGibt: gibt, gewicht, gesamt: regelkreisLesen });
+    return profilZieleVoll(drole, kompass, { heute, jetzt: new Date().toISOString(), fristen: daten ? daten.fristen : null, quellen: daten ? daten.quellen : {}, einsaetze: v.einsaetze, katalogGibt: gibt, gewicht, gesamt: regelkreisLesen, engpass: q1KonzeptAn() ? engpassNachSoll(kw.kette, soll).engpass : (kw.kette && kw.kette.engpass ? kw.kette.engpass : null) });   // Q1 #47 : lu sous zwilling:q1_konzept_1213 seulement — le goulot du Soll (décision Z1)
   }, [an, daten, drole, kompass, heute, regelkreisLesen]);
   if (!an) return null;
   return <ProfilZieleVollAnsicht drole={drole} r={r} onGehZu={onGehZu} porten={P} />;

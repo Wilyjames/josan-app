@@ -726,7 +726,7 @@ export const ENTSCHEIDUNG_REGELN = Object.freeze([
     schwere: "orange", ic: "🚗", impakt: "sicherheit", schicht: "beleg",
     ziel: "fzwartung", besitzer: "fuhrpark",
     text: "TÜV eines Fahrzeugs läuft ab",
-    ursache: "Der TÜV eines Fahrzeugs im Einsatz ist abgelaufen oder läuft in den nächsten 30 Tagen ab.",
+    get ursache() { const n = fuhrparkHorizontTage(); return `Der TÜV eines Fahrzeugs im Einsatz ist abgelaufen oder läuft ${n === 1 ? "bis morgen" : `in den nächsten ${n} Tagen`} ab.`; },   // HF2 Q1 #65 : l'avance qui agit (AUS : 30, le texte d'hier à l'octet)
     textJeStand: {
       unbekannt: {
         text: "TÜV-Datum eines Fahrzeugs fehlt",
@@ -1808,3 +1808,4 @@ export function regelkreisLesen(profil, regeln, welt, nurRechtEin = nurRechtAn()
   }
   return out;
 }
+import { fuhrparkHorizontTage } from "./vorschau/fuhrpark.js";   // HF2 Q1 #65 (zwilling:q1_konzept_1213 + fristen_wirken_1213) — import en bas (aucune ligne décalée)
