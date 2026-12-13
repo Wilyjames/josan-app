@@ -18,7 +18,10 @@ import { execSync } from "node:child_process";
 const ROOT = process.cwd();
 const FAKE = "https://bank.supabase.co";
 const HOST = "bank.staging.localhost";
-const DIST = path.join(os.tmpdir(), "josan-parcours-004-dist");
+// 13.12 (Z1 t7) : un dossier de build PAR fichier de banc. Plusieurs bancs partagent ce harnais et tournent en parallèle :
+// un dossier fixe commun se faisait vider (--emptyOutDir) par le build voisin (« marqueur __MA_VORRAT__ absent de sw.js »).
+const BEHALTEN = !!(process.env.PARCOURS_004_DIST_BEHALTEN);
+const DIST = BEHALTEN ? path.join(os.tmpdir(), "josan-parcours-004-dist") : fs.mkdtempSync(path.join(os.tmpdir(), "josan-parcours-004-dist-"));
 const MIME = { ".js": "text/javascript", ".css": "text/css", ".html": "text/html", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".webmanifest": "application/manifest+json", ".wasm": "application/wasm" };
 export const CHROME = [process.env.CHROME_PATH, "/opt/pw-browsers/chromium"].find((p) => p && fs.existsSync(p));
 export const MA = "Enno Sandmark";
@@ -116,6 +119,6 @@ export async function starten({ viewport = { width: 390, height: 844 }, mobil = 
   };
   const toasts = (page) => page.evaluate(() => [...document.querySelectorAll(".toast")].map((t) => t.innerText).join(" || "));
   const zahlen = (page) => page.evaluate(() => [...document.querySelectorAll(".mx-hst b, .ma-mat-stats strong")].filter((e) => e.offsetParent).map((e) => e.innerText.trim()));
-  const schliessen = async () => { await browser.close(); server.close(); await db.close(); };
+  const schliessen = async () => { await browser.close(); server.close(); await db.close(); if (!BEHALTEN) fs.rmSync(DIST, { recursive: true, force: true }); };
   return { APP, ctx, db, fremd, antworten, saeen, magazin, seite, toasts, zahlen, schliessen };
 }
