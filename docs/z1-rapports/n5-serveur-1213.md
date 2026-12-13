@@ -107,11 +107,9 @@ métier voulu. Reste côté client (hors N5) : vérifier que l'écran montre ce 
 
 ## Procédure du registre (c'est Z1 qui pose)
 
-1. **433820 et 433830 : ENREGISTRER, ne pas rejouer.** Leurs corps sont en prod (`sicherung_tabelle_ablegen` existe,
-   `sicherung_aufbewahrung_markieren` porte « 433830 »). Les deux sont rejouables (if not exists, create or replace,
-   on conflict) et sans paie, mais il n'y a rien à rejouer. Avant N5 500100 (qui en dépend) :
-   `begin; select 1 from pg_proc where proname = 'sicherung_tabelle_ablegen'; select position('433830' in prosrc) > 0 from pg_proc where proname = 'sicherung_aufbewahrung_markieren';`
-   puis, si les deux sont vrais : `insert into supabase_migrations.schema_migrations (version, name) values ('20261113433820', 'sicherung_tabellen_in_teilen'), ('20261113433830', 'sicherung_aufbewahrung_7_12') on conflict (version) do nothing; commit;`
+1. **433820 et 433830 : RE-POSER avec `scripts/v10/balayage/migration-anwenden.mjs`.** Leurs corps sont déjà en
+   prod, et la répétition générale prouve que le rejeu ne change aucun corps. L'outil applique, inscrit puis relit
+   la ligne de registre. Pas d'insert à la main : la décision 7 du 01.10 l'interdit. Commandes : `pose-serveur-1213.md` §2.
 2. **20261105030100 (E4) : POSER en prod, RE-POSER en staging.** Elle remplace « 10 minutes » par « 5 minutes » dans
    trois corps (`verlauf_anhaengen`, `eventlog_kv_eintrag`, `verlauf_uebernahme_aus_kv`) par remplacement contrôlé
    (exactement une occurrence, sinon erreur ; déjà remplacé → NOTICE) : idempotente. Aucune table de paie, aucun
