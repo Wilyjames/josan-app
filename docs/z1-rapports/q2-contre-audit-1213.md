@@ -141,7 +141,7 @@ Preuve = banc(s) lancé(s) ici, UTC puis Europe/Berlin (compteurs au §1), ou ca
 | 6.T7 | Arbeitsunfall, Bautagebuch : alarme ; Behinderung → projet | `WT/gruppe-betrieb-1213.test.js` | **PARTIEL** — Behinderung comptée ; Behinderung → Nachtrag : **MANQUE** ; Arbeitsunfall : HORS PORTÉE (santé) |
 | 6.A1 | Abläufe, Ketten : contre le modèle, goulot par titulaire, Vertretung proposée | `ablauf-kontrolle-1213-pglite.test.js`, `alle-sinne-1213-pglite.test.js`, `katalog-ueberall-1213.test.js` | **PARTIEL** — contrôle prouvé ; goulot par titulaire : **MANQUE** ; Vertretung signalée, pas proposée dans l'Ablauf |
 | 6.A2 | Koordination, Todo : tâches nées d'un écart, proposées à la clôture | — | **EN COURS F5b** (314184a49d) ; `todos` reste « geplant » chez F5b |
-| 6.A3 | Tagesbericht prérempli ; objectifs du jour depuis la boucle | — | **MANQUE** (`berichte_tagesbericht_vorbelegt` « geplant » chez F5b) |
+| 6.A3 | Tagesbericht prérempli ; objectifs du jour depuis la boucle | **`src/modules/tagesbericht/__tests__/q2-ziele-des-tages-1213.test.jsx`** 9/9 UTC et Berlin (AUS = l'empreinte d'hier du banc auftrag-ansichten, même avec les props de la coque) ; voisins : tagesbericht, zwillingRegler, bancs citant MeinTagesbericht, app-kopplung, erfassungs-stand, tb-ersatz-bericht-tag (344 fichiers) : aucun rouge de plus que la base 2f2f266dcb dans les deux fuseaux (48 rouges préexistants, 19 bancs « AUS à l'octet » du Cockpit de la tranche 7, rouges aussi sur la fusion 095a96c556) ; scène `tagesbericht/__tests__/browser/q2-ziele.html?q2=1[&k=design]`, geste joué en navigateur (la ligne arrive dans « Geplant ») | **CORRIGÉ Q2** (`zwilling:q2_konzept_1213`) : bloc « Ziele des Tages » dans l'onglet Tag de SON rapport — objectifs en écart de la boucle du profil principal, ≤ 3 actions, « In Geplant übernehmen » par le geste existant (une frappe, rien écrasé) ; file non lue → « Nicht gemessen », profil sans boucle → l'écran le dit. Préremplissage : F2 (Vorschlag) déjà là ; `vorbelegt` EN COURS F5b |
 | 6.L1 | LN : préparé, contrôle avant envoi, Rücklauf prévu | — | **EN COURS F5b** (6e74f2e795) |
 | 6.L2 | Projekte : enveloppe LV jusqu'à la fin, Nachtrag à temps, fonction hors LV au planning | `alle-sinne-1213.test.jsx` (lvBisEnde) | **PARTIEL** ; Nachtrag et fonction hors LV : EN COURS F5b (a637ce9d18) |
 | 6.L3 | Projektierung : Sicherungsplan → besoin → pré-planification | `alle-sinne-1213.test.jsx` | **PARTIEL** ; besoin contre Vorplanung : EN COURS F5b (a637ce9d18) |
@@ -168,8 +168,7 @@ Preuve = banc(s) lancé(s) ici, UTC puis Europe/Berlin (compteurs au §1), ou ca
 
 ## 6. Ce qui reste (manques non corrigés ici, avec la cause)
 
-Manquent partout, F5b et J2 compris : Abschluss (6.L4), Datencenter (6.V2), Chat (6.K2), Notation (6.V4), Tagesbericht
-prérempli (6.A3), qualification et Einweisung du
+Manquent partout, F5b et J2 compris : Abschluss (6.L4), Datencenter (6.V2), Chat (6.K2), Notation (6.V4), qualification et Einweisung du
 collègue dans le Tausch (6.P5), Checkliste par Schicht (6.T6),
 Behinderung → Nachtrag (6.T7), goulot par titulaire (6.A1), titulaire sans le droit (6.V5), regroupement et tri des
 notifications (6.K1), prévisions comparées au réel (5.4, 6.K5), correction automatique des seuils (5.11).

@@ -40,13 +40,24 @@ Une tâche par message (`clientRequestId` dm-msg-<id>) ; la porte du module (`to
 `src/modules/zwillingRegler/q2/nachrichtAufgabe.js` ; `src/modules/dispoteam/komm/KommTeam.jsx` (3 lignes modifiées, 0 ajoutée ;
 la branche AUS garde l'appel d'hier au caractère près). Le tri des demandes par heures en jeu est chez F5b.
 
+**AN (5) — 6.A3 Tagesbericht, les objectifs du jour viennent de la boucle** : dans « Mein Tagesbericht », onglet Tag, SON
+rapport seulement (jamais en lecture, jamais le rapport d'un autre), le bloc « Ziele des Tages · aus deinem Regelkreis » :
+les objectifs de la boucle du profil principal (étape 4, `profilRegelkreis`) en écart aujourd'hui, avec leurs Fälle (et les
+heures, marquées geschätzt, quand la règle en a), puis ses trois actions au plus. Source : la file que la coque lit déjà
+(menueWelt → `kompassFuerProfil`, + `regelkreisLesen` pour les règles que la file ne donne pas au profil) — aucune lecture
+neuve. « In Geplant übernehmen » passe la ligne au TagEditor par le geste existant (`geplantZusatz`) : elle s'ajoute au champ
+Geplant de la première tâche du jour, comme une frappe ; jour futur ou sans tâche → aucun geste (l'écran le dit). File non lue
+→ « Nicht gemessen » ; profil sans boucle → « kein Regelkreis ». Classes existantes du bloc Aufträge : aucune règle CSS.
+Fichiers : `src/modules/zwillingRegler/q2/zieleDesTages.js`, `q2/ZieleDesTages.jsx` ; `tagesbericht/components/MeinTagesbericht.jsx`
+(4 lignes modifiées, 1 ajoutée ; AUS : l'empreinte d'hier). Scène : `tagesbericht/__tests__/browser/q2-ziele.html?q2=1[&k=design][&leer=1]`.
+
 **AUS** (absente, « aus », mal écrite) : les trois sortes d'hier, au caractère près ; le Brett d'hier, au caractère près
 (aucune lecture du plan).
 
 **Hors clé (correction d'affichage)** : `reglerPremium/stil.js` — à 390 px, l'écart sous un chiffre (« −96 ») était coupé
 quand la marque « besser » le précédait ; il passe à la ligne.
 
-**Bancs** : `src/modules/zwillingRegler/__tests__/q2-konzept-1213.test.jsx`, `src/modules/anschlaege/__tests__/q2-aushang-schichten-gefahr-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-abwesenheit-prognose-1213.test.jsx`, `src/modules/dispoteam/__tests__/q2-nachricht-aufgabe-1213.test.js`. Scène du Brett : `src/modules/anschlaege/__tests__/browser/q2-brett.html?q2=1&auf=1`. Scène : `hotfix-regler.html?tab=vergleich&premium=1&q2=1&nb=1`.
+**Bancs** : `src/modules/zwillingRegler/__tests__/q2-konzept-1213.test.jsx`, `src/modules/anschlaege/__tests__/q2-aushang-schichten-gefahr-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-abwesenheit-prognose-1213.test.jsx`, `src/modules/dispoteam/__tests__/q2-nachricht-aufgabe-1213.test.js`, `src/modules/tagesbericht/__tests__/q2-ziele-des-tages-1213.test.jsx`. Scène du Brett : `src/modules/anschlaege/__tests__/browser/q2-brett.html?q2=1&auf=1`. Scène : `hotfix-regler.html?tab=vergleich&premium=1&q2=1&nb=1`.
 Captures : `docs/z1-rapports/captures-q2-1213/` (2560×1080, 1920×1080, 1440, 390 ; clair et sombre).
 
 **Retour** : retirer la clé de `read_from`. Rien côté serveur.
