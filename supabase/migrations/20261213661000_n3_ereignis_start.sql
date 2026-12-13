@@ -170,10 +170,11 @@ declare
   v_fabt text[];
 begin
   if not public.n3_ereignis_start_an() then raise exception 'Ausgeschaltet' using errcode = '55000'; end if;
-  select p.drole into v_drole from public.profiles p where p.id = ich and p.role = 'disposition' and coalesce(p.aktiv, true);
-  if ich is null or v_drole is null or v_drole not in ('chefin', 'master', 'einsatzleiter') then
+  if ich is null or not exists (select 1 from public.profiles p where p.id = ich and p.role = 'disposition' and coalesce(p.aktiv, true)
+                                   and p.drole in ('chefin', 'master', 'einsatzleiter')) then
     raise exception 'Nur Geschäftsführung, Administrator oder Einsatzleitung' using errcode = '42501';
   end if;
+  v_drole := (select pr.drole from public.profiles pr where pr.id = ich);   -- INV : la garde est passée, le profil principal de l'appelant
   -- INV (13.12, ordre Z1) : clé netz:qv_vorschlaege_1203 AN → l'Einsatzleitung ne voit que les départs des Abläufe de ses
   -- fonctions, avec la règle de tagesbericht_netz_vorschlaege_lesen (20261203000200) : une étape de l'Ablauf tenue par une
   -- fonction de l'Einsatzleitung, ou par une fonction d'une de ses Abteilungen à l'étape même du départ. La Leitung

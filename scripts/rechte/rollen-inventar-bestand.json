@@ -3609,7 +3609,7 @@
    "notiz": "13.12.2026 · INV (base z1/zwilling-fusion-1213, pose 2) : N3 20261213660900 · n3_engpass_traeger : lecture seule, Geschäftsführung / Administrator par le profil PRINCIPAL (jamais droles), sinon 42501 ; clé AUS → 55000. Même porte que le client (EP_LEITUNG). Passage à role_permissions : lot à part, avec l'accord de la propriétaire. Aucun droit changé, rien d'élargi."
   },
   {
-   "sig": "sql:funktion:n3_ereignis_starts_lesen#if ich is null or v_drole is null or v_drole not in ('chefin', 'master', 'einsatzleiter') then#1",
+   "sig": "sql:funktion:n3_ereignis_starts_lesen#and p.drole in ('chefin', 'master', 'einsatzleiter')) then#1",
    "art": "sql",
    "ort": "sql:funktion:n3_ereignis_starts_lesen():11",
    "rollen": [
