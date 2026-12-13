@@ -120,3 +120,21 @@ La correction est sous la clé `fix:kein_falscher_null_1213` (AUS par défaut ; 
 - **Banc** `c-kein-falscher-null.test.jsx` (9 tests) : rouge sur le code d'avant (les 5 cas AN), vert après.
 - **Registres lauf4 régénérés** (kontrollen, liens, ancres) : les lignes de DiagnoseView ont bougé avec la fusion, et le code de ce lot a changé.
 - **Captures** : 390, 1440, 1920 et 2560, en clair et en sombre, lecture tombée et chargement, plus AUS pour comparer. Aucun débordement, aucun chiffre.
+
+## 9. Lignes « en partie » du tableau final, sans propriétaire (attribuées par C)
+
+Chaque ligne est sous sa clé, AUS par défaut ; AUS, l'écran et le calcul sont ceux d'hier. La doc est dans `docs/schalter/<clé>.md` et le banc dans `src/__tests__/n4-modules-1213/d-konzept-zeilen.test.jsx`.
+
+| ligne | clé | ce qui est fait | reste |
+|---|---|---|---|
+| 134 | `zwilling:vorausblick_kraftstoff_1213` | La Wochenprognose Kraftstoff entre dans le Vorausblick : 4 KW, euros prévus, nombre de Fahrten, Fahrten « ohne Preis », somme des 4 semaines. Une prévision non calculée est « nicht gemessen ». | — |
+| 135 | `zwilling:material_klassement_1213` | Les Vorschläge du radar Material sont rangés par effet : heures des Schichten planifiées des 14 prochains jours, même tri que le Zwilling. Chaque carte porte la phrase « Betrifft … ». | Le classement commun avec les propositions de personnel du Planungsassistent : ce panneau ne lit pas le Material. |
+| 189 | `zwilling:material_objekt_1213` | Migration additive 20261213730000 : le journal admet « material » comme objet. Le radar et la règle `bestand_niedrig` nomment l'article par une référence hachée. L'inverse n'efface rien. | La part logement attend F5b (ligne 120, « lit payé vide »). |
+| 203 | `zwilling:ort_im_rang_1213` | Dans le brouillon de la semaine, un logement manquant ou du matériel pas prêt au lieu pèse dans le rang, et la raison le dit. | — |
+| 208 | `zwilling:material_warum_1213` | Chaque Vorschlag Material a son « Warum? » vivant : mouvements réels datés, premier événement marqué, rien d'inventé. | Les parts JosanBand et Herkunft ne sont pas de mon module. |
+
+Captures 390, 1440, 1920 et 2560, clair et sombre, relues pour le radar Material (effet et Warum ouvert) et pour la part Kraftstoff du Vorausblick. J'ai corrigé deux défauts vus sur les captures :
+- la chaîne Warum répétait le motif du radar, déjà écrit sur la carte ;
+- à 390 px, ses deux colonnes étaient serrées.
+
+Rouge préexistant de la fusion, corrigé : `lauf4/kontrollen` ⑦. Deux citations de `bestaetigung/repository.js` étaient périmées (:576 → :601, :444 → :463) après 9b74cff4ba.
