@@ -47,4 +47,18 @@ Lue avec `schalterAn` (`src/lib/schalterKarte.js`), comme les autres clés `zwil
   clés (sid, schluessel, nom) que le Verlauf (semaine|bloc|jour, id) — à unifier avant de les relier.
 - Banc : `src/__tests__/q5-t7-1213/l339-geste-objekt.test.js`.
 
+## Ligne 341 — après l'envoi du plan : heures planifiées et Rest LV, au Projektmanager (décision Z1 13.12) — PARTIEL
+
+- AN : après un envoi réussi (`PlanSendenKnopf` → `planGesendetMelden`), une cloche par Baustelle de la semaine part au
+  Projektmanager (`dispo:projektmanager`, vue « projekte », id `plan-lv:<semaine>:<hachage Baustelle>` : un nouvel envoi la
+  met à jour). Elle pose côte à côte deux chiffres MESURÉS : les heures des Schichten planifiées de la semaine sur la
+  Baustelle, et le Rest LV des positions EN HEURES des projets qui portent cette Baustelle (consommation N3 :
+  `lvVerbrauch1213.losVerbrauch`). « wichtig » quand le planifié dépasse le Rest. Ni nom, ni montant.
+- Sans projet pour la Baustelle, ou sans position en heures : c'est écrit dans la cloche, aucun chiffre n'est inventé.
+- **La correspondance fonction / Schicht → position LV n'existe pas dans l'app.** Rien n'est converti en positions et
+  l'enveloppe LV n'est pas recalculée : la ligne 341 reste PARTIEL pour ce recalcul.
+- Jamais bloquant : une lecture qui tombe n'empêche pas l'envoi. Code : `src/modules/zwillingRegler/q5t7/planLv.js`,
+  appel dans `src/modules/zwillingZustand/planAenderung.js` (une ligne, sous la clé). Banc :
+  `src/__tests__/q5-t7-1213/l341-plan-lv-signal.test.js`.
+
 **Retour** : clé ≠ "an". Aucune migration.
