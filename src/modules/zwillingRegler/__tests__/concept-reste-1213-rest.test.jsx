@@ -134,6 +134,76 @@ describe("R8, R1, R4, R5 — déjà en place (preuve sur le code)", () => {
   });
 });
 
+describe("R3 — un seul état : Mein Zwilling et le Netz-Cockpit lisent aussi la file unique", () => {
+  const STAND = { ich: ["einsatzleiter"], fakten: [
+    { id: "netz:1", quelle: "netz", titel: "Schritt 2 von Ablauf X", schwere: "orange" },
+    { id: "kompass:ln_fehlt", quelle: "kompass", titel: "Leistungsnachweis fehlt", schwere: "orange", frist: "2026-12-15", daten: { baustelle: "Baustelle Nord (erfunden)" } },
+    { id: "ereignis:sperrpause:schicht:x", quelle: "ereignis", titel: "Sperrpause entfällt — Einsatz, Fahrt und Unterkunft prüfen", schwere: "orange" },
+    { id: "unterkunft:abc", quelle: "assistent", titel: "Unterkunft fehlt", schwere: "rot", frist: "2026-12-14" },
+  ] };
+  it("la file hors Netz, rouge d'abord ; non lue : rien affirmé", async () => {
+    await lade(true);
+    const E = await import("../conceptReste/EinZustand.jsx");
+    const l = E.gemeinsamOffen(STAND);
+    expect(l.map((x) => x.id)).toEqual(["unterkunft:abc", "kompass:ln_fehlt", "ereignis:sperrpause:schicht:x"]);
+    expect(E.gemeinsamOffen(null)).toBeNull();
+    const t = text(r(h(E.GemeinsameListe, { stand: STAND })));
+    expect(t).toContain("Auch in deiner Liste");
+    expect(t).toContain("3 Punkte aus der gemeinsamen Liste");
+    expect(t).toContain("Frist 14.12.");
+    expect(t).not.toContain("Schritt 2 von Ablauf X");
+    expect(r(h(E.GemeinsameListe, { stand: null }))).toBe("");
+  });
+  it("Mein Zwilling : clé éteinte ou intégrée à la Lage, l'écran d'hier ; seule, la liste en plus", async () => {
+    const Schirm = (p) => h("div", { "data-schirm": p.eingebettet ? "lage" : "seul" }, "Mein Zwilling");
+    const { RR } = await lade(false);
+    void RR;
+    const E0 = await import("../conceptReste/EinZustand.jsx");
+    const W0 = E0.mitGemeinsamerListe(Schirm);
+    expect(r(h(W0, {}))).toBe(r(h(Schirm, {})));
+    await lade(true);
+    const E = await import("../conceptReste/EinZustand.jsx");
+    const W = E.mitGemeinsamerListe(Schirm);
+    expect(r(h(W, { eingebettet: true }))).toBe(r(h(Schirm, { eingebettet: true })));
+    const T = await import("../../tagesbericht/index.js");
+    expect(T.MeinZwilling.name).toBe("MeinZwillingEinZustand");
+  });
+  it("Netz-Cockpit : « rien n'attend » seulement si la file unique est vide aussi", async () => {
+    await lade(true);
+    const E = await import("../conceptReste/EinZustand.jsx");
+    const ruhig = { zahlen: { warten: 0, probleme: 0 } };
+    expect(r(h(E.NetzLeerWahr, { sicht: ruhig, leer: "LEER", stand: STAND }))).toBe("Im Netz wartet nichts auf dich — in deiner Liste stehen noch 3 Punkte.");
+    expect(r(h(E.NetzLeerWahr, { sicht: ruhig, leer: "LEER", stand: { ich: [], fakten: [STAND.fakten[0]] } }))).toBe("LEER");
+    expect(r(h(E.NetzLeerWahr, { sicht: ruhig, leer: "LEER", stand: null }))).toBe("LEER");
+    expect(r(h(E.NetzLeerWahr, { sicht: { zahlen: { warten: 0, probleme: 2 } }, leer: "LEER", stand: STAND }))).toContain("nicht alles ist erledigt");
+  });
+});
+
+describe("R7 — les objets de la file : véhicule, position LV", () => {
+  it("sous la clé, l'objet de la règle (haché) ; éteinte, comme hier", async () => {
+    const { RR } = await lade(true);
+    void RR;
+    const O = await import("../conceptReste/objekte.js");
+    const tuev = O.objektFuerFakt({ regel: "fahrzeug_tuev_laeuft_ab", objekte: ["B-XY 123"] });
+    expect(tuev.objekt_art).toBe("fahrzeug");
+    expect(tuev.objekt_ref).toMatch(/^[0-9a-f]{16}$/);
+    expect(JSON.stringify(tuev)).not.toContain("XY");
+    expect(O.objektFuerFakt({ regel: "lv_alarm", objekte: ["Pos. 01.02"] }).objekt_art).toBe("lv_position");
+    expect(O.objektFuerFakt({ regel: "ln_fehlt", sid: "s1" })).toEqual({ objekt_art: "schicht", objekt_ref: "s1" });
+    expect(O.objektFuerFakt({ regel: "fahrzeug_bedarf", objekte: [] })).toEqual({ objekt_art: null, objekt_ref: null });
+    const Z = await import("../../zwillingZustand/zustand.js");
+    const regeln = [{ regel: "fahrzeug_tuev_laeuft_ab", quellen: ["q"] }];
+    const alle = [{ id: "fahrzeug_tuev_laeuft_ab:1", regel: "fahrzeug_tuev_laeuft_ab", text: "TÜV", objekte: ["B-XY 123"], schwere: "orange" }];
+    const an = Z.messungAus(alle, { q: [] }, regeln, () => ({ art: "gelesen" }), () => ["fuhrpark"]);
+    expect(an.fakten[0].objekt_art).toBe("fahrzeug");
+    await lade(false);
+    const Z0 = await import("../../zwillingZustand/zustand.js");
+    const aus = Z0.messungAus(alle, { q: [] }, regeln, () => ({ art: "gelesen" }), () => ["fuhrpark"]);
+    expect(aus.fakten[0]).toMatchObject({ objekt_art: null, objekt_ref: null });
+    expect(Object.keys(aus.fakten[0])).toEqual(Object.keys(an.fakten[0]));
+  });
+});
+
 describe("R9 — vérification profil par profil (locale)", () => {
   it("chaque profil du bureau : un maillon ou une condition, ses objectifs, chacun avec sa source ou « noch nicht messbar »", async () => {
     const { BUERO_PROFILE } = await import("../stand.js");

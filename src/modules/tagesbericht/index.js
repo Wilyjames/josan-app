@@ -12,10 +12,10 @@
 import * as meinModul from "./components/MeinTagesbericht.jsx";
 import * as teamModul from "./components/TagesberichteTeam.jsx";
 import * as schalterModul from "./schalter.js";
-import MeinZwillingSchirm from "./components/MeinZwilling.jsx";
+import MeinZwillingSchirm from "./components/MeinZwilling.jsx"; import { mitGemeinsamerListe } from "../zwillingRegler/conceptReste/EinZustand.jsx";   // Z1 C-reste (13.12) R3 : zwilling:concept_reste_1213 (AUS : la vue d'hier)
 
 export const MeinTagesbericht = meinModul.MeinTagesbericht || meinModul.default;
 export const TagesberichteTeam = teamModul.TagesberichteTeam || teamModul.default;
-export const MeinZwilling = MeinZwillingSchirm;
+export const MeinZwilling = mitGemeinsamerListe(MeinZwillingSchirm);
 export * from "./schalter.js";
 export const schalter = schalterModul;
