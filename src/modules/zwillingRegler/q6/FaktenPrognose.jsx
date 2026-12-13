@@ -42,7 +42,7 @@ export function FaktenPrognoseKarte({ fp, option, onGehZu }) {
         <div className="zls-aus-optionen zls-fp-optionen">
         {a.optionen.map((o, i) => i === 0
           ? <ZpAktion key={`${o.text}:${i}`} data-geste="fakt-prognose-option" disabled={!onGehZu} onClick={() => option(a, o, i)}>{tt(o.text)}</ZpAktion>
-          : <button key={`${o.text}:${i}`} type="button" className="zpl-knopf" data-geste="fakt-prognose-option" disabled={!onGehZu} onClick={() => option(a, o, i)}>{tt(o.text)}</button>)}
+          : <button key={`${o.text}:${i}`} type="button" className="zpl-knopf" data-geste="fakt-prognose-option" disabled={!onGehZu} title={!onGehZu ? tt("Für diesen Schritt gibt es hier keine Ansicht zum Öffnen.") : undefined} onClick={() => option(a, o, i)}>{tt(o.text)}</button>)}
         </div>
       </div>
     </section>

@@ -40,7 +40,7 @@ function ZielElement({ z, darf, LP, melden, neu }) {
       {darf ? (
         <span className="zqe-el-tun">
           <label className="zqe-feld"><input type="text" inputMode="decimal" value={entwurf} placeholder={g.soll && g.soll.wert != null ? String(Math.round(g.soll.wert * 1000) / 10).replace(".", ",") : ""} aria-label={`${tt("Soll")} ${tt(g.label)} (%)`} onChange={(e) => setEntwurf(e.target.value)} /><span aria-hidden="true">%</span></label>
-          <button type="button" className="zpl-knopf" data-geste="einstellen-ziel" disabled={!gueltig || laeuft} onClick={setzen}>{tt("Setzen")}</button>
+          <button type="button" className="zpl-knopf" data-geste="einstellen-ziel" disabled={!gueltig || laeuft} title={laeuft ? tt("Wird gespeichert …") : !gueltig ? tt("Bitte einen Wert über 0 und bis 100 eingeben.") : undefined} onClick={setzen}>{tt("Setzen")}</button>
         </span>
       ) : null}
     </div>
