@@ -79,3 +79,107 @@ Lücke geschlossen / Kein Hebel. Mémoire du levier lancé sur ce poste (`localS
 la boucle repart de la mesure). Clé AUS : le bloc n'est pas monté. Banc : `q1-aktoren-1213.test.js` ④ ; captures `schleife-*`.
 #10 : chaque maillon agit — sans option d'exception qui aide le goulot, la boucle propose le levier du ch. 11 du profil qui tient
 le maillon (`gliedHebel`, vue du maillon `GLIED_VIEW`). Banc : `q1-aktoren-1213.test.js` ⑤ ; capture `schleife-glied-*`.
+
+### #9 — cloches routées par leur ligne (HF2, Z1 15:22) et restes nommés
+Sous la clé, `glockeZeileQ1` (`q1Konzept/glockeAnker.js`, `Q1_GLOCKE_ANKER`) rattache **37** types de cloche réellement envoyés
+à **22** lignes « Glocke » du catalogue ; la migration additive `20261213740100_zwilling_q1_glocke_anker` pose les mêmes 37
+rattachements (`insert … on conflict do nothing`, aucune ligne `eig = true` touchée, inverse sans effacement). Le serveur
+(`zwilling_glocke_ziele`) rend alors leurs destinataires selon la règle de `zwilling_verteilung` (profils + Vertretung du jour).
+Clé AUS : `glockeZeile` d'hier, aucun client ne nomme ces lignes. Règle de tri : routé seulement si le texte de la cloche
+correspond sans ambiguïté à une ligne et que ses destinataires sont des profils de l'app ; sinon l'adresse d'hier reste.
+Garde : `katalog-ueberall-1213-pglite` compte 140 rattachements + exactement ces 37 nommés (témoin : une 38e ⇒ rouge) ;
+`q1-aktoren-1213` ⑥.
+
+**Restes nommés (142 types, adresse d'hier gardée) :**
+
+- **Texte ambigu : aucune ligne « Glocke » qui nomme cet événement sans ambiguïté** (80) :
+  - `anschlag` — Neuer Aushang an MA ; keine Glocke-Zeile, nur die Aktion „Aushang veröffentlichen“ (Lesebestätigung fehlt = anschlag_erinnerung)
+  - `antrag_entschieden` — MA erfährt die Entscheidung ; zwei Zeilen passen (antraege e160846c85 / abwesenheit 1dfa228635), Sender in beiden Modulen
+  - `antrag_geloescht` — MA-Glocke der Anträge ; „gelöscht/zurückgezogen“ steht nicht im Label
+  - `aufgabe_geloescht` — Nur Aktionszeile „Aufgabe löschen“ ; keine Empfangszeile
+  - `aufgabe_geprueft` — Aktionszeile „Abschließen (geprüft)“ ; Empfänger = Besitzer-Abteilung
+  - `aufgabe_organisation_ok` — Aktionszeile „Organisation akzeptieren“ ; Glocke informiert den Vorschlagenden
+  - `aufgabe_organisation_zurueckgezogen` — Aktionszeile „Übernahme der Organisation zurücknehmen“
+  - `aufgabe_pruefung_aufgehoben` — Aktionszeile „Prüfung aufheben“
+  - `backup_erstellt` — Info an Chefin ; nur Diagnose-Zeile Backup (Aktion)
+  - `backup_wiederhergestellt` — Info an Chefin nach Wiederherstellung ; Diagnose-Zeile Backup
+  - `backup_wiederherstellung_abgebrochen` — Abbruch der Wiederherstellung ; Diagnose-Zeile Backup
+  - `baustelle_geloescht` — MA: Baustelle aus dem Plan entfernt ; nächste MA-Glocke „storniert — bitte ansehen“
+  - `buero_geprueft` — MA erfährt Validierung ; nur Aktionszeile „Büro-Stunden validieren“
+  - `buero_monat_geoeffnet` — Aktionszeile „Büro-Monat schließen / wieder öffnen“
+  - `buero_monat_geschlossen` — Aktionszeile „Büro-Monat schließen / wieder öffnen“
+  - `buero_pruefung` — MA: Büro-Stunden korrigiert ; Aktionszeile Validierung
+  - `checkin_korrigiert` — MA erfährt Korrektur ; nur Aktionszeile „Check-in korrigieren“
+  - `dashboards_zurueckgesetzt` — Info Chefin ; Diagnose-Zeile nennt „Alle Dashboards zurücksetzen“ (Aktion)
+  - `dokument_freigegeben` — EL/Lohn: Pflichtdokument geprüft ; Aktionszeile „Dokument prüfen ✓“ (MA-Glocke bb94197cfd zielt auf MA)
+  - `dokument_geloescht` — Aktionszeile „Dokument löschen“
+  - `dokument_wiederhergestellt` — Aktionszeile „Dokument wiederherstellen“
+  - `dokumentation` — Dokumentation „Senden an …“ ; Glocke an gewählten Empfänger
+  - `dokumentregister_vorschlag` — Vorgeschlagener Zeiger wartet auf Bestätigung ; Datencenter-Vorschlag bestätigen/verwerfen
+  - `dokumentregister_zeiger` — Zuordnung zurückgenommen/geöffnet ; nächste Datencenter-Zeile
+  - `dokumenttyp_wiederhergestellt` — Aktionszeile „Dokumenttyp wiederherstellen“
+  - `dossier_entschieden` — Aktionszeile Dossier „Entscheiden“ ; Glocke informiert Profile
+  - `ersatz_information` — Kette Abwesenheit/Ersatz Schritt 3 „Betroffene informieren“ ; Schrittzeile, keine Glocke
+  - `funktionen_bestaetigt` — Aktionszeile „Vorschlag des Systems übernehmen“ (Funktionen)
+  - `kosten_wiederhergestellt` — Aktionszeile „Kostenposition löschen / wiederherstellen“
+  - `lehre_geschlossen` — Aktionszeile „Lehre mit Grund schließen“
+  - `lehre_wiedergeoeffnet` — Aktionszeile „Lehre wieder öffnen“
+  - `ln_akzeptanz_zurueck` — Aktionszeile „Entscheidung zurücknehmen“ ; MA wird informiert
+  - `ln_akzeptiert` — Glocke ln „LN akzeptiert“, aber Zeile zielt aufs Büro (abrechenbar), hier Empfänger MA
+  - `ln_eingereicht` — LN-Büro muss akzeptieren/ablehnen ; Entscheidungszeile „Akzeptieren“
+  - `ln_entkoppelt` — Aktionszeile „Baustelle entfallen — entkoppeln“ ; MA informiert
+  - `ln_korrigiert` — Korrigierter LN wartet auf Prüfung ; Entscheidungszeile „Akzeptieren“
+  - `material_nicht_erhalten_zurueckgezogen` — Aktionszeile „Material nicht erhalten melden / zurückziehen“
+  - `material_uebergabe_bestaetigt` — Gleiche Glocke-Familie, aber „bestätigt“ nicht im Label
+  - `material_vorschlag_entschieden` — EL erfährt Entscheidung ; Aktionszeile Radar-Vorschlag annehmen/ablehnen
+  - `mehrleistung_bestaetigt` — Aktionszeile „Mehrleistung bestätigen“ ; PM informiert
+  - `mitteilung` — „Neue Mitteilung“ an MA ; nur Sende-Aktion (auch Erinnerungen der Bestätigung)
+  - `nachtrag_entschieden` — PM: Nachtrag eingereicht → Kundenentscheid erfassen ; Entscheidungszeile
+  - `nachweis_erzeugt` — MA: Stundenzettel bereit ; Aktionszeile „Nachweis erzeugen“
+  - `protokolle_geloescht` — Info Chefin ; Diagnose-Zeile „Protokolle leeren“ (Aktion)
+  - `psa_artikel_wiederhergestellt` — Aktionszeile PSA löschen/wiederherstellen
+  - `psa_bestellung_wiederhergestellt` — Aktionszeile PSA löschen/wiederherstellen
+  - `psa_lieferung_storniert` — Aktionszeile „Lieferung stornieren“
+  - `qm_freigabe` — Aktionszeile QM-Freigabe ; Glocke informiert Profile
+  - `rechnung_zugeordnet` — Aktionszeile „Rechnung zuordnen“
+  - `schicht_entfernt` — MA: aus Schicht entfernt ; nächste MA-Plan-Glocke
+  - `schicht_nicht_durchgefuehrt` — Gleiche Glocke, aber Label sagt „durchgeführt“
+  - `schicht_uhrzeit_geaendert` — MA: Uhrzeit geändert ; MA-Plan-Glocke „Schicht geändert — ansehen“
+  - `schulung_abgesagt` — Aktionszeile „Schulung anlegen / bearbeiten“
+  - `schulung_angekuendigt` — Aktionszeile „Schulung anlegen / bearbeiten“
+  - `schulung_wiederhergestellt` — Aktionszeile „Schulung löschen / wiederherstellen“
+  - `schulung_zugewiesen` — Aktionszeile dispoteam „Schulung zuweisen“
+  - `startpunkt_geaendert` — Aktionszeile MA „Startpunkt speichern (Änderung melden)“
+  - `statistik_kosten_zurueck` — Aktionszeile „Eigene Kosten … wiederherstellen“
+  - `statistik_nicht_zugeordnet` — Wirtschafts-Alarm, Art nicht im Label
+  - `statistik_regeln` — Aktionszeile „Wirtschafts-Regeln … zurücksetzen“
+  - `statistik_zeitraum_geaendert` — Aktionszeile „Leistungszeitraum übernehmen / ändern“
+  - `statistik_zeitraum_zurueck` — Aktionszeile „Leistungszeitraum … zurücksetzen“
+  - `statistik_zuordnungen_entschieden` — Aktionszeile Sammel-Entscheid Kosten-Zuordnung
+  - `statistik_zuordnungen_zurueck` — Aktionszeile „Alle Zuordnungen zurücksetzen“
+  - `stellungnahme_entschieden` — MA: Stellungnahme abgeschlossen ; Entscheidungszeile Schuldfrage
+  - `tausch_kollege` — Antragsteller: Kollege sagt zu/ab ; MA-Antragsglocke, nicht im Label
+  - `tausch_zurueckgezogen` — Aktionszeile „Tausch-Antrag zurückziehen“ ; Kollege informiert
+  - `unterkunft_kuendigungsfrist` — Postfach-Zeile „Vertrag endet am …“, keine Glocke-Zeile
+  - `unterkunft_vertrag_ablauf` — Postfach-Zeile „Vertrag endet am …“
+  - `unterkunft_vertrag_beendet` — Aktionszeile „Vertrag beenden / stornieren / wieder öffnen“
+  - `unterkunft_vertrag_storniert` — Aktionszeile „Vertrag … stornieren“
+  - `unterkunft_vertrag_wieder_geoeffnet` — Aktionszeile „Vertrag … wieder öffnen“
+  - `unterkunft_zahlung_faellig` — Postfach-Zeile „Zahlung offen/überfällig“
+  - `unterkunft_zahlung_ueberfaellig` — Postfach-Zeile „Zahlung offen/überfällig“
+  - `unterkunft_zuordnung_beendet` — Aktionszeile „Zuordnung beenden“
+  - `unterkunft_zuordnung_geaendert` — Aktionszeile „Unterkunft einer Baustelle zuordnen“
+  - `unterkunft_zuordnung_wieder_geoeffnet` — Aktionszeile „Zuordnung … wieder öffnen“
+  - `werksreset` — Info Chefin ; Diagnose-Zeile „Werksreset ausführen?“ (Aktion)
+  - `woerterbuch_entschieden` — Aktionszeile „Wort-Vorschlag annehmen / ablehnen“
+  - `ziel_bewertet` — Aktionszeile Ziel abschließen/bewerten ; Abteilung informiert
+- **Ligne qui va au profil Lohn** (1) :
+  `antrag_entfallen`.
+- **Cloche à la personne seule (ligne sans profil du bureau)** (19) :
+  `antrag_wiederhergestellt`, `bestaetigung_zurueckgenommen`, `dokument_angefordert`, `fahrzeug_entzogen`, `fahrzeug_zugeordnet`, `material_ausgegeben`, `material_rueckgabe_abgelehnt`, `material_rueckgabe_akzeptiert`, `material_storno`, `material_verlust_ma_abgelehnt`, `material_verlust_ma_uebernommen`, `nicht_planbar`, `schicht_erfasst`, `tausch_umgesetzt`, `unterkunft_beendet`, `unterkunft_freigegeben`, `unterkunft_problem_erledigt`, `unterkunft_problem_status`, `unterkunft_zugewiesen`.
+- **Paie, absences, santé, Kraftstoff (jamais routés)** (40) :
+  `azk_einstellung`, `azk_korrektur`, `ist_nach_abrechnung`, `kraftstoff_anfrage_abgelehnt`, `kraftstoff_anfrage_angenommen`, `kraftstoff_anfrage_revision`, `kraftstoff_aufrechnung`, `kraftstoff_belegverlust`, `kraftstoff_bewegung_storno`, `kraftstoff_fehlendes_geld`, `kraftstoff_freigabe_korrigiert`, `kraftstoff_rueckzahlung_ausnahme`, `krank_aus_durchfuehrung`, `krank_aus_durchfuehrung_zurueck`, `krank_im_urlaub`, `lohn_abrechnung`, `lohn_freigabe`, `lohn_kondition`, `lohn_monat_geschlossen`, `lohn_monat_wieder_geoeffnet`, `lohn_regel`, `lohn_sonderfall`, `ma_ist_lohn_korrigiert`, `ma_zeit_abgerechnet`, `statistik_lohn_vorlaeufig`, `tankbeleg_differenz`, `tankbeleg_doppelt_verworfen`, `tankbeleg_geprueft`, `tankbeleg_korrektur`, `tankbeleg_wiederhergestellt`, `tankbeleg_zuordnung_freigegeben`, `unterkunft_kaution`, `urlaub_freigabe`, `urlaub_kuerzung`, `urlaub_storniert`, `urlaub_uebertrag_verfall_aufgehoben`, `vorschuss_abgezogen`, `vorschuss_genehmigt`, `zeitbefund_gemeldet`, `zeitbefund_nachtrag`.
+- **Destinataires hors des profils du bureau (ligne « cockpit »)** (1) :
+  `dispo_nachricht`.
+- **Aucune ligne du catalogue** (1) :
+  - `dokument_gesendet` — Dokument per App an Empfänger (lib/dokument/teilen) ; keine passende Katalogzeile
