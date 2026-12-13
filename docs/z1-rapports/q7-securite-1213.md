@@ -847,3 +847,12 @@ Réécritures **voulues** (relues, en exception) :
 - **Bancs** sur 457ef23f5c avec mes migrations : banc de N3 (témoin ⑦ compris), q7c et q7w verts en UTC et en Berlin.
   - Q7t-2 y signale `eigene_meldungs_kanaele | 670100`. La branche de N3 porte l'ancienne 670100, sans 696300 : c'est le défaut de 670100 corrigé en 140e8825ee, pas N3. Il disparaît sur l'arbre fusionné.
 - **Pour FUSION** : la fusion d75bacf660 porte encore l'ancienne 731400 (03f7dbe59f, signalé par C). Elle doit prendre 457ef23f5c.
+
+## Q7aa — passe sur efadf5b75b (z1/fusion-fixes-1213) : 740200 corrigée ; 731400 encore ancienne ; inverse de 696300 confirmé
+
+- **740200 @89ef32f351** (Z1) : `zwilling_q1_konzept_an()` est retirée à authenticated et accordée à service_role seul. **Conforme.** Le banc de HF2 est adapté (l. 76).
+- **efadf5b75b + 750000**, en UTC et en Berlin :
+  - verts : q7c, Q7t-2, q7w, `q1-soll-garde` ;
+  - 2 rouges dans `n1-kanaele-konto-inaktiv` (N1 696300) : « corps de 670100 + la garde » et « l'inverse = le corps de 670100 ».
+  - C'est la conséquence attendue de 670100 @140e8825ee (= 9d6d037099), qui porte déjà la garde. Ces rouges confirment Q7z : **l'inverse de 696300 rend l'ancien corps, sans S-KOMM-10**. N1 doit adapter l'inverse et son banc.
+- **731400 sur efadf5b75b = 0daa9b9efd**, l'ancien corps **avec la falsification**. Il faut prendre 457ef23f5c (Q7x-2).
