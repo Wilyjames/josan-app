@@ -109,7 +109,7 @@ oder nicht anwendbar. Im Zweifel steht `·`.
 | `qmcockpit` QM | ✓ | ✓ | · | · | · | ✓ | · | · | · | ✓ | · | ½ | 4 |
 | `ueberwachung` Überwachung | ✓ | ✓ | · | · | · | ✓ | · | · | · | ✓ | · | ½ | 4 |
 | `dokumentation` Dokumentation | ✓ | ✓ | · | · | · | ✓ | · | · | · | · | · | ½ | 3 |
-| `notation` Notation | ✓ | ✓ | · | · | · | ✓ | · | · | · | · | · | ½ | 3 |
+| `notation` Notation | ✓ | ✓ | · | · | ✓ | ✓ | · | · | · | ✓ | · | ½ | 5 |
 | `verlauf` Verlauf | ✓ | ✓ | · | · | · | ✓ | · | · | · | ✓ | · | ½ | 4 |
 | `speicher` Papierkorb | ✓ | ✓ | ✓ | · | · | ✓ | · | · | · | · | · | ½ | 4 |
 
@@ -124,7 +124,7 @@ oder nicht anwendbar. Im Zweifel steht `·`.
 | Schirm | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | Σ |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | `cockpit` Cockpit | ✓ | ✓ | · | · | ✓ | ✓ | ✓ | ✓ | · | ✓ | · | ½ | 7 |
-| `gfcockpit` Cockpit | ✓ | ✓ | · | · | · | ✓ | ✓ | · | · | ✓ | · | ½ | 5 |
+| `gfcockpit` Cockpit | ✓ | ✓ | · | · | ✓ | ✓ | ✓ | ✓ | · | ✓ | · | ½ | 7 |
 | `ziele` Ziele | ✓ | ✓ | · | · | · | ✓ | · | · | · | · | · | ½ | 3 |
 
 ### Zwilling
@@ -143,7 +143,7 @@ oder nicht anwendbar. Im Zweifel steht `·`.
 
 ## Summen
 
-63 Schirme mit Bande (die 9 Zwilling-Ansichten ohne Bande zählen hier nicht), 302 belegte Felder.
+63 Schirme mit Bande (die 9 Zwilling-Ansichten ohne Bande zählen hier nicht), 306 belegte Felder.
 
 | Nr. | Fähigkeit | Schirme ✓ |
 |:-:|---|:-:|
@@ -151,16 +151,16 @@ oder nicht anwendbar. Im Zweifel steht `·`.
 | 2 | Verstehen | 63 / 63 |
 | 3 | Ablauf prüfen | 10 / 63 |
 | 4 | Vorhersagen | 27 / 63 |
-| 5 | Auffälliges erkennen | 9 / 63 |
+| 5 | Auffälliges erkennen | 11 / 63 |
 | 6 | Empfehlen | 63 / 63 |
 | 7 | Simulieren | 11 / 63 |
-| 8 | Optimieren | 4 / 63 |
+| 8 | Optimieren | 5 / 63 |
 | 9 | Handeln | 0 / 63 |
-| 10 | Nachvollziehen | 49 / 63 |
+| 10 | Nachvollziehen | 50 / 63 |
 | 11 | Lernen | 3 / 63 |
 | 12 | Antworten & Üben | 0 / 63 (+ 63 ½) |
 
-Schirme mit den wenigsten Fähigkeiten (3): `lohn`, `lohnauto`, `lohnmonat`, `loehne`, `datencenter`, `dokumentation`, `notation`, `ziele`.
+Schirme mit den wenigsten Fähigkeiten (3): `lohn`, `lohnauto`, `lohnmonat`, `loehne`, `datencenter`, `dokumentation`, `ziele`.
 
 ## Legende und Quellen
 
@@ -196,7 +196,7 @@ Schirme mit den wenigsten Fähigkeiten (3): `lohn`, `lohnauto`, `lohnmonat`, `lo
 | `bestaetigung_erinnerung` | 6 | erinnerungsPlan schlägt den Zeitpunkt der Erinnerung nach der gewohnten Antwortzeit vor; der Versand bleibt beim Menschen | `src/modules/zwillingRegler/verhalten/erinnerungZeitpunkt.js` | `wa` |
 | `bestaetigung_risiko` | 3, 4 | risikoBild sagt aus den Antwortgewohnheiten (8 Wochen) voraus, wer nicht bestätigt; meldet Schichten, deren Zusage bis Montag fehlt (Schritt verspätet) | `src/modules/zwillingRegler/verhalten/bestaetigungRisiko.js` | `unbest` |
 | `bilanz_verhindert` | 10 | verhindertBefund belegt aus Momentaufnahme und Verlauf, welcher Fall vor Schichtbeginn geschlossen wurde | `src/modules/zwillingRegler/verhalten/appZwilling.js` | `bilanz` |
-| `cockpit_stundenkette` | 5, 8 | kettenBefund nennt die Ausnahmen der Stundenkette; CockpitKette zeigt Ersatz nach Wirkung für die Ausfälle | `src/modules/zwillingRegler/verhalten/leitungZwilling.js` | `cockpit` |
+| `cockpit_stundenkette` | 5, 8 | kettenBefund nennt die Ausnahmen der Stundenkette; CockpitKette zeigt Ersatz nach Wirkung für die Ausfälle | `src/modules/zwillingRegler/verhalten/leitungZwilling.js` | `cockpit`, `gfcockpit` |
 | `datencenter_eingang_objekt` | 6 | datencenterBefund schlägt die offene Anfrage vor, die das Dokument erfüllt; geschlossen wird auf Knopfdruck | `src/modules/zwillingRegler/verhalten/alarmZwilling.js` | `datencenter` |
 | `defizit_ursache_kette` | 2 | defizitUrsache sucht die Ursache in der Kette Plan → Einsatz → Kosten → Rechnung | `src/modules/zwillingRegler/verhalten/geldZwilling.js` | `defizit` |
 | `diagnose_gesundheit` | 5 | diagnoseBefund: veraltete Messungen und Fehler der letzten 24 Stunden | `src/modules/zwillingRegler/verhalten/diagnoseZwilling.js` | `diagnose` |
@@ -223,6 +223,7 @@ Schirme mit den wenigsten Fähigkeiten (3): `lohn`, `lohnauto`, `lohnmonat`, `lo
 | `nachricht_aufgabe` | 6 | anfrageAufgabe schlägt die Aufgabe vor; angelegt wird sie erst auf Klick (keine Autonomiestufe) | `src/modules/zwillingRegler/verhalten/aufgabenZwilling.js` | `msgs` |
 | `nachweis_gegen_plan` | 4 | nachweisBefund: jeder Nachweis gegen den Tag seiner künftigen Schicht, bevor er abläuft | `src/modules/zwillingRegler/verhalten/personalZwilling.js` | `dokumente` |
 | `nk_wirksamkeit` | 5 | wiederkehr: dieselbe Abweichung am selben Objekt nach der gemeldeten Maßnahme wiedergekommen | `src/modules/zwillingRegler/verhalten/qmZwilling.js` | `abweichungen` |
+| `notation_fakten` | 5, 10 | NotationFakten zeigt die offenen und geschlossenen Fakten der Schicht mit Frist und Regel (erste_am, letzte_am, geschlossen_am) | `src/modules/zwillingRegler/verhalten/NotationZwilling.jsx` | `notation` |
 | `periode_prognose` | 4 | periodeBefund: Stunden gemessen und bis zum Ende der Periode aus dem Plan vorhergesagt | `src/modules/zwillingRegler/verhalten/periodeZwilling.js` | `quartal`, `monat` |
 | `plan_abdeckung` | 4 | abdeckungBefund: Abdeckung der nächsten Wochen, Bedarf gegen einsetzbare Personen | `src/modules/zwillingRegler/verhalten/appZwilling.js` | `plan` |
 | `plan_ablauf` | 3 | planAblaufBefund prüft die nächste Woche gegen das Modell (angelegt, besetzt, gesendet, zugesagt): Schritt fehlt; verspätet nur die Zusage nach BESTAETIGUNG_FRIST_H oder der Frist plan_bestaetigt | `src/modules/zwillingRegler/verhalten/planZwilling.js` | `plan` |

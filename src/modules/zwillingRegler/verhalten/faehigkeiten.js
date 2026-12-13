@@ -100,6 +100,7 @@ export const VERHALTEN_FAEHIGKEITEN = Object.freeze({
   unterweisung_vor_schicht: { f: ["vorhersagen"], warum: "unterweisungBefund: abgelaufene Unterweisung vor der künftigen Schicht" },
   psa_vor_schicht: { f: ["vorhersagen"], warum: "psaBefund: Quittung gegen den Tag der künftigen Schicht, Lager unter Mindestbestand" },
   vorsorge_vor_schicht: { f: ["vorhersagen"], warum: "Fällige Vorsorge gegen den Tag der künftigen Schicht (nur Datum)" },
+  notation_fakten: { f: ["auffaellig", "nachvollziehen"], warum: "NotationFakten zeigt die offenen und geschlossenen Fakten der Schicht mit Frist und Regel (erste_am, letzte_am, geschlossen_am)" },
   dokumentation_objekt: { f: [], warum: "Dokumentation an ihrem Objekt — keine weitere Fähigkeit belegt" },
   datencenter_eingang_objekt: { f: ["empfehlen"], warum: "datencenterBefund schlägt die offene Anfrage vor, die das Dokument erfüllt; geschlossen wird auf Knopfdruck" },
   abwesenheit_ersatz: { f: ["optimieren", "simulieren"], warum: "ersatzBefund: Ersatz mit gleicher Funktion vorgeschlagen, mit gemessener Wirkung (freie Stunden, Nachweis, Fahrt, Bett) vor der Entscheidung" },
