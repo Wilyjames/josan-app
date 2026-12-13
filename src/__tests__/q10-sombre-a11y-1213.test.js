@@ -186,6 +186,7 @@ describe("Q10 ③ — moniteur 2560 : les deux écrans élargis, et seulement eu
   it("Kosten › Verpflegung je Baustelle : toute la ligne, chantiers en colonnes (une seule sous 340 px)", () => {
     expect(REFONTE_PERSONAL_CSS).toContain(".rf-personal-kosten .kf-liste>.kf-item:has(>.kos-vpf-liste){grid-column:1/-1}");
     expect(REFONTE_PERSONAL_CSS).toContain(".rf-personal-kosten .kos-vpf-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))");
+    expect(REFONTE_PERSONAL_CSS, "sans elle, « .kf-liste>:not(.kf-item){grid-column:1/-1} » remet chaque chantier sur toute la ligne").toContain(".rf-personal-kosten .kos-vpf-liste>.kos-vpf-z{grid-column:auto}");
   });
   it("MA › Anträge : dès 1800 px seulement, toute la largeur, tuiles 3 × 3 et liste à droite", () => {
     const m = /@media \(min-width:1800px\)\{([\s\S]*?)\n\}/.exec(MA_PREMIUM_CSS);
