@@ -170,7 +170,11 @@ export function wocheMessenVoll(week, { lnState = null, istState = null, projekt
     if (!p || !montag) continue;
     const soll = projektSoll(p);
     const anteil = soll ? wochenAnteil(p, montag) : null;
-    if (soll && anteil != null) m.glieder[1] = { stunden: R1(soll.stunden * anteil), quelle: soll.quelle === "lv" ? "LV-Hülle, anteilig je Woche" : "Soll je Funktion (Projekt), anteilig je Woche", stand, geschaetzt: true, vertrag: true };
+    // MESURE · 44-bis (demande de la propriétaire, 13.12 ; clé zwilling:messung_alles_1213) : « Beauftragt » = les heures
+    // PLANIFIÉES (plan des Einsätze) pour tous les chantiers — l'enveloppe du contrat n'existe que pour les projets du
+    // Projektmanager ; elle n'écrase plus le plan et reste lisible à côté (`huelle`). AUS : l'enveloppe, comme hier.
+    if (soll && anteil != null && messungAn() && m.glieder[1]) m.glieder[1].huelle = { stunden: R1(soll.stunden * anteil), quelle: soll.quelle === "lv" ? "LV-Hülle, anteilig je Woche" : "Soll je Funktion (Projekt), anteilig je Woche" };
+    else if (soll && anteil != null) m.glieder[1] = { stunden: R1(soll.stunden * anteil), quelle: soll.quelle === "lv" ? "LV-Hülle, anteilig je Woche" : "Soll je Funktion (Projekt), anteilig je Woche", stand, geschaetzt: true, vertrag: true };
     if (!vorschau) {
       const b = bilanzStunden(p, montag, bis && bis < plusTage(montag, 6) ? bis : plusTage(montag, 6));
       if (b != null) m.glieder[7] = { stunden: b, quelle: "LV-Tracker (Abrufe der LN, nur Mengen)", stand };

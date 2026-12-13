@@ -423,7 +423,16 @@ export function ketteBerechnen(daten, faelle, heute) {
   if (z && messungAn() && Array.isArray(daten.projekte)) bilanzEinrechnen(mess, daten.weeks, daten.projekte, { von: z.von, bis: heute, q });   // MESURE · ligne 32
   const zuk = z && Array.isArray(daten.zukunft) ? zukunftSchichten(daten.zukunft, z.zukunft) : null;
   const vertrag = z && Array.isArray(daten.projekte) ? vertragFenster(daten.weeks, daten.projekte, { von: z.von, bis: z.bis }) : null;   // ligne 26
-  const kette = ketteWahrRechnen(mess, vertrag);
+  // MESURE · 44-bis (demande de la propriétaire ; clé zwilling:messung_alles_1213) : le maillon 1 = le plan des Einsätze pour
+  // tous les chantiers ; le Soll du contrat (projets du Projektmanager seulement) reste lisible à côté (`huelle`), sans
+  // créer de perte au maillon 2. AUS : la ligne 26 de HF1, comme hier.
+  const planBasis = messungAn() && vertrag && Array.isArray(vertrag.projekte);
+  const kette = ketteWahrRechnen(mess, planBasis ? null : vertrag);
+  if (planBasis) {
+    const vp = vertrag.projekte.filter((p) => p && p.soll > 0);
+    if (vp.length) kette.glieder[0] = { ...kette.glieder[0], huelle: { stunden: R1(vp.reduce((s, p) => s + p.soll, 0)), quelle: "Soll des LV je Projekt und Funktion (anteilig im Zeitraum)",
+      projekte: vp.map((p) => ({ projekt: p.projekt, baustelle: p.baustelle, soll: R1(p.soll), plan: R1(p.plan) })) } };
+  }
   if (z && Array.isArray(daten.fakten)) {   // ligne 161 : les faits LN-Prüfscore / Postfach-Radar au maillon 5, en heures
     const lnF = lnFaktenMessen(daten.weeks, (e, week) => schichtWeg(e, week.tag, q), daten.fakten, { von: z.von, bis: heute || null });
     if (lnF) kette.glieder[4] = { ...kette.glieder[4], lnFakten: lnF };
