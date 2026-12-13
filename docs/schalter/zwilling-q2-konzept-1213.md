@@ -148,13 +148,30 @@ gemessen ». Paie, écran sans prévision, profil qui n'atteint pas la Lage : ri
 Captures : `docs/z1-rapports/captures-q2-1213/band-prognose-{plan,premium,offen}-{2560,1920,1440,390}-{hell,dunkel}.png` —
 relues : la ligne sous l'état, en rouge pour une Lücke, sans débordement, aucune erreur de console.
 
+**AN (13) — ligne 80 du tri de C (Q2 5.10) : rejouer N'IMPORTE QUELLE semaine close, pas seulement la Vorwoche.**
+Sous le curseur du Leitstand (classique, D1 premium, Leitstand premium) : « ‹ Frühere Woche » / « Spätere Woche › ».
+Le curseur passe à `woche:<lundi>` ; `zeitraumFenster` rend alors la semaine ENTIÈRE (lundi–dimanche, aucune prévision)
+et tout le Leitstand (chaîne, tuiles, exceptions, poids) est recalculé par les MÊMES fonctions que la Vorwoche d'hier
+(`ketteVoll`, banc ③ : même semaine, mêmes chiffres). Seules les semaines que le plan chargé contient sont proposées ;
+« Spätere Woche » retombe sur « Vorwoche » puis « Diese Woche ». Pour une semaine rejouée, « Damals gesichert, heute
+nachgespielt » : la chaîne écrite UNE fois à la clôture (`zwilling_kette_woche`, jamais réécrite) contre la même semaine
+avec le stand d'aujourd'hui, maillon par maillon (un écart est marqué) ; rien de gesichert → l'écran le dit. Aucune
+lecture nouvelle, aucune migration ; les heures de la chaîne seulement (ni paie, ni santé, ni personne). Reste nommé :
+« par qui, quand » au niveau de la ligne — `zwilling_kette_woche_lesen` ne rend ni `geschrieben_am` ni `geschrieben_von` ;
+les exposer demanderait une migration (non faite). Fichiers : `q2/wocheNachspielen.js` et `q2/WocheNachspielen.jsx`
+(neufs) ; `leitstand/ausnahmen.js` (2 lignes modifiées) ; `leitstand/Leitstand.jsx` (4 modifiées) ;
+`premium/LeitstandPremium.jsx` (4 modifiées) ; `leitstandPremium/LeitstandPremium.jsx` (3 modifiées). Scène :
+`src/modules/zwillingRegler/leitstand/__tests__/browser/leitstand.html?q2=1&z=woche:2026-11-23` (`&premium=1`, `&prem=1`).
+Captures : `docs/z1-rapports/captures-q2-1213/leitstand-woche-nachspielen{,-premium,-d1}-{2560,1920,1440,390}-{hell,dunkel}.png`
+— relues : gestes, KW et phrase, tableau damals/heute, aucun débordement, aucune erreur de console.
+
 **AUS** (absente, « aus », mal écrite) : les trois sortes d'hier, au caractère près ; le Brett d'hier, au caractère près
 (aucune lecture du plan).
 
 **Hors clé (correction d'affichage)** : `reglerPremium/stil.js` — à 390 px, l'écart sous un chiffre (« −96 ») était coupé
 quand la marque « besser » le précédait ; il passe à la ligne.
 
-**Bancs** : `src/modules/zwillingRegler/__tests__/q2-konzept-1213.test.jsx`, `src/modules/anschlaege/__tests__/q2-aushang-schichten-gefahr-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-abwesenheit-prognose-1213.test.jsx`, `src/modules/dispoteam/__tests__/q2-nachricht-aufgabe-1213.test.js`, `src/modules/tagesbericht/__tests__/q2-ziele-des-tages-1213.test.jsx`, `src/modules/abschluss/__tests__/q2-abschluss-hindernisse-1213.test.jsx`, `src/modules/verwaltung/__tests__/q2-anforderung-erfuellt-1213.test.js`, `src/modules/notation/__tests__/q2-notation-fakten-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-chat-problem-1213.test.jsx`, `src/modules/zwillingZustand/__tests__/q2-eine-schlange-1213.test.jsx`, `src/modules/tagesbericht/__tests__/q2-schlange-schirme-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-band-prognose-1213.test.jsx`. Scène du Brett : `src/modules/anschlaege/__tests__/browser/q2-brett.html?q2=1&auf=1`. Scène : `hotfix-regler.html?tab=vergleich&premium=1&q2=1&nb=1`.
+**Bancs** : `src/modules/zwillingRegler/__tests__/q2-konzept-1213.test.jsx`, `src/modules/anschlaege/__tests__/q2-aushang-schichten-gefahr-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-abwesenheit-prognose-1213.test.jsx`, `src/modules/dispoteam/__tests__/q2-nachricht-aufgabe-1213.test.js`, `src/modules/tagesbericht/__tests__/q2-ziele-des-tages-1213.test.jsx`, `src/modules/abschluss/__tests__/q2-abschluss-hindernisse-1213.test.jsx`, `src/modules/verwaltung/__tests__/q2-anforderung-erfuellt-1213.test.js`, `src/modules/notation/__tests__/q2-notation-fakten-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-chat-problem-1213.test.jsx`, `src/modules/zwillingZustand/__tests__/q2-eine-schlange-1213.test.jsx`, `src/modules/tagesbericht/__tests__/q2-schlange-schirme-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-band-prognose-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-woche-nachspielen-1213.test.jsx`. Scène du Brett : `src/modules/anschlaege/__tests__/browser/q2-brett.html?q2=1&auf=1`. Scène : `hotfix-regler.html?tab=vergleich&premium=1&q2=1&nb=1`.
 Captures : `docs/z1-rapports/captures-q2-1213/` (2560×1080, 1920×1080, 1440, 390 ; clair et sombre).
 
 **Retour** : retirer la clé de `read_from`. Rien côté serveur.

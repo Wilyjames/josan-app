@@ -17,7 +17,7 @@ import { DROLE_LABEL } from "../../../lib/roles.js";
 import { SOLL_QUELLEN, sollJeGlied, frische, frischeText } from "../stundenKette.js";
 import { REGEL_ANKER } from "../anker.js";
 import { verlusteJeGlied } from "../leitstand/kette.js";
-import { ZEITRAEUME } from "../leitstand/ausnahmen.js";
+import { ZEITRAEUME } from "../leitstand/ausnahmen.js"; import WocheNachspielen from "../q2/WocheNachspielen.jsx"; import { freiZeitraum } from "../q2/wocheNachspielen.js";   // Z1 Q2 ligne 80 (AUS : rien)
 import { leitstandPorten, refusText } from "../leitstand/laden.js";
 import { PremiumStil, Held, Kennzahl, Teil, Balken, Marke, Filter, Leer, Skelett } from "../premium/leitstandBausteine.jsx";
 import { Zp, ZpStatus, ZpAktion } from "../premium/Teile.jsx";
@@ -108,7 +108,7 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
   const h = heldSatz(r);
   const basis = h.basis;
   const f = frische(daten.stand, jetzt);
-  const ZR = ZEITRAEUME.find((z) => z.key === zeitraum) || ZEITRAEUME[1];
+  const ZR = ZEITRAEUME.find((z) => z.key === zeitraum) || freiZeitraum(zeitraum, heute) || ZEITRAEUME[1];
   const option = (a, o, i) => {
     const anker = REGEL_ANKER[a.regel];
     if (anker && a.erste && a.erste.id != null) { try { P.autonomieMelden(anker.id, String(a.erste.id), i === 0 ? "ausgefuehrt" : "korrigiert"); } catch { /* la mesure n'empêche jamais le geste */ } }
@@ -126,7 +126,7 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
         text={<>{tt(ZR.satz)} {basis != null ? <>{tt("Von")} <b>{std(basis)}</b> {tt("beauftragt")} {h.luecke > 0 ? <>{tt("erreichen")} <b>{std(h.luecke)}</b> {tt("das Ende der Kette nicht")}.</> : tt("erreichen alle das Ende der Kette.")}</> : null}</>}
         zahl={h.anteil == null ? null : anteil(h.anteil)} zahlText={tt("bis zum Ende der Kette")}
         zahlFuss={`${tt("Stand")} ${tt(frischeText(f))}`} fussTon={f.stufe === "veraltet" ? "gefahr" : null}
-        chips={<Filter label="Zeitraum" wert={zeitraum} setzen={(k) => { setZeitraum(k); setOffen(null); }} optionen={ZEITRAEUME.map((z) => [z.key, z.label])} />} />
+        chips={<Filter label="Zeitraum" wert={zeitraum} setzen={(k) => { setZeitraum(k); setOffen(null); }} optionen={ZEITRAEUME.map((z) => [z.key, z.label])} />} /><WocheNachspielen zeitraum={zeitraum} heute={heute} daten={daten} kette={kette} waehlen={(k) => { setZeitraum(k); setOffen(null); }} />
 
       <ul className="zpl-zahlen zls-kacheln" aria-label={tt("Zustand")}>
         {kacheln.map((k) => <Kennzahl key={k.key} anker={k.key} label={k.titel} ton={k.ton === "gefahr" ? "gefahr" : k.ton === "ok" ? "ok" : null}
