@@ -40,7 +40,566 @@ Légende : `ok` = rien ; `ok*` = seulement une limite du double de banc (voir §
 
 « premium ? » : `oui` = sans débordement, sans texte brut, alignements et espacements de la maison, rendu tenu en 390 / 1440 / 2560, clair et sombre (relu sur capture). `non` = défaut visible qui reste.
 
-{{TABELLE}}
+### master (67 vues)
+
+| vue | libellé | 1440 clair | 390 clair | 1440 sombre | 390 sombre | panne | 2560 | premium ? |
+|---|---|---|---|---|---|---|---|---|
+| lage | Assistenz | ok | ok | ok | ok | ok | ok | oui |
+| assistent | Josan-Assistent | ok | ok | ok | ok | ok | ok | oui |
+| entscheidungen | Entscheidungen | ok | ok | ok | ok | ok | ok | oui |
+| gfcockpit | Zahlen-Cockpit | ok | ok | ok | ok | ok | ok | oui |
+| berichte | Berichte | ok | ok | ok | ok | ok | ok | oui |
+| koord | Koordination | ok | ok | ok | ok | ok | ok | oui |
+| todosall | Alle Aufgaben | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| ziele | Ziele | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| ueberwachung | Überwachung | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| cockpit | Cockpit | ok | ok | ok | ok | ok | ok | oui |
+| monat | Monat & Statistik | ok | ok | ok | ok | ok | ok | oui |
+| finanzen | Kosten & Erlöse | ok | ok | ok | ok | ok | ok | oui |
+| rentab | Controlling | ok | ok | ok | ok | ok | ok | oui |
+| statzuord | Kosten-Zuordnung | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| statkosten | Kostenmodell | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| defizit | Wirtschaft | ok | ok | ok | ok | ok | ok | oui |
+| plan | Disposition | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| quartal | Wochen-Übersicht | ok | ok | ok | ok | ok | ok | oui |
+| bilanz | Wochenbilanz | ok* | ok* | ok* | ok* | ok | ok | oui |
+| postfach | Baustellen-Postfach | ok* | ok* | ok* | ok* | vide sous bandeau | ok | oui |
+| datencenter | Datencenter | ok | ok | ok | ok | ok | ok | oui |
+| ln | Leistungsnachweise 4 | ok | ok | ok | ok | ok | ok | oui |
+| notation | Notation & Stellungnahme | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| material | Material | ok | ok | ok | ok | ok | ok | oui |
+| matverfolgung | Material-QR | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| fuel | Kraftstoff | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| showroom | Kommunikation 9 | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| wa | WhatsApp | ok | ok | ok | ok | ok | ok | oui |
+| unbest | Bestätigungen4 | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| durchfuehrung | Durchführung | ok | ok | ok | ok | ok | ok | oui |
+| antr | Anträge4 | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| abwesenheiten | Abwesenheiten1 | ok* | ok* | ok* | ok* | ok | ok | non — filtre de mois natif (paie intouchable) |
+| todos | Meine Aufgaben | ok | ok | ok | ok | ok | ok | oui |
+| unterkunft | Unterkunft | ok | ok | ok | ok | ok | ok | oui |
+| fahrgemeinschaft | Fahrgemeinschaften | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| fzliste | Fuhrpark | ok | ok | ok | ok | ok | ok | oui |
+| fzzuord | Auto ↔ Mitarbeiter | ok | ok | ok | ok | ok | ok | oui |
+| fzprotokoll | Übergabe-Protokolle | ok | ok | ok | ok | ok | ok | oui |
+| fzpostfach | Fahrzeugpostfach | ok | ok | ok | ok | ok | ok | oui |
+| fzfuehrerschein | Führerscheine | ok | ok | ok | ok | ok | ok | oui |
+| fzadac | ADAC | ok | ok | ok | ok | ok | ok | oui |
+| fzwartung | TÜV & Wartung | ok | ok | ok | ok | ok | ok | oui |
+| fzereignis | Ereignisse | ok | ok | ok | ok | ok | ok | oui |
+| fzfahrten | Fahrten je Fahrzeug | ok | ok | ok | ok | ok | ok | oui |
+| fzversicherung | Versicherung | ok | ok | ok | ok | ok | ok | oui |
+| fzkosten | Kfz-Kosten | ok | ok | ok | ok | ok | ok | oui |
+| dokumente | Personal 21 | ok* | ok* | ok* | ok* | ok | ok | oui |
+| schulungen | Schulungen | ok | ok | ok | ok | ok | ok | oui |
+| urlaubverw | Urlaub | ok | ok | ok | ok | ok | ok | oui |
+| bestaetigungen | Bestätigungen | ok | ok | ok | ok | ok | ok | oui |
+| kosten | Kosten | ok | ok | ok | ok | ok | ok | oui |
+| psakleidung | PSA & Kleidung | ok | ok | ok | ok | ok | ok | oui |
+| medizinisch | Medizin. Unterlagen | ok | ok | ok | ok | ok | ok | oui |
+| lohnauto | Lohn & Gehalt 1 | ok | ok | ok | ok | ok | ok | oui |
+| lohn | Lohnabrechnungen | corrigé | corrigé | ok | ok | vide sous bandeau | ok | oui |
+| lohnmonat | Lohn-Monat1 | ok | ok | ok | ok | ok | ok | oui |
+| loehne | Stundenlöhne | ok | ok | ok | ok | ok | ok | oui |
+| speicher | Speicher | ok | ok | ok | ok | ok | ok | oui |
+| stamm | Verwaltung & System 4 | corrigé | corrigé | ok | ok | vide sous bandeau | ok | oui |
+| projekte | Projekte | ok | ok | ok | ok | ok | ok | oui |
+| qmcockpit | Qualitätsmanagement | ok | ok | ok | ok | ok | ok | oui |
+| abweichungen | Abweichungen & Maßnahmen | ok | ok | ok | ok | ok | ok | oui |
+| auditmappe | Audit-Mappe | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| dokumentation | Protokoll & Archiv | ok | ok | ok | ok | ok | ok | oui |
+| verlauf | Verlauf | ok | ok | ok | ok | ok | ok | oui |
+| diagnose | System-Health | corrigé | corrigé | ok* | ok* | vide sous bandeau | ok | oui |
+| konto | Mein Konto | ok | ok | ok | ok | ok | ok | oui |
+
+### chefin (66 vues)
+
+| vue | libellé | 1440 clair | 390 clair | 1440 sombre | 390 sombre | panne | 2560 | premium ? |
+|---|---|---|---|---|---|---|---|---|
+| lage | Assistenz | ok | ok | ok | ok | ok | ok | oui |
+| assistent | Josan-Assistent | ok | ok | ok | ok | ok | ok | oui |
+| entscheidungen | Entscheidungen | ok | ok | ok | ok | ok | ok | oui |
+| gfcockpit | Zahlen-Cockpit | ok | ok | ok | ok | ok | ok | oui |
+| berichte | Berichte | ok | ok | ok | ok | ok | ok | oui |
+| koord | Koordination | ok | ok | ok | ok | ok | ok | oui |
+| todosall | Alle Aufgaben | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| ziele | Ziele | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| ueberwachung | Überwachung | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| cockpit | Cockpit | ok | ok | ok | ok | ok | ok | oui |
+| monat | Monat & Statistik | ok | ok | ok | ok | ok | ok | oui |
+| finanzen | Kosten & Erlöse | ok | ok | ok | ok | ok | ok | oui |
+| rentab | Controlling | ok | ok | ok | ok | ok | ok | oui |
+| statzuord | Kosten-Zuordnung | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| statkosten | Kostenmodell | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| defizit | Wirtschaft | ok | ok | ok | ok | ok | ok | oui |
+| plan | Disposition 3 | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| quartal | Wochen-Übersicht | ok | ok | ok | ok | ok | ok | oui |
+| bilanz | Wochenbilanz | ok* | ok* | ok* | ok* | ok | ok | oui |
+| postfach | Baustellen-Postfach3 | ok* | ok* | ok* | ok* | vide sous bandeau | ok | oui |
+| datencenter | Datencenter | ok | ok | ok | ok | ok | ok | oui |
+| ln | Leistungsnachweise 4 | ok | ok | ok | ok | ok | ok | oui |
+| notation | Notation & Stellungnahme | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| material | Material | ok | ok | ok | ok | ok | ok | oui |
+| matverfolgung | Material-QR | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| fuel | Kraftstoff | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| showroom | Kommunikation 9 | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| wa | WhatsApp | ok | ok | ok | ok | ok | ok | oui |
+| unbest | Bestätigungen4 | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| durchfuehrung | Durchführung | ok | ok | ok | ok | ok | ok | oui |
+| antr | Anträge4 | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| abwesenheiten | Abwesenheiten1 | ok* | ok* | ok* | ok* | ok | ok | non — filtre de mois natif (paie intouchable) |
+| todos | Meine Aufgaben | ok | ok | ok | ok | ok | ok | oui |
+| unterkunft | Unterkunft | ok | ok | ok | ok | ok | ok | oui |
+| fahrgemeinschaft | Fahrgemeinschaften | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| fzliste | Fuhrpark | ok | ok | ok | ok | ok | ok | oui |
+| fzzuord | Auto ↔ Mitarbeiter | ok | ok | ok | ok | ok | ok | oui |
+| fzprotokoll | Übergabe-Protokolle | ok | ok | ok | ok | ok | ok | oui |
+| fzpostfach | Fahrzeugpostfach | ok | ok | ok | ok | ok | ok | oui |
+| fzfuehrerschein | Führerscheine | ok | ok | ok | ok | ok | ok | oui |
+| fzadac | ADAC | ok | ok | ok | ok | ok | ok | oui |
+| fzwartung | TÜV & Wartung | ok | ok | ok | ok | ok | ok | oui |
+| fzereignis | Ereignisse | ok | ok | ok | ok | ok | ok | oui |
+| fzfahrten | Fahrten je Fahrzeug | ok | ok | ok | ok | ok | ok | oui |
+| fzversicherung | Versicherung | ok | ok | ok | ok | ok | ok | oui |
+| fzkosten | Kfz-Kosten | ok | ok | ok | ok | ok | ok | oui |
+| dokumente | Personal 21 | ok* | ok* | ok* | ok* | ok | ok | oui |
+| schulungen | Schulungen | ok | ok | ok | ok | ok | ok | oui |
+| urlaubverw | Urlaub | ok | ok | ok | ok | ok | ok | oui |
+| bestaetigungen | Bestätigungen | ok | ok | ok | ok | ok | ok | oui |
+| kosten | Kosten | ok | ok | ok | ok | ok | ok | oui |
+| psakleidung | PSA & Kleidung | ok | ok | ok | ok | ok | ok | oui |
+| medizinisch | Medizin. Unterlagen | ok | ok | ok | ok | ok | ok | oui |
+| lohnauto | Lohn & Gehalt 1 | ok | ok | ok | ok | ok | ok | oui |
+| lohn | Lohnabrechnungen | corrigé | corrigé | ok | ok | vide sous bandeau | ok | oui |
+| lohnmonat | Lohn-Monat1 | ok | ok | ok | ok | ok | ok | oui |
+| loehne | Stundenlöhne | ok | ok | ok | ok | ok | ok | oui |
+| speicher | Speicher | ok | ok | ok | ok | ok | ok | oui |
+| stamm | Verwaltung & System 4 | corrigé | corrigé | ok | ok | vide sous bandeau | ok | oui |
+| projekte | Projekte | ok | ok | ok | ok | ok | ok | oui |
+| qmcockpit | Qualitätsmanagement | ok | ok | ok | ok | ok | ok | oui |
+| abweichungen | Abweichungen & Maßnahmen | ok | ok | ok | ok | ok | ok | oui |
+| auditmappe | Audit-Mappe | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| dokumentation | Protokoll & Archiv | ok | ok | ok | ok | ok | ok | oui |
+| verlauf | Verlauf | ok | ok | ok | ok | ok | ok | oui |
+| konto | Mein Konto | corrigé | corrigé | ok | ok | ok | ok | oui |
+
+### teamleiter (35 vues)
+
+| vue | libellé | 1440 clair | 390 clair | 1440 sombre | 390 sombre | panne | 2560 | premium ? |
+|---|---|---|---|---|---|---|---|---|
+| lage | Assistenz | ok | ok | ok | ok | ok | ok | oui |
+| assistent | Josan-Assistent | ok | ok | ok | ok | ok | ok | oui |
+| koord | Koordination | ok | ok | ok | ok | ok | ok | oui |
+| todosall | Alle Aufgaben | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| ziele | Ziele | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| ueberwachung | Überwachung | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| cockpit | Cockpit | ok | ok | ok | ok | ok | ok | oui |
+| monat | Monat & Statistik | ok | ok | ok | ok | ok | ok | oui |
+| finanzen | Kosten & Erlöse | ok | ok | ok | ok | ok | ok | oui |
+| rentab | Controlling | ok | ok | ok | ok | ok | ok | oui |
+| plan | Disposition 24 | ok | ok | ok | ok | ok | ok | oui |
+| quartal | Wochen-Übersicht | ok | ok | ok | ok | ok | ok | oui |
+| bilanz | Wochenbilanz | ok | ok | ok | ok | ok | ok | oui |
+| postfach | Baustellen-Postfach3 | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| datencenter | Datencenter | ok | ok | ok | ok | ok | ok | oui |
+| ln | Leistungsnachweise 4 | ok | ok | ok | ok | ok | ok | oui |
+| notation | Notation & Stellungnahme | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| material | Material | ok | ok | ok | ok | ok | ok | oui |
+| matverfolgung | Material-QR | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| fuel | Kraftstoff | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| showroom | Kommunikation 8 | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| wa | WhatsApp | ok | ok | ok | ok | ok | ok | oui |
+| unbest | Bestätigungen4 | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| durchfuehrung | Durchführung | ok | ok | ok | ok | ok | ok | oui |
+| antr | Anträge3 | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| abwesenheiten | Abwesenheiten1 | ok* | ok* | ok* | ok* | ok | ok | non — filtre de mois natif (paie intouchable) |
+| todos | Meine Aufgaben | ok | ok | ok | ok | ok | ok | oui |
+| unterkunft | Unterkunft | ok | ok | ok | ok | ok | ok | oui |
+| fahrgemeinschaft | Fahrgemeinschaften | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| stamm | Verwaltung & System 4 | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| projekte | Projekte | ok | ok | ok | ok | ok | ok | oui |
+| abweichungen | Qualitätsmanagement | ok | ok | ok | ok | ok | ok | oui |
+| dokumentation | Protokoll & Archiv | ok | ok | ok | ok | ok | ok | oui |
+| verlauf | Verlauf | ok | ok | ok | ok | ok | ok | oui |
+| konto | Mein Konto | ok | ok | ok | ok | ok | ok | oui |
+
+### einsatzleiter (35 vues)
+
+| vue | libellé | 1440 clair | 390 clair | 1440 sombre | 390 sombre | panne | 2560 | premium ? |
+|---|---|---|---|---|---|---|---|---|
+| lage | Assistenz | ok | ok | ok | ok | ok | ok | oui |
+| assistent | Josan-Assistent | ok | ok | ok | ok | ok | ok | oui |
+| todosall | Koordination | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| cockpit | Cockpit | ok | ok | ok | ok | ok | ok | oui |
+| monat | Controlling | ok | ok | ok | ok | ok | ok | oui |
+| plan | Disposition 24 | ok | ok | ok | ok | ok | ok | oui |
+| quartal | Wochen-Übersicht | ok | ok | ok | ok | ok | ok | oui |
+| bilanz | Wochenbilanz | ok | ok | ok | ok | ok | ok | oui |
+| postfach | Baustellen-Postfach3 | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| datencenter | Datencenter | ok | ok | ok | ok | ok | ok | oui |
+| notation | Notation & Stellungnahme | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| material | Material | ok | ok | ok | ok | ok | ok | oui |
+| matverfolgung | Material-QR | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| showroom | Kommunikation 8 | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| wa | WhatsApp | ok | ok | ok | ok | ok | ok | oui |
+| unbest | Bestätigungen4 | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| durchfuehrung | Durchführung | ok | ok | ok | ok | ok | ok | oui |
+| antr | Anträge3 | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| abwesenheiten | Abwesenheiten1 | ok* | ok* | ok* | ok* | ok | ok | non — filtre de mois natif (paie intouchable) |
+| todos | Meine Aufgaben | ok | ok | ok | ok | ok | ok | oui |
+| unterkunft | Unterkunft | ok | ok | ok | ok | ok | ok | oui |
+| fahrgemeinschaft | Fahrgemeinschaften | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| fzliste | Fuhrpark | ok | ok | ok | ok | ok | ok | oui |
+| fzzuord | Auto ↔ Mitarbeiter | ok | ok | ok | ok | ok | ok | oui |
+| fzprotokoll | Übergabe-Protokolle | ok | ok | ok | ok | ok | ok | oui |
+| fzpostfach | Fahrzeugpostfach | ok | ok | ok | ok | ok | ok | oui |
+| fzfuehrerschein | Führerscheine | ok | ok | ok | ok | ok | ok | oui |
+| fzadac | ADAC | ok | ok | ok | ok | ok | ok | oui |
+| fzwartung | TÜV & Wartung | ok | ok | ok | ok | ok | ok | oui |
+| fzereignis | Ereignisse | ok | ok | ok | ok | ok | ok | oui |
+| fzfahrten | Fahrten je Fahrzeug | ok | ok | ok | ok | ok | ok | oui |
+| stamm | Verwaltung & System 4 | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| abweichungen | Qualitätsmanagement | ok | ok | ok | ok | ok | ok | oui |
+| dokumentation | Protokoll & Archiv | ok | ok | ok | ok | ok | ok | oui |
+| konto | Mein Konto | ok | ok | ok | ok | ok | ok | oui |
+
+### statistiker (19 vues)
+
+| vue | libellé | 1440 clair | 390 clair | 1440 sombre | 390 sombre | panne | 2560 | premium ? |
+|---|---|---|---|---|---|---|---|---|
+| lage | Assistenz | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| assistent | Josan-Assistent | ok | ok | ok | ok | ok | ok | oui |
+| monat | Monat & Statistik | ok | ok | ok | ok | ok | ok | oui |
+| finanzen | Kosten & Erlöse | ok | ok | ok | ok | ok | ok | oui |
+| rentab | Controlling | ok | ok | ok | ok | ok | ok | oui |
+| statzuord | Kosten-Zuordnung | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| statkosten | Kostenmodell | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| defizit | Wirtschaft | ok | ok | ok | ok | ok | ok | oui |
+| plan | Disposition 3 | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| quartal | Wochen-Übersicht | ok | ok | ok | ok | ok | ok | oui |
+| bilanz | Wochenbilanz | ok* | ok* | ok* | ok* | ok | ok | oui |
+| postfach | Baustellen-Postfach3 | ok* | ok* | ok* | ok* | vide sous bandeau | ok | oui |
+| datencenter | Datencenter | ok | ok | ok | ok | ok | ok | oui |
+| showroom | Kommunikation | ok | ok | ok | ok | ok | ok | oui |
+| todos | Meine Aufgaben | ok | ok | ok | ok | ok | ok | oui |
+| projekte | Projekte | ok | ok | ok | ok | ok | ok | oui |
+| abweichungen | Qualitätsmanagement | ok | ok | ok | ok | ok | ok | oui |
+| dokumentation | Protokoll & Archiv | ok | ok | ok | ok | ok | ok | oui |
+| konto | Mein Konto | ok | ok | ok | ok | ok | ok | oui |
+
+### kraftstoff (25 vues)
+
+| vue | libellé | 1440 clair | 390 clair | 1440 sombre | 390 sombre | panne | 2560 | premium ? |
+|---|---|---|---|---|---|---|---|---|
+| lage | Assistenz | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| assistent | Josan-Assistent | ok | ok | ok | ok | ok | ok | oui |
+| monat | Controlling | ok | ok | ok | ok | ok | ok | oui |
+| plan | Disposition 3 | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| quartal | Wochen-Übersicht | ok | ok | ok | ok | ok | ok | oui |
+| bilanz | Wochenbilanz | ok* | ok* | ok* | ok* | ok | ok | oui |
+| postfach | Baustellen-Postfach3 | ok* | ok* | ok* | ok* | vide sous bandeau | ok | oui |
+| datencenter | Datencenter | ok | ok | ok | ok | ok | ok | oui |
+| fuel | Kraftstoff | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| showroom | Kommunikation | ok | ok | ok | ok | ok | ok | oui |
+| todos | Meine Aufgaben | ok | ok | ok | ok | ok | ok | oui |
+| fzliste | Fuhrpark | ok | ok | ok | ok | ok | ok | oui |
+| fzzuord | Auto ↔ Mitarbeiter | ok | ok | ok | ok | ok | ok | oui |
+| fzprotokoll | Übergabe-Protokolle | ok | ok | ok | ok | ok | ok | oui |
+| fzpostfach | Fahrzeugpostfach | ok | ok | ok | ok | ok | ok | oui |
+| fzfuehrerschein | Führerscheine | ok | ok | ok | ok | ok | ok | oui |
+| fzadac | ADAC | ok | ok | ok | ok | ok | ok | oui |
+| fzwartung | TÜV & Wartung | ok | ok | ok | ok | ok | ok | oui |
+| fzereignis | Ereignisse | ok | ok | ok | ok | ok | ok | oui |
+| fzfahrten | Fahrten je Fahrzeug | ok | ok | ok | ok | ok | ok | oui |
+| fzversicherung | Versicherung | ok | ok | ok | ok | ok | ok | oui |
+| fzkosten | Kfz-Kosten | ok | ok | ok | ok | ok | ok | oui |
+| abweichungen | Qualitätsmanagement | ok | ok | ok | ok | ok | ok | oui |
+| dokumentation | Protokoll & Archiv | ok | ok | ok | ok | ok | ok | oui |
+| konto | Mein Konto | ok | ok | ok | ok | ok | ok | oui |
+
+### fuhrpark (25 vues)
+
+| vue | libellé | 1440 clair | 390 clair | 1440 sombre | 390 sombre | panne | 2560 | premium ? |
+|---|---|---|---|---|---|---|---|---|
+| lage | Assistenz | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| assistent | Josan-Assistent | ok | ok | ok | ok | ok | ok | oui |
+| monat | Controlling | ok | ok | ok | ok | ok | ok | oui |
+| plan | Disposition 3 | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| quartal | Wochen-Übersicht | ok | ok | ok | ok | ok | ok | oui |
+| bilanz | Wochenbilanz | ok* | ok* | ok* | ok* | ok | ok | oui |
+| postfach | Baustellen-Postfach3 | ok* | ok* | ok* | ok* | vide sous bandeau | ok | oui |
+| datencenter | Datencenter | ok | ok | ok | ok | ok | ok | oui |
+| showroom | Kommunikation | ok | ok | ok | ok | ok | ok | oui |
+| todos | Meine Aufgaben | ok | ok | ok | ok | ok | ok | oui |
+| fahrgemeinschaft | Fahrgemeinschaften | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| fzliste | Fuhrpark | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| fzzuord | Auto ↔ Mitarbeiter | ok | ok | ok | ok | ok | ok | oui |
+| fzprotokoll | Übergabe-Protokolle | ok | ok | ok | ok | ok | ok | oui |
+| fzpostfach | Fahrzeugpostfach | ok | ok | ok | ok | ok | ok | oui |
+| fzfuehrerschein | Führerscheine | ok | ok | ok | ok | ok | ok | oui |
+| fzadac | ADAC | ok | ok | ok | ok | ok | ok | oui |
+| fzwartung | TÜV & Wartung | ok | ok | ok | ok | ok | ok | oui |
+| fzereignis | Ereignisse | ok | ok | ok | ok | ok | ok | oui |
+| fzfahrten | Fahrten je Fahrzeug | ok | ok | ok | ok | ok | ok | oui |
+| fzversicherung | Versicherung | ok | ok | ok | ok | ok | ok | oui |
+| fzkosten | Kfz-Kosten | ok | ok | ok | ok | ok | ok | oui |
+| abweichungen | Qualitätsmanagement | ok | ok | ok | ok | ok | ok | oui |
+| dokumentation | Protokoll & Archiv | ok | ok | ok | ok | ok | ok | oui |
+| konto | Mein Konto | ok | ok | ok | ok | ok | ok | oui |
+
+### verwaltung (26 vues)
+
+| vue | libellé | 1440 clair | 390 clair | 1440 sombre | 390 sombre | panne | 2560 | premium ? |
+|---|---|---|---|---|---|---|---|---|
+| lage | Assistenz | ok | ok | ok | ok | ok | ok | oui |
+| assistent | Josan-Assistent | ok | ok | ok | ok | ok | ok | oui |
+| monat | Controlling | ok | ok | ok | ok | ok | ok | oui |
+| plan | Disposition 3 | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| quartal | Wochen-Übersicht | ok | ok | ok | ok | ok | ok | oui |
+| bilanz | Wochenbilanz | ok | ok | ok | ok | ok | ok | oui |
+| postfach | Baustellen-Postfach3 | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| datencenter | Datencenter | ok | ok | ok | ok | ok | ok | oui |
+| showroom | Kommunikation 3 | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| antr | Anträge2 | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| abwesenheiten | Abwesenheiten1 | ok* | ok* | ok* | ok* | ok | ok | non — filtre de mois natif (paie intouchable) |
+| todos | Meine Aufgaben | ok | ok | ok | ok | ok | ok | oui |
+| unterkunft | Unterkunft | ok | ok | ok | ok | ok | ok | oui |
+| fzversicherung | Fuhrpark | ok | ok | ok | ok | ok | ok | oui |
+| fzkosten | Kfz-Kosten | ok | ok | ok | ok | ok | ok | oui |
+| dokumente | Personal 21 | ok* | ok* | ok* | ok* | ok | ok | oui |
+| schulungen | Schulungen | ok | ok | ok | ok | ok | ok | oui |
+| urlaubverw | Urlaub | ok | ok | ok | ok | ok | ok | oui |
+| bestaetigungen | Bestätigungen | ok | ok | ok | ok | ok | ok | oui |
+| kosten | Kosten | ok | ok | ok | ok | ok | ok | oui |
+| psakleidung | PSA & Kleidung | ok | ok | ok | ok | ok | ok | oui |
+| medizinisch | Medizin. Unterlagen | ok | ok | ok | ok | ok | ok | oui |
+| stamm | Verwaltung & System 4 | corrigé | corrigé | ok | ok | vide sous bandeau | ok | oui |
+| abweichungen | Qualitätsmanagement | ok | ok | ok | ok | ok | ok | oui |
+| dokumentation | Protokoll & Archiv | ok | ok | ok | ok | ok | ok | oui |
+| konto | Mein Konto | ok | ok | ok | ok | ok | ok | oui |
+
+### lohn (23 vues)
+
+| vue | libellé | 1440 clair | 390 clair | 1440 sombre | 390 sombre | panne | 2560 | premium ? |
+|---|---|---|---|---|---|---|---|---|
+| lage | Assistenz | ok | ok | ok | ok | ok | ok | oui |
+| assistent | Josan-Assistent | ok | ok | ok | ok | ok | ok | oui |
+| monat | Controlling | ok | ok | ok | ok | ok | ok | oui |
+| plan | Disposition 3 | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| quartal | Wochen-Übersicht | ok | ok | ok | ok | ok | ok | oui |
+| bilanz | Wochenbilanz | ok | ok | ok | ok | ok | ok | oui |
+| postfach | Baustellen-Postfach3 | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| datencenter | Datencenter | ok | ok | ok | ok | ok | ok | oui |
+| fuel | Kraftstoff | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| showroom | Kommunikation 8 | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| unbest | Bestätigungen4 | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| durchfuehrung | Durchführung | ok | ok | ok | ok | ok | ok | oui |
+| antr | Anträge3 | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| abwesenheiten | Abwesenheiten1 | ok* | ok* | ok* | ok* | ok | ok | non — filtre de mois natif (paie intouchable) |
+| todos | Meine Aufgaben | ok | ok | ok | ok | ok | ok | oui |
+| urlaubverw | Personal | ok | ok | ok | ok | ok | ok | oui |
+| lohnauto | Lohn & Gehalt 1 | ok | ok | ok | ok | ok | ok | oui |
+| lohn | Lohnabrechnungen | corrigé | corrigé | ok | ok | vide sous bandeau | ok | oui |
+| lohnmonat | Lohn-Monat1 | ok | ok | ok | ok | ok | ok | oui |
+| loehne | Stundenlöhne | ok | ok | ok | ok | ok | ok | oui |
+| abweichungen | Qualitätsmanagement | ok | ok | ok | ok | ok | ok | oui |
+| dokumentation | Protokoll & Archiv | ok | ok | ok | ok | ok | ok | oui |
+| konto | Mein Konto | ok | ok | ok | ok | ok | ok | oui |
+
+### material (15 vues)
+
+| vue | libellé | 1440 clair | 390 clair | 1440 sombre | 390 sombre | panne | 2560 | premium ? |
+|---|---|---|---|---|---|---|---|---|
+| lage | Assistenz | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| assistent | Josan-Assistent | ok | ok | ok | ok | ok | ok | oui |
+| monat | Controlling | ok | ok | ok | ok | ok | ok | oui |
+| plan | Disposition 3 | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| quartal | Wochen-Übersicht | ok | ok | ok | ok | ok | ok | oui |
+| bilanz | Wochenbilanz | ok | ok | ok | ok | ok | ok | oui |
+| postfach | Baustellen-Postfach3 | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| datencenter | Datencenter | ok | ok | ok | ok | ok | ok | oui |
+| material | Material | ok | ok | ok | ok | ok | ok | oui |
+| matverfolgung | Material-QR | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| showroom | Kommunikation | ok | ok | ok | ok | ok | ok | oui |
+| todos | Meine Aufgaben | ok | ok | ok | ok | ok | ok | oui |
+| abweichungen | Qualitätsmanagement | ok | ok | ok | ok | ok | ok | oui |
+| dokumentation | Protokoll & Archiv | ok | ok | ok | ok | ok | ok | oui |
+| konto | Mein Konto | ok | ok | ok | ok | ok | ok | oui |
+
+### lnb (16 vues)
+
+| vue | libellé | 1440 clair | 390 clair | 1440 sombre | 390 sombre | panne | 2560 | premium ? |
+|---|---|---|---|---|---|---|---|---|
+| lage | Assistenz | ok | ok | ok | ok | ok | ok | oui |
+| assistent | Josan-Assistent | ok | ok | ok | ok | ok | ok | oui |
+| monat | Controlling | ok | ok | ok | ok | ok | ok | oui |
+| plan | Disposition 3 | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| quartal | Wochen-Übersicht | ok | ok | ok | ok | ok | ok | oui |
+| bilanz | Wochenbilanz | ok | ok | ok | ok | ok | ok | oui |
+| postfach | Baustellen-Postfach3 | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| datencenter | Datencenter | ok | ok | ok | ok | ok | ok | oui |
+| ln | Leistungsnachweise 4 | ok | ok | ok | ok | ok | ok | oui |
+| showroom | Kommunikation | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| todos | Meine Aufgaben | ok | ok | ok | ok | ok | ok | oui |
+| speicher | Verwaltung & System | ok | ok | ok | ok | ok | ok | oui |
+| projekte | Projekte | ok | ok | ok | ok | ok | ok | oui |
+| abweichungen | Qualitätsmanagement | ok | ok | ok | ok | ok | ok | oui |
+| dokumentation | Protokoll & Archiv | ok | ok | ok | ok | ok | ok | oui |
+| konto | Mein Konto | ok | ok | ok | ok | ok | ok | oui |
+
+### projektmanager (15 vues)
+
+| vue | libellé | 1440 clair | 390 clair | 1440 sombre | 390 sombre | panne | 2560 | premium ? |
+|---|---|---|---|---|---|---|---|---|
+| lage | Assistenz | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| assistent | Josan-Assistent | ok | ok | ok | ok | ok | ok | oui |
+| monat | Monat & Statistik | ok | ok | ok | ok | ok | ok | oui |
+| rentab | Controlling | ok | ok | ok | ok | ok | ok | oui |
+| plan | Disposition 3 | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| quartal | Wochen-Übersicht | ok | ok | ok | ok | ok | ok | oui |
+| bilanz | Wochenbilanz | ok | ok | ok | ok | ok | ok | oui |
+| postfach | Baustellen-Postfach3 | ok | ok | ok | ok | vide sous bandeau | ok | oui |
+| datencenter | Datencenter | ok | ok | ok | ok | ok | ok | oui |
+| showroom | Kommunikation | ok | ok | ok | ok | ok | ok | oui |
+| todos | Meine Aufgaben | ok | ok | ok | ok | ok | ok | oui |
+| projekte | Projekte | ok | ok | ok | ok | ok | ok | oui |
+| abweichungen | Qualitätsmanagement | ok | ok | ok | ok | ok | ok | oui |
+| dokumentation | Protokoll & Archiv | ok | ok | ok | ok | ok | ok | oui |
+| konto | Mein Konto | ok | ok | ok | ok | ok | ok | oui |
+
+### unterkunft (16 vues)
+
+| vue | libellé | 1440 clair | 390 clair | 1440 sombre | 390 sombre | panne | 2560 | premium ? |
+|---|---|---|---|---|---|---|---|---|
+| lage | Assistenz | ok | ok | ok | ok | — | ok | oui |
+| assistent | Josan-Assistent | ok | ok | ok | ok | — | ok | oui |
+| monat | Controlling | ok | ok | ok | ok | — | ok | oui |
+| plan | Disposition 3 | ok | ok | ok | ok | — | ok | oui |
+| quartal | Wochen-Übersicht | ok | ok | ok | ok | — | ok | oui |
+| bilanz | Wochenbilanz | ok | ok | ok | ok | — | ok | oui |
+| postfach | Baustellen-Postfach3 | ok | ok | ok | ok | — | ok | oui |
+| datencenter | Datencenter | ok | ok | ok | ok | — | ok | oui |
+| showroom | Kommunikation | ok | ok | ok | ok | — | ok | oui |
+| abwesenheiten | Abwesenheiten | ok* | ok* | ok* | ok* | — | ok | non — filtre de mois natif (paie intouchable) |
+| todos | Meine Aufgaben | ok | ok | ok | ok | — | ok | oui |
+| unterkunft | Unterkunft | ok | ok | ok | ok | — | ok | oui |
+| fahrgemeinschaft | Fahrgemeinschaften | ok | ok | ok | ok | — | ok | oui |
+| abweichungen | Qualitätsmanagement | ok | ok | ok | ok | — | ok | oui |
+| dokumentation | Protokoll & Archiv | ok | ok | ok | ok | — | ok | oui |
+| konto | Mein Konto | ok | ok | ok | ok | — | ok | oui |
+
+### fahrgemeinschaft (18 vues)
+
+| vue | libellé | 1440 clair | 390 clair | 1440 sombre | 390 sombre | panne | 2560 | premium ? |
+|---|---|---|---|---|---|---|---|---|
+| lage | Assistenz | ok | ok | ok | ok | — | ok | oui |
+| assistent | Josan-Assistent | ok | ok | ok | ok | — | ok | oui |
+| monat | Controlling | ok | ok | ok | ok | — | ok | oui |
+| plan | Disposition 3 | ok | ok | ok | ok | — | ok | oui |
+| quartal | Wochen-Übersicht | ok | ok | ok | ok | — | ok | oui |
+| bilanz | Wochenbilanz | ok | ok | ok | ok | — | ok | oui |
+| postfach | Baustellen-Postfach3 | ok | ok | ok | ok | — | ok | oui |
+| datencenter | Datencenter | ok | ok | ok | ok | — | ok | oui |
+| showroom | Kommunikation | ok | ok | ok | ok | — | ok | oui |
+| abwesenheiten | Abwesenheiten | ok* | ok* | ok* | ok* | — | ok | non — filtre de mois natif (paie intouchable) |
+| todos | Meine Aufgaben | ok | ok | ok | ok | — | ok | oui |
+| unterkunft | Unterkunft | ok | ok | ok | ok | — | ok | oui |
+| fahrgemeinschaft | Fahrgemeinschaften | ok | ok | ok | ok | — | ok | oui |
+| fzliste | Fuhrpark | ok | ok | ok | ok | — | ok | oui |
+| fzzuord | Auto ↔ Mitarbeiter | ok | ok | ok | ok | — | ok | oui |
+| abweichungen | Qualitätsmanagement | ok | ok | ok | ok | — | ok | oui |
+| dokumentation | Protokoll & Archiv | ok | ok | ok | ok | — | ok | oui |
+| konto | Mein Konto | ok | ok | ok | ok | — | ok | oui |
+
+### qm (67 vues)
+
+| vue | libellé | 1440 clair | 390 clair | 1440 sombre | 390 sombre | panne | 2560 | premium ? |
+|---|---|---|---|---|---|---|---|---|
+| lage | Assistenz | ok | ok | ok | ok | — | ok | oui |
+| assistent | Josan-Assistent | ok | ok | ok | ok | — | ok | oui |
+| entscheidungen | Entscheidungen | ok | ok | ok | ok | — | ok | oui |
+| gfcockpit | Zahlen-Cockpit | ok | ok | ok | ok | — | ok | oui |
+| berichte | Berichte | ok | ok | ok | ok | — | ok | oui |
+| koord | Koordination | ok | ok | ok | ok | — | ok | oui |
+| todosall | Alle Aufgaben | ok | ok | ok | ok | — | ok | oui |
+| ziele | Ziele | ok | ok | ok | ok | — | ok | oui |
+| ueberwachung | Überwachung | ok | ok | ok | ok | — | ok | oui |
+| cockpit | Cockpit | ok | ok | ok | ok | — | ok | oui |
+| monat | Monat & Statistik | ok | ok | ok | ok | — | ok | oui |
+| finanzen | Kosten & Erlöse | ok | ok | ok | ok | — | ok | oui |
+| rentab | Controlling | ok | ok | ok | ok | — | ok | oui |
+| statzuord | Kosten-Zuordnung | ok | ok | ok | ok | — | ok | oui |
+| statkosten | Kostenmodell | ok | ok | ok | ok | — | ok | oui |
+| defizit | Wirtschaft | ok | ok | ok | ok | — | ok | oui |
+| plan | Disposition 28 | ok | ok | ok | ok | — | ok | oui |
+| quartal | Wochen-Übersicht | ok | ok | ok | ok | — | ok | oui |
+| bilanz | Wochenbilanz | ok* | ok* | ok* | ok* | — | ok | oui |
+| postfach | Baustellen-Postfach3 | ok* | ok* | ok* | ok* | — | ok | oui |
+| datencenter | Datencenter | ok | ok | ok | ok | — | ok | oui |
+| ln | Leistungsnachweise 4 | ok | ok | ok | ok | — | ok | oui |
+| notation | Notation & Stellungnahme | ok | ok | ok | ok | — | ok | oui |
+| material | Material | ok | ok | ok | ok | — | ok | oui |
+| matverfolgung | Material-QR | ok | ok | ok | ok | — | ok | oui |
+| fuel | Kraftstoff | ok | ok | ok | ok | — | ok | oui |
+| showroom | Kommunikation 6 | ok | ok | ok | ok | — | ok | oui |
+| wa | WhatsApp | ok | ok | ok | ok | — | ok | oui |
+| unbest | Bestätigungen4 | ok | ok | ok | ok | — | ok | oui |
+| durchfuehrung | Durchführung | ok | ok | ok | ok | — | ok | oui |
+| antr | Anträge2 | ok | ok | ok | ok | — | ok | oui |
+| abwesenheiten | Abwesenheiten | ok* | ok* | ok* | ok* | — | ok | non — filtre de mois natif (paie intouchable) |
+| todos | Meine Aufgaben | ok | ok | ok | ok | — | ok | oui |
+| unterkunft | Unterkunft | ok | ok | ok | ok | — | ok | oui |
+| fahrgemeinschaft | Fahrgemeinschaften | ok | ok | ok | ok | — | ok | oui |
+| fzliste | Fuhrpark | ok | ok | ok | ok | — | ok | oui |
+| fzzuord | Auto ↔ Mitarbeiter | ok | ok | ok | ok | — | ok | oui |
+| fzprotokoll | Übergabe-Protokolle | ok | ok | ok | ok | — | ok | oui |
+| fzpostfach | Fahrzeugpostfach | ok | ok | ok | ok | — | ok | oui |
+| fzfuehrerschein | Führerscheine | ok | ok | ok | ok | — | ok | oui |
+| fzadac | ADAC | ok | ok | ok | ok | — | ok | oui |
+| fzwartung | TÜV & Wartung | ok | ok | ok | ok | — | ok | oui |
+| fzereignis | Ereignisse | ok | ok | ok | ok | — | ok | oui |
+| fzfahrten | Fahrten je Fahrzeug | ok | ok | ok | ok | — | ok | oui |
+| fzversicherung | Versicherung | ok | ok | ok | ok | — | ok | oui |
+| fzkosten | Kfz-Kosten | ok | ok | ok | ok | — | ok | oui |
+| dokumente | Personal | ok | ok | ok | ok | — | ok | oui |
+| schulungen | Schulungen | ok | ok | ok | ok | — | ok | oui |
+| urlaubverw | Urlaub | ok | ok | ok | ok | — | ok | oui |
+| bestaetigungen | Bestätigungen | ok | ok | ok | ok | — | ok | oui |
+| kosten | Kosten | ok | ok | ok | ok | — | ok | oui |
+| psakleidung | PSA & Kleidung | ok | ok | ok | ok | — | ok | oui |
+| medizinisch | Medizin. Unterlagen | ok | ok | ok | ok | — | ok | oui |
+| lohnauto | Lohn & Gehalt 1 | ok | ok | ok | ok | — | ok | oui |
+| lohn | Lohnabrechnungen | corrigé | corrigé | ok | ok | — | ok | oui |
+| lohnmonat | Lohn-Monat1 | ok | ok | ok | ok | — | ok | oui |
+| loehne | Stundenlöhne | ok | ok | ok | ok | — | ok | oui |
+| speicher | Speicher | ok | ok | ok | ok | — | ok | oui |
+| stamm | Verwaltung & System 4 | ok | ok | ok | ok | — | ok | oui |
+| projekte | Projekte | ok | ok | ok | ok | — | ok | oui |
+| qmcockpit | Qualitätsmanagement | ok | ok | ok | ok | — | ok | oui |
+| abweichungen | Abweichungen & Maßnahmen | ok | ok | ok | ok | — | ok | oui |
+| auditmappe | Audit-Mappe | ok | ok | ok | ok | — | ok | oui |
+| dokumentation | Protokoll & Archiv | ok | ok | ok | ok | — | ok | oui |
+| verlauf | Verlauf | ok | ok | ok | ok | — | ok | oui |
+| diagnose | System-Health | corrigé | corrigé | ok* | ok* | — | ok | oui |
+| konto | Mein Konto | corrigé | corrigé | ok | ok | — | ok | oui |
+
+### mitarbeiter (10 vues)
+
+| vue | libellé | 1440 clair | 390 clair | 1440 sombre | 390 sombre | panne | 2560 | premium ? |
+|---|---|---|---|---|---|---|---|---|
+| ma-tab-heute | Heute | — | — | ok | ok | — | ok | oui |
+| ma-tab-plan | Plan | — | — | ok | ok | — | ok | oui |
+| ma-tab-stunden | Stunden | — | — | ok | ok | — | ok | oui |
+| ma-tab-chat | Team
+1 | — | — | ok | ok | — | ok | oui |
+| ma-tab-chat-badge | 1 | — | — | ok* | ok | — | ok | oui |
+| ma-tab-tank | Tank | — | — | ok | ok | — | ok | oui |
+| ma-tab-material | Material | — | — | ok | ok | — | ok | oui |
+| ma-tab-profil | ES
+Enno Sandmark
+Profil | — | — | ok | — | — | ok | oui |
+| menu:ma-avatar | menu:ma-avatar | — | — | ok | ok | — | ok | oui |
+| menu:ma-kopf-lage | menu:ma-kopf-lage | — | — | ok | ok | — | ok | oui |
 
 ## 3. Défauts trouvés et corrigés
 
@@ -55,8 +614,8 @@ Légende : `ok` = rien ; `ok*` = seulement une limite du double de banc (voir §
 | 7 | Diagnose › Supabase-Speicher : « relation … does not exist » / « upstream timeout » à l'écran | `fehlerKlartext` | DiagnoseView.jsx:369/375 | 8722e73ed8 |
 | 8 | Alle Aufgaben : « 0 offen · 0 überfällig » quand la lecture était tombée | `useKoordination.gelesen` faux si `leseFehler` ; « — » + avis « Aufgaben nicht gelesen … nicht gemessen » | koordination/hooks.js:74-75 ; TeamleiterBereich.jsx:988/1014/1029/1037/1039 | 3118659ac7 |
 | 9 | Rentabilität : motif d'échec en anglais brut | `fehlerKlartext` | StatistikBereich.jsx:1467 | 5a172124d5 |
-| 10 | 2560 : cartes Kompass étirées sur 2200 px (bouton « Öffnen » à 2000 px du texte) — Zahlen-Cockpit, Koordination, Entscheidungen | ≥1920 px : liste en colonnes (`auto-fill, minmax(720px)`) | src/styles.js:13029 (hors bloc WORTLAUT 489) | {{SHA_FINAL}} |
-| 11 | 2560 : MA › Material (page à une colonne) flottait au milieu, décalée du titre de 700 px | ≥1920 px : la colonne s'aligne sur le titre (`margin-inline:0`) | src/modules/ma-design/ma-responsiv.css:44 | {{SHA_FINAL}} |
+| 10 | 2560 : cartes Kompass étirées sur 2200 px (bouton « Öffnen » à 2000 px du texte) — Zahlen-Cockpit, Koordination, Entscheidungen | ≥1920 px : liste en colonnes (`auto-fill, minmax(720px)`) | src/styles.js:13029 (hors bloc WORTLAUT 489) | 42f60d6e44 |
+| 11 | 2560 : MA › Material (page à une colonne) flottait au milieu, décalée du titre de 700 px | ≥1920 px : la colonne s'aligne sur le titre (`margin-inline:0`) | src/modules/ma-design/ma-responsiv.css:44 | 42f60d6e44 |
 
 Nombres de lignes gardés pour chaque fichier touché (bancs de citation : hint-rot-latent-chromium, kaskade-leiste-kompakt, etc.) — imports joints aux lignes existantes.
 
