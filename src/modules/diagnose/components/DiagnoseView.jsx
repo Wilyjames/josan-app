@@ -41,12 +41,12 @@ import { useLeitstand } from "../../kraftstoff/hooks.js";
 // Bloc 6 (Wortlaut 41/42) : les deux interrupteurs du master.
 import { istGlobalDemo } from "../../../lib/storage.js"; import DivergenzAufheben from "./DivergenzAufheben.jsx"; import { wirksameLesequelle, kvKopieAus, lesequelleHinweis } from "../lesequelle.js"; import { schalterGesperrt, GESPERRT_TEXT } from "../../../lib/gesperrteSchalter.js";   // M1.ba-08 11.11 : Audit K4 30 #6, G29 (30 #1, #2, #11) — posés sur une ligne existante (fichier cité par numéro)
 import { globalDemoAktivieren, globalDemoDeaktivieren, werksReset, WERKSRESET_BACKUP_KEY } from "../../demo/global.js"; import { nichtGelesenHinweis } from "../nichtGelesenMagazine.js"; import { werksResetNichtGelesenText } from "../../demo/werksResetSicher.js";   // H3 · tour 6
-import { useVerwaltung } from "../../verwaltung/hooks.js";
+import { useVerwaltung } from "../../verwaltung/hooks.js"; import DiagnoseZwillingPanel from "../../zwillingRegler/verhalten/DiagnoseZwilling.jsx";   /* Z1 F5b (13.12) : Frische der Messungen, Fehler, Vorhersage gegen Ist — clé zwilling:modul_verhalten_1213 (AUS : rien) */
 import { useUnbestaetigt } from "../../bestaetigung/hooks.js";
 import { belegFehlt } from "../../kraftstoff/logic.js";
 import { laeuftAbListe } from "../../verwaltung/logic.js";
 import { lnManagementListe, arbeitsliste } from "../../ln/management.js";
-import { getFehler, clearFehler, aufFehler, DIAG_MAX } from "../errorLog.js";
+import { getFehler, clearFehler, aufFehler, DIAG_MAX } from "../errorLog.js"
 import { backupHerunterladen, backupWiederherstellen, backupPruefen, dashboardsZuruecksetzen, dashboardResetAudit,
   letztesResetBackup, letztesResetBackupWiederherstellen, adminProtokolleLoeschen,
   // 04.09.2026 — une restauration s'annule : la photo d'avant, et le retour.
@@ -373,7 +373,7 @@ export default function DiagnoseView(props) {
       setServerSpeicher({ status: "ok", daten: supabaseSpeicherStatistik(data), fehler: "" });
     }).catch((error) => {
       if (lebt) setServerSpeicher({ status: "fehler", daten: null,
-        fehler: error?.message || "Server nicht erreichbar" });
+        fehler: fehlerKlartext(error?.message || "Server nicht erreichbar") });
     });
     return () => { lebt = false; };
   }, [bump]);
@@ -1100,7 +1100,7 @@ export default function DiagnoseView(props) {
   return (
     <fieldset className="diagnose" disabled={fix ? false : !!props.nurLesen} style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}>   {/* W4 · 27.10.2026 : QM lit System-Health (Inhaber « alle Menüs »), chaque geste grisé */}
       {/* Konzept Optimierung 08.08 §13.2 — les douze auto-contrôles. */}
-      <AutoPruefung befunde={autoPruefung} bump={bump} toast={toast} kontenGrund={kontenGrund} nurLesen={nl} /><DivergenzAufheben marken={divergenzRoh} supabase={supabase} frage={frage} toast={toast} wer={adminName()} nurLesen={!!props.nurLesen} nachher={() => setBump((b) => b + 1)} />{/* M1.ba-08 (Audit K4 30 #6) : le geste que « Ein Mensch hebt sie mit einem Grund auf » promettait */}
+      <DiagnoseZwillingPanel pruefung={autoPruefung} fehler={fehler} sync={sync} serverSpeicher={serverSpeicher} /><AutoPruefung befunde={autoPruefung} bump={bump} toast={toast} kontenGrund={kontenGrund} nurLesen={nl} /><DivergenzAufheben marken={divergenzRoh} supabase={supabase} frage={frage} toast={toast} wer={adminName()} nurLesen={!!props.nurLesen} nachher={() => setBump((b) => b + 1)} />{/* M1.ba-08 (Audit K4 30 #6) : le geste que « Ein Mensch hebt sie mit einem Grund auf » promettait */}
       {/* Bloc 6 (Wortlaut 41/42) : les interrupteurs du master. */}
       <section className="sec" data-anker="dg.master-schalter">
         <div className="sec-h"><span className="sec-n">{secIkone("🎛")}</span>

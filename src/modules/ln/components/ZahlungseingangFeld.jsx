@@ -25,7 +25,7 @@ export default function ZahlungseingangFeld({ e, toast, darfSchreiben = true }) 
     finally { setLaeuft(false); }
   };
   if (bezahlt) return <span className="wchip green" data-anker="rechnung-bezahlt">{tt("bezahlt")} {de(bezahlt)}
-    {darfSchreiben && <button type="button" className="linkbtn no-print" data-a="bezahltZurueck" disabled={laeuft} onClick={() => setzen("")}>↩</button>}</span>;
+    {darfSchreiben && <button type="button" className="linkbtn no-print" data-a="bezahltZurueck" aria-label={tt("Zurücksetzen")} disabled={laeuft} onClick={() => setzen("")}>↩</button>}</span>;
   if (!darfSchreiben) return <span className="wchip amber" data-anker="rechnung-offen">{tt("nicht bezahlt")}</span>;
   return <span className="no-print" data-anker="rechnung-zahlungseingang" style={{ display: "inline-flex", gap: 6, alignItems: "center" }}>
     <DatumFeld className="inp" aria-label={tt("Zahlungseingang")} value={datum} onChange={(ev) => setDatum(ev.target.value)} />

@@ -32,7 +32,7 @@ import { useKoordination } from "../hooks.js"; import { schalterAn } from "../..
 // 01.10.2026 · S4 (Wortlaut 274, §9) — le Kompass en tête de l'écran
 // d'accueil de la Geschäftsführung. Il ne calcule rien : `lib/kompass.js`
 // tourne la file déjà bâtie ici, et le composant la rend.
-import Kompass from "../../../components/Kompass.jsx";
+import Kompass from "../../../components/Kompass.jsx"; import { UnfallAlarm } from "../../zwillingRegler/verhalten/AlarmZwilling.jsx"; import { BerichteZwillingPanel } from "../../zwillingRegler/verhalten/LeitungZwilling.jsx";   /* Z1 F5b (13.12) : Berichte und Kette der Stunde, Schalter zwilling:modul_verhalten_1213 (AUS : rien) */
 import { kompassFuerProfil } from "../../../lib/kompass.js";
 // 29.09.2026 · D4 — LE MORGEN-DIGEST DEVIENT UNE VUE DE LA FILE UNIQUE.
 import EntscheidungsSicht from "./EntscheidungsSicht.jsx";
@@ -504,7 +504,7 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
     { jetzt: new Date().toISOString(), aufschuebe: ko ? ko.entscheidungAufschuebe : null }), effektPlan);
 
   return (
-    <div className="kf-lt ko-schirm ko-gfcockpit">
+    <div className="kf-lt ko-schirm ko-gfcockpit"><UnfallAlarm drole={akteur} />{/* Z1 F5b (13.12) : Alarm Arbeitsunfall an die GF (eine Kette nur, GfKette HF3), Schalter zwilling:modul_verhalten_1213 (AUS : rien) */}
       <section className="sec" data-anker="kompass-gfcockpit">
         <div className="sec-b">
           <Kompass kompass={kompass} titel="Kompass"
@@ -924,7 +924,7 @@ export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur, pers
   }
 
   return (
-    <div className="kf-lt ko-schirm ko-berichte">
+    <div className="kf-lt ko-schirm ko-berichte"><BerichteZwillingPanel berichte={ko.berichte} todos={ko.todos} oeffnen={lesen} />{/* Z1 F5b (13.12) : kritische Berichte mit Ursachenkette, Schalter zwilling:modul_verhalten_1213 (AUS : rien) */}
       <section className="sec" data-anker="gf.berichte">
         <div className="sec-h"><span className="sec-n">{secIkone("📥")}</span>
           <span className="sec-t">{tt("BERICHTE DER ABTEILUNGEN")} ({letzte.size})</span></div>   {/* 11.11.2026 (mod-koordination 07) : le compte de ce qu'on VOIT (une tuile par Abteilung), comme chez le Teamleiter (BUGS-947 S141-7) */}
@@ -1000,7 +1000,7 @@ export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur, pers
                       le rapport sort de la liste et garde tout. Il vient AVANT
                       le 🗑, qui reste le seul geste sans retour. */}
                   <button data-anker="chefin-bericht-archivieren" data-id={b.id} className="linkbtn" onClick={(e) => { e.stopPropagation(); archivieren(b); }}>🗂 {tt("Archivieren")}</button>
-                  <button className="linkbtn" data-anker="koordination.koordination.bericht-loeschen" data-koordination-key={b.id} onClick={(e) => { e.stopPropagation(); loeschenFragen(b); }}>🗑</button>
+                  <button className="linkbtn" aria-label={tt("Löschen")} data-anker="koordination.koordination.bericht-loeschen" data-koordination-key={b.id} onClick={(e) => { e.stopPropagation(); loeschenFragen(b); }}>🗑</button>
                 </div>
               </div>
             ))}

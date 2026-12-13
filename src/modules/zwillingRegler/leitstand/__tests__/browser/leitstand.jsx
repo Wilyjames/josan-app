@@ -70,9 +70,11 @@ function Szene() {
     return <ProfilZieleVollAnsicht drole="einsatzleiter" r={r} onGehZu={() => {}} />;
   }
   if (s === "glieder" || s === "fristen" || s === "vergleich") return <ReglerPanel seite start={REGLER} tabStart={s} porten={porten} />;
+  if (q.get("montiert") === "1") return <LeitstandMontiert faelle={FAELLE} heute="2026-12-10" darf onGehZu={() => {}} />;   // ?montiert=1 : l'export par défaut, comme dans Lage (le choix des clés y est fait)
   const Ansicht = q.get("premium") === "1" ? LeitstandPremiumAnsicht : LeitstandAnsicht;   // ?premium=1 : zwilling:leitstand_premium_1213
   return <Ansicht daten={DATEN} faelle={FAELLE} heute="2026-12-10" darf zeitraumStart={q.get("z") || "woche"} offenStart={q.get("glied") ? Number(q.get("glied")) : null} onGehZu={() => {}} porten={{ autonomieMelden: async () => ({}), sollSetzen: async () => ({}) }} />;
 }
 createRoot(document.getElementById("root")).render(
   <div className="shell"><aside className="side no-print" aria-label="Menü (Attrappe)" /><main className="main"><div className="content"><Szene /></div></main></div>,
 );
+import LeitstandMontiert from "../../Leitstand.jsx";   // Z1 HF3 : ?montiert=1

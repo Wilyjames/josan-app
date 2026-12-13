@@ -16,7 +16,7 @@
 //  Lecture SEULE — un journal ne se corrige pas.
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { VerlaufZwillingPanel } from "../../zwillingRegler/verhalten/GedaechtnisZwilling.jsx";   /* Z1 F5b (13.12) : nachspielen, belegen, rückgängig — clé zwilling:modul_verhalten_1213 (AUS : rien) */
 import KwWahl from "./KwWahl.jsx";   // MOBIL-B · P2-8
 import { tt } from "../../../i18n.js";
 import { verlaufListe, verlaufArchiv, gedeckteTage } from "../../../lib/verlauf.js"; import { gehaltMaskieren, lohnsatzMaskeAn } from "../lohnMaske.js"; import { archivStandNur, verlaufAkteur, verlaufListeGezielt } from "../../../lib/verlauf.js";   // OPT-02 : le COMPTE de l'archive sans lire l'archive — en SECOND import, pour laisser mot pour mot la citation de n192-die-woche-nannte-ihre-tage-nicht.test.js
@@ -54,7 +54,7 @@ import { aktionLabel as aktionText } from "../aktionen.js";
 // Proprietaire, 03 h 40). Hors de l'écran, comme `csv.js` : une règle enfermée
 // dans un composant qui ne montre ses lignes qu'après deux effets
 // asynchrones n'a pour preuve possible que « code lu ».
-import { werName, werMail } from "../wer.js"; import { bereichName, bereichIcon, bereichsAuswahl, bereichFiltern } from "../bereiche.js";
+import { werName, werMail } from "../wer.js"; import { bereichName, bereichIcon, bereichsAuswahl, bereichFiltern } from "../bereiche.js"; import MonatFeld from "../../../components/MonatFeld.jsx";   // N2 13.12 : champ de la maison, plus de champ natif
 
 // Le nom lisible d'un domaine — un code inconnu se lit quand même
 // (« Kaskade journal »), aucun domaine ne « disparaît » faute d'étiquette.
@@ -408,7 +408,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
   if (laedt) return <VerlaufSkelett />;
 
   return (
-    <div className="kf-lt vlf" data-anker="verlauf">
+    <div className="kf-lt vlf" data-anker="verlauf"><VerlaufZwillingPanel eintraege={quelle} nachspielen={setQ} />
       <section className="sec" data-anker="verlauf.liste">
         <div className="sec-h">
           <span className="sec-n">{secIkone("🧾")}</span>
@@ -472,7 +472,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
                 {fPeriode === "woche" &&
                   <KwWahl value={fWoche} onChange={(e) => setFWoche(e.target.value)} />}{/* MOBIL-B (30.11.2026) · P2-8 : plus de champ semaine natif (inconnu d’iOS Safari) — année + KW, même valeur « AAAA-Www » */}
                 {fPeriode === "monat" &&
-                  <input className="inp" type="month" aria-label={tt("Monat")}
+                  <MonatFeld className="inp" aria-label={tt("Monat")}
                     value={fMonat} onChange={(e) => setFMonat(e.target.value)} />}
                 {fPeriode === "jahr" &&
                   <input className="inp" type="number" min="2000" max="2100" step="1"

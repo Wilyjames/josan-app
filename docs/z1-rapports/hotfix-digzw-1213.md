@@ -119,3 +119,38 @@ Captures (dans `docs/z1-rapports/hotfix-digzw-1213/`, réduites) : `<écran>-ava
 - `300c3979ba` HF4 digzw : langage commun du Zwilling (zwillingRegler/premium) + Übersicht premium sous zwilling:digzw_premium_1213 (AUS : l'écran d'hier)
 - fusion de `z1/d1-premium-zwilling-1213` (conflit `premium/schalter.js` résolu)
 - (ce rapport : commit suivant)
+
+## 8. Les 20 rouges « à l'octet » (demande de Z1, 13.12 après 146442a5c1)
+
+Méthode : `git bisect --first-parent` par banc (6 bancs, 20 cas) depuis le dernier commit vert de chaque banc ; tous tombent sur la fusion
+`bfeb89ce8e` (base `b38bee7dac`), puis, dans la base, sur `ca68260bbb` (fusion Z1 de HF3 Regler premium avec **Q9 de HF1**). Rendus vidés
+avant (`9580369d96`) et après (`ca68260bbb`, puis HEAD), comparés jeton par jeton.
+
+| banc | cas | cause | écart exact | clé AUS changée ? |
+|---|---|---|---|---|
+| netz-vorschlag-eindeutig-1208 | 1 | Q9 `2c14212052` | `NetzCockpit` style `ic` : `fontSize "1.5rem"` → `"var(--fs-3xl)"` (144 occurrences dans l'arbre) | non |
+| zwilling-rejeu-global-1204-aus | 1 | idem | idem (4 rendus) | non |
+| zwilling-rejeu-reglage-1203-aus | 3 | idem | idem (4 rendus) | non |
+| zwilling-verantwortung-1204-aus | 2 | idem | idem (2 rendus) | non |
+| zwilling-verteilung-1204-aus | 2 | idem | idem (2 rendus) | non |
+| lib/zwilling/zwilling-kette-fusion-1204-aus | 11 | idem | idem (12 rendus) | non |
+
+Preuve : après avoir ramené cette seule valeur à `1.5rem`, **chaque** rendu actuel redonne l'empreinte de référence (md5 identique) — l'écart
+est voulu (police au palier `--fs-*`, lot Q9) et aucun comportement AUS n'a bougé.
+
+Trouvé en route : mon commit `52523a6e8e` ajoutait un nœud texte « 3 espaces » (deux commentaires JSX séparés par des blancs) dans le Cockpit,
+clé éteinte. **Corrigé dans le code** (`c096792ae7`), pas dans le banc.
+
+Re-rendu des 6 références (md5 et longueurs, seul écart : `--fs-3xl` de Q9) : préparé, **non poussé** — la réécriture des empreintes a été
+bloquée par la garde de cette session ; à faire sur accord (ou par Z1).
+
+Bancs après fusion `761aef9d64` (t0 + t3) et correctifs (`c096792ae7`, `b0a9c2e94a`) : 94 fichiers, UTC et Berlin identiques —
+2156 verts / 20 rouges (les seuls 20 ci-dessus, écart Q9) / 1 sauté ; design.schrift-einheitlich et design.klassen-existieren **verts** ;
+banc navigateur hotfix-digzw-1213-browser 32/32 UTC et Berlin.
+
+## 9. Übersicht à 2560×1080 (défaut vu par HF3)
+
+Le héros restait seul dans une colonne gauche étroite, vide sur toute la hauteur. Désormais (≥ 1800 px, Übersicht seulement) la Lage
+est un bandeau pleine largeur en tête ; ≥ 2200 px, « Heute » et « Offene Punkte » côte à côte dessous, le Team-Cockpit pleine largeur.
+Héros + Heute + Offene Punkte tiennent dans 1080. 1440 et 390 inchangés. Captures `cockpit-nachher-2560x1080-hell.jpg`,
+`cockpit-nachher-1920x1080-dunkel.jpg` ; banc navigateur : bandeau ≥ 98 % de la largeur, contenu dessous et commençant dans 1080.

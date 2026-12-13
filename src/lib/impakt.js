@@ -18,6 +18,7 @@
 // ============================================================
 import { clean } from "../lib/format.js";
 import { istStorniert } from "./istStorniert.js";   // l-revue-b n°47 : « annulée » se lit plié, à un seul endroit
+import { schalterAn } from "../data/backendFlag.js";   // Z1 · Q6 (13.12) : zwilling:q6_konzept_1213 — le LN incomplet (concept 16.2)
 
 const norm = (s) => clean(s).toLowerCase();
 const tag = (d) => String(d || "").slice(0, 10);
@@ -62,6 +63,19 @@ export function abwesenheitsImpakt({ abwesenheit, einsaetze = [],
       text: ersatzKandidaten.length
         ? `Ersatz verfügbar: ${ersatzKandidaten.slice(0, 3).join(", ")}`
         : "Ersatz suchen oder Team umstellen" });
+  }
+
+  // ---- Z1 · Q6 (13.12, concept 16.2) — le Leistungsnachweis incomplet ----
+  // Chaque Schicht touchée laisse le LN de son chantier et de son jour sans les heures de la personne absente,
+  // tant qu'aucun Ersatz n'y est inscrit. Compté par (chantier, jour), rien d'autre n'est supposé.
+  // Clé zwilling:q6_konzept_1213 — AUS (absente, ≠ « an ») : l'impact d'hier, au caractère près.
+  let q6 = false; try { q6 = schalterAn("zwilling:q6_konzept_1213") === true; } catch { q6 = false; }
+  if (q6 && schichten.length) {
+    const lns = [...new Map(schichten.map((e) => [`${norm(e.baustelle)}|${tag(e.datum)}`, `${clean(e.baustelle) || "—"} · ${tag(e.datum)}`])).values()];
+    betroffen.push({ bereich: "leistungsnachweis", anzahl: lns.length,
+      text: `${lns.length} Leistungsnachweis(e) ohne diese Stunden`, details: lns });
+    vorschlaege.push({ bereich: "leistungsnachweis",
+      text: "Ersatz auch im Leistungsnachweis eintragen — sonst fehlen die Stunden in der Abrechnung" });
   }
 
   // ---- la Fahrgemeinschaft : conducteur tombé = tout le monde à pied ----

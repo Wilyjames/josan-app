@@ -83,6 +83,9 @@ function ohne1058c(rel, s) {
     s = s.replace(/\n {2}\/\/ n°1058-c · ui:entete_alle_1123 \(AUS[^]*?\} : null\);/, "");
     s = s.replace('{bandAn ? null : <ModulKopf anker="projektierung"', '<ModulKopf anker="projektierung"').replace("]} />}", "]} />");
     s = s.replace(/\{bandAn \? null : <>(\{!faZiel && <Schritte [^\n]*?\/>\})<\/>\}/, "$1");
+    // Z1 F5b (13.12) : le panneau Projektierung du Zwilling (clé zwilling:modul_verhalten_1213) n'est pas de 1058-c : retiré aussi, comme les ajouts Z1 de Lage.
+    s = s.replace(/ import \{ ProjektierungZwillingPanel \} from "\.\.\/\.\.\/zwillingRegler\/verhalten\/ProjekteZwilling\.jsx";[^\n]*?\*\//, "");
+    s = s.replace(/\{dossier && <ProjektierungZwillingPanel [^\n]*?\/>\}/, "");
   }
   if (rel.endsWith("MitteilungenZentrale.jsx")) {
     s = s.replace(' import { enteteVueAn, useModulBandMelden } from "../../gemeinsam/enteteModell.js";   /* n°1058-c · ui:entete_alle_1123 (garde) */', "");

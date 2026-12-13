@@ -10,6 +10,25 @@ export async function uebersichtLaden(client = null, tage = UEBERSICHT_TAGE) {
   return Array.isArray(data) ? data : [];
 }
 
+// N1 (13.12.2026, lot réseau) : le dernier message (nettoyé) de chaque refus — rpc client_fehler_meldungen
+// (20261213600400, même droit config.write). TOLÉRANT : serveur sans la fonction, ou toute erreur → aucun message
+// (la carte montre les nombres comme avant ; l'erreur de droit, elle, vient déjà de client_fehler_uebersicht).
+export async function meldungenLaden(client = null, tage = UEBERSICHT_TAGE) {
+  try {
+    const { data, error } = await (client || (await import("../../supabase.js")).supabase).rpc("client_fehler_meldungen", { p_tage: tage });
+    return !error && Array.isArray(data) ? data : [];
+  } catch { return []; }
+}
+/** Les lignes du compteur, chacune avec son message quand il y en a un (même jour, même cible, même SQLSTATE). */
+export function mitMeldung(zeilen, meldungen) {
+  const karte = new Map((Array.isArray(meldungen) ? meldungen : []).filter((m) => m && m.meldung)
+    .map((m) => [`${m.tag}|${m.ziel}|${m.sqlstate}`, m.meldung]));
+  return (Array.isArray(zeilen) ? zeilen : []).map((z) => {
+    const m = karte.get(`${z.tag}|${z.ziel}|${z.sqlstate}`);
+    return m ? { ...z, meldung: m } : z;
+  });
+}
+
 // ============================================================
 //  AUDIT-FIX modB 08.12.2026 · B05 — LA CARTE N'OFFRE QUE CE QUE LA PORTE PERMET.
 //  La Diagnose s'ouvre aussi au profil « qm » (ansicht.diagnose, nurLesen) ; la RPC exige config.write
