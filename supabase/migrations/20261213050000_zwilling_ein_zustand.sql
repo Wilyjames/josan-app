@@ -261,6 +261,9 @@ declare
   v_modell text;
   v_nr int;
   v_kat text;
+  v_code text;
+  v_eintrag text;
+  v_ref text;
   ids text[] := '{}';
   n int := 0;
 begin
@@ -300,12 +303,137 @@ begin
       n := n + 1;
     end loop;
   end loop;
+  -- ③b (étape 2b) les AUTRES chaînes dans la même file : de chaque dossier ouvert, l'étape qui attend (la première non
+  --     faite). L'identifiant du dossier est HACHÉ (un dossier « aufnahme » peut porter un nom) ; le titre est la ligne du
+  --     catalogue de cette étape (ancre `kette` <code>#<nr>), jamais le contexte du dossier.
+  for v_d in select e.value from jsonb_array_elements(v_ketten) e(value) loop
+    continue when jsonb_typeof(v_d) is distinct from 'object'
+      or coalesce(v_d ->> 'kette', '') not in ('abwesenheit', 'baustellenende', 'neuer_auftrag', 'aufnahme', 'audit_probe', 'erneuerung_nachweis',
+                                               'erneuerung_tuev', 'erneuerung_fuehrerschein', 'erneuerung_material', 'ersatz_schichten')
+      or coalesce(v_d ->> 'id', '') = '' or jsonb_typeof(v_d -> 'schritte') is distinct from 'array';
+    continue when (v_d -> 'abgebrochen') is not null and jsonb_typeof(v_d -> 'abgebrochen') <> 'null';
+    v_code := v_d ->> 'kette';
+    select s.ord::int, s.value into v_nr, v_s
+      from jsonb_array_elements(v_d -> 'schritte') with ordinality s(value, ord)
+     where jsonb_typeof(s.value) = 'object' and coalesce(s.value ->> 'stand', 'offen') <> 'erledigt'
+     order by s.ord limit 1;
+    continue when not found;
+    select a.katalog_id, k.eintrag into v_kat, v_eintrag
+      from public.zwilling_anker a left join public.zwilling_katalog k on k.id = a.katalog_id
+     where a.art = 'kette' and a.element = v_code || '#' || v_nr;
+    v_ref := md5(v_d ->> 'id');
+    v_id := 'netz:kette:' || v_code || ':' || v_ref || '#' || v_nr;
+    insert into public.zwilling_fakten as z (id, quelle, herkunft, regel, katalog_id, objekt_art, objekt_ref, titel, daten, frist, schwere)
+    values (v_id, 'netz', v_code, 'kette_schritt_wartet', v_kat, 'ablauf', v_ref,
+            left(coalesce(nullif(btrim(v_eintrag), ''), 'Schritt ' || v_nr), 300),
+            jsonb_build_object('kette', v_code, 'nr', v_nr::text, 'anzahl', jsonb_array_length(v_d -> 'schritte'),
+                               'stand', left(coalesce(v_s ->> 'stand', 'offen'), 20)),
+            null, case when v_s ->> 'stand' in ('fehlgeschlagen', 'blockiert') then 'orange' else 'info' end)
+    on conflict (id) do update set titel = excluded.titel, daten = excluded.daten, schwere = excluded.schwere,
+      katalog_id = coalesce(excluded.katalog_id, z.katalog_id), offen = true, geschlossen_am = null, letzte_am = now();
+    ids := ids || v_id;
+    n := n + 1;
+  end loop;
   update public.zwilling_fakten set offen = false, geschlossen_am = now() where quelle = 'netz' and offen and not (id = any (ids));
   return n;
 end;
 $$;
 revoke all on function public.zwilling_netz_spiegeln() from public, anon, authenticated;
 grant execute on function public.zwilling_netz_spiegeln() to service_role;
+
+-- ③c (étape 2b) les événements du ch. 13 que le serveur VOIT déjà : on les miroite, sans attendre un geste du client.
+--     Idempotent ; un événement miroité se referme quand son objet est fini ; un événement fermé À LA MAIN (traité) ne se
+--     rouvre pas tant que son objet reste le même. Santé : aucun nom, aucun diagnostic, aucune partie du corps, aucun lieu.
+create or replace function public.zwilling_ereignisse_spiegeln()
+returns int language plpgsql volatile security definer set search_path = '' as $$
+declare
+  v_ketten jsonb;
+  v_d jsonb;
+  v_k text;
+  v_e jsonb := '[]'::jsonb;
+  ids text[];
+  n int := 0;
+begin
+  -- a) les chaînes ouvertes : neuer_auftrag, baustellenende, aufnahme ; les renouvellements = nachweis_ablauf
+  begin
+    v_ketten := coalesce(nullif((select a.value from public.app_state a where a.key = 'state:ketten'), ''), '[]')::jsonb;
+  exception when others then v_ketten := '[]'::jsonb;
+  end;
+  if jsonb_typeof(v_ketten) = 'array' then
+    for v_d in select e.value from jsonb_array_elements(v_ketten) e(value) loop
+      continue when jsonb_typeof(v_d) is distinct from 'object' or coalesce(v_d ->> 'id', '') = '' or jsonb_typeof(v_d -> 'schritte') is distinct from 'array';
+      continue when (v_d -> 'abgebrochen') is not null and jsonb_typeof(v_d -> 'abgebrochen') <> 'null';
+      v_k := v_d ->> 'kette';
+      continue when coalesce(v_k, '') not in ('neuer_auftrag', 'baustellenende', 'aufnahme', 'erneuerung_nachweis', 'erneuerung_tuev', 'erneuerung_fuehrerschein');
+      continue when not exists (select 1 from jsonb_array_elements(v_d -> 'schritte') s(value)
+                                 where jsonb_typeof(s.value) = 'object' and coalesce(s.value ->> 'stand', 'offen') <> 'erledigt');
+      v_e := v_e || jsonb_build_object(
+        'art', case v_k when 'neuer_auftrag' then 'neuer_auftrag' when 'baustellenende' then 'baustellenende' when 'aufnahme' then 'aufnahme'
+                        else 'nachweis_ablauf' end,
+        'oa', case v_k when 'neuer_auftrag' then 'projekt' when 'baustellenende' then 'baustelle' when 'aufnahme' then 'person'
+                       when 'erneuerung_tuev' then 'fahrzeug' else 'dokument' end,
+        'ref', md5(v_d ->> 'id'),
+        'titel', case v_k when 'neuer_auftrag' then 'Neuer Auftrag — Baustelle vorbereiten'
+                          when 'baustellenende' then 'Baustellenende — Abschluss vorbereiten'
+                          when 'aufnahme' then 'Aufnahme — Einstieg vorbereiten'
+                          when 'erneuerung_tuev' then 'TÜV läuft ab — Erneuerung vorbereiten'
+                          when 'erneuerung_fuehrerschein' then 'Führerscheinkontrolle fällig'
+                          else 'Nachweis läuft ab — Erneuerung vorbereiten' end,
+        'frist', null);
+    end loop;
+  end if;
+  -- b) Krankmeldung : une demande « krank » encore ouverte (seulement la période ; protégée : ses seuls profils la voient)
+  --    Z1 (13.12, décision prudente) : NON recopié — l'existence d'un arrêt maladie est une donnée de santé ; la propriétaire a
+  --    refusé rechte:gesundheit_lesen_katalog_1122. Reste réservé à son écran d'origine tant qu'elle n'a pas décidé autrement.
+  if false and to_regclass('public.antraege_kv_eintraege') is not null then
+    select v_e || coalesce(jsonb_agg(jsonb_build_object(
+             'art', 'krankmeldung', 'oa', 'person', 'ref', md5(a.quelle || '|' || a.teil || '|' || a.eintrag_id),
+             'titel', 'Ausfall gemeldet' || case when coalesce(a.daten ->> 'von', '') ~ '^\d{4}-\d{2}-\d{2}' then
+                        ' · ' || to_char(left(a.daten ->> 'von', 10)::date, 'DD.MM.')
+                        || case when coalesce(a.daten ->> 'bis', '') ~ '^\d{4}-\d{2}-\d{2}' and left(a.daten ->> 'bis', 10) <> left(a.daten ->> 'von', 10)
+                                then '–' || to_char(left(a.daten ->> 'bis', 10)::date, 'DD.MM.') else '' end else '' end,
+             'frist', case when coalesce(a.daten ->> 'von', '') ~ '^\d{4}-\d{2}-\d{2}' then left(a.daten ->> 'von', 10) end)), '[]'::jsonb)
+      into v_e
+      from public.antraege_kv_eintraege a
+     where a.typ = 'krank' and coalesce(a.status, 'offen') in ('offen', 'eingereicht');
+  end if;
+  -- c) Arbeitsunfall : gemeldet, ni traité ni archivé (seulement la date)
+  --    Z1 (13.12, décision prudente) : NON recopié — la table des accidents n'est lue que par son déclarant ; idem santé.
+  if false and to_regclass('public.arbeitsunfaelle') is not null then
+    select v_e || coalesce(jsonb_agg(jsonb_build_object(
+             'art', 'arbeitsunfall', 'oa', 'person', 'ref', md5(u.id::text),
+             'titel', 'Arbeitsunfall gemeldet · ' || to_char(u.unfall_am at time zone 'Europe/Berlin', 'DD.MM.YYYY'),
+             'frist', null)), '[]'::jsonb)
+      into v_e
+      from public.arbeitsunfaelle u
+     where u.archiviert_am is null and (to_jsonb(u) ->> 'bearbeitet_am') is null;
+  end if;
+  with q as (
+    select distinct on (x.id) x.* from (
+      select lower('ereignis:' || (e ->> 'art') || ':' || (e ->> 'oa') || ':' || (e ->> 'ref')) id, e ->> 'art' art, e ->> 'oa' oa,
+             e ->> 'ref' ref, left(e ->> 'titel', 300) titel, nullif(e ->> 'frist', '')::date frist
+        from jsonb_array_elements(v_e) e) x
+     order by x.id
+  ), ein as (
+    insert into public.zwilling_fakten as z (id, quelle, herkunft, regel, objekt_art, objekt_ref, titel, daten, frist, schwere, inhaber, geschuetzt)
+    select q.id, 'ereignis', q.art, q.art, q.oa, q.ref, q.titel, jsonb_build_object('spiegel', '1'), q.frist,
+           case when q.art in ('arbeitsunfall', 'krankmeldung') then 'rot' else 'orange' end,
+           public.zwilling_ereignis_profile(q.art), public.zwilling_geschuetzt(q.art)
+      from q
+    on conflict (id) do update
+      set titel = excluded.titel, frist = excluded.frist, letzte_am = now(),
+          daten = (z.daten - 'zu') || jsonb_build_object('spiegel', '1'),
+          offen = (z.offen or coalesce(z.daten ->> 'zu', '') = 'spiegel'),
+          geschlossen_am = case when z.offen or coalesce(z.daten ->> 'zu', '') = 'spiegel' then null else z.geschlossen_am end
+    returning z.id)
+  select coalesce(array_agg(ein.id), '{}'::text[]), count(*) into ids, n from ein;
+  update public.zwilling_fakten set offen = false, geschlossen_am = now(), daten = daten || jsonb_build_object('zu', 'spiegel')
+   where quelle = 'ereignis' and daten ->> 'spiegel' = '1' and offen and not (id = any (ids));
+  return n;
+end;
+$$;
+revoke all on function public.zwilling_ereignisse_spiegeln() from public, anon, authenticated;
+grant execute on function public.zwilling_ereignisse_spiegeln() to service_role;
 
 -- ④ la file du poste ----------------------------------------------------------------------------------------------------
 create or replace function public.zwilling_fakten_lesen()
@@ -323,6 +451,7 @@ begin
   meine := public.zwilling_konto_profile(ich);
   vertr := coalesce((select array_agg(e ->> 'profil') from jsonb_array_elements(public.zwilling_vertreten_von(ich, v_tag)) e), '{}'::text[]);
   v_netz := public.zwilling_netz_spiegeln();
+  perform public.zwilling_ereignisse_spiegeln();
   with sicht as (
     select z.*, (select k.profile from public.zwilling_katalog k where k.id = z.katalog_id) kp
       from public.zwilling_fakten z

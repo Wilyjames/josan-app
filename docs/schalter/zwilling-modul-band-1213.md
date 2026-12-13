@@ -25,4 +25,8 @@ effet, « Warum? », « Was wäre wenn? », le fil de l'objet.
 `src/modules/zwillingRegler/__tests__/browser/modul-band.html` (?v=plan|unterkunft|lohnmonat|material, ?liste=1,
 ?warum=1, ?an=0, ?dark=1).
 
+**Étape 5b (même clé)** : aperçu d'impact replié sous les boutons de trois formulaires (Rückmeldung erfassen, Schichttausch,
+Plan senden) et section « Zwilling auf diesem Schirm » dans le tiroir du Josan-Knopf (raccordements 3, 6, 7) — voir
+`docs/zwilling/IMPAKT-ETAPE5B-1213.md`. AUS : rien rendu, rien lu. Banc `impakt-1213.test.jsx`, scène `browser/impakt.html`.
+
 **Retour** : `read_from` sans la clé (ou ≠ "an") ; relu dans les 5 minutes. Aucune migration.

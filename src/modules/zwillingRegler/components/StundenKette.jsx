@@ -197,7 +197,7 @@ export function StundenKetteAnsicht({ daten, faelle = [], heute, jetzt = new Dat
                     : <button type="button" className="zsk-knopf" data-geste="soll-zuruecksetzen" disabled={laeuft} onClick={() => geste(`glied:${sel.nr}`, "zuruecksetzen", null)}>{tt("Abgeleiteten Wert nehmen")}</button>}
                   <label className="zsk-feld">{tt("Neues Soll")}<input type="text" inputMode="decimal" value={entwurf} placeholder={String(R(selSoll.wert * 100))} aria-label={tt("Neues Soll in Prozent")}
                     onChange={(e) => setEntwurf(e.target.value.replace(/[^0-9.,]/g, ""))} />%</label>
-                  <button type="button" className="zsk-knopf" data-haupt="" data-geste="soll-ersetzen" disabled={laeuft || !gueltig(entwurf)}
+                  <button type="button" className="zsk-knopf" data-haupt="" data-geste="soll-ersetzen" disabled={laeuft || !gueltig(entwurf)} title={!laeuft && !gueltig(entwurf) ? tt("Bitte einen Wert zwischen 0 und 100 % eingeben.") : undefined}
                     onClick={() => geste(`glied:${sel.nr}`, "ersetzen", Number(entwurf.replace(",", ".")) / 100)}>{tt("Ersetzen")}</button>
                 </div>
               ) : null}

@@ -22,7 +22,7 @@
 import { useEffect, useRef } from "react";
 import { tt } from "../../../i18n.js";
 import { BEIFAHRER_GRUND } from "../../../lib/smart/beifahrer.js";
-import { JosanMarke, JosanSatz } from "./JosanBand.jsx";
+import { JosanMarke, JosanSatz } from "./JosanBand.jsx"; import ZwillingStimme from "../../zwillingRegler/etape5/ZwillingStimme.jsx";   // Z1 5b (13.12) : raccordement 7, la bande dite par Josan — clé zwilling:modul_band_1213 (AUS : rien)
 
 /**
  * @param {object}   p
@@ -65,7 +65,7 @@ export default function JosanTiroir({ offen = false, onZu = null, beruf = "", ko
             : <p className="jd-leer">{tt("Dieser Schirm gibt keinen Kontext mit.")}</p>}
         </section>
 
-        <section className="jt-saetze" data-anker="josan-tiroir-saetze" aria-label={tt("Was Josan hier sieht")}>
+        <ZwillingStimme onGehZu={onGehZu} /><section className="jt-saetze" data-anker="josan-tiroir-saetze" aria-label={tt("Was Josan hier sieht")}>
           <h3 className="jt-h">{tt("Was Josan hier sieht")}</h3>
           {!b || !b.gelesen
             ? <p className="jd-leer" data-anker="josan-tiroir-ungelesen">{tt("Josan hat die Warteschlange noch nicht gelesen.")}</p>

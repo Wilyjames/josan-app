@@ -1386,7 +1386,7 @@ function zustandInhaber(regel) {
     "projektmanager", "unterkunft", "fahrgemeinschaft", "qm"].filter((q) => istProfil(q) && new Set(ansichtenVon(q)).has(zielFuer(regel, q)) && regelDarf(r, q, nurRechtAn()));
 }
 
-function entscheidungenFuerLokal(profil, welt, nurRechtEin = nurRechtAn()) {
+export { entscheidungenFuerLokal as entscheidungenFuerOhneVeroeffentlichung }; function entscheidungenFuerLokal(profil, welt, nurRechtEin = nurRechtAn()) {   // Z1 5b (13.12) : la file d'un profil SANS publication au serveur — l'aperçu d'impact compare un monde SUPPOSÉ, jamais mesuré
   const p = text(profil);
   const alle = entscheidungen(welt);
   if (!istProfil(p)) return [];

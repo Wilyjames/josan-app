@@ -81,7 +81,7 @@ Engendrée depuis `src/modules/zwillingRegler/etape5/modulKarte.js` (clé `zwill
 
 ## Ce que la bande ne fait pas encore (reste de l'étape 5)
 
-- Aperçu d'impact AVANT d'enregistrer (qui est touché, heures, conditions au rouge) : demande un point d'accroche dans chaque formulaire d'écriture (Wochenplan, Abwesenheit, Tausch…) — non fait ici.
-- Heures en jeu : la file ne porte pas encore `stunden` sur ses faits (étape 3, boucle Soll/Ist) ; la bande les additionne dès qu'elles existent, et ne les estime jamais.
-- Raccordements 3 (un seul classement), 6 (une seule mémoire) et 7 (une seule voix) : non faits dans cette préparation.
+- Aperçu d'impact AVANT d'enregistrer : fait pour trois formulaires (étape 5b, voir `IMPAKT-ETAPE5B-1213.md`) ; les autres sont listés là.
+- Heures en jeu : la file ne porte pas encore `stunden` sur ses faits (étape 3, boucle Soll/Ist) ; la bande les additionne dès qu'elles existent, et ne les estime jamais. L'aperçu d'impact lit les heures du PLAN (Uhrzeit de la Schicht).
+- Raccordements 3, 6 et 7 : branchés en 5b sur l'aperçu et le tiroir du Josan-Knopf (voir `IMPAKT-ETAPE5B-1213.md`) ; leurs restes y sont listés.
 - Le terrain (Mitarbeiter-App) n'a pas de bande : elle est montée dans la coque de la Dispo seulement.

@@ -57,7 +57,7 @@ import { nkSichtbarFuer, nkStatus, nkOffeneSchritte } from "../audit/nichtkonfor
 import { SPERRE } from "../../modules/einsatzsteuerung/logic.js";
 import { wasFehlt } from "../../modules/zeitbefund/logic.js";
 import { LN_AKZEPTIERT_ST } from "../../modules/ln/logic.js";
-import { lnWarteschlange, warteschlangeBilanz, dossierMeta } from "../../modules/ln/dossier.js"; import { istBuero } from "../einsatzbereich.js";
+import { lnWarteschlange, warteschlangeBilanz, dossierMeta } from "../../modules/ln/dossier.js"; import { wissenAn } from "./wissen/vertrag.js"; import { wissenStellen, domainErkennen, ALLE_DOMAENEN } from "./wissen/stellen.js"; /* JOSAN VOLL (Z1, 13.12.2026) */ import { istBuero } from "../einsatzbereich.js";
 
 const txt = (v) => clean(v == null ? "" : String(v));
 
@@ -1207,7 +1207,9 @@ export const FRAGEN = Object.freeze({
  *  c'est par elle que le relais entre profils trouve son porteur. */
 export const ansichtFuerFrage = (id) => {
   const d = FRAGEN[String(id || "")];
-  return d && d.ansicht ? d.ansicht : null;
+  if (d && d.ansicht) return d.ansicht;
+  const w = /^wissen:/.test(String(id || "")) ? ALLE_DOMAENEN.find((x) => `wissen:${x.id}` === String(id)) : null;   // JOSAN VOLL (Z1, 13.12.2026) : le Relais d'un domaine va au profil qui porte sa vue
+  return w && w.ansicht ? [].concat(w.ansicht)[0] : null;
 };
 
 /**
@@ -1283,7 +1285,7 @@ export function frageStellen(text, kontext = null, welt = null) {
   //  quatre familles, et tout continue comme avant.
   //  LA GARDE « PLAN » VIENT AVANT TOUTE LECTURE du monde (même `woerterDerWelt`),
   //  puis le droit du registre (`def.darf`) ; chaque famille juge encore le sien.
-  const fachArt = fachFrageErkennen(text);
+  const fachArt = fachFrageErkennen(text); const wissenStatt = fachArt && fachArt.art === FACH.PROZEDUR && wissenAn() && !/schritt|prozedur|procedure|step|pas a pas/i.test(text) && domainErkennen(text) && (prozedurDarf(kontext) || ((r) => !!(r && r.refus))(fachFrageStellen(text, kontext, welt, woerterDerWelt(welt)))) ? wissenStellen(text, kontext, welt) : null; if (wissenStatt) return { ...leer, ...wissenStatt, verstanden: [] };   // JOSAN VOLL (Z1, 13.12.2026) : « Was blockiert den Monatsabschluss? » — sans procédure à mener pour ce profil, la question va au domaine (son droit, son Relais), plus au refus « Schrittfolge » qui ne nommait personne ; AUS : rien ne change
   if (fachArt) {
     const recht = (fachArt.art === FACH.PROZEDUR ? null : darfPlanLesen(kontext)) || FRAGEN[fachArt.art].darf(kontext);
     if (recht) return { ...leer, erkannt: true, frage: fachArt.art, spracheDerFrage: "de", refus: recht, verstanden: [] };
@@ -1308,7 +1310,19 @@ export function frageStellen(text, kontext = null, welt = null) {
     ? { id: ziel.familie, sprache: lesart.sprache, ausGrammatik: true, lesart } : null;
   const motiv = frageErkennen(text);
   const erk = (gram && (!motiv || (motiv.nurWortUndDatum && gram.id !== motiv.id))) ? gram : motiv;
-  if (!erk) return { ...leer, refus: REFUS.nicht_erkannt, verstanden: lesart.verstanden };
+  if (!erk) {
+    //  JOSAN VOLL (Z1, 13.12.2026, clé `josan:wissen_voll_1213`) — avant le refus, les domaines
+    //  de toute l'app (lib/assistent/wissen). AUS : le refus d'hier, mot pour mot.
+    const w = wissenAn() ? wissenStellen(text, kontext, welt) : null;
+    if (w) return { ...leer, ...w, verstanden: lesart.verstanden };
+    return { ...leer, refus: REFUS.nicht_erkannt, verstanden: lesart.verstanden };
+  }
+  //  JOSAN VOLL (Z1, 13.12.2026) — « fehlt / manque » attrapait toute phrase vers la Mappe de la Schicht.
+  //  Sous la clé, si la phrase NOMME un domaine de l'app (autre que la Schicht elle-même), elle va au domaine.
+  if (erk.id === FRAGE.WAS_FEHLT && wissenAn()) {
+    const dom = domainErkennen(text);
+    if (dom && dom.id !== "meine_schicht") { const w = wissenStellen(text, kontext, welt); if (w) return { ...leer, ...w, verstanden: lesart.verstanden }; }
+  }
   const def = FRAGEN[erk.id];
   const kopf = { ...leer, erkannt: true, frage: erk.id, spracheDerFrage: erk.sprache,
     //  Une LECTURE, jamais une décision : `verstanden` se montre, il n'entre

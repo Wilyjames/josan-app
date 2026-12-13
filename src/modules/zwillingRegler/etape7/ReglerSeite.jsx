@@ -12,13 +12,17 @@
 //    · Übersicht          — la matrice : profil, comptes, absent, Vertretung, Fristen propres, lignes, niveaux ;
 //    · Verlauf            — les derniers réglages.
 //  Aucun <select>, aucun champ date ; les refus en allemand simple (REFUS), jamais le message brut.
+//  LE PORTAIL (n°301) : le cadre de « Mein digitaler Zwilling » porte `container-type`, bloc conteneur des position:fixed ;
+//  sur place, le voile se recadrerait sur la carte. Il va donc au corps du document, après un clic, une seule fois. La page
+//  du menu « Regler » (ReglerAnsicht, 13.12) n'en a pas : elle est posée dans la vue, sans voile.
 // ============================================================
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { createPortal } from "react-dom";
+import { createPortal } from "react-dom";   // LE PORTAIL (n°301) : le panneau plein écran du Regler va au corps, après un clic — sur place, un parent à container-type/backdrop-filter recadrerait le voile.
 import { tt } from "../../../i18n.js";
 import { BUERO_PROFILE } from "../stand.js";
 import { profilName } from "../components/VerteilungRegler.jsx";
-import { reglerPorten, refusText, STUFEN, rejeuText } from "./stand.js";
+import { reglerPorten, refusText, STUFEN, rejeuText, reglerAn } from "./stand.js";
+import KettenZiele from "./KettenZiele.jsx";   // Z1 (13.12) : les objectifs de la chaîne de l'heure (étape 3) ; sa clé éteinte : null
 
 export const RG_TITEL = "Regler & Simulation";
 export const RG_SATZ = "Ein Ziel, alle Stellschrauben — vorher auf den letzten vier Wochen durchgespielt.";
@@ -120,6 +124,9 @@ const CSS = `
 .zrg-verlauf li{display:flex;flex-direction:column;gap:3px;padding:var(--tbd-s3) var(--tbd-s4);border-top:1px solid var(--tbd-line-weich);font-size:var(--tbd-t-sm);overflow-wrap:anywhere}
 .zrg-verlauf li:first-child{border-top:0}
 .zrg-verlauf span{font-size:var(--tbd-t-xs);color:var(--tbd-muted)}
+.zrg-ueber.tb-modul[data-seite]{position:static;inset:auto;z-index:auto;display:block;background:none;backdrop-filter:none}
+.zrg-ueber[data-seite] .zrg-panel{width:100%;max-width:1180px;height:auto;margin:0 auto;border-radius:var(--tbd-r-xl);border:1px solid var(--tbd-line-weich);overflow:visible}
+.zrg-ueber[data-seite] .zrg-koerper{overflow:visible}
 @media(max-width:640px){.zrg-kopf{padding:var(--tbd-s4) var(--tbd-s4) 0}.zrg-koerper{padding:var(--tbd-s4)}}
 `;
 
@@ -145,7 +152,7 @@ export function ReglerKarte({ porten = null, offenStart = false } = {}) {
 }
 
 /** Le panneau plein écran. `start` / `tabStart` : bancs et captures. */
-export function ReglerPanel({ porten = null, schliessen = () => {}, start = null, tabStart = "ziele", zielStart = null, autonomieStart = null } = {}) {
+export function ReglerPanel({ porten = null, schliessen = () => {}, start = null, tabStart = "ziele", zielStart = null, autonomieStart = null, seite = false, kette = null } = {}) {
   const P = useMemo(() => porten || reglerPorten(), [porten]);
   const [daten, setDaten] = useState(start);
   const [tab, setTab] = useState(tabStart);
@@ -154,27 +161,27 @@ export function ReglerPanel({ porten = null, schliessen = () => {}, start = null
   const laden = useCallback(async () => { const r = await P.lesen(); setDaten(r); return r; }, [P]);
   useEffect(() => { if (!start) laden(); }, [laden, start]);
   useEffect(() => {
-    if (typeof document === "undefined") return undefined;
+    if (seite || typeof document === "undefined") return undefined;   // page du menu : ni voile, ni Échap, ni défilement bloqué
     const vorher = document.activeElement;
     try { ref.current && ref.current.focus(); } catch { /* rien */ }
     const taste = (e) => { if (e.key === "Escape") schliessen(); };
     document.addEventListener("keydown", taste);
     const ueber = document.body.style.overflow; document.body.style.overflow = "hidden";
     return () => { document.removeEventListener("keydown", taste); document.body.style.overflow = ueber; try { vorher && vorher.focus && vorher.focus(); } catch { /* rien */ } };
-  }, [schliessen]);
+  }, [schliessen, seite]);
   const ok = daten && !daten.fehler;
   const melden = (r, gutText) => setMeldung(r && r.fehler ? { fehler: true, text: tt(refusText(r)) } : { fehler: false, text: tt(gutText) });
   const TABS = [["ziele", "Ziele"], ["szenarien", "Szenarien"], ["autonomie", "Selbstständigkeit"], ["uebersicht", "Übersicht"], ["verlauf", "Verlauf"]];
   return (
-    <div className="tb-modul zrg-ueber" data-design="ja" data-anker="zwilling.regler" onMouseDown={(e) => { if (e.target === e.currentTarget) schliessen(); }}>
+    <div className="tb-modul zrg-ueber" data-design="ja" data-anker="zwilling.regler" {...(seite ? { "data-seite": "" } : {})} onMouseDown={(e) => { if (!seite && e.target === e.currentTarget) schliessen(); }}>
       <style>{CSS}</style>
-      <div className="zrg-panel" role="dialog" aria-modal="true" aria-labelledby="zrg-titel" tabIndex={-1} ref={ref}>
+      <div className="zrg-panel" {...(seite ? { role: "region" } : { role: "dialog", "aria-modal": "true" })} aria-labelledby="zrg-titel" tabIndex={-1} ref={ref}>
         <header className="zrg-kopf">
           <div className="zrg-kopf-zeile">
             <div><h2 id="zrg-titel">{tt(RG_TITEL)}</h2><p>{tt(RG_SATZ)}</p></div>
-            <button type="button" className="zrg-zu" aria-label={tt("Schließen")} data-geste="regler-schliessen" onClick={schliessen}>
+            {seite ? null : <button type="button" className="zrg-zu" aria-label={tt("Schließen")} data-geste="regler-schliessen" onClick={schliessen}>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
-            </button>
+            </button>}
           </div>
           <div className="zrg-tabs" role="tablist" aria-label={tt("Bereiche")}>
             {TABS.map(([k, l]) => <button key={k} type="button" role="tab" className="zrg-tab" aria-selected={tab === k} data-tab={k} onClick={() => { setTab(k); setMeldung(null); }}>{tt(l)}</button>)}
@@ -187,7 +194,7 @@ export function ReglerPanel({ porten = null, schliessen = () => {}, start = null
             <div className="zrg-leer"><p className="zrg-meldung" data-ton="fehler" role="alert">{tt(daten.code === "55000" ? refusText(daten) : "Der Regler konnte nicht gelesen werden.")}</p>
               <p><button type="button" className="zrg-knopf" onClick={laden}>{tt("Erneut laden")}</button></p></div>
           ) : null}
-          {ok && tab === "ziele" ? <Ziele daten={daten} P={P} melden={melden} neu={laden} zielStart={zielStart} /> : null}
+          {ok && tab === "ziele" ? <Ziele daten={daten} P={P} melden={melden} neu={laden} zielStart={zielStart} kette={kette} /> : null}
           {ok && tab === "szenarien" ? <Szenarien daten={daten} P={P} melden={melden} neu={laden} /> : null}
           {ok && tab === "autonomie" ? <Autonomie P={P} melden={melden} start={autonomieStart} /> : null}
           {ok && tab === "uebersicht" ? <Uebersicht daten={daten} /> : null}
@@ -198,13 +205,15 @@ export function ReglerPanel({ porten = null, schliessen = () => {}, start = null
   );
 }
 
-function Ziele({ daten, P, melden, neu, zielStart }) {
+function Ziele({ daten, P, melden, neu, zielStart, kette = null }) {
   const [modell, setModell] = useState(zielStart ? zielStart.modell : null);
   const ziele = daten.ziele || [];
   if (modell) return <Ziel modell={modell} P={P} darf={daten.darf_regeln === true} melden={melden} neu={neu} zurueck={() => setModell(null)} start={zielStart && zielStart.modell === modell ? zielStart : null} />;
-  if (!ziele.length) return <p className="zrg-leer">{tt("Noch kein Ablauf-Modell — sobald ein Ablauf läuft, erscheint hier sein Ziel.")}</p>;
+  const ketteZiele = <KettenZiele {...(kette || {})} />;   // clé de l'étape 3 éteinte : null
+  if (!ziele.length) return <>{ketteZiele}<p className="zrg-leer">{tt("Noch kein Ablauf-Modell — sobald ein Ablauf läuft, erscheint hier sein Ziel.")}</p></>;
   return (
     <>
+      {ketteZiele}
       <p className="zrg-hinweis">{tt("Jedes Ziel: der Anteil der Schritte eines Ablaufs, die in ihrer Frist erledigt wurden — gemessen, nie eingetragen.")}</p>
       <ul className="zrg-raster">
         {ziele.map((z) => {
@@ -278,7 +287,7 @@ function Ziel({ modell, P, darf, melden, neu, zurueck, start }) {
         <div className="zrg-soll">
           <span className="zrg-meta">{tt("Soll setzen (%)")}</span>
           <input className="zrg-eingabe" type="text" inputMode="decimal" value={soll} onChange={(e) => setSoll(e.target.value.replace(/[^\d,.]/g, ""))} aria-label={tt("Soll in Prozent")} placeholder={zahl(sollWert)} />
-          <button type="button" className="zrg-knopf" disabled={laeuft || soll === "" || !(Number(soll.replace(",", ".")) >= 0 && Number(soll.replace(",", ".")) <= 100)} onClick={() => sollSetzen(Number(soll.replace(",", ".")))}>{tt("Speichern")}</button>
+          <button type="button" className="zrg-knopf" disabled={laeuft || soll === "" || !(Number(soll.replace(",", ".")) >= 0 && Number(soll.replace(",", ".")) <= 100)} title={!laeuft && soll !== "" && !(Number(soll.replace(",", ".")) >= 0 && Number(soll.replace(",", ".")) <= 100) ? tt("Bitte einen Wert zwischen 0 und 100 % eingeben.") : undefined} onClick={() => sollSetzen(Number(soll.replace(",", ".")))}>{tt("Speichern")}</button>
           {z.soll && z.soll.herkunft === "leitung" ? <button type="button" className="zrg-knopf" disabled={laeuft} onClick={() => sollSetzen(null)}>{tt("Wieder ableiten")}</button> : null}
         </div>
       ) : null}
@@ -364,7 +373,7 @@ function Szenarien({ daten, P, melden, neu }) {
           </ul>
         ) : null}
         <div className="zrg-reihe">
-          <button type="button" className="zrg-knopf" disabled={laeuft || !abw.length} data-geste="ersatz-simulieren" onClick={rechnen}>{tt("Durchspielen")}</button>
+          <button type="button" className="zrg-knopf" disabled={laeuft || !abw.length} title={!laeuft && !abw.length ? tt("Zuerst mindestens eine abwesende Person wählen.") : undefined} data-geste="ersatz-simulieren" onClick={rechnen}>{tt("Durchspielen")}</button>
           {sim ? <button type="button" className="zrg-knopf" disabled={laeuft} onClick={() => speichern("training")}>{tt("Als Übung speichern")}</button> : null}
           {sim && darf ? <button type="button" className="zrg-knopf" data-haupt="" disabled={laeuft} onClick={() => speichern("entwurf")}>{tt("Als Entwurf speichern")}</button> : null}
         </div>
@@ -438,7 +447,7 @@ function Autonomie({ P, melden, start }) {
             {darf ? (
               <ul className="zrg-chips zrg-stufen" aria-label={tt("Stufe wählen")}>
                 {[1, 2, 3, 4, 5].map((n) => (
-                  <li key={n}><button type="button" className="zrg-chip" aria-pressed={z.stufe === n} disabled={laeuft === z.id || n === 5 || n > z.grenze || (n > 2 && n > z.stufe && n > z.verlauf.erlaubt)}
+                  <li key={n}><button type="button" className="zrg-chip" aria-pressed={z.stufe === n} disabled={laeuft === z.id || n === 5 || n > z.grenze || (n > 2 && n > z.stufe && n > z.verlauf.erlaubt)} title={laeuft === z.id ? undefined : n === 5 ? tt("Stufe 5 kommt später.") : n > z.grenze ? tt("Für diese Zeile ist die Obergrenze erreicht.") : (n > 2 && n > z.stufe && n > z.verlauf.erlaubt) ? tt("Erst nach ausreichend Verlauf auf der Stufe darunter.") : undefined}
                     onClick={() => setze(z, n)}>{n}{n === 5 ? <small>{tt("bald")}</small> : null}</button></li>
                 ))}
               </ul>
@@ -489,3 +498,10 @@ function Verlauf({ liste }) {
 }
 
 export default ReglerKarte;
+
+/** L'entrée de menu « Regler » (Geschäftsführung, Administrator) : la même page, posée dans la vue au lieu d'un voile.
+ *  Clé zwilling:regler_1213 éteinte : null. Le serveur garde ses propres portes (zwilling_regler_garde). */
+export function ReglerAnsicht(props = {}) {
+  if (!reglerAn()) return null;
+  return <ReglerPanel {...props} seite />;
+}

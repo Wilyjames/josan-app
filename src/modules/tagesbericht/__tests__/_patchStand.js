@@ -64,7 +64,8 @@ export const SCHICHTEN = Object.freeze([
   { wer: "MOBILB", doc: "MOBILB-APP-PATCH.md", de: "de MOBILB", feld: "mobilb", extrait: true },   // MOBIL-B (30.11) : iPhone/Android — hôtes (fichiers, icônes du plan), ZahlFeld, aria-label ; aucune ligne de la carte du plan
   { wer: "MEINZWILLING", doc: "MEINZWILLING-APP-PATCH.md", de: "de MEINZWILLING", feld: "meinzwilling", extrait: true },
   { wer: "RECHNUNGNR", doc: "RECHNUNGNR-APP-PATCH.md", de: "de RECHNUNGNR", feld: "rechnungnr", extrait: true },
-  { wer: "Z1MODULBAND", doc: "Z1MODULBAND-APP-PATCH.md", de: "de Z1MODULBAND", feld: "z1modulband", extrait: true },   // Z1 étape 5 (13.12) : l.80 (import), 5683 (bande Zwilling sous ZentraleBand) — clé zwilling:modul_band_1213   // M10-L (06.12, mission 21 pt 4, oui de principe M3 06:00Z) : l.17071, 17347, 17353 — après MEINZWILLING (lignes disjointes)   // Mein digitaler Zwilling (05.12, arbitrage M3 13:20Z) : l.719, 6129 — après MOBILB (lignes disjointes)
+  { wer: "Z1MODULBAND", doc: "Z1MODULBAND-APP-PATCH.md", de: "de Z1MODULBAND", feld: "z1modulband", extrait: true },
+  { wer: "Z1LUECKEN", doc: "Z1LUECKEN-APP-PATCH.md", de: "de Z1LUECKEN", feld: "z1luecken", extrait: true },   // Z1 étapes 6 et 7 (13.12) : l.225 (imports), 5697 (Vorausblick), 6130 (vue Regler) — après Z1MODULBAND   // Z1 étape 5 (13.12) : l.80 (import), 5683 (bande Zwilling sous ZentraleBand) — clé zwilling:modul_band_1213   // M10-L (06.12, mission 21 pt 4, oui de principe M3 06:00Z) : l.17071, 17347, 17353 — après MEINZWILLING (lignes disjointes)   // Mein digitaler Zwilling (05.12, arbitrage M3 13:20Z) : l.719, 6129 — après MOBILB (lignes disjointes)
 ]);
 /** Les lignes que chaque patch nomme, par fichier (la forme des docs, épinglée). */
 export const GENANNT = Object.freeze({
@@ -83,7 +84,8 @@ export const GENANNT = Object.freeze({
   MOBILB: { app: [110, 3154, 15314, 15690, 17001, 17588, 17626, 22062], entete: [], gate: [] },   // MOBIL-B (30.11) : après GESPRAECH2 (lignes disjointes)
   MEINZWILLING: { app: [719, 6129], entete: [], gate: [] },
   RECHNUNGNR: { app: [17071, 17347, 17353], entete: [], gate: [] },
-  Z1MODULBAND: { app: [80, 5683], entete: [], gate: [] },   // Z1 étape 5 (13.12) : après RECHNUNGNR   // M10-L (06.12) : après MEINZWILLING (lignes disjointes)   // Mein digitaler Zwilling (05.12) : après MOBILB (lignes disjointes)
+  Z1MODULBAND: { app: [80, 5683], entete: [], gate: [] },
+  Z1LUECKEN: { app: [225, 5697, 6130], entete: [], gate: [] },   // Z1 étapes 6 et 7 (13.12) : après Z1MODULBAND   // Z1 étape 5 (13.12) : après RECHNUNGNR   // M10-L (06.12) : après MEINZWILLING (lignes disjointes)   // Mein digitaler Zwilling (05.12) : après MOBILB (lignes disjointes)
 });
 
 /** awk 'END{print NR}' : une dernière ligne sans saut compte aussi. */

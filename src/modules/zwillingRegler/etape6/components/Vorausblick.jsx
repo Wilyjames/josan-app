@@ -1,0 +1,150 @@
+// ============================================================
+//  Z1 · ÉTAPE 6 (13.12.2026) — « VORAUSBLICK » dans la Lage (clé zwilling:ablauf_kontrolle_1213 ; AUS : rien rendu).
+//  Prévoir avec les briques qui existent : la couverture des 4 prochaines KW (bedarfsprognose) et les pièces qui expirent
+//  AVANT une Schicht déjà planifiée (ablaufVorschau). L'hôte (App.jsx, Dispo) donne `quellen()` : les données qu'il a
+//  déjà (semaines, Stammdaten, Verfügbarkeit, Anträge, titres, Verwaltung) — aucune lecture neuve. Le calcul se fait APRÈS
+//  le premier dessin (la Lage reste rapide). Une source non lue est dite « nicht gemessen », jamais lue comme zéro.
+// ============================================================
+import { useEffect, useRef, useState } from "react";
+import { tt } from "../../../../i18n.js";
+import { kontrolleAn } from "../kontrolle.js";
+import { abdeckung4Wochen, ablaufGegenPlan, NICHT_GEMESSEN } from "../vorausblick.js";
+
+export const VB_TITEL = "Vorausblick";
+const ZEIGEN = 4;
+export const NEU_MS = 5 * 60 * 1000;
+const QUELLE_TEXT = Object.freeze({ weeks: "Wochenplan", maDokumente: "Dokumente", qualis: "Nachweise", antraege: "Anträge",
+  schulungen: "Schulungen", verf: "Verfügbarkeit", stammdaten: "Stammdaten" });
+
+const CSS = `
+.z6v{display:flex;flex-direction:column;padding:0;overflow:hidden}
+.z6v .z6v-kopf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding:16px 20px;border-bottom:1px solid var(--linie-weich)}
+.z6v .z6v-kopf h3{display:flex;align-items:center;gap:10px;margin:0;font-size:1rem;font-weight:650;color:var(--tinte)}
+.z6v .z6v-ikon{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:var(--akzent-weich);color:var(--akzent-tx)}
+.z6v .z6v-meta{font-size:.78rem;color:var(--tx-muted)}
+.z6v .z6v-teil{display:flex;flex-direction:column;gap:10px;padding:16px 20px;border-top:1px solid var(--linie-weich);min-width:0}
+.z6v .z6v-teil:first-of-type{border-top:0}
+.z6v .z6v-teil>h4{margin:0;font-size:.8rem;font-weight:650;letter-spacing:.02em;color:var(--tx-body)}
+.z6v .z6v-kw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none}
+@media(min-width:720px){.z6v .z6v-kw{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.z6v .z6v-kachel{display:flex;flex-direction:column;gap:2px;min-width:0;padding:10px 12px;border:1px solid var(--linie-weich);border-radius:12px;background:var(--flaeche)}
+.z6v .z6v-kachel b{font-size:.78rem;font-weight:650;color:var(--tx-muted)}
+.z6v .z6v-kachel strong{font-size:1.25rem;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums;color:var(--tinte)}
+.z6v .z6v-kachel span{font-size:.75rem;color:var(--tx-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.z6v .z6v-kachel[data-ton=gefahr]{border-color:color-mix(in oklab,var(--st-gefahr) 35%,var(--linie-weich));background:var(--st-gefahr-fl)}
+.z6v .z6v-kachel[data-ton=gefahr] strong,.z6v .z6v-kachel[data-ton=gefahr] b{color:var(--st-gefahr)}
+.z6v .z6v-kachel[data-ton=warn]{border-color:color-mix(in oklab,var(--st-warn) 35%,var(--linie-weich));background:var(--st-warn-fl)}
+.z6v .z6v-kachel[data-ton=warn] strong,.z6v .z6v-kachel[data-ton=warn] b{color:var(--st-warn)}
+.z6v .z6v-liste{display:flex;flex-direction:column;margin:0;padding:0;list-style:none}
+.z6v .z6v-li{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;padding:10px 0;border-top:1px solid var(--linie-weich);font-size:.88rem;color:var(--tinte);min-width:0}
+.z6v .z6v-li:first-child{border-top:0;padding-top:0}
+.z6v .z6v-li>span:first-child{min-width:0;overflow-wrap:anywhere;font-weight:600}
+.z6v .z6v-li>span:last-child{font-size:.8rem;color:var(--tx-muted);font-variant-numeric:tabular-nums}
+.z6v .z6v-hinweis{margin:0;font-size:.85rem;line-height:1.45;color:var(--tx-body)}
+.z6v .z6v-hinweis[data-ton=warn]{color:var(--st-warn)}
+.z6v .z6v-ruhe{display:flex;align-items:center;gap:10px;margin:0;font-size:.88rem;color:var(--tx-body)}
+.z6v .z6v-ruhe i{flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:999px;background:var(--st-ok-fl);color:var(--st-ok);font-style:normal;font-size:.8rem}
+@media(max-width:640px){.z6v .z6v-kopf,.z6v .z6v-teil{padding-inline:16px}}
+`;
+
+const kurzTag = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || "")); return m ? `${m[3]}.${m[2]}.` : ""; };
+
+/** Le calcul pur (bancs) : `q` = ce que l'hôte donne ; les deux fabriques sont celles de l'app (injectables). */
+export function vorausblickRechnen(q, { prognose, vorschau, jetzt = new Date() }) {
+  const vw = (q && q.vw) || {};
+  let bedarf = null, abl = null;
+  try {
+    bedarf = prognose({ weeks: q && Array.isArray(q.weeks) ? q.weeks : null, sd: (q && q.sd) || null, verf: (q && q.verf) || null,
+      antraege: q && Array.isArray(q.antraege) ? q.antraege : null, schulungen: Array.isArray(vw.schulungen) ? vw.schulungen : null,
+      maDokumente: vw.maDokumente, dokumentTypen: vw.dokumentTypen, qualis: q && Array.isArray(q.qualis) ? q.qualis : null, projekte: null, jetzt });
+  } catch { bedarf = null; }
+  try {
+    abl = vorschau({ weeks: q && Array.isArray(q.weeks) ? q.weeks : null, sd: (q && q.sd) || null, maDokumente: vw.maDokumente,
+      dokumentTypen: vw.dokumentTypen, maFunktionen: vw.maFunktionen, qualis: q && Array.isArray(q.qualis) ? q.qualis : null, jetzt });
+  } catch { abl = null; }
+  return { abdeckung: abdeckung4Wochen(bedarf), ablauf: ablaufGegenPlan(abl) };
+}
+
+async function echteFabriken() {
+  const [{ bedarfsprognose }, { ablaufVorschau }] = await Promise.all([import("../../../../lib/bedarfsprognose.js"), import("../../../../lib/vorschauAblauf.js")]);
+  return { prognose: bedarfsprognose, vorschau: ablaufVorschau };
+}
+
+/** @param {{ quellen?: Function|null, start?: object|null, fabriken?: Function }} props */
+export default function Vorausblick({ quellen = null, start = null, fabriken = echteFabriken } = {}) {
+  const an = kontrolleAn();
+  const [d, setD] = useState(start);
+  // l'hôte passe une flèche neuve à chaque rendu (la Lage se repeint chaque minute) : la dernière est gardée, le calcul
+  // ne suit PAS ses changements — une fois après le premier dessin, puis toutes les 5 minutes.
+  const quelleRef = useRef(quellen);
+  quelleRef.current = quellen;
+  const hatQuelle = !!quellen;
+  useEffect(() => {
+    if (!an || !hatQuelle || start) return undefined;
+    let lebt = true;
+    const rechne = async () => {
+      try { const f = await fabriken(); const q = quelleRef.current; if (!q) return; const r = vorausblickRechnen(q(), f); if (lebt) setD(r); }
+      catch { if (lebt) setD({ fehler: true }); }
+    };
+    const t = setTimeout(rechne, 0);
+    const iv = setInterval(rechne, NEU_MS);
+    return () => { lebt = false; clearTimeout(t); clearInterval(iv); };
+  }, [an, hatQuelle, start, fabriken]);
+  if (!an || (!quellen && !start)) return null;
+
+  const ab = d && d.abdeckung;
+  const ap = d && d.ablauf;
+  const fehlend = ab && Array.isArray(ab.fehlend) ? ab.fehlend : [];
+  const defizitKw = ab && Array.isArray(ab.wochen) ? ab.wochen.filter((w) => w.defizit > 0).length : 0;
+  return (
+    <section className="sx-karte z6v" data-anker="zwilling.vorausblick" aria-labelledby="z6v-t">
+      <style>{CSS}</style>
+      <div className="z6v-kopf">
+        <h3 id="z6v-t"><span className="z6v-ikon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></svg>
+        </span>{tt(VB_TITEL)}</h3>
+        <span className="z6v-meta">{tt("Die nächsten 4 Wochen")}</span>
+      </div>
+      {!d ? <div className="z6v-teil"><p className="z6v-hinweis" role="status">{tt("Wird berechnet …")}</p></div> : null}
+      {d && d.fehler ? <div className="z6v-teil"><p className="z6v-hinweis" role="alert">{tt("Der Vorausblick konnte nicht berechnet werden.")}</p></div> : null}
+      {d && !d.fehler ? (
+        <>
+          <div className="z6v-teil" data-teil="abdeckung">
+            <h4>{tt("Abdeckung je KW")}</h4>
+            {ab.stand === NICHT_GEMESSEN ? <p className="z6v-hinweis">{tt("Nicht gemessen — der Wochenplan ist nicht geladen.")}</p> : (
+              <>
+                <ul className="z6v-kw">
+                  {ab.wochen.map((w) => (
+                    <li key={`${w.isoJahr}-${w.kw}`} className="z6v-kachel" {...(w.ton !== "ok" ? { "data-ton": w.ton } : {})} data-kw={w.kw}>
+                      <b>{tt("KW")} {w.kw}</b>
+                      <strong>{w.defizit > 0 ? `−${w.defizit}` : w.kapazitaet}</strong>
+                      <span>{w.defizit > 0 ? `${tt("fehlen")} · ${w.funktionen.slice(0, 2).map((f) => f.funktion).join(", ")}` : `${tt("verfügbar")} · ${tt("Bedarf")} ${w.bedarf}`}</span>
+                    </li>
+                  ))}
+                </ul>
+                {!ab.wochen.length ? <p className="z6v-hinweis">{tt("Kein Bedarf in den nächsten 4 Wochen geplant.")}</p> : null}
+                {fehlend.length ? <p className="z6v-hinweis" data-ton="warn">{tt("Teilweise gemessen — nicht gelesen:")} {fehlend.map((f) => tt(QUELLE_TEXT[f] || f)).join(", ")}</p> : null}
+                {!fehlend.length && ab.wochen.length && !defizitKw ? <p className="z6v-ruhe"><i aria-hidden="true">✓</i>{tt("Alle Wochen sind gedeckt.")}</p> : null}
+              </>
+            )}
+          </div>
+          <div className="z6v-teil" data-teil="ablauf">
+            <h4>{tt("Nachweise, die vor einem Einsatz ablaufen")}</h4>
+            {ap.stand === NICHT_GEMESSEN ? <p className="z6v-hinweis">{tt("Nicht gemessen — Dokumente oder Plan nicht geladen.")}</p>
+              : !ap.treffer.length ? <p className="z6v-ruhe"><i aria-hidden="true">✓</i>{tt("Kein Nachweis läuft vor einem geplanten Einsatz ab.")}</p> : (
+                <ul className="z6v-liste">
+                  {ap.treffer.slice(0, ZEIGEN).map((x) => (
+                    <li key={x.id} className="z6v-li" data-ablauf={x.id}>
+                      <span>{x.stueck || tt("Nachweis")}{x.gueltigBis ? ` · ${tt("gültig bis")} ${kurzTag(x.gueltigBis)}` : ""}</span>
+                      <span>{x.schichten} {tt(x.schichten === 1 ? "Schicht" : "Schichten")}{x.ersteTag ? ` · ${tt("ab")} ${kurzTag(x.ersteTag)}` : ""}</span>
+                    </li>
+                  ))}
+                  {ap.treffer.length > ZEIGEN ? <li className="z6v-li"><span>{tt("und")} {ap.treffer.length - ZEIGEN} {tt("weitere")}</span><span /></li> : null}
+                </ul>
+              )}
+          </div>
+        </>
+      ) : null}
+    </section>
+  );
+}
