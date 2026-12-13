@@ -180,3 +180,8 @@ Référence complète : travail/M3/PASSATION-1207.md (règles, outils, détails 
 ## 12.12 22:52Z — soll_lv 1212 : fonctions maison dans la grille
 - La grille figeait la liste des codes au chargement du module (avant les Stammdaten) : les 5 fonctions maison de prod n'avaient pas de colonne. Correctif ada55a1180 (codes lus au rendu) + banc soll-lv-hausfunktionen-1212 ; projekte 194/194 UTC+Berlin.
 - Pose staging + prod @ada55a1180 (index-DqgROrvL), smoke 0, carte inchangée, cmp paie IDENTIQUE, client_fehler_takt [].
+
+## 13.12 01:02Z — funktion:sas_infrago_1213 EN PROD, clé AN
+- 300 SAS (Schaltantragsteller) : plus de lettre « O » sûre sur le LN InfraGO (O = Sicherungs- und Aufsichtskraft) ; hors du pool 01.01 du Soll LV. FWD/FSG inchangés.
+- @449f664082 (index-BGcN0KEi) staging + prod, smoke 0, carte inchangée, cmp paie IDENTIQUE ; bancs 410 fichiers verts UTC+Berlin (2 bancs navigateur lourds du registre LN non terminés, sans rapport avec la lettre).
+- Zwilling : catalogue des décisions (1535 lignes, 82 modules) remis à la propriétaire pour attribution des profils ; concept à reconstruire dessus.
