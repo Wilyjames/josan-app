@@ -166,3 +166,13 @@ Préparation seulement : rien n'est posé ni allumé par cette session.
    - rang 27 j : `zwilling:objekt_unterkunft_1213`
 3. Clés déjà en pose 1 dont la fusion apporte du code neuf (aucune bascule de plus, l'état allumé change) : `fix:stundenkette_wahrheit_1213` (HF1 @623b81db2c ; lignes 29/31/44 pas encore fusionnées), `zwilling:modul_verhalten_1213` (F5b @22df5ce740), `zwilling:q6_konzept_1213` (HF3 @0fe73177e9, 640100-640700).
 4. En attente de leur branche (14) : `zwilling:material_klassement_1213`, `zwilling:ort_im_rang_1213`, `zwilling:material_warum_1213`, `zwilling:vorwoche_uebung_1213`, `josan:eine_skala_1213`, `zwilling:q3_konzept_1213`, `zwilling:material_objekt_1213`, `zwilling:impakt_mehr_1213`, `zwilling:fristen_portee_1213`, `zwilling:verteilung_sofort_1213`, `zwilling:warum_erstes_1213`, `zwilling:regler_eine_seite_1213`, `zwilling:material_lehren_1213`, `zwilling:q5_t7_1213`.
+5. Migrations attendues des branches pas encore fusionnées (numéros fixés par Z1, 14:42), à poser après les 50 ci-dessus, dans l'ordre des noms :
+   - `20261213640700` : HF3 le REND au texte fusionné (aucun changement par rapport à la fusion) ;
+   - `20261213640800` : HF3, ligne 159 (simulation d'un événement N3) ;
+   - `20261213691000` : HF4, `zwilling:verteilung_sofort_1213` (ligne 185) ;
+   - `20261213627100` : t7, `zwilling:q5_t7_1213` — numéro antérieur, déjà fixé avant la règle ; à poser avec sa branche ;
+   - `20261213730000` : N4, `zwilling:material_objekt_1213` (ligne 189) ;
+   - `20261213730200` : t2, ligne 80 « par qui, quand » (ex-628000) ;
+   - `20261213730300` : HF3, correction de 166 (annehmen sur le corps de t7 627100) ;
+   - `20261213730400` : HF3, reste de 166 (ablauf_ausfall, fahrgemeinschaft, neue Baustelle) ;
+   - `20261213730500` : HF1, ligne 11 (700000 est pris par F2b).
