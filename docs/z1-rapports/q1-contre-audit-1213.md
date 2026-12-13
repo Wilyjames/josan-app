@@ -162,3 +162,7 @@ leitstand-premium, d1-premium, hotfix-kette, q2/q6-konzept, katalog-ueberall, de
 Deux rouges **antérieurs et étrangers à ce lot** (aucun fichier touché ici) : `design.schrift-einheitlich` (`fontSize:12` dans
 `modules/diagnose/components/ClientFehlerTafel.jsx`) et `m2-t12/t12-etat-cible` (17 gardes `read_from` des migrations 1213 —
 dont `fix:nur_hauptprofil_1213` de 121300 — absentes de `docs/schalter/ETAT-CIBLE.json`) : signalés, non touchés (fichier partagé).
+
+Captures relues (#33, bloc « Bilanz schließt den Kreis », clé AN, données inventées : Nachtrag nötig / Hält / Noch nicht gemessen) :
+`docs/z1-rapports/captures-q1/bilanz-{390,1440,2560}{,-dunkel}.png` — scène `src/modules/zwillingRegler/__tests__/browser/q1-bilanz.html`
+(?dark=1, ?leer=1, ?aus=1). Aucun débordement horizontal aux trois largeurs, aucune erreur de console.
