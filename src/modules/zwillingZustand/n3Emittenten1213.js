@@ -14,7 +14,7 @@
 // ============================================================
 import { useEffect } from "react";
 import { readFromKarte } from "../../lib/schalterKarte.js";
-import { kurzHash, ereignisEinmal } from "./assistenten.js";
+import { kurzHash, ereignisEinmal } from "./assistenten.js";   import { projektKette } from "./objektSchluessel1213.js";   // Z1 N3 339 (2) : « projekt:<id> », la clé t7
 
 export const EMIT_SCHALTER = "n3:q2_reste_1213";
 export const n3EmitAn = () => { try { return readFromKarte()[EMIT_SCHALTER] === "an"; } catch { return false; } };
@@ -33,7 +33,7 @@ const tag = (v) => (/^\d{4}-\d{2}-\d{2}/.test(txt(v)) ? txt(v).slice(0, 10) : nu
 /** Un projet créé → neuer_auftrag (la référence : le hachage de son id). null : rien à émettre. */
 export function projektEreignis(p) {
   if (!p || p.schonVorhanden || !txt(p.id)) return null;
-  return { art: "neuer_auftrag", objektArt: "projekt", objektRef: kurzHash(`projekt|${txt(p.id)}`), titel: EMIT_TITEL.neuer_auftrag };
+  return { art: "neuer_auftrag", objektArt: "projekt", objektRef: kurzHash(projektKette(txt(p.id)) || `projekt|${txt(p.id)}`), titel: EMIT_TITEL.neuer_auftrag };
 }
 
 /** Une Baustelle archivée → baustellenende (le hachage de son nom normalisé : le nom ne part pas). */

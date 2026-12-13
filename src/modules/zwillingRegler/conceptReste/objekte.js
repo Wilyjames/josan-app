@@ -23,6 +23,9 @@ export const REGEL_OBJEKT = Object.freeze({
 export function objektFuerFakt(e) {
   const art = e && (REGEL_OBJEKT[e.regel] || (materialObjektAn() ? MATERIAL_REGEL_OBJEKT[e.regel] : null));
   const name = e && Array.isArray(e.objekte) && e.objekte[0] ? String(e.objekte[0]) : "";
+  const fz = art === "fahrzeug" && objektSchluesselAn() ? fahrzeugKette(fahrzeugIdAusFakt(e)) : "";   // Z1 N3 339 (2) : AN → « fahrzeug-id:<id> » (t7)
+  if (fz) return { objekt_art: "fahrzeug", objekt_ref: kurzHash(fz) };
   if (art && name) return { objekt_art: art, objekt_ref: kurzHash(`${art}:${name}`) };
   return { objekt_art: e && e.sid ? "schicht" : e && e.baustelle ? "baustelle" : null, objekt_ref: (e && e.sid) || null };
 }
+import { objektSchluesselAn, fahrzeugKette, fahrzeugIdAusFakt } from "../../zwillingZustand/objektSchluessel1213.js";   // Z1 N3 (13.12) ligne 339 (2) — AUS : la clé d'hier

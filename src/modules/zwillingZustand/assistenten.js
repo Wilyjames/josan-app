@@ -314,7 +314,7 @@ export function notationKonstate(quelle) {
 export function projektierungKonstate(gesamt) {
   if (!gesamt || !Array.isArray(gesamt.schichten)) return null;
   return gesamt.schichten.filter((s) => s && s.schluessel && (s.stand === "abweichung" || s.stand === "nicht_besetzt")).map((s) => {
-    const ref = kurzHash(s.schluessel);
+    const ref = kurzHash((objektSchluesselAn() && schichtKetteAusSchluessel(s.schluessel)) || s.schluessel);   // Z1 N3 339 (2) : AN → « schicht:semaine|bloc|jour » (t7)
     const fehlt = (Array.isArray(s.rollen) ? s.rollen : []).reduce((n, r) => n + (Number(r && r.fehlt) || 0), 0);
     return {
       id: `schicht:${ref}`, regel: "besetzung_abweichung", objekt_art: "schicht", objekt_ref: ref, katalog_id: "c9b1068d9e",
@@ -356,3 +356,4 @@ export function sinnAbgleichen(name, bauen, quelle) {
   if (!Array.isArray(konstate)) return null;
   return assistentAbgleichen(name, konstate, { an: sinneAn });
 }
+import { objektSchluesselAn, schichtKetteAusSchluessel } from "./objektSchluessel1213.js";   // Z1 N3 (13.12) ligne 339 (2) — AUS : la clé d'hier
