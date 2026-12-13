@@ -22,7 +22,7 @@ import { katalogProfileFuerRegel } from "../stand.js";
 import { ketteVoll, verlusteJeGlied, anteileAusHistorie, sollJeGliederVoll, profilSollAusGesamt } from "./kette.js";
 import { ausnahmen, zustandKacheln, ZEITRAEUME, zeitraumFenster } from "./ausnahmen.js";
 import { leitstandPorten, refusText, useLeitstandDaten } from "./laden.js";
-import { leitstandAn } from "./schalter.js"; import WocheNachspielen from "../q2/WocheNachspielen.jsx"; import { freiZeitraum } from "../q2/wocheNachspielen.js"; import { q2An } from "../q2/schalter.js"; import { hauptursache, hauptursacheText } from "../q2/hauptursache.js";   // Z1 Q2 ligne 80 (AUS : rien) · Z1 Q2 ligne 63 (AUS : rien)
+import { leitstandAn } from "./schalter.js"; import WocheNachspielen from "../q2/WocheNachspielen.jsx"; import { freiZeitraum } from "../q2/wocheNachspielen.js"; import { q2An } from "../q2/schalter.js"; import { hauptursache, hauptursacheText } from "../q2/hauptursache.js"; import { sollDatum, sollDatumText } from "../q2/sollDatum.js";   // Z1 Q2 ligne 80 (AUS : rien) · Z1 Q2 ligne 63 (AUS : rien)
 import { premiumUeberallAn } from "../premium/schalter.js"; import LeitstandPremium from "../premium/LeitstandPremium.jsx";   // Z1 D1 (13.12)
 
 export const LS_TITEL = "Leitstand";
@@ -245,7 +245,7 @@ export function LeitstandAnsicht({ daten, faelle = [], heute, jetzt = new Date()
           {selSoll && sel.nr > 1 ? (
             <>
               <h4>{tt("Soll")}</h4>
-              <p>{pz(selSoll.wert)} {tt("der beauftragten Stunden")} · {tt(SOLL_QUELLEN.find((q) => q.key === selSoll.quelle).label)}
+              <p>{pz(selSoll.wert)} {tt("der beauftragten Stunden")} · {tt(SOLL_QUELLEN.find((q) => q.key === selSoll.quelle).label)}{q2An() ? <span data-zwilling="zwilling.leitstand.soll-datum"> · {sollDatumText(sollDatum(selSoll, { zeilen: daten && daten.historie ? daten.historie.zeilen : [], nr: sel.nr }), tt)}</span> : null}
                 {selSoll.erreichbar != null ? ` · ${tt("erreichbar")}: ${pz(selSoll.erreichbar)}` : ` · ${tt("erreichbar: noch zu wenig Verlauf")}`}</p>
               {selSoll.nieErreicht ? <p className="zlv-hinweis">{tt("In den letzten Wochen nie erreicht — Soll prüfen oder die Ursache beheben.")}</p> : null}{q2An() && selSoll.nieErreicht ? <p className="zlv-hinweis" data-zwilling="zwilling.leitstand.hauptursache">{hauptursacheText(hauptursache(selSoll, verl), { fmt, tt })}</p> : null}
               {selSoll.vorschlag != null ? <p className="zlv-hinweis" data-ton="info">{tt("Vier Wochen gehalten — Vorschlag: enger stellen auf")} {pz(selSoll.vorschlag)}.</p> : null}

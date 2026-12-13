@@ -19,7 +19,7 @@ import { FRISTEN_KATALOG, fristGefunden } from "./fristenWirken.js";
 import { anteileAusHistorie, sollJeGliederVoll, ketteVoll } from "./kette.js";
 import { useLeitstandDaten } from "./laden.js";
 import { SIM_ARTEN, simulieren, vorschauZeilen, vergleichen } from "./simulator.js";
-import { zeitraumFenster } from "./ausnahmen.js";
+import { zeitraumFenster } from "./ausnahmen.js"; import { q2An } from "../q2/schalter.js"; import { sollDatum, sollDatumText } from "../q2/sollDatum.js";
 
 const pz = (a) => (a == null ? "—" : `${new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 }).format(a * 100)} %`);
 const zahl = (x) => (x == null ? "—" : new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 }).format(x));
@@ -137,7 +137,7 @@ export function GliederTab({ daten, lesen = null, zuFrist = () => {} }) {
               <div className="zrg-oben"><span className="zrg-marke" data-ton="info">{g.nr}. {tt(g.label)}</span><span className="zrg-meta">{tt(profilName(g.profil))} · {tt(g.modul)}</span>
                 {s && s.nieErreicht ? <span className="zrg-marke" data-ton="warn">{tt("nie erreicht")}</span> : null}{s && s.vorschlag != null ? <span className="zrg-marke" data-ton="ok">{tt("enger möglich")}</span> : null}</div>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(3,minmax(0,1fr))", gap: "var(--tbd-s2)", margin: "var(--tbd-s2) 0" }} data-kennzahlen="">
-                {[["Ist", w.length ? pz(w[w.length - 1]) : "—", "letzte Woche"], ["Soll", s ? pz(s.wert) : "—", s ? QK[s.quelle] : ""], ["Erreichbar", s && s.erreichbar != null ? pz(s.erreichbar) : "—", s && s.erreichbar != null ? "Historie" : "zu wenig Verlauf"]].map(([t, v, u]) => (
+                {[["Ist", w.length ? pz(w[w.length - 1]) : "—", "letzte Woche"], ["Soll", s ? pz(s.wert) : "—", s ? (q2An() ? `${tt(QK[s.quelle])} · ${sollDatumText(sollDatum(s, { zeilen: ls && ls.historie ? ls.historie.zeilen : [], nr: g.nr }), tt)}` : QK[s.quelle]) : ""], ["Erreichbar", s && s.erreichbar != null ? pz(s.erreichbar) : "—", s && s.erreichbar != null ? "Historie" : "zu wenig Verlauf"]].map(([t, v, u]) => (
                   <div key={t} style={{ minWidth: 0, padding: "var(--tbd-s2) var(--tbd-s3)", border: "1px solid var(--tbd-line-weich)", borderRadius: "var(--tbd-r)", background: "var(--tbd-bg)" }}>
                     <div style={{ fontSize: "var(--tbd-t-xs)", fontWeight: 650, color: "var(--tbd-muted)" }}>{tt(t)}</div>
                     <div style={{ fontSize: "var(--tbd-t-lg)", fontWeight: 700, color: "var(--tbd-ink)", fontVariantNumeric: "tabular-nums" }}>{v}</div>
