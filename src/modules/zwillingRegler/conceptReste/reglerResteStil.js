@@ -37,10 +37,10 @@ export const ZRR_CSS = `
 .zrr-ziele{display:flex;flex-direction:column;gap:var(--tbd-s3);min-width:0;container-type:inline-size;container-name:zrz}
 .zrr-ziele h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px var(--tbd-s3);margin:0;font-size:var(--tbd-t-lg);font-weight:750;color:var(--tbd-ink)}
 .zrr-ziele h3 small{font-size:var(--tbd-t-xs);font-weight:500;color:var(--tbd-muted)}
-.zrr-ziele ul{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--tbd-s3);margin:0;padding:0;list-style:none}
-@container zrz (min-width:700px){.zrr-ziele ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@container zrz (min-width:1100px){.zrr-ziele ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@container zrz (min-width:1600px){.zrr-ziele ul{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.zrr-ziele li{display:flex;flex-direction:column;gap:6px;min-width:0;padding:var(--tbd-s3) var(--tbd-s4);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-l);background:var(--tbd-card)}
-.zrr-ziele li>b{font-size:var(--tbd-t-md);font-weight:700;color:var(--tbd-ink)}
+.zrr-ziele>ul{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--tbd-s3);margin:0;padding:0;list-style:none}
+@container zrz (min-width:700px){.zrr-ziele>ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container zrz (min-width:1100px){.zrr-ziele>ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container zrz (min-width:1600px){.zrr-ziele>ul{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.zrr-ziele>ul>li{display:flex;flex-direction:column;gap:6px;min-width:0;padding:var(--tbd-s3) var(--tbd-s4);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-l);background:var(--tbd-card)}
+.zrr-ziele>ul>li>b{font-size:var(--tbd-t-md);font-weight:700;color:var(--tbd-ink)}.zrr-ziele .zrz-herkunft{display:none}.zrr-ziele .zrz-liste{gap:0}.zrr-ziele .zrz-liste>li{padding:var(--tbd-s2) 0;border-top:1px solid var(--tbd-line-weich)}.zrr-ziele .zrz-liste>li:first-child{border-top:0}.zrr-ziele .zrz-liste>li>span{font-weight:600}.zrr-ziele .zrz-liste>li[data-messbar=nein]>span{font-weight:500}.zrr-ziele .zrz-liste>li[data-messbar=nein]>small{font-style:italic}
 `;
