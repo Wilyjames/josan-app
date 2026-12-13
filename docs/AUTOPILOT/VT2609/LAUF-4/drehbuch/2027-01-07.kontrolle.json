@@ -1119,7 +1119,7 @@
     "anker": [
      "pm-aushang-suivi"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:386 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.loeschen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › ✕ Löschen »"
+    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:391 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.loeschen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › ✕ Löschen »"
    },
    "funktion": [
     "BE|projektmanager|pm-aushang-suivi",

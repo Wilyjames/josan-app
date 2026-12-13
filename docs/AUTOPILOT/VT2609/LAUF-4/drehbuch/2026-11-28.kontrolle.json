@@ -536,7 +536,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:conf2",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/bestaetigung/repository.js:541"
+      "clefQuelle": "src/modules/bestaetigung/repository.js:556"
      },
      {
       "was": "état final",
@@ -573,7 +573,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:conf2",
-      "clefQuelle": "src/modules/bestaetigung/repository.js:541"
+      "clefQuelle": "src/modules/bestaetigung/repository.js:556"
      },
      "endzustand": "les deux décalages sont appliqués l'un après l'autre sur l'état frais (blocs à partir de 3, puis à partir de 5) ; sSeriell relit conf2 avant de rejouer la seconde mutation"
     }
@@ -20891,7 +20891,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:notation",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/notation/repository.js:572"
+      "clefQuelle": "src/modules/notation/repository.js:600"
      },
      {
       "was": "état final",
@@ -20928,7 +20928,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:notation",
-      "clefQuelle": "src/modules/notation/repository.js:572"
+      "clefQuelle": "src/modules/notation/repository.js:600"
      },
      "endzustand": "la proposition porte la dernière décision (abgelehnt) ; le point posé par la première est retiré par bewertungZuruecknehmen avant d'écrire la seconde ; deux lignes notenvorschlag_entschieden (offen > angenommen, angenommen > abgelehnt)"
     }
@@ -21601,7 +21601,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:notation",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/notation/repository.js:922"
+      "clefQuelle": "src/modules/notation/repository.js:950"
      },
      {
       "was": "état final",
@@ -21638,7 +21638,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:notation",
-      "clefQuelle": "src/modules/notation/repository.js:922"
+      "clefQuelle": "src/modules/notation/repository.js:950"
      },
      "endzustand": "la décision du second onglet (kein_verschulden) est la dernière ; le malus posé par la première est retiré de bewertungEreignisse ; deux lignes schuldfrage_entschieden (offen > verschuldet, verschuldet > kein_verschulden)"
     }
@@ -21933,7 +21933,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:notation",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/notation/repository.js:759"
+      "clefQuelle": "src/modules/notation/repository.js:787"
      },
      {
       "was": "état final",
@@ -21970,7 +21970,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:notation",
-      "clefQuelle": "src/modules/notation/repository.js:759"
+      "clefQuelle": "src/modules/notation/repository.js:787"
      },
      "endzustand": "les réponses de m01 et de m02 sont dans antworten, rien n'est perdu ; la Stellungnahme passe à « erledigt » quand les deux ont répondu ; deux lignes stellungnahme_beantwortet"
     }
@@ -22283,7 +22283,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:notation",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/notation/repository.js:635"
+      "clefQuelle": "src/modules/notation/repository.js:663"
      },
      {
       "was": "état final",
@@ -22320,7 +22320,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:notation",
-      "clefQuelle": "src/modules/notation/repository.js:635"
+      "clefQuelle": "src/modules/notation/repository.js:663"
      },
      "endzustand": "les deux affaires (B05 et B02) sont dans stellungnahmen, rien n'est perdu ; deux lignes stellungnahme_erstellt"
     }
@@ -22614,7 +22614,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:notation",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/notation/repository.js:858"
+      "clefQuelle": "src/modules/notation/repository.js:886"
      },
      {
       "was": "état final",
@@ -22651,7 +22651,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:notation",
-      "clefQuelle": "src/modules/notation/repository.js:858"
+      "clefQuelle": "src/modules/notation/repository.js:886"
      },
      "endzustand": "le dernier statut écrit gagne (« offen », erledigtAm remis à null) ; deux lignes stellungnahme_status_geaendert (offen > erledigt, erledigt > offen), rien d'autre n'est perdu"
     }
@@ -37478,7 +37478,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:conf2",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/bestaetigung/repository.js:595"
+      "clefQuelle": "src/modules/bestaetigung/repository.js:610"
      },
      {
       "was": "état final",
@@ -37515,7 +37515,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:conf2",
-      "clefQuelle": "src/modules/bestaetigung/repository.js:595"
+      "clefQuelle": "src/modules/bestaetigung/repository.js:610"
      },
      "endzustand": "les deux rangées sont effacées de conf2 (Kasten 2 et Kasten 3) ; la seconde mutation, rejouée sur l'état frais, relit conf2 avant de réécrire"
     }
@@ -49769,7 +49769,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:notation",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/notation/repository.js:1022"
+      "clefQuelle": "src/modules/notation/repository.js:1050"
      },
      {
       "was": "état final",
@@ -49808,7 +49808,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:notation",
-      "clefQuelle": "src/modules/notation/repository.js:1022"
+      "clefQuelle": "src/modules/notation/repository.js:1050"
      },
      "endzustand": "le point est retiré une seule fois ; la seconde écriture, rejouée sur l'état frais, ne le trouve plus et refuse"
     }
@@ -50555,7 +50555,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:notation",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/notation/repository.js:1064"
+      "clefQuelle": "src/modules/notation/repository.js:1092"
      },
      {
       "was": "état final",
@@ -50592,7 +50592,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:notation",
-      "clefQuelle": "src/modules/notation/repository.js:1064"
+      "clefQuelle": "src/modules/notation/repository.js:1092"
      },
      "endzustand": "l'affaire est supprimée une seule fois ; la seconde écriture, rejouée sur l'état frais, ne trouve plus l'affaire et rend { id } sans écrire"
     }
