@@ -144,3 +144,198 @@ Les 6 rouges de classes Zwilling relevés au premier passage sont tombés avec l
 - Commits sur `z1/rouge-t6-1213`, tous signés Z1 sauf le merge adaef0f685 (déjà signalé).
 
 Aucun fichier de paie, aucun App.jsx, aucune clé, aucun écran touchés.
+
+---
+
+# Q7b — Contre-audit sécurité des migrations du 13.12 arrivées après Q7
+
+Branche `z1/rouge-t6-1213`, fusionnée avec `z1/zwilling-fusion-1213` @095a96c556 (merge signé Z1).
+Banc : `src/__tests__/q7-securite-1213/q7b-migrationen-1213-pglite.test.js`, sur le même monde PGlite que Q7 (18 comptes).
+
+## Périmètre
+
+Les huit migrations demandées : 20261213120000 (alle_sinne), 121300 (nur_hauptprofil, Träger), 121310 (classes des Träger), 140000 (leitstand_voll), 153000 (josan_voll_messung), 170000 (concept_reste), 600400 (client_fehler_meldung), 610000 (nur_hauptprofil_ueberall).
+
+Le banc inclut **d'office** toute migration `2026121363xxxx` (MESURE) et `2026121364xxxx` (HF3) dès qu'elle arrive dans le dépôt. **Aucune n'y était au moment de l'audit** : la branche `z1/mesure-1213` n'existe pas encore sur le dépôt, et je n'ai trouvé aucune migration HF3 du jour.
+
+## Verdicts
+
+| contrôle | résultat |
+|---|---|
+| Fonctions SECURITY DEFINER de ces migrations : search_path | toutes à `''` (vide), **sauf** `client_fehler_zaehlen` et `client_fehler_meldungen` (600400), en `public, pg_temp` → **corrigé** (20261213650000) |
+| Exécutables par anon ou par PUBLIC | aucune |
+| Exécutables par authenticated → garde de l'appelant | toutes : `zwilling_*_garde`, `zwilling_konto_profile`, `zwilling_darf_regeln`, `zwilling_regler_leitung`, `authorize('config.write')`, `auth.uid()` |
+| Lecture de paie individuelle ou de santé | aucune table de paie ni de santé lue ; `app_state` lu seulement sur `state:ketten` et `state:koordination` |
+| Tables neuves (`zwilling_profil_traeger`, `…_verlauf`, `zwilling_kette_woche`, `zwilling_autonomie_beleg`, `zwilling_josan_ja`, `zwilling_eine_hand_spur`) | RLS armée, aucune policy, aucun droit direct : accès par RPC seulement |
+| Inverses | tous présents ; aucun `delete`, `truncate` ni `drop table` |
+
+**Matrice exécutée, les 11 clés du jour allumées** (23 RPC × 18 comptes) :
+- MA1, MA2 et le compte sans profil reçoivent 42501 partout. Deux exceptions sont voulues, et refusent toujours une entrée vide :
+  - `client_fehler_zaehlen`, ouvert à tout compte connecté ;
+  - `zwilling_josan_ja_messen`, ouvert au Mitarbeiter pour deux lignes Josan seulement.
+- Fonctions de la Leitung (`zwilling_dossier_lesen`, `zwilling_regler_titulare`, `zwilling_profil_traeger_setzen`, `zwilling_leitstand_soll_setzen`, `client_fehler_meldungen`) : seuls master et chefin passent ; les 13 autres profils reçoivent 42501.
+- Les autres fonctions sont ouvertes au bureau entier, comme le dit leur garde.
+- Aucun refus brut : chaque refus est un code SQLSTATE.
+
+**client_fehler (600400) : aucune donnée personnelle ne passe-t-elle ?**
+- Prouvé de bout en bout. Un message de refus contenant un e-mail, un texte cité, un montant et un nom inventé est enregistré sous la forme « Keine Berechtigung für … abgelehnt » : sans e-mail, sans texte cité, sans nombre, sans « € », sans le nom.
+- La lecture des messages reste à master et chefin.
+- Risque résiduel (faible, non corrigé) : la liste blanche reprend les mots du code (allemand et français). Aucun des noms de famille ou prénoms allemands les plus courants n'y figure ; mesuré dans le bac à sable, sans aucun nom écrit dans le dépôt. Seuls passent des noms communs du vocabulaire (Kunde, Stamm, Wetter…), rarement des noms de famille et jamais accompagnés d'un identifiant.
+
+## Correction
+
+`supabase/migrations/20261213650000_q7b_client_fehler_search_path.sql` : `alter function … set search_path = ''` pour `client_fehler_zaehlen(jsonb)` et `client_fehler_meldungen(int)`.
+- Leurs corps nomment déjà chaque objet par son schéma : rien d'autre ne change (corps, droits, entrée, sortie).
+- Inverse : `supabase/rollback/20261213650000_q7b_client_fehler_search_path_inverse.sql` (rend `public, pg_temp`, n'efface rien).
+- Le banc rejoue l'inverse et voit le retour en arrière (il mord), puis réapplique la migration.
+
+## Reste (signalé, non corrigé)
+
+1. **`zwilling_kette_woche_schreiben` (140000)** : tout compte du bureau peut écrire le premier, une seule fois, les heures d'une semaine close (de 0 à 100000). C'est la conception écrite (« le premier compte du bureau qui ouvre le Leitstand »). Mais ces heures nourrissent le Soll : un compte pourrait fausser l'historique. C'est un risque d'**intégrité**, pas de confidentialité. Pour le fermer, il faudrait que le serveur calcule lui-même la semaine, ou réserver l'écriture à la Leitung. Décision à Z1.
+2. **`zwilling_autonomie_melden` et `zwilling_eine_hand_messen`** : ouverts au bureau entier, ils écrivent des mesures (une par fait, clé unique). Même nature, intégrité seulement.
+
+## Bancs Q7b
+
+- `q7b-migrationen-1213-pglite` : 13/13 en UTC et en Europe/Berlin.
+- Voisins (76 fichiers : q7*, vertretung, client_fehler, zwilling 1213, migrations-scanner, notifications) : 76/76 fichiers, 732/732 tests verts dans **les deux** fuseaux.
+
+## Q7b-2 — les écritures de mesure : le serveur ou la Leitung (20261213650100)
+
+Décision de Z1 sur le reste n° 1 et 2 : à fermer.
+
+**Avant** (banc ①, monde sans 650100) : `teamleiter`, compte du bureau hors Leitung, écrit les trois mesures :
+- `zwilling_kette_woche_schreiben` : les heures d'une semaine close ;
+- `zwilling_autonomie_melden` : une pièce d'autonomie ;
+- `zwilling_eine_hand_messen` : une étape de Kette.
+
+**Correctif** `supabase/migrations/20261213650100_q7b_messung_nur_server_leitung.sql` :
+- `zwilling_messung_hand()` est la garde (SECURITY DEFINER, search_path vide, service_role seulement) :
+  - le **serveur** passe : un jeton service_role, ou aucun jeton hors de PostgREST (job, fonction interne) ; il écrit avec `von` = null ;
+  - la **Leitung** passe : chefin ou master, avec son uid ;
+  - tout autre appelant reçoit 42501.
+- Les trois fonctions gardent leur signature, leur entrée, leur sortie et leurs clés (éteintes : 55000, comme hier). Seule la garde change.
+- Une semaine close ne se réécrit qu'avec trace :
+  - `zwilling_kette_woche_schreiben` reste « écrite une fois » et n'écrase jamais, même pour la Leitung ;
+  - la seule voie de réécriture est `zwilling_kette_woche_korrigieren(montag, glieder, grund)` : serveur ou Leitung, raison obligatoire (3 à 300 caractères), semaine close des 12 dernières semaines ;
+  - chaque changement laisse une ligne dans `zwilling_kette_woche_verlauf` (qui, quand, avant, après, raison). Une valeur identique ne laisse aucune ligne ;
+  - la table de trace : RLS, aucune policy, aucun droit direct, classe `betrieb`.
+- Inverse `supabase/rollback/20261213650100_q7b_messung_nur_server_leitung_inverse.sql` :
+  - il rend mot pour mot les corps de 140000 et 120000 ;
+  - il retire l'exécution de la correction et de la garde, sans supprimer de fonction ;
+  - la trace et ses lignes **restent**.
+
+**Banc** `src/__tests__/q7-securite-1213/q7b-messung-nur-server-leitung-pglite.test.js` (10 tests) :
+- ① le trou est reproduit sans la migration ;
+- ② matrice 18 comptes à arguments valides : master et chefin écrivent ; les 16 autres comptes reçoivent 42501 et n'écrivent rien. Le serveur écrit, avec ou sans jeton. Clé éteinte : 55000 ;
+- ③ « écrite une fois », puis la correction tracée (avant, après, qui, raison ; le serveur y laisse `von` null) ;
+- ④ chemin normal : les portes de l'écran (`leitstandPorten`, `eineHandMessen`) écrivent pour la Leitung. Pour un compte hors Leitung, le refus est avalé (`{fehler, code: "42501"}` ou null) : aucune exception, le geste n'est jamais bloqué, et la lecture du Leitstand reste au bureau entier ;
+- ⑤ l'inverse rejoué rouvre les trois écritures, et la trace reste.
+
+Le banc q7b ① et ② inclut 650100 ; les quatre fonctions sont classées « Leitung seulement ».
+
+**Effet pour l'exploitation (à savoir)** : l'historique hebdomadaire n'est plus écrit par « le premier compte du bureau qui ouvre le Leitstand », mais par la première ouverture d'une chefin ou d'un master, ou par un job serveur. Il n'existe aucun job aujourd'hui, et je n'en ai pas créé. De même, les mesures d'autonomie et d'« eine Hand » ne comptent plus que les gestes de la Leitung ou du serveur.
+
+**Bancs Q7b-2** (81 fichiers : voisins Q7b et tous les bancs qui touchent ces trois écritures) :
+- 1er passage : 79/81 en UTC comme en Berlin. Rouges : `leitstand-voll-1213` ③④⑤ et `alle-sinne-1213` ①④⑥. Ils figeaient l'écriture par einsatzleiter ; ④ et ⑥ étaient rouges en cascade, puisque rien n'avait été écrit avant.
+- Correction : l'écrivain devient chefin, et chaque banc vérifie en plus qu'einsatzleiter reçoit 42501. Aucune assertion n'est retirée.
+- Après correction : les 2 fichiers passent, 19/19 tests dans les deux fuseaux. Les 79 autres étaient verts et n'ont pas changé.
+
+---
+
+# Q7c — Fonctions SECURITY DEFINER des branches MESURE, HF2, HF5 (et N1 à venir)
+
+Banc : `src/__tests__/q7-securite-1213/q7c-branches-1213-pglite.test.js` (11 tests). Il prend d'office toute migration `202612136[234678]xxxx` présente.
+- Joué sur ma branche (branches absentes) : il vérifie que les corrections conditionnelles n'ont rien créé.
+- Joué sur un arbre de travail = ma branche + les migrations de MESURE @c6c82792fd, HF2 @62dc952f76 et HF5 @3242832968 : 11/11 en UTC et en Berlin.
+- Sans mes deux corrections, 7 tests sont rouges : le banc mord.
+
+## Verdict par branche
+
+| branche | migrations | droit de l'appelant | search_path | public / anon | paie / santé |
+|---|---|---|---|---|---|
+| MESURE c6c82792fd | 630000…630900 | ✔ `zwilling_messung_darf` : Träger résolu du profil, clé allumée ; sources réservées à service_role | ✔ vide | ✔ retirée | voir ① et ② |
+| HF2 62dc952f76 (et MESURE, fichiers identiques) | 670000, 670100 | ✔ | ✘ `public, pg_temp` → corrigé par 720000 | ✔ | — |
+| HF5 3242832968 | 680000 | ✔ `konten_hotfix_garde` : disposition active et droit `sonder.mitarbeiter_einladen` | ✘ `public, pg_temp` (4 fonctions) → corrigé par 720000 | ✔ | — |
+| N1 620100 | pas encore dans le dépôt | — | — | — | — |
+
+① **`zwilling_messung_q_schaden` (630300, Fuhrpark) lisait le Verbandbuch** (`public.arbeitsunfaelle`, donnée de santé au sens de l'art. 9 RGPD). Le Fuhrpark voyait chaque déclaration non traitée et sa date (identifiant haché, sans nom ni détail médical).
+- Or le registre n'est ouvert qu'au droit `lesen.verbandbuch` (Verwaltung, Lohn, GF, Administrator), que le Fuhrpark n'a pas. Recoupée avec le planning, la date suffit à désigner la personne.
+- **Corrigé par 20261213650200** : la part Arbeitsunfall ne compte que si l'appelant porte `lesen.verbandbuch` ; la part Schaden/Panne ne change pas.
+- Banc exécuté : le Träger du Fuhrpark voit son Schaden et aucun cas Arbeitsunfall. Avec le droit accordé dans le banc, la part revient (base + 1).
+
+② **`zwilling_messung_an()`** était exécutable par authenticated sans garde (elle dit seulement si la clé est allumée). Aucun écran ne l'appelle, et les autres interrupteurs du jour sont réservés au serveur. **Corrigé par 650200** : droit retiré à authenticated.
+
+**Les autres lectures sensibles de MESURE**, lues et jugées acceptables :
+- 630200 AU (Lohn seulement) : faits d'absence ; ni nom, ni motif, ni diagnostic ; le Lohn suit déjà les AU manquantes.
+- 630310 Arbeitsunfall (Verwaltung, qui tient le Verbandbuch) : nombre et date seulement.
+- 630320 QM : les Nichtkonformitäten, rien de médical.
+- 630900 Vorschuss (chefin et Lohn seulement) : type, statut et date ; jamais le montant ni la personne.
+- Clés lues : antraege, fahrgemeinschaften, fuhrpark, material, nichtkonformitaeten, projekte, sonstige_antraege, unterkunft, unterkunft_vertraege. Aucune clé de paie.
+- Tables neuves `zwilling_messung_beginn` et `zwilling_messung_geste` : RLS, aucun droit direct.
+- Matrice 18 comptes : MA1, MA2 et le compte sans profil reçoivent 42501 partout. Seule exception, voulue : `eigene_meldungs_kanaele`, qui rend les canaux de l'appelant lui-même et que la policy des cloches appelle pour tout compte.
+
+## Corrections
+
+- `20261213650200_q7c_messung_haerten.sql` : ① et ②. Conditionnelle : rien n'est fait si MESURE est absente.
+- `20261213720000_q7c_search_path_hf2_hf5.sql` : `alter function … set search_path = ''` pour `glocke_empfaenger(text)`, `eigene_meldungs_kanaele()`, `konten_hotfix_akte_von(uuid)`, `konten_hotfix_garde()`, `konto_akte_verknuepfen(uuid, text)` et `konto_zweitkonto_deaktivieren(uuid)`. Leurs corps nomment déjà chaque objet par son schéma. Conditionnelle.
+  - **Numéro 720000 et non 6501xx, exprès** : rejoué dans l'ordre, un 6501xx passerait avant 670000 et 680000, dont le `create or replace` remettrait `public, pg_temp`.
+  - Autre voie, à ton choix : corriger la ligne `set search_path` dans 670000, 670100 et 680000 avant leur fusion. 720000 deviendrait alors sans objet, mais resterait sans effet.
+- Les deux inverses rendent l'état des branches et n'effacent rien.
+
+## Bancs des branches avec mes corrections (arbres de travail, sans rien pousser chez elles)
+
+- MESURE : `messung-alles-1213-pglite` 24/24 (UTC et Berlin).
+- HF2 @62dc952f76 : `hotfix-profil-1213-pglite` et `-transversal-pglite` 39/39.
+- HF5 : `konten-hotfix-1213-pglite` 18/18 (UTC et Berlin).
+- **Signalé, indépendant de mes corrections** : sur MESURE @c6c82792fd, `hotfix-profil-1213-pglite` ne monte pas son monde (« 630000 : function zwilling_verteil_profile(uuid) does not exist », 22 tests non joués). C'est déjà le cas sans mes fichiers : son monde ne joue pas 121300 avant 630000.
+
+## Bancs Q7c sur ma branche
+
+82 fichiers (voisins Q7b/Q7b-2, q7c, vertretung, scanners de migrations, zwilling 1213) : 82/82 fichiers et 815/815 tests verts en UTC **et** en Europe/Berlin.
+
+## Q7c (suite) — HF5 3760446152 et N1 dd31fbe137
+
+- **HF5 @3760446152** : la migration 20261213680000 est identique à celle de 3242832968. Le verdict ci-dessus vaut toujours : appelant vérifié, et search_path corrigé par 720000.
+- **N1 @dd31fbe137**, 20261213620100 `n1_eine_hand_regler_einmal` :
+  - `zwilling_regler_tx()` et `zwilling_eine_hand_netz(text)` : SECURITY DEFINER, search_path vide, exécutables par service_role seulement (retirées à public, anon et authenticated) ; aucun appelant client, donc aucune garde utilisateur à avoir. Rien sur la paie ni la santé.
+  - Inverse : rend le corps de 120000, n'efface rien.
+  - **Aucune correction nécessaire.**
+- Banc q7c sur un arbre = ma branche + MESURE + HF5 @3760446152 + N1 @dd31fbe137 : 11/11 en UTC et en Berlin.
+- Banc de N1 avec mes migrations (650000, 650100, 650200, 720000) : `n1-eine-hand-einmal-pglite` vert. Son `vertretung-pglite` est rouge seulement parce que la liste de N1 ne nomme pas mes migrations copiées à côté ; la fusion réunira les deux listes.
+
+> Renommage (décision Z1) : la migration search_path de HF2/HF5 s'appelle désormais **20261213720000** (690000 est pris par HF4 `eine_verteilung`). Plage 720000–720900 réservée à t6. Elle passe toujours après 670000 et 680000.
+
+## Q7b-3 — la semaine close de la Kette ne manque plus en silence (20261213650300, voie C)
+
+Décision de Z1 : le serveur ne mesure rien, il alerte.
+- `zwilling_kette_woche_mahnen(p_jetzt)` : SECURITY DEFINER, search_path vide, exécutable par aucun rôle du client ni par service_role (le job seul). Elle est sous la clé `zwilling:leitstand_voll_1213` et sous l'horloge des gardiens (`waechter_uhr.aktiv`).
+- Si la semaine close d'avant (lundi, jour de Berlin) manque dans `zwilling_kette_woche` :
+  - une cloche « Kettenwoche nicht gesichert » à `dispo:chefin` et à `dispo:master` (destinataires via `glocke_empfaenger`), datée de la semaine, sans chiffre ni nom, avec la vue `lage` (le Leitstand) ;
+  - une cloche par destinataire et par semaine, jamais de doublon.
+- Dès que la semaine est écrite : retrait sans DELETE au passage suivant. Le job n'écrit jamais dans l'historique.
+- Job pg_cron `zwilling-kette-woche-mahnen`, `23 6 * * 1-5` (07:23 / 08:23 à Berlin) : la cloche part le lundi ; les jours suivants ne servent qu'à la retirer.
+- Inverse : retire le job ; les cloches et l'historique restent.
+- Banc `q7b-kette-woche-mahnen-pglite` (7 tests) : vert en UTC et en Berlin, rouge (7) sans la migration.
+- Voisins : 126 fichiers en UTC et en Berlin, 125 verts. Un seul rouge, `audit-l6/v3-f2-material-rueckgabe-server`, déjà rouge avant mes commits : ordre n3 200000, constaté au passage Q7 sur 7e0a28726b.
+- La voie A (une Edge Function qui calcule la semaine) sera un lot à part (décision Z1).
+
+## Q7d — nouvelles migrations : MESURE 631000 et 630950, N3 660700, N1 695100, HF4 690000
+
+Arbre de travail = ma branche + toutes les migrations ajoutées par MESURE @22acd8aed8, N1 @28dd29b070, N3 @19ef6a5718, HF4 (z1/hotfix-digzw-1213) @480a85dfb8, HF2 et HF5. Banc q7c élargi aux plages 69xxxx et 70/71xxxx, avec les clés `n3:q2_reste_1213` et `zwilling:eine_verteilung_1213` allumées (jamais une clé interdite) : 11/11 en UTC et en Berlin. Sur ma branche seule : 11/11 dans les deux fuseaux.
+
+| migration | fonctions SECURITY DEFINER | appelant | search_path | droits / RLS | paie / santé | verdict |
+|---|---|---|---|---|---|---|
+| MESURE 631000 `zwilling_messung_fakt_stunden` | `zwilling_messung_stunden_setzen`, `zwilling_messung_im_spiel`, `zwilling_messung_fakt_sichtbar` | ✔ Träger (`zwilling_verteil_profile`, `zwilling_messung_darf`) ; un fait invisible est ignoré sans le révéler | ✔ vide | ✔ table `zwilling_fakt_stunden` : RLS, aucun droit direct, classée ; aide réservée à service_role | ✔ aucune | ✔ — **voir le reste ci-dessous** |
+| MESURE 630950 `notenpunkte` (aussi dans N1, identique) | `zwilling_messung_q_notenpunkte` | ✔ Träger chefin ou einsatzleiter (le public de la Notation) | ✔ vide | ✔ service_role seulement | ✔ « argent parti » testé, montant jamais rendu ; la personne est nommée (la décision porte sur elle, comme l'écran Notation) | ✔ |
+| N3 660700 `n3_traeger_ohne_recht` | `n3_traeger_ohne_recht` | ✔ master ou chefin actifs | ✔ vide | ✔ aides réservées à service_role | ✔ | ✔ (la clé est testée avant l'appelant : 55000 révèle seulement que la clé est éteinte) |
+| N3 660000 (venue avec la branche) | `n3_prognose_ist_*` | ✔ bureau ; `n3_prognose_ist_darf` est le prédicat de la policy (faux pour un Mitarbeiter), donc ouvert par construction | ✔ vide | ✔ table : select par policy seulement | ✔ | ✔ |
+| N1 695100 | `zwilling_nur_hauptprofil_an` (cache par instruction) | — (service_role seulement) | ✔ vide | ✔ | ✔ | ✔ |
+| HF4 690000 `zwilling_eine_verteilung` | `zwilling_eine_verteilung_an`, `zwilling_katalog_stand` | ✔ `zwilling_buero_garde` | ✔ vide | ✔ interrupteur réservé à service_role | ✔ | ✔ |
+| N1 696000, F5b 710xxx | pas encore dans le dépôt | | | | | le banc q7c les prendra d'office |
+
+**Aucune correction 7201xx nécessaire.**
+
+**Reste signalé, décision à Z1** : `zwilling_messung_stunden_setzen` (631000) laisse le Träger d'un fait **réécrire** ses heures (0 à 10000, upsert) **sans trace**. C'est la même nature que les écritures de mesure fermées en Q7b-2 (intégrité, pas confidentialité) : ces heures servent au tri par heures. L'accès est juste (seulement ses propres faits). Deux voies possibles :
+- (a) garder l'accès et ajouter une trace (table Verlauf : vorher, nachher, von, am), sans casser l'écran ;
+- (b) réserver l'écriture au serveur et à la Leitung, comme en Q7b-2 : cela casserait la mesure faite par le Träger dans son navigateur.
+Ma recommandation : (a), en 7201xx, sur ton accord.
