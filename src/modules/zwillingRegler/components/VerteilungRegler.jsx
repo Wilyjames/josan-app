@@ -18,6 +18,8 @@ import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { BUERO_PROFILE } from "../stand.js";
 import { katalogLesen, zeileSetzen, vertretungSetzen, refusText, REFUS_SONST } from "../laden.js";
+import { ueberallAn } from "../ueberall.js";   // correctif audit 13.12 (zwilling:katalog_ueberall_1213) : la Vertretung proposée
+import { vorschlagFuer, offeneVorschlaege } from "../vertretungVorschlag.js";
 
 export const VR_TITEL = "Verteilung nach Katalog";
 export const VR_SATZ = "Wer welche Entscheidung, Aktion und Meldung der App bekommt — eine Tabelle für alle Module.";
@@ -313,9 +315,37 @@ function Zeile({ z, darf, offen, oeffnen, speichern }) {
   );
 }
 
-function Vertretungen({ liste, darf, vSetzen, melden, neu }) {
+// Correctif audit (13.12, clé zwilling:katalog_ueberall_1213) : la feuille de la proposition, rendue SEULEMENT clé
+// allumée (clé éteinte, la feuille d'hier reste au caractère près).
+const CSS_VORSCHLAG = `
+.zvr-vorschlag-kopf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--tbd-s3);padding:var(--tbd-s4);border:1px solid color-mix(in oklab,var(--tbd-gold) 45%,var(--tbd-line-weich));border-radius:var(--tbd-r-l);background:linear-gradient(135deg,color-mix(in oklab,var(--tbd-gold) 9%,var(--tbd-card)),var(--tbd-card) 70%);min-width:0}
+.zvr-vorschlag-kopf p{margin:0;flex:1 1 260px;min-width:0;font-size:var(--tbd-t-sm);line-height:1.45;color:var(--tbd-body)}
+.zvr-vorschlag-kopf strong{color:var(--tbd-ink)}
+.zvr-marke[data-ton=vorschlag]{background:var(--tbd-gold-blass);border-color:transparent;color:var(--tbd-gold-tief)}
+.zvr-v-vorschlag{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--tbd-s2);padding:var(--tbd-s2) var(--tbd-s3);border:1px dashed color-mix(in oklab,var(--tbd-gold) 55%,var(--tbd-line));border-radius:var(--tbd-r);background:color-mix(in oklab,var(--tbd-gold) 5%,var(--tbd-card));min-width:0}
+.zvr-v-vorschlag span{min-width:0;font-size:var(--tbd-t-sm);color:var(--tbd-body);overflow-wrap:anywhere}
+.zvr-v-vorschlag b{color:var(--tbd-ink)}
+@media(max-width:640px){.zvr-vorschlag-kopf>.zvr-knopf,.zvr-v-vorschlag>.zvr-knopf{flex:1 1 100%}}
+`;
+
+export function Vertretungen({ liste, darf, vSetzen, melden, neu }) {
   const [offen, setOffen] = useState(null);
   const [laeuft, setLaeuft] = useState(false);
+  const vor = ueberallAn();
+  const offeneV = vor ? offeneVorschlaege(liste) : [];
+  const alleUebernehmen = async () => {
+    setLaeuft(true);
+    try {
+      let n = 0;
+      for (const x of offeneV) {
+        const r = await vSetzen({ profil: x.profil, vertretung: x.vorschlag });
+        if (r && r.fehler) { melden({ fehler: true, text: tt(refusText(r)) }); await neu(); return; }
+        n += 1;
+      }
+      melden({ fehler: false, text: `${tt("Vorschläge übernommen")}: ${n}` });
+      setOffen(null); await neu();
+    } finally { setLaeuft(false); }
+  };
   const setze = async (profil, v) => {
     setLaeuft(true);
     try {
@@ -327,7 +357,14 @@ function Vertretungen({ liste, darf, vSetzen, melden, neu }) {
   };
   return (
     <>
-      <p className="zvr-mehr">{tt("Ist an einem Tag niemand des Profils da (Abwesenheit im Tagesbericht), bekommt die Vertretung, was das Profil bekommen hätte.")}</p>
+      {vor ? <style>{CSS_VORSCHLAG}</style> : null}
+      <p className="zvr-mehr">{tt(vor ? "Ist an einem Tag niemand des Profils da (Abwesenheit im Tagesbericht oder genehmigte Abwesenheit), bekommt die Vertretung, was das Profil bekommen hätte. Der Grund einer Abwesenheit wird nie gezeigt." : "Ist an einem Tag niemand des Profils da (Abwesenheit im Tagesbericht), bekommt die Vertretung, was das Profil bekommen hätte.")}</p>
+      {vor && offeneV.length ? (
+        <div className="zvr-vorschlag-kopf" data-anker="zwilling.verteilung.vorschlag">
+          <p><strong>{offeneV.length} {tt(offeneV.length === 1 ? "Vorschlag" : "Vorschläge")}</strong> — {tt("für Profile ohne Vertretung: das Nachbarprofil desselben Bereichs. Gespeichert wird erst nach Bestätigung.")}</p>
+          {darf ? <button type="button" className="zvr-knopf" data-haupt="" data-geste="vorschlaege-uebernehmen" disabled={laeuft} title={laeuft ? tt("Wird gespeichert …") : undefined} onClick={alleUebernehmen}>{tt("Alle Vorschläge übernehmen")}</button> : null}
+        </div>
+      ) : null}
       <ul className="zvr-vertretung">
         {liste.map((x) => (
           <li key={x.profil} className="zvr-v-karte" data-vertretung-profil={x.profil}>
@@ -340,6 +377,12 @@ function Vertretungen({ liste, darf, vSetzen, melden, neu }) {
               </span>
             </div>
             <p className="zvr-v-wahl">{tt("Vertretung")}: <b>{x.vertretung ? tt(profilName(x.vertretung)) : tt("keine")}</b></p>
+            {vor && vorschlagFuer(x) ? (
+              <div className="zvr-v-vorschlag" data-vorschlag={vorschlagFuer(x)}>
+                <span><span className="zvr-marke" data-ton="vorschlag">{tt("Vorschlag")}</span> <b>{tt(profilName(vorschlagFuer(x)))}</b></span>
+                {darf ? <button type="button" className="zvr-knopf" data-geste="vorschlag-uebernehmen" disabled={laeuft} title={laeuft ? tt("Wird gespeichert …") : undefined} onClick={() => setze(x.profil, vorschlagFuer(x))}>{tt("Übernehmen")}</button> : null}
+              </div>
+            ) : null}
             {darf ? (
               offen === x.profil ? (
                 <ul className="zvr-chips" aria-label={tt("Vertretung wählen")}>

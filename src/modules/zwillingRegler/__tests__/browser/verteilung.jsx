@@ -6,6 +6,7 @@
 //  ?s=ruhe    rien du tout : « Alles erledigt » (vrai)
 //  ?s=panel&tab=zeilen|vertretung|verlauf   le panneau ouvert (le catalogue réel, 1535 lignes) ; ?edit=1 une ligne ouverte
 //  ?an=0      clé zwilling:katalog_verteilung_1213 éteinte (l'écran d'hier) · ?dark=1 · ?drole=lohn (sans la carte)
+//  ?ueberall=1  clé zwilling:katalog_ueberall_1213 allumée : « Vorschlag » dans l'onglet Vertretung (correctif audit 13.12)
 // ============================================================
 import { createRoot } from "react-dom/client";
 import { css } from "../../../../styles.js";
@@ -22,7 +23,8 @@ setDemo(true);
 if (q.get("dark") === "1") document.documentElement.dataset.theme = "dark";
 const karte = { "tagesbericht:modul": "an", "zwilling:mein_zwilling_1205": "an", "tagesbericht:ablauf": "an", "tagesbericht:netz": "an",
   "zwilling:schritt_ende_1204": "an", "ui:mein_zwilling_premium_1205": "an", "zwilling:mein_profil_schritte_1208": "an", "zwilling:mein_fokus_1208": "an",
-  "tagesbericht:design": "an", ...(AN ? { "zwilling:katalog_verteilung_1213": "an" } : {}) };
+  "tagesbericht:design": "an", ...(AN ? { "zwilling:katalog_verteilung_1213": "an" } : {}),
+  ...(q.get("ueberall") === "1" ? { "zwilling:katalog_ueberall_1213": "an" } : {}) };   // correctif audit 13.12 : ?ueberall=1 — la Vertretung proposée
 schalterLeserSetzen(() => karte);
 _readFromFuerBank(karte);
 const s = document.createElement("style");
