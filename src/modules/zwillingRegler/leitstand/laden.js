@@ -15,7 +15,7 @@ import { q1KonzeptAn } from "../q1Konzept/q1Konzept.js";   // Q1 #42
 import { messungAn } from "../messung/schalter.js";   // MESURE (13.12) : clé zwilling:messung_alles_1213
 import { montagVon, montageZwischen, tagFuerMontag, sollLesen } from "../stundenKetteLaden.js";
 import { wochenZeile, ketteVoll } from "./kette.js";
-import { wahrheitAn } from "../kettePremium/wahrheit.js";
+import { wahrheitAn, nurAbschlussStatus } from "../kettePremium/wahrheit.js"; import { bedingungVorlauf } from "./fristenWirken.js";   // ligne 12
 
 async function echtesRpc(name, args) {
   const { supabase } = await import("../../../supabase.js");
@@ -71,7 +71,7 @@ const plus = (iso, n) => { const d = new Date(`${iso}T12:00:00Z`); d.setUTCDate(
 
 async function wochenLesen3(heute) {
   const mo = montagVon(heute);
-  return wochenLesenZwischen(plus(mo, -7), plus(mo, 7));
+  return wochenLesenZwischen(plus(mo, -7), plus(mo, wahrheitAn() ? Math.max(7, bedingungVorlauf()) : 7));   // ligne 12 (HF1) : sous la clé, le plan lu couvre le Vorlauf des conditions
 }
 /** Les semaines du plan dont le lundi est entre `von` et `bis` (inclus). wochenLesen3 = ±1 semaine ; Q6 15.6 : la spanne du curseur. */
 async function wochenLesenZwischen(von, bis) {
@@ -107,8 +107,9 @@ export function nurIstErfasst(ist) {
 export async function wahrLesenLeitstand({ stand = null, mitIst = true } = {}) {
   const lies = stand || (await import("../../../lib/storage.js")).sGetStand;
   const eins = async (k) => { try { const r = await lies(k, null); return r && !r.gefallen && r.wert && typeof r.wert === "object" ? r.wert : null; } catch { return null; } };
-  const [durch, ist, anwesen] = await Promise.all([eins("state:durchfuehrung"), mitIst ? eins("state:ist") : Promise.resolve(null), eins("state:anwesen")]);
-  return { durch, ist: nurIstErfasst(ist), anwesen };
+  const [durch, ist, anwesen, abschluss] = await Promise.all([eins("state:durchfuehrung"), mitIst ? eins("state:ist") : Promise.resolve(null), eins("state:anwesen"),
+    mitIst ? eins("state:monatsabschluss") : Promise.resolve(null)]);   // ligne 31 : la clôture du mois, statut seul (comme la Kette der Stunde)
+  return { durch, ist: nurIstErfasst(ist), anwesen, abschluss: nurAbschlussStatus(abschluss) };
 }
 
 /** Les Vorschuss-Anträge sans montant. */

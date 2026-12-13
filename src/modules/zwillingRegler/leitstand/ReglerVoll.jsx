@@ -20,6 +20,7 @@ import { anteileAusHistorie, sollJeGliederVoll, ketteVoll } from "./kette.js";
 import { useLeitstandDaten } from "./laden.js";
 import { SIM_ARTEN, simulieren, vorschauZeilen, vergleichen } from "./simulator.js";
 import { zeitraumFenster } from "./ausnahmen.js"; import { q2An } from "../q2/schalter.js"; import { sollDatum, sollDatumText } from "../q2/sollDatum.js"; import FristRejeu from "../q2/FristRejeu.jsx";
+import WeitereStellschrauben from "./WeitereStellschrauben.jsx";   // HF1 ligne 12
 import { q1SollOptionen } from "../q1Konzept/rechnen.js";   // Q1 batch ① (zwilling:q1_konzept_1213) ; AUS : {}
 import { q6An } from "../q6/schalter.js";   // Q6 l.209 : effets croisés mesurés et rejeu sur 4 semaines (AUS : rien ne change)
 import { wirkungGemessen } from "../q6/wirkung.js";
@@ -172,6 +173,7 @@ export function GliederTab({ daten, lesen = null, zuFrist = () => {} }) {
           );
         })}
       </ul>
+      <WeitereStellschrauben fristen={fristen} zuFrist={zuFrist} />{/* HF1 ligne 12 (zwilling:fristen_wirken_1213 ; AUS : rien) */}
     </>
   );
 }

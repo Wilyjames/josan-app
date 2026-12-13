@@ -124,3 +124,17 @@ export function q1Portee({ profil = null, projekt = null } = {}) {
   const pk = (Array.isArray(projekt) ? projekt : [projekt]).map((x) => (x == null ? "" : String(x).trim())).filter(Boolean);
   return { ...(profil ? { profil: String(profil) } : {}), ...(pk.length ? { projekt: [...new Set(pk)] } : {}) };
 }
+
+/** HF1 ligne 12 (13.12) : la Stellschraube des huit conditions — combien de jours à l'avance elles bloquent des heures.
+ *  Hors de FRISTEN_KATALOG (la liste de l'onglet Fristen reste celle d'hier) ; montrée sur la page des Glieder, réglée par
+ *  la même porte (l'onglet Fristen, élément libre). */
+export const BEDINGUNG_FRISTEN = Object.freeze([
+  { art: "vorwarnung", element: "bedingung_vorlauf", einheit: "tage", hier: 28, wo: "Bedingungen: Vorlauf der Prüfung (alle acht)" },
+]);
+
+/** HF1 ligne 12 : le Vorlauf des conditions en jours (Frist « vorwarnung / bedingung_vorlauf », 1 à 90) ; clé AUS : 28. */
+export const BEDINGUNG_VORLAUF_HIER = 28;
+export function bedingungVorlauf() {
+  const w = fristWirkt("vorwarnung", "bedingung_vorlauf", BEDINGUNG_VORLAUF_HIER, { einheit: "tage" });
+  return Math.min(90, Math.max(1, Math.round(w)));
+}

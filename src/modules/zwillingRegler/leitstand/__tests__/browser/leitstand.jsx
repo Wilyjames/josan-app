@@ -54,6 +54,9 @@ const DATEN = { weeks: [...(q.get("q2") === "1" ? [woche("KW48-erfunden", "2026-
 // ?mess=1 (MESURE ligne 53) : ni LN ni Ist-Zeit lus — les maillons 5 et 6 reçoivent l'estimation de l'observateur
 // (historique), marquée « geschätzt » ; le maillon 4 reste mesuré (Durchführung constatée).
 if (q.get("mess") === "1") { DATEN.lnState = null; DATEN.istState = null; }
+// ?einheit=1 (MESURE ligne 49, + points de la ligne 44 repris de HF1) : clés messung + fix:stundenkette_wahrheit_1213 et les
+// magasins du constat (comme la Kette der Stunde) — offen n'est pas une perte ; le héros ne dit pas « 100 % » tant que c'est offen.
+if (q.get("einheit") === "1") { Object.assign(karte, { "zwilling:messung_alles_1213": "an", "fix:stundenkette_wahrheit_1213": "an" }); _readFromFuerBank(karte); DATEN.wahr = { durch: D, ist: null, anwesen: null }; }
 leitstandLeserSetzen(async () => DATEN);
 const FAELLE = [
   { id: "f1", regel: "einweisung_fehlt", text: "Einweisung fehlt", sid: "s-nKW50-erfunden-1", aktion: { view: "durchfuehrung" }, verantwortlich: "qm", stand: "2026-12-06" },

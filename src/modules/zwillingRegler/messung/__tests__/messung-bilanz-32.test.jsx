@@ -70,7 +70,7 @@ describe("② AN : maillon 7 mesuré depuis les Abrufe", () => {
     expect(mit.kette.luecke).toBe(ohne.kette.luecke);
     expect(mit.kette.glieder.reduce((s, x) => s + x.verlust, 0)).toBeCloseTo(mit.kette.luecke, 5);
     expect(mit.kette.letzte).toBe(7);
-    expect(g(mit, 6).status).toBe("ohne_quelle");   // la paie n'est pas lue : le maillon 6 reste sans source
+    expect(g(mit, 6)).toEqual(g(ohne, 6));   // le maillon 6 garde sa propre mesure (HF1, ligne 31) : la ligne 32 n'y touche pas
   });
   it("l'écran dit la source et ne montre aucun montant", async () => {
     const M = await lade(MESS);
@@ -104,16 +104,36 @@ describe("③ rien à juger : « nicht gemessen »", () => {
 
 describe("⑤ la lecture", () => {
   const stand = (werte) => async (k) => (k in werte ? (werte[k] === "fall" ? { gefallen: true } : { wert: werte[k] }) : { wert: null });
-  it("AUS : aucun champ projekte ; AN : lu ; tombé : pas de champ", async () => {
+  it("les projets sont lus par le chargeur commun (HF1, ligne 26) — la ligne 32 n'ajoute aucune lecture ; tombée : null", async () => {
     await lade(WAHR);
     let L = await import("../../stundenKetteLaden.js");
-    let d = await L.wahrLesen("2026-12-07", W.HEUTE, { stand: stand({ "state:projekte": projekte() }) });
-    expect("projekte" in d).toBe(false);
+    const aus = await L.wahrLesen("2026-12-07", W.HEUTE, { stand: stand({ "state:projekte": projekte() }) });
     await lade(MESS);
     L = await import("../../stundenKetteLaden.js");
-    d = await L.wahrLesen("2026-12-07", W.HEUTE, { stand: stand({ "state:projekte": projekte() }) });
-    expect(d.projekte.length).toBe(3);
-    d = await L.wahrLesen("2026-12-07", W.HEUTE, { stand: stand({ "state:projekte": "fall" }) });
-    expect("projekte" in d).toBe(false);
+    const an = await L.wahrLesen("2026-12-07", W.HEUTE, { stand: stand({ "state:projekte": projekte() }), rpc: async () => ({ data: null, error: { code: "42501" } }) });
+    expect(an.projekte).toEqual(aus.projekte);
+    expect(an.projekte.length).toBe(3);
+    const fall = await L.wahrLesen("2026-12-07", W.HEUTE, { stand: stand({ "state:projekte": "fall" }), rpc: async () => ({ data: null, error: { code: "42501" } }) });
+    expect(fall.projekte).toBe(null);
+  });
+});
+
+describe("⑥ le Leitstand (base HF1, magasins lus) : la même règle au maillon 7", () => {
+  it("clé messung : aucun Abruf manquant n'est une perte ; Ist = heures appelées bornées ; le reste offen ; HF1 seul : la règle d'hier", async () => {
+    const { nurFreigabeStatus, nurIstErfasst } = await import("../../leitstand/laden.js");
+    const leit = async (karte) => {
+      const M = { ...(await lade(karte)), ...(await import("../../leitstand/kette.js")) };
+      const e = W.erfasst();
+      return M.ketteVoll(W.wochen(), { lnState: W.lnState(), istState: nurFreigabeStatus(e.ist), projekte: projekte(), bis: W.HEUTE, stand: W.JETZT,
+        wahr: { durch: e.durch, ist: nurIstErfasst(e.ist), anwesen: e.anwesen } }).kette;
+    };
+    const hf1 = await leit(WAHR);
+    const mit = await leit(MESS);
+    const g7 = mit.glieder[6];
+    expect(g7.gemessen).toBe(true);
+    expect(g7.verlust).toBe(0);
+    expect(g7.offen).toBeGreaterThan(0);
+    expect(mit.luecke).toBeLessThanOrEqual(hf1.luecke);
+    expect(mit.glieder.slice(0, 6).map((g) => g.verlust)).toEqual(hf1.glieder.slice(0, 6).map((g) => g.verlust));
   });
 });

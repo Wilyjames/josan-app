@@ -172,7 +172,7 @@ export default function LeitstandPremium({ s }) {
               <ZpListe>
                 {gewListe.slice(0, 8).map((g) => (
                   <ZpZeile key={g.p} data-profil={g.p} titel={tt(profilName(g.p))} rechts={<b>{pz(g.gewicht)}</b>}
-                    meta={[g.soll_h ? `${tt("Soll")} ${fmt(g.soll_h)}` : "", g.verlust_h ? `${tt("Verlust")} ${fmt(g.verlust_h)}${g.geschaetzt ? ` (${tt("geschätzt")})` : ""}` : "", g.blockiert_h ? `${tt("blockiert")} ${fmt(g.blockiert_h)}` : ""].filter(Boolean).join(" · ")}
+                    meta={[g.soll_h ? `${tt("Soll")} ${fmt(g.soll_h)}` : "", g.verlust_h ? `${tt("Verlust")} ${fmt(g.verlust_h)}${g.geschaetzt ? ` (${tt("geschätzt")})` : ""}` : "", g.blockiert_h ? `${tt("blockiert")} ${fmt(g.blockiert_h)}${g.blockiert_soll_quelle === "leitung" ? ` (${tt("erlaubt")} ${fmt(g.blockiert_soll_h)})` : ""}` : ""].filter(Boolean).join(" · ")}
                     mehr={<ZpBalken anteil={Math.round(g.gewicht * 100)} label={tt(profilName(g.p))} />} />
                 ))}
               </ZpListe>

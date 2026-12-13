@@ -11,7 +11,7 @@ import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { GLIEDER, STARTWERTE, sollAbleiten, sollJeGlied, frische, frischeText, SOLL_QUELLEN } from "../stundenKette.js";
 import { sollSetzen, refusText, useStundenKetteDaten } from "../stundenKetteLaden.js";
-import { ketteBerechnen, standText, kettePremiumAn } from "../kettePremium/wahrheit.js"; import KettePremium from "../kettePremium/KettePremium.jsx";   // HF1 (13.12) : fix:stundenkette_wahrheit_1213 · zwilling:kette_premium_1213
+import { ketteBerechnen, standText, kettePremiumAn } from "../kettePremium/wahrheit.js"; import KettePremium from "../kettePremium/KettePremium.jsx"; import VertragListe, { LnFaktenListe } from "../kettePremium/VertragListe.jsx"; import { useMitLnFakten } from "../kettePremium/useLnFakten.js";   // HF1 (13.12) : fix:stundenkette_wahrheit_1213 · zwilling:kette_premium_1213
 import KetteReste, { BedingungenInOrdnung } from "../conceptReste/KetteReste.jsx"; import { conceptResteAn } from "../conceptReste/schalter.js";   // Z1 C16 (13.12) : zwilling:concept_reste_1213 — AUS : rien
 
 export const SK_TITEL = "Kette der Stunde";
@@ -110,7 +110,8 @@ function StundenKetteAlt({ daten, faelle = [], heute, jetzt = new Date(), darf =
   const [meldung, setMeldung] = useState(null);
   const [laeuft, setLaeuft] = useState(false);
   const [entwurf, setEntwurf] = useState("");
-  const rechnung = useMemo(() => ketteBerechnen(daten, faelle, heute), [daten, faelle, heute]);   // HF1 : AUS = wochenMessen + ketteSumme + bedingungenMessen, comme hier
+  const mitF = useMitLnFakten(daten);   // ligne 161
+  const rechnung = useMemo(() => ketteBerechnen(mitF, faelle, heute), [mitF, faelle, heute]);   // HF1 : AUS = wochenMessen + ketteSumme + bedingungenMessen, comme hier
   const soll = useMemo(() => sollJeGlieder(daten && daten.soll ? daten.soll.soll : []), [daten]);
 
   const huelle = (kind) => (
@@ -193,6 +194,8 @@ function StundenKetteAlt({ daten, faelle = [], heute, jetzt = new Date(), darf =
               <ul className="zsk-liste">{sel.jeProjekt.slice(0, 8).map((p) => <li key={p.projekt}><span title={p.projekt}>{p.projekt}</span><b>− {fmt(p.verlust)}</b></li>)}</ul>
             </>
           ) : null}
+          <VertragListe g={sel} mehr={kette.mehr || 0} />
+          <LnFaktenListe g={sel} />
           {selSoll ? (
             <>
               <h4>{tt("Soll")}</h4>

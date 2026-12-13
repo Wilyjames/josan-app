@@ -16,7 +16,7 @@ import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { sollJeGlied, frische, frischeText, SOLL_QUELLEN } from "../stundenKette.js";
 import { sollSetzen, refusText } from "../stundenKetteLaden.js";
-import { ketteBerechnen, standText, bedingungenOrdnen } from "./wahrheit.js";
+import { ketteBerechnen, standText, bedingungenOrdnen } from "./wahrheit.js"; import VertragListe, { LnFaktenListe } from "./VertragListe.jsx"; import { useMitLnFakten } from "./useLnFakten.js";   // lignes 26, 161
 import { PremiumDrill, PremiumSeite } from "../conceptReste/PremiumReste.jsx"; import { conceptResteAn } from "../conceptReste/schalter.js";   // Z1 C-reste (13.12) : zwilling:concept_reste_1213 — AUS : rien
 
 export const KP_TITEL = "Kette der Stunde";
@@ -222,7 +222,8 @@ export default function KettePremium({ daten, faelle = [], heute, jetzt = new Da
   const [meldung, setMeldung] = useState(null);
   const [laeuft, setLaeuft] = useState(false);
   const [entwurf, setEntwurf] = useState("");
-  const rechnung = useMemo(() => ketteBerechnen(daten, faelle, heute), [daten, faelle, heute]);
+  const mitF = useMitLnFakten(daten);   // ligne 161 : la file du serveur (faits LN) au maillon 5
+  const rechnung = useMemo(() => ketteBerechnen(mitF, faelle, heute), [mitF, faelle, heute]);
   const soll = useMemo(() => sollJeGlieder(daten && daten.soll ? daten.soll.soll : []), [daten, sollJeGlieder]);
 
   const huelle = (kind) => (
@@ -287,6 +288,8 @@ export default function KettePremium({ daten, faelle = [], heute, jetzt = new Da
             </ul>
           </>
         ) : null}
+        <VertragListe g={g} mehr={kette.mehr || 0} />
+        <LnFaktenListe g={g} />
         {conceptResteAn() ? <PremiumDrill g={g} daten={daten} faelle={faelle} heute={heute} von={zeitraum ? zeitraum.von : ""} wahr={!!rechnung.wahr} jetzt={jetzt} onGehZu={onGehZu} durchState={durchState} /> : null}
         {s ? (
           <>
@@ -388,7 +391,7 @@ export default function KettePremium({ daten, faelle = [], heute, jetzt = new Da
 
       <div className="zkp-teil-kopf">
         <h3>{tt("Bedingungen")}</h3>
-        <p>{zeitraum ? `${tt("nächste 4 Wochen")} · ${zeitraum.zukunft.text}` : tt("nächste 4 Wochen")}{blockH > 0 ? ` · ${h(blockH)} ${tt("blockiert")}` : ""}</p>
+        <p>{zeitraum ? `${zeitraum.zukunft.tage && zeitraum.zukunft.tage !== 28 ? `${tt("nächste")} ${zeitraum.zukunft.tage} ${tt(zeitraum.zukunft.tage === 1 ? "Tag" : "Tage")}` : tt("nächste 4 Wochen")} · ${zeitraum.zukunft.text}` : tt("nächste 4 Wochen")}{blockH > 0 ? ` · ${h(blockH)} ${tt("blockiert")}` : ""}</p>
       </div>
       <ul className="zkp-bed" aria-label={tt("Bedingungen")}>
         {[...blockiert, ...ungemessen].map((b) => (
