@@ -21,6 +21,7 @@ import { SIM_ARTEN, simulieren, delta } from "../leitstand/simulator.js";
 import { ketteVoll } from "../leitstand/kette.js";
 import { WAS_WAERE_MAX_TAGE } from "../../tagesbericht/wasWaere.js";
 import { AP, PB, VT, AA, NUR_SIMULIERT, wasWaereFuer, wocheFuer, optionenAusEinsaetzen, eingabenFuer, bereit } from "./wasWaereJeAnsicht.js";
+import { grenzenL7An } from "../grenzenL7/schalter.js";
 import { vertretungErgebnis, vertretungRechnen } from "./wasWaereRechnen.js";
 
 const kopie = (x) => JSON.parse(JSON.stringify(x));
@@ -135,7 +136,7 @@ const Chips = ({ label, liste, an, onWahl, name = (x) => x }) => (
  * `quellen.start` (bancs, scènes) : { art?, woche?, weeks?, netz?, vorschau? } — l'état d'ouverture, sans attendre une lecture.
  */
 export default function WasWaerePanel({ view, drole = "", s = null, go = null, jetzt = undefined, quellen = null }) {
-  const eintrag = wasWaereFuer(view);
+  const eintrag = wasWaereFuer(view, { grenzen: grenzenL7An() });   // L7 (13.12) : Notation, Verlauf, Papierkorb ; AUS : hier
   const Q = { ...ECHT, ...(quellen || {}) };
   const heute = berlinTag(jetzt ? new Date(jetzt) : new Date());
   const arten = eintrag ? eintrag.arten : [];

@@ -16,7 +16,7 @@ import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { bandStand, warumKette, fadenObjekt } from "./gesten.js";
 import { modulBandAn, wasWaereUeberallAn } from "./schalter.js"; import { simAbsichtSetzen } from "../q6/simAbsicht.js";   // Z1 · Q6 l.87 (13.12) : sans renvoi commun, sans effet
-import WasWaerePanel from "./WasWaerePanel.jsx"; import { wasWaereFuer } from "./wasWaereJeAnsicht.js";   // Z1 Zeile 201 (13.12) : zwilling:was_waere_ueberall_1213 — « Was wäre wenn? » inline ; AUS : rien
+import WasWaerePanel from "./WasWaerePanel.jsx"; import { wasWaereFuer } from "./wasWaereJeAnsicht.js"; import { grenzenL7An } from "../grenzenL7/schalter.js"; import { ohneStundenwert } from "../grenzenL7/ohneStundenwert.js";   // Z1 Zeile 201 (13.12) : zwilling:was_waere_ueberall_1213 — « Was wäre wenn? » inline ; AUS : rien
 import { zwillingMelden } from "./zwillingStand.js";
 import { raccord7An } from "../raccord7/schalter.js";
 import { premiumUeberallAn } from "../premium/schalter.js"; import BandPremium from "../premium/BandPremium.jsx";   // Z1 D1 (13.12)
@@ -134,7 +134,7 @@ export default function ZwillingModulBand({ view = "", drole = "", welt = null, 
   }, [melden, drole, view, welt, ansichten, s]);
   const handeln0 = useBandHandeln({ bandAn: ein && !premiumUeberallAn(), view, schutz: s ? s.schutz : null, fakt: s ? s.beste : null, profil: drole }); const handeln = handelnSzene || handeln0;   /* scènes de capture seulement (handelnSzene) */   // Z1 Fähigkeit 9 : AUS → null ; bande premium : rien ne part (elle ne montrerait pas « Rückgängig »)
   if (!s) return null;
-  const wwAn = ein && wasWaereUeberallAn() && ((wasWaereFuer(view) || {}).arten || []).length > 0;   // Z1 Zeile 201 : AUS → false, la bande d'hier
+  const wwAn = ein && wasWaereUeberallAn() && ((wasWaereFuer(view, { grenzen: grenzenL7An() }) || {}).arten || []).length > 0;   // Z1 Zeile 201 : AUS → false, la bande d'hier
   const wwKnopf = wwAn ? <button type="button" className="zmb-k" aria-expanded={ww} data-geste="was-waere-inline" onClick={() => setWw(!ww)}>{tt("Was wäre wenn?")}</button> : null;
   const wwPanel = wwAn && ww ? <WasWaerePanel view={view} drole={drole} s={s} go={go} jetzt={jetzt} quellen={wasWaereQuellen} /> : null;
   if (premiumUeberallAn()) return <BandPremium s={s} view={view} drole={drole} welt={welt} go={go} listeOffen={listeOffen} {...(prognose ? { prognose } : {})} {...(wwAn ? { wasWaere: { offen: ww, umschalten: () => setWw(!ww), panel: wwPanel } } : {})} />;   // Z1 D1 : AUS → la suite, d'hier
@@ -172,7 +172,7 @@ export default function ZwillingModulBand({ view = "", drole = "", welt = null, 
                   <div className="zmb-fall-z">
                     <span className="zmb-pille" data-ton={e.nichtGemessen ? "info" : e.schwere}>{e.anzahl != null && !lohn ? e.anzahl : e.nichtGemessen ? "?" : "!"}</span>
                     <span className="zmb-fall-t">{tt(e.text)}</span>
-                    {!lohn && (e.baustelle || e.tag) ? <span className="zmb-fall-m">{[e.baustelle, e.tag ? tagKurz(e.tag) : ""].filter(Boolean).join(" · ")}</span> : null}{e.imSpiel ? <span className="zmb-pille" data-ton="info" data-imspiel="">{String(e.imSpiel.h).replace(".", ",")} {tt("Std. im Spiel")}</span> : null}
+                    {!lohn && (e.baustelle || e.tag) ? <span className="zmb-fall-m">{[e.baustelle, e.tag ? tagKurz(e.tag) : ""].filter(Boolean).join(" · ")}</span> : null}{e.imSpiel ? <span className="zmb-pille" data-ton="info" data-imspiel="">{String(e.imSpiel.h).replace(".", ",")} {tt("Std. im Spiel")}</span> : null}{ohneStundenwert(e, lohn) ? <span className="zmb-pille" data-ton="info" data-ohne-stundenwert="">{tt("ohne Stundenwert")}</span> : null}
                   </div>
                   <div className="zmb-fall-z">
                     {reste.an ? <BandReste e={e} schutz={s.schutz} plan={reste.plan} faelle={s.faelle} fakten={reste.fakten} go={go} jetzt={jetzt} /> : <Warum e={e} schutz={s.schutz} />}
