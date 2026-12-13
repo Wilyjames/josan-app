@@ -78,3 +78,20 @@ Les gestes Panne, Check-in, Dokument et Kann nicht sont prouvés sur la base seu
 7. **La tuile « Krankmeldung »** dit « an Verwaltung & Lohnbuchhaltung ». En réalité, la cloche part aussi vers l'Einsatzleitung (kritisch), la Geschäftsführung, le Teamleiter et le master.
 8. **Le bandeau « STAGING · TEST »** chevauche les onglets Tank et Material. Il n'existe que dans le build staging.
 9. **Les champs date du MA** (Urlaub, Krank, Nachweise) sont le `DatumFeld` maison du 04.09 : un sélecteur natif sous un calque allemand. Le banc les compte à part.
+
+## 5. HF5 bis — « Dein Stand » = la chaîne du MA (commit 51c2b19d9a)
+
+Correction de Z1 d'après le concept, ch. 6. La clé reste `ma:zwilling_einfach_1213` ; fiche mise à jour.
+
+- **La carte.** Une ligne par maillon : Schicht, Fahrt (véhicule, permis), Unterkunft, Material, Dokumente (la pièce qui expire et la Schicht perdue, à signer, Aushänge).
+  - Puis une seule action, avec son bouton.
+  - Tout bon : « Alles bereit für Mo 14.12. ».
+  - Pas lu : « noch nicht bekannt ».
+- **Les lectures** sont celles que l'app du MA fait déjà, dans ses parts. Le banc PGlite (droits de prod) prouve qu'il ne voit ni le permis, ni le véhicule, ni la Belegung d'un collègue.
+- **Le vrai Heute dans l'app construite**, clé allumée sur la base du banc, est capturé en clair et en sombre. La carte a aussi été capturée seule, dans ses trois états, à 390, 1440 et 2560 px.
+- **Fusion de D1** (a71e178e9b). Il ne reste qu'une version MA : clé allumée, la carte « keine Funktion » et la bande de D1 ne sont pas montées.
+- **Rouge à signaler, il ne vient pas de HF5 bis.** Depuis la fusion D1 + zwilling-fusion, `vite build` échoue : `assets/` contient 141 fichiers, au-dessus de `MAX_ASSETS` = 140 (`public/sw.js`). Ma carte n'ajoute aucun fichier. Mes captures utilisent une construction locale où la limite était relevée le temps de la commande ; `public/sw.js` n'a pas été modifié.
+- **Pas fait dans cette passe :**
+  - après un Einreichen, « wer bearbeitet / was passiert jetzt » ;
+  - le montant de Kraftstoff proposé d'après le trajet.
+- **À décider.** L'action « Als Nächstes » est la première de la liste « Für dich ». Ce n'est pas forcément le maillon le plus grave : par exemple, un permis non hinterlegt n'y apparaît pas.
