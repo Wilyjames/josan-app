@@ -11,7 +11,7 @@ import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { GLIEDER, STARTWERTE, sollAbleiten, sollJeGlied, frische, frischeText, SOLL_QUELLEN } from "../stundenKette.js";
 import { sollSetzen, refusText, useStundenKetteDaten } from "../stundenKetteLaden.js";
-import { ketteBerechnen, standText, kettePremiumAn } from "../kettePremium/wahrheit.js"; import KettePremium from "../kettePremium/KettePremium.jsx"; import VertragListe, { LnFaktenListe } from "../kettePremium/VertragListe.jsx"; import { useMitLnFakten } from "../kettePremium/useLnFakten.js";   // HF1 (13.12) : fix:stundenkette_wahrheit_1213 · zwilling:kette_premium_1213
+import { ketteBerechnen, standText, kettePremiumAn } from "../kettePremium/wahrheit.js"; import KettePremium from "../kettePremium/KettePremium.jsx"; import { lvZeileText } from "../kettePremium/lvBeobachter.js"; import VertragListe, { LnFaktenListe } from "../kettePremium/VertragListe.jsx"; import { useMitLnFakten } from "../kettePremium/useLnFakten.js";   // HF1 (13.12) : fix:stundenkette_wahrheit_1213 · zwilling:kette_premium_1213
 import KetteReste, { BedingungenInOrdnung } from "../conceptReste/KetteReste.jsx"; import { conceptResteAn } from "../conceptReste/schalter.js";   // Z1 C16 (13.12) : zwilling:concept_reste_1213 — AUS : rien
 
 export const SK_TITEL = "Kette der Stunde";
@@ -186,6 +186,13 @@ function StundenKetteAlt({ daten, faelle = [], heute, jetzt = new Date(), darf =
               <h4>{tt("LN-Schritte")}</h4>
               <ul className="zsk-liste" data-anker="zwilling.stundenkette.ln_stufen">{sel.stufen.stufen.map((x) => <li key={x.key} data-stufe={x.key}><span>{tt(x.label)}</span><b>{fmt(x.stunden)}</b></li>)}</ul>
               <p>{tt("Quelle")}: {tt(sel.stufen.quelle)}</p>
+            </>
+          ) : null}
+          {sel.lvBeobachter ? (   /* MESURE · ligne 20 : l'enveloppe LV estimée dès le plan confirmé (clé zwilling:messung_alles_1213) */
+            <>
+              <h4>{tt("Beobachter — LV-Hülle aus dem bestätigten Plan")}</h4>
+              <ul className="zsk-liste" data-anker="zwilling.stundenkette.lv_beobachter">{sel.lvBeobachter.projekte.slice(0, 8).map((z) => <li key={z.id} data-lv-projekt={z.id}><span title={`${z.titel} — ${lvZeileText(z, fmt)}`}>{z.titel}</span><b>≈ {fmt(z.schaetzungH)} / {fmt(z.lvH)} · {tt("geschätzt")}</b></li>)}</ul>
+              <p>{tt("Eine Schätzung ist keine Messung: sie zählt nicht in Lücke und Engpass.")} {tt("Quelle")}: {tt(sel.lvBeobachter.quelle)}</p>
             </>
           ) : null}
           {sel.jeProjekt && sel.jeProjekt.length ? (
