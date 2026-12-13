@@ -200,7 +200,7 @@ Préparation seulement : rien n'est posé ni allumé par cette session.
    - `20261213640800` : HF3, ligne 159 (simulation d'un événement N3) ;
    - `20261213691000` : HF4, `zwilling:verteilung_sofort_1213` (ligne 185) ;
    - `20261213627100` : t7, `zwilling:q5_t7_1213` — numéro antérieur, déjà fixé avant la règle ; à poser avec sa branche ;
-   - `20261213730000` : N4, `zwilling:material_objekt_1213` (ligne 189) ; corrigée SUR PLACE par HF1 (non posée, Z1 15:51) pour garder la règle profil principal de zwilling_fakten_melden (740300 annulée) ;
+   - `20261213730000` : N4, `zwilling:material_objekt_1213` (ligne 189) ; corrigée SUR PLACE par HF1 (non posée, branche z1/n4-730000-hauptprofil-1213) : ajout côté écriture qui met la garde profil principal au vert — t6 confirme qu'aucune règle n'était effacée ; 740300 annulée ;
    - `20261213730200` : t2, ligne 80 « par qui, quand » (ex-628000, renommée eb62a91b12) ;
    - `20261213730300` : HF3, correction de 166 (annehmen sur le corps de t7 627100) — 2f3f253fb2 ;
    - `20261213730400` : HF3, reste de 166 (q6_weitere_uebernehmen) — 0c7c8d58bc ; union des sortes avec 700000 posée par HF3 18656cdaeb (« plan » de F2b gardé) ;
