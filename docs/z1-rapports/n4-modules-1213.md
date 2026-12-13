@@ -49,7 +49,7 @@ Aucun banc sauté, désactivé ni affaibli. Aucune clé allumée. `src/App.jsx`,
 
 ## 4. Compteurs
 
-Passe finale sur la tête de branche : **637 fichiers de bancs** = tous ceux qui citent un fichier touché (chemin ou nom de composant) + les 13 bancs N4 + 118 bancs « design » ; navigateur exclus (`*-browser*`, `browser/`), par paquets de 300.
+Passe finale sur la tête de branche : **637 fichiers de bancs** = tous ceux qui citent un fichier touché (chemin ou nom de composant) + les 10 bancs N4 + 118 bancs « design » ; navigateur exclus (`*-browser*`, `browser/`), par paquets de 300.
 
 | fuseau | fichiers | tests |
 |---|---|---|
@@ -62,7 +62,7 @@ Les rouges, aucun n'est à moi :
 - `parcours-015-1111/tl-antraege-schirm.test.js` : garde-fou de lancement (« ne tourne que sous lanceur-sur.sh, sans VITE_SUPABASE_* ») — refus d'environnement, pas un échec de code ; non contourné.
 - `rev-dispoteam-1111/parcours/p057-lohn-kommunikation.test.js` : tombé en UTC dans le paquet (charge, navigateur lancé dans un banc node) ; **relancé seul : 2/2 verts** ; vert en Berlin dans le paquet.
 
-Bancs N4 seuls (`src/__tests__/n4-modules-1213/`, 13 fichiers) : verts en UTC et en Berlin (inclus ci-dessus).
+Bancs N4 seuls (`src/__tests__/n4-modules-1213/`, 10 fichiers, 47 tests) : verts en UTC et en Berlin (inclus ci-dessus).
 
 ## 5. Captures (relues)
 
