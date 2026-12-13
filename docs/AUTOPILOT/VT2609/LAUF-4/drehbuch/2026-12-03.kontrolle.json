@@ -9105,9 +9105,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.validieren (src/modules/bestaetigung/repository.js:818)",
+   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.validieren (src/modules/bestaetigung/repository.js:834)",
    "tor": "rueckRepository.validieren",
-   "torOrt": "src/modules/bestaetigung/repository.js:818",
+   "torOrt": "src/modules/bestaetigung/repository.js:834",
    "eingabe": {
     "id": "wr-vt2609-k4-erfassen-5",
     "week": {
@@ -9137,7 +9137,7 @@
      "porte": "rueckRepository.validieren",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:845",
+     "zeile": "src/modules/bestaetigung/repository.js:861",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat abgeschlossen: keine Änderung mehr möglich.",
@@ -14487,9 +14487,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#nachtragTerrainRepository.mehrleistungBestaetigen (src/modules/projekte/nachtragTerrainRepository.js:110)",
+   "herkunft": "src/diagnose/gate-sweep.json#nachtragTerrainRepository.mehrleistungBestaetigen (src/modules/projekte/nachtragTerrainRepository.js:115)",
    "tor": "nachtragTerrainRepository.mehrleistungBestaetigen",
-   "torOrt": "src/modules/projekte/nachtragTerrainRepository.js:110",
+   "torOrt": "src/modules/projekte/nachtragTerrainRepository.js:115",
    "eingabe": {
     "id": "<id du Nachtrag N-002 du projet VT2609-B03 LAUF 4 Nachträge, rendu par le second onglet de projekteRepository.nachtragErfassen>",
     "akteur": "Einsatzleitung",
@@ -14516,7 +14516,7 @@
      "porte": "nachtragTerrainRepository.mehrleistungBestaetigen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/nachtragTerrainRepository.js:111",
+     "zeile": "src/modules/projekte/nachtragTerrainRepository.js:116",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "ok"
     }
@@ -14625,9 +14625,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#nachtragTerrainRepository.nachtragNachweisErgaenzen (src/modules/projekte/nachtragTerrainRepository.js:88)",
+   "herkunft": "src/diagnose/gate-sweep.json#nachtragTerrainRepository.nachtragNachweisErgaenzen (src/modules/projekte/nachtragTerrainRepository.js:90)",
    "tor": "nachtragTerrainRepository.nachtragNachweisErgaenzen",
-   "torOrt": "src/modules/projekte/nachtragTerrainRepository.js:88",
+   "torOrt": "src/modules/projekte/nachtragTerrainRepository.js:90",
    "eingabe": {
     "id": "<id du Nachtrag N-001 du projet VT2609-B03 LAUF 4 Nachträge, rendu par projekteRepository.nachtragErfassen>",
     "dateien": [
@@ -14662,7 +14662,7 @@
      "porte": "nachtragTerrainRepository.nachtragNachweisErgaenzen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/nachtragTerrainRepository.js:89",
+     "zeile": "src/modules/projekte/nachtragTerrainRepository.js:91",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "ok"
     }
@@ -17667,9 +17667,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.zuruecknehmen (src/modules/bestaetigung/repository.js:782)",
+   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.zuruecknehmen (src/modules/bestaetigung/repository.js:798)",
    "tor": "rueckRepository.zuruecknehmen",
-   "torOrt": "src/modules/bestaetigung/repository.js:782",
+   "torOrt": "src/modules/bestaetigung/repository.js:798",
    "eingabe": {
     "id": "wr-vt2609-k4-erfassen-1",
     "week": {
@@ -17700,7 +17700,7 @@
      "porte": "rueckRepository.zuruecknehmen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:794",
+     "zeile": "src/modules/bestaetigung/repository.js:810",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat abgeschlossen: keine Änderung mehr möglich.",
