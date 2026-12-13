@@ -2,6 +2,8 @@
 //  Z1 · HF2 · CONTRE-AUDIT Q1 (13.12.2026) — SCÈNE « Bilanz schließt den Kreis » (captures). DONNÉES INVENTÉES, aucun réseau.
 //  Le Leitstand (LeitstandAnsicht) sous la VRAIE feuille de l'app, clés zwilling:leitstand_voll_1213 + zwilling:q1_konzept_1213.
 //  ?dark=1 · ?leer=1 (aucun projet mesurable) · ?aus=1 (clé Q1 éteinte : l'écran d'hier)
+//  ?soll=1 (chantier ① : semaines de la welt hotfix-kette, Soll général 90 %, Versandtermin du projet A → Soll de chaque maillon avec sa source)
+//  ?profil=1 (chantier ① : « Mein Regelkreis » de l'Einsatzleitung, perte permise descendue du Soll général)
 // ============================================================
 import { createRoot } from "react-dom/client";
 import { css } from "../../../../styles.js";
@@ -9,6 +11,9 @@ import { setDemo } from "../../../../lib/storage.js";
 import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
 import { _readFromFuerBank } from "../../../../data/backendFlag.js";
 import { LeitstandAnsicht } from "../../leitstand/Leitstand.jsx";
+import { ProfilZieleVollAnsicht } from "../../leitstand/ProfilZieleVoll.jsx";
+import { profilZieleVoll } from "../../leitstand/ziele.js";
+import * as K from "../hotfix-kette-1213.welt.js";
 
 const q = new URLSearchParams(location.search);
 setDemo(true);
@@ -26,9 +31,16 @@ const projekte = q.get("leer") === "1" ? [] : [
   projekt("p3", "Bahnsteig West (erfunden)", 300, 0, "2026-12-14", "2027-02-26"),
 ];
 const daten = { weeks: [], lnState: {}, istState: {}, projekte, soll: { soll: [], darf_regeln: true }, historie: { zeilen: [] }, fristen: [], quellen: {}, stand: "2026-12-10T08:00:00.000Z", kontoFehltMa: [] };
+const SOLL = { weeks: K.wochen(), lnState: K.lnState(), istState: {}, projekte: [{ id: "pA", titel: "Gleis 3 (erfunden)", baustellen: [K.BAUSTELLEN.A] }, { id: "pB", titel: "Weiche 12 (erfunden)", baustellen: [K.BAUSTELLEN.B] }],
+  soll: { soll: [{ ziel: "gesamt", wert: 0.9, einheit: "anteil", art: "ersetzt", stand: "2026-12-01" }], darf_regeln: true }, historie: { zeilen: [] }, fristen: [], quellen: {}, stand: K.JETZT,
+  lnVersand: [{ projekt_key: "*", aktiv: true, plan: { rhythmus: "woechentlich", wochentag: 1 } }, { projekt_key: "pA", aktiv: true, plan: {} }], kontoFehltMa: [] };
+const profilR = () => profilZieleVoll("einsatzleiter", { gelesen: true, aufgaben: [] }, { heute: K.HEUTE, einsaetze: [],
+  gewicht: { soll_h: 940, ist_h: 905, verlust_h: 95, gewicht: 0.48, glieder: [2, 3, 4], budget_h: 60, soll_quelle: "gesamt" } });
 
 createRoot(document.getElementById("root")).render(
   <div className="shell"><aside className="side no-print" aria-label="Menü (Attrappe)" /><main className="main"><div className="content">
-    <LeitstandAnsicht daten={daten} faelle={[]} heute={HEUTE} jetzt={new Date("2026-12-10T08:00:00.000Z")} darf porten={{}} />
+    {q.get("profil") === "1" ? <ProfilZieleVollAnsicht drole="einsatzleiter" r={profilR()} porten={{}} />
+      : q.get("soll") === "1" ? <LeitstandAnsicht daten={SOLL} faelle={K.faelle()} heute={K.HEUTE} jetzt={new Date(K.JETZT)} darf porten={{}} />
+      : <LeitstandAnsicht daten={daten} faelle={[]} heute={HEUTE} jetzt={new Date("2026-12-10T08:00:00.000Z")} darf porten={{}} />}
   </div></main></div>,
 );

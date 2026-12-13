@@ -24,13 +24,22 @@ Le Leitstand complet (`zwilling:leitstand_voll_1213`) doit être allumé pour qu
   part écoulée du Zeitraum : « Hält » ou « Nachtrag nötig », et le plafond d'heures par semaine jusqu'à la fin. Quantités
   seules, jamais un prix.
 
-**Lectures** (clé AN seulement) : `push_erreichbarkeit` (déjà autorisée par `plan.select`). Aucune écriture, aucune
+**Chantier ① « Soll descendu »** (PARTIEL #5, #25, #55, #56, #58, Mission 195) :
+- **Rang 4 descendu** : le Soll général G se répartit sur les maillons 2-7 (perte permise 1 − G comme celle des valeurs de
+  départ ; 95 % → 97 % confirmées), au lieu d'être copié sur les maillons ≥ 5.
+- **Rang 2, le contrat** : le Versandtermin du LN de chaque projet actif (`ln_mail_einstellungen`) fixe le Soll du maillon 5.
+- **Tous les appelants** (Leitstand, modèle premium, Mein Regelkreis, Regler, Regler premium) reçoivent les rangs 2 et 3.
+- **Objectif du profil** : la perte permise de ses maillons en heures (« Erlaubter Verlust aus dem Gesamtziel ») ; les
+  conditions : 0 h bloquée ; le Teamleiter : ses faits portant une Schicht remontent en heures.
+
+**Lectures** (clé AN seulement) : `push_erreichbarkeit` (déjà autorisée par `plan.select`) ; `ln_mail_einstellungen` (projet, actif,
+Zeitplan — lecture RLS existante `ln_mail_leser`, seulement si `ln:mail_ms_1203` est allumée). Aucune écriture, aucune
 migration, aucune donnée de paie ni de santé.
 
 **AUS** : rien n'est lu, rien n'est rendu ; chaque fonction rend exactement ce qu'elle rendait (paramètres neufs ignorés),
 la condition System reste « nicht gemessen » (banc `q1-konzept-1213.test.jsx` ①, ⑥).
 
-**Bancs** : `src/modules/zwillingRegler/__tests__/q1-konzept-1213.test.jsx` (UTC et Europe/Berlin) ; les bancs
+**Bancs** : `src/modules/zwillingRegler/__tests__/q1-konzept-1213.test.jsx`, `q1-soll-1213.test.jsx` (UTC et Europe/Berlin) ; les bancs
 `q1-kapitel-*-1213` restent les témoins de l'écart clé éteinte.
 
 **Retour** : `read_from` sans la clé (ou ≠ "an") ; relu dans les 5 minutes.

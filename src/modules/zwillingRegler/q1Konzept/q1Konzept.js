@@ -119,6 +119,126 @@ export function fristenSoll(einsaetze = [], heute = "", fristTage = FRIST_HIER) 
 }
 
 // ------------------------------------------------------------
+//  BATCH ① « SOLL DESCENDU » (PARTIEL #5, #25, #55, #56, #58, Mission 195)
+// ------------------------------------------------------------
+/**
+ * #25 / #58 · Rang 4 : le Soll général DESCENDU à chaque maillon (et non plus copié sur les maillons ≥ 5).
+ * Le Soll général G est la part des heures commandées qui doit arriver au bout. La perte permise (1 − G) se répartit
+ * entre les maillons comme la perte des valeurs de départ (ch. 11) : le maillon nr garde 1 − (1 − G) × perte_départ(nr) / perte_départ(7),
+ * jamais moins que G. Avec G = 95 % : 100 % planifiées, 97 % confirmées, 97 % effectuées, 95 % prouvées — l'exemple du concept.
+ * @param g      le Soll général (part 0..1)
+ * @param start  les valeurs de départ { [nr]: part } (STARTWERTE de stundenKette.js)
+ * @returns { [nr 2..7]: part } | null (G illisible)
+ */
+export function gesamtAbgeleitet(g, start = {}) {
+  const G = num(g);
+  if (G == null || !(G > 0) || G > 1) return null;
+  const ende = num(start[7]);
+  const total = ende != null ? 1 - ende : 0;
+  const out = {};
+  for (const nr of [2, 3, 4, 5, 6, 7]) {
+    const sv = num(start[nr]);
+    const teil = total > 0 && sv != null ? Math.min(1, Math.max(0, (1 - sv) / total)) : 1;
+    out[nr] = R4(Math.max(G, 1 - (1 - G) * teil));
+  }
+  return out;
+}
+
+/**
+ * #5 · « Les objectifs des profils ne sont plus indépendants : ce sont les parts de chaque profil dans l'objectif général. »
+ * La perte que chaque maillon a le droit de faire, en heures, descendue du Soll de la chaîne : Soll(nr − 1) − Soll(nr), × maillon 1.
+ * @param soll   sollJeGliederVoll() → { [nr]: { wert } }
+ * @param basis  les heures du maillon 1 (commandées) de la fenêtre
+ * @returns { [nr 2..7]: heures permises } | {} (sans base)
+ */
+export function verlustBudget(soll = {}, basis = null) {
+  const b = num(basis);
+  if (b == null || !(b > 0)) return {};
+  const out = {};
+  let vorher = 1;
+  for (const nr of [2, 3, 4, 5, 6, 7]) {
+    const w = soll[nr] && num(soll[nr].wert) != null ? num(soll[nr].wert) : vorher;
+    out[nr] = R1(Math.max(0, vorher - w) * b);
+    vorher = Math.min(vorher, w);
+  }
+  return out;
+}
+
+/** #5 · Les règles du Teamleiter (ch. 11 : Abläufe, tâches) : il ne tient ni maillon ni condition (tableaux du ch. 3), ses
+ *  écarts remontent en heures bloquées quand le fait porte une Schicht. */
+export const TEAMLEITER_REGELN = Object.freeze(["kette_schritt_wartet", "aufgabe_blockiert", "aufgabe_ueberfaellig"]);
+
+const wochentagIso = (iso) => { const w = new Date(`${iso}T12:00:00Z`).getUTCDay(); return w === 0 ? 7 : w; };
+
+/** Le Zeitplan du versand (même normalisation que le serveur ln-mail : lnMailRegeln.planNormal), réduit à ce qui fixe la date. */
+export function versandPlan(roh) {
+  const o = roh && typeof roh === "object" ? roh : {};
+  const wt = Number(o.wochentag);
+  return {
+    rhythmus: ["woechentlich", "taeglich", "manuell"].includes(o.rhythmus) ? o.rhythmus : "woechentlich",
+    wochentag: Number.isInteger(wt) && wt >= 1 && wt <= 7 ? wt : 1,
+    periode: o.periode === "vortag" ? "vortag" : "vorwoche",
+    pausiert: o.pausiert === true,
+  };
+}
+
+/** Le jour du Versandtermin qui emporte le LN d'une Schicht (null : manuel ou en pause — aucun Termin dans le contrat). */
+export function versandTermin(iso, roh) {
+  if (!isoOk(iso)) return null;
+  const p = versandPlan(roh);
+  if (p.pausiert || p.rhythmus === "manuell") return null;
+  if (p.rhythmus === "taeglich") {
+    // période « vortag » : le Termin du lendemain ; période « vorwoche » : le premier Termin après le dimanche de la semaine
+    return p.periode === "vortag" ? plusTage(iso, 1) : plusTage(montagVon(iso), 7);
+  }
+  if (p.periode === "vortag") { let d = plusTage(iso, 1); for (let i = 0; i < 7 && wochentagIso(d) !== p.wochentag; i += 1) d = plusTage(d, 1); return d; }
+  return plusTage(plusTage(montagVon(iso), 7), p.wochentag - 1);
+}
+
+/**
+ * #56 · Rang 2 : le contrat. Le Versandtermin du LN de chaque projet (ln_mail_einstellungen : actif, Zeitplan du projet sur
+ * celui de « * », comme le serveur) fixe l'échéance du maillon 5 de ses heures ; les heures d'un projet sans Termin gardent
+ * l'échéance de la Frist (faelligAm 5). Rien n'est rendu si aucune heure planifiée n'a de Termin.
+ * @param einsaetze   Schichten mesurées ({ iso, stunden, geplant, projekt })
+ * @param heute       ISO
+ * @param planVon     (einsatz) → Zeitplan brut du projet | null (pas de versand actif)
+ * @param fristTage   { ln_3t } (pour les heures sans Termin)
+ * @returns { 5: { wert, stand, faellig_h, geplant_h, vertrag_h } } | {}
+ */
+export function vertragSoll(einsaetze = [], heute = "", planVon = () => null, fristTage = FRIST_HIER) {
+  if (!isoOk(heute) || typeof planVon !== "function") return {};
+  const geplant = (Array.isArray(einsaetze) ? einsaetze : []).filter((x) => x && x.geplant && isoOk(x.iso) && num(x.stunden) > 0);
+  let total = 0, faellig = 0, vertrag = 0;
+  for (const x of geplant) {
+    const h = num(x.stunden);
+    let plan = null;
+    try { plan = planVon(x); } catch { plan = null; }
+    const termin = plan ? versandTermin(x.iso, plan) : null;
+    const f = termin || faelligAm(5, x.iso, fristTage);
+    total += h;
+    if (termin) vertrag += h;
+    if (f && f <= heute) faellig += h;
+  }
+  if (!(total > 0) || !(vertrag > 0)) return {};
+  return { 5: { wert: R4(faellig / total), stand: heute, faellig_h: R1(faellig), geplant_h: R1(total), vertrag_h: R1(vertrag) } };
+}
+
+/** Le lecteur des Zeitpläne pour vertragSoll : lignes ln_mail_einstellungen + projets du Leitstand (clé de projet = titre ou id). */
+export function planLeser(zeilen, projekte = []) {
+  if (!Array.isArray(zeilen) || !zeilen.length) return null;
+  const m = new Map(zeilen.filter((z) => z && z.projekt_key != null).map((z) => [String(z.projekt_key), z]));
+  const global = m.get("*");
+  const jeSchluessel = new Map();
+  for (const p of Array.isArray(projekte) ? projekte : []) {
+    if (!p) continue;
+    const zeile = m.get(String(p.id));
+    if (!zeile || zeile.aktiv !== true) continue;   // comme le serveur : seul un projet actif part au Termin
+    jeSchluessel.set(txt(p.titel) || txt(p.id), { ...((global && global.plan) || {}), ...(zeile.plan || {}) });
+  }
+  return jeSchluessel.size ? (x) => jeSchluessel.get(txt(x && x.projekt)) || null : null;
+}
+
+// ------------------------------------------------------------
 //  #33 · LE BILAN REFERME LA BOUCLE
 // ------------------------------------------------------------
 export const BILANZ_TOLERANZ = 0.05;   // 5 % au-dessus de l'enveloppe : « Nachtrag nötig »

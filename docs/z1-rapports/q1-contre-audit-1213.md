@@ -19,7 +19,8 @@ regler-verlauf-1213. Clés allumées dans les bancs : `zwilling:leitstand_voll_1
 `zwilling:alle_sinne_1213`, `zwilling:ein_zustand_1213` (aucune clé interdite).
 
 **Compte** (audit sur la fusion) : OK **24** · PARTIEL **41** · MANQUE **4** · HORS PORTÉE **1** (total 70).
-**Après correction sous clé** `zwilling:q1_konzept_1213` : OK **24** · PARTIEL **41** · CORRIGÉ **4** · MANQUE **0** · HORS PORTÉE **1**.
+**Après correction sous clé** `zwilling:q1_konzept_1213` : OK **24** · PARTIEL **37** · CORRIGÉ **8** (dont #56 en partie) · MANQUE **0** · HORS PORTÉE **1**
+(4 MANQUE + chantier ① : #5, #25, #55, #58 ; #56 en partie, reste compté PARTIEL → HF1).
 Les quatre MANQUE : **#33** (le bilan ne referme pas la boucle), **#42** (condition Système sans règle), **#47** (le goulot ne
 fixe aucune priorité), **#57** (rang 3 du Soll — les échéances — jamais fourni). Ils sont codés sous clé dans un second temps
 (section « Les quatre MANQUE corrigés » en fin de rapport).
@@ -36,7 +37,7 @@ Ligne 19 : HORS PORTÉE confirmé (bloc b) de 050000 neutralisé, refus de `rech
 | 2 | Rien hors de l'app | q1-kapitel-1 › #2 (aucun http, fetch, XHR ou WebSocket dans zwillingRegler/, zwillingZustand/, eineHand.js ; Lexoffice seulement côté Kraftstoff) | OK |
 | 3 | Régulateur : Soll, Ist, écart, agit jusqu'à ce que l'écart disparaisse | q1-kapitel-1 › #3 (ketteRechnen, sollJeGliederVoll, profilSollAusGesamt ; ausnahmen → vues réelles ; handDeckt niv. 3+, dauerauftragHand niv. 4) | PARTIEL — rien n'agit à partir de l'écart lui-même : aucun levier lancé et remesuré jusqu'à écart 0 |
 | 4 | Une seule boucle, de la commande au bilan | q1-kapitel-1 › #4 (7 maillons mesurés, maillon 1 = LV, maillon 7 = Abrufe, luecke = basis − ende) ; relancé leitstand-voll-1213 ① | OK (clé leitstand_voll) |
-| 5 | Chaque profil tient un maillon ; objectifs descendent, écarts remontent | q1-kapitel-1 › #5 (Soll général → Soll profil ; pertes au profil ; poids = 1) | PARTIEL — Teamleiter sans maillon ni condition ; Soll des profils de condition = 0 ; objectifs ch. 11 fixes |
+| 5 | Chaque profil tient un maillon ; objectifs descendent, écarts remontent | q1-kapitel-1 › #5 (Soll général → Soll profil ; pertes au profil ; poids = 1) | CORRIGÉ (sous clé, chantier ①, banc q1-soll-1213 ⑤) — était PARTIEL : objectif de chaque profil = sa perte permise en heures descendue du Soll général ; conditions : 0 h bloquée (« toutes ses conditions en règle ») ; Teamleiter : ni maillon ni condition dans les tableaux du ch. 3, ses faits portant une Schicht remontent en heures |
 | 6 | Soll et Ist se déduisent seuls | q1-kapitel-1 › #6 (Startwerte → historie → LV → leitung ; le plan seul mesure 1–3) ; relancé leitstand-voll-1213 ② | OK |
 | 7 | Présent dans chaque module, douze capacités | q1-kapitel-1 › #7 (68 vues ont leur fiche ; bande sur 63 écrans ; satzStand honnête) ; relancé modul-verhalten-1213 | PARTIEL — 6 écrans « fait », 57 « geplant » ; 12 capacités non vérifiées écran par écran |
 | 8 | Tout ce qui est smart devient un organe relié | q1-kapitel-1 › #8 (constats avec titulaire et katalog_id ; 9 hôtes ; Ketten, Dauerauftrag, Josan-Assistent branchés) ; relancé alle-sinne-1213 | PARTIEL — Lohn-Prüfassistent non branché (paie intouchable) ; Planungsassistent ne publie aucun constat |
@@ -66,7 +67,7 @@ Ligne 19 : HORS PORTÉE confirmé (bloc b) de 050000 neutralisé, refus de `rech
 
 | # | ligne du concept | preuve exécutée | statut |
 |---|---|---|---|
-| 25 | Soll général fixé tout en haut | q1-kapitel-3 › #25 (sollJeGliederVoll, gesamtZiel) ; relancé leitstand-voll-1213-pglite (« gesamt » posé par la GF, refusé au Lohn) | PARTIEL — n'agit que sur les maillons ≥ 5 |
+| 25 | Soll général fixé tout en haut | q1-kapitel-3 › #25 (sollJeGliederVoll, gesamtZiel) ; relancé leitstand-voll-1213-pglite (« gesamt » posé par la GF, refusé au Lohn) | CORRIGÉ (sous clé, chantier ①, banc q1-soll-1213 ②) — était PARTIEL : n'agissait que sur les maillons ≥ 5 |
 | 26 | Maillon 1 : Soll LV par projet et par fonction | q1-kapitel-3 › #26 (enveloppe au prorata, geschätzt) ; leitstand-voll-1213 | PARTIEL — Soll par fonction additionné ; la Kette der Stunde prend le maillon 1 sur le plan seul |
 | 27 | Maillon 2 : Wochenplan | q1-kapitel-3 › #27 (Schichten qui comptent ; perte 20 h recalculée) | OK |
 | 28 | Maillon 3 : confirmées | q1-kapitel-3 › #28 (perte 67,2 h recalculée) | OK |
@@ -101,10 +102,10 @@ Ligne 19 : HORS PORTÉE confirmé (bloc b) de 050000 neutralisé, refus de `rech
 | 52 | Ist calculé depuis plan, confirmation, Durchführung, LN, Ist-Zeit, documents, véhicules, logements | q1-kapitel-4 › #52 (une source par maillon ; nachweis, TÜV, unterkunft traduits en heures) ; relancé alle-sinne-1213 | OK |
 | 53 | Estimation marquée « estimé », remplacée par la mesure | q1-kapitel-4 › #53 (stundenVoll geschätzt → plan → gemessen ; LV geschätzt) | PARTIEL — Durchführung, LN, Freigabe en retard restent « nicht gemessen », sans estimation |
 | 54 | Fraîcheur et source ; trop vieux = veraltet | q1-kapitel-4 › #54 ; relancé concept-reste-1213-schirm | OK |
-| 55 | Six sources du Soll dans l'ordre | q1-kapitel-4 › #55 (SOLL_QUELLEN, sollAbleiten rangs 1–6) | PARTIEL — sollJeGliederVoll ignore le rang 3 |
-| 56 | Rang 2 : le contrat (Soll LV, dates, Versandtermin) | q1-kapitel-4 › #56 (projektSoll, wochenAnteil, maillon 1 vertrag) | PARTIEL — aucun appelant ne passe `vertrag` ; Versandtermin jamais lu ; Soll par fonction additionné |
+| 55 | Six sources du Soll dans l'ordre | q1-kapitel-4 › #55 (SOLL_QUELLEN, sollAbleiten rangs 1–6) | CORRIGÉ (sous clé : #57 + chantier ①, bancs q1-konzept-1213 ④, q1-soll-1213 ④) — était PARTIEL : rang 3 jamais fourni ; tous les appelants reçoivent les rangs 2 et 3 |
+| 56 | Rang 2 : le contrat (Soll LV, dates, Versandtermin) | q1-kapitel-4 › #56 (projektSoll, wochenAnteil, maillon 1 vertrag) | CORRIGÉ en partie (sous clé, chantier ①, banc q1-soll-1213 ③) — Versandtermin lu (ln_mail_einstellungen) → rang 2 du maillon 5, passé par chaque appelant ; reste : Soll par fonction additionné au maillon 1 (ligne 26 → HF1) |
 | 57 | Rang 3 : échéances (Nachweis, TÜV, Führerschein, Fristen, Monatsabschluss) | q1-kapitel-4 › #57 (même avec des Fristen réglées, tout reste Startwert) | CORRIGÉ pour les maillons 3, 4, 5 (sous clé, banc q1-konzept-1213 ④) — était MANQUE ; reste : maillon 6 (Monatsabschluss, paie) |
-| 58 | Rang 4 : Soll général descendu au maillon | q1-kapitel-4 › #58 (gesamt sur 5–7 ; 95 h au LN) | PARTIEL — maillons 2–4 restent Startwert ; copié, pas dérivé |
+| 58 | Rang 4 : Soll général descendu au maillon | q1-kapitel-4 › #58 (gesamt sur 5–7 ; 95 h au LN) | CORRIGÉ (sous clé, chantier ①, banc q1-soll-1213 ②) — était PARTIEL : maillons 2–4 restaient Startwert ; copié, pas dérivé |
 | 59 | Rang 5 : médiane des 4 meilleures sur 12 | q1-kapitel-4 › #59 (14 semaines → 0,94 ; < 4 → null) ; relancés stundenkette-1213, leitstand-voll-1213-pglite | OK |
 | 60 | Rang 6 : valeur de départ | q1-kapitel-4 › #60 (STARTWERTE) | OK |
 | 61 | Chaque Soll : origine, date, valeur atteignable | q1-kapitel-4 › #61 (rendu : origine, « erreichbar: 98 % », « Startwert des Konzepts ») | PARTIEL — la date du Soll n'est pas affichée |
@@ -166,3 +167,27 @@ dont `fix:nur_hauptprofil_1213` de 121300 — absentes de `docs/schalter/ETAT-CI
 Captures relues (#33, bloc « Bilanz schließt den Kreis », clé AN, données inventées : Nachtrag nötig / Hält / Noch nicht gemessen) :
 `docs/z1-rapports/captures-q1/bilanz-{390,1440,2560}{,-dunkel}.png` — scène `src/modules/zwillingRegler/__tests__/browser/q1-bilanz.html`
 (?dark=1, ?leer=1, ?aus=1). Aucun débordement horizontal aux trois largeurs, aucune erreur de console.
+
+## Chantier ① « Soll descendu » — PARTIEL #5, #25, #55, #56, #58 et Mission 195 (même clé, feu vert de C)
+
+Banc : `src/modules/zwillingRegler/__tests__/q1-soll-1213.test.jsx` (14 tests, vert UTC et Europe/Berlin). Bancs relancés :
+47 fichiers (q1-*, concept-reste, stundenkette, leitstand-premium, d1, hotfix-kette, q2/q6, katalog-ueberall, design.*, q9,
+schalter/, m2-t12/) 520/522, et 11 fichiers (leitstand/__tests__ dont leitstand-voll-1213*, etape7 regler-*, hotfix-regler*,
+raccord7, reglerPremium, leitstandPremium, entete-alle) 116/116, dans les deux fuseaux — les 2 rouges sont ceux d'avant
+(ClientFehlerTafel, ETAT-CIBLE), étrangers à ce lot.
+
+| # | ligne du concept | preuve | statut |
+|---|---|---|---|
+| 25, 58 | Soll général fixé en haut, descendu au maillon | `gesamtAbgeleitet` (q1Konzept.js) : la perte permise 1 − G répartie comme celle des valeurs de départ ; G = 95 % → 100/97/97/95/95/95 % (l'exemple du concept), G = 90 % → 94 % confirmées ; `sollJeGliederVoll` rang 4 sur les maillons 2-7 ; banc ② | CORRIGÉ |
+| 56 | Rang 2 : le contrat | `laden.js` lit `ln_mail_einstellungen` (projet, actif, Zeitplan — seulement si `ln:mail_ms_1203` existe) ; `versandTermin` / `vertragSoll` / `planLeser` : la part des heures dont le Versandtermin est passé = Soll du maillon 5, rang 2 (projet inactif : la Frist) ; banc ③ | CORRIGÉ en partie ; reste : Soll par fonction au maillon 1 → HF1 (ligne 26) |
+| 55, 195 | Six sources dans l'ordre ; sources LV et Fristen fournies | `q1SollOptionen` (rechnen.js) : rangs 2 et 3 pour Leitstand, modèle premium, Mein Regelkreis, Regler, Regler premium ; banc ④ (modèle : maillon 5 « vertrag », 3 « fristen », 2 « gesamt ») | CORRIGÉ |
+| 5 | Chaque profil tient un maillon ; objectifs descendent | `verlustBudget` + `profilSollAusGesamt` (clé AN) : `budget_h` (perte permise en heures) par profil, conditions 0 h (`blockiert_soll_h`), `organisationBedingung` pour le Teamleiter ; puce « Erlaubter Verlust aus dem Gesamtziel » dans Mein Regelkreis ; banc ⑤ | CORRIGÉ |
+
+Captures relues : `docs/z1-rapports/captures-q1/soll-{390,1440}{,-dunkel}.png` (chaîne : Soll de chaque maillon venu du
+contrat, des échéances et du Soll général 90 %) et `profil-{390,1440}{,-dunkel}.png` (Mein Regelkreis, perte permise) ; scène
+`q1-bilanz.html?soll=1` / `?profil=1`. Aucun débordement, aucune erreur de console.
+
+**Observé, non touché** : la capture montre au maillon 5 « Engpass » avec « Soll 0 % » le dimanche — les LN de la semaine ne sont
+dus qu'au Versandtermin du lundi, le Soll est juste ; mais le goulot (`ketteSumme`) se calcule sur la perte brute, pas sur
+l'écart au Soll. Sous la clé, #47 réordonne donc sur un goulot qui peut ne pas être en retard. À trancher (Z1) : goulot = écart
+au Soll le plus grand.

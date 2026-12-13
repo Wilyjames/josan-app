@@ -2,8 +2,9 @@
 //  Z1 · CONTRE-AUDIT Q1 (13.12.2026, HF2) — le branchement des quatre manques dans le Leitstand (vue d'hier et premium),
 //  un seul calcul pour les deux. Clé zwilling:q1_konzept_1213 ; AUS : null, l'appelant garde le calcul d'hier.
 // ============================================================
-import { q1KonzeptAn, systemFaelle, fristenSoll, bilanzSchluss, FRIST_HIER } from "./q1Konzept.js";
-import { projektSoll, bilanzStunden, aktiveProjekte } from "../leitstand/kette.js";
+import { q1KonzeptAn, systemFaelle, fristenSoll, bilanzSchluss, FRIST_HIER, vertragSoll, planLeser, TEAMLEITER_REGELN } from "./q1Konzept.js";
+import { projektSoll, bilanzStunden, aktiveProjekte, ketteVoll } from "../leitstand/kette.js";
+import { stundenVoll } from "../leitstand/ziele.js";
 import { fristWirkt } from "../leitstand/fristenWirken.js";
 import { trackerParameter } from "../../projekte/trackerEinstellungen.js";
 
@@ -20,15 +21,49 @@ export const fristTage = () => ({
  * @param faelle la file
  * @param v      ketteVoll de la fenêtre ({ kette, einsaetze })
  * @param heute  ISO
- * @returns null (clé AUS) | { faelle, fristen, engpass, bilanz }
+ * @returns null (clé AUS) | { faelle, fristen, vertrag, organisation, engpass, bilanz }
  */
+/**
+ * Les sources du Soll que le concept met avant l'historique (rangs 2 et 3) — pour CHAQUE appelant de sollJeGliederVoll
+ * (Leitstand, Mein Regelkreis, Regler, Regler premium). Mission 195 / Q1 #55.
+ * @param daten      la lecture du Leitstand (weeks, lnState, istState, projekte, stand, lnVersand)
+ * @param heute      ISO
+ * @param einsaetze  les Schichten déjà mesurées (sinon mesurées ici sur toutes les semaines lues)
+ * @returns {} (clé AUS) | { fristen, vertrag }
+ */
+export function q1SollOptionen(daten, heute = "", einsaetze = null) {
+  if (!q1KonzeptAn() || !daten) return {};
+  let e = Array.isArray(einsaetze) ? einsaetze : null;
+  if (!e) {
+    try {
+      e = ketteVoll(Array.isArray(daten.weeks) ? daten.weeks : [], { lnState: daten.lnState, istState: daten.istState, projekte: daten.projekte || [], stand: daten.stand, vorschau: false }).einsaetze;
+    } catch { e = []; }
+  }
+  const tage = fristTage();
+  const planVon = planLeser(daten.lnVersand, aktiveProjekte(daten.projekte));
+  return { fristen: fristenSoll(e, heute, tage), vertrag: planVon ? vertragSoll(e, heute, planVon, tage) : {} };
+}
+
+/** #5 · Les heures que les faits du Teamleiter bloquent (Abläufe, tâches portant une Schicht) — une entrée pour profilSollAusGesamt. */
+export function organisationBedingung(faelle = [], einsaetze = []) {
+  let h = 0, n = 0;
+  for (const f of Array.isArray(faelle) ? faelle : []) {
+    if (!f || !TEAMLEITER_REGELN.includes(f.regel)) continue;
+    n += 1;
+    const x = stundenVoll(f, einsaetze);
+    if (x && x.art !== "geschaetzt") h += x.h;   // seules les heures d'une Schicht (mesurées ou du plan) : jamais un forfait
+  }
+  return { key: "organisation", profil: "teamleiter", gemessen: true, faelle: n, stunden: Math.round(h * 10) / 10, einheit: "h" };
+}
+
 export function q1Rechnen(daten, faelle = [], v = null, heute = "") {
   if (!q1KonzeptAn() || !v) return null;
   const einsaetze = Array.isArray(v.einsaetze) ? v.einsaetze : [];
   const sys = systemFaelle(daten && daten.kontoFehltMa, einsaetze);
   return {
     faelle: sys.length ? [...(Array.isArray(faelle) ? faelle : []), ...sys] : faelle,
-    fristen: fristenSoll(einsaetze, heute, fristTage()),
+    ...q1SollOptionen(daten, heute, einsaetze),
+    organisation: organisationBedingung(faelle, einsaetze),
     engpass: v.kette && v.kette.engpass ? v.kette.engpass : null,
     bilanz: bilanzSchluss(aktiveProjekte(daten && daten.projekte), heute, { projektSoll, bilanzStunden, zeitraum }),
   };
