@@ -5,7 +5,8 @@
 //   ③ G5 : le plan envoyé tire les modules ensemble ;
 //   ④ A1 : le Planungsassistent reçoit le Soll de couverture de la boucle ;
 //   ⑤ R3 : Unterkunft et Fahrgemeinschaft connaissent le plan proposé avant qu'il soit écrit ;
-//   ⑥ A8 : les propositions suivent le plan (l'envoi fait relire les modules qui en dépendent).
+//   ⑥ A8 : les propositions suivent le plan (l'envoi fait relire les modules qui en dépendent) ;
+//   ⑦ O2 : le Vorausblick donne la Machbarkeit et la Wochenprognose Kraftstoff des semaines à venir.
 // ============================================================
 import { describe, it, expect, vi, afterEach } from "vitest";
 import fs from "node:fs";
@@ -290,5 +291,66 @@ describe("⑥ A8 — les propositions suivent le plan : l'envoi fait relire les 
     const { default: Mitgezogen } = await import("../q3/Mitgezogen.jsx");
     const html = r(h(Mitgezogen, { weekTag: "KW51" }));
     expect(html).toContain("Vorschläge neu gelesen: Fahrgemeinschaft, Unterkunft, Material, Kraftstoff");
+  });
+});
+
+describe("⑦ O2 — le Vorausblick donne la Machbarkeit et la Wochenprognose Kraftstoff des semaines à venir", () => {
+  // Trois semaines du plan : une passée (ignorée), deux à venir ; heute = jeudi 17.12.2026.
+  const W = (tag, monday) => ({ tag, monday, blocks: [] });
+  const WEEKS = [W("alt", "2026-12-07"), W("kw52", "2026-12-21"), W("kw51", "2026-12-14")];
+  it("pur : les semaines à venir (lundi de la semaine en cours compris), triées, au plus 4", async () => {
+    await lade({});
+    const { kommendeWochen } = await import("../q3/vorausO2.js");
+    expect(kommendeWochen(WEEKS, "2026-12-17").map((w) => w.tag)).toEqual(["kw51", "kw52"]);
+    expect(kommendeWochen(null, "2026-12-17")).toBeNull();
+  });
+  it("pur : Machbarkeit et Kraftstoff par KW — le juge de l'app appelé, une source muette = nicht gemessen", async () => {
+    await lade({});
+    const O = await import("../q3/vorausO2.js");
+    const wochen = O.kommendeWochen(WEEKS, "2026-12-17");
+    const pruefen = ({ week }) => (week.tag === "kw51" ? { gelesen: true, posten: 3, luecken: 1 } : { gelesen: true, posten: 0, luecken: 0 });
+    const m = O.machbarkeitJeKw({ wochen, q: { weeks: WEEKS, sd: { mitarbeiter: [] } }, pruefen });
+    expect(m.stand).toBe("gemessen");
+    expect(m.wochen.map((w) => [w.kw, w.ton])).toEqual([[51, "gefahr"], [52, "ok"]]);
+    expect(O.machbarkeitKachel(m.wochen[0])).toEqual({ wert: "1", fuss: "Lücke · 3 offen", ton: "gefahr" });
+    expect(O.machbarkeitJeKw({ wochen, pruefen: null }).stand).toBe(O.NICHT_GEMESSEN);
+    expect(O.machbarkeitJeKw({ wochen, pruefen: () => ({ gelesen: false }) }).wochen[0]).toMatchObject({ gelesen: false, posten: null, ton: "grau" });
+    const prognose = ({ week, preisEurL }) => ({ summe: week.tag === "kw51" ? { anzahl: 4, offen: 0, geschaetzt: 1, km: 320.4, liter: 24.6, eur: preisEurL ? 41.2 : null } : { anzahl: 0, offen: 0, geschaetzt: 0, km: 0, liter: 0, eur: 0 } });
+    const sd = { mitarbeiter: [], preis: "1.68" };
+    const k = O.kraftstoffJeKw({ wochen, sd, basis: { matrix: {}, fahrzeuge: [] }, prognose });
+    expect(k.wochen[0]).toMatchObject({ kw: 51, fahrten: 4, km: 320.4, eur: 41.2, preisFehlt: false });
+    const n = (x) => x.replace(/ /g, " ");
+    const t = O.kraftstoffKachel(k.wochen[0]);
+    expect([n(t.wert), n(t.fuss), t.ton]).toEqual(["41 €", "320 km · 25 l · 1 geschätzt", "ok"]);
+    expect(O.kraftstoffKachel(k.wochen[1])).toMatchObject({ wert: "0 km", fuss: "keine Fahrt im Plan" });
+    const ohnePreis = O.kraftstoffJeKw({ wochen, sd: { mitarbeiter: [] }, basis: { matrix: {} }, prognose });
+    expect(O.kraftstoffKachel(ohnePreis.wochen[0]).fuss).toContain("Preis fehlt");
+    expect(O.kraftstoffJeKw({ wochen, sd, basis: null, prognose }).stand).toBe(O.NICHT_GEMESSEN);
+  });
+  it("AUS : le Vorausblick ne charge et ne calcule rien de plus ; AN : d.o2 avec les vrais juges de l'app", async () => {
+    const fab = { prognose: () => null, vorschau: () => null, jetzt: new Date("2026-12-17T08:00:00Z") };
+    const { wochePruefen } = await import("../../einsatzsteuerung/wochePruefen.js");
+    const { wochenPrognose } = await import("../../kraftstoff/wochenPrognose.js");
+    const q = { weeks: WEEKS, sd: { mitarbeiter: [], preis: 1.7 }, vw: {} };
+    await lade({});
+    let V = await import("../etape6/components/Vorausblick.jsx");
+    expect(V.vorausblickRechnen(q, { ...fab, o2: { pruefen: wochePruefen, prognose: wochenPrognose, basis: { matrix: {}, fahrzeuge: [] } } }).o2).toBeUndefined();
+    let geladen = 0;
+    const { mitO2 } = await import("../q3/vorausO2Laden.js");
+    const basisFab = async () => ({ ...fab });
+    expect((await mitO2(basisFab)()).o2).toBeUndefined();
+    await lade({ [Q3]: "an" });
+    V = await import("../etape6/components/Vorausblick.jsx");
+    const d = V.vorausblickRechnen(q, { ...fab, o2: { pruefen: (x) => { geladen += 1; return wochePruefen(x); }, prognose: wochenPrognose, basis: { matrix: {}, fahrzeuge: [] } } });
+    expect(geladen).toBe(2);
+    expect(d.o2.machbarkeit.wochen.map((w) => [w.weekTag, w.gelesen, w.posten])).toEqual([["kw51", true, 0], ["kw52", true, 0]]);
+    expect(d.o2.kraftstoff.wochen.map((w) => [w.kw, w.fahrten, w.km])).toEqual([[51, 0, 0], [52, 0, 0]]);
+    const { default: VorausO2 } = await import("../q3/VorausO2.jsx");
+    const html = r(h(VorausO2, { o2: d.o2 }));
+    expect(html).toContain('data-anker="zwilling.q3.voraus-o2"');
+    expect(html).toContain("Machbarkeit je KW");
+    expect(html).toContain("Kraftstoff-Prognose je KW");
+    expect(html).not.toMatch(/<select|type="date"/);
+    expect(r(h(VorausO2, { o2: null }))).toBe("");
   });
 });

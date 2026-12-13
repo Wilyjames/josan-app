@@ -53,7 +53,17 @@ chapitres 7 et 8 (organes, raccordements, grands groupes), trouvé par le contre
   Fichiers : `q3/nachziehen.js` ; `q3/mitgezogenStand.js` (appel dans `sendungMelden`, déjà posé à l'envoi par G5) ;
   `q3/Mitgezogen.jsx`. Aucun hôte de plus.
 
+- **O2 (ch. 7) — la prévision donne l'Ist des semaines à venir : Machbarkeit et Wochenprognose Kraftstoff** : sous le
+  Vorausblick de la Lage, la carte « Machbarkeit und Kraftstoff » pour les semaines du plan à venir (au plus 4) :
+  Machbarkeit par KW = le juge de « Diese Woche prüfen » (`wochePruefen` → `machbarkeit`), postes ouverts et lacunes,
+  rien d'écrit ; Kraftstoff par KW = la Wochenprognose du Kraftstoff-Manager (`wochenPrognose`, prix des Stammdaten,
+  mêmes lectures : distances, parc, logements, Weg-Toleranz), sans résolution des liens de carte (« geschätzt », dit).
+  Source muette → « nicht gemessen ». AUS : la fabrique du Vorausblick d'hier, rien chargé. Fichiers : `q3/vorausO2.js`,
+  `q3/vorausO2Laden.js`, `q3/VorausO2.jsx` ; `etape6/components/Vorausblick.jsx` (import, une ligne dans le calcul, la
+  fabrique enveloppée, la carte après la carte d'hier — premium compris).
+
 **Bancs** : `src/modules/zwillingRegler/__tests__/q3-konzept-1213.test.jsx`. Scènes : `zwillingRegler/__tests__/browser/raccord36.html?v=assistent&q3=1`, `raccord36.html?v=vorschlag&q3=1` (`&soll=start` : lecture tombée), `zwillingRegler/__tests__/browser/q3.html?v=mitgezogen|imvorschlag` (`&dark=1`, `&an=0`).
+Scène O2 : `zwillingRegler/etape6/__tests__/browser/vorausblick.html?s=o2`.
 Captures : `docs/z1-rapports/captures-q3k-1213/`.
 
 **Retour** : retirer la clé de `read_from`.

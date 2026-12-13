@@ -11,7 +11,7 @@ import { kontrolleAn } from "../kontrolle.js";
 import { premiumUeberallAn } from "../../premium/schalter.js"; import VorausblickPremium from "../../premium/VorausblickPremium.jsx";   // Z1 D1 (13.12)
 import { abdeckung4Wochen, ablaufGegenPlan, NICHT_GEMESSEN, ZU_WENIG_VERLAUF, lvBisEnde, lvMitSchaetzung, ungewoehnlich, planReihe } from "../vorausblick.js";
 import { schalterAn } from "../../../../data/backendFlag.js";
-import { q2An } from "../../q2/schalter.js"; import { abwesenheitPrognose, abwesenheitKacheln, ABW_HINWEIS } from "../../q2/abwesenheitPrognose.js";   // Z1 · Q2 (13.12) : prévision des absences, clé zwilling:q2_konzept_1213 (AUS : rien de plus)
+import { q2An } from "../../q2/schalter.js"; import { abwesenheitPrognose, abwesenheitKacheln, ABW_HINWEIS } from "../../q2/abwesenheitPrognose.js"; import { q3An } from "../../q3/schalter.js"; import { mitO2 } from "../../q3/vorausO2Laden.js"; import { kommendeWochen, machbarkeitJeKw, kraftstoffJeKw } from "../../q3/vorausO2.js"; import VorausO2 from "../../q3/VorausO2.jsx";   // Z1 · Q2 (13.12) : prévision des absences, clé zwilling:q2_konzept_1213 (AUS : rien de plus)
 
 /** Z1 fix 4 : l'enveloppe LV et l'inhabituel (clé zwilling:alle_sinne_1213 ; AUS : ni lecture ni rendu de plus). */
 export const SINNE_SCHALTER = "zwilling:alle_sinne_1213";
@@ -58,7 +58,8 @@ const CSS = `
 const kurzTag = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || "")); return m ? `${m[3]}.${m[2]}.` : ""; };
 
 /** Le calcul pur (bancs) : `q` = ce que l'hôte donne ; les deux fabriques sont celles de l'app (injectables). */
-export function vorausblickRechnen(q, { prognose, vorschau, jetzt = new Date(), lvTracker = null, lvDaten = null, zaehlen = null }) {
+export function vorausblickRechnen(q, f) {   // Q3 · O2 : `f` gardé entier (f.o2)
+  const { prognose, vorschau, jetzt = new Date(), lvTracker = null, lvDaten = null, zaehlen = null } = f;
   const vw = (q && q.vw) || {};
   let bedarf = null, abl = null;
   try {
@@ -78,6 +79,7 @@ export function vorausblickRechnen(q, { prognose, vorschau, jetzt = new Date(), 
     raus.lv = lvMitSchaetzung(lvBisEnde(tr));
   }
   if (q2An()) raus.abwesenheit = abwesenheitPrognose({ antraege: q && Array.isArray(q.antraege) ? q.antraege : null, weeks: q && Array.isArray(q.weeks) ? q.weeks : null, heute: heute(jetzt) });   // Q2 : AUS, aucune clé de plus
+  if (q3An() && f.o2) { const wochen = kommendeWochen(q && Array.isArray(q.weeks) ? q.weeks : null, heute(jetzt)); raus.o2 = { machbarkeit: machbarkeitJeKw({ wochen, q: q || {}, pruefen: f.o2.pruefen, jetzt: jetzt.toISOString() }), kraftstoff: kraftstoffJeKw({ wochen, sd: (q && q.sd) || null, basis: f.o2.basis, prognose: f.o2.prognose }) }; }   // Q3 · O2 (AUS : rien)
   if (typeof zaehlen === "function") raus.ungewoehnlich = ungewoehnlich(planReihe(q && Array.isArray(q.weeks) ? q.weeks : null, heute(jetzt), zaehlen));
   return raus;
 }
@@ -98,7 +100,8 @@ async function echteFabriken() {
 }
 
 /** @param {{ quellen?: Function|null, start?: object|null, fabriken?: Function }} props */
-export default function Vorausblick({ quellen = null, start = null, fabriken = echteFabriken } = {}) {
+const fabrikenStandard = mitO2(echteFabriken);   // Q3 · O2 : AUS, echteFabriken telle quelle
+export default function Vorausblick({ quellen = null, start = null, fabriken = fabrikenStandard } = {}) {
   const an = kontrolleAn();
   const [d, setD] = useState(start);
   // l'hôte passe une flèche neuve à chaque rendu (la Lage se repeint chaque minute) : la dernière est gardée, le calcul
@@ -118,13 +121,13 @@ export default function Vorausblick({ quellen = null, start = null, fabriken = e
     return () => { lebt = false; clearTimeout(t); clearInterval(iv); };
   }, [an, hatQuelle, start, fabriken]);
   if (!an || (!quellen && !start)) return null;
-  if (premiumUeberallAn()) return <VorausblickPremium d={d} />;   // Z1 D1 : zwilling:premium_ueberall_1213 — AUS : la suite, d'hier
+  if (premiumUeberallAn()) return <><VorausblickPremium d={d} />{d && d.o2 ? <VorausO2 o2={d.o2} /> : null}</>;   // Z1 D1 : zwilling:premium_ueberall_1213 — AUS : la suite, d'hier   // Q3 · O2
 
   const ab = d && d.abdeckung;
   const ap = d && d.ablauf;
   const fehlend = ab && Array.isArray(ab.fehlend) ? ab.fehlend : [];
   const defizitKw = ab && Array.isArray(ab.wochen) ? ab.wochen.filter((w) => w.defizit > 0).length : 0;
-  return (
+  return (<>
     <section className="sx-karte z6v" data-anker="zwilling.vorausblick" aria-labelledby="z6v-t">
       <style>{CSS}</style>
       <div className="z6v-kopf">
@@ -226,5 +229,6 @@ export default function Vorausblick({ quellen = null, start = null, fabriken = e
         </>
       ) : null}
     </section>
-  );
+    {d && d.o2 ? <VorausO2 o2={d.o2} /> : null}{/* Q3 · O2 : AUS, d.o2 absent */}
+  </>);
 }
