@@ -78,7 +78,7 @@ describe("Tableau C l. 350 · le « Ja » de Josan sur l'échelle unique", () =>
     const vorher = await handelnBefehl(autonomieAnwenden(erinnern(), { welt: stufe3 }), opt);
     expect(vorher.pruefungen.map((p) => p.art)).toEqual(["empfaenger"]);
     setzen({ ...MIT });
-    const nachher = await handelnBefehl(autonomieAnwenden(erinnern(), { welt: welt(NETZ_AUTO) }), opt);
+    const nachher = await handelnBefehl(autonomieAnwenden(erinnern(), { welt: welt(NETZ_AUTO) }), { ...opt, karte: { ...opt.karte, [EINE_SKALA_SCHALTER]: "an" } });
     expect(nachher.pruefungen.map((p) => p.art)).toEqual(["autonomie", "empfaenger"]);
     expect(nachher.pruefungen[0].text).toMatch(/aus dem Netz · Netz 2/);
   });
