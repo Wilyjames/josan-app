@@ -28,11 +28,11 @@ export function text() {
     if (!b) { b = { name: m.bereich, zeilen: [] }; bereiche.push(b); }
     const z = matrix[v];
     const marke = m.ohneBand ? " (ohne Bande)" : m.schutz === "lohn" ? " (Lohnschutz)" : "";
-    b.zeilen.push(`| \`${v}\` ${zelle(m.modul)}${marke} | ${FAEHIGKEIT_IDS.map((f) => (z[f].da ? "✓" : "·")).join(" | ")} | ${summen.jeAnsicht[v]} |`);
+    b.zeilen.push(`| \`${v}\` ${zelle(m.modul)}${marke} | ${FAEHIGKEIT_IDS.map((f) => (z[f].da ? "✓" : z[f].halb ? "½" : "·")).join(" | ")} | ${summen.jeAnsicht[v]} |`);
   }
   const tabellen = bereiche.map((b) => `### ${b.name}\n\n${kopf}\n${linie}\n${b.zeilen.join("\n")}`).join("\n\n");
 
-  const summenZeilen = FAEHIGKEITEN.map((f) => `| ${f.nr} | ${f.name} | ${summen.jeFaehigkeit[f.id]} / ${summen.ansichten} |`).join("\n");
+  const summenZeilen = FAEHIGKEITEN.map((f) => `| ${f.nr} | ${f.name} | ${summen.jeFaehigkeit[f.id]} / ${summen.ansichten}${summen.halbJeFaehigkeit[f.id] ? ` (+ ${summen.halbJeFaehigkeit[f.id]} ½)` : ""} |`).join("\n");
   const mitBand = Object.keys(MODUL_KARTE).filter((v) => !MODUL_KARTE[v].ohneBand);
   const min = Math.min(...mitBand.map((v) => summen.jeAnsicht[v]));
   const wenigste = mitBand.filter((v) => summen.jeAnsicht[v] === min).map((v) => `\`${v}\``).join(", ");
@@ -75,6 +75,9 @@ ${summenZeilen}
 Schirme mit den wenigsten Fähigkeiten (${min}): ${wenigste}.
 
 ## Legende und Quellen
+
+- **½** — halb belegt, zählt nicht als ✓: 12 Antworten & Üben — „Frage an Josan“ (AssistentFrage) steht im Josan-Tiroir jedes Schirms
+  (\`src/modules/smart/components/JosanTiroir.jsx\`, für Profile mit Assistent); Üben auf einer Kopie ist nicht belegt (Entscheid Z1, 13.12).
 
 - **1 Sehen, 2 Verstehen, 6 Empfehlen** — auf jedem Schirm mit Bande: Stand und „Zuerst“ (\`${QUELLE.band}\`),
   „Warum?“ (\`warumKette\`, \`${QUELLE.gesten}\`). Lohnschirme: nur der Fortschritt, „Warum?“ ohne erstes Ereignis.

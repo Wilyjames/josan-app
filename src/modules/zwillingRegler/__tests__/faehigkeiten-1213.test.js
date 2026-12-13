@@ -48,6 +48,7 @@ describe("① die zwölf Fähigkeiten und alle Schirme", () => {
         expect(e.quelle).toBe(e.belege[0].quelle);
       } else {
         expect(e.da).toBe(false);
+        if (e.halb) { expect(f, `${v}/${f} : seul « antworten » peut être à moitié (Z1 13.12)`).toBe("antworten"); expect(e.grund).toBe("halb"); continue; }
         expect(e.grund, `${v}/${f}`).toMatch(/^(geplant$|nicht anwendbar: )/);
       }
     }
@@ -194,5 +195,29 @@ describe("⑤ Summen und Dokument", () => {
   });
   it(`${"docs/zwilling/FAEHIGKEITEN-1213.md"} ist aktuell (node scripts/zwilling/faehigkeiten-liste.mjs)`, () => {
     expect(lies(ZIEL)).toBe(docText());
+  });
+});
+
+describe("⑧ 12 Antworten & Üben : à moitié (décision Z1 13.12), jamais ✓", () => {
+  const matrix = faehigkeitenJeAnsicht();
+  it("chaque écran à bande porte ½ (halb), aucun ✓ ; les vues sans bande ne portent rien", () => {
+    for (const [v, m] of Object.entries(MODUL_KARTE)) {
+      const a = matrix[v].antworten;
+      expect(a.da, v).toBe(false);
+      expect(!!a.halb, v).toBe(!m.ohneBand);
+    }
+  });
+  it("la preuve de « répondre » : AssistentFrage dans le JosanTiroir de la coque, pour les profils avec Assistent ; « Üben » dit geplant", () => {
+    const a = matrix.plan.antworten;
+    expect(a.quelle).toBe("src/modules/smart/components/JosanTiroir.jsx");
+    expect(fs.existsSync(path.join(process.cwd(), a.quelle))).toBe(true);
+    expect(lies(a.quelle)).toContain('data-anker="josan-tiroir-frage"');
+    const app = lies("src/legacy/App.jsx");
+    const i = app.indexOf("<JosanTiroir offen={josanTiroir}");
+    expect(i).toBeGreaterThan(0);
+    expect(app.slice(Math.max(0, i - 1200), i)).toContain('allow.includes("assistent")');
+    expect(app.slice(i, i + 2000)).toContain("<AssistentFrage ");
+    expect(a.wie).toMatch(/Üben auf einer Kopie: geplant/);
+    expect(faehigkeitenSummen().jeFaehigkeit.antworten).toBe(0);
   });
 });

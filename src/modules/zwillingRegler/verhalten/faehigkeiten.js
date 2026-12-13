@@ -152,6 +152,11 @@ export const IMPAKT_JE_VIEW = Object.freeze({
 const OHNE_BAND = "nicht anwendbar: keine Bande — der Schirm ist selbst eine Ansicht des Zwillings; diese Matrix prüft nur Bande und Verhalten des Kapitels 6";
 const HANDELN_GEPLANT = "Auf keinem Modulschirm führt der Zwilling nach Autonomiestufe aus: Bande und Verhalten öffnen, schlagen vor oder handeln auf Klick (die Autonomiestufen gelten für Ketten, Daueraufträge und Netz, lib/ketten/eineHand.js).";
 const ANTWORTEN_GEPLANT = "„Frage an Josan“ steht im Josan-Knopf der App-Hülle (für Profile mit Assistent); Üben auf einer Kopie ist nicht belegt — die Fähigkeit zählt erst mit beiden.";
+/** Z1 (13.12) : « Antworten » est belegt (AssistentFrage dans le tiroir Josan de chaque écran, profils avec Assistent),
+ *  « Üben auf einer Kopie » ne l'est pas : la capacité compte à MOITIÉ (`halb`), jamais comme ✓. */
+export const ANTWORTEN_QUELLE = "src/modules/smart/components/JosanTiroir.jsx";
+const ANTWORTEN_HALB = Object.freeze({ da: false, halb: true, grund: "halb", quelle: ANTWORTEN_QUELLE,
+  wie: "Antworten: „Frage an Josan“ (AssistentFrage) im Josan-Tiroir jedes Schirms, für Profile mit Assistent; Üben auf einer Kopie: geplant", hinweis: ANTWORTEN_GEPLANT });
 
 /** Les comportements codés d'une vue (annoncés par la phrase, plus ZUSATZ), sans `band`. */
 export function verhaltenDerAnsicht(view) {
@@ -191,7 +196,7 @@ export function faehigkeitenDerAnsicht(view) {
     }
     if (belege.length) out[fid] = Object.freeze({ da: true, quelle: belege[0].quelle, wie: belege.map((b) => b.wie).join(" · "), belege: Object.freeze(belege) });
     else if (fid === "handeln") out[fid] = Object.freeze({ da: false, grund: "geplant", hinweis: HANDELN_GEPLANT });
-    else if (fid === "antworten") out[fid] = Object.freeze({ da: false, grund: "geplant", hinweis: ANTWORTEN_GEPLANT });
+    else if (fid === "antworten") out[fid] = ANTWORTEN_HALB;   // Z1 (13.12) : « répondre » compte à moitié ; « Üben » n'est pas coché tant qu'il n'existe pas
     else out[fid] = Object.freeze({ da: false, grund: "geplant" });
   }
   return Object.freeze(out);
@@ -209,6 +214,7 @@ export function faehigkeitenSummen(matrix = faehigkeitenJeAnsicht()) {
     jeAnsicht[v] = FAEHIGKEIT_IDS.filter((f) => z[f].da).length;
     for (const f of FAEHIGKEIT_IDS) if (z[f].da) jeFaehigkeit[f] += 1;
   }
+  const halbJeFaehigkeit = Object.fromEntries(FAEHIGKEIT_IDS.map((f) => [f, Object.values(matrix).filter((z) => z[f].halb).length]));
   const ansichten = Object.keys(matrix).filter((v) => !MODUL_KARTE[v].ohneBand).length;
-  return { jeAnsicht, jeFaehigkeit, ansichten, gesamt: Object.values(jeAnsicht).reduce((a, b) => a + b, 0) };
+  return { jeAnsicht, jeFaehigkeit, halbJeFaehigkeit, ansichten, gesamt: Object.values(jeAnsicht).reduce((a, b) => a + b, 0) };
 }

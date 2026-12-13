@@ -28,104 +28,104 @@ oder nicht anwendbar. Im Zweifel steht `·`.
 
 | Schirm | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | Σ |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| `plan` Einsatzsteuerung · Wochenplan | ✓ | ✓ | · | ✓ | · | ✓ | ✓ | ✓ | · | ✓ | ✓ | · | 8 |
-| `unbest` Bestätigung | ✓ | ✓ | ✓ | ✓ | · | ✓ | ✓ | ✓ | · | ✓ | ✓ | · | 9 |
-| `bestaetigungen` Bestätigung | ✓ | ✓ | ✓ | ✓ | · | ✓ | ✓ | · | · | ✓ | · | · | 7 |
-| `durchfuehrung` Durchführung · Zeitbefund | ✓ | ✓ | · | · | ✓ | ✓ | · | · | · | ✓ | · | · | 5 |
-| `abwesenheiten` Abwesenheit | ✓ | ✓ | · | · | · | ✓ | ✓ | · | · | ✓ | · | · | 5 |
-| `urlaubverw` Abwesenheit | ✓ | ✓ | · | · | · | ✓ | ✓ | · | · | ✓ | · | · | 5 |
-| `antr` Anträge | ✓ | ✓ | · | · | · | ✓ | ✓ | · | · | ✓ | ✓ | · | 6 |
-| `wa` Bestätigung · Planversand | ✓ | ✓ | · | · | · | ✓ | · | · | · | ✓ | · | · | 4 |
-| `msgs` Dispoteam | ✓ | ✓ | · | · | · | ✓ | · | · | · | ✓ | · | · | 4 |
+| `plan` Einsatzsteuerung · Wochenplan | ✓ | ✓ | · | ✓ | · | ✓ | ✓ | ✓ | · | ✓ | ✓ | ½ | 8 |
+| `unbest` Bestätigung | ✓ | ✓ | ✓ | ✓ | · | ✓ | ✓ | ✓ | · | ✓ | ✓ | ½ | 9 |
+| `bestaetigungen` Bestätigung | ✓ | ✓ | ✓ | ✓ | · | ✓ | ✓ | · | · | ✓ | · | ½ | 7 |
+| `durchfuehrung` Durchführung · Zeitbefund | ✓ | ✓ | · | · | ✓ | ✓ | · | · | · | ✓ | · | ½ | 5 |
+| `abwesenheiten` Abwesenheit | ✓ | ✓ | · | · | · | ✓ | ✓ | · | · | ✓ | · | ½ | 5 |
+| `urlaubverw` Abwesenheit | ✓ | ✓ | · | · | · | ✓ | ✓ | · | · | ✓ | · | ½ | 5 |
+| `antr` Anträge | ✓ | ✓ | · | · | · | ✓ | ✓ | · | · | ✓ | ✓ | ½ | 6 |
+| `wa` Bestätigung · Planversand | ✓ | ✓ | · | · | · | ✓ | · | · | · | ✓ | · | ½ | 4 |
+| `msgs` Dispoteam | ✓ | ✓ | · | · | · | ✓ | · | · | · | ✓ | · | ½ | 4 |
 
 ### Abläufe & Koordination
 
 | Schirm | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | Σ |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| `koord` Koordination | ✓ | ✓ | ✓ | · | · | ✓ | ✓ | · | · | ✓ | · | · | 6 |
-| `todos` Aufgaben | ✓ | ✓ | · | · | · | ✓ | · | · | · | ✓ | · | · | 4 |
-| `todosall` Aufgaben | ✓ | ✓ | · | · | · | ✓ | · | · | · | ✓ | · | · | 4 |
-| `berichte` Berichte | ✓ | ✓ | · | · | · | ✓ | · | · | · | ✓ | · | · | 4 |
+| `koord` Koordination | ✓ | ✓ | ✓ | · | · | ✓ | ✓ | · | · | ✓ | · | ½ | 6 |
+| `todos` Aufgaben | ✓ | ✓ | · | · | · | ✓ | · | · | · | ✓ | · | ½ | 4 |
+| `todosall` Aufgaben | ✓ | ✓ | · | · | · | ✓ | · | · | · | ✓ | · | ½ | 4 |
+| `berichte` Berichte | ✓ | ✓ | · | · | · | ✓ | · | · | · | ✓ | · | ½ | 4 |
 
 ### LN & Projekte
 
 | Schirm | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | Σ |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| `ln` Leistungsnachweise | ✓ | ✓ | ✓ | ✓ | · | ✓ | · | · | · | ✓ | · | · | 6 |
-| `postfach` LN-Postfach | ✓ | ✓ | ✓ | · | · | ✓ | · | · | · | ✓ | · | · | 5 |
-| `projekte` Projekte | ✓ | ✓ | · | ✓ | ✓ | ✓ | · | · | · | ✓ | · | · | 6 |
+| `ln` Leistungsnachweise | ✓ | ✓ | ✓ | ✓ | · | ✓ | · | · | · | ✓ | · | ½ | 6 |
+| `postfach` LN-Postfach | ✓ | ✓ | ✓ | · | · | ✓ | · | · | · | ✓ | · | ½ | 5 |
+| `projekte` Projekte | ✓ | ✓ | · | ✓ | ✓ | ✓ | · | · | · | ✓ | · | ½ | 6 |
 
 ### Geld
 
 | Schirm | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | Σ |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| `fuel` Kraftstoff | ✓ | ✓ | · | · | ✓ | ✓ | · | · | · | ✓ | · | · | 5 |
-| `lohn` Lohn (Lohnschutz) | ✓ | ✓ | · | · | · | ✓ | · | · | · | · | · | · | 3 |
-| `lohnauto` Lohn (Lohnschutz) | ✓ | ✓ | · | · | · | ✓ | · | · | · | · | · | · | 3 |
-| `lohnmonat` Lohn (Lohnschutz) | ✓ | ✓ | · | · | · | ✓ | · | · | · | · | · | · | 3 |
-| `loehne` Lohn (Lohnschutz) | ✓ | ✓ | · | · | · | ✓ | · | · | · | · | · | · | 3 |
-| `finanzen` Statistik | ✓ | ✓ | · | ✓ | · | ✓ | · | · | · | ✓ | · | · | 5 |
-| `rentab` Statistik | ✓ | ✓ | · | ✓ | · | ✓ | · | · | · | ✓ | · | · | 5 |
-| `statzuord` Statistik | ✓ | ✓ | · | · | · | ✓ | · | · | · | ✓ | · | · | 4 |
-| `statkosten` Statistik | ✓ | ✓ | · | ✓ | · | ✓ | · | · | · | ✓ | · | · | 5 |
-| `kosten` Statistik | ✓ | ✓ | · | ✓ | · | ✓ | · | · | · | ✓ | · | · | 5 |
-| `defizit` Statistik | ✓ | ✓ | · | · | · | ✓ | · | · | · | ✓ | · | · | 4 |
-| `quartal` Statistik | ✓ | ✓ | · | ✓ | · | ✓ | · | · | · | · | · | · | 4 |
-| `monat` Statistik | ✓ | ✓ | · | ✓ | · | ✓ | · | · | · | · | · | · | 4 |
-| `bilanz` Bilanz | ✓ | ✓ | · | · | · | ✓ | · | · | · | ✓ | · | · | 4 |
+| `fuel` Kraftstoff | ✓ | ✓ | · | · | ✓ | ✓ | · | · | · | ✓ | · | ½ | 5 |
+| `lohn` Lohn (Lohnschutz) | ✓ | ✓ | · | · | · | ✓ | · | · | · | · | · | ½ | 3 |
+| `lohnauto` Lohn (Lohnschutz) | ✓ | ✓ | · | · | · | ✓ | · | · | · | · | · | ½ | 3 |
+| `lohnmonat` Lohn (Lohnschutz) | ✓ | ✓ | · | · | · | ✓ | · | · | · | · | · | ½ | 3 |
+| `loehne` Lohn (Lohnschutz) | ✓ | ✓ | · | · | · | ✓ | · | · | · | · | · | ½ | 3 |
+| `finanzen` Statistik | ✓ | ✓ | · | ✓ | · | ✓ | · | · | · | ✓ | · | ½ | 5 |
+| `rentab` Statistik | ✓ | ✓ | · | ✓ | · | ✓ | · | · | · | ✓ | · | ½ | 5 |
+| `statzuord` Statistik | ✓ | ✓ | · | · | · | ✓ | · | · | · | ✓ | · | ½ | 4 |
+| `statkosten` Statistik | ✓ | ✓ | · | ✓ | · | ✓ | · | · | · | ✓ | · | ½ | 5 |
+| `kosten` Statistik | ✓ | ✓ | · | ✓ | · | ✓ | · | · | · | ✓ | · | ½ | 5 |
+| `defizit` Statistik | ✓ | ✓ | · | · | · | ✓ | · | · | · | ✓ | · | ½ | 4 |
+| `quartal` Statistik | ✓ | ✓ | · | ✓ | · | ✓ | · | · | · | · | · | ½ | 4 |
+| `monat` Statistik | ✓ | ✓ | · | ✓ | · | ✓ | · | · | · | · | · | ½ | 4 |
+| `bilanz` Bilanz | ✓ | ✓ | · | · | · | ✓ | · | · | · | ✓ | · | ½ | 4 |
 
 ### Ressourcen
 
 | Schirm | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | Σ |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| `fzliste` Fuhrpark | ✓ | ✓ | · | ✓ | · | ✓ | · | · | · | ✓ | · | · | 5 |
-| `fzzuord` Fuhrpark | ✓ | ✓ | · | ✓ | · | ✓ | · | · | · | ✓ | · | · | 5 |
-| `fzprotokoll` Fuhrpark | ✓ | ✓ | · | ✓ | · | ✓ | · | · | · | ✓ | · | · | 5 |
-| `fzpostfach` Fuhrpark | ✓ | ✓ | · | · | · | ✓ | · | · | · | ✓ | · | · | 4 |
-| `fzfuehrerschein` Fuhrpark | ✓ | ✓ | · | ✓ | · | ✓ | · | · | · | ✓ | · | · | 5 |
-| `fzadac` Fuhrpark | ✓ | ✓ | · | ✓ | · | ✓ | · | · | · | ✓ | · | · | 5 |
-| `fzwartung` Fuhrpark | ✓ | ✓ | · | ✓ | · | ✓ | · | · | · | ✓ | · | · | 5 |
-| `fzereignis` Fuhrpark | ✓ | ✓ | · | ✓ | · | ✓ | · | · | · | ✓ | · | · | 5 |
-| `fzfahrten` Fuhrpark | ✓ | ✓ | · | · | ✓ | ✓ | · | · | · | ✓ | · | · | 5 |
-| `fzversicherung` Fuhrpark | ✓ | ✓ | · | ✓ | · | ✓ | · | · | · | ✓ | · | · | 5 |
-| `fzkosten` Fuhrpark | ✓ | ✓ | · | ✓ | · | ✓ | · | · | · | ✓ | · | · | 5 |
-| `fahrgemeinschaft` Fahrgemeinschaft | ✓ | ✓ | · | · | · | ✓ | ✓ | ✓ | · | ✓ | · | · | 6 |
-| `material` Material | ✓ | ✓ | ✓ | ✓ | · | ✓ | · | · | · | ✓ | · | · | 6 |
-| `matverfolgung` Material | ✓ | ✓ | ✓ | · | · | ✓ | · | · | · | ✓ | · | · | 5 |
-| `unterkunft` Unterkunft | ✓ | ✓ | · | · | ✓ | ✓ | ✓ | · | · | ✓ | · | · | 6 |
+| `fzliste` Fuhrpark | ✓ | ✓ | · | ✓ | · | ✓ | · | · | · | ✓ | · | ½ | 5 |
+| `fzzuord` Fuhrpark | ✓ | ✓ | · | ✓ | · | ✓ | · | · | · | ✓ | · | ½ | 5 |
+| `fzprotokoll` Fuhrpark | ✓ | ✓ | · | ✓ | · | ✓ | · | · | · | ✓ | · | ½ | 5 |
+| `fzpostfach` Fuhrpark | ✓ | ✓ | · | · | · | ✓ | · | · | · | ✓ | · | ½ | 4 |
+| `fzfuehrerschein` Fuhrpark | ✓ | ✓ | · | ✓ | · | ✓ | · | · | · | ✓ | · | ½ | 5 |
+| `fzadac` Fuhrpark | ✓ | ✓ | · | ✓ | · | ✓ | · | · | · | ✓ | · | ½ | 5 |
+| `fzwartung` Fuhrpark | ✓ | ✓ | · | ✓ | · | ✓ | · | · | · | ✓ | · | ½ | 5 |
+| `fzereignis` Fuhrpark | ✓ | ✓ | · | ✓ | · | ✓ | · | · | · | ✓ | · | ½ | 5 |
+| `fzfahrten` Fuhrpark | ✓ | ✓ | · | · | ✓ | ✓ | · | · | · | ✓ | · | ½ | 5 |
+| `fzversicherung` Fuhrpark | ✓ | ✓ | · | ✓ | · | ✓ | · | · | · | ✓ | · | ½ | 5 |
+| `fzkosten` Fuhrpark | ✓ | ✓ | · | ✓ | · | ✓ | · | · | · | ✓ | · | ½ | 5 |
+| `fahrgemeinschaft` Fahrgemeinschaft | ✓ | ✓ | · | · | · | ✓ | ✓ | ✓ | · | ✓ | · | ½ | 6 |
+| `material` Material | ✓ | ✓ | ✓ | ✓ | · | ✓ | · | · | · | ✓ | · | ½ | 6 |
+| `matverfolgung` Material | ✓ | ✓ | ✓ | · | · | ✓ | · | · | · | ✓ | · | ½ | 5 |
+| `unterkunft` Unterkunft | ✓ | ✓ | · | · | ✓ | ✓ | ✓ | · | · | ✓ | · | ½ | 6 |
 
 ### Verwaltung & Konformität
 
 | Schirm | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | Σ |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| `stamm` Stammdaten | ✓ | ✓ | ✓ | ✓ | · | ✓ | · | · | · | · | · | · | 5 |
-| `dokumente` Pflichten · Nachweise | ✓ | ✓ | · | ✓ | · | ✓ | · | · | · | ✓ | · | · | 5 |
-| `schulungen` Schulungen | ✓ | ✓ | · | ✓ | · | ✓ | · | · | · | ✓ | · | · | 5 |
-| `psakleidung` PSA | ✓ | ✓ | · | ✓ | · | ✓ | · | · | · | · | · | · | 4 |
-| `medizinisch` Vorsorge | ✓ | ✓ | · | ✓ | · | ✓ | · | · | · | · | · | · | 4 |
-| `datencenter` Datencenter | ✓ | ✓ | · | · | · | ✓ | · | · | · | · | · | · | 3 |
-| `auditmappe` Audit | ✓ | ✓ | · | · | · | ✓ | · | · | · | ✓ | · | · | 4 |
-| `abweichungen` Abweichungen | ✓ | ✓ | · | · | ✓ | ✓ | · | · | · | ✓ | · | · | 5 |
-| `qmcockpit` QM | ✓ | ✓ | · | · | · | ✓ | · | · | · | ✓ | · | · | 4 |
-| `ueberwachung` Überwachung | ✓ | ✓ | · | · | · | ✓ | · | · | · | ✓ | · | · | 4 |
-| `dokumentation` Dokumentation | ✓ | ✓ | · | · | · | ✓ | · | · | · | · | · | · | 3 |
-| `notation` Notation | ✓ | ✓ | · | · | · | ✓ | · | · | · | · | · | · | 3 |
-| `verlauf` Verlauf | ✓ | ✓ | · | · | · | ✓ | · | · | · | ✓ | · | · | 4 |
-| `speicher` Papierkorb | ✓ | ✓ | ✓ | · | · | ✓ | · | · | · | · | · | · | 4 |
+| `stamm` Stammdaten | ✓ | ✓ | ✓ | ✓ | · | ✓ | · | · | · | · | · | ½ | 5 |
+| `dokumente` Pflichten · Nachweise | ✓ | ✓ | · | ✓ | · | ✓ | · | · | · | ✓ | · | ½ | 5 |
+| `schulungen` Schulungen | ✓ | ✓ | · | ✓ | · | ✓ | · | · | · | ✓ | · | ½ | 5 |
+| `psakleidung` PSA | ✓ | ✓ | · | ✓ | · | ✓ | · | · | · | · | · | ½ | 4 |
+| `medizinisch` Vorsorge | ✓ | ✓ | · | ✓ | · | ✓ | · | · | · | · | · | ½ | 4 |
+| `datencenter` Datencenter | ✓ | ✓ | · | · | · | ✓ | · | · | · | · | · | ½ | 3 |
+| `auditmappe` Audit | ✓ | ✓ | · | · | · | ✓ | · | · | · | ✓ | · | ½ | 4 |
+| `abweichungen` Abweichungen | ✓ | ✓ | · | · | ✓ | ✓ | · | · | · | ✓ | · | ½ | 5 |
+| `qmcockpit` QM | ✓ | ✓ | · | · | · | ✓ | · | · | · | ✓ | · | ½ | 4 |
+| `ueberwachung` Überwachung | ✓ | ✓ | · | · | · | ✓ | · | · | · | ✓ | · | ½ | 4 |
+| `dokumentation` Dokumentation | ✓ | ✓ | · | · | · | ✓ | · | · | · | · | · | ½ | 3 |
+| `notation` Notation | ✓ | ✓ | · | · | · | ✓ | · | · | · | · | · | ½ | 3 |
+| `verlauf` Verlauf | ✓ | ✓ | · | · | · | ✓ | · | · | · | ✓ | · | ½ | 4 |
+| `speicher` Papierkorb | ✓ | ✓ | ✓ | · | · | ✓ | · | · | · | · | · | ½ | 4 |
 
 ### Kommunikation & Smart
 
 | Schirm | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | Σ |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| `diagnose` Diagnose | ✓ | ✓ | · | ✓ | ✓ | ✓ | · | · | · | ✓ | · | · | 6 |
+| `diagnose` Diagnose | ✓ | ✓ | · | ✓ | ✓ | ✓ | · | · | · | ✓ | · | ½ | 6 |
 
 ### Leitung
 
 | Schirm | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | Σ |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| `cockpit` Cockpit | ✓ | ✓ | · | · | ✓ | ✓ | ✓ | ✓ | · | ✓ | · | · | 7 |
-| `gfcockpit` Cockpit | ✓ | ✓ | · | · | · | ✓ | ✓ | · | · | ✓ | · | · | 5 |
-| `ziele` Ziele | ✓ | ✓ | · | · | · | ✓ | · | · | · | · | · | · | 3 |
+| `cockpit` Cockpit | ✓ | ✓ | · | · | ✓ | ✓ | ✓ | ✓ | · | ✓ | · | ½ | 7 |
+| `gfcockpit` Cockpit | ✓ | ✓ | · | · | · | ✓ | ✓ | · | · | ✓ | · | ½ | 5 |
+| `ziele` Ziele | ✓ | ✓ | · | · | · | ✓ | · | · | · | · | · | ½ | 3 |
 
 ### Zwilling
 
@@ -158,11 +158,14 @@ oder nicht anwendbar. Im Zweifel steht `·`.
 | 9 | Handeln | 0 / 63 |
 | 10 | Nachvollziehen | 49 / 63 |
 | 11 | Lernen | 3 / 63 |
-| 12 | Antworten & Üben | 0 / 63 |
+| 12 | Antworten & Üben | 0 / 63 (+ 63 ½) |
 
 Schirme mit den wenigsten Fähigkeiten (3): `lohn`, `lohnauto`, `lohnmonat`, `loehne`, `datencenter`, `dokumentation`, `notation`, `ziele`.
 
 ## Legende und Quellen
+
+- **½** — halb belegt, zählt nicht als ✓: 12 Antworten & Üben — „Frage an Josan“ (AssistentFrage) steht im Josan-Tiroir jedes Schirms
+  (`src/modules/smart/components/JosanTiroir.jsx`, für Profile mit Assistent); Üben auf einer Kopie ist nicht belegt (Entscheid Z1, 13.12).
 
 - **1 Sehen, 2 Verstehen, 6 Empfehlen** — auf jedem Schirm mit Bande: Stand und „Zuerst“ (`src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx`),
   „Warum?“ (`warumKette`, `src/modules/zwillingRegler/etape5/gesten.js`). Lohnschirme: nur der Fortschritt, „Warum?“ ohne erstes Ereignis.
