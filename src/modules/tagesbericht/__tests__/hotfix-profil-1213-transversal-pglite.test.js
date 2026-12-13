@@ -1,0 +1,259 @@
+// ============================================================
+//  Z1 HOTFIX 2, revue transversale (13.12.2026) — « LE PROFIL PRINCIPAL SEULEMENT », PARTOUT OÙ L'ON DISTRIBUE PAR PROFIL.
+//  Clé fix:nur_hauptprofil_1213. Migration jugée : 20261213670000_zwilling_nur_hauptprofil_glocke (cloches).
+//   ① GARDE STATIQUE (échoue sur toute distribution NEUVE qui additionne les droles) :
+//      · toute fonction posée par une migration ≥ 20261213121300 qui lit `droles`, ou qui lit `.drole =` d'un profil, ou qui
+//        prend les profils d'un compte (zwilling_konto_profile) hors d'une GARDE DE DROIT, doit être nommée ci-dessous avec sa
+//        raison ET suivre la clé (corps qui lit zwilling_nur_hauptprofil_an) ;
+//      · tout fichier client (hors bancs) qui lit `droles` doit être dans l'instantané revu le 13.12 (liste ci-dessous).
+//      Une branche qui arrive (F5b, J2, N3, MESURE…) avec une distribution neuve par drole + droles fait rougir ce banc.
+//   ② PGlite, arbre ENTIER, comptes de prod rejoués (20 comptes, le maître à 15 profils) :
+//      · clé AUS : glocke_empfaenger et zwilling_hauptprofil_konten à l'octet comme avant 670000 ;
+//        la somme des comptes par profil = 69 (l'addition des droles) ;
+//      · clé AN : chaque distribution par profil (zwilling_profil_konten, zwilling_hauptprofil_konten, zwilling_verteil_konten,
+//        glocke_empfaenger « dispo:<profil> ») = zwilling_hp_konten (Träger choisi → profil principal → secondaire hors
+//        direction) ; somme = 27 ; le maître ne reçoit plus que les cloches de son profil ; aucune cloche perdue (profil
+//        résolu à personne → les destinataires d'hier) ; de bout en bout par glocke_senden (une copie par destinataire, Q7).
+//   ③ inverse : les corps d'hier.
+//  DONNÉES INVENTÉES (aucun nom).
+// ============================================================
+import fs from "node:fs";
+import path from "node:path";
+import process from "node:process";
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { weltAufbauen, KONTEN, DROLES } from "../../../__tests__/m2-s-droits/_welt.js";
+
+const J = (x) => JSON.stringify(x);
+const CWD = process.cwd();
+const lies = (f) => fs.readFileSync(path.join(CWD, f), "utf8");
+const MIGRATION = "20261213670000_zwilling_nur_hauptprofil_glocke.sql";
+const MIG = lies(`supabase/migrations/${MIGRATION}`);
+const INV = lies(`supabase/rollback/${MIGRATION.replace(".sql", "_inverse.sql")}`);
+const FIX = "fix:nur_hauptprofil_1213";
+const AB = "20261213121300";
+
+// ---------------------------------------------------------------- ① la garde statique
+const ohneKommentar = (s) => s.replace(/--[^\n]*/g, "");
+function funktionen() {
+  const dir = path.join(CWD, "supabase/migrations");
+  const out = [];
+  for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".sql") && x >= AB).sort()) {
+    const s = fs.readFileSync(path.join(dir, f), "utf8");
+    for (const m of s.matchAll(/create (?:or replace )?function\s+public\.(\w+)\s*\(([\s\S]*?)\$(\w*)\$([\s\S]*?)\$\3\$/gi)) out.push({ datei: f, name: m[1], body: ohneKommentar(m[4]) });
+  }
+  return out;
+}
+// la distribution SUIT la clé (corps qui la lit) ; la lecture de `droles` n'y vit que dans la branche AUS ou pour la résolution
+const MIT_SCHALTER = /zwilling_nur_hauptprofil_an\(\)/;
+const DROLES_ERLAUBT = {
+  zwilling_hp_traeger: "la résolution elle-même : l'étape « secondaire hors direction » d'un profil sans titulaire principal",
+  zwilling_traeger_lesen: "l'écran Träger : montre combien de comptes ont le profil en secondaire (lecture, aucune distribution)",
+  zwilling_profil_konten: "branche AUS (corps d'hier) ; AN : zwilling_hp_konten",
+  glocke_empfaenger: "branche AUS (corps d'hier) ; AN : zwilling_hp_konten pour « dispo:<profil du bureau> »",
+};
+const DROLE_GLEICH_ERLAUBT = {
+  ...DROLES_ERLAUBT,
+  zwilling_profil_traeger_setzen: "la trace « von_profil » de qui a choisi (drole du compte qui règle), aucune distribution",
+  zwilling_hp_hauptprofil: "le profil principal d'un compte (la règle elle-même)",
+  zwilling_hauptprofil_konten: "branche AUS (corps de 110000, drole seul) ; AN : zwilling_hp_konten",
+};
+// les profils d'un compte, seulement en GARDE DE DROIT (« a-t-il un profil du bureau », « est-il chefin / Leitung »)
+const GARDE = [
+  /cardinality\(public\.zwilling_konto_profile\(\w+\)\)\s*(=|>)\s*0/g,
+  /'(chefin|master)'\s*=\s*any\s*\(public\.zwilling_konto_profile\(\w+\)\)/g,
+  /public\.zwilling_konto_profile\(\w+\)\s*&&\s*array\[[^\]]*\]/g,
+];
+const KONTO_PROFILE_ERLAUBT = {
+  zwilling_verteil_profile: "branche AUS ; AN : zwilling_hp_konto_profile",
+  zwilling_ablauf_kontrolle: "garde + « la Leitung voit tout » (droit) ; AN : vue et Träger au profil principal",
+};
+// instantané client revu le 13.12 : chaque fichier lit `droles` pour un DROIT, une session, une trace ou une démo — aucune
+// distribution par l'addition (les distributions sont au serveur ; « Meine Schritte » : clé zwilling:mein_fokus_1208, 034100/034200)
+const CLIENT_DROLES = [
+  "src/AuthGate.jsx", "src/legacy/App.jsx", "src/lib/dev-harnisch.js", "src/lib/kvLeseRecht.js", "src/lib/lohnKontoProfile.js", "src/lib/lohnsaetze.js",
+  "src/lib/profil-laden.js", "src/lib/rechte.js", "src/lib/reparatur/r8Testkonten.js", "src/lib/roles.js", "src/lib/verlauf.js",
+  "src/ma/MaSchlank.jsx", "src/ma/maSchale.js", "src/modules/anschlaege/logic.js", "src/modules/diagnose/sammler.js",
+  "src/modules/dispoteam/komm/KommTeam.jsx", "src/modules/mitteilungen/MsgsView.jsx", "src/modules/notifications/glockeNoetig.js",
+  "src/modules/notifications/repository.js", "src/modules/projekte/nachtragAutor.js", "src/modules/tagesbericht/ablaufSicht.js",
+  "src/modules/tagesbericht/components/MeineAblaufSchritte.jsx", "src/modules/tagesbericht/schalter.js",
+  "src/modules/verwaltung/akteNoetig.js", "src/modules/zwillingRegler/ueberall.js",
+];
+function clientDateien(dir = path.join(CWD, "src"), out = []) {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) { if (e.name !== "__tests__" && e.name !== "node_modules") clientDateien(p, out); continue; }
+    if (/\.(js|jsx)$/.test(e.name) && !/\.test\./.test(e.name)) out.push(path.relative(CWD, p).split(path.sep).join("/"));
+  }
+  return out;
+}
+
+describe("① garde statique : aucune distribution neuve par l'addition des droles", () => {
+  const F = funktionen();
+  it("la revue voit les fonctions des migrations ≥ 121300 (dont les deux de 670000)", () => {
+    expect(F.length).toBeGreaterThan(20);
+    expect(F.filter((f) => f.datei === MIGRATION).map((f) => f.name).sort()).toEqual(["glocke_empfaenger", "zwilling_hauptprofil_konten"]);
+  });
+  it("lire `droles` : seulement les fonctions revues, et elles suivent la clé", () => {
+    const fehler = [];
+    for (const f of F.filter((x) => /\bdroles\b/.test(x.body))) {
+      if (!DROLES_ERLAUBT[f.name]) fehler.push(`${f.datei} · ${f.name} lit droles (distribution neuve ? elle doit suivre zwilling_hp_traeger)`);
+      else if (["zwilling_profil_konten", "glocke_empfaenger"].includes(f.name) && !MIT_SCHALTER.test(f.body)) fehler.push(`${f.datei} · ${f.name} sans la clé`);
+    }
+    expect(fehler).toEqual([]);
+  });
+  it("lire `.drole =` d'un profil (le principal SANS le Träger choisi) : seulement les fonctions revues", () => {
+    const fehler = F.filter((x) => /\.drole\s*(=|\bin\b|\bis\b)/.test(x.body) && !DROLE_GLEICH_ERLAUBT[x.name]).map((f) => `${f.datei} · ${f.name}`);
+    expect(fehler, "un profil → ses comptes passe par zwilling_hp_konten / zwilling_profil_konten / glocke_empfaenger").toEqual([]);
+  });
+  it("les profils d'un compte (zwilling_konto_profile) : en garde de droit, sinon revus et sous la clé", () => {
+    const fehler = [];
+    for (const f of F.filter((x) => x.body.includes("zwilling_konto_profile("))) {
+      const rest = GARDE.reduce((s, g) => s.replace(g, ""), f.body);
+      if (!rest.includes("zwilling_konto_profile(")) continue;
+      if (!KONTO_PROFILE_ERLAUBT[f.name] && !["zwilling_traeger_lesen", "zwilling_profil_traeger_setzen"].includes(f.name)) fehler.push(`${f.datei} · ${f.name}`);
+      else if (KONTO_PROFILE_ERLAUBT[f.name] && !MIT_SCHALTER.test(f.body)) fehler.push(`${f.datei} · ${f.name} sans la clé`);
+    }
+    expect(fehler).toEqual([]);
+  });
+  it("client : un fichier NEUF qui lit `droles` fait rougir (revue avant d'entrer dans l'instantané)", () => {
+    const jetzt = clientDateien().filter((f) => /\bdroles\b/.test(fs.readFileSync(path.join(CWD, f), "utf8"))).sort();
+    expect(jetzt.filter((f) => !CLIENT_DROLES.includes(f)), "fichier client neuf qui lit droles").toEqual([]);
+  });
+});
+
+// ---------------------------------------------------------------- ② PGlite : comptes de prod
+const ALLE = ["master", "chefin", "teamleiter", "einsatzleiter", "statistiker", "kraftstoff", "fuhrpark", "verwaltung", "lohn",
+  "material", "lnb", "projektmanager", "unterkunft", "fahrgemeinschaft", "qm"];
+const PROD = {
+  master1: { drole: "master", droles: ALLE }, master2: { drole: "master", droles: ["master", "chefin", "statistiker"] },
+  chefin1: { drole: "chefin", droles: ["chefin", "master", "statistiker", "projektmanager", "kraftstoff", "fuhrpark", "lohn"] },
+  chefin2: { drole: "chefin", droles: ["chefin", "unterkunft"] }, chefin3: { drole: "chefin", droles: ["chefin", "verwaltung"] },
+  einsatz1: { drole: "einsatzleiter", droles: ["einsatzleiter", "teamleiter", "fahrgemeinschaft"] }, einsatz2: { drole: "einsatzleiter", droles: ["einsatzleiter", "lnb"] },
+  lnb1: { drole: "lnb", droles: ["lnb", "qm"] }, lnb2: { drole: "lnb", droles: ["lnb", "einsatzleiter", "teamleiter"] }, lnb3: { drole: "lnb", droles: ["lnb", "material"] },
+  lohn1: { drole: "lohn", droles: ["lohn", "verwaltung"] },
+  material1: { drole: "material", droles: ["material", "fuhrpark"] }, material2: { drole: "material", droles: ["material", "kraftstoff", "fuhrpark", "lnb"] },
+  pm1: { drole: "projektmanager", droles: ["projektmanager", "statistiker"] },
+  qm1: { drole: "qm", droles: ["qm", "lnb"] }, qm2: { drole: "qm", droles: ["qm", "projektmanager", "material"] },
+  team1: { drole: "teamleiter", droles: ["teamleiter", "einsatzleiter"] },
+  verw1: { drole: "verwaltung", droles: ["verwaltung", "fahrgemeinschaft", "lohn", "material", "qm", "lnb", "kraftstoff"] },
+  verw2: { drole: "verwaltung", droles: ["verwaltung", "lohn"] }, verw3: { drole: "verwaltung", droles: ["verwaltung", "projektmanager"] },
+};
+const NAMEN = Object.keys(PROD);
+NAMEN.forEach((n, i) => { PROD[n].sub = `00000000-0000-4000-8000-0000444400${String(i + 1).padStart(2, "0")}`; });
+const sub = (k) => PROD[k].sub;
+const wer = (ids) => (ids || []).map((id) => NAMEN.find((n) => PROD[n].sub === id) || "fremd").sort();
+
+let W;
+const q = async (sql, p) => (await W.query(sql, p)).rows;
+const als = async (k, sql, p) => {
+  await W.exec("begin");
+  try {
+    await q("select set_config('request.jwt.claims', $1, true)", [J({ sub: sub(k), role: "authenticated" })]);
+    await W.exec("set local role authenticated");
+    const r = (await q(sql, p))[0].r;
+    await W.exec("commit");
+    return r;
+  } catch (e) { await W.exec("rollback"); return `${e.code}`; }
+};
+const schalter = (o) => q(`insert into public.app_config (key, value) values ('read_from', $1::jsonb)
+  on conflict (key) do update set value = public.app_config.value || excluded.value`, [J(o)]);
+const ohne = (k) => q("update public.app_config set value = value - $1 where key = 'read_from'", [k]);
+const glocke = async (an) => (await q("select coalesce(array_agg(g order by g), '{}') r from public.glocke_empfaenger($1) g", [an]))[0].r;
+const arr = async (fn, p) => (await q(`select coalesce((select array_agg(x order by x) from unnest(public.${fn}($1)) x), '{}') r`, [p]))[0].r;
+
+const ADRESSEN = [...ALLE.map((p) => `dispo:${p}`), "dispo", "dispo:mitarbeiter", "ma:*", "konto:" + "00000000-0000-4000-8000-000044440001", "dispo:"];
+async function aufnahme() {
+  const out = {};
+  for (const a of ADRESSEN) out[`glocke:${a}`] = await glocke(a);
+  for (const p of ALLE) out[`haupt:${p}`] = await arr("zwilling_hauptprofil_konten", p);
+  return out;
+}
+
+let VORHER;
+beforeAll(async () => {
+  W = await weltAufbauen({ ohne: [MIGRATION] });
+  await q("update public.profiles set aktiv = false where id = any ($1::uuid[])", [DROLES.map((d) => KONTEN[d].sub)]);
+  for (const n of NAMEN) {
+    await q("insert into auth.users (id, email) values ($1, $2)", [PROD[n].sub, `${n}@hf2t.test`]);
+    await q("insert into public.profiles (id, email, role, drole, droles, name, aktiv) values ($1, $2, 'disposition', $3, $4, $5, true)",
+      [PROD[n].sub, `${n}@hf2t.test`, PROD[n].drole, PROD[n].droles, `Konto ${n}`]);
+  }
+  await schalter({ "zwilling:katalog_verteilung_1213": "an", "zwilling:regler_1213": "an" });
+  VORHER = await aufnahme();
+  await W.exec(MIG);
+}, 900000);
+afterAll(async () => { if (W) await W.close(); });
+
+describe("② clé AUS : à l'octet ; l'addition d'hier = 69", () => {
+  it("absente puis « aus » : glocke_empfaenger (toutes adresses) et zwilling_hauptprofil_konten identiques", async () => {
+    await ohne(FIX);
+    expect(await aufnahme()).toEqual(VORHER);
+    await schalter({ [FIX]: "aus" });
+    expect(await aufnahme()).toEqual(VORHER);
+    await ohne(FIX);
+  }, 300000);
+  it("hier : 69 comptes par profil (somme), le maître dans chaque cloche « dispo:<profil> »", async () => {
+    let n = 0;
+    for (const p of ALLE) n += (await arr("zwilling_profil_konten", p)).length;
+    expect(n).toBe(69);
+    for (const p of ALLE) expect(wer(VORHER[`glocke:dispo:${p}`])).toContain("master1");
+  });
+});
+
+describe("② clé AN : toute distribution par profil = le Träger résolu (somme 27)", () => {
+  beforeAll(async () => {
+    await schalter({ [FIX]: "an" });
+    // le choix de la propriétaire (comme hotfix-profil-1213-pglite) : Statistiker → un compte de direction
+    await als("chefin1", "select public.zwilling_profil_traeger_setzen('statistiker', array[$1]::uuid[]) r", [sub("master2")]);
+  });
+  it("profil_konten = hauptprofil_konten = verteil_konten = zwilling_hp_konten, pour les 15 profils ; somme 27", async () => {
+    let n = 0;
+    for (const p of ALLE) {
+      const hp = await arr("zwilling_hp_konten", p);
+      expect(await arr("zwilling_profil_konten", p), p).toEqual(hp);
+      expect(await arr("zwilling_hauptprofil_konten", p), p).toEqual(hp);
+      expect(await arr("zwilling_verteil_konten", p), p).toEqual(hp);
+      n += hp.length;
+    }
+    expect(n).toBe(27);
+  });
+  it("la matrice du Regler suit (69 → 27)", async () => {
+    const m = await als("chefin1", "select public.zwilling_regler_lesen() -> 'matrix' r");
+    expect(m.reduce((s, x) => s + x.konten, 0)).toBe(27);
+  });
+  it("glocke_empfaenger « dispo:<profil> » = le Träger résolu ; résolu à personne → les destinataires d'hier", async () => {
+    for (const p of ALLE) {
+      const hp = await arr("zwilling_hp_konten", p);
+      expect(await glocke(`dispo:${p}`), p).toEqual(hp.length ? hp : VORHER[`glocke:dispo:${p}`]);
+    }
+    expect(wer(await glocke("dispo:fuhrpark"))).toEqual(["material1", "material2"]);   // hier : + master1, master2, chefin1
+    expect(wer(await glocke("dispo:statistiker"))).toEqual(["master2"]);               // le choix de la propriétaire
+    expect((await arr("zwilling_hp_konten", "unterkunft")).length).toBe(0);
+    expect(await glocke("dispo:unterkunft")).toEqual(VORHER["glocke:dispo:unterkunft"]); // aucune cloche perdue
+  });
+  it("le maître à 15 profils ne reçoit plus que les cloches de son profil (et celles d'un profil sans Träger)", async () => {
+    const bei = [];
+    for (const p of ALLE) if (wer(await glocke(`dispo:${p}`)).includes("master1")) bei.push(p);
+    expect(bei).toEqual(["master", "unterkunft"]);
+  });
+  it("les autres adresses (dispo, ma:*, konto:, dispo:mitarbeiter) : inchangées", async () => {
+    for (const a of ["dispo", "dispo:mitarbeiter", "ma:*", "konto:00000000-0000-4000-8000-000044440001", "dispo:"]) expect(await glocke(a), a).toEqual(VORHER[`glocke:${a}`]);
+  });
+  it("de bout en bout : glocke_senden à dispo:kraftstoff écrit une copie par Träger résolu (material2, verw1 — hier 6)", async () => {
+    const r = await als("chefin1", "select public.glocke_senden($1::jsonb) r", [J([{ an: "dispo:kraftstoff", id: "hf2t:kraftstoff:1", titel: "Test" }])]);
+    expect(typeof r).toBe("object");
+    const zeilen = await q("select empfaenger_id from public.notifications where quelle_id = 'hf2t:kraftstoff:1'");
+    expect(wer(zeilen.map((z) => z.empfaenger_id))).toEqual(wer(await arr("zwilling_hp_konten", "kraftstoff")));
+    expect(wer(VORHER["glocke:dispo:kraftstoff"]).length).toBeGreaterThan(zeilen.length);
+  });
+});
+
+describe("③ inverse", () => {
+  it("rend les corps d'hier (clé AN sans effet ensuite)", async () => {
+    await W.exec(INV);
+    expect(await aufnahme()).toEqual(VORHER);
+    const inv = INV.split("\n").filter((l) => !l.trim().startsWith("--")).join("\n");
+    expect(inv).not.toMatch(/\bdelete\s+from\b|\b(drop|truncate)\b/i);
+    await ohne(FIX);
+  }, 300000);
+});
