@@ -76,7 +76,7 @@ Décision de Z1 (13.12, 12:36) : la pose qui vient porte la candidate ; les clé
 | 28 e | `business:nachweis_abgelaufen_sperre_1213` | — | — | **absente** | **non** | fusion (N3 circuits) — ordre de la propriétaire : toutes les clés neuves allumées |
 | 28 f | `business:stunden_ohne_lv_position_1213` | — | — | **absente** | **non** | fusion (N3 circuits) — ordre de la propriétaire : toutes les clés neuves allumées |
 | 28 g | `fix:ks_glocken_badge_1213` | — | — | **absente** | **non** | fusion (N3, migration 200500) — ordre de la propriétaire : toutes les clés neuves allumées |
-| 27 w | `zwilling:lohn_pruefung_1213` | — | — | **absente** | **non** | HF1 (ligne 155, préparée NON branchée : sans effet tant que le branchement dans src/modules/lohn n'est pas décidé) |
+| 27 w | `zwilling:lohn_pruefung_1213` | — | — | **absente** | **non** | HF1 22bb0a23ff + branchement Z1 0ba64d75d7 (ligne 155, ordre de la propriétaire ; contrôle de paie avant et après par Z1) |
 | 27 k | `zwilling:q5_t7_1213` | 4 (ein_zustand) | 627100 **absente** | **absente** | **non** | t7 (lignes Q5 : 347, puis 332-349) |
 
 Plus, en pose 2 : les migrations 640100 à 640700 du 3e tour de `zwilling:q6_konzept_1213` (HF3, sur la fusion depuis le squash 0fe73177e9) et 640800 (HF3 405cff162b, pas encore fusionnée), et le code des branches pas encore fusionnées sous des clés déjà en pose 1 (J2 sous `ma:zwilling_einfach_1213`, Q3 sous `zwilling:raccord_36_1213`). Sans elles, ces clés allumées donnent l'état de la candidate.
@@ -116,7 +116,7 @@ Contrôle sur `z1/zwilling-fusion-1213` @eaa2884f34 (même méthode). Une clé �
 | 28 e | `business:nachweis_abgelaufen_sperre_1213` | oui (1 fichiers) | oui | — | fusion (N3 circuits) — ordre de la propriétaire : toutes les clés neuves allumées |
 | 28 f | `business:stunden_ohne_lv_position_1213` | oui (3 fichiers) | oui | — | fusion (N3 circuits) — ordre de la propriétaire : toutes les clés neuves allumées |
 | 28 g | `fix:ks_glocken_badge_1213` | oui (2 fichiers) | oui | 200500 | fusion (N3, migration 200500) — ordre de la propriétaire : toutes les clés neuves allumées |
-| 27 w | `zwilling:lohn_pruefung_1213` | **pas encore fusionnée** | **non** | — | HF1 (ligne 155, préparée NON branchée : sans effet tant que le branchement dans src/modules/lohn n'est pas décidé) |
+| 27 w | `zwilling:lohn_pruefung_1213` | **pas encore fusionnée** | **non** | — | HF1 22bb0a23ff + branchement Z1 0ba64d75d7 (ligne 155, ordre de la propriétaire ; contrôle de paie avant et après par Z1) |
 | 27 k | `zwilling:q5_t7_1213` | **pas encore fusionnée** | **non** | — | t7 (lignes Q5 : 347, puis 332-349) |
 
 ### Migrations sur la fusion absentes de la candidate (50)
