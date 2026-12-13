@@ -47,7 +47,7 @@ import {
 } from "../repository.js";
 import { UK_ENTSCHEIDUNG_ROH_QK, ukEntscheidungenAus, ukKandidatenAus } from "../entscheidungRoh.js";   // UK-08
 import { kraftstoffRepository } from "../../kraftstoff/repository.js";
-import { fahrgemeinschaftenRepository, fgVorschlagRepository } from "../../fahrgemeinschaft/repository.js";
+import { fahrgemeinschaftenRepository, fgVorschlagRepository, FAHRGN_KEY, FAHRG_VORSCHLAG_KEY } from "../../fahrgemeinschaft/repository.js"; import { leseFehlerFuer } from "../../../lib/leseFehler.js";   // N4 (13.12) : sGet ne jette pas — une lecture tombée se lit au Lesefehler-Stand
 import { distanzRepository, DISTANZ_QK } from "../../einsatzsteuerung/repository.js";
 import { notificationsRepository } from "../../notifications/repository.js";
 import { waechterTor, sollSignatur } from "../../notifications/waechterTor.js";
@@ -55,7 +55,7 @@ import { waechterTor, sollSignatur } from "../../notifications/waechterTor.js";
 //  genau die, die der Befund 08-B2/B9 beim Namen nennt. Geht eine Familie
 //  an den Server, schweigt sie hier — eine Familie hat einen Besitzer.
 import { waechterUhrLesen, serverFuehrt, WAECHTER_FAMILIEN } from "../../notifications/waechterUhr.js";
-import { pruefungLauf, kandidatSchluessel, PRUEFUNG_AKTEUR,
+import { pruefungLauf, fgGelesen, kandidatSchluessel, PRUEFUNG_AKTEUR,
   laufFassen, UNTERKUNFT_LAUF_QK } from "../pruefung.js";
 import { regelMitKraftstoff } from "../entscheidung.js"; import { freigabeGlocken, UK_FREIGABE_PRAEFIX, UK_FREIGABE_TYP } from "../planFreigabe.js"; import { planKreisAn, bedarfGlockenKreis, bedarfFolgeDossiers } from "../planKreis.js"; import { unterkunftElMarkeRepository, UK_EL_MARKE_QK } from "../elMarke.js"; import { bedarfMelden } from "../planBedarf.js";   // 08.12 · clé unterkunft:plan_kreis_1208 (AUS) : D1 · D2 · D3
 import { bedarfGlocken, leerstandGlocken, planEintraegeAb, UK_BEDARF_PRAEFIX, UK_BEDARF_TYP,
@@ -131,8 +131,10 @@ export default function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbe
     const lauf = pruefungLauf({
       weeks, mitarbeiter, baustellenAdr, unterkuenfte, zuordnungen,
       kandidaten: kandidatenAlle || [], tankAnfragen, distanzMatrix, regeln,
-      fahrgemeinschaften: (qFg.isSuccess && qFg.data) || [],
-      fgVorschlaege: (qFgV.isSuccess && qFgV.data) || [],
+      // N4 (13.12, app-B MOYEN) : `null` tant que la lecture n'a pas réussi — avant, `[]` faisait calculer
+      // « pas de covoiturage » (fgRolle), puis le tour inscrivait/retirait des candidats et des cloches.
+      fahrgemeinschaften: qFg.isSuccess && Array.isArray(qFg.data) && !leseFehlerFuer(FAHRGN_KEY) ? qFg.data : null,
+      fgVorschlaege: qFgV.isSuccess && Array.isArray(qFgV.data) && !leseFehlerFuer(FAHRG_VORSCHLAG_KEY) ? qFgV.data : null,
     });
 
     // LE TOUR SE DIT, MEME QUAND IL NE FAIT RIEN — et surtout quand il ne
@@ -148,6 +150,8 @@ export default function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbe
     qc.setQueryData(UNTERKUNFT_LAUF_QK, laufFassen(lauf));
     // UN TOUR QUI N A RIEN LU NE FAIT RIEN, et c est la couche pure qui le dit.
     if (!lauf.praemissen.tragfaehig || kandidatenAlle === null) return;
+    // N4 (13.12) : Fahrgemeinschaften ou Vorschläge non lus → RIEN : ni inscription, ni retrait, ni cloche, ni balayage.
+    if (!fgGelesen(lauf.praemissen)) return;
 
     // LA SIGNATURE DU MONDE : sans elle, chaque écriture relance l'effet, qui
     // réécrit, qui relance. Elle porte ce que le tour a DÉCIDÉ, pas l'heure —
