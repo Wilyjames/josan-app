@@ -9,15 +9,18 @@
 //     canal interrompu et la statistique du serveur tombée le sont aussi ;
 //   · FEHLER : les erreurs des dernières 24 h, regroupées par message (une même panne n'est dite qu'une fois) ;
 //   · VORHERSAGE GEGEN IST : l'app ne garde aucune prévision passée à laquelle comparer l'Ist → dit « nicht gemessen »,
-//     jamais un écart inventé.
+//     jamais un écart inventé. Tour 2 (13.12) : les Vorhersagen se figent désormais par semaine (vorhersageZwilling.js,
+//     second panneau) ; `vorhersage` = { verglichen, mittel } de ce panneau — sans semaine comparée, la phrase d'hier.
 // ============================================================
 const TAG_MS = 24 * 3600 * 1000;
 const kurzTs = (ts) => { const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(String(ts || "")); return m ? `${m[3]}.${m[2]}. ${m[4]}:${m[5]}` : ""; };
 const kuerzen = (s, n = 72) => { const t = String(s || "").replace(/\s+/g, " ").trim(); return t.length > n ? `${t.slice(0, n - 1)}…` : t; };
-export const VORHERSAGE_SATZ = "Vorhersage gegen Ist: nicht gemessen — es gibt noch keine gespeicherte Vorhersage, gegen die das Ist gelegt werden kann.";
+export const VORHERSAGE_SATZ = "Vorhersage gegen Ist: nicht gemessen — noch keine abgeschlossene Woche mit festgehaltener Vorhersage, gegen die das Ist gelegt werden kann.";
 
 /** Le Befund de la Diagnose. `jetzt` : ms ou Date. */
-export function diagnoseBefund({ pruefung = null, fehler = [], sync = null, serverSpeicher = null, jetzt = Date.now() } = {}) {
+export function diagnoseBefund({ pruefung = null, fehler = [], sync = null, serverSpeicher = null, jetzt = Date.now(), vorhersage = null } = {}) {
+  const vh = vorhersage && vorhersage.verglichen > 0 ? vorhersage : null;
+  const vSatz = vh ? `Vorhersage gegen Ist: ${vh.verglichen} ${vh.verglichen === 1 ? "Woche" : "Wochen"} gemessen, im Mittel ${vh.mittel} Abweichung (siehe unten).` : VORHERSAGE_SATZ;
   const j = jetzt instanceof Date ? jetzt.getTime() : Number(jetzt);
   const befunde = pruefung && Array.isArray(pruefung.befunde) ? pruefung.befunde : [];
   const ungeprueft = pruefung && Array.isArray(pruefung.nichtGeprueft) ? pruefung.nichtGeprueft : null;
@@ -47,14 +50,14 @@ export function diagnoseBefund({ pruefung = null, fehler = [], sync = null, serv
     : `${nichtGemessen.length} Messung${nichtGemessen.length === 1 ? "" : "en"} nicht frisch`;
   return {
     titel,
-    sub: `${gemessen} von ${gesamt || "—"} Kontrollen gemessen. ${VORHERSAGE_SATZ}`,
+    sub: `${gemessen} von ${gesamt || "—"} Kontrollen gemessen. ${vSatz}`,
     ruhig: !zeilen.length,
     ruhigText: "Alle Messungen frisch, kein Fehler in 24 Stunden",
-    ruhigSub: VORHERSAGE_SATZ,
+    ruhigSub: vSatz,
     zahlen: [
       { n: `${gemessen}/${gesamt || "—"}`, text: "Kontrollen gemessen", ton: nichtGemessen.length ? "orange" : "ok" },
       { n: frisch.length, text: "Fehler 24 h", ton: frisch.length ? "rot" : "ok" },
-      { n: "—", text: "Vorhersage nicht gemessen", ton: "info" },
+      vh ? { n: vh.mittel, text: "Abweichung Vorhersage", ton: "info" } : { n: "—", text: "Vorhersage nicht gemessen", ton: "info" },
     ],
     zeilen,
     listeLabel: "Gesundheit des Zwillings",

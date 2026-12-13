@@ -75,12 +75,12 @@ banc `modul-band-1213` (et `modul-verhalten-1213` pour les comportements) ; capt
 | ueberwachung | Verwaltung & Konformität | Überwachung | Kontrollen dorthin, wo das Risiko am höchsten ist. | `kontrolle_risiko` | fait sous zwilling:modul_verhalten_1213 | baustelle | — | banc |
 | dokumentation | Verwaltung & Konformität | Dokumentation | Nachweise und Leitfäden an ihrem Objekt. | — | geplant | — | — | banc |
 | notation | Verwaltung & Konformität | Notation | Objektive Punkte aus den erfassten Fakten vorgeschlagen. | — | geplant | — | — | banc |
-| verlauf | Verwaltung & Konformität | Verlauf | Das Gedächtnis des Zwillings: nachspielen, belegen, rückgängig machen. | `verlauf_gedaechtnis`, `verlauf_rueckgaengig` (à coder) | geplant | — | — | banc |
-| speicher | Verwaltung & Konformität | Papierkorb | Das Gedächtnis des Zwillings: nachspielen, belegen, rückgängig machen. | `speicher_belege`, `verlauf_rueckgaengig` (à coder) | geplant | — | — | banc |
-| diagnose | Kommunikation & Smart | Diagnose | Die Gesundheit des Zwillings: Frische der Messungen, Fehler, Vorhersage gegen Ist. | `diagnose_gesundheit`, `diagnose_vorhersage` (à coder) | geplant | — | — | banc |
+| verlauf | Verwaltung & Konformität | Verlauf | Das Gedächtnis des Zwillings: nachspielen, belegen, rückgängig machen. | `verlauf_gedaechtnis`, `verlauf_rueckgaengig` | fait sous zwilling:modul_verhalten_1213 | — | — | banc |
+| speicher | Verwaltung & Konformität | Papierkorb | Das Gedächtnis des Zwillings: nachspielen, belegen, rückgängig machen. | `speicher_belege`, `speicher_rueckgaengig` (à coder) | geplant | — | — | banc |
+| diagnose | Kommunikation & Smart | Diagnose | Die Gesundheit des Zwillings: Frische der Messungen, Fehler, Vorhersage gegen Ist. | `diagnose_gesundheit`, `diagnose_vorhersage` | fait sous zwilling:modul_verhalten_1213 | — | — | banc |
 | cockpit | Leitung | Cockpit | Die Kette der Stunde und ihre Ausnahmen. | — | geplant | schicht, baustelle | tagesberichte_team | banc |
 | gfcockpit | Leitung | Cockpit | Die Kette der Stunde und ihre Ausnahmen. | `gfcockpit_stundenkette` | fait sous zwilling:modul_verhalten_1213 | schicht, baustelle | tagesberichte_team | banc |
-| ziele | Leitung | Ziele | Jedes Ziel mit seinem Ist, gemessen, nie erfasst. | — | geplant | — | — | banc |
+| ziele | Leitung | Ziele | Jedes Ziel mit seinem Ist, gemessen, nie erfasst. | `ziele_ist` | fait sous zwilling:modul_verhalten_1213 | — | — | banc |
 | lage | Zwilling | Lage | vue du Zwilling elle-même — pas de seconde bande | — | — | — | — | banc |
 | entscheidungen | Zwilling | Kompass | vue du Zwilling elle-même — pas de seconde bande | — | — | — | — | banc |
 | assistent | Zwilling | Josan | vue du Zwilling elle-même — pas de seconde bande | — | — | — | — | banc |

@@ -35,10 +35,12 @@ export const VERHALTEN = Object.freeze({
   aufgabe_abweichung: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/qmZwilling.js", montiert: ["src/modules/koordination/components/TeamleiterBereich.jsx"], text: "Abweichung ohne Aufgabe vorgeschlagen; Aufgabe zur Abnahme vorgeschlagen, wenn ihr Fakt verschwunden ist und die Quelle geantwortet hat" }),
   aufgaben_wirkung: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/qmZwilling.js", montiert: ["src/modules/koordination/components/TeamleiterBereich.jsx"], text: "Offene Aufgaben nach der Wirkung ihrer Abweichung gereiht, dann nach Frist; Aufgabe ohne Objekt genannt" }),
   verlauf_gedaechtnis: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/gedaechtnisZwilling.js", montiert: ["src/modules/verlauf/components/VerlaufView.jsx"], text: "Spur eines Objekts nachspielen, Einträge ohne Urheber belegen, Löschungen mit dem Rückweg über den Papierkorb" }),
-  verlauf_rueckgaengig: Object.freeze({ codiert: false, text: "Rückgängig machen aus dem Verlauf selbst (heute nur der Verweis auf den Papierkorb)" }),
+  verlauf_rueckgaengig: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/rueckwegZwilling.js", montiert: ["src/modules/verlauf/components/VerlaufView.jsx"], text: "Rückgängig machen über die Tür, die das Objekt hat: Papierkorb (solange es dort liegt), Rücknahme der Entscheidung oder Vertagung — mit Rückfrage, Recht und Verlauf" }),
+  speicher_rueckgaengig: Object.freeze({ codiert: false, text: "Rückgängig im Speicher: eine Freigabe ist endgültig, die App hat dafür keine Tür (der Zwilling sagt es, statt eine zu erfinden)" }),
+  ziele_ist: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/zieleZwilling.js", montiert: ["src/modules/koordination/components/TeamleiterBereich.jsx"], text: "Jedes Ziel mit dem Ist seiner Abteilung im Zeitraum (Aufgaben in der Frist erledigt), gemessen, nie erfasst; ohne Kennzahl „nicht gemessen“" }),
   speicher_belege: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/gedaechtnisZwilling.js", montiert: ["src/modules/dateien/SpeicherView.jsx"], text: "Kein Beleg wird vor seiner Prüfung freigegeben; Freigabe endgültig, Nachweise bleiben" }),
   diagnose_gesundheit: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/diagnoseZwilling.js", montiert: ["src/modules/diagnose/components/DiagnoseView.jsx"], text: "Frische der Messungen, Fehler der letzten 24 Stunden, Vorhersage gegen Ist als nicht gemessen" }),
-  diagnose_vorhersage: Object.freeze({ codiert: false, text: "Vorhersage gegen Ist (keine frühere Vorhersage gespeichert)" }),
+  diagnose_vorhersage: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/vorhersageZwilling.js", montiert: ["src/modules/diagnose/components/DiagnoseView.jsx"], text: "Vorhersage der Woche (Stunden aus Plan und Status) per Klick festgehalten, nach dem Sonntag gegen das gemessene Ist gelegt" }),
   msgs_anfragen_wirkung: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/msgsZwilling.js", montiert: ["src/modules/mitteilungen/MsgsView.jsx"], text: "Offene Anfragen an ihrer nächsten Schicht, nach Wirkung gereiht" }),
   nachricht_aufgabe: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/aufgabenZwilling.js", montiert: ["src/modules/mitteilungen/MsgsView.jsx"], text: "Eine offene Anfrage wird auf Klick eine Aufgabe des Profils an ihrer Schicht, ohne den Text der Nachricht" }),
   meine_aufgaben_wirkung: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/aufgabenZwilling.js", montiert: ["src/modules/todo/components/AufgabeSchirm.jsx"], text: "Meine Aufgaben aus einer Abweichung, an ihrem Objekt, nach Wirkung gereiht; eine Abweichung ohne Antwort ihrer Quelle bleibt nicht gemessen" }),
@@ -73,6 +75,7 @@ export const VERHALTEN_JE_VIEW = Object.freeze({
   // projektierung : pas de fiche dans etape5/modulKarte.js (module derrière projektierung:modul) — le comportement projektierung_bedarf reste au registre, monté sur son écran.
   material: Object.freeze(["material_bestand"]),
   fuel: Object.freeze(["kraftstoff_plan"]),
+  ziele: Object.freeze(["ziele_ist"]),
   todos: Object.freeze(["meine_aufgaben_wirkung"]),
   kosten: Object.freeze(["kosten_je_baustelle_prognose"]),
   bestaetigungen: Object.freeze(["bestaetigung_akte_risiko"]),
@@ -90,7 +93,7 @@ export const VERHALTEN_JE_VIEW = Object.freeze({
   fzfahrten: Object.freeze(["fuhrpark_fahrten_plan"]),
   fzkosten: Object.freeze(["fuhrpark_kosten_prognose"]),
   verlauf: Object.freeze(["verlauf_gedaechtnis", "verlauf_rueckgaengig"]),
-  speicher: Object.freeze(["speicher_belege", "verlauf_rueckgaengig"]),   // même phrase que verlauf (nachspielen, belegen, rückgängig) : le retour n'est pas codé
+  speicher: Object.freeze(["speicher_belege", "speicher_rueckgaengig"]),   // même phrase que verlauf (nachspielen, belegen, rückgängig) : le retour n'est pas codé
   diagnose: Object.freeze(["diagnose_gesundheit", "diagnose_vorhersage"]),
   msgs: Object.freeze(["msgs_anfragen_wirkung", "nachricht_aufgabe"]),
   berichte: Object.freeze(["berichte_ursachenkette", "tagesbericht_vorbelegt", "tagesbericht_ist_checkin"]),

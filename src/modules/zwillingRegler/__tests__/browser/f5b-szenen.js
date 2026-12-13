@@ -14,6 +14,7 @@ import { PlanHinweisZeile } from "../../verhalten/KraftstoffZwilling.jsx";
 import { SZENEN_PERSONAL } from "./f5b-szenen-personal.js";
 import { SZENEN_QM } from "./f5b-szenen-qm.js";
 import { SZENEN_GEDAECHTNIS } from "./f5b-szenen-gedaechtnis.js";
+import { SZENEN_MESSUNG } from "./f5b-szenen-messung.js";
 import { SZENEN_GELD } from "./f5b-szenen-geld.js";
 import { SZENEN_AUFGABEN } from "./f5b-szenen-aufgaben.js";
 
@@ -116,7 +117,7 @@ const P_WEEKS = [pw("2026-11-02", "KW45", () => "Erfolgreich"), pw("2026-11-09",
 
 export const SZENEN = {
   monat: [{ rechne: periodeBefund, daten: { weeks: P_WEEKS, heute: "2026-12-13", art: "monat", oeffnen: () => {} }, ueber: "Zwilling · Monat" }, { rechne: periodeBefund, daten: { weeks: [], heute: "2026-12-13", art: "quartal" }, ueber: "Zwilling · Quartal" }],
-  ...SZENEN_PERSONAL, ...SZENEN_QM, ...SZENEN_GEDAECHTNIS, ...SZENEN_GELD, ...SZENEN_AUFGABEN,
+  ...SZENEN_PERSONAL, ...SZENEN_QM, ...SZENEN_GEDAECHTNIS, ...SZENEN_MESSUNG, ...SZENEN_GELD, ...SZENEN_AUFGABEN,
   kraftstoff: [
     { rechne: kraftstoffBefund, daten: { anfragen: KF_ANFRAGEN, wochen: KF_WOCHEN, fahrzeugVerbrauch: KF_FZ, zuLexoffice: () => {} }, ueber: "Zwilling · Kraftstoff" },
     { el: h("div", { className: "kfs", "data-kf-design": "1211", style: { maxWidth: 520 } }, h("div", { className: "kf-vorschlag" }, h("div", { className: "kf-vt" }, "Geschätzter Betrag"), h("div", { className: "kf-vv" }, "27,80 €"), h("div", { className: "kf-vh" }, "Vorschlag — wird von der Disposition geprüft"), h(PlanHinweisZeile, { h: eigeneAnfrageHinweis({ plan: { eur: 22, km: 55 }, vorschlag: 27.8 }) }))) },

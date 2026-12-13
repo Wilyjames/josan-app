@@ -14,6 +14,8 @@
 //  SPEICHER — matière : `lnState` que l'écran tient déjà. Une Woche dont des LN ne sont pas « geprüft » : « Freigeben »
 //  effacerait le Beleg avant sa Prüfung (et la Freigabe est endgültig — aucun retour) → orange ; une Woche entièrement
 //  geprüft : prête, Status, Namen et Nachweise restent. Aucune action proposée : l'effacement reste le geste de l'écran.
+//  Tour 2 (13.12) : AUCUNE porte de restauration n'existe pour une Datei freigegeben (sSet file:… à null ; le Papierkorb
+//  serveur ne dépose que les fiches de liste, pas les binaires ; aucun *Wiederherstellen* ne vise state:fileindex) → dit.
 // ============================================================
 import { refText, istKorrektur } from "../../../lib/konsequenzen.js";
 import { aktionLabel } from "../../verlauf/aktionen.js";
@@ -86,12 +88,12 @@ export function speicherBefund({ lnState = {} } = {}) {
   const offen = l.filter((w) => w.offen), bereit = l.filter((w) => !w.offen);
   const ungeprueft = offen.reduce((s, w) => s + w.offen, 0);
   const zeilen = [
-    ...offen.map((w) => ({ key: `o|${w.tag}`, tag: w.tag, klein: `${w.alle} Datei${w.alle === 1 ? "" : "en"}`, wer: `${w.offen} von ${w.alle} LN ungeprüft`, grund: "Freigeben löscht den Beleg vor der Prüfung — endgültig, ohne Rückweg", warum: ["Die Datei ist der Beleg, gegen den geprüft wird.", "Status, Namen und wer/wann bleiben, die Datei nicht."], ton: "orange" })),
+    ...offen.map((w) => ({ key: `o|${w.tag}`, tag: w.tag, klein: `${w.alle} Datei${w.alle === 1 ? "" : "en"}`, wer: `${w.offen} von ${w.alle} LN ungeprüft`, grund: "Freigeben löscht den Beleg vor der Prüfung — endgültig, ohne Rückweg", warum: ["Die Datei ist der Beleg, gegen den geprüft wird.", "Status, Namen und wer/wann bleiben, die Datei nicht.", "Kein Wiederherstellen: der Papierkorb nimmt Dateien nicht auf, und die App hat für eine freigegebene Datei keine andere Tür zurück."], ton: "orange" })),
     ...bereit.map((w) => ({ key: `b|${w.tag}`, tag: w.tag, klein: `${w.alle} Datei${w.alle === 1 ? "" : "en"}`, wer: "alle LN geprüft", grund: "Bereit: Status, Namen und Nachweise bleiben belegt", ton: "ok" })),
   ];
   return {
     titel: offen.length ? `${ungeprueft} LN-Datei${ungeprueft === 1 ? "" : "en"} noch ungeprüft — erst prüfen, dann freigeben` : `${bereit.length} Woche${bereit.length === 1 ? "" : "n"} bereit zur Freigabe`,
-    sub: "Freigeben ist endgültig: es gibt keinen Rückweg. Belegt bleibt, wer was wann geprüft hat.",
+    sub: "Freigeben ist endgültig: die App hat keine Tür zurück — auch der Papierkorb nimmt Dateien nicht auf. Belegt bleibt, wer was wann geprüft hat.",
     ruhig: !zeilen.length,
     ruhigText: "Keine LN-Datei wartet auf Freigabe",
     zahlen: [

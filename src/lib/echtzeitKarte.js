@@ -374,7 +374,8 @@ export const ECHTZEIT_OHNE_LESER = [
   "plan:wochenplan_ohne_griff",
   "state:dokumentkatalog",
   "state:fileindex",
-  "state:nachfassen"
+  "state:nachfassen",
+  "state:zwilling-vorhersage"
 ];
 
 /** Familles nommées par le code et lues par aucune requête TanStack. */
