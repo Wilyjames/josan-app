@@ -948,3 +948,15 @@ Réécritures **voulues** (relues, en exception) :
   - (c) vert : aucune fonction SECURITY DEFINER exécutable par un client sans contrôle.
   - (d) vert : aucune clé interdite hors des deux exceptions motivées.
 - **Verdict de sécurité sur 2888d602fc : CONFORME, aucun trou ouvert.** Les étapes suivantes (HF3, INV, N2, F5b) seront rejouées en delta.
+
+## Q7ag — w4-reihenfolge-31-32 « même catalogue » rouge (attribué par FUSION à 750000) : corrigé dans le banc, sans affaiblir
+
+- **Cause** : le monde B du banc rejoue les W4-3.2 après tout le reste, sauf les migrations de `NACH_32`, qui passent après elles comme en Production. 750000 (ALTER … `search_path = ''`) n'était pas dans `NACH_32`.
+  - Dans B, elle passait donc **avant** les W4-3.2.
+  - Leur rejeu remettait `public, pg_temp` sur `tankbeleg_einreichen` et `app_state_datei_waisen_berechnen`.
+  - C'est le même cas que 650000 et 200500, que FUSION a déjà ajoutées.
+- **Correctif** : `NACH_32.push("20261213750000")`, une ligne au milieu de la liste, pour ne pas croiser les lignes ajoutées par FUSION après 500300.
+  - Dans B, 750000 passe désormais après les W4-3.2, **comme en Production** (elle est la dernière migration).
+  - Le banc compare toujours tout le catalogue entre A et B : la garde n'est pas touchée, et le réglage vide reste exigé.
+- **Constaté** sur la tête de FUSION c6e8ce7736 : sans la ligne, « même catalogue » rouge (reproduit) ; avec elle, **3/3 en UTC et en Berlin**.
+- Sur ma branche seule, ce banc reste rouge pour la raison d'avant (600400 ; FUSION l'a réglée par sa propre ligne 600400). Il n'est vert qu'avec la ligne de FUSION.
