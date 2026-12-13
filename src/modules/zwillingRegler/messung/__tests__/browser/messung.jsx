@@ -20,7 +20,13 @@ schalterLeserSetzen(() => karte); _readFromFuerBank(karte);
 const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 const leer = q.get("leer") === "1";
 const messung = leer ? { ...MESSUNG, quellen: Object.fromEntries(Object.entries(MESSUNG.quellen).map(([k, v]) => [k, { ...v, basis: 0, faelle: [] }])) } : MESSUNG;
-const r = profilZieleVoll(p, { gelesen: true, aufgaben: [], stumm: [] }, { heute: "2026-12-13", jetzt: "2026-12-13T09:00:00Z", messung });
+// ?plan=1 (ligne 198) : des cas de condition reliés au plan, et les Schichten qu'ils bloquent
+const plan = q.get("plan") === "1";
+const E = (sid, iso) => ({ sid, iso, stunden: 8, baustelle: "A7", geplant: true, e: { name: "Person (erfunden)" } });
+const einsaetze = plan ? [E("s-mi", "2026-12-16"), E("s-mo2", "2026-12-21"), E("s-alt", "2026-12-11")] : [];
+const aufgaben = plan ? [{ id: "a1", regel: "material_nicht_bereit", sid: "s-mi", text: "Material A" }, { id: "a2", regel: "material_nicht_bereit", sid: "s-mo2", text: "Material B" },
+  { id: "a3", regel: "bestand_niedrig", text: "Bestand C" }, { id: "a4", regel: "material_nicht_bereit", sid: "s-alt", text: "Material D" }] : [];
+const r = profilZieleVoll(p, { gelesen: true, aufgaben, stumm: [] }, { heute: plan ? "2026-12-14" : "2026-12-13", jetzt: plan ? "2026-12-14T09:00:00Z" : "2026-12-13T09:00:00Z", messung, einsaetze });
 const porten = { gesteSetzen: async () => ({ ok: true }) };
 createRoot(document.getElementById("root")).render(
   <div className="shell"><aside className="side no-print" aria-label="Menü (Attrappe)" /><main className="main"><div className="content" data-messung-profil={p}>

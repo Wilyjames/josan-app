@@ -109,7 +109,7 @@ export function ProfilZieleVollAnsicht({ drole, r, onGehZu = null, porten = null
             <h2 id="zpv-titel">{tt(r.rolle)}</h2>
             <span className="zpv-chips">
               <span className="zpv-chip">{tt(gliedText(r))}</span>
-              {r.gewicht && r.gewicht.gewicht > 0 ? <span className="zpv-chip" data-ton="info" data-anker="zwilling.regelkreis.gewicht">{tt("Gewicht im Gesamtziel")}: {Math.round(r.gewicht.gewicht * 100)} %</span> : null}
+              {r.gewicht && r.gewicht.gewicht > 0 ? <span className="zpv-chip" data-ton="info" data-anker="zwilling.regelkreis.gewicht">{tt("Gewicht im Gesamtziel")}: {Math.round(r.gewicht.gewicht * 100)} %{r.gewicht.geschaetzt ? ` (${tt("geschätzt")})` : ""}</span> : null}
               {r.gewicht && r.gewicht.soll_h > 0 ? <span className="zpv-chip" data-ton="info">{tt("Soll aus dem Gesamtziel")}: {h(r.gewicht.soll_h)}</span> : null}
               {r.gewicht && r.gewicht.budget_h != null ? <span className="zpv-chip" data-ton="info" data-anker="zwilling.regelkreis.budget">{tt("Erlaubter Verlust aus dem Gesamtziel")}: {h(r.gewicht.budget_h)}</span> : null}
             </span>
@@ -186,7 +186,7 @@ export default function ProfilZieleVoll({ drole = "", kompass = null, onGehZu = 
     const v = ketteVoll(weeks, { lnState: daten && daten.lnState, istState: daten && daten.istState, projekte: daten ? daten.projekte : [], stand: daten && daten.stand, vorschau: false, wahr: (daten && daten.wahr) || null });
     const mo = heute ? montagVon(heute) : "";
     const diese = weeks.filter((w) => { const m = w && w.monday ? dayDate(w.monday, 0) : null; return m && isoDay(m) === mo; });
-    const kw = ketteVoll(diese, { lnState: daten && daten.lnState, istState: daten && daten.istState, projekte: daten ? daten.projekte : [], bis: heute || null, stand: daten && daten.stand, wahr: (daten && daten.wahr) || null });
+    const kw = ketteVoll(diese, { lnState: daten && daten.lnState, istState: daten && daten.istState, projekte: daten ? daten.projekte : [], bis: heute || null, stand: daten && daten.stand, wahr: (daten && daten.wahr) || null, historie: daten && daten.historie });   // MESURE · ligne 53 : historie
     const soll = sollJeGliederVoll(daten && daten.soll ? daten.soll.soll : [], anteileAusHistorie(daten && daten.historie ? daten.historie.zeilen : []), { gemessen: kw.gemessen, ...q1SollOptionen(daten, heute, v.einsaetze) });   // Q1 #55/195 : rangs 2 et 3 (clé AUS : {})
     const eigene = [...bedingungenMessen(kompass && kompass.gelesen ? kompass.aufgaben : [], kw.einsaetze), ...(q1KonzeptAn() ? [organisationBedingung(kompass && kompass.gelesen ? kompass.aufgaben : [], kw.einsaetze)] : [])].filter((b) => b.profil === drole);   // Q1 #5 : le Teamleiter
     const gewicht = daten ? (profilSollAusGesamt(kw.kette, soll, eigene)[drole] || null) : null;

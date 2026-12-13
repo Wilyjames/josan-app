@@ -132,7 +132,7 @@ export function LeitstandAnsicht({ daten, faelle = [], heute, jetzt = new Date()
   const r = useMemo(() => {
     if (!daten || !Array.isArray(daten.weeks)) return null;
     const w = daten.weeks.filter((x) => isoVonWoche(x) === fenster.montag);
-    const v = ketteVoll(w, { lnState: daten.lnState, istState: daten.istState, projekte: daten.projekte, bis: fenster.bis, stand: daten.stand, vorschau: fenster.vorschau, wahr: daten.wahr || null });
+    const v = ketteVoll(w, { lnState: daten.lnState, istState: daten.istState, projekte: daten.projekte, bis: fenster.bis, stand: daten.stand, vorschau: fenster.vorschau, wahr: daten.wahr || null, historie: daten.historie });   // MESURE · ligne 53
     const q1 = q1Rechnen(daten, faelle, v, heute);   // Q1 (zwilling:q1_konzept_1213) : System, rang 3, goulot, bilan ; AUS : null
     const fq = q1 ? q1.faelle : faelle;
     // fix:stundenkette_wahrheit_1213 : la file pas lue (faelle null) → « nicht gemessen », jamais « in Ordnung » ; AUS : comme hier
@@ -307,7 +307,7 @@ export function LeitstandAnsicht({ daten, faelle = [], heute, jetzt = new Date()
                 <li key={g.p} data-profil={g.p} style={{ flexDirection: "column", alignItems: "stretch" }}>
                   <span style={{ display: "flex", justifyContent: "space-between", gap: 8 }}><span>{tt(profilName(g.p))}</span><b>{pz(g.gewicht)}</b></span>
                   <span className="zlv-balken" aria-hidden="true"><i style={{ width: `${Math.round(g.gewicht * 100)}%` }} /></span>
-                  <small className="zlv-leer">{[g.soll_h ? `${tt("Soll")} ${fmt(g.soll_h)}` : "", g.verlust_h ? `${tt("Verlust")} ${fmt(g.verlust_h)}` : "", g.blockiert_h ? `${tt("blockiert")} ${fmt(g.blockiert_h)}` : ""].filter(Boolean).join(" · ")}</small>
+                  <small className="zlv-leer">{[g.soll_h ? `${tt("Soll")} ${fmt(g.soll_h)}` : "", g.verlust_h ? `${tt("Verlust")} ${fmt(g.verlust_h)}${g.geschaetzt ? ` (${tt("geschätzt")})` : ""}` : "", g.blockiert_h ? `${tt("blockiert")} ${fmt(g.blockiert_h)}` : ""].filter(Boolean).join(" · ")}</small>
                 </li>
               ))}
             </ul>

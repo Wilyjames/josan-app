@@ -16,6 +16,8 @@
 //   · Le Soll : historique hebdomadaire (zwilling_kette_woche) → Historie, valeur atteignable, proposition de resserrer un
 //     Soll tenu 4 semaines, signal « nie erreicht » ; le Soll des profils descend du Soll général.
 // ============================================================
+import { messungAn } from "../messung/schalter.js";   // MESURE · ligne 53
+import { ketteSchaetzen, istSchaetzung } from "../messung/schaetzung.js";
 import { weekEinsaetze, geplanteSchicht } from "../../../lib/woche.js";
 import { dayDate, isoDay } from "../../../lib/dates.js";
 import { istKeinName } from "../../../lib/dispo/wocheErsetzenPlan.js";
@@ -179,7 +181,10 @@ export function wocheMessenVoll(week, { lnState = null, istState = null, projekt
     if (!p || !montag) continue;
     const soll = projektSoll(p);
     const anteil = soll ? wochenAnteil(p, montag) : null;
-    if (soll && anteil != null) m.glieder[1] = { stunden: R1(soll.stunden * anteil), quelle: soll.quelle === "lv" ? "LV-Hülle, anteilig je Woche" : "Soll je Funktion (Projekt), anteilig je Woche", stand, geschaetzt: true, vertrag: true };
+    // MESURE (13.12, clé zwilling:messung_alles_1213) : « Beauftragt » = les heures PLANIFIÉES (plan des Einsätze) pour
+    // tous les chantiers — l'enveloppe du contrat n'existe que pour les projets du Projektmanager ; elle reste lisible à côté.
+    if (soll && anteil != null && messungAn() && m.glieder[1]) m.glieder[1].huelle = { stunden: R1(soll.stunden * anteil), quelle: soll.quelle === "lv" ? "LV-Hülle, anteilig je Woche" : "Soll je Funktion (Projekt), anteilig je Woche" };
+    else if (soll && anteil != null) m.glieder[1] = { stunden: R1(soll.stunden * anteil), quelle: soll.quelle === "lv" ? "LV-Hülle, anteilig je Woche" : "Soll je Funktion (Projekt), anteilig je Woche", stand, geschaetzt: true, vertrag: true };
     if (!vorschau) {
       const b = bilanzStunden(p, montag, bis && bis < plusTage(montag, 6) ? bis : plusTage(montag, 6));
       if (b != null) m.glieder[7] = { stunden: b, quelle: "LV-Tracker (Abrufe der LN, nur Mengen)", stand };
@@ -283,9 +288,13 @@ export function gliedAnzeige(g, fmt) {
 /** Toute la chaîne d'une ou plusieurs semaines. */
 export function ketteVoll(weeks, opt = {}) {
   const m = wochenMessenVoll(weeks, opt);
-  const kette = ketteSumme(m.jeProjekt);
-  offenAnhaengen(kette, m.jeProjekt);
-  return { kette, einsaetze: m.einsaetze, gemessen: new Set(kette.glieder.filter((g) => g.gemessen).map((g) => g.nr)) };
+  // MESURE · ligne 53 (zwilling:messung_alles_1213) : `opt.historie` (lignes zwilling_kette_woche) → les maillons 4-6
+  // manquants reçoivent l'estimation de l'observateur, marquée ; jamais en aperçu, jamais comptée « gemessen ».
+  const schaetzen = !!(opt.historie && !opt.vorschau && messungAn());
+  const jeProjekt = schaetzen ? ketteSchaetzen(m.jeProjekt, opt.historie.zeilen || []) : m.jeProjekt;
+  const kette = ketteSumme(jeProjekt);
+  offenAnhaengen(kette, m.jeProjekt);   // HF1 : « offen » attaché depuis le mesuré
+  return { kette, einsaetze: m.einsaetze, gemessen: new Set(kette.glieder.filter((g) => g.gemessen && !(schaetzen && istSchaetzung(g))).map((g) => g.nr)) };
 }
 
 // ------------------------------------------------------------
@@ -379,6 +388,7 @@ export function profilSollAusGesamt(kette, soll = {}, bedingungen = []) {
     if (s && basis != null) o.soll_h = sollJeGlied(basis, s.wert) || 0;
     o.ist_h = g.wirksam || 0;
     o.verlust_h = R1(o.verlust_h + (g.verlust || 0));
+    if (istSchaetzung(g) && g.verlust > 0) o.geschaetzt = true;   // MESURE · ligne 53 : une perte estimée est dite estimée là où elle entre
   }
   for (const b of bedingungen || []) {
     if (!b || b.stunden == null || !(b.stunden > 0)) continue;

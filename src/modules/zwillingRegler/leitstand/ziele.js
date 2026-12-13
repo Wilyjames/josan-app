@@ -19,6 +19,8 @@
 // ============================================================
 import { PROFIL_REGELKREISE, STUNDEN_JE_FALL } from "../etape4/profilRegelkreis.js";
 import { q1KonzeptAn, nachEngpass } from "../q1Konzept/q1Konzept.js";   // Q1 #47 (zwilling:q1_konzept_1213) : le goulot d'abord ; AUS : rien
+import { messungAn } from "../messung/schalter.js";   // MESURE · ligne 49
+import { stundenFuerFakt } from "../conceptReste/effekt.js";   // MESURE · ligne 49 : la mesure d'heures commune
 import { extraZiele, messungZiel, messungFaelle, quelleZeile, nochKeineMessung, offeneGesten, MESSUNG_SCHWELLEN } from "../messung/ziele.js";   // MESURE (13.12) : clé zwilling:messung_alles_1213, seulement si ctx.messung
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
@@ -163,14 +165,44 @@ export function planStunden(fall, einsaetze = []) {
   if (!treffer.length) return null;
   return R1(treffer.reduce((s, x) => s + x.stunden, 0));
 }
+/** MESURE · ligne 198 (13.12, clé zwilling:messung_alles_1213) — l'objectif d'un profil de CONDITION descend du plan :
+ *  un cas relié à des Schichten planifiées doit être réglé au plus tard 1 Werktag avant la PREMIÈRE d'entre elles (encore
+ *  à venir, ou déjà passée : en retard). → { frist, schicht } ou null (cas sans Schicht : la Frist fixe du concept reste). */
+export function planFrist(fall, einsaetze = [], heute = "") {
+  const treffer = (einsaetze || []).filter((x) => x && x.geplant !== false && isoTag(x.iso) && ((fall.sid && x.sid && String(fall.sid) === x.sid)
+    || (!fall.sid && fall.baustelle && fall.tag && x.baustelle === txt(fall.baustelle) && x.iso === String(fall.tag).slice(0, 10)
+      && (!fall.person || txt(x.e && x.e.name) === txt(fall.person)))));
+  if (!treffer.length) return null;
+  const kommend = treffer.map((x) => x.iso).filter((d) => !heute || d >= heute).sort();
+  const erste = kommend[0] || treffer.map((x) => x.iso).sort()[0];
+  let frist = erste, n = 0;
+  while (n < 1) { frist = plus(frist, -1); const w = new Date(tagMs(frist)).getUTCDay(); if (w >= 1 && w <= 5) n += 1; }
+  return { frist, schicht: erste };
+}
 /** Les heures d'un fait : portées par le fait, sinon le plan, sinon le forfait d'hier (geschätzt) ; null : pas d'heures. */
-export function stundenVoll(fall, einsaetze) {
+export function stundenVoll(fall, einsaetze, opt = {}) {
+  if (messungAn()) return stundenEinMass(fall, einsaetze, opt);   // MESURE · ligne 49 : une seule mesure d'heures par fait
   const echt = Number(fall && fall.stunden);
   if (Number.isFinite(echt) && echt >= 0 && fall.stunden !== null && fall.stunden !== "") return { h: echt, art: "gemessen" };
   const p = planStunden(fall || {}, einsaetze);
   if (p != null) return { h: p, art: "plan" };
   const je = STUNDEN_JE_FALL[fall && fall.regel];
   return je == null ? null : { h: je * anzahl(fall), art: "geschaetzt" };
+}
+
+/**
+ * MESURE · ligne 49 (clé zwilling:messung_alles_1213) — « trois actions triées par heures débloquées » : le Leitstand et
+ * le Kompass / Radar / bande (conceptReste/effekt.js) mesuraient les heures d'un même fait de deux façons. Sous la clé, UNE
+ * mesure : `stundenFuerFakt` (heures portées par le fait — dont celles posées côté serveur, ligne 76 —, sinon sa Schicht,
+ * les objets touchés, la personne à partir du jour du fait, le chantier ce jour-là ; sinon inconnues). Les Einsätze du
+ * Leitstand sont lus dans la forme des Schichten du plan. Jamais de forfait.
+ */
+export function stundenEinMass(fall, einsaetze = [], { heute = "" } = {}) {
+  const schichten = (Array.isArray(einsaetze) ? einsaetze : []).filter(Boolean).map((x, i) => ({
+    id: (x.e && x.e.id) || `${x.sid || "s"}:${i}`, sid: x.sid || null, iso: x.iso, stunden: x.stunden, baustelle: x.baustelle,
+    name: txt(x.e && x.e.name), geplant: x.geplant !== false }));
+  const im = stundenFuerFakt(fall, schichten, { heute });
+  return im ? { h: im.h, art: im.quelle === "fakt" ? "gemessen" : "plan" } : null;
 }
 
 // ------------------------------------------------------------
@@ -289,22 +321,44 @@ export function profilZieleVoll(profil, kompass, ctx = {}) {
     if (!messbar) return { ...basis, stand: "nicht_gemessen" };
     let spaet = 0, imTakt = 0, unbekannt = 0, stunden = null, art = null;
     const RANG = { gemessen: 0, plan: 1, geschaetzt: 2 };
+    // Ligne 198 : sous la clé, un profil de condition juge chaque cas relié au plan sur la Frist DESCENDUE du plan.
+    const ausPlan = !!(M && PROFIL_REGELKREISE[profil] && PROFIL_REGELKREISE[profil].bedingung && zl.regeln.length);
+    let planN = 0, festN = 0;
     for (const f of faelle) {
-      const s = istSpaet(f, schwelle, { heute, jetzt: ctx.jetzt });
+      const pf = ausPlan ? planFrist(f, einsaetze, heute) : null;
+      if (ausPlan) { if (pf) planN += anzahl(f); else festN += anzahl(f); }
+      const s = pf ? { spaet: heute >= pf.frist, unbekannt: false } : istSpaet(f, schwelle, { heute, jetzt: ctx.jetzt });
       const n = anzahl(f);
       if (!s.spaet) { imTakt += n; continue; }
       spaet += n; if (s.unbekannt) unbekannt += n;
-      const hh = stundenVoll(f, einsaetze);
+      const hh = stundenVoll(f, einsaetze, { heute });
       if (hh) { stunden = R1((stunden || 0) + hh.h); art = art == null || RANG[hh.art] > RANG[art] ? hh.art : art; if (f.id) gezaehlt.set(f.id, { f, hh }); }
+    }
+    if (ausPlan && planN) {
+      const fz = `Frist aus dem Plan: 1 Werktag vor der ersten betroffenen Schicht (${planN} ${planN === 1 ? "Fall" : "Fälle"})${festN ? ` · feste Frist des Konzepts (${festN} ${festN === 1 ? "Fall" : "Fälle"} ohne Schicht)` : ""}`;
+      basis.grund = basis.grund ? `${fz} · ${basis.grund}` : fz;
+      basis.sollQuelle = "plan";
     }
     return { ...basis, stand: spaet ? "abweichung" : "erreicht", faelle: spaet + imTakt, spaet, imTakt, unbekannt, stunden, stundenArt: art };
   });
   let stunden = null, stundenArt = null;
   for (const { hh } of gezaehlt.values()) { stunden = R1((stunden || 0) + hh.h); if (stundenArt !== "geschaetzt") stundenArt = hh.art === "geschaetzt" ? "geschaetzt" : (stundenArt || hh.art); }
   const faelle = aufgaben.reduce((s, a) => s + anzahl(a), 0);
-  const sortiert = aufgaben.map((a) => ({ a, hh: stundenVoll(a, einsaetze) }))
-    .sort((x, y) => ((y.hh ? y.hh.h : -1) - (x.hh ? x.hh.h : -1)) || ((y.a.rang || 0) - (x.a.rang || 0)) || String(x.a.id).localeCompare(String(y.a.id)));
-  const aktionen = (ctx.engpass && q1KonzeptAn() ? nachEngpass(sortiert, ctx.engpass, (x) => x.a.regel) : sortiert)
+  // MESURE (Z1 13:45, suite de la ligne 198 ; clé zwilling:messung_alles_1213) : « Jetzt zuerst » range d'abord les cas en
+  // retard ou dont la Frist tombe — Frist du plan (0), puis Frist fixe (1) —, puis ceux encore dans les temps (2) ; ensuite
+  // seulement par heures. Un cas dans les temps ne passe jamais devant un cas en retard. AUS (M null) : le tri d'hier.
+  const dringRang = (a) => {
+    if (!M) return 0;
+    const zl = d.ziele.find((z) => z.regeln.includes(a.regel));
+    const pf = PROFIL_REGELKREISE[profil] && PROFIL_REGELKREISE[profil].bedingung && zl ? planFrist(a, einsaetze, heute) : null;
+    if (pf) return heute >= pf.frist ? 0 : 2;
+    if (!zl) return 1;
+    const sw = schwelleFuer(profil, zl.id, ctx.fristen) || (MESSUNG_SCHWELLEN[`${profil}:${zl.id}`] ? { ...MESSUNG_SCHWELLEN[`${profil}:${zl.id}`] } : null);
+    return istSpaet(a, sw, { heute, jetzt: ctx.jetzt }).spaet ? 1 : 2;
+  };
+  const sortiert = aufgaben.map((a) => ({ a, hh: stundenVoll(a, einsaetze, { heute }), dr: dringRang(a) }))
+    .sort((x, y) => (x.dr - y.dr) || ((y.hh ? y.hh.h : -1) - (x.hh ? x.hh.h : -1)) || ((y.a.rang || 0) - (x.a.rang || 0)) || String(x.a.id).localeCompare(String(y.a.id)));
+  const aktionen = (ctx.engpass && q1KonzeptAn() ? nachEngpass(sortiert, ctx.engpass, (x) => x.a.regel) : sortiert)   // Q1 #47 : le goulot d'abord (après le rang d'urgence de MESURE)
     .slice(0, 3)
     .map(({ a, hh }) => ({ id: a.id, regel: a.regel, text: a.text, anzahl: anzahl(a), stunden: hh ? hh.h : null, stundenArt: hh ? hh.art : null, aktion: a.aktion || null }));
   const alleWahr = gelesen && !aufgaben.length && !stumm.size && ziele.every((x) => x.stand === "erreicht");

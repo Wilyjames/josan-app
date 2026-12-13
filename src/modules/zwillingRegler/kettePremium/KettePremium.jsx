@@ -194,6 +194,28 @@ function bedStatus(b) {
   return { ...b, status: b.faelle > 0 ? (b.stunden != null ? "blockiert" : "faelle") : "ok", grund: null, geprueft: null };
 }
 
+/** MESURE · ligne 30 — les sous-étapes du LN (maillon 5) : où en sont les heures, de « Vorbereitet » à « Rücklauf geprüft ». */
+export function LnStufen({ st, h }) {
+  const max = Math.max(1, ...st.stufen.map((x) => x.stunden));
+  return (
+    <div className="zkp-stufen" data-anker="zwilling.stundenkette.ln_stufen">
+      <h4>{tt("LN-Schritte")}</h4>
+      {st.stufen.length ? (
+        <ul className="zkp-teile">
+          {st.stufen.map((x) => (
+            <li key={x.key} className="zkp-teil" data-stufe={x.key}>
+              <span>{tt(x.label)}</span>
+              <b>{h(x.stunden)}</b>
+              <Balken basis={max} ist={x.key === "akzeptiert" ? x.stunden : 0} offen={x.key === "akzeptiert" ? 0 : x.stunden} verlust={0} label={`${tt(x.label)}: ${h(x.stunden)}`} />
+            </li>
+          ))}
+        </ul>
+      ) : <p>{tt("Für diesen Zeitraum ist hier noch nichts erfasst.")}</p>}
+      <p>{tt("Quelle")}: {tt(st.quelle)}{st.stand ? ` · ${standText(st.stand)}` : ""}</p>
+    </div>
+  );
+}
+
 export default function KettePremium({ daten, faelle = [], heute, jetzt = new Date(), darf = false, setzen = sollSetzen, neu = () => {}, sollJeGlieder = () => ({}), onGehZu = null, durchState = undefined }) {
   const [offen, setOffen] = useState(null);
   const [okAuf, setOkAuf] = useState(false);
@@ -250,6 +272,7 @@ export default function KettePremium({ daten, faelle = [], heute, jetzt = new Da
           : g.status === "nicht_erfasst"
             ? <p>{tt("Für diesen Zeitraum ist hier noch nichts erfasst")} ({h(g.offen)} {tt("offen")}). {tt("Das zählt weder als Verlust noch als erfüllt — sobald die Einträge da sind, erscheint die Zahl.")}{g.quelle ? ` ${tt("Quelle")}: ${tt(g.quelle)}.` : ""}</p>
             : <p>{tt("Dieses Glied wird noch nicht gemessen — es zählt weder als Verlust noch als erfüllt.")}</p>}
+        {g.stufen ? <LnStufen st={g.stufen} h={h} /> : null}
         {teile.length ? (
           <>
             <h4>{tt("Je Baustelle")}</h4>

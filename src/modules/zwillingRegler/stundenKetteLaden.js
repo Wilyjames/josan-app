@@ -6,7 +6,7 @@
 //  Lecture tombée : `null` (« nicht gemessen ») — jamais un zéro inventé. AUS : rien n'est lu.
 // ============================================================
 import { useEffect, useState } from "react";
-import { stundenKetteAn } from "./stundenKette.js"; import { wahrheitAn } from "./kettePremium/wahrheit.js";
+import { stundenKetteAn } from "./stundenKette.js"; import { messungAn } from "./messung/schalter.js"; import { wahrheitAn, zeitraum } from "./kettePremium/wahrheit.js";
 import { isoDay, weekTagFor } from "../../lib/dates.js";
 
 export const REFUS = Object.freeze({
@@ -83,7 +83,16 @@ async function wochenImFenster(vonMontag, bisMontag) {
  * tombée vaut `null`, « nicht gemessen », jamais un `{}` qui se lirait « rien constaté ») et le plan des 4 semaines à venir.
  * `lnState` est relu de la même façon : un repli muet ne doit pas faire « 0 h nachgewiesen ».
  */
-export async function wahrLesen(montag, heute, { stand = null } = {}) {
+/** MESURE · ligne 30 — public.zwilling_messung_ln_stufen : { sids: { sid: stufe }, dokumente, stand } ou null (refus, panne). */
+export async function lnStufenLesen(von, bis, { rpc = null } = {}) {
+  try {
+    const aufruf = rpc || (async (n, a) => { const { supabase } = await import("../../supabase.js"); return supabase.rpc(n, a); });
+    const { data, error } = await aufruf("zwilling_messung_ln_stufen", { p_von: von, p_bis: bis });
+    return !error && data && typeof data === "object" && data.sids && typeof data.sids === "object" ? data : null;
+  } catch { return null; }
+}
+
+export async function wahrLesen(montag, heute, { stand = null, rpc = null } = {}) {
   const lies = stand || (await import("../../lib/storage.js")).sGetStand;
   const eins = async (k) => { try { const r = await lies(k, null); return r && !r.gefallen && r.wert && typeof r.wert === "object" ? r.wert : null; } catch { return null; } };
   const bis = new Date(`${montag}T12:00:00Z`); bis.setUTCDate(bis.getUTCDate() + 7 * 4);
@@ -91,7 +100,16 @@ export async function wahrLesen(montag, heute, { stand = null } = {}) {
     eins("state:durchfuehrung"), eins("state:ist"), eins("state:anwesen"), eins("state:ln"),
     wochenImFenster(montag, bis.toISOString().slice(0, 10)).catch(() => null),
   ]);
-  return { durch, ist, anwesen, lnState, zukunft, heute };
+  const r = { durch, ist, anwesen, lnState, zukunft, heute };
+  // MESURE · ligne 32 (clé zwilling:messung_alles_1213) : les projets (Abrufe du LV, quantités seules) pour le maillon 7.
+  //   AUS : rien lu, l'objet reste celui d'hier. Une lecture tombée : pas de champ (maillon 7 « nicht gemessen »).
+  if (messungAn()) {
+    const p = await eins("state:projekte"); if (Array.isArray(p)) r.projekte = p;
+    // MESURE · ligne 30 : l'étape du LN par Schicht (serveur, étapes seules) ; tombée : pas de champ (« nicht gemessen »)
+    const z = zeitraum(heute);
+    if (z) { const s = await lnStufenLesen(z.von, z.bis, { rpc }); if (s) r.lnStufen = s; }
+  }
+  return r;
 }
 
 /**
