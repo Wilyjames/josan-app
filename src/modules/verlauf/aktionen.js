@@ -1375,6 +1375,7 @@ export const AKTION_LABEL = {
   sollbesetzung_entfernt_zurueck: "Entfernen der Sollbesetzung rückgängig gemacht",   // T29 (12.11)
   woche_archiviert: "Woche archiviert",   // kraftstoff/repository.js
   zwilling_soll: "Sollwert im Zwilling gesetzt",   // Z1 (13.12) : zwillingRegler/stundenKetteLaden.js (étape 7, geste Soll) — banc k1676 ②
+  zwilling_profil_traeger: "Träger eines Profils im Zwilling gewählt",   // t7 (13.12) : zwillingRegler/traeger.js (HF2, onglet Träger) — banc k1676 ②
   // 23.10.2026 · O1 — DEUX CODES QUE LE DEPOT EMETTAIT SANS LIBELLE, et le
   // journal les montrait donc en code nu (banc k1676 clause ②, rouge du
   // train 3). Ils ne sont PAS a leur place alphabetique : `aus_schicht_behalten`
