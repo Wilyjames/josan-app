@@ -364,3 +364,17 @@ Ma recommandation : (a), en 7201xx, sur ton accord.
 **Bancs.**
 - Ma branche (q7d, q7c, vertretung) : 41/41 en UTC et en Berlin.
 - Arbre de travail = ma branche + MESURE @5c6b9d4c7a, N1, N3, HF4, HF2, HF5 (q7d, q7c) : 17/17 en UTC et en Berlin.
+
+## Q7e — F5b 710000, MESURE 631200/631300, N3 660900
+
+Arbre de travail = ma branche + F5b @09a4071913 + MESURE @a21579992c + N1, N3 @81dc577ed6, HF4, HF2, HF5. Banc q7c : 13/13 en UTC et en Berlin.
+
+| migration | verdict |
+|---|---|
+| **F5b 710000** `zwilling_vorhersage_schliessen` | Droits justes : écriture `sonder.vollzugriff` (Leitung), lecture `ansicht.diagnose` ou Leitung, lecture armée. La semaine figée n'est jamais réécrite ni effacée par une session cliente. **Un défaut** : la garde du déclencheur `app_state_zwilling_vorhersage_garde()` (SECURITY DEFINER) était en `search_path = public, pg_temp` → **corrigé par 20261213720300** (search_path vide, conditionnel ; corps entièrement qualifié). L'aide `app_state_zwilling_vorhersage_wochen` n'est pas SECURITY DEFINER et n'est exécutable par aucun rôle client. |
+| MESURE 631200 `notenpunkte_eine_quelle` | ✔ Träger chefin ou einsatzleiter ; service_role seulement ; ne redéfinit aucune de mes fonctions. |
+| MESURE 631300 `anker_entscheid` | ✔ table neuve sous RLS, sans droit direct ; lecture gardée « Nur für das Büro ». |
+| N3 660900 `n3_engpass_traeger` | ✔ master ou chefin ; interrupteur réservé au service_role ; search_path vide. |
+| N1 696000 / 696100 | pas encore poussées ; le banc les prendra d'office. |
+
+**Banc Q7e** (dans q7c) : sur l'arbre avec F5b, la garde tourne bien avec un search_path vide. Une semaine figée de `state:zwilling-vorhersage` reste refusée à la réécriture (42501) ; une semaine nouvelle passe. Le banc de F5b repasse avec 720300 (8 tests verts, UTC et Berlin) ; son `vertretung-pglite` est rouge seulement parce que la liste de F5b ne nomme pas mon fichier, et la fusion réunira les listes.

@@ -21,7 +21,7 @@ import { q7Welt, versuch, ALLE, U } from "./_q7.js";
 import { MIG, objekteDerMigration, inverseDerMigration, funktionUrteil, tabelleUrteil, SANTE_MOTIVEE } from "./_q7-migaudit.js";   // Z1 fusion (13.12) : la liste des lectures de santé motivées vit dans _q7-migaudit.js (une seule liste, lue aussi par Q7b)
 
 const FIX = ["20261213650200_q7c_messung_haerten.sql", "20261213720000_q7c_search_path_hf2_hf5.sql", "20261213720100_q7d_fakt_stunden_verlauf.sql",
-  "20261213720200_q7d_messung_stand_verbandbuch.sql"];
+  "20261213720200_q7d_messung_stand_verbandbuch.sql", "20261213720300_q7e_vorhersage_garde_search_path.sql"];
 const ZWEIGE = fs.readdirSync(MIG).filter((f) => /^20261213(6[2346789]|7[01])\d{4}_.*\.sql$/.test(f)).sort();
 const LISTE = [...ZWEIGE, ...FIX];
 const MESURE = ZWEIGE.some((f) => f.startsWith("20261213630300_"));
@@ -201,6 +201,27 @@ describe("Q7c ③ — le Verbandbuch ne sort pas vers le Fuhrpark", () => {
     const recht = `; insert into public.role_permissions (rolle, permission)
       select r::public.rolle, 'lesen.verbandbuch' from unnest(public.rollen_von('${U.fuhrpark}')) r on conflict do nothing`;
     expect(await stand(recht)).toBe("2026-12-10T10:00:00.000Z"); // avec le droit (accordé dans le banc) : la date revient
+  });
+});
+
+describe("Q7e — la garde de F5b (710000) tourne avec search_path vide (720300)", () => {
+  it("une semaine figée de state:zwilling-vorhersage ne change pas (42501), ajouter passe ; absente : rien n'est créé", async () => {
+    const r = (await db.query(`select p.proconfig c from pg_proc p where p.oid = to_regprocedure('public.app_state_zwilling_vorhersage_garde()')`)).rows[0];
+    if (!r) { expect(ZWEIGE.some((f) => f.startsWith("20261213710000_"))).toBe(false); return; }
+    expect(r.c).toEqual(['search_path=""']);
+    const alt = { v: 1, wochen: [{ montag: "2026-11-30", stunden: 100, schichten: 12, am: "2026-11-30T08:00:00Z", wer: "Banc" }] };
+    await db.query(`insert into public.app_state (key, value) values ('state:zwilling-vorhersage', $1)
+      on conflict (key) do update set value = excluded.value`, [JSON.stringify(alt)]);
+    const versuchen = async (neu) => {
+      await db.exec("begin");
+      try {
+        await db.query("select set_config('request.jwt.claims', $1, true)", [JSON.stringify({ sub: U.master, role: "authenticated" })]);
+        await db.query(`update public.app_state set value = $1 where key = 'state:zwilling-vorhersage'`, [JSON.stringify(neu)]);
+        return "ok";
+      } catch (e) { return e.code; } finally { await db.exec("rollback"); }
+    };
+    expect(await versuchen({ v: 1, wochen: [{ ...alt.wochen[0], stunden: 1 }] })).toBe("42501");          // réécrire : refusé
+    expect(await versuchen({ v: 1, wochen: [...alt.wochen, { montag: "2026-12-07", stunden: 90, schichten: 11, am: "2026-12-07T08:00:00Z", wer: "Banc" }] })).toBe("ok");
   });
 });
 
