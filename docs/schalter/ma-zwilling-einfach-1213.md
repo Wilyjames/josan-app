@@ -85,3 +85,12 @@ Heute d'aujourd'hui au caractère près (les empreintes de prod du banc K2 reste
 - Clé éteinte : la carte d'hier, octet pour octet (aucun champ `weiter`).
 - Code : `maTeamB1/wasPassiertJetzt.js` (pur), `gesendetGruppen.js`, `TeamGesendet.jsx` (une ligne).
 - Banc : `hotfix5-ma-einfach-1213/einreichen-weiter.test.jsx`. Scène : `browser/gesendet.html`.
+
+## Kraftstoff proposé d'après le trajet planifié (Z1, 13.12, même clé)
+
+- Page Tank, sous « Neue Anfrage » : la carte « Nach deinem Plan ». Elle montre la prochaine Fahrt (aujourd'hui ou après) qui n'a pas encore d'Anfrage en cours, avec son montant proposé : « Vorschlag ca. 32,40 € · Mo 14.12. · BS · 186 km hin und zurück — geschätzt aus Plan und Fahrzeug, die Disposition prüft ». Le bouton « Anfrage stellen » ouvre l'assistant.
+- Le montant ne se recalcule pas : c'est la ligne `z` du MA (`useMeineWoche` → `wochenVerbrauch`). Elle prend le trajet du plan (depuis le lit ou le domicile), le véhicule attribué et le prix de la maison, avec le même fabricant que le Vorschlag de l'Anfrage (`betragVorschlag`, Weg-Toleranz comprise).
+- Un montant manquant garde son motif (« Adresse fehlt », « kein Verbrauch bekannt »…), sans chiffre inventé.
+- Clé éteinte, ou en Nur-Ansicht : rien.
+- Code : `kraftstoff/naechsteFahrt.js` (pur), `maB3/TankPlanVorschlag.jsx`, `TankMa.jsx` (une ligne et un import).
+- Banc : `kraftstoff-plan-vorschlag.test.jsx`, de bout en bout avec le vrai fabricant. Scène : `browser/tank-plan.html`.
