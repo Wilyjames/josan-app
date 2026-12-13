@@ -11,7 +11,7 @@
 //   ⑦ LES CONDITIONS : traduites en heures quand elles se relient à une Schicht (sid), jamais deux fois ; sinon en Fälle.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { ketteRechnen, ketteSumme, sollAbleiten, historienSoll, frische, wocheMessen, bedingungenMessen, GLIEDER, BEDINGUNGEN, sollJeGlied } from "../stundenKette.js";
+import { ketteRechnen, ketteSumme, sollAbleiten, historienSoll, frische, wocheMessen, bedingungenMessen, bedingungsEinsaetze, GLIEDER, BEDINGUNGEN, sollJeGlied } from "../stundenKette.js";
 import { leererTag, setDurchfuehrung } from "../../../lib/woche.js";
 import { namensSchluessel } from "../../../lib/format.js";
 
@@ -165,6 +165,20 @@ describe("⑦ les conditions", () => {
     const r = bedingungenMessen([{ regel: "unterkunft_fehlt" }, { regel: "kraftstoff_offen", sid: "s1", anzahl: 3 }], einsaetze);
     expect(r.find((b) => b.key === "unterkunft")).toMatchObject({ faelle: 1, stunden: null, einheit: "Fälle" });
     expect(r.find((b) => b.key === "kraftstoff")).toMatchObject({ faelle: 3, stunden: null });
+  });
+  it("correctif 13.12 (audit A) : « System » n'a aucune règle → nicht gemessen (faelle null), jamais « in Ordnung »", () => {
+    const sys = bedingungenMessen([], einsaetze).find((b) => b.key === "system");
+    expect(sys).toMatchObject({ faelle: null, stunden: null, gemessen: false });
+  });
+  it("correctif 13.12 (audit A) : les conditions se mesurent sur les 4 semaines À VENIR (aujourd'hui compris), pas sur le passé", () => {
+    // la semaine inventée : lundi 07.12 (4 Schichten), vendredi 11.12 (1 Schicht) ; « aujourd'hui » = mercredi 09.12
+    const z = bedingungsEinsaetze([woche()], "2026-12-09");
+    expect(z.map((x) => x.iso)).toEqual(["2026-12-11"]);
+    const r = bedingungenMessen([{ regel: "einweisung_fehlt", sid: z[0].sid }], z);
+    expect(r.find((b) => b.key === "einweisung")).toMatchObject({ faelle: 1, einheit: "h" });
+    expect(r.find((b) => b.key === "einweisung").stunden).toBeGreaterThan(0);
+    expect(bedingungsEinsaetze([woche()], "2026-11-01")).toHaveLength(0);   // au-delà de 28 jours : hors fenêtre
+    expect(bedingungsEinsaetze([woche()], "kaputt")).toEqual([]);
   });
   it("les 8 conditions sont toujours rendues, en ordre", () => {
     expect(bedingungenMessen([], []).map((b) => b.key)).toEqual(BEDINGUNGEN.map((b) => b.key));

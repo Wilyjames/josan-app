@@ -19,3 +19,9 @@ Aucune donnée de paie lue (seuls le code de règle et le compte d'un fait). Auc
 **Banc** : `src/modules/zwillingRegler/__tests__/profil-regelkreis-1213.test.jsx`. Scène : `…/__tests__/browser/regelkreis.html`.
 
 **Retour** : `read_from` sans la clé (ou ≠ "an") ; relu dans les 5 minutes.
+
+## Correctif du 13.12.2026 (audit B, ch. 11 et 15) — part en prod avec la clé allumée
+- Depuis l'étape 8, un profil peut ne plus recevoir le fait qui mesure son objectif (7 cas : GF « LV im Takt », « Alle Regelkreise grün », Schichttausch ; Teamleiter « Ablaufschritt verspätet » ; Einsatzleitung « Nachweis » ; Verwaltung « Stammdaten » ; Kraftstoff « Anfrage blockiert »). Un tel objectif n'est plus « erreicht » par une file vide : il se mesure sur la file ENTIÈRE en lecture (`regelkreisLesen`, `src/lib/entscheidungen.js` : un compte et des heures, aucun texte, aucun nom ; droits du profil réel ; paie et absence jamais comptées hors de leur écran), marqué « Gemessen auf der gesamten Liste – der Fall liegt bei einem anderen Profil. » ; à défaut (source muette, règle éteinte, pas le droit) : « nicht gemessen ».
+- « Alles erledigt » (la boucle, et la Lage : « Alles erledigt » / « Alles im grünen Bereich ») n'est vrai que si TOUS les objectifs sont « erreicht » ; un objectif « noch nicht messbar » suffit à le taire.
+- Aucune ligne du catalogue n'est touchée : les destinataires restent le choix de la propriétaire (écran Verteilung).
+- Bancs : `src/modules/zwillingRegler/__tests__/profil-regelkreis-fremd-1213.test.jsx` (profil par profil), `profil-regelkreis-1213.test.jsx`.

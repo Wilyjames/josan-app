@@ -16,6 +16,7 @@
 import { entscheidungenFuer, entscheidungRang } from "../../../lib/entscheidungen.js";
 import { modulFuer } from "./modulKarte.js";
 import { REGEL_AUSLOESER } from "./regelAusloeser.js";
+import { satzStand } from "../verhalten/register.js";   // fix 5 : « geplant » tant que le comportement n'est pas codé
 
 const SCHWERE_RANG = Object.freeze({ rot: 3, orange: 2, gelb: 1, info: 0 });
 const zahl = (x) => (typeof x === "number" && Number.isFinite(x) ? x : null);
@@ -72,9 +73,10 @@ export function simulatorFuer(view, ansichten) {
 /**
  * L'état de la bande pour (profil, écran). null : pas de bande (écran inconnu ou déjà une vue du Zwilling).
  * → { modul, satz, schutz, faelle (triés par effet), anzahl, ungemessen, stunden (somme des heures CONNUES ou null),
- *     schwere (la pire), beste (le premier), simulator }
+ *     schwere (la pire), beste (le premier), simulator, geplant (la phrase n'est pas encore un comportement codé) }
+ * `verhaltenAn` : bancs et scènes (sinon la clé zwilling:modul_verhalten_1213).
  */
-export function bandStand({ profil, view, welt, ansichten = [], jetzt = undefined, faelle = undefined } = {}) {
+export function bandStand({ profil, view, welt, ansichten = [], jetzt = undefined, faelle = undefined, verhaltenAn = undefined } = {}) {
   const m = modulFuer(view);
   if (!m || m.ohneBand) return null;
   let alle;
@@ -88,5 +90,6 @@ export function bandStand({ profil, view, welt, ansichten = [], jetzt = undefine
     faelle: hier, anzahl: gemessen.length, ungemessen: hier.length - gemessen.length,
     stunden: bekannt.length ? bekannt.reduce((a, b) => a + b, 0) : null,
     schwere, beste: gemessen[0] || null, simulator: simulatorFuer(view, ansichten),
+    geplant: satzStand(view, typeof verhaltenAn === "boolean" ? { an: verhaltenAn } : {}) !== "fait",
   };
 }

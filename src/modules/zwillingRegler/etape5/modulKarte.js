@@ -6,6 +6,8 @@
 //  montre le fil (« Verbunden »). Aucune vue n'est inventée: le banc vérifie que chaque clé est une vue de l'app.
 //  `schutz: "lohn"`: écran de paie — la bande n'y montre que l'avancement (aucun montant, aucun détail de personne).
 //  `ohneBand: true`: l'écran EST déjà une vue du Zwilling (Lage, Kompass, Assistent, Mein Zwilling…): pas de doublon.
+//  fix 5 (13.12.2026) : la phrase dit ce que le Zwilling FERA ; ce qui est codé se lit dans ../verhalten/register.js —
+//  la bande marque « geplant » toute phrase dont un comportement n'est pas codé (satzStand).
 // ============================================================
 
 const m = (bereich, modul, satz, extra = {}) => Object.freeze({ bereich, modul, satz, simulator: null, faden: ["schicht", "baustelle"], ...extra });
@@ -17,11 +19,11 @@ export const MODUL_KARTE = Object.freeze({
   plan: m("Planung", "Einsatzsteuerung · Wochenplan", "Wirkung jeder Änderung vor dem Speichern, Abdeckung der nächsten Wochen, Ersatz nach Wirkung gereiht.", { simulator: SIM_PLAN }),
   unbest: m("Planung", "Bestätigung", "Bestätigungen mit Risiko zuerst; Schichten, die bis Montag nicht halten, werden vorher gemeldet.", { simulator: SIM_PLAN }),
   bestaetigungen: m("Planung", "Bestätigung", "Bestätigungen mit Risiko zuerst; Schichten, die bis Montag nicht halten, werden vorher gemeldet.", { simulator: SIM_PLAN }),
-  durchfuehrung: m("Planung", "Durchführung", "Nur Widersprüche zwischen Plan und Ist; was übereinstimmt, wird gesammelt zur Feststellung vorgeschlagen."),
+  durchfuehrung: m("Planung", "Durchführung · Zeitbefund", "Nur Widersprüche zwischen Plan und Ist; was übereinstimmt, wird gesammelt zur Feststellung vorgeschlagen. Plan, Präsenz und gemeldete Stunden abgeglichen; die Freigabe wird vorgeschlagen, wenn alles übereinstimmt."),
   abwesenheiten: m("Planung", "Abwesenheit", "Zu jedem Antrag: betroffene Schichten und Stunden, Abdeckung, Optionen.", { simulator: SIM_PLAN, faden: ["schicht"] }),
   urlaubverw: m("Planung", "Abwesenheit", "Zu jedem Antrag: betroffene Schichten und Stunden, Abdeckung, Optionen.", { simulator: SIM_PLAN, faden: ["schicht"] }),
   antr: m("Planung", "Anträge", "Tausch: Qualifikation, Einweisung und Wirkung vor der Entscheidung. Vorschuss: nur der Weg zum richtigen Profil, nie die Rechnung.", { faden: ["schicht"] }),
-  wa: m("Planung", "Zeitbefund", "Plan, Check-in, LN und gemeldete Stunden abgeglichen; nur die Abweichungen erscheinen."),
+  wa: m("Planung", "Bestätigung · Planversand", "Erinnerung zum richtigen Zeitpunkt, nach den Antwortgewohnheiten."),   // fix 5 : « wa » est l'écran WhatsApp (envoi du plan, relances), pas le Zeitbefund (onglet Zeiterfassung de la Durchführung)
   msgs: m("Planung", "Dispoteam", "Eine Nachricht wird eine Aufgabe an ihrem Objekt; offene Anfragen nach Wirkung gereiht."),
   // Abläufe & Koordination
   koord: m("Abläufe & Koordination", "Koordination", "Aufgaben entstehen aus einer Abweichung und schließen sich zur Abnahme vor, wenn sie verschwunden ist.", { simulator: SIM_NETZ }),

@@ -64,7 +64,7 @@ import { REGELN_STANDARD } from "../logic.js";
 import { baustellenAdresse } from "../../../lib/baustellen-adresse.js";
 import { heuteIso } from "../../../lib/dates.js";
 import { useVerbrauchEinstellungen } from "../../fuhrpark/hooks.js";
-import { torWache } from "../../../lib/torwache.js";
+import { torWache } from "../../../lib/torwache.js"; import { sinnAbgleichen, unterkunftKonstate } from "../../zwillingZustand/assistenten.js";   // Z1 fix 4 (zeilenneutral)
 
 /** Le préfixe des cloches de ce veilleur : il émet ET il retire, et il ne
  *  touche qu'à ses propres avis (§11.1 de la maison). */
@@ -253,7 +253,7 @@ export default function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbe
         const b = planKreisAn() ? bedarfGlockenKreis({ weeks, mitarbeiter, buch: baustellenAdr || {}, zuordnungen, unterkuenfte, regeln, heute, tt })   // 08.12 · D2 + D3 sous la clé (planKreis.js)
           : bedarfGlocken({ planEintraege: planEintraegeAb(weeks, mitarbeiter, heute),
           baustellenAdr: (n) => baustellenAdresse(baustellenAdr, n), zuordnungen, unterkuenfte,
-          regeln, heute, tt });
+          regeln, heute, tt }); sinnAbgleichen("unterkunft_bedarf", unterkunftKonstate, b.befunde);   // Z1 fix 4 (zwilling:alle_sinne_1213, AUS : rien ne part)
         await tore.bedarf.lauf(sollSignatur(b.lot, b.sollIds), async () => {
           if (b.lot.length) await notificationsRepository.sendeAlle(b.lot);
           await notificationsRepository.raeumeAuf({ praefix: UK_BEDARF_PRAEFIX,

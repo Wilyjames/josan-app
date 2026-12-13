@@ -65,13 +65,21 @@ export function reglerPorten(rpc = echtesRpc) {
       return r;
     },
     vorschau: (art, eingaben) => t("zwilling_szenario_vorschau", { p_art: art, p_eingaben: eingaben }),
-    speichern: ({ titel, art, modus, eingaben }) => t("zwilling_szenario_speichern", { p_titel: titel, p_art: art, p_modus: modus, p_eingaben: eingaben }),
+    async speichern({ titel, art, modus, eingaben }) {   // correctif 13.12 (audit B 9) : un scénario enregistré s'écrit aussi au Verlauf de l'app
+      const r = await t("zwilling_szenario_speichern", { p_titel: titel, p_art: art, p_modus: modus, p_eingaben: eingaben });
+      if (!r.fehler) await verlauf("zwilling_szenario", r.id || "", null, { gespeichert: true, art, modus, titel: String(titel || "").slice(0, 120) }, null);
+      return r;
+    },
     async annehmen(id) {
       const r = await t("zwilling_szenario_annehmen", { p_id: id });
       if (!r.fehler) await verlauf("zwilling_szenario", id, null, { angenommen: true }, null);
       return r;
     },
-    verwerfen: (id) => t("zwilling_szenario_verwerfen", { p_id: id }),
+    async verwerfen(id) {   // correctif 13.12 (audit B 9) : idem pour un scénario écarté
+      const r = await t("zwilling_szenario_verwerfen", { p_id: id });
+      if (!r.fehler) await verlauf("zwilling_szenario", id, null, { verworfen: true }, null);
+      return r;
+    },
   };
 }
 

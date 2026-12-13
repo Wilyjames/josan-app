@@ -12,11 +12,17 @@ import { DOMAENEN as BETRIEB } from "./gruppe-betrieb.js";
 import { DOMAENEN as RESSOURCEN } from "./gruppe-ressourcen.js";
 import { DOMAENEN as KAUFMAENNISCH } from "./gruppe-kaufmaennisch.js";
 import { DOMAENEN as ZWILLING } from "./gruppe-zwilling.js";
+import { DOMAENEN as KETTE, ketteWissenAn, istWarumRot, zielErkennen } from "./gruppe-zwilling-kette.js";   // J2 (13.12.2026) : clé josan:wissen_kette_1213
 import { ABSICHT, absichtenAus, woerter, domainScore } from "./vertrag.js";
 import { zeitAus } from "../grammatik.js";
 
 /** Tous les domaines, dans l'ordre des groupes. Un id en double est une faute (le banc la tient). */
 export const ALLE_DOMAENEN = Object.freeze([...ZWILLING, ...BETRIEB, ...RESSOURCEN, ...KAUFMAENNISCH]);
+
+/** J2 (13.12.2026) — la chaîne de l'heure, Mein Regelkreis, « Warum ist X rot? » : actifs sous `josan:wissen_kette_1213`
+ *  seulement, et placés DEVANT (à score égal, le domaine de la chaîne gagne). AUS : exactement les domaines d'hier. */
+export const KETTE_DOMAENEN = Object.freeze([...KETTE]);
+export const aktiveDomaenen = () => (ketteWissenAn() ? [...KETTE_DOMAENEN, ...ALLE_DOMAENEN] : ALLE_DOMAENEN);
 
 const HILFE = /\b(was kannst du|was weisst du|hilfe|help|aide|que sais tu|yardim|pomoc|ajutor)\b/;
 
@@ -32,10 +38,10 @@ export function darfDomain(domain, kontext) {
 }
 
 /** Les domaines que ce profil peut interroger. */
-export const domaenenFuer = (kontext) => ALLE_DOMAENEN.filter((d) => darfDomain(d, kontext));
+export const domaenenFuer = (kontext) => aktiveDomaenen().filter((d) => darfDomain(d, kontext));
 
 /** Le domaine le plus précis nommé par la phrase, ou null. */
-export function domainErkennen(text, domaenen = ALLE_DOMAENEN) {
+export function domainErkennen(text, domaenen = aktiveDomaenen()) {
   const w = woerter(text);
   let best = null; let score = 0;
   for (const d of domaenen) {
@@ -68,9 +74,15 @@ export function wissenStellen(text, kontext = null, welt = null) {
         zeilen: [...erlaubt.slice(0, 40).map((d) => ({ text: `${d.titel}: „${d.beispiel}“` })),
           ...(erlaubt.length > 40 ? [{ text: `… und ${erlaubt.length - 40} weitere Bereiche: frag einfach in deinen Worten.` }] : [])] } };
   }
-  const d = domainErkennen(text);
+  const kette = ketteWissenAn();
+  // J2 : « Warum ist X rot? » va à son lecteur, quel que soit X (maillon, condition, objectif) ; sinon le domaine nommé ;
+  // sinon un objectif de départ du profil nommé par ses mots (ch. 11) va à « Mein Regelkreis ».
+  let d = kette && istWarumRot(text) ? KETTE_DOMAENEN.find((x) => x.id === "kette_warum") : domainErkennen(text);
+  // Un domaine refusé à ce profil, quand la phrase nomme un de SES objectifs : sa boucle répond (pas le Relais).
+  const zielId = kette && (!d || !darfDomain(d, kontext)) ? zielErkennen(text, kontext && kontext.drole) : null;
+  if (zielId) d = KETTE_DOMAENEN.find((x) => x.id === "mein_regelkreis");
   const zeit = (() => { try { return zeitAus(text, welt && welt.jetzt); } catch { return null; } })();
-  const p = { text, absichten, zeit, drole: kontext && kontext.drole, person: kontext && (kontext.person || kontext.name) || null, kontext };
+  const p = { text, absichten, zeit, drole: kontext && kontext.drole, person: kontext && (kontext.person || kontext.name) || null, kontext, ...(zielId ? { ziel: zielId } : {}) };
   if (d) {
     if (!darfDomain(d, kontext)) {
       return { ...kopf, frage: `wissen:${d.id}`, parameter: {},

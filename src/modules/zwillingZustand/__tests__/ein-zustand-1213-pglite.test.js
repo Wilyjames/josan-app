@@ -117,13 +117,15 @@ describe("③ ④ ⑤ une file, des témoins, aucun montant, une sonnerie", () =
 });
 
 describe("⑥ événements et Netz", () => {
-  it("Krankmeldung : un fait, ses cinq profils ; un titulaire le ferme, un tiers non", async () => {
+  it("Planänderung : un fait, ses cinq profils ; un titulaire le ferme, un tiers non (Krankmeldung : refusée, migration 20261213110000)", async () => {
     const H = helfer(W);
-    const r = await H.als("einsatzleiter", "select public.zwilling_ereignis_melden('krankmeldung', 'schicht', 's-0815', 'Krankmeldung: Schicht Mo neu besetzen', null) r");
-    expect(r.profile).toEqual(["einsatzleiter", "lohn", "fahrgemeinschaft", "unterkunft", "lnb"]);
-    for (const k of ["einsatzleiter", "lohn", "unterkunft"]) expect((await lesen(H, k)).fakten.some((f) => f.id === r.id), k).toBe(true);
-    expect((await lesen(H, "projektmanager")).fakten.some((f) => f.id === r.id)).toBe(false);
-    expect(await H.als("projektmanager", "select public.zwilling_fakt_schliessen($1) r", [r.id])).toBe("42501");
+    expect(await H.als("einsatzleiter", "select public.zwilling_ereignis_melden('krankmeldung', 'schicht', 's-0815', 'Krankmeldung: Schicht Mo neu besetzen', null) r")).toBe("42501");
+    const r = await H.als("einsatzleiter", "select public.zwilling_ereignis_melden('planaenderung', 'projekt', 's-0815', 'frei', null) r");
+    expect(r.profile).toEqual(["unterkunft", "material", "fahrgemeinschaft", "fuhrpark", "projektmanager"]);
+    for (const k of ["material", "fuhrpark", "unterkunft"]) expect((await lesen(H, k)).fakten.some((f) => f.id === r.id), k).toBe(true);
+    expect((await lesen(H, "unterkunft")).fakten.find((f) => f.id === r.id).titel).not.toContain("frei");
+    expect((await lesen(H, "lohn")).fakten.some((f) => f.id === r.id)).toBe(false);
+    expect(await H.als("lohn", "select public.zwilling_fakt_schliessen($1) r", [r.id])).toBe("42501");
     expect(await H.als("unterkunft", "select public.zwilling_fakt_schliessen($1) r", [r.id])).toMatchObject({ offen: false });
     expect(await H.als("chefin", "select public.zwilling_ereignis_melden('gibtsnicht', 'schicht', 's1', 'x', null) r")).toBe("22023");
   });

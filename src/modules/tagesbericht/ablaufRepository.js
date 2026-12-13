@@ -43,7 +43,7 @@ import { profilEmpfangAn, rollenVon } from "./profilEmpfang.js";
 import { ablaufSichtAn, anlassText, meldeRolle } from "./ablaufSicht.js";   // M3-AS (07.12) : clé tagesbericht:ablauf_sicht_1207 (AUS : rien ne change)
 import { berlinTagPlus } from "../../lib/dates.js";
 import { schliessenKatalogAn, katalogDarfSchliessen } from "../zwillingRegler/schliessen.js";   // Z1 (13.12) : clé zwilling:schliessen_katalog_1213 (AUS : jamais appelé)
-import { leseFehlerFuer } from "../../lib/leseFehler.js";
+import { leseFehlerFuer } from "../../lib/leseFehler.js"; import { fehlerKlartext } from "../../lib/fehlerKlartext.js";   // N1 (13.12)
 
 export const GELESEN_NICHT = "Abläufe konnten nicht geladen werden.";
 const GESPEICHERT_NICHT = "Ablauf nicht gespeichert — bitte erneut versuchen.";
@@ -116,7 +116,7 @@ async function tore() {
     import("../../lib/ketten/repository.js"), import("../todo/repository.js")]);
   return { ketten: kettenRepository, todos: todoRepository };
 }
-const alsFehler = (e) => ({ fehler: txt(e && e.message) || "Nicht gespeichert — bitte erneut versuchen." });
+const alsFehler = (e) => ({ fehler: (txt(e && e.message) && fehlerKlartext(txt(e.message))) || "Nicht gespeichert — bitte erneut versuchen." });   // N1 : jamais le texte technique brut
 async function todosLesen(todos) {
   const u = await todos.uebersicht();
   return u && Array.isArray(u.todos) ? u.todos : [];

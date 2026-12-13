@@ -1,0 +1,167 @@
+// ============================================================
+//  Z1 · CORRECTIONS APRÈS L'AUDIT (13.12.2026) — LES LECTURES DU LEITSTAND COMPLET ET DES OBJECTIFS DU CH. 11
+//  (clés zwilling:leitstand_voll_1213 et zwilling:fristen_wirken_1213). AUS : rien n'est lu.
+//   · le Wochenplan : semaine passée, en cours, suivante (le curseur de temps) ;
+//   · state:ln (LN), state:ist (le STATUT de Freigabe seul — aucune heure de l'Ist, aucun montant n'est gardé) ;
+//   · les projets et le LV (lvCockpitLesen : Lose, Abrufe — les quantités ; les cloches lvAlarmeTracker) ;
+//   · le Soll (zwilling_soll_lesen), l'historique hebdomadaire (zwilling_kette_woche_lesen), les Fristen réglées ;
+//   · pour les objectifs : Ziele de la Koordination, Befunde (statut), Vorschuss-Anträge (statut et date ; le montant
+//     est retiré dès la lecture).
+//  Une lecture tombée : null (« nicht gemessen »), jamais un zéro. Les portes rendent { … } ou { fehler, code }.
+// ============================================================
+import { useEffect, useState } from "react";
+import { leitstandAn, fristenWirkenAn } from "./schalter.js";
+import { montagVon, montageZwischen, tagFuerMontag, sollLesen } from "../stundenKetteLaden.js";
+import { wochenZeile, ketteVoll } from "./kette.js";
+
+async function echtesRpc(name, args) {
+  const { supabase } = await import("../../../supabase.js");
+  const { data, error } = await supabase.rpc(name, args);
+  if (error) throw error;
+  return data;
+}
+export async function tor(name, args, rpc = echtesRpc) {
+  try { const d = await rpc(name, args); return d == null ? { fehler: true, code: "" } : d; }
+  catch (e) { return { fehler: true, code: String((e && e.code) || "") }; }
+}
+
+export const REFUS = Object.freeze({
+  "55000": "Diese Ansicht ist gerade ausgeschaltet.",
+  "42501": "Nur die Geschäftsführung oder der Administrator kann das festlegen.",
+  "22023": "Dieser Wert ist nicht gültig — bitte prüfen.",
+  "23514": "Dieses Glied wird noch nicht gemessen — ein Soll hätte keine Grundlage.",
+});
+export const refusText = (r) => REFUS[String((r && r.code) || "")] || "Nicht gespeichert — bitte erneut versuchen.";
+
+/** Les portes serveur de la clé. */
+export function leitstandPorten(rpc = echtesRpc) {
+  const t = (n, a) => tor(n, a, rpc);
+  return {
+    historieLesen: () => t("zwilling_kette_woche_lesen", {}),
+    historieSchreiben: (montag, glieder) => t("zwilling_kette_woche_schreiben", { p_montag: montag, p_glieder: glieder }),
+    async sollSetzen({ ziel, geste, wert = null, einheit = null, abgeleitet = null }) {
+      const r = await t("zwilling_leitstand_soll_setzen", { p_ziel: ziel, p_geste: geste, p_wert: wert, p_einheit: einheit, p_abgeleitet: abgeleitet });
+      if (!r.fehler) await verlauf("zwilling_soll", ziel, null, { geste, wert, einheit });
+      return r;
+    },
+    autonomieMelden: (katalogId, ref, ergebnis) => t("zwilling_autonomie_melden", { p_katalog_id: katalogId, p_ref: ref, p_ergebnis: ergebnis }),
+    autonomieEinheitlich: () => t("zwilling_autonomie_einheitlich", {}),
+    fristenWirksam: () => t("zwilling_fristen_wirksam", {}),
+  };
+}
+
+async function verlauf(aktion, ref, vorher, nachher) {
+  try {
+    const { logEreignis, verlaufAkteur } = await import("../../../lib/verlauf.js");
+    const a = (() => { try { return verlaufAkteur(); } catch { return null; } })();
+    await logEreignis({ domaene: "system", aktion, akteur: (a && a.name) || "", rolle: (a && a.drole) || "", ref, vorher, nachher });
+  } catch { /* le journal du serveur garde la trace */ }
+}
+
+const plus = (iso, n) => { const d = new Date(`${iso}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+
+async function wochenLesen3(heute) {
+  const { planungRepository, wochenLesen } = await import("../../../data/repositories/planung.js");
+  const { dayDate, isoDay } = await import("../../../lib/dates.js");
+  const mo = montagVon(heute);
+  const von = plus(mo, -7), bis = plus(mo, 7);
+  const idx = await planungRepository.listWeeks();
+  if (!Array.isArray(idx)) return null;
+  const gesucht = new Set(montageZwischen(von, bis).map(tagFuerMontag).filter(Boolean));
+  const treffer = idx.filter((t) => gesucht.has(t));
+  const alle = (await wochenLesen(treffer.length ? treffer : idx)).filter(Boolean);
+  return alle.filter((w) => { const m = w && w.monday ? dayDate(w.monday, 0) : null; const iso = m ? isoDay(m) : ""; return iso >= von && iso <= bis; });
+}
+
+/** Le statut de Freigabe seul : { [id de case]: { st } } — rien d'autre n'est gardé de state:ist. */
+export function nurFreigabeStatus(ist) {
+  if (!ist || typeof ist !== "object") return null;
+  const out = {};
+  for (const [k, v] of Object.entries(ist)) if (v && typeof v === "object") out[k] = { st: v.st != null ? String(v.st) : (v.abgleich != null ? String(v.abgleich) : "") };
+  return out;
+}
+/** Les Vorschuss-Anträge sans montant. */
+export const ohneBetrag = (antraege) => (Array.isArray(antraege) ? antraege.map((a) => (a ? { id: a.id, typ: a.typ, status: a.status, createdAt: a.createdAt, deletedAt: a.deletedAt } : a)) : null);
+
+/**
+ * Tout ce que lit le Leitstand complet. `porten`, `lesen` : bancs et scène.
+ * → { weeks, lnState, istState, projekte, lvMeldungen, soll, historie, fristen, quellen, stand }
+ */
+export async function leitstandLesen(heute, { porten = leitstandPorten(), profil = null } = {}) {
+  const { sGet } = await import("../../../lib/storage.js");
+  const sicher = (p) => p.catch(() => null);
+  const leitung = profil == null || profil === "chefin" || profil === "master";
+  const [weeks, lnState, ist, lv, soll, hist, fr, koord, bef, antr] = await Promise.all([
+    sicher(wochenLesen3(heute)),
+    sicher(sGet("state:ln", null)),
+    leitung ? sicher(sGet("state:ist", null)) : Promise.resolve(null),
+    leitung || profil === "projektmanager" ? sicher((async () => { const { lvCockpitLesen } = await import("../../projekte/lvCockpit.js"); return lvCockpitLesen(); })()) : Promise.resolve(null),
+    sicher(sollLesen()),
+    porten.historieLesen(),
+    fristenWirkenAn() ? porten.fristenWirksam() : Promise.resolve(null),
+    profil === "teamleiter" || profil === "chefin" ? sicher(sGet("state:koordination", null)) : Promise.resolve(null),
+    profil === "statistiker" ? sicher(sGet("state:statistik_befunde", null)) : Promise.resolve(null),
+    profil === "lohn" || profil === "chefin" ? sicher((async () => { const { sonstigeAntraegeRepository } = await import("../../antraege/repository.js"); return sonstigeAntraegeRepository.uebersicht(); })()) : Promise.resolve(null),
+  ]);
+  let lvMeldungen = null;
+  if (lv && Array.isArray(lv.projekte)) {
+    try {
+      const { lvAlarmeTracker } = await import("../../projekte/alarmZentrale.js");
+      lvMeldungen = lvAlarmeTracker(lv.projekte, { reg: lv.reg, zuordnung: lv.zuordnung, nachtraege: lv.nachtraege, trackerAn: true, heute }).meldungen;
+    } catch { lvMeldungen = null; }
+  }
+  return {
+    weeks: Array.isArray(weeks) ? weeks : null,
+    lnState: lnState && typeof lnState === "object" ? lnState : null,
+    istState: nurFreigabeStatus(ist),
+    projekte: lv && Array.isArray(lv.projekte) ? lv.projekte : [],
+    lvMeldungen,
+    soll: soll && !soll.fehler ? soll : null,
+    historie: hist && !hist.fehler ? hist : null,
+    fristen: fr && !fr.fehler && Array.isArray(fr.fristen) ? fr.fristen : null,
+    quellen: {
+      ziele: koord && Array.isArray(koord.ziele) ? koord.ziele : undefined,
+      befunde: bef && Array.isArray(bef.befunde) ? bef.befunde : undefined,
+      vorschuss: antr && Array.isArray(antr.antraege) ? ohneBetrag(antr.antraege) : undefined,
+      lv_erschoepft: lvMeldungen || undefined,
+    },
+    stand: new Date().toISOString(),
+  };
+}
+
+/** La semaine close d'avant, écrite une fois dans l'historique si elle n'y est pas encore (le premier compte qui ouvre). */
+export async function vorwocheSichern(daten, heute, { porten = leitstandPorten() } = {}) {
+  if (!daten || !Array.isArray(daten.weeks) || !daten.historie) return null;
+  const vor = plus(montagVon(heute), -7);
+  if ((daten.historie.zeilen || []).some((z) => z && z.montag === vor)) return null;
+  const { dayDate, isoDay } = await import("../../../lib/dates.js");
+  const w = daten.weeks.filter((x) => { const m = x && x.monday ? dayDate(x.monday, 0) : null; return m && isoDay(m) === vor; });
+  if (!w.length) return null;
+  const v = ketteVoll(w, { lnState: daten.lnState, istState: daten.istState, projekte: daten.projekte, bis: plus(vor, 6), stand: daten.stand });
+  if (!v.gemessen.has(1)) return null;
+  return porten.historieSchreiben(vor, wochenZeile(vor, v.kette).glieder);
+}
+
+/** La porte de lecture des scènes et des bancs (null : la vraie lecture). */
+let LESER = null;
+export const leitstandLeserSetzen = (f) => { LESER = typeof f === "function" ? f : null; };
+
+/** Le crochet : { daten, neu }. AUS : jamais rien lu. */
+export function useLeitstandDaten(heute, { lesen: eigen = null, profil = null, porten = null } = {}) {
+  const an = leitstandAn();
+  const lesen = eigen || LESER;
+  const [d, setD] = useState(null);
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    if (!an) return undefined;
+    let lebt = true;
+    (async () => {
+      const P = porten || leitstandPorten();
+      const r = lesen ? await lesen() : await leitstandLesen(heute, { porten: P, profil });
+      if (!lesen && (profil === "chefin" || profil === "master")) { try { await vorwocheSichern(r, heute, { porten: P }); } catch { /* l'historique attend la prochaine ouverture */ } }
+      if (lebt) setD(r);
+    })();
+    return () => { lebt = false; };
+  }, [an, heute, lesen, profil, porten, n]);
+  return { daten: d, neu: () => setN((x) => x + 1) };
+}

@@ -62,3 +62,34 @@ export function ungewoehnlich(punkte, opt = {}) {
   const aus = r && Array.isArray(r.ausreisser) ? r.ausreisser : [];
   return { stand: "gemessen", punkte: p.length, ausreisser: aus, roh: r };
 }
+
+// ---- Z1 · fix 4 (13.12.2026), clé zwilling:alle_sinne_1213 : l'enveloppe LV jusqu'à la fin et l'inhabituel, montés. ----
+/** Une alarme LV « Prognose » (besoin chiffré jusqu'à la fin du projet) est une ESTIMATION : elle porte `geschaetzt`. */
+export function lvMitSchaetzung(lv) {
+  if (!lv || !Array.isArray(lv.alarme)) return lv;
+  return { ...lv, alarme: lv.alarme.map((a) => ({ ...a, geschaetzt: /:prognose$/.test(String(a.id || "")) })) };
+}
+
+/** La semaine ISO (KW) d'un lundi « AAAA-MM-JJ ». */
+export function kwVon(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ""));
+  if (!m) return null;
+  const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+  const tag = (d.getUTCDay() + 6) % 7;
+  d.setUTCDate(d.getUTCDate() - tag + 3);
+  const erst = new Date(Date.UTC(d.getUTCFullYear(), 0, 4));
+  return 1 + Math.round(((d - erst) / 86400000 - 3 + ((erst.getUTCDay() + 6) % 7)) / 7);
+}
+
+/** La série « Schichten geplant je Woche » jusqu'à la semaine en cours (les semaines à venir ne sont pas une habitude).
+ *  `zaehlen(week)` = le nombre de Schichten (weekEinsaetze de l'app). Plan non lu → null (nicht gemessen). */
+export function planReihe(weeks, heute, zaehlen) {
+  if (!Array.isArray(weeks) || typeof zaehlen !== "function" || !/^\d{4}-\d{2}-\d{2}/.test(String(heute || ""))) return null;
+  return weeks.filter((w) => w && /^\d{4}-\d{2}-\d{2}/.test(String(w.monday || "")) && String(w.monday).slice(0, 10) <= String(heute).slice(0, 10))
+    .sort((a, b) => String(a.monday).localeCompare(String(b.monday)))
+    .map((w) => {
+      let n = null;
+      try { n = zaehlen(w); } catch { n = null; }
+      return { titel: `KW ${kwVon(w.monday)}`, wert: Number.isFinite(n) ? n : null, gemessen: Number.isFinite(n), quelle: "Wochenplan" };
+    });
+}
