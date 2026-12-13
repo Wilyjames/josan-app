@@ -150,14 +150,22 @@ async function messen(name) {
     }
     const blatt = [...document.querySelectorAll("body *")].filter((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && vis(e) && !e.closest("svg"))
       .filter((e) => (typeof e.checkVisibility !== "function" || e.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })))
-      .map((e) => { const rg = document.createRange(); rg.selectNodeContents(e); return { e, r: geschnitten(e, rg.getBoundingClientRect()) }; }).filter((x) => x.r.width > 1 && x.r.height > 1);
+      .map((e) => { const rg = document.createRange(); rg.selectNodeContents(e); return { e, r: geschnitten(e, rg.getBoundingClientRect()), zeilen: [...rg.getClientRects()].map((q) => geschnitten(e, q)).filter((q) => q.width > 1 && q.height > 1) }; })
+      .filter((x) => x.r.width > 1 && x.r.height > 1);
+    // une barre fixe ou collante (navigation du bas, en-tête, champ de Josan) recouvre par construction ce qui défile dessous
+    const klebt = (e) => { for (let p = e; p && p !== document.body; p = p.parentElement) { const ps = getComputedStyle(p).position; if (ps === "fixed" || ps === "sticky") return true; } return false; };
     const texte = [];
     for (let i = 0; i < blatt.length && texte.length < 8; i++) for (let j = i + 1; j < blatt.length; j++) {
       const a = blatt[i], b = blatt[j];
       if (a.e.contains(b.e) || b.e.contains(a.e)) continue;
-      const f = schnitt(a.r, b.r); if (!f) continue;
-      const klein = Math.min(a.r.width * a.r.height, b.r.width * b.r.height);
-      if (f >= 0.3 * klein) { texte.push(`« ${a.e.textContent.trim().slice(0, 30)} » × « ${b.e.textContent.trim().slice(0, 30)} »`); if (texte.length >= 8) break; }
+      if (a.fest === undefined) a.fest = klebt(a.e);
+      if (b.fest === undefined) b.fest = klebt(b.e);
+      if (a.fest !== b.fest) continue;
+      if (!schnitt(a.r, b.r)) continue;
+      // ligne par ligne : un texte sur plusieurs lignes n'occupe pas tout son rectangle englobant
+      let treffer = false;
+      for (const qa of a.zeilen) { for (const qb of b.zeilen) { const f = schnitt(qa, qb); if (f && f >= 0.3 * Math.min(qa.width * qa.height, qb.width * qb.height)) { treffer = true; break; } } if (treffer) break; }
+      if (treffer) { texte.push(`« ${a.e.textContent.trim().slice(0, 30)} » × « ${b.e.textContent.trim().slice(0, 30)} »`); if (texte.length >= 8) break; }
     }
     return { scrollWidth: document.documentElement.scrollWidth, technisch: zu, breit, kits: kits.slice(0, 8), texte, select: document.querySelectorAll("select").length,
       dateInput: [...document.querySelectorAll('input[type="date"]')].filter((i) => !(i.nextElementSibling && i.nextElementSibling.classList.contains("datum-anzeige"))).length, laenge: txt.length };
