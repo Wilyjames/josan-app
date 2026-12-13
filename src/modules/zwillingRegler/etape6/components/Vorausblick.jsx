@@ -194,7 +194,7 @@ export default function Vorausblick({ quellen = null, start = null, fabriken = e
                     {d.ungewoehnlich.ausreisser.slice(0, ZEIGEN).map((x) => (
                       <li key={x.titel} className="z6v-li" data-ausreisser={x.titel}>
                         <span>{x.titel} · {x.wert} {tt(x.wert === 1 ? "Schicht" : "Schichten")}</span>
-                        <span>{tt(x.richtung === "hoch" ? "deutlich mehr als üblich" : "deutlich weniger als üblich")}{d.ungewoehnlich.roh && Number.isFinite(d.ungewoehnlich.roh.median) ? ` · ${tt("üblich")} ${d.ungewoehnlich.roh.median}` : ""}</span>
+                        <span>{tt(x.richtung === "hoch" ? "deutlich mehr als üblich" : "deutlich weniger als üblich")}{d.ungewoehnlich.roh && Number.isFinite(d.ungewoehnlich.roh.median) ? ` · ${tt("üblich")} ${Number(d.ungewoehnlich.roh.median).toLocaleString("de-DE", { maximumFractionDigits: 1 })}` : ""}</span>
                       </li>
                     ))}
                   </ul>
