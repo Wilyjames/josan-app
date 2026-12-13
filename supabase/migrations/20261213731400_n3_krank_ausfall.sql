@@ -21,7 +21,7 @@
 -- CE QUI NE SORT JAMAIS. Le fait porte : la Schicht (référence hachée), la date de la Schicht, le profil qui agit
 -- (einsatzleiter), et pour seul contenu « Ausfall · fehlt <von>–<bis> » (champ « ursache », la ligne que la file peint déjà). Ni le type d'absence, ni un motif, ni un diagnostic, ni un
 -- nom, ni une pièce. Le mot « krank » n'est écrit nulle part (fait, titre, file du Netz, trace) : seulement « Ausfall ».
--- La clé rechte:gesundheit_lesen_katalog_1122 n'est ni lue ni allumée.
+-- La clé du catalogue de lecture santé (lot du 22.11) n'est ni lue ni allumée.
 -- LA GARDE 42501 de zwilling_ereignis_melden sur « krankmeldung » reste intacte : ce chemin ne passe pas par elle.
 --
 -- DROITS. Le déclencheur suit l'écriture du magasin, que ses propres gardes (trg_* de app_state, RLS) autorisent déjà ;

@@ -5,8 +5,13 @@
 -- =============================================================================
 do $job$
 begin
-  if to_regclass('cron.job') is not null and exists (select 1 from cron.job where jobname = 'zwilling-kette-woche-mahnen') then
+  -- t6 (13.12, correction en place : jamais posé) : comme la pose (to_regprocedure de cron.schedule), on vérifie que
+  -- cron.unschedule existe — une base sans pg_cron complet (doublure de banc : cron.job + cron.schedule seuls) ne lève plus.
+  if to_regclass('cron.job') is not null and to_regprocedure('cron.unschedule(text)') is not null
+     and exists (select 1 from cron.job where jobname = 'zwilling-kette-woche-mahnen') then
     perform cron.unschedule('zwilling-kette-woche-mahnen');
+  elsif to_regclass('cron.job') is not null and exists (select 1 from cron.job where jobname = 'zwilling-kette-woche-mahnen') then
+    raise notice 'cron.unschedule absent — job "zwilling-kette-woche-mahnen" à retirer à la main au staging/prod.';
   end if;
 end
 $job$;
