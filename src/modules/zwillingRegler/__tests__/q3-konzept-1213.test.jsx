@@ -3,7 +3,8 @@
 //   ① AUS (absente / « aus » / « AN ») : les écrans d'hier, au caractère près ;
 //   ② l'onglet actif du Planungs-Assistent lisible en sombre (constat Q3 : 1,03:1 → 12,6:1, mesuré dans la scène) ;
 //   ③ G5 : le plan envoyé tire les modules ensemble ;
-//   ④ A1 : le Planungsassistent reçoit le Soll de couverture de la boucle.
+//   ④ A1 : le Planungsassistent reçoit le Soll de couverture de la boucle ;
+//   ⑤ R3 : Unterkunft et Fahrgemeinschaft connaissent le plan proposé avant qu'il soit écrit.
 // ============================================================
 import { describe, it, expect, vi, afterEach } from "vitest";
 import fs from "node:fs";
@@ -194,6 +195,66 @@ describe("④ A1 — le Planungsassistent reçoit le Soll de couverture de la bo
   it("l'hôte : une ligne existante de l'onglet « Vorschlag », l'import sur une ligne existante", () => {
     const p = lies("src/modules/einsatzsteuerung/components/PlanungsPanel.jsx");
     expect(p).toContain("{r36W ? <LueckeStunden luecke={lueckeInStunden(r.zeilen.filter((z) => !z.vorschlag))} /> : null}<AbdeckungSoll week={week} zeilen={r.zeilen} />");
-    expect(p).toContain('import AbdeckungSoll from "../../zwillingRegler/q3/AbdeckungSoll.jsx";   // Z1 raccordement 3');
+    expect(p).toMatch(/import AbdeckungSoll from "\.\.\/\.\.\/zwillingRegler\/q3\/AbdeckungSoll\.jsx";[^\n]*\/\/ Z1 raccordement 3/);
+  });
+});
+
+describe("⑤ R3 — Unterkunft et Fahrgemeinschaft connaissent le plan proposé avant qu'il soit écrit", () => {
+  // Trois propositions du brouillon (les axes tels que kandidatAchsen les pose) et un poste vide.
+  const W = [
+    { zeile: { baustelle: "Baustelle Nord", vorschlag: "Testperson A" }, achsen: [{ key: "weg", stand: "minus" }, { key: "fahrt", stand: "neutral" }, { key: "unterkunft", stand: "minus" }] },
+    { zeile: { baustelle: "Baustelle Nord", vorschlag: "Testperson B" }, achsen: [{ key: "weg", stand: "plus" }, { key: "fahrt", stand: "neutral" }, { key: "unterkunft", stand: "plus" }] },
+    { zeile: { baustelle: "Baustelle Ost", vorschlag: "Testperson C" }, achsen: [{ key: "weg", stand: "ungemessen" }, { key: "unterkunft", stand: "ungemessen" }] },
+    { zeile: { baustelle: "Baustelle Ost", vorschlag: null }, achsen: [], leer: true },
+  ];
+  it("pur : par chantier, personnes, lits et Fahrgemeinschaft du lieu — sans nom, jamais un zéro inventé", async () => {
+    await lade({});
+    const { entwurfJeOrt, entwurfZeile } = await import("../q3/entwurf.js");
+    const o = entwurfJeOrt(W);
+    expect(o).toEqual([
+      { baustelle: "Baustelle Nord", personen: 2, bett: 1, keinBett: 1, bettUngemessen: 0, bettOrtOffen: true, fahrt: "offen" },
+      { baustelle: "Baustelle Ost", personen: 1, bett: 0, keinBett: 0, bettUngemessen: 1, bettOrtOffen: false, fahrt: "frei" },
+    ]);
+    expect(JSON.stringify(o)).not.toContain("Testperson");
+    expect(entwurfZeile(o[0], "unterkunft")).toEqual({ ton: "warn", text: "2 Personen im Vorschlag: 1 braucht ein Bett — am Ort fehlt schon eine Unterkunft · 1 ohne Bettbedarf" });
+    expect(entwurfZeile(o[1], "unterkunft")).toEqual({ ton: "grau", text: "1 Person im Vorschlag: 1 nicht gemessen (Adresse oder Entfernung fehlt)" });
+    expect(entwurfZeile(o[0], "fahrgemeinschaft").ton).toBe("warn");
+    expect(entwurfZeile(o[1], "fahrgemeinschaft").text).toContain("keine offene Neuordnung");
+    expect(entwurfJeOrt(null)).toEqual([]);
+  });
+  it("AUS : rien n'est déposé, les cartes ne rendent rien", async () => {
+    await lade({});
+    const { entwurfMelden, entwurfJetzt } = await import("../q3/entwurfStand.js");
+    expect(entwurfMelden("14.12-20.12.26", W)).toBe(false);
+    expect(entwurfJetzt()).toBeNull();
+    const { default: ImVorschlag } = await import("../q3/ImVorschlag.jsx");
+    expect(r(h(ImVorschlag, { modul: "unterkunft" }))).toBe("");
+  });
+  it("AN : le brouillon déposé paraît dans Unterkunft et Fahrgemeinschaft ; même brouillon = pas de redépôt", async () => {
+    await lade({ [Q3]: "an" });
+    const S = await import("../q3/entwurfStand.js");
+    const { default: ImVorschlag } = await import("../q3/ImVorschlag.jsx");
+    expect(r(h(ImVorschlag, { modul: "unterkunft" }))).toBe("");
+    expect(S.entwurfMelden("14.12-20.12.26", W, new Date("2026-12-13T08:00:00Z"))).toBe(true);
+    const erst = S.entwurfJetzt();
+    expect(S.entwurfMelden("14.12-20.12.26", W.map((w) => ({ ...w })))).toBe(true);
+    expect(S.entwurfJetzt()).toBe(erst);
+    const uk = r(h(ImVorschlag, { modul: "unterkunft" }));
+    expect(uk).toContain('data-anker="zwilling.q3.im-vorschlag"');
+    expect(uk).toContain("Im Vorschlag des Planungsassistenten");
+    expect(uk).toContain("Woche 14.12-20.12.26");
+    expect(uk).toContain("braucht ein Bett");
+    expect(uk).toContain("1 Baustelle prüfen");
+    const fg = r(h(ImVorschlag, { modul: "fahrgemeinschaft" }));
+    expect(fg).toContain("wird schon neu geordnet");
+    for (const x of [uk, fg]) { expect(x).not.toContain("Testperson"); expect(x).not.toMatch(/<select|type="date"/); }
+  });
+  it("les hôtes : une ligne existante chacun (Planungsassistent dépose ; Unterkunft et Fahrgemeinschaft lisent)", () => {
+    const p = lies("src/modules/einsatzsteuerung/components/PlanungsPanel.jsx");
+    expect(p).toContain("useEntwurfMelden({ week, r, ctxFuer, welt: (zStand && zStand.welt) || null, r36W });");
+    const u = lies("src/modules/unterkunft/components/UnterkunftBereich.jsx");
+    expect(u).toContain('<ImVorschlag modul="unterkunft" />');
+    const f = lies("src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx");
+    expect(f).toContain('<ImVorschlag modul="fahrgemeinschaft" />');
   });
 });

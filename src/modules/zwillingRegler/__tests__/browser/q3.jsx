@@ -1,6 +1,7 @@
 // ============================================================
 //  Z1 · Q3 (13.12.2026) — SCÈNE de la clé zwilling:q3_konzept_1213 (captures). DONNÉES INVENTÉES, aucun réseau.
-//  ?v=mitgezogen (G5 : la carte sous « Plan senden », après l'envoi)   ?dark=1   ?an=0 (clé éteinte : rien)
+//  ?v=mitgezogen (G5 : la carte sous « Plan senden », après l'envoi)   ?v=imvorschlag (R3 : Unterkunft et Fahrgemeinschaft)
+//  ?dark=1   ?an=0 (clé éteinte : rien)
 // ============================================================
 import { createRoot } from "react-dom/client";
 import { css } from "../../../../styles.js";
@@ -9,6 +10,8 @@ import { _readFromFuerBank } from "../../../../data/backendFlag.js";
 import { zwillingMelden } from "../../etape5/zwillingStand.js";
 import { sendungMelden } from "../../q3/mitgezogenStand.js";
 import Mitgezogen from "../../q3/Mitgezogen.jsx";
+import { entwurfMelden } from "../../q3/entwurfStand.js";
+import ImVorschlag from "../../q3/ImVorschlag.jsx";
 
 const q = new URLSearchParams(location.search);
 setDemo(true);
@@ -27,12 +30,29 @@ zwillingMelden({ profil: "einsatzleiter", view: "plan", welt: WELT, band: null }
 const WOCHE = { tag: "KW51-Szene" };
 sendungMelden(WOCHE, [{ name: "Testperson A", baustelle: "Baustelle Nord" }, { name: "Testperson B", baustelle: "Baustelle Ost" }], new Date("2026-12-13T08:00:00Z"));
 
-createRoot(document.getElementById("root")).render(
+// R3 : le brouillon rangé du Planungsassistent (axes tels que kandidatAchsen les pose).
+entwurfMelden("14.12-20.12.26", [
+  { zeile: { baustelle: "Baustelle Nord", vorschlag: "Testperson A" }, achsen: [{ key: "weg", stand: "minus" }, { key: "fahrt", stand: "neutral" }, { key: "unterkunft", stand: "minus" }] },
+  { zeile: { baustelle: "Baustelle Nord", vorschlag: "Testperson B" }, achsen: [{ key: "weg", stand: "plus" }, { key: "fahrt", stand: "neutral" }, { key: "unterkunft", stand: "plus" }] },
+  { zeile: { baustelle: "Baustelle Ost", vorschlag: "Testperson C" }, achsen: [{ key: "weg", stand: "ungemessen" }, { key: "unterkunft", stand: "ungemessen" }] },
+  { zeile: { baustelle: "Baustelle West", vorschlag: "Testperson D" }, achsen: [{ key: "weg", stand: "plus" }, { key: "unterkunft", stand: "plus" }] },
+]);
+const v = q.get("v") || "mitgezogen";
+
+createRoot(document.getElementById("root")).render(v === "imvorschlag" ? (
+  <div className="shell">
+    <aside className="side no-print" aria-label="Menü (Attrappe)" />
+    <main className="main"><div className="content">
+      <section className="sec"><div className="sec-b"><div className="kf-lt stk uk-bereich"><h2 className="fns">Unterkunft</h2><ImVorschlag modul="unterkunft" /></div></div></section>
+      <section className="sec"><div className="sec-b"><div className="kf-lt fg-bereich"><h2 className="fns">Fahrgemeinschaften</h2><ImVorschlag modul="fahrgemeinschaft" /></div></div></section>
+    </div></main>
+  </div>
+) : (
   <div className="shell">
     <aside className="side no-print" aria-label="Menü (Attrappe)" />
     <main className="main"><div className="content"><section className="sec"><div className="sec-b">
       <div className="geld-banner no-print reihe"><b>📨 Plan senden</b><span className="fns">Alle Eingeplanten haben den Plan erhalten</span><span className="fns">Zuletzt gesendet: heute 09:00</span></div>
       <Mitgezogen weekTag={WOCHE.tag} />
     </div></section></div></main>
-  </div>,
-);
+  </div>
+));

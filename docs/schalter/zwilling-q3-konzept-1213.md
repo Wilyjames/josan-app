@@ -34,7 +34,17 @@ chapitres 7 et 8 (organes, raccordements, grands groupes), trouvé par le contre
   d'imports r36). Rôles : la lecture passe par la garde serveur existante (`zwilling_soll_garde`, tout compte bureau) ;
   clé de la chaîne éteinte → 55000 → Startwert, dit.
 
-**Bancs** : `src/modules/zwillingRegler/__tests__/q3-konzept-1213.test.jsx`. Scènes : `zwillingRegler/__tests__/browser/raccord36.html?v=assistent&q3=1`, `raccord36.html?v=vorschlag&q3=1` (`&soll=start` : lecture tombée), `zwillingRegler/__tests__/browser/q3.html?v=mitgezogen` (`&dark=1`, `&an=0`).
+- **R3 (ch. 7) — Unterkunft et Fahrgemeinschaft connaissent le plan proposé avant qu'il soit écrit** : quand le
+  Planungsassistent a rangé son brouillon de la semaine (le même classement `vorschlaegeNachWirkung` que l'onglet
+  « Vorschlag » ; calculé ici si la clé raccord_36 est éteinte), il en dépose en mémoire un résumé PAR CHANTIER, sans nom :
+  personnes posées, long trajet (un lit, et si l'Unterkunft du lieu manque déjà), pas de lit, non mesuré ; état de la
+  Fahrgemeinschaft du lieu. Unterkunft et Fahrgemeinschaft montrent en tête la carte « Im Vorschlag des
+  Planungsassistenten » (« noch nicht im Plan »). Rien n'est écrit, rien ne part au serveur ; même brouillon = pas de
+  redépôt. Fichiers : `q3/entwurf.js`, `q3/entwurfStand.js`, `q3/ImVorschlag.jsx` ; une ligne existante de
+  `PlanungsPanel.jsx` (le hook après le classement r36), de `unterkunft/components/UnterkunftBereich.jsx` et de
+  `fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx` (+ l'import sur une ligne d'imports existante chacun).
+
+**Bancs** : `src/modules/zwillingRegler/__tests__/q3-konzept-1213.test.jsx`. Scènes : `zwillingRegler/__tests__/browser/raccord36.html?v=assistent&q3=1`, `raccord36.html?v=vorschlag&q3=1` (`&soll=start` : lecture tombée), `zwillingRegler/__tests__/browser/q3.html?v=mitgezogen|imvorschlag` (`&dark=1`, `&an=0`).
 Captures : `docs/z1-rapports/captures-q3k-1213/`.
 
 **Retour** : retirer la clé de `read_from`.
