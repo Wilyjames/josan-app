@@ -18,6 +18,7 @@ import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { BUERO_PROFILE } from "../stand.js";
 import { katalogLesen, zeileSetzen, vertretungSetzen, refusText, REFUS_SONST } from "../laden.js";
+import { premiumUeberallAn } from "../premium/schalter.js"; import { VerteilungKartePremium, VerteilungZahlenPremium, VertretungGruppen } from "../premium/VerteilungPremium.jsx";   // Z1 D1 (13.12) : zwilling:premium_ueberall_1213 (AUS : rien d'ici)
 import { ueberallAn } from "../ueberall.js";   // correctif audit 13.12 (zwilling:katalog_ueberall_1213) : la Vertretung proposée
 import { vorschlagFuer, offeneVorschlaege } from "../vertretungVorschlag.js";
 
@@ -134,12 +135,15 @@ const Verteiler = () => (
 /** La carte d'entrée (Geschäftsführung, Administrator). `offenStart` : bancs et captures. */
 export function VerteilungKarte({ lesen = katalogLesen, setzen = zeileSetzen, vSetzen = vertretungSetzen, offenStart = false } = {}) {
   const [offen, setOffen] = useState(offenStart);
+  const prem = premiumUeberallAn();   // Z1 D1 : zwilling:premium_ueberall_1213 — AUS : la carte d'hier, même portail (n°301)
   return (
-    <section className="zvr-karte" data-anker="zwilling.verteilung.karte" aria-label={tt(VR_TITEL)}>
+    <section className={prem ? undefined : "zvr-karte"} data-anker="zwilling.verteilung.karte" aria-label={tt(VR_TITEL)}>
       <style>{CSS}</style>
+      {prem ? <VerteilungKartePremium titel={tt(VR_TITEL)} satz={tt("Entscheidungen, Aktionen und Meldungen den Profilen zuordnen — und die Vertretung jedes Profils festlegen.")} oeffnen={() => setOffen(true)} /> : <>
       <span className="zvr-karte-ikon"><Verteiler /></span>
       <div><h3>{tt(VR_TITEL)}</h3><p>{tt("Entscheidungen, Aktionen und Meldungen den Profilen zuordnen — und die Vertretung jedes Profils festlegen.")}</p></div>
       <button type="button" className="zvr-knopf" data-haupt="" data-geste="verteilung-oeffnen" onClick={() => setOffen(true)}>{tt("Verteilung öffnen")}</button>
+      </>}
       {offen && typeof document !== "undefined"
         ? createPortal(<VerteilungPanel lesen={lesen} setzen={setzen} vSetzen={vSetzen} schliessen={() => setOffen(false)} />, document.body) : null}
     </section>
@@ -183,7 +187,7 @@ export function VerteilungPanel({ lesen = katalogLesen, setzen = zeileSetzen, vS
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
             </button>
           </div>
-          {ok ? (
+          {ok && premiumUeberallAn() ? <VerteilungZahlenPremium zahlen={zahlen} darf={darf} vertretungen={daten.vertretungen || []} /> : ok ? (   /* Z1 D1 : AUS → la ligne d'hier */
             <ul className="zvr-zahlen" aria-label={tt("Überblick")}>
               <li><strong>{zahlen.gesamt}</strong>{tt("Zeilen")}</li>
               <li><strong>{zahlen.inhaberin}</strong>{tt("von der Geschäftsführung gewählt")}</li>
@@ -207,7 +211,7 @@ export function VerteilungPanel({ lesen = katalogLesen, setzen = zeileSetzen, vS
             </div>
           ) : null}
           {ok && tab === "zeilen" ? <Zeilen zeilen={zeilen} darf={darf} chefin={ok && Array.isArray(daten.ich) && daten.ich.includes("chefin")} setzen={setzen} melden={setMeldung} neu={laden} /> : null}
-          {ok && tab === "vertretung" ? <Vertretungen liste={daten.vertretungen || []} darf={darf} vSetzen={vSetzen} melden={setMeldung} neu={laden} /> : null}
+          {ok && tab === "vertretung" ? (premiumUeberallAn() ? <><p className="zvr-mehr">{tt("Ist an einem Tag niemand des Profils da (Abwesenheit im Tagesbericht), bekommt die Vertretung, was das Profil bekommen hätte.")}</p><VertretungGruppen liste={daten.vertretungen || []} karten={(l) => <Vertretungen liste={l} darf={darf} vSetzen={vSetzen} melden={setMeldung} neu={laden} />} /></> : <Vertretungen liste={daten.vertretungen || []} darf={darf} vSetzen={vSetzen} melden={setMeldung} neu={laden} />) : null}
           {ok && tab === "verlauf" ? <Verlauf liste={daten.verlauf || []} zeilen={zeilen} /> : null}
         </div>
       </div>
@@ -324,13 +328,13 @@ const CSS_VORSCHLAG = `
 .zvr-vorschlag-kopf strong{color:var(--tbd-ink)}
 .zvr-kennzahlen{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--tbd-s3);margin:0;padding:0;list-style:none;min-width:0}
 .zvr-kennzahl{display:flex;flex-direction:column;gap:2px;padding:var(--tbd-s3) var(--tbd-s4);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-l);background:var(--tbd-card);min-width:0}
-.zvr-kennzahl b{font-size:28px;line-height:1.1;font-weight:700;letter-spacing:-.02em;color:var(--tbd-ink);font-variant-numeric:tabular-nums}
+.zvr-kennzahl b{font-size:var(--fs-4xl);line-height:1.1;font-weight:700;letter-spacing:-.02em;color:var(--tbd-ink);font-variant-numeric:tabular-nums}
 .zvr-kennzahl small{font-size:var(--tbd-t-sm);font-weight:600;color:var(--tbd-muted)}
 .zvr-kennzahl span{font-size:var(--tbd-t-xs);font-weight:600;color:var(--tbd-muted);overflow-wrap:anywhere}
 .zvr-kennzahl[data-ton=vorschlag]{border-color:color-mix(in oklab,var(--tbd-gold) 50%,var(--tbd-line-weich));background:color-mix(in oklab,var(--tbd-gold) 8%,var(--tbd-card))}
 .zvr-kennzahl[data-ton=vorschlag] b{color:var(--tbd-gold-tief)}
 .zvr-kennzahl[data-ton=frei] b{color:var(--tbd-gefahr)}
-@media(max-width:640px){.zvr-kennzahlen{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--tbd-s2)}.zvr-kennzahl b{font-size:24px}}
+@media(max-width:640px){.zvr-kennzahlen{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--tbd-s2)}.zvr-kennzahl b{font-size:var(--fs-3xl)}}
 .zvr-marke[data-ton=vorschlag]{background:var(--tbd-gold-blass);border-color:transparent;color:var(--tbd-gold-tief)}
 .zvr-v-vorschlag{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--tbd-s2);padding:var(--tbd-s2) var(--tbd-s3);border:1px dashed color-mix(in oklab,var(--tbd-gold) 55%,var(--tbd-line));border-radius:var(--tbd-r);background:color-mix(in oklab,var(--tbd-gold) 5%,var(--tbd-card));min-width:0}
 .zvr-v-vorschlag span{min-width:0;font-size:var(--tbd-t-sm);color:var(--tbd-body);overflow-wrap:anywhere}
