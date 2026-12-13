@@ -90,7 +90,7 @@ export function KettenZieleAnsicht({ daten, heute, jetzt = new Date(), setzen = 
                 : <button type="button" className="zrg-knopf" data-geste="kette-soll-zuruecksetzen" disabled={laeuft} onClick={() => geste("zuruecksetzen", null)}>{tt("Wieder ableiten")}</button>}
               <input className="zrg-eingabe" type="text" inputMode="decimal" value={entwurf} placeholder={NF.format(sel.soll.wert * 100)} aria-label={tt("Neues Soll in Prozent")}
                 onChange={(e) => setEntwurf(e.target.value.replace(/[^0-9.,]/g, ""))} />
-              <button type="button" className="zrg-knopf" data-haupt="" data-geste="kette-soll-ersetzen" disabled={laeuft || !gueltig(entwurf)}
+              <button type="button" className="zrg-knopf" data-haupt="" data-geste="kette-soll-ersetzen" disabled={laeuft || !gueltig(entwurf)} title={!laeuft && !gueltig(entwurf) ? tt("Bitte einen Wert zwischen 0 und 100 % eingeben.") : undefined}
                 onClick={() => geste("ersetzen", Number(entwurf.replace(",", ".")) / 100)}>{tt("Ersetzen")}</button>
             </div>
           ) : null}
