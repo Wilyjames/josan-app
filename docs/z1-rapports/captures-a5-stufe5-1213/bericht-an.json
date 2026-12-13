@@ -1,0 +1,35 @@
+{
+ "keys": 1008,
+ "bericht": [
+  {
+   "w": 390,
+   "hscroll": false,
+   "selects": 0,
+   "dates": 0,
+   "bloecke": 1,
+   "marke": true,
+   "roh": false,
+   "fehler": []
+  },
+  {
+   "w": 1440,
+   "hscroll": false,
+   "selects": 0,
+   "dates": 0,
+   "bloecke": 1,
+   "marke": true,
+   "roh": false,
+   "fehler": []
+  },
+  {
+   "w": 2560,
+   "hscroll": false,
+   "selects": 0,
+   "dates": 0,
+   "bloecke": 1,
+   "marke": true,
+   "roh": false,
+   "fehler": []
+  }
+ ]
+}
