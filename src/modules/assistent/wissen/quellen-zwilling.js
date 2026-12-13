@@ -32,28 +32,28 @@ export const QUELLEN = {
     return r ? { ...r, stand: new Date().toISOString() } : null;
   }),
   /** Étape 2 : la file unique du serveur (zwilling_fakten_lesen) ; la même lecture que la coque, toutes les deux minutes. */
-  zwillingZustand: sicher(async () => {
+  zwillingZustand: sicher(async (ctx) => { if (!darf(ctx, "lage")) return null;   // PORTE-3 13.12 : réservé au Büro par le serveur (« Nur für das Büro », 42501) ; « lage » = les 15 profils de zwilling_buero_profile(), ni MA ni sakra
     const { zustandLesen } = await import("../../zwillingZustand/laden.js");
     return ok(await zustandLesen());
   }),
   /** Étape 1 : l'état du catalogue (zwilling_katalog_stand) — les Vertretungen du jour comprises. */
-  zwillingKatalog: sicher(async () => {
+  zwillingKatalog: sicher(async (ctx) => { if (!darf(ctx, "lage")) return null;   // PORTE-3 13.12 : réservé au Büro par le serveur (« Nur für das Büro », 42501) ; « lage » = les 15 profils de zwilling_buero_profile(), ni MA ni sakra
     const { verteilungLesen } = await import("../../zwillingRegler/laden.js");
     return ok(await verteilungLesen());
   }),
   /** Étape 1 : les étapes que le catalogue m'adresse (zwilling_meine_ablaeufe, titres seulement). */
-  zwillingMeineAblaeufe: sicher(async () => {
+  zwillingMeineAblaeufe: sicher(async (ctx) => { if (!darf(ctx, "lage")) return null;   // PORTE-3 13.12 : réservé au Büro par le serveur (« Nur für das Büro », 42501) ; « lage » = les 15 profils de zwilling_buero_profile(), ni MA ni sakra
     const { meineAblaeufeLesen } = await import("../../zwillingRegler/laden.js");
     return ok(await meineAblaeufeLesen());
   }),
   /** Étape 7 : objectifs, scénarios enregistrés, matrice (zwilling_regler_lesen). */
-  zwillingRegler: sicher(async () => {
+  zwillingRegler: sicher(async (ctx) => { if (!darf(ctx, "lage")) return null;   // PORTE-3 13.12 : réservé au Büro par le serveur (« Nur für das Büro », 42501) ; « lage » = les 15 profils de zwilling_buero_profile(), ni MA ni sakra
     const { reglerAn, reglerPorten } = await import("../../zwillingRegler/etape7/stand.js");
     if (!reglerAn()) return null;
     return ok(await reglerPorten().lesen());
   }),
   /** Étape 7 : le niveau d'autonomie de chaque ligne du catalogue (zwilling_autonomie_lesen). */
-  zwillingAutonomie: sicher(async () => {
+  zwillingAutonomie: sicher(async (ctx) => { if (!darf(ctx, "lage")) return null;   // PORTE-3 13.12 : réservé au Büro par le serveur (« Nur für das Büro », 42501) ; « lage » = les 15 profils de zwilling_buero_profile(), ni MA ni sakra
     const { reglerAn, reglerPorten } = await import("../../zwillingRegler/etape7/stand.js");
     if (!reglerAn()) return null;
     const r = ok(await reglerPorten().autonomieLesen());
