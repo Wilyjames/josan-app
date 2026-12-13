@@ -185,3 +185,5 @@ Référence complète : travail/M3/PASSATION-1207.md (règles, outils, détails 
 - 300 SAS (Schaltantragsteller) : plus de lettre « O » sûre sur le LN InfraGO (O = Sicherungs- und Aufsichtskraft) ; hors du pool 01.01 du Soll LV. FWD/FSG inchangés.
 - @449f664082 (index-BGcN0KEi) staging + prod, smoke 0, carte inchangée, cmp paie IDENTIQUE ; bancs 410 fichiers verts UTC+Berlin (2 bancs navigateur lourds du registre LN non terminés, sans rapport avec la lettre).
 - Zwilling : catalogue des décisions (1535 lignes, 82 modules) remis à la propriétaire pour attribution des profils ; concept à reconstruire dessus.
+
+- 2026-12-13T01:20Z M3 : concept Zwilling (boucle de régulation) remis en PDF à la propriétaire ; sources sur la branche m3/zwilling-konzept-1213 @1d65d65120 (docs/ZWILLING-1213 : concept + catalogue 1535 lignes par profil, 91 choix de la propriétaire). Documentation seule, aucun code, aucune pose.
