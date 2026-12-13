@@ -59,7 +59,7 @@ import { meineFgMeldungen } from "../fahrgemeinschaft/meineMeldungen.js";
 import { meineMeldungenProfilAn } from "./meineMeldungenSchalter.js";
 import DatumFeld from "../../components/DatumFeld.jsx";
 import JosanWahl from "../gemeinsam/JosanWahl.jsx";
-import ProfilTeamNachweise from "./ProfilTeamNachweise.jsx"; import { nachweisFolgenGemerkt, nachweisFolgeText, nachweisFolgenAn } from "./nachweisFolgen.js";   // J2 13.12 (tableau C l. 101)
+import ProfilTeamNachweise from "./ProfilTeamNachweise.jsx"; import { nachweisFolgenGemerkt, nachweisFolgeText, nachweisFolgenAn } from "./nachweisFolgen.js"; import { absageWeiterAn, eigeneAbsageWeiterText, kollegenAbsageWeiterText } from "../fahrgemeinschaft/absageWeiter.js";   // J2 13.12 (tableau C l. 101)
 import { BUERO_SPALTEN } from "./spalten.js"; import { textTag } from "../../lib/datumKlartext1121.js";   // n°211 (clé AUS)
 import { PROFIL_STIL } from "./profilStil.js"; import { auditFix1208An } from "../fuhrpark/auditFix1208.js";   /* AUDIT 08.12 (C1, C2, G15, G16) : clé fuhrpark:audit_fix_1208 */ import { fotosVorbereiten, fotosAblegen, panneQuittung } from "../fuhrpark/fotoAnhang.js"; import SchadenMelden, { MeineAbzuege } from "../fuhrpark/components/SchadenMelden.jsx"; import { fuhrparkStempel, fuhrparkNichtGesendet } from "../fuhrpark/logic.js"; import { FUHRPARK_KEY } from "../fuhrpark/repository.js"; import { ausstehendeSchreibungen } from "../../lib/storage.js";   // BA-05 terrain (12.11, geste 2) : la photo de la panne
 import { NOTFALL_SICHT_TEXT } from "../verwaltung/notfallkontakt.js";   // VW-04 · K09.19
@@ -864,9 +864,9 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
             </div>
             <small>{[binFahrer ? tt("Mitfahrer") + ": " + ((f.mitfahrer || []).map((m) => m.name).join(", ") || "—") : tt("Fahrer") + ": " + ((f.fahrer || {}).name || "—"),
               (f.abfahrtZeit || f.uhrzeit) ? tt("Abfahrt") + " " + (f.abfahrtZeit || f.uhrzeit) : null, tp ? tt("Treffpunkt") + " " + tp.text : null, f.kennzeichen || null].filter(Boolean).join(" · ")}</small>
-            {eigeneAbsage && <small>{"↩ " + tt("Du hast abgesagt") + (eigeneAbsage.grund ? ` (${eigeneAbsage.grund})` : "") + " — " + tt("Die Einsatzleitung organisiert neu.")}</small>}
+            {eigeneAbsage && <small data-anker="ma-fg-absage-weiter">{"↩ " + tt("Du hast abgesagt") + (eigeneAbsage.grund ? ` (${eigeneAbsage.grund})` : "") + " — " + tt((absageWeiterAn() && eigeneAbsageWeiterText(fgQ.data, f, { maId: me.id, name: nm })) || "Die Einsatzleitung organisiert neu.")}</small>}
             {!eigeneAbsage && eigenZurueck && <small>{"↩ " + tt("Du hast deine Zusage zurückgezogen") + (eigenZurueck.grund ? ` (${eigenZurueck.grund})` : "") + " — " + tt("Die Einsatzleitung organisiert neu.")}</small>}
-            {!!abgesprungen.length && <small data-anker="ma-fg-abgesprungen">{"↩ " + tt("Abgesagt") + ": " + abgesprungen.map((x) => `${x.name || "—"}${x.grund && x.eigen ? ` (${x.grund})` : ""}`).join(" · ") + " — " + tt("Die Einsatzleitung organisiert neu; deine Zusage gilt weiter.")}</small>}
+            {!!abgesprungen.length && <small data-anker="ma-fg-abgesprungen">{"↩ " + tt("Abgesagt") + ": " + abgesprungen.map((x) => `${x.name || "—"}${x.grund && x.eigen ? ` (${x.grund})` : ""}`).join(" · ") + " — " + tt(absageWeiterAn() ? kollegenAbsageWeiterText(f, "Die Einsatzleitung organisiert neu; deine Zusage gilt weiter.") : "Die Einsatzleitung organisiert neu; deine Zusage gilt weiter.")}</small>}
             {!binFahrer && <div className="mx-fg-a">
               {!nurLesen && !empfangen && lebt && !eigeneAbsage && <button className="mx-btn pri sm2" onClick={() => fgKomme(f)}>✓ {tt("Ich komme")}</button>}
               {!nurLesen && empfangen && lebt && typeof fahrgemeinschaftenRepository.empfangZurueckziehen === "function" && <button className="mx-btn line sm2" onClick={() => fgZurueck(f)}>↩ {tt("Doch nicht mitfahren")}</button>}

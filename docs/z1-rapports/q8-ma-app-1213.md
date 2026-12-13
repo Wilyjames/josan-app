@@ -156,3 +156,16 @@ Mes messages à Z1 portaient deux sha faux (« 9e8f2e1c24 », « 1ca2c5c3e5 »).
 - `ProfilMaquette.jsx` garde ses 929 lignes (garde-fou m8) : trois lignes existantes prolongées, aucune ajoutée.
 - Banc : `src/modules/ma-profil/__tests__/nachweis-folgen-1213.test.jsx` (règle, « pas lu », Profil clé AN et AUS).
 - Scène : `src/__tests__/q8-ma-app-1213/browser/profil-nachweis-folge.*` (le vrai Profil, aucun réseau). Captures 390 et 1440, clair et sombre : la phrase entre, la page ne déborde pas.
+
+## 9. Tableau C, ligne 103 (6.T5) — côté MA : le retour après « Kann nicht mitfahren » (13.12)
+
+- Déjà là : l'équipage et la planification sont prévenus (`mitfahrtAbsagen`). La recomposition au bureau est faite par F5b (2e30c9a367), je n'y touche pas.
+- Ce qui manquait : après son Absage, la carte du MA disait « Die Einsatzleitung organisiert neu » pour toujours, même une fois qu'il était dans un autre groupe ce jour-là.
+- Maintenant, clé `ma:zwilling_einfach_1213` allumée :
+  - Heute (Fahrgemeinschaft de la Schicht) et Profil › Meine Fahrgemeinschaft disent « Neu organisiert: du fährst mit MA-20, Abfahrt 05:50. » (ou « du fährst selbst ») ;
+  - pas encore de nouveau groupe : la phrase d'avant ;
+  - l'Absage d'un collègue dans un groupe reconfirmé : « Gruppe neu organisiert; deine Zusage gilt weiter. » ;
+  - le motif d'un autre n'est jamais montré.
+- Clé éteinte : les phrases d'avant. `ProfilMaquette.jsx` garde ses 929 lignes.
+- Bancs : `src/__tests__/q8-ma-app-1213/fg-absage-weiter.test.jsx` (règle et vraie carte Heute), `src/modules/ma-profil/__tests__/fg-absage-weiter-1213.test.jsx` (Profil). Les 14 bancs Fahrgemeinschaft et Heute voisins sont verts en UTC et Berlin.
+- Bancs voisins du Profil (57 fichiers) : tous verts, sauf `design.klassen-existieren`, rouge seulement sous charge (délai de 5 s) et vert seul en UTC et en Berlin.
