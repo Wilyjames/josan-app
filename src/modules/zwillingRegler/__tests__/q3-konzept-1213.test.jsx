@@ -599,3 +599,18 @@ describe("⑬ 135 / O3 — Personal, Material et Fahrgemeinschaft dans une seule
     expect(lies("src/modules/zwillingRegler/q3/alleVorschlaege.js")).toMatch(/import \{ materialVorschlaegeNachWirkung, EFFEKT_TAGE \} from "\.\.\/\.\.\/material\/vorschlagEffekt\.js";/);
   });
 });
+
+describe("⑭ 135 — une seule clé : le tri par effet du module Material suit zwilling:q3_konzept_1213", () => {
+  const LISTE = [{ key: "1", typ: "rueckgabe_faellig", baustelle: "Baustelle West" }, { key: "2", typ: "rueckgabe_faellig", baustelle: "Baustelle Nord" }];
+  const WOCHE = { tag: "KW51-erfunden", monday: "2026-12-14", blocks: [{ titles: Array(7).fill("Baustelle Nord"),
+    days: Array.from({ length: 7 }, (_, d) => (d === 0 ? { uhrzeit: "06:00-14:00" } : {})), pers: [{ perDay: { 0: { gemeldet: "Testperson A", funktion: "100" } } }] }] };
+  it("l'ancienne clé seule n'allume rien ; la clé Q3 trie ; AUS : la liste du radar telle quelle", async () => {
+    await lade({ "zwilling:material_klassement_1213": "an" });
+    let M = await import("../../material/vorschlagEffekt.js");
+    expect(M.MATERIAL_KLASSEMENT_SCHALTER).toBe(Q3);
+    expect(M.mitWirkung(LISTE, { weeks: [WOCHE], heute: "2026-12-14" })).toBe(LISTE);
+    await lade({ [Q3]: "an" });
+    M = await import("../../material/vorschlagEffekt.js");
+    expect(M.mitWirkung(LISTE, { weeks: [WOCHE], heute: "2026-12-14" }).map((v) => v.key)).toEqual(["2", "1"]);
+  });
+});

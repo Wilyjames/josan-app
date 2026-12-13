@@ -105,7 +105,10 @@ chapitres 7 et 8 (organes, raccordements, grands groupes), trouvé par le contre
   `["fahrgemeinschaft","vorschlaege"]` (les clés des modules, relues par A8 à l'envoi). Netz et Notation ne sont pas dans la
   liste : les propositions Netz (`tagesbericht_netz_vorschlaege`) ne portent qu'une clé d'objet technique (`anlass`), ni
   Schicht, ni chantier, ni jour — les mesurer demanderait une lecture serveur neuve (ligne serveur, hors t3) ; celles de
-  Notation décident d'une Stellungnahme, sans Schicht. Reste O3 dit tel quel. Fichiers : `q3/alleVorschlaege.js`, `q3/AlleVorschlaege.jsx` ;
+  Notation décident d'une Stellungnahme, sans Schicht. Reste O3 dit tel quel.
+  Une seule clé : le tri par effet DANS le module Material (N4, `material/vorschlagEffekt.js`, « Betrifft n Schichten ·
+  h Std. ») suit lui aussi `zwilling:q3_konzept_1213` (`MATERIAL_KLASSEMENT_SCHALTER`) ; `zwilling:material_klassement_1213`
+  n'allume plus rien et sort de la pose 2. Fichiers : `q3/alleVorschlaege.js`, `q3/AlleVorschlaege.jsx` ;
   `einsatzsteuerung/components/PlanungsPanel.jsx` (l'import accolé à celui d'A1, la carte après A1). Scène :
   `raccord36.html?v=vorschlag&q3=1` (`&quellen=0` : rien de lu).
 

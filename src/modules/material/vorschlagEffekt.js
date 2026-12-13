@@ -1,6 +1,6 @@
 // ============================================================
 //  N4 · 13.12.2026 — ligne 135 du tableau final (organe « propositions classées pour le régulateur » : les propositions
-//  de Material rangées par leur effet, comme celles du Planungsassistent). Clé zwilling:material_klassement_1213, AUS.
+//  de Material rangées par leur effet, comme celles du Planungsassistent). Clé zwilling:q3_konzept_1213 (une seule clé, Z1 14:32 ; l'ancienne material_klassement_1213 n'allume plus rien), AUS.
 //
 //  L'effet d'un Vorschlag du radar = les Schichten PLANIFIÉES qu'il touche dans les 14 prochains jours, en heures :
 //   · rueckgabe_faellig / ausgeben_geplant : les Schichten du chantier qu'il nomme ;
@@ -17,7 +17,7 @@ import { berlinTagPlus } from "../../lib/dates.js";
 import { normName } from "./logic.js";
 import { planListeJeBaustelle } from "./radarPlan.js";
 
-export const MATERIAL_KLASSEMENT_SCHALTER = "zwilling:material_klassement_1213";
+export const MATERIAL_KLASSEMENT_SCHALTER = "zwilling:q3_konzept_1213";   // t3 · 135 : la clé Q3 ; `material_klassement_1213` retirée de la pose
 export function materialKlassementAn() { try { return schalterAn(MATERIAL_KLASSEMENT_SCHALTER) === true; } catch { return false; } }
 export const EFFEKT_TAGE = 14;
 
