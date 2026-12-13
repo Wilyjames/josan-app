@@ -226,6 +226,30 @@ describe("Lage · Ablauf-Kontrolle (etape6/components/AblaufKontrolle.jsx)", () 
   });
 });
 
+describe("Lage · Vorausblick (etape6/components/Vorausblick.jsx)", () => {
+  const W = (kw, bedarf, kapazitaet, extra = {}) => ({ isoJahr: 2026, kw, bedarf, kapazitaet, defizit: Math.max(0, bedarf - kapazitaet), ton: bedarf > kapazitaet ? "gefahr" : "ok", funktionen: [{ funktion: "SAKRA" }], ...extra });
+  const VOLL = { abdeckung: { stand: "gemessen", fehlend: ["verf"], wochen: [W(51, 10, 6), W(52, 8, 8)] }, ablauf: { stand: "gemessen", schichten: 4, treffer: [{ id: "a1", stueck: "G1-Untersuchung", gueltigBis: "2026-12-18", schichten: 4, ersteTag: "2026-12-21" }] } };
+  it("AUS : la carte d'hier (z6v-)", async () => {
+    await lade({ "zwilling:ablauf_kontrolle_1213": "an" });
+    const { default: VB } = await import("../etape6/components/Vorausblick.jsx");
+    const html = r(h(VB, { start: VOLL }));
+    expect(html).toContain("z6v-kopf");
+    expect(html).not.toContain("zp-");
+  });
+  it("AN : la plus grande lacune en chiffre fort, les KW en tuiles de statut ; « teilweise gemessen » jamais lu comme 0", async () => {
+    await lade({ "zwilling:ablauf_kontrolle_1213": "an", ...P });
+    const { default: VB } = await import("../etape6/components/Vorausblick.jsx");
+    const html = r(h(VB, { start: VOLL }));
+    expect(html).toMatch(/<b data-ton="gefahr">−4<\/b><span>größte Lücke · KW 51/);
+    expect(html).toContain("Teilweise gemessen");
+    expect(html).not.toContain("alle Wochen gedeckt");
+    sauber(html);
+    const nie = r(h(VB, { start: { abdeckung: { stand: "nicht_gemessen", wochen: [] }, ablauf: { stand: "nicht_gemessen", treffer: [] } } }));
+    expect(nie).toContain("Nicht gemessen");
+    expect(nie).not.toMatch(/>0</);
+  });
+});
+
 describe("④ fichiers de la coque intouchés", () => {
   it("App.jsx ne cite pas la clé ; la clé a sa fiche", () => {
     expect(lies("src/legacy/App.jsx")).not.toContain("premium_ueberall_1213");
