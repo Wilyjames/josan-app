@@ -342,6 +342,32 @@ export function berlinTag(t) {
 }
 const utc = (tag) => { const [y, m, d] = tag.split("-").map(Number); return Date.UTC(y, m - 1, d); };
 export const tagPlus = (tag, n) => new Date(utc(tag) + n * 86_400_000).toISOString().slice(0, 10);
+/**
+ * Z1 V394 (13.12.2026, ligne 394 du concept ; lue par l'écran sous la clé zwilling:verlauf_ehrlich_1213 seulement) — CE QUE LE
+ * VERLAUF COUVRE VRAIMENT de la fenêtre « 4 dernières semaines ». Le rejeu ne sait rien d'avant la première trace : l'horloge du
+ * moteur (uhr.an_seit), la première étape ouverte, la première proposition, le premier geste. Couverture = de max(von, première
+ * trace) au jour du rejeu, en semaines PLEINES (une semaine entamée ne compte pas). Aucune trace : kein. Fonction PURE et NEUVE :
+ * aucun calcul existant ne la lit, rejoue() et les simulations rendent ce qu'elles rendaient.
+ * → { fenster, wochen, tage, beginn (jour, seulement si après `von`), kein } | null (verlauf illisible)
+ */
+export function verlaufAbdeckung(verlauf) {
+  if (!istObj(verlauf) || !/^\d{4}-\d{2}-\d{2}$/.test(String(verlauf.stichtag || ""))) return null;
+  const stichtag = verlauf.stichtag;
+  const von = /^\d{4}-\d{2}-\d{2}$/.test(String(verlauf.von || "")) ? verlauf.von : tagPlus(stichtag, -28);
+  const tageFenster = Math.max(0, Math.round((utc(stichtag) - utc(von)) / 86_400_000));
+  const fenster = Math.max(1, Math.round(tageFenster / 7));
+  let erst = null;
+  const nimm = (x) => { const t = ms(x); if (t !== null && (erst === null || t < erst)) erst = t; };
+  nimm(istObj(verlauf.uhr) ? verlauf.uhr.an_seit : null);
+  for (const v of Array.isArray(verlauf.vorgaenge) ? verlauf.vorgaenge : []) if (istObj(v)) nimm(v.eroeffnet_am);
+  for (const p of Array.isArray(verlauf.vorschlaege) ? verlauf.vorschlaege : []) if (istObj(p)) nimm(p.erstellt_am);
+  for (const a of Array.isArray(verlauf.aktionen) ? verlauf.aktionen : []) if (istObj(a)) nimm(a.erstellt_am);
+  if (erst === null) return { fenster, wochen: 0, tage: 0, beginn: null, kein: true };
+  const ersterTag = berlinTag(erst);
+  const beginn = ersterTag > von ? ersterTag : von;
+  const tage = beginn >= stichtag ? 0 : Math.round((utc(stichtag) - utc(beginn)) / 86_400_000);
+  return { fenster, wochen: Math.min(fenster, Math.floor(tage / 7)), tage: Math.min(tage, tageFenster), beginn: beginn > von ? beginn : null, kein: false };
+}
 /** Minuit de Berlin du jour `tag` (ms). */
 export function berlinMitternacht(tag) {
   for (const off of [1, 2, 0]) { const t = utc(tag) - off * H; const p = berlinTeile(t); if (p.tag === tag && p.stunde === 0) return t; }
