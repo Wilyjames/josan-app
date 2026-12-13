@@ -19,10 +19,11 @@
 --  ③ sicherung_schlank_rotieren(tag, 7, 2) : VIDE par UPDATE (zeilen = [], anzahl = 0, geleert_am posé, comme
 --     sicherung_archiv_leeren) les quotidiennes « schlank » hors rétention : on garde les 7 derniers jours et la
 --     première photo du mois courant et du mois précédent ⇒ au plus 9 photos pleines. Ne touche QUE les
---     photos art = taeglich ET ausgelassen non NULL : jamais une manuelle, un filet (admin_reset, werksreset),
---     ni une quotidienne d'avant. Aucune ligne ne disparaît. ÉCART ASSUMÉ (à valider par Z1/la propriétaire) :
---     la règle du 12.11 (« vidée seulement après preuve R2 ») ne vaut plus pour ces photos-là, sinon le disque
---     (quota 8 Go) se remplit tant que l'export R2 est cassé.
+--     photos art = taeglich ET ausgelassen non NULL ET jamais prouvées sur R2 : jamais une manuelle, un filet
+--     (admin_reset, werksreset), une quotidienne d'avant, ni une photo prouvée sur R2 (celle-là suit la règle du
+--     12.11 : 433830 l'archive, sicherung_archiv_leeren la vide après la preuve). Aucune ligne ne disparaît.
+--     ÉCART ASSUMÉ (à valider par Z1/la propriétaire) : une photo JAMAIS prouvée sur R2 est vidée sans preuve,
+--     sinon le disque (quota 8 Go) se remplit tant que l'export R2 est cassé.
 --  ④ sicherung_taeglich(tag) : même signature (cron et Worker sicherung_robot), même rendu (+ bytes,
 --     ausgelassen, geleert) ; la photo est « schlank », puis 433830 marque, puis ③ vide.
 --  ⑤ wiederherstellung_tabellen : corps de 433820 à l'identique, plus les lignes « N5 20261213500100 » :
@@ -133,6 +134,7 @@ begin
         from public.sicherungen s
        where s.art::text = 'taeglich' and s.source_key like 'taeglich|%'
          and s.ausgelassen is not null and s.geleert_am is null
+         and s.r2_geprueft_am is null          -- prouvée sur R2 : la règle R2 du 12.11 (433830 + sicherung_archiv_leeren)
     ), behalten as (
       select id from schlank where tag > p_tag - p_tage and tag <= p_tag
       union

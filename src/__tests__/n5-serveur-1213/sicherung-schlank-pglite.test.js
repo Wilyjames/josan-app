@@ -9,7 +9,7 @@
 //    ④ restauration d'une photo « schlank » : la saisie revient à l'état de la photo, event_log garde TOUT ;
 //    ⑤ une photo vidée par la rotation est refusée (23514) avant de vider quoi que ce soit ;
 //    ⑥ rotation : 7 jours + 1re du mois courant et du précédent restent pleines, les autres sont VIDÉES par
-//      UPDATE ; manuelles, filets et quotidiennes d'avant intouchées ; aucune donnée métier ne bouge ;
+//      UPDATE ; manuelles, filets, quotidiennes d'avant et photos prouvées sur R2 intouchées ; aucune donnée métier ne bouge ;
 //    ⑦ le job sicherung-taeglich (éteint comme en prod) se rallume ; l'inverse l'éteint et rend les corps
 //      d'avant sans rien effacer ; rejouable ;
 //    ⑧ droits et texte : fonctions neuves fermées à anon/authenticated ; aucun DELETE/DROP/TRUNCATE ajouté.
@@ -159,15 +159,18 @@ describe("⑥ la rotation des photos", () => {
     const metier = async () => ({ er: await md5Tabelle("erinnerungen"), ab: await md5Tabelle("buero_monatsabschluss"), ev: (await eins("select count(*) n from public.event_log where tabelle = 'banc_n5'")).n });
     const vorher = await metier();
     try {
+      // une « schlank » PROUVÉE sur R2 : elle suit la règle R2 du 12.11 (archivage 433830, vidage après preuve), pas la rotation
+      await q("select public.sicherung_taeglich('2026-10-26'::date)");
+      await q("update public.sicherungen set r2_pruefsumme = repeat('b', 64), r2_geprueft_am = now() where source_key = 'taeglich|2026-10-26'");
       for (const t of tage) await q("select public.sicherung_taeglich($1::date)", [t]);
     } finally { await budget(null); }
     const zustand = await q(`select split_part(source_key, '|', 2) tag, geleert_am is not null leer,
         (select coalesce(sum(anzahl), 0) from public.sicherung_tabellen st where st.sicherung_id = s.id) zeilen
       from public.sicherungen s where art::text = 'taeglich' and ausgelassen is not null order by 1`);
     const voll = zustand.filter((z) => !z.leer).map((z) => z.tag);
-    expect(voll).toEqual(["2026-11-01", "2026-12-01", "2026-12-04", "2026-12-05", "2026-12-06", "2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10"]);
+    expect(voll).toEqual(["2026-10-26", "2026-11-01", "2026-12-01", "2026-12-04", "2026-12-05", "2026-12-06", "2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10"]);
     for (const z of zustand.filter((x) => x.leer)) expect(n(z.zeilen), z.tag).toBe(0);
-    expect(zustand.filter((x) => x.leer).length).toBe(zustand.length - 9);
+    expect(zustand.filter((x) => x.leer).length).toBe(zustand.length - 10);
     // les lignes restent (aucune disparition)
     expect(zustand.length).toBe(tage.length);   // une photo par jour, aucune ligne disparue
     expect((await eins("select anzahl, zeilen from public.sicherung_tabellen where sicherung_id = $1", [altId]))).toEqual({ anzahl: 1, zeilen: [{ x: 1 }] });
