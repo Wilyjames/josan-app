@@ -5,9 +5,10 @@
 //      les deux portes sont les corps les plus récents à la seule clause « material » près
 //   ② AUS : objekt_art « material » devient null (fakten_melden) / est refusé 22023 (ereignis_melden), comme hier
 //   ③ AN : le fait est rattaché à l'article (« material ») ; les objets d'hier passent comme hier
-//   ④ inverse : les corps d'hier, rien d'effacé (les faits rattachés restent)
+//   ④ inverse : les corps d'avant 730000 (ereignis_melden = celui de 661000, INV 13.12), refus 55000 sous 730700, rien d'effacé
 //  DONNÉES INVENTÉES (comptes de banc _welt.js).
 // ============================================================
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
@@ -50,6 +51,18 @@ const EREIGNIS = (art, ref) => `select public.zwilling_ereignis_melden('planaend
 
 /** Le corps d'une fonction (de « create or replace function public.<nom>( » à « $$; »). */
 const koerper = (sql, name) => { const i = sql.indexOf(`create or replace function public.${name}(`); return sql.slice(i, sql.indexOf("\n$$;", i) + 4); };
+// INV (13.12, décision Z1) : le corps qui PRÉCÈDE 730000 dans l'ordre de pose est celui de 661000 (N3 A5)
+const M661 = lies("supabase/migrations/20261213661000_n3_ereignis_start.sql");
+const NACH = "20261213730700_n4_zwilling_ereignis_n3_material";   // posée par-dessus 730000 (redéfinit zwilling_ereignis_melden)
+/** L'inverse rend-il fidèlement les deux corps d'avant 730000 ? [] = oui ; sinon les écarts. */
+function inverseTreu(inv) {
+  const fehler = [];
+  if (koerper(inv, "zwilling_fakten_melden") !== koerper(ALT_FM, "zwilling_fakten_melden")) fehler.push("zwilling_fakten_melden ≠ corps de 050000");
+  const em = koerper(inv, "zwilling_ereignis_melden");
+  if (em !== koerper(M661, "zwilling_ereignis_melden")) fehler.push("zwilling_ereignis_melden ≠ corps de 661000");
+  if (!/perform public\.n3_ereignis_start\(v_id\);/.test(em)) fehler.push("zwilling_ereignis_melden sans « perform public.n3_ereignis_start(v_id) »");
+  return fehler;
+}
 
 beforeAll(async () => {
   W = await weltAufbauen();
@@ -80,12 +93,31 @@ describe("① le fichier", () => {
     expect(ohneMaterial(koerper(MIG, "zwilling_fakten_melden"))).toBe(koerper(ALT_FM, "zwilling_fakten_melden"));
     expect(ohneMaterial(koerper(MIG, "zwilling_ereignis_melden"))).toBe(koerper(ALT_EM, "zwilling_ereignis_melden"));
     expect(koerper(INV, "zwilling_fakten_melden")).toBe(koerper(ALT_FM, "zwilling_fakten_melden"));
-    expect(koerper(INV, "zwilling_ereignis_melden")).toBe(koerper(ALT_EM, "zwilling_ereignis_melden"));
+    // INV (13.12, décision Z1) : cette assertion épinglait un DÉFAUT — l'inverse rendait le corps de 110500, alors que 661000
+    // (N3 A5) précède 730000 dans l'ordre de pose : joué, il effaçait en silence « perform public.n3_ereignis_start(v_id) ».
+    // Un inverse est fidèle : il rend le corps EN PLACE avant 730000, celui de 661000 (contre-épreuve plus bas).
+    expect(inverseTreu(INV)).toEqual([]);
     // aucune migration plus récente ne redéfinit l'une des deux portes (sinon : partir de celle-là)
     const dir = path.join(process.cwd(), "supabase", "migrations");
     const spaeter = fs.readdirSync(dir).filter((f) => f > "20261213730000_n4_zwilling_objekt_material.sql").filter((f) => /function public\.zwilling_(fakten|ereignis)_melden\(/.test(fs.readFileSync(path.join(dir, f), "utf8")));
     // 20261213730700 : le correctif N4 (corps de N3 661000 + la même clause), prouvé par material-objekt-730700-pglite
     expect(spaeter).toEqual(["20261213730700_n4_zwilling_ereignis_n3_material.sql"]);
+  });
+});
+
+describe("① bis — l'inverse est fidèle (INV 13.12, décision Z1)", () => {
+  it("CONTRE-ÉPREUVE : l'ancien inverse (corps de 110500, sans « perform n3_ereignis_start ») fait rougir le contrôle", () => {
+    const alt = INV.replace(koerper(INV, "zwilling_ereignis_melden"), koerper(ALT_EM, "zwilling_ereignis_melden"));
+    expect(alt).not.toBe(INV);
+    expect(inverseTreu(alt)).toEqual(["zwilling_ereignis_melden ≠ corps de 661000", "zwilling_ereignis_melden sans « perform public.n3_ereignis_start(v_id) »"]);
+  });
+  it("témoin : les md5 de la garde 55000 sont ceux des corps du fichier 730000 (posé) et des corps rendus (cible)", () => {
+    const md5 = (s) => crypto.createHash("md5").update(s, "utf8").digest("hex");
+    const prosrc = (sql, name) => { const i = sql.lastIndexOf(`create or replace function public.${name}(`); const a = sql.indexOf("as $$", i) + 5; return sql.slice(a, sql.indexOf("$$;", a)); };
+    for (const name of ["zwilling_fakten_melden", "zwilling_ereignis_melden"]) {
+      expect(INV, `${name} posé`).toContain(`'${md5(prosrc(MIG, name))}'`);
+      expect(INV, `${name} cible`).toContain(`'${md5(prosrc(INV, name))}'`);
+    }
   });
 });
 
@@ -117,7 +149,17 @@ describe("④ l'inverse", () => {
     const H = helfer(W);
     const vorher = (await H.q("select count(*)::int n from public.zwilling_fakten where objekt_art = 'material'"))[0].n;
     expect(vorher).toBeGreaterThan(0);
+    // INV (13.12) : 730700 est posée par-dessus → 55000, rien d'écrit ; puis l'ordre inverse strict : 730700⁻¹, puis 730000⁻¹
+    const em = async () => (await H.q("select md5(prosrc) m from pg_proc where proname = 'zwilling_ereignis_melden'"))[0].m;
+    if (fs.existsSync(path.join(process.cwd(), `supabase/migrations/${NACH}.sql`))) {
+      const davor = await em();
+      await W.exec("begin");
+      try { await expect(W.exec(INV)).rejects.toMatchObject({ code: "55000", message: expect.stringContaining("redéfini") }); } finally { await W.exec("rollback"); }
+      expect(await em()).toBe(davor);
+      await W.exec(lies(`supabase/rollback/${NACH}_inverse.sql`));
+    }
     await W.exec(INV);
+    expect((await H.q("select prosrc from pg_proc where proname = 'zwilling_ereignis_melden'"))[0].prosrc).toContain("perform public.n3_ereignis_start(v_id);");   // le corps de 661000, fidèle
     expect((await H.q("select count(*)::int n from public.zwilling_fakten where objekt_art = 'material'"))[0].n).toBe(vorher);
     await H.schalter({ [ZUSTAND]: "an", [CLE]: "an" });
     expect(await melden(H, "material", [fakt("d4e5f6"), fakt("e7e7e7")])).toMatchObject({ neu: 1, bestaetigt: 1 });

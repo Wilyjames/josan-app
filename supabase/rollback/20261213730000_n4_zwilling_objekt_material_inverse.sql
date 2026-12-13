@@ -1,8 +1,26 @@
 -- INVERSE de 20261213730000_n4_zwilling_objekt_material (N4, 13.12.2026). N'efface rien : aucune ligne, aucune table.
--- Remet les corps d'hier de zwilling_fakten_melden (20261213050000) et de zwilling_ereignis_melden (20261213110500), tels
--- quels, et retire la fonction de clé. La contrainte objekt_art reste ÉLARGIE à dessein : la resserrer exigerait de changer
+-- Remet le corps d'hier de zwilling_fakten_melden (20261213050000) et celui de zwilling_ereignis_melden posé par 20261213661000
+-- (N3 A5, qui précède 730000 dans l'ordre de pose ; INV 13.12, décision Z1 — hier : le corps de 110500, sans le départ
+-- d'Ablauf de N3 : un inverse infidèle), tels quels ; REFUSE (55000) si 730700 est posée par-dessus (jouer son inverse d'abord) ; et retire la fonction de clé.
+-- La contrainte objekt_art reste ÉLARGIE à dessein : la resserrer exigerait de changer
 -- ou d'effacer les faits déjà rattachés à un article. Une fois les corps d'hier remis, plus aucun fait neuf ne reçoit
 -- « material » (le client AUS envoie null, la porte le ramène à null).
+
+do $inv$
+begin
+  -- INV (13.12, décision Z1) : un inverse n'efface jamais en silence un corps plus récent. Chacun des deux corps que cet
+  -- inverse réécrit doit être celui que 20261213730000 a posé (md5 « posé »), ou déjà celui qu'il va écrire (md5 « cible ») ;
+  -- sinon une migration posée par-dessus l'a redéfini (20261213730700 pour zwilling_ereignis_melden) : jouer d'abord SON
+  -- inverse, puis celui-ci.
+  if exists (select 1 from (values
+        ('public.zwilling_fakten_melden(text, text[], jsonb)', '9d7b8854668abee72fd35baedde5c160', '01479da438f81814af01de84e45645a9'),
+        ('public.zwilling_ereignis_melden(text, text, text, text, date)', '36b14048ea6db3d3212b78f62257e781', '0d48ec9c167bb57f0fc43baa28b6e9d0')) v(f, gesetzt, ziel)
+      join pg_catalog.pg_proc p on p.oid = to_regprocedure(v.f)
+     where md5(p.prosrc) not in (v.gesetzt, v.ziel)) then
+    raise exception 'Inverse 20261213730000 refusé : un corps posé par 20261213730000 a été redéfini par une migration plus récente (20261213730700 ?) — jouer d''abord son inverse' using errcode = '55000';
+  end if;
+end
+$inv$;
 
 create or replace function public.zwilling_fakten_melden(p_quelle text, p_herkunft text[], p_fakten jsonb)
 returns jsonb language plpgsql volatile security definer set search_path = '' as $$
@@ -78,6 +96,8 @@ $$;
 revoke all on function public.zwilling_fakten_melden(text, text[], jsonb) from public, anon;
 grant execute on function public.zwilling_fakten_melden(text, text[], jsonb) to authenticated, service_role;
 
+-- zwilling_ereignis_melden : le corps de 20261213661000 (N3 A5), qui PRÉCÈDE 730000 dans l'ordre de pose — à l'octet,
+-- avec sa ligne « perform public.n3_ereignis_start(v_id) » (INV 13.12, décision Z1 : un inverse est fidèle).
 create or replace function public.zwilling_ereignis_melden(p_art text, p_objekt_art text, p_objekt_ref text, p_titel text, p_frist date default null)
 returns jsonb language plpgsql volatile security definer set search_path = '' as $$
 declare
@@ -106,6 +126,7 @@ begin
     set titel = excluded.titel, frist = excluded.frist, letzte_am = now(),
         offen = z.offen or excluded.frist is distinct from z.frist,
         geschlossen_am = case when z.offen or excluded.frist is distinct from z.frist then null else z.geschlossen_am end;
+  perform public.n3_ereignis_start(v_id);   -- N3 A5 : clé n3:q2_reste_1213 AN — l'événement démarre l'Ablauf qui lui correspond (AUS : rien)
   return jsonb_build_object('id', v_id, 'profile', to_jsonb(v_prof));
 end;
 $$;
