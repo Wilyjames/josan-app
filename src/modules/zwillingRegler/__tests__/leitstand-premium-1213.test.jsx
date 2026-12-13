@@ -99,6 +99,16 @@ describe("③ AUS : le Leitstand d'hier", () => {
     const { LeitstandAnsicht } = await import("../leitstand/Leitstand.jsx");
     expect(r(h(LeitstandAnsicht, { daten, faelle: FAELLE, heute: HEUTE, darf: true, onGehZu: () => {} }))).toBe(ohne);
   });
+  it("les deux premium AN (décision Z1) : UN seul Leitstand, le mien ; celui de D1 n'est pas monté en plus", async () => {
+    const UEBERALL = "zwilling:premium_ueberall_1213";
+    const d1 = await monte({ [LS]: "an", [UEBERALL]: "an" });
+    expect(d1).toContain('class="zp-umschalter"');   // le témoin : seule la vue de D1 porte ce sélecteur
+    const beide = await monte({ [LS]: "an", [PREM]: "an", [UEBERALL]: "an" });
+    sauber(beide);
+    expect((beide.match(/data-anker="zwilling\.leitstand\.premium"/g) || []).length).toBe(1);
+    expect((beide.match(/data-anker="zwilling\.leitstand"/g) || []).length).toBe(1);
+    expect(beide).not.toContain('class="zp-umschalter"');
+  });
   it("Leitstand éteint : rien, même avec la clé premium", async () => {
     expect(await monte({ [PREM]: "an" })).toBe("");
   });
