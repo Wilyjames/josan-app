@@ -35,8 +35,8 @@ export function kettenZieleRechnen(daten, heute) {
 }
 
 /** La vue (bancs, scène) : `daten` = { weeks, lnState, soll, stand }. */
-export function KettenZieleAnsicht({ daten, heute, jetzt = new Date(), setzen = echtesSollSetzen, neu = () => {} }) {
-  const [offen, setOffen] = useState(null);
+export function KettenZieleAnsicht({ daten, heute, jetzt = new Date(), setzen = echtesSollSetzen, neu = () => {}, offenStart = null }) {
+  const [offen, setOffen] = useState(offenStart);
   const [entwurf, setEntwurf] = useState("");
   const [meldung, setMeldung] = useState(null);
   const [laeuft, setLaeuft] = useState(false);
@@ -55,7 +55,7 @@ export function KettenZieleAnsicht({ daten, heute, jetzt = new Date(), setzen = 
     setLaeuft(true); setMeldung(null);
     try {
       const x = await setzen({ ziel: `glied:${sel.nr}`, geste: g, wert, einheit: wert == null ? null : "anteil", abgeleitet: sel.soll ? { wert: sel.soll.wert, quelle: sel.soll.quelle } : null });
-      if (x && x.fehler) setMeldung({ fehler: true, text: tt(refusText(x)) });
+      if (x && x.fehler) setMeldung({ fehler: true, text: tt(x.code === "23514" && q1KonzeptAn() ? Q1_OHNE_MESSUNG : refusText(x)) });   // HF2 Q1 #21
       else { setMeldung({ fehler: false, text: tt(g === "zuruecksetzen" ? "Wieder der abgeleitete Wert." : "Soll gespeichert.") }); setEntwurf(""); neu(); }
     } finally { setLaeuft(false); }
   };
@@ -83,7 +83,12 @@ export function KettenZieleAnsicht({ daten, heute, jetzt = new Date(), setzen = 
           <div className="zrg-block-kopf"><h3>{sel.nr}. {tt(sel.label)}</h3>
             <span className="zrg-meta">{sel.gemessen ? `${tt("Ist")} ${pz(sel.ist)} · ${std(sel.stunden)}` : tt("Dieses Glied wird noch nicht gemessen — es zählt weder als Verlust noch als erfüllt.")}</span></div>
           {sel.soll ? <p className="zrg-hinweis">{tt("Soll")} {pz(sel.soll.wert)} · {tt((SOLL_QUELLEN.find((q) => q.key === sel.soll.quelle) || {}).label || "")}</p> : null}
-          {darf && sel.soll ? (
+          {darf && sel.soll && !sel.gemessen && q1KonzeptAn() ? (   /* HF2 Q1 #21 : pas d'objectif sans mesure — aucune saisie, la raison dite ; « Wieder ableiten » reste */
+            <div className="zrg-soll" data-q1-ohne-messung="">
+              <p className="zrg-hinweis" role="note">{tt(Q1_OHNE_MESSUNG)}</p>
+              {sel.soll.quelle === "leitung" ? <button type="button" className="zrg-knopf" data-geste="kette-soll-zuruecksetzen" disabled={laeuft} onClick={() => geste("zuruecksetzen", null)}>{tt("Wieder ableiten")}</button> : null}
+            </div>
+          ) : darf && sel.soll ? (
             <div className="zrg-soll">
               {sel.soll.quelle !== "leitung"
                 ? <button type="button" className="zrg-knopf" data-geste="kette-soll-bestaetigen" disabled={laeuft} onClick={() => geste("bestaetigen", sel.soll.wert)}>{tt("Übernehmen")}</button>
@@ -108,3 +113,6 @@ export default function KettenZiele({ heute = "", lesen = null, setzen } = {}) {
   if (!an) return null;
   return <KettenZieleAnsicht daten={daten} heute={heute || new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" })} neu={neu} {...(setzen ? { setzen } : {})} />;
 }
+// HF2 · Q1 #21 (clé zwilling:q1_konzept_1213) : le serveur refuse un Soll sans mesure fraîche (20261213740200) ; l'écran le dit avant.
+const Q1_OHNE_MESSUNG = "Kein Soll ohne Messung — es lässt sich festlegen, sobald eine Woche gemessen ist.";
+import { q1KonzeptAn } from "../q1Konzept/q1Konzept.js";

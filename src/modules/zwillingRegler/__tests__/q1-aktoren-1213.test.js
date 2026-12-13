@@ -11,6 +11,7 @@
 //      levier suivant / « Lücke geschlossen ». Clé AUS : rien à l'écran.
 //   ⑤ #10 · chaque maillon agit : sans exception qui l'aide, le levier du profil qui le tient, dans une vraie vue de l'app.
 //   ⑥ #9 · des cloches de plus routées par leur ligne (clé AN) ; jamais une cloche protégée ; migration = la même table.
+//   ⑦ #21 · l'onglet Ziele : sous la clé, aucune saisie de Soll sur un maillon non mesuré (la garde serveur : q1-soll-garde-1213-pglite).
 //  DONNÉES INVENTÉES.
 // ============================================================
 import fs from "node:fs";
@@ -362,3 +363,43 @@ describe("⑥ #9 · chaque décision aux bons profils : des cloches de plus rout
     expect(fs.existsSync("supabase/rollback/20261213740100_zwilling_q1_glocke_anker_inverse.sql")).toBe(true);
   });
 });
+
+describe("⑦ #21 · l'onglet Ziele : pas d'objectif sans mesure", () => {
+  const WOCHE = (() => {
+    const tag = (i) => ({ uhrzeit: i === 0 ? "06:00-14:00" : "", kunde: "", anr: "", ln: "", lo: "", re: "", status: "", kritisch: "", tp: "", ap: "", pnr: "", shareId: "", sap: "", sid: `sid-${i}` });
+    const pers = ["Person A (erfunden)", "Person B (erfunden)"].map((n) => ({ perDay: { 0: { gemeldet: n, funktion: "150" } } }));
+    return { tag: "KW50-erfunden", monday: "2026-12-07", blocks: [{ titles: ["Baustelle A", "", "", "", "", "", ""], days: Array.from({ length: 7 }, (_, i) => tag(i)), pers }] };
+  })();
+  const DATEN = { weeks: [WOCHE], lnState: {}, soll: { soll: [{ ziel: "glied:6", wert: 0.9, einheit: "anteil", art: "ersetzt" }], darf_regeln: true }, stand: "2026-12-13T08:00:00.000Z" };
+  const KETTE = "zwilling:stundenkette_1213";
+
+  it("clé AUS : le maillon non mesuré garde sa saisie (d'hier) ; clé AN : la raison, aucune saisie, « Wieder ableiten » reste ; un maillon mesuré garde la saisie", async () => {
+    await lade({ [KETTE]: "an" });
+    let M = await import("../etape7/KettenZiele.jsx");
+    const z6 = M.kettenZieleRechnen(DATEN, "2026-12-10").ziele.find((z) => z.nr === 6);
+    expect(z6.gemessen).toBe(false);
+    const aus = r(h(M.KettenZieleAnsicht, { daten: DATEN, heute: "2026-12-10", offenStart: 6 }));
+    expect(aus).toContain("zrg-eingabe");
+    expect(aus).not.toContain("data-q1-ohne-messung");
+    expect(r(h(M.KettenZieleAnsicht, { daten: DATEN, heute: "2026-12-10" }))).toBe(r(h(M.KettenZieleAnsicht, { daten: DATEN, heute: "2026-12-10", offenStart: null })));
+    await lade({ [KETTE]: "an", [Q1]: "an" });
+    M = await import("../etape7/KettenZiele.jsx");
+    const an = r(h(M.KettenZieleAnsicht, { daten: DATEN, heute: "2026-12-10", offenStart: 6 }));
+    expect(an).toContain("data-q1-ohne-messung");
+    expect(an).not.toContain("zrg-eingabe");
+    expect(an).toContain("Kein Soll ohne Messung — es lässt sich festlegen, sobald eine Woche gemessen ist.");
+    expect(an).toContain("Wieder ableiten");
+    const gemessen = M.kettenZieleRechnen(DATEN, "2026-12-10").ziele.find((z) => z.gemessen && z.soll);
+    expect(gemessen).toBeTruthy();
+    expect(r(h(M.KettenZieleAnsicht, { daten: DATEN, heute: "2026-12-10", offenStart: gemessen.nr }))).toContain("zrg-eingabe");
+  });
+
+  it("clé AN : un refus 23514 du serveur se lit en allemand, sans code", async () => {
+    await lade({ [KETTE]: "an", [Q1]: "an" });
+    const src = fs.readFileSync("src/modules/zwillingRegler/etape7/KettenZiele.jsx", "utf8");
+    expect(src).toMatch(/x\.code === "23514" && q1KonzeptAn\(\) \? Q1_OHNE_MESSUNG : refusText\(x\)/);
+    const sql = fs.readFileSync("supabase/migrations/20261213740200_zwilling_q1_soll_garde.sql", "utf8");
+    expect(sql).toMatch(/p_ziel like 'bedingung:%'[\s\S]*errcode = '23514'/);
+  });
+});
+

@@ -183,3 +183,12 @@ Garde : `katalog-ueberall-1213-pglite` compte 140 rattachements + exactement ces
   `dispo_nachricht`.
 - **Aucune ligne du catalogue** (1) :
   - `dokument_gesendet` — Dokument per App an Empfänger (lib/dokument/teilen) ; keine passende Katalogzeile
+
+### #21 — pas d'objectif sans mesure fraîche, à toutes les portes (HF2)
+Migration `20261213740200_zwilling_q1_soll_garde` : `zwilling_soll_setzen` (corps de 20261213060000) reçoit, sous la clé
+(`zwilling_q1_konzept_an()`), la garde que seul le Leitstand avait : maillon sans semaine mesurée dans les 5 dernières, « gesamt »
+sans chaîne mesurée, et toute `bedingung:*` (aucune mesure côté serveur) → refus 23514, rien écrit ; « zuruecksetzen » reste
+permis. Clé AUS : le corps d'hier (hors du bloc, au caractère près). Inverse : le corps de 060000, n'efface rien.
+L'onglet Ziele (`KettenZiele.jsx`) : sous la clé, un maillon non mesuré n'offre aucune saisie, la raison est dite
+(« Kein Soll ohne Messung — es lässt sich festlegen, sobald eine Woche gemessen ist. ») ; « Wieder ableiten » reste.
+Bancs : `q1-soll-garde-1213-pglite.test.js`, `q1-aktoren-1213.test.js` ⑦ ; captures `soll-ohne-messung-*`.

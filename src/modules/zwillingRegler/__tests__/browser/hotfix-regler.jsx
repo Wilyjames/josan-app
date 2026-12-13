@@ -69,6 +69,7 @@ createRoot(document.getElementById("root")).render(
 );
 const klick = (sel, filter) => { const el = [...document.querySelectorAll(sel)].find(filter || (() => true)); if (el) el.click(); return !!el; };
 const spaeter = (f, ms) => setTimeout(f, ms);
+if (tab === "ziele" && q.get("glied")) spaeter(() => { klick('[data-anker="zwilling.regler.ablaeufe.ruhig"]'); klick(`[data-kettenziel="${q.get("glied")}"]`); }, 400);   // HF2 Q1 #21 : ?glied=freigegeben (non mesuré)
 if (tab === "ziele" && q.get("auf") === "1") spaeter(() => { klick('[data-anker="zwilling.regler.ablaeufe.ruhig"]'); klick('[data-kettenziel="bestaetigt"]'); }, 400);
 if (tab === "szenarien" && q.get("sim") === "1") spaeter(() => {
   for (const p of ["fuhrpark", "kraftstoff"]) klick(`.zr-profil[data-profil="${p}"], .zrg-chip`, (b) => b.dataset.profil === p || b.textContent === { fuhrpark: "Fuhrpark", kraftstoff: "Kraftstoff" }[p]);
