@@ -308,3 +308,27 @@ export function planAktionen(art, eingaben = {}, week = null) {
   }
   return out;
 }
+
+// ============================================================
+//  Z1 · Q6 ligne 159 part 2 (13.12.2026) — « Et si cet événement arrivait ? » : la Kette qu'il lancerait, calculée par le
+//  serveur (zwilling_szenario_vorschau('ereignis'), 20261213640800), mise dans la même forme. Rien n'est écrit.
+// ============================================================
+export const EREIGNIS_ARTEN = Object.freeze([
+  ["neuer_auftrag", "Neuer Auftrag"], ["baustellenende", "Baustellenende"], ["aufnahme", "Neue Person"],
+  ["nachweis_ablauf", "Nachweis läuft ab"], ["ausfall", "Schicht ohne Person"], ["ln_abgelehnt", "LN abgelehnt"], ["planaenderung", "Planänderung"],
+]);
+export const EREIGNIS_START = Object.freeze({
+  selbst_moeglich: "startet selbst (Stufe 2 oder höher)", wartet_auf_ja: "wartet auf ein Ja der Leitung", nie_automatisch: "nie automatisch (Lohn)",
+});
+export function ereignisZeilen(r) {
+  const art = "ereignis";
+  if (!q6An()) return { art, fehler: "aus", zeilen: [] };
+  if (!r || r.fehler) return { art, fehler: "nicht_gelesen", zeilen: [] };
+  if (r.grund) return { art, fehler: r.grund, zeilen: [] };
+  const n = Array.isArray(r.schritte) ? r.schritte.length : 0;
+  const ab = r.ab ? new Date(`${r.ab}T00:00:00Z`) : null, ende = r.ende ? new Date(`${r.ende}T00:00:00Z`) : null;
+  return { art, roh: r, betroffen: [], name: r.name || r.ablauf, start: r.start, schon: !!r.schon, zeilen: [
+    { key: "ereignis:schritte", label: "Schritte der Kette", einheit: "", heute: 0, simuliert: n, hoeherBesser: null },
+    { key: "ereignis:tage", label: "Kalendertage bis zum Ende", einheit: "", heute: 0, simuliert: ab && ende ? Math.round((ende - ab) / 86400000) : null, hoeherBesser: null }   // deux événements différents : pas de « meilleur »,
+  ] };
+}
