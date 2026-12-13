@@ -50,7 +50,11 @@ Avec 0P : 412 réponses sans erreur (vides ou ses propres données), 338 refus 4
 
 ## 5. Trous trouvés et corrigés
 
-Migration additive `supabase/migrations/20261213200000_q7_sicherheit.sql`. Inverse : `supabase/rollback/20261213200000_q7_sicherheit_inverse.sql`, qui n'efface aucune donnée. Preuve : banc `q7-korrekturen-pglite` (9 tests).
+Deux migrations additives, chacune avec un inverse dans `supabase/rollback/` qui n'efface aucune donnée :
+- `20261213210000_q7_sicherheit.sql` (T1) ;
+- `20261213210100_q7_glocke_eigene_kopie.sql` (T3).
+
+Preuves : bancs `q7-korrekturen-pglite` et `q7-glocke-eigene-kopie-pglite`. (La première s'appelait d'abord 20261213200000, préfixe déjà pris par `n3_lv_verbrauch_server` dans la fusion : renommée, renvois mis à jour.)
 
 ### T1 — La porte e42_40 ne couvrait pas les tables créées après sa bascule (sévérité moyenne)
 
@@ -68,33 +72,36 @@ Migration additive `supabase/migrations/20261213200000_q7_sicherheit.sql`. Inver
   - Porte AUS : 0 table, aucune policy créée.
   - État de prod : les 15 tables sont couvertes, et le compte désactivé ne lit plus rien. Le master actif lit toujours. Un deuxième appel donne 0 (idempotent).
   - Un appel par master, MA1 ou 0P est refusé en 42501.
+  - Avec l'inverse, le compte désactivé relit ses lignes (le banc mord), et aucune donnée ni ligne de `q7_sperre_nachzug` n'est effacée.
 
-### T2 — N'importe quel compte du bureau pouvait émettre une Krankmeldung (sévérité moyenne, santé)
+### T2 — Krankmeldung émise par n'importe quel compte du bureau : constaté, déjà fermé par fix1
 
-- **Cause.** `zwilling_ereignis_melden('krankmeldung', …)` n'exigeait que d'être du bureau (audit app-C-1213). Statistiker, projektmanager, kraftstoff, fuhrpark, material, lnb ou qm pouvaient donc pousser une alerte rouge, avec un titre libre (un nom, un motif médical), à la paie, à l'Einsatzleitung, à LN, à la Fahrgemeinschaft et à l'Unterkunft.
-- **Correction.** Il faut désormais `schreiben.abwesenheit` ou `sonder.antrag_krank` (les droits qui écrivent une Krankmeldung aujourd'hui). Sinon : 42501 « Keine Berechtigung — eine Krankmeldung melden nur Profile, die Abwesenheiten erfassen ». Le reste du corps est inchangé, mot pour mot.
-- **Prouvé.**
-  - Les 8 profils porteurs émettent : master, chefin, teamleiter, einsatzleiter, unterkunft, fahrgemeinschaft, lohn, verwaltung.
-  - Les 7 autres reçoivent 42501. MA et 0P restent refusés.
-  - `arbeitsunfall` et `ln_abgelehnt` ne changent pas : tout le monde peut déclarer un accident, comme `arbeitsunfall_melden`. Aujourd'hui, le client n'émet que `ln_abgelehnt`.
+- **Constat Q7.** `zwilling_ereignis_melden('krankmeldung', …)`, dans le corps de 20261213050000, n'exigeait que d'être du bureau : alerte rouge à titre libre envoyée à la paie et à quatre autres profils.
+- **État de la fusion.** `20261213110500_zwilling_ausfall` (fix1) a redéfini la fonction : `krankmeldung`, `arbeitsunfall` et `ausfall` y sont refusés à tous (42501), et le titre est fixe par événement. Une Schicht découverte passe par `zwilling_ausfall_melden`, réservée à qui tient le plan (chefin, master, einsatzleiter, teamleiter).
+- **Donc** Q7 ne redéfinit plus la fonction : ma version, écrite sur l'ancien corps, aurait effacé celui de fix1. Le banc `q7-korrekturen` ② vérifie le corps de fix1 :
+  - les 18 comptes reçoivent 42501 pour les trois sortes ;
+  - le titre libre de l'appelant n'est jamais écrit ;
+  - `zwilling_ausfall_melden` n'est permise qu'aux 4 profils du plan.
 
-### L'inverse
+  Aucun trou ne reste.
 
-Il remet l'ancien corps de `zwilling_ereignis_melden` et retire la policy des seules tables notées. Les lignes de `q7_sperre_nachzug` et les données restent. Sur cet état d'avant, le banc montre les deux trous revenus (statistiker réémet une Krankmeldung, le compte désactivé relit ses lignes) : la preuve que les bancs mordent.
+### T3 — Cloche adressée à un rôle : un destinataire lisait la copie des autres (constat N1, point 2)
+
+- **Cause.** `glocke_senden` écrit une copie par destinataire, toutes avec la même adresse `an` (par exemple `dispo:qm` : le compte QM et l'Administrator). La policy `notifications_select` laissait lire une ligne « à moi » OU « à un de mes canaux ». QM lisait donc aussi la copie de l'Administrator, avec son état lu, confirmé ou refusé.
+- **Correction.** Le cas « canal » ne vaut plus que pour une ligne **sans** destinataire (`empfaenger_id is null`). Une ligne adressée à un compte n'est lue que par ce compte. Le client lit déjà avec `empfaenger_id = soi` (`notifications/repository.js`, `glockeZeilen.js`) : rien ne change à l'écran. Le canal reste évalué une fois par requête, sans calcul par ligne. Aucune clé, aucune donnée touchée.
+- **Prouvé** (banc `q7-glocke-eigene-kopie-pglite`, 6 tests) :
+  - **sur l'état d'avant** (inverse rejoué) : QM lit 2 copies, comme l'a vu N1 ;
+  - **après** : QM lit sa seule copie et l'Administrator la sienne ; LN, MA1, MA2 et 0P ne lisent rien ;
+  - la lecture du client est inchangée ;
+  - une ligne sans destinataire reste lue par son canal, et par lui seul ;
+  - QM ne peut pas marquer « lu » la copie de l'Administrator.
 
 ## 6. Ce qui reste, et pourquoi (non corrigé : décision ou hors de Q7)
 
-1. **Destinataires de la Krankmeldung** : lnb reçoit l'alerte sans droit santé. Cette liste est une décision de la propriétaire (audit app-C) ; je n'y ai pas touché.
-2. **Catalogues lisibles par un compte sans profil** (les 18 tables du § 3) : plusieurs se ferment sous la porte c15 `e22_14`, qui est AUS dans le dépôt. Je n'ai rien allumé. En prod, la porte `e42_40` armée refuse de toute façon ces comptes en REST.
-3. **Lecture KV ouverte** : `app_state_lesbar` laisse lire au Mitarbeiter et au compte sans profil les clés générales (`state:ln`, `state:dokumente`, `state:ist`, `state:msgs`…). C'est le défaut écrit (« sonst offen »). Leur fermeture passe par des interrupteurs existants (`app_state_ma_schalter.lesen_scharf`, portes c15 `e16`…), à décider par A et la propriétaire. Pour 0P, la porte `e42_40` la ferme en prod (prouvé au § 3).
-4. **`zwilling_fakten_melden`** : tout compte du bureau peut publier un fait avec un titulaire de son choix. Les faits de paie ou de santé restent visibles des seuls titulaires (lecture prouvée gardée), mais un tiers peut en créer. C'est à cadrer avec le catalogue (Q4 à Q6).
-5. **Rouge préexistant, hors de Q7**, trouvé en relançant les bancs voisins : 14 tables Zwilling du 13.12 (`zwilling_anker`, `zwilling_fakten`, `zwilling_katalog`…) naissent **sans classe** dans `tabellen_klassen` (règle T38/R16). Rouges sur la tête de fusion b21fb12bc4 **sans** mes commits :
-   - `t38r16-klassen-in-der-migration-pglite` ③ ;
-   - `feld-merge-klassen-104000-pglite` ① ② ③ ;
-   - `aus-06-08-anciens-constats` AUS-08, deux tests : le Werksreset tombe en 23514.
-
-   À corriger par la tranche qui porte ces bancs ou par le lot Zwilling : une ligne de classe par table, dans une migration additive.
-6. Comptes réels de prod : non vérifiés, et ils ne doivent pas l'être d'ici (aucun accès). Le manifeste de prod a été lu dans le dépôt seulement.
+1. **Catalogues lisibles par un compte sans profil** (les 18 tables du § 3) : plusieurs se ferment sous la porte c15 `e22_14`, qui est AUS dans le dépôt. Je n'ai rien allumé. En prod, la porte `e42_40` armée refuse de toute façon ces comptes en REST.
+2. **Lecture KV ouverte** : `app_state_lesbar` laisse lire au Mitarbeiter et au compte sans profil les clés générales (`state:ln`, `state:dokumente`, `state:ist`, `state:msgs`…). C'est le défaut écrit (« sonst offen »). Leur fermeture passe par des interrupteurs existants (`app_state_ma_schalter.lesen_scharf`, portes c15 `e16`…), à décider par A et la propriétaire. Pour 0P, la porte `e42_40` la ferme en prod (prouvé au § 3).
+3. **`zwilling_fakten_melden`** : tout compte du bureau peut publier un fait avec un titulaire de son choix. Les faits de paie ou de santé restent visibles des seuls titulaires (lecture prouvée gardée), mais un tiers peut en créer. C'est à cadrer avec le catalogue (Q4 à Q6).
+4. Comptes réels de prod : non vérifiés, et ils ne doivent pas l'être d'ici (aucun accès). Le manifeste de prod a été lu dans le dépôt seulement.
 
 ## 7. Bancs et compteurs
 
