@@ -81,6 +81,9 @@ async function alleWochen() {
 export async function messungLesen(profil, { heute = null, lv = null, porten = messungPorten(), wochen = alleWochen } = {}) {
   const r = await porten.lesen();
   const lokal = {};
+  if (profil === "master") {
+    try { const mod = await import("./schalterManifest.json"); const m = schalterFicheMessen(mod.default || mod); if (m) lokal.schalter_fiche = m; } catch { /* idem */ }
+  }
   const gelesen = !!(r && !r.fehler && r.quellen && typeof r.quellen === "object");
   return { quellen: gelesen ? r.quellen : {}, seit: gelesen ? r.stand : null, lokal, gelesen };
 }
