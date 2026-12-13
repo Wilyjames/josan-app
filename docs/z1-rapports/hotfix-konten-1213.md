@@ -52,7 +52,7 @@ Stammdaten › Mitarbeiter, pour qui voit déjà la colonne Konto (Administrator
 | `konten-hotfix-1213-pglite` (arbre entier, droits de prod) : additif, porte (ma, lohn, material, fuhrpark, inaktiv, anon → 42501 ; Verwaltung et Administrator passent), liaison + Verlauf, **avant : `maStartZiel` = keine_akte ; après : `eigeneAkte` → la fiche, `maStartZiel` → « ma » avec son nom, `weltFuerMa` garde sa Schicht, `eigene_mitarbeiter_id()` rend sa fiche**, 9 refus, désactivation du double (aucune ligne supprimée, jamais le dernier), inverse + rejeu | 18/18 · 18/18 |
 | `konten-hotfix-1213.test.jsx` : clé, **AUS à l'octet** (les 6 ajouts ramenés → sha256 du fichier @095a96c556), règles, décomptes sur la répartition de prod (1 orphelin, 2 doubles → 4 marques, 17 sans accès, comptes de test ignorés, 30+2 faux G11 d'hier → 0), rendu allemand sans select/date, feuille --fs-* sans noir, refus traduits | 17/17 · 17/17 |
 | `konten-hotfix-1213-browser` (Chromium, 2560×1080, 1920, 1440, 390, clair/sombre, liste ouverte + bandeau ouvert) : débord 0, rien hors du panneau, aucun texte coupé, contraste ≥ 4.5 ; gestes (recherche, verknüpfen, deaktivieren, einladen) | 9/9 · 9/9 |
-| Liste liée (133 fichiers : bancs lisant l'arbre des migrations, Stammdaten, konto-fix 1208, design, T36 e1, vertretung-pglite) | voir § 5 |
+| Liste liée (132 fichiers : bancs lisant l'arbre des migrations, Stammdaten, konto-fix 1208, design, T36 e1, vertretung-pglite, les 3 bancs ci-dessus) | 130/132 fichiers, 1153 verts, 4 rouges (§ 5, déjà rouges sur la base) · idem à Berlin |
 
 Captures relues : `docs/z1-rapports/captures-hotfix-konten-1213/` (vue d'ensemble et liste ouverte, 4 largeurs × clair/sombre,
 + après les gestes).
