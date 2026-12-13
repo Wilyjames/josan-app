@@ -130,6 +130,8 @@ function Band({ g, ist }) {
 }
 
 export default function SollLvMatrix({ lv, projekt, katalog = {}, planIst, ist, darf, sollSetzen }) {
+  // 13.12 : sans projet ni LV (appel nu, rendu hors ligne), rien à peindre — la grille n'existe que nourrie (projekte/__tests__/soll-lv-gruppen-1212).
+  if (!projekt || !lv || !lv.funktionen) return null;
   const sollIn = projekt.sollStunden || {}, preisIn = projekt.preise || {}, korrIn = projekt.istKorrektur || {};
   const feld = (c, zeile, key, patch) => ({
     disabled: !darf, onFocus: fokusMerken(`soll.${zeile}.${c}`),

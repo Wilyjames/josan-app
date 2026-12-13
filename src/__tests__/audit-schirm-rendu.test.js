@@ -534,6 +534,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
     //  devient blanc, il tombe dans cette liste et ce banc rougit : c'est la
     //  seule façon qu'a un rendu hors ligne de voir un écran s'éteindre.
     const VIDE_PAR_DESSEIN = [
+      "kraftstoff/LexofficeVerweis", "projekte/LnStandKarte", "projekte/SollLvMatrix", /* M3 (13.12) : rendus nus, rien à peindre — LexofficeVerweis `if (!v) return null` (peint : kraftstoff/__tests__/lexoffice-tab-1212), LnStandKarte `if (!lnStand) return null` (peint : projekte/__tests__/ln-stand-massgeblich-1211), SollLvMatrix sans projet ni LV (peint : projekte/__tests__/soll-lv-gruppen-1212). */
       "abwesenheit/AbwesenheitWaechter", "abwesenheit/MaAuNachreichen", "abwesenheit/MaAntragAktionen", "zeitMeldung/FolgeWaechter" /* M3 L2 vague 2 (C09) : sentinelle, rend null */,   // rien à signaler → pas de bandeau · K3-FIX-MA-AU (30.10) : MaAuNachreichen ne rend rien sans Krankmeldung sans AU, MaAntragAktionen rien sans motif ni Rückfrage (02-M2)
       "abwesenheit/UrlaubArbeitHinweis",   // audit 10.11 Urlaub B1 : `if (!konflikte.length) return null` — sans Urlaub sur un jour travaillé, rien à dire ; sa liste est bancée dans lohn/__tests__/audit1011-urlaub-arbeit-geht-vor (④⑤)
       "abwesenheit/UrlaubGenehmigungZeile", // 30.10.2026 · W1-e : ohne Vorschau `v` (kein Urlaub) nichts; gemalt in abwesenheit/__tests__/k3fix-w1e-urlaub
