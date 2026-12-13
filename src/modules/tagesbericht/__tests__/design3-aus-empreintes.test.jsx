@@ -6,7 +6,7 @@
 //  bande), Team (ses dix onglets, bande), TagEditor (aujourd'hui, hier, lecture).
 //  Aucune personne réelle : la démo de la maison (noms inventés, uuid inventés).
 // ============================================================
-import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import { describe, it, expect, vi, beforeEach, afterEach, beforeAll } from "vitest";
 import { createHash } from "node:crypto";
 import { appendFileSync } from "node:fs";
 
@@ -35,7 +35,8 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
 import { demoSpeicherErstellen, DEMO_PROFILE } from "../demo.js";
 import MeinTagesbericht from "../components/MeinTagesbericht.jsx";
-import TagesberichteTeam from "../components/TagesberichteTeam.jsx";
+import TagesberichteTeam, { ablaufVorladen } from "../components/TagesberichteTeam.jsx";
+beforeAll(() => ablaufVorladen());   // Z1 Q11 (13.12) : l'onglet Abläufe est chargé à la demande (faul) ; le banc attend son morceau comme l'utilisateur, puis compare LES MÊMES empreintes
 import TagEditor from "../components/TagEditor.jsx";
 
 const sha = (x) => createHash("sha256").update(x).digest("hex");
