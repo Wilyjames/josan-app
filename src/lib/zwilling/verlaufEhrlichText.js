@@ -34,7 +34,7 @@ export function netzAbdeckungText(ab, { mindest = NETZ_MINDEST_WOCHEN } = {}) {
   if (!ab || !(ab.fenster > 0)) return null;
   const von = `${ab.fenster} Wochen`;
   if (ab.kein) return { kein: true, zuWenig: true, text: `Verlauf: 0 von ${von}`,
-    warnung: "Noch kein Verlauf: in diesem Zeitraum ist nichts geschehen, das sich nachspielen ließe — kein Ergebnis zum Verlassen." };
+    warnung: "Noch kein Verlauf: in diesem Zeitraum ist nichts geschehen, das sich nachspielen ließe — kein belastbares Ergebnis." };
   const seit = ab.beginn ? ` (seit ${TT_MM(ab.beginn)})` : "";
   const text = ab.wochen >= 1 ? `Verlauf: ${ab.wochen} von ${von}${seit}` : `Verlauf: ${plural(ab.tage, "Tag", "Tage")} von ${von}${seit}`;
   const zuWenig = ab.wochen < mindest;
