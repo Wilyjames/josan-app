@@ -1,0 +1,254 @@
+// ============================================================================
+//  N5 (Z1, 13.12.2026) · RÉPÉTITION GÉNÉRALE DE LA POSE SERVEUR (demande de Z1, 09:31Z).
+//
+//  Monde « prod » : toutes les migrations du dépôt SAUF celles que la prod n'a pas (registre de l'audit
+//  docs/z1-audits/serveur-1213.md §4 : 1411 fichiers − 030100 E4 − 116100000 Projektierung − les migrations
+//  du 13.12 arrivées après l'audit ; 433820/433830 ont leur corps en prod, elles sont donc jouées).
+//  Sur ce monde, on pose dans l'ordre de docs/z1-rapports/pose-serveur-1213.md :
+//    0. registre : 433820, 433830 rejouées (preuve qu'un rejeu ne change aucun corps), E4 030100 ;
+//    1. les migrations neuves du 13.12, une par une ;
+//  puis :
+//    (a) aucune erreur, et l'état final (corps, SECURITY DEFINER, search_path, droits d'exécution, tables, RLS,
+//        policies, déclencheurs, classes, jobs) = celui d'un rejeu complet du dépôt (les fonctions redéfinies
+//        deux fois — ereignis_profile 110000 → 110500, szenario_rechnen 090000 → 153000 … — finissent avec le
+//        corps de la dernière) ;
+//    (b) chaque inverse, dans l'ordre inverse : aucune ligne effacée, chaque fonction d'avant retrouve son corps ;
+//    (c) chaque fonction neuve SECURITY DEFINER exécutable par un client contrôle l'appelant ; chaque table
+//        neuve a la RLS ;
+//    (d) aucune clé interdite (REGLES-SESSIONS.md) n'apparaît dans une migration posée ;
+//    paie : aucun corps de fonction de paie, aucune ligne d'une table de paie ne change.
+//  Variante B : la prod n'aurait AUCUNE migration du 13.12 (030000 … 100000 comprises) → même état final.
+//  ERFUNDENE DATEN.
+// ============================================================================
+import { describe, it, expect, beforeAll } from "vitest";
+import fs from "node:fs";
+import path from "node:path";
+import { PGlite } from "@electric-sql/pglite";
+import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
+import { DECOR, SEED, migrationsListe, ohneSupabaseExtension, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
+
+const MIG = path.join(process.cwd(), "supabase", "migrations");
+const RB = path.join(process.cwd(), "supabase", "rollback");
+
+// --- la prod (registre de l'audit + ce qui est arrivé depuis) -------------------------------------------------
+const NIE_IN_PROD = ["20261105030100_audit_e4_verlauf_am_begrenzt.sql", "20261116100000_projektierung_kv_rechte.sql"];
+const SCHON_IN_PROD_1213 = ["20261213030000", "20261213050000", "20261213060000", "20261213080000", "20261213090000", "20261213100000"];
+const alle = migrationsListe();
+/** Les migrations du 13.12 que la prod n'a pas, dans l'ordre du dépôt. */
+export const NEU = alle.filter((f) => f.startsWith("20261213") && !SCHON_IN_PROD_1213.some((v) => f.startsWith(v)));
+const NEU_B = alle.filter((f) => f.startsWith("20261213"));
+const REGISTER = ["20261113433820_sicherung_tabellen_in_teilen.sql", "20261113433830_sicherung_aufbewahrung_7_12.sql"];
+const E4 = "20261105030100_audit_e4_verlauf_am_begrenzt.sql";
+
+const VERBOTEN = ["notifications:kv", "verlauf:kv", "tagesbericht:datenschutz", "tagesbericht:aufbewahrung_loeschen",
+  "netz:testmodus_1201", "planung:arbzg_streng", "planung:woche_archivieren", "plan:treffpunkt_nur_uk_kraft", "josan.arbzg_tor",
+  "ui:responsive_gesamt", "netz:qe_saisie_1202", "gf:profil_v2", "auth:ma_sitzung_id", "zeit:zf_mineurs",
+  "rechte:gesundheit_lesen_katalog_1122", "kvs:lohnsaetze"];
+
+const lies = (dir, f) => fs.readFileSync(path.join(dir, f), "utf8");
+const inverseVon = (f) => {
+  const b = f.replace(/\.sql$/, "");
+  return fs.readdirSync(RB).find((r) => r.startsWith(b + "_inverse") || r === b + ".sql") || null;
+};
+
+async function spiele(db, sql, name) {
+  const hinweise = [];
+  try { await db.exec(ohneSupabaseExtension(sql), { onNotice: (n) => hinweise.push(`${n.severity}: ${n.message}`) }); }
+  catch (e) { return { name, fehler: String(e.message || e).split("\n")[0], hinweise }; }
+  return { name, fehler: null, hinweise };
+}
+
+async function baue(ohne) {
+  const db = new PGlite({ extensions: { pgcrypto } });
+  await db.exec(DECOR);
+  for (const f of alle) if (!ohne.includes(f)) {
+    const r = await spiele(db, lies(MIG, f), f);
+    if (r.fehler) throw new Error(`${f} : ${r.fehler}`);
+  }
+  await db.exec(lies(path.dirname(SEED), path.basename(SEED)));
+  await supabaseTischrechte(db);
+  // un peu de vie : du KV, des profils, des lignes de saisie
+  await db.exec(`
+    insert into auth.users (id, email) values ('00000000-0000-4000-8000-00000000a501', 'b@n5.test') on conflict do nothing;
+    insert into public.profiles (id, email, role, drole) values ('00000000-0000-4000-8000-00000000a501', 'b@n5.test', 'dispo', 'master') on conflict do nothing;
+    insert into public.app_state (key, value, version) values ('n5:probe', '{"a":1}', 1), ('state:fuelreq', '[]', 1) on conflict do nothing;
+  `);
+  return db;
+}
+
+const q = async (db, sql) => (await db.query(sql)).rows;
+
+async function foto(db) {
+  const fn = await q(db, `select p.oid::regprocedure::text sig, md5(replace(p.prosrc, E'\\r', '')) h, p.prosecdef sd,
+      coalesce(array_to_string(p.proconfig, ','), '') cfg, coalesce(p.proacl::text, '') acl
+    from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+    where n.nspname not in ('pg_catalog', 'information_schema') and n.nspname not like 'pg\\_%'`);
+  const tab = await q(db, `select c.oid::regclass::text t, c.relrowsecurity rls from pg_class c join pg_namespace n on n.oid = c.relnamespace
+    where c.relkind in ('r', 'p') and n.nspname not in ('pg_catalog', 'information_schema') and n.nspname not like 'pg\\_%'`);
+  const pol = await q(db, `select schemaname || '.' || tablename || '.' || policyname k,
+    md5(coalesce(qual, '') || '|' || coalesce(with_check, '') || '|' || roles::text || '|' || cmd || '|' || permissive) h from pg_policies`);
+  const trg = await q(db, `select tgrelid::regclass::text || '.' || tgname k, md5(pg_get_triggerdef(oid)) h from pg_trigger where not tgisinternal`);
+  const kl = await q(db, `select tabelle || '=' || klasse k from public.tabellen_klassen`);
+  const job = await q(db, `select to_jsonb(j) - 'jobid' k from cron.job j`);
+  const anzahl = {};
+  for (const { t } of tab) {
+    try { anzahl[t] = Number((await q(db, `select count(*)::int n from ${t}`))[0].n); } catch { anzahl[t] = null; }
+  }
+  const lohnZeilen = {};
+  for (const { t } of tab.filter((x) => /lohn/i.test(x.t))) {
+    try { lohnZeilen[t] = (await q(db, `select md5(coalesce(string_agg(x::text, '|' order by x::text), '')) h from ${t} x`))[0].h; } catch { lohnZeilen[t] = null; }
+  }
+  const m = (rows, k, v) => Object.fromEntries(rows.map((r) => [r[k], v(r)]));
+  return {
+    fn: m(fn, "sig", (r) => r), tab: m(tab, "t", (r) => r.rls), pol: m(pol, "k", (r) => r.h), trg: m(trg, "k", (r) => r.h),
+    kl: kl.map((r) => r.k).sort(), job: job.map((r) => JSON.stringify(r.k)).sort(), anzahl, lohnZeilen,
+  };
+}
+
+const unterschiede = (a, b) => {
+  const aus = [];
+  for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) if (JSON.stringify(a[k]) !== JSON.stringify(b[k])) aus.push(k);
+  return aus.sort();
+};
+
+let VOR, NACH, VOLL, NACH_INV, B_NACH;
+const PROTOKOLL = [], PROTOKOLL_INV = [], PROTOKOLL_B = [];
+const SCHRITTE = {};   // migration → fonctions dont le corps change à cette étape
+
+beforeAll(async () => {
+  // le rejeu complet du dépôt : la référence de l'état final
+  const voll = await baue([]);
+  VOLL = await foto(voll);
+  await voll.close();
+
+  // A : la prod
+  const db = await baue([...NEU, ...NIE_IN_PROD]);
+  VOR = await foto(db);
+  let davor = VOR.fn;
+  for (const f of [...REGISTER, E4, ...NEU]) {
+    const r = await spiele(db, lies(MIG, f), f);
+    PROTOKOLL.push(r);
+    const jetzt = (await foto(db)).fn;
+    SCHRITTE[f] = unterschiede(Object.fromEntries(Object.entries(davor).map(([k, v]) => [k, v.h])),
+      Object.fromEntries(Object.entries(jetzt).map(([k, v]) => [k, v.h])));
+    davor = jetzt;
+  }
+  NACH = await foto(db);
+  for (const f of [...NEU].reverse()) {
+    const inv = inverseVon(f);
+    PROTOKOLL_INV.push(inv ? await spiele(db, lies(RB, inv), inv) : { name: f, fehler: "AUCUN INVERSE", hinweise: [] });
+  }
+  NACH_INV = await foto(db);
+  await db.close();
+
+  // B : la prod sans aucune migration du 13.12
+  const dbB = await baue([...NEU_B, ...NIE_IN_PROD]);
+  for (const f of [...REGISTER, E4, ...NEU_B]) PROTOKOLL_B.push(await spiele(dbB, lies(MIG, f), f));
+  B_NACH = await foto(dbB);
+  await dbB.close();
+}, 3 * 60 * 60 * 1000);
+
+describe("répétition générale de la pose serveur du 13.12 (PGlite)", () => {
+  it("liste et ordre : migrations neuves du 13.12, chacune avec son inverse", () => {
+    console.log("[pose] NEU =", NEU.join(" "));
+    expect(NEU.length).toBeGreaterThan(10);
+    expect(NEU.every((f) => inverseVon(f))).toBe(true);
+  });
+
+  it("(a) aucune erreur à la pose ; aucun AVERTISSEMENT (corps gardé par md5 resté en place)", () => {
+    const fehler = PROTOKOLL.filter((r) => r.fehler).map((r) => `${r.name} : ${r.fehler}`);
+    expect(fehler).toEqual([]);
+    const warn = PROTOKOLL.flatMap((r) => r.hinweise.filter((h) => /^WARNING/.test(h)).map((h) => `${r.name} → ${h}`));
+    console.log("[pose] avertissements :", JSON.stringify(warn, null, 1));
+    expect(warn).toEqual([]);
+    for (const f of [...REGISTER, E4, ...NEU]) console.log(`[pose] ${f} : ${SCHRITTE[f].length} corps changés`, SCHRITTE[f].slice(0, 12).join(", "));
+  });
+
+  it("registre : rejouer 433820 et 433830 sur la prod ne change aucun corps", () => {
+    expect(SCHRITTE[REGISTER[0]]).toEqual([]);
+    expect(SCHRITTE[REGISTER[1]]).toEqual([]);
+  });
+
+  it("(a) état final = rejeu complet du dépôt (corps, droits, tables, RLS, policies, déclencheurs, classes, jobs)", () => {
+    const sansAclTable = (x) => x;
+    const d = {
+      fn: unterschiede(NACH.fn, VOLL.fn), tab: unterschiede(sansAclTable(NACH.tab), VOLL.tab), pol: unterschiede(NACH.pol, VOLL.pol),
+      trg: unterschiede(NACH.trg, VOLL.trg), kl: NACH.kl.join() === VOLL.kl.join() ? [] : ["classes"], job: NACH.job.join() === VOLL.job.join() ? [] : ["jobs"],
+    };
+    console.log("[pose] écarts avec le rejeu complet :", JSON.stringify(d, null, 1));
+    for (const k of d.fn.slice(0, 10)) console.log("[pose]  ", k, JSON.stringify(NACH.fn[k]), JSON.stringify(VOLL.fn[k]));
+    expect(d).toEqual({ fn: [], tab: [], pol: [], trg: [], kl: [], job: [] });
+  });
+
+  it("(a) fonctions redéfinies deux fois : le corps final est celui de la dernière migration", () => {
+    const zweimal = Object.entries(SCHRITTE).filter(([f]) => NEU.includes(f)).flatMap(([, l]) => l)
+      .filter((s, i, a) => a.indexOf(s) !== i).filter((s, i, a) => a.indexOf(s) === i);
+    console.log("[pose] redéfinies plusieurs fois :", zweimal.join(", "));
+    expect(zweimal.some((s) => s.startsWith("ereignis_profile") || s.includes(".ereignis_profile"))).toBe(true);
+    for (const s of zweimal) expect(NACH.fn[s]?.h).toBe(VOLL.fn[s]?.h);
+  });
+
+  it("paie : aucun corps de fonction de paie, aucune ligne de table de paie ne change", () => {
+    const lohnFn = Object.keys(VOR.fn).filter((s) => /lohn/i.test(s));
+    expect(lohnFn.length).toBeGreaterThan(0);
+    const geaendert = lohnFn.filter((s) => NACH.fn[s]?.h !== VOR.fn[s].h || NACH.fn[s]?.sd !== VOR.fn[s].sd);
+    console.log("[pose] fonctions de paie dont le corps change :", geaendert.join(", "));
+    expect(geaendert).toEqual([]);
+    expect(NACH.lohnZeilen).toEqual(VOR.lohnZeilen);
+  });
+
+  it("(b) inverses dans l'ordre inverse : aucune erreur, rien d'effacé, chaque fonction d'avant retrouve son corps", () => {
+    const fehler = PROTOKOLL_INV.filter((r) => r.fehler).map((r) => `${r.name} : ${r.fehler}`);
+    expect(fehler).toEqual([]);
+    const weg = Object.keys(VOR.tab).filter((t) => !(t in NACH_INV.tab));
+    expect(weg).toEqual([]);
+    const weniger = Object.keys(VOR.anzahl).filter((t) => VOR.anzahl[t] != null && (NACH_INV.anzahl[t] ?? -1) < VOR.anzahl[t]);
+    expect(weniger).toEqual([]);
+    const fnWeg = Object.keys(VOR.fn).filter((s) => !(s in NACH_INV.fn));
+    expect(fnWeg).toEqual([]);
+    // les corps rendus : E4 et le registre restent posés (ils ne font pas partie des inverses)
+    const ohneRegister = Object.keys(VOR.fn).filter((s) => !SCHRITTE[E4].includes(s));
+    const nichtZurueck = ohneRegister.filter((s) => NACH_INV.fn[s].h !== VOR.fn[s].h || NACH_INV.fn[s].sd !== VOR.fn[s].sd || NACH_INV.fn[s].cfg !== VOR.fn[s].cfg);
+    console.log("[pose] corps non rendus par les inverses :", JSON.stringify(nichtZurueck.map((s) => s)));
+    expect(nichtZurueck).toEqual([]);
+    expect(NACH_INV.lohnZeilen).toEqual(VOR.lohnZeilen);
+    const neuBleibt = Object.keys(NACH_INV.fn).filter((s) => !(s in VOR.fn));
+    console.log(`[pose] après les inverses : ${neuBleibt.length} fonctions neuves restent (jamais effacées)`);
+  });
+
+  it("(c) chaque fonction neuve SECURITY DEFINER exécutable par un client contrôle l'appelant ; chaque table neuve a la RLS", () => {
+    const neu = Object.keys(NACH.fn).filter((s) => !(s in VOR.fn) && NACH.fn[s].sd);
+    const offen = (acl) => acl === "" || /(^|[{,])=[^,}]*X/.test(acl) || /(anon|authenticated)=[^,}]*X/.test(acl);
+    const kontrolle = /auth\.uid\(\)|auth\.role\(\)|auth\.jwt\(\)|current_user|session_user|_darf\b|_darf\(|recht|rolle|role|ist_buero|buero_ist|profil|josan_stufe|leitung/i;
+    const quellen = Object.fromEntries(NEU.map((f) => [f, lies(MIG, f)]));
+    const ohne = [];
+    for (const s of neu) {
+      if (!offen(NACH.fn[s].acl)) continue;
+      const name = s.replace(/\(.*$/, "").replace(/^public\./, "");
+      const body = Object.values(quellen).join("\n").match(new RegExp(`function\\s+(public\\.)?${name}\\s*\\([\\s\\S]*?\\$(\\w*)\\$[\\s\\S]*?\\$\\2\\$`, "i"));
+      if (!body || !kontrolle.test(body[0])) ohne.push(s);
+    }
+    console.log(`[pose] fonctions neuves SECURITY DEFINER : ${neu.length} ; exécutables par un client sans contrôle visible :`, JSON.stringify(ohne));
+    expect(ohne).toEqual([]);
+    const tabNeu = Object.keys(NACH.tab).filter((t) => !(t in VOR.tab));
+    console.log("[pose] tables neuves :", tabNeu.join(", "));
+    expect(tabNeu.filter((t) => t.startsWith("public.") || !t.includes(".")).filter((t) => !NACH.tab[t])).toEqual([]);
+  });
+
+  it("(d) aucune clé interdite dans les migrations posées", () => {
+    const treffer = [];
+    for (const f of [...REGISTER, E4, ...NEU]) {
+      const s = lies(MIG, f);
+      for (const k of VERBOTEN) if (s.includes(k)) treffer.push(`${f} : ${k}`);
+    }
+    expect(treffer).toEqual([]);
+  });
+
+  it("variante B (aucune migration du 13.12 en prod) : aucune erreur, même état final", () => {
+    expect(PROTOKOLL_B.filter((r) => r.fehler).map((r) => `${r.name} : ${r.fehler}`)).toEqual([]);
+    expect(unterschiede(B_NACH.fn, VOLL.fn)).toEqual([]);
+    expect(unterschiede(B_NACH.tab, VOLL.tab)).toEqual([]);
+    expect(unterschiede(B_NACH.pol, VOLL.pol)).toEqual([]);
+    expect(B_NACH.kl).toEqual(VOLL.kl);
+  });
+});
