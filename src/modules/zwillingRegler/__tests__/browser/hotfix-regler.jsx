@@ -113,4 +113,6 @@ if (tab === "vergleich" && q.get("vs") === "1") spaeter(() => {
   spaeter(() => klick('[data-szenario-seite="B"] [aria-label="Baustelle"] .zrv-chip'), 180);
   spaeter(() => klick('[data-geste="vergleich-rechnen"]'), 260);
 }, 500);
+// Q6 l.209 : ?gl=1 — le maillon « Geplant » déplié (effets mesurés, rejeu)
+if (tab === "glieder" && q.get("gl") === "1") spaeter(() => klick('[data-glied] .zrv-kopf'), 600);
 if (tab === "fristen" && q.get("sim") === "1") spaeter(() => klick('[data-frist="objektiv:plan_bestaetigt"] .zpl-knopf, [data-frist="objektiv:plan_bestaetigt"] .zrg-knopf'), 300);

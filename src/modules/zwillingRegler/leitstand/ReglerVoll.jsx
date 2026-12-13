@@ -20,6 +20,10 @@ import { anteileAusHistorie, sollJeGliederVoll, ketteVoll } from "./kette.js";
 import { useLeitstandDaten } from "./laden.js";
 import { SIM_ARTEN, simulieren, vorschauZeilen, vergleichen } from "./simulator.js";
 import { zeitraumFenster } from "./ausnahmen.js";
+import { q6An } from "../q6/schalter.js";   // Q6 l.209 : effets croisés mesurés et rejeu sur 4 semaines (AUS : rien ne change)
+import { wirkungGemessen } from "../q6/wirkung.js";
+import { WirktAuf } from "../q6/WirktAuf.jsx";
+import { HebelRejeu } from "../q6/HebelRejeu.jsx";
 
 const pz = (a) => (a == null ? "—" : `${new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 }).format(a * 100)} %`);
 const zahl = (x) => (x == null ? "—" : new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 }).format(x));
@@ -151,7 +155,7 @@ export function GliederTab({ daten, lesen = null, zuFrist = () => {} }) {
                   const f = fristGefunden(p.art, p.element, {}, fristen);
                   return (
                     <li key={`${p.art}:${p.element}`}>
-                      <span>{tt(p.text)}<br /><small className="zrg-meta">{tt("wirkt auf")}: {p.wirkt.map((n) => tt(GLIEDER[n - 1].label)).join(", ")}</small></span>
+                      <span>{tt(p.text)}<br />{q6An() ? <WirktAuf w={wirkungGemessen(anteile, g.nr, p)} /> : <small className="zrg-meta">{tt("wirkt auf")}: {p.wirkt.map((n) => tt(GLIEDER[n - 1].label)).join(", ")}</small>}{q6An() ? <HebelRejeu p={p} /> : null}</span>
                       <span>{f ? <b>{zahl(Number(f.wert))} {einheitText(f.wert, f.einheit)}</b> : <>{zahl(p.hier)} {einheitText(p.hier, p.einheit)} <small className="zrg-meta">({tt("Standard")})</small></>}
                         {" "}<button type="button" className="zrg-knopf" onClick={() => zuFrist({ art: p.art, element: p.element, einheit: p.einheit })}>{tt("Frist einstellen")}</button></span>
                     </li>
