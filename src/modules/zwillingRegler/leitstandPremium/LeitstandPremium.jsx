@@ -27,6 +27,7 @@ import { leitstandRechnen, heldSatz } from "./modell.js";
 import { q6An } from "../q6/schalter.js";
 import { faktenPrognose } from "../q6/prognose.js";
 import { FaktenPrognoseKarte } from "../q6/FaktenPrognose.jsx";
+import { BilanzSchluss } from "../q1Konzept/BilanzSchluss.jsx";   // Q1 #33
 
 const profilName = (p) => tt(DROLE_LABEL[p] || p);
 const gueltig = (s) => { const n = Number(String(s || "").replace(",", ".")); return s !== "" && Number.isFinite(n) && n >= 0 && n <= 100; };
@@ -133,6 +134,7 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
           wert={k.wert == null ? tt("nicht gemessen") : k.einheit ? std(k.wert) : tt(k.wert)} fuss={tt(k.unter)} />)}
       </ul>
 
+      {r.bilanz ? <BilanzSchluss bilanz={r.bilanz} /> : null}{/* Q1 #33 (zwilling:q1_konzept_1213) — AUS : rien */}
       {q6An() ? <FaktenPrognoseKarte fp={faktenPrognose(daten, faelle, heute)} option={option} onGehZu={onGehZu} /> : null}{/* Q6 (16.4 / 16.6) : du fait à la prévision — AUS : rien */}
 
       <div className="zls-raster">

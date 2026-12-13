@@ -9,7 +9,7 @@
 //  Logement : aucune règle ne nomme un logement existant (unterkunft_fehlt = un chantier SANS logement) — rien n'est inventé.
 //  Pur.
 // ============================================================
-import { kurzHash } from "../../zwillingZustand/assistenten.js";
+import { kurzHash } from "../../zwillingZustand/kurzHash.js";   // Z1-HF4 (13.12) : plus assistenten.js (cycle d'import)
 
 /** La règle → la sorte d'objet qu'elle nomme dans `objekte[0]`. */
 export const REGEL_OBJEKT = Object.freeze({

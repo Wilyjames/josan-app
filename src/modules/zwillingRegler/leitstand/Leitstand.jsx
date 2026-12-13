@@ -133,13 +133,16 @@ export function LeitstandAnsicht({ daten, faelle = [], heute, jetzt = new Date()
     if (!daten || !Array.isArray(daten.weeks)) return null;
     const w = daten.weeks.filter((x) => isoVonWoche(x) === fenster.montag);
     const v = ketteVoll(w, { lnState: daten.lnState, istState: daten.istState, projekte: daten.projekte, bis: fenster.bis, stand: daten.stand, vorschau: fenster.vorschau, wahr: daten.wahr || null });
+    const q1 = q1Rechnen(daten, faelle, v, heute);   // Q1 (zwilling:q1_konzept_1213) : System, rang 3, goulot, bilan ; AUS : null
+    const fq = q1 ? q1.faelle : faelle;
     // fix:stundenkette_wahrheit_1213 : la file pas lue (faelle null) → « nicht gemessen », jamais « in Ordnung » ; AUS : comme hier
-    const bed = faelle == null && wahrheitAn() ? bedingungenMessen([], v.einsaetze).map((b) => ({ ...b, faelle: null, stunden: null, ungelesen: true })) : bedingungenMessen(faelle || [], v.einsaetze);
-    const soll = sollJeGliederVoll(daten.soll ? daten.soll.soll : [], anteileAusHistorie(daten.historie ? daten.historie.zeilen : []), { gemessen: v.gemessen });
-    const aus = ausnahmen(faelle, { einsaetze: v.einsaetze, fenster: { montag: fenster.montag, bis: fenster.bis }, deckel: ausnahmenDeckel(v.kette), katalogProfile: (regel) => katalogProfileFuerRegel(regel) });
-    const gewichte = profilSollAusGesamt(v.kette, soll, bed);
-    return { ...v, bed, soll, aus, gewichte, kacheln: zustandKacheln({ kette: v.kette, bed, aus, faelleGelesen: !(faelle == null && wahrheitAn()) }) };
-  }, [daten, faelle, fenster.montag, fenster.bis, fenster.vorschau]);
+    const ungelesen = faelle == null && wahrheitAn();
+    const bed = ungelesen ? bedingungenMessen([], v.einsaetze).map((b) => ({ ...b, faelle: null, stunden: null, ungelesen: true })) : bedingungenMessen(fq || [], v.einsaetze);
+    const soll = sollJeGliederVoll(daten.soll ? daten.soll.soll : [], anteileAusHistorie(daten.historie ? daten.historie.zeilen : []), { gemessen: v.gemessen, ...(q1 ? { fristen: q1.fristen, vertrag: q1.vertrag } : {}) });
+    const aus = ausnahmen(fq, { einsaetze: v.einsaetze, fenster: { montag: fenster.montag, bis: fenster.bis }, deckel: ausnahmenDeckel(v.kette), katalogProfile: (regel) => katalogProfileFuerRegel(regel), engpass: q1 ? q1.engpass : null });
+    const gewichte = profilSollAusGesamt(v.kette, soll, q1 ? [...bed, q1.organisation] : bed);
+    return { ...v, bed, soll, aus, gewichte, kacheln: zustandKacheln({ kette: v.kette, bed, aus, faelleGelesen: !ungelesen }), ...(q1 ? { bilanz: q1.bilanz } : {}) };
+  }, [daten, faelle, fenster.montag, fenster.bis, fenster.vorschau, heute]);
   if (premiumUeberallAn()) return <LeitstandPremium s={{ daten, r, faelle, jetzt, darf, P, neu, onGehZu, zeitraum, setZeitraum, offen, setOffen, entwurf, setEntwurf, laeuft, setLaeuft, meldung, setMeldung }} />;   // Z1 D1 : zwilling:premium_ueberall_1213 — AUS : la suite, d'hier
 
   const huelle = (kind) => (
@@ -196,6 +199,7 @@ export function LeitstandAnsicht({ daten, faelle = [], heute, jetzt = new Date()
           </li>
         ))}
       </ul>
+      {r.bilanz ? <BilanzSchluss bilanz={r.bilanz} /> : null}{/* Q1 #33 (zwilling:q1_konzept_1213) — AUS : rien */}
       <ol className="zlv-kette" aria-label={tt("Die sieben Glieder")}>
         {kette.glieder.map((g) => {
           const s = soll[g.nr];
@@ -333,3 +337,4 @@ export default function Leitstand({ faelle = [], heute = "", darf = false, drole
 }
 import { AusnahmeAlter } from "../q6/Frische.jsx";   // Z1 · Q6 (13.12) : l'âge de chaque exception (zwilling:q6_konzept_1213 ; AUS : rien)
 import { leitstandPremiumAn } from "../leitstandPremium/schalter.js"; import { LeitstandPremiumAnsicht } from "../leitstandPremium/LeitstandPremium.jsx";   // Z1 · Leitstand ultra premium (13.12)
+import { q1Rechnen } from "../q1Konzept/rechnen.js"; import { BilanzSchluss } from "../q1Konzept/BilanzSchluss.jsx";   // Q1 (zwilling:q1_konzept_1213)

@@ -18,6 +18,8 @@
 //  Pur. Aucune donnée de paie, aucune donnée de santé.
 // ============================================================
 import { PROFIL_REGELKREISE, STUNDEN_JE_FALL } from "../etape4/profilRegelkreis.js";
+import { q1KonzeptAn, nachEngpass } from "../q1Konzept/q1Konzept.js";   // Q1 #47 (zwilling:q1_konzept_1213) : le goulot d'abord ; AUS : rien
+import { extraZiele, messungZiel, messungFaelle, quelleZeile, nochKeineMessung, offeneGesten, MESSUNG_SCHWELLEN } from "../messung/ziele.js";   // MESURE (13.12) : clé zwilling:messung_alles_1213, seulement si ctx.messung
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 const isoTag = (s) => { const t = txt(s).slice(0, 10); return /^\d{4}-\d{2}-\d{2}$/.test(t) ? t : null; };
@@ -240,12 +242,17 @@ export function profilZieleVoll(profil, kompass, ctx = {}) {
   const quellen = ctx.quellen || {};
   const einsaetze = ctx.einsaetze || [];
   const gezaehlt = new Map();   // id du fait → heures (un fait qui mesure deux objectifs ne compte qu'une fois)
-  const ziele = d.ziele.map((zl) => {
+  // MESURE (13.12, clé zwilling:messung_alles_1213) : ctx.messung = la lecture zwilling_messung_lesen (+ sources de l'écran).
+  // Absent (clé AUS) : M null, chaque ligne ci-dessous rend exactement ce qu'elle rendait.
+  const M = ctx.messung && typeof ctx.messung === "object" ? ctx.messung : null;
+  const ziele = (M ? [...d.ziele, ...extraZiele(profil)] : d.ziele).map((zl) => {
     const key = `${profil}:${zl.id}`;
-    const schwelle = schwelleFuer(profil, zl.id, ctx.fristen);
-    const quelle = QUELLE_ZIELE[key];
+    const mdef = M ? messungZiel(profil, zl.id) : null;
+    let schwelle = schwelleFuer(profil, zl.id, ctx.fristen);
+    if (!schwelle && mdef && MESSUNG_SCHWELLEN[key]) schwelle = { ...MESSUNG_SCHWELLEN[key], quelle: "konzept" };
+    const quelle = mdef ? null : QUELLE_ZIELE[key];
     const basis = { id: zl.id, text: zl.text, schwelle, faelle: null, spaet: null, imTakt: null, unbekannt: 0, stunden: null, stundenArt: null, grund: null };
-    if (!zl.regeln.length && !quelle) return { ...basis, stand: "nicht_messbar", grund: OHNE_QUELLE[key] || "Für dieses Ziel gibt es in der App noch keine Quelle." };
+    if (!zl.regeln.length && !quelle && !mdef) return { ...basis, stand: "nicht_messbar", grund: OHNE_QUELLE[key] || "Für dieses Ziel gibt es in der App noch keine Quelle." };
     let faelle = [];
     let messbar = false;
     if (zl.regeln.length) {
@@ -271,6 +278,14 @@ export function profilZieleVoll(profil, kompass, ctx = {}) {
       if (m) { faelle.push(...m.faelle); messbar = true; }
       else if (!zl.regeln.length) return { ...basis, stand: "nicht_gemessen", grund: "Die Quelle ist gerade nicht gelesen." };
     }
+    if (mdef) {
+      const m = messungFaelle(mdef, M);
+      const qz = quelleZeile(mdef, m);
+      basis.grund = qz; basis.quelle = mdef.quelle; basis.gesten = [];
+      if (!m) { if (!zl.regeln.length) return { ...basis, stand: "nicht_gemessen", grund: `${qz} · gerade nicht gelesen` }; }
+      else if (m.leer) { if (!zl.regeln.length) return { ...basis, stand: "nicht_gemessen", grund: `${nochKeineMessung(m.seit)} · ${qz}` }; }
+      else { faelle.push(...m.faelle); messbar = true; basis.gesten = offeneGesten(m.faelle); }
+    }
     if (!messbar) return { ...basis, stand: "nicht_gemessen" };
     let spaet = 0, imTakt = 0, unbekannt = 0, stunden = null, art = null;
     const RANG = { gemessen: 0, plan: 1, geschaetzt: 2 };
@@ -287,11 +302,13 @@ export function profilZieleVoll(profil, kompass, ctx = {}) {
   let stunden = null, stundenArt = null;
   for (const { hh } of gezaehlt.values()) { stunden = R1((stunden || 0) + hh.h); if (stundenArt !== "geschaetzt") stundenArt = hh.art === "geschaetzt" ? "geschaetzt" : (stundenArt || hh.art); }
   const faelle = aufgaben.reduce((s, a) => s + anzahl(a), 0);
-  const aktionen = aufgaben.map((a) => ({ a, hh: stundenVoll(a, einsaetze) }))
-    .sort((x, y) => ((y.hh ? y.hh.h : -1) - (x.hh ? x.hh.h : -1)) || ((y.a.rang || 0) - (x.a.rang || 0)) || String(x.a.id).localeCompare(String(y.a.id)))
+  const sortiert = aufgaben.map((a) => ({ a, hh: stundenVoll(a, einsaetze) }))
+    .sort((x, y) => ((y.hh ? y.hh.h : -1) - (x.hh ? x.hh.h : -1)) || ((y.a.rang || 0) - (x.a.rang || 0)) || String(x.a.id).localeCompare(String(y.a.id)));
+  const aktionen = (ctx.engpass && q1KonzeptAn() ? nachEngpass(sortiert, ctx.engpass, (x) => x.a.regel) : sortiert)
     .slice(0, 3)
     .map(({ a, hh }) => ({ id: a.id, regel: a.regel, text: a.text, anzahl: anzahl(a), stunden: hh ? hh.h : null, stundenArt: hh ? hh.art : null, aktion: a.aktion || null }));
   const alleWahr = gelesen && !aufgaben.length && !stumm.size && ziele.every((x) => x.stand === "erreicht");
   return { profil, rolle: d.def.rolle, glied: d.def.glied || null, glieder: d.def.glieder || (d.def.glied ? [d.def.glied] : []), bedingung: d.def.bedingung || null,
-    regler: d.def.regler === true, gelesen, ziele, stunden, stundenArt, faelle, aktionen, hebel: HEBEL[profil] || [], gewicht: ctx.gewicht || null, alleWahr };
+    regler: d.def.regler === true, gelesen, ziele, stunden, stundenArt, faelle, aktionen, hebel: HEBEL[profil] || [], gewicht: ctx.gewicht || null, alleWahr,
+    ...(M ? { messung: true } : {}) };
 }

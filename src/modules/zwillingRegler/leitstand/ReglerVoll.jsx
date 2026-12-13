@@ -20,6 +20,7 @@ import { anteileAusHistorie, sollJeGliederVoll, ketteVoll } from "./kette.js";
 import { useLeitstandDaten } from "./laden.js";
 import { SIM_ARTEN, simulieren, vorschauZeilen, vergleichen } from "./simulator.js";
 import { zeitraumFenster } from "./ausnahmen.js";
+import { q1SollOptionen } from "../q1Konzept/rechnen.js";   // Q1 batch ① (zwilling:q1_konzept_1213) ; AUS : {}
 
 const pz = (a) => (a == null ? "—" : `${new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 }).format(a * 100)} %`);
 const zahl = (x) => (x == null ? "—" : new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 }).format(x));
@@ -123,7 +124,7 @@ export function GliederTab({ daten, lesen = null, zuFrist = () => {} }) {
   const { daten: ls } = useLeitstandDaten(heute, { lesen, profil: "regler" });
   const fristen = daten && Array.isArray(daten.fristen) ? daten.fristen : [];
   const anteile = useMemo(() => anteileAusHistorie(ls && ls.historie ? ls.historie.zeilen : []), [ls]);
-  const soll = useMemo(() => sollJeGliederVoll(ls && ls.soll ? ls.soll.soll : [], anteile), [ls, anteile]);
+  const soll = useMemo(() => sollJeGliederVoll(ls && ls.soll ? ls.soll.soll : [], anteile, q1SollOptionen(ls, heute)), [ls, anteile, heute]);   // Q1 #55/195 : rangs 2 et 3 (clé AUS : {})
   if (!ls) return <p className="zrg-leer" role="status">{tt("Wird geladen …")}</p>;
   return (
     <>

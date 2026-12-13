@@ -1,0 +1,79 @@
+#!/usr/bin/env node
+// ============================================================
+//  MESURE 255 (Z1, 13.12.2026) — « Jeder Schalter mit Fiche und Rückweg » : le manifeste que l'app lit.
+//  Les fiches sont des fichiers du dépôt (docs/schalter/), hors de l'app : ce script les rend lisibles par l'écran Admin
+//  en écrivant src/modules/zwillingRegler/messung/schalterManifest.json.
+//  Méthode (dite dans le manifeste) :
+//   · les clés = celles que le CODE lit : côté serveur `read_from ->> '<clé>'` / `value ->> '<clé>'` dans les migrations,
+//     côté écran `schalterAn("<clé>")` et les constantes `…_SCHALTER = "<clé>"` (tests exclus) ;
+//   · la fiche d'une clé = docs/schalter/<clé avec « : . _ » → « - »>.md, ou toute fiche qui cite la clé en entier ;
+//   · le retour = la fiche nomme le chemin d'arrêt (AUS, Rückweg, retour, inverse, rollback).
+//  Dans le manifeste, une clé n'est jamais écrite en clair : une empreinte (sha1, 10 signes) — l'écran ne montre que le
+//  compte ; `--liste` donne les noms à qui lance le script dans le dépôt.
+//  `node scripts/messung-schalter-manifest.mjs` réécrit le fichier ; `--pruefen` sort en erreur s'il n'est pas à jour.
+// ============================================================
+import fs from "node:fs";
+import path from "node:path";
+import process from "node:process";
+import crypto from "node:crypto";
+
+const WURZEL = process.cwd();
+const ZIEL = path.join(WURZEL, "src/modules/zwillingRegler/messung/schalterManifest.json");
+const KEY = /^[a-z][a-z0-9_]*[:.][a-z0-9_.:]+$/;
+
+function dateien(dir, ok) {
+  const out = [];
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) { if (e.name !== "__tests__" && e.name !== "node_modules") out.push(...dateien(p, ok)); }
+    else if (ok(e.name)) out.push(p);
+  }
+  return out;
+}
+
+export function schluesselSammeln(wurzel = WURZEL) {
+  const keys = new Set();
+  for (const f of dateien(path.join(wurzel, "supabase/migrations"), (n) => n.endsWith(".sql"))) {
+    const s = fs.readFileSync(f, "utf8");
+    for (const m of s.matchAll(/value\s*->>\s*'([^']+)'/g)) if (KEY.test(m[1])) keys.add(m[1]);
+  }
+  for (const f of dateien(path.join(wurzel, "src"), (n) => /\.(js|jsx|mjs)$/.test(n) && !/\.test\./.test(n))) {
+    const s = fs.readFileSync(f, "utf8");
+    for (const m of s.matchAll(/schalterAn\w*\(\s*["']([^"']+)["']\s*\)/g)) if (KEY.test(m[1])) keys.add(m[1]);
+    for (const m of s.matchAll(/[A-Z0-9_]*SCHALTER[A-Z0-9_]*\s*=\s*["']([^"']+)["']/g)) if (KEY.test(m[1])) keys.add(m[1]);
+  }
+  return [...keys].sort();
+}
+
+export function manifestBauen(wurzel = WURZEL) {
+  const dir = path.join(wurzel, "docs/schalter");
+  const fiches = fs.readdirSync(dir).filter((n) => n.endsWith(".md")).map((n) => ({ n, s: fs.readFileSync(path.join(dir, n), "utf8") }));
+  const nachName = new Map(fiches.map((f) => [f.n, f]));
+  const keys = schluesselSammeln(wurzel);
+  const ohneFiche = [], ohneRueckweg = [];
+  for (const k of keys) {
+    const slug = `${k.replace(/[:._]/g, "-")}.md`;
+    const f = nachName.get(slug) || fiches.find((x) => x.s.includes(k));
+    if (!f) { ohneFiche.push(k); continue; }
+    if (!/\bAUS\b|R(ü|ue)ckweg|retour|inverse|rollback/i.test(f.s)) ohneRueckweg.push(k);
+  }
+  const id = (k) => crypto.createHash("sha1").update(k).digest("hex").slice(0, 10);
+  if (process.argv.includes("--liste")) console.log(JSON.stringify({ ohneFiche, ohneRueckweg }, null, 1));
+  return {
+    methode: "Schlüssel, die der Code liest (Migrationen: read_from; App: schalterAn, …_SCHALTER) × Fiche in docs/schalter (Dateiname oder Zitat) × Rückweg in der Fiche (AUS, Rückweg, Inverse).",
+    schalter: keys.length, mitFiche: keys.length - ohneFiche.length, ohneFiche: ohneFiche.map(id), ohneRueckweg: ohneRueckweg.map(id),
+  };
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  const neu = `${JSON.stringify(manifestBauen(), null, 1)}\n`;
+  if (process.argv.includes("--pruefen")) {
+    const alt = fs.existsSync(ZIEL) ? fs.readFileSync(ZIEL, "utf8") : "";
+    if (alt !== neu) { console.error("schalterManifest.json ist nicht aktuell: node scripts/messung-schalter-manifest.mjs"); process.exit(1); }
+    console.log("schalterManifest.json aktuell");
+  } else {
+    fs.writeFileSync(ZIEL, neu);
+    const m = JSON.parse(neu);
+    console.log(`${m.schalter} Schalter, ${m.ohneFiche.length} ohne Fiche, ${m.ohneRueckweg.length} ohne Rückweg`);
+  }
+}

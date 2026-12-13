@@ -10,6 +10,7 @@
 // ============================================================
 import { BEDINGUNGEN, GLIEDER } from "../stundenKette.js";
 import { stundenVoll } from "./ziele.js";
+import { q1KonzeptAn, nachEngpass } from "../q1Konzept/q1Konzept.js";   // Q1 #47 (zwilling:q1_konzept_1213) : le goulot d'abord ; AUS : rien
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 const R1 = (x) => Math.round(x * 10) / 10;
@@ -33,6 +34,8 @@ export const OPTIONEN = Object.freeze({
   aufgabe_ueberfaellig: [["Aufgabe übernehmen", "todosall"], ["Neu zuweisen", "todosall"]],
   aufgabe_blockiert: [["Blockade lösen", "todosall"], ["Neu zuweisen", "todosall"]],
 });
+// Q1 #42 (zwilling:q1_konzept_1213) : le fait « konto_fehlt » et ses options n'existent que sous la clé ; AUS : le catalogue d'hier.
+const Q1_OPTIONEN = Object.freeze({ konto_fehlt: [["Konto anlegen", "konto"], ["Ersatz einplanen", "plan"]] });
 
 /** Les profils qu'une règle touche : le catalogue (katalogProfile), sinon la condition, sinon le responsable du fait. */
 export function profileDerRegel(regel, { katalogProfile = null, verantwortlich = null } = {}) {
@@ -48,7 +51,7 @@ export function profileDerRegel(regel, { katalogProfile = null, verantwortlich =
  * @param ctx       { einsaetze, katalogProfile, max }
  * @returns [{ regel, text, ic, stunden, stundenArt, faelle, profile, optionen:[{text, view, anker}], erste }]
  */
-export function ausnahmen(faelle = [], { einsaetze = [], katalogProfile = null, max = 6, fenster = null, deckel = null } = {}) {
+export function ausnahmen(faelle = [], { einsaetze = [], katalogProfile = null, max = 6, fenster = null, deckel = null, engpass = null } = {}) {
   const je = new Map();
   const imFenster = fensterPruefer(fenster);
   (Array.isArray(faelle) ? faelle : []).forEach((a, i) => {
@@ -67,11 +70,12 @@ export function ausnahmen(faelle = [], { einsaetze = [], katalogProfile = null, 
   // Arbitrage Z1 (13.12) : une exception ne met pas en jeu plus d'heures que la semaine n'en porte (le plafond : beauftragt
   // ou geplant de la même fenêtre, le plus grand) — au-delà, « ≤ » et le plafond, jamais un cumul de forfaits.
   if (Number.isFinite(deckel) && deckel >= 0) for (const g of je.values()) if (g.stunden != null && g.stunden > deckel) { g.stunden = R1(deckel); g.gedeckelt = true; }
-  return [...je.values()]
-    .sort((x, y) => ((y.stunden == null ? -1 : y.stunden) - (x.stunden == null ? -1 : x.stunden)) || (y.faelle - x.faelle) || (x.pos - y.pos))
+  const sortiert = [...je.values()]
+    .sort((x, y) => ((y.stunden == null ? -1 : y.stunden) - (x.stunden == null ? -1 : x.stunden)) || (y.faelle - x.faelle) || (x.pos - y.pos));
+  return (engpass && q1KonzeptAn() ? nachEngpass(sortiert, engpass) : sortiert)
     .slice(0, Math.max(0, max))
     .map((g) => {
-      const eigen = OPTIONEN[g.regel] || [];
+      const eigen = OPTIONEN[g.regel] || (q1KonzeptAn() ? Q1_OPTIONEN[g.regel] : null) || [];
       const erste = { text: "Jetzt lösen", view: g.erste.aktion.view, anker: g.erste.aktion.anker || null };
       const weitere = eigen.filter(([, v]) => v !== erste.view || eigen.length === 1).map(([text, view]) => ({ text, view, anker: null }));
       const optionen = [erste, ...weitere].slice(0, 3);
