@@ -8,7 +8,9 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { describe, it, expect } from "vitest";
-import { einsatzStunden, ubStunden, ubNachStunden } from "../verhalten/listenNachStunden.js";
+import { einsatzStunden, ubStunden, ubNachStunden, lnStunden, lnNachStunden } from "../verhalten/listenNachStunden.js";
+import { planSchichten } from "../conceptReste/plan.js";
+import { WOCHE_LAUFEND } from "./browser/f5b-szenen-gedaechtnis.js";
 import { VERHALTEN } from "../verhalten/register.js";
 
 const lies = (f) => fs.readFileSync(path.join(process.cwd(), f), "utf8");
@@ -68,5 +70,52 @@ describe("l. 85 · listes par heures en jeu — UnbestaetigtBoard", () => {
     const v = VERHALTEN.listen_nach_stunden;
     expect(v).toMatchObject({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/listenNachStunden.js" });
     expect(v.montiert).toContain(UB);
+  });
+});
+
+// --- Liste 2 : LnPostfach « zu tun » -------------------------------------------------------------------------------
+const MIT_SID = { ...WOCHE_LAUFEND, blocks: WOCHE_LAUFEND.blocks.map((b, bi) => ({ ...b, days: (b.days || []).map((d, t) => (d ? { ...d, sid: `s-${bi}-${t}` } : d)) })) };
+const LN = "src/modules/ln/components/LnPostfach.jsx";
+describe("l. 85 · listes par heures en jeu — LnPostfach « zu tun »", () => {
+  const weeks = [MIT_SID];
+  const jeSid = new Map();
+  for (const x of planSchichten(weeks)) if (x.sid) jeSid.set(x.sid, (jeSid.get(x.sid) || 0) + x.stunden);
+  const [s1, s2] = [...jeSid.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  // l'ordre d'hier (priorité) : P, Q, R, S
+  const ZU_TUN = [
+    { id: "P", sids: ["inconnu"] },            // aucune Schicht lue → inconnues
+    { id: "Q", sids: [s2[0]] },                // la plus petite
+    { id: "R", sids: [s1[0], s2[0], s1[0]] },  // deux Schichten (doublon compté une fois)
+    { id: "S" },                               // sans sids → inconnues
+  ];
+
+  it("le fixture porte des Schichten avec sid et heures", () => {
+    expect(jeSid.size).toBeGreaterThan(1);
+    expect(s1[1]).toBeGreaterThan(0);
+  });
+
+  it("heures d'un dossier : somme des heures planifiées de ses sids (doublon une fois) ; aucune connue → null", () => {
+    expect(lnStunden(ZU_TUN[2], jeSid)).toBe(Math.round((s1[1] + s2[1]) * 10) / 10);
+    expect(lnStunden(ZU_TUN[1], jeSid)).toBe(Math.round(s2[1] * 10) / 10);
+    expect(lnStunden(ZU_TUN[0], jeSid)).toBeNull();
+    expect(lnStunden(ZU_TUN[3], jeSid)).toBeNull();
+  });
+
+  it("AN : R (deux Schichten) puis Q, puis les inconnues dans l'ordre d'hier (P, S) ; AUS ou plan non lu : la liste d'hier", () => {
+    expect(lnNachStunden(ZU_TUN, weeks, true).map((d) => d.id)).toEqual(["R", "Q", "P", "S"]);
+    expect(lnNachStunden(ZU_TUN, weeks, false)).toBe(ZU_TUN);
+    expect(lnNachStunden(ZU_TUN, weeks)).toBe(ZU_TUN);
+    expect(lnNachStunden(ZU_TUN, undefined, true)).toBe(ZU_TUN);
+  });
+
+  it("monté sur des lignes existantes de LnPostfach, même nombre de lignes ; registre", () => {
+    aufBestehenderZeile(LN, 'import { lnNachStunden } from "../../zwillingRegler/verhalten/listenNachStunden.js";');
+    // la l. 954 de la base ne portait que « ? zuTun.map(…) » : on prouve que c'est CETTE ligne qui est enveloppée, au même rang
+    const jetzt = lies(LN).split("\n"), basis = execFileSync("git", ["show", `54a96c400a:${LN}`], { encoding: "utf8", maxBuffer: 1 << 26 }).split("\n");
+    const i = jetzt.findIndex((l) => l.includes("? lnNachStunden(zuTun, data && data.weeks).map((d) => Zeile(d, null))"));
+    expect(i).toBeGreaterThan(0);
+    expect(basis[i].replace("? zuTun.map((d) => Zeile(d, null))", "? lnNachStunden(zuTun, data && data.weeks).map((d) => Zeile(d, null))")).toBe(jetzt[i]);
+    expect(lies(LN).split("\n").length).toBe(basisZeilen(LN));
+    expect(VERHALTEN.listen_nach_stunden.montiert).toContain(LN);
   });
 });
