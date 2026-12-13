@@ -11,6 +11,7 @@ import { tt } from "../../../i18n.js";
 import { STUFEN, refusText } from "../etape7/stand.js";
 import { Held, Teil, Marke, Leer, Skelett, Filter, Suche } from "../premium/leitstandBausteine.jsx";
 import { ReglerHuelle } from "./ZielePremium.jsx";
+import { useNetzStufen, NETZ_TEXT, QUELLE_TEXT } from "../leitstand/NetzStufe.jsx";   // fix2 : une seule échelle (zwilling:leitstand_voll_1213 ; AUS : null)
 import { naechsteStufe, stufenVerteilung } from "./modell.js";
 
 const SEITE = 30;
@@ -44,6 +45,7 @@ export default function AutonomiePremium({ P, melden, start = null }) {
   const [filter, setFilter] = useState("alle");
   const [anzahl, setAnzahl] = useState(SEITE);
   const [laeuft, setLaeuft] = useState(null);
+  const netz = useNetzStufen();
   const holen = useCallback(async () => setD(await P.autonomieLesen()), [P]);
   useEffect(() => {
     if (start || !P || typeof P.autonomieLesen !== "function") return undefined;
@@ -99,6 +101,7 @@ export default function AutonomiePremium({ P, melden, start = null }) {
                     <div className="zr-auto-meta">
                       <Marke ton="info">{tt("Stufe")} {z.stufe} · {tt(STUFEN[z.stufe - 1].name)}</Marke>
                       {z.grenze < 4 ? <Marke ton="warn">{tt("Obergrenze")} {z.grenze}</Marke> : null}
+                      {netz && netz[z.id] ? <Marke data-netz={netz[z.id].netz == null ? "" : String(netz[z.id].netz)}>{tt("Gilt")}: {tt("Stufe")} {netz[z.id].stufe} · {tt(QUELLE_TEXT[netz[z.id].quelle] || netz[z.id].quelle)}{netz[z.id].netz != null ? ` · ${tt("Netz")} „${tt(NETZ_TEXT[netz[z.id].netz] || "")}“` : ""}</Marke> : null}
                       <span>{z.m}{z.b ? ` · ${z.b}` : ""}</span>
                     </div>
                   </div>

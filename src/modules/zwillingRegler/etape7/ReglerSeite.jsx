@@ -22,9 +22,9 @@ import { tt } from "../../../i18n.js";
 import { BUERO_PROFILE } from "../stand.js";
 import { profilName } from "../components/VerteilungRegler.jsx";
 import { reglerPorten, refusText, STUFEN, rejeuText, reglerAn } from "./stand.js";
-import ReglerMatrixZiele from "../conceptReste/ReglerMatrixZiele.jsx"; import { conceptResteAn } from "../conceptReste/schalter.js"; import { Titulare, Dossier, ReglerBreit } from "../conceptReste/ReglerReste.jsx";   // Z1 C16 (13.12) : zwilling:concept_reste_1213 — AUS : rien
+import ReglerMatrixZiele from "../conceptReste/ReglerMatrixZiele.jsx"; import { conceptResteAn } from "../conceptReste/schalter.js"; import { Titulare, DossierWahl, ReglerBreit } from "../conceptReste/ReglerReste.jsx";   // Z1 C16 (13.12) : zwilling:concept_reste_1213 — AUS : rien
 import KettenZiele from "./KettenZiele.jsx";   // Z1 (13.12) : les objectifs de la chaîne de l'heure (étape 3) ; sa clé éteinte : null
-import { Wahl, ZielePremium, SzenarienPremium, AutonomiePremium, UebersichtPremium, VerlaufPremium, LadenPremium, LadenHeute, FehlerPremium, FehlerHeute } from "../reglerPremium/index.jsx";   // HOTFIX 3 (13.12) : zwilling:regler_premium_1213 (AUS : les onglets d'aujourd'hui)
+import { Wahl, ZielePremium, SzenarienPremium, AutonomiePremium, UebersichtPremium, VerlaufPremium, GliederPremium, FristenPremium, VergleichPremium, LadenPremium, LadenHeute, FehlerPremium, FehlerHeute } from "../reglerPremium/index.jsx";   // HOTFIX 3 (13.12) : zwilling:regler_premium_1213 (AUS : les onglets d'aujourd'hui)
 
 export const RG_TITEL = "Regler & Simulation";
 export const RG_SATZ = "Ein Ziel, alle Stellschrauben — vorher auf den letzten vier Wochen durchgespielt.";
@@ -198,8 +198,8 @@ export function ReglerPanel({ porten = null, schliessen = () => {}, start = null
           {ok && tab === "szenarien" ? <Wahl p={SzenarienPremium} a={Szenarien} daten={daten} P={P} melden={melden} neu={laden} /> : null}
           {ok && tab === "autonomie" ? <Wahl p={AutonomiePremium} a={Autonomie} P={P} melden={melden} start={autonomieStart} /> : null}
           {ok && tab === "uebersicht" ? <Wahl p={UebersichtPremium} a={Uebersicht} daten={daten} /> : null}
-          {ok && tab === "verlauf" ? (conceptResteAn() ? <Dossier ersatz={daten.verlauf || []} /> : <Wahl p={VerlaufPremium} a={Verlauf} liste={daten.verlauf || []} ziele={daten.ziele || []} heute={daten.tag || null} />) : null}
-          {ok && tab === "glieder" && leitstandAn() ? <GliederTab daten={daten} zuFrist={(f) => { setFristStart(f); setTab(fristenWirkenAn() ? "fristen" : "glieder"); }} /> : null}{ok && tab === "fristen" && fristenWirkenAn() ? <FristenTab key={fristStart ? `${fristStart.art}:${fristStart.element}` : "f"} daten={daten} P={P} melden={melden} neu={laden} start={fristStart} /> : null}{ok && tab === "vergleich" && leitstandAn() ? <VergleichTab daten={daten} P={P} /> : null}
+          {ok && tab === "verlauf" ? (conceptResteAn() ? <DossierWahl ersatz={daten.verlauf || []} ziele={daten.ziele || []} heute={daten.tag || null} /> : <Wahl p={VerlaufPremium} a={Verlauf} liste={daten.verlauf || []} ziele={daten.ziele || []} heute={daten.tag || null} />) : null}
+          {ok && tab === "glieder" && leitstandAn() ? <Wahl p={GliederPremium} a={GliederTab} daten={daten} zuFrist={(f) => { setFristStart(f); setTab(fristenWirkenAn() ? "fristen" : "glieder"); }} /> : null}{ok && tab === "fristen" && fristenWirkenAn() ? <Wahl p={FristenPremium} a={FristenTab} key={fristStart ? `${fristStart.art}:${fristStart.element}` : "f"} daten={daten} P={P} melden={melden} neu={laden} start={fristStart} /> : null}{ok && tab === "vergleich" && leitstandAn() ? <Wahl p={VergleichPremium} a={VergleichTab} daten={daten} P={P} /> : null}
         </div>
       </div>
     </div>

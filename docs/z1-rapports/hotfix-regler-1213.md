@@ -77,6 +77,40 @@ Périmètre : `src/modules/zwillingRegler` (tout, dont mes 16 cas), `src/__tests
   `etape4/ProfilRegelkreis.jsx` et `etape5/ZwillingModulBand.jsx` — fichiers de D1 / HF1, pas les miens ; je n'ai pas
   tranché à leur place. Sur mes fichiers, seule la ligne de `design.klassen-existieren.test.js` est à combiner.
 
+## Suite (13.12, après le message de Z1) — les 8 onglets, le kit commun Zp, le moniteur 2560 × 1080
+- **Kit commun D1** : `premium/stil.js` (feuille `zp-*`) et `premium/Teile.jsx` repris tels quels de
+  `z1/d1-premium-zwilling-1213` (mêmes blobs : aucun conflit à la fusion de D1). Chaque écran premium du Regler est
+  enveloppé dans `<Zp>` (cadre `ReglerHuelle`, chargement, échec) ; réutilisés : `ZpKette`, `ZpStatus`, `ZpErst`, `ZpAktion`.
+  Défaut relevé dans le kit D1 (`premium/stil.js` l. 66-68, règle tronquée : chaque valeur de `ZpKette` en rouge) —
+  corrigé **chez moi seulement** sous `.zpl`, fichier de D1 non touché ; **à corriger par D1**.
+- **Trois onglets de fix2 en premium** (une ligne `Wahl` chacun dans `ReglerSeite.jsx`, AUS = l'onglet de fix2 à l'octet) :
+  - **Glieder** : le maillon qui freine (goulot parmi les maillons MESURÉS seulement : « Bestätigt », −7 Pkt.), « Jetzt
+    zuerst » (son levier le plus fort → Fristen), la chaîne d'un coup d'œil (`ZpKette`), chaque maillon Ist / Soll
+    (source) / Erreichbar, tendance, Stellschrauben avec la valeur en vigueur et les maillons touchés ; Freigegeben /
+    Bilanz « nicht gemessen », jamais 0 % ; sans historique : un état vide, pas six « nicht gemessen ».
+  - **Fristen** : « 2 von 11 eingestellt », les réglées d'abord, filtre segmenté par sorte, formulaire à côté (boutons
+    segmentés, bouton gelé qui dit pourquoi), « Ziel » plus jamais répété ; 2 colonnes à 1920, 3 à 2560.
+  - **Vergleich** : A | B côte à côte, « Beide durchspielen », verdict en une phrase et chiffre fort (0 : 3), chaque
+    mesure Heute | A | B avec l'écart et « besser » ; état vide élégant avant le calcul.
+- **Selbstständigkeit** reprend l'échelle unique du Netz de fix2 (`useNetzStufen` : « Gilt: Stufe n · von der Leitung · Netz … »).
+- **Moniteur** : à 2560 × 1080 et 1920 × 1080 l'essentiel de Glieder, Fristen, Vergleich tient dans 1080 px (deux colonnes) ;
+  1440 et 390 relus ; clair et sombre.
+- Fichiers neufs : `reglerPremium/GliederPremium.jsx`, `FristenPremium.jsx`, `VergleichPremium.jsx`, `modellVoll.js` ;
+  banc `__tests__/hotfix-regler-1213-voll.test.jsx` (9 cas) ; monde : `leitstand()`, `FRISTEN`, `planWochen()`.
+- Commits : `fc762f4713` (code), `6de0672628` / `528e6ee9a1` (Fristen compact + captures), + ce rapport.
+- **Captures** (`captures-hotfix-regler-1213/`) : AVANT / APRÈS des 8 onglets + détail d'objectif, 2560 / 1920 / 1440 /
+  390, clair / sombre, + vide Glieder ; relues ; **aucun débordement** mesuré. Défauts trouvés et corrigés à la relecture :
+  colonne gauche vide à 2560 (Glieder), « Leistungsnachweis-e » coupé à 390, « nicht gemessen » ×3 par ligne, filtre
+  écrasé en colonne, titres comprimés, « Ziel » en double, page plus haute que 1080 (Fristen), « 100 » vs « 100 SI »
+  dans la scène, colonne vide avant le calcul (Vergleich), « heute » répété sous la colonne Heute.
+- **Bancs** : `hotfix-regler-1213-voll` 9/9 et `hotfix-regler-1213` 16/16 (UTC et Berlin) ; périmètre zwillingRegler +
+  design + n301 : UTC 404/409 → après corrections design 546/550 en **Europe/Berlin** (52 fichiers). Rouges, tous
+  hérités : `concept-reste-1213-aus` ×3 (mêmes rouges sur le commit poussé avant ce travail, vérifié dans un worktree) ;
+  `design.schrift-einheitlich` : tailles 11/12/24/28 px dans `leitstand/Leitstand.jsx`, `ReglerVoll.jsx`,
+  `ProfilZieleVoll.jsx`, `components/VerteilungRegler.jsx` (fichiers de fix2, arrivés par la fusion) — pas les miens.
+- Bancs : le contrôle « jetons de la maison » de mon banc ne lit plus que MES pièces de `premium/` (le kit D1 a ses bancs) ;
+  la feuille `premium/stil.js` déclarée dans `design.klassen-existieren` (comme chez D1).
+
 ## Reste
 - `concept-reste-1213-aus` : 3 rouges hérités (bande + Kette d'avant HF1 / fusion), à signaler à HF1 / C-reste.
 - Szenarien « effet en heures » : le simulateur serveur (`zwilling_szenario_vorschau`) ne compte que des lignes et des

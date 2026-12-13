@@ -10,7 +10,9 @@
 import { useEffect, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
-import { useTitulare, dossierLesen, STOERUNGEN, stoerungMelden } from "./reglerReste.js";
+import { useTitulare, dossierLesen, STOERUNGEN, stoerungMelden, dossierAlsVerlauf } from "./reglerReste.js";
+import { Wahl, VerlaufPremium } from "../reglerPremium/index.jsx";
+import ReglerMatrixZiele from "./ReglerMatrixZiele.jsx";
 
 const profilText = (p) => tt(DROLE_LABEL[p] || p || "");
 const zeit = (iso) => { try { return new Date(iso).toLocaleString("de-DE", { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }); } catch { return ""; } };
@@ -49,6 +51,15 @@ const CSS = `
 .zrr-antwort{flex:1 1 100%;margin:0;font-size:var(--fs-md);font-weight:600}
 .zrr-antwort[data-ton=ok]{color:var(--st-ok)}.zrr-antwort[data-ton=fehler]{color:var(--st-gefahr)}
 @media(pointer:coarse){.zrr-st .zrr-k{min-height:44px}}
+.zrr-ziele{display:flex;flex-direction:column;gap:var(--tbd-s3);min-width:0;container-type:inline-size;container-name:zrz}
+.zrr-ziele h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px var(--tbd-s3);margin:0;font-size:var(--tbd-t-lg);font-weight:750;color:var(--tbd-ink)}
+.zrr-ziele h3 small{font-size:var(--tbd-t-xs);font-weight:500;color:var(--tbd-muted)}
+.zrr-ziele ul{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--tbd-s3);margin:0;padding:0;list-style:none}
+@container zrz (min-width:700px){.zrr-ziele ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container zrz (min-width:1100px){.zrr-ziele ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container zrz (min-width:1600px){.zrr-ziele ul{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.zrr-ziele li{display:flex;flex-direction:column;gap:6px;min-width:0;padding:var(--tbd-s3) var(--tbd-s4);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-l);background:var(--tbd-card)}
+.zrr-ziele li>b{font-size:var(--tbd-t-md);font-weight:700;color:var(--tbd-ink)}
 `;
 
 /** Le grand écran (bureau 2560×1080, 1920×1080) : la page du Regler prend la largeur, la matrice passe à 4 puis 5 colonnes. */
@@ -92,8 +103,10 @@ const zielText = (z) => { const m = /^glied:(\d)$/.exec(String(z || "")); return
 
 /** R6 : le Dossier — chaque décision du régulateur. `ersatz` : la liste d'hier (Regler seul), gardée si la lecture tombe. */
 export function Dossier({ ersatz = [], start = undefined, lesen = dossierLesen }) {
-  const [d, setD] = useState(start === undefined ? null : start);
-  useEffect(() => { if (start !== undefined) return undefined; let aus = false; lesen().then((x) => { if (!aus) setD(x); }); return () => { aus = true; }; }, [start, lesen]);
+  const [eigen, setD] = useState(null);
+  const gegeben = start !== undefined;   // null : la lecture du parent est en cours
+  useEffect(() => { if (gegeben) return undefined; let aus = false; lesen().then((x) => { if (!aus) setD(x); }); return () => { aus = true; }; }, [gegeben, lesen]);
+  const d = gegeben ? start : eigen;
   const gefallen = d && d.fehler;
   const liste = d && !gefallen ? d.eintraege : (ersatz || []).map((h) => ({ ...h, quelle: "regler" }));
   return (
@@ -101,7 +114,7 @@ export function Dossier({ ersatz = [], start = undefined, lesen = dossierLesen }
       <style>{CSS}</style>
       <p className="zrr-hinweis">{tt("Das Dossier: jede Entscheidung des Reglers — Fristen, Soll, Selbstständigkeit, Szenarien und das Soll der Kette der Stunde. Wer, wann, vorher, nachher. Nichts wird gelöscht.")}</p>
       {gefallen ? <p className="zrr-warn" role="status">{tt("Das Soll der Kette konnte nicht gelesen werden — hier steht nur der Regler.")}</p> : null}
-      {d == null && start === undefined ? <p className="zrr-leer" role="status">{tt("Dossier wird gelesen …")}</p>
+      {d == null ? <p className="zrr-leer" role="status">{tt("Dossier wird gelesen …")}</p>
         : liste.length ? (
           <ul className="zrr-liste" aria-label={tt("Dossier")}>
             {liste.map((h, i) => (
@@ -115,6 +128,32 @@ export function Dossier({ ersatz = [], start = undefined, lesen = dossierLesen }
           </ul>
         ) : <p className="zrr-leer">{tt("Noch keine Entscheidung. Jede Änderung erscheint hier — wer, wann, vorher, nachher.")}</p>}
     </div></div>
+  );
+}
+
+/**
+ * R6 avec le Regler premium (zwilling:regler_premium_1213) : la chronologie premium reçoit le Dossier entier (Regler + Soll
+ * de la chaîne, mis dans sa forme) — ses jours, ses filtres, ses mots restent ; rien n'est montré deux fois.
+ * Sans le premium : le Dossier de ce fichier. Lecture tombée : la liste d'hier du Regler.
+ */
+export function DossierWahl({ ersatz = [], ziele = [], heute = null, start = undefined, lesen = dossierLesen }) {
+  const [d, setD] = useState(start === undefined ? null : start);
+  useEffect(() => { if (start !== undefined) return undefined; let aus = false; lesen().then((x) => { if (!aus) setD(x); }); return () => { aus = true; }; }, [start, lesen]);
+  const liste = d && !d.fehler ? dossierAlsVerlauf(d.eintraege) : ersatz;
+  return <Wahl p={VerlaufPremium} a={Dossier} liste={liste} ziele={ziele} heute={heute} ersatz={ersatz} start={d} />;
+}
+
+/** Les objectifs de chaque profil (ch. 11) sous le tableau premium de la Übersicht — la matrice d'hier les avait par carte. */
+export function ZieleJeProfil({ profile = [] }) {
+  if (!profile.length) return null;
+  return (
+    <section className="zrr-ziele" aria-label={tt("Ziele je Profil")} data-anker="zwilling.regler.ziele-je-profil">
+      <style>{CSS}</style>
+      <h3>{tt("Ziele je Profil")}<small>{tt("Startwerte Kap. 11, solange nichts festgelegt ist")}</small></h3>
+      <ul>
+        {profile.map((p) => <li key={p}><b>{profilText(p)}</b><ReglerMatrixZiele profil={p} /></li>)}
+      </ul>
+    </section>
   );
 }
 
