@@ -9,6 +9,7 @@
 //  Une source non lue est « nicht gemessen », jamais zéro.
 // ============================================================
 import { dayDate, isoDay, isoWeek } from "../../../lib/dates.js";
+import { euro } from "../../../lib/format.js";
 
 export const NICHT_GEMESSEN = "nicht_gemessen";
 
@@ -71,7 +72,7 @@ export function machbarkeitKachel(w) {
 export function kraftstoffKachel(w) {
   if (!w.gemessen) return { wert: "–", fuss: "nicht gemessen", ton: "grau" };
   if (!w.fahrten) return { wert: "0 km", fuss: "keine Fahrt im Plan", ton: "ok" };
-  const eur = w.eur != null && !w.preisFehlt ? `${zahl(w.eur, 0)} €` : null;
+  const eur = w.eur != null && !w.preisFehlt ? euro(w.eur) : null;
   const teile = [`${zahl(w.km, 0)} km`];
   if (w.liter != null) teile.push(`${zahl(w.liter, 0)} l`);
   const rest = w.preisFehlt ? "Preis fehlt" : w.offen ? `${w.offen} ohne Betrag` : w.geschaetzt ? `${w.geschaetzt} geschätzt` : `${w.fahrten} Fahrten`;

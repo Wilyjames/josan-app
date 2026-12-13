@@ -322,7 +322,7 @@ describe("⑦ O2 — le Vorausblick donne la Machbarkeit et la Wochenprognose Kr
     expect(k.wochen[0]).toMatchObject({ kw: 51, fahrten: 4, km: 320.4, eur: 41.2, preisFehlt: false });
     const n = (x) => x.replace(/ /g, " ");
     const t = O.kraftstoffKachel(k.wochen[0]);
-    expect([n(t.wert), n(t.fuss), t.ton]).toEqual(["41 €", "320 km · 25 l · 1 geschätzt", "ok"]);
+    expect([n(t.wert), n(t.fuss), t.ton]).toEqual(["41,20 €", "320 km · 25 l · 1 geschätzt", "ok"]);
     expect(O.kraftstoffKachel(k.wochen[1])).toMatchObject({ wert: "0 km", fuss: "keine Fahrt im Plan" });
     const ohnePreis = O.kraftstoffJeKw({ wochen, sd: { mitarbeiter: [] }, basis: { matrix: {} }, prognose });
     expect(O.kraftstoffKachel(ohnePreis.wochen[0]).fuss).toContain("Preis fehlt");
