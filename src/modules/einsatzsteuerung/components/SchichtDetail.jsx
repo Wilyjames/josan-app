@@ -69,7 +69,7 @@ import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
 // part parce qu'il a sa propre densite : le melanger a ce fichier aurait rendu
 // les deux illisibles.
 import NachweisPanel from "./NachweisPanel.jsx"; import SchichtProjektierung from "../../projektierung/components/SchichtProjektierung.jsx"; import { verlaufAkteur } from "../../../lib/verlauf.js";
-import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx"; import { neueTechnischeId } from "../../../lib/elementSid.js";   // LOT C (11.11.2026) : « h » + Date.now() se calculait pareil sur deux appareils
+import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx"; import { neueTechnischeId } from "../../../lib/elementSid.js"; import ImpaktVorschau from "../../zwillingRegler/etape5/ImpaktVorschau.jsx";   // LOT C (11.11.2026) : « h » + Date.now() se calculait pareil sur deux appareils
 import {
   KONTAKT_ARTEN, HINWEIS_KATEGORIEN, EIGENTUM_WERT,
   EINWEISUNG_LABEL, KONTAKT_LABEL, KATEGORIE_LABEL, EIGENTUM_LABEL,
@@ -575,7 +575,7 @@ export default function SchichtDetail({
               </button>
             ))}
           </div>
-        )}
+        )}{!lesen && <ImpaktVorschau geste="einweisung" daten={{ einweisung, schicht: { baustelle: baustelleKey, datum, von, bis } }} />}
       </div>
 
       {/* ---------------- ART DER ARBEIT · SIPLA · UNTERLAGEN ---------------- */}

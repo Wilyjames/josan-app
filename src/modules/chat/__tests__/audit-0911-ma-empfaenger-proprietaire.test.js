@@ -40,7 +40,7 @@ describe("③ · les destinataires des demandes MA (Proprietaire 09.11.2026)", (
     expect(src).toContain("krankEmpfaengerText()");
     const app = readFileSync(join(process.cwd(), "src/legacy/App.jsx"), "utf8");
     expect(app).not.toContain("Geht direkt an die Verwaltung.");
-    expect(app).toContain('tt(antragZiel("krank").kommtAn)');
+    expect(app).toContain("tt(krankEmpfaengerText())");   // J2 13.12 (décision Z1, Z1ANTRAGMODAL) : la modale nomme les profils que la cloche atteint
   });
   it("④ les autres demandes ne changent pas", () => {
     expect(einreichenEmpfaenger("urlaub")).toEqual(["verwaltung"]);
