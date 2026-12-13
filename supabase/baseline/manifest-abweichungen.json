@@ -4530,6 +4530,27 @@
       "trigger:zwilling_regler_soll.trg_99_zwilling_echtzeit",
       "trigger:zwilling_soll.trg_99_zwilling_echtzeit",
       "trigger:zwilling_vertretung.trg_99_zwilling_echtzeit"
+    ],
+    "20261213736100": [
+      "constraint:zwilling_profilziel_soll.zwilling_profilziel_soll_pkey",
+      "constraint:zwilling_profilziel_soll.zwilling_profilziel_soll_profil_check",
+      "constraint:zwilling_profilziel_soll.zwilling_profilziel_soll_wert_check",
+      "constraint:zwilling_profilziel_soll.zwilling_profilziel_soll_ziel_check",
+      "funktion:zwilling_profilziel_soll_lesen()",
+      "funktion:zwilling_profilziel_soll_setzen(p_profil text, p_ziel text, p_wert integer)",
+      "index:zwilling_profilziel_soll_pkey",
+      "koerper:zwilling_profilziel_soll_lesen()",
+      "koerper:zwilling_profilziel_soll_setzen(p_profil text, p_ziel text, p_wert integer)",
+      "recht:zwilling_profilziel_soll anon",
+      "recht:zwilling_profilziel_soll authenticated",
+      "recht:zwilling_profilziel_soll service_role",
+      "spalte:zwilling_profilziel_soll.aktiv",
+      "spalte:zwilling_profilziel_soll.geaendert_am",
+      "spalte:zwilling_profilziel_soll.geaendert_von",
+      "spalte:zwilling_profilziel_soll.profil",
+      "spalte:zwilling_profilziel_soll.wert",
+      "spalte:zwilling_profilziel_soll.ziel",
+      "tabelle:zwilling_profilziel_soll"
     ]
   },
   "jamais": {
