@@ -6,11 +6,11 @@ réelle touchée. Paie : rien touché. Clés interdites : jamais allumées, mêm
 
 ## En bref
 
-- **238 fonctions réseau EXÉCUTÉES** sur PGlite (toutes les migrations, droits de production), pour **20 comptes**
+- **241 fonctions réseau EXÉCUTÉES** (238 + les 3 du Relais) sur PGlite (toutes les migrations, droits de production), pour **20 comptes**
   (15 profils Büro, 2 Mitarbeiter, un compte désactivé, un compte sans profil, anon) et **4 jeux d'entrées** (nul, vide,
-  hors bornes, extrêmes), toutes les clés lues par les migrations allumées sauf les clés interdites : **18 326 appels**.
+  hors bornes, extrêmes), toutes les clés lues par les migrations allumées sauf les clés interdites : **18 557 appels**.
 - Avant : **80 appels sortaient une erreur SQL brute**, dans 4 fonctions. Après la migration `20261213600100` :
-  **0**. Aucun appel au-delà de 1,2 s (borne 8 s). Anon refusé partout. Aucun compte désactivé / sans profil /
+  **0**. Aucun appel au-delà de 1 s (borne 8 s). Anon refusé partout. Aucun compte désactivé / sans profil /
   Mitarbeiter n'obtient de résultat d'une fonction Netz qui écrit.
 - **Les 40 tâches planifiées** (cron) jouées sur PGlite, clés éteintes puis allumées : aucune erreur, chacune < 8 s.
 - **Côté client, 9 écrans ou chemins** montraient un échec comme « 0 », « Alles erledigt », « Keine … » ou un panneau
@@ -22,7 +22,7 @@ réelle touchée. Paie : rien touché. Clés interdites : jamais allumées, mêm
 
 ## 1. Inventaire des fonctions Netz
 
-### 1.1 Serveur (238 fonctions que `authenticated` peut appeler)
+### 1.1 Serveur (241 fonctions que `authenticated` peut appeler)
 
 « Qui » est **mesuré** : le compte a passé la garde (résultat, ou rejet de validation nommé 22023 / 55000 / PT409 avec
 des entrées génériques). « personne » = aucun compte ne passe sans données réelles (clé de stockage existante, Ablauf,
@@ -41,7 +41,7 @@ existants du module. La matrice complète par compte est produite par le banc (`
 | `zwilling_*` (fakten, ereignis, katalog, regler, soll, szenario, autonomie, verteilung, vertretung, meine_ablaeufe, ablauf_kontrolle) | 26 | la file serveur du Zwilling et ses réglages | 15 Büro (« Nur für das Büro » pour MA/inactif/sans profil) ; réglages : GF + Administrator |
 | `josan_*` | 7 | mémoire de l'assistant (Verlauf, Favoriten, Wachen), avis « hilfreich » | le titulaire du compte (clé `josan.gedaechtnis` / `josan.lernen`) |
 | `kv_zeilen_*`, `app_state_eigen_*` | 39 | lecture/écriture par ligne et « en part » du stockage partagé | tous les comptes connectés, chaque clé selon sa règle de part (sans part : 42501 nommé) |
-| `smart_relais_*` (stellen, beantworten, lage) | 3 | le Relais (« Staffelstab ») : la question relayée rangée côté serveur jusqu'à la réponse ; la Lage du profil cible | RESULTAT_RELAIS |
+| `smart_relais_*` (stellen, beantworten, lage) | 3 | le Relais (« Staffelstab ») : la question relayée rangée côté serveur jusqu'à la réponse ; la Lage du profil cible | poser / répondre : 15 Büro + MA (sans texte : 22023 « Antwort fehlt », id inconnu : « Unbekannter Relais ») ; lire la Lage : tous les comptes connectés |
 | `push_*` | 7 | abonnement push, essai, couverture | comptes actifs (service inconnu : 22023 nommé) |
 
 Fonctions appelées seulement par le cron (non exécutables par `authenticated`) et jouées par le banc ④ :
@@ -69,10 +69,11 @@ tâches du dépôt (fuhrpark, material, l1/l2/l3, ln, sicherung, aufbewahrung…
 
 | # | défaut (trouvé par) | correction (fichier:ligne) | sha |
 |---|---|---|---|
-| S1 | `app_state_eigen_id(p_e, '{}')` → 22023 « cannot extract elements from an object » (balayage, 19 comptes) | `supabase/migrations/20261213600100_n1_netz_eingaben_klar.sql:28-42` (spécification non-liste = défaut `[["id"]]`, alternative non-liste sautée ; même rendu pour toute entrée valide) | db1b916619 |
-| S2 | `kv_zeilen_liste_text('')` → 22P02 « invalid input syntax for type json » (57 appels) | même fichier `:45-74` (vide = liste vide ; illisible ou pas une liste = 22023 « kv_zeilen: Liste unlesbar ») | db1b916619 |
-| S3 | `tagesbericht_faden_gelesen` : la Leitung qui nomme un profil inconnu → 23503 (clé étrangère) | même fichier `:77-113` (22023 « Person unbekannt » avant toute écriture) | db1b916619 |
-| S4 | `zwilling_vertretung_setzen(null, …)` → 23502 NOT NULL (`null = any(…)` laissait passer) | même fichier `:116-139` (22023 « Unbekanntes Profil ») — fichier du lot fix3 non touché : redéfinition dans la migration N1, signalée | db1b916619 |
+| S0 | (trouvé en repassant les bancs) `20261213600100` posait les corps même sans la migration d'origine → `dialog-pglite` ⓪ rouge | garde `to_regprocedure(…) is not null` autour de chaque corps (même fichier) | b272afb38d |
+| S1 | `app_state_eigen_id(p_e, '{}')` → 22023 « cannot extract elements from an object » (balayage, 19 comptes) | `supabase/migrations/20261213600100_n1_netz_eingaben_klar.sql:30-50` (spécification non-liste = défaut `[["id"]]`, alternative non-liste sautée ; même rendu pour toute entrée valide) | db1b916619 |
+| S2 | `kv_zeilen_liste_text('')` → 22P02 « invalid input syntax for type json » (57 appels) | même fichier `:53-88` (vide = liste vide ; illisible ou pas une liste = 22023 « kv_zeilen: Liste unlesbar ») | db1b916619 |
+| S3 | `tagesbericht_faden_gelesen` : la Leitung qui nomme un profil inconnu → 23503 (clé étrangère) | même fichier `:91-133` (22023 « Person unbekannt » avant toute écriture) | db1b916619 |
+| S4 | `zwilling_vertretung_setzen(null, …)` → 23502 NOT NULL (`null = any(…)` laissait passer) | même fichier `:136-165` (22023 « Unbekanntes Profil ») — fichier du lot fix3 non touché : redéfinition dans la migration N1, signalée | db1b916619 |
 | C1 | 22023 `tagesbericht_auftraege_lesen` (5 le 01.12) : le client envoyait un jour hors de [heute − 60 ; heute + 7] | `src/modules/tagesbericht/auftragDienst.js:16-27` (fenêtre, jour de Berlin) et `:53` (aucun appel hors fenêtre) | d17b0974d5 |
 | C2 | todos illisibles → état des Aufträge deviné en silence (`catch { todos = [] }`) | `auftragDienst.js:53-61` (`aufgabenGelesen`), affiché `AuftraegeBlock.jsx:64`, `AuftraegeLeitung.jsx:139` | d17b0974d5 |
 | C3 | `NetzLeitstand` : une panne (ou « Neu laden » en panne) faisait disparaître le panneau | `src/modules/tagesbericht/components/NetzLeitstand.jsx:19-45` (55000/42501 : rien ; panne : « nicht gelesen » + Erneut laden ; la dernière lecture reste) | d17b0974d5 |
@@ -107,12 +108,12 @@ Résultats (exécutés) :
 
 | lot de bancs | UTC | Europe/Berlin |
 |---|---|---|
-| balayage (5 tests, 18 326 appels) | 5/5 ✓ (274 s) | 5/5 ✓ (270 s) |
-| balayage AVANT la migration (même harnais) | 80 appels bruts (4 fonctions) | — |
-| mes 8 autres bancs (33 tests) | 33/33 ✓ | RESULTAT_BERLIN_MEINE |
-| bancs qui citent les fichiers client touchés (126 fichiers) | 126 fichiers, 2 357/2 357 ✓ | RESULTAT_BERLIN_ZIT |
-| bancs PGlite qui citent les 4 fonctions SQL touchées + échantillon app_state_eigen / kv_zeilen (15 fichiers) | RESULTAT_UTC_PG | RESULTAT_BERLIN_PG |
-| bancs migrations (selbstnennung, wortlaut-477, drei-entscheidungen) | 54/54 ✓ | — |
+| balayage (5 tests, 18 557 appels, 241 fonctions) | 5/5 ✓ (270 s) | 5/5 ✓ (275 s) |
+| balayage AVANT la migration (même harnais, 238 fonctions) | 80 appels bruts (4 fonctions) | — |
+| mes 8 autres bancs (33 tests) | 33/33 ✓ | 33/33 ✓ |
+| bancs qui citent les fichiers client touchés (126 fichiers) | 126 fichiers, 2 357/2 357 ✓ | 126 fichiers, 2 357/2 357 ✓ |
+| bancs PGlite qui citent les 4 fonctions SQL touchées + échantillon app_state_eigen / kv_zeilen + mes 2 PGlite + 3 bancs migrations (20 fichiers) | 394/394 ✓ | 394/394 ✓ |
+| (premier passage : `dialog-pglite` rouge, 34 tests — la migration recréait `tagesbericht_faden_gelesen` dans un monde rejoué SANS la migration du dialogue ; corrigé par une garde d'existence, b272afb38d) | ✓ après | ✓ après |
 | familles touchées en cours de travail : Cockpit 854, Mein Zwilling 904, cloche 1 078, tagesbericht touchés 968, WochenVorrat/OffenePunkte 78 | ✓ | — |
 
 ## 4. Ce qui reste
