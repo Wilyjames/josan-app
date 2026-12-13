@@ -16,3 +16,15 @@ pas : là, il n'y a qu'un lieu, qui vaut vraiment pour tous.
 
 **Code** : `src/modules/zwillingRegler/r36/klassement.js`. **Banc** : `d-konzept-zeilen.test.jsx` (203).
 **Retour** : `read_from` sans la clé.
+
+**Suite (13.12, raccordements 3 et 7 : Erfahrung dans le brouillon, même clé)** : une leçon d'Erfahrung qui vaut pour le
+chantier d'une ligne pèse 2, au plus 2 leçons ; le lieu mesuré pèse 3, un effet propre à la personne 10. Le client est
+lu dans le plan de la semaine (`kundeAusWochen`), la fonction est celle du poste. Le juge est celui d'Erfahrung
+(`lehrenFuer` via `r36/gedaechtnis.js#lehrenNebenan`).
+- La raison cite la leçon : « · Aus der Erfahrung: … », raccourcie à 90 signes sur un espace.
+- Magasin pas encore lu ou muet, client inconnu, leçon d'un autre client ou close : rien ne pèse, rien n'est supposé.
+- Une leçon ne décide rien : elle met la ligne plus loin pour qu'on la regarde.
+- Lecture : `useLehrenFuerRang` (`r36/LehrenNebenan.jsx`, `lehrenRepository.liste` seulement), appelée par
+  `PlanungsPanel.jsx` (une ligne modifiée et une ligne d'import, nombre de lignes constant).
+- AUS : aucune lecture, le rang et la raison d'hier à l'identique.
+- Banc : `src/__tests__/n4-modules-1213/g-erfahrung-rang.test.jsx`.
