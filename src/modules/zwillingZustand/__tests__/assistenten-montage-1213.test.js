@@ -36,10 +36,17 @@ describe("l. 190 · les points de montage des assistants", () => {
     expect(new Set(namen).size).toBe(namen.length);
     for (const n of namen) expect(n).toMatch(/^[a-z0-9_]{2,60}$/);
   });
-  it("③ Lohn-Prüfassistent : prêt, sans appelant (paie intouchable) — limite nommée", () => {
+  // Z1 13.12 : exception ÉTROITE pour la ligne 155 (ordre de la propriétaire, ca125fb7a6) — un seul appelant permis,
+  // le pont lohnPruefung.js, qui ne lit que les points déjà affichés et n'importe AUCUN calcul de paie (témoins ci-dessous).
+  it("③ Lohn-Prüfassistent : un seul appelant, le pont de la ligne 155, sans aucun calcul de paie — limite nommée", () => {
     expect(readFileSync("src/modules/zwillingZustand/assistenten.js", "utf8")).toMatch(/export function lohnPruefKonstate\(/);
     const treffer = execFileSync("git", ["grep", "-l", "lohnPruefKonstate", "--", "src"], { encoding: "utf8" }).split("\n").filter(Boolean)
       .filter((f) => !/__tests__\//.test(f) && f !== "src/modules/zwillingZustand/assistenten.js");
-    expect(treffer).toEqual([]);
+    expect(treffer).toEqual(["src/modules/zwillingZustand/lohnPruefung.js"]);
+    const bruecke = readFileSync("src/modules/zwillingZustand/lohnPruefung.js", "utf8");
+    const importe = [...bruecke.matchAll(/^import[^;]*from\s+["']([^"']+)["']/gm)].map((m) => m[1]).sort();
+    expect(importe).toEqual(["../../data/backendFlag.js", "../lohn/pruefassistent.js", "./assistenten.js", "./kurzHash.js"].sort());
+    expect(bruecke).toMatch(/import \{ PRUEF_URSACHE \} from "\.\.\/lohn\/pruefassistent\.js"/);
+    expect(bruecke).not.toMatch(/lohnsaetze|berechne|lohn\.js|src\/lib\/lohn/i);
   });
 });
