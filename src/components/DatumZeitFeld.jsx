@@ -14,6 +14,8 @@
 //  Tant qu'une moitié manque, la valeur rendue reste vide : l'appelant voit
 //  « pas encore de date », comme avec le champ natif incomplet — et la
 //  moitié manquante se colore en erreur.
+//  Mise en page (N4 premium) : grille de deux colonnes égales, plafonnée à 34rem —
+//  jamais étirée sur un écran de 2560 px, empilée pleine largeur à 390.
 // ============================================================
 import { useState } from "react";
 import DatumFeld from "./DatumFeld.jsx";
@@ -41,12 +43,12 @@ export default function DatumZeitFeld({ value, onChange, min, max, disabled, cla
   const minD = teilen(min).datum || undefined, maxD = teilen(max).datum || undefined;
   return (
     <span className={["datum-zeit-feld", className].filter(Boolean).join(" ")} {...rest}
-      style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center", minWidth: 0, ...(style || {}) }}>
+      style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr))", gap: "var(--sp-2, 8px)", alignItems: "center", minWidth: 0, maxWidth: "min(100%, 34rem)", ...(style || {}) }}>
       <DatumFeld className={feldKlasse} id={id} ref={ref} value={datum} min={minD} max={maxD} disabled={disabled} autoFocus={autoFocus}
-        aria-invalid={ungueltig || ohneDatum || undefined} aria-label={label} style={{ flex: "1 1 150px", minWidth: 0 }}
+        aria-invalid={ungueltig || ohneDatum || undefined} aria-label={label} style={{ width: "100%", minWidth: 0 }}
         onChange={(e) => melden(e.target.value, zeit)} />
-      <ZeitFeld className={feldKlasse} value={zeit} disabled={disabled} aria-invalid={ungueltig} fehler={ohneZeit} aria-label={zeitLabel || tt("Uhrzeit")}
-        style={{ flex: "1 1 110px", minWidth: 0 }}
+      <ZeitFeld className={feldKlasse} value={zeit} disabled={disabled} aria-invalid={ungueltig} fehler={ohneZeit} aria-label={zeitLabel || tt("Uhrzeit")} max={maxD && datum === maxD ? teilen(max).zeit || undefined : undefined} min={minD && datum === minD ? teilen(min).zeit || undefined : undefined}   /* N2 (fusion 13.12) : l'heure bornée le jour de la borne, comme le natif */
+        style={{ width: "100%", minWidth: 0 }}
         onChange={(e) => melden(datum, e.target.value)} />
     </span>
   );

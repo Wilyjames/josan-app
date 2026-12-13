@@ -8,8 +8,10 @@
 import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../../i18n.js";
 import { kontrolleAn } from "../kontrolle.js";
+import { premiumUeberallAn } from "../../premium/schalter.js"; import VorausblickPremium from "../../premium/VorausblickPremium.jsx";   // Z1 D1 (13.12)
 import { abdeckung4Wochen, ablaufGegenPlan, NICHT_GEMESSEN, ZU_WENIG_VERLAUF, lvBisEnde, lvMitSchaetzung, ungewoehnlich, planReihe } from "../vorausblick.js";
 import { schalterAn } from "../../../../data/backendFlag.js";
+import { q2An } from "../../q2/schalter.js"; import { abwesenheitPrognose, abwesenheitKacheln, ABW_HINWEIS } from "../../q2/abwesenheitPrognose.js";   // Z1 · Q2 (13.12) : prévision des absences, clé zwilling:q2_konzept_1213 (AUS : rien de plus)
 
 /** Z1 fix 4 : l'enveloppe LV et l'inhabituel (clé zwilling:alle_sinne_1213 ; AUS : ni lecture ni rendu de plus). */
 export const SINNE_SCHALTER = "zwilling:alle_sinne_1213";
@@ -24,32 +26,32 @@ const QUELLE_TEXT = Object.freeze({ weeks: "Wochenplan", maDokumente: "Dokumente
 const CSS = `
 .z6v{display:flex;flex-direction:column;padding:0;overflow:hidden}
 .z6v .z6v-kopf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding:16px 20px;border-bottom:1px solid var(--linie-weich)}
-.z6v .z6v-kopf h3{display:flex;align-items:center;gap:10px;margin:0;font-size:1rem;font-weight:650;color:var(--tinte)}
+.z6v .z6v-kopf h3{display:flex;align-items:center;gap:10px;margin:0;font-size:var(--fs-lg);font-weight:650;color:var(--tinte)}
 .z6v .z6v-ikon{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:var(--akzent-weich);color:var(--akzent-tx)}
-.z6v .z6v-meta{font-size:.78rem;color:var(--tx-muted)}
+.z6v .z6v-meta{font-size:var(--fs-sm);color:var(--tx-muted)}
 .z6v .z6v-teil{display:flex;flex-direction:column;gap:10px;padding:16px 20px;border-top:1px solid var(--linie-weich);min-width:0}
 .z6v .z6v-teil:first-of-type{border-top:0}
-.z6v .z6v-teil>h4{margin:0;font-size:.8rem;font-weight:650;letter-spacing:.02em;color:var(--tx-body)}
+.z6v .z6v-teil>h4{margin:0;font-size:var(--fs-md);font-weight:650;letter-spacing:.02em;color:var(--tx-body)}
 .z6v .z6v-kw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none}
 @media(min-width:720px){.z6v .z6v-kw{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .z6v .z6v-kachel{display:flex;flex-direction:column;gap:2px;min-width:0;padding:10px 12px;border:1px solid var(--linie-weich);border-radius:12px;background:var(--flaeche)}
-.z6v .z6v-kachel b{font-size:.78rem;font-weight:650;color:var(--tx-muted)}
-.z6v .z6v-kachel strong{font-size:1.25rem;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums;color:var(--tinte)}
-.z6v .z6v-kachel span{font-size:.75rem;color:var(--tx-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.z6v .z6v-kachel b{font-size:var(--fs-sm);font-weight:650;color:var(--tx-muted)}
+.z6v .z6v-kachel strong{font-size:var(--fs-2xl);font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums;color:var(--tinte)}
+.z6v .z6v-kachel span{font-size:var(--fs-sm);color:var(--tx-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .z6v .z6v-kachel[data-ton=gefahr]{border-color:color-mix(in oklab,var(--st-gefahr) 35%,var(--linie-weich));background:var(--st-gefahr-fl)}
 .z6v .z6v-kachel[data-ton=gefahr] strong,.z6v .z6v-kachel[data-ton=gefahr] b{color:var(--st-gefahr)}
 .z6v .z6v-kachel[data-ton=warn]{border-color:color-mix(in oklab,var(--st-warn) 35%,var(--linie-weich));background:var(--st-warn-fl)}
 .z6v .z6v-kachel[data-ton=warn] strong,.z6v .z6v-kachel[data-ton=warn] b{color:var(--st-warn)}
 .z6v .z6v-liste{display:flex;flex-direction:column;margin:0;padding:0;list-style:none}
-.z6v .z6v-li{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;padding:10px 0;border-top:1px solid var(--linie-weich);font-size:.88rem;color:var(--tinte);min-width:0}
+.z6v .z6v-li{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;padding:10px 0;border-top:1px solid var(--linie-weich);font-size:var(--fs-lg);color:var(--tinte);min-width:0}
 .z6v .z6v-li:first-child{border-top:0;padding-top:0}
 .z6v .z6v-li>span:first-child{min-width:0;overflow-wrap:anywhere;font-weight:600}
-.z6v .z6v-li>span:last-child{font-size:.8rem;color:var(--tx-muted);font-variant-numeric:tabular-nums}
-.z6v .z6v-hinweis{margin:0;font-size:.85rem;line-height:1.45;color:var(--tx-body)}
+.z6v .z6v-li>span:last-child{font-size:var(--fs-md);color:var(--tx-muted);font-variant-numeric:tabular-nums}
+.z6v .z6v-hinweis{margin:0;font-size:var(--fs-md);line-height:1.45;color:var(--tx-body)}
 .z6v .z6v-hinweis[data-ton=warn]{color:var(--st-warn)}
-.z6v .z6v-ruhe{display:flex;align-items:center;gap:10px;margin:0;font-size:.88rem;color:var(--tx-body)}
-.z6v .z6v-schaetz{display:inline-flex;align-items:center;margin-left:6px;padding:1px 7px;border-radius:999px;border:1px dashed var(--linie);font-size:.7rem;font-weight:600;color:var(--tx-muted);white-space:nowrap}
-.z6v .z6v-ruhe i{flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:999px;background:var(--st-ok-fl);color:var(--st-ok);font-style:normal;font-size:.8rem}
+.z6v .z6v-ruhe{display:flex;align-items:center;gap:10px;margin:0;font-size:var(--fs-lg);color:var(--tx-body)}
+.z6v .z6v-schaetz{display:inline-flex;align-items:center;margin-left:6px;padding:1px 7px;border-radius:999px;border:1px dashed var(--linie);font-size:var(--fs-xs);font-weight:600;color:var(--tx-muted);white-space:nowrap}
+.z6v .z6v-ruhe i{flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:999px;background:var(--st-ok-fl);color:var(--st-ok);font-style:normal;font-size:var(--fs-md)}
 @media(max-width:640px){.z6v .z6v-kopf,.z6v .z6v-teil{padding-inline:16px}}
 `;
 
@@ -75,6 +77,7 @@ export function vorausblickRechnen(q, { prognose, vorschau, jetzt = new Date(), 
     try { tr = lvDaten && Array.isArray(lvDaten.projekte) ? lvTracker(lvDaten.projekte, { reg: lvDaten.reg, zuordnung: lvDaten.zuordnung, nachtraege: lvDaten.nachtraege, heute: heute(jetzt) }) : null; } catch { tr = null; }
     raus.lv = lvMitSchaetzung(lvBisEnde(tr));
   }
+  if (q2An()) raus.abwesenheit = abwesenheitPrognose({ antraege: q && Array.isArray(q.antraege) ? q.antraege : null, weeks: q && Array.isArray(q.weeks) ? q.weeks : null, heute: heute(jetzt) });   // Q2 : AUS, aucune clé de plus
   if (typeof zaehlen === "function") raus.ungewoehnlich = ungewoehnlich(planReihe(q && Array.isArray(q.weeks) ? q.weeks : null, heute(jetzt), zaehlen));
   return raus;
 }
@@ -115,6 +118,7 @@ export default function Vorausblick({ quellen = null, start = null, fabriken = e
     return () => { lebt = false; clearTimeout(t); clearInterval(iv); };
   }, [an, hatQuelle, start, fabriken]);
   if (!an || (!quellen && !start)) return null;
+  if (premiumUeberallAn()) return <VorausblickPremium d={d} />;   // Z1 D1 : zwilling:premium_ueberall_1213 — AUS : la suite, d'hier
 
   const ab = d && d.abdeckung;
   const ap = d && d.ablauf;
@@ -167,6 +171,24 @@ export default function Vorausblick({ quellen = null, start = null, fabriken = e
                 </ul>
               )}
           </div>
+          {d.abwesenheit ? (
+            <div className="z6v-teil" data-teil="abwesenheit">
+              <style>{".z6v [data-teil=abwesenheit] .z6v-kachel span{white-space:normal;overflow:visible;line-height:1.35}"}</style>
+              <h4>{tt("Abwesenheiten je KW")}</h4>
+              {d.abwesenheit.stand !== "gemessen" ? <p className="z6v-hinweis">{tt("Nicht gemessen — die Anträge sind nicht geladen.")}</p> : (
+                <>
+                  <ul className="z6v-kw">
+                    {abwesenheitKacheln(d.abwesenheit).map((k) => (
+                      <li key={k.montag} className="z6v-kachel" {...(k.ton && k.ton !== "ok" ? { "data-ton": k.ton } : {})} data-kw={k.kw}>
+                        <b>{tt("KW")} {k.kw}</b><strong>{k.wert}</strong><span title={tt(k.fuss)}>{tt(k.fuss)}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="z6v-hinweis">{tt(ABW_HINWEIS)}{d.abwesenheit.planGelesen ? "" : ` ${tt("Betroffene Schichten nicht gemessen — der Wochenplan ist nicht geladen.")}`}</p>
+                </>
+              )}
+            </div>
+          ) : null}
           {d.lv ? (
             <div className="z6v-teil" data-teil="lv">
               <h4>{tt("LV-Budget bis Projektende")}</h4>

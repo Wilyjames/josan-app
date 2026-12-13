@@ -1,0 +1,33 @@
+// Z1 · D1 (13.12.2026) — « Dein Gewicht in der Gesamtschleife » (accueil Lage) en premium (clé zwilling:premium_ueberall_1213 ;
+// AUS : GewichtKarte d'hier). Même calcul (profilGewicht). Hier : trois tuiles qui répétaient le chiffre du Regelkreis
+// (« ≈ 48 h » ×3). Ici : UN chiffre fort (la part), la barre, et une phrase qui dit de quoi elle est la part.
+// Monde non déposé : « noch nicht gelesen », jamais 0.
+import { tt } from "../../../i18n.js";
+import { DROLE_LABEL } from "../../../lib/roles.js";
+import { Zp, ZpKarte, ZpKopf, ZpBalken, ZpLeer, ZpFuss } from "./Teile.jsx";
+import { zpStunden } from "./zahl.js";
+
+const last = (l) => (l.stunden != null ? `${l.geschaetzt ? "≈ " : ""}${zpStunden(l.stunden)} h` : `${l.faelle} ${tt(l.faelle === 1 ? "Fall" : "Fälle")}`);
+
+export default function GewichtPremium({ drole = "", g = null }) {
+  const x = g || { gelesen: false, glied: "" };
+  const anteil = x.gelesen ? (x.anteil ?? x.anteilFaelle ?? null) : null;
+  const nichts = x.gelesen && !x.gesamt.faelle;
+  return (
+    <Zp anker="zwilling.accueil.gewicht">
+      <ZpKarte labelledby="zp-gw-titel">
+        <ZpKopf marke={`${tt("Mein Zwilling")} · ${tt(DROLE_LABEL[drole] || drole)}`} titel={tt("Dein Gewicht in der Gesamtschleife")} id="zp-gw-titel" klein
+          satz={!x.gelesen ? "" : nichts ? tt("In der Kette der Stunde ist gerade nichts blockiert.")
+            : `${tt("Bei dir")} ${x.mein.faelle ? last(x.mein) : "0 h"} ${tt("von")} ${last(x.gesamt)} — ${x.mein.faelle} ${tt("von")} ${x.gesamt.faelle} ${tt(x.gesamt.faelle === 1 ? "offenem Punkt" : "offenen Punkten")}.`}
+          zahl={x.gelesen ? (nichts ? { wert: "0", einheit: "%", label: tt("nichts blockiert"), ton: "ok", anker: "zwilling.accueil.anteil" }
+            : { wert: anteil, einheit: "%", label: tt(x.anteil != null ? "der blockierten Stunden" : "der offenen Punkte"), ton: "akzent", anker: "zwilling.accueil.anteil" }) : null} />
+        {!x.gelesen ? <ZpLeer neutral titel={tt("Die Gesamtschleife ist noch nicht gelesen.")} text={tt("Sobald die Liste da ist, steht hier dein Anteil.")} /> : (
+          <>
+            {anteil != null && !nichts ? <ZpBalken anteil={anteil} label={tt("Dein Anteil")} /> : null}
+            {x.mein.geschaetzt || x.gesamt.geschaetzt ? <ZpFuss>{tt("„≈“ geschätzt: eine Schicht zählt als 8 h, solange keine gemessenen Stunden vorliegen. Jeder Punkt zählt einmal.")}</ZpFuss> : null}
+          </>
+        )}
+      </ZpKarte>
+    </Zp>
+  );
+}

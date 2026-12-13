@@ -735,7 +735,7 @@ import { bedarfPrognose, stornoKaskade, mitBestand, verbrauch30Je } from "../mod
 // Clause 459 : plus de liste NATIVE. Sur Android un <select> ouvre le
 // panneau du systeme, que nulle feuille ne dessine. JosanWahl prend les
 // memes accessoires et rend le meme evenement { target: { value } }.
-import JosanWahl from "../modules/gemeinsam/JosanWahl.jsx"; import MaNav from "../modules/maTabbar/MaNav.jsx"; import { MA_NAV_NEU } from "../modules/maTabbar/maNavLogik.js"; import FilterSuche from "../modules/suche/FilterSuche.jsx"; /* 08.11 LAUF 4 B2 : navigation MA de la palette (.mx-tabbar / .mx-side), bascule MA_NAV_NEU avec repli sur l'ancienne barre */
+import JosanWahl from "../modules/gemeinsam/JosanWahl.jsx" ; import MonatFeld from "../components/MonatFeld.jsx";   /* N2 écrans (13.12) : le mois de LohnView par le champ de la maison, plus de type="month" nu */ import MaNav from "../modules/maTabbar/MaNav.jsx"; import { MA_NAV_NEU } from "../modules/maTabbar/maNavLogik.js"; import FilterSuche from "../modules/suche/FilterSuche.jsx"; /* 08.11 LAUF 4 B2 : navigation MA de la palette (.mx-tabbar / .mx-side), bascule MA_NAV_NEU avec repli sur l'ancienne barre */
 const MaterialMaBereich=faul(()=>import("../modules/material/components/MaterialMaBereich.jsx"));const MaterialMaEinstieg=faul(()=>import("../modules/maB3/MaterialMaEinstieg.jsx"));
 
 // ---------- V13: Sprachen (DE Standard · FR · EN · TR · PL · RO) ----------
@@ -10782,7 +10782,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
                       (`${week.tag}:${bi}:${pi}:${d}` pour les lignes fraîches,
                       `${week.tag}_${bi}_${d}_${pi}` pour la couleur de Bestätigung). L'homme et
                       le chantier restent, par commodité de lecture, jamais comme identité. */}
-                  <select className="k2-in cell" data-anker="k2-funktion" data-tag={dd}
+                  <JosanWahl className="k2-in cell" data-anker="k2-funktion" data-tag={dd}
                   data-kasten={bi} data-zeile={pi}
                   data-ma={effektiveZelle(pd).maId||""} data-baustelle={clean(b.titles&&b.titles[d])||""} data-unvollstaendig={zeileUnvollstaendig(pd)?"1":undefined} title={zeileUnvollstaendig(pd)?tt(UNVOLLSTAENDIG_TEXT):undefined} style={zeileUnvollstaendig(pd)?{outline:`2px dashed ${C.amber}`}:undefined}
                   value={funktionAnzeige(pd.funktion,pd.zweitfunktion)} onChange={e=>setP(bi,pi,d,"funktion",e.target.value)}>
@@ -10816,7 +10816,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
                   {(()=>{const paare=kombiOptionen(data.stammdaten,dd);const aktuell=clean(pd.zweitfunktion)?funktionAnzeige(pd.funktion,pd.zweitfunktion):"";
                     const liste=aktuell&&!paare.some(p=>p.wert===aktuell)
                       ?[{wert:aktuell,label:kombiLabel(pd.funktion,pd.zweitfunktion,data.stammdaten,dd)},...paare]:paare;
-                    return liste.length?<optgroup label={tt("Doppelfunktionen")}>{liste.map(p=><option key={p.wert} value={p.wert}>{p.label}</option>)}</optgroup>:null;})()}</select>{isSakraEinsatz(pd)&&<span className="sakra-chip">⭐</span>}</td>
+                    return liste.length?<><option key="__doppel" value="__doppelfunktionen" disabled>{tt("— Doppelfunktionen —")}</option>{liste.map(p=><option key={p.wert} value={p.wert}>{p.label}</option>)}</>:null;})()}</JosanWahl>{isSakraEinsatz(pd)&&<span className="sakra-chip">⭐</span>}</td>
                 {/* Wortlaut 259/372 — la fonction de LA LIGNE classe les
                     propositions des deux cellules de noms. La ligne peut
                     porter une paire (« 150 SA / 100 SI ») : `namenEintraege`
@@ -13909,7 +13909,7 @@ function LohnView({data,lohn,setLohn,toast}){const lohnWache=useSchreibWache("lo
         </div>
         <div className="lohn-feld">
           <span className="lbl">{tt("Monat")}</span>
-          <input className="inp w-monat" type="month" value={monat} onChange={e=>setMonat(e.target.value)}/>
+          <MonatFeld className="inp w-monat" value={monat} onChange={e=>setMonat(e.target.value)}/>
         </div>
         <div className="lohn-feld lohn-feld-datei">
           <span className="lbl">{tt("Datei")}</span>
@@ -19762,7 +19762,7 @@ function MA({data:weltRoh,name,maId,wi,setWi,updateWeek,antraege,setAntraege,hin
             +(payload.grund?` — ${payload.grund}`:"")+glockeNz,
           ziel:{view:"antr"}});notificationsRepository.sendeAlle(glocken).catch(e=>console.warn("[antrag] notification",e));   /* Audit 02-M6 : UN lot — une lecture et une écriture de state:notifv2, au lieu d'une par destinataire */if(auOhneNetz)return toast(KRANK_AU_OHNE_NETZ_TEXT,"warn"),{ok:true};if(dokOhneNetz)return toast(tt(ANHANG_OHNE_NETZ_TEXT),"warn"),{ok:true};
       toast(wartetInSchlange("state:antraege")?WARTET_TEXT:(FIX4()?tt(typ==="krank"?"Krankmeldung gesendet — gute Besserung!":"Antrag gesendet"):(typ==="krank"?"Krankmeldung gesendet — gute Besserung!":"Antrag gesendet")));   /* BA01-APP-3 (M1.ba-01, hotfix 33a) : hors ligne, l’Antrag n’est que dans la file — on ne dit pas « gesendet » */return{ok:true};
-    }catch(err){toast(err.message,"err");return{ok:geschrieben,fehler:err.message};}};
+    }catch(err){const fk=tt(fehlerKlartext(err));toast(fk,"err");return{ok:geschrieben,fehler:fk};}};
   const bd=geburtstagHeute(me?.geburtstag);
   const bdId=(bd&&me)?("bday-"+me.id+"-"+new Date().getFullYear()):null;
   const bdNeu=!!bdId&&!(msgs||[]).some(m=>m.id===bdId);
@@ -21404,7 +21404,7 @@ function MaChat({data,name,me,msgs,setMsgs,toast,einreichen=null,start=null,view
   },[seg,msgs.length,quittiert]);
   const sendDispo=()=>{if(nurLesen)return sperrHinweis();
     const t=clean(txt);if(!t||!me)return;
-    {const neuM={id:uid(),maId:me.id,name,from:"ma",topic:dtopic,text:t,ts:new Date().toISOString(),rd:false,rm:true};setMsgs(FIX4()?(p=>[...(p||[]),neuM]):[...msgs,neuM]);}   // app:fix_tranche4_1208 (n°41) : AN = écriture fonctionnelle
+    const neuM={id:uid(),maId:me.id,name,from:"ma",topic:dtopic,text:t,ts:new Date().toISOString(),rd:false,rm:true};const zusage=setMsgs(FIX4()?(p=>[...(p||[]),neuM]):[...msgs,neuM]);   // app:fix_tranche4_1208 (n°41) : AN = écriture fonctionnelle
     // Tout le reste de cet écran passe par `tt()` ; cette phrase-ci était la
     // seule en dur, et elle tombe à l'instant précis où l'app confirme un
     // envoi. Le nom du sujet reste celui que le sélecteur vient d'afficher —
@@ -21416,7 +21416,7 @@ function MaChat({data,name,me,msgs,setMsgs,toast,einreichen=null,start=null,view
     // moment : la passer par tt() rendait le garde des six langues rouge cinq
     // fois pour une phrase qui serait restee allemande de toute facon. La
     // dette est nommee ici plutot que deguisee en correctif.
-    setTxt("");toast(typeof navigator!=="undefined"&&navigator.onLine===false?themenSatz(GESPEICHERT_OHNE_NETZ,TOPICS[dtopic]):themenSatz(GESENDET_AN_STELLE,TOPICS[dtopic]));};
+    setTxt("");rueckmeldung(zusage,"state:msgs").then(r=>{if(r.ok)toast(r.wartet||typeof navigator!=="undefined"&&navigator.onLine===false?themenSatz(GESPEICHERT_OHNE_NETZ,TOPICS[dtopic]):themenSatz(GESENDET_AN_STELLE,TOPICS[dtopic]));});};
   const thread=msgs.filter(m=>m.maId===me?.id).sort((a,b)=>a.ts.localeCompare(b.ts));
   return(<div className="chatwrap">
     <div className="seg2 wide">

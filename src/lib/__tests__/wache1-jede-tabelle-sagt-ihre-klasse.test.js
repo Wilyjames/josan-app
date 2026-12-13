@@ -97,6 +97,30 @@ const SPAETER_KLASSIERT = Object.freeze({
   netz_schritt_teile_erledigt: "20261210100000_klassen_nachtrag_1207_1208.sql",
   netz_vorgang_eindeutig_journal: "20261210100000_klassen_nachtrag_1207_1208.sql",
   netz_frist_mindest_journal: "20261210100000_klassen_nachtrag_1207_1208.sql",
+  // · 13.12 (rouge-t4) : créées par 20261213030000 / 050000 / 060000 / 090000 (posées, sans classe → werksreset 23514) ; classées par une migration NEUVE
+  zwilling_katalog: "20261213114400_zwilling_klassen_nachtrag.sql",
+  zwilling_vertretung: "20261213114400_zwilling_klassen_nachtrag.sql",
+  zwilling_anker: "20261213114400_zwilling_klassen_nachtrag.sql",
+  zwilling_katalog_verlauf: "20261213114400_zwilling_klassen_nachtrag.sql",
+  zwilling_fakten: "20261213114400_zwilling_klassen_nachtrag.sql",
+  zwilling_fakt_klingel: "20261213114400_zwilling_klassen_nachtrag.sql",
+  zwilling_soll: "20261213114400_zwilling_klassen_nachtrag.sql",
+  zwilling_soll_verlauf: "20261213114400_zwilling_klassen_nachtrag.sql",
+  zwilling_frist: "20261213114400_zwilling_klassen_nachtrag.sql",
+  zwilling_regler_soll: "20261213114400_zwilling_klassen_nachtrag.sql",
+  zwilling_autonomie: "20261213114400_zwilling_klassen_nachtrag.sql",
+  zwilling_autonomie_messung: "20261213114400_zwilling_klassen_nachtrag.sql",
+  zwilling_szenario: "20261213114400_zwilling_klassen_nachtrag.sql",
+  zwilling_regler_verlauf: "20261213114400_zwilling_klassen_nachtrag.sql",
+  // N5 (13.12) : les trois tables du Zwilling créées après 114400 (120000 fix 4, 140000 fix 2) — ces migrations sont
+  // posées ; une migration posée ne se réécrit pas, d'où la migration neuve 500610.
+  zwilling_autonomie_beleg: "20261213500610_n5_zwilling_klassen_rest.sql",
+  zwilling_eine_hand_spur: "20261213500610_n5_zwilling_klassen_rest.sql",
+  zwilling_kette_woche: "20261213500610_n5_zwilling_klassen_rest.sql",
+  // Z1 (13.12) : les deux tables des Träger (121300, HOTFIX 2) sont nées sans classe ; 121300 est posée en staging,
+  // donc migration neuve 121310 (contrôle B4 de la pose).
+  zwilling_profil_traeger: "20261213121310_zwilling_traeger_klassen_nachtrag.sql",
+  zwilling_profil_traeger_verlauf: "20261213121310_zwilling_traeger_klassen_nachtrag.sql",
 });
 
 /** Les tables nées après la photographie de masse : celles dont la classe ne

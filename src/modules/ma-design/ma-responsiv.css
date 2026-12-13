@@ -41,4 +41,4 @@
 @media (min-width:1200px){
   .maapp .macontent .mx-page.mx-page:not(:has(> :nth-child(2):not(:empty))){grid-template-columns:minmax(0,1fr);max-width:960px;margin-inline:auto;width:100%;box-sizing:border-box}
   .maapp .macontent .mx-page.mx-page:not(:has(> :nth-child(2):not(:empty))) > .mx-col:empty{display:none}
-}
+} @media (min-width:1920px){ /* N2 13.12 · 2560 : la colonne unique s'aligne sur le titre (.mx-top, meme marge de 32 px) au lieu de flotter au milieu */ .maapp .macontent .mx-page.mx-page:not(:has(> :nth-child(2):not(:empty))){margin-inline:0} }

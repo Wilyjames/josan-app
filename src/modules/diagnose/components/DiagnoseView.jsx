@@ -39,14 +39,14 @@ import { kanalZustand } from "../../../lib/kanalstatus.js";
 import { werksresetToastZeile } from "../../../lib/resetMeldung.js";
 import { useLeitstand } from "../../kraftstoff/hooks.js";
 // Bloc 6 (Wortlaut 41/42) : les deux interrupteurs du master.
-import { istGlobalDemo } from "../../../lib/storage.js"; import DivergenzAufheben from "./DivergenzAufheben.jsx"; import { wirksameLesequelle, kvKopieAus, lesequelleHinweis } from "../lesequelle.js";   // M1.ba-08 11.11 : Audit K4 30 #6, G29 (30 #1, #2, #11) — posés sur une ligne existante (fichier cité par numéro)
+import { istGlobalDemo } from "../../../lib/storage.js"; import DivergenzAufheben from "./DivergenzAufheben.jsx"; import { wirksameLesequelle, kvKopieAus, lesequelleHinweis } from "../lesequelle.js"; import { schalterGesperrt, GESPERRT_TEXT } from "../../../lib/gesperrteSchalter.js";   // M1.ba-08 11.11 : Audit K4 30 #6, G29 (30 #1, #2, #11) — posés sur une ligne existante (fichier cité par numéro)
 import { globalDemoAktivieren, globalDemoDeaktivieren, werksReset, WERKSRESET_BACKUP_KEY } from "../../demo/global.js"; import { nichtGelesenHinweis } from "../nichtGelesenMagazine.js"; import { werksResetNichtGelesenText } from "../../demo/werksResetSicher.js";   // H3 · tour 6
 import { useVerwaltung } from "../../verwaltung/hooks.js";
 import { useUnbestaetigt } from "../../bestaetigung/hooks.js";
 import { belegFehlt } from "../../kraftstoff/logic.js";
 import { laeuftAbListe } from "../../verwaltung/logic.js";
 import { lnManagementListe, arbeitsliste } from "../../ln/management.js";
-import { getFehler, clearFehler, aufFehler, DIAG_MAX } from "../errorLog.js";
+import { getFehler, clearFehler, aufFehler, DIAG_MAX } from "../errorLog.js"
 import { backupHerunterladen, backupWiederherstellen, backupPruefen, dashboardsZuruecksetzen, dashboardResetAudit,
   letztesResetBackup, letztesResetBackupWiederherstellen, adminProtokolleLoeschen,
   // 04.09.2026 — une restauration s'annule : la photo d'avant, et le retour.
@@ -75,6 +75,7 @@ import {
 // plus la marque de divergence décidée le 24.09) + le partage
 // technique / métier.
 import { diagnose, reparaturPlan } from "../../../lib/diagnose.js";
+import { fehlerKlartext } from "../../../lib/fehlerKlartext.js";   // Q9 (13.12) : l'original reste en console (letzteRohfehler)
 import { diagnoseDaten, syncFehlerAusJournal, kostenFuerDiagnose, rollenFuerDiagnose,
   referenzenFuerDiagnose, meldungenFuerDiagnose, gueltigeZieleFuerDiagnose, kontenLeseHinweis,
   aktionenFuerDiagnose, aktionenQuelleFuerDiagnose, divergenzFuerDiagnose } from "../sammler.js";
@@ -366,13 +367,13 @@ export default function DiagnoseView(props) {
     supabase.rpc("app_speicher_statistik").then(({ data, error }) => {
       if (!lebt) return;
       if (error) {
-        setServerSpeicher({ status: "fehler", daten: null, fehler: error.message || "Server nicht erreichbar" });
+        setServerSpeicher({ status: "fehler", daten: null, fehler: error.message ? fehlerKlartext(error.message) : "Server nicht erreichbar" });
         return;
       }
       setServerSpeicher({ status: "ok", daten: supabaseSpeicherStatistik(data), fehler: "" });
     }).catch((error) => {
       if (lebt) setServerSpeicher({ status: "fehler", daten: null,
-        fehler: error?.message || "Server nicht erreichbar" });
+        fehler: fehlerKlartext(error?.message || "Server nicht erreichbar") });
     });
     return () => { lebt = false; };
   }, [bump]);
@@ -667,7 +668,7 @@ export default function DiagnoseView(props) {
 
   const rfSetzen = async (domain, wert) => {
     // K1-BAU-ZEILE-B (01.11.2026) : « tables » pour chat/kraftstoff/ln lit les ANCIENNES tables, vides en Prod — veraltet, gesperrt (backendFlag.tablesWeicheVeraltet) ; le retour sur KV reste libre.
-    if (wert === "tables" && rfVeraltet(domain)) { toast && toast(tt("Veraltet — würde leer lesen. Lesen aus den Zeilen: lies_zeile.<Domäne>"), "warn"); return; }
+    if (schalterGesperrt(domain, wert)) { toast && toast(tt(GESPERRT_TEXT), "warn"); return; } if (wert === "tables" && rfVeraltet(domain)) { toast && toast(tt("Veraltet — würde leer lesen. Lesen aus den Zeilen: lies_zeile.<Domäne>"), "warn"); return; }
     // Garde-fou : basculer un domaine « non prêt » viderait les écrans de
     // ceux dont le compte n'est pas encore relié (RLS) — on prévient.
     const brauchtRolle = domain !== "notifications" && domain !== "chat";
@@ -1309,7 +1310,7 @@ export default function DiagnoseView(props) {
             <div key={d} className="fns dg-bereit">
               <span className="dg-mono-k">{d}</span>
               <button className={"btn-ghost sm" + (wirksameLesequelle(rfMap, d) === "kv" ? " dg-an" : "")}
-                disabled={rfBusy || nl} title={nlGrund}
+                disabled={rfBusy || nl || schalterGesperrt(d, "kv")} title={schalterGesperrt(d, "kv") ? tt(GESPERRT_TEXT) : nlGrund} data-testid={"dg-kv-" + d}
                 onClick={() => rfSetzen(d, "kv")}>{wirksameLesequelle(rfMap, d) === "kv" ? "✓ " : ""}{tt("KV")}</button>
               <button className={"btn-ghost sm" + (wirksameLesequelle(rfMap, d) === "tables" ? " dg-an" : "")}
                 disabled={rfBusy || rfVeraltet(d) || nl} title={rfVeraltet(d) ? tt("Veraltet — würde leer lesen") : undefined}

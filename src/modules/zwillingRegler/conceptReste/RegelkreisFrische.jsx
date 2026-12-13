@@ -19,14 +19,17 @@ export function kompassStand(kompass, jetzt = new Date()) {
 
 const CSS = `
 .zrf{display:flex;flex-direction:column;gap:var(--tbd-s2);min-width:0}
-.zrf>header{display:flex;flex-wrap:wrap;align-items:center;gap:var(--tbd-s2);font-size:var(--tbd-t-xs);color:var(--tbd-muted)}
-.zrf-stand{display:inline-flex;align-items:center;gap:6px;min-height:24px;padding:0 9px;border-radius:999px;font-size:var(--tbd-t-xs);font-weight:650;background:var(--tbd-ok-fl);color:var(--tbd-ok);white-space:nowrap}
+.zrf{padding-top:var(--tbd-s3);border-top:1px solid var(--tbd-line-weich)}
+.zrf>header{display:flex;flex-wrap:wrap;align-items:center;gap:var(--tbd-s2);font-size:var(--tbd-t-sm);color:var(--tbd-muted)}
+.zrf>header b{font-weight:650;color:var(--tbd-ink)}
+.zrf-stand{display:inline-flex;align-items:center;gap:6px;min-height:28px;padding:0 12px;border-radius:999px;font-size:var(--tbd-t-xs);font-weight:650;background:var(--tbd-ok-fl);color:var(--tbd-ok);white-space:nowrap}
 .zrf-stand::before{content:"";width:7px;height:7px;border-radius:999px;background:currentColor}
 .zrf-stand[data-stufe=veraltet]{background:var(--tbd-warn-fl);color:var(--tbd-warn)}
 .zrf-stand[data-stufe=stumm]{background:var(--tbd-gefahr-fl);color:var(--tbd-gefahr)}
 .zrf-stand[data-stufe=unbekannt],.zrf-stand[data-stufe=keine]{background:transparent;border:1px solid var(--tbd-line);color:var(--tbd-muted)}
-.zrf-liste{display:flex;flex-direction:column;margin:0;padding:0;list-style:none}
-.zrf-liste li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px var(--tbd-s3);padding:6px 0;border-top:1px dashed var(--tbd-line-weich);font-size:var(--tbd-t-xs);color:var(--tbd-body)}
+.zrf-quellen{margin:0;font-size:var(--tbd-t-sm);color:var(--tbd-body);line-height:1.45}
+.zrf-liste{display:flex;flex-direction:column;margin:0;padding:0;list-style:none;max-width:760px}
+.zrf-liste li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px var(--tbd-s3);padding:6px 0;border-top:1px dashed var(--tbd-line-weich);font-size:var(--tbd-t-sm);color:var(--tbd-body)}
 .zrf-liste li:first-child{border-top:0}
 .zrf-liste li>span:first-child{min-width:0;overflow-wrap:anywhere}
 .zrf-liste small{display:block;color:var(--tbd-muted)}
@@ -43,25 +46,27 @@ export default function RegelkreisFrische({ drole = "", kompass = null, jetzt = 
   const file = kompassStand(kompass, nun);
   const srv = serverStand !== undefined ? serverStand : server ? server.gelesenAm : null;
   const f = regelkreisFrische(drole, kompass, { file, server: srv, jetzt: nun });
+  const quellen = [...new Set(def.ziele.flatMap((z) => f.ziele[z.id].quellen))];
+  const ausnahmen = def.ziele.filter((z) => f.ziele[z.id].stufe !== f.stufe);   // seulement ce qui diffère de l'état commun
   return (
     <section className="zrf" aria-label={tt("Stand der Messung")} data-anker="zwilling.regelkreis.frische">
       <style>{CSS}</style>
       <header>
-        <span>{tt("Stand der Messung")}</span>
+        <b>{tt("Stand der Messung")}</b>
         <span className="zrf-stand" data-stufe={f.stufe}>{tt(frischeWort(f.stufe, f.minuten))}</span>
         {srv ? <span>{tt("Server-Liste mitgelesen")}</span> : null}
       </header>
-      <ul className="zrf-liste">
-        {def.ziele.map((z) => {
-          const x = f.ziele[z.id];
-          return (
-            <li key={z.id} data-ziel={z.id} data-frische={x.stufe}>
-              <span>{tt(z.text)}<small>{x.quellen.length ? `${tt("Quelle")}: ${x.quellen.map((q) => tt(q)).join(", ")}` : tt("Keine Quelle in der App — nicht messbar")}</small></span>
-              <span className="zrf-stand" data-stufe={x.stufe}>{x.stufe === "keine" ? tt("ohne Messung") : tt(frischeWort(x.stufe, x.minuten))}</span>
+      {quellen.length ? <p className="zrf-quellen">{tt("Quellen")}: {quellen.map((q) => tt(q)).join(" · ")}</p> : null}
+      {ausnahmen.length ? (
+        <ul className="zrf-liste" aria-label={tt("Ausnahmen")}>
+          {ausnahmen.map((z) => (
+            <li key={z.id} data-ziel={z.id} data-frische={f.ziele[z.id].stufe}>
+              <span>{tt(z.text)}</span>
+              <span className="zrf-stand" data-stufe={f.ziele[z.id].stufe}>{f.ziele[z.id].stufe === "keine" ? tt("ohne Messung") : tt(frischeWort(f.ziele[z.id].stufe, f.ziele[z.id].minuten))}</span>
             </li>
-          );
-        })}
-      </ul>
+          ))}
+        </ul>
+      ) : null}
     </section>
   );
 }

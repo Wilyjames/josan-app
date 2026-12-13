@@ -2,8 +2,8 @@
 //  Z1 · HOTFIX 5 (13.12.2026) — « Dein Stand » : le Zwilling du Mitarbeiter en mots de chantier (clé ma:zwilling_einfach_1213).
 //   ① AUS : Heute au caractère près (les empreintes de prod du banc K2, mêmes seeds, même horloge) ; la carte
 //      « keine Funktion » et la bande restent comme hier quand leurs clés sont allumées ;
-//   ② AN : une seule carte sous l'en-tête, la seule chose à faire (la plus pressante de la liste de Heute), avec son bouton ;
-//      aucun mot de bureau, aucun montant ; rien à faire → aucune carte (la liste dit déjà « Nichts offen ») ;
+//   ② AN : une seule carte sous l'en-tête — HF5 bis (concept ch. 6) : SA chaîne (Schicht, Fahrt, Unterkunft, Material,
+//      Dokumente ; pas lu = « noch nicht bekannt ») puis la seule chose à faire avec son bouton ; aucun mot de bureau, aucun montant ;
 //      vue empruntée → rien ; « keine Funktion » et la bande/le tiroir ne sont plus montés ;
 //   ③ l'ordre de Heute au téléphone (HOTFIX 11.11 de la propriétaire) ne bouge pas : la carte est collée à l'en-tête.
 //  Données inventées (seed de DEV).
@@ -39,7 +39,7 @@ function heute(moment, { nurLesen = false, leer = false } = {}) {
   if (leer) props = { ...props, vorgabe: { ...props.vorgabe, aufgaben: { liste: [], erledigt: 2, gelesen: true }, aushaenge: [] } };
   return renderToStaticMarkup(createElement(QueryClientProvider, { client: qc(seed) }, createElement(MaHeute, props)));
 }
-const karteVon = (h) => { const i = h.indexOf('data-anker="dein-stand"'); return i < 0 ? "" : h.slice(h.lastIndexOf("<section", i), h.indexOf("</section>", i) + 10); };
+const karteVon = (h) => { const i = h.indexOf('data-anker="dein-stand"'); return i < 0 ? "" : h.slice(h.lastIndexOf("<div", i), h.indexOf("</section></div>", i) + 16); };
 const text = (h) => h.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 
 describe("① AUS : Heute d'aujourd'hui, au caractère près", () => {
@@ -60,25 +60,30 @@ describe("① AUS : Heute d'aujourd'hui, au caractère près", () => {
 
 describe("② AN : « Dein Stand », en mots de chantier", () => {
   beforeEach(() => karte({ ...PROD_1377, ...ZW, [MA_EINFACH_SCHALTER]: "an" }));
-  it("la seule chose à faire, la plus pressante de la liste, avec son bouton ; sous l'en-tête", () => {
+  // HF5 bis (Z1, 13.12, concept ch. 6) : la carte est SA chaîne + la seule prochaine action. Le seed de DEV n'a pas de plan
+  // (q.data null), ni Fuhrpark ni Unterkunft lus : la chaîne le dit (« noch nicht bekannt »), jamais un faux ✓.
+  it("sa chaîne, puis la seule chose à faire avec son bouton ; sous l'en-tête", () => {
     const h = heute("vor");
     const k = karteVon(h);
-    expect(text(k)).toBe("Jetzt dran 2 Dokumente zur Unterschrift Leistungsnachweis BS-021 · Checkliste BS-014 in der App");
-    expect(k).toMatch(/<button type="button" class="mx-task" data-anker="dein-stand.jetzt"/);
+    expect(text(k)).toMatch(/^Dein Stand Schicht noch nicht bekannt .*Dokumente .*Als Nächstes 2 Dokumente zur Unterschrift Leistungsnachweis BS-021 · Checkliste BS-014 Öffnen$/);
+    expect(k).toMatch(/<button type="button" class="zp-aktion" data-art="prim" data-geste="dein-stand.jetzt"/);
+    expect(text(k)).not.toMatch(/✓|bereit/);   // rien de lu : aucun faux ✓
     // collée à l'en-tête : avant « Alles zur Schicht »
     expect(h.indexOf('data-anker="dein-stand"')).toBeLessThan(h.indexOf("Alles zur Schicht"));
   });
   it("aucun mot de bureau, aucun montant, sur aucun moment", () => {
     for (const m of ["vor", "laeuft", "nach", "frei"]) {
       const t = text(karteVon(heute(m)));
+      expect(t, m).toContain("Dein Stand");
       for (const w of BUERO_WOERTER) expect(t, `${m}: ${w}`).not.toContain(w);
       expect(t, m).not.toMatch(/€|EUR/);
     }
-    expect(text(karteVon(heute("frei")))).toBe("Jetzt dran Tankbeleg seit einer Woche offen KA-118 · +1 weiterer seit 7 Tagen");
+    expect(text(karteVon(heute("frei")))).toMatch(/Als Nächstes Tankbeleg seit einer Woche offen KA-118 · \+1 weiterer Öffnen$/);
   });
-  it("rien à faire : aucune carte (la liste dit déjà « Nichts offen ») ; vue empruntée : rien", () => {
-    expect(heute("vor", { leer: true })).not.toContain('data-anker="dein-stand"');
-    expect(heute("vor", { leer: true })).toContain("Nichts offen");
+  it("rien à faire : la chaîne seule, sans « Als Nächstes » ; vue empruntée : rien", () => {
+    const leer = karteVon(heute("vor", { leer: true }));
+    expect(leer).toContain('data-anker="dein-stand"');
+    expect(text(leer)).not.toContain("Als Nächstes");
     expect(heute("vor", { nurLesen: true })).not.toContain('data-anker="dein-stand"');
   });
   it("les cartes en mots de bureau ne sont plus montées", () => {

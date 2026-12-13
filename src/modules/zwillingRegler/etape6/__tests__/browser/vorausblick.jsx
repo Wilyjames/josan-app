@@ -11,7 +11,7 @@ import Vorausblick from "../../components/Vorausblick.jsx";
 const q = new URLSearchParams(location.search);
 setDemo(true);
 if (q.get("dark") === "1") document.documentElement.dataset.theme = "dark";
-_readFromFuerBank({ "zwilling:ablauf_kontrolle_1213": "an" });
+_readFromFuerBank({ "zwilling:ablauf_kontrolle_1213": "an", ...(q.get("prem") === "1" ? { "zwilling:premium_ueberall_1213": "an" } : {}) });   // Z1 D1 : ?prem=1
 const s = document.createElement("style"); s.textContent = css; document.head.appendChild(s);
 
 const W = (kw, bedarf, kapazitaet, funktionen = []) => { const defizit = Math.max(0, bedarf - kapazitaet);
@@ -35,8 +35,11 @@ const SINNE = { ...VOLL,
     { id: "lv-alarm:p3:l4:prognose", titel: "Weichentausch Westbahnhof mit sehr langem Projektnamen (erfunden) · Los 4: Prognose — NT einplanen", prioritaet: "info", geschaetzt: true }] },
   ungewoehnlich: { stand: "gemessen", punkte: 8, ausreisser: [{ titel: "KW 50", wert: 48, richtung: "hoch" }], roh: { median: 20.5 } } };
 const SINNE_KURZ = { ...RUHE, lv: { stand: "gemessen", alarme: [] }, ungewoehnlich: { stand: "zu_wenig_verlauf", punkte: 3, mindestens: 5, ausreisser: [] } };
+// Z1 · Q2 (13.12) : ?s=abw — la prévision des absences (zwilling:q2_konzept_1213), même forme que abwesenheitPrognose
+const AW = (kw, montag, sp, st, mp, md, sch) => ({ kw, montag, sicher: { personen: sp, tage: st }, moeglich: { personen: mp, tage: md }, schichten: sch });
+const ABW = { ...VOLL, abwesenheit: { stand: "gemessen", planGelesen: true, wochen: [AW(51, "2026-12-14", 3, 11, 1, 2, 7), AW(52, "2026-12-21", 5, 19, 2, 6, 3), AW(53, "2026-12-28", 4, 15, 0, 0, 0), AW(1, "2027-01-04", 1, 3, 1, 5, 0)] } };
 const szene = q.get("s") || "voll";
-const start = szene === "ruhe" ? RUHE : szene === "fehler" ? { fehler: true } : szene === "sinne" ? SINNE : szene === "sinne-kurz" ? SINNE_KURZ : VOLL;
+const start = szene === "ruhe" ? RUHE : szene === "fehler" ? { fehler: true } : szene === "sinne" ? SINNE : szene === "sinne-kurz" ? SINNE_KURZ : szene === "abw" ? ABW : VOLL;
 createRoot(document.getElementById("root")).render(
   <div className="shell"><aside className="side no-print" aria-label="Menü (Attrappe)" /><main className="main"><div className="content">
     <section className="lage start-seite sx"><Vorausblick start={start} /></section>
