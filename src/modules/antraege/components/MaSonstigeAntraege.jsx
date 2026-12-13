@@ -490,7 +490,7 @@ export default function MaSonstigeAntraege({ me, mitarbeiter = [], week, weeks =
                       chacune sous 390 px, pour qu'un doigt ganté ne dise
                       jamais oui à la place de non. */}
                   {(() => { const knoepfe = (q2Gesperrt) => (<div className="kf-lt-akt">
-                    <button className="bst-ok" disabled={nurLesen || antwortet === a.id || q2Gesperrt} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={() => kollegeAntwort(a, "ja")}>
+                    <button className="bst-ok" disabled={nurLesen || antwortet === a.id} {...(q2Gesperrt ? { disabled: true } : {})} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={() => kollegeAntwort(a, "ja")}>
                       ✓ {tt("Ich tausche mit dir")}</button>
                     <button className="bst-nein solid" disabled={nurLesen || antwortet === a.id} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={() => kollegeAntwort(a, "nein")}>
                       ✕ {tt("Geht bei mir nicht")}</button>

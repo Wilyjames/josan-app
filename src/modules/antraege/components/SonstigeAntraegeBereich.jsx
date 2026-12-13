@@ -40,15 +40,7 @@ export function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }
   const [notiz, setNotiz] = useState("");
   const [datei, setDatei] = useState(null);
   const [dateiGeprueft, setDateiGeprueft] = useState(!a.dateiId);
-  const ti = typInfo(a.typ), st = statusInfo(a.status);
-  // N3 Q2 (13.12) · clé n3:q2_reste_1213 (imports l.33 : tauschPruefung1213.js, TauschPruefung1213.jsx) — le collègue est jugé avant l'accord (fonction de la case, Nachweis du jour,
-  // Einweisung confirmée). AUS : `q2` faux, le crochet ne lit rien, aucune ligne rendue, Genehmigen comme hier.
-  const q2 = a.typ === "tausch" && ["kollege", "beantragt", "pruefung", "rueckfrage"].includes(a.status) && tauschPruefungAn();
-  const [q2Einweisung, setQ2Einweisung] = useState(false);
-  const q2Daten = useTauschPruefungDaten(a, q2);
-  const q2Urteil = useMemo(() => (q2 && q2Daten ? tauschPruefen({ antrag: a, ...q2Daten,
-    bestaetigt: a.einweisungBestaetigt || (q2Einweisung ? { von: rolleLabel(drole) } : null) }) : null), [q2, q2Daten, a, q2Einweisung, drole]);
-  const q2Sperre = q2 && a.status !== "kollege" ? (q2Urteil ? genehmigenFehler(q2Urteil) : tt("Qualifikation und Einweisung werden geprüft …")) : null;
+  const ti = typInfo(a.typ), st = statusInfo(a.status); const q2 = a.typ === "tausch" && ["kollege", "beantragt", "pruefung", "rueckfrage"].includes(a.status) && tauschPruefungAn(); const [q2Einweisung, setQ2Einweisung] = useState(false); const q2Daten = useTauschPruefungDaten(a, q2); const q2Urteil = useMemo(() => (q2 && q2Daten ? tauschPruefen({ antrag: a, ...q2Daten, bestaetigt: a.einweisungBestaetigt || (q2Einweisung ? { von: rolleLabel(drole) } : null) }) : null), [q2, q2Daten, a, q2Einweisung, drole]); const q2Sperre = q2 && a.status !== "kollege" ? (q2Urteil ? genehmigenFehler(q2Urteil) : tt("Qualifikation und Einweisung werden geprüft …")) : null;   // N3 Q2 (13.12) · clé n3:q2_reste_1213 : le collègue jugé avant l'accord (fonction de la case, Nachweis du jour, Einweisung confirmée). AUS : `q2` faux, rien lu, rien rendu, Genehmigen comme hier. Une seule ligne : ce fichier est cité par numéro de ligne.
   // ============================================================
   //  04.09.2026 — DÉCISION DE LA SESSION (audit § F) : « BIST DU SICHER ? »
   //  AUSSI SUR LES DÉCISIONS QUI SE PRENNENT D'UN CLIC DIRECT.
@@ -204,9 +196,7 @@ export function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }
           <span key={s.schritt} className={"antrag-tl-schritt tl-" + s.zustand}>{tt(s.wort)}</span>
         ))}
       </div>
-      {q2 && <TauschPruefungKarte urteil={q2Urteil} bestaetigt={q2Einweisung} onBestaetigt={setQ2Einweisung}
-        darfBestaetigen={a.status !== "kollege" && kannBearbeiten(drole, a.typ)} schonBestaetigt={a.einweisungBestaetigt || null} />}
-      {["beantragt", "pruefung", "rueckfrage"].includes(a.status) && ((kannBearbeiten(drole, a.typ) && !vorschussSelbstGesperrt(a))
+      {q2 && <TauschPruefungKarte urteil={q2Urteil} bestaetigt={q2Einweisung} onBestaetigt={setQ2Einweisung} darfBestaetigen={a.status !== "kollege" && kannBearbeiten(drole, a.typ)} schonBestaetigt={a.einweisungBestaetigt || null} />}{["beantragt", "pruefung", "rueckfrage"].includes(a.status) && ((kannBearbeiten(drole, a.typ) && !vorschussSelbstGesperrt(a))
         ? <div data-anker="chefin-vorschuss" className="kf-lt-akt no-print" style={{ flexWrap: "wrap" }}>
             {/* 04.09 — RÈGLE (3), audit-felder B (l.216) : étiquette VISIBLE
                 (un placeholder disparaît à la frappe et n'est plus une
