@@ -979,3 +979,18 @@ Réécritures **voulues** (relues, en exception) :
 - **PRESCRIPTION** (au titulaire de V394) : placer cette case en **dernier enfant** de `<div id={listeId}>` dans `NetzSteuerung.jsx`, comme le fait déjà la règle r3 (P2) « dernier enfant — rien d'autre ne bouge ». Le banc AUS redevient alors vert, à l'octet, **sans le toucher**.
   - NetzRegelTest : ses bancs AUS (`zwilling-rejeu-global-1204-aus`…) sont verts. Rien à faire, ou la même règle par prudence.
 - **Verdict** : CONFORME sur l'App.jsx (nombre de lignes), la paie, l'interface et la clé, **sauf** la prescription NetzSteuerung (AUS « à l'octet »). Après la correction, rejouer `schritt-steuerung-1204-aus` en UTC et en Berlin.
+
+## Q7ai — delta de FUSION 2888d602fc → eed1d773d2 : CONFORME ; une revue (behinderungKandidaten) ; trois fichiers q7 alignés
+
+- **Migrations du delta** :
+  - **661000** (INV, en place, non posée) : `n3_ereignis_starts_lesen` est **resserrée**. Clé `netz:qv_vorschlaege_1203` AN, l'Einsatzleitung ne voit que les départs des Abläufe de ses fonctions (règle de `tagesbericht_netz_vorschlaege_lesen`) ; la Leitung voit tout. Clé AUS : comme hier. La clé n'est pas interdite.
+  - **Inverses de 661000 et 730000** : une garde md5 refuse d'écraser un corps redéfini plus tard (730700). L'inverse de 730000 est **fidèle** (corps de 661000 avec `n3_ereignis_start`). Rien d'effacé.
+- **eed1d773d2 + mes q7**, en UTC et en Berlin : generalprobe n5, `reseau-n1-kanaele-konto-inaktiv`, `w4-reihenfolge-31-32`, q7c, Q7t-2 et q7w, **47/47**.
+- **Bancs des deux migrations touchées** (9 fichiers) : 109/110. Seul rouge : `hotfix-profil-1213-transversal` ①, « fichier client NEUF qui lit `droles` » → `src/modules/projekte/behinderungKandidaten.js` (4de4f307fe, passe ÉCRANS N2).
+  - **Revue** : `bautagebuchDarf` lit `drole + droles` du compte pour **prédire côté client** si le serveur ouvrira `bautagebuch_liste` (`baustellen.write` sur l'union des profils, la règle même du serveur). Le but est de ne pas appeler pour un 403.
+  - Elle ne distribue rien. Le serveur reste juge, et une prédiction fausse ne peut que cacher, jamais ouvrir. **Étroite et justifiée** : à entrer dans l'instantané du banc de HF2, avec ce motif (décision Z1).
+- **Fichiers q7 alignés sur la refonte de FUSION** :
+  - `_q7-migaudit.js` et `q7b-migrationen` sont repris de FUSION : `SANTE_MOTIVEE` y devient la liste unique de Q7b et Q7c, et q7b reçoit la clé de MESURE.
+  - `q7c-branches` importe cette liste. Les 5 entrées sont identiques à la liste locale retirée.
+  - Ma branche : dossier q7 **95/95** en UTC et en Berlin. Sur eed1d773d2 avec ces fichiers : q7b et q7c **33/33**.
+  - FUSION peut désormais prendre mes trois fichiers tels quels (sur-ensemble de sa version).

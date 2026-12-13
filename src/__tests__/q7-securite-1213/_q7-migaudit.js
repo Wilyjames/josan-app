@@ -12,6 +12,16 @@ import path from "node:path";
 export const MIG = path.join(process.cwd(), "supabase", "migrations");
 export const RB = path.join(process.cwd(), "supabase", "rollback");
 
+// Z1 fusion (13.12) : déplacée de q7c-branches-1213-pglite.test.js, à l'identique — UNE liste pour Q7b et Q7c (accord Z1).
+/** Lecture de santé motivée : le Verbandbuch, pour qui le tient. */
+export const SANTE_MOTIVEE = Object.freeze({
+  "20261213630310_zwilling_messung_unfall_verwaltung.sql": "Verwaltung, qui tient le Verbandbuch ; nombre et date seulement",
+  "20261213630300_zwilling_messung_schaden.sql": "corps remplacé par 20261213650200 (part Arbeitsunfall sous lesen.verbandbuch) — ③ l'exécute",
+  "20261213650200_q7c_messung_haerten.sql": "la part Arbeitsunfall sous hat_recht_fuer(…, 'lesen.verbandbuch') — ③ l'exécute",
+  "20261213631100_zwilling_messung_stand.sql": "corps remplacé par 20261213720200 (date du Verbandbuch sous lesen.verbandbuch pour « schaden ») — ③ l'exécute",
+  "20261213720200_q7d_messung_stand_verbandbuch.sql": "« unfall » (Verwaltung) ; « schaden » sous hat_recht_fuer(…, 'lesen.verbandbuch') — ③ l'exécute",
+});
+
 const ohneKommentar = (t) => t.replace(/--[^\n]*/g, "").replace(/\/\*[\s\S]*?\*\//g, "");
 
 /** Les fonctions et tables qu'un fichier de migration crée (ou redéfinit). */

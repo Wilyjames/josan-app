@@ -16,7 +16,7 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import { q7Welt, versuch, ALLE, PROFILE, U } from "./_q7.js";
-import { MIG, objekteDerMigration, inverseDerMigration, funktionUrteil, tabelleUrteil } from "./_q7-migaudit.js";
+import { MIG, objekteDerMigration, inverseDerMigration, funktionUrteil, tabelleUrteil, SANTE_MOTIVEE } from "./_q7-migaudit.js";
 
 const FEST = ["20261213120000_zwilling_alle_sinne.sql", "20261213121300_zwilling_nur_hauptprofil.sql", "20261213121310_zwilling_traeger_klassen_nachtrag.sql",
   "20261213140000_zwilling_leitstand_voll.sql", "20261213153000_josan_voll_messung_baustelle.sql", "20261213170000_zwilling_concept_reste.sql",
@@ -26,7 +26,8 @@ const FEST = ["20261213120000_zwilling_alle_sinne.sql", "20261213121300_zwilling
 const LISTE = [...FEST, ...fs.readdirSync(MIG).filter((f) => /^202612136[34]\d{4}_.*\.sql$/.test(f)).sort()];
 const KEYS = ["zwilling:ein_zustand_1213", "zwilling:katalog_verteilung_1213", "zwilling:regler_1213", "zwilling:schliessen_katalog_1213",
   "zwilling:alle_sinne_1213", "zwilling:leitstand_voll_1213", "zwilling:fristen_wirken_1213", "zwilling:concept_reste_1213",
-  "josan:voll_handeln_1213", "fix:nur_hauptprofil_1213", "diag:fehler_zaehler"];
+  "josan:voll_handeln_1213", "fix:nur_hauptprofil_1213", "diag:fehler_zaehler",
+  "zwilling:messung_alles_1213"];   // Z1 fusion (13.12) : la clé de MESURE, clé du jour (comme Q7c) — sans elle, les RPC de mesure rendent 55000 avant la garde de l'appelant
 /** Ouvertes à tout compte connecté, par construction : le compteur d'erreurs du client ; deux lignes Josan du Mitarbeiter. */
 const OFFEN_FUER_ALLE = ["client_fehler_zaehlen", "zwilling_josan_ja_messen"];
 /** Réservées à la Leitung (Geschäftsführung, Administrator). */
@@ -69,7 +70,7 @@ describe("Q7b ① — les objets des migrations du jour, sur le catalogue", () =
     for (const m of LISTE) {
       const t = fs.readFileSync(`${MIG}/${m}`, "utf8").replace(/--[^\n]*/g, "");
       const x = t.match(PAIE_SANTE_TAB);
-      if (x) treffer.push(`${m} : ${x[0]}`);
+      if (x && !SANTE_MOTIVEE[m]) treffer.push(`${m} : ${x[0]}`);   // Z1 fusion (13.12, accord Z1) : les seules exceptions sont celles de Q7c, motivées et exécutées par son ③ — importées, aucune autre
     }
     expect(treffer).toEqual([]);
   });
