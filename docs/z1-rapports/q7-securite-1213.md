@@ -673,3 +673,19 @@ Réécritures **voulues** (relues, en exception) :
 - 730000 = corps de 050000 plus la seule ligne « material ».
 - La règle « profil principal » de 121300 vit dans `zwilling_verteil_profile` / `zwilling_fakten_lesen` (côté lecture), que 730000 ne redéfinit pas.
 - Si HF1 740300 ajoute la règle à l'écriture, c'est un ajout, pas la réparation d'une perte : à auditer comme tel à sa poussée.
+
+## Q7u — HF2 20261213740100 `zwilling_q1_glocke_anker` (@31c49e923c) ; corrections de bancs HF3 (2f3d83f01e)
+
+- **740100** : données seulement, 37 rattachements « glocke » dans `zwilling_anker`.
+  - Chacun n'est inséré que si sa ligne du catalogue existe ; `on conflict do nothing`, aucune ligne existante touchée.
+  - Aucune fonction, aucun droit, aucune table : `zwilling_anker` reste fermée à tout appel direct.
+  - Les 37 types sont tous hors paie, absences, santé, Kraftstoff et cloches à la personne seule (liste relue un à un ; écartés par HF2 et notés dans la migration).
+  - Inverse : `select 1`, rien n'est effacé (les rattachements restent, inertes clé `zwilling:q1_konzept_1213` éteinte).
+  - Le banc de garde de HF2 compte exactement 140 plus 37, et un témoin prouve qu'une 38e ligne le rend rouge. **Conforme.**
+- **Arbre fusionné** avec 740100 : q7c, q7t et t38r16 **25/25 en UTC et en Berlin**.
+- **HF3 2f3d83f01e** (les 6 rouges venus du merge de F2B) : aucun affaiblissement.
+  - concept-reste : vrai défaut corrigé dans le code (style F2B posé seulement sous `leitstandAn()`, feuille d'hier à l'octet clé éteinte), assertion intacte.
+  - hotfix-regler-voll ③ : toujours exacte (catalogue de 26 épinglé, chaque ligne comptée).
+  - q6-simulator ① : listes exactes, ordre d'hier gardé, aucune sorte Q6.
+  - q6-weitere : suit l'arbitrage.
+  - Aucun fichier `supabase/` touché.
