@@ -68,7 +68,7 @@ import { useBueroProjekte } from "../useBueroProjekte.js"; import { bueroVariant
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js"; import LnIkon, { mitQuelleIkon } from "./LnIkon.jsx"; import { LAGE_ROT, LAGE_AMBER, kernLage, aktZeile } from "../postfachKarte.jsx"; import { usePasstPlatzhalter } from "../../../lib/feldPassung.js";   // M13 (04.12) format LN : LnIkon, les icônes du module à la place des emoji (règle 9)
 import { clean } from "../../../lib/format.js"; import "../lnPostfachBreite.css";   // 17.11 : rangée de filtres pleine largeur au bureau (LN-Management)
-import { useAssistentMelden, postfachRadarKonstate } from "../../zwillingZustand/assistenten.js"; import { postfachBauen } from "../../zwillingRegler/q3/lnFakten.js"; /* Z1 étape 2b (zwilling:ein_zustand_1213, AUS : rien ne part ; zeilenneutral) */ import DatumFeld from "../../../components/DatumFeld.jsx";   // 01.10 : plus un seul champ de date nu (banc agenten-datumfeld)
+import { useAssistentMelden, postfachRadarKonstate } from "../../zwillingZustand/assistenten.js"; /* Z1 étape 2b (zwilling:ein_zustand_1213, AUS : rien ne part ; zeilenneutral) */ import DatumFeld from "../../../components/DatumFeld.jsx";   // 01.10 : plus un seul champ de date nu (banc agenten-datumfeld)
 import { dateLabel, revDate, isoDay } from "../../../lib/dates.js"; import { berlinTag, berlinZeit } from "../../../lib/dates.js";   // M3 GROS-3 n°16/17
 import { prepFile, getFile, downloadDataUrl } from "../../../lib/files.js";
 // 23.10.2026 · Wortlaut « oui tout ce qui est LN uniquement en pdf » — MEME le
@@ -232,7 +232,7 @@ export default function LnPostfach({
     zeiger: Array.isArray(zeigerQ.data) ? zeigerQ.data : null,
     schichten, varianteFuer: bueroVarianteLeser(bueroProjekte),   // OF-1 : AUS = null
   }), [dokQ.data, lnState, data, standQ.data, zeigerQ.data, schichten, bueroProjekte]);
-  useAssistentMelden("ln_postfach_radar", postfachBauen(postfachRadarKonstate), rechnung.deck); /* Z1 · étape 2b : prestations confirmées sans LN → file du Zwilling */ const kaesten = rechnung.kaesten;
+  useAssistentMelden("ln_postfach_radar", postfachRadarKonstate, rechnung.deck); /* Z1 · étape 2b : prestations confirmées sans LN → file du Zwilling */ const kaesten = rechnung.kaesten;
   const lesungAlle = rechnung.lesung;
   const stand = rechnung.stand;
 

@@ -7,8 +7,7 @@
 //   ⑤ R3 : Unterkunft et Fahrgemeinschaft connaissent le plan proposé avant qu'il soit écrit ;
 //   ⑥ A8 : les propositions suivent le plan (l'envoi fait relire les modules qui en dépendent) ;
 //   ⑦ O2 : le Vorausblick donne la Machbarkeit et la Wochenprognose Kraftstoff des semaines à venir ;
-//   ⑧ R2 : Statistik compte les heures du plan en jeu, Notation ne pose plus de zéro non mesuré ;
-//   ⑨ A7 : LN-Prüfscore et Postfach-Radar alimentent le maillon 5 en heures.
+//   ⑧ R2 : Statistik compte les heures du plan en jeu, Notation ne pose plus de zéro non mesuré.
 // ============================================================
 import { describe, it, expect, vi, afterEach } from "vitest";
 import fs from "node:fs";
@@ -411,62 +410,5 @@ describe("⑧ R2 — tous les sens écrivent avec titulaire, Frist ET heures : S
   it("les hôtes : une ligne existante chacun (Statistik, Notation)", () => {
     expect(lies("src/modules/statistik/components/WirtschaftCockpit.jsx")).toContain('const q3StatBauen = useStatistikBauen(statistikKonstate, sinnHeute); useSinnMelden("statistik_entscheidungen", q3StatBauen,');
     expect(lies("src/modules/notation/components/StellungnahmeBereich.jsx")).toContain('useSinnMelden("notation", notationBauen(notationKonstate),');
-  });
-});
-
-describe("⑨ A7 — LN-Prüfscore et Postfach-Radar alimentent le maillon 5 « Nachgewiesen » en heures", () => {
-  const SCORES = [{ e: { key: "KW51|0|0", title: "Baustelle Nord", dd: "2026-12-14T00:00:00Z", stunden: 16 }, s: { unterschiede: [{ feld: "stunden" }], stufe: "kritisch" } }];
-  const DECK = { gemessen: true, erwartungen: [
-    { bestaetigt: true, stand: "offen", baustelleKey: "k-ost", baustelle: "Baustelle Ost", sid: "s-ost-1", datum: "2026-12-14" },
-    { bestaetigt: true, stand: "gedeckt", baustelleKey: "k-ost", baustelle: "Baustelle Ost", sid: "s-ost-2", datum: "2026-12-15" },
-  ] };
-  it("pur : chaque fait porte son chantier, son jour, ses heures (Prüfscore) ou ses Schichten attendues (Radar) — sans nom", async () => {
-    await lade({});
-    const A = await import("../../zwillingZustand/assistenten.js");
-    const L = await import("../q3/lnFakten.js");
-    const p = L.lnPruefMitStunden(A.lnPruefscoreKonstate(SCORES), SCORES);
-    expect(p[0].daten).toMatchObject({ baustelle: "Baustelle Nord", tag: "2026-12-14", stunden: 16, anzahl: 1 });
-    const r = L.postfachMitSchichten(A.postfachRadarKonstate(DECK), DECK);
-    expect(r[0].daten).toMatchObject({ baustelle: "Baustelle Ost", anzahl: 1, betroffen: [{ sid: "s-ost-1", tag: "2026-12-14", baustelle: "Baustelle Ost" }] });
-    expect(JSON.stringify([p, r])).not.toMatch(/Testperson/);
-  });
-  it("AUS : bâtisseurs et file d'hier ; AN : la file garde stunden et betroffen, le détail du maillon 5 les compte", async () => {
-    await lade({});
-    let L = await import("../q3/lnFakten.js");
-    let A = await import("../../zwillingZustand/assistenten.js");
-    expect(L.lnPruefBauen(A.lnPruefscoreKonstate)).toBe(A.lnPruefscoreKonstate);
-    expect(L.postfachBauen(A.postfachRadarKonstate)).toBe(A.postfachRadarKonstate);
-    let Z = await import("../../zwillingZustand/zustand.js");
-    const roh = { id: "x", quelle: "assistent", titel: "LN prüfen", inhaber: ["lnb", "qm"], daten: { baustelle: "Baustelle Nord", stunden: 16, betroffen: [{ sid: "s1" }] } };
-    const aus = Z.faktAlsEintrag(roh, new Set(["lage"]));
-    expect(aus.stunden).toBeUndefined();
-    expect(aus.betroffen).toBeNull();
-    expect(aus.verantwortlich).toBeUndefined();
-    await lade({ [Q3]: "an" });
-    L = await import("../q3/lnFakten.js");
-    A = await import("../../zwillingZustand/assistenten.js");
-    Z = await import("../../zwillingZustand/zustand.js");
-    const an = Z.faktAlsEintrag(roh, new Set(["lage"]));
-    expect(an).toMatchObject({ stunden: 16, betroffen: [{ sid: "s1", tag: null, baustelle: null }], baustelle: "Baustelle Nord", verantwortlich: "lnb" });
-    // le détail du maillon 5 : les heures du Prüfscore (portées) et du Radar (lues sur le plan par sid)
-    const { drillGlied } = await import("../conceptReste/drill.js");
-    const fakt = (k) => Z.faktAlsEintrag({ id: k.id, quelle: "assistent", regel: k.regel, titel: k.titel, inhaber: k.inhaber, daten: k.daten }, new Set(["lage", "ln"]));
-    const pf = L.lnPruefBauen(A.lnPruefscoreKonstate)(SCORES).map(fakt);
-    const rf = L.postfachBauen(A.postfachRadarKonstate)(DECK).map(fakt);
-    const schichten = [
-      { baustelle: "Baustelle Nord", iso: "2026-12-14", stunden: 8, geplant: true, bestaetigt: true, ln: null, sid: "s-nord-1", name: "Testperson A" },
-      { baustelle: "Baustelle Nord", iso: "2026-12-14", stunden: 8, geplant: true, bestaetigt: true, ln: null, sid: "s-nord-2", name: "Testperson B" },
-      { baustelle: "Baustelle Ost", iso: "2026-12-14", stunden: 7.5, geplant: true, bestaetigt: true, ln: null, sid: "s-ost-1", name: "Testperson C" },
-    ];
-    const nord = drillGlied(5, "Baustelle Nord", { schichten, faelle: pf, heute: "2026-12-14", lnGelesen: true });
-    const lnb = nord.profile.find((p) => p.profil === "lnb");
-    expect(lnb.aktionen.find((a) => a.art === "fakt" && a.regel === "ln_pruefscore").stunden).toBe(16);
-    const ost = drillGlied(5, "Baustelle Ost", { schichten, faelle: rf, heute: "2026-12-14", lnGelesen: true });
-    expect(ost.profile.find((p) => p.profil === "lnb").aktionen.find((a) => a.regel === "ln_fehlt").stunden).toBe(7.5);
-  });
-  it("les hôtes : une ligne existante chacun (LN-Prüfpanel, Postfach, file)", () => {
-    expect(lies("src/modules/ln/components/LnPruefPanel.jsx")).toContain('useAssistentMelden("ln_pruefscore", lnPruefBauen(lnPruefscoreKonstate), (liste');
-    expect(lies("src/modules/ln/components/LnPostfach.jsx")).toContain('useAssistentMelden("ln_postfach_radar", postfachBauen(postfachRadarKonstate), rechnung.deck);');
-    expect(lies("src/modules/zwillingZustand/zustand.js")).toContain("zustandNeu: f.neu === true, ...q3FaktFelder(d, f),");
   });
 });

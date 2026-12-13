@@ -70,14 +70,6 @@ chapitres 7 et 8 (organes, raccordements, grands groupes), trouvé par le contre
   heure n'était posée, aucune Schicht ne s'y rattache → inchangé. Aucun nom. Fichier : `q3/planStunden.js` ; une ligne
   existante de `statistik/components/WirtschaftCockpit.jsx` et de `notation/components/StellungnahmeBereich.jsx` (+ import).
 
-- **A7 (ch. 7) — LN-Prüfscore et Postfach-Radar alimentent le maillon 5 « Nachgewiesen » en heures** : leurs faits
-  partaient sans chantier, jour ni heures, et la file ne transmettait ni heures ni titulaire : le détail du maillon 5
-  (`conceptReste/drill.js`) ne pouvait pas les compter. AN : le fait du LN-Prüfscore porte le chantier, le jour du LN et
-  les heures du plan de ce Kasten ; celui du Postfach-Radar porte le chantier et les Schichten attendues (sid, jour ; au
-  plus 50), dont les heures se lisent sur le plan. La file garde `stunden`, `betroffen` et le titulaire (`verantwortlich`
-  = le premier profil `inhaber`). Aucun nom. Fichiers : `q3/lnFakten.js`, `q3/faktFelder.js` ; une ligne existante de
-  `ln/components/LnPruefPanel.jsx`, `ln/components/LnPostfach.jsx` et `zwillingZustand/zustand.js` (+ import).
-
 **Bancs** : `src/modules/zwillingRegler/__tests__/q3-konzept-1213.test.jsx`. Scènes : `zwillingRegler/__tests__/browser/raccord36.html?v=assistent&q3=1`, `raccord36.html?v=vorschlag&q3=1` (`&soll=start` : lecture tombée), `zwillingRegler/__tests__/browser/q3.html?v=mitgezogen|imvorschlag` (`&dark=1`, `&an=0`).
 Scène O2 : `zwillingRegler/etape6/__tests__/browser/vorausblick.html?s=o2`.
 Captures : `docs/z1-rapports/captures-q3k-1213/`.

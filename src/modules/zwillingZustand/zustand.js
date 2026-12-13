@@ -10,7 +10,7 @@
 //  AUS (clé absente ou ≠ "an") : zustandAn() faux → rien n'est lu, rien n'est publié, la file d'hier à l'octet.
 // ============================================================
 import { schalterAn } from "../../data/backendFlag.js";
-import { REGEL_ANKER } from "../zwillingRegler/anker.js"; import { conceptResteAn } from "../zwillingRegler/conceptReste/schalter.js"; import { objektFuerFakt } from "../zwillingRegler/conceptReste/objekte.js"; import { q3FaktFelder } from "../zwillingRegler/q3/faktFelder.js";   // Z1 C-reste (13.12) R7 — AUS : rien
+import { REGEL_ANKER } from "../zwillingRegler/anker.js"; import { conceptResteAn } from "../zwillingRegler/conceptReste/schalter.js"; import { objektFuerFakt } from "../zwillingRegler/conceptReste/objekte.js";   // Z1 C-reste (13.12) R7 — AUS : rien
 
 export const ZUSTAND_SCHALTER = "zwilling:ein_zustand_1213";
 export function zustandAn() { try { return schalterAn(ZUSTAND_SCHALTER) === true; } catch { return false; } }
@@ -56,7 +56,7 @@ export function faktAlsEintrag(f, erreichbar) {
     objekte: Array.isArray(d.objekte) ? d.objekte : [],
     person: d.person || null, grund: null, stand: d.stand || null, betroffen: null,
     nichtGemessen: false,
-    zwillingVia: "zustand", zustandQuelle: f.quelle, zustandNeu: f.neu === true, ...q3FaktFelder(d, f),   // Q3 · A7 : AUS, rien de plus
+    zwillingVia: "zustand", zustandQuelle: f.quelle, zustandNeu: f.neu === true,
   };
 }
 
