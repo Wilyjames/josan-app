@@ -90,4 +90,22 @@ export const QUELLEN = {
     const r = await bilanzRepository.wochen();
     return Array.isArray(r) ? r : null;
   }),
+  /** Z1 josan:voll_handeln_1213 — ce qui manquait au Vorausblick (« teilweise ») : documents, leurs types, Schulungen,
+   *  par la lecture que la Verwaltung fait déjà ; sans pièce « medizinisch », sans note ni fichier. Clé AUS : null, aucun appel. */
+  zVorausblickVoll: sicher(async (ctx) => {
+    const { vollHandelnAn } = await import("../../../lib/assistent/wissen/vollHandeln.js");
+    if (!vollHandelnAn() || !darf(ctx, "lage") || !(darf(ctx, "dokumente") || darf(ctx, "stamm"))) return null;
+    const { verwaltungRepository } = await import("../../verwaltung/repository.js");
+    const d = await verwaltungRepository.uebersicht();
+    if (!d || !Array.isArray(d.maDokumente) || !Array.isArray(d.dokumentTypen)) return null;
+    const typen = d.dokumentTypen.filter((t) => t && t.kategorie !== "medizinisch");
+    const erlaubt = new Set(typen.map((t) => t.id));
+    return {
+      dokumentTypen: typen,   // le régime des types (aucune donnée de personne)
+      maDokumente: d.maDokumente.filter((x) => x && erlaubt.has(x.typId)).map((x) => Object.fromEntries(Object.entries(x)
+        .filter(([k]) => !/datei|file|url|notiz|foto|bild|scan/i.test(k)).map(([k, v]) => [k, k === "pruefung" && v ? { status: v.status } : v]))),
+      schulungen: Array.isArray(d.schulungen) ? d.schulungen.filter(Boolean).map((s) => ({ id: s.id, mitarbeiterId: s.mitarbeiterId, thema: s.thema,
+        von: s.von, bis: s.bis, bisDatum: s.bisDatum, datum: s.datum, deletedAt: s.deletedAt })) : null,
+    };
+  }),
 };
