@@ -315,6 +315,27 @@ describe("Bande Zwilling des modules (etape5/ZwillingModulBand.jsx)", () => {
   });
 });
 
+describe("Tiroir du Josan-Knopf : la voix du Zwilling (etape5/ZwillingStimme.jsx, raccord7/StimmeGesamt.jsx)", () => {
+  const BAND = { anzahl: 3, stunden: 16, ungemessen: 1, schwere: "rot", modul: "Einsatzsteuerung", satz: "Wochenplan", schutz: null,
+    beste: { id: "a", regel: "schicht_problem", text: "Schicht ohne Besetzung", ursache: "Für die Schicht fehlt eine Person.", anker: "plan.x", beleg: {} } };
+  it("AUS : la section d'hier (zst-)", async () => {
+    await lade({ "zwilling:modul_band_1213": "an" });
+    const { default: S } = await import("../etape5/ZwillingStimme.jsx");
+    expect(r(h(S, { stand: { view: "plan", band: BAND }, onGehZu: () => {} }))).toContain("zst-satz");
+  });
+  it("AN : en-tête, UN chiffre fort, heures et non-mesuré en statuts, l'action principale avec son pourquoi", async () => {
+    await lade({ "zwilling:modul_band_1213": "an", ...P });
+    const { default: S } = await import("../etape5/ZwillingStimme.jsx");
+    const html = r(h(S, { stand: { view: "plan", band: BAND }, onGehZu: () => {} }));
+    expect(html).toContain('class="zp"');
+    expect(html).toMatch(/<b data-ton="gefahr">3<\/b>/);
+    expect(html).toContain("16 h im Spiel");
+    expect(html).toContain('data-stand="ungemessen"');
+    expect(html.match(/data-art="prim"/g)).toHaveLength(1);
+    sauber(html);
+  });
+});
+
 describe("④ fichiers de la coque intouchés", () => {
   it("App.jsx ne cite pas la clé ; la clé a sa fiche", () => {
     expect(lies("src/legacy/App.jsx")).not.toContain("premium_ueberall_1213");
