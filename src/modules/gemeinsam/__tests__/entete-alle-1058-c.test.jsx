@@ -45,6 +45,9 @@ function ohne1058c(rel, s) {
     s = s.replace('onGehZu={lageSichtErlaubt(drole, "assistent") ? onGehZu : null} />', "onGehZu={onGehZu} />");
     // Z1 (13.12, clé zwilling:katalog_verteilung_1213) : « Alles erledigt » vrai (portes du plan ET file du Kompass) — pas de 1058-c : retiré aussi (paires exactes).
     s = s.replace('import { verteilungAn } from "../../zwillingRegler/stand.js";   // Z1 (13.12)\n', "");
+    // Z1 étape 3 (13.12, clé zwilling:stundenkette_1213) : la chaîne de l'heure en tête du Leitstand — paires exactes.
+    s = s.replace(/import StundenKette from "\.\.\/\.\.\/zwillingRegler\/components\/StundenKette\.jsx";[^\n]*\n/, "");
+    s = s.replace(/ {6}\{stundenKetteAn\(\) && [^\n]*\n/, "");
     s = s.replace("function Erledigen({ zeilen, onGehZu, ruhig = null }) {\n  const offen = ruhig === null ? zeilen.filter((z) => !z.fertig).length : ruhig ? 0 : 1;   // Z1 (13.12) : clé zwilling:katalog_verteilung_1213 — « Alles erledigt » seulement si TOUT est vrai (AUS : ruhig null, hier)",
       "function Erledigen({ zeilen, onGehZu }) {\n  const offen = zeilen.filter((z) => !z.fertig).length;");
     { const a = s.indexOf("  // Z1 · étape 1 (clé zwilling:katalog_verteilung_1213) : une seule vérité"); const e = "  const zuTun = nOffen > 0;";

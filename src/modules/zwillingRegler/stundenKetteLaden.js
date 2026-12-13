@@ -1,0 +1,93 @@
+// ============================================================
+//  Z1 · ÉTAPE 3 — LES LECTURES DE LA CHAÎNE DE L'HEURE (clé zwilling:stundenkette_1213). Aucune écriture hors du Soll.
+//   · le Wochenplan de la semaine en cours et de la précédente (les deux lectures de l'app : plan:index + wochenLesen) ;
+//   · le magasin des LN (state:ln) ;
+//   · le Soll de la Leitung (zwilling_soll_lesen) ; un geste (zwilling_soll_setzen).
+//  Lecture tombée : `null` (« nicht gemessen ») — jamais un zéro inventé. AUS : rien n'est lu.
+// ============================================================
+import { useEffect, useState } from "react";
+import { stundenKetteAn } from "./stundenKette.js";
+import { isoDay } from "../../lib/dates.js";
+
+export const REFUS = Object.freeze({
+  "55000": "Die Stundenkette ist gerade ausgeschaltet.",
+  "42501": "Nur die Geschäftsführung oder der Administrator kann das Soll festlegen.",
+  "22023": "Dieser Wert ist nicht gültig — bitte prüfen.",
+});
+export const REFUS_SONST = "Nicht gespeichert — bitte erneut versuchen.";
+export const refusText = (r) => REFUS[String((r && r.code) || "")] || REFUS_SONST;
+
+async function echtesRpc(name, args) {
+  const { supabase } = await import("../../supabase.js");
+  const { data, error } = await supabase.rpc(name, args);
+  if (error) throw error;
+  return data;
+}
+async function tor(name, args, rpc = echtesRpc) {
+  try { return await rpc(name, args); } catch (e) { return { fehler: true, code: String((e && e.code) || "") }; }
+}
+
+export async function sollLesen({ rpc } = {}) {
+  const r = await tor("zwilling_soll_lesen", {}, rpc);
+  return !r || r.fehler || !Array.isArray(r.soll) ? { fehler: true, code: (r && r.code) || "" } : r;
+}
+export async function sollSetzen({ ziel, geste, wert = null, einheit = null, abgeleitet = null }, { rpc } = {}) {
+  const r = await tor("zwilling_soll_setzen", { p_ziel: ziel, p_geste: geste, p_wert: wert, p_einheit: einheit, p_abgeleitet: abgeleitet }, rpc);
+  if (!r || r.fehler) return { fehler: true, code: (r && r.code) || "" };
+  try {
+    const { logEreignis, verlaufAkteur } = await import("../../lib/verlauf.js");
+    const a = (() => { try { return verlaufAkteur(); } catch { return null; } })();
+    await logEreignis({ domaene: "system", aktion: "zwilling_soll", akteur: (a && a.name) || "", rolle: (a && a.drole) || "", ref: ziel, vorher: null, nachher: { geste, wert, einheit } });
+  } catch { /* le journal du serveur (zwilling_soll_verlauf) garde la trace */ }
+  return r;
+}
+
+/** Le lundi (ISO) de la semaine d'un jour. */
+export function montagVon(tag) {
+  const d = new Date(`${String(tag).slice(0, 10)}T12:00:00Z`);
+  const wt = (d.getUTCDay() + 6) % 7;
+  d.setUTCDate(d.getUTCDate() - wt);
+  return d.toISOString().slice(0, 10);
+}
+
+/** Les semaines du plan dont le lundi est dans [von, bis] (ISO), à partir de l'index. */
+async function wochenImFenster(vonMontag, bisMontag) {
+  const { planungRepository, wochenLesen } = await import("../../data/repositories/planung.js");
+  const { dayDate } = await import("../../lib/dates.js");
+  const idx = await planungRepository.listWeeks();
+  if (!Array.isArray(idx)) return null;
+  const alle = (await wochenLesen(idx)).filter(Boolean);
+  return alle.filter((w) => { const m = w && w.monday ? dayDate(w.monday, 0) : null; const iso = m ? isoDay(m) : ""; return iso >= vonMontag && iso <= bisMontag; });
+}
+
+/**
+ * Le crochet de l'écran : { weeks, lnState, soll, stand } ou null tant que rien n'est lu. `lesen` : la porte (bancs, scène).
+ * `heute` : le jour de Berlin (ISO).
+ */
+export function useStundenKetteDaten(heute, { lesen = null } = {}) {
+  const an = stundenKetteAn();
+  const [d, setD] = useState(null);
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    if (!an) return undefined;
+    let lebt = true;
+    (async () => {
+      let r;
+      if (lesen) r = await lesen();
+      else {
+        const mo = montagVon(heute);
+        const vor = new Date(`${mo}T12:00:00Z`); vor.setUTCDate(vor.getUTCDate() - 7);
+        const { sGet } = await import("../../lib/storage.js");
+        const [weeks, lnState, soll] = await Promise.all([
+          wochenImFenster(vor.toISOString().slice(0, 10), mo).catch(() => null),
+          sGet("state:ln", null).catch(() => null),
+          sollLesen(),
+        ]);
+        r = { weeks, lnState, soll: soll && !soll.fehler ? soll : null, stand: new Date().toISOString() };
+      }
+      if (lebt) setD(r);
+    })();
+    return () => { lebt = false; };
+  }, [an, heute, lesen, n]);
+  return { daten: d, neu: () => setN((x) => x + 1) };
+}
