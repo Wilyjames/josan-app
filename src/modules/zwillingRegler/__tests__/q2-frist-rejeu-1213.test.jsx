@@ -85,9 +85,9 @@ describe("②b l'onglet Fristen premium", () => {
     expect(aus).not.toMatch(/rejeu-q2/);
     karte(AN);
     const an = p();
-    expect(an).toMatch(/<section class="zrv-rejeu" data-anker="zwilling\.regler\.frist\.rejeu-q2"/);
+    expect(an).toMatch(/<section class="zrv-rejeu"[^>]*data-anker="zwilling\.regler\.frist\.rejeu-q2"/);
     expect(an).toMatch(/class="zpl-knopf" data-geste="frist-durchspielen-q2"/);
-    expect(an.replace(/<section class="zrv-rejeu" data-anker="zwilling\.regler\.frist\.rejeu-q2"[\s\S]*?<\/section>/, "")).toBe(aus);
+    expect(an.replace(/<section class="zrv-rejeu"[^>]*data-anker="zwilling\.regler\.frist\.rejeu-q2"[\s\S]*?<\/section>/, "")).toBe(aus);
     expect(an).not.toMatch(/<select/i); expect(an).not.toMatch(/type="date"/);
   });
 });
@@ -113,7 +113,7 @@ describe("③ le geste", async () => {
     expect(rpc).toHaveBeenCalledWith("zwilling_frist_rejeu", { p_art: "objektiv", p_element: "nk_5t", p_einheit: "werktage", p_alt: 4, p_neu: 3 });
     const t = text(finden(b, "data-anker", "zwilling.regler.frist.rejeu-q2.ergebnis")[0]);
     expect(t).toMatch(/Heute \(4 Werktage\)2 von 6 zu spät · 66,7 % fristgerecht/);
-    expect(t).toMatch(/Mit diesem Wert \(3\)4 von 7 zu spät · 42,9 % fristgerecht/);
+    expect(t).toMatch(/Mit diesem Wert \(3 Werktage\)4 von 7 zu spät · 42,9 % fristgerecht/);
   });
   it("refus : la phrase du Regler ; sans données : « keine datierten Fälle »", async () => {
     let e = <FristRejeu art="objektiv" element="nk_5t" einheit="werktage" neu={3} rpc={async () => { throw Object.assign(new Error("x"), { code: "42501" }); }} />;

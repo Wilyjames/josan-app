@@ -77,8 +77,8 @@ export default function FristRejeu({ art, element = "", einheit, neu = null, fri
   };
   const k = REJEU_FRISTEN[`${art}:${el}`];
   return (
-    <section className={K.block} data-anker="zwilling.regler.frist.rejeu-q2" aria-label={tt("Vor dem Speichern durchspielen")}>
-      <h3>{tt("Vor dem Speichern: die letzten vier Wochen")}</h3>
+    <section className={K.block} style={premium ? { display: "flex", flexDirection: "column", gap: "var(--tbd-s2)", marginTop: "var(--tbd-s3)", minWidth: 0 } : undefined} data-anker="zwilling.regler.frist.rejeu-q2" aria-label={tt("Vor dem Speichern durchspielen")}>
+      <h3 style={premium ? { margin: 0 } : undefined}>{tt("Vor dem Speichern: die letzten vier Wochen")}</h3>
       {art === "veraltet" ? <p className={K.hinweis}>{tt("Für „Veraltet nach“ hält die App keinen Verlauf der Messzeitpunkte: nachgespielt wird auf den offenen Fällen von heute.")}</p> : null}
       {!eingabe ? <p className={K.hinweis}>{tt(k.einheit !== einheit ? `Nachspielen nur in ${k.einheit === "werktage" ? "Werktagen" : k.einheit === "tage" ? "Tagen" : "Stunden"} möglich.` : "Bitte einen ganzen Wert eingeben, dann durchspielen.")}</p> : null}
       {r && r.fehler ? <p className={K.hinweis} role="status">{tt(r.code ? refusText(r) : "Nachspielen gerade nicht möglich — Speichern geht trotzdem.")}</p> : null}
@@ -86,7 +86,7 @@ export default function FristRejeu({ art, element = "", einheit, neu = null, fri
       {r && !r.fehler && r.quelle ? (
         <ul className={K.liste} style={premium ? { display: "grid", gap: "var(--tbd-s1)", margin: 0, padding: 0, listStyle: "none" } : undefined} data-anker="zwilling.regler.frist.rejeu-q2.ergebnis">
           <li className={K.zeile} style={premium ? { display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: "var(--tbd-s2)", minWidth: 0 } : undefined}><span className={K.meta}>{tt("Heute")} ({alt} {tt(einheit === "werktage" ? "Werktage" : einheit === "tage" ? "Tage" : "Stunden")})</span><b>{tt(rejeuZeile(art, r.heute))}</b></li>
-          <li className={K.zeile} style={premium ? { display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: "var(--tbd-s2)", minWidth: 0 } : undefined}><span className={K.meta}>{tt("Mit diesem Wert")} ({neu})</span><b>{tt(rejeuZeile(art, r.simuliert))}</b></li>
+          <li className={K.zeile} style={premium ? { display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: "var(--tbd-s2)", minWidth: 0 } : undefined}><span className={K.meta}>{tt("Mit diesem Wert")} ({neu} {tt(einheit === "werktage" ? "Werktage" : einheit === "tage" ? "Tage" : "Stunden")})</span><b>{tt(rejeuZeile(art, r.simuliert))}</b></li>
         </ul>
       ) : null}
       <div className={premium ? "zrv-reihe" : "zrg-reihe"} style={{ justifyContent: "flex-start" }}>

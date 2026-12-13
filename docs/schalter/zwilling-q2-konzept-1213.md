@@ -228,4 +228,21 @@ date tenue → « ohne Datum ». Écrans : Leitstand classique, D1 premium, Leit
 Banc : `src/modules/zwillingRegler/__tests__/q2-soll-datum-1213.test.jsx`. Captures `leitstand-soll-datum{,-d1,-premium}-*`,
 `regler-glieder-soll-datum-*`.
 
+**AN (18) — ligne 68 du tri de C : l'effet rejoué sur les quatre dernières semaines, pour les Fristen qui n'en avaient pas.**
+HF2 (556c4728ae, sur hotfix-profil) rejoue « schritt » et les deux Ziele de la chaîne (plan_bestaetigt, ln_3t). Ici, dans
+l'onglet Fristen du Regler (vue fix2 et premium), avant « Speichern » : « Vor dem Speichern: die letzten vier Wochen »,
+« Heute » (valeur en vigueur : réglage firma, sinon le Standard) / « Mit diesem Wert », pour vorwarnung (fuhrpark,
+nachweis, abfahrt), objektiv (entscheidung_2t, blockiert_2t, abwesenheit_tag, ruecklauf_2t, beleg_48h, nk_5t), relance
+(nachtrag) et veraltet (messung). Calcul au serveur : **migration additive `20261213731200_q2_frist_rejeu.sql`** —
+`zwilling_frist_rejeu(p_art, p_element, p_einheit, p_alt, p_neu)`, lecture seule, des nombres (anzahl, spaet, quote),
+jamais un nom ni un identifiant ; données : `zwilling_fakten` (erste_am, geschlossen_am, frist ; faits protégés exclus) et
+`nachtrag_verlauf` ; garde du Regler (42501 / 55000) puis clé q2 (55000) ; hors catalogue / hors borne : 22023.
+Inverse `supabase/rollback/20261213731200_q2_frist_rejeu_inverse.sql` (retire les deux fonctions neuves, aucune donnée).
+LIMITES dites à l'écran : « Veraltet nach » — aucun historique des moments de mesure : rejeu sur les faits ouverts
+d'AUJOURD'HUI ; « vorschuss_2t » — aucun fait daté : « keine datierten Fälle ». Mise en commun avec HF2 à la fusion :
+la branche « autres sortes » de FristDurchspielen (« noch kein Nachspielen ») est couverte par ce bloc sous la clé q2.
+Bancs : `src/modules/zwillingRegler/__tests__/q2-frist-rejeu-1213-pglite.test.js` (serveur),
+`src/modules/zwillingRegler/__tests__/q2-frist-rejeu-1213.test.jsx` (client). Scène :
+`hotfix-regler.html?tab=fristen&q2=1` (`&premium=1`). Captures `regler-frist-rejeu{,-premium}-*`.
+
 **Retour** : retirer la clé de `read_from`. Rien côté serveur.
