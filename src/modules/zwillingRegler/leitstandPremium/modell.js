@@ -11,7 +11,7 @@ import { ketteVoll, anteileAusHistorie, sollJeGliederVoll, profilSollAusGesamt }
 import { ausnahmen, zustandKacheln, ausnahmenDeckel } from "../leitstand/ausnahmen.js";
 import { fensterFrei } from "../q6/zeitraum.js";   // Q6 15.6 : `w:N` en plus des trois clés d'hier (mêmes fenêtres)
 import { aeltesterFall, alterText } from "../q6/alter.js";
-import { q1Rechnen } from "../q1Konzept/rechnen.js";   // Q1 (zwilling:q1_konzept_1213) ; AUS : null
+import { q1Rechnen } from "../q1Konzept/rechnen.js"; import { ketteMitSollEngpass } from "../q1Konzept/q1Konzept.js";   // Q1 (zwilling:q1_konzept_1213) ; AUS : null
 
 const isoVonWoche = (w) => { const m = w && w.monday ? dayDate(w.monday, 0) : null; return m ? isoDay(m) : ""; };
 
@@ -26,10 +26,11 @@ export function leitstandRechnen(daten, faelle = [], heute, zeitraum = "woche") 
   // HF1 ligne C #34 (fix:stundenkette_wahrheit_1213) : les conditions sur les 4 semaines À VENIR (hier : jours échus) ; Vorwoche rejouée
   const bed = bedingungenMessen(fq, wahrheitAn() && zeitraum !== "vorwoche" ? bedingungsEinsaetze(daten.weeks, heute, { lnState: daten.lnState, stand: daten.stand || null }) : v.einsaetze);
   const soll = sollJeGliederVoll(daten.soll ? daten.soll.soll : [], anteileAusHistorie(daten.historie ? daten.historie.zeilen : []), { gemessen: v.gemessen, ...(q1 ? { fristen: q1.fristen, vertrag: q1.vertrag } : {}) });
-  const aus = ausnahmen(fq, { einsaetze: v.einsaetze, fenster, deckel: ausnahmenDeckel(v.kette), katalogProfile: (regel) => katalogProfileFuerRegel(regel), engpass: q1 ? q1.engpass : null })
+  const kq = q1 ? ketteMitSollEngpass(v.kette, soll) : v.kette;   // Q1 #47 (décision Z1) : goulot = plus grand écart au Soll ; AUS : la chaîne d'hier
+  const aus = ausnahmen(fq, { einsaetze: v.einsaetze, fenster, deckel: ausnahmenDeckel(v.kette), katalogProfile: (regel) => katalogProfileFuerRegel(regel), engpass: q1 ? kq.engpass : null, kette: q1 ? kq : null })
     .map((a) => { const seit = aeltesterFall(faelle, a.regel); return { ...a, seit, alter: alterText(seit, heute) }; });
-  const gewichte = profilSollAusGesamt(v.kette, soll, q1 ? [...bed, q1.organisation] : bed);
-  return { ...v, fenster, bed, soll, aus, gewichte, kacheln: zustandKacheln({ kette: v.kette, bed, aus }), ...(q1 ? { bilanz: q1.bilanz } : {}) };
+  const gewichte = profilSollAusGesamt(kq, soll, q1 ? [...bed, q1.organisation] : bed);
+  return { ...v, fenster, bed, soll, aus, gewichte, kacheln: zustandKacheln({ kette: kq, bed, aus }), ...(q1 ? { kette: kq, bilanz: q1.bilanz } : {}) };
 }
 
 /** La phrase du héros : { satz, ton } — le goulot et ce qu'il coûte, ou « die Kette hält ». */
@@ -39,5 +40,5 @@ export function heldSatz(r) {
   const basis = k.glieder[0] && k.glieder[0].gemessen ? k.glieder[0].wirksam : null;
   const eng = k.engpass ? k.glieder[k.engpass - 1] : null;
   if (basis == null) return { art: "leer", basis: null, luecke: null, eng: null };
-  return { art: eng ? "engpass" : "ok", basis, luecke: k.luecke, eng, anteil: basis > 0 && k.luecke != null ? Math.max(0, 1 - k.luecke / basis) : null };
+  return { art: eng ? "engpass" : "ok", basis, luecke: k.luecke, eng, anteil: basis > 0 && k.luecke != null ? Math.max(0, 1 - k.luecke / basis) : null, ...("engpassLuecke" in k ? { nachSoll: true, unterSoll: k.engpassLuecke } : {}) };   // Q1 #47 : clé AN seulement
 }

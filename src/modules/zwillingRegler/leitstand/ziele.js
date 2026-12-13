@@ -116,16 +116,17 @@ const montag = (iso) => { const d = new Date(`${iso}T12:00:00Z`); d.setUTCDate(d
 const plus = (iso, n) => { const d = new Date(`${iso}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 
 /** La valeur réglée (zwilling_frist, sorte objektiv) : portée profil d'abord, puis firma. */
-export function fristFuer(fristen, profil, ziel) {
+export function fristFuer(fristen, profil, ziel, projekt = null) {   // projekt : Q1 #67 (zwilling:q1_konzept_1213) — l'appelant ne le passe que clé AN
   const l = (Array.isArray(fristen) ? fristen : []).filter((f) => f && f.art === "objektiv" && f.element === ziel && f.aktiv !== false);
-  const p = l.find((f) => f.portee === "profil" && f.portee_ref === profil) || l.find((f) => f.portee === "firma");
+  const pk = (Array.isArray(projekt) ? projekt : [projekt]).map((x) => (x == null ? "" : String(x).trim())).filter(Boolean);
+  const p = l.find((f) => f.portee === "profil" && f.portee_ref === profil) || (pk.length && l.find((f) => f.portee === "projekt" && pk.includes(f.portee_ref))) || l.find((f) => f.portee === "firma");
   return p ? { wert: Number(p.wert), einheit: p.einheit, herkunft: p.herkunft || "leitung" } : null;
 }
 
 /** Le seuil qui vaut pour un objectif : réglé, sinon le concept ; null : tout cas ouvert compte. */
-export function schwelleFuer(profil, ziel, fristen) {
+export function schwelleFuer(profil, ziel, fristen, projekt = null) {
   const s = SCHWELLEN[`${profil}:${ziel}`];
-  const f = fristFuer(fristen, profil, ziel);
+  const f = fristFuer(fristen, profil, ziel, projekt);
   if (!s && !f) return null;
   return { art: s ? s.art : "alter", wert: f ? f.wert : s.wert, einheit: f ? f.einheit : s.einheit, quelle: f ? "leitung" : "konzept" };
 }
@@ -327,7 +328,8 @@ export function profilZieleVoll(profil, kompass, ctx = {}) {
     for (const f of faelle) {
       const pf = ausPlan ? planFrist(f, einsaetze, heute) : null;
       if (ausPlan) { if (pf) planN += anzahl(f); else festN += anzahl(f); }
-      const s = pf ? { spaet: heute >= pf.frist, unbekannt: false } : istSpaet(f, schwelle, { heute, jetzt: ctx.jetzt });
+      const fp = q1KonzeptAn() ? [f && f.projekt, f && f.baustelle].filter(Boolean) : [];   // Q1 #67 : la Frist du projet du fait ; AUS : la même pour tous
+      const s = pf ? { spaet: heute >= pf.frist, unbekannt: false } : istSpaet(f, fp.length ? (schwelleFuer(profil, zl.id, ctx.fristen, fp) || schwelle) : schwelle, { heute, jetzt: ctx.jetzt });
       const n = anzahl(f);
       if (!s.spaet) { imTakt += n; continue; }
       spaet += n; if (s.unbekannt) unbekannt += n;
@@ -341,6 +343,7 @@ export function profilZieleVoll(profil, kompass, ctx = {}) {
     }
     return { ...basis, stand: spaet ? "abweichung" : "erreicht", faelle: spaet + imTakt, spaet, imTakt, unbekannt, stunden, stundenArt: art };
   });
+  if (q1KonzeptAn()) for (const z of ziele) { const zl = d.ziele.find((x) => x.id === z.id); z.hebel = zielHebel(profil, z.id, { profilHebel: HEBEL[profil], regeln: zl.regeln }); z.ohneHebel = !z.hebel.length; }   // Q1 #22 : les leviers de CET objectif ; AUS : rien
   let stunden = null, stundenArt = null;
   for (const { hh } of gezaehlt.values()) { stunden = R1((stunden || 0) + hh.h); if (stundenArt !== "geschaetzt") stundenArt = hh.art === "geschaetzt" ? "geschaetzt" : (stundenArt || hh.art); }
   const faelle = aufgaben.reduce((s, a) => s + anzahl(a), 0);
@@ -363,6 +366,12 @@ export function profilZieleVoll(profil, kompass, ctx = {}) {
     .map(({ a, hh }) => ({ id: a.id, regel: a.regel, text: a.text, anzahl: anzahl(a), stunden: hh ? hh.h : null, stundenArt: hh ? hh.art : null, aktion: a.aktion || null }));
   const alleWahr = gelesen && !aufgaben.length && !stumm.size && ziele.every((x) => x.stand === "erreicht");
   return { profil, rolle: d.def.rolle, glied: d.def.glied || null, glieder: d.def.glieder || (d.def.glied ? [d.def.glied] : []), bedingung: d.def.bedingung || null,
-    regler: d.def.regler === true, gelesen, ziele, stunden, stundenArt, faelle, aktionen, hebel: HEBEL[profil] || [], gewicht: ctx.gewicht || null, alleWahr,
+    regler: d.def.regler === true, gelesen, ziele, stunden, stundenArt, faelle, aktionen, hebel: q1KonzeptAn() ? hebelMitGeste(HEBEL[profil]) : (HEBEL[profil] || []), gewicht: ctx.gewicht || null, alleWahr,
     ...(M ? { messung: true } : {}) };
+}
+import { hebelMitGeste, zielHebel, zielSollGrund } from "../q1Konzept/aktoren.js";   // Q1 #17 (zwilling:q1_konzept_1213) : le levier vers un geste ; AUS : rien
+/** Q1 #22 (zwilling:q1_konzept_1213) : le refus de poser un Soll (Frist « objektiv ») sur un objectif sans levier. AUS ou autre sorte : null. */
+export function zielOhneHebelGrund(art, element) {
+  if (!q1KonzeptAn() || art !== "objektiv") return null;
+  return zielSollGrund(element, { regelkreise: PROFIL_REGELKREISE, hebel: HEBEL });
 }

@@ -5,7 +5,7 @@
 //  ici seulement le tri, le statut, la phrase. Un maillon sans mesure n'est jamais un 0 % ni un goulot.
 // ============================================================
 import { GLIEDER } from "../stundenKette.js";
-import { FRISTEN_KATALOG } from "../leitstand/fristenWirken.js";
+import { fristenKatalog } from "../leitstand/fristenWirken.js";   // Q1 ② : sous la clé, les Fristen de Q1 en plus
 
 const R1 = (x) => Math.round(x * 10) / 10;
 
@@ -51,7 +51,7 @@ export const FRIST_PORTEES = Object.freeze([["firma", "Firma"], ["projekt", "Pro
  * Les Fristen connues, chacune avec ce qui est réglé : [{ art, element, einheit, hier, bereich, titel, eigene: [...], frei }].
  * Les réglées d'abord, puis l'ordre du catalogue. `frei` : la Frist se règle d'un geste (pas un modèle « <modell>#<nr> »).
  */
-export function fristenZeilen(liste = [], katalog = FRISTEN_KATALOG) {
+export function fristenZeilen(liste = [], katalog = fristenKatalog()) {
   const eig = Array.isArray(liste) ? liste : [];
   const z = katalog.map((f, i) => {
     const [bereich, ...rest] = String(f.wo).split(": ");

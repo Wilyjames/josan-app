@@ -126,7 +126,9 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
   return (
     <Huelle>
       <Held auge={`${tt("Leitstand")} · ${tt("Gesamter Regelkreis")}`} anker="zwilling.leitstand.held"
-        satz={h.art === "engpass" ? <>„{tt(h.eng.label)}“ {tt("verliert die meisten Stunden")}: − {std(h.eng.verlust)}.</>
+        satz={h.art === "engpass" && h.unterSoll != null ? <>„{tt(h.eng.label)}“ {tt("liegt am weitesten unter seinem Soll")}: {"\u2212\u00a0"}{std(h.unterSoll)}.</>
+          : h.art === "engpass" ? <>„{tt(h.eng.label)}“ {tt("verliert die meisten Stunden")}: − {std(h.eng.verlust)}.</>
+          : h.art === "ok" && h.nachSoll ? tt("Kein Glied liegt unter seinem Soll.")
           : h.art === "ok" ? tt("Die Kette hält: keine Stunde geht verloren.") : tt("Noch keine beauftragte Stunde gemessen.")}
         text={<>{tt(ZR.satz)} {basis != null ? <>{tt("Von")} <b>{std(basis)}</b> {tt("beauftragt")} {h.luecke > 0 ? <>{tt("erreichen")} <b>{std(h.luecke)}</b> {tt("das Ende der Kette nicht")}.</> : tt("erreichen alle das Ende der Kette.")}</> : null}</>}
         zahl={h.anteil == null ? null : anteil(h.anteil)} zahlText={tt("bis zum Ende der Kette")}
@@ -139,7 +141,7 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
           wert={k.wert == null ? tt("nicht gemessen") : k.einheit ? std(k.wert) : tt(k.wert)} fuss={tt(k.unter)} />)}
       </ul>
 
-      {r.bilanz ? <BilanzSchluss bilanz={r.bilanz} /> : null}{/* Q1 #33 (zwilling:q1_konzept_1213) — AUS : rien */}
+      {r.bilanz ? <BilanzSchluss bilanz={r.bilanz} /> : null}{/* Q1 #33 (zwilling:q1_konzept_1213) — AUS : rien */}{r.bilanz ? <RegelSchleife kette={kette} aus={aus} onGehZu={onGehZu} jetzt={jetzt} /> : null}{/* Q1 #3 : la boucle agit jusqu'à écart 0 — AUS : rien */}
       {q6An() ? <FaktenPrognoseKarte fp={faktenPrognose(daten, faelle, heute)} option={option} onGehZu={onGehZu} /> : null}{/* Q6 (16.4 / 16.6) : du fait à la prévision — AUS : rien */}
       {q6An() ? <ErsatzOptionenKarte ersatz={daten.ersatz} onGehZu={onGehZu} /> : null}{/* Q6 16.3 : trois remplaçants calculés par le serveur — AUS : rien */}
       {q6An() ? <FaktenVorausblickKarte vb={daten.vorausblick} /> : null}{/* Q6 16.6 : la prévision tirée des faits — AUS : rien */}
@@ -228,3 +230,4 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
     </Huelle>
   );
 }
+import { RegelSchleife } from "../q1Konzept/RegelSchleife.jsx";   // Q1 #3 (zwilling:q1_konzept_1213)
