@@ -132,7 +132,13 @@ export async function messen(page) {
     }
     const nativ = [...document.querySelectorAll("select, input[type=date], input[type=datetime-local], input[type=time], input[type=month]")]
       .filter((e) => e.offsetParent !== null && !e.closest(".datum-feld, .zeit-feld")).map((e) => (e.tagName === "SELECT" ? "select" : e.type) + ":" + (e.closest("[data-anker]")?.getAttribute("data-anker") || "?"));
-    return { debord, raus, nativ, text: main.innerText || "", titel: (document.querySelector("main h1, main h2") || {}).innerText || "" };
+    // 2560 × 1080 (WORTLAUT 489) : la part de la largeur du contenu réellement occupée (union des boîtes visibles).
+    const mr = main.getBoundingClientRect(); let links = Infinity, rechts = -Infinity;
+    for (const el of main.querySelectorAll("section, .sec, .kf-card, .card, table, .kpis, .kf-lt, [data-anker]")) {
+      const r = el.getBoundingClientRect(); if (r.width < 40 || r.height < 20 || r.top > window.innerHeight) continue;
+      links = Math.min(links, r.left); rechts = Math.max(rechts, r.right); }
+    const fuellung = mr.width && rechts > links ? Math.round(((rechts - links) / mr.width) * 100) : null;
+    return { debord, raus, nativ, fuellung, mainBreite: Math.round(mr.width), text: main.innerText || "", titel: (document.querySelector("main h1, main h2") || {}).innerText || "" };
   });
 }
 export function urteil(m, konsole) {
