@@ -51,14 +51,16 @@ for (const modus of ["aus", "an"]) {
     // ② Netz-Cockpit (Tagesberichte Team › Abläufe)
     await s.oeffnen("tagesberichte_team");
     await s.ruhe(30000);
-    await s.page.evaluate(() => { const b = [...document.querySelectorAll("button, [role=tab]")].find((x) => (x.textContent || "").trim() === "Abläufe"); if (b) b.click(); });
+    const ablauf = await s.page.evaluate(() => { const b = [...document.querySelectorAll("button, [role=tab], a, [data-reiter], [data-bereich]")].find((x) => (x.innerText || x.textContent || "").replace(/\s+/g, " ").trim() === "Abläufe"); if (b) b.click(); return !!b; });
+    await s.ruhe(30000);
+    await s.page.evaluate(() => { const b = document.querySelector('[data-cockpit-geste="experten"]'); if (b) b.click(); });   // l'Expertenansicht : Steuerung et Verbindungen y étaient
     await s.ruhe(30000);
     const mCock = await s.page.evaluate(() => { const t = document.body.innerText; return { sw: document.documentElement.scrollWidth, iw: innerWidth,
-      cockpit: !!document.querySelector('[data-cockpit="steuerung"]'), hinweis: !!document.querySelector("[data-cockpit-erweitert]"),
+      cockpit: !!document.querySelector('[data-cockpit="steuerung"]'), hinweis: !!document.querySelector("[data-cockpit-erweitert]"), hinweis_experten: !!document.querySelector("[data-netz-erweitert]"),
       karten: ["Kanal und Ruhezeiten", "Funktion einstellen", "Automatik pausieren", "Steuerung des Netzes", "Verbindungen (Stufe)"].filter((x) => t.includes(x)) }; });
     const fCock = `${OUT}/cockpit-${modus}-${w}.png`;
     await s.page.screenshot({ path: fCock, fullPage: true });
-    bericht.push({ modus, breite: w, regler_menue: regler, regler: mReg, cockpit: mCock, fremd: s.fremd.length, fehler, dateien: [fReg, fErw, fCock].filter(Boolean).map((f) => path.basename(f)) });
+    bericht.push({ modus, breite: w, regler_menue: regler, ablauf_reiter: ablauf, regler: mReg, cockpit: mCock, fremd: s.fremd.length, fehler, dateien: [fReg, fErw, fCock].filter(Boolean).map((f) => path.basename(f)) });
     await s.ctx.close();
     await warten(200);
   }
