@@ -27,7 +27,7 @@ import {
   machbarkeit, anfrageSchnappschuss, MACHBARKEIT_TEXT, AUSNAHME_TEXT, QUELLEN,
   varianteFehler, annahmeFehler, varianteText,
 } from "../../../lib/zwilling/machbarkeit.js";
-import { MACHBARKEIT_WIRT_ANKER } from "../../../lib/zwilling/anker.js"; import LehrenNebenan from "../../zwillingRegler/r36/LehrenNebenan.jsx";   // Z1 raccordement 6 (13.12) : clé zwilling:raccord_36_1213 (AUS : rien)
+import { MACHBARKEIT_WIRT_ANKER } from "../../../lib/zwilling/anker.js"; import LehrenNebenan from "../../zwillingRegler/r36/LehrenNebenan.jsx"; import { simulierenQ6, simKopie } from "../../zwillingRegler/leitstand/simulator.js"; import { q6An } from "../../zwillingRegler/q6/schalter.js";   // Z1 raccordement 6 (13.12) : clé zwilling:raccord_36_1213 (AUS : rien) · Q6 l.136 : le simulateur commun
 import { useVerwaltung } from "../../verwaltung/hooks.js";
 import { useMaterial } from "../../material/hooks.js";
 import { unterkunftEntscheidungRepository, unterkunftEntscheidungRegelnRepository } from "../../unterkunft/repository.js";
@@ -189,7 +189,7 @@ export function MachbarkeitSimulation({ lauf, projekt, weeks, sd, verf, antraege
   const mat = useMaterial();
   const qE = useQuery({ queryKey: ["unterkunft", "entscheidungen"], queryFn: () => unterkunftEntscheidungRepository.liste() });
   const qP = useQuery({ queryKey: ["unterkunft", "entscheidung-regeln"], queryFn: () => unterkunftEntscheidungRegelnRepository.lesen() });
-  const ergebnis = useMemo(() => machbarkeit({
+  const ergebnis = useMemo(() => (q6An() ? (q) => simulierenQ6("machbarkeit", { auftrag: q.auftrag }, simKopie(q)).roh : machbarkeit)({   // Z1 Q6 l.136 : le simulateur commun
     auftrag: lauf.auftrag,
     weeks: Array.isArray(weeks) ? weeks : null,
     sd: sd && Array.isArray(sd.mitarbeiter) ? sd : null,

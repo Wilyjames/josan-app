@@ -201,7 +201,7 @@ export function ReglerPanel({ porten = null, schliessen = () => {}, start = null
           {ok && tab === "schwellen" && schwellenAn() ? <SchwellenVorschlaege daten={daten} P={P} melden={melden} neu={laden} /> : null}{/* N3 · Q2 reste (13.12), point 3 : n3:q2_reste_1213 — AUS : ni onglet ni lecture */}
           {ok && tab === "einstellen" && q6An() ? <EinstellenPremium daten={daten} P={P} melden={melden} neu={laden} zuTab={(k) => { setTab(k); setMeldung(null); }} /> : null}
           {ok && tab === "verlauf" ? (conceptResteAn() ? <DossierWahl ersatz={daten.verlauf || []} ziele={daten.ziele || []} heute={daten.tag || null} /> : <Wahl p={VerlaufPremium} a={Verlauf} liste={daten.verlauf || []} ziele={daten.ziele || []} heute={daten.tag || null} />) : null}
-          {ok && tab === "glieder" && leitstandAn() ? <Wahl p={GliederPremium} a={GliederTab} daten={daten} zuFrist={(f) => { setFristStart(f); setTab(fristenWirkenAn() ? "fristen" : "glieder"); }} /> : null}{ok && tab === "fristen" && fristenWirkenAn() ? <Wahl p={FristenPremium} a={FristenTab} key={fristStart ? `${fristStart.art}:${fristStart.element}` : "f"} daten={daten} P={P} melden={melden} neu={laden} start={fristStart} /> : null}{ok && tab === "vergleich" && leitstandAn() ? <Wahl p={VergleichPremium} a={VergleichTab} daten={daten} P={P} /> : null}
+          {ok && tab === "glieder" && leitstandAn() ? <Wahl p={GliederPremium} a={GliederTab} daten={daten} zuFrist={(f) => { setFristStart(f); setTab(fristenWirkenAn() ? "fristen" : "glieder"); }} /> : null}{ok && tab === "fristen" && fristenWirkenAn() ? <Wahl p={FristenPremium} a={FristenTab} key={fristStart ? `${fristStart.art}:${fristStart.element}` : "f"} daten={daten} P={P} melden={melden} neu={laden} start={fristStart} /> : null}{ok && tab === "vergleich" && leitstandAn() ? <Wahl p={VergleichPremium} a={VergleichTab} daten={daten} P={P} neu={laden} /> : null}
         </div>
       </div>
     </div>
@@ -509,8 +509,8 @@ export default ReglerKarte;
  *  Clé zwilling:regler_1213 éteinte : null. Le serveur garde ses propres portes (zwilling_regler_garde). */
 export function ReglerAnsicht(props = {}) {
   if (!reglerAn()) return null;
-  return <ReglerPanel {...props} seite />;
+  return <ReglerPanel {...simAbsichtNehmen()} {...props} seite />;   /* Q6 l.87 : « Et si ? » depuis un écran ouvre « Szenarien » (AUS : {}) */
 }
 import { leitstandAn, fristenWirkenAn } from "../leitstand/schalter.js"; import { FristenTab, GliederTab, VergleichTab } from "../leitstand/ReglerVoll.jsx"; import { useNetzStufen, NetzStufe } from "../leitstand/NetzStufe.jsx";   // Z1 corrections après l'audit (13.12) — import en bas
-import { q6An } from "../q6/schalter.js"; import EinstellenPremium from "../q6/Einstellen.jsx";   // Z1 · Q6 (13.12) : l'onglet « Einstellen » (≤ 3 réglages par profil)
+import { q6An } from "../q6/schalter.js"; import EinstellenPremium from "../q6/Einstellen.jsx"; import { simAbsichtNehmen } from "../q6/simAbsicht.js";   // Z1 · Q6 (13.12) : l'onglet « Einstellen » (≤ 3 réglages par profil)
 import { schwellenAn } from "../q2rest/schwellenVorschlag.js"; import SchwellenVorschlaege from "../q2rest/SchwellenVorschlaege.jsx";   // N3 · Q2 reste (13.12), point 3 : « Vorgeschlagene Schwellen » (clé n3:q2_reste_1213)

@@ -11,6 +11,7 @@
 //                livré et monté sur les écrans listés (le banc modul-verhalten-1213 le vérifie fichier par fichier).
 // ============================================================
 import { modulVerhaltenAn } from "./schalter.js";
+import { leitstandAn } from "../leitstand/schalter.js";
 
 export const VERHALTEN = Object.freeze({
   band: Object.freeze({ codiert: true, ohneSchalter: true, text: "Was die Bande selbst zeigt" }),
@@ -18,12 +19,17 @@ export const VERHALTEN = Object.freeze({
   bestaetigung_risiko: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/bestaetigungRisiko.js", montiert: ["src/modules/bestaetigung/components/UnbestaetigtBoard.jsx"], text: "Bestätigungen mit Risiko zuerst, nach den Antwortgewohnheiten; Schichten bis Montag ohne Zusage gemeldet" }),
   durchfuehrung_abgleich: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/planIstAbgleich.js", montiert: ["src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx"], text: "Nur Widersprüche zwischen Plan und Ist; Übereinstimmendes gesammelt zur Feststellung" }),
   zeitbefund_abgleich: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/planIstAbgleich.js", montiert: ["src/modules/zeitbefund/components/Zeiterfassung.jsx"], text: "Plan, Präsenz, Durchführung und gemeldete Stunden abgeglichen; nur Abweichungen; Freigabe vorgeschlagen" }),
+  // Leitung — HF3 annexe 5 (13.12) : le Leitstand dans le Zahlen-Cockpit ; exige AUSSI la clé du Leitstand (`mitLeitstand`)
+  gf_kette: Object.freeze({ codiert: true, mitLeitstand: true, datei: "src/modules/zwillingRegler/verhalten/GfKette.jsx", montiert: ["src/modules/koordination/components/GfCockpit.jsx"], text: "Die Kette der Stunde und ihre Ausnahmen, im Zahlen-Cockpit" }),
+  // WhatsApp — HF3 annexe 5 (13.12) : codé (WaErinnerung.jsx, erinnerungZeitpunkt.js), PAS ENCORE MONTÉ — l'écran vit dans
+  // App.jsx, le montage passe par la couche arbitrée de F5b ; jusque-là la phrase reste « geplant ».
 });
 
 /** Les comportements que la phrase de CET écran annonce. Absent : rien de codé (phrase « geplant »). */
 export const VERHALTEN_JE_VIEW = Object.freeze({
   unbest: Object.freeze(["bestaetigung_risiko"]),
   durchfuehrung: Object.freeze(["durchfuehrung_abgleich", "zeitbefund_abgleich"]),
+  gfcockpit: Object.freeze(["gf_kette"]),
   lohn: Object.freeze(["band"]),
   lohnauto: Object.freeze(["band"]),
   lohnmonat: Object.freeze(["band"]),
@@ -34,6 +40,7 @@ export const VERHALTEN_JE_VIEW = Object.freeze({
 export function verhaltenDa(id, o = {}) {
   const v = VERHALTEN[id];
   if (!v || !v.codiert) return false;
+  if (v.mitLeitstand && !(o.leitstand === undefined ? leitstandAn() : !!o.leitstand)) return false;   // HF3 : la chaîne exige aussi le Leitstand
   return v.ohneSchalter ? true : modulVerhaltenAn(o);
 }
 

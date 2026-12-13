@@ -21,5 +21,18 @@ export const EINSTELLEN_CSS = `
 .zqe-el-wahl .zpl-filter{width:auto}
 .zqe-feld{display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:0 var(--tbd-s3);border:1px solid var(--tbd-line);border-radius:999px;background:var(--tbd-card);font-size:var(--tbd-t-sm);color:var(--tbd-muted)}
 .zqe-feld input{width:3.5rem;border:0;background:transparent;color:var(--tbd-ink);font:inherit;outline:none;text-align:right}
+/* Q6 15.11 : durchspielen d'une Stellschraube (onglet Glieder) */
+.zqh{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:var(--tbd-s2) var(--tbd-s4);padding-top:var(--tbd-s2);border-top:1px dashed var(--tbd-line);min-width:0}
+.zqh-tun{display:flex;align-items:center;gap:var(--tbd-s2)}
+.zqh-ergebnis{display:flex;flex-direction:column;min-width:0}
+.zqh-ergebnis b{font-size:var(--tbd-t-md);font-weight:800;color:var(--tbd-ink);font-variant-numeric:tabular-nums}
+.zqh small{font-size:var(--tbd-t-xs);color:var(--tbd-muted);overflow-wrap:break-word}
+.zqh-fehler{color:var(--tbd-gefahr) !important}
 @container zpl (max-width:420px){.zqe-el{grid-template-columns:minmax(0,1fr);grid-template-areas:"kopf" "wert" "tun" "wahl"}.zqe-el-tun{padding-top:4px}}
+/* 15.14 : le titulaire nommé */
+.zqe-traeger{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px var(--tbd-s2);margin:0;font-size:var(--tbd-t-xs);color:var(--tbd-muted);min-width:0;overflow-wrap:anywhere}
+.zqe-traeger b{font-weight:700;color:var(--tbd-ink)}
+.zqe-traeger span{padding:2px 8px;border-radius:999px;background:var(--tbd-line-weich);color:var(--tbd-ink)}
+.zqe-traeger span[data-abwesend]{color:var(--tbd-warn)}
+.zqe-traeger span[data-leer]{background:none;padding:0;color:var(--tbd-gefahr)}
 `;

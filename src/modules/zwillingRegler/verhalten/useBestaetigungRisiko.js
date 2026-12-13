@@ -11,7 +11,7 @@ const CONF2 = "state:conf2";   // le magasin des réponses (bestaetigung/reposit
 /** L'image du risque, ou null (AUS, ou réponses passées pas encore lues). `an`, `conf2` : bancs et scènes. */
 export function useBestaetigungRisiko({ week, zeilen, waState, an = undefined, conf2 = undefined, jetzt = undefined } = {}) {
   const ein = an === undefined ? modulVerhaltenAn() : !!an;
-  const q = useQuery({ queryKey: ["zwilling", "verhalten", "conf2"], queryFn: () => sGet(CONF2, {}), enabled: ein && conf2 === undefined, staleTime: 60000 });
+  const q = useQuery({ queryKey: ["bestaetigung", "zwilling-verhalten", "conf2"], queryFn: () => sGet(CONF2, {}), enabled: ein && conf2 === undefined, staleTime: 60000 });
   const daten = conf2 !== undefined ? conf2 : q.data;
   return useMemo(() => {
     if (!ein || !week || daten === undefined) return null;

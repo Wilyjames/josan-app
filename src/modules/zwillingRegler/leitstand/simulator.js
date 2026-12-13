@@ -14,6 +14,12 @@
 import { ketteVoll } from "./kette.js";
 import { ausfallSzenario } from "../../tagesbericht/wasWaere.js";
 import { szenarienFuer } from "../../fahrgemeinschaft/szenarien.js";
+import { q6An } from "../q6/schalter.js";   // Q6 l.136/143
+import { ersatzSimulieren } from "../../einsatzsteuerung/wochePruefen.js";
+import { machbarkeit, ZEILEN_STAND } from "../../../lib/zwilling/machbarkeit.js";
+import { ukBedarf } from "../../unterkunft/ukBedarf.js";   // Q6 l.148 : le logement sur la même copie
+import { kwVon } from "../../gemeinsam/modulNavigation.js";
+import { dayDate } from "../../../lib/dates.js";
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 const R1 = (x) => Math.round(x * 10) / 10;
@@ -46,6 +52,33 @@ function ketteZeilen(vor, nach) {
   return zeilen;
 }
 
+/** Ce qu'un changement du plan retire de la semaine : la case `weg(e)` et les chantiers touchés (vor : ketteVoll de la semaine). */
+function planWeg(art, eingaben, vor) {
+  let weg;
+  const betroffen = new Set();
+  if (art === "ausfall_personal") {
+    const fn = txt(eingaben.funktion);
+    const n = Math.max(1, Math.min(20, Math.trunc(Number(eingaben.anzahl) || 1)));
+    const stunden = new Map();
+    for (const x of vor.einsaetze) if (x.geplant && txt(x.e.funktion) === fn) stunden.set(txt(x.e.name), (stunden.get(txt(x.e.name)) || 0) + x.stunden);
+    const raus = new Set([...stunden].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).slice(0, n).map(([name]) => name));
+    const zellen = new Set();
+    for (const x of vor.einsaetze) {
+      if (!raus.has(txt(x.e.name)) || txt(x.e.funktion) !== fn) continue;
+      betroffen.add(x.baustelle);
+      const t = String(x.e.id || "").split("_").slice(-3);   // « tag_bloc_jour_personne » : la case du plan
+      if (t.length === 3) zellen.add(`${t[0]}_${t[1]}_${t[2]}`);
+    }
+    // la case perd sa personne : retirée du plan (le besoin reste, sans personne)
+    weg = ({ block, tag, person }) => zellen.has(`${block}_${tag}_${person}`);
+  } else {
+    const b = txt(eingaben.baustelle);
+    weg = ({ titel }) => txt(titel) === b;
+    betroffen.add(b);
+  }
+  return { weg, betroffen };
+}
+
 /**
  * @param art       une clé de SIM_ARTEN
  * @param eingaben  selon la sorte
@@ -56,28 +89,7 @@ export function simulieren(art, eingaben = {}, ctx = {}) {
   if (art === "ausfall_personal" || art === "plan_baustelle") {
     if (!ctx.week) return { art, fehler: "plan_fehlt", zeilen: [] };
     const vor = ketteVoll([ctx.week], { ...(ctx.opt || {}), vorschau: true });
-    let weg;
-    const betroffen = new Set();
-    if (art === "ausfall_personal") {
-      const fn = txt(eingaben.funktion);
-      const n = Math.max(1, Math.min(20, Math.trunc(Number(eingaben.anzahl) || 1)));
-      const stunden = new Map();
-      for (const x of vor.einsaetze) if (x.geplant && txt(x.e.funktion) === fn) stunden.set(txt(x.e.name), (stunden.get(txt(x.e.name)) || 0) + x.stunden);
-      const raus = new Set([...stunden].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).slice(0, n).map(([name]) => name));
-      const zellen = new Set();
-      for (const x of vor.einsaetze) {
-        if (!raus.has(txt(x.e.name)) || txt(x.e.funktion) !== fn) continue;
-        betroffen.add(x.baustelle);
-        const t = String(x.e.id || "").split("_").slice(-3);   // « tag_bloc_jour_personne » : la case du plan
-        if (t.length === 3) zellen.add(`${t[0]}_${t[1]}_${t[2]}`);
-      }
-      // la case perd sa personne : retirée du plan (le besoin reste, sans personne)
-      weg = ({ block, tag, person }) => zellen.has(`${block}_${tag}_${person}`);
-    } else {
-      const b = txt(eingaben.baustelle);
-      weg = ({ titel }) => txt(titel) === b;
-      betroffen.add(b);
-    }
+    const { weg, betroffen } = planWeg(art, eingaben, vor);
     const nach = ketteVoll([wocheOhne(ctx.week, weg)], { ...(ctx.opt || {}), vorschau: true });
     const zeilen = ketteZeilen(vor, nach);
     if (art === "ausfall_personal") zeilen[0].simuliert = zeilen[0].heute;   // la commande reste : seule la personne manque
@@ -131,3 +143,168 @@ export function vergleichen(a, b) {
 }
 
 export const delta = (z) => (z && z.heute != null && z.simuliert != null ? R1(z.simuliert - z.heute) : null);
+
+// ============================================================
+//  Z1 · Q6 lignes 136/143 (13.12.2026) — LES AUTRES SIMULATEURS DANS LE MÊME (concept l.288, l.299 ; clé zwilling:q6_konzept_1213).
+//  Même entrée, même forme : Ersatz-Simulation (wochePruefen#ersatzSimulieren), Machbarkeit (lib/zwilling/machbarkeit),
+//  « Einstellung testen » (le rejeu serveur zwilling_hebel_rejeu, mis en lignes), et l'Übung : `modus: "training"` marque le
+//  résultat comme exercice, jamais annehmbar — comme le serveur (zwilling_szenario, modus training, « Eine Übung ändert nichts »).
+//  Le résultat garde l'objet d'origine sous `roh` : les écrans d'hier se dessinent à l'identique depuis le simulateur commun.
+//  AUS : ces sortes rendent { fehler: "aus" } ; les sortes d'hier ne changent pas.
+// ============================================================
+
+export const SIM_ARTEN_Q6 = Object.freeze([
+  { key: "ersatz", label: "Ersatz prüfen", satz: "Ein Ersatz für eine Schicht: welche Konflikte er auf dem Plan hätte." },
+  { key: "machbarkeit", label: "Machbarkeit", satz: "Ein Auftrag auf dem Plan: Personal, Material, Unterkunft — wo es Lücken gäbe." },
+  { key: "einstellung", label: "Einstellung testen", satz: "Ein anderer Wert einer Stellschraube auf den echten Fällen der letzten 4 Wochen.", server: true },
+]);
+export const UEBUNG_SATZ = "Übung: mit Beispieldaten gerechnet, lässt sich nie übernehmen.";
+
+/** La copie commune : chaque simulateur lit la même, jamais l'original (les semaines sont clonées). */
+export function simKopie(q = {}) {
+  const o = q && typeof q === "object" ? q : {};
+  const klon = (x) => (x == null ? x : JSON.parse(JSON.stringify(x)));
+  return { ...o, weeks: Array.isArray(o.weeks) ? klon(o.weeks) : null, week: o.week ? klon(o.week) : null, kopie: true };
+}
+
+const mitModus = (r, ctx) => (ctx && ctx.modus === "training" ? { ...r, modus: "training", annehmbar: false, satz: r.satz || UEBUNG_SATZ } : r);
+
+/** Ersatz et Machbarkeit (client) ; l'Einstellung vient du serveur → einstellungZeilen. */
+export function simulierenQ6(art, eingaben = {}, ctx = {}) {
+  if (!q6An()) return { art, fehler: "aus", zeilen: [] };
+  const z = ctx && typeof ctx === "object" ? ctx : {};
+  if (art === "ersatz") {
+    const sim = ersatzSimulieren({ weeks: z.weeks, sd: z.sd, verf: z.verf, antraege: z.antraege, dokumente: z.dokumente, kontext: eingaben });
+    if (!sim.gelesen) return mitModus({ art, fehler: "nicht_gelesen", zeilen: [], roh: sim }, z);
+    return mitModus({ art, roh: sim, betroffen: [], zeilen: [
+      { key: "konflikte", label: "Konflikte mit dem Ersatz", einheit: "", heute: 0, simuliert: sim.anzahl, hoeherBesser: false },
+      { key: "zu_bestaetigen", label: "Noch zu bestätigen", einheit: "", heute: 0, simuliert: sim.unsicher.length, hoeherBesser: false },
+    ] }, z);
+  }
+  if (art === "machbarkeit") {
+    const e = machbarkeit({ auftrag: eingaben.auftrag || eingaben, weeks: z.weeks, sd: z.sd, verf: z.verf, antraege: z.antraege,
+      dokumente: z.dokumente, material: z.material, unterkuenfte: z.unterkuenfte, preise: z.preise, jetzt: z.jetzt });
+    const fn = (e.zeilen || []).filter((x) => x && x.art === "funktion");
+    if (!fn.length) return mitModus({ art, fehler: "nicht_gelesen", zeilen: [], roh: e }, z);
+    const zaehl = (st) => (e.zeilen || []).filter((x) => x && x.status === st).length;
+    return mitModus({ art, roh: e, betroffen: [txt(eingaben.auftrag ? eingaben.auftrag.baustelle : eingaben.baustelle)].filter(Boolean), zeilen: [
+      { key: "luecken", label: "Nächte mit Lücke", einheit: "", heute: 0, simuliert: fn.reduce((s, x) => s + (x.luecken || []).length, 0), hoeherBesser: false },
+      { key: "gedeckt", label: "Punkte gedeckt", einheit: "", heute: null, simuliert: zaehl(ZEILEN_STAND.GEDECKT), hoeherBesser: true },
+      { key: "offen", label: "Punkte noch zu bestätigen", einheit: "", heute: null, simuliert: zaehl(ZEILEN_STAND.ZU_BESTAETIGEN), hoeherBesser: false },
+      { key: "unklar", label: "Punkte nicht beurteilbar", einheit: "", heute: null, simuliert: zaehl(ZEILEN_STAND.NICHT_BEURTEILBAR), hoeherBesser: false },
+    ] }, z);
+  }
+  return mitModus(simulieren(art, eingaben, z), z);   // les sortes d'hier, sur la même copie
+}
+
+/** « Einstellung testen » : la réponse de zwilling_hebel_rejeu dans la même forme (quote rechtzeitig, en %). */
+export function einstellungZeilen(r, ctx = {}) {
+  const art = "einstellung";
+  if (!q6An()) return { art, fehler: "aus", zeilen: [] };
+  if (!r || r.fehler) return { art, fehler: "nicht_gelesen", zeilen: [] };
+  if (r.gemessen === false) return { art, fehler: r.grund || "nicht_gemessen_grund", zeilen: [] };
+  const h = r.heute || {}, s = r.simuliert || {};
+  return mitModus({ art, roh: r, betroffen: [], zeilen: [
+    { key: "rechtzeitig", label: "Rechtzeitig", einheit: "%", heute: h.quote == null ? null : Number(h.quote), simuliert: s.quote == null ? null : Number(s.quote), hoeherBesser: true },
+    { key: "spaet", label: "Zu spät", einheit: "", heute: h.spaet == null ? null : Number(h.spaet), simuliert: s.spaet == null ? null : Number(s.spaet), hoeherBesser: false },
+  ] }, ctx);
+}
+
+// ============================================================
+//  Z1 · Q6 ligne 148 (13.12.2026) — UN SCÉNARIO MÊLÉ (concept l.309 : « un scénario peut mêler plan, logement, trajets et
+//  Fristen »), sur UNE copie. Les pas s'appliquent l'un après l'autre à la même semaine copiée :
+//   · plan      : « ausfall_personal », « plan_baustelle » (cumulés : la deuxième part de la semaine déjà changée) ;
+//   · logement  : « unterkunft_weg » (un hébergement manque) — le besoin d'Unterkunft est recalculé (ukBedarf) sur la copie ;
+//   · trajets   : conséquence mesurée sur la copie — les personnes qui font la route chaque jour (sans besoin de logement) ;
+//   · Fristen   : « einstellung » — la réponse de zwilling_hebel_rejeu (le serveur), passée par l'appelant (ctx.einstellung).
+//  Rien n'est écrit. Une source absente : la ligne le dit (« nicht_gelesen »), jamais un zéro. Clé zwilling:q6_konzept_1213.
+// ============================================================
+export const GEMISCHT_SCHRITTE = Object.freeze(["ausfall_personal", "plan_baustelle", "unterkunft_weg", "einstellung"]);
+
+function unterkunftLage(weeks, kw, q) {
+  const b = ukBedarf({ kw, weeks, unterkuenfte: q.unterkuenfte, mitarbeiter: q.mitarbeiter, baustellenAdr: q.baustellenAdr || {}, regeln: q.regeln || null });
+  const mit = b.personen.filter((p) => p.status !== "ohne_bedarf");
+  return {
+    naechte: mit.reduce((a, p) => a + (Number(p.naechte) || 0), 0),
+    offen: mit.filter((p) => p.status !== "versorgt").length,
+    pendler: b.personen.filter((p) => p.status === "ohne_bedarf").length,
+  };
+}
+
+/**
+ * @param schritte [{ art, ...eingaben }] dans l'ordre (art ∈ GEMISCHT_SCHRITTE)
+ * @param ctx      { week, unterkuenfte, mitarbeiter, baustellenAdr, regeln, einstellung (réponse serveur), modus }
+ * @returns la même forme : { art: "gemischt", zeilen, betroffen, teile: [art…], fehlt: [source…] }
+ */
+export function simulierenGemischt(schritte = [], ctx = {}) {
+  const art = "gemischt";
+  if (!q6An()) return { art, fehler: "aus", zeilen: [] };
+  const liste = (Array.isArray(schritte) ? schritte : []).filter((x) => x && GEMISCHT_SCHRITTE.includes(x.art));
+  if (!liste.length) return { art, fehler: "leer", zeilen: [] };
+  const k = simKopie(ctx);
+  const planNoetig = liste.some((x) => x.art !== "einstellung");
+  if (planNoetig && !k.week) return mitModus({ art, fehler: "plan_fehlt", zeilen: [] }, ctx);
+  const zeilen = [], betroffen = new Set(), fehlt = [];
+  if (planNoetig) {
+    const opt = { ...(ctx.opt || {}), vorschau: true };
+    const vor = ketteVoll([k.week], opt);
+    let woche = k.week, ausfall = false, auftragWeg = 0, ohnePerson = 0;
+    const g1 = (kv) => (kv.kette.glieder[0].gemessen ? kv.kette.glieder[0].wirksam : 0);
+    const mitPerson = (kv) => kv.einsaetze.filter((x) => x.geplant).length;
+    for (const x of liste) {
+      if (x.art !== "ausfall_personal" && x.art !== "plan_baustelle") continue;
+      const jetzt = ketteVoll([woche], opt);
+      const pw = planWeg(x.art, x, jetzt);
+      for (const b of pw.betroffen) betroffen.add(b);
+      woche = wocheOhne(woche, pw.weg);
+      const danach = ketteVoll([woche], opt);
+      // l'absence : la case perd sa personne, la commande reste ; le chantier qui tombe : la commande part avec lui
+      if (x.art === "ausfall_personal") { ausfall = true; ohnePerson += Math.max(0, mitPerson(jetzt) - mitPerson(danach)); }
+      else auftragWeg += g1(jetzt) - g1(danach);
+    }
+    const nach = ketteVoll([woche], opt);
+    const kz = ketteZeilen(vor, nach);
+    if (ausfall && kz[0].heute != null) kz[0].simuliert = R1(Math.max(0, kz[0].heute - auftragWeg));
+    if (ausfall) kz.push({ key: "offen", label: "Schichten ohne Person", einheit: "", heute: 0, simuliert: ohnePerson, hoeherBesser: false });
+    zeilen.push(...kz);
+    const kw = k.week.monday ? kwVon(dayDate(k.week.monday, 0)) : null;
+    if (kw && Array.isArray(k.unterkuenfte) && Array.isArray(k.mitarbeiter)) {
+      const weg = new Set(liste.filter((x) => x.art === "unterkunft_weg").map((x) => txt(x.unterkunft)));
+      const h = unterkunftLage([k.week], kw, k);
+      const s2 = unterkunftLage([woche], kw, { ...k, unterkuenfte: k.unterkuenfte.filter((u) => !weg.has(txt(u && u.id))) });
+      zeilen.push(
+        { key: "uk:naechte", label: "Übernachtungen nötig", einheit: "", heute: h.naechte, simuliert: s2.naechte, hoeherBesser: null },
+        { key: "uk:offen", label: "Personen ohne Unterkunft", einheit: "", heute: h.offen, simuliert: s2.offen, hoeherBesser: false },
+        { key: "fahrt:pendler", label: "Personen, die täglich fahren", einheit: "", heute: h.pendler, simuliert: s2.pendler, hoeherBesser: null },
+      );
+    } else fehlt.push("unterkunft");
+  }
+  if (liste.some((x) => x.art === "einstellung")) {
+    const e = einstellungZeilen(ctx.einstellung);
+    if (e.fehler) fehlt.push(`einstellung:${e.fehler}`);
+    else zeilen.push(...e.zeilen.map((z) => ({ ...z, key: `frist:${z.key}`, label: `Frist: ${z.label}` })));
+  }
+  return mitModus({ art, zeilen, betroffen: [...betroffen].filter(Boolean).sort(), teile: liste.map((x) => x.art), fehlt }, ctx);
+}
+
+// ============================================================
+//  Z1 · Q6 ligne 166 (13.12.2026) — LES « AKTIONEN » : les cases exactes du plan que la simulation change (indices
+//  bloc / jour / ligne, AUCUN nom). Les mêmes vont au serveur (zwilling_szenario_speichern), reviennent à l'Übernehmen
+//  et sont appliquées par l'app (q6/planUebernehmen.js) : simuler et exécuter passent par le même mécanisme.
+// ============================================================
+export const PLAN_ARTEN = Object.freeze(["ausfall_personal", "plan_baustelle"]);
+export function planAktionen(art, eingaben = {}, week = null) {
+  if (!q6An() || !PLAN_ARTEN.includes(art) || !week) return [];
+  const { weg } = planWeg(art, eingaben, ketteVoll([week], { vorschau: true }));
+  const out = [];
+  for (const [bi, b] of (week.blocks || []).entries()) {
+    for (const [pi, p] of (b.pers || []).entries()) {
+      for (const d of Object.keys((p && p.perDay) || {})) {
+        const pd = p.perDay[d];
+        const mitPerson = !!pd && ["gemeldet", "abgerechnet", "maId", "abMaId"].some((k) => txt(pd[k]) !== "");   // une case vide ne change rien
+        if (mitPerson && weg({ block: bi, person: pi, tag: Number(d), pd, titel: (b.titles || [])[d] })) out.push({ b: bi, t: Number(d), p: pi });
+      }
+    }
+  }
+  return out;
+}

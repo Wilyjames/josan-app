@@ -75,6 +75,13 @@ export function reglerPorten(rpc = echtesRpc) {
       if (!r.fehler) await verlauf("zwilling_szenario", id, null, { angenommen: true }, null);
       return r;
     },
+    // Q6 l.166 : le plan — Rückfrage (bestaetigt false), puis la décision ; l'app applique, puis confirme (clé q6)
+    async uebernehmen(id, bestaetigt = false) {
+      const r = await t("zwilling_szenario_uebernehmen", { p_id: id, p_bestaetigt: !!bestaetigt });
+      if (!r.fehler && r.angenommen) await verlauf("zwilling_szenario", id, null, { angenommen: true, plan: true }, null);
+      return r;
+    },
+    angewendet: (id, ok, abgelehnt) => t("zwilling_szenario_angewendet", { p_id: id, p_ok: ok, p_fehler: abgelehnt }),
     async verwerfen(id) {   // correctif 13.12 (audit B 9) : idem pour un scénario écarté
       const r = await t("zwilling_szenario_verwerfen", { p_id: id });
       if (!r.fehler) await verlauf("zwilling_szenario", id, null, { verworfen: true }, null);
