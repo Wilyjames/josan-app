@@ -163,12 +163,12 @@ export function vertretungLage(lage) {
   return {
     anker: "digzw.lage.vertretung", ueber: `Vertretung · ${lage.zeitraum || ""}`.replace(/ · $/, ""),
     titel: ung ? `${ung} ${wort(ung, "Tag ist", "Tage sind")} ungedeckt` : `Jede Funktion ist gedeckt`,
-    satz: `${(d.funktionen || []).length} ${wort((d.funktionen || []).length, "Funktion", "Funktionen")} · ${vertreten} ${wort(vertreten, "Tag", "Tage")} in Vertretung ab heute.`,
+    satz: `${(d.funktionen || []).length} ${wort((d.funktionen || []).length, "Funktion", "Funktionen")} im Plan. Gezählt wird ab heute: ungedeckte Tage, Tage in Vertretung, Abwesenheiten ohne Ende.`,
     status: { ton, text: ung ? "Handeln: niemand vertritt" : ohneEnde ? "Abwesenheit ohne Ende" : "Gedeckt" },
     zahlen: [
-      { key: "ungedeckt", label: "Tage ungedeckt (ab heute)", wert: zahl(ung), ton: tonVon(ung, { schwer: true }) },
-      { key: "vertreten", label: "Tage in Vertretung", wert: zahl(vertreten), ton: vertreten ? "info" : null },
-      { key: "ohneEnde", label: "Abwesenheiten ohne Ende", wert: zahl(ohneEnde), ton: tonVon(ohneEnde) },
+      { key: "ungedeckt", label: "ungedeckt", wert: zahl(ung), ton: tonVon(ung, { schwer: true }) },
+      { key: "vertreten", label: "in Vertretung", wert: zahl(vertreten), ton: vertreten ? "info" : null },
+      { key: "ohneEnde", label: "ohne Ende", wert: zahl(ohneEnde), ton: tonVon(ohneEnde) },
     ],
     haupt: { label: "Vertretung eintragen", anker: "digzw.haupt", onClick: () => zuAnker('[data-digzw="premium"][data-panel="vertretung"] .tb-vertr-form button, [data-digzw="premium"][data-panel="vertretung"] [role="combobox"], [data-digzw="premium"][data-panel="vertretung"] button[aria-haspopup]') },
   };
@@ -193,11 +193,21 @@ export function zieleLage(lage) {
       { key: "ohne", label: "Funktionen ohne Ziel", wert: fn.length ? zahl(ohne) : null, ton: fn.length ? tonVon(ohne) : null },
       { key: "ez", label: "Entwicklungsziele", wert: zahl(ez.length) },
     ],
-    haupt: { label: "Funktionsziel anlegen", anker: "digzw.haupt", onClick: () => zuAnker('#tbzt-neu') && zuAnker('.tb-zt-neu button') },
+    haupt: lage.laedt || (fz.length && !ohne) ? null : { label: "Funktionsziel anlegen", anker: "digzw.haupt", onClick: () => zuAnker('.tb-zt-neu button') },
   };
 }
 
 // ---------------------------------------------------------------- ⑧ Lernen
+/** Les propositions par Funktion, la plus chargée d'abord : [{ funktion_id, funktion, n }]. */
+export function jeFunktion(vorschlaege) {
+  const m = new Map();
+  for (const v of Array.isArray(vorschlaege) ? vorschlaege : []) {
+    if (!v) continue;
+    const g = m.get(v.funktion_id) || { funktion_id: v.funktion_id, funktion: v.funktion, n: 0 };
+    g.n += 1; m.set(v.funktion_id, g);
+  }
+  return [...m.values()].sort((a, b) => b.n - a.n || String(a.funktion).localeCompare(String(b.funktion), "de"));
+}
 export function lernenLage(lage) {
   if (!lage) return null;
   if (lage.fehler) return { fehler: lage.fehler };
@@ -208,7 +218,7 @@ export function lernenLage(lage) {
     titel: lage.laedt ? "Berichte werden gelesen" : n ? `${n} ${wort(n, "Vorschlag wartet", "Vorschläge warten")} auf deine Entscheidung` : "Nichts wiederholt sich gerade",
     satz: "Texte, die in den Berichten einer Funktion an 3 Tagen in 4 Wochen wiederkehren, werden zur festen Aufgabe vorgeschlagen.",
     status: { ton: ton === "info" ? "orange" : ton, text: n ? (lage.darf ? "Entscheidung offen" : "Nur die Geschäftsführung entscheidet") : ton === "grau" ? "Noch nichts gemessen" : "Kein Vorschlag" },
-    zahlen: lage.laedt ? [] : [{ key: "n", label: "Vorschläge offen", wert: zahl(n), ton: n ? "orange" : "ok" }],
+    zahlen: lage.laedt || !n ? [] : jeFunktion(lage.vorschlaege).slice(0, 4).map((g) => ({ key: g.funktion_id, label: g.funktion || "Funktion", wert: zahl(g.n), ton: "orange" })),
     haupt: n ? { label: "Ersten Vorschlag prüfen", anker: "digzw.haupt", onClick: () => zuAnker('[data-digzw="premium"][data-panel="vorschlaege"] button') } : null,
   };
 }
@@ -234,7 +244,7 @@ export function stammLage(stamm, heute) {
       { key: "personen", label: "Personen zugeordnet", wert: zahl(personen) },
       { key: "ohne", label: "ohne Inhaber heute", wert: fn.length ? zahl(ohne) : null, ton: fn.length ? tonVon(ohne) : null },
     ],
-    haupt: { label: "Funktion bearbeiten", anker: "digzw.haupt", onClick: () => zuAnker('[data-digzw="premium"][data-panel="stamm"] button') },
+    haupt: { label: "Neue Funktion anlegen", anker: "digzw.haupt", onClick: () => zuAnker('[data-digzw="premium"][data-panel="stamm"] input[type="text"], [data-digzw="premium"][data-panel="stamm"] input:not([type])') },
   };
 }
 
@@ -244,6 +254,25 @@ export function ablaufLage(lage) {
   if (!lage) return null;
   if (lage.demo) return { anker: "digzw.lage.ablauf", ueber: "Abläufe", titel: "Abläufe sind in der Demo nicht verfügbar", satz: "Vorlagen und laufende Abläufe erscheinen hier mit echten Daten.", status: { ton: "grau", text: "Nicht gemessen" }, zahlen: [] };
   if (lage.fehler) return { fehler: lage.fehler };
+  const nz = lage.netz || null;
+  if (nz) {   // le Netz-Cockpit est monté : ses chiffres SONT la Lage (décisions, problèmes), le reste vient après
+    const w = Number(nz.warten) || 0, pr = Number(nz.probleme) || 0, er = Number(nz.erledigt) || 0;
+    const lf = Array.isArray(lage.laufend) ? lage.laufend.length : null;
+    return {
+      anker: "digzw.lage.ablauf", ueber: "Abläufe · Netz",
+      titel: w ? `${w} ${wort(w, "Entscheidung wartet", "Entscheidungen warten")} auf dich` : pr ? `${pr} ${wort(pr, "Ablauf hängt", "Abläufe hängen")}` : "Das Netz arbeitet automatisch",
+      satz: pr && w ? `${pr} ${wort(pr, "Ablauf hängt", "Abläufe hängen")} — ein Klick zeigt, was zu tun ist.` : "Ketten von Funktionen: jede Stufe geht an die Person, die die Funktion heute trägt.",
+      status: { ton: pr ? "rot" : w ? "orange" : "ok", text: pr ? `${pr} ${wort(pr, "Problem", "Probleme")}` : w ? "Entscheidung offen" : "Ruhig" },
+      zahlen: [
+        { key: "warten", label: "wartet auf dich", wert: zahl(w), ton: w ? "orange" : "ok" },
+        { key: "probleme", label: "Probleme", wert: zahl(pr), ton: tonVon(pr, { schwer: true }) },
+        { key: "erledigt", label: "heute erledigt", wert: zahl(er), ton: er ? "ok" : null },
+        { key: "laufend", label: "laufende Abläufe", wert: zahl(lf), ton: lf ? "info" : null },
+      ],
+      haupt: w ? { label: "Zu den Entscheidungen", anker: "digzw.haupt", onClick: () => zuAnker('[data-digzw="premium"][data-panel="ablauf"] [data-cockpit-karte="warten"] button') }
+        : { label: "Neuer Ablauf", anker: "digzw.haupt", onClick: () => zuAnker('[data-digzw="premium"][data-panel="ablauf"] button') },
+    };
+  }
   const m = Array.isArray(lage.modelle) ? lage.modelle.filter((x) => x && !x.archiviert) : null;
   const l = Array.isArray(lage.laufend) ? lage.laufend : [];
   const ton = m === null ? "grau" : l.length ? "info" : m.length ? "ok" : "orange";

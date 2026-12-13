@@ -281,6 +281,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
   const heute = heuteVorgabe || heuteIso();
   const premium = digzwPremiumAn();   // HF4 (13.12) : AUS → rien ne change plus bas
   const [lagen, setLagen] = useState({});
+  const [signaleOffen, setSignaleOffen] = useState(false);   // HF4 : « Signale im Stamm bearbeiten » ouvre le repli des Signale
   const melden = useMemo(() => Object.fromEntries(["stand", "auftraege", "vertretung", "ziele", "vorschlaege", "ablauf"]
     .map((k) => [k, (l) => setLagen((alt) => (alt[k] === l ? alt : { ...alt, [k]: l }))])), []);
   const mitStand = erinnerungAn();
@@ -446,7 +447,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
       <>
         {reiter === "cockpit" ? <>{heuteKarte}{dialogAn() ? <>{nurLesenHier("cockpit") ? <p className="tb-nur-lesen-zeile"><NurLesenMarke /></p> : null}<OffenePunkte namen={namen} onTagOeffnen={onTagOeffnen} /></> : null}
           <TeamCockpit von={p.von} bis={p.bis} namen={namen} onPersonOeffnen={onPersonOeffnen} onMonatOeffnen={onMonatOeffnen} />
-          <CockpitKacheln heute={heute} onVertretung={() => waehlen("vertretung")} onStamm={() => waehlen("stamm")} vorratWelt={vorratWelt} drole={drole} /></> : null}
+          <CockpitKacheln heute={heute} onVertretung={() => waehlen("vertretung")} onStamm={() => { setSignaleOffen(true); waehlen("stamm"); }} vorratWelt={vorratWelt} drole={drole} /></> : null}
         {reiter === "kalender" ? <TeamKalender team={team} von={p.von} bis={p.bis} heute={heute} namen={namen} laden={laden} fehler={fehler} onTagOeffnen={onTagOeffnen}
           onMonatWaehlen={(j, m) => { setArt("monat"); setAnker(`${j}-${zwei(m)}-01`); }} /> : null}
         {reiter === "lesen" ? <>{nurLesenHier("lesen") ? <p className="tb-nur-lesen-zeile"><NurLesenMarke /></p> : null}{designAn() ? <SchriftWahl /> : null}<PersonLeser profil={leser.profil} personen={personen} namen={namen} laden={laden}
@@ -455,7 +456,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
         {reiter === "stamm" ? <>{designAn() && stammFokus
           ? <StammEditor key={`fokus:${stammFokus.profil_id}`} konten={stammKonten} fokus={stammFokus} onZurueck={() => setReiter("lesen")} />
           : <StammEditor konten={stammKonten} />}
-          {signaleAn() ? <SignaleReferenz heute={heute} /> : null}<HinweisAngaben heute={heute} /></> : null}
+          {signaleAn() ? <ZwRuhig n={1} label="Signale aus dem Cockpit zuordnen" start={signaleOffen} anker="digzw.signale"><SignaleReferenz heute={heute} /></ZwRuhig> : null}<HinweisAngaben heute={heute} /></> : null}
         {reiter === "stand" ? <ErfassungsStand heute={heute} bandMelden={false} onLage={melden.stand} /> : null}
         {reiter === "auftraege" ? <AuftraegeLeitung heute={heute} onLage={melden.auftraege} /> : null}
         {reiter === "vorschlaege" ? <LernVorschlaege heute={heute} namen={namen} onLage={melden.vorschlaege} /> : null}
