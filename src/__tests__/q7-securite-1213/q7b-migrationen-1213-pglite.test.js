@@ -16,7 +16,7 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import { q7Welt, versuch, ALLE, PROFILE, U } from "./_q7.js";
-import { MIG, objekteDerMigration, inverseDerMigration, funktionUrteil, tabelleUrteil } from "./_q7-migaudit.js";
+import { MIG, objekteDerMigration, inverseDerMigration, funktionUrteil, tabelleUrteil, SANTE_MOTIVEE } from "./_q7-migaudit.js";
 
 const FEST = ["20261213120000_zwilling_alle_sinne.sql", "20261213121300_zwilling_nur_hauptprofil.sql", "20261213121310_zwilling_traeger_klassen_nachtrag.sql",
   "20261213140000_zwilling_leitstand_voll.sql", "20261213153000_josan_voll_messung_baustelle.sql", "20261213170000_zwilling_concept_reste.sql",
@@ -70,7 +70,7 @@ describe("Q7b ① — les objets des migrations du jour, sur le catalogue", () =
     for (const m of LISTE) {
       const t = fs.readFileSync(`${MIG}/${m}`, "utf8").replace(/--[^\n]*/g, "");
       const x = t.match(PAIE_SANTE_TAB);
-      if (x) treffer.push(`${m} : ${x[0]}`);
+      if (x && !SANTE_MOTIVEE[m]) treffer.push(`${m} : ${x[0]}`);   // Z1 fusion (13.12, accord Z1) : les seules exceptions sont celles de Q7c, motivées et exécutées par son ③ — importées, aucune autre
     }
     expect(treffer).toEqual([]);
   });
