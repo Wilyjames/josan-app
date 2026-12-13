@@ -1,9 +1,9 @@
 // ============================================================
-//  rouge-t4 (13.12) — 20261213700000 : LA CLÉ zwilling:alle_sinne_1213 LUE UNE FOIS PAR INSTRUCTION.
+//  rouge-t4 (13.12) — 20261213122000 : LA CLÉ zwilling:alle_sinne_1213 LUE UNE FOIS PAR INSTRUCTION.
 //  Depuis 20261213120000 (Z1 fix 4), netz_motor_stufe appelait zwilling_alle_sinne_an() pour CHAQUE élément au-dessus
 //  du niveau 1 (relecture d'app_config à chaque appel : netz-echt-schutz voyait 746 lectures au lieu de 14).
 //  Monde : toutes les migrations. Ce banc juge :
-//   ① les corps posés = ceux de 700000 ; netz_motor_stufe = le corps de 120000 à UNE ligne près (_an → _tx) ;
+//   ① les corps posés = ceux de 122000 ; netz_motor_stufe = le corps de 120000 à UNE ligne près (_an → _tx) ;
 //      netz_schutz_cache = le corps de 000480, plus la colonne de la clé dans la MÊME requête (lignes nommées)
 //   ② zwilling_alle_sinne_tx() = zwilling_alle_sinne_an() sous chaque forme de la clé, et suit un changement de la clé
 //      dans la même transaction
@@ -19,10 +19,10 @@ import { weltAufbauen } from "../../../__tests__/m2-s-droits/_welt.js";
 
 const CLE = "zwilling:alle_sinne_1213";
 const lies = (p) => fs.readFileSync(path.join(process.cwd(), p), "utf8");
-const M700 = lies("supabase/migrations/20261213700000_rouge_t4_alle_sinne_einmal.sql");
+const M122 = lies("supabase/migrations/20261213122000_rouge_t4_alle_sinne_einmal.sql");
 const M120 = lies("supabase/migrations/20261213120000_zwilling_alle_sinne.sql");
 const M480 = lies("supabase/migrations/20261202000480_netz_schutz_erweitert.sql");
-const INV = lies("supabase/rollback/20261213700000_rouge_t4_alle_sinne_einmal_inverse.sql");
+const INV = lies("supabase/rollback/20261213122000_rouge_t4_alle_sinne_einmal_inverse.sql");
 const korpus = (s, name) => { const i = s.indexOf(`create or replace function public.${name}(`); const a = s.indexOf("as $$", i) + 5; return s.slice(a, s.indexOf("$$;", a)); };
 const nur = (a, b) => a.split("\n").filter((l) => !b.split("\n").includes(l));
 
@@ -40,7 +40,7 @@ afterAll(async () => { await db?.close(); });
 
 describe("① les corps", () => {
   it("netz_motor_stufe = 120000 à une ligne près : zwilling_alle_sinne_an() → zwilling_alle_sinne_tx()", () => {
-    const alt = korpus(M120, "netz_motor_stufe"); const neu = korpus(M700, "netz_motor_stufe");
+    const alt = korpus(M120, "netz_motor_stufe"); const neu = korpus(M122, "netz_motor_stufe");
     expect(neu.split("\n")).toHaveLength(alt.split("\n").length);
     const weg = nur(alt, neu); const dazu = nur(neu, alt);
     expect(weg).toHaveLength(1); expect(dazu).toHaveLength(1);
@@ -48,7 +48,7 @@ describe("① les corps", () => {
     expect(neu.split("\n").map((l) => l.split("--")[0]).join("\n")).not.toContain("zwilling_alle_sinne_an()");   // hors commentaires « hier : »
   });
   it("netz_schutz_cache = 000480 + la colonne de la clé dans la même requête (aucune requête de plus)", () => {
-    const alt = korpus(M480, "netz_schutz_cache"); const neu = korpus(M700, "netz_schutz_cache");
+    const alt = korpus(M480, "netz_schutz_cache"); const neu = korpus(M122, "netz_schutz_cache");
     expect(nur(alt, neu).map((l) => l.trim())).toEqual([
       "select coalesce(value->>'netz:schutz_erweitert_1202', '') = 'an', coalesce(value->>'netz:stufen_1201' = 'an', false)",
       "into v_an, v_st from public.app_config where key='read_from';",
@@ -62,10 +62,10 @@ describe("① les corps", () => {
     ]);
     expect((neu.match(/from public\.app_config/g) || []).length).toBe((alt.match(/from public\.app_config/g) || []).length);
   });
-  it("le monde porte les corps de 700000", async () => {
-    expect(await quelle("public.netz_motor_stufe(text,text,int,text,boolean)")).toBe(korpus(M700, "netz_motor_stufe"));
-    expect(await quelle("public.netz_schutz_cache(boolean)")).toBe(korpus(M700, "netz_schutz_cache"));
-    expect(await quelle("public.zwilling_alle_sinne_tx()")).toBe(korpus(M700, "zwilling_alle_sinne_tx"));
+  it("le monde porte les corps de 122000", async () => {
+    expect(await quelle("public.netz_motor_stufe(text,text,int,text,boolean)")).toBe(korpus(M122, "netz_motor_stufe"));
+    expect(await quelle("public.netz_schutz_cache(boolean)")).toBe(korpus(M122, "netz_schutz_cache"));
+    expect(await quelle("public.zwilling_alle_sinne_tx()")).toBe(korpus(M122, "zwilling_alle_sinne_tx"));
   });
 });
 
@@ -130,6 +130,6 @@ describe("⑤ inverse", () => {
       const r = await eins("select public.zwilling_alle_sinne_tx() tx, public.zwilling_alle_sinne_an() an");
       expect(r).toEqual({ tx: true, an: true });
     } finally { await db.exec("rollback"); }
-    expect(await quelle("public.netz_motor_stufe(text,text,int,text,boolean)")).toBe(korpus(M700, "netz_motor_stufe"));
+    expect(await quelle("public.netz_motor_stufe(text,text,int,text,boolean)")).toBe(korpus(M122, "netz_motor_stufe"));
   });
 });

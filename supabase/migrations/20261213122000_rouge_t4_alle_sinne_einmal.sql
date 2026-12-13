@@ -1,5 +1,5 @@
 -- =============================================================================
--- 20261213700000 · rouge-t4 (13.12.2026) — LA CLÉ zwilling:alle_sinne_1213 LUE UNE FOIS PAR INSTRUCTION DANS netz_motor_stufe.
+-- 20261213122000 · rouge-t4 (13.12.2026) — LA CLÉ zwilling:alle_sinne_1213 LUE UNE FOIS PAR INSTRUCTION DANS netz_motor_stufe.
 -- =============================================================================
 -- CE QUI CASSAIT (mesuré, PGlite, chaîne entière) : 20261213120000 (Z1 fix 4) a reposé netz_motor_stufe avec un appel à
 --  zwilling_alle_sinne_an() pour CHAQUE élément au-dessus du niveau 1 ; cette fonction relit app_config à chaque appel.
@@ -15,7 +15,7 @@
 --     zwilling_alle_sinne_an(). Mêmes arguments, même résultat, mêmes réglages, mêmes droits.
 -- AUS (clé absente ou ≠ « an ») : même réponse qu'avant, à l'octet ; seule la lecture d'app_config n'est plus répétée.
 -- Paie : rien lu, rien changé. Aucun DELETE, aucun DROP.
--- INVERSE : supabase/rollback/20261213700000_rouge_t4_alle_sinne_einmal_inverse.sql (rend les corps de 20261213120000 et de
+-- INVERSE : supabase/rollback/20261213122000_rouge_t4_alle_sinne_einmal_inverse.sql (rend les corps de 20261213120000 et de
 --  20261202000480 ; n'efface rien).
 -- =============================================================================
 
