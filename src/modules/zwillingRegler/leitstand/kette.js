@@ -146,10 +146,12 @@ export function wocheMessenVoll(week, { lnState = null, istState = null, projekt
     const m = (jeProjekt[schluessel] ||= { glieder: {}, projektId: p ? p.id : null, montag });
     const add = (nr, h, quelle, extra = {}) => { const g = (m.glieder[nr] ||= { stunden: 0, offen: 0, quelle, stand, ...extra }); g.stunden += h; };
     add(1, stunden, "Wochenplan (alle Schichten, auch Ausfälle)");
-    add(2, geplant ? stunden : 0, "Wochenplan");
-    add(3, bestaetigt ? stunden : 0, "Bestätigungen");
+    // ligne 44 (HF1) : sous `wahr`, les maillons 2 et 3 suivent LE chemin de la Kette der Stunde (schichtWeg) — une Schicht
+    //   constatée « nicht durchgeführt » était planifiée : sa perte appartient au maillon 4, pas au maillon 2. Une seule unité.
+    const w = wq ? schichtWeg(e, week.tag || e.weekTag, wq) : null;
+    add(2, (w ? w[2] === "ja" : geplant) ? stunden : 0, "Wochenplan");
+    add(3, (w ? w[3] === "ja" : bestaetigt) ? stunden : 0, "Bestätigungen");
     if (wq) {
-      const w = schichtWeg(e, week.tag || e.weekTag, wq);
       const w6 = freigabeStufe(w[5], istGelesen ? istState[e.id] : null);   // ligne 31 : la règle commune avec la Kette der Stunde
       if (w6 === "ja" && wahr.abschluss && typeof wahr.abschluss === "object" && wahr.abschluss[iso.slice(0, 7)] === "geschlossen") abgeschlossen += stunden;
       const zaehle = (nr, s, quelle) => {
