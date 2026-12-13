@@ -58,9 +58,9 @@ Chaque clé s'allume par `read_from["<clé>"] = "an"`. Elle s'éteint par « aus
 | 22 | `zwilling:concept_reste_1213` | 2 (dossier commun, Störung), 12 (Dossier, titulaires), 3 + 5 (drill premium) ; 8 pour la bande | 170000 |
 | 23 | `zwilling:premium_ueberall_1213`, `zwilling:digzw_premium_1213` | visuel seulement, sans dépendance | — |
 | 24 | `zwilling:q6_konzept_1213` | 13 ; tours 1 et 2 dans la fusion ; 3e tour (serveur) **après la fusion de `z1/hotfix-regler-1213`** | 640100 → 640500 (3e tour) |
-| 24 d | `n3:q2_reste_1213` | 2, 10 (prévisions), 12 (seuils au Regler) ; **après la fusion de `z1/n3-circuits-1213`** | voir la fiche `docs/schalter/n3-q2-reste-1213.md` |
 | 24 b | `zwilling:q2_konzept_1213` | 15 (Vergleich premium), 10 (Vorausblick) ; dans la fusion | — |
 | 24 c | `zwilling:messung_alles_1213` | 6, 13 (lue dans « Mein Regelkreis » / ProfilZieleVoll) ; **après la fusion de `z1/mesure-1213`** | 630000 → 630900 |
+| 24 d | `n3:q2_reste_1213` | 2, 10 (prévisions), 12 (seuils au Regler) ; **après la fusion de `z1/n3-circuits-1213`** | voir la fiche `docs/schalter/n3-q2-reste-1213.md` |
 | 25 | `zwilling:alt_rueckbau_1213` | 1, 17 ; **en dernier**, après une semaine sans erreur nouvelle, annoncé avant (concept M4.8) | — |
 
 
