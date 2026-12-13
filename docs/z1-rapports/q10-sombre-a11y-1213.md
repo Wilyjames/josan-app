@@ -170,3 +170,25 @@ figées stylent `[aria-pressed]` ; `StundenKette.jsx:49`, même « Engpass » bl
 `concept-reste-1213-aus` et `hotfix-kette-1213` ; la scène J2 `checkliste-vor-schicht` déborde de 14 px des deux côtés à
 toute largeur (le volet Team monté sans sa colonne : artefact de scène probable) ; WochePruefen, DatumFeld, Pausenregel
 (modification refusée par le contrôle de permissions de ma session, notés ouverts par Z1).
+
+## 9. Phase 5 — ordres Z1 15:18 et 15:52
+
+**Fermés depuis le § 8** :
+- `StundenKette.jsx:49` « Engpass » → `31c119703b`, **sous la clé `fix:stundenkette_wahrheit_1213`** (AUS figé : `concept-reste-1213-aus`, `hotfix-kette-1213` verts) ; AN sombre `rgb(27,34,45)` sur `rgb(227,154,150)`.
+- `TeamKopf.jsx` seg2 « Offen / Gesendet » → `10910f9e38` : `role="group"` + boutons `aria-pressed` (plus de `role="tab"`/`aria-selected`) ; **rendu identique au pixel** (390, clair et sombre, avant `31c119703b` / après).
+- Pages HF3 rejouées : 40 pages, rien.
+
+**Übungswelt (audit konzept-A : organe simulation « Übungswelt », M4.7 « entraînement sans modification »)** — clé existante
+`zwilling:leitstand_voll_1213` (celle du simulateur commun), aucune clé neuve :
+- `leitstand/simulator.js` : `simulieren(…, { modus: "training" })` et `vorschauZeilen(…, "training")` rendent les mêmes lignes
+  avec `modus: "training"`, `annehmbar: false` ; sans modus, le résultat d'hier.
+- `leitstand/uebung.js` (neuf) : `uebungswelt()` = clé allumée **et** ordre de mission du tutoriel (`josan_tutorial`) dans
+  l'onglet ; `uebungsPorten(P)` : enregistrer = Übung, `annehmen`/Frist/Soll/Autonomie refusés (0A000, « eine Übung ändert
+  nichts ») sans appel au serveur, lecture sans droit de régler. Hors de l'Übungswelt : `P` lui-même.
+- Branché sur les deux seules portes réelles : `ReglerPanel` (`ReglerSeite.jsx`) et l'assistant (`vollHandelnTueren.js`) ;
+  le Vergleich (`ReglerVoll.jsx`, `VergleichPremium.jsx`) simule en Übung et le dit.
+- Banc `leitstand/__tests__/uebungswelt-1213.test.js` (6) : AUS × 3 (clé absente, éteinte, hors tutoriel), AN, témoins ;
+  mutation (« annehmen » rendu au serveur) → rouge.
+- Captures (scène `regler.html?uebung=1`, Szenarien, Ziel-Simulation, Vergleich, Autonomie × 390/1440 × clair/sombre) :
+  sans `uebung`, identiques au pixel à l'arbre d'avant (écarts de 1 px d'anticrénelage, présents aussi entre deux rendus
+  de l'arbre d'avant) ; avec, plus de « Als Entwurf speichern » ni « Übernehmen », pas de débordement, aucune erreur.
