@@ -57,7 +57,7 @@ import { nkSichtbarFuer, nkStatus, nkOffeneSchritte } from "../audit/nichtkonfor
 import { SPERRE } from "../../modules/einsatzsteuerung/logic.js";
 import { wasFehlt } from "../../modules/zeitbefund/logic.js";
 import { LN_AKZEPTIERT_ST } from "../../modules/ln/logic.js";
-import { lnWarteschlange, warteschlangeBilanz, dossierMeta } from "../../modules/ln/dossier.js"; import { wissenAn } from "./wissen/vertrag.js"; import { wissenStellen } from "./wissen/stellen.js";   // JOSAN VOLL (Z1, 13.12.2026) import { istBuero } from "../einsatzbereich.js";
+import { lnWarteschlange, warteschlangeBilanz, dossierMeta } from "../../modules/ln/dossier.js"; import { wissenAn } from "./wissen/vertrag.js"; import { wissenStellen } from "./wissen/stellen.js"; /* JOSAN VOLL (Z1, 13.12.2026) */ import { istBuero } from "../einsatzbereich.js";
 
 const txt = (v) => clean(v == null ? "" : String(v));
 
