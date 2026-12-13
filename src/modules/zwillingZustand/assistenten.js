@@ -11,6 +11,7 @@ import { zustandAn } from "./zustand.js";
 import { assistentMelden, ereignisMelden } from "./laden.js";
 import { schalterAn } from "../../data/backendFlag.js";
 import { messungAn } from "../zwillingRegler/messung/schalter.js";   // MESURE · ligne 145 : l'unité propre des constats (clé zwilling:messung_alles_1213)
+import { materialObjektAn } from "./materialObjekt.js";   // N4 ligne 189
 
 import { kurzHash } from "./kurzHash.js";   // Z1-HF4 (13.12) : sortie à l'identique (conceptReste/objekte.js la lit sans tirer ce module : plus de cycle zwillingRegler ↔ zwillingZustand)
 export { kurzHash };
@@ -258,7 +259,7 @@ export function materialKonstate(liste, heute = null) {
   return liste.filter((a) => a && a.id && a.mindest != null && a.verfuegbar != null && Number(a.verfuegbar) < Number(a.mindest)).map((a) => {
     const ref = kurzHash(a.id);
     return {
-      id: `artikel:${ref}`, regel: "bestand_niedrig", objekt_art: null, objekt_ref: ref, katalog_id: "5bef0563d6",
+      id: `artikel:${ref}`, regel: "bestand_niedrig", objekt_art: materialObjektAn() ? "material" : null, objekt_ref: ref, katalog_id: "5bef0563d6",   // N4 ligne 189 (AUS : null, comme hier)
       titel: `Nachbestellen · ${kurz(a.name || "Artikel")}`, frist: heute ? plusTage(heute, SINN_FRIST_TAGE) : null,
       schwere: Number(a.verfuegbar) <= 0 ? "orange" : "info", inhaber: ["material"],
       daten: { text: "Unter dem Mindestbestand", stand: Number(a.verfuegbar) <= 0 ? "leer" : "niedrig",
