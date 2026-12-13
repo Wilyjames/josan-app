@@ -75,7 +75,7 @@ describe("② la chaîne de l'heure, lue sur le plan et les LN", () => {
     expect(a.kopf).toBe("Engpass der Kette: 5. Nachgewiesen — 30 Std. von 30 Std. Lücke (diese und letzte Woche). Zuständig: LN-Management. Was dieses Glied freimacht, geht bei allen Profilen vor.");
     expect(a.zeilen.map((z) => z.text)).toEqual([
       "Rot · 5. Nachgewiesen: Ist 105 Std. (77,8 %) · Soll 90 % = 121,5 Std. · 30 Std. verloren · zuständig: LN-Management",
-      "Baustelle Baustelle Muster: 30 Std. verloren an Nachgewiesen",
+      "Baustelle Muster: 30 Std. verloren an Nachgewiesen",
       "Bedingung Fahrt: 15 Std. blockiert · zuständig: Fahrgemeinschaft",
       "Bedingung Person in Regel: 1 Fall · zuständig: Verwaltung",
     ]);
@@ -125,7 +125,7 @@ describe("② « Warum ist X rot? »", () => {
   });
   it("l'Einsatzleitung et SON maillon : sa boucle répond ; un maillon d'un autre : pas son domaine", () => {
     const el = { drole: "einsatzleiter" };
-    expect(frag("Warum ist Bestätigt rot?", el).antwort.kopf).toMatch(/^Bestätigt ist dein Glied\. Die Kette in Stunden misst die Geschäftsführung; dein Regelkreis: Mein Regelkreis \(Einsatzleitung/);
+    expect(frag("Warum ist Bestätigt rot?", el).antwort.kopf).toMatch(/^Bestätigt ist dein Glied\. Die Kette in Stunden misst die Geschäftsführung\. Dein Regelkreis \(Einsatzleitung/);
     expect(frag("Warum ist Nachgewiesen rot?", el).antwort.kopf).toBe("Die Kette der Stunde (Nachgewiesen) gehört nicht zu deinem Bereich.");
   });
 });

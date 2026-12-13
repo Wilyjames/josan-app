@@ -51,6 +51,8 @@ const txt = (v) => (v == null ? "" : String(v)).trim();
 const zahl = (x) => String(Math.round((Number(x) || 0) * 10) / 10).replace(".", ",");
 const std = (h) => `${zahl(h)} Std.`;
 const pz = (a) => `${String(Math.round(Number(a) * 1000) / 10).replace(".", ",")} %`;
+/** Le nom du chantier, précédé de « Baustelle » seulement s'il ne le dit pas déjà. */
+const ort = (n) => (/^baustelle\b/i.test(txt(n)) ? txt(n) : `Baustelle ${txt(n)}`);
 const profil = (p) => DROLE_LABEL[p] || txt(p);
 const heuteVon = (welt) => berlinTag((welt && welt.jetzt) || new Date()) || isoDay(new Date());
 const jetztVon = (welt) => (welt && welt.jetzt) || new Date();
@@ -177,7 +179,7 @@ export function leseEngpass(p, welt) {
   if (!eng) return antwort(`${T}: kein Glied verliert Stunden (${std(k.basis)} beauftragt, diese und letzte Woche).`, k.glieder.filter((g) => !g.gemessen).map(gliedZeile), { ziel: KETTE_ZIEL, grenze: [sollQuelle(k), stand(k, welt)].filter(Boolean).join(" ") });
   if (p.ueberblick) return antwort(`Engpass: ${eng.label} (${std(eng.verlust)} verloren)`, [gliedZeile(eng)], { ziel: KETTE_ZIEL });
   const zeilen = [gliedZeile(eng)];
-  for (const x of liste(eng.jeProjekt).slice(0, 5)) zeilen.push({ text: `Baustelle ${x.projekt}: ${std(x.verlust)} verloren an ${eng.label}`, ziel: KETTE_ZIEL });
+  for (const x of liste(eng.jeProjekt).slice(0, 5)) zeilen.push({ text: `${ort(x.projekt)}: ${std(x.verlust)} verloren an ${eng.label}`, ziel: KETTE_ZIEL });
   const bed = bedingungenFuer(p, welt, k).filter((b) => b.faelle > 0).sort((a, b) => (b.stunden || 0) - (a.stunden || 0));
   for (const b of bed.slice(0, 3)) zeilen.push({ text: `Bedingung ${b.label}: ${b.stunden != null ? `${std(b.stunden)} blockiert` : zahlWort(b.faelle, "Fall", "Fälle")} · zuständig: ${profil(b.profil)}`, ziel: KETTE_ZIEL });
   const zweiter = k.glieder.filter((g) => g.verlust > 0 && g.nr !== eng.nr).sort((a, b) => b.verlust - a.verlust)[0];
@@ -199,7 +201,7 @@ export function leseGlieder(p, welt) {
   const g = gliedErkennen(p.text);
   if (g) {
     const x = k.glieder[g.nr - 1];
-    const zeilen = [gliedZeile(x), ...liste(x.jeProjekt).slice(0, 6).map((j) => ({ text: `Baustelle ${j.projekt}: ${std(j.verlust)} verloren`, ziel: KETTE_ZIEL }))];
+    const zeilen = [gliedZeile(x), ...liste(x.jeProjekt).slice(0, 6).map((j) => ({ text: `${ort(j.projekt)}: ${std(j.verlust)} verloren`, ziel: KETTE_ZIEL }))];
     return antwort(`${x.nr}. ${x.label}: ${!x.gemessen ? "nicht gemessen" : x.rot ? "unter Soll" : "im Soll"} (diese und letzte Woche, ${std(k.basis)} beauftragt).`, zeilen,
       { ziel: KETTE_ZIEL, grenze: [x.soll ? `Soll-Quelle: ${x.soll.label}.` : "", stand(k, welt)].filter(Boolean).join(" ") });
   }
@@ -370,7 +372,7 @@ export function leseWarum(p, welt) {
     const vorher = k.glieder.slice(0, x.nr - 1).filter((y) => y.gemessen).pop();
     const zeilen = [gliedZeile(x)];
     if (vorher) zeilen.push({ text: `Vom vorigen Glied (${vorher.label}, ${std(vorher.wirksam)}) kommen ${std(x.wirksam)} hier an.`, ziel: KETTE_ZIEL });
-    for (const j of liste(x.jeProjekt).slice(0, 5)) zeilen.push({ text: `Baustelle ${j.projekt}: ${std(j.verlust)} verloren`, ziel: KETTE_ZIEL });
+    for (const j of liste(x.jeProjekt).slice(0, 5)) zeilen.push({ text: `${ort(j.projekt)}: ${std(j.verlust)} verloren`, ziel: KETTE_ZIEL });
     const bed = bedingungenFuer(p, welt, k).filter((b) => b.faelle > 0 && b.profil === x.profil);
     for (const b of bed) zeilen.push({ text: `Bedingung ${b.label}: ${b.stunden != null ? `${std(b.stunden)} blockiert` : zahlWort(b.faelle, "Fall", "Fälle")}`, ziel: KETTE_ZIEL });
     return antwort(`${x.nr}. ${x.label} ist rot, weil ${x.verlust > 0 ? `${std(x.verlust)} beim Übergang verloren gehen` : "das Ist unter dem Soll liegt"}${x.sollH != null ? ` (Ist ${std(x.wirksam)}, Soll ${std(x.sollH)})` : ""}. Zuständig: ${profil(x.profil)}.`,
@@ -401,7 +403,7 @@ export function leseWarum(p, welt) {
     const nrs = eigene ? (eigene.glieder || (eigene.glied ? [eigene.glied] : [])).map((x) => KREIS_GLIED_NR[x]) : [];
     if (nrs.includes(g.nr) && kreisAn()) {
       const a = leseRegelkreis({ ...p, text: "" }, welt);
-      return a.gemessen ? { ...a, kopf: `${g.label} ist dein Glied. Die Kette in Stunden misst die Geschäftsführung; dein Regelkreis: ${a.kopf}` } : a;
+      return a.gemessen ? { ...a, kopf: `${g.label} ist dein Glied. Die Kette in Stunden misst die Geschäftsführung. Dein Regelkreis${a.kopf.replace(/^Mein Regelkreis/, "")}` } : a;
     }
     return antwort(`Die Kette der Stunde (${g.label}) gehört nicht zu deinem Bereich.`, [], { grenze: "Frag die Geschäftsführung; dein eigener Teil steht in „Mein Regelkreis“." });
   }
