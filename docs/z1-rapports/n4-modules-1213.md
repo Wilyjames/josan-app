@@ -128,6 +128,7 @@ Chaque ligne est sous sa clé, AUS par défaut ; AUS, l'écran et le calcul sont
 | ligne | clé | ce qui est fait | reste |
 |---|---|---|---|
 | 134 | — | **Retirée** (commit neuf) : doublon de la Wochenprognose Kraftstoff de t3 (`q3_konzept_1213`), que Z1 garde. | — |
+| 130 | `zwilling:material_lehren_1213` | Les leçons d'Erfahrung reviennent au moment de l'Ausgabe vers un chantier : la carte « Aus der Erfahrung » de r36 (même juge, même lecture), pour le client lu dans le plan. | Kraftstoff et Fuhrpark n'ont pas de domaine de leçon. |
 | 135 | `zwilling:material_klassement_1213` → **`zwilling:q3_konzept_1213`** (13.12, t3 : une seule clé ; l'ancienne retirée de la pose) | Les Vorschläge du radar Material sont rangés par effet : heures des Schichten planifiées des 14 prochains jours, même tri que le Zwilling. Chaque carte porte la phrase « Betrifft … ». | Le classement commun avec les propositions de personnel du Planungsassistent : ce panneau ne lit pas le Material. |
 | 189 | `zwilling:material_objekt_1213` | Migration additive 20261213730000 : le journal admet « material » comme objet. Le radar et la règle `bestand_niedrig` nomment l'article par une référence hachée. L'inverse n'efface rien. | La part logement attend F5b (ligne 120, « lit payé vide »). |
 | 203 | `zwilling:ort_im_rang_1213` | Dans le brouillon de la semaine, un logement manquant ou du matériel pas prêt au lieu pèse dans le rang, et la raison le dit. | — |

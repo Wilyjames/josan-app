@@ -37,7 +37,7 @@ import { planListeJeBaustelle, planListeFuer } from "../radarPlan.js";
 import { ausgabeListe, ausgabeStand, baustellenMitPlan, scanZiel, baustelleBilanz } from "../baustelleArtikelweise.js";
 import { offeneMeldungen } from "../nichterhalten.js";
 import AusgabeArtWahl from "./AusgabeArtWahl.jsx"; import { ausgabeAblageFotoAn, uebergabeFelder, ablageFehler } from "../ausgabeArt.js"; import { prepFile, saveFile } from "../../../lib/files.js";   // HOTFIX ausgabe-art (Inhaber 13.11.)
-import MaterialScan from "./MaterialScan.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx";   // 11.11 · revue c-material : « 5,5 » d'un article au mètre devenait 55 dans un champ numérique natif (AUD-D09-301, M1C-03)
+import { materialLehrenAn } from "../lehrenAmOrt.js"; import LehrenNebenan from "../../zwillingRegler/r36/LehrenNebenan.jsx";   /* N4 13.12 · ligne 130 (zwilling:material_lehren_1213, AUS : rien) */ import MaterialScan from "./MaterialScan.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx";   // 11.11 · revue c-material : « 5,5 » d'un article au mètre devenait 55 dans un champ numérique natif (AUD-D09-301, M1C-03)
 import { seitTageText } from "../verfolgungWorte.js";   // 22.11 : « seit 40 Tagen » (datif) ; « älteste: 40 Tage » garde tageText
 
 const zahlDe = (x) => (Math.round((Number(x) || 0) * 100) / 100).toLocaleString("de-DE");
@@ -245,7 +245,7 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
           {st.artikel > 0 && <span className={"kf-chip " + (st.fehlen ? "orange" : "gruen")} data-anker="material-ausgabe-stand">
             {st.fehlen ? `${st.fehlen} ${tt("von")} ${st.artikel} ${tt("Artikeln fehlen noch")}` : `✓ ${tt("alle geplanten Artikel draußen")}`}</span>}
           <span className="grow" />{scanKnopf()}</div>
-        <div className="hint">{tt("Alle Artikel, die laut Planung auf diese Baustelle müssen. Artikel für Artikel ausgeben — den Artikel-QR scannen oder in der Liste wählen.")}</div>
+        <div className="hint">{tt("Alle Artikel, die laut Planung auf diese Baustelle müssen. Artikel für Artikel ausgeben — den Artikel-QR scannen oder in der Liste wählen.")}</div>{materialLehrenAn() ? <LehrenNebenan an ort="material-ausgabe" baustelle={bs} wochen={weeks} /> : null}
         <div className="kf-lt-akt" style={{ flexWrap: "wrap", gap: 6, marginTop: 6 }}>
           <label className="lbl">{tt("Empfänger")}
             <JosanWahl className="inp sm w-kurz" value={empf.name} onChange={(e) => setEmpf((x) => ({ ...x, name: e.target.value }))}>
