@@ -4,11 +4,12 @@
 //  AUS : le constructeur des constats ne tourne même pas, aucun appel ne part (à l'octet).
 //  AN : un passage identique au précédent ne repart pas (empreinte par assistant) ; un refus se retente au passage suivant.
 //  Les identifiants partent HACHÉS : un nom, une clé de chantier ou un identifiant de document ne quittent pas le poste.
-//  Le Lohn-Prüfassistent n'est pas branché ici (module de paie : hors périmètre).
+//  Le Lohn-Prüfassistent : `lohnPruefKonstate` (fix 4, plus bas) met en forme { code, rôle } seulement ; non branché (écran de paie intouchable).
 // ============================================================
 import { useEffect } from "react";
 import { zustandAn } from "./zustand.js";
 import { assistentMelden, ereignisMelden } from "./laden.js";
+import { schalterAn } from "../../data/backendFlag.js";
 
 /** Empreinte courte, stable, [0-9a-f]{16} (FNV-1a 32 bits, deux passes) : un identifiant sûr pour le serveur. */
 export function kurzHash(s) {
@@ -118,4 +119,213 @@ export function postfachRadarKonstate(deck) {
       daten: { text: "Bestätigte Schichten ohne LN", anzahl: g.n },
     };
   });
+}
+
+// =====================================================================================================================
+//  Z1 · FIX 4 (13.12.2026) — TOUS LES SENS ÉCRIVENT DANS LA FILE (raccordement 2), clé NEUVE zwilling:alle_sinne_1213.
+//  Fiche : docs/schalter/zwilling-alle-sinne-1213.md. Les deux clés doivent être « an » (ein_zustand porte la file) :
+//  AUS, aucun constructeur ci-dessous ne tourne et aucun appel ne part (à l'octet, l'app d'hier).
+//  Chaque constat porte son titulaire (PROFIL de l'app), sa Frist (jour ISO, ou null quand l'assistant n'en connaît pas)
+//  et les heures en jeu (`daten.stunden`, avec `daten.geschaetzt` quand elles sont estimées sur le Richtwert d'une Schicht ;
+//  absentes quand l'assistant ne sait pas les compter — jamais inventées). Aucun montant, aucun nom de personne :
+//  les identifiants partent hachés, les textes sont ceux des assistants eux-mêmes, sans phrase libre saisie par un humain.
+// =====================================================================================================================
+export const SINNE_SCHALTER = "zwilling:alle_sinne_1213";
+export function sinneAn() {
+  try { return schalterAn(SINNE_SCHALTER) === true && zustandAn(); } catch { return false; }
+}
+/** Le Richtwert d'une Schicht quand sa durée n'est pas lue (marqué « geschätzt »). */
+export const SCHICHT_RICHTWERT_H = 8;
+/** Frist de départ d'un constat sans échéance propre (jours après le constat) — Startwert, réglable plus tard (ch. 4). */
+export const SINN_FRIST_TAGE = 7;
+
+const tagIso = (v) => (/^\d{4}-\d{2}-\d{2}/.test(String(v || "")) ? String(v).slice(0, 10) : null);
+const kurz = (v, n = 120) => String(v == null ? "" : v).replace(/\s+/g, " ").trim().slice(0, n);
+const plusTage = (iso, n) => {
+  const d = tagIso(iso);
+  if (!d) return null;
+  const t = new Date(`${d}T12:00:00Z`);
+  t.setUTCDate(t.getUTCDate() + n);
+  return t.toISOString().slice(0, 10);
+};
+const fruehester = (liste) => liste.filter(Boolean).sort()[0] || null;
+const rund1 = (x) => Math.round((Number(x) || 0) * 10) / 10;
+/** Heures d'une Schicht « 06:00–14:30 » (passage de minuit compris) ; null si illisible. */
+export function schichtStunden(uhrzeit) {
+  const m = String(uhrzeit || "").match(/(\d{1,2})[:.](\d{2})\s*[-–—]\s*(\d{1,2})[:.](\d{2})/);
+  if (!m) return null;
+  const a = (+m[1]) * 60 + (+m[2]);
+  let b = (+m[3]) * 60 + (+m[4]);
+  if (b <= a) b += 24 * 60;
+  const h = (b - a) / 60;
+  return h > 0 && h <= 24 ? rund1(h) : null;
+}
+/** `daten.stunden` : mesurées si la durée est lue, sinon `personen × Richtwert` marquées geschätzt. */
+function stundenDaten(personen, dauer) {
+  const n = Math.max(0, Number(personen) || 0);
+  if (!n) return {};
+  return dauer != null ? { stunden: rund1(n * dauer) } : { stunden: rund1(n * SCHICHT_RICHTWERT_H), geschaetzt: true };
+}
+
+// ---- Plausibilität Kraftstoff ---------------------------------------------------------------------------------------
+/** `quelle` = { anfragen, bewerte(a) → { stufe } } : le score du module (plausibilitaet.js), relu tel quel.
+ *  Un constat par demande OUVERTE jugée « ungewoehnlich » ou « kritisch ». Ni montant, ni motif (il en contient). */
+export function plausibilitaetKonstate(quelle) {
+  if (!quelle || !Array.isArray(quelle.anfragen) || typeof quelle.bewerte !== "function") return null;
+  const out = [];
+  for (const a of quelle.anfragen) {
+    if (!a || !a.id || (a.status && a.status !== "offen")) continue;
+    let p = null;
+    try { p = quelle.bewerte(a); } catch { p = null; }
+    if (!p || (p.stufe !== "ungewoehnlich" && p.stufe !== "kritisch")) continue;
+    const ref = kurzHash(a.id);
+    const tag = tagIso(a.schichtInfo && a.schichtInfo.datum);
+    out.push({
+      id: `anfrage:${ref}`, regel: "kraftstoff_plausibilitaet", objekt_art: "schicht", objekt_ref: ref, katalog_id: "6c57baae85",
+      titel: `Tankgeld prüfen · ${p.stufe === "kritisch" ? "Kritisch" : "Ungewöhnlich"}${a.schichtInfo && a.schichtInfo.baustelle ? " · " + kurz(a.schichtInfo.baustelle) : ""}`,
+      frist: tag || plusTage(a.createdAt, 2), schwere: p.stufe === "kritisch" ? "orange" : "info", inhaber: ["kraftstoff"],
+      daten: { text: "Plausibilität auffällig", stand: p.stufe, ...stundenDaten(1, schichtStunden(a.schichtInfo && a.schichtInfo.uhrzeit)) },
+    });
+  }
+  return out;
+}
+
+// ---- Fahrgemeinschaft ----------------------------------------------------------------------------------------------
+/** `quelle` = { probleme, fahrgemeinschaften } (FahrgemeinschaftBereich) : un constat par cas OUVERT. Le texte libre
+ *  du cas ne part pas (il peut nommer quelqu'un) ; seul son type, le chantier et le jour de la Fahrt. */
+const FG_TYP = { fahrer_ausgefallen: "Fahrer ausgefallen", fahrzeug_problem: "Fahrzeug-Problem", passagier_offen: "Passagier ohne Lösung", adresse_pruefen: "Adresse prüfen", sonstiges: "Sonstiges" };
+export function fahrgemeinschaftKonstate(quelle) {
+  if (!quelle || !Array.isArray(quelle.probleme)) return null;
+  const fgs = Array.isArray(quelle.fahrgemeinschaften) ? quelle.fahrgemeinschaften : [];
+  return quelle.probleme.filter((p) => p && p.id && p.status === "offen").map((p) => {
+    const fg = fgs.find((f) => f && f.id === p.fgId) || null;
+    const ref = kurzHash(p.id);
+    const personen = fg ? 1 + (Array.isArray(fg.mitfahrer) ? fg.mitfahrer.length : 0) : 0;
+    return {
+      id: `fg:${ref}`, regel: "fahrgemeinschaft_problem", objekt_art: "schicht", objekt_ref: ref, katalog_id: "c0380c7668",
+      titel: `Fahrgemeinschaft · ${FG_TYP[p.typ] || "Problem"}${fg && fg.baustelle ? " · " + kurz(fg.baustelle) : ""}`,
+      frist: tagIso(fg && fg.datum) || plusTage(p.createdAt, 1), schwere: p.typ === "fahrer_ausgefallen" ? "orange" : "info",
+      inhaber: ["fahrgemeinschaft"], daten: { text: "Fall offen bis zur Entscheidung", stand: String(p.typ || ""), ...stundenDaten(personen, null) },
+    };
+  });
+}
+
+// ---- Unterkunft ----------------------------------------------------------------------------------------------------
+/** `befunde` = bedarfGlocken(...).befunde (UnterkunftWaechter) : un constat par chantier où des personnes planifiées
+ *  n'ont pas de logement. Frist : le premier jour planifié sans logement. Heures : une Schicht par personne (geschätzt). */
+export function unterkunftKonstate(befunde) {
+  if (!Array.isArray(befunde)) return null;
+  return befunde.filter((b) => b && b.baustelle && Number(b.fehlt) > 0).map((b) => {
+    const ref = kurzHash(b.baustelle);
+    const n = Number(b.fehlt) || 0;
+    return {
+      id: `baustelle:${ref}`, regel: "unterkunft_fehlt", objekt_art: "baustelle", objekt_ref: ref, katalog_id: "51455adebb",
+      titel: `Unterkunft fehlt · ${kurz(b.baustelle)} · ${n} ${n === 1 ? "Person" : "Personen"}`,
+      frist: fruehester((Array.isArray(b.mitBedarf) ? b.mitBedarf : []).map((x) => tagIso(x && x.start))),
+      schwere: n >= 3 ? "orange" : "info", inhaber: ["unterkunft"],
+      daten: { text: "Geplante Personen ohne Unterkunft", anzahl: n, baustelle: kurz(b.baustelle), ...stundenDaten(n, null) },
+    };
+  });
+}
+
+// ---- Material (Nachbestell-Radar) -----------------------------------------------------------------------------------
+/** `liste` = [{ id, name, mindest, verfuegbar }] : les articles que le radar voit sous le Mindestbestand.
+ *  Les heures ne sont pas comptées (le radar ne relie pas un article aux Schichten) : absentes, jamais inventées. */
+export function materialKonstate(liste, heute = null) {
+  if (!Array.isArray(liste)) return null;
+  return liste.filter((a) => a && a.id && a.mindest != null && a.verfuegbar != null && Number(a.verfuegbar) < Number(a.mindest)).map((a) => {
+    const ref = kurzHash(a.id);
+    return {
+      id: `artikel:${ref}`, regel: "bestand_niedrig", objekt_art: null, objekt_ref: ref, katalog_id: "5bef0563d6",
+      titel: `Nachbestellen · ${kurz(a.name || "Artikel")}`, frist: heute ? plusTage(heute, SINN_FRIST_TAGE) : null,
+      schwere: Number(a.verfuegbar) <= 0 ? "orange" : "info", inhaber: ["material"],
+      daten: { text: "Unter dem Mindestbestand", stand: Number(a.verfuegbar) <= 0 ? "leer" : "niedrig" },
+    };
+  });
+}
+
+// ---- Statistik (Entscheidungscenter) --------------------------------------------------------------------------------
+/** `entscheidungen` = state:statistik_entscheidungen : chaque décision NON close dont la Frist est passée ou tombe dans
+ *  les 7 jours. Titulaire : le profil du domaine (comme la cloche du module), sinon le Statistiker. Aucun potentiel. */
+const STAT_DROLE = { kraftstoff: "kraftstoff", fuhrpark: "fuhrpark", unterkunft: "verwaltung", lohn: "chefin" };
+const STAT_ZU = ["Abgelehnt", "Wirkung bestätigt", "Ohne Wirkung"];
+export function statistikKonstate(entscheidungen, heute) {
+  if (!Array.isArray(entscheidungen) || !tagIso(heute)) return null;
+  const grenze = plusTage(heute, SINN_FRIST_TAGE);
+  return entscheidungen.filter((e) => e && e.id && !STAT_ZU.includes(e.status) && tagIso(e.frist) && tagIso(e.frist) <= grenze).map((e) => {
+    const ref = kurzHash(e.id);
+    const ueber = tagIso(e.frist) < tagIso(heute);
+    return {
+      id: `entscheidung:${ref}`, regel: "statistik_massnahme", objekt_art: "baustelle", objekt_ref: kurzHash(e.baustelle || e.id), katalog_id: "954c411b44",
+      titel: `Maßnahme ${ueber ? "überfällig" : "fällig"} · ${kurz(e.baustelle || "Baustelle")} · ${kurz(e.status, 40)}`,
+      frist: tagIso(e.frist), schwere: ueber ? "orange" : "info", inhaber: [...new Set([STAT_DROLE[e.bereich] || "statistiker", "statistiker"])],
+      daten: { text: "Entscheidungscenter", stand: kurz(e.status, 40), stunden: 0 },
+    };
+  });
+}
+
+// ---- Notation -----------------------------------------------------------------------------------------------------
+/** `quelle` = { vorschlaege, stellungnahmen } déjà filtrés « ouverts » par le module : DEUX constats agrégés, sans
+ *  personne (une note est une donnée individuelle : seul le nombre part). Frist : le plus ancien + 7 jours. */
+export function notationKonstate(quelle) {
+  if (!quelle || (!Array.isArray(quelle.vorschlaege) && !Array.isArray(quelle.stellungnahmen))) return null;
+  const out = [];
+  const add = (liste, id, regel, kat, titel, inhaber) => {
+    const l = Array.isArray(liste) ? liste.filter(Boolean) : [];
+    if (!l.length) return;
+    out.push({ id, regel, katalog_id: kat, titel: `${titel} · ${l.length}`, frist: plusTage(fruehester(l.map((x) => tagIso(x.createdAt))), SINN_FRIST_TAGE),
+      schwere: "info", inhaber, daten: { text: titel, anzahl: l.length, stunden: 0 } });
+  };
+  add(quelle.vorschlaege, "notenvorschlaege", "notenvorschlag_offen", "4ce18e1d5b", "Notenvorschläge offen", ["einsatzleiter"]);
+  add(quelle.stellungnahmen, "stellungnahmen", "stellungnahme_offen", "a4591e374e", "Stellungnahmen offen", ["einsatzleiter"]);
+  return out;
+}
+
+// ---- Projektierung (Besetzungsabgleich) -----------------------------------------------------------------------------
+/** `gesamt` = abgleichGesamt(...) : chaque Schicht des prochains jours dont la Besetzung s'écarte du Sicherungsplan
+ *  ou n'est pas posée. Heures : les rôles manquants × la durée de la Schicht (geschätzt si l'heure n'est pas lue). */
+export function projektierungKonstate(gesamt) {
+  if (!gesamt || !Array.isArray(gesamt.schichten)) return null;
+  return gesamt.schichten.filter((s) => s && s.schluessel && (s.stand === "abweichung" || s.stand === "nicht_besetzt")).map((s) => {
+    const ref = kurzHash(s.schluessel);
+    const fehlt = (Array.isArray(s.rollen) ? s.rollen : []).reduce((n, r) => n + (Number(r && r.fehlt) || 0), 0);
+    return {
+      id: `schicht:${ref}`, regel: "besetzung_abweichung", objekt_art: "schicht", objekt_ref: ref, katalog_id: "c9b1068d9e",
+      titel: `Besetzung ${s.stand === "abweichung" ? "weicht vom Sicherungsplan ab" : "noch nicht gesetzt"}${s.baustelle ? " · " + kurz(s.baustelle) : ""}`,
+      frist: tagIso(s.datum), schwere: s.stand === "abweichung" && Number(s.tageBis) <= 1 ? "rot" : "orange", inhaber: ["einsatzleiter", "projektmanager"],
+      daten: { text: "Abgleich mit dem Sicherungsplan", stand: String(s.stand), anzahl: fehlt, ...stundenDaten(fehlt, schichtStunden(s.uhrzeit)) },
+    };
+  });
+}
+
+// ---- Lohn-Prüfassistent ---------------------------------------------------------------------------------------------
+/** `punkte` = pruefPunkte(...) du module de paie, `ursachen` = PRUEF_URSACHE (lu, jamais modifié). Ne part QUE
+ *  { code du type d'anomalie, rôle verantwortlich } : aucun montant, aucun nom, aucun compte, aucune Frist, aucune
+ *  heure. Règle protégée « lohn_pruefung » : le serveur ne sert le fait qu'aux titulaires que le témoin porte lui-même.
+ *  NON BRANCHÉ : le seul écran qui tient ces points est celui de la paie (src/modules/lohn/**, intouchable). */
+export function lohnPruefKonstate(punkte, ursachen) {
+  if (!Array.isArray(punkte) || !ursachen || typeof ursachen !== "object") return null;
+  const codes = [...new Set(punkte.map((p) => p && p.typ).filter((t) => typeof t === "string" && Object.prototype.hasOwnProperty.call(ursachen, t)))].sort();
+  return codes.map((code) => {
+    const rollen = [...new Set((ursachen[code].verantwortlich || []).map(String))];
+    return { id: `ursache:${code}`, regel: "lohn_pruefung", titel: `Lohn-Prüfung · ${kurz(ursachen[code].satz || code)}`,
+      schwere: "info", inhaber: rollen, daten: { ursache: code, rolle: rollen } };
+  });
+}
+
+/** Crochet des sens de fix 4 : AUS (l'une des deux clés), `bauen` n'est pas appelé et rien ne part. */
+export function useSinnMelden(name, bauen, quelle) {
+  const an = sinneAn();
+  const konstate = an ? bauen(quelle) : null;
+  const sig = Array.isArray(konstate) ? JSON.stringify(konstate) : "";
+  useEffect(() => {
+    if (sig) assistentAbgleichen(name, JSON.parse(sig), { an: sinneAn });
+  }, [name, sig]);
+}
+/** Hors React (veilleurs) : `bauen(quelle)` n'est appelé que si les deux clés sont « an ». */
+export function sinnAbgleichen(name, bauen, quelle) {
+  if (!sinneAn() || typeof bauen !== "function") return null;
+  const konstate = bauen(quelle);
+  if (!Array.isArray(konstate)) return null;
+  return assistentAbgleichen(name, konstate, { an: sinneAn });
 }

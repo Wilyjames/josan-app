@@ -1,0 +1,80 @@
+# Q8 — l'app Mitarbeiter de bout en bout (Z1, 13.12.2026)
+
+Branche `z1/j2-josan-1213`.
+
+| Commit | Contenu |
+|---|---|
+| 84c1a9e07e | le parcours navigateur |
+| 5b929157b4 | les bancs PGlite et le correctif du chat |
+| (ce commit) | les écrans Profil et Anträge, ce rapport |
+
+## En bref
+
+- **Tous les gestes du Mitarbeiter passent**, sur la base et dans un vrai navigateur :
+  - le geste est écrit ;
+  - le bon profil du bureau reçoit la cloche ;
+  - le MA voit le bon état ensuite ;
+  - réseau coupé, il lit une phrase allemande claire, et le geste part tout seul au retour du réseau.
+- **Un rouge trouvé et corrigé : le chat.** Quand le réseau tombait sans que le téléphone le sache, le message attendait dans la file mais l'écran disait « Gesendet … die zuständige Stelle sieht es sofort ». C'était faux. Il dit maintenant « Gespeichert … — wird gesendet, sobald wieder Netz da ist » (`DispoFaden.jsx:62`, aucune ligne ajoutée).
+- **Tous les écrans MA sont verts** à 390 px, en clair et en sombre : Heute, Plan, Stunden, Team, Tank, Material, Profil, feuille « Antrag stellen ».
+  - aucun débordement, aucun texte technique, aucun `<select>`, aucun champ date brut, aucune erreur de page ;
+  - réseau coupé, chaque onglet reste debout avec « Kein Netz — Deine Eingaben werden gespeichert und später gesendet ».
+- **Non touchés** : la paie (`lohn/**`, Stunden en affichage seulement), AbwesenheitenView.jsx, App.jsx.
+
+## 1. Les deux bancs
+
+### a) Sur la base : `src/__tests__/q8-ma-app-1213/`
+
+- **Fichiers** : `ma-gesten-pglite.test.js` (32 tests) et `ma-gesten-texte.test.js` (13 tests).
+- **Monde** : droits de production (`m2-s-droits/_welt.js`) avec le vrai client de l'app par-dessus (`supabase.js`, `storage.js`, les dépôts), une session par compte (`_ma-app-welt.js`). Le compte `ma` est un Mitarbeiter sans rôle bureau.
+- **Résultat** : 45/45 verts en UTC et en Europe/Berlin. Avec les bancs voisins (maTeamB1, v4-g4, l7, komm-12) : 92 fichiers, 447 tests verts.
+
+### b) Dans un navigateur : `src/__tests__/q8-ma-app-1213/browser/ma-rundgang.mjs`
+
+- L'app **construite** comme en prod. Supabase est remplacé par la doublure PgRest sur PGlite, avec **toutes les migrations** et la welt de la boot-bank.
+- Connexion MA, 390 × 844, de-DE, Europe/Berlin.
+- Lancement : `node src/__tests__/q8-ma-app-1213/browser/ma-rundgang.mjs --dist <dir> --aus <dossier captures> --json <rapport>`. Code de sortie 0 = vert. Dernier passage : 0.
+
+## 2. Les gestes
+
+| Geste | Écrit dans | Cloche (qui) | Ce que le MA voit après | Réseau coupé |
+|---|---|---|---|---|
+| Schicht bestätigen | state:conf2 (+ RPC si `write_to=tables`) | einsatzleiter « … bestätigt » | « bestätigt » sur la carte | en file → envoyé au retour (cloche comprise) ; texte `WARTET_TEXT` |
+| Schicht ablehnen (motif obligatoire) | state:conf2 + le motif dans le chat | einsatzleiter « … abgesagt » | « abgelehnt » | `WARTET_TEXT` (banc base) |
+| Kann nicht | state:msgs | chefin, einsatzleiter, master (`schreibRollen("plan")`) | la ligne dans le chat | « Absage im Chat gespeichert — Benachrichtigung nicht gesendet » |
+| Urlaub beantragen | state:antraege, team_eingaenge | chefin, lohn, master, teamleiter, verwaltung | « Anträge warten auf Antwort » | en file → envoyé au retour (cloches comprises) |
+| Krankmeldung | state:antraege | chefin, **einsatzleiter (kritisch)**, lohn, master, teamleiter, verwaltung | compteur des demandes | en file → envoyé au retour |
+| Chat Disposition | state:msgs | aucune (voulu) | son message dans le fil | en file → envoyé au retour ; texte corrigé (§3) |
+| Check-in | RPC ma_status_melden | aucune (voulu) ; einsatzleiter le lit, lohn refusé | son statut | « Status nicht gespeichert » |
+| Dokument geöffnet | dokument_ma_setzen | aucune (voulu) | — | constat muet en file, aucune erreur |
+| Panne melden | state:fuhrpark | fuhrpark `fz_panne` | — | « ⚠ Panne nicht gesendet — … », aucune cloche |
+| Fahrzeug anfragen | state:fuhrpark | fuhrpark | — | en file → envoyé au retour |
+| Unterkunft-Problem | cloche seulement | unterkunft, verwaltung, einsatzleiter | — | en file → envoyé au retour |
+| Profil : téléphone | app:stammdaten | aucune (voulu) | « Telefon aktualisiert » | en file → envoyé ; numéro faux → « Telefonnummer ungültig — bitte nur Ziffern, z. B. 0171 1234567 » |
+| Cloche écrite par le MA | glocke_senden / state:notifv2 | lisible par le bureau | — | — |
+
+Les gestes Panne, Check-in, Dokument et Kann nicht sont prouvés sur la base seulement. Le compte MA du navigateur n'a pas de véhicule : « Panne melden » n'est pas à son écran.
+
+## 3. Corrigé
+
+`src/modules/maTeamB1/DispoFaden.jsx:62` : le message de confirmation ne lisait que `navigator.onLine`. Il lit maintenant aussi la file : `offline() || wartetInSchlange("state:msgs")`.
+- Câblage vérifié sur la source.
+- Cas « réseau mort, téléphone en ligne » rejoué sur la base (banc ⑤bis).
+- Deux lignes modifiées, aucune ajoutée.
+
+## 4. À savoir (non corrigé, pour décision)
+
+1. **« Profil principal seulement »** (clé `fix:nur_hauptprofil_1213`) : la clé n'existe que dans les documents, pas dans le code. Les cloches MA visent des sujets de profil (`dispo:<profil>`), master compris. Rien n'a été changé ici.
+2. **La même erreur que le chat dans l'ancien MaChat** (`src/legacy/App.jsx:21419`). Je ne l'ai pas touché, à cause de la règle App.jsx (couche à déclarer).
+3. **`woche_bestaetigen` (RPC, mode tables seulement)** confirme toutes les Schichten ouvertes de la semaine. Le client, lui, peut en écarter (par exemple les jours de congé accordé). La prod n'appelle pas ces RPC par défaut (`v2:write_to`).
+4. **Quatre `catch` affichent `e.message` tel quel** :
+   - `antwortFehlerText` (dernière branche) ;
+   - ProfilMaquette (sauvegarde et panne) ;
+   - App `submit`.
+
+   Aujourd'hui la file transforme les pannes réseau en attente, donc rien de technique n'a été vu. Ce serait à durcir.
+5. **« Quelle fehlt · … konnten nicht gelesen werden »** reste affiché plus de 12 s après le retour du réseau, jusqu'à la lecture suivante.
+6. **Team** : la puce « Benachrichtigungen aus » est coupée (« Benachrichtigunge… ») par la marge qui laisse la place au bouton flottant (`styles/mobilA.js:73`). Défaut mineur, laissé pour ne pas toucher une feuille commune.
+7. **La tuile « Krankmeldung »** dit « an Verwaltung & Lohnbuchhaltung ». En réalité, la cloche part aussi vers l'Einsatzleitung (kritisch), la Geschäftsführung, le Teamleiter et le master.
+8. **Le bandeau « STAGING · TEST »** chevauche les onglets Tank et Material. Il n'existe que dans le build staging.
+9. **Les champs date du MA** (Urlaub, Krank, Nachweise) sont le `DatumFeld` maison du 04.09 : un sélecteur natif sous un calque allemand. Le banc les compte à part.

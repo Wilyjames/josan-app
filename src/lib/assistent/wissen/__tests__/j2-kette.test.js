@@ -72,9 +72,10 @@ describe("② la chaîne de l'heure, lue sur le plan et les LN", () => {
   it("« Was ist der Engpass? » : le maillon, ses heures, son Soll, sa Baustelle, les conditions", () => {
     const a = frag("Was ist der Engpass?").antwort;
     expect(a.gemessen).toBe(true);
-    expect(a.kopf).toBe("Engpass der Kette: 5. Nachgewiesen — 30 Std. von 30 Std. Lücke (diese und letzte Woche). Zuständig: LN-Management. Was dieses Glied freimacht, geht bei allen Profilen vor.");
+    expect(a.kopf).toBe("Engpass: 5. Nachgewiesen — 30 Std. von 30 Std. Lücke (diese und letzte Woche).");
     expect(a.zeilen.map((z) => z.text)).toEqual([
       "Rot · 5. Nachgewiesen: Ist 105 Std. (77,8 %) · Soll 90 % = 121,5 Std. · 30 Std. verloren · zuständig: LN-Management",
+      "Was dieses Glied freimacht, geht bei allen Profilen vor.",
       "Baustelle Muster: 30 Std. verloren an Nachgewiesen",
       "Bedingung Fahrt: 15 Std. blockiert · zuständig: Fahrgemeinschaft",
       "Bedingung Person in Regel: 1 Fall · zuständig: Verwaltung",
@@ -96,15 +97,18 @@ describe("② la chaîne de l'heure, lue sur le plan et les LN", () => {
   it("« Soll und Ist der Kette? » : les sept maillons, mesurés ou « nicht gemessen »", () => {
     const a = frag("Soll und Ist der Kette?").antwort;
     expect(a.kopf).toBe("Soll und Ist der Kette (diese und letzte Woche): 135 Std. beauftragt, 30 Std. verloren, 1 Glied unter Soll.");
-    expect(a.zeilen).toHaveLength(7);
-    expect(a.zeilen[3].text).toBe("4. Durchgeführt: nicht gemessen · zuständig: Einsatzleitung");
+    expect(a.zeilen).toHaveLength(5);   // 4 maillons mesurés, puis UNE ligne pour les non mesurés (pas de répétition creuse)
+    expect(a.zeilen[4].text).toBe("Nicht gemessen: 4. Durchgeführt, 6. Freigegeben, 7. Bilanz");
     expect(frag("Wie steht der Maillon Prouvée ?").antwort.kopf).toBe("5. Nachgewiesen: unter Soll (diese und letzte Woche, 135 Std. beauftragt).");
   });
   it("« Welche Bedingungen blockieren Stunden? » : en heures du plan quand le fait touche une Schicht, sinon en Fälle", () => {
     const a = frag("Welche Bedingungen blockieren Stunden?").antwort;
     expect(a.kopf).toBe("Bedingungen der Kette: 2 Bedingungen sind rot, 15 Std. geplante Stunden blockiert.");
     expect(a.zeilen[0].text).toBe("Rot · Fahrt: 15 Std. blockiert (1 Fall) · zuständig: Fahrgemeinschaft");
-    expect(a.zeilen[1].text).toBe("Rot · Person in Regel: 1 Fall, nicht in Stunden messbar · zuständig: Verwaltung");
+    expect(a.zeilen[1].text).toBe("Rot · Person in Regel: 1 Fall · zuständig: Verwaltung");
+    expect(a.zeilen[2].text).toBe("Grün: Person eingewiesen, Fahrzeug und Fahrer, Unterkunft, Material, Kraftstoff, System");
+    expect(a.zeilen).toHaveLength(3);
+    expect(a.grenze).toMatch(/Ohne solche Schicht steht der Fall in Fällen, nicht in Stunden\./);
     expect(frag("Wie viele Stunden sind blockiert?").frage).toBe("wissen:kette_bedingungen");
   });
 });
@@ -125,7 +129,7 @@ describe("② « Warum ist X rot? »", () => {
   });
   it("l'Einsatzleitung et SON maillon : sa boucle répond ; un maillon d'un autre : pas son domaine", () => {
     const el = { drole: "einsatzleiter" };
-    expect(frag("Warum ist Bestätigt rot?", el).antwort.kopf).toMatch(/^Bestätigt ist dein Glied\. Die Kette in Stunden misst die Geschäftsführung\. Dein Regelkreis \(Einsatzleitung/);
+    expect(frag("Warum ist Bestätigt rot?", el).antwort.kopf).toMatch(/^Bestätigt ist dein Glied: \d von 4 Zielen rot/);
     expect(frag("Warum ist Nachgewiesen rot?", el).antwort.kopf).toBe("Die Kette der Stunde (Nachgewiesen) gehört nicht zu deinem Bereich.");
   });
 });
@@ -133,10 +137,11 @@ describe("② « Warum ist X rot? »", () => {
 describe("② Mein Regelkreis et tous les Regelkreise", () => {
   it("« Wie steht mein Regelkreis? » : objectifs, file, trois actions par heures, poids", () => {
     const a = frag("Wie steht mein Regelkreis?").antwort;
-    expect(a.kopf).toBe("Mein Regelkreis (Geschäftsführung · Regler des Gesamtziels): 0 von 3 Zielen rot; deine Liste: 5 Fälle, ≈ 32 Std. (geschätzt) blockiert.");
+    expect(a.kopf).toBe("Mein Regelkreis: 0 von 3 Zielen rot; deine Liste: 5 Fälle, ≈ 32 Std. (geschätzt) blockiert.");
+    expect(a.zeilen[0].text).toBe("Geschäftsführung · Regler des Gesamtziels");
     expect(a.zeilen.map((z) => z.text)).toContain("Im Soll · LV-Hüllen im Takt des Baufortschritts verbraucht");
     expect(a.zeilen.map((z) => z.text)).toContain("Gewicht in der Gesamtschleife: 100 % der blockierten Stunden");
-    expect(a.zeilen.filter((z) => /^Zuerst /.test(z.text))).toHaveLength(3);
+    expect(a.zeilen.filter((z) => /^Als Nächstes /.test(z.text))).toHaveLength(3);
   });
   it("chaque objectif du ch. 11 par ses mots : la Fahrgemeinschaft, rouge, le fait nommé", () => {
     const fg = { drole: "fahrgemeinschaft" };
@@ -162,23 +167,25 @@ describe("② Mein Regelkreis et tous les Regelkreise", () => {
   it("« Was soll ich zuerst tun? » : les actions triées par heures libérées", () => {
     const a = frag("Was soll ich zuerst tun?").antwort;
     expect(a.kopf).toBe("Zuerst, nach freigemachten Stunden: 3 Aktionen.");
-    expect(a.zeilen[0].text).toMatch(/^1\. .* · macht ≈ 8 Std\. \(geschätzt\) frei$/);
+    expect(a.zeilen[0].text).toMatch(/^1\. .* · macht ≈ 8 Std\. frei$/);
   });
   it("« Sind alle Regelkreise grün? » (Leitung) : les 15 profils, sans fait protégé", () => {
     const a = frag("Sind alle Regelkreise grün?").antwort;
     expect(a.kopf).toBe("Alle Regelkreise: 1 von 15 Profilen haben ein rotes Ziel.");
-    expect(a.zeilen[0].text).toBe("Rot · Fahrgemeinschaft (Bedingung: Fahrt): 1 Ziel rot · ≈ 16 Std. (geschätzt)");
+    expect(a.zeilen[0].text).toBe("Rot · Fahrgemeinschaft (Bedingung: Fahrt): 1 Ziel rot · ≈ 16 Std. blockiert");
     const voll = wissenStellen("Sind alle Regelkreise grün?", CHEFIN, zwillingWelt());
     expect(JSON.stringify(voll)).not.toMatch(/GEHEIM|Muster B/);
     // le Lohn : son objectif protégé n'est ni compté ni dit vert sans réserve
     const d = DOMAENEN.find((x) => x.id === "mein_regelkreis");
     const alle = d.leser({ text: "Sind alle Regelkreise grün?", absichten: ["liste"], drole: "chefin" }, zwillingWelt());
-    const lohn = alle.zeilen.find((z) => /Lohnbuchhaltung/.test(z.text)) || { text: "" };
-    if (lohn.text) expect(lohn.text).toMatch(/Lohn- und Abwesenheitsziele hier nicht gezählt/);
+    const gruen = alle.zeilen.filter((z) => /^Grün/.test(z.text));
+    expect(gruen).toHaveLength(1);   // UNE ligne pour les profils au vert, pas quatorze
+    expect(gruen[0].text).toMatch(/^Grün: Geschäftsführung, Teamleiter, .*Lohnbuchhaltung/);
+    expect(alle.grenze).toMatch(/Punkte zu Lohn und Abwesenheit zählen hier nicht/);
   });
   it("⑤ le Lohn lit SA boucle : le fait protégé est compté, son texte ne sort pas", () => {
     const a = frag("Wie steht mein Regelkreis?", { drole: "lohn" }).antwort;
-    expect(a.kopf).toBe("Mein Regelkreis (Lohnbuchhaltung · 6. Freigegeben): 1 von 4 Zielen rot; deine Liste: 2 Fälle, ≈ 8 Std. (geschätzt) blockiert.");
+    expect(a.kopf).toBe("Mein Regelkreis: 1 von 4 Zielen rot; deine Liste: 2 Fälle, ≈ 8 Std. (geschätzt) blockiert.");
     expect(texte(a)).toMatch(/Ein geschützter Punkt \(Lohn oder Abwesenheit\): Einzelheiten nur auf seinem eigenen Bildschirm\./);
     expect(JSON.stringify(a)).not.toMatch(/GEHEIM|Muster B|90/);
   });
@@ -226,7 +233,7 @@ describe("④ les droits, avec les vrais menus", () => {
       }
       const k = frag("Wie steht mein Regelkreis?", { drole });
       expect(k.antwort.gemessen, drole).toBe(true);
-      expect(k.antwort.kopf).toMatch(/^Mein Regelkreis \(/);
+      expect(k.antwort.kopf).toMatch(/^Mein Regelkreis: /);
     });
   }
   it("le Mitarbeiter (drole null) : aucun domaine de la chaîne", () => {

@@ -18,39 +18,40 @@ import { entscheidungenFuerOhneVeroeffentlichung } from "../../../lib/entscheidu
 import { lektionKurz } from "../../../lib/smart/erfahrungSaetze.js";
 import { useErfahrungLageQuellen } from "../../erfahrung/hooks.js";
 import { raccord7An } from "../raccord7/schalter.js";
-import { R7_GESTEN, schichtBesetzungImpakt, urlaubImpakt, einsaetzeImZeitraum } from "../raccord7/stimme.js";   // Z1 raccordement 7 (13.12) : deux formulaires d'App.jsx, clé zwilling:raccord_7_1213 (AUS : rien)
+import { R7_GESTEN, schichtBesetzungImpakt, urlaubImpakt, einsaetzeImZeitraum } from "../raccord7/stimme.js";
+import { premiumUeberallAn } from "../premium/schalter.js"; import ImpaktPremium from "../premium/ImpaktPremium.jsx";   // Z1 D1 (13.12)   // Z1 raccordement 7 (13.12) : deux formulaires d'App.jsx, clé zwilling:raccord_7_1213 (AUS : rien)
 
 const CSS = `
 .ziv{margin:8px 0 0;border:1px solid var(--linie-weich);border-radius:12px;background:linear-gradient(120deg,color-mix(in oklab,var(--akzent) 5%,var(--flaeche)),var(--flaeche) 60%);color:var(--tinte);min-width:0;box-sizing:border-box}
 .ziv>summary{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;min-height:40px;padding:6px 12px;cursor:pointer;list-style:none;border-radius:12px}
 .ziv>summary::-webkit-details-marker{display:none}
 .ziv>summary:focus-visible{outline:2px solid var(--akzent);outline-offset:2px}
-.ziv-marke{display:inline-flex;align-items:center;gap:5px;flex:none;padding:2px 9px 2px 5px;border-radius:999px;background:var(--akzent-weich);color:var(--akzent-tx);font-size:11.5px;font-weight:700;letter-spacing:.02em}
-.ziv-satz{flex:1 1 14rem;min-width:0;font-size:13px;font-weight:600;line-height:1.4;overflow-wrap:anywhere}
-.ziv-auf{flex:none;font-size:12px;font-weight:600;color:var(--tx-muted)}
+.ziv-marke{display:inline-flex;align-items:center;gap:5px;flex:none;padding:2px 9px 2px 5px;border-radius:999px;background:var(--akzent-weich);color:var(--akzent-tx);font-size:var(--fs-xs);font-weight:700;letter-spacing:.02em}
+.ziv-satz{flex:1 1 14rem;min-width:0;font-size:var(--fs-md);font-weight:600;line-height:1.4;overflow-wrap:anywhere}
+.ziv-auf{flex:none;font-size:var(--fs-sm);font-weight:600;color:var(--tx-muted)}
 .ziv[open]>.ziv-sum .ziv-auf::after{content:" ▴"}
 .ziv:not([open])>.ziv-sum .ziv-auf::after{content:" ▾"}
 .ziv-k{display:flex;flex-direction:column;gap:12px;padding:4px 12px 12px;border-top:1px solid var(--linie-weich)}
-.ziv-h{margin:8px 0 4px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--tx-muted)}
+.ziv-h{margin:8px 0 4px;font-size:var(--fs-xs);font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--tx-muted)}
 .ziv-chips{display:flex;flex-wrap:wrap;gap:6px}
-.ziv-chip{display:inline-flex;align-items:center;gap:4px;min-height:24px;padding:3px 10px;line-height:1.35;box-sizing:border-box;max-width:100%;border-radius:999px;border:1px solid var(--linie);background:var(--flaeche);font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.ziv-chip{display:inline-flex;align-items:center;gap:4px;min-height:24px;padding:3px 10px;line-height:1.35;box-sizing:border-box;max-width:100%;border-radius:999px;border:1px solid var(--linie);background:var(--flaeche);font-size:var(--fs-sm);font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .ziv-opt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:8px;margin:0;padding:0;list-style:none}
 .ziv-o{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border:1px solid var(--linie-weich);border-radius:10px;background:var(--flaeche);min-width:0}
-.ziv-o b{font-size:13px;line-height:1.35;overflow-wrap:anywhere}
+.ziv-o b{font-size:var(--fs-md);line-height:1.35;overflow-wrap:anywhere}
 .ziv-o ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
-.ziv-p{display:flex;gap:6px;align-items:flex-start;font-size:12.5px;line-height:1.45;color:var(--tx-body);overflow-wrap:anywhere}
+.ziv-p{display:flex;gap:6px;align-items:flex-start;font-size:var(--fs-sm);line-height:1.45;color:var(--tx-body);overflow-wrap:anywhere}
 .ziv-p i{flex:none;width:8px;height:8px;margin-top:5px;border-radius:999px;background:var(--st-info)}
 .ziv-p[data-art=rot] i{background:var(--st-gefahr)}
 .ziv-p[data-art=ok] i{background:var(--st-ok)}
-.ziv-rang{align-self:flex-start;min-height:20px;padding:0 8px;border-radius:999px;background:var(--grund);color:var(--tx-muted);font-size:11px;font-weight:700;display:inline-flex;align-items:center}
+.ziv-rang{align-self:flex-start;min-height:20px;padding:0 8px;border-radius:999px;background:var(--grund);color:var(--tx-muted);font-size:var(--fs-xs);font-weight:700;display:inline-flex;align-items:center}
 .ziv-l{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
-.ziv-l li{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:12.5px;line-height:1.45;overflow-wrap:anywhere}
-.ziv-pille{display:inline-flex;align-items:center;min-height:20px;padding:0 8px;border-radius:999px;font-size:11px;font-weight:700}
+.ziv-l li{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:var(--fs-sm);line-height:1.45;overflow-wrap:anywhere}
+.ziv-pille{display:inline-flex;align-items:center;min-height:20px;padding:0 8px;border-radius:999px;font-size:var(--fs-xs);font-weight:700}
 .ziv-pille[data-ton=rot]{background:var(--st-gefahr-fl);color:var(--st-gefahr)}
 .ziv-pille[data-ton=orange]{background:var(--st-warn-fl);color:var(--st-warn)}
 .ziv-pille[data-ton=ok]{background:var(--st-ok-fl);color:var(--st-ok)}
 .ziv-pille[data-ton=info]{background:var(--st-info-fl);color:var(--st-info)}
-.ziv-fuss{margin:0;font-size:11.5px;line-height:1.45;color:var(--tx-muted)}
+.ziv-fuss{margin:0;font-size:var(--fs-xs);line-height:1.45;color:var(--tx-muted)}
 .antrag-btns>.ziv,.k2-teamwrap>.ziv{flex:1 1 100%;width:100%}
 @media(pointer:coarse){.ziv>summary{min-height:44px}}
 `;
@@ -79,6 +80,7 @@ export function impaktSatz(i) {
 }
 
 function Karte({ i, lektionen }) {
+  if (premiumUeberallAn()) return <ImpaktPremium i={i} lektionen={lektionen} />;   // Z1 D1 : AUS → la suite, d'hier
   const lehren = (Array.isArray(lektionen) ? lektionen : []).slice(0, 2);
   // Un rang ne se montre que si les options diffèrent vraiment par leur effet : deux options égales ne se classent pas.
   const gestuft = new Set(i.optionen.map((o) => `${o.offeneStunden ?? "?"}|${o.rot || 0}`)).size > 1;

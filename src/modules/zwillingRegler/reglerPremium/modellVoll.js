@@ -1,0 +1,74 @@
+// ============================================================
+//  Z1 · HOTFIX 3 (13.12.2026) — LE MODÈLE (pur) DES TROIS ONGLETS DU REGLER COMPLET EN PREMIUM :
+//  « Glieder », « Fristen », « Vergleich » (clés zwilling:leitstand_voll_1213 / zwilling:fristen_wirken_1213, posés par fix2 ;
+//  premium sous zwilling:regler_premium_1213). Les calculs restent ceux de leitstand/ (anteile, Soll, vergleichen) :
+//  ici seulement le tri, le statut, la phrase. Un maillon sans mesure n'est jamais un 0 % ni un goulot.
+// ============================================================
+import { GLIEDER } from "../stundenKette.js";
+import { FRISTEN_KATALOG } from "../leitstand/fristenWirken.js";
+
+const R1 = (x) => Math.round(x * 10) / 10;
+
+/**
+ * Les maillons 2…7 comme objectifs : { glieder: [{ nr, key, label, profil, modul, ist, soll, quelle, erreichbar, verlauf,
+ * gapPkt, stand, engpass, nieErreicht, enger }], gemessen, unter, engpass, ungemessen }.
+ * `anteile` : { [nr]: [part 0..1…] } (anciennes d'abord) ; `soll` : sollJeGliederVoll().
+ */
+export function gliederZiele(anteile = {}, soll = {}) {
+  const glieder = GLIEDER.filter((g) => g.nr > 1).map((g) => {
+    const w = (anteile && Array.isArray(anteile[g.nr]) ? anteile[g.nr] : []).filter((x) => Number.isFinite(Number(x))).map(Number);
+    const s = soll ? soll[g.nr] : null;
+    const ist = w.length ? w[w.length - 1] : null;
+    const sw = s && Number.isFinite(Number(s.wert)) ? Number(s.wert) : null;
+    const gapPkt = ist != null && sw != null ? R1((ist - sw) * 100) : null;
+    const stand = ist == null ? "ungemessen" : gapPkt == null || gapPkt >= 0 ? "ok" : gapPkt > -5 ? "warn" : "gefahr";
+    return {
+      nr: g.nr, key: g.key, label: g.label, profil: g.profil, modul: g.modul,
+      ist, soll: sw, quelle: s ? s.quelle : null, erreichbar: s && s.erreichbar != null ? Number(s.erreichbar) : null,
+      verlauf: w.slice(-8), gapPkt, stand, engpass: false,
+      nieErreicht: !!(s && s.nieErreicht), enger: !!(s && s.vorschlag != null), vorschlag: s && s.vorschlag != null ? Number(s.vorschlag) : null,
+    };
+  });
+  const gemessen = glieder.filter((g) => g.stand !== "ungemessen");
+  const unter = gemessen.filter((g) => g.gapPkt != null && g.gapPkt < 0);
+  const eng = unter.length ? unter.reduce((a, b) => (b.gapPkt < a.gapPkt ? b : a)) : null;
+  if (eng) eng.engpass = true;
+  return { glieder, gemessen: gemessen.length, unter: unter.length, engpass: eng ? eng.nr : null, ungemessen: glieder.filter((g) => g.stand === "ungemessen") };
+}
+
+/** La tendance d'un maillon en points : moyenne des 2 dernières semaines contre les 2 d'avant (null sans 4 semaines). */
+export function gliedTrend(verlauf = []) {
+  const w = (verlauf || []).map(Number).filter(Number.isFinite);
+  if (w.length < 4) return null;
+  const m = (a) => a.reduce((x, y) => x + y, 0) / a.length;
+  return { werte: w.map((x) => x * 100), delta: R1((m(w.slice(-2)) - m(w.slice(-4, -2))) * 100) };
+}
+
+export const FRIST_ARTEN = Object.freeze([["objektiv", "Ziel"], ["schritt", "Schritt"], ["relance", "Erinnerung"], ["vorwarnung", "Vorwarnung"], ["veraltet", "Veraltet nach"]]);
+export const FRIST_PORTEES = Object.freeze([["firma", "Firma"], ["projekt", "Projekt"], ["profil", "Profil"]]);
+
+/**
+ * Les Fristen connues, chacune avec ce qui est réglé : [{ art, element, einheit, hier, bereich, titel, eigene: [...], frei }].
+ * Les réglées d'abord, puis l'ordre du catalogue. `frei` : la Frist se règle d'un geste (pas un modèle « <modell>#<nr> »).
+ */
+export function fristenZeilen(liste = [], katalog = FRISTEN_KATALOG) {
+  const eig = Array.isArray(liste) ? liste : [];
+  const z = katalog.map((f, i) => {
+    const [bereich, ...rest] = String(f.wo).split(": ");
+    const eigene = eig.filter((x) => x && x.art === f.art && (f.element.includes("<") ? /#\d+$/.test(String(x.element)) : x.element === f.element));
+    return { ...f, i, bereich, titel: rest.join(": ") || f.wo, eigene, frei: !f.element.includes("<") };
+  });
+  return z.sort((a, b) => (b.eigene.length > 0) - (a.eigene.length > 0) || a.i - b.i);
+}
+
+/** Le verdict de la comparaison : { a, b, gleich, satz } — combien de mesures chaque scénario tient mieux. */
+export function vergleichUrteil(erg = []) {
+  const z = Array.isArray(erg) ? erg : [];
+  const a = z.filter((x) => x.besser === "a").length;
+  const b = z.filter((x) => x.besser === "b").length;
+  const gleich = z.length - a - b;
+  const satz = !z.length ? "Keine Messgröße zu vergleichen."
+    : a === b ? "Beide Szenarien wirken gleich stark."
+      : `Szenario ${a > b ? "A" : "B"} hält mehr: besser in ${Math.max(a, b)} von ${z.length} Messgrößen.`;
+  return { a, b, gleich, satz };
+}

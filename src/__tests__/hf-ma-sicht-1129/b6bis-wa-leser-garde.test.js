@@ -64,6 +64,8 @@ export const LESER = {
   "src/modules/bestaetigung/planTor.js": [2, "objet", "maSichtWoche : weltFuerMa sur state:wa entière (zellUrteil δ)"],
   "src/modules/bestaetigung/rueck.js": [3, "nom", "l.92 waState[wKey] puis new Date(…) : la clé par nom seule"],
   "src/modules/bestaetigung/verdiktSetter.js": [1, "nennt", "commentaire"],
+  "src/modules/zwillingRegler/verhalten/bestaetigungRisiko.js": [7, "nom", "Z1 fix 5 (13.12, clé zwilling:modul_verhalten_1213) : l.9 commentaire ; antwortGewohnheit lit waState[`<tag>_<nom>`] (heure d'envoi des semaines PASSÉES, par le nom seul, comme rueck.js) pour l'habitude de réponse ; paramètres transmis"],
+  "src/modules/zwillingRegler/verhalten/useBestaetigungRisiko.js": [3, "nom", "Z1 fix 5 : transmet waState (prop du board) à risikoBild ; ne lit pas lui-même"],
   "src/modules/bestaetigung/zurueckGlocke.js": [2, "objet", "l.78-79 (L1 30.11) : schichtFreigegeben AVEC la maId de la case (waMaIdWoche, objet) OU wocheAnMaIdGesendet (logic.js, objet) ; hier l.68 par le nom seul, sans maId (« non aligné, signalé ») : L1 l'aligne — M9, fusion b6bis-l1-garde"],
   "src/modules/demo/global.js": [1, "nennt", "liste démo"],
   "src/modules/diagnose/components/DiagnoseView.jsx": [1, "nom", "useUnbestaetigt → rueck.js"],

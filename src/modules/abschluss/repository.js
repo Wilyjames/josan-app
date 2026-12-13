@@ -7,7 +7,7 @@
 //  inutile — il suffirait de rouvrir pour faire disparaître le passé.
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js"; import { sperrLesen, sperreUnbekanntMelden, sperreFailClosedAn } from "../../lib/sperrLesung.js"; import { lohnMineurAn, LOHN_MINEURS } from "../../lib/lohnMineurs.js";   // D1 (13.11) : lohn:glocken_nur_lohn
-import { torWache } from "../../lib/torwache.js";
+import { torWache } from "../../lib/torwache.js"; import "./lnDokumente1213.js";   // Z1 N3 (13.12) : la source des LN-documents de la porte (fix:abschluss_ln_dokumente_1213)
 import { herkunftFelder } from "../../lib/herkunft.js"; import { schalterAn } from "../../data/backendFlag.js";   // FAUTE-A2-partiels-25 (13.11) : interrupteur en fin de fichier (les numéros de ce fichier sont cités)
 import { queryClient } from "../../data/queryClient.js";
 import { abschlussFehler, exportKanal, EXPORT_KANAELE, monatLaeuftNoch } from "./logic.js";

@@ -41,7 +41,7 @@ export function KennzahlenAnsicht({ seite }) {
           {seite.prozesse.map((p) => (
             <tr key={p.prozess} data-prozess={p.prozess}>
               <td>{tt(p.text)}</td>
-              {p.rollen.map((r) => <td key={r.rolle} data-rolle={r.rolle}>{r.slot ? (r.slot.name || r.slot.personId) : tt("nicht benannt")}</td>)}
+              {p.rollen.map((r) => <td key={r.rolle} data-rolle={r.rolle}>{r.slot ? (r.slot.name || tt("benannt (Name fehlt)")) : tt("nicht benannt")}</td>)}
               <td data-rechte={p.rechte.map((x) => x.bereich).join(",")}>{p.rechte.length
                 ? p.rechte.map((x) => `${x.label ? tt(x.label) : x.bereich}: ${x.profile.map((pr) => DROLE_LABEL[pr] || pr).join(", ")}`).join(" · ")
                 : tt("keine Tür im System")}</td>

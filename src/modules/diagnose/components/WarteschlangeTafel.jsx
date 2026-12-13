@@ -15,6 +15,7 @@ import { memo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import * as storage from "../../../lib/storage.js";
 import { QUELLEN, warteschlangeBild, warteschlangeExport, warteschlangeRejeu } from "../warteschlange.js";
+import { fehlerKlartext } from "../../../lib/fehlerKlartext.js";   // Q9 (13.12) : l'original reste en console (letzteRohfehler)
 
 const platte = () => (typeof localStorage !== "undefined" ? localStorage : { getItem: () => null });
 const zeit = (t) => { const d = Number.isFinite(t) ? new Date(t) : null; return d && !Number.isNaN(d.getTime()) ? d.toLocaleString("de-DE", { timeZone: "Europe/Berlin" }) : "—"; };   // 11.11.2026 : l'heure de Berlin (jamais celle du navigateur), et « — » au lieu de « Invalid Date » pour un ts hors bornes
@@ -39,7 +40,7 @@ function TafelInhalt({ nurLesen = false }) {   // M3 fix-gros2 n°11 (08.12) : `
     setLaeuft(key);
     setMeldung(null);
     try { const r = await warteschlangeRejeu(storage, key, "Diagnose"); if (!r.ok) setMeldung({ key, text: r.fehler }); }
-    catch (e) { setMeldung({ key, text: String((e && e.message) || e) }); }
+    catch (e) { setMeldung({ key, text: fehlerKlartext((e && e.message) || String(e)) }); }
     finally { setLaeuft(null); setStand((n) => n + 1); }
   };
   return (

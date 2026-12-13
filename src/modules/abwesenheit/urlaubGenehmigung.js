@@ -60,6 +60,7 @@ export function vorschauZeile(v) {
   if (v.art === "bezahltNichtVomKonto") return "⚠ Sonstiges/Fortbildung = bezahlt, nicht vom Urlaubskonto";
   if (v.art === "ohneKonto") return "Kein Urlaubskonto — die Tage werden gezählt, ein Konto ohne Anspruch wird angelegt";   // BA06-B5 : ce que urlaubVerbuchen fait vraiment
   if (v.art === "schonGebucht") return "Bereits vom Konto abgezogen";
+  if (v.art === "nichtGelesen") return "Rest nicht gelesen — die Bürotage konnten nicht geladen werden";   // N4 (13.12) : useUrlaubVorschau, lecture de state:buero tombée
   const folge = v.folgejahr > 0 ? ` (+${v.folgejahr} außerhalb ${v.jahr || "des Kontojahres"})` : "";
   if (v.vorher == null) return `${v.tage} Urlaubstag(e)${folge} · Rest unbekannt (kein Anspruch hinterlegt)`;
   return `Rest ${v.vorher} → ${v.nachher} (−${v.tage} Tag(e))${folge}${v.insMinus ? " · ⚠ Konto geht ins Minus" : ""}`;

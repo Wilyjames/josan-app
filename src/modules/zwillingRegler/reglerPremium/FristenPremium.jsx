@@ -1,0 +1,116 @@
+// ============================================================
+//  Z1 · HOTFIX 3 (13.12.2026) — ONGLET « FRISTEN » PREMIUM (clé zwilling:regler_premium_1213 ; AUS : FristenTab de fix2).
+//   ① En tête : combien de Fristen sont réglées, et la règle en une phrase (Profil vor Projekt vor Firma).
+//   ② Les Fristen connues : réglées d'abord, filtre segmenté par sorte ; chacune dit où elle agit, sa valeur en vigueur
+//      (réglée ou Standard) et se règle d'un geste.
+//   ③ Le formulaire « Frist einstellen » à côté (sur l'écran large) ou dessous : sorte, élément, portée, valeur, unité —
+//      boutons segmentés, jamais un <select> ; un bouton gelé dit pourquoi, en clair, sous lui.
+//  Même écriture que FristenTab (P.fristSetzen, melden, neu) ; rien d'autre n'est écrit.
+// ============================================================
+import { useMemo, useRef, useState } from "react";
+import { tt } from "../../../i18n.js";
+import { DROLE_LABEL } from "../../../lib/roles.js";
+import { BUERO_PROFILE } from "../stand.js";
+import { FRISTEN_KATALOG } from "../leitstand/fristenWirken.js";
+import { Held, Teil, Marke, Filter } from "../premium/leitstandBausteine.jsx";
+import { ZpStatus } from "../premium/Teile.jsx";
+import { NF } from "../premium/zahlen.js";
+import { ReglerHuelle } from "./ZielePremium.jsx";
+import { fristenZeilen, FRIST_ARTEN, FRIST_PORTEES } from "./modellVoll.js";
+
+const EINHEITEN = Object.freeze([["werktage", "Werktage"], ["tage", "Tage"], ["stunden", "Stunden"]]);
+const EINZAHL = Object.freeze({ werktage: "Werktag", tage: "Tag", stunden: "Stunde" });
+const wertText = (n, e) => `${NF.format(Number(n))} ${tt(Number(n) === 1 ? EINZAHL[e] || e : (EINHEITEN.find(([k]) => k === e) || [e, e])[1])}`;
+const artText = (a) => tt((FRIST_ARTEN.find(([k]) => k === a) || [a, a])[1]);
+const porteeText = (x) => `${tt((FRIST_PORTEES.find(([k]) => k === x.portee) || [x.portee, x.portee])[1])}${x.portee_ref ? ` ${x.portee === "profil" ? tt(DROLE_LABEL[x.portee_ref] || x.portee_ref) : x.portee_ref}` : ""}`;
+
+function FristZeile({ f, waehlen, gewaehlt }) {
+  const e = f.eigene[0];
+  const bereich = f.art === "objektiv" ? String(f.bereich).replace(/^Ziel\s+/, "") : f.bereich;
+  return (
+    <li className="zrv-frist" data-frist={`${f.art}:${f.element}`} {...(f.eigene.length ? { "data-eigen": "" } : {})} {...(gewaehlt ? { "data-gewaehlt": "" } : {})}>
+      <div className="zrv-frist-text">
+        <span className="zrv-frist-oben"><Marke>{artText(f.art)}</Marke><small>{tt(bereich)}</small></span>
+        <b>{tt(f.titel)}</b>
+        {f.eigene.length ? <small>{f.eigene.map((x) => `${porteeText(x)}: ${wertText(x.wert, x.einheit)}`).join(" · ")}{f.hier != null ? ` · ${tt("Standard")} ${wertText(f.hier, f.einheit)}` : ""}</small> : null}
+      </div>
+      <div className="zrv-frist-wert">
+        <b>{e ? wertText(e.wert, e.einheit) : f.hier == null ? tt("wie im Modell") : wertText(f.hier, f.einheit)}</b>
+        <small>{e ? <ZpStatus stand="ok">{tt("eingestellt")}</ZpStatus> : tt("Standard")}</small>
+      </div>
+      <button type="button" className="zpl-knopf" data-geste="frist-waehlen" onClick={() => waehlen(f)}>{tt("Einstellen")}</button>
+    </li>
+  );
+}
+
+export default function FristenPremium({ daten, P, melden, neu, start = null }) {
+  const darf = daten && daten.darf_regeln === true;
+  const roh = daten ? daten.fristen : null;
+  const zeilen = useMemo(() => fristenZeilen(Array.isArray(roh) ? roh : []), [roh]);
+  const [filter, setFilter] = useState("alle");
+  const [art, setArt] = useState((start && start.art) || "objektiv");
+  const [element, setElement] = useState((start && start.element) || "");
+  const [portee, setPortee] = useState("firma");
+  const [ref, setRef] = useState("");
+  const [wert, setWert] = useState("");
+  const [einheit, setEinheit] = useState((start && start.einheit) || "werktage");
+  const [laeuft, setLaeuft] = useState(false);
+  const form = useRef(null);
+  const eingestellt = zeilen.filter((f) => f.eigene.length).length;
+  const arten = FRIST_ARTEN.filter(([k]) => zeilen.some((f) => f.art === k));
+  const sichtbar = filter === "alle" ? zeilen : zeilen.filter((f) => f.art === filter);
+  const vorschlaege = FRISTEN_KATALOG.filter((f) => f.art === art && !f.element.includes("<"));
+  const n = Number(String(wert).replace(",", "."));
+  const wertOk = wert !== "" && Number.isFinite(n) && n > 0 && n <= 3650;
+  const refOk = portee === "firma" || String(ref).trim().length > 0;
+  const elOk = /^[A-Za-z0-9_#:.-]{1,120}$/.test(element.trim());
+  const grund = !darf ? "Nur die Leitung stellt Fristen ein." : !elOk ? "Zuerst ein Element wählen oder eingeben." : !refOk ? "Zuerst Profil oder Projekt wählen." : !wertOk ? "Bitte einen Wert über 0 eingeben." : null;
+  const gewaehlt = FRISTEN_KATALOG.find((f) => f.art === art && f.element === element.trim()) || null;
+  const waehlen = (f) => {
+    setArt(f.art); setElement(f.frei ? f.element : ""); setEinheit(f.einheit);
+    try { if (form.current && form.current.scrollIntoView) form.current.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch { /* sans défilement */ }
+  };
+  const setzen = async (w) => {
+    setLaeuft(true);
+    try {
+      const r = await P.fristSetzen({ art, element: element.trim(), portee, ref: portee === "firma" ? "" : String(ref).trim(), wert: w, einheit, grund: "Regler · Fristen" });
+      melden(r, w == null ? "Frist entfernt — der Wert von gestern gilt wieder." : "Frist gespeichert — sie wirkt ab jetzt.");
+      if (!r.fehler) { setWert(""); await neu(); }
+    } finally { setLaeuft(false); }
+  };
+  return (
+    <ReglerHuelle anker="zwilling.regler.premium.fristen">
+      <div className="zrv-fristen-raster">
+        <Held auge="Fristen" anker="zwilling.regler.fristen.held"
+          satz={eingestellt ? <>{eingestellt} {tt("von")} {zeilen.length} {tt("Fristen sind eingestellt, der Rest folgt dem Standard.")}</> : tt("Alle Fristen folgen dem Standard.")}
+          text={tt("Fünf Sorten, drei Reichweiten. Die genaueste gewinnt: Profil vor Projekt vor Firma. Eine eingestellte Frist wirkt sofort in Abläufen und Entscheidungen.")}
+          zahl={String(eingestellt)} zahlText={tt(eingestellt === 1 ? "eigene Frist" : "eigene Fristen")} />
+        <section className="zpl-karte" aria-label={tt("Bekannte Fristen")} data-anker="zwilling.regler.fristen">
+          <Teil auge="Bekannte Fristen" titel={tt("Wo jede Frist wirkt und was gilt")} />
+          <Filter label="Sorte" wert={filter} setzen={setFilter} optionen={[["alle", "Alle", zeilen.length], ...arten.map(([k, l]) => [k, l, zeilen.filter((f) => f.art === k).length])]} />
+          <ul className="zrv-fristen">{sichtbar.map((f) => <FristZeile key={`${f.art}:${f.element}`} f={f} waehlen={waehlen} gewaehlt={gewaehlt && gewaehlt.art === f.art && gewaehlt.element === f.element} />)}</ul>
+        </section>
+        <section className="zpl-karte zrv-form" ref={form} aria-label={tt("Frist einstellen")} data-anker="zwilling.regler.frist.form">
+          <Teil auge="Einstellen" titel={gewaehlt ? tt(String(gewaehlt.wo).split(": ").slice(1).join(": ") || gewaehlt.wo) : tt("Frist einstellen")} />
+          <div className="zrv-feldgruppe"><span>{tt("Sorte")}</span>
+            <Filter label="Sorte" wert={art} setzen={(k) => { setArt(k); setElement(""); }} optionen={FRIST_ARTEN.map(([k, l]) => [k, l])} /></div>
+          <div className="zrv-feldgruppe"><span>{tt("Element")}</span>
+            {vorschlaege.length ? <ul className="zrv-chips" aria-label={tt("Element")}>{vorschlaege.map((f) => <li key={f.element}><button type="button" className="zrv-chip" aria-pressed={element === f.element} onClick={() => { setElement(f.element); setEinheit(f.einheit); }}>{tt(String(f.wo).split(": ").slice(1).join(": ") || f.element)}</button></li>)}</ul> : null}
+            {art === "schritt" || !vorschlaege.length || (element && !gewaehlt) ? <input className="zrv-feld" type="text" value={element} onChange={(e) => setElement(e.target.value)} placeholder={tt(art === "schritt" ? "Modell#Schritt, z. B. aufnahme#2" : "Element")} aria-label={tt("Element")} /> : null}</div>
+          <div className="zrv-feldgruppe"><span>{tt("Reichweite")}</span>
+            <Filter label="Reichweite" wert={portee} setzen={(k) => { setPortee(k); setRef(""); }} optionen={FRIST_PORTEES.map(([k, l]) => [k, l])} />
+            {portee === "profil" ? <ul className="zrv-chips" aria-label={tt("Profil")}>{BUERO_PROFILE.map((p) => <li key={p}><button type="button" className="zrv-chip" aria-pressed={ref === p} onClick={() => setRef(p)}>{tt(DROLE_LABEL[p] || p)}</button></li>)}</ul> : null}
+            {portee === "projekt" ? <input className="zrv-feld" type="text" value={ref} onChange={(e) => setRef(e.target.value)} placeholder={tt("Projekt")} aria-label={tt("Projekt")} /> : null}</div>
+          <div className="zrv-feldgruppe"><span>{tt("Wert")}</span>
+            <div className="zrv-wert"><input className="zrv-feld" type="text" inputMode="decimal" value={wert} onChange={(e) => setWert(e.target.value.replace(/[^0-9.,]/g, ""))} placeholder={gewaehlt && gewaehlt.hier != null ? NF.format(gewaehlt.hier) : tt("Wert")} aria-label={tt("Wert")} />
+              <Filter label="Einheit" wert={einheit} setzen={setEinheit} optionen={EINHEITEN.map(([k, l]) => [k, l])} /></div></div>
+          <div className="zrv-aktionen">
+            <button type="button" className="zpl-knopf" disabled={laeuft || !darf || !elOk || !refOk} onClick={() => setzen(null)}>{tt("Auf Standard zurück")}</button>
+            <button type="button" className="zpl-knopf" data-haupt="" data-geste="frist-speichern" disabled={laeuft || !!grund} onClick={() => setzen(n)}>{tt("Speichern")}</button>
+          </div>
+          {grund && !laeuft ? <p className="zpl-leise zrv-grund" role="note">{tt(grund)}</p> : <p className="zpl-leise zrv-grund">{tt("Speichern wirkt sofort und steht im Verlauf.")}</p>}
+        </section>
+      </div>
+    </ReglerHuelle>
+  );
+}

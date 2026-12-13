@@ -21,7 +21,7 @@ const q = new URLSearchParams(location.search);
 setDemo(true);
 if (q.get("dark") === "1") document.documentElement.dataset.theme = "dark";
 const AN = q.get("an") !== "0";
-_readFromFuerBank(AN ? { "zwilling:raccord_36_1213": "an" } : {});
+_readFromFuerBank({ ...(AN ? { "zwilling:raccord_36_1213": "an" } : {}), ...(q.get("prem") === "1" ? { "zwilling:premium_ueberall_1213": "an" } : {}) });   // Z1 D1 : ?prem=1
 const s = document.createElement("style"); s.textContent = css; document.head.appendChild(s);
 
 const SD = { mitarbeiter: [

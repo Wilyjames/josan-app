@@ -44,7 +44,7 @@ import EskalationVerantwortungKarte from "./EskalationVerantwortungKarte.jsx"; i
 import VerteilungKarte from "./VerteilungKarte.jsx"; import { verteilungHier } from "../zwillingVerteilung.js";   // M10-A4 (04.12) lot T16 zwilling-verteilung (clé AUS : jamais monté)
 import ProfilVerteilungKarte from "./ProfilVerteilungKarte.jsx"; import { profilVerteilungHier } from "../profilVerteilung.js";   // M3-P3 (07.12) lot 3 profil « Profil-Verteilung (v2) » (clé netz:profil_verteilung_1207 AUS : jamais monté)
 import Stufe3VorschlagKarte from "./Stufe3VorschlagKarte.jsx"; import { stufe3VorschlagAn, stufe3VorschlagDarf } from "../stufe3Vorschlag.js";   // M10-A3 (04.12) lot T14 : « Alles auf Stufe 3 außer Lohn und Geld » (clé netz:stufe3_vorschlag_1204 AUS : jamais monté)
-import SignalKanalKarte from "./SignalKanalKarte.jsx"; import { signalKanalAn } from "../zwillingSignalKanal.js";   // M10-A14 (04.12) lot t6b Kanal und Ruhezeiten (clé netz:signal_kanal_1204 AUS : jamais monté)
+import SignalKanalKarte from "./SignalKanalKarte.jsx"; import { signalKanalAn } from "../zwillingSignalKanal.js"; import { conceptResteAn as netzErledigtWahrAn } from "../../zwillingRegler/conceptReste/schalter.js"; import { netzAllesErledigtWahr } from "../../zwillingRegler/conceptReste/wahrheit.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx"; /* N1 (13.12) : « Nicht gelesen » au lieu de « Alles erledigt » */ /* Z1 C-reste (13.12) : « Alles erledigt » seulement si vrai (zwilling:concept_reste_1213 ; AUS : hier) */   // M10-A14 (04.12) lot t6b Kanal und Ruhezeiten (clé netz:signal_kanal_1204 AUS : jamais monté)
 
 // M10-V5 (04.12) porte visuelle — « Was wäre » COMPLET (clé zwilling:was_waere_komplett_1204 AN) : en-tête, boutons de scénario
 // (décision M10 65 : nouvelle empreinte AN explicite dans zwilling-was-waere-komplett-1204-aus ; AUS à l'octet), formulaire et résultat ; DEUX graisses
@@ -91,7 +91,7 @@ const S_BASIS = Object.freeze({
   h: { margin: 0, fontSize: "var(--t-kopf)", fontWeight: 800, color: "var(--tinte)", lineHeight: 1.25 },
   satz: { margin: 0, fontSize: "var(--fs-md)", fontWeight: 700, color: "var(--tinte)", lineHeight: 1.35 },
   text: { margin: 0, fontSize: "var(--fs-sm)", color: "var(--tinte)", lineHeight: 1.45 },
-  ic: { fontSize: "1.5rem", lineHeight: 1, flex: "0 0 auto" },
+  ic: { fontSize: "var(--fs-3xl)", lineHeight: 1, flex: "0 0 auto" },
   zeile: { display: "flex", gap: "var(--sp-3)", alignItems: "flex-start", minWidth: 0 },
   knoepfe: { display: "flex", flexWrap: "wrap", gap: "var(--sp-2)", minWidth: 0 },
   gross: { flex: "1 1 140px", minHeight: "52px", fontSize: "var(--fs-md)" },
@@ -125,7 +125,7 @@ const stufeChip = (k) => { const s = STUFEN.find((x) => x.key === k) || STUFEN[1
  *  `an` : les clés des blocs d'aujourd'hui (l'onglet les lit ; bancs). `start` : les lectures d'ouverture (bancs : aucune lecture). */
 export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [], laufendFehler = false, zuordnungen = null, ich = {}, gesten = null,
   onNeuLaden = null, onExperten = null, onHinweisWeg = null, expertenOffen = false, an = {}, netzRepo = netzRepository, leitungRepo = leitungRepository,
-  steuerungRepo = steuerungRepository, einstufungRepo = einstufungRepository, automatikRepo = automatikRepository, messungRepo = messungRepository, start = null, jetzt = null } = {}) {
+  steuerungRepo = steuerungRepository, einstufungRepo = einstufungRepository, automatikRepo = automatikRepository, messungRepo = messungRepository, start = null, jetzt = null, onZahlen = null } = {}) {   // HF4 (13.12) : onZahlen — la Lage premium du Digitaler Zwilling (absent : rien)
   const S = stil();   // M9 (05.12) défaut 4 : graisses sous la clé du lot visuel
   const basis = useId();
   const [daten, setDaten] = useState(() => (start && typeof start === "object" ? start : null));
@@ -184,6 +184,8 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
   const sicht = useMemo(() => cockpitSicht({ laufend, modelle, funktionen, heute, ...(kontext ? { kontext } : {}),
     vorschlaege: daten && daten.vorschlaege, leitung: daten && daten.leitung, echt: daten && daten.echt, versionen: daten && daten.versionen, automatik: daten && daten.automatik,
     fehler: laufendFehler ? [...fehler, "laufend"] : fehler }), [laufend, modelle, funktionen, heute, daten, fehler, laufendFehler, kontext]);
+  const zahlenSig = sicht && sicht.zahlen ? `${sicht.zahlen.erledigt}|${sicht.zahlen.warten}|${sicht.zahlen.probleme}` : "";
+  useEffect(() => { if (typeof onZahlen === "function" && sicht && sicht.zahlen) onZahlen({ ...sicht.zahlen }); }, [onZahlen, zahlenSig]);   // eslint-disable-line react-hooks/exhaustive-deps -- HF4 : le contenu (zahlenSig)
 
   // r2 (B2, M3) : un geste à la fois — verrou synchrone (deux clics avant le rendu suivant ne font qu'UN appel) ; « läuft »
   // levé seulement APRÈS les relectures ; la carte disparaît dès que le serveur a répondu oui (r1 : setLaeuft(false) dans le
@@ -353,7 +355,8 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
         <button type="button" className="tb-hinweis" data-cockpit-geste="wie" onClick={() => setWie(true)}>{netzIc("❓ ", li)}{tt(T.wie_link)}</button>
       </div>
 
-      {/* La bannière : une phrase, une couleur */}
+      {/* La bannière : une phrase, une couleur (HF4 : portée par la Lage premium quand onZahlen est posé — jamais deux fois) */}
+      {onZahlen ? null : (
       <div style={{ ...S.karte, borderInlineStart: `8px solid ${FARBE[sicht.farbe] || FARBE.neutral}` }} data-cockpit="status" data-status={status} role="status">
         <div style={S.zeile}>
           <span aria-hidden="true" style={li ? { ...S.ic, color: FARBE[sicht.farbe] || FARBE.neutral } : S.ic}>{netzIc(sicht.ic, li, { solo: true })}</span>
@@ -361,21 +364,25 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
         </div>
         <div style={{ display: "grid", gap: "var(--sp-2)", gridTemplateColumns: "repeat(auto-fit, minmax(72px, 1fr))", minWidth: 0 }} data-cockpit="zahlen" aria-hidden="true">
           {zahl(sicht.zahlen.erledigt, "Heute erledigt")}
-          {zahl(sicht.zahlen.warten, "Wartet auf dich")}
+          {zahl(sicht.gelesen && sicht.gelesen.warten === false && !sicht.warten.length ? "–" : sicht.zahlen.warten, "Wartet auf dich")}
           {zahl(sicht.zahlen.probleme, "Probleme")}
         </div>
         <p data-cockpit-zeile="" style={S.nurVorlesen}>
-          {tt("Heute erledigt")}: {sicht.zahlen.erledigt} · {tt("Wartet auf dich")}: {sicht.zahlen.warten} · {tt("Probleme")}: {sicht.zahlen.probleme}</p>
-      </div>
+          {tt("Heute erledigt")}: {sicht.zahlen.erledigt} · {tt("Wartet auf dich")}: {sicht.gelesen && sicht.gelesen.warten === false && !sicht.warten.length ? "–" : sicht.zahlen.warten} · {tt("Probleme")}: {sicht.zahlen.probleme}</p>
+      </div>)}
 
       <div aria-live="polite" aria-atomic="true">
         {meldung ? <p className={meldung.fehler ? "tb-fehler" : "tb-hinweis"} style={meldung.fehler ? undefined : { ...S.text, fontWeight: 700 }} data-cockpit-meldung="">{meldung.text}</p> : null}
       </div>
 
       {/* Wartet auf dich */}
-      {!laedt && !warten.length ? (
+      {!laedt && !warten.length && sicht.gelesen && sicht.gelesen.warten === false ? (
+        <div style={S.bereich} data-cockpit="warten" data-cockpit-nicht-gelesen="">
+          <LeseFehlerHinweis fehler onErneut={laden} text={tt(T.warten_nicht_gelesen)} className="tb-hinweis" />
+        </div>
+      ) : !laedt && !warten.length ? (
         <div style={S.bereich} data-cockpit="warten">
-          <p style={S.leerGross} data-cockpit-leer="">{li ? ohneEmoji(tt(T.leer)) : tt(T.leer)}</p>
+          <p style={S.leerGross} data-cockpit-leer="">{netzErledigtWahrAn() && !netzAllesErledigtWahr(sicht) ? tt("Nichts wartet auf dich — aber nicht alles ist erledigt.") : li ? ohneEmoji(tt(T.leer)) : tt(T.leer)}</p>
         </div>
       ) : (
         <div style={S.bereich} data-cockpit="warten">
@@ -406,7 +413,7 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
       )}
 
       {/* Läuft gerade */}
-      {!sicht.laufen.length && !sicht.netzLaeuft ? leereZeile("🔄", T.laufen_titel, 0, T.laufen_leer, "laufen") : (
+      {!sicht.laufen.length && !sicht.netzLaeuft ? leereZeile("🔄", T.laufen_titel, sicht.gelesen && sicht.gelesen.laufen === false ? "–" : 0, sicht.gelesen && sicht.gelesen.laufen === false ? T.laufen_nicht_gelesen : T.laufen_leer, "laufen") : (
         <div style={S.bereich} data-cockpit="laufen">
           <h3 style={S.h}>{netzIc("🔄 ", li)}{tt(T.laufen_titel)} ({sicht.laufen.length + (sicht.netzLaeuft || 0)})</h3>
           <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-cockpit-was="">{tt(T.laufen_was)}</p>
