@@ -46,7 +46,7 @@ import { tagesberichtDialogAn } from "../schalter.js";
 // E3 (25.11.2026) : l'onglet « Ziele », SEULEMENT sous la clé tagesbericht:ziele (AUS : les onglets d'hier, mêmes objets).
 import { tagesberichtZieleAn } from "../schalter.js";
 import ZieleTeam from "./ZieleTeam.jsx";
-import AblaufVerwaltung from "./AblaufVerwaltung.jsx";
+import AblaufVerwaltung from "./AblaufVerwaltung.jsx"; import { useNetzReiter } from "../../zwillingRegler/q6/netzReiter.js";   // Z1 · Q6 l.166 (13.12)
 // E4 (25.11.2026) : les Zielgespräche sous l'onglet « Ziele », SEULEMENT sous la clé tagesbericht:zielgespraech.
 import { tagesberichtZielgespraechAn } from "../schalter.js";
 import ZielgespraecheTeam from "./ZielgespraecheTeam.jsx";
@@ -307,7 +307,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
     : mitAuftrag(mitLernen ? (mitStand ? TB_BEREICHE_MIT_STAND_LERNEN : TB_BEREICHE_MIT_LERNEN) : (mitStand ? TB_BEREICHE_MIT_STAND : TB_BEREICHE), auftraegeAn);
   const reiterListe = nachZwilling(nachDesign(mitAblauf(reiterListe0, ABLAUF_REITER)));   // G2 : clé AUS, la même liste ; allumée, « Abläufe » en dernier
   const bereiche = nachZwilling(nachDesign(mitAblauf(bereiche0, ABLAUF_BEREICH)));   // Design TB.2 n° 4 : AUS = la même liste
-  const [gewaehlt, setReiter] = useState(start);
+  const [gewaehlt, setReiter] = useNetzReiter(start);   // Z1 · Q6 l.166 (13.12) : l'onglet « Vertretung » après « Funktion fehlt » übernommen (clé zwilling:q6_konzept_1213 ; AUS : useState(start))
   // un onglet hors liste (clé éteinte entre-temps, `start` inconnu) retombe sur le Cockpit
   const reiter = reiterListe.some((r) => r.key === gewaehlt) ? gewaehlt : "cockpit";
   const [art, setArt] = useState("monat");

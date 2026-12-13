@@ -30,7 +30,7 @@ import { messungSicht, MESSUNG_TEXT } from "../netzMessung.js";   // M9 (03.12) 
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // M9 (03.12) zwilling-was-waere : la liste de la maison (Wortlaut 459)
 import LinienIcon from "../../gemeinsam/LinienIcon.jsx";   // M10-V5 (04.12) porte visuelle : l'icône au trait de « Durchspielen » (T9 AN seulement)
 import { netzLinienAn, netzIc, ohneEmoji } from "../netzLinien.jsx";   // M9 (05.12) lot E : les emoji → icônes au trait sous netz:audit_bild_1205 (AUS : l'octet d'hier)
-import { ausfallSzenario, ereignisSzenario, mehrSzenario, ereignisListe, WAS_WAERE_TEXT as WW, WAS_WAERE_LISTE, WAS_WAERE_MAX_TAGE, WAS_WAERE_MAX_MEHR } from "../wasWaere.js";   // M9 (03.12) zwilling-was-waere (clé AUS : jamais appelé)
+import { ausfallSzenario, ereignisSzenario, mehrSzenario, ereignisListe, WAS_WAERE_TEXT as WW, WAS_WAERE_LISTE, WAS_WAERE_MAX_TAGE, WAS_WAERE_MAX_MEHR } from "../wasWaere.js"; import { AusfallUebernehmen } from "../../zwillingRegler/q6/AusfallUebernehmen.jsx";   // M9 (03.12) zwilling-was-waere (clé AUS : jamais appelé)
 import { wasWaereKomplettAn, komplettDraehte, ausfallKomplett, ereignisKomplett, mehrKomplett, KOMPLETT_TEXT as KT } from "../wasWaereKomplett.js";   // M10 (04.12) lot T9 : clé zwilling:was_waere_komplett_1204 (AUS : jamais appelé)
 import LernKarte from "./LernKarte.jsx";   // M10 (03.12) zwilling-lernen (clé zwilling:lernen_1203 AUS : jamais monté)
 import NetzRegelTest from "./NetzRegelTest.jsx"; import { zwillingRejeuReglageAn, rejeuReglageDarf } from "../rejeuReglageDienst.js";   // M10 (03.12) lot R zwilling-rejeu-reglage (clé AUS : rien monté)
@@ -677,7 +677,7 @@ function WasWaereKarte({ modelle, funktionen, laufend, zuordnungen, heute, kompl
             {ergebnis.nichtGelesen.length ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-wasw-nicht-gelesen="">{tt(WW.nicht_gelesen)}: {ergebnis.nichtGelesen.join(", ")}</p> : null}
             <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }}>{tt(WW.annahme)}</p>
           </div>
-        ) : null}
+        ) : null}<AusfallUebernehmen art={art} ergebnis={ergebnis} funktion={ein.funktion || (aktiveF[0] || {}).id} ab={ein.ab} tage={ein.tage} />
       </div>
     </div>
   );
