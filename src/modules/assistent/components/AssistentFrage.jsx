@@ -379,7 +379,7 @@ export default function AssistentFrage({
   // résolvent alors à cette heure-là, et non à celle de la machine.
   const wissenQ = useWissenQuellen(kontext); const weltJetzt = () => {   // JOSAN VOLL (Z1, 13.12.2026, josan:wissen_voll_1213) : AUS → {} sans appel, le monde d'hier
     const w0 = typeof welt === "function" ? welt() : welt; const w = jetzt && w0 && !w0.jetzt ? { ...w0, jetzt } : w0; if (!wissenAn()) return w; const file = typeof fileWelt === "function" ? fileWelt() : fileWelt;
-    return { ...(w || {}), file: file || (w && w.file) || null, wissen: { ...((w && w.wissen) || {}), ...wissenQ } };   // JOSAN VOLL : + le monde de la file et ce que l'hôte a lu pour Josan
+    return { ...(w || {}), file: file || (w && w.file) || null, ...(maWochen && !(w && w.maWochen) ? { maWochen } : {}), wissen: { ...((w && w.wissen) || {}), ...wissenQ } };   // JOSAN VOLL : + le monde de la file et ce que l'hôte a lu pour Josan
   };
   // 01.10.2026 · Wortlaut 324 et 331 (concept version 4, section 5 ①) — IL PARLE
   // LE PREMIER. À l'ouverture de son écran, l'assistant a déjà lu ce qui

@@ -127,7 +127,7 @@ export function leseStundenkette(p, welt) {
   }
   const zeilen = verlierer.map(zeile);
   // Les conditions (ch. 3) : les faits de la file traduits en heures bloquées quand ils touchent une Schicht du plan.
-  let bedingungen = [];
+  let bedingungen;
   try {
     const faelle = welt.file ? entscheidungenFuer(p.drole, welt.file).filter((e) => !istGeschuetzt(e)) : [];
     bedingungen = bedingungenMessen(faelle, m.einsaetze).filter((b) => b.faelle > 0);
@@ -386,7 +386,7 @@ export function leseBilanz(p, welt) {
   const ziel = { view: "lage", anker: "lage.bilanz-tor" };
   const grenzeStunden = "Gerettete Stunden misst die Bilanz noch nicht: sie zählt Fälle, keine Stunden.";
   if (!Array.isArray(zr) || !zr.length) return antwort(`${T}: noch keine Momentaufnahme dieser Woche.`, [], { ziel, grenze: `Die Bilanz beginnt mit der ersten Momentaufnahme auf der Lage. ${grenzeStunden}` });
-  let fileJetzt = null;
+  let fileJetzt;
   try { fileJetzt = welt.file ? entscheidungen(welt.file) : null; } catch { fileJetzt = null; }
   const b = bilanzDerWoche(zr[0], { fileJetzt, akten: welt.file && Array.isArray(welt.file.akten) ? welt.file.akten : null });
   const n = (l) => (l && l.gelesen ? liste(l.liste).filter((x) => !GESCHUETZT_ALLE.has(regelAusId(x.id))).length : null);

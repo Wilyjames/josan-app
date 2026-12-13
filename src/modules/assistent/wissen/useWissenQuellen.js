@@ -27,9 +27,9 @@ export async function wissenLaden(ctx, quellen = ALLE_QUELLEN, setzen = () => {}
 export function useWissenQuellen(kontext, { quellen = ALLE_QUELLEN, aktiv = true } = {}) {
   const [wissen, setWissen] = useState({});
   const lauf = useRef(0);
-  const drole = kontext && kontext.drole;
+  const drole = kontext && kontext.drole; const personName = kontext && kontext.person && kontext.person.name;   // le Mitarbeiter : drole null, sa personne
   useEffect(() => {
-    if (!aktiv || !wissenAn() || !drole) return undefined;
+    if (!aktiv || !wissenAn() || (!drole && !personName)) return undefined;
     const id = ++lauf.current;
     const ctx = { drole, kontoId: kontext && kontext.kontoId, person: kontext && (kontext.person || kontext.name) || null, kontext };
     wissenLaden(ctx, quellen, (name, wert) => {
@@ -37,6 +37,6 @@ export function useWissenQuellen(kontext, { quellen = ALLE_QUELLEN, aktiv = true
     });
     return () => { lauf.current += 1; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [drole, aktiv]);
+  }, [drole, personName, aktiv]);
   return wissen;
 }

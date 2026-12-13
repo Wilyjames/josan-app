@@ -886,7 +886,7 @@ export const DOMAENEN = [
     },
     leser: lesePostfach },
 
-  { id: "pflicht_vor_einsatz", titel: "Pflicht vor Einsatz", ansicht: "dokumente", quelle: "file.pflichtVorEinsatz",
+  { id: "pflicht_vor_einsatz", titel: "Pflicht vor Einsatz", ansicht: ["dokumente", "auditmappe", "qmcockpit"], quelle: "file.pflichtVorEinsatz",
     beispiel: "Welche Pflichten sind vor dem Einsatz nicht gedeckt?",
     objekte: {
       de: ["pflicht", "pflichten", "plicht", "pflicht vor einsatz", "pflichtnachweis", "pflichtnachweise", "deckung", "nicht gedeckt", "einsatzpflicht", "unterweisungspflicht"],

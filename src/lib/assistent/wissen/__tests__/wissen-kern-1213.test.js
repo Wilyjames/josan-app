@@ -4,6 +4,9 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 let karte = {};
 vi.mock("../../../schalterKarte.js", async (orig) => ({ ...(await orig()), schalterAn: (k) => karte[k] === "an" }));
 vi.mock("../../../roles.js", async (orig) => ({ ...(await orig()), ansichtenVon: (d) => (d === "chefin" ? ["fuhrpark", "plan"] : ["plan"]) }));
+vi.mock("../gruppe-betrieb.js", () => ({ DOMAENEN: [] }));
+vi.mock("../gruppe-kaufmaennisch.js", () => ({ DOMAENEN: [] }));
+vi.mock("../gruppe-zwilling.js", () => ({ DOMAENEN: [] }));
 vi.mock("../gruppe-ressourcen.js", () => ({ DOMAENEN: [{
   id: "test_fz", titel: "Fahrzeuge", ansicht: "fuhrpark", beispiel: "Welche Fahrzeuge sind frei?", quelle: "test",
   objekte: { de: ["fahrzeug", "transporter"], fr: ["vehicule"] },
@@ -45,6 +48,15 @@ describe("Josan voll — le cœur", () => {
   it("« Was kannst du? » nomme les domaines du profil seulement", () => {
     expect(wissenStellen("Was kannst du?", { drole: "chefin" }, {}).antwort.zeilen).toHaveLength(1);
     expect(wissenStellen("Was kannst du?", { drole: "lnb" }, {}).antwort.zeilen).toHaveLength(0);
+  });
+  it("le Mitarbeiter (drole null, une personne) lit les domaines « soi-même », pas ceux d'une vue", () => {
+    const e = wissenStellen("Fahrzeug", { drole: null, person: { name: "Muster" } }, {});
+    expect(e.refus.code).toBe("kein_recht");
+  });
+  it("Faktenraum : « fehlt » + un domaine nommé va au domaine ; « Was fehlt für meine Schicht? » reste la Mappe", () => {
+    karte["josan:wissen_voll_1213"] = "an";
+    expect(frageStellen("Welche Transporter fehlen?", { drole: "chefin" }, { wissen: { fz: ["A"] } }).frage).toBe("wissen:test_fz");
+    expect(frageStellen("Was fehlt für meine Schicht?", { drole: "chefin" }, {}).frage).toBe("was_fehlt");
   });
   it("Faktenraum : AUS = le refus d'hier ; AN = la réponse du domaine", () => {
     expect(frageStellen("Welche Transporter haben wir?", { drole: "chefin" }, { wissen: { fz: ["A"] } }).refus.code).toBe("nicht_erkannt");

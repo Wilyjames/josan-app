@@ -57,7 +57,7 @@ import { nkSichtbarFuer, nkStatus, nkOffeneSchritte } from "../audit/nichtkonfor
 import { SPERRE } from "../../modules/einsatzsteuerung/logic.js";
 import { wasFehlt } from "../../modules/zeitbefund/logic.js";
 import { LN_AKZEPTIERT_ST } from "../../modules/ln/logic.js";
-import { lnWarteschlange, warteschlangeBilanz, dossierMeta } from "../../modules/ln/dossier.js"; import { wissenAn } from "./wissen/vertrag.js"; import { wissenStellen } from "./wissen/stellen.js"; /* JOSAN VOLL (Z1, 13.12.2026) */ import { istBuero } from "../einsatzbereich.js";
+import { lnWarteschlange, warteschlangeBilanz, dossierMeta } from "../../modules/ln/dossier.js"; import { wissenAn } from "./wissen/vertrag.js"; import { wissenStellen, domainErkennen } from "./wissen/stellen.js"; /* JOSAN VOLL (Z1, 13.12.2026) */ import { istBuero } from "../einsatzbereich.js";
 
 const txt = (v) => clean(v == null ? "" : String(v));
 
@@ -1314,6 +1314,12 @@ export function frageStellen(text, kontext = null, welt = null) {
     const w = wissenAn() ? wissenStellen(text, kontext, welt) : null;
     if (w) return { ...leer, ...w, verstanden: lesart.verstanden };
     return { ...leer, refus: REFUS.nicht_erkannt, verstanden: lesart.verstanden };
+  }
+  //  JOSAN VOLL (Z1, 13.12.2026) — « fehlt / manque » attrapait toute phrase vers la Mappe de la Schicht.
+  //  Sous la clé, si la phrase NOMME un domaine de l'app (autre que la Schicht elle-même), elle va au domaine.
+  if (erk.id === FRAGE.WAS_FEHLT && wissenAn()) {
+    const dom = domainErkennen(text);
+    if (dom && dom.id !== "meine_schicht") { const w = wissenStellen(text, kontext, welt); if (w) return { ...leer, ...w, verstanden: lesart.verstanden }; }
   }
   const def = FRAGEN[erk.id];
   const kopf = { ...leer, erkannt: true, frage: erk.id, spracheDerFrage: erk.sprache,

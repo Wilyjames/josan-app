@@ -4,7 +4,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 
 let karte = {};
 const VIEWS = ["fzliste", "fzzuord", "fzwartung", "fzpostfach", "fzfuehrerschein", "fuel", "unterkunft", "fahrgemeinschaft",
-  "material", "matverfolgung", "dokumente", "datencenter", "postfach", "stamm", "plan"];
+  "material", "matverfolgung", "dokumente", "datencenter", "postfach", "stamm", "plan", "auditmappe", "qmcockpit"];
 vi.mock("../../../schalterKarte.js", async (orig) => ({ ...(await orig()), schalterAn: (k) => karte[k] === "an" }));
 vi.mock("../../../roles.js", async (orig) => ({ ...(await orig()), ansichtenVon: (d) => (d === "chefin" ? VIEWS : ["plan"]) }));
 
@@ -87,7 +87,7 @@ describe("Josan voll — groupe ressourcen", () => {
     expect(new Set(ids).size).toBe(ids.length);
     for (const d of DOMAENEN) {
       expect(Object.keys(d.objekte).sort()).toEqual(["de", "en", "fr", "pl", "ro", "tr"]);
-      expect(VIEWS).toContain(d.ansicht);
+      for (const a of [].concat(d.ansicht)) expect(VIEWS).toContain(a);
     }
   });
 

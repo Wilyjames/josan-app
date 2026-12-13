@@ -332,7 +332,7 @@ function leserKennzahlen(p, welt) {
   const weeks = wochenVon(welt);
   if (!weeks) return nichtGemessen(titel, ziel);
   const heute = heuteVon(welt);
-  let woche = null;
+  let woche;
   if (p.zeit && p.zeit.kw != null) woche = weeks.find((w) => { const t = wocheTage(w); return t && kwVonIso(t[0]) === +p.zeit.kw; }) || null;
   else if (p.zeit && p.zeit.iso) woche = wocheAm(weeks, p.zeit.iso);
   else woche = wocheAm(weeks, heute);
@@ -413,24 +413,6 @@ function leserAuditProbe(p, welt) {
   const kopf = `Audit-Probe: ${r.score} % gedeckt, ${zahlWort(r.luecken, "Lücke", "Lücken")} auf ${zahlWort(r.baustellen, "Baustelle", "Baustellen")}`;
   if (p.ueberblick) return ueberblickAntwort(kopf, r.luecken ? zeilen : [], ziel);
   return antwort(`${kopf}.`, zeilen, { ziel, grenze: "Eine Probe bereitet eine interne Prüfung vor; sie garantiert kein externes Audit." });
-}
-
-// ============================================================
-//  13. PFLICHTEN-DECKUNG — Pflichten vor dem Einsatz ohne Nachweis.
-// ============================================================
-const GESUNDHEIT = /medizin|tauglich|untersuch|arzt|vorsorge|g\s?\d{2}\b|gesundheit|impf/i;
-function leserPflichten(p, welt) {
-  const titel = "Pflichten-Deckung";
-  const ziel = zielIn(p, ["dokumente", "auditmappe", "qmcockpit"]);
-  const l = fileVon(welt, "pflichtVorEinsatz");
-  if (!istListe(l)) return nichtGemessen(titel, ziel);
-  const zeilen = l.map((x) => {
-    const was = GESUNDHEIT.test(txt(x.titel)) || !txt(x.titel) ? "Nachweis" : txt(x.titel);
-    return { text: `${was} fehlt${x.baustelle ? ` · ${txt(x.baustelle)}` : ""}${x.tag ? ` · ab ${tagDe(x.tag)}` : ""}${x.frist ? ` · Frist ${tagDe(x.frist)}` : ""}`, ziel };
-  });
-  const kopf = `Pflichten-Deckung: ${zahlWort(l.length, "Pflicht", "Pflichten")} vor dem Einsatz nicht gedeckt`;
-  if (p.ueberblick) return ueberblickAntwort(kopf, zeilen, ziel);
-  return antwort(l.length ? `${kopf}:` : "Alle Pflichten vor den nächsten Einsätzen sind gedeckt, soweit gelesen.", hat(p, ABSICHT.ZAEHLEN) ? [] : zeilen, { ziel, grenze: "Personen nennt Josan hier nicht; die Dokumente zeigen sie." });
 }
 
 // ============================================================
@@ -549,7 +531,7 @@ export const DOMAENEN = [
     leser: leserLohnPruefung },
   { id: "kf_kennzahlen", titel: "Kennzahlen und Statistik", ansicht: ["monat", "quartal"], quelle: "welt.data.weeks (weekEinsaetze)",
     beispiel: "Wie viele Stunden sind diese Woche geplant und geleistet?",
-    objekte: { de: ["kennzahl", "kennzahlen", "kenzahlen", "statistik", "statistick", "geplante stunden", "geleistete stunden", "stunden geplant", "abdeckung", "abdeckungsquote", "deckungsgrad"],
+    objekte: { de: ["kennzahl", "kennzahlen", "kenzahlen", "statistik", "statistick", "geplante stunden", "geleistete stunden", "stunden geplant", "abdeckung", "abdeckungsquote", "deckungsgrad", "geleistet", "geplant und geleistet", "planstunden"],
       fr: ["indicateur", "indicateurs", "statistique", "statistiques", "heures planifiees", "heures faites", "taux de couverture", "couverture"],
       en: ["kpi", "kpis", "statistics", "planned hours", "hours worked", "coverage rate"], tr: ["istatistik", "planlanan saat", "kapsama orani"],
       pl: ["statystyka", "wskazniki", "godziny planowane", "pokrycie"], ro: ["statistica", "indicatori", "ore planificate", "grad de acoperire"] },
@@ -566,12 +548,7 @@ export const DOMAENEN = [
       fr: ["sondage d'audit", "audit probe", "radar d'audit", "dossier d'audit"], en: ["audit probe", "audit sample", "audit radar"],
       tr: ["denetim ornegi", "denetim radari"], pl: ["probka audytu", "radar audytu"], ro: ["proba de audit", "radar audit"] },
     leser: leserAuditProbe },
-  { id: "kf_pflichten", titel: "Pflichten-Deckung", ansicht: ["dokumente", "auditmappe", "qmcockpit"], quelle: "welt.file.pflichtVorEinsatz",
-    beispiel: "Welche Pflichten sind vor dem Einsatz nicht gedeckt?",
-    objekte: { de: ["pflicht", "pflichten", "pflichtdeckung", "pflichten deckung", "pflichten-deckung", "plficht", "nachweispflicht"],
-      fr: ["obligation", "obligations", "couverture des obligations"], en: ["obligation", "obligations", "duty coverage"],
-      tr: ["yukumluluk", "yukumlulukler"], pl: ["obowiazek", "obowiazki"], ro: ["obligatie", "obligatii"] },
-    leser: leserPflichten },
+  // kf_pflichten : retiré au train (Z1) — même source que `pflicht_vor_einsatz` du groupe ressourcen, qui porte aussi auditmappe et qmcockpit.
   { id: "kf_qm", titel: "Qualitätsmanagement", ansicht: "qmcockpit", quelle: "qmLage(welt.file)",
     beispiel: "Was ist im QM offen?",
     objekte: { de: ["qm", "qualitatsmanagement", "qualitaetsmanagement", "qm lage", "qm cockpit", "qualitat", "qualitaet", "qualitatsmanagment"],
@@ -586,7 +563,7 @@ export const DOMAENEN = [
     leser: leserVerlauf },
   { id: "kf_rechnungen", titel: "Rechnungen", ansicht: ["finanzen", "ln"], quelle: "welt.file.rechnungFehlt · rechnungOffenListe(welt.data)",
     beispiel: "Welche Baustellen haben noch keine Rechnung?",
-    objekte: { de: ["rechnung", "rechnungen", "rechung", "rechnug", "ausgangsrechnung", "re haken", "faktura"],
+    objekte: { de: ["rechnung", "rechnungen", "rechung", "rechnug", "ausgangsrechnung", "re haken", "faktura", "noch keine rechnung", "ohne rechnung"],
       fr: ["facture", "factures", "facturation"], en: ["invoice", "invoices", "billing"],
       tr: ["fatura", "faturalar"], pl: ["faktura", "faktury"], ro: ["factura", "facturi"] },
     leser: leserRechnungen },

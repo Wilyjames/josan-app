@@ -23,7 +23,8 @@ const HILFE = /\b(was kannst du|was weisst du|hilfe|help|aide|que sais tu|yardim
 /** Le droit : la vue du domaine est-elle dans le menu vivant du profil ? */
 export function darfDomain(domain, kontext) {
   if (!domain) return false;
-  if (!domain.ansicht) return !!(kontext && kontext.drole);
+  // « Soi-même » : tout profil connecté, et le Mitarbeiter (son hôte passe drole null et sa personne).
+  if (!domain.ansicht) return !!(kontext && (kontext.drole || (kontext.person && kontext.person.name)));
   const ans = Array.isArray(domain.ansicht) ? domain.ansicht : [domain.ansicht];
   let menu = [];
   try { menu = ansichtenVon(kontext && kontext.drole) || []; } catch { menu = []; }

@@ -623,8 +623,8 @@ const aufgaben = {
   id: "aufgaben", titel: "Aufgaben", ansicht: ["todos", "todosall"], quelle: "Koordination (Aufgaben)",
   beispiel: "Welche Aufgaben sind überfällig?",
   objekte: {
-    de: ["aufgabe", "aufgaben", "todo", "todos", "meine aufgaben", "uberfallig", "uberfallige aufgaben", "blockiert", "frist", "fristen", "aufgabn", "aufgabenn", "aufagben"],
-    fr: ["tache", "taches", "mes taches", "en retard", "bloquee", "bloquees", "echeance", "echeances"],
+    de: ["aufgabe", "aufgaben", "todo", "todos", "meine aufgaben", "uberfallige aufgaben", "aufgabn", "aufgabenn", "aufagben"],   // Z1 train : « frist », « überfällig », « blockiert » seuls sont trop larges (Anforderungen, Monatsabschluss…)
+    fr: ["tache", "taches", "mes taches", "taches en retard", "taches bloquees"],
     en: ["task", "tasks", "my tasks", "overdue", "blocked", "to do", "todo list"],
     tr: ["gorev", "gorevler", "gorevlerim", "geciken", "engellenen"],
     pl: ["zadanie", "zadania", "moje zadania", "zalegle", "zablokowane"],
@@ -665,8 +665,8 @@ const nachrichten = {
   id: "nachrichten", titel: "Mitteilungen und Chat", ansicht: "msgs", quelle: "Mitteilungen und Chat-Postfach (nur Anzahl)",
   beispiel: "Habe ich ungelesene Nachrichten?",
   objekte: {
-    de: ["nachricht", "nachrichten", "mitteilung", "mitteilungen", "chat", "postfach", "ungelesen", "ungelesene", "dispoteam", "dispo team", "team chat", "nachichten", "nachrichtn", "mitteilugen"],
-    fr: ["message", "messages", "messages non lus", "non lu", "non lus", "chat", "boite de reception", "messagerie"],
+    de: ["nachricht", "nachrichten", "mitteilung", "mitteilungen", "chat", "ungelesen", "ungelesene", "dispoteam", "dispo team", "team chat", "nachichten", "nachrichtn", "mitteilugen"],
+    fr: ["message", "messages", "messages non lus", "non lu", "non lus", "chat", "messagerie"],   // Z1 train : « Postfach / boîte de réception » = le domaine postfach (ressourcen)
     en: ["message", "messages", "unread", "chat", "inbox"],
     tr: ["mesaj", "mesajlar", "okunmamis", "sohbet", "gelen kutusu"],
     pl: ["wiadomosc", "wiadomosci", "nieprzeczytane", "czat", "skrzynka"],

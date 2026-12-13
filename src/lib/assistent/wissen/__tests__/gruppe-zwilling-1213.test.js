@@ -19,7 +19,6 @@ const { leererTag } = await import("../../../woche.js");
 
 const JETZT = "2026-12-10T10:00:00Z";
 const CHEFIN = { drole: "chefin" };
-const ANDERE = { drole: "lnb" };
 
 function woche() {
   const tage = Array.from({ length: 7 }, (_, i) => ({ ...leererTag(`sid-${i}`) }));
