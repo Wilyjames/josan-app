@@ -27,3 +27,10 @@ reste élargie à dessein, car la resserrer exigerait de changer ou d'effacer ce
 - `src/modules/zwillingZustand/__tests__/material-objekt-1213-pglite.test.js` (arbre entier des migrations) ;
 - `src/__tests__/n4-modules-1213/d-konzept-zeilen.test.jsx` (189, client) ;
 - `vertretung-pglite` : la liste triée des migrations, qui gagne celle-ci.
+
+**Correctif (audit t6, 13.12 14:48Z)** : `20261213730000` avait reposé `zwilling_ereignis_melden` depuis le corps de
+`20261213110500`, alors que N3 (`20261213661000`) l'avait redéfinie avec `perform public.n3_ereignis_start(v_id);`.
+La migration neuve `20261213730700_n4_zwilling_ereignis_n3_material.sql` repose le corps de 661000 au caractère près,
+plus la seule clause « material ». Inverse : le corps de 730000, sans effacement. Banc :
+`src/modules/zwillingZustand/__tests__/material-objekt-730700-pglite.test.js` (sur une branche sans 661000, une
+doublure de `n3_ereignis_start` trace l'appel ; sur l'arbre fusionné, la vraie fonction et la comparaison à 661000).
