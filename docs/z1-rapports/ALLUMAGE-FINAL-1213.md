@@ -65,6 +65,7 @@ Décision de Z1 (13.12, 12:36) : la pose qui vient porte la candidate ; les clé
 | 27 n | `zwilling:verteilung_sofort_1213` | 3 (katalog_verteilung) | 691000 **absente** | **absente** | **non** | HF4 (ligne 185) |
 | 27 p | `zwilling:warum_erstes_1213` | — | — | **absente** | **non** | N4 (ligne 208) |
 | 27 q | `zwilling:regler_eine_seite_1213` | — | — | **absente** | **non** | J2 (ligne 213, portes existantes) |
+| 27 r | `zwilling:material_lehren_1213` | — | — | **absente** | **non** | N4 (ligne 130) |
 | 27 k | `zwilling:q5_t7_1213` | 4 (ein_zustand) | 627100 **absente** | **absente** | **non** | t7 (lignes Q5 : 347, puis 332-349) |
 
 Plus, en pose 2 : les migrations 640100 à 640700 du 3e tour de `zwilling:q6_konzept_1213` (HF3, sur la fusion depuis le squash 0fe73177e9) et 640800 (HF3 405cff162b, pas encore fusionnée), et le code des branches pas encore fusionnées sous des clés déjà en pose 1 (J2 sous `ma:zwilling_einfach_1213`, Q3 sous `zwilling:raccord_36_1213`). Sans elles, ces clés allumées donnent l'état de la candidate.
@@ -93,6 +94,7 @@ Contrôle sur `z1/zwilling-fusion-1213` @eaa2884f34 (même méthode). Une clé �
 | 27 n | `zwilling:verteilung_sofort_1213` | **pas encore fusionnée** | **non** | — | HF4 (ligne 185) |
 | 27 p | `zwilling:warum_erstes_1213` | **pas encore fusionnée** | **non** | — | N4 (ligne 208) |
 | 27 q | `zwilling:regler_eine_seite_1213` | **pas encore fusionnée** | **non** | — | J2 (ligne 213, portes existantes) |
+| 27 r | `zwilling:material_lehren_1213` | **pas encore fusionnée** | **non** | — | N4 (ligne 130) |
 | 27 k | `zwilling:q5_t7_1213` | **pas encore fusionnée** | **non** | — | t7 (lignes Q5 : 347, puis 332-349) |
 
 ### Migrations sur la fusion absentes de la candidate (50)
@@ -163,4 +165,4 @@ Préparation seulement : rien n'est posé ni allumé par cette session.
    - rang 27 : `n3:q2_reste_1213`
    - rang 27 j : `zwilling:objekt_unterkunft_1213`
 3. Clés déjà en pose 1 dont la fusion apporte du code neuf (aucune bascule de plus, l'état allumé change) : `fix:stundenkette_wahrheit_1213` (HF1 @623b81db2c ; lignes 29/31/44 pas encore fusionnées), `zwilling:modul_verhalten_1213` (F5b @22df5ce740), `zwilling:q6_konzept_1213` (HF3 @0fe73177e9, 640100-640700).
-4. En attente de leur branche (13) : `zwilling:material_klassement_1213`, `zwilling:ort_im_rang_1213`, `zwilling:material_warum_1213`, `zwilling:vorwoche_uebung_1213`, `josan:eine_skala_1213`, `zwilling:q3_konzept_1213`, `zwilling:material_objekt_1213`, `zwilling:impakt_mehr_1213`, `zwilling:fristen_portee_1213`, `zwilling:verteilung_sofort_1213`, `zwilling:warum_erstes_1213`, `zwilling:regler_eine_seite_1213`, `zwilling:q5_t7_1213`.
+4. En attente de leur branche (14) : `zwilling:material_klassement_1213`, `zwilling:ort_im_rang_1213`, `zwilling:material_warum_1213`, `zwilling:vorwoche_uebung_1213`, `josan:eine_skala_1213`, `zwilling:q3_konzept_1213`, `zwilling:material_objekt_1213`, `zwilling:impakt_mehr_1213`, `zwilling:fristen_portee_1213`, `zwilling:verteilung_sofort_1213`, `zwilling:warum_erstes_1213`, `zwilling:regler_eine_seite_1213`, `zwilling:material_lehren_1213`, `zwilling:q5_t7_1213`.
