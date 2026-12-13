@@ -22,7 +22,19 @@ chapitres 7 et 8 (organes, raccordements, grands groupes), trouvé par le contre
   `q3/Mitgezogen.jsx` ; deux lignes existantes de `einsatzsteuerung/components/PlanSendenKnopf.jsx` (un `.then` placé
   AVANT celui de `planGesendetMelden`, dont la ligne reste à l'identique) + l'import.
 
-**Bancs** : `src/modules/zwillingRegler/__tests__/q3-konzept-1213.test.jsx`. Scènes : `zwillingRegler/__tests__/browser/raccord36.html?v=assistent&q3=1`, `zwillingRegler/__tests__/browser/q3.html?v=mitgezogen` (`&dark=1`, `&an=0`).
+- **A1 (ch. 7) — le Planungsassistent reçoit le Soll de couverture de la boucle** : dans l'onglet « Vorschlag », sous
+  « Lücke in Stunden », la carte « Abdeckung gegen das Soll » met la semaine, brouillon compris, en face du Soll du maillon 2
+  « Geplant » lu dans la boucle (`zwilling_soll_lesen`, lecture seule, une fois par séance) : Soll de la Leitung
+  (`glied:2`, en part) sinon Startwert du concept (100 %), dans l'ordre de `sollAbleiten` ; l'origine est écrite, une
+  lecture tombée aussi (« Soll der Leitung gerade nicht lesbar »). Mesure = celle de la chaîne : maillon 1 = Schichten du
+  plan avec nom + postes encore ouverts de la semaine entière ; maillon 2 = Schichten qui comptent (`geplanteSchicht`) +
+  postes que le brouillon pourvoit ; heures du plan (`stundenSumme`, pause non déduite). Un poste sans heures → « nicht
+  gemessen », jamais 0. Rien n'est écrit : le Soll se règle dans le Leitstand. Fichiers : `q3/abdeckung.js`,
+  `q3/AbdeckungSoll.jsx` ; une ligne existante de `einsatzsteuerung/components/PlanungsPanel.jsx` (+ l'import sur la ligne
+  d'imports r36). Rôles : la lecture passe par la garde serveur existante (`zwilling_soll_garde`, tout compte bureau) ;
+  clé de la chaîne éteinte → 55000 → Startwert, dit.
+
+**Bancs** : `src/modules/zwillingRegler/__tests__/q3-konzept-1213.test.jsx`. Scènes : `zwillingRegler/__tests__/browser/raccord36.html?v=assistent&q3=1`, `raccord36.html?v=vorschlag&q3=1` (`&soll=start` : lecture tombée), `zwillingRegler/__tests__/browser/q3.html?v=mitgezogen` (`&dark=1`, `&an=0`).
 Captures : `docs/z1-rapports/captures-q3k-1213/`.
 
 **Retour** : retirer la clé de `read_from`.

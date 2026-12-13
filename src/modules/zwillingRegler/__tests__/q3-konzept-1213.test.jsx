@@ -1,7 +1,9 @@
 // ============================================================
 //  Z1 · Q3 (13.12.2026) — le reste du concept, ch. 7 et 8, sous zwilling:q3_konzept_1213.  DONNÉES INVENTÉES.
 //   ① AUS (absente / « aus » / « AN ») : les écrans d'hier, au caractère près ;
-//   ② l'onglet actif du Planungs-Assistent lisible en sombre (constat Q3 : 1,03:1 → 12,6:1, mesuré dans la scène).
+//   ② l'onglet actif du Planungs-Assistent lisible en sombre (constat Q3 : 1,03:1 → 12,6:1, mesuré dans la scène) ;
+//   ③ G5 : le plan envoyé tire les modules ensemble ;
+//   ④ A1 : le Planungsassistent reçoit le Soll de couverture de la boucle.
 // ============================================================
 import { describe, it, expect, vi, afterEach } from "vitest";
 import fs from "node:fs";
@@ -119,5 +121,79 @@ describe("③ G5 — le plan envoyé tire Unterkunft, Material, Fahrgemeinschaft
     const k = lies("src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx");
     expect(k).toContain(".then((ok) => { if (ok === true) sendungMelden(week, lage.einsaetze); return ok; }).then((ok) => { if (ok === true) planGesendetMelden(week, lage.zuSenden); return ok; }).catch(");
     expect(k).toContain('{n > 0 && <ImpaktVorschau geste="plan_senden" lage={lage} />}<Mitgezogen weekTag={week.tag} />');
+  });
+});
+
+describe("④ A1 — le Planungsassistent reçoit le Soll de couverture de la boucle (maillon 2 « Geplant »)", () => {
+  // Lundi 06–14 : deux personnes et un poste ouvert ; mardi 06–14 : un poste ouvert. Le brouillon pourvoit le lundi.
+  const woche = () => {
+    const tage = Array.from({ length: 7 }, () => ({}));
+    tage[0].uhrzeit = "06:00-14:00"; tage[1].uhrzeit = "06:00-14:00";
+    const pers = [{ perDay: { 0: { gemeldet: "Testperson A", funktion: "150" } } }, { perDay: { 0: { gemeldet: "Testperson B", funktion: "150" } } }, { perDay: { 0: { funktion: "150" }, 1: { funktion: "150" } } }];
+    return { tag: "KW51-erfunden", monday: "2026-12-14", blocks: [{ titles: ["Baustelle Nord", "Baustelle Nord", "", "", "", "", ""], days: tage, pers }] };
+  };
+  const zeilenVon = async (week) => {
+    const { offenePosten } = await import("../../../lib/planung/wochenVorschlag.js");
+    return offenePosten(week).map((p, i) => ({ ...p, vorschlag: i === 0 ? "Testperson C" : null }));
+  };
+  it("le Soll : Leitung (glied:2, anteil) d'abord, sinon le Startwert ; l'origine et une lecture tombée sont dites", async () => {
+    await lade({});
+    const { abdeckungsSoll } = await import("../q3/abdeckung.js");
+    expect(abdeckungsSoll({ soll: [{ ziel: "glied:2", wert: 0.7, einheit: "anteil", art: "bestaetigt", stand: "2026-12-12T08:00:00Z" }] })).toMatchObject({ wert: 0.7, quelle: "leitung", bestaetigt: true, gelesen: true });
+    expect(abdeckungsSoll({ soll: [{ ziel: "glied:3", wert: 0.5, einheit: "anteil" }, { ziel: "glied:2", wert: 8, einheit: "stunden" }] })).toMatchObject({ wert: 1, quelle: "start", gelesen: true });
+    expect(abdeckungsSoll({ fehler: true, code: "55000" })).toMatchObject({ wert: 1, quelle: "start", gelesen: false, code: "55000" });
+  });
+  it("pur : Schichten + postes ouverts de la semaine contre « Geplant » avec le brouillon ; heure inconnue = nicht gemessen", async () => {
+    await lade({});
+    const { abdeckungsSoll, abdeckungsLage, abdeckungsText } = await import("../q3/abdeckung.js");
+    const week = woche(); const zeilen = await zeilenVon(week);
+    const start = abdeckungsLage(abdeckungsSoll({ soll: [] }), { week, zeilen });
+    expect(start).toMatchObject({ basisStunden: 32, geplantStunden: 24, vorgeschlagenStunden: 8, anteil: 0.75, fehlenStunden: 8, stand: "darunter" });
+    const n = (x) => x.replace(/\u00a0/g, " ");   // les unités tiennent au nombre par une espace insécable
+    const t = abdeckungsText(start);
+    expect(t.satz).toContain("24\u00a0Std.");
+    expect(n(t.satz)).toBe("Mit dem Vorschlag 24 Std. von 32 Std. geplant (75 %) — für das Soll von 100 % fehlen 8 Std.");
+    expect(t.herkunft).toContain("Startwert des Konzepts");
+    const neunzig = abdeckungsLage(abdeckungsSoll({ soll: [{ ziel: "glied:2", wert: 0.9, einheit: "anteil", art: "bestaetigt" }] }), { week, zeilen });
+    expect(n(abdeckungsText(neunzig).satz)).toContain("für das Soll von 90 % fehlen 4,8 Std.");
+    expect(abdeckungsText(neunzig).herkunft).toBe("Von der Leitung festgelegt (bestätigt)");
+    const leitung = abdeckungsLage(abdeckungsSoll({ soll: [{ ziel: "glied:2", wert: 0.7, einheit: "anteil", art: "ersetzt" }] }), { week, zeilen });
+    expect(leitung).toMatchObject({ stand: "erreicht", fehlenStunden: 0 });
+    expect(abdeckungsText(leitung).herkunft).toBe("Von der Leitung festgelegt");
+    const ohneZeit = woche(); ohneZeit.blocks[0].days[1].uhrzeit = ""; ohneZeit.blocks[0].days[1].kunde = "Kunde X";
+    const u = abdeckungsLage(abdeckungsSoll({ soll: [] }), { week: ohneZeit, zeilen: await zeilenVon(ohneZeit) });
+    expect(u).toMatchObject({ stand: "ungemessen", anteil: null, fehlenStunden: null });
+    expect(abdeckungsText(abdeckungsLage(abdeckungsSoll({ fehler: true }), { week, zeilen })).herkunft).toContain("gerade nicht lesbar");
+    expect(abdeckungsLage(abdeckungsSoll({ soll: [] }), { week: null, zeilen: [] }).stand).toBe("leer");
+  });
+  it("AUS : aucun nœud, aucune lecture du Soll ; AN : la carte, sans nom de personne ; le Soll lu une fois par séance", async () => {
+    await lade({});
+    let gelesen = 0;
+    const A = await import("../q3/AbdeckungSoll.jsx");
+    A.abdeckungLeserSetzen(async () => { gelesen += 1; return { soll: [] }; });
+    const week = woche(); const zeilen = await zeilenVon(week);
+    expect(r(h(A.default, { week, zeilen }))).toBe("");
+    expect(gelesen).toBe(0);
+    await lade({ [Q3]: "an" });
+    const B = await import("../q3/AbdeckungSoll.jsx");
+    const { abdeckungsSoll, abdeckungsLage } = await import("../q3/abdeckung.js");
+    const html = r(h(B.AbdeckungKarte, { lage: abdeckungsLage(abdeckungsSoll({ soll: [] }), { week, zeilen }) }));
+    expect(html).toContain('data-anker="zwilling.q3.abdeckung"');
+    expect(html).toContain('data-stand="darunter"');
+    expect(html).toContain("Abdeckung gegen das Soll");
+    expect(html).toContain("8\u00a0Std. unter Soll");
+    expect(html).not.toContain("Testperson");
+    expect(html).not.toMatch(/<select|type="date"/);
+    let n = 0;
+    B.abdeckungLeserSetzen(async () => { n += 1; return { soll: [] }; });
+    await Promise.all([B.abdeckungLesen(), B.abdeckungLesen()]); await B.abdeckungLesen();
+    expect(n).toBe(1);
+    B.abdeckungLeserSetzen(async () => { throw Object.assign(new Error("x"), { code: "55000" }); });
+    expect(await B.abdeckungLesen()).toEqual({ fehler: true, code: "55000" });
+  });
+  it("l'hôte : une ligne existante de l'onglet « Vorschlag », l'import sur une ligne existante", () => {
+    const p = lies("src/modules/einsatzsteuerung/components/PlanungsPanel.jsx");
+    expect(p).toContain("{r36W ? <LueckeStunden luecke={lueckeInStunden(r.zeilen.filter((z) => !z.vorschlag))} /> : null}<AbdeckungSoll week={week} zeilen={r.zeilen} />");
+    expect(p).toContain('import AbdeckungSoll from "../../zwillingRegler/q3/AbdeckungSoll.jsx";   // Z1 raccordement 3');
   });
 });

@@ -18,6 +18,7 @@ import { zwillingMelden } from "../../etape5/zwillingStand.js";
 import { ZWILLING_SPEICHER } from "../../../einsatzsteuerung/zwillingBlase.js";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { LEHREN_QK } from "../../../../lib/erfahrung/repository.js";
+import { abdeckungLeserSetzen } from "../../q3/AbdeckungSoll.jsx";
 
 const q = new URLSearchParams(location.search);
 setDemo(true);
@@ -25,6 +26,8 @@ if (q.get("dark") === "1") document.documentElement.dataset.theme = "dark";
 const AN = q.get("an") !== "0";
 _readFromFuerBank({ ...(AN ? { "zwilling:raccord_36_1213": "an" } : {}), ...(q.get("prem") === "1" ? { "zwilling:premium_ueberall_1213": "an" } : {}), ...(q.get("q3") === "1" ? { "zwilling:q3_konzept_1213": "an" } : {}) });   // Q3 : ?q3=1   // Z1 D1 : ?prem=1
 const s = document.createElement("style"); s.textContent = css; document.head.appendChild(s);
+// Q3 · A1 : le Soll de « Geplant » tel que la boucle le rend (Leitung, bestätigt) — aucun réseau ; ?soll=start : lecture tombée.
+abdeckungLeserSetzen(async () => (q.get("soll") === "start" ? { fehler: true, code: "55000" } : { soll: [{ ziel: "glied:2", wert: 0.95, einheit: "anteil", art: "bestaetigt", stand: "2026-12-12T08:00:00Z" }] }));
 
 const SD = { mitarbeiter: [
   { id: "m1", name: "Testperson A", start: "Am Ring 1, 60311 Frankfurt" },
