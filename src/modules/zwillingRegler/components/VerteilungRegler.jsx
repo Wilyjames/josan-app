@@ -32,7 +32,7 @@ const BEREICH = Object.freeze({ kommunikation: "Kommunikation", ablaeufe: "Ablä
   leistung: "Leistung", ressourcen: "Ressourcen", terrain: "Terrain", geld: "Geld", zentral: "Zentral" });
 const HERKUNFT = Object.freeze({ inhaberin: "Entscheidung der Inhaberin", administrator: "Vom Administrator geändert", vorschlag: "Vorschlag" });   // correctif 13.12 (audit A) : la marque se lit sur chaque ligne
 const NUR_INHABERIN = "Entscheidung der Inhaberin: nur die Geschäftsführung kann diese Zeile ändern.";
-const EXTRA = Object.freeze({ mitarbeiter: "Mitarbeitende", sakra: "SAKRA", cockpit: "Ganzes Cockpit" });
+const EXTRA = Object.freeze({ mitarbeiter: "Mitarbeitende", sakra: "SAKRA", cockpit: "Ganzes Cockpit", zwilling: "Zwilling (Stufe 5)" });   // Z1 A5 (13.12) : l'auteur des ajustements de Stufe 5 au Verlauf (zwilling:stufe5_1213 ; sans la clé, aucune ligne ne porte ce profil)
 export const profilName = (p) => DROLE_LABEL[p] || EXTRA[p] || p;
 const SEITE = 40;
 

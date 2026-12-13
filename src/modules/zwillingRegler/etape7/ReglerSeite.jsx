@@ -417,6 +417,7 @@ function Autonomie({ P, melden, start }) {
   const [laeuft, setLaeuft] = useState(null);
   const holen = useCallback(async () => setD(await P.autonomieLesen()), [P]);
   const netz = useNetzStufen();   // Z1 (13.12) : zwilling:leitstand_voll_1213 — l'échelle du Netz reprise (AUS : null, rien ne change)
+  const s5 = useStufe5();   // Z1 A5 (13.12) : zwilling:stufe5_1213 — les lignes à seuil (AUS : null, rien n'est lu)
   useEffect(() => { if (!start) holen(); }, [holen, start]);
   const zeilen = useMemo(() => (d && !d.fehler ? d.zeilen : []), [d]);
   const gefiltert = useMemo(() => { const q = norm(suche).trim(); return zeilen.filter((z) => (!stufe || z.stufe === stufe) && (!q || norm(`${z.e} ${z.b} ${z.m}`).includes(q))); }, [zeilen, suche, stufe]);
@@ -436,24 +437,25 @@ function Autonomie({ P, melden, start }) {
       </ul>
       <input className="zrg-eingabe" type="text" inputMode="search" value={suche} onChange={(e) => setSuche(e.target.value)} placeholder={tt("Suchen: Eintrag, Bildschirm, Modul …")} aria-label={tt("Suchen")} />
       <ul className="zrg-chips" aria-label={tt("Filter")}>
-        {[0, 1, 2, 3, 4].map((n) => <li key={n}><button type="button" className="zrg-chip" aria-pressed={stufe === n} onClick={() => setStufe(n)}>{n ? `${tt("Stufe")} ${n}` : tt("Alle")}<small>{n ? zeilen.filter((z) => z.stufe === n).length : zeilen.length}</small></button></li>)}
+        {[0, 1, 2, 3, 4, ...(s5 ? [5] : [])].map((n) => <li key={n}><button type="button" className="zrg-chip" aria-pressed={stufe === n} onClick={() => setStufe(n)}>{n ? `${tt("Stufe")} ${n}` : tt("Alle")}<small>{n ? zeilen.filter((z) => z.stufe === n).length : zeilen.length}</small></button></li>)}
       </ul>
       <ul className="zrg-liste">
         {gefiltert.slice(0, anzahl).map((z) => (
           <li key={z.id} className="zrg-zeile" data-autonomie={z.id}>
             <div className="zrg-oben">
-              <span className="zrg-marke" data-ton="info">{tt("Stufe")} {z.stufe} · {tt(STUFEN[z.stufe - 1].name)}</span>
+              <span className="zrg-marke" data-ton="info">{s5 && z.stufe === 5 ? tt(STUFE5_MARKE) : <>{tt("Stufe")} {z.stufe} · {tt(STUFEN[z.stufe - 1].name)}</>}</span>
               {z.grenze < 4 ? <span className="zrg-marke" data-ton="warn">{tt("Grenze")} {z.grenze}</span> : null}
               <span className="zrg-meta">{z.m}{z.b ? ` · ${z.b}` : ""}</span>
             </div>
             <h4>{z.e}</h4>
             <span className="zrg-meta">{tt("Verlauf 4 Wochen")}: {z.verlauf.ausgefuehrt} {tt("ausgeführt")} · {z.verlauf.korrigiert} {tt("korrigiert")} · {z.verlauf.fehler} {tt("Fehler")}</span>
             {netz && netz[z.id] ? <NetzStufe e={netz[z.id]} /> : null}
+            <Stufe5Zeile z={z} s5={s5} melden={melden} nachher={holen} nurLesen={!!P.uebung} />
             {darf ? (
               <ul className="zrg-chips zrg-stufen" aria-label={tt("Stufe wählen")}>
                 {[1, 2, 3, 4, 5].map((n) => (
-                  <li key={n}><button type="button" className="zrg-chip" aria-pressed={z.stufe === n} disabled={laeuft === z.id || n === 5 || n > z.grenze || (n > 2 && n > z.stufe && n > z.verlauf.erlaubt)} title={laeuft === z.id ? undefined : n === 5 ? tt("Stufe 5 kommt später.") : n > z.grenze ? tt("Für diese Zeile ist die Obergrenze erreicht.") : (n > 2 && n > z.stufe && n > z.verlauf.erlaubt) ? tt("Erst nach ausreichend Verlauf auf der Stufe darunter.") : undefined}
-                    onClick={() => setze(z, n)}>{n}{n === 5 ? <small>{tt("bald")}</small> : null}</button></li>
+                  <li key={n}><button type="button" className="zrg-chip" aria-pressed={z.stufe === n} disabled={laeuft === z.id || (n === 5 ? !stufe5Frei(s5, z) : n > z.grenze || (n > 2 && n > z.stufe && n > z.verlauf.erlaubt))} title={laeuft === z.id ? undefined : n === 5 ? tt(stufe5Frei(s5, z) || (s5 && z.stufe === 5) ? STUFE5_MARKE : s5 && s5.je[z.id] ? "Erst Stufe 4 mit ausreichend Verlauf, dann die Grenzen festlegen." : "Stufe 5 kommt später.") : n > z.grenze ? tt("Für diese Zeile ist die Obergrenze erreicht.") : (n > 2 && n > z.stufe && n > z.verlauf.erlaubt) ? tt("Erst nach ausreichend Verlauf auf der Stufe darunter.") : undefined}
+                    onClick={() => setze(z, n)}>{n}{n === 5 && !(s5 && s5.je[z.id]) ? <small>{tt("bald")}</small> : null}</button></li>
                 ))}
               </ul>
             ) : null}
@@ -514,3 +516,4 @@ export function ReglerAnsicht(props = {}) {
 import { leitstandAn, fristenWirkenAn } from "../leitstand/schalter.js"; import { uebungsPorten, ohneRechte } from "../leitstand/uebungswelt.js"; import { FristenTab, GliederTab, VergleichTab } from "../leitstand/ReglerVoll.jsx"; import { useNetzStufen, NetzStufe } from "../leitstand/NetzStufe.jsx";   // Z1 corrections après l'audit (13.12) — import en bas
 import { q6An } from "../q6/schalter.js"; import EinstellenPremium from "../q6/Einstellen.jsx"; import { simAbsichtNehmen } from "../q6/simAbsicht.js"; import { q6UebernehmenArt } from "../q6/weitere.js"; import { eineSeiteAn } from "../eineSeite/eineSeite.js"; import EineSeite from "../eineSeite/EineSeite.jsx"; import SollZiele from "../eineSeite/SollZiele.jsx"; import { erweitertAn } from "../eineSeiteRueckbau/schalter.js"; import NetzErweitert from "../eineSeiteRueckbau/Erweitert.jsx";   // HF1 ligne 13 (13.12) : Soll des objectifs de profil et des conditions, même clé   // Z1 · Q6 (13.12) : l'onglet « Einstellen » (≤ 3 réglages par profil)
 import { schwellenAn } from "../q2rest/schwellenVorschlag.js"; import SchwellenVorschlaege from "../q2rest/SchwellenVorschlaege.jsx";   // N3 · Q2 reste (13.12), point 3 : « Vorgeschlagene Schwellen » (clé n3:q2_reste_1213)
+import { Stufe5Zeile } from "../stufe5/Stufe5Zeile.jsx"; import { useStufe5, stufe5Frei } from "../stufe5/useStufe5.js"; import { STUFE5_MARKE } from "../stufe5/stand.js";   // Z1 A5 (13.12) : Stufe 5 sous zwilling:stufe5_1213 (AUS : rien de lu, la marche 5 « bald » comme hier) — import en bas

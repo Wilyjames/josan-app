@@ -13,20 +13,26 @@ import { Held, Teil, Marke, Leer, Skelett, Filter, Suche } from "../premium/leit
 import { ReglerHuelle } from "./ZielePremium.jsx";
 import { useNetzStufen, NETZ_TEXT, QUELLE_TEXT } from "../leitstand/NetzStufe.jsx";   // fix2 : une seule échelle (zwilling:leitstand_voll_1213 ; AUS : null)
 import { naechsteStufe, stufenVerteilung } from "./modell.js";
+import { Stufe5Zeile } from "../stufe5/Stufe5Zeile.jsx"; import { useStufe5, stufe5Frei } from "../stufe5/useStufe5.js"; import { STUFE5_MARKE } from "../stufe5/stand.js";   // Z1 A5 (13.12) : zwilling:stufe5_1213 (AUS : la marche 5 verrouillée comme hier)
 
 const SEITE = 30;
 const norm = (s) => String(s || "").toLocaleLowerCase("de").normalize("NFD").replace(/[̀-ͯ]/g, "");
 const KURZ = { 1: "Melden", 2: "Vorschlagen", 3: "Nach Ja", 4: "Selbst", 5: "Lernt" };
+// Z1 A5 (13.12) : clé zwilling:stufe5_1213 allumée — la légende du niveau 5 dit la vérité (AUS : « Lernt selbst · Noch nicht verfügbar. » comme hier)
+const stufe5Legende = (s5, zeilen) => {
+  const moeglich = Object.keys(s5.je).length, auf5 = zeilen.filter((x) => x.stufe === 5).length;
+  return `${tt("passt eigene Schwellen an")} (${moeglich} ${tt(moeglich === 1 ? "Zeile möglich" : "Zeilen möglich")}, ${auf5} ${tt("auf Stufe 5")})`;
+};
 
-function Leiter({ z, darf, laeuft, setze }) {
+function Leiter({ z, darf, laeuft, setze, s5 = null }) {
   const n = naechsteStufe(z);
   return (
     <ol className="zpl-leiter" aria-label={tt("Stufe")}>
       {[1, 2, 3, 4, 5].map((s) => {
-        const zustand = s < z.stufe ? "erreicht" : s === z.stufe ? "aktuell" : s > z.grenze || s === 5 ? "gesperrt" : s === n.stufe && n.zustand === "bereit" ? "naechste" : "offen";
-        const gesperrt = s === 5 || s > z.grenze || (s > 2 && s > z.stufe && s > ((z.verlauf && z.verlauf.erlaubt) || 2));
-        const titel = s === 5 ? tt("Stufe 5 kommt später.") : s > z.grenze ? tt("Für diese Zeile ist die Obergrenze erreicht.") : gesperrt ? tt("Erst nach ausreichend Verlauf auf der Stufe darunter.") : tt(STUFEN[s - 1].rolle);
-        const inhalt = <><b>{s}</b><span>{tt(KURZ[s])}</span></>;
+        const zustand = s < z.stufe ? "erreicht" : s === z.stufe ? "aktuell" : s > z.grenze || (s === 5 && !stufe5Frei(s5, z)) ? "gesperrt" : s === n.stufe && n.zustand === "bereit" ? "naechste" : "offen";
+        const gesperrt = s === 5 ? !stufe5Frei(s5, z) : s > z.grenze || (s > 2 && s > z.stufe && s > ((z.verlauf && z.verlauf.erlaubt) || 2));
+        const titel = s === 5 ? tt(stufe5Frei(s5, z) || (s5 && z.stufe === 5) ? STUFE5_MARKE : s5 && s5.je[z.id] ? "Erst Stufe 4 mit ausreichend Verlauf, dann die Grenzen festlegen." : "Stufe 5 kommt später.") : s > z.grenze ? tt("Für diese Zeile ist die Obergrenze erreicht.") : gesperrt ? tt("Erst nach ausreichend Verlauf auf der Stufe darunter.") : tt(STUFEN[s - 1].rolle);
+        const inhalt = <><b>{s}</b><span>{tt(s === 5 && s5 && s5.je[z.id] ? "Schwellen" : KURZ[s])}</span></>;
         return (
           <li key={s}>
             {darf ? (
@@ -46,6 +52,7 @@ export default function AutonomiePremium({ P, melden, start = null }) {
   const [anzahl, setAnzahl] = useState(SEITE);
   const [laeuft, setLaeuft] = useState(null);
   const netz = useNetzStufen();
+  const s5 = useStufe5();   // Z1 A5 (13.12) : zwilling:stufe5_1213 (AUS : null, rien n'est lu)
   const holen = useCallback(async () => setD(await P.autonomieLesen()), [P]);
   useEffect(() => {
     if (start || !P || typeof P.autonomieLesen !== "function") return undefined;
@@ -80,8 +87,8 @@ export default function AutonomiePremium({ P, melden, start = null }) {
         </div>
         <ul className="zr-stufen-leg">
           {STUFEN.map((s) => (
-            <li key={s.n} data-stufe={s.n}><b>{s.n < 5 ? <i className={`zr-v${s.n}`} /> : <i style={{ border: "1px dashed var(--tbd-line)" }} />}{s.n} · {tt(s.name)}</b>
-              <small>{s.n < 5 ? `${vert.je[s.n]} ${tt(vert.je[s.n] === 1 ? "Zeile" : "Zeilen")} · ` : ""}{tt(s.rolle)}</small></li>
+            <li key={s.n} data-stufe={s.n}><b>{s.n < 5 ? <i className={`zr-v${s.n}`} /> : <i style={{ border: "1px dashed var(--tbd-line)" }} />}{s.n} · {tt(s.n === 5 && s5 ? "Beobachter" : s.name)}</b>
+              <small>{s.n < 5 ? `${vert.je[s.n]} ${tt(vert.je[s.n] === 1 ? "Zeile" : "Zeilen")} · ` : ""}{s.n === 5 && s5 ? stufe5Legende(s5, zeilen) : tt(s.rolle)}</small></li>
           ))}
         </ul>
       </section>
@@ -89,7 +96,7 @@ export default function AutonomiePremium({ P, melden, start = null }) {
         <Teil auge="Katalog" titel={tt("Jede Zeile und was ihr zur nächsten Stufe fehlt")} rechts={<span className="zpl-leise">{gefiltert.length} {tt("von")} {zeilen.length}</span>} />
         <Suche wert={suche} setzen={(x) => { setSuche(x); setAnzahl(SEITE); }} platzhalter="Suchen: Eintrag, Bildschirm, Modul …" />
         <Filter label="Filter" wert={filter} setzen={(x) => { setFilter(x); setAnzahl(SEITE); }}
-          optionen={[["alle", "Alle", zeilen.length], ["bereit", "Bereit für mehr", vert.bereit], ["1", "Stufe 1", vert.je[1]], ["2", "Stufe 2", vert.je[2]], ["3", "Stufe 3", vert.je[3]], ["4", "Stufe 4", vert.je[4]]]} />
+          optionen={[["alle", "Alle", zeilen.length], ["bereit", "Bereit für mehr", vert.bereit], ["1", "Stufe 1", vert.je[1]], ["2", "Stufe 2", vert.je[2]], ["3", "Stufe 3", vert.je[3]], ["4", "Stufe 4", vert.je[4]], ...(s5 ? [["5", "Stufe 5", zeilen.filter((x) => x.stufe === 5).length]] : [])]} />
         {gefiltert.length ? (
           <ul className="zr-auto">
             {gefiltert.slice(0, anzahl).map((z) => {
@@ -99,17 +106,18 @@ export default function AutonomiePremium({ P, melden, start = null }) {
                   <div>
                     <h4>{z.e}</h4>
                     <div className="zr-auto-meta">
-                      <Marke ton="info">{tt("Stufe")} {z.stufe} · {tt(STUFEN[z.stufe - 1].name)}</Marke>
+                      <Marke ton="info">{s5 && z.stufe === 5 ? tt(STUFE5_MARKE) : <>{tt("Stufe")} {z.stufe} · {tt(STUFEN[z.stufe - 1].name)}</>}</Marke>
                       {z.grenze < 4 ? <Marke ton="warn">{tt("Obergrenze")} {z.grenze}</Marke> : null}
                       {netz && netz[z.id] ? <Marke data-netz={netz[z.id].netz == null ? "" : String(netz[z.id].netz)}>{tt("Gilt")}: {tt("Stufe")} {netz[z.id].stufe} · {tt(QUELLE_TEXT[netz[z.id].quelle] || netz[z.id].quelle)}{netz[z.id].netz != null ? ` · ${tt("Netz")} „${tt(NETZ_TEXT[netz[z.id].netz] || "")}“` : ""}</Marke> : null}
                       <span>{z.m}{z.b ? ` · ${z.b}` : ""}</span>
                     </div>
                   </div>
                   <div className="zr-auto-rechts">
-                    <Leiter z={z} darf={darf} laeuft={laeuft === z.id} setze={setze} />
-                    <span className="zr-fehlt" data-zustand={n.zustand === "bereit" && n.stufe <= 2 ? "frei" : n.zustand}>{tt(n.zustand === "bereit" && n.stufe <= 2 ? `Stufe ${n.stufe} jederzeit möglich.` : n.text)}</span>
+                    <Leiter z={z} darf={darf} laeuft={laeuft === z.id} setze={setze} s5={s5} />
+                    <span className="zr-fehlt" data-zustand={n.zustand === "bereit" && n.stufe <= 2 ? "frei" : n.zustand}>{tt(s5 && s5.je[z.id] && z.stufe >= 4 ? (z.stufe === 5 ? "Passt die eigene Schwelle an — nur innerhalb der Grenzen." : "Stufe 5 möglich: Grenzen festlegen, dann einschalten.") : n.zustand === "bereit" && n.stufe <= 2 ? `Stufe ${n.stufe} jederzeit möglich.` : n.text)}</span>
                     <span className="zpl-leise">{tt("Verlauf 4 Wochen")}: {z.verlauf.ausgefuehrt} {tt("ausgeführt")} · {z.verlauf.korrigiert} {tt("korrigiert")} · {z.verlauf.fehler} {tt("Fehler")}</span>
                   </div>
+                  <Stufe5Zeile z={z} s5={s5} melden={melden} nachher={holen} nurLesen={!!(P && P.uebung)} />
                 </li>
               );
             })}
