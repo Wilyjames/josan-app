@@ -49,6 +49,7 @@ const INT7_NACH = ["20261206100000_netz_s80_objet_stable.sql", "20261206110300_n
 // en Production (ajout de liste, ordre numérique, aucune assertion retirée) : 034200 (tagesbericht_mein_zwilling_profil_schritte de
 // 021500), 120000 (netz_motor_stufe de 200310 / 110300), et ce qui redéfinit 120000 : 610000 (zwilling_ablauf_kontrolle),
 // 620100 (zwilling_eine_hand_netz), 696400 (zwilling_alle_sinne_an).
+const INT7_NACH_MAX = [...INT7_NACH].filter((f) => f < "20261213").sort().at(-1);   // Z1 fusion N1 × HF1 (13.12) : la borne de SPAETER = la dernière pose d'avant le 13.12 ; tout ce qui est daté du 13.12 (120000, 122000, 140000, 200000, puis les ajouts de N1, 620200, 650100…) vient APRÈS, dans l'ordre numérique, comme en Production
 INT7_NACH.push(...["20261208034200_zwilling_meine_schritte_profil_aktiv.sql", "20261213120000_zwilling_alle_sinne.sql",
   "20261213610000_zwilling_nur_hauptprofil_ueberall.sql", "20261213620100_n1_eine_hand_regler_einmal.sql", "20261213696400_n1_alle_sinne_einmal.sql"]
   .filter((f) => fs.existsSync(path.join(process.cwd(), "supabase/migrations", f))));
@@ -66,7 +67,7 @@ const STAND = `select p.oid::regprocedure::text sig, md5(p.prosrc) k, p.prosecde
 // netz_motor_stufe, que 200310 de l'int6 repose ; 20261208034200 redéfinit tagesbericht_mein_zwilling_profil_schritte, que 021500 de
 // INT7_NACH repose) — deux fonctions différentes entre A et B, un rouge du banc, pas de la base. Ordre de pose réel : elles viennent
 // APRÈS, dans leur ordre numérique. Ajout de liste : aucune assertion retirée, aucune borne changée.
-const SPAETER = () => { const max = [...INT7_NACH].sort().at(-1); return migrationsListe().filter((f) => f > max && !INT7_NACH.includes(f)); };
+const SPAETER = () => migrationsListe().filter((f) => f > INT7_NACH_MAX);   // Z1 fusion N1 × HF1 : tout ce qui suit la pose, y compris les ajouts de N1, dans l'ordre numérique
 
 let A, B;
 beforeAll(async () => {
@@ -74,7 +75,7 @@ beforeAll(async () => {
   const spaeter = SPAETER();
   B = await weltAufbauen({ ohne: [...INT6, ...INT6_NACH, ...INT7, ...INT7_NACH, ...spaeter] });   // D78 : et sans 101300 ; M40-I7B : l'int7 aussi, posée après l'int6 ; M40-P8 : et 20261206100000 ; Z1 HF1 : et tout ce qui est posé après
   for (const f of [...INT6, ...INT6_NACH]) await spielen(B, f);
-  for (const f of [...INT7, ...INT7_NACH]) await spielen(B, f);
+  for (const f of [...INT7, ...INT7_NACH.filter((x) => x <= INT7_NACH_MAX)]) await spielen(B, f);
   for (const f of spaeter) await spielen(B, f);
 }, 3_600_000);
 afterAll(async () => { await A?.close(); await B?.close(); });
