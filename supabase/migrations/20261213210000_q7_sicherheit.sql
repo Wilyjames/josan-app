@@ -1,7 +1,7 @@
 -- =============================================================================
--- 20261213200000 · Q7 SÉCURITÉ EXÉCUTÉE — deux trous trouvés par les bancs PGlite (Z1, 13.12.2026).
+-- 20261213210000 · Q7 SÉCURITÉ EXÉCUTÉE — un trou trouvé par les bancs PGlite (Z1, 13.12.2026).
 -- Bancs : src/__tests__/q7-securite-1213/ (UTC puis Europe/Berlin). Rapport : docs/z1-rapports/q7-securite-1213.md.
--- Inverse : supabase/rollback/20261213200000_q7_sicherheit_inverse.sql (n'efface aucune donnée).
+-- Inverse : supabase/rollback/20261213210000_q7_sicherheit_inverse.sql (n'efface aucune donnée).
 -- Aucune clé allumée ou lue en plus, aucune ligne de paie touchée, aucun calcul de paie changé.
 --
 -- ① LA PORTE e42_40 COUVRE AUSSI LES TABLES NÉES APRÈS SA BASCULE.
@@ -17,14 +17,10 @@
 --    q7_sperre_nachzug (l'inverse ne retire que celles-là). Appelée une fois ici ; à rappeler (service_role) après une
 --    migration qui crée une table.
 --
--- ② UNE KRANKMELDUNG N'EST ÉMISE QUE PAR UN PROFIL QUI ÉCRIT LES ABSENCES.
---    zwilling_ereignis_melden acceptait 'krankmeldung' de n'importe quel compte du bureau (audit app-C-1213, MOYEN) : un
---    profil sans aucun droit d'absence (statistiker, projektmanager, kraftstoff, fuhrpark, material, lnb, qm) pouvait
---    pousser une alerte rouge, au titre libre, à la paie et à quatre autres profils. Désormais : 42501 sans
---    schreiben.abwesenheit ni sonder.antrag_krank (les deux droits qui écrivent une Krankmeldung aujourd'hui). Le reste
---    du corps est celui de 20261213050000, mot pour mot. La liste des DESTINATAIRES n'est pas changée (décision de la
---    propriétaire, voir le rapport). 'arbeitsunfall' reste ouvert à tout le bureau : tout le monde peut déclarer un
---    accident (arbeitsunfall_melden l'est déjà, Mitarbeiter compris).
+-- ② (retiré) : le trou « Krankmeldung émise par n'importe quel profil du bureau » est fermé par 20261213110500_zwilling_ausfall
+--    (krankmeldung, arbeitsunfall, ausfall refusés à tous par zwilling_ereignis_melden ; titre fixe ; zwilling_ausfall_melden
+--    réservée à qui tient le plan). Cette migration ne redéfinit plus zwilling_ereignis_melden : le banc q7-korrekturen ②
+--    vérifie le corps de 110500 pour les 15 profils.
 -- =============================================================================
 
 -- ① ---------------------------------------------------------------------------------------------------------------
@@ -40,7 +36,7 @@ insert into public.tabellen_klassen (tabelle, klasse, begruendung, quelle_key, o
 on conflict (tabelle) do update set klasse = excluded.klasse, begruendung = excluded.begruendung,
   quelle_key = excluded.quelle_key, ordnung = excluded.ordnung, geaendert_am = now();
 comment on table public.q7_sperre_nachzug is
-  'Q7 (20261213200000) : les tables de public sur lesquelles konto_gueltig_sperre_nachziehen() a posé la policy konto_gueltig_sperre. Lue par l inverse ; aucune policy : service_role seulement.';
+  'Q7 (20261213210000) : les tables de public sur lesquelles konto_gueltig_sperre_nachziehen() a posé la policy konto_gueltig_sperre. Lue par l inverse ; aucune policy : service_role seulement.';
 
 create or replace function public.konto_gueltig_sperre_nachziehen()
 returns integer
@@ -74,37 +70,6 @@ $$;
 revoke all on function public.konto_gueltig_sperre_nachziehen() from public, anon, authenticated;
 grant execute on function public.konto_gueltig_sperre_nachziehen() to service_role;
 comment on function public.konto_gueltig_sperre_nachziehen() is
-  'Q7 (20261213200000) : porte e42_40 scharf → pose konto_gueltig_sperre sur chaque table atteignable qui ne l a pas encore (tables nées après la bascule) et la note dans q7_sperre_nachzug. Porte AUS : 0, rien. Rend le nombre de tables couvertes.';
+  'Q7 (20261213210000) : porte e42_40 scharf → pose konto_gueltig_sperre sur chaque table atteignable qui ne l a pas encore (tables nées après la bascule) et la note dans q7_sperre_nachzug. Porte AUS : 0, rien. Rend le nombre de tables couvertes.';
 
 select public.konto_gueltig_sperre_nachziehen();
-
--- ② ---------------------------------------------------------------------------------------------------------------
-create or replace function public.zwilling_ereignis_melden(p_art text, p_objekt_art text, p_objekt_ref text, p_titel text, p_frist date default null)
-returns jsonb language plpgsql volatile security definer set search_path = '' as $$
-declare
-  ich uuid;
-  v_prof text[];
-  v_id text;
-begin
-  ich := public.zwilling_zustand_garde();
-  -- Q7 (20261213200000) : une Krankmeldung ne part que d'un profil qui écrit les absences
-  if p_art = 'krankmeldung' and not (public.authorize('schreiben.abwesenheit') or public.authorize('sonder.antrag_krank')) then
-    raise exception 'Keine Berechtigung — eine Krankmeldung melden nur Profile, die Abwesenheiten erfassen' using errcode = '42501';
-  end if;
-  v_prof := public.zwilling_ereignis_profile(p_art);
-  if v_prof is null then raise exception 'Unbekanntes Ereignis' using errcode = '22023'; end if;
-  if coalesce(btrim(p_titel), '') = '' or coalesce(p_objekt_ref, '') !~ '^[A-Za-z0-9_:.#|-]{1,120}$'
-     or p_objekt_art not in ('person', 'schicht', 'baustelle', 'lv_position', 'fahrzeug', 'unterkunft', 'ln', 'dokument', 'projekt') then
-    raise exception 'Ungültiges Ereignis' using errcode = '22023';
-  end if;
-  v_id := lower('ereignis:' || p_art || ':' || p_objekt_art || ':' || p_objekt_ref);
-  if v_id !~ '^[a-z0-9_:.#|-]{3,200}$' then raise exception 'Ungültiges Ereignis' using errcode = '22023'; end if;
-  insert into public.zwilling_fakten as z (id, quelle, herkunft, regel, objekt_art, objekt_ref, titel, frist, schwere, inhaber, geschuetzt, melder)
-  values (v_id, 'ereignis', p_art, p_art, p_objekt_art, p_objekt_ref, left(btrim(p_titel), 300), p_frist,
-          case when p_art in ('arbeitsunfall', 'krankmeldung') then 'rot' else 'orange' end, v_prof, public.zwilling_geschuetzt(p_art), array[ich])
-  on conflict (id) do update set titel = excluded.titel, frist = excluded.frist, offen = true, geschlossen_am = null, letzte_am = now();
-  return jsonb_build_object('id', v_id, 'profile', to_jsonb(v_prof));
-end;
-$$;
-revoke all on function public.zwilling_ereignis_melden(text, text, text, text, date) from public, anon;
-grant execute on function public.zwilling_ereignis_melden(text, text, text, text, date) to authenticated, service_role;

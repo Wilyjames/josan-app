@@ -1,26 +1,25 @@
 // ============================================================
-//  Q7 · LES DEUX CORRECTIFS DE 20261213200000_q7_sicherheit, PROUVÉS (PGlite, toutes les migrations).
+//  Q7 · LES DEUX CORRECTIFS DE 20261213210000_q7_sicherheit, PROUVÉS (PGlite, toutes les migrations).
 //  ① porte e42_40 scharf (état de production) : une table née APRÈS la bascule n'a pas la policy
 //    restrictive konto_gueltig_sperre → un compte DÉSACTIVÉ y lit encore ses lignes. konto_gueltig_sperre_nachziehen()
 //    la pose ; porte AUS : rien.
-//  ② zwilling_ereignis_melden : une Krankmeldung ne part que d'un profil qui écrit les absences (42501 sinon).
+//  ② zwilling_ereignis_melden : krankmeldung, arbeitsunfall, ausfall refusés à tous (corps de 20261213110500, fix1 :
+//    le trou relevé par Q7 y est fermé ; Q7 ne redéfinit plus la fonction) ; zwilling_ausfall_melden réservée au plan.
 //  ③ l'inverse (supabase/rollback/…_inverse.sql) remet l'état d'avant SANS effacer de donnée — et c'est sur l'état
-//    d'avant que les cas ① et ② sont ROUGES (preuve que le banc mord).
+//    d'avant que le cas ① est ROUGE (preuve que le banc mord).
 //  ERFUNDENE DATEN.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
-import { q7Welt, ausBild, porteE4240Scharf, versuch, PROFILE } from "./_q7.js";
+import { q7Welt, ausBild, porteE4240Scharf, versuch, PROFILE, U } from "./_q7.js";
 import { fuellen } from "./_q7-fuellen.js";
 
-const MIGRATION = path.join(process.cwd(), "supabase", "migrations", "20261213200000_q7_sicherheit.sql");
-const INVERSE = path.join(process.cwd(), "supabase", "rollback", "20261213200000_q7_sicherheit_inverse.sql");
+const MIGRATION = path.join(process.cwd(), "supabase", "migrations", "20261213210000_q7_sicherheit.sql");
+const INVERSE = path.join(process.cwd(), "supabase", "rollback", "20261213210000_q7_sicherheit_inverse.sql");
 const MANIFEST = path.join(process.cwd(), "supabase", "baseline", "manifest-produktion.json");
 const lies = (f) => fs.readFileSync(f, "utf8");
 
-/** Les profils qui portent un droit d'écriture des absences (la garde ②). */
-const KRANK_DARF = ["master", "chefin", "teamleiter", "einsatzleiter", "unterkunft", "fahrgemeinschaft", "lohn", "verwaltung"];
 
 let bild;
 beforeAll(async () => {
@@ -108,48 +107,50 @@ describe("Q7 ① — la porte e42_40 couvre les tables nées après sa bascule",
 async function zustandAn(db) {
   await db.exec(`update public.app_config set value = coalesce(value, '{}'::jsonb) || '{"zwilling:ein_zustand_1213":"an"}'::jsonb where key = 'read_from'`);
 }
-const krank = (db, w, ref = "q7-ma-eins") =>
-  versuch(db, w, "select public.zwilling_ereignis_melden('krankmeldung', 'person', $1, 'Ausfall gemeldet') r", [ref]);
 
-describe("Q7 ② — une Krankmeldung ne part que d'un profil qui écrit les absences", () => {
+describe("Q7 ② — Krankmeldung, Arbeitsunfall, Ausfall : jamais par zwilling_ereignis_melden (corps de 20261213110500)", () => {
+  // Le trou relevé par Q7 (tout profil du bureau émettait une Krankmeldung à titre libre) est fermé par fix1
+  // (20261213110500_zwilling_ausfall) ; Q7 ne redéfinit plus la fonction et vérifie ce corps, profil par profil.
   let db;
   beforeAll(async () => { db = ausBild(bild); await zustandAn(db); }, 120000);
   afterAll(async () => { if (db) await db.close(); });
 
-  it("les 8 profils porteurs émettent ; les 7 autres reçoivent 42501, en allemand", async () => {
-    for (const p of PROFILE) {
-      const r = await krank(db, p);
-      if (KRANK_DARF.includes(p)) expect(r.ok, `${p} : ${r.message}`).toBe(true);
-      else {
-        expect(r.code, p).toBe("42501");
-        expect(r.message).toMatch(/^Keine Berechtigung/);
+  it("les 15 profils, le Mitarbeiter et le compte sans profil reçoivent 42501 pour krankmeldung, arbeitsunfall, ausfall", async () => {
+    for (const art of ["krankmeldung", "arbeitsunfall", "ausfall"]) {
+      for (const w of [...PROFILE, "ma1", "leer"]) {
+        const r = await versuch(db, w, "select public.zwilling_ereignis_melden($1, 'person', 'q7-ma-eins', 'Diagnose X') r", [art]);
+        expect(r.code, `${art} · ${w}`).toBe("42501");
       }
     }
+  }, 300000);
+
+  it("un événement ouvert garde un titre FIXE : le titre libre de l'appelant n'est jamais écrit", async () => {
+    // dans UNE transaction annulée : l'appel comme lnb, puis la lecture de la ligne écrite (hors session)
+    await db.exec("begin");
+    try {
+      await db.query("select set_config('request.jwt.claims', $1, true)", [JSON.stringify({ sub: U.lnb, role: "authenticated", user_role: "lnb" })]);
+      await db.exec("set local role authenticated");
+      const r = (await db.query("select public.zwilling_ereignis_melden('ln_abgelehnt', 'ln', 'q7-ln-1', 'Name und Diagnose') r")).rows[0].r;
+      await db.exec("reset role");
+      const z = (await db.query("select titel from public.zwilling_fakten where id = $1", [r.id])).rows[0];
+      expect(z, "la ligne est écrite").toBeTruthy();
+      expect(z.titel).not.toMatch(/Name|Diagnose/);
+    } finally { await db.exec("rollback"); }
   }, 120000);
 
-  it("le Mitarbeiter et le compte sans profil restent refusés (42501, garde du bureau)", async () => {
-    for (const w of ["ma1", "leer"]) expect((await krank(db, w)).code, w).toBe("42501");
-  }, 120000);
-
-  it("les autres événements ne changent pas : arbeitsunfall et ln_abgelehnt restent ouverts au bureau", async () => {
-    const a = await versuch(db, "statistiker", "select public.zwilling_ereignis_melden('arbeitsunfall', 'baustelle', 'q7-bs', 'Unfall auf der Baustelle') r");
-    expect(a.ok, a.message).toBe(true);
-    const l = await versuch(db, "lnb", "select public.zwilling_ereignis_melden('ln_abgelehnt', 'ln', 'q7-ln-1', 'LN abgelehnt') r");
-    expect(l.ok, l.message).toBe(true);
+  it("zwilling_ausfall_melden : seuls chefin, master, einsatzleiter, teamleiter (qui tiennent le plan)", async () => {
+    for (const w of [...PROFILE, "ma1", "leer"]) {
+      const r = await versuch(db, w, "select public.zwilling_ausfall_melden('0123456789abcdef', current_date, 'einsatzleiter') r");
+      if (["chefin", "master", "einsatzleiter", "teamleiter"].includes(w)) expect(r.ok, `${w} : ${r.message}`).toBe(true);
+      else expect(r.code, w).toBe("42501");
+    }
   }, 120000);
 });
 
-describe("Q7 ③ — l'inverse remet l'état d'avant (bancs ROUGES dessus), sans effacer de donnée", () => {
+describe("Q7 ③ — l'inverse remet l'état d'avant (banc ROUGE dessus), sans effacer de donnée", () => {
   let db;
-  beforeAll(async () => { db = ausBild(bild); await zustandAn(db); }, 120000);
+  beforeAll(async () => { db = ausBild(bild); }, 120000);
   afterAll(async () => { if (db) await db.close(); });
-
-  it("après l'inverse : statistiker émet de nouveau une Krankmeldung (le trou ② est revenu)", async () => {
-    expect((await krank(db, "statistiker")).code).toBe("42501");
-    await db.exec(lies(INVERSE));
-    const r = await krank(db, "statistiker");
-    expect(r.ok, "sans le correctif, la garde ② manque").toBe(true);
-  }, 120000);
 
   it("après l'inverse : la policy part des seules tables notées ; les lignes de q7_sperre_nachzug restent", async () => {
     // on rejoue la migration (idempotente), puis l'état de production, puis nachziehen, puis l'inverse
