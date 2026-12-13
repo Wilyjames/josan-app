@@ -145,3 +145,25 @@ Aucune session ne reste sans travail.
 - **Fin d'une session** : quand une session a rendu son travail et que la file n'a plus de tâche pour elle, Z1 l'archive.
 - **HF3 (13.12 08:23)** : « Regler & Simulation ». Les chiffres sont faux (Durchgeführt 0 %, faux Engpass) et l'écran est noyé de cartes d'Ablauf vides. Les 5 onglets passent en ultra premium. Session « Z1 HOTFIX 3 », branche `z1/hotfix-regler-1213`, clé `zwilling:regler_premium_1213`.
 - **D1 (13.12 08:23, lot préventif)** : tous les autres écrans du Zwilling passent en ultra premium avec un langage visuel commun (Lage, Mein Zwilling, bande, tiroir Josan, Verteilung, Vertretung, Bilanz, raccords 3/6/7, MA). Session « Z1 D1 », branche `z1/d1-premium-zwilling-1213`, clé `zwilling:premium_ueberall_1213`.
+
+## 9. Registre des demandes de la propriétaire
+
+Rien n'est oublié : chaque demande a une ligne, un lot et un état. Une ligne n'est close qu'une fois en prod avec sa clé allumée et vérifiée. Z1 met ce registre à jour à chaque synchro.
+
+| # | demande (13.12) | lot | clé | état |
+|---|---|---|---|---|
+| D01 | concept complet, ligne par ligne, prouvé | fix1–5, r36, r7, C-reste, Q1–Q6 | diverses | en cours |
+| D02 | Josan voll (lit tout, Aufträge, scénarios) | josan-voll2, J2 | josan:wissen_voll_1213 (AN), josan:wissen_kette_1213, josan:voll_handeln_1213 | J2 fusionné, josan-voll2 en cours |
+| D03 | plus aucun rouge dans l'application (pas seulement les bancs) | R t0–t7, N1–N5, Q7–Q12 | fix:* | en cours |
+| D04 | toutes les clés développées allumées après contrôle (sauf interdites) | chaque pose | — | en cours |
+| D05 | clés interdites jamais posables depuis l'app | audit-fix local | — | en cours |
+| D06 | audit business : circuits argent et légal | N3 | business:* | en cours |
+| D07 | rouges serveur | serveur-rot (fusionné), N5 | — | en cours |
+| D08 | paralléliser au maximum, synchro, next script, contrôle, archivage | Z1 | — | synchro toutes les 20 min |
+| D09 | HF1 Kette der Stunde : vrais chiffres et premium | HF1 | fix:stundenkette_wahrheit_1213, zwilling:kette_premium_1213 | en cours |
+| D10 | HF2 tâches au profil principal seulement, choix des Träger par la propriétaire, Fokus premium | HF2 | fix:nur_hauptprofil_1213, zwilling:fokus_premium_1213 | en cours ; choix des Träger à saisir en prod après la pose |
+| D11 | HF3 Regler & Simulation premium (5 onglets) | HF3 | zwilling:regler_premium_1213 | en cours |
+| D12 | tous les écrans Zwilling, Mein Zwilling, Regler et Digitaler Zwilling 1000× premium | HF4, D1, HF3 | zwilling:digzw_premium_1213, zwilling:premium_ueberall_1213 | en cours |
+| D13 | ultra premium sur TOUT écran créé ou touché | toutes les sessions (règle) | — | règle diffusée |
+| D14 | raccordements 3/6/7 | r36, r7 | zwilling:raccord_36_1213, zwilling:raccord_7_1213 | fusionnés, attendent la PORTE |
+| D15 | sauvegarde quotidienne, Werksreset, registre des migrations, pg_net | N5 | — | en cours |
