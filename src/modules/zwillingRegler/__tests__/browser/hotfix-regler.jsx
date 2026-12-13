@@ -1,0 +1,60 @@
+// ============================================================
+//  Z1 · HOTFIX 3 (13.12.2026) — SCÈNE « Regler & Simulation » AVANT / APRÈS (captures). DONNÉES INVENTÉES, aucun réseau.
+//  La page du menu « Regler » (ReglerAnsicht), comme la capture de la prod, sous la VRAIE feuille de l'app.
+//  ?tab=ziele|szenarien|autonomie|uebersicht|verlauf|ziel · ?premium=1 (zwilling:regler_premium_1213)
+//  ?wahr=1 (fix:stundenkette_wahrheit_1213, HF1) · ?dark=1 · ?leer=1 (états vides) · ?fehler=1 (échec) · ?drole=lohn (sans droits)
+//  ?ab=1 (Szenarien : A et B marqués) · ?sim=1 (Szenarien : Ersatz durchgespielt ; Ziel : variante durchgespielt) · ?auf=1 (Ziele : tout déplié)
+// ============================================================
+import { createRoot } from "react-dom/client";
+import { css } from "../../../../styles.js";
+import { setDemo } from "../../../../lib/storage.js";
+import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
+import { _readFromFuerBank } from "../../../../data/backendFlag.js";
+import { setDurchfuehrung, setBestaetigungsTor } from "../../../../lib/woche.js";
+import { ReglerAnsicht } from "../../etape7/ReglerSeite.jsx";
+import * as K from "../hotfix-kette-1213.welt.js";
+import * as R from "../hotfix-regler-1213.welt.js";
+import KATALOG from "../../../../../docs/ZWILLING-1213/KATALOG-1213.json";
+
+const q = new URLSearchParams(location.search);
+setDemo(true);
+if (q.get("dark") === "1") document.documentElement.dataset.theme = "dark";
+const karte = { "zwilling:regler_1213": "an", "zwilling:stundenkette_1213": "an", "tagesbericht:design": "an",
+  ...(q.get("premium") === "1" ? { "zwilling:regler_premium_1213": "an" } : {}), ...(q.get("wahr") === "1" ? { "fix:stundenkette_wahrheit_1213": "an" } : {}) };
+schalterLeserSetzen(() => karte); _readFromFuerBank(karte);
+const s = document.createElement("style"); s.textContent = css; document.head.appendChild(s);
+// comme en prod (HF1) : la porte de Bestätigung branchée, et un état de Durchführung VIDE posé au démarrage
+setBestaetigungsTor(K.bestaetigungsTor());
+setDurchfuehrung({});
+
+const LEITUNG = q.get("drole") !== "lohn";
+const LEER = q.get("leer") === "1";
+const LESEN = R.lesen(LEITUNG, LEER);
+const AUTO = { zeilen: LEER ? [] : KATALOG.slice(0, 400).map((z, i) => ({ id: z.id, d: z.d, m: z.m, b: z.b, e: z.e, art: z.art, v: z.v,
+  stufe: z.m === "lohn" ? 1 : z.art === "aktion" ? (i % 17 === 0 ? 3 : 2) : 1, grenze: z.m === "lohn" ? 1 : z.d === "geld" ? 3 : 4, gesetzt: i % 17 === 0,
+  verlauf: { ausgefuehrt: i % 17 === 0 ? 34 : i % 13 === 0 ? 12 : i % 7, korrigiert: i % 11 === 0 ? 1 : 0, fehler: 0, erlaubt: i % 17 === 0 ? 4 : i % 13 === 0 ? 3 : 2 } })), darf_autonomie: LEITUNG };
+const porten = {
+  lesen: async () => (q.get("fehler") === "1" ? { fehler: true, code: "" } : LESEN), ziel: async (m) => R.detail(m), autonomieLesen: async () => AUTO,
+  vorschau: async (art, e) => R.vorschau(art, e), speichern: async () => ({ id: "neu" }), annehmen: async () => ({ angenommen: true }), verwerfen: async () => ({}),
+  fristSetzen: async () => ({}), sollSetzen: async () => ({}), autonomieSetzen: async () => ({}),
+};
+const kette = { heute: K.HEUTE, setzen: async () => ({}), lesen: async () => ({ weeks: K.wochen(), lnState: K.lnState(), soll: { soll: [], darf_regeln: LEITUNG }, stand: K.JETZT, durch: {}, ist: {}, anwesen: {}, zukunft: K.zukunft() }) };
+const tab = q.get("tab") || "ziele";
+
+createRoot(document.getElementById("root")).render(
+  <div className="shell"><aside className="side no-print" aria-label="Menü (Attrappe)" /><main className="main"><div className="content">
+    <ReglerAnsicht porten={porten} {...(q.get("fehler") === "1" ? {} : { start: LESEN })} kette={kette} tabStart={tab === "ziel" ? "ziele" : tab} zielStart={tab === "ziel" ? R.detail("tankkontrolle") : null} />
+  </div></main></div>,
+);
+const klick = (sel, filter) => { const el = [...document.querySelectorAll(sel)].find(filter || (() => true)); if (el) el.click(); return !!el; };
+const spaeter = (f, ms) => setTimeout(f, ms);
+if (tab === "ziele" && q.get("auf") === "1") spaeter(() => { klick('[data-anker="zwilling.regler.ablaeufe.ruhig"]'); klick('[data-kettenziel="bestaetigt"]'); }, 400);
+if (tab === "szenarien" && q.get("sim") === "1") spaeter(() => {
+  for (const p of ["fuhrpark", "kraftstoff"]) klick(`.zr-profil[data-profil="${p}"], .zrg-chip`, (b) => b.dataset.profil === p || b.textContent === { fuhrpark: "Fuhrpark", kraftstoff: "Kraftstoff" }[p]);
+  spaeter(() => klick('[data-geste="ersatz-simulieren"]'), 80);
+}, 300);
+if (tab === "szenarien" && q.get("ab") === "1") spaeter(() => { klick('[data-szenario="s1"] .zr-sz-buchstabe'); spaeter(() => klick('[data-szenario="s2"] .zr-sz-buchstabe'), 60); }, 300);
+if (tab === "ziel" && q.get("sim") === "1") spaeter(() => {
+  klick('[data-parameter="tankkontrolle#2"] .zr-variante, [data-parameter="tankkontrolle#2"] .zrg-chip', (b) => b.textContent.startsWith("5"));
+  spaeter(() => klick('[data-geste="simulieren"]'), 80);
+}, 300);

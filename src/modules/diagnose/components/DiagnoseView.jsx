@@ -75,6 +75,7 @@ import {
 // plus la marque de divergence décidée le 24.09) + le partage
 // technique / métier.
 import { diagnose, reparaturPlan } from "../../../lib/diagnose.js";
+import { fehlerKlartext } from "../../../lib/fehlerKlartext.js";   // Q9 (13.12) : l'original reste en console (letzteRohfehler)
 import { diagnoseDaten, syncFehlerAusJournal, kostenFuerDiagnose, rollenFuerDiagnose,
   referenzenFuerDiagnose, meldungenFuerDiagnose, gueltigeZieleFuerDiagnose, kontenLeseHinweis,
   aktionenFuerDiagnose, aktionenQuelleFuerDiagnose, divergenzFuerDiagnose } from "../sammler.js";
@@ -366,7 +367,7 @@ export default function DiagnoseView(props) {
     supabase.rpc("app_speicher_statistik").then(({ data, error }) => {
       if (!lebt) return;
       if (error) {
-        setServerSpeicher({ status: "fehler", daten: null, fehler: error.message || "Server nicht erreichbar" });
+        setServerSpeicher({ status: "fehler", daten: null, fehler: error.message ? fehlerKlartext(error.message) : "Server nicht erreichbar" });
         return;
       }
       setServerSpeicher({ status: "ok", daten: supabaseSpeicherStatistik(data), fehler: "" });

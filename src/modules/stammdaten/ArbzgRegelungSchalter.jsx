@@ -14,6 +14,7 @@
 // ============================================================
 import React, { useEffect, useState } from "react";
 import { tt } from "../../i18n.js"; import { karteLesen, umschalten } from "./arbzgRegelungQuellen.js";   // hf-rouge-stamm 20.11 : carte du démarrage au montage, relecture fraîche au clic
+import { fehlerKlartext } from "../../lib/fehlerKlartext.js";   // Q9 (13.12) : le refus du serveur, en phrase allemande
 
 export const ARBZG_REGELUNG_RPC = "arbzg_regelung_setzen";
 export const ARBZG_REGELUNG_TEXT = Object.freeze({
@@ -60,7 +61,7 @@ export default function ArbzgRegelungSchalter({ karte = karteLesen, lesen = stan
     if (busy || an === neu) return;
     setBusy(true); setFehler(""); setOk(false); setGeaendert(false);
     try { const r = await umschalten({ angezeigt: an, neu, lesen, setzen }); setAn(r.an); if (r.geaendert) setGeaendert(true); else { setOk(true); if (toast) toast(tt(ARBZG_REGELUNG_TEXT.gespeichert), "ok"); } }   // carte périmée : relue AVANT d'écrire ; changée ailleurs → affichée, rien d'écrit, nouveau clic
-    catch (e) { const m = (e && e.message) || String(e); setFehler(m); if (toast) toast(m, "err"); }
+    catch (e) { const m = fehlerKlartext((e && e.message) || String(e)); setFehler(m); if (toast) toast(m, "err"); }
     finally { setBusy(false); }
   };
   const gelesen = an != null;
