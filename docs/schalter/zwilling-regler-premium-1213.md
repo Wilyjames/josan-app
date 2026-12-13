@@ -25,6 +25,9 @@ sa mesure est celle de HF1 (`ketteBerechnen`, `kettePremium/wahrheit.js`), juste
   formulaire en boutons segmentés à côté (écran large) ; un bouton gelé dit pourquoi, en clair.
 - **Vergleich** (avec `zwilling:leitstand_voll_1213`) : A et B côte à côte, « Beide durchspielen », un verdict en une
   phrase, chaque mesure Heute | A | B avec l'écart et « besser ».
+- **Q6** (contre-audit, ch. 15 « Regler ») dans Glieder : le **Soll général** saisi comme objectif (carte « Gesamtziel » :
+  Ist bis le dernier maillon mesuré, Soll de la Leitung, atteignable ; la Leitung le pose → `zwilling_leitstand_soll_setzen`,
+  ziel « gesamt ») ; les **effets croisés calculés** sur les 4 dernières semaines mesurées (« +1 Pkt. hier bringt … »).
 - Selbstständigkeit reprend aussi l'échelle unique du Netz de fix2 (« Gilt: Stufe n · von der Leitung · Netz … »).
 - Chargement et échec du panneau : squelette et état d'échec premium.
 - Écrans : 2560 × 1080 (l'essentiel tient dans 1080 px), 1920 × 1080, 1440, 390 ; clair et sombre.
