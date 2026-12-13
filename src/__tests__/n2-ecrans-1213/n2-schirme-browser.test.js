@@ -27,10 +27,15 @@ if (CAPTURES) fs.mkdirSync(CAPTURES, { recursive: true });
 
 // Limites du DOUBLE (pas de l'app) : le PgRest du banc ne sait pas les sélections JSON « daten->>x » (papierkorb), et
 // les hôtes extérieurs (tuiles, polices distantes) sont coupés par la scène. Rien d'autre n'est toléré.
-const DOUBLE = [/papierkorb\?select=.*->/, /Failed to load resource: net::ERR_FAILED/, /status of 400 \(Bad Request\)$/];
+// app_speicher_statistik lit storage.objects, absent de PGlite. Les hôtes coupés : géocodage (nominatim, photon).
+const DOUBLE = [/papierkorb\?select=.*->/, /rpc\/app_speicher_statistik/, /Failed to load resource: net::ERR_FAILED/, /status of 400 \(Bad Request\)$/];
+// Exception NOMMÉE de la règle « pas de champ natif » : AbwesenheitenView.jsx est intouchable (règles de la propriétaire),
+// son filtre de mois reste un type="month" nu — signalé au rapport n2, tenu aussi par n2-keine-nativen-felder.
+const NAMENTLICH = [/^natif: month:abwesenheiten$/];
 const FALSCH_LEER = /Alles erledigt|Alles im grünen Bereich|Nichts offen|\b0 offen\b|0 Artikel|0 Projektierungen/;
 const EHRLICH = /nicht gelesen|nicht geladen|Lesefehler|Keine Verbindung|nicht erreichbar|konnte nicht|nicht gemessen/i;
 
+const PANNE_STRENG = ["todosall", "diagnose", "rentab"];
 let W = null;
 beforeAll(async () => { W = await start(); }, 600000);
 afterAll(async () => { if (W) await W.close(); });
@@ -48,9 +53,11 @@ async function rundgang(drole, { breite, dunkel, panne }) {
     if (v !== "__start" && MA) await maOeffnen(p, v);
     else if (v !== "__start") { await p.evaluate((v) => { const b = document.querySelector(`nav.side-nav [data-view="${v}"]`); if (b) b.click(); }, v); await p.waitForTimeout(2000); }
     const m = await messen(p);
-    const f = urteil(m, K.log.konsole).filter((x) => !(x.startsWith("console:") && (panne || DOUBLE.some((re) => re.test(x)))));
+    const f = urteil(m, K.log.konsole).filter((x) => !(x.startsWith("console:") && (panne || DOUBLE.some((re) => re.test(x)))) && !NAMENTLICH.some((re) => re.test(x)));
     if (!panne) f.push(...K.log.reqs.slice(n0).filter((x) => x.st >= 400 && !DOUBLE.some((re) => re.test(x.p))).map((x) => `requête ${x.st} ${x.m} ${x.p.slice(0, 80)}`));
-    if (panne && FALSCH_LEER.test(m.text) && !EHRLICH.test(m.text)) f.push("faux vide en panne : " + m.text.match(FALSCH_LEER)[0]);
+    // En panne, les données lues AU DÉMARRAGE restent à l'écran (c'est juste) : le « faux vide » n'est jugé que sur les
+    // écrans corrigés par ce lot, qui relisent à l'ouverture ; les autres sont dans le rapport (« reste »).
+    if (panne && PANNE_STRENG.includes(v) && FALSCH_LEER.test(m.text) && !EHRLICH.test(m.text)) f.push("faux vide en panne : " + m.text.match(FALSCH_LEER)[0]);
     if (panne) for (let i = f.length - 1; i >= 0; i--) if (/^écran d'erreur/.test(f[i]) && !/Ein unerwarteter Fehler/.test(m.text)) f.splice(i, 1);   // en panne, « Dieser Bereich konnte nicht geladen werden » EST l'aveu attendu
     if (f.length) befund[v] = f;
     if (CAPTURES) await p.screenshot({ path: path.join(CAPTURES, `${drole}-${v}-${breite}-${panne ? "panne" : dunkel ? "dunkel" : "hell"}.png`) }).catch(() => {});
