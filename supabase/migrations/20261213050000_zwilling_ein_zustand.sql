@@ -383,7 +383,9 @@ begin
     end loop;
   end if;
   -- b) Krankmeldung : une demande « krank » encore ouverte (seulement la période ; protégée : ses seuls profils la voient)
-  if to_regclass('public.antraege_kv_eintraege') is not null then
+  --    Z1 (13.12, décision prudente) : NON recopié — l'existence d'un arrêt maladie est une donnée de santé ; la propriétaire a
+  --    refusé rechte:gesundheit_lesen_katalog_1122. Reste réservé à son écran d'origine tant qu'elle n'a pas décidé autrement.
+  if false and to_regclass('public.antraege_kv_eintraege') is not null then
     select v_e || coalesce(jsonb_agg(jsonb_build_object(
              'art', 'krankmeldung', 'oa', 'person', 'ref', md5(a.quelle || '|' || a.teil || '|' || a.eintrag_id),
              'titel', 'Ausfall gemeldet' || case when coalesce(a.daten ->> 'von', '') ~ '^\d{4}-\d{2}-\d{2}' then
@@ -396,7 +398,8 @@ begin
      where a.typ = 'krank' and coalesce(a.status, 'offen') in ('offen', 'eingereicht');
   end if;
   -- c) Arbeitsunfall : gemeldet, ni traité ni archivé (seulement la date)
-  if to_regclass('public.arbeitsunfaelle') is not null then
+  --    Z1 (13.12, décision prudente) : NON recopié — la table des accidents n'est lue que par son déclarant ; idem santé.
+  if false and to_regclass('public.arbeitsunfaelle') is not null then
     select v_e || coalesce(jsonb_agg(jsonb_build_object(
              'art', 'arbeitsunfall', 'oa', 'person', 'ref', md5(u.id::text),
              'titel', 'Arbeitsunfall gemeldet · ' || to_char(u.unfall_am at time zone 'Europe/Berlin', 'DD.MM.YYYY'),

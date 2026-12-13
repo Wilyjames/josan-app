@@ -85,30 +85,23 @@ describe("③ événements miroités", () => {
     await H.ketten([AUFTRAG("erledigt")]);
     expect((await lesen(H, "projektmanager")).fakten.some((x) => x.id === id)).toBe(false);
   });
-  it("Krankmeldung : la période seule, protégée ; fermée quand la demande est réglée", async () => {
+  // Z1 (13.12, décision prudente) : arrêt maladie et accident du travail sont des données de santé ; la propriétaire a refusé
+  // rechte:gesundheit_lesen_katalog_1122. Ils ne sont PAS recopiés dans la file : aucun profil ne les y voit, rien n'y est écrit.
+  it("Krankmeldung : jamais recopiée dans la file (santé), pour aucun profil", async () => {
     const H = helfer(W);
     const daten = { id: "k-1", typ: "krank", status: "eingereicht", name: NAME, maId: "ma-x", von: "2026-12-14", bis: "2026-12-16", grund: "erfunden" };
     await H.q("insert into public.antraege_kv_eintraege (quelle, teil, eintrag_id, daten) values ('state:antraege', '', 'k-1', $1)", [J(daten)]);
     const id = `ereignis:krankmeldung:person:${md5("state:antraege||k-1")}`;
-    const f = (await lesen(H, "lohn")).fakten.find((x) => x.id === id);
-    expect(f).toMatchObject({ titel: "Ausfall gemeldet · 14.12.–16.12.", schwere: "rot", frist: "2026-12-14" });
-    expect(J(await H.q("select * from public.zwilling_fakten where id = $1", [id]))).not.toMatch(/erfunden|ma-x/);
-    expect((await lesen(H, "projektmanager")).fakten.some((x) => x.id === id)).toBe(false);
-    await H.q("update public.antraege_kv_eintraege set daten = daten || '{\"status\":\"bestaetigt\"}' where eintrag_id = 'k-1'");
-    expect((await lesen(H, "lohn")).fakten.some((x) => x.id === id)).toBe(false);
+    for (const p of ["lohn", "einsatzleiter", "chefin"]) expect((await lesen(H, p)).fakten.some((x) => x.id === id)).toBe(false);
+    expect((await H.q("select count(*)::int n from public.zwilling_fakten where id = $1", [id]))[0].n).toBe(0);
   });
-  it("Arbeitsunfall : la date seule ; fermé à la main, il ne se rouvre pas", async () => {
+  it("Arbeitsunfall : jamais recopié dans la file (santé), pour aucun profil", async () => {
     const H = helfer(W);
     const uid = crypto.randomUUID();
     await H.q(`insert into public.arbeitsunfaelle (id, profil, ma_id, ma_name, unfall_am, baustelle, hergang, koerperteil, erste_hilfe, arbeitsunfaehig)
       values ($1, $2, 'ma-x', $3, '2026-12-12T09:00:00Z', 'Ort (erfunden)', 'erfunden', 'erfunden', true, false)`, [uid, sub("ma"), NAME]);
     const id = `ereignis:arbeitsunfall:person:${md5(uid)}`;
-    expect((await lesen(H, "qm")).fakten.find((x) => x.id === id)).toMatchObject({ titel: "Arbeitsunfall gemeldet · 12.12.2026", schwere: "rot" });
-    expect(J(await H.q("select * from public.zwilling_fakten where id = $1", [id]))).not.toMatch(/erfunden|ma-x/);
-    expect(await H.als("qm", "select public.zwilling_fakt_schliessen($1) r", [id])).toMatchObject({ offen: false });
-    expect((await lesen(H, "qm")).fakten.some((x) => x.id === id)).toBe(false);   // traité : reste fermé
-    await H.q("update public.arbeitsunfaelle set bearbeitet_am = now() where id = $1", [uid]);
-    await lesen(H, "qm");
-    expect((await H.q("select offen from public.zwilling_fakten where id = $1", [id]))[0].offen).toBe(false);
+    for (const p of ["qm", "chefin", "verwaltung"]) expect((await lesen(H, p)).fakten.some((x) => x.id === id)).toBe(false);
+    expect((await H.q("select count(*)::int n from public.zwilling_fakten where id = $1", [id]))[0].n).toBe(0);
   });
 });
