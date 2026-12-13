@@ -51,7 +51,13 @@ const EREIGNIS = (art, ref) => `select public.zwilling_ereignis_melden('planaend
 /** Le corps d'une fonction (de « create or replace function public.<nom>( » à « $$; »). */
 const koerper = (sql, name) => { const i = sql.indexOf(`create or replace function public.${name}(`); return sql.slice(i, sql.indexOf("\n$$;", i) + 4); };
 
-beforeAll(async () => { W = await weltAufbauen(); }, 600000);
+beforeAll(async () => {
+  W = await weltAufbauen();
+  // 20261213730700 (correctif N4) pose le corps de N3 661000, qui appelle n3_ereignis_start. Sur une branche sans 661000,
+  // une doublure neutre (rend null, comme la clé N3 AUS) ; sur l'arbre fusionné, la vraie fonction reste.
+  if (!(await W.query("select to_regprocedure('public.n3_ereignis_start(text)') is not null as da")).rows[0].da)
+    await W.exec("create function public.n3_ereignis_start(p_fakt_id text) returns jsonb language sql as $$ select null::jsonb $$");
+}, 600000);
 afterAll(async () => { if (W) await W.close(); });
 
 describe("① le fichier", () => {
@@ -74,7 +80,8 @@ describe("① le fichier", () => {
     // aucune migration plus récente ne redéfinit l'une des deux portes (sinon : partir de celle-là)
     const dir = path.join(process.cwd(), "supabase", "migrations");
     const spaeter = fs.readdirSync(dir).filter((f) => f > "20261213730000_n4_zwilling_objekt_material.sql").filter((f) => /function public\.zwilling_(fakten|ereignis)_melden\(/.test(fs.readFileSync(path.join(dir, f), "utf8")));
-    expect(spaeter).toEqual([]);
+    // 20261213730700 : le correctif N4 (corps de N3 661000 + la même clause), prouvé par material-objekt-730700-pglite
+    expect(spaeter).toEqual(["20261213730700_n4_zwilling_ereignis_n3_material.sql"]);
   });
 });
 
