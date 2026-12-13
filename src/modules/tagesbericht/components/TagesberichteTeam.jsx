@@ -85,7 +85,7 @@ import HeuteKarte, { heuteListe, ersterUngelesen, naechsterNach } from "./HeuteK
 // Z1 HOTFIX 4 (13.12) : « Digitaler Zwilling » ULTRA PREMIUM, clé zwilling:digzw_premium_1213 (AUS : l'écran d'hier, aucun nœud ni requête de plus)
 import { digzwPremiumAn } from "../../zwillingRegler/premium/schalter.js";
 import { ZwRuhig } from "../../zwillingRegler/premium/Lage.jsx";
-import { LageAus, UebersichtLage, StammLage } from "./DigZwLage.jsx";
+import UebersichtLage, { LageAus, StammLage } from "./DigZwLage.jsx";
 import { useCockpitBefund } from "../digzwBefund.js";
 import { kalenderLage, berichteLage, standLage, auftraegeLage, vertretungLage, zieleLage, lernenLage, ablaufLage } from "../digzwLage.js";
 import { cockpitDaten } from "./TeamCockpit.jsx";
