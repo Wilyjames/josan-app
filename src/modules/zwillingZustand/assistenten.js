@@ -220,6 +220,30 @@ export function unterkunftKonstate(befunde) {
   });
 }
 
+// ---- Unterkunft · Leerstand (Z1-HF4 13.12, audit A l. 189, clé zwilling:objekt_unterkunft_1213) ------------------
+/** `funde` = leerstandGlocken(...).funde (UnterkunftWaechter) : un constat par maison louée vide ou sous-occupée, relié à
+ *  l'OBJET logement (objekt_art « unterkunft », référence hachée de l'id de la maison — jamais un nom de personne).
+ *  Aucun montant ne part (le coût reste dans le module) ; pas d'heures (une maison vide ne porte aucune Schicht).
+ *  Clé AUS : null — rien ne part, l'assistant reste celui d'hier. */
+export const OBJEKT_UNTERKUNFT_SCHALTER = "zwilling:objekt_unterkunft_1213";
+export function objektUnterkunftAn() {
+  try { return schalterAn(OBJEKT_UNTERKUNFT_SCHALTER) === true; } catch { return false; }
+}
+export function leerstandKonstate(funde, heute = null) {
+  if (!objektUnterkunftAn() || !Array.isArray(funde)) return null;
+  return funde.filter((f) => f && f.unterkunftId && (f.typ === "leer" || f.typ === "unterbelegt")).map((f) => {
+    const ref = kurzHash(`unterkunft:${f.unterkunftId}`);
+    const leer = f.typ === "leer";
+    return {
+      id: `unterkunft:${ref}`, regel: "unterkunft_leerstand", objekt_art: "unterkunft", objekt_ref: ref, katalog_id: "1e559adf53",
+      titel: `Leerstand · ${kurz(f.name || "Haus")} · ${leer ? "ohne Belegung" : "kaum belegt"}`,
+      frist: heute ? plusTage(heute, SINN_FRIST_TAGE) : null, schwere: leer ? "orange" : "info", inhaber: ["verwaltung", "unterkunft"],
+      daten: { text: "Haus gemietet, Belegung leer oder gering", stand: leer ? "leer" : "unterbelegt",
+        ...(leer ? {} : { anzahl: Number(f.leerePlaetze) || 0 }), stunden: 0 },
+    };
+  });
+}
+
 // ---- Material (Nachbestell-Radar) -----------------------------------------------------------------------------------
 /** `liste` = [{ id, name, mindest, verfuegbar }] : les articles que le radar voit sous le Mindestbestand.
  *  Les heures ne sont pas comptées (le radar ne relie pas un article aux Schichten) : absentes, jamais inventées. */
