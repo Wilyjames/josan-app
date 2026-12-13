@@ -63,7 +63,8 @@ export const SCHICHTEN = Object.freeze([
   { wer: "GESPRAECH2", doc: "GESPRAECH2-APP-PATCH.md", de: "de GESPRAECH2", feld: "gespraech2", extrait: true },   // M9 C24-2 (30.11) : l.403 (import), 13540 (ligne du décideur) — Verschieben/Absagen du Gesprächstermin sous antraege:gespraech_termin_2_1201
   { wer: "MOBILB", doc: "MOBILB-APP-PATCH.md", de: "de MOBILB", feld: "mobilb", extrait: true },   // MOBIL-B (30.11) : iPhone/Android — hôtes (fichiers, icônes du plan), ZahlFeld, aria-label ; aucune ligne de la carte du plan
   { wer: "MEINZWILLING", doc: "MEINZWILLING-APP-PATCH.md", de: "de MEINZWILLING", feld: "meinzwilling", extrait: true },
-  { wer: "RECHNUNGNR", doc: "RECHNUNGNR-APP-PATCH.md", de: "de RECHNUNGNR", feld: "rechnungnr", extrait: true },   // M10-L (06.12, mission 21 pt 4, oui de principe M3 06:00Z) : l.17071, 17347, 17353 — après MEINZWILLING (lignes disjointes)   // Mein digitaler Zwilling (05.12, arbitrage M3 13:20Z) : l.719, 6129 — après MOBILB (lignes disjointes)
+  { wer: "RECHNUNGNR", doc: "RECHNUNGNR-APP-PATCH.md", de: "de RECHNUNGNR", feld: "rechnungnr", extrait: true },
+  { wer: "Z1MODULBAND", doc: "Z1MODULBAND-APP-PATCH.md", de: "de Z1MODULBAND", feld: "z1modulband", extrait: true },   // Z1 étape 5 (13.12) : l.80 (import), 5683 (bande Zwilling sous ZentraleBand) — clé zwilling:modul_band_1213   // M10-L (06.12, mission 21 pt 4, oui de principe M3 06:00Z) : l.17071, 17347, 17353 — après MEINZWILLING (lignes disjointes)   // Mein digitaler Zwilling (05.12, arbitrage M3 13:20Z) : l.719, 6129 — après MOBILB (lignes disjointes)
 ]);
 /** Les lignes que chaque patch nomme, par fichier (la forme des docs, épinglée). */
 export const GENANNT = Object.freeze({
@@ -81,7 +82,8 @@ export const GENANNT = Object.freeze({
   GESPRAECH2: { app: [403, 13540], entete: [], gate: [] },   // M9 C24-2 (30.11) : après G2MSGS (lignes disjointes)
   MOBILB: { app: [110, 3154, 15314, 15690, 17001, 17588, 17626, 22062], entete: [], gate: [] },   // MOBIL-B (30.11) : après GESPRAECH2 (lignes disjointes)
   MEINZWILLING: { app: [719, 6129], entete: [], gate: [] },
-  RECHNUNGNR: { app: [17071, 17347, 17353], entete: [], gate: [] },   // M10-L (06.12) : après MEINZWILLING (lignes disjointes)   // Mein digitaler Zwilling (05.12) : après MOBILB (lignes disjointes)
+  RECHNUNGNR: { app: [17071, 17347, 17353], entete: [], gate: [] },
+  Z1MODULBAND: { app: [80, 5683], entete: [], gate: [] },   // Z1 étape 5 (13.12) : après RECHNUNGNR   // M10-L (06.12) : après MEINZWILLING (lignes disjointes)   // Mein digitaler Zwilling (05.12) : après MOBILB (lignes disjointes)
 });
 
 /** awk 'END{print NR}' : une dernière ligne sans saut compte aussi. */
