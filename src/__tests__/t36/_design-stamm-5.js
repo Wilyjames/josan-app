@@ -32,6 +32,8 @@ export const DESIGN_STAMM_5_TEXT = [
   // hf-lenteur-2-7 (19.11) : l'annonce de la fiche neuve se fait au seul appel de neueFicheZeigen (même ordre, même effet), pour
   // laisser intacte la ligne de neueFicheZeigen que NOMS-4 ramène.
   { neu: 'stammMaZeileSofort(m.id);neueFicheZeigen(m.id);};', alt: 'neueFicheZeigen(m.id);};', anzahl: 1 },
+  // Z1 audit-fix 13.12 (audit B HAUT 2) : la trace « mitarbeiter_entfernt » n'emporte plus le Stundenlohn ; la ligne, et seulement elle, ramenée ici (aucun DOM).
+  { neu: '/* Z1 audit-fix 13.12 (audit B HAUT 2) : plus de stundenlohn dans la trace — le journal n\'emporte pas de donnée de paie */}}).catch(()=>{});', alt: 'stundenlohn:(m&&m.id&&sd.loehne&&sd.loehne[m.id])?sd.loehne[m.id].std??null:null}}).catch(()=>{});', anzahl: 1 },
   // L8 v2 (30.11.2026, C50) : lohn:austritt_glocke_1130 (AUS) — l'Austritt prévient la paie (stammdaten/austrittLohnGlocke.js) ;
   // les deux lignes ajoutées après la trace « mitarbeiter_entfernt », et seulement elles, retirées ici.
   { neu: 'null:null}}).catch(()=>{});\n      // L8 v2 (30.11, C50) : sous lohn:austritt_glocke_1130 (AUS), la Lohnbuchhaltung apprend l\'Austritt (jour, mois, alerte mois clos) — austrittLohnGlocke.js\n      if(m&&m.id)austrittLohnMelden({maId:m.id,name:m.name||null,datum:stichtag}).catch(e=>console.warn("[stamm] Austritt-Glocke Lohn",e));\n', alt: 'null:null}}).catch(()=>{});\n', anzahl: 1 },

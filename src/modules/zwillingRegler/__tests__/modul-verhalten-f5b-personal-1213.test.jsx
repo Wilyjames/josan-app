@@ -34,7 +34,7 @@ function aufBestehenderZeile(datei, stueck) {
   const l = t.split("\n").find((x) => x.includes(stueck));
   expect(l.replace(stueck, "").replace(/\/\*[^*]*\*\//g, "").trim().length, `${datei} : ligne neuve ?`).toBeGreaterThan(5);
 }
-const basisZeilen = (f) => execFileSync("git", ["show", `4d17486fcb:${f}`], { encoding: "utf8", maxBuffer: 1 << 26 }).split("\n").length;
+const basisZeilen = (f) => execFileSync("git", ["show", `a0b5dde6bc:${f}`], { encoding: "utf8", maxBuffer: 1 << 26 }).split("\n").length;
 const VB = "src/modules/verwaltung/components/VerwaltungBereich.jsx";
 const SD = "src/modules/stammdaten/StammdatenSchirm.jsx";
 function mitClient(el) {

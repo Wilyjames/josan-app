@@ -42,7 +42,7 @@ function aufBestehenderZeile(datei, stueck) {
   expect(l.replace(stueck, "").replace(/\/\*[^*]*\*\//g, "").trim().length, `${datei} : ligne neuve ?`).toBeGreaterThan(5);
 }
 const SCHALTER = "zwilling:modul_verhalten_1213";
-const BASIS = "4d17486fcb";
+const BASIS = "a0b5dde6bc";
 const basisZeilen = (f) => execSync(`git show ${BASIS}:${f}`, { encoding: "utf8", maxBuffer: 1 << 26 }).split("\n").length;
 const zeilenGleich = (f) => expect(lies(f).split("\n").length, f).toBe(basisZeilen(f));
 const JETZT = Date.parse("2026-12-13T16:30:00Z");

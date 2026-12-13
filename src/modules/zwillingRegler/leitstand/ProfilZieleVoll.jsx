@@ -1,0 +1,193 @@
+// ============================================================
+//  Z1 · CORRECTIONS APRÈS L'AUDIT (13.12.2026) — « MEIN REGELKREIS » COMPLET (clé zwilling:leitstand_voll_1213 ; concept
+//  ch. 11 et 15). À la place de « Mein Regelkreis » d'hier (etape4/ProfilRegelkreis.jsx, intact) quand la clé est allumée :
+//   · chaque objectif avec son SEUIL (du concept ou réglé par la Leitung) : les cas « im Takt » ne sont pas un écart ;
+//   · un objectif sans source dit pourquoi ; une règle que le catalogue ne donne plus se dit « nicht gemessen » ;
+//   · le POIDS du profil dans la boucle générale ; les heures depuis le plan (sinon « geschätzt ») ;
+//   · trois actions au plus, triées par heures ; les leviers du ch. 11 avec leur ligne du catalogue.
+//  « Alles erledigt » seulement si chaque objectif est mesuré et atteint.
+// ============================================================
+import { useMemo } from "react";
+import { tt } from "../../../i18n.js";
+import { DROLE_LABEL } from "../../../lib/roles.js";
+import { gliedText } from "../etape4/profilRegelkreis.js";
+import { REGEL_ANKER } from "../anker.js";
+import { verteilungStand, katalogProfileFuerRegel, katalogGibt } from "../stand.js";
+import { profilZieleVoll } from "./ziele.js";
+import { ketteVoll, sollJeGliederVoll, anteileAusHistorie, profilSollAusGesamt } from "./kette.js";
+import { bedingungenMessen } from "../stundenKette.js";
+import { dayDate, isoDay } from "../../../lib/dates.js";
+import { montagVon } from "./ausnahmen.js";
+import { leitstandPorten, useLeitstandDaten } from "./laden.js";
+import { leitstandAn } from "./schalter.js";
+import { premiumUeberallAn } from "../premium/schalter.js"; import ProfilZieleVollPremium from "../premium/ProfilZieleVollPremium.jsx";   // Z1 D1 (13.12)
+
+const STAND = Object.freeze({
+  erreicht: { text: "erreicht", ton: "ok" }, abweichung: { text: "Abweichung", ton: "gefahr" },
+  nicht_gemessen: { text: "nicht gemessen", ton: "warn" }, nicht_messbar: { text: "noch nicht messbar", ton: "neutral" },
+});
+const h = (x) => `${Number(x).toLocaleString("de-DE", { maximumFractionDigits: 1 })} h`;
+const EINHEIT = { werktage: "Werktage", tage: "Tage", stunden: "Std." };
+const EINHEIT_1 = { werktage: "Werktag", tage: "Tag", stunden: "Std." };
+const einh = (s) => tt((Number(s.wert) === 1 ? EINHEIT_1 : EINHEIT)[s.einheit] || s.einheit);
+const schwelleText = (s) => {
+  if (!s) return null;
+  if (s.art === "vor_woche") return `${s.wert} ${einh(s)} ${tt("vor Wochenbeginn")}`;
+  if (s.art === "wochenende") return tt("bis Wochenende");
+  if (s.art === "nach_woche") return `${s.wert} ${einh(s)} ${tt("nach der Woche")}`;
+  return `${tt("nach")} ${s.wert} ${einh(s)}`;
+};
+
+const CSS = `
+.zpv.tb-modul[data-design]{max-width:none;margin:0 0 var(--tbd-s5);padding:0;width:auto;display:block}
+.zpv *{box-sizing:border-box}
+.zpv-karte{display:flex;flex-direction:column;gap:var(--tbd-s4);padding:var(--tbd-s5);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-xl);background:var(--tbd-card);box-shadow:var(--tbd-schatten);min-width:0;container-type:inline-size;container-name:zpv}
+.zpv-kopf{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:var(--tbd-s3) var(--tbd-s5);min-width:0}
+.zpv-kopf>div{min-width:0;flex:1 1 16rem}
+.zpv-ueber{margin:0;font-size:var(--tbd-t-xs);font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--tbd-gold-tief)}
+.zpv h2{margin:2px 0 0;font-size:var(--tbd-t-xl);font-weight:700;letter-spacing:-.01em;color:var(--tbd-ink);overflow-wrap:anywhere}
+.zpv-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:var(--tbd-s2)}
+.zpv-chip{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:3px 10px;border-radius:999px;background:var(--tbd-gold-blass);color:var(--tbd-gold-tief);font-size:var(--tbd-t-xs);font-weight:650;overflow-wrap:anywhere}
+.zpv-chip[data-ton=info]{background:var(--tbd-info-fl);color:var(--tbd-info)}
+.zpv-last{display:flex;flex-direction:column;align-items:flex-end;gap:2px;min-width:0}
+.zpv-last strong{font-size:var(--tbd-t-xxl);font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--tbd-ink)}
+.zpv-last strong[data-ton=gefahr]{color:var(--tbd-gefahr)}
+.zpv-last span{font-size:var(--tbd-t-xs);color:var(--tbd-muted);text-align:right}
+@container zpv (max-width:520px){.zpv-last{align-items:flex-start}.zpv-last span{text-align:left}}
+.zpv-raster{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--tbd-s4);min-width:0}
+@container zpv (min-width:860px){.zpv-raster{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+.zpv-block{display:flex;flex-direction:column;gap:var(--tbd-s2);min-width:0}
+.zpv-block>h3{margin:0;font-size:var(--tbd-t-sm);font-weight:650;color:var(--tbd-body)}
+.zpv-liste{display:flex;flex-direction:column;margin:0;padding:0;list-style:none;border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-l);background:var(--tbd-bg);min-width:0}
+.zpv-liste>li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px var(--tbd-s3);padding:var(--tbd-s3) var(--tbd-s4);border-top:1px solid var(--tbd-line-weich);font-size:var(--tbd-t-sm);color:var(--tbd-ink);min-width:0}
+.zpv-liste>li:first-child{border-top:0}
+.zpv-liste>li>span:first-child{overflow-wrap:anywhere;line-height:1.4}
+.zpv-liste small{grid-column:1/-1;font-size:var(--fs-xs);line-height:1.35;color:var(--tbd-muted);overflow-wrap:anywhere}
+.zpv-stand{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:2px 9px;border-radius:999px;font-size:var(--tbd-t-xs);font-weight:650;border:1px solid transparent}
+.zpv-stand::before{content:"";width:7px;height:7px;border-radius:999px;background:currentColor}
+.zpv-stand[data-ton=ok]{background:var(--tbd-ok-fl);color:var(--tbd-ok)}.zpv-stand[data-ton=gefahr]{background:var(--tbd-gefahr-fl);color:var(--tbd-gefahr)}
+.zpv-stand[data-ton=warn]{background:var(--tbd-warn-fl);color:var(--tbd-warn)}.zpv-stand[data-ton=neutral]{border-color:var(--tbd-line);color:var(--tbd-muted)}
+.zpv-aktion{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:var(--tbd-s3);width:100%;min-height:52px;padding:var(--tbd-s3) var(--tbd-s4);border:0;background:transparent;color:var(--tbd-ink);font:inherit;font-size:var(--tbd-t-sm);text-align:left;cursor:pointer;border-radius:var(--tbd-r-l)}
+.zpv-aktion:hover:not(:disabled){background:color-mix(in oklab,var(--tbd-gold) 8%,transparent)}
+.zpv-aktion:focus-visible{outline:2px solid var(--tbd-ring,var(--tbd-gold));outline-offset:-2px}
+.zpv-aktion:disabled{cursor:default}
+.zpv-liste>li.zpv-ak{display:block;padding:0}
+.zpv-nr{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:999px;background:var(--tbd-ink);color:var(--tbd-card);font-size:var(--tbd-t-xs);font-weight:700}
+.zpv-aktion b{font-weight:650;overflow-wrap:anywhere;line-height:1.4}
+.zpv-frei{white-space:nowrap;font-size:var(--tbd-t-xs);font-weight:650;color:var(--tbd-ok);font-variant-numeric:tabular-nums}.zpv-frei[data-art=faelle]{color:var(--tbd-muted)}
+.zpv-ruhe{display:flex;align-items:center;gap:var(--tbd-s3);padding:var(--tbd-s4);border-radius:var(--tbd-r-l);background:var(--tbd-ok-fl);color:var(--tbd-ok);font-size:var(--tbd-t-sm);font-weight:600}
+.zpv-hinweis{margin:0;font-size:var(--tbd-t-xs);color:var(--tbd-muted)}
+.zpv-hebel{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.zpv-hebel li{display:inline-flex;align-items:center;gap:6px;max-width:100%;min-height:30px;padding:4px 12px;border:1px solid var(--tbd-line-weich);border-radius:999px;background:var(--tbd-bg);font-size:var(--tbd-t-sm);color:var(--tbd-body);overflow-wrap:anywhere}
+.zpv-hebel li[data-ohne]{border-style:dashed;color:var(--tbd-muted)}
+@media(max-width:640px){.zpv-karte{padding:var(--tbd-s4)}.zpv-last strong{font-size:var(--tbd-t-xl)}}
+@media(pointer:coarse){.zpv-aktion{min-height:var(--tap,48px)}}
+`;
+
+/** La vue pure. `r` : profilZieleVoll(...). */
+export function ProfilZieleVollAnsicht({ drole, r, onGehZu = null, porten = null }) {
+  if (!r) return null;
+  const P = porten || null;
+  const offen = r.ziele.filter((x) => x.stand === "abweichung").length;
+  const geh = (a, i) => (onGehZu && a.aktion && a.aktion.view ? () => {
+    const anker = REGEL_ANKER[a.regel];
+    if (P && anker && a.id != null && i === 0) { try { P.autonomieMelden(anker.id, String(a.id), "ausgefuehrt"); } catch { /* la mesure n'empêche jamais le geste */ } }
+    onGehZu({ view: a.aktion.view, anker: a.aktion.anker || null });
+  } : undefined);
+  if (premiumUeberallAn()) return <ProfilZieleVollPremium drole={drole} r={r} geh={geh} meta={(x) => [x.schwelle ? `${tt("Frist")}: ${schwelleText(x.schwelle)}${x.schwelle.quelle === "leitung" ? ` (${tt("von der Leitung")})` : ""}` : "", x.imTakt ? `${x.imTakt} ${tt("im Takt")}` : "", x.unbekannt ? `${x.unbekannt} ${tt("ohne Datum")}` : "", x.grund ? tt(x.grund) : ""].filter(Boolean).join(" · ")} />;   // Z1 D1 : zwilling:premium_ueberall_1213 — AUS : la suite, d'hier
+  return (
+    <div className="tb-modul zpv" data-design="ja" data-anker="zwilling.regelkreis" data-voll="" data-profil={drole}>
+      <style>{CSS}</style>
+      <section className="zpv-karte" aria-labelledby="zpv-titel">
+        <header className="zpv-kopf">
+          <div>
+            <p className="zpv-ueber">{tt("Mein Regelkreis")} · {tt(DROLE_LABEL[drole] || drole)}</p>
+            <h2 id="zpv-titel">{tt(r.rolle)}</h2>
+            <span className="zpv-chips">
+              <span className="zpv-chip">{tt(gliedText(r))}</span>
+              {r.gewicht && r.gewicht.gewicht > 0 ? <span className="zpv-chip" data-ton="info" data-anker="zwilling.regelkreis.gewicht">{tt("Gewicht im Gesamtziel")}: {Math.round(r.gewicht.gewicht * 100)} %</span> : null}
+              {r.gewicht && r.gewicht.soll_h > 0 ? <span className="zpv-chip" data-ton="info">{tt("Soll aus dem Gesamtziel")}: {h(r.gewicht.soll_h)}</span> : null}
+            </span>
+          </div>
+          <div className="zpv-last" data-anker="zwilling.regelkreis.last">
+            {!r.gelesen ? <><strong>—</strong><span>{tt("noch nicht gemessen")}</span></>
+              : r.stunden == null && !offen ? <><strong>0 h</strong><span>{tt("nichts überfällig")}</span></>
+              : r.stunden != null ? <><strong data-ton={r.stunden > 0 ? "gefahr" : undefined}>{r.stundenArt === "geschaetzt" ? "≈ " : ""}{h(r.stunden)}</strong><span>{tt("überfällig an deinem Glied")}{r.stundenArt === "plan" ? ` · ${tt("aus dem Plan")}` : r.stundenArt === "geschaetzt" ? ` · ${tt("geschätzt")}` : ""}</span></>
+                : <><strong>{offen}</strong><span>{tt(offen === 1 ? "Ziel mit Abweichung" : "Ziele mit Abweichung")}</span></>}
+          </div>
+        </header>
+        <div className="zpv-raster">
+          <section className="zpv-block" aria-label={tt("Meine Ziele")}>
+            <h3>{tt("Meine Ziele")}{offen ? ` · ${offen} ${tt(offen === 1 ? "Abweichung" : "Abweichungen")}` : ""}</h3>
+            <ul className="zpv-liste">
+              {r.ziele.map((x) => (
+                <li key={x.id} data-ziel={x.id} data-stand={x.stand}>
+                  <span>{tt(x.text)}</span>
+                  <span className="zpv-stand" data-ton={STAND[x.stand].ton}>
+                    {x.stand === "abweichung" ? (x.stunden != null ? `${x.stundenArt === "geschaetzt" ? "≈ " : ""}${h(x.stunden)}` : `${x.spaet} ${tt(x.spaet === 1 ? "Fall" : "Fälle")}`) : tt(STAND[x.stand].text)}
+                  </span>
+                  {x.schwelle || x.imTakt || x.grund || x.unbekannt ? (
+                    <small>
+                      {x.schwelle ? `${tt("Frist")}: ${schwelleText(x.schwelle)}${x.schwelle.quelle === "leitung" ? ` (${tt("von der Leitung")})` : ""}` : ""}
+                      {x.imTakt ? `${x.schwelle ? " · " : ""}${x.imTakt} ${tt("im Takt")}` : ""}
+                      {x.unbekannt ? ` · ${x.unbekannt} ${tt("ohne Datum")}` : ""}
+                      {x.grund ? `${x.schwelle || x.imTakt ? " · " : ""}${tt(x.grund)}` : ""}
+                    </small>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
+          </section>
+          <section className="zpv-block" aria-label={tt("Jetzt zuerst")}>
+            <h3>{tt("Jetzt zuerst")} · {tt("nach freigegebenen Stunden")}</h3>
+            {r.aktionen.length ? (
+              <ol className="zpv-liste">
+                {r.aktionen.map((a, i) => (
+                  <li key={a.id} className="zpv-ak">
+                    <button type="button" className="zpv-aktion" data-geste="regelkreis-aktion" data-regel={a.regel} onClick={geh(a, i)} disabled={!geh(a, i)} title={!geh(a, i) ? tt("Für diesen Schritt gibt es kein Ziel-Fenster in deinem Menü.") : undefined}>
+                      <span className="zpv-nr">{i + 1}</span>
+                      <b>{tt(a.text)}{a.anzahl > 1 ? ` (${a.anzahl})` : ""}</b>
+                      {a.stunden != null ? <span className="zpv-frei">{a.stundenArt === "geschaetzt" ? "≈ " : ""}{h(a.stunden)} {tt("frei")}</span> : <span className="zpv-frei" data-art="faelle">{a.anzahl} {tt(a.anzahl === 1 ? "Fall" : "Fälle")}</span>}
+                    </button>
+                  </li>
+                ))}
+              </ol>
+            ) : r.alleWahr ? (
+              <p className="zpv-ruhe" data-anker="zwilling.regelkreis.ruhe" role="status">{tt("Alles erledigt — dein Glied hält.")}</p>
+            ) : (
+              <p className="zpv-hinweis" role="status">{tt(r.gelesen ? "Keine Aktion offen. Einige Ziele sind noch nicht gemessen." : "Deine Liste wird gelesen …")}</p>
+            )}
+            <h3>{tt("Deine Hebel")}</h3>
+            <ul className="zpv-hebel" data-anker="zwilling.regelkreis.hebel">
+              {r.hebel.map((x) => <li key={x.text} data-katalog={x.katalog || ""} {...(x.katalog ? {} : { "data-ohne": "" })} title={x.katalog ? `${tt("Katalog")} ${x.katalog}` : tt("Im Katalog ohne eigene Zeile")}>{tt(x.text)}</li>)}
+            </ul>
+          </section>
+        </div>
+        {r.stundenArt === "geschaetzt" ? <p className="zpv-hinweis">{tt("„geschätzt“: ein Fall ohne Schicht im Plan zählt als 8 h.")}</p> : null}
+      </section>
+    </div>
+  );
+}
+
+/** L'écran monté. Clé éteinte : null (l'appelant garde « Mein Regelkreis » d'hier). */
+export default function ProfilZieleVoll({ drole = "", kompass = null, onGehZu = null, heute = "", lesen = null, regelkreisLesen = null } = {}) {
+  const an = leitstandAn();
+  const { daten } = useLeitstandDaten(heute, { lesen, profil: drole });
+  const P = useMemo(() => leitstandPorten(), []);
+  const r = useMemo(() => {
+    if (!an) return null;
+    const weeks = daten && Array.isArray(daten.weeks) ? daten.weeks : [];
+    const v = ketteVoll(weeks, { lnState: daten && daten.lnState, istState: daten && daten.istState, projekte: daten ? daten.projekte : [], stand: daten && daten.stand, vorschau: false });
+    const mo = heute ? montagVon(heute) : "";
+    const diese = weeks.filter((w) => { const m = w && w.monday ? dayDate(w.monday, 0) : null; return m && isoDay(m) === mo; });
+    const kw = ketteVoll(diese, { lnState: daten && daten.lnState, istState: daten && daten.istState, projekte: daten ? daten.projekte : [], bis: heute || null, stand: daten && daten.stand });
+    const soll = sollJeGliederVoll(daten && daten.soll ? daten.soll.soll : [], anteileAusHistorie(daten && daten.historie ? daten.historie.zeilen : []), { gemessen: kw.gemessen });
+    const eigene = bedingungenMessen(kompass && kompass.gelesen ? kompass.aufgaben : [], kw.einsaetze).filter((b) => b.profil === drole);
+    const gewicht = daten ? (profilSollAusGesamt(kw.kette, soll, eigene)[drole] || null) : null;
+    const stand = verteilungStand();
+    const gibt = (regel) => !stand || katalogProfileFuerRegel(regel, stand) == null || katalogGibt(drole, regel, stand);
+    return profilZieleVoll(drole, kompass, { heute, jetzt: new Date().toISOString(), fristen: daten ? daten.fristen : null, quellen: daten ? daten.quellen : {}, einsaetze: v.einsaetze, katalogGibt: gibt, gewicht, gesamt: regelkreisLesen });
+  }, [an, daten, drole, kompass, heute, regelkreisLesen]);
+  if (!an) return null;
+  return <ProfilZieleVollAnsicht drole={drole} r={r} onGehZu={onGehZu} porten={P} />;
+}

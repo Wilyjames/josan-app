@@ -10,6 +10,7 @@ import { tt } from "../../../i18n.js";
 import { useZwillingStand } from "../etape5/zwillingStand.js";
 import { wirkungsRangliste, STAND } from "./klassement.js";
 import { Z36_CSS } from "./stil.js";
+import { premiumUeberallAn } from "../premium/schalter.js"; import WirkungPremium from "../premium/WirkungPremium.jsx";   // Z1 D1 (13.12)
 
 export function Achsen({ achsen }) {
   return (
@@ -36,6 +37,7 @@ export default function WirkungsRang({ kandidaten = [], ctx = null, adresse = ""
   const liste = useMemo(() => wirkungsRangliste(kandidaten, { ctx, adresse, welt: w, baustelle }),
     [kandidaten, ctx, adresse, w, baustelle]);
   const ungemessen = liste.length && liste.every((k) => k.achsen.filter((a) => !a.ort).every((a) => a.stand === STAND.UNGEMESSEN));
+  if (premiumUeberallAn()) return <WirkungPremium liste={liste} pruefe={pruefe} onEinplanen={onEinplanen} nurLesen={nurLesen} ungemessen={!!ungemessen} />;   // Z1 D1 : AUS → la suite, d'hier
   return (
     <div className="z36" data-anker="w4-wirkung">
       <style>{Z36_CSS}</style>

@@ -16,4 +16,6 @@ export const MODB1208_SPEICHER_TEXT = [
   // deux lignes existantes — ramenés à la forme d'avant, comme les correctifs ci-dessus ; la fixture n'est pas régénérée.
   { neu: " import { SpeicherZwillingPanel } from \"../zwillingRegler/verhalten/GedaechtnisZwilling.jsx\";", alt: "", anzahl: 1 },
   { neu: "<SpeicherZwillingPanel lnState={lnState}/>", alt: "", anzahl: 1 },
+  { neu: "    let nicht=0;try{Object.keys(localStorage).forEach(k=>{if(!wirdVomCacheGeleert(k))return;try{localStorage.removeItem(k);}catch{nicht++;}});}catch{nicht=-1;}   /* N4 (13.12, app-B BAS) : un échec se DIT — on ne recharge pas en annonçant « vidé » */\n    if(nicht!==0){toast(nicht>0?`${nicht} ${tt(nicht===1?\"Eintrag konnte nicht gelöscht werden — die Seite wurde nicht neu geladen.\":\"Einträge konnten nicht gelöscht werden — die Seite wurde nicht neu geladen.\")}`:tt(\"Der App-Cache ist nicht zugänglich — nichts gelöscht, die Seite wurde nicht neu geladen.\"),\"err\");return;}location.reload();};",
+    alt: "    try{Object.keys(localStorage).forEach(k=>{if(wirdVomCacheGeleert(k))localStorage.removeItem(k);});}catch{}\n    location.reload();};", anzahl: 1 },   // N4 13.12 (audit app-B BAS) : le vidage du cache compte et dit ses échecs, même nombre de lignes
 ];

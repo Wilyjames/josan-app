@@ -19,6 +19,7 @@ import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { DECOR, SEED, MIG, migrationsListe, spielen, supabaseTischrechte } from "./bugs947/l15/_pglite-dekor.js";
 
 const DATEI = "20261113432680_hotfix_arbzg_regelung_schalter.sql";
+const SPERRE = "20261213110700_audit_fix_arbzg_gesperrt.sql";   // Z1 audit-fix 13.12 : « an » verrouillé ; ce banc garde la porte d'hier, la sperre a son banc (audit-fix-1213)
 const GF = "00000000-0000-4000-8000-00000000f4a1";
 const MASTER = "00000000-0000-4000-8000-00000000f4a4";
 const EL = "00000000-0000-4000-8000-00000000f4a2";
@@ -27,7 +28,7 @@ const MAK = "00000000-0000-4000-8000-00000000f4a3";
 async function welt({ mitFix = true, zweimal = false } = {}) {
   const db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
-  for (const f of migrationsListe()) if (mitFix || f !== DATEI) await spielen(db, f);
+  for (const f of migrationsListe()) if (f !== SPERRE && (mitFix || f !== DATEI)) await spielen(db, f);
   if (mitFix && zweimal) await spielen(db, DATEI);
   await db.exec(fs.readFileSync(SEED, "utf8"));
   await supabaseTischrechte(db);

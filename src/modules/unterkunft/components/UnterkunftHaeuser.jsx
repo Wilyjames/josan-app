@@ -7,7 +7,7 @@
 // ============================================================
 import { useState, useRef } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import MonatFeld from "../../../components/MonatFeld.jsx";   // N4 (13.12, app-B BAS) : plus de type="month" natif
 import { euro, gleicherName } from "../../../lib/format.js"; import { baustellenPersonal } from "../../../lib/einsatzbereich.js";   // EXT-15 : Büro-Personal steht nicht zur Belegung
 import { monthKey, heuteIso as heute } from "../../../lib/dates.js";
 // 05.09.2026 · S54 — la carte encaisse par la porte qui COMPTE : quand une
@@ -822,7 +822,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                         AUTRE versement : la clef se relache. Un geste repris a
                         l'identique garde la sienne.
                         ============================================================ */}
-                    <input className="inp" type="month" value={zahlung.monat}
+                    <MonatFeld className="inp" value={zahlung.monat}
                       onChange={(e) => { zahlungRufRef.current = "";
                         setZahlung({ ...zahlung, monat: e.target.value,
                           betrag: String(restMieteFuerMonat(u, e.target.value, zahlungen, vertraege)) }); }} /></label>

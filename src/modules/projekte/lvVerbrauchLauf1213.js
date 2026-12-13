@@ -1,0 +1,22 @@
+// ============================================================
+//  Z1 · LOT N3 (13.12.2026) — le passage navigateur de la famille « lv-verbrauch: » (appelé par LvWaechter).
+// ============================================================
+import { notificationsRepository } from "../notifications/repository.js";
+import { waechterUhrLesen } from "../notifications/waechterUhr.js";
+import { lvVerbrauchAlarme, LV_VERBRAUCH_PRAEFIX } from "./lvVerbrauch1213.js";
+import { LV_ALARM_TYP } from "./lvLose.js";
+import { gesendetBereinigen } from "./lvGesendet.js";
+import { N3_SCHALTER, n3An } from "../../lib/business1213.js";
+/** Z1 N3 (13.12) — la famille « lv-verbrauch: » (consommation geleistet + LN + RE offen). Sous business:lv_alarm_server_1213
+ *  ET l'horloge des gardiens en marche, le job serveur la mène seul : le navigateur n'émet ni ne retire rien. */
+export async function verbrauchLauf(d, gesendet = new Set(), { serverStand = null } = {}) {
+  if (n3An(N3_SCHALTER.lvServer)) {
+    const stand = serverStand || await waechterUhrLesen();
+    if (stand && stand.aktiv === true) return { lauf: "server" };
+  }
+  const { meldungen, soll } = lvVerbrauchAlarme(d.projekte, { nachtraege: d.nachtraege });
+  const lot = meldungen.filter((m) => !gesendet.has(m.id));
+  if (lot.length) { await notificationsRepository.sendeAlle(lot); for (const m of lot) gesendet.add(m.id); }
+  await notificationsRepository.raeumeAuf({ praefix: LV_VERBRAUCH_PRAEFIX, typen: [LV_ALARM_TYP], sollIds: soll }); gesendetBereinigen(gesendet, soll);
+  return { lauf: "browser", gesendet: lot.length, soll: soll.length };
+}

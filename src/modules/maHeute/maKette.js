@@ -1,0 +1,155 @@
+// ============================================================
+//  HOTFIX 5 bis (Z1, 13.12.2026) — LA CHAÎNE DU MITARBEITER, EN MOTS DE CHANTIER.
+//  Concept Zwilling ch. 6 « Terrain » : « l'employé voit sa propre chaîne : Schicht, trajet, logement,
+//  matériel, documents à signer. Une seule prochaine action. » Clé ma:zwilling_einfach_1213 (AUS).
+//
+//  Pur : aucune lecture. L'appelant (DeinStand.jsx, useMaKette) donne ce que l'app du MA a déjà lu, avec
+//  une règle de vérité : `undefined` = PAS LU → « noch nicht bekannt », jamais un faux ✓ ; `null` = lu, rien.
+//  Aucun montant, aucun détail médical (les pièces se nomment par leur nom au catalogue, sans motif).
+//  Aucun mot de bureau : ni Funktion, ni Ablauf, ni Vertretung, ni Profil, ni Regelkreis, ni Kette.
+// ============================================================
+
+export const NICHT_BEKANNT = "noch nicht bekannt";
+const WT = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
+
+/** « 2026-12-14 » → « Mo 14.12. » (jour de Berlin tel qu'écrit, sans heure : midi local). */
+export function tagKurz(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ""));
+  if (!m) return "";
+  const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 12);
+  return `${WT[d.getDay()]} ${m[3]}.${m[2]}.`;
+}
+const datumKurz = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || "")); return m ? `${m[3]}.${m[2]}.` : ""; };
+const plural = (n, eins, mehr) => `${n} ${n === 1 ? eins : mehr}`;
+
+/** Les états qui laissent la chaîne « bereit ». */
+const GUT = new Set(["ok", "info"]);
+
+/**
+ * @param schicht       undefined | null | { datum: ISO, von, bis?, ort, duFaehrst, mit? (qui conduit, sinon) }
+ * @param fahrt         undefined | null | { binFahrer, fahrer, abgesagt }        (Fahrgemeinschaft confirmée du jour)
+ * @param fahrzeug      undefined | null | { kennzeichen }                          (son véhicule)
+ * @param fuehrerschein undefined | { status: fehlt|abgelaufen|laeuft_ab|gueltig, tage? }
+ * @param unterkunft    undefined | null | { name, bis: ISO }
+ * @param material      undefined | [{ name, menge? }]                              (le matériel de cette Schicht)
+ * @param dokumente     { unterschreiben: n|undefined, aushaenge: n|undefined, ablauf: undefined | [{ name, bis: ISO, schichtTage: [ISO] }] }
+ * @param heute         ISO du jour (Berlin) : une pièce déjà échue se dit « ist … abgelaufen »
+ * @returns { tag, bereit, titel, glieder: [{ id, wort, wert, stand, hinweis? }] }
+ *          stand ∈ ok | info | offen | warn | gefahr | ungemessen
+ */
+export function maKette({ schicht, fahrt, fahrzeug, fuehrerschein, unterkunft, material, dokumente = {}, heute = "" } = {}) {
+  const glieder = [];
+  const tag = schicht ? tagKurz(schicht.datum) : "";
+
+  // ① Schicht
+  if (schicht === undefined) glieder.push({ id: "schicht", wort: "Schicht", wert: NICHT_BEKANNT, stand: "ungemessen" });
+  else if (schicht === null) glieder.push({ id: "schicht", wort: "Schicht", wert: "Keine Schicht geplant", stand: "info" });
+  else glieder.push({ id: "schicht", wort: "Schicht", wert: [tag, schicht.von, schicht.ort].filter(Boolean).join(" · "), stand: "ok" });
+
+  if (schicht) {
+    // ② Fahrt : il conduit (plan ou Fahrgemeinschaft), quelqu'un le prend, ou rien d'inscrit.
+    const faehrt = !!schicht.duFaehrst || !!(fahrt && fahrt.binFahrer);
+    if (faehrt) {
+      const kz = fahrzeug && fahrzeug.kennzeichen ? ` · ${fahrzeug.kennzeichen}` : "";
+      const fs = fuehrerschein;
+      if (fs && fs.status === "abgelaufen") {
+        glieder.push({ id: "fahrt", wort: "Fahrt", wert: `Du fährst${kz} — Führerschein abgelaufen`, stand: "gefahr",
+          hinweis: `Ohne gültigen Führerschein fällt deine Fahrt am ${tag} weg.`,
+          aktion: { verb: "Neuen Führerschein vorzeigen", sub: `Sonst fällt deine Fahrt am ${tag} weg`, ziel: "chat", knopf: "Im Team melden" } });
+      } else if (fs && fs.status === "fehlt") {
+        // « fehlt » = aucun permis enregistré (pas : il n'en a pas) — on lui demande de le montrer.
+        glieder.push({ id: "fahrt", wort: "Fahrt", wert: `Du fährst${kz} — Führerschein nicht hinterlegt`, stand: "gefahr",
+          hinweis: `Bitte vorzeigen, sonst fällt deine Fahrt am ${tag} weg.`,
+          aktion: { verb: "Führerschein vorzeigen", sub: `Sonst fällt deine Fahrt am ${tag} weg`, ziel: "chat", knopf: "Im Team melden" } });
+      } else if (fahrzeug === null) {
+        glieder.push({ id: "fahrt", wort: "Fahrt", wert: "Du fährst — noch kein Fahrzeug", stand: "warn",
+          aktion: { verb: "Fahrzeug klären", sub: `Du fährst am ${tag} — noch kein Fahrzeug`, ziel: "chat", knopf: "Im Team fragen" } });
+      } else if (fs === undefined || fahrzeug === undefined) {
+        glieder.push({ id: "fahrt", wort: "Fahrt", wert: `Du fährst${kz} · Führerschein ${NICHT_BEKANNT}`, stand: "ungemessen" });
+      } else if (fs.status === "laeuft_ab") {
+        glieder.push({ id: "fahrt", wort: "Fahrt", wert: `Du fährst${kz} · Führerschein läuft ${fs.tage === 1 ? "morgen" : `in ${fs.tage} Tagen`} ab`, stand: "warn",
+          aktion: { verb: "Führerschein verlängern", sub: `Läuft ${fs.tage === 1 ? "morgen" : `in ${fs.tage} Tagen`} ab — dann neu vorzeigen`, ziel: "chat", knopf: "Im Team melden" } });
+      } else {
+        glieder.push({ id: "fahrt", wort: "Fahrt", wert: `Du fährst${kz}`, stand: "ok" });
+      }
+    } else if (fahrt && fahrt.abgesagt) {
+      glieder.push({ id: "fahrt", wort: "Fahrt", wert: "Mitfahrt abgesagt", stand: "warn",
+        aktion: { verb: "Mitfahrt klären", sub: `Deine Mitfahrt am ${tag} ist abgesagt`, ziel: "chat", knopf: "Im Team fragen" } });
+    } else if (fahrt) {
+      glieder.push({ id: "fahrt", wort: "Fahrt", wert: `Mit ${fahrt.fahrer || "Kollege"}`, stand: "ok" });
+    } else if (schicht.mit) {
+      glieder.push({ id: "fahrt", wort: "Fahrt", wert: `Mit ${schicht.mit}`, stand: "ok" });
+    } else if (fahrt === undefined) {
+      glieder.push({ id: "fahrt", wort: "Fahrt", wert: NICHT_BEKANNT, stand: "ungemessen" });
+    } else {
+      glieder.push({ id: "fahrt", wort: "Fahrt", wert: "Keine Mitfahrt eingetragen", stand: "info" });
+    }
+
+    // ③ Unterkunft : seulement s'il en a une (ou si l'on ne sait pas) — pas tout le monde dort sur place.
+    if (unterkunft === undefined) glieder.push({ id: "unterkunft", wort: "Unterkunft", wert: NICHT_BEKANNT, stand: "ungemessen" });
+    else if (unterkunft) glieder.push({ id: "unterkunft", wort: "Unterkunft", wert: [unterkunft.name, unterkunft.bis ? `bis ${tagKurz(unterkunft.bis)}` : ""].filter(Boolean).join(" · "), stand: "ok" });
+
+    // ④ Material
+    if (material === undefined) glieder.push({ id: "material", wort: "Material", wert: NICHT_BEKANNT, stand: "ungemessen" });
+    else if (material.length) {
+      const namen = material.map((m) => (m.menge && m.menge > 1 ? `${m.menge}× ${m.name}` : m.name)).filter(Boolean);
+      glieder.push({ id: "material", wort: "Material", wert: `Für die Schicht: ${namen.slice(0, 3).join(", ")}${namen.length > 3 ? ` +${namen.length - 3}` : ""}`, stand: "info" });
+    } else glieder.push({ id: "material", wort: "Material", wert: "Nichts eingetragen", stand: "ok" });
+  }
+
+  // ⑤ Dokumente : ce qui expire et la Schicht qu'il perdrait ; à signer ; Aushänge à lire.
+  const d = dokumente || {};
+  const teile = [];
+  let dStand = "ok";
+  let dAktion = null;
+  const ablauf = Array.isArray(d.ablauf) ? d.ablauf.filter((a) => a && a.name) : d.ablauf;
+  if (Array.isArray(ablauf) && ablauf.length) {
+    const a = ablauf.slice().sort((x, y) => String(x.bis || "9").localeCompare(String(y.bis || "9")))[0];
+    const tage = (a.schichtTage || []).filter(Boolean).sort();
+    const vorbei = heute && a.bis && String(a.bis).slice(0, 10) < heute;
+    const weitere = tage.length > 1 ? ` (und ${plural(tage.length - 1, "weitere Schicht", "weitere Schichten")})` : "";
+    const folge = !tage.length ? "" : vorbei ? ` — deine Schicht am ${tagKurz(tage[0])} fällt weg${weitere}` : ` — sonst fällt deine Schicht am ${tagKurz(tage[0])} weg${weitere}`;
+    teile.push(`${a.name} ${vorbei ? `ist am ${datumKurz(a.bis)} abgelaufen` : `läuft am ${datumKurz(a.bis)} ab`}${folge}`);
+    dStand = tage.length || vorbei ? "gefahr" : "warn";
+    const rest = teile[0].slice(a.name.length + 1);
+    dAktion = { verb: `${a.name} erneuern`, sub: rest.charAt(0).toUpperCase() + rest.slice(1), ziel: "mitarbeiter-nachweise", knopf: "Nachweise öffnen" };
+    if (ablauf.length > 1) teile.push(`+${ablauf.length - 1} weitere`);
+  }
+  if (d.unterschreiben > 0) { teile.push(`${d.unterschreiben} zum Unterschreiben`); if (dStand === "ok") dStand = "offen"; }
+  if (d.aushaenge > 0) { teile.push(plural(d.aushaenge, "Aushang zu lesen", "Aushänge zu lesen")); if (dStand === "ok") dStand = "offen"; }
+  const unbekannt = ablauf === undefined || d.unterschreiben === undefined || d.aushaenge === undefined;
+  if (!teile.length && unbekannt) glieder.push({ id: "dokumente", wort: "Dokumente", wert: NICHT_BEKANNT, stand: "ungemessen" });
+  else glieder.push({ id: "dokumente", wort: "Dokumente", wert: teile.length ? teile.join(" · ") : "Alles erledigt", stand: dStand, ...(dAktion ? { aktion: dAktion } : {}) });
+
+  const bereit = glieder.every((g) => GUT.has(g.stand));
+  const titel = bereit ? (schicht ? `Alles bereit für ${tag}` : "Alles erledigt") : (schicht ? `Dein Stand für ${tag}` : "Dein Stand");
+  return { tag, bereit, titel, glieder };
+}
+
+/** Le mot de l'état, pour l'œil qui ne voit pas la couleur et pour la voix. */
+export const STAND_WORT = Object.freeze({ ok: "bereit", info: "", offen: "zu tun", warn: "bitte prüfen", gefahr: "dringend", ungemessen: NICHT_BEKANNT });
+
+// ============================================================
+//  Z1 (13.12.2026, suite HF5 bis) — « ALS NÄCHSTES » = LE MAILLON LE PLUS GRAVE, même clé.
+//  Un maillon « dringend » (gefahr : permis non hinterlegt qui fait tomber une Fahrt, pièce qui fait tomber une
+//  Schicht) passe avant tout ; puis « bitte prüfen » (warn) ; puis la tâche de « Für dich » (signature, Aushang…) ;
+//  rien d'autre. Dans un même rang, l'ordre de la chaîne (Schicht → Fahrt → … → Dokumente). Pur.
+// ============================================================
+const RANG = { gefahr: 2, warn: 1 };
+/**
+ * @param kette   le résultat de maKette
+ * @param jetzt   la première tâche de « Für dich » (forme { verb, sub, tuer, … }) ou null
+ * @param tueren  { chat?: () => void, profil?: (anker) => void } — les portes de l'app ; sans porte, pas de bouton
+ * @returns { verb, sub, knopf?, tuer?, quelle: "kette"|"fuerdich", glied? } | null
+ */
+export function naechsterSchritt(kette, jetzt = null, tueren = {}) {
+  const kandidaten = ((kette && kette.glieder) || []).filter((g) => g.aktion && RANG[g.stand]);
+  let best = null;
+  for (const g of kandidaten) if (!best || RANG[g.stand] > RANG[best.stand]) best = g;
+  if (best) {
+    const a = best.aktion;
+    const tuer = a.ziel === "chat" ? tueren.chat || null : tueren.profil ? () => tueren.profil(a.ziel) : null;
+    return { verb: a.verb, sub: a.sub, knopf: a.knopf, ...(tuer ? { tuer } : {}), quelle: "kette", glied: best.id, stand: best.stand };
+  }
+  return jetzt && jetzt.verb ? { ...jetzt, quelle: "fuerdich" } : null;
+}

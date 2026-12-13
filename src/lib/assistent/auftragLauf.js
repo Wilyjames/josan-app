@@ -263,6 +263,7 @@ export async function auftragAusfuehren(auftrag, opt = {}) {
     } catch { spur = false; }
   }
 
+  if (typeof tueren.jaMessen === "function") Promise.resolve().then(() => tueren.jaMessen({ auftrag: a.id || null, lauf: eintrag.id, ausgang: ok ? "ausgefuehrt" : "abgebrochen" })).catch(() => {});   // Z1 J3 josan:voll_handeln_1213 : le « Ja » mesuré pour l'autonomie (la porte n'existe que sous la clé, vollHandelnTueren.js) ; hors du chemin, ne change rien au lauf
   return { ok, refus: null, auftragId: eintrag.id, gemerkt, bericht, spur, rueckgaengig: getan };
 }
 
@@ -275,7 +276,7 @@ const WIDERRUF = Object.freeze({
   [TUER.VEILLE]: { porte: "veilleZuruecknehmen", text: "Die gesetzte Wache zurücknehmen" },
   [TUER.KETTE]: { porte: "ketteAbbrechen", text: "Die begonnene Kette abbrechen" },
   [TUER.PLAN]: { porte: "planZuruecknehmen", text: "Die Änderung im Plan zurücknehmen" },
-  [TUER.UNTERKUNFT]: { porte: "unterkunftZuruecknehmen", text: "Die vorbereitete Entscheidung zurücknehmen" },
+  [TUER.UNTERKUNFT]: { porte: "unterkunftZuruecknehmen", text: "Die vorbereitete Entscheidung zurücknehmen" }, szenarioSpeichern: { porte: "szenarioVerwerfen", text: "Das gespeicherte Szenario verwerfen" },   // Z1 josan:voll_handeln_1213 : la porte n'existe que sous la clé (vollHandelnTueren.js)
 });
 
 /**
@@ -339,5 +340,6 @@ export async function rueckgaengigAusfuehren(lauf, opt = {}) {
       });
     }
   }
+  if (typeof tueren.jaMessen === "function" && plan.some((p) => p.art !== "nichts")) Promise.resolve().then(() => tueren.jaMessen({ lauf: lauf && lauf.auftragId, ausgang: "korrigiert" })).catch(() => {});   // Z1 J3 josan:voll_handeln_1213 : l'humain défait (ou reprend par un second message) ce que Josan a fait → « korrigiert »
   return { bericht, vorschlaege, ok: bericht.every((b) => b.stand !== SCHRITT_STAND.GESCHEITERT) };
 }

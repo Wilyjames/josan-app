@@ -59,6 +59,14 @@ chantier (barres Ist/offen/Verlust), source, Soll et gestes de la Leitung ; Bedi
 puis Fälle, puis non mesuré, l'ordre replié en « 4 Bedingungen in Ordnung » dépliable. Seulement les jetons `--tbd-*` /
 `--fs-*` ; aucune taille de police en px ; ni `<select>` ni date native.
 
+## Grand écran (WORTLAUT 489 : LG 34 pouces 21:9, 2560 × 1080) — commit `2192b24d6e`
+
+À partir de 1400 px de conteneur, la page passe sur deux colonnes : « Der Weg der Stunden » à gauche, les Bedingungen à
+droite. Les chiffres clés tiennent sur une ligne et les rangées sont compactées. Écran fermé, tout tient dans 1080 px de
+haut, à 2560 et à 1920, en clair comme en sombre. Avec un maillon ouvert, les chantiers passent sur deux colonnes.
+Seulement des requêtes de conteneur et les jetons existants (aucune clé `ui:*`). Captures :
+`nachher-{2560,1920}x1080-{hell,dunkel}.png`, `nachher-{2560,1920}x1080-hell-glied3-offen.png`.
+
 ## Captures (relues une par une) — `docs/z1-rapports/captures-hotfix-kette-1213/`
 
 AVANT : `vorher-{1440,390}-{hell,dunkel}.png` (le défaut exact de la prod). APRÈS : `nachher-{1440,390}-{hell,dunkel}.png`,

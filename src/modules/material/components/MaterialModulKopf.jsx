@@ -2,7 +2,7 @@
 //  03.11.2026 · Der Kopf des Moduls Material und seine vier Bereiche
 //  (matBereiche.js). Liest nur, was MaterialView schon gerechnet hat.
 // ============================================================
-import { tt } from "../../../i18n.js"; import MaterialZwillingPanel from "../../zwillingRegler/verhalten/MaterialZwilling.jsx";   /* Z1 F5b (13.12) : Mindestbestand vorhergesagt, Rückgaben am Baustellenende, clé zwilling:modul_verhalten_1213 (AUS : rien) */
+import { tt } from "../../../i18n.js"; import MaterialZwillingPanel from "../../zwillingRegler/verhalten/MaterialZwilling.jsx"; /* Z1 F5b (13.12) : zwilling:modul_verhalten_1213 */ import { useLeseFehler } from "../../../lib/leseFehlerHook.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx"; import { MATERIAL_KEY } from "../repository.js";   // Z1 audit-fix 13.12 : inventaire non lu → ni « 0 Artikel » ni silence
 import ModulKopf from "../../gemeinsam/ModulKopf.jsx";
 import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx";
 import { bereichVonSeg } from "../../gemeinsam/modulBereiche.js";
@@ -30,14 +30,14 @@ export default function MaterialModulKopf({ seg, setSeg, mat = {}, engpass = [],
   const pruef = rueckgabenInPruefung(mat.rueckgaben);
   const knapp = (engpass || []).length;
   const unterMindest = artikelUnterMindest(mat.inventar, mat.bewegungen);   // BA-05 · C4 : le disponible, comme le tableau (lagerInventar(…, { bewegungen }))
-  const artikel = (mat.inventar || []).length;
+  const artikel = (mat.inventar || []).length; const lf = useLeseFehler(MATERIAL_KEY); const nichtGelesen = !!mat.fehler || (!!lf && !artikel);   // Z1 audit-fix 13.12
   // relecture C7 : le même juge que l'onglet (MaterialMiete) — « Baustelle beendet » compte aussi dans l'en-tête.
   const mieteHeuteTag = mieteHeute();
   const projekte = useProjekteFuerEnde();   // 14.11 · train 42 : AUS → null, rien n'est lu
   const mieteEnde = useMemo(() => mieteEndeLeser(weeks, stammdaten, mieteHeuteTag, projekte), [weeks, stammdaten, mieteHeuteTag, projekte]);
   const mieteFaellig = mieteKennzahlenVoll(mat.miete || [], mieteHeuteTag, mieteEnde).faellig;
   const satz = [`${total} ${tt("Positionen")}`, knapp ? `${knapp} ${tt("Engpässe")}` : "", pruef ? `${pruef} ${tt(pruef === 1 ? "Rückgabe zu prüfen" : "Rückgaben zu prüfen")}` : "",
-    `${artikel} ${tt("Artikel im Inventar")}`].filter(Boolean).join(" · ");
+    nichtGelesen ? tt("Inventar nicht gelesen") : `${artikel} ${tt("Artikel im Inventar")}`].filter(Boolean).join(" · ");
   const modell = enteteVueAn("material");   // n°1058-a : AN → ni scène ni ModulBereiche ; la bande porte les 5 Bereiche (cibles des gros boutons : ar/woche → Planung, miete → Mietmaterial, verfolgung → QR)
   useModulBandMelden("material", modell ? { bereiche: MAT_BEREICHE, aktiv: bereichVonSeg(MAT_BEREICHE, seg, "planung"), onWahl: setSeg, zahlReiter: { planung: [{ seg: "woche", n: knapp }, { seg: "ar", n: pruef }], lager: [{ seg: "bestand", n: unterMindest }], miete: [{ seg: "miete", n: mieteFaellig }] } } : null);
   return (<><MaterialZwillingPanel mat={mat} weeks={weeks} zuSeg={setSeg} />
@@ -55,7 +55,7 @@ export default function MaterialModulKopf({ seg, setSeg, mat = {}, engpass = [],
          « planung » additionne deux onglets — les Engpässe sont sur `woche`, les Rückgaben à prüfen sur `ar` — d'où la liste ORDONNÉE.
          Sous la clé AUS (`ui:bereich_pastille_ziel`, portée par ModulBereiche), cette prop n'est pas lue : `zahlen` reste le compte d'aujourd'hui. */
       zahlReiter={{ planung: [{ seg: "woche", n: knapp }, { seg: "ar", n: pruef }], lager: [{ seg: "bestand", n: unterMindest }], miete: [{ seg: "miete", n: mieteFaellig }] }} /></>}
-    <SucheKopf modulId="material" quellen={suchQuellen} views={["material"]} view="material" label={tt("Material durchsuchen")}
+    {nichtGelesen && <LeseFehlerHinweis fehler onErneut={mat.refresh} quelle={MATERIAL_KEY} />}<SucheKopf modulId="material" quellen={suchQuellen} views={["material"]} view="material" label={tt("Material durchsuchen")}
       platzhalter={tt("Material, Baustelle, Standort oder Artikel suchen")} kurz={tt("Material durchsuchen")} />
     {/* 11.11.2026 · HOTFIX-FLOTTE point 4 — LE RÉCAPITULATIF DE LA SEMAINE.
         OU IL VIT, ET POURQUOI LÀ. Il mériterait son propre Reiter, mais un

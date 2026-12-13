@@ -113,8 +113,8 @@ export function SpeicherView({lnState,setLnState,antraege,setAntraege,lohn,setLo
     // promet que de vider un cache. Un cache est une copie de ce qui existe
     // ailleurs ; ces réglages là n'existent nulle part ailleurs. La règle, et
     // la raison, vivent dans `lib/geraete-schluessel.js`, où un banc les lit.
-    try{Object.keys(localStorage).forEach(k=>{if(wirdVomCacheGeleert(k))localStorage.removeItem(k);});}catch{}
-    location.reload();};
+    let nicht=0;try{Object.keys(localStorage).forEach(k=>{if(!wirdVomCacheGeleert(k))return;try{localStorage.removeItem(k);}catch{nicht++;}});}catch{nicht=-1;}   /* N4 (13.12, app-B BAS) : un échec se DIT — on ne recharge pas en annonçant « vidé » */
+    if(nicht!==0){toast(nicht>0?`${nicht} ${tt(nicht===1?"Eintrag konnte nicht gelöscht werden — die Seite wurde nicht neu geladen.":"Einträge konnten nicht gelöscht werden — die Seite wurde nicht neu geladen.")}`:tt("Der App-Cache ist nicht zugänglich — nichts gelöscht, die Seite wurde nicht neu geladen."),"err");return;}location.reload();};
   return(<div className="rf-verwaltung-speicher" data-anker="speicher"><SpeicherZwillingPanel lnState={lnState}/>
     <Sec n="💾" t="SPEICHER-ÜBERSICHT" sub="Der Browser-Speicher ist begrenzt. „Freigeben“ löscht nur die Dateien — Status, Namen und Nachweise (wer/wann/geprüft) bleiben dauerhaft erhalten."
       actions={<button className="linkbtn rf-verwaltung-speicher-messen" onClick={messen} disabled={busy}>{busy?tt("messe …"):(sizes?tt("↻ neu messen"):tt("Größen messen"))}</button>}>

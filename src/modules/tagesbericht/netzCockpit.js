@@ -46,7 +46,9 @@ export const COCKPIT_TEXT = Object.freeze({
   probleme_titel: "Probleme",
   probleme_was: "Hier hängt etwas. Ein Klick zeigt, was zu tun ist.",
   leer: "Alles erledigt 🎉",
+  warten_nicht_gelesen: "Nicht gelesen — ob etwas auf dich wartet, ist gerade unbekannt.",   // N1 (13.12) : jamais « Alles erledigt » sur une lecture en panne
   laufen_leer: "Gerade läuft kein Ablauf.",
+  laufen_nicht_gelesen: "Nicht gelesen — welche Abläufe laufen, ist gerade unbekannt.",
   probleme_leer: "Nichts hängt. 👍",
   ja: "Ja, machen",
   nein: "Nein",
@@ -319,7 +321,10 @@ export function cockpitSicht({ laufend = [], vorschlaege = null, leitung = null,
   ];
   const laufen = liste(laufend).map(laufKarte).filter(Boolean);
   const probleme = problemKarten({ laufend, leitung, modelle, heute, fehler });
-  return Object.freeze({ status, ...STATUS[status], warten, laufen, probleme,
+  // N1 (13.12) : ce qui n'a pas été lu n'est ni « vide » ni « 0 » — l'écran le dit (« Nicht gelesen »)
+  const f = liste(fehler);
+  const gelesen = Object.freeze({ warten: !f.includes("vorschlaege") && !f.includes("leitung"), laufen: !f.includes("laufend") });
+  return Object.freeze({ status, ...STATUS[status], warten, laufen, probleme, gelesen,
     zahlen: { erledigt: heuteErledigt({ laufend, leitung, heute }) + automatikErledigt(automatik), warten: warten.length, probleme: probleme.length },
     pauseZiel: pauseZiel(versionen), ...(automatikZahl(automatik, "laeuft") !== null ? { netzLaeuft: automatikZahl(automatik, "laeuft") } : {}) });
 }

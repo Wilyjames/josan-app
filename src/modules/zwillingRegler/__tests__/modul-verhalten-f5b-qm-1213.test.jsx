@@ -34,7 +34,7 @@ function aufBestehenderZeile(datei, stueck) {
   expect(l.replace(stueck, "").replace(/\/\*[^*]*\*\//g, "").trim().length, `${datei} : ligne neuve ?`).toBeGreaterThan(5);
 }
 const SCHALTER = "zwilling:modul_verhalten_1213";
-const BASE = "4d17486fcb";
+const BASE = "a0b5dde6bc";
 const mitClient = (el) => r(h(QueryClientProvider, { client: new QueryClient({ defaultOptions: { queries: { retry: false } } }) }, el));
 const zeilenBasis = (f) => execSync(`git show ${BASE}:${f}`, { encoding: "utf8" }).split("\n").length;
 const HOSTS = {

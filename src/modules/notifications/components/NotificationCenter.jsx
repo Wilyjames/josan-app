@@ -9,7 +9,7 @@
 // ============================================================
 import { useState, useContext } from "react"; import { AktIcon, ErinnernGruppe } from "../glockeLinien.jsx"; import { GLOCKE_PANEL_SCHALTER } from "./glockePanelLage.js"; import { schalterAn } from "../../../lib/schalterKarte.js";   // HOTFIX CLOCHE 17.11 (glocke:panel_v2) : icônes au trait, commande « Erinnerung » groupée
 import "./glockeCibles.css"; import { tt } from "../../../i18n.js";   // W10-glocke (M3, 12.11) : la feuille des cibles s'importe SUR CETTE LIGNE — plusieurs bancs citent NotificationCenter.jsx par numero de ligne (254, 291, 384)
-import { istMaMeldung } from "../maMeldung.js";
+import { istMaMeldung } from "../maMeldung.js"; import { fehlerKlartext } from "../../../lib/fehlerKlartext.js";   // Z1 audit-fix 13.12
 import { anrufZiel } from "../anrufMa.js"; import { AnrufStammdaten } from "../anrufKontext.js";   // 06.11.2026 · anrufen-glocke (B)
 import { frage } from "../../../lib/frage.js";
 import { filterePeriode, ergaenzeOffene, relZeit, relFrist, istOffen, aktionenFuer,
@@ -25,7 +25,7 @@ import { aufraeumenAusfuehren, PRUEFBARE } from "../aufraeumen.js";
 import { textAusTeilen } from "../ereignisse.js";
 // 11.09.2026 · ORDRE DE PROPRIETAIRE — l'aperçu de la maison, le même que le
 // Postfach et le Datencenter : une pièce ne s'ouvre pas dans un onglet vide.
-import DateiVorschau from "../../../components/DateiVorschau.jsx";
+import DateiVorschau from "../../../components/DateiVorschau.jsx"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";   /* N1 (13.12) */
 
 const PERIODEN = [["tag", "Heute"], ["woche", "Woche"], ["monat", "Monat"], ["alle", "Alle"]];
 // À partir d'ici, une liste ne se lit plus ligne à ligne : on regroupe.
@@ -360,7 +360,7 @@ function Gruppe({ g, now, onOeffnen, onAktion, onKorrigieren }) {
  * `onAktion(n, a)` : exécuter une Handlung du registre (bestaetigen/ablehnen/
  *                    snooze inline, ou nav vers l'écran pré-positionné).
  */
-export default function NotificationCenter({ list, laedt, onOeffnen, onAktion, onAlleGelesen, onClose,
+export default function NotificationCenter({ list, laedt, nichtGelesen = false, onErneut = null, onOeffnen, onAktion, onAlleGelesen, onClose,
   onAufgeraeumt, onKorrigieren, onLesemarkierungZurueck, toast, wochen = null }) {   /* parcours 087 F6 : les semaines nomment la Baustelle d'un Hinweis */
   const [periode, setPeriode] = useState("woche");
   const [raeumt, setRaeumt] = useState(false);
@@ -464,7 +464,7 @@ export default function NotificationCenter({ list, laedt, onOeffnen, onAktion, o
                       + (r.uebersprungen ? ` · ${r.uebersprungen} ${tt("nicht prüfbar — bleiben")}` : "")
                     : tt("Nichts zu entfernen — alle geprüften Meldungen haben noch einen offenen Vorgang.")));
                 onAufgeraeumt && onAufgeraeumt();
-              } catch (e) { toast && toast(e.message, "err"); }
+              } catch (e) { toast && toast(fehlerKlartext(e), "err"); }   // Z1 audit-fix 13.12 : pas de message brut
               setRaeumt(false);
             }}>🧹 {tt("Erledigte aufräumen")}</button>
         )}
@@ -497,8 +497,9 @@ export default function NotificationCenter({ list, laedt, onOeffnen, onAktion, o
             ))}
           </div>
         )}
-        {!laedt && !gefiltert.length && (
-          <div className="nc-leer"><b>🔔</b>{tt("Keine Benachrichtigungen")}</div>
+        {!laedt && !gefiltert.length && (nichtGelesen   /* N1 (13.12) : la liste n'a pas été lue — jamais « Keine Benachrichtigungen » */
+          ? <LeseFehlerHinweis fehler onErneut={onErneut} text={tt("Benachrichtigungen konnten nicht geladen werden — die Liste ist also nicht unbedingt leer.")} className="nc-leer" />
+          : <div className="nc-leer"><b>🔔</b>{tt("Keine Benachrichtigungen")}</div>
         )}
         {naechste && (
           <button className="nc-naechste" onClick={() => {

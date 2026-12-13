@@ -42,7 +42,7 @@ function aufBestehenderZeile(datei, stueck) {
   const l = t.split("\n").find((x) => x.includes(stueck));
   expect(l.replace(stueck, "").replace(/\/\*[^*]*\*\//g, "").trim().length, `${datei} : ligne neuve ?`).toBeGreaterThan(5);
 }
-const zeilenBasis = (f) => execSync(`git show 4d17486fcb:${f} | wc -l`, { encoding: "utf8" }).trim();
+const zeilenBasis = (f) => execSync(`git show a0b5dde6bc:${f} | wc -l`, { encoding: "utf8" }).trim();
 const zeilenJetzt = (f) => String(lies(f).split("\n").length - 1);
 function mitClient(el) {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });

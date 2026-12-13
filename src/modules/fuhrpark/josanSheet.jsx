@@ -13,7 +13,7 @@
 //  FahrzeugProtokollSheet.
 // ============================================================
 import { useRef, useState } from "react"; import { fz4Toast, fzI } from "./fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier) ; lot 4 (clé fuhrpark:emoji_lot4_1205 ; AUS : hier)
-import { tt } from "../../i18n.js";
+import { tt } from "../../i18n.js"; import DatumZeitFeld from "../../components/DatumZeitFeld.jsx";   // N4 (13.12, app-B BAS) : plus de datetime-local natif
 import { clean } from "../../lib/format.js";
 import { saveFile } from "../../lib/files.js";
 import { heuteIso } from "../../lib/dates.js";
@@ -151,10 +151,10 @@ export default function JosanProtokollSheet({ fahrzeug, fp, mitarbeiter = [], we
             : <div className="okrow warte">{fzI("🪪")}<span>{tt("Führerschein")}: <b>{tt(fs.label)}</b> — {tt("Übernahme nicht möglich")}</span></div>)}
 
           <section className="jf-ab"><h4>1 {ABSCHNITT_1.titel}</h4>
-            {zeile(ABSCHNITT_1.datum, zeitAn ? <><input className="inp" type="datetime-local" value={zeitLokal} max={isoNachLokal(new Date(offenSeit + 5 * 60000).toISOString())} onChange={(e) => setZeitLokal(e.target.value)} /><span className="hint">{tt(zeitLokal ? "Nachträglich erfasst — Erfassung und angegebene Zeit werden beide gespeichert." : "Leer = jetzt.")}</span></> : <b>{zeitText(new Date(offenSeit).toISOString())}</b>)}
+            {zeile(ABSCHNITT_1.datum, zeitAn ? <><DatumZeitFeld value={zeitLokal} max={isoNachLokal(new Date(offenSeit + 5 * 60000).toISOString())} onChange={(e) => setZeitLokal(e.target.value)} /><span className="hint">{tt(zeitLokal ? "Nachträglich erfasst — Erfassung und angegebene Zeit werden beide gespeichert." : "Leer = jetzt.")}</span></> : <b>{zeitText(new Date(offenSeit).toISOString())}</b>)}
             {zeitAn && nachtrag && zeile("Begründung für die nachträgliche Erfassung", <input className="inp" value={zeitGrund} onChange={(e) => setZeitGrund(e.target.value)} />)}
             {zeile(ABSCHNITT_1.ort, <input className="inp" value={f.uebergabeort} onChange={(e) => setze("uebergabeort", e.target.value)} />)}
-            {uebernahme && zeile(ABSCHNITT_1.rueckgabe, <input className="inp" type="datetime-local" value={f.rueckgabeGeplant} onChange={(e) => setze("rueckgabeGeplant", e.target.value)} />)}
+            {uebernahme && zeile(ABSCHNITT_1.rueckgabe, <DatumZeitFeld value={f.rueckgabeGeplant} onChange={(e) => setze("rueckgabeGeplant", e.target.value)} />)}
             {zeile(uebernahme ? ABSCHNITT_1.empfaenger : ABSCHNITT_1.uebergeber, maVorgabe ? <b>{maVorgabe.name}</b> : <><input className="inp" list="jf-ma" value={maName} onChange={(e) => setMaName(e.target.value)} /><datalist id="jf-ma">{(mitarbeiter || []).map((m) => <option key={m.id} value={m.name} />)}</datalist>{clean(maName) && !ma && <span className="hint orange">{tt("Nicht in der Mitarbeiterliste — bitte einen Namen aus der Liste wählen.")}</span>}</>, "jf-ma")}
             {zeile(uebernahme ? ABSCHNITT_1.uebergeber : "Empfangende Person", <input className="inp" value={f.uebergeber} placeholder={tt("Name")} onChange={(e) => setze("uebergeber", e.target.value)} />)}
           </section>
