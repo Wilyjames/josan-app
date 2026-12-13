@@ -141,7 +141,7 @@ export function LeitstandAnsicht({ daten, faelle = [], heute, jetzt = new Date()
     const aus = ausnahmen(fq, { einsaetze: v.einsaetze, katalogProfile: (regel) => katalogProfileFuerRegel(regel), engpass: q1 ? kq.engpass : null, kette: q1 ? kq : null });
     const gewichte = profilSollAusGesamt(kq, soll, q1 ? [...bed, q1.organisation] : bed);
     return { ...v, bed, soll, aus, gewichte, kacheln: zustandKacheln({ kette: kq, bed, aus }), ...(q1 ? { kette: kq, bilanz: q1.bilanz } : {}) };
-  }, [daten, faelle, fenster.montag, fenster.bis, fenster.vorschau, heute]);
+  }, [daten, faelle, fenster.montag, fenster.bis, fenster.vorschau, heute]); useEngpassMelden(r && r.kette);   // Z1 N3 ligne 24 : le goulot du Soll (Q1 #47) commande aussi les listes des Abläufe ; clé n3 AUS : rien
   if (premiumUeberallAn()) return <LeitstandPremium s={{ daten, r, faelle, jetzt, darf, P, neu, onGehZu, zeitraum, setZeitraum, offen, setOffen, entwurf, setEntwurf, laeuft, setLaeuft, meldung, setMeldung }} />;   // Z1 D1 : zwilling:premium_ueberall_1213 — AUS : la suite, d'hier
 
   const huelle = (kind) => (
@@ -339,3 +339,4 @@ import { AusnahmeAlter } from "../q6/Frische.jsx";   // Z1 · Q6 (13.12) : l'âg
 import { leitstandPremiumAn } from "../leitstandPremium/schalter.js"; import { LeitstandPremiumAnsicht } from "../leitstandPremium/LeitstandPremium.jsx";   // Z1 · Leitstand ultra premium (13.12)
 import TempoKarte from "../q5t7/TempoKarte.jsx";   // t7 · Q5 (13.12) : Monat · Soll-Kaskade · Monatsschleife (zwilling:q5_t7_1213 ; AUS : rien)
 import { q1Rechnen } from "../q1Konzept/rechnen.js"; import { BilanzSchluss } from "../q1Konzept/BilanzSchluss.jsx"; import { ketteMitSollEngpass } from "../q1Konzept/q1Konzept.js";   // Q1 (zwilling:q1_konzept_1213)
+import { useEngpassMelden } from "../q2rest/engpassFuehrt.js";   // Z1 N3 (13.12) ligne 24 (n3:q2_reste_1213)
