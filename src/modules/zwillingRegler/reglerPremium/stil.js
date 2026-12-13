@@ -316,6 +316,17 @@ export const REGLER_CSS = `
   .zpl[data-anker="zwilling.regler.premium.glieder"] .zrv-mehr>.zrv-drei{grid-row:1/span 3}
   .zpl[data-anker="zwilling.regler.premium.glieder"] .zrv-drei .zpl-zahl{padding:10px var(--tbd-s3)}
   .zpl[data-anker="zwilling.regler.premium.fristen"] .zrv-fristen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+  .zpl[data-anker="zwilling.regler.premium.fristen"] .zrv-frist{grid-template-columns:minmax(0,1fr) auto;row-gap:2px;padding:10px var(--tbd-s4)}
+  .zpl[data-anker="zwilling.regler.premium.fristen"] .zrv-frist>.zpl-knopf{min-height:34px}
+  .zpl[data-anker="zwilling.regler.premium.fristen"] .zrv-frist-text{gap:2px}
+  .zpl[data-anker="zwilling.regler.premium.fristen"] .zrv-frist-wert>b{font-size:var(--tbd-t-md)}
+  .zpl[data-anker="zwilling.regler.premium.fristen"] .zrv-frist-text{grid-column:1/-1}
+  .zpl[data-anker="zwilling.regler.premium.fristen"] .zrv-frist-wert{flex-direction:row;align-items:center;justify-content:flex-start;gap:var(--tbd-s2);text-align:left}
+  .zpl[data-anker="zwilling.regler.premium.fristen"] .zrv-fristen-raster{grid-template-columns:minmax(0,1.9fr) minmax(400px,1fr)}
+  .zpl[data-anker="zwilling.regler.premium.fristen"] .zrv-fristen-raster>.zpl-held{padding:var(--tbd-s5)}
+  .zpl[data-anker="zwilling.regler.premium.fristen"] .zrv-fristen-raster>.zpl-held h2{font-size:var(--tbd-t-xl)}
+  .zpl[data-anker="zwilling.regler.premium.fristen"] .zrv-form .zrv-chip{min-height:32px}
+  @media(min-width:2400px){.zpl[data-anker="zwilling.regler.premium.fristen"] .zrv-fristen{grid-template-columns:repeat(3,minmax(0,1fr))}}
   .zpl[data-anker="zwilling.regler.premium.vergleich"]{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start;column-gap:var(--tbd-s5)}
   .zpl[data-anker="zwilling.regler.premium.vergleich"]>:is(style,.zpl-held,.zpl-skelett){grid-column:1/-1}
 }
