@@ -188,10 +188,36 @@ HAUT 1 (ArbZG) : non traité, sur ordre. HAUT 7 (cloche « LN akzeptiert ») : c
 
 ## MOYEN de l'audit non traités (et pourquoi)
 
-- **Justificatif périmé le jour de la Schicht, blocage à l'envoi du plan.** Il faut un geste d'écran et une décision (refus ou motif GF), dans la Planung : hors circuits, à confier avec le lot écrans.
-- **« LN der KW fehlt » au serveur pour les modes autres que infrago_buero.** Non fait, faute de temps. La règle client existe.
-- **« Stunden ohne LV-Position ».** Le calcul vit dans le modèle des groupes LV d'Offenbach (`sollLvGruppen1212.js`), propre à quatre projets. Une règle générale demande une décision sur la base.
 - **Base de calcul LV affichée sur chaque carte.** C'est un écran : non fait (exigence ultra premium, lot écrans).
+- Les trois autres MOYEN laissés en phase 1 sont traités en phase 2 (ci-dessous).
+
+## Phase 2 (demande du coordinateur, 13.12 09:15Z)
+
+Partie de la fusion `z1/zwilling-fusion-1213` @2c2227b8ba (merge fe409d24a7), puis commit c67d96a251.
+Toutes les nouvelles règles sont sous une nouvelle clé, **éteinte**, avec sa fiche.
+Les migrations sont additives ; chaque inverse a une garde (refus 55000 tant que la clé est AN) et n'efface rien.
+Rien sous lohn. App.jsx et AssistentFrage : aucune ligne. Aucun écran créé ni modifié.
+
+| clé | ce qui change | migration | banc |
+|---|---|---|---|
+| `business:fz_tuev_sortie_1213` | le serveur retire la cloche TÜV d'une échéance réglée (TÜV renouvelé, véhicule retiré ou stillgelegt) ; jamais de DELETE | 20261213200400 | f-fuhrpark-n3-pglite |
+| `business:fz_panne_werkstatt_1213` | une panne passe le véhicule `verfuegbar`/`unterwegs` en `werkstatt` ; « erledigt » le rend `verfuegbar`, seulement s'il est encore en werkstatt pour cette panne | — | f-fuhrpark-n3-pglite |
+| `fix:ks_glocken_badge_1213` | le rappel Tankbeleg J+3 et « Tankbeleg eingereicht » passent en `wichtig` (comptés) : client, règle serveur, RPC du mode tables | 20261213200500 | e-kraftstoff-n3-pglite |
+| `business:stunden_ohne_lv_position_1213` | règle « Stunden ohne LV-Position » pour le Projektmanager (écran Projekte), avec les heures | — | a-stunden-ohne-lv |
+| `business:ln_kw_fehlt_alle_modi_1213` | « LN der KW fehlt » au serveur pour les Kästen hors infrago_buero (même règle du jour ; couverture : croix LN, `state:ln` sauf abgelehnt, document né du plan) → lnb + chefin | 20261213200600 | a-ln-kw-fehlt-alle-pglite |
+| `business:nachweis_abgelaufen_sperre_1213` | à l'envoi du plan, une Schicht après l'échéance d'un Nachweis ne part pas ; la GF (profil principal chefin/master) peut l'envoyer avec un motif obligatoire, écrit au Verlauf | — | b-nachweis-abgelaufen-sperre |
+
+Points par demande :
+1. **Unterkunft** : déjà couvert. La migration 20261208010200 (`_uk_bedarf_soll_kreis`, sous `unterkunft:plan_kreis_1208`) aligne le serveur sur les lits attribués. Son banc `uk-plan-kreis-1208-pglite` est vert. Je n'ai rien dupliqué et je n'ai pas allumé `plan_kreis_1208`.
+2. **Fuhrpark, écran** : aucune modification. Le chip de statut existant affiche « Werkstatt » (orange) dès l'écriture ; le besoin du plan et l'Übernahme excluent déjà `werkstatt`. Pas de captures, puisqu'aucun écran n'a changé.
+3. **Kraftstoff** : les deux cloches comptent sous la clé, aussi au serveur. Sinon le passage serveur rabaissait J+3 en `info`.
+4. **Les trois MOYEN** : faits (trois dernières lignes du tableau). Limites :
+   - « LN der KW fehlt » lit le magasin `state:ln` (mode KV) ; en mode tables du LN, la cloche peut sonner à tort ;
+   - la garde Nachweis agit à l'envoi du plan, pas à la Bestätigung : une Schicht non envoyée ne se confirme pas.
+
+**Rouge hors lot constaté** (non touché : migration d'un autre lot) : `20261213120000_zwilling_alle_sinne` (fusion) casse deux bancs :
+- `netz-motor-2-1201-pglite` ⓪ : corps de `netz_motor_stufe` redéfini sans le marquage attendu ;
+- `netz-echt-anwenden-1202-pglite` ① : `netz_echt_frei_tx()` absente dans le monde « sans 000520 », car la migration en dépend.
 
 ## Bancs : résultats chiffrés
 
