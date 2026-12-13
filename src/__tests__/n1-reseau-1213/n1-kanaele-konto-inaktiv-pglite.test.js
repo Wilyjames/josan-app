@@ -14,6 +14,8 @@ import { weltAufbauen, KONTEN, DROLES } from "../m2-s-droits/_welt.js";
 const MIG = fs.readFileSync("supabase/migrations/20261213696300_n1_kanaele_konto_inaktiv.sql", "utf8");
 const INV = fs.readFileSync("supabase/rollback/20261213696300_n1_kanaele_konto_inaktiv_inverse.sql", "utf8");
 const HF2 = fs.readFileSync("supabase/migrations/20261213670100_zwilling_nur_hauptprofil_kanaele.sql", "utf8");
+const HF2_INV = fs.readFileSync("supabase/rollback/20261213670100_zwilling_nur_hauptprofil_kanaele_inverse.sql", "utf8");
+const S423130 = fs.readFileSync(fs.readdirSync("supabase/migrations").filter((f) => f.startsWith("20261111423130_")).map((f) => `supabase/migrations/${f}`)[0], "utf8");
 const ab = (s) => s.slice(s.indexOf("create or replace function public.eigene_meldungs_kanaele()"));
 const GARDE = "where not (public.komm_schalter_an('komm:konto_inaktiv_zu') and not public.komm_konto_aktiv())";
 const KOMM = "komm:konto_inaktiv_zu";
@@ -105,5 +107,27 @@ describe("③ le texte et les droits", () => {
   it("droits et SECURITY DEFINER inchangés", () => {
     expect(ACL_NEU).toEqual(ACL_HIER);
     expect(ACL_NEU.s).toBe(true);
+  });
+});
+
+describe("④ l'inverse de 670100 (décision Z1) : il rend 423130, garde comprise — jamais un corps plus ancien", () => {
+  const blk = (s) => { const a = s.indexOf("CREATE OR REPLACE FUNCTION public.eigene_meldungs_kanaele()"); return s.slice(a, s.indexOf("$function$;", a) + 11); };
+  it("texte : le bloc de 423130 mot pour mot ; rien d'effacé", () => {
+    expect(blk(HF2_INV)).toBe(blk(S423130));
+    expect(blk(HF2_INV)).toContain("where not (public.komm_schalter_an('komm:konto_inaktiv_zu') and not public.komm_konto_aktiv())");
+    expect(HF2_INV.replace(/^\s*--.*$/gm, "")).not.toMatch(/\b(drop|delete|truncate)\b/i);
+  });
+  it("joué : compte désactivé + komm AN → aucun canal ; actif → ses canaux ; puis re-aller 696300", async () => {
+    await W.exec(HF2_INV);
+    try {
+      await schalter({ [KOMM]: "an" });
+      expect(await kanaele("inaktiv")).toEqual([]);
+      expect((await kanaele("einsatzleiter")).length).toBeGreaterThan(0);
+      await ohne(KOMM);
+      expect((await kanaele("inaktiv")).length).toBeGreaterThan(0);
+    } finally { await ohne(KOMM); await W.exec(MIG); }
+    await schalter({ [KOMM]: "an" });
+    expect(await kanaele("inaktiv")).toEqual([]);
+    await ohne(KOMM);
   });
 });
