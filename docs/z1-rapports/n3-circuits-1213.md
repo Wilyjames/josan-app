@@ -437,3 +437,18 @@ N1 fait déjà l'escalade Netz et le Relais dans `20261213696200_n1_eskalation_k
   - l'inverse.
 - **Registre des déclencheurs de `app_state`** (`c-eventlog-stand` ⑤) : 129 → 130, le mien est vérifié par son nom. La liste de vertretung-pglite est complétée.
 Sha : 0daa9b9efd.
+
+**Captures des lignes 19/94** (demande de Z1, clé AN) : `captures-n3-q2-1213/19-ausfall-*`, à 390, 1440, 1920 et 2560 px, en clair et en sombre, plus une capture clé AUS ; toutes relues.
+- **Scène** `n3-krank-ausfall`. Ses trois faits sont ceux que 731400 a écrits dans PGlite et que `zwilling_fakten_lesen` a rendus à l'Einsatzleitung. On y voit deux écrans :
+  - Bestätigungen, avec le panneau de F5b (les remplaçants) ;
+  - la file de l'Einsatzleitung, avec trois cartes « Schicht ohne Besetzung · date » et la ligne « Ausfall · fehlt 15.12.2026–18.12.2026 ».
+- **Aucun motif visible** : la Krankmeldung de la scène porte le motif inventé « Grippe (erfunden) », et ni lui ni « krank » n'apparaissent.
+- **Contrôles du script**, aux 9 vues : pas de défilement horizontal, ni `<select>`, ni champ date, ni texte technique, ni erreur console.
+- **Clé AUS** : la file est vide de ces faits.
+- **Où les captures ont été prises** : F5b n'est pas dans cette branche. Elles l'ont été dans un arbre temporaire de `z1/zwilling-fusion-1213`, avec la scène copiée telle quelle. Sur cette branche, la scène dit que le panneau F5b est absent au lieu de l'inventer.
+- **Défaut de la file trouvé à la relecture**, déjà là avant pour tout fait d'événement du serveur : l'écran écrivait « blitz » (le nom de l'icône) et « Verantwortlich null ». C'est corrigé sur deux lignes existantes d'Entscheidungsfeld (« ⚡ », « noch niemand ») ; 15 bancs d'Entscheidungsfeld sont verts.
+- **Deux rouges déjà présents sur le HEAD poussé**, sans lien avec ce geste et non touchés :
+  - `ma-chat-sprache-ui` (AudioAufnahme) ;
+  - `k1676-aktionen` (le code de Verlauf `zwilling_profil_traeger` de HF2, sans libellé).
+
+Sha : 4711b5269b.
