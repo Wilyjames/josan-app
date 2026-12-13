@@ -183,7 +183,7 @@ export default function ProfilZieleVoll({ drole = "", kompass = null, onGehZu = 
     const v = ketteVoll(weeks, { lnState: daten && daten.lnState, istState: daten && daten.istState, projekte: daten ? daten.projekte : [], stand: daten && daten.stand, vorschau: false });
     const mo = heute ? montagVon(heute) : "";
     const diese = weeks.filter((w) => { const m = w && w.monday ? dayDate(w.monday, 0) : null; return m && isoDay(m) === mo; });
-    const kw = ketteVoll(diese, { lnState: daten && daten.lnState, istState: daten && daten.istState, projekte: daten ? daten.projekte : [], bis: heute || null, stand: daten && daten.stand });
+    const kw = ketteVoll(diese, { lnState: daten && daten.lnState, istState: daten && daten.istState, projekte: daten ? daten.projekte : [], bis: heute || null, stand: daten && daten.stand, historie: daten && daten.historie });
     const soll = sollJeGliederVoll(daten && daten.soll ? daten.soll.soll : [], anteileAusHistorie(daten && daten.historie ? daten.historie.zeilen : []), { gemessen: kw.gemessen });
     const eigene = bedingungenMessen(kompass && kompass.gelesen ? kompass.aufgaben : [], kw.einsaetze).filter((b) => b.profil === drole);
     const gewicht = daten ? (profilSollAusGesamt(kw.kette, soll, eigene)[drole] || null) : null;

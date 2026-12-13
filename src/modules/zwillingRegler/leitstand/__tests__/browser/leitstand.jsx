@@ -20,7 +20,7 @@ import { ReglerPanel } from "../../../etape7/ReglerSeite.jsx";
 const q = new URLSearchParams(location.search);
 setDemo(true);
 if (q.get("dark") === "1") document.documentElement.dataset.theme = "dark";
-const karte = { "zwilling:leitstand_voll_1213": "an", "zwilling:fristen_wirken_1213": "an", "zwilling:regler_1213": "an", "zwilling:stundenkette_1213": "an", ...(q.get("premium") === "1" ? { "zwilling:leitstand_premium_1213": "an" } : {}), ...(q.get("prem") === "1" ? { "zwilling:premium_ueberall_1213": "an" } : {}), ...(q.get("q6") === "1" ? { "zwilling:q6_konzept_1213": "an", "zwilling:regler_premium_1213": "an" } : {}) };
+const karte = { "zwilling:leitstand_voll_1213": "an", "zwilling:fristen_wirken_1213": "an", "zwilling:regler_1213": "an", "zwilling:stundenkette_1213": "an", ...(q.get("premium") === "1" ? { "zwilling:leitstand_premium_1213": "an" } : {}), ...(q.get("prem") === "1" ? { "zwilling:premium_ueberall_1213": "an" } : {}), ...(q.get("q6") === "1" ? { "zwilling:q6_konzept_1213": "an", "zwilling:regler_premium_1213": "an" } : {}), ...(q.get("mess") === "1" ? { "zwilling:messung_alles_1213": "an" } : {}) };   // ?mess=1 : MESURE ligne 53
 schalterLeserSetzen(() => karte); _readFromFuerBank(karte);
 const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
@@ -46,6 +46,9 @@ const HIST = []; for (let w = 0; w < 6; w++) { const d = new Date(Date.UTC(2026,
 const FRISTEN = [{ art: "objektiv", element: "entscheidung_2t", portee: "firma", portee_ref: "", wert: 3, einheit: "werktage", herkunft: "leitung" }, { art: "vorwarnung", element: "abfahrt", portee: "firma", portee_ref: "", wert: 96, einheit: "stunden", herkunft: "leitung" }];
 const DATEN = { weeks: [VOR, DIESE, NAECHSTE], lnState: LN, istState: IST, projekte: [PROJEKT], soll: { soll: [{ ziel: "glied:5", wert: 0.9, einheit: "anteil", art: "ersetzt" }], darf_regeln: true }, historie: { zeilen: HIST }, fristen: FRISTEN,
   quellen: { vorschuss: [{ id: "v1", typ: "vorschuss", status: "offen", createdAt: "2026-12-08T09:00:00Z" }, { id: "v2", typ: "vorschuss", status: "offen", createdAt: "2026-12-10T09:00:00Z" }] }, stand: new Date(Date.now() - 12 * 60000).toISOString() };
+// ?mess=1 (MESURE ligne 53) : ni LN ni Ist-Zeit lus — les maillons 5 et 6 reçoivent l'estimation de l'observateur
+// (historique), marquée « geschätzt » ; le maillon 4 reste mesuré (Durchführung constatée).
+if (q.get("mess") === "1") { DATEN.lnState = null; DATEN.istState = null; }
 leitstandLeserSetzen(async () => DATEN);
 const FAELLE = [
   { id: "f1", regel: "einweisung_fehlt", text: "Einweisung fehlt", sid: "s-nKW50-erfunden-1", aktion: { view: "durchfuehrung" }, verantwortlich: "qm", stand: "2026-12-06" },

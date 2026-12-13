@@ -16,6 +16,8 @@
 //   · Le Soll : historique hebdomadaire (zwilling_kette_woche) → Historie, valeur atteignable, proposition de resserrer un
 //     Soll tenu 4 semaines, signal « nie erreicht » ; le Soll des profils descend du Soll général.
 // ============================================================
+import { messungAn } from "../messung/schalter.js";   // MESURE · ligne 53
+import { ketteSchaetzen, istSchaetzung } from "../messung/schaetzung.js";
 import { weekEinsaetze, geplanteSchicht } from "../../../lib/woche.js";
 import { dayDate, isoDay } from "../../../lib/dates.js";
 import { istKeinName } from "../../../lib/dispo/wocheErsetzenPlan.js";
@@ -227,8 +229,12 @@ export function verlusteJeGlied(nr, einsaetze = [], faelle = [], gemessen = new 
 /** Toute la chaîne d'une ou plusieurs semaines. */
 export function ketteVoll(weeks, opt = {}) {
   const m = wochenMessenVoll(weeks, opt);
-  const kette = ketteSumme(m.jeProjekt);
-  return { kette, einsaetze: m.einsaetze, gemessen: new Set(kette.glieder.filter((g) => g.gemessen).map((g) => g.nr)) };
+  // MESURE · ligne 53 (zwilling:messung_alles_1213) : `opt.historie` (lignes zwilling_kette_woche) → les maillons 4-6
+  // manquants reçoivent l'estimation de l'observateur, marquée ; jamais en aperçu, jamais comptée « gemessen ».
+  const schaetzen = !!(opt.historie && !opt.vorschau && messungAn());
+  const jeProjekt = schaetzen ? ketteSchaetzen(m.jeProjekt, opt.historie.zeilen || []) : m.jeProjekt;
+  const kette = ketteSumme(jeProjekt);
+  return { kette, einsaetze: m.einsaetze, gemessen: new Set(kette.glieder.filter((g) => g.gemessen && !(schaetzen && istSchaetzung(g))).map((g) => g.nr)) };
 }
 
 // ------------------------------------------------------------
