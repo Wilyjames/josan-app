@@ -110,8 +110,8 @@ export function ZpKette({ glieder = [], label = "", legende = "" }) {
   );
 }
 
-export function ZpAktion({ art = "prim", breit = false, children, ...rest }) {
-  return <button type="button" className="zp-aktion" data-art={art} data-breit={breit ? "" : undefined} {...rest}>{children}</button>;
+export function ZpAktion({ art = "prim", breit = false, children, onClick, ...rest }) {   // Z1 HF3 : onClick nommé (audit-gesten ① : un bouton porte son geste en clair)
+  return <button type="button" className="zp-aktion" data-art={art} data-breit={breit ? "" : undefined} onClick={onClick} {...rest}>{children}</button>;
 }
 
 /** L'action principale, évidente : surtitre, quoi, pourquoi, un bouton. */
