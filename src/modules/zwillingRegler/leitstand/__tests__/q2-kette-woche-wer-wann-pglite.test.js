@@ -19,6 +19,7 @@ const lies = (f) => fs.readFileSync(path.join(process.cwd(), f), "utf8");
 const MIG = lies(`supabase/migrations/${MIGRATION}`);
 const INV = lies(`supabase/rollback/${MIGRATION.replace(".sql", "_inverse.sql")}`);
 const LS = "zwilling:leitstand_voll_1213";
+const MIT_650100 = fs.readdirSync(path.join(process.cwd(), "supabase", "migrations")).some((f) => f.startsWith("20261213650100_"));
 let W;
 
 const helfer = (db) => {
@@ -64,17 +65,22 @@ describe("② la lecture : quand, quel profil, quelle Vertretung", () => {
     for (const k of ["ma", "anon"]) expect(await H.als(k, "select public.zwilling_kette_woche_lesen() r"), k).toBe("42501");
     const mo = String((await H.q("select public.zwilling_montag_heute()::text m"))[0].m);
     const w = minus(mo, 14);
-    expect(await H.als("einsatzleiter", "select public.zwilling_kette_woche_schreiben($1::date, $2::jsonb) r", [w, J({ 1: 50, 2: 40 })])).toMatchObject({ neu: 2 });
+    // l'écriture : la Leitung (chefin). Depuis 20261213650100 (t6, décision Z1), l'Einsatzleiter ne l'écrit plus : 42501 —
+    // dans un arbre qui porte 650100, le banc l'exige ; dans un arbre sans elle, la règle d'hier (il écrivait) reste.
+    const einsatzleiter = await H.als("einsatzleiter", "select public.zwilling_kette_woche_schreiben($1::date, $2::jsonb) r", [minus(mo, 21), J({ 1: 10 })]);
+    if (MIT_650100) expect(einsatzleiter).toBe("42501");
+    else expect(einsatzleiter).toMatchObject({ neu: 1 });
+    expect(await H.als("chefin", "select public.zwilling_kette_woche_schreiben($1::date, $2::jsonb) r", [w, J({ 1: 50, 2: 40 })])).toMatchObject({ neu: 2 });
     const l = await H.als("lohn", "select public.zwilling_kette_woche_lesen() r");
     const z = l.zeilen.filter((x) => x.montag === w);
     expect(z.length).toBe(2);
     for (const x of z) {
       expect(Date.parse(x.geschrieben_am)).toBeGreaterThan(Date.now() - 3600 * 1000);
-      expect(x.durch_profil).toBe("einsatzleiter");
+      expect(x.durch_profil).toBe("chefin");
       expect(x.in_vertretung).toEqual([]);
       expect(Object.keys(x).sort()).toEqual(["durch_profil", "geschrieben_am", "glied", "in_vertretung", "montag", "stunden"]);
     }
-    expect(J(l)).not.toContain(KONTEN.einsatzleiter.sub);
+    expect(J(l)).not.toContain(KONTEN.chefin.sub);
   });
 });
 
