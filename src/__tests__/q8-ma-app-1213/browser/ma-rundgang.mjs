@@ -13,6 +13,7 @@
 //      ne montre aucun texte technique.
 //  Sortie : JSON (--json <fichier>) + captures (--aus <dossier>). Code 0 vert, 1 rouge, 2 banc cassé.
 //    node src/__tests__/q8-ma-app-1213/browser/ma-rundgang.mjs --dist <dir> [--aus <dir>] [--json <f>] [--neu-bauen]
+//      [--reiter heute,plan] [--gesten keine|chat,…] [--nur-gesten] [--schalter ma:zwilling_einfach_1213=an]
 //  Nur localhost : tout le reste est coupé.
 // ============================================================
 import fs from "node:fs";
@@ -58,6 +59,13 @@ const APP = `http://${HOST}:${server.address().port}/`;
 let db;
 try { ({ db } = await weltBauen({ log: (s) => console.error("[welt] " + s) })); }
 catch (e) { console.error("BANC CASSÉ (welt) : " + e.message); process.exit(2); }
+//  --schalter a=an,b=an : des clés posées dans read_from de la base DU BANC (jamais ailleurs), ex. ma:zwilling_einfach_1213=an.
+const SCHALTER = arg("schalter", null);
+if (SCHALTER) {
+  const k = Object.fromEntries(SCHALTER.split(",").map((x) => x.split("=")).filter((x) => x[0] && x[1]));
+  await db.query(`insert into public.app_config (key, value) values ('read_from', $1::jsonb)
+    on conflict (key) do update set value = public.app_config.value || excluded.value`, [JSON.stringify(k)]);
+}
 const nutzer = new Map(KONTEN.map((k) => [k.email, k]));
 const konto = KONTEN.find((k) => k.drole === "mitarbeiter");
 const rest = new PgRest(db, nutzer);
@@ -201,7 +209,8 @@ try {
   await ruhe(1500);
   bericht.tabs = await page.evaluate(() => [...document.querySelectorAll('[data-anker^="ma-tab-"]')].map((b) => b.getAttribute("data-anker").slice(7)));
   const NUR_GESTEN = process.argv.includes("--nur-gesten");
-  for (const id of NUR_GESTEN ? [] : REITER) {
+  const NUR_REITER = arg("reiter", null);
+  for (const id of NUR_GESTEN ? [] : REITER.filter((r) => !NUR_REITER || NUR_REITER.split(",").includes(r))) {
     const da = await reiter(id);
     if (!da) { bericht.reiter.push({ name: id, fehlt: true }); continue; }
     for (const dunkel of [false, true]) {

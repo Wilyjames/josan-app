@@ -434,7 +434,7 @@ export function NeuInTeamKarte({ eintraege = [], ungelesen = 0, onTeam = null, o
 /** HOTFIX 5 : la liste de Heute est-elle entièrement lue ? (la même règle que `bereit`, plus bas) */
 const bereitListe = (gelesen, leser, V, aushaengeOffen) => !!gelesen && (!leser || !!V.aushaenge || aushaengeOffen !== null);
 export default function MaHeute({ q, name = "", jetzt = null, basis = [], basisGelesen = false, naechste = null, zurUnterschrift = null,
-  onPlan = null, onDokument = null, onNichtErhalten = null, onAushaenge = null, onAbweichung = null, onJosan = null, josanHinweis = null, neuInTeam = null, kw = "", vorgabe = null, unterwegs = null, lageKarte = null }) {
+  onPlan = null, onDokument = null, onNichtErhalten = null, onAushaenge = null, onAbweichung = null, onJosan = null, josanHinweis = null, neuInTeam = null, kw = "", vorgabe = null, unterwegs = null, lageKarte = null, lage = null }) {
   // `vorgabe` : réservé au seed de DEV (vorschau/heuteSeed.js, jamais en prod) — Schicht du jour, semaine,
   // liste et Aushänge déjà faits, pour mesurer l'écart contre les images sans réseau ni base.
   const V = vorgabe || {};
@@ -486,7 +486,7 @@ const zuWartetN = zurUnterschrift && zurUnterschrift.gemessen ? zurUnterschrift.
   // (la première ligne de la liste la plus pressante) ; l'en-tête montre déjà la Schicht et la liste dit déjà « Nichts
   // offen » : ni l'une ni l'autre n'est répétée. AUS : null, l'emplacement et l'ordre de Heute ne changent pas.
   const jetztZeile = maEinfachAn() && !nurLesen && bereitListe(gelesen, leser, V, aushaengeOffen) && Array.isArray(liste) && liste.length ? ((aufgabenGruppieren(liste)[0] || {}).liste || [])[0] || null : null;
-  const stand = jetztZeile ? <DeinStandKarte jetzt={{ ...jetztZeile, dueKlasse: jetztZeile.due ? fristKlasse(jetztZeile) : "", ic: zeileBild(jetztZeile.id)[0], icStil: COL[zeileBild(jetztZeile.id)[1]] }} nurLesen={nurLesen} /> : null;
+  const stand = maEinfachAn() && !nurLesen ? <DeinStandKette q={q} name={name} zeit={zeit} lage={lage} zurUnterschrift={zurUnterschrift} aushaenge={aushaengeListe} fgListe={fgQ.isSuccess ? fgQ.data || [] : undefined} jetzt={jetztZeile} nurLesen={nurLesen} /> : null;   // HF5 bis (13.12) : sa chaîne (concept ch. 6) + la seule prochaine action
   const heldKern = s0
     ? <HeldSchicht schicht={s0} jetzt={zeit} me={q.me} nurLesen={nurLesen} toast={q.toast} zuUnterschrift={zurUnterschrift && zurUnterschrift.gemessen ? zuListe.length : null} zuWartet={zuWartetN}
       onUnterschrift={zuZeigen} onFahrgemeinschaft={q.onSchicht} onChat={q.onChat ? () => q.onChat(s0) : null} fgText={fgText} anr={ms && ms.einsatz ? ms.einsatz.anr : ""} />
@@ -537,6 +537,6 @@ const zuWartetN = zurUnterschrift && zurUnterschrift.gemessen ? zurUnterschrift.
 // M9 C24-2 (30.11.2026) : la carte du Gesprächstermin (abwesenheit), import STATIQUE — aucun chunk neuf ; AUS = null.
 import GespraechTerminHeuteKarte from "../abwesenheit/components/GespraechTerminHeuteKarte.jsx";
 // HOTFIX 5 (13.12.2026) : « Dein Stand » (ma:zwilling_einfach_1213), import STATIQUE ; AUS = null.
-import { DeinStandKarte, maEinfachAn } from "../maHeute/components/DeinStand.jsx";
+import { DeinStandKette, maEinfachAn } from "../maHeute/components/DeinStand.jsx";
 // K2 (05.12.2026) : Mein digitaler Zwilling app MA (zwilling:mein_zwilling_ma_1205), import STATIQUE — aucun chunk neuf ; AUS = null.
 import MeinZwillingPlatz from "../maHeute/components/MeinZwillingPlatz.jsx";
