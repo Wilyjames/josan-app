@@ -160,8 +160,7 @@ Résultats (exécutés) :
     Kraftstoff-Manager mit Grund frei. »), même trace `doppelVersuche` qu'un doublon vu chez lui, **avant** l'écriture ;
   - l'écran : si le refus serveur arrive quand même (course), `fehlerKlartext` dit la phrase claire, plus « ungültig »
     (`src/lib/fehlerKlartext.js`, une ligne ajoutée à la ligne existante des `VORAB`).
-- Remarque : la règle « ticket » du garde ne s'est pas déclenchée sur le modèle, même par écriture directe ; la fonction
-  ne fait que rejouer le garde, ce point est hors N1.
+- Remarque : la règle « ticket » du garde — voir §6.2 (elle fonctionne ; c'était le banc qui était faux).
 
 ### 5.2 Les 5 plus lentes du balayage (moyenne sur 20 comptes × 4 entrées, modèle PGlite, 1535 lignes de catalogue)
 
@@ -197,3 +196,58 @@ Résultats (exécutés) :
 
 Écrans : aucun écran ne change de forme (seule la phrase d'un refus) — pas de nouvelle capture.
 Glocke adressée à un rôle (RLS) : laissée au lot t6, non touchée.
+
+## 6. Suite du 13.12 (3e message de Z1) — le message des refus, la règle « ticket »
+
+Fusion de `z1/zwilling-fusion-1213` @ 11aa36ead8 (merge signé Z1). **600300 part bien du dernier corps** :
+`zwilling_regler_lesen`, `zwilling_autonomie_lesen` et leurs aides (`_stufe`, `_grenze`, `_verlauf`,
+`zwilling_zeile_profile`, `zwilling_autonomie_messung`) ne sont redéfinis par aucune migration de la fusion
+(05/08/10/11/11.5/11.44/12/14/15.3/17/500610 les appellent seulement) ; banc d'égalité rejoué après la fusion : vert.
+Préfixes à 14 chiffres 600100–600400 : libres dans la fusion.
+
+### 6.1 Le compteur `client_fehler` garde le message des refus
+
+- **Avant** : (jour, cible, sqlstate, n), sans message (choix du 30.11) — le 23514 du 07.12 était muet.
+- **Maintenant** (migration `20261213600400_n1_client_fehler_meldung.sql`, additive) : colonne `meldung` (le dernier
+  message par jour/cible/sqlstate, 120 signes), `client_fehler_meldung_saeubern`, `client_fehler_zaehlen` remplacée
+  (« m » facultatif par entrée), lecture neuve `client_fehler_meldungen` (même droit config.write ;
+  `client_fehler_uebersicht` inchangée). Inverse : l'ancien corps, le droit de lecture retiré ; colonne et messages
+  restent (rien d'effacé).
+- **Aucune donnée personnelle, aucun montant** : le nettoyage (serveur, et le même côté client) retire e-mail, uuid,
+  texte entre guillemets, nombres et montants, puis applique une **liste blanche** : seuls restent les mots écrits par
+  le code dans les messages de refus des migrations (2 479 mots, `src/lib/fehlerWortschatz.js`, générés par
+  `scripts/n1-fehler-wortschatz.mjs` depuis les migrations < 600400, la même liste recopiée dans la fonction serveur) ;
+  tout autre mot (un nom, une valeur) devient « … ». « Anna Arndt darf nicht » → « … darf nicht ». Un message anglais de
+  Postgres (57014) ne passe pas → aucun message (pas de texte technique brut). Seulement pour un vrai SQLSTATE.
+- **Client** : `fehlerMerken(ziel, sqlstate, meldung)` ; la réponse PostgREST passe son `message` ; l'envoi porte
+  `m`. **Lecture** : la carte Diagnose « Fehler · SQLSTATE » montre, sous chaque ligne, « ↳ Meldung: … ».
+- **Banc existant modifié (justifié)** : `src/__tests__/fehler-zaehler-1130/fehler-zaehler-client.test.js` ② et ③
+  figeaient « aucun message ne part » — c'est le comportement que Z1 a demandé de changer. Toutes les vérifications
+  de données personnelles restent (Anna, Arndt, Bernd, 99.99, 1234, lohnsaetze, Hallo) ; seul « darf » (mot du code)
+  sort de la liste interdite, et l'envoi attendu porte `m: "… darf nicht"`. Ce banc a d'ailleurs révélé que le
+  premier nettoyage (guillemets + chiffres seulement) laissait passer un nom sans guillemets : d'où la liste blanche.
+- `vertretung-pglite.test.js` : la liste des migrations y reçoit 600200, 600300, 600400 (comme à chaque fusion).
+- **Écran** : la carte Diagnose change (ligne « ↳ Meldung » sous chaque refus) — captures 2560×1080, 1920×1080,
+  1440, 390, clair et sombre : `docs/z1-rapports/captures-n1-1213/` (8 fichiers, page de banc
+  `src/modules/diagnose/__tests__/browser/client-fehler.html`, script `scripts/n1-captures-client-fehler.mjs`,
+  127.0.0.1 seulement). Relues : aucun débordement horizontal (mesuré), aucune erreur de page. Premier essai en 5e
+  colonne écarté : à 390 px la date et l'en-tête se coupaient lettre par lettre.
+
+### 6.2 La règle « ticket » du garde `trg_11` « qui ne se déclenche jamais »
+
+- **Prouvé au banc, cause trouvée** : `tankbeleg_doppel_gelesen(t, feld)` vaut **NULL** quand le ticket n'a pas de clé
+  `unsicher` (`jsonb_typeof(NULL) = 'array'` → NULL ; `not (NULL and …)` → NULL) ; le miroir client
+  (`doppelbeleg.js gelesen`) compte, lui, le champ. Mes tickets de banc n'avaient pas `unsicher`.
+- **Pas un défaut réel** : chaque ticket de l'app naît dans `ocrFelderAusText` (kraftstoff/logic.js, depuis le Bloc 16,
+  août — avant le garde d'octobre), qui pose **toujours** `unsicher` (tableau, vide si tout est lu) ; aucun autre
+  écrivain de `ocrTickets` dans `src/`. Avec `unsicher: []`, la règle « ticket » refuse (écriture réelle 23514
+  `(ticket)`), « einkauf » aussi. **Aucune migration.**
+- Épinglé : `n1-tankbeleg-ticket-regel-pglite.test.js` ④ rougit si un ticket naît un jour sans `unsicher` (il faudrait
+  alors rendre `tankbeleg_doppel_gelesen` sûre face au NULL : `not coalesce(…, false)`).
+
+### 6.3 Bancs de la suite
+
+| banc | ce qu'il prouve |
+|---|---|
+| `n1-client-fehler-meldung-pglite.test.js` (6) | message gardé et nettoyé, netz sans message, précédent gardé ; client hostile nettoyé par le serveur ; lecture config.write / 42501 ; miroir client = serveur + liste blanche identique et régénérable ; inverse ; client (envoi `m`, réponse PostgREST, carte) |
+| `n1-tankbeleg-ticket-regel-pglite.test.js` (4) | ticket et einkauf refusent (OCR réel) ; « unsicher » respecté ; divergence latente épinglée ; l'OCR pose toujours `unsicher` |
