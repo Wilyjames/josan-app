@@ -11,6 +11,7 @@ import { describe, it, expect, vi } from "vitest";
 import { submitAusApp } from "./_appQuelle.js";
 import { saveFile as echtesSaveFile } from "../../lib/files.js";
 import * as Fix from "../../modules/ma/auditFix1208.js";
+import { fehlerKlartext } from "../../lib/fehlerKlartext.js";   // INV (13.12) : le submit d'App.jsx l'appelle depuis 95d78525a8 — la vraie fonction, comme App.jsx l'importe
 
 function welt(p = {}) {
   const d = {
@@ -27,6 +28,7 @@ function welt(p = {}) {
     KRANK_AU_OHNE_NETZ_GLOCKE: " · AU fehlt", KRANK_AU_OHNE_NETZ_TEXT: "AU ohne Netz",
     notificationsRepository: { sendeAlle: vi.fn(async () => {}) },
     wartetInSchlange: () => false, WARTET_TEXT: "wartet",
+    fehlerKlartext,
     ...Fix, auditFix1208An: () => false, maAuditFix1208An: () => false,   // M3 train-1208d : import MA renommé dans App.jsx (doublon avec planung)
     ...p,
   };
