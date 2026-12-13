@@ -68,10 +68,11 @@ export const MA_EIGEN = ["/src/modules/notation/components/MaStellungnahme.jsx"]
  *    · ses imports sont TOUS déjà chargés quand on l'ouvre (index, rolldown-runtime, vendor-start, geteilt) :
  *      le fichier commun ne tire aucun morceau de plus. Rien sous lohn, rien de l'entrée MA allégée (MaSchlank, qui
  *      ne charge pas geteilt), rien de HUELLE_DAZU.
- *  Le coût : ouvrir l'un charge les 16 (≈ 18 Ko gz en tout), une fois, puis le cache. */
+ *  Pas de faulVorladen.js : AuthGate le charge juste après la connexion, il tirerait le groupe à chaque démarrage.
+ *  Le coût : ouvrir l'un charge les 15 (≈ 17 Ko gz en tout), une fois, puis le cache. */
 export const FAUL_KLEIN = [
   "/src/modules/zeitbefund/zf06Leser.js", "/src/lib/kundenmodus-gastgeber.js", "/src/modules/abwesenheit/ausDurchfuehrung.js",
-  "/src/modules/bestaetigung/zurueckGlocke.js", "/src/lib/faulVorladen.js", "/src/modules/notifications/notfallSakra.js",
+  "/src/modules/bestaetigung/zurueckGlocke.js", "/src/modules/notifications/notfallSakra.js",
   "/src/lib/dokument/maKatalog.js", "/src/modules/ketten/components/ErsatzSimulation.jsx", "/src/modules/material/components/MaterialVerbrauchsart.jsx",
   "/src/modules/audit/components/MaNkErklaerungen.jsx", "/src/modules/einsatzsteuerung/components/WochePruefen.jsx",
   "/src/modules/assistent/components/AssistentFrageSpaet.jsx", "/src/modules/kennzahlenSchirm/KennzahlenSchirm.jsx",
@@ -151,7 +152,7 @@ export function chunkPlan({ startDazu = START_DAZU, huelleDazu = HUELLE_DAZU, ma
     // passe AVANT geteilt-spaet, sinon geteilt-spaet la prendrait avec lui.
     { name: "geteilt-ma", test: (id) => plan.maGeteilt.has(id), priority: 12 },
     { name: "geteilt-spaet", test: (id) => SRC.test(norm(id)) && !NM.test(id), priority: 10, minShareCount: 2 },   { name: "demodata", test: (id) => /\/src\/lib\/demo\/[^/]+\.demodata\.js$/.test(norm(id)), priority: 5 },   // CHUNK-PLAN 39 (M2.chef-serveur-2, jeton M4 …rgkb) : les semis de démo en UN fichier (14 → 1), APRÈS geteilt-spaet : il ne prend que les restes
-    { name: "faul-klein", test: (id) => FAUL_KLEIN.some((k) => norm(id).endsWith(k)), priority: 4 },   // Q11 (13.12) : 16 petits morceaux à la demande en un fichier (16 → 1), APRÈS demodata : il ne prend que les restes
+    { name: "faul-klein", test: (id) => FAUL_KLEIN.some((k) => norm(id).endsWith(k)), priority: 4 },   // Q11 (13.12) : 15 petits morceaux à la demande en un fichier (15 → 1), APRÈS demodata : il ne prend que les restes
   ];
   return { plugin, gruppen, plan: () => plan };
 }
