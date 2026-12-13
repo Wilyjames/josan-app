@@ -36,3 +36,15 @@ describe("ligne 145", () => {
     expect(JSON.stringify(n)).not.toMatch(/Anna|Bernd/);
   });
 });
+
+describe("ligne 361 — « Stand » de la source, à l'heure de Berlin", () => {
+  it("quelleZeile ajoute la dernière écriture lue au serveur ; illisible ou absente : rien", async () => {
+    const { quelleZeile, deStand } = await import("../ziele.js");
+    const def = { text: "Quelle: aktive Projekte" };
+    expect(quelleZeile(def, { stand_quelle: "2026-12-12T13:05:00Z" })).toBe("Quelle: aktive Projekte · Stand 12.12.2026, 14:05");
+    expect(quelleZeile(def, { stand_quelle: "2026-07-01T22:30:00Z" })).toBe("Quelle: aktive Projekte · Stand 02.07.2026, 00:30");
+    expect(quelleZeile(def, { stand_quelle: null })).toBe("Quelle: aktive Projekte");
+    expect(quelleZeile(def, { stand_quelle: "kaputt" })).toBe("Quelle: aktive Projekte");
+    expect(deStand("")).toBe("");
+  });
+});

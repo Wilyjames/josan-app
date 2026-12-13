@@ -73,14 +73,15 @@ export function messungFaelle(def, messung) {
   if (!def || !messung || typeof messung !== "object") return null;
   const q = def.lokal ? (messung.lokal || {})[def.quelle] : (messung.quellen || {})[def.quelle];
   if (!q || typeof q !== "object" || !Array.isArray(q.faelle)) return null;
-  if (!(Number(q.basis) > 0)) return { leer: true, seit: isoTag(q.seit) || isoTag(messung.seit) };
+  const stand = q.stand_quelle ? { stand_quelle: txt(q.stand_quelle) } : {};   // ligne 361
+  if (!(Number(q.basis) > 0)) return { leer: true, seit: isoTag(q.seit) || isoTag(messung.seit), ...stand };
   const faelle = q.faelle.filter((f) => f && typeof f === "object").map((f) => ({
     id: txt(f.id), text: txt(f.text) || "Fall", seit: f.seit == null ? null : txt(f.seit), tag: isoTag(f.tag),
     ...(Number.isFinite(Number(f.stunden)) && f.stunden !== null ? { stunden: Number(f.stunden) } : {}),
     ...(f.geste && GESTEN[f.geste] ? { geste: f.geste, ref: txt(f.ref) } : {}),
     ...(f.geste === "notenpunkt" && f.vorschlag && typeof f.vorschlag === "object" ? { vorschlag: f.vorschlag } : {}),
   }));
-  return { faelle, fakten: q.fakten && typeof q.fakten === "object" ? q.fakten : null };
+  return { faelle, fakten: q.fakten && typeof q.fakten === "object" ? q.fakten : null, ...stand };
 }
 
 /** La ligne de source à l'écran (avec les faits agrégés de l'AU). */
@@ -91,10 +92,21 @@ export function quelleZeile(def, m) {
   if (f && Number.isFinite(Number(f.abwesenheiten_28t))) {
     teile.push(`28 Tage: ${Number(f.abwesenheiten_28t)} ${Number(f.abwesenheiten_28t) === 1 ? "Krankmeldung" : "Krankmeldungen"}, ${Number(f.tage_28t) || 0} Fehltage`);
   }
+  const st = deStand(m && m.stand_quelle);   // ligne 361 : la dernière écriture de la source, datée par le serveur
+  if (st) teile.push(`Stand ${st}`);
   return teile.join(" · ");
 }
 
 /** « Noch keine Messung seit <Datum> » (sans date lue : sans date, jamais inventée). */
+/** « 12.12.2026, 14:05 » (heure de Berlin) ; une date illisible : rien, jamais inventée. */
+export function deStand(iso) {
+  if (!iso) return "";
+  const d = new Date(String(iso));
+  if (Number.isNaN(d.getTime())) return "";
+  const t = new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }).format(d);
+  return t;
+}
+
 export const nochKeineMessung = (seit) => (deTag(seit) ? `Noch keine Messung seit ${deTag(seit)}` : "Noch keine Messung");
 
 /** Le mot sous « Keine Aktion offen » quand la mesure est lue (r.messung) : vrai pour CE profil. */

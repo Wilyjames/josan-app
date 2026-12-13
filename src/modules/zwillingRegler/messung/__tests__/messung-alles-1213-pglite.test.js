@@ -382,6 +382,22 @@ describe("⑦ 76 — heures en jeu stockées au serveur", () => {
   });
 });
 
+describe("⑧ 361 — fraîcheur de chaque source, datée par le serveur", () => {
+  it.runIf(hat("stand"))("stand_quelle = la dernière écriture de la source ; sans donnée : null ; inverse : le corps d'hier", async () => {
+    await q("update public.app_state set updated_at = '2026-12-12T13:05:00Z' where key = 'state:projekte'");
+    const w = (await lesen("statistiker")).quellen.wirtschaft;
+    const geste = (await q("select max(am) m from public.zwilling_messung_geste where art = 'wirtschaft_geprueft'"))[0].m;
+    const erwartet = geste && new Date(geste) > new Date("2026-12-12T13:05:00Z") ? new Date(geste).toISOString() : "2026-12-12T13:05:00.000Z";
+    expect(new Date(w.stand_quelle).toISOString()).toBe(erwartet);
+    expect(await als("statistiker", "select public.zwilling_messung_stand('wirtschaft') r")).toBe("42501");
+    expect((await q("select public.zwilling_messung_stand('gibt_es_nicht') r"))[0].r).toBe(null);
+    for (const z of Object.values((await lesen("unterkunft")).quellen)) expect(z).toHaveProperty("stand_quelle");
+    await W.exec(lies("supabase/rollback/20261213631100_zwilling_messung_stand_inverse.sql"));
+    expect((await lesen("statistiker")).quellen.wirtschaft).not.toHaveProperty("stand_quelle");
+    await W.exec(lies("supabase/migrations/20261213631100_zwilling_messung_stand.sql"));
+  });
+});
+
 describe("⑥ gestes", () => {
   it("le mauvais profil, un secondaire, une ref invalide : refusés", async () => {
     expect(await als("lohn", "select public.zwilling_messung_geste_setzen('belegung_angepasst', 'ereignis:planaenderung:aa') r")).toBe("42501");
