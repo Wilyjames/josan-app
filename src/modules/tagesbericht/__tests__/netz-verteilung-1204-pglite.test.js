@@ -367,7 +367,9 @@ describe("T16 Verteilung — serveur (PGlite)", () => {
     expect(MIG).toContain("'netz:verteilung_1204'");
     const fns = await q(`select p.proname n, p.prosecdef d, coalesce(p.proconfig::text, '') c, has_function_privilege('authenticated', p.oid, 'execute') a,
       has_function_privilege('anon', p.oid, 'execute') an from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname like 'netz\\_verteilung\\_%' order by 1`);
-    expect(fns.map((f) => f.n)).toEqual([...namen].sort());
+    // N1 (13.12) : 20261213696000 a posé netz_verteilung_konten (la règle unique du moteur, pas T16) sous ce préfixe ; elle reste (aucun DROP),
+    // service_role seul, SECURITY DEFINER, search_path vide : la boucle ci-dessous la juge comme les autres ; seule la liste des noms de T16 l'écarte.
+    expect(fns.map((f) => f.n).filter((n) => n !== "netz_verteilung_konten")).toEqual([...namen].sort());
     for (const f of fns) {
       expect(f.d, f.n).toBe(true);
       expect(f.c, f.n).toMatch(/search_path=(""|\\"\\")/);
@@ -387,7 +389,7 @@ describe("T16 Verteilung — serveur (PGlite)", () => {
     // l'inverse : clé éteinte et plus aucune version qui vaut → les fonctions tombent, la table et son historique restent ; re-aller
     await ohne(CLE);
     await db.exec(INV);
-    expect((await eins("select count(*)::int n from pg_proc where proname like 'netz\\_verteilung\\_%'")).n).toBe(0);
+    expect((await eins("select count(*)::int n from pg_proc where proname like 'netz\\_verteilung\\_%' and proname <> 'netz_verteilung_konten'")).n).toBe(0);   // N1 (13.12) : netz_verteilung_konten est de 696000 (pas de T16) : l'inverse de T16 ne la pose ni ne l'ôte
     expect((await eins("select count(*)::int n from public.netz_verteilung_versionen")).n).toBe(6);
     await db.exec(MIG);
     await schalter({ [CLE]: "an" });
