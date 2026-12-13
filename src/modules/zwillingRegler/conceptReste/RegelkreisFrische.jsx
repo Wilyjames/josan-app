@@ -28,7 +28,7 @@ const CSS = `
 .zrf-stand[data-stufe=stumm]{background:var(--tbd-gefahr-fl);color:var(--tbd-gefahr)}
 .zrf-stand[data-stufe=unbekannt],.zrf-stand[data-stufe=keine]{background:transparent;border:1px solid var(--tbd-line);color:var(--tbd-muted)}
 .zrf-quellen{margin:0;font-size:var(--tbd-t-sm);color:var(--tbd-body);line-height:1.45}
-.zrf-liste{display:flex;flex-direction:column;margin:0;padding:0;list-style:none}
+.zrf-liste{display:flex;flex-direction:column;margin:0;padding:0;list-style:none;max-width:760px}
 .zrf-liste li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px var(--tbd-s3);padding:6px 0;border-top:1px dashed var(--tbd-line-weich);font-size:var(--tbd-t-sm);color:var(--tbd-body)}
 .zrf-liste li:first-child{border-top:0}
 .zrf-liste li>span:first-child{min-width:0;overflow-wrap:anywhere}

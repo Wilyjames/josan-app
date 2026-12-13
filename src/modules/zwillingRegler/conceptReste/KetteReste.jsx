@@ -34,6 +34,7 @@ const CSS = `
 .zkr-feu b{color:inherit;font-weight:700}
 .zkr-kopf{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--tbd-s3);min-width:0}
 @container zsk (min-width:620px){.zkr-kopf{grid-template-columns:repeat(2,minmax(0,1fr))}.zkr-warn{grid-column:1/-1}}
+@container zsk (min-width:1400px){.zkr{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;column-gap:var(--tbd-s5)}.zkr>*{grid-column:1/-1}.zkr>.zkr-kopf{grid-column:1}.zkr>.zkr-zeile{grid-column:2;align-content:center}.zkr-profil{max-width:880px}}
 .zkr-kachel{display:flex;flex-direction:column;gap:4px;padding:var(--tbd-s4);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-l);background:var(--tbd-bg);min-width:0}
 .zkr-kachel>span{font-size:var(--tbd-t-xs);font-weight:650;letter-spacing:.04em;text-transform:uppercase;color:var(--tbd-muted)}
 .zkr-kachel strong{font-size:var(--tbd-t-xxl);font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--tbd-ink);overflow-wrap:anywhere}
