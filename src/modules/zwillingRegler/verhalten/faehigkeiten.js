@@ -70,6 +70,7 @@ export const VERHALTEN_FAEHIGKEITEN = Object.freeze({
   finanzen_wirtschaftlichkeit: { f: ["vorhersagen"], warum: "wirtschaftBefund: Wirtschaftlichkeit je Baustelle gemessen und vorhergesagt" },
   bilanz_verhindert: { f: ["nachvollziehen"], warum: "verhindertBefund belegt aus Momentaufnahme und Verlauf, welcher Fall vor Schichtbeginn geschlossen wurde" },
   cockpit_stundenkette: { f: ["auffaellig", "optimieren"], warum: "kettenBefund nennt die Ausnahmen der Stundenkette; CockpitKette zeigt Ersatz nach Wirkung für die Ausfälle" },
+  gf_kette: { f: ["auffaellig"], warum: "GfKette: der Leitstand im Zahlen-Cockpit — die Kette der Stunde und ihre Ausnahmen, nach Stunden geordnet" },
   nk_wirksamkeit: { f: ["auffaellig"], warum: "wiederkehr: dieselbe Abweichung am selben Objekt nach der gemeldeten Maßnahme wiedergekommen" },
   mappe_ursache: { f: ["verstehen"], warum: "mappeUrsacheBefund: jede Abweichung mit ihrer Ursache (fünf Warum) und dem Glied der Nachweiskette" },
   kontrolle_risiko: { f: ["empfehlen"], warum: "kontrollRisikoBefund reiht die Baustellen nach gemessenem Risiko: Kontrolle zuerst dort" },

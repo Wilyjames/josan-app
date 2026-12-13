@@ -124,7 +124,7 @@ oder nicht anwendbar. Im Zweifel steht `·`.
 | Schirm | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | Σ |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | `cockpit` Cockpit | ✓ | ✓ | · | · | ✓ | ✓ | ✓ | ✓ | · | ✓ | · | ½ | 7 |
-| `gfcockpit` Cockpit | ✓ | ✓ | · | · | · | ✓ | ✓ | · | · | ✓ | · | ½ | 5 |
+| `gfcockpit` Cockpit | ✓ | ✓ | · | · | ✓ | ✓ | ✓ | · | · | ✓ | · | ½ | 6 |
 | `ziele` Ziele | ✓ | ✓ | · | · | · | ✓ | · | · | · | · | · | ½ | 3 |
 
 ### Zwilling
@@ -143,7 +143,7 @@ oder nicht anwendbar. Im Zweifel steht `·`.
 
 ## Summen
 
-63 Schirme mit Bande (die 9 Zwilling-Ansichten ohne Bande zählen hier nicht), 304 belegte Felder.
+63 Schirme mit Bande (die 9 Zwilling-Ansichten ohne Bande zählen hier nicht), 305 belegte Felder.
 
 | Nr. | Fähigkeit | Schirme ✓ |
 |:-:|---|:-:|
@@ -151,7 +151,7 @@ oder nicht anwendbar. Im Zweifel steht `·`.
 | 2 | Verstehen | 63 / 63 |
 | 3 | Ablauf prüfen | 10 / 63 |
 | 4 | Vorhersagen | 27 / 63 |
-| 5 | Auffälliges erkennen | 10 / 63 |
+| 5 | Auffälliges erkennen | 11 / 63 |
 | 6 | Empfehlen | 63 / 63 |
 | 7 | Simulieren | 11 / 63 |
 | 8 | Optimieren | 4 / 63 |
@@ -209,6 +209,7 @@ Schirme mit den wenigsten Fähigkeiten (3): `lohn`, `lohnauto`, `lohnmonat`, `lo
 | `fuhrpark_fahrten_plan` | 5 | fzFahrtenBefund: erfasste Fahrten gegen den Plan, Abweichungen gemeldet | `src/modules/zwillingRegler/verhalten/fuhrparkGeldZwilling.js` | `fzfahrten` |
 | `fuhrpark_kosten_prognose` | 4 | fzKostenBefund: Kosten je Fahrzeug gemessen und vorhergesagt | `src/modules/zwillingRegler/verhalten/fuhrparkGeldZwilling.js` | `fzkosten` |
 | `fuhrpark_plan` | 4, 6 | fuhrparkLage schlägt das Fahrzeug aus dem Plan vor und prüft TÜV, Führerschein und Versicherung gegen die künftigen Schichten | `src/modules/zwillingRegler/verhalten/fuhrparkZwilling.js` | `fzliste`, `fzzuord`, `fzprotokoll`, `fzfuehrerschein`, `fzadac`, `fzwartung`, `fzereignis`, `fzversicherung` |
+| `gf_kette` | 5 | GfKette: der Leitstand im Zahlen-Cockpit — die Kette der Stunde und ihre Ausnahmen, nach Stunden geordnet | `src/modules/zwillingRegler/verhalten/GfKette.jsx` | `gfcockpit` |
 | `kontrolle_risiko` | 6 | kontrollRisikoBefund reiht die Baustellen nach gemessenem Risiko: Kontrolle zuerst dort | `src/modules/zwillingRegler/verhalten/qmZwilling.js` | `qmcockpit`, `ueberwachung` |
 | `kosten_je_baustelle_prognose` | 4 | kostenBefund: Kosten je Einsatztag × geplante Einsatztage | `src/modules/zwillingRegler/verhalten/geldZwilling.js` | `statkosten`, `kosten` |
 | `kosten_zuordnung_vorschlag` | 6 | zuordnungBefund: offene Kosten-Zuordnungen vorgeschlagen | `src/modules/zwillingRegler/verhalten/geldZwilling.js` | `statzuord` |

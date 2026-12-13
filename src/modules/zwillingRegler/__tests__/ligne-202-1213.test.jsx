@@ -54,7 +54,7 @@ describe("① Notation", () => {
 describe("③ GF-Cockpit (rendu à HF3)", () => {
   it("une seule chaîne par écran : gfcockpit garde la GfKette de HF3 ; App.jsx l.6101 est celle d'avant, aucune entrée F5b de chaîne sur gfcockpit", async () => {
     const fs = await import("node:fs");
-    expect(VERHALTEN_JE_VIEW.gfcockpit).toBeUndefined();
+    expect(VERHALTEN_JE_VIEW.gfcockpit).toEqual(["gf_kette"]);   // Z1 fusion (13.12) : la seule chaîne de gfcockpit est la GfKette de HF3 (aucune entrée F5b cockpit_stundenkette)
     const t = fs.readFileSync("src/legacy/App.jsx", "utf8");
     const L = t.split("\n");
     expect(L.length - (t.endsWith("\n") ? 1 : 0)).toBe(22520);
