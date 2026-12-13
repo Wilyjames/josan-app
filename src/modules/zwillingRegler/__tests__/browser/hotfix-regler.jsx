@@ -41,7 +41,7 @@ const AUTO = { zeilen: LEER ? [] : KATALOG.slice(0, 400).map((z, i) => ({ id: z.
   verlauf: { ausgefuehrt: i % 17 === 0 ? 34 : i % 13 === 0 ? 12 : i % 7, korrigiert: i % 11 === 0 ? 1 : 0, fehler: 0, erlaubt: i % 17 === 0 ? 4 : i % 13 === 0 ? 3 : 2 } })), darf_autonomie: LEITUNG };
 const porten = {
   lesen: async () => (q.get("fehler") === "1" ? { fehler: true, code: "" } : LESEN), ziel: async (m) => R.detail(m), autonomieLesen: async () => AUTO,
-  vorschau: async (art, e) => R.vorschau(art, e), speichern: async () => ({ id: "neu" }), annehmen: async () => ({ angenommen: true }), verwerfen: async () => ({}),
+  vorschau: async (art, e) => (art === "ereignis" ? EREIGNIS_DEMO(e) : R.vorschau(art, e)),   // Q6 l.159 : la Kette d'un événement (inventée) speichern: async () => ({ id: "neu" }), annehmen: async () => ({ angenommen: true }), verwerfen: async () => ({}),
   fristSetzen: async () => ({}), sollSetzen: async () => ({}), autonomieSetzen: async () => ({}),
   // Q6 l.136 : « Einstellung testen » (rejeu serveur inventé) ; vorschuss_2t refusé (messung_aus) pour montrer la raison
   uebernehmen: async (id, ok) => (ok ? { angenommen: true, art: "ausfall_personal", woche: "14.12-20.12.26", aktionen: [] } : { rueckfrage: true, art: "ausfall_personal", woche: "14.12-20.12.26", zellen: 6 }),
@@ -50,6 +50,10 @@ const porten = {
     : { gemessen: true, quelle: "faelle", heute: { anzahl: 12, spaet: 5, quote: 58.3 }, simuliert: { anzahl: 12, spaet: Math.max(0, 6 - w), quote: Math.round(((12 - Math.max(0, 6 - w)) / 12) * 1000) / 10 } }),
 };
 const kette = { heute: K.HEUTE, setzen: async () => ({}), lesen: async () => ({ weeks: K.wochen(), lnState: K.lnState(), soll: { soll: [], darf_regeln: LEITUNG }, stand: K.JETZT, durch: {}, ist: {}, anwesen: {}, zukunft: K.zukunft() }) };
+const EREIGNIS_DEMO = (e) => (e.art === "planaenderung" ? { art: "ereignis", ereignis: e.art, grund: "ohne_ablauf", schritte: [] }
+  : { art: "ereignis", ereignis: e.art, ablauf: e.art === "ausfall" ? "abwesenheit_ersatz" : "neue_baustelle", name: e.art === "ausfall" ? "Ersatz finden" : "Neue Baustelle", tun: "starten", ab_schritt: 1,
+    stufe: e.art === "ausfall" ? 0 : 1, start: e.art === "ausfall" ? "nie_automatisch" : "wartet_auf_ja", schon: false, ab: "2026-12-14", ende: e.art === "ausfall" ? "2026-12-17" : "2026-12-24",
+    schritte: (e.art === "ausfall" ? ["Ersatz suchen", "Ersatz bestätigen"] : ["Baustelle anlegen", "Personal planen", "Material bereitstellen", "Unterkunft buchen"]).map((t, i) => ({ nr: i + 1, titel: t, frist: 2, faellig: `2026-12-${String(16 + i * 2).padStart(2, "0")}` })) });
 const tab = q.get("tab") || "ziele";
 
 createRoot(document.getElementById("root")).render(
@@ -115,4 +119,12 @@ if (tab === "vergleich" && q.get("vs") === "1") spaeter(() => {
 }, 500);
 // Q6 l.209 : ?gl=1 — le maillon « Geplant » déplié (effets mesurés, rejeu)
 if (tab === "glieder" && q.get("gl") === "1") spaeter(() => klick('[data-glied] .zrv-kopf'), 600);
+// ?ev=1 : A « Neuer Auftrag », B « Schicht ohne Person » (Ereignis), durchgespielt
+if (tab === "vergleich" && q.get("ev") === "1") spaeter(() => {
+  klick('[data-szenario-seite="A"] .zrv-chip', (b) => b.textContent === "Ereignis");
+  spaeter(() => klick('[data-szenario-seite="A"] [aria-label="Ereignis"] .zrv-chip', (b) => b.textContent === "Neuer Auftrag"), 60);
+  spaeter(() => klick('[data-szenario-seite="B"] .zrv-chip', (b) => b.textContent === "Ereignis"), 120);
+  spaeter(() => klick('[data-szenario-seite="B"] [aria-label="Ereignis"] .zrv-chip', (b) => b.textContent === "Schicht ohne Person"), 180);
+  spaeter(() => klick('[data-geste="vergleich-rechnen"]'), 260);
+}, 500);
 if (tab === "fristen" && q.get("sim") === "1") spaeter(() => klick('[data-frist="objektiv:plan_bestaetigt"] .zpl-knopf, [data-frist="objektiv:plan_bestaetigt"] .zrg-knopf'), 300);
