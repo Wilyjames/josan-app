@@ -76,7 +76,7 @@ import { planBildBlob } from "../lib/planBild.js";
 // SMART · lot E (§2.4) — « Verbunden » : tout ce qui est relié à une personne,
 // à travers les modules. Le volet ne lit rien lui-même ; cet écran lui donne le
 // monde qu'il a MESURÉ, et une source non lue reste absente plutôt que vide.
-import { verbundenFuer } from "../lib/smart/verbunden.js";
+import { verbundenFuer } from "../lib/smart/verbunden.js" ; import * as ZwVh from "../modules/zwillingRegler/verhalten/appHosts.js";   /* Z1 F5b (13.12) : les comportements du ch. 6 sur les écrans d'App.jsx, clé zwilling:modul_verhalten_1213 (AUS : rien rendu, rien lu) */
 import VerbundenPanel from "../modules/smart/components/VerbundenPanel.jsx" ; import ZwillingModulBand from "../modules/zwillingRegler/etape5/ZwillingModulBand.jsx";   /* Z1 étape 5 (13.12) : la bande Zwilling sur chaque écran, clé zwilling:modul_band_1213 (AUS : rien rendu) */
 import { urlaubsAnspruchStandard, vertragsAnspruch } from "../lib/vertrag.js"; import { urlaubAnspruchAusFiche, urlaubSaisieFestAn, urlaubAnspruchStandardFest, URLAUB_NICHT_ERFASST } from "../modules/verwaltung/urlaubSaisieFest.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */
 // S24 (KONF2) : `sperrGruendeText` — la phrase du motif vient de la règle.
@@ -13062,7 +13062,7 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
     chatOeffnen();
     gesendet();
     hinweisZeigen(tt("Text kopiert — im WhatsApp-Chat mit Strg+V einfügen und senden."));};
-  return(<div data-anker="wa" className="wax rf-komm rf-komm-wa">
+  return(<div data-anker="wa" className={"wax rf-komm rf-komm-wa"}><ZwVh.WaErinnerung week={week} waState={waState} go={go}/>
     <div className="wax-bar no-print">
       {darfConf&&<button className="btn-dark" onClick={sendAll}>📨 <span>{tt("Plan an alle senden")}</span></button>}
       {/* 07.10.2026 — LA RELANCE A UN SEUL ÉCRAN. Celle d'ici n'inscrivait

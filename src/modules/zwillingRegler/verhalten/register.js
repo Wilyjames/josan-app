@@ -17,12 +17,14 @@ export const VERHALTEN = Object.freeze({
   // Planung — dans l'ordre de la chaîne
   bestaetigung_risiko: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/bestaetigungRisiko.js", montiert: ["src/modules/bestaetigung/components/UnbestaetigtBoard.jsx"], text: "Bestätigungen mit Risiko zuerst, nach den Antwortgewohnheiten; Schichten bis Montag ohne Zusage gemeldet" }),
   durchfuehrung_abgleich: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/planIstAbgleich.js", montiert: ["src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx"], text: "Nur Widersprüche zwischen Plan und Ist; Übereinstimmendes gesammelt zur Feststellung" }),
+  bestaetigung_erinnerung: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/erinnerungZeitpunkt.js", montiert: ["src/legacy/App.jsx"], text: "Erinnerung zum richtigen Zeitpunkt, nach der gewohnten Antwortzeit jeder Person" }),
   zeitbefund_abgleich: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/planIstAbgleich.js", montiert: ["src/modules/zeitbefund/components/Zeiterfassung.jsx"], text: "Plan, Präsenz, Durchführung und gemeldete Stunden abgeglichen; nur Abweichungen; Freigabe vorgeschlagen" }),
 });
 
 /** Les comportements que la phrase de CET écran annonce. Absent : rien de codé (phrase « geplant »). */
 export const VERHALTEN_JE_VIEW = Object.freeze({
   unbest: Object.freeze(["bestaetigung_risiko"]),
+  wa: Object.freeze(["bestaetigung_erinnerung"]),
   durchfuehrung: Object.freeze(["durchfuehrung_abgleich", "zeitbefund_abgleich"]),
   lohn: Object.freeze(["band"]),
   lohnauto: Object.freeze(["band"]),
