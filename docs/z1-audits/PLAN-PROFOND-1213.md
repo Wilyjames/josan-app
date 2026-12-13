@@ -23,6 +23,20 @@ Ce plan fait foi pour toutes les sessions et tous les agents de Z1. On le suit d
    7. « PROD = sha » écrit au bus.
 5. **Règles de la propriétaire** : paie intouchable, clés interdites jamais allumées, lignes eig intouchables, jamais de DELETE en prod, aucun nom ni secret dans le dépôt.
 
+## 0bis. Ce que « rouge » veut dire
+
+Est rouge **tout ce qui ne marche pas dans l'application**, pas seulement un banc qui échoue :
+- un écran manquant, vide à tort, cassé, qui déborde, en anglais ou avec un message technique ;
+- une fonction, un bouton ou une cloche qui ne fait pas ce qu'il dit ;
+- un circuit métier qui se coupe ;
+- une erreur client ou serveur en prod (`client_fehler`, cron, fonctions) ;
+- une ligne du concept affichée sans être codée ;
+- et aussi un banc qui échoue.
+
+Les lots N1 à N5 et C cherchent ces rouges en exécutant l'application. Le lot R ne couvre que les bancs.
+
+À chaque synchro, Z1 relève aussi l'état de la prod en direct (lot L) : erreurs client du jour, échecs des tâches planifiées, fumée de josan-cockpit.de. Tout rouge trouvé va au lot concerné.
+
 ## 1. Lot R : plus aucun rouge dans la suite de tests
 
 - **Ce qu'il faut couvrir** : les 10 264 fichiers de bancs.
