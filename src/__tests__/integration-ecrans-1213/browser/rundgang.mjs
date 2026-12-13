@@ -197,6 +197,7 @@ let code = 0;
 async function anmelden() {
   await page.goto(APP, { waitUntil: "commit" });
   await page.waitForSelector("input[type=email]", { timeout: 120000 });
+  if (konto.role === "disposition") { await klickText("Disposition", "erst"); await warten(300); }   // l'onglet du bureau sur l'écran d'accueil
   await page.fill("input[type=email]", konto.email);
   await page.fill("input[type=password]", PASSWORT);
   await page.evaluate(() => document.querySelector("form button[type=submit]").click());
@@ -227,7 +228,7 @@ try {
     }
     await thema(false);
   }
-} catch (e) { bericht.abbruch = String(e && e.message || e).slice(0, 300); code = 2; }
+} catch (e) { bericht.abbruch = String(e && e.message || e).slice(0, 300); code = 2; try { await bild(`abbruch-${konto.drole}-${BREITE}`); bericht.abbruchText = ((await zeilen()) || []).slice(0, 40); } catch { /* page fermée */ } }
 if (fehler.length) code = Math.max(code, 1);
 const J = arg("json", null);
 if (J) fs.writeFileSync(J, JSON.stringify(bericht, null, 1));

@@ -75,7 +75,7 @@ export function ausnahmen(faelle = [], { einsaetze = [], katalogProfile = null, 
 }
 
 /** Les quatre tuiles d'état. `kette` : ketteSumme ; `bed` : bedingungenMessen ; `aus` : ausnahmen. */
-export function zustandKacheln({ kette = null, bed = [], aus = [] } = {}) {
+export function zustandKacheln({ kette = null, bed = [], aus = [], faelleGelesen = true } = {}) {
   const engpass = kette && kette.engpass ? GLIEDER[kette.engpass - 1] : null;
   const bedH = (bed || []).reduce((s, b) => s + (b.stunden || 0), 0);
   const bedOffen = (bed || []).filter((b) => b.faelle > 0).length;
@@ -90,7 +90,8 @@ export function zustandKacheln({ kette = null, bed = [], aus = [] } = {}) {
       unter: bedOffen ? `${bedOffen} offen` : "alle in Ordnung" },
     { key: "ausnahmen", titel: "Ausnahmen", wert: R1(ausH), einheit: "h", ton: aus.length ? ton(ausH || 1) : "ok",
       unter: aus.length ? `${aus.length} mit Handlung` : "keine offene Ausnahme" },
-  ];
+  // fix:stundenkette_wahrheit_1213 : la file des cas pas lue — ni « alle in Ordnung », ni « keine offene Ausnahme », ni 0 h
+  ].map((k) => (!faelleGelesen && (k.key === "bedingungen" || k.key === "ausnahmen") ? { ...k, wert: null, ton: "ok", unter: "Fälle nicht gelesen" } : k));
 }
 
 // ------------------------------------------------------------

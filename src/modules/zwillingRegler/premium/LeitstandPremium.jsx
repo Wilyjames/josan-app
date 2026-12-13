@@ -11,7 +11,8 @@ import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { SOLL_QUELLEN, sollJeGlied, frische, frischeText } from "../stundenKette.js";
 import { REGEL_ANKER } from "../anker.js";
-import { verlusteJeGlied } from "../leitstand/kette.js";
+import { verlusteJeGlied, gliedAnzeige } from "../leitstand/kette.js";
+import { wahrheitAn } from "../kettePremium/wahrheit.js";
 import { ZEITRAEUME } from "../leitstand/ausnahmen.js";
 import { refusText } from "../leitstand/laden.js";
 import { Zp, ZpKarte, ZpKopf, ZpZahlen, ZpZahl, ZpKette, ZpUmschalter, ZpAbschnitt, ZpListe, ZpZeile, ZpStatus, ZpAktion, ZpBalken, ZpRuhig, ZpLeer, ZpFehler, ZpMeldung } from "./Teile.jsx";
@@ -61,8 +62,9 @@ export default function LeitstandPremium({ s }) {
   };
   const gewListe = Object.entries(gewichte).map(([p, g]) => ({ p, ...g })).filter((g) => g.gewicht > 0).sort((a, b) => b.gewicht - a.gewicht);
   const bedOffen = bed.filter((b) => b.faelle);
-  const bedSystem = bed.filter((b) => !b.faelle && b.key === "system");
-  const bedRuhig = bed.filter((b) => !b.faelle && b.key !== "system");
+  const ungemessen = (b) => b.key === "system" || b.ungelesen === true;   // ungelesen : la file pas lue (fix:stundenkette_wahrheit_1213)
+  const bedSystem = bed.filter((b) => !b.faelle && ungemessen(b));
+  const bedRuhig = bed.filter((b) => !b.faelle && !ungemessen(b));
   const engpass = kette.engpass ? kette.glieder[kette.engpass - 1] : null;
   const ohneZiel = !onGehZu ? tt("Für diesen Schritt gibt es kein Ziel-Fenster in deinem Menü.") : undefined;
   const nichtMessbar = selSoll && !selSoll.messbar ? tt("Dieses Glied wird noch nicht gemessen.") : undefined;
@@ -70,11 +72,12 @@ export default function LeitstandPremium({ s }) {
   const glieder = kette.glieder.map((g) => {
     const so = soll[g.nr];
     const stand = !g.gemessen ? "ungemessen" : kette.engpass === g.nr ? "gefahr" : g.nr > 1 && g.verlust ? "warn" : "ok";
-    const fuss = !g.gemessen ? "" : g.nr === 1 ? (g.geschaetzt ? tt("geschätzt") : "") : g.verlust ? `− ${fmt(g.verlust)}` : tt("ohne Verlust");
+    const oa = g.offen > 0 ? gliedAnzeige(g, fmt) : null;   // fix:stundenkette_wahrheit_1213 : la part encore offen, jamais comptée comme livrée ni perdue
+    const fuss = !g.gemessen ? "" : g.nr === 1 ? (g.geschaetzt ? tt("geschätzt") : "") : oa ? tt(oa.fuss) : g.verlust ? `− ${fmt(g.verlust)}` : tt("ohne Verlust");
     return {
-      id: g.key, nr: g.nr, name: tt(g.label), stand, gross: g.gemessen ? fmt(g.wirksam) : null, fuss, fussTon: g.gemessen && g.nr > 1 ? (g.verlust ? "gefahr" : "ok") : undefined,
+      id: g.key, nr: g.nr, name: tt(g.label), stand, gross: oa ? fmt(oa.wert) : g.gemessen ? fmt(g.wirksam) : null, fuss, fussTon: oa && g.nr > 1 ? oa.ton : g.gemessen && g.nr > 1 ? (g.verlust ? "gefahr" : "ok") : undefined,
       offen: offen === g.nr, onClick: () => { setOffen(offen === g.nr ? null : g.nr); setEntwurf(""); setMeldung(null); },
-      aria: `${g.nr}. ${tt(g.label)}: ${g.gemessen ? fmt(g.wirksam) : tt("nicht gemessen")}${so && so.nieErreicht && g.gemessen ? ` · ${tt("nie erreicht")}` : ""}`,
+      aria: `${g.nr}. ${tt(g.label)}: ${oa ? `${fmt(oa.wert)} · ${tt(oa.fuss)}` : g.gemessen ? fmt(g.wirksam) : tt("nicht gemessen")}${so && so.nieErreicht && g.gemessen ? ` · ${tt("nie erreicht")}` : ""}`,
     };
   });
 
@@ -97,7 +100,7 @@ export default function LeitstandPremium({ s }) {
           <div className="zp-detail" data-anker="zwilling.leitstand.detail" data-glied={sel.key}>
             <h3>{sel.nr}. {tt(sel.label)} · {tt(sel.modul)} · {tt(profilName(sel.profil))}</h3>
             {sel.gemessen
-              ? <p>{tt("Ist")}: <b>{fmt(sel.wirksam)}</b>{sel.quelle ? ` · ${tt("Quelle")}: ${tt(sel.quelle)}` : ""}{sel.nr > 1 ? ` · ${tt("Verlust")}: ${fmt(sel.verlust)}` : ""}</p>
+              ? <p>{tt("Ist")}: <b>{fmt(sel.offen > 0 ? sel.ist : sel.wirksam)}</b>{sel.offen > 0 ? ` · ${tt("noch offen")}: ${fmt(sel.offen)}` : ""}{sel.quelle ? ` · ${tt("Quelle")}: ${tt(sel.quelle)}` : ""}{sel.nr > 1 ? ` · ${tt("Verlust")}: ${fmt(sel.verlust)}` : ""}</p>
               : <p>{tt("Dieses Glied wird in diesem Zeitraum nicht gemessen — es zählt weder als Verlust noch als erfüllt.")}</p>}
             <div className="zp-raster" data-drei="">
               <ZpAbschnitt titel={tt("Verlust je Projekt")}>
@@ -157,7 +160,7 @@ export default function LeitstandPremium({ s }) {
                     ))}</div>} />
                 ))}
               </ZpListe>
-            ) : <ZpLeer titel={tt("Keine Ausnahme mit Handlung offen.")} />}
+            ) : <ZpLeer titel={tt(faelle == null && wahrheitAn() ? "Die Fälle sind nicht gelesen — keine Ausnahme wird geschätzt." : "Keine Ausnahme mit Handlung offen.")} />}
           </ZpAbschnitt>
         </ZpKarte>
         <ZpKarte label={tt("Gewicht der Profile")}>

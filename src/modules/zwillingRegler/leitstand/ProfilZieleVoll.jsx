@@ -177,10 +177,10 @@ export default function ProfilZieleVoll({ drole = "", kompass = null, onGehZu = 
   const r = useMemo(() => {
     if (!an) return null;
     const weeks = daten && Array.isArray(daten.weeks) ? daten.weeks : [];
-    const v = ketteVoll(weeks, { lnState: daten && daten.lnState, istState: daten && daten.istState, projekte: daten ? daten.projekte : [], stand: daten && daten.stand, vorschau: false });
+    const v = ketteVoll(weeks, { lnState: daten && daten.lnState, istState: daten && daten.istState, projekte: daten ? daten.projekte : [], stand: daten && daten.stand, vorschau: false, wahr: (daten && daten.wahr) || null });
     const mo = heute ? montagVon(heute) : "";
     const diese = weeks.filter((w) => { const m = w && w.monday ? dayDate(w.monday, 0) : null; return m && isoDay(m) === mo; });
-    const kw = ketteVoll(diese, { lnState: daten && daten.lnState, istState: daten && daten.istState, projekte: daten ? daten.projekte : [], bis: heute || null, stand: daten && daten.stand });
+    const kw = ketteVoll(diese, { lnState: daten && daten.lnState, istState: daten && daten.istState, projekte: daten ? daten.projekte : [], bis: heute || null, stand: daten && daten.stand, wahr: (daten && daten.wahr) || null });
     const soll = sollJeGliederVoll(daten && daten.soll ? daten.soll.soll : [], anteileAusHistorie(daten && daten.historie ? daten.historie.zeilen : []), { gemessen: kw.gemessen });
     const eigene = bedingungenMessen(kompass && kompass.gelesen ? kompass.aufgaben : [], kw.einsaetze).filter((b) => b.profil === drole);
     const gewicht = daten ? (profilSollAusGesamt(kw.kette, soll, eigene)[drole] || null) : null;

@@ -19,7 +19,8 @@ import { dayDate, isoDay } from "../../../lib/dates.js";
 import { SOLL_QUELLEN, bedingungenMessen, sollJeGlied, frische, frischeText } from "../stundenKette.js";
 import { REGEL_ANKER } from "../anker.js";
 import { katalogProfileFuerRegel } from "../stand.js";
-import { ketteVoll, verlusteJeGlied, anteileAusHistorie, sollJeGliederVoll, profilSollAusGesamt } from "./kette.js";
+import { ketteVoll, verlusteJeGlied, anteileAusHistorie, sollJeGliederVoll, profilSollAusGesamt, gliedAnzeige } from "./kette.js";
+import { wahrheitAn } from "../kettePremium/wahrheit.js";
 import { ausnahmen, zustandKacheln, ZEITRAEUME, zeitraumFenster } from "./ausnahmen.js";
 import { leitstandPorten, refusText, useLeitstandDaten } from "./laden.js";
 import { leitstandAn } from "./schalter.js";
@@ -131,12 +132,13 @@ export function LeitstandAnsicht({ daten, faelle = [], heute, jetzt = new Date()
   const r = useMemo(() => {
     if (!daten || !Array.isArray(daten.weeks)) return null;
     const w = daten.weeks.filter((x) => isoVonWoche(x) === fenster.montag);
-    const v = ketteVoll(w, { lnState: daten.lnState, istState: daten.istState, projekte: daten.projekte, bis: fenster.bis, stand: daten.stand, vorschau: fenster.vorschau });
-    const bed = bedingungenMessen(faelle, v.einsaetze);
+    const v = ketteVoll(w, { lnState: daten.lnState, istState: daten.istState, projekte: daten.projekte, bis: fenster.bis, stand: daten.stand, vorschau: fenster.vorschau, wahr: daten.wahr || null });
+    // fix:stundenkette_wahrheit_1213 : la file pas lue (faelle null) → « nicht gemessen », jamais « in Ordnung » ; AUS : comme hier
+    const bed = faelle == null && wahrheitAn() ? bedingungenMessen([], v.einsaetze).map((b) => ({ ...b, faelle: null, stunden: null, ungelesen: true })) : bedingungenMessen(faelle || [], v.einsaetze);
     const soll = sollJeGliederVoll(daten.soll ? daten.soll.soll : [], anteileAusHistorie(daten.historie ? daten.historie.zeilen : []), { gemessen: v.gemessen });
     const aus = ausnahmen(faelle, { einsaetze: v.einsaetze, katalogProfile: (regel) => katalogProfileFuerRegel(regel) });
     const gewichte = profilSollAusGesamt(v.kette, soll, bed);
-    return { ...v, bed, soll, aus, gewichte, kacheln: zustandKacheln({ kette: v.kette, bed, aus }) };
+    return { ...v, bed, soll, aus, gewichte, kacheln: zustandKacheln({ kette: v.kette, bed, aus, faelleGelesen: !(faelle == null && wahrheitAn()) }) };
   }, [daten, faelle, fenster.montag, fenster.bis, fenster.vorschau]);
   if (premiumUeberallAn()) return <LeitstandPremium s={{ daten, r, faelle, jetzt, darf, P, neu, onGehZu, zeitraum, setZeitraum, offen, setOffen, entwurf, setEntwurf, laeuft, setLaeuft, meldung, setMeldung }} />;   // Z1 D1 : zwilling:premium_ueberall_1213 — AUS : la suite, d'hier
 
@@ -203,8 +205,9 @@ export function LeitstandAnsicht({ daten, faelle = [], heute, jetzt = new Date()
               <button type="button" className="zlv-glied" aria-pressed={offen === g.nr} data-glied={g.key} {...(kette.engpass === g.nr ? { "data-engpass": "" } : {})}
                 onClick={() => { setOffen(offen === g.nr ? null : g.nr); setEntwurf(""); setMeldung(null); }}>
                 <span className="zlv-gk"><span>{tt(g.label)}</span><span className="zlv-nr">{g.nr}</span></span>
-                {g.gemessen ? <span className="zlv-ist">{fmt(g.wirksam)}</span> : <span className="zlv-ist" data-leer="">{tt("nicht gemessen")}</span>}
-                {g.gemessen && g.nr > 1 ? <span className="zlv-verl" {...(g.verlust ? {} : { "data-null": "" })}>{g.verlust ? `− ${fmt(g.verlust)}` : tt("ohne Verlust")}</span> : null}
+                {g.offen > 0 ? <span className="zlv-ist">{fmt(g.ist)}</span> : g.gemessen ? <span className="zlv-ist">{fmt(g.wirksam)}</span> : <span className="zlv-ist" data-leer="">{tt("nicht gemessen")}</span>}
+                {g.offen > 0 && g.nr > 1 ? <span className="zlv-verl" data-offen="" {...(g.verlust ? {} : { "data-null": "" })}>{tt(gliedAnzeige(g, fmt).fuss)}</span>
+                  : g.gemessen && g.nr > 1 ? <span className="zlv-verl" {...(g.verlust ? {} : { "data-null": "" })}>{g.verlust ? `− ${fmt(g.verlust)}` : tt("ohne Verlust")}</span> : null}
                 <span className="zlv-meta">
                   {kette.engpass === g.nr ? <span className="zlv-marke" data-ton="engpass">{tt("Engpass")}</span> : null}
                   {g.geschaetzt ? <span className="zlv-marke" data-ton="info">{tt("geschätzt")}</span> : null}
@@ -220,7 +223,7 @@ export function LeitstandAnsicht({ daten, faelle = [], heute, jetzt = new Date()
         <div className="zlv-detail" data-anker="zwilling.leitstand.detail" data-glied={sel.key}>
           <h3>{sel.nr}. {tt(sel.label)} · {tt(sel.modul)} · {tt(profilName(sel.profil))}</h3>
           {sel.gemessen
-            ? <p>{tt("Ist")}: <b>{fmt(sel.wirksam)}</b>{sel.quelle ? ` · ${tt("Quelle")}: ${tt(sel.quelle)}` : ""}{sel.nr > 1 ? ` · ${tt("Verlust")}: ${fmt(sel.verlust)}` : ""}</p>
+            ? <p>{tt("Ist")}: <b>{fmt(sel.offen > 0 ? sel.ist : sel.wirksam)}</b>{sel.offen > 0 ? ` · ${tt("noch offen")}: ${fmt(sel.offen)}` : ""}{sel.quelle ? ` · ${tt("Quelle")}: ${tt(sel.quelle)}` : ""}{sel.nr > 1 ? ` · ${tt("Verlust")}: ${fmt(sel.verlust)}` : ""}</p>
             : <p>{tt("Dieses Glied wird in diesem Zeitraum nicht gemessen — es zählt weder als Verlust noch als erfüllt.")}</p>}
           <div className="zlv-drei">
             <div>
@@ -287,7 +290,7 @@ export function LeitstandAnsicht({ daten, faelle = [], heute, jetzt = new Date()
                 </li>
               ))}
             </ul>
-          ) : <p className="zlv-leer" role="status">{tt("Keine Ausnahme mit Handlung offen.")}</p>}
+          ) : <p className="zlv-leer" role="status">{tt(faelle == null && wahrheitAn() ? "Die Fälle sind nicht gelesen — keine Ausnahme wird geschätzt." : "Keine Ausnahme mit Handlung offen.")}</p>}
         </section>
         <section aria-label={tt("Gewicht der Profile")}>
           <h3>{tt("Gewicht der Profile")}</h3>
@@ -305,7 +308,7 @@ export function LeitstandAnsicht({ daten, faelle = [], heute, jetzt = new Date()
           <h3 style={{ marginTop: "var(--tbd-s4)" }}>{tt("Bedingungen")}</h3>
           <ul className="zlv-bed" aria-label={tt("Bedingungen")}>
             {bed.map((b) => {
-              const ohneRegel = b.key === "system";
+              const ohneRegel = b.key === "system" || b.ungelesen === true;
               return (
                 <li key={b.key} data-bedingung={b.key} {...(b.faelle ? { "data-rot": "" } : ohneRegel ? { "data-leer": "" } : {})}>
                   <span>{tt(b.label)}{tt(profilName(b.profil)) !== tt(b.label) ? <small>{tt(profilName(b.profil))}</small> : null}</span>

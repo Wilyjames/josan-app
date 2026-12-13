@@ -13,6 +13,7 @@ import { useEffect, useState } from "react";
 import { leitstandAn, fristenWirkenAn } from "./schalter.js";
 import { montagVon, montageZwischen, tagFuerMontag, sollLesen } from "../stundenKetteLaden.js";
 import { wochenZeile, ketteVoll } from "./kette.js";
+import { wahrheitAn } from "../kettePremium/wahrheit.js";
 
 async function echtesRpc(name, args) {
   const { supabase } = await import("../../../supabase.js");
@@ -80,6 +81,25 @@ export function nurFreigabeStatus(ist) {
   for (const [k, v] of Object.entries(ist)) if (v && typeof v === "object") out[k] = { st: v.st != null ? String(v.st) : (v.abgleich != null ? String(v.abgleich) : "") };
   return out;
 }
+/** L'Ist-Zeit relevée ou non, par case — un simple témoin, aucune heure n'est gardée (fix:stundenkette_wahrheit_1213). */
+export function nurIstErfasst(ist) {
+  if (!ist || typeof ist !== "object") return null;
+  const out = {};
+  for (const [k, v] of Object.entries(ist)) if (v && typeof v === "object" && String(v.von || "").trim() && String(v.bis || "").trim()) out[k] = { von: "erfasst", bis: "erfasst" };
+  return out;
+}
+/**
+ * Revue d'intégration 13.12 (fix:stundenkette_wahrheit_1213) : les magasins du constat, lus EXPLICITEMENT (sGetStand) —
+ * une lecture tombée = null (« nicht gemessen »), jamais un zéro. Le Leitstand mesurait Durchgeführt depuis le marqueur
+ * global du plan, posé à {} au démarrage même quand la lecture tombe : 0 h affichées pour une semaine non saisie.
+ */
+export async function wahrLesenLeitstand({ stand = null, mitIst = true } = {}) {
+  const lies = stand || (await import("../../../lib/storage.js")).sGetStand;
+  const eins = async (k) => { try { const r = await lies(k, null); return r && !r.gefallen && r.wert && typeof r.wert === "object" ? r.wert : null; } catch { return null; } };
+  const [durch, ist, anwesen] = await Promise.all([eins("state:durchfuehrung"), mitIst ? eins("state:ist") : Promise.resolve(null), eins("state:anwesen")]);
+  return { durch, ist: nurIstErfasst(ist), anwesen };
+}
+
 /** Les Vorschuss-Anträge sans montant. */
 export const ohneBetrag = (antraege) => (Array.isArray(antraege) ? antraege.map((a) => (a ? { id: a.id, typ: a.typ, status: a.status, createdAt: a.createdAt, deletedAt: a.deletedAt } : a)) : null);
 
@@ -87,7 +107,7 @@ export const ohneBetrag = (antraege) => (Array.isArray(antraege) ? antraege.map(
  * Tout ce que lit le Leitstand complet. `porten`, `lesen` : bancs et scène.
  * → { weeks, lnState, istState, projekte, lvMeldungen, soll, historie, fristen, quellen, stand }
  */
-export async function leitstandLesen(heute, { porten = leitstandPorten(), profil = null } = {}) {
+export async function leitstandLesen(heute, { porten = leitstandPorten(), profil = null, standLeser = null } = {}) {
   const { sGet } = await import("../../../lib/storage.js");
   const sicher = (p) => p.catch(() => null);
   const leitung = profil == null || profil === "chefin" || profil === "master";
@@ -103,6 +123,7 @@ export async function leitstandLesen(heute, { porten = leitstandPorten(), profil
     profil === "statistiker" ? sicher(sGet("state:statistik_befunde", null)) : Promise.resolve(null),
     profil === "lohn" || profil === "chefin" ? sicher((async () => { const { sonstigeAntraegeRepository } = await import("../../antraege/repository.js"); return sonstigeAntraegeRepository.uebersicht(); })()) : Promise.resolve(null),
   ]);
+  const wahr = wahrheitAn() ? await wahrLesenLeitstand({ stand: standLeser, mitIst: leitung }) : null;
   let lvMeldungen = null;
   if (lv && Array.isArray(lv.projekte)) {
     try {
@@ -114,6 +135,7 @@ export async function leitstandLesen(heute, { porten = leitstandPorten(), profil
     weeks: Array.isArray(weeks) ? weeks : null,
     lnState: lnState && typeof lnState === "object" ? lnState : null,
     istState: nurFreigabeStatus(ist),
+    wahr,
     projekte: lv && Array.isArray(lv.projekte) ? lv.projekte : [],
     lvMeldungen,
     soll: soll && !soll.fehler ? soll : null,
@@ -137,7 +159,7 @@ export async function vorwocheSichern(daten, heute, { porten = leitstandPorten()
   const { dayDate, isoDay } = await import("../../../lib/dates.js");
   const w = daten.weeks.filter((x) => { const m = x && x.monday ? dayDate(x.monday, 0) : null; return m && isoDay(m) === vor; });
   if (!w.length) return null;
-  const v = ketteVoll(w, { lnState: daten.lnState, istState: daten.istState, projekte: daten.projekte, bis: plus(vor, 6), stand: daten.stand });
+  const v = ketteVoll(w, { lnState: daten.lnState, istState: daten.istState, projekte: daten.projekte, bis: plus(vor, 6), stand: daten.stand, wahr: daten.wahr || null });
   if (!v.gemessen.has(1)) return null;
   return porten.historieSchreiben(vor, wochenZeile(vor, v.kette).glieder);
 }
