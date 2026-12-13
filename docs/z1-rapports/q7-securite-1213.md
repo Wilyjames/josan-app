@@ -826,3 +826,24 @@ Réécritures **voulues** (relues, en exception) :
   - Le modus « training » passe au simulateur et au serveur (`zwilling_szenario_speichern` accepte `p_modus` = training).
   - Les derniers corps d'`annehmen` (730300, 730400) refusent une Übung côté serveur (0A000). Le refus du client n'est pas la seule barrière.
   - `sessionStorage` (`josan_tutorial`) ne porte que l'ordre de mission du tutoriel. Aucune donnée personnelle.
+
+## Q7x-2 — N3 731400 corrigée (@457ef23f5c, au-dessus de 2fc9f730ec) : falsification fermée, conforme
+
+- **Le correctif** :
+  - une entrée dont `maId` et `mitarbeiterId` sont présents et différents est écartée ;
+  - l'identifiant passe avant le nom, et le nom ne sert que sans aucun identifiant ;
+  - écrite par un compte `mitarbeiter`, une absence ne compte qu'à **son** `profiles.mitarbeiter_id`.
+- **Sonde rejouée** (PGlite, compte Mitarbeiter ma1 par `app_state_eigen_schreiben`, Schichten de ma2 au plan) :
+  - B (`mitarbeiterId` d'autrui, la falsification de Q7x) : accepté par la garde, **0 fait** (3 avant le correctif).
+  - E (sans `maId`, `mitarbeiterId` d'autrui, nom à soi), la variante que N3 a fermée en plus : 0 fait.
+  - A, C et F (nom ou `maId` d'autrui) : refusés par la garde.
+  - D (honnête, sans Schicht) : 0 fait.
+  - **G** (ma2, sa propre Krankmeldung) : **3 faits** — le chemin légitime marche.
+- **Élargissement des statuts** (`beantragt`, `in_pruefung`, `pruefung`, `rueckfrage`) : **sûr**.
+  - Ce sont des états d'avant décision, comme `eingereicht`, déjà compté. `abgelehnt` et `storniert` restent hors du compte.
+  - La dédoublonnage par personne et par période ignore le statut : passer d'un statut à l'autre ne crée aucun second fait.
+  - Un Mitarbeiter ne peut pas poser ces statuts lui-même (la garde refuse `in_pruefung`, sonde H) : seul le bureau les écrit.
+  - Aucun lecteur nouveau. Le fait reste sans motif.
+- **Bancs** sur 457ef23f5c avec mes migrations : banc de N3 (témoin ⑦ compris), q7c et q7w verts en UTC et en Berlin.
+  - Q7t-2 y signale `eigene_meldungs_kanaele | 670100`. La branche de N3 porte l'ancienne 670100, sans 696300 : c'est le défaut de 670100 corrigé en 140e8825ee, pas N3. Il disparaît sur l'arbre fusionné.
+- **Pour FUSION** : la fusion d75bacf660 porte encore l'ancienne 731400 (03f7dbe59f, signalé par C). Elle doit prendre 457ef23f5c.
