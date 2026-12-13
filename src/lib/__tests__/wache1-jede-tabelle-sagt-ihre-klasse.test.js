@@ -112,9 +112,6 @@ const SPAETER_KLASSIERT = Object.freeze({
   zwilling_autonomie_messung: "20261213114400_zwilling_klassen_nachtrag.sql",
   zwilling_szenario: "20261213114400_zwilling_klassen_nachtrag.sql",
   zwilling_regler_verlauf: "20261213114400_zwilling_klassen_nachtrag.sql",
-  zwilling_eine_hand_spur: "20261213710300_zwilling_klassen_nachtrag_2.sql",
-  zwilling_kette_woche: "20261213710300_zwilling_klassen_nachtrag_2.sql",
-  zwilling_autonomie_beleg: "20261213710300_zwilling_klassen_nachtrag_2.sql",
 });
 
 /** Les tables nées après la photographie de masse : celles dont la classe ne
