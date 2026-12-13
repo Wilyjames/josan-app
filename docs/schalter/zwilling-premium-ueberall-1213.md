@@ -32,6 +32,8 @@ sans activité, état vide, état d'échec). Un « non mesuré » ne s'affiche j
 | Stimme (Josan) et Stimme gesamt | `etape5/ZwillingStimme.jsx`, `raccord7/StimmeGesamt.jsx` | `premium/StimmePremium.jsx` |
 | ImpaktVorschau | `etape5/ImpaktVorschau.jsx` | `premium/ImpaktPremium.jsx` |
 | Kompass | `src/components/Kompass.jsx` | `premium/KompassPremium.jsx` |
+| Leitstand (GF/Admin, avec `zwilling:leitstand_voll_1213`) | `leitstand/Leitstand.jsx` | `premium/LeitstandPremium.jsx` |
+| Mein Regelkreis complet (avec `zwilling:leitstand_voll_1213`) | `leitstand/ProfilZieleVoll.jsx` | `premium/ProfilZieleVollPremium.jsx` |
 | Büro · « Mein Zwilling » (hors Fokus, HOTFIX 2) | `tagesbericht/components/MeinZwilling.jsx` | `premium/MeinZwillingD1.jsx` |
 
 Hors D1 (autres lots) : Kette der Stunde / Engpass (`StundenKette.jsx`, HOTFIX 1), « Was bei dir liegt » (`MeinZwillingFokus`, HOTFIX 2), Regler et Simulation (HOTFIX 3).

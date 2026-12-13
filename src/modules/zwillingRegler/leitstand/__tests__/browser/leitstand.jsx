@@ -19,7 +19,7 @@ import { ReglerPanel } from "../../../etape7/ReglerSeite.jsx";
 const q = new URLSearchParams(location.search);
 setDemo(true);
 if (q.get("dark") === "1") document.documentElement.dataset.theme = "dark";
-const karte = { "zwilling:leitstand_voll_1213": "an", "zwilling:fristen_wirken_1213": "an", "zwilling:regler_1213": "an", "zwilling:stundenkette_1213": "an" };
+const karte = { "zwilling:leitstand_voll_1213": "an", "zwilling:fristen_wirken_1213": "an", "zwilling:regler_1213": "an", "zwilling:stundenkette_1213": "an", ...(q.get("prem") === "1" ? { "zwilling:premium_ueberall_1213": "an" } : {}), ...(q.get("q6") === "1" ? { "zwilling:q6_konzept_1213": "an", "zwilling:regler_premium_1213": "an" } : {}) };   // Z1 D1 : ?prem=1
 schalterLeserSetzen(() => karte); _readFromFuerBank(karte);
 const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
@@ -47,8 +47,8 @@ const DATEN = { weeks: [VOR, DIESE, NAECHSTE], lnState: LN, istState: IST, proje
   quellen: { vorschuss: [{ id: "v1", typ: "vorschuss", status: "offen", createdAt: "2026-12-08T09:00:00Z" }, { id: "v2", typ: "vorschuss", status: "offen", createdAt: "2026-12-10T09:00:00Z" }] }, stand: new Date(Date.now() - 12 * 60000).toISOString() };
 leitstandLeserSetzen(async () => DATEN);
 const FAELLE = [
-  { id: "f1", regel: "einweisung_fehlt", text: "Einweisung fehlt", sid: "s-nKW50-erfunden-1", aktion: { view: "durchfuehrung" }, verantwortlich: "qm" },
-  { id: "f2", regel: "schicht_unbestaetigt", text: "Schicht nicht bestätigt", baustelle: "Baustelle Süd · Weiche 12", tag: "2026-12-09", aktion: { view: "unbest" }, verantwortlich: "einsatzleiter" },
+  { id: "f1", regel: "einweisung_fehlt", text: "Einweisung fehlt", sid: "s-nKW50-erfunden-1", aktion: { view: "durchfuehrung" }, verantwortlich: "qm", stand: "2026-12-06" },
+  { id: "f2", regel: "schicht_unbestaetigt", text: "Schicht nicht bestätigt", baustelle: "Baustelle Süd · Weiche 12", tag: "2026-12-09", aktion: { view: "unbest" }, verantwortlich: "einsatzleiter", stand: "2026-12-09" },
   { id: "f3", regel: "unterkunft_fehlt", text: "Unterkunft fehlt", aktion: { view: "unterkunft" } },
   { id: "f4", regel: "kraftstoff_offen", text: "Kraftstoff-Anfrage offen", aktion: { view: "fuel" }, anzahl: 3 },
   { id: "f5", regel: "lv_alarm", text: "LV-Hülle fast erschöpft", aktion: { view: "projekte" } },

@@ -136,6 +136,39 @@ describe("③ Fristen et Vergleich premium", () => {
   });
 });
 
+describe("⑤ Q6 (contre-audit ch. 15 « Regler ») : le Soll général comme objectif, les effets croisés calculés", () => {
+  it("effets croisés : rapport mesuré des 4 dernières semaines (aval seulement), null sans historique", async () => {
+    const { querWirkung } = await import("../reglerPremium/modellVoll.js");
+    const a = { 2: [0.99, 0.98, 0.99, 0.99], 3: [0.9, 0.9, 0.8, 0.8], 5: [0.81, 0.81, 0.72, 0.72] };
+    expect(querWirkung(a, 3)).toEqual([{ nr: 5, label: "Nachgewiesen", pkt: 0.9 }]);
+    expect(querWirkung(a, 7)).toBeNull();
+    expect(querWirkung({}, 3)).toBeNull();
+  });
+  it("Soll général : Ist = dernier maillon mesuré, Soll de la Leitung, atteignable = médiane des 4 meilleures", async () => {
+    const { gesamtZiel } = await import("../reglerPremium/modellVoll.js");
+    const z = gesamtZiel({ 3: [0.9], 5: [0.86, 0.87, 0.88, 0.86, 0.87, 0.88, 0.89, 0.88] }, [{ ziel: "gesamt", wert: 0.9, einheit: "anteil" }]);
+    expect(z).toMatchObject({ bis: 5, ist: 0.88, soll: 0.9, quelle: "leitung", erreichbar: 0.88, gapPkt: -2 });
+    expect(gesamtZiel({}, [])).toBeNull();
+    expect(gesamtZiel({ 3: [0.9] }, []).soll).toBeNull();
+  });
+  it("écran : la carte Gesamtziel (Leitung : champ + bouton) et l'effet calculé sur la chaîne dans le maillon ouvert", async () => {
+    const { W } = await lade();
+    const { default: GliederPremium } = await import("../reglerPremium/GliederPremium.jsx");
+    const html = r(h(GliederPremium, { daten: W.lesen(true) }));
+    sauber(html);
+    expect(html).toContain('data-anker="zwilling.regler.glieder.gesamt"');
+    expect(html).toMatch(/Bis „Nachgewiesen“ ohne Verlust/);
+    expect(html).toContain('data-geste="gesamt-soll"');
+    expect(html).toContain('data-anker="zwilling.regler.glieder.quer"');
+    expect(html).toContain("gerechnet aus den letzten 4 gemessenen Wochen");
+  });
+  it("le geste écrit le Soll général par la porte du Leitstand (ziel « gesamt », part 0..1), relu par la chaîne", () => {
+    const src = fs.readFileSync(path.join(ROOT, "src/modules/zwillingRegler/reglerPremium/GliederPremium.jsx"), "utf8");
+    expect(src).toMatch(/sollSetzen\(\{ ziel: "gesamt", geste: "ersetzen", wert: n \/ 100, einheit: "anteil"/);
+    expect(fs.readFileSync(path.join(ROOT, "src/modules/zwillingRegler/leitstand/kette.js"), "utf8")).toMatch(/leit\.get\("gesamt"\)/);   // le Soll général relu par sollJeGliederVoll
+  });
+});
+
 describe("④ placement", () => {
   it("ReglerSeite : une ligne Wahl par onglet du Regler complet ; App.jsx non cité ; aucun fichier du kit D1 modifié ici", () => {
     const seite = fs.readFileSync(path.join(ROOT, "src/modules/zwillingRegler/etape7/ReglerSeite.jsx"), "utf8");
