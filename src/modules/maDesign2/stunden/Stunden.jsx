@@ -155,7 +155,7 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
   const sd = data.stammdaten || {}; const maId = useMemo(() => stundenSitzungMaId(name), [name]); const maByName = (s, n) => stundenFiche(s, n, maId);   // n°38 : la fiche de l'identifiant sous ma:stunden_nach_fiche_1121 ; AUS = maByName de lib/lohn.js, mot pour mot
   const vwMa = useVerwaltung();
   const [antraegeU, setAntraegeU] = useState([]);
-  const [bueroU, setBueroU] = useState([]); const [uFehlt, setUFehlt] = useState(() => lesungAnfang || {});   // Z1 audit-fix 13.12 : lecture tombée → « Nicht gelesen » (affichage seul, aucun calcul changé)
+  const [bueroU, setBueroU] = useState([]); const [uFehlt, setUFehlt] = useState(() => ({ ...lesungAnfang }));   // Z1 audit-fix 13.12 : lecture tombée → « Nicht gelesen » (affichage seul, aucun calcul changé)
   useEffect(() => {
     let ok = true;
     sGetStand("state:antraege", []).then((r) => { if (ok) { setAntraegeU(Array.isArray(r.wert) ? r.wert : []); setUFehlt((f) => ({ ...f, antraege: !!r.gefallen })); } }).catch(() => { if (ok) setUFehlt((f) => ({ ...f, antraege: true })); });
