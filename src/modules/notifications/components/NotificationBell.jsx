@@ -11,7 +11,7 @@ import { useState, useRef, useEffect } from "react"; import { createPortal } fro
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { useNotifications } from "../hooks.js";
-import { zaehleUngelesen, tieflinkLesen, tieflinkMeldung } from "../logic.js";import { navZiel } from "../navZiel.js";import { usePostfach } from "../postfach.js";
+import { zaehleUngelesen as zaehleRoh, tieflinkLesen, tieflinkMeldung } from "../logic.js";import { navZiel } from "../navZiel.js"; import { buendelAn, zaehleBuendel } from "../tagesBuendel1213.js"; const zaehleUngelesen = (l) => (buendelAn() ? zaehleBuendel(l) : zaehleRoh(l));   /* N3 Q2 (13.12) point 1 — la pastille (l.65, ligne gardée au caractère près) : clé n3:q2_reste_1213 AN = une par sujet et par jour (kritisch : une par glocke) ; AUS = zaehleUngelesen de logic.js, le compte d'hier */ import { usePostfach } from "../postfach.js";
 import NotificationCenter from "./NotificationCenter.jsx"; import PushErreichbarkeit from "./PushErreichbarkeit.jsx";   /* notif-bout-en-bout D1 */ import { AnrufStammdaten } from "../anrufKontext.js";import PostfachWahl from "../../../components/PostfachWahl.jsx";
 import { notificationsRepository, notifKey } from "../repository.js"; import { darfSchreiben, schreibRechteAktuell, istProfil } from "../../../lib/roles.js";
 import { relaisAntworten } from "../../../lib/assistent/staffelstab.js";

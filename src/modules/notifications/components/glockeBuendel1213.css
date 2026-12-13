@@ -1,0 +1,85 @@
+/* ============================================================
+   N3 · reste Q2 (13.12.2026), point 1 — LA LIGNE D'UN PAQUET DE GLOCKEN.
+   La classe `.nc-bd` n'existe que clé `n3:q2_reste_1213` AN : clé AUS, cette
+   feuille ne touche rien. Jetons de la maison seulement (styles.js : clair ET
+   sombre) ; dans le panneau neuf (`glocke:panel_v2`), ceux du panneau.
+   ============================================================ */
+.nc-bd {
+  --bd-karte: var(--flaeche); --bd-flaeche: var(--flaeche-tief); --bd-rand: var(--linie);
+  --bd-tx: var(--tinte); --bd-leise: var(--tx-muted);
+  --bd-rot: var(--st-gefahr); --bd-amber: var(--st-warn); --bd-info: var(--linie-stark);
+  --bd-zahl-fl: var(--akzent-weich); --bd-zahl-tx: var(--akzent-tx);
+  position: relative; margin: 2px 0 12px; border-radius: 12px;
+  background: var(--bd-karte); border: 1px solid var(--bd-rand); border-left: 4px solid var(--bd-info);
+  /* le paquet replié se lit comme une PILE : deux bords de carte sous la première */
+  box-shadow: 0 4px 0 -1px var(--bd-karte), 0 4px 0 0 var(--bd-rand),
+    0 8px 0 -3px var(--bd-karte), 0 8px 0 -2px var(--bd-rand);
+  transition: box-shadow .16s ease, margin .16s ease;
+}
+.nbell-panel[data-gl2] .nc-bd {
+  --bd-karte: var(--gl2-karte); --bd-flaeche: var(--gl2-flaeche); --bd-rand: var(--gl2-rand);
+  --bd-tx: var(--gl2-tx); --bd-leise: var(--gl2-tx-leise);
+  --bd-rot: var(--gl2-rot); --bd-amber: var(--gl2-amber); --bd-info: var(--gl2-info);
+  margin: 0 0 16px;
+}
+.nc-bd.p-wichtig { border-left-color: var(--bd-amber); }
+.nc-bd.p-kritisch { border-left-color: var(--bd-rot); }
+.nc-bd.auf { box-shadow: none; margin-bottom: 10px; }
+
+.nc-bd-kopf {
+  display: flex; align-items: flex-start; gap: 10px; width: 100%; box-sizing: border-box;
+  margin: 0; padding: 12px 12px 12px 10px; border: 0; border-radius: 11px;
+  background: transparent; color: var(--bd-tx); font: inherit; text-align: left; cursor: pointer;
+}
+.nc-bd-kopf:hover { background: var(--bd-flaeche); }
+.nc-bd-kopf:focus-visible { outline: 2px solid var(--fokus); outline-offset: 2px; }
+.nc-bd .nc-dot { margin-top: 6px; }
+.nc-bd.p-wichtig .nc-dot { background: var(--bd-amber); }
+.nc-bd.ruhig .nc-dot { background: var(--bd-info); }
+
+.nc-bd-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.nc-bd-t { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; min-width: 0; }
+.nc-bd-titel {
+  min-width: 0; max-width: 100%; font-size: var(--fs-md, 15px); font-weight: 800; color: var(--bd-tx);
+  overflow-wrap: anywhere;
+}
+.nc-bd-zahl {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  min-width: 30px; height: 22px; padding: 0 8px; box-sizing: border-box; border-radius: 999px;
+  background: var(--bd-zahl-fl); color: var(--bd-zahl-tx);
+  font-size: var(--fs-xs, 12px); font-weight: 900; font-variant-numeric: tabular-nums; letter-spacing: .2px;
+}
+.nc-bd-tag { flex: 0 0 auto; font-size: var(--fs-xs, 12px); font-weight: 700; color: var(--bd-leise); }
+.nc-bd-x {
+  font-size: var(--fs-sm, 14px); line-height: 1.45; color: var(--tx-body, var(--bd-tx));
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere;
+}
+.nbell-panel[data-gl2] .nc-bd-x { color: var(--gl2-tx); }
+.nc-bd-meta {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 3px;
+  font-size: var(--fs-xxs, 11px); font-weight: 700; color: var(--bd-leise);
+}
+.nc-bd-neu { display: inline-flex; align-items: center; gap: 5px; color: var(--bd-tx); }
+.nc-bd-neu::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--akzent); }
+
+.nc-bd-pfeil {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; margin: -4px -2px 0 0; border-radius: 9px;
+  border: 1px solid var(--bd-rand); color: var(--bd-leise); background: var(--bd-karte);
+  transition: transform .18s ease;
+}
+.nc-bd.auf .nc-bd-pfeil { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) { .nc-bd, .nc-bd-pfeil { transition: none; } }
+
+.nc-bd-liste {
+  display: flex; flex-direction: column; gap: 6px; padding: 4px 8px 8px 8px;
+  border-top: 1px solid var(--bd-rand); background: var(--bd-flaeche); border-radius: 0 0 11px 11px;
+}
+.nc-bd-liste > .nc-item { margin: 0; }
+.nbell-panel[data-gl2] .nc-bd-liste { padding: 8px; gap: 8px; }
+.nbell-panel[data-gl2] .nc-bd-liste > .nc-item { margin: 0; }
+
+@media (pointer: coarse), (max-width: 820px) {
+  .nc-bd-kopf { min-height: 56px; }
+  .nc-bd-pfeil { width: 36px; height: 36px; }
+}
