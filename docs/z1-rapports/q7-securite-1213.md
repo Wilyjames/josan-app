@@ -425,3 +425,25 @@ HF3 6407xx (`zwilling_szenario_uebernehmen`) et N1 696000/696100 ne sont pas enc
 - **Q7b KEYS + `zwilling:messung_alles_1213`** : justifié. Sans la clé, `zwilling_messung_stunden_setzen` répondait 55000 avant d'atteindre la garde de l'appelant ; avec elle, la matrice juge la vraie garde (42501 pour MA1, MA2 et le compte sans profil). La matrice devient plus stricte, pas plus faible.
 - Les écarts restants avec ma branche (le bloc Q7e et 720300 absents de la fusion) viennent de ce que la fusion a versé ma tête 4d845bebdd, qui précède d8955bca36. **720300 reste à verser** (garde de F5b en search_path vide, avec son test Q7e).
 - **Banc** : les dix fichiers `q7-securite-1213/*pglite` à 2c33c64399, 83/83 en UTC et en Berlin. **Verdict : conforme.**
+
+## Q7i — HF3 640700 (@0fe73177e9) et N1 696100 (@1d44746426)
+
+**HF3 20261213640700 `q6_szenario_uebernehmen`** :
+- Le serveur n'écrit jamais le plan. Il vérifie les cases sur la semaine réelle, garde son empreinte (md5) et rend les mêmes Aktionen à l'app, qui les applique par son chemin d'écriture habituel.
+- **`zwilling_szenario_uebernehmen`** : `zwilling_regler_garde`, puis Leitung (`zwilling_regler_leitung`), puis `plan_schreiben_plan_ok`. Une Übung reçoit **0A000** ; un plan changé depuis la simulation reçoit « plan_geaendert » ; sans « bestätigt », seul le résumé est rendu et rien ne change.
+- **`zwilling_szenario_angewendet`** : seulement celui qui a accepté, ou la Leitung ; une seule fois.
+- **`zwilling_szenario_annehmen`** : refuse les deux sortes du plan.
+- **`zwilling_szenario_rechnen`**, `zwilling_q6_plan_szenario_rechnen` et `zwilling_q6_plan_woche` sont désormais réservées au service_role (atteintes par `speichern`, qui est gardé).
+- search_path vide partout. Aucun nom ni aucune paie ne sortent ; la contrainte `art` est seulement élargie.
+- Reste mineur, non corrigé : en mode training, tout compte qui passe `zwilling_regler_garde` peut enregistrer un scénario du plan, et le serveur lui confirme si une case porte une personne (des nombres, aucun nom, jamais appliqué).
+- **Aucune correction.** Bancs de HF3 `q6-uebernehmen-1213(-pglite)` avec mes migrations : 12/12 en UTC et en Berlin.
+
+**N1 20261213696100 `n1_waechter_schutz_einmal`** :
+- Seul changement de logique : « sans appelant → new » est jugé avant la clé (la réponse était déjà « new »).
+- Le corps est entièrement qualifié, mais garde le réglage d'origine `search_path = public, pg_temp` (SECURITY DEFINER) → **corrigé par 20261213720400** (search_path vide, conditionnel, inverse).
+- Banc de N1 `n1-waechter-schutz-einmal-pglite` (UK-09, clé AUS et AN) avec 720400 : 5/5 en UTC et en Berlin.
+
+**Bancs.**
+- q7c sur l'arbre avec toutes les branches (+ HF3 6401xx–6407xx, N1 @696100) : 13/13 en UTC et en Berlin.
+- Ma branche (q7c + vertretung) : verte dans les deux fuseaux.
+- N1 696200 : annoncée, pas encore poussée.
