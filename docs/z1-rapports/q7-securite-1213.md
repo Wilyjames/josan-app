@@ -198,3 +198,39 @@ Le banc inclut **d'office** toute migration `2026121363xxxx` (MESURE) et `202612
 
 - `q7b-migrationen-1213-pglite` : 13/13 en UTC et en Europe/Berlin.
 - Voisins (76 fichiers : q7*, vertretung, client_fehler, zwilling 1213, migrations-scanner, notifications) : 76/76 fichiers, 732/732 tests verts dans **les deux** fuseaux.
+
+## Q7b-2 — les écritures de mesure : le serveur ou la Leitung (20261213650100)
+
+Décision de Z1 sur le reste n° 1 et 2 : à fermer.
+
+**Avant** (banc ①, monde sans 650100) : `teamleiter`, compte du bureau hors Leitung, écrit les trois mesures :
+- `zwilling_kette_woche_schreiben` : les heures d'une semaine close ;
+- `zwilling_autonomie_melden` : une pièce d'autonomie ;
+- `zwilling_eine_hand_messen` : une étape de Kette.
+
+**Correctif** `supabase/migrations/20261213650100_q7b_messung_nur_server_leitung.sql` :
+- `zwilling_messung_hand()` est la garde (SECURITY DEFINER, search_path vide, service_role seulement) :
+  - le **serveur** passe : un jeton service_role, ou aucun jeton hors de PostgREST (job, fonction interne) ; il écrit avec `von` = null ;
+  - la **Leitung** passe : chefin ou master, avec son uid ;
+  - tout autre appelant reçoit 42501.
+- Les trois fonctions gardent leur signature, leur entrée, leur sortie et leurs clés (éteintes : 55000, comme hier). Seule la garde change.
+- Une semaine close ne se réécrit qu'avec trace :
+  - `zwilling_kette_woche_schreiben` reste « écrite une fois » et n'écrase jamais, même pour la Leitung ;
+  - la seule voie de réécriture est `zwilling_kette_woche_korrigieren(montag, glieder, grund)` : serveur ou Leitung, raison obligatoire (3 à 300 caractères), semaine close des 12 dernières semaines ;
+  - chaque changement laisse une ligne dans `zwilling_kette_woche_verlauf` (qui, quand, avant, après, raison). Une valeur identique ne laisse aucune ligne ;
+  - la table de trace : RLS, aucune policy, aucun droit direct, classe `betrieb`.
+- Inverse `supabase/rollback/20261213650100_q7b_messung_nur_server_leitung_inverse.sql` :
+  - il rend mot pour mot les corps de 140000 et 120000 ;
+  - il retire l'exécution de la correction et de la garde, sans supprimer de fonction ;
+  - la trace et ses lignes **restent**.
+
+**Banc** `src/__tests__/q7-securite-1213/q7b-messung-nur-server-leitung-pglite.test.js` (10 tests) :
+- ① le trou est reproduit sans la migration ;
+- ② matrice 18 comptes à arguments valides : master et chefin écrivent ; les 16 autres comptes reçoivent 42501 et n'écrivent rien. Le serveur écrit, avec ou sans jeton. Clé éteinte : 55000 ;
+- ③ « écrite une fois », puis la correction tracée (avant, après, qui, raison ; le serveur y laisse `von` null) ;
+- ④ chemin normal : les portes de l'écran (`leitstandPorten`, `eineHandMessen`) écrivent pour la Leitung. Pour un compte hors Leitung, le refus est avalé (`{fehler, code: "42501"}` ou null) : aucune exception, le geste n'est jamais bloqué, et la lecture du Leitstand reste au bureau entier ;
+- ⑤ l'inverse rejoué rouvre les trois écritures, et la trace reste.
+
+Le banc q7b ① et ② inclut 650100 ; les quatre fonctions sont classées « Leitung seulement ».
+
+**Effet pour l'exploitation (à savoir)** : l'historique hebdomadaire n'est plus écrit par « le premier compte du bureau qui ouvre le Leitstand », mais par la première ouverture d'une chefin ou d'un master, ou par un job serveur. Il n'existe aucun job aujourd'hui, et je n'en ai pas créé. De même, les mesures d'autonomie et d'« eine Hand » ne comptent plus que les gestes de la Leitung ou du serveur.
