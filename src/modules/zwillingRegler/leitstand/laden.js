@@ -47,6 +47,9 @@ export function leitstandPorten(rpc = echtesRpc) {
     autonomieMelden: (katalogId, ref, ergebnis) => t("zwilling_autonomie_melden", { p_katalog_id: katalogId, p_ref: ref, p_ergebnis: ergebnis }),
     autonomieEinheitlich: () => t("zwilling_autonomie_einheitlich", {}),
     fristenWirksam: () => t("zwilling_fristen_wirksam", {}),
+    // lot F2B : la cinquième boucle (prévision d'une semaine à venir, une fois ; lecture prévisions + Ist)
+    prognoseSchreiben: (montag, glieder) => t("zwilling_prognose_schreiben", { p_montag: montag, p_glieder: glieder }),
+    lernenLesen: () => t("zwilling_lernen_lesen", {}),
   };
 }
 
@@ -84,6 +87,47 @@ export function nurFreigabeStatus(ist) {
 export const ohneBetrag = (antraege) => (Array.isArray(antraege) ? antraege.map((a) => (a ? { id: a.id, typ: a.typ, status: a.status, createdAt: a.createdAt, deletedAt: a.deletedAt } : a)) : null);
 
 /**
+ * Lot F2B — les sources des objectifs restés sans mesure, lues pour le SEUL profil qui les porte (ou la Leitung pour la
+ * Diagnose et les fiches). Chaque lecture tombée : null (« nicht gemessen »). Les montants (Unterkunft : contrats) ne
+ * sortent jamais de la mesure ; les Ereignisse du Fuhrpark sont réduits à typ, statut et date ; rien de la santé.
+ */
+export async function f2bQuellenLesen(profil, { weeks = null, lv = null, sGet, rpc = echtesRpc } = {}) {
+  const sicher = (p) => Promise.resolve().then(() => p()).catch(() => null);
+  const leitung = profil == null || profil === "chefin" || profil === "master";
+  const q = {};
+  if (leitung) {
+    q.diagnose = await sicher(async () => { const r = await rpc("client_fehler_uebersicht", { p_tage: 14 }); return Array.isArray(r) ? r : null; });
+    q.schalter_fiche = await sicher(async () => {
+      const { readFromKarte } = await import("../../../data/backendFlag.js");
+      const index = (await import("./fichenIndex.json")).default;
+      return { readFrom: readFromKarte(), index };
+    });
+  }
+  if (profil === "projektmanager" && lv && Array.isArray(lv.projekte)) q.ausser_lv = { projekte: lv.projekte, nachtraege: lv.nachtraege || [] };
+  if (profil === "statistiker") q.wirtschaft = lv && Array.isArray(lv.projekte) ? { projekte: lv.projekte } : null;
+  if (profil === "fuhrpark") {
+    q.schaden = await sicher(async () => {
+      const s = await sGet("state:fuhrpark", null);
+      if (!s || typeof s !== "object" || !Array.isArray(s.ereignisse)) return null;
+      return { ereignisse: s.ereignisse.map((e) => (e ? { id: e.id, typ: e.typ, panneStatus: e.panneStatus, schadenArt: e.schadenArt, meldungAm: e.meldungAm, datum: e.datum, createdAt: e.createdAt, geloescht: e.geloescht } : e)) };
+    });
+  }
+  if (profil === "unterkunft") {
+    const uk = await sicher(async () => {
+      const { unterkunftRepository, unterkunftZuordnungRepository, unterkunftVertragRepository } = await import("../../unterkunft/repository.js");
+      const [u, z, v] = await Promise.all([unterkunftRepository.liste(), unterkunftZuordnungRepository.liste().catch(() => null), unterkunftVertragRepository.liste().catch(() => null)]);
+      return Array.isArray(u) ? { unterkuenfte: u, zuordnungen: z, vertraege: v } : null;
+    });
+    q.uk_leer = uk;
+    q.uk_anpassung = uk && Array.isArray(weeks) ? { weeks, unterkuenfte: uk.unterkuenfte } : null;
+  }
+  if (profil === "material") q.miete = await sicher(async () => { const s = await sGet("state:material", null); return s && Array.isArray(s.miete) ? { miete: s.miete, weeks } : null; });
+  if (profil === "fahrgemeinschaft") q.fahrt_person = await sicher(async () => { const s = await sGet("state:fahrgemeinschaften", null); return s && Array.isArray(s.fahrgemeinschaften) ? { fahrgemeinschaften: s.fahrgemeinschaften } : null; });
+  for (const k of Object.keys(q)) if (q[k] == null) q[k] = undefined;
+  return q;
+}
+
+/**
  * Tout ce que lit le Leitstand complet. `porten`, `lesen` : bancs et scène.
  * → { weeks, lnState, istState, projekte, lvMeldungen, soll, historie, fristen, quellen, stand }
  */
@@ -95,7 +139,7 @@ export async function leitstandLesen(heute, { porten = leitstandPorten(), profil
     sicher(wochenLesen3(heute)),
     sicher(sGet("state:ln", null)),
     leitung ? sicher(sGet("state:ist", null)) : Promise.resolve(null),
-    leitung || profil === "projektmanager" ? sicher((async () => { const { lvCockpitLesen } = await import("../../projekte/lvCockpit.js"); return lvCockpitLesen(); })()) : Promise.resolve(null),
+    leitung || profil === "projektmanager" || profil === "statistiker" ? sicher((async () => { const { lvCockpitLesen } = await import("../../projekte/lvCockpit.js"); return lvCockpitLesen(); })()) : Promise.resolve(null),
     sicher(sollLesen()),
     porten.historieLesen(),
     fristenWirkenAn() ? porten.fristenWirksam() : Promise.resolve(null),
@@ -110,6 +154,7 @@ export async function leitstandLesen(heute, { porten = leitstandPorten(), profil
       lvMeldungen = lvAlarmeTracker(lv.projekte, { reg: lv.reg, zuordnung: lv.zuordnung, nachtraege: lv.nachtraege, trackerAn: true, heute }).meldungen;
     } catch { lvMeldungen = null; }
   }
+  const f2b = await f2bQuellenLesen(profil, { weeks: Array.isArray(weeks) ? weeks : null, lv, sGet }).catch(() => ({}));   // lot F2B
   return {
     weeks: Array.isArray(weeks) ? weeks : null,
     lnState: lnState && typeof lnState === "object" ? lnState : null,
@@ -124,6 +169,7 @@ export async function leitstandLesen(heute, { porten = leitstandPorten(), profil
       befunde: bef && Array.isArray(bef.befunde) ? bef.befunde : undefined,
       vorschuss: antr && Array.isArray(antr.antraege) ? ohneBetrag(antr.antraege) : undefined,
       lv_erschoepft: lvMeldungen || undefined,
+      ...f2b,   // lot F2B : diagnose, schalter_fiche, ausser_lv, schaden, uk_anpassung, uk_leer, wirtschaft, miete, fahrt_person
     },
     stand: new Date().toISOString(),
   };
@@ -140,6 +186,20 @@ export async function vorwocheSichern(daten, heute, { porten = leitstandPorten()
   const v = ketteVoll(w, { lnState: daten.lnState, istState: daten.istState, projekte: daten.projekte, bis: plus(vor, 6), stand: daten.stand });
   if (!v.gemessen.has(1)) return null;
   return porten.historieSchreiben(vor, wochenZeile(vor, v.kette).glieder);
+}
+
+/** Lot F2B — la prévision de la semaine SUIVANTE (maillons 1-3, plan en prévision), écrite une fois avant la semaine. */
+export async function prognoseSichern(daten, heute, { porten = leitstandPorten() } = {}) {
+  if (!daten || !Array.isArray(daten.weeks)) return null;
+  const naechste = plus(montagVon(heute), 7);
+  const { dayDate, isoDay } = await import("../../../lib/dates.js");
+  const w = daten.weeks.filter((x) => { const m = x && x.monday ? dayDate(x.monday, 0) : null; return m && isoDay(m) === naechste; });
+  if (!w.length) return null;
+  const v = ketteVoll(w, { projekte: daten.projekte, vorschau: true });
+  const g = {};
+  for (const nr of [1, 2, 3]) { const x = v.kette.glieder[nr - 1]; if (x && x.gemessen && x.wirksam != null) g[nr] = Math.round(x.wirksam * 10) / 10; }
+  if (g[1] == null) return null;
+  return porten.prognoseSchreiben(naechste, g);
 }
 
 /** La porte de lecture des scènes et des bancs (null : la vraie lecture). */
@@ -159,6 +219,7 @@ export function useLeitstandDaten(heute, { lesen: eigen = null, profil = null, p
       const P = porten || leitstandPorten();
       const r = lesen ? await lesen() : await leitstandLesen(heute, { porten: P, profil });
       if (!lesen && (profil === "chefin" || profil === "master")) { try { await vorwocheSichern(r, heute, { porten: P }); } catch { /* l'historique attend la prochaine ouverture */ } }
+      if (!lesen && (profil === "chefin" || profil === "master")) { try { await prognoseSichern(r, heute, { porten: P }); } catch { /* la prévision attend la prochaine ouverture */ } }   // lot F2B
       if (lebt) setD(r);
     })();
     return () => { lebt = false; };

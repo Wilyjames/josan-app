@@ -127,6 +127,7 @@ const CSS = `
 .zrg-verlauf span{font-size:var(--tbd-t-xs);color:var(--tbd-muted)}
 .zrg-ueber.tb-modul[data-seite]{position:static;inset:auto;z-index:auto;display:block;background:none;backdrop-filter:none}
 .zrg-ueber[data-seite] .zrg-panel{width:100%;max-width:1180px;height:auto;margin:0 auto;border-radius:var(--tbd-r-xl);border:1px solid var(--tbd-line-weich);overflow:visible}
+.zrg-ueber[data-seite] .zrg-panel[data-breit]{max-width:none}
 .zrg-ueber[data-seite] .zrg-koerper{overflow:visible}
 @media(max-width:640px){.zrg-kopf{padding:var(--tbd-s4) var(--tbd-s4) 0}.zrg-koerper{padding:var(--tbd-s4)}}
 `;
@@ -177,7 +178,7 @@ export function ReglerPanel({ porten = null, schliessen = () => {}, start = null
   return (
     <div className="tb-modul zrg-ueber" data-design="ja" data-anker="zwilling.regler" {...(seite ? { "data-seite": "" } : {})} onMouseDown={(e) => { if (!seite && e.target === e.currentTarget) schliessen(); }}>
       <style>{CSS}</style>
-      <div className="zrg-panel" {...(seite ? { role: "region" } : { role: "dialog", "aria-modal": "true" })} aria-labelledby="zrg-titel" tabIndex={-1} ref={ref}>
+      <div className="zrg-panel" data-breit={seite && (tab === "glieder" || tab === "vergleich") && leitstandAn() ? "" : undefined} {...(seite ? { role: "region" } : { role: "dialog", "aria-modal": "true" })} aria-labelledby="zrg-titel" tabIndex={-1} ref={ref}>
         <header className="zrg-kopf">
           <div className="zrg-kopf-zeile">
             <div><h2 id="zrg-titel">{tt(RG_TITEL)}</h2><p>{tt(RG_SATZ)}</p></div>
