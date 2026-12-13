@@ -30,7 +30,7 @@ import { fahrzeugBedarf, bedarfWochen } from "../modules/fuhrpark/planBedarf.js"
 import { rechnungOffenListe } from "../modules/todo/logic.js";
 import { mitVerbrauch } from "../modules/projekte/lvVerbrauch1213.js"; import { N3_SCHALTER, n3An } from "../lib/business1213.js";   // Z1 N3 (13.12)
 import { ansichtenVon } from "../lib/roles.js"; import { sGet } from "../lib/storage.js"; import { lnRepository } from "../modules/ln/repository.js"; import { rechnungRepository, RECHNUNG_QK } from "../modules/ln/rechnungRepository.js"; import { dokumenteListeAbfrage } from "../lib/dokument/listenLeser.js"; import { arbeitsunfallRepository } from "../modules/arbeitsunfall/repository.js";
-import { rechnungFehltAlleWochen, rechnungFehltVereint, rechnungUeberfaelligListe } from "../modules/ln/rechnungKreis1213.js"; import { bgFristListe } from "../modules/arbeitsunfall/bgFrist1213.js";
+import { rechnungFehltAlleWochen, rechnungFehltVereint, rechnungUeberfaelligListe } from "../modules/ln/rechnungKreis1213.js"; import { bgFristListe } from "../modules/arbeitsunfall/bgFrist1213.js"; import { stundenOhneLvPosition } from "../modules/projekte/ohneLvPosition1213.js";
 
 /** Z1 N3 (13.12) — les lectures des règles N3 : chacune sous SA clé ET pour un profil qui a la vue de la règle (sinon rien monté). */
 export function n3Abfragen(drole = null) {
@@ -39,7 +39,8 @@ export function n3Abfragen(drole = null) {
   const fehlt = profil && n3An(N3_SCHALTER.rechnungFehltAlle) && sicht.has("ln") && sicht.has("plan");
   const ueber = profil && n3An(N3_SCHALTER.rechnungUeberfaellig) && sicht.has("finanzen");
   const bg = profil && n3An(N3_SCHALTER.bgFrist) && sicht.has("medizinisch");
-  return { fehlt, ueber, bg, sig: [fehlt && "f", ueber && "u", bg && "b"].filter(Boolean).join("") };
+  const ohneLv = profil && n3An(N3_SCHALTER.ohneLv) && sicht.has("projekte");
+  return { fehlt, ueber, bg, ohneLv, sig: [fehlt && "f", ueber && "u", bg && "b", ohneLv && "o"].filter(Boolean).join("") };
 }
 
 export const C2_LEER = Object.freeze({});
@@ -84,7 +85,7 @@ export function useC2Quellen({ drole = null, week = null, data = null } = {}) {
   const defs = [
     ab.anforderungen && { name: "anf", queryKey: ["c2", "anforderungen"], queryFn: () => anforderungenRepository.lesen(), retry: false, staleTime: 60000 },
     ab.tausch && { name: "tausch", queryKey: ["sonstige_antraege", "uebersicht"], queryFn: () => sonstigeAntraegeRepository.uebersicht() },
-    lvDarf && { name: "lv", queryKey: LV_COCKPIT_QK, queryFn: lvCockpitLesen },
+    (lvDarf || n3.ohneLv) && { name: "lv", queryKey: LV_COCKPIT_QK, queryFn: lvCockpitLesen },   // Z1 N3 MOYEN : la même lecture sert « Stunden ohne LV-Position »
     ab.material && { name: "mat", queryKey: ["material", "inventar"], queryFn: () => materialRepository.uebersicht() },
     ab.fuhrpark && { name: "fp", queryKey: ["fuhrpark", "uebersicht"], queryFn: () => fuhrparkRepository.uebersicht() },
     n3.fehlt && { name: "ln", queryKey: ["ln", "state"], queryFn: () => lnRepository.list() },   // Z1 N3 : mêmes clés de cache que le module LN
@@ -122,6 +123,7 @@ export function useC2Quellen({ drole = null, week = null, data = null } = {}) {
       : rechnungFehltQuelle(rechnungFehltVereint(week ? rechnungOffenListe(week) : [], rechnungFehltAlleWochen(data.weeks || [], { lnState: lnD || {}, dokumente: dokD, rechnreg: regD, heute: tag, fensterTage: rechnungFehltFenster() })));
     if (n3.ueber) w.rechnungUeberfaellig = regD === undefined || zuoD === undefined ? undefined : regD === null || zuoD === null ? null : rechnungUeberfaelligListe(regD, zuoD, tag);   // Z1 N3 HAUT 5
     if (n3.bg) w.bgAnzeigeFrist = vbD === undefined ? undefined : bgFristListe(vbD, tag);   // Z1 N3 HAUT 9
+    if (n3.ohneLv) w.stundenOhneLv = !data || lvD === undefined ? undefined : lvD === null ? null : stundenOhneLvPosition(lvD.projekte, { weeks: data.weeks || [], nachtraege: lvD.nachtraege, heute: tag });   // Z1 N3 MOYEN : heures sans position au LV
     for (const k of Object.keys(w)) if (w[k] === undefined) delete w[k];
     return Object.keys(w).length ? Object.freeze(w) : C2_LEER;
   }, [sig, profil, drole, ab.tausch, anfD, tauschD, lvD, lvDarf, matD, fpD, data, week, tag, lnD, dokD, regD, zuoD, vbD]);   // eslint-disable-line react-hooks/exhaustive-deps

@@ -1735,6 +1735,7 @@ function mitPastille(e) { const r = e && regelVon(e.regel); if (r && r.pastille 
 export const N3_REGEL_SCHALTER = Object.freeze({
   rechnung_ueberfaellig: "business:rechnung_ueberfaellig_1213",
   bg_anzeige_frist: "business:bg_unfallanzeige_frist_1213",
+  stunden_ohne_lv: "business:stunden_ohne_lv_position_1213",
 });
 const n3 = (r) => Object.freeze({ herkunft: "z1-n3", nurWennGefragt: true, ...r });
 export const N3_REGELN = Object.freeze([
@@ -1746,6 +1747,10 @@ export const N3_REGELN = Object.freeze([
     schwere: "rot", ic: "📋", impakt: "sicherheit", schicht: "beleg", ziel: "medizinisch", besitzer: "verwaltung",
     text: "BG-Unfallanzeige prüfen (Frist 3 Tage)", abschluss: "Die BG-Unfallanzeige ist erstattet oder als nicht nötig vermerkt.",
     ursache: "Zu einem Arbeitsunfall im Verbandbuch ist über die BG-Unfallanzeige noch nicht entschieden (§ 193 SGB VII: drei Tage)." }),
+  n3({ regel: "stunden_ohne_lv", schalter: N3_REGEL_SCHALTER.stunden_ohne_lv, quellen: ["stundenOhneLv"],
+    schwere: "orange", ic: "🧮", impakt: "geld", schicht: "befund", ziel: "projekte", besitzer: "projektmanager",
+    text: "Stunden ohne LV-Position — Nachtrag prüfen", abschluss: "Ein Nachtrag ist zur Funktion erfasst, oder für die Funktion ist ein Soll vereinbart.",
+    ursache: "Auf einem Projekt wurden Stunden in einer Funktion geleistet, für die das LV keine Position (kein Soll) hat." }),
 ]);
 import { fristWirkt } from "../modules/zwillingRegler/leitstand/fristenWirken.js";   // Z1 (13.12) : clé zwilling:fristen_wirken_1213 — import en bas (aucune ligne décalée)
 
