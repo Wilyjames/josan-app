@@ -172,14 +172,17 @@ Préparation seulement : rien n'est posé ni allumé par cette session.
    - `20261213730000` : N4, `zwilling:material_objekt_1213` (ligne 189) ;
    - `20261213730200` : t2, ligne 80 « par qui, quand » (ex-628000, renommée eb62a91b12) ;
    - `20261213730300` : HF3, correction de 166 (annehmen sur le corps de t7 627100) — 2f3f253fb2 ;
-   - `20261213730400` : HF3, reste de 166 (ablauf_ausfall, fahrgemeinschaft, neue Baustelle) ;
+   - `20261213730400` : HF3, reste de 166 (q6_weitere_uebernehmen) — 0c7c8d58bc ;
    - `20261213730500` : HF1, ligne 11 (700000 est pris par F2b) ; renommée (3b75a51151) mais encore `search_path = public, pg_temp` : doit passer à search_path '' (audit t6 a7cb710e0a, Q7c) ;
    - `20261213730600` : t3, O3 part Netz (zwilling_q3_netz_wirkung, lecture seule) — 05685aedf0 ;
    - `20261213730800` : F5b, ligne 104 (team_unterweisung_offen_buero) — a0e4da709f, search_path vide ;
    - `20261213730700` : N4, rend la ligne n3_ereignis_start à zwilling_ereignis_melden, effacée par 730000 (audit t6 a7cb710e0a) — N4 40bf46ebee (corps de N3 661000 + clause material, search_path vide) — à poser APRÈS 730000 ;
    - `20261213730900` : N3, Relais de la 160 SEULEMENT s'il manque chez N1 696200 (Z1 15:01) ; sinon numéro rendu ;
    - `20261213731000` : t7, lignes 144 et 188 (Mein Zwilling lit la file par profil) ;
-   - `20261213696150`, `20261213696200`, `20261213696300` : N1 (Q7c) — numéros antérieurs, cités par Z1 et t6 ; à poser avec sa branche.
+   - `20261213696150`, `20261213696200`, `20261213696300` : N1 (3bda2aceb7, 83cd22e82f, a22fb1976d) — numéros antérieurs ; à poser avec sa branche ;
+   - `20261213740100` : citée par t6 (Q7n), titulaire à confirmer par Z1.
+
+Audit t6 Q7n (a6ac8ec39b) : conformes 640700 (rendue), 696150, 696200, 696300, 730200, 730300, 730700, 730800 ; arbre fusionné q7c 17/18, seul rouge 730500 (search_path) ; à auditer : 730400, 730500 corrigée, 730600, 730900, 731000, 740100.
 
 Toutes les clés neuves vont en pose 2, sauf la clé propre de la ligne 163 (Notation → classement des candidats, t3) : elle reste éteinte et son allumage est la décision de la propriétaire (Z1, 14:53). `zwilling:material_klassement_1213` est retirée (t3 f80b14ce87 : le tri passe sous `zwilling:q3_konzept_1213`).
 
