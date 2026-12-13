@@ -79,11 +79,11 @@ describe("ligne 161 · l'écran du maillon 5", () => {
     expect(html).toContain("aus der LN-Prüfung");
     expect(html).toContain('data-lnfakt="pruefen"');
     expect(html).toContain('data-lnfakt="fehlt"');
-    expect(html).toContain("24 h · 1 Fall");
+    expect(html).toContain("24 Std. · 1 Fall");
     expect(html).toContain("LN-Management");
     expect(html).not.toMatch(/<select|type="date"/);
     expect(renderToStaticMarkup(<LnFaktenListe g={k.glieder[3]} />)).toBe("");
-    // file lue sans fait LN : pas de lignes à 0 h, seulement les heures sans message
+    // file lue sans fait LN : pas de lignes à 0 Std., seulement les heures sans message
     const leer = renderToStaticMarkup(<LnFaktenListe g={ketteBerechnen(daten([]), [], W.HEUTE).kette.glieder[4]} />);
     expect(leer).toContain('data-lnfakt="ohne"');
     expect(leer).not.toContain('data-lnfakt="pruefen"');

@@ -29,7 +29,7 @@ export function FaktenPrognoseKarte({ fp, option, onGehZu }) {
           {p ? (
             <>
               <b>{p.gleich ? tt("Dieselbe Ursache trifft wieder geplante Schichten.") : tt("Dieselbe Ursache trifft keine geplante Schicht.")}</b>
-              <span className="zls-fp-zahl" data-ton={p.gleich ? "gefahr" : "ok"}>{p.gleich ? `${ca(p.gleich)}${std(p.gleich.stunden)}` : "0 h"}</span>
+              <span className="zls-fp-zahl" data-ton={p.gleich ? "gefahr" : "ok"}>{p.gleich ? `${ca(p.gleich)}${std(p.gleich.stunden)}` : "0 Std."}</span>
               <small>{`${tt("Beauftragt")} ${std(p.basis)}`}{p.eng ? ` · ${tt("Engpass")}: ${tt(p.eng.label)} (− ${std(p.eng.verlust)})` : ` · ${tt("kein Engpass im Plan")}`}</small>
             </>
           ) : (

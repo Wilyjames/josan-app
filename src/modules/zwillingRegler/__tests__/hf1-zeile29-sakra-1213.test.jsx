@@ -1,6 +1,6 @@
 // ============================================================
 //  HF1 · LIGNE 29 DU TABLEAU (13.12.2026) — MAILLON 4 « DURCHGEFÜHRT » : DEUX TITULAIRES, L'EINSATZLEITUNG ET LE SAKRA.
-//  Écart Q1 (q1-kapitel-3 › #29) : « pas de titulaire Sakra (drill vers einsatzleiter seul) » ; 16 h « offen », « nicht gemessen ».
+//  Écart Q1 (q1-kapitel-3 › #29) : « pas de titulaire Sakra (drill vers einsatzleiter seul) » ; 16 Std. « offen », « nicht gemessen ».
 //  Sous `fix:stundenkette_wahrheit_1213` : le drill du maillon 4 nomme le Sakra de chaque Schicht (le plan : fonction 150/175
 //  du chantier ce jour-là) avec ses heures perdues ET ses heures « noch nicht erfasst » ; il s'ouvre aussi quand le maillon
 //  n'a encore que des heures offen. Témoin : clé AUS → le drill d'hier (Einsatzleitung seule, rien sur les heures offen).
@@ -74,7 +74,7 @@ describe("ligne 29 · l'écran", () => {
     expect(html).toContain('data-profil="Sakra"');
     expect(html).toContain(`Durchführung vor Ort bestätigen · ${SAKRA_A}`);
     expect(html).toContain("noch nicht festgestellt");
-    expect(html).toMatch(/data-offen="">[^<]*h offen/);
+    expect(html).toMatch(/data-offen="">[^<]* Std\. offen/);
     expect(html).not.toMatch(/<select|type="date"/);
   });
   it("témoin, clé AUS : un maillon sans perte n'ouvre rien", () => {

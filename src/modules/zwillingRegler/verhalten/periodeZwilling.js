@@ -66,21 +66,21 @@ export function periodeBefund({ weeks = [], heute, art = "monat", oeffnen = null
   if (nOhne) {
     const tage = [...new Set(ohne.map((e) => e.datum))].sort();
     zeilen.push({ key: "ohne", tag: "nicht gemessen", klein: `${nOhne} ${nOhne === 1 ? "Schicht" : "Schichten"}`, wer: "Status fehlt", was: tage.slice(0, 4).map((t) => `${t.slice(8, 10)}.${t.slice(5, 7)}.`).join(", ") + (tage.length > 4 ? " …" : ""),
-      grund: `${zahl(h1(ohneMin))} h vergangener Schichten ohne Status — weder als geleistet noch als ausgefallen gezählt`,
+      grund: `${zahl(h1(ohneMin))} Std. vergangener Schichten ohne Status — weder als geleistet noch als ausgefallen gezählt`,
       warum: ["Gemessen zählt nur eine Schicht mit gesetztem Status (Erfolgreich, Ausfallschicht, Problem).", "Sobald der Status im Plan steht, rechnet die Vorhersage neu."], ton: "orange" });
   }
   for (const b of [...jeBst.values()].sort((x, y) => (y.gemessen + y.offen) - (x.gemessen + x.offen)).slice(0, 5)) {
-    zeilen.push({ key: `b|${b.baustelle}`, tag: `${zahl(h1(b.gemessen + b.offen))} h`, klein: "Prognose", wer: b.baustelle, was: "",
-      grund: `${zahl(h1(b.gemessen))}\u00a0h geleistet, ${zahl(h1(b.offen))} h noch geplant${b.ohne ? `, ${b.ohne} ohne Status` : ""}`, ton: "info" });
+    zeilen.push({ key: `b|${b.baustelle}`, tag: `${zahl(h1(b.gemessen + b.offen))} Std.`, klein: "Prognose", wer: b.baustelle, was: "",
+      grund: `${zahl(h1(b.gemessen))}\u00a0h geleistet, ${zahl(h1(b.offen))} Std. noch geplant${b.ohne ? `, ${b.ohne} ohne Status` : ""}`, ton: "info" });
   }
   const leer = !inP.length;
   return {
-    titel: leer ? `${g.name}: keine Schicht im Plan` : `${g.name}: ${zahl(h1(prognoseMin))} h vorhergesagt${pz != null ? ` (${pz > 0 ? "+" : pz < 0 ? "−" : ""}${Math.abs(pz)}\u00a0% zum Vor${art === "quartal" ? "quartal" : "monat"})` : ""}`,
+    titel: leer ? `${g.name}: keine Schicht im Plan` : `${g.name}: ${zahl(h1(prognoseMin))} Std. vorhergesagt${pz != null ? ` (${pz > 0 ? "+" : pz < 0 ? "−" : ""}${Math.abs(pz)}\u00a0% zum Vor${art === "quartal" ? "quartal" : "monat"})` : ""}`,
     sub: "Gemessen aus dem Status der Schichten, vorhergesagt aus dem Plan bis zum Ende des Zeitraums. Stunden, keine Beträge.",
     ruhig: leer, ruhigText: `${g.name}: keine Schicht im Plan`, ruhigSub: "Sobald Schichten geplant sind, steht hier die Vorhersage.",
     zahlen: [
-      { n: `${zahl(h1(gemessenMin))} h`, text: "geleistet", ton: "ok" },
-      { n: `${zahl(h1(offenMin))} h`, text: "noch geplant", ton: "info" },
+      { n: `${zahl(h1(gemessenMin))} Std.`, text: "geleistet", ton: "ok" },
+      { n: `${zahl(h1(offenMin))} Std.`, text: "noch geplant", ton: "info" },
       { n: nOhne, text: "ohne Status", ton: nOhne ? "orange" : "ok" },
     ],
     zeilen, listeLabel: "Baustellen nach Stunden",

@@ -2,11 +2,11 @@
 //  Z1 · REVUE D'INTÉGRATION AVANT LA POSE (13.12.2026) — DÉFAUT N° 1 : LE LEITSTAND COMPLET MONTRAIT DE FAUX ZÉROS.
 //   Scène navigateur (app construite + PGlite, toutes les clés du jour) : avec zwilling:leitstand_voll_1213, la Lage
 //   rend le Leitstand À LA PLACE de la Kette der Stunde — et son calcul (leitstand/kette.js) lisait encore le marqueur
-//   global de Durchführung, posé à {} au démarrage : « Durchgeführt 0 h − 23 h », « Nachgewiesen 0 h ohne Verlust »,
-//   « Freigegeben 0 h ohne Verlust », Engpass faux ; la file non lue y passait pour « in Ordnung ».
+//   global de Durchführung, posé à {} au démarrage : « Durchgeführt 0 Std. − 23 Std. », « Nachgewiesen 0 Std. ohne Verlust »,
+//   « Freigegeben 0 Std. ohne Verlust », Engpass faux ; la file non lue y passait pour « in Ordnung ».
 //   Correction sous la clé fautive fix:stundenkette_wahrheit_1213 (la vérité de la chaîne) :
 //   ① AUS (wahrheit éteinte) : le défaut est toujours là, au chiffre près (témoin — rien n'a bougé sans la clé) ;
-//   ② AN, rien encore constaté : Durchgeführt / Nachgewiesen / Freigegeben « nicht gemessen », jamais 0 h, jamais Engpass ;
+//   ② AN, rien encore constaté : Durchgeführt / Nachgewiesen / Freigegeben « nicht gemessen », jamais 0 Std., jamais Engpass ;
 //   ③ AN, constat partiel : seule une perte constatée est un Verlust ; le reste est « offen », dit à côté du chiffre prouvé ;
 //   ④ la file non lue : aucune condition « in Ordnung » (vue d'hier et vue premium) ;
 //   ⑤ la lecture : magasins lus explicitement, lecture tombée = null ; de l'Ist, un témoin « erfasst » seul (aucune heure) ;
@@ -44,36 +44,36 @@ const VW = { bis: "2026-12-06" };   // la semaine close (KW 49) : jours échus s
 const kette = (M, wahr, lnState = W.lnState()) => M.ketteVoll([KW49], { lnState, istState: {}, projekte: [], ...VW, stand: W.JETZT, wahr }).kette;
 
 describe("① AUS (wahrheit éteinte) : le défaut de la scène, au chiffre près — témoin", () => {
-  it("Durchgeführt 0 h avec tout perdu, Engpass Durchgeführt", async () => {
+  it("Durchgeführt 0 Std. avec tout perdu, Engpass Durchgeführt", async () => {
     const M = await lade(LS);
     const k0 = M.ketteVoll([KW49], { lnState: W.lnState(), istState: {}, projekte: [], ...VW, stand: W.JETZT }).kette;
     expect(k0.glieder[3].gemessen).toBe(true);
     expect(k0.glieder[3].wirksam).toBe(0);
     expect(k0.engpass).toBe(4);
     const html = ansicht(M, daten(null));
-    expect(glied(html, "durchgefuehrt")).toMatch(/(^|\s)0 h/);
+    expect(glied(html, "durchgefuehrt")).toMatch(/(^|\s)0 Std\./);
   });
 });
 
-describe("② AN, rien encore constaté : « nicht gemessen », jamais 0 h", () => {
+describe("② AN, rien encore constaté : « nicht gemessen », jamais 0 Std.", () => {
   it("la chaîne : maillon 4 non mesuré, aucune perte inventée, Engpass jamais Durchgeführt", async () => {
     const M = await lade(WAHR);
     const k = kette(M, { durch: null, ist: null, anwesen: null }, null);   // ni constat, ni Ist, ni présence, ni LN lus
     expect(k.glieder[3].gemessen).toBe(false);
     expect(k.glieder.every((g) => !g.gemessen || g.nr === 1 || g.wirksam > 0)).toBe(true);
     expect(k.engpass).not.toBe(4);
-    expect(k.glieder[5].gemessen).toBe(false);   // Freigegeben : aucun statut « ok » ⇒ pas mesuré (hier : 0 h ohne Verlust)
+    expect(k.glieder[5].gemessen).toBe(false);   // Freigegeben : aucun statut « ok » ⇒ pas mesuré (hier : 0 Std. ohne Verlust)
   });
   for (const [titel, karte] of [["vue d'hier", WAHR], ["vue premium", PREM]]) {
-    it(`le rendu (${titel}) : ni « 0 h », ni « 0 h ohne Verlust »`, async () => {
+    it(`le rendu (${titel}) : ni « 0 Std. », ni « 0 Std. ohne Verlust »`, async () => {
       const M = await lade(karte);
       const html = ansicht(M, daten({ durch: null, ist: null, anwesen: null }, null));
       for (const key of ["durchgefuehrt", "freigegeben"]) {
         const t = glied(html, key);
         expect(t, key).toMatch(/nicht gemessen/);
-        expect(t, key).not.toMatch(/(^|\s)0 h/);
+        expect(t, key).not.toMatch(/(^|\s)0 Std\./);
       }
-      expect(text(html)).not.toMatch(/(^|\s)0 h ohne Verlust/);
+      expect(text(html)).not.toMatch(/(^|\s)0 Std\. ohne Verlust/);
       expect(text(html)).not.toMatch(/undefined|NaN|null|\[object Object\]/);
     });
   }
@@ -99,7 +99,7 @@ describe("③ AN, constat partiel : seule une perte constatée est un Verlust ; 
       const e = W.erfasst();
       const html = ansicht(M, daten({ durch: e.durch, ist: M.nurIstErfasst(e.ist), anwesen: e.anwesen }));
       const t = glied(html, "nachgewiesen");
-      expect(t).toMatch(/kein Verlust · [\d.,]+ h offen/);
+      expect(t).toMatch(/kein Verlust · [\d.,]+ Std\. offen/);
       expect(t).not.toMatch(/ohne Verlust/);
     }
   });
@@ -107,7 +107,7 @@ describe("③ AN, constat partiel : seule une perte constatée est un Verlust ; 
     const M = await lade(WAHR);
     const e = W.erfasst();
     const k = M.ketteVoll([KW50], { lnState: W.lnState(), istState: {}, projekte: [], bis: "2026-12-11", stand: W.JETZT, wahr: { durch: e.durch, ist: M.nurIstErfasst(e.ist), anwesen: e.anwesen } }).kette;
-    expect(k.glieder[3].verlust).toBe(16);   // 2 × 8 h
+    expect(k.glieder[3].verlust).toBe(16);   // 2 × 8 Std.
     expect(k.glieder[3].offen).toBeGreaterThan(0);
   });
 });

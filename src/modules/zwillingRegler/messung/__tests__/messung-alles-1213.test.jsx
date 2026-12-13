@@ -115,7 +115,7 @@ describe("② AN : chaque objectif a sa source", () => {
     expect(e.grund).toMatch(/Anträge \(Vorschuss/);
     expect(["erreicht", "abweichung"]).toContain(e.stand);
   });
-  it("287 PM : 12 h hors LV, mesurées (pas « geschätzt »)", async () => {
+  it("287 PM : 12 Std. hors LV, mesurées (pas « geschätzt »)", async () => {
     const z = zielVon(await mit("projektmanager"), "ausser_lv");
     expect([z.stand, z.stunden, z.stundenArt]).toEqual(["abweichung", 12, "gemessen"]);
   });
@@ -200,7 +200,7 @@ describe("③ sources de l'écran", () => {
       nachtragKandidaten: ({ projekt }) => (projekt.id === "p1" ? [{ typ: "funktion_fremd", ref: "ff:150", menge: 12.25 }, { typ: "stunden", ref: "st:110", menge: 4 }] : []),
     };
     const m = ausserLvMessen([{ id: "p1", titel: "A7 Nord" }, { id: "p2", titel: "B" }, { id: "p3", archiviert: true }], { weeks: [], logik });
-    expect(m).toEqual({ basis: 2, faelle: [{ id: "ohne-lv:p1:150", text: "A7 Nord · Funktion 150: 12,3 h ohne LV-Position", stunden: 12.3 }] });
+    expect(m).toEqual({ basis: 2, faelle: [{ id: "ohne-lv:p1:150", text: "A7 Nord · Funktion 150: 12,3 Std. ohne LV-Position", stunden: 12.3 }] });
     expect(ausserLvMessen(null, { logik })).toBe(null);
   });
   it("schalter_fiche : le manifeste est à jour et ne montre aucune clé à l'écran", async () => {

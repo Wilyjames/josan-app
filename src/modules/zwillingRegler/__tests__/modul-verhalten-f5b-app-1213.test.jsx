@@ -107,7 +107,7 @@ describe("② antr — Tausch : Qualifikation, Einweisung, Wirkung ; Vorschuss :
     ], weeks: WEEKS, mitarbeiter: MA, funktionenVon: fn, pruefe, drole: "einsatzleiter" });
     const z = Object.fromEntries(b.zeilen.map((x) => [x.key, x]));
     expect(z.ok.ton).toBe("ok"); expect(z.ok.grund).toBe("Qualifikation, Einweisung und Nachweise passen");
-    expect(z.ok.warum.join(" ")).toMatch(/1 Schicht auf dieser Baustelle/); expect(z.ok.warum.join(" ")).toMatch(/Wirkung: 8 h wechseln den Träger/);
+    expect(z.ok.warum.join(" ")).toMatch(/1 Schicht auf dieser Baustelle/); expect(z.ok.warum.join(" ")).toMatch(/Wirkung: 8 Std\. wechseln den Träger/);
     expect(z.fn.ton).toBe("rot"); expect(z.fn.grund).toBe("Dora Test hat die Funktion 100 SiPo nicht");
     expect(z.nw.ton).toBe("rot"); expect(z.nw.grund).toBe("Nachweis am 15.12.: Prüfungsschein SiPo abgelaufen 01.12.");
     expect(z.ew.ton).toBe("rot"); expect(z.ew.grund).toBe("Einweisung vor Ort noch offen");
@@ -153,9 +153,9 @@ describe("③ bilanz — Was diese Woche verhindert wurde, in Stunden", () => {
       fall("bestaetigungOffen", "s2", "2026-12-09T08:00:00Z"), fall("tauschOffen", "s3", "2026-12-12T09:00:00Z"), fall("lnFehlt", "gesamt", "2026-12-10T09:00:00Z"),
     ]), einsaetze: [S("s1", "2026-12-10", 8), S("s2", "2026-12-11", 10.5), S("s3", "2026-12-11", 6)] });
     expect(b.titel).toBe("18,5 Stunden verhindert — 3 Fälle vor der Schicht gelöst");
-    expect(b.zahlen.map((z) => z.n)).toEqual(["18,5 h", 3, 2]);
+    expect(b.zahlen.map((z) => z.n)).toEqual(["18,5 Std.", 3, 2]);
     expect(b.zeilen.map((z) => z.ton)).toEqual(["ok", "ok", "ok", "orange", "info"]);
-    expect(b.zeilen[0].grund).toBe("10,5 h gehalten — vor der Schicht gelöst");
+    expect(b.zeilen[0].grund).toBe("10,5 Std. gehalten — vor der Schicht gelöst");
     expect(b.zeilen.find((z) => z.key === "tauschOffen:s3").grund).toBe("erst nach Schichtbeginn gelöst — nicht verhindert");
     expect(b.sub).toMatch(/1 Fall ist ohne Geste verschwunden — Ursache nicht gemessen/);
   });

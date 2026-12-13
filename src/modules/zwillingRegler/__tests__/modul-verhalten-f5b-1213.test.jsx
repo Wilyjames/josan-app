@@ -86,7 +86,7 @@ describe("① Bestätigung · wa : la relance au bon moment (version HF3 annexe 
   // M11 (13.12) : WaErinnerung.jsx et erinnerungZeitpunkt.js sont ceux de z1/hotfix-regler-1213 (identiques). L'ancienne règle
   // (antwortStunden / erinnerungsZeitpunkt / erinnerungBefund : l'heure habituelle de réponse) n'existe plus : la relance
   // suit l'habitude des 8 semaines (antwortGewohnheit, la même que le risque de la Bestätigung) — lent : maintenant,
-  // sinon 48 h avant la première Schicht sans réponse. Les cas ci-dessous la mesurent ; données inventées.
+  // sinon 48 Std. avant la première Schicht sans réponse. Les cas ci-dessous la mesurent ; données inventées.
   const JETZT = "2026-12-13T08:00:00Z";
   const WOCHE = { tag: "14.12-20.12.26", monday: MONDAY };
   const ein = (id, name, tag, von = "07:00") => ({ id, name, tag, von, uhrzeit: `${von}-15:00`, baustelle: "Baustelle Nord (erfunden)" });
@@ -98,7 +98,7 @@ describe("① Bestätigung · wa : la relance au bon moment (version HF3 annexe 
   }
   const EINS = [ein("a1", "Person A (erfunden)", 3), ein("b1", "Person B (erfunden)", 4), ein("c1", "Person C (erfunden)", 3, "06:00"), ein("d1", "Person D (erfunden)", 1)];
   const STATUS = (x) => ({ st: x.name === "Person D (erfunden)" ? "bestaetigt" : "offen" });
-  it("lent : maintenant ; rapide : 48 h avant ; sans habitude : le Standard, aucune habitude inventée ; confirmé : absent", () => {
+  it("lent : maintenant ; rapide : 48 Std. avant ; sans habitude : le Standard, aucune habitude inventée ; confirmé : absent", () => {
     const p = erinnerungsPlan({ eins: EINS, statusVon: STATUS, conf2: CONF2, waState: WA, monday: MONDAY, jetzt: new Date(JETZT) });
     expect(p.map((x) => [x.name, x.art, x.jetzt])).toEqual([["Person A (erfunden)", "langsam", true], ["Person C (erfunden)", "standard", false], ["Person B (erfunden)", "vorlauf", false]]);
     const c = p.find((x) => x.name === "Person C (erfunden)");
@@ -427,8 +427,8 @@ describe("⑩ Monat / Quartal : gemessen (statut) et vorhergesagt (plan), en heu
   });
   it("gemessen = statut posé ; storniert hors compte ; passé sans statut = « nicht gemessen » ; futur = vorhergesagt", () => {
     const b = periodeBefund({ weeks: WEEKS, heute: "2026-12-13", art: "monat", oeffnen: () => {} });
-    expect(b.zahlen.map((z) => z.n)).toEqual(["7,5 h", "15 h", 1]);   // 8 h de plan moins la pause légale (netMinutes)
-    expect(b.titel).toBe("Dezember 2026: 22,5 h vorhergesagt (+50\u00a0% zum Vormonat)");
+    expect(b.zahlen.map((z) => z.n)).toEqual(["7,5 Std.", "15 Std.", 1]);   // 8 Std. de plan moins la pause légale (netMinutes)
+    expect(b.titel).toBe("Dezember 2026: 22,5 Std. vorhergesagt (+50\u00a0% zum Vormonat)");
     expect(b.zeilen[0]).toMatchObject({ key: "ohne", tag: "nicht gemessen" });
     expect(b.aktion.text).toBe("Status im Plan nachtragen →");
     expect(JSON.stringify(b)).not.toMatch(/€|EUR|Lohn/);

@@ -21,7 +21,7 @@ import { dayDate, isoDay } from "../../../lib/dates.js";
 
 const TAG = 86400000;
 const VORLAUF = 28;
-const h = (n) => `${(Math.round((+n || 0) * 10) / 10).toLocaleString("de-DE")} h`;
+const h = (n) => `${(Math.round((+n || 0) * 10) / 10).toLocaleString("de-DE")} Std.`;
 const kurz = (t) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(t || "")); return m ? `${m[3]}.${m[2]}.` : ""; };
 
 /** Les Schichten planifiées d'un projet entre heute et heute + 28 jours, dont la fonction n'est pas au LV. */

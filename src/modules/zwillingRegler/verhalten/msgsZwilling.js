@@ -21,7 +21,7 @@ const TAGE = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
 const plus = (t, n) => { const d = new Date(`${t}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 const tageZwischen = (a, b) => Math.round((Date.parse(`${b}T12:00:00Z`) - Date.parse(`${a}T12:00:00Z`)) / 86400000);
 const kurz = (t) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(t || "")); return m ? `${TAGE[new Date(`${t}T12:00:00Z`).getUTCDay()]} ${m[3]}.${m[2]}.` : ""; };
-const warteText = (h) => (h < 1 ? "seit < 1 h" : h < 48 ? `seit ${Math.floor(h)} h` : `seit ${Math.floor(h / 24)} Tagen`);
+const warteText = (h) => (h < 1 ? "seit < 1 Std." : h < 48 ? `seit ${Math.floor(h)} Std.` : `seit ${Math.floor(h / 24)} Tagen`);
 
 /** Les Schichten à venir (≥ heute, 14 jours) par personne : clés id:<maId> et n:<nom>. */
 export function kommendeSchichten(weeks = [], heute = "") {

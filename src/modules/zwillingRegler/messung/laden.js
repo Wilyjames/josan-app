@@ -53,7 +53,7 @@ export function ausserLvMessen(projekte, { weeks = [], nachtraege = [], heute = 
       if (!k || k.typ !== "funktion_fremd" || !(k.menge > 0)) continue;
       const code = String(k.ref).replace(/^ff:/, "");
       const titel = String(p.titel || p.name || p.kunde || "Projekt").trim().slice(0, 60);
-      faelle.push({ id: `ohne-lv:${p.id}:${code}`, text: `${titel} · Funktion ${code}: ${zahl(k.menge)} h ohne LV-Position`, stunden: Math.round(k.menge * 10) / 10 });
+      faelle.push({ id: `ohne-lv:${p.id}:${code}`, text: `${titel} · Funktion ${code}: ${zahl(k.menge)} Std. ohne LV-Position`, stunden: Math.round(k.menge * 10) / 10 });
     }
   }
   faelle.sort((a, b) => b.stunden - a.stunden || a.id.localeCompare(b.id));

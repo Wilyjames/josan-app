@@ -140,7 +140,7 @@ export function lvBeobachten(projekte, weeks, { zukunft = null, von = null, heut
 }
 
 const NF = new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 });
-const stdText = (x) => (x == null ? "—" : `${NF.format(x)} h`);
+const stdText = (x) => (x == null ? "—" : `${NF.format(x)} Std.`);
 const dmK = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || "")); return m ? `${m[3]}.${m[2]}.` : ""; };
 /** MESURE · ligne 20 — le texte d'une ligne de l'observateur LV (partagé par la vue premium et la vue d'hier). */
 export function lvZeileText(z, fmt = stdText) {

@@ -30,7 +30,7 @@ export function vorwocheUebungAn() {
 }
 
 const R1 = (x) => Math.round(x * 10) / 10;
-const h = (x) => `${R1(x).toLocaleString("de-DE")} h`;
+const h = (x) => `${R1(x).toLocaleString("de-DE")} Std.`;
 const zahl = (x) => (typeof x === "number" && Number.isFinite(x) ? x : null);
 
 /**

@@ -161,16 +161,16 @@ describe("berichte : der Tagesbericht ist mit dem vorbelegt, was wirklich getan 
     const f = tagesFakten({ week: AUFG_WOCHE, lnState: LN_STATE, datum: "2026-12-10", ist: AUFG_IST, checkin: AUFG_CHECKIN });
     expect(f).toMatchObject({ schichten: 2, istGelesen: true, istErfasst: 1, istMinuten: 480, checkinGelesen: true, checkinVorOrt: 1, checkinUnterwegs: 0, checkinOhne: 1 });
     const t = tagesberichtText(f);
-    expect(t).toContain("· Ist-Zeiten: 1 von 2 Schichten erfasst, 8 h");
+    expect(t).toContain("· Ist-Zeiten: 1 von 2 Schichten erfasst, 8 Std.");
     expect(t).toContain("· Check-in: 1 vor Ort, 1 ohne Check-in");
     expect(t).not.toMatch(/Carl|Dora|m3|m4|€|krank/i);
     // la ligne de check-in d'un autre jour (m1, mardi) ne compte pas le jeudi ; « unterwegs » se dit à part
     const u = tagesFakten({ week: AUFG_WOCHE, datum: "2026-12-10", ist: { ist: { "07.12-13.12.26_1_3_0": { von: "22:00", bis: "06:00", pause: "0:45" } } }, checkin: [{ ref: "07.12-13.12.26:1:3:m4", unterwegsAm: "2026-12-10T05:40:00Z" }] });
     expect(u).toMatchObject({ istErfasst: 1, istMinuten: 435, checkinVorOrt: 0, checkinUnterwegs: 1, checkinOhne: 1 });
-    expect(tagesberichtText(u)).toContain("Ist-Zeiten: 1 von 2 Schichten erfasst, 7,3 h");
+    expect(tagesberichtText(u)).toContain("Ist-Zeiten: 1 von 2 Schichten erfasst, 7,3 Std.");
     expect(tagesberichtText(u)).toContain("Check-in: 0 vor Ort, 1 unterwegs, 1 ohne Check-in");
     // lu mais vide : 0 erfasst (pas « nicht gemessen ») ; non lu : « nicht gemessen »
-    expect(tagesberichtText(tagesFakten({ week: AUFG_WOCHE, datum: "2026-12-10", ist: { anwesen: null, ist: null, durchfuehrung: null }, checkin: [] }))).toMatch(/Ist-Zeiten: 0 von 2 Schichten erfasst, 0 h[\s\S]*Check-in: 0 vor Ort, 2 ohne Check-in/);
+    expect(tagesberichtText(tagesFakten({ week: AUFG_WOCHE, datum: "2026-12-10", ist: { anwesen: null, ist: null, durchfuehrung: null }, checkin: [] }))).toMatch(/Ist-Zeiten: 0 von 2 Schichten erfasst, 0 Std\.[\s\S]*Check-in: 0 vor Ort, 2 ohne Check-in/);
     const n = tagesberichtText(tagesFakten({ week: AUFG_WOCHE, datum: "2026-12-10", ist: null, checkin: null }));
     expect(n).toContain("Ist-Zeiten: nicht gemessen");
     expect(n).toContain("Check-in: nicht gemessen");
@@ -179,7 +179,7 @@ describe("berichte : der Tagesbericht ist mit dem vorbelegt, was wirklich getan 
     expect(tagesberichtText(tagesFakten({ week: WOCHE_LAUFEND, datum: "2026-12-10", checkin: AUFG_CHECKIN }))).toContain("Check-in: 0 vor Ort, 0 ohne Check-in, 2 ohne Konto nicht zuordenbar");
     const b = tagesberichtBefund({ week: AUFG_WOCHE, lnState: LN_STATE, datum: "2026-12-10", ist: AUFG_IST, checkin: AUFG_CHECKIN });
     expect(b.zahlen).toHaveLength(3);   // la bande des chiffres tient au téléphone : Ist et Check-in sont des lignes
-    expect(b.zeilen.slice(0, 2).map((z) => [z.wer, z.grund, z.ton])).toEqual([["Ist-Zeiten", "1 von 2 erfasst, 8 h", "orange"], ["Check-in", "1 vor Ort, 1 ohne Check-in", "orange"]]);
+    expect(b.zeilen.slice(0, 2).map((z) => [z.wer, z.grund, z.ton])).toEqual([["Ist-Zeiten", "1 von 2 erfasst, 8 Std.", "orange"], ["Check-in", "1 vor Ort, 1 ohne Check-in", "orange"]]);
   });
   it("AUS : rien rendu, rien lu ; AN : la proposition ; montée sur une ligne existante de la TodoEcke, même nombre de lignes", () => {
     const f0 = { periode: "tag", datum: "2026-12-10", text: "" };
@@ -189,7 +189,7 @@ describe("berichte : der Tagesbericht ist mit dem vorbelegt, was wirklich getan 
     expect(r(h(TagesberichtVorschlag, { f: f0, patch: () => {}, week: WOCHE_LAUFEND, lnState: LN_STATE }))).toContain("Aus dem Tag übernehmen");
     // AN, rien encore rendu par les lectures : Ist et Check-in « nicht gemessen » ; faits donnés : comptés
     expect(r(h(TagesberichtVorschlag, { f: f0, patch: () => {}, drole: "einsatzleiter", week: WOCHE_LAUFEND, lnState: LN_STATE }))).toMatch(/Ist-Zeiten[\s\S]*nicht gemessen[\s\S]*Check-in[\s\S]*nicht gemessen/);
-    expect(r(h(TagesberichtVorschlag, { f: f0, patch: () => {}, week: AUFG_WOCHE, lnState: LN_STATE, ist: AUFG_IST, checkin: AUFG_CHECKIN }))).toMatch(/1 von 2 erfasst, 8 h[\s\S]*1 vor Ort, 1 ohne Check-in/);
+    expect(r(h(TagesberichtVorschlag, { f: f0, patch: () => {}, week: AUFG_WOCHE, lnState: LN_STATE, ist: AUFG_IST, checkin: AUFG_CHECKIN }))).toMatch(/1 von 2 erfasst, 8 Std\.[\s\S]*1 vor Ort, 1 ohne Check-in/);
     expect(r(h(TagesberichtVorschlag, { f: { ...f0, periode: "woche" }, patch: () => {}, week: WOCHE_LAUFEND }))).toBe("");
     const f = "src/modules/todo/components/TodoEcke.jsx";
     aufBestehenderZeile(f, "<TagesberichtVorschlag f={f} patch={patch} drole={drole} />");

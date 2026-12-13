@@ -69,7 +69,7 @@ describe("② les phrases", () => {
     expect(aeltesterText(T2.aeltester)).toBe("Neuer Auftrag · Schritt 1/3 · offen seit 12.12. · Frist 17.12.");
     expect(blockiertText(T1)).toBe("2 Abläufe · 4 Folgeschritte warten");
     expect(blockiertText(T2)).toBe("1 Ablauf");
-    expect(wartenText(30)).toBe("30 h");
+    expect(wartenText(30)).toBe("30 Std.");
     expect(wartenText(170)).toBe("7 Tage");
     expect(vertretungText(T1)).toBe("Tara Beispiel (erfunden) (Teamleiter) ist heute da und als Vertretung eingetragen.");
     expect(vertretungText({ vertretung: { art: "profil", profil: "einsatzleiter" } })).toBe("Profil Einsatzleitung ist als Vertretung eingetragen und heute besetzt.");

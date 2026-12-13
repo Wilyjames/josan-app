@@ -1,6 +1,6 @@
 // ============================================================
 //  Z1 · HF3 annexe 5 (13.12.2026) — trois comportements du chapitre 6 (clé zwilling:modul_verhalten_1213).
-//   ① WhatsApp « Wann erinnern? » : le moment de la relance d'après l'habitude (lent : maintenant ; sinon 48 h avant la
+//   ① WhatsApp « Wann erinnern? » : le moment de la relance d'après l'habitude (lent : maintenant ; sinon 48 Std. avant la
 //      première Schicht sans réponse ; sans habitude : le Standard, dit) ; AUS : rien rendu, rien lu
 //   ② Zahlen-Cockpit : le Leitstand en tête (les deux clés), monté sur des lignes existantes de GfCockpit.jsx ; AUS : rien
 //   ③ « Ersatz nach Wirkung » : l'API pour la couche F5b — la porte serveur nommée, ses arguments, ses refus en allemand,
@@ -33,7 +33,7 @@ async function lade(karte) {
 afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); });
 const mitClient = (el) => r(h(QueryClientProvider, { client: new QueryClient({ defaultOptions: { queries: { retry: false } } }) }, el));
 
-// l'habitude : deux semaines passées, envoi le lundi 8 h ; « lent » répond 30 h après, « rapide » 2 h après
+// l'habitude : deux semaines passées, envoi le lundi 8 Std. ; « lent » répond 30 Std. après, « rapide » 2 Std. après
 const VORHER = [["30.11-06.12.26", "2026-11-30T08:00:00Z"], ["23.11-29.11.26", "2026-11-23T08:00:00Z"]];
 const CONF2 = {}; const WA = {};
 for (const [tag, gesendet] of VORHER) {
@@ -47,7 +47,7 @@ const EINS = [e("a1", "Person A (erfunden)", 3), e("b1", "Person B (erfunden)", 
 const STATUS = (x) => ({ st: x.name === "Person D (erfunden)" ? "bestaetigt" : "offen" });
 
 describe("① WhatsApp : Wann erinnern?", () => {
-  it("lent : maintenant ; rapide : 48 h avant ; sans habitude : le Standard ; confirmé : absent", async () => {
+  it("lent : maintenant ; rapide : 48 Std. avant ; sans habitude : le Standard ; confirmé : absent", async () => {
     await lade({ [MV]: "an" });
     const { erinnerungsPlan } = await import("../verhalten/erinnerungZeitpunkt.js");
     const p = erinnerungsPlan({ eins: EINS, statusVon: STATUS, conf2: CONF2, waState: WA, monday: WOCHE.monday, jetzt: new Date(JETZT) });
@@ -65,8 +65,8 @@ describe("① WhatsApp : Wann erinnern?", () => {
     const x = mitClient(h(W, { week: WOCHE, eins: EINS, statusVon: STATUS, waState: WA, an: true, conf2: CONF2, jetzt: JETZT }));
     expect(x).toContain('data-anker="zwilling.wa-erinnern"');
     expect(x).toContain("1 Person jetzt erinnern");
-    expect(x).toContain("antwortet meist erst nach mehr als 24 h");
-    expect(x).toContain("keine Antwortgewohnheit bekannt — Standard: 48 h vor der ersten offenen Schicht");
+    expect(x).toContain("antwortet meist erst nach mehr als 24 Std.");
+    expect(x).toContain("keine Antwortgewohnheit bekannt — Standard: 48 Std. vor der ersten offenen Schicht");
     expect(x).not.toContain("Person D (erfunden)");
     expect(x).not.toMatch(/<select|type="date"|undefined|NaN/);
     expect(mitClient(h(W, { week: WOCHE, eins: EINS, statusVon: STATUS, waState: WA, an: false, conf2: CONF2 }))).toBe("");

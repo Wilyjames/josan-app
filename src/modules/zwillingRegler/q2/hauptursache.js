@@ -19,7 +19,7 @@ export function hauptursache(soll, verl) {
 }
 
 /** La phrase allemande. `fmt(h)` = le formateur d'heures de l'écran ; `tt` = la traduction de l'écran. */
-export function hauptursacheText(h, { fmt = (x) => `${x} h`, tt = (s) => s } = {}) {
+export function hauptursacheText(h, { fmt = (x) => `${x} Std.`, tt = (s) => s } = {}) {
   if (!h) return "";
   if (h.art === "keine_zuordnung") return tt("Hauptursache: nicht bestimmbar — für dieses Glied gibt es keine Zuordnung je Schicht.");
   if (h.art === "kein_verlust") return tt("Hauptursache: im gewählten Zeitraum kein Verlust an diesem Glied.");

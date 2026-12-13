@@ -11,7 +11,7 @@ import { verfuegbareWochen, wocheSchritte, freieWoche, damalsUndHeute, werUndWan
 import { DROLE_LABEL } from "../../../lib/roles.js";
 
 const nf = (x) => new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 }).format(x);
-const h = (x) => (x === undefined ? "—" : x == null ? tt("nicht gemessen") : `${nf(x)} h`);
+const h = (x) => (x === undefined ? "—" : x == null ? tt("nicht gemessen") : `${nf(x)} Std.`);
 const isoVonWoche = (w) => { try { const m = w && w.monday ? dayDate(w.monday, 0) : null; return m ? isoDay(m) : ""; } catch { return ""; } };
 
 const CSS = `

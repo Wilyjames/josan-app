@@ -117,7 +117,7 @@ export function zustandKacheln({ kette = null, bed = [], aus = [], faelleGelesen
     { key: "luecke", titel: "Lücke der Woche", wert: kette && kette.luecke != null ? kette.luecke : null, einheit: "h", ton: kette && kette.luecke > 0 ? "gefahr" : "ok",
       unter: kette && kette.luecke != null ? "beauftragt, aber nicht bis zum Ende der Kette" : "nicht gemessen" },
     { key: "engpass", titel: "Engpass", wert: engpass ? engpass.label : (kette && "engpassLuecke" in kette && kette.glieder && kette.glieder[0] && kette.glieder[0].gemessen ? "Keiner" : null), einheit: "", ton: engpass ? "warn" : "ok",
-      unter: engpass ? (kette.engpassLuecke != null ? `${R1(kette.engpassLuecke).toLocaleString("de-DE")} h unter Soll` : `${R1((kette.glieder[engpass.nr - 1] || {}).verlust || 0).toLocaleString("de-DE")} Std. verloren`) : (kette && "engpassLuecke" in kette ? "kein Glied unter Soll" : "kein Glied verliert") },   // Q1 #47 : engpassLuecke n'existe que clé AN
+      unter: engpass ? (kette.engpassLuecke != null ? `${R1(kette.engpassLuecke).toLocaleString("de-DE")} Std. unter Soll` : `${R1((kette.glieder[engpass.nr - 1] || {}).verlust || 0).toLocaleString("de-DE")} Std. verloren`) : (kette && "engpassLuecke" in kette ? "kein Glied unter Soll" : "kein Glied verliert") },   // Q1 #47 : engpassLuecke n'existe que clé AN
     bedOffen && !bedMitH
       ? { key: "bedingungen", titel: "Bedingungen", wert: faelleText(bedFaelle), einheit: "", ton: "gefahr", unter: `${bedOffen} offen · ohne Stundenbezug` }
       : { key: "bedingungen", titel: "Bedingungen", wert: R1(bedH), einheit: "h", ton: bedOffen ? ton(bedH || 1) : "ok",

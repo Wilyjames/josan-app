@@ -33,7 +33,7 @@ export const DURCHSPIELEN_CSS = `
 
 const SCHRITT_RE = /^([a-z0-9_]{2,40})#([1-8])$/;
 const pz = (x) => `${(Math.round(Number(x) * 1000) / 10).toLocaleString("de-DE")} %`;
-const hz = (x) => `${Number(x).toLocaleString("de-DE", { maximumFractionDigits: 1 })} h`;
+const hz = (x) => `${Number(x).toLocaleString("de-DE", { maximumFractionDigits: 1 })} Std.`;
 const gliedName = (nr) => (GLIEDER.find((g) => g.nr === nr) || {}).label || `Glied ${nr}`;
 const heuteBerlin = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });
 

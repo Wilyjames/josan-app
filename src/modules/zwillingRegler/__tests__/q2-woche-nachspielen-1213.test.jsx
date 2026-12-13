@@ -110,7 +110,7 @@ describe("② le Leitstand, rendu réel", () => {
       expect(x).toContain("KW 49 (30.11.–06.12.), nachgespielt mit dem heutigen Stand.");
       expect(x).toContain('data-woche="2026-11-30"');
       expect(x).toContain("Damals gesichert, heute nachgespielt");
-      expect(x).toContain("320 h");   // ce qui avait été gesichert (historique inventé : 320 h beauftragt)
+      expect(x).toContain("320 Std.");   // ce qui avait été gesichert (historique inventé : 320 Std. beauftragt)
       expect(x).toContain("Beauftragt");
       expect(x).toContain("Wer und wann gesichert hat: vom Server nicht geliefert.");   // l'historique inventé n'a pas ces champs : l'écran le dit
       const mit = { ...DATEN, historie: { zeilen: DATEN.historie.zeilen.map((z2) => ({ ...z2, geschrieben_am: "2026-12-07T07:14:00Z", durch_profil: "einsatzleiter", in_vertretung: [] })) } };

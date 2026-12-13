@@ -94,14 +94,14 @@ export function kettenBefund({ week = null, lnState = null, faelle = [], heute =
     if (!(g.verlust > 0)) continue;
     const vor = [...k.glieder.slice(0, g.nr - 1)].reverse().find((x) => x.gemessen);
     for (const p of g.jeProjekt) {
-      zeilen.push({ key: `g${g.nr}|${p.projekt}`, tag: g.label, klein: `Glied ${g.nr}/7`, wer: p.projekt, grund: `−${fmtH(p.verlust)} h zwischen ${vor ? vor.label : "Start"} und ${g.label}`,
+      zeilen.push({ key: `g${g.nr}|${p.projekt}`, tag: g.label, klein: `Glied ${g.nr}/7`, wer: p.projekt, grund: `−${fmtH(p.verlust)} Std. zwischen ${vor ? vor.label : "Start"} und ${g.label}`,
         warum: [g.quelle ? `Quelle: ${g.quelle}` : "", `Verantwortlich: ${g.profil}`, "Gemessen auf den vergangenen Tagen der Woche — kommende Tage verlieren noch nichts."].filter(Boolean),
         ton: k.engpass === g.nr ? "rot" : "orange", rang: k.engpass === g.nr ? 0 : 1, verlust: p.verlust });
     }
   }
   for (const b of bedingungenMessen(Array.isArray(faelle) ? faelle : [], m.einsaetze)) {
     if (!b.faelle) continue;
-    zeilen.push({ key: `b|${b.key}`, tag: b.label, klein: "Bedingung", wer: `${b.faelle} Fall${b.faelle === 1 ? "" : "e"}`, grund: b.stunden ? `${fmtH(b.stunden)} h im Plan blockiert` : "ohne Bezug zu einer Schicht — in Fällen gezählt",
+    zeilen.push({ key: `b|${b.key}`, tag: b.label, klein: "Bedingung", wer: `${b.faelle} Fall${b.faelle === 1 ? "" : "e"}`, grund: b.stunden ? `${fmtH(b.stunden)} Std. im Plan blockiert` : "ohne Bezug zu einer Schicht — in Fällen gezählt",
       warum: [`Verantwortlich: ${b.profil}`], ton: b.stunden ? "orange" : "info", rang: b.stunden ? 2 : 3, verlust: b.stunden || 0 });
   }
   zeilen.sort((a, b) => (a.rang - b.rang) || (b.verlust - a.verlust));
@@ -109,14 +109,14 @@ export function kettenBefund({ week = null, lnState = null, faelle = [], heute =
   const ungemessen = k.glieder.filter((g) => !g.gemessen).map((g) => g.label);
   const basis = k.glieder.find((g) => g.gemessen);
   return {
-    titel: k.luecke ? `${fmtH(k.luecke)} h fehlen in der Kette dieser Woche${engpass ? ` — Engpass: ${engpass.label}` : ""}` : basis ? "Die Kette dieser Woche hält bis zum letzten gemessenen Glied" : "Kette der Stunde: noch nichts fällig",
-    sub: `${GLIEDER.map((g) => g.label).join(" → ")}. ${basis ? `${fmtH(basis.wirksam)} h beauftragt auf den vergangenen Tagen.` : ""}${ungemessen.length ? ` Nicht gemessen: ${ungemessen.join(", ")}.` : ""}`,
+    titel: k.luecke ? `${fmtH(k.luecke)} Std. fehlen in der Kette dieser Woche${engpass ? ` — Engpass: ${engpass.label}` : ""}` : basis ? "Die Kette dieser Woche hält bis zum letzten gemessenen Glied" : "Kette der Stunde: noch nichts fällig",
+    sub: `${GLIEDER.map((g) => g.label).join(" → ")}. ${basis ? `${fmtH(basis.wirksam)} Std. beauftragt auf den vergangenen Tagen.` : ""}${ungemessen.length ? ` Nicht gemessen: ${ungemessen.join(", ")}.` : ""}`,
     ruhig: !zeilen.length,
     ruhigText: basis ? "Die Kette dieser Woche hält, keine Ausnahme" : "Kette der Stunde: noch kein vergangener Tag in dieser Woche",
     ruhigSub: ungemessen.length ? `Nicht gemessen: ${ungemessen.join(", ")}.` : "",
     zahlen: [
-      { n: `${fmtH(k.luecke || 0)} h`, text: "Lücke", ton: k.luecke ? "rot" : "ok" },
-      { n: engpass ? `${fmtH(engpass.verlust)} h` : "0 h", text: engpass ? "am Engpass" : "kein Engpass", ton: engpass ? "orange" : "ok" },
+      { n: `${fmtH(k.luecke || 0)} Std.`, text: "Lücke", ton: k.luecke ? "rot" : "ok" },
+      { n: engpass ? `${fmtH(engpass.verlust)} Std.` : "0 Std.", text: engpass ? "am Engpass" : "kein Engpass", ton: engpass ? "orange" : "ok" },
       { n: zeilen.length, text: "Ausnahmen", ton: zeilen.length ? "orange" : "ok" },
     ],
     zeilen,

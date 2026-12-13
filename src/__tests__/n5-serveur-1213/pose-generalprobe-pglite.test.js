@@ -122,6 +122,7 @@ const unterschiede = (a, b) => {
 };
 
 let VOR, NACH, VOLL, NACH_INV, B_NACH;
+const ANON_F2B = {};   // Z1 (13.12, décision 20:53) : appel par anon après la pose → code d'erreur
 const PROTOKOLL = [], PROTOKOLL_INV = [], PROTOKOLL_B = [];
 const SCHRITTE = {};   // migration → fonctions dont le corps change à cette étape
 
@@ -144,6 +145,12 @@ beforeAll(async () => {
     davor = jetzt;
   }
   NACH = await foto(db);
+  for (const fn of ["zwilling_f2b_anwenden", "zwilling_f2b_zurueck"]) {
+    await db.exec("begin");
+    try { await db.exec("set local role anon"); await db.query(`select public.${fn}()`); ANON_F2B[fn] = "passé"; }
+    catch (e) { ANON_F2B[fn] = e.code || String(e.message); }
+    finally { await db.exec("rollback"); }
+  }
   for (const f of [...NEU].reverse()) {
     const inv = inverseVon(f);
     PROTOKOLL_INV.push(inv ? await spiele(db, lies(RB, inv), inv) : { name: f, fehler: "AUCUN INVERSE", hinweise: [] });
@@ -255,6 +262,16 @@ describe("répétition générale de la pose serveur du 13.12 (PGlite)", () => {
     const tabNeu = Object.keys(NACH.tab).filter((t) => !(t in VOR.tab));
     console.log("[pose] tables neuves :", tabNeu.join(", "));
     expect(tabNeu.filter((t) => t.startsWith("public.") || !t.includes(".")).filter((t) => !NACH.tab[t])).toEqual([]);
+  });
+
+  it("(c bis) zwilling_f2b_anwenden / zwilling_f2b_zurueck : anon reçoit un refus de droit (REVOKE … FROM PUBLIC, anon ; authenticated garde EXECUTE derrière netz_frist_mindest_gf)", () => {
+    // Z1 (13.12, décision 20:53, témoin t6) : EXECUTE pour authenticated, protégé par la garde serveur ; ni PUBLIC ni anon.
+    expect(ANON_F2B).toEqual({ zwilling_f2b_anwenden: "42501", zwilling_f2b_zurueck: "42501" });
+    for (const fn of ["zwilling_f2b_anwenden()", "zwilling_f2b_zurueck()"]) {
+      const acl = NACH.fn[fn]?.acl || NACH.fn["public." + fn]?.acl;
+      expect(acl, fn).toMatch(/authenticated=X/);
+      expect(acl, fn).not.toMatch(/(^|[{,])=X|anon=X/);
+    }
   });
 
   it("(d) aucune clé interdite dans les migrations posées", () => {

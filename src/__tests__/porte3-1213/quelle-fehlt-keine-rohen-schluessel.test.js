@@ -15,8 +15,9 @@ const { anzeigeText, schluesselText } = await import("../../lib/kollisionsText.j
 const ROH = /state:|\*|^[a-z_]+:|\(\d+\)/;
 const PROD_1905 = ["state:notifv2", ...Array.from({ length: 999 }, (_, i) => `chat:kanal-${i}`), "lesefehler:Dokumente", "state:eventlog", "state:eventlog_tag_*", "state:eventlog_tag_2026-12-13"];
 const LEISTE = readFileSync(fileURLToPath(new URL("../../components/OfflineLeiste.jsx", import.meta.url)), "utf8");
-// La fonction de la Leiste, telle qu'écrite dans le fichier (non exportée : un .jsx n'exporte que des composants).
-const quellenText = new Function("anzeigeText", LEISTE.match(/function quellenText\(keys\) \{[\s\S]*?\n\}/)[0] + "\nreturn quellenText;")(anzeigeText);
+// La fonction de la Leiste : depuis N2 (13.12), elle vit dans lib/quellenText.js et la Leiste l'importe (Z1 fusion, décision Z1 :
+// le banc lit lib/quellenText.js ; la règle — chaque nom une fois, aucun compteur, aucune clé brute — est la même).
+const { quellenText } = await import("../../lib/quellenText.js");
 
 describe("« Quelle fehlt » : aucune clé brute, aucun compteur à l'écran", () => {
   it("le cas de la prod 19:05 se lit en noms de la maison, chacun une fois", () => {

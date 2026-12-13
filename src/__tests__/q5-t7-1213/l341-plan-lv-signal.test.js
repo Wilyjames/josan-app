@@ -55,9 +55,9 @@ describe("Q5 · 341 — heures planifiées ↔ Rest LV, au Projektmanager", () =
     const l = await M.planLvMelden(WOCHE, { lesen: async () => ({ projekte: PROJEKTE, nachtraege: [] }), senden });
     expect(senden).toHaveBeenCalledWith(l);
     const nord = l.find((x) => x.text.startsWith("Baustelle Nord"));
-    // 4 jours × 4 personnes × 8 h = 128 h planifiées ; Rest des positions en heures : (200−150) + (120−100) = 70 h (le « St » ignoré)
+    // 4 jours × 4 personnes × 8 Std. = 128 Std. planifiées ; Rest des positions en heures : (200−150) + (120−100) = 70 Std. (le « St » ignoré)
     expect(nord).toMatchObject({ an: "dispo:projektmanager", typ: "plan_lv", prioritaet: "wichtig", ziel: { view: "projekte" } });
-    expect(nord.text).toBe("Baustelle Nord · Gleis 3 · KW51-erfunden · geplant 128 h · LV-Rest 70 h (Positionen in Stunden)");
+    expect(nord.text).toBe("Baustelle Nord · Gleis 3 · KW51-erfunden · geplant 128 Std. · LV-Rest 70 Std. (Positionen in Stunden)");
     expect(nord.daten).toMatchObject({ geplant_h: 128, lv_rest_h: 70 });
     expect(nord.id).toMatch(/^plan-lv:KW51-erfunden:[0-9a-f]{16}$/);
     // un nouvel envoi : les mêmes ids (mise à jour, pas de doublon)
@@ -68,9 +68,9 @@ describe("Q5 · 341 — heures planifiées ↔ Rest LV, au Projektmanager", () =
     const M = await lade({ [Q5]: "an" });
     const l = M.planLvSignale(WOCHE, { projekte: PROJEKTE });
     expect(l.map((x) => x.text)).toEqual([
-      "Baustelle Nord · Gleis 3 · KW51-erfunden · geplant 128 h · LV-Rest 70 h (Positionen in Stunden)",
-      "Baustelle Ost (ohne Projekt) · KW51-erfunden · geplant 8 h · kein Projekt mit dieser Baustelle",
-      "Baustelle Süd · Weiche 12 · KW51-erfunden · geplant 32 h · keine LV-Position in Stunden",
+      "Baustelle Nord · Gleis 3 · KW51-erfunden · geplant 128 Std. · LV-Rest 70 Std. (Positionen in Stunden)",
+      "Baustelle Ost (ohne Projekt) · KW51-erfunden · geplant 8 Std. · kein Projekt mit dieser Baustelle",
+      "Baustelle Süd · Weiche 12 · KW51-erfunden · geplant 32 Std. · keine LV-Position in Stunden",
     ]);
     expect(l.filter((x) => x.prioritaet === "info")).toHaveLength(2);
     const alles = JSON.stringify(l);
@@ -86,14 +86,14 @@ describe("Q5 · 341 — heures planifiées ↔ Rest LV, au Projektmanager", () =
 
   it("⑤ Nachtrag-Modell : Rest LV recalculé position par position, selon la fonction de chaque Schicht", async () => {
     const M = await lade({ [Q5]: "an" });
-    // Nord : 1 Sakra (150 → 01.01) + 2 Sipo (100 → 01.02) + 1 « 200 » (sans position dans ce LV), 4 jours × 8 h
+    // Nord : 1 Sakra (150 → 01.01) + 2 Sipo (100 → 01.02) + 1 « 200 » (sans position dans ce LV), 4 jours × 8 Std.
     const fn = (i) => (i === 0 ? "150 SA" : i === 3 ? "200" : "100 SI");
     const W = { tag: "KW51-erfunden", monday: "2026-12-14", blocks: [block("Baustelle Nord · Gleis 3", [0, 1, 2, 3], 4, "n", fn)] };
     const P = [{ ...PROJEKTE[0], nachtragModell: true, lose: [{ ...PROJEKTE[0].lose[0], positionen: PROJEKTE[0].lose[0].positionen.map((x) => ({ ...x, preis: 99 })) }] }];
     const [n] = M.planLvSignale(W, { projekte: P });
-    expect(n.text).toBe("Baustelle Nord · Gleis 3 · KW51-erfunden · geplant 128 h · "
-      + "01.01.0010 Sicherungsaufsicht: Rest 50 h, geplant 32 h → nach Plan 18 h · "
-      + "01.02.0010 Sicherungsposten: Rest 20 h, geplant 64 h → nach Plan −44 h · ohne LV-Position 32 h");
+    expect(n.text).toBe("Baustelle Nord · Gleis 3 · KW51-erfunden · geplant 128 Std. · "
+      + "01.01.0010 Sicherungsaufsicht: Rest 50 Std., geplant 32 Std. → nach Plan 18 Std. · "
+      + "01.02.0010 Sicherungsposten: Rest 20 Std., geplant 64 Std. → nach Plan −44 Std. · ohne LV-Position 32 Std.");
     expect(n).toMatchObject({ prioritaet: "wichtig", titel: "Plan gesendet · LV-Position reicht nicht" });
     expect(n.daten).toEqual({ baustelle_ref: expect.any(String), geplant_h: 128, ohne_h: 32, positionen: [
       { nr: "01.01.0010", rest_h: 50, geplant_h: 32, nach_plan_h: 18 }, { nr: "01.02.0010", rest_h: 20, geplant_h: 64, nach_plan_h: -44 }] });

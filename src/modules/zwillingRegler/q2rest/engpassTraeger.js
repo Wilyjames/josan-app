@@ -53,7 +53,7 @@ export function traegerUnter(t) {
 /** Heures d'attente → « 36 h » sous 2 jours, sinon « 5 Tage ». */
 export function wartenText(stunden) {
   const h = Math.max(0, Math.round(Number(stunden) || 0));
-  return h < 48 ? `${nf(h)} h` : zahlWort(Math.round(h / 24), "Tag", "Tage");
+  return h < 48 ? `${nf(h)} Std.` : zahlWort(Math.round(h / 24), "Tag", "Tage");
 }
 
 /** La plus ancienne étape, en une ligne. */

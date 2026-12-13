@@ -324,10 +324,10 @@ export function bilanzSchluss(projekte = [], heute = "", fn = {}) {
     out.push({ projekt: p.id || name, name, soll_h: soll.stunden, verbraucht_h: verbraucht, zeitAnteil: R4(zeitAnteil), prognose_h: prognose,
       urteil: nachtrag ? "nachtrag" : "haelt", rest_h: rest, restWochen, plafond_h_je_woche: plafond,
       text: nachtrag
-        ? `Nachtrag nötig: im bisherigen Tempo ${prognose.toLocaleString("de-DE")} h statt ${soll.stunden.toLocaleString("de-DE")} h.`
-          + (plafond != null ? ` Ohne Nachtrag höchstens ${plafond.toLocaleString("de-DE")} h je Woche einplanen.` : "")
-        : `Hält: ${verbraucht.toLocaleString("de-DE")} h von ${soll.stunden.toLocaleString("de-DE")} h abgerufen.`
-          + (plafond != null ? ` Bis zum Ende ${plafond.toLocaleString("de-DE")} h je Woche einplanbar.` : "") });
+        ? `Nachtrag nötig: im bisherigen Tempo ${prognose.toLocaleString("de-DE")} Std. statt ${soll.stunden.toLocaleString("de-DE")} h.`
+          + (plafond != null ? ` Ohne Nachtrag höchstens ${plafond.toLocaleString("de-DE")} Std. je Woche einplanen.` : "")
+        : `Hält: ${verbraucht.toLocaleString("de-DE")} Std. von ${soll.stunden.toLocaleString("de-DE")} Std. abgerufen.`
+          + (plafond != null ? ` Bis zum Ende ${plafond.toLocaleString("de-DE")} Std. je Woche einplanbar.` : "") });
   }
   return out.sort((a, b) => (a.urteil === "nachtrag" ? 0 : 1) - (b.urteil === "nachtrag" ? 0 : 1));
 }

@@ -93,7 +93,7 @@ const s = (alterH, { ln = false, lnNach = 10, iso = "2026-12-10", bestaetigt = t
 };
 const PRJ = { id: "P", titel: "Projekt Test", lose: [{ positionen: [{ nr: "1", einheit: "h", mengeLV: 200 }], abrufe: [{ datum: "2026-12-01", mengen: { "1": 50 } }] }] };
 const welt = () => [
-  ...Array.from({ length: 8 }, () => s(200, { ln: true })),   // mûres, LN reçu après 10 h
+  ...Array.from({ length: 8 }, () => s(200, { ln: true })),   // mûres, LN reçu après 10 Std.
   s(200),                                                       // mûre, sans LN : en retard, manquante
   s(1), s(1),                                                   // jeunes, en route
   s(2000, { iso: "2026-11-30", ln: true }),                     // avant la fenêtre de la chaîne : réputée appelée, pas recomptée
@@ -154,9 +154,9 @@ describe("④ à l'écran", () => {
     expect(txt).toMatch(/ältere Schichten gelten als abgerufen/);
     expect(txt).not.toMatch(/€|4711|4\.711|1234|1\.234|NaN|undefined|null|totzeit_kette|vollstaendig/);
     const t = lvZeileText(lvBeobachtenSchichten([PRJ], welt(), von, { von: "2026-12-07", heute: "2026-12-13", jetzt: JETZT, gelesen: { ln: true, durch: false } }).projekte[0]);
-    expect(t).toMatch(/abgerufen \(gemessen\) 50 h bis 01\.12\./);
-    expect(t).toMatch(/davon erwartet 78,2 h \(Beobachter\)/);
+    expect(t).toMatch(/abgerufen \(gemessen\) 50 Std\. bis 01\.12\./);
+    expect(t).toMatch(/davon erwartet 78,2 Std\. \(Beobachter\)/);
     expect(t).toMatch(/noch nicht bestätigt \(nicht gezählt\)/);
-    expect(t).toMatch(/Rest ≈ 63,8 h/);
+    expect(t).toMatch(/Rest ≈ 63,8 Std\./);
   });
 });

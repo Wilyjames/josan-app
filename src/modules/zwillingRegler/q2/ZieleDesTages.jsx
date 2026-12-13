@@ -9,7 +9,7 @@ import { zieleDesTages } from "./zieleDesTages.js";
 function stundenText(h, geschaetzt) {
   if (!Number.isFinite(h) || h <= 0) return "";
   const n = String(Math.round(h * 10) / 10).replace(".", ",");
-  return `${geschaetzt ? "≈ " : ""}${n} h`;
+  return `${geschaetzt ? "≈ " : ""}${n} Std.`;
 }
 const faelleText = (n) => (Number.isFinite(n) && n > 0 ? (n === 1 ? tt("1 Fall") : `${n} ${tt("Fälle")}`) : "");
 

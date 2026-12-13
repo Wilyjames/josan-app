@@ -33,11 +33,11 @@ describe("Tableau C l. 82 · les questions", () => {
     const [e, b, z] = u.fragen;
     expect(e.richtig).toBe("g3");
     expect(e.optionen.map((o) => o.text)).toEqual(["Geplant", "Bestätigt", "Durchgeführt"]);   // le non-mesuré n'est jamais proposé
-    expect(e.erklaerung).toBe("Bestätigt: 12 h verloren — Geplant 4 h, Durchgeführt 2 h.");
+    expect(e.erklaerung).toBe("Bestätigt: 12 Std. verloren — Geplant 4 Std., Durchgeführt 2 Std..");
     expect(b.richtig).toBe("unterkunft");
     expect(b.optionen.map((o) => o.key)).not.toContain("material");
     expect(z.richtig).toBe("wenig");
-    expect(z.erklaerung).toBe("30 h von 80 h beauftragt (38 %).");
+    expect(z.erklaerung).toBe("30 Std. von 80 Std. beauftragt (38 %).");
     expect(U.uebungAuswerten(u, { engpass: "g3", bedingung: "fahrt" })).toEqual({ beantwortet: 2, richtig: 1, von: 3 });
   });
   it("② rien de mesuré → null ; une seule Bedingung mesurée → pas de question Bedingung", () => {
@@ -66,7 +66,7 @@ describe("Tableau C l. 82 · la carte", () => {
     expect(text(finden(baum, "data-anker", "zwilling.vorwoche-uebung")[0])).toContain("0 von 3 beantwortet");
     finden(baum, "data-wahl", "g2")[0].props.onClick();   // faux
     baum = await rendern(el, R);
-    expect(text(finden(baum, "data-anker", "zwilling.vorwoche-uebung.engpass")[0])).toContain("✗ Gemessen war: Bestätigt: 12 h verloren");
+    expect(text(finden(baum, "data-anker", "zwilling.vorwoche-uebung.engpass")[0])).toContain("✗ Gemessen war: Bestätigt: 12 Std. verloren");
     finden(baum, "data-wahl", "g3")[0].props.onClick();   // un second choix ne change pas la réponse donnée
     finden(baum, "data-wahl", "unterkunft")[0].props.onClick();
     finden(baum, "data-wahl", "wenig")[0].props.onClick();

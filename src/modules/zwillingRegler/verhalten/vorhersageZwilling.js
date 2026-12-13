@@ -85,28 +85,28 @@ export function vorhersageIstBefund({ vorhersagen = null, weeks = null, heute, f
   for (const v of liste) {
     const sonntag = tagPlus(v.montag, 6);
     if (sonntag >= heute) {
-      zeilen.push({ key: `l|${v.montag}`, tag: `ab ${kurz(v.montag)}`, klein: "läuft", wer: `${zahl(v.stunden)} h vorhergesagt`, was: `${v.schichten} Schichten`, grund: "Festgehalten — der Vergleich folgt nach dem Sonntag", warum: [`Festgehalten am ${kurz(String(v.am || "").slice(0, 10) || v.montag)}${v.wer ? ` von ${v.wer}` : ""}.`], ton: "info" });
+      zeilen.push({ key: `l|${v.montag}`, tag: `ab ${kurz(v.montag)}`, klein: "läuft", wer: `${zahl(v.stunden)} Std. vorhergesagt`, was: `${v.schichten} Schichten`, grund: "Festgehalten — der Vergleich folgt nach dem Sonntag", warum: [`Festgehalten am ${kurz(String(v.am || "").slice(0, 10) || v.montag)}${v.wer ? ` von ${v.wer}` : ""}.`], ton: "info" });
       continue;
     }
     const ist = wochenIst(weeks, v.montag);
     if (!ist.schichten) {
-      zeilen.push({ key: `n|${v.montag}`, tag: `ab ${kurz(v.montag)}`, klein: "nicht gemessen", wer: `${zahl(v.stunden)} h vorhergesagt`, was: "", grund: "Die Woche liegt nicht mehr im gelesenen Plan — kein Ist", ton: "info" });
+      zeilen.push({ key: `n|${v.montag}`, tag: `ab ${kurz(v.montag)}`, klein: "nicht gemessen", wer: `${zahl(v.stunden)} Std. vorhergesagt`, was: "", grund: "Die Woche liegt nicht mehr im gelesenen Plan — kein Ist", ton: "info" });
       continue;
     }
     if (ist.ohne) {
       unvollstaendig++;
-      zeilen.push({ key: `u|${v.montag}`, tag: `ab ${kurz(v.montag)}`, klein: "Ist unvollständig", wer: `${zahl(v.stunden)} h vorhergesagt · ${zahl(ist.stunden)} h Ist`, was: "", grund: `${ist.ohne} ${ist.ohne === 1 ? "Schicht" : "Schichten"} ohne Status — die Abweichung wird erst danach gemessen`, warum: ["Gemessen zählt nur eine Schicht mit gesetztem Status (Erfolgreich, Ausfallschicht, Problem)."], ton: "orange" });
+      zeilen.push({ key: `u|${v.montag}`, tag: `ab ${kurz(v.montag)}`, klein: "Ist unvollständig", wer: `${zahl(v.stunden)} Std. vorhergesagt · ${zahl(ist.stunden)} Std. Ist`, was: "", grund: `${ist.ohne} ${ist.ohne === 1 ? "Schicht" : "Schichten"} ohne Status — die Abweichung wird erst danach gemessen`, warum: ["Gemessen zählt nur eine Schicht mit gesetztem Status (Erfolgreich, Ausfallschicht, Problem)."], ton: "orange" });
       continue;
     }
     const pz = v.stunden > 0 ? Math.round(((ist.stunden - v.stunden) / v.stunden) * 100) : null;
     if (pz != null) abw.push(Math.abs(pz));
     const daneben = pz != null && Math.abs(pz) >= ABWEICHUNG_SCHWELLE;
-    zeilen.push({ key: `v|${v.montag}`, tag: `ab ${kurz(v.montag)}`, klein: pz == null ? "—" : `${pz > 0 ? "+" : pz < 0 ? "−" : "±"}${Math.abs(pz)}\u00a0%`, wer: `${zahl(v.stunden)} h vorhergesagt · ${zahl(ist.stunden)} h Ist`, was: "",
+    zeilen.push({ key: `v|${v.montag}`, tag: `ab ${kurz(v.montag)}`, klein: pz == null ? "—" : `${pz > 0 ? "+" : pz < 0 ? "−" : "±"}${Math.abs(pz)}\u00a0%`, wer: `${zahl(v.stunden)} Std. vorhergesagt · ${zahl(ist.stunden)} Std. Ist`, was: "",
       grund: daneben ? `Die Vorhersage lag ${Math.abs(pz)}\u00a0% ${pz > 0 ? "unter" : "über"} dem Ist` : "Vorhersage und Ist stimmen überein (unter 15\u00a0% Abweichung)",
       warum: [`Vorhersage festgehalten am ${kurz(String(v.am || "").slice(0, 10) || v.montag)}${v.wer ? ` von ${v.wer}` : ""}: Plan und Status der Woche zu diesem Zeitpunkt.`, `Ist: ${ist.schichten} Schichten mit Status, nach der Woche gemessen.`], ton: daneben ? "orange" : "ok" });
   }
   const offen = festzuhalten({ vorhersagen: liste, weeks, heute });
-  for (const v of offen) zeilen.push({ key: `f|${v.montag}`, tag: `ab ${kurz(v.montag)}`, klein: "nicht festgehalten", wer: `${zahl(v.stunden)} h vorhergesagt`, was: `${v.schichten} Schichten`, grund: "Noch nicht gespeichert — ohne Festhalten gibt es später keinen Vergleich", ton: "info" });
+  for (const v of offen) zeilen.push({ key: `f|${v.montag}`, tag: `ab ${kurz(v.montag)}`, klein: "nicht festgehalten", wer: `${zahl(v.stunden)} Std. vorhergesagt`, was: `${v.schichten} Schichten`, grund: "Noch nicht gespeichert — ohne Festhalten gibt es später keinen Vergleich", ton: "info" });
   const verglichen = abw.length;
   const mittel = verglichen ? Math.round(abw.reduce((s, x) => s + x, 0) / verglichen) : null;
   const daneben = zeilen.filter((z) => z.key.startsWith("v|") && z.ton === "orange").length;

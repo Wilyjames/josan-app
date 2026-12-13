@@ -636,6 +636,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // et chaque entrée garde sa raison — c'est son contrat, pas un
       // assouplissement.
       "schale/ZeitumstellungHinweis",
+      "tagesbericht/VerlaufAbdeckung",   // Z1 fusion (13.12, V394 ligne 394) : clé zwilling:verlauf_ehrlich_1213 AUS ou sans couverture à dire → `return null` ; peint nourri : src/__tests__/v394-verlauf-1213 (Netz « Verlauf: n von 4 Wochen »)
       // 07.10.2026 · SMART v2 — les écrans de Josan ne peignent pas sans leur
       // objet : la bande sans `beifahrer` (la file pas lue par la coque), le
       // bouton sans porte `onOeffnen`, la Lage sans `lage`, la provenance sans

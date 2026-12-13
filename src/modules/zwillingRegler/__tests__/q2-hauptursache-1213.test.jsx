@@ -39,11 +39,11 @@ describe("① le calcul pur", () => {
   it("la cause la plus lourde, avec sa part du Verlust", () => {
     const v = { stunden: 20, jeRegel: [{ regel: "einweisung_fehlt", text: "Einweisung fehlt", stunden: 12 }, { regel: "ohne_fall", text: "Kein Fall in der Liste", stunden: 8 }] };
     expect(hauptursache(NIE, v)).toEqual({ art: "ursache", regel: "einweisung_fehlt", text: "Einweisung fehlt", stunden: 12, anteil: 60 });
-    expect(hauptursacheText(hauptursache(NIE, v))).toBe("Hauptursache im gewählten Zeitraum: Einweisung fehlt (− 12 h · 60 % des Verlusts)");
+    expect(hauptursacheText(hauptursache(NIE, v))).toBe("Hauptursache im gewählten Zeitraum: Einweisung fehlt (− 12 Std. · 60 % des Verlusts)");
   });
   it("« ohne Fall » se dit comme tel ; sans Zuordnung, sans perte : la phrase le dit, aucune cause inventée", () => {
     expect(hauptursacheText(hauptursache(NIE, { jeRegel: [{ regel: "ohne_fall", text: "Kein Fall in der Liste", stunden: 5 }] })))
-      .toBe("Hauptursache im gewählten Zeitraum: Verlust ohne Fall in der Liste (− 5 h · 100 % des Verlusts)");
+      .toBe("Hauptursache im gewählten Zeitraum: Verlust ohne Fall in der Liste (− 5 Std. · 100 % des Verlusts)");
     expect(hauptursacheText(hauptursache(NIE, null))).toMatch(/^Hauptursache: nicht bestimmbar — für dieses Glied gibt es keine Zuordnung je Schicht\.$/);
     expect(hauptursacheText(hauptursache(NIE, { jeRegel: [] }))).toBe("Hauptursache: im gewählten Zeitraum kein Verlust an diesem Glied.");
     expect(hauptursacheText(hauptursache(NIE, { jeRegel: [{ regel: "x", text: "X", stunden: 0 }] }))).toMatch(/kein Verlust/);

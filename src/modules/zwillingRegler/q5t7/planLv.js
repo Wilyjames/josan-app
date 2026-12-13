@@ -25,7 +25,7 @@ import { fnCode } from "../../projekte/logic.js";
 export const PLAN_LV_TYP = "plan_lv";
 export const PLAN_LV_PRAEFIX = "plan-lv:";
 const R1 = (x) => Math.round((+x || 0) * 10) / 10;
-const deH = (h) => `${R1(h).toFixed(1).replace(".", ",").replace(/,0$/, "")} h`;
+const deH = (h) => `${R1(h).toFixed(1).replace(".", ",").replace(/,0$/, "")} Std.`;
 const txt = (x) => String(x == null ? "" : x).trim();
 const istStunde = (e) => /^(h|std\.?|stunden?)$/i.test(txt(e));
 export const planLvAn = () => { try { return schalterAn(Q5_T7_SCHALTER) === true; } catch { return false; } };

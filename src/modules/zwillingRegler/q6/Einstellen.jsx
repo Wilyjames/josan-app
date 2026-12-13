@@ -36,7 +36,7 @@ function ZielElement({ z, darf, LP, melden, neu }) {
   return (
     <div className="zqe-el" data-element="ziel">
       <span className="zqe-el-kopf"><b>{tt("Ziel")}</b><small>{`${g.nr}. ${tt(g.label)}`}</small></span>
-      <span className="zqe-el-wert">{g.soll && g.soll.wert != null ? `${tt("Soll")} ${anteil(g.soll.wert)}` : tt("Soll noch nicht abgeleitet")}{g.verlust ? <small>{` · − ${String(g.verlust).replace(".", ",")} h ${tt("diese Woche")}`}</small> : null}</span>
+      <span className="zqe-el-wert">{g.soll && g.soll.wert != null ? `${tt("Soll")} ${anteil(g.soll.wert)}` : tt("Soll noch nicht abgeleitet")}{g.verlust ? <small>{` · − ${String(g.verlust).replace(".", ",")} Std. ${tt("diese Woche")}`}</small> : null}</span>
       {darf ? (
         <span className="zqe-el-tun">
           <label className="zqe-feld"><input type="text" inputMode="decimal" value={entwurf} placeholder={g.soll && g.soll.wert != null ? String(Math.round(g.soll.wert * 1000) / 10).replace(".", ",") : ""} aria-label={`${tt("Soll")} ${tt(g.label)} (%)`} onChange={(e) => setEntwurf(e.target.value)} /><span aria-hidden="true">%</span></label>

@@ -20,9 +20,9 @@ const schalter = (an) => { const k = an ? { "fix:stundenkette_wahrheit_1213": "a
 afterEach(() => { schalterLeserSetzen(null); _readFromFuerBank(null); });
 
 const Z = zeitraum(W.HEUTE);   // 30.11. – 13.12.2026 : 10 jours ouvrés
-// Projet A : Zeitraum = la période → part 1 ; Soll 150 = 400 h, 200 = 20 h → 420 h, plan 356 h → 64 h « nicht geplant ».
+// Projet A : Zeitraum = la période → part 1 ; Soll 150 = 400 Std., 200 = 20 Std. → 420 Std., plan 356 Std. → 64 Std. « nicht geplant ».
 const PA = { id: "pa", titel: "Projekt Nordkopf (erfunden)", baustellen: [W.BAUSTELLEN.A], zeitraum: { von: "2026-11-30", bis: "2026-12-11" }, sollStunden: { 150: 400, 200: 20 } };
-// Projet B : Soll 100 h, plan 240 h → 140 h « über dem Soll geplant », jamais une perte négative.
+// Projet B : Soll 100 Std., plan 240 Std. → 140 Std. « über dem Soll geplant », jamais une perte négative.
 const PB = { id: "pb", titel: "Projekt Südbahnhof (erfunden)", baustellen: [W.BAUSTELLEN.B], zeitraum: { von: "2026-11-30", bis: "2026-12-11" }, sollStunden: { 150: 100 } };
 // Projet sans Soll : son plan reste le maillon 1.
 const PC = { id: "pc", titel: "Projekt ohne Soll (erfunden)", baustellen: [W.BAUSTELLEN.C], zeitraum: { von: "2026-11-30", bis: "2026-12-11" } };
@@ -122,7 +122,7 @@ describe("ligne 26 · l'écran : le Soll par projet et par fonction au maillon 1
     expect(html).toContain(PA.titel);
     expect(html).toContain('data-posten="fn:150"');
     expect(html).toContain('data-posten="fn:200"');
-    expect(html).toContain("Soll 420 h");
+    expect(html).toContain("Soll 420 Std.");
     expect(html).toContain("Über dem Soll geplant");
     expect(html).not.toMatch(/<select|type="date"/);
   });

@@ -216,7 +216,7 @@ export function antrBefund({ antraege = [], weeks = [], mitarbeiter = [], funkti
     if (imp) {
       const genehmigt = (imp.optionen || []).find((o) => o.key === "genehmigt");
       const wer = genehmigt && genehmigt.betroffen && genehmigt.betroffen.length ? genehmigt.betroffen.map((b) => `${b.label}: ${b.was}`).join("; ") : "";
-      warum.push(`Wirkung: ${imp.stunden != null ? `${fmtH(imp.stunden)} h wechseln den Träger` : "Stunden nicht im Plan"}${imp.schliesst && imp.schliesst.length ? ` · schließt ${plural(imp.schliesst.length, "Fall", "Fälle")}` : ""}${imp.oeffnet && imp.oeffnet.length ? ` · öffnet ${plural(imp.oeffnet.length, "Fall", "Fälle")}` : ""}${wer ? ` · danach ${wer}` : ""}.`);
+      warum.push(`Wirkung: ${imp.stunden != null ? `${fmtH(imp.stunden)} Std. wechseln den Träger` : "Stunden nicht im Plan"}${imp.schliesst && imp.schliesst.length ? ` · schließt ${plural(imp.schliesst.length, "Fall", "Fälle")}` : ""}${imp.oeffnet && imp.oeffnet.length ? ` · öffnet ${plural(imp.oeffnet.length, "Fall", "Fälle")}` : ""}${wer ? ` · danach ${wer}` : ""}.`);
     } else warum.push("Wirkung: nicht gemessen.");
     if (ton === "rot") hindernis++;
     if (!grund) grund = "Qualifikation, Einweisung und Nachweise passen";
@@ -298,8 +298,8 @@ export function verhindertBefund({ bilanz = null, einsaetze = [], recht = true }
       verhindert++;
       const neu = !gezaehlt.has(sid);
       if (neu) { gezaehlt.add(sid); stunden += s.stunden || 0; }
-      zeilen.push({ ...basis, ...kopf, grund: neu ? `${fmtH(s.stunden)} h gehalten — vor der Schicht gelöst` : "vor der Schicht gelöst (Stunden schon gezählt)", ton: "ok", _h: neu ? s.stunden : 0,
-        warum: [...basis.warum, `Schicht am ${kurz(s.iso)}${s.e && s.e.von ? ` ab ${s.e.von}` : ""}: ${fmtH(s.stunden)} h laut Plan.`] });
+      zeilen.push({ ...basis, ...kopf, grund: neu ? `${fmtH(s.stunden)} Std. gehalten — vor der Schicht gelöst` : "vor der Schicht gelöst (Stunden schon gezählt)", ton: "ok", _h: neu ? s.stunden : 0,
+        warum: [...basis.warum, `Schicht am ${kurz(s.iso)}${s.e && s.e.von ? ` ab ${s.e.von}` : ""}: ${fmtH(s.stunden)} Std. laut Plan.`] });
     } else {
       spaet++;
       zeilen.push({ ...basis, ...kopf, grund: vor === false ? "erst nach Schichtbeginn gelöst — nicht verhindert" : "Zeitpunkt der Schicht unbekannt — nicht gezählt", ton: vor === false ? "orange" : "info", _h: 0 });
@@ -316,7 +316,7 @@ export function verhindertBefund({ bilanz = null, einsaetze = [], recht = true }
     ruhigText: "Diese Woche wurde noch nichts vor seiner Schicht gelöst",
     ruhigSub: `Woche ${zr}.${verschwunden ? ` ${plural(verschwunden, "Fall", "Fälle")} ohne Geste verschwunden — Ursache nicht gemessen.` : ""}`,
     zahlen: [
-      { n: `${fmtH(stunden)} h`, text: "verhindert", ton: stunden ? "ok" : "info" },
+      { n: `${fmtH(stunden)} Std.`, text: "verhindert", ton: stunden ? "ok" : "info" },
       { n: verhindert, text: "vor Beginn", ton: verhindert ? "ok" : "info" },
       { n: spaet + ohne, text: "ohne Stunden", ton: spaet ? "orange" : "info" },
     ],

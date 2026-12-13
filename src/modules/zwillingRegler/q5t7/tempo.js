@@ -182,7 +182,7 @@ export function monatsLernen(zeilen = [], { gesamt = null, heute = "" } = {}) {
     if (s == null) vorschlag = { wert: schwelle, art: "erstes", grund: `Noch kein Gesamt-Soll: das Erreichbare der letzten Wochen (bis ${gliedLabel(bis)}).` };
     else if (letzter.anteil >= s && schwelle > s) vorschlag = { wert: R4(Math.min(1, schwelle, s + 0.02)), art: "anziehen", grund: `${letzter.name} gehalten: das Erreichbare liegt höher.` };
     else if (zuletzt.length >= 2 && zuletzt.every((a) => a < s) && schwelle < s) vorschlag = { wert: schwelle, art: "zuruecknehmen",
-      grund: `Zwei Monate nicht erreicht${engpass ? ` — am meisten verliert „${engpass.label}“ (${String(engpass.verlust_h).replace(".", ",")} h)` : ""}: auf das Erreichbare zurücknehmen oder die Ursache beheben.` };
+      grund: `Zwei Monate nicht erreicht${engpass ? ` — am meisten verliert „${engpass.label}“ (${String(engpass.verlust_h).replace(".", ",")} Std.)` : ""}: auf das Erreichbare zurücknehmen oder die Ursache beheben.` };
   }
   return { bis, bisLabel: gliedLabel(bis), monate, schwelle, vorschlag, engpass, soll: s };
 }

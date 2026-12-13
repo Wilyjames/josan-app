@@ -42,7 +42,7 @@ const roh = {
     if (r.refus) return r;
     await sSet(VORHERSAGE_KEY, { v: 1, wochen: r.liste });
     await logEreignis({ domaene: VORHERSAGE_DOMAENE, aktion: "zwilling_vorhersage_festgehalten", akteur: wer, rolle,
-      ref: r.neu.map((x) => x.montag).join(","), nachher: r.neu.map((x) => `${x.montag}: ${x.stunden} h`).join(" · "),
+      ref: r.neu.map((x) => x.montag).join(","), nachher: r.neu.map((x) => `${x.montag}: ${x.stunden} Std.`).join(" · "),
       details: { wochen: r.neu.map((x) => ({ montag: x.montag, stunden: x.stunden, schichten: x.schichten })) } });
     return r;
   },

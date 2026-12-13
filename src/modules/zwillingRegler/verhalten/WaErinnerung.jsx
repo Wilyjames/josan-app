@@ -19,9 +19,9 @@ const wann = (ms) => {
   return `${tt(TAGE[d.getDay()])} ${String(d.getDate()).padStart(2, "0")}.${String(d.getMonth() + 1).padStart(2, "0")}. ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
 };
 const WARUM = Object.freeze({
-  langsam: "antwortet meist erst nach mehr als 24 h",
-  vorlauf: `antwortet meist rasch — ${VORLAUF_H} h vor der ersten offenen Schicht`,
-  standard: `keine Antwortgewohnheit bekannt — Standard: ${VORLAUF_H} h vor der ersten offenen Schicht`,
+  langsam: "antwortet meist erst nach mehr als 24 Std.",
+  vorlauf: `antwortet meist rasch — ${VORLAUF_H} Std. vor der ersten offenen Schicht`,
+  standard: `keine Antwortgewohnheit bekannt — Standard: ${VORLAUF_H} Std. vor der ersten offenen Schicht`,
 });
 
 /** La liste « Wann erinnern? ». `an`, `conf2`, `jetzt` : bancs et scènes. */

@@ -92,7 +92,7 @@ describe("speicher : le Beleg avant la Freigabe", () => {
 });
 
 describe("diagnose : Frische der Messungen, Fehler, Vorhersage gegen Ist", () => {
-  it("erreurs 24 h regroupées → rouge ; contrôle non lu, canal interrompu → « nicht gemessen » ; Vorhersage jamais inventée", () => {
+  it("erreurs 24 Std. regroupées → rouge ; contrôle non lu, canal interrompu → « nicht gemessen » ; Vorhersage jamais inventée", () => {
     const b = diagnoseBefund(DIAG);
     expect(b.zahlen.map((z) => z.n)).toEqual(["9/12", 3, "—"]);
     expect(b.zeilen.filter((z) => z.ton === "rot").map((z) => z.tag)).toEqual(["2×", "1×"]);
@@ -143,9 +143,9 @@ describe("berichte et gfcockpit : la cause et la chaîne", () => {
   it("la chaîne de la semaine (Stundenkette réutilisée) : pertes par chantier, goulot en rouge, conditions de la file ; sans plan → nicht gemessen", () => {
     const k = SZENEN_GEDAECHTNIS.cockpit_kette[0];
     const b = kettenBefund(k.daten);
-    expect(b.titel).toMatch(/^22,5 h fehlen in der Kette dieser Woche — Engpass: Nachgewiesen/);
+    expect(b.titel).toMatch(/^22,5 Std\. fehlen in der Kette dieser Woche — Engpass: Nachgewiesen/);
     expect(b.zeilen[0]).toMatchObject({ ton: "rot", tag: "Nachgewiesen", wer: "Baustelle West an der Autobahnausfahrt" });
-    expect(b.zeilen.find((z) => z.key === "b|material").grund).toBe("15 h im Plan blockiert");
+    expect(b.zeilen.find((z) => z.key === "b|material").grund).toBe("15 Std. im Plan blockiert");
     expect(b.sub).toMatch(/Nicht gemessen: Durchgeführt, Freigegeben, Bilanz/);
     expect(kettenBefund({ week: null }).ruhigText).toMatch(/nicht gemessen/);
     expect(WOCHE_LAUFEND.blocks).toHaveLength(3);

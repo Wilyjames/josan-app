@@ -28,7 +28,7 @@ export const BILANZ_CSS = `
 `;
 
 const URTEIL = Object.freeze({ nachtrag: "Nachtrag nötig", haelt: "Hält", nicht_gemessen: "Noch nicht gemessen" });
-const h = (x) => (x == null ? "—" : `${Number(x).toLocaleString("de-DE")} h`);
+const h = (x) => (x == null ? "—" : `${Number(x).toLocaleString("de-DE")} Std.`);
 
 /** @param bilanz q1Konzept.bilanzSchluss(...) */
 export function BilanzSchluss({ bilanz = [] }) {

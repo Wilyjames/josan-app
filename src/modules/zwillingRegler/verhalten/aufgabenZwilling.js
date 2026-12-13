@@ -181,7 +181,7 @@ export function checkinFakten(week, einsaetze, zeilen) {
   }
   return { checkinGelesen: true, checkinVorOrt: vorOrt, checkinUnterwegs: unterwegs, checkinOhne: ohne, checkinUnzuordenbar: unzuordenbar };
 }
-const stunden = (min) => `${String(Math.round((min / 60) * 10) / 10).replace(".", ",")} h`;
+const stunden = (min) => `${String(Math.round((min / 60) * 10) / 10).replace(".", ",")} Std.`;
 
 /** Les faits MESURÉS d'un jour (ISO) dans la semaine ouverte. `lnState` : null/undefined = non lu ;
  *  `ist` : { anwesen, ist, durchfuehrung } lus (null/undefined = non lu) ; `checkin` : lignes ma_status_lesen (non tableau = non lu). */

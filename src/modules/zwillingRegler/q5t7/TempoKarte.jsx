@@ -18,7 +18,7 @@ import { Q5_T7_SCHALTER, monatsTempo, sollKaskade, monatsLernen } from "./tempo.
 export const q5t7An = () => { try { return schalterAn(Q5_T7_SCHALTER) === true; } catch { return false; } };
 
 const NF = new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 });
-const std = (h) => (h == null ? "—" : `${NF.format(h)} h`);
+const std = (h) => (h == null ? "—" : `${NF.format(h)} Std.`);
 const pz = (a) => (a == null ? "—" : `${NF.format(Math.round(a * 1000) / 10)} %`);
 const pkt = (p) => (p == null ? "—" : `${p > 0 ? "+" : p < 0 ? "−" : "±"}${NF.format(Math.abs(p))} Pkt.`);
 const isoVonWoche = (w) => { const m = w && w.monday ? dayDate(w.monday, 0) : null; return m ? isoDay(m) : ""; };

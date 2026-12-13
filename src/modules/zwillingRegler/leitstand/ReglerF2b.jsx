@@ -166,7 +166,7 @@ export function GliederVoll({ daten, parameter = {}, lesen = null, zuFrist = () 
                 <p className="zp-marke" style={{ marginBottom: 6 }}>{tt("Wirkung auf die Glieder danach")}</p>
                 {Object.keys(qw).length ? (
                   <ul className="f2b-wirkung" aria-label={tt("Wirkung")} data-querwirkung={g.nr}>
-                    {Object.entries(qw).slice(0, 3).map(([j, t]) => <li key={j}><ZpStatus stand="info">+1 h → {tt(GLIEDER[Number(j) - 1].label)} +{zahl(t, 2)} h</ZpStatus></li>)}
+                    {Object.entries(qw).slice(0, 3).map(([j, t]) => <li key={j}><ZpStatus stand="info">+1 Std. → {tt(GLIEDER[Number(j) - 1].label)} +{zahl(t, 2)} Std.</ZpStatus></li>)}
                   </ul>
                 ) : g.nr === 7 ? <ZpStatus stand="info">{tt("letztes Glied — hier endet die Kette")}</ZpStatus> : <ZpStatus stand="ungemessen">{tt("nicht gemessen")}</ZpStatus>}
               </div>

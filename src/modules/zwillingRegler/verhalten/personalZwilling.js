@@ -319,7 +319,7 @@ export function urlaubBefund({ antraege = [], mitarbeiter = [], maFunktionen = {
     const grund = !eigene.length ? "Keine Schicht im Plan — genehmigen ohne Planänderung"
       : offenOhne ? `${n1(offenOhne, "Schicht", "Schichten")} ohne Vertretung — teilweise genehmigen, verschieben oder Ersatz suchen`
         : `${eigene.length === 1 ? "Die Schicht ist" : `Alle ${eigene.length} Schichten sind`} vertretbar — genehmigen und neu besetzen`;
-    zeilen.push({ key: `ul|${a.id || a.erstellt || zeitraum}|${m.id || m.name}`, tag: zeitraum, klein: eigene.length ? `${n1(eigene.length, "Schicht", "Schichten")} · ${bekannt ? `${zahlDe(summe)} h` : "Stunden nicht gemessen"}` : "keine Schicht",
+    zeilen.push({ key: `ul|${a.id || a.erstellt || zeitraum}|${m.id || m.name}`, tag: zeitraum, klein: eigene.length ? `${n1(eigene.length, "Schicht", "Schichten")} · ${bekannt ? `${zahlDe(summe)} Std.` : "Stunden nicht gemessen"}` : "keine Schicht",
       wer: m.name || a.name || "Person", was: [...new Set(eigene.map((s) => s.baustelle).filter(Boolean))].slice(0, 2).join(", "), grund,
       warum: [...warum, "Vertretung: gleiche Funktion, laut Plan frei, kein genehmigter Urlaub; die Nachweise prüft die Einplanung."],
       ton: offenOhne ? "rot" : eigene.length ? "orange" : "ok", rang: offenOhne ? 0 : eigene.length ? 1 : 2 });

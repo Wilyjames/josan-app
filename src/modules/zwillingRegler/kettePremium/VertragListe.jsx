@@ -5,7 +5,7 @@
 import { tt } from "../../../i18n.js";
 
 const NF = new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 });
-const h = (x) => (x == null ? "—" : `${NF.format(x)} h`);
+const h = (x) => (x == null ? "—" : `${NF.format(x)} Std.`);
 
 const CSS = `
 .kvl{display:flex;flex-direction:column;gap:var(--tbd-s2,8px);min-width:0}

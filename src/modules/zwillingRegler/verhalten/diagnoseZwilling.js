@@ -56,7 +56,7 @@ export function diagnoseBefund({ pruefung = null, fehler = [], sync = null, serv
     ruhigSub: vSatz,
     zahlen: [
       { n: `${gemessen}/${gesamt || "—"}`, text: "Kontrollen gemessen", ton: nichtGemessen.length ? "orange" : "ok" },
-      { n: frisch.length, text: "Fehler 24 h", ton: frisch.length ? "rot" : "ok" },
+      { n: frisch.length, text: "Fehler 24 Std.", ton: frisch.length ? "rot" : "ok" },
       vh ? { n: vh.mittel, text: "Abweichung Vorhersage", ton: "info" } : { n: "—", text: "Vorhersage nicht gemessen", ton: "info" },
     ],
     zeilen,

@@ -128,7 +128,7 @@ describe("④ Urlaub : à chaque Antrag, Schichten et heures, couverture, option
   it("Schichten sans remplaçant → rouge et l'option le dit ; heures comptées ; Urlaub accordé = pas remplaçant", () => {
     const b = urlaubBefund({ heute: HEUTE, mitarbeiter: [A, B, C], antraege: [ant(), { id: "g", typ: "urlaub", maId: "m3", von: "2026-12-22", bis: "2026-12-22", status: "genehmigt" }],
       schichten: [s(A, "2026-12-21"), s(A, "2026-12-22"), s(B, "2026-12-21"), s(B, "2026-12-22")] });
-    expect(b.zeilen[0]).toMatchObject({ wer: "Anna Beispiel", klein: "2 Schichten · 16 h", ton: "rot" });
+    expect(b.zeilen[0]).toMatchObject({ wer: "Anna Beispiel", klein: "2 Schichten · 16 Std.", ton: "rot" });
     expect(b.zeilen[0].grund).toMatch(/^1 Schicht ohne Vertretung/);
     expect(b.zeilen[0].warum[0]).toMatch(/Mo 21\.12\..*1 mögliche Vertretung: Clara Probe/);
     expect(b.zeilen[0].warum[1]).toMatch(/Di 22\.12\..*keine Vertretung frei/);
