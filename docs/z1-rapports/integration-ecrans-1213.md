@@ -203,3 +203,23 @@ node src/__tests__/integration-ecrans-1213/browser/rundgang.mjs --dist <dist> --
 ```
 
 `wege.json` : `{ "regler-3": [["menue","zwilling_regler"],["klick","Fristen","letzt"]], … }`. Les étapes possibles : `menue`, `klick`, `anker`, `tab`, `tippe`, `zeige`, `warte`, `start`.
+
+## Arbitrages de Z1 (13.12, après la revue) — corrigés
+
+| N° | Clé | Arbitrage | Correction | Banc |
+|---|---|---|---|---|
+| A1 | zwilling:leitstand_voll_1213 | Ausnahmen 253 h contre 68 h beauftragt : bornées à la semaine | Les heures d'une exception ne comptent que les faits datés dans la fenêtre du curseur (la même que beauftragt) ; un fait hors fenêtre ou sans date reste un Fall. Puis plafond : jamais plus que le plus grand de beauftragt/geplant mesurés (« ≤ 68 h », « höchstens die Stunden der Woche ») | `integration-ausnahmen-fenster-1213.test.js` (14, témoins) |
+| A2 | ma:zwilling_einfach_1213 | Doublon « Für dich » : une seule entrée, la plus complète | « Als Nächstes » ne répète plus la ligne de la liste ; la ligne de « Für dich » (bouton, Frist, compteurs) reste ; « Als Nächstes » montre le maillon de SA chaîne | `dein-stand.test.jsx` « un seul exemplaire » (témoin : rouge sur l'ancien MaHeute) |
+| A3 | josan:antwort_breit_1213 | Onglets de Josan à 390 : à la ligne, sans défilement, ≥ 44 px | Feuille posée/retirée avec la clé : la rangée passe à la ligne au téléphone (≤ 640 px ou doigt) ; souris inchangée. AssistentFrage.jsx : 0 ligne ajoutée (2 lignes modifiées) | `integration-josan-reiter-1213-browser.test.jsx` (6, témoin) |
+
+Captures (nouveau build, chefin et MA, 2560/1920/1440/390, clair et sombre) :
+- Lage › Leitstand : Diese Woche « 45 h », Vorwoche « 15 h », Nächste Woche « 68 h · höchstens die Stunden der Woche », Pflicht « ≤ 68 h ».
+- Josan 390 : « Heute · Unterhaltung · Aufträge · Favoriten » puis « Verlauf » à la ligne, rien ne défile.
+- MA Heute : « Schichten bestätigen » une seule fois (Für dich) ; « Als Nächstes : Führerschein vorzeigen ».
+- 0 erreur console, 0 chevauchement de kits, 0 débordement de page.
+- Reste, hors des trois arbitrages : la bande de la Zentrale (`zentrale-glieder`, +3 px à 390) défile dans son propre conteneur, comme hier (refonte/szene.js) ; à arbitrer si voulu.
+
+### Zéro rouge — suite (rouges vus en relançant)
+
+- netz-echt-alles/anwenden-1202-pglite : la base « sans 000520 » rejouait 20261213120000 (netz_motor_stufe appelle netz_echt_alles_tx) → 38 tests sautés ; 120000, 500610, 610000 ajoutés aux listes de la base. R3 alors rouge : `zwilling_alle_sinne_an()` lisait app_config par élément (746 lectures au lieu de 14) → migration additive 20261213620000 (lecture une fois par instruction, inverse fourni).
+- m02-manifest-rekonstruktion : 123 écarts des migrations du 13.12 non posées → inscrits sous « ausstehend », par migration (vergleich : 0 écart).
