@@ -1,7 +1,7 @@
 // ============================================================
 //  Q11 PERF (13.12.2026) — le groupe « faul-klein » de scripts/lib/chunk-plan.mjs.
 //  La borne MAX_ASSETS (public/sw.js) était atteinte : 140 fichiers sous assets/, marge nulle.
-//  15 petits morceaux à la demande vont en UN fichier. Ce banc tient les trois conditions qui rendent
+//  14 petits morceaux à la demande vont en UN fichier. Ce banc tient les trois conditions qui rendent
 //  le regroupement sans effet sur le comportement :
 //   ① chaque module de la liste existe, n'est ni sous lohn ni dans les listes de démarrage (HUELLE_DAZU,
 //     MA_DAZU, MA_EIGEN, START_DAZU), et n'est importé STATIQUEMENT par aucun module de l'app : il ne
@@ -54,10 +54,11 @@ function alleQuellen(d = path.join(RACINE, "src"), aus = []) {
   return aus;
 }
 
-describe("Q11 · faul-klein — 15 petits morceaux à la demande en un fichier, sans effet", () => {
+describe("Q11 · faul-klein — 14 petits morceaux à la demande en un fichier, sans effet", () => {
   it("① chaque module existe, hors lohn, hors listes de démarrage, jamais importé statiquement", () => {
-    expect(FAUL_KLEIN.length).toBe(15);
+    expect(FAUL_KLEIN.length).toBe(14);
     expect(FAUL_KLEIN).not.toContain("/src/lib/faulVorladen.js");   // chargé par AuthGate après la connexion : il tirerait le groupe à chaque démarrage
+    expect(FAUL_KLEIN).not.toContain("/src/lib/dokument/maKatalog.js");   // chargé au démarrage de l'app MA (mesuré) : même raison
     const boot = [...HUELLE_DAZU, ...MA_DAZU, ...MA_EIGEN, ...START_DAZU];
     for (const m of FAUL_KLEIN) {
       expect(fs.existsSync(path.join(RACINE, m)), m).toBe(true);
@@ -79,7 +80,7 @@ describe("Q11 · faul-klein — 15 petits morceaux à la demande en un fichier, 
     expect(dynamisch).toBeGreaterThanOrEqual(FAUL_KLEIN.length);
   });
 
-  it("② niveau supérieur pur, aucun CSS — pour chacun des 15", () => {
+  it("② niveau supérieur pur, aucun CSS — pour chacun des 14", () => {
     const schlecht = FAUL_KLEIN.map((m) => [m, effekte(lies(m.slice(1)))]).filter(([, e]) => e.length);
     expect(schlecht).toEqual([]);
   });
