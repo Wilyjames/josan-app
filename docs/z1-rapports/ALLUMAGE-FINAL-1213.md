@@ -1,6 +1,6 @@
 # Liste d'allumage finale — prochaine pose (13.12.2026)
 
-Tenue par C. Présence vérifiée sur `z1/pose-candidate-1213` @bb3b451f97, par `git grep` et `git ls-tree`. La liste est régénérée à chaque nouvelle tête de la candidate.
+Tenue par C. Présence vérifiée sur `z1/pose-candidate-1213` @087661f800, par `git grep` et `git ls-tree`. La liste est régénérée à chaque nouvelle tête de la candidate.
 
 Chaque clé s'allume par `read_from["<clé>"] = "an"`. Elle s'éteint par « aus » ou en retirant la ligne, ce qui rend l'écran d'hier.
 **Aucune clé interdite** (contrôle par script contre la liste des règles). Aucune clé de santé. La paie n'est pas touchée.
@@ -24,7 +24,7 @@ Décision de Z1 (13.12, 12:36) : la pose qui vient porte la candidate ; les clé
 | 11 | `zwilling:modul_verhalten_1213` | 10 | — | oui (3 fichiers) | oui |  |
 | 12 | `zwilling:ablauf_kontrolle_1213` | — | 080000 ✓ | oui (14 fichiers) | oui |  |
 | 13 | `zwilling:regler_1213` | — | 090000 ✓ | oui (30 fichiers) | oui |  |
-| 14 | `zwilling:alle_sinne_1213` | 4 ; 12 pour le LV-Budget | 120000 ✓ | oui (5 fichiers) | oui |  |
+| 14 | `zwilling:alle_sinne_1213` | 4 ; 12 pour le LV-Budget | 120000 ✓, 122000 ✓ | oui (6 fichiers) | oui |  |
 | 15 | `zwilling:leitstand_voll_1213` | 5 | 140000 ✓ | oui (8 fichiers) | oui |  |
 | 16 | `zwilling:fristen_wirken_1213` | 13 | 140000 ✓ | oui (6 fichiers) | oui |  |
 | 17 | `zwilling:regler_premium_1213` | 13 ; 5 + 6 (Ziele), 15 (Glieder), 16 (Fristen) | — | oui (5 fichiers) | oui |  |
