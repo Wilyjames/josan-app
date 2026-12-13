@@ -631,3 +631,17 @@ Méthode : chaque fonction redéfinie est comparée par script à sa **dernière
 - **Arbre fusionné** (avec 736100 @789e434a13), q7c et t38r16 :
   - en UTC et en Berlin, plus que les rouges qui attendent HF3 : `zwilling_prognose_woche` sans classe (700000, `betrieb` décidé par Z1) et la sorte `plan` (contrainte en union) ;
   - `zwilling_profilziel_soll` n'est plus signalée.
+
+## Q7s — HF3 : 700000 corrigée sur place et 730400 en union (@18656cdaeb) ; lignes client HF1 155, MESURE 49/44-bis/32-bis, t3 730600 (3e commit)
+
+- **F2b 20261213700000, corrigée par HF3** (merge b9a169bca1, puis 18656cdaeb ; arbitrage Z1) :
+  - La contrainte `zwilling_szenario_art_check` = l'union des sortes de la journée (`plan_baustelle` et `ereignis` compris : une pose avec des lignes existantes ne casse plus).
+  - Les greffes f2b:10 et f2b:11 ne traitent plus que `plan`.
+  - `zwilling_prognose_woche` reçoit sa classe `betrieb` (bloc conditionnel, `on conflict do nothing`).
+- **HF3 20261213730400** : l'union plus `neue_baustelle`. Son inverse revient à l'union de 700000 en NOT VALID, sans effacement.
+- **Bancs adaptés de F2b** (`f2b-leitstand-1213-pglite`, 3 tests) : ils suivent la décision. Les trois sortes passent par Q6 (clé éteinte : 55000), et des assertions neuves épinglent l'ordre des branches de `rechnen` (Q6 avant f2b:10). Ce n'est pas un affaiblissement : le comportement a été déplacé par arbitrage.
+- **Arbre fusionné** (toutes les branches avec les dernières corrections, 700000 et 730400 @18656cdaeb, 730500 @5913c07b92, 736100 @789e434a13) : q7c et t38r16 **24/24 en UTC et en Berlin**. Plus aucun rouge.
+- **Lignes client vérifiées** (aucun fichier `supabase/`) :
+  - HF1 155 (@22bb0a23ff) : le module de paie n'est que lu ; le fait ne porte que le code d'anomalie, les rôles et un hash ; la règle `lohn_pruefung` est protégée au serveur (050000).
+  - MESURE 49, 44-bis et 32-bis. MESURE a refusionné HF1 (fdaf832ef8) : sa copie de 730500 est maintenant la version à search_path vide, identique à 9eee633f37.
+  - t3 730600, 3e commit (c55fbaa6d9) : `auth.uid() is null → 42501` en tête, plus strict.
