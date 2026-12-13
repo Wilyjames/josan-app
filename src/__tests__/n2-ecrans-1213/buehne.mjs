@@ -51,6 +51,15 @@ export async function start({ seed } = {}) {
       if (!url.startsWith(FAKE)) { log.fremd.push(url.slice(0, 100)); return route.abort(); }
       if (log.offline) return route.abort("internetdisconnected");
       const u = new URL(url);
+      // L'Edge Function admin-accounts n'existe pas sur PGlite : sa lecture « list » (master, chefin) est rejouée depuis
+      // public.profiles (mêmes colonnes) ; toute écriture répond 501 et se voit dans log.reqs.
+      if (/\/functions\/v1\/admin-accounts$/.test(u.pathname) && r.method() === "POST") {
+        let b = {}; try { b = JSON.parse(r.postData() || "{}"); } catch { /* corps illisible */ }
+        const ok = b.action === "list";
+        const rows = ok ? (await db.query("select * from public.profiles order by created_at")).rows.map((x) => ({ ...x, confirmed: true })) : null;
+        log.reqs.push({ m: "POST", p: u.pathname + " " + b.action, st: ok ? 200 : 501 });
+        return route.fulfill({ status: ok ? 200 : 501, headers: { "content-type": "application/json", "access-control-allow-origin": "*", "access-control-allow-headers": "*" },
+          body: JSON.stringify(ok ? { profiles: rows } : { error: "nicht nachgebildet" }) }); }
       if (log.panne && !/\/auth\/v1\//.test(u.pathname) && log.panne(u.pathname + u.search, r.method())) {
         log.reqs.push({ m: r.method(), p: u.pathname + decodeURIComponent(u.search).slice(0, 120), st: 500, panne: true });
         return route.fulfill({ status: 500, headers: { "content-type": "application/json", "access-control-allow-origin": "*" }, body: JSON.stringify({ message: "upstream timeout", code: "57014" }) }); }
@@ -104,9 +113,10 @@ export function urteil(m, konsole) {
   const f = [];
   if (m.debord > 0) f.push("débord " + m.debord + "px");
   if (m.raus.length) f.push("sort: " + m.raus.join(", "));
-  const g = m.text.match(new RegExp(GIFTE.source, "g")); if (g) f.push("poison: " + [...new Set(g.map((x) => x.trim()))].join("|"));
-  const t = m.text.match(TECHNIK); if (t) f.push("technique: " + t[0]);
-  const e = m.text.match(ENGLISCH); if (e) f.push("anglais: " + e[0]);
+  const g = umfeld(GIFTE); if (g) f.push("poison: " + g);
+  const umfeld = (re) => { const x = re.exec(m.text); return x ? x[0] + " « " + m.text.slice(Math.max(0, x.index - 70), x.index + 50).replace(/\s+/g, " ") + " »" : null; };
+  const t = umfeld(TECHNIK); if (t) f.push("technique: " + t);
+  const e = umfeld(ENGLISCH); if (e) f.push("anglais: " + e);
   if (FEHLERSCHIRM.test(m.text)) f.push("écran d'erreur");
   if (m.nativ.length) f.push("natif: " + [...new Set(m.nativ)].join(","));
   for (const k of konsole) f.push("console: " + k.slice(0, 160));

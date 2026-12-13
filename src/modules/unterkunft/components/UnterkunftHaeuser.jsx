@@ -78,6 +78,7 @@ import { belegungAm, auslastungAm, kostenJeKopf, koepfeAm, zahlungsStand,
   // boîte d'encaissement de la carte ne fait plus d'arithmétique à elle.
   restMieteFuerMonat, faelligkeitFuerMonat, datumDe } from "../logic.js"; import { zahlungTeileFuer, einmal, zahlDe } from "../schirmRegeln.js";
 import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */ 
+import MonatFeld from "../../../components/MonatFeld.jsx";   // N2 13.12 : champ de la maison, plus de champ natif
 const FORM_LEER = { name: "", typ: "", adresse: "", baustelle: "", entfernungKm: "", plaetze: "",
   kostenMonat: "", vertragsBeginn: "", vertragsEnde: "", kontakt: "", eigentuemer: "", notiz: "" };
 
@@ -822,7 +823,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                         AUTRE versement : la clef se relache. Un geste repris a
                         l'identique garde la sienne.
                         ============================================================ */}
-                    <input className="inp" type="month" value={zahlung.monat}
+                    <MonatFeld className="inp" value={zahlung.monat}
                       onChange={(e) => { zahlungRufRef.current = "";
                         setZahlung({ ...zahlung, monat: e.target.value,
                           betrag: String(restMieteFuerMonat(u, e.target.value, zahlungen, vertraege)) }); }} /></label>

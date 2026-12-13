@@ -517,11 +517,13 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
       <div className="ln-panel">
         <div className="ln-panel-t">€ {tt("Rechnung für")} {e.title} {tt("wählen")}</div>
         <div className="rg-pick">
-          <select className="inp" value={pickNr} onChange={(ev) => setPickNr(ev.target.value)}>
+          <JosanWahl className="inp" value={pickNr} onChange={(ev) => setPickNr(ev.target.value)}>{/* N2 13.12 · clause 459 : plus de liste native ; groupes = en-têtes gesperrt (modèle lot 524) */}
             <option value="">{tt("— Rechnung wählen —")}</option>
-            {kand.length > 0 && <optgroup label={tt("Vorschläge (passt zur Baustelle)")}>{kand.map(RowOpt)}</optgroup>}
-            {rest.length > 0 && <optgroup label={tt("Alle Rechnungen")}>{rest.map(RowOpt)}</optgroup>}
-          </select>
+            {kand.length > 0 && <option value="__gruppe_vorschlaege" disabled>{tt("Vorschläge (passt zur Baustelle)")}</option>}
+            {kand.map(RowOpt)}
+            {rest.length > 0 && <option value="__gruppe_alle" disabled>{tt("Alle Rechnungen")}</option>}
+            {rest.map(RowOpt)}
+          </JosanWahl>
           {darfSchreiben && <button className="btn-mini" onClick={() => sendPick(e)}>{tt("Zuordnen & RE setzen")}</button>}
           <button className="linkbtn" onClick={() => { setPickFor(null); setPickNr(""); }}>{tt("Abbrechen")}</button>
         </div>

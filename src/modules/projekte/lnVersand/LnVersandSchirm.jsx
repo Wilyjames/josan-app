@@ -16,6 +16,7 @@ import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { versandStandAn, versandStand, versandStandDokumente } from "./lnVersandStand.js";   // M3-LN (08.12) : « Stand je KW » sous ln:offenbach_signal_1208 (AUS = hier)
 import LnVersandVorschauVoll from "./LnVersandVorschauVoll.jsx";   // M3 (12.12) : la Vorschau = l'e-mail entier, pièces jointes comprises (clé ln:versand_vorschau_voll_1212, AUS = hier)
 import { vorschauVollAn, einladungMsAn, lnMailLaden, absenderAnlegen, absenderAendern, einstellungenSpeichern, lnMailAufruf, eingangErledigen, eingangDatei } from "./lnVersandDaten.js";
+import ZeitFeld from "../../../components/ZeitFeld.jsx";   // N2 13.12 : champ de la maison, plus de champ natif
 
 const REITER = [["absender", "Absender"], ["empfaenger", "Empfänger"], ["nachricht", "Standardnachricht"], ["zeitplan", "Zeitplan"], ["verlauf", "Verlauf"]];
 const TAGE = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
@@ -280,7 +281,7 @@ function Zeitplan({ scope, aktuell, global, darf, laeuft, schreiben }) {
             {TAGE.map((t, i) => <option key={t} value={i + 1}>{tt(t)}</option>)}
           </JosanWahl></label>}
         <label className="lnv-feld">{tt("Uhrzeit (Europe/Berlin)")}
-          <input className="inp" type="time" disabled={!darf} value={p.uhrzeit} onChange={(e) => setze("uhrzeit", e.target.value)} /></label>
+          <ZeitFeld className="inp" disabled={!darf} value={p.uhrzeit} onChange={(e) => setze("uhrzeit", e.target.value)} /></label>
         <label className="lnv-feld">{tt("Zeitraum")}
           <JosanWahl className="inp" disabled={!darf} value={p.periode} onChange={(e) => setze("periode", e.target.value)}>
             <option value="vorwoche">{tt("Vorwoche (Mo–So)")}</option><option value="vortag">{tt("Vortag")}</option>

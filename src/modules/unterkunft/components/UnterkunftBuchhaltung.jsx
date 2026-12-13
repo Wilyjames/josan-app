@@ -9,6 +9,7 @@ import { tt } from "../../../i18n.js"; import JosanWahl from "../../gemeinsam/Jo
 import { heuteIso } from "../../../lib/dates.js";
 import { csvDownload } from "../../../lib/export/datev.js";
 import { unterkunftNaechte, gruppieren, prognoseGegenIst, wochenBedarf, buchhaltungCsv, prognoseCsv, BUCHHALTUNG_ACHSEN, radiusSuchLink } from "../buchhaltung.js";
+import MonatFeld from "../../../components/MonatFeld.jsx";   // N2 13.12 : champ de la maison, plus de champ natif
 
 const euro = (x) => (x == null ? "—" : `${(+x).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`);
 const monatsEnde = (m) => { const [j, mo] = m.split("-").map(Number); return `${m}-${String(new Date(Date.UTC(j, mo, 0)).getUTCDate()).padStart(2, "0")}`; };
@@ -50,7 +51,7 @@ export default function UnterkunftBuchhaltung({ unterkuenfte = [], vertraege = [
     <div className="kf-card" data-anker="unterkunft.buchhaltung">
       <h3>{tt("Buchhaltung Unterkunft")}</h3>
       <div className="row" style={{ gap: 8, flexWrap: "wrap" }}>
-        <label>{tt("Monat")} <input type="month" value={monat} onChange={(e) => e.target.value && setMonat(e.target.value)} data-anker="unterkunft.buchhaltung.monat" /></label>
+        <label>{tt("Monat")} <MonatFeld className="inp" value={monat} onChange={(e) => e.target.value && setMonat(e.target.value)} data-anker="unterkunft.buchhaltung.monat" /></label>
         <label>{tt("Gruppiert nach")} <JosanWahl value={achse} aria-label={tt("Gruppiert nach")} onChange={(e) => setAchse(e.target.value)} data-anker="unterkunft.buchhaltung.achse">
           {Object.entries(BUCHHALTUNG_ACHSEN).map(([k, a]) => <option key={k} value={k}>{tt(a.titel)}</option>)}</JosanWahl></label>
         <button className="btn ghost sm" data-anker="unterkunft.buchhaltung.csv" onClick={() => csvDownload(buchhaltungCsv(zeilen, achse), `unterkunft-buchhaltung-${monat}-${achse}.csv`)}>⬇ CSV</button>

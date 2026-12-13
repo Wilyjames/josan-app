@@ -735,7 +735,7 @@ import { bedarfPrognose, stornoKaskade, mitBestand, verbrauch30Je } from "../mod
 // Clause 459 : plus de liste NATIVE. Sur Android un <select> ouvre le
 // panneau du systeme, que nulle feuille ne dessine. JosanWahl prend les
 // memes accessoires et rend le meme evenement { target: { value } }.
-import JosanWahl from "../modules/gemeinsam/JosanWahl.jsx"; import MaNav from "../modules/maTabbar/MaNav.jsx"; import { MA_NAV_NEU } from "../modules/maTabbar/maNavLogik.js"; import FilterSuche from "../modules/suche/FilterSuche.jsx"; /* 08.11 LAUF 4 B2 : navigation MA de la palette (.mx-tabbar / .mx-side), bascule MA_NAV_NEU avec repli sur l'ancienne barre */
+import JosanWahl from "../modules/gemeinsam/JosanWahl.jsx" ; import MonatFeld from "../components/MonatFeld.jsx";   /* N2 écrans (13.12) : le mois de LohnView par le champ de la maison, plus de type="month" nu */ import MaNav from "../modules/maTabbar/MaNav.jsx"; import { MA_NAV_NEU } from "../modules/maTabbar/maNavLogik.js"; import FilterSuche from "../modules/suche/FilterSuche.jsx"; /* 08.11 LAUF 4 B2 : navigation MA de la palette (.mx-tabbar / .mx-side), bascule MA_NAV_NEU avec repli sur l'ancienne barre */
 const MaterialMaBereich=faul(()=>import("../modules/material/components/MaterialMaBereich.jsx"));const MaterialMaEinstieg=faul(()=>import("../modules/maB3/MaterialMaEinstieg.jsx"));
 
 // ---------- V13: Sprachen (DE Standard · FR · EN · TR · PL · RO) ----------
@@ -13909,7 +13909,7 @@ function LohnView({data,lohn,setLohn,toast}){const lohnWache=useSchreibWache("lo
         </div>
         <div className="lohn-feld">
           <span className="lbl">{tt("Monat")}</span>
-          <input className="inp w-monat" type="month" value={monat} onChange={e=>setMonat(e.target.value)}/>
+          <MonatFeld className="inp w-monat" value={monat} onChange={e=>setMonat(e.target.value)}/>
         </div>
         <div className="lohn-feld lohn-feld-datei">
           <span className="lbl">{tt("Datei")}</span>

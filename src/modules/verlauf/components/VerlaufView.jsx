@@ -55,6 +55,7 @@ import { aktionLabel as aktionText } from "../aktionen.js";
 // dans un composant qui ne montre ses lignes qu'après deux effets
 // asynchrones n'a pour preuve possible que « code lu ».
 import { werName, werMail } from "../wer.js"; import { bereichName, bereichIcon, bereichsAuswahl, bereichFiltern } from "../bereiche.js";
+import MonatFeld from "../../../components/MonatFeld.jsx";   // N2 13.12 : champ de la maison, plus de champ natif
 
 // Le nom lisible d'un domaine — un code inconnu se lit quand même
 // (« Kaskade journal »), aucun domaine ne « disparaît » faute d'étiquette.
@@ -472,7 +473,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
                 {fPeriode === "woche" &&
                   <KwWahl value={fWoche} onChange={(e) => setFWoche(e.target.value)} />}{/* MOBIL-B (30.11.2026) · P2-8 : plus de champ semaine natif (inconnu d’iOS Safari) — année + KW, même valeur « AAAA-Www » */}
                 {fPeriode === "monat" &&
-                  <input className="inp" type="month" aria-label={tt("Monat")}
+                  <MonatFeld className="inp" aria-label={tt("Monat")}
                     value={fMonat} onChange={(e) => setFMonat(e.target.value)} />}
                 {fPeriode === "jahr" &&
                   <input className="inp" type="number" min="2000" max="2100" step="1"
