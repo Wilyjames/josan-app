@@ -103,7 +103,9 @@ chapitres 7 et 8 (organes, raccordements, grands groupes), trouvé par le contre
   rangées par `nachEffektSortieren` (le tri du jumeau). Une source non lue = « nicht gelesen », jamais zéro ; plan non lu =
   heures inconnues, rangées après. Lectures : `conceptPlanLesen`, `["material","inventar"]`,
   `["fahrgemeinschaft","vorschlaege"]` (les clés des modules, relues par A8 à l'envoi). Netz et Notation ne sont pas dans la
-  liste (aucune proposition mesurable en heures dans l'app). Fichiers : `q3/alleVorschlaege.js`, `q3/AlleVorschlaege.jsx` ;
+  liste : les propositions Netz (`tagesbericht_netz_vorschlaege`) ne portent qu'une clé d'objet technique (`anlass`), ni
+  Schicht, ni chantier, ni jour — les mesurer demanderait une lecture serveur neuve (ligne serveur, hors t3) ; celles de
+  Notation décident d'une Stellungnahme, sans Schicht. Reste O3 dit tel quel. Fichiers : `q3/alleVorschlaege.js`, `q3/AlleVorschlaege.jsx` ;
   `einsatzsteuerung/components/PlanungsPanel.jsx` (l'import accolé à celui d'A1, la carte après A1). Scène :
   `raccord36.html?v=vorschlag&q3=1` (`&quellen=0` : rien de lu).
 
