@@ -75,6 +75,9 @@ describe("① les pièces communes", () => {
     }
     // la règle tronquée du 13.12 (lignes 66-68) : la valeur d'un maillon n'est rouge que si le maillon perd
     expect(css).not.toMatch(/(^|\n)\.zp-glied-wert\{color:var\(--st-gefahr\)\}/);
+    expect(css).toContain(".zp-glied[data-stand=ok] .zp-glied-wert{color:var(--st-ok)}");
+    expect(css).toContain(".zp-glied[data-stand=warn] .zp-glied-wert{color:var(--st-warn)}");
+    expect(css).toContain(".zp-glied[data-stand=gefahr] .zp-glied-wert{color:var(--st-gefahr)}");
     const oben = [...css.matchAll(/(?:^|\n)([^@\n{}][^{}]*)\{/g)].map((m) => m[1].trim());
     const doppelt = oben.filter((x, i) => oben.indexOf(x) !== i && !x.startsWith("@"));
     expect(doppelt.filter((x) => x === ".zp-kette-legende" || x.includes("zp-glied[data-stand=gefahr] .zp-kette-legende"))).toEqual([]);

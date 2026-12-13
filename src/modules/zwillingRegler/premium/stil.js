@@ -63,7 +63,7 @@ export const ZP_CSS = `
 .zp-kette-legende{display:none;margin:-6px 0 0;font-size:var(--fs-sm);font-weight:700;color:var(--tinte);overflow-wrap:anywhere}
 @container zp (max-width:560px){.zp-kette{overflow:visible}.zp-glied{min-width:0;padding:0 1px}.zp-glied-name,.zp-glied-wert{display:none}.zp-knoten{width:28px;height:28px}.zp-glied::before{top:13px;left:calc(-50% + 15px);right:calc(50% + 15px)}.zp-kette-legende{display:block}}
 .zp-glied-wert{font-size:var(--fs-xs);font-weight:700;color:var(--tx-muted);font-variant-numeric:tabular-nums}
-.zp-glied:is([data-stand=gefahr],[data-stand=warn]) .zp-glied-wert{color:var(--st-gefahr)}
+.zp-glied[data-stand=ok] .zp-glied-wert{color:var(--st-ok)}.zp-glied[data-stand=warn] .zp-glied-wert{color:var(--st-warn)}.zp-glied[data-stand=gefahr] .zp-glied-wert{color:var(--st-gefahr)}.zp-glied[data-ich]:not([data-stand=gefahr]) .zp-glied-wert{color:var(--akzent-tx)}
 .zp-st{display:inline-flex;align-items:center;gap:6px;flex:0 1 auto;max-width:100%;min-height:26px;padding:4px 10px 4px 7px;border-radius:13px;font-size:var(--fs-sm);font-weight:700;line-height:1.25;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;background:var(--grund);color:var(--tx-body)}
 .zp-st svg{flex:none}
 .zp-st[data-stand=ok]{background:var(--st-ok-fl);color:var(--st-ok)}
