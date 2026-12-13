@@ -19,7 +19,7 @@ export const MODUL_KARTE = Object.freeze({
   plan: m("Planung", "Einsatzsteuerung · Wochenplan", "Wirkung jeder Änderung vor dem Speichern, Abdeckung der nächsten Wochen, Ersatz nach Wirkung gereiht.", { simulator: SIM_PLAN }),
   unbest: m("Planung", "Bestätigung", "Bestätigungen mit Risiko zuerst; Schichten, die bis Montag nicht halten, werden vorher gemeldet.", { simulator: SIM_PLAN }),
   bestaetigungen: m("Planung", "Bestätigung", "Bestätigungen mit Risiko zuerst; Schichten, die bis Montag nicht halten, werden vorher gemeldet.", { simulator: SIM_PLAN }),
-  durchfuehrung: m("Planung", "Durchführung · Zeitbefund", "Nur Widersprüche zwischen Plan und Ist; was übereinstimmt, wird gesammelt zur Feststellung vorgeschlagen. Plan, Präsenz, Check-in und gemeldete Stunden abgeglichen; die Freigabe wird vorgeschlagen, wenn alles übereinstimmt."),
+  durchfuehrung: m("Planung", "Durchführung · Zeitbefund", "Nur Widersprüche zwischen Plan und Ist; was übereinstimmt, wird gesammelt zur Feststellung vorgeschlagen. Plan, Präsenz und gemeldete Stunden abgeglichen; die Freigabe wird vorgeschlagen, wenn alles übereinstimmt."),
   abwesenheiten: m("Planung", "Abwesenheit", "Zu jedem Antrag: betroffene Schichten und Stunden, Abdeckung, Optionen.", { simulator: SIM_PLAN, faden: ["schicht"] }),
   urlaubverw: m("Planung", "Abwesenheit", "Zu jedem Antrag: betroffene Schichten und Stunden, Abdeckung, Optionen.", { simulator: SIM_PLAN, faden: ["schicht"] }),
   antr: m("Planung", "Anträge", "Tausch: Qualifikation, Einweisung und Wirkung vor der Entscheidung. Vorschuss: nur der Weg zum richtigen Profil, nie die Rechnung.", { faden: ["schicht"] }),

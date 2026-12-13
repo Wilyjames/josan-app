@@ -30,7 +30,7 @@ export function tagKurz(iso) {
 }
 const SCHWERE_TEXT = Object.freeze({ rot: "dringend", orange: "wichtig", info: "Hinweis" });
 /** fix 5 (Audit A, point 7) : une phrase du chapitre 6 dont le comportement n'est pas codé n'est pas un fait. */
-export const GEPLANT_TITEL = "Geplant: der Zwilling tut das auf diesem Schirm noch nicht.";
+const GEPLANT_TITEL = "Geplant: der Zwilling tut das auf diesem Schirm noch nicht.";
 
 const CSS = `
 .zmb{--zmb-r:14px;display:flex;flex-direction:column;gap:10px;margin:0 0 16px;padding:12px 16px;border:1px solid var(--linie-weich);border-radius:var(--zmb-r);background:linear-gradient(120deg,color-mix(in oklab,var(--akzent) 6%,var(--flaeche)),var(--flaeche) 55%);box-shadow:0 1px 2px color-mix(in srgb,var(--tinte) 5%,transparent),0 4px 16px color-mix(in srgb,var(--tinte) 4%,transparent);color:var(--tinte);min-width:0;box-sizing:border-box}
