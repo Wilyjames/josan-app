@@ -24,6 +24,10 @@ import { faelleLesen, stundenLesen, bedingungEinheit, sollZielePorten } from "..
 import { profilSollKarte, bedingungSollKarte, profilZielStand } from "../eineSeite/sollZieleRein.js";
 import { reglerZielZeile } from "../conceptReste/reglerZiele.js";
 import { profilSollAusGesamt } from "../leitstand/kette.js";
+import { TORE } from "../eineSeite/eineSeite.js";
+import { vi } from "vitest";
+const rpcSpion = vi.hoisted(() => ({ fn: null }));
+vi.mock("../../../supabase.js", () => ({ supabase: { rpc: (...a) => rpcSpion.fn(...a) } }));
 
 const J = (x) => JSON.stringify(x);
 const lies = (f) => fs.readFileSync(path.join(process.cwd(), f), "utf8");
@@ -181,5 +185,18 @@ describe("⑤ le Soll agit", () => {
     expect(ein.unterkunft).toMatchObject({ blockiert_soll_h: 5, gewicht: 0.333 });
     expect(ein.einsatzleiter.gewicht).toBe(0.667);
     expect(profilSollAusGesamt(kette, {}, bed)).toEqual(aus);   // sans lecture du Soll : d'hier
+  });
+});
+
+describe("⑥ console vide (demande Z1) : Verteilung éteinte → la lecture des Träger ne part pas", () => {
+  it("clé zwilling:katalog_verteilung_1213 éteinte : 55000 sans appel ; allumée : la porte est appelée", async () => {
+    const spion = vi.fn(async () => ({ data: { profile: [], konten: [] }, error: null }));
+    rpcSpion.fn = spion;
+    an({});
+    expect(await TORE.tLesen()).toEqual({ fehler: true, code: "55000" });
+    expect(spion).not.toHaveBeenCalled();
+    an({ "zwilling:katalog_verteilung_1213": "an" });
+    expect(await TORE.tLesen()).toEqual({ profile: [], konten: [] });
+    expect(spion).toHaveBeenCalledWith("zwilling_traeger_lesen", {});
   });
 });

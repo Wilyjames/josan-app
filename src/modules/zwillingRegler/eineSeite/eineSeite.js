@@ -10,6 +10,7 @@
 import { schalterAn } from "../../../data/backendFlag.js";
 import { traegerLesen, traegerSetzen } from "../traeger.js";
 import { vertretungSetzen } from "../laden.js";
+import { verteilungAn } from "../stand.js";
 
 export const EINE_SEITE_SCHALTER = "zwilling:regler_eine_seite_1213";
 export function eineSeiteAn() {
@@ -17,7 +18,9 @@ export function eineSeiteAn() {
 }
 
 /** Les portes réelles ; une scène sans réseau les remplace (eineSeiteToreSetzen), un banc les passe en props. */
-export const TORE = { tLesen: (...a) => traegerLesen(...a), tSetzen: (...a) => traegerSetzen(...a), vSetzen: (...a) => vertretungSetzen(...a) };
+// HF1 (13.12, demande Z1) : clé zwilling:katalog_verteilung_1213 éteinte → la porte répond 55000 ; aucun appel ne part (console
+// vide), la page montre le même « Die Träger konnten nicht gelesen werden » qu'avant.
+export const TORE = { tLesen: (...a) => (verteilungAn() ? traegerLesen(...a) : Promise.resolve({ fehler: true, code: "55000" })), tSetzen: (...a) => traegerSetzen(...a), vSetzen: (...a) => vertretungSetzen(...a) };
 export function eineSeiteToreSetzen(t = {}) { Object.assign(TORE, t); }
 
 const liste = (v) => (Array.isArray(v) ? v : []);
