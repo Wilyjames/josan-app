@@ -341,3 +341,18 @@ describe("Q10 ④ — MA « Anträge & Belege » : la tuile Krankmeldung", () =>
     expect(J).toContain("<b>Leistungs&shy;nachweis</b>");
   });
 });
+
+describe("Q10 ④ — Team › Anforderungen (clair) : puces de filtre et gris de la liste", () => {
+  const K = lies("src/modules/dispoteam/komm/kommRahmen.css");
+  it("les gris de la liste prennent --w1-leise (l'encre de la liste des chats), puce active / rouge / Frist urgente exclues", () => {
+    expect(K).toContain('#komm-maquette#komm-maquette#komm-maquette.teamapp :is(.dt-chip:not([aria-pressed="true"]),.dt-anf-text small:not([data-ton]),.dt-anf-frist:not(.u),.dt-anf-erledigt summary,.dt-anforderungen .dt-keine){color:var(--w1-leise)}');
+    expect(K).toContain("#komm-maquette.teamapp{--w1-leise:#5a6a74}");
+  });
+  it("--w1-leise tient 4,5:1 sur le fond de la liste (#f6f4ee) et sur la Frist (#f3f4f4)", () => {
+    expect(kontrast("#5a6a74", "#f6f4ee")).toBeGreaterThanOrEqual(AA);
+    expect(kontrast("#5a6a74", "#f3f4f4")).toBeGreaterThanOrEqual(AA);
+  });
+  it("TÉMOIN : --wa-meta (#667781) d'avant sur #f6f4ee reste sous 4,5:1", () => {
+    expect(kontrast("#667781", "#f6f4ee")).toBeLessThan(AA);
+  });
+});
