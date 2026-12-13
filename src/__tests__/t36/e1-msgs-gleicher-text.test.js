@@ -26,6 +26,8 @@ const RUECKBAU = [
   ['  const quittRef=useRef(null);useEffect(()=>{if(!sel)return;', '  useEffect(()=>{if(!sel)return;', null],
   // Z1 F5b (13.12, clé zwilling:modul_verhalten_1213) : le panneau du Zwilling posé dans la racine (AUS : rien rendu) — retiré avant l'empreinte.
   ['<MsgsZwillingPanel msgs={msgs} mitarbeiter={mas} weeks={data.weeks} sichtbar={vis} oeffnen={(id)=>{setSel(id);setMobV("thread");}}/>', '', "MsgsZwillingPanel"],
+  // Z1 F5b groupe « aufgaben » (13.12, même clé) : « Als Aufgabe anlegen » par anfrage ouverte, posé juste après — retiré avant l'empreinte.
+  ['<AnfrageAufgabenZwilling msgs={msgs} mitarbeiter={mas} weeks={data.weeks} sichtbar={vis} drole={drole} schreibRechte={brettRechte} toast={toast}/>', '', "AnfrageAufgabenZwilling"],
 ];
 const roh = analyse("MsgsView", MODUL);
 const a = (() => {
