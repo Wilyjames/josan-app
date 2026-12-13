@@ -29,6 +29,8 @@ Chaque ligne indique le fichier et la clé qui la réalisent, la preuve exécut�
 
 ## Liste d'allumage (après la pose de toutes les migrations du 13.12)
 
+**Version de référence pour la pose : `docs/z1-rapports/ALLUMAGE-FINAL-1213.md`** (34 rangs, `josan:voll_handeln_1213` en tête, présence vérifiée sur la candidate). La table ci-dessous est la liste de travail du tableau.
+
 Les clés sont rangées dans l'ordre de leurs dépendances. Les dépendances sont relevées dans les fiches `docs/schalter/*-1213.md` et dans le code (`schalter.js` de chaque lot).
 
 Chaque clé s'allume par `read_from["<clé>"] = "an"`. Elle s'éteint par « aus » ou en retirant la ligne, ce qui rend l'écran d'hier.
