@@ -116,10 +116,21 @@ describe("433820 · une photo de table en parts", () => {
   });
 
   it("③ sicherung_taeglich (cron) : photo en parts, le même jour ne double rien", async () => {
+    // ACTE N5 13.12.2026 (20261213500100, ordre de Z1) : la quotidienne ne prend plus event_log (le journal, cause de
+    //   l'arrêt du job). Avec N5, les parts de la quotidienne se prouvent sur une AUTRE table de saisie au-delà de la
+    //   borne (erinnerungen, remplie ici) et event_log est nommé dans sicherungen.ausgelassen ; sans N5 : comme avant.
+    const mitN5 = n((await q("select count(*) n from information_schema.columns where table_name = 'sicherungen' and column_name = 'ausgelassen'"))[0].n) === 1;
+    const tab = mitN5 ? "erinnerungen" : "event_log";
+    if (mitN5) for (let i = 0; i < 40; i++)
+      await q("insert into public.erinnerungen (typ, ref_tabelle, ref_id, naechste_am, stufe, eskalation_rolle) values ('dokument_ablauf', 'banc433820', gen_random_uuid(), now(), 1, 'teamleiter')");
     const r1 = (await q("select public.sicherung_taeglich('2026-11-15'::date) r"))[0].r;
     expect(r1.tabellen).toBeGreaterThan(0);
     const id = (await q("select id from public.sicherungen where source_key = 'taeglich|2026-11-15'"))[0].id;
-    expect((await q("select teile from public.sicherung_tabellen where sicherung_id = $1 and tabelle = 'event_log'", [id]))[0].teile).toBeGreaterThan(1);
+    expect((await q("select teile from public.sicherung_tabellen where sicherung_id = $1 and tabelle = $2", [id, tab]))[0].teile).toBeGreaterThan(1);
+    if (mitN5) {
+      expect((await q("select ausgelassen from public.sicherungen where id = $1", [id]))[0].ausgelassen).toEqual(["event_log"]);
+      expect(n((await q("select count(*) n from public.sicherung_tabellen where sicherung_id = $1 and tabelle = 'event_log'", [id]))[0].n)).toBe(0);
+    }
     const r2 = (await q("select public.sicherung_taeglich('2026-11-15'::date) r"))[0].r;
     expect(r2.uebersprungen).toBe("schon_vorhanden");
   });

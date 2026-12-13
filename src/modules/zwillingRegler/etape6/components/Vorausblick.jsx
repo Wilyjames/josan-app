@@ -48,7 +48,7 @@ const CSS = `
 .z6v .z6v-hinweis{margin:0;font-size:var(--fs-md);line-height:1.45;color:var(--tx-body)}
 .z6v .z6v-hinweis[data-ton=warn]{color:var(--st-warn)}
 .z6v .z6v-ruhe{display:flex;align-items:center;gap:10px;margin:0;font-size:var(--fs-lg);color:var(--tx-body)}
-.z6v .z6v-schaetz{display:inline-flex;align-items:center;margin-left:6px;padding:1px 7px;border-radius:999px;border:1px dashed var(--linie);font-size:var(--fs-3xs);font-weight:600;color:var(--tx-muted);white-space:nowrap}
+.z6v .z6v-schaetz{display:inline-flex;align-items:center;margin-left:6px;padding:1px 7px;border-radius:999px;border:1px dashed var(--linie);font-size:var(--fs-xs);font-weight:600;color:var(--tx-muted);white-space:nowrap}
 .z6v .z6v-ruhe i{flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:999px;background:var(--st-ok-fl);color:var(--st-ok);font-style:normal;font-size:var(--fs-md)}
 @media(max-width:640px){.z6v .z6v-kopf,.z6v .z6v-teil{padding-inline:16px}}
 `;
