@@ -112,7 +112,7 @@ export function ZeitbefundAbgleichPanel(p = {}) {
 }
 function ZeitbefundLeser(p) {
   const qc = useQuery({ queryKey: ["sonstige_antraege", "uebersicht"], queryFn: () => sonstigeAntraegeRepository.uebersicht(), enabled: p.checkins === undefined, staleTime: 60000 });
-  const ql = useQuery({ queryKey: ["zwilling", "verhalten", "ln"], queryFn: () => sGet("state:ln", {}), enabled: p.ln === undefined, staleTime: 60000 });
+  const ql = useQuery({ queryKey: ["ln", "zwilling-verhalten"], queryFn: () => sGet("state:ln", {}), enabled: p.ln === undefined, staleTime: 60000 });
   return <ZeitbefundInnen {...p} ciDaten={p.checkins !== undefined ? p.checkins : (qc.data && qc.data.checkins) || null} lnDaten={p.ln !== undefined ? p.ln : ql.data || null} />;
 }
 function ZeitbefundInnen({ zeilen = null, darf = false, refus = "", onFreigeben = null, ciDaten = null, lnDaten = null }) {

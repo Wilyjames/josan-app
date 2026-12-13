@@ -14,7 +14,7 @@ const rechne = (d) => erinnerungBefund(d);
 
 function Innen({ week, waState, go, conf2, jetzt }) {
   const ub = useUnbestaetigt(week, { waState });
-  const q = useQuery({ queryKey: ["zwilling", "verhalten", "conf2"], queryFn: () => sGet("state:conf2", {}), enabled: conf2 === undefined, staleTime: 60000 });
+  const q = useQuery({ queryKey: ["bestaetigung", "zwilling-verhalten", "conf2"], queryFn: () => sGet("state:conf2", {}), enabled: conf2 === undefined, staleTime: 60000 });
   const daten = conf2 !== undefined ? conf2 : q.data;
   return (
     <ZwillingBefund an rechne={rechne} bereit={daten !== undefined && !ub.laedt} anker="zwilling.wa-erinnerung" ueber="Zwilling · Erinnerung zum richtigen Zeitpunkt"

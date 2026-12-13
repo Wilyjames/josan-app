@@ -66,7 +66,7 @@ function Unterweisungen({ vw, mitarbeiter, weeks, heute }) {
 }
 
 function Urlaub({ vw, mitarbeiter, weeks, heute, antraege }) {
-  const q = useQuery({ queryKey: ["zwilling", "verhalten", "antraege"], queryFn: () => sGet("state:antraege", []), enabled: antraege === undefined, staleTime: 60000 });
+  const q = useQuery({ queryKey: ["antraege", "zwilling-verhalten"], queryFn: () => sGet("state:antraege", []), enabled: antraege === undefined, staleTime: 60000 });
   const liste = antraege !== undefined ? antraege : q.data;
   const daten = useMemo(() => (Array.isArray(liste) ? { antraege: liste, mitarbeiter, maFunktionen: vw.maFunktionen || {}, schichten: planEinsaetze(weeks), heute } : null), [liste, mitarbeiter, vw.maFunktionen, weeks, heute]);
   return <ZwillingBefund an rechne={urlaubBefund} daten={daten} ueber={ANSICHT.urlaubverw.ueber} anker={ANSICHT.urlaubverw.anker} bereit={!!daten} />;
