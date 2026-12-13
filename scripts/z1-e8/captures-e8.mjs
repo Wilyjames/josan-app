@@ -51,7 +51,7 @@ for (const modus of ["aus", "an"]) {
     // ② Netz-Cockpit (Tagesberichte Team › Abläufe)
     await s.oeffnen("tagesberichte_team");
     await s.ruhe(30000);
-    const ablauf = await s.page.evaluate(() => { const b = [...document.querySelectorAll("button, [role=tab], a, [data-reiter], [data-bereich]")].find((x) => (x.innerText || x.textContent || "").replace(/\s+/g, " ").trim() === "Abläufe"); if (b) b.click(); return !!b; });
+    const ablauf = await s.page.evaluate(() => { const b = document.querySelector('[data-reiter="ablauf"]') || [...document.querySelectorAll("button.zentrale-glied")].find((x) => (x.textContent || "").trim().startsWith("Abläufe")); if (b) b.click(); return !!b; });
     await s.ruhe(30000);
     await s.page.evaluate(() => { const b = document.querySelector('[data-cockpit-geste="experten"]'); if (b) b.click(); });   // l'Expertenansicht : Steuerung et Verbindungen y étaient
     await s.ruhe(30000);
