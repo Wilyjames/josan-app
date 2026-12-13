@@ -27,6 +27,14 @@ export function verteilungAn() {
   try { return schalterAn(VERTEILUNG_SCHALTER) === true; } catch { return false; }
 }
 
+/** Z1 · HF4 (13.12, contre-audit Mission Z1 l. 181-182) : clé zwilling:eine_verteilung_1213 — le navigateur LIT la règle de
+ *  distribution du serveur (zwilling_verteil_profile, livrée par zwilling_katalog_stand sous `meine`) au lieu de la refaire avec
+ *  le seul profil de session. AUS : `meine` n'est ni lu ni gardé — la règle d'hier, à l'octet. */
+export const EINE_VERTEILUNG_SCHALTER = "zwilling:eine_verteilung_1213";
+export function eineVerteilungAn() {
+  try { return schalterAn(EINE_VERTEILUNG_SCHALTER) === true; } catch { return false; }
+}
+
 /** Les profils d'une ligne, « cockpit » déplié, inconnus écartés, sans doublon, dans l'ordre de roles.js. */
 export function profileDerZeile(v) {
   const roh = Array.isArray(v) ? v.map((x) => String(x || "").trim()).filter((x) => BEKANNT.has(x)) : [];
@@ -53,7 +61,9 @@ export function verteilungStandSetzen(neu) {
     const vertreten = (Array.isArray(neu.vertreten) ? neu.vertreten : [])
       .filter((x) => x && BUERO_PROFILE.includes(x.profil) && BUERO_PROFILE.includes(x.durch) && x.profil !== x.durch)
       .map((x) => Object.freeze({ profil: x.profil, durch: x.durch }));
-    STAND = Object.freeze({ zeilen, vertreten: Object.freeze(vertreten), gelesenAm: neu.gelesenAm || null });
+    const meine = eineVerteilungAn() && Array.isArray(neu.meine)   // HF4 : la règle du serveur (Träger résolu) ; AUS : absent
+      ? Object.freeze(BUERO_PROFILE.filter((x) => neu.meine.includes(x))) : null;
+    STAND = Object.freeze({ zeilen, vertreten: Object.freeze(vertreten), gelesenAm: neu.gelesenAm || null, ...(meine ? { meine } : {}) });
   }
   VERSION += 1;
   HOERER.forEach((f) => { try { f(); } catch { /* un écouteur ne casse pas les autres */ } });
@@ -78,8 +88,11 @@ export function katalogProfileFuerRegel(regel, stand = STAND) {
 /** Les profils au nom desquels ce profil reçoit aujourd'hui : lui-même, puis ceux qu'il couvre en Vertretung. */
 export function empfangsProfile(profil, stand = STAND) {
   const p = String(profil || "");
-  const v = stand && Array.isArray(stand.vertreten) ? stand.vertreten.filter((x) => x.durch === p).map((x) => x.profil) : [];
-  return [p, ...v.filter((q) => q !== p)];
+  // HF4 (clé zwilling:eine_verteilung_1213) : si ce profil est l'un de MES profils de distribution selon le serveur
+  // (zwilling_verteil_profile), il reçoit au nom de tous ceux-là — la règle est lue, plus refaite. Sinon : la ligne d'hier.
+  const meine = stand && Array.isArray(stand.meine) && stand.meine.includes(p) ? stand.meine : [p];
+  const v = stand && Array.isArray(stand.vertreten) ? stand.vertreten.filter((x) => meine.includes(x.durch)).map((x) => x.profil) : [];
+  return [p, ...meine.filter((q) => q !== p), ...v.filter((q) => q !== p && !meine.includes(q))];
 }
 
 /** Le catalogue donne-t-il cette règle à ce profil (directement, ou par une Vertretung du jour) ? */

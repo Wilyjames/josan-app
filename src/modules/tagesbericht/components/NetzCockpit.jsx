@@ -42,10 +42,10 @@ import { funktionLastRepository } from "../zwillingFunktionRegler.js"; import { 
 import FunktionReglerKarte from "./FunktionReglerKarte.jsx"; import { funktionReglerHier } from "../zwillingFunktionRegler.js";   // M10-A8 (04.12) lot T7 « Funktion einstellen » (clé zwilling:funktion_regler_1204 AUS : jamais monté)
 import KetteFusionKarte from "./KetteFusionKarte.jsx"; import { ketteFusionHier } from "../zwillingKetteFusion.js";   // M10 (04.12) lot T12 zwilling-kette-fusion (clé zwilling:kette_fusion_1204 AUS : jamais monté)
 import EskalationVerantwortungKarte from "./EskalationVerantwortungKarte.jsx"; import { zwillingVerantwortungAn } from "../zwillingEskalationVerantwortung.js";   // M10-A13 (04.12) lot T17 (clé zwilling:eskalation_verantwortung_1204 AUS : jamais monté)
-import VerteilungKarte from "./VerteilungKarte.jsx"; import { verteilungHier } from "../zwillingVerteilung.js";   // M10-A4 (04.12) lot T16 zwilling-verteilung (clé AUS : jamais monté)
+import VerteilungKarte from "./VerteilungKarte.jsx"; import { verteilungHier, katalogErsetzt } from "../zwillingVerteilung.js";   // M10-A4 (04.12) lot T16 zwilling-verteilung (clé AUS : jamais monté)
 import ProfilVerteilungKarte from "./ProfilVerteilungKarte.jsx"; import { profilVerteilungHier } from "../profilVerteilung.js";   // M3-P3 (07.12) lot 3 profil « Profil-Verteilung (v2) » (clé netz:profil_verteilung_1207 AUS : jamais monté)
 import Stufe3VorschlagKarte from "./Stufe3VorschlagKarte.jsx"; import { stufe3VorschlagAn, stufe3VorschlagDarf } from "../stufe3Vorschlag.js";   // M10-A3 (04.12) lot T14 : « Alles auf Stufe 3 außer Lohn und Geld » (clé netz:stufe3_vorschlag_1204 AUS : jamais monté)
-import SignalKanalKarte from "./SignalKanalKarte.jsx"; import { signalKanalAn } from "../zwillingSignalKanal.js"; import { conceptResteAn as netzErledigtWahrAn } from "../../zwillingRegler/conceptReste/schalter.js"; import { NetzLeerWahr } from "../../zwillingRegler/conceptReste/EinZustand.jsx"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx"; /* N1 (13.12) : « Nicht gelesen » au lieu de « Alles erledigt » */ /* Z1 C-reste (13.12) : « Alles erledigt » seulement si vrai (zwilling:concept_reste_1213 ; AUS : hier) */   // M10-A14 (04.12) lot t6b Kanal und Ruhezeiten (clé netz:signal_kanal_1204 AUS : jamais monté)
+import { useSchlangeStand } from "../../zwillingRegler/q2/useSchlange.js"; import { cockpitAusSchlange } from "../../zwillingRegler/q2/schlangeSchirme.js"; /* Z1 Q2 ligne 144 (AUS : null) */ import SignalKanalKarte from "./SignalKanalKarte.jsx"; import { signalKanalAn } from "../zwillingSignalKanal.js"; import { conceptResteAn as netzErledigtWahrAn } from "../../zwillingRegler/conceptReste/schalter.js"; import { NetzLeerWahr } from "../../zwillingRegler/conceptReste/EinZustand.jsx"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx"; /* N1 (13.12) : « Nicht gelesen » au lieu de « Alles erledigt » */ /* Z1 C-reste (13.12) : « Alles erledigt » seulement si vrai (zwilling:concept_reste_1213 ; AUS : hier) */   // M10-A14 (04.12) lot t6b Kanal und Ruhezeiten (clé netz:signal_kanal_1204 AUS : jamais monté)
 
 // M10-V5 (04.12) porte visuelle — « Was wäre » COMPLET (clé zwilling:was_waere_komplett_1204 AN) : en-tête, boutons de scénario
 // (décision M10 65 : nouvelle empreinte AN explicite dans zwilling-was-waere-komplett-1204-aus ; AUS à l'octet), formulaire et résultat ; DEUX graisses
@@ -92,7 +92,7 @@ const S_BASIS = Object.freeze({
   h: { margin: 0, fontSize: "var(--t-kopf)", fontWeight: 800, color: "var(--tinte)", lineHeight: 1.25 },
   satz: { margin: 0, fontSize: "var(--fs-md)", fontWeight: 700, color: "var(--tinte)", lineHeight: 1.35 },
   text: { margin: 0, fontSize: "var(--fs-sm)", color: "var(--tinte)", lineHeight: 1.45 },
-  ic: { fontSize: "var(--fs-3xl)", lineHeight: 1, flex: "0 0 auto" },
+  ic: { fontSize: "1.5rem", lineHeight: 1, flex: "0 0 auto" },
   zeile: { display: "flex", gap: "var(--sp-3)", alignItems: "flex-start", minWidth: 0 },
   knoepfe: { display: "flex", flexWrap: "wrap", gap: "var(--sp-2)", minWidth: 0 },
   gross: { flex: "1 1 140px", minHeight: "52px", fontSize: "var(--fs-md)" },
@@ -184,9 +184,9 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
   }, [eindeutig, fuhrpark, drole]);
   const [expertenAuf, setExpertenAuf] = useState(false);   // HF4 : le contenu expert replié s'ouvre d'UN geste (expertenFalte seulement)
   const expertenZu = expertenFalte === true && !expertenAuf;
-  const sicht = useMemo(() => cockpitSicht({ laufend, modelle, funktionen, heute, ...(kontext ? { kontext } : {}),
+  const schlange = useSchlangeStand(daten); const sichtRoh = useMemo(() => cockpitSicht({ laufend, modelle, funktionen, heute, ...(kontext ? { kontext } : {}),
     vorschlaege: daten && daten.vorschlaege, leitung: daten && daten.leitung, echt: daten && daten.echt, versionen: daten && daten.versionen, automatik: daten && daten.automatik,
-    fehler: laufendFehler ? [...fehler, "laufend"] : fehler }), [laufend, modelle, funktionen, heute, daten, fehler, laufendFehler, kontext]);
+    fehler: laufendFehler ? [...fehler, "laufend"] : fehler }), [laufend, modelle, funktionen, heute, daten, fehler, laufendFehler, kontext]); const sicht = schlange ? cockpitAusSchlange(sichtRoh, schlange) : sichtRoh;   // Z1 Q2 ligne 144 : « Jetzt » des Abläufe lu dans la file unique (AUS : la vue d'hier)
   const zahlenSig = sicht && sicht.zahlen ? `${sicht.zahlen.erledigt}|${sicht.zahlen.warten}|${sicht.zahlen.probleme}` : "";
   useEffect(() => { if (typeof onZahlen === "function" && sicht && sicht.zahlen) onZahlen({ ...sicht.zahlen }); }, [onZahlen, zahlenSig]);   // eslint-disable-line react-hooks/exhaustive-deps -- HF4 : le contenu (zahlenSig)
 
@@ -496,10 +496,10 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
       {!expertenZu && entlastungHier(an, ich && ich.drole) ? <EntlastungKarte modelle={modelle} funktionen={funktionen} laufend={laufendFehler ? null : laufend} messung={messung} messungRepo={messungRepo} /> : null}{/* M10 (03.12) zwilling-qv2-entlastung : clé zwilling:qv2_entlastung_1203, droit de la Steuerung, rôle Leitung (AUS : rien) */}
       {!expertenZu && an.steuerung === true && rejeuReglageDarf(ich && ich.drole) && zwillingRejeuReglageAn() ? <NetzRegelTest modelle={modelle} funktionen={funktionen} /> : null}{/* M10 (03.12) lot R : clé zwilling:rejeu_reglage_1203, Leitung seule (AUS : rien) */}
       {!expertenZu && ketteFusionHier(an, ich && ich.drole) ? <KetteFusionKarte modelle={modelle} laufend={laufendFehler ? null : laufend} /> : null}{/* M10 (04.12) lot T12 : clé zwilling:kette_fusion_1204, droit de la Steuerung, rôle Leitung (AUS : rien) */}
-      {!expertenZu && an.steuerung === true && rejeuReglageDarf(ich && ich.drole) && zwillingRejeuReglageAn() && zwillingVerantwortungAn() ? <EskalationVerantwortungKarte modelle={modelle} funktionen={funktionen} /> : null}{/* M10-A13 (04.12) lot T17 : clés zwilling:eskalation_1204 + zwilling:eskalation_verantwortung_1204, Leitung seule (AUS : rien) */}
+      {!expertenZu && !katalogErsetzt() && an.steuerung === true && rejeuReglageDarf(ich && ich.drole) && zwillingRejeuReglageAn() && zwillingVerantwortungAn() ? <EskalationVerantwortungKarte modelle={modelle} funktionen={funktionen} /> : null}{/* M10-A13 (04.12) lot T17 : clés zwilling:eskalation_1204 + zwilling:eskalation_verantwortung_1204, Leitung seule (AUS : rien) */}
       {!expertenZu && verteilungHier(an, ich && ich.drole) ? <VerteilungKarte modelle={modelle} funktionen={funktionen} /> : null}{/* M10-A4 (04.12) lot T16 : clé zwilling:verteilung_1204, droit de la Steuerung, rôle Leitung (AUS : rien) */}
-      {!expertenZu && profilVerteilungHier(an, ich && ich.drole) ? <ProfilVerteilungKarte /> : null}{/* M3-P3 (07.12) lot 3 profil : clé netz:profil_verteilung_1207, droit de la Steuerung, rôle Leitung (AUS : rien) */}
-      {!expertenZu && an.steuerung === true && stufe3VorschlagDarf(ich && ich.drole) && stufe3VorschlagAn() ? <Stufe3VorschlagKarte modelle={modelle} /> : null}{/* M10-A3 (04.12) lot T14 : clé netz:stufe3_vorschlag_1204, Leitung seule (AUS : rien) */}
+      {!expertenZu && !katalogErsetzt() && profilVerteilungHier(an, ich && ich.drole) ? <ProfilVerteilungKarte /> : null}{/* M3-P3 (07.12) lot 3 profil : clé netz:profil_verteilung_1207, droit de la Steuerung, rôle Leitung (AUS : rien) */}
+      {!expertenZu && !katalogErsetzt() && an.steuerung === true && stufe3VorschlagDarf(ich && ich.drole) && stufe3VorschlagAn() ? <Stufe3VorschlagKarte modelle={modelle} /> : null}{/* M10-A3 (04.12) lot T14 : clé netz:stufe3_vorschlag_1204, Leitung seule (AUS : rien) */}
       {!expertenZu && an.steuerung === true && rejeuReglageDarf(ich && ich.drole) && signalKanalAn() ? <SignalKanalKarte /> : null}{/* M10-A14 (04.12) lot t6b : clé netz:signal_kanal_1204, Leitung seule (AUS : rien) */}
 
       {frage && frage.art === "pause" ? <Bestaetigen titel={tt(FRAGE.pause_titel)} text={tt(FRAGE.pause_text)} okLabel={tt(FRAGE.pause_ok)} gefahr={false} ic={netzIc("⏸️", li)}

@@ -329,3 +329,126 @@ Correspondance : Neuer Auftrag → `neue_baustelle` ; Baustellenende → `bauste
 | `7-ereignis-start-file.test.js` : corps d'hier à l'octet, inverse, additif, plage 6609xx–6619xx | 12 |
 | `7-ereignis-start-karte.test.jsx` : porte, mots, écran | 9 |
 | captures `a5-ereignis-start-*` (2560, 1920, 1440, 390 ; clair et sombre ; relues, 0 débordement) | 8 |
+
+### A5 suite — les écrans existants émettent leurs événements (SYNC Z1 13:45)
+
+Sous la même clé (`n3:q2_reste_1213`, et seulement si `zwilling:ein_zustand_1213` est allumée, comme la porte elle-même), quatre écrans existants émettent maintenant leur événement par le RPC existant `zwilling_ereignis_melden`. Un module commun, `src/modules/zwillingZustand/n3Emittenten1213.js`, le fait pour les quatre :
+
+| événement | geste qui l'émet | objet (référence hachée, jamais en clair) |
+|---|---|---|
+| neuer_auftrag | création d'un projet (`projekteRepository.anlegen`, après l'écriture ; le double clic qui rend le même projet n'émet rien) | l'id du projet |
+| baustellenende | « Archivieren » d'une Baustelle dans le panneau des Baustellen (la clôture de l'app ; « Zurückholen » n'émet rien) | le nom normalisé de la Baustelle |
+| aufnahme | « + Mitarbeiter » (`neuerMitarbeiterMitSpur`, l'unique porte de création de fiche ; le double clic n'émet rien) | l'id de la fiche |
+| nachweis_ablauf | chaque pièce de la Vorschau des Nachweise (Verwaltung), avec son échéance en `frist` | l'id du dossier (personne + pièce) |
+
+Ni nom, ni Kunde, ni Projekt-Nr, ni type de pièce, ni motif ne partent. Une seule émission par objet : le poste ne réémet pas, le serveur est idempotent sur l'id du fait, et le départ de l'Ablauf est tracé une fois. Un émetteur ne fait jamais échouer le geste : il n'est pas attendu et ne lève pas. Clé éteinte : rien n'est bâti, aucun appel. La Planänderung reste nommée et n'a pas d'Ablauf. App.jsx : 0 ligne. Dans les quatre fichiers touchés, l'import est ajouté en bas et l'appel sur une ligne existante : aucune ligne du haut ne bouge.
+
+Aucun écran ne change d'aspect (l'émission est silencieuse) ; ce qu'elle déclenche se voit dans la carte « Vom Ereignis gestartet » (captures `a5-ereignis-start-*`).
+
+| banc (UTC et Berlin) | tests |
+|---|---|
+| `8-emit-modul.test.js` : AUS, bâtisseurs, une fois par objet, panne | 6 |
+| `8-emit-neuer-auftrag.test.js` : création réelle d'un projet (magasin de démonstration) | 4 |
+| `8-emit-aufnahme.test.js` : création réelle d'une fiche | 4 |
+| `8-emit-baustellenende.test.jsx` : clic réel sur « Archivieren » du panneau | 4 |
+| `8-emit-nachweis.test.jsx` : le crochet de la Vorschau, et son appel dans l'écran | 3 |
+
+### Ligne 339, suite de t7 — la trace du Verlauf et une seule clé par objet (Z1 14:07)
+
+J'ai fusionné la branche `z1/rouge-t7-1213` dans la mienne (commit de fusion 6f4d371478, sans conflit). La seule correction a été d'ajouter la migration t7 `20261213627100` à la liste triée du banc `vertretung-pglite` (6caffd572e). Les bancs t7 et N3 passent en UTC et en Berlin (32 fichiers, 264 tests).
+
+**(1) La trace dans l'écran de l'objet — e325ceaf43.** L'écran du Zwilling d'un objet, c'est le fil (« Faden ») qu'un fait de la bande ouvre. Sous la clé `n3:q2_reste_1213`, le fil d'une Schicht montre en plus les gestes du Verlauf qui touchent cette Schicht : Einsatzsteuerung, Durchführung et Leistungsnachweise. Le lien est celui de t7, sans changement. Chaque ligne donne l'heure, le module et l'action en allemand. Elle ne donne jamais l'auteur, le détail ni le motif, et au plus 12 lignes sont montrées. Rien sur la paie, les absences, le Zeitbefund, un accident ou une maladie : ces domaines ne sont jamais lus, et un geste dont l'action en parle est écarté. Le fil d'une personne ou d'un projet ne change pas. Clé éteinte : aucune lecture, le fil d'hier à l'octet. Dans `BandReste.jsx`, trois lignes existantes sont complétées et aucune n'est ajoutée ; `App.jsx` : 0 ligne.
+
+**(2) Une seule clé par objet — 0277279288.** Les assistants hachent maintenant la même chaîne que le lien t7 :
+
+| assistant | hier | sous la clé |
+|---|---|---|
+| Besetzungsabgleich (Projektierung) | la clé nue `semaine\|bloc\|jour` | `schicht:semaine\|bloc\|jour` |
+| Ausfall (Schicht découverte) | `semaine\|jour\|b<bloc>:t<jour>:p<poste>` (un fait par poste) | `schicht:semaine\|bloc\|jour` (un fait par Schicht) |
+| fait TÜV du Kompass | `fahrzeug:<Kennzeichen>` | `fahrzeug-id:<id>` |
+| Panne (Störung) | l'id brut du véhicule | `fahrzeug-id:<id>`, haché |
+| Neuer Auftrag (mon émetteur) | `projekt\|<id>` | `projekt:<id>` |
+
+Limites, dites et non contournées :
+- Kraftstoff et Fahrgemeinschaft n'ont ni bloc ni jour dans leurs données, et gardent leur clé.
+- Les faits du Kompass qui ne portent qu'un sid de Schicht le gardent aussi ; le fil les rattache par le plan (sid → semaine/bloc/jour).
+- La Sperrpause garde sa référence (un sid).
+
+| banc / preuve (UTC et Berlin) | tests |
+|---|---|
+| `9-objekt-schluessel.test.js` : chaque assistant = la référence de `gesteZuObjekt` ; AUS = hier, à l'octet | 12 |
+| `9-objekt-verlauf.test.jsx` : la trace dans le fil, sans auteur ; jamais paie ni absence ; AUS = à l'octet ; personne et projet sans trace | 7 |
+| voisins (zwillingZustand, zwillingRegler, n3-q2, q5-t7 et les 68 fichiers qui importent les fichiers touchés) | 156 fichiers, 1 826 verts en Berlin ; en UTC, seul `banc-spielen` est rouge, parce qu'il exige le fuseau Berlin |
+| captures `339-verlauf-*` (2560, 1920, 1440, 390 ; clair et sombre ; relues ; 0 débordement, 0 nom, 0 geste d'absence) | 8 |
+
+Passe large après la fusion (arbeitsunfall, zwillingRegler, zwillingZustand, koordination, audit-l6, preuves-1111, parcours…, 371 fichiers) : deux rouges, `v3-f2-material-rueckgabe-server-pglite` et `p024-material-schicht-bilanz`. Les deux étaient déjà rouges avant la fusion (vérifié sur le parent `6f4d371478^1`), et je ne touche aucun de leurs fichiers.
+
+
+### Les deux rouges préexistants (Z1 14:43)
+
+| banc | cause | correction | sha |
+|---|---|---|---|
+| `v3-f2-material-rueckgabe-server-pglite` | Ma migration 200000 : sa garde exige `_mat_js_s` et `_mat_js_zahl` (de 194100), que ce monde retire exprès. Le monde ne tolère qu'une erreur « does not exist », et la garde lève un autre message. | Avec l'accord de Z1 (voie a), 200000 est ajoutée à la liste `ohne` du banc, comme 202220. Aucune assertion retirée, 200000 n'est pas touchée. | 555aefeb92 |
+| `p024-material-schicht-bilanz` | Ce n'est pas une migration. Le banc cherchait un `<select>` « Empfänger », remplacé par `JosanWahl` (audit-fix d630e07714). | Même geste que e4d26d7cca (p094) : clic sur `.jw-knopf`, puis 1re option active non vide. | cb1c0857dd |
+
+Les deux sont verts en UTC et en Berlin (2 fichiers, 25 tests).
+
+### Ligne 24 — le goulot commande, protégé en premier (Z1, priorité après 339)
+
+Le goulot du Soll que le Leitstand mesure déjà (HF2 #47) range aussi d'abord ce qui le sert, dans quatre écrans : l'Ablauf-Kontrolle (classique et premium), « Engpass je Träger » et « Vom Ereignis gestartet ». La puce « Engpass zuerst » le dit. C'est de l'affichage seul. Les maillons 1 et 6 (la paie) ne commandent rien, et un Ablauf d'absence ou de paie n'est jamais avancé. Clé éteinte ou pas de goulot : l'ordre d'hier. Banc `10-engpass-fuehrt` (10 tests) ; captures `24-engpass-*`. Sha : 65c1f92c42.
+
+### Garde transversale de HF2 et son témoin
+
+- Garde ① (accord de Z1) : mes quatre fonctions qui lisent le profil principal de l'appelant sont inscrites avec leur motif, et un témoin les vérifie. Sha : b4fc1b66c6.
+- Le témoin est durci (audit t6 15:03). Pour chaque test du profil principal, il exige que ce soit bien l'appelant (`auth.uid()` ou `ich uuid := auth.uid()`), sans lecture glissée entre les deux ; des corps synthétiques prouvent qu'il refuse les faux. Sha : 02853b8306.
+
+### g6-inverse-gardes rouge (Z1 15:22)
+
+Il était vert sur la candidate c3f1920597 et rouge chez moi. Trois causes : mes migrations 200000 et 661000 jouées sans leurs aides dans le monde « SANS » ; 610000 (HF2, arrivée après la candidate) qui redéfinit `zwilling_ablauf_kontrolle` après 120000 ; et 034200 absente de la liste. Correction dans le banc seulement : ces migrations entrent dans la liste de pose, avec leur motif. La liste BLEIBEN nomme les fonctions que les inverses n'effacent pas (les six de 120000, plus `zwilling_hp_hauptprofil` de 610000), et chacune est comparée à l'octet. Aucune assertion retirée ; 5/5 en UTC et à Berlin. Sha : 16e2384f7e.
+
+### Ligne 160 — abandonnée
+
+N1 fait déjà l'escalade Netz et le Relais dans `20261213696200_n1_eskalation_katalog.sql` (branche `z1/n1-reseau-1213`). Rien n'est commité ; le numéro 20261213730900 est rendu à Z1.
+
+### Lignes 19 et 94 — une Krankmeldung démarre la chaîne de remplacement, sans motif
+
+- **Avant**, une Krankmeldung ne prévenait personne tant qu'aucun poste n'ouvrait le Wochenplan.
+- **Maintenant (clé `n3:q2_reste_1213`)**, un déclencheur serveur suit chaque écriture de `state:antraege` (migration `20261213731400_n3_krank_ausfall.sql`). Il réagit à une Krankmeldung dès sa création ou son accord, et à un Urlaub ou un « abwesend » à leur accord seulement, comme le pont du poste. Ainsi le fait ne trahit pas le type d'absence.
+- **Pour chaque Schicht découverte**, d'aujourd'hui à la fin de l'absence et hors Schicht stornée, il écrit un seul fait « ausfall ». Ce fait :
+  - porte le même id que celui du poste (clé t7 hachée, hachage vérifié contre `kurzHash`) ;
+  - a pour titre « Schicht ohne Besetzung · date » ;
+  - a pour seul contenu « Ausfall · fehlt von–bis ».
+- **Puis la chaîne existante démarre** : `n3_ereignis_start` pose « starten abwesenheit_ersatz ». Le niveau est 0 : le moteur classe l'absence côté paie, donc la Leitung dit Ja, il ne démarre jamais seul.
+- **Rien ne sort** : ni type, ni motif, ni nom, ni maId. Le mot « krank » n'est écrit dans aucune ligne : ni la file, ni la trace, ni la file du Netz. `rechte:gesundheit_lesen_katalog_1122` reste éteinte, et la garde 42501 sur « krankmeldung » est intacte.
+- **Hors de la paie** : `AbwesenheitenView.jsx` et lohn* ne sont pas touchés ; aucune table de paie n'est lue.
+- **Aucune panne ne bloque l'écriture** de l'absence.
+- **Clé éteinte** : la fonction rend à sa première ligne, sans rien lire.
+- **L'inverse** refuse sous la clé AN. Sinon il rend le déclencheur muet et n'efface rien.
+- **Limite dite** : une Krankmeldung « eingereicht » part avant son accord, alors qu'un Urlaub attend le sien (c'est la demande de Z1). L'heure du fait peut donc laisser deviner une Krankmeldung, mais rien dans le contenu ne la nomme.
+- **Banc** `12-krank-ausfall-pglite` (14 tests). Il vérifie :
+  - Krankmeldung ⇒ un Ausfall sans motif ;
+  - une seule fois, même après accord ou réécriture ;
+  - le comportement de l'Urlaub ;
+  - les 18 comptes : rien de « krank », ni nom ni maId lisible ;
+  - la garde 42501 ;
+  - les droits ;
+  - les pannes ;
+  - clé AUS ⇒ rien ;
+  - l'inverse.
+- **Registre des déclencheurs de `app_state`** (`c-eventlog-stand` ⑤) : 129 → 130, le mien est vérifié par son nom. La liste de vertretung-pglite est complétée.
+Sha : 0daa9b9efd.
+
+**Captures des lignes 19/94** (demande de Z1, clé AN) : `captures-n3-q2-1213/19-ausfall-*`, à 390, 1440, 1920 et 2560 px, en clair et en sombre, plus une capture clé AUS ; toutes relues.
+- **Scène** `n3-krank-ausfall`. Ses trois faits sont ceux que 731400 a écrits dans PGlite et que `zwilling_fakten_lesen` a rendus à l'Einsatzleitung. On y voit deux écrans :
+  - Bestätigungen, avec le panneau de F5b (les remplaçants) ;
+  - la file de l'Einsatzleitung, avec trois cartes « Schicht ohne Besetzung · date » et la ligne « Ausfall · fehlt 15.12.2026–18.12.2026 ».
+- **Aucun motif visible** : la Krankmeldung de la scène porte le motif inventé « Grippe (erfunden) », et ni lui ni « krank » n'apparaissent.
+- **Contrôles du script**, aux 9 vues : pas de défilement horizontal, ni `<select>`, ni champ date, ni texte technique, ni erreur console.
+- **Clé AUS** : la file est vide de ces faits.
+- **Où les captures ont été prises** : F5b n'est pas dans cette branche. Elles l'ont été dans un arbre temporaire de `z1/zwilling-fusion-1213`, avec la scène copiée telle quelle. Sur cette branche, la scène dit que le panneau F5b est absent au lieu de l'inventer.
+- **Défaut de la file trouvé à la relecture**, déjà là avant pour tout fait d'événement du serveur : l'écran écrivait « blitz » (le nom de l'icône) et « Verantwortlich null ». C'est corrigé sur deux lignes existantes d'Entscheidungsfeld (« ⚡ », « noch niemand ») ; 15 bancs d'Entscheidungsfeld sont verts.
+- **Deux rouges déjà présents sur le HEAD poussé**, sans lien avec ce geste et non touchés :
+  - `ma-chat-sprache-ui` (AudioAufnahme) ;
+  - `k1676-aktionen` (le code de Verlauf `zwilling_profil_traeger` de HF2, sans libellé).
+
+Sha : 4711b5269b.

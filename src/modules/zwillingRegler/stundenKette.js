@@ -22,6 +22,8 @@ import { schalterAn } from "../../data/backendFlag.js";
 import { weekEinsaetze, geplanteSchicht } from "../../lib/woche.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
 import { istKeinName } from "../../lib/dispo/wocheErsetzenPlan.js";
+import { q1KonzeptAn, SYSTEM_REGELN } from "./q1Konzept/q1Konzept.js";   // Q1 #42
+import { bedingungVorlauf } from "./leitstand/fristenWirken.js";   // HF1 ligne 12
 
 export const STUNDENKETTE_SCHALTER = "zwilling:stundenkette_1213";
 export const stundenKetteAn = () => { try { return schalterAn(STUNDENKETTE_SCHALTER) === true; } catch { return false; } };
@@ -111,7 +113,7 @@ export function ketteSumme(jeProjekt = {}) {
 //  ② LA FRAÎCHEUR : chaque valeur montre son âge ; trop vieille, elle se dit « veraltet ».
 // ------------------------------------------------------------
 export const FRISCH_STUNDEN = 24;
-export function frische(stand, jetzt = new Date(), grenzeStunden = FRISCH_STUNDEN) {
+export function frische(stand, jetzt = new Date(), grenzeStunden = q1FristWirkt("veraltet", "messung", FRISCH_STUNDEN, { einheit: "stunden" })) {   // Q1 #66 : AUS, 24 h
   const t = stand ? Date.parse(stand) : NaN;
   const j = jetzt instanceof Date ? jetzt.getTime() : Date.parse(jetzt);
   if (!Number.isFinite(t) || !Number.isFinite(j)) return { stufe: "unbekannt", minuten: null };
@@ -255,16 +257,50 @@ export function wochenMessen(weeks = [], opt = {}) {
  * @param einsaetze  wocheMessen(...).einsaetze
  * @returns [{ key, label, profil, faelle, stunden:number|null, einheit }]  — `stunden` null : condition de gestion.
  */
+// ------------------------------------------------------------
+//  HF1 (13.12, lignes C #35 #36 #37 #41 — clé fix:stundenkette_wahrheit_1213) : UN SEUL LECTEUR « ce fait bloque cette
+//  Schicht », pour la vue d'hier (bedingungenMessen) et la Kette der Stunde (bedingungenWahr).
+//   · comme hier : la `sid`, ou chantier + jour (+ personne) ;
+//   · clé AN : les Schichten que le fait NOMME (`betroffen` : sid, ou jour + chantier/personne) — un Nachweis qui expire
+//     bloque TOUTES les Schichten qu'il touche, plus seulement la première ; un permis, celles où la personne conduit ;
+//   · clé AN : une personne « nicht planbar » sans jour ni Schicht bloque ses Schichten planifiées de la fenêtre ;
+//   · clé AN : Kraftstoff se convertit en heures dès que le fait nomme sa Schicht (hier : toujours en Fälle).
+//  Clé éteinte : exactement la règle d'hier.
+// ------------------------------------------------------------
+const WAHRHEIT = "fix:stundenkette_wahrheit_1213";
+const wahrAn = () => { try { return schalterAn(WAHRHEIT) === true; } catch { return false; } };
+const PERSON_REGELN = new Set(["ma_nicht_planbar"]);
+const tagVon = (t) => String(t == null ? "" : t).slice(0, 10);
+/** La condition se compte-t-elle en heures ? (clé AN : Kraftstoff aussi) */
+export function bedingungInStunden(b, an = wahrAn()) { return !!(b && (b.stunden || (an && b.key === "kraftstoff"))); }
+/** Le fait `f` bloque-t-il la Schicht `x` (une entrée de wocheMessen : { sid, baustelle, iso, e }) ? */
+export function faktTrifft(f, x, an = wahrAn()) {
+  if (!f || !x) return false;
+  if (f.sid && x.sid === String(f.sid)) return !an || !txt(f.person) || txt(x.e && x.e.name) === txt(f.person);   // clé AN : un fait nominatif, sa personne seule
+  if (!f.sid && f.baustelle && f.tag && x.baustelle === txt(f.baustelle) && x.iso === tagVon(f.tag) && (!f.person || txt(x.e && x.e.name) === txt(f.person))) return true;
+  if (!an) return false;
+  const nennt = Array.isArray(f.betroffen) ? f.betroffen.filter((z) => z && typeof z === "object") : [];
+  for (const z of nennt) {
+    const wer = txt(z.name || z.person || f.person);   // la Schicht (sid) porte tout le trupp : un fait nominatif ne bloque que SA personne
+    if (z.sid) { if (x.sid === String(z.sid) && (!wer || txt(x.e && x.e.name) === wer)) return true; continue; }
+    if (z.tag && x.iso === tagVon(z.tag) && (!z.baustelle || x.baustelle === txt(z.baustelle)) && (wer ? txt(x.e && x.e.name) === wer : !!z.baustelle)) return true;
+  }
+  return PERSON_REGELN.has(f.regel) && !!txt(f.person) && !f.sid && !f.tag && !f.baustelle && !nennt.length && txt(x.e && x.e.name) === txt(f.person);
+}
+
 export function bedingungenMessen(faelle = [], einsaetze = []) {
   const geplant = einsaetze.filter((x) => x.geplant);
-  return BEDINGUNGEN.map((b) => {
+  const q1 = q1KonzeptAn();   // Q1 #42 (zwilling:q1_konzept_1213) : System = « konto_fehlt », en heures bloquées ; AUS : rien
+  const an = wahrAn();   // HF1 lignes C : le lecteur commun (betroffen, personne, Kraftstoff) ; AUS : la règle d'hier
+  return BEDINGUNGEN.map((b0) => {
+    const b = q1 && b0.key === "system" ? { ...b0, regeln: SYSTEM_REGELN, stunden: true } : b0;
     // correctif 13.12 (audit A) : une condition sans règle (System) n'est pas mesurée — « nicht gemessen », jamais « in Ordnung »
     if (!b.regeln.length) return { key: b.key, label: b.label, profil: b.profil, faelle: null, stunden: null, einheit: null, gemessen: false };
     const eigene = (faelle || []).filter((f) => f && b.regeln.includes(f.regel) && !f.nichtGemessen);
     let stunden = 0, verbunden = 0;
     const gezaehlt = new Set();
     for (const f of eigene) {
-      const treffer = geplant.filter((x) => (f.sid && x.sid === String(f.sid))
+      const treffer = an ? geplant.filter((x) => faktTrifft(f, x, true)) : geplant.filter((x) => (f.sid && x.sid === String(f.sid))
         || (!f.sid && f.baustelle && f.tag && x.baustelle === f.baustelle && x.iso === String(f.tag).slice(0, 10)
           && (!f.person || txt(x.e.name) === txt(f.person))));
       if (treffer.length) verbunden += 1;
@@ -272,7 +308,7 @@ export function bedingungenMessen(faelle = [], einsaetze = []) {
     }
     const faelleZahl = eigene.reduce((s, f) => s + (Number(f.anzahl) || 1), 0);
     return { key: b.key, label: b.label, profil: b.profil, faelle: faelleZahl,
-      stunden: b.stunden && verbunden ? R1(stunden) : null, einheit: b.stunden && verbunden ? "h" : "Fälle" };
+      stunden: bedingungInStunden(b, an) && verbunden ? R1(stunden) : null, einheit: bedingungInStunden(b, an) && verbunden ? "h" : "Fälle" };
   });
 }
 
@@ -282,7 +318,8 @@ export function bedingungenMessen(faelle = [], einsaetze = []) {
 export const BEDINGUNG_TAGE = 28;
 export function bedingungsEinsaetze(weeks = [], heute = "", opt = {}) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(String(heute || ""))) return [];
-  const bis = new Date(`${heute}T12:00:00Z`); bis.setUTCDate(bis.getUTCDate() + BEDINGUNG_TAGE);
+  const bis = new Date(`${heute}T12:00:00Z`); bis.setUTCDate(bis.getUTCDate() + bedingungVorlauf());   // HF1 ligne 12 : la Frist « bedingung_vorlauf » (clé AUS : 28 = BEDINGUNG_TAGE)
   const ende = bis.toISOString().slice(0, 10);
   return wochenMessen(weeks, { ...opt, bis: ende }).einsaetze.filter((x) => x.iso >= heute && x.iso <= ende);
 }
+import { q1FristWirkt } from "./leitstand/fristenWirken.js";   // Z1 HF2 Q1 ② (zwilling:q1_konzept_1213) — import en bas

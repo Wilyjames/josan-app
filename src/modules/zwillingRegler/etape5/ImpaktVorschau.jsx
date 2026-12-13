@@ -18,8 +18,8 @@ import { entscheidungenFuerOhneVeroeffentlichung } from "../../../lib/entscheidu
 import { lektionKurz } from "../../../lib/smart/erfahrungSaetze.js";
 import { useErfahrungLageQuellen } from "../../erfahrung/hooks.js";
 import { raccord7An } from "../raccord7/schalter.js";
-import { R7_GESTEN, schichtBesetzungImpakt, urlaubImpakt, einsaetzeImZeitraum } from "../raccord7/stimme.js";
-import { premiumUeberallAn } from "../premium/schalter.js"; import ImpaktPremium from "../premium/ImpaktPremium.jsx";   // Z1 D1 (13.12)   // Z1 raccordement 7 (13.12) : deux formulaires d'App.jsx, clé zwilling:raccord_7_1213 (AUS : rien)
+import { R7_GESTEN, schichtBesetzungImpakt, urlaubImpakt, einsaetzeImZeitraum } from "../raccord7/stimme.js"; import { q2An } from "../q2/schalter.js"; import AbwesenheitErsatz from "../q2/AbwesenheitErsatz.jsx"; import { zellenImZeitraum } from "../q2/abwesenheitErsatz.js";   // Z1 Q2 ligne 93 (AUS : rien)
+import { premiumUeberallAn } from "../premium/schalter.js"; import ImpaktPremium from "../premium/ImpaktPremium.jsx"; import { impaktMehr, impaktMehrAn, IMPAKT_MEHR_GESTEN } from "../impaktMehr/impaktMehr.js";   // Z1 D1 (13.12)   // Z1 raccordement 7 (13.12) : deux formulaires d'App.jsx, clé zwilling:raccord_7_1213 (AUS : rien)
 import { q2ImpaktAn, folgenPruefen, folgenZeilen, FOLGE_ART, FOLGE_WORT, FOLGE_TITEL } from "../q2rest/impaktFolgen.js"; import { useImpaktFolgen } from "../q2rest/impaktFolgenLesen.js";   // N3 Q2 6.P1 (13.12) : lit, Einweisung, matériel — clé n3:q2_reste_1213 (AUS : rien lu, rien rendu)
 
 const CSS = `
@@ -171,19 +171,19 @@ function MitErfahrung({ i }) {
  *           an?: boolean, welt?: object, profil?: string, lektionen?: Array }} p
  * `an`, `welt`, `profil`, `lektionen` : bancs et scènes ; sinon la clé, le stand déposé par la bande et l'Erfahrung.
  */
-export default function ImpaktVorschau({ geste = "", f = null, antrag = null, lage = null, einsaetze = null, an = undefined, welt = undefined, profil = undefined, lektionen = undefined, schicht = null, weeks = null, q2an = undefined, folgenDaten = undefined } = {}) {   // N3 Q2 6.P1 : `q2an`, `folgenDaten` — bancs et scènes
-  const ein = an === undefined ? (R7_GESTEN.includes(geste) ? raccord7An() : modulBandAn()) : !!an;   // R7 : « schicht_besetzung » et « urlaub » suivent leur propre clé
+export default function ImpaktVorschau({ geste = "", f = null, antrag = null, lage = null, einsaetze = null, an = undefined, welt = undefined, profil = undefined, lektionen = undefined, schicht = null, weeks = null, daten = null, q2an = undefined, folgenDaten = undefined } = {}) {   // N3 Q2 6.P1 : `q2an`, `folgenDaten` — bancs et scènes ; J2 : `daten`
+  const ein = an === undefined ? (IMPAKT_MEHR_GESTEN.includes(geste) ? impaktMehrAn() : R7_GESTEN.includes(geste) ? raccord7An() : modulBandAn()) : !!an;   // J2 (tableau C l. 201) : trois formulaires de plus, clé zwilling:impakt_mehr_1213   // R7 : « schicht_besetzung » et « urlaub » suivent leur propre clé
   const stand = useZwillingStand();
   const w = welt !== undefined ? welt : (stand && stand.welt) || null;
   const p = profil !== undefined ? profil : (stand && stand.profil) || "";
   // L'empreinte de ce qui compte : un tableau recréé à chaque rendu par l'hôte ne relance pas le calcul.
   const sig = JSON.stringify([geste, f, antrag, lage && lage.zuSenden, lage && Array.isArray(lage.einsaetze) ? lage.einsaetze.length : null,
-    Array.isArray(einsaetze) ? einsaetze.map((e) => e && [e.id, e.sid, e.von, e.bis, e.uhrzeit, e.baustelle, e.status]) : null, schicht]);
+    Array.isArray(einsaetze) ? einsaetze.map((e) => e && [e.id, e.sid, e.von, e.bis, e.uhrzeit, e.baustelle, e.status]) : null, schicht, daten]);
   const i = useMemo(() => {
     if (!ein) return null;
     let faelle = [];
     try { faelle = w && p ? entscheidungenFuerOhneVeroeffentlichung(p, w) : []; } catch { faelle = []; }
-    if (geste === "freigabe") return freigabeImpakt({ f, faelle });
+    if (IMPAKT_MEHR_GESTEN.includes(geste)) return impaktMehr(geste, daten || {}, faelle); if (geste === "freigabe") return freigabeImpakt({ f, faelle });
     if (geste === "tausch") return tauschImpakt({ antrag, welt: w, faelle });
     if (geste === "plan_senden") return planSendenImpakt({ lage, welt: w, faelle });
     if (geste === "bestaetigung") return bestaetigungImpakt({ einsaetze, welt: w, faelle });
@@ -196,5 +196,5 @@ export default function ImpaktVorschau({ geste = "", f = null, antrag = null, la
   const folgen = useImpaktFolgen({ geste, antrag, lage, einsaetze }, q2, folgenDaten);
   const iq = folgen ? { ...i, folgen } : i;
   if (!iq) return null;
-  return lektionen !== undefined ? <Karte i={iq} lektionen={lektionen} /> : <MitErfahrung i={iq} />;
+  return <>{lektionen !== undefined ? <Karte i={iq} lektionen={lektionen} /> : <MitErfahrung i={iq} />}{geste === "urlaub" && iq.schichten > 0 && q2An() ? <AbwesenheitErsatz zellen={zellenImZeitraum(weeks, { name: antrag && antrag.name, von: antrag && antrag.von, bis: antrag && (antrag.bis || antrag.von) })} /> : null}</>;   // Z1 Q2 ligne 93 : la couverture (AUS : la carte d'hier seule)
 }

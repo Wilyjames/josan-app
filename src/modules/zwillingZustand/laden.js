@@ -5,8 +5,9 @@
 //  Les assistants et les événements publient par assistentMelden / ereignisMelden (refus rendus, jamais levés).
 // ============================================================
 import { useEffect, useSyncExternalStore } from "react";
+import { zwillingEchtzeit } from "./echtzeit.js";   // HF1 ligne 11
 import { zustandAn, zustandSetzen, zustandAbonnieren, zustandVersion, zustandTorSetzen, GESCHUETZT } from "./zustand.js";
-import { ausfallBrueckeLaden } from "./ausfall.js";   // aucun effet au chargement : le pont ne se pose que dans useZwillingZustand, clé AN
+import { ausfallBrueckeLaden } from "./ausfall.js"; import { q2An } from "../zwillingRegler/q2/schalter.js";   // aucun effet au chargement : le pont ne se pose que dans useZwillingZustand, clé AN
 
 export const LESEN_MS = 2 * 60 * 1000;
 
@@ -73,15 +74,16 @@ export function useZwillingZustand() {
   const an = zustandAn();
   useEffect(() => {
     if (!an) return undefined;
-    zustandTorSetzen(echtesRpc);
+    zustandTorSetzen(q2An() ? async (n, a) => { const r = await echtesRpc(n, a); if (n === "zwilling_fakten_melden") zustandNeuLesen(); return r; } : echtesRpc);   // Z1 Q2 ligne 140 : la file vient du serveur seul — relue dès la publication (AUS : la porte d'hier)
     let aus = false;
     const lies = () => { if (!aus) zustandNeuLesen(); };
     lies();
     const t = setInterval(lies, LESEN_MS);
     const sicht = () => { if (typeof document !== "undefined" && document.visibilityState === "visible") lies(); };
     if (typeof document !== "undefined") document.addEventListener("visibilitychange", sicht);
+    const echt = zwillingEchtzeit(lies, { an: zustandAn });   // HF1 ligne 11 : le signal du serveur → relecture aussitôt (les minuteries restent le filet)
     Promise.resolve().then(() => ausfallBrueckeLaden()).catch(() => { /* la file reste lisible sans le pont */ });   // rouge-t3 : import statique (un morceau de 1,5 Ko de plus dépassait MAX_ASSETS 140 de public/sw.js, le build échouait)   // correctif 13.12 : l'Ausfall sans motif
-    return () => { aus = true; clearInterval(t); zustandTorSetzen(null); if (typeof document !== "undefined") document.removeEventListener("visibilitychange", sicht); };
+    return () => { aus = true; clearInterval(t); echt(); zustandTorSetzen(null); if (typeof document !== "undefined") document.removeEventListener("visibilitychange", sicht); };
   }, [an]);
   return useSyncExternalStore(zustandAbonnieren, zustandVersion, zustandVersion);
 }

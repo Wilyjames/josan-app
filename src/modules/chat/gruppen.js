@@ -116,6 +116,9 @@ const server = {
   nachrichtInfo: (id) => rpc("team_gruppe_nachricht_info", { p_nachricht: id }),   // KOMM-12 ⑤b (migration 20261109112100) : « vu par », l'auteur seul   // KOMM-12 ③ (Proprietaire) : quitter un groupe — le serveur garde l'historique (ausgetreten_am)
   bestaetigen: (id) => geteiltSchreiben(["team", "nachweise"], () => rpc("team_gruppe_bestaetigen", { p_nachricht: id })),   // LOT M (11.11) : la seule écriture des Nachweise (20261108203200) — elle oublie la liste gardée, avant et après
   nachweise: () => geteiltLesen(["team", "nachweise"], () => rpc("team_gruppen_meine_nachweise", {}), { frischMs: LESE_FRISCH_MS }),   // LOT M : le retour sur le Profil ne relit pas (30 s ; oubli : bestaetigen, cloche, compte)
+  // Z1 F5b (13.12, tableau C l. 104, 20261213730800) : pour le bureau (schreiben.plan), je Mitarbeiter-ID le nombre de Lesebestätigungen
+  // d'Unterweisung encore ouvertes — [{ mitarbeiter_id, offen }], rien d'autre (ni texte, ni groupe). Refus / panne : l'erreur monte.
+  unterweisungOffenBuero: () => rpc("team_unterweisung_offen_buero", {}),
 };
 
 // ------------------------------------------------------------
@@ -242,6 +245,8 @@ const demo = {
       return { nachricht_id: b.nachricht, gruppe: g.name || "", text: String(n.text || "").slice(0, 300), gesendet: n.am, bestaetigt: b.am };
     });
   },
+  /** Démonstration : aucune lecture du bureau (null = « nicht gemessen »), jamais un compte inventé. */
+  async unterweisungOffenBuero() { return null; },
 };
 /** Pour les bancs : repart du magasin de démonstration initial. */
 export const _demoZuruecksetzen = () => { demoStand = null; };

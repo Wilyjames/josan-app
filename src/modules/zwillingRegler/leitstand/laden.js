@@ -11,9 +11,11 @@
 // ============================================================
 import { useEffect, useState } from "react";
 import { leitstandAn, fristenWirkenAn } from "./schalter.js";
+import { q1KonzeptAn } from "../q1Konzept/q1Konzept.js";   // Q1 #42
 import { messungAn } from "../messung/schalter.js";   // MESURE (13.12) : clé zwilling:messung_alles_1213
 import { montagVon, montageZwischen, tagFuerMontag, sollLesen } from "../stundenKetteLaden.js";
 import { wochenZeile, ketteVoll } from "./kette.js";
+import { wahrheitAn, nurAbschlussStatus } from "../kettePremium/wahrheit.js"; import { bedingungVorlauf } from "./fristenWirken.js";   // ligne 12
 
 async function echtesRpc(name, args) {
   const { supabase } = await import("../../../supabase.js");
@@ -72,7 +74,7 @@ const plus = (iso, n) => { const d = new Date(`${iso}T12:00:00Z`); d.setUTCDate(
 
 async function wochenLesen3(heute) {
   const mo = montagVon(heute);
-  return wochenLesenZwischen(plus(mo, -7), plus(mo, 7));
+  return wochenLesenZwischen(plus(mo, -7), plus(mo, wahrheitAn() ? Math.max(7, bedingungVorlauf()) : 7));   // ligne 12 (HF1) : sous la clé, le plan lu couvre le Vorlauf des conditions
 }
 /** Les semaines du plan dont le lundi est entre `von` et `bis` (inclus). wochenLesen3 = ±1 semaine ; Q6 15.6 : la spanne du curseur. */
 async function wochenLesenZwischen(von, bis) {
@@ -93,6 +95,26 @@ export function nurFreigabeStatus(ist) {
   for (const [k, v] of Object.entries(ist)) if (v && typeof v === "object") out[k] = { st: v.st != null ? String(v.st) : (v.abgleich != null ? String(v.abgleich) : "") };
   return out;
 }
+/** L'Ist-Zeit relevée ou non, par case — un simple témoin, aucune heure n'est gardée (fix:stundenkette_wahrheit_1213). */
+export function nurIstErfasst(ist) {
+  if (!ist || typeof ist !== "object") return null;
+  const out = {};
+  for (const [k, v] of Object.entries(ist)) if (v && typeof v === "object" && String(v.von || "").trim() && String(v.bis || "").trim()) out[k] = { von: "erfasst", bis: "erfasst" };
+  return out;
+}
+/**
+ * Revue d'intégration 13.12 (fix:stundenkette_wahrheit_1213) : les magasins du constat, lus EXPLICITEMENT (sGetStand) —
+ * une lecture tombée = null (« nicht gemessen »), jamais un zéro. Le Leitstand mesurait Durchgeführt depuis le marqueur
+ * global du plan, posé à {} au démarrage même quand la lecture tombe : 0 h affichées pour une semaine non saisie.
+ */
+export async function wahrLesenLeitstand({ stand = null, mitIst = true } = {}) {
+  const lies = stand || (await import("../../../lib/storage.js")).sGetStand;
+  const eins = async (k) => { try { const r = await lies(k, null); return r && !r.gefallen && r.wert && typeof r.wert === "object" ? r.wert : null; } catch { return null; } };
+  const [durch, ist, anwesen, abschluss] = await Promise.all([eins("state:durchfuehrung"), mitIst ? eins("state:ist") : Promise.resolve(null), eins("state:anwesen"),
+    mitIst ? eins("state:monatsabschluss") : Promise.resolve(null)]);   // ligne 31 : la clôture du mois, statut seul (comme la Kette der Stunde)
+  return { durch, ist: nurIstErfasst(ist), anwesen, abschluss: nurAbschlussStatus(abschluss) };
+}
+
 /** Les Vorschuss-Anträge sans montant. */
 export const ohneBetrag = (antraege) => (Array.isArray(antraege) ? antraege.map((a) => (a ? { id: a.id, typ: a.typ, status: a.status, createdAt: a.createdAt, deletedAt: a.deletedAt } : a)) : null);
 
@@ -141,7 +163,7 @@ export async function f2bQuellenLesen(profil, { weeks = null, lv = null, sGet, r
  * Tout ce que lit le Leitstand complet. `porten`, `lesen` : bancs et scène.
  * → { weeks, lnState, istState, projekte, lvMeldungen, soll, historie, fristen, quellen, stand }
  */
-export async function leitstandLesen(heute, { porten = leitstandPorten(), profil = null, messungLeser = null } = {}) {
+export async function leitstandLesen(heute, { porten = leitstandPorten(), profil = null, standLeser = null, messungLeser = null } = {}) {
   const { sGet } = await import("../../../lib/storage.js");
   const sicher = (p) => p.catch(() => null);
   const leitung = profil == null || profil === "chefin" || profil === "master";
@@ -160,6 +182,26 @@ export async function leitstandLesen(heute, { porten = leitstandPorten(), profil
     q6An() && porten.ersatzOffen ? sicher(porten.ersatzOffen()) : Promise.resolve(null),   // Q6 16.3 (AUS : rien n'est lu)
     q6An() && porten.vorausblickFakten ? sicher(porten.vorausblickFakten()) : Promise.resolve(null),   // Q6 16.6 (AUS : rien n'est lu)
   ]);
+  const wahr = wahrheitAn() ? await wahrLesenLeitstand({ stand: standLeser, mitIst: leitung }) : null;
+  // Q1 #42 (zwilling:q1_konzept_1213) : qui est actif sans compte dans l'app (push_erreichbarkeit, plan.select) — les CLÉS seules
+  let kontoFehltMa;
+  if (leitung && q1KonzeptAn()) {
+    const e = await sicher((async () => { const { erreichbarkeitLesen } = await import("../../notifications/erreichbarkeit.js"); return erreichbarkeitLesen(); })());
+    kontoFehltMa = e && Array.isArray(e.ohne_konto) ? e.ohne_konto.map((x) => String((x && x.ma) || "")).filter(Boolean) : null;
+  }
+  // Q1 #56 (zwilling:q1_konzept_1213) : le Versandtermin des LN (ln_mail_einstellungen : projet, actif, Zeitplan) — rang 2 du
+  // Soll du maillon 5. Lu seulement si le versand automatique existe (ln:mail_ms_1203) ; refusé ou absent : null.
+  let lnVersand;
+  if (q1KonzeptAn()) {
+    lnVersand = await sicher((async () => {
+      const { lnMailAn } = await import("../../projekte/lnVersand/lnVersandDaten.js");
+      if (!lnMailAn()) return null;
+      const { supabase } = await import("../../../supabase.js");
+      const { data, error } = await supabase.from("ln_mail_einstellungen").select("projekt_key,aktiv,plan");
+      return error || !Array.isArray(data) ? null : data.map((x) => ({ projekt_key: String(x.projekt_key), aktiv: x.aktiv === true, plan: x.plan && typeof x.plan === "object" ? x.plan : {} }));
+    })());
+    if (lnVersand === undefined) lnVersand = null;
+  }
   // MESURE (13.12, clé zwilling:messung_alles_1213) : AUS → rien lu, et l'objet rendu reste celui d'hier (pas de champ).
   const mitMessung = messungAn();
   const messung = mitMessung
@@ -177,11 +219,14 @@ export async function leitstandLesen(heute, { porten = leitstandPorten(), profil
     weeks: Array.isArray(weeks) ? weeks : null,
     lnState: lnState && typeof lnState === "object" ? lnState : null,
     istState: nurFreigabeStatus(ist),
+    wahr,
     projekte: lv && Array.isArray(lv.projekte) ? lv.projekte : [],
     lvMeldungen,
     soll: soll && !soll.fehler ? soll : null,
     historie: hist && !hist.fehler ? hist : null,
     fristen: fr && !fr.fehler && Array.isArray(fr.fristen) ? fr.fristen : null,
+    ...(kontoFehltMa !== undefined ? { kontoFehltMa } : {}),   // Q1 #42 : clé AN seulement (AUS : la forme d'hier)
+    ...(lnVersand !== undefined ? { lnVersand } : {}),         // Q1 #56 : clé AN seulement
     quellen: {
       ziele: koord && Array.isArray(koord.ziele) ? koord.ziele : undefined,
       befunde: bef && Array.isArray(bef.befunde) ? bef.befunde : undefined,
@@ -204,9 +249,24 @@ export async function vorwocheSichern(daten, heute, { porten = leitstandPorten()
   const { dayDate, isoDay } = await import("../../../lib/dates.js");
   const w = daten.weeks.filter((x) => { const m = x && x.monday ? dayDate(x.monday, 0) : null; return m && isoDay(m) === vor; });
   if (!w.length) return null;
-  const v = ketteVoll(w, { lnState: daten.lnState, istState: daten.istState, projekte: daten.projekte, bis: plus(vor, 6), stand: daten.stand });
+  const v = ketteVoll(w, { lnState: daten.lnState, istState: daten.istState, projekte: daten.projekte, bis: plus(vor, 6), stand: daten.stand, wahr: daten.wahr || null });
   if (!v.gemessen.has(1)) return null;
   return porten.historieSchreiben(vor, wochenZeile(vor, v.kette).glieder);
+}
+
+/** Q11 (13.12.2026) — UNE lecture en vol par (jour, profil). La Lage monte le Leitstand ET ProfilZieleVoll : chacun
+ *  appelait leitstandLesen (Wochenplan ×3 semaines, Soll, historique…) et vorwocheSichern, soit tout en double et
+ *  l'écriture de l'historique deux fois (mesuré, scène q11 : 4 lectures doublées à chaque ouverture de la Lage).
+ *  Le second appelant reçoit la MÊME promesse tant que la première n'est pas revenue — même résultat, une seule
+ *  lecture. Revenue, elle est oubliée : l'ouverture suivante relit. Un geste `neu()`, des portes ou un lecteur
+ *  donnés relisent toujours eux-mêmes. Banc : src/__tests__/q11-perf-1213/leitstand-eine-lesung.test.jsx */
+const LAUFEND = new Map();
+export function geteilteLesung(schluessel, f) {
+  const p = LAUFEND.get(schluessel);
+  if (p) return p;
+  const q = Promise.resolve().then(f).finally(() => { if (LAUFEND.get(schluessel) === q) LAUFEND.delete(schluessel); });
+  LAUFEND.set(schluessel, q);
+  return q;
 }
 
 /** Lot F2B — la prévision de la semaine SUIVANTE (maillons 1-3, plan en prévision), écrite une fois avant la semaine. */
@@ -238,9 +298,13 @@ export function useLeitstandDaten(heute, { lesen: eigen = null, profil = null, p
     let lebt = true;
     (async () => {
       const P = porten || leitstandPorten();
-      const r = lesen ? await lesen() : await leitstandLesen(heute, { porten: P, profil });
-      if (!lesen && (profil === "chefin" || profil === "master")) { try { await vorwocheSichern(r, heute, { porten: P }); } catch { /* l'historique attend la prochaine ouverture */ } }
-      if (!lesen && (profil === "chefin" || profil === "master")) { try { await prognoseSichern(r, heute, { porten: P }); } catch { /* la prévision attend la prochaine ouverture */ } }   // lot F2B
+      const lauf = async () => {
+        const r = await leitstandLesen(heute, { porten: P, profil });
+        if (profil === "chefin" || profil === "master") { try { await vorwocheSichern(r, heute, { porten: P }); } catch { /* l'historique attend la prochaine ouverture */ } }
+        if (profil === "chefin" || profil === "master") { try { await prognoseSichern(r, heute, { porten: P }); } catch { /* la prévision attend la prochaine ouverture */ } }   // lot F2B
+        return r;
+      };
+      const r = lesen ? await lesen() : (porten || n > 0 ? await lauf() : await geteilteLesung(`${heute}|${profil}`, lauf));
       if (lebt) setD(r);
     })();
     return () => { lebt = false; };

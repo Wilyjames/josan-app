@@ -686,7 +686,7 @@
     "anker": [
      "pm-aushang-suivi"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:386 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.aendern : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › ✎ Ändern »"
+    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:391 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.aendern : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › ✎ Ändern »"
    },
    "funktion": [
     "BE|projektmanager|pm-aushang-suivi",
@@ -833,7 +833,7 @@
     "anker": [
      "pm-aushang-suivi"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:386 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.aendern : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › ✎ Ändern »"
+    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:391 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.aendern : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › ✎ Ändern »"
    },
    "funktion": [
     "BE|projektmanager|pm-aushang-suivi",
@@ -918,7 +918,7 @@
     "anker": [
      "pm-aushang-suivi"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:386 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.aendern : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › ✎ Ändern »"
+    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:391 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.aendern : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › ✎ Ändern »"
    },
    "funktion": [
     "BE|projektmanager|pm-aushang-suivi",
@@ -1023,7 +1023,7 @@
     "anker": [
      "pm-aushang-suivi"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:386 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.aendern : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › ✎ Ändern »"
+    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:391 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.aendern : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › ✎ Ändern »"
    },
    "funktion": [
     "BE|projektmanager|pm-aushang-suivi",
@@ -1176,7 +1176,7 @@
     "anker": [
      "pm-aushang-veroeffentlichen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:295 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.erstellen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › Veröffentlichen »"
+    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:299 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.erstellen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › Veröffentlichen »"
    },
    "funktion": [
     "BE|projektmanager|pm-aushang-veroeffentlichen",
@@ -1254,7 +1254,7 @@
     "anker": [
      "pm-aushang-veroeffentlichen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:295 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.erstellen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › Veröffentlichen »"
+    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:299 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.erstellen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › Veröffentlichen »"
    },
    "funktion": [
     "BE|projektmanager|pm-aushang-veroeffentlichen",
@@ -1364,7 +1364,7 @@
     "anker": [
      "pm-aushang-veroeffentlichen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:295 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.erstellen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › Veröffentlichen »"
+    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:299 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.erstellen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › Veröffentlichen »"
    },
    "funktion": [
     "BE|projektmanager|pm-aushang-veroeffentlichen",
@@ -3058,7 +3058,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "répéter la même réponse réécrit la même clé schichten[schichtKey] de l'entrée tag_nom : une seule entrée par Schicht, seul l'horodatage ts change",
-     "quelle": "src/modules/bestaetigung/repository.js:195"
+     "quelle": "src/modules/bestaetigung/repository.js:196"
     },
     {
      "porte": "bestaetigungRepository.antwort",
@@ -3068,7 +3068,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "schicht_bestaetigt",
-     "quelle": "src/modules/bestaetigung/repository.js:211"
+     "quelle": "src/modules/bestaetigung/repository.js:212"
     },
     {
      "porte": "bestaetigungRepository.antwort",
@@ -3497,7 +3497,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "répéter la confirmation réécrit les mêmes clés schichten[schichtKey] et l'union gedeckt.schluessel reste sans doublon : une seule entrée par Schicht",
-     "quelle": "src/modules/bestaetigung/repository.js:245"
+     "quelle": "src/modules/bestaetigung/repository.js:246"
     },
     {
      "porte": "bestaetigungRepository.wocheBestaetigen",
@@ -3507,7 +3507,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "woche_bestaetigt",
-     "quelle": "src/modules/bestaetigung/repository.js:230"
+     "quelle": "src/modules/bestaetigung/repository.js:231"
     },
     {
      "porte": "bestaetigungRepository.wocheBestaetigen",
@@ -3738,7 +3738,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:conf2",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/bestaetigung/repository.js:270"
+      "clefQuelle": "src/modules/bestaetigung/repository.js:271"
      },
      {
       "was": "état final",
@@ -3775,7 +3775,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:conf2",
-      "clefQuelle": "src/modules/bestaetigung/repository.js:270"
+      "clefQuelle": "src/modules/bestaetigung/repository.js:271"
      },
      "endzustand": "l'entrée conf2 de Mitarbeiter 5 porte les trois Schichten bestätigt (b5:t3, b5:t5 et b17:t4) : la seconde écriture, rejouée sur l'état frais, ajoute la sienne, rien de perdu"
     }
@@ -3894,7 +3894,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "seul le vert bascule et un fall offen (tag|nom|schichtKey) n'est pas recréé : rejouée, la porte n'écrit rien",
-     "quelle": "src/modules/bestaetigung/repository.js:833"
+     "quelle": "src/modules/bestaetigung/repository.js:834"
     },
     {
      "porte": "rueckRepository.abwesenheitAbgleichen",
@@ -3904,7 +3904,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "abwesenheit_abgeglichen",
-     "quelle": "src/modules/bestaetigung/repository.js:850"
+     "quelle": "src/modules/bestaetigung/repository.js:851"
     },
     {
      "porte": "rueckRepository.abwesenheitAbgleichen",
@@ -7858,7 +7858,7 @@
     "anker": [
      "master-demo-globale-on"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1111 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche global.globalDemoAktivieren : ansicht « diagnose », chemin « Diagnose › MASTER-SCHALTER › Demo einschalten »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1112 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche global.globalDemoAktivieren : ansicht « diagnose », chemin « Diagnose › MASTER-SCHALTER › Demo einschalten »"
    },
    "funktion": [
     "BE|master|master-demo-globale-on"
@@ -7926,7 +7926,7 @@
     "anker": [
      "master-demo-globale-on"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1111 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche global.globalDemoAktivieren : ansicht « diagnose », chemin « Diagnose › MASTER-SCHALTER › Demo einschalten »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1112 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche global.globalDemoAktivieren : ansicht « diagnose », chemin « Diagnose › MASTER-SCHALTER › Demo einschalten »"
    },
    "funktion": [
     "BE|master|master-demo-globale-on"
@@ -8026,7 +8026,7 @@
     "anker": [
      "master-demo-globale-on"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1111 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche global.globalDemoAktivieren : ansicht « diagnose », chemin « Diagnose › MASTER-SCHALTER › Demo einschalten »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1112 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche global.globalDemoAktivieren : ansicht « diagnose », chemin « Diagnose › MASTER-SCHALTER › Demo einschalten »"
    },
    "funktion": [
     "BE|master|master-demo-globale-on"
@@ -8174,7 +8174,7 @@
     "anker": [
      "master-demo-globale-off"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1111 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche global.globalDemoDeaktivieren : ansicht « diagnose », chemin « Diagnose › MASTER-SCHALTER › Demo AUSSCHALTEN »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1112 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche global.globalDemoDeaktivieren : ansicht « diagnose », chemin « Diagnose › MASTER-SCHALTER › Demo AUSSCHALTEN »"
    },
    "funktion": [
     "BE|master|master-demo-globale-off"
@@ -8250,7 +8250,7 @@
     "anker": [
      "master-demo-globale-off"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1111 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche global.globalDemoDeaktivieren : ansicht « diagnose », chemin « Diagnose › MASTER-SCHALTER › Demo AUSSCHALTEN »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1112 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche global.globalDemoDeaktivieren : ansicht « diagnose », chemin « Diagnose › MASTER-SCHALTER › Demo AUSSCHALTEN »"
    },
    "funktion": [
     "BE|master|master-demo-globale-off"
@@ -8350,7 +8350,7 @@
     "anker": [
      "master-demo-globale-off"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1111 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche global.globalDemoDeaktivieren : ansicht « diagnose », chemin « Diagnose › MASTER-SCHALTER › Demo AUSSCHALTEN »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1112 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche global.globalDemoDeaktivieren : ansicht « diagnose », chemin « Diagnose › MASTER-SCHALTER › Demo AUSSCHALTEN »"
    },
    "funktion": [
     "BE|master|master-demo-globale-off"
@@ -40856,7 +40856,7 @@
     "anker": [
      "pm-aushang-suivi"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:386 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.aendern : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › ✎ Ändern »"
+    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:391 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.aendern : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › ✎ Ändern »"
    },
    "funktion": [
     "BE|projektmanager|pm-aushang-suivi",
@@ -40940,7 +40940,7 @@
     "anker": [
      "pm-aushang-veroeffentlichen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:295 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.erstellen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › Veröffentlichen »"
+    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:299 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.erstellen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › Veröffentlichen »"
    },
    "funktion": [
     "BE|projektmanager|pm-aushang-veroeffentlichen",
@@ -41023,7 +41023,7 @@
     "anker": [
      "pm-aushang-suivi"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:386 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.loeschen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › ✕ Löschen »"
+    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:391 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.loeschen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › ✕ Löschen »"
    },
    "funktion": [
     "BE|projektmanager|pm-aushang-suivi",
@@ -42372,7 +42372,7 @@
     "anker": [
      "master-demo-globale-on"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1111 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche global.globalDemoAktivieren : ansicht « diagnose », chemin « Diagnose › MASTER-SCHALTER › Demo einschalten »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1112 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche global.globalDemoAktivieren : ansicht « diagnose », chemin « Diagnose › MASTER-SCHALTER › Demo einschalten »"
    },
    "funktion": [
     "BE|master|master-demo-globale-on"
@@ -42453,7 +42453,7 @@
     "anker": [
      "master-demo-globale-off"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1111 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche global.globalDemoDeaktivieren : ansicht « diagnose », chemin « Diagnose › MASTER-SCHALTER › Demo AUSSCHALTEN »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1112 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche global.globalDemoDeaktivieren : ansicht « diagnose », chemin « Diagnose › MASTER-SCHALTER › Demo AUSSCHALTEN »"
    },
    "funktion": [
     "BE|master|master-demo-globale-off"
@@ -43079,7 +43079,7 @@
     "anker": [
      "pm-aushang-suivi"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:386 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.loeschen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › ✕ Löschen »"
+    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:391 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.loeschen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › ✕ Löschen »"
    },
    "funktion": [
     "BE|projektmanager|pm-aushang-suivi",
@@ -43229,7 +43229,7 @@
     "anker": [
      "pm-aushang-suivi"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:386 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.loeschen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › ✕ Löschen »"
+    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:391 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.loeschen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › ✕ Löschen »"
    },
    "funktion": [
     "BE|projektmanager|pm-aushang-suivi",
@@ -43310,7 +43310,7 @@
     "anker": [
      "pm-aushang-suivi"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:386 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.loeschen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › ✕ Löschen »"
+    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:391 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.loeschen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › ✕ Löschen »"
    },
    "funktion": [
     "BE|projektmanager|pm-aushang-suivi",
@@ -43415,7 +43415,7 @@
     "anker": [
      "pm-aushang-suivi"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:386 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.loeschen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › ✕ Löschen »"
+    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:391 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.loeschen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › ✕ Löschen »"
    },
    "funktion": [
     "BE|projektmanager|pm-aushang-suivi",
@@ -45101,7 +45101,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur une rangée déjà effacée, la porte relit conf2, ne change rien (geaendert vide) et rend les compteurs à zéro sans écrire ni tracer",
-     "quelle": "src/modules/bestaetigung/repository.js:553"
+     "quelle": "src/modules/bestaetigung/repository.js:554"
     },
     {
      "porte": "bestaetigungRepository.zeileEntfernt",
@@ -45111,7 +45111,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "bestaetigungen_verschoben",
-     "quelle": "src/modules/bestaetigung/repository.js:453"
+     "quelle": "src/modules/bestaetigung/repository.js:454"
     },
     {
      "porte": "bestaetigungRepository.zeileEntfernt",
@@ -45257,7 +45257,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, la porte relit conf2, ne trouve plus la clé et rend sans écrire ; aucune seconde ligne de Verlauf",
-     "quelle": "src/modules/bestaetigung/repository.js:402"
+     "quelle": "src/modules/bestaetigung/repository.js:403"
     },
     {
      "porte": "bestaetigungRepository.zuruecknehmen",
@@ -45267,7 +45267,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "bestaetigung_zurueckgenommen",
-     "quelle": "src/modules/bestaetigung/repository.js:413"
+     "quelle": "src/modules/bestaetigung/repository.js:414"
     },
     {
      "porte": "bestaetigungRepository.zuruecknehmen",
@@ -70863,7 +70863,7 @@
     "anker": [
      "pm-aushang-suivi"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:386 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.aendern : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › ✎ Ändern »"
+    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:391 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.aendern : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › ✎ Ändern »"
    },
    "funktion": [
     "BE|projektmanager|pm-aushang-suivi",
@@ -70950,7 +70950,7 @@
     "anker": [
      "pm-aushang-veroeffentlichen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:295 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.erstellen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › Veröffentlichen »"
+    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:299 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.erstellen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › Veröffentlichen »"
    },
    "funktion": [
     "BE|projektmanager|pm-aushang-veroeffentlichen",
@@ -72081,7 +72081,7 @@
     "anker": [
      "master-demo-globale-off"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1111 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche global.globalDemoDeaktivieren : ansicht « diagnose », chemin « Diagnose › MASTER-SCHALTER › Demo AUSSCHALTEN »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1112 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche global.globalDemoDeaktivieren : ansicht « diagnose », chemin « Diagnose › MASTER-SCHALTER › Demo AUSSCHALTEN »"
    },
    "funktion": [
     "BE|master|master-demo-globale-off"
@@ -76002,7 +76002,7 @@
     "anker": [
      "master-demo-globale-on"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1111 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche global.globalDemoAktivieren : ansicht « diagnose », chemin « Diagnose › MASTER-SCHALTER › Demo einschalten »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1112 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche global.globalDemoAktivieren : ansicht « diagnose », chemin « Diagnose › MASTER-SCHALTER › Demo einschalten »"
    },
    "funktion": [
     "BE|master|master-demo-globale-on"

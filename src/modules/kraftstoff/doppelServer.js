@@ -10,7 +10,7 @@
 //  `befund` de la même forme que einreichDoppel, ou null.
 //  TOLÉRANT : serveur sans la fonction (inverse posé, migration pas encore là),
 //  refus, réseau — null ; l'envoi réel reste jugé par le garde serveur.
-//  Banc : src/__tests__/n1-reseau-1213/n1-tankbeleg-doppel-23514-pglite.test.js.
+//  Banc : src/__tests__/n1-reseau-1213/reseau-n1-tankbeleg-doppel-23514-pglite.test.js.
 // ============================================================
 import { DOPPEL_SPERR_GRUND, DOPPEL_SPERR_RANG } from "./doppelbeleg.js";
 

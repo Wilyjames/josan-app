@@ -40,7 +40,7 @@ export default function ProfilZieleVollPremium({ drole, r, meta, geh, gesten = n
         {kette ? <ZpKette glieder={kette} label={tt("Kette der Stunde — dein Glied")} legende={`${tt("Dein Glied")}: ${tt(gliedText(r))}`} /> : null}
         <ZpChips label={tt("Dein Platz im Regelkreis")}>
           {!kette ? <ZpChip ton="akzent">{tt(gliedText(r))}</ZpChip> : null}
-          {gew ? <ZpChip ton="akzent" data-anker="zwilling.regelkreis.gewicht">{tt("Gewicht im Gesamtziel")}: {Math.round(gew.gewicht * 100)} %</ZpChip> : null}
+          {gew ? <ZpChip ton="akzent" data-anker="zwilling.regelkreis.gewicht">{tt("Gewicht im Gesamtziel")}: {Math.round(gew.gewicht * 100)} %{gew.geschaetzt ? ` (${tt("geschätzt")})` : ""}</ZpChip> : null}
           {gew && gew.soll_h > 0 ? <ZpChip>{tt("Soll aus dem Gesamtziel")}: {zpStunden(gew.soll_h)} h</ZpChip> : null}
         </ZpChips>
         {erst ? (

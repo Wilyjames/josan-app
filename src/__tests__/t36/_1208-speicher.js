@@ -12,6 +12,10 @@ export const MODB1208_SPEICHER_TEXT = [
     alt: "    const ns={};let fehler=null;\n    try{for(const id of lnFreigabeDateien(lnState,list.map(x=>x.k)).entfernen)await dateiEntfernen(id);   /* doku-d123 D-1 : un binaire partagé (perf-0311) par un autre LN reste */\n      for(const x of list)ns[x.k]={...x.rec,fileId:null,freigegeben:true,freiTs:new Date().toISOString()};}catch(e){fehler=e;}", anzahl: 1 },
 { neu: "import { C } from \"../../styles.js\"; import { klartextBreit } from \"../../lib/klartextBreit.js\";   /* M3 11.12 : B07 message brut → texte clair (fehler:klartext_breit), même ligne pour ne pas décaler le fichier */",
     alt: "import { C } from \"../../styles.js\";", anzahl: 1 },   // M3 11.12 : import du texte clair, posé sur la ligne de styles.js
+  // Z1 F5b (13.12, clé zwilling:modul_verhalten_1213) : le panneau du Zwilling (AUS : rien rendu) et son import, posés sur
+  // deux lignes existantes — ramenés à la forme d'avant, comme les correctifs ci-dessus ; la fixture n'est pas régénérée.
+  { neu: " import { SpeicherZwillingPanel } from \"../zwillingRegler/verhalten/GedaechtnisZwilling.jsx\";", alt: "", anzahl: 1 },
+  { neu: "<SpeicherZwillingPanel lnState={lnState}/>", alt: "", anzahl: 1 },
   { neu: "    let nicht=0;try{Object.keys(localStorage).forEach(k=>{if(!wirdVomCacheGeleert(k))return;try{localStorage.removeItem(k);}catch{nicht++;}});}catch{nicht=-1;}   /* N4 (13.12, app-B BAS) : un échec se DIT — on ne recharge pas en annonçant « vidé » */\n    if(nicht!==0){toast(nicht>0?`${nicht} ${tt(nicht===1?\"Eintrag konnte nicht gelöscht werden — die Seite wurde nicht neu geladen.\":\"Einträge konnten nicht gelöscht werden — die Seite wurde nicht neu geladen.\")}`:tt(\"Der App-Cache ist nicht zugänglich — nichts gelöscht, die Seite wurde nicht neu geladen.\"),\"err\");return;}location.reload();};",
     alt: "    try{Object.keys(localStorage).forEach(k=>{if(wirdVomCacheGeleert(k))localStorage.removeItem(k);});}catch{}\n    location.reload();};", anzahl: 1 },   // N4 13.12 (audit app-B BAS) : le vidage du cache compte et dit ses échecs, même nombre de lignes
 ];

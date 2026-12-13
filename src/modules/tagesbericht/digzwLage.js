@@ -7,6 +7,9 @@ const zahl = (n) => (n === null || n === undefined ? null : Number(n).toLocaleSt
 const prozent = (q) => (q === null || q === undefined || Number.isNaN(Number(q)) ? null : `${Math.round(Number(q) * 100)} %`);
 const stunden = (h) => (h === null || h === undefined ? null : `${Number(h).toLocaleString("de-DE", { maximumFractionDigits: 1 })} h`);
 const wort = (n, eins, viele) => (n === 1 ? eins : viele);
+/** Revue d'intégration 13.12 : un total SANS aucun Soll-Tag ni jour saisi (personne n'a de Tagesbericht dans la période)
+ *  ne mesure rien — « nicht gemessen », jamais « 0 offene Tage · 0 h · Lückenlos / Alles erfasst ». */
+export const gesamtGemessen = (g) => (g && (Number(g.soll) > 0 || Number(g.erfasst) > 0) ? g : null);
 
 /** Le geste « aller à » : défile jusqu'à l'élément et lui donne le focus (un bouton, un champ). Rend true s'il existe. */
 export function zuAnker(selektor) {
@@ -29,7 +32,7 @@ export function uebersichtLage(d, gesten = {}) {
   const fehlen = n - ab;
   const gesehen = d.gesehen instanceof Set ? d.gesehen : new Set();
   const ungelesen = liste.filter((x) => x && x.abgegeben && !gesehen.has(x.profil_id));
-  const g = d.gesamt || null;
+  const g = gesamtGemessen(d.gesamt || null);
   const offen = g ? Number(g.offen) || 0 : null;
   const ung = d.ungedeckt || null;
   const ton = ung && ung.heute > 0 ? "rot" : (fehlen > 0 || (offen || 0) > 0) ? "orange" : (n || g) ? "ok" : "grau";
@@ -60,7 +63,7 @@ export function uebersichtLage(d, gesten = {}) {
 
 // ---------------------------------------------------------------- ② Kalender
 export function kalenderLage({ gesamt = null, personen = 0, periode = "" }, gesten = {}) {
-  const g = gesamt;
+  const g = gesamtGemessen(gesamt);
   const offen = g ? Number(g.offen) || 0 : null;
   const ton = !g ? "grau" : offen ? (g.quote !== null && g.quote < 0.8 ? "rot" : "orange") : "ok";
   return {
@@ -107,6 +110,14 @@ export function standLage(lage) {
   const v = lage.verzug || [], a = lage.aktuell || [];
   const tage = v.reduce((s, z) => s + (z.offen || []).length, 0);
   const erinnerbar = v.filter((z) => !z.heute_erinnert).length;
+  // Revue d'intégration 13.12 : personne n'est zugeordnet dans la période — rien n'est mesuré, pas « Alle auf dem Laufenden · 0 ».
+  if (!lage.laedt && !v.length && !a.length) {
+    return { anker: "digzw.lage.stand", ueber: `Offene Berichte · ${lage.zeitraum || ""}`.replace(/ · $/, ""), titel: "Im Zeitraum ist niemand zugeordnet", satz: null,
+      status: { ton: "grau", text: "Noch nichts gemessen" },
+      zahlen: [{ key: "verzug", label: "nicht auf dem Laufenden", wert: null }, { key: "tage", label: "offene Tage", wert: null },
+        { key: "aktuell", label: "auf dem Laufenden", wert: null }, { key: "erinnerbar", label: "heute noch erinnerbar", wert: null }],
+      haupt: null };
+  }
   const ton = lage.laedt ? "grau" : v.length ? (tage >= 5 ? "rot" : "orange") : "ok";
   return {
     anker: "digzw.lage.stand", ueber: `Offene Berichte · ${lage.zeitraum || ""}`.replace(/ · $/, ""),
@@ -159,6 +170,14 @@ export function vertretungLage(lage) {
   const ung = h.filter((x) => x.art === "ungedeckt").length;
   const ohneEnde = h.filter((x) => x.art === "ohne_ende").length;
   const vertreten = (d.funktionen || []).reduce((n, f) => n + (d.tage || []).filter((t) => t >= lage.heute && f.zellen && f.zellen[t] && f.zellen[t].art === "vertreten").length, 0);
+  // Revue d'intégration 13.12 : aucune Funktion au plan — rien n'est couvert ni découvert, pas « Jede Funktion ist gedeckt · 0 ».
+  if (!(d.funktionen || []).length) {
+    return { anker: "digzw.lage.vertretung", ueber: `Vertretung · ${lage.zeitraum || ""}`.replace(/ · $/, ""), titel: "Keine Funktion im Plan",
+      satz: "Sobald eine Funktion im Plan steht, zählt hier ab heute: ungedeckte Tage, Tage in Vertretung, Abwesenheiten ohne Ende.",
+      status: { ton: "grau", text: "Noch nichts gemessen" },
+      zahlen: [{ key: "ungedeckt", label: "ungedeckt", wert: null }, { key: "vertreten", label: "in Vertretung", wert: null }, { key: "ohneEnde", label: "ohne Ende", wert: null }],
+      haupt: null };
+  }
   const ton = ung ? "rot" : ohneEnde ? "orange" : "ok";
   return {
     anker: "digzw.lage.vertretung", ueber: `Vertretung · ${lage.zeitraum || ""}`.replace(/ · $/, ""),

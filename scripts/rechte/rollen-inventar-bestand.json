@@ -4,11 +4,11 @@
  "auftrag": "#36 6494173344",
  "zaehler": {
   "tor": 58,
-  "admin_fest": 49,
+  "admin_fest": 51,
   "empfaenger": 66,
   "kein_recht": 47,
   "standardliste": 33,
-  "zuordnung": 33
+  "zuordnung": 34
  },
  "stellen": [
   {
@@ -3310,6 +3310,39 @@
    "einordnung": "admin_fest",
    "recht": "—",
    "notiz": "13.12.2026 · rouge-t3 après merge de z1/zwilling-fusion-1213 : une ligne choisie par la Geschäftsführung (herkunft 'inhaberin') ne se change que par elle (42501 sinon) — restreint, n'élargit rien. Rolle = Entscheider laut Eigentümerin (décision M3 du 04.12). Passage à role_permissions : lot à part, avec l'accord de la propriétaire. Aucun droit changé, rien d'élargi."
+  },
+  {
+   "sig": "sql:funktion:zwilling_hp_traeger#select 3, 'neben', array(select k.id from k where p_profil = any (k.droles) and coalesce(k.drole, '') not in ('master', 'chefin') order by k.id)#1",
+   "art": "sql",
+   "ort": "sql:funktion:zwilling_hp_traeger(p_profil text):14",
+   "rollen": [
+    "master",
+    "chefin"
+   ],
+   "einordnung": "zuordnung",
+   "notiz": "HF2 121300 nur_hauptprofil : la Leitung n'est jamais Träger « neben » d'un profil (résolution du Träger, aucun droit)"
+  },
+  {
+   "sig": "sql:funktion:zwilling_profil_traeger_setzen#coalesce((select p.drole from public.profiles p where p.id = ich and p.drole in ('chefin', 'master')),#1",
+   "art": "sql",
+   "ort": "sql:funktion:zwilling_profil_traeger_setzen(p_profil text, p_konten uuid[]):26",
+   "rollen": [
+    "chefin",
+    "master"
+   ],
+   "einordnung": "admin_fest",
+   "notiz": "HF2 121300 : poser les Träger des profils = Leitung seule (décision de la propriétaire)"
+  },
+  {
+   "sig": "sql:funktion:zwilling_profil_traeger_setzen#case when 'chefin' = any (public.zwilling_konto_profile(ich)) then 'chefin' else 'master' end));#1",
+   "art": "sql",
+   "ort": "sql:funktion:zwilling_profil_traeger_setzen(p_profil text, p_konten uuid[]):27",
+   "rollen": [
+    "chefin",
+    "master"
+   ],
+   "einordnung": "admin_fest",
+   "notiz": "HF2 121300 : même porte, la Leitung portée en profil secondaire"
   }
  ],
  "nachtraege": [
@@ -3474,6 +3507,12 @@
    "basis": "z1/rouge-t3-1213 après merge de z1/zwilling-fusion-1213",
    "stellen": 10,
    "grund": "Places venues avec la fusion (Leitstand, Josan scénario/Entwurf, Zwilling überall, Ausfall) : 5 admin_fest, 5 zuordnung ; aucun droit changé, rien d'élargi ; admin_fest 44 → 49, zuordnung 28 → 33"
+  },
+  {
+   "am": "2026-12-13",
+   "basis": "z1/pose-candidate-1213 @ 85fcd804ec",
+   "stellen": 3,
+   "grund": "Z1 PORTE-3 : migration 20261213121300 (HF2 nur_hauptprofil, 81fa803ce5) — Träger des profils posés par la Leitung seule ; la Leitung jamais Träger neben"
   }
  ]
 }

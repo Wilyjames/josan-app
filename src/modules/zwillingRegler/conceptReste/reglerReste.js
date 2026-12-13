@@ -75,8 +75,10 @@ export const objektRef = (s) => String(s || "").trim().replace(/\s+/g, "-").repl
 export async function stoerungMelden(art, ref, { melden = ereignisMelden, an = conceptResteAn } = {}) {
   const s = STOERUNGEN[art];
   if (!an() || !s) return null;
-  const r = objektRef(ref);
+  const fz = art === "panne" && objektSchluesselAn() ? fahrzeugKette(ref) : "";   // Z1 N3 339 (2) : AN → la Panne porte la clé t7 du véhicule
+  const r = fz ? kurzHash(fz) : objektRef(ref);
   if (!REF_OK.test(r)) return { fehler: true, code: "22023" };
   const out = await melden({ art, objektArt: s.objektArt, objektRef: r, titel: s.titel });
   return out == null ? { fehler: true, code: "55000" } : out;
 }
+import { objektSchluesselAn, fahrzeugKette } from "../../zwillingZustand/objektSchluessel1213.js"; import { kurzHash } from "../../zwillingZustand/assistenten.js";   // Z1 N3 (13.12) ligne 339 (2) — AUS : la référence d'hier

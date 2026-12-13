@@ -76,6 +76,10 @@ NACH_32.push("20261130196000");   // condition 3 LN (M3 vague 4 G1, 30.11) : 196
 NACH_32.push("20261130198500");   // dateien[] LN (M3 vague 4 G4, 30.11) : 198500 redéfinit app_state_ma_ln_zitierte_datei sur le corps de 196000 (dans NACH_32) — après, comme en Production
 NACH_32.push("20261201003800");   // M9 policies-initplan (01.12) : 003800 change par ALTER POLICY les policies posées par 20261127140000, 20261128180000 et 20261130040000 (dans NACH_32) — après, comme en Production
 NACH_32.push("20261213500300");   // N5 (13.12) : 500300 greffe app_state_datei_waisen_berechnen sous garde md5 du corps posé par 20261130030000 (dans NACH_32) — après, comme en Production
+NACH_32.push("20261213600400");   // N1 (13.12) : 600400 ajoute la colonne meldung à client_fehler_zaehler, créée par 20261130040000 (dans NACH_32) — elle la suit, comme en Production
+NACH_32.push("20261213670100", "20261213696300");   // N1 (13.12) : 670100 (HF2) re-pose eigene_meldungs_kanaele dont la tête est 20261111423130 (dans NACH_32), 696300 la suit — après, comme en Production
+NACH_32.push("20261213650000");   // t6 Q7b (13.12) : 650000 re-pose client_fehler_zaehlen (search_path vide), créée par 20261130040000 et étendue par 600400 (dans NACH_32) — après, comme en Production
+NACH_32.push("20261213200500");   // N3 (13.12) : 200500 redéfinit tankbeleg_einreichen sur le corps de lot L 20261111111200 (dans NACH_32) — après, comme en Production
 
 async function bauen(reihe) {
   const db = new PGlite({ extensions: { pgcrypto } });

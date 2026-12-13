@@ -13,6 +13,20 @@ import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { BUERO_PROFILE } from "../stand.js";
+import { GLIEDER } from "../stundenKette.js";
+import { fristenKatalog, fristGefunden } from "./fristenWirken.js";   // Q1 ② : le catalogue d'hier, plus les Fristen de Q1 sous la clé
+import { anteileAusHistorie, sollJeGliederVoll, ketteVoll } from "./kette.js";
+import { useLeitstandDaten } from "./laden.js";
+import { SIM_ARTEN, simulieren, vorschauZeilen, vergleichen } from "./simulator.js";
+import { zeitraumFenster } from "./ausnahmen.js"; import { q2An } from "../q2/schalter.js"; import { sollDatum, sollDatumText } from "../q2/sollDatum.js"; import FristRejeu from "../q2/FristRejeu.jsx";
+import WeitereStellschrauben from "./WeitereStellschrauben.jsx";   // HF1 ligne 12
+import { q1SollOptionen } from "../q1Konzept/rechnen.js";   // Q1 batch ① (zwilling:q1_konzept_1213) ; AUS : {}
+import { q6An } from "../q6/schalter.js";   // Q6 l.209 : effets croisés mesurés et rejeu sur 4 semaines (AUS : rien ne change)
+import { wirkungGemessen } from "../q6/wirkung.js";
+import { WirktAuf } from "../q6/WirktAuf.jsx";
+import { HebelRejeu } from "../q6/HebelRejeu.jsx";
+import FristDurchspielen from "../q1Konzept/FristDurchspielen.jsx";   // Q1 #68 (zwilling:q1_konzept_1213) : l'effet avant « Speichern » ; AUS : rien
+import { zielOhneHebelGrund } from "./ziele.js";   // Q1 #22 (zwilling:q1_konzept_1213) : pas d'objectif sans levier ; AUS : null
 import { FRISTEN_KATALOG } from "./fristenWirken.js";
 import { GliederVoll, VergleichVoll } from "./ReglerF2b.jsx";
 
@@ -50,12 +64,12 @@ export function FristenTab({ daten, P, melden, neu, start = null }) {
   const [wert, setWert] = useState("");
   const [einheit, setEinheit] = useState((start && start.einheit) || "werktage");
   const [laeuft, setLaeuft] = useState(false);
-  const vorschlaege = FRISTEN_KATALOG.filter((f) => f.art === art && !f.element.includes("<"));
+  const vorschlaege = fristenKatalog().filter((f) => f.art === art && !f.element.includes("<"));
   const n = Number(String(wert).replace(",", "."));
   const wertOk = wert !== "" && Number.isFinite(n) && n > 0 && n <= 3650;
   const refOk = portee === "firma" || String(ref).trim().length > 0;
   const elOk = /^[A-Za-z0-9_#:.-]{1,120}$/.test(element.trim());
-  const grund = !darf ? "Nur die Leitung stellt Fristen ein." : !elOk ? "Zuerst ein Element wählen oder eingeben." : !refOk ? "Zuerst Profil oder Projekt wählen." : !wertOk ? "Bitte einen Wert über 0 eingeben." : null;
+  const grund = !darf ? "Nur die Leitung stellt Fristen ein." : !elOk ? "Zuerst ein Element wählen oder eingeben." : !refOk ? "Zuerst Profil oder Projekt wählen." : zielOhneHebelGrund(art, element.trim()) || (!wertOk ? "Bitte einen Wert über 0 eingeben." : null);   // Q1 #22 : AUS → null, la chaîne d'hier
   const setzen = async (w) => {
     setLaeuft(true);
     try {
@@ -70,7 +84,7 @@ export function FristenTab({ daten, P, melden, neu, start = null }) {
       <section className="zrg-block" data-anker="zwilling.regler.fristen">
         <h3>{tt("Bekannte Fristen")}</h3>
         <ul className="zrg-liste">
-          {FRISTEN_KATALOG.map((f) => {
+          {fristenKatalog().map((f) => {
             const eigene = liste.filter((x) => x.art === f.art && (f.element.includes("<") ? /#\d$/.test(x.element) : x.element === f.element));
             return (
               <li key={`${f.art}:${f.element}`} className="zrg-zeile" data-frist={`${f.art}:${f.element}`}>
@@ -98,7 +112,9 @@ export function FristenTab({ daten, P, melden, neu, start = null }) {
         <div className="zrg-reihe" style={{ justifyContent: "flex-start" }}>
           <input className="zrg-eingabe" style={{ width: "7rem" }} type="text" inputMode="decimal" value={wert} onChange={(e) => setWert(e.target.value.replace(/[^0-9.,]/g, ""))} placeholder={tt("Wert")} aria-label={tt("Wert")} />
           <ul className="zrg-chips" aria-label={tt("Einheit")}>{EINHEITEN.map(([k, l]) => <li key={k}><button type="button" className="zrg-chip" aria-pressed={einheit === k} onClick={() => setEinheit(k)}>{tt(l)}</button></li>)}</ul>
-        </div>
+        </div>{q2An() ? <FristRejeu key={`${art}:${element}:${einheit}:${wertOk ? n : ""}`} art={art} element={element} einheit={einheit} neu={wertOk ? n : null} fristen={liste} rpc={P && P.fristRejeu ? P.fristRejeu : null} /> : null}
+        <FristDurchspielen art={art} element={element} wert={wertOk ? n : null} P={P} />
+        {darf && elOk && refOk && zielOhneHebelGrund(art, element.trim()) ? <p className="zrg-hinweis" role="note" data-ton="warn">{tt(zielOhneHebelGrund(art, element.trim()))}</p> : null}
         <div className="zrg-reihe">
           <button type="button" className="zrg-knopf" disabled={laeuft || !darf || !elOk || !refOk} title={!darf ? tt("Nur die Leitung stellt Fristen ein.") : !elOk || !refOk ? tt(grund) : undefined} onClick={() => setzen(null)}>{tt("Entfernen")}</button>
           <button type="button" className="zrg-knopf" data-haupt="" data-geste="frist-speichern" disabled={laeuft || !!grund} title={grund && !laeuft ? tt(grund) : undefined} onClick={() => setzen(n)}>{tt("Speichern")}</button>

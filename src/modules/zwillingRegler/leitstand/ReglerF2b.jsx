@@ -27,6 +27,9 @@ import { q6An } from "../q6/schalter.js";   // Q6 l.209 (HF3, fusion F2B) : effe
 import { wirkungGemessen } from "../q6/wirkung.js";
 import { WirktAuf } from "../q6/WirktAuf.jsx";
 import { HebelRejeu } from "../q6/HebelRejeu.jsx";
+import { q1SollOptionen } from "../q1Konzept/rechnen.js";   // Q1 batch ① (zwilling:q1_konzept_1213, fusion F2B) ; AUS : {}
+import { q2An } from "../q2/schalter.js"; import { sollDatum, sollDatumText } from "../q2/sollDatum.js";   // Z1 Q2 ligne 61 (fusion F2B)
+import WeitereStellschrauben from "./WeitereStellschrauben.jsx";   // HF1 ligne 12 (fusion F2B)
 import { Zp, ZpKarte, ZpKopf, ZpZahlen, ZpZahl, ZpErst, ZpAktion, ZpListe, ZpZeile, ZpStatus, ZpLeer, ZpFehler, ZpMeldung, ZpFuss } from "../premium/Teile.jsx";
 
 const zahl = (x, n = 1) => (x == null ? null : new Intl.NumberFormat("de-DE", { maximumFractionDigits: n }).format(x));
@@ -102,7 +105,7 @@ export function GliederVoll({ daten, parameter = {}, lesen = null, zuFrist = () 
   useEffect(() => { let lebt = true; (async () => { const l = f2bLernenLeser(); const r = l ? await l() : await P.lernenLesen(); if (lebt) setLernRoh(r); })(); return () => { lebt = false; }; }, [P]);
   const fristen = daten && Array.isArray(daten.fristen) ? daten.fristen : [];
   const anteile = useMemo(() => anteileAusHistorie(ls && ls.historie ? ls.historie.zeilen : []), [ls]);
-  const soll = useMemo(() => sollJeGliederVoll(ls && ls.soll ? ls.soll.soll : [], anteile), [ls, anteile]);
+  const soll = useMemo(() => sollJeGliederVoll(ls && ls.soll ? ls.soll.soll : [], anteile, q1SollOptionen(ls, heute)), [ls, anteile, heute]);   // Q1 #55/195 : rangs 2 et 3 (clé AUS : {})
   const lernen = useMemo(() => (lernRoh == null ? null : lernRoh.fehler ? lernRoh : lernenMonat(lernRoh)), [lernRoh]);
   const darf = !!(daten && daten.darf_regeln === true);
   const uebersicht = useMemo(() => {
@@ -153,7 +156,7 @@ export function GliederVoll({ daten, parameter = {}, lesen = null, zuFrist = () 
               <ZpKopf marke={`${tt("Glied")} ${g.nr} · ${tt(profilName(g.profil))}`} titel={tt(g.label)} klein zeichen={false}
                 zahl={{ wert: pz(ist), einheit: "%", label: tt("Ist · letzte Woche"), ton }} />
               <ZpZahlen label={tt("Kennzahlen")}>
-                <ZpZahl label={tt("Soll")} wert={s ? pz(s.wert) : null} einheit="%" fuss={s ? tt(QK[s.quelle] || "") : ""} />
+                <ZpZahl label={tt("Soll")} wert={s ? pz(s.wert) : null} einheit="%" fuss={s ? (q2An() ? `${tt(QK[s.quelle] || "")} · ${sollDatumText(sollDatum(s, { zeilen: ls && ls.historie ? ls.historie.zeilen : [], nr: g.nr }), tt)}` : tt(QK[s.quelle] || "")) : ""} />{/* Z1 Q2 ligne 61 : la date du Soll (AUS : rien) */}
                 <ZpZahl label={tt("Erreichbar")} wert={s && s.erreichbar != null ? pz(s.erreichbar) : null} einheit="%" fuss={s && s.erreichbar != null ? tt("beste 4 von 12 Wochen") : ""} ton="akzent" />
               </ZpZahlen>
               {s && (s.nieErreicht || s.vorschlag != null) ? (
@@ -184,6 +187,7 @@ export function GliederVoll({ daten, parameter = {}, lesen = null, zuFrist = () 
           );
         })}
       </div>
+      <WeitereStellschrauben fristen={fristen} zuFrist={zuFrist} />{/* HF1 ligne 12 (zwilling:fristen_wirken_1213 ; AUS : rien) */}
     </Zp>
   );
 }

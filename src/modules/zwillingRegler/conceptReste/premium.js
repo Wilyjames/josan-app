@@ -11,10 +11,10 @@
 //   · la tendance de la Lücke semaine contre semaine, avec une prognose dite « geschätzt » (ch. 15) ;
 //  Le temps mort (ch. 9) est mesuré par totzeit.js. Pur : ni React, ni réseau, rien de la paie.
 // ============================================================
-import { weekEinsaetze } from "../../../lib/woche.js";
+import { weekEinsaetze, sakraOf } from "../../../lib/woche.js";
 import { berlinTagPlus } from "../../../lib/dates.js";
 import { GLIEDER, BEDINGUNGEN } from "../stundenKette.js";
-import { schichtWeg, ketteWahrMessen, ketteWahrRechnen, montagIso } from "../kettePremium/wahrheit.js";
+import { schichtWeg, ketteWahrMessen, ketteWahrRechnen, montagIso, wahrheitAn } from "../kettePremium/wahrheit.js";
 import { planSchichten } from "./plan.js";
 import { verlorenAm, GLIED_VIEW, GLIED_AKTION } from "./drill.js";
 import { stundenFuerFakt } from "./effekt.js";
@@ -42,10 +42,17 @@ export function premiumSchichten(daten, { wahr = false, durchState = null } = {}
   const durch = durchState || q.durch;
   const liste = planSchichten(daten.weeks, { lnState: daten.lnState || null, durchState: durch });
   const wege = new Map();
+  const sakras = new Map();   // ligne 29 (HF1, fix:stundenkette_wahrheit_1213) : le Sakra du chantier ce jour-là
+  const mitSakra = wahr && wahrheitAn();
   if (wahr) {
     for (const week of daten.weeks) {
       if (!week || !Array.isArray(week.blocks)) continue;
-      for (const e of weekEinsaetze(week)) wege.set(`${e.weekTag}|${e.block}|${e.tag}|${e.pi}`, schichtWeg(e, week.tag, q));
+      const eins = weekEinsaetze(week);
+      for (const e of eins) {
+        wege.set(`${e.weekTag}|${e.block}|${e.tag}|${e.pi}`, schichtWeg(e, week.tag, q));
+        const k = `${e.weekTag}|${e.block}|${e.tag}`;
+        if (mitSakra && !sakras.has(k)) { let sk; try { sk = sakraOf(week, e.block, e.tag, null, eins); } catch { sk = null; } sakras.set(k, sk && sk.name ? String(sk.name) : null); }
+      }
     }
   }
   const lnGelesen = !!q.ln;
@@ -62,7 +69,7 @@ export function premiumSchichten(daten, { wahr = false, durchState = null } = {}
         if (v) weiter = false;
       }
     }
-    return { ...s, weg };
+    return mitSakra ? { ...s, weg, sakra: sakras.get(`${s.weekTag}|${s.block}|${s.tag}`) || null } : { ...s, weg };
   });
 }
 
@@ -95,6 +102,27 @@ export function premiumDrill(nr, { schichten = [], faelle = [], heute = "", von 
     profile.set(profil, p);
   };
   if (verloren.length) add(g.profil, { art: "glied", text: GLIED_AKTION[g.nr], view: GLIED_VIEW[g.nr], anker: null, stunden: verlustPlan, projekt });
+  // Ligne 29 (HF1, fix:stundenkette_wahrheit_1213) : le maillon 4 a deux titulaires — l'Einsatzleitung ET le Sakra sur place.
+  //   Chaque Sakra nommé par le plan reçoit les heures de SES Schichten perdues ou encore « noch nicht erfasst » au maillon 4.
+  let offen = [], offenPlan = 0;
+  if (g.nr === 4 && wahrheitAn()) {
+    offen = imZeitraum.filter((s) => s.weg && s.weg[4] === "offen" && (!projekt || s.baustelle === projekt));
+    offenPlan = R1(offen.reduce((a, s) => a + (s.stunden || 0), 0));
+    const jeSakra = new Map();
+    for (const s of [...verloren, ...offen]) {
+      if (!s.sakra) continue;
+      const x = jeSakra.get(s.sakra) || { verloren: 0, offen: 0, baustellen: new Set() };
+      if (s.weg[4] === "nein") x.verloren += s.stunden || 0; else x.offen += s.stunden || 0;
+      x.baustellen.add(s.baustelle);
+      jeSakra.set(s.sakra, x);
+    }
+    for (const [name, x] of jeSakra) {
+      add("Sakra", { art: "sakra", text: `Durchführung vor Ort bestätigen · ${name}`, view: GLIED_VIEW[4], anker: null, stunden: R1(x.verloren),
+        offen: R1(x.offen), sakra: name, projekt: x.baustellen.size === 1 ? [...x.baustellen][0] : projekt });
+    }
+    const ohneSakra = R1(offen.filter((s) => !s.sakra).reduce((a, s) => a + (s.stunden || 0), 0));
+    if (ohneSakra > 0) add(g.profil, { art: "offen", text: "Durchführung feststellen (kein Sakra im Plan)", view: GLIED_VIEW[4], anker: null, stunden: 0, offen: ohneSakra, projekt });
+  }
   const baustellenSet = new Set(baustellen.map((b) => b.projekt));
   for (const f of Array.isArray(faelle) ? faelle : []) {
     if (!f || f.nichtGemessen || !f.baustelle) continue;
@@ -107,7 +135,7 @@ export function premiumDrill(nr, { schichten = [], faelle = [], heute = "", von 
   }
   const liste = [...profile.values()].map((p) => ({ ...p, aktionen: p.aktionen.sort((a, b) => ((b.stunden ?? -1) - (a.stunden ?? -1))) }))
     .sort((a, b) => ((b.stunden ?? -1) - (a.stunden ?? -1)) || String(a.profil).localeCompare(String(b.profil)));
-  return { glied: g, projekt, verlustPlan, verloren, baustellen, profile: liste };
+  return { glied: g, projekt, verlustPlan, verloren, baustellen, profile: liste, ...(g.nr === 4 && wahrheitAn() ? { offen, offenPlan } : {}) };
 }
 
 /**

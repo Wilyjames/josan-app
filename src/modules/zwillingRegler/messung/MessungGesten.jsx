@@ -21,8 +21,9 @@ const CSS = `
 @media(pointer:coarse){.zmg-knopf{min-height:var(--tap,48px)}}
 `;
 
-/** gesten : [{ art, ref, text, knopf }] ; onNeu : relire la mesure. `porten` : bancs. */
-export default function MessungGesten({ gesten = [], onNeu = null, porten = null }) {
+/** gesten : [{ art, ref, text, knopf, view? }] — view (Notation, ligne 124) : un lien vers l'écran qui décide, rien n'est écrit
+ *  d'ici (sans onGehZu : le texte seul) ; onNeu : relire la mesure. `porten` : bancs. */
+export default function MessungGesten({ gesten = [], onNeu = null, onGehZu = null, porten = null }) {
   const [laeuft, setLaeuft] = useState(null);
   const [fehler, setFehler] = useState({});
   if (!Array.isArray(gesten) || !gesten.length) return null;
@@ -45,9 +46,15 @@ export default function MessungGesten({ gesten = [], onNeu = null, porten = null
         return (
           <li key={k} data-geste={g.art}>
             <span className="zmg-text">{tt(g.text)}</span>
-            <button type="button" className="zmg-knopf" data-geste="messung-geste" onClick={() => klick(g)} disabled={!!laeuft} aria-busy={laeuft === k ? "true" : undefined}>
-              {tt(g.knopf)}
-            </button>
+            {g.view ? (typeof onGehZu === "function" ? (
+              <button type="button" className="zmg-knopf" data-geste="messung-gehe-zu" data-view={g.view} onClick={() => onGehZu({ view: g.view, anker: null })}>
+                {tt(g.knopf)}
+              </button>
+            ) : null) : (
+              <button type="button" className="zmg-knopf" data-geste="messung-geste" onClick={() => klick(g)} disabled={!!laeuft} aria-busy={laeuft === k ? "true" : undefined}>
+                {tt(g.knopf)}
+              </button>
+            )}
             {fehler[k] ? <p className="zmg-fehler" role="alert">{tt(fehler[k])}</p> : null}
           </li>
         );

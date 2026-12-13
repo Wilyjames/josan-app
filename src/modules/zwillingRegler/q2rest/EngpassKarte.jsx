@@ -40,7 +40,7 @@ function Traeger({ t, rang }) {
       rechts={(
         <div className="n3ep-rechts">
           {Number(t.verspaetet) > 0 ? <ZpStatus stand="gefahr">{`${t.verspaetet} ${tt("über der Frist")}`}</ZpStatus> : <ZpStatus stand="warn">{tt("in Frist")}</ZpStatus>}
-          {t.abwesend ? <ZpStatus stand="gefahr">{tt("heute abwesend")}</ZpStatus> : null}
+          {t.abwesend ? <ZpStatus stand="gefahr">{tt("heute abwesend")}</ZpStatus> : null}{t.engpass ? <ZpStatus stand="warn">{tt("Engpass zuerst")}</ZpStatus> : null}
         </div>
       )}
       mehr={(
@@ -62,7 +62,7 @@ function Traeger({ t, rang }) {
 }
 
 /** @param {{ lesen?: Function, start?: object, drole?: string }} props — `lesen`/`start`/`drole` : bancs et scène */
-export default function EngpassKarte({ lesen = engpassLesen, start = null, drole = null }) {
+export default function EngpassKarte({ lesen = engpassLesen, start = null, drole = null, glied = null }) {   // glied : N3 ligne 24
   const rolle = drole != null ? drole : (() => { try { const a = verlaufAkteur(); return (a && a.drole) || ""; } catch { return ""; } })();
   const darf = engpassDarf(rolle);
   const [d, setD] = useState(start);
@@ -75,7 +75,7 @@ export default function EngpassKarte({ lesen = engpassLesen, start = null, drole
     return () => { lebt = false; };
   }, [darf, lesen, start, rolle]);
   if (!darf) return null;
-  const liste = d && !d.fehler && Array.isArray(d.traeger) ? d.traeger : [];
+  const liste = traegerNachEngpass(d && !d.fehler && Array.isArray(d.traeger) ? d.traeger : [], glied);   // N3 ligne 24 : le profil du goulot d'abord
   const sicht = alle ? liste : liste.slice(0, ZEIGEN);
   const spaet = liste.reduce((s, t) => s + (Number(t.verspaetet) || 0), 0);
   const weg = liste.filter((t) => t.abwesend).length;
@@ -105,3 +105,4 @@ export default function EngpassKarte({ lesen = engpassLesen, start = null, drole
     </Zp>
   );
 }
+import { traegerNachEngpass } from "./engpassFuehrt.js";   // Z1 N3 (13.12) ligne 24

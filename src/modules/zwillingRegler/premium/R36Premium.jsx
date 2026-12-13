@@ -77,7 +77,7 @@ export function VorschlagPremium({ w }) {
   );
 }
 
-export function GerettetPremium({ g }) {
+export function GerettetPremium({ g, zusatz = null }) {   // Q3 · 138 : `zusatz` (la ligne « Gemessen: … ») dans la carte ; absent = hier
   const held = !g.gemessen ? { wert: null }
     : g.stunden != null ? { wert: std(g.stunden), einheit: tt("Std."), label: tt("gerettet diese Woche"), ton: "ok" }
     : { wert: String(g.faelle), label: tt(g.faelle === 1 ? "Fall angenommen und erledigt" : "Fälle angenommen und erledigt"), ton: "akzent" };
@@ -85,6 +85,7 @@ export function GerettetPremium({ g }) {
     <Zp anker="bilanz.gerettet">
       <ZpKarte held ton={g.gemessen ? "ok" : undefined} label={tt("Gerettete Stunden")}>
         <ZpKopf marke={tt("Zwilling · Bilanz")} titel={tt("Gerettete Stunden")} satz={g.gemessen && g.stunden == null ? tt("Die Stunden sind aus den vorhandenen Daten nicht messbar — gezählt werden die Fälle.") : tt(gerettetText(g))} klein zahl={held} />
+        {zusatz}
       </ZpKarte>
     </Zp>
   );

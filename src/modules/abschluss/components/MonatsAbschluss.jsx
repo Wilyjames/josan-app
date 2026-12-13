@@ -20,7 +20,7 @@ import { C } from "../../../styles.js"; import { leseZustand } from "../../../li
 // pour mot, et le module `abschluss` n'importait même pas `frage` (audit
 // bestaetigung-kacheln A1-2, § E point 2). Il l'importe maintenant.
 import { frage } from "../../../lib/frage.js"; import { logEreignis, verlaufAkteur, akteurPerson } from "../../../lib/verlauf.js"; import { lohnAusgleich, abschlussVorher } from "../../lohn/lohnAusgleich.js";   // LN-ABGLEICH : bereits ausgezahlt / Ausgleich
-import { rechteDienst } from "../../../lib/dienste.js";
+import { rechteDienst } from "../../../lib/dienste.js"; import { q2An } from "../../zwillingRegler/q2/schalter.js"; import AbschlussHindernisse from "../../zwillingRegler/q2/AbschlussHindernisse.jsx";   // Z1 Q2 6.L4 (zwilling:q2_konzept_1213 ; AUS : rien)
 import "./monatZiele.css";   // M3.css-cibles-app (12.11.2026, wagon W7) : flèches ‹ › du mois ≥ 44 px en tactile
 import { DROLE_LABEL, schreibRollen } from "../../../lib/roles.js"; import { wiederOeffnenText, grundBeiErzwungen, schliessenNotiz, nurEinmal, feldFuerMonat, verlaufWarnung, nachRefus } from "../dialogTexte.js";   // 17-M1/M2/M3
 import { abschlussRepository, archivMeldung, ABSCHLUSS_KEY } from "../repository.js";
@@ -319,7 +319,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
                     : <span className="fns">{tt("in Ordnung")}</span>}
                 </div>
               );
-            })}
+            })}{q2An() ? <AbschlussHindernisse pruefung={pruefung} monat={monat} heute={heuteIso()} ziel={ZIEL} goto={goto} /> : null}{/* Z1 Q2 6.L4 : ce qui empêche de clore, par titulaire */}
             {/* 04.11.2026 · AUD-D16-G5-002 — Wortlaut (156) : la clôture suit le mois
                 calendaire. Avant son dernier jour, ni « Monat schließen » ni « Trotzdem
                 schließen » : on dit à partir de quand. */}

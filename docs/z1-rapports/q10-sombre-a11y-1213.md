@@ -7,6 +7,10 @@ Lage, carte MA « Dein Stand ») : aucun fichier de `zwillingRegler/**`, `MeinZw
 `MeinZwillingPlatz` touché. Ni paie (`src/modules/lohn/**`, `AbwesenheitenView.jsx`), ni App.jsx, ni
 `ui:responsive_gesamt`, ni le bloc « WORTLAUT 489 » de `styles.js`.
 
+> Mise à jour : la phase 2 (§ 4, demande Z1) a touché App.jsx par couche déclarée (Q10A11Y) ; la phase 3 (§ 7, demande
+> Z1 de 12:10) relit les écrans NEUFS de la fusion `095a96c556`, de HF2, HF5 et MESURE — Zwilling compris — et en corrige
+> cinq, sans App.jsx. Paie, `ui:responsive_gesamt` et WORTLAUT 489 : toujours intouchés.
+
 ## 1. Comment j'ai mesuré
 
 - La vraie app en recette (`?dev=dispo`, profil Administrator ; MA : `?dev=ma&welt=palette&mid=ma-13`), Chromium.
@@ -61,35 +65,34 @@ ou dialogues fermés en démo) : ils sont tenus par le cliquet du banc (§ 3).
   `responsive_gesamt` ;
 - **mutation réelle** faite : remettre `--tx-muted` sur `.side-ordnung-h` → le banc rougit (1 échec), remis.
 
-## 4. Ce qui reste, et pourquoi
+## 4. Phase 2 (demande Z1 : « les RESTE faisables »)
 
-- **App.jsx (7 boutons muets, dont l'envoi « Material-Mitteilung » ×12 à l'écran Material et l'envoi Disposition)**,
-  **MsgsView.jsx (2)** et **DispoChatFaeden** : je les avais nommés, puis **retirés** — App.jsx demande une couche
-  déclarée (4 bancs de couplage à étendre, conflit quasi sûr avec les couches Z1 en cours) et MsgsView /
-  DispoChatFaeden sont **épinglés octet pour octet** (T36·E1, `ma-chat-sprache-ui` ⑥). Ils sont au relevé du cliquet.
-- **LohnBereich.jsx (3)** : paie intouchable. **WochePruefen.jsx (1, ✕)** : écran du Zwilling, exclu.
-- **Stammdaten › Pausenregel** : 6 champs sans étiquette (axe), mais le bloc est un `fieldset disabled` en lecture
-  seule ; la correction cassait T36·E1/E2 (DOM épinglé) → retirée.
-- **`DatumFeld` sans nom** (Finanzen, Wochenplan) : un `title` par défaut changeait le HTML de dizaines d'écrans
-  épinglés → retiré ; à faire appelant par appelant.
-- **Cartes entièrement cliquables contenant des boutons** (axe `nested-interactive` : Koordination, Berichte,
-  Überwachung, Wochenplan ×21, Dokumente) : choix explicite de la propriétaire du 04.09 (« la carte entière est la
-  porte »), au clavier par Enter/Espace (`koordination/logic.js` `klickbar`). Non touché.
-- **Mein Konto à 2560** : formulaire tassé à gauche d'une carte de 2200 px — il vit dans App.jsx, non touché.
-- Écrans à peu de données (Fuhrpark › ADAC, Postfach, Versicherung…) : le vide sous le contenu vient des données de
-  recette, pas de la mise en page.
-- Faux positifs écartés : les puces « sélectionnées » claires en sombre (`--tinte` en fond, état inversé voulu,
-  ≥ 12:1), le héros vert de la MA (dégradé), les sous-titres `.zentrale-glied-u` / `.mod-bereich-unter` (masqués,
-  lecteur d'écran), le focus des champs de recherche (porté par `.fsearch-bar:focus-within`).
-- **MA › Team (clair)** : « 4 überfällig » (#EB003A sur rose, 3,87:1) suit la décision d'image tracée « Team en
-  clair (A 10:03Z, team.png) : … « überfällig » en rouge vif » (`ma-app.js` 1460-1465, coque générée, banc
-  `team-thema`). Je ne l'ai pas renversée : à arbitrer par la propriétaire.
-- **Team (bureau, clair)** : les trois mini-avatars « en ligne » du bandeau (`.km-on-p .av`, blanc, 4,0 à 4,1:1),
-  juste sous le seuil ; l'encre de nuit y ferait moins bien (fond plus sombre que la liste). À reprendre avec la
-  palette d'avatars (`--km-av-*`), pas un jeton de plus.
+| Point | Correction | Mesure | Commit |
+|---|---|---|---|
+| **App.jsx, 9 boutons muets** (↻, 2× Senden, 2× ✎, 2× 🗑, ✕ Abbrechen, ✕ Datei entfernen) | couche **Q10A11Y** : 8 lignes **modifiées**, 0 ajoutée (22520 lignes), `aria-label`/`title` allemands ; déclarée dans `_patchStand.js` (SCHICHTEN + GENANNT `[15349, 15385, 15898, 21441, 21444, 21445, 21459, 21768]`) et `docs/tagesbericht/Q10A11Y-APP-PATCH.md` (avant/après par ligne) ; `app-kopplung`, `erfassungs-stand`, `tb-ersatz-bericht-tag` étendus et verts | — | `5c741b725b` |
+| **Mein Konto à 2560** | sans App.jsx : `verwaltung.js`, bloc `@media (min-width:1800px)` en fin de feuille, `column-width:640px`, en-tête `column-span:all`, sections `break-inside:avoid` | 2560 : 3 colonnes, hauteur 1949 → **1080** (plus de grand vide) ; 1920 : 2 colonnes ; 1440 inchangé | `6e3377820b` |
+| **MA « 4 überfällig »** (clair) | `team-kontrast-1111.css` : `color-mix(--st-gefahr 82 %, --tinte)` → `#C5073A`, même teinte (écart < 6°), image gardée | 3,87 → **5,1:1** | `28883990b8` |
+| **Team, mini-avatars « Jetzt online »** (clair) | `kommRahmen.css` `.km-on-p .av` : dégradé `--ab` mêlé à `--tm-nacht` (90 → 76 %) ; texte reste blanc ; sombre inchangé | 4,0 → **≥ 5,46:1** (texte, donc seuil 4,5 et non 3) | `267952bc6d` |
+| **MsgsView** (✕, Senden) | `aria-label` ; épingles T36·E1 (RUECKBAU) et E2 (`replace` sur le HTML) retirent **exactement** ces attributs avant hachage : le hash reste celui d'origine, preuve que rien d'autre ne bouge | E1/E2 verts | `d8c74c7876` |
+| **DispoChatFaeden** (Senden) | `aria-label`/`title` ; `dispoNurEntwurf` (`_audioGarde.js`) retire exactement cet attribut | 76 fichiers chat verts | `f3fde479fd` |
+| Banc-garde | mini-avatars (L réels de `--km-av-i`, témoin ancien mélange ≥ 8/12 en échec), überfällig (témoin #EB003A < 4,5), Konto 2560, cliquet : App.jsx et MsgsView sortis du relevé | 26 cas verts | `3cec561db2` |
+
+Captures avant/après : `captures-q10-sombre-1213/konto-2560-dunkel-*`, `konto-1920-hell-nachher`,
+`ma-team-ueberfaellig-*`, `team-online-{hell,dunkel}-*`. Les valeurs pâles des champs de Mein Konto en sombre
+sont des **placeholders**, identiques avant/après.
+
+## 5. Ce qui reste, et pourquoi
+
+- **LohnBereich.jsx (3)** : **hors portée, garde de paie** (Z1 12:11 : rien sous `src/modules/lohn/**`, `src/lib/lohn*.js`, `lohn.js`, `lohnsaetze.js`, `AbwesenheitenView.jsx`). **WochePruefen.jsx (1, ✕)** : Zwilling, exclu. Seuls restes du cliquet.
+- **Stammdaten › Pausenregel** (6 champs, `fieldset disabled` en lecture seule) et **`DatumFeld` sans nom**
+  (Finanzen, Wochenplan) : épinglés ; non repris dans cette phase (Z1 : facultatif). À faire appelant par appelant.
+- **Cartes cliquables contenant des boutons** (axe `nested-interactive`) : choix de la propriétaire du 04.09. Non touché.
+- Écrans à peu de données (Fuhrpark › ADAC, Postfach, Versicherung…) : vide dû aux données de recette.
+- Faux positifs écartés : puces sélectionnées inversées en sombre, héros vert MA (dégradé), sous-titres masqués,
+  focus des recherches (`.fsearch-bar:focus-within`).
 - Le focus est visible partout où je l'ai essayé (`:focus-visible` commun, anneau or).
 
-## 5. Bancs
+## 6. Bancs
 
 Passage final sur la tête de branche, **727 fichiers de bancs** : tous ceux qui citent un fichier touché, les
 **44 bancs design** (`git ls-files | grep -E 'design[^/]*\.test\.'`), les 60 bancs de la coque MA (`ma-app.js`),
@@ -107,3 +110,63 @@ coque MA générée) : chaque fois **le code a été corrigé ou retiré, jamais
 Rouges **préexistants**, identiques sur la base `c3ffc1012b`, hors de mon périmètre :
 `design.schrift-einheitlich` (tailles en px dans `zwillingRegler/**`, écrans du Zwilling refaits par d'autres sessions)
 et `tagesbericht/vertretung-pglite` (migrations). Aucun rouge neuf.
+
+## 7. Phase 3 — écrans neufs de la fusion `095a96c556`, HF2 `62dc952f76`, HF5 `3242832968`, MESURE `c6c82792fd`
+
+**Fusion sur la branche** : `095a96c556` puis `c6c82792fd` (qui contient HF2) fusionnés (`8cd5bd05b8`, `3729256a93`).
+Conflits résolus : les 4 bancs de couplage App.jsx (couches Z1AUDIT, Z1MACHAT, Z1KLARTEXT, N2ECRANS de la fusion +
+Q10A11Y, lignes disjointes ; App.jsx s'est fusionné seul, 22520 lignes) et `kommRahmen.css` (taille `--fs-md` de la
+fusion + mon dégradé des mini-avatars). **HF5 n'est pas fusionné** : il entre en conflit avec MESURE dans
+`vertretung-pglite.test.js` (deux branches de Z1, pas à moi de trancher) ; son écran (Konten prüfen) a été relu sur sa
+propre tête — rien à corriger.
+
+**Relecture** : 36 scènes navigateur des bancs (données inventées, aucun réseau), clés premium allumées comme dans les
+fiches `docs/schalter/*-1213.md` : Regler (9 onglets), Leitstand (+ maillon ouvert), D1 (MA, Kompass, Mein Zwilling,
+Bilanz), raccord 7 (Lage, Stimme, MA), raccord 36 (Planungs-Assistent), Regelkreis, Concept-Reste, Verteilung, Impakt,
+Q4-Profile, Vorausblick, Josan voll, Brett Q2, Client-Fehler, Digitaler Zwilling (6 onglets), HF-Profil, Messung,
+MA HF5 (Heute, Kette), Q8 (Krank-Kachel, Team-Push), Konten (HF5). **Sombre et clair, à 2560×1080, 1920×1080, 1440 et
+390** : captures relues + axe (contraste, noms accessibles, ARIA), débordement horizontal mesuré.
+
+| Écran | Défaut | Correction | Mesure | Commit |
+|---|---|---|---|---|
+| Regler / Leitstand premium, marque « Engpass » (sombre) | blanc sur le rouge clair du sombre | encre `--tbd-card` (blanc en clair, nuit en sombre) | 2,25 → **6,7:1** | `67c7505017` |
+| Planungs-Assistent, onglet actif (sombre) — **préexistant**, le panneau ne s'ouvre qu'au clic | encre sombre de `.chip-pick.on` sur le `--navy` de `.seg button.on` | `--nacht-elfenbein` ; `styles.js` : 1 ligne modifiée, 0 ajoutée | 1,1 → **13:1** | `7eb635dc20` |
+| Tagesberichte Team › Aufträge, « Auftrag senden » (sombre) — **préexistant** | `--tbd-ink` (clair en sombre) sur l'or | `--akzent-tinte` dans la refonte (`tagesbericht.js` est figé à l'octet avant son bloc premium, banc `mein-zwilling-premium-aus-1205`) | 1,53 → **≥ 4,5:1** | `c784eca95c` |
+| Regler › Fristen à 1440 | colonne de droite : 12rem au chiffre, 90 px au titre (« eingesteIlt », « Standa rd ») | le héros s'empile, comme Autonomie/Übersicht | titre 90 → **314 px** (1920 : 460, 2560 : 675) | `3832c5981c` |
+| MA Anträge & Belege à 1440 | « Krankmeldung » déborde de sa tuile | `Krank&shy;meldung`, comme `Leistungs&shy;nachweis` | coupé proprement | `a15f969438` |
+
+Rien d'autre : 0 nœud axe restant sur les 36 scènes × 2 thèmes × 4 largeurs ; aucun débordement horizontal ; à 2560
+les grilles remplissent la largeur (2100-2190 px utiles). Banc-garde ④ (`4a3882d579`) : une garde par correction,
+avec témoin (l'ancienne valeur échoue) ; mutation faite (retour du blanc sur « Engpass » → le banc rougit).
+Captures avant/après : `captures-q10-sombre-1213/neu-1213/`.
+
+**Reste** : `client-fehler` à 2560 (carte de 1100 px centrée, scène en chargement) — choix de la fiche, pas un défaut.
+
+
+## 8. Phase 4 — bancs « AUS » à empreinte, écrans de N3, t2, HF4, J2, F5b, HF3, t7, MESURE
+
+**Bancs AUS à empreinte** (demande Z1 14:07) : les 702 fichiers de bancs qui gèlent un rendu (md5, `createHash`,
+« empreinte ») rejoués sur ma tête. **Un seul est changé par Q10** : `nachtrag-modell-1203-aus-md5` (mon
+`c7a85cb55b`, `aria-label « Schließen »` sur le ✕ de `TrackerAntrag.jsx:80`) — regelé par sa procédure
+(`M11_MD5_AUSGABE`) en `bade41e589`, note dans le banc avec le diff exact ; preuve : le même rendu sans l'attribut redonne
+les 36 empreintes de BASE à l'octet. Tous les autres rouges sont identiques sans mes phases 2-3 (`c6c82792fd`) ou sur la
+fusion seule, ou verts relancés seuls : les 19 `tagesbericht/*-aus` (verts sur ma tête de phase 1 `efe84d42b0`, rouges
+dès la fusion), les `zwilling/*-pglite`, `n5-serveur`, `hotfix-profil-1213-pglite` (arrivent avec MESURE), etc. — non regelés,
+ils ne sont pas à moi.
+
+**Écrans** : 81 scènes × clair/sombre × 2560/1920/1440/390 (N3 `34ffa6d5e7` + `024e00cf71`, t2 `a94fbba731`, HF4
+`480a85dfb8`, J2 `52a8d31794`, F5b `e533ffd3be` — 53 vues du « Modul-Verhalten », HF3 `d472088fef`, t7 `12b5c2567c`,
+MESURE `7d1e98ea7c`), axe + captures relues.
+
+| Écran | Défaut | Correction | Mesure | Commit |
+|---|---|---|---|---|
+| Team › Anforderungen (clair) — préexistant, vu sur la scène J2 | puces de filtre et gris de la liste en `--wa-meta` #667781 sur #f6f4ee | `--w1-leise` (l'encre déjà posée pour la liste des chats) ; puce active, rouge, Frist urgente exclues | 4,22 → **5,09:1** | `f270dc383a` |
+| Leitstand sans premium, marque « Engpass » (sombre) — vu sur la scène t7 | blanc sur le rouge clair | `--tbd-card`, comme la marque premium (`67c7505017`) | 2,25 → **6,7:1** | `516ea727db` |
+
+HF4 : « Engpass » déjà corrigé chez moi (`67c7505017`). N3, t2, F5b, HF3, MESURE : rien.
+
+**Ouverts, non corrigés** : `TeamKopf.jsx` l.34-35 `role="tab"` + `aria-pressed` (axe `aria-allowed-attr`) — les feuilles MA
+figées stylent `[aria-pressed]` ; `StundenKette.jsx:49`, même « Engpass » blanc — sa feuille en ligne est figée par
+`concept-reste-1213-aus` et `hotfix-kette-1213` ; la scène J2 `checkliste-vor-schicht` déborde de 14 px des deux côtés à
+toute largeur (le volet Team monté sans sa colonne : artefact de scène probable) ; WochePruefen, DatumFeld, Pausenregel
+(modification refusée par le contrôle de permissions de ma session, notés ouverts par Z1).

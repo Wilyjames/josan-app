@@ -35,6 +35,9 @@ Lue par `schalterAn` (`src/modules/zwillingRegler/r36/schalter.js`). Aucune migr
   requête que la Lage (`lehrenRepository.liste`, même clé de cache), jugées par `lehrenFuer` contre le client du chantier
   (lu dans le plan si l'hôte ne le donne pas) et la fonction de la Schicht. Au plus trois leçons, le reste compté.
   Chaîne sans chantier ni fonction (Aufnahme) : aucune carte.
+- Q3 (13.12) : la même carte dans le Planungs-Assistent du Kasten (`AssistentPanel.jsx`, onglet « Wirkung », sous le rang)
+  — chantier et client du Kasten, fonction filtrée. Le Planungsassistent lit donc lui aussi les leçons (raccordement 6).
+  Banc : `raccord-36-1213.test.jsx` ⑦ ; captures `docs/z1-rapports/captures-q3-1213/assistent-*`.
 - Lage (`Lage.jsx`) : la carte « Compliance-Radar » devient une carte courte (`r36/RadarKurzKarte.jsx`) : score, lacunes,
   chantier le plus faible. Mêmes données (`useRadarLage`), même droit `sonder.smart_radar` : sans le droit, rien ; sans
   réponse du serveur (dont `smart.radar_lage` éteinte côté serveur), « nicht gemessen ».

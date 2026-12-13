@@ -19,7 +19,8 @@ import { modulBandAn } from "./schalter.js"; import { simAbsichtSetzen } from ".
 import { zwillingMelden } from "./zwillingStand.js";
 import { raccord7An } from "../raccord7/schalter.js";
 import { premiumUeberallAn } from "../premium/schalter.js"; import BandPremium from "../premium/BandPremium.jsx";   // Z1 D1 (13.12)
-import VerbundenKnopf from "../../smart/components/VerbundenKnopf.jsx"; import BandReste from "../conceptReste/BandReste.jsx"; import { useBandReste } from "../conceptReste/bandReste.js";   // Z1 C16 (13.12) : zwilling:concept_reste_1213 — AUS : rien
+import { useBandHandeln } from "../verhalten/useBandHandeln.js";   // Z1 Fähigkeit 9 (13.12) : zwilling:band_handeln_1213 — src/modules/zwillingRegler/verhalten/bandHandeln.js ; AUS : rien
+import { useBandPrognose } from "../q2/bandPrognose.js"; import AbwesenheitErsatz from "../q2/AbwesenheitErsatz.jsx"; /* Z1 Q2 ligne 83 (AUS : null) */ import VerbundenKnopf from "../../smart/components/VerbundenKnopf.jsx"; import BandReste from "../conceptReste/BandReste.jsx"; import { useBandReste } from "../conceptReste/bandReste.js";   // Z1 C16 (13.12) : zwilling:concept_reste_1213 — AUS : rien
 
 const MAX = 4;
 /** « 2026-12-15 » → « Di 15.12. » (jour de Berlin) ; autre chose : tel quel. */
@@ -101,6 +102,18 @@ function Warum({ e, schutz }) {
   );
 }
 
+/** Z1 Fähigkeit 9 : ce que le Zwilling a fait seul sur cet écran (une fois), avec « Rückgängig » tant que pas repris. */
+function BandGehandelt({ h }) {
+  const [zurueck, setZurueck] = useState(null);
+  return (
+    <span className="zmb-pille" data-ton="ok" data-geste="gehandelt" role="status">
+      {tt("Vom Zwilling erledigt")}: {tt(h.text)}{" "}
+      {zurueck ? tt(zurueck.zurueck ? "Zurückgenommen" : "Rückgängig nicht möglich")
+        : <button type="button" className="zmb-k" data-geste="rueckgaengig" onClick={async () => setZurueck(await h.rueckgaengig())}>{tt("Rückgängig")}</button>}
+    </span>
+  );
+}
+
 /**
  * @param {{ view: string, drole: string, welt: object, ansichten: string[], go: Function, an?: boolean, faelle?: Array, jetzt?: string }} p
  * `an` et `faelle` : bancs et scènes ; sinon la clé et la file réelles.
@@ -109,7 +122,7 @@ export default function ZwillingModulBand({ view = "", drole = "", welt = null, 
   const ein = an === undefined ? modulBandAn() : !!an;
   const [alle, setAlle] = useState(false);
   const [liste, setListe] = useState(!!listeOffen);
-  const s0 = useMemo(() => (ein ? bandStand({ profil: drole, view, welt, ansichten, jetzt, faelle }) : null), [ein, drole, view, welt, ansichten, jetzt, faelle]); const { s, reste } = useBandReste(ein, s0);   // Z1 C16 : AUS → s = s0
+  const s0 = useMemo(() => (ein ? bandStand({ profil: drole, view, welt, ansichten, jetzt, faelle }) : null), [ein, drole, view, welt, ansichten, jetzt, faelle]); const { s, reste } = useBandReste(ein, s0);; const prognose = useBandPrognose(ein, view, { schutz: s0 && s0.schutz, ansichten });   // Z1 C16 · Z1 Q2 ligne 83 (prévision du Vorausblick, AUS : null) : AUS → s = s0
   // Z1 · 5b : le stand de cet écran, déposé pour l'aperçu d'impact et pour la voix (Josan-Knopf) — AUS : rien déposé.
   const melden = ein || raccord7An();   // Z1 raccordement 7 (13.12) : sous zwilling:raccord_7_1213, le monde est déposé même bande éteinte (band: null)
   useEffect(() => {
@@ -117,8 +130,9 @@ export default function ZwillingModulBand({ view = "", drole = "", welt = null, 
     zwillingMelden({ profil: drole, view, welt, ansichten, band: s });
     return () => zwillingMelden(null);
   }, [melden, drole, view, welt, ansichten, s]);
+  const handeln = useBandHandeln({ bandAn: ein && !premiumUeberallAn(), view, schutz: s ? s.schutz : null, fakt: s ? s.beste : null, profil: drole });   // Z1 Fähigkeit 9 : AUS → null ; bande premium : rien ne part (elle ne montrerait pas « Rückgängig »)
   if (!s) return null;
-  if (premiumUeberallAn()) return <BandPremium s={s} view={view} drole={drole} welt={welt} go={go} listeOffen={listeOffen} />;   // Z1 D1 : AUS → la suite, d'hier
+  if (premiumUeberallAn()) return <BandPremium s={s} view={view} drole={drole} welt={welt} go={go} listeOffen={listeOffen} {...(prognose ? { prognose } : {})} />;   // Z1 D1 : AUS → la suite, d'hier
   const lohn = s.schutz === "lohn";
   const gehe = (e) => { if (typeof go === "function") go(view, e && e.anker ? { anker: e.anker } : undefined); };
   const satz = s.anzahl
@@ -133,10 +147,11 @@ export default function ZwillingModulBand({ view = "", drole = "", welt = null, 
         <div className="zmb-stand">
           <b>{satz}{s.schwere && s.schwere !== "info" ? <> <span className="zmb-pille" data-ton={s.schwere}>{tt(SCHWERE_TEXT[s.schwere])}</span></> : null}
             {!s.anzahl && !s.ungemessen ? <> <span className="zmb-pille" data-ton="ok">{tt("ruhig")}</span></> : null}</b>
-          <span>{tt(s.modul)} · {tt(s.satz)}{s.geplant ? <> <span className="zmb-pille zmb-geplant" data-ton="geplant" data-satz="geplant" title={tt(GEPLANT_TITEL)}>{tt("geplant")}</span></> : null}</span>
+          <span>{tt(s.modul)} · {tt(s.satz)}{s.geplant ? <> <span className="zmb-pille zmb-geplant" data-ton="geplant" data-satz="geplant" title={tt(GEPLANT_TITEL)}>{tt("geplant")}</span></> : null}</span>{prognose ? <span className="zmb-prognose" data-prognose={prognose.art} data-ton={prognose.ton} style={{ color: prognose.ton === "gefahr" ? "var(--st-gefahr)" : prognose.ton === "warn" ? "var(--st-warn)" : "var(--tx-body)", fontWeight: prognose.ton === "offen" ? 400 : 600 }}>{tt(prognose.text)}</span> : null}
         </div>
         <div className="zmb-gesten">
           {s.beste ? <button type="button" className="zmb-k" data-haupt="" data-geste="beste-aktion" onClick={() => gehe(s.beste)}>{tt("Zuerst")}: {tt(s.beste.text)}</button> : null}
+          {handeln ? <BandGehandelt h={handeln} /> : null}
           {s.faelle.length ? <button type="button" className="zmb-k" aria-expanded={liste} data-geste="liste" onClick={() => setListe(!liste)}>{tt(liste ? "Weniger" : "Was hier ansteht")} {liste ? "" : <span className="zmb-pille" data-ton="info">{s.faelle.length}</span>}</button> : null}
           {s.simulator ? <button type="button" className="zmb-k" data-geste="was-waere-wenn" onClick={() => { simAbsichtSetzen(s.simulator); if (typeof go === "function") go(s.simulator.view); }}>{tt(s.simulator.text)}</button> : null}
         </div>
@@ -157,7 +172,7 @@ export default function ZwillingModulBand({ view = "", drole = "", welt = null, 
                     {reste.an ? <BandReste e={e} schutz={s.schutz} plan={reste.plan} faelle={s.faelle} fakten={reste.fakten} go={go} jetzt={jetzt} /> : <Warum e={e} schutz={s.schutz} />}
                     {e.anker && typeof go === "function" ? <button type="button" className="zmb-k" data-geste="oeffnen" onClick={() => gehe(e)}>{tt("Öffnen")}</button> : null}
                     {objekt ? <VerbundenKnopf objekt={objekt} welt={welt} profil={drole} onGehZu={(a) => { if (typeof go === "function" && a && a.view) go(a.view, a.anker ? { anker: a.anker } : undefined); }} /> : null}
-                  </div>
+                  </div>{e.regel === "ausfall" && e.zwillingVia === "zustand" && !lohn ? <AbwesenheitErsatz faktId={e.id} /> : null}
                 </li>
               );
             })}

@@ -14,12 +14,13 @@ import { GLIEDER } from "../stundenKette.js";
 import { fristGefunden } from "../leitstand/fristenWirken.js";
 import { anteileAusHistorie, sollJeGliederVoll } from "../leitstand/kette.js";
 import { useLeitstandDaten, leitstandPorten } from "../leitstand/laden.js";
-import { GLIED_PARAMETER } from "../leitstand/ReglerVoll.jsx";
+import { GLIED_PARAMETER } from "../leitstand/ReglerVoll.jsx"; import WeitereStellschrauben from "../leitstand/WeitereStellschrauben.jsx"; import { fristenWirkenAn } from "../leitstand/schalter.js";   // HF1 ligne 12
 import { Held, Teil, Balken, Marke, Trend, Leer, Skelett } from "../premium/leitstandBausteine.jsx";
 import { ZpKette, ZpStatus, ZpErst, ZpAktion } from "../premium/Teile.jsx";
 import { anteil, signiert, NF } from "../premium/zahlen.js";
 import { ReglerHuelle } from "./ZielePremium.jsx";
 import { gliederZiele, gliedTrend, querWirkung, gesamtZiel } from "./modellVoll.js";
+import { q1SollOptionen } from "../q1Konzept/rechnen.js";   // Q1 batch ① (zwilling:q1_konzept_1213) ; AUS : {}
 
 // Q6 l.209 : la même mesure que dans chaque maillon (q6/wirkung.js), dite en une phrase
 const wirktSatz = (w) => `${tt(w.gemessen ? "wirkt auf (gemessen)" : "wirkt auf (angenommen)")} ${w.wirkt.map((x) => tt(GLIEDER[x.nr - 1] ? GLIEDER[x.nr - 1].label : String(x.nr))).join(" → ")}`;
@@ -127,7 +128,7 @@ export default function GliederPremium({ daten, lesen = null, zuFrist = () => {}
   const { daten: ls, neu } = useLeitstandDaten(heute, { lesen, profil: "regler" });
   const fristen = daten && Array.isArray(daten.fristen) ? daten.fristen : [];
   const anteile = useMemo(() => anteileAusHistorie(ls && ls.historie ? ls.historie.zeilen : []), [ls]);
-  const soll = useMemo(() => sollJeGliederVoll(ls && ls.soll ? ls.soll.soll : [], anteile), [ls, anteile]);
+  const soll = useMemo(() => sollJeGliederVoll(ls && ls.soll ? ls.soll.soll : [], anteile, q1SollOptionen(ls, heute)), [ls, anteile, heute]);   // Q1 #55/195 : rangs 2 et 3 (clé AUS : {})
   const m = useMemo(() => gliederZiele(anteile, soll), [anteile, soll]);
   const gz = useMemo(() => gesamtZiel(anteile, ls && ls.soll ? ls.soll.soll : []), [anteile, ls]);
   const [offen, setOffen] = useState(undefined);
@@ -173,6 +174,7 @@ export default function GliederPremium({ daten, lesen = null, zuFrist = () => {}
         </ul>
         <p className="zpl-leise">{tt("Ist und Soll als Anteil der beauftragten Stunden. Ein Glied antippen: Herkunft des Solls und jede Stellschraube.")}</p>
       </section>
+      {fristenWirkenAn() ? <section className="zpl-karte"><WeitereStellschrauben fristen={fristen} zuFrist={zuFrist} /></section> : null}{/* HF1 ligne 12 (zwilling:fristen_wirken_1213 ; AUS : rien) */}
     </ReglerHuelle>
   );
 }

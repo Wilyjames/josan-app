@@ -1,0 +1,127 @@
+LEITSTAND
+
+Kette der Stunde
+
+Jede beauftragte Stunde auf ihrem Weg bis zur Bilanz — gemessen, nie eingetippt.
+
+Zeitraum: KW 49–50 · 30.11.–13.12.2026
+Stand 08:14 Uhr
+Beauftragt
+1.052 h
+KW 49–50, bis heute
+Angekommen
+220 h
+bis „Bilanz“ · 20,9 %
++ 728,8 h noch nicht erfasst
+Lücke (festgestellt)
+103,2 h
+9,8 % der beauftragten Stunden
+Engpass
+Bestätigt
+− 67,2 h · Einsatzleitung
+Der Weg der Stunden
+
+Ist
+noch nicht erfasst
+Verlust
+Soll
+
+1
+Beauftragt
+Projektmanager
+1.052 h
+100 % · Ausgangsmenge
+Projekte
+− 20 h seit Beauftragt
+2
+Geplant
+Einsatzleitung
+1.032 h
+98,1 % · Soll 100 %
+Soll 1.052 h
+Einsatzsteuerung
+− 67,2 h seit Geplant
+3
+Bestätigt
+Einsatzleitung
+964,8 h
+91,7 % · Soll 97 %
+Engpass
+Soll 1.020,4 h
+Bestätigung
+− 16 h seit Bestätigt
+4
+Durchgeführt
+Einsatzleitung
+772,8 h
+73,5 % · Soll 97 %
+176 h noch nicht erfasst
+Soll 1.020,4 h
+Durchführung
+kein Verlust
+5
+Nachgewiesen
+LN-Management
+472 h
+44,9 % · Soll 95 %
+476,8 h noch nicht erfasst
+Soll 999,4 h
+Leistungsnachweise
+6
+Freigegeben
+Lohnbuchhaltung
+nicht gemessen
+keine Quelle
+Soll 999,4 h
+Zeitbefund, Abschluss
+kein Verlust
+7
+Bilanz
+Projektmanager
+220 h
+20,9 % · Soll 95 %
+728,8 h noch nicht erfasst
+Soll 999,4 h
+Projekte, Statistik
+7. Bilanz · Projekte, Statistik · Projektmanager
+
+Ist: 220 h · Verlust an diesem Glied: 0 h · noch nicht erfasst: 728,8 h · Quelle: LV-Tracker (Abrufe der LN, nur Mengen)
+
+JE BAUSTELLE
+Brücke Kanalstraße
+0 h · 240 h offen
+Gleis 3 · Nordkopf
+100 h · 236 h offen
+Bahnübergang km 14,2
+0 h · 148,8 h offen
+Weiche 12 · Südbahnhof
+120 h · 104 h offen
+SOLL
+
+95 % der beauftragten Stunden (999,4 h) · Startwert des Konzepts
+
+Übernehmen
+Neues Soll
+%
+Ersetzen
+Bedingungen
+
+nächste 4 Wochen · KW 51 – KW 1 · 14.12.–10.01.2027 · 88 h blockiert
+
+Person eingewiesen
+Qualitätsmanagement · 2 Fälle
+64 h blockiert
+Fahrzeug und Fahrer
+Fuhrpark · 1 Fall
+24 h blockiert
+Kraftstoff
+Kraftstoff
+3 Fälle
+System
+Administrator · Keine Regel misst diese Bedingung bisher.
+nicht gemessen
+4 Bedingungen in Ordnung
+Person in Regel · Fahrt · Unterkunft · Material
+Alle zeigen
+
+Geprüft an 128 geplanten Schichten (KW 51 – KW 1) · Stand 08:14 Uhr · Lücke = beauftragt minus das letzte gemessene Glied; was noch nicht erfasst ist, zählt nicht als Verlust.
