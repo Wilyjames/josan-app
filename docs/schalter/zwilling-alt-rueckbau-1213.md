@@ -13,3 +13,8 @@ Concept Zwilling 1213, étape 8 (« Retrait de l'ancien »). La propriétaire a 
   
   Le contrôle de paie est resté IDENTIQUE en staging et en prod.
 - **Retour** : `read_from["zwilling:alt_rueckbau_1213"]` ≠ « an ».
+
+## Étape 8 complète (correctif du 13.12.2026, audits A 14 et B 8)
+- La carte « Verteilung übernehmen » (`zwilling:verteilung_1204`, Cockpit), qui doublait le catalogue (qui reçoit quelles étapes, Vertretungen, Abteilungen), se cache quand cette clé ET `zwilling:katalog_verteilung_1213` sont AN (`katalogErsetzt`, `src/modules/tagesbericht/zwillingVerteilung.js`). Aucun fichier supprimé. « Funktion einstellen » (Höchstlast des 17 Funktionen du Tagesbericht) ne double pas le catalogue (profils de l'app) : elle reste.
+- « Meine Schritte » (`MeinZwillingFokus.jsx`, et la même liste chez Josan) lit `zwilling_meine_ablaeufe` SEUL : une étape d'hier (moteur, Netz) n'entre que si le catalogue la donne, et garde alors son geste ; les Aufträge restent.
+- Banc : `src/modules/zwillingRegler/etape8/__tests__/alt-rueckbau-karten-1213.test.js`.

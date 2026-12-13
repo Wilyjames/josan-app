@@ -9,7 +9,7 @@
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
-import { GLIEDER, STARTWERTE, ketteSumme, wochenMessen, bedingungenMessen, sollAbleiten, sollJeGlied, frische, frischeText, SOLL_QUELLEN } from "../stundenKette.js";
+import { GLIEDER, STARTWERTE, ketteSumme, wochenMessen, bedingungenMessen, bedingungsEinsaetze, sollAbleiten, sollJeGlied, frische, frischeText, SOLL_QUELLEN } from "../stundenKette.js";
 import { sollSetzen, refusText, useStundenKetteDaten } from "../stundenKetteLaden.js";
 
 export const SK_TITEL = "Kette der Stunde";
@@ -69,6 +69,7 @@ const CSS = `
 @container zsk (min-width:1080px){.zsk-bed{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .zsk-bed li{display:flex;align-items:center;justify-content:space-between;gap:var(--tbd-s2);padding:var(--tbd-s2) var(--tbd-s3);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r);background:var(--tbd-bg);font-size:var(--tbd-t-sm);color:var(--tbd-ink);min-width:0}
 .zsk-bed li[data-rot]{border-color:color-mix(in oklab,var(--tbd-gefahr) 40%,var(--tbd-line-weich))}
+.zsk-bed b[data-leer]{font-weight:600;color:var(--tbd-muted)}
 .zsk-bed li>span{min-width:0;display:flex;flex-direction:column}
 .zsk-bed small{font-size:11px;color:var(--tbd-muted)}
 .zsk-bed b{font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -109,7 +110,7 @@ export function StundenKetteAnsicht({ daten, faelle = [], heute, jetzt = new Dat
   const rechnung = useMemo(() => {
     if (!daten || !Array.isArray(daten.weeks)) return null;
     const m = wochenMessen(daten.weeks, { lnState: daten.lnState, bis: heute, stand: daten.stand || null });
-    return { kette: ketteSumme(m.jeProjekt), bed: bedingungenMessen(faelle, m.einsaetze) };
+    return { kette: ketteSumme(m.jeProjekt), bed: bedingungenMessen(faelle, bedingungsEinsaetze(daten.weeks, heute, { lnState: daten.lnState, stand: daten.stand || null })) };   // correctif 13.12 : les conditions sur les 4 semaines à venir
   }, [daten, faelle, heute]);
   const soll = useMemo(() => sollJeGlieder(daten && daten.soll ? daten.soll.soll : []), [daten]);
 
@@ -211,7 +212,7 @@ export function StundenKetteAnsicht({ daten, faelle = [], heute, jetzt = new Dat
         {bed.map((b) => (
           <li key={b.key} data-bedingung={b.key} {...(b.faelle ? { "data-rot": "" } : {})}>
             <span>{tt(b.label)}<small>{tt(DROLE_LABEL[b.profil] || b.profil)}</small></span>
-            <b>{!b.faelle ? tt("in Ordnung") : b.stunden != null ? `${fmt(b.stunden)} ${tt("blockiert")}` : `${b.faelle} ${tt(b.faelle === 1 ? "Fall" : "Fälle")}`}</b>
+            <b {...(b.faelle == null ? { "data-leer": "" } : {})}>{b.faelle == null ? tt("nicht gemessen") : !b.faelle ? tt("in Ordnung") : b.stunden != null ? `${fmt(b.stunden)} ${tt("blockiert")}` : `${b.faelle} ${tt(b.faelle === 1 ? "Fall" : "Fälle")}`}</b>
           </li>
         ))}
       </ul>

@@ -33,3 +33,8 @@ protection paie/absence, rattachement, migration à jour) ; `…-pglite.test.js`
 
 **Retour** : `read_from` sans la clé (ou ≠ "an") ; relu dans les 5 minutes. Inverse serveur (ferme les portes, n'efface
 rien) : `supabase/rollback/20261213030000_zwilling_katalog_verteilung_inverse.sql`.
+
+## Correctif du 13.12.2026 (audit A, 13) — migration `20261213110000_zwilling_ausfall.sql`
+- `zwilling_katalog_setzen` : une ligne `herkunft = inhaberin` (choix de la propriétaire) ne se règle que par la Geschäftsführung ; tout autre profil, l'Administrator compris : 42501.
+- Écran Verteilung : chaque ligne porte sa marque (« Vorschlag », « Entscheidung der Inhaberin », « Vom Administrator geändert ») ; sur une ligne de la propriétaire, « Ändern » est désactivé pour qui n'est pas la Geschäftsführung, avec la raison en `title`.
+- Bancs : `katalog-verteilung-1213-schirm.test.jsx`, `katalog-verteilung-1213-pglite.test.js`, `src/modules/zwillingZustand/__tests__/ausfall-1213-pglite.test.js` ④.

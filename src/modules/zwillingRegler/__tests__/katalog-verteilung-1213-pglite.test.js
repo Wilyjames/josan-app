@@ -104,7 +104,11 @@ describe("⑤ ⑥ réglage et Vertretung", () => {
     expect(await H.als("lohn", "select public.zwilling_katalog_setzen('75626bf8d8', array['lohn'], null) r")).toBe("42501");
     expect(await H.als("qm", "select public.zwilling_vertretung_setzen('lohn', 'qm') r")).toBe("42501");
     expect(await H.als("chefin", "select public.zwilling_katalog_setzen('75626bf8d8', array['einsatzleiter','lohn'], 'Banc') r")).toMatchObject({ herkunft: "inhaberin", v: ["einsatzleiter", "lohn"] });
-    expect(await H.als("master", "select public.zwilling_katalog_setzen('75626bf8d8', array['cockpit'], null) r")).toMatchObject({ herkunft: "administrator", v: ["cockpit"] });
+    // correctif 13.12 (audit A, migration 20261213110000) : une ligne choisie par la propriétaire ne se règle que par elle
+    expect(await H.als("master", "select public.zwilling_katalog_setzen('75626bf8d8', array['cockpit'], null) r")).toBe("42501");
+    expect(await H.als("chefin", "select public.zwilling_katalog_setzen('75626bf8d8', array['cockpit'], null) r")).toMatchObject({ herkunft: "inhaberin", v: ["cockpit"] });
+    const vorschlag = (await H.q("select id, profile from public.zwilling_katalog where herkunft = 'vorschlag' order by id limit 1"))[0];
+    expect(await H.als("master", "select public.zwilling_katalog_setzen($1, $2, null) r", [vorschlag.id, vorschlag.profile])).toMatchObject({ herkunft: "administrator" });
     expect(await H.als("chefin", "select public.zwilling_katalog_setzen('75626bf8d8', array['gibtsnicht'], null) r")).toBe("22023");
     expect(await H.als("chefin", "select public.zwilling_katalog_setzen('ffffffffff', array['lohn'], null) r")).toBe("22023");
     const l = await H.als("chefin", "select public.zwilling_katalog_lesen() r");

@@ -213,6 +213,7 @@ export function leseMeinOffen(p, welt) {
     schritte: mzOk && mz.schritte_gelesen !== false ? liste(mz.schritte) : [],
     auftraege: mzOk ? liste(mz.auftraege) : [],
     katalog: katOk ? kat.schritte : [],
+    nurKatalog: katOk && rueckbauAn() && katalogVerteilungAn(),   // Z1 étape 8 : zwilling:alt_rueckbau_1213 — « Meine Schritte » lit le catalogue seul
   }, heute);
   const fristText = (f) => {
     const s = fristStatus(f, heute);
@@ -564,3 +565,6 @@ export const DOMAENEN = [
     leser: leseDiagnose,
   },
 ];
+// Z1 · étape 8 (13.12) : la même règle que l'écran « Mein Zwilling » (zwilling:alt_rueckbau_1213 + catalogue AN).
+import { rueckbauAn } from "../../../modules/zwillingRegler/etape8/schalter.js";
+import { verteilungAn as katalogVerteilungAn } from "../../../modules/zwillingRegler/stand.js";
