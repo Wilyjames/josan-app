@@ -4,7 +4,8 @@
 //   ② clés et droits : Regler AUS → 55000 ; Q6 AUS → 55000 ; hors bureau → 42501 ; élément / seuil / fenêtre hors borne → 22023
 //   ③ « alter » : durée réelle ouverte → fermée (ou maintenant), seuil plus large = moins de retards ; monotone
 //   ④ « vor_woche » : la frist portée par le fait, décalée ; un fait sans frist n'est pas deviné (ohne_frist)
-//   ⑤ vorschuss_2t : « nicht gemessen », jamais un chiffre ; ⑥ inverse : porte fermée, faits intacts
+//   ⑤ vorschuss_2t : depuis 640600 il est MESURÉ (banc q6-hebel-vorschuss-1213-pglite) — ici, mesure éteinte : grund nommé, jamais un chiffre ;
+//   ⑥ inverse : porte fermée, faits intacts
 //  DONNÉES INVENTÉES (comptes de banc _welt.js).
 // ============================================================
 import fs from "node:fs";
@@ -114,9 +115,11 @@ describe("④ « vor_woche » : la frist du fait, décalée", () => {
 });
 
 describe("⑤ vorschuss_2t et ⑥ l'inverse", () => {
-  it("vorschuss_2t : nicht gemessen ; l'inverse ferme la porte, les faits restent", async () => {
+  it("vorschuss_2t (mesure éteinte) : grund nommé, aucun chiffre ; l'inverse ferme la porte, les faits restent", async () => {
     const H = helfer(W);
-    expect(await rejeu(H, "vorschuss_2t", 2)).toMatchObject({ gemessen: false, grund: "keine_regel_in_der_file" });
+    const v = await rejeu(H, "vorschuss_2t", 2);
+    expect(v).toMatchObject({ gemessen: false, grund: "messung_aus" });   // 640600 : la source MESURE, ici sa clé est éteinte
+    expect(v.heute).toBeUndefined();
     const vor = Number((await H.q("select count(*)::int n from public.zwilling_fakten"))[0].n);
     await W.exec(INV);
     expect(await rejeu(H, "beleg_48h", 24)).toBe("42501");

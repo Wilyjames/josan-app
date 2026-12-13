@@ -47,6 +47,9 @@ Les corrections Q6 du Regler (Soll général comme objectif, effets croisés cal
   de la file) et `zwilling_vorwarnung_melden()` (préavis « frist_droht » avant l'écart, n'écrit que des lignes `vorwarnung:%`).
   Client : carte « Aus den Fakten » (`q6/FaktenVorausblick.jsx`, `q6/vorausblick.js`), préavis demandé à l'ouverture du
   Leitstand. Bancs `q6-vorausblick-1213-pglite`, `q6-vorausblick-1213`.
+- **15.11 (suite)** `20261213640600_q6_hebel_vorschuss` : `zwilling_hebel_rejeu` re-posée sur son dernier corps + « vorschuss_2t »
+  MESURÉ (Vorschuss-Anträge ouverts lus par `zwilling_messung_lesen`, clé `zwilling:messung_alles_1213`) ; refus nommés
+  (`nur_traeger`, `messung_aus`), plus de « nicht gemessen ». Banc `q6-hebel-vorschuss-1213-pglite`.
 - **15.14** `20261213640500_q6_titulare` : `zwilling_q6_titulare()` (Leitung ; noms des comptes qui portent chaque profil,
   « abwesend » sans motif) ; client : « Getragen von » sur chaque carte de l'onglet Einstellen (repli : le nombre de comptes).
   Bancs `q6-titulare-1213-pglite`, `q6-einstellen-prognose-1213` ④.

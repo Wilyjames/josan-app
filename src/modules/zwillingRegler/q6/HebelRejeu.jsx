@@ -8,6 +8,12 @@ import { leitstandPorten, refusText } from "../leitstand/laden.js";
 
 const NF1 = new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 });
 const quote = (q) => (q == null ? "—" : `${NF1.format(q)} %`);
+// 640600 : vorschuss_2t est mesuré (source MESURE) — un refus se dit par sa raison, jamais « nicht gemessen »
+const GRUND = Object.freeze({
+  nur_traeger: "Nur Geschäftsführung oder Lohnbüro sehen die Vorschuss-Anträge.",
+  messung_aus: "Die Messung der Vorschüsse ist gerade ausgeschaltet.",
+  keine_regel_in_der_file: "Diese Stellschraube hat noch keine Quelle auf dem Server.",
+});
 
 export function HebelRejeu({ p, porten = null }) {
   const P = useMemo(() => porten || leitstandPorten(), [porten]);
@@ -27,11 +33,13 @@ export function HebelRejeu({ p, porten = null }) {
         <button type="button" className="zpl-knopf" data-geste="hebel-durchspielen" title={!gueltig ? tt("Bitte zuerst einen anderen Wert eingeben (0 oder mehr).") : undefined} disabled={!gueltig || laeuft} onClick={spielen}>{tt("Durchspielen")}</button>
       </span>
       {r ? (r.fehler ? <small className="zqh-fehler" role="status">{tt(refusText(r))}</small>
-        : r.gemessen === false ? <small role="status">{tt("Nicht gemessen: diese Stellschraube hat keine Fälle in der gemeinsamen Liste.")}</small>
+        : r.gemessen === false ? <small role="status">{tt(GRUND[r.grund] || GRUND.keine_regel_in_der_file)}</small>
         : (
           <span className="zqh-ergebnis" role="status">
             <b>{`${quote(r.heute && r.heute.quote)} → ${quote(r.simuliert && r.simuliert.quote)}`}</b>
-            <small>{`${tt("rechtzeitig")}, ${r.heute ? r.heute.anzahl : 0} ${tt("echte Fälle, letzte 4 Wochen")}${r.ohne_frist ? ` · ${r.ohne_frist} ${tt("ohne Frist nicht gezählt")}` : ""}`}</small>
+            <small>{r.quelle === "offene_vorschuesse"
+              ? `${tt("rechtzeitig")}, ${r.heute ? r.heute.anzahl : 0} ${tt("offene Vorschuss-Anträge, Stand jetzt")}`
+              : `${tt("rechtzeitig")}, ${r.heute ? r.heute.anzahl : 0} ${tt("echte Fälle, letzte 4 Wochen")}${r.ohne_frist ? ` · ${r.ohne_frist} ${tt("ohne Frist nicht gezählt")}` : ""}`}</small>
           </span>
         )) : null}
     </div>
