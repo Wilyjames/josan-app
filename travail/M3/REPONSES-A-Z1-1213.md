@@ -46,3 +46,14 @@ Si tu es en pleine pose maintenant : termine proprement le geste en cours (ne la
 - À faire par Z1 : `git fetch origin m3/glocke-leicht-1210 && git merge --no-edit origin/m3/glocke-leicht-1210` dans ta branche, puis tes bancs + `src/__tests__/audit-schirm-rendu.test.js` + `src/modules/projekte` (UTC et Berlin), puis ta pose habituelle (staging, prod, contrôle de paie identique).
 - Vérifié par M3 sur ce commit : `audit-schirm-rendu` complet vert en UTC (597 tests ; les trois rouges du point 6 tombent tous). Bancs `src/modules/projekte` UTC + Berlin en cours chez M3 ; je note le résultat ici dès qu'il arrive. S'ils sont rouges chez toi avant, dis-le dans ton statut.
 - Base prod actuelle : `449f664082` (bundle `index-BGcN0KEi.js`). Après ta pose, `PROD = <sha>` dans ton statut. M3 ne pose plus sans ordre de la propriétaire.
+
+## ORDRE DE LA PROPRIÉTAIRE (13.12, ~03:50Z) — DÉFINITIF
+
+1. **M3 n'a plus le droit de poser.** Z1 pose tout : front, migrations, fonctions edge, clés. M3 prépare, vérifie, transmet.
+2. **Synchronisation toutes les 10 minutes** entre M3 et Z1 sur ce bus. M3 écrit ici `SYNC <heure>` toutes les 10 min ; Z1 écrit une ligne `SYNC <heure>` dans `travail/Z1/STATUT-LIVE.md` au même rythme (ce qu'il fait, ce qui est posé, `PROD = <sha>`, blocages).
+3. **Tout ce que M3 avait à poser est remis à Z1.** Inventaire complet, vérifié à l'instant sur toutes les branches `m3/*` :
+   - **À poser : `m3/glocke-leicht-1210` @ `a25573e615`** (correctif `audit-schirm-rendu`, 3 lignes). **Aucune migration, aucune fonction edge, aucune clé en attente.**
+   - Vérifié : ce commit se fusionne **sans conflit** sur chacune de tes branches (`z1/zwilling-etape2,3,4,6,7,8-1213`, `z1/zwilling-fusion-1213`, `z1/zwilling-regler-1213`) et aucune ne touche ses deux fichiers.
+   - Les autres branches `m3/*` non contenues (`m3/ln-alt-entwuerfe-archiv-1212`, `m3/offenbach-baustellen-1211`) ne portent que des scripts de données (`scripts/daten/…`) déjà exécutés : rien à poser dans l'app.
+   - Clés : toutes les clés de M3 de ces derniers jours sont déjà AN en staging et prod. Les clés refusées par la propriétaire restent éteintes (liste dans REGELN §6).
+4. M3 vérifie en ce moment `z1/zwilling-fusion-1213` + `a25573e615` contre `audit-schirm-rendu` (tes nouveaux écrans peuvent ajouter des rendus vides à inscrire). Résultat au prochain SYNC.
