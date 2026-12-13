@@ -508,7 +508,7 @@ export default ReglerKarte;
  *  Clé zwilling:regler_1213 éteinte : null. Le serveur garde ses propres portes (zwilling_regler_garde). */
 export function ReglerAnsicht(props = {}) {
   if (!reglerAn()) return null;
-  return <ReglerPanel {...props} seite />;
+  return <ReglerPanel {...simAbsichtNehmen()} {...props} seite />;   /* Q6 l.87 : « Et si ? » depuis un écran ouvre « Szenarien » (AUS : {}) */
 }
 import { leitstandAn, fristenWirkenAn } from "../leitstand/schalter.js"; import { FristenTab, GliederTab, VergleichTab } from "../leitstand/ReglerVoll.jsx"; import { useNetzStufen, NetzStufe } from "../leitstand/NetzStufe.jsx";   // Z1 corrections après l'audit (13.12) — import en bas
-import { q6An } from "../q6/schalter.js"; import EinstellenPremium from "../q6/Einstellen.jsx";   // Z1 · Q6 (13.12) : l'onglet « Einstellen » (≤ 3 réglages par profil)
+import { q6An } from "../q6/schalter.js"; import EinstellenPremium from "../q6/Einstellen.jsx"; import { simAbsichtNehmen } from "../q6/simAbsicht.js";   // Z1 · Q6 (13.12) : l'onglet « Einstellen » (≤ 3 réglages par profil)

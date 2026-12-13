@@ -15,7 +15,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { bandStand, warumKette, fadenObjekt } from "./gesten.js";
-import { modulBandAn } from "./schalter.js";
+import { modulBandAn } from "./schalter.js"; import { simAbsichtSetzen } from "../q6/simAbsicht.js";   // Z1 · Q6 l.87 (13.12) : sans renvoi commun, sans effet
 import { zwillingMelden } from "./zwillingStand.js";
 import { raccord7An } from "../raccord7/schalter.js";
 import { premiumUeberallAn } from "../premium/schalter.js"; import BandPremium from "../premium/BandPremium.jsx";   // Z1 D1 (13.12)
@@ -138,7 +138,7 @@ export default function ZwillingModulBand({ view = "", drole = "", welt = null, 
         <div className="zmb-gesten">
           {s.beste ? <button type="button" className="zmb-k" data-haupt="" data-geste="beste-aktion" onClick={() => gehe(s.beste)}>{tt("Zuerst")}: {tt(s.beste.text)}</button> : null}
           {s.faelle.length ? <button type="button" className="zmb-k" aria-expanded={liste} data-geste="liste" onClick={() => setListe(!liste)}>{tt(liste ? "Weniger" : "Was hier ansteht")} {liste ? "" : <span className="zmb-pille" data-ton="info">{s.faelle.length}</span>}</button> : null}
-          {s.simulator ? <button type="button" className="zmb-k" data-geste="was-waere-wenn" onClick={() => { if (typeof go === "function") go(s.simulator.view); }}>{tt(s.simulator.text)}</button> : null}
+          {s.simulator ? <button type="button" className="zmb-k" data-geste="was-waere-wenn" onClick={() => { simAbsichtSetzen(s.simulator); if (typeof go === "function") go(s.simulator.view); }}>{tt(s.simulator.text)}</button> : null}
         </div>
       </div>
       {s.faelle.length && liste ? (
