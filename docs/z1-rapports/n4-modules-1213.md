@@ -149,7 +149,7 @@ Rouge préexistant de la fusion, corrigé : `lauf4/kontrollen` ⑦. Deux citatio
 |---|---|---|
 | 135, 203, 208 (Material) | 60dcdf114d | classement par effet, poids du lieu dans le rang, « Warum? » vivant du radar |
 | 189 (matériel) | 905198087a | migration additive 20261213730000 (et son inverse), clé `zwilling:material_objekt_1213` |
-| 189 (correctif t6) | voir le commit suivant | migration neuve 20261213730700 : le corps de N3 661000 (démarrage d'Ablauf) + la clause « material » ; 730000 l'aurait effacé |
+| 189 (correctif t6) | 40bf46ebee | migration neuve 20261213730700 : le corps de N3 661000 (démarrage d'Ablauf) + la clause « material » ; 730000 l'aurait effacé |
 | 134 | 8c61ee1567 | retirée : doublon de t3 |
 | 208 (JosanBand, Herkunft) | b297ee15db | clé `zwilling:warum_erstes_1213` ; retirée par 34580a6642, puis rendue par 7182bf373f (décision finale de Z1) |
 | 130 | f67951657e | leçons rappelées à l'Ausgabe d'un chantier, clé `zwilling:material_lehren_1213` |
