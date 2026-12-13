@@ -6,6 +6,7 @@
 //  Enveloppe tb-modul[data-design] : les jetons du design, clair et sombre.
 // ============================================================
 import { tt } from "../../../i18n.js";
+import { knopfGrundAn } from "../knopfGrund.js";   // fix:zwilling_knopf_grund_1213 (Z1, 13.12)
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { profilRegelkreis, gliedText } from "./profilRegelkreis.js";
 
@@ -101,7 +102,7 @@ export default function ProfilRegelkreis({ drole = "", kompass = null, onGehZu =
               <ol className="zpr-aktionen">
                 {r.aktionen.map((a, i) => (
                   <li key={a.id}>
-                    <button type="button" className="zpr-aktion" data-geste="regelkreis-aktion" data-regel={a.regel} onClick={geh(a)} disabled={!geh(a)}>
+                    <button type="button" className="zpr-aktion" data-geste="regelkreis-aktion" data-regel={a.regel} onClick={geh(a)} disabled={!geh(a)} title={knopfGrundAn() && !geh(a) ? tt("Für diesen Schritt gibt es hier keinen Bildschirm zum Öffnen") : ""}>
                       <span className="zpr-nr">{i + 1}</span>
                       <b>{tt(a.text)}{a.anzahl > 1 ? ` (${a.anzahl})` : ""}</b>
                       {a.stunden != null ? <span className="zpr-frei">{a.geschaetzt ? "≈ " : ""}{h(a.stunden)} {tt("frei")}</span> : <span className="zpr-frei" data-art="faelle">{a.anzahl} {tt(a.anzahl === 1 ? "Fall" : "Fälle")}</span>}

@@ -16,6 +16,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { tt } from "../../../i18n.js";
+import { knopfGrundAn } from "../knopfGrund.js";   // fix:zwilling_knopf_grund_1213 (Z1, 13.12)
 import { BUERO_PROFILE } from "../stand.js";
 import { profilName } from "../components/VerteilungRegler.jsx";
 import { reglerPorten, refusText, STUFEN, rejeuText } from "./stand.js";
@@ -278,7 +279,7 @@ function Ziel({ modell, P, darf, melden, neu, zurueck, start }) {
         <div className="zrg-soll">
           <span className="zrg-meta">{tt("Soll setzen (%)")}</span>
           <input className="zrg-eingabe" type="text" inputMode="decimal" value={soll} onChange={(e) => setSoll(e.target.value.replace(/[^\d,.]/g, ""))} aria-label={tt("Soll in Prozent")} placeholder={zahl(sollWert)} />
-          <button type="button" className="zrg-knopf" disabled={laeuft || soll === "" || !(Number(soll.replace(",", ".")) >= 0 && Number(soll.replace(",", ".")) <= 100)} onClick={() => sollSetzen(Number(soll.replace(",", ".")))}>{tt("Speichern")}</button>
+          <button type="button" className="zrg-knopf" disabled={laeuft || soll === "" || !(Number(soll.replace(",", ".")) >= 0 && Number(soll.replace(",", ".")) <= 100)} title={knopfGrundAn() && !laeuft && (soll === "" || !(Number(soll.replace(",", ".")) >= 0 && Number(soll.replace(",", ".")) <= 100)) ? tt("Einen Wert zwischen 0 und 100 % eingeben") : ""} onClick={() => sollSetzen(Number(soll.replace(",", ".")))}>{tt("Speichern")}</button>
           {z.soll && z.soll.herkunft === "leitung" ? <button type="button" className="zrg-knopf" disabled={laeuft} onClick={() => sollSetzen(null)}>{tt("Wieder ableiten")}</button> : null}
         </div>
       ) : null}
@@ -364,7 +365,7 @@ function Szenarien({ daten, P, melden, neu }) {
           </ul>
         ) : null}
         <div className="zrg-reihe">
-          <button type="button" className="zrg-knopf" disabled={laeuft || !abw.length} data-geste="ersatz-simulieren" onClick={rechnen}>{tt("Durchspielen")}</button>
+          <button type="button" className="zrg-knopf" disabled={laeuft || !abw.length} title={knopfGrundAn() && !laeuft && !abw.length ? tt("Zuerst mindestens ein abwesendes Profil wählen") : ""} data-geste="ersatz-simulieren" onClick={rechnen}>{tt("Durchspielen")}</button>
           {sim ? <button type="button" className="zrg-knopf" disabled={laeuft} onClick={() => speichern("training")}>{tt("Als Übung speichern")}</button> : null}
           {sim && darf ? <button type="button" className="zrg-knopf" data-haupt="" disabled={laeuft} onClick={() => speichern("entwurf")}>{tt("Als Entwurf speichern")}</button> : null}
         </div>
@@ -438,7 +439,7 @@ function Autonomie({ P, melden, start }) {
             {darf ? (
               <ul className="zrg-chips zrg-stufen" aria-label={tt("Stufe wählen")}>
                 {[1, 2, 3, 4, 5].map((n) => (
-                  <li key={n}><button type="button" className="zrg-chip" aria-pressed={z.stufe === n} disabled={laeuft === z.id || n === 5 || n > z.grenze || (n > 2 && n > z.stufe && n > z.verlauf.erlaubt)}
+                  <li key={n}><button type="button" className="zrg-chip" aria-pressed={z.stufe === n} disabled={laeuft === z.id || n === 5 || n > z.grenze || (n > 2 && n > z.stufe && n > z.verlauf.erlaubt)} title={knopfGrundAn() && laeuft !== z.id ? (n === 5 ? tt("Stufe 5 kommt später") : n > z.grenze ? tt("Über der Grenze dieser Zeile") : (n > 2 && n > z.stufe && n > z.verlauf.erlaubt) ? tt("Erst nach gemessenem Verlauf ohne Fehler") : "") : ""}
                     onClick={() => setze(z, n)}>{n}{n === 5 ? <small>{tt("bald")}</small> : null}</button></li>
                 ))}
               </ul>

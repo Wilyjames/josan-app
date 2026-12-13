@@ -8,6 +8,7 @@
 // ============================================================
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
+import { knopfGrundAn } from "../knopfGrund.js";   // fix:zwilling_knopf_grund_1213 (Z1, 13.12)
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { GLIEDER, STARTWERTE, ketteSumme, wochenMessen, bedingungenMessen, sollAbleiten, sollJeGlied, frische, frischeText, SOLL_QUELLEN } from "../stundenKette.js";
 import { sollSetzen, refusText, useStundenKetteDaten } from "../stundenKetteLaden.js";
@@ -197,7 +198,7 @@ export function StundenKetteAnsicht({ daten, faelle = [], heute, jetzt = new Dat
                     : <button type="button" className="zsk-knopf" data-geste="soll-zuruecksetzen" disabled={laeuft} onClick={() => geste(`glied:${sel.nr}`, "zuruecksetzen", null)}>{tt("Abgeleiteten Wert nehmen")}</button>}
                   <label className="zsk-feld">{tt("Neues Soll")}<input type="text" inputMode="decimal" value={entwurf} placeholder={String(R(selSoll.wert * 100))} aria-label={tt("Neues Soll in Prozent")}
                     onChange={(e) => setEntwurf(e.target.value.replace(/[^0-9.,]/g, ""))} />%</label>
-                  <button type="button" className="zsk-knopf" data-haupt="" data-geste="soll-ersetzen" disabled={laeuft || !gueltig(entwurf)}
+                  <button type="button" className="zsk-knopf" data-haupt="" data-geste="soll-ersetzen" disabled={laeuft || !gueltig(entwurf)} title={knopfGrundAn() && !laeuft && !gueltig(entwurf) ? tt("Einen Wert zwischen 0 und 100 % eingeben") : ""}
                     onClick={() => geste(`glied:${sel.nr}`, "ersetzen", Number(entwurf.replace(",", ".")) / 100)}>{tt("Ersetzen")}</button>
                 </div>
               ) : null}

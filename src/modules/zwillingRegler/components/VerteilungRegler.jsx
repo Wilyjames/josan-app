@@ -15,6 +15,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { tt } from "../../../i18n.js";
+import { knopfGrundAn } from "../knopfGrund.js";   // fix:zwilling_knopf_grund_1213 (Z1, 13.12)
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { BUERO_PROFILE } from "../stand.js";
 import { katalogLesen, zeileSetzen, vertretungSetzen, refusText, REFUS_SONST } from "../laden.js";
@@ -295,7 +296,7 @@ function Zeile({ z, darf, offen, oeffnen, speichern }) {
           <ul className="zvr-chips" aria-label={tt("Profile")}>
             <li><button type="button" className="zvr-chip" aria-pressed={cockpit} onClick={() => kippen("cockpit")}>{tt(EXTRA.cockpit)}</button></li>
             {BUERO_PROFILE.map((p) => (
-              <li key={p}><button type="button" className="zvr-chip" aria-pressed={cockpit || wahl.has(p)} disabled={cockpit} onClick={() => kippen(p)}>{tt(profilName(p))}</button></li>
+              <li key={p}><button type="button" className="zvr-chip" aria-pressed={cockpit || wahl.has(p)} disabled={cockpit} title={knopfGrundAn() && cockpit ? tt("Cockpit umfasst schon alle Büroprofile") : ""} onClick={() => kippen(p)}>{tt(profilName(p))}</button></li>
             ))}
             {["mitarbeiter", "sakra"].map((p) => (
               <li key={p}><button type="button" className="zvr-chip" aria-pressed={wahl.has(p)} onClick={() => kippen(p)}>{tt(profilName(p))}</button></li>
@@ -304,7 +305,7 @@ function Zeile({ z, darf, offen, oeffnen, speichern }) {
           <label>{tt("Grund (freiwillig)")}<input type="text" value={grund} maxLength={200} onChange={(e) => setGrund(e.target.value)} placeholder={tt("z. B. gehört zur Disposition")} /></label>
           <div className="zvr-reihe">
             <button type="button" className="zvr-knopf" onClick={oeffnen} disabled={laeuft}>{tt("Abbrechen")}</button>
-            <button type="button" className="zvr-knopf" data-haupt="" data-geste="zeile-speichern" disabled={laeuft || !wahl.size || gleich}
+            <button type="button" className="zvr-knopf" data-haupt="" data-geste="zeile-speichern" disabled={laeuft || !wahl.size || gleich} title={knopfGrundAn() && !laeuft ? (!wahl.size ? tt("Mindestens ein Profil wählen") : gleich ? tt("Keine Änderung zu speichern") : "") : ""}
               onClick={async () => { setLaeuft(true); try { await speichern([...wahl], grund.trim()); } finally { setLaeuft(false); } }}>{tt(laeuft ? "Wird gespeichert …" : "Speichern")}</button>
           </div>
         </div>
