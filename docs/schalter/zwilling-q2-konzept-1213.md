@@ -157,12 +157,12 @@ et tout le Leitstand (chaîne, tuiles, exceptions, poids) est recalculé par les
 nachgespielt » : la chaîne écrite UNE fois à la clôture (`zwilling_kette_woche`, jamais réécrite) contre la même semaine
 avec le stand d'aujourd'hui, maillon par maillon (un écart est marqué) ; rien de gesichert → l'écran le dit. Aucune
 lecture nouvelle ; les heures de la chaîne seulement (ni paie, ni santé, ni personne). « Par qui, quand » (fermé sur
-autorisation de Z1, migration additive `20261213628000_q2_kette_woche_wer_wann`) : la MÊME lecture
+autorisation de Z1, migration additive `20261213730200_q2_kette_woche_wer_wann`) : la MÊME lecture
 `zwilling_kette_woche_lesen` (mêmes gardes, même signature, mêmes droits ; aucune table, colonne ni RLS touchée — les
 colonnes `geschrieben_am` / `geschrieben_von` existaient depuis 20261213140000) rend aussi, par ligne, l'instant
 d'écriture, le PROFIL principal de l'auteur (jamais un nom ni un uuid) et ses Vertretungen ce jour-là ; l'écran dit
 « Gesichert am 30.11.2026, 08:14 · von: Geschäftsführung (in Vertretung für: …) », ou, serveur d'avant la migration,
-« Wer und wann gesichert hat: vom Server nicht geliefert. ». Inverse : `supabase/rollback/20261213628000_…_inverse.sql`
+« Wer und wann gesichert hat: vom Server nicht geliefert. ». Inverse : `supabase/rollback/20261213730200_…_inverse.sql`
 (la lecture d'avant, rien d'effacé). La migration n'est appliquée nulle part. Banc PGlite
 `src/modules/zwillingRegler/leitstand/__tests__/q2-kette-woche-wer-wann-pglite.test.js`. Capture
 `leitstand-wer-wann-{2560,1920,1440,390}-{hell,dunkel}.png` (scène `?q2=1&wer=1&z=woche:2026-11-23`) — relue. Fichiers : `q2/wocheNachspielen.js` et `q2/WocheNachspielen.jsx`

@@ -1,4 +1,4 @@
--- Inverse de 20261213628000_q2_kette_woche_wer_wann : la lecture d'avant (20261213140000), à l'identique.
+-- Inverse de 20261213730200_q2_kette_woche_wer_wann : la lecture d'avant (20261213140000), à l'identique.
 -- Rien n'est effacé : geschrieben_am et geschrieben_von restent dans la table, seulement plus rendus.
 create or replace function public.zwilling_kette_woche_lesen()
 returns jsonb language plpgsql stable security definer set search_path = '' as $$

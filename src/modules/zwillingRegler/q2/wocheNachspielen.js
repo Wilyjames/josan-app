@@ -82,7 +82,7 @@ export function damalsUndHeute(historie, montag, kette) {
   return { gesichert: z.length > 0, zeilen, wer: werUndWann(z) };
 }
 
-/** « Par qui, quand » (20261213628000) : l'instant d'écriture, le PROFIL principal de l'auteur (jamais un nom) et ses
+/** « Par qui, quand » (20261213730200) : l'instant d'écriture, le PROFIL principal de l'auteur (jamais un nom) et ses
  *  Vertretungen ce jour-là. → { am, profil, vertretung: [] } ; null si le serveur ne les rend pas (lecture d'avant). */
 export function werUndWann(zeilen) {
   const z = (Array.isArray(zeilen) ? zeilen : []).find((x) => x && x.geschrieben_am);

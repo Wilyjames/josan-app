@@ -74,7 +74,7 @@ describe("① le calcul pur", () => {
 const klassisch = (p = {}) => r(h(LeitstandAnsicht, { daten: DATEN, faelle: FAELLE, heute: HEUTE, jetzt: new Date(`${HEUTE}T10:00:00Z`), onGehZu: () => {}, ...p }));
 const premium = (p = {}) => r(h(LeitstandPremiumAnsicht, { daten: DATEN, faelle: FAELLE, heute: HEUTE, jetzt: new Date(`${HEUTE}T10:00:00Z`), onGehZu: () => {}, ...p }));
 
-describe("①b par qui, quand (20261213628000)", () => {
+describe("①b par qui, quand (20261213730200)", () => {
   it("l'instant, le PROFIL de l'auteur (jamais un nom), ses Vertretungen ; lecture d'avant : null", () => {
     const z = [{ montag: "2026-11-30", glied: 1, stunden: 320, geschrieben_am: "2026-12-07T07:14:00Z", durch_profil: "einsatzleiter", in_vertretung: ["chefin"] }];
     const w = werUndWann(z);

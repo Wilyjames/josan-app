@@ -1,5 +1,5 @@
 // ============================================================
-//  Z1 · Q2 ligne 80, reste « par qui, quand » (13.12.2026) — 20261213628000_q2_kette_woche_wer_wann, sur l'arbre ENTIER.
+//  Z1 · Q2 ligne 80, reste « par qui, quand » (13.12.2026) — 20261213730200_q2_kette_woche_wer_wann, sur l'arbre ENTIER.
 //   ① le fichier : une seule fonction remplacée (même signature), aucune table / colonne / RLS touchée, aucune paie ;
 //      inverse : la lecture d'avant, sans effacement ;
 //   ② la lecture rend, par ligne, geschrieben_am, le profil principal de l'auteur (jamais un nom, jamais un uuid) et ses
@@ -14,7 +14,7 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, KONTEN } from "../../../../__tests__/m2-s-droits/_welt.js";
 
 const J = (x) => JSON.stringify(x);
-const MIGRATION = "20261213628000_q2_kette_woche_wer_wann.sql";
+const MIGRATION = "20261213730200_q2_kette_woche_wer_wann.sql";
 const lies = (f) => fs.readFileSync(path.join(process.cwd(), f), "utf8");
 const MIG = lies(`supabase/migrations/${MIGRATION}`);
 const INV = lies(`supabase/rollback/${MIGRATION.replace(".sql", "_inverse.sql")}`);

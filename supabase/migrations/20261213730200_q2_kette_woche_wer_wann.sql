@@ -7,7 +7,7 @@
 --    · durch_profil    — le profil principal de l'auteur (zwilling_verteil_profile, profil principal seul), JAMAIS un nom ;
 --    · in_vertretung   — les profils que l'auteur remplaçait ce jour-là (zwilling_vertreten_von), [] sinon.
 --  Additif : aucune table, aucune colonne, aucune RLS changées ; une seule fonction remplacée, même signature, mêmes droits.
---  Aucune donnée de paie ni de santé. Inverse : supabase/rollback/20261213628000_q2_kette_woche_wer_wann_inverse.sql
+--  Aucune donnée de paie ni de santé. Inverse : supabase/rollback/20261213730200_q2_kette_woche_wer_wann_inverse.sql
 --  (la lecture d'avant, à l'identique ; rien n'est effacé).
 -- =============================================================================
 
