@@ -28,18 +28,19 @@ Après :
 Écran `monat` : en tête, « gemessen und vorhergesagt » (verhalten/PeriodeZwilling.jsx, règle periodeZwilling.js) — des
 heures et des Schichten, aucun montant ; les semaines sont celles que l'écran a déjà (`data.weeks`), aucune lecture neuve.
 L'action « Status im Plan nachtragen » ouvre la semaine de la première Schicht passée sans statut (`setWi` + `go("plan")`,
-comme `openWeek` de l'écran Quartal).
+comme `openWeek` de l'écran Quartal). Le panneau est une expression à part, posée devant : `{view==="monat"&&<MonatView `
+reste mot pour mot (épinglé par r17-monat-ist). L'extrait « avant » porte l'indentation du début de ligne.
 
 Avant (extrait, mot pour mot) :
 
 ```js
-{view==="monat"&&<MonatView {...props} goto={go}/>}
+        {view==="monat"&&<MonatView
 ```
 
 Après :
 
 ```js
-{view==="monat"&&<><ZwVh.PeriodeZwilling weeks={data.weeks} art="monat" oeffnen={(e)=>{const i=(data.weeks||[]).findIndex((w)=>w&&w.tag===e.weekTag);if(i>=0)setWi(i);go("plan");}}/><MonatView {...props} goto={go}/></>}
+        {view==="monat"&&<ZwVh.PeriodeZwilling weeks={data.weeks} art="monat" oeffnen={(e)=>{const i=(data.weeks||[]).findIndex((w)=>w&&w.tag===e.weekTag);if(i>=0)setWi(i);go("plan");}}/>}{view==="monat"&&<MonatView
 ```
 
 ## Ligne 5731
