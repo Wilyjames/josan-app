@@ -20,6 +20,13 @@ const euro = (n) => (Number.isFinite(Number(n)) && n !== null && n !== ""
 // ------------------------------------------------------------
 //  KRAFTSTOFF — demandes de Tankgeld et leurs Tankbelege.
 // ------------------------------------------------------------
+// N4 (13.12, app-B BAS) : les statuts se disent en mots, jamais en code brut (« beleg_erhalten », « bestaetigt »).
+export const KS_STATUS_WORT = Object.freeze({ eingereicht: "eingereicht", angenommen: "angenommen", ausgezahlt: "ausgezahlt",
+  beleg_erhalten: "Beleg erhalten", abgeschlossen: "abgeschlossen", abgelehnt: "abgelehnt" });
+export const BELEG_STATUS_WORT = Object.freeze({ eingereicht: "eingereicht", geprueft: "geprüft", fehlt: "fehlt" });
+export const LOHNABZUG_STATUS_WORT = Object.freeze({ vorgeschlagen: "prüfen", bestaetigt: "bestätigt", abgelehnt: "abgelehnt", storniert: "storniert" });
+const wort = (tafel, s, sonst) => tafel[s] || sonst;
+
 const belegDeckung = (beleg) => {
   const s = txt(beleg && beleg.status);
   if (!beleg || !s || s === "fehlt") return "fehlt";
@@ -47,7 +54,7 @@ export function kraftstoffEintraege(leitstand) {
     }
     if (!BELEG_PHASE.includes(status)) {   // audit C2 (30.11) : « beleg_erhalten » (Beleg déposé, Prüfung en attente) n'est pas réglé
       aus.push({ id: "ks-anfrage:" + a.id, art: "tankgeld", stand: "erledigt", objekt: wer, datum,
-        titel: "Tankgeld-Anfrage " + (status || "abgeschlossen"), herkunft: "kraftstoffRepository.leitstand", geste });
+        titel: "Tankgeld-Anfrage " + wort(KS_STATUS_WORT, status, status ? "erledigt" : "abgeschlossen"), herkunft: "kraftstoffRepository.leitstand", geste });
       continue;
     }
     const deckung = belegDeckung(a.beleg);
@@ -55,7 +62,7 @@ export function kraftstoffEintraege(leitstand) {
     const stand = deckung === "vorhanden" ? "erledigt" : deckung === "teilweise" ? "neu" : "in_arbeit";
     aus.push({ id: "ks-beleg:" + a.id, art: "beleg", stand, objekt: wer,
       datum: txt(a.beleg && a.beleg.createdAt) || datum,
-      titel: deckung === "teilweise" ? `Tankbeleg prüfen (${bs})` : deckung === "fehlt" ? "Tankbeleg fehlt noch" : "Tankbeleg geprüft",
+      titel: deckung === "teilweise" ? `Tankbeleg prüfen (${wort(BELEG_STATUS_WORT, bs, "eingereicht")})` : deckung === "fehlt" ? "Tankbeleg fehlt noch" : "Tankbeleg geprüft",
       herkunft: "kraftstoffRepository.leitstand", geste, beleg: deckung,
       dokument: a.beleg && a.beleg.dateiId ? { dateiId: a.beleg.dateiId } : null });
   }
@@ -94,12 +101,22 @@ export function lohnEintraege(lohnabzuege) {
     if (!z || !z.id) continue;
     const s = txt(z.status);
     aus.push({ id: "lohn-abzug:" + z.id, art: "abzug", stand: s === "vorgeschlagen" ? "neu" : "erledigt",
-      titel: `Lohnabzug ${euro(z.betrag) || ""} ${s === "vorgeschlagen" ? "prüfen" : s}`.replace(/\s+/g, " ").trim(),
+      titel: `Lohnabzug ${euro(z.betrag) || ""} ${wort(LOHNABZUG_STATUS_WORT, s, "erledigt")}`.replace(/\s+/g, " ").trim(),
       objekt: txt(z.maName) || null, zeitraum: txt(z.monat) || null,
       datum: txt(z.vorgeschlagenAm || z.createdAt) || null,
       herkunft: "kraftstoffRepository.lohnabzuege", geste: { ansicht: "lohn", id: z.id } });
   }
   return aus;
+}
+
+/** N4 (13.12, app-B MOYEN) — LE MONTANT ET LE NOM D'UNE RETENUE PAR PERSONNE ne se montrent qu'aux profils
+ *  qui lisent le Lohn par personne (`siehtLohnJePerson` : master, chefin, lohn). La boîte « Lohn » s'ouvre à
+ *  tout profil qui a la vue `lohn` (qm par exemple) : pour lui, AFFICHAGE masqué — titre sans montant, pas de
+ *  nom. Aucun calcul, aucune lecture, aucune donnée stockée ne change. */
+export function lohnSichtMaskieren(eintraege) {
+  return (Array.isArray(eintraege) ? eintraege : []).map((e) => (e && e.domaene === "lohn"
+    ? { ...e, objekt: null, titel: String(e.titel || "").replace(/\s*-?[\d.]+,\d{2}\s*€/g, "").replace(/\s+/g, " ").trim() }
+    : e));
 }
 
 /** Les lecteurs réels, chargés à la demande (rien n'est importé tant que

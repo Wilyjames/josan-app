@@ -105,6 +105,12 @@ describe("① la clé", () => {
 // Les paires ajoutées (texte d'aujourd'hui → texte d'hier) : les retirer rend le fichier d'hier, au md5 près.
 const PAARE = {
   "../components/KraftstoffLeitstand.jsx": { md5: "23823be293ececa15f2c537c825edaf4", paare: [
+    // N4 (13.12, app-B MOYEN « Durchführung nicht gelesen ») : paires ajoutées après le lot Lexoffice, retirées d'abord.
+    ["/durchfuehrung/logic.js\"; import { leseFehlerFuer } from \"../../../lib/leseFehler.js\"; const DURCH_UNGELESEN = \"Durchführung nicht gelesen — Rückzahlungsfälle unvollständig\";   // N4 (13.12) : sGet ne jette pas — la Durchführung non lue se lit au Lesefehler-Stand", "/durchfuehrung/logic.js\";"],
+    ["> sGet(DURCH_KEY, {}) }); const durchGelesen = !!durchQ.isSuccess && !leseFehlerFuer(DURCH_KEY), durchFehlt = !durchGelesen && (!!durchQ.isError || !!durchQ.isSuccess);   // N4 (13.12, app-B MOYEN) : lecture tombée = les cas « nicht durchgeführt » manquent — le compteur dit « — » et l'écran le dit ; en cours : aucun chiffre incomplet", "> sGet(DURCH_KEY, {}) });"],
+    [">↩ {tt(\"Rückzahlungen\")}{durchFehlt ? <i className=\"seg-badge\" data-anker=\"kraftstoff.rueck-ungelesen\" title={tt(DURCH_UNGELESEN)} aria-label={tt(DURCH_UNGELESEN)}>—</i> : durchGelesen && ", ">↩ {tt(\"Rückzahlungen\")}{"],
+    ["dnungListe} rueckFaelle={durchGelesen ? rueckFaelle : null", "dnungListe} rueckFaelle={rueckFaelle"],
+    ["     {seg === \"rueck\" && durchFehlt && <div className=\"hint\" role=\"status\" data-anker=\"kraftstoff.durchfuehrung-ungelesen\">{tt(DURCH_UNGELESEN)}</div>}{seg === \"rueck\" && ", "     {seg === \"rueck\" && "],
     ['import { lexofficeTabAn, KF_BEREICHE_1212, KF_REITER_LABEL_1212 } from "../lexofficeTab1212.js"; import LeitstandLexoffice from "./LeitstandLexoffice.jsx"; import { useLexofficeTabZahl } from "../lexofficeTabKarte.js";   // M3 12.12 kraftstoff:lexoffice_tab_1212 (AUS : les tables d\'hier, rien de monté)\n', ""],
     ['import { KF_BEREICHE as KF_BEREICHE_BASIS, KF_REITER_LABEL as KF_REITER_LABEL_BASIS } from "../kfBereiche.js";', 'import { KF_BEREICHE, KF_REITER_LABEL } from "../kfBereiche.js";'],
     [`  // M3 12.12 kraftstoff:lexoffice_tab_1212 — AN : l'onglet « Lexoffice » (Bereich Belege & Geld) rassemble tout l'envoi vers

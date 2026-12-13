@@ -148,11 +148,14 @@ describe("③ l'écran du MA (Anträge › MaAntragAktionen) et la boîte du dé
     gt.gespraechTermineVergessen();
     expect(await gt.gespraechTermineLesen({ client: client({ data: null, error: { code: "42501" } }) })).toEqual([]);
   });
-  it("la boîte : un champ datetime-local, une fin, un lieu ≤ 60 ; le Thema n'y est pas", () => {
+  // N4 (13.12, audit app-A MOYEN) : le début n'est plus un datetime-local natif (gabarit du navigateur dans sa langue) —
+  // DatumFeld + ZeitFeld de la maison, même valeur « JJJJ-MM-TTTHH:MM » ; la fin = ZeitFeld.
+  it("la boîte : date + heure de la maison (plus de datetime-local natif), une fin, un lieu ≤ 60 ; le Thema n'y est pas", () => {
     expect(dlg).not.toBe(null);
     const h = renderToStaticMarkup(createElement(dlg.default, { name: "Testa Muster", onFertig: () => {} }));
-    expect(h).toContain('type="datetime-local"');
-    expect(h).toContain('type="time"');
+    expect(h).not.toContain('type="datetime-local"');
+    expect(h).toMatch(/class="datum-feld[^"]*"[^>]*>[<]input type="date" id="gespraech-termin-beginn"/);
+    expect((h.match(/class="zeit-feld[^"]*"[^>]*><input type="time"/g) || []).length).toBe(2);
     expect(h).toContain('maxLength="60"');
     expect(h).toContain("Testa Muster");
     expect(h).not.toContain("Thema privat");

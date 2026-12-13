@@ -43,7 +43,7 @@ import { abschlussRepository } from "../../abschluss/repository.js";
 // §14.1/§14.2 — le droit vient de la matrice des profils, et l acte passe
 // par la commande qui porte ses sept etapes.
 import { rechteDienst } from "../../../lib/dienste.js";
-import { durchfuehrungAbschliessen } from "../../../lib/befehle.metier.js";
+import { durchfuehrungAbschliessen } from "../../../lib/befehle.metier.js"; import { KRANK_DF_GLOCKE_NICHT_GESENDET } from "../../abwesenheit/krankDfTexte.js";   // N4 (13.12)
 import PraesenzKontrolle from "./PraesenzKontrolle.jsx"; import AblehnungKorrigieren from "../../bestaetigung/components/AblehnungKorrigieren.jsx"; import { useBestaetigung } from "../../bestaetigung/hooks.js";   // HOTFIX 10.11.2026 (Proprietaire) : une Schicht refusée puis travaillée — la ligne où on clique « Durchgeführt » porte aussi le geste qui corrige le refus (même ligne : les numéros de ce fichier sont cités par LAUF-4)
 import { monatZuVorab } from "../../abschluss/monatZuKlartext.js"; import KpiKachel from "../../../components/KpiKachel.jsx"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { DURCH_KEY } from "../logic.js";   // T28 (12.11) : la panne n'est pas « rien »
 
@@ -231,7 +231,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
 
   const setze = async (z, status, extra = {}) => { const lk = zeilenId(z); if (laeuft.current.has(lk)) return false; laeuft.current.add(lk);   // MOD-DF-1111 ④ : le second tap n'est pas un second geste · ③ : rend `true` quand c'est écrit, `false` quand c'est refusé
     try {
-      await durchfuehrungAbschliessen({
+      const erg = await durchfuehrungAbschliessen({
         tag: week.tag, name: z.name, maId: maIdVon(z.name), schichtKey: z.schichtKey, planRef: planRefVon(z),
         status, akteur, drole, baustelle: z.baustelle, overrides: schreibRechte || (sd && sd.schreibrechte) || null,   // FAUTE-A2-partiels-26 : les mêmes surcharges que `darf` (lues par la commande sous EIN)
         datumLabel: z.datum ? dateLabel(z.datum) : "",
@@ -240,7 +240,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
         schichtDatum: z.datum ? isoDay(z.datum) : "",
         ...extra,
       });
-      toast && toast("✓ " + tt(durchMeta(status).label)); return true;
+      toast && toast("✓ " + tt(durchMeta(status).label)); const km = erg && erg.ergebnis && erg.ergebnis.krankmeldung; if (km && km.benachrichtigt === false) toast && toast(tt(KRANK_DF_GLOCKE_NICHT_GESENDET), "warn"); return true;   // N4 (13.12, app-A MOYEN) : la Verwaltung non sonnée (cloche tombée) — l'écran le DIT
     } catch (e) { toast && toast(tt(e.message || "Fehlgeschlagen"), "err"); return false; } finally { laeuft.current.delete(lk); }
   };
 

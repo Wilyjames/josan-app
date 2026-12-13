@@ -7,7 +7,7 @@
 // ============================================================
 import { Fragment, useEffect, useMemo, useState } from "react"; import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
-import { DROLE_LABEL, SCHREIB_BEREICHE, ALLE_PROFILE, ROLE_TOPICS, TOPICS, DISPO_ALLOW } from "../../../lib/roles.js";
+import { DROLE_LABEL, SCHREIB_BEREICHE, ALLE_PROFILE, ROLE_TOPICS, TOPICS, ansichtenVon } from "../../../lib/roles.js";
 import { rechtOderStandard } from "../../../lib/rechteSpeicher.js";
 import { DEMO } from "../../../lib/storage.js";
 import { statusVon, statusBauen, meinStatusSpeichern, meinStatusAufruf } from "../modern.js";
@@ -274,12 +274,12 @@ export function ProfilPanel({ foto = null, name, drole, onKonto, ich = null, dis
   const aushang = ALLE_PROFILE.filter((d) => rechtOderStandard("schreiben.anschlaege", d, ["master", "chefin", "teamleiter", "einsatzleiter", "material", "unterkunft", "verwaltung", "projektmanager"]))   // le repli = le standard du catalogue (banc W4 : littéral, comparé au catalogue)
     .sort((a, b) => (std.indexOf(a) < 0 ? 99 : std.indexOf(a)) - (std.indexOf(b) < 0 ? 99 : std.indexOf(b)));
   // KOMM-DESIGN-6 : « 📢 An ALLE » = tous les sujets (ROLE_TOPICS, l'ancien allTopics) ; Anheften = schreiben.chat_anheften
-  // (migration 20261108240000, standard master/chefin/teamleiter) ; Aufgaben zuweisen = todosall (DISPO_ALLOW).
+  // (migration 20261108240000, standard master/chefin/teamleiter) ; Aufgaben zuweisen = todosall de la matrice EN DIRECT (ansichtenVon, comme le menu — N4 13.12, app-A BAS ; avant : la liste du code DISPO_ALLOW).
   const nT = Object.keys(TOPICS).length;
   const gesten = profilRechteSatz([
     ["„📢 An ALLE“", ALLE_PROFILE.filter((d) => (ROLE_TOPICS[d] || []).length === nT)],
     ["Anheften", ALLE_PROFILE.filter((d) => rechtOderStandard("schreiben.chat_anheften", d, ["master", "chefin", "teamleiter"]))],
-    ["Aufgaben zuweisen", ALLE_PROFILE.filter((d) => (DISPO_ALLOW[d] || []).includes("todosall"))],
+    ["Aufgaben zuweisen", ALLE_PROFILE.filter((d) => ansichtenVon(d).includes("todosall"))],
   ], (d) => tt(DROLE_LABEL[d] || d));
   return <>
     <div className="lh"><h1>{tt("Profil")}</h1></div>

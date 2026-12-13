@@ -10,11 +10,11 @@
 // ============================================================
 import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../i18n.js"; import { ueberlauf } from "../gemeinsam/ueberlauf.js";   // 13.11 hotfix : les rangées d onglets coupées à 390 disent qu elles continuent (fondu : gemeinsam/zentraleBand.css, déjà dans la coque : pas d asset de plus)
-import { ansichtenVon } from "../../lib/roles.js";
+import { ansichtenVon, siehtLohnJePerson } from "../../lib/roles.js";
 import { zuSchirm } from "../suche/ziel.js";
 import { sichtbareDomaenen, quellenLesen, zuErledigen, nachZeitraum, abdeckung,
   DRINGLICHKEIT, DRINGLICHKEIT_WORT, STUFEN, STUFE_WORT, STAND_WORT, zaehler } from "./logik.js";
-import { standardQuellen } from "./quellen.js";
+import { standardQuellen, lohnSichtMaskieren } from "./quellen.js";
 
 const LESUNGEN = Object.freeze(["erledigen", "zeitraum", "abdeckung"]);
 const LESUNG_WORT = Object.freeze({ erledigen: "Zu erledigen", zeitraum: "Nach Zeitraum", abdeckung: "Abdeckung" });
@@ -45,7 +45,9 @@ export function DomaenenPostfachInhalt({ drole = "", ansichten = null, quellen =
   }, [domaenen, quellen]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!domaenen.length) return null;
   const aktiv = domaenen.find((d) => d.id === domaene) || domaenen[0];
-  const erg = ergebnisse && ergebnisse.find((r) => r.domaene === aktiv.id);
+  const roh = ergebnisse && ergebnisse.find((r) => r.domaene === aktiv.id);
+  // N4 (13.12, app-B MOYEN) : sans `sonder.verdienst_je_person`, le Lohn-Postfach ne montre ni montant ni nom (affichage seul).
+  const erg = roh && roh.ok && aktiv.id === "lohn" && !siehtLohnJePerson(drole) ? { ...roh, eintraege: lohnSichtMaskieren(roh.eintraege) } : roh;
   const abd = erg && erg.ok ? abdeckung(aktiv.id, erg.eintraege) : null;
   const lesungen = LESUNGEN.filter((l) => l !== "abdeckung" || aktiv.abdeckung);
   const l = lesungen.includes(lesung) ? lesung : "erledigen";
