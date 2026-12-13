@@ -72,7 +72,7 @@ describe("① les fichiers", () => {
     expect(MIGS[0]).toBe("20261213630000_zwilling_messung_alles.sql");
     for (const f of MIGS) {
       const code = lies(`supabase/migrations/${f}`).split("\n").filter((l) => !l.trim().startsWith("--")).join("\n");
-      expect(code, f).not.toMatch(/\bdelete\s+from\b|\b(drop|truncate)\b|\balter table (?!public\.zwilling_messung_(beginn|geste) enable row level security)/i);
+      expect(code, f).not.toMatch(/\bdelete\s+from\b|\b(drop|truncate)\b|\balter table (?!public\.(zwilling_messung_(beginn|geste)|zwilling_fakt_stunden) enable row level security)/i);
       const inv = lies(`supabase/rollback/${f.replace(".sql", "_inverse.sql")}`).split("\n").filter((l) => !l.trim().startsWith("--")).join("\n");
       expect(inv, f).not.toMatch(/\bdelete\s+from\b|\b(drop|truncate)\b/i);
     }
@@ -83,7 +83,7 @@ describe("① les fichiers", () => {
     expect(geaendert).toEqual([]);   // aucune fonction existante redéfinie
   });
   it("tables neuves : RLS, aucun droit direct, ligne tabellen_klassen", async () => {
-    for (const t of ["zwilling_messung_beginn", "zwilling_messung_geste"]) {
+    for (const t of ["zwilling_messung_beginn", "zwilling_messung_geste", ...(hat("fakt_stunden") ? ["zwilling_fakt_stunden"] : [])]) {
       expect((await q("select relrowsecurity r from pg_class where oid = $1::regclass", [`public.${t}`]))[0].r).toBe(true);
       expect((await q("select count(*)::int r from public.tabellen_klassen where tabelle = $1", [t]))[0].r).toBe(1);
       expect(await als("chefin", `select count(*)::int r from public.${t}`)).toBe("42501");
@@ -340,6 +340,45 @@ describe("⑤ donnée vide et « seit »", () => {
   it.runIf(hat("diagnose"))("« seit » posé une fois, jamais avancé", async () => {
     await q("update public.zwilling_messung_beginn set seit = '2026-12-01T08:00:00Z' where quelle = 'diagnose'");
     expect((await lesen("master")).quellen.diagnose.seit).toBe("2026-12-01");
+  });
+});
+
+describe("⑦ 76 — heures en jeu stockées au serveur", () => {
+  const setzen = (k, m) => als(k, "select public.zwilling_messung_stunden_setzen($1::jsonb) r", [J(m)]);
+  it.runIf(hat("fakt_stunden"))("dépôt par le Träger du fait seulement ; un fait invisible est ignoré ; valeurs refusées", async () => {
+    expect(await setzen("unterkunft", [{ id: "ereignis:planaenderung:aa", h: 12.54, schichten: 2 }, { id: "ereignis:planaenderung:bb", h: 4 }, { id: "gibt:es:nicht", h: 3 }])).toEqual({ gespeichert: 2 });
+    expect(await setzen("statistiker", [{ id: "ereignis:planaenderung:aa", h: 99 }])).toEqual({ gespeichert: 0 });
+    expect(await setzen("ma", [{ id: "ereignis:planaenderung:aa", h: 99 }])).toBe("42501");
+    expect(await setzen("anon", [])).toBe("42501");
+    expect(await setzen("unterkunft", [{ id: "ereignis:planaenderung:aa", h: -1 }])).toBe("22023");
+    expect(await setzen("unterkunft", [{ id: "ereignis:planaenderung:aa", h: "12" }])).toBe("22023");
+    expect(await setzen("unterkunft", Array.from({ length: 201 }, () => ({ id: "ereignis:planaenderung:aa", h: 1 })))).toBe("22023");
+    expect((await q("select h::text, schichten from public.zwilling_fakt_stunden order by fakt_id"))).toEqual([{ h: "12.5", schichten: 2 }, { h: "4.0", schichten: null }]);
+  });
+  it.runIf(hat("fakt_stunden"))("somme serveur : connues sommées, inconnues comptées à part (jamais zéro), meilleure action ; droits ; AUS", async () => {
+    const r = await als("unterkunft", "select public.zwilling_messung_im_spiel('unterkunft') r");
+    expect([Number(r.summe), r.gemessen, r.unbekannt, Number(r.beste.h), r.beste.titel]).toEqual([16.5, 2, 1, 12.5, "Planänderung · KW 50"]);
+    expect(r.stand).toBeTruthy();
+    expect(r.quelle).toMatch(/Wochenplan/);
+    expect(await als("lohn", "select public.zwilling_messung_im_spiel('unterkunft') r")).toBe("42501");
+    expect(await als("ma", "select public.zwilling_messung_im_spiel('unterkunft') r")).toBe("42501");
+    expect(await als("unterkunft", "select count(*)::int r from public.zwilling_fakt_stunden")).toBe("42501");
+    const leer = await als("statistiker", "select public.zwilling_messung_im_spiel('statistiker') r");
+    expect([leer.summe, leer.gemessen, leer.unbekannt, leer.beste]).toEqual([null, 0, 0, null]);
+    await ohne(KEY);
+    expect(await setzen("unterkunft", [{ id: "ereignis:planaenderung:aa", h: 1 }])).toBe("55000");
+    expect(await als("unterkunft", "select public.zwilling_messung_im_spiel('unterkunft') r")).toBe("42501");
+    await schalter({ [KEY]: "an" });
+    expect(Number((await q("select h from public.zwilling_fakt_stunden where fakt_id = 'ereignis:planaenderung:aa'"))[0].h)).toBe(12.5);
+  });
+  it.runIf(hat("fakt_stunden"))("inverse : droits retirés, lignes gardées", async () => {
+    const n = (await q("select count(*)::int r from public.zwilling_fakt_stunden"))[0].r;
+    const inv = lies("supabase/rollback/20261213631000_zwilling_messung_fakt_stunden_inverse.sql");
+    await W.exec(inv);
+    expect(await setzen("unterkunft", [])).toBe("42501");
+    expect(await als("unterkunft", "select public.zwilling_messung_im_spiel('unterkunft') r")).toBe("42501");
+    await W.exec("grant execute on function public.zwilling_messung_stunden_setzen(jsonb) to authenticated; grant execute on function public.zwilling_messung_im_spiel(text) to authenticated");
+    expect((await q("select count(*)::int r from public.zwilling_fakt_stunden"))[0].r).toBe(n);
   });
 });
 

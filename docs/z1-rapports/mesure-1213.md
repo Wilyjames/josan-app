@@ -58,6 +58,13 @@ taux d'absence (il faut l'effectif) ne sont pas mesurés ici ; 315 compte les pe
 (le croisement avec le Wochenplan reste la règle `fahrt_nach_planaenderung`, objectif voisin) ; 255 : le manifeste se
 régénère par `node scripts/messung-schalter-manifest.mjs` (`--pruefen` dit s'il est périmé) — à mettre dans le build par Z1.
 
+### Lignes reprises de C (« en partie » dont le trou est une mesure)
+
+| Ligne | Trou | Mesure posée (clé `zwilling:messung_alles_1213`) | Sha | Bancs |
+|---|---|---|---|---|
+| 145 | Material, Statistik, Notation : « nicht gemessen » faute d'heures | chaque constat porte son unité propre et sa quantité (Stück unter Mindestbestand / Tage überfällig · bis zur Frist / Fälle), plus de `stunden: 0` ; AUS à l'octet | `d93ba1b354` | `messung-einheit-145.test.js` |
+| 76 | heures en jeu calculées au client, jamais stockées au serveur | migration `20261213631000` : table `zwilling_fakt_stunden` (RLS, tabellen_klassen), dépôt `zwilling_messung_stunden_setzen` (le Träger du fait seulement ; fait invisible ignoré), somme `zwilling_messung_im_spiel(profil)` (summe, gemessen, unbekannt jamais compté zéro, stand, beste) ; le navigateur dépose la mesure du plan qu'il fait déjà (au plus 1×/min, seulement le changé) | voir commit « ligne 76 » | `messung-stunden-76.test.js`, `messung-alles-1213-pglite.test.js` ⑦ |
+
 ## Bancs
 
 - `src/modules/zwillingRegler/messung/__tests__/messung-alles-1213-pglite.test.js` (arbre entier) : 23/23 UTC · 23/23 Berlin —
