@@ -1,0 +1,94 @@
+# Plan de travail Z1 : Josan Zwilling, rouges, réseau, écrans, circuits, Josan voll (13.12.2026)
+
+Ce plan fait foi pour toutes les sessions et tous les agents de Z1. On le suit dans l'ordre. Chaque lot a un responsable, une liste de points tirée des audits et une preuve exigée.
+
+## 0. Règles de méthode (contre le travail superficiel)
+
+1. **« Fait » veut dire prouvé.**
+   - Un point n'est « fait » que si le comportement est codé, que des bancs EXÉCUTÉS le prouvent (UTC puis Europe/Berlin), que les captures sont relues (390 et 1440 px, clair et sombre), qu'il est posé en prod et que sa clé y est allumée.
+   - Une phrase affichée à l'écran n'est jamais une capacité.
+   - Lire le code ne prouve rien.
+2. **Les audits fixent la liste.**
+   - Concept : `konzept-A-1213.md` (ch. 1-8, 217 lignes) et `konzept-B-1213.md` (ch. 9-17, 180 lignes).
+   - Application : `app-A`, `app-B`, `app-C`, `app-BUSINESS`, plus `serveur-1213.md`.
+   - Chaque ligne PARTIEL ou MANQUE a un lot ci-dessous. Aucune ligne n'est oubliée.
+3. **Un lot rend toujours la même chose** : un commit poussé, un rapport `docs/z1-rapports/<lot>.md` et les compteurs des bancs. Une ligne d'audit non traitée est écrite comme « reste », avec sa raison.
+4. **Chaque pose suit cet ordre, sans exception** :
+   1. fusion dans `z1/zwilling-fusion-1213` ;
+   2. bancs de la fusion, en UTC puis en Europe/Berlin ;
+   3. captures relues ;
+   4. contrôle de paie avant ;
+   5. staging (dg-m8), clé allumée en staging, fumée, contrôle de paie ;
+   6. prod : carte, puis dg-m8, puis clés allumées une à une avec un contrôle de paie après chacune ;
+   7. « PROD = sha » écrit au bus.
+5. **Règles de la propriétaire** : paie intouchable, clés interdites jamais allumées, lignes eig intouchables, jamais de DELETE en prod, aucun nom ni secret dans le dépôt.
+
+## 1. Lot R : plus aucun rouge dans la suite de tests
+
+- **Ce qu'il faut couvrir** : les 10 264 fichiers de bancs.
+- **Qui** : 8 sessions cloud, chacune avec sa propre machine, branches `z1/rouge-t0-1213` à `z1/rouge-t7-1213`. La tranche N est la Nème part, déterministe, de la liste des bancs à 60650ad04d. La tranche 7 passe aussi les bancs navigateur et le build Vite.
+- **Preuve** : la tranche entière verte dans les deux fuseaux, compteurs chiffrés.
+- **État** : lancé à 07:46Z.
+
+## 2. Lot C : concept Zwilling, ligne par ligne
+
+Correspondance entre les points des audits et les lots. Les agents fix1 à fix5, r36 et josan-voll2 tournent déjà.
+
+| point de l'audit | contenu | lot |
+|---|---|---|
+| A1, B6 | conditions sur les 4 semaines à venir, « System » non mesuré, Leitstand (tuiles, tri par heures, options) | fix2 (Leitstand), fix1 (conditions) |
+| A2 | les Fristen agissent dans l'app (Abläufe, règles, relances), onglet Fristen à 5 sortes × 3 portées | fix2 (`zwilling:fristen_wirken_1213`) |
+| A3, A4, B10 | Soll déduit (contrat, historique, LV), maillon 1 = Soll LV, maillons 6 et 7 mesurés | fix2 (`zwilling:leitstand_voll_1213`) |
+| A5 | une seule main : `zwilling_autonomie_darf` branchée sur Aufträge, Ketten et Netz | fix4 (`zwilling:alle_sinne_1213`) |
+| A6 | tous les assistants publient dans la file (Lohn : code et rôle seulement) | fix4 |
+| A7 | comportements du ch. 6 codés module par module, « geplant » tant qu'ils n'existent pas | fix5 (`zwilling:modul_verhalten_1213`) |
+| A8, B3 | catalogue lu partout (cloches, Chat, MA, Meine Schritte) | fix3 (`zwilling:katalog_ueberall_1213`) |
+| A9, B1, B5 | objectifs de profil : faux « erreicht », seuils de temps, poids dans la boucle, leviers | fix1 (faux « erreicht »), fix2 (objectifs du ch. 11) |
+| A10, B2 | propagation : Ausfall sans motif, planaenderung, arbeitsunfall, Sakra dans ln_abgelehnt | fix1 |
+| A11 | Vorausblick LV et anomalies montés | fix4 |
+| A12 | simulateur commun (plan, Ausfall Personal, effets croisés) | fix2, plus josan-voll2 (« Was wäre wenn ») |
+| A13 | lignes inhaberin protégées, marque Vorschlag | fix1 |
+| A14, B8 | étape 8 complète (anciennes cartes) | fix1 |
+| A15 | contrôle du déroulé de toutes les Ketten | fix4 |
+| B4 | Vertretung préremplie, absences approuvées sans motif | fix3 |
+| B7 | Regler : effets croisés, historique d'autonomie, niveau Netz, 5e boucle | fix2 |
+| B9 | traces au Verlauf de l'app | fix1 |
+| raccords 3 et 6 | Planungsassistent, Erfahrung, Radar, Bilanz | r36 (`zwilling:raccord_36_1213`) |
+| raccord 7 | accueil unique, voix sur chaque écran, MA, aperçu d'impact | **fait, à poser** (`zwilling:raccord_7_1213`) |
+| A16 | fil de l'objet, tri par effet dans les listes, « Warum? » vivant, fraîcheur, drill-down, temps mort | session cloud C16 |
+| tableau complet A et B | toutes les lignes PARTIEL et MANQUE qui ne sont pas listées ci-dessus | session cloud C-reste |
+
+- **Preuve** : un banc par point, plus les captures.
+- **Contrôle final** : une session de contre-audit repasse les 397 lignes et exige pour chacune un banc exécuté ou une capture relue.
+
+## 3. Lot N : réseau, écrans manquants, fonctions qui ne marchent pas
+
+| session | contenu | preuve |
+|---|---|---|
+| N1 réseau | toutes les fonctions Netz (`netz_*`, Abläufe, Relais, Glocke, waechter) exécutées sur le modèle PGlite, profil par profil (15 profils plus MA) : droits, résultats, refus, délais ; erreurs client de prod (`client_fehler`) | bancs PGlite exécutés |
+| N2 écrans | chaque entrée de menu de chaque profil rendue dans un navigateur avec des données : pas d'écran manquant, pas d'erreur, pas de vide trompeur, pas de débordement à 390 ni à 1440 px, en clair et en sombre | captures relues, bancs |
+| N3 circuits | les circuits métier exécutés de bout en bout : plan, Einsatz, Ist, LN, facture, paiement, LV ; Urlaub ou Krank, puis Vertretung ; Unfall, puis BG ; Material, Kraftstoff, Fuhrpark ; avec les corrections HAUT 2 à 9 et les MOYEN de `app-BUSINESS` | bancs de circuit |
+| N4 modules | `app-A` (HAUT Stunden déjà corrigé par l'agent local, MOYEN cloches silencieuses, champs natifs) et `app-B` (MOYEN et BAS) | bancs, captures |
+| N5 serveur | `serveur-1213.md` : sauvegarde quotidienne éteinte (refaire une sauvegarde sans `event_log`) ; lenteur de `waechter_uhr_ticken` (46 s) et des lectures proches de 8 s ; 23514 sur `app_state_eigen_schreiben_eintrag` ; reste du rapport | bancs PGlite, migration additive |
+| local | clés interdites bloquées à l'écran et au serveur, Kraftstoff, Stammdaten, `<select>`, erreurs brutes, cloche LN | agent local audit-fix |
+
+## 4. Lot J : Josan voll
+
+- josan-voll2 (local) : les 18 Aufträge, les gestes depuis les réponses, les Aufträge comme actions du catalogue avec l'autonomie, « Was wäre wenn » par `zwilling_szenario_vorschau`, les prévisions.
+- Reste ouvert, confié à la session J2 : « Frage an Josan » répond avec la chaîne de l'heure et avec les scénarios, et chaque domaine lit des données réelles.
+
+## 5. Ordre des poses
+
+1. R7 seul (prêt).
+2. R7 avec R36.
+3. audit-fix (clés interdites).
+4. fix1 à fix5 au fil des retours.
+5. Retours des rouges R, puis N, puis J.
+
+Après chaque pose : clé allumée, contrôle de paie, statut au bus.
+
+## 6. Fin
+
+- Contre-audit des 397 lignes du concept, chacune prouvée.
+- Suite entière verte dans les deux fuseaux.
+- Tableau final pour la propriétaire : ce qui est en prod, la clé allumée, ce qu'on voit, ce qui a été vérifié, ce qui reste.
