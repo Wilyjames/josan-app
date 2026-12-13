@@ -35,6 +35,10 @@ create table if not exists public.q7_sperre_nachzug (
 alter table public.q7_sperre_nachzug enable row level security;
 revoke all on table public.q7_sperre_nachzug from public, anon, authenticated;
 grant select, insert on table public.q7_sperre_nachzug to service_role;
+insert into public.tabellen_klassen (tabelle, klasse, begruendung, quelle_key, ordnung) values
+  ('q7_sperre_nachzug', 'system', 'Q7 (13.12.2026) : Spur der Tabellen, auf die konto_gueltig_sperre_nachziehen() die Sperre gelegt hat. Klasse system : nicht gesichert, nicht wiederhergestellt — die Spur überlebt eine Wiederherstellung.', null, 1)
+on conflict (tabelle) do update set klasse = excluded.klasse, begruendung = excluded.begruendung,
+  quelle_key = excluded.quelle_key, ordnung = excluded.ordnung, geaendert_am = now();
 comment on table public.q7_sperre_nachzug is
   'Q7 (20261213200000) : les tables de public sur lesquelles konto_gueltig_sperre_nachziehen() a posé la policy konto_gueltig_sperre. Lue par l inverse ; aucune policy : service_role seulement.';
 
