@@ -86,8 +86,8 @@ beforeAll(async () => {
   await page.waitForTimeout(800);
   await page.locator("label", { hasText: "Ziel-Baustelle" }).filter({ visible: true }).first().locator("input").fill("BÜ Wiesloch");
   await tippen(page.locator("label", { hasText: /^Menge/ }).filter({ visible: true }).filter({ has: page.locator("input.w-menge") }).first().locator("input"), "4");
-  const sel = page.locator("select", { hasText: "— Empfänger (Pflicht) —" }).filter({ visible: true }).first();
-  await sel.selectOption(await sel.evaluate((s) => [...s.options].find((o) => o.value).value));
+  await page.locator("label", { hasText: "Empfänger" }).filter({ visible: true }).first().locator(".jw-knopf").click();   // 13.12 (Z1 N3) : le <select> « Empfänger » est un <JosanWahl> (audit-fix d630e07714) — même geste que e4d26d7cca (p094)
+  await page.locator("[role=option]:not([disabled])").filter({ hasNotText: "—" }).first().click();   // la 1re personne proposée, comme avant (1re option non vide)
   await page.locator("label", { hasText: "Grund (Pflicht)" }).filter({ visible: true }).first().locator("input, textarea").first().fill("Bedarf auf der anderen Baustelle");
   await page.getByRole("button", { name: "Transferieren", exact: true }).filter({ visible: true }).first().click();
   await page.waitForTimeout(2500);
