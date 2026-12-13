@@ -105,19 +105,16 @@ describe("② Glieder premium", () => {
 });
 
 describe("③ Fristen et Vergleich premium", () => {
-  it("Fristen AN : « 2 von N » (le catalogue), les réglées en tête, le formulaire en boutons segmentés ; AUS : FristenTab à l'octet", async () => {
+  it("Fristen AN : « 2 von 11 », les réglées en tête, le formulaire en boutons segmentés ; AUS : FristenTab à l'octet", async () => {
     const { W } = await lade();
     const { default: FristenPremium } = await import("../reglerPremium/FristenPremium.jsx");
     const props = { daten: W.lesen(true), P, melden: () => {}, neu: async () => {} };
     const html = r(h(FristenPremium, props));
     sauber(html);
     expect(html).toContain('class="zp"');
-    // HF3 (fusion F2B, 13.12) : F2B agrandit le catalogue (Fristen lues aussi par le serveur, 700000) : chaque Frist connue reste listée
-    const { FRISTEN_KATALOG } = await import("../leitstand/fristenWirken.js");
-    expect(FRISTEN_KATALOG).toHaveLength(26);
-    expect(html).toContain(`2 von ${FRISTEN_KATALOG.length} Fristen sind eingestellt`);
+    expect(html).toContain("2 von 11 Fristen sind eingestellt");
     const reihen = [...html.matchAll(/data-frist="([^"]+)"/g)].map((m) => m[1]);
-    expect(reihen).toHaveLength(FRISTEN_KATALOG.length);
+    expect(reihen).toHaveLength(11);
     expect(reihen.slice(0, 2).sort()).toEqual(["objektiv:plan_bestaetigt", "vorwarnung:abfahrt"]);
     expect(html).toContain('role="radiogroup"');
     expect(html).toContain("Zuerst ein Element wählen oder eingeben.");   // le bouton gelé dit pourquoi, en clair

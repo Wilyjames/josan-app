@@ -32,7 +32,9 @@ afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); });
 const text = (html) => html.replace(/<style>[\s\S]*?<\/style>/g, "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
 
 const GESETZT = [
-  { art: "vorwarnung", element: "fuhrpark", portee: "firma", wert: 60, einheit: "tage" },
+  // HF3 (décision Z1, 13.12) : TÜV / Führerschein = UNE source, le palier « dringend » de F2B (l'ancienne « vorwarnung/fuhrpark »)
+  { art: "vorwarnung", element: "fahrzeug_tuev_laeuft_ab#2", portee: "firma", wert: 60, einheit: "tage" },
+  { art: "vorwarnung", element: "fuehrerschein_laeuft_ab#2", portee: "firma", wert: 60, einheit: "tage" },
   { art: "vorwarnung", element: "nachweis", portee: "firma", wert: 45, einheit: "tage" },
   { art: "relance", element: "nachtrag", portee: "firma", wert: 21, einheit: "tage" },
   { art: "veraltet", element: "messung", portee: "firma", wert: 48, einheit: "stunden" },
@@ -47,7 +49,7 @@ describe("① clé AUS : chaque lecteur d'hier, même avec des Fristen réglées
       const W = await import("../leitstand/fristenWirken.js");
       W.fristenSetzen(GESETZT);
       expect(W.fristenKatalog()).toBe(W.FRISTEN_KATALOG);
-      expect(W.q1FristWirkt("vorwarnung", "fuhrpark", 30, { einheit: "tage" })).toBe(30);
+      expect(W.q1FristWirkt("vorwarnung", "fahrzeug_tuev_laeuft_ab#2", 30, { einheit: "tage" })).toBe(30);
       const { fahrzeugTuevQuelle } = await import("../../../lib/vorschau/fuhrpark.js");
       expect(fahrzeugTuevQuelle({ fahrzeuge: FZ, jetzt: JETZT })).toEqual([]);
       const { ablaufVorschau } = await import("../../../lib/vorschauAblauf.js");
@@ -91,7 +93,7 @@ describe("② #65 / #70 · l'avance d'alerte des documents se règle et agit", (
     expect(await ursache()).toBe(HIER);
     W.fristenSetzen(GESETZT);
     expect(await ursache()).toBe("Der TÜV eines Fahrzeugs im Einsatz ist abgelaufen oder läuft in den nächsten 60 Tagen ab.");
-    W.fristenSetzen([{ art: "vorwarnung", element: "fuhrpark", portee: "firma", wert: 1, einheit: "tage" }]);
+    W.fristenSetzen([{ art: "vorwarnung", element: "fahrzeug_tuev_laeuft_ab#2", portee: "firma", wert: 1, einheit: "tage" }]);
     expect(await ursache()).toBe("Der TÜV eines Fahrzeugs im Einsatz ist abgelaufen oder läuft bis morgen ab.");
   });
   it("Führerschein : l'horizon des Schichten regardées suit la même Frist", async () => {
@@ -123,9 +125,10 @@ describe("② #65 / #70 · l'avance d'alerte des documents se règle et agit", (
     expect(ablaufVorschau({ weeks: [], qualis: [], sd: { vorschauHorizontTage: 20 }, jetzt: JETZT }).horizont.tage).toBe(20);
   });
   it("la validité d'un document ne se règle toujours pas : aucune Frist connue ne la porte", async () => {
-    await lade({ [FR]: "an", [Q1]: "an", [LS]: "an" });
+    await lade({ [FR]: "an", [Q1]: "an", [LS]: "an", "zwilling:f2b_fristen_1213": "an" });   // HF3 : le TÜV / Führerschein est celui de F2B
     const W = await import("../leitstand/fristenWirken.js");
-    expect(W.fristenKatalog().filter((f) => f.art === "vorwarnung").map((f) => f.element)).toEqual(["abfahrt", "nachweis", "fuhrpark"]);
+    expect(W.fristenKatalog().filter((f) => f.art === "vorwarnung").map((f) => f.element)).toEqual(["abfahrt", "fahrzeug_tuev_laeuft_ab#1", "fahrzeug_tuev_laeuft_ab#2", "fahrzeug_tuev_laeuft_ab#3",
+      "fuehrerschein_laeuft_ab#1", "fuehrerschein_laeuft_ab#2", "fuehrerschein_laeuft_ab#3", "nachweis"]);
     expect(text(await tab(await import("../leitstand/ReglerVoll.jsx")))).not.toMatch(/Gültigkeit|TÜV-Datum|Ablaufdatum/);
   });
 });
@@ -152,11 +155,11 @@ describe("③ #66 · « Erinnerung » et « Veraltet nach » ont leur Frist et l
     expect(frische("2026-12-12T02:00:00.000Z", JETZT, 12).stufe).toBe("veraltet");   // un seuil passé par l'appelant reste le sien
   });
   it("les cinq sortes ont maintenant chacune une Frist connue, dans les deux onglets", async () => {
-    await lade({ [FR]: "an", [Q1]: "an", [LS]: "an" });
+    await lade({ [FR]: "an", [Q1]: "an", [LS]: "an", "zwilling:f2b_fristen_1213": "an" });   // HF3 : le TÜV / Führerschein est celui de F2B
     const W = await import("../leitstand/fristenWirken.js");
     expect([...new Set(W.fristenKatalog().map((f) => f.art))].sort()).toEqual(["objektiv", "relance", "schritt", "veraltet", "vorwarnung"]);
     const html = await tab(await import("../leitstand/ReglerVoll.jsx"));
-    for (const k of ["relance:nachtrag", "veraltet:messung", "vorwarnung:nachweis", "vorwarnung:fuhrpark"]) expect(html).toContain(`data-frist="${k}"`);
+    for (const k of ["relance:nachtrag", "veraltet:messung", "vorwarnung:nachweis", "vorwarnung:fahrzeug_tuev_laeuft_ab#2", "vorwarnung:fuehrerschein_laeuft_ab#2"]) expect(html).toContain(`data-frist="${k}"`);
     expect(html).not.toMatch(/<select|type="date"/);
     const { fristenZeilen } = await import("../reglerPremium/modellVoll.js");
     expect(fristenZeilen([]).map((z) => `${z.art}:${z.element}`)).toEqual(expect.arrayContaining(["relance:nachtrag", "veraltet:messung"]));
