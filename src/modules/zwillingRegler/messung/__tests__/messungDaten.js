@@ -18,9 +18,8 @@ export const MESSUNG = {
     wirtschaft: Q(2, [{ id: "w1", text: "A7 Nord · noch nie geprüft", seit: null, geste: "wirtschaft_geprueft", ref: "p1" },
       { id: "w2", text: "B3 Süd", seit: "2026-12-11T08:00:00Z", geste: "wirtschaft_geprueft", ref: "p2" }], { stand_quelle: "2026-12-12T13:05:00Z" }),
     notenpunkte: Q(6, [
-      { id: "note:tb:1", text: "Person A (erfunden): Tankbeleg fehlt seit 9 Tagen → -2 Punkte", seit: "2026-12-06T08:00:00Z", geste: "notenpunkt", ref: "tb:a1",
-        vorschlag: { mitarbeiterId: "ma-a", quelle: "tankbeleg_fehlt", delta: -2, refTabelle: "fuelreq", refId: "a1", notiz: "Tankbeleg fehlt seit 9 Tagen" } },
-      { id: "note:pv:1", text: "Pünktlichkeit: Vorschlag offen (in der Notation entscheiden)", seit: "2026-12-12T08:00:00Z" }]),
+      { id: "note:tb:1", text: "Person A (erfunden): Tankbeleg fehlt seit 9 Tagen · noch nicht in der Notation", seit: "2026-12-06T08:00:00Z", geste: "notation", ref: "tb:a1" },
+      { id: "note:pv:1", text: "Pünktlichkeit: Vorschlag offen (in der Notation entscheiden)", seit: "2026-12-12T08:00:00Z", geste: "notation", ref: "pv:1" }]),
   },
   lokal: {
     ausser_lv: { basis: 2, faelle: [{ id: "ohne-lv:p1:150", text: "A7 Nord · Funktion 150: 12 h ohne LV-Position", stunden: 12 }] },

@@ -139,31 +139,35 @@ describe("② AN : chaque objectif a sa source", () => {
     expect([z.stand, z.spaet, z.imTakt, z.unbekannt]).toEqual(["abweichung", 1, 1, 1]);
     expect(z.gesten.map((g) => g.knopf)).toEqual(["Wirtschaftlichkeit geprüft", "Wirtschaftlichkeit geprüft"]);
   });
-  it("124 Notation : un point proposé en retard (2 Werktage), un im Takt ; deux gestes Annehmen (−2 Punkte) / Ablehnen", async () => {
+  it("124 Notation, une seule source : la mesure compte (un en retard, un im Takt) et mène à la Notation ; elle ne propose ni ne pose", async () => {
     const z = zielVon(await mit("einsatzleiter"), "notenpunkte");
     expect([z.stand, z.spaet, z.imTakt]).toEqual(["abweichung", 1, 1]);
-    expect(z.gesten).toHaveLength(1);
-    expect(z.gesten[0].vorschlag).toMatchObject({ quelle: "tankbeleg_fehlt", delta: -2 });
+    expect(z.gesten.map((g) => [g.knopf, g.view])).toEqual([["In der Notation entscheiden", "notation"], ["In der Notation entscheiden", "notation"]]);
+    expect(J(z)).not.toMatch(/vorschlag|delta|Annehmen|Ablehnen/);
     await lade({ [LS]: "an", [KEY]: "an" });
     const { ProfilZieleVollAnsicht } = await import("../../leitstand/ProfilZieleVoll.jsx");
     const { profilZieleVoll } = await import("../../leitstand/ziele.js");
-    const html = r(h(ProfilZieleVollAnsicht, { drole: "einsatzleiter", r: profilZieleVoll("einsatzleiter", KOMPASS, { heute: HEUTE, messung: MESSUNG }) }));
-    expect(html).toContain("Annehmen (−2 Punkte)");
-    expect(html).toContain("Ablehnen");
+    const rr = profilZieleVoll("einsatzleiter", KOMPASS, { heute: HEUTE, messung: MESSUNG });
+    const html = r(h(ProfilZieleVollAnsicht, { drole: "einsatzleiter", r: rr, onGehZu: () => {} }));
+    expect(html).toContain("In der Notation entscheiden");
+    expect(html).toContain('data-view="notation"');
+    expect(html).not.toMatch(/Annehmen|Ablehnen/);
+    expect(r(h(ProfilZieleVollAnsicht, { drole: "einsatzleiter", r: rr }))).not.toContain("In der Notation entscheiden");   // sans navigation : le texte seul
     expect(zielVon(await mit("chefin"), "notenpunkte").stand).toBe("abweichung");
   });
-  it("124 : Annehmen passe par la porte de la Notation (einmalig), jamais en silence ; Ablehnen par le geste", async () => {
+  it("124 : plus aucune porte qui pose un point depuis la mesure ; le lien appelle la navigation, aucun RPC", async () => {
     await lade({ [KEY]: "an" });
-    const aufrufe = [];
-    vi.doMock("../../../notation/repository.js", () => ({ notationRepository: { bewertungEinmalig: async (a) => { aufrufe.push(a); return { id: "e1" }; } } }));
     const { messungPorten } = await import("../laden.js");
-    const rpc = async (name, args) => { aufrufe.push([name, args]); return { ok: true }; };
-    const P = messungPorten(rpc);
-    expect(await P.punktBuchen(MESSUNG.quellen.notenpunkte.faelle[0].vorschlag)).toEqual({ ok: true });
-    expect(aufrufe[0]).toMatchObject({ mitarbeiterId: "ma-a", quelle: "tankbeleg_fehlt", delta: -2, refTabelle: "fuelreq", refId: "a1", notiz: "Tankbeleg fehlt seit 9 Tagen — aus Fakten vorgeschlagen, angenommen" });
-    await P.gesteSetzen("notenpunkt_abgelehnt", "tb:a1");
-    expect(aufrufe[1]).toEqual(["zwilling_messung_geste_setzen", { p_art: "notenpunkt_abgelehnt", p_ref: "tb:a1" }]);
-    vi.doUnmock("../../../notation/repository.js");
+    expect(messungPorten(async () => ({})).punktBuchen).toBeUndefined();
+    vi.doMock("react", async (orig) => { const R = await orig(); return { ...R, default: R, useState: (v) => [v, () => {}] }; });
+    const { default: MessungGesten } = await import("../MessungGesten.jsx");
+    vi.doUnmock("react");
+    const aufrufe = [];
+    const el = MessungGesten({ gesten: [{ art: "notation", ref: "tb:a1", text: "x", knopf: "In der Notation entscheiden", view: "notation" }],
+      onGehZu: (z) => aufrufe.push(z), porten: { gesteSetzen: async () => { aufrufe.push("rpc"); } } });
+    const finde = (n) => (n && n.props && n.props["data-geste"] === "messung-gehe-zu" ? n : [].concat(n && n.props ? n.props.children : []).flat(9).map(finde).find(Boolean));
+    finde(el).props.onClick();
+    expect(aufrufe).toEqual([{ view: "notation", anker: null }]);
   });
   it("source non lue → « nicht gemessen » ; jamais « erreicht » sans mesure ; « Alles erledigt » jamais faux", async () => {
     const res = await mit("material", { quellen: {}, lokal: {}, gelesen: false });

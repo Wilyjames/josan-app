@@ -302,19 +302,44 @@ describe("④b ligne 124 — Notation : des points proposés depuis les faits", 
     ],
     belege: [{ id: "b2", transaktionId: "t2", status: "eingereicht" }, { id: "b5", transaktionId: "t5", status: "fehlt" }],
     rueckzahlungen: [] };
-  it.runIf(hat("notenpunkte"))("Tankbeleg fehlt ≥ 7 jours → proposé au barème réglé (a1, a5) ; Beleg là, trop récent, Belegverlust, 0 € : rien ; rien écrit", async () => {
+  it.runIf(hat("notenpunkte"))("Tankbeleg fehlt ≥ 7 jours (a1, a5) compté « noch nicht in der Notation » ; Beleg là, trop récent, Belegverlust, 0 € : rien ; rien écrit ni proposé", async () => {
     await schalter({ [KEY]: "an" });
     await kv("state:fuelreq", FUEL);
     await kv("state:notation", { bewertungEreignisse: [], stellungnahmen: [], regeln: { deltas: { tankbeleg_fehlt: -3 } },
       notenVorschlaege: [{ id: "v1", quelle: "puenktlichkeit", status: "vorgeschlagen", createdAt: vor(3) }, { id: "v2", status: "angenommen" }] });
     const vorher = (await q("select value r from public.app_state where key = 'state:notation'"))[0].r;
     const r = (await lesen("einsatzleiter")).quellen.notenpunkte;
-    expect(r.faelle.filter((f) => f.vorschlag).map((f) => [f.ref, f.vorschlag.delta, f.vorschlag.mitarbeiterId])).toEqual([["tb:a1", -3, "ma-anna"], ["tb:a5", -3, "ma-anna"]]);
-    expect(r.faelle.find((f) => f.ref === "tb:a1").text).toBe("Anna Arndt: Tankbeleg fehlt seit 9 Tagen → -3 Punkte");
-    expect(r.faelle.filter((f) => !f.vorschlag)).toHaveLength(1);   // v1 Pünktlichkeit offen
-    expect(J(r)).not.toMatch(/"betrag"|€|Euro/);
+    expect(r.faelle.map((f) => f.ref)).toEqual(["tb:a1", "tb:a5", `pv:${r.faelle[2].ref.slice(3)}`]);
+    expect(r.faelle.find((f) => f.ref === "tb:a1").text).toBe("Anna Arndt: Tankbeleg fehlt seit 9 Tagen · noch nicht in der Notation");
+    expect(r.faelle[2].text).toBe("Pünktlichkeit: Vorschlag offen (in der Notation entscheiden)");
+    expect(r.faelle.every((f) => f.geste === "notation" && !f.vorschlag)).toBe(true);   // la mesure ne propose ni ne pose
+    expect(J(r)).not.toMatch(/"betrag"|€|Euro|Punkte|delta/);
     expect((await q("select value r from public.app_state where key = 'state:notation'"))[0].r).toBe(vorher);
     expect(J((await lesen("chefin")).quellen.notenpunkte)).toBe(J(r));
+  });
+  it.runIf(hat("notenpunkte_eine_quelle"))("une seule source (t2 propose, la mesure compte) : un même fait n'est JAMAIS compté deux fois", async () => {
+    const AM = vor(4);
+    const nv = (status, extra = {}) => ({ id: "f1", mitarbeiterId: "ma-anna", quelle: "tankbeleg_fehlt", refTabelle: "fuelreq", refId: "a1", status, createdAt: AM, ...extra });
+    // proposé par le bloc de la Notation, en attente : compté une fois (②), plus en ①
+    await kv("state:notation", { bewertungEreignisse: [], notenVorschlaege: [nv("vorgeschlagen"), { id: "d1", quelle: "dokument_verspaetung", refTabelle: "ma_dokumente", refId: "doc1", status: "vorgeschlagen", createdAt: vor(1) }] });
+    let f = (await lesen("einsatzleiter")).quellen.notenpunkte.faelle;
+    expect(f.map((x) => x.text)).toEqual(["Anna Arndt: Tankbeleg fehlt seit 9 Tagen · noch nicht in der Notation",
+      "Tankbeleg fehlt: Vorschlag offen (in der Notation entscheiden)", "Nachweis abgelaufen: Vorschlag offen (in der Notation entscheiden)"]);
+    expect(f.filter((x) => x.ref === "tb:a1")).toEqual([]);
+    expect(f.filter((x) => /Tankbeleg/.test(x.text))).toHaveLength(2);   // a5 (pas encore proposé) + a1 (proposé) : deux faits, chacun une fois
+    expect(f.find((x) => /Vorschlag offen/.test(x.text)).seit).toBe(AM);
+    // décidé dans la Notation : ni ① ni ②
+    for (const st of ["angenommen", "abgelehnt"]) {
+      await kv("state:notation", { bewertungEreignisse: st === "angenommen" ? [{ id: "e1", quelle: "tankbeleg_fehlt", refId: "a1", delta: -2 }] : [], notenVorschlaege: [nv(st)] });
+      expect((await lesen("einsatzleiter")).quellen.notenpunkte.faelle.map((x) => x.ref)).toEqual(["tb:a5"]);
+    }
+    // point posé mais proposition restée « vorgeschlagen » (course) : pas compté
+    await kv("state:notation", { bewertungEreignisse: [{ id: "e1", quelle: "tankbeleg_fehlt", refId: "a1", delta: -2 }], notenVorschlaege: [nv("vorgeschlagen")] });
+    expect((await lesen("einsatzleiter")).quellen.notenpunkte.faelle.map((x) => x.ref)).toEqual(["tb:a5"]);
+    // inverse : le corps de 630950
+    await W.exec(lies("supabase/rollback/20261213631200_zwilling_messung_notenpunkte_eine_quelle_inverse.sql"));
+    expect((await lesen("einsatzleiter")).quellen.notenpunkte.faelle.some((x) => x.vorschlag)).toBe(true);
+    await W.exec(lies("supabase/migrations/20261213631200_zwilling_messung_notenpunkte_eine_quelle.sql"));
   });
   it.runIf(hat("notenpunkte"))("source désactivée → aucun point ; point posé ou refusé → le fait se tait ; droits", async () => {
     await kv("state:notation", { bewertungEreignisse: [], regeln: { aktiv: { tankbeleg_fehlt: false } }, notenVorschlaege: [] });
