@@ -457,7 +457,7 @@ export function folgeLage(kette, todos) {
  * Le relais par geste, décidé AVANT toute écriture : la tâche est-elle la mienne, ouverte, l'étape suivante
  * existe-t-elle ? → { nr, naechster: étape | null } | { refus }
  */
-export function weitergabePruefen({ kette, aufgabe, kontoId, rollen = null }) {   // PROFIL lot 1 : `rollen` (clé AN)
+export function weitergabePruefen({ kette, aufgabe, kontoId, rollen = null, katalogDarf = false }) {   // PROFIL lot 1 : `rollen` (clé AN) · Z1 (13.12) : `katalogDarf` — le serveur a dit oui par le catalogue (clé zwilling:schliessen_katalog_1213 ; absent : hier)
   if (!kette) return ablaufRefus("kette_unbekannt");
   if (kette.abgebrochen) return ablaufRefus("kette_abgebrochen");
   const nr = folgeNrVonAufgabe(aufgabe);
@@ -465,7 +465,7 @@ export function weitergabePruefen({ kette, aufgabe, kontoId, rollen = null }) { 
   const tt = teil != null ? schrittTeile(folgeSchritt(kette, nr)) : null;
   if (teil != null && (!tt || teil < 1 || teil > tt.length || txt(aufgabe.id) !== teilAufgabeId(kette.id, nr, teil))) return ablaufRefus("nicht_dein_schritt");
   if (nr == null || !folgeSchritt(kette, nr) || (teil == null && txt(aufgabe.id) !== folgeAufgabeId(kette.id, nr))) return ablaufRefus("nicht_dein_schritt");   // M3-P2 lot 2 (hier : sans « teil == null && »)
-  if (!txt(kontoId) || (txt(aufgabe.besitzerId) !== txt(kontoId)
+  if (!txt(kontoId) || (txt(aufgabe.besitzerId) !== txt(kontoId) && katalogDarf !== true
     && !(profilEmpfangAn() && istProfilAufgabeVon(aufgabe, liste(rollen).map(txt))))) return ablaufRefus("nicht_dein_schritt");   // PROFIL lot 1 : ou membre du profil (hier : la personne seule)
   if (ABGEBROCHEN.includes(aufgabe.status)) return ablaufRefus("nicht_dein_schritt");
   return { nr, naechster: folgeSchritt(kette, nr + 1), ...(teil != null ? { teil } : {}) };   // M3-P2 lot 2 (hier : { nr, naechster })

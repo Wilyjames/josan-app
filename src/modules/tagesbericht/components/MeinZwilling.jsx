@@ -23,6 +23,7 @@ import { VORRAT_STANDARD } from "../vorrat.js";
 import { meinZwillingPremiumAn, meinProfilSchritteAn, meinFokusAn } from "../schalter.js"; import MeinZwillingFokus from "./MeinZwillingFokus.jsx";   // M3 hotfix 08.12 : sous zwilling:mein_fokus_1208 (AUS : jamais rendu) — import statique, même paquet
 import MeinZwillingPremium, { MeinZwillingPremiumHinweis } from "./MeinZwillingPremium.jsx";
 import { viaText } from "../meinZwillingTag.js";
+import { schliessenKatalogAn } from "../../zwillingRegler/schliessen.js";   // Z1 (13.12) : zwilling:schliessen_katalog_1213
 import { verteilungAn } from "../../zwillingRegler/stand.js"; import { meineAblaeufeLesen } from "../../zwillingRegler/laden.js"; import { VerteilungKarte, LEITUNG } from "../../zwillingRegler/components/VerteilungRegler.jsx"; import { reglerAn } from "../../zwillingRegler/etape7/stand.js"; import { ReglerKarte } from "../../zwillingRegler/etape7/ReglerSeite.jsx";   // Z1 (13.12) : clé zwilling:katalog_verteilung_1213 (AUS : rien lu, rien rendu)   // M3-DF (08.12)   // hotfix 05.12 : rendu sous ui:mein_zwilling_premium_1205 (AUS : jamais rendu)
 import NetzSchrittErledigt from "./NetzSchrittErledigt.jsx"; import { zwillingSchrittEndeAn } from "../zwillingSchrittEnde.js";   // M3-DF (08.12) : sous zwilling:mein_profil_schritte_1208 (AUS : jamais monté) — import statique, déjà dans le même paquet (MeineAblaufSchritte)
 import { klartextBreit } from "../../../lib/klartextBreit.js";   // I1 (10.12) : AUS = le texte d'hier
@@ -91,6 +92,7 @@ export default function MeinZwilling({ lesen = null, gesten = ablaufGesten, uebe
   const rgAn = reglerAn();   // Z1 · étape 7 (clé zwilling:regler_1213) : la carte « Regler & Simulation » pour tout le bureau (AUS : rien)
   const katProps = katAn || rgAn ? {
     ...(katAn ? { katalog: Array.isArray(katalog) ? katalog : [] } : {}),
+    ...(katAn && schliessenKatalogAn() ? { katalogSchliessen: true } : {}),   // Z1 (13.12) : clé zwilling:schliessen_katalog_1213 (AUS : « Zur Kenntnis », hier)
     zusatz: (
       <>
         {katAn && katalog === "fehler" ? <p className="tb-fehler" role="alert" data-anker="zwilling.katalog.nicht-gelesen">{tt("Schritte aus dem Katalog: nicht gelesen.")}</p> : null}
