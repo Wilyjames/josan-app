@@ -25,7 +25,7 @@ import { spaeteLesungVerworfenAn } from "../spaeteLesung.js";
 import { kettenRepository, ketteId } from "../../../lib/ketten/repository.js";
 import { KETTE_ABWESENHEIT, kandidatenLage } from "../../../lib/ketten/abwesenheit.js";
 import { sidVon } from "../../../lib/ketten/planErsatz.js"; import ErsatzAbgelehnt from "./ErsatzAbgelehnt.jsx"; import { ersatzAbgelehntWeiter } from "../../../lib/ketten/ersatzAbgelehnt.js";   // L1 v2 · 30.11 (C03) : ketten:ersatz_abgelehnt_1130 (AUS)
-import { sGet } from "../../../lib/storage.js";
+import { sGet } from "../../../lib/storage.js"; import LehrenNebenan from "../../zwillingRegler/r36/LehrenNebenan.jsx";   // Z1 raccordement 6 (13.12) : clé zwilling:raccord_36_1213 (AUS : rien)
 import { gleicherName } from "../../../lib/format.js";
 import { FEHLER_WORT, fehlerText } from "../wortlaut.js"; import { fehlerKlartext } from "../../../lib/fehlerKlartext.js"; import { ersatzZelleUebernehmen } from "../../../lib/ketten/planErsatz.js"; import { zwillingWocheAn } from "../../einsatzsteuerung/zwillingWocheSchalter.js"; import { faul } from "../../../components/FaulerBildschirm.jsx"; const ErsatzSimulation = faul(() => import("./ErsatzSimulation.jsx"), { still: true });   // SMART CH9 (12.11.) : le remplaçant simulé sur le Zwilling avant le oui (AUS smart.zwilling_woche)
 
@@ -228,7 +228,7 @@ export default function ErsatzKetteHost({
           <button type="button" className="btn-ghost sm" data-anker="kette.host-schliessen"
             aria-label={tt("Schließen")} title={tt("Schließen")} onClick={onSchliessen}>✕</button>)}
       </div>
-      {!!fehler && <div className="kf-item rot" data-anker="kette.host-refus"><div className="kf-item-g">{tt(fehler)}</div></div>}
+      {!!fehler && <div className="kf-item rot" data-anker="kette.host-refus"><div className="kf-item-g">{tt(fehler)}</div></div>}<LehrenNebenan ort="kette" baustelle={(kontext && kontext.baustelle) || ""} kunde={(kontext && kontext.kunde) || ""} funktion={(kontext && kontext.funktion) || ""} wochen={woche} />
       {/* La fin de chantier s ouvre par un geste nommé : poser le dossier ne
           fait encore rien, chaque étape attend SON oui. */}
       {ende && !kette && (

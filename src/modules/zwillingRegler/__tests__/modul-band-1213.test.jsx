@@ -145,3 +145,42 @@ describe("⑦ le rendu", () => {
     for (const v of ["lage", "entscheidungen", "assistent", "mein_zwilling"]) expect(bandStand({ profil: "chefin", view: v, faelle: [] })).toBe(null);
   });
 });
+
+// fix 5 (13.12.2026, Audit A point 7) — une phrase du chapitre 6 dont le comportement n'est pas codé n'est pas un fait.
+describe("⑧ « geplant » : la bande ne présente plus une promesse comme un fait", () => {
+  beforeEach(() => { KARTE.an = new Set([MODUL_BAND_SCHALTER]); });
+  it("chaque écran à bande : « geplant » sauf si tous ses comportements sont codés et allumés", async () => {
+    const { satzStand, VERHALTEN_JE_VIEW } = await import("../verhalten/register.js");
+    for (const [v, m] of Object.entries(MODUL_KARTE)) {
+      if (m.ohneBand) continue;
+      const ids = VERHALTEN_JE_VIEW[v] || [];
+      const st = bandStand({ profil: "chefin", view: v, faelle: [], verhaltenAn: false });
+      // clé des comportements éteinte : seule la paie (« nur der Fortschritt », ce que la bande fait) est un fait
+      expect(st.geplant, v).toBe(!(ids.length && ids.every((id) => id === "band")));
+      expect(satzStand(v, { an: false }) === "geplant", v).toBe(st.geplant);
+    }
+  });
+  it("le rendu porte la pastille « geplant » avec son pourquoi ; la paie non", () => {
+    const html = r(h(ZwillingModulBand, { view: "material", drole: "material", faelle: [] }));
+    expect(html).toContain('data-satz="geplant"');
+    expect(html).toContain("Geplant: der Zwilling tut das auf diesem Schirm noch nicht.");
+    expect(html).toContain("Bedarf aus Plan und Projektierung");   // la phrase reste lisible, marquée
+    const lohn = r(h(ZwillingModulBand, { view: "lohnmonat", drole: "lohn", faelle: [] }));
+    expect(lohn).not.toContain('data-satz="geplant"');
+  });
+  it("« wa » est l'écran WhatsApp, plus le Zeitbefund ; le Zeitbefund vit dans la Durchführung", () => {
+    expect(MODUL_KARTE.wa.modul).not.toBe("Zeitbefund");
+    expect(MODUL_KARTE.durchfuehrung.modul).toContain("Zeitbefund");
+  });
+  it("la liste docs/zwilling/MODULE-ETAPE5-1213.md ne marque « fait » aucune phrase non codée", async () => {
+    const { satzStand } = await import("../verhalten/register.js");
+    const doc = fs.readFileSync(path.join(process.cwd(), "docs/zwilling/MODULE-ETAPE5-1213.md"), "utf8");
+    for (const [v, m] of Object.entries(MODUL_KARTE)) {
+      if (m.ohneBand) continue;
+      const zeile = doc.split("\n").find((l) => l.startsWith(`| ${v} |`));
+      expect(zeile, v).toBeTruthy();
+      const soll = satzStand(v, { an: true }) === "fait" ? (satzStand(v, { an: false }) === "fait" ? "fait (bande)" : "fait sous zwilling:modul_verhalten_1213") : "geplant";
+      expect(zeile, v).toContain(`| ${soll} |`);
+    }
+  });
+});

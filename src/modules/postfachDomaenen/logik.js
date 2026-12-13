@@ -17,6 +17,7 @@
 //  est celle d'aujourd'hui. A l'allume après la preuve.
 // ============================================================
 import { isoWeek, isoJahr, berlinTag, berlinTageDiff } from "../../lib/dates.js";
+import { fehlerKlartext } from "../../lib/fehlerKlartext.js";
 
 export const POSTFACH_SCHALTER = "postfach:domaenen";
 
@@ -86,7 +87,7 @@ export async function quellenLesen(domaenen, quellen) {
     const q = quellen && quellen[d.id];
     if (typeof q !== "function") return quelleErgebnis(d.id, { ok: false, grund: "Quelle nicht angeschlossen" });
     try { return quelleErgebnis(d.id, await q()); }
-    catch (err) { return quelleErgebnis(d.id, { ok: false, grund: txt(err && err.message) || "Lesefehler" }); }
+    catch (err) { return quelleErgebnis(d.id, { ok: false, grund: txt(fehlerKlartext(err)) || "Lesefehler" }); }   // N4 (13.12, app-B MOYEN) : jamais le texte technique brut (TypeError …) à l'écran
   }));
 }
 

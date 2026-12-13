@@ -24,3 +24,8 @@ fraîcheur, mesure, conditions), `…-pglite.test.js` (serveur sur l'arbre entie
 
 **Retour** : `read_from` sans la clé ; inverse serveur (ferme les portes, n'efface rien) :
 `supabase/rollback/20261213060000_zwilling_soll_inverse.sql`.
+
+## Correctif du 13.12.2026 (audit A, 1) — part en prod avec la clé allumée
+- Les conditions se mesurent sur le plan d'aujourd'hui aux 4 semaines à venir (`bedingungsEinsaetze`, `stundenKette.js`), séparément de la chaîne (qui ne compte que le passé). Le chargement lit la semaine précédente, la semaine en cours et les 4 suivantes.
+- La condition « System » n'a aucune règle : elle affiche « nicht gemessen », jamais « in Ordnung ».
+- Bancs : `stundenkette-1213.test.js`, `stundenkette-1213-schirm.test.jsx`.

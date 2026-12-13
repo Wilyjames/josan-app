@@ -14,15 +14,15 @@ import { stimmeGesamt } from "./stimme.js";
 
 const CSS = `
 .zsg{display:flex;flex-direction:column;gap:8px;min-width:0}
-.zsg-satz{margin:0;font-size:13.5px;font-weight:600;line-height:1.45;overflow-wrap:anywhere}
-.zsg-satz small{display:block;font-size:12px;font-weight:500;color:var(--tx-muted)}
-.zsg-anteil{display:flex;align-items:center;gap:8px;min-width:0;font-size:12px;color:var(--tx-body)}
+.zsg-satz{margin:0;font-size:var(--fs-md);font-weight:600;line-height:1.45;overflow-wrap:anywhere}
+.zsg-satz small{display:block;font-size:var(--fs-sm);font-weight:500;color:var(--tx-muted)}
+.zsg-anteil{display:flex;align-items:center;gap:8px;min-width:0;font-size:var(--fs-sm);color:var(--tx-body)}
 .zsg-balken{flex:1 1 auto;min-width:40px;height:6px;border-radius:999px;background:var(--grund);overflow:hidden}
 .zsg-balken i{display:block;height:100%;border-radius:999px;background:var(--akzent)}
-.zsg-k{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;max-width:100%;min-height:36px;padding:0 12px;box-sizing:border-box;border:1px solid transparent;border-radius:999px;background:var(--tinte);color:var(--flaeche);font:inherit;font-size:13px;font-weight:600;cursor:pointer;text-align:left;overflow-wrap:anywhere}
+.zsg-k{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;max-width:100%;min-height:36px;padding:0 12px;box-sizing:border-box;border:1px solid transparent;border-radius:999px;background:var(--tinte);color:var(--flaeche);font:inherit;font-size:var(--fs-md);font-weight:600;cursor:pointer;text-align:left;overflow-wrap:anywhere}
 .zsg-k:focus-visible{outline:2px solid var(--akzent);outline-offset:2px}
 .zsg-warum{margin:0;padding:0 0 0 14px;border-left:2px solid var(--linie);list-style:none;display:flex;flex-direction:column;gap:3px}
-.zsg-warum li{font-size:12px;line-height:1.45;color:var(--tx-body);overflow-wrap:anywhere}
+.zsg-warum li{font-size:var(--fs-sm);line-height:1.45;color:var(--tx-body);overflow-wrap:anywhere}
 @media(pointer:coarse){.zsg-k{min-height:44px}}
 `;
 const stunden = (x) => String(x).replace(".", ",");
