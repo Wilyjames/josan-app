@@ -16,7 +16,7 @@ import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { dayDate, isoDay } from "../../../lib/dates.js";
-import { SOLL_QUELLEN, bedingungenMessen, sollJeGlied, frische, frischeText } from "../stundenKette.js";
+import { SOLL_QUELLEN, bedingungenMessen, bedingungsEinsaetze, sollJeGlied, frische, frischeText } from "../stundenKette.js";
 import { REGEL_ANKER } from "../anker.js";
 import { katalogProfileFuerRegel } from "../stand.js";
 import { ketteVoll, verlusteJeGlied, anteileAusHistorie, sollJeGliederVoll, profilSollAusGesamt, gliedAnzeige } from "./kette.js";
@@ -137,12 +137,15 @@ export function LeitstandAnsicht({ daten, faelle = [], heute, jetzt = new Date()
     const fq = q1 ? q1.faelle : faelle;
     // fix:stundenkette_wahrheit_1213 : la file pas lue (faelle null) → « nicht gemessen », jamais « in Ordnung » ; AUS : comme hier
     const ungelesen = faelle == null && wahrheitAn();
-    const bed = ungelesen ? bedingungenMessen([], v.einsaetze).map((b) => ({ ...b, faelle: null, stunden: null, ungelesen: true })) : bedingungenMessen(fq || [], v.einsaetze);
+    // HF1 ligne C #34 (fix:stundenkette_wahrheit_1213) : une condition bloque des heures À VENIR — les 4 semaines qui suivent,
+    // comme la Kette der Stunde (hier : les jours échus de la période). La Vorwoche reste la semaine rejouée.
+    const bedPlan = wahrheitAn() && zeitraum !== "vorwoche" ? bedingungsEinsaetze(daten.weeks, heute, { lnState: daten.lnState, stand: daten.stand || null }) : v.einsaetze;
+    const bed = ungelesen ? bedingungenMessen([], bedPlan).map((b) => ({ ...b, faelle: null, stunden: null, ungelesen: true })) : bedingungenMessen(fq || [], bedPlan);
     const soll = sollJeGliederVoll(daten.soll ? daten.soll.soll : [], anteileAusHistorie(daten.historie ? daten.historie.zeilen : []), { gemessen: v.gemessen, ...(q1 ? { fristen: q1.fristen, vertrag: q1.vertrag } : {}) });
     const aus = ausnahmen(fq, { einsaetze: v.einsaetze, fenster: { montag: fenster.montag, bis: fenster.bis }, deckel: ausnahmenDeckel(v.kette), katalogProfile: (regel) => katalogProfileFuerRegel(regel), engpass: q1 ? q1.engpass : null });
     const gewichte = profilSollAusGesamt(v.kette, soll, q1 ? [...bed, q1.organisation] : bed);
     return { ...v, bed, soll, aus, gewichte, kacheln: zustandKacheln({ kette: v.kette, bed, aus, faelleGelesen: !ungelesen }), ...(q1 ? { bilanz: q1.bilanz } : {}) };
-  }, [daten, faelle, fenster.montag, fenster.bis, fenster.vorschau, heute]);
+  }, [daten, faelle, fenster.montag, fenster.bis, fenster.vorschau, heute, zeitraum]);
   if (premiumUeberallAn()) return <LeitstandPremium s={{ daten, r, faelle, jetzt, darf, P, neu, onGehZu, zeitraum, setZeitraum, offen, setOffen, entwurf, setEntwurf, laeuft, setLaeuft, meldung, setMeldung }} />;   // Z1 D1 : zwilling:premium_ueberall_1213 — AUS : la suite, d'hier
 
   const huelle = (kind) => (
