@@ -12,6 +12,7 @@ import { DROLE_LABEL } from "../../../lib/roles.js";
 import { GLIEDER, STARTWERTE, sollAbleiten, sollJeGlied, frische, frischeText, SOLL_QUELLEN } from "../stundenKette.js";
 import { sollSetzen, refusText, useStundenKetteDaten } from "../stundenKetteLaden.js";
 import { ketteBerechnen, standText, kettePremiumAn } from "../kettePremium/wahrheit.js"; import KettePremium from "../kettePremium/KettePremium.jsx";   // HF1 (13.12) : fix:stundenkette_wahrheit_1213 · zwilling:kette_premium_1213
+import KetteReste from "../conceptReste/KetteReste.jsx"; import { conceptResteAn } from "../conceptReste/schalter.js";   // Z1 C16 (13.12) : zwilling:concept_reste_1213 — AUS : rien
 
 export const SK_TITEL = "Kette der Stunde";
 const fmt = (h) => (h == null ? "—" : `${new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 }).format(h)} h`);
@@ -103,7 +104,7 @@ export function sollJeGlieder(serverSoll = [], historie = {}) {
 
 /** La vue pure (bancs, scène) : `daten` = { weeks, lnState, soll, stand } ; `faelle` = la file du Kompass. */
 export function StundenKetteAnsicht(p) { return kettePremiumAn() ? <KettePremium {...p} sollJeGlieder={sollJeGlieder} /> : <StundenKetteAlt {...p} />; }   // HF1 : zwilling:kette_premium_1213 (AUS : la vue d'hier)
-function StundenKetteAlt({ daten, faelle = [], heute, jetzt = new Date(), darf = false, setzen = sollSetzen, neu = () => {} }) {
+function StundenKetteAlt({ daten, faelle = [], heute, jetzt = new Date(), darf = false, setzen = sollSetzen, neu = () => {}, onGehZu = null, durchState = undefined }) {
   const [offen, setOffen] = useState(null);
   const [meldung, setMeldung] = useState(null);
   const [laeuft, setLaeuft] = useState(false);
@@ -204,6 +205,7 @@ function StundenKetteAlt({ daten, faelle = [], heute, jetzt = new Date(), darf =
           {meldung ? <p className="zsk-meldung" data-ton={meldung.fehler ? "fehler" : "ok"} role={meldung.fehler ? "alert" : "status"}>{meldung.text}</p> : null}
         </div>
       ) : null}
+      {conceptResteAn() ? <KetteReste key={offen || 0} daten={daten} faelle={faelle} heute={heute} jetzt={jetzt} offen={offen} soll={soll} onGehZu={onGehZu} durchState={durchState} /> : null}
       <h4>{tt("Bedingungen")}{bedRot.length ? ` · ${bedRot.length} ${tt("offen")}` : ""}</h4>
       <ul className="zsk-bed" aria-label={tt("Bedingungen")}>
         {bed.map((b) => (
@@ -220,7 +222,7 @@ const R = (x) => Math.round(x * 10) / 10;
 const gueltig = (s) => { const n = Number(String(s || "").replace(",", ".")); return s !== "" && Number.isFinite(n) && n >= 0 && n <= 100; };
 
 /** L'écran monté (Leitstand) : lit ses données et rend la vue. `darf` : Geschäftsführung, Administrator. */
-export default function StundenKette({ faelle = [], heute = "", darf = false, lesen = null } = {}) {
+export default function StundenKette({ faelle = [], heute = "", darf = false, lesen = null, onGehZu = null } = {}) {
   const { daten, neu } = useStundenKetteDaten(heute, lesen ? { lesen } : {});
-  return <StundenKetteAnsicht daten={daten} faelle={faelle} heute={heute} darf={darf && !!(daten && daten.soll && daten.soll.darf_regeln)} neu={neu} />;
+  return <StundenKetteAnsicht daten={daten} faelle={faelle} heute={heute} darf={darf && !!(daten && daten.soll && daten.soll.darf_regeln)} neu={neu} onGehZu={onGehZu} />;
 }
