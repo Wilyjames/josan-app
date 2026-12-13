@@ -70,6 +70,7 @@ export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm =
   const [meldung, setMeldung] = useState(null);
   const [laeuft, setLaeuft] = useState(false);
   const [lesefehler, setLesefehler] = useState(false);   // lecture des modèles en erreur (son texte) : sortir de « werden geladen »
+  const [netzZahlen, setNetzZahlen] = useState(null);   // HF4 : les chiffres du Netz-Cockpit pour la Lage premium (onLage seulement)
   const [listeFehler, setListeFehler] = useState(false); // lecture des dossiers en erreur : jamais « Kein Ablauf läuft. »
 
   const holen = useCallback(() => Promise.all([repo.lesen(), stamm.stammLesen(), gesten.liste()]), [repo, stamm, gesten]);
@@ -107,7 +108,7 @@ export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm =
   // pas sous « Laufende Abläufe » : une seule alerte, le bouton reste.
   const lesefehlerDemo = lesefehler === DEMO_TEXT || lesefehler === tt(DEMO_TEXT);
   const listeSchonGesagt = !!(meldung && meldung.fehler && (meldung.text === GELESEN_NICHT || meldung.text === tt(GELESEN_NICHT)));
-  useEffect(() => { if (typeof onLage === "function") onLage({ modelle, laufend: listeFehler ? null : laufend, demo: lesefehlerDemo, fehler: lesefehler && !lesefehlerDemo ? String(lesefehler) : null }); }, [onLage, modelle, laufend, listeFehler, lesefehler, lesefehlerDemo]);   // HF4 (13.12) : la Lage premium (absent : rien)
+  useEffect(() => { if (typeof onLage === "function") onLage({ modelle, laufend: listeFehler ? null : laufend, netz: netzZahlen, demo: lesefehlerDemo, fehler: lesefehler && !lesefehlerDemo ? String(lesefehler) : null }); }, [onLage, modelle, laufend, listeFehler, lesefehler, lesefehlerDemo, netzZahlen]);   // HF4 (13.12) : la Lage premium (absent : rien)
 
   const aktiveFunktionen = useMemo(() => funktionen.filter((f) => f && !f.archiviert && !f.archiviert_am), [funktionen]);
   const fname = (id) => (funktionen.find((f) => f && f.id === id) || {}).name || id;
@@ -348,7 +349,7 @@ export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm =
   return (
     <div className="tb-stamm" data-anker="tagesbericht.ablauf">
       <NetzCockpit modelle={modelle || []} funktionen={funktionen} laufend={laufend} laufendFehler={listeFehler || (!!lesefehler && !lesefehlerDemo)}
-        ich={ich} gesten={gesten} onNeuLaden={laden} onExperten={expertenZeigen} onHinweisWeg={hinweisWeg} expertenOffen={experten.offen}
+        ich={ich} gesten={gesten} onNeuLaden={laden} onZahlen={onLage ? setNetzZahlen : undefined} onExperten={expertenZeigen} onHinweisWeg={hinweisWeg} expertenOffen={experten.offen}
         an={{ netz: netzAn, leitung: netzAn && netzLeitungAn(), steuerung: netzAn && netzSteuerungAn(), echt: netzAn && netzEchtAnzeigeAn(), fortsetzen: netzAn && netzEchtFortsetzenAn(), einstufung: netzAn && netzSchutzListeAn(), ...(netzAn && netzVorschlaegeFolgenAn() ? { automatik: true } : {}), ...(wasWaereHier ? { wasWaere: true } : {}), ...(netzAn && messungAn() ? { messung: true } : {}) }}
         {...(wasWaereHier ? { zuordnungen } : {})}
         start={start && start.cockpit ? start.cockpit : null} jetzt={jetzt} {...(cockpitRepos ? { netzRepo: cockpitRepos.netz, leitungRepo: cockpitRepos.leitung, steuerungRepo: cockpitRepos.steuerung } : {})} />
