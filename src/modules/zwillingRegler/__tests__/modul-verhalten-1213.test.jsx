@@ -200,7 +200,7 @@ describe("④ Zeitbefund : les écarts seuls, la Freigabe proposée", () => {
     expect(a.abweichungen.map((x) => x.z)).toEqual([weit, abw]);
     expect(a.abweichungen[1].gruende).toEqual(["genehmigte Abwesenheit an diesem Tag"]);
     expect(a.ohneBeleg).toEqual([leer]);
-    const html = r(h(ZeitbefundAbgleichPanel, { an: true, zeilen: [ok, weit, abw], darf: true, onFreigeben: () => {} }));
+    const html = r(h(ZeitbefundAbgleichPanel, { an: true, zeilen: [ok, weit, abw], darf: true, onFreigeben: () => {}, checkins: null, ln: null }));   // F5b : sans check-in ni LN donnés (sinon le panneau les lit)
     expect(html).toContain("2 Abweichungen zu klären");
     expect(html).toMatch(/<b>1<\/b><span>zur Freigabe bereit<\/span>/);
     expect(html).toContain("1 Ist-Zeit freigeben");

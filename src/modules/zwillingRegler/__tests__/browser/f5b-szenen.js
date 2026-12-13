@@ -1,5 +1,7 @@
 // Z1 · F5b (13.12.2026) — les données INVENTÉES des scènes, module par module (aucune personne réelle).
+import { createElement as h } from "react";
 import { erinnerungBefund } from "../../verhalten/erinnerungZeitpunkt.js";
+import { ZeitbefundAbgleichPanel } from "../../verhalten/PlanIstAbgleich.jsx";
 
 const JETZT = new Date("2026-12-13T16:30:00Z");   // dimanche 17:30 à Berlin ; la semaine regardée commence lundi 14.12
 const MONDAY = "2026-12-14";
@@ -23,7 +25,14 @@ const WA = {
   monday: MONDAY, jetzt: JETZT, waehlen: () => {},
 };
 
+const ORT = { weekTag: "14.12-20.12.26", bi: 0, d: 1 };
+const zl = (name, maId, x = {}) => ({ tag: "2026-12-15", ort: ORT, person: { name, maId }, baustelle: "Baustelle Nord", plan: { von: "07:00", bis: "15:00" }, praesenz: { status: "anwesend" }, durchfuehrung: { status: "offen" }, ist: { von: "07:00", bis: "15:00", abgleich: "offen" }, abwesenheit: null, ...x });
+const ci = (maId, am) => ({ zuweisungRef: `14.12-20.12.26:0:1:${maId}`, mitarbeiterId: maId, am });
+const ZEIT = [zl("Anna Beispiel", "m1"), zl("Bero Probe", "m2", { praesenz: { status: "abwesend" } }), zl("Carl Muster", "m3", { praesenz: { status: "offen" } }), zl("Dora Test", "m4"), zl("Emil Versuch", "m5", { ist: { von: "07:05", bis: "15:00", abgleich: "offen" } })];
+const CHECKINS = [ci("m1", "2026-12-15T05:52:00Z"), ci("m2", "2026-12-15T05:58:00Z"), ci("m3", "2026-12-15T06:45:00Z"), ci("m5", "2026-12-15T06:01:00Z")];
+
 export const SZENEN = {
+  zeitbefund: [{ el: h(ZeitbefundAbgleichPanel, { an: true, zeilen: ZEIT, darf: true, onFreigeben: async () => {}, checkins: CHECKINS, ln: { "14.12-20.12.26|0|1": { st: "hochgeladen" } } }) }],
   wa: [{ rechne: erinnerungBefund, daten: WA, ueber: "Zwilling · Erinnerung zum richtigen Zeitpunkt" }],
   zustaende: [
     { rechne: erinnerungBefund, daten: { ...WA, zeilen: [] }, ueber: "Zwilling · Erinnerung zum richtigen Zeitpunkt" },

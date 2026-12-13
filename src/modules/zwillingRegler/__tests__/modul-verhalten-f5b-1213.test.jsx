@@ -26,6 +26,8 @@ import { VERHALTEN, VERHALTEN_JE_VIEW, satzStand } from "../verhalten/register.j
 import ZwillingBefund from "../verhalten/ZwillingBefund.jsx";
 import { erinnerungsZeitpunkt, erinnerungBefund, antwortStunden } from "../verhalten/erinnerungZeitpunkt.js";
 import WaErinnerung from "../verhalten/WaErinnerung.jsx";
+import { zeitbefundAbgleich, checkinIndex, lnFuerZeile } from "../verhalten/planIstAbgleich.js";
+import { ZeitbefundAbgleichPanel } from "../verhalten/PlanIstAbgleich.jsx";
 
 export const lies = (f) => fs.readFileSync(path.join(process.cwd(), f), "utf8");
 const MONDAY = "2026-12-14";
@@ -106,6 +108,37 @@ describe("① Bestätigung · wa : la relance au bon moment", () => {
     expect(lies("src/modules/zwillingRegler/verhalten/appHosts.js")).toContain("WaErinnerung");
     expect(satzStand("wa", { an: false })).toBe("geplant");
     expect(satzStand("wa", { an: true })).toBe("fait");
+  });
+});
+
+describe("② Zeitbefund : check-in du téléphone et LN dans le rapprochement", () => {
+  const ort = { weekTag: "14.12-20.12.26", bi: 0, d: 1 };
+  const zl = (name, maId, x = {}) => ({ tag: "2026-12-15", ort, person: { name, maId }, baustelle: "Baustelle Nord (erfunden)", plan: { von: "07:00", bis: "15:00" }, praesenz: { status: "offen" }, durchfuehrung: { status: "offen" }, ist: { von: "07:00", bis: "15:00", abgleich: "offen" }, abwesenheit: null, ...x });
+  const ci = (maId, am) => ({ zuweisungRef: `14.12-20.12.26:0:1:${maId}`, mitarbeiterId: maId, am });
+  it("check-in = preuve ; check-in mais « abwesend » = contradiction ; Ist-Beginn bien avant le check-in = contradiction", () => {
+    const a = zl("Person A (erfunden)", "m1");
+    const b = zl("Person B (erfunden)", "m2", { praesenz: { status: "abwesend" } });
+    const c = zl("Person C (erfunden)", "m3");
+    const r = zeitbefundAbgleich({ zeilen: [a, b, c], checkins: [ci("m1", "2026-12-15T05:55:00Z"), ci("m2", "2026-12-15T06:00:00Z"), ci("m3", "2026-12-15T06:40:00Z")] });
+    expect(r.freigeben).toEqual([a]);
+    const g = Object.fromEntries(r.abweichungen.map((x) => [x.z.person.name, x.gruende.join(" | ")]));
+    expect(g["Person B (erfunden)"]).toMatch(/Check-in per Telefon, aber abwesend gemeldet/);
+    expect(g["Person C (erfunden)"]).toMatch(/Ist-Beginn 07:00 liegt vor dem Check-in \(07:40\)/);
+  });
+  it("LN déposé = preuve ; LN refusé = contradiction ; LN absent ≠ contradiction ; « digital » sans document ne couvre rien", () => {
+    const ohne = zl("Person D (erfunden)", "m4", { ist: { von: "07:00", bis: "15:00", abgleich: "offen" }, praesenz: { status: "offen" } });
+    expect(lnFuerZeile(ohne, { "14.12-20.12.26|0|1": { st: "hochgeladen" } })).toBe("deckt");
+    expect(lnFuerZeile(ohne, { "14.12-20.12.26|0|1": { st: "digital" } })).toBe(null);
+    expect(zeitbefundAbgleich({ zeilen: [ohne], ln: {} }).freigeben).toEqual([ohne]);   // Ist-Zeit seule = preuve d'hier
+    const ab = zeitbefundAbgleich({ zeilen: [ohne], ln: { "14.12-20.12.26|0|1": { st: "abgelehnt" } } });
+    expect(ab.abweichungen[0].gruende).toContain("Leistungsnachweis dieses Tages abgelehnt");
+    expect(checkinIndex([ci("m1", "x"), ci("m1", "y")]).size).toBe(1);
+  });
+  it("AUS : ni check-in ni LN lus ; AN avec données données : le sous-titre nomme check-in et LN", () => {
+    expect(mitClient(h(ZeitbefundAbgleichPanel, { zeilen: [zl("Person A (erfunden)", "m1")], darf: true, onFreigeben: () => {} }))).toBe("");
+    expect(GELESEN.keys).toEqual([]);
+    const html = r(h(ZeitbefundAbgleichPanel, { an: true, zeilen: [zl("Person A (erfunden)", "m1")], darf: true, onFreigeben: () => {}, checkins: [ci("m1", "2026-12-15T05:55:00Z")], ln: {} }));
+    expect(html).toContain("Check-in per Telefon, Leistungsnachweis");
   });
 });
 

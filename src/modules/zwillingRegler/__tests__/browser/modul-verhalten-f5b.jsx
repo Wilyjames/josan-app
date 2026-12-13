@@ -24,7 +24,7 @@ createRoot(document.getElementById("root")).render(
     <div className="shell">
       <aside className="side no-print" aria-label="Menü (Attrappe)" />
       <main className="main"><div className="content">
-        {szene.map((x, i) => <ZwillingBefund key={i} rechne={x.rechne} daten={x.daten} ueber={x.ueber} anker={x.anker || "zwilling.szene"} />)}
+        {szene.map((x, i) => (x.el ? <div key={i}>{x.el}</div> : <ZwillingBefund key={i} rechne={x.rechne} daten={x.daten} ueber={x.ueber} anker={x.anker || "zwilling.szene"} />))}
       </div></main>
     </div>
   </QueryClientProvider>,
