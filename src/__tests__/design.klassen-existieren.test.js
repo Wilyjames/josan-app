@@ -86,6 +86,7 @@ const STYLE_MA = lesen("src/modules/ma-profil/profilStil.js") + lesen("src/modul
   // HOTFIX 3 (13.12) : les feuilles premium `zpl-*` / `zr-*` du Regler, posées en <style> par PremiumStil et ReglerHuelle.
   // Z1 D1 (13.12) : premium/stil.js (ZP_CSS, posée dans <head> par <ZpStil/>) — absente de `css`. Une classe qu'elle ne définit pas reste rouge.
   + lesen("src/modules/zwillingRegler/r36/stil.js") + lesen("src/modules/zwillingRegler/premium/leitstandStil.js") + lesen("src/modules/zwillingRegler/reglerPremium/stil.js") + lesen("src/modules/zwillingRegler/premium/stil.js") + lesen("src/modules/zwillingRegler/leitstandPremium/stil.js") + lesen("src/modules/zwillingRegler/q6/stil.js")
+  + lesen("src/modules/zwillingRegler/conceptReste/reglerResteStil.js")   // Z1 fusion (13.12) : HF4 a sorti la feuille `zrr-*` de ReglerReste.jsx (ZRR_CSS, posée en <style> par ReglerReste / StoerungMelden / TitulareZiele) — lue ici
   + lesen("src/modules/zwillingRegler/leitstand/Leitstand.jsx");   // Q6 (13.12) : la feuille <style> du Leitstand (zlv-*), seul parent de q6/Frische.jsx   // B1+B5 (29.11) : importée par BelegAblehnen/BelegTeilannahme · M9 (29.11) : erfahrungWahl.css, importée par ErfahrungAbschnitt.jsx
 
 
