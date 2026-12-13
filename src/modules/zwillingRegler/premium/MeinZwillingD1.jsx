@@ -102,9 +102,9 @@ export default function MeinZwillingD1({ daten, heute, titel, satz, leerText, me
                 const quittiert = !!(a.empfang && a.empfang.art);
                 return (
                   <ZpZeile key={a.id} data-auftrag={a.id} titel={a.titel || tt("Auftrag")}
-                    meta={`${a.funktion}${a.als === "vertretung" ? ` · ${tt("in Vertretung")}` : ""}${a.frist ? ` · ${tt("Frist")} ${datumDe(a.frist)}` : ""}`}
+                    meta={`${a.funktion}${a.als === "vertretung" ? ` · ${tt("in Vertretung")}` : ""}${a.ueber_funktion ? ` · ${tt("über deine Funktion")}` : ""}${a.frist ? ` · ${tt("Frist")} ${datumDe(a.frist)}` : ""}`}
                     rechts={quittiert ? <ZpStatus stand="ok">{a.empfang.von_mir ? tt("Von dir übernommen") : tt("Übernommen")}</ZpStatus>
-                      : <ZpAktion art="sek" disabled={laeuft} data-geste="uebernehmen" onClick={() => quittieren(a)}>{tt("Übernehmen")}</ZpAktion>} />
+                      : a.nur_traeger ? <ZpStatus stand="info">{tt("Übernehmen nur durch Träger der Funktion")}</ZpStatus> : <ZpAktion art="sek" disabled={laeuft} data-geste="uebernehmen" onClick={() => quittieren(a)}>{tt("Übernehmen")}</ZpAktion>} />
                 );
               })}
             </ZpListe>
