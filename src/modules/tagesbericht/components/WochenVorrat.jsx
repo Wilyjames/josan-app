@@ -29,7 +29,7 @@ import { useVorrat } from "../hooks.js";
 import { demoAktiv } from "../repository.js";
 import { wochenvorrat as vorratGestern, geplantZeile, uebernahmeTage } from "../vorrat.js"; import { einmalVorratZu } from "../../../lib/zwilling/signalEinmal.js"; import { schalterAn as einmalKarteAn } from "../../../lib/schalterKarte.js"; const wochenvorrat = einmalVorratZu(vorratGestern, einmalKarteAn);   // lot T3-bis (M40-T3B, 04.12) : sous netz:signal_einmal_kanaele_1204, un fait déjà repris dans la TodoEcke (id commun, objet identifiant seulement : décision M10 n° 76) dit « Aufgabe läuft » au lieu d'offrir une seconde tâche ; AUS = la réserve d'hier, même objet — même ligne, aucune ligne décalée
 import { themenAmTag } from "../logic.js";
-import { demoVorratWelt, DEMO_VORRAT_PROFIL } from "../vorratDemo.js";
+import { demoVorratWelt, DEMO_VORRAT_PROFIL } from "../vorratDemo.js"; import { fehlerKlartext } from "../../../lib/fehlerKlartext.js";
 
 const WOCHENTAG = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
 const tagKurz = (d) => WOCHENTAG[new Date(d + "T12:00:00Z").getUTCDay()] || d;
@@ -126,7 +126,7 @@ export default function WochenVorrat({ bericht = null, heute: heuteProp, datum: 
       setAngelegt((s) => new Set(s).add(id));
       melden(id, tt("Aufgabe angelegt."));
     } catch (err) {
-      melden(id, `${tt("Die Aufgabe wurde nicht gespeichert.")} ${String((err && err.message) || "")}`.trim());
+      melden(id, `${tt("Die Aufgabe wurde nicht gespeichert.")} ${err ? fehlerKlartext(err) : ""}`.trim());   // N1 (13.12) : jamais le texte technique brut
     } finally { setBusy(null); }
   };
 

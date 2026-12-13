@@ -10,19 +10,25 @@
 // ============================================================
 import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../i18n.js"; import { ueberlauf } from "../gemeinsam/ueberlauf.js";   // 13.11 hotfix : les rangées d onglets coupées à 390 disent qu elles continuent (fondu : gemeinsam/zentraleBand.css, déjà dans la coque : pas d asset de plus)
-import { ansichtenVon } from "../../lib/roles.js";
+import { ansichtenVon, siehtLohnJePerson } from "../../lib/roles.js";
 import { zuSchirm } from "../suche/ziel.js";
 import { sichtbareDomaenen, quellenLesen, zuErledigen, nachZeitraum, abdeckung,
   DRINGLICHKEIT, DRINGLICHKEIT_WORT, STUFEN, STUFE_WORT, STAND_WORT, zaehler } from "./logik.js";
-import { standardQuellen } from "./quellen.js";
+import { standardQuellen, lohnSichtMaskieren } from "./quellen.js";
 
 const LESUNGEN = Object.freeze(["erledigen", "zeitraum", "abdeckung"]);
 const LESUNG_WORT = Object.freeze({ erledigen: "Zu erledigen", zeitraum: "Nach Zeitraum", abdeckung: "Abdeckung" });
 
+// N4 premium (13.12) : les entrées en grille qui suit la largeur (une colonne à 390, plusieurs à 1920 et 2560),
+// sans puces, chaque entrée une tuile pleine largeur de sa cellule — jetons de la maison seulement.
+const LISTE = { listStyle: "none", margin: "var(--sp-2) 0 var(--sp-4)", padding: 0, display: "grid", gap: "var(--sp-2)",
+  gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 22rem), 1fr))" };
+const ZEILE = { width: "100%", justifyContent: "space-between", textAlign: "left", whiteSpace: "normal", minHeight: "var(--tap)" };
+
 function Zeile({ e }) {
   return (
-    <li data-postfach-eintrag={e.id}>
-      <button type="button" className="btn-ghost sm" disabled={!e.geste} title={!e.geste ? tt("Kein Ziel zum Öffnen") : ""}
+    <li data-postfach-eintrag={e.id} style={{ minWidth: 0 }}>
+      <button type="button" className="btn-ghost sm" style={ZEILE} disabled={!e.geste} title={!e.geste ? tt("Kein Ziel zum Öffnen") : ""}
         onClick={() => e.geste && zuSchirm(e.geste.ansicht, e.geste.id)}>
         {e.titel}{e.objekt ? ` · ${e.objekt}` : ""}{e.zeitraum ? ` · ${e.zeitraum}` : ""}
         {" "}<span className="hint">({tt(STAND_WORT[e.stand])})</span>
@@ -45,7 +51,9 @@ export function DomaenenPostfachInhalt({ drole = "", ansichten = null, quellen =
   }, [domaenen, quellen]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!domaenen.length) return null;
   const aktiv = domaenen.find((d) => d.id === domaene) || domaenen[0];
-  const erg = ergebnisse && ergebnisse.find((r) => r.domaene === aktiv.id);
+  const roh = ergebnisse && ergebnisse.find((r) => r.domaene === aktiv.id);
+  // N4 (13.12, app-B MOYEN) : sans `sonder.verdienst_je_person`, le Lohn-Postfach ne montre ni montant ni nom (affichage seul).
+  const erg = roh && roh.ok && aktiv.id === "lohn" && !siehtLohnJePerson(drole) ? { ...roh, eintraege: lohnSichtMaskieren(roh.eintraege) } : roh;
   const abd = erg && erg.ok ? abdeckung(aktiv.id, erg.eintraege) : null;
   const lesungen = LESUNGEN.filter((l) => l !== "abdeckung" || aktiv.abdeckung);
   const l = lesungen.includes(lesung) ? lesung : "erledigen";
@@ -80,7 +88,7 @@ export function DomaenenPostfachInhalt({ drole = "", ansichten = null, quellen =
         return DRINGLICHKEIT.filter((k) => z.gruppen[k].length).map((k) => (
           <div key={k} data-dringlichkeit={k}>
             <div className="hint"><b>{tt(DRINGLICHKEIT_WORT[k])}</b> ({z.gruppen[k].length})</div>
-            <ul>{z.gruppen[k].map((e) => <Zeile key={e.id} e={e} />)}</ul>
+            <ul style={LISTE}>{z.gruppen[k].map((e) => <Zeile key={e.id} e={e} />)}</ul>
           </div>
         ));
       })()}
@@ -95,7 +103,7 @@ export function DomaenenPostfachInhalt({ drole = "", ansichten = null, quellen =
           {nachZeitraum(erg.eintraege, stufe).map((g) => (
             <details key={g.periode} data-periode={g.periode}>
               <summary>{g.periode} — {g.eintraege.length} ({Object.entries(g.je).map(([s, n]) => `${tt(STAND_WORT[s])} ${n}`).join(", ")})</summary>
-              <ul>{g.eintraege.map((e) => <Zeile key={e.id} e={e} />)}</ul>
+              <ul style={LISTE}>{g.eintraege.map((e) => <Zeile key={e.id} e={e} />)}</ul>
             </details>
           ))}
           {!erg.eintraege.length && <div className="hint">{tt("Keine Einträge in diesem Postfach.")}</div>}
@@ -106,7 +114,7 @@ export function DomaenenPostfachInhalt({ drole = "", ansichten = null, quellen =
           <div className="hint">
             {tt("Erwartet")} {abd.erwartet} · {tt("dokumentiert")} {abd.vorhanden} · {tt("teilweise")} {abd.teilweise} · {tt("fehlt")} {abd.fehlt}
           </div>
-          <ul>{abd.fehlend.map((e) => <Zeile key={e.id} e={e} />)}</ul>
+          <ul style={LISTE}>{abd.fehlend.map((e) => <Zeile key={e.id} e={e} />)}</ul>
         </div>
       )}
     </div>

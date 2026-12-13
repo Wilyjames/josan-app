@@ -62,13 +62,45 @@ export function gedaechtnisServerAn(karte = null) {
 let GED = null; let GED_UNTER = null; let GED_LADEN = 0;
 
 /** Pour le banc : remet l'enveloppe G8 à zéro. */
-export function _gedaechtnisSpeicherVergessen() { GED = null; GED_UNTER = null; GED_LADEN = 0; }
+export function _gedaechtnisSpeicherVergessen() { GED = null; GED_UNTER = null; GED_LADEN = 0; GED_WARTET = false; }
+
+/** N1 (13.12) : en ligne et onglet visible (hors navigateur : vrai). */
+export function netzBereit() {
+  try {
+    if (typeof navigator !== "undefined" && navigator && navigator.onLine === false) return false;
+    if (typeof document !== "undefined" && document && document.visibilityState === "hidden") return false;
+  } catch { /* hors navigateur */ }
+  return true;
+}
+let GED_WARTET = false;
+/** Une seule reprise en attente : au retour du réseau (online) ou de l'onglet (visibilitychange), la lecture repart. */
+function gedNachholen() {
+  if (GED_WARTET || typeof window === "undefined" || typeof window.addEventListener !== "function") return;
+  GED_WARTET = true;
+  const los = () => {
+    if (!netzBereit()) return;
+    window.removeEventListener("online", los);
+    try { document.removeEventListener("visibilitychange", los); } catch { /* */ }
+    GED_WARTET = false;
+    if (!GED) return;
+    GED_LADEN = Date.now(); const warBereit = GED.bereit;
+    GED.laden().then(() => { if (!warBereit && GED && GED.bereit) melden(); }, () => {});
+  };
+  window.addEventListener("online", los);
+  try { document.addEventListener("visibilitychange", los); } catch { /* */ }
+}
 
 export function geraeteSpeicher({ karte = null, jetzt = Date.now() } = {}) {
   const unter = ch3Speicher({ karte, jetzt });
   if (!unter || !gedaechtnisServerAn(karte)) return unter;
   if (!GED || GED_UNTER !== unter) { GED = gedaechtnisSpeicher({ lokal: unter, rpc, konto: kontoId, melden }); GED_UNTER = unter; GED_LADEN = 0; }
-  if (jetzt - GED_LADEN >= LADE_ABSTAND_MS) { GED_LADEN = jetzt; const warBereit = GED.bereit; GED.laden().then(() => { if (!warBereit && GED && GED.bereit) melden(); }, () => {}); }
+  if (jetzt - GED_LADEN >= LADE_ABSTAND_MS) {
+    // N1 (13.12) : josan_gedaechtnis_lesen comptait des coupures (« netz », 78 en 9 jours) : la lecture partait aussi
+    //  hors ligne ou onglet caché. Alors on n'envoie rien et on reprend UNE fois au retour du réseau ou de l'onglet ;
+    //  la copie de l'appareil reste ce qu'elle est (rien d'effacé, aucun message technique).
+    if (!netzBereit()) { gedNachholen(); return GED; }
+    GED_LADEN = jetzt; const warBereit = GED.bereit; GED.laden().then(() => { if (!warBereit && GED && GED.bereit) melden(); }, () => {});
+  }
   return GED;
 }
 

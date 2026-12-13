@@ -46,7 +46,7 @@ export default function OffenePunkte({ namen = {}, onTagOeffnen }) {
         <header className="tb-cp-punkte-kopf">
           <div className="tb-cp-punkte-titel">
             <h3 className="tb-cp-titel" id="tbcp-punkte">{tt("Offene Punkte")}</h3>
-            <span className="tb-d3-pastille" data-kachel="braucht_gf">{tt("Braucht GF")} · {laedt ? "…" : punkte.length}</span>
+            <span className="tb-d3-pastille" data-kachel="braucht_gf">{tt("Braucht GF")} · {laedt ? "…" : fehler && !punkte.length ? "–" : punkte.length}</span>
             {dringend ? <span className="tb-d3-pastille" data-ton="gefahr">{dringend} {tt("dringend")}</span> : null}
           </div>
           <button type="button" className="tb-knopf tb-knopf--leise" aria-expanded={liste} aria-controls={listeId} onClick={() => setListe((x) => !x)}>
@@ -82,7 +82,7 @@ export default function OffenePunkte({ namen = {}, onTagOeffnen }) {
       <div className="tb-kachel-reihe" role="group" aria-label={tt("Braucht GF")}>
         <button type="button" className="tb-kachel" data-kachel="braucht_gf" aria-expanded={liste} aria-controls={listeId}
           onClick={() => setListe((x) => !x)}>
-          <span className="tb-kachel-wert">{laedt ? "…" : punkte.length}</span>
+          <span className="tb-kachel-wert">{laedt ? "…" : fehler && !punkte.length ? "–" : punkte.length}</span>{/* N1 (13.12) : non lu = « – », jamais « 0 » */}
           <span className="tb-kachel-label">{tt("Braucht GF")}</span>
           {dringend ? <span className="tb-hinweis">{dringend} {tt("dringend")}</span> : null}
         </button>
@@ -91,7 +91,7 @@ export default function OffenePunkte({ namen = {}, onTagOeffnen }) {
       {liste ? (
         <div id={listeId}>
           <h3 className="tb-dialog-titel">{tt("Offene Punkte")}</h3>
-          {!laedt && !punkte.length ? <p className="tb-hinweis">{tt("Keine offenen Punkte.")}</p> : null}
+          {!laedt && !fehler && !punkte.length ? <p className="tb-hinweis">{tt("Keine offenen Punkte.")}</p> : null}
           <ul className="tb-dialog-liste">
             {punkte.map((p) => (
               <li key={p.id} className={"tb-dialog-punkt" + (p.dringend ? " tb-dialog-punkt--dringend" : "")} data-punkt={p.id}>
