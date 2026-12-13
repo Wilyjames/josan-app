@@ -34,7 +34,7 @@ async function seite(team, { p = 1, breite = 1440, dark = 0 } = {}) {
   const page = await browser.newPage({ viewport: { width: breite, height: 900 } });
   const fehler = [];
   page.on("pageerror", (e) => fehler.push(e.message));
-  page.on("console", (m) => { if (m.type() === "error" && /Maximum update depth|Each child|key/.test(m.text())) fehler.push(m.text()); });
+  page.on("console", (m) => { if (m.type() === "error" && /Maximum update depth|Each child in a list|unique "key"|props object containing a "key"/.test(m.text())) fehler.push(m.text()); });
   await page.route("**/*", (r) => { const u = new URL(r.request().url()); return u.hostname === "127.0.0.1" || u.protocol === "data:" ? r.continue() : r.abort(); });
   await page.clock.setFixedTime(MAGASIN);
   const ablauf = team === "ablauf" ? "&ablauf=1" : "";

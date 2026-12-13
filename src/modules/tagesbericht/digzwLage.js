@@ -269,7 +269,7 @@ export function ablaufLage(lage) {
         { key: "erledigt", label: "heute erledigt", wert: zahl(er), ton: er ? "ok" : null },
         { key: "laufend", label: "laufende Abläufe", wert: zahl(lf), ton: lf ? "info" : null },
       ],
-      haupt: w ? { label: "Zu den Entscheidungen", anker: "digzw.haupt", onClick: () => zuAnker('[data-digzw="premium"][data-panel="ablauf"] [data-cockpit-karte="warten"] button') }
+      haupt: w ? { label: "Zu den Entscheidungen", anker: "digzw.haupt", onClick: () => zuAnker('[data-digzw="premium"][data-panel="ablauf"] [data-cockpit-karte="warten"] button.tb-knopf-prim') }
         : { label: "Neuer Ablauf", anker: "digzw.haupt", onClick: () => zuAnker('[data-digzw="premium"][data-panel="ablauf"] button') },
     };
   }
