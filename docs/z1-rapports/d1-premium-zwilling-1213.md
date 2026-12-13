@@ -36,6 +36,8 @@ Captures : `docs/z1-rapports/d1-captures/<écran>-avant|apres-<390|1440>-<l|d>.p
 | **Kompass** | liste uniforme, tâches vertagt mêlées, règles muettes invisibles | compte fort, tuiles Lücken, une ligne par tâche, vertagt repliés, règles muettes en statut « nicht gemessen » | `f015536b1d` |
 | **Büro · Mein Zwilling** (hors Fokus) | titre répété deux fois ; vide = blanc ; erreur = texte brut | en-tête unique, vide élégant, échec avec « Erneut versuchen » ; le Fokus (HOTFIX 2) garde la priorité (banc) | `a281936bc5` |
 | **Bilanz Woche** (`BilanzSchirm.jsx`) | chiffre-héros contestable, listes vides en blocs | 5 tuiles, listes vides en une ligne | `28609e9fdf` |
+| **Leitstand** (`leitstand/Leitstand.jsx`, GF/Admin, avec `zwilling:leitstand_voll_1213`) | 2560 : 1218 px de haut (défilement) ; quatre tuiles rouges au même poids ; sept cartes-maillons chargées de pastilles « Soll » minuscules ; chaque exception avec deux gros boutons noirs → « Jetzt lösen » ×5 | période en sélecteur à droite ; Lücke seule en rouge, Engpass en orange, les deux autres neutres ; chaîne cliquable (forme+couleur, chiffre fort, perte), détail dessous ; trois colonnes en grand écran : exceptions (UNE action principale au rang 1, les autres en discret), poids des profils, conditions (« in Ordnung » repliées) | `0b96a66112` |
+| **Mein Regelkreis complet** (`leitstand/ProfilZieleVoll.jsx`) | pastilles d'en-tête, liste « Jetzt zuerst » sans action principale, leviers en vrac | même langage que le Regelkreis de l'accueil : chiffre fort, chaîne avec SES maillons, « Jetzt zuerst », puis Ziele (seuil en méta) · Danach · Hebel en trois colonnes | `0b96a66112` |
 
 Hors D1, non touchés : Kette der Stunde / Engpass (`StundenKette.jsx`, HOTFIX 1), « Was bei dir liegt » (HOTFIX 2),
 Regler & Simulation (HOTFIX 3), `NetzSchrittErledigt`. Le Vertretungsplan lui-même n'a pas d'écran propre changé :
@@ -45,6 +47,17 @@ Après la fusion de fin : ce que la fusion a ajouté (Vorschlag de Vertretung, �
 du Vorausblick sous `zwilling:alle_sinne_1213`, `ma:zwilling_einfach_1213`, `concept_reste`) est gardé tel quel clé
 premium éteinte. Clé premium allumée : le Vorausblick premium n'affiche pas encore l'enveloppe LV/inhabituel (à reprendre
 si les deux clés s'allument ensemble) ; `ma:zwilling_einfach_1213` reste prioritaire (retour `null` avant le premium).
+
+## Grand écran (LG 34" 21:9, 2560 × 1080) — exigence du 13.12
+
+Fait dans le kit, sans `ui:responsive_gesamt` et sans toucher au bloc « WORTLAUT 489 » de `src/styles.js` :
+grille à trois colonnes (`.zp-raster[data-drei]`, ≥ 1500 px de carte), listes hors grille sur deux colonnes (≥ 3 lignes),
+tuiles peu nombreuses non étirées, chaîne cliquable, sélecteur à boutons (`ZpUmschalter`). Bilanz : les trois listes côte à côte.
+Captures 2560×1080, 1920×1080, 1440, 390, clair et sombre, relues : `docs/z1-rapports/d1-captures/2560/` (Leitstand,
+Mein Regelkreis complet, Bilanz, Kompass). Leitstand : 1090 px en 2560 (l'essentiel — tuiles, chaîne, exceptions — dans
+1080) ; débordement 0 partout. Relus aussi en 2560 : Lage, Regelkreis, Ablauf-Kontrolle, Vorausblick, Verteilung, Mein Zwilling, Impakt, Band.
+Vue Mitarbeiter (`MeinZwillingPlatz.jsx`, `raccord7/MaZwilling.jsx`) : rendue à J2 (HOTFIX 5) le 13.12, plus touchée depuis ;
+J2 décide quoi garder de mes lignes MA.
 
 ## Bancs
 
