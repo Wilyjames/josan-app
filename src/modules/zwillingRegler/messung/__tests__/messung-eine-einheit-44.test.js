@@ -113,3 +113,24 @@ describe("⑤ le héros premium ne dit jamais « angekommen » pour de l'offen",
     expect(heldSatz(alt)).not.toHaveProperty("offen");
   });
 });
+
+describe("⑥ « Beauftragt » = les heures planifiées (plan des Einsätze), pour tous les chantiers", () => {
+  const PROJ = [{ id: "p-a", titel: "Projekt A (erfunden)", baustellen: [W.BAUSTELLEN.A], nachtragModell: true, zeitraum: { von: "2026-11-30", bis: "2027-01-29" },
+    lose: [{ id: "l1", positionen: [{ nr: "01.01.0010", einheit: "h", kurztext: "[h] Sicherungsaufsicht", mengeLV: 3000 }], abrufe: [] }] }];
+  it("AUS : l'enveloppe du contrat pour le projet ; AN (avec ou sans magasins, semaine passée ou à venir) : le plan, l'enveloppe à côté", async () => {
+    const A = await lade(WAHR);
+    const plan = A.ketteVoll(W.wochen(), { lnState: W.lnState(), projekte: [], bis: W.HEUTE }).kette.glieder[0].stunden;
+    const ausH = A.ketteVoll(W.wochen(), { lnState: W.lnState(), projekte: PROJ, bis: W.HEUTE }).kette.glieder[0].stunden;
+    expect(ausH).not.toBe(plan);   // hier : l'enveloppe remplaçait le plan pour le projet
+    const M = await lade(MESS);
+    for (const opt of [{}, { wahr: WELTEN.erfasst }]) {
+      const v = M.ketteVoll(W.wochen(), { lnState: W.lnState(), projekte: PROJ, bis: W.HEUTE, ...opt });
+      expect(v.kette.glieder[0].stunden).toBe(plan);
+    }
+    const vor = M.ketteVoll([W.wochen()[1]], { projekte: PROJ, vorschau: true });
+    const vorPlan = M.ketteVoll([W.wochen()[1]], { projekte: [], vorschau: true });
+    expect(vor.kette.glieder[0].stunden).toBe(vorPlan.kette.glieder[0].stunden);
+    const mitHuelle = M.wochenMessenVoll(W.wochen(), { lnState: W.lnState(), projekte: PROJ, bis: W.HEUTE });
+    expect(Object.values(mitHuelle.jeProjekt).some((m) => m.glieder[1] && m.glieder[1].huelle && m.glieder[1].huelle.stunden > 0)).toBe(true);
+  });
+});

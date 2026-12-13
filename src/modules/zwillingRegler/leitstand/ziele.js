@@ -18,7 +18,8 @@
 //  Pur. Aucune donnée de paie, aucune donnée de santé.
 // ============================================================
 import { PROFIL_REGELKREISE, STUNDEN_JE_FALL } from "../etape4/profilRegelkreis.js";
-import { messungAn } from "../messung/schalter.js";   // MESURE · ligne 44
+import { messungAn } from "../messung/schalter.js";   // MESURE · lignes 44, 49
+import { stundenFuerFakt } from "../conceptReste/effekt.js";   // MESURE · ligne 49 : la mesure d'heures commune
 import { extraZiele, messungZiel, messungFaelle, quelleZeile, nochKeineMessung, offeneGesten, MESSUNG_SCHWELLEN } from "../messung/ziele.js";   // MESURE (13.12) : clé zwilling:messung_alles_1213, seulement si ctx.messung
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
@@ -178,7 +179,8 @@ export function planFrist(fall, einsaetze = [], heute = "") {
   return { frist, schicht: erste };
 }
 /** Les heures d'un fait : portées par le fait, sinon le plan, sinon le forfait d'hier (geschätzt) ; null : pas d'heures. */
-export function stundenVoll(fall, einsaetze) {
+export function stundenVoll(fall, einsaetze, opt = {}) {
+  if (messungAn()) return stundenEinMass(fall, einsaetze, opt);   // MESURE · ligne 49 : une seule mesure d'heures par fait
   const echt = Number(fall && fall.stunden);
   if (Number.isFinite(echt) && echt >= 0 && fall.stunden !== null && fall.stunden !== "") return { h: echt, art: "gemessen" };
   const p = planStunden(fall || {}, einsaetze);
@@ -186,6 +188,21 @@ export function stundenVoll(fall, einsaetze) {
   if (messungAn()) return null;   // MESURE · ligne 44 : plus de forfait « 8 h par cas » — sans Schicht, les heures sont inconnues, jamais inventées
   const je = STUNDEN_JE_FALL[fall && fall.regel];
   return je == null ? null : { h: je * anzahl(fall), art: "geschaetzt" };
+}
+
+/**
+ * MESURE · ligne 49 (clé zwilling:messung_alles_1213) — « trois actions triées par heures débloquées » : le Leitstand et
+ * le Kompass / Radar / bande (conceptReste/effekt.js) mesuraient les heures d'un même fait de deux façons. Sous la clé, UNE
+ * mesure : `stundenFuerFakt` (heures portées par le fait — dont celles posées côté serveur, ligne 76 —, sinon sa Schicht,
+ * les objets touchés, la personne à partir du jour du fait, le chantier ce jour-là ; sinon inconnues). Les Einsätze du
+ * Leitstand sont lus dans la forme des Schichten du plan. Jamais de forfait.
+ */
+export function stundenEinMass(fall, einsaetze = [], { heute = "" } = {}) {
+  const schichten = (Array.isArray(einsaetze) ? einsaetze : []).filter(Boolean).map((x, i) => ({
+    id: (x.e && x.e.id) || `${x.sid || "s"}:${i}`, sid: x.sid || null, iso: x.iso, stunden: x.stunden, baustelle: x.baustelle,
+    name: txt(x.e && x.e.name), geplant: x.geplant !== false }));
+  const im = stundenFuerFakt(fall, schichten, { heute });
+  return im ? { h: im.h, art: im.quelle === "fakt" ? "gemessen" : "plan" } : null;
 }
 
 // ------------------------------------------------------------
@@ -314,7 +331,7 @@ export function profilZieleVoll(profil, kompass, ctx = {}) {
       const n = anzahl(f);
       if (!s.spaet) { imTakt += n; continue; }
       spaet += n; if (s.unbekannt) unbekannt += n;
-      const hh = stundenVoll(f, einsaetze);
+      const hh = stundenVoll(f, einsaetze, { heute });
       if (hh) { stunden = R1((stunden || 0) + hh.h); art = art == null || RANG[hh.art] > RANG[art] ? hh.art : art; if (f.id) gezaehlt.set(f.id, { f, hh }); }
     }
     if (ausPlan && planN) {
@@ -339,7 +356,7 @@ export function profilZieleVoll(profil, kompass, ctx = {}) {
     const sw = schwelleFuer(profil, zl.id, ctx.fristen) || (MESSUNG_SCHWELLEN[`${profil}:${zl.id}`] ? { ...MESSUNG_SCHWELLEN[`${profil}:${zl.id}`] } : null);
     return istSpaet(a, sw, { heute, jetzt: ctx.jetzt }).spaet ? 1 : 2;
   };
-  const aktionen = aufgaben.map((a) => ({ a, hh: stundenVoll(a, einsaetze), dr: dringRang(a) }))
+  const aktionen = aufgaben.map((a) => ({ a, hh: stundenVoll(a, einsaetze, { heute }), dr: dringRang(a) }))
     .sort((x, y) => (x.dr - y.dr) || ((y.hh ? y.hh.h : -1) - (x.hh ? x.hh.h : -1)) || ((y.a.rang || 0) - (x.a.rang || 0)) || String(x.a.id).localeCompare(String(y.a.id)))
     .slice(0, 3)
     .map(({ a, hh }) => ({ id: a.id, regel: a.regel, text: a.text, anzahl: anzahl(a), stunden: hh ? hh.h : null, stundenArt: hh ? hh.art : null, aktion: a.aktion || null }));
