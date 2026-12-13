@@ -203,7 +203,7 @@ Préparation seulement : rien n'est posé ni allumé par cette session.
    - `20261213730000` : N4, `zwilling:material_objekt_1213` (ligne 189) ;
    - `20261213730200` : t2, ligne 80 « par qui, quand » (ex-628000, renommée eb62a91b12) ;
    - `20261213730300` : HF3, correction de 166 (annehmen sur le corps de t7 627100) — 2f3f253fb2 ;
-   - `20261213730400` : HF3, reste de 166 (q6_weitere_uebernehmen) — 0c7c8d58bc ; sécurité conforme, mais retirait « plan » (F2b) de la contrainte des sortes : à corriger en union avec 700000 ;
+   - `20261213730400` : HF3, reste de 166 (q6_weitere_uebernehmen) — 0c7c8d58bc ; union des sortes avec 700000 posée par HF3 18656cdaeb (« plan » de F2b gardé) ;
    - `20261213730500` : HF1, ligne 11 (700000 est pris par F2b) ; renommée (3b75a51151) ; search_path '' posé par Z1 en 5913c07b92 (branche z1/hf1-searchpath-1213), conforme t6 Q7q ea3ef19577 — c'est CETTE version qui part en pose 2 ;
    - `20261213730600` : t3, O3 part Netz (zwilling_q3_netz_wirkung, lecture seule) — 05685aedf0 ;
    - `20261213730800` : F5b, ligne 104 (team_unterweisung_offen_buero) — a0e4da709f, search_path vide ;
@@ -211,7 +211,7 @@ Préparation seulement : rien n'est posé ni allumé par cette session.
    - `20261213730900` : N3, Relais de la 160 SEULEMENT s'il manque chez N1 696200 (Z1 15:01) ; sinon numéro rendu ;
    - `20261213731000` : t7, lignes 144 et 188 (Mein Zwilling lit la file par profil) — ec20346698, conforme t6 Q7q ;
    - `20261213696150`, `20261213696200`, `20261213696300` : N1 (3bda2aceb7, 83cd22e82f, a22fb1976d) — numéros antérieurs ; à poser avec sa branche ;
-   - `20261213700000` : F2b (Leitstand), entre par la branche de HF3 (merge de F2b) ; contrainte des sortes corrigée en union avec 730400 (conflit trouvé par t6 69502c7702, HF3 fait foi) ; t6 Q7q : une table sans classe tabellen_klassen, à corriger par HF3 ;
+   - `20261213700000` : F2b (Leitstand), entre par la branche de HF3 (merge de F2b) ; merge F2b b9a169bca1 ; union des sortes et classe zwilling_prognose_woche = betrieb, corrigées sur place (non posée, décision Z1) — HF3 18656cdaeb ;
    - `20261213731200` : t2, ligne 68 (q2_frist_rejeu, lecture seule) — cb5d0b97f0, conforme t6 ef670e15c7 ;
    - `20261213731400` : N3, lignes 19 et 94 (Krankmeldung ⇒ Ausfall sans motif ⇒ remplacement, sans clé santé) — ordre de la propriétaire, pas encore poussée ;
    - `20261213736100` : HF1, ligne 13 (zwilling_profilziel_soll, search_path vide) — 594453de7d ; numéro confirmé par Z1 (15:17) ; classe tabellen_klassen « system » ajoutée par HF1 789e434a13 (fichier non posé, correction en place) ;
