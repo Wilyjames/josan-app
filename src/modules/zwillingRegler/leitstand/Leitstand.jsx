@@ -275,7 +275,7 @@ export function LeitstandAnsicht({ daten, faelle = [], heute, jetzt = new Date()
                     <b>{tt(a.text)}{a.faelle > 1 ? ` (${a.faelle})` : ""}</b>
                     {a.stunden != null ? <span>{a.stundenArt === "geschaetzt" ? "≈ " : ""}{fmt(a.stunden)}</span> : <span data-art="faelle">{a.faelle} {tt(a.faelle === 1 ? "Fall" : "Fälle")}</span>}
                   </div>
-                  <span className="zlv-meta">{a.profile.map((p) => <span key={p} className="zlv-marke">{tt(profilName(p))}</span>)}</span>
+                  <span className="zlv-meta">{a.profile.map((p) => <span key={p} className="zlv-marke">{tt(profilName(p))}</span>)}<AusnahmeAlter faelle={faelle} regel={a.regel} heute={heute} /></span>
                   <div className="zlv-reihe">
                     {a.optionen.map((o, i) => (
                       <button key={`${o.text}:${i}`} type="button" className="zlv-knopf" {...(i === 0 ? { "data-haupt": "" } : {})} data-geste="leitstand-option"
@@ -325,3 +325,4 @@ export default function Leitstand({ faelle = [], heute = "", darf = false, drole
   if (!an) return null;
   return <LeitstandAnsicht daten={daten} faelle={faelle} heute={heute} darf={darf && !!(daten && daten.soll && daten.soll.darf_regeln)} neu={neu} onGehZu={onGehZu} />;
 }
+import { AusnahmeAlter } from "../q6/Frische.jsx";   // Z1 · Q6 (13.12) : l'âge de chaque exception (zwilling:q6_konzept_1213 ; AUS : rien)
