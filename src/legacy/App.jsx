@@ -21404,7 +21404,7 @@ function MaChat({data,name,me,msgs,setMsgs,toast,einreichen=null,start=null,view
   },[seg,msgs.length,quittiert]);
   const sendDispo=()=>{if(nurLesen)return sperrHinweis();
     const t=clean(txt);if(!t||!me)return;
-    {const neuM={id:uid(),maId:me.id,name,from:"ma",topic:dtopic,text:t,ts:new Date().toISOString(),rd:false,rm:true};setMsgs(FIX4()?(p=>[...(p||[]),neuM]):[...msgs,neuM]);}   // app:fix_tranche4_1208 (n°41) : AN = écriture fonctionnelle
+    const neuM={id:uid(),maId:me.id,name,from:"ma",topic:dtopic,text:t,ts:new Date().toISOString(),rd:false,rm:true};const zusage=setMsgs(FIX4()?(p=>[...(p||[]),neuM]):[...msgs,neuM]);   // app:fix_tranche4_1208 (n°41) : AN = écriture fonctionnelle
     // Tout le reste de cet écran passe par `tt()` ; cette phrase-ci était la
     // seule en dur, et elle tombe à l'instant précis où l'app confirme un
     // envoi. Le nom du sujet reste celui que le sélecteur vient d'afficher —
@@ -21416,7 +21416,7 @@ function MaChat({data,name,me,msgs,setMsgs,toast,einreichen=null,start=null,view
     // moment : la passer par tt() rendait le garde des six langues rouge cinq
     // fois pour une phrase qui serait restee allemande de toute facon. La
     // dette est nommee ici plutot que deguisee en correctif.
-    setTxt("");toast(typeof navigator!=="undefined"&&navigator.onLine===false?themenSatz(GESPEICHERT_OHNE_NETZ,TOPICS[dtopic]):themenSatz(GESENDET_AN_STELLE,TOPICS[dtopic]));};
+    setTxt("");rueckmeldung(zusage,"state:msgs").then(r=>{if(r.ok)toast(r.wartet||typeof navigator!=="undefined"&&navigator.onLine===false?themenSatz(GESPEICHERT_OHNE_NETZ,TOPICS[dtopic]):themenSatz(GESENDET_AN_STELLE,TOPICS[dtopic]));});};
   const thread=msgs.filter(m=>m.maId===me?.id).sort((a,b)=>a.ts.localeCompare(b.ts));
   return(<div className="chatwrap">
     <div className="seg2 wide">
