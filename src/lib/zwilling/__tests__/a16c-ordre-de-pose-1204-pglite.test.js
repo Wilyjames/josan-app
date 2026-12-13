@@ -15,6 +15,9 @@
 //  de l'int6 (INT6_NACH). Dans B, 201960 écrase d'abord les corps du lot 2 de M12, puis 101300 pose M12 + T6a : l'état final
 //  doit être celui de A (ordre numérique, où 101300 passe après 100200 / 100910). Ajout seul : INT6 et ses assertions inchangés.
 // ============================================================
+import fs from "node:fs";
+import path from "node:path";
+import process from "node:process";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen } from "../../../__tests__/m2-s-droits/_welt.js";
 import { spielen } from "../../../__tests__/bugs947/l15/_pglite-dekor.js";
@@ -41,6 +44,14 @@ const INT7 = [
 // M40-P8 (06.12, réponse M10 Q3) : S80 objet stable, posée APRÈS l'int7 (elle redéfinit netz_plan_s80_fakten de 202140 et refuse
 // 42883 sans elle). Le monde B l'écarte aussi, puis la joue après l'int7. Ajout de liste : aucune assertion retirée.
 const INT7_NACH = ["20261206100000_netz_s80_objet_stable.sql", "20261206110300_netz_kunde_stufe3_rechnung.sql", "20261206120500_netz_profil_empfang.sql", "20261207070500_netz_profil_teile.sql", "20261207210500_netz_schritt_profil.sql", "20261208000500_netz_teile_lohn_darf_audit.sql", "20261208000700_netz_profil_verteilung_v3.sql", "20261208003400_ln_offenbach_signal.sql", "20261208010500_netz_ende_fakten.sql", "20261208020500_netz_vorgang_eindeutig.sql", "20261208021000_netz_frist_mindest.sql", "20261208021500_zwilling_mein_profil_schritte.sql", "20261208022000_netz_dossier_frist_vorgaenger.sql", "20261208023000_netz_dossier_profil_aktuell.sql", "20261208034000_zwilling_mein_fokus.sql", "20261208034100_zwilling_mein_fokus_profil_aktiv.sql"];   // rot-e (10.12) : + 20261208003400 (exige 202100 de l'int7), 20261208034000 (exige 201990 de l'int6 et 20261207210500) et 20261208034100 (exige 034000 et 210500) — ajout de liste, ordre numérique, aucune assertion touchée   // MOTIF train-1208d : + 20261208023000 (lot DP, redéfinit deux corps d'Ablauf et netz_motor_dossiers après le lot 2) — ajout de liste   // M3-V3 (08.12) : + 20261208000500 et 20261208000700 (garde Lohn + Profil-Verteilung v3, exigent les lots 2 et 3) — ajout de liste ;   // PROFIL (06.12) lot 1 : 20261206120500 redéfinit ticken et ausfuehren de l'int6 (201990, 201950) : rejouée après elle ; ajout de liste   // M40-W2 (06.12) : 20261206110300 redéfinit deux corps de 200310 (int6) : posée après l'int7, rejouée après elle ; ajout de liste   // M3-P2 (07.12) lot 2 : + 20261207070500, posée après le lot 1 — ajout de liste   // M3-NE (08.12) : + 20261208010500 (faits de fin, repose ticken et ausfuehren après 20261207070500 et exige 20261207210500) — ajout de liste
+
+// N1 (13.12, ordre Z1 « plus aucun rouge ») : posées APRÈS des fonctions de INT7_NACH, elles les redéfinissent — jouées après, comme
+// en Production (ajout de liste, ordre numérique, aucune assertion retirée) : 034200 (tagesbericht_mein_zwilling_profil_schritte de
+// 021500), 120000 (netz_motor_stufe de 200310 / 110300), et ce qui redéfinit 120000 : 610000 (zwilling_ablauf_kontrolle),
+// 620100 (zwilling_eine_hand_netz), 696400 (zwilling_alle_sinne_an).
+INT7_NACH.push(...["20261208034200_zwilling_meine_schritte_profil_aktiv.sql", "20261213120000_zwilling_alle_sinne.sql",
+  "20261213610000_zwilling_nur_hauptprofil_ueberall.sql", "20261213620100_n1_eine_hand_regler_einmal.sql", "20261213696400_n1_alle_sinne_einmal.sql"]
+  .filter((f) => fs.existsSync(path.join(process.cwd(), "supabase/migrations", f))));
 
 // D78 : posée juste après 201960, dans la même fenêtre (ordre de pose réel)
 const INT6_NACH = ["20261205101300_fuhrpark_signal_regler_nach_lot2.sql"];
