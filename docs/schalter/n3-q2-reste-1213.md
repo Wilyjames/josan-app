@@ -58,6 +58,10 @@ correspond dans la file du Netz (migration 20261213661000) ; le moteur du Netz l
 sous l'Ablauf-Kontrolle (GF, Administrator, Einsatzleitung). AUS : rien ne démarre, portes et lage du moteur d'hier.
 Inverse : `supabase/rollback/20261213661000_n3_ereignis_start_inverse.sql` (refusé sous la clé AN ; garde la table).
 
+Émetteurs (même clé, plus `zwilling:ein_zustand_1213`) : création d'un projet → neuer_auftrag ; « Archivieren » d'une
+Baustelle → baustellenende ; « + Mitarbeiter » → aufnahme ; chaque pièce de la Vorschau des Nachweise → nachweis_ablauf.
+Référence hachée, une fois par objet, jamais attendu (`src/modules/zwillingZustand/n3Emittenten1213.js`).
+
 ## Bancs et captures
 - Bancs : `src/__tests__/n3-q2-1213/` (1-glocken-buendel, 2-tausch-pruefung[-karte], 3-schwellen-{vorschlag,regler,pglite}, 4-prognose-ist[-pglite]).
 - Captures, à 2560, 1920, 1440 et 390 px, clair et sombre : `docs/z1-rapports/captures-n3-q2-1213/`.
