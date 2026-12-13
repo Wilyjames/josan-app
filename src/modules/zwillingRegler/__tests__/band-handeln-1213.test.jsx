@@ -217,11 +217,11 @@ describe("⑥ l'état réel : seul l'écran ln gagne la capacité 9", () => {
     expect(BAND_HANDLUNGEN.ln_unterschrift_fehlt).toBe(LN_UNTERSCHRIFT);
     expect(bandHandelnViews()).toEqual(["ln"]);
   });
-  it("la ligne de l'action (ebf8ef5cfe) est une « aktion » eig=false, rattachée art='band' par la migration 740200", () => {
+  it("la ligne de l'action (ebf8ef5cfe) est une « aktion » eig=false, rattachée art='band' par la migration 740400", () => {
     const kat = JSON.parse(lies("docs/ZWILLING-1213/KATALOG-1213.json"));
     const z = kat.find((x) => x.id === LN_UNTERSCHRIFT_KATALOG);
     expect(z).toMatchObject({ art: "aktion", eig: false });
-    const mig = lies("supabase/migrations/20261213740200_zwilling_band_eine_hand.sql");
+    const mig = lies("supabase/migrations/20261213740400_zwilling_band_eine_hand.sql");
     expect(mig).toMatch(/select 'band', 'ln_unterschrift_fehlt', k\.id, true/);
     expect(mig).toMatch(/where k\.id = 'ebf8ef5cfe' and k\.herkunft is distinct from 'inhaberin'/);
   });
