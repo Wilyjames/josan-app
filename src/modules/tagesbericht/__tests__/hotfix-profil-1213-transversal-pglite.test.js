@@ -54,6 +54,7 @@ const DROLES_ERLAUBT = {
   zwilling_profil_konten: "branche AUS (corps d'hier) ; AN : zwilling_hp_konten",
   glocke_empfaenger: "branche AUS (corps d'hier) ; AN : zwilling_hp_konten pour « dispo:<profil du bureau> »",
   eigene_meldungs_kanaele: "branche AUS, profils hors bureau ou résolus à personne (comme hier) ; AN : zwilling_hp_konto_profile",
+  smart_relais_meine_profile: "N1 696200 (A6) : branche AUS = corps de 20261113432290 (drole + droles, comme hier) ; AN (netz:eskalation_katalog_1213 + catalogue + eine_verteilung) : zwilling_verteil_profile + Vertretung, la règle unique",
 };
 const DROLE_GLEICH_ERLAUBT = {
   ...DROLES_ERLAUBT,
