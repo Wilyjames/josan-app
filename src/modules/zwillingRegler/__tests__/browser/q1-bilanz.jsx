@@ -5,6 +5,7 @@
 //  ?soll=1 (chantier ① : semaines de la welt hotfix-kette, Soll général 90 %, Versandtermin du projet A → Soll de chaque maillon avec sa source)
 //  ?premium=1 (zwilling:premium_ueberall_1213 : légende du goulot du Soll) · ?ultra=1 (zwilling:leitstand_premium_1213 : héros du goulot du Soll)
 //  ?profil=1 (chantier ① : « Mein Regelkreis » de l'Einsatzleitung, perte permise descendue du Soll général)
+//  ?profilvoll=<profil> (HF2, Z1 16:22 : « Meine Ziele » monté, plan à venir lu) · ?wahr=1 (fix:stundenkette_wahrheit_1213 : conditions = source du Leitstand)
 // ============================================================
 import { createRoot } from "react-dom/client";
 import { css } from "../../../../styles.js";
@@ -13,14 +14,14 @@ import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
 import { _readFromFuerBank } from "../../../../data/backendFlag.js";
 import { LeitstandAnsicht } from "../../leitstand/Leitstand.jsx";
 import { LeitstandPremiumAnsicht } from "../../leitstandPremium/LeitstandPremium.jsx";
-import { ProfilZieleVollAnsicht } from "../../leitstand/ProfilZieleVoll.jsx";
+import ProfilZieleVoll, { ProfilZieleVollAnsicht } from "../../leitstand/ProfilZieleVoll.jsx";
 import { profilZieleVoll } from "../../leitstand/ziele.js";
 import * as K from "../hotfix-kette-1213.welt.js";
 
 const q = new URLSearchParams(location.search);
 setDemo(true);
 if (q.get("dark") === "1") document.documentElement.dataset.theme = "dark";
-const karte = { "tagesbericht:design": "an", "zwilling:leitstand_voll_1213": "an", ...(q.get("aus") === "1" ? {} : { "zwilling:q1_konzept_1213": "an" }), ...(q.get("premium") === "1" ? { "zwilling:premium_ueberall_1213": "an" } : {}), ...(q.get("ultra") === "1" ? { "zwilling:leitstand_premium_1213": "an" } : {}) };
+const karte = { "tagesbericht:design": "an", "zwilling:leitstand_voll_1213": "an", ...(q.get("aus") === "1" ? {} : { "zwilling:q1_konzept_1213": "an" }), ...(q.get("premium") === "1" ? { "zwilling:premium_ueberall_1213": "an" } : {}), ...(q.get("ultra") === "1" ? { "zwilling:leitstand_premium_1213": "an" } : {}) , ...(q.get("wahr") === "1" ? { "fix:stundenkette_wahrheit_1213": "an" } : {}) };
 schalterLeserSetzen(() => karte); _readFromFuerBank(karte);
 const s = document.createElement("style"); s.textContent = css; document.head.appendChild(s);
 
@@ -48,7 +49,8 @@ const profilR = () => profilZieleVoll("einsatzleiter", { gelesen: true, aufgaben
 
 createRoot(document.getElementById("root")).render(
   <div className="shell"><aside className="side no-print" aria-label="Menü (Attrappe)" /><main className="main"><div className="content">
-    {q.get("profil") === "1" ? <ProfilZieleVollAnsicht drole="einsatzleiter" r={profilR()} porten={{}} />
+    {q.get("profilvoll") ? <ProfilZieleVoll drole={q.get("profilvoll")} heute={K.HEUTE} kompass={{ gelesen: true, aufgaben: [{ id: "u15", regel: "unterkunft_fehlt", text: "Unterkunft fehlt — Mitarbeiter A01 (erfunden), 15.12.", baustelle: K.BAUSTELLEN.A, tag: "2026-12-15", person: "Mitarbeiter A01 (erfunden)" }, { id: "u16", regel: "unterkunft_fehlt", text: "Unterkunft fehlt — Mitarbeiter A01 (erfunden), 16.12.", baustelle: K.BAUSTELLEN.A, tag: "2026-12-16", person: "Mitarbeiter A01 (erfunden)" }] }} lesen={async () => ({ ...SOLL, weeks: [...K.wochen(), ...K.zukunft()] })} />
+      : q.get("profil") === "1" ? <ProfilZieleVollAnsicht drole="einsatzleiter" r={profilR()} porten={{}} />
       : q.get("soll") === "1" && q.get("ultra") === "1" ? <LeitstandPremiumAnsicht daten={SOLL} faelle={FAELLE} heute={K.HEUTE} jetzt={new Date(K.JETZT)} darf porten={{}} />
       : q.get("soll") === "1" ? <LeitstandAnsicht daten={SOLL} faelle={FAELLE} heute={K.HEUTE} jetzt={new Date(K.JETZT)} darf porten={{}} />
       : <LeitstandAnsicht daten={daten} faelle={[]} heute={HEUTE} jetzt={new Date("2026-12-10T08:00:00.000Z")} darf porten={{}} />}
