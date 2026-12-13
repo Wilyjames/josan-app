@@ -358,7 +358,7 @@ export function folgeAufgabeEntwurf({ kette, nr, empfaengerId, von = null, drole
     zugewiesenVon: txt(drole) || null,
     refTabelle: "ketten",
     refId: kette.id,
-    deadline: werktagePlus(heute, fristWirkt("schritt", `${txt(modell.id)}#${Number(nr)}`, s.frist_werktage, { einheit: "werktage" })),   // Z1 (13.12) zwilling:fristen_wirken_1213 : la Frist réglée de l'étape (AUS ou absente : celle du modèle, à l'identique)
+    deadline: werktagePlus(heute, fristWirkt("schritt", `${txt(modell.id)}#${Number(nr)}`, s.frist_werktage, { einheit: "werktage", ...fristOrt({ projekt: kette.kontext && kette.kontext.baustelle, profil: t ? t.profil : (rolle || s0.profil) }) })),   // Z1 (13.12) zwilling:fristen_wirken_1213 : la Frist réglée de l'étape (AUS ou absente : celle du modèle, à l'identique)   // Z1-HF4 l. 210 : portées projet / profil sous zwilling:fristen_portee_1213 (AUS : {} — l'appel d'hier)
     abhaengigVon: txt(vorgaengerId) || null,
     // un texte, jamais un lien (P5) : le nom de la chaîne et le numéro d'étape
     beschreibung: `${txt(modell.name)} · ${nr}/${liste(kette.kontext.folge.schritte).length}${t ? ` · Teil ${Number(teil)}/${tt.length}` : ""}${beschreibungZusatz(kette, { funktion_id: s0.funktion_id, profil: t ? t.profil : (rolle || s0.profil) })}`,   // M3-P2 lot 2 (hier : sans « · Teil »)   // M3-AS (07.12) : « · Anlass: … · Wo? … » sous tagesbericht:ablauf_sicht_1207 (AUS : "")
@@ -475,4 +475,4 @@ export function weitergabePruefen({ kette, aufgabe, kontoId, rollen = null, kata
 export function weitergebenText(naechster) {
   return naechster ? WEITERGEBEN_LABEL.replace("{funktion}", txt(naechster.funktion_name) || txt(naechster.funktion_id)) : ERLEDIGT_LABEL;
 }
-import { fristWirkt } from "../zwillingRegler/leitstand/fristenWirken.js";   // Z1 (13.12) : clé zwilling:fristen_wirken_1213 — import en bas (aucune ligne décalée)
+import { fristWirkt, fristOrt } from "../zwillingRegler/leitstand/fristenWirken.js";   // Z1 (13.12) : clé zwilling:fristen_wirken_1213 — import en bas (aucune ligne décalée)

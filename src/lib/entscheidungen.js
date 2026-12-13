@@ -1117,7 +1117,7 @@ export function entscheidungRang(e, jetzt) {
     const stunden = (start - now) / STUNDE;
     if (stunden <= 0) rang += RANG_ABFAHRT_LAEUFT;
     else if (stunden <= 24) rang += Math.round(RANG_ABFAHRT_24H - stunden * 10);
-    else if (stunden <= fristWirkt("vorwarnung", "abfahrt", 72, { einheit: "stunden" })) rang += Math.max(0, Math.round(RANG_ABFAHRT_72H - stunden));   // Z1 (13.12) zwilling:fristen_wirken_1213 : la fenêtre réglée (AUS : 72 h, à l'identique)
+    else if (stunden <= fristWirkt("vorwarnung", "abfahrt", 72, { einheit: "stunden", ...fristOrt({ projekt: x.baustelle, profil: x.besitzer }) })) rang += Math.max(0, Math.round(RANG_ABFAHRT_72H - stunden));   // Z1 (13.12) zwilling:fristen_wirken_1213 : la fenêtre réglée (AUS : 72 h, à l'identique)   // Z1-HF4 l. 210 : portées projet / profil sous zwilling:fristen_portee_1213 (AUS : {} — l'appel d'hier)
   }
 
   // ② L'IMPACT.
@@ -1760,7 +1760,7 @@ export const N3_REGELN = Object.freeze([
     textJeStand: { vertretung: { text: "Vertretung ohne Recht für den Ablauf-Schritt",
       ursache: "Eine Person vertritt eine Funktion, die in einem aktiven Ablauf ein Schritt ist, aber ihr Konto (Hauptprofil) öffnet den Bildschirm dieses Schritts nicht. Im Vertretungsfall bleibt der Schritt liegen." } } }),
 ]);
-import { fristWirkt } from "../modules/zwillingRegler/leitstand/fristenWirken.js";   // Z1 (13.12) : clé zwilling:fristen_wirken_1213 — import en bas (aucune ligne décalée)
+import { fristWirkt, fristOrt } from "../modules/zwillingRegler/leitstand/fristenWirken.js";   // Z1 (13.12) : clé zwilling:fristen_wirken_1213 — import en bas (aucune ligne décalée)
 
 /** Z1 · CORRECTIF (13.12.2026, clé zwilling:profil_regelkreis_1213, déjà allumée) — CE QUE MESURE UN OBJECTIF DE PROFIL.
  *  Depuis l'étape 8, le catalogue seul distribue : un profil peut ne plus recevoir le fait qui mesure son objectif, et sa
