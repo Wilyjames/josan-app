@@ -35,4 +35,16 @@ Lue avec `schalterAn` (`src/lib/schalterKarte.js`), comme les autres clés `zwil
 - Scène : `leitstand/__tests__/browser/leitstand.html?montiert=1&q5t7=1`. Captures : `docs/z1-rapports/captures-q5-t7-1213/`
   (2560, 1920, 1440, 390 ; clair et sombre ; aucun débordement, aucun select, aucune erreur console).
 
+## Ligne 339 — chaque geste relié à son objet (concept 13.0) — PARTIEL
+
+- Le journal unique des gestes existe déjà : le Verlauf de l'app (`logEreignis`, ~1 100 appels, 146 fichiers). Le manque était
+  le lien avec les objets du Zwilling. `src/modules/zwillingRegler/q5t7/gesteObjekt.js` (pur, en lecture) le fait avec la même
+  référence hachée que les faits (`kurzHash`) : ln, Schicht (Planung, Durchführung), projet, document, véhicule, logement.
+- Jamais relié : paie, absences, Zeitbefund, Personalakte, Arbeitsunfall, chat, et tout geste qui parle de maladie ou d'accident.
+  Ce qui sort : sorte d'objet, référence hachée, domaine, action, date — ni personne, ni détail, ni motif.
+- Prouvé de bout en bout pour LN (le geste et le fait « LN abgelehnt » tombent sur le même objet).
+- RESTE : afficher la trace d'un fait dans l'écran du Zwilling ; les faits Schicht/véhicule des assistants utilisent d'autres
+  clés (sid, schluessel, nom) que le Verlauf (semaine|bloc|jour, id) — à unifier avant de les relier.
+- Banc : `src/__tests__/q5-t7-1213/l339-geste-objekt.test.js`.
+
 **Retour** : clé ≠ "an". Aucune migration.
