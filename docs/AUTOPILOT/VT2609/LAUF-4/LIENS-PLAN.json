@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-12-13T18:54:14.068Z",
+ "erzeugtAm": "2026-12-13T19:46:58.088Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -10,7 +10,7 @@
    "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
    "fichiers": 86,
    "jours": 28,
-   "gestes": 8125
+   "gestes": 8130
   },
   "regles": [
    "un geste OUVRE un lien (`deckt: \"lien:<id>\"`) quand sa porte est l'écrivain du lien dans le registre",
@@ -27,16 +27,16 @@
   "liens": 7425,
   "joursEcrits": 28,
   "joursAttendus": 21,
-  "gestes": 8125,
-  "gestesPorteurs": 6073,
-  "liensOuverts": 7414,
+  "gestes": 8130,
+  "gestesPorteurs": 6078,
+  "liensOuverts": 7425,
   "liensFermes": 981,
-  "liensSansGeste": 11,
-  "portesSansGeste": 1,
+  "liensSansGeste": 0,
+  "portesSansGeste": 0,
   "portesEcriture": 621,
   "chaines": 17,
   "portesCiteesInconnues": 55,
-  "lectures": 14196,
+  "lectures": 14204,
   "ancresIntrouvables": 213
  },
  "parJour": {
@@ -33425,6 +33425,24 @@
      ]
     },
     {
+     "id": "2026-11-28|einsatzleiter|passage|notationRepository.faktVorschlagen#kontrolle",
+     "tor": "notationRepository.faktVorschlagen",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:notationRepository.faktVorschlagen>kv:state:eventlog",
+      "lien:notationRepository.faktVorschlagen>kv:state:notation",
+      "lien:notationRepository.faktVorschlagen>lokal:verlauf:offen",
+      "lien:notationRepository.faktVorschlagen>tabelle:app_state",
+      "lien:notationRepository.faktVorschlagen>tabelle:event_log",
+      "lien:notationRepository.faktVorschlagen>tabelle:kv_dateien_stand",
+      "lien:notationRepository.faktVorschlagen>tabelle:notifications",
+      "lien:notationRepository.faktVorschlagen>tabelle:papierkorb",
+      "lien:notationRepository.faktVorschlagen>tabelle:rechte_katalog",
+      "lien:notationRepository.faktVorschlagen>tabelle:role_permissions",
+      "lien:notationRepository.faktVorschlagen>tabelle:tagesbericht_netz_vorschlaege"
+     ]
+    },
+    {
      "id": "2026-11-28|einsatzleiter|passage|unterkunftElMarkeRepository.setzen#kontrolle",
      "tor": "unterkunftElMarkeRepository.setzen",
      "akteur": "einsatzleiter",
@@ -33640,6 +33658,24 @@
       "lien:notationRepository.ereignisEntscheiden>tabelle:rechte_katalog",
       "lien:notationRepository.ereignisEntscheiden>tabelle:role_permissions",
       "lien:notationRepository.ereignisEntscheiden>tabelle:tagesbericht_netz_vorschlaege"
+     ]
+    },
+    {
+     "id": "2026-11-28|einsatzleiter|recht-entzogen|notationRepository.faktVorschlagen#kontrolle",
+     "tor": "notationRepository.faktVorschlagen",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:notationRepository.faktVorschlagen>kv:state:eventlog",
+      "lien:notationRepository.faktVorschlagen>kv:state:notation",
+      "lien:notationRepository.faktVorschlagen>lokal:verlauf:offen",
+      "lien:notationRepository.faktVorschlagen>tabelle:app_state",
+      "lien:notationRepository.faktVorschlagen>tabelle:event_log",
+      "lien:notationRepository.faktVorschlagen>tabelle:kv_dateien_stand",
+      "lien:notationRepository.faktVorschlagen>tabelle:notifications",
+      "lien:notationRepository.faktVorschlagen>tabelle:papierkorb",
+      "lien:notationRepository.faktVorschlagen>tabelle:rechte_katalog",
+      "lien:notationRepository.faktVorschlagen>tabelle:role_permissions",
+      "lien:notationRepository.faktVorschlagen>tabelle:tagesbericht_netz_vorschlaege"
      ]
     },
     {
@@ -36574,6 +36610,24 @@
       "lien:notationRepository.ereignisEntscheiden>tabelle:rechte_katalog",
       "lien:notationRepository.ereignisEntscheiden>tabelle:role_permissions",
       "lien:notationRepository.ereignisEntscheiden>tabelle:tagesbericht_netz_vorschlaege"
+     ]
+    },
+    {
+     "id": "2026-11-28|gf|veraltet|notationRepository.faktVorschlagen#kontrolle",
+     "tor": "notationRepository.faktVorschlagen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:notationRepository.faktVorschlagen>kv:state:eventlog",
+      "lien:notationRepository.faktVorschlagen>kv:state:notation",
+      "lien:notationRepository.faktVorschlagen>lokal:verlauf:offen",
+      "lien:notationRepository.faktVorschlagen>tabelle:app_state",
+      "lien:notationRepository.faktVorschlagen>tabelle:event_log",
+      "lien:notationRepository.faktVorschlagen>tabelle:kv_dateien_stand",
+      "lien:notationRepository.faktVorschlagen>tabelle:notifications",
+      "lien:notationRepository.faktVorschlagen>tabelle:papierkorb",
+      "lien:notationRepository.faktVorschlagen>tabelle:rechte_katalog",
+      "lien:notationRepository.faktVorschlagen>tabelle:role_permissions",
+      "lien:notationRepository.faktVorschlagen>tabelle:tagesbericht_netz_vorschlaege"
      ]
     },
     {
@@ -42397,6 +42451,24 @@
       "lien:notationRepository.ereignisEntscheiden>tabelle:rechte_katalog",
       "lien:notationRepository.ereignisEntscheiden>tabelle:role_permissions",
       "lien:notationRepository.ereignisEntscheiden>tabelle:tagesbericht_netz_vorschlaege"
+     ]
+    },
+    {
+     "id": "2026-11-28|teamleiter|falscher-akteur|notationRepository.faktVorschlagen#kontrolle",
+     "tor": "notationRepository.faktVorschlagen",
+     "akteur": "teamleiter",
+     "deckt": [
+      "lien:notationRepository.faktVorschlagen>kv:state:eventlog",
+      "lien:notationRepository.faktVorschlagen>kv:state:notation",
+      "lien:notationRepository.faktVorschlagen>lokal:verlauf:offen",
+      "lien:notationRepository.faktVorschlagen>tabelle:app_state",
+      "lien:notationRepository.faktVorschlagen>tabelle:event_log",
+      "lien:notationRepository.faktVorschlagen>tabelle:kv_dateien_stand",
+      "lien:notationRepository.faktVorschlagen>tabelle:notifications",
+      "lien:notationRepository.faktVorschlagen>tabelle:papierkorb",
+      "lien:notationRepository.faktVorschlagen>tabelle:rechte_katalog",
+      "lien:notationRepository.faktVorschlagen>tabelle:role_permissions",
+      "lien:notationRepository.faktVorschlagen>tabelle:tagesbericht_netz_vorschlaege"
      ]
     },
     {
@@ -48518,6 +48590,17 @@
     "notationRepository.ereignisEntscheiden>tabelle:rechte_katalog",
     "notationRepository.ereignisEntscheiden>tabelle:role_permissions",
     "notationRepository.ereignisEntscheiden>tabelle:tagesbericht_netz_vorschlaege",
+    "notationRepository.faktVorschlagen>kv:state:eventlog",
+    "notationRepository.faktVorschlagen>kv:state:notation",
+    "notationRepository.faktVorschlagen>lokal:verlauf:offen",
+    "notationRepository.faktVorschlagen>tabelle:app_state",
+    "notationRepository.faktVorschlagen>tabelle:event_log",
+    "notationRepository.faktVorschlagen>tabelle:kv_dateien_stand",
+    "notationRepository.faktVorschlagen>tabelle:notifications",
+    "notationRepository.faktVorschlagen>tabelle:papierkorb",
+    "notationRepository.faktVorschlagen>tabelle:rechte_katalog",
+    "notationRepository.faktVorschlagen>tabelle:role_permissions",
+    "notationRepository.faktVorschlagen>tabelle:tagesbericht_netz_vorschlaege",
     "notationRepository.regelnSpeichern>kv:state:eventlog",
     "notationRepository.regelnSpeichern>kv:state:notation",
     "notationRepository.regelnSpeichern>lokal:verlauf:offen",
@@ -106131,6 +106214,24 @@
      ]
     },
     {
+     "id": "2026-12-04|einsatzleiter|ohne-m2|notationRepository.faktVorschlagen#kontrolle",
+     "tor": "notationRepository.faktVorschlagen",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:notationRepository.faktVorschlagen>kv:state:eventlog",
+      "lien:notationRepository.faktVorschlagen>kv:state:notation",
+      "lien:notationRepository.faktVorschlagen>lokal:verlauf:offen",
+      "lien:notationRepository.faktVorschlagen>tabelle:app_state",
+      "lien:notationRepository.faktVorschlagen>tabelle:event_log",
+      "lien:notationRepository.faktVorschlagen>tabelle:kv_dateien_stand",
+      "lien:notationRepository.faktVorschlagen>tabelle:notifications",
+      "lien:notationRepository.faktVorschlagen>tabelle:papierkorb",
+      "lien:notationRepository.faktVorschlagen>tabelle:rechte_katalog",
+      "lien:notationRepository.faktVorschlagen>tabelle:role_permissions",
+      "lien:notationRepository.faktVorschlagen>tabelle:tagesbericht_netz_vorschlaege"
+     ]
+    },
+    {
      "id": "2026-12-04|einsatzleiter|ohne-m2|notificationsRepository.erinnern#kontrolle",
      "tor": "notificationsRepository.erinnern",
      "akteur": "einsatzleiter",
@@ -118189,6 +118290,17 @@
     "notationRepository.bewertungHinzufuegen>tabelle:rechte_katalog",
     "notationRepository.bewertungHinzufuegen>tabelle:role_permissions",
     "notationRepository.bewertungHinzufuegen>tabelle:tagesbericht_netz_vorschlaege",
+    "notationRepository.faktVorschlagen>kv:state:eventlog",
+    "notationRepository.faktVorschlagen>kv:state:notation",
+    "notationRepository.faktVorschlagen>lokal:verlauf:offen",
+    "notationRepository.faktVorschlagen>tabelle:app_state",
+    "notationRepository.faktVorschlagen>tabelle:event_log",
+    "notationRepository.faktVorschlagen>tabelle:kv_dateien_stand",
+    "notationRepository.faktVorschlagen>tabelle:notifications",
+    "notationRepository.faktVorschlagen>tabelle:papierkorb",
+    "notationRepository.faktVorschlagen>tabelle:rechte_katalog",
+    "notationRepository.faktVorschlagen>tabelle:role_permissions",
+    "notationRepository.faktVorschlagen>tabelle:tagesbericht_netz_vorschlaege",
     "notationRepository.regelnSpeichern>kv:state:eventlog",
     "notationRepository.regelnSpeichern>kv:state:notation",
     "notationRepository.regelnSpeichern>lokal:verlauf:offen",
@@ -154546,39 +154658,7 @@
    ]
   }
  },
- "sansGeste": [
-  {
-   "porte": "notationRepository.faktVorschlagen",
-   "modul": "notation",
-   "datei": "src/modules/notation/repository.js",
-   "zeile": 1151,
-   "profile": [],
-   "ecrans": [
-    {
-     "datei": "src/modules/zwillingRegler/q2/NotationFakten.jsx",
-     "zeile": 43,
-     "ecran": "NotationFakten",
-     "ansichten": [],
-     "ancres": [
-      "notation.fakten"
-     ]
-    }
-   ],
-   "liens": [
-    "notationRepository.faktVorschlagen>kv:state:eventlog",
-    "notationRepository.faktVorschlagen>kv:state:notation",
-    "notationRepository.faktVorschlagen>lokal:verlauf:offen",
-    "notationRepository.faktVorschlagen>tabelle:app_state",
-    "notationRepository.faktVorschlagen>tabelle:event_log",
-    "notationRepository.faktVorschlagen>tabelle:kv_dateien_stand",
-    "notationRepository.faktVorschlagen>tabelle:notifications",
-    "notationRepository.faktVorschlagen>tabelle:papierkorb",
-    "notationRepository.faktVorschlagen>tabelle:rechte_katalog",
-    "notationRepository.faktVorschlagen>tabelle:role_permissions",
-    "notationRepository.faktVorschlagen>tabelle:tagesbericht_netz_vorschlaege"
-   ]
-  }
- ],
+ "sansGeste": [],
  "portesCiteesInconnues": {
   "admin-accounts.invite": {
    "gestes": [

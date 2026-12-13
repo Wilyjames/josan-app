@@ -3894,7 +3894,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "seul le vert bascule et un fall offen (tag|nom|schichtKey) n'est pas recréé : rejouée, la porte n'écrit rien",
-     "quelle": "src/modules/bestaetigung/repository.js:834"
+     "quelle": "src/modules/bestaetigung/repository.js:849"
     },
     {
      "porte": "rueckRepository.abwesenheitAbgleichen",
@@ -3904,7 +3904,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "abwesenheit_abgeglichen",
-     "quelle": "src/modules/bestaetigung/repository.js:851"
+     "quelle": "src/modules/bestaetigung/repository.js:866"
     },
     {
      "porte": "rueckRepository.abwesenheitAbgleichen",
@@ -27856,9 +27856,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.bewertungEinmalig (src/modules/notation/repository.js:1105)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.bewertungEinmalig (src/modules/notation/repository.js:1133)",
    "tor": "notationRepository.bewertungEinmalig",
-   "torOrt": "src/modules/notation/repository.js:1105",
+   "torOrt": "src/modules/notation/repository.js:1133",
    "eingabe": {
     "mitarbeiterId": "m13",
     "quelle": "manuell",
@@ -27908,7 +27908,7 @@
      "porte": "notationRepository.bewertungEinmalig",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notation/repository.js:1105",
+     "zeile": "src/modules/notation/repository.js:1133",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -27988,9 +27988,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.bewertungEinmalig (src/modules/notation/repository.js:1105)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.bewertungEinmalig (src/modules/notation/repository.js:1133)",
    "tor": "notationRepository.bewertungEinmalig",
-   "torOrt": "src/modules/notation/repository.js:1105",
+   "torOrt": "src/modules/notation/repository.js:1133",
    "eingabe": {
     "mitarbeiterId": "m15",
     "quelle": "manuell",
@@ -28064,9 +28064,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.bewertungEinmalig (src/modules/notation/repository.js:1105)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.bewertungEinmalig (src/modules/notation/repository.js:1133)",
    "tor": "durchfuehrungRepository.setzen",
-   "torOrt": "src/modules/notation/repository.js:1105",
+   "torOrt": "src/modules/notation/repository.js:1133",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "name": "Mitarbeiter 13",
@@ -28132,9 +28132,9 @@
     "konto": "p-vt2609-m09"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.puenktlichkeitBuchen (src/modules/notation/repository.js:1109)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.puenktlichkeitBuchen (src/modules/notation/repository.js:1137)",
    "tor": "notationRepository.puenktlichkeitBuchen",
-   "torOrt": "src/modules/notation/repository.js:1109",
+   "torOrt": "src/modules/notation/repository.js:1137",
    "eingabe": {
     "mitarbeiterId": "m09",
     "minutenVerspaetung": 12,
@@ -28279,9 +28279,9 @@
     "konto": "p-vt2609-m09"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.puenktlichkeitBuchen (src/modules/notation/repository.js:1109)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.puenktlichkeitBuchen (src/modules/notation/repository.js:1137)",
    "tor": "notationRepository.puenktlichkeitBuchen",
-   "torOrt": "src/modules/notation/repository.js:1109",
+   "torOrt": "src/modules/notation/repository.js:1137",
    "eingabe": {
     "mitarbeiterId": "m06",
     "minutenVerspaetung": 0,
@@ -28375,9 +28375,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.puenktlichkeitBuchen (src/modules/notation/repository.js:1109)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.puenktlichkeitBuchen (src/modules/notation/repository.js:1137)",
    "tor": "sonstigeAntraegeRepository.checkinBuchen",
-   "torOrt": "src/modules/notation/repository.js:1109",
+   "torOrt": "src/modules/notation/repository.js:1137",
    "eingabe": {
     "zuweisungRef": "{référence de la Schicht de m09 du 26.11}",
     "mitarbeiterId": "m09",
@@ -40385,9 +40385,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.bewertungEinmalig (src/modules/notation/repository.js:1105)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.bewertungEinmalig (src/modules/notation/repository.js:1133)",
    "tor": "notationRepository.bewertungEinmalig",
-   "torOrt": "src/modules/notation/repository.js:1105",
+   "torOrt": "src/modules/notation/repository.js:1133",
    "eingabe": {
     "mitarbeiterId": "m13",
     "quelle": "manuell",
@@ -40445,9 +40445,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.puenktlichkeitBuchen (src/modules/notation/repository.js:1109)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.puenktlichkeitBuchen (src/modules/notation/repository.js:1137)",
    "tor": "notationRepository.puenktlichkeitBuchen",
-   "torOrt": "src/modules/notation/repository.js:1109",
+   "torOrt": "src/modules/notation/repository.js:1137",
    "eingabe": {
     "mitarbeiterId": "m09",
     "minutenVerspaetung": 12,
@@ -42964,9 +42964,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.puenktlichkeitStornieren (src/modules/notation/repository.js:1113)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.puenktlichkeitStornieren (src/modules/notation/repository.js:1141)",
    "tor": "notationRepository.puenktlichkeitStornieren",
-   "torOrt": "src/modules/notation/repository.js:1113",
+   "torOrt": "src/modules/notation/repository.js:1141",
    "eingabe": {
     "refId": "ci-vt2609-m09-2026-11-26",
     "akteur": "Einsatzleitung",
@@ -45101,7 +45101,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur une rangée déjà effacée, la porte relit conf2, ne change rien (geaendert vide) et rend les compteurs à zéro sans écrire ni tracer",
-     "quelle": "src/modules/bestaetigung/repository.js:554"
+     "quelle": "src/modules/bestaetigung/repository.js:605"
     },
     {
      "porte": "bestaetigungRepository.zeileEntfernt",
@@ -45111,7 +45111,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "bestaetigungen_verschoben",
-     "quelle": "src/modules/bestaetigung/repository.js:454"
+     "quelle": "src/modules/bestaetigung/repository.js:611"
     },
     {
      "porte": "bestaetigungRepository.zeileEntfernt",
@@ -45257,7 +45257,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, la porte relit conf2, ne trouve plus la clé et rend sans écrire ; aucune seconde ligne de Verlauf",
-     "quelle": "src/modules/bestaetigung/repository.js:403"
+     "quelle": "src/modules/bestaetigung/repository.js:418"
     },
     {
      "porte": "bestaetigungRepository.zuruecknehmen",
@@ -45267,7 +45267,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "bestaetigung_zurueckgenommen",
-     "quelle": "src/modules/bestaetigung/repository.js:414"
+     "quelle": "src/modules/bestaetigung/repository.js:429"
     },
     {
      "porte": "bestaetigungRepository.zuruecknehmen",
@@ -59546,9 +59546,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.bewertungZuruecknehmen (src/modules/notation/repository.js:1106)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.bewertungZuruecknehmen (src/modules/notation/repository.js:1134)",
    "tor": "notationRepository.bewertungZuruecknehmen",
-   "torOrt": "src/modules/notation/repository.js:1106",
+   "torOrt": "src/modules/notation/repository.js:1134",
    "eingabe": {
     "mitarbeiterId": "m13",
     "quelle": "manuell",
@@ -59596,7 +59596,7 @@
      "porte": "notationRepository.bewertungZuruecknehmen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notation/repository.js:1106",
+     "zeile": "src/modules/notation/repository.js:1134",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -59704,9 +59704,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.puenktlichkeitStornieren (src/modules/notation/repository.js:1113)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.puenktlichkeitStornieren (src/modules/notation/repository.js:1141)",
    "tor": "notationRepository.puenktlichkeitStornieren",
-   "torOrt": "src/modules/notation/repository.js:1113",
+   "torOrt": "src/modules/notation/repository.js:1141",
    "eingabe": {
     "refId": "ci-vt2609-m09-2026-11-26",
     "akteur": "Einsatzleitung"
@@ -59748,7 +59748,7 @@
      "porte": "notationRepository.puenktlichkeitStornieren",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notation/repository.js:1113",
+     "zeile": "src/modules/notation/repository.js:1141",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -59855,9 +59855,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.puenktlichkeitStornieren (src/modules/notation/repository.js:1113)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.puenktlichkeitStornieren (src/modules/notation/repository.js:1141)",
    "tor": "notationRepository.puenktlichkeitStornieren",
-   "torOrt": "src/modules/notation/repository.js:1113",
+   "torOrt": "src/modules/notation/repository.js:1141",
    "eingabe": {
     "refId": "ci-vt2609-m06-2026-11-26",
     "akteur": "Geschäftsführung",
@@ -59926,9 +59926,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.puenktlichkeitStornieren (src/modules/notation/repository.js:1113)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.puenktlichkeitStornieren (src/modules/notation/repository.js:1141)",
    "tor": "sonstigeAntraegeRepository.checkinKorrigieren",
-   "torOrt": "src/modules/notation/repository.js:1113",
+   "torOrt": "src/modules/notation/repository.js:1141",
    "eingabe": {
     "checkinId": "{id du check-in de m09}",
     "amNeu": "2026-11-26T05:00:00.000Z",
