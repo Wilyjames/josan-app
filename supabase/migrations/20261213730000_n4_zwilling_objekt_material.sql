@@ -28,7 +28,8 @@ $$;
 revoke all on function public.zwilling_material_objekt_an() from public, anon, authenticated;
 grant execute on function public.zwilling_material_objekt_an() to service_role;
 
--- ③ publier ce qui a été mesuré (corps de 20261213050000 ; seule différence : « material » sous la clé) -------------------
+-- ③ publier ce qui a été mesuré (corps de 20261213050000 ; différences : « material » sous la clé, et les profils du témoin
+--    par zwilling_verteil_profile — règle « profil principal seulement », HF2 121300 ; correction Z1 · HF1 avant pose) --
 create or replace function public.zwilling_fakten_melden(p_quelle text, p_herkunft text[], p_fakten jsonb)
 returns jsonb language plpgsql volatile security definer set search_path = '' as $$
 declare
@@ -49,7 +50,7 @@ declare
   v_neu boolean;
 begin
   ich := public.zwilling_zustand_garde();
-  meine := public.zwilling_konto_profile(ich);
+  meine := public.zwilling_verteil_profile(ich);   -- règle « profil principal seulement » (HF2 121300) : AUS = zwilling_konto_profile, comme hier ; AN = profil principal
   if p_quelle not in ('kompass', 'assistent') then raise exception 'Unbekannte Quelle' using errcode = '22023'; end if;
   if jsonb_typeof(p_fakten) is distinct from 'array' or jsonb_array_length(p_fakten) > 2000 then
     raise exception 'Ungültige Meldung' using errcode = '22023';
