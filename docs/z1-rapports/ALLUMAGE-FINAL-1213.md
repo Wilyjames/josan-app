@@ -214,6 +214,7 @@ Préparation seulement : rien n'est posé ni allumé par cette session.
    - `20261213731200` : t2, ligne 68 (q2_frist_rejeu, lecture seule) — cb5d0b97f0, conforme t6 ef670e15c7 ;
    - `20261213731400` : N3, lignes 19 et 94 (Krankmeldung ⇒ Ausfall sans motif ⇒ remplacement, sans clé santé) — ordre de la propriétaire, pas encore poussée ;
    - `20261213736100` : HF1, ligne 13 (zwilling_profilziel_soll, search_path vide) — 594453de7d ; numéro confirmé par Z1 (15:17) ; classe tabellen_klassen « system » ajoutée par HF1 789e434a13 (fichier non posé, correction en place) ;
+   - `20261213740200` : HF2, ligne 21 (zwilling_q1_soll_garde : garde « pas de Soll sans mesure fraîche » dans zwilling_soll_setzen) — 97b47be4f7 ; numéro non annoncé par Z1, à confirmer ; à auditer ;
    - `20261213740100` : HF2, ligne 9 (zwilling_q1_glocke_anker : insert dans zwilling_anker, on conflict do nothing) — 31c49e923c.
 
 Audit t6 Q7u (dd7c5ab1dc) : 740100 conforme ; arbre fusionné 25/25. HF3 2f3d83f01e corrige les 6 rouges de bancs du merge F2b (CSS F2b posé seulement clé allumée) ; b148930b13 : un seul simulateur (Vergleich F2b par simulierenQ6). À auditer : 730000 corrigée sur place (HF1), 731400 (N3).
