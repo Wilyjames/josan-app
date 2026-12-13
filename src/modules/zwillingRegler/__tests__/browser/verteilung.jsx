@@ -56,7 +56,7 @@ const START = {
     { art: "zeile", ziel: "75626bf8d8", vorher: { v: ["einsatzleiter", "fuhrpark", "material", "unterkunft", "fahrgemeinschaft"] }, nachher: { v: ["einsatzleiter", "unterkunft"] }, grund: "gehört zur Disposition", von_profil: "chefin", am: "2026-12-13T07:40:00Z" },
     { art: "vertretung", ziel: "fuhrpark", vorher: { vertretung: null }, nachher: { vertretung: "einsatzleiter" }, grund: null, von_profil: "master", am: "2026-12-13T07:12:00Z" },
   ],
-  darf_regeln: q.get("drole") !== "lohn", ich: ["chefin"], tag: H,
+  darf_regeln: q.get("drole") !== "lohn", ich: [q.get("ich") || "chefin"], tag: H,   // correctif 13.12 : ?ich=master — une ligne de la propriétaire ne s'ouvre pas
 };
 const lesenV = async () => START;
 const ok = async () => ({});
