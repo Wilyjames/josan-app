@@ -35,7 +35,7 @@ export function ZpWarum({ e, schutz }) {
   );
 }
 
-export default function BandPremium({ s, view, drole, welt, go, listeOffen = false }) {
+export default function BandPremium({ s, view, drole, welt, go, listeOffen = false, prognose = null }) {   // Z1 Q2 ligne 83 : `prognose` (AUS : null, la bande d'hier)
   const [liste, setListe] = useState(!!listeOffen);
   const [alle, setAlle] = useState(false);
   const lohn = s.schutz === "lohn";
@@ -49,7 +49,7 @@ export default function BandPremium({ s, view, drole, welt, go, listeOffen = fal
           <div className="zp-band">
             <div className="zp-band-text">
               <p className="zp-marke"><ZwillingZeichen g={14} />{tt("Zwilling")} · {tt(s.modul)}</p>
-              <p className="zp-satz">{tt(s.satz)}</p>
+              <p className="zp-satz">{tt(s.satz)}</p>{prognose ? <p className="zp-satz" data-prognose={prognose.art} data-ton={prognose.ton} style={{ color: prognose.ton === "gefahr" ? "var(--st-gefahr)" : prognose.ton === "warn" ? "var(--st-warn)" : "var(--tx-body)", fontWeight: prognose.ton === "offen" ? 400 : 600 }}>{tt(prognose.text)}</p> : null}
             </div>
             <ZpZahlen label={tt("Stand dieses Bildschirms")}>
               <ZpZahl label={tt(s.anzahl === 1 ? "Punkt wartet" : "Punkte warten")} wert={String(s.anzahl)} ton={!s.anzahl ? "ok" : SCHWERE[s.schwere] || "warn"} fuss={s.schwere && s.anzahl ? tt(SCHWERE_TEXT[s.schwere]) : ruhig ? tt("ruhig") : ""} anker="zwilling.modul-band.anzahl" />

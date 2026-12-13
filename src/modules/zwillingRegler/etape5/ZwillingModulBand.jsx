@@ -19,7 +19,7 @@ import { modulBandAn } from "./schalter.js";
 import { zwillingMelden } from "./zwillingStand.js";
 import { raccord7An } from "../raccord7/schalter.js";
 import { premiumUeberallAn } from "../premium/schalter.js"; import BandPremium from "../premium/BandPremium.jsx";   // Z1 D1 (13.12)
-import VerbundenKnopf from "../../smart/components/VerbundenKnopf.jsx"; import BandReste from "../conceptReste/BandReste.jsx"; import { useBandReste } from "../conceptReste/bandReste.js";   // Z1 C16 (13.12) : zwilling:concept_reste_1213 — AUS : rien
+import { useBandPrognose } from "../q2/bandPrognose.js"; /* Z1 Q2 ligne 83 (AUS : null) */ import VerbundenKnopf from "../../smart/components/VerbundenKnopf.jsx"; import BandReste from "../conceptReste/BandReste.jsx"; import { useBandReste } from "../conceptReste/bandReste.js";   // Z1 C16 (13.12) : zwilling:concept_reste_1213 — AUS : rien
 
 const MAX = 4;
 /** « 2026-12-15 » → « Di 15.12. » (jour de Berlin) ; autre chose : tel quel. */
@@ -109,7 +109,7 @@ export default function ZwillingModulBand({ view = "", drole = "", welt = null, 
   const ein = an === undefined ? modulBandAn() : !!an;
   const [alle, setAlle] = useState(false);
   const [liste, setListe] = useState(!!listeOffen);
-  const s0 = useMemo(() => (ein ? bandStand({ profil: drole, view, welt, ansichten, jetzt, faelle }) : null), [ein, drole, view, welt, ansichten, jetzt, faelle]); const { s, reste } = useBandReste(ein, s0);   // Z1 C16 : AUS → s = s0
+  const s0 = useMemo(() => (ein ? bandStand({ profil: drole, view, welt, ansichten, jetzt, faelle }) : null), [ein, drole, view, welt, ansichten, jetzt, faelle]); const { s, reste } = useBandReste(ein, s0);; const prognose = useBandPrognose(ein, view, { schutz: s0 && s0.schutz, ansichten });   // Z1 C16 · Z1 Q2 ligne 83 (prévision du Vorausblick, AUS : null) : AUS → s = s0
   // Z1 · 5b : le stand de cet écran, déposé pour l'aperçu d'impact et pour la voix (Josan-Knopf) — AUS : rien déposé.
   const melden = ein || raccord7An();   // Z1 raccordement 7 (13.12) : sous zwilling:raccord_7_1213, le monde est déposé même bande éteinte (band: null)
   useEffect(() => {
@@ -118,7 +118,7 @@ export default function ZwillingModulBand({ view = "", drole = "", welt = null, 
     return () => zwillingMelden(null);
   }, [melden, drole, view, welt, ansichten, s]);
   if (!s) return null;
-  if (premiumUeberallAn()) return <BandPremium s={s} view={view} drole={drole} welt={welt} go={go} listeOffen={listeOffen} />;   // Z1 D1 : AUS → la suite, d'hier
+  if (premiumUeberallAn()) return <BandPremium s={s} view={view} drole={drole} welt={welt} go={go} listeOffen={listeOffen} {...(prognose ? { prognose } : {})} />;   // Z1 D1 : AUS → la suite, d'hier
   const lohn = s.schutz === "lohn";
   const gehe = (e) => { if (typeof go === "function") go(view, e && e.anker ? { anker: e.anker } : undefined); };
   const satz = s.anzahl
@@ -133,7 +133,7 @@ export default function ZwillingModulBand({ view = "", drole = "", welt = null, 
         <div className="zmb-stand">
           <b>{satz}{s.schwere && s.schwere !== "info" ? <> <span className="zmb-pille" data-ton={s.schwere}>{tt(SCHWERE_TEXT[s.schwere])}</span></> : null}
             {!s.anzahl && !s.ungemessen ? <> <span className="zmb-pille" data-ton="ok">{tt("ruhig")}</span></> : null}</b>
-          <span>{tt(s.modul)} · {tt(s.satz)}{s.geplant ? <> <span className="zmb-pille zmb-geplant" data-ton="geplant" data-satz="geplant" title={tt(GEPLANT_TITEL)}>{tt("geplant")}</span></> : null}</span>
+          <span>{tt(s.modul)} · {tt(s.satz)}{s.geplant ? <> <span className="zmb-pille zmb-geplant" data-ton="geplant" data-satz="geplant" title={tt(GEPLANT_TITEL)}>{tt("geplant")}</span></> : null}</span>{prognose ? <span className="zmb-prognose" data-prognose={prognose.art} data-ton={prognose.ton} style={{ color: prognose.ton === "gefahr" ? "var(--st-gefahr)" : prognose.ton === "warn" ? "var(--st-warn)" : "var(--tx-body)", fontWeight: prognose.ton === "offen" ? 400 : 600 }}>{tt(prognose.text)}</span> : null}
         </div>
         <div className="zmb-gesten">
           {s.beste ? <button type="button" className="zmb-k" data-haupt="" data-geste="beste-aktion" onClick={() => gehe(s.beste)}>{tt("Zuerst")}: {tt(s.beste.text)}</button> : null}

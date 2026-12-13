@@ -134,13 +134,27 @@ Aucun geste retiré ; pas de migration serveur. Fichiers : `zwillingRegler/q2/sc
 `tagesbericht/components/MeinZwilling.jsx` (2 lignes modifiées, 1 ajoutée) ; `tagesbericht/components/NetzCockpit.jsx`
 (3 lignes modifiées, 0 ajoutée).
 
+**AN (12) — ligne 83 du tri de C (Q2 5.G1) : la bande Zwilling en tête porte aussi la PRÉVISION** (état et meilleure
+action y étaient). Rien n'est recalculé : le Vorausblick de la Lage (étape 6, `vorausblickRechnen`) dépose son dernier
+résultat (`q2/bandPrognose.js`, `vorausblickMelden`, clé AN seulement) et la bande de chaque écran en lit sa part, en une
+ligne sous l'état (classique `zmb-prognose`, premium `zp-satz`) : Planung → la première KW avec Lücke (« Prognose: KW 52
+fehlen 3 (Funktion, Funktion) · 2 Wochen mit Lücke ») ou « gedeckt » ; Abwesenheit → les absences connues (6.P4) qui
+touchent une Schicht ; Nachweise → les pièces qui expirent avant une Schicht planifiée (nombre, première date, jamais le
+nom de la pièce ni de la personne) ; Projekte → les LV-Budgets, seulement si le Vorausblick les a lus. Pas encore calculé
+sur cet appareil : « Prognose noch nicht berechnet — sie entsteht im Vorausblick der Lage. » ; source non lue : « nicht
+gemessen ». Paie, écran sans prévision, profil qui n'atteint pas la Lage : rien. Fichiers : `q2/bandPrognose.js` (neuf) ;
+`etape5/ZwillingModulBand.jsx` (4 lignes modifiées, 0 ajoutée) ; `premium/BandPremium.jsx` (2 modifiées) ;
+`etape6/components/Vorausblick.jsx` (2 modifiées). Scène `src/modules/zwillingRegler/__tests__/browser/q2-band-prognose.html?v=plan|dokumente|abwesenheiten&prem=1&vb=0`.
+Captures : `docs/z1-rapports/captures-q2-1213/band-prognose-{plan,premium,offen}-{2560,1920,1440,390}-{hell,dunkel}.png` —
+relues : la ligne sous l'état, en rouge pour une Lücke, sans débordement, aucune erreur de console.
+
 **AUS** (absente, « aus », mal écrite) : les trois sortes d'hier, au caractère près ; le Brett d'hier, au caractère près
 (aucune lecture du plan).
 
 **Hors clé (correction d'affichage)** : `reglerPremium/stil.js` — à 390 px, l'écart sous un chiffre (« −96 ») était coupé
 quand la marque « besser » le précédait ; il passe à la ligne.
 
-**Bancs** : `src/modules/zwillingRegler/__tests__/q2-konzept-1213.test.jsx`, `src/modules/anschlaege/__tests__/q2-aushang-schichten-gefahr-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-abwesenheit-prognose-1213.test.jsx`, `src/modules/dispoteam/__tests__/q2-nachricht-aufgabe-1213.test.js`, `src/modules/tagesbericht/__tests__/q2-ziele-des-tages-1213.test.jsx`, `src/modules/abschluss/__tests__/q2-abschluss-hindernisse-1213.test.jsx`, `src/modules/verwaltung/__tests__/q2-anforderung-erfuellt-1213.test.js`, `src/modules/notation/__tests__/q2-notation-fakten-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-chat-problem-1213.test.jsx`, `src/modules/zwillingZustand/__tests__/q2-eine-schlange-1213.test.jsx`, `src/modules/tagesbericht/__tests__/q2-schlange-schirme-1213.test.jsx`. Scène du Brett : `src/modules/anschlaege/__tests__/browser/q2-brett.html?q2=1&auf=1`. Scène : `hotfix-regler.html?tab=vergleich&premium=1&q2=1&nb=1`.
+**Bancs** : `src/modules/zwillingRegler/__tests__/q2-konzept-1213.test.jsx`, `src/modules/anschlaege/__tests__/q2-aushang-schichten-gefahr-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-abwesenheit-prognose-1213.test.jsx`, `src/modules/dispoteam/__tests__/q2-nachricht-aufgabe-1213.test.js`, `src/modules/tagesbericht/__tests__/q2-ziele-des-tages-1213.test.jsx`, `src/modules/abschluss/__tests__/q2-abschluss-hindernisse-1213.test.jsx`, `src/modules/verwaltung/__tests__/q2-anforderung-erfuellt-1213.test.js`, `src/modules/notation/__tests__/q2-notation-fakten-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-chat-problem-1213.test.jsx`, `src/modules/zwillingZustand/__tests__/q2-eine-schlange-1213.test.jsx`, `src/modules/tagesbericht/__tests__/q2-schlange-schirme-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-band-prognose-1213.test.jsx`. Scène du Brett : `src/modules/anschlaege/__tests__/browser/q2-brett.html?q2=1&auf=1`. Scène : `hotfix-regler.html?tab=vergleich&premium=1&q2=1&nb=1`.
 Captures : `docs/z1-rapports/captures-q2-1213/` (2560×1080, 1920×1080, 1440, 390 ; clair et sombre).
 
 **Retour** : retirer la clé de `read_from`. Rien côté serveur.
