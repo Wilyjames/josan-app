@@ -52,7 +52,6 @@ Décision de Z1 (13.12, 12:36) : la pose qui vient porte la candidate ; les clé
 | 25 | `zwilling:q2_konzept_1213` | 17 (Vergleich), 12 (Vorausblick) | — | **absente** | **non** |  |
 | 26 | `zwilling:messung_alles_1213` | 8, 15 | 630000 **absente**, 630900 **absente**, 630950 **absente**, 631000 **absente**, 631100 **absente** | **absente** | **non** |  |
 | 27 | `n3:q2_reste_1213` | 4, 12, 13 | 660000 **absente**, 660700 **absente**, 660900 **absente** | **absente** | **non** | N3 (lignes 74, 81, 90, 96, 100, 105, 106, 125, 127, 131) |
-| 27 b | `zwilling:vorausblick_kraftstoff_1213` | 12 (Vorausblick) | — | **absente** | **non** | N4 (ligne 134) |
 | 27 c | `zwilling:material_klassement_1213` | — | — | **absente** | **non** | N4 (ligne 135) |
 | 27 d | `zwilling:ort_im_rang_1213` | 13 (Planungsassistent) | — | **absente** | **non** | N4 (ligne 203) |
 | 27 e | `zwilling:material_warum_1213` | — | — | **absente** | **non** | N4 (ligne 208) |
