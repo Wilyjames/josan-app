@@ -17,8 +17,27 @@ sans activité, état vide, état d'échec). Un « non mesuré » ne s'affiche j
 |---|---|---|
 | Mitarbeiter · bande et tiroir « Mein Zwilling » | `raccord7/MaZwilling.jsx` | `premium/MaZwillingPremium.jsx` |
 | Mitarbeiter · carte « Mein digitaler Zwilling » sans fonction | `maHeute/components/MeinZwillingPlatz.jsx` | `premium/MeinZwillingMaPremium.jsx` |
+| Lage · Regelkreis (mein Profil) | `etape4/ProfilRegelkreis.jsx` | `premium/RegelkreisPremium.jsx` |
+| Lage · Gewicht de l'accueil | `raccord7/ZwillingAccueil.jsx` | `premium/GewichtPremium.jsx` |
+| Lage · Vorausblick | `etape6/components/Vorausblick.jsx` | `premium/VorausblickPremium.jsx` |
+| Lage · Radar (carte courte) | `r36/RadarKurzKarte.jsx` | `premium/R36Premium.jsx` (RadarPremium) |
+| Ablauf-Kontrolle | `etape6/components/AblaufKontrolle.jsx` | `premium/KontrollePremium.jsx` |
+| Verteilung (carte, chiffres, onglet Vertretung) | `components/VerteilungRegler.jsx` | `premium/VerteilungPremium.jsx` |
+| WirkungsRang | `r36/WirkungsRang.jsx` | `premium/WirkungPremium.jsx` |
+| LehrenNebenan | `r36/LehrenNebenan.jsx` | `premium/R36Premium.jsx` (LehrenPremium) |
+| Lücke et Vorschlag | `r36/VorschlagWirkung.jsx` | `premium/R36Premium.jsx` (LueckePremium, VorschlagPremium) |
+| Bilanz · gerettete Stunden | `r36/BilanzStunden.jsx` | `premium/R36Premium.jsx` (GerettetPremium) |
+| Bilanz · Woche | `smart/components/BilanzSchirm.jsx` | `premium/BilanzPremium.jsx` |
+| Bande du module | `etape5/ZwillingModulBand.jsx` | `premium/BandPremium.jsx` |
+| Stimme (Josan) et Stimme gesamt | `etape5/ZwillingStimme.jsx`, `raccord7/StimmeGesamt.jsx` | `premium/StimmePremium.jsx` |
+| ImpaktVorschau | `etape5/ImpaktVorschau.jsx` | `premium/ImpaktPremium.jsx` |
+| Kompass | `src/components/Kompass.jsx` | `premium/KompassPremium.jsx` |
+| Büro · « Mein Zwilling » (hors Fokus, HOTFIX 2) | `tagesbericht/components/MeinZwilling.jsx` | `premium/MeinZwillingD1.jsx` |
 
-(Le tableau est complété écran par écran ; voir le rapport `docs/z1-rapports/d1-premium-zwilling-1213.md`.)
+Hors D1 (autres lots) : Kette der Stunde / Engpass (`StundenKette.jsx`, HOTFIX 1), « Was bei dir liegt » (`MeinZwillingFokus`, HOTFIX 2), Regler et Simulation (HOTFIX 3).
+`src/App.jsx` et `Lage.jsx` : aucune ligne touchée.
+
+Rapport : `docs/z1-rapports/d1-premium-zwilling-1213.md`.
 
 ## AUS
 
