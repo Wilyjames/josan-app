@@ -82,7 +82,9 @@ const CLIENT_DROLES = [
   "src/lib/profil-laden.js", "src/lib/rechte.js", "src/lib/reparatur/r8Testkonten.js", "src/lib/roles.js", "src/lib/verlauf.js",
   "src/ma/MaSchlank.jsx", "src/ma/maSchale.js", "src/modules/anschlaege/logic.js", "src/modules/diagnose/sammler.js",
   "src/modules/dispoteam/komm/KommTeam.jsx", "src/modules/mitteilungen/MsgsView.jsx", "src/modules/notifications/glockeNoetig.js",
-  "src/modules/notifications/repository.js", "src/modules/projekte/nachtragAutor.js", "src/modules/tagesbericht/ablaufSicht.js",
+  "src/modules/notifications/repository.js",
+  "src/modules/projekte/behinderungKandidaten.js",   // exception ÉTROITE (Z1, 13.12, témoin t6 rapport bcdadc219c) : N2 8388635a6d — bautagebuchDarf PRÉDIT seulement si le serveur ouvrira bautagebuch_liste (même règle que le serveur), pour éviter un 403 ; ne distribue rien, le serveur reste juge
+  "src/modules/projekte/nachtragAutor.js", "src/modules/tagesbericht/ablaufSicht.js",
   "src/modules/tagesbericht/components/MeineAblaufSchritte.jsx", "src/modules/tagesbericht/schalter.js",
   "src/modules/verwaltung/akteNoetig.js", "src/modules/zwillingRegler/ueberall.js",
 ];

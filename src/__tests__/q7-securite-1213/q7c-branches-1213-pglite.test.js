@@ -18,12 +18,12 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import { q7Welt, versuch, ALLE, U } from "./_q7.js";
-import { MIG, objekteDerMigration, inverseDerMigration, funktionUrteil, tabelleUrteil, SANTE_MOTIVEE } from "./_q7-migaudit.js";   // Z1 fusion (13.12) : la liste des lectures de santé motivées vit dans _q7-migaudit.js (une seule liste, lue aussi par Q7b)
+import { MIG, objekteDerMigration, inverseDerMigration, funktionUrteil, tabelleUrteil, SANTE_MOTIVEE } from "./_q7-migaudit.js";   // Z1 fusion (13.12) : la liste des lectures de santé motivées vit dans _q7-migaudit.js, UNE pour Q7b et Q7c
 
 const FIX = ["20261213650200_q7c_messung_haerten.sql", "20261213720000_q7c_search_path_hf2_hf5.sql", "20261213720100_q7d_fakt_stunden_verlauf.sql",
   "20261213720200_q7d_messung_stand_verbandbuch.sql", "20261213720300_q7e_vorhersage_garde_search_path.sql",
   "20261213720400_q7f_waechter_schutz_search_path.sql"];
-const ZWEIGE = fs.readdirSync(MIG).filter((f) => /^20261213(6[2346789]|7[013])\d{4}_.*\.sql$/.test(f)).sort();
+const ZWEIGE = fs.readdirSync(MIG).filter((f) => /^20261213(6[2346789]|7[0134])\d{4}_.*\.sql$/.test(f)).sort();
 const LISTE = [...ZWEIGE, ...FIX];
 const MESURE = ZWEIGE.some((f) => f.startsWith("20261213630300_"));
 const HF = ["glocke_empfaenger(text)", "eigene_meldungs_kanaele()", "konten_hotfix_akte_von(uuid)", "konten_hotfix_garde()",
@@ -31,7 +31,7 @@ const HF = ["glocke_empfaenger(text)", "eigene_meldungs_kanaele()", "konten_hotf
 const KEYS = ["zwilling:ein_zustand_1213", "zwilling:katalog_verteilung_1213", "zwilling:regler_1213", "zwilling:alle_sinne_1213",
   "zwilling:leitstand_voll_1213", "josan:voll_handeln_1213", "fix:nur_hauptprofil_1213", "zwilling:messung_alles_1213",
   "verwaltung:konten_hotfix_1213", "diag:fehler_zaehler",
-  "n3:q2_reste_1213", "zwilling:eine_verteilung_1213"];   // jamais les clés interdites (netz:testmodus_1201…)
+  "n3:q2_reste_1213", "zwilling:eine_verteilung_1213", "zwilling:q3_konzept_1213"];   // jamais les clés interdites (netz:testmodus_1201…)
 /** Ouvertes à tout compte connecté, par construction (refus d'entrée vide vérifié pour les deux premières). */
 const OFFEN_FUER_ALLE = ["client_fehler_zaehlen", "zwilling_josan_ja_messen",
   "eigene_meldungs_kanaele",    // les canaux de l'appelant lui-même ; la policy notifications_select l'appelle pour tout compte
@@ -98,6 +98,17 @@ describe("Q7c ① — les objets des branches, sur le catalogue", () => {
       }
     }
     expect(fehler).toEqual([]);
+  });
+
+  it("chaque table neuve dit sa classe (tabellen_klassen) — sinon werksreset() refuse (23514) pour tout profil", async () => {
+    const ohne = [];
+    for (const m of LISTE) {
+      for (const t of objekteDerMigration(m).tabellen) {
+        const k = (await db.query(`select klasse from public.tabellen_klassen where tabelle = $1`, [t])).rows[0];
+        if (!k) ohne.push(`${m} : ${t}`);
+      }
+    }
+    expect(ohne).toEqual([]);
   });
 
   it("chaque inverse existe et n'efface rien", () => {
@@ -271,6 +282,15 @@ describe("Q7l — une fonction re-posée garde les lignes posées avant elle (co
     { fn: "zwilling_ereignis_melden(text,text,text,text,date)", marke: "n3_ereignis_start(v_id)", von: "20261213661000_" },
     { fn: "netz_verteilung_an()", marke: "netz:verteilung_1204", von: "20261204200500_" },
   ];
+  it("la contrainte des sortes de scénario garde chaque sorte qu'une migration de l'arbre a ajoutée (F2b, HF3, J3…)", async () => {
+    const def = (await db.query(`select pg_get_constraintdef(oid) d from pg_constraint where conname = 'zwilling_szenario_art_check'`)).rows[0]?.d || "";
+    const sorten = new Set();
+    for (const f of fs.readdirSync(MIG).filter((x) => x.startsWith("20261213"))) {
+      const t = fs.readFileSync(`${MIG}/${f}`, "utf8").replace(/--[^\n]*/g, "");
+      for (const m of t.matchAll(/zwilling_szenario_art_check\s+check\s*\(\s*art\s+in\s*\(([^)]*)\)/gi)) for (const q of m[1].matchAll(/'([a-z_]+)'/g)) sorten.add(q[1]);
+    }
+    expect([...sorten].filter((x) => !def.includes(`'${x}'`)).sort(), def).toEqual([]);
+  });
   it.each(ERHALTEN)("$fn garde « $marke » (posée par $von)", async ({ fn, marke, von }) => {
     if (!fs.readdirSync(MIG).some((f) => f.startsWith(von))) return;
     const r = (await db.query(`select pg_get_functiondef(to_regprocedure($1)) d`, [`public.${fn}`])).rows[0];
