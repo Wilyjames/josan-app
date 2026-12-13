@@ -17,6 +17,7 @@ export const REFUS = Object.freeze({
   "23514": "Diese Stufe liegt über der Grenze dieser Zeile.",
   "23P01": "Noch zu wenig gemessener Verlauf für diese Stufe.",
   "0A000": "Das geht hier nicht: eine Übung ändert nichts, und Stufe 5 gibt es noch nicht.",
+  "PT409": "Seit dem Durchspielen hat sich die Grundlage geändert — bitte neu durchspielen.",   // t7 · Q5 348 (zwilling:q5_t7_1213)
 });
 export const REFUS_SONST = "Nicht gespeichert — bitte erneut versuchen.";
 export const refusText = (r) => REFUS[String((r && r.code) || "")] || REFUS_SONST;
@@ -75,6 +76,13 @@ export function reglerPorten(rpc = echtesRpc) {
       if (!r.fehler) await verlauf("zwilling_szenario", id, null, { angenommen: true }, null);
       return r;
     },
+    // Q6 l.166 : le plan — Rückfrage (bestaetigt false), puis la décision ; l'app applique, puis confirme (clé q6)
+    async uebernehmen(id, bestaetigt = false) {
+      const r = await t("zwilling_szenario_uebernehmen", { p_id: id, p_bestaetigt: !!bestaetigt });
+      if (!r.fehler && r.angenommen) await verlauf("zwilling_szenario", id, null, { angenommen: true, plan: true }, null);
+      return r;
+    },
+    angewendet: (id, ok, abgelehnt) => t("zwilling_szenario_angewendet", { p_id: id, p_ok: ok, p_fehler: abgelehnt }),
     async verwerfen(id) {   // correctif 13.12 (audit B 9) : idem pour un scénario écarté
       const r = await t("zwilling_szenario_verwerfen", { p_id: id });
       if (!r.fehler) await verlauf("zwilling_szenario", id, null, { verworfen: true }, null);

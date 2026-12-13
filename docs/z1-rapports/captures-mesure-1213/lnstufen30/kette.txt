@@ -1,0 +1,105 @@
+Kette der Stunde
+
+Jede beauftragte Stunde: geplant, bestätigt, durchgeführt, nachgewiesen, freigegeben — gemessen, nie eingetippt.
+
+1.052 h
+beauftragt
+103,2 h
+Lücke
+Engpass:
+Bestätigt
+KW 49–50 · 30.11.–13.12.2026
+Stand 08:14 Uhr
+Beauftragt
+1
+1.052 h
+Projektmanager
+Geplant
+2
+1.032 h
+− 20 h
+Soll 100 % · 1.052 h
+Einsatzleitung
+Bestätigt
+3
+964,8 h
+− 67,2 h
+Engpass
+Soll 97 % · 1.020,4 h
+Einsatzleitung
+Durchgeführt
+4
+772,8 h
+− 16 h
+Soll 97 % · 1.020,4 h
+Einsatzleitung
+Nachgewiesen
+5
+472 h
+kein Verlust · 476,8 h offen
+Soll 95 % · 999,4 h
+LN-Management
+Freigegeben
+6
+nicht gemessen
+Soll 95 % · 999,4 h
+Lohnbuchhaltung
+Bilanz
+7
+220 h
+kein Verlust · 728,8 h offen
+Soll 95 % · 999,4 h
+Projektmanager
+5. Nachgewiesen · Leistungsnachweise
+
+Ist: 472 h · Quelle: Leistungsnachweise · Verlust: 0 h
+
+LN-Schritte
+Rücklauf geprüft
+160 h
+Rücklauf da, zu prüfen
+96 h
+Versendet, Rücklauf ausstehend
+72 h
+Freigegeben, nicht versendet
+24 h
+In Korrektur
+24 h
+Ohne LN-Dokument
+572,8 h
+
+Quelle: LN-Dokumente (Freigabe, Versand, Rücklauf, Prüfung)
+
+Soll
+
+95 % der beauftragten Stunden · Startwert des Konzepts
+
+Übernehmen
+Neues Soll
+%
+Ersetzen
+Bedingungen · 3 offen
+Person in Regel
+Verwaltung
+in Ordnung
+Person eingewiesen
+Qualitätsmanagement
+64 h blockiert
+Fahrzeug und Fahrer
+Fuhrpark
+24 h blockiert
+Fahrt
+Fahrgemeinschaft
+in Ordnung
+Unterkunft
+Unterkunft
+in Ordnung
+Material
+Materialwirtschaft
+in Ordnung
+Kraftstoff
+Kraftstoff
+3 Fälle
+System
+Administrator
+nicht gemessen

@@ -59,6 +59,15 @@ export const QUELLEN = {
     const r = ok(await reglerPorten().autonomieLesen());
     return r && Array.isArray(r.zeilen) ? r : null;
   }),
+  /** J2 13.12 (tableau C l. 350) : l'échelle UNIQUE (zwilling_autonomie_einheitlich : Leitung, sinon Netz 0-3, sinon départ).
+   *  Clé josan:eine_skala_1213 éteinte, refus du serveur (clé du Leitstand éteinte : 55000) : null — Josan lit comme hier. */
+  zwillingEineSkala: sicher(async () => {
+    const { eineSkalaAn } = await import("../../../lib/assistent/wissen/vollHandeln.js");
+    if (!eineSkalaAn()) return null;
+    const { leitstandPorten } = await import("../../zwillingRegler/leitstand/laden.js");
+    const r = ok(await leitstandPorten().autonomieEinheitlich());
+    return r && Array.isArray(r.zeilen) ? r : null;
+  }),
   /** Le Netz pour ma personne : étapes, Aufträge, Signale, Vertretung (tagesbericht_mein_zwilling_lesen, filtré au serveur). */
   zwillingMeinZwilling: sicher(async () => {
     const { meinZwillingAn } = await import("../../tagesbericht/schalter.js");

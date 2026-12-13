@@ -1,0 +1,72 @@
+// ============================================================
+//  Z1 · HF1 · 13.12.2026 — TABLEAU C, LIGNE 13 : le Soll « fixé sur la page Regler, par boucle » — aussi pour les
+//  objectifs de profil (ch. 11) et pour les huit conditions (bedingung:). Construit À CÔTÉ de « Profil einstellen »
+//  (J2, eineSeite.js / EineSeite.jsx, inchangés), sous la même clé zwilling:regler_eine_seite_1213.
+//
+//  · Objectif de profil : Soll = nombre de cas encore ouverts admis (0 = Startwert Kap. 11). Portes neuves
+//    zwilling_profilziel_soll_lesen / _setzen (migration 20261213736100 ; gardes du Regler, Leitung seule).
+//  · Condition : Soll = heures bloquées admises par semaine (Fälle pour Kraftstoff, qui ne bloque pas d'heures),
+//    0 = Startwert (« toutes les conditions en règle », Q1 #5). Porte d'hier zwilling_leitstand_soll_setzen
+//    (ziel bedingung:<clé>, déjà acceptée par le serveur) ; lecture zwilling_soll_lesen.
+//  Ici : seulement les règles pures et les portes ; rien n'est écrit sans geste.
+// ============================================================
+import { useEffect, useState } from "react";
+import { tor, leitstandPorten } from "../leitstand/laden.js";
+import { BEDINGUNGEN } from "../stundenKette.js";
+import { profilSollKarte } from "./sollZieleRein.js";
+export { profilSollKarte, bedingungSollKarte, profilZielStand, eineSeiteSollAn } from "./sollZieleRein.js";
+
+
+/** Les portes. `rpc` : bancs ; sinon supabase.rpc. */
+export function sollZielePorten(rpc) {
+  const t = (n, a) => (rpc ? tor(n, a, rpc) : tor(n, a));
+  const lp = rpc ? leitstandPorten(rpc) : leitstandPorten();
+  return {
+    profilLesen: () => t("zwilling_profilziel_soll_lesen", {}),
+    profilSetzen: ({ profil, ziel, wert }) => t("zwilling_profilziel_soll_setzen", { p_profil: profil, p_ziel: ziel, p_wert: wert }),
+    bedingungLesen: () => t("zwilling_soll_lesen", {}),
+    bedingungSetzen: ({ key, wert }) => lp.sollSetzen(wert == null
+      ? { ziel: `bedingung:${key}`, geste: "zuruecksetzen" }
+      : { ziel: `bedingung:${key}`, geste: "ersetzen", wert, einheit: bedingungEinheit(key) }),
+  };
+}
+
+/** Une saisie entière « 0 »…« 999 » → nombre, sinon null (rien n'est envoyé). */
+export function faelleLesen(text) {
+  const t = String(text == null ? "" : text).trim();
+  if (!/^\d{1,3}$/.test(t)) return null;
+  return Number(t);
+}
+/** Des heures « 0 »…« 999 », « 7,5 » → nombre, sinon null. */
+export function stundenLesen(text) {
+  const t = String(text == null ? "" : text).trim().replace(",", ".");
+  if (!/^\d{1,3}(\.\d)?$/.test(t)) return null;
+  return Number(t);
+}
+
+/** L'unité du Soll d'une condition : les heures qu'elle bloque ; Kraftstoff (ne bloque pas d'heures) : ses cas. */
+export function bedingungEinheit(key) {
+  const b = BEDINGUNGEN.find((x) => x.key === key);
+  return b && b.stunden === false ? "faelle" : "stunden";
+}
+
+// ---- une lecture commune pour toutes les cartes de la matrice (15 profils, un seul appel) ----
+let cache = null;
+const hoerer = new Set();
+export function profilSollNeu() { cache = null; for (const f of [...hoerer]) f(); }
+export function profilSollHolen(porten = sollZielePorten()) {
+  if (!cache) cache = porten.profilLesen().then(profilSollKarte).catch(() => new Map());
+  return cache;
+}
+/** Le hook : Map « profil:ziel » → Soll ; `an` false : rien n'est lu (null). */
+export function useProfilSoll(an) {
+  const [karte, setKarte] = useState(null);
+  useEffect(() => {
+    if (!an) return undefined;
+    let lebt = true;
+    const lies = () => { profilSollHolen().then((k) => { if (lebt) setKarte(k); }); };
+    lies(); hoerer.add(lies);
+    return () => { lebt = false; hoerer.delete(lies); };
+  }, [an]);
+  return an ? karte : null;
+}

@@ -16,10 +16,17 @@
 //   · concordance  — aucune contradiction ET au moins une preuve (présence « anwesend », heures réelles dans le plan,
 //     constat « durchgeführt ») ;
 //   · sans preuve  — ni contradiction ni preuve : rien n'est proposé, la ligne le dit (on ne constate pas sur un silence).
-//  Le check-in du téléphone et le LN ne sont pas lus ici (reste, voir docs/schalter/zwilling-modul-verhalten-1213.md).
+//  F5b (13.12) — le Zeitbefund lit AUSSI le check-in du téléphone (state:sonstige_antraege.checkins, « Ich bin vor Ort »)
+//  et le LN du Kasten-jour (state:ln, `${weekTag}|${bi}|${d}`), seulement dans `zeitbefundAbgleich` (rapprochement de la
+//  Zeiterfassung) et seulement quand l'hôte les donne :
+//   · preuve  — un check-in pour cette Schicht et cette personne ; un LN déposé (hochgeladen, digital avec document,
+//     whatsapp, excel, geprüft) pour ce chantier ce jour ;
+//   · contradiction — check-in alors que la présence dit « abwesend » ; Ist-Beginn plus de 15 min AVANT le check-in ;
+//     LN refusé (« abgelehnt ») pour ce chantier ce jour. Un LN absent n'est PAS une contradiction (il arrive après).
 // ============================================================
 import { istAbweichung } from "../../durchfuehrung/differenz.js";
 import { befundKarte } from "../../zeitbefund/leser.js";
+import { berlinTeile } from "../../../lib/dates.js";
 
 export const TOLERANZ_MIN = 15;
 
@@ -80,11 +87,12 @@ export function durchfuehrungAbgleich({ zeilen = [], machbar = null, ist = null,
  * concordent et ne sont pas encore libérées. `istOk` : la marque de libération (abrechnung.js IST_MARKE_OK).
  * → { freigeben: [z], abweichungen: [{ z, gruende }], ohneBeleg: [z] }
  */
-export function zeitbefundAbgleich({ zeilen = [], istOk = "ok", toleranz = TOLERANZ_MIN } = {}) {
+export function zeitbefundAbgleich({ zeilen = [], istOk = "ok", toleranz = TOLERANZ_MIN, checkins = null, ln = null } = {}) {
   const freigeben = [], abweichungen = [], ohneBeleg = [];
+  const ci = checkinIndex(checkins);
   for (const z of Array.isArray(zeilen) ? zeilen : []) {
     if (!z) continue;
-    const r = planIstAbgleich(z, { toleranz });
+    const r = feldBelege(z, planIstAbgleich(z, { toleranz }), { ci, ln, toleranz });
     if (r.art === "widerspruch") { abweichungen.push({ z, gruende: r.widersprueche }); continue; }
     const ist = hm(z.ist);
     if (!ist) { ohneBeleg.push(z); continue; }
@@ -93,4 +101,51 @@ export function zeitbefundAbgleich({ zeilen = [], istOk = "ok", toleranz = TOLER
     else ohneBeleg.push(z);
   }
   return { freigeben, abweichungen, ohneBeleg };
+}
+
+// ---------- F5b : check-in du téléphone et LN ----------
+const LN_DECKT = new Set(["hochgeladen", "whatsapp", "excel", "geprueft"]);
+const minVon = (t) => { const m = /^(\d{1,2})[:.](\d{2})/.exec(String(t || "")); return m ? +m[1] * 60 + +m[2] : NaN; };
+const uhr = (n) => `${String(Math.floor(n / 60)).padStart(2, "0")}:${String(n % 60).padStart(2, "0")}`;
+
+/** Les check-ins par Schicht et personne : `${weekTag}:${bi}:${d}:${maId}` (antraege/logic.js#checkinRef). */
+export function checkinIndex(checkins) {
+  const m = new Map();
+  for (const c of Array.isArray(checkins) ? checkins : []) if (c && c.zuweisungRef && !m.has(c.zuweisungRef)) m.set(c.zuweisungRef, c);
+  return m;
+}
+/** Le check-in d'une ligne de la Zeiterfassung (ort + maId), ou null. */
+export function checkinFuerZeile(z, ci) {
+  const o = z && z.ort, id = z && z.person && z.person.maId;
+  if (!o || o.weekTag == null || !id || !ci) return null;
+  return ci.get(`${o.weekTag}:${o.bi}:${o.d}:${id}`) || null;
+}
+/** Le LN du Kasten-jour d'une ligne : « deckt » | « abgelehnt » | null. */
+export function lnFuerZeile(z, ln) {
+  const o = z && z.ort;
+  if (!o || o.weekTag == null || !ln || typeof ln !== "object") return null;
+  const r = ln[`${o.weekTag}|${o.bi}|${o.d}`];
+  if (!r || !r.st) return null;
+  if (r.st === "abgelehnt") return "abgelehnt";
+  if (LN_DECKT.has(r.st) || (r.st === "digital" && (r.fileId || r.dokumentId))) return "deckt";
+  return null;
+}
+/** Ajoute au rapprochement d'une ligne ce que disent le check-in et le LN. */
+export function feldBelege(z, r, { ci = null, ln = null, toleranz = TOLERANZ_MIN } = {}) {
+  const w = [...r.widersprueche], b = [...r.belege];
+  const c = checkinFuerZeile(z, ci);
+  if (c) {
+    const pr = z.praesenz && z.praesenz.status;
+    if (pr === "abwesend") w.push("Check-in per Telefon, aber abwesend gemeldet");
+    else b.push("Check-in per Telefon");
+    const t = berlinTeile(c.am), ist = hm(z.ist);
+    if (t && ist) {
+      const ciMin = t.stunde * 60 + t.minute, von = minVon(ist.von);
+      if (Number.isFinite(von) && ciMin - von > toleranz) w.push(`Ist-Beginn ${ist.von} liegt vor dem Check-in (${uhr(ciMin)})`);
+    }
+  }
+  const l = lnFuerZeile(z, ln);
+  if (l === "deckt") b.push("Leistungsnachweis liegt vor");
+  else if (l === "abgelehnt") w.push("Leistungsnachweis dieses Tages abgelehnt");
+  return { art: w.length ? "widerspruch" : b.length ? "stimmt" : "ohneBeleg", widersprueche: [...new Set(w)], belege: b };
 }

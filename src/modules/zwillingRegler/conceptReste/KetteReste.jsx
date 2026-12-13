@@ -16,7 +16,9 @@ import { planSchichten } from "./plan.js";
 import { ketteAmpel, lueckenTrend } from "./ampel.js";
 import { drillGlied, GLIED_VIEW } from "./drill.js";
 import { totzeitMessen, dauerText } from "./totzeit.js";
+import { BeobachterBlock } from "../q6/Beobachter.jsx";   // Z1 Q6 l.168 : l'observateur — zwilling:q6_konzept_1213 AUS : rien
 import { useConceptPlan } from "./laden.js";
+import SchichtLv from "../q3/SchichtLv.jsx";   // Q3 · 167 : Schicht → LV-Position (AUS : null)
 
 const fmt = (h) => (h == null ? "—" : `${new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 }).format(h)} h`);
 const pz = (a) => (a == null ? "—" : `${new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 }).format(a * 100)} %`);
@@ -164,12 +166,13 @@ export default function KetteReste({ daten, faelle = [], heute = "", jetzt = new
                   <h5><span>{tt(DROLE_LABEL[pr.profil] || pr.profil)}</span><span>{pr.stunden != null ? fmt(pr.stunden) : ""}</span></h5>
                   <ul className="zkr-liste">
                     {pr.aktionen.slice(0, 4).map((a, i) => (
-                      <li key={i}><button type="button" className="zkr-k" data-geste="drill-aktion" {...(pr === drill.profile[0] && i === 0 ? { "data-haupt": "" } : {})} disabled={!geh(a.view, a.anker)} onClick={geh(a.view, a.anker)}>
+                      <li key={i}><button type="button" className="zkr-k" data-geste="drill-aktion" {...(pr === drill.profile[0] && i === 0 ? { "data-haupt": "" } : {})} disabled={!geh(a.view, a.anker)} title={!geh(a.view, a.anker) ? tt("Für diesen Schritt gibt es hier keine Ansicht zum Öffnen.") : ""} onClick={geh(a.view, a.anker)}>
                         <span>{tt(a.text)}</span>{a.stunden != null ? <b>{fmt(a.stunden)}</b> : <b data-null="">{tt("Std. unbekannt")}</b>}</button></li>
                     ))}
                   </ul>
                 </div>
               )) : <p>{tt("Kein Profil hat hier eine offene Aktion.")}</p>}
+              <SchichtLv weeks={daten.weeks} baustelle={projekt} heute={heute} lnState={daten.lnState} />
               <div><button type="button" className="zkr-zurueck" data-geste="drill-zurueck" onClick={() => setProjekt(null)}>{tt("Zurück zu den Projekten")}</button></div>
             </>
           ) : null}
@@ -191,6 +194,7 @@ export default function KetteReste({ daten, faelle = [], heute = "", jetzt = new
           </ul>
         ) : <p className="zkr-leer">{tt("Noch nicht messbar: Durchführung und Leistungsnachweise sind nicht gelesen. Es wird nichts angenommen.")}</p>}
         {tzBeobachter ? <p className="zkr-fuss">{tt("Über der Grenze trägt die Schätzung die Schleife, bis die Messung eintrifft.")}</p> : null}
+        <BeobachterBlock schichten={schichten} totzeit={totzeit} jetzt={jetzt} gelesen={{ durch: !!durch, ln: !!(daten.lnState && typeof daten.lnState === "object") }} />
       </div>
     </div>
   );

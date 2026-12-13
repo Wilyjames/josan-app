@@ -98,7 +98,7 @@ export async function handelnBefehl(befehl, { tueren = null, karte = null } = {}
   if (!art) return befehl;
   const t = tueren && typeof tueren === "object" ? tueren : {};
   const l = befehl.lesart || {};
-  const pruefungen = [];
+  const pruefungen = (() => { try { const k = karte || readFromKarte(); return !!k && k["josan:eine_skala_1213"] === "an"; } catch { return false; } })() ? (Array.isArray(befehl.pruefungen) ? befehl.pruefungen.filter((p) => p && p.art === "autonomie") : []) : [];   // J2 13.12 (tableau C l. 350) : le contrôle de l'échelle unique reste dans l'aperçu (AUS : liste neuve, comme hier)
   let auftrag = befehl.auftrag || null;
   let zeilen = [];
 

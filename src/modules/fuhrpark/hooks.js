@@ -12,6 +12,7 @@ import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
 import { fuhrparkRepository, FUHRPARK_KEY } from "./repository.js"; import { quelleNeuLaden } from "../../lib/leseFehlerHook.js"; import { leseFehlerFuer } from "../../lib/leseFehler.js";   import { fuhrparkAbzugTuer } from "./abzugTuer.js";   // T07
 import { fahrzeugTuevQuelle, fuehrerscheinQuelle } from "../../lib/vorschau/fuhrpark.js";
+import { schalterAn } from "../../data/backendFlag.js";   // HF1 ligne C #37
 
 export function useFuhrpark() {
   const q = useQuery({
@@ -143,7 +144,9 @@ export function useFuhrparkVorschauQuellen(weeks, mitarbeiter) {
       return { fahrzeugTuevLaeuftAb: undefined, fuehrerscheinLaeuftAb: undefined };
     }
     const jetzt = new Date();
-    const tuev = fahrzeugTuevQuelle({ fahrzeuge: d.fahrzeuge || [], jetzt });
+    // HF1 ligne C #37 (fix:stundenkette_wahrheit_1213) : clé AN, le TÜV nomme les Schichten conduites avec le véhicule ; AUS : hier
+    const mitPlan = (() => { try { return schalterAn("fix:stundenkette_wahrheit_1213") === true; } catch { return false; } })();
+    const tuev = fahrzeugTuevQuelle({ fahrzeuge: d.fahrzeuge || [], jetzt, ...(mitPlan ? { weeks, mitarbeiter, zuordnungen: d.zuordnungen || [] } : {}) });
     const fs = fuehrerscheinQuelle({
       weeks, mitarbeiter, fuehrerscheine: d.fuehrerscheine || {}, zuordnungen: d.zuordnungen || [], jetzt,
     });

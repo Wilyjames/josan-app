@@ -20,8 +20,7 @@ setDemo(true);
 if (q.get("dark") === "1") document.documentElement.dataset.theme = "dark";
 const karte = { "tagesbericht:modul": "an", "zwilling:mein_zwilling_1205": "an", "tagesbericht:ablauf": "an", "tagesbericht:netz": "an",
   "zwilling:schritt_ende_1204": "an", "ui:mein_zwilling_premium_1205": "an", "zwilling:mein_profil_schritte_1208": "an", "zwilling:mein_fokus_1208": "an",
-  "tagesbericht:design": "an", "zwilling:katalog_verteilung_1213": "an", ...(AN ? { "zwilling:regler_1213": "an" } : {}), ...(q.get("kette") === "1" ? { "zwilling:stundenkette_1213": "an" } : {}), ...(q.get("uebung") === "1" ? { "zwilling:leitstand_voll_1213": "an" } : {}) };
-if (q.get("uebung") === "1") sessionStorage.setItem("josan_tutorial", JSON.stringify({ profil: "chefin", kapitel: "uebung", von: "echt" }));   // Q10 : l'Übungswelt du tutoriel
+  "tagesbericht:design": "an", "zwilling:katalog_verteilung_1213": "an", ...(AN ? { "zwilling:regler_1213": "an" } : {}), ...(q.get("kette") === "1" ? { "zwilling:stundenkette_1213": "an" } : {}) };
 schalterLeserSetzen(() => karte);
 _readFromFuerBank(karte);
 const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);

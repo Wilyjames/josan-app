@@ -29,6 +29,9 @@ export function messungPorten(rpc = echtesRpc) {
     // Revue Z1/HF2 (13.12) : la lecture d'un profil dont l'appelant est le Träger résolu (le serveur juge) ; sans profil : son principal.
     lesen: (profil = null) => tor("zwilling_messung_lesen", profil ? { p_profil: profil } : {}, rpc),
     gesteSetzen: (art, ref) => tor("zwilling_messung_geste_setzen", { p_art: art, p_ref: ref }, rpc),
+    /** Ligne 76 : les heures en jeu mesurées sur le plan, déposées fait par fait ; la somme, faite au serveur. */
+    stundenSetzen: (mess) => tor("zwilling_messung_stunden_setzen", { p_mess: mess }, rpc),
+    imSpiel: (profil) => tor("zwilling_messung_im_spiel", { p_profil: profil }, rpc),
   };
 }
 

@@ -1478,7 +1478,7 @@ html[data-komm-voll] #komm-maquette.teamapp,html[data-komm-voll] #komm-maquette.
 #komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anf-text{gap:3px}
 #komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anf-text b{font-size:16px;line-height:21px;font-weight:400;color:var(--wa-tx)}
 #komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anf.u .dt-anf-text b{font-weight:500}
-#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anf-text small{font-size:14px;line-height:20px;color:var(--wa-meta)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anf-text small{font-size:14px;line-height:20px;color:var(--wa-meta)}#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anf-text small[data-ton="rot"]{color:var(--st-gefahr);font-weight:600}#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anf-text small[data-ton="orange"]{color:var(--st-warn)}
 #komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anf-frist{padding:2px 10px;background:var(--km-feld);font-size:12px;font-weight:500;color:var(--wa-meta)}
 #komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anf-frist.u{background:color-mix(in srgb,var(--st-gefahr) 10%,transparent);color:color-mix(in srgb,var(--st-gefahr) 82%,var(--wa-tx))}
 #komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anf-detail{gap:10px;padding:0 12px 14px;font-size:14.2px;line-height:19px;color:var(--wa-tx)}

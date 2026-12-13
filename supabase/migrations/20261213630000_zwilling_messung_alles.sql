@@ -12,7 +12,7 @@
 --     Chaque fonction d'objectif l'appelle (le droit est revérifié à chaque étage).
 --  ③ zwilling_messung_beginn (table neuve) : le premier jour où la clé a lu une source — « Noch keine Messung seit <Datum> ».
 --  ④ zwilling_messung_geste (table neuve) : la plus petite saisie, un geste daté (« Belegung angepasst »,
---     « Wirtschaftlichkeit geprüft ») ; écrit seulement par zwilling_messung_geste_setzen, jamais effacé.
+--     « Wirtschaftlichkeit geprüft », « Notenpunkt abgelehnt ») ; écrit seulement par zwilling_messung_geste_setzen, jamais effacé.
 --  ⑤ zwilling_messung_lesen(p_profil) : LA lecture du Leitstand pour un profil dont l'appelant est le Träger (darf) ;
 --     zwilling_messung_lesen() sans argument : son profil principal (drole s'il en est Träger, sinon son premier profil
 --     de Träger). Profil → ses objectifs → pour chacun la
@@ -32,7 +32,7 @@ revoke all on table public.zwilling_messung_beginn from public, anon, authentica
 
 create table if not exists public.zwilling_messung_geste (
   id     bigint generated always as identity primary key,
-  art    text not null check (art in ('belegung_angepasst', 'wirtschaft_geprueft')),
+  art    text not null check (art in ('belegung_angepasst', 'wirtschaft_geprueft', 'notenpunkt_abgelehnt')),
   ref    text not null check (ref ~ '^[A-Za-z0-9_:.#|-]{1,200}$'),
   profil text not null check (profil ~ '^[a-z]{2,30}$'),
   von    uuid not null,
@@ -63,10 +63,14 @@ revoke all on function public.zwilling_messung_an() from public, anon;
 grant execute on function public.zwilling_messung_an() to authenticated, service_role;
 
 -- ② le droit : le profil principal de l'appelant, clé AN
+-- plpgsql (et non sql) : le corps n'est lu qu'à l'appel — la migration ne dépend à sa pose que d'elle-même (un banc qui
+-- rejoue 121300 après elle monte son monde ; revue t6, 13.12).
 create or replace function public.zwilling_messung_darf(p_profil text)
-returns boolean language sql stable security definer set search_path = '' as $$
-  select auth.uid() is not null and public.zwilling_messung_an()
+returns boolean language plpgsql stable security definer set search_path = '' as $$
+begin
+  return auth.uid() is not null and public.zwilling_messung_an()
      and coalesce(p_profil, '') <> '' and p_profil = any (public.zwilling_verteil_profile(auth.uid()));
+end;
 $$;
 revoke all on function public.zwilling_messung_darf(text) from public, anon, authenticated;
 grant execute on function public.zwilling_messung_darf(text) to service_role;
@@ -127,7 +131,8 @@ create or replace function public.zwilling_messung_ziele(p_profil text)
 returns text[] language sql immutable set search_path = '' as $$
   select case p_profil
     when 'master'           then array['diagnose']
-    when 'chefin'           then array['vorschuss']
+    when 'chefin'           then array['vorschuss', 'notenpunkte']
+    when 'einsatzleiter'    then array['notenpunkte']
     when 'lohn'             then array['au_3t', 'vorschuss']
     when 'fuhrpark'         then array['schaden']
     when 'verwaltung'       then array['unfall']
@@ -145,7 +150,10 @@ grant execute on function public.zwilling_messung_ziele(text) to service_role;
 create or replace function public.zwilling_messung_geste_setzen(p_art text, p_ref text)
 returns jsonb language plpgsql volatile security definer set search_path = '' as $$
 declare
-  v_profil text := case p_art when 'belegung_angepasst' then 'unterkunft' when 'wirtschaft_geprueft' then 'statistiker' else null end;
+  -- Notation (ligne 124) : un point refusé se décide par l'Einsatzleitung ou la Geschäftsführung (catalogue cb93cc4a05)
+  v_profil text := case p_art when 'belegung_angepasst' then 'unterkunft' when 'wirtschaft_geprueft' then 'statistiker'
+                              when 'notenpunkt_abgelehnt' then case when public.zwilling_messung_darf('einsatzleiter') then 'einsatzleiter' else 'chefin' end
+                              else null end;
   v_am timestamptz;
 begin
   if auth.uid() is null or cardinality(public.zwilling_verteil_profile(auth.uid())) = 0 then

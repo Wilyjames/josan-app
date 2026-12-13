@@ -101,6 +101,7 @@ import { QUALIS_KEY } from "../../verwaltung/repository.js";
 // Les compteurs d'AKTE vivent au carnet des documentations, pas dans une clé
 // une clé « dienste » qui n'existe pas (voir PhaseCSchirme.jsx).
 import { DOKUMENTATIONEN_KEY } from "../../dokumentation/archiv.js"; import { akteDokumenteOrdnen, AKTE_ORDNUNG, AKTE_ZEILEN_MAX, akteGekuerztText } from "../akteOrdnung.js"; // K1-AUSGABE-RUECKGABE (31.10.2026) : Dokumente nach KW / Typ
+import VorplanNeueBaustelle from "../../zwillingRegler/conceptReste/VorplanNeueBaustelle.jsx";   // Z1 ligne 90 (13.12) : pré-plan d'un nouveau chantier (clé zwilling:concept_reste_1213)
 
 /** LA PASTILLE D'UNE LIGNE DE L'AUDIT-PROBE. Trois états, trois mots, et
  *  jamais une couleur seule : « non évalué » n'est pas « ouvert », et c'est
@@ -906,6 +907,7 @@ export default function AkteAnsicht({
           kontext={{ anr: ((kasten && kasten.anrs) || [])[0] || "", baustelle: clean(kasten && kasten.title),
             projekt: (neuerAuftrag.projekt && neuerAuftrag.projekt.id) || "" }}
           lage={neuerAuftrag.lage} drole={clean(drole) || null} />{/* revue 11.11 (H-1) */}
+        <VorplanNeueBaustelle weeks={weeks} kasten={kasten} />{/* Z1 ligne 90 (13.12) : pré-plan, 4 semaines lues dans le plan — clé zwilling:concept_reste_1213 (AUS : null, aucun nœud) */}
       </section>
 
       {/* LES GESTES. Chacun dit POURQUOI quand il refuse — un bouton muet

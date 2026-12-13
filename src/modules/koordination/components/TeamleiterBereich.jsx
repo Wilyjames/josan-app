@@ -12,9 +12,9 @@
 //    · ueberwachung  — Überwachung der zugewiesenen Aufgaben (Organisation)
 // ============================================================
 import { useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import FilterSuche from "../../suche/FilterSuche.jsx";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { KoordZwillingPanel } from "../../zwillingRegler/verhalten/QmZwilling.jsx";   /* Z1 F5b (13.12) : clé zwilling:modul_verhalten_1213 (AUS : rien) */
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import ZieleZwillingPanel from "../../zwillingRegler/verhalten/ZieleZwilling.jsx";
 import { isoDay, dateLabel, berlinZeit } from "../../../lib/dates.js";
 import { clean, prozent } from "../../../lib/format.js";
 // 04.09.2026 (14 h 25/14 h 30) — la boite de la maison : le Teamleiter LIT les
@@ -1367,7 +1367,7 @@ function ZieleTab({ ko, toast, akteur = "teamleiter", mitarbeiter = [] }) {
   };
 
   return (
-    <div data-anker="ziele" className="kf-lt ko-schirm ko-ziele">
+    <div data-anker="ziele" className="kf-lt ko-schirm ko-ziele"><ZieleZwillingPanel ko={ko} />
       <section className="sec">
         <div className="sec-h"><span className="sec-n">＋</span>
           <span className="sec-t">{tt("ZIELE — TAG & WOCHE")}</span>
@@ -1840,13 +1840,13 @@ export default function TeamleiterBereich({ view, toast, akteur = "teamleiter", 
   if (ko.laedt) return <KoordSkelett />;
 
   switch (view) {
-    case "todosall":     return <AlleAufgaben ko={ko} toast={toast} akteur={akteur} startRolle={todosRolle} />;
+    case "todosall":     return <><KoordZwillingPanel view="todosall" ko={ko} welt={welt} profil={akteur} /><AlleAufgaben ko={ko} toast={toast} akteur={akteur} startRolle={todosRolle} /></>;
     case "ziele":        return <ZieleTab ko={ko} toast={toast} akteur={akteur} mitarbeiter={mitarbeiter || []} />;
-    case "ueberwachung": return <UeberwachungTab ko={ko} toast={toast} akteur={akteur}
+    case "ueberwachung": return <><KoordZwillingPanel view="ueberwachung" ko={ko} welt={welt} profil={akteur} nks={nkQ.data === undefined || nkQ.isError ? null : nkQ.data} goto={goto} istErreichbar={istErreichbar} /><UeberwachungTab ko={ko} toast={toast} akteur={akteur}
       istErreichbar={istErreichbar} welt={welt} goto={goto}
-      onAbteilung={(r) => { setTodosRolle(r); goto("todosall"); }} />;
+      onAbteilung={(r) => { setTodosRolle(r); goto("todosall"); }} /></>;
     case "koord":
-    default:             return <KoordCockpit ko={ko} kz={kz} welt={welt} istErreichbar={istErreichbar} goto={goto} toast={toast} akteur={akteur} person={person} />;
+    default:             return <><KoordZwillingPanel view="koord" ko={ko} welt={welt} profil={akteur} /><KoordCockpit ko={ko} kz={kz} welt={welt} istErreichbar={istErreichbar} goto={goto} toast={toast} akteur={akteur} person={person} /></>;
   }
 }
 

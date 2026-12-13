@@ -217,7 +217,13 @@ describe("NETZ · décision du 02.12 (000500/000510) × classement explicite (00
     };
     const sql = (lim) => `select count(*)::int n, count(*) filter (where (s ->> 'stufe')::int = 3)::int drei from (select public.netz_motor_stufe(k.aktion, e.a, e.n, null, false) s
       from (select * from banc_el order by a, n nulls first limit ${lim}) e cross join unnest(array['starten', 'schliessen', 'weitergeben', 'erinnern']) k(aktion)) x`;
-    const klein = await zaehlen(sql(20));
+    // N1 (13.12, ordre Z1) : le petit échantillon doit passer par les mêmes chemins que le grand — au moins un niveau 3 :
+    // 20261213120000 lit sa clé (zwilling:alle_sinne_1213, une fois par instruction depuis 696400) seulement au-dessus du
+    // niveau 1 ; sans niveau 3 dans les 20 premiers éléments, cette lecture unique passait pour « par élément ».
+    let klein = await zaehlen(sql(20));
+    for (const lim of [50, 100, 200, 400]) { if (klein.r.drei > 0) break; klein = await zaehlen(sql(lim)); }
+    expect(klein.r.drei).toBeGreaterThan(0);
+    expect(klein.r.n).toBeLessThan(4 * ELEMENTE.length);
     const gross = await zaehlen(sql(100000));
     expect(gross.r.n).toBe(4 * ELEMENTE.length);
     expect(gross.r.drei).toBeGreaterThan(0);

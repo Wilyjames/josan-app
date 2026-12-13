@@ -43,3 +43,8 @@ export function einstellZeilen(matrix = [], { glieder = [], soll = {}, autonomie
     .sort((a, b) => (!!b.z.glied - !!a.z.glied) || ((b.z.glied ? b.z.glied.verlust || 0 : 0) - (a.z.glied ? a.z.glied.verlust || 0 : 0)) || (a.i - b.i))
     .map((x) => x.z);
 }
+
+/** 15.14 : la réponse de zwilling_q6_titulare en carte { profil → [{ name, abwesend }] } ; illisible : null. */
+export function titulareKarte(t) {
+  return Array.isArray(t) ? new Map(t.filter((x) => x && x.profil).map((x) => [x.profil, Array.isArray(x.titulare) ? x.titulare : []])) : null;
+}

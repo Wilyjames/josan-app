@@ -41,6 +41,15 @@ export function MeinZwillingD1Hinweis({ titel, satz, fehler = false, onErneut = 
   );
 }
 
+/* Revue d'intégration 13.12 : les cartes ajoutées sous Mein Zwilling (Regler & Simulation, Verteilung, « Vom Netz gestartete
+   Schritte ») sont du kit du module (zrg-, tb-) et ne vivent que des jetons --tbd-*, posés par .tb-modul[data-design]. Dans le
+   kit .zp, sans ce cadre, elles perdaient fond, bord et bouton. Un cadre neutre (ni largeur bornée, ni marge) les leur rend. */
+const ZUSATZ_RAHMEN = Object.freeze({ maxWidth: "none", marginInline: 0, paddingInline: 0 });
+function ZusatzRahmen({ children }) {
+  const da = Array.isArray(children) ? children.some(Boolean) : !!children;
+  return da ? <div className="tb-modul" data-design="ja" data-anker="mein-zwilling.zusatz" style={ZUSATZ_RAHMEN}>{children}</div> : null;
+}
+
 export default function MeinZwillingD1({ daten, heute, titel, satz, leerText, meldung = null, laeuft = false, melden, quittieren, signalText = (t) => t, zusatz = null, extra = null }) {
   const funktionen = liste(daten.funktionen), schritte = liste(daten.schritte), auftraege = liste(daten.auftraege), signale = liste(daten.signale);
   const v = daten.vertretung || {};
@@ -51,7 +60,7 @@ export default function MeinZwillingD1({ daten, heute, titel, satz, leerText, me
     return (
       <Zp anker="mein-zwilling" data-leer="ja">
         <ZpKarte><Kopf titel={titel} satz={satz} /><ZpLeer neutral titel={tt("Heute nichts für dich")} text={tt(leerText)} anker="mein-zwilling.leer" /></ZpKarte>
-        {zusatz}{extra}
+        <ZusatzRahmen>{zusatz}{extra}</ZusatzRahmen>
       </Zp>
     );
   }
@@ -93,9 +102,9 @@ export default function MeinZwillingD1({ daten, heute, titel, satz, leerText, me
                 const quittiert = !!(a.empfang && a.empfang.art);
                 return (
                   <ZpZeile key={a.id} data-auftrag={a.id} titel={a.titel || tt("Auftrag")}
-                    meta={`${a.funktion}${a.als === "vertretung" ? ` · ${tt("in Vertretung")}` : ""}${a.frist ? ` · ${tt("Frist")} ${datumDe(a.frist)}` : ""}`}
+                    meta={`${a.funktion}${a.als === "vertretung" ? ` · ${tt("in Vertretung")}` : ""}${a.ueber_funktion ? ` · ${tt("über deine Funktion")}` : ""}${a.frist ? ` · ${tt("Frist")} ${datumDe(a.frist)}` : ""}`}
                     rechts={quittiert ? <ZpStatus stand="ok">{a.empfang.von_mir ? tt("Von dir übernommen") : tt("Übernommen")}</ZpStatus>
-                      : <ZpAktion art="sek" disabled={laeuft} data-geste="uebernehmen" onClick={() => quittieren(a)}>{tt("Übernehmen")}</ZpAktion>} />
+                      : a.nur_traeger ? <ZpStatus stand="info">{tt("Übernehmen nur durch Träger der Funktion")}</ZpStatus> : <ZpAktion art="sek" disabled={laeuft} data-geste="uebernehmen" onClick={() => quittieren(a)}>{tt("Übernehmen")}</ZpAktion>} />
                 );
               })}
             </ZpListe>
@@ -124,7 +133,7 @@ export default function MeinZwillingD1({ daten, heute, titel, satz, leerText, me
         </ZpAbschnitt>
         {ruhig.length ? <ZpFuss><ZpStatus stand="ok">{tt("Ruhig")}</ZpStatus> {ruhig.join(" · ")}: {tt("nichts für deine Funktionen.")}</ZpFuss> : null}
       </ZpKarte>
-      {zusatz}{extra}
+      <ZusatzRahmen>{zusatz}{extra}</ZusatzRahmen>
     </Zp>
   );
 }

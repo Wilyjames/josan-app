@@ -84,7 +84,7 @@ describe("① AUS = hier", () => {
         ' import BestaetigungRisikoPanel, { RisikoChip } from "../../zwillingRegler/verhalten/BestaetigungRisiko.jsx"; import { useBestaetigungRisiko } from "../../zwillingRegler/verhalten/useBestaetigungRisiko.js"; import { risikoReihe } from "../../zwillingRegler/verhalten/bestaetigungRisiko.js";',
         " const zRisiko = useBestaetigungRisiko({ week, zeilen: ub.zeilen, waState });",
         "<BestaetigungRisikoPanel bild={zRisiko} week={week} />",
-        "risikoReihe(zRisiko, ub.zeilen).map(",
+        "risikoReihe(zRisiko, ub.zeilen)).map(",   // l. 85 (13.12) : enveloppé par ubNachStunden (tri par heures en jeu, AUS = la même liste)
         "<RisikoChip bild={zRisiko} zeile={z} />",
       ],
       "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx": [
@@ -198,7 +198,7 @@ describe("④ Zeitbefund : les écarts seuls, la Freigabe proposée", () => {
     expect(a.abweichungen.map((x) => x.z)).toEqual([weit, abw]);
     expect(a.abweichungen[1].gruende).toEqual(["genehmigte Abwesenheit an diesem Tag"]);
     expect(a.ohneBeleg).toEqual([leer]);
-    const html = r(h(ZeitbefundAbgleichPanel, { an: true, zeilen: [ok, weit, abw], darf: true, onFreigeben: () => {} }));
+    const html = r(h(ZeitbefundAbgleichPanel, { an: true, zeilen: [ok, weit, abw], darf: true, onFreigeben: () => {}, checkins: null, ln: null }));   // F5b : sans check-in ni LN donnés (sinon le panneau les lit)
     expect(html).toContain("2 Abweichungen zu klären");
     expect(html).toMatch(/<b>1<\/b><span>zur Freigabe bereit<\/span>/);
     expect(html).toContain("1 Ist-Zeit freigeben");
@@ -230,6 +230,6 @@ describe("⑤ le registre et la phrase", () => {
       expect(bandStand({ profil: "chefin", view: v, faelle: [], verhaltenAn: true }).geplant, v).toBe(false);
       expect(bandStand({ profil: "chefin", view: v, faelle: [], verhaltenAn: false }).geplant, v).toBe(true);
     }
-    for (const v of ["material", "fuel", "unterkunft", "fzliste", "projekte"]) expect(satzStand(v, { an: true }), v).toBe("geplant");
+    for (const v of ["abwesenheiten"]) { expect(satzStand(v, { an: false }), v).toBe("geplant"); expect(satzStand(v, { an: true }), v).toBe("fait"); }   // ligne 202 ④ (13.12) : urlaub_wirkung monté devant l'écran (App.jsx l.5839, couche Z1L202), AbwesenheitenView intouché — avant : « geplant » (F5b, garde de paie)
   });
 });

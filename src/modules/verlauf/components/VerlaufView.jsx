@@ -16,7 +16,7 @@
 //  Lecture SEULE — un journal ne se corrige pas.
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { VerlaufZwillingPanel } from "../../zwillingRegler/verhalten/GedaechtnisZwilling.jsx";   /* Z1 F5b (13.12) : nachspielen, belegen, rückgängig — clé zwilling:modul_verhalten_1213 (AUS : rien) */
 import KwWahl from "./KwWahl.jsx";   // MOBIL-B · P2-8
 import { tt } from "../../../i18n.js";
 import { verlaufListe, verlaufArchiv, gedeckteTage } from "../../../lib/verlauf.js"; import { gehaltMaskieren, lohnsatzMaskeAn } from "../lohnMaske.js"; import { archivStandNur, verlaufAkteur, verlaufListeGezielt } from "../../../lib/verlauf.js";   // OPT-02 : le COMPTE de l'archive sans lire l'archive — en SECOND import, pour laisser mot pour mot la citation de n192-die-woche-nannte-ihre-tage-nicht.test.js
@@ -408,7 +408,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
   if (laedt) return <VerlaufSkelett />;
 
   return (
-    <div className="kf-lt vlf" data-anker="verlauf">
+    <div className="kf-lt vlf" data-anker="verlauf"><VerlaufZwillingPanel eintraege={quelle} nachspielen={setQ} />
       <section className="sec" data-anker="verlauf.liste">
         <div className="sec-h">
           <span className="sec-n">{secIkone("🧾")}</span>

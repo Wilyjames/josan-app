@@ -31,8 +31,7 @@ const LEITUNG = new Set(["chefin", "master"]);
 
 async function porten(rpc) {
   const { reglerPorten, refusText } = await import("../zwillingRegler/etape7/stand.js");
-  const { uebungsPorten } = await import("../zwillingRegler/leitstand/uebung.js");   // Q10 : Übungswelt du tutoriel = Übung, jamais annehmbar
-  return { p: uebungsPorten(reglerPorten(rpc || undefined)), refusText };
+  return { p: reglerPorten(rpc || undefined), refusText };
 }
 
 async function echtesRpc(name, args) {

@@ -85,6 +85,21 @@ describe("② AN : chaque objectif a sa source", () => {
     expect(zielVon(res, "schalter_fiche").stand).toBe("erreicht");
     expect(zielVon(res, "schalter_fiche").grund).toMatch(/Schalter-Verzeichnis/);
   });
+  it("ligne 50 Admin : la condition System dans sa propre unité — Planzeilen et Belege, jamais en heures ; vide : « Noch keine Messung », jamais « erreicht »", async () => {
+    const res = await mit("master");
+    const dq = zielVon(res, "datenqualitaet"), lx = zielVon(res, "lexoffice");
+    expect([dq.stand, dq.spaet, lx.stand, lx.spaet]).toEqual(["abweichung", 1, "abweichung", 1]);
+    expect(dq.grund).toMatch(/Einheit: Planzeilen mit Namen ohne Personen-ID/);
+    expect(lx.grund).toMatch(/Einheit: Belege/);
+    expect([dq.stunden, lx.stunden]).toEqual([null, null]);
+    const leer = await mit("master", { ...MESSUNG, quellen: { ...MESSUNG.quellen, lexoffice: { basis: 0, faelle: [], seit: "2026-12-01" } } });
+    expect(zielVon(leer, "lexoffice").stand).toBe("nicht_gemessen");
+    expect(zielVon(leer, "lexoffice").grund).toMatch(/^Noch keine Messung seit 01\.12\.2026/);
+    await lade({});
+    const { profilZieleVoll } = await import("../../leitstand/ziele.js");
+    const aus = profilZieleVoll("master", KOMPASS, { heute: HEUTE });
+    expect(aus ? aus.ziele.map((z) => z.id) : []).not.toContain("lexoffice");
+  });
   it("268 Lohn : AU 1 cas + faits d'absence 28 jours ; 241 Vorschuss : 1 cas en retard (2 Werktage)", async () => {
     const res = await mit("lohn");
     const au = zielVon(res, "au_3t");
@@ -138,6 +153,36 @@ describe("② AN : chaque objectif a sa source", () => {
     const z = zielVon(await mit("statistiker"), "wirtschaft");
     expect([z.stand, z.spaet, z.imTakt, z.unbekannt]).toEqual(["abweichung", 1, 1, 1]);
     expect(z.gesten.map((g) => g.knopf)).toEqual(["Wirtschaftlichkeit geprüft", "Wirtschaftlichkeit geprüft"]);
+  });
+  it("124 Notation, une seule source : la mesure compte (un en retard, un im Takt) et mène à la Notation ; elle ne propose ni ne pose", async () => {
+    const z = zielVon(await mit("einsatzleiter"), "notenpunkte");
+    expect([z.stand, z.spaet, z.imTakt]).toEqual(["abweichung", 1, 1]);
+    expect(z.gesten.map((g) => [g.knopf, g.view])).toEqual([["In der Notation entscheiden", "notation"], ["In der Notation entscheiden", "notation"]]);
+    expect(J(z)).not.toMatch(/vorschlag|delta|Annehmen|Ablehnen/);
+    await lade({ [LS]: "an", [KEY]: "an" });
+    const { ProfilZieleVollAnsicht } = await import("../../leitstand/ProfilZieleVoll.jsx");
+    const { profilZieleVoll } = await import("../../leitstand/ziele.js");
+    const rr = profilZieleVoll("einsatzleiter", KOMPASS, { heute: HEUTE, messung: MESSUNG });
+    const html = r(h(ProfilZieleVollAnsicht, { drole: "einsatzleiter", r: rr, onGehZu: () => {} }));
+    expect(html).toContain("In der Notation entscheiden");
+    expect(html).toContain('data-view="notation"');
+    expect(html).not.toMatch(/Annehmen|Ablehnen/);
+    expect(r(h(ProfilZieleVollAnsicht, { drole: "einsatzleiter", r: rr }))).not.toContain("In der Notation entscheiden");   // sans navigation : le texte seul
+    expect(zielVon(await mit("chefin"), "notenpunkte").stand).toBe("abweichung");
+  });
+  it("124 : plus aucune porte qui pose un point depuis la mesure ; le lien appelle la navigation, aucun RPC", async () => {
+    await lade({ [KEY]: "an" });
+    const { messungPorten } = await import("../laden.js");
+    expect(messungPorten(async () => ({})).punktBuchen).toBeUndefined();
+    vi.doMock("react", async (orig) => { const R = await orig(); return { ...R, default: R, useState: (v) => [v, () => {}] }; });
+    const { default: MessungGesten } = await import("../MessungGesten.jsx");
+    vi.doUnmock("react");
+    const aufrufe = [];
+    const el = MessungGesten({ gesten: [{ art: "notation", ref: "tb:a1", text: "x", knopf: "In der Notation entscheiden", view: "notation" }],
+      onGehZu: (z) => aufrufe.push(z), porten: { gesteSetzen: async () => { aufrufe.push("rpc"); } } });
+    const finde = (n) => (n && n.props && n.props["data-geste"] === "messung-gehe-zu" ? n : [].concat(n && n.props ? n.props.children : []).flat(9).map(finde).find(Boolean));
+    finde(el).props.onClick();
+    expect(aufrufe).toEqual([{ view: "notation", anker: null }]);
   });
   it("source non lue → « nicht gemessen » ; jamais « erreicht » sans mesure ; « Alles erledigt » jamais faux", async () => {
     const res = await mit("material", { quellen: {}, lokal: {}, gelesen: false });
