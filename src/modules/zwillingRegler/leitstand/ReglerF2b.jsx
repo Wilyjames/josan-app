@@ -18,7 +18,7 @@ import { GLIEDER } from "../stundenKette.js";
 import { fristGefunden } from "./fristenWirken.js";
 import { anteileAusHistorie, sollJeGliederVoll, ketteVoll } from "./kette.js";
 import { useLeitstandDaten, leitstandPorten, refusText } from "./laden.js";
-import { SIM_ARTEN, SIM_ARTEN_Q6, EINSTELLUNG_ELEMENTE, SERVER_ART, serverEingaben, simulierenGemeinsam, vorschauZeilen, vergleichen } from "./simulator.js";
+import { SIM_ARTEN, SIM_ARTEN_Q6, EINSTELLUNG_ELEMENTE, SERVER_ART, serverEingaben, simulierenGemeinsam, vorschauZeilen, vergleichen, UEBUNG_SATZ } from "./simulator.js"; import { simModus, alsUebung } from "./uebungswelt.js";
 import { FRISTEN_KATALOG } from "./fristenWirken.js";
 import { zeitraumFenster } from "./ausnahmen.js";
 import { lernenMonat, querwirkung } from "./lernen.js";
@@ -303,8 +303,9 @@ export function VergleichVoll({ daten, P, lesen = null, extra = null }) {
     })();
     return () => { lebt = false; };
   }, [zusatz]);
-  const ctx = useMemo(() => ({ week: naechste, weeks: naechste ? [naechste] : [], machbarkeit: zusatz && zusatz.sd ? { sd: zusatz.sd } : null, verlauf: zusatz ? zusatz.verlauf : null, jetzt: new Date().toISOString() }), [naechste, zusatz]);
-  const rechnen = async (w) => {
+  const ctx = useMemo(() => ({ ...(simModus() ? { modus: simModus() } : {}), week: naechste, weeks: naechste ? [naechste] : [], machbarkeit: zusatz && zusatz.sd ? { sd: zusatz.sd } : null, verlauf: zusatz ? zusatz.verlauf : null, jetzt: new Date().toISOString() }), [naechste, zusatz]);
+  const rechnen = async (w) => alsUebung(await rechnenRoh(w));   // Q10 : Übungswelt du tutoriel → Übung (simulator.js#mitModus) ; AUS : inchangé
+  const rechnenRoh = async (w) => {
     if (w.art === "gespeichert") { const s = gespeichert.find((x) => x.id === w.id); return s ? vorschauZeilen(s.art, s.ergebnis) : null; }
     if (w.art === "vertretung") return vorschauZeilen("vertretung", await P.vorschau("vertretung", { abwesend: w.abwesend || [], vertretung: {} }));
     if (w.art === "einstellung") return simulierenGemeinsam("einstellung", { element: w.element, wert: w.wert }, { ...ctx, hebelRejeu: (P && P.hebelRejeu ? P : leitstandPorten()).hebelRejeu }, null);
@@ -341,7 +342,7 @@ export function VergleichVoll({ daten, P, lesen = null, extra = null }) {
         </div>
         <ZpKarte held anker="zwilling.regler.vergleich.ergebnis">
           <ZpKopf marke={tt("Simulator · auf dem Zwilling")} titel={tt("Ergebnis nebeneinander")} klein
-            satz={tt("Durchspielen ändert nichts. Der Server prüft die Zahlen und nennt die betroffenen Profile.")} />
+            satz={tt(simModus() ? UEBUNG_SATZ : "Durchspielen ändert nichts. Der Server prüft die Zahlen und nennt die betroffenen Profile.")} />
           <ZpErst ueber="Jetzt" titel={grund ? tt(grund) : erg ? tt("Durchgespielt — A und B nebeneinander") : tt("Beide Szenarien durchspielen")}
             knopf={<ZpAktion data-geste="vergleich-rechnen" disabled={laeuft || !!grund} title={grund && !laeuft ? tt(grund) : undefined} onClick={beide}>{laeuft ? tt("Läuft …") : erg ? tt("Erneut durchspielen") : tt("Beide durchspielen")}</ZpAktion>} />
           {meldung ? <ZpMeldung fehler={!!meldung.fehler}>{tt(meldung.text)}</ZpMeldung> : null}
