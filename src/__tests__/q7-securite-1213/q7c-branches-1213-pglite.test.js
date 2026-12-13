@@ -23,7 +23,7 @@ import { MIG, objekteDerMigration, inverseDerMigration, funktionUrteil, tabelleU
 const FIX = ["20261213650200_q7c_messung_haerten.sql", "20261213720000_q7c_search_path_hf2_hf5.sql", "20261213720100_q7d_fakt_stunden_verlauf.sql",
   "20261213720200_q7d_messung_stand_verbandbuch.sql", "20261213720300_q7e_vorhersage_garde_search_path.sql",
   "20261213720400_q7f_waechter_schutz_search_path.sql"];
-const ZWEIGE = fs.readdirSync(MIG).filter((f) => /^20261213(6[2346789]|7[01])\d{4}_.*\.sql$/.test(f)).sort();
+const ZWEIGE = fs.readdirSync(MIG).filter((f) => /^20261213(6[2346789]|7[013])\d{4}_.*\.sql$/.test(f)).sort();
 const LISTE = [...ZWEIGE, ...FIX];
 const MESURE = ZWEIGE.some((f) => f.startsWith("20261213630300_"));
 const HF = ["glocke_empfaenger(text)", "eigene_meldungs_kanaele()", "konten_hotfix_akte_von(uuid)", "konten_hotfix_garde()",
@@ -267,6 +267,23 @@ describe("Q7k — F2b 700000 (le geste des greffes) et MESURE 631500 (étapes du
       }
       for (const w of ["ma1", "ma2", "leer"]) expect((await versuch(db, w, `select 1 from public.zwilling_messung_ln_stufen(current_date, current_date) r`)).code).toBe("42501");
     }
+  });
+});
+
+describe("Q7l — une fonction re-posée garde les lignes posées avant elle (corps de départ périmé)", () => {
+  // Trois cas réels du 13.12 : HF3 640700 repartait de 090000 et perdait le PT409 de t7 627100 ; N1 696000 re-posait la
+  // garde T16 sous sa propre clé ; t3 730000 repartait de 110500 et perdait le démarrage d'Ablauf de N3 661000.
+  // Une ligne n'est exigée que si la migration qui l'a posée est dans l'arbre ; le corps jugé est celui du catalogue final.
+  const ERHALTEN = [
+    { fn: "zwilling_szenario_annehmen(uuid)", marke: "PT409", von: "20261213627100_" },
+    { fn: "zwilling_ereignis_melden(text,text,text,text,date)", marke: "n3_ereignis_start(v_id)", von: "20261213661000_" },
+    { fn: "netz_verteilung_an()", marke: "netz:verteilung_1204", von: "20261204200500_" },
+  ];
+  it.each(ERHALTEN)("$fn garde « $marke » (posée par $von)", async ({ fn, marke, von }) => {
+    if (!fs.readdirSync(MIG).some((f) => f.startsWith(von))) return;
+    const r = (await db.query(`select pg_get_functiondef(to_regprocedure($1)) d`, [`public.${fn}`])).rows[0];
+    expect(r?.d, `${fn} absente`).toBeTruthy();
+    expect(r.d.includes(marke), `${fn} : « ${marke} » perdue`).toBe(true);
   });
 });
 
