@@ -28,6 +28,7 @@ import { bestandNiedrigNotifikationen, BESTAND_NIEDRIG_PRAEFIX } from "../module
 import { fuhrparkRepository } from "../modules/fuhrpark/repository.js";
 import { fahrzeugBedarf, bedarfWochen } from "../modules/fuhrpark/planBedarf.js";
 import { rechnungOffenListe } from "../modules/todo/logic.js";
+import { mitVerbrauch } from "../modules/projekte/lvVerbrauch1213.js"; import { N3_SCHALTER, n3An } from "../lib/business1213.js";   // Z1 N3 (13.12)
 
 export const C2_LEER = Object.freeze({});
 
@@ -86,7 +87,7 @@ export function useC2Quellen({ drole = null, week = null, data = null } = {}) {
     if (ab.tausch) w.tauschOffen = tauschOffenQuelle(tauschD === undefined ? undefined : tauschD && tauschD.antraege);
     if (an.lv_alarm && lvDarf) {
       if (lvD === undefined || lvD === null) w.lvAlarm = lvD;
-      else { const tr = trackerAn(); w.lvAlarm = lvAlarmQuelle((tr ? lvAlarmeTracker : lvAlarme)(lvD.projekte, { reg: lvD.reg, zuordnung: lvD.zuordnung, nachtraege: lvD.nachtraege, trackerAn: tr, heute: tag }).meldungen); }
+      else { const tr = trackerAn(); const basis = (tr ? lvAlarmeTracker : lvAlarme)(lvD.projekte, { reg: lvD.reg, zuordnung: lvD.zuordnung, nachtraege: lvD.nachtraege, trackerAn: tr, heute: tag }); w.lvAlarm = lvAlarmQuelle((n3An(N3_SCHALTER.lvVerbrauch) ? mitVerbrauch(basis, lvD.projekte, { nachtraege: lvD.nachtraege }) : basis).meldungen); }   // Z1 N3 HAUT 2 : + la consommation (AUS : hier)
     }
     if (an.bestand_niedrig) {
       w.bestandNiedrig = matD === undefined || matD === null || !Array.isArray(matD.inventar) ? (matD === undefined ? undefined : null)
