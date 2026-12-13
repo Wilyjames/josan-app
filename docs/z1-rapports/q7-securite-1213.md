@@ -378,3 +378,14 @@ Arbre de travail = ma branche + F5b @09a4071913 + MESURE @a21579992c + N1, N3 @8
 | N1 696000 / 696100 | pas encore poussées ; le banc les prendra d'office. |
 
 **Banc Q7e** (dans q7c) : sur l'arbre avec F5b, la garde tourne bien avec un search_path vide. Une semaine figée de `state:zwilling-vorhersage` reste refusée à la réécriture (42501) ; une semaine nouvelle passe. Le banc de F5b repasse avec 720300 (8 tests verts, UTC et Berlin) ; son `vertretung-pglite` est rouge seulement parce que la liste de F5b ne nomme pas mon fichier, et la fusion réunira les listes.
+
+## Q7e (suite) — MESURE 631400 (ligne 50)
+
+MESURE @7e5ba5650b, `20261213631400_zwilling_messung_system_daten` :
+- `zwilling_messung_q_datenqualitaet` et `zwilling_messung_q_lexoffice` : SECURITY DEFINER, search_path vide, service_role seulement. Garde « Nur für den Administrator » (Träger master).
+  - datenqualitaet compte, par semaine ISO, les lignes de plan nommées sans identité de personne. Aucun nom ne sort.
+  - lexoffice compte les Belege en panne. Ni montant, ni numéro, ni fichier ; les identifiants sortent hachés (md5).
+- `zwilling_messung_ziele` est redéfinie depuis 630000 et reste réservée au service_role.
+- Rien sur la paie ni la santé ; aucune de mes fonctions n'est redéfinie. **Aucune correction.**
+- Banc q7c et q7d sur l'arbre avec toutes les branches (MESURE à jour) : 18/18 en UTC et en Berlin.
+- **FUSION** : la fermeture prévue de la date d'Arbeitsunfall pour « schaden » dans `zwilling_messung_stand` existe déjà, c'est **20261213720200** (sha 4d845bebdd). 631100 est déjà dans la liste SANTE_MOTIVEE de q7c. Une seconde migration 65021x ferait doublon.
