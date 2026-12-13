@@ -30,7 +30,7 @@ if (CAPTURES) fs.mkdirSync(CAPTURES, { recursive: true });
 // app_speicher_statistik lit storage.objects, absent de PGlite. Les hôtes coupés : géocodage (nominatim, photon).
 const DOUBLE = [/papierkorb\?select=.*->/, /rpc\/app_speicher_statistik/, /Failed to load resource: net::ERR_FAILED/, /status of 400 \(Bad Request\)$/];
 // Exception NOMMÉE de la règle « pas de champ natif » : AbwesenheitenView.jsx est intouchable (règles de la propriétaire),
-// son filtre de mois reste un type="month" nu — signalé au rapport n2, tenu aussi par n2-keine-nativen-felder.
+// son filtre de mois reste un type="month" nu — signalé au rapport n2, tenu aussi par keine-nativen-felder.
 const NAMENTLICH = [/^natif: month:abwesenheiten$/];
 const FALSCH_LEER = /Alles erledigt|Alles im grünen Bereich|Nichts offen|\b0 offen\b|0 Artikel|0 Projektierungen/;
 const EHRLICH = /nicht gelesen|nicht geladen|Lesefehler|Keine Verbindung|nicht erreichbar|konnte nicht|nicht gemessen/i;
