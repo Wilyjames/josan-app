@@ -416,3 +416,12 @@ HF3 6407xx (`zwilling_szenario_uebernehmen`) et N1 696000/696100 ne sont pas enc
   - q7c sur l'arbre avec N1 @00c0578776 et toutes les branches : 13/13 en UTC et en Berlin ;
   - banc de N1 `n1-netz-traeger-verteilung-pglite` avec mes migrations 650 et 720 : 5/5 en UTC et en Berlin.
 - **Aucune correction.** 696100 (`notifications_waechter_schutz`) est annoncée et pas encore poussée.
+
+## Q7h — contre-audit de la fusion (z1/zwilling-fusion-1213 @ 2c33c64399)
+
+- **SANTE_MOTIVEE** déplacée dans `_q7-migaudit.js` (export, `Object.freeze`), **mot pour mot** : les cinq mêmes entrées et motifs, vérifiés au diff. Elle est importée par Q7c et par Q7b ①.
+  - Q7b n'exempte ainsi que les fichiers dont la version gardée est présente dans la fusion (650200 et 720200 y sont), et ces gardes sont **exécutées** par Q7c ③.
+  - Aucune autre exception : la garde de santé est motivée, jamais contournée.
+- **Q7b KEYS + `zwilling:messung_alles_1213`** : justifié. Sans la clé, `zwilling_messung_stunden_setzen` répondait 55000 avant d'atteindre la garde de l'appelant ; avec elle, la matrice juge la vraie garde (42501 pour MA1, MA2 et le compte sans profil). La matrice devient plus stricte, pas plus faible.
+- Les écarts restants avec ma branche (le bloc Q7e et 720300 absents de la fusion) viennent de ce que la fusion a versé ma tête 4d845bebdd, qui précède d8955bca36. **720300 reste à verser** (garde de F5b en search_path vide, avec son test Q7e).
+- **Banc** : les dix fichiers `q7-securite-1213/*pglite` à 2c33c64399, 83/83 en UTC et en Berlin. **Verdict : conforme.**
