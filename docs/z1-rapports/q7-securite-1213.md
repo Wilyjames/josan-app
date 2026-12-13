@@ -594,3 +594,15 @@ Méthode : chaque fonction redéfinie est comparée par script à sa **dernière
   - q7c vérifie que la contrainte finale garde chaque sorte ajoutée dans la journée. Sur l'arbre fusionné, il signale exactement `plan`.
   - La clé `zwilling:q3_konzept_1213` est allumée dans la matrice, pour qu'un Mitarbeiter soit refusé par le droit, pas par la clé.
 - **Arbre fusionné** (toutes les branches + 730300, 730400, 730600, 730700, 730800, N1 @206b83a428) : q7c 17/19 en UTC et en Berlin. Deux rouges attendus : `zwilling_echtzeit_melden` (HF1 730500, search_path) et la sorte `plan` (HF3, correction tranchée). Ma branche : q7c 19/19.
+
+## Q7p — t2 20261213731200 `q2_frist_rejeu` (@cb5d0b97f0)
+
+- `zwilling_frist_rejeu` : SECURITY DEFINER, search_path vide, authenticated.
+  - `zwilling_regler_garde` passe **avant** la clé `zwilling:q2_konzept_1213` : un Mitarbeiter reçoit 42501, pas 55000.
+  - Liste blanche des triples art / élément / unité ; valeurs entières, bornées à 365 jours ou 8760 heures.
+- `zwilling_frist_rejeu_zaehlen` : aucun droit client, lecture seule.
+  - Lit `zwilling_fakten` (faits `geschuetzt` exclus) et `nachtrag_verlauf`.
+  - Rend seulement `anzahl`, `spaet` et `quote` : aucun nom, id ni montant.
+- Remarque (non bloquante) : « entscheidung_2t » compte aussi les faits `lohn_abrechnung_ungesehen` dans un total sur 28 jours, sans personne ni montant. C'est acceptable, et noté pour que le choix soit visible.
+- Inverse : drop des deux fonctions neuves. Client : lignes modifiées seulement.
+- q7c sur l'arbre fusionné avec 731200 : aucun rouge neuf, toujours 17/19 en UTC et en Berlin (HF1 search_path ; sorte `plan`). **Conforme.**
