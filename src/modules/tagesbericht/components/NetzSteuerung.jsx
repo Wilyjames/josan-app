@@ -305,7 +305,6 @@ export default function NetzSteuerung({ modelle = [], funktionen = [], repo = SR
       {offen ? (
         <div id={listeId}>
           <p className="tb-hinweis">{tt("Jede Änderung braucht einen Grund, wird zuerst mit den letzten vier Wochen simuliert und erst dann übernommen. Jede Version lässt sich zurücksetzen.")}</p>
-          {verlauf && !gesperrt ? <VerlaufAbdeckung verlauf={verlauf} /> : null}{/* Z1 V394 (13.12) : clé zwilling:verlauf_ehrlich_1213 (AUS : null) */}
           <div aria-live="polite" aria-atomic="true">
             {meldung ? <p className={meldung.fehler ? "tb-fehler" : "tb-hinweis"}>{meldung.text}</p> : null}
           </div>
@@ -359,6 +358,7 @@ export default function NetzSteuerung({ modelle = [], funktionen = [], repo = SR
               </div>
             </>
           ) : null}
+          {verlauf && !gesperrt ? <VerlaufAbdeckung verlauf={verlauf} /> : null}{/* Z1 V394 (13.12) : clé zwilling:verlauf_ehrlich_1213 (AUS : null) — dernier enfant (r3 P2) */}
         </div>
       ) : null}
     </div>
