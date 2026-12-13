@@ -151,7 +151,8 @@ describe("② « Was wäre wenn <Baustelle> stoppt » : le simulateur commun", (
     const e2 = await szenarioNachrechnen(e, { rpc });
     const t2 = e2.antwort.zeilen.map((z) => z.text);
     expect(t2.some((x) => /wird gerechnet/.test(x))).toBe(false);
-    expect(t2.at(-1)).toBe("Betroffene Profile: LN-Management (60 Punkte), Einsatzleitung (40 Punkte), Projektmanager (30 Punkte), Unterkunft (20 Punkte) — Punkte des Katalogs, die ein Stopp berührt");
+    expect(t2.at(-1)).toBe("Betroffene Profile (Punkte des Katalogs): LN-Management 60 · Einsatzleitung 40 · Projektmanager 30 · Unterkunft 20");
+    expect(e.antwort.kopf).toMatch(/^Stopp Gleis Beispiel: [\d,]+ Std\. der Kette der Stunde fallen in den nächsten vier Wochen weg \(bis 12\.01\.\), alle schon geplant\.$/);
     const g = formulieren(e2, "de").gesten.find((x) => x.art === "auftrag");
     expect(g.text).toBe("Als Szenario speichern");
     // le geste ne fait rien ; au « Ja » : speichern en Übung, même pour la Geschäftsführung ; retour : verwerfen

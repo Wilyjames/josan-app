@@ -228,7 +228,6 @@ export function baustelleSzenario(baustelle, welt) {
   const p = e.plan;
   const leer = p.beauftragt <= 0;
   const zeilen = leer ? [] : [
-    { text: `Beauftragt: ${std(p.beauftragt)} fallen weg (bis ${ddmm(e.bis)})`, ziel: { view: "plan" } },
     { text: `Geplant: ${std(p.geplant)} in ${eins(p.schichten, "Schicht", "Schichten")} werden frei · ${eins(p.personen, "Person wird", "Personen werden")} für andere Baustellen planbar`, ziel: { view: "plan" } },
     { text: e.lv.length ? `LV: ${eins(e.lv.length, "Auftragsnummer", "Auftragsnummern")} betroffen — ${e.lv.slice(0, 3).map((x) => `${x.anr} (${std(x.stunden)})`).join(", ")}${e.lv.length > 3 ? " …" : ""}`
       : "LV: keine Auftragsnummer im Plan dieser Baustelle", ziel: { view: "projekte" } },
@@ -242,7 +241,7 @@ export function baustelleSzenario(baustelle, welt) {
   return {
     art: "wissen", domain: SZENARIO_DOMAIN, titel: "Wochenplan", quelle: "Wochenplan · Kette der Stunde · zwilling_szenario_vorschau", gemessen: true,
     kopf: leer ? `${titel}: in den nächsten vier Wochen ist auf ${baustelle} keine Stunde im Plan.`
-      : `${titel}: ${std(p.beauftragt)} der Kette der Stunde fallen in den nächsten vier Wochen weg, ${std(p.geplant)} davon schon geplant.`,
+      : `${titel}: ${std(p.beauftragt)} der Kette der Stunde fallen in den nächsten vier Wochen weg (bis ${ddmm(e.bis)}), ${p.geplant >= p.beauftragt ? "alle schon geplant" : `${std(p.geplant)} davon schon geplant`}.`,
     zeilen, ziel: { view: "plan" },
     grenze: "Nur eine Rechnung: nichts wird geändert. Gespeichert wird ein Baustellen-Stopp nur als Übung — entschieden wird im Plan.",
     ...(leer ? {} : { szenario: { art: "baustelle_stopp", eingaben: e, titel, baustelle, rechnen: true } }),
@@ -352,7 +351,7 @@ function baustelleMitVorschau(e, a, s, ohneRechnen, vorschau) {
   const profile = Object.keys(je).filter((p) => anzahl(je[p]) > 0).sort((x, y) => anzahl(je[y]) - anzahl(je[x]) || (x < y ? -1 : 1));
   const zeilen = [...ohneRechnen];
   zeilen.push(profile.length
-    ? { text: `Betroffene Profile: ${profile.slice(0, 4).map((p) => `${label(p)} (${anzahl(je[p])} ${anzahl(je[p]) === 1 ? "Punkt" : "Punkte"})`).join(", ")}${profile.length > 4 ? ` und ${profile.length - 4} weitere` : ""} — Punkte des Katalogs, die ein Stopp berührt`, ziel: { view: "lage" } }
+    ? { text: `Betroffene Profile (Punkte des Katalogs): ${profile.slice(0, 4).map((p) => `${label(p)} ${anzahl(je[p])}`).join(" · ")}${profile.length > 4 ? ` · +${profile.length - 4} weitere` : ""}`, ziel: { view: "lage" } }
     : { text: "Betroffene Profile: kein Punkt des Katalogs wird berührt", ziel: { view: "lage" } });
   const geste = { auftrag: "szenario-speichern", label: "Als Szenario speichern", lesart: { roh: `Szenario: ${s.titel}` }, ansicht: "lage",
     szenario: { titel: s.titel, art: s.art, eingaben: s.eingaben } };
