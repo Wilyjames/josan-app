@@ -75,6 +75,7 @@ export const SCHICHTEN = Object.freeze([
   { wer: "F5B", doc: "F5B-APP-PATCH.md", de: "de F5B", feld: "f5b", extrait: true },   // Z1 F5b (13.12) : l.79 (import ZwVh) et les écrans hôtes — clé zwilling:modul_verhalten_1213, après N2ECRANS
   { wer: "Q10A11Y", doc: "Q10A11Y-APP-PATCH.md", de: "de Q10A11Y", feld: "q10a11y", extrait: true },   // Z1 lot Q10 (13.12) : 8 lignes, aria-label sur 9 boutons à icône seule — l.15349, 15385, 15898, 21441, 21444, 21445, 21459, 21768 ; après N2ECRANS (lignes disjointes ; 22520 lignes gardées)
   { wer: "Z1L202", doc: "Z1L202-APP-PATCH.md", de: "de Z1L202", feld: "z1l202", extrait: true },   // Z1 ligne 202 (13.12) : l.5839 (urlaub_wirkung devant Abwesenheiten ; l.6101 rendue, gfcockpit reste à la GfKette de HF3) — après Q10A11Y (lignes disjointes)
+  { wer: "Z1WIRKUNG", doc: "Z1WIRKUNG-APP-PATCH.md", de: "de Z1WIRKUNG", feld: "z1wirkung", extrait: true },   // Z1 ligne 202 ⑤ (13.12) : l.525 (import planWirkungMerken), 2410 (updateWeek annonce le geste) — clé zwilling:plan_wirkung_1213, après Z1L202 (lignes disjointes)
 ]);
 /** Les lignes que chaque patch nomme, par fichier (la forme des docs, épinglée). */
 export const GENANNT = Object.freeze({
@@ -103,6 +104,7 @@ export const GENANNT = Object.freeze({
   F5B: { app: [79, 5719, 5723, 5724, 5731, 5732, 5733, 5825, 13065, 17268], entete: [], gate: [] },   // Z1 F5b (13.12) : après N2ECRANS (lignes disjointes) ; M11 groupe « app » : + l.5719 (cockpit), 5724 (plan), 5733 (bilanz), 5825 (antr), 17268 (finanzen)
   Q10A11Y: { app: [15349, 15385, 15898, 21441, 21444, 21445, 21459, 21768], entete: [], gate: [] },   // Z1 lot Q10 (13.12) : après N2ECRANS (lignes disjointes)
   Z1L202: { app: [5839], entete: [], gate: [] },   // Z1 ligne 202 (13.12) : après Q10A11Y (lignes disjointes)
+  Z1WIRKUNG: { app: [525, 2410], entete: [], gate: [] },   // Z1 ligne 202 ⑤ (13.12) : après Z1L202 (lignes disjointes)
   Z1LUECKEN: { app: [225, 5697, 6130], entete: [], gate: [] },   // Z1 étapes 6 et 7 (13.12) : après Z1MODULBAND   // Z1 étape 5 (13.12) : après RECHNUNGNR   // M10-L (06.12) : après MEINZWILLING (lignes disjointes)   // Mein digitaler Zwilling (05.12) : après MOBILB (lignes disjointes)
 });
 

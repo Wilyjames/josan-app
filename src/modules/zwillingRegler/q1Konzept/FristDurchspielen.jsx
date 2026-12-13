@@ -6,7 +6,7 @@
 //   · Ziel « plan_bestaetigt » / « ln_3t » : le Soll du maillon qu'elles fixent (rang 3), aujourd'hui, avec la valeur actuelle
 //     et avec la valeur proposée, sur les Schichten des semaines lues par le Leitstand.
 //   · Autres sortes : la phrase dit qu'aucun rejeu n'existe encore pour elles (jamais un faux chiffre).
-//  Textes allemands ; jetons du thème seulement ; ni <select> ni <input type="date">.
+//  Textes allemands ; jetons du thème seulement ; ni liste déroulante native ni champ de date natif. La Frist se règle en nombre (jours, heures) : il n'y a aucune date à saisir.
 // ============================================================
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
