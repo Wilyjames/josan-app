@@ -11,11 +11,11 @@ import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { gliedText, GLIEDER } from "../etape4/profilRegelkreis.js";
 import { Zp, ZpKarte, ZpKopf, ZpKette, ZpStatus, ZpErst, ZpAktion, ZpListe, ZpZeile, ZpAbschnitt, ZpLeer, ZpFuss, ZpChips, ZpChip } from "./Teile.jsx";
-import { zpStunden } from "./zahl.js";
+import { zpStunden } from "./zahl.js"; import { STD } from "./zahlen.js";
 
 const ZIEL = { erreicht: "ok", abweichung: "gefahr", nicht_gemessen: "ungemessen", nicht_messbar: "offen" };
 const ZIEL_WORT = { erreicht: "erreicht", nicht_gemessen: "nicht gemessen", nicht_messbar: "noch nicht messbar" };
-const menge = (x) => (x.stunden != null ? `${x.geschaetzt ? "≈ " : ""}${zpStunden(x.stunden)} h` : `${x.faelle} ${tt(x.faelle === 1 ? "Fall" : "Fälle")}`);
+const menge = (x) => (x.stunden != null ? `${x.geschaetzt ? "≈ " : ""}${zpStunden(x.stunden)} ${STD}` : `${x.faelle} ${tt(x.faelle === 1 ? "Fall" : "Fälle")}`);
 
 /** `r` : profilRegelkreis(drole, kompass) ; `geh(a)` : le geste d'ouverture (ou undefined). */
 export default function RegelkreisPremium({ r, drole, geh }) {
@@ -36,7 +36,7 @@ export default function RegelkreisPremium({ r, drole, geh }) {
           : <ZpChips label={tt("Dein Platz im Regelkreis")}><ZpChip ton="akzent" data-anker="zwilling.regelkreis.glied">{tt(gliedText(r))}</ZpChip></ZpChips>}
         {erst ? (
           <ZpErst titel={`${tt(erst.text)}${erst.anzahl > 1 ? ` (${erst.anzahl})` : ""}`} anker="zwilling.regelkreis.zuerst"
-            grund={erst.stunden != null ? `${erst.geschaetzt ? "≈ " : ""}${zpStunden(erst.stunden)} h ${tt("werden frei")}` : `${erst.anzahl} ${tt(erst.anzahl === 1 ? "Fall" : "Fälle")}`}
+            grund={erst.stunden != null ? `${erst.geschaetzt ? "≈ " : ""}${zpStunden(erst.stunden)} ${STD} ${tt("werden frei")}` : `${erst.anzahl} ${tt(erst.anzahl === 1 ? "Fall" : "Fälle")}`}
             knopf={<ZpAktion data-geste="regelkreis-aktion" data-regel={erst.regel} onClick={geh(erst)} disabled={!geh(erst)} title={!geh(erst) ? tt("Für diesen Schritt gibt es kein Ziel-Fenster in deinem Menü.") : undefined}>{tt("Jetzt öffnen")}</ZpAktion>} />
         ) : r.alleWahr ? <ZpLeer titel={tt("Alles erledigt — dein Glied hält.")} anker="zwilling.regelkreis.ruhe" />
           : <ZpLeer neutral titel={tt(r.gelesen ? "Keine Aktion offen." : "Deine Liste wird gelesen …")} text={r.gelesen ? tt("Einige Ziele sind noch nicht gemessen.") : ""} />}
@@ -54,14 +54,14 @@ export default function RegelkreisPremium({ r, drole, geh }) {
               <ZpListe als="ol" label={tt("Danach")}>
                 {weiter.map((a, i) => (
                   <ZpZeile key={a.id} rang={i + 2} titel={`${tt(a.text)}${a.anzahl > 1 ? ` (${a.anzahl})` : ""}`}
-                    meta={a.stunden != null ? `${a.geschaetzt ? "≈ " : ""}${zpStunden(a.stunden)} h ${tt("frei")}` : `${a.anzahl} ${tt(a.anzahl === 1 ? "Fall" : "Fälle")}`}
+                    meta={a.stunden != null ? `${a.geschaetzt ? "≈ " : ""}${zpStunden(a.stunden)} ${STD} ${tt("frei")}` : `${a.anzahl} ${tt(a.anzahl === 1 ? "Fall" : "Fälle")}`}
                     rechts={<ZpAktion art="leise" data-geste="regelkreis-aktion" data-regel={a.regel} onClick={geh(a)} disabled={!geh(a)}>{tt("Öffnen")}</ZpAktion>} />
                 ))}
               </ZpListe>
             </ZpAbschnitt>
           ) : null}
         </div>
-        {r.geschaetzt ? <ZpFuss>{tt("„≈“ geschätzt: eine Schicht zählt als 8 h, solange keine gemessenen Stunden vorliegen.")}</ZpFuss> : null}
+        {r.geschaetzt ? <ZpFuss>{tt("„≈“ geschätzt: eine Schicht zählt als 8 Std., solange keine gemessenen Stunden vorliegen.")}</ZpFuss> : null}
       </ZpKarte>
     </Zp>
   );

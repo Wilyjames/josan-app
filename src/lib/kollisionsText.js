@@ -118,11 +118,11 @@ const FESTE_SCHLUESSEL = {
   if (woche) return { text: `${tt("Wochenplan")} ${woche[1]}`, roh };
   if (/^file:/.test(roh)) return { text: tt("Datei"), roh };
   if (/^foto:/.test(roh)) return { text: tt("Foto"), roh };
-  if (/^chat:/.test(roh)) return { text: tt("Chat"), roh };
+  if (/^chat:/.test(roh)) return { text: tt("Chat"), roh }; if (/^state:eventlog_tag_/.test(roh)) return { text: tt("Verlauf"), roh };   // PORTE-3 13.12 (prod 19:05) : les tranches du jour du Verlauf (lib/verlauf.js EVENTLOG_TAG_PRAEFIX), « state:eventlog_tag_* » paraissait tel quel
   if (/^backup:/.test(roh)) return { text: tt("Sicherung"), roh };
   const lesefehler = /^lesefehler:(.+)$/.exec(roh); if (lesefehler) return { text: tt(lesefehler[1]), roh };   // T44 I2 : le nom d'une requête tombée (lib/lesefehlerKanal.js)
   return { text: roh, roh };
-}
+} /** PORTE-3 13.12 (prod 19:05) : ce qui va À L'ÉCRAN — une clé sans nom de la maison (text === roh, « state: », « * ») devient « Weitere Daten », jamais la clé brute ; schluesselText garde sa convention (kollisionsMeldung s'y fie). */ export function anzeigeText(key) { const s = schluesselText(key); return !s.text || s.text === s.roh || /state:|\*|^[a-z_]+:/.test(s.text) ? tt("Weitere Daten") : s.text; }
 
 // ------------------------------------------------------------
 //  ② POURQUOI ELLE EST RETENUE — une phrase, jamais un jeton.

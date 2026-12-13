@@ -17,10 +17,10 @@ import { premiumSchichten, premiumDrill, premiumTrend, schichtTag } from "./prem
 import { totzeitMessen, dauerText } from "./totzeit.js";
 import { objektFaden } from "./faden.js";
 import { useConceptPlan } from "./laden.js";
-import { ZCR_CSS, WarumLebendig, ObjektFadenPanel } from "./BandReste.jsx";
+import { ZCR_CSS, WarumLebendig, ObjektFadenPanel } from "./BandReste.jsx"; import { std } from "../premium/zahlen.js";
 
 const NF = new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 });
-const h = (x) => (x == null ? "—" : `${NF.format(x)} h`);
+const h = (x) => std(x);   // PORTE-3 13.12 : durées en « Std. »
 const pz = (a) => (a == null ? "—" : `${NF.format(Math.round(a * 1000) / 10)} %`);
 const profilText = (p) => tt(DROLE_LABEL[p] || p);
 const TREND = Object.freeze({ steigt: "Lücke wächst", faellt: "Lücke schrumpft", gleich: "Lücke gleichbleibend" });

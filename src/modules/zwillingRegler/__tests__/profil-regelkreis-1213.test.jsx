@@ -100,7 +100,7 @@ describe("⑥ la Lage", () => {
     const an = await lageHtml({ "zwilling:profil_regelkreis_1213": "an" }, auf);
     expect(an).toContain('data-anker="zwilling.regelkreis"');
     expect(an).toContain("2. Geplant");
-    expect(an).toContain("≈ 8 h");
+    expect(an).toContain("≈ 8 Std.");
     expect(an).not.toMatch(/<select|type="date"/);
     // AUS : la Lage d'hier, au caractère près une fois le bloc retiré
     const P = (await import("../etape4/ProfilRegelkreis.jsx")).default;

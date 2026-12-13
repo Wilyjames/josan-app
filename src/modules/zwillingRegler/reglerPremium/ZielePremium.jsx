@@ -15,7 +15,7 @@ import { useStundenKetteDaten, sollSetzen as echtesSollSetzen } from "../stunden
 import { sollJeGlieder } from "../components/StundenKette.jsx";
 import { ketteBerechnen, standText } from "../kettePremium/wahrheit.js";
 import { PremiumStil, Held, Teil, Balken, Marke, Trend, Aufklapper, Leer } from "../premium/leitstandBausteine.jsx";
-import { prozent, anteil, std, signiert } from "../premium/zahlen.js";
+import { prozent, anteil, std, signiert, STD } from "../premium/zahlen.js";
 import { REGLER_CSS } from "./stil.js";
 import { Zp } from "../premium/Teile.jsx";
 import { ketteZiele, ablaufZiele, gesamtziel, ruhigText } from "./modell.js";
@@ -100,7 +100,7 @@ export default function ZielePremium({ daten, P, melden, neu, zielStart = null, 
             {offenG.length || ohneQuelle.length ? <> {tt("Das zählt weder als Verlust noch als Erfolg.")}</> : null}
           </>}
           zahl={anteil(g.zahl)} zahlText={tt("der Stunden ohne Verlust")}
-          zahlFuss={g.deltaH == null ? null : g.deltaH < 0 ? `${signiert(g.deltaH, "h")} ${tt("unter Soll")}` : `${signiert(g.deltaH, "h")} ${tt("über Soll")}`}
+          zahlFuss={g.deltaH == null ? null : g.deltaH < 0 ? `${signiert(g.deltaH, STD)} ${tt("unter Soll")}` : `${signiert(g.deltaH, STD)} ${tt("über Soll")}`}
           fussTon={g.deltaH == null ? null : g.deltaH < 0 ? "gefahr" : "ok"} chips={chips.length ? chips : null} />
       ) : g && g.art === "ablauf" ? (
         <Held auge="Gesamtziel" anker="zwilling.regler.gesamtziel" satz={tt("Jeder Ablaufschritt in seiner Frist.")}

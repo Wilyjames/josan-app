@@ -98,7 +98,7 @@ export function zeileRisiko(z, { conf2, waState, monday, jetzt = new Date() } = 
   if (!g.wochen) gruende.push("Keine Antworten aus früheren Wochen bekannt — die Gewohnheit wird nicht angenommen");
   else {
     if (g.antworten >= 4 && g.abgelehnt / g.antworten >= 0.25) { punkte += 2; gruende.push(`hat in den letzten ${g.wochen} Wochen ${g.abgelehnt} von ${g.antworten} Schichten abgelehnt`); }
-    if (g.mitVersand >= 2 && g.spaet / g.mitVersand >= 0.5) { punkte += 1; gruende.push(`antwortet meist erst nach mehr als 24 h (${g.spaet} von ${g.mitVersand} Antworten)`); }
+    if (g.mitVersand >= 2 && g.spaet / g.mitVersand >= 0.5) { punkte += 1; gruende.push(`antwortet meist erst nach mehr als 24 Std. (${g.spaet} von ${g.mitVersand} Antworten)`); }
     if (g.unsicher >= 2) { punkte += 1; gruende.push(`war in den letzten ${g.wochen} Wochen ${g.unsicher}-mal unsicher`); }
   }
   const erinnert = (z.erinnerungen || []).length;

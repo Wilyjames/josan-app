@@ -12,10 +12,10 @@ import { DROLE_LABEL } from "../../../lib/roles.js";
 import { GLIEDER, STARTWERTE, sollAbleiten, sollJeGlied, frische, frischeText, SOLL_QUELLEN } from "../stundenKette.js";
 import { sollSetzen, refusText, useStundenKetteDaten } from "../stundenKetteLaden.js";
 import { ketteBerechnen, standText, kettePremiumAn } from "../kettePremium/wahrheit.js"; import KettePremium from "../kettePremium/KettePremium.jsx";   // HF1 (13.12) : fix:stundenkette_wahrheit_1213 · zwilling:kette_premium_1213
-import KetteReste, { BedingungenInOrdnung } from "../conceptReste/KetteReste.jsx"; import { conceptResteAn } from "../conceptReste/schalter.js";   // Z1 C16 (13.12) : zwilling:concept_reste_1213 — AUS : rien
+import KetteReste, { BedingungenInOrdnung } from "../conceptReste/KetteReste.jsx"; import { conceptResteAn } from "../conceptReste/schalter.js"; import { std } from "../premium/zahlen.js";   // Z1 C16 (13.12) : zwilling:concept_reste_1213 — AUS : rien
 
 export const SK_TITEL = "Kette der Stunde";
-const fmt = (h) => (h == null ? "—" : `${new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 }).format(h)} h`);
+const fmt = (h) => std(h);   // PORTE-3 13.12 : durées en « Std. »
 const pz = (a) => `${new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 }).format(a * 100)} %`;
 const QUELLE_KURZ = Object.freeze({ leitung: "Leitung", vertrag: "Vertrag", fristen: "Fristen", gesamt: "Gesamt-Soll", historie: "Historie", start: "Startwert" });
 

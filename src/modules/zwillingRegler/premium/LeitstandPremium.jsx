@@ -14,10 +14,10 @@ import { REGEL_ANKER } from "../anker.js";
 import { verlusteJeGlied } from "../leitstand/kette.js";
 import { ZEITRAEUME } from "../leitstand/ausnahmen.js";
 import { refusText } from "../leitstand/laden.js";
-import { Zp, ZpKarte, ZpKopf, ZpZahlen, ZpZahl, ZpKette, ZpUmschalter, ZpAbschnitt, ZpListe, ZpZeile, ZpStatus, ZpAktion, ZpBalken, ZpRuhig, ZpLeer, ZpFehler, ZpMeldung } from "./Teile.jsx";
+import { Zp, ZpKarte, ZpKopf, ZpZahlen, ZpZahl, ZpKette, ZpUmschalter, ZpAbschnitt, ZpListe, ZpZeile, ZpStatus, ZpAktion, ZpBalken, ZpRuhig, ZpLeer, ZpFehler, ZpMeldung } from "./Teile.jsx"; import { std } from "./zahlen.js";
 
 const nf = (x, d = 1) => new Intl.NumberFormat("de-DE", { maximumFractionDigits: d }).format(x);
-const fmt = (h) => (h == null ? "—" : `${nf(h)} h`);
+const fmt = (h) => std(h);   // PORTE-3 13.12 : durées en « Std. »
 const pz = (a) => `${nf(a * 100)} %`;
 const profilName = (p) => DROLE_LABEL[p] || p;
 const gueltig = (s) => { const n = Number(String(s || "").replace(",", ".")); return s !== "" && Number.isFinite(n) && n >= 0 && n <= 100; };

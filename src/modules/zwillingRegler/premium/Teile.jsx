@@ -7,7 +7,7 @@
 // ============================================================
 import { useInsertionEffect } from "react";
 import { tt } from "../../../i18n.js";
-import { ZP_CSS } from "./stil.js";
+import { ZP_CSS } from "./stil.js"; import { einheitText } from "./zahlen.js";
 
 const STIL_ID = "zp-stil-1213";
 /** Pose la feuille zp- une fois dans <head> (et en rendu serveur/banc : un <style> en ligne). */
@@ -67,7 +67,7 @@ export function ZpHeld({ wert = null, einheit = "", label = "", ton = undefined,
   const gemessen = wert != null && wert !== "";
   return (
     <div className="zp-held" data-anker={anker}>
-      <b data-ton={gemessen ? ton : "ungemessen"}>{gemessen ? `${ungefaehr ? "≈ " : ""}${wert}${einheit ? ` ${einheit}` : ""}` : "—"}</b>
+      <b data-ton={gemessen ? ton : "ungemessen"}>{gemessen ? `${ungefaehr ? "≈ " : ""}${wert}${einheit ? ` ${einheitText(einheit)}` : ""}` : "—"}</b>
       <span>{gemessen ? label : tt("nicht gemessen")}</span>
     </div>
   );
@@ -80,7 +80,7 @@ export function ZpZahl({ label, wert = null, einheit = "", fuss = "", ton = unde
   return (
     <li className="zp-zahl" data-ton={gemessen ? ton : "ungemessen"} data-anker={anker}>
       <span>{label}</span>
-      <b>{gemessen ? `${ungefaehr ? "≈ " : ""}${wert}${einheit ? ` ${einheit}` : ""}` : tt("nicht gemessen")}</b>
+      <b>{gemessen ? `${ungefaehr ? "≈ " : ""}${wert}${einheit ? ` ${einheitText(einheit)}` : ""}` : tt("nicht gemessen")}</b>
       {fuss ? <small>{fuss}</small> : null}
     </li>
   );

@@ -65,7 +65,7 @@ describe("② le fil ouvert", () => {
     const html = r(h(FadenKnoepfe, { e: FAELLE[1], schichten: S, faelle: FAELLE, fakten: FAKTEN.fakten, heute: HEUTE, go: () => {}, offenStart: "person" }));
     const t = text(html);
     expect(t).toContain("Person: Person A (erfunden)");
-    expect(t).toContain("8 Schichten 60 h geplant 22,5 h im Spiel");   // les chiffres clés en tuiles
+    expect(t).toContain("8 Schichten 60 Std. geplant 22,5 Std. im Spiel");   // les chiffres clés en tuiles
     expect(t).toContain("Durchführung festgestellt");
     expect(t).toContain("Leistungsnachweis eingegangen");
     expect(t).toContain("Nachweis läuft ab");
@@ -102,7 +102,7 @@ describe("③ la Kette der Stunde", () => {
     expect(text(html)).toContain("Nicht gemessen: 6. Freigegeben, 7. Bilanz");   // les autres en une ligne, pas répétés
     expect(html).toContain('data-anker="zwilling.kette.drill"');
     const t = text(html);
-    expect(t).toContain("60 h 8 Schichten verloren");
+    expect(t).toContain("60 Std. 8 Schichten verloren");
     expect(t).toContain("Einsatzleitung");
     expect(t).toContain("Durchführung feststellen");
     expect(t).toContain("Leistungsnachweis fehlt");
