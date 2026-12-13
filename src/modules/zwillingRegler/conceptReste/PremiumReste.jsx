@@ -15,6 +15,7 @@ import { DROLE_LABEL } from "../../../lib/roles.js";
 import { isoWeek } from "../../../lib/dates.js";
 import { premiumSchichten, premiumDrill, premiumTrend, schichtTag } from "./premium.js";
 import { totzeitMessen, dauerText } from "./totzeit.js";
+import { BeobachterBlock } from "../q6/Beobachter.jsx";   // Z1 Q6 l.168 : l'observateur — zwilling:q6_konzept_1213 AUS : rien
 import { objektFaden } from "./faden.js";
 import { useConceptPlan } from "./laden.js";
 import { ZCR_CSS, WarumLebendig, ObjektFadenPanel } from "./BandReste.jsx";
@@ -243,6 +244,7 @@ export function PremiumSeite({ daten, heute = "", von = "", wahr = false, jetzt 
           </ul>
         ) : <p className="zcp-leer">{tt("Totzeit noch nicht messbar: Durchführung und Leistungsnachweise sind nicht gelesen. Es wird nichts angenommen.")}</p>}
       </div>
+      <BeobachterBlock schichten={schichten} totzeit={totzeit} jetzt={j} gelesen={{ durch: !!durch, ln: !!(daten.lnState && typeof daten.lnState === "object") }} />
       {tzBeobachter ? <p className="zcp-fuss">{tt("Über der Grenze trägt die Schätzung die Schleife, bis die Messung eintrifft.")}</p> : null}
     </div>
   );

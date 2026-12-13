@@ -2,6 +2,8 @@
 //  Z1 · C16 + C-reste (13.12.2026) — SCÈNE « Rest des Konzepts » (captures). DONNÉES INVENTÉES (fixtures), aucun réseau.
 //  Les VRAIES vues sous la VRAIE feuille de l'app, dans la coque, clé zwilling:concept_reste_1213 allumée.
 //  ?t=band | kette | premium | regelkreis | regler | netz   ?dark=1   ?an=0 (clé éteinte : la vue d'hier)
+//  t=beobachter : Q6 l.168, l'observateur sur des Schichten inventées (une estimation, une borne basse) ; ?q6=1 : le bloc
+//  dans la bande (t=kette) et la colonne premium (t=premium).
 //  t=premium : la vue premium (zwilling:kette_premium_1213 + fix:stundenkette_wahrheit_1213) sur le monde de HF1 (inventé).
 // ============================================================
 import { createRoot } from "react-dom/client";
@@ -24,6 +26,7 @@ import * as HW from "../hotfix-kette-1213.welt.js";
 import { _titulareSetzen } from "../../conceptReste/reglerReste.js";
 import { Dossier } from "../../conceptReste/ReglerReste.jsx";
 import { schichtLvLeserSetzen } from "../../q3/SchichtLv.jsx";
+import { BeobachterBlock } from "../../q6/Beobachter.jsx";
 
 const q = new URLSearchParams(location.search);
 setDemo(true);
@@ -31,6 +34,7 @@ if (q.get("dark") === "1") document.documentElement.dataset.theme = "dark";
 const karte = { "zwilling:stundenkette_1213": "an", "zwilling:profil_regelkreis_1213": "an", "zwilling:modul_band_1213": "an", "zwilling:regler_1213": "an",
   ...(q.get("an") === "0" ? {} : { "zwilling:concept_reste_1213": "an" }),
   ...(q.get("q3") === "1" ? { "zwilling:q3_konzept_1213": "an" } : {}),
+  ...(q.get("q6") === "1" || q.get("t") === "beobachter" ? { "zwilling:q6_konzept_1213": "an" } : {}),   // Q6 l.168 : l'observateur
   ...(q.get("t") === "premium" ? { "zwilling:kette_premium_1213": "an", ...(q.get("wahr") === "0" ? {} : { "fix:stundenkette_wahrheit_1213": "an" }) } : {}) };
 schalterLeserSetzen(() => karte); _readFromFuerBank(karte);
 const s = document.createElement("style"); s.textContent = css; document.head.appendChild(s);
@@ -67,6 +71,17 @@ function Szene() {
     { quelle: "kette", art: "soll", ziel: "glied:5", vorher: { wert: 0.95, art: "ersetzt", aktiv: true }, nachher: { geste: "zuruecksetzen", wert: null, einheit: null }, von_profil: "chefin", am: "2026-12-11T10:00:00Z" },
     { quelle: "regler", art: "szenario", ziel: "s-1", vorher: null, nachher: { titel: "Abwesend: LN-Management" }, von_profil: "chefin", am: "2026-12-10T16:40:00Z" },
   ] }} /></div>;
+  if (t === "beobachter") {
+    const jetzt = Date.parse("2026-12-13T12:00:00.000Z");
+    const sch = (i, alterH, o = {}) => { const ende = new Date(jetzt - alterH * 3600000).toISOString();
+      return { id: `b${i}`, ende, stunden: 8, geplant: true, bestaetigt: true, weekTag: "2026-12-07", block: i, tag: 0, durchgefuehrt: !!o.durch,
+        durchTs: o.durch ? new Date(Date.parse(ende) + 3 * 3600000).toISOString() : null, ln: o.ln ? { st: "eingegangen", ts: new Date(Date.parse(ende) + 30 * 3600000).toISOString() } : null }; };
+    const liste = [...Array.from({ length: 30 }, (_, i) => sch(i, 120 + i, { durch: i !== 3, ln: i % 7 !== 0 })), sch(40, 2), sch(41, 1), sch(42, 20, { durch: true }), sch(43, 26, { durch: true })];
+    return <div className="tb-modul" data-design="ja" style={{ padding: 16, display: "grid", gap: 16 }}>
+      <BeobachterBlock schichten={liste} jetzt={new Date(jetzt)} gelesen={{ durch: true, ln: true }} />
+      <BeobachterBlock schichten={liste.slice(0, 12)} jetzt={new Date(jetzt)} gelesen={{ durch: false, ln: true }} />
+    </div>;
+  }
   if (t === "regelkreis") return <ProfilRegelkreis drole="einsatzleiter" kompass={{ gelesen: true, aufgaben: FAELLE, stumm: [{ regel: "schicht_unbestaetigt" }] }} onGehZu={() => {}} />;
   if (t === "regler") return <ReglerPanel porten={{}} seite tabStart="uebersicht" start={{ ziele: [], fristen: [], szenarien: [], verlauf: [], darf_regeln: true, darf_autonomie: true,
     matrix: MATRIX.map(([profil, konten, vertretung, zeilen]) => ({ profil, konten, abwesend: false, vertretung, fristen: 0, zeilen, stufen: { 1: zeilen - 10, 2: 10 } })) }} />;

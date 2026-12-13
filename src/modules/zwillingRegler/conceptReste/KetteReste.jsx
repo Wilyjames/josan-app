@@ -16,6 +16,7 @@ import { planSchichten } from "./plan.js";
 import { ketteAmpel, lueckenTrend } from "./ampel.js";
 import { drillGlied, GLIED_VIEW } from "./drill.js";
 import { totzeitMessen, dauerText } from "./totzeit.js";
+import { BeobachterBlock } from "../q6/Beobachter.jsx";   // Z1 Q6 l.168 : l'observateur — zwilling:q6_konzept_1213 AUS : rien
 import { useConceptPlan } from "./laden.js";
 import SchichtLv from "../q3/SchichtLv.jsx";   // Q3 · 167 : Schicht → LV-Position (AUS : null)
 
@@ -193,6 +194,7 @@ export default function KetteReste({ daten, faelle = [], heute = "", jetzt = new
           </ul>
         ) : <p className="zkr-leer">{tt("Noch nicht messbar: Durchführung und Leistungsnachweise sind nicht gelesen. Es wird nichts angenommen.")}</p>}
         {tzBeobachter ? <p className="zkr-fuss">{tt("Über der Grenze trägt die Schätzung die Schleife, bis die Messung eintrifft.")}</p> : null}
+        <BeobachterBlock schichten={schichten} totzeit={totzeit} jetzt={jetzt} gelesen={{ durch: !!durch, ln: !!(daten.lnState && typeof daten.lnState === "object") }} />
       </div>
     </div>
   );
