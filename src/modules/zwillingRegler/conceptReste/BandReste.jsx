@@ -8,7 +8,7 @@
 //  Styles propres (préfixe zcr-), jetons de l'app, clair et sombre, 390 à 1440 px.
 // ============================================================
 import { useEffect, useMemo, useState } from "react";
-import { StoerungMelden } from "./ReglerReste.jsx";
+import { StoerungMelden } from "./StoerungMelden.jsx";   // t7 (13.12) : plus ReglerReste.jsx (cycle d'imports → init_BandReste)
 import { tt } from "../../../i18n.js";
 import { warumLebendig, zeitDe } from "./warum.js";
 import { fadenObjekte, objektFaden, FADEN_ART } from "./faden.js";
