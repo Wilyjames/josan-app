@@ -117,7 +117,7 @@ describe("K5 · l'en-tête du Leitstand compte au singulier", () => {
     expect(leitstandKopfSatz({ offen: 0, belege: 0, zuordnung: 0, rueck: 0 }, tt)).toBe("Alles erledigt.");
   });
   it("KraftstoffLeitstand lit cette phrase", () => {
-    expect(LEIT).toMatch(/satz=\{leitstandKopfSatz\(/);
+    expect(LEIT).toMatch(/satz=\{(?:lt\.gelesen === false \? "—" : )?leitstandKopfSatz\(/);   // Z1 audit-fix 13.12 : non lu → « — »
     expect(LEIT).not.toContain('tt("Belege offen")}`');
   });
 });

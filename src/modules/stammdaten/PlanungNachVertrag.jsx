@@ -62,7 +62,7 @@ function Regelung({ drole, karte, lesen, setzen, anfang, toast }) {
       setMeldung(r.geaendert ? { art: "info", text: tt(PNV_TEXT.geaendert) } : { art: "ok", text: tt(PNV_TEXT.gespeichert) });
       if (!r.geaendert && toast) toast(tt(PNV_TEXT.gespeichert), "ok");
     } catch (e) {
-      const m = (e && e.message) || String(e); setMeldung({ art: "err", text: m }); if (toast) toast(m, "err");
+      const m = fehlerKlartext((e && e.message) || String(e)); setMeldung({ art: "err", text: m }); if (toast) toast(m, "err");   // Q9 : jamais le texte brut du serveur à l'écran
     } finally { setBusy(false); }
   };
   const gelesen = !!stand;

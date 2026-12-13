@@ -431,6 +431,8 @@ export function NeuInTeamKarte({ eintraege = [], ungelesen = 0, onTeam = null, o
 // ---------- La page ----------
 /** `q` : les mêmes sources que LageMitarbeiter (heuteQuellen, App.jsx) ; `basis` : les lignes déjà lues
  *  (Schicht bestätigen, unterschreiben, LN, Kompass, Nachweise), calculées par l'hôte. */
+/** HOTFIX 5 : la liste de Heute est-elle entièrement lue ? (la même règle que `bereit`, plus bas) */
+const bereitListe = (gelesen, leser, V, aushaengeOffen) => !!gelesen && (!leser || !!V.aushaenge || aushaengeOffen !== null);
 export default function MaHeute({ q, name = "", jetzt = null, basis = [], basisGelesen = false, naechste = null, zurUnterschrift = null,
   onPlan = null, onDokument = null, onNichtErhalten = null, onAushaenge = null, onAbweichung = null, onJosan = null, josanHinweis = null, neuInTeam = null, kw = "", vorgabe = null, unterwegs = null, lageKarte = null }) {
   // `vorgabe` : réservé au seed de DEV (vorschau/heuteSeed.js, jamais en prod) — Schicht du jour, semaine,
@@ -480,11 +482,17 @@ const zuWartetN = zurUnterschrift && zurUnterschrift.gemessen ? zurUnterschrift.
   const titel = s0 ? (ph.phase === "vor" ? "Vor deiner Schicht" : "Noch offen") : "Für dich";
   const nurLesen = !!(q && q.nurLesen);
 
-  const held = s0
+  // HOTFIX 5 (13.12, ma:zwilling_einfach_1213) : « Dein Stand » collé sous l'en-tête — la seule chose à faire maintenant
+  // (la première ligne de la liste la plus pressante) ; l'en-tête montre déjà la Schicht et la liste dit déjà « Nichts
+  // offen » : ni l'une ni l'autre n'est répétée. AUS : null, l'emplacement et l'ordre de Heute ne changent pas.
+  const jetztZeile = maEinfachAn() && !nurLesen && bereitListe(gelesen, leser, V, aushaengeOffen) && Array.isArray(liste) && liste.length ? ((aufgabenGruppieren(liste)[0] || {}).liste || [])[0] || null : null;
+  const stand = jetztZeile ? <DeinStandKarte jetzt={{ ...jetztZeile, dueKlasse: jetztZeile.due ? fristKlasse(jetztZeile) : "", ic: zeileBild(jetztZeile.id)[0], icStil: COL[zeileBild(jetztZeile.id)[1]] }} nurLesen={nurLesen} /> : null;
+  const heldKern = s0
     ? <HeldSchicht schicht={s0} jetzt={zeit} me={q.me} nurLesen={nurLesen} toast={q.toast} zuUnterschrift={zurUnterschrift && zurUnterschrift.gemessen ? zuListe.length : null} zuWartet={zuWartetN}
       onUnterschrift={zuZeigen} onFahrgemeinschaft={q.onSchicht} onChat={q.onChat ? () => q.onChat(s0) : null} fgText={fgText} anr={ms && ms.einsatz ? ms.einsatz.anr : ""} />
     : <HeldFrei jetzt={zeit} naechste={naechste} onPlan={onPlan}
       fristHeute={fristHeuteZahl({ aufgaben: liste, fuerDich: null, gelesen, jetzt: zeit })} />;
+  const held = stand ? <>{heldKern}{stand}</> : heldKern;
   const aushaenge = aushaengeListe ? <AushaengeKarte offen={aushaengeListe} onLesen={onAushaenge} /> : null;
   // Für dich / Vor deiner Schicht ne compte qu'une fois TOUT lu : les sources de la liste (gelesen) et la liste des
   // Aushänge, qui retire la ligne « Unterweisung » (null tant qu'elle n'est pas lue).
@@ -528,5 +536,7 @@ const zuWartetN = zurUnterschrift && zurUnterschrift.gemessen ? zurUnterschrift.
 }
 // M9 C24-2 (30.11.2026) : la carte du Gesprächstermin (abwesenheit), import STATIQUE — aucun chunk neuf ; AUS = null.
 import GespraechTerminHeuteKarte from "../abwesenheit/components/GespraechTerminHeuteKarte.jsx";
+// HOTFIX 5 (13.12.2026) : « Dein Stand » (ma:zwilling_einfach_1213), import STATIQUE ; AUS = null.
+import { DeinStandKarte, maEinfachAn } from "../maHeute/components/DeinStand.jsx";
 // K2 (05.12.2026) : Mein digitaler Zwilling app MA (zwilling:mein_zwilling_ma_1205), import STATIQUE — aucun chunk neuf ; AUS = null.
 import MeinZwillingPlatz from "../maHeute/components/MeinZwillingPlatz.jsx";

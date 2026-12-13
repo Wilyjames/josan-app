@@ -26,7 +26,7 @@ export function verteilungAn() {
 /** La Leitung seule (le même juge que « Was wäre » : sonder.vollzugriff, GF, Administration) ; le serveur rejuge (42501). */
 export function verteilungDarf(drole) { return wasWaereDarf(drole); }
 /** La carte se monte-t-elle dans le Cockpit ? (droit de la Steuerung du Cockpit, clé ET rôle Leitung) */
-export function verteilungHier(an, drole) { return !!an && an.steuerung === true && verteilungAn() && verteilungDarf(drole); }
+export function verteilungHier(an, drole) { return !!an && an.steuerung === true && verteilungAn() && verteilungDarf(drole) && !katalogErsetzt(); }   // Z1 étape 8 (13.12) : sous zwilling:alt_rueckbau_1213 (+ catalogue AN), la carte qui double le catalogue se cache (rien d'effacé)
 
 export const VERTEILUNG_TEXT = Object.freeze({
   titel: "Verteilung übernehmen",
@@ -180,3 +180,8 @@ export function verteilungSimulation({ lesung, auswahl, modelle, funktionen } = 
       ...(netz ? { el_last: [netz.vorher.el_last, netz.nachher.el_last], el_ausfall_blockiert: [netz.vorher.el_ausfall_blockiert, netz.nachher.el_ausfall_blockiert],
         el_2wochen_wartend: [netz.vorher.el_2wochen_wartend, netz.nachher.el_2wochen_wartend] } : {}) } };
 }
+// Z1 · étape 8 (13.12.2026, clé zwilling:alt_rueckbau_1213) : « Verteilung übernehmen » double le catalogue (qui reçoit
+//  quelles étapes, Vertretungen, Abteilungen). Quand le catalogue seul distribue, la carte se cache ; AUS : comme hier.
+import { rueckbauAn } from "../zwillingRegler/etape8/schalter.js";
+import { verteilungAn as katalogVerteilungAn } from "../zwillingRegler/stand.js";
+export function katalogErsetzt() { try { return rueckbauAn() && katalogVerteilungAn(); } catch { return false; } }

@@ -41,7 +41,7 @@ import { useAbgleichDossiers } from "../abgleichAbfrage.js";
 import { verbindungText } from "../hinweisTextVerbindung.js";
 import { SPRUNG_ANSICHT, qualisGemerkt, qualisMerken, sprungAbonnieren, sprungAnfordern, sprungNehmen, sprungOhneZiel } from "../sprung.js";
 import { THEMA_WORT, abweichungenAufteilung, kontrolleSatz, urteilWort } from "../hinweisTextKontrolle.js";
-import "../projektierung.css";
+import "../projektierung.css"; import { useSinnMelden, projektierungKonstate } from "../../zwillingZustand/assistenten.js";   // Z1 fix 4 (zeilenneutral)
 
 const STAND_CHIP = { fehlt: "kf-chip orange", entwurf: "kf-chip grau", zur_pruefung: "kf-chip orange", geprueft: "kf-chip gruen", abgelaufen: "kf-chip orange" };
 const EINE_MINUTE = 60_000;
@@ -219,7 +219,7 @@ function Anschluss({ weeks, oeffneZiel, qualis }) {
   }, [frisch, kandidaten, gerechnet, weeks, heute, qualis, qa.data]);
   // Le Wochenplan lit ce rendu ; entre deux calculs il garde le précédent (pas de clignotement).
   useEffect(() => { if (abgleich && kastenSiplaAn()) abgleichStandSetzen({ heute, schichten: abgleichGesamt(abgleich.liste).schichten }); }, [abgleich, heute]);
-  useEffect(() => () => abgleichStandSetzen(null), []);
+  useEffect(() => () => abgleichStandSetzen(null), []); useSinnMelden("projektierung_besetzung", (a) => projektierungKonstate(abgleichGesamt(a.liste)), abgleich && abgleich.ganz ? abgleich : null);   // Z1 fix 4 (zwilling:alle_sinne_1213, AUS : rien n'est bâti)
   useEffect(() => {
     // Jamais sur une source vide ou non lue (n°266) : un plan pas encore chargé
     // ou un index lu dans le miroir ressemblerait à « plus rien à signaler ».
