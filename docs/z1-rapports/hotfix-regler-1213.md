@@ -129,4 +129,4 @@ Périmètre : `src/modules/zwillingRegler` (tout, dont mes 16 cas), `src/__tests
 - Captures avant/après 2560/1920/1440/390 × clair/sombre + maillon ouvert : `captures-leitstand-premium-1213/` (aucun débordement).
 - Banc `leitstand-premium-1213` 5/5 (modèle = chiffres d'hier ; AN monté ; maillon ouvert ; AUS au caractère près ; Leitstand
   éteint = rien). `design.klassen-existieren` lit la nouvelle feuille. zwillingRegler + design : 438/438 UTC et Berlin ;
-  smart + design : 487/487 UTC.
+  smart + design : 487/487 UTC et Berlin.
