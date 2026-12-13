@@ -8,7 +8,10 @@
 -- ① FRISTEN CÔTÉ SERVEUR (clé zwilling:fristen_wirken_1213). Une aide neuve, zwilling_frist_wirkt_num/_int, lit
 --   zwilling_frist_wert (la portée la plus précise) ; clé éteinte, Frist absente, autre unité ou valeur illisible : la
 --   valeur d'hier, à l'identique. Elle est greffée — UNE ligne chacune, par remplacement exact dans le texte EN VIGUEUR
---   (pg_get_functiondef, compte vérifié = 1, marque « f2b:<n> » ; aucun corps recopié, rien d'autre ne change) — dans :
+--   (pg_get_functiondef, compte vérifié = 1, marque « f2b:<n> » ; aucun corps recopié, rien d'autre ne change) — PAS À LA
+--   POSE : par le geste explicite zwilling_f2b_anwenden() (Geschäftsführung ou service_role, clé allumée ; modèle :
+--   netz_frist_mindest_anwenden), retiré au caractère près par zwilling_f2b_zurueck(). L'arbre posé garde donc les corps
+--   d'hier à l'octet (les bancs qui les épinglent restent verts). Les greffes :
 --     f2b:1 netz_motor_vorgang_oeffnen   délai d'une étape d'Ablauf     sorte « schritt », élément « <ablauf>#<nr> », werktage
 --     f2b:2 netz_motor_ticken             paliers des relances du Netz   sorte « relance », « netz:<palier> » puis
 --                                         (Erinnerung, Vertretung,        « <ablauf>#<nr>:<palier> » (le plus précis l'emporte),
@@ -23,13 +26,14 @@
 --   zwilling_szenario_rechnen (greffe f2b:10 : une branche avant « Unbekannte Szenario-Art ») : ausfall_personal, plan,
 --   fahrgemeinschaft (l'appareil apporte ses nombres mesurés, le serveur les borne, vérifie leur cohérence et calcule les
 --   profils touchés sur le catalogue commun) et ablauf_ausfall (calculé PAR LE SERVEUR : étapes ouvertes du Netz portées par
---   la fonction dans la fenêtre). Toujours des Übungen (greffe f2b:11 dans zwilling_szenario_speichern) : elles ne
+--   la fonction dans la fenêtre) — posé par le même geste (partie « simulator », clé du Leitstand). Toujours des Übungen
+--   (greffe f2b:11 dans zwilling_szenario_speichern) : elles ne
 --   s'appliquent pas. Clé éteinte : 22023 « Unbekannte Szenario-Art », comme hier. La contrainte zwilling_szenario.art est
 --   élargie (elle garde « baustelle_stopp » de J3).
 -- ③ CINQUIÈME BOUCLE (clé zwilling:leitstand_voll_1213). zwilling_prognose_woche : la prévision de la chaîne d'une semaine À
 --   VENIR, écrite une fois ; zwilling_lernen_lesen() rend prévisions et Ist des 16 dernières semaines (le client compare,
 --   corrige ses seuils et propose un Soll général ; rien ne s'applique seul).
--- ADDITIF : une table neuve (RLS), des fonctions neuves, neuf greffes d'une ligne. AUCUNE table de paie lue, aucun DELETE.
+-- ADDITIF : une table neuve (RLS), des fonctions neuves ; les greffes ne se posent que par le geste. AUCUNE table de paie lue, aucun DELETE.
 -- Inverse : supabase/rollback/20261213700000_zwilling_f2b_leitstand_inverse.sql (retire les greffes, ferme les portes).
 -- =============================================================================
 
@@ -137,48 +141,6 @@ end;
 $$;
 revoke all on function public.zwilling_f2b_greffen(text, text, text, text, int) from public, anon, authenticated, service_role;
 
-do $greffe$
-declare
-  c_t6a constant text := '-- lot T6a : les paliers et la priorité réglés (zwilling:signal_regler_1204 AN seulement ; AUS : null, la règle d''hier) (hier : —)';
-  c_stufe constant text := 'v_stufe := case when v_tage >= 3 then 2 when v_tage >= 1 then 1 else 0 end;';
-begin
-  -- f2b:1 délai d'une étape d'Ablauf
-  perform public.zwilling_f2b_greffen('public.netz_motor_vorgang_oeffnen(text,integer,text,text,text,uuid)',
-    'public.netz_motor_werktage_plus(v_heute, case when jsonb_typeof(v_s -> ''frist_werktage'') = ''number'' then (v_s ->> ''frist_werktage'')::numeric::int else 0 end)',
-    'public.netz_motor_werktage_plus(v_heute, coalesce(public.zwilling_frist_wirkt_int(''schritt'', p_ablauf || ''#'' || p_nr::text, case when jsonb_typeof(v_s -> ''frist_werktage'') = ''number'' then (v_s ->> ''frist_werktage'')::numeric::int else 0 end, ''werktage''), 0))',
-    '/* f2b:1 */');
-  -- f2b:2 paliers des relances du Netz
-  perform public.zwilling_f2b_greffen('public.netz_motor_ticken()',
-    'if v_kette is not null then v_schwelle := v_k_wt; end if;',
-    'if v_kette is not null then v_schwelle := v_k_wt; end if; v_schwelle := public.zwilling_frist_netz_palier(r.ablauf_id, r.nr, v_palier, v_schwelle);',
-    ' /* f2b:2 */');
-  -- f2b:3 « Aufgabe eskaliert »
-  perform public.zwilling_f2b_greffen('public.aufgabe_eskalation_soll(timestamp with time zone)',
-    'if v_geboren is null or v_geboren > p_jetzt - interval ''24 hours'' then continue; end if;',
-    'if v_geboren is null or v_geboren > p_jetzt - make_interval(hours => public.zwilling_frist_wirkt_int(''relance'', ''aufgabe_eskalation'', 24, ''stunden'')) then continue; end if;',
-    ' /* f2b:3 */');
-  perform public.zwilling_f2b_greffen('public.aufgabe_eskalation_soll(timestamp with time zone)',
-    '|| '' hat seit über 24 Stunden nicht reagiert: keine Organisation vorgeschlagen, kein Status gesetzt.''',
-    '|| '' hat seit über '' || public.zwilling_frist_wirkt_int(''relance'', ''aufgabe_eskalation'', 24, ''stunden'')::text || '' Stunden nicht reagiert: keine Organisation vorgeschlagen, kein Status gesetzt.''',
-    ' /* f2b:3b */');
-  -- f2b:4 / f2b:5 relances de confirmation
-  perform public.zwilling_f2b_greffen('public.bestaetigung_erinnern(timestamp with time zone)', c_stufe,
-    'v_stufe := case when v_tage >= public.zwilling_frist_wirkt_int(''relance'', ''bestaetigung:2'', 3, ''tage'') then 2 when v_tage >= public.zwilling_frist_wirkt_int(''relance'', ''bestaetigung:1'', 1, ''tage'') then 1 else 0 end;',
-    ' /* f2b:4 */');
-  perform public.zwilling_f2b_greffen('public.bestaetigung_einsatzplanung_erinnern(timestamp with time zone)', c_stufe,
-    'v_stufe := case when v_tage >= public.zwilling_frist_wirkt_int(''relance'', ''bestaetigung_einsatzplanung:2'', 3, ''tage'') then 2 when v_tage >= public.zwilling_frist_wirkt_int(''relance'', ''bestaetigung_einsatzplanung:1'', 1, ''tage'') then 1 else 0 end;',
-    ' /* f2b:5 */');
-  -- f2b:6-9 les waechter TÜV / Führerschein du serveur (seuils seulement)
-  perform public.zwilling_f2b_greffen('public._fz_tuev_soll(jsonb,timestamp with time zone,boolean)', c_t6a,
-    c_t6a || E'\n  v_rt := public.zwilling_frist_waechter_tage(''fahrzeug_tuev_laeuft_ab'', v_rt);', '   -- f2b:6');
-  perform public.zwilling_f2b_greffen('public._fz_tuev60_soll(jsonb,timestamp with time zone)', c_t6a,
-    c_t6a || E'\n  v_rt := public.zwilling_frist_waechter_tage(''fahrzeug_tuev_laeuft_ab'', v_rt);', '   -- f2b:7');
-  perform public.zwilling_f2b_greffen('public._fz_fs_soll(jsonb,jsonb,timestamp with time zone)', c_t6a,
-    c_t6a || E'\n  v_rt := public.zwilling_frist_waechter_tage(''fuehrerschein_laeuft_ab'', v_rt);', '   -- f2b:8');
-  perform public.zwilling_f2b_greffen('public._fz_fs60_soll(jsonb,jsonb,timestamp with time zone)', c_t6a,
-    c_t6a || E'\n  v_rt := public.zwilling_frist_waechter_tage(''fuehrerschein_laeuft_ab'', v_rt);', '   -- f2b:9');
-end;
-$greffe$;
 
 -- ② le simulateur commun : quatre sortes neuves ---------------------------------------------------------------------------
 alter table public.zwilling_szenario drop constraint if exists zwilling_szenario_art_check;
@@ -282,20 +244,108 @@ begin
 end;
 $rv2$;
 
-do $greffe2$
-begin
-  -- f2b:10 : les sortes neuves (clé du Leitstand AN), avant « Unbekannte Szenario-Art »
-  perform public.zwilling_f2b_greffen('public.zwilling_szenario_rechnen(text,jsonb)',
+-- la liste des greffes : (teil, fonction, motif d'hier, texte neuf, marque). « fristen » : clé zwilling:fristen_wirken_1213 ;
+-- « simulator » : clé zwilling:leitstand_voll_1213. RIEN n'est greffé à la pose : l'arbre posé garde les corps d'hier à l'octet.
+create or replace function public.zwilling_f2b_greffen_liste()
+returns table (teil text, fn text, motiv text, neu text, marke text)
+language sql immutable security definer set search_path = '' as $$
+  select * from (values
+    ('fristen', 'public.netz_motor_vorgang_oeffnen(text,integer,text,text,text,uuid)',
+    'public.netz_motor_werktage_plus(v_heute, case when jsonb_typeof(v_s -> ''frist_werktage'') = ''number'' then (v_s ->> ''frist_werktage'')::numeric::int else 0 end)',
+    'public.netz_motor_werktage_plus(v_heute, coalesce(public.zwilling_frist_wirkt_int(''schritt'', p_ablauf || ''#'' || p_nr::text, case when jsonb_typeof(v_s -> ''frist_werktage'') = ''number'' then (v_s ->> ''frist_werktage'')::numeric::int else 0 end, ''werktage''), 0))',
+    '/* f2b:1 */'),
+    ('fristen', 'public.netz_motor_ticken()',
+    'if v_kette is not null then v_schwelle := v_k_wt; end if;',
+    'if v_kette is not null then v_schwelle := v_k_wt; end if; v_schwelle := public.zwilling_frist_netz_palier(r.ablauf_id, r.nr, v_palier, v_schwelle);',
+    ' /* f2b:2 */'),
+    ('fristen', 'public.aufgabe_eskalation_soll(timestamp with time zone)',
+    'if v_geboren is null or v_geboren > p_jetzt - interval ''24 hours'' then continue; end if;',
+    'if v_geboren is null or v_geboren > p_jetzt - make_interval(hours => public.zwilling_frist_wirkt_int(''relance'', ''aufgabe_eskalation'', 24, ''stunden'')) then continue; end if;',
+    ' /* f2b:3 */'),
+    ('fristen', 'public.aufgabe_eskalation_soll(timestamp with time zone)',
+    '|| '' hat seit über 24 Stunden nicht reagiert: keine Organisation vorgeschlagen, kein Status gesetzt.''',
+    '|| '' hat seit über '' || public.zwilling_frist_wirkt_int(''relance'', ''aufgabe_eskalation'', 24, ''stunden'')::text || '' Stunden nicht reagiert: keine Organisation vorgeschlagen, kein Status gesetzt.''',
+    ' /* f2b:3b */'),
+    ('fristen', 'public.bestaetigung_erinnern(timestamp with time zone)', 'v_stufe := case when v_tage >= 3 then 2 when v_tage >= 1 then 1 else 0 end;',
+    'v_stufe := case when v_tage >= public.zwilling_frist_wirkt_int(''relance'', ''bestaetigung:2'', 3, ''tage'') then 2 when v_tage >= public.zwilling_frist_wirkt_int(''relance'', ''bestaetigung:1'', 1, ''tage'') then 1 else 0 end;',
+    ' /* f2b:4 */'),
+    ('fristen', 'public.bestaetigung_einsatzplanung_erinnern(timestamp with time zone)', 'v_stufe := case when v_tage >= 3 then 2 when v_tage >= 1 then 1 else 0 end;',
+    'v_stufe := case when v_tage >= public.zwilling_frist_wirkt_int(''relance'', ''bestaetigung_einsatzplanung:2'', 3, ''tage'') then 2 when v_tage >= public.zwilling_frist_wirkt_int(''relance'', ''bestaetigung_einsatzplanung:1'', 1, ''tage'') then 1 else 0 end;',
+    ' /* f2b:5 */'),
+    ('fristen', 'public._fz_tuev_soll(jsonb,timestamp with time zone,boolean)', '-- lot T6a : les paliers et la priorité réglés (zwilling:signal_regler_1204 AN seulement ; AUS : null, la règle d''hier) (hier : —)',
+    '-- lot T6a : les paliers et la priorité réglés (zwilling:signal_regler_1204 AN seulement ; AUS : null, la règle d''hier) (hier : —)' || E'\n  v_rt := public.zwilling_frist_waechter_tage(''fahrzeug_tuev_laeuft_ab'', v_rt);', '   -- f2b:6'),
+    ('fristen', 'public._fz_tuev60_soll(jsonb,timestamp with time zone)', '-- lot T6a : les paliers et la priorité réglés (zwilling:signal_regler_1204 AN seulement ; AUS : null, la règle d''hier) (hier : —)',
+    '-- lot T6a : les paliers et la priorité réglés (zwilling:signal_regler_1204 AN seulement ; AUS : null, la règle d''hier) (hier : —)' || E'\n  v_rt := public.zwilling_frist_waechter_tage(''fahrzeug_tuev_laeuft_ab'', v_rt);', '   -- f2b:7'),
+    ('fristen', 'public._fz_fs_soll(jsonb,jsonb,timestamp with time zone)', '-- lot T6a : les paliers et la priorité réglés (zwilling:signal_regler_1204 AN seulement ; AUS : null, la règle d''hier) (hier : —)',
+    '-- lot T6a : les paliers et la priorité réglés (zwilling:signal_regler_1204 AN seulement ; AUS : null, la règle d''hier) (hier : —)' || E'\n  v_rt := public.zwilling_frist_waechter_tage(''fuehrerschein_laeuft_ab'', v_rt);', '   -- f2b:8'),
+    ('fristen', 'public._fz_fs60_soll(jsonb,jsonb,timestamp with time zone)', '-- lot T6a : les paliers et la priorité réglés (zwilling:signal_regler_1204 AN seulement ; AUS : null, la règle d''hier) (hier : —)',
+    '-- lot T6a : les paliers et la priorité réglés (zwilling:signal_regler_1204 AN seulement ; AUS : null, la règle d''hier) (hier : —)' || E'\n  v_rt := public.zwilling_frist_waechter_tage(''fuehrerschein_laeuft_ab'', v_rt);', '   -- f2b:9'),
+    ('simulator', 'public.zwilling_szenario_rechnen(text,jsonb)',
     'raise exception ''Unbekannte Szenario-Art'' using errcode = ''22023'';',
     'if p_art in (''ausfall_personal'', ''plan'', ''ablauf_ausfall'', ''fahrgemeinschaft'') and public.zwilling_leitstand_an() then return public.zwilling_f2b_szenario(p_art, p_eingaben); end if; raise exception ''Unbekannte Szenario-Art'' using errcode = ''22023'';',
-    ' /* f2b:10 */');
-  -- f2b:11 : une sorte neuve n'est jamais qu'une Übung
-  perform public.zwilling_f2b_greffen('public.zwilling_szenario_speichern(text,text,text,jsonb)',
+    ' /* f2b:10 */'),
+    ('simulator', 'public.zwilling_szenario_speichern(text,text,text,jsonb)',
     'v_erg := public.zwilling_szenario_rechnen(p_art, p_eingaben);',
     'if p_art in (''ausfall_personal'', ''plan'', ''ablauf_ausfall'', ''fahrgemeinschaft'') and p_modus <> ''training'' then raise exception ''Nur als Übung'' using errcode = ''0A000''; end if; v_erg := public.zwilling_szenario_rechnen(p_art, p_eingaben);',
-    ' /* f2b:11 */');
+    ' /* f2b:11 */')
+  ) x(teil, fn, motiv, neu, marke);
+$$;
+revoke all on function public.zwilling_f2b_greffen_liste() from public, anon, authenticated, service_role;
+
+-- retirer une greffe : le texte d'hier, au caractère près (absente : rien)
+create or replace function public.zwilling_f2b_entgreffen(p_fn text, p_motiv text, p_neu text, p_marke text)
+returns boolean language plpgsql volatile security definer set search_path = '' as $$
+declare
+  v_def text;
+begin
+  if to_regprocedure(p_fn) is null then return false; end if;
+  v_def := pg_get_functiondef(to_regprocedure(p_fn));
+  if strpos(v_def, p_neu || p_marke) = 0 then return false; end if;
+  execute replace(v_def, p_neu || p_marke, p_motiv);
+  return true;
 end;
-$greffe2$;
+$$;
+revoke all on function public.zwilling_f2b_entgreffen(text, text, text, text) from public, anon, authenticated, service_role;
+
+-- LE GESTE : poser les greffes dont la clé est allumée (Geschäftsführung, ou service_role / la pose). Les deux clés
+-- éteintes : 55000, rien n'est touché. Rejouable : une greffe déjà posée n'est pas reposée. → { gesetzt:[marque…] }
+create or replace function public.zwilling_f2b_anwenden()
+returns jsonb language plpgsql volatile security definer set search_path = '' as $$
+declare
+  g record;
+  v_out text[] := '{}';
+  v_fr boolean := public.zwilling_fristen_wirken_an();
+  v_ls boolean := public.zwilling_leitstand_an();
+begin
+  perform public.netz_frist_mindest_gf();
+  if not v_fr and not v_ls then raise exception 'Ausgeschaltet' using errcode = '55000'; end if;
+  for g in select * from public.zwilling_f2b_greffen_liste() loop
+    continue when (g.teil = 'fristen' and not v_fr) or (g.teil = 'simulator' and not v_ls);
+    perform public.zwilling_f2b_greffen(g.fn, g.motiv, g.neu, g.marke);
+    v_out := v_out || btrim(g.marke);
+  end loop;
+  return jsonb_build_object('gesetzt', to_jsonb(v_out));
+end;
+$$;
+revoke all on function public.zwilling_f2b_anwenden() from public, anon;
+grant execute on function public.zwilling_f2b_anwenden() to authenticated, service_role;
+
+-- LE RETOUR : toutes les greffes retirées (toujours permis : il rend l'app d'hier). → { entfernt:[marque…] }
+create or replace function public.zwilling_f2b_zurueck()
+returns jsonb language plpgsql volatile security definer set search_path = '' as $$
+declare
+  g record;
+  v_out text[] := '{}';
+begin
+  perform public.netz_frist_mindest_gf();
+  for g in select * from public.zwilling_f2b_greffen_liste() loop
+    if public.zwilling_f2b_entgreffen(g.fn, g.motiv, g.neu, g.marke) then v_out := v_out || btrim(g.marke); end if;
+  end loop;
+  return jsonb_build_object('entfernt', to_jsonb(v_out));
+end;
+$$;
+revoke all on function public.zwilling_f2b_zurueck() from public, anon;
+grant execute on function public.zwilling_f2b_zurueck() to authenticated, service_role;
 
 -- ③ la cinquième boucle : la prévision d'une semaine à venir, puis la comparaison ----------------------------------------
 create table if not exists public.zwilling_prognose_woche (

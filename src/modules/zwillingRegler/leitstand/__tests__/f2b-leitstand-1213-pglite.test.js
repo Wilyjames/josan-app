@@ -1,6 +1,7 @@
 // ============================================================
 //  Z1 · lot F2B (13.12.2026) — 20261213700000_zwilling_f2b_leitstand, sur l'arbre ENTIER des migrations.
-//   ① le fichier : additif, RLS, aucune paie ; l'inverse n'efface rien
+//   ① le fichier : additif, RLS, aucune paie ; l'inverse n'efface rien ; À LA POSE les corps d'hier à l'octet ; le geste
+//      zwilling_f2b_anwenden (clé allumée, Geschäftsführung) pose chaque greffe une fois, zwilling_f2b_zurueck les retire
 //   ② l'aide zwilling_frist_wirkt : clé AUS = hier ; Frist réglée = elle ; autre unité = hier
 //   ③ les greffes, de bout en bout : délai d'étape du Netz (netz_motor_vorgang_oeffnen), « Aufgabe eskaliert »
 //      (aufgabe_eskalation_soll), waechter TÜV 60 (_fz_tuev60_soll), paliers du Netz (zwilling_frist_netz_palier)
@@ -29,10 +30,10 @@ const q = async (sql, p) => (await W.query(sql, p)).rows;
 const als = async (k, sql, p) => {
   await W.exec("begin");
   try {
-    if (k === "service") await W.exec("set local role service_role");
+    if (k === "service") { await q("select set_config('request.jwt.claims', $1, true)", [J({ role: "service_role" })]); await W.exec("set local role service_role"); }
     else {
-      await q("select set_config('request.jwt.claims', $1, true)", [J({ sub: KONTEN[k].sub, role: "authenticated" })]);
-      await W.exec("set local role authenticated");
+      await q("select set_config('request.jwt.claims', $1, true)", [J(k === "anon" ? { role: "anon" } : { sub: KONTEN[k].sub, role: "authenticated" })]);
+      await W.exec(`set local role ${k === "anon" ? "anon" : "authenticated"}`);
     }
     const r = (await q(sql, p))[0].r;
     await W.exec("commit");
@@ -75,10 +76,30 @@ describe("① le fichier", () => {
     const code = MIG.split("\n").filter((l) => !l.trim().startsWith("--")).join("\n");
     expect(code).not.toMatch(/\bdelete\s+from\b/i);
     expect(code).not.toMatch(/\b(drop|truncate)\s+(table|function|policy|column)\b/i);
+    expect(code).not.toMatch(/perform public\.zwilling_f2b_greffen\('/);   // aucune greffe à la pose
     expect([...code.matchAll(/alter table ([\w.]+)/gi)].map((m) => m[1]).every((t) => ["public.zwilling_szenario", "public.zwilling_prognose_woche"].includes(t))).toBe(true);
     expect(code).toContain("alter table public.zwilling_prognose_woche enable row level security");
     expect(code).not.toMatch(/public\.lohn|\blohn\w*\s*\(/i);
     expect(INV).not.toMatch(/\b(delete|drop|truncate)\b/i);
+  });
+  it("à la pose : chaque corps greffable = celui d'hier, à l'octet", async () => {
+    for (const [fn] of GREFFEN) expect(await def(fn), fn).toBe(HIER[fn]);
+  });
+  it("le geste : clés éteintes 55000, hors Leitung 42501 ; clés allumées : chaque greffe une fois ; retour à l'octet ; rejouable", async () => {
+    await ohne(FR, LS);
+    expect(await als("chefin", "select public.zwilling_f2b_anwenden() r")).toBe("55000");
+    await schalter({ [FR]: "an", [LS]: "an" });
+    expect(await als("ma", "select public.zwilling_f2b_anwenden() r")).toBe("42501");
+    expect(await als("anon", "select public.zwilling_f2b_anwenden() r")).toBe("42501");
+    expect((await als("chefin", "select public.zwilling_f2b_anwenden() r")).gesetzt).toHaveLength(12);
+    expect((await als("chefin", "select public.zwilling_f2b_zurueck() r")).entfernt).toHaveLength(12);
+    for (const [fn] of GREFFEN) expect(await def(fn), fn).toBe(HIER[fn]);
+    // une clé seule : sa partie seule
+    await ohne(LS);
+    expect((await als("chefin", "select public.zwilling_f2b_anwenden() r")).gesetzt).toHaveLength(10);
+    await schalter({ [LS]: "an" });
+    await als("service", "select public.zwilling_f2b_anwenden() r");
+    await als("service", "select public.zwilling_f2b_anwenden() r");   // rejouable
   });
   it("chaque greffe est posée une fois, et seule : le reste du texte est celui d'hier", async () => {
     for (const [fn, marken] of GREFFEN) {
@@ -240,7 +261,10 @@ describe("⑥ inverse", () => {
     for (const [fn] of GREFFEN) expect(await def(fn), fn).toBe(HIER[fn]);
     expect(await als("chefin", "select public.zwilling_lernen_lesen() r")).toBe("42501");
     expect((await q("select count(*)::int n from public.zwilling_prognose_woche"))[0].n).toBe(vorher);
-    await W.exec(MIG);   // rejouable : les greffes reviennent
+    await W.exec(MIG);   // rejouable : rien n'est greffé à la pose ; le geste les remet
+    for (const [fn] of GREFFEN) expect(await def(fn), fn).toBe(HIER[fn]);
+    await schalter({ [FR]: "an", [LS]: "an" });
+    expect((await als("chefin", "select public.zwilling_f2b_anwenden() r")).gesetzt).toHaveLength(12);
     for (const [fn, marken] of GREFFEN) for (const m of marken) expect((await def(fn)).split(m).length - 1, `${fn} ${m}`).toBe(1);
   });
 });
