@@ -68,3 +68,8 @@ options et leviers d'hier, sans champ neuf. Banc : `q1-aktoren-1213.test.js` ①
 (« Hebel: … », ou « Kein Hebel im Katalog — dieses Ziel wird nicht geregelt. ») ; « Frist einstellen » refuse un Soll
 (sorte « Ziel ») sur un objectif sans levier ou inconnu (`zielOhneHebelGrund`). Clé AUS : aucune ligne neuve, aucun refus neuf.
 Banc : `q1-aktoren-1213.test.js` ② ; captures `captures-q1/hebel-*`.
+#48 : chaque action et décision du catalogue porte son effet sur les maillons (`q1Konzept/wirkung.js` sur l'extrait engendré
+`q1Konzept/katalogAuszug.js` ; régénérer : `node scripts/zwilling/katalog-wirkung.mjs`). Les options d'une exception, après
+« Jetzt lösen », sont classées par leur effet sur la boucle générale (`sollLuecke` : l'écart mesuré au Soll de chaque maillon,
+goulot double ; sans écart mesuré : 1 par maillon) ; le Leitstand (et sa version premium) dit l'effet de chaque option. Clé AUS :
+aucune option ne porte d'effet, l'ordre d'hier. Banc : `q1-aktoren-1213.test.js` ③ ; captures `captures-q1/wirkung-*`.

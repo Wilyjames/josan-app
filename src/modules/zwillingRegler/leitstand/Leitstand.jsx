@@ -24,6 +24,7 @@ import { ausnahmen, zustandKacheln, ZEITRAEUME, zeitraumFenster } from "./ausnah
 import { leitstandPorten, refusText, useLeitstandDaten } from "./laden.js";
 import { leitstandAn } from "./schalter.js";
 import { premiumUeberallAn } from "../premium/schalter.js"; import LeitstandPremium from "../premium/LeitstandPremium.jsx";   // Z1 D1 (13.12)
+import { wirkungText } from "../q1Konzept/wirkung.js";   // Q1 #48 (zwilling:q1_konzept_1213) : l'effet de chaque geste ; AUS : aucune option ne porte d'effet
 
 export const LS_TITEL = "Leitstand";
 const nf = (x, d = 1) => new Intl.NumberFormat("de-DE", { maximumFractionDigits: d }).format(x);
@@ -137,7 +138,7 @@ export function LeitstandAnsicht({ daten, faelle = [], heute, jetzt = new Date()
     const bed = bedingungenMessen(fq, v.einsaetze);
     const soll = sollJeGliederVoll(daten.soll ? daten.soll.soll : [], anteileAusHistorie(daten.historie ? daten.historie.zeilen : []), { gemessen: v.gemessen, ...(q1 ? { fristen: q1.fristen, vertrag: q1.vertrag } : {}) });
     const kq = q1 ? ketteMitSollEngpass(v.kette, soll) : v.kette;   // Q1 #47 (décision Z1) : goulot = plus grand écart au Soll ; AUS : la chaîne d'hier
-    const aus = ausnahmen(fq, { einsaetze: v.einsaetze, katalogProfile: (regel) => katalogProfileFuerRegel(regel), engpass: q1 ? kq.engpass : null });
+    const aus = ausnahmen(fq, { einsaetze: v.einsaetze, katalogProfile: (regel) => katalogProfileFuerRegel(regel), engpass: q1 ? kq.engpass : null, kette: q1 ? kq : null });
     const gewichte = profilSollAusGesamt(kq, soll, q1 ? [...bed, q1.organisation] : bed);
     return { ...v, bed, soll, aus, gewichte, kacheln: zustandKacheln({ kette: kq, bed, aus }), ...(q1 ? { kette: kq, bilanz: q1.bilanz } : {}) };
   }, [daten, faelle, fenster.montag, fenster.bis, fenster.vorschau, heute]);
@@ -288,6 +289,7 @@ export function LeitstandAnsicht({ daten, faelle = [], heute, jetzt = new Date()
                         disabled={!onGehZu} title={!onGehZu ? tt("Für diesen Schritt gibt es kein Ziel-Fenster in deinem Menü.") : undefined} onClick={() => option(a, o, i)}>{tt(o.text)}</button>
                     ))}
                   </div>
+                  {a.optionen.slice(1).filter((o) => o.wirkung).map((o) => <span key={`w:${o.text}`} className="zlv-meta" data-wirkung="" style={{ fontSize: "var(--fs-xs)", color: "var(--tx-muted)", lineHeight: 1.4, overflowWrap: "anywhere" }}>{tt(o.text)} — {wirkungText(o.wirkung)}</span>)}{/* Q1 #48 : AUS → rien */}
                 </li>
               ))}
             </ul>

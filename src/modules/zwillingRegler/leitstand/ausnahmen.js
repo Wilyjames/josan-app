@@ -51,7 +51,7 @@ export function profileDerRegel(regel, { katalogProfile = null, verantwortlich =
  * @param ctx       { einsaetze, katalogProfile, max }
  * @returns [{ regel, text, ic, stunden, stundenArt, faelle, profile, optionen:[{text, view, anker}], erste }]
  */
-export function ausnahmen(faelle = [], { einsaetze = [], katalogProfile = null, max = 6, engpass = null } = {}) {
+export function ausnahmen(faelle = [], { einsaetze = [], katalogProfile = null, max = 6, engpass = null, kette = null } = {}) {
   const je = new Map();
   (Array.isArray(faelle) ? faelle : []).forEach((a, i) => {
     if (!a || !a.aktion || !txt(a.aktion.view)) return;   // sans action possible : pas montré
@@ -74,6 +74,11 @@ export function ausnahmen(faelle = [], { einsaetze = [], katalogProfile = null, 
       const optionen = [erste, ...weitere].slice(0, 3);
       if (optionen.length < 2) optionen.push({ text: "In die Aufgabenliste", view: "todosall", anker: null });
       if (q1KonzeptAn()) for (const o of optionen) o.katalog = optionZeile(g.regel, o.text, (REGEL_ANKER[g.regel] || {}).id);   // Q1 #17 : la ligne du geste ; AUS : rien
+      if (q1KonzeptAn()) {   // Q1 #48 : l'effet de chaque geste sur les autres maillons ; les autres options classées par leur effet sur la boucle générale
+        for (const o of optionen) { o.wirkung = katalogWirkung(katalogZeile(o.katalog)); o.gewicht = wirkungGewicht(o.wirkung, kette); }
+        const rest = optionen.slice(1).map((o, i) => [o, i]).sort(([a, i], [b, j]) => (b.gewicht - a.gewicht) || (i - j)).map(([o]) => o);
+        optionen.splice(1, rest.length, ...rest);
+      }
       return { regel: g.regel, text: g.text, ic: g.ic, stunden: g.stunden, stundenArt: g.stundenArt, faelle: g.faelle,
         profile: profileDerRegel(g.regel, { katalogProfile, verantwortlich: g.verantwortlich }), optionen, erste: g.erste };
     });
@@ -123,3 +128,5 @@ export function wocheMitMontag(weeks, montag, isoVonWoche) {
 }
 import { optionZeile } from "../q1Konzept/aktoren.js";   // Q1 #17 (zwilling:q1_konzept_1213)
 import { REGEL_ANKER } from "../anker.js";
+import { katalogWirkung, wirkungGewicht } from "../q1Konzept/wirkung.js";   // Q1 #48 (zwilling:q1_konzept_1213)
+import { katalogZeile } from "../q1Konzept/katalogAuszug.js";

@@ -75,8 +75,25 @@ export function engpassNachSoll(kette, soll = {}) {
 /** La chaîne avec le goulot du Soll (clé AN) : engpass remplacé, engpassLuecke posé. */
 export const ketteMitSollEngpass = (kette, soll) => {
   const e = engpassNachSoll(kette, soll);
-  return { ...kette, engpass: e.engpass, engpassLuecke: e.luecke_h };
+  return { ...kette, engpass: e.engpass, engpassLuecke: e.luecke_h, sollLuecke: sollLuecken(kette, soll) };
 };
+
+/** Q1 #48 : l'écart au Soll (h) de CHAQUE maillon mesuré (jamais estimé), comme le goulot ; {} sans base mesurée. */
+export function sollLuecken(kette, soll = {}) {
+  const out = {};
+  if (!kette || !Array.isArray(kette.glieder)) return out;
+  const g1 = kette.glieder[0];
+  const basis = g1 && g1.gemessen ? num(g1.wirksam) : null;
+  if (basis == null || !(basis > 0)) return out;
+  for (const g of kette.glieder) {
+    if (!g || g.nr === 1 || !g.gemessen || g.geschaetzt) continue;
+    const s = soll && soll[g.nr] ? num(soll[g.nr].wert) : null;
+    if (s == null || !(s > 0)) continue;
+    const l = R1(basis * s - (num(g.wirksam) || 0));
+    if (l > 0) out[g.nr] = l;
+  }
+  return out;
+}
 
 /** Tri stable : ce qui débloque le maillon goulot d'abord, puis l'ordre reçu (celui d'hier). `regelVon(x)` lit la règle. */
 export function nachEngpass(liste, engpass, regelVon = (x) => x && x.regel) {

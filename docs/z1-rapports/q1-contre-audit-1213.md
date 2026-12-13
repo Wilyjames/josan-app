@@ -19,8 +19,8 @@ regler-verlauf-1213. Clés allumées dans les bancs : `zwilling:leitstand_voll_1
 `zwilling:alle_sinne_1213`, `zwilling:ein_zustand_1213` (aucune clé interdite).
 
 **Compte** (audit sur la fusion) : OK **24** · PARTIEL **41** · MANQUE **4** · HORS PORTÉE **1** (total 70).
-**Après correction sous clé** `zwilling:q1_konzept_1213` : OK **24** · PARTIEL **32** · CORRIGÉ **13** · MANQUE **0** · HORS PORTÉE **1**
-(4 MANQUE ; chantier ① : #5, #25, #55, #58 ; chantier ② : #65, #66, #67, #70 ; chantier ③ : #22 (#17 en partie). #56 et #68 corrigés en partie, comptés PARTIEL.)
+**Après correction sous clé** `zwilling:q1_konzept_1213` : OK **24** · PARTIEL **31** · CORRIGÉ **14** · MANQUE **0** · HORS PORTÉE **1**
+(4 MANQUE ; chantier ① : #5, #25, #55, #58 ; chantier ② : #65, #66, #67, #70 ; chantier ③ : #22, #48 (#17 en partie). #56 et #68 corrigés en partie, comptés PARTIEL.)
 Les quatre MANQUE : **#33** (le bilan ne referme pas la boucle), **#42** (condition Système sans règle), **#47** (le goulot ne
 fixe aucune priorité), **#57** (rang 3 du Soll — les échéances — jamais fourni). Ils sont codés sous clé dans un second temps
 (section « Les quatre MANQUE corrigés » en fin de rapport).
@@ -90,7 +90,7 @@ Ligne 19 : HORS PORTÉE confirmé (bloc b) de 050000 neutralisé, refus de `rech
 | 45 | Somme des pertes sans double compte | q1-kapitel-3 › #45 ; relancés stundenkette-1213 (600 tirages), hotfix-kette-1213 (1500 mondes) | OK |
 | 46 | Descendre d'un clic | q1-kapitel-3 › #46 (premiumDrill) ; relancé concept-reste-1213-premium | OK |
 | 47 | Le maillon le plus faible fixe la priorité de tous | q1-kapitel-3 › #47 (goulot calculé, ignoré par ausnahmen et profilZieleVoll) | CORRIGÉ (sous clé, banc q1-konzept-1213 ②) — était MANQUE : le goulot ne réordonnait rien |
-| 48 | Chaque action porte ses effets croisés | q1-kapitel-3 › #48 ; relancé raccord-36-1213 | PARTIEL — aucune colonne d'effets au catalogue ; querWirkung seul |
+| 48 | Chaque action porte ses effets croisés | q1-kapitel-3 › #48 ; relancé raccord-36-1213 | CORRIGÉ (sous clé, chantier ③) — était PARTIEL : aucune colonne d'effets au catalogue ; querWirkung seul. Chaque action et décision (1254 lignes, extrait engendré `q1Konzept/katalogAuszug.js` par `scripts/zwilling/katalog-wirkung.mjs`, sans colonne neuve en base) porte son effet : maillons directs (profils), conditions, effets croisés de son domaine (le remplaçant : couvre la Schicht, belastet Unterkunft, Fahrt, Einweisung, LV) ; 1060 lignes en ont un, les 194 autres vont aux personnes, pas à un maillon. Les options d'une exception sont classées par leur effet sur la boucle générale (écart MESURÉ au Soll de chaque maillon, goulot double) et l'écran dit l'effet. Banc q1-aktoren ③ ; captures wirkung-* |
 | 49 | 3 actions triées par heures débloquées pour la chaîne | q1-kapitel-3 › #49 | PARTIEL — deux mesures d'heures pour le même fait (ziele.js / effekt.js) |
 | 50 | Ce qui n'est pas en heures garde son unité | q1-kapitel-3 › #50 | PARTIEL — droits sans unité ; qualité des données et Lexoffice non mesurés |
 

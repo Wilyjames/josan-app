@@ -5,6 +5,8 @@
 //      Clé AUS : les options et les leviers d'hier, à l'octet.
 //   ② #22 · pas d'objectif sans levier : chaque objectif a SES leviers (lignes réelles) ; un objectif sans levier est dit,
 //      et le Regler refuse d'y poser un Soll (les deux onglets Fristen). Clé AUS : rien de neuf.
+//   ③ #48 · chaque action du catalogue (1254) porte ses effets sur les maillons (direct, conditions, effets croisés) ;
+//      les options sont classées par leur effet sur la boucle générale (écart MESURÉ au Soll, goulot double). Clé AUS : rien.
 //  DONNÉES INVENTÉES.
 // ============================================================
 import fs from "node:fs";
@@ -146,5 +148,69 @@ describe("② #22 · pas d'objectif sans levier", () => {
     const A = (await import("../leitstand/ProfilZieleVoll.jsx")).ProfilZieleVollAnsicht;
     const Z = await import("../leitstand/ziele.js");
     expect(text(r(h(A, { drole: "lohn", r: Z.profilZieleVoll("lohn", kompass, { heute: "2026-12-13" }) })))).not.toContain("Hebel:");
+  });
+});
+
+describe("③ #48 · chaque action porte ses effets sur les autres maillons", () => {
+  it("l'extrait engendré = le catalogue (sorte, domaine, profils) pour chacune des 1254 actions et décisions ; un avis n'agit pas", async () => {
+    const { katalogZeile, KATALOG_AKTIONEN } = await import("../q1Konzept/katalogAuszug.js");
+    const { katalogWirkung } = await import("../q1Konzept/wirkung.js");
+    const aktionen = KATALOG.filter((z) => z.art !== "meldung");
+    expect(KATALOG_AKTIONEN).toBe(aktionen.length);
+    expect(aktionen).toHaveLength(1254);
+    let mitWirkung = 0;
+    for (const z of aktionen) {
+      expect(katalogZeile(z.id), z.id).toEqual({ id: z.id, art: z.art, d: z.d, v: z.v || [] });
+      const w = katalogWirkung(katalogZeile(z.id));
+      expect(w, z.id).not.toBeNull();
+      if (w.direkt.length || w.bedingungen.length || w.quer.length) mitWirkung += 1;
+      else {   // sans effet : la ligne ne va à aucun profil qui tient un maillon ou une condition (Mitarbeiter, Sakra, Leitung…) et son domaine ne déplace rien
+        const { PROFIL_REGELKREISE } = await import("../etape4/profilRegelkreis.js");
+        const { QUER } = await import("../q1Konzept/wirkung.js");
+        expect((z.v || []).some((p) => PROFIL_REGELKREISE[p] && (PROFIL_REGELKREISE[p].glied || PROFIL_REGELKREISE[p].bedingung)), z.id).toBe(false);
+        expect(QUER[z.d], z.id).toBeUndefined();
+      }
+    }
+    for (const z of KATALOG.filter((x) => x.art === "meldung").slice(0, 20)) expect(katalogZeile(z.id)).toBeNull();
+    expect(katalogWirkung(null)).toBeNull();
+    expect(mitWirkung).toBe(1060);   // mesuré : 1060 lignes sur 1254 portent un effet ; les 194 autres vont aux personnes, pas à un maillon
+  });
+
+  it("le remplaçant (concept § 3) : couvre la Schicht (Geplant, Bestätigt, Durchgeführt) mais demande un logement… et consomme l'enveloppe LV", async () => {
+    const { katalogZeile } = await import("../q1Konzept/katalogAuszug.js");
+    const { katalogWirkung, wirkungText } = await import("../q1Konzept/wirkung.js");
+    const w = katalogWirkung(katalogZeile("7b53b1dddf"));   // « Ersatz vorschlagen / Ersetzen »
+    expect(w.direkt).toEqual(expect.arrayContaining([2, 3, 4]));
+    expect(w.quer.filter((q) => q.art === "belastet").map((q) => q.bedingung || q.glied)).toEqual(["unterkunft", "fahrt", "einweisung", 1]);
+    expect(wirkungText(w)).toBe("Wirkt auf Geplant, Bestätigt, Durchgeführt · belastet Unterkunft, Fahrt, Person eingewiesen, Beauftragt");
+  });
+
+  it("clé AUS : aucune option ne porte d'effet ; l'ordre d'hier", async () => {
+    await lade({});
+    const { ausnahmen, OPTIONEN } = await import("../leitstand/ausnahmen.js");
+    const aus = ausnahmen(Object.keys(OPTIONEN).map((r) => fall(r, "ailleurs")), { max: 99, kette: { sollLuecke: { 2: 50 }, engpass: 2 } });
+    for (const a of aus) {
+      for (const o of a.optionen) expect("wirkung" in o).toBe(false);
+      expect(a.optionen.slice(1).map((o) => o.text)).toEqual(OPTIONEN[a.regel].map(([t]) => t).slice(0, a.optionen.length - 1));
+    }
+  });
+
+  it("clé AN : les options après « Jetzt lösen » sont classées par effet sur la boucle générale (écart mesuré au Soll ; goulot double)", async () => {
+    await lade({ [Q1]: "an" });
+    const { ausnahmen, OPTIONEN } = await import("../leitstand/ausnahmen.js");
+    const kette = { engpass: 5, sollLuecke: { 5: 40, 2: 3 } };
+    const aus = ausnahmen(Object.keys(OPTIONEN).map((r) => fall(r, "ailleurs")), { max: 99, kette });
+    for (const a of aus) {
+      expect(a.optionen[0].text).toBe("Jetzt lösen");
+      const g = a.optionen.slice(1).map((o) => o.gewicht);
+      expect(g, a.regel).toEqual([...g].sort((x, y) => y - x));
+    }
+    // ln_fehlt : « LN vorbereiten » et « Sakra erinnern » agissent sur le goulot Nachgewiesen (40 h × 2)
+    const ln = aus.find((a) => a.regel === "ln_fehlt");
+    expect(ln.optionen[1].gewicht).toBeGreaterThanOrEqual(80);
+    // sans écart mesuré : 1 par maillon aidé, moins ½ par charge — jamais un chiffre inventé
+    const ohne = ausnahmen([fall("schicht_problem", "ailleurs")], { kette: null })[0];
+    const ersatz = ohne.optionen.find((o) => o.text === "Ersatz vorschlagen");
+    expect(ersatz.gewicht).toBe(ersatz.wirkung.direkt.length - 2);   // 3 maillons (2, 3, 4) + 1 via les conditions déjà comptées ; 4 charges
   });
 });

@@ -32,6 +32,12 @@ const projekte = q.get("leer") === "1" ? [] : [
   projekt("p2", "Weichenerneuerung Süd (erfunden)", 800, 210, "2026-11-16", "2027-01-29"),
   projekt("p3", "Bahnsteig West (erfunden)", 300, 0, "2026-12-14", "2027-02-26"),
 ];
+// ?wirkung=1 (HF2 Q1 #48) : des faits avec une porte d'action, pour voir l'effet de chaque option (inventés)
+const FAELLE = q.get("wirkung") === "1" ? [
+  { id: "w1", regel: "schicht_problem", text: "Schicht auf Problem-Status", sid: "KW51-zukunft-A-0", aktion: { view: "einsatzplan" } },
+  { id: "w2", regel: "ln_fehlt", text: "LN fehlt", anzahl: 2, aktion: { view: "lnmanagement" } },
+  { id: "w3", regel: "kraftstoff_offen", text: "Kraftstoff-Anfrage offen", anzahl: 3, aktion: { view: "kraftstoff" } },
+] : K.faelle();
 const daten = { weeks: [], lnState: {}, istState: {}, projekte, soll: { soll: [], darf_regeln: true }, historie: { zeilen: [] }, fristen: [], quellen: {}, stand: "2026-12-10T08:00:00.000Z", kontoFehltMa: [] };
 const SOLL = { weeks: K.wochen(), lnState: K.lnState(), istState: {}, projekte: [{ id: "pA", titel: "Gleis 3 (erfunden)", baustellen: [K.BAUSTELLEN.A] }, { id: "pB", titel: "Weiche 12 (erfunden)", baustellen: [K.BAUSTELLEN.B] }],
   soll: { soll: [{ ziel: "gesamt", wert: 0.9, einheit: "anteil", art: "ersetzt", stand: "2026-12-01" }], darf_regeln: true }, historie: { zeilen: [] }, fristen: [], quellen: {}, stand: K.JETZT,
@@ -42,8 +48,8 @@ const profilR = () => profilZieleVoll("einsatzleiter", { gelesen: true, aufgaben
 createRoot(document.getElementById("root")).render(
   <div className="shell"><aside className="side no-print" aria-label="Menü (Attrappe)" /><main className="main"><div className="content">
     {q.get("profil") === "1" ? <ProfilZieleVollAnsicht drole="einsatzleiter" r={profilR()} porten={{}} />
-      : q.get("soll") === "1" && q.get("ultra") === "1" ? <LeitstandPremiumAnsicht daten={SOLL} faelle={K.faelle()} heute={K.HEUTE} jetzt={new Date(K.JETZT)} darf porten={{}} />
-      : q.get("soll") === "1" ? <LeitstandAnsicht daten={SOLL} faelle={K.faelle()} heute={K.HEUTE} jetzt={new Date(K.JETZT)} darf porten={{}} />
+      : q.get("soll") === "1" && q.get("ultra") === "1" ? <LeitstandPremiumAnsicht daten={SOLL} faelle={FAELLE} heute={K.HEUTE} jetzt={new Date(K.JETZT)} darf porten={{}} />
+      : q.get("soll") === "1" ? <LeitstandAnsicht daten={SOLL} faelle={FAELLE} heute={K.HEUTE} jetzt={new Date(K.JETZT)} darf porten={{}} />
       : <LeitstandAnsicht daten={daten} faelle={[]} heute={HEUTE} jetzt={new Date("2026-12-10T08:00:00.000Z")} darf porten={{}} />}
   </div></main></div>,
 );

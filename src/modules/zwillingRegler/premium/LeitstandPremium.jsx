@@ -16,6 +16,7 @@ import { ZEITRAEUME } from "../leitstand/ausnahmen.js";
 import { refusText } from "../leitstand/laden.js";
 import { Zp, ZpKarte, ZpKopf, ZpZahlen, ZpZahl, ZpKette, ZpUmschalter, ZpAbschnitt, ZpListe, ZpZeile, ZpStatus, ZpAktion, ZpBalken, ZpRuhig, ZpLeer, ZpFehler, ZpMeldung } from "./Teile.jsx";
 import { BilanzSchluss } from "../q1Konzept/BilanzSchluss.jsx";   // Q1 #33
+import { wirkungText } from "../q1Konzept/wirkung.js";   // Q1 #48 (zwilling:q1_konzept_1213) : AUS → aucune option ne porte d'effet
 
 const nf = (x, d = 1) => new Intl.NumberFormat("de-DE", { maximumFractionDigits: d }).format(x);
 const fmt = (h) => (h == null ? "—" : `${nf(h)} h`);
@@ -156,7 +157,7 @@ export default function LeitstandPremium({ s }) {
                       : <ZpStatus stand="offen">{a.faelle} {tt(a.faelle === 1 ? "Fall" : "Fälle")}</ZpStatus>}
                     mehr={<div className="zp-reihe">{a.optionen.map((o, j) => (
                       <ZpAktion key={`${o.text}:${j}`} art={i > 0 ? "leise" : j === 0 ? "prim" : "sek"} data-geste="leitstand-option" disabled={!onGehZu} title={ohneZiel} onClick={() => option(a, o, j)}>{tt(o.text)}</ZpAktion>
-                    ))}</div>} />
+                    ))}{a.optionen.slice(1).filter((o) => o.wirkung).map((o) => <span key={`w:${o.text}`} className="zp-zeile-meta" data-wirkung="" style={{ flexBasis: "100%" }}>{tt(o.text)} — {wirkungText(o.wirkung)}</span>)}</div>} />
                 ))}
               </ZpListe>
             ) : <ZpLeer titel={tt("Keine Ausnahme mit Handlung offen.")} />}
