@@ -4,6 +4,8 @@ Tenu par C (13.12, ~21:15). Tableau : `docs/z1-rapports/TABLEAU-FINAL-CONCEPT-12
 
 État attendu après la pose 2 : « an (pose 1) » = déjà allumée en prod ; « an (pose 2) » = allumée avec la pose 2. Code : « prod » = sur la candidate ; « fusion » = arrive avec la pose 2 ; « — » = pas de sha cité dans la ligne, le code est celui de la clé (pose 1 : en prod ; pose 2 : sur la fusion, présence vérifiée par ALLUMAGE).
 
+**Pose 3 (décision Z1, 13.12 22:16)** : `zwilling:grenzen_l7_1213` (L7 98fad4ec74 : lignes 68, 85, 201), E8 (372, 385), A5 (351), R214 (214) et les écrans de l'Assistent partent après la pose 2 ; la correction de 731200 par L7 devient une migration neuve de la pose 3.
+
 ## Listes à part
 
 **(a) Ligne sans clé dans une liste d'allumage** : 183 — classée « sous clé » mais sans clé (rapport de couverture KATALOG-ABDECKUNG, anker.js) : c'est un FAIT sans clé, rien à allumer.
