@@ -226,6 +226,42 @@ describe("Q7e — la garde de F5b (710000) tourne avec search_path vide (720300)
   });
 });
 
+describe("Q7k — F2b 700000 (le geste des greffes) et MESURE 631500 (étapes du LN), exécutés", () => {
+  const KOERPER = "select md5(string_agg(pg_get_functiondef(p.oid), '|' order by p.oid)) h from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public'";
+  it("zwilling_f2b_anwenden / _zurueck : la Geschäftsführung seule passe la garde ; tout autre compte 42501 et aucun corps ne change (absentes : rien)", async () => {
+    const da = (await db.query(`select to_regprocedure('public.zwilling_f2b_anwenden()') is not null a`)).rows[0].a;
+    if (!da) return void expect(ZWEIGE.some((f) => f.startsWith("20261213700000_"))).toBe(false);
+    const vorher = (await db.query(KOERPER)).rows[0].h;
+    for (const fn of ["zwilling_f2b_anwenden", "zwilling_f2b_zurueck"]) {
+      for (const w of ALLE) {
+        const r = await versuch(db, w, `select public.${fn}()::text r`);
+        if (w === "chefin") expect(r.ok || r.code === "55000", `${fn} · chefin : ${r.code}`).toBe(true);
+        else expect(r.code, `${fn} · ${w}`).toBe("42501");
+      }
+    }
+    expect((await db.query(KOERPER)).rows[0].h).toBe(vorher);   // versuch() annule : et rien n'a fui hors de la transaction
+  });
+  it("zwilling_messung_ln_stufen : ouverte exactement à dateien.select (la RLS du Postfach) ; des étapes seulement, aucun nom (absente : rien)", async () => {
+    const da = (await db.query(`select to_regprocedure('public.zwilling_messung_ln_stufen(date,date)') is not null a`)).rows[0].a;
+    if (!da) return void expect(ZWEIGE.some((f) => f.startsWith("20261213631500_"))).toBe(false);
+    {   // une ligne de banc, laissée en place (aucun autre test ne lit ausgangsdokumente)
+      await db.query(`insert into public.ausgangsdokumente (id, wurzel, version, vorlage, sids, zeitraum, zustand, daten)
+        values ('dok-q7k', 'dok-q7k', 1, 'LNW-FWD', '{s-q7k}', jsonb_build_object('von', current_date::text, 'bis', current_date::text),
+          'gesendet', '{"unterschriften": [{"zone": "auftraggeber", "name": "Q7GEHEIM"}], "entscheidungen": []}')`);
+      for (const w of ALLE) {
+        const r = await versuch(db, w, `select public.zwilling_messung_ln_stufen(current_date - 7, current_date) r`);
+        const recht = (await versuch(db, w, `select coalesce(public.authorize('dateien.select'), false) r`)).rows?.[0]?.r === true;
+        if (!recht) { expect(r.code, w).toBe("42501"); continue; }
+        expect(r.ok, `${w} : ${r.code}`).toBe(true);
+        expect(r.rows[0].r.sids).toEqual({ "s-q7k": "unterschrieben" });
+        expect(JSON.stringify(r.rows[0].r)).not.toMatch(/Q7GEHEIM/);
+        expect(r.schrieb).toBe(false);
+      }
+      for (const w of ["ma1", "ma2", "leer"]) expect((await versuch(db, w, `select 1 from public.zwilling_messung_ln_stufen(current_date, current_date) r`)).code).toBe("42501");
+    }
+  });
+});
+
 describe("Q7c ④ — les inverses rendent l'état des branches", () => {
   it("720000 puis 650200 rejoués à l'envers, puis réappliqués", async () => {
     const lies = (d, f) => fs.readFileSync(`supabase/${d}/${f}`, "utf8");
