@@ -182,6 +182,7 @@ Préparation seulement : rien n'est posé ni allumé par cette session.
    - `20261213696150`, `20261213696200`, `20261213696300` : N1 (3bda2aceb7, 83cd22e82f, a22fb1976d) — numéros antérieurs ; à poser avec sa branche ;
    - `20261213700000` : F2b (Leitstand), entre par la branche de HF3 (merge de F2b) ; contrainte des sortes corrigée en union avec 730400 (conflit trouvé par t6 69502c7702, HF3 fait foi) ; t6 Q7q : une table sans classe tabellen_klassen, à corriger par HF3 ;
    - `20261213731200` : t2, ligne 68 (q2_frist_rejeu, lecture seule) — cb5d0b97f0, conforme t6 ef670e15c7 ;
+   - `20261213731400` : N3, lignes 19 et 94 (Krankmeldung ⇒ Ausfall sans motif ⇒ remplacement, sans clé santé) — ordre de la propriétaire, pas encore poussée ;
    - `20261213736100` : HF1, ligne 13 (zwilling_profilziel_soll, search_path vide) — 594453de7d ; numéro confirmé par Z1 (15:17) ; t6 Q7q : une table sans classe tabellen_klassen (werksreset refusé), à corriger par HF1 ;
    - `20261213740100` : HF2, ligne 9 (zwilling_q1_glocke_anker : insert dans zwilling_anker, on conflict do nothing) — pas encore poussée.
 
