@@ -5,6 +5,10 @@ Tenue par C. Présence vérifiée sur `z1/pose-candidate-1213` @bb3b451f97, par 
 Chaque clé s'allume par `read_from["<clé>"] = "an"`. Elle s'éteint par « aus » ou en retirant la ligne, ce qui rend l'écran d'hier.
 **Aucune clé interdite** (contrôle par script contre la liste des règles). Aucune clé de santé. La paie n'est pas touchée.
 
+Décision de Z1 (13.12, 12:36) : la pose qui vient porte la candidate ; les clés absentes de la candidate vont dans la pose suivante, après fusion et nouvelles portes. Le rang reste celui de l'ordre global des dépendances.
+
+## Pose 1 — la candidate
+
 | rang | clé | suppose | migrations à poser avant | code sur la candidate | fiche | remarque |
 |---|---|---|---|---|---|---|
 | 1 | `josan:wissen_voll_1213` | — | — | oui (13 fichiers) | oui | demandée par 2 (porte des domaines) : à allumer avec 2, juste avant |
@@ -26,15 +30,11 @@ Chaque clé s'allume par `read_from["<clé>"] = "an"`. Elle s'éteint par « aus
 | 17 | `zwilling:regler_premium_1213` | 13 ; 5 + 6 (Ziele), 15 (Glieder), 16 (Fristen) | — | oui (5 fichiers) | oui |  |
 | 18 | `zwilling:schliessen_katalog_1213` | 3 | 100000 ✓, 121300 ✓ | oui (3 fichiers) | oui |  |
 | 19 | `zwilling:katalog_ueberall_1213` | 3 | 110000 ✓ | oui (5 fichiers) | oui |  |
-| 19 b | `zwilling:eine_verteilung_1213` | 3 ; la règle `zwilling_verteil_profile` (121300) | 690000 **absente** | **absente** | **non** | HF4 (181/182) |
 | 20 | `zwilling:raccord_36_1213` | 4 | — | oui (3 fichiers) | oui |  |
 | 21 | `josan:wissen_kette_1213` | 1, 5, 8 ou 9 | — | oui (5 fichiers) | oui |  |
 | 22 | `ma:zwilling_einfach_1213` | — | — | oui (2 fichiers) | oui | côté Mitarbeiter (J2) |
 | 23 | `zwilling:concept_reste_1213` | 4, 13 ; 5 + 7 (drill premium) ; 10 (bande) | 170000 ✓ | oui (7 fichiers) | oui |  |
-| 24 | `zwilling:q6_konzept_1213` | 15 | 640100 **absente**, 640500 **absente** | oui (3 fichiers) | oui |  |
-| 25 | `zwilling:q2_konzept_1213` | 17 (Vergleich), 12 (Vorausblick) | — | **absente** | **non** |  |
-| 26 | `zwilling:messung_alles_1213` | 8, 15 | 630000 **absente**, 630900 **absente** | **absente** | **non** |  |
-| 27 | `n3:q2_reste_1213` | 4, 12, 13 | voir la fiche N3 | **absente** | **non** |  |
+| 24 | `zwilling:q6_konzept_1213` | 15 | 640100 **absente**, 640500 **absente** | oui (3 fichiers) | oui | pose 1 = tours 1 et 2 (code présent) ; le 3e tour (migrations 640100-640600) va en pose 2 |
 | 28 | `zwilling:premium_ueberall_1213` | — | — | oui (12 fichiers) | oui | visuel |
 | 29 | `zwilling:digzw_premium_1213` | — | — | oui (3 fichiers) | oui | visuel |
 | 30 | `zwilling:fokus_premium_1213` | — | — | oui (2 fichiers) | oui | visuel |
@@ -43,4 +43,13 @@ Chaque clé s'allume par `read_from["<clé>"] = "an"`. Elle s'éteint par « aus
 | 33 | `planung:bestaetigte_schicht_schutz_1119` | — | — | oui (9 fichiers) | oui | garde des Schichten confirmées (Q3, G6) : doit être AN |
 | 34 | `zwilling:alt_rueckbau_1213` | 3, 19 | — | oui (3 fichiers) | oui | EN DERNIER : après une semaine sans erreur nouvelle, la propriétaire prévenue avant (M4.8) |
 
-**Ce qui manque sur la candidate** : chaque ligne marquée **absente**. Ces clés ou migrations viennent de branches que la candidate n'a pas encore intégrées. Sans elles, la clé ne fait rien (son code n'est pas là) ou ne trouve pas sa fonction serveur.
+## Pose 2 — après la fusion (absentes de la candidate)
+
+| rang | clé | suppose | migrations à poser avant | code sur la candidate | fiche | remarque |
+|---|---|---|---|---|---|---|
+| 19 b | `zwilling:eine_verteilung_1213` | 3 ; la règle `zwilling_verteil_profile` (121300) | 690000 **absente** | **absente** | **non** | HF4 (181/182) |
+| 25 | `zwilling:q2_konzept_1213` | 17 (Vergleich), 12 (Vorausblick) | — | **absente** | **non** |  |
+| 26 | `zwilling:messung_alles_1213` | 8, 15 | 630000 **absente**, 630900 **absente** | **absente** | **non** |  |
+| 27 | `n3:q2_reste_1213` | 4, 12, 13 | voir la fiche N3 | **absente** | **non** |  |
+
+Plus, en pose 2 : les migrations 640100 à 640600 du 3e tour de `zwilling:q6_konzept_1213` (HF3), et le code des branches pas encore fusionnées sous des clés déjà en pose 1 (J2 sous `ma:zwilling_einfach_1213`, Q3 sous `zwilling:raccord_36_1213`). Sans elles, ces clés allumées donnent l'état de la candidate.
