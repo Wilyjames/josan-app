@@ -79,7 +79,7 @@ banc `modul-band-1213` (et `modul-verhalten-1213` pour les comportements) ; capt
 | speicher | Verwaltung & Konformität | Papierkorb | Das Gedächtnis des Zwillings: nachspielen, belegen, rückgängig machen. | `speicher_belege`, `speicher_rueckgaengig` (à coder) | geplant | — | — | banc |
 | diagnose | Kommunikation & Smart | Diagnose | Die Gesundheit des Zwillings: Frische der Messungen, Fehler, Vorhersage gegen Ist. | `diagnose_gesundheit`, `diagnose_vorhersage` | fait sous zwilling:modul_verhalten_1213 | — | — | banc |
 | cockpit | Leitung | Cockpit | Die Kette der Stunde und ihre Ausnahmen. | `cockpit_stundenkette` | fait sous zwilling:modul_verhalten_1213 | schicht, baustelle | tagesberichte_team | banc |
-| gfcockpit | Leitung | Cockpit | Die Kette der Stunde und ihre Ausnahmen. | — | geplant | schicht, baustelle | tagesberichte_team | banc |
+| gfcockpit | Leitung | Cockpit | Die Kette der Stunde und ihre Ausnahmen. | `gf_kette` | fait sous zwilling:modul_verhalten_1213 et la clé du Leitstand | schicht, baustelle | tagesberichte_team | banc |
 | ziele | Leitung | Ziele | Jedes Ziel mit seinem Ist, gemessen, nie erfasst. | `ziele_ist` | fait sous zwilling:modul_verhalten_1213 | — | — | banc |
 | lage | Zwilling | Lage | vue du Zwilling elle-même — pas de seconde bande | — | — | — | — | banc |
 | entscheidungen | Zwilling | Kompass | vue du Zwilling elle-même — pas de seconde bande | — | — | — | — | banc |
