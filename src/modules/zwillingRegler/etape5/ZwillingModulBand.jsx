@@ -19,7 +19,7 @@ import { modulBandAn } from "./schalter.js";
 import { zwillingMelden } from "./zwillingStand.js";
 import { raccord7An } from "../raccord7/schalter.js";
 import { premiumUeberallAn } from "../premium/schalter.js"; import BandPremium from "../premium/BandPremium.jsx";   // Z1 D1 (13.12)
-import { useBandPrognose } from "../q2/bandPrognose.js"; /* Z1 Q2 ligne 83 (AUS : null) */ import VerbundenKnopf from "../../smart/components/VerbundenKnopf.jsx"; import BandReste from "../conceptReste/BandReste.jsx"; import { useBandReste } from "../conceptReste/bandReste.js";   // Z1 C16 (13.12) : zwilling:concept_reste_1213 — AUS : rien
+import { useBandPrognose } from "../q2/bandPrognose.js"; import AbwesenheitErsatz from "../q2/AbwesenheitErsatz.jsx"; /* Z1 Q2 ligne 83 (AUS : null) */ import VerbundenKnopf from "../../smart/components/VerbundenKnopf.jsx"; import BandReste from "../conceptReste/BandReste.jsx"; import { useBandReste } from "../conceptReste/bandReste.js";   // Z1 C16 (13.12) : zwilling:concept_reste_1213 — AUS : rien
 
 const MAX = 4;
 /** « 2026-12-15 » → « Di 15.12. » (jour de Berlin) ; autre chose : tel quel. */
@@ -157,7 +157,7 @@ export default function ZwillingModulBand({ view = "", drole = "", welt = null, 
                     {reste.an ? <BandReste e={e} schutz={s.schutz} plan={reste.plan} faelle={s.faelle} fakten={reste.fakten} go={go} jetzt={jetzt} /> : <Warum e={e} schutz={s.schutz} />}
                     {e.anker && typeof go === "function" ? <button type="button" className="zmb-k" data-geste="oeffnen" onClick={() => gehe(e)}>{tt("Öffnen")}</button> : null}
                     {objekt ? <VerbundenKnopf objekt={objekt} welt={welt} profil={drole} onGehZu={(a) => { if (typeof go === "function" && a && a.view) go(a.view, a.anker ? { anker: a.anker } : undefined); }} /> : null}
-                  </div>
+                  </div>{e.regel === "ausfall" && e.zwillingVia === "zustand" && !lohn ? <AbwesenheitErsatz faktId={e.id} /> : null}
                 </li>
               );
             })}

@@ -18,7 +18,7 @@ import { entscheidungenFuerOhneVeroeffentlichung } from "../../../lib/entscheidu
 import { lektionKurz } from "../../../lib/smart/erfahrungSaetze.js";
 import { useErfahrungLageQuellen } from "../../erfahrung/hooks.js";
 import { raccord7An } from "../raccord7/schalter.js";
-import { R7_GESTEN, schichtBesetzungImpakt, urlaubImpakt, einsaetzeImZeitraum } from "../raccord7/stimme.js";
+import { R7_GESTEN, schichtBesetzungImpakt, urlaubImpakt, einsaetzeImZeitraum } from "../raccord7/stimme.js"; import { q2An } from "../q2/schalter.js"; import AbwesenheitErsatz from "../q2/AbwesenheitErsatz.jsx"; import { zellenImZeitraum } from "../q2/abwesenheitErsatz.js";   // Z1 Q2 ligne 93 (AUS : rien)
 import { premiumUeberallAn } from "../premium/schalter.js"; import ImpaktPremium from "../premium/ImpaktPremium.jsx";   // Z1 D1 (13.12)   // Z1 raccordement 7 (13.12) : deux formulaires d'App.jsx, clé zwilling:raccord_7_1213 (AUS : rien)
 
 const CSS = `
@@ -176,5 +176,5 @@ export default function ImpaktVorschau({ geste = "", f = null, antrag = null, la
     return null;
   }, [ein, sig, w, p, weeks]);   // eslint-disable-line react-hooks/exhaustive-deps
   if (!i) return null;
-  return lektionen !== undefined ? <Karte i={i} lektionen={lektionen} /> : <MitErfahrung i={i} />;
+  return <>{lektionen !== undefined ? <Karte i={i} lektionen={lektionen} /> : <MitErfahrung i={i} />}{geste === "urlaub" && i.schichten > 0 && q2An() ? <AbwesenheitErsatz zellen={zellenImZeitraum(weeks, { name: antrag && antrag.name, von: antrag && antrag.von, bis: antrag && (antrag.bis || antrag.von) })} /> : null}</>;   // Z1 Q2 ligne 93 : la couverture (AUS : la carte d'hier seule)
 }

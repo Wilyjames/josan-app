@@ -165,13 +165,33 @@ les exposer demanderait une migration (non faite). Fichiers : `q2/wocheNachspiel
 Captures : `docs/z1-rapports/captures-q2-1213/leitstand-woche-nachspielen{,-premium,-d1}-{2560,1920,1440,390}-{hell,dunkel}.png`
 — relues : gestes, KW et phrase, tableau damals/heute, aucun débordement, aucune erreur de console.
 
+**AN (14) — ligne 93 du tri de C (Q2 6.P4) : Abwesenheit, la COUVERTURE — remplaçants classés par effet** pour une
+Urlaub à accorder et pour un Ausfall sans motif. Rien n'est recalculé : le moteur est celui de HF3 (« Ersatz nach
+Wirkung », serveur `zwilling_ersatz_optionen` / `zwilling_ersatz_fuer_fakt`, migration 20261213640300) ; le client
+`verhalten/ersatzNachWirkung.js` est la copie IDENTIQUE de celle de hotfix-regler et de F5b. Il classe par la semaine la
+moins chargée, n'écarte personne de déjà planifié, ne lit ni tarif ni motif.
+· Urlaub (aperçu raccord 7, sous la carte « Was diese Entscheidung bewirkt ») : les cases du Wochenplan de la personne
+  dans la période (`q2/abwesenheitErsatz.js`, `zellenImZeitraum` : semaine, bloc, jour, rang ; storniert exclue) ; trois
+  Schichten au plus, chacune avec ses remplaçants ; « und n weitere Schicht(en) — im Wochenplan ». Aucune Schicht : rien.
+· Ausfall sans motif : sous le fait « ausfall » de la file, dans la liste de la bande Zwilling (classique et premium) —
+  le serveur retrouve la case par le fait (référence hachée, aucun nom). Écran de paie : rien.
+Lecture seule : le choix reste un geste du Wochenplan. LIMITE nommée : le moteur serveur (640300) et ses clés
+(`zwilling:leitstand_voll_1213` et `zwilling:q6_konzept_1213`) sont sur hotfix-regler ; d'ici la fusion, et clés
+éteintes, le panneau affiche le refus du serveur en allemand (« Ersatzvorschläge nicht lesbar — bitte erneut versuchen. »
+/ « … gerade ausgeschaltet. »), jamais un faux classement — comme F5b. `AbwesenheitenView.jsx` non touché. Fichiers :
+`q2/abwesenheitErsatz.js`, `q2/AbwesenheitErsatz.jsx`, `verhalten/ersatzNachWirkung.js` (neufs) ;
+`etape5/ImpaktVorschau.jsx` (2 lignes modifiées) ; `etape5/ZwillingModulBand.jsx` (2) ; `premium/BandPremium.jsx` (2).
+Scène `src/modules/zwillingRegler/__tests__/browser/q2-abwesenheit-ersatz.html?v=urlaub|srv|band&prem=1`. Captures :
+`docs/z1-rapports/captures-q2-1213/abwesenheit-ersatz-{urlaub,server,band,band-premium}-*` — relues (le refus d'avant la
+fusion ; la réponse du serveur injectée : rangs, « weitere frei », « niemand frei » ; sans débordement).
+
 **AUS** (absente, « aus », mal écrite) : les trois sortes d'hier, au caractère près ; le Brett d'hier, au caractère près
 (aucune lecture du plan).
 
 **Hors clé (correction d'affichage)** : `reglerPremium/stil.js` — à 390 px, l'écart sous un chiffre (« −96 ») était coupé
 quand la marque « besser » le précédait ; il passe à la ligne.
 
-**Bancs** : `src/modules/zwillingRegler/__tests__/q2-konzept-1213.test.jsx`, `src/modules/anschlaege/__tests__/q2-aushang-schichten-gefahr-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-abwesenheit-prognose-1213.test.jsx`, `src/modules/dispoteam/__tests__/q2-nachricht-aufgabe-1213.test.js`, `src/modules/tagesbericht/__tests__/q2-ziele-des-tages-1213.test.jsx`, `src/modules/abschluss/__tests__/q2-abschluss-hindernisse-1213.test.jsx`, `src/modules/verwaltung/__tests__/q2-anforderung-erfuellt-1213.test.js`, `src/modules/notation/__tests__/q2-notation-fakten-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-chat-problem-1213.test.jsx`, `src/modules/zwillingZustand/__tests__/q2-eine-schlange-1213.test.jsx`, `src/modules/tagesbericht/__tests__/q2-schlange-schirme-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-band-prognose-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-woche-nachspielen-1213.test.jsx`. Scène du Brett : `src/modules/anschlaege/__tests__/browser/q2-brett.html?q2=1&auf=1`. Scène : `hotfix-regler.html?tab=vergleich&premium=1&q2=1&nb=1`.
+**Bancs** : `src/modules/zwillingRegler/__tests__/q2-konzept-1213.test.jsx`, `src/modules/anschlaege/__tests__/q2-aushang-schichten-gefahr-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-abwesenheit-prognose-1213.test.jsx`, `src/modules/dispoteam/__tests__/q2-nachricht-aufgabe-1213.test.js`, `src/modules/tagesbericht/__tests__/q2-ziele-des-tages-1213.test.jsx`, `src/modules/abschluss/__tests__/q2-abschluss-hindernisse-1213.test.jsx`, `src/modules/verwaltung/__tests__/q2-anforderung-erfuellt-1213.test.js`, `src/modules/notation/__tests__/q2-notation-fakten-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-chat-problem-1213.test.jsx`, `src/modules/zwillingZustand/__tests__/q2-eine-schlange-1213.test.jsx`, `src/modules/tagesbericht/__tests__/q2-schlange-schirme-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-band-prognose-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-woche-nachspielen-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-abwesenheit-ersatz-1213.test.jsx`. Scène du Brett : `src/modules/anschlaege/__tests__/browser/q2-brett.html?q2=1&auf=1`. Scène : `hotfix-regler.html?tab=vergleich&premium=1&q2=1&nb=1`.
 Captures : `docs/z1-rapports/captures-q2-1213/` (2560×1080, 1920×1080, 1440, 390 ; clair et sombre).
 
 **Retour** : retirer la clé de `read_from`. Rien côté serveur.
