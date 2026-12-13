@@ -135,7 +135,6 @@ export const VERHALTEN_JE_VIEW = Object.freeze({
   finanzen: Object.freeze(["finanzen_wirtschaftlichkeit"]),
   bilanz: Object.freeze(["bilanz_verhindert"]),
   cockpit: Object.freeze(["cockpit_stundenkette"]),
-  gfcockpit: Object.freeze(["cockpit_stundenkette"]),   // ligne 202 (13.12) : même panneau, App.jsx l.6101 (couche Z1L202)
   matverfolgung: Object.freeze(["material_rueckgaben"]),
   fahrgemeinschaft: Object.freeze(["fahrgemeinschaft_plan"]),
   ...Object.fromEntries(["fzliste", "fzzuord", "fzprotokoll", "fzfuehrerschein", "fzadac", "fzwartung", "fzereignis", "fzversicherung"].map((v) => [v, Object.freeze(["fuhrpark_plan"])])),

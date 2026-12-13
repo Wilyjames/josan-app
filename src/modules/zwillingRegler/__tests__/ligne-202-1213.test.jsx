@@ -51,19 +51,16 @@ describe("① Notation", () => {
   });
 });
 
-describe("③ GF-Cockpit", () => {
-  it("la phrase de gfcockpit est celle de cockpit : même comportement, monté par la couche Z1L202 (une ligne modifiée)", async () => {
+describe("③ GF-Cockpit (rendu à HF3)", () => {
+  it("une seule chaîne par écran : gfcockpit garde la GfKette de HF3 ; App.jsx l.6101 est celle d'avant, aucune entrée F5b de chaîne sur gfcockpit", async () => {
     const fs = await import("node:fs");
-    expect(VERHALTEN_JE_VIEW.gfcockpit).toEqual(["cockpit_stundenkette"]);
-    expect(satzStand("gfcockpit", { an: true })).toBe("fait");
-    expect(satzStand("gfcockpit", { an: false })).toBe("geplant");
+    expect(VERHALTEN_JE_VIEW.gfcockpit).toBeUndefined();
     const t = fs.readFileSync("src/legacy/App.jsx", "utf8");
     const L = t.split("\n");
-    expect(L.length - (t.endsWith("\n") ? 1 : 0)).toBe(22520);   // comme awk 'END{print NR}'
-
-    expect(L[6100]).toMatch(/^\s*\{view==="gfcockpit"&&<ZwVh\.CockpitKette akteur=\{drole\} weeks=\{data\.weeks\}/);
-    expect(L[6100]).toMatch(/\{\["gfcockpit","berichte","entscheidungen"\]\.includes\(view\)&&$/);
-    expect(fs.readFileSync("docs/tagesbericht/Z1L202-APP-PATCH.md", "utf8")).toContain("## Ligne 6101");
+    expect(L.length - (t.endsWith("\n") ? 1 : 0)).toBe(22520);
+    expect(L[6100]).toMatch(/^\s*\{\["gfcockpit","berichte","entscheidungen"\]\.includes\(view\)&&/);
+    expect(t).not.toContain('view==="gfcockpit"&&<ZwVh.CockpitKette');
+    expect(fs.readFileSync("docs/tagesbericht/Z1L202-APP-PATCH.md", "utf8")).not.toContain("## Ligne 6101");
   });
 });
 
