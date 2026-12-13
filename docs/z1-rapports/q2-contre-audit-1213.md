@@ -1,0 +1,177 @@
+# Q2 — contre-audit du concept, ch. 5 et 6 (branche `z1/rouge-t2-1213`, 13.12.2026)
+
+Concept : `docs/ZWILLING-1213/KONZEPT-ZWILLING-1213.md` (branche `m3/zwilling-konzept-1213`, l. 151-275 : douze capacités,
+six gestes, maquette ; le Zwilling dans chaque module). Base : ma branche après fusion de `z1/zwilling-fusion-1213`
+(fusionnée en `f9423de548`). Chaque ligne → une preuve **exécutée** (banc lancé ici en UTC puis Europe/Berlin, ou capture
+relue) → statut. Coordination : F5b (ch. 6, `z1/f5b-module-1213`, 17 commits non fusionnés) et J2 (MA-App,
+`z1/j2-josan-1213`, 4 commits) ont été lus, pas recodés ; leurs lignes sont marquées EN COURS avec le commit.
+Catalogue : aucune écriture dans `KATALOG-1213.json`. Rien sous lohn, `App.jsx` et `AssistentFrage.jsx` intouchés, aucune
+migration, aucune clé allumée.
+
+## 1. Bancs lancés (UTC puis Europe/Berlin)
+
+51 fichiers, une commande par fuseau (`npx vitest run <51 fichiers> --exclude …browser…`) : **UTC 756/756 verts,
+Europe/Berlin 756/756 verts, 0 rouge.** Voisins des fichiers touchés par Q2 (`hotfix-regler-1213-voll`,
+`design.klassen-existieren`, `audit-gesten-und-gardes`, `design.schrift-einheitlich`, `design.kein-backtick-in-styles`,
+`q2-konzept-1213`) : **95/95 UTC, 95/95 Berlin**.
+
+| Banc | UTC | Europe/Berlin |
+|---|---|---|
+| `src/__tests__/hotfix5-ma-einfach-1213/dein-stand.test.jsx` | 12/12 | 12/12 |
+| `src/__tests__/hotfix5-ma-einfach-1213/ma-kette-lesen-pglite.test.js` | 3/3 | 3/3 |
+| `src/__tests__/hotfix5-ma-einfach-1213/ma-kette.test.jsx` | 13/13 | 13/13 |
+| `src/__tests__/q8-ma-app-1213/ma-gesten-pglite.test.js` | 33/33 | 33/33 |
+| `src/__tests__/q8-ma-app-1213/ma-krank-empfaenger.test.js` | 4/4 | 4/4 |
+| `src/lib/assistent/wissen/__tests__/gruppe-betrieb-1213.test.js` | 102/102 | 102/102 |
+| `src/lib/assistent/wissen/__tests__/gruppe-zwilling-1213.test.js` | 55/55 | 55/55 |
+| `src/lib/assistent/wissen/__tests__/voll-handeln-1213.test.js` | 18/18 | 18/18 |
+| `src/lib/assistent/wissen/__tests__/wissen-alle-1213.test.js` | 3/3 | 3/3 |
+| `src/modules/assistent/__tests__/j3-ja-messung-baustelle-pglite.test.js` | 11/11 | 11/11 |
+| `src/modules/erfahrung/__tests__/erfahrung-verbunden.test.js` | 15/15 | 15/15 |
+| `src/modules/kraftstoff/__tests__/audit-2710-6-plausi-datum-der-schicht.test.js` | 3/3 | 3/3 |
+| `src/modules/maHeute/__tests__/rev-1111-fg-doppeltipp.test.jsx` | 3/3 | 3/3 |
+| `src/modules/maHeute/__tests__/rev-1111-fg-frist.test.jsx` | 4/4 | 4/4 |
+| `src/modules/tagesbericht/__tests__/signale.test.js` | 17/17 | 17/17 |
+| `src/modules/unterkunft/__tests__/f2-unterkunft-entscheidung-rezept.test.js` | 40/40 | 40/40 |
+| `src/modules/zwillingRegler/__tests__/concept-reste-1213-pglite.test.js` | 7/7 | 7/7 |
+| `src/modules/zwillingRegler/__tests__/concept-reste-1213-rest.test.jsx` | 14/14 | 14/14 |
+| `src/modules/zwillingRegler/__tests__/concept-reste-1213-schirm.test.jsx` | 9/9 | 9/9 |
+| `src/modules/zwillingRegler/__tests__/concept-reste-1213.test.js` | 26/26 | 26/26 |
+| `src/modules/zwillingRegler/__tests__/d1-premium-1213.test.jsx` | 43/43 | 43/43 |
+| `src/modules/zwillingRegler/__tests__/hotfix-regler-1213-voll.test.jsx` | 13/13 | 13/13 |
+| `src/modules/zwillingRegler/__tests__/impakt-1213.test.jsx` | 18/18 | 18/18 |
+| `src/modules/zwillingRegler/__tests__/katalog-ueberall-1213-pglite.test.js` | 10/10 | 10/10 |
+| `src/modules/zwillingRegler/__tests__/katalog-ueberall-1213-schirm.test.jsx` | 8/8 | 8/8 |
+| `src/modules/zwillingRegler/__tests__/katalog-ueberall-1213.test.js` | 21/21 | 21/21 |
+| `src/modules/zwillingRegler/__tests__/modul-band-1213.test.jsx` | 21/21 | 21/21 |
+| `src/modules/zwillingRegler/__tests__/modul-verhalten-1213.test.jsx` | 16/16 | 16/16 |
+| `src/modules/zwillingRegler/__tests__/profil-regelkreis-1213.test.jsx` | 9/9 | 9/9 |
+| `src/modules/zwillingRegler/__tests__/q2-konzept-1213.test.jsx` | 7/7 | 7/7 |
+| `src/modules/zwillingRegler/__tests__/q6-einstellen-prognose-1213.test.jsx` | 6/6 | 6/6 |
+| `src/modules/zwillingRegler/__tests__/raccord-36-1213.test.jsx` | 25/25 | 25/25 |
+| `src/modules/zwillingRegler/__tests__/raccord7-1213.test.jsx` | 14/14 | 14/14 |
+| `src/modules/zwillingRegler/__tests__/stundenkette-1213-pglite.test.js` | 5/5 | 5/5 |
+| `src/modules/zwillingRegler/__tests__/stundenkette-1213-schirm.test.jsx` | 4/4 | 4/4 |
+| `src/modules/zwillingRegler/__tests__/stundenkette-1213.test.js` | 20/20 | 20/20 |
+| `src/modules/zwillingRegler/etape6/__tests__/ablauf-kontrolle-1213-pglite.test.js` | 7/7 | 7/7 |
+| `src/modules/zwillingRegler/etape6/__tests__/etape6-1213.test.jsx` | 8/8 | 8/8 |
+| `src/modules/zwillingRegler/etape6/__tests__/vorausblick-karte-1213.test.jsx` | 5/5 | 5/5 |
+| `src/modules/zwillingRegler/etape7/__tests__/regler-1213-pglite.test.js` | 11/11 | 11/11 |
+| `src/modules/zwillingRegler/etape7/__tests__/regler-verlauf-1213.test.js` | 2/2 | 2/2 |
+| `src/modules/zwillingRegler/leitstand/__tests__/leitstand-voll-1213-schirm.test.jsx` | 7/7 | 7/7 |
+| `src/modules/zwillingRegler/leitstand/__tests__/leitstand-voll-1213.test.js` | 16/16 | 16/16 |
+| `src/modules/zwillingZustand/__tests__/alle-sinne-1213-pglite.test.js` | 11/11 | 11/11 |
+| `src/modules/zwillingZustand/__tests__/alle-sinne-1213.test.jsx` | 13/13 | 13/13 |
+| `src/modules/zwillingZustand/__tests__/ausfall-1213-pglite.test.js` | 12/12 | 12/12 |
+| `src/modules/zwillingZustand/__tests__/ausfall-1213.test.js` | 6/6 | 6/6 |
+| `src/modules/zwillingZustand/__tests__/ein-zustand-1213-2b-pglite.test.js` | 5/5 | 5/5 |
+| `src/modules/zwillingZustand/__tests__/ein-zustand-1213-2b.test.jsx` | 4/4 | 4/4 |
+| `src/modules/zwillingZustand/__tests__/ein-zustand-1213-pglite.test.js` | 8/8 | 8/8 |
+| `src/modules/zwillingZustand/__tests__/ein-zustand-1213.test.jsx` | 9/9 | 9/9 |
+
+## 2. Correction Q2
+
+| Ligne | Correction | Fichiers | Banc | sha |
+|---|---|---|---|---|
+| 5.7 « Et si un cinquième chantier commence ? » | Sorte « Neue Baustelle » dans Vergleich premium, clé neuve **`zwilling:q2_konzept_1213`** (AUS = les trois sortes d'hier) : personnes (2-10), jours (1-5), fonction facultative, pastilles seulement ; Beauftragt +besoin, Geplant/Bestätigt inchangés, Schichten ohne Person, « Aus freien Tagen deckbar » (jours ouvrés libres des personnes du plan, plafonnés au besoin) ; rien n'est écrit, aucun nom | `ZR/q2/schalter.js`, `ZR/q2/neueBaustelle.js`, `ZR/reglerPremium/VergleichPremium.jsx`, fiche `docs/schalter/zwilling-q2-konzept-1213.md` | `ZR/__tests__/q2-konzept-1213.test.jsx` 7/7 UTC, 7/7 Berlin | ff49669a50 |
+| 5.7 cas dur « trois Sipo malades » | Codé (`leitstand/simulator.js`) mais jamais exécuté par un banc → exécuté : −96 h Geplant, commande inchangée, 12 Schichten sans personne, Nord touché | (banc seul) | même banc ② | ff49669a50 |
+| écran Vergleich à 390 px | l'écart sous un chiffre (« −96 ») était coupé derrière « besser » ; il passe à la ligne | `ZR/reglerPremium/stil.js` (une règle dans le `@container zpl` étroit) | captures relues | ff49669a50 |
+
+Captures : `docs/z1-rapports/captures-q2-1213/vergleich-neue-baustelle-{2560,1920,1440,390}-{hell,dunkel}.png`
+(scène `hotfix-regler.html?tab=vergleich&premium=1&q2=1&nb=1`) — relues : la largeur 2560 est occupée en deux colonnes
+(scénarios | résultat), aucun débordement (scrollWidth = largeur à chaque taille), aucune erreur de page, textes allemands,
+ni `<select>` ni date native.
+Fichier sensible touché : aucun (`stil.js` est la feuille du Regler premium, pas la CSS commune).
+
+Légende : **OK** prouvé · **PARTIEL** prouvé en partie (le manque est dit) · **CORRIGÉ Q2** manque corrigé ici ·
+**EN COURS F5b / J2** codé sur leur branche, pas encore fusionné (non recodé ici, règle de coordination) · **MANQUE** non
+construit (cause dite) · **HORS PORTÉE** santé ou paie (garde de la propriétaire).
+Preuve = banc(s) lancé(s) ici, UTC puis Europe/Berlin (compteurs au §1), ou capture relue. Chemins : `ZR/` =
+`src/modules/zwillingRegler/`, `ZZ/` = `src/modules/zwillingZustand/`, `WT/` = `src/lib/assistent/wissen/__tests__/`,
+`HF5/` = `src/__tests__/hotfix5-ma-einfach-1213/`.
+
+## 3. Chapitre 5 — douze capacités
+
+| # | Ligne du concept | Preuve exécutée | Statut |
+|---|---|---|---|
+| 5.1 | Voir : un seul état vivant, le même pour tous | `ZZ/…/ein-zustand-1213*.test.*` (4), `ZR/…/stundenkette-1213*.test.*` (3), `leitstand-voll-1213.test.js` | **PARTIEL** — un état serveur commun (`zwilling_fakten`) lu partout ; le navigateur calcule encore sa file locale à côté |
+| 5.2 | Comprendre : la chaîne des causes d'un écart | `concept-reste-1213.test.js` ③ (Warum vivant), `modul-band-1213.test.jsx` | **PARTIEL** — chaîne réelle pour Abläufe/Ketten et la bande ; l'exemple du concept (Krankmeldung → Sakra → LN) passe par la santé : hors portée. Causes Defizit/QM : EN COURS F5b |
+| 5.3 | Contrôler le déroulé : chaque Ablauf contre son modèle | `ablauf-kontrolle-1213-pglite.test.js`, `etape6-1213.test.jsx`, `alle-sinne-1213-pglite.test.js` | **OK** (Netz et Ketten) |
+| 5.4 | Prévoir : couverture 4 semaines, enveloppe LV, Nachweise | `vorausblick-karte-1213.test.jsx`, `etape6-1213.test.jsx`, `alle-sinne-1213.test.jsx`, `q6-einstellen-prognose-1213.test.jsx`, `concept-reste-1213.test.js` ⑨ | **PARTIEL** — les trois prévisions existent ; aucune prévision n'est gardée pour être comparée au réel (voir 6.Diagnose) |
+| 5.5 | Détecter l'anormal : Tankbeleg contre trajet, heures contre plan | `alle-sinne-1213.test.jsx`, `modul-verhalten-1213.test.jsx` (heures contre plan), `audit-2710-6-plausi-datum-der-schicht.test.js` | **PARTIEL** — heures contre plan : OK ; Tankbeleg contre trajet planifié : EN COURS F5b (5cc00ebf83) et J2 (55da2482de) |
+| 5.6 | Recommander : la meilleure action, avec les heures débloquées | `modul-band-1213.test.jsx`, `leitstand-voll-1213.test.js` ④, `concept-reste-1213.test.js` ② | **PARTIEL** — action et tri par heures prouvés ; les heures ne sont pas stockées dans les faits serveur (calculées au client) |
+| 5.7 | Simuler : l'effet avant d'enregistrer, et les cas durs (« trois Sipo malades », « un cinquième chantier ») | `impakt-1213.test.jsx`, `raccord7-1213.test.jsx`, `regler-1213-pglite.test.js`, `hotfix-regler-1213-voll.test.jsx`, **`q2-konzept-1213.test.jsx`** ; captures `captures-q2-1213/vergleich-neue-baustelle-*` | **CORRIGÉ Q2** (`zwilling:q2_konzept_1213`) : « drei Sipo krank » était codé mais jamais exécuté par un banc → exécuté (−96 h Geplant, 12 Schichten sans personne, Nord touché) ; « fünfte Baustelle » manquait → sorte « Neue Baustelle » dans Vergleich (besoin, Schichten sans personne, part tenable sur les jours libres), comparable côte à côte |
+| 5.8 | Optimiser : la meilleure variante parmi toutes | `raccord-36-1213.test.jsx` (remplaçant classé), `f2-unterkunft-entscheidung-rezept.test.js` | **PARTIEL** — remplaçant classé ; véhicule proposé EN COURS F5b (79b65813a5) ; groupes Fahrgemeinschaft EN COURS F5b (2e30c9a367) |
+| 5.9 | Agir selon le niveau d'autonomie | `alle-sinne-1213*.test.*`, `voll-handeln-1213.test.js`, `j3-ja-messung-baustelle-pglite.test.js` | **PARTIEL** — exécution après « Ja » et par niveau prouvée ; le niveau « seul » ne vaut que pour Ketten et Daueraufträge |
+| 5.10 | Rejouer et prouver : qui savait quoi, quand | `leitstand-voll-1213.test.js` ④ (Vorwoche), `concept-reste-1213-rest.test.jsx` (R4, R6 Dossier), `concept-reste-1213-pglite.test.js` ④, `regler-verlauf-1213.test.js` | **PARTIEL** — Dossier et semaine précédente ; pas de reconstitution libre d'une semaine quelconque |
+| 5.11 | Apprendre : corrige ses seuils, garde les leçons | `raccord-36-1213.test.jsx` (leçons rappelées), `erfahrung-verbunden.test.js` | **PARTIEL** — leçons gardées et rappelées ; **MANQUE** : aucun seuil corrigé automatiquement (décision de régulation, à cadrer avant de coder) |
+| 5.12 | Répondre et former : Frage an Josan ; Vertretung exercée sur la semaine passée | `gruppe-zwilling-1213.test.js`, `wissen-alle-1213.test.js`, `concept-reste-1213-rest.test.jsx` (R5) | **PARTIEL** — réponse prouvée ; le mode « training » enregistre un scénario, pas une copie rejouable de la semaine passée |
+
+## 4. Chapitre 5 — six gestes et maquette
+
+| # | Geste | Preuve exécutée | Statut |
+|---|---|---|---|
+| 5.G1 | Bande Zwilling en tête : état, prévision, meilleure action | `modul-band-1213.test.jsx`, `d1-premium-1213.test.jsx`, `concept-reste-1213-schirm.test.jsx` | **PARTIEL** — état et action ; pas de prévision dans la bande |
+| 5.G2 | Aperçu d'impact avant d'enregistrer | `impakt-1213.test.jsx`, `raccord7-1213.test.jsx` | **PARTIEL** — Bestätigung, Tausch, Plan senden, Schicht besetzen, Urlaub ; encore « offen » au registre : SchichtDetail, Einsatz freigeben, Präsenz, Bett zuweisen, Fahrgemeinschaft ändern |
+| 5.G3 | Tri par effet de toute liste | `concept-reste-1213.test.js` ②, `concept-reste-1213-schirm.test.jsx` ①⑥ | **PARTIEL** — bande, Kompass, Radar ; listes des modules : EN COURS F5b (msgs, todos) |
+| 5.G4 | « Warum? » sur chaque alerte | `concept-reste-1213.test.js` ③ | **OK** sur la bande et les exceptions |
+| 5.G5 | « Was wäre, wenn? » depuis n'importe quel écran | `modul-band-1213.test.jsx` | **PARTIEL** — renvoi au simulateur du module, sur quelques écrans |
+| 5.G6 | Fil de l'objet : personne, Schicht, projet | `concept-reste-1213.test.js` ④, `concept-reste-1213-schirm.test.jsx` ② | **OK** |
+| 5.M | Maquette : bande sur une demande d'Urlaub, heures, profils, trois options | `raccord7-1213.test.jsx` (`?v=urlaub`) | **PARTIEL** — heures et profils ; deux options, pas trois ; `AbwesenheitenView.jsx` intouchable (paie) |
+
+## 5. Chapitre 6 — module par module
+
+| # | Module : ce que le Zwilling y fait | Preuve exécutée | Statut |
+|---|---|---|---|
+| 6.P1 | Einsatzsteuerung : impact avant changement, couverture 4 semaines, remplaçants classés, plan pour nouveau chantier | `impakt-1213.test.jsx`, `raccord7-1213.test.jsx`, `vorausblick-karte-1213.test.jsx`, `raccord-36-1213.test.jsx`, `q2-konzept-1213.test.jsx` | **PARTIEL** — impact, couverture, remplaçants : OK ; nouveau chantier : besoin et part tenable simulés (CORRIGÉ Q2), pas encore de pré-plan proposé ; impact logement/matériel/Einweisung absent |
+| 6.P2 | Bestätigung : confirmations à risque, relance au bon moment, signal avant lundi | `modul-verhalten-1213.test.jsx` | **PARTIEL** — risque calculé ; relance au bon moment : EN COURS F5b (a362acda53) |
+| 6.P3 | Durchführung : seulement les contradictions, constatation en lot | `modul-verhalten-1213.test.jsx` (planIstAbgleich) | **OK** |
+| 6.P4 | Abwesenheit : heures touchées, couverture, options ; Krankmeldung → remplacement ; prévision | `raccord7-1213.test.jsx`, `ausfall-1213*.test.*` | **PARTIEL** — impact Urlaub et Ausfall sans motif ; Krankmeldung : HORS PORTÉE (santé) ; prévision des absences : **MANQUE** |
+| 6.P5 | Anträge : Tausch vérifié (qualification, Einweisung, effets) ; Vorschuss aux bons profils | `impakt-1213.test.jsx` | **PARTIEL** — effets du Tausch ; **MANQUE** : qualification et Einweisung du collègue (le Tausch ne porte ni sa fonction ni l'Einweisung : lecture du plan et de la Personalakte à brancher) ; Vorschuss : routage seul, jamais de calcul |
+| 6.P6 | Zeitbefund : plan, check-in, LN, heures ; Freigabe proposée | `modul-verhalten-1213.test.jsx` | **PARTIEL** — plan contre heures ; check-in et LN : EN COURS F5b (d8bbebc087) |
+| 6.P7 | Dispoteam : message → tâche liée ; tri par heures | — | **MANQUE** — `msgs_aufgabe` reste « geplant » même chez F5b ; tri : EN COURS F5b (6aaeec31e0) |
+| 6.T1 | Heute, Mein Zwilling : sa chaîne, une seule prochaine action | `HF5/ma-kette.test.jsx`, `HF5/dein-stand.test.jsx`, `HF5/ma-kette-lesen-pglite.test.js`, `raccord7-1213.test.jsx` | **OK** (`ma:zwilling_einfach_1213`) — reste : « Als Nächstes » pas toujours le maillon le plus grave (rapport Q8 §5) |
+| 6.T2 | Einreichen : qui traite, la suite ; impact calculé au bureau | `q8-ma-app-1213/ma-krank-empfaenger.test.js`, `ma-gesten-pglite.test.js` | **PARTIEL** — destinataires prouvés ; « la suite » : EN COURS J2 (1485f1e8bd) ; impact calculé au bureau : **MANQUE** ; Krank/Unfall : santé |
+| 6.T3 | Profil, Nachweise : prévenu avant expiration, avec les Schichten perdues | `HF5/ma-kette.test.jsx`, `HF5/dein-stand.test.jsx` | **PARTIEL** — dans Heute ; pas d'alerte dans le Profil lui-même |
+| 6.T4 | Kraftstoff-Anfrage : montant proposé d'après le trajet | — | **EN COURS J2** (55da2482de) et **F5b** (5cc00ebf83) |
+| 6.T5 | Fahrgemeinschaft : « Kann nicht mitfahren » recompose et prévient | `maHeute/…/rev-1111-fg-doppeltipp.test.jsx`, `rev-1111-fg-frist.test.jsx`, `HF5/ma-kette.test.jsx` | **PARTIEL** — l'absage est enregistrée ; recomposition et avis : EN COURS F5b (2e30c9a367) |
+| 6.T6 | Checkliste, Unterweisung, Aushang → condition rouge au bureau avant la Schicht | `concept-reste-1213.test.js` ④, `tagesbericht/…/signale.test.js` | **PARTIEL** — Aushang en retard signalé ; Unterweisung avant Schicht : EN COURS F5b (6eff5746c1) ; Checkliste par Schicht : **MANQUE** |
+| 6.T7 | Arbeitsunfall, Bautagebuch : alarme ; Behinderung → projet | `WT/gruppe-betrieb-1213.test.js` | **PARTIEL** — Behinderung comptée ; Behinderung → Nachtrag : **MANQUE** ; Arbeitsunfall : HORS PORTÉE (santé) |
+| 6.A1 | Abläufe, Ketten : contre le modèle, goulot par titulaire, Vertretung proposée | `ablauf-kontrolle-1213-pglite.test.js`, `alle-sinne-1213-pglite.test.js`, `katalog-ueberall-1213.test.js` | **PARTIEL** — contrôle prouvé ; goulot par titulaire : **MANQUE** ; Vertretung signalée, pas proposée dans l'Ablauf |
+| 6.A2 | Koordination, Todo : tâches nées d'un écart, proposées à la clôture | — | **EN COURS F5b** (314184a49d) ; `todos` reste « geplant » chez F5b |
+| 6.A3 | Tagesbericht prérempli ; objectifs du jour depuis la boucle | — | **MANQUE** (`berichte_tagesbericht_vorbelegt` « geplant » chez F5b) |
+| 6.L1 | LN : préparé, contrôle avant envoi, Rücklauf prévu | — | **EN COURS F5b** (6e74f2e795) |
+| 6.L2 | Projekte : enveloppe LV jusqu'à la fin, Nachtrag à temps, fonction hors LV au planning | `alle-sinne-1213.test.jsx` (lvBisEnde) | **PARTIEL** ; Nachtrag et fonction hors LV : EN COURS F5b (a637ce9d18) |
+| 6.L3 | Projektierung : Sicherungsplan → besoin → pré-planification | `alle-sinne-1213.test.jsx` | **PARTIEL** ; besoin contre Vorplanung : EN COURS F5b (a637ce9d18) |
+| 6.L4 | Abschluss : ce qui empêche de clore, par titulaire, date prévue | — | **MANQUE** (nulle part, F5b compris) |
+| 6.L5 | Anschläge : qui n'a pas lu, quelles Schichten en risque | `tagesbericht/…/signale.test.js` | **PARTIEL** — non-lu signalé ; Schichten en risque : **MANQUE** |
+| 6.G1 | Kraftstoff : Beleg contre trajet, anomalies, lot Lexoffice | `alle-sinne-1213.test.jsx` (plausibilité) | **PARTIEL** ; trajet et lot : EN COURS F5b (5cc00ebf83) |
+| 6.G2 | Lohn : l'avancement seulement, aucun calcul | `modul-band-1213.test.jsx` (`schutz: "lohn"`) | **OK** |
+| 6.G3 | Statistik : Wirtschaftlichkeit mesurée et prévue, Kosten-Zuordnung | `alle-sinne-1213.test.jsx` | **PARTIEL** ; prévision et Zuordnung : EN COURS F5b (9142a1a004, 6eff5746c1) |
+| 6.R1 | Fuhrpark : véhicule proposé, TÜV/Führerschein contre Schichten, Schaden recompose | `concept-reste-1213-pglite.test.js` ⑥, `concept-reste-1213-rest.test.jsx` R2 (Panne) | **PARTIEL** ; proposition et contrôle futur : EN COURS F5b (79b65813a5) |
+| 6.R2 | Fahrgemeinschaft : groupes recalculés à chaque changement | `ausfall-1213.test.js` (événement planaenderung), `alle-sinne-1213.test.jsx` | **PARTIEL** ; recalcul : EN COURS F5b (2e30c9a367) |
+| 6.R3 | Material : besoin depuis plan et Projektierung, Mindestbestand prévu, retours | `alle-sinne-1213.test.jsx` | **PARTIEL** ; EN COURS F5b (305bbd1f09) |
+| 6.R4 | Unterkunft : comparaison Tankgeld, réservations suivent le plan, lit payé vide | `alle-sinne-1213.test.jsx`, `raccord-36-1213.test.jsx`, `f2-unterkunft-entscheidung-rezept.test.js` | **PARTIEL** ; lit vide : EN COURS F5b (51d957a251) |
+| 6.V1 | Verwaltung, Stammdaten, Pflichten : Nachweise contre plan, Eintritt/Austritt | `vorausblick-karte-1213.test.jsx` | **PARTIEL** ; Eintritt/Austritt : EN COURS F5b (6eff5746c1) |
+| 6.V2 | Datencenter, Dateien : document rattaché, demande fermée | — | **MANQUE** |
+| 6.V3 | Audit, Kontrollen : Nichtkonformität reliée, efficacité mesurée, contrôles par risque | — | **EN COURS F5b** (314184a49d) |
+| 6.V4 | Notation : points proposés depuis les faits | `alle-sinne-1213.test.jsx` (chiffres publiés) | **MANQUE** (aucun point proposé) |
+| 6.V5 | Rechte, Konto : compte sans Personalakte, titulaire sans le droit | `profil-regelkreis-1213.test.jsx` (`konto_akte`) | **PARTIEL** — compte sans Akte ; titulaire/Vertretung sans droit : **MANQUE** |
+| 6.V6 | Verlauf, Rückgängig, Papierkorb : rejouer, prouver, annuler | `concept-reste-1213-pglite.test.js` ④, `concept-reste-1213-rest.test.jsx` R6 | **PARTIEL** — Dossier ; Rückgängig reste « geplant » (F5b) |
+| 6.K1 | Notifications : une par événement et par profil, regroupée, triée, s'éteint seule | `katalog-ueberall-1213*.test.*` (3), `ein-zustand-1213-pglite.test.js` | **PARTIEL** — profil principal et extinction prouvés ; regroupement et tri par heures : **MANQUE** |
+| 6.K2 | Chat : message lié à sa Schicht ; problème → événement | — | **MANQUE** |
+| 6.K3 | Assistent : voix du Zwilling, exécution après « Ja » | `gruppe-zwilling-1213.test.js`, `voll-handeln-1213.test.js`, `j3-ja-messung-baustelle-pglite.test.js` | **OK** |
+| 6.K4 | Smart, Erfahrung : leçons rappelées quand la situation revient | `raccord-36-1213.test.jsx`, `erfahrung-verbunden.test.js` | **PARTIEL** — Machbarkeit et Ketten seulement |
+| 6.K5 | Diagnose : fraîcheur, erreurs, prévisions contre réel | — | **PARTIEL / EN COURS F5b** (6aaeec31e0 santé) ; prévisions contre réel : **MANQUE** |
+
+## 6. Ce qui reste (manques non corrigés ici, avec la cause)
+
+Manquent partout, F5b et J2 compris : Abschluss (6.L4), Datencenter (6.V2), Chat (6.K2), Notation (6.V4), Tagesbericht
+prérempli (6.A3), Dispoteam message → tâche (6.P7), prévision des absences (6.P4), qualification et Einweisung du
+collègue dans le Tausch (6.P5), Schichten en risque d'un Aushang non lu (6.L5), Checkliste par Schicht (6.T6),
+Behinderung → Nachtrag (6.T7), goulot par titulaire (6.A1), titulaire sans le droit (6.V5), regroupement et tri des
+notifications (6.K1), prévisions comparées au réel (5.4, 6.K5), correction automatique des seuils (5.11).
+Cause commune : chacun demande une lecture nouvelle (plan × Personalakte, lectures d'Aushang, journaux) et un écran avec
+captures ; ils n'ont pas été faits dans cette session après la tranche 2 du lot R. Aucun n'exige de toucher la paie.
+Hors portée par règle : Krankmeldung → remplacement et Arbeitsunfall (santé, clé `rechte:gesundheit_lesen_katalog_1122`
+interdite) ; options d'Urlaub dans `AbwesenheitenView.jsx` (paie).
