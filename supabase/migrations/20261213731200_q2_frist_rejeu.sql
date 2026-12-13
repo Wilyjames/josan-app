@@ -20,6 +20,9 @@
 -- Jamais un nom, jamais un identifiant, jamais un montant : des nombres. Les faits protégés (geschuetzt) ne comptent pas.
 -- Garde : celle du Regler (bureau, clé zwilling:regler_1213 → 42501 / 55000) PUIS clé zwilling:q2_konzept_1213 (55000).
 -- Entrée hors catalogue ou valeur hors borne : 22023.
+-- HF3 (décision Z1, 13.12 — correction sur place, 731200 n'est posée nulle part ; la session Q2 n'existe plus) : l'avance
+-- d'alerte TÜV / Führerschein a UNE source, le palier « dringend » de F2B (20261213700000) : les éléments
+-- « fahrzeug_tuev_laeuft_ab#2 » (TÜV) et « fuehrerschein_laeuft_ab#2 » (Führerschein) remplacent « fuhrpark » (22023).
 -- ADDITIF : aucune table, aucune colonne, aucune policy, aucune fonction existante touchée. Rien n'est appliqué ici.
 -- ROLLBACK : supabase/rollback/20261213731200_q2_frist_rejeu_inverse.sql (retire la fonction neuve, rien d'autre).
 -- BANC : src/modules/zwillingRegler/__tests__/q2-frist-rejeu-1213-pglite.test.js
@@ -54,7 +57,8 @@ begin
      where not x.offen or x.alter_ >= p_wert;
   elsif p_art = 'vorwarnung' then
     v_regeln := case p_element
-      when 'fuhrpark' then array['fahrzeug_tuev_laeuft_ab', 'fuehrerschein_laeuft_ab']
+      when 'fahrzeug_tuev_laeuft_ab#2' then array['fahrzeug_tuev_laeuft_ab']
+      when 'fuehrerschein_laeuft_ab#2' then array['fuehrerschein_laeuft_ab']
       when 'nachweis' then array['nachweis_laeuft_ab']
       when 'abfahrt' then array['abwesenheit_offen', 'tausch_offen'] end;
     select count(*)::int,
@@ -96,7 +100,8 @@ begin
     ('objektiv', 'entscheidung_2t', 'werktage'), ('objektiv', 'blockiert_2t', 'tage'), ('objektiv', 'abwesenheit_tag', 'tage'),
     ('objektiv', 'ruecklauf_2t', 'werktage'), ('objektiv', 'beleg_48h', 'stunden'), ('objektiv', 'nk_5t', 'werktage'),
     ('objektiv', 'vorschuss_2t', 'werktage'),
-    ('vorwarnung', 'fuhrpark', 'tage'), ('vorwarnung', 'nachweis', 'tage'), ('vorwarnung', 'abfahrt', 'stunden'),
+    ('vorwarnung', 'fahrzeug_tuev_laeuft_ab#2', 'tage'), ('vorwarnung', 'fuehrerschein_laeuft_ab#2', 'tage'),
+    ('vorwarnung', 'nachweis', 'tage'), ('vorwarnung', 'abfahrt', 'stunden'),
     ('relance', 'nachtrag', 'tage'), ('veraltet', 'messung', 'stunden'));
   if not coalesce(v_ok, false) or p_alt is null or p_neu is null or p_alt <= 0 or p_neu <= 0 or p_alt > v_max or p_neu > v_max
      or p_alt <> trunc(p_alt) or p_neu <> trunc(p_neu) then
