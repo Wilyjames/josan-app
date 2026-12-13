@@ -279,7 +279,7 @@ export default function VergleichPremium({ daten, P, lesen = null, neu = null })
           <Seite name="B" w={b} setW={(x) => { setB(x); setErg(null); }} optionen={optionen} gespeichert={gespeichert} />
         </div>
         <div className="zrv-aktionen" data-mitte="">
-          <button type="button" className="zpl-knopf" data-haupt="" data-geste="vergleich-rechnen" title={grund ? tt(grund) : undefined} disabled={laeuft || !!grund} onClick={beide}>{tt(laeuft ? "Wird gerechnet …" : "Beide durchspielen")}</button>
+          <button type="button" className="zpl-knopf" data-haupt="" data-geste="vergleich-rechnen" disabled={laeuft || !!grund} title={laeuft ? tt("Wird gerechnet …") : grund ? tt(grund) : ""} onClick={beide}>{tt(laeuft ? "Wird gerechnet …" : "Beide durchspielen")}</button>
         </div>
         {grund && !laeuft ? <p className="zpl-leise zrv-grund" data-mitte="" role="note">{tt(grund)}</p> : null}
       </section>

@@ -6,9 +6,9 @@
   "tor": 59,
   "admin_fest": 65,
   "empfaenger": 73,
-  "kein_recht": 54,
+  "kein_recht": 55,
   "standardliste": 33,
-  "zuordnung": 37
+  "zuordnung": 36
  },
  "stellen": [
   {
@@ -3695,9 +3695,9 @@
    "art": "verwendung",
    "ort": "src/modules/zwillingRegler/etape5/wasWaereJeAnsicht.js:186",
    "rollen": [],
-   "einordnung": "zuordnung",
+   "einordnung": "kein_recht",
    "recht": "—",
-   "notiz": "13.12.2026 · INV (tête FUSION d3a3e0af2f) : wasWaereJeAnsicht.vorbelegung — BUERO_PROFILE de zwillingRegler/stand.js : pré-remplit l'absent d'un scénario « Was wäre, wenn » avec le profil qui regarde s'il est un profil du bureau, sinon le profil de l'entrée ; valeur par défaut d'un formulaire, ne décide d'aucun accès. Aucun droit changé, rien d'élargi."
+   "notiz": "13.12.2026 · Z1 fusion (F5b ligne 201, « Was wäre wenn? ») : dans la simulation d'une absence (Vertretung), le profil supposé absent est celui de l'écran s'il est un profil de bureau, sinon celui de l'entrée ou le premier de BUERO_PROFILE — un choix de scénario simulé, ne décide d'aucun accès. Aucun droit changé, rien d'élargi."
   }
  ],
  "nachtraege": [
@@ -3880,6 +3880,12 @@
    "basis": "z1/inv-gardes-1213",
    "stellen": 1,
    "grund": "INV (ordre Z1) : n3_ereignis_starts_lesen resserrée sous la clé qv (Einsatzleitung = Abläufe de ses fonctions) ; la porte d'entrée réécrite (même règle), la ligne de filtre inscrite comme son modèle du Netz ; rien d'élargi"
+  },
+  {
+   "am": "2026-12-13",
+   "basis": "z1/zwilling-fusion-1213 @ 4ae32e55bd",
+   "stellen": 1,
+   "grund": "Z1 fusion : F5b ligne 201 (wasWaereJeAnsicht.js, BUERO_PROFILE.includes(drole)) — profil supposé absent dans la simulation « Was wäre wenn? », ne décide d'aucun accès ; kein_recht 54 → 55 ; rien d'élargi"
   }
  ]
 }

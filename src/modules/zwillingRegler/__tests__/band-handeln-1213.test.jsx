@@ -11,6 +11,8 @@
 //   ⑦ les lignes eig=true du catalogue ne sont pas touchées
 //   ⑧ l'action RÉELLE « Unterschrift anfordern » : part seule au niveau ≥ 3 (clé 'band' de la seule main), reste un clic
 //      en dessous, sans écran ouvert, sans droit, ou si la Glocke existe déjà ; Rückgängig retire ce qu'elle a posé
+//   ⑨ l'action RÉELLE « LN anfordern » (accord Z1 ②, 740500) : première demande seule, au niveau ≥ 3 ; une demande
+//      ouverte (relance) → reste un clic ; Rückgängig = erledigen (@rueckweg de la porte)
 //  Les « écritures du module » de ③ sont des DOUBLURES de banc : elles prouvent le mécanisme, pas un écran réel.
 // ============================================================
 import fs from "node:fs";
@@ -38,7 +40,7 @@ import {
 import { bandHandelnLauf, bandHandelnAn } from "../verhalten/useBandHandeln.js";
 import { faehigkeitenJeAnsicht } from "../verhalten/faehigkeiten.js";
 import { bandKontextSetzen, _bandKontextLeeren } from "../verhalten/bandKontext.js";
-import { LN_UNTERSCHRIFT, LN_UNTERSCHRIFT_KATALOG } from "../verhalten/bandHandlungLn.js";
+import { LN_UNTERSCHRIFT, LN_UNTERSCHRIFT_KATALOG, LN_FEHLT, LN_FEHLT_KATALOG, LN_FEHLT_GRUND } from "../verhalten/bandHandlungLn.js";
 import { unterschriftAnfordern, unterschriftGlocken } from "../../ln/unterschriftAnfordern.js";
 import { ZWILLING_GESCHUETZT } from "../../../lib/entscheidungen.js";
 
@@ -212,9 +214,10 @@ describe("⑤ Übung / démo → jamais", () => {
 });
 
 describe("⑥ l'état réel : seul l'écran ln gagne la capacité 9", () => {
-  it("BAND_HANDLUNGEN = exactement « Unterschrift anfordern » ; seule la vue ln a une action exécutable", () => {
-    expect(Object.keys(BAND_HANDLUNGEN)).toEqual(["ln_unterschrift_fehlt"]);
+  it("BAND_HANDLUNGEN = exactement « Unterschrift anfordern » et « LN anfordern » ; seule la vue ln a une action exécutable", () => {
+    expect(Object.keys(BAND_HANDLUNGEN)).toEqual(["ln_unterschrift_fehlt", "ln_fehlt"]);
     expect(BAND_HANDLUNGEN.ln_unterschrift_fehlt).toBe(LN_UNTERSCHRIFT);
+    expect(BAND_HANDLUNGEN.ln_fehlt).toBe(LN_FEHLT);
     expect(bandHandelnViews()).toEqual(["ln"]);
   });
   it("la ligne de l'action (ebf8ef5cfe) est une « aktion » eig=false, rattachée art='band' par la migration 740400", () => {
@@ -370,6 +373,90 @@ describe("⑧ l'action réelle « Unterschrift anfordern »", () => {
     const band = lies("src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx");
     expect(band).toContain('{h.grenze ? <span className="zmb-fall-m" data-geste="rueckgaengig-grenze" style={GRENZE_STIL}>{" "}{tt(h.grenze)}</span> : null}');
     expect(LN_UNTERSCHRIFT.grenze).toBe("Rückgängig entfernt die Glocke in der App; eine Push-Nachricht, die schon angezeigt wurde, lässt sich nicht zurückholen.");
+  });
+});
+
+// ⑨ ---------------------------------------------------------------------------------------------------------------------
+const BOX = { key: "KW50|2", bi: 2, title: "Baustelle Nord · Gleis 3", needsLn: true };
+const handFehlt = (stufe, katalog_id = LN_FEHLT_KATALOG) => ({ an: true, kette: {}, modell: {}, dauerauftrag: null,
+  band: { ln_fehlt: { katalog_id, stufe, grenze: null } } });
+const fehltFall = () => fall("ln_fehlt:s-17", { regel: "ln_fehlt", baustelle: "Baustelle Nord · Gleis 3", tag: "2026-12-09" });
+/** L'écran Zeitraum doublé : la box du fait, sa porte (mgmt.lnAnfordern), la file des demandes ; l'inverse est la porte erledigen. */
+function zeitraumDoublure({ offen = false, mahnungen = 0 } = {}) {
+  const anfragen = offen ? [{ key: BOX.key, status: "offen", mahnungen: 0 }] : [];
+  const spur = { angefordert: 0, erledigt: [] };
+  const anfordern = vi.fn(async () => { spur.angefordert++; const e = { id: "anf-1", key: BOX.key, status: "offen", mahnungen }; anfragen.push(e); return e; });
+  const lnAnfrage = { erledigen: vi.fn(async ({ key, grund }) => { const a = anfragen.find((x) => x.key === key && x.status === "offen"); if (!a) return { geaendert: 0 }; a.status = "erledigt"; spur.erledigt.push(grund); return { geaendert: 1 }; }) };
+  const weg = bandKontextSetzen("ln", "ln_fehlt", (f) => (f.id === "ln_fehlt:s-17" && !anfragen.some((a) => a.key === BOX.key && a.status === "offen")
+    ? { box: BOX, offen: () => anfragen.some((a) => a.key === BOX.key && a.status === "offen"), anfordern } : null));
+  return { anfragen, spur, anfordern, lnAnfrage, weg };
+}
+
+describe("⑨ l'action réelle « LN anfordern » (première demande seule)", () => {
+  const lauf = (z, x = {}) => bandHandelnLauf({ an: true, bandAn: true, uebung: false, view: "ln", schutz: null, fakt: fehltFall(),
+    verlauf: vi.fn(async () => ({})), hat: async () => false, ctx: { lnAnfrage: z.lnAnfrage }, ...x });
+
+  it("niveau 3 : la porte du bouton part une fois, une ligne au Verlauf ; Rückgängig = erledigen avec son motif", async () => {
+    const z = zeitraumDoublure();
+    const verlauf = vi.fn(async () => ({}));
+    const erg = await lauf(z, { lesen: async () => handFehlt(3), verlauf });
+    expect(erg).not.toBe(null);
+    expect(erg.pruefung).toMatchObject({ darf: true, stufe: 3, katalog_id: LN_FEHLT_KATALOG });
+    expect(z.anfordern).toHaveBeenCalledTimes(1);
+    expect(erg.grenze).toMatch(/schließt die Anforderung.*Push-Nachricht.*nicht zurückholen/);
+    expect(verlauf).toHaveBeenCalledWith(expect.objectContaining({ aktion: BAND_HANDELN_VERLAUF.gehandelt, details: expect.objectContaining({ katalog_id: LN_FEHLT_KATALOG, stufe: 3 }) }));
+    expect(await erg.rueckgaengig()).toEqual({ zurueck: true });
+    expect(z.lnAnfrage.erledigen).toHaveBeenCalledWith({ key: BOX.key, grund: LN_FEHLT_GRUND });
+    expect(z.anfragen[0].status).toBe("erledigt");
+    z.weg();
+  });
+  it("niveaux 1 et 2 : reste un clic — rien n'est demandé", async () => {
+    for (const st of [1, 2]) {
+      _einmalJeTabVergessen();
+      const z = zeitraumDoublure();
+      expect(await lauf(z, { lesen: async () => handFehlt(st) })).toBe(null);
+      expect(z.anfordern).not.toHaveBeenCalled();
+      z.weg();
+    }
+  });
+  it("une demande déjà ouverte sur la box (ce serait une relance) : rien ne part, aucune lecture de la seule main", async () => {
+    const z = zeitraumDoublure({ offen: true });
+    const lesen = vi.fn(async () => handFehlt(4));
+    expect(await lauf(z, { lesen })).toBe(null);
+    expect(lesen).not.toHaveBeenCalled();
+    expect(z.anfordern).not.toHaveBeenCalled();
+    z.weg();
+  });
+  it("si la porte rend malgré tout une relance (course), Rückgängig le dit impossible — aucun faux retour", async () => {
+    const z = zeitraumDoublure({ mahnungen: 1 });
+    const erg = await lauf(z, { lesen: async () => handFehlt(4) });
+    expect(erg).not.toBe(null);
+    expect(await erg.rueckgaengig()).toMatchObject({ zurueck: false, grund: "fehler" });
+    expect(z.lnAnfrage.erledigen).not.toHaveBeenCalled();
+    z.weg();
+  });
+  it("niveau de la ligne de l'ACTION seulement ; écran Zeitraum fermé : rien", async () => {
+    const z = zeitraumDoublure();
+    expect(await lauf(z, { lesen: async () => handFehlt(4, REGEL_AUSLOESER.ln_fehlt.id) })).toBe(null);
+    z.weg();
+    const lesen = vi.fn(async () => handFehlt(4));
+    expect(await lauf(z, { lesen })).toBe(null);
+    expect(lesen).not.toHaveBeenCalled();
+    expect(z.anfordern).not.toHaveBeenCalled();
+  });
+  it("useLnManagement (hooks.js) inscrit LA box du fait et la porte du bouton ; première demande seule ; LnManagementView intouché", () => {
+    const src = lies("src/modules/ln/hooks.js");
+    const L = src.split("\n");
+    const i = L.findIndex((l) => l.includes('bandKontextSetzen("ln", "ln_fehlt"'));
+    expect(i).toBeGreaterThan(0);
+    expect(L[i]).toMatch(/^  \}, \[liste, alleWochenListe, boxen,.*\]\); useEffect\(\(\) => bandKontextSetzen/);   // sur la ligne d'hier, hors du useMemo
+    expect(L[i]).toContain('a.key === box.key && a.status === "offen"');
+    expect(L[i]).toContain("if (treffer.length !== 1 || offen(treffer[0])) return null;");
+    expect(L[i]).toContain("anfordern: () => ergebnis.lnAnfordern(box)");
+    expect(L[i]).toContain("return ergebnis;");
+    expect(src).toContain("lnAnfordern: lnAnfordernEinmal,");
+    expect(lies("src/modules/ln/components/BoxKarte.jsx")).toContain("onClick={() => mgmt.lnAnfordern(box)}");
+    expect(lies("src/modules/ln/components/LnManagementView.jsx")).not.toContain("bandKontext");
   });
 });
 

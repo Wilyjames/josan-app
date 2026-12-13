@@ -3,7 +3,7 @@
 //  dernières semaines pour les Fristen qui n'en avaient pas : vorwarnung, objektiv (hors plan_bestaetigt / ln_3t, rejoués
 //  par HF2 sur la chaîne), relance, veraltet. Le calcul est au serveur (20261213731200 zwilling_frist_rejeu, lecture seule,
 //  des nombres) ; ici : l'entrée, la valeur en vigueur, la phrase allemande. « schritt » reste au rejeu d'HF2.
-//  AUS : rien n'est rendu, rien n'est lu. Textes allemands ; ni <select> ni <input type="date">.
+//  AUS : rien n'est rendu, rien n'est lu. Textes allemands ; ni liste déroulante native ni champ de date natif. La Frist se règle en nombre (jours, heures) : il n'y a aucune date à saisir.
 // ============================================================
 import { useState } from "react";
 import { tt } from "../../../i18n.js";

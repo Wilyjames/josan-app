@@ -42,6 +42,10 @@ describe("② AUS = l'écran d'hier, à l'octet", () => {
   it("les six ajouts ramenés, StammdatenSchirm.jsx est le fichier d'avant (empreinte)", () => {
     let s = SCHIRM;
     for (const r of KONTEN_HOTFIX_1213_STAMM_TEXT) { expect(s.split(r.neu).length - 1, r.neu.slice(0, 60)).toBe(r.anzahl); s = s.split(r.neu).join(r.alt); }
+    // Z1 fusion (13.12) : F5b (95514f58ce) a monté StammZwilling sur le même écran (clé zwilling:modul_verhalten_1213, AUS = rien rendu) —
+    // ses deux insertions, nommées et exigées une fois chacune, sont ôtées avant l'empreinte ; les six de HF5 restent jugées comme avant.
+    for (const neu of [' import { StammZwilling } from "../zwillingRegler/verhalten/PersonalZwilling.jsx";   /* Z1 F5b (13.12) : clé zwilling:modul_verhalten_1213, AUS = rien rendu ni lu */',
+      "<StammZwilling sd={sd} weeks={data.weeks} vw={vwFn} qualis={qualis}/>"]) { expect(s.split(neu).length - 1, neu.slice(0, 60)).toBe(1); s = s.split(neu).join(""); }
     expect(crypto.createHash("sha256").update(s).digest("hex")).toBe(VORHER_SHA);
   });
   it("chaque ajout visible est gardé par la clé : khfAn = clé AN ET droit d'inviter ; panneau et marque seulement si khfPruefung", () => {

@@ -65,7 +65,7 @@ export function tagFuerMontag(iso) {
 }
 
 /** Les semaines du plan dont le lundi est dans [von, bis] (ISO), à partir de l'index. */
-async function wochenImFenster(vonMontag, bisMontag) {
+export async function wochenImFenster(vonMontag, bisMontag) {   // ligne 150 (13.12) : exportée pour la Bilanz mesurée (même lecture)
   const { planungRepository, wochenLesen } = await import("../../data/repositories/planung.js");
   const { dayDate } = await import("../../lib/dates.js");
   const idx = await planungRepository.listWeeks();

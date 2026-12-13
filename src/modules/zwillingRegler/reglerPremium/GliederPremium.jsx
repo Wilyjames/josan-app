@@ -115,7 +115,7 @@ function GesamtKarte({ z, darf, porten, neu }) {
         <div className="zrv-wert">
           <input className="zrv-feld" type="text" inputMode="decimal" value={entwurf} onChange={(e) => setEntwurf(e.target.value.replace(/[^0-9.,]/g, ""))} placeholder={z.erreichbar != null ? NF.format(Math.round(z.erreichbar * 1000) / 10) : tt("Wert")} aria-label={tt("Neues Gesamt-Soll in Prozent")} />
           <span className="zpl-leise">%</span>
-          <button type="button" className="zpl-knopf" data-haupt="" data-geste="gesamt-soll" title={!gueltig ? tt("Bitte einen Wert zwischen 0 und 100 % eingeben.") : undefined} disabled={laeuft || !gueltig} onClick={setzen}>{tt("Gesamt-Soll setzen")}</button>
+          <button type="button" className="zpl-knopf" data-haupt="" data-geste="gesamt-soll" disabled={laeuft || !gueltig} title={laeuft ? tt("Wird gespeichert …") : !gueltig ? tt("Bitte einen Wert zwischen 1 und 100 eingeben.") : ""} onClick={setzen}>{tt("Gesamt-Soll setzen")}</button>
         </div>
       ) : <p className="zpl-leise">{tt("Nur die Leitung setzt das Gesamt-Soll.")}</p>}
       {meldung ? <p className="zpl-leise" role={meldung.fehler ? "alert" : "status"} {...(meldung.fehler ? { "data-ton": "fehler" } : {})}>{meldung.text}</p> : null}

@@ -1,14 +1,14 @@
 // ============================================================
 //  Z1 / F5b · Fähigkeit 9 (13.12.2026) — SCÈNE « Vom Zwilling erledigt » sur l'écran LN (captures). DONNÉES INVENTÉES,
 //  aucun réseau : la VRAIE bande, avec le résultat de l'action posé par la scène (handelnSzene), la limite dite à côté
-//  de « Rückgängig » (accord Z1).   ?dark=1   ?zurueck=1 (après Rückgängig)
+//  de « Rückgängig » (accord Z1).   ?dark=1   ?zurueck=1 (après Rückgängig)   ?a=fehlt (« LN anfordern », ligne ②)
 // ============================================================
 import { createRoot } from "react-dom/client";
 import { css } from "../../../../styles.js";
 import { setDemo } from "../../../../lib/storage.js";
 import { _readFromFuerBank } from "../../../../data/backendFlag.js";
 import ZwillingModulBand from "../../etape5/ZwillingModulBand.jsx";
-import { LN_UNTERSCHRIFT } from "../../verhalten/bandHandlungLn.js";
+import { LN_UNTERSCHRIFT, LN_FEHLT } from "../../verhalten/bandHandlungLn.js";
 
 const q = new URLSearchParams(location.search);
 setDemo(true);
@@ -18,7 +18,8 @@ const s = document.createElement("style"); s.textContent = css; document.head.ap
 
 const FAELLE = [{ id: "ln_unterschrift_fehlt:d-1", regel: "ln_unterschrift_fehlt", schwere: "orange", impakt: "geld", anzahl: 1, beleg: {},
   nichtGemessen: false, ziel: "ln", anker: "postfach", text: "Unterschrift oder Seite fehlt", ursache: "Der Rücklauf ist unvollständig.", baustelle: "Baustelle Nord · Gleis 3" }];
-const handeln = { text: LN_UNTERSCHRIFT.text, grenze: LN_UNTERSCHRIFT.grenze, rueckgaengig: async () => ({ zurueck: true }) };
+const H = q.get("a") === "fehlt" ? LN_FEHLT : LN_UNTERSCHRIFT;
+const handeln = { text: H.text, grenze: H.grenze, rueckgaengig: async () => ({ zurueck: true }) };
 createRoot(document.getElementById("root")).render(
   <div className="shell">
     <aside className="side no-print" aria-label="Menü (Attrappe)" />

@@ -108,8 +108,8 @@ export default function FristenPremium({ daten, P, melden, neu, start = null }) 
               <Filter label="Einheit" wert={einheit} setzen={setEinheit} optionen={EINHEITEN.map(([k, l]) => [k, l])} /></div></div>{q2An() ? <FristRejeu premium key={`${art}:${element}:${einheit}:${wertOk ? n : ""}`} art={art} element={element} einheit={einheit} neu={wertOk ? n : null} fristen={daten && Array.isArray(daten.fristen) ? daten.fristen : []} rpc={P && P.fristRejeu ? P.fristRejeu : null} /> : null}
           <FristDurchspielen art={art} element={element} wert={wertOk ? n : null} P={P} />
           <div className="zrv-aktionen">
-            <button type="button" className="zpl-knopf" title={!darf ? tt("Nur die Leitung stellt Fristen ein.") : !elOk ? tt("Zuerst ein Element wählen oder eingeben.") : !refOk ? tt("Zuerst Profil oder Projekt wählen.") : undefined} disabled={laeuft || !darf || !elOk || !refOk} onClick={() => setzen(null)}>{tt("Auf Standard zurück")}</button>
-            <button type="button" className="zpl-knopf" data-haupt="" data-geste="frist-speichern" title={grund ? tt(grund) : undefined} disabled={laeuft || !!grund} onClick={() => setzen(n)}>{tt("Speichern")}</button>
+            <button type="button" className="zpl-knopf" disabled={laeuft || !darf || !elOk || !refOk} title={laeuft ? tt("Wird gespeichert …") : !darf || !elOk || !refOk ? tt(grund || "") : ""} onClick={() => setzen(null)}>{tt("Auf Standard zurück")}</button>
+            <button type="button" className="zpl-knopf" data-haupt="" data-geste="frist-speichern" disabled={laeuft || !!grund} title={laeuft ? tt("Wird gespeichert …") : grund ? tt(grund) : ""} onClick={() => setzen(n)}>{tt("Speichern")}</button>
           </div>
           {grund && !laeuft ? <p className="zpl-leise zrv-grund" role="note">{tt(grund)}</p> : <p className="zpl-leise zrv-grund">{tt("Speichern wirkt sofort und steht im Verlauf.")}</p>}
         </section>
