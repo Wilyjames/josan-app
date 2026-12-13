@@ -20,7 +20,7 @@
 // ============================================================
 import { useEffect, useMemo, useState } from "react"; import { entferntWiederAn, entferntGlockenLesen } from "../entferntWieder.js";   // CONF2-3 (21.11) : einsatzsteuerung:entfernt_wieder_senden_1121 (AUS : rien n'est lu)
 import { tt } from "../../../i18n.js";
-import { DispoFalte } from "./DispoFalten.jsx";
+import { DispoFalte } from "./DispoFalten.jsx"; import ImpaktVorschau from "../../zwillingRegler/etape5/ImpaktVorschau.jsx";   // Z1 5b (13.12) : aperçu d'impact, clé zwilling:modul_band_1213
 import { planAnAlleSenden, planSendenLage, versandUnvollstaendig, waSicht, letzterVersand, versandWort } from "../planSenden.js";
 import { useWaOhne } from "../useWaOhne.js"; import { maeClientAn } from "../../bestaetigung/maeClient.js";
 import { darfSchreiben } from "../../../lib/roles.js"; import { PlanSendenSipla } from "../../projektierung/components/KastenSipla.jsx"; import { nichtGesendetHinweisAn } from "../nichtGesendetSchalter.js"; import { sendenHinweisAn } from "../sendenHinweisSchalter.js";   /* T44 P39 (verdict M6 cfhu) : la phrase d'aide, ÉTEINTE */
@@ -152,6 +152,6 @@ export default function PlanSendenZeile({ data, week, wi, hinweise, drole, toast
             freigabenStand: pruefung })   // tour 6 (M1') : le clic suit l'état de lecture de la ligne
             .catch((e) => toast(e && e.message ? e.message : String(e), "err")); }}>
           {schonGesendet ? tt("Nicht gesendete Schichten senden") : tt("Plan an alle senden")} ({n}){sendenHinweisAn() && <> <span className="plansend-h">{tt("Planen ist still — senden ist dein Klick")}</span></>}</button>}
-      </div>
+      </div>{n > 0 && <ImpaktVorschau geste="plan_senden" lage={lage} />}{/* Z1 5b (13.12) : aperçu d'impact avant l'envoi — clé zwilling:modul_band_1213 (AUS : rien) */}
     </DispoFalte>);
 }
