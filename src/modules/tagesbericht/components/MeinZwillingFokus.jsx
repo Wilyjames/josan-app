@@ -121,7 +121,7 @@ function Fortschritt({ nr, anzahl }) {
  *  laeuft: boolean, melden: Function, quittieren: Function, netzLesen?: Function, netzErledigen?: Function, netzStart?: Array|null }} props */
 export default function MeinZwillingFokus({ daten = null, fehlerKnoten = null, heute = "", titel = "", satz = "", leerText = "", meldung = null,
   laeuft = false, melden = () => {}, quittieren = () => {}, netzLesen = meineNetzSchritte, netzErledigen = schrittErledigt, netzStart = null,
-  katalog = null, zusatz = null } = {}) {   // Z1 (13.12) : `katalog` (étapes adressées par le catalogue) et `zusatz` (réglage) — clé AUS : null, l'écran d'hier
+  katalog = null, zusatz = null, katalogSchliessen = false } = {}) {   // Z1 (13.12) : `katalog` (étapes adressées par le catalogue) et `zusatz` (réglage) — clé AUS : null, l'écran d'hier
   const netzAn = Array.isArray(netzStart) || zwillingSchrittEndeAn();
   // undefined : pas encore lu ; null : illisible ; sinon la liste
   const [netz, setNetz] = useState(() => (Array.isArray(netzStart) ? netzStart : netzAn ? undefined : []));
@@ -284,7 +284,12 @@ export default function MeinZwillingFokus({ daten = null, fehlerKnoten = null, h
                     <div className="tb-mzf-unten">
                       <span className="tb-mzf-frist" data-status={e.status}>{BADGE[e.status](e.frist)}</span>
                       <div className="tb-mzf-aktion">
-                        {e.art === "katalog" ? (
+                        {e.art === "katalog" && katalogSchliessen === true ? (   // Z1 (13.12) : clé zwilling:schliessen_katalog_1213 — le catalogue me donne le droit de fermer (le serveur juge encore)
+                          <button type="button" className="tb-mzf-knopf" disabled={sperre} data-geste="katalog-erledigt" aria-label={`${tt("Erledigt")}: ${e.titel}`}
+                            onClick={() => melden(e.z, false)}>
+                            <StartIcon name="haken" groesse={16} />{tt("Erledigt")}
+                          </button>
+                        ) : e.art === "katalog" ? (
                           <span className="tb-mzf-kenntnis" data-geste="zur-kenntnis" title={tt("Der Träger des Schritts schließt ihn ab.")}>{tt("Zur Kenntnis")}</span>
                         ) : e.art === "auftrag" ? (
                           <button type="button" className="tb-mzf-knopf" disabled={laeuft || netzLaeuft} data-geste="uebernehmen" onClick={() => quittieren(e.z)}>{tt("Übernehmen")}</button>
