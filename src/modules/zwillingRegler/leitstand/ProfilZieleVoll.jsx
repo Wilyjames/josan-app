@@ -97,7 +97,7 @@ export function ProfilZieleVollAnsicht({ drole, r, onGehZu = null, porten = null
     if (P && anker && a.id != null && i === 0) { try { P.autonomieMelden(anker.id, String(a.id), "ausgefuehrt"); } catch { /* la mesure n'empêche jamais le geste */ } }
     onGehZu({ view: a.aktion.view, anker: a.aktion.anker || null });
   } : undefined);
-  const gesten = (x) => (x.gesten && x.gesten.length ? <MessungGesten gesten={x.gesten} onNeu={onMessungNeu} /> : null);   // MESURE : seulement sous la clé (x.gesten n'existe pas AUS)
+  const gesten = (x) => (x.gesten && x.gesten.length ? <MessungGesten gesten={x.gesten} onNeu={onMessungNeu} onGehZu={onGehZu} /> : null);   // MESURE : seulement sous la clé (x.gesten n'existe pas AUS)
   if (premiumUeberallAn()) return <ProfilZieleVollPremium drole={drole} r={r} geh={geh} gesten={gesten} meta={(x) => [x.schwelle ? `${tt("Frist")}: ${schwelleText(x.schwelle)}${x.schwelle.quelle === "leitung" ? ` (${tt("von der Leitung")})` : ""}` : "", x.imTakt ? `${x.imTakt} ${tt("im Takt")}` : "", x.unbekannt ? `${x.unbekannt} ${tt("ohne Datum")}` : "", x.grund ? tt(x.grund) : ""].filter(Boolean).join(" · ")} />;   // Z1 D1 : zwilling:premium_ueberall_1213 — AUS : la suite, d'hier
   return (
     <div className="tb-modul zpv" data-design="ja" data-anker="zwilling.regelkreis" data-voll="" data-profil={drole}>

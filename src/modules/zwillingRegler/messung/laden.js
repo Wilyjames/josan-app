@@ -32,19 +32,6 @@ export function messungPorten(rpc = echtesRpc) {
     /** Ligne 76 : les heures en jeu mesurées sur le plan, déposées fait par fait ; la somme, faite au serveur. */
     stundenSetzen: (mess) => tor("zwilling_messung_stunden_setzen", { p_mess: mess }, rpc),
     imSpiel: (profil) => tor("zwilling_messung_im_spiel", { p_profil: profil }, rpc),
-    /** Ligne 124 : le point proposé, ACCEPTÉ par la personne, posé par la porte de la Notation (ses droits, son Verlauf,
-     *  son « einmalig » : un même fait ne compte qu'une fois). */
-    async punktBuchen(v) {
-      try {
-        const { notationRepository } = await import("../../notation/repository.js");
-        const { verlaufAkteur } = await import("../../../lib/verlauf.js");
-        const a = (() => { try { return verlaufAkteur(); } catch { return null; } })();
-        await notationRepository.bewertungEinmalig({ mitarbeiterId: v.mitarbeiterId, quelle: v.quelle, delta: Number(v.delta),
-          refTabelle: v.refTabelle || null, refId: v.refId || null, notiz: `${v.notiz} — aus Fakten vorgeschlagen, angenommen`,
-          erstelltVon: (a && a.name) || null });
-        return { ok: true };
-      } catch { return { fehler: true, code: "" }; }
-    },
   };
 }
 

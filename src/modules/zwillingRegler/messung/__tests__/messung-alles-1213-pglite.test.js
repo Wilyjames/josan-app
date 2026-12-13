@@ -72,7 +72,7 @@ describe("① les fichiers", () => {
     expect(MIGS[0]).toBe("20261213630000_zwilling_messung_alles.sql");
     for (const f of MIGS) {
       const code = lies(`supabase/migrations/${f}`).split("\n").filter((l) => !l.trim().startsWith("--")).join("\n");
-      expect(code, f).not.toMatch(/\bdelete\s+from\b|\b(drop|truncate)\b|\balter table (?!public\.(zwilling_messung_(beginn|geste)|zwilling_fakt_stunden) enable row level security)/i);
+      expect(code, f).not.toMatch(/\bdelete\s+from\b|\b(drop|truncate)\b|\balter table (?!public\.(zwilling_messung_(beginn|geste)|zwilling_fakt_stunden|zwilling_anker_entscheid) enable row level security)/i);
       const inv = lies(`supabase/rollback/${f.replace(".sql", "_inverse.sql")}`).split("\n").filter((l) => !l.trim().startsWith("--")).join("\n");
       expect(inv, f).not.toMatch(/\bdelete\s+from\b|\b(drop|truncate)\b/i);
     }
@@ -83,7 +83,7 @@ describe("① les fichiers", () => {
     expect(geaendert).toEqual([]);   // aucune fonction existante redéfinie
   });
   it("tables neuves : RLS, aucun droit direct, ligne tabellen_klassen", async () => {
-    for (const t of ["zwilling_messung_beginn", "zwilling_messung_geste", ...(hat("fakt_stunden") ? ["zwilling_fakt_stunden"] : [])]) {
+    for (const t of ["zwilling_messung_beginn", "zwilling_messung_geste", ...(hat("fakt_stunden") ? ["zwilling_fakt_stunden"] : []), ...(hat("anker_entscheid") ? ["zwilling_anker_entscheid"] : [])]) {
       expect((await q("select relrowsecurity r from pg_class where oid = $1::regclass", [`public.${t}`]))[0].r).toBe(true);
       expect((await q("select count(*)::int r from public.tabellen_klassen where tabelle = $1", [t]))[0].r).toBe(1);
       expect(await als("chefin", `select count(*)::int r from public.${t}`)).toBe("42501");
@@ -302,19 +302,44 @@ describe("④b ligne 124 — Notation : des points proposés depuis les faits", 
     ],
     belege: [{ id: "b2", transaktionId: "t2", status: "eingereicht" }, { id: "b5", transaktionId: "t5", status: "fehlt" }],
     rueckzahlungen: [] };
-  it.runIf(hat("notenpunkte"))("Tankbeleg fehlt ≥ 7 jours → proposé au barème réglé (a1, a5) ; Beleg là, trop récent, Belegverlust, 0 € : rien ; rien écrit", async () => {
+  it.runIf(hat("notenpunkte"))("Tankbeleg fehlt ≥ 7 jours (a1, a5) compté « noch nicht in der Notation » ; Beleg là, trop récent, Belegverlust, 0 € : rien ; rien écrit ni proposé", async () => {
     await schalter({ [KEY]: "an" });
     await kv("state:fuelreq", FUEL);
     await kv("state:notation", { bewertungEreignisse: [], stellungnahmen: [], regeln: { deltas: { tankbeleg_fehlt: -3 } },
       notenVorschlaege: [{ id: "v1", quelle: "puenktlichkeit", status: "vorgeschlagen", createdAt: vor(3) }, { id: "v2", status: "angenommen" }] });
     const vorher = (await q("select value r from public.app_state where key = 'state:notation'"))[0].r;
     const r = (await lesen("einsatzleiter")).quellen.notenpunkte;
-    expect(r.faelle.filter((f) => f.vorschlag).map((f) => [f.ref, f.vorschlag.delta, f.vorschlag.mitarbeiterId])).toEqual([["tb:a1", -3, "ma-anna"], ["tb:a5", -3, "ma-anna"]]);
-    expect(r.faelle.find((f) => f.ref === "tb:a1").text).toBe("Anna Arndt: Tankbeleg fehlt seit 9 Tagen → -3 Punkte");
-    expect(r.faelle.filter((f) => !f.vorschlag)).toHaveLength(1);   // v1 Pünktlichkeit offen
-    expect(J(r)).not.toMatch(/"betrag"|€|Euro/);
+    expect(r.faelle.map((f) => f.ref)).toEqual(["tb:a1", "tb:a5", `pv:${r.faelle[2].ref.slice(3)}`]);
+    expect(r.faelle.find((f) => f.ref === "tb:a1").text).toBe("Anna Arndt: Tankbeleg fehlt seit 9 Tagen · noch nicht in der Notation");
+    expect(r.faelle[2].text).toBe("Pünktlichkeit: Vorschlag offen (in der Notation entscheiden)");
+    expect(r.faelle.every((f) => f.geste === "notation" && !f.vorschlag)).toBe(true);   // la mesure ne propose ni ne pose
+    expect(J(r)).not.toMatch(/"betrag"|€|Euro|Punkte|delta/);
     expect((await q("select value r from public.app_state where key = 'state:notation'"))[0].r).toBe(vorher);
     expect(J((await lesen("chefin")).quellen.notenpunkte)).toBe(J(r));
+  });
+  it.runIf(hat("notenpunkte_eine_quelle"))("une seule source (t2 propose, la mesure compte) : un même fait n'est JAMAIS compté deux fois", async () => {
+    const AM = vor(4);
+    const nv = (status, extra = {}) => ({ id: "f1", mitarbeiterId: "ma-anna", quelle: "tankbeleg_fehlt", refTabelle: "fuelreq", refId: "a1", status, createdAt: AM, ...extra });
+    // proposé par le bloc de la Notation, en attente : compté une fois (②), plus en ①
+    await kv("state:notation", { bewertungEreignisse: [], notenVorschlaege: [nv("vorgeschlagen"), { id: "d1", quelle: "dokument_verspaetung", refTabelle: "ma_dokumente", refId: "doc1", status: "vorgeschlagen", createdAt: vor(1) }] });
+    let f = (await lesen("einsatzleiter")).quellen.notenpunkte.faelle;
+    expect(f.map((x) => x.text)).toEqual(["Anna Arndt: Tankbeleg fehlt seit 9 Tagen · noch nicht in der Notation",
+      "Tankbeleg fehlt: Vorschlag offen (in der Notation entscheiden)", "Nachweis abgelaufen: Vorschlag offen (in der Notation entscheiden)"]);
+    expect(f.filter((x) => x.ref === "tb:a1")).toEqual([]);
+    expect(f.filter((x) => /Tankbeleg/.test(x.text))).toHaveLength(2);   // a5 (pas encore proposé) + a1 (proposé) : deux faits, chacun une fois
+    expect(f.find((x) => /Vorschlag offen/.test(x.text)).seit).toBe(AM);
+    // décidé dans la Notation : ni ① ni ②
+    for (const st of ["angenommen", "abgelehnt"]) {
+      await kv("state:notation", { bewertungEreignisse: st === "angenommen" ? [{ id: "e1", quelle: "tankbeleg_fehlt", refId: "a1", delta: -2 }] : [], notenVorschlaege: [nv(st)] });
+      expect((await lesen("einsatzleiter")).quellen.notenpunkte.faelle.map((x) => x.ref)).toEqual(["tb:a5"]);
+    }
+    // point posé mais proposition restée « vorgeschlagen » (course) : pas compté
+    await kv("state:notation", { bewertungEreignisse: [{ id: "e1", quelle: "tankbeleg_fehlt", refId: "a1", delta: -2 }], notenVorschlaege: [nv("vorgeschlagen")] });
+    expect((await lesen("einsatzleiter")).quellen.notenpunkte.faelle.map((x) => x.ref)).toEqual(["tb:a5"]);
+    // inverse : le corps de 630950
+    await W.exec(lies("supabase/rollback/20261213631200_zwilling_messung_notenpunkte_eine_quelle_inverse.sql"));
+    expect((await lesen("einsatzleiter")).quellen.notenpunkte.faelle.some((x) => x.vorschlag)).toBe(true);
+    await W.exec(lies("supabase/migrations/20261213631200_zwilling_messung_notenpunkte_eine_quelle.sql"));
   });
   it.runIf(hat("notenpunkte"))("source désactivée → aucun point ; point posé ou refusé → le fait se tait ; droits", async () => {
     await kv("state:notation", { bewertungEreignisse: [], regeln: { aktiv: { tankbeleg_fehlt: false } }, notenVorschlaege: [] });
@@ -395,6 +420,70 @@ describe("⑧ 361 — fraîcheur de chaque source, datée par le serveur", () =>
     await W.exec(lies("supabase/rollback/20261213631100_zwilling_messung_stand_inverse.sql"));
     expect((await lesen("statistiker")).quellen.wirtschaft).not.toHaveProperty("stand_quelle");
     await W.exec(lies("supabase/migrations/20261213631100_zwilling_messung_stand.sql"));
+  });
+});
+
+describe("⑨ rattachements incertains tranchés (après 183)", () => {
+  it.runIf(hat("anker_entscheid"))("trois décisions avec preuve, jumelles de ankerEntscheid.js ; zwilling_anker intact ; droits ; AUS ; inverse", async () => {
+    const { ANKER_ENTSCHEID } = await import("../../ankerEntscheid.js");
+    const rows = await q("select art, element, katalog_id id, sicher, weg, beweis from public.zwilling_anker_entscheid order by art, element");
+    const js = [...ANKER_ENTSCHEID].map((e) => ({ art: e.art, element: e.element, id: e.id, sicher: e.sicher, weg: e.weg, beweis: e.beweis }))
+      .sort((a, b) => (a.art + a.element).localeCompare(b.art + b.element));
+    expect(rows).toEqual(js);
+    expect((await q("select count(*)::int r from public.zwilling_anker where not sicher"))[0].r).toBeGreaterThan(0);   // la table d'hier n'est pas touchée
+    const r = await als("chefin", "select public.zwilling_anker_entscheid_lesen() r");
+    expect(r.map((x) => x.element).sort()).toEqual(["chat_nachricht", "fahrzeug_bedarf", "rechnung_fehlt"]);
+    expect(await als("ma", "select public.zwilling_anker_entscheid_lesen() r")).toBe("42501");
+    expect(await als("chefin", "select count(*)::int r from public.zwilling_anker_entscheid")).toBe("42501");
+    await ohne(KEY);
+    expect(await als("chefin", "select public.zwilling_anker_entscheid_lesen() r")).toBe("55000");
+    await schalter({ [KEY]: "an" });
+    await W.exec(lies("supabase/rollback/20261213631300_zwilling_messung_anker_entscheid_inverse.sql"));
+    expect(await als("chefin", "select public.zwilling_anker_entscheid_lesen() r")).toBe("42501");
+    expect((await q("select count(*)::int r from public.zwilling_anker_entscheid"))[0].r).toBe(3);
+    await W.exec("grant execute on function public.zwilling_anker_entscheid_lesen() to authenticated");
+  });
+});
+
+describe("⑩ ligne 50 — la condition System dans sa propre unité (Planzeilen, Belege)", () => {
+  it.runIf(hat("system_daten"))("qualité des données : lignes nommées sans identité, 28 jours, par semaine ; Lexoffice : en panne ou bloqué > 24 h ; sans nom ni montant ; droits ; inverse", async () => {
+    await schalter({ [KEY]: "an" });
+    await q("insert into public.baustellen (id, name) values ('00000000-0000-4000-8000-0000000b0050', 'Probe-Baustelle')");
+    const sch = async (id, n) => q("insert into public.schichten (id, baustelle_id, datum, source_key) values ($1, '00000000-0000-4000-8000-0000000b0050', $2, $3)", [id, tag(n), `probe50:${id.slice(-4)}`]);
+    const A = "00000000-0000-4000-8000-0000000c5001", B = "00000000-0000-4000-8000-0000000c5002", C = "00000000-0000-4000-8000-0000000c5003";
+    await sch(A, 0); await sch(B, 14); await sch(C, 40);
+    const zeile = (s, i, felder) => q(`insert into public.schicht_zeilen (schicht_id, zeilen_index, gemeldet_name, gemeldet_kv_id, abgerechnet_name, abgerechnet_kv_id)
+      values ($1, $2, $3, $4, $5, $6)`, [s, i, felder.gm ?? null, felder.gmId ?? null, felder.ab ?? null, felder.abId ?? null]);
+    await zeile(A, 0, { gm: "Anna Arndt" });                         // nommée, sans identité → cas
+    await zeile(A, 1, { gm: "Bernd Baum", gmId: "ma-b" });           // identité → bien
+    await zeile(A, 2, { gm: "N.N." });                               // place libre → pas une personne
+    await zeile(A, 3, { gm: "Carla Cord", ab: "Dora Dorn", abId: "ma-d" });   // abgerechnet prime, identifiée → bien
+    await zeile(A, 4, { gm: "Emil Eck", gmId: "ma-e", ab: "Fritz Fink" });    // abgerechnet prime, SANS identité → cas
+    await zeile(B, 0, { gm: "Gerd Gans" });                          // semaine B → cas
+    await zeile(C, 0, { gm: "Hans Hut" });                           // hors 28 jours → rien
+    const lx = (nr, status, extra = "") => q(`insert into public.kraftstoff_lexoffice_belege (beleg_id, voucher_nummer, status, beleg_datum, betrag_gesendet, versuche, eingereiht_am)
+      values ($1, $2, $3, $4, 1234, $5, now() - ($6 || ' hours')::interval)`, [`b${nr}`, `TB-${String(nr).padStart(10, "0")}`, status, tag(-3), extra.v || 0, String(extra.h || 1)]);
+    await lx(1, "fehler", { v: 3, h: 50 }); await lx(2, "aufgegeben", { v: 9, h: 80 }); await lx(3, "wartet", { h: 30 });
+    await lx(4, "wartet", { h: 2 }); await lx(5, "wartet_freigabe", { h: 90 }); await lx(6, "gesendet", { h: 90 });
+    const r = (await lesen("master")).quellen;
+    const dq = r.datenqualitaet;
+    expect(dq.basis).toBe(5);
+    expect(dq.faelle.map((f) => f.text)).toEqual([`KW ${(await q("select to_char($1::date, 'IW') r", [tag(0)]))[0].r}: 2 Planzeilen mit Namen ohne Personen-ID`,
+      `KW ${(await q("select to_char($1::date, 'IW') r", [tag(14)]))[0].r}: 1 Planzeile mit Namen ohne Personen-ID`]);
+    const lxr = r.lexoffice;
+    expect(lxr.basis).toBe(5);
+    expect(lxr.faelle.map((f) => f.text)).toEqual(["Tankbeleg an Lexoffice: Übertragung aufgegeben", "Tankbeleg an Lexoffice: Übertragung fehlgeschlagen (3 Versuche)",
+      "Tankbeleg an Lexoffice: wartet seit über 24 Stunden"]);
+    expect(J(r)).not.toMatch(NAMEN_VERBOTEN);
+    expect(J(r)).not.toMatch(/TB-|Fritz|Gerd|Emil/);
+    expect(await als("chefin", "select public.zwilling_messung_q_lexoffice('master') r")).toBe("42501");
+    expect((await lesen("chefin")).quellen).not.toHaveProperty("lexoffice");
+    await W.exec(lies("supabase/rollback/20261213631400_zwilling_messung_system_daten_inverse.sql"));
+    const nach = (await lesen("master")).quellen;
+    expect(nach).not.toHaveProperty("lexoffice");
+    expect(nach).not.toHaveProperty("datenqualitaet");
+    expect((await q("select count(*)::int r from public.kraftstoff_lexoffice_belege"))[0].r).toBe(6);
+    await W.exec(lies("supabase/migrations/20261213631400_zwilling_messung_system_daten.sql"));
   });
 });
 

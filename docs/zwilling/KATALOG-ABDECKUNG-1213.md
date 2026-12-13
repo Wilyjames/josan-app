@@ -80,20 +80,24 @@ Engendré depuis `src/modules/zwillingRegler/anker.js` et `docs/ZWILLING-1213/KA
 | signaux de la table validée (VORRAT_STANDARD) | 38 |
 | signaux rattachés à une ligne | 38 / 38 |
 | … dont la ligne existe au catalogue | 38 / 38 |
-| types de cloche rattachés (sûrs) | 132 |
-| types de cloche rattachés (incertains) | 1 |
+| types de cloche rattachés (sûrs) | 133 (dont 1 tranché avec preuve) |
+| types de cloche rattachés (incertains) | 0 |
 | … dont la ligne existe au catalogue | 133 / 133 |
 | cloches qui suivent la ligne sous la clé | 83 |
 | cloches au chemin d'hier : paie, absence, santé | 18 |
-| cloches au chemin d'hier : destinataire nommé par l'acte | 31 |
+| cloches au chemin d'hier : destinataire nommé par l'acte | 32 |
 | types nommés par le catalogue (« Meldung typ „…“ ») | 130 |
 | … rattachés | 130 / 130 |
 
 ### Incertains (à confirmer par la propriétaire)
 
-- signal `fahrzeug_bedarf`
-- signal `rechnung_fehlt`
-- cloche `chat_nachricht`
+- aucun
+
+### Tranchés avec preuve (src/modules/zwillingRegler/ankerEntscheid.js, table zwilling_anker_entscheid)
+
+- règle et signal `fahrzeug_bedarf` : sûr
+- règle et signal `rechnung_fehlt` : sûr
+- cloche `chat_nachricht` : sûre, destinataire nommé par l'acte (aucun destinataire déplacé)
 
 ### Nommés par le catalogue sans rattachement
 
