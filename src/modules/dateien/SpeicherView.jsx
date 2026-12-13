@@ -15,7 +15,7 @@ import { lnFreigabeDateien } from "../ln/speicherFreigabe.js";
 import { alleUploadsFreigeben, lnWocheFreigeben } from "./speicherAlle.js";
 import { sGet } from "../../lib/storage.js";
 import { tt } from "../../i18n.js";
-import { wirdVomCacheGeleert } from "../../lib/geraete-schluessel.js";
+import { wirdVomCacheGeleert } from "../../lib/geraete-schluessel.js"; import { SpeicherZwillingPanel } from "../zwillingRegler/verhalten/GedaechtnisZwilling.jsx";
 import { Empty, Kpi, Sec, kvFarbe } from "../../legacy/App.jsx";
 const {useState}=React;
 export function SpeicherView({lnState,setLnState,antraege,setAntraege,lohn,setLohn,qualis,toast,drole}){
@@ -115,7 +115,7 @@ export function SpeicherView({lnState,setLnState,antraege,setAntraege,lohn,setLo
     // la raison, vivent dans `lib/geraete-schluessel.js`, où un banc les lit.
     try{Object.keys(localStorage).forEach(k=>{if(wirdVomCacheGeleert(k))localStorage.removeItem(k);});}catch{}
     location.reload();};
-  return(<div className="rf-verwaltung-speicher" data-anker="speicher">
+  return(<div className="rf-verwaltung-speicher" data-anker="speicher"><SpeicherZwillingPanel lnState={lnState}/>
     <Sec n="💾" t="SPEICHER-ÜBERSICHT" sub="Der Browser-Speicher ist begrenzt. „Freigeben“ löscht nur die Dateien — Status, Namen und Nachweise (wer/wann/geprüft) bleiben dauerhaft erhalten."
       actions={<button className="linkbtn rf-verwaltung-speicher-messen" onClick={messen} disabled={busy}>{busy?tt("messe …"):(sizes?tt("↻ neu messen"):tt("Größen messen"))}</button>}>
       {sizes&&<div className="kpis rf-verwaltung-speicher-kpis"><Kpi l="Belegt (Dateien gesamt)" v={fmtB(sizes.__tot||0)} c={C.prim}/>

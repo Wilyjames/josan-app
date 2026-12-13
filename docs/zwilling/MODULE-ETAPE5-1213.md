@@ -26,11 +26,11 @@ banc `modul-band-1213` (et `modul-verhalten-1213` pour les comportements) ; capt
 | urlaubverw | Planung | Abwesenheit | Zu jedem Antrag: betroffene Schichten und Stunden, Abdeckung, Optionen. | — | geplant | schicht | plan | banc |
 | antr | Planung | Anträge | Tausch: Qualifikation, Einweisung und Wirkung vor der Entscheidung. Vorschuss: nur der Weg zum richtigen Profil, nie die Rechnung. | — | geplant | schicht | — | banc |
 | wa | Planung | Bestätigung · Planversand | Erinnerung zum richtigen Zeitpunkt, nach den Antwortgewohnheiten. | `bestaetigung_erinnerung` | fait sous zwilling:modul_verhalten_1213 | schicht, baustelle | — | banc |
-| msgs | Planung | Dispoteam | Eine Nachricht wird eine Aufgabe an ihrem Objekt; offene Anfragen nach Wirkung gereiht. | — | geplant | schicht, baustelle | — | banc |
+| msgs | Planung | Dispoteam | Eine Nachricht wird eine Aufgabe an ihrem Objekt; offene Anfragen nach Wirkung gereiht. | `msgs_anfragen_wirkung`, `msgs_aufgabe` (à coder) | geplant | schicht, baustelle | — | banc |
 | koord | Abläufe & Koordination | Koordination | Aufgaben entstehen aus einer Abweichung und schließen sich zur Abnahme vor, wenn sie verschwunden ist. | `aufgabe_abweichung` | fait sous zwilling:modul_verhalten_1213 | schicht, baustelle | tagesberichte_team | banc |
 | todos | Abläufe & Koordination | Aufgaben | Aufgaben entstehen aus einer Abweichung, hängen an ihrem Objekt und werden nach Wirkung gereiht. | — | geplant | schicht, baustelle | — | banc |
 | todosall | Abläufe & Koordination | Aufgaben | Aufgaben entstehen aus einer Abweichung, hängen an ihrem Objekt und werden nach Wirkung gereiht. | `aufgaben_wirkung` | fait sous zwilling:modul_verhalten_1213 | schicht, baustelle | — | banc |
-| berichte | Abläufe & Koordination | Berichte | Kritische Berichte mit ihrer Ursachenkette; der Tagesbericht ist mit dem vorbelegt, was wirklich getan wurde. | — | geplant | schicht, baustelle | — | banc |
+| berichte | Abläufe & Koordination | Berichte | Kritische Berichte mit ihrer Ursachenkette; der Tagesbericht ist mit dem vorbelegt, was wirklich getan wurde. | `berichte_ursachenkette`, `berichte_tagesbericht_vorbelegt` (à coder) | geplant | schicht, baustelle | — | banc |
 | ln | LN & Projekte | Leistungsnachweise | LN aus Plan und Durchführung vorbereitet, vor dem Versand geprüft, Rücklauf vorhergesagt. | `ln_vorbereitet_geprueft` | fait sous zwilling:modul_verhalten_1213 | schicht, baustelle | — | banc |
 | postfach | LN & Projekte | LN-Postfach | Erwartete LN, die noch nicht da sind, mit dem richtigen Zeitpunkt zum Nachfassen. | `ln_postfach_erwartet` | fait sous zwilling:modul_verhalten_1213 | schicht, baustelle | — | banc |
 | projekte | LN & Projekte | Projekte | LV-Hülle bis zum Ende der Baustelle vorhergesagt; Nachtrag rechtzeitig; Funktion außerhalb des LV schon beim Planen. | `projekte_huelle` | fait sous zwilling:modul_verhalten_1213 | baustelle | — | banc |
@@ -75,11 +75,11 @@ banc `modul-band-1213` (et `modul-verhalten-1213` pour les comportements) ; capt
 | ueberwachung | Verwaltung & Konformität | Überwachung | Kontrollen dorthin, wo das Risiko am höchsten ist. | `kontrolle_risiko` | fait sous zwilling:modul_verhalten_1213 | baustelle | — | banc |
 | dokumentation | Verwaltung & Konformität | Dokumentation | Nachweise und Leitfäden an ihrem Objekt. | — | geplant | — | — | banc |
 | notation | Verwaltung & Konformität | Notation | Objektive Punkte aus den erfassten Fakten vorgeschlagen. | — | geplant | — | — | banc |
-| verlauf | Verwaltung & Konformität | Verlauf | Das Gedächtnis des Zwillings: nachspielen, belegen, rückgängig machen. | — | geplant | — | — | banc |
-| speicher | Verwaltung & Konformität | Papierkorb | Das Gedächtnis des Zwillings: nachspielen, belegen, rückgängig machen. | — | geplant | — | — | banc |
-| diagnose | Kommunikation & Smart | Diagnose | Die Gesundheit des Zwillings: Frische der Messungen, Fehler, Vorhersage gegen Ist. | — | geplant | — | — | banc |
+| verlauf | Verwaltung & Konformität | Verlauf | Das Gedächtnis des Zwillings: nachspielen, belegen, rückgängig machen. | `verlauf_gedaechtnis`, `verlauf_rueckgaengig` (à coder) | geplant | — | — | banc |
+| speicher | Verwaltung & Konformität | Papierkorb | Das Gedächtnis des Zwillings: nachspielen, belegen, rückgängig machen. | `speicher_belege`, `verlauf_rueckgaengig` (à coder) | geplant | — | — | banc |
+| diagnose | Kommunikation & Smart | Diagnose | Die Gesundheit des Zwillings: Frische der Messungen, Fehler, Vorhersage gegen Ist. | `diagnose_gesundheit`, `diagnose_vorhersage` (à coder) | geplant | — | — | banc |
 | cockpit | Leitung | Cockpit | Die Kette der Stunde und ihre Ausnahmen. | — | geplant | schicht, baustelle | tagesberichte_team | banc |
-| gfcockpit | Leitung | Cockpit | Die Kette der Stunde und ihre Ausnahmen. | — | geplant | schicht, baustelle | tagesberichte_team | banc |
+| gfcockpit | Leitung | Cockpit | Die Kette der Stunde und ihre Ausnahmen. | `gfcockpit_stundenkette` | fait sous zwilling:modul_verhalten_1213 | schicht, baustelle | tagesberichte_team | banc |
 | ziele | Leitung | Ziele | Jedes Ziel mit seinem Ist, gemessen, nie erfasst. | — | geplant | — | — | banc |
 | lage | Zwilling | Lage | vue du Zwilling elle-même — pas de seconde bande | — | — | — | — | banc |
 | entscheidungen | Zwilling | Kompass | vue du Zwilling elle-même — pas de seconde bande | — | — | — | — | banc |

@@ -464,7 +464,8 @@ describe("Ⓩ le registre", () => {
     for (const [v, ids] of Object.entries(VERHALTEN_JE_VIEW)) {
       if (ids.includes("band")) continue;
       const l = t.split("\n").find((x) => x.startsWith(`| ${v} |`));
-      expect(l, v).toContain("fait sous zwilling:modul_verhalten_1213");
+      // un écran dont une partie de la phrase n'est pas codée reste « geplant » (registre : codiert false) — jamais « fait »
+      expect(l, v).toContain(ids.every((i) => VERHALTEN[i].codiert) ? "fait sous zwilling:modul_verhalten_1213" : "| geplant |");
     }
   });
 });

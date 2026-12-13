@@ -12,4 +12,8 @@ export const MODB1208_SPEICHER_TEXT = [
     alt: "    const ns={};let fehler=null;\n    try{for(const id of lnFreigabeDateien(lnState,list.map(x=>x.k)).entfernen)await dateiEntfernen(id);   /* doku-d123 D-1 : un binaire partagé (perf-0311) par un autre LN reste */\n      for(const x of list)ns[x.k]={...x.rec,fileId:null,freigegeben:true,freiTs:new Date().toISOString()};}catch(e){fehler=e;}", anzahl: 1 },
 { neu: "import { C } from \"../../styles.js\"; import { klartextBreit } from \"../../lib/klartextBreit.js\";   /* M3 11.12 : B07 message brut → texte clair (fehler:klartext_breit), même ligne pour ne pas décaler le fichier */",
     alt: "import { C } from \"../../styles.js\";", anzahl: 1 },   // M3 11.12 : import du texte clair, posé sur la ligne de styles.js
+  // Z1 F5b (13.12, clé zwilling:modul_verhalten_1213) : le panneau du Zwilling (AUS : rien rendu) et son import, posés sur
+  // deux lignes existantes — ramenés à la forme d'avant, comme les correctifs ci-dessus ; la fixture n'est pas régénérée.
+  { neu: " import { SpeicherZwillingPanel } from \"../zwillingRegler/verhalten/GedaechtnisZwilling.jsx\";", alt: "", anzahl: 1 },
+  { neu: "<SpeicherZwillingPanel lnState={lnState}/>", alt: "", anzahl: 1 },
 ];

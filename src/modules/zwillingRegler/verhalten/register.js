@@ -34,6 +34,16 @@ export const VERHALTEN = Object.freeze({
   kontrolle_risiko: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/qmZwilling.js", montiert: ["src/modules/audit/components/QmUebersicht.jsx", "src/modules/koordination/components/TeamleiterBereich.jsx"], text: "Baustellen nach gemessenem Risiko gereiht (Abweichung hoch, wiedergekommen, rote Fakten, offene Abweichungen, orange Fakten): Kontrolle zuerst dort" }),
   aufgabe_abweichung: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/qmZwilling.js", montiert: ["src/modules/koordination/components/TeamleiterBereich.jsx"], text: "Abweichung ohne Aufgabe vorgeschlagen; Aufgabe zur Abnahme vorgeschlagen, wenn ihr Fakt verschwunden ist und die Quelle geantwortet hat" }),
   aufgaben_wirkung: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/qmZwilling.js", montiert: ["src/modules/koordination/components/TeamleiterBereich.jsx"], text: "Offene Aufgaben nach der Wirkung ihrer Abweichung gereiht, dann nach Frist; Aufgabe ohne Objekt genannt" }),
+  verlauf_gedaechtnis: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/gedaechtnisZwilling.js", montiert: ["src/modules/verlauf/components/VerlaufView.jsx"], text: "Spur eines Objekts nachspielen, Einträge ohne Urheber belegen, Löschungen mit dem Rückweg über den Papierkorb" }),
+  verlauf_rueckgaengig: Object.freeze({ codiert: false, text: "Rückgängig machen aus dem Verlauf selbst (heute nur der Verweis auf den Papierkorb)" }),
+  speicher_belege: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/gedaechtnisZwilling.js", montiert: ["src/modules/dateien/SpeicherView.jsx"], text: "Kein Beleg wird vor seiner Prüfung freigegeben; Freigabe endgültig, Nachweise bleiben" }),
+  diagnose_gesundheit: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/diagnoseZwilling.js", montiert: ["src/modules/diagnose/components/DiagnoseView.jsx"], text: "Frische der Messungen, Fehler der letzten 24 Stunden, Vorhersage gegen Ist als nicht gemessen" }),
+  diagnose_vorhersage: Object.freeze({ codiert: false, text: "Vorhersage gegen Ist (keine frühere Vorhersage gespeichert)" }),
+  msgs_anfragen_wirkung: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/msgsZwilling.js", montiert: ["src/modules/mitteilungen/MsgsView.jsx"], text: "Offene Anfragen an ihrer nächsten Schicht, nach Wirkung gereiht" }),
+  msgs_aufgabe: Object.freeze({ codiert: false, text: "Eine Nachricht wird eine Aufgabe an ihrem Objekt (keine Tür dieses Schirms legt eine Aufgabe an)" }),
+  berichte_ursachenkette: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/leitungZwilling.js", montiert: ["src/modules/koordination/components/GfCockpit.jsx"], text: "Kritische Berichte mit ihrer Ursachenkette bis zur blockierten Aufgabe" }),
+  berichte_tagesbericht_vorbelegt: Object.freeze({ codiert: false, text: "Tagesbericht mit dem vorbelegt, was wirklich getan wurde (Modul Tagesbericht, außerhalb dieses Loses)" }),
+  gfcockpit_stundenkette: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/leitungZwilling.js", montiert: ["src/modules/koordination/components/GfCockpit.jsx"], text: "Die Kette der Stunde dieser Woche, ihr Engpass und ihre Ausnahmen" }),
   zeitbefund_abgleich: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/planIstAbgleich.js", montiert: ["src/modules/zeitbefund/components/Zeiterfassung.jsx"], text: "Plan, Präsenz, Check-in per Telefon, LN, Durchführung und gemeldete Stunden abgeglichen; nur Abweichungen; Freigabe vorgeschlagen" }),
 });
 
@@ -47,6 +57,12 @@ export const VERHALTEN_JE_VIEW = Object.freeze({
   // projektierung : pas de fiche dans etape5/modulKarte.js (module derrière projektierung:modul) — le comportement projektierung_bedarf reste au registre, monté sur son écran.
   material: Object.freeze(["material_bestand"]),
   fuel: Object.freeze(["kraftstoff_plan"]),
+  verlauf: Object.freeze(["verlauf_gedaechtnis", "verlauf_rueckgaengig"]),
+  speicher: Object.freeze(["speicher_belege", "verlauf_rueckgaengig"]),   // même phrase que verlauf (nachspielen, belegen, rückgängig) : le retour n'est pas codé
+  diagnose: Object.freeze(["diagnose_gesundheit", "diagnose_vorhersage"]),
+  msgs: Object.freeze(["msgs_anfragen_wirkung", "msgs_aufgabe"]),
+  berichte: Object.freeze(["berichte_ursachenkette", "berichte_tagesbericht_vorbelegt"]),
+  gfcockpit: Object.freeze(["gfcockpit_stundenkette"]),
   abweichungen: Object.freeze(["nk_wirksamkeit"]),
   auditmappe: Object.freeze(["mappe_ursache"]),
   qmcockpit: Object.freeze(["kontrolle_risiko"]),
