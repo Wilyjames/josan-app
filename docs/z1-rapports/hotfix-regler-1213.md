@@ -151,3 +151,7 @@ Périmètre : `src/modules/zwillingRegler` (tout, dont mes 16 cas), `src/__tests
   `__magasin` puis `__start`). Aucun débordement. Défaut vu, à HF4 (non touché) : à 2560 le héros « Übersicht » reste seul
   dans une colonne gauche étroite (~330 px de haut) — tout le reste est à droite, la colonne gauche est vide dessous.
 - Fusion `0b059e45f8`+ remergée sans conflit ; la colonne de tête du Regler à 2560 est laissée à HF2.
+- Décision Z1 : mon Leitstand premium est LE Leitstand. Vérifié : clés `leitstand_premium` + `premium_ueberall` AN → un seul
+  Leitstand monté (le mien), celui de D1 absent — banc `leitstand-premium-1213` (6/6) et capture par l'export par défaut
+  (`?montiert=1`, comme `Lage`) : `captures-leitstand-premium-1213/beide-schluessel-an-*`.
+- Q6 16.2 réalisé côté client (LN incomplet dans l'impact d'absence) ; 16.3 relu et précisé.

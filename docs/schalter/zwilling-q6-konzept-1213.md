@@ -30,3 +30,6 @@ Les corrections Q6 du Regler (Soll général comme objectif, effets croisés cal
   dans `etape7/ReglerSeite.jsx` (+ l'import en bas).
 - Banc : `src/modules/zwillingRegler/__tests__/q6-einstellen-prognose-1213.test.jsx`. Scènes : `hotfix-regler.html?tab=einstellen&premium=1&q6=1`,
   `leitstand.html?s=leitstand&premium=1&q6=1`. Captures : `docs/z1-rapports/captures-q6-1213/` (`einstellen-*`, `fakt-prognose-*`).
+- **LN incomplet dans l'impact d'une absence** (concept 16.2) : `src/lib/impakt.js#abwesenheitsImpakt` ajoute, clé AN,
+  les Leistungsnachweise touchés (un par chantier et jour des Schichten de la personne, annulées exclues) et la proposition
+  « Ersatz auch im Leistungsnachweis eintragen ». Aucun motif médical. AUS : identique. Banc : `src/lib/__tests__/q6-impakt-ln-1213.test.js`.
