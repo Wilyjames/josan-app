@@ -17,6 +17,7 @@ import { ketteAmpel, lueckenTrend } from "./ampel.js";
 import { drillGlied, GLIED_VIEW } from "./drill.js";
 import { totzeitMessen, dauerText } from "./totzeit.js";
 import { useConceptPlan } from "./laden.js";
+import SchichtLv from "../q3/SchichtLv.jsx";   // Q3 · 167 : Schicht → LV-Position (AUS : null)
 
 const fmt = (h) => (h == null ? "—" : `${new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 }).format(h)} h`);
 const pz = (a) => (a == null ? "—" : `${new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 }).format(a * 100)} %`);
@@ -170,6 +171,7 @@ export default function KetteReste({ daten, faelle = [], heute = "", jetzt = new
                   </ul>
                 </div>
               )) : <p>{tt("Kein Profil hat hier eine offene Aktion.")}</p>}
+              <SchichtLv weeks={daten.weeks} baustelle={projekt} heute={heute} lnState={daten.lnState} />
               <div><button type="button" className="zkr-zurueck" data-geste="drill-zurueck" onClick={() => setProjekt(null)}>{tt("Zurück zu den Projekten")}</button></div>
             </>
           ) : null}

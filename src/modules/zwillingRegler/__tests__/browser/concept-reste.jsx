@@ -23,12 +23,14 @@ import { setDurchfuehrung, setBestaetigungsTor } from "../../../../lib/woche.js"
 import * as HW from "../hotfix-kette-1213.welt.js";
 import { _titulareSetzen } from "../../conceptReste/reglerReste.js";
 import { Dossier } from "../../conceptReste/ReglerReste.jsx";
+import { schichtLvLeserSetzen } from "../../q3/SchichtLv.jsx";
 
 const q = new URLSearchParams(location.search);
 setDemo(true);
 if (q.get("dark") === "1") document.documentElement.dataset.theme = "dark";
 const karte = { "zwilling:stundenkette_1213": "an", "zwilling:profil_regelkreis_1213": "an", "zwilling:modul_band_1213": "an", "zwilling:regler_1213": "an",
   ...(q.get("an") === "0" ? {} : { "zwilling:concept_reste_1213": "an" }),
+  ...(q.get("q3") === "1" ? { "zwilling:q3_konzept_1213": "an" } : {}),
   ...(q.get("t") === "premium" ? { "zwilling:kette_premium_1213": "an", ...(q.get("wahr") === "0" ? {} : { "fix:stundenkette_wahrheit_1213": "an" }) } : {}) };
 schalterLeserSetzen(() => karte); _readFromFuerBank(karte);
 const s = document.createElement("style"); s.textContent = css; document.head.appendChild(s);
@@ -42,7 +44,14 @@ _titulareSetzen([["lnb", ["Konto A (erfunden)"], ["Konto B (erfunden)"]], ["eins
   ["projektmanager", ["Konto F (erfunden)"], []], ["qm", [], ["Konto G (erfunden)"]], ["fuhrpark", ["Konto H (erfunden)"], []], ["verwaltung", ["Konto I (erfunden)", "Konto J (erfunden)"], []], ["material", ["Konto K (erfunden)"], []]]
   .map(([profil, da, weg]) => ({ profil, titulare: [...da.map((name) => ({ name, abwesend: false })), ...weg.map((name) => ({ name, abwesend: true }))] })));
 if (t === "premium") { setBestaetigungsTor(HW.bestaetigungsTor()); setDurchfuehrung({}); }
-const daten = { weeks: WEEKS, lnState: LN_STATE, soll: { soll: [], darf_regeln: true }, stand: "2026-12-13T07:40:00.000Z" };
+// Q3 · 167 (?q3=1) : Kunde InfraGO (erfunden) sur la Baustelle Nord — sauf le vendredi (Kunde absent : « Kunde ohne LN-Vorlage ») ;
+// Person B en Sipo (100 → A → 01.02.0010, dans le LV) ; Person A en Sakra (150 → C → 01.01.0010, hors du LV du Los).
+const W3 = q.get("q3") === "1" ? WEEKS.map((w) => ({ ...w, blocks: w.blocks.map((b) => (b.titles[0] !== "Baustelle Nord (erfunden)" ? b : {
+  ...b, days: b.days.map((d, i) => ({ ...d, kunde: i === 4 ? "" : "InfraGO (erfunden)" })),
+  pers: b.pers.map((p, pi) => ({ perDay: Object.fromEntries(Object.entries(p.perDay).map(([k, v]) => [k, { ...v, funktion: pi === 1 ? "100" : v.funktion }])) })) })) })) : WEEKS;
+schichtLvLeserSetzen(() => (q.get("lv") === "0" ? { projekte: null, sd: null } : { sd: {}, projekte: [{ id: "p-n", titel: "Projekt Nord (erfunden)", baustellen: ["Baustelle Nord (erfunden)"],
+  lose: [{ id: "l-1", projektNr: "4711-01", positionen: [{ nr: "01.02.0010." }, { nr: "01.02.0020." }] }] }] }));
+const daten = { weeks: W3, lnState: LN_STATE, soll: { soll: [], darf_regeln: true }, stand: "2026-12-13T07:40:00.000Z" };
 function Szene() {
   if (t === "band") return <ZwillingModulBand view="plan" drole="chefin" an faelle={FAELLE.map((f) => ({ ...f, ziel: "plan" }))} jetzt={JETZT} listeOffen go={() => {}} />;
   if (t === "kette") return <>
