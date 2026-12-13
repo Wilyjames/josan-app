@@ -257,4 +257,16 @@ Préfixes à 14 chiffres 600100–600400 : libres dans la fusion.
 - **Build** : `r355-css-kommentare-build.test.js` ⑧(3) est rouge sur la fusion `11aa36ead8` **elle-même** (worktree à
   part, sans aucune modification N1) : « assets/ hat 141 Dateien > MAX_ASSETS 140 (public/sw.js) ». N1 n'ajoute aucun
   asset (même 141 sur la branche). À trancher dans la fusion (le lot qui a ajouté le 141ᵉ fichier).
+- **Rouges déjà présents sur la fusion `11aa36ead8`** (rejoués dans un worktree sans N1, mêmes 10 échecs) :
+  `anciens-39/a1-stamm-konten-404.test.js` (3, `window.__start is not a function`), `t40/t40-regel-graph-rein.test.js`
+  (1, un chemin statique vers un module du navigateur), `verwaltung/__tests__/kontoview-team-rollen-laedt-1207.test.jsx` (6).
+  Hors N1, à la fusion.
 - Fichier partagé touché : `src/supabase.js` (ligne 3 seulement, même nombre de lignes ; la fin du fichier, que des bancs évaluent, est intacte).
+
+### 6.5 Résultats (exécutés)
+
+| lot de bancs | UTC | Europe/Berlin |
+|---|---|---|
+| 99 fichiers : compteur (fehler-zaehler-1130), Diagnose, tous les bancs N1, `vertretung-pglite`, `interaktion.backup-portee`, bancs qui parcourent les écrans / scripts, bancs `fehlerKlartext` | 842/843 — seul rouge : build 141 > 140 (déjà sur la fusion) | idem |
+| 32 bancs qui lisent le texte de `src/supabase.js` | 369/379 — 10 rouges, **identiques sur la fusion sans N1** (§6.4) | idem |
+| bancs N1 de la suite : 23514 (6), bout-en-bout client (2), égalité 600300 (3), compteur (6), règle ticket (4) | ✓ | ✓ |
