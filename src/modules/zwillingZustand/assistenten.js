@@ -396,10 +396,19 @@ export function lohnPruefKonstate(punkte, ursachen) {
   });
 }
 
+/** Un sens est un observateur : il ne casse JAMAIS l'écran qui l'héberge. Source pas encore chargée (null/undefined)
+ *  → `bauen` n'est pas appelé ; une exception de `bauen` → aucun constat, avertissement en console seulement.
+ *  Z1 13.12 : en prod, MaterialWaechter passait null au premier rendu et `m.inventar` levait une TypeError
+ *  (zwilling:alle_sinne_1213 + zwilling:ein_zustand_1213), d'où l'écran « Dieser Bereich konnte nicht geladen werden ». */
+export function sinnBauen(name, bauen, quelle) {
+  if (quelle == null || typeof bauen !== "function") return null;
+  try { return bauen(quelle); } catch (e) { try { console.warn("[Sinn] " + name + " : constat non bâti", e); } catch { /* sans console */ } return null; }
+}
+
 /** Crochet des sens de fix 4 : AUS (l'une des deux clés), `bauen` n'est pas appelé et rien ne part. */
 export function useSinnMelden(name, bauen, quelle) {
   const an = sinneAn();
-  const konstate = an ? bauen(quelle) : null;
+  const konstate = an ? sinnBauen(name, bauen, quelle) : null;   // Z1 13.12 (incident prod 16:58) : source absente ou bâtisseur fautif = aucun constat, jamais l'écran en erreur
   const sig = Array.isArray(konstate) ? JSON.stringify(konstate) : "";
   useEffect(() => {
     if (sig) assistentAbgleichen(name, JSON.parse(sig), { an: sinneAn });
@@ -408,7 +417,7 @@ export function useSinnMelden(name, bauen, quelle) {
 /** Hors React (veilleurs) : `bauen(quelle)` n'est appelé que si les deux clés sont « an ». */
 export function sinnAbgleichen(name, bauen, quelle) {
   if (!sinneAn() || typeof bauen !== "function") return null;
-  const konstate = bauen(quelle);
+  const konstate = sinnBauen(name, bauen, quelle);
   if (!Array.isArray(konstate)) return null;
   return assistentAbgleichen(name, konstate, { an: sinneAn });
 }

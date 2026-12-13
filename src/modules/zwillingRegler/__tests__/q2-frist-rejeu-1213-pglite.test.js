@@ -70,7 +70,8 @@ describe("② les gardes", () => {
     await H.schalter({ [Q2]: "an" });
     for (const k of ["ma", "anon"]) expect(await H.als(k, R, ["objektiv", "nk_5t", "werktage", 5, 3]), k).toBe("42501");
     for (const a of [["objektiv", "plan_bestaetigt", "tage", 2, 3], ["objektiv", "nk_5t", "tage", 5, 3], ["schritt", "x#1", "werktage", 1, 2],
-      ["objektiv", "nk_5t", "werktage", 0, 3], ["objektiv", "nk_5t", "werktage", 5, 400], ["objektiv", "nk_5t", "werktage", 1.5, 3]]) {
+      ["objektiv", "nk_5t", "werktage", 0, 3], ["objektiv", "nk_5t", "werktage", 5, 400], ["objektiv", "nk_5t", "werktage", 1.5, 3],
+      ["vorwarnung", "fuhrpark", "tage", 30, 7]]) {   // HF3 (décision Z1) : « fuhrpark » n'est plus au catalogue (l'élément F2B le remplace)
       expect(await H.als("chefin", R, a), J(a)).toBe("22023");
     }
     expect(await H.als("chefin", R, ["objektiv", "vorschuss_2t", "werktage", 2, 3])).toEqual({ art: "objektiv", element: "vorschuss_2t", quelle: false, grund: "keine_daten" });
@@ -93,15 +94,23 @@ describe("③ le rejeu", () => {
     expect(r.simuliert).toEqual({ anzahl: 3, spaet: 3, quote: 0 });      // à 24 h : k1, k2, k3 en retard ; k4 (10 h) pas encore jugé
     expect(J(r)).not.toMatch(/banc:|kraftstoff_offen|Banc/);
   });
-  it("vorwarnung fuhrpark : l'alerte part à frist − valeur ; « spaet » = échéance passée sans clôture", async () => {
+  // HF3 (décision Z1, 13.12) : TÜV et Führerschein = les éléments F2B du palier « dringend », chacun sur ses faits ;
+  // ensemble, les mêmes chiffres qu'avec l'ancienne « fuhrpark » (TÜV + Führerschein).
+  it("vorwarnung TÜV / Führerschein (éléments F2B) : l'alerte part à frist − valeur ; « spaet » = échéance passée sans clôture", async () => {
     const H = helfer(W);
     await fakt(H, "banc:t1", "fahrzeug_tuev_laeuft_ab", { erste: 10, frist: 10 });          // échéance dans 10 j
     await fakt(H, "banc:t2", "fuehrerschein_laeuft_ab", { erste: 10, frist: 5 });           // échéance dans 5 j
     await fakt(H, "banc:t3", "fahrzeug_tuev_laeuft_ab", { erste: 400, frist: -3 });          // échue il y a 3 j, toujours ouverte
     await fakt(H, "banc:t4", "fahrzeug_tuev_laeuft_ab", { erste: 900, zu: 600, frist: -20 }); // close avant son échéance
-    const r = await H.als("chefin", R, ["vorwarnung", "fuhrpark", "tage", 30, 7]);
-    expect(r.heute).toEqual({ anzahl: 2, spaet: 0, quote: 100 });      // à 30 j : alertes de t1 (−20 j) et t2 (−25 j)
-    expect(r.simuliert).toEqual({ anzahl: 3, spaet: 1, quote: 66.7 }); // à 7 j : t2 (−2 j), t3 (−10 j, échue ouverte), t4 (−27 j)
+    const t = await H.als("chefin", R, ["vorwarnung", "fahrzeug_tuev_laeuft_ab#2", "tage", 30, 7]);
+    const f = await H.als("chefin", R, ["vorwarnung", "fuehrerschein_laeuft_ab#2", "tage", 30, 7]);
+    expect(t.heute).toEqual({ anzahl: 1, spaet: 0, quote: 100 });      // à 30 j : alerte de t1 (−20 j)
+    expect(f.heute).toEqual({ anzahl: 1, spaet: 0, quote: 100 });      // à 30 j : alerte de t2 (−25 j)
+    expect(t.simuliert).toEqual({ anzahl: 2, spaet: 1, quote: 50 });   // à 7 j : t3 (−10 j, échue ouverte), t4 (−27 j)
+    expect(f.simuliert).toEqual({ anzahl: 1, spaet: 0, quote: 100 });  // à 7 j : t2 (−2 j)
+    // ensemble : les chiffres d'hier (« fuhrpark ») — 2 / 0 / 100 et 3 / 1 / 66,7
+    expect([t.heute.anzahl + f.heute.anzahl, t.heute.spaet + f.heute.spaet]).toEqual([2, 0]);
+    expect([t.simuliert.anzahl + f.simuliert.anzahl, t.simuliert.spaet + f.simuliert.spaet]).toEqual([3, 1]);
   });
   it("relance nachtrag : rappel à eingereicht + valeur si rien n'est décidé", async () => {
     const H = helfer(W);

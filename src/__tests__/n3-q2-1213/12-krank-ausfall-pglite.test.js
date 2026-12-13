@@ -10,6 +10,7 @@
 //   ④ la garde 42501 de zwilling_ereignis_melden sur « krankmeldung » reste intacte ; les fonctions neuves sans EXECUTE
 //   ⑤ une panne ou une absence passée n'empêche jamais l'écriture et n'écrit rien
 //   ⑥ l'inverse : refusé sous la clé AN ; sinon le déclencheur se tait, rien n'est effacé
+//   ⑦ t6 (Q7x) : maId ≠ mitarbeiterId → écartée (un Mitarbeiter ne vise pas un collègue) ; le nom seulement sans identifiant
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
@@ -201,6 +202,54 @@ describe("⑤ jamais un frein à l'écriture", () => {
     await setzen("state:antraege", "{pas du json");
     expect((await eins("select value from public.app_state where key = 'state:antraege'")).value).toBe("{pas du json");
     expect((await fakten()).length).toBe(n);
+  });
+});
+
+describe("⑦ t6 (Q7x) : un Mitarbeiter ne fait pas naître d'Ausfall sur les Schichten d'un collègue", () => {
+  /** Le Mitarbeiter (compte « ma », maId anna-a) lit sa part et la renvoie par la vraie porte app_state_eigen_schreiben. */
+  const maSchreibt = async (eintrag) => {
+    await db.exec("begin");
+    try {
+      await q("select set_config('request.jwt.claims', $1, true)", [J({ sub: KONTEN.ma.sub, role: "authenticated" })]);
+      await db.exec("set local role authenticated");
+      const r = (await q("select public.app_state_eigen_lesen('state:antraege') j"))[0].j;
+      await q("select public.app_state_eigen_schreiben('state:antraege', $1, $2) j", [J([...JSON.parse(r.value), eintrag]), r.version]);
+      await db.exec("commit");
+      return "ok";
+    } catch (e) { await db.exec("rollback"); return `${e.code} ${e.message}`; }
+  };
+  const W2 = "KW-erfunden-2";
+  const T2 = (d) => plus(MONTAG, 7 + d);
+  const da = async (id) => (await q("select count(*)::int n from public.app_state a, jsonb_array_elements(a.value::jsonb) e where a.key = 'state:antraege' and e ->> 'id' = $1", [id]))[0].n;
+
+  it("maId = le sien, mitarbeiterId = un collègue : l'absence est écrite, AUCUN fait ; la même, honnête : le fait de SA Schicht seulement", async () => {
+    await setzen("app:stammdaten", { firma: "Josan", schreibrechte: {}, mitarbeiter: [{ id: "anna-a", name: "Anna Arndt", email: "ma@m2droits.test", tel: "1" }, { id: "bernd-b", name: "Bernd Baum", email: "ma2@m2droits.test", tel: "2" }] });
+    const B = ZELLE("Bernd Baum", "bernd-b");
+    await setzen(`plan:week:${W2}`, { tag: W2, monday: plus(MONTAG, 7), blocks: [{ t: Array.from({ length: 7 }, (_, d) => (d < 5 ? "Baustelle Süd (erfunden)" : "")), d: [],
+      p: [[B, B, B, B, B, null, null], [null, ZELLE("Anna Arndt", "anna-a"), null, null, null, null, null]] }] });
+    await setzen("state:antraege", []);
+    const vorher = J(await fakten());
+    const falsch = { id: "k-ma-1", typ: "krank", name: "Anna Arndt", maId: "anna-a", mitarbeiterId: "bernd-b", von: T2(0), bis: T2(4), status: "eingereicht" };
+    expect(await maSchreibt(falsch)).toBe("ok");
+    expect(await da("k-ma-1")).toBe(1);   // la porte l'a laissée passer : le témoin prouve quelque chose
+    expect(J(await fakten())).toBe(vorher);   // aucun Ausfall sur les Schichten de bernd-b
+    const ehrlich = { id: "k-ma-2", typ: "krank", name: "Anna Arndt", maId: "anna-a", von: T2(0), bis: T2(4), status: "eingereicht" };
+    expect(await maSchreibt(ehrlich)).toBe("ok");
+    const neu = (await fakten()).filter((f) => !vorher.includes(f.id));
+    expect(neu.map((f) => f.objekt_ref)).toEqual([kurzHash(`schicht:${W2}|0|1`)]);   // sa Schicht du jour 1, rien d'autre
+  });
+
+  it("sans maId, mitarbeiterId = un collègue (la porte la laisse passer) : AUCUN fait — un Mitarbeiter n'identifie que lui-même", async () => {
+    const vorher = J(await fakten());
+    expect(await maSchreibt({ id: "k-ma-3", typ: "krank", name: "Anna Arndt", mitarbeiterId: "bernd-b", von: T2(0), bis: T2(4), status: "eingereicht" })).toBe("ok");
+    expect(await da("k-ma-3")).toBe(1);
+    expect(J(await fakten())).toBe(vorher);
+  });
+
+  it("un identifiant présent : le nom ne sert plus (une absence au nom d'un collègue avec un maId sans Schicht ne touche rien)", async () => {
+    const vorher = J(await fakten());
+    await setzen("state:antraege", [{ id: "k-n-1", typ: "krank", name: "Bernd Baum", maId: "erf-niemand", von: T2(0), bis: T2(4), status: "genehmigt" }]);
+    expect(J(await fakten())).toBe(vorher);
   });
 });
 

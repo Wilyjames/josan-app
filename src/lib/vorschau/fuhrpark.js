@@ -25,9 +25,9 @@ const txt = (v) => String(v == null ? "" : v).trim();
 /** L'horizon de la Vorschau du Fuhrpark : le seuil « dringend » du module
  *  (30 jours), le même que l'écran « TÜV & Wartung » colore en rouge. */
 export const FUHRPARK_HORIZONT_TAGE = WARTUNG_WARNUNG.dringend;
-/** L'avance qui AGIT (TÜV, Führerschein) — lue ici et par le texte de la règle (entscheidungen.js) : Frist « vorwarnung/fuhrpark »
- *  sous zwilling:q1_konzept_1213 + zwilling:fristen_wirken_1213, sinon 30 jours (HF2 Q1 #65). */
-export const fuhrparkHorizontTage = () => q1FristWirkt("vorwarnung", "fuhrpark", FUHRPARK_HORIZONT_TAGE, { einheit: "tage", profil: "fuhrpark" });
+/** L'avance qui AGIT (TÜV, Führerschein) — lue ici et par le texte de la règle (entscheidungen.js) : la Frist F2B du palier
+ *  « dringend » (HF3, décision Z1 : une source — fahrzeug_tuev_laeuft_ab#2 / fuehrerschein_laeuft_ab#2) sous zwilling:q1_konzept_1213 + zwilling:fristen_wirken_1213, sinon 30 jours (HF2 Q1 #65). */
+export const fuhrparkHorizontTage = (wofuer = "tuev") => q1FristWirkt("vorwarnung", FUHRPARK_FRIST_ELEMENT[wofuer] || FUHRPARK_FRIST_ELEMENT.tuev, FUHRPARK_HORIZONT_TAGE, { einheit: "tage", profil: "fuhrpark" });
 
 /**
  *  LE TÜV QUI ARRIVE : chaque véhicule EN SERVICE dont le TÜV est dépassé ou
@@ -96,7 +96,7 @@ export function fuehrerscheinQuelle({
     || !fuehrerscheine || typeof fuehrerscheine !== "object") return null;
   const now = jetzt instanceof Date && !isNaN(jetzt) ? jetzt : new Date();
   const heute = isoDay(now);
-  const ende = (() => { const d = new Date(`${heute}T12:00:00`); d.setDate(d.getDate() + fuhrparkHorizontTage()); return isoDay(d); })();   // Q1 #65/#70
+  const ende = (() => { const d = new Date(`${heute}T12:00:00`); d.setDate(d.getDate() + fuhrparkHorizontTage("fuehrerschein")); return isoDay(d); })();   // Q1 #65/#70
   const je = new Map();
   for (const e of allEinsaetze({ weeks })) {
     if (!geplanteSchicht(e)) continue;
@@ -117,4 +117,4 @@ export function fuehrerscheinQuelle({
   }
   return [...je.values()];
 }
-import { q1FristWirkt } from "../../modules/zwillingRegler/leitstand/fristenWirken.js";   // Z1 HF2 Q1 ② (zwilling:q1_konzept_1213) — import en bas (aucune ligne décalée)
+import { q1FristWirkt, FUHRPARK_FRIST_ELEMENT } from "../../modules/zwillingRegler/leitstand/fristenWirken.js";   // Z1 HF2 Q1 ② (zwilling:q1_konzept_1213) — import en bas (aucune ligne décalée)

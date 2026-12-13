@@ -452,3 +452,21 @@ Sha : 0daa9b9efd.
   - `k1676-aktionen` (le code de Verlauf `zwilling_profil_traeger` de HF2, sans libellé).
 
 Sha : 4711b5269b.
+
+**Audit t6 (Q7x) sur 731400 — falsification fermée.**
+- **La faille** : le déclencheur identifiait la personne par `coalesce(mitarbeiterId, maId)`, alors que la garde d'écriture du Mitarbeiter ne juge que `maId` et le nom. Un Mitarbeiter pouvait donc écrire sa Krankmeldung avec `mitarbeiterId` = un collègue, et des Ausfall naissaient sur les Schichten de ce collègue.
+- **La correction**, dans la migration (posée nulle part) :
+  - une entrée dont `maId` et `mitarbeiterId` sont présents et différents est écartée ;
+  - la personne est identifiée par `maId` d'abord ;
+  - le nom ne sert que si aucun identifiant n'est présent.
+- **Statuts** : une Krankmeldung compte aussi en `beantragt`, `in_pruefung`, `pruefung` et `rueckfrage`, que la garde de forme accepte. Avant, une Krankmeldung déclarée « beantragt » par un Mitarbeiter était ignorée.
+- **Témoin ⑦** : le compte Mitarbeiter écrit la variante falsifiée par `app_state_eigen_schreiben`. La porte la laisse passer, et aucun fait n'apparaît. La même Krankmeldung, honnête, donne le fait de sa propre Schicht seulement. Le témoin est rouge sur l'ancien corps.
+- **Bancs** : 12-krank-ausfall 16/16 ; avec les voisins, 40 fichiers et 359 tests, verts en UTC et à Berlin.
+
+**Suite (C, Q7x) — l'identité de l'appelant.**
+- **Faille restante** : une sonde a montré une variante que la correction précédente laissait passer. Une Krankmeldung **sans** `maId`, avec `mitarbeiterId` = un collègue, passe la garde d'écriture du Mitarbeiter et faisait encore naître des Ausfall chez ce collègue.
+- **Correction** : quand c'est un Mitarbeiter qui écrit, l'absence ne compte que si son identifiant est celui de l'appelant (`profiles.mitarbeiter_id`). Le bureau garde la règle d'avant.
+- **Témoin** : il est rouge sur le corps précédent (2fc9f730ec) et vert sur le nouveau. La Krankmeldung honnête d'un Mitarbeiter donne toujours le fait de sa Schicht.
+- **Bancs** : 12-krank-ausfall 17/17 ; avec les voisins et les mondes de droits, 56 fichiers et 566 tests.
+  - En UTC, tout est vert.
+  - À Berlin, un seul rouge, le banc de performance `b1-kosten-perf` (médiane sous 100 ms), dans la passe en parallèle. Relancé seul, il est vert deux fois.

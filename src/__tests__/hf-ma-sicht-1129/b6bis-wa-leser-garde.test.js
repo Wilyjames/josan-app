@@ -64,6 +64,8 @@ export const LESER = {
   "src/modules/bestaetigung/planTor.js": [2, "objet", "maSichtWoche : weltFuerMa sur state:wa entière (zellUrteil δ)"],
   "src/modules/bestaetigung/rueck.js": [3, "nom", "l.92 waState[wKey] puis new Date(…) : la clé par nom seule"],
   "src/modules/bestaetigung/verdiktSetter.js": [1, "nennt", "commentaire"],
+  "src/modules/zwillingRegler/verhalten/AppZwilling.jsx": [9, "objet", "Z1 F5b (13.12, clé zwilling:modul_verhalten_1213, 16f992bc92/e06d4f65a4) : PlanAblaufInnen lit state:wa ENTIÈRE (l.94, sGet, rien écrit) ou la prop waState, et la passe telle quelle à planAblaufBefund (planZwilling.js) ; ne lit aucune clé elle-même — l.87 commentaire, l.89/100/102/106/120/121/123 prop"],
+  "src/modules/zwillingRegler/verhalten/planZwilling.js": [10, "objet", "Z1 F5b (13.12, e06d4f65a4) : gesendetAm (l.77-83) lit la clé par nom wKey(tag, nom) (heure, Date.parse), puis la clé « <tag>#<maId> » seulement par wocheAnMaIdGesendet (bestaetigung/logic.js) et son .am ; jamais une clé « # » comme heure — autres lignes : commentaires et paramètre"],
   "src/modules/zwillingRegler/verhalten/bestaetigungRisiko.js": [7, "nom", "Z1 fix 5 (13.12, clé zwilling:modul_verhalten_1213) : l.9 commentaire ; antwortGewohnheit lit waState[`<tag>_<nom>`] (heure d'envoi des semaines PASSÉES, par le nom seul, comme rueck.js) pour l'habitude de réponse ; paramètres transmis"],
   "src/modules/zwillingRegler/verhalten/useBestaetigungRisiko.js": [3, "nom", "Z1 fix 5 : transmet waState (prop du board) à risikoBild ; ne lit pas lui-même"],
   "src/modules/zwillingRegler/verhalten/WaErinnerung.jsx": [3, "nom", "Z1 HF3 annexe 5 (13.12, clé zwilling:modul_verhalten_1213) : prop waState transmise à erinnerungsPlan ; ne lit pas lui-même"],

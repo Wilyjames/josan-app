@@ -65,9 +65,9 @@ describe("① compte désactivé + komm:konto_inaktiv_zu AN : aucun canal", () =
     expect(NEU[`${JSON.stringify({ [KOMM]: "an" })}:inaktiv`]).toEqual([]);
     expect(NEU[`${JSON.stringify({ [KOMM]: "an", [FIX]: "an" })}:inaktiv`]).toEqual([]);
   });
-  it("la preuve que 670100 l'avait perdue : son corps lui donne encore des canaux", () => {
-    expect(HIER[`${JSON.stringify({ [KOMM]: "an" })}:inaktiv`].length).toBeGreaterThan(0);
-    expect(HIER[`${JSON.stringify({ [KOMM]: "an" })}:inaktiv`]).toContain("global");
+  it("670100 corrigée (Z1 13.12, audit t6 Q7z) ne l'a plus perdue : son corps non plus ne donne aucun canal", () => {
+    expect(HIER[`${JSON.stringify({ [KOMM]: "an" })}:inaktiv`]).toEqual([]);
+    expect(HIER[`${JSON.stringify({ [KOMM]: "an", [FIX]: "an" })}:inaktiv`]).toEqual([]);
   });
 });
 
@@ -92,15 +92,16 @@ describe("② tout le reste : comme 670100, à l'identique", () => {
 });
 
 describe("③ le texte et les droits", () => {
-  it("corps de 670100 mot pour mot + la garde (search_path vidé : le corps est qualifié)", () => {
+  it("corps de 670100 corrigée mot pour mot, garde comprise (search_path vidé : le corps est qualifié)", () => {   // Z1 13.12 : 670100 porte la garde (audit t6 Q7z)
     const hf2 = ab(HF2).replace("set search_path to 'public', 'pg_temp'", "set search_path = ''");
     const neu = ab(MIG);
-    const ohneGarde = neu.split("\n").filter((z) => !z.includes(GARDE) && !z.trim().startsWith("-- S-KOMM-10")).join("\n");
-    expect(ohneGarde).toBe(hf2);
+    const ohneKommentar = (t) => t.split("\n").filter((z) => !z.trim().startsWith("-- S-KOMM-10")).join("\n");
+    expect(ohneKommentar(neu)).toBe(ohneKommentar(hf2));
+    expect(hf2).toContain(`  ${GARDE}\n$$;`);
     expect(neu).toContain(`  ) s\n  -- S-KOMM-10`);
     expect(neu).toContain(`  ${GARDE}\n$$;`);
   });
-  it("l'inverse = le corps de 670100, mot pour mot ; il n'efface rien", () => {
+  it("l'inverse = le corps de 670100 corrigée (garde comprise), mot pour mot ; il n'efface rien", () => {
     expect(ab(INV)).toBe(ab(HF2));
     expect(INV).not.toMatch(/\bdrop\b|\bdelete\b|\btruncate\b/i);
   });

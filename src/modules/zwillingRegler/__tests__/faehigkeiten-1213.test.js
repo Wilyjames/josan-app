@@ -174,11 +174,15 @@ describe("④ Wirkungsvorschau, Lernen, Handeln, Antworten", () => {
     expect(iv).toContain('tt("Aus der Erfahrung")');
     for (const [v, z] of Object.entries(M)) expect(z.lernen.da, v).toBe(!!IMPAKT_JE_VIEW[v]);
   });
-  it("Handeln und Antworten & Üben: nirgends beansprucht (geplant), mit Hinweis", () => {
+  // Tour 3 (13.12, accord Z1) : une action de bande reliée (ln_unterschrift_fehlt, prouvée par band-handeln-1213 ⑧) → Handeln
+  // n'est plus « nirgends » : exactement l'écran ln. Partout ailleurs, geplant comme hier.
+  it("Handeln: nur ln (die eine verbundene Aktion); Antworten & Üben nirgends voll — sonst geplant, mit Hinweis", () => {
     for (const [v, z] of Object.entries(M)) {
-      expect(z.handeln.da, v).toBe(false);
+      expect(z.handeln.da, v).toBe(v === "ln");
       expect(z.antworten.da, v).toBe(false);
-      if (!MODUL_KARTE[v].ohneBand) { expect(z.handeln.grund).toBe("geplant"); expect(z.handeln.hinweis).toContain("Autonomiestufe"); expect(z.antworten.hinweis).toContain("Frage an Josan"); }
+      if (v === "ln") expect(z.handeln.belege.some((x) => x.art === "handeln" && /Unterschrift/.test(x.wie))).toBe(true);
+      if (!MODUL_KARTE[v].ohneBand && v !== "ln") { expect(z.handeln.grund).toBe("geplant"); expect(z.handeln.hinweis).toContain("Autonomiestufe"); }
+      if (!MODUL_KARTE[v].ohneBand) expect(z.antworten.hinweis).toContain("Frage an Josan");
     }
   });
   it("Ablauf, Vorhersagen, Auffälliges, Optimieren nur aus Verhalten", () => {
