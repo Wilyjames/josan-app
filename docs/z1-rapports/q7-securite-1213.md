@@ -105,33 +105,42 @@ Preuves : bancs `q7-korrekturen-pglite` et `q7-glocke-eigene-kopie-pglite`. (La 
 
 ## 7. Bancs et compteurs
 
-Bancs Q7 (`src/__tests__/q7-securite-1213/`), commande imposée, exclusions navigateur :
+Passage final sur la fusion de `z1/zwilling-fusion-1213` @7e0a28726b, commande imposée, exclusions navigateur.
 
-| banc | tests | UTC | Europe/Berlin |
+| banc Q7 (`src/__tests__/q7-securite-1213/`) | tests | UTC | Europe/Berlin |
 |---|---|---|---|
 | `q7-inventar-pglite` | 6 | 6 verts | 6 verts |
 | `q7-tabellen-matrix-pglite` | 11 | 11 verts | 11 verts |
 | `q7-rpc-pglite` | 4 | 4 verts | 4 verts |
-| `q7-korrekturen-pglite` | 9 | 9 verts | 9 verts |
-| **total** | **30** | **30/30** | **30/30** |
+| `q7-korrekturen-pglite` | 8 | 8 verts | 8 verts |
+| `q7-glocke-eigene-kopie-pglite` | 7 | 7 verts | 7 verts |
+| **total** | **36** | **36/36** | **36/36** |
 
-Bancs voisins relancés : les 97 qui citent `zwilling_ereignis_melden`, `konto_gueltig`, `e42_40`, `tabellen_klassen` ou la dernière migration, plus les 42 qui balaient les migrations ou les inverses. **139 fichiers, 1739 tests**, dans les deux fuseaux :
+**Bancs voisins relancés : 415 fichiers.** Ce sont tous ceux qui citent `zwilling_ereignis_melden`, `zwilling_ausfall`, `konto_gueltig`, `e42_40`, `tabellen_klassen`, `notifications`, `glocke_senden`, `eigene_meldungs_kanaele` ou `q7_sicherheit`, plus les 42 bancs qui balaient les migrations ou les inverses.
 
-| fuseau | fichiers verts | fichiers rouges | tests verts | tests rouges |
-|---|---|---|---|---|
-| UTC | 136 | 3 | 1733 | 6 |
-| Europe/Berlin | 136 | 3 | 1733 | 6 |
+| fuseau | fichiers verts | fichiers rouges | tests | verts | rouges | sautés (prévus par les bancs) |
+|---|---|---|---|---|---|---|
+| UTC | 408 | 7 | 4329 | 4236 | 3 | 90 |
+| Europe/Berlin | 408 | 7 | 4329 | 4236 | 3 | 90 |
 
-Les 6 rouges sont **préexistants** (point 6.5) : rouges à l'identique sur la tête de fusion b21fb12bc4 sans mes commits, et sans lien avec Q7. Deux rouges que ma migration avait d'abord provoqués sont corrigés :
-- la classe manquante de `q7_sperre_nachzug`, ajoutée à la migration (règle T38/R16) ;
-- le registre des migrations du banc `tagesbericht/vertretung`, où 20261213200000 est ajoutée comme les migrations Zwilling l'ont été.
+**Les 7 fichiers rouges sont préexistants.** Je les ai rejoués à l'identique sur la tête de fusion 7e0a28726b SANS mes commits ; aucun ne touche Q7 :
+- `audit-gesten-und-gardes` ③ : 5 gardes sur un champ que personne n'écrit, dans `src/lib/assistent/wissen/szenario.js` (`je_profil`…) ;
+- `audit-l6/v3-f2-material-rueckgabe-server-pglite` : `20261213200000_n3_lv_verbrauch_server` attend des aides absentes ;
+- `arbeitsunfall/t01-arbeitsunfall-pglite` : `20261213200200_n3_bg_frist` exige `20261130160200` avant elle ;
+- `zwilling/netz-echt-alles-1202`, `netz-echt-anwenden-1202`, `netz-geld-stufe1-1204`, `netz-motor-2-1201` : fonctions `netz_*_tx` absentes, inverse refusé, diff de corps de `netz_motor_stufe`.
 
-## 8. Fichiers et commits
+Les 6 rouges de classes Zwilling relevés au premier passage sont tombés avec la fusion (tables classées par t4, N5, J3).
 
-- `supabase/migrations/20261213200000_q7_sicherheit.sql` : T1 (lignes 31-79 : `q7_sperre_nachzug`, sa classe, `konto_gueltig_sperre_nachziehen`, l appel) ; T2 (ligne 82 et suivantes, la garde lignes 90-93).
-- `supabase/rollback/20261213200000_q7_sicherheit_inverse.sql`
-- `src/__tests__/q7-securite-1213/` : `_q7.js`, `_q7-fuellen.js`, `_q7-sonde.js`, `_q7-rpc.js` et les 4 bancs.
-- `src/modules/tagesbericht/__tests__/vertretung-pglite.test.js:196` : une migration ajoutée au registre.
-- Commits sur `z1/rouge-t6-1213` : voir `git log` (préfixe « Q7 »).
+**Bancs modifiés pour suivre Q7, chacun justifié dans son commit :**
+- `tagesbericht/vertretung-pglite` : registre des migrations, + 210000 et 210100 (ajout trié, comme les migrations Zwilling) ;
+- `cpu-21-10-publikation-und-glocken-pglite` ⑥ : il faisait lire à lohn la copie du chef d'une cloche adressée à `dispo:lohn`, c'est-à-dire la fuite de N1. Le comportement voulu (Z1) est désormais « sa propre copie » ; la ligne de canal sans destinataire reste visible ;
+- `perf-0311/perf-notifications-policy-pglite` : le banc de la migration 120400 joue son monde sans 210100, qui redéfinit la même policy après lui ; le plan de la nouvelle policy est prouvé par `q7-glocke` ⑤.
+
+## 8. Fichiers
+
+- `supabase/migrations/20261213210000_q7_sicherheit.sql` (T1) et `supabase/rollback/20261213210000_q7_sicherheit_inverse.sql`.
+- `supabase/migrations/20261213210100_q7_glocke_eigene_kopie.sql` (T3) et `supabase/rollback/20261213210100_q7_glocke_eigene_kopie_inverse.sql`.
+- `src/__tests__/q7-securite-1213/` : `_q7.js`, `_q7-fuellen.js`, `_q7-sonde.js`, `_q7-rpc.js` et les 5 bancs.
+- Commits sur `z1/rouge-t6-1213`, tous signés Z1 sauf le merge adaef0f685 (déjà signalé).
 
 Aucun fichier de paie, aucun App.jsx, aucune clé, aucun écran touchés.
