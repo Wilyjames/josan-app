@@ -38,7 +38,7 @@ const CSS = `
 .z6k .z6k-kette li:last-child{color:var(--tx-muted)}
 .z6k .z6k-kette li:last-child::before{background:var(--tx-muted)}
 .z6k .z6k-ruhe{display:flex;align-items:center;gap:12px;margin:0;padding:18px 20px;font-size:.9rem;color:var(--tx-body)}
-.z6k .z6k-ruhe i{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:999px;background:var(--st-ok-fl);color:var(--st-ok);font-style:normal}
+.z6k .z6k-ruhe i{flex:none;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:999px;background:var(--st-ok-fl);color:var(--st-ok);font-style:normal}
 .z6k .z6k-mehr{align-self:center;margin:4px 0 14px;min-height:36px;padding:0 16px;border:1px solid var(--linie);border-radius:999px;background:var(--flaeche);color:var(--tinte);font:inherit;font-size:.85rem;font-weight:600;cursor:pointer}
 @media(pointer:coarse){.z6k .z6k-warum,.z6k .z6k-mehr{min-height:44px}}
 @media(max-width:640px){.z6k .z6k-kopf,.z6k .z6k-li,.z6k .z6k-ruhe{padding-inline:16px}}
