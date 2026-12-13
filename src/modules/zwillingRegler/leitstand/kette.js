@@ -315,6 +315,7 @@ export function profilSollAusGesamt(kette, soll = {}, bedingungen = []) {
     if (s && basis != null) o.soll_h = sollJeGlied(basis, s.wert) || 0;
     o.ist_h = g.wirksam || 0;
     o.verlust_h = R1(o.verlust_h + (g.verlust || 0));
+    if (istSchaetzung(g) && g.verlust > 0) o.geschaetzt = true;   // MESURE · ligne 53 : une perte estimée est dite estimée là où elle entre
   }
   for (const b of bedingungen || []) {
     if (!b || b.stunden == null || !(b.stunden > 0)) continue;

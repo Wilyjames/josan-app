@@ -70,3 +70,24 @@ describe("ligne 53 — l'observateur", () => {
     expect(JSON.stringify(K.ketteVoll(W.wochen(), { ...opt, historie: HIST }))).toBe(JSON.stringify(K.ketteVoll(W.wochen(), opt)));
   });
 });
+
+describe("ligne 53 — « Gewicht der Profile » (Z1 13:50) : une perte estimée est dite estimée là où elle entre", () => {
+  it("profilSollAusGesamt marque le profil dont la perte vient d'un maillon estimé ; un profil mesuré ne l'est pas ; AUS : aucun drapeau", async () => {
+    const W = await import("../../__tests__/hotfix-kette-1213.welt.js");
+    const F = await import("../../../../data/backendFlag.js");
+    F._readFromFuerBank({ [KEY]: "an" });
+    const K = await import("../../leitstand/kette.js");
+    const an = K.ketteVoll(W.wochen(), { bis: W.HEUTE, historie: HIST });
+    const gw = K.profilSollAusGesamt(an.kette, {}, []);
+    const geschaetzt = an.kette.glieder.filter((g) => istSchaetzung(g) && g.verlust > 0).map((g) => g.profil);
+    expect(geschaetzt.length).toBeGreaterThan(0);
+    for (const p of geschaetzt) expect(gw[p].geschaetzt, p).toBe(true);
+    for (const [p, o] of Object.entries(gw)) if (!geschaetzt.includes(p)) expect(o.geschaetzt, p).toBeUndefined();
+    vi.resetModules();
+    const F2 = await import("../../../../data/backendFlag.js");
+    F2._readFromFuerBank({});
+    const K2 = await import("../../leitstand/kette.js");
+    const aus = K2.profilSollAusGesamt(K2.ketteVoll(W.wochen(), { bis: W.HEUTE, historie: HIST }).kette, {}, []);
+    expect(Object.values(aus).some((o) => "geschaetzt" in o)).toBe(false);
+  });
+});

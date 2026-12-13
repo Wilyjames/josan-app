@@ -297,7 +297,7 @@ export function LeitstandAnsicht({ daten, faelle = [], heute, jetzt = new Date()
                 <li key={g.p} data-profil={g.p} style={{ flexDirection: "column", alignItems: "stretch" }}>
                   <span style={{ display: "flex", justifyContent: "space-between", gap: 8 }}><span>{tt(profilName(g.p))}</span><b>{pz(g.gewicht)}</b></span>
                   <span className="zlv-balken" aria-hidden="true"><i style={{ width: `${Math.round(g.gewicht * 100)}%` }} /></span>
-                  <small className="zlv-leer">{[g.soll_h ? `${tt("Soll")} ${fmt(g.soll_h)}` : "", g.verlust_h ? `${tt("Verlust")} ${fmt(g.verlust_h)}` : "", g.blockiert_h ? `${tt("blockiert")} ${fmt(g.blockiert_h)}` : ""].filter(Boolean).join(" · ")}</small>
+                  <small className="zlv-leer">{[g.soll_h ? `${tt("Soll")} ${fmt(g.soll_h)}` : "", g.verlust_h ? `${tt("Verlust")} ${fmt(g.verlust_h)}${g.geschaetzt ? ` (${tt("geschätzt")})` : ""}` : "", g.blockiert_h ? `${tt("blockiert")} ${fmt(g.blockiert_h)}` : ""].filter(Boolean).join(" · ")}</small>
                 </li>
               ))}
             </ul>

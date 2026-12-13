@@ -107,7 +107,7 @@ export function ProfilZieleVollAnsicht({ drole, r, onGehZu = null, porten = null
             <h2 id="zpv-titel">{tt(r.rolle)}</h2>
             <span className="zpv-chips">
               <span className="zpv-chip">{tt(gliedText(r))}</span>
-              {r.gewicht && r.gewicht.gewicht > 0 ? <span className="zpv-chip" data-ton="info" data-anker="zwilling.regelkreis.gewicht">{tt("Gewicht im Gesamtziel")}: {Math.round(r.gewicht.gewicht * 100)} %</span> : null}
+              {r.gewicht && r.gewicht.gewicht > 0 ? <span className="zpv-chip" data-ton="info" data-anker="zwilling.regelkreis.gewicht">{tt("Gewicht im Gesamtziel")}: {Math.round(r.gewicht.gewicht * 100)} %{r.gewicht.geschaetzt ? ` (${tt("geschätzt")})` : ""}</span> : null}
               {r.gewicht && r.gewicht.soll_h > 0 ? <span className="zpv-chip" data-ton="info">{tt("Soll aus dem Gesamtziel")}: {h(r.gewicht.soll_h)}</span> : null}
             </span>
           </div>
