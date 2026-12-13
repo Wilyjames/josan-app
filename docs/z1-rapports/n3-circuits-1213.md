@@ -236,3 +236,19 @@ Points par demande :
 - Tests : 10 094 verts, 4 en échec attendu, 31 sautés.
 
 **Ce qui reste rouge** : rien dans le périmètre passé. La suite entière (10 264 fichiers) n'a pas été repassée ici : c'est le lot R.
+
+### Bancs de la phase 2
+
+Liste passée : les bancs qui citent les fichiers touchés, les bancs-gardes des migrations et le lot, soit 1 095 fichiers.
+
+**Passe UTC** :
+- 1 089 fichiers verts, 3 sautés, 3 rouges. Tests : 14 090 verts, 4 en échec attendu, 203 sautés.
+- Les 3 rouges :
+  - `banc-spielen` exige `TZ=Europe/Berlin` par construction : rouge attendu en UTC, vert en Berlin ;
+  - `l6-v2-passation-pglite` venait du lot. Son monde est sans 20261130161000, et 200500 y changeait le type de retour. Corrigé : le corps n'est posé que sur la forme de 161000 ;
+  - `b4-porte-stellvertretend-pglite` venait du lot. Ce banc lit la fin de `kraftstoff/repository.js`, et mon import ajouté en bas la décalait. Corrigé : l'import est sur la ligne d'import existante. Aucun banc n'a été modifié.
+  - Repasse UTC de ces bancs et des bancs Kraftstoff du lot : 4 fichiers, 31 tests, verts.
+
+**Passe Europe/Berlin** (après correctif, tête 8690e40cc0) : 1 092 fichiers verts, 3 sautés, **0 rouge**. Tests : 14 263 verts, 4 en échec attendu, 31 sautés.
+
+Bancs du lot (`src/__tests__/n3-circuits-1213/`) : 16 fichiers, plus `vertretung-pglite`. Ils sont verts en UTC et en Berlin.
