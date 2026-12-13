@@ -31,7 +31,7 @@ reçoit « aus dem Katalog » des étapes Fuhrpark (Panne/Schaden, Fahrzeug nehm
   `zwilling_verteilung` (+ `quelle`, `ohne_haupttraeger`), `zwilling_meine_ablaeufe` (+ `traeger_quelle`, `durch`),
   `zwilling_fakten_lesen` (cloches, bande), `zwilling_darf_schliessen`.
 - **Inchangées** (gardes de droit) : `zwilling_buero_garde`, `zwilling_darf_regeln`, `zwilling_konto_profile`,
-  `zwilling_profil_konten`, les gardes du Zustand, du Soll et du Regler.
+  `zwilling_profil_konten` (jusqu'à la suite ci-dessous), les gardes du Zustand, du Soll et du Regler.
 
 **Suite « partout »** (`20261213610000_zwilling_nur_hauptprofil_ueberall.sql`, inverse rendant les corps d'hier) :
 `zwilling_profil_konten` suit la clé (AN : les comptes résolus ; AUS : drole ou droles, à l'octet) — elle n'est jamais une

@@ -114,7 +114,9 @@ async function aufnahme() {
 
 let VORHER;
 beforeAll(async () => {
-  W = await weltAufbauen({ ohne: [MIGRATION] });
+  // la suite 610000 (profil principal partout) dépend de 121300 : ce banc juge la couche 121300 seule ; la suite a son banc
+  // (hotfix-profil-1213-ueberall-pglite.test.js, arbre entier)
+  W = await weltAufbauen({ ohne: [MIGRATION, "20261213610000_zwilling_nur_hauptprofil_ueberall.sql"] });
   // les comptes de banc à un seul profil sortent du bureau actif ; les comptes de prod entrent
   await q("update public.profiles set aktiv = false where id = any ($1::uuid[])", [DROLES.map((d) => KONTEN[d].sub)]);
   for (const n of NAMEN) {
