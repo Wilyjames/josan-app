@@ -24,7 +24,7 @@ Prévision hebdo écrite une fois (`zwilling_prognose_schreiben`, table RLS), co
 |---|---|---|
 | f2b pglite + unitaires + schirm + J3 pglite + vertretung-pglite (6 fichiers) | 89/89 | 89/89 |
 | 23 fichiers gardiens PGlite, avant fusion, sans / avec ma migration | 5 rouges / **les mêmes 5** | — |
-| 23 fichiers gardiens sur l'arbre fusionné | voir ci-dessous | |
+| 23 fichiers gardiens sur l'arbre fusionné, avec ma migration | — | 4 rouges (234 verts), tous déjà rouges à la base |
 
 Les 5 rouges sont déjà rouges sans ma migration (netz-echt-schutz F3, netz-motor-2 ⓪, a16c/g6 inverse-gardes, netz-geld-stufe1) : pas de mon fait, non touchés.
 `vertretung-pglite` : liste NACH + 700000 (convention du dépôt, ajout trié).
