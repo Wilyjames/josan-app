@@ -6,7 +6,7 @@
 //    ③ le reste d'audit de staging (audit_gs_glocke_gelesen) passe sous RLS, sans grant ; inverse ;
 //    ④ audit-rls redit sur la base du jour : aucune table de public sans RLS ; aucune SECURITY DEFINER sans
 //      search_path ; les fonctions N5 fermées à anon (et à authenticated sauf la restauration gardée) ;
-//    ⑤ Werksreset : toutes les tables classées (20261213500600) ; le 42804 et sa correction (20261213500700,
+//    ⑤ Werksreset : toutes les tables classées (20261213114400 de t4 + 20261213500610) ; le 42804 et sa correction (20261213500700,
 //      ordre de Z1) sont prouvés dans werksreset-pglite.test.js.
 //  DONNÉES INVENTÉES.
 // ============================================================
