@@ -1,7 +1,7 @@
 # Rapport Q10 — mode sombre et accessibilité, bureau et MA (13.12.2026)
 
 Branche `z1/q10-sombre-1213`, partie de `z1/zwilling-fusion-1213` @ `c3ffc1012b`.
-Commits : `87fa8b6a35`, `c7a85cb55b`, `e99e4f00ed`, `1d8443e201` (+ rapport et captures).
+Commits : `87fa8b6a35`, `c7a85cb55b`, `e99e4f00ed`, `6a9ee72866` (+ rapport et captures ; `1d8443e201`/`724a90a185` remplacés, voir § 2).
 Écrans du Zwilling exclus comme demandé (Kette der Stunde, Regler, Digitaler Zwilling, Mein digitaler Zwilling,
 Lage, carte MA « Dein Stand ») : aucun fichier de `zwillingRegler/**`, `MeinZwilling*`, `LageMitarbeiter`,
 `MeinZwillingPlatz` touché. Ni paie (`src/modules/lohn/**`, `AbwesenheitenView.jsx`), ni App.jsx, ni
@@ -29,7 +29,7 @@ Lage, carte MA « Dein Stand ») : aucun fichier de `zwillingRegler/**`, `MeinZw
 | MA › Team, fil (`MaChatSchichten`) | bouton d'envoi « ➤ » sans nom | — | `aria-label`/`title` « Senden » (`87fa8b6a35`) |
 | Datencenter, GF-Cockpit, Teamleiter, Teilbelege, Sakra-Kanal, Zahlungseingang, Tracker, Statistik, Verwaltung | **17 boutons à icône seule sans nom** (🗑 ✎ ✕ ↩) | — | `aria-label` « Löschen / Bearbeiten / Entfernen / Schließen / Zurücksetzen / Abbrechen » (`c7a85cb55b`) |
 | Personal › Kosten, **2560** | « Verpflegung je Baustelle » dans une colonne de **360 px**, le reste de l'écran vide | la liste parente passe en 3 colonnes et ce bloc n'en prenait qu'une ; puis `.kf-liste>:not(.kf-item){grid-column:1/-1}` remettait chaque chantier sur toute la ligne | le bloc prend la ligne, chantiers en grille `auto-fill minmax(340px)` → **5 colonnes à 2560**, 1 à 390 — `refonte/personal.js` (`87fa8b6a35`, `e99e4f00ed`) |
-| MA › Team (clair, ≥ 1024 px) | pastille « ⤢ Vollbild » (en-tête du fil et colonne de gauche) à **3,7 à 4,2:1** | `--mx-gold-tief` sur un fond or à 16-30 % | `--tx-gold` (#6F5926, « l'or qui porte du texte sur fond pâle ») : **4,8 à 5,6:1**, ajouté sur une ligne existante de `ma-app.js` (`1d8443e201`, 724a90a185) |
+| MA › Team (clair, ≥ 1024 px) | pastille « ⤢ Vollbild » (en-tête du fil et colonne de gauche) à **3,7 à 4,2:1** | `--mx-gold-tief` sur un fond or à 16-30 % | `color-mix(--mx-gold-tief 70 %, --tinte)` (jetons MA seuls) : **5,1 à 5,9:1**, dans `maTeamB1/team-kontrast-1111.css` (6a9ee72866). Premier essai dans `ma-app.js` retiré : cette coque est **générée** (banc `mq2-generator-regen`, octet pour octet) |
 | MA › Anträge, **2560 / 1920** | colonne de **1180 px centrée**, deux grands vides | `.macontent{max-width:1180px}` | dès 1800 px : toute la largeur, tuiles **3 × 3** à gauche, liste des demandes à droite ; sous 1800 px rien ne change — `maPremium.js` (`c7a85cb55b`) |
 
 Captures avant/après (relues) : `docs/z1-rapports/captures-q10-sombre-1213/` —
