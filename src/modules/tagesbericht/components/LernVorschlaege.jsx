@@ -16,7 +16,7 @@ import { DiktatFuer, diktatOnlineSichtbar } from "./DiktatKnopf.jsx";   // F4b :
 import { heuteIso } from "../../../lib/dates.js";
 import { useLernen, useStamm } from "../hooks.js";
 import { tagesberichtDesignAn } from "../schalter.js";
-import { vorschlaegeBerechnen, nachFunktion, belegText, lernZeitraum, grundOk, GRUND_MAX, TITEL_MAX } from "../lernen.js";
+import { vorschlaegeBerechnen, nachFunktion, belegText, lernZeitraum, grundOk, GRUND_MAX, TITEL_MAX } from "../lernen.js"; import { fehlerKlartext } from "../../../lib/fehlerKlartext.js";   // N1 (13.12)
 
 export const LERNEN_TITEL = "Vorschläge für feste Aufgaben";
 export const LERNEN_HINWEIS = "Texte, die sich in den Berichten einer Funktion wiederholen (an 3 verschiedenen Tagen in 4 Wochen). "
@@ -40,7 +40,7 @@ export async function entscheiden({ modus, vorschlag, titel, grund, annehmen, ab
       return await ablehnen({ funktion_id: v.funktion_id, schluessel: v.schluessel, grund: String(grund).trim() });
     }
   } catch (e) {
-    return { fehler: (e && e.message) || tt("Nicht entschieden — bitte erneut versuchen."), code: null };
+    return { fehler: (e && e.message && fehlerKlartext(e)) || tt("Nicht entschieden — bitte erneut versuchen."), code: null };   // N1 : jamais le texte technique brut
   }
   return { fehler: tt("Nicht entschieden — bitte erneut versuchen."), code: null };
 }

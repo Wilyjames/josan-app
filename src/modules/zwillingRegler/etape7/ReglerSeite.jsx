@@ -159,6 +159,7 @@ export function ReglerPanel({ porten = null, schliessen = () => {}, start = null
   const [daten, setDaten] = useState(start);
   const [tab, setTab] = useState(tabStart);
   const [meldung, setMeldung] = useState(null);
+  const [fristStart, setFristStart] = useState(null);   // Z1 (13.12) : « Frist einstellen » depuis l'onglet Glieder
   const ref = useRef(null);
   const laden = useCallback(async () => { const r = await P.lesen(); setDaten(r); return r; }, [P]);
   useEffect(() => { if (!start) laden(); }, [laden, start]);
@@ -173,7 +174,7 @@ export function ReglerPanel({ porten = null, schliessen = () => {}, start = null
   }, [schliessen, seite]);
   const ok = daten && !daten.fehler;
   const melden = (r, gutText) => setMeldung(r && r.fehler ? { fehler: true, text: tt(refusText(r)) } : { fehler: false, text: tt(gutText) });
-  const TABS = [["ziele", "Ziele"], ["szenarien", "Szenarien"], ["autonomie", "Selbstständigkeit"], ["uebersicht", "Übersicht"], ["verlauf", "Verlauf"]];
+  const TABS = [["ziele", "Ziele"], ...(leitstandAn() ? [["glieder", "Glieder"]] : []), ...(fristenWirkenAn() ? [["fristen", "Fristen"]] : []), ["szenarien", "Szenarien"], ...(leitstandAn() ? [["vergleich", "Vergleich"]] : []), ["autonomie", "Selbstständigkeit"], ["uebersicht", "Übersicht"], ["verlauf", "Verlauf"]];   // Z1 (13.12) : Glieder et Vergleich sous zwilling:leitstand_voll_1213, Fristen sous zwilling:fristen_wirken_1213 (AUS : les cinq onglets d'hier)
   return (
     <div className="tb-modul zrg-ueber" data-design="ja" data-anker="zwilling.regler" {...(seite ? { "data-seite": "" } : {})} onMouseDown={(e) => { if (!seite && e.target === e.currentTarget) schliessen(); }}>
       <style>{CSS}</style>
@@ -198,6 +199,7 @@ export function ReglerPanel({ porten = null, schliessen = () => {}, start = null
           {ok && tab === "autonomie" ? <Wahl p={AutonomiePremium} a={Autonomie} P={P} melden={melden} start={autonomieStart} /> : null}
           {ok && tab === "uebersicht" ? <Wahl p={UebersichtPremium} a={Uebersicht} daten={daten} /> : null}
           {ok && tab === "verlauf" ? <Wahl p={VerlaufPremium} a={Verlauf} liste={daten.verlauf || []} ziele={daten.ziele || []} heute={daten.tag || null} /> : null}
+          {ok && tab === "glieder" && leitstandAn() ? <GliederTab daten={daten} zuFrist={(f) => { setFristStart(f); setTab(fristenWirkenAn() ? "fristen" : "glieder"); }} /> : null}{ok && tab === "fristen" && fristenWirkenAn() ? <FristenTab key={fristStart ? `${fristStart.art}:${fristStart.element}` : "f"} daten={daten} P={P} melden={melden} neu={laden} start={fristStart} /> : null}{ok && tab === "vergleich" && leitstandAn() ? <VergleichTab daten={daten} P={P} /> : null}
         </div>
       </div>
     </div>
@@ -412,6 +414,7 @@ function Autonomie({ P, melden, start }) {
   const [anzahl, setAnzahl] = useState(SEITE);
   const [laeuft, setLaeuft] = useState(null);
   const holen = useCallback(async () => setD(await P.autonomieLesen()), [P]);
+  const netz = useNetzStufen();   // Z1 (13.12) : zwilling:leitstand_voll_1213 — l'échelle du Netz reprise (AUS : null, rien ne change)
   useEffect(() => { if (!start) holen(); }, [holen, start]);
   const zeilen = useMemo(() => (d && !d.fehler ? d.zeilen : []), [d]);
   const gefiltert = useMemo(() => { const q = norm(suche).trim(); return zeilen.filter((z) => (!stufe || z.stufe === stufe) && (!q || norm(`${z.e} ${z.b} ${z.m}`).includes(q))); }, [zeilen, suche, stufe]);
@@ -443,6 +446,7 @@ function Autonomie({ P, melden, start }) {
             </div>
             <h4>{z.e}</h4>
             <span className="zrg-meta">{tt("Verlauf 4 Wochen")}: {z.verlauf.ausgefuehrt} {tt("ausgeführt")} · {z.verlauf.korrigiert} {tt("korrigiert")} · {z.verlauf.fehler} {tt("Fehler")}</span>
+            {netz && netz[z.id] ? <NetzStufe e={netz[z.id]} /> : null}
             {darf ? (
               <ul className="zrg-chips zrg-stufen" aria-label={tt("Stufe wählen")}>
                 {[1, 2, 3, 4, 5].map((n) => (
@@ -505,3 +509,4 @@ export function ReglerAnsicht(props = {}) {
   if (!reglerAn()) return null;
   return <ReglerPanel {...props} seite />;
 }
+import { leitstandAn, fristenWirkenAn } from "../leitstand/schalter.js"; import { FristenTab, GliederTab, VergleichTab } from "../leitstand/ReglerVoll.jsx"; import { useNetzStufen, NetzStufe } from "../leitstand/NetzStufe.jsx";   // Z1 corrections après l'audit (13.12) — import en bas

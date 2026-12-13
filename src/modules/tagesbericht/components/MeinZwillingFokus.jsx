@@ -32,6 +32,9 @@ const REFUS = Object.freeze({
 });
 
 export const MZF_RUHE_TITEL = "Alles erledigt";
+/** N1 (13.12) : le titre quand une lecture est tombée (jamais « Alles erledigt » sans savoir). */
+export const MZF_NICHT_GELESEN_TITEL = "Nicht alles gelesen";
+export const MZF_NICHT_GELESEN_SATZ = "Ob noch etwas offen ist, ist gerade unbekannt. Bitte später erneut öffnen.";
 export const MZF_RUHE_SATZ = "Heute liegt nichts bei dir — keine offenen Schritte oder Aufträge für deine Funktionen.";
 
 const CSS = `
@@ -157,7 +160,7 @@ export default function MeinZwillingFokus({ daten = null, fehlerKnoten = null, h
   const tag = (d && d.heute) || heute;
   const funktionen = liste(d && d.funktionen);
   const eintraege = d ? fokusEintraege({ schritte: d.schritte_gelesen === false ? [] : d.schritte, netz: Array.isArray(netz) ? netz : [], auftraege: d.auftraege,
-    ...(Array.isArray(katalog) ? { katalog } : {}) }, tag) : [];
+    ...(Array.isArray(katalog) ? { katalog, nurKatalog: katalogAllein() } : {}) }, tag) : [];   // Z1 étape 8 : zwilling:alt_rueckbau_1213 — le catalogue seul
   const zahlen = fokusZahlen(eintraege);
   const gruppen = fokusGruppen(eintraege);
   const signale = liste(d && d.signale);
@@ -251,6 +254,18 @@ export default function MeinZwillingFokus({ daten = null, fehlerKnoten = null, h
 
   if (!eintraege.length) {
     const ohneFunktion = !funktionen.length;
+    // N1 (13.12) : une lecture tombée (Abläufe, étapes du Netz) n'est jamais « Alles erledigt » — on ne sait pas ; une
+    //  lecture en cours non plus (« werden gelesen … » suffit, pas de « Alles erledigt » qui clignote).
+    if (!ohneFunktion && netz === undefined && d.schritte_gelesen !== false) return wurzel(<>{hinweise}</>);
+    if (!ohneFunktion && (d.schritte_gelesen === false || netz === null)) {
+      return wurzel(
+        <>
+          {hinweise}
+          <section className="tb-mzf-ruhe" data-anker="mein-zwilling.nicht-gelesen" aria-label={tt(MZF_NICHT_GELESEN_TITEL)}>
+            <div><h3>{tt(MZF_NICHT_GELESEN_TITEL)}</h3><p>{tt(MZF_NICHT_GELESEN_SATZ)}</p></div>
+          </section>
+        </>);
+    }
     return wurzel(
       <>
         {hinweise}
@@ -323,3 +338,7 @@ export default function MeinZwillingFokus({ daten = null, fehlerKnoten = null, h
     </>,
   );
 }
+// Z1 · étape 8 (13.12) : « Meine Schritte » lit zwilling_meine_ablaeufe seul quand zwilling:alt_rueckbau_1213 et le catalogue sont AN.
+import { rueckbauAn } from "../../zwillingRegler/etape8/schalter.js";
+import { verteilungAn as katalogVerteilungAn } from "../../zwillingRegler/stand.js";
+function katalogAllein() { return rueckbauAn() && katalogVerteilungAn(); }

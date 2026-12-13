@@ -12,6 +12,12 @@ import { tt } from "../../../i18n.js";
 import { istFehler } from "../repository.js";
 import { netzRepository as REPO } from "../netzVorschlaege.js";
 import { leitstandSicht } from "../netzLeitstand.js";
+import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";
+
+/** N1 (13.12) : clé serveur éteinte (55000) ou pas le droit (42501) = rien à montrer ; toute autre panne (réseau,
+ *  serveur) = « nicht gelesen », jamais un panneau qui disparaît en silence ni un réseau « vide ». */
+export const leitstandStill = (r) => !!r && (r.code === "55000" || r.code === "42501");
+const NICHT_GELESEN = "Der Leitstand konnte nicht gelesen werden — die Anzeige ist nicht aktuell.";
 
 const RAND = Object.freeze({
   gruen: { borderInlineStartColor: "var(--st-ok)" },
@@ -24,10 +30,15 @@ const RAND = Object.freeze({
 export default function NetzLeitstand({ modelle = [], funktionen = [], repo = REPO, start = null } = {}) {
   const [roh, setRoh] = useState(() => (start && typeof start === "object" ? start : null));
   const [offen, setOffen] = useState(() => new Set());
+  const [fehler, setFehler] = useState(false);
   const laden = useCallback(async () => {
     if (!repo || typeof repo.leitstand !== "function") return;
-    const r = await Promise.resolve().then(() => repo.leitstand()).catch(() => null);
-    setRoh(istFehler(r) ? null : r);
+    const r = await Promise.resolve().then(() => repo.leitstand()).catch(() => ({ fehler: NICHT_GELESEN, code: null }));
+    if (istFehler(r) || !r || typeof r !== "object") {
+      if (leitstandStill(r)) { setRoh(null); setFehler(false); } else setFehler(true);   // panne : la dernière lecture reste, marquée « nicht gelesen »
+      return;
+    }
+    setFehler(false); setRoh(r);
   }, [repo]);
   useEffect(() => {
     if (start) return undefined;
@@ -37,7 +48,14 @@ export default function NetzLeitstand({ modelle = [], funktionen = [], repo = RE
   }, [laden, start]);
 
   const sicht = leitstandSicht(roh, { modelle, funktionen });
-  if (!sicht) return null;
+  if (!sicht) {
+    if (!fehler) return null;
+    return (
+      <section className="tb-ablauf" aria-label={tt("Leitstand des Netzes")} data-anker="tagesbericht.netz.leitstand">
+        <div className="tb-ablauf-kopf"><h3>{tt("Leitstand des Netzes")}</h3></div>
+        <LeseFehlerHinweis fehler onErneut={laden} text={tt(NICHT_GELESEN)} className="tb-hinweis" />
+      </section>);
+  }
   const umschalten = (k) => setOffen((alt) => { const n = new Set(alt); if (n.has(k)) n.delete(k); else n.add(k); return n; });
   const zeile = (x) => <li key={x.key} className="tb-ablauf-schritt" style={RAND[x.farbe] || undefined} data-farbe={x.farbe || undefined}>{x.text}</li>;
 
@@ -46,6 +64,7 @@ export default function NetzLeitstand({ modelle = [], funktionen = [], repo = RE
       <div className="tb-ablauf-kopf"><h3>{tt("Leitstand des Netzes")}</h3>
         <button type="button" className="tb-knopf" onClick={laden}>{tt("Neu laden")}</button></div>
       <p className="tb-hinweis">{tt(sicht.profil)}{sicht.stichtag ? ` ${tt("Stand")}: ${sicht.stichtag}.` : ""}</p>
+      {fehler ? <LeseFehlerHinweis fehler onErneut={laden} text={tt(NICHT_GELESEN)} className="tb-hinweis" /> : null}
       {!sicht.gelesen ? <p className="tb-fehler" role="alert">{tt("Abläufe oder Aufgaben konnten nicht gelesen werden — der Stand ist unvollständig.")}</p> : null}
       <p className="tb-hinweis" data-anker="tagesbericht.netz.leitstand.netz">{tt("Netz")}: {sicht.netz}</p>
       <p className="tb-hinweis" data-anker="tagesbericht.netz.leitstand.gruende">{tt("Gründe")}: {sicht.gruende}</p>

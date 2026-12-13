@@ -14,13 +14,29 @@ import { teamDerWoche } from "../teamDerWoche.js";
 import { teamFahrzeugeLesen } from "../teamFahrzeugeLesen.js";
 import { istTeamModus } from "../../../lib/storage.js";
 import TeamFahrzeuge from "./TeamFahrzeuge.jsx";
-import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx"; import { fehlerKlartext } from "../../../lib/fehlerKlartext.js";   // Q9 (13.12)
+import { tt } from "../../../i18n.js";
 
 function AusDemServer({ data, account, now }) {
   const q = useQuery({ queryKey: ["fuhrpark", "team"], queryFn: () => teamFahrzeugeLesen() });
   if (q.isSuccess && q.data === null) return <VorOrt data={data} account={account} now={now} />;   // équipe sans serveur (démo, autre magasin)
-  if (q.isError) return <div data-anker="team-fahrzeuge-fehler"><LeseFehlerHinweis fehler className="hint" onErneut={() => q.refetch()} text={fehlerKlartext(q.error)} /></div>;   // Q9 (13.12) : la phrase allemande et « Erneut laden », jamais le texte brut du serveur
-  const d = q.data || { team: [], fp: { fahrzeuge: [], protokolle: [], fuehrerscheine: {} } };
+  // N4 (13.12, app-B MOYEN) : (a) plus le message technique brut (`q.error.message`) — la phrase de la maison
+  // et « Erneut laden » (la cause reste dans la console de la requête) ; (b) pendant le chargement, « Wird geladen … », jamais une
+  // équipe vide peinte comme « aucun véhicule ».
+  // N4 premium (13.12) : l'état de la maison (`.empty` : icône, titre, motif sous --lese, geste), centré à toute largeur.
+  if (q.isError) return (
+    <div className="empty lese-fehler" role="alert" data-anker="team-fahrzeuge-fehler">
+      <span className="empty-ic" aria-hidden="true">🚐</span>
+      <b>{tt("Fahrzeuge des Teams nicht geladen")}</b>
+      <span className="empty-grund">{tt("Die Liste konnte nicht gelesen werden — sie ist also nicht unbedingt leer.")}</span>
+      <button type="button" className="btn-ghost sm" style={{ marginTop: "var(--sp-3)" }} onClick={() => q.refetch()}>{tt("Erneut laden")}</button>
+    </div>);
+  if (q.isPending || !q.data) return (
+    <div className="empty" role="status" data-anker="team-fahrzeuge-laedt">
+      <span className="empty-ic" aria-hidden="true">🚐</span>
+      <b>{tt("Wird geladen …")}</b>
+      <span className="empty-grund">{tt("Die Fahrzeuge des Teams dieser Woche werden gelesen.")}</span>
+    </div>);
+  const d = q.data;
   return <TeamFahrzeuge fp={d.fp} team={d.team} now={now} grund={d.grund || null} woche={d.woche || null} />;   // hotfix 19.11 : le motif d'un écran vide (lu seulement sous ui:fzteam_leer_klartext_1119)
 }
 
