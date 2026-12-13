@@ -27,7 +27,7 @@ export function leitstandRechnen(daten, faelle = [], heute, zeitraum = "woche") 
   const soll = sollJeGliederVoll(daten.soll ? daten.soll.soll : [], anteileAusHistorie(daten.historie ? daten.historie.zeilen : []), { gemessen: v.gemessen, ...(q1 ? { fristen: q1.fristen, vertrag: q1.vertrag } : {}) });
   const aus = ausnahmen(fq, { einsaetze: v.einsaetze, fenster, deckel: ausnahmenDeckel(v.kette), katalogProfile: (regel) => katalogProfileFuerRegel(regel), engpass: q1 ? q1.engpass : null })
     .map((a) => { const seit = aeltesterFall(faelle, a.regel); return { ...a, seit, alter: alterText(seit, heute) }; });
-  const gewichte = profilSollAusGesamt(v.kette, soll, q1 ? [...bed, q1.organisation] : bed);
+  const gewichte = profilSollAusGesamt(v.kette, soll, q1 ? [...bed, q1.organisation] : bed, { leitung: daten.soll ? daten.soll.soll : null });   // HF1 ligne 13 : Soll des conditions
   return { ...v, fenster, bed, soll, aus, gewichte, kacheln: zustandKacheln({ kette: v.kette, bed, aus }), ...(q1 ? { bilanz: q1.bilanz } : {}) };
 }
 

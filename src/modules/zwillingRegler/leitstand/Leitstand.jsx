@@ -143,7 +143,7 @@ export function LeitstandAnsicht({ daten, faelle = [], heute, jetzt = new Date()
     const bed = ungelesen ? bedingungenMessen([], bedPlan).map((b) => ({ ...b, faelle: null, stunden: null, ungelesen: true })) : bedingungenMessen(fq || [], bedPlan);
     const soll = sollJeGliederVoll(daten.soll ? daten.soll.soll : [], anteileAusHistorie(daten.historie ? daten.historie.zeilen : []), { gemessen: v.gemessen, ...(q1 ? { fristen: q1.fristen, vertrag: q1.vertrag } : {}) });
     const aus = ausnahmen(fq, { einsaetze: v.einsaetze, fenster: { montag: fenster.montag, bis: fenster.bis }, deckel: ausnahmenDeckel(v.kette), katalogProfile: (regel) => katalogProfileFuerRegel(regel), engpass: q1 ? q1.engpass : null });
-    const gewichte = profilSollAusGesamt(v.kette, soll, q1 ? [...bed, q1.organisation] : bed);
+    const gewichte = profilSollAusGesamt(v.kette, soll, q1 ? [...bed, q1.organisation] : bed, { leitung: daten.soll ? daten.soll.soll : null });   // HF1 ligne 13 : Soll des conditions
     return { ...v, bed, soll, aus, gewichte, kacheln: zustandKacheln({ kette: v.kette, bed, aus, faelleGelesen: !ungelesen }), ...(q1 ? { bilanz: q1.bilanz } : {}) };
   }, [daten, faelle, fenster.montag, fenster.bis, fenster.vorschau, heute, zeitraum]);
   if (premiumUeberallAn()) return <LeitstandPremium s={{ daten, r, faelle, jetzt, darf, P, neu, onGehZu, zeitraum, setZeitraum, offen, setOffen, entwurf, setEntwurf, laeuft, setLaeuft, meldung, setMeldung }} />;   // Z1 D1 : zwilling:premium_ueberall_1213 — AUS : la suite, d'hier
@@ -307,7 +307,7 @@ export function LeitstandAnsicht({ daten, faelle = [], heute, jetzt = new Date()
                 <li key={g.p} data-profil={g.p} style={{ flexDirection: "column", alignItems: "stretch" }}>
                   <span style={{ display: "flex", justifyContent: "space-between", gap: 8 }}><span>{tt(profilName(g.p))}</span><b>{pz(g.gewicht)}</b></span>
                   <span className="zlv-balken" aria-hidden="true"><i style={{ width: `${Math.round(g.gewicht * 100)}%` }} /></span>
-                  <small className="zlv-leer">{[g.soll_h ? `${tt("Soll")} ${fmt(g.soll_h)}` : "", g.verlust_h ? `${tt("Verlust")} ${fmt(g.verlust_h)}${g.geschaetzt ? ` (${tt("geschätzt")})` : ""}` : "", g.blockiert_h ? `${tt("blockiert")} ${fmt(g.blockiert_h)}` : ""].filter(Boolean).join(" · ")}</small>
+                  <small className="zlv-leer">{[g.soll_h ? `${tt("Soll")} ${fmt(g.soll_h)}` : "", g.verlust_h ? `${tt("Verlust")} ${fmt(g.verlust_h)}${g.geschaetzt ? ` (${tt("geschätzt")})` : ""}` : "", g.blockiert_h ? `${tt("blockiert")} ${fmt(g.blockiert_h)}${g.blockiert_soll_quelle === "leitung" ? ` (${tt("erlaubt")} ${fmt(g.blockiert_soll_h)})` : ""}` : ""].filter(Boolean).join(" · ")}</small>
                 </li>
               ))}
             </ul>

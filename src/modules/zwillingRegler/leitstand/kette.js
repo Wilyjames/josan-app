@@ -26,6 +26,7 @@ import { trackerParameter } from "../../projekte/trackerEinstellungen.js";
 import { gehoertZuProjekt } from "../../projekte/logic.js";
 import { GLIEDER, BEDINGUNGEN, STARTWERTE, ketteSumme, sollAbleiten, historienSoll, sollJeGlied } from "../stundenKette.js";
 import { schichtWeg, freigabeStufe } from "../kettePremium/wahrheit.js";
+import { bedingungSollKarte, eineSeiteSollAn } from "../eineSeite/sollZieleRein.js";   // HF1 ligne 13
 import { q1KonzeptAn, gesamtAbgeleitet, verlustBudget } from "../q1Konzept/q1Konzept.js";   // Q1 (zwilling:q1_konzept_1213) : rangs 2-4 du Soll, budgets des profils ; AUS : rien
 
 const R1 = (x) => Math.round(x * 10) / 10;
@@ -380,7 +381,10 @@ export function sollBewertung(werte = [], soll) {
  * son écart = ce qui manque à ce Soll ; son POIDS = sa perte / la Lücke générale. Les profils des conditions pèsent leurs
  * heures bloquées. → { [profil]: { soll_h, ist_h, verlust_h, gewicht, glieder:[nr…] } }
  */
-export function profilSollAusGesamt(kette, soll = {}, bedingungen = []) {
+export function profilSollAusGesamt(kette, soll = {}, bedingungen = [], { leitung = null } = {}) {
+  // HF1 ligne 13 (zwilling:regler_eine_seite_1213) : le Soll d'une condition réglé par la Leitung sur la page Regler
+  // (zwilling_soll « bedingung:<clé> », heures bloquées admises par semaine). Clé éteinte ou rien de réglé : 0, comme hier.
+  const bedSoll = leitung && eineSeiteSollAn() ? bedingungSollKarte({ soll: leitung }) : {};
   const out = {};
   if (!kette || !kette.glieder) return out;
   const basis = kette.glieder[0] && kette.glieder[0].gemessen ? kette.glieder[0].wirksam : null;
@@ -421,8 +425,17 @@ export function profilSollAusGesamt(kette, soll = {}, bedingungen = []) {
       if (o.blockiert_h == null) o.blockiert_h = 0;
     }
   }
-  const summe = Object.values(out).reduce((s, o) => s + o.verlust_h + (o.blockiert_h || 0), 0) || luecke;
-  for (const o of Object.values(out)) o.gewicht = summe > 0 ? Math.round(((o.verlust_h + (o.blockiert_h || 0)) / summe) * 1000) / 1000 : 0;
+  for (const b of bedingungen || []) {   // ligne 13 : le Soll de la Leitung remplace le 0 de départ
+    const bs = b && b.profil ? bedSoll[b.key] : null;
+    if (!bs || bs.einheit !== "stunden" || !(bs.wert > 0) || !out[b.profil]) continue;
+    const o = out[b.profil];
+    o.blockiert_soll_h = R1((o.blockiert_soll_quelle === "leitung" ? o.blockiert_soll_h || 0 : 0) + bs.wert);
+    o.blockiert_soll_quelle = "leitung";
+  }
+  // ligne 13 : une condition ne pèse que ce qu'elle bloque AU-DELÀ du Soll admis par la Leitung (sans Soll réglé : tout, comme hier)
+  const traegt = (o) => (o.blockiert_soll_quelle === "leitung" ? Math.max(0, (o.blockiert_h || 0) - o.blockiert_soll_h) : (o.blockiert_h || 0));
+  const summe = Object.values(out).reduce((s, o) => s + o.verlust_h + traegt(o), 0) || luecke;
+  for (const o of Object.values(out)) o.gewicht = summe > 0 ? Math.round(((o.verlust_h + traegt(o)) / summe) * 1000) / 1000 : 0;
   return out;
 }
 

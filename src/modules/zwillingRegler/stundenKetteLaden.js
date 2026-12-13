@@ -6,7 +6,7 @@
 //  Lecture tombée : `null` (« nicht gemessen ») — jamais un zéro inventé. AUS : rien n'est lu.
 // ============================================================
 import { useEffect, useState } from "react";
-import { stundenKetteAn } from "./stundenKette.js"; import { messungAn } from "./messung/schalter.js"; import { wahrheitAn, nurAbschlussStatus, zeitraum } from "./kettePremium/wahrheit.js";
+import { stundenKetteAn } from "./stundenKette.js"; import { messungAn } from "./messung/schalter.js"; import { wahrheitAn, nurAbschlussStatus, zeitraum } from "./kettePremium/wahrheit.js"; import { bedingungVorlauf } from "./leitstand/fristenWirken.js";   // ligne 12
 import { isoDay, weekTagFor } from "../../lib/dates.js";
 
 export const REFUS = Object.freeze({
@@ -95,7 +95,7 @@ export async function lnStufenLesen(von, bis, { rpc = null } = {}) {
 export async function wahrLesen(montag, heute, { stand = null, rpc = null } = {}) {
   const lies = stand || (await import("../../lib/storage.js")).sGetStand;
   const eins = async (k) => { try { const r = await lies(k, null); return r && !r.gefallen && r.wert && typeof r.wert === "object" ? r.wert : null; } catch { return null; } };
-  const bis = new Date(`${montag}T12:00:00Z`); bis.setUTCDate(bis.getUTCDate() + 7 * 4);
+  const bis = new Date(`${montag}T12:00:00Z`); bis.setUTCDate(bis.getUTCDate() + Math.max(7 * 4, bedingungVorlauf() + 7));   // ligne 12 : le plan lu couvre le Vorlauf réglé
   const [durch, ist, anwesen, lnState, zukunft, projekte, abschluss] = await Promise.all([
     eins("state:durchfuehrung"), eins("state:ist"), eins("state:anwesen"), eins("state:ln"),
     wochenImFenster(montag, bis.toISOString().slice(0, 10)).catch(() => null),
@@ -131,7 +131,7 @@ export function useStundenKetteDaten(heute, { lesen = null } = {}) {
         const vor = new Date(`${mo}T12:00:00Z`); vor.setUTCDate(vor.getUTCDate() - 7);
         const { sGet } = await import("../../lib/storage.js");
         const [weeks, lnState, soll] = await Promise.all([
-          wochenImFenster(vor.toISOString().slice(0, 10), (() => { const n = new Date(`${mo}T12:00:00Z`); n.setUTCDate(n.getUTCDate() + 28); return n.toISOString().slice(0, 10); })()).catch(() => null),   // correctif 13.12 : + les 4 semaines à venir (conditions)
+          wochenImFenster(vor.toISOString().slice(0, 10), (() => { const n = new Date(`${mo}T12:00:00Z`); n.setUTCDate(n.getUTCDate() + Math.max(28, bedingungVorlauf() + 7)); return n.toISOString().slice(0, 10); })()).catch(() => null),   // correctif 13.12 : + les 4 semaines à venir (conditions)
           sGet("state:ln", null).catch(() => null),
           sollLesen(),
         ]);

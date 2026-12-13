@@ -14,7 +14,7 @@ import { GLIEDER } from "../stundenKette.js";
 import { fristGefunden } from "../leitstand/fristenWirken.js";
 import { anteileAusHistorie, sollJeGliederVoll } from "../leitstand/kette.js";
 import { useLeitstandDaten, leitstandPorten } from "../leitstand/laden.js";
-import { GLIED_PARAMETER } from "../leitstand/ReglerVoll.jsx";
+import { GLIED_PARAMETER } from "../leitstand/ReglerVoll.jsx"; import WeitereStellschrauben from "../leitstand/WeitereStellschrauben.jsx"; import { fristenWirkenAn } from "../leitstand/schalter.js";   // HF1 ligne 12
 import { Held, Teil, Balken, Marke, Trend, Leer, Skelett } from "../premium/leitstandBausteine.jsx";
 import { ZpKette, ZpStatus, ZpErst, ZpAktion } from "../premium/Teile.jsx";
 import { anteil, signiert, NF } from "../premium/zahlen.js";
@@ -169,6 +169,7 @@ export default function GliederPremium({ daten, lesen = null, zuFrist = () => {}
         </ul>
         <p className="zpl-leise">{tt("Ist und Soll als Anteil der beauftragten Stunden. Ein Glied antippen: Herkunft des Solls und jede Stellschraube.")}</p>
       </section>
+      {fristenWirkenAn() ? <section className="zpl-karte"><WeitereStellschrauben fristen={fristen} zuFrist={zuFrist} /></section> : null}{/* HF1 ligne 12 (zwilling:fristen_wirken_1213 ; AUS : rien) */}
     </ReglerHuelle>
   );
 }

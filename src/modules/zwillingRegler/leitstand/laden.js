@@ -15,7 +15,7 @@ import { q1KonzeptAn } from "../q1Konzept/q1Konzept.js";   // Q1 #42
 import { messungAn } from "../messung/schalter.js";   // MESURE (13.12) : clé zwilling:messung_alles_1213
 import { montagVon, montageZwischen, tagFuerMontag, sollLesen } from "../stundenKetteLaden.js";
 import { wochenZeile, ketteVoll } from "./kette.js";
-import { wahrheitAn, nurAbschlussStatus } from "../kettePremium/wahrheit.js";
+import { wahrheitAn, nurAbschlussStatus } from "../kettePremium/wahrheit.js"; import { bedingungVorlauf } from "./fristenWirken.js";   // ligne 12
 
 async function echtesRpc(name, args) {
   const { supabase } = await import("../../../supabase.js");
@@ -67,7 +67,7 @@ async function wochenLesen3(heute) {
   const { planungRepository, wochenLesen } = await import("../../../data/repositories/planung.js");
   const { dayDate, isoDay } = await import("../../../lib/dates.js");
   const mo = montagVon(heute);
-  const von = plus(mo, -7), bis = plus(mo, 7);
+  const von = plus(mo, -7), bis = plus(mo, wahrheitAn() ? Math.max(7, bedingungVorlauf()) : 7);   // ligne 12 (HF1) : sous la clé, le plan lu couvre le Vorlauf des conditions
   const idx = await planungRepository.listWeeks();
   if (!Array.isArray(idx)) return null;
   const gesucht = new Set(montageZwischen(von, bis).map(tagFuerMontag).filter(Boolean));

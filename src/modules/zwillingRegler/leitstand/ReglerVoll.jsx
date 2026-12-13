@@ -20,6 +20,7 @@ import { anteileAusHistorie, sollJeGliederVoll, ketteVoll } from "./kette.js";
 import { useLeitstandDaten } from "./laden.js";
 import { SIM_ARTEN, simulieren, vorschauZeilen, vergleichen } from "./simulator.js";
 import { zeitraumFenster } from "./ausnahmen.js";
+import WeitereStellschrauben from "./WeitereStellschrauben.jsx";   // HF1 ligne 12
 import { q1SollOptionen } from "../q1Konzept/rechnen.js";   // Q1 batch ① (zwilling:q1_konzept_1213) ; AUS : {}
 
 const pz = (a) => (a == null ? "—" : `${new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 }).format(a * 100)} %`);
@@ -164,6 +165,7 @@ export function GliederTab({ daten, lesen = null, zuFrist = () => {} }) {
           );
         })}
       </ul>
+      <WeitereStellschrauben fristen={fristen} zuFrist={zuFrist} />{/* HF1 ligne 12 (zwilling:fristen_wirken_1213 ; AUS : rien) */}
     </>
   );
 }
