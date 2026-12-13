@@ -5,7 +5,8 @@
 //   ② APRÈS : QM lit sa seule copie, l'Administrator la sienne, LN-Management / le Mitarbeiter / le compte sans
 //     profil rien ; la lecture du client (empfaenger_id = soi) rend la même chose qu'avant ;
 //   ③ une ligne SANS destinataire (empfaenger_id null) reste lue par son canal, et par lui seul ;
-//   ④ personne ne marque « lu » la copie d'un autre (notifications_update, inchangée).
+//   ④ personne ne marque « lu » la copie d'un autre (notifications_update, inchangée) ;
+//   ⑤ le plan : le destinataire ET la ligne sans destinataire cherchés dans l'index (BitmapOr), jamais tout notifications.
 //  ERFUNDENE DATEN.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -67,5 +68,18 @@ describe("Q7 · cloche à un rôle : sa propre copie seulement", () => {
   it("④ QM ne marque pas « lu » la copie de l'Administrator", async () => {
     const r = await versuch(db, "qm", "update public.notifications set gelesen_am = now() where quelle_id = 'q7:glocke:qm' and empfaenger_id = $1::uuid", [U.master]);
     expect(r.ok && r.n).toBe(0);
+  }, 120000);
+
+  it("⑤ le plan reste indexé : BitmapOr sur l'index du destinataire, pas de Seq Scan", async () => {
+    const plan = await als(db, "qm", async () => {
+      await db.exec("set enable_seqscan = off");
+      try { return (await db.query("explain select id from public.notifications")).rows.map((z) => z["QUERY PLAN"]).join("\n"); }
+      finally { await db.exec("reset enable_seqscan"); }
+    });
+    expect(plan).toMatch(/BitmapOr/);
+    expect(plan).toMatch(/Index Cond: \(empfaenger_id IS NULL\)/);
+    expect(plan).toMatch(/notifications_empfaenger/);
+    expect(plan).not.toMatch(/Seq Scan on notifications/);
+    expect(plan, "le canal reste un InitPlan, pas un appel par ligne").toMatch(/InitPlan/);
   }, 120000);
 });
