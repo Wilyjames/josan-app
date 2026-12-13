@@ -55,6 +55,6 @@ if (tab === "szenarien" && q.get("sim") === "1") spaeter(() => {
 }, 300);
 if (tab === "szenarien" && q.get("ab") === "1") spaeter(() => { klick('[data-szenario="s1"] .zr-sz-buchstabe'); spaeter(() => klick('[data-szenario="s2"] .zr-sz-buchstabe'), 60); }, 300);
 if (tab === "ziel" && q.get("sim") === "1") spaeter(() => {
-  klick('[data-parameter="tankkontrolle#2"] .zr-variante, [data-parameter="tankkontrolle#2"] .zrg-chip', (b, i) => b.textContent.startsWith("5"));
+  klick('[data-parameter="tankkontrolle#2"] .zr-variante, [data-parameter="tankkontrolle#2"] .zrg-chip', (b) => b.textContent.startsWith("5"));
   spaeter(() => klick('[data-geste="simulieren"]'), 80);
 }, 300);
