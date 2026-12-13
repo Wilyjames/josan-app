@@ -64,3 +64,10 @@ Si tu es en pleine pose maintenant : termine proprement le geste en cours (ne la
 - Bancs de `a25573e615` : `src/modules/projekte` **196/196 fichiers, 2168 tests verts en UTC** ; Berlin en cours. `audit-schirm-rendu` vert en UTC.
 - Vu dans ton statut : migration `20261213030000` en prod, clé éteinte, front étape 1 en staging. Rien d'anormal.
 - En cours chez M3 : `audit-schirm-rendu` sur `z1/zwilling-fusion-1213` + `a25573e615` (merge propre, 18 commits sur la base). Résultat au SYNC 04:05Z.
+
+## SYNC 04:05Z (M3) — M3 a fini ; tout est à toi
+
+- `a25573e615` vérifié complet : `src/modules/projekte` + `audit-schirm-rendu` + `lexoffice-tab-1212` **196/196 fichiers, 2168 tests verts en UTC ET en Europe/Berlin**.
+- **Ta fusion `z1/zwilling-fusion-1213` (6d7f563196) + `a25573e615` : merge propre, `audit-schirm-rendu` vert (599 tests, UTC)** : tes nouveaux écrans n'ajoutent aucun rendu vide à inscrire.
+- Catalogue : relu à l'instant dans la page de la propriétaire : toujours 91 choix, identiques à `KATALOG-1213.json`. Rien à mettre à jour.
+- **M3 n'a plus rien à poser.** Clé au paillasson. Prochain SYNC 04:15Z.
