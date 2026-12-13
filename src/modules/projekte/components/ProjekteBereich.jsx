@@ -20,7 +20,7 @@ import { FUNKTIONEN } from "../../../lib/woche.js";
 import { berlinDatum, berlinTag } from "../../../lib/dates.js"; // AUD-D14-007 (04.11.2026) : weekEinsaetze, dayDate, isoDay servaient au seul istRand — il vit dans logic.js (projektIstRand) ; AUD-D14-009 : berlinDatum
 import { projekteRepository, PROJEKTE_QK, NACHTRAG_AENDERBAR } from "../repository.js";
 import {
-  projektIst, budgetStand, budgetHinweis, nachtragKandidaten, unbekannteNummern, fnCode, mitIstKorrektur,
+  projektIst, budgetStand, budgetHinweis, nachtragKandidaten, behinderungNachtragAn, unbekannteNummern, fnCode, mitIstKorrektur,
   baustellenRegister, baustellenVorschlaegeFuerProjekt,
 } from "../logic.js"; import { nachtragTerrainAn } from "../nachtragTerrain.js"; import NachtragTerrainKarte from "./NachtragTerrainKarte.jsx"; import MehrleistungenListe from "./MehrleistungenListe.jsx"; /* M3 · NACHTRAG TERRAIN (08.12.2026), projekte:nachtrag_terrain_1208 (AUS : rien) */ import { zahlDe, projektIstRand, projektIstGemerkt } from "../logic.js"; import { lnIst, lnIstListe, lnStandLesenSicher } from "../useLnStand.js"; import { lnStandMassgeblichAn } from "../lnStandMassgeblich.js";   /* projekte:ln_stand_massgeblich_1211 */ import { sollMaterialAusText, sollMaterialText, schreibGeste } from "../eingabe.js"; import { projektForecast, nachtragNaechste, NACHTRAG_ZAHLUNG_SCHALTER } from "../nachtrag.js"; import NachtragZahlung from "./NachtragZahlung.jsx"; import NachtragNachweis from "./NachtragNachweis.jsx";   /* PN-07, PN-08 */ import { schalterAn } from "../../../data/backendFlag.js"; import { P15_SCHALTER } from "../nachtrag.js"; import { NACHTRAG_TRACKER_SCHALTER, trackerZielOeffnen } from "../einsatzProjekt.js"; /* T51-W1 */   // audit 11.11 ; revue 11.11 (P-15) : l'interrupteur
 // §9.3 : le chemin des statuts et la vue d'ensemble vivent ici — une seule
@@ -34,7 +34,7 @@ import { frage } from "../../../lib/frage.js";
 import DatumFeld from "../../../components/DatumFeld.jsx"; import TarifFeld from "../../../components/TarifFeld.jsx"; import { kommaText } from "../../../lib/tarifZahl.js"; // EXT-08 : même ligne, les citations par numéro tiennent
 import { nachtragEinreichen as befehlNachtragEinreichen } from "../../../lib/befehle.metier.js";   // T51 W3 · E4 : l'alias ; statusSetzen (l.360) en tire `nachtragEinreichen`, et l'appel de la l.407 reste mot pour mot
 import MachbarkeitPanel from "./MachbarkeitPanel.jsx"; import LvLosePanel from "./LvLosePanel.jsx"; import TrackerRegister from "./TrackerRegister.jsx"; import TrackerLosWahl from "./TrackerLosWahl.jsx"; import TrackerMengeGenehmigt from "./TrackerMengeGenehmigt.jsx"; import { losPflicht, mengenFuerEntscheid, mengenGenehmigtAnwenden, betragGenehmigtVorschau } from "../trackerStatus.js";   /* T51 W3 (la clé NACHTRAG_TRACKER_SCHALTER : l.25, celle de W1) */ import { istAdmin } from "../../../lib/roles.js"; import { NACHTRAG_MODELL_SCHALTER, modellProjekt } from "../nachtragModell.js"; import { sollLvGruppenAn, sollLvGruppen, sollGesamtLv } from "../sollLvGruppen1212.js"; import SollLvMatrix from "./SollLvMatrix.jsx";   /* 12.12 · projekte:soll_lv_gruppen_1212 */   /* M11 (03.12) : NACHTRAG-MODELL-1203 */ import LinienIcon from "../../gemeinsam/LinienIcon.jsx";   /* M11 04.12 PROJEKT-FORMAT-1204 : icônes du design system */ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   /* 04.12 (M11) : le tri et le filtre de la liste — Wortlaut 459, pas de liste native */
-import { fokusMerken, feldGeaendert, nurGeaendert, zahlWort as zw } from "../feldWert.js"; /* m1/ba-04 (11.11) : revue F2/F5 — on n'écrit que ce que l'on a tapé */ import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */    /* M9 (03.12) OF-1 Offenbach : le réglage LN du projet, sous ln:projekt_buero_1203 (AUS = rien) */ import ProjektLnModus from "./ProjektLnModus.jsx"; import { lnProjektBueroAn } from "../../ln/projektBuero.js" /* istAdmin : importé l.36 (train M3 04.12) */; import { PROJEKT_DETAIL_CSS, PjLinie, PjMehr } from "../projektDetailStil.js";   /* M12 hotfix 04.12 */
+import { fokusMerken, feldGeaendert, nurGeaendert, zahlWort as zw } from "../feldWert.js"; /* m1/ba-04 (11.11) : revue F2/F5 — on n'écrit que ce que l'on a tapé */ import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */    /* M9 (03.12) OF-1 Offenbach : le réglage LN du projet, sous ln:projekt_buero_1203 (AUS = rien) */ import ProjektLnModus from "./ProjektLnModus.jsx"; import { lnProjektBueroAn } from "../../ln/projektBuero.js" /* istAdmin : importé l.36 (train M3 04.12) */; import { PROJEKT_DETAIL_CSS, PjLinie, PjMehr } from "../projektDetailStil.js";   /* M12 hotfix 04.12 */ import { bautagebuchFuerKandidaten } from "../behinderungKandidaten.js";   /* N3 6.T7 (13.12) : Behinderung → Nachtrag-Kandidat, clé n3:q2_reste_1213 */
 const CODES = FUNKTIONEN.map(fnCode);
 // 04.09.2026 — la MÊME couleur dit le même degré partout sur cet écran :
 // le liseré de la carte (.kf-item), le jeton d'état (.kf-chip) et la jauge
@@ -164,7 +164,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
   const q = useQuery({ queryKey: PROJEKTE_QK, queryFn: async () => ({
     projekte: await projekteRepository.liste(),
     nachtraege: await projekteRepository.nachtraege(),
-    kataloge: await projekteRepository.kataloge(), ...(lnStandMassgeblichAn() ? { lnStand: await lnStandLesenSicher() } : {}),   /* projekte:ln_stand_massgeblich_1211 (AUS : l'objet d'hier) */
+    kataloge: await projekteRepository.kataloge(), ...(lnStandMassgeblichAn() ? { lnStand: await lnStandLesenSicher() } : {}), ...(behinderungNachtragAn() ? { bautagebuch: await bautagebuchFuerKandidaten() } : {}),   /* N3 6.T7 · n3:q2_reste_1213 (AUS : rien lu) */   /* projekte:ln_stand_massgeblich_1211 (AUS : l'objet d'hier) */
   }) }); const prem = premiumAn();   /* M3 HOTFIX 08.12 (premium) : AUCUN hook neuf ici (les bancs « flach » indexent les useState de cet écran) ; la lecture LV vit dans PjpListe / PjpDetailKacheln */
   const projekte = useMemo(() => (q.data && q.data.projekte) || [], [q.data]);
   const nachtraege = useMemo(() => (q.data && q.data.nachtraege) || [], [q.data]);
@@ -212,8 +212,8 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
     return v.length ? v.reduce((s, x) => s + (+x || 0), 0) : null;
   }, [projekt]);
   const sollLv = useMemo(() => projekt && sollLvGruppenAn() ? sollLvGruppen(projekt, { codes: FUNKTIONEN.map(fnCode) }) : null, [projekt]); /* 12.12 · projekte:soll_lv_gruppen_1212 (AUS : null) */ const kandidaten = useMemo(() => projekt && !modell
-    ? nachtragKandidaten({ projekt, ist, katalogKunde: katalog, vorhandene: nachtraege }) : [],
-    [projekt, ist, katalog, nachtraege, modell]);
+    ? nachtragKandidaten({ projekt, ist, katalogKunde: katalog, vorhandene: nachtraege, ...(q.data && q.data.bautagebuch ? { bautagebuch: q.data.bautagebuch } : {}) }) : [],   /* N3 6.T7 : AUS → q.data sans bautagebuch, l'appel d'hier */
+    [projekt, ist, katalog, nachtraege, modell, q.data]);
   // n°116 : le budget se PILOTE, il ne se facture pas. L'alerte vit à côté de
   // la barre — là où on lit déjà le budget — et non dans une liste dont chaque
   // ligne porte un bouton « Als Nachtrag erfassen ».
