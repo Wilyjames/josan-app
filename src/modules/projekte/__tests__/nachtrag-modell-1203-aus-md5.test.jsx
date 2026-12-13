@@ -67,7 +67,7 @@ const BASE = {
   "lv t=true f=false lv": "5063c8cbd2a52b2fde399502d4c8ee80",
   "lv t=true f=false los:los_010": "7e3829f884850f0be0baad375f303e85",
   "lv t=true f=false los:los_013": "3af81f890f8e6753f301daae45a06416",
-  "lv t=true f=false antrag": "4074b7e8f24db003ea53fc0dad7ebc80",
+  "lv t=true f=false antrag": "7b13381c6eb3f8fb936b1cc7c1af71df",
   "register t=true f=false": "47cc2e8636541e13b28e2c21d595a196",
   "lv t=true f=true cockpit": "2a9595b5fec7ea52e6f5ac7d537b563a",
   "lv t=true f=true alarm": "b4898b2bbeabd85c8d97e9defab5998c",
@@ -76,9 +76,12 @@ const BASE = {
   "lv t=true f=true lv": "5063c8cbd2a52b2fde399502d4c8ee80",
   "lv t=true f=true los:los_010": "7e3829f884850f0be0baad375f303e85",
   "lv t=true f=true los:los_013": "3af81f890f8e6753f301daae45a06416",
-  "lv t=true f=true antrag": "4074b7e8f24db003ea53fc0dad7ebc80",
+  "lv t=true f=true antrag": "7b13381c6eb3f8fb936b1cc7c1af71df",
   "register t=true f=true": "47cc2e8636541e13b28e2c21d595a196",
 };
+// 13.12.2026 (t7, décision Z1) · Q10 a11y c7a85cb55b : le bouton ✕ du NT-Antrag (TrackerAntrag.jsx:80, data-testid « nt-antrag-zu »)
+// reçoit aria-label="Schließen" — un attribut, rien d'autre (diff de rendu vérifié contre la prod 26c651ae57) ; les 2 empreintes
+// « antrag » sous Tracker ALLUMÉ regelées par M11_MD5_AUSGABE (lv t=true f=false ; lv t=true f=true). Tracker éteint : à l'octet.
 // Horloge figée au jour où BASE fut gelé (03.12.2026) : le rendu « antrag » porte la date du jour — sans elle, le banc
 // rougit chaque nouveau jour sans qu'aucun octet de code ne change (constaté le 04.12 : prod @e379d421f4 et branche identiques 36/36).
 beforeEach(() => { queryClient.clear(); vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-12-03T12:00:00+01:00")); });
