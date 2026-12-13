@@ -23,6 +23,20 @@ Ce plan fait foi pour toutes les sessions et tous les agents de Z1. On le suit d
    7. « PROD = sha » écrit au bus.
 5. **Règles de la propriétaire** : paie intouchable, clés interdites jamais allumées, lignes eig intouchables, jamais de DELETE en prod, aucun nom ni secret dans le dépôt.
 
+## 0bis. Ce que « rouge » veut dire
+
+Est rouge **tout ce qui ne marche pas dans l'application**, pas seulement un banc qui échoue :
+- un écran manquant, vide à tort, cassé, qui déborde, en anglais ou avec un message technique ;
+- une fonction, un bouton ou une cloche qui ne fait pas ce qu'il dit ;
+- un circuit métier qui se coupe ;
+- une erreur client ou serveur en prod (`client_fehler`, cron, fonctions) ;
+- une ligne du concept affichée sans être codée ;
+- et aussi un banc qui échoue.
+
+Les lots N1 à N5 et C cherchent ces rouges en exécutant l'application. Le lot R ne couvre que les bancs.
+
+À chaque synchro, Z1 relève aussi l'état de la prod en direct (lot L) : erreurs client du jour, échecs des tâches planifiées, fumée de josan-cockpit.de. Tout rouge trouvé va au lot concerné.
+
 ## 1. Lot R : plus aucun rouge dans la suite de tests
 
 - **Ce qu'il faut couvrir** : les 10 264 fichiers de bancs.
@@ -92,3 +106,27 @@ Après chaque pose : clé allumée, contrôle de paie, statut au bus.
 - Contre-audit des 397 lignes du concept, chacune prouvée.
 - Suite entière verte dans les deux fuseaux.
 - Tableau final pour la propriétaire : ce qui est en prod, la clé allumée, ce qu'on voit, ce qui a été vérifié, ce qui reste.
+
+## 7. File d'attente : la tâche suivante de chaque session qui finit
+
+Z1 fait une synchro toutes les 20 minutes. À chaque synchro, Z1 :
+- contrôle le travail rendu (branche, rapport, échantillon de bancs relancés, règles) ;
+- fusionne ce qui est vert ;
+- donne à chaque session libre la première tâche de la file qui n'est pas encore prise.
+
+Aucune session ne reste sans travail.
+
+| # | tâche | preuve |
+|---|---|---|
+| Q1 | contre-audit du concept, ch. 1 à 4 : chaque ligne, avec un banc exécuté ou une capture, et les manques corrigés | tableau ligne → preuve |
+| Q2 | contre-audit du concept, ch. 5 et 6 (capacités, gestes, Zwilling dans chaque module) | idem |
+| Q3 | contre-audit du concept, ch. 7 et 8 (organes, raccordements, Josan) | idem |
+| Q4 | contre-audit du concept, ch. 9 à 11 et ch. 11 profil par profil (15 profils plus MA) | idem |
+| Q5 | contre-audit du concept, ch. 12 à 14 (Soll, propagation, Fristen) | idem |
+| Q6 | contre-audit du concept, ch. 15 à 17 et annexe (Leitstand, Regler, autonomie) | idem |
+| Q7 | sécurité exécutée : RLS et droits de chaque table et de chaque RPC, profil par profil, sur PGlite | bancs |
+| Q8 | Mitarbeiter-App de bout en bout (Heute, Schichten, Stunden, Urlaub, Chat, Dokumente), dans un navigateur, à 390 px | captures et bancs |
+| Q9 | tous les textes visibles : allemand, aucun message technique brut, aucun « undefined » ni « NaN » ; tailles de police hors échelle (47 cas) | bancs |
+| Q10 | mode sombre et accessibilité (contraste, focus, aria) sur tous les écrans | captures et bancs |
+| Q11 | performance : build Vite, taille des morceaux, temps de rendu des grandes vues, lectures lentes | mesures avant et après |
+| Q12 | repasser toute la suite sur la tête de fusion la plus récente (après les fusions), tranche par tranche | compteurs |
