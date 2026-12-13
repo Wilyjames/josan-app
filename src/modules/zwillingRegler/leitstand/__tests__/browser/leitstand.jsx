@@ -20,7 +20,8 @@ import { ReglerPanel } from "../../../etape7/ReglerSeite.jsx";
 const q = new URLSearchParams(location.search);
 setDemo(true);
 if (q.get("dark") === "1") document.documentElement.dataset.theme = "dark";
-const karte = { "zwilling:leitstand_voll_1213": "an", "zwilling:fristen_wirken_1213": "an", "zwilling:regler_1213": "an", "zwilling:stundenkette_1213": "an", ...(q.get("premium") === "1" ? { "zwilling:leitstand_premium_1213": "an" } : {}), ...(q.get("prem") === "1" ? { "zwilling:premium_ueberall_1213": "an" } : {}), ...(q.get("q6") === "1" ? { "zwilling:q6_konzept_1213": "an", "zwilling:regler_premium_1213": "an" } : {}) };
+const Q5T7 = q.get("q5t7") === "1";   // t7 · Q5 (13.12) : ?q5t7=1 — zwilling:q5_t7_1213 allumée et douze semaines d'historique de plus (carte Monat · Soll-Kaskade · Monatsschleife)
+const karte = { ...(Q5T7 ? { "zwilling:q5_t7_1213": "an" } : {}), "zwilling:leitstand_voll_1213": "an", "zwilling:fristen_wirken_1213": "an", "zwilling:regler_1213": "an", "zwilling:stundenkette_1213": "an", ...(q.get("premium") === "1" ? { "zwilling:leitstand_premium_1213": "an" } : {}), ...(q.get("prem") === "1" ? { "zwilling:premium_ueberall_1213": "an" } : {}), ...(q.get("q6") === "1" ? { "zwilling:q6_konzept_1213": "an", "zwilling:regler_premium_1213": "an" } : {}) };
 schalterLeserSetzen(() => karte); _readFromFuerBank(karte);
 const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
@@ -43,6 +44,8 @@ const PROJEKT = { id: "p-nord", titel: "Projekt Nord (erfunden)", baustellen: ["
   lose: [{ id: "l1", positionen: [{ nr: "01.01.0010", einheit: "h", kurztext: "[h] Einsatz Sicherungsaufsicht", mengeLV: 1700 }, { nr: "01.02.0010", einheit: "h", kurztext: "[h] Einsatz Sicherungspersonal", mengeLV: 2000 }],
     abrufe: [{ datum: "2026-12-04", mengen: { "01.01.0010": 30, "01.02.0010": 60 } }, { datum: "2026-12-09", mengen: { "01.01.0010": 18, "01.02.0010": 30 } }] }] };
 const HIST = []; for (let w = 0; w < 6; w++) { const d = new Date(Date.UTC(2026, 9, 26 + w * 7)).toISOString().slice(0, 10); HIST.push({ montag: d, glied: 1, stunden: 300 }, { montag: d, glied: 2, stunden: 296 }, { montag: d, glied: 3, stunden: 290 - w }, { montag: d, glied: 4, stunden: 282 }, { montag: d, glied: 5, stunden: 240 }, { montag: d, glied: 6, stunden: 230 }); }
+if (Q5T7) for (let w = 12; w >= 1; w--) { const d = new Date(Date.UTC(2026, 9, 26 - w * 7)).toISOString().slice(0, 10); const b = 280 + (w % 3) * 10; HIST.unshift({ montag: d, glied: 1, stunden: b }, { montag: d, glied: 2, stunden: b - 4 }, { montag: d, glied: 3, stunden: b - 12 - (w % 4) }, { montag: d, glied: 4, stunden: b - 20 }, { montag: d, glied: 5, stunden: Math.round(b * (0.74 + (w % 5) * 0.01)) }, { montag: d, glied: 6, stunden: Math.round(b * 0.72) }); }
+if (Q5T7) HIST.sort((a, b) => (a.montag < b.montag ? -1 : a.montag > b.montag ? 1 : a.glied - b.glied));
 const FRISTEN = [{ art: "objektiv", element: "entscheidung_2t", portee: "firma", portee_ref: "", wert: 3, einheit: "werktage", herkunft: "leitung" }, { art: "vorwarnung", element: "abfahrt", portee: "firma", portee_ref: "", wert: 96, einheit: "stunden", herkunft: "leitung" }];
 const DATEN = { weeks: [VOR, DIESE, NAECHSTE], lnState: LN, istState: IST, projekte: [PROJEKT], soll: { soll: [{ ziel: "glied:5", wert: 0.9, einheit: "anteil", art: "ersetzt" }], darf_regeln: true }, historie: { zeilen: HIST }, fristen: FRISTEN,
   quellen: { vorschuss: [{ id: "v1", typ: "vorschuss", status: "offen", createdAt: "2026-12-08T09:00:00Z" }, { id: "v2", typ: "vorschuss", status: "offen", createdAt: "2026-12-10T09:00:00Z" }] }, stand: new Date(Date.now() - 12 * 60000).toISOString() };
