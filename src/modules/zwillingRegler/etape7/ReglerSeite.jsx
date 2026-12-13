@@ -14,7 +14,7 @@
 //  Aucun <select>, aucun champ date ; les refus en allemand simple (REFUS), jamais le message brut.
 // ============================================================
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { createPortal } from "react-dom";
+import { createPortal } from "react-dom";   // LE PORTAIL (n°301) : le panneau plein écran du Regler va au corps, après un clic — sur place, un parent à container-type/backdrop-filter recadrerait le voile.
 import { tt } from "../../../i18n.js";
 import { BUERO_PROFILE } from "../stand.js";
 import { profilName } from "../components/VerteilungRegler.jsx";
