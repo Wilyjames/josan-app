@@ -536,3 +536,35 @@ HF3 6407xx (`zwilling_szenario_uebernehmen`) et N1 696000/696100 ne sont pas enc
 - **t2 20261213730200** (@eb62a91b12) : identique à 628000 hors commentaires (migration et inverse). **Conforme.** Son banc doit toujours écrire comme chefin à la fusion ; transmis à t2.
 - **HF1 20261213730500** (@3b75a51151) : `search_path = public, pg_temp` toujours là (ligne 38). Transmis à HF1 directement ; j'attends son sha.
 - **Arbre fusionné** (toutes les branches + 730300 + 730700) : q7c 16/18 en UTC et en Berlin. Les 2 rouges restants sont attendus : `zwilling_echtzeit_melden` (search_path, HF1) et `netz_verteilung_an` (clé T16, N1 696150 pas encore poussée).
+
+## Q7n — N1 696150 / 696200 / 696300 (+ inverse 670100), F5b 730800, garde N3 ①, lignes client t2 61 et N3 24
+
+Méthode : chaque fonction redéfinie est comparée par script à sa **dernière** définition antérieure dans l'arbre fusionné, puis q7c (et Q7l) tourne sur l'arbre fusionné.
+
+- **N1 20261213696150** (@206b83a428) :
+  - `netz_verteilung_an()` = corps de 200500 **à l'octet**, clé `netz:verteilung_1204`.
+  - La clé de la règle unique passe sous `netz_eine_verteilung_an()`, neuve : search_path vide, service_role seulement.
+  - `netz_motor_traeger` : une seule ligne change (l'appel de garde).
+  - Q7l `netz_verteilung_an` repasse au vert. **Conforme.**
+- **N1 20261213696200** (A6) :
+  - `netz_motor_empfaenger` = 001100 plus le seul bloc A6, sous `netz:eskalation_katalog_1213`, et l'échelle d'hier si personne.
+  - `smart_relais_meine_profile` = 432290 plus le seul bloc A6 ; mêmes droits qu'en 432290 (aucun pour authenticated, comme hier).
+  - `netz_verteilung_konten` et `netz_eskalation_katalog_an` : neuves, service_role seulement, search_path vide. **Conforme.**
+- **N1 20261213696300** :
+  - `eigene_meldungs_kanaele` = 670100 plus la garde S-KOMM-10 rendue (compte désactivé et `komm:konto_inaktiv_zu` → aucun canal), et search_path vidé (déjà fait par ma 720000 sur l'arbre fusionné ; les deux concordent).
+  - L'inverse de 670100 rend le corps de 423130 (garde comprise), décision Z1 : un inverse ne pose jamais un corps plus ancien que le précédent. Aucun effacement. **Conforme.**
+  - Note de fusion : N1 modifie sur sa branche le fichier d'inverse de HF2 (`rollback/20261213670100_…`). À garder tel quel à la fusion.
+- **Bancs N1** à @206b83a428 avec mes migrations : n1-reseau-1213 (24 fichiers) 111/111 en UTC et en Berlin.
+  - Le seul rouge est `vertretung-pglite` : sa liste ne connaît pas encore mes 9 fichiers 650000–720400 (l'écart affiché est exactement ces 9 noms). La fusion unit les listes.
+- **F5b 20261213730800** (@a0e4da709f) : `team_unterweisung_offen_buero()`.
+  - SECURITY DEFINER, search_path vide, garde `auth.uid()` plus `hat_recht('schreiben.plan')` (master, chefin, einsatzleiter), sinon 42501.
+  - Rend seulement `mitarbeiter_id` et un nombre de confirmations ouvertes : aucun texte, nom de groupe ni confirmation individuelle. Ni paie ni santé.
+  - Inverse : drop de la seule fonction neuve. **Conforme.**
+  - 710000 @09a4071913 est la version déjà auditée (Q7e) : la garde reçoit search_path vide par 720300 ; `app_state_zwilling_vorhersage_wochen` n'est pas SECURITY DEFINER.
+- **N3, garde transversale ①** (@b4fc1b66c6, banc de HF2) :
+  - L'exception `DROLE_GLEICH_ERLAUBT` ne couvre que 4 noms. Dans chacun des 4 corps (660000, 660700, 660900, 661000), la **seule** comparaison `.drole =/in` est la garde de l'appelant (`p.id = auth.uid()`, ou `ich := auth.uid()` puis `p.id = ich`). Les autres `p.drole` sont des lectures.
+  - Le témoin casse si une comparaison perd son `id = appelant`. **Étroite.**
+  - Durcissement possible (non bloquant) : le témoin cherche `id = appelant` dans les 300 caractères avant, ce qui laisserait passer un alias réutilisé dans une sous-requête voisine. Mieux : exiger qu'aucun `select`/`from` ne les sépare.
+- **t2 ligne 61** (1c8ec15506…f5ab03cf2d) et **N3 ligne 24** (65c1f92c42) : client seul, aucun fichier `supabase/`, aucun appel serveur ni stockage ajouté. Rien côté sécurité.
+- **Banc** : `ZWEIGE` couvre aussi 74xxxx (HF2 740100 annoncée) — 739e44c790.
+- **Arbre fusionné** (toutes les branches + 730300, 730700, 730800, N1 @206b83a428) : q7c 17/18. Seul rouge restant, attendu : `zwilling_echtzeit_melden` (HF1 730500, search_path encore `public, pg_temp`).
