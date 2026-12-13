@@ -8,11 +8,13 @@
 --     zwilling_soll_verlauf (Soll de la chaîne) — dans l'ordre du temps. Leitung seulement (Geschäftsführung, Administrator).
 --   · zwilling_regler_titulare (M4.7 « nombre de comptes au lieu du titulaire ») : pour chaque profil du bureau, QUI le tient
 --     (nom du compte actif) et s'il est absent aujourd'hui. Leitung seulement.
---   · zwilling_ereignis_profile remplacée par un SUR-ENSEMBLE (concept A ch. 2 « Sperrpause et panne non suivies ») : les huit
---     événements d'hier, à l'identique ; « sperrpause » et « panne » ne sont connus QUE clé allumée (éteinte : null →
---     « Unbekanntes Ereignis », comme hier). Volatilité stable (lit la clé) au lieu d'immutable.
+--   · zwilling_ereignis_profile et zwilling_ereignis_titel remplacées par un SUR-ENSEMBLE des corps de 20261213110500
+--     (concept A ch. 2 « Sperrpause et panne non suivies ») : tout ce qui existait, à l'identique (catalogue de fix3,
+--     listes de fix1, ausfall) ; « sperrpause » et « panne » ne sont connus QUE clé allumée (éteinte : null →
+--     « Unbekanntes Ereignis », comme hier).
 -- AUS : 55000 sur les deux lectures ; les deux événements neufs inconnus — l'app d'hier.
--- Dépend de 20261213030000 (profils du bureau), 20261213050000 (événements), 20261213060000 (Soll), 20261213090000 (Regler).
+-- Dépend de 20261213030000 (profils du bureau), 20261213050000 (événements), 20261213060000 (Soll), 20261213090000 (Regler),
+-- 20261213110000 / 20261213110500 (catalogue partout, Ausfall : les corps repris en ③).
 -- =============================================================================
 
 create or replace function public.zwilling_concept_reste_an()
@@ -76,21 +78,60 @@ $$;
 revoke all on function public.zwilling_regler_titulare() from public, anon;
 grant execute on function public.zwilling_regler_titulare() to authenticated, service_role;
 
--- ③ les perturbations : Sperrpause (une Sperrpause tombe ou glisse) et Panne (un véhicule tombe en panne)
+-- ③ les perturbations : Sperrpause (une Sperrpause tombe ou glisse) et Panne (un véhicule tombe en panne).
+--   Corps posés par 20261213110500_zwilling_ausfall (fix3 + fix1) repris MOT POUR MOT ; seules les deux lignes neuves s'ajoutent
+--   (profils : seulement clé allumée ; titre fixe : jamais un texte venu du poste). zwilling_ereignis_melden n'est pas touchée.
 create or replace function public.zwilling_ereignis_profile(p_art text)
-returns text[] language sql stable security definer set search_path = '' as $$
-  select case p_art
-    when 'krankmeldung'      then array['einsatzleiter', 'lohn', 'fahrgemeinschaft', 'unterkunft', 'lnb']
+returns text[] language plpgsql stable security definer set search_path = '' as $$
+declare
+  v_alt text[];
+  v_kat text[];
+begin
+  v_alt := case p_art
+    when 'krankmeldung'      then array['einsatzleiter', 'lohn', 'fahrgemeinschaft', 'unterkunft']
     when 'planaenderung'     then array['unterkunft', 'material', 'fahrgemeinschaft', 'fuhrpark', 'projektmanager']
     when 'neuer_auftrag'     then array['projektmanager', 'einsatzleiter', 'material', 'unterkunft']
     when 'baustellenende'    then array['material', 'unterkunft', 'lnb', 'projektmanager']
     when 'aufnahme'          then array['verwaltung', 'material', 'qm', 'lohn']
     when 'nachweis_ablauf'   then array['verwaltung', 'fuhrpark', 'einsatzleiter']
-    when 'ln_abgelehnt'      then array['lnb', 'qm', 'projektmanager']
+    when 'ln_abgelehnt'      then array['lnb', 'qm', 'projektmanager', 'sakra']
     when 'arbeitsunfall'     then array['chefin', 'fuhrpark', 'verwaltung', 'einsatzleiter', 'qm']
+    when 'ausfall'           then array['chefin', 'einsatzleiter']
     when 'sperrpause'        then case when public.zwilling_concept_reste_an() then array['einsatzleiter', 'projektmanager', 'fahrgemeinschaft', 'unterkunft', 'lnb'] end
     when 'panne'             then case when public.zwilling_concept_reste_an() then array['fuhrpark', 'einsatzleiter', 'fahrgemeinschaft'] end
   end::text[];
+  if v_alt is null or p_art in ('krankmeldung', 'arbeitsunfall', 'ausfall') or not public.zwilling_ueberall_an() then
+    return v_alt;
+  end if;
+  select array(select x from unnest(public.zwilling_zeile_profile(k.profile)) x where x = any (public.zwilling_buero_profile()))
+    into v_kat
+    from public.zwilling_anker a join public.zwilling_katalog k on k.id = a.katalog_id
+   where a.art = 'ereignis' and a.element = p_art and a.sicher;
+  if v_kat is null or cardinality(v_kat) = 0 then return v_alt; end if;
+  if coalesce((select c.value ->> 'zwilling:alt_rueckbau_1213' from public.app_config c where c.key = 'read_from'), '') = 'an' then
+    return v_kat;
+  end if;
+  return array(select u.b from unnest(public.zwilling_buero_profile()) with ordinality u(b, o)
+                where u.b = any (v_alt) or u.b = any (v_kat) order by u.o);
+end;
 $$;
 revoke all on function public.zwilling_ereignis_profile(text) from public, anon, authenticated;
 grant execute on function public.zwilling_ereignis_profile(text) to service_role;
+
+create or replace function public.zwilling_ereignis_titel(p_art text, p_frist date)
+returns text language sql immutable security definer set search_path = '' as $$
+  select case p_art
+    when 'planaenderung'   then 'Planänderung' || case when p_frist is not null then ' · KW ' || to_char(p_frist, 'IW') else '' end
+                                || ' — Unterkunft, Material, Fahrt und Fahrzeug prüfen'
+    when 'neuer_auftrag'   then 'Neuer Auftrag — Baustelle vorbereiten'
+    when 'baustellenende'  then 'Baustellenende — Abschluss vorbereiten'
+    when 'aufnahme'        then 'Aufnahme — Einstieg vorbereiten'
+    when 'nachweis_ablauf' then 'Nachweis läuft ab — Erneuerung vorbereiten'
+    when 'ln_abgelehnt'    then 'LN abgelehnt — Rücklauf prüfen'
+    when 'ausfall'         then 'Schicht ohne Besetzung' || case when p_frist is not null then ' · ' || to_char(p_frist, 'DD.MM.YYYY') else '' end
+    when 'sperrpause'      then 'Sperrpause entfällt — Einsatz, Fahrt und Unterkunft prüfen'
+    when 'panne'           then 'Panne am Fahrzeug — Ersatz und Fahrt prüfen'
+  end;
+$$;
+revoke all on function public.zwilling_ereignis_titel(text, date) from public, anon, authenticated;
+grant execute on function public.zwilling_ereignis_titel(text, date) to service_role;
