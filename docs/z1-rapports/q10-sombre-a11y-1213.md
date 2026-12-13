@@ -43,7 +43,7 @@ Captures avant/après (relues) : `docs/z1-rapports/captures-q10-sombre-1213/` �
 | clair 2560 | **72 → 0** | 12 → 12 (App.jsx) | 27 → 27 | 46 → 46 |
 | sombre 2560 | **6 → 1** (squelette « Wird geladen … », texte masqué voulu) | 12 → 12 | 27 → 27 | 46 → 46 |
 | sombre 1440 | **6 → 1** (idem) | 12 → 12 | 27 → 27 | 46 → 46 |
-| MA, 8 onglets, clair et sombre | 3 → 2 (décisions d'image, ci-dessous) | 0 | 0 | 0 |
+| MA, 8 onglets, clair et sombre | 3 → 2 (« Vollbild » corrigé ; restent « 4 überfällig », décision d'image, et « Disposition » 4,17 estimé sur un dégradé, non confirmé à l'œil) | 0 | 0 | 0 |
 
 Les 17 boutons nommés dans les modules (§ 2) n'apparaissaient pas dans le compte d'axe de la recette (listes vides
 ou dialogues fermés en démo) : ils sont tenus par le cliquet du banc (§ 3).
@@ -81,14 +81,28 @@ ou dialogues fermés en démo) : ils sont tenus par le cliquet du banc (§ 3).
 - Faux positifs écartés : les puces « sélectionnées » claires en sombre (`--tinte` en fond, état inversé voulu,
   ≥ 12:1), le héros vert de la MA (dégradé), les sous-titres `.zentrale-glied-u` / `.mod-bereich-unter` (masqués,
   lecteur d'écran), le focus des champs de recherche (porté par `.fsearch-bar:focus-within`).
-- **MA › Team (clair)** : « 4 überfällig » (#EB003A sur rose, 3,87:1) et les mini-avatars « en ligne » du bureau
-  (blanc, 4,0:1) suivent la décision d'image tracée « Team en clair (A 10:03Z, team.png) : … « überfällig » en rouge
-  vif » (`ma-app.js` 1460-1465, banc `team-thema`). Je ne l'ai pas renversée : à arbitrer par la propriétaire.
+- **MA › Team (clair)** : « 4 überfällig » (#EB003A sur rose, 3,87:1) suit la décision d'image tracée « Team en
+  clair (A 10:03Z, team.png) : … « überfällig » en rouge vif » (`ma-app.js` 1460-1465, coque générée, banc
+  `team-thema`). Je ne l'ai pas renversée : à arbitrer par la propriétaire.
+- **Team (bureau, clair)** : les trois mini-avatars « en ligne » du bandeau (`.km-on-p .av`, blanc, 4,0 à 4,1:1),
+  juste sous le seuil ; l'encre de nuit y ferait moins bien (fond plus sombre que la liste). À reprendre avec la
+  palette d'avatars (`--km-av-*`), pas un jeton de plus.
 - Le focus est visible partout où je l'ai essayé (`:focus-visible` commun, anneau or).
 
 ## 5. Bancs
 
-RESULTATS_BANCS
+Passage final sur la tête de branche, **727 fichiers de bancs** : tous ceux qui citent un fichier touché, les
+**44 bancs design** (`git ls-files | grep -E 'design[^/]*\.test\.'`), les 60 bancs de la coque MA (`ma-app.js`),
+tout `maTeamB1/__tests__` et le banc Q10 :
+
+| Fuseau | Fichiers | Cas |
+|---|---|---|
+| `TZ=UTC` | 723 verts, **2 rouges**, 2 sautés | **7695 verts**, 1 rouge, 38 sautés |
+| `TZ=Europe/Berlin` | 723 verts, **2 rouges**, 2 sautés | **7695 verts**, 1 rouge, 38 sautés |
+
+Pendant le travail, mes premières versions ont fait rougir 32 cas (HTML et texte de fonction épinglés : DatumFeld,
+MsgsView, Stammdaten, DispoChatFaeden ; `style={{}}` interdits dans Kosten ; focus `--fokus` exigé par D5 ;
+coque MA générée) : chaque fois **le code a été corrigé ou retiré, jamais le banc**.
 
 Rouges **préexistants**, identiques sur la base `c3ffc1012b`, hors de mon périmètre :
 `design.schrift-einheitlich` (tailles en px dans `zwillingRegler/**`, écrans du Zwilling refaits par d'autres sessions)
