@@ -363,9 +363,12 @@ describe("Audit A · Chapitre 1 — L'idée", () => {
     expect(fristWirkt("objektiv", "ln_3t", 3, { einheit: "werktage" })).toBe(5);
     expect(fristWirkt("objektiv", "ln_3t", 3, { einheit: "stunden" })).toBe(3);
     // l'onglet Glieder du Regler peint chaque paramètre et son « Frist einstellen »
+    //  (Z1 · HF3 : depuis F2B, l'onglet est GliederVoll de ReglerF2b.jsx ; ReglerVoll.jsx lui passe GLIED_PARAMETER. Même exigence.)
     const src = lies("src/modules/zwillingRegler/leitstand/ReglerVoll.jsx");
-    expect(src).toMatch(/GLIED_PARAMETER\[g\.nr\] \|\| \[\]\)\.map/);
-    expect(src).toMatch(/Frist einstellen/);
-    expect(src).toMatch(/wirkt auf/);
+    expect(src).toMatch(/<GliederVoll \{\.\.\.props\} parameter=\{GLIED_PARAMETER\} \/>/);
+    const f2b = lies("src/modules/zwillingRegler/leitstand/ReglerF2b.jsx");
+    expect(f2b).toMatch(/const params = parameter\[g\.nr\] \|\| \[\];[\s\S]*params\.map\(/);
+    expect(f2b).toMatch(/Frist einstellen/);
+    expect(f2b).toMatch(/wirkt auf/);
   });
 });

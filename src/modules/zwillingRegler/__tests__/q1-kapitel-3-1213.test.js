@@ -141,7 +141,14 @@ describe("Q1 · Audit A · Chapitre 3 — La boucle générale", () => {
     const g7 = wocheMessenVoll(week, { bis: "2026-12-13", projekte: [P] }).jeProjekt["Projekt 7"].glieder[7];
     expect(g7).toMatchObject({ stunden: 6, quelle: "LV-Tracker (Abrufe der LN, nur Mengen)" });   // les pièces (St) ne comptent pas
     const st = profilZieleVoll("statistiker", { gelesen: true, aufgaben: [] }, { heute: W.HEUTE });
-    expect(st.ziele.find((z) => z.id === "wirtschaft")).toMatchObject({ stand: "nicht_messbar" });   // ÉCART : aucune source
+    // Z1 · HF3 (fusion) : depuis F2B (quellenF2b.js), Wirtschaftlichkeit A une source (Baustellen du plan sans projet).
+    // Deux sens distincts, chacun rendu dans son cas : source non lue → « nicht_gemessen » ; source lue → mesuré ;
+    // un objectif SANS source dans l'app (l'AU, données de santé) reste « nicht_messbar ».
+    expect(st.ziele.find((z) => z.id === "wirtschaft")).toMatchObject({ stand: "nicht_gemessen", grund: "Die Quelle ist gerade nicht gelesen." });
+    const stGelesen = profilZieleVoll("statistiker", { gelesen: true, aufgaben: [] }, { heute: W.HEUTE, quellen: { wirtschaft: { projekte: [] } } });
+    expect(stGelesen.ziele.find((z) => z.id === "wirtschaft")).toMatchObject({ stand: "erreicht", faelle: 0 });
+    const lohn = profilZieleVoll("lohn", { gelesen: true, aufgaben: [] }, { heute: W.HEUTE });
+    expect(lohn.ziele.find((z) => z.id === "au_3t")).toMatchObject({ stand: "nicht_messbar", grund: "Gesundheitsdaten werden vom Zwilling nicht gelesen." });
     expect(wahr().glieder[6].status).toBe("ohne_quelle");                                     // Kette der Stunde : « nicht gemessen »
   });
 
@@ -149,7 +156,9 @@ describe("Q1 · Audit A · Chapitre 3 — La boucle générale", () => {
     const pm = profilZieleVoll("projektmanager", { gelesen: true, aufgaben: [] }, { heute: W.HEUTE,
       quellen: { lv_erschoepft: [{ id: "lv:p1:los1:pos1:jetzt-erschoepft:2026-12-10" }] } });
     expect(pm.ziele.find((z) => z.id === "nachtrag_frueh")).toMatchObject({ stand: "abweichung", faelle: 1 });
-    expect(pm.ziele.find((z) => z.id === "ausser_lv").stand).toBe("nicht_messbar");
+    // Z1 · HF3 (fusion) : « außer LV » a une source depuis F2B (heures d'une fonction sans position au LV) — non lue ici :
+    // « nicht_gemessen » (pas encore mesuré), jamais « nicht_messbar » (sans source) ni « erreicht ».
+    expect(pm.ziele.find((z) => z.id === "ausser_lv")).toMatchObject({ stand: "nicht_gemessen", grund: "Die Quelle ist gerade nicht gelesen." });
     // ÉCART : aucune fonction ne lit le maillon 7 pour juger le Soll du maillon 1 ni pour corriger les semaines suivantes
     const src = ["../leitstand/kette.js", "../stundenKette.js", "../kettePremium/wahrheit.js", "../conceptReste/premium.js"]
       .map((f) => fs.readFileSync(path.join(__dirname, f), "utf8")).join("\n");

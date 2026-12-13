@@ -71,11 +71,12 @@ describe("Q6 l.209 ② le contenu d'un maillon", () => {
 
 describe("Q6 l.209 ③ l'onglet d'hier", () => {
   // HF3 (13.12) : depuis la fusion F2B, GliederTab monte GliederVoll (ReglerF2b.jsx) ; la Stellschraube y reçoit les deux
-  // choses sous la clé (emplacement `mehr` de ZpZeile) ; AUS : la ligne F2B telle quelle.
+  // choses sous la clé (emplacement `mehr` de ZpZeile) ; AUS : « wirkt auf » écrit, comme l'onglet d'hier (Z1 · HF3,
+  // q1-kapitel-1 #12 : le portage F2B l'avait perdu).
   it("GliederTab → GliederVoll : effets mesurés et rejeu sous la clé, rien sinon", () => {
     const v = readFileSync(new URL("../leitstand/ReglerVoll.jsx", import.meta.url), "utf8");
     expect(v).toContain("<GliederVoll {...props} parameter={GLIED_PARAMETER} />");
     const s = readFileSync(new URL("../leitstand/ReglerF2b.jsx", import.meta.url), "utf8");
-    expect(s).toContain("mehr={q6An() ? <><WirktAuf w={wirkungGemessen(anteile, g.nr, p)} /><HebelRejeu p={p} /></> : null}");
+    expect(s).toContain("mehr={q6An() ? <><WirktAuf w={wirkungGemessen(anteile, g.nr, p)} /><HebelRejeu p={p} /></> : <small>{tt(\"wirkt auf\")}: {p.wirkt.map((n) => tt(GLIEDER[n - 1].label)).join(\", \")}</small>}");
   });
 });
