@@ -143,3 +143,5 @@ Aucune session ne reste sans travail.
   - L'écran « Was bei dir liegt » passe en ultra premium.
   - Session « Z1 HOTFIX 2 », branche `z1/hotfix-profil-1213`.
 - **Fin d'une session** : quand une session a rendu son travail et que la file n'a plus de tâche pour elle, Z1 l'archive.
+- **HF3 (13.12 08:23)** : « Regler & Simulation ». Les chiffres sont faux (Durchgeführt 0 %, faux Engpass) et l'écran est noyé de cartes d'Ablauf vides. Les 5 onglets passent en ultra premium. Session « Z1 HOTFIX 3 », branche `z1/hotfix-regler-1213`, clé `zwilling:regler_premium_1213`.
+- **D1 (13.12 08:23, lot préventif)** : tous les autres écrans du Zwilling passent en ultra premium avec un langage visuel commun (Lage, Mein Zwilling, bande, tiroir Josan, Verteilung, Vertretung, Bilanz, raccords 3/6/7, MA). Session « Z1 D1 », branche `z1/d1-premium-zwilling-1213`, clé `zwilling:premium_ueberall_1213`.
