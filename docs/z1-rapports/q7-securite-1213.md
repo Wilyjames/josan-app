@@ -712,3 +712,41 @@ Réécritures **voulues** (relues, en exception) :
   - Le fichier de banc de FUSION n'a encore ni l'une ni l'autre : à unir à la fusion.
 - **Arbre fusionné** avec 28b545d0c4 : q7c, q7t et t38r16 **25/25 en UTC et en Berlin**. **Conforme.**
 - **HF3 8f652f8c49** : aucun fichier `supabase/`, aucun appel serveur ni stockage ajouté. Les assertions retirées visent le rejeu local supprimé (décision Z1). Rien côté sécurité.
+
+## Q7w-2 — 720500 : search_path vide pour le reste du 13.12 ; exception DROLES_ERLAUBT de N1 ; HF2 740200
+
+- **Balayage de toute la journée** (254 fonctions touchées par une migration du 13.12, plus seulement les branches de q7c) : 11 fonctions SECURITY DEFINER restaient en `public, pg_temp`.
+  - Elles viennent des lots du matin : 110700, 200500, 210000, 500100–500400 et 600200.
+  - Aucune n'est reposée après 720500 dans l'arbre fusionné.
+  - Aucune ne nomme une table ou une fonction de `public` sans la qualifier : le réglage vide ne change pas leur résolution.
+  - `dokument_sperrregel()` est exécutable par authenticated sans garde visible, mais ne rend qu'une valeur de réglage. Pas d'écart.
+- **20261213720500_q7w_search_path_rest** : `alter function … set search_path = ''` sur ces 11 fonctions, chacune seulement si elle existe (`to_regprocedure`). Corps, droits et tables ne sont pas touchés.
+  - Inverse : rend `public, pg_temp`. Il n'efface rien.
+  - Banc `q7w-search-path-rest-pglite` :
+    - ① réglage vide sur chaque fonction présente ;
+    - ② aucune fonction SECURITY DEFINER touchée par une migration du 13.12 ne garde un search_path non vide ;
+    - ③ l'inverse rend `public, pg_temp` sans changer ni corps ni droits, puis la migration est réappliquée.
+  - Les 49 bancs PGlite qui exercent ces fonctions, plus vertretung (registre complété) et tout le dossier q7, ont été joués avec 720500 en UTC et en Berlin (résultat ci-dessous).
+- **Angle mort de q7t** : le banc compare les reposes **entre** migrations du 13.12. La première modification du jour d'une fonction n'est pas comparée à son histoire d'avant le 13.12.
+  - J'ai fait ce contrôle à part, sur le texte du dernier fichier d'avant le 13.12 : 18 signalements, tous des réécritures voulues. Exemple : `app_state_datei_waisen_berechnen` (500300) bâtit sur perf_timeouts, similarité 0,852.
+  - Aucune base périmée.
+- **Exception `DROLES_ERLAUBT` de N1 (b369d13b2b, `smart_relais_meine_profile`, 696200)** : **étroite et justifiée.**
+  - Clé coupée, la branche est égale à 432290 octet pour octet (432810 ne fait qu'appeler la fonction).
+  - Elle ne lit que la ligne de l'appelant (`p.id = auth.uid()`). Rien n'est distribué de nouveau.
+  - Retirer cette lecture clé coupée casserait le comportement d'hier. Recommandation : garder l'exception.
+- **HF2 740200 (97b47be4f7, `zwilling_q1_soll_garde`)** : le fond est conforme, mais il y a **un droit trop large**.
+  - `zwilling_soll_setzen` part du dernier corps (060000, seule définition à cette signature). La seule différence est le bloc sous `zwilling_q1_konzept_an()`.
+  - L'inverse est égal à 060000 au caractère près ; search_path vide ; garde en tête ; pas de table neuve.
+  - Banc de HF2 vert avec mes migrations, en UTC et en Berlin.
+  - **À corriger par HF2** (fichier 74xxxx, hors de ma plage) : `zwilling_q1_konzept_an()` est accordée à authenticated. q7c est rouge : ① « authenticated sans garde visible », ② « ma1/ma2/leer : ok ».
+    - La convention du jour (26 migrations, par exemple `zwilling_verteilung_an`) est `revoke … from public, anon, authenticated ; grant … to service_role`.
+    - Demande envoyée à HF2 ; je repasserai q7c sur son sha.
+- **Résultat des bancs avec 720500** (49 bancs + vertretung + dossier q7 ; 59 fichiers, 511 tests) :
+  - **Deux épingles du réglage « public, pg_temp » relues** : elles lisent le catalogue **après le rejeu de toutes les migrations**, et 720500 y est désormais.
+    - `perf-timeouts` ⓪ : `app_state_datei_waisen_berechnen` attend désormais `search_path=""` ; les deux autres fonctions restent inchangées.
+    - `waechter-tick-schnell` ④ : `dokument_sperrregel` attend le réglage vide **avant** le premier rejeu de 500200.
+    - C'est **plus strict**, pas affaibli : le reste de chaque test (md5, droits, inverse, rejeu) est intact.
+    - `sicherung-schlank` n'est **pas** touché : son épingle lit après un rejeu de 500100 et reste juste.
+  - Après ces deux lectures, tout est vert en UTC et en Berlin, **sauf `w4-reihenfolge-31-32`**, rouge **déjà sans 720500** (vérifié sur HEAD) :
+    - son rejeu partiel joue 600400 sans `client_fehler_zaehler` (42P01) ;
+    - c'est hors de ma plage, signalé à Z1.
