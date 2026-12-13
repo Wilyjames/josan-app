@@ -59,6 +59,23 @@ Mein Regelkreis complet, Bilanz, Kompass). Leitstand : 1090 px en 2560 (l'essent
 Vue Mitarbeiter (`MeinZwillingPlatz.jsx`, `raccord7/MaZwilling.jsx`) : rendue à J2 (HOTFIX 5) le 13.12, plus touchée depuis ;
 J2 décide quoi garder de mes lignes MA.
 
+## Tour 3 (13.12, après les messages de Z1)
+
+- **Bloquant de la pose** (`6eef821b32`) : `premium/stil.js` n'a plus de couleur en dur ; le voile du tiroir prend
+  `var(--schleier)`, son ombre un `color-mix` de `--schleier`. `hotfix-regler-1213` ⑤ et `d1-premium-1213` verts UTC et Berlin.
+- **Règle tronquée lignes 66-68** (corrigée dans `0b96a66112`) et couleurs de la chaîne (`319ea02348`) : la valeur d'un
+  maillon est verte s'il tient, ambre en retrait, rouge seulement en perte, gris pointillé si non mesurée, accent sur son
+  propre maillon. Preuve par couleur calculée (Playwright, onglet Glieder de HF3) et captures `d1-captures/2560/zpkette-*`.
+- **Banc neuf** dans `d1-premium-1213` : ZP_CSS lu de bout en bout (accolades et parenthèses équilibrées, chaque
+  déclaration entière, aucune couleur en dur, plus de « valeur toujours rouge », les trois règles de couleur présentes).
+- **Vorausblick premium + `zwilling:alle_sinne_1213`** (`0a0e44b487`) : enveloppe LV jusqu'à la fin du projet
+  (erschöpft / Alarm / Prognose « geschätzt ») et inhabituel du Wochenplan, à côté des Nachweise sur grand écran ;
+  « nicht gemessen » et « zu wenig Verlauf » dits comme tels. Clé éteinte : rien de plus (banc).
+- **2560×1080 et 1920×1080** (`a2aee9cab6`) : captures clair et sombre de chaque écran Büro dans
+  `d1-captures/2560/ecrans/` ; une ou deux tuiles restent compactes, trois et plus remplissent la largeur.
+  Toutes à 1080 px de haut sauf la colonne Lage de la scène raccord7 (trois cartes empilées, dont « Was bei dir liegt » de HF2).
+- `design.schrift-einheitlich` : laissé à t0 (`z1/rouge-t0-1213`) comme demandé ; je n'ai touché aucune taille.
+
 ## Bancs
 
 - `src/modules/zwillingRegler/__tests__/d1-premium-1213.test.jsx` (pièces, chaque écran AN, AUS = rendu d'hier, App.jsx sans la clé, fiche présente).
