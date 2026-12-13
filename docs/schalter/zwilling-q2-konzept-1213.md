@@ -211,4 +211,13 @@ quand la marque « besser » le précédait ; il passe à la ligne.
 **Bancs** : `src/modules/zwillingRegler/__tests__/q2-konzept-1213.test.jsx`, `src/modules/anschlaege/__tests__/q2-aushang-schichten-gefahr-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-abwesenheit-prognose-1213.test.jsx`, `src/modules/dispoteam/__tests__/q2-nachricht-aufgabe-1213.test.js`, `src/modules/tagesbericht/__tests__/q2-ziele-des-tages-1213.test.jsx`, `src/modules/abschluss/__tests__/q2-abschluss-hindernisse-1213.test.jsx`, `src/modules/verwaltung/__tests__/q2-anforderung-erfuellt-1213.test.js`, `src/modules/notation/__tests__/q2-notation-fakten-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-chat-problem-1213.test.jsx`, `src/modules/zwillingZustand/__tests__/q2-eine-schlange-1213.test.jsx`, `src/modules/tagesbericht/__tests__/q2-schlange-schirme-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-band-prognose-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-woche-nachspielen-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-abwesenheit-ersatz-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-urlaub-optionen-1213.test.jsx`. Scène du Brett : `src/modules/anschlaege/__tests__/browser/q2-brett.html?q2=1&auf=1`. Scène : `hotfix-regler.html?tab=vergleich&premium=1&q2=1&nb=1`.
 Captures : `docs/z1-rapports/captures-q2-1213/` (2560×1080, 1920×1080, 1440, 390 ; clair et sombre).
 
+**AN (16) — ligne 63 du tri de C : « nie erreicht » dit sa CAUSE PRINCIPALE.** Sous le signal « In den letzten Wochen
+nie erreicht » (classique, D1 premium, Leitstand premium), une phrase : « Hauptursache im gewählten Zeitraum: <cause>
+(− h · % des Verlusts) ». Source : `verlusteJeGlied(...).jeRegel` que l'écran calcule DÉJÀ pour la colonne « Verlust je
+Ursache » (`src/modules/zwillingRegler/q2/hauptursache.js`, pur). La cause est celle du Zeitraum affiché : l'historique
+`zwilling_kette_woche` ne garde que des heures, aucune cause par semaine — la phrase le dit (« im gewählten Zeitraum »).
+Sans Zuordnung je Schicht : « Hauptursache: nicht bestimmbar … » ; sans perte : « … kein Verlust an diesem Glied ».
+Banc : `src/modules/zwillingRegler/__tests__/q2-hauptursache-1213.test.jsx`. Scène : `leitstand.html?q2=1&nie=1&glied=5`
+(`&prem=1`, `&premium=1`). Captures `leitstand-hauptursache{,-d1,-premium}-*`.
+
 **Retour** : retirer la clé de `read_from`. Rien côté serveur.
