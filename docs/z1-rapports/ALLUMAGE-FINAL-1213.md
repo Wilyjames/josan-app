@@ -1,6 +1,6 @@
 # Liste d'allumage finale — prochaine pose (13.12.2026)
 
-Tenue par C. Présence vérifiée sur `z1/pose-candidate-1213` @0928a9b850, par `git grep` et `git ls-tree`. La liste est régénérée à chaque nouvelle tête de la candidate.
+Tenue par C. Présence vérifiée sur `z1/pose-candidate-1213` @a75371d610, par `git grep` et `git ls-tree`. La liste est régénérée à chaque nouvelle tête de la candidate.
 
 Chaque clé s'allume par `read_from["<clé>"] = "an"`. Elle s'éteint par « aus » ou en retirant la ligne, ce qui rend l'écran d'hier.
 **Aucune clé interdite** (contrôle par script contre la liste des règles). Aucune clé de santé. La paie n'est pas touchée.
@@ -65,3 +65,54 @@ Décision de Z1 (13.12, 12:36) : la pose qui vient porte la candidate ; les clé
 | 27 k | `zwilling:q5_t7_1213` | 4 (ein_zustand) | — | **absente** | **non** | t7 (lignes Q5 : 347, puis 332-349) |
 
 Plus, en pose 2 : les migrations 640100 à 640600 du 3e tour de `zwilling:q6_konzept_1213` (HF3), et le code des branches pas encore fusionnées sous des clés déjà en pose 1 (J2 sous `ma:zwilling_einfach_1213`, Q3 sous `zwilling:raccord_36_1213`). Sans elles, ces clés allumées donnent l'état de la candidate.
+
+## Pose 2 — état exact sur la fusion
+
+Contrôle sur `z1/zwilling-fusion-1213` @6107ec9d1b (même méthode). Une clé « pas encore fusionnée » attend l'entrée de sa branche ; sa pose 2 ne peut pas partir sans elle.
+
+| rang | clé | code sur la fusion | fiche sur la fusion | migrations de la fusion qui nomment la clé | remarque |
+|---|---|---|---|---|---|
+| 19 b | `zwilling:eine_verteilung_1213` | oui (2 fichiers) | oui | 690000 | HF4 (181/182) |
+| 24 e | `zwilling:q1_konzept_1213` | oui (4 fichiers) | oui | — | HF2 (Q1 : 33, 42, 47, 57) |
+| 25 | `zwilling:q2_konzept_1213` | oui (6 fichiers) | oui | — |  |
+| 26 | `zwilling:messung_alles_1213` | oui (6 fichiers) | oui | 630000, 630100, 630200, 630300, 630310, 630320, 630400, 630500, 630600, 630700, 630800, 630900, 630950, 631000, 631100 |  |
+| 27 | `n3:q2_reste_1213` | **pas encore fusionnée** | **non** | — | N3 (lignes 74, 81, 90, 96, 100, 105, 106, 125, 127, 131) |
+| 27 c | `zwilling:material_klassement_1213` | **pas encore fusionnée** | **non** | — | N4 (ligne 135) |
+| 27 d | `zwilling:ort_im_rang_1213` | **pas encore fusionnée** | **non** | — | N4 (ligne 203) |
+| 27 e | `zwilling:material_warum_1213` | **pas encore fusionnée** | **non** | — | N4 (ligne 208) |
+| 27 f | `zwilling:vorwoche_uebung_1213` | **pas encore fusionnée** | **non** | — | J2 (ligne 82) |
+| 27 g | `josan:eine_skala_1213` | **pas encore fusionnée** | **non** | — | J2 (ligne 350) |
+| 27 h | `zwilling:q3_konzept_1213` | **pas encore fusionnée** | **non** | — | t3 (lignes 134, 145, 147, 153, 162, 169) |
+| 27 i | `zwilling:material_objekt_1213` | **pas encore fusionnée** | **non** | — | N4 (ligne 189, matériel) |
+| 27 j | `zwilling:objekt_unterkunft_1213` | oui (1 fichiers) | oui | — | HF4 (ligne 189, logement) |
+| 27 m | `zwilling:impakt_mehr_1213` | **pas encore fusionnée** | **non** | — | J2 (ligne 201) |
+| 27 l | `zwilling:fristen_portee_1213` | **pas encore fusionnée** | **non** | — | HF4 (ligne 210) |
+| 27 k | `zwilling:q5_t7_1213` | **pas encore fusionnée** | **non** | — | t7 (lignes Q5 : 347, puis 332-349) |
+
+### Migrations sur la fusion absentes de la candidate (23)
+
+Toutes additives, à poser avant d'allumer les clés de la pose 2, dans l'ordre des noms :
+
+- `20261213210000_q7_sicherheit.sql`
+- `20261213210100_q7_glocke_eigene_kopie.sql`
+- `20261213600400_n1_client_fehler_meldung.sql`
+- `20261213610000_zwilling_nur_hauptprofil_ueberall.sql`
+- `20261213630000_zwilling_messung_alles.sql`
+- `20261213630100_zwilling_messung_diagnose.sql`
+- `20261213630200_zwilling_messung_au.sql`
+- `20261213630300_zwilling_messung_schaden.sql`
+- `20261213630310_zwilling_messung_unfall_verwaltung.sql`
+- `20261213630320_zwilling_messung_unfall_qm.sql`
+- `20261213630400_zwilling_messung_miete.sql`
+- `20261213630500_zwilling_messung_unterkunft_leer.sql`
+- `20261213630600_zwilling_messung_unterkunft_anpassung.sql`
+- `20261213630700_zwilling_messung_fahrt_person.sql`
+- `20261213630800_zwilling_messung_wirtschaft.sql`
+- `20261213630900_zwilling_messung_vorschuss.sql`
+- `20261213630950_zwilling_messung_notenpunkte.sql`
+- `20261213631000_zwilling_messung_fakt_stunden.sql`
+- `20261213631100_zwilling_messung_stand.sql`
+- `20261213670000_zwilling_nur_hauptprofil_glocke.sql`
+- `20261213670100_zwilling_nur_hauptprofil_kanaele.sql`
+- `20261213680000_konten_hotfix_akte_verknuepfen.sql`
+- `20261213690000_zwilling_eine_verteilung.sql`
