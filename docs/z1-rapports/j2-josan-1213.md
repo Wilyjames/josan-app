@@ -97,7 +97,23 @@ Mal orientées hier et désormais justes :
   - aucun débordement (`scrollWidth` = largeur), aucune erreur de console ;
   - deux retouches vues et faites (« Baustelle Baustelle Muster », « dein Regelkreis: Mein Regelkreis »).
 
-## 6. Ce qui reste
+## 6. Exigence « ultra premium » (message de Z1, 13.12)
+
+J'ai repris les textes des réponses de la chaîne contre la règle mise à jour (`REGLES-SESSIONS.md`) :
+- **Têtes** : le chiffre clé d'abord, une phrase courte. Exemples : « Engpass: 5. Nachgewiesen — 30 Std. von 30 Std. Lücke », « Mein Regelkreis: 0 von 3 Zielen rot; deine Liste: 5 Fälle, ≈ 32 Std. (geschätzt) blockiert ». Le profil et son maillon passent en première ligne.
+- **Plus de répétitions creuses** :
+  - les conditions vertes tiennent en une ligne (« Grün: Kraftstoff, System ») au lieu de six lignes « Grün · … nichts offen » ;
+  - les profils verts, en une ligne au lieu de sept ;
+  - les maillons non mesurés, en une ligne (« Nicht gemessen: 4. Durchgeführt, 6. Freigegeben, 7. Bilanz ») ;
+  - « nicht in Stunden messbar » et « (geschätzt) » sont dits une seule fois, dans la limite ; le « ≈ » marque l'estimation sur chaque ligne ;
+  - « zuständig » n'apparaît plus deux fois dans l'Engpass.
+- **Action principale** : le bouton « … öffnen » mène à l'écran qui porte la réponse (Kette der Stunde, Mein Regelkreis).
+- **États vide et échec** : « noch nicht gelesen », « noch nicht eingeschaltet », « nicht gemessen ». Aucun zéro inventé.
+- **Captures** : 28 captures refaites et relues après chaque retouche (390 et 1440 px, clair et sombre). Aucun débordement, aucune erreur de console.
+
+La mise en page elle-même (bloc « Fakten », taille des lignes, boutons) est celle d'`AssistentFrage.jsx`, commune à tous les domaines. Ce fichier est interdit d'ajout pour J2 : je ne l'ai pas touché. Un vrai rendu « carte à chiffres » des réponses de Josan demanderait un lot qui a le droit de modifier cet écran.
+
+## 7. Ce qui reste
 
 - `josan:wissen_kette_1213` est **éteinte** : à allumer par Z1 avec `zwilling:stundenkette_1213` et `zwilling:profil_regelkreis_1213` (ou `zwilling:raccord_7_1213`). Sans elles, Josan dit honnêtement « nicht gelesen » ou « nicht eingeschaltet ».
 - La chaîne est réservée à la vue `gfcockpit`, comme l'écran « Kette der Stunde ». Les autres profils voient leur maillon par « Mein Regelkreis » (heures de leur file), pas en heures du plan. Élargir ce droit serait une décision de la propriétaire.
