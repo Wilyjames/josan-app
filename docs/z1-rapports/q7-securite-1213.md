@@ -447,3 +447,17 @@ HF3 6407xx (`zwilling_szenario_uebernehmen`) et N1 696000/696100 ne sont pas enc
 - q7c sur l'arbre avec toutes les branches (+ HF3 6401xx–6407xx, N1 @696100) : 13/13 en UTC et en Berlin.
 - Ma branche (q7c + vertretung) : verte dans les deux fuseaux.
 - N1 696200 : annoncée, pas encore poussée.
+
+## Q7j — t7 627100 (@e4c444d39b, z1/rouge-t7-1213) `q5_t7_szenario_genau`
+
+- `zwilling_szenario_annehmen` est redéfinie à partir de 090000, son **seul** corps antérieur. Au diff, seulement deux ajouts, tous deux sous la clé `zwilling:q5_t7_1213` :
+  - le refus **PT409** « Seit der Simulation geändert » si une Frist « schritt » d'un Ablauf touché, ou une Vertretung, a changé depuis la simulation ;
+  - le résultat simulé et sa date ajoutés à la trace.
+- Les gardes ne changent pas : `zwilling_regler_garde`, Leitung (`zwilling_regler_leitung`), training → 0A000, scénario clos → 22023. Droits : authenticated et service_role, comme hier.
+- Les fonctions neuves `zwilling_q5_t7_an` et `zwilling_szenario_veraltet` : search_path vide, service_role seulement. Rien sur la paie ni la santé.
+- Inverse : le corps de 090000 à l'octet ; rien d'effacé.
+- **Ordre à surveiller** : HF3 640700 (numéro postérieur) re-pose `zwilling_szenario_annehmen` depuis 090000 et effacerait le refus PT409. HF3 doit repartir du corps de 627100, comme Z1 l'a demandé ; je réaudite son nouveau sha dès réception.
+- Bancs :
+  - t7 `l348-szenario-genau-pglite` avec mes migrations : 5/5 en UTC et en Berlin ;
+  - q7c sur l'arbre avec toutes les branches et t7 : 13/13 en UTC et en Berlin.
+- **Aucune correction.**
