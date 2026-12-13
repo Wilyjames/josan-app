@@ -131,7 +131,8 @@ Chaque ligne est sous sa clé, AUS par défaut ; AUS, l'écran et le calcul sont
 | 135 | `zwilling:material_klassement_1213` | Les Vorschläge du radar Material sont rangés par effet : heures des Schichten planifiées des 14 prochains jours, même tri que le Zwilling. Chaque carte porte la phrase « Betrifft … ». | Le classement commun avec les propositions de personnel du Planungsassistent : ce panneau ne lit pas le Material. |
 | 189 | `zwilling:material_objekt_1213` | Migration additive 20261213730000 : le journal admet « material » comme objet. Le radar et la règle `bestand_niedrig` nomment l'article par une référence hachée. L'inverse n'efface rien. | La part logement attend F5b (ligne 120, « lit payé vide »). |
 | 203 | `zwilling:ort_im_rang_1213` | Dans le brouillon de la semaine, un logement manquant ou du matériel pas prêt au lieu pèse dans le rang, et la raison le dit. | — |
-| 208 | `zwilling:material_warum_1213` | Chaque Vorschlag Material a son « Warum? » vivant : mouvements réels datés, premier événement marqué, rien d'inventé. | Les parts JosanBand et Herkunft ne sont pas de mon module. |
+| 208 | `zwilling:material_warum_1213` | Chaque Vorschlag Material a son « Warum? » vivant : mouvements réels datés, premier événement marqué, rien d'inventé. | — |
+| 208 (suite) | `zwilling:warum_erstes_1213` | Bande Josan : « Warum? » remonte au premier événement de la file du serveur (même juge que le Zwilling). Herkunft : section « Seit wann », heures des sources et plus ancienne tâche de la file, marquée. Rien de daté : on le dit. | — |
 
 Captures 390, 1440, 1920 et 2560, clair et sombre, relues pour le radar Material (effet et Warum ouvert). J'ai corrigé deux défauts vus sur les captures :
 - la chaîne Warum répétait le motif du radar, déjà écrit sur la carte ;
