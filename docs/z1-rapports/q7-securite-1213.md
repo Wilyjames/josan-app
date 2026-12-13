@@ -193,3 +193,8 @@ Le banc inclut **d'office** toute migration `2026121363xxxx` (MESURE) et `202612
 
 1. **`zwilling_kette_woche_schreiben` (140000)** : tout compte du bureau peut écrire le premier, une seule fois, les heures d'une semaine close (de 0 à 100000). C'est la conception écrite (« le premier compte du bureau qui ouvre le Leitstand »). Mais ces heures nourrissent le Soll : un compte pourrait fausser l'historique. C'est un risque d'**intégrité**, pas de confidentialité. Pour le fermer, il faudrait que le serveur calcule lui-même la semaine, ou réserver l'écriture à la Leitung. Décision à Z1.
 2. **`zwilling_autonomie_melden` et `zwilling_eine_hand_messen`** : ouverts au bureau entier, ils écrivent des mesures (une par fait, clé unique). Même nature, intégrité seulement.
+
+## Bancs Q7b
+
+- `q7b-migrationen-1213-pglite` : 13/13 en UTC et en Europe/Berlin.
+- Voisins (76 fichiers : q7*, vertretung, client_fehler, zwilling 1213, migrations-scanner, notifications) : 76/76 fichiers, 732/732 tests verts dans **les deux** fuseaux.
