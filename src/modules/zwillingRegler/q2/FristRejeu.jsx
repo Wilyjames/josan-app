@@ -9,6 +9,7 @@ import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { q2An } from "./schalter.js";
 import { tor, refusText } from "../leitstand/laden.js";
+import { grenzenL7An } from "../grenzenL7/schalter.js";   // L7 (13.12) : veraltet sur 4 semaines réelles, Vorschuss daté (AUS : hier)
 
 /** Les Fristen que le serveur sait rejouer, avec l'unité attendue et la valeur d'hier (le Standard sans réglage). */
 export const REJEU_FRISTEN = Object.freeze({
@@ -38,18 +39,29 @@ export function rejeuEingabe(art, element, einheit, alt, neu) {
   return ok(alt) && ok(neu) ? { p_art: art, p_element: String(element).trim(), p_einheit: einheit, p_alt: Number(alt), p_neu: Number(neu) } : null;
 }
 
-/** Une ligne du rejeu, en mots, selon la sorte. */
-export function rejeuZeile(art, x) {
+/** Une ligne du rejeu, en mots, selon la sorte. `l7` (clé zwilling:grenzen_l7_1213) : veraltet sur 4 semaines, minimum certain. */
+export function rejeuZeile(art, x, l7 = false) {
+  if (l7 && art === "veraltet") {
+    if (!x || !Number(x.anzahl)) return "Kein offener Fall in den letzten 4 Wochen";
+    return `mindestens ${x.spaet} von ${x.anzahl} Fällen zeitweise veraltet`;
+  }
   if (!x || !Number(x.anzahl)) {
     return { objektiv: "Keine Fälle in den letzten 4 Wochen", vorwarnung: "Keine Meldung in den letzten 4 Wochen",
       relance: "Kein Nachtrag wartete in den letzten 4 Wochen", veraltet: "Kein offener Fall" }[art] || "Keine Fälle";
   }
   const q = x.quote == null ? "" : ` · ${String(x.quote).replace(".", ",")} % fristgerecht`;
-  if (art === "objektiv") return `${x.spaet} von ${x.anzahl} zu spät${q}`;
+  if (art === "objektiv") return `${x.spaet} von ${x.anzahl} zu spät${q}${l7 && Number(x.ohne_datum) > 0 ? ` · ${x.ohne_datum} entschieden ohne Datum, nicht mitgezählt` : ""}`;
   if (art === "vorwarnung") return `${x.anzahl} ${x.anzahl === 1 ? "Meldung" : "Meldungen"} · ${x.spaet} davon bei Ablauf noch offen`;
   if (art === "relance") return `${x.spaet} von ${x.anzahl} Nachträgen nachgefasst`;
   if (art === "veraltet") return `${x.spaet} von ${x.anzahl} offenen Fällen veraltet`;
   return `${x.spaet} von ${x.anzahl}`;
+}
+
+/** L7 : un refus de lecture du Vorschuss, en mots (jamais le code brut). */
+export function rejeuGrundText(grund) {
+  if (grund === "nur_traeger") return "Die Vorschuss-Fristen spielt nur durch, wer Geschäftsführung oder Lohnbüro trägt.";
+  if (grund === "messung_aus") return "Die Messung ist ausgeschaltet — nichts nachzuspielen; die Frist wirkt ab dem Speichern.";
+  return "Für diese Frist hält die App keine datierten Fälle — nichts nachzuspielen; sie wirkt ab dem Speichern.";
 }
 
 /** L'appel (rpc injectable pour les bancs et les scènes). */
@@ -76,17 +88,18 @@ export default function FristRejeu({ art, element = "", einheit, neu = null, fri
     try { setR(await fristRejeuLesen(eingabe, rpc)); } catch { setR({ fehler: true, code: "" }); } finally { setLaeuft(false); }
   };
   const k = REJEU_FRISTEN[`${art}:${el}`];
+  const l7 = grenzenL7An();
   return (
     <section className={K.block} style={premium ? { display: "flex", flexDirection: "column", gap: "var(--tbd-s2)", marginTop: "var(--tbd-s3)", minWidth: 0 } : undefined} data-anker="zwilling.regler.frist.rejeu-q2" aria-label={tt("Vor dem Speichern durchspielen")}>
       <h3 style={premium ? { margin: 0 } : undefined}>{tt("Vor dem Speichern: die letzten vier Wochen")}</h3>
-      {art === "veraltet" ? <p className={K.hinweis}>{tt("Für „Veraltet nach“ hält die App keinen Verlauf der Messzeitpunkte: nachgespielt wird auf den offenen Fällen von heute.")}</p> : null}
+      {art === "veraltet" ? <p className={K.hinweis}>{tt(l7 ? "Nachgespielt auf den letzten 4 Wochen: gezählt wird, was nach der letzten Messung sicher veraltet war — frühere Messlücken kennt die App nicht, die Zahl ist ein Mindestwert." : "Für „Veraltet nach“ hält die App keinen Verlauf der Messzeitpunkte: nachgespielt wird auf den offenen Fällen von heute.")}</p> : null}{l7 && el === "vorschuss_2t" ? <p className={K.hinweis}>{tt("Nachgespielt mit dem Datum des Antrags und dem Datum der Entscheidung — ohne Betrag, ohne Namen.")}</p> : null}
       {!eingabe ? <p className={K.hinweis}>{tt(k.einheit !== einheit ? `Nachspielen nur in ${k.einheit === "werktage" ? "Werktagen" : k.einheit === "tage" ? "Tagen" : "Stunden"} möglich.` : "Bitte einen ganzen Wert eingeben, dann durchspielen.")}</p> : null}
       {r && r.fehler ? <p className={K.hinweis} role="status">{tt(r.code ? refusText(r) : "Nachspielen gerade nicht möglich — Speichern geht trotzdem.")}</p> : null}
-      {r && !r.fehler && r.quelle === false ? <p className={K.hinweis} role="status">{tt("Für diese Frist hält die App keine datierten Fälle — nichts nachzuspielen; sie wirkt ab dem Speichern.")}</p> : null}
+      {r && !r.fehler && r.quelle === false ? <p className={K.hinweis} role="status">{tt(l7 ? rejeuGrundText(r.grund) : "Für diese Frist hält die App keine datierten Fälle — nichts nachzuspielen; sie wirkt ab dem Speichern.")}</p> : null}
       {r && !r.fehler && r.quelle ? (
         <ul className={K.liste} style={premium ? { display: "grid", gap: "var(--tbd-s1)", margin: 0, padding: 0, listStyle: "none" } : undefined} data-anker="zwilling.regler.frist.rejeu-q2.ergebnis">
-          <li className={K.zeile} style={premium ? { display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: "var(--tbd-s2)", minWidth: 0 } : undefined}><span className={K.meta}>{tt("Heute")} ({alt} {tt(einheit === "werktage" ? "Werktage" : einheit === "tage" ? "Tage" : "Stunden")})</span><b>{tt(rejeuZeile(art, r.heute))}</b></li>
-          <li className={K.zeile} style={premium ? { display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: "var(--tbd-s2)", minWidth: 0 } : undefined}><span className={K.meta}>{tt("Mit diesem Wert")} ({neu} {tt(einheit === "werktage" ? "Werktage" : einheit === "tage" ? "Tage" : "Stunden")})</span><b>{tt(rejeuZeile(art, r.simuliert))}</b></li>
+          <li className={K.zeile} style={premium ? { display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: "var(--tbd-s2)", minWidth: 0 } : undefined}><span className={K.meta}>{tt("Heute")} ({alt} {tt(einheit === "werktage" ? "Werktage" : einheit === "tage" ? "Tage" : "Stunden")})</span><b>{tt(rejeuZeile(art, r.heute, l7))}</b></li>
+          <li className={K.zeile} style={premium ? { display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: "var(--tbd-s2)", minWidth: 0 } : undefined}><span className={K.meta}>{tt("Mit diesem Wert")} ({neu} {tt(einheit === "werktage" ? "Werktage" : einheit === "tage" ? "Tage" : "Stunden")})</span><b>{tt(rejeuZeile(art, r.simuliert, l7))}</b></li>
         </ul>
       ) : null}
       <div className={premium ? "zrv-reihe" : "zrg-reihe"} style={{ justifyContent: "flex-start" }}>

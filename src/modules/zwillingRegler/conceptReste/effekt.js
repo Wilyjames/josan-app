@@ -16,6 +16,7 @@
 import { gleicherName, clean } from "../../../lib/format.js";
 import { faktTrifft } from "../stundenKette.js";   // MESURE · ligne 49 : le lecteur de la chaîne (HF1)
 import { messungAn } from "../messung/schalter.js";
+import { grenzenL7An } from "../grenzenL7/schalter.js";   // L7 (13.12) : tri secondaire des lignes « ohne Stundenwert »
 
 const txt = (v) => clean(v == null ? "" : String(v));
 const R1 = (x) => Math.round(x * 10) / 10;
@@ -84,9 +85,36 @@ export function mitStunden(liste = [], schichten = [], opt = {}) {
  * @param danach  (a, b) → nombre           — l'ordre d'avant, gardé à heures égales (stable)
  */
 export function nachEffektSortieren(liste = [], stunden = (x) => (x && x.imSpiel ? x.imSpiel.h : null), danach = () => 0) {
-  return (Array.isArray(liste) ? liste : []).map((x, i) => ({ x, i, h: zahl(stunden(x)) }))
-    .sort((a, b) => ((b.h ?? -1) - (a.h ?? -1)) || danach(a.x, b.x) || (a.i - b.i))
+  const l7 = grenzenL7An();   // L7 (13.12) : les lignes sans heures exactes, rangées par échéance puis ancienneté ; AUS : hier
+  return (Array.isArray(liste) ? liste : []).map((x, i) => { const roh = stunden(x); const ohne = l7 && (roh == null || roh === "" || zahl(roh) == null); return { x, i, h: ohne ? null : zahl(roh), ohne }; })
+    .sort((a, b) => ((b.h ?? -1) - (a.h ?? -1)) || (a.ohne && b.ohne ? ohneStundenOrdnung(a.x, b.x) : 0) || danach(a.x, b.x) || (a.i - b.i))
     .map((y) => y.x);
+}
+
+// ------------------------------------------------------------
+//  Z1 · L7 (13.12.2026, clé zwilling:grenzen_l7_1213) — le TRI SECONDAIRE HONNÊTE des lignes « ohne Stundenwert ».
+//  Aucune heure n'est inventée : une ligne sans heures exactes reste après toutes celles qui en ont. Entre elles seulement :
+//   1. l'échéance la plus proche d'abord (la date que la ligne porte déjà : frist, faellig, faelligAm, deadline) ;
+//   2. puis la plus ancienne d'abord (seit, erste_am, ersteAm, createdAt, created_at, eingang) ;
+//   3. une ligne sans date reste après celles qui en ont, dans l'ordre d'avant (tri stable).
+//  Une date illisible compte comme absente. Le Lohn n'est pas concerné : la bande de paie ne passe pas par ce tri.
+// ------------------------------------------------------------
+const FAELLIG_FELDER = Object.freeze(["frist", "faellig", "faelligAm", "deadline"]);
+const ALT_FELDER = Object.freeze(["seit", "erste_am", "ersteAm", "createdAt", "created_at", "eingang"]);
+function datumMs(x, felder) {
+  if (!x || typeof x !== "object") return null;
+  for (const f of felder) {
+    const v = x[f];
+    if (v == null || v === "") continue;
+    const t = v instanceof Date ? v.getTime() : Date.parse(String(v));
+    if (Number.isFinite(t)) return t;
+  }
+  return null;
+}
+const frueher = (a, b) => (a == null ? (b == null ? 0 : 1) : b == null ? -1 : a - b);
+/** Les deux lignes sans heures exactes : échéance, puis ancienneté (0 : rien ne les départage). */
+export function ohneStundenOrdnung(a, b) {
+  return frueher(datumMs(a, FAELLIG_FELDER), datumMs(b, FAELLIG_FELDER)) || frueher(datumMs(a, ALT_FELDER), datumMs(b, ALT_FELDER));
 }
 
 /** La somme des heures CONNUES d'une liste annotée (null si aucune n'est connue). */

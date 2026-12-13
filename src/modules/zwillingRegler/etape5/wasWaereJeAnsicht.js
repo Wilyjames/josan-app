@@ -122,16 +122,34 @@ export const WAS_WAERE_JE_ANSICHT = Object.freeze({
   ziele: e([AP, PB, VT], "Jedes Ziel misst die Kette: was ein Ausfall, eine ruhende Baustelle oder ein fehlendes Büro an ihr ändert."),
 });
 
+// ------------------------------------------------------------
+//  Z1 · L7 (13.12.2026, clé zwilling:grenzen_l7_1213, lue par l'appelant et passée en `{ grenzen }` : ce fichier reste pur).
+//  Notation, Verlauf et Papierkorb reçoivent « Was wäre » avec le MÊME simulateur commun, sans rien inventer sur ce
+//  qu'ils montrent : aucune Annahme ne touche un point, une entrée du Verlauf ou un objet du Papierkorb. Ce qui se joue :
+//   · Notation : qui reprend les décisions de Notation (Einsatzleitung, Geschäftsführung) quand un bureau manque ;
+//   · Verlauf : quels pas d'un Ablauf restent en plan si une Funktion manque, et qui reprend les lignes d'un bureau absent ;
+//   · Papierkorb : qui reprend les lignes de la Verwaltung (restaurer, purger) quand ce bureau manque.
+//  GARDE DE PAIE : les quatre écrans de Lohn (lohn, lohnauto, lohnmonat, loehne) restent SANS « Was wäre », clé allumée
+//  ou non — une simulation y calculerait des heures par personne, donc des bases de paie (LOHN_GRUND, inchangé).
+// ------------------------------------------------------------
+export const L7_LOHN_OHNE = Object.freeze(["lohn", "lohnauto", "lohnmonat", "loehne"]);
+export const WAS_WAERE_L7 = Object.freeze({
+  notation: e([VT], "Die Notation bleibt, wie sie ist: durchgespielt wird nur, wer die Entscheidungen der Notation übernimmt, wenn ein Büro fehlt. Kein Punkt wird angenommen.", { profil: "einsatzleiter", woche: "diese" }),
+  verlauf: e([AA, VT], "Der Verlauf bleibt, wie er war: durchgespielt wird, welche Schritte der Abläufe liegen bleiben, wenn eine Funktion fehlt, und wer die Zeilen eines fehlenden Büros übernimmt.", { woche: "diese" }),
+  speicher: e([VT], "Der Papierkorb bleibt, wie er ist: durchgespielt wird nur, wer Wiederherstellen und Leeren übernimmt, wenn das Büro der Verwaltung fehlt.", { profil: "verwaltung", woche: "diese" }),
+});
+
 /** Le panneau d'une vue : { arten, warum, woche, profil?, hinweis? } | { arten: [], nichtAnwendbar } | null (pas de bande). */
-export function wasWaereFuer(view) {
+export function wasWaereFuer(view, { grenzen = false } = {}) {
   const m = MODUL_KARTE[String(view || "")];
   if (!m || m.ohneBand) return null;
+  if (grenzen && WAS_WAERE_L7[view] && !L7_LOHN_OHNE.includes(view)) return WAS_WAERE_L7[view];
   return WAS_WAERE_JE_ANSICHT[view] || null;
 }
 
 /** Les vues dont la bande joue VRAIMENT une simulation (au moins une sorte). */
-export function wasWaereViews() {
-  return Object.keys(WAS_WAERE_JE_ANSICHT).filter((v) => WAS_WAERE_JE_ANSICHT[v].arten.length && MODUL_KARTE[v] && !MODUL_KARTE[v].ohneBand);
+export function wasWaereViews({ grenzen = false } = {}) {
+  return Object.keys(WAS_WAERE_JE_ANSICHT).filter((v) => (wasWaereFuer(v, { grenzen }) || { arten: [] }).arten.length);
 }
 
 // ------------------------------------------------------------
