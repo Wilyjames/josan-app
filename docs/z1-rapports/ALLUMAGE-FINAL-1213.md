@@ -211,6 +211,15 @@ Toutes additives, à poser avant d'allumer les clés de la pose 2, dans l'ordre 
 - `20261213740500_zwilling_band_ln_anfordern.sql`
 - `20261213750000_q7w_search_path_rest.sql`
 
+## Groupe « candidate 76df04f499 » (décision Z1, 13.12 23:06)
+
+Allumage juste après la pose prod de 76df04f499 (en cours), contrôle de paie avant et après. Rien n'est allumé par cette session.
+
+| Clé | Contenu | Suppose | Migrations | État |
+|---|---|---|---|---|
+| `josan:assistent_premium_1213` | écrans de l'Assistent premium (AP-A, AP-B, AP-C ; 0c48ca4dee, f858218fd1) | pose prod de 76df04f499 | aucune | à allumer après la pose |
+| `projekte:nachtrag_premium_1213` | fenêtre NM, écrans Nachtrag-Modell | — | à connaître | **pas encore rendue** — à compléter au rendu |
+
 ## Pose 3 — après la pose 2 (décision Z1, 13.12 22:16)
 
 Préparée par FUSION, auditée par t6. Rien n'est posé ni allumé par cette session. Contenu connu :
