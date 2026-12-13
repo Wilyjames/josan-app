@@ -22,7 +22,7 @@ import { tt } from "../../../i18n.js";
 import { BUERO_PROFILE } from "../stand.js";
 import { profilName } from "../components/VerteilungRegler.jsx";
 import { reglerPorten, refusText, STUFEN, rejeuText, reglerAn } from "./stand.js";
-import ReglerMatrixZiele from "../conceptReste/ReglerMatrixZiele.jsx"; import { conceptResteAn } from "../conceptReste/schalter.js";   // Z1 C16 (13.12) : zwilling:concept_reste_1213 — AUS : rien
+import ReglerMatrixZiele from "../conceptReste/ReglerMatrixZiele.jsx"; import { conceptResteAn } from "../conceptReste/schalter.js"; import { Titulare, Dossier, ReglerBreit } from "../conceptReste/ReglerReste.jsx";   // Z1 C16 (13.12) : zwilling:concept_reste_1213 — AUS : rien
 import KettenZiele from "./KettenZiele.jsx";   // Z1 (13.12) : les objectifs de la chaîne de l'heure (étape 3) ; sa clé éteinte : null
 import { Wahl, ZielePremium, SzenarienPremium, AutonomiePremium, UebersichtPremium, VerlaufPremium, LadenPremium, LadenHeute, FehlerPremium, FehlerHeute } from "../reglerPremium/index.jsx";   // HOTFIX 3 (13.12) : zwilling:regler_premium_1213 (AUS : les onglets d'aujourd'hui)
 
@@ -174,9 +174,9 @@ export function ReglerPanel({ porten = null, schliessen = () => {}, start = null
   }, [schliessen, seite]);
   const ok = daten && !daten.fehler;
   const melden = (r, gutText) => setMeldung(r && r.fehler ? { fehler: true, text: tt(refusText(r)) } : { fehler: false, text: tt(gutText) });
-  const TABS = [["ziele", "Ziele"], ...(leitstandAn() ? [["glieder", "Glieder"]] : []), ...(fristenWirkenAn() ? [["fristen", "Fristen"]] : []), ["szenarien", "Szenarien"], ...(leitstandAn() ? [["vergleich", "Vergleich"]] : []), ["autonomie", "Selbstständigkeit"], ["uebersicht", "Übersicht"], ["verlauf", "Verlauf"]];   // Z1 (13.12) : Glieder et Vergleich sous zwilling:leitstand_voll_1213, Fristen sous zwilling:fristen_wirken_1213 (AUS : les cinq onglets d'hier)
+  const TABS = [["ziele", "Ziele"], ...(leitstandAn() ? [["glieder", "Glieder"]] : []), ...(fristenWirkenAn() ? [["fristen", "Fristen"]] : []), ["szenarien", "Szenarien"], ...(leitstandAn() ? [["vergleich", "Vergleich"]] : []), ["autonomie", "Selbstständigkeit"], ["uebersicht", "Übersicht"], ["verlauf", conceptResteAn() ? "Dossier" : "Verlauf"]];   // Z1 (13.12) : Glieder et Vergleich sous zwilling:leitstand_voll_1213, Fristen sous zwilling:fristen_wirken_1213 (AUS : les cinq onglets d'hier)
   return (
-    <div className="tb-modul zrg-ueber" data-design="ja" data-anker="zwilling.regler" {...(seite ? { "data-seite": "" } : {})} onMouseDown={(e) => { if (!seite && e.target === e.currentTarget) schliessen(); }}>
+    <div className="tb-modul zrg-ueber" data-design="ja" data-anker="zwilling.regler" {...(seite ? { "data-seite": "" } : {})} onMouseDown={(e) => { if (!seite && e.target === e.currentTarget) schliessen(); }}>{conceptResteAn() ? <ReglerBreit /> : null}
       <style>{CSS}</style>
       <div className="zrg-panel" {...(seite ? { role: "region" } : { role: "dialog", "aria-modal": "true" })} aria-labelledby="zrg-titel" tabIndex={-1} ref={ref}>
         <header className="zrg-kopf">
@@ -198,7 +198,7 @@ export function ReglerPanel({ porten = null, schliessen = () => {}, start = null
           {ok && tab === "szenarien" ? <Wahl p={SzenarienPremium} a={Szenarien} daten={daten} P={P} melden={melden} neu={laden} /> : null}
           {ok && tab === "autonomie" ? <Wahl p={AutonomiePremium} a={Autonomie} P={P} melden={melden} start={autonomieStart} /> : null}
           {ok && tab === "uebersicht" ? <Wahl p={UebersichtPremium} a={Uebersicht} daten={daten} /> : null}
-          {ok && tab === "verlauf" ? <Wahl p={VerlaufPremium} a={Verlauf} liste={daten.verlauf || []} ziele={daten.ziele || []} heute={daten.tag || null} /> : null}
+          {ok && tab === "verlauf" ? (conceptResteAn() ? <Dossier ersatz={daten.verlauf || []} /> : <Wahl p={VerlaufPremium} a={Verlauf} liste={daten.verlauf || []} ziele={daten.ziele || []} heute={daten.tag || null} />) : null}
           {ok && tab === "glieder" && leitstandAn() ? <GliederTab daten={daten} zuFrist={(f) => { setFristStart(f); setTab(fristenWirkenAn() ? "fristen" : "glieder"); }} /> : null}{ok && tab === "fristen" && fristenWirkenAn() ? <FristenTab key={fristStart ? `${fristStart.art}:${fristStart.element}` : "f"} daten={daten} P={P} melden={melden} neu={laden} start={fristStart} /> : null}{ok && tab === "vergleich" && leitstandAn() ? <VergleichTab daten={daten} P={P} /> : null}
         </div>
       </div>
@@ -473,7 +473,7 @@ function Uebersicht({ daten }) {
           <li key={m.profil} className="zrg-m-karte" data-matrix={m.profil}>
             <div className="zrg-oben"><b>{tt(profilName(m.profil))}</b>{m.abwesend ? <span className="zrg-marke" data-ton="warn">{tt("heute abwesend")}</span> : null}</div>
             <dl>
-              <dt>{tt("Konten")}</dt><dd>{m.konten}</dd>
+              <dt>{tt(conceptResteAn() ? "Getragen von" : "Konten")}</dt><dd>{conceptResteAn() ? <Titulare profil={m.profil} konten={m.konten} /> : m.konten}</dd>
               <dt>{tt("Vertretung")}</dt><dd>{m.vertretung ? tt(profilName(m.vertretung)) : tt("keine")}</dd>
               <dt>{tt("Eigene Fristen")}</dt><dd>{m.fristen}</dd>
               <dt>{tt("Zeilen")}</dt><dd>{m.zeilen}</dd>
