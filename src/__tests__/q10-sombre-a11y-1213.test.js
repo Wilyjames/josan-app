@@ -356,3 +356,10 @@ describe("Q10 ④ — Team › Anforderungen (clair) : puces de filtre et gris d
     expect(kontrast("#667781", "#f6f4ee")).toBeLessThan(AA);
   });
 });
+
+describe("Q10 ④ — Leitstand (sans premium) : la marque « Engpass » de la chaîne", () => {
+  it("même encre que la marque premium : --tbd-card (blanc de jour, nuit en sombre)", () => {
+    expect(lies("src/modules/zwillingRegler/leitstand/Leitstand.jsx")).toContain(".zlv-marke[data-ton=engpass]{background:var(--tbd-gefahr);border-color:transparent;color:var(--tbd-card,#fff)}");
+    expect(kontrast(dunkel("flaeche"), dunkel("st-gefahr"))).toBeGreaterThanOrEqual(AA);
+  });
+});

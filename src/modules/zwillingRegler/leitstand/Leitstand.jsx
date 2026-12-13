@@ -69,7 +69,7 @@ const CSS = `
 .zlv-verl{font-size:var(--tbd-t-xs);font-weight:650;color:var(--tbd-gefahr);font-variant-numeric:tabular-nums}.zlv-verl[data-null]{color:var(--tbd-ok)}
 .zlv-meta{display:flex;flex-wrap:wrap;gap:4px 6px;min-width:0}
 .zlv-marke{display:inline-flex;align-items:center;min-height:24px;max-width:100%;padding:0 9px;border-radius:999px;border:1px solid var(--tbd-line-weich);background:var(--tbd-card);font-size:var(--fs-sm);font-weight:600;color:var(--tbd-body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.zlv-marke[data-ton=engpass]{background:var(--tbd-gefahr);border-color:transparent;color:#fff}
+.zlv-marke[data-ton=engpass]{background:var(--tbd-gefahr);border-color:transparent;color:var(--tbd-card,#fff)}
 .zlv-marke[data-ton=info]{background:var(--tbd-info-fl);border-color:transparent;color:var(--tbd-info)}
 .zlv-marke[data-ton=warn]{background:var(--tbd-warn-fl);border-color:transparent;color:var(--tbd-warn)}
 .zlv-marke[data-ton=leitung]{background:var(--tbd-gold-blass);border-color:transparent;color:var(--tbd-gold-tief)}
