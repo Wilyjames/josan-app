@@ -158,7 +158,7 @@ describe("③ les écrans", () => {
     expect(nc.filter((l) => l.includes("AusfallUebernehmen")).length).toBe(2);
     expect(nc.find((l) => l.includes("<AusfallUebernehmen"))).toMatch(/^\s*\) : null\}<AusfallUebernehmen/);
     const tb = src("../../tagesbericht/components/TagesberichteTeam.jsx").split("\n");
-    expect(tb.length).toBe(573);
+    expect(tb.length).toBe(574);   // 573 + 1 ligne de N2 (Q11 ablaufVorladen, fusion) ; les deux lignes Q6 restent CHANGÉES
     expect(tb.filter((l) => l.includes("useNetzReiter")).length).toBe(2);
     expect(tb.find((l) => l.includes("useNetzReiter(start)"))).toMatch(/^\s*const \[gewaehlt, setReiter\] = useNetzReiter\(start\);/);
     expect(tb.some((l) => /useState\(start\)/.test(l.split("//")[0]))).toBe(false);
