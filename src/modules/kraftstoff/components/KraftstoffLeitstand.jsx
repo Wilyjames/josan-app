@@ -14,7 +14,7 @@ import { lexofficeTabAn, KF_BEREICHE_1212, KF_REITER_LABEL_1212 } from "../lexof
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js"; import { euro as euroText } from "../../../lib/format.js";   // Q13c (04.11.2026)
 import { sGet } from "../../../lib/storage.js";
-import { DURCH_KEY, DURCH_QK } from "../../durchfuehrung/logic.js"; import { leseFehlerFuer } from "../../../lib/leseFehler.js"; const DURCH_UNGELESEN = "Durchführung nicht gelesen — Rückzahlungsfälle unvollständig";   // N4 (13.12) : sGet ne jette pas — la Durchführung non lue se lit au Lesefehler-Stand
+import { DURCH_KEY, DURCH_QK } from "../../durchfuehrung/logic.js"; import { leseFehlerFuer } from "../../../lib/leseFehler.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx"; const DURCH_UNGELESEN = "Durchführung nicht gelesen — Rückzahlungsfälle unvollständig";   // N4 (13.12) : sGet ne jette pas — la Durchführung non lue se lit au Lesefehler-Stand
 import { useLeitstand, useFahrzeuge, VERBRAUCH_REGELN_QK } from "../hooks.js";
 import KraftstoffPostfach from "./KraftstoffPostfach.jsx";   // BA-05 E-01 : Wortlaut 523 ③
 import BaustellenAdressenPanel from "../../stammdaten/BaustellenAdressenPanel.jsx";   // BA-05 E-03 : Wortlaut 29, le panneau central de la maison
@@ -167,7 +167,7 @@ export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordn
         fahrzeuge={fahrzeuge} preisEurL={preisEurL} drole={drole} />}
       {/* BUGS-947 S147-7 / S147-5 : la trace nomme l homme courant, et le
           droit de bucher « fehlendes Geld » se lit dans la surcharge. */}
-      {seg === "rueck" && durchFehlt && <div className="hint" role="status" data-anker="kraftstoff.durchfuehrung-ungelesen">{tt(DURCH_UNGELESEN)}</div>}{seg === "rueck" && <LeitstandRueckzahlungen lt={lt} weeks={weeks} toast={toast}
+      {seg === "rueck" && durchFehlt && <div data-anker="kraftstoff.durchfuehrung-ungelesen"><LeseFehlerHinweis fehler text={tt(DURCH_UNGELESEN)} onErneut={() => durchQ.refetch()} /></div>}{seg === "rueck" && <LeitstandRueckzahlungen lt={lt} weeks={weeks} toast={toast}
         drole={drole} durchfuehrungNicht={durchfuehrungNicht}
         wer={wer} schreibRechte={schreibRechte} />}
       {seg === "zuordnung" && kannZuordnen &&
