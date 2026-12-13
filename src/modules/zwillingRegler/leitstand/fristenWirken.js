@@ -44,8 +44,10 @@ export function fristenAuffrischen(jetzt = Date.now()) {
 /** La Frist réglée qui vaut, ou null. */
 export function fristGefunden(art, element, { projekt = null, profil = null } = {}, liste = FRISTEN) {
   const l = (Array.isArray(liste) ? liste : []).filter((f) => f.art === art && f.element === element && f.aktiv !== false);
+  // Q1 #67 : `projekt` peut être une liste de clés (id, titre, Baustelle) — la Frist du projet est posée en texte libre
+  const pk = (Array.isArray(projekt) ? projekt : [projekt]).map((x) => (x == null ? "" : String(x).trim())).filter(Boolean);
   return (profil && l.find((f) => f.portee === "profil" && f.portee_ref === profil))
-    || (projekt && l.find((f) => f.portee === "projekt" && f.portee_ref === projekt))
+    || (pk.length && l.find((f) => f.portee === "projekt" && pk.includes(f.portee_ref)))
     || l.find((f) => f.portee === "firma") || null;
 }
 
@@ -99,4 +101,11 @@ export const fristenKatalog = () => (q1KonzeptAn() ? [...FRISTEN_KATALOG, ...Q1_
 export function q1FristWirkt(art, element, hier, opt = {}) {
   if (!q1KonzeptAn()) return hier;
   return fristWirkt(art, element, hier, opt);
+}
+
+/** Q1 #67 · la portée (profil, projet) qu'un lecteur passe à fristWirkt — seulement sous la clé Q1 ; AUS : {} (firma seule, comme hier). */
+export function q1Portee({ profil = null, projekt = null } = {}) {
+  if (!q1KonzeptAn()) return {};
+  const pk = (Array.isArray(projekt) ? projekt : [projekt]).map((x) => (x == null ? "" : String(x).trim())).filter(Boolean);
+  return { ...(profil ? { profil: String(profil) } : {}), ...(pk.length ? { projekt: [...new Set(pk)] } : {}) };
 }

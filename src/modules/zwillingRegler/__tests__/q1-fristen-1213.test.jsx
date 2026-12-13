@@ -193,3 +193,60 @@ describe("④ #68 · avant « Speichern », l'effet", () => {
     }
   });
 });
+
+describe("⑤ #67 · trois portées : les lecteurs passent profil et projet (clé AN) ; la plus précise l'emporte", () => {
+  const L = [
+    { art: "vorwarnung", element: "abfahrt", portee: "firma", portee_ref: "", wert: 72, einheit: "stunden" },
+    { art: "vorwarnung", element: "abfahrt", portee: "projekt", portee_ref: "Projekt A", wert: 200, einheit: "stunden" },
+    { art: "schritt", element: "aufnahme#1", portee: "firma", portee_ref: "", wert: 5, einheit: "werktage" },
+    { art: "schritt", element: "aufnahme#1", portee: "profil", portee_ref: "einsatzleiter", wert: 1, einheit: "werktage" },
+    { art: "relance", element: "nachtrag", portee: "firma", portee_ref: "", wert: 21, einheit: "tage" },
+    { art: "relance", element: "nachtrag", portee: "projekt", portee_ref: "p-7", wert: 3, einheit: "tage" },
+    { art: "objektiv", element: "ln_3t", portee: "projekt", portee_ref: "P-1", wert: 9, einheit: "werktage" },
+  ];
+  it("q1Portee : clé AUS {} (firma seule) ; clé AN profil et clés de projet sans doublon", async () => {
+    await lade({ [FR]: "an" });
+    let W = await import("../leitstand/fristenWirken.js");
+    expect(W.q1Portee({ profil: "lnb", projekt: ["a"] })).toEqual({});
+    await lade({ [FR]: "an", [Q1]: "an" });
+    W = await import("../leitstand/fristenWirken.js");
+    expect(W.q1Portee({ profil: "lnb", projekt: ["a", "a", null, " b "] })).toEqual({ profil: "lnb", projekt: ["a", "b"] });
+    expect(W.fristGefunden("vorwarnung", "abfahrt", { projekt: ["x", "Projekt A"] }, L).wert).toBe(200);
+    expect(W.fristGefunden("vorwarnung", "abfahrt", { projekt: "Projekt A" }, L).wert).toBe(200);   // une chaîne, comme hier
+  });
+  it("la file : la fenêtre d'urgence du projet de la Schicht (clé AN) ; AUS : celle de la firme", async () => {
+    const e = { beginn: "2026-12-20T06:00:00Z", impakt: "termin", baustelle: "Projekt A" };   // 166 h avant
+    await lade({ [FR]: "an" });
+    let W = await import("../leitstand/fristenWirken.js"); W.fristenSetzen(L);
+    let { entscheidungRang } = await import("../../../lib/entscheidungen.js");
+    const aus = entscheidungRang(e, "2026-12-13T08:00:00Z");
+    await lade({ [FR]: "an", [Q1]: "an" });
+    W = await import("../leitstand/fristenWirken.js"); W.fristenSetzen(L);
+    ({ entscheidungRang } = await import("../../../lib/entscheidungen.js"));
+    expect(entscheidungRang(e, "2026-12-13T08:00:00Z")).toBeGreaterThan(aus);   // 166 h < 200 h du projet
+    expect(entscheidungRang({ ...e, baustelle: "Projekt B" }, "2026-12-13T08:00:00Z")).toBe(aus);
+  });
+  it("Abläufe : la Frist d'étape du profil de l'étape (clé AN) ; AUS : celle de la firme", async () => {
+    const kette = { id: "k-q1", kontext: { folge: { modell: { id: "aufnahme", name: "Aufnahme" }, schritte: [{ nr: 1, titel: "Ersatz", frist_werktage: 2, profil: "einsatzleiter" }] } } };
+    await lade({ [FR]: "an" });
+    let W = await import("../leitstand/fristenWirken.js"); W.fristenSetzen(L);
+    let { folgeAufgabeEntwurf } = await import("../../tagesbericht/ablauf.js");
+    expect(folgeAufgabeEntwurf({ kette, nr: 1, empfaengerId: "k1", heute: "2026-12-14" }).deadline).toBe("2026-12-21");   // firma : 5 jours ouvrés
+    await lade({ [FR]: "an", [Q1]: "an" });
+    W = await import("../leitstand/fristenWirken.js"); W.fristenSetzen(L);
+    ({ folgeAufgabeEntwurf } = await import("../../tagesbericht/ablauf.js"));
+    expect(folgeAufgabeEntwurf({ kette, nr: 1, empfaengerId: "k1", heute: "2026-12-14" }).deadline).toBe("2026-12-15");   // profil : 1 jour ouvré
+  });
+  it("Nachtrag : la Frist du projet (id ou titre) ; les objectifs de profil : la Frist du projet du fait", async () => {
+    await lade({ [FR]: "an", [Q1]: "an" });
+    const W = await import("../leitstand/fristenWirken.js"); W.fristenSetzen(L);
+    const { modellParameter, modellStand } = await import("../../projekte/nachtragModell.js");
+    expect(modellParameter({ fristPortee: { projekt: ["p-7"] } }).nachfassenTage).toBe(3);
+    expect(modellParameter({}).nachfassenTage).toBe(21);
+    expect(modellStand({ id: "p-7", titel: "Sieben", lose: [] }, {}, { heute: "2026-12-13" }).param.nachfassenTage).toBe(3);
+    const { fristFuer, schwelleFuer } = await import("../leitstand/ziele.js");
+    expect(fristFuer(L, "lnb", "ln_3t")).toBeNull();                                  // sans projet : rien, comme hier
+    expect(fristFuer(L, "lnb", "ln_3t", ["P-1"])).toMatchObject({ wert: 9 });
+    expect(schwelleFuer("lnb", "ln_3t", L, ["P-1"])).toMatchObject({ wert: 9, quelle: "leitung" });
+  });
+});

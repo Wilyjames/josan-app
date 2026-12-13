@@ -513,7 +513,7 @@ export function ablaufVorschau({
   // n'arrive à échéance » — un faux vert parfait. L'absence se teste avant la
   // conversion, jamais après.
   const horizontJe = (horizontTage === null || horizontTage === undefined || horizontTage === "")
-    ? Math.min(VORSCHAU_HORIZONT_MAX, Math.max(VORSCHAU_HORIZONT_MIN, Math.trunc(q1FristWirkt("vorwarnung", "nachweis", vorschauHorizont(sd), { einheit: "tage" }))))   // Q1 #70 (zwilling:q1_konzept_1213) : la Frist du Regler, sinon les Stammdaten ; AUS : vorschauHorizont(sd)
+    ? Math.min(VORSCHAU_HORIZONT_MAX, Math.max(VORSCHAU_HORIZONT_MIN, Math.trunc(q1FristWirkt("vorwarnung", "nachweis", vorschauHorizont(sd), { einheit: "tage", profil: "verwaltung" }))))   // Q1 #70 (zwilling:q1_konzept_1213) : la Frist du Regler, sinon les Stammdaten ; AUS : vorschauHorizont(sd)
     : (Number.isFinite(Number(horizontTage))
       // S088-2 — LE PLAFOND NE GARDAIT QUE LE REGLAGE, PAS L'APPEL. Le MIN
       // s'appliquait aux deux, le MAX a la seule valeur rangee : un appelant

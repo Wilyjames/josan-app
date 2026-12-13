@@ -113,16 +113,17 @@ const montag = (iso) => { const d = new Date(`${iso}T12:00:00Z`); d.setUTCDate(d
 const plus = (iso, n) => { const d = new Date(`${iso}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 
 /** La valeur réglée (zwilling_frist, sorte objektiv) : portée profil d'abord, puis firma. */
-export function fristFuer(fristen, profil, ziel) {
+export function fristFuer(fristen, profil, ziel, projekt = null) {   // projekt : Q1 #67 (zwilling:q1_konzept_1213) — l'appelant ne le passe que clé AN
   const l = (Array.isArray(fristen) ? fristen : []).filter((f) => f && f.art === "objektiv" && f.element === ziel && f.aktiv !== false);
-  const p = l.find((f) => f.portee === "profil" && f.portee_ref === profil) || l.find((f) => f.portee === "firma");
+  const pk = (Array.isArray(projekt) ? projekt : [projekt]).map((x) => (x == null ? "" : String(x).trim())).filter(Boolean);
+  const p = l.find((f) => f.portee === "profil" && f.portee_ref === profil) || (pk.length && l.find((f) => f.portee === "projekt" && pk.includes(f.portee_ref))) || l.find((f) => f.portee === "firma");
   return p ? { wert: Number(p.wert), einheit: p.einheit, herkunft: p.herkunft || "leitung" } : null;
 }
 
 /** Le seuil qui vaut pour un objectif : réglé, sinon le concept ; null : tout cas ouvert compte. */
-export function schwelleFuer(profil, ziel, fristen) {
+export function schwelleFuer(profil, ziel, fristen, projekt = null) {
   const s = SCHWELLEN[`${profil}:${ziel}`];
-  const f = fristFuer(fristen, profil, ziel);
+  const f = fristFuer(fristen, profil, ziel, projekt);
   if (!s && !f) return null;
   return { art: s ? s.art : "alter", wert: f ? f.wert : s.wert, einheit: f ? f.einheit : s.einheit, quelle: f ? "leitung" : "konzept" };
 }
@@ -276,7 +277,8 @@ export function profilZieleVoll(profil, kompass, ctx = {}) {
     let spaet = 0, imTakt = 0, unbekannt = 0, stunden = null, art = null;
     const RANG = { gemessen: 0, plan: 1, geschaetzt: 2 };
     for (const f of faelle) {
-      const s = istSpaet(f, schwelle, { heute, jetzt: ctx.jetzt });
+      const fp = q1KonzeptAn() ? [f && f.projekt, f && f.baustelle].filter(Boolean) : [];   // Q1 #67 : la Frist du projet du fait ; AUS : la même pour tous
+      const s = istSpaet(f, fp.length ? (schwelleFuer(profil, zl.id, ctx.fristen, fp) || schwelle) : schwelle, { heute, jetzt: ctx.jetzt });
       const n = anzahl(f);
       if (!s.spaet) { imTakt += n; continue; }
       spaet += n; if (s.unbekannt) unbekannt += n;
