@@ -21,7 +21,8 @@ import { MIG, objekteDerMigration, inverseDerMigration, funktionUrteil, tabelleU
 const FEST = ["20261213120000_zwilling_alle_sinne.sql", "20261213121300_zwilling_nur_hauptprofil.sql", "20261213121310_zwilling_traeger_klassen_nachtrag.sql",
   "20261213140000_zwilling_leitstand_voll.sql", "20261213153000_josan_voll_messung_baustelle.sql", "20261213170000_zwilling_concept_reste.sql",
   "20261213600400_n1_client_fehler_meldung.sql", "20261213610000_zwilling_nur_hauptprofil_ueberall.sql", "20261213650000_q7b_client_fehler_search_path.sql",
-  "20261213650100_q7b_messung_nur_server_leitung.sql"];
+  "20261213650100_q7b_messung_nur_server_leitung.sql",
+  "20261213650300_zwilling_kette_woche_mahnen.sql"];
 const LISTE = [...FEST, ...fs.readdirSync(MIG).filter((f) => /^202612136[34]\d{4}_.*\.sql$/.test(f)).sort()];
 const KEYS = ["zwilling:ein_zustand_1213", "zwilling:katalog_verteilung_1213", "zwilling:regler_1213", "zwilling:schliessen_katalog_1213",
   "zwilling:alle_sinne_1213", "zwilling:leitstand_voll_1213", "zwilling:fristen_wirken_1213", "zwilling:concept_reste_1213",
