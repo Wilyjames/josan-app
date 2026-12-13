@@ -118,8 +118,8 @@ export function useMaKetteDaten({ q, name, zeit, lage, zurUnterschrift, aushaeng
     let sm = null;
     try { sm = woche ? schichtModell(e, { week: woche, eins: weekEinsaetze(woche), name, sd: daten.stammdaten, wochen: daten.weeks }) : null; } catch { sm = null; }
     schicht = e ? { datum: isoDay(e.start), von: (String(e.uhrzeit || "").match(/\d{1,2}[:.]\d{2}/) || [""])[0].replace(".", ":").padStart(5, "0"),
-      ort: String(e.baustelle || "").split(" · ")[0], duFaehrst: sm ? !!sm.fahrzeug.du : !!e.auto,
-      mit: sm && sm.fahrzeug.mit && sm.fahrzeug.mit.length ? sm.fahrzeug.mit.map((x) => x.name).filter(Boolean).join(", ") : "",
+      ort: String(e.baustelle || "").split(" · ")[0], duFaehrst: sm && sm.fahrzeug ? !!sm.fahrzeug.du : !!e.auto,   // Z1 13.12 (C) : une Schicht qui n'a pas lieu (Ausfallschicht bezahlt) n'a pas de `fahrzeug`
+      mit: sm && sm.fahrzeug && Array.isArray(sm.fahrzeug.mit) && sm.fahrzeug.mit.length ? sm.fahrzeug.mit.map((x) => x && x.name).filter(Boolean).join(", ") : "",
       material: sm ? (sm.material || []).map((m) => ({ name: m.name, menge: Number(m.menge) || null })) : undefined } : null;
   }
   const datum = schicht ? schicht.datum : heute;
