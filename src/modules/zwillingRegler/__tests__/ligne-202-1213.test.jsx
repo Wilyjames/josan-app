@@ -2,6 +2,8 @@
 //  Z1 · ligne 202 (13.12.2026) — les restes « geplant » du ch. 6, sur le registre de F5b (verhalten/register.js).
 //   ① Notation : « Objektive Punkte aus den erfassten Fakten vorgeschlagen » — le comportement de Q2 6.V4, inscrit et
 //      monté sous zwilling:modul_verhalten_1213 ; jamais deux fois avec la clé q2 ; les deux clés éteintes : rien.
+//   ③ GF-Cockpit : « Die Kette der Stunde und ihre Ausnahmen » — le panneau CockpitKette de F5b, aussi sur gfcockpit
+//      (App.jsx l.6101, couche Z1L202 : ligne modifiée, aucune ajoutée).
 //  Données inventées.
 // ============================================================
 import { describe, it, expect, afterEach } from "vitest";
@@ -46,5 +48,21 @@ describe("① Notation", () => {
     expect(zeig()).toBe("");
     karte(Q2);
     expect(zeig()).toBe("");
+  });
+});
+
+describe("③ GF-Cockpit", () => {
+  it("la phrase de gfcockpit est celle de cockpit : même comportement, monté par la couche Z1L202 (une ligne modifiée)", async () => {
+    const fs = await import("node:fs");
+    expect(VERHALTEN_JE_VIEW.gfcockpit).toEqual(["cockpit_stundenkette"]);
+    expect(satzStand("gfcockpit", { an: true })).toBe("fait");
+    expect(satzStand("gfcockpit", { an: false })).toBe("geplant");
+    const t = fs.readFileSync("src/legacy/App.jsx", "utf8");
+    const L = t.split("\n");
+    expect(L.length - (t.endsWith("\n") ? 1 : 0)).toBe(22520);   // comme awk 'END{print NR}'
+
+    expect(L[6100]).toMatch(/^\s*\{view==="gfcockpit"&&<ZwVh\.CockpitKette akteur=\{drole\} weeks=\{data\.weeks\}/);
+    expect(L[6100]).toMatch(/\{\["gfcockpit","berichte","entscheidungen"\]\.includes\(view\) &&$/);
+    expect(fs.readFileSync("docs/tagesbericht/Z1L202-APP-PATCH.md", "utf8")).toContain("## Ligne 6101");
   });
 });
