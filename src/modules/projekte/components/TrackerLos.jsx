@@ -58,7 +58,7 @@ function geschuetzt(losId, index, vorher, patches) {
   };
 }
 
-export default function TrackerLos({ los = {}, t, rang = 0, param = {}, darf = false, onSpeichern = null }) {
+export default function TrackerLos({ los = {}, t, rang = 0, param = {}, darf = false, onSpeichern = null, premium = false }) {   // NM 14.12 : premium = projekte:nachtrag_premium_1213 (lu par NachtragModellPanel), mise en page seule
   const [fehler, setFehler] = useState("");
   const [korr, setKorr] = useState(null);   // C4-D6a : { index, form, loeschen } — la ligne ouverte
   if (!t) return <div className="hint" data-testid="tracker-los-leer">{tt("Los ohne Tracker-Daten.")}</div>;
@@ -99,8 +99,8 @@ export default function TrackerLos({ los = {}, t, rang = 0, param = {}, darf = f
   const korrLn = korr ? (abrufe[korr.index] || {}).ln || `LN ${korr.index + 1}` : "";
   const anzeigeNr = (nr) => { const p = (los.positionen || []).find((x) => clean(x.nr).replace(/\.+$/, "") === nr); return p ? p.nr : nr; };
   return (
-    <div data-testid={`tracker-los-${los.projektNr}`} style={{ borderLeft: `4px solid ${losFarbe(los, rang)}`, paddingLeft: 8 }}>
-      <div className="fns"><b>{los.kurz || los.projektNr}</b> · {t.titel} · <span data-testid="trl-c8">{k.text}</span></div>
+    <div data-testid={`tracker-los-${los.projektNr}`} className={premium ? "trl-p13" : undefined} style={premium ? undefined : { borderLeft: `4px solid ${losFarbe(los, rang)}`, paddingLeft: 8 }}>
+      <div className={premium ? "fns trl-p13-kopf" : "fns"}>{premium && <span className="trl-p13-punkt" aria-hidden="true" style={{ background: losFarbe(los, rang) }} />}<b>{los.kurz || los.projektNr}</b> · {t.titel} · <span data-testid="trl-c8">{k.text}</span></div>
       <div className="trk-kacheln" data-testid="trl-kpi">
         {KPI.filter(([id]) => KPI_KERN.includes(id)).map(([id, label, f]) => <div key={id} className="trk-kachel" data-testid={`trl-kpi-${id}`}><div className="trk-k-label">{tt(label)}</div><div className="trk-k-wert">{f(k)}</div>{id === "restAnteil" && <div className="trk-k-unter" data-testid="trl-kpi-status"><St s={k.status} /></div>}</div>)}
       </div>

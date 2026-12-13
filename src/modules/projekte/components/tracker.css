@@ -40,3 +40,97 @@
 .trk-kurve > svg path { stroke-width: 1.5; }
 .trk-kurve > svg path[stroke="currentColor"] { stroke-width: 2; }
 .trk-kurve .trk-legende line { stroke-width: 1.5; }
+/* ============================================================
+   NM · NACHTRAG-PREMIUM-1213 (14.12.2026) — Projekte › Nachtrag-Modell, rendu premium. Tout est sous .nm-p13, posée par
+   NachtragModellPanel SEULEMENT sous read_from["projekte:nachtrag_premium_1213"] = "an" : clé AUS, aucune règle ne
+   s'applique. Mise en page seule, jetons de la maison (bleu nuit, or, crème), échelle --fs-* / --sp-*, aucun px brut.
+   ============================================================ */
+/* ① les tableaux du modèle (Los, Alarm-Zentrale, NT-Antrag, LV, Nachträge, Parameter) : en-têtes en casse normale, lignes
+      unies séparées d'un filet (plus d'alternance irrégulière sous les colonnes épinglées), Position à gauche ; le tableau
+      des positions dans un cadre SANS ascenseur vertical interne (donc plus d'en-tête collant qui chevauche la 1re ligne),
+      le défilement horizontal discret et décollé du tableau */
+.sec.nm.nm-p13 .tbl>thead>tr>th{top:auto;text-transform:none;letter-spacing:0;font-size:var(--fs-xs);font-weight:600;line-height:1.3;color:var(--tx-muted);background:var(--flaeche);box-shadow:inset 0 -1px 0 var(--linie);vertical-align:bottom}
+.sec.nm.nm-p13 .tbl>tbody>tr:nth-child(n)>td{background:var(--flaeche);border-bottom:1px solid var(--linie-weich)}
+.sec.nm.nm-p13 .tbl>tbody>tr:hover>td{background:var(--flaeche-tief)}
+.sec.nm.nm-p13 .tbl>tbody>tr.trk-summe>td{background:var(--flaeche-tief);border-top:1px solid var(--linie-stark);border-bottom:0}
+.sec.nm.nm-p13 .tbl>tbody>tr>td:first-child{text-align:left}
+.sec.nm.nm-p13 .table-scroll{max-height:none;overflow-x:auto;overflow-y:hidden;margin:0 0 var(--sp-4);padding:0 0 var(--sp-2);border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent}
+.sec.nm.nm-p13 .table-scroll>.tbl{margin:0;border:0}
+.sec.nm.nm-p13 :is([data-testid=tracker-alarm-tabelle],[data-testid=nt-antrag-tabelle])>tbody>tr>td:nth-child(2){min-width:15rem;white-space:normal;line-height:1.35}
+.sec.nm.nm-p13 .tlv-p13{margin:0 0 var(--sp-4)}
+.sec.nm.nm-p13 [data-testid=nt-antrag-tabelle] td{white-space:nowrap}
+.sec.nm.nm-p13 [data-testid=trl-positionen]>thead>tr>th{min-width:6.5rem}
+.sec.nm.nm-p13 [data-testid=trl-positionen]>thead>tr>th:nth-child(2){min-width:15rem}
+.sec.nm.nm-p13 [data-testid=trl-positionen]>tbody>tr>td:nth-child(2){min-width:15rem;white-space:normal;line-height:1.35}
+.sec.nm.nm-p13 [data-testid=trl-erfassung]>thead>tr>th{white-space:nowrap}
+.sec.nm.nm-p13 [data-testid=trl-erfassung] td .inp{min-width:9rem}
+/* ② la vue Los : en-tête avec la pastille du Los (plus de barre latérale), six tuiles compactes sur une ligne, méta en pastilles */
+.trl-p13{min-width:0;container-type:inline-size}
+.trl-p13-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-2);margin:0 0 var(--sp-3);font-size:var(--fs-sm);color:var(--tx-muted)}
+.trl-p13-kopf>b{color:var(--tinte);font-weight:600}
+.trl-p13-punkt{flex:none;width:.625rem;height:.625rem;border-radius:50%}
+.sec.nm.nm-p13 .trl-p13 .trk-kacheln{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:auto;gap:var(--sp-2);margin:0 0 var(--sp-2)}
+.sec.nm.nm-p13 .trl-p13 .trk-kachel{justify-content:flex-start;gap:var(--sp-1);padding:var(--sp-2) var(--sp-3);border-radius:var(--r-m);background:var(--flaeche)}
+.sec.nm.nm-p13 .trl-p13 .trk-k-label{white-space:nowrap}
+.sec.nm.nm-p13 .trl-p13 .trk-k-wert{font-size:var(--fs-md);line-height:1.25}
+.sec.nm.nm-p13 .trl-p13 .trk-kachel:has(>.trk-k-unter){flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:var(--sp-2)}
+.sec.nm.nm-p13 .trl-p13 .trk-kachel:has(>.trk-k-unter)>.trk-k-label{flex:1 1 100%}
+.sec.nm.nm-p13 .trl-meta{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-2);margin:0 0 var(--sp-4)}
+.sec.nm.nm-p13 .trl-meta>span{display:inline-flex;align-items:baseline;gap:var(--sp-1);padding:var(--sp-1) var(--sp-2);border:1px solid var(--linie);border-radius:var(--r-s);background:var(--flaeche);font-size:var(--fs-xs);color:var(--tx-muted);white-space:nowrap}
+.sec.nm.nm-p13 .trl-meta>span>b{color:var(--tinte);font-weight:600}
+@container (max-width:64rem){.sec.nm.nm-p13 .trl-p13 .trk-kacheln{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container (max-width:30rem){.sec.nm.nm-p13 .trl-p13 .trk-kacheln{grid-template-columns:repeat(2,minmax(0,1fr))}.sec.nm.nm-p13 .trl-p13 .trk-k-label{white-space:normal}}
+/* ②b le Cockpit : tuiles par 3 (jamais 4 + 2 avec un trou ; libellés longs entiers), les 4 Lose sur une ligne, plus de
+      barre de couleur épaisse à gauche (la teinte du Los reste sur sa barre de progression et sa pastille) */
+.sec.nm.nm-p13 .trk-kacheln:not([data-testid=trk-lose]){grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:auto}
+.sec.nm.nm-p13 [data-testid=trk-lose]{grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))}
+.sec.nm.nm-p13 .trk-kachel-los{border-left-width:1px}
+.sec.nm.nm-p13 .trk-kachel-los>.trk-k-label{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.3}
+.sec.nm.nm-p13 .trk-losblock{border-width:1px;border-style:solid;border-top-color:var(--linie);border-right-color:var(--linie);border-bottom-color:var(--linie);border-radius:var(--r-m);padding:var(--sp-3);background:var(--flaeche)}
+@media (max-width:38.75rem){.sec.nm.nm-p13 .trk-kacheln:not([data-testid=trk-lose]){grid-template-columns:repeat(2,minmax(0,1fr))}.sec.nm.nm-p13 .trk-kacheln .trk-k-label{white-space:normal}}
+/* ③ « Leistungsnachweis erfassen » : une carte repliable, trois champs de même largeur, un tableau à en-têtes
+      (Position · Kurztext · Menge), l'unité collée à la quantité, le bouton en pied de carte */
+.sec.nm.nm-p13 [data-testid=nm-ln-erfassung]{display:flex;flex-direction:column;gap:var(--sp-3);margin:var(--sp-4) 0 0}
+.sec.nm.nm-p13 [data-testid=nm-ln-erfassung]>.fgrid{margin:0}
+.lnp13{border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);container-type:inline-size;overflow:hidden}
+.lnp13-k{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);min-height:var(--tap,2.75rem);padding:0 var(--sp-3);cursor:pointer;list-style:none;font-size:var(--fs-sm);font-weight:600;color:var(--tinte)}
+.sec.nm.nm-p13 .lnp13[data-testid=lv-ln-erfassen]>summary.lnp13-k{display:flex;width:auto;margin:0;padding:0 var(--sp-3);border:0;border-radius:0;background:transparent;box-shadow:none;font-weight:600;color:var(--tinte)}
+.lnp13-k::-webkit-details-marker{display:none}
+.lnp13-k::after{content:"";flex:none;width:.4rem;height:.4rem;margin-right:var(--sp-1);border-right:.125rem solid var(--akzent);border-bottom:.125rem solid var(--akzent);transform:rotate(45deg)}
+.lnp13[open]>.lnp13-k::after{transform:rotate(-135deg)}
+.sec.nm.nm-p13 .lnp13[open][data-testid=lv-ln-erfassen]>summary.lnp13-k{border-bottom:1px solid var(--linie)}
+.sec.nm.nm-p13 .lnp13[data-testid=lv-ln-erfassen]>summary.lnp13-k:hover{background:var(--flaeche-tief)}
+.lnp13-k:focus-visible{outline:.125rem solid var(--akzent);outline-offset:-.125rem}
+.lnp13-b{display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-3)}
+.lnp13-felder{display:grid;grid-template-columns:repeat(3,minmax(0,16rem));gap:var(--sp-3);align-items:end}
+.lnp13-feld{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0;margin:0}
+.lnp13-feld .inp{width:100%;min-height:var(--tap,2.75rem);box-sizing:border-box}
+.lnp13-feld>:not(.lbl){width:100%;max-width:none}
+.lnp13-scroll{min-width:0;border:1px solid var(--linie);border-radius:var(--r-s)}
+.sec.nm .lnp13-tbl{width:100%;margin:0;border:0;border-collapse:collapse}
+.sec.nm .lnp13-tbl>thead>tr>th{position:static;padding:var(--sp-2) var(--sp-3);text-align:left;text-transform:none;letter-spacing:0;font-size:var(--fs-xs);font-weight:600;color:var(--tx-muted);background:var(--flaeche-tief);border-bottom:1px solid var(--linie);white-space:nowrap}
+.sec.nm .lnp13-tbl>thead>tr>th.r{text-align:right}
+.sec.nm .lnp13-tbl>tbody>tr:nth-child(n)>td{padding:var(--sp-1) var(--sp-3);background:var(--flaeche);border-bottom:1px solid var(--linie-weich);vertical-align:middle}
+.sec.nm .lnp13-tbl>tbody>tr:last-child>td{border-bottom:0}
+.sec.nm .lnp13-tbl>tbody>tr:hover>td{background:var(--flaeche-tief)}
+.sec.nm .lnp13-tbl td.lnp13-nr{width:8rem;text-align:left;white-space:nowrap;color:var(--tx-muted)}
+.sec.nm .lnp13-tbl td.lnp13-text{white-space:normal;color:var(--tinte)}
+.sec.nm .lnp13-tbl td.lnp13-menge{width:13rem;text-align:right;white-space:nowrap}
+.sec.nm .lnp13-tbl .lnp13-mf{display:flex;align-items:center;justify-content:flex-end;gap:var(--sp-2)}
+.lnp13-mf>.inp{width:8rem;min-height:var(--tap,2.75rem);text-align:right;box-sizing:border-box}
+.sec.nm .lnp13-tbl .lnp13-eh{align-self:center;line-height:1;min-width:3ch;font-size:var(--fs-xs);color:var(--tx-muted);text-align:left}
+.lnp13-fuss{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:var(--sp-2) var(--sp-3)}
+.lnp13-fuss>.btn-dark{min-height:var(--tap,2.75rem)}
+@container (max-width:40rem){
+ .lnp13-felder{grid-template-columns:minmax(0,1fr)}
+ .sec.nm .lnp13-tbl,.sec.nm .lnp13-tbl>tbody{display:block}
+ .sec.nm .lnp13-tbl>thead{display:none}
+ .sec.nm .lnp13-tbl>tbody>tr{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"nr m" "tx m";column-gap:var(--sp-2);row-gap:.125rem;align-items:center;padding:var(--sp-2) var(--sp-3);border-bottom:1px solid var(--linie-weich)}
+ .sec.nm .lnp13-tbl>tbody>tr:last-child{border-bottom:0}
+ .sec.nm .lnp13-tbl>tbody>tr:nth-child(n)>td{display:block;padding:0;border:0;background:transparent}
+ .sec.nm .lnp13-tbl td.lnp13-nr{grid-area:nr;width:auto;font-size:var(--fs-xs)}
+ .sec.nm .lnp13-tbl td.lnp13-text{grid-area:tx;font-size:var(--fs-sm)}
+ .sec.nm .lnp13-tbl td.lnp13-menge{grid-area:m;width:auto}
+ .lnp13-mf>.inp{width:6rem}
+ .lnp13-fuss>.btn-dark{flex:1 1 100%;justify-content:center}
+}

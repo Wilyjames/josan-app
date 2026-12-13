@@ -21,7 +21,7 @@ function Zelle({ wert, darf, label, testid, onWert }) {
 
 /** M11 (NACHTRAG-MODELL-1203, D2) : `modell` (optionnel) — la Menge NT vient du SEUL registre : les colonnes NT manuelle et
  *  NT de l'import ne s'affichent pas. Absent = l'écran d'aujourd'hui. */
-export default function TrackerLv({ projekt = {}, darf = false, onSpeichern = null, modell = false }) {
+export default function TrackerLv({ projekt = {}, darf = false, onSpeichern = null, modell = false, premium = false }) {   // NM 14.12 : premium = projekte:nachtrag_premium_1213 (mise en page seule)
   const setze = (losId, nr, feld) => (z) => onSpeichern && onSpeichern(lvZellePatch(losId, nr, feld, z));
   return (
     <section className="sec" data-testid="tracker-lv">
@@ -29,8 +29,8 @@ export default function TrackerLv({ projekt = {}, darf = false, onSpeichern = nu
       <div className="sec-b">
         {modell && <div className="hint" data-testid="tlv-modell-hinweis">{tt("Menge NT kommt nur aus dem Register (genehmigte Nachträge).")}</div>}
         {(projekt.lose || []).map((l, i) => (
-          <div key={l.id} data-testid={`tlv-los-${l.projektNr}`} style={{ borderLeft: `4px solid ${losFarbe(l, i)}`, paddingLeft: 8, margin: "8px 0" }}>
-            <b>{l.kurz || l.projektNr}</b> <span className="fns">{l.titel}</span>
+          <div key={l.id} data-testid={`tlv-los-${l.projektNr}`} className={premium ? "tlv-p13" : undefined} style={premium ? undefined : { borderLeft: `4px solid ${losFarbe(l, i)}`, paddingLeft: 8, margin: "8px 0" }}>
+            {premium ? <div className="trl-p13-kopf"><span className="trl-p13-punkt" aria-hidden="true" style={{ background: losFarbe(l, i) }} /><b>{l.kurz || l.projektNr}</b> <span className="fns">{l.titel}</span></div> : <><b>{l.kurz || l.projektNr}</b> <span className="fns">{l.titel}</span></>}
             <div style={{ overflowX: "auto" }}>
               <table className="tbl">
                 <thead><tr>
