@@ -48,6 +48,7 @@ Décision de Z1 (13.12, 12:36) : la pose qui vient porte la candidate ; les clé
 | rang | clé | suppose | migrations à poser avant | code sur la candidate | fiche | remarque |
 |---|---|---|---|---|---|---|
 | 19 b | `zwilling:eine_verteilung_1213` | 3 ; la règle `zwilling_verteil_profile` (121300) | 690000 **absente** | **absente** | **non** | HF4 (181/182) |
+| 24 e | `zwilling:q1_konzept_1213` | 15 (Leitstand) ; 5 (chaîne) | — | **absente** | **non** | HF2 (Q1 : 33, 42, 47, 57) |
 | 25 | `zwilling:q2_konzept_1213` | 17 (Vergleich), 12 (Vorausblick) | — | **absente** | **non** |  |
 | 26 | `zwilling:messung_alles_1213` | 8, 15 | 630000 **absente**, 630900 **absente** | **absente** | **non** |  |
 | 27 | `n3:q2_reste_1213` | 4, 12, 13 | voir la fiche N3 | **absente** | **non** |  |
