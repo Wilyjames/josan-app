@@ -1,7 +1,7 @@
 # Rapport Q10 — mode sombre et accessibilité, bureau et MA (13.12.2026)
 
 Branche `z1/q10-sombre-1213`, partie de `z1/zwilling-fusion-1213` @ `c3ffc1012b`.
-Commits : `87fa8b6a35`, `c7a85cb55b`, `e99e4f00ed` (+ ce rapport).
+Commits : `87fa8b6a35`, `c7a85cb55b`, `e99e4f00ed`, `1d8443e201` (+ rapport et captures).
 Écrans du Zwilling exclus comme demandé (Kette der Stunde, Regler, Digitaler Zwilling, Mein digitaler Zwilling,
 Lage, carte MA « Dein Stand ») : aucun fichier de `zwillingRegler/**`, `MeinZwilling*`, `LageMitarbeiter`,
 `MeinZwillingPlatz` touché. Ni paie (`src/modules/lohn/**`, `AbwesenheitenView.jsx`), ni App.jsx, ni
@@ -29,15 +29,28 @@ Lage, carte MA « Dein Stand ») : aucun fichier de `zwillingRegler/**`, `MeinZw
 | MA › Team, fil (`MaChatSchichten`) | bouton d'envoi « ➤ » sans nom | — | `aria-label`/`title` « Senden » (`87fa8b6a35`) |
 | Datencenter, GF-Cockpit, Teamleiter, Teilbelege, Sakra-Kanal, Zahlungseingang, Tracker, Statistik, Verwaltung | **17 boutons à icône seule sans nom** (🗑 ✎ ✕ ↩) | — | `aria-label` « Löschen / Bearbeiten / Entfernen / Schließen / Zurücksetzen / Abbrechen » (`c7a85cb55b`) |
 | Personal › Kosten, **2560** | « Verpflegung je Baustelle » dans une colonne de **360 px**, le reste de l'écran vide | la liste parente passe en 3 colonnes et ce bloc n'en prenait qu'une ; puis `.kf-liste>:not(.kf-item){grid-column:1/-1}` remettait chaque chantier sur toute la ligne | le bloc prend la ligne, chantiers en grille `auto-fill minmax(340px)` → **5 colonnes à 2560**, 1 à 390 — `refonte/personal.js` (`87fa8b6a35`, `e99e4f00ed`) |
+| MA › Team (clair, ≥ 1024 px) | pastille « ⤢ Vollbild » (en-tête du fil et colonne de gauche) à **3,7 à 4,2:1** | `--mx-gold-tief` sur un fond or à 16-30 % | `--tx-gold` (#6F5926, « l'or qui porte du texte sur fond pâle ») : **4,8 à 5,6:1**, ajouté sur une ligne existante de `ma-app.js` (`1d8443e201`, COMMIT_VOLL) |
 | MA › Anträge, **2560 / 1920** | colonne de **1180 px centrée**, deux grands vides | `.macontent{max-width:1180px}` | dès 1800 px : toute la largeur, tuiles **3 × 3** à gauche, liste des demandes à droite ; sous 1800 px rien ne change — `maPremium.js` (`c7a85cb55b`) |
 
 Captures avant/après (relues) : `docs/z1-rapports/captures-q10-sombre-1213/` —
 `seitenleiste-ordnung`, `ln-kachel-aktiv`, `team-avatare-hell`, `team-avatare-dunkel`,
-`kosten-verpflegung-2560` (+ `-390-hell-nachher`), `ma-antraege-2560`, `ma-antraege-2560-dunkel`.
+`kosten-verpflegung-2560` (+ `-390-hell-nachher`), `ma-antraege-2560`, `ma-antraege-2560-dunkel`, `ma-team-vollbild` (+ `-nachher-an`).
+
+### Avant / après, mesuré sur les 62 vues du bureau (audit complet, mêmes réglages)
+
+| Rendu | contraste insuffisant (sonde, faux positifs écartés) | boutons sans nom (axe) | étiquettes (axe) | cartes cliquables imbriquées (axe) |
+|---|---|---|---|---|
+| clair 2560 | **72 → 0** | 12 → 12 (App.jsx) | 27 → 27 | 46 → 46 |
+| sombre 2560 | **6 → 1** (squelette « Wird geladen … », texte masqué voulu) | 12 → 12 | 27 → 27 | 46 → 46 |
+| sombre 1440 | **6 → 1** (idem) | 12 → 12 | 27 → 27 | 46 → 46 |
+| MA, 8 onglets, clair et sombre | 3 → 2 (décisions d'image, ci-dessous) | 0 | 0 | 0 |
+
+Les 17 boutons nommés dans les modules (§ 2) n'apparaissaient pas dans le compte d'axe de la recette (listes vides
+ou dialogues fermés en démo) : ils sont tenus par le cliquet du banc (§ 3).
 
 ## 3. Le banc-garde (avec témoins)
 
-`src/__tests__/q10-sombre-a11y-1213.test.js` (17 cas) et `q10-sombre-a11y-1213.bekannt.json` :
+`src/__tests__/q10-sombre-a11y-1213.test.js` (19 cas) et `q10-sombre-a11y-1213.bekannt.json` :
 - **jauge WCAG** écrite dans le banc (vérifiée sur 21:1 et #767676 = 4,54:1), appliquée aux jetons réellement posés
   contre les trois arrêts du `--navy` lus dans la feuille ; **témoins** : l'ancienne encre de chaque cas
   (`C.slate` sur navy, `C.ink` sur la tuile, blanc sur 9 des 12 disques) **doit échouer** ;
@@ -68,6 +81,9 @@ Captures avant/après (relues) : `docs/z1-rapports/captures-q10-sombre-1213/` �
 - Faux positifs écartés : les puces « sélectionnées » claires en sombre (`--tinte` en fond, état inversé voulu,
   ≥ 12:1), le héros vert de la MA (dégradé), les sous-titres `.zentrale-glied-u` / `.mod-bereich-unter` (masqués,
   lecteur d'écran), le focus des champs de recherche (porté par `.fsearch-bar:focus-within`).
+- **MA › Team (clair)** : « 4 überfällig » (#EB003A sur rose, 3,87:1) et les mini-avatars « en ligne » du bureau
+  (blanc, 4,0:1) suivent la décision d'image tracée « Team en clair (A 10:03Z, team.png) : … « überfällig » en rouge
+  vif » (`ma-app.js` 1460-1465, banc `team-thema`). Je ne l'ai pas renversée : à arbitrer par la propriétaire.
 - Le focus est visible partout où je l'ai essayé (`:focus-visible` commun, anneau or).
 
 ## 5. Bancs
