@@ -41,3 +41,12 @@ describe("Speicher · vider le cache", () => {
     expect(s).toContain("Einträge konnten nicht gelöscht werden — die Seite wurde nicht neu geladen.");
   });
 });
+
+describe("GfLeitlinien (remarque app-A) · champ éteint = motif dit", () => {
+  it("chaque `disabled={!darf}` porte le title « Nur die Geschäftsführung kann das ändern »", () => {
+    const s = readFileSync("src/modules/koordination/components/GfLeitlinien.jsx", "utf8");
+    const aus = s.match(/<input[^>]*disabled=\{!darf\}[^>]*>/g) || [];
+    expect(aus.length).toBeGreaterThan(0);
+    for (const x of aus) expect(x).toContain('title={darf ? undefined : tt("Nur die Geschäftsführung kann das ändern")}');
+  });
+});
