@@ -11,6 +11,7 @@
 // ============================================================
 import { useEffect, useState } from "react";
 import { leitstandAn, fristenWirkenAn } from "./schalter.js";
+import { messungAn } from "../messung/schalter.js";   // MESURE (13.12) : clé zwilling:messung_alles_1213
 import { montagVon, montageZwischen, tagFuerMontag, sollLesen } from "../stundenKetteLaden.js";
 import { wochenZeile, ketteVoll } from "./kette.js";
 
@@ -87,7 +88,7 @@ export const ohneBetrag = (antraege) => (Array.isArray(antraege) ? antraege.map(
  * Tout ce que lit le Leitstand complet. `porten`, `lesen` : bancs et scène.
  * → { weeks, lnState, istState, projekte, lvMeldungen, soll, historie, fristen, quellen, stand }
  */
-export async function leitstandLesen(heute, { porten = leitstandPorten(), profil = null } = {}) {
+export async function leitstandLesen(heute, { porten = leitstandPorten(), profil = null, messungLeser = null } = {}) {
   const { sGet } = await import("../../../lib/storage.js");
   const sicher = (p) => p.catch(() => null);
   const leitung = profil == null || profil === "chefin" || profil === "master";
@@ -103,6 +104,11 @@ export async function leitstandLesen(heute, { porten = leitstandPorten(), profil
     profil === "statistiker" ? sicher(sGet("state:statistik_befunde", null)) : Promise.resolve(null),
     profil === "lohn" || profil === "chefin" ? sicher((async () => { const { sonstigeAntraegeRepository } = await import("../../antraege/repository.js"); return sonstigeAntraegeRepository.uebersicht(); })()) : Promise.resolve(null),
   ]);
+  // MESURE (13.12, clé zwilling:messung_alles_1213) : AUS → rien lu, et l'objet rendu reste celui d'hier (pas de champ).
+  const mitMessung = messungAn();
+  const messung = mitMessung
+    ? await (messungLeser ? messungLeser({ profil, heute, lv }) : import("../messung/laden.js").then((m) => m.messungLesen(profil, { heute, lv }))).catch(() => null)
+    : null;
   let lvMeldungen = null;
   if (lv && Array.isArray(lv.projekte)) {
     try {
@@ -126,6 +132,7 @@ export async function leitstandLesen(heute, { porten = leitstandPorten(), profil
       lv_erschoepft: lvMeldungen || undefined,
     },
     stand: new Date().toISOString(),
+    ...(mitMessung ? { messung } : {}),
   };
 }
 
