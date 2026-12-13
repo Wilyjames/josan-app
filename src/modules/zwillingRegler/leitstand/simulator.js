@@ -20,6 +20,8 @@ import { machbarkeit, ZEILEN_STAND } from "../../../lib/zwilling/machbarkeit.js"
 import { ukBedarf } from "../../unterkunft/ukBedarf.js";   // Q6 l.148 : le logement sur la même copie
 import { kwVon } from "../../gemeinsam/modulNavigation.js";
 import { dayDate } from "../../../lib/dates.js";
+import { wochePruefen } from "../../einsatzsteuerung/wochePruefen.js";   // lot F2B : « Diese Woche prüfen » (Machbarkeit)
+import { aenderungAus, rejeuVergleich } from "../../tagesbericht/rejeuReglage.js";   // lot F2B : « Einstellung testen »
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 const R1 = (x) => Math.round(x * 10) / 10;
@@ -30,7 +32,46 @@ export const SIM_ARTEN = Object.freeze([
   { key: "vertretung", label: "Büro fehlt", satz: "Profile fehlen; der Katalog wird über die Vertretung verteilt.", server: true },
   { key: "ablauf_ausfall", label: "Funktion im Ablauf fehlt", satz: "Die Abläufe in Arbeit, wenn eine Funktion fehlt." },
   { key: "fahrgemeinschaft", label: "Fahrgemeinschaft", satz: "Die Szenarien der Fahrgemeinschaft für eine Fahrt." },
+  // lot F2B : les deux simulateurs de l'app, dans la même entrée et la même forme
+  { key: "machbarkeit", label: "Machbarkeit der Woche", satz: "Die offenen Posten der Woche, auf dem Zwilling besetzt: was bleibt offen?" },
+  { key: "einstellung", label: "Einstellung testen", satz: "Eine Frist eines Schritts, auf den letzten 4 Wochen des Netzes nachgespielt." },
 ]);
+
+/** Lot F2B — la sorte du simulateur serveur (zwilling_szenario_rechnen, clé du Leitstand) pour une sorte d'ici. */
+export const SERVER_ART = Object.freeze({ ausfall_personal: "ausfall_personal", plan_baustelle: "plan", ablauf_ausfall: "ablauf_ausfall", fahrgemeinschaft: "fahrgemeinschaft" });
+
+/** Ce que l'appareil envoie au serveur : ses nombres mesurés (jamais un nom). null : rien à envoyer. */
+export function serverEingaben(art, eingaben = {}, ergebnis = null) {
+  const z = (ergebnis && Array.isArray(ergebnis.zeilen) ? ergebnis.zeilen : []).slice(0, 12)
+    .map((x) => ({ key: x.key, heute: x.heute == null ? null : Math.max(0, Number(x.heute) || 0), simuliert: Math.max(0, Number(x.simuliert) || 0) }));
+  if (art === "ausfall_personal") return z.length ? { funktion: txt(eingaben.funktion), anzahl: Math.max(1, Math.min(20, Math.trunc(Number(eingaben.anzahl) || 1))), zeilen: z, baustellen: (ergebnis.betroffen || []).length } : null;
+  if (art === "plan_baustelle") return z.length ? { baustelle: txt(eingaben.baustelle), zeilen: z } : null;
+  if (art === "fahrgemeinschaft") return z.length ? { empfohlen: ergebnis.empfohlen || null, zeilen: z } : null;
+  if (art === "ablauf_ausfall") return { funktion_id: txt(eingaben.funktionId), tage: Math.max(1, Math.min(60, Math.trunc(Number(eingaben.tage) || 10))), ab_tag: Math.max(0, Math.min(30, Math.trunc(Number(eingaben.abTag) || 0))) };
+  return null;
+}
+
+/**
+ * Lot F2B — le simulateur COMMUN : le calcul d'ici, puis le serveur (bornes, cohérence, profils touchés sur le catalogue ;
+ * pour « ablauf_ausfall » : les étapes ouvertes du Netz comptées par le serveur). `vorschau(art, eingaben)` → résultat
+ * serveur ou { fehler, code }. Le serveur muet : le résultat d'ici, marqué `serverFehler`.
+ */
+export async function simulierenGemeinsam(art, eingaben = {}, ctx = {}, vorschau = null) {
+  const lokal = art === "ablauf_ausfall" && !ctx.netz ? { art, zeilen: [], betroffen: [] } : simulieren(art, eingaben, ctx);
+  const sa = SERVER_ART[art];
+  if (!sa || typeof vorschau !== "function" || lokal.fehler) return lokal;
+  const e = serverEingaben(art, eingaben, lokal);
+  if (!e) return lokal;
+  let r;
+  try { r = await vorschau(sa, e); } catch { r = { fehler: true, code: "" }; }
+  if (!r || r.fehler) return lokal.zeilen.length ? { ...lokal, serverFehler: String((r && r.code) || "") } : { art, fehler: "nicht_gelesen", zeilen: [] };
+  const out = { ...lokal, server: true, profile: r.profile || null };
+  if (art === "ablauf_ausfall") {
+    const lab = { schritte: "Schritte in der Zeit", ablaeufe: "Abläufe betroffen" };
+    out.zeilen = (r.zeilen || []).map((x) => ({ key: x.key, label: lab[x.key] || x.key, einheit: "", heute: x.heute, simuliert: x.simuliert, hoeherBesser: false }));
+  }
+  return out;
+}
 
 /** Une semaine sans certaines cases (copie : la semaine d'origine n'est jamais touchée). `weg(e)` : la case disparaît. */
 function wocheOhne(week, weg) {
@@ -112,6 +153,31 @@ export function simulieren(art, eingaben = {}, ctx = {}) {
     const liste = l && Array.isArray(l.szenarien) ? l.szenarien : [];
     return { art, zeilen: liste.map((s) => ({ key: `sz:${s.id}`, label: `Szenario ${s.id}`, einheit: "", heute: null, simuliert: Number(s.fahrzeuge) || 0, hoeherBesser: false })),
       betroffen: [], empfohlen: l ? l.empfohlen : null };
+  }
+  if (art === "machbarkeit") {
+    const m = ctx.machbarkeit || {};
+    if (!ctx.week || !m.sd) return { art, fehler: "plan_fehlt", zeilen: [] };
+    const r = wochePruefen({ week: ctx.week, weeks: ctx.weeks || [ctx.week], sd: m.sd, verf: m.verf || null, antraege: m.antraege || null, dokumente: m.dokumente || null, jetzt: ctx.jetzt || null });
+    if (!r || !r.gelesen) return { art, fehler: "nicht_gelesen", zeilen: [] };
+    const rest = (r.zeilen || []).reduce((s, z) => s + (z.fehlt == null ? z.offen : Math.min(z.offen, z.fehlt)), 0);
+    return { art, zeilen: [
+      { key: "posten", label: "Posten ohne Person", einheit: "", heute: r.posten, simuliert: rest, hoeherBesser: false },
+      { key: "luecken", label: "Lücken ohne Kandidat", einheit: "", heute: null, simuliert: r.luecken, hoeherBesser: false },
+    ], betroffen: [...new Set((r.zeilen || []).map((z) => z.baustelle).filter(Boolean))].sort() };
+  }
+  if (art === "einstellung") {
+    if (!ctx.verlauf) return { art, fehler: "nicht_gelesen", zeilen: [] };
+    const a = aenderungAus(eingaben.entwurf || {}, ctx.verlauf);
+    if (!a || a.fehler) return { art, fehler: "ungueltig", text: a && a.fehler ? String(a.fehler) : null, zeilen: [] };
+    const r = rejeuVergleich(ctx.verlauf, a);
+    if (!r || r.fehler) return { art, fehler: "nicht_gelesen", zeilen: [] };
+    const e = r.ergebnis || {};
+    return { art, zeilen: [
+      { key: "verspaetung", label: "Verspätete Schritte", einheit: "", heute: e.verspaetung_alt, simuliert: e.verspaetung_neu, hoeherBesser: false },
+      { key: "glocken", label: "Glocken im Netz", einheit: "", heute: e.glocken_alt, simuliert: e.glocken_neu, hoeherBesser: false },
+      { key: "ueberfaellig", label: "Überfällig am Ende", einheit: "", heute: e.ueberfaellig_alt, simuliert: e.ueberfaellig_neu, hoeherBesser: false },
+      { key: "gesten", label: "Geänderte Gesten des Netzes", einheit: "", heute: 0, simuliert: Number(e.gesten_geaendert) || 0, hoeherBesser: null },
+    ], betroffen: [], hinweise: r.hinweise || [] };
   }
   return { art, fehler: "unbekannt", zeilen: [] };
 }
