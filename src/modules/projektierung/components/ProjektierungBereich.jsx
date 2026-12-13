@@ -640,7 +640,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
       {bandAn ? null : <ModulKopf anker="projektierung" ueber={tt("Sicherungsplanung")} titel="Projektierung"
         satz={dossier ? `${istBeispiel(dossier) ? `${tt("Beispiel")} · ` : ""}${dossier.nummer} · ${tt(standWort(ausgabe))} · ${tt("Version")} ${dossier.version}`
           : tt("Aus dem Sicherungsplan werden Annäherungsstrecken, Projektierungsblätter, Stücklisten und Pläne berechnet. Die PDF-Datei wird nur in diesem Browser gelesen und nie gespeichert, das Dossier schon.")}
-        kennzahl={{ wert: liste.length, label: "Projektierungen" }}
+        kennzahl={{ wert: listeNichtGelesen ? "—" : liste.length, label: "Projektierungen" }}   /* Z1 audit-fix 13.12 : liste non lue → « — », pas « 0 » */
         aktionen={[
           dossier ? { text: tt("Alle Projektierungen"), art: "ghost", anker: "projektierung-zur-liste", onClick: zurListe } : null,
           { text: liest ? tt("Der Sicherungsplan wird gelesen …") : tt("Sicherungsplan lesen (PDF)"), art: "prim", anker: "projektierung-datei-waehlen", onClick: () => { if (!liest && dateiFeld.current) dateiFeld.current.click(); } },

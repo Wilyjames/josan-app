@@ -16,6 +16,8 @@ const warte = (ms) => new Promise((r) => setTimeout(r, ms));
 export function reglerPorten() {
   return {
     vorschau: async (art, eingaben) => { await warte(150); window.__vorschau = { art, eingaben };
+      if (art === "baustelle_stopp") return { art, baustelle: eingaben.baustelle, plan: eingaben.plan, bereiche: ["plan", "ln", "projekte", "unterkunft"],   // J3 : la forme de zwilling_baustelle_stopp_rechnen
+        profile: { je_profil: { einsatzleiter: 52, lnb: 64, projektmanager: 49, unterkunft: 41, teamleiter: 18, chefin: 23 }, zeilen: 215 } };
       return { art: "vertretung", abwesend: eingaben.abwesend, heute: { je_profil: { einsatzleiter: 86, teamleiter: 41, chefin: 120 }, ohne_empfaenger: 0 },
         simuliert: { je_profil: { einsatzleiter: 0, teamleiter: 64, chefin: 183 }, ohne_empfaenger: 14 } }; },
     speichern: async (x) => { window.__gespeichert = x; return { id: "sz-muster-1", ergebnis: {} }; },

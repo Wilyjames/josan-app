@@ -65,8 +65,19 @@ export function ausfallBrueckeSetzen(repo, opt = {}) {
   return true;
 }
 
-/** Charge le dépôt de la réconciliation (déjà chargé par l'app) et pose le pont. */
+/** rouge-t3 (13.12) : plus d'import dynamique ici. Le dépôt de la réconciliation S'ANNONCE (bestaetigung/repository.js,
+ *  à son chargement) ; le pont n'est posé que si useZwillingZustand l'a demandé sous clé AN — dans les deux ordres.
+ *  Avant : `import("../bestaetigung/repository.js")` créait un morceau à part dans tout graphe qui passe par
+ *  tagesbericht/schalter.js (jusqu'à la boîte de confirmation) : bundles IIFE impossibles (parcours 053/093) et un
+ *  asset de plus que MAX_ASSETS. Même effet : AUS, rien n'est posé. */
+let REPO = null;
+let GEWOLLT = false;
+export function ausfallRepoAnmelden(repo) {
+  REPO = repo || null;
+  return GEWOLLT && REPO ? ausfallBrueckeSetzen(REPO) : false;
+}
+/** Demandé par useZwillingZustand (clé AN) : pose le pont dès que le dépôt est là. */
 export async function ausfallBrueckeLaden() {
-  const m = await import("../bestaetigung/repository.js");
-  return ausfallBrueckeSetzen(m.rueckRepository);
+  GEWOLLT = true;
+  return REPO ? ausfallBrueckeSetzen(REPO) : false;
 }

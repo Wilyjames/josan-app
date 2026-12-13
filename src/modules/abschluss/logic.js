@@ -21,16 +21,46 @@ import { clean } from "../../lib/format.js";
 import { tt } from "../../i18n.js";
 import { lnKey, lnRecMitInhalt, lnVorhanden } from "../ln/logic.js";
 import { lnBaustellenboxen } from "../ln/management.js";   // 12.11 abschluss-ln-box : la règle de l'écran 07, pas une copie
+import { kastenHatAngenommenesDokument } from "../ln/lnDokumentAngenommen.js"; import { abgeleiteteLnIndex, abgeleiteterLn } from "../../lib/dokument/abgeleitet.js"; import { abgeleiteteSid } from "../../lib/schichtId.js"; import { N3_SCHALTER, n3An } from "../../lib/business1213.js";
+
+// ============================================================
+//  Z1 · LOT N3 (13.12.2026) — audit app-BUSINESS-1213, HAUT 8 : LA PORTE DE CLÔTURE VOIT LES LN-DOCUMENTS.
+//  Clé fix:abschluss_ln_dokumente_1213 (AUS par défaut). PORTE SEULEMENT : aucun calcul de paie, aucun chiffre du
+//  Schnappschuss ne bouge ; le point « Leistungsnachweise vollständig » ne compte plus « LN fehlt » pour une Schicht que
+//  l'écran LN tient pour couverte : LN Büro dérivé du plan (abgeleitet / unterschrieben) et LNW accepté au Postfach.
+//  Les documents : passés par l'hôte (`dokumente`), sinon lus par la source posée (le cache de la Dokumentenablage,
+//  abschluss/lnDokumente1213.js) — la fonction reste pure (aucun import du stockage ici).
+// ============================================================
+let dokumenteQuelle = null;
+/** Pose la source des documents (`() => liste | undefined`) ; `null` la retire. */
+export function abschlussDokumenteQuelleSetzen(fn) { dokumenteQuelle = typeof fn === "function" ? fn : null; }
+function abschlussDokumente(dokumente) {
+  if (dokumente !== undefined) return Array.isArray(dokumente) ? dokumente : null;
+  try { const d = dokumenteQuelle ? dokumenteQuelle() : null; return Array.isArray(d) ? d : null; } catch { return null; }
+}
+/** La clé de Schicht `tag|bi|d` est-elle couverte par un LN-document (LNW accepté au Postfach, ou LN dérivé du plan) ? */
+export function lnDokumentDeckt(key, dokumente, index = abgeleiteteLnIndex(dokumente)) {
+  const [tag, bi, d] = String(key || "").split("|");
+  if (!tag || bi === undefined || d === undefined || !Array.isArray(dokumente)) return false;
+  const kasten = `${tag}|${bi}`;
+  if (kastenHatAngenommenesDokument(dokumente, kasten)) return true;
+  if (abgeleiteterLn(index, abgeleiteteSid(tag, +bi, +d))) return true;   // cellule sans sid stocké (pont de migration)
+  // LN dérivé du plan (507) rangé sous ce Kasten : `sids` posé, ni archivé ni refusé — l'écran LN le tient pour « abgeleitet »
+  // ou « unterschrieben » (lnVorhanden). Sans les semaines, le Kasten fait foi (le document est rangé sous sa clé).
+  return dokumente.some((x) => x && /^LNW-/i.test(String(x.vorlage || "")) && Array.isArray(x.sids) && x.sids.length > 0
+    && x.zustand !== "archiviert" && x.zustand !== "abgelehnt"
+    && (String(x.baustelle || "").trim() === kasten || (Array.isArray(x.baustellen) && x.baustellen.some((b) => String(b || "").trim() === kasten))));
+}
 
 /** 12.11.2026 · abschluss-ln-box (M2, écart chef-lib-a) — les clés de Schicht que l'ÉCRAN 07 tient pour
  *  « LN liegt vor » : la box entière quand SA ligne l'est (Zeitraum bestätigt, haken sur tous les jours,
  *  pièce dérivée), sinon chaque jour dont la ligne l'est (rec propre, rec couvrant par sa période, haken).
  *  Lu par la clôture SEULEMENT quand l'hôte passe `wochen` (interrupteur ln:vorbereitet_nur_auf_wunsch). */
-export function lnVorhandenLautBox(wochen, lnState = {}, nurTags = null) {
+export function lnVorhandenLautBox(wochen, lnState = {}, nurTags = null, dokumente = null) {   // Z1 N3 (13.12) : `dokumente` — comme l'écran LN (ln/hooks.js:203) ; null = hier
   const da = new Set();
   for (const week of wochen || []) {
     if (!week || (nurTags && !nurTags.has(week.tag))) continue;
-    for (const box of lnBaustellenboxen(week, lnState || {})) {
+    for (const box of lnBaustellenboxen(week, lnState || {}, null, dokumente)) {
       const ganz = lnVorhanden(box.lnStatus);
       for (const t of box.tage || []) if (ganz || lnVorhanden(t.lnStatus)) da.add(t.key);
     }
@@ -104,7 +134,7 @@ export function abschlussPruefung({
   // 12.11.2026 · abschluss-ln-box : les semaines du plan, passées par l'hôte SOUS ln:vorbereitet_nur_auf_wunsch
   // seulement. Absent ou null : la clôture de c502, mot pour mot. Présent : le point LN AJOUTE ce que l'écran 07
   // tient pour présent (lnVorhandenLautBox) — il n'enlève jamais une couverture d'hier.
-  wochen = null,
+  wochen = null, dokumente = undefined,   // Z1 N3 HAUT 8 : les LN-documents (fix:abschluss_ln_dokumente_1213 ; AUS : ignorés)
   // ============================================================
   //  05.09.2026 · KONF2 · S06 — LE NACHWEIS QUE LA CLÔTURE NE VOYAIT PAS.
   //
@@ -177,8 +207,10 @@ export function abschlussPruefung({
   // avait fait le n°262.
   const lnOffen = (rec) => !rec
     || (rec.st !== "geprueft" && rec.st !== "excel" && rec.st !== "whatsapp");
-  const laut07 = Array.isArray(wochen) ? lnVorhandenLautBox(wochen, lnState, new Set(zaehlende.map((e) => e.weekTag).concat((nachweisTage || []).map((t) => t && String(t.key || "").split("|")[0])))) : null;   // 12.11 abschluss-ln-box
-  const ohneLn = [...schichtSchluessel].filter((k) => lnOffen(lnState[k]) && !(laut07 && laut07.has(k))).length;
+  const n3Dok = n3An(N3_SCHALTER.abschlussLnDokumente) ? abschlussDokumente(dokumente) : null; const n3Index = n3Dok ? abgeleiteteLnIndex(n3Dok) : null;   // Z1 N3 HAUT 8 (AUS : null, la ligne d'hier)
+  const laut07 = Array.isArray(wochen) ? lnVorhandenLautBox(wochen, lnState, new Set(zaehlende.map((e) => e.weekTag).concat((nachweisTage || []).map((t) => t && String(t.key || "").split("|")[0]))), n3Dok) : null;   // 12.11 abschluss-ln-box
+  const dokDeckt = (k) => !!n3Dok && lnDokumentDeckt(k, n3Dok, n3Index);   // Z1 N3 HAUT 8
+  const ohneLn = [...schichtSchluessel].filter((k) => lnOffen(lnState[k]) && !(laut07 && laut07.has(k)) && !dokDeckt(k)).length;
   // S06 (KONF2) — LES NACHWEISE SANS SCHICHT. Le mois ne se déclare pas prêt
   // pendant qu'un Leistungsnachweis qu'il TIENT n'est pas accepté, même si
   // plus aucun nom ne porte sa journée. L'exclusion se fait sur TOUS les
@@ -194,7 +226,7 @@ export function abschlussPruefung({
     const rec = lnRecMitInhalt(lnState[t.key]);   // la coquille vide = pas de rec
     // Pas de rec = personne n'a rien déposé et personne n'a rien promis : on
     // ne fabrique pas un manque là où la maison ne tient rien.
-    if (rec && lnOffen(rec) && !(laut07 && laut07.has(t.key))) ohneSchicht.add(t.key);   // 12.11 abschluss-ln-box
+    if (rec && lnOffen(rec) && !(laut07 && laut07.has(t.key)) && !dokDeckt(t.key)) ohneSchicht.add(t.key);   // 12.11 abschluss-ln-box ; Z1 N3 HAUT 8
   });
   const ohneLnGesamt = ohneLn + ohneSchicht.size;
 
