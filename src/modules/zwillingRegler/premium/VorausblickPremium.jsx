@@ -4,11 +4,13 @@
 //   · UN chiffre fort : la plus grande lacune des 4 KW (« −4 · KW 51 »), ou « gedeckt » si c'est vrai et entièrement mesuré ;
 //   · les 4 KW en tuiles de statut (danger / attention / ok), lisibles d'un coup d'œil ;
 //   · « teilweise gemessen » dit ce qui manque et que les chiffres peuvent être plus hauts — jamais un 0 inventé ;
-//   · les Nachweise qui expirent avant un Einsatz : statut + quand, la liste entière à la demande.
+//   · les Nachweise qui expirent avant un Einsatz : statut + quand, la liste entière à la demande ;
+//   · clé zwilling:alle_sinne_1213 AN : l'enveloppe LV jusqu'à la fin du projet et l'inhabituel du Wochenplan (d.lv,
+//     d.ungewoehnlich, calculés par Vorausblick.jsx), côte à côte sur grand écran. AUS : d.lv/d.ungewoehnlich absents, rien.
 // ============================================================
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
-import { NICHT_GEMESSEN } from "../etape6/vorausblick.js";
+import { NICHT_GEMESSEN, ZU_WENIG_VERLAUF } from "../etape6/vorausblick.js";
 import { Zp, ZpKarte, ZpKopf, ZpZahlen, ZpZahl, ZpAbschnitt, ZpListe, ZpZeile, ZpStatus, ZpLeer, ZpFehler, ZpAktion } from "./Teile.jsx";
 
 const ZEIGEN = 4;
@@ -51,6 +53,7 @@ export default function VorausblickPremium({ d }) {
             {gemessen && fehlend.length ? <div><ZpStatus stand="ungemessen">{tt("Teilweise gemessen — nicht gelesen:")} {fehlend.map((f) => tt(QUELLE_TEXT[f] || f)).join(", ")}</ZpStatus></div> : null}
           </ZpAbschnitt>
         ) : null}
+        <div className="zp-raster" data-drei="">
         {ap ? (
           <ZpAbschnitt titel={tt("Nachweise, die vor einem Einsatz ablaufen")} zahl={treffer.length || null} anker="zwilling.vorausblick.ablauf">
             {ap.stand === NICHT_GEMESSEN ? <ZpLeer ungemessen titel={tt("Nicht gemessen")} text={tt("Dokumente oder Plan sind nicht geladen.")} />
@@ -68,6 +71,36 @@ export default function VorausblickPremium({ d }) {
               )}
           </ZpAbschnitt>
         ) : null}
+        {d && d.lv ? (
+          <ZpAbschnitt titel={tt("LV-Budget bis Projektende")} zahl={d.lv.stand !== NICHT_GEMESSEN && d.lv.alarme.length ? d.lv.alarme.length : null} anker="zwilling.vorausblick.lv">
+            {d.lv.stand === NICHT_GEMESSEN ? <ZpLeer ungemessen titel={tt("Nicht gemessen")} text={tt("Die Projekte sind nicht geladen.")} />
+              : !d.lv.alarme.length ? <ZpLeer titel={tt("Kein LV-Budget läuft vor Projektende aus.")} /> : (
+                <ZpListe label={tt("LV-Budget bis Projektende")}>
+                  {d.lv.alarme.slice(0, ZEIGEN).map((x) => (
+                    <ZpZeile key={x.id} data-lv={x.id} titel={x.titel} meta={x.geschaetzt ? tt("geschätzt — Hochrechnung bis Projektende, noch nicht gemessen") : ""}
+                      rechts={<ZpStatus stand={x.prioritaet === "kritisch" ? "gefahr" : x.geschaetzt ? "info" : "warn"}>{tt(x.prioritaet === "kritisch" ? "erschöpft" : x.geschaetzt ? "Prognose" : "Alarm")}</ZpStatus>} />
+                  ))}
+                  {d.lv.alarme.length > ZEIGEN ? <ZpZeile titel={`${tt("und")} ${d.lv.alarme.length - ZEIGEN} ${tt("weitere")}`} /> : null}
+                </ZpListe>
+              )}
+          </ZpAbschnitt>
+        ) : null}
+        {d && d.ungewoehnlich ? (
+          <ZpAbschnitt titel={tt("Ungewöhnlich im Wochenplan")} zahl={d.ungewoehnlich.ausreisser && d.ungewoehnlich.ausreisser.length ? d.ungewoehnlich.ausreisser.length : null} anker="zwilling.vorausblick.ungewoehnlich">
+            {d.ungewoehnlich.stand === NICHT_GEMESSEN ? <ZpLeer ungemessen titel={tt("Nicht gemessen")} text={tt("Der Wochenplan ist nicht geladen.")} />
+              : d.ungewoehnlich.stand === ZU_WENIG_VERLAUF ? <ZpLeer ungemessen titel={tt("Zu wenig Verlauf für einen Vergleich")} text={`${d.ungewoehnlich.punkte} ${tt("von")} ${d.ungewoehnlich.mindestens} ${tt("Wochen")}`} />
+              : !d.ungewoehnlich.ausreisser.length ? <ZpLeer titel={tt("Die geplanten Schichten liegen im üblichen Rahmen.")} /> : (
+                <ZpListe label={tt("Ungewöhnlich im Wochenplan")}>
+                  {d.ungewoehnlich.ausreisser.slice(0, ZEIGEN).map((x) => (
+                    <ZpZeile key={x.titel} data-ausreisser={x.titel} titel={x.titel}
+                      meta={`${x.wert} ${tt(x.wert === 1 ? "Schicht" : "Schichten")}${d.ungewoehnlich.roh && Number.isFinite(d.ungewoehnlich.roh.median) ? ` · ${tt("üblich")} ${Number(d.ungewoehnlich.roh.median).toLocaleString("de-DE", { maximumFractionDigits: 1 })}` : ""}`}
+                      rechts={<ZpStatus stand="warn">{tt(x.richtung === "hoch" ? "deutlich mehr als üblich" : "deutlich weniger als üblich")}</ZpStatus>} />
+                  ))}
+                </ZpListe>
+              )}
+          </ZpAbschnitt>
+        ) : null}
+        </div>
       </ZpKarte>
     </Zp>
   );

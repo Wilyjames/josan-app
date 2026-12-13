@@ -270,6 +270,25 @@ describe("Lage · Vorausblick (etape6/components/Vorausblick.jsx)", () => {
     expect(nie).toContain("Nicht gemessen");
     expect(nie).not.toMatch(/>0</);
   });
+  it("AN + zwilling:alle_sinne_1213 : l'enveloppe LV et l'inhabituel en premium ; sans eux, rien de plus", async () => {
+    await lade({ "zwilling:ablauf_kontrolle_1213": "an", "zwilling:alle_sinne_1213": "an", ...P });
+    const { default: VB } = await import("../etape6/components/Vorausblick.jsx");
+    const SINNE = { ...VOLL, lv: { stand: "gemessen", alarme: [{ id: "p1:l2", titel: "Projekt (erfunden) · Los 2: erschöpft", prioritaet: "kritisch" }, { id: "p2:l1", titel: "Projekt B (erfunden) · Los 1: Prognose", geschaetzt: true }] },
+      ungewoehnlich: { stand: "gemessen", ausreisser: [{ titel: "KW 50", wert: 48, richtung: "hoch" }], roh: { median: 20.5 } } };
+    const html = r(h(VB, { start: SINNE }));
+    sauber(html);
+    expect(html).toContain('data-anker="zwilling.vorausblick.lv"');
+    expect(html).toContain('data-lv="p1:l2"');
+    expect(html).toContain("erschöpft");
+    expect(html).toContain("Hochrechnung bis Projektende");
+    expect(html).toContain('data-anker="zwilling.vorausblick.ungewoehnlich"');
+    expect(html).toContain("deutlich mehr als üblich");
+    expect(html).toContain("üblich 20,5");
+    const kurz = r(h(VB, { start: { ...VOLL, lv: { stand: "nicht_gemessen", alarme: [] }, ungewoehnlich: { stand: "zu_wenig_verlauf", punkte: 3, mindestens: 5, ausreisser: [] } } }));
+    expect(kurz).toContain("Die Projekte sind nicht geladen.");
+    expect(kurz).toContain("Zu wenig Verlauf für einen Vergleich");
+    expect(r(h(VB, { start: VOLL }))).not.toContain("zwilling.vorausblick.lv");
+  });
 });
 
 describe("Raccords 3 et 6 (r36/*.jsx) : Wirkung, Erfahrung, Lücke, Radar, Gerettete Stunden", () => {
