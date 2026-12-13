@@ -145,3 +145,14 @@ Fusion `z1/zwilling-fusion-1213` d'abord (86b44406dc), dans 3529e6f760.
 Captures (scènes, vrais composants) à 390, 1440 et 2560 px, en clair et en sombre : chaîne `?z=fehlt`, Gesendet, Tank. Rien n'est coupé et la page ne déborde pas.
 
 Mes messages à Z1 portaient deux sha faux (« 9e8f2e1c24 », « 1ca2c5c3e5 »). Les bons sha sont ceux ci-dessus.
+
+## 8. Tableau C, ligne 101 — Profil › Nachweise : les Schichten qu'il perdrait (13.12)
+
+- Avant : Heute (« Dein Stand ») disait « sonst fällt deine Schicht am … weg ». Le Profil, là où le MA renouvelle sa pièce, disait seulement « noch 2 Tage ».
+- Maintenant, clé `ma:zwilling_einfach_1213` allumée : sous la pièce, « Sonst fällt deine Schicht am Mi 16.12. weg (und 1 weitere Schicht). ». Pièce déjà échue : « Deine Schicht am … fällt weg — bitte erneuern. ».
+- La règle n'est pas nouvelle : `nachweisFolgen.js` range par pièce les dossiers de `vorschauFuerPerson`, la même Vorschau qu'Heute. Seules comptent les Schichten après la fin de la pièce, et dont la fonction exige cette pièce. Un Sehtest qu'aucune Schicht n'exige ne dit rien.
+- Plan ou pièces pas lus : rien n'est écrit, jamais « rien en jeu ».
+- Clé éteinte : la carte d'avant.
+- `ProfilMaquette.jsx` garde ses 929 lignes (garde-fou m8) : trois lignes existantes prolongées, aucune ajoutée.
+- Banc : `src/modules/ma-profil/__tests__/nachweis-folgen-1213.test.jsx` (règle, « pas lu », Profil clé AN et AUS).
+- Scène : `src/__tests__/q8-ma-app-1213/browser/profil-nachweis-folge.*` (le vrai Profil, aucun réseau). Captures 390 et 1440, clair et sombre : la phrase entre, la page ne déborde pas.
