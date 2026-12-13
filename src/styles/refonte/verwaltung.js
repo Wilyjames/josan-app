@@ -238,4 +238,12 @@ fieldset.diagnose .dg-mono{overflow-wrap:break-word;min-width:0}
    occupait une case de la grille à trois colonnes, 206 px, en serpent ; elle court sous les champs. */
 .stamm-schirm .param-grid>.hint{grid-column:1/-1}
 /* ---- fin ANKER-css-seite-stamm ---- */
+/* Q10 (13.12) · MONITEUR DU BUREAU (2560 x 1080, Wortlaut 489) : Mein Konto empilait ses quatre cartes sur 2192 px,
+   le formulaire tasse a gauche et de grands vides. Des 1800 px les cartes se rangent en colonnes equilibrees
+   (3 a 2560, 2 a 1920), dans l ordre de lecture ; la barre des rubriques garde toute la largeur. Sous 1800 px : rien. */
+@media (min-width:1800px){
+.konto-schirm.rf-verwaltung-konto{column-width:640px;column-gap:var(--sp-5)}
+.konto-schirm.rf-verwaltung-konto>.zentrale{column-span:all}
+.konto-schirm.rf-verwaltung-konto>.sec{break-inside:avoid;display:block;width:100%;margin-top:0;margin-bottom:var(--sp-5)}
+}
 `;

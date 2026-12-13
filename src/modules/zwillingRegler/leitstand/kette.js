@@ -16,6 +16,8 @@
 //   · Le Soll : historique hebdomadaire (zwilling_kette_woche) → Historie, valeur atteignable, proposition de resserrer un
 //     Soll tenu 4 semaines, signal « nie erreicht » ; le Soll des profils descend du Soll général.
 // ============================================================
+import { messungAn } from "../messung/schalter.js";   // MESURE · ligne 53
+import { ketteSchaetzen, istSchaetzung } from "../messung/schaetzung.js";
 import { weekEinsaetze, geplanteSchicht } from "../../../lib/woche.js";
 import { dayDate, isoDay } from "../../../lib/dates.js";
 import { istKeinName } from "../../../lib/dispo/wocheErsetzenPlan.js";
@@ -23,7 +25,8 @@ import { sollLvGruppen } from "../../projekte/sollLvGruppen1212.js";
 import { trackerParameter } from "../../projekte/trackerEinstellungen.js";
 import { gehoertZuProjekt } from "../../projekte/logic.js";
 import { GLIEDER, BEDINGUNGEN, STARTWERTE, ketteSumme, sollAbleiten, historienSoll, sollJeGlied } from "../stundenKette.js";
-import { schichtWeg } from "../kettePremium/wahrheit.js";
+import { schichtWeg, freigabeStufe } from "../kettePremium/wahrheit.js";
+import { bedingungSollKarte, eineSeiteSollAn } from "../eineSeite/sollZieleRein.js";   // HF1 ligne 13
 import { q1KonzeptAn, gesamtAbgeleitet, verlustBudget } from "../q1Konzept/q1Konzept.js";   // Q1 (zwilling:q1_konzept_1213) : rangs 2-4 du Soll, budgets des profils ; AUS : rien
 
 const R1 = (x) => Math.round(x * 10) / 10;
@@ -37,7 +40,8 @@ const plusTage = (iso, n) => { const d = new Date(`${iso}T12:00:00Z`); d.setUTCD
 const werktag = (iso) => { const w = new Date(`${iso}T12:00:00Z`).getUTCDay(); return w >= 1 && w <= 5; };
 
 /** Les projets actifs (ni supprimés, ni archivés). */
-export const aktiveProjekte = (projekte) => (Array.isArray(projekte) ? projekte : []).filter((p) => p && !p.geloescht && !p.archiviert);
+export { aktiveProjekte, bilanzStunden } from "./lvAbrufe.js";   // MESURE · ligne 32 : sortis (aucun cycle d'import)
+import { aktiveProjekte, bilanzStunden } from "./lvAbrufe.js";
 
 // ------------------------------------------------------------
 //  ① LE SOLL DU PROJET : l'enveloppe commandée, sinon rien (l'appelant garde le plan).
@@ -67,22 +71,6 @@ export function wochenAnteil(projekt, montag) {
   return woche / alle;
 }
 
-/** Les heures du LV appelées (Abrufe des LN) dans [von, bis] : positions en heures seulement, quantités seules. */
-export function bilanzStunden(projekt, von, bis) {
-  let h = 0, gefunden = false;
-  for (const los of (projekt && Array.isArray(projekt.lose) ? projekt.lose : [])) {
-    if (!los) continue;
-    const stundenPos = new Set((los.positionen || []).filter((p) => p && /^h$|^std/i.test(txt(p.einheit))).map((p) => txt(p.nr).replace(/\.+$/, "")));
-    if (!stundenPos.size) continue;
-    gefunden = true;
-    for (const a of los.abrufe || []) {
-      const d = txt(a && a.datum).slice(0, 10);
-      if (!a || !isoOk(d) || d < von || d > bis) continue;
-      for (const [nr, m] of Object.entries(a.mengen || {})) if (stundenPos.has(txt(nr).replace(/\.+$/, ""))) h += num(m) || 0;
-    }
-  }
-  return gefunden ? R1(h) : null;
-}
 
 // ------------------------------------------------------------
 //  ② LA MESURE COMPLÈTE D'UNE SEMAINE (et la Schicht qui se perd).
@@ -115,6 +103,7 @@ export function wocheMessenVoll(week, { lnState = null, istState = null, projekt
   const proj = aktiveProjekte(projekte);
   let durchGelesen = false;
   const wq = !vorschau && wahr && typeof wahr === "object" ? { durch: wahr.durch || null, ist: wahr.ist || null, anwesen: wahr.anwesen || null, ln: lnGelesen ? lnState : null } : null;
+  let abgeschlossen = 0;   // ligne 31 : heures freigegeben d'un mois clos (sous `wahr`, clôture lue)
   const beurteilt = { 4: 0, 5: 0, 6: 0 };   // heures jugées (ja ou nein) par maillon — sous `wahr`
   const alle = weekEinsaetze(week);
   for (const e of alle) if (e && (e.durchgefuehrt === true || e.konstatOffen === true)) durchGelesen = true;
@@ -145,11 +134,14 @@ export function wocheMessenVoll(week, { lnState = null, istState = null, projekt
     const m = (jeProjekt[schluessel] ||= { glieder: {}, projektId: p ? p.id : null, montag });
     const add = (nr, h, quelle, extra = {}) => { const g = (m.glieder[nr] ||= { stunden: 0, offen: 0, quelle, stand, ...extra }); g.stunden += h; };
     add(1, stunden, "Wochenplan (alle Schichten, auch Ausfälle)");
-    add(2, geplant ? stunden : 0, "Wochenplan");
-    add(3, bestaetigt ? stunden : 0, "Bestätigungen");
+    // ligne 44 (HF1) : sous `wahr`, les maillons 2 et 3 suivent LE chemin de la Kette der Stunde (schichtWeg) — une Schicht
+    //   constatée « nicht durchgeführt » était planifiée : sa perte appartient au maillon 4, pas au maillon 2. Une seule unité.
+    const w = wq ? schichtWeg(e, week.tag || e.weekTag, wq) : null;
+    add(2, (w ? w[2] === "ja" : geplant) ? stunden : 0, "Wochenplan");
+    add(3, (w ? w[3] === "ja" : bestaetigt) ? stunden : 0, "Bestätigungen");
     if (wq) {
-      const w = schichtWeg(e, week.tag || e.weekTag, wq);
-      const w6 = w[5] === "ja" || w[5] === "offen" ? (freigegeben ? "ja" : "offen") : null;
+      const w6 = freigabeStufe(w[5], istGelesen ? istState[e.id] : null);   // ligne 31 : la règle commune avec la Kette der Stunde
+      if (w6 === "ja" && wahr.abschluss && typeof wahr.abschluss === "object" && wahr.abschluss[iso.slice(0, 7)] === "geschlossen") abgeschlossen += stunden;
       const zaehle = (nr, s, quelle) => {
         add(nr, s === "ja" || s === "offen" ? stunden : 0, quelle);
         if (s === "offen") m.glieder[nr].offen += stunden;
@@ -157,7 +149,7 @@ export function wocheMessenVoll(week, { lnState = null, istState = null, projekt
       };
       zaehle(4, w[4], "Durchführung, Ist-Zeiten, Anwesenheit, LN");
       if (lnGelesen) zaehle(5, w[5], "Leistungsnachweise");
-      if (istGelesen) zaehle(6, w6, "Zeitbefund (Status der Freigabe)");
+      if (istGelesen) zaehle(6, w6, `Zeitbefund (Status der Freigabe)${wahr.abschluss && typeof wahr.abschluss === "object" ? " · Monatsabschluss" : ""}`);
       einsaetze.push({ e, sid: sidVon(week, e), iso, stunden, projekt: schluessel, baustelle: txt(e.baustelle) || "—", geplant,
         stufen: { 2: w[2] === "ja", 3: w[3] === "ja", 4: w[4] != null && w[4] !== "nein", 5: w[5] != null && w[5] !== "nein", 6: w6 != null } });
       continue;
@@ -179,23 +171,41 @@ export function wocheMessenVoll(week, { lnState = null, istState = null, projekt
     if (!p || !montag) continue;
     const soll = projektSoll(p);
     const anteil = soll ? wochenAnteil(p, montag) : null;
-    if (soll && anteil != null) m.glieder[1] = { stunden: R1(soll.stunden * anteil), quelle: soll.quelle === "lv" ? "LV-Hülle, anteilig je Woche" : "Soll je Funktion (Projekt), anteilig je Woche", stand, geschaetzt: true, vertrag: true };
+    // MESURE · 44-bis (demande de la propriétaire, 13.12 ; clé zwilling:messung_alles_1213) : « Beauftragt » = les heures
+    // PLANIFIÉES (plan des Einsätze) pour tous les chantiers — l'enveloppe du contrat n'existe que pour les projets du
+    // Projektmanager ; elle n'écrase plus le plan et reste lisible à côté (`huelle`). AUS : l'enveloppe, comme hier.
+    if (soll && anteil != null && messungAn() && m.glieder[1]) m.glieder[1].huelle = { stunden: R1(soll.stunden * anteil), quelle: soll.quelle === "lv" ? "LV-Hülle, anteilig je Woche" : "Soll je Funktion (Projekt), anteilig je Woche" };
+    else if (soll && anteil != null) m.glieder[1] = { stunden: R1(soll.stunden * anteil), quelle: soll.quelle === "lv" ? "LV-Hülle, anteilig je Woche" : "Soll je Funktion (Projekt), anteilig je Woche", stand, geschaetzt: true, vertrag: true };
     if (!vorschau) {
       const b = bilanzStunden(p, montag, bis && bis < plusTage(montag, 6) ? bis : plusTage(montag, 6));
-      if (b != null) m.glieder[7] = { stunden: b, quelle: "LV-Tracker (Abrufe der LN, nur Mengen)", stand };
+      if (b != null && wq && messungAn()) {
+        // MESURE · ligne 32 (clé zwilling:messung_alles_1213), dans le Leitstand comme dans la Kette der Stunde : les heures
+        // appelées, bornées par les heures nachgewiesen (ja) du projet ; le reste des heures encore en route est « offen »
+        // (un Abruf peut encore venir) — jamais une perte inventée au maillon 7.
+        const vor = [6, 5, 4, 3].map((nr) => m.glieder[nr]).find(Boolean);
+        const unterwegs = vor ? vor.stunden : 0;
+        const g5 = m.glieder[5];
+        const ja = Math.min(b, g5 ? Math.max(0, g5.stunden - (g5.offen || 0)) : 0, unterwegs);
+        m.glieder[7] = { stunden: unterwegs, offen: Math.max(0, unterwegs - ja), quelle: "LV-Tracker (Abrufe der LN, nur Mengen)", stand };
+      } else if (b != null) m.glieder[7] = { stunden: b, quelle: "LV-Tracker (Abrufe der LN, nur Mengen)", stand };
     }
     void k;
   }
-  return { jeProjekt, einsaetze };
+  if (wq && messungAn() && !vorschau && Object.values(jeProjekt).some((m) => m.glieder[7])) {   // MESURE · ligne 32 : un chantier sans LV en heures reste « offen » au maillon 7
+    for (const m of Object.values(jeProjekt)) if (!m.glieder[7]) { const vor = [6, 5, 4, 3].map((nr) => m.glieder[nr]).find(Boolean); const u = vor ? vor.stunden : 0; m.glieder[7] = { stunden: u, offen: u, quelle: "LV-Tracker (Abrufe der LN, nur Mengen)", stand }; }
+  }
+  return { jeProjekt, einsaetze, ...(wq && wahr.abschluss && typeof wahr.abschluss === "object" && istGelesen ? { abgeschlossen } : {}) };
 }
 
 /** Plusieurs semaines : additionnées par projet. */
 export function wochenMessenVoll(weeks = [], opt = {}) {
   const jeProjekt = {};
   const einsaetze = [];
+  let abgeschlossen = null;   // ligne 31
   for (const w of weeks || []) {
     const m = wocheMessenVoll(w, opt);
     einsaetze.push(...m.einsaetze);
+    if (m.abgeschlossen != null) abgeschlossen = (abgeschlossen || 0) + m.abgeschlossen;
     for (const [k, v] of Object.entries(m.jeProjekt)) {
       const z = (jeProjekt[k] ||= { glieder: {}, projektId: v.projektId });
       for (const [nr, g] of Object.entries(v.glieder)) {
@@ -206,7 +216,7 @@ export function wochenMessenVoll(weeks = [], opt = {}) {
       }
     }
   }
-  return { jeProjekt, einsaetze };
+  return { jeProjekt, einsaetze, ...(abgeschlossen != null ? { abgeschlossen } : {}) };
 }
 
 // ------------------------------------------------------------
@@ -283,9 +293,15 @@ export function gliedAnzeige(g, fmt) {
 /** Toute la chaîne d'une ou plusieurs semaines. */
 export function ketteVoll(weeks, opt = {}) {
   const m = wochenMessenVoll(weeks, opt);
-  const kette = ketteSumme(m.jeProjekt);
-  offenAnhaengen(kette, m.jeProjekt);
-  return { kette, einsaetze: m.einsaetze, gemessen: new Set(kette.glieder.filter((g) => g.gemessen).map((g) => g.nr)) };
+  // MESURE · ligne 53 (zwilling:messung_alles_1213) : `opt.historie` (lignes zwilling_kette_woche) → les maillons 4-6
+  // manquants reçoivent l'estimation de l'observateur, marquée ; jamais en aperçu, jamais comptée « gemessen ».
+  const schaetzen = !!(opt.historie && !opt.vorschau && messungAn());
+  const jeProjekt = schaetzen ? ketteSchaetzen(m.jeProjekt, opt.historie.zeilen || []) : m.jeProjekt;
+  const kette = ketteSumme(jeProjekt);
+  offenAnhaengen(kette, jeProjekt);
+  const g6 = kette.glieder.find((g) => g.nr === 6);   // ligne 31 : les heures freigegeben d'un mois clos, comme la Kette der Stunde
+  if (g6 && m.abgeschlossen != null && g6.gemessen) g6.abgeschlossen = R1(m.abgeschlossen);
+  return { kette, einsaetze: m.einsaetze, gemessen: new Set(kette.glieder.filter((g) => g.gemessen && !(schaetzen && istSchaetzung(g))).map((g) => g.nr)) };
 }
 
 // ------------------------------------------------------------
@@ -340,6 +356,17 @@ export function sollJeGliederVoll(serverSoll = [], anteile = {}, { vertrag = {},
     if (!s) continue;
     out[g.nr] = { ...s, ...sollBewertung(anteile[g.nr] || [], s.wert), messbar: gemessen ? gemessen.has(g.nr) : true };
   }
+  // Q1 (décision Z1 « goulot = écart au Soll ») : la chaîne est cumulative — un maillon ne doit jamais plus que celui d'avant.
+  // Clé AN : chaque Soll est plafonné par le Soll du maillon précédent (gedeckelt = le maillon qui le plafonne). AUS : rien.
+  if (q1) {
+    let vorher = null, von = null;
+    for (const g of GLIEDER) {
+      const o = out[g.nr];
+      if (!o) continue;
+      if (vorher != null && Number(o.wert) > vorher) out[g.nr] = { ...o, wert: vorher, gedeckelt: von, ...sollBewertung(anteile[g.nr] || [], vorher) };
+      vorher = Number(out[g.nr].wert); von = g.nr;
+    }
+  }
   return out;
 }
 
@@ -365,7 +392,10 @@ export function sollBewertung(werte = [], soll) {
  * son écart = ce qui manque à ce Soll ; son POIDS = sa perte / la Lücke générale. Les profils des conditions pèsent leurs
  * heures bloquées. → { [profil]: { soll_h, ist_h, verlust_h, gewicht, glieder:[nr…] } }
  */
-export function profilSollAusGesamt(kette, soll = {}, bedingungen = []) {
+export function profilSollAusGesamt(kette, soll = {}, bedingungen = [], { leitung = null } = {}) {
+  // HF1 ligne 13 (zwilling:regler_eine_seite_1213) : le Soll d'une condition réglé par la Leitung sur la page Regler
+  // (zwilling_soll « bedingung:<clé> », heures bloquées admises par semaine). Clé éteinte ou rien de réglé : 0, comme hier.
+  const bedSoll = leitung && eineSeiteSollAn() ? bedingungSollKarte({ soll: leitung }) : {};
   const out = {};
   if (!kette || !kette.glieder) return out;
   const basis = kette.glieder[0] && kette.glieder[0].gemessen ? kette.glieder[0].wirksam : null;
@@ -379,6 +409,7 @@ export function profilSollAusGesamt(kette, soll = {}, bedingungen = []) {
     if (s && basis != null) o.soll_h = sollJeGlied(basis, s.wert) || 0;
     o.ist_h = g.wirksam || 0;
     o.verlust_h = R1(o.verlust_h + (g.verlust || 0));
+    if (istSchaetzung(g) && g.verlust > 0) o.geschaetzt = true;   // MESURE · ligne 53 : une perte estimée est dite estimée là où elle entre
   }
   for (const b of bedingungen || []) {
     if (!b || b.stunden == null || !(b.stunden > 0)) continue;
@@ -405,8 +436,17 @@ export function profilSollAusGesamt(kette, soll = {}, bedingungen = []) {
       if (o.blockiert_h == null) o.blockiert_h = 0;
     }
   }
-  const summe = Object.values(out).reduce((s, o) => s + o.verlust_h + (o.blockiert_h || 0), 0) || luecke;
-  for (const o of Object.values(out)) o.gewicht = summe > 0 ? Math.round(((o.verlust_h + (o.blockiert_h || 0)) / summe) * 1000) / 1000 : 0;
+  for (const b of bedingungen || []) {   // ligne 13 : le Soll de la Leitung remplace le 0 de départ
+    const bs = b && b.profil ? bedSoll[b.key] : null;
+    if (!bs || bs.einheit !== "stunden" || !(bs.wert > 0) || !out[b.profil]) continue;
+    const o = out[b.profil];
+    o.blockiert_soll_h = R1((o.blockiert_soll_quelle === "leitung" ? o.blockiert_soll_h || 0 : 0) + bs.wert);
+    o.blockiert_soll_quelle = "leitung";
+  }
+  // ligne 13 : une condition ne pèse que ce qu'elle bloque AU-DELÀ du Soll admis par la Leitung (sans Soll réglé : tout, comme hier)
+  const traegt = (o) => (o.blockiert_soll_quelle === "leitung" ? Math.max(0, (o.blockiert_h || 0) - o.blockiert_soll_h) : (o.blockiert_h || 0));
+  const summe = Object.values(out).reduce((s, o) => s + o.verlust_h + traegt(o), 0) || luecke;
+  for (const o of Object.values(out)) o.gewicht = summe > 0 ? Math.round(((o.verlust_h + traegt(o)) / summe) * 1000) / 1000 : 0;
   return out;
 }
 

@@ -17,6 +17,7 @@
 //  La durée mesurée de ce jour est écrite dans la sortie du banc et reprise
 //  au compte rendu du lot (docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/K2.md).
 // ============================================================
+import { tzZurueck } from "./_tz-berlin.js";   // rouge-t1 (13.12) : EN PREMIER, comme banc-spielen (Z1-HF4) — le joueur exige Europe/Berlin (spieler.mjs zeitzonePruefen) ; sous TZ=UTC le banc tombait sur ce refus
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { mkdtempSync, rmSync } from "node:fs";
 import { join } from "node:path";
@@ -117,6 +118,7 @@ beforeAll(async () => {
 }, 600000);
 afterAll(() => {
   vi.useRealTimers();
+  tzZurueck();   // rouge-t1 (13.12) : le fuseau d’avant le banc
   try { rmSync(TMP, { recursive: true, force: true }); } catch { /* dossier temporaire */ }
 });
 

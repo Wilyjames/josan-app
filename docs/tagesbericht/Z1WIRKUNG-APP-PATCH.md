@@ -1,7 +1,7 @@
 # Z1WIRKUNG — App.jsx, 2 lignes (13.12, Z1 ligne 202 ⑤ « Wirkung dieser Änderung »)
 
 Rapport : docs/z1-rapports/q11-perf-1213.md §13. Fichier sous arbitrage : **changement minimal**, deux lignes existantes,
-aucune ligne neuve (App.jsx garde 22520 lignes ; les numéros des autres couches ne bougent pas). Couche posée **après F5B**,
+aucune ligne neuve (App.jsx garde 22520 lignes ; les numéros des autres couches ne bougent pas). Couche posée **après Z1L202** (fusion 6ad0172098 ; avant : après F5B),
 sur deux lignes qu'aucune autre couche ne touche. Chaque extrait « après » ne contient pas l'« avant » (_patchStand.js).
 Clé `zwilling:plan_wirkung_1213` : AUS, `planWirkungMerken` rend tout de suite (rien retenu, rien monté, rien lu) — le
 chemin d'écriture est celui d'hier, à l'octet (updateWeek → wocheAendern → porte Kontingent → saveWeekDebounced, 400 ms).

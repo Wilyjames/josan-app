@@ -13,10 +13,11 @@ import { SOLL_QUELLEN, sollJeGlied, frische, frischeText } from "../stundenKette
 import { REGEL_ANKER } from "../anker.js";
 import { verlusteJeGlied, gliedAnzeige } from "../leitstand/kette.js";
 import { wahrheitAn } from "../kettePremium/wahrheit.js";
-import { ZEITRAEUME } from "../leitstand/ausnahmen.js";
+import { ZEITRAEUME } from "../leitstand/ausnahmen.js"; import WocheNachspielen from "../q2/WocheNachspielen.jsx"; import { freiZeitraum } from "../q2/wocheNachspielen.js"; import { q2An } from "../q2/schalter.js"; import { hauptursache, hauptursacheText } from "../q2/hauptursache.js"; import { sollDatum, sollDatumText } from "../q2/sollDatum.js";   // Z1 Q2 ligne 80 (AUS : rien) · Z1 Q2 ligne 63 (AUS : rien)
 import { refusText } from "../leitstand/laden.js";
 import { Zp, ZpKarte, ZpKopf, ZpZahlen, ZpZahl, ZpKette, ZpUmschalter, ZpAbschnitt, ZpListe, ZpZeile, ZpStatus, ZpAktion, ZpBalken, ZpRuhig, ZpLeer, ZpFehler, ZpMeldung } from "./Teile.jsx";
 import { BilanzSchluss } from "../q1Konzept/BilanzSchluss.jsx";   // Q1 #33
+import { wirkungText } from "../q1Konzept/wirkung.js";   // Q1 #48 (zwilling:q1_konzept_1213) : AUS → aucune option ne porte d'effet
 
 const nf = (x, d = 1) => new Intl.NumberFormat("de-DE", { maximumFractionDigits: d }).format(x);
 const fmt = (h) => (h == null ? "—" : `${nf(h)} h`);
@@ -37,7 +38,7 @@ function Huelle({ marke, children }) {
 
 /** s : l'état de LeitstandAnsicht (daten, r, faelle, jetzt, darf, P, neu, onGehZu, zeitraum…, offen…, entwurf…, laeuft…, meldung…). */
 export default function LeitstandPremium({ s }) {
-  const { daten, r, faelle, jetzt, darf, P, neu, onGehZu, zeitraum, setZeitraum, offen, setOffen, entwurf, setEntwurf, laeuft, setLaeuft, meldung, setMeldung } = s;
+  const { daten, r, faelle, jetzt, darf, P, neu, onGehZu, heute = "", zeitraum, setZeitraum, offen, setOffen, entwurf, setEntwurf, laeuft, setLaeuft, meldung, setMeldung } = s;
   if (!daten) return <Huelle marke={tt("Gesamter Regelkreis")}><ZpLeer neutral titel={tt("Der Leitstand wird gemessen …")} /></Huelle>;
   if (!r) return <Huelle marke={tt("Gesamter Regelkreis")}><ZpFehler titel="Der Wochenplan ist nicht gelesen." text={tt("Keine Zahl wird geschätzt, solange der Plan fehlt.")} /></Huelle>;
 
@@ -47,7 +48,7 @@ export default function LeitstandPremium({ s }) {
   const sel = offen ? kette.glieder[offen - 1] : null;
   const selSoll = offen ? soll[offen] : null;
   const verl = offen ? verlusteJeGlied(offen, einsaetze, faelle, gemessen) : null;
-  const ZR = ZEITRAEUME.find((z) => z.key === zeitraum) || ZEITRAEUME[1];
+  const ZR = ZEITRAEUME.find((z) => z.key === zeitraum) || freiZeitraum(zeitraum, heute) || ZEITRAEUME[1];
   const geste = async (ziel, g, wert) => {
     setLaeuft(true); setMeldung(null);
     try {
@@ -88,16 +89,16 @@ export default function LeitstandPremium({ s }) {
         <ZpKopf marke={`${tt("Gesamter Regelkreis")} · ${tt(frischeText(f))}`} titel={tt("Leitstand")}
           satz={`${tt(ZR.satz)} ${tt("Jede beauftragte Stunde bis in die Bilanz — gemessen, nie eingetippt.")}`}
           rechts={<ZpUmschalter label={tt("Zeitraum")} wert={zeitraum} optionen={ZEITRAEUME.map((z) => ({ key: z.key, label: tt(z.label) }))}
-            onWahl={(k) => { setZeitraum(k); setOffen(null); setMeldung(null); }} />} />
+            onWahl={(k) => { setZeitraum(k); setOffen(null); setMeldung(null); }} />} /><WocheNachspielen zeitraum={zeitraum} heute={heute} daten={daten} kette={kette} waehlen={(k) => { setZeitraum(k); setOffen(null); setMeldung(null); }} />
         <ZpZahlen label={tt("Zustand")}>
           {kacheln.map((k) => (
             <ZpZahl key={k.key} anker={`zwilling.leitstand.${k.key}`} label={tt(k.titel)} wert={k.wert == null ? null : k.einheit ? nf(k.wert) : tt(k.wert)} einheit={k.einheit}
               ton={k.key === "luecke" || k.key === "engpass" ? (k.ton === "ok" ? undefined : k.ton) : undefined} fuss={tt(k.unter)} />
           ))}
         </ZpZahlen>
-        {r.bilanz ? <BilanzSchluss bilanz={r.bilanz} /> : null}{/* Q1 #33 (zwilling:q1_konzept_1213) — AUS : rien */}
+        {r.bilanz ? <BilanzSchluss bilanz={r.bilanz} /> : null}{/* Q1 #33 (zwilling:q1_konzept_1213) — AUS : rien */}{r.bilanz ? <RegelSchleife kette={kette} aus={aus} onGehZu={onGehZu} jetzt={jetzt} /> : null}{/* Q1 #3 : la boucle agit jusqu'à écart 0 — AUS : rien */}
         <ZpKette label={tt("Die sieben Glieder")} glieder={glieder}
-          legende={engpass ? `${tt("Engpass")}: ${engpass.nr}. ${tt(engpass.label)} · − ${fmt(engpass.verlust)}` : tt("Kein Glied verliert Stunden.")} />
+          legende={engpass ? `${tt("Engpass")}: ${engpass.nr}. ${tt(engpass.label)} · − ${fmt(kette.engpassLuecke != null ? kette.engpassLuecke : engpass.verlust)}${kette.engpassLuecke != null ? ` ${tt("unter Soll")}` : ""}` : tt("engpassLuecke" in kette ? "Kein Glied liegt unter seinem Soll." : "Kein Glied verliert Stunden.")} />
         {sel ? (
           <div className="zp-detail" data-anker="zwilling.leitstand.detail" data-glied={sel.key}>
             <h3>{sel.nr}. {tt(sel.label)} · {tt(sel.modul)} · {tt(profilName(sel.profil))}</h3>
@@ -123,10 +124,10 @@ export default function LeitstandPremium({ s }) {
             </div>
             {selSoll && sel.nr > 1 ? (
               <>
-                <p><b>{tt("Soll")}</b> {pz(selSoll.wert)} {tt("der beauftragten Stunden")} · {tt(SOLL_QUELLEN.find((q) => q.key === selSoll.quelle).label)}
+                <p><b>{tt("Soll")}</b> {pz(selSoll.wert)} {tt("der beauftragten Stunden")} · {tt(SOLL_QUELLEN.find((q) => q.key === selSoll.quelle).label)}{q2An() ? <span data-zwilling="zwilling.leitstand.soll-datum"> · {sollDatumText(sollDatum(selSoll, { zeilen: daten && daten.historie ? daten.historie.zeilen : [], nr: sel.nr }), tt)}</span> : null}
                   {basis != null ? ` · ${fmt(sollJeGlied(basis, selSoll.wert))}` : ""}
                   {selSoll.erreichbar != null ? ` · ${tt("erreichbar")}: ${pz(selSoll.erreichbar)}` : ` · ${tt("erreichbar: noch zu wenig Verlauf")}`}</p>
-                {selSoll.nieErreicht ? <ZpStatus stand="warn">{tt("In den letzten Wochen nie erreicht — Soll prüfen oder die Ursache beheben.")}</ZpStatus> : null}
+                {selSoll.nieErreicht ? <ZpStatus stand="warn">{tt("In den letzten Wochen nie erreicht — Soll prüfen oder die Ursache beheben.")}</ZpStatus> : null}{q2An() && selSoll.nieErreicht ? <ZpStatus stand="warn"><span data-zwilling="zwilling.leitstand.hauptursache">{hauptursacheText(hauptursache(selSoll, verl), { fmt, tt })}</span></ZpStatus> : null}
                 {selSoll.vorschlag != null ? <ZpStatus stand="info">{tt("Vier Wochen gehalten — Vorschlag: enger stellen auf")} {pz(selSoll.vorschlag)}.</ZpStatus> : null}
                 {darf ? (
                   <div className="zp-reihe">
@@ -159,7 +160,7 @@ export default function LeitstandPremium({ s }) {
                       : <ZpStatus stand="offen">{a.faelle} {tt(a.faelle === 1 ? "Fall" : "Fälle")}</ZpStatus>}
                     mehr={<div className="zp-reihe">{a.optionen.map((o, j) => (
                       <ZpAktion key={`${o.text}:${j}`} art={i > 0 ? "leise" : j === 0 ? "prim" : "sek"} data-geste="leitstand-option" disabled={!onGehZu} title={ohneZiel} onClick={() => option(a, o, j)}>{tt(o.text)}</ZpAktion>
-                    ))}</div>} />
+                    ))}{a.optionen.slice(1).filter((o) => o.wirkung).map((o) => <span key={`w:${o.text}`} className="zp-zeile-meta" data-wirkung="" style={{ flexBasis: "100%" }}>{tt(o.text)} — {wirkungText(o.wirkung)}</span>)}</div>} />
                 ))}
               </ZpListe>
             ) : <ZpLeer titel={tt(faelle == null && wahrheitAn() ? "Die Fälle sind nicht gelesen — keine Ausnahme wird geschätzt." : "Keine Ausnahme mit Handlung offen.")} />}
@@ -171,7 +172,7 @@ export default function LeitstandPremium({ s }) {
               <ZpListe>
                 {gewListe.slice(0, 8).map((g) => (
                   <ZpZeile key={g.p} data-profil={g.p} titel={tt(profilName(g.p))} rechts={<b>{pz(g.gewicht)}</b>}
-                    meta={[g.soll_h ? `${tt("Soll")} ${fmt(g.soll_h)}` : "", g.verlust_h ? `${tt("Verlust")} ${fmt(g.verlust_h)}` : "", g.blockiert_h ? `${tt("blockiert")} ${fmt(g.blockiert_h)}` : ""].filter(Boolean).join(" · ")}
+                    meta={[g.soll_h ? `${tt("Soll")} ${fmt(g.soll_h)}` : "", g.verlust_h ? `${tt("Verlust")} ${fmt(g.verlust_h)}${g.geschaetzt ? ` (${tt("geschätzt")})` : ""}` : "", g.blockiert_h ? `${tt("blockiert")} ${fmt(g.blockiert_h)}${g.blockiert_soll_quelle === "leitung" ? ` (${tt("erlaubt")} ${fmt(g.blockiert_soll_h)})` : ""}` : ""].filter(Boolean).join(" · ")}
                     mehr={<ZpBalken anteil={Math.round(g.gewicht * 100)} label={tt(profilName(g.p))} />} />
                 ))}
               </ZpListe>
@@ -199,3 +200,4 @@ export default function LeitstandPremium({ s }) {
     </Zp>
   );
 }
+import { RegelSchleife } from "../q1Konzept/RegelSchleife.jsx";   // Q1 #3 (zwilling:q1_konzept_1213)

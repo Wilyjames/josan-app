@@ -36,6 +36,30 @@ export function vollHandelnAn() {
 const txt = (v) => (v == null ? "" : String(v)).trim();
 const liste = (v) => (Array.isArray(v) ? v : []);
 
+// ============================================================
+//  J2 · 13.12.2026 — TABLEAU C, LIGNE 350 (concept 14.2, Q5 : « le Ja des Aufträge MANQUE ») — clé `josan:eine_skala_1213`.
+//  Le Regler montre UNE échelle (`zwilling_autonomie_einheitlich`, onglet Selbstständigkeit) : le niveau fixé par la
+//  Leitung, sinon celui du Netz 0-3 repris en 1-4 (0 → 1, 1 → 2, 2 et 3 → 4), sinon le départ — sous le plafond de la
+//  ligne. Le « Ja » de Josan lisait une autre valeur (`zwilling_autonomie_stufe` : Leitung ou départ, sans le Netz) :
+//  le même geste pouvait être « Auto » dans le Netz et « vorbereiten » chez Josan. Clé allumée : Josan lit la ligne de
+//  l'échelle unique (source `zwillingEineSkala`) et dit d'où vient le niveau. Pas lue : la lecture d'hier.
+// ============================================================
+export const EINE_SKALA_SCHALTER = "josan:eine_skala_1213";
+export function eineSkalaAn() {
+  try { return schalterAn(EINE_SKALA_SCHALTER) === true; } catch { return false; }
+}
+export const EINE_SKALA_QUELLE = Object.freeze({ leitung: "von der Leitung", netz: "aus dem Netz", start: "Startwert" });
+const NETZ_NAME = Object.freeze({ 0: "(Aus)", 1: "(Vorschlagen)", 2: "(Auto mit Einspruch)", 3: "(Auto)" });
+/** La ligne de l'échelle unique : { stufe, quelle, netz } ou null (pas lue, ligne absente, niveau illisible). */
+export function eineSkalaZeile(katalogId, welt) {
+  const q = welt && welt.wissen ? welt.wissen.zwillingEineSkala : undefined;
+  const r = q && Array.isArray(q.zeilen) ? q.zeilen.find((x) => x && x.id === katalogId) : null;
+  const n = r ? Number(r.stufe) : NaN;
+  if (!r || !Number.isInteger(n) || n < 1 || n > 5) return null;
+  const netz = r.netz == null ? null : Number(r.netz);
+  return { stufe: n, quelle: txt(r.quelle) || null, netz: Number.isInteger(netz) ? netz : null };
+}
+
 /** Le niveau qu'un Auftrag demande (ch. 14) : ouvrir = informer (1), préparer = proposer (2), exécuter = « Ja » (3). */
 export const STUFE_NOETIG = Object.freeze({ [STUFE.ZEIGEN]: 1, [STUFE.VORBEREITEN]: 2, [STUFE.AUSFUEHREN]: 3 });
 /** Les noms des niveaux, comme le Regler (etape7/stand.js STUFEN), recopiés pour garder ce fichier pur. */
@@ -85,6 +109,8 @@ export function autonomieVon(auftragId, welt) {
   if (!z) return null;
   const q = welt && welt.wissen ? welt.wissen.zwillingAutonomie : undefined;
   const r = q && Array.isArray(q.zeilen) ? q.zeilen.find((x) => x && x.id === z.zeile) : null;
+  const eine = eineSkalaAn() ? eineSkalaZeile(z.zeile, welt) : null;   // J2 13.12 (tableau C l. 350) : l'échelle unique d'abord
+  if (eine) return { zeile: z.zeile, e: z.e, stufe: eine.stufe, grenze: r && Number(r.grenze) ? Number(r.grenze) : null, gelesen: true, quelle: eine.quelle, netz: eine.netz };
   if (r && Number.isFinite(Number(r.stufe))) {
     return { zeile: z.zeile, e: z.e, stufe: Number(r.stufe), grenze: Number(r.grenze) || null, gelesen: true };
   }
@@ -120,12 +146,12 @@ export function autonomieAnwenden(befehl, { welt = null, schirm = null } = {}) {
   if (!au) return befehl;
   const noetig = STUFE_NOETIG[a.stufe] || 3;
   const stufeText = `Stufe ${au.stufe} · ${STUFE_NAME[au.stufe] || ""}`.trim();
-  const herkunft = au.gelesen ? "" : " (nicht gelesen — es gilt der Startwert)";
+  const herkunft = au.gelesen ? (au.quelle ? ` (${EINE_SKALA_QUELLE[au.quelle] || au.quelle}${au.netz != null ? ` · Netz ${au.netz} ${NETZ_NAME[au.netz] || ""}`.trimEnd() : ""})` : "") : " (nicht gelesen — es gilt der Startwert)";
   const zeilen = [["Aktion im Katalog", au.e], ["Selbstständigkeit", `${stufeText}${herkunft}`]];
   if (au.stufe >= noetig) {
     return { ...befehl, autonomie: { ...au, noetig, erlaubt: true }, wartetAufJa: true,
       entwurf: befehl.entwurf || { art: "autonomie", zeilen },
-      pruefungen: [...liste(befehl.pruefungen), { art: "autonomie", stand: "ok", text: `Selbstständigkeit: ${stufeText} — genug für diesen Auftrag (er braucht Stufe ${noetig}); Josan führt ihn nach deinem Ja aus.` }] };
+      pruefungen: [...liste(befehl.pruefungen), { art: "autonomie", stand: "ok", text: `Selbstständigkeit: ${stufeText}${au.quelle ? herkunft : ""} — genug für diesen Auftrag (er braucht Stufe ${noetig}); Josan führt ihn nach deinem Ja aus.` }] };
   }
   const z = auftragZeile(a.id);
   const ziel = txt(schirm) || (z && z.schirm) || null;

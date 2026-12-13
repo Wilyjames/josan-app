@@ -30,6 +30,7 @@ import { fahrzeugBedarf, bedarfWochen } from "../modules/fuhrpark/planBedarf.js"
 import { rechnungOffenListe } from "../modules/todo/logic.js";
 import { mitVerbrauch } from "../modules/projekte/lvVerbrauch1213.js"; import { N3_SCHALTER, n3An } from "../lib/business1213.js";   // Z1 N3 (13.12)
 import { ansichtenVon } from "../lib/roles.js"; import { sGet } from "../lib/storage.js"; import { lnRepository } from "../modules/ln/repository.js"; import { rechnungRepository, RECHNUNG_QK } from "../modules/ln/rechnungRepository.js"; import { dokumenteListeAbfrage } from "../lib/dokument/listenLeser.js"; import { arbeitsunfallRepository } from "../modules/arbeitsunfall/repository.js";
+import { q2An } from "../modules/zwillingRegler/q2/schalter.js"; import { problemGemeldetQuelle } from "../modules/zwillingRegler/q2/chatProblem.js"; import { themenVon } from "../lib/roles.js";   // Z1 Q2 6.K2
 import { rechnungFehltAlleWochen, rechnungFehltVereint, rechnungUeberfaelligListe } from "../modules/ln/rechnungKreis1213.js"; import { bgFristListe } from "../modules/arbeitsunfall/bgFrist1213.js"; import { stundenOhneLvPosition } from "../modules/projekte/ohneLvPosition1213.js"; import { torDarf, TOR_QK, traegerOhneRechtLesen, traegerOhneRechtListe } from "../lib/n3TraegerOhneRecht1213.js";   // Z1 N3 Q2 (13.12) · 6.V5
 
 /** Z1 N3 (13.12) — les lectures des règles N3 : chacune sous SA clé ET pour un profil qui a la vue de la règle (sinon rien monté). */
@@ -76,7 +77,8 @@ const stand = (q) => (!q ? undefined : q.isError ? null : q.isSuccess ? q.data :
 export function useC2Quellen({ drole = null, week = null, data = null } = {}) {
   const an = c2An();
   const n3 = n3Abfragen(drole);   // Z1 N3 (13.12) : toutes clés N3 AUS → sig inchangé, aucune requête
-  const sig = Object.keys(an).sort().join(",") + (n3.sig ? "|n3:" + n3.sig : "");
+  const q2p = istProfil(drole) && q2An() && themenVon(drole).includes("problem");   // Z1 Q2 6.K2 : AUS → sig inchangé, aucune requête
+  const sig = Object.keys(an).sort().join(",") + (n3.sig ? "|n3:" + n3.sig : "") + (q2p ? "|q2:p" : "");
   const profil = istProfil(drole);
   const ab = c2Abfragen(an, drole);
   // Réserve m3/tb-app2 (bus n1ik) : seules les requêtes ALLUMÉES sont montées (tableau filtré pour useQueries). Une clé
@@ -95,13 +97,14 @@ export function useC2Quellen({ drole = null, week = null, data = null } = {}) {
     n3.ueber && { name: "zuo", queryKey: RECHNUNG_QK, queryFn: () => rechnungRepository.list() },
     n3.traeger && { name: "tor", queryKey: TOR_QK, queryFn: () => traegerOhneRechtLesen(), retry: false, staleTime: 60000 },   // Z1 N3 Q2 · 6.V5
     n3.bg && { name: "vb", queryKey: ["n3", "verbandbuch"], queryFn: () => arbeitsunfallRepository.verbandbuch(), retry: false, staleTime: 60000 },
+    q2p && { name: "msgs", queryKey: ["q2", "msgs"], queryFn: () => sGet("state:msgs", []), staleTime: 30000 },   // Z1 Q2 6.K2
   ].filter(Boolean);
   const ergebnisse = useQueries({ queries: defs.map(({ name, ...q }) => q) });   // eslint-disable-line no-unused-vars
   const q = {};
   defs.forEach((d, i) => { q[d.name] = ergebnisse[i]; });
   const tag = sig ? berlinTag(new Date()) : "";
   const anfD = stand(q.anf), tauschD = stand(q.tausch), lvD = stand(q.lv), matD = stand(q.mat), fpD = stand(q.fp);
-  const lnD = stand(q.ln), dokD = stand(q.dok), regD = stand(q.reg), zuoD = stand(q.zuo), vbD = q.vb && q.vb.isError ? undefined : stand(q.vb); const torD = q.tor && q.tor.isError && q.tor.error && q.tor.error.code === "42501" ? undefined : stand(q.tor);   // 6.V5 : un compte dont le profil PRINCIPAL n'est ni Administrator ni GF se tait (le serveur juge)   // Z1 N3 : un Verbandbuch refusé se tait (jamais « nicht gemessen » chez un profil sans lesen.verbandbuch)
+  const lnD = stand(q.ln), dokD = stand(q.dok), regD = stand(q.reg), zuoD = stand(q.zuo), vbD = q.vb && q.vb.isError ? undefined : stand(q.vb); const torD = q.tor && q.tor.isError && q.tor.error && q.tor.error.code === "42501" ? undefined : stand(q.tor); const msgsD = stand(q.msgs);   // 6.V5 : un compte dont le profil PRINCIPAL n'est ni Administrator ni GF se tait (le serveur juge)   // Z1 N3 : un Verbandbuch refusé se tait (jamais « nicht gemessen » chez un profil sans lesen.verbandbuch)
   return useMemo(() => {
     if (!sig || !profil) return C2_LEER;
     const w = {};
@@ -127,9 +130,10 @@ export function useC2Quellen({ drole = null, week = null, data = null } = {}) {
     if (n3.bg) w.bgAnzeigeFrist = vbD === undefined ? undefined : bgFristListe(vbD, tag);   // Z1 N3 HAUT 9
     if (n3.ohneLv) w.stundenOhneLv = !data || lvD === undefined ? undefined : lvD === null ? null : stundenOhneLvPosition(lvD.projekte, { weeks: data.weeks || [], nachtraege: lvD.nachtraege, heute: tag });   // Z1 N3 MOYEN : heures sans position au LV
     if (n3.traeger) w.traegerOhneRecht = torD === undefined ? undefined : torD === null ? null : traegerOhneRechtListe(torD);   // Z1 N3 Q2 · 6.V5
+    if (q2p) w.problemGemeldet = problemGemeldetQuelle(msgsD, data);   // Z1 Q2 6.K2 : le problème déclaré, lié à sa Schicht
     for (const k of Object.keys(w)) if (w[k] === undefined) delete w[k];
     return Object.keys(w).length ? Object.freeze(w) : C2_LEER;
-  }, [sig, profil, drole, ab.tausch, anfD, tauschD, lvD, lvDarf, matD, fpD, data, week, tag, lnD, dokD, regD, zuoD, vbD, torD]);   // eslint-disable-line react-hooks/exhaustive-deps
+  }, [sig, profil, drole, ab.tausch, anfD, tauschD, lvD, lvDarf, matD, fpD, data, week, tag, lnD, dokD, regD, zuoD, vbD, torD, msgsD]);   // eslint-disable-line react-hooks/exhaustive-deps
 }
 
 /** Z1 N3 : la fenêtre de « Rechnung fehlt » en jours (read_from["business:rechnung_fehlt_fenster_tage"], 7 à 730 ; défaut 90). */

@@ -51,7 +51,7 @@ import { JosanMarke, JosanSatz } from "./JosanBand.jsx";
 // 07.10.2026 · lot I (fenêtre « Tâches manquantes ») — LA HERKUNFT : chaque
 // compte de la Lage dit d'où il vient. Rien n'est recalculé : herkunftVon LIT
 // ce que lageFuer a laissé (zahl, grund, règles lues et muettes).
-import Herkunft from "./Herkunft.jsx"; import LageZiele from "./LageZiele.jsx";   // Hotfix 02.11. : die Ziele der Abteilung auf dem Empfang
+import Herkunft from "./Herkunft.jsx"; import LageZiele from "./LageZiele.jsx"; import { warumErstesAn, erstesDerDimension, DIM_FILE } from "../warumErstes.js"; import { zustandStand } from "../../zwillingZustand/zustand.js";   // N4 13.12 · ligne 208   // Hotfix 02.11. : die Ziele der Abteilung auf dem Empfang
 import { herkunftVon } from "../../../lib/smart/herkunft.js";   // 03.11. : die Einladung zu den Benachrichtigungen
 import { verteilungAn } from "../../zwillingRegler/stand.js";   // Z1 (13.12)
 import StundenKette from "../../zwillingRegler/components/StundenKette.jsx"; import { stundenKetteAn } from "../../zwillingRegler/stundenKette.js"; import { berlinTag } from "../../../lib/dates.js";   // Z1 étape 3 (13.12)
@@ -88,7 +88,7 @@ function Dimension({ d, lage, onGehZu }) {
           ? <span className="sm-chip lage-dim-zahl" data-anker="lage.dimension.zahl">{d.zahl}</span>
           : <span className="lage-dim-nicht" data-anker="lage.dimension.stumm" title={d.grund ? tt(d.grund) : ""}>{tt("nicht gemessen")}</span>}
         <Herkunft herkunft={herkunftVon("lage-dimension", { dimension: d.id, lage })} titel={tt(d.wort)}
-          onSimulation={wasWaereWenn(lage, onGehZu)} />
+          onSimulation={wasWaereWenn(lage, onGehZu)} {...(warumErstesAn() && DIM_FILE.includes(d.id) ? { erstes: () => erstesDerDimension(d.id, (zustandStand() || {}).fakten) } : {})} />
       </div>
       <p className="lage-dim-satz">{tt(d.satz)}</p>
       {!gemessen && d.grund ? <p className="lage-dim-grund">{tt(d.grund)}</p> : null}

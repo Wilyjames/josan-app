@@ -239,6 +239,10 @@ async function schritt(x) {
     const ok = await page.evaluate(([a, n]) => { const l = [...document.querySelectorAll(`[data-anker="${a}"]`)].filter((e) => e.getBoundingClientRect().height > 0); const el = n == null ? l.pop() : l[n]; if (!el) return false; el.scrollIntoView({ block: "center" }); el.click(); return true; }, [a, b == null ? null : b]);
     await ruhe(600); return ok;
   }
+  if (art === "glied") {   // un maillon de la Kette der Stunde (button[data-glied]), le premier visible
+    const ok = await page.evaluate((a) => { const el = [...document.querySelectorAll(`button[data-glied="${a}"]`)].find((e) => e.getBoundingClientRect().height > 0); if (!el) return false; el.scrollIntoView({ block: "center" }); el.click(); return true; }, a);
+    await ruhe(900); return ok;
+  }
   if (art === "menue") {   // une entrée du menu latéral (le burger d'abord sur téléphone)
     let ok = await page.evaluate((a) => { const el = document.querySelector(`[data-anker="menue-eintrag-${a}"]`); if (!el || !el.getBoundingClientRect().height) return false; el.click(); return true; }, a);
     if (!ok) { await klickText("Menü", "erst"); await warten(400); ok = await page.evaluate((a) => { const el = document.querySelector(`[data-anker="menue-eintrag-${a}"]`); if (!el) return false; el.click(); return true; }, a); }

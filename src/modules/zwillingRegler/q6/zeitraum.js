@@ -27,7 +27,8 @@ export function versatz(key) {
 /** La fenêtre d'une position du curseur : { montag, bis, vorschau } — mêmes règles que zeitraumFenster. */
 export function fensterFrei(key, heute) {
   const n = versatz(key);
-  if (n == null || n === 0 || n === -1 || n === 1) return zeitraumFenster(n === -1 ? "vorwoche" : n === 1 ? "naechste" : "woche", heute);
+  if (n == null) return zeitraumFenster(key, heute);   // Z1 fusion (13.12) : une clé que Q6 ne connaît pas (Q2 de t2 : « woche:<lundi> ») passe par zeitraumFenster, qui la juge (AUS : la semaine d'hier)
+  if (n === 0 || n === -1 || n === 1) return zeitraumFenster(n === -1 ? "vorwoche" : n === 1 ? "naechste" : "woche", heute);
   const mo = plus(montagVon(heute), 7 * n);
   return n < 0 ? { montag: mo, bis: plus(mo, 6), vorschau: false } : { montag: mo, bis: null, vorschau: true };
 }

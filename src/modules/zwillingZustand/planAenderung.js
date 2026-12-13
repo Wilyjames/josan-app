@@ -10,6 +10,8 @@
 // ============================================================
 import { dayDate, isoDay } from "../../lib/dates.js";
 import { kurzHash, ereignisEinmal } from "./assistenten.js";
+import { schalterAn } from "../../data/backendFlag.js";
+const q5t7An = () => { try { return schalterAn("zwilling:q5_t7_1213") === true; } catch { return false; } };
 
 /** L'événement d'un envoi, ou null (rien envoyé, semaine illisible). */
 export function planAenderungEreignis(week, empfaenger) {
@@ -21,6 +23,7 @@ export function planAenderungEreignis(week, empfaenger) {
 
 /** Après un envoi réussi : l'événement part (une fois par poste). */
 export function planGesendetMelden(week, empfaenger, opt = {}) {
+  if (q5t7An()) import("../zwillingRegler/q5t7/planLv.js").then((m) => m.planLvMelden(week)).catch(() => {});   // t7 · Q5 341 : heures planifiées ↔ Rest LV au Projektmanager (AUS : rien)
   const e = planAenderungEreignis(week, empfaenger);
   return e ? ereignisEinmal(e, opt) : Promise.resolve(null);
 }

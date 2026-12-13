@@ -11,7 +11,7 @@ import { ketteVoll, anteileAusHistorie, sollJeGliederVoll, profilSollAusGesamt }
 import { ausnahmen, zustandKacheln, ausnahmenDeckel } from "../leitstand/ausnahmen.js";
 import { fensterFrei } from "../q6/zeitraum.js";   // Q6 15.6 : `w:N` en plus des trois clés d'hier (mêmes fenêtres)
 import { aeltesterFall, alterText } from "../q6/alter.js";
-import { q1Rechnen } from "../q1Konzept/rechnen.js";   // Q1 (zwilling:q1_konzept_1213) ; AUS : null
+import { q1Rechnen } from "../q1Konzept/rechnen.js"; import { ketteMitSollEngpass } from "../q1Konzept/q1Konzept.js";   // Q1 (zwilling:q1_konzept_1213) ; AUS : null
 
 const isoVonWoche = (w) => { const m = w && w.monday ? dayDate(w.monday, 0) : null; return m ? isoDay(m) : ""; };
 
@@ -20,16 +20,17 @@ export function leitstandRechnen(daten, faelle = [], heute, zeitraum = "woche") 
   if (!daten || !Array.isArray(daten.weeks)) return null;
   const fenster = fensterFrei(zeitraum, heute);
   const w = daten.weeks.filter((x) => isoVonWoche(x) === fenster.montag);
-  const v = ketteVoll(w, { lnState: daten.lnState, istState: daten.istState, projekte: daten.projekte, bis: fenster.bis, stand: daten.stand, vorschau: fenster.vorschau });
+  const v = ketteVoll(w, { lnState: daten.lnState, istState: daten.istState, projekte: daten.projekte, bis: fenster.bis, stand: daten.stand, vorschau: fenster.vorschau, wahr: daten.wahr || null, historie: daten.historie });   // ligne 44 : le même chemin que le Leitstand classique · MESURE ligne 53 : historie
   const q1 = q1Rechnen(daten, faelle, v, heute);
   const fq = q1 ? q1.faelle : faelle;
   // HF1 ligne C #34 (fix:stundenkette_wahrheit_1213) : les conditions sur les 4 semaines À VENIR (hier : jours échus) ; Vorwoche rejouée
   const bed = bedingungenMessen(fq, wahrheitAn() && zeitraum !== "vorwoche" ? bedingungsEinsaetze(daten.weeks, heute, { lnState: daten.lnState, stand: daten.stand || null }) : v.einsaetze);
   const soll = sollJeGliederVoll(daten.soll ? daten.soll.soll : [], anteileAusHistorie(daten.historie ? daten.historie.zeilen : []), { gemessen: v.gemessen, ...(q1 ? { fristen: q1.fristen, vertrag: q1.vertrag } : {}) });
-  const aus = ausnahmen(fq, { einsaetze: v.einsaetze, fenster, deckel: ausnahmenDeckel(v.kette), katalogProfile: (regel) => katalogProfileFuerRegel(regel), engpass: q1 ? q1.engpass : null })
+  const kq = q1 ? ketteMitSollEngpass(v.kette, soll) : v.kette;   // Q1 #47 (décision Z1) : goulot = plus grand écart au Soll ; AUS : la chaîne d'hier
+  const aus = ausnahmen(fq, { einsaetze: v.einsaetze, fenster, deckel: ausnahmenDeckel(v.kette), katalogProfile: (regel) => katalogProfileFuerRegel(regel), engpass: q1 ? kq.engpass : null, kette: q1 ? kq : null })
     .map((a) => { const seit = aeltesterFall(faelle, a.regel); return { ...a, seit, alter: alterText(seit, heute) }; });
-  const gewichte = profilSollAusGesamt(v.kette, soll, q1 ? [...bed, q1.organisation] : bed);
-  return { ...v, fenster, bed, soll, aus, gewichte, kacheln: zustandKacheln({ kette: v.kette, bed, aus }), ...(q1 ? { bilanz: q1.bilanz } : {}) };
+  const gewichte = profilSollAusGesamt(kq, soll, q1 ? [...bed, q1.organisation] : bed, { leitung: daten.soll ? daten.soll.soll : null });   // HF1 ligne 13 : Soll des conditions
+  return { ...v, fenster, bed, soll, aus, gewichte, kacheln: zustandKacheln({ kette: kq, bed, aus }), ...(q1 ? { kette: kq, bilanz: q1.bilanz } : {}) };
 }
 
 /** La phrase du héros : { satz, ton } — le goulot et ce qu'il coûte, ou « die Kette hält ». */
@@ -39,5 +40,14 @@ export function heldSatz(r) {
   const basis = k.glieder[0] && k.glieder[0].gemessen ? k.glieder[0].wirksam : null;
   const eng = k.engpass ? k.glieder[k.engpass - 1] : null;
   if (basis == null) return { art: "leer", basis: null, luecke: null, eng: null };
-  return { art: eng ? "engpass" : "ok", basis, luecke: k.luecke, eng, anteil: basis > 0 && k.luecke != null ? Math.max(0, 1 - k.luecke / basis) : null };
+  // ligne 44 (fix:stundenkette_wahrheit_1213, repris par MESURE) : ce qui est encore offen au dernier maillon mesuré n'est pas
+  // « arrivé » — le chiffre du héros = la part PROUVÉE au bout de la chaîne ; « die Kette hält » ne se dit pas tant que des
+  // heures sont offen. AUS (aucun offen posé) : la phrase d'hier.
+  const gem = k.glieder.filter((g) => g.gemessen);
+  const letzte = gem.length ? gem[gem.length - 1] : null;
+  if (wahrheitAn() && letzte && letzte.offen > 0) {
+    const ende = typeof letzte.ist === "number" ? letzte.ist : Math.max(0, (letzte.wirksam || 0) - letzte.offen);
+    return { art: eng ? "engpass" : "offen", basis, luecke: k.luecke, eng, offen: letzte.offen, anteil: basis > 0 ? Math.max(0, Math.min(1, ende / basis)) : null };
+  }
+  return { art: eng ? "engpass" : "ok", basis, luecke: k.luecke, eng, anteil: basis > 0 && k.luecke != null ? Math.max(0, 1 - k.luecke / basis) : null, ...("engpassLuecke" in k ? { nachSoll: true, unterSoll: k.engpassLuecke } : {}) };   // Q1 #47 : clé AN seulement
 }

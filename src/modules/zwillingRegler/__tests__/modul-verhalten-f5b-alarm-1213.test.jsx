@@ -30,10 +30,11 @@ vi.mock("../../notifications/repository.js", async (orig) => {
     meldungenVomTyp: async () => { RUFE.n++; return []; }, zurueckziehenAlle: vi.fn(async (ids) => ({ entfernt: ids.length })) } };
 });
 
-import { dokumentationBefund, fokusObjekt, datencenterBefund, dokObjekt, passendeAnfrage, montagAusTag, ersatzBefund, unfallBefund, unfallBaustelle } from "../verhalten/alarmZwilling.js";
+import { dokumentationBefund, fokusObjekt, datencenterBefund, dokObjekt, passendeAnfrage, montagAusTag, ersatzBefund, ersatzWirkung, unfallBefund, unfallBaustelle } from "../verhalten/alarmZwilling.js";
 import { DokumentationZwilling, DatencenterZwilling, ErsatzZwilling, UnfallAlarm } from "../verhalten/AlarmZwilling.jsx";
 import { abwesenheitsPruefer } from "../../abwesenheit/deckung.js";
-import { SZENEN_ALARM, ALARM_ARCHIV, ALARM_DOKS, ALARM_EINTRAEGE, ALARM_TYPEN, ALARM_ANFRAGEN, ALARM_ERSATZ, ALARM_UNFAELLE } from "./browser/f5b-szenen-alarm.js";
+import { SZENEN_ALARM, ALARM_ARCHIV, ALARM_DOKS, ALARM_EINTRAEGE, ALARM_TYPEN, ALARM_ANFRAGEN, ALARM_ERSATZ, ALARM_UNFAELLE, ALARM_ERSATZ_WIRKUNG, ALARM_LN, ALARM_FG, ALARM_UK, ALARM_WOCHE } from "./browser/f5b-szenen-alarm.js";
+import { UNTERKUNFT_QK } from "../../unterkunft/repository.js";
 
 const lies = (f) => fs.readFileSync(path.join(process.cwd(), f), "utf8");
 function aufBestehenderZeile(datei, stueck) {
@@ -129,7 +130,7 @@ describe("② Datencenter : le document entré, son objet, la réclamation qu'il
 describe("③ Abwesenheit → Ersatz : Schichten ohne Besetzung, remplaçants proposés", () => {
   it("rouge : sans remplaçant ; orange : remplaçants (même fonction, libres, pas absents) ; calme sans absence", () => {
     const b = ersatzBefund(ALARM_ERSATZ);
-    expect(b.zahlen.map((z) => z.n)).toEqual([4, 1, 2]);
+    expect(b.zahlen.map((z) => z.n)).toEqual([4, 1, "32", 2]);
     const rot = b.zeilen.filter((z) => z.ton === "rot");
     expect(rot.length).toBe(1); expect(rot[0].was).toBe("statt Dora Test");   // Emil est déjà planifié ce jour-là
     const mo = b.zeilen.find((z) => z.tag === "Mo 14.12.");
@@ -165,6 +166,100 @@ describe("③ Abwesenheit → Ersatz : Schichten ohne Besetzung, remplaçants pr
     aufBestehenderZeile(UB, `import { ErsatzZwilling } from "${IMP}";`);
     aufBestehenderZeile(UB, "<ErsatzZwilling weeks={(data && data.weeks) || []} abwesend={abwesend} mitarbeiter={(data && data.stammdaten && data.stammdaten.mitarbeiter) || []} einstellungen={(data && data.stammdaten) || null} drole={drole} />");
     expect(lies(UB).split("\n").length).toBe(basisZeilen(UB));
+  });
+});
+
+describe("③b Abwesenheit → Ersatz : l'impact mesuré (Schicht, LN, Fahrt, Bett) — concept, ligne 373", () => {
+  const ARGL = ["Krank", "krank", "Diagnose", "Arbeitsunfähig", "AU-Bescheinigung", "Gesundheit"];
+  it("le lot de la scène : 32 h libérées, 1 Schicht dont le LN est déjà envoyé, 1 Gruppe, 4 nuits", () => {
+    const b = ersatzBefund(ALARM_ERSATZ_WIRKUNG);
+    expect(b.wirkung).toEqual({ stunden: 32, stundenBekannt: 4, lnAendert: 1, fahrten: 1, naechte: 4 });
+    expect(b.zahlen[2]).toEqual({ n: "32", text: "Stunden frei", ton: "info" });
+    expect(b.sub).toMatch(/Wirkung: Nachweis ändert sich bei 1 Schicht · Fahrt neu ordnen: 1 Gruppe · 4 Nächte Bett frei\.$/);
+    const mo = b.zeilen.find((z) => z.tag === "Mo 14.12." && z.was === "statt Anna Beispiel");
+    expect(mo.warum).toContain("8 Stunden Schicht frei");
+    expect(mo.warum).toContain("Fahrt neu ordnen: Gruppe Baustelle Nord, am Steuer (2 Mitfahrende)");
+    expect(mo.warum).toContain("Bett: 2 Nächte frei (Haus Lindenweg)");   // nuits du 13 et du 14
+    const di = b.zeilen.find((z) => z.tag === "Di 15.12." && z.was === "statt Anna Beispiel");
+    expect(di.warum.some((w) => /^Nachweis ändert sich/.test(w))).toBe(true);   // Kasten 0, mardi : LN envoyé
+    expect(di.warum.some((w) => /^Fahrt/.test(w))).toBe(false);                 // la FG du mardi est « Abgelehnt »
+    const mi = b.zeilen.find((z) => z.tag === "Mi 16.12.");
+    expect(mi.warum.some((w) => /^Nachweis/.test(w))).toBe(false);              // coquille vide : pas un LN commencé
+    // Bero (même maison) travaille : aucune de ses nuits n'est libérée.
+    expect(JSON.stringify(b.zeilen.filter((z) => z.was === "statt Dora Test"))).not.toMatch(/Bett:/);
+  });
+  it("source non lue → « nicht gemessen », jamais zéro ; heure inconnue → « — », jamais 0", () => {
+    const b = ersatzBefund(ALARM_ERSATZ);
+    expect(b.wirkung).toEqual({ stunden: 32, stundenBekannt: 4, lnAendert: null, fahrten: null, naechte: null });
+    expect(b.sub).toMatch(/Wirkung: LN nicht gemessen · Fahrt nicht gemessen · Bett nicht gemessen\.$/);
+    for (const z of b.zeilen) expect(z.warum).toEqual(expect.arrayContaining(["LN nicht gemessen", "Fahrt nicht gemessen", "Bett nicht gemessen"]));
+    const ohneZeit = ersatzBefund({ ...ALARM_ERSATZ_WIRKUNG, schichten: ALARM_ERSATZ.schichten.map((x) => ({ ...x, von: "", bis: "" })) });
+    expect(ohneZeit.wirkung.stunden).toBe(null);
+    expect(ohneZeit.zahlen[2].n).toBe("—");
+    expect(ohneZeit.zeilen[0].warum).toContain("Stunden: ohne Uhrzeit im Plan — nicht gemessen");
+    const halb = ersatzBefund({ ...ALARM_ERSATZ_WIRKUNG, schichten: ALARM_ERSATZ_WIRKUNG.schichten.map((x) => (x.name === "Dora Test" ? { ...x, von: "", bis: "" } : x)) });
+    expect(halb.zahlen[2]).toEqual({ n: "24", text: "Stunden frei (3 von 4 Schichten mit Uhrzeit)", ton: "info" });
+    // une Schicht sans Kasten-jour : le LN n'est pas mesuré pour le lot
+    const ohneOrt = ersatzBefund({ ...ALARM_ERSATZ_WIRKUNG, schichten: ALARM_ERSATZ_WIRKUNG.schichten.map((x) => ({ ...x, weekTag: undefined })) });
+    expect(ohneOrt.wirkung.lnAendert).toBe(null);
+    // lues mais vides : zéro mesuré, dit en clair
+    const leer = ersatzBefund({ ...ALARM_ERSATZ_WIRKUNG, lnState: {}, fahrgemeinschaften: [], unterkuenfte: [] });
+    expect(leer.wirkung).toMatchObject({ lnAendert: 0, fahrten: 0, naechte: 0 });
+    expect(leer.sub).toMatch(/kein begonnener Nachweis betroffen · keine Fahrgemeinschaft betroffen · kein gebuchtes Bett betroffen/);
+    expect(ersatzBefund({ ...ALARM_ERSATZ_WIRKUNG, abwesend: () => null }).wirkung).toBe(null);
+  });
+  it("aucun mot de santé, aucun montant ; l'absence n'est que « abwesend gemeldet »", () => {
+    const t = JSON.stringify(ersatzBefund(ALARM_ERSATZ_WIRKUNG));
+    for (const w of ARGL) expect(t, w).not.toContain(w);
+    expect(t).not.toMatch(/€|EUR|kostenMonat|betrag/i);
+    expect(t).toMatch(/abwesend gemeldet/);
+    const w = ersatzWirkung({ alle: ALARM_ERSATZ_WIRKUNG.schichten, istAbw: ALARM_ERSATZ_WIRKUNG.abwesend, lnState: ALARM_LN, fahrgemeinschaften: ALARM_FG, unterkuenfte: ALARM_UK });
+    expect(w.summe()).toHaveLength(3);
+  });
+  it("réutilise les règles de la maison (impakt.js, ln/logic.js, fahrgemeinschaft/logic.js, unterkunftZwilling.js) — rien recopié", () => {
+    const src = lies("src/modules/zwillingRegler/verhalten/alarmZwilling.js");
+    expect(src).toMatch(/import \{ schichtStunden, stundenSumme \} from "\.\.\/etape5\/impakt\.js";/);
+    expect(src).toMatch(/import \{ lnKey, lnRecMitInhalt \} from "\.\.\/\.\.\/ln\/logic\.js";/);
+    expect(src).toMatch(/import \{ maFgStatusAm \} from "\.\.\/\.\.\/fahrgemeinschaft\/logic\.js";/);
+    expect(src).toMatch(/import \{ arbeitsTage, tageVon, deckt, aktiv \} from "\.\/unterkunftZwilling\.js";/);
+    expect(src).not.toMatch(/const deckt =|function schichtStunden|function maFgStatusAm/);
+  });
+  it("lectures : clés existantes seulement (state:ln du Zeitbefund-Abgleich, FG bestätigt, Unterkünfte), aucune racine « zwilling »", () => {
+    const src = lies("src/modules/zwillingRegler/verhalten/AlarmZwilling.jsx");
+    expect(src).toContain('queryKey: ["ln", "zwilling-verhalten"], queryFn: () => sGet("state:ln", {})');
+    expect(lies("src/modules/zwillingRegler/verhalten/PlanIstAbgleich.jsx")).toContain('queryKey: ["ln", "zwilling-verhalten"], queryFn: () => sGet("state:ln", {})');
+    expect(src).toContain('queryKey: ["fahrgemeinschaft", "bestaetigt"], queryFn: () => fahrgemeinschaftenRepository.liste()');
+    expect(lies("src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx")).toContain('queryKey: ["fahrgemeinschaft", "bestaetigt"], queryFn: () => fahrgemeinschaftenRepository.liste()');
+    expect(src).toContain("queryKey: UNTERKUNFT_QK, queryFn: () => unterkunftRepository.liste()");
+    expect(src).not.toMatch(/queryKey:\s*\[\s*"zwilling/);
+  });
+  it("AN + Einsatzleitung, sources en cache : le panneau dit l'impact ; AUS : rien rendu, rien lu", () => {
+    const abwesend = ALARM_ERSATZ.abwesend;
+    const p = { weeks: [ALARM_WOCHE], abwesend, mitarbeiter: MA, drole: "einsatzleiter", heute: "2026-12-14" };
+    const mit = (el) => {
+      const qc = new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: Infinity } } });
+      qc.setQueryData(["verwaltung", "uebersicht"], { maDokumente: [], dokumentTypen: [], maFunktionen: {} });
+      qc.setQueryData(["ln", "zwilling-verhalten"], ALARM_LN);
+      qc.setQueryData(["fahrgemeinschaft", "bestaetigt"], ALARM_FG);
+      qc.setQueryData(UNTERKUNFT_QK, ALARM_UK);
+      return r(h(QueryClientProvider, { client: qc }, el));
+    };
+    expect(mit(h(ErsatzZwilling, p))).toBe("");
+    expect(GELESEN.keys).toEqual([]);
+    KARTE.an.add("zwilling:modul_verhalten_1213");
+    const html = mit(h(ErsatzZwilling, p));
+    expect(html).toContain("Zwilling · Ersatz");
+    expect(html).toContain("Wirkung: Nachweis ändert sich bei 1 Schicht · Fahrt neu ordnen: 1 Gruppe · 4 Nächte Bett frei.");
+    expect(html).toMatch(/<b>32<\/b><span>Stunden frei<\/span>/);
+    expect(html).toContain("Fahrt neu ordnen: Gruppe Baustelle Nord, am Steuer (2 Mitfahrende)");
+    for (const w of ARGL) expect(html, w).not.toContain(w);
+    expect(mit(h(ErsatzZwilling, { ...p, drole: "chefin" }))).toBe("");
+  });
+  it("registre : l'entrée abwesenheit_ersatz dit l'impact ; la Bestätigung garde 917 lignes et son montage", () => {
+    const reg = lies("src/modules/zwillingRegler/verhalten/register.js").split("\n").find((l) => l.includes("abwesenheit_ersatz:"));
+    expect(reg).toMatch(/gemessener Wirkung \(freie Stunden, Nachweis ändert sich, Fahrt neu ordnen, Bett frei; nicht gelesen = nicht gemessen\)/);
+    expect(/krank/i.test(reg)).toBe(false);
+    expect(lies(UB).split("\n").length - 1).toBe(917);   // wc -l
   });
 });
 

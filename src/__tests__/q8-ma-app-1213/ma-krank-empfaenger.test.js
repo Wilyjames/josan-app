@@ -11,7 +11,8 @@ import * as antraegeLogic from "../../modules/antraege/logic.js";
 import * as einreichenZiel from "../../modules/chat/einreichenZiel.js";
 import { KRANK_AU_OHNE_NETZ_GLOCKE } from "../../lib/files.js";
 import { luAn, LU_SCHALTER } from "../../modules/abwesenheit/luSchalter.js";
-import { krankEmpfaengerProfile, krankEmpfaengerText, KRANK_ZIEL_FEST } from "../../modules/ma-einreichen/krankEmpfaenger.js";
+import { krankEmpfaengerProfile, krankEmpfaengerText, KRANK_ZIEL_FEST, antragZielMitGlocke } from "../../modules/ma-einreichen/krankEmpfaenger.js";
+import { antragZiel } from "../../modules/antraege/logic.js";
 
 const APP = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
 const MA = readFileSync(new URL("../../modules/ma-einreichen/MaC2Einreichen.jsx", import.meta.url), "utf8");
@@ -51,5 +52,16 @@ describe("Z1 f · Krankmeldung : la tuile dit les vrais destinataires", () => {
     expect(MA.match(/<small>\{"an " \+ krankEmpfaengerText\(\)\}<\/small>/g).length).toBe(2);
     expect(MA).toContain('"Geht sofort an " + krankEmpfaengerText() + ". Die Einsatzleitung bestätigt sie und plant deine Schichten um."');
     expect(MA).not.toContain('einreichenAbteilungLabel("krank")');
+  });
+  it("la modale Antrag de l'ancienne App (couche Z1ANTRAGMODAL) : « an / Kommt an / Geht direkt an » = les profils des cloches du submit", async () => {
+    const an = [...new Set((await glocken("krank")).map((n) => n.an.split(":")[1]))].sort();
+    expect(antragZielMitGlocke("krank").kommtAn).toBe(krankEmpfaengerText());
+    expect(krankEmpfaengerText().split(/, | & /).sort()).toEqual(an.map((d) => ({ verwaltung: "Verwaltung", lohn: "Lohnbuchhaltung", einsatzleiter: "Einsatzleitung", chefin: "Geschäftsführung", teamleiter: "Teamleiter", master: "Administrator" })[d] || d).sort());
+    expect(antragZielMitGlocke("krank").entscheiden).toEqual(antragZiel("krank").entscheiden);   // « Entscheidet » inchangé
+    for (const t of ["urlaub", "vorschuss", "gespraech", "sonstige", "tausch"]) expect(antragZielMitGlocke(t)).toEqual(antragZiel(t));   // les autres types : tels quels
+    const z = APP.split("\n");
+    expect(z[21986].match(/\(antragZielMitGlocke\(typ\)\)/g).length).toBe(2);
+    expect(z[22040]).toContain('tt("Geht direkt an")+" "+tt(krankEmpfaengerText())');
+    expect(APP).not.toContain('antragZiel("krank").kommtAn');
   });
 });

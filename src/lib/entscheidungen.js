@@ -94,7 +94,7 @@ import { DAYS, berlinTag } from "./dates.js";
 import { rechtOderStandard } from "./rechteSpeicher.js";
 import { schalterAn, readFromKarte } from "../data/backendFlag.js";   // SMART CH7 (12.11.) : readFromKarte pour les règles à interrupteur (fin de fichier)
 import { katalogVerteilung, katalogProfileFuerRegel, empfangsProfile } from "../modules/zwillingRegler/stand.js"; import { rueckbauAn } from "../modules/zwillingRegler/etape8/schalter.js";   // Z1 étape 8 : zwilling:alt_rueckbau_1213 (AUS = l'étape 1)   // Z1 (13.12) : le catalogue distribue (clé zwilling:katalog_verteilung_1213, AUS = rien)
-import { zustandAn, zustandMischen, zustandBeobachten, messungAus } from "../modules/zwillingZustand/zustand.js";   // Z1 (13.12) étape 2 : un seul état (clé zwilling:ein_zustand_1213, AUS = rien)
+import { zustandAn, zustandMischen, zustandBeobachten, messungAus, zustandNurServer } from "../modules/zwillingZustand/zustand.js"; import { q2An } from "../modules/zwillingRegler/q2/schalter.js";   // Z1 (13.12) étape 2 : un seul état (clé zwilling:ein_zustand_1213, AUS = rien)
 export const NUR_RECHT_SCHALTER = "entscheidungen:nur_recht";
 const nurRechtAn = () => { try { return schalterAn(NUR_RECHT_SCHALTER); } catch { return false; } };
 
@@ -726,7 +726,7 @@ export const ENTSCHEIDUNG_REGELN = Object.freeze([
     schwere: "orange", ic: "🚗", impakt: "sicherheit", schicht: "beleg",
     ziel: "fzwartung", besitzer: "fuhrpark",
     text: "TÜV eines Fahrzeugs läuft ab",
-    ursache: "Der TÜV eines Fahrzeugs im Einsatz ist abgelaufen oder läuft in den nächsten 30 Tagen ab.",
+    get ursache() { const n = fuhrparkHorizontTage(); return `Der TÜV eines Fahrzeugs im Einsatz ist abgelaufen oder läuft ${n === 1 ? "bis morgen" : `in den nächsten ${n} Tagen`} ab.`; },   // HF2 Q1 #65 : l'avance qui agit (AUS : 30, le texte d'hier à l'octet)
     textJeStand: {
       unbekannt: {
         text: "TÜV-Datum eines Fahrzeugs fehlt",
@@ -1117,7 +1117,7 @@ export function entscheidungRang(e, jetzt) {
     const stunden = (start - now) / STUNDE;
     if (stunden <= 0) rang += RANG_ABFAHRT_LAEUFT;
     else if (stunden <= 24) rang += Math.round(RANG_ABFAHRT_24H - stunden * 10);
-    else if (stunden <= fristWirkt("vorwarnung", "abfahrt", 72, { einheit: "stunden" })) rang += Math.max(0, Math.round(RANG_ABFAHRT_72H - stunden));   // Z1 (13.12) zwilling:fristen_wirken_1213 : la fenêtre réglée (AUS : 72 h, à l'identique)
+    else if (stunden <= fristWirkt("vorwarnung", "abfahrt", 72, { einheit: "stunden", ...fristOrt({ projekt: x.baustelle, profil: x.besitzer }) })) rang += Math.max(0, Math.round(RANG_ABFAHRT_72H - stunden));   // Z1 (13.12) zwilling:fristen_wirken_1213 : la fenêtre réglée (AUS : 72 h, à l'identique)   // Z1-HF4 l. 210 : portées projet / profil sous zwilling:fristen_portee_1213 (AUS : {} — l'appel d'hier)
   }
 
   // ② L'IMPACT.
@@ -1377,6 +1377,7 @@ function entscheidungenMitZustand(profil, welt, nurRechtEin) {
     const inhaber = (c) => { if (!memo.has(c)) memo.set(c, zustandInhaber(c)); return memo.get(c); };
     try { zustandBeobachten(messungAus(entscheidungen(welt), welt, regelnMitSchalter(), quelleLesen, inhaber)); } catch { /* la publication ne casse jamais la file */ }
   }
+  if (q2An()) { const nur = zustandNurServer(p, new Set(ansichtenVon(p))); if (nur) return nur; }   // Z1 Q2 ligne 140 : la file du serveur seule (pas lue → celle d'hier)
   return zustandMischen(p, lokal, new Set(ansichtenVon(p)));
 }
 /** Les profils qui portent un fait de cette règle aujourd'hui : ceux qui atteignent son écran (la porte d'hier). */
@@ -1649,14 +1650,14 @@ export const SCHALTER_REGELN = Object.freeze([
 function regelnMitSchalter() {
   let karte = {};
   try { karte = readFromKarte() || {}; } catch { karte = {}; }
-  const an = [...SCHALTER_REGELN, ...C2_REGELN, ...N3_REGELN].filter((r) => karte[r.schalter] === "an" || (r.auchSchalter && karte[r.auchSchalter] === "an"));   // TB C2 (26.11) : + les règles neuves, chacune sous SA clé ; Z1 N3 (13.12) : + N3_REGELN, et `auchSchalter` (une 2e clé qui allume la règle)
+  const an = [...SCHALTER_REGELN, ...C2_REGELN, ...N3_REGELN, ...Q2_REGELN].filter((r) => karte[r.schalter] === "an" || (r.auchSchalter && karte[r.auchSchalter] === "an"));   // TB C2 (26.11) : + les règles neuves, chacune sous SA clé ; Z1 N3 (13.12) : + N3_REGELN, et `auchSchalter` (une 2e clé qui allume la règle)
   return an.length ? [...ENTSCHEIDUNG_REGELN, ...an] : ENTSCHEIDUNG_REGELN;
 }
 
 /** Une règle à interrupteur par son code (connue même AUS : rien ne la produit alors). */
 function schalterRegelVon(code) {
   const c = String(code || "");
-  return SCHALTER_REGELN.find((r) => r.regel === c) || C2_REGELN.find((r) => r.regel === c) || N3_REGELN.find((r) => r.regel === c) || null;   // Z1 N3 (13.12)
+  return SCHALTER_REGELN.find((r) => r.regel === c) || C2_REGELN.find((r) => r.regel === c) || N3_REGELN.find((r) => r.regel === c) || Q2_REGELN.find((r) => r.regel === c) || null;   // Z1 N3 (13.12) ; Z1 Q2 6.K2
 }
 
 /** Un interrupteur SMART lu sur la carte read_from : « an » seulement ; carte
@@ -1759,7 +1760,7 @@ export const N3_REGELN = Object.freeze([
     textJeStand: { vertretung: { text: "Vertretung ohne Recht für den Ablauf-Schritt",
       ursache: "Eine Person vertritt eine Funktion, die in einem aktiven Ablauf ein Schritt ist, aber ihr Konto (Hauptprofil) öffnet den Bildschirm dieses Schritts nicht. Im Vertretungsfall bleibt der Schritt liegen." } } }),
 ]);
-import { fristWirkt } from "../modules/zwillingRegler/leitstand/fristenWirken.js";   // Z1 (13.12) : clé zwilling:fristen_wirken_1213 — import en bas (aucune ligne décalée)
+import { fristWirkt, fristOrt } from "../modules/zwillingRegler/leitstand/fristenWirken.js";   // Z1 (13.12) : clé zwilling:fristen_wirken_1213 — import en bas (aucune ligne décalée)
 
 /** Z1 · CORRECTIF (13.12.2026, clé zwilling:profil_regelkreis_1213, déjà allumée) — CE QUE MESURE UN OBJECTIF DE PROFIL.
  *  Depuis l'étape 8, le catalogue seul distribue : un profil peut ne plus recevoir le fait qui mesure son objectif, et sa
@@ -1808,3 +1809,16 @@ export function regelkreisLesen(profil, regeln, welt, nurRechtEin = nurRechtAn()
   }
   return out;
 }
+// ------------------------------------------------------------
+//  Z1 · Q2 6.K2 (13.12.2026) — « un problème déclaré devient un événement de la boucle » (Chat). Clé zwilling:q2_konzept_1213,
+//  AUS par défaut. Source `problemGemeldet` livrée par useC2Quellen seulement sous la clé et pour un profil qui lit le thème
+//  « problem » (zwillingRegler/q2/chatProblem.js) : le message « Problem melden » non lu, lié à la Schicht que le plan donne à
+//  la personne ce jour-là. Jamais le texte libre. `pastille: false` : le Cockpit l'annonce déjà (aucune pastille de plus).
+// ------------------------------------------------------------
+export const Q2_REGELN = Object.freeze([
+  Object.freeze({ regel: "problem_gemeldet", herkunft: "z1-q2", nurWennGefragt: true, pastille: false, schalter: "zwilling:q2_konzept_1213",
+    quellen: ["problemGemeldet"], schwere: "orange", ic: "⚠", impakt: "termin", schicht: "befund", ziel: "msgs", besitzer: "einsatzleiter",
+    text: "Problem gemeldet — klären", abschluss: "Die Meldung ist gelesen und beantwortet.",
+    ursache: "Ein Mitarbeiter hat über „Problem melden“ ein Problem gemeldet; die Meldung ist noch ungelesen. Die Schicht ist die, auf der ihn der Plan an diesem Tag führt." }),
+]);
+import { fuhrparkHorizontTage } from "./vorschau/fuhrpark.js";   // HF2 Q1 #65 (zwilling:q1_konzept_1213 + fristen_wirken_1213) — import en bas (aucune ligne décalée)

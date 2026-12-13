@@ -12,7 +12,7 @@ import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useState
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { szenarienHinRueck } from "../szenarien.js";
-import { zahl } from "./FgStatistik.jsx";
+import { zahl } from "./FgStatistik.jsx"; import { FgSzenarioUebernehmen } from "../../zwillingRegler/q6/FgSzenarioUebernehmen.jsx";   // Z1 · Q6 l.166 (13.12) : un scénario → Vorschläge (clé zwilling:q6_konzept_1213 ; AUS : rien)
 
 function SzenarioKarte({ s, empfohlen }) {
   const best = empfohlen === s.id;
@@ -100,7 +100,7 @@ export default function FgSzenarien({ eingabeBauen, regeln = {}, gewaehlt = "" }
       <div className="hint">{tt("Dieselbe Analyse unter vier Umweg-Einstellungen: je mehr Gruppen, desto weniger Fahrzeuge und desto größer der Umweg. Ein Vergleich, keine Entscheidung.")}</div>
       {fehler && <div className="warnrow">⚠️ {fehler}</div>}
       {erg && <>
-        <Richtung titel={tt("Hinfahrt")} ergebnis={erg.hin} />
+        <Richtung titel={tt("Hinfahrt")} ergebnis={erg.hin} /><FgSzenarioUebernehmen erg={erg} eingabeBauen={eingabeBauen} regeln={regeln} />
         {erg.getrennt
           ? <>
             <div className="hint" data-anker="fg.szenarien-getrennt">

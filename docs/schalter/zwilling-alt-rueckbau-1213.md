@@ -18,3 +18,13 @@ Concept Zwilling 1213, étape 8 (« Retrait de l'ancien »). La propriétaire a 
 - La carte « Verteilung übernehmen » (`zwilling:verteilung_1204`, Cockpit), qui doublait le catalogue (qui reçoit quelles étapes, Vertretungen, Abteilungen), se cache quand cette clé ET `zwilling:katalog_verteilung_1213` sont AN (`katalogErsetzt`, `src/modules/tagesbericht/zwillingVerteilung.js`). Aucun fichier supprimé. « Funktion einstellen » (Höchstlast des 17 Funktionen du Tagesbericht) ne double pas le catalogue (profils de l'app) : elle reste.
 - « Meine Schritte » (`MeinZwillingFokus.jsx`, et la même liste chez Josan) lit `zwilling_meine_ablaeufe` SEUL : une étape d'hier (moteur, Netz) n'entre que si le catalogue la donne, et garde alors son geste ; les Aufträge restent.
 - Banc : `src/modules/zwillingRegler/etape8/__tests__/alt-rueckbau-karten-1213.test.js`.
+
+## Ligne 215 — cartes Netz restantes (N1, 13.12.2026)
+- Sous la même règle (`katalogErsetzt` : cette clé ET `zwilling:katalog_verteilung_1213` AN), le Cockpit ne monte plus trois cartes qui doublent le catalogue : « Eskalation: Kette und verantwortliche Funktion » (la fonction responsable vient du catalogue et de sa Vertretung), « Profil-Verteilung (v3) » (qui reçoit quoi : le catalogue), « Alles auf Stufe 3 außer Lohn und Geld » (le niveau : l'échelle unique du Regler, un niveau par ligne).
+- Une condition `!katalogErsetzt()` devant la garde d'hier, intacte, dans `NetzCockpit.jsx` ; aucun fichier supprimé ; AUS = l'écran d'hier.
+- Restent : Funktion einstellen, Kanal und Ruhezeiten, Entlastung, Ablauf und Kette, Pause, Lernen, Messung, Was wäre.
+- Banc : `src/__tests__/n1-reseau-1213/reseau-n1-rueckbau-netz-karten-1213.test.js`.
+- **Reste nommé (décision Z1 à prendre)** : « Steuerung des Netzes » (`NetzSteuerung.jsx`) et « Verbindungen (Stufe) » (`NetzVerbindungen.jsx`) restent montées. Le concept irait vers les cacher (réglages par le Regler), mais seulement si chaque réglage existe au Regler ; ces réglages n'y ont pas d'équivalent aujourd'hui :
+  - Steuerung : le réglage global (tous les signaux) ; le réglage par type de signal ; le réglage par fonction (toutes ses étapes d'un coup) ; l'historique des versions avec « Zurücksetzen » (motif obligatoire) ; « Automatisch ohne Schutz » et « Einstufung » (classement frei / geschützt) ; « Schritt steuern » ; la simulation en Echtbetrieb et « Drucken ».
+  - Verbindungen : « Ja / Nein / Zurücknehmen » par Verbindung (la Geschäftsführung décide quel lien du réseau peut proposer), avec son plafond (« Lohn: bleibt aus »).
+  - Le Regler couvre : la Frist de chaque étape et ses variantes, les Szenarien, le niveau 1–5 de chaque ligne du catalogue (limite, historique), l'Übersicht, le Verlauf.

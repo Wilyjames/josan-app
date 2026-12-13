@@ -42,7 +42,7 @@ import { dayDate, isoDay } from "../../../lib/dates.js";
 import { zwillingBlaseLesen } from "../zwillingBlase.js";
 import { relaisStellen } from "../../smart/relaisRepository.js";   // SMART CH4 (12.11)
 // M1.ba-02 · F-BA02-01 : la Sollbesetzung manquante entre dans « Zu tun » (même règle que le rouge du plan).
-import { sollLueckenDerWoche, abgelehnteDerWoche } from "../sollZuTun.js"; import { r36An } from "../../zwillingRegler/r36/schalter.js"; import { useZwillingStand } from "../../zwillingRegler/etape5/zwillingStand.js"; import { vorschlaegeNachWirkung, lueckeInStunden } from "../../zwillingRegler/r36/klassement.js"; import VorschlagWirkung, { LueckeStunden } from "../../zwillingRegler/r36/VorschlagWirkung.jsx";   // Z1 raccordement 3 (13.12) : clé zwilling:raccord_36_1213 (AUS : rien)
+import { sollLueckenDerWoche, abgelehnteDerWoche } from "../sollZuTun.js"; import { r36An } from "../../zwillingRegler/r36/schalter.js"; import { useZwillingStand } from "../../zwillingRegler/etape5/zwillingStand.js"; import { vorschlaegeNachWirkung, lueckeInStunden, ortImRangAn } from "../../zwillingRegler/r36/klassement.js"; import { useLehrenFuerRang } from "../../zwillingRegler/r36/LehrenNebenan.jsx"; import VorschlagWirkung, { LueckeStunden } from "../../zwillingRegler/r36/VorschlagWirkung.jsx"; import AbdeckungSoll from "../../zwillingRegler/q3/AbdeckungSoll.jsx"; import AlleVorschlaege from "../../zwillingRegler/q3/AlleVorschlaege.jsx"; import { useEntwurfMelden } from "../../zwillingRegler/q3/entwurfStand.js";   // Z1 raccordement 3 (13.12) : clé zwilling:raccord_36_1213 (AUS : rien)   /* N4 13.12 · 203 suite : Erfahrung dans le brouillon (zwilling:ort_im_rang_1213, AUS : aucune lecture) */
 
 /** Ce que la phrase n'a pas dit, en mots. Des clés que `tt()` traduit. */
 const SATZ_FEHLT = {
@@ -228,7 +228,7 @@ export default function PlanungsPanel({
   };
   const ablehnen = (z) => setStand((s) => ({ ...s, [schluessel(z)]: { abgelehnt: true } }));
 
-  const offeneZeilen = r && r.gemessen ? r.zeilen.filter((z) => z.vorschlag && !stand[schluessel(z)]) : [];   const r36 = r36An(); const zStand = useZwillingStand(); const r36W = useMemo(() => (r36 && r && r.gemessen && week && typeof ctxFuer === "function" ? vorschlaegeNachWirkung(r.zeilen, { ctxFuer: (z) => ctxFuer(dayDate(week.monday, z.d)), welt: (zStand && zStand.welt) || null }) : null), [r36, r, week, ctxFuer, zStand]);   // Z1 raccordement 3 : les propositions rangées par effet, les postes vides en heures
+  const offeneZeilen = r && r.gemessen ? r.zeilen.filter((z) => z.vorschlag && !stand[schluessel(z)]) : [];   const r36 = r36An(); const zStand = useZwillingStand(); const r36L = useLehrenFuerRang(r36 && ortImRangAn()); const r36W = useMemo(() => (r36 && r && r.gemessen && week && typeof ctxFuer === "function" ? vorschlaegeNachWirkung(r.zeilen, { ctxFuer: (z) => ctxFuer(dayDate(week.monday, z.d)), welt: (zStand && zStand.welt) || null, lehren: r36L, wochen: [week] }) : null), [r36, r, week, ctxFuer, zStand, r36L]); useEntwurfMelden({ week, r, ctxFuer, welt: (zStand && zStand.welt) || null, r36W });   // Z1 raccordement 3 : les propositions rangées par effet, les postes vides en heures
   // S125-5 : une par une, et chacune attend son verdict — sinon le compte des
   // lignes reprises serait celui des clics, pas celui des ecritures.
   const alleUebernehmen = async () => { for (const z of offeneZeilen) await uebernehmen(z, z.vorschlag); };
@@ -580,7 +580,7 @@ export default function PlanungsPanel({
                     {r.zahl.vorgeschlagen} / {r.zahl.offen} {tt("offene Posten haben einen Vorschlag.")}
                     {r.zahl.leer ? ` ${r.zahl.leer} ${tt("bleiben offen.")}` : ""}
                   </p>
-                  {r36W ? <LueckeStunden luecke={lueckeInStunden(r.zeilen.filter((z) => !z.vorschlag))} /> : null}{(r36W ? r36W.map((w) => w.zeile) : r.zeilen).map((z, zi) => {
+                  {r36W ? <LueckeStunden luecke={lueckeInStunden(r.zeilen.filter((z) => !z.vorschlag))} /> : null}<AbdeckungSoll week={week} zeilen={r.zeilen} /><AlleVorschlaege zeilen={r.zeilen.filter((z) => !z.vorschlag || !stand[schluessel(z)])} />{(r36W ? r36W.map((w) => w.zeile) : r.zeilen).map((z, zi) => {
                     const s = stand[schluessel(z)] || null;
                     return (
                       <article key={schluessel(z)} className={"pa2-karte" + (s && s.name ? " pa2-karte-fest" : "")} data-anker="planung.vorschlag-zeile">

@@ -10,7 +10,9 @@
 //   ③ avec fix:nur_hauptprofil_1213 : le Träger résolu (zwilling_verteil_profile) reçoit, la règle n'est pas refaite ;
 //   ④ contrôle de paie IDENTIQUE : les tables de paie (lohn*) à l'octet avant/après, et le corps de la fonction ne lit
 //      aucune table ni fonction de paie ;
-//   ⑤ clé AUS : 55000 (rien ne part).
+//   ⑤ clé AUS : 55000 (rien ne part) ;
+//   ⑥ étapes `paie` (décision de 030000, acceptée par Z1 le 13.12) : titre seul aussi — ni montant, ni personne — et le
+//      même contrôle de paie (tables lohn* à l'octet).
 //  DONNÉES INVENTÉES (comptes de banc _welt.js) ; aucune personne réelle, aucun montant.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -122,5 +124,26 @@ describe("ligne 184 · l'étape d'argent arrive à son titulaire (catalogue), ti
     const H = helfer(W);
     await H.ohne(CLE);
     expect(await H.als("verwaltung", "select public.zwilling_meine_ablaeufe() r")).toBe("55000");
+  });
+  it("⑥ étape paie : titre seul à son titulaire, ni montant ni personne ; tables lohn* à l'octet", async () => {
+    const H = helfer(W);
+    await H.schalter({ [CLE]: "an" });
+    const kand = await H.q(`select s.element m, k.profile p from public.netz_schutz_klassen s
+      join public.zwilling_anker a on a.art = 'modell' and a.element = s.element join public.zwilling_katalog k on k.id = a.katalog_id
+      where s.art = 'ablauf' and s.kategorie = 'paie' and cardinality(k.profile) > 0 order by 1 limit 1`);
+    expect(kand.length, "au moins un Ablauf paie rattaché").toBe(1);
+    const { m, p } = kand[0];
+    const inhaber = p.find((x) => KONTEN[x]);
+    expect(inhaber).toBeTruthy();
+    const tabellen = (await H.q(`select table_name t from information_schema.tables where table_schema = 'public' and table_name like 'lohn%' order by 1`)).map((x) => x.t);
+    const abdruck = async () => { const o = {}; for (const tb of tabellen) o[tb] = (await H.q(`select md5(coalesce(string_agg(x::text, '|' order by x::text), '')) h from public."${tb}" x`))[0].h; return o; };
+    const vorher = await abdruck();
+    await ablaufPosen(H, m);
+    const r = await H.als(inhaber, "select public.zwilling_meine_ablaeufe() r");
+    expect(r.schritte.map((s) => [s.ablauf_id, s.nr])).toEqual([[m, 1]]);
+    expect(Object.keys(r.schritte[0]).sort(), "titre seul").toEqual(TITEL_SEUL);
+    expect(J(r.schritte[0])).not.toMatch(/betrag|summe|brutto|netto|€|iban/i);
+    expect(r.schritte[0].vertretung == null || typeof r.schritte[0].vertretung !== "object" || !("name" in r.schritte[0].vertretung)).toBe(true);
+    expect(await abdruck()).toEqual(vorher);
   });
 });

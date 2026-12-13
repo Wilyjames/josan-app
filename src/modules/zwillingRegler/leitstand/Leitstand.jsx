@@ -23,8 +23,9 @@ import { ketteVoll, verlusteJeGlied, anteileAusHistorie, sollJeGliederVoll, prof
 import { wahrheitAn } from "../kettePremium/wahrheit.js";
 import { ausnahmen, zustandKacheln, ZEITRAEUME, zeitraumFenster, ausnahmenDeckel } from "./ausnahmen.js";
 import { leitstandPorten, refusText, useLeitstandDaten } from "./laden.js";
-import { leitstandAn } from "./schalter.js";
+import { leitstandAn } from "./schalter.js"; import WocheNachspielen from "../q2/WocheNachspielen.jsx"; import { freiZeitraum } from "../q2/wocheNachspielen.js"; import { q2An } from "../q2/schalter.js"; import { hauptursache, hauptursacheText } from "../q2/hauptursache.js"; import { sollDatum, sollDatumText } from "../q2/sollDatum.js";   // Z1 Q2 ligne 80 (AUS : rien) · Z1 Q2 ligne 63 (AUS : rien)
 import { premiumUeberallAn } from "../premium/schalter.js"; import LeitstandPremium from "../premium/LeitstandPremium.jsx"; import { VorwocheUebungTor } from "../uebung/VorwocheUebung.jsx";   // Z1 D1 (13.12)
+import { wirkungText } from "../q1Konzept/wirkung.js";   // Q1 #48 (zwilling:q1_konzept_1213) : l'effet de chaque geste ; AUS : aucune option ne porte d'effet
 
 export const LS_TITEL = "Leitstand";
 const nf = (x, d = 1) => new Intl.NumberFormat("de-DE", { maximumFractionDigits: d }).format(x);
@@ -70,7 +71,7 @@ const CSS = `
 .zlv-verl{font-size:var(--tbd-t-xs);font-weight:650;color:var(--tbd-gefahr);font-variant-numeric:tabular-nums}.zlv-verl[data-null]{color:var(--tbd-ok)}
 .zlv-meta{display:flex;flex-wrap:wrap;gap:4px 6px;min-width:0}
 .zlv-marke{display:inline-flex;align-items:center;min-height:24px;max-width:100%;padding:0 9px;border-radius:999px;border:1px solid var(--tbd-line-weich);background:var(--tbd-card);font-size:var(--fs-sm);font-weight:600;color:var(--tbd-body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.zlv-marke[data-ton=engpass]{background:var(--tbd-gefahr);border-color:transparent;color:#fff}
+.zlv-marke[data-ton=engpass]{background:var(--tbd-gefahr);border-color:transparent;color:var(--tbd-card,#fff)}
 .zlv-marke[data-ton=info]{background:var(--tbd-info-fl);border-color:transparent;color:var(--tbd-info)}
 .zlv-marke[data-ton=warn]{background:var(--tbd-warn-fl);border-color:transparent;color:var(--tbd-warn)}
 .zlv-marke[data-ton=leitung]{background:var(--tbd-gold-blass);border-color:transparent;color:var(--tbd-gold-tief)}
@@ -132,7 +133,7 @@ export function LeitstandAnsicht({ daten, faelle = [], heute, jetzt = new Date()
   const r = useMemo(() => {
     if (!daten || !Array.isArray(daten.weeks)) return null;
     const w = daten.weeks.filter((x) => isoVonWoche(x) === fenster.montag);
-    const v = ketteVoll(w, { lnState: daten.lnState, istState: daten.istState, projekte: daten.projekte, bis: fenster.bis, stand: daten.stand, vorschau: fenster.vorschau, wahr: daten.wahr || null });
+    const v = ketteVoll(w, { lnState: daten.lnState, istState: daten.istState, projekte: daten.projekte, bis: fenster.bis, stand: daten.stand, vorschau: fenster.vorschau, wahr: daten.wahr || null, historie: daten.historie });   // MESURE · ligne 53
     const q1 = q1Rechnen(daten, faelle, v, heute);   // Q1 (zwilling:q1_konzept_1213) : System, rang 3, goulot, bilan ; AUS : null
     const fq = q1 ? q1.faelle : faelle;
     // fix:stundenkette_wahrheit_1213 : la file pas lue (faelle null) → « nicht gemessen », jamais « in Ordnung » ; AUS : comme hier
@@ -142,11 +143,12 @@ export function LeitstandAnsicht({ daten, faelle = [], heute, jetzt = new Date()
     const bedPlan = wahrheitAn() && zeitraum !== "vorwoche" ? bedingungsEinsaetze(daten.weeks, heute, { lnState: daten.lnState, stand: daten.stand || null }) : v.einsaetze;
     const bed = ungelesen ? bedingungenMessen([], bedPlan).map((b) => ({ ...b, faelle: null, stunden: null, ungelesen: true })) : bedingungenMessen(fq || [], bedPlan);
     const soll = sollJeGliederVoll(daten.soll ? daten.soll.soll : [], anteileAusHistorie(daten.historie ? daten.historie.zeilen : []), { gemessen: v.gemessen, ...(q1 ? { fristen: q1.fristen, vertrag: q1.vertrag } : {}) });
-    const aus = ausnahmen(fq, { einsaetze: v.einsaetze, fenster: { montag: fenster.montag, bis: fenster.bis }, deckel: ausnahmenDeckel(v.kette), katalogProfile: (regel) => katalogProfileFuerRegel(regel), engpass: q1 ? q1.engpass : null });
-    const gewichte = profilSollAusGesamt(v.kette, soll, q1 ? [...bed, q1.organisation] : bed);
-    return { ...v, bed, soll, aus, gewichte, kacheln: zustandKacheln({ kette: v.kette, bed, aus, faelleGelesen: !ungelesen }), ...(q1 ? { bilanz: q1.bilanz } : {}) };
-  }, [daten, faelle, fenster.montag, fenster.bis, fenster.vorschau, heute, zeitraum]);
-  if (premiumUeberallAn()) return <LeitstandPremium s={{ daten, r, faelle, jetzt, darf, P, neu, onGehZu, zeitraum, setZeitraum, offen, setOffen, entwurf, setEntwurf, laeuft, setLaeuft, meldung, setMeldung }} />;   // Z1 D1 : zwilling:premium_ueberall_1213 — AUS : la suite, d'hier
+    const kq = q1 ? ketteMitSollEngpass(v.kette, soll) : v.kette;   // Q1 #47 (décision Z1) : goulot = plus grand écart au Soll ; AUS : la chaîne d'hier
+    const aus = ausnahmen(fq, { einsaetze: v.einsaetze, fenster: { montag: fenster.montag, bis: fenster.bis }, deckel: ausnahmenDeckel(v.kette), katalogProfile: (regel) => katalogProfileFuerRegel(regel), engpass: q1 ? kq.engpass : null, kette: q1 ? kq : null });
+    const gewichte = profilSollAusGesamt(kq, soll, q1 ? [...bed, q1.organisation] : bed, { leitung: daten.soll ? daten.soll.soll : null });   // HF1 ligne 13 : Soll des conditions
+    return { ...v, bed, soll, aus, gewichte, kacheln: zustandKacheln({ kette: kq, bed, aus, faelleGelesen: !ungelesen }), ...(q1 ? { kette: kq, bilanz: q1.bilanz } : {}) };
+  }, [daten, faelle, fenster.montag, fenster.bis, fenster.vorschau, heute, zeitraum]); useEngpassMelden(r && r.kette);   // Z1 N3 ligne 24 : le goulot du Soll (Q1 #47) commande aussi les listes des Abläufe ; clé n3 AUS : rien
+  if (premiumUeberallAn()) return <LeitstandPremium s={{ daten, r, faelle, jetzt, darf, P, neu, onGehZu, heute, zeitraum, setZeitraum, offen, setOffen, entwurf, setEntwurf, laeuft, setLaeuft, meldung, setMeldung }} />;   // Z1 D1 : zwilling:premium_ueberall_1213 — AUS : la suite, d'hier
 
   const huelle = (kind) => (
     <section className="tb-modul zlv" data-design="ja" data-anker="zwilling.leitstand" aria-label={tt(LS_TITEL)}>
@@ -177,7 +179,7 @@ export function LeitstandAnsicht({ daten, faelle = [], heute, jetzt = new Date()
     if (onGehZu) onGehZu({ view: o.view, anker: o.anker || null });
   };
   const gewListe = Object.entries(gewichte).map(([p, g]) => ({ p, ...g })).filter((g) => g.gewicht > 0).sort((a, b) => b.gewicht - a.gewicht);
-  const ZR = ZEITRAEUME.find((z) => z.key === zeitraum) || ZEITRAEUME[1];
+  const ZR = ZEITRAEUME.find((z) => z.key === zeitraum) || freiZeitraum(zeitraum, heute) || ZEITRAEUME[1];
 
   return (
     <section className="tb-modul zlv" data-design="ja" data-anker="zwilling.leitstand" data-zeitraum={zeitraum} aria-label={tt(LS_TITEL)}>
@@ -192,7 +194,7 @@ export function LeitstandAnsicht({ daten, faelle = [], heute, jetzt = new Date()
           {ZEITRAEUME.map((z) => <button key={z.key} type="button" aria-pressed={zeitraum === z.key} data-zeitraum={z.key} onClick={() => { setZeitraum(z.key); setOffen(null); setMeldung(null); }}>{tt(z.label)}</button>)}
         </div>
       </header>
-      <p className="zlv-satz">{tt(ZR.satz)}</p>
+      <p className="zlv-satz">{tt(ZR.satz)}</p><WocheNachspielen zeitraum={zeitraum} heute={heute} daten={daten} kette={kette} waehlen={(k) => { setZeitraum(k); setOffen(null); setMeldung(null); }} />
       <ul className="zlv-kacheln" aria-label={tt("Zustand")}>
         {kacheln.map((k) => (
           <li key={k.key} className="zlv-kachel" data-kachel={k.key} data-ton={k.ton}>
@@ -202,7 +204,7 @@ export function LeitstandAnsicht({ daten, faelle = [], heute, jetzt = new Date()
           </li>
         ))}
       </ul>
-      {r.bilanz ? <BilanzSchluss bilanz={r.bilanz} /> : null}{/* Q1 #33 (zwilling:q1_konzept_1213) — AUS : rien */}
+      {r.bilanz ? <BilanzSchluss bilanz={r.bilanz} /> : null}{/* Q1 #33 (zwilling:q1_konzept_1213) — AUS : rien */}{r.bilanz ? <RegelSchleife kette={kette} aus={aus} onGehZu={onGehZu} jetzt={jetzt} /> : null}{/* Q1 #3 : la boucle agit jusqu'à écart 0 — AUS : rien */}
       <ol className="zlv-kette" aria-label={tt("Die sieben Glieder")}>
         {kette.glieder.map((g) => {
           const s = soll[g.nr];
@@ -255,9 +257,9 @@ export function LeitstandAnsicht({ daten, faelle = [], heute, jetzt = new Date()
           {selSoll && sel.nr > 1 ? (
             <>
               <h4>{tt("Soll")}</h4>
-              <p>{pz(selSoll.wert)} {tt("der beauftragten Stunden")} · {tt(SOLL_QUELLEN.find((q) => q.key === selSoll.quelle).label)}
+              <p>{pz(selSoll.wert)} {tt("der beauftragten Stunden")} · {tt(SOLL_QUELLEN.find((q) => q.key === selSoll.quelle).label)}{q2An() ? <span data-zwilling="zwilling.leitstand.soll-datum"> · {sollDatumText(sollDatum(selSoll, { zeilen: daten && daten.historie ? daten.historie.zeilen : [], nr: sel.nr }), tt)}</span> : null}
                 {selSoll.erreichbar != null ? ` · ${tt("erreichbar")}: ${pz(selSoll.erreichbar)}` : ` · ${tt("erreichbar: noch zu wenig Verlauf")}`}</p>
-              {selSoll.nieErreicht ? <p className="zlv-hinweis">{tt("In den letzten Wochen nie erreicht — Soll prüfen oder die Ursache beheben.")}</p> : null}
+              {selSoll.nieErreicht ? <p className="zlv-hinweis">{tt("In den letzten Wochen nie erreicht — Soll prüfen oder die Ursache beheben.")}</p> : null}{q2An() && selSoll.nieErreicht ? <p className="zlv-hinweis" data-zwilling="zwilling.leitstand.hauptursache">{hauptursacheText(hauptursache(selSoll, verl), { fmt, tt })}</p> : null}
               {selSoll.vorschlag != null ? <p className="zlv-hinweis" data-ton="info">{tt("Vier Wochen gehalten — Vorschlag: enger stellen auf")} {pz(selSoll.vorschlag)}.</p> : null}
               {darf ? (
                 <div className="zlv-reihe">
@@ -294,6 +296,7 @@ export function LeitstandAnsicht({ daten, faelle = [], heute, jetzt = new Date()
                         disabled={!onGehZu} title={!onGehZu ? tt("Für diesen Schritt gibt es kein Ziel-Fenster in deinem Menü.") : undefined} onClick={() => option(a, o, i)}>{tt(o.text)}</button>
                     ))}
                   </div>
+                  {a.optionen.slice(1).filter((o) => o.wirkung).map((o) => <span key={`w:${o.text}`} className="zlv-meta" data-wirkung="" style={{ fontSize: "var(--fs-xs)", color: "var(--tx-muted)", lineHeight: 1.4, overflowWrap: "anywhere" }}>{tt(o.text)} — {wirkungText(o.wirkung)}</span>)}{/* Q1 #48 : AUS → rien */}
                 </li>
               ))}
             </ul>
@@ -307,7 +310,7 @@ export function LeitstandAnsicht({ daten, faelle = [], heute, jetzt = new Date()
                 <li key={g.p} data-profil={g.p} style={{ flexDirection: "column", alignItems: "stretch" }}>
                   <span style={{ display: "flex", justifyContent: "space-between", gap: 8 }}><span>{tt(profilName(g.p))}</span><b>{pz(g.gewicht)}</b></span>
                   <span className="zlv-balken" aria-hidden="true"><i style={{ width: `${Math.round(g.gewicht * 100)}%` }} /></span>
-                  <small className="zlv-leer">{[g.soll_h ? `${tt("Soll")} ${fmt(g.soll_h)}` : "", g.verlust_h ? `${tt("Verlust")} ${fmt(g.verlust_h)}` : "", g.blockiert_h ? `${tt("blockiert")} ${fmt(g.blockiert_h)}` : ""].filter(Boolean).join(" · ")}</small>
+                  <small className="zlv-leer">{[g.soll_h ? `${tt("Soll")} ${fmt(g.soll_h)}` : "", g.verlust_h ? `${tt("Verlust")} ${fmt(g.verlust_h)}${g.geschaetzt ? ` (${tt("geschätzt")})` : ""}` : "", g.blockiert_h ? `${tt("blockiert")} ${fmt(g.blockiert_h)}${g.blockiert_soll_quelle === "leitung" ? ` (${tt("erlaubt")} ${fmt(g.blockiert_soll_h)})` : ""}` : ""].filter(Boolean).join(" · ")}</small>
                 </li>
               ))}
             </ul>
@@ -336,8 +339,12 @@ export default function Leitstand({ faelle = [], heute = "", darf = false, drole
   const { daten, neu } = useLeitstandDaten(heute, { lesen, profil: drole });
   if (!an) return null;
   const Ansicht = leitstandPremiumAn() ? LeitstandPremiumAnsicht : LeitstandAnsicht;   // Z1 (13.12) : zwilling:leitstand_premium_1213 — AUS : la vue d'hier
-  return <><Ansicht daten={daten} faelle={faelle} heute={heute} darf={darf && !!(daten && daten.soll && daten.soll.darf_regeln)} neu={neu} onGehZu={onGehZu} /><VorwocheUebungTor daten={daten} faelle={faelle} heute={heute} /></>;   // J2 13.12 (tableau C l. 82) : Übung mit der Vorwoche — zwilling:vorwoche_uebung_1213 (AUS : rien)
+  const darfR = darf && !!(daten && daten.soll && daten.soll.darf_regeln);
+  return <><Ansicht daten={daten} faelle={faelle} heute={heute} darf={darfR} neu={neu} onGehZu={onGehZu} /><VorwocheUebungTor daten={daten} faelle={faelle} heute={heute} /><TempoKarte daten={daten} heute={heute} darf={darfR} neu={neu} /></>;   // J2 13.12 (tableau C l. 82) : Übung mit der Vorwoche — zwilling:vorwoche_uebung_1213 (AUS : rien)   // t7 · Q5 332/336/337 : zwilling:q5_t7_1213 — AUS : null
 }
 import { AusnahmeAlter } from "../q6/Frische.jsx";   // Z1 · Q6 (13.12) : l'âge de chaque exception (zwilling:q6_konzept_1213 ; AUS : rien)
 import { leitstandPremiumAn } from "../leitstandPremium/schalter.js"; import { LeitstandPremiumAnsicht } from "../leitstandPremium/LeitstandPremium.jsx";   // Z1 · Leitstand ultra premium (13.12)
-import { q1Rechnen } from "../q1Konzept/rechnen.js"; import { BilanzSchluss } from "../q1Konzept/BilanzSchluss.jsx";   // Q1 (zwilling:q1_konzept_1213)
+import { q1Rechnen } from "../q1Konzept/rechnen.js"; import { BilanzSchluss } from "../q1Konzept/BilanzSchluss.jsx"; import { ketteMitSollEngpass } from "../q1Konzept/q1Konzept.js";   // Q1 (zwilling:q1_konzept_1213)
+import { RegelSchleife } from "../q1Konzept/RegelSchleife.jsx";   // Q1 #3 (zwilling:q1_konzept_1213)
+import TempoKarte from "../q5t7/TempoKarte.jsx";   // t7 · Q5 (13.12) : Monat · Soll-Kaskade · Monatsschleife (zwilling:q5_t7_1213 ; AUS : rien)
+import { useEngpassMelden } from "../q2rest/engpassFuehrt.js";   // Z1 N3 (13.12) ligne 24 (n3:q2_reste_1213)

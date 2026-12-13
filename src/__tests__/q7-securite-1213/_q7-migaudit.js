@@ -58,7 +58,8 @@ export async function funktionUrteil(db, name) {
     return {
       sig: f.sig, sd: f.sd, trig: f.trig, searchPath: sp === undefined ? null : sp,
       anon: f.anon, auth: f.auth, oeffentlich: f.oeffentlich,
-      prueftAufrufer: /auth\.uid\(\)|_garde\(|authorize\(|hat_recht\(|42501|zwilling_konto_profile|konto_gueltig|_leitung\(|darf_|ist_dispo|app_state_lesbar|eigene_mitarbeiter_id/i.test(body),
+      // netz_frist_mindest_gf() : garde de la Geschäftsführung (20261208021000) — 42501 à tout autre compte, exécutée par Q7k pour F2b 700000.
+      prueftAufrufer: /auth\.uid\(\)|_garde\(|authorize\(|hat_recht\(|42501|zwilling_konto_profile|konto_gueltig|_leitung\(|darf_|ist_dispo|app_state_lesbar|eigene_mitarbeiter_id|netz_frist_mindest_gf\(/i.test(body),
       paieSante: (body.match(PAIE_SANTE) || [])[0] || null,
     };
   });

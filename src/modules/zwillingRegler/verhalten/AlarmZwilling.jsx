@@ -4,7 +4,8 @@
 //  null ; composant INTERNE : fait les lectures, seulement allumé.
 //   · DokumentationZwilling — dans la Dokumentation (archive de l'Abteilung déjà lue par l'écran ; + Kennzeichen du Fuhrpark) ;
 //   · DatencenterZwilling   — dans le Datencenter (documents du hook de l'écran ; + réclamations ouvertes de la porte des cloches) ;
-//   · ErsatzZwilling        — dans la Bestätigung (unbest), pour l'Einsatzleitung (profil principal Dispo) ;
+//   · ErsatzZwilling        — dans la Bestätigung (unbest), pour l'Einsatzleitung (profil principal Dispo) ; + l'impact
+//                             (heures, LN, Fahrt, Bett) lu sous les clés existantes, seulement allumé ;
 //   · UnfallAlarm           — dans le GF-Cockpit, pour la Geschäftsführung (profil principal GF).
 // ============================================================
 import { useMemo } from "react";
@@ -15,6 +16,9 @@ import { verlaufListeGezielt } from "../../../lib/verlauf.js";
 import { fuhrparkRepository } from "../../fuhrpark/repository.js";
 import { verwaltungRepository } from "../../verwaltung/repository.js";
 import { notificationsRepository } from "../../notifications/repository.js";
+import { fahrgemeinschaftenRepository } from "../../fahrgemeinschaft/repository.js";
+import { unterkunftRepository, UNTERKUNFT_QK } from "../../unterkunft/repository.js";
+import { sGet } from "../../../lib/storage.js";
 import { modulVerhaltenAn } from "./schalter.js";
 import { planEinsaetze } from "./PersonalZwilling.jsx";
 import { dokumentationBefund, datencenterBefund, ersatzBefund, unfallBefund, UNFALL_AKTION } from "./alarmZwilling.js";
@@ -64,14 +68,23 @@ export function DatencenterZwilling({ dz, mitarbeiter = [], akteur = "", drole =
 }
 
 // ---------------------------------------------------------------- ③ Abwesenheit → Ersatz
+// L'impact (heures, LN, Fahrt, Bett) : les sources que l'app lit déjà, sous leurs clés existantes (state:ln comme le
+// Zeitbefund-Abgleich, les Fahrgemeinschaften bestätigt et les Unterkünfte comme leurs écrans). Une lecture tombée = null
+// → « nicht gemessen », jamais zéro.
+const oderNull = (q) => (q.isError || q.data == null ? null : q.data);
 function ErsatzInnen({ weeks, abwesend, mitarbeiter, einstellungen, heute }) {
   const q = useQuery({ queryKey: ["verwaltung", "uebersicht"], queryFn: () => verwaltungRepository.uebersicht(), retry: false });
+  const ql = useQuery({ queryKey: ["ln", "zwilling-verhalten"], queryFn: () => sGet("state:ln", {}), staleTime: 60000 });
+  const qf = useQuery({ queryKey: ["fahrgemeinschaft", "bestaetigt"], queryFn: () => fahrgemeinschaftenRepository.liste(), retry: false });
+  const qu = useQuery({ queryKey: UNTERKUNFT_QK, queryFn: () => unterkunftRepository.liste(), retry: false });
   const vw = q.data || null;
+  const lnState = oderNull(ql), fahrgemeinschaften = oderNull(qf), unterkuenfte = oderNull(qu);
   const daten = useMemo(() => (vw ? {
     schichten: planEinsaetze(weeks), abwesend, mitarbeiter, maDokumente: vw.maDokumente || [], dokumentTypen: vw.dokumentTypen || [],
-    maFunktionen: vw.maFunktionen || {}, einstellungen, heute,
-  } : null), [vw, weeks, abwesend, mitarbeiter, einstellungen, heute]);
-  return <ZwillingBefund an rechne={ersatzBefund} daten={daten} ueber="Zwilling · Ersatz" anker="zwilling.ersatz" bereit={!!daten} />;
+    maFunktionen: vw.maFunktionen || {}, einstellungen, heute, lnState, fahrgemeinschaften, unterkuenfte,
+  } : null), [vw, weeks, abwesend, mitarbeiter, einstellungen, heute, lnState, fahrgemeinschaften, unterkuenfte]);
+  const bereit = !!daten && !ql.isLoading && !qf.isLoading && !qu.isLoading;
+  return <ZwillingBefund an rechne={ersatzBefund} daten={daten} ueber="Zwilling · Ersatz" anker="zwilling.ersatz" bereit={bereit} />;
 }
 /** `abwesend(schicht)` : le prédicat de l'écran (useAbwesenheitsPruefer) — le panneau ne lit aucune absence lui-même. */
 export function ErsatzZwilling({ weeks = [], abwesend = null, mitarbeiter = [], einstellungen = null, drole = "", an = undefined, heute = undefined }) {

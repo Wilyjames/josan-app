@@ -93,7 +93,7 @@ describe("N1 · 23514 : le Tankbeleg d'un collègue, invisible dans la part du M
     const vorher = await stand();
     const datei = await pruefe("ma", { transaktionId: "tx-a", dateiId: "d-a", dateien: ["d-a"], dateienSha256: [SHA_B], belegBetrag: 61.2 });
     expect(datei, J(datei)).toEqual({ doppelt: true, rang: "datei", gegen: ["be-b"] });
-    // (le rang « ticket » : n1-tankbeleg-ticket-regel-pglite.test.js — un ticket de l'OCR porte toujours « unsicher »)
+    // (le rang « ticket » : reseau-n1-tankbeleg-ticket-regel-pglite.test.js — un ticket de l'OCR porte toujours « unsicher »)
     const km = await pruefe("ma", { transaktionId: "tx-a", dateiId: "d-a3", dateien: ["d-a3"], dateienSha256: [SHA_N], kmStand: 120345, belegBetrag: 61.2 });
     expect(km, J(km)).toEqual({ doppelt: true, rang: "kmstand", gegen: ["be-b"] });
     const frei = await pruefe("ma", { transaktionId: "tx-a", dateiId: "d-a", dateien: ["d-a"], dateienSha256: [SHA_N], ocrTickets: [{ ...TICKET, ticketNr: "9999", datum: "2026-12-08" }], kmStand: 120999, belegBetrag: 55 });

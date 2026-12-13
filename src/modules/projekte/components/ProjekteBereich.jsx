@@ -16,7 +16,7 @@ import { tt } from "../../../i18n.js"; import { ProjekteZwillingPanel } from "..
 // 04.09.2026, ronde « formatage » : les heures passent par l'autorité de la
 // maison — « 0,0 h », jamais « 0.0 h » (format.js, à la suite du n°90).
 import { euro, prozent, stunden } from "../../../lib/format.js";
-import { FUNKTIONEN } from "../../../lib/woche.js";
+import { FUNKTIONEN } from "../../../lib/woche.js"; import { useProjektVorlage, ProjektVorlageNotiz } from "../../zwillingRegler/q6/projektVorlage.js";   // Z1 · Q6 l.166 (13.12) : « Neue Baustelle » übernommen (clé zwilling:q6_konzept_1213 ; AUS : rien)
 import { berlinDatum, berlinTag } from "../../../lib/dates.js"; // AUD-D14-007 (04.11.2026) : weekEinsaetze, dayDate, isoDay servaient au seul istRand — il vit dans logic.js (projektIstRand) ; AUD-D14-009 : berlinDatum
 import { projekteRepository, PROJEKTE_QK, NACHTRAG_AENDERBAR } from "../repository.js";
 import {
@@ -174,7 +174,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
   const [ansicht, setAnsicht] = useState("kw"); const [pjSeg, setPjSeg] = useState("projekte"); const [pjSort, setPjSort] = useState("standard"); const [pjKunde, setPjKunde] = useState(""); const [ntMehr, setNtMehr] = useState({}); const [sollAlle, setSollAlle] = useState(false);   /* int15 #12 : au téléphone, les fonctions vides restent derrière « + Funktion » */   // 03.11 · Ressort Projekte : der Bereich des Etage 1
   const [aufgeklappt, setAufgeklappt] = useState(null); // clé de période dépliée
   const [neuOffen, setNeuOffen] = useState(false);
-  const [form, setForm] = useState({ titel: "", kunde: "", pnr: "", shareId: "", sap: "", anrs: "", von: "", bis: "", budget: "" });
+  const [form, setForm] = useState({ titel: "", kunde: "", pnr: "", shareId: "", sap: "", anrs: "", von: "", bis: "", budget: "" }); const q6Vorlage = useProjektVorlage(setNeuOffen, setForm);   // Z1 · Q6 l.166 : formulaire ouvert, von/bis (AUS : null)
   const [katalogKunde, setKatalogKunde] = useState("");
   const [begruendung, setBegruendung] = useState({}); // ref -> texte
   // n°115 : le motif de la DÉCISION — id du Nachtrag -> texte. Il part dans
@@ -450,7 +450,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
               « ➕ Neues Projekt » n'est que son interrupteur — il ne rend cette
               feuille visible que quand `neuOffen`, et c'est elle que la fiche
               décrit par le détail. */}
-          {neuOffen && <div className="fgrid no-print pj-abstand" data-pj-teil="projekte" data-anker="pm-projekt-anlegen">
+          {neuOffen && q6Vorlage ? <ProjektVorlageNotiz v={q6Vorlage} /> : null}{neuOffen && <div className="fgrid no-print pj-abstand" data-pj-teil="projekte" data-anker="pm-projekt-anlegen">
             <label>{tt("Titel (Maßnahme)")}
               <input className="inp" value={form.titel} onChange={(e) => setForm({ ...form, titel: e.target.value })} /></label>
             <label>{tt("Kunde")}

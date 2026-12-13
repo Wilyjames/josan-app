@@ -9,7 +9,7 @@
 //   · Le CURSEUR : Vorwoche (rejouée), diese Woche (jours échus), nächste Woche (prévision : plan, Bestätigung).
 // ============================================================
 import { BEDINGUNGEN, GLIEDER } from "../stundenKette.js";
-import { stundenVoll } from "./ziele.js";
+import { stundenVoll } from "./ziele.js"; import { freieWoche, freiesFenster } from "../q2/wocheNachspielen.js";   // Z1 Q2 ligne 80
 import { q1KonzeptAn, nachEngpass } from "../q1Konzept/q1Konzept.js";   // Q1 #47 (zwilling:q1_konzept_1213) : le goulot d'abord ; AUS : rien
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
@@ -51,7 +51,7 @@ export function profileDerRegel(regel, { katalogProfile = null, verantwortlich =
  * @param ctx       { einsaetze, katalogProfile, max }
  * @returns [{ regel, text, ic, stunden, stundenArt, faelle, profile, optionen:[{text, view, anker}], erste }]
  */
-export function ausnahmen(faelle = [], { einsaetze = [], katalogProfile = null, max = 6, fenster = null, deckel = null, engpass = null } = {}) {
+export function ausnahmen(faelle = [], { einsaetze = [], katalogProfile = null, max = 6, fenster = null, deckel = null, engpass = null, kette = null } = {}) {
   const je = new Map();
   const imFenster = fensterPruefer(fenster);
   (Array.isArray(faelle) ? faelle : []).forEach((a, i) => {
@@ -80,6 +80,12 @@ export function ausnahmen(faelle = [], { einsaetze = [], katalogProfile = null, 
       const weitere = eigen.filter(([, v]) => v !== erste.view || eigen.length === 1).map(([text, view]) => ({ text, view, anker: null }));
       const optionen = [erste, ...weitere].slice(0, 3);
       if (optionen.length < 2) optionen.push({ text: "In die Aufgabenliste", view: "todosall", anker: null });
+      if (q1KonzeptAn()) for (const o of optionen) o.katalog = optionZeile(g.regel, o.text, (REGEL_ANKER[g.regel] || {}).id);   // Q1 #17 : la ligne du geste ; AUS : rien
+      if (q1KonzeptAn()) {   // Q1 #48 : l'effet de chaque geste sur les autres maillons ; les autres options classées par leur effet sur la boucle générale
+        for (const o of optionen) { o.wirkung = katalogWirkung(katalogZeile(o.katalog)); o.gewicht = wirkungGewicht(o.wirkung, kette); }
+        const rest = optionen.slice(1).map((o, i) => [o, i]).sort(([a, i], [b, j]) => (b.gewicht - a.gewicht) || (i - j)).map(([o]) => o);
+        optionen.splice(1, rest.length, ...rest);
+      }
       return { regel: g.regel, text: g.text, ic: g.ic, stunden: g.stunden, stundenArt: g.stundenArt, faelle: g.faelle, gedeckelt: g.gedeckelt === true,
         profile: profileDerRegel(g.regel, { katalogProfile, verantwortlich: g.verantwortlich }), optionen, erste: g.erste };
     });
@@ -110,8 +116,8 @@ export function zustandKacheln({ kette = null, bed = [], aus = [], faelleGelesen
   return [
     { key: "luecke", titel: "Lücke der Woche", wert: kette && kette.luecke != null ? kette.luecke : null, einheit: "h", ton: kette && kette.luecke > 0 ? "gefahr" : "ok",
       unter: kette && kette.luecke != null ? "beauftragt, aber nicht bis zum Ende der Kette" : "nicht gemessen" },
-    { key: "engpass", titel: "Engpass", wert: engpass ? engpass.label : null, einheit: "", ton: engpass ? "warn" : "ok",
-      unter: engpass ? `${R1((kette.glieder[engpass.nr - 1] || {}).verlust || 0).toLocaleString("de-DE")} h verloren` : "kein Glied verliert" },
+    { key: "engpass", titel: "Engpass", wert: engpass ? engpass.label : (kette && "engpassLuecke" in kette && kette.glieder && kette.glieder[0] && kette.glieder[0].gemessen ? "Keiner" : null), einheit: "", ton: engpass ? "warn" : "ok",
+      unter: engpass ? (kette.engpassLuecke != null ? `${R1(kette.engpassLuecke).toLocaleString("de-DE")} h unter Soll` : `${R1((kette.glieder[engpass.nr - 1] || {}).verlust || 0).toLocaleString("de-DE")} h verloren`) : (kette && "engpassLuecke" in kette ? "kein Glied unter Soll" : "kein Glied verliert") },   // Q1 #47 : engpassLuecke n'existe que clé AN
     bedOffen && !bedMitH
       ? { key: "bedingungen", titel: "Bedingungen", wert: faelleText(bedFaelle), einheit: "", ton: "gefahr", unter: `${bedOffen} offen · ohne Stundenbezug` }
       : { key: "bedingungen", titel: "Bedingungen", wert: R1(bedH), einheit: "h", ton: bedOffen ? ton(bedH || 1) : "ok",
@@ -147,7 +153,7 @@ export function montagVon(iso) { const d = new Date(`${String(iso).slice(0, 10)}
 
 /** Le fenêtre d'un réglage du curseur : { montag, bis, vorschau }. */
 export function zeitraumFenster(key, heute) {
-  const mo = montagVon(heute);
+  const mo = montagVon(heute); const frei = freieWoche(key, heute); if (frei) return freiesFenster(frei);   // Z1 Q2 ligne 80 : une semaine close quelconque, rejouée entière (AUS : null, la suite d'hier)
   if (key === "vorwoche") return { montag: plus(mo, -7), bis: plus(mo, -1), vorschau: false };
   if (key === "naechste") return { montag: plus(mo, 7), bis: null, vorschau: true };
   return { montag: mo, bis: heute, vorschau: false };
@@ -157,3 +163,7 @@ export function zeitraumFenster(key, heute) {
 export function wocheMitMontag(weeks, montag, isoVonWoche) {
   return (Array.isArray(weeks) ? weeks : []).find((w) => { try { return isoVonWoche(w) === montag; } catch { return false; } }) || null;
 }
+import { optionZeile } from "../q1Konzept/aktoren.js";   // Q1 #17 (zwilling:q1_konzept_1213)
+import { REGEL_ANKER } from "../anker.js";
+import { katalogWirkung, wirkungGewicht } from "../q1Konzept/wirkung.js";   // Q1 #48 (zwilling:q1_konzept_1213)
+import { katalogZeile } from "../q1Konzept/katalogAuszug.js";

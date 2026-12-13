@@ -202,10 +202,10 @@ export default function MeinZwillingPremium({ daten: datenProp = null, heute = "
                 return (
                   <li key={a.id} className={quittiert ? "tb-mzp-eintrag tb-mzp-eintrag--erledigt" : "tb-mzp-eintrag"} data-auftrag={a.id}>
                     <strong className="tb-mzp-titel">{a.titel || tt("Auftrag")}</strong>
-                    <span className="tb-mz-meta">{a.funktion}{a.als === "vertretung" ? ` · ${tt("in Vertretung")}` : ""}{a.frist ? ` · ${tt("Frist")} ${datumDe(a.frist)}` : ""}</span>
+                    <span className="tb-mz-meta">{a.funktion}{a.als === "vertretung" ? ` · ${tt("in Vertretung")}` : ""}{a.ueber_funktion ? ` · ${tt("über deine Funktion")}` : ""}{a.frist ? ` · ${tt("Frist")} ${datumDe(a.frist)}` : ""}</span>
                     <div className="tb-mzp-aktion">
                       {quittiert ? <span className="tb-mz-meta">{a.empfang.von_mir ? tt("Von dir übernommen") : tt("Übernommen")}</span>
-                        : <button type="button" className="tb-knopf" disabled={laeuft} data-geste="uebernehmen" onClick={() => quittieren(a)}>{tt("Übernehmen")}</button>}
+                        : a.nur_traeger ? <span className="tb-mz-meta" data-anker="mein-zwilling.nur-traeger">{tt("Übernehmen nur durch Träger der Funktion")}</span> : <button type="button" className="tb-knopf" disabled={laeuft} data-geste="uebernehmen" onClick={() => quittieren(a)}>{tt("Übernehmen")}</button>}
                     </div>
                   </li>
                 );

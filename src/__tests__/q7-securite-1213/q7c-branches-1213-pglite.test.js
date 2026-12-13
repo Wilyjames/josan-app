@@ -21,8 +21,9 @@ import { q7Welt, versuch, ALLE, U } from "./_q7.js";
 import { MIG, objekteDerMigration, inverseDerMigration, funktionUrteil, tabelleUrteil, SANTE_MOTIVEE } from "./_q7-migaudit.js";   // Z1 fusion (13.12) : la liste des lectures de santé motivées vit dans _q7-migaudit.js (une seule liste, lue aussi par Q7b)
 
 const FIX = ["20261213650200_q7c_messung_haerten.sql", "20261213720000_q7c_search_path_hf2_hf5.sql", "20261213720100_q7d_fakt_stunden_verlauf.sql",
-  "20261213720200_q7d_messung_stand_verbandbuch.sql"];
-const ZWEIGE = fs.readdirSync(MIG).filter((f) => /^20261213(6[2346789]|7[01])\d{4}_.*\.sql$/.test(f)).sort();
+  "20261213720200_q7d_messung_stand_verbandbuch.sql", "20261213720300_q7e_vorhersage_garde_search_path.sql",
+  "20261213720400_q7f_waechter_schutz_search_path.sql"];
+const ZWEIGE = fs.readdirSync(MIG).filter((f) => /^20261213(6[2346789]|7[013])\d{4}_.*\.sql$/.test(f)).sort();
 const LISTE = [...ZWEIGE, ...FIX];
 const MESURE = ZWEIGE.some((f) => f.startsWith("20261213630300_"));
 const HF = ["glocke_empfaenger(text)", "eigene_meldungs_kanaele()", "konten_hotfix_akte_von(uuid)", "konten_hotfix_garde()",
@@ -201,6 +202,80 @@ describe("Q7c ③ — le Verbandbuch ne sort pas vers le Fuhrpark", () => {
     const recht = `; insert into public.role_permissions (rolle, permission)
       select r::public.rolle, 'lesen.verbandbuch' from unnest(public.rollen_von('${U.fuhrpark}')) r on conflict do nothing`;
     expect(await stand(recht)).toBe("2026-12-10T10:00:00.000Z"); // avec le droit (accordé dans le banc) : la date revient
+  });
+});
+
+describe("Q7e — la garde de F5b (710000) tourne avec search_path vide (720300)", () => {
+  it("une semaine figée de state:zwilling-vorhersage ne change pas (42501), ajouter passe ; absente : rien n'est créé", async () => {
+    const r = (await db.query(`select p.proconfig c from pg_proc p where p.oid = to_regprocedure('public.app_state_zwilling_vorhersage_garde()')`)).rows[0];
+    if (!r) { expect(ZWEIGE.some((f) => f.startsWith("20261213710000_"))).toBe(false); return; }
+    expect(r.c).toEqual(['search_path=""']);
+    const alt = { v: 1, wochen: [{ montag: "2026-11-30", stunden: 100, schichten: 12, am: "2026-11-30T08:00:00Z", wer: "Banc" }] };
+    await db.query(`insert into public.app_state (key, value) values ('state:zwilling-vorhersage', $1)
+      on conflict (key) do update set value = excluded.value`, [JSON.stringify(alt)]);
+    const versuchen = async (neu) => {
+      await db.exec("begin");
+      try {
+        await db.query("select set_config('request.jwt.claims', $1, true)", [JSON.stringify({ sub: U.master, role: "authenticated" })]);
+        await db.query(`update public.app_state set value = $1 where key = 'state:zwilling-vorhersage'`, [JSON.stringify(neu)]);
+        return "ok";
+      } catch (e) { return e.code; } finally { await db.exec("rollback"); }
+    };
+    expect(await versuchen({ v: 1, wochen: [{ ...alt.wochen[0], stunden: 1 }] })).toBe("42501");          // réécrire : refusé
+    expect(await versuchen({ v: 1, wochen: [...alt.wochen, { montag: "2026-12-07", stunden: 90, schichten: 11, am: "2026-12-07T08:00:00Z", wer: "Banc" }] })).toBe("ok");
+  });
+});
+
+describe("Q7k — F2b 700000 (le geste des greffes) et MESURE 631500 (étapes du LN), exécutés", () => {
+  const KOERPER = "select md5(string_agg(pg_get_functiondef(p.oid), '|' order by p.oid)) h from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public'";
+  it("zwilling_f2b_anwenden / _zurueck : la Geschäftsführung seule passe la garde ; tout autre compte 42501 et aucun corps ne change (absentes : rien)", async () => {
+    const da = (await db.query(`select to_regprocedure('public.zwilling_f2b_anwenden()') is not null a`)).rows[0].a;
+    if (!da) return void expect(ZWEIGE.some((f) => f.startsWith("20261213700000_"))).toBe(false);
+    const vorher = (await db.query(KOERPER)).rows[0].h;
+    for (const fn of ["zwilling_f2b_anwenden", "zwilling_f2b_zurueck"]) {
+      for (const w of ALLE) {
+        const r = await versuch(db, w, `select public.${fn}()::text r`);
+        if (w === "chefin") expect(r.ok || r.code === "55000", `${fn} · chefin : ${r.code}`).toBe(true);
+        else expect(r.code, `${fn} · ${w}`).toBe("42501");
+      }
+    }
+    expect((await db.query(KOERPER)).rows[0].h).toBe(vorher);   // versuch() annule : et rien n'a fui hors de la transaction
+  });
+  it("zwilling_messung_ln_stufen : ouverte exactement à dateien.select (la RLS du Postfach) ; des étapes seulement, aucun nom (absente : rien)", async () => {
+    const da = (await db.query(`select to_regprocedure('public.zwilling_messung_ln_stufen(date,date)') is not null a`)).rows[0].a;
+    if (!da) return void expect(ZWEIGE.some((f) => f.startsWith("20261213631500_"))).toBe(false);
+    {   // une ligne de banc, laissée en place (aucun autre test ne lit ausgangsdokumente)
+      await db.query(`insert into public.ausgangsdokumente (id, wurzel, version, vorlage, sids, zeitraum, zustand, daten)
+        values ('dok-q7k', 'dok-q7k', 1, 'LNW-FWD', '{s-q7k}', jsonb_build_object('von', current_date::text, 'bis', current_date::text),
+          'gesendet', '{"unterschriften": [{"zone": "auftraggeber", "name": "Q7GEHEIM"}], "entscheidungen": []}')`);
+      for (const w of ALLE) {
+        const r = await versuch(db, w, `select public.zwilling_messung_ln_stufen(current_date - 7, current_date) r`);
+        const recht = (await versuch(db, w, `select coalesce(public.authorize('dateien.select'), false) r`)).rows?.[0]?.r === true;
+        if (!recht) { expect(r.code, w).toBe("42501"); continue; }
+        expect(r.ok, `${w} : ${r.code}`).toBe(true);
+        expect(r.rows[0].r.sids).toEqual({ "s-q7k": "unterschrieben" });
+        expect(JSON.stringify(r.rows[0].r)).not.toMatch(/Q7GEHEIM/);
+        expect(r.schrieb).toBe(false);
+      }
+      for (const w of ["ma1", "ma2", "leer"]) expect((await versuch(db, w, `select 1 from public.zwilling_messung_ln_stufen(current_date, current_date) r`)).code).toBe("42501");
+    }
+  });
+});
+
+describe("Q7l — une fonction re-posée garde les lignes posées avant elle (corps de départ périmé)", () => {
+  // Trois cas réels du 13.12 : HF3 640700 repartait de 090000 et perdait le PT409 de t7 627100 ; N1 696000 re-posait la
+  // garde T16 sous sa propre clé ; t3 730000 repartait de 110500 et perdait le démarrage d'Ablauf de N3 661000.
+  // Une ligne n'est exigée que si la migration qui l'a posée est dans l'arbre ; le corps jugé est celui du catalogue final.
+  const ERHALTEN = [
+    { fn: "zwilling_szenario_annehmen(uuid)", marke: "PT409", von: "20261213627100_" },
+    { fn: "zwilling_ereignis_melden(text,text,text,text,date)", marke: "n3_ereignis_start(v_id)", von: "20261213661000_" },
+    { fn: "netz_verteilung_an()", marke: "netz:verteilung_1204", von: "20261204200500_" },
+  ];
+  it.each(ERHALTEN)("$fn garde « $marke » (posée par $von)", async ({ fn, marke, von }) => {
+    if (!fs.readdirSync(MIG).some((f) => f.startsWith(von))) return;
+    const r = (await db.query(`select pg_get_functiondef(to_regprocedure($1)) d`, [`public.${fn}`])).rows[0];
+    expect(r?.d, `${fn} absente`).toBeTruthy();
+    expect(r.d.includes(marke), `${fn} : « ${marke} » perdue`).toBe(true);
   });
 });
 

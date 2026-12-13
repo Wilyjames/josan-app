@@ -164,8 +164,17 @@ describe("Mein digitaler Zwilling · app Mitarbeiter · droits", () => {
     expect((await lesen("material")).auftraege[0].empfang).toBe(null);
   });
 
+  // Z1 13.12 : le garde porte sur le lot K2 du 05.12 ; 20261213731000 (t7, Mein Zwilling par profil) est une ligne
+  // ultérieure, auditée par t6. Fenêtre du lot : version ≤ 20261212235959.
+  const k2Fenster = (l) => l.filter((f) => /mein_zwilling/i.test(f) && f.slice(0, 14) <= "20261212235959");
   it("⑤ aucune migration neuve dans ce lot", () => {
     const l = fs.readdirSync(path.join(process.cwd(), "supabase", "migrations"));
-    expect(l.filter((f) => /mein_zwilling/i.test(f))).toEqual(["20261205112300_tagesbericht_mein_zwilling.sql"]);   // celle de R17, seule
+    expect(k2Fenster(l)).toEqual(["20261205112300_tagesbericht_mein_zwilling.sql"]);   // celle de R17, seule
+  });
+  it("⑤ témoin : une migration « mein_zwilling » fictive dans la fenêtre du lot rend le garde rouge", () => {
+    const l = fs.readdirSync(path.join(process.cwd(), "supabase", "migrations"));
+    expect(k2Fenster([...l, "20261206120000_mein_zwilling_fiktiv.sql"])).not.toEqual(["20261205112300_tagesbericht_mein_zwilling.sql"]);
+    expect(k2Fenster([...l, "20261212235959_mein_zwilling_grenze.sql"])).toHaveLength(2);
+    expect(k2Fenster([...l, "20261213000000_mein_zwilling_spaeter.sql"])).toEqual(["20261205112300_tagesbericht_mein_zwilling.sql"]);
   });
 });

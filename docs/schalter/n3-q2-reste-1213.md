@@ -50,6 +50,38 @@ Une seule clé pour les quatre points. **AUS** (défaut) : le comportement d'hie
   - aucune comparaison n'est possible avant la première semaine close prévue au moins 7 jours avant ;
   - la liste des profils de bureau est recopiée dans la fonction.
 
+## 5 · L'événement du journal démarre son Ablauf (A5, ligne 159 de C, concept ch. 7)
+
+AN : un événement écrit par `zwilling_ereignis_melden` ou `zwilling_ausfall_melden` pose la proposition de l'Ablauf qui lui
+correspond dans la file du Netz (migration 20261213661000) ; le moteur du Netz la démarre ou la laisse attendre selon ses niveaux
+(paie et absence : niveau 0, jamais seul). Une fois par événement (table `n3_ereignis_start`). Carte « Vom Ereignis gestartet »
+sous l'Ablauf-Kontrolle (GF, Administrator, Einsatzleitung). AUS : rien ne démarre, portes et lage du moteur d'hier.
+Inverse : `supabase/rollback/20261213661000_n3_ereignis_start_inverse.sql` (refusé sous la clé AN ; garde la table).
+
+Émetteurs (même clé, plus `zwilling:ein_zustand_1213`) : création d'un projet → neuer_auftrag ; « Archivieren » d'une
+Baustelle → baustellenende ; « + Mitarbeiter » → aufnahme ; chaque pièce de la Vorschau des Nachweise → nachweis_ablauf.
+Référence hachée, une fois par objet, jamais attendu (`src/modules/zwillingZustand/n3Emittenten1213.js`).
+
+Ligne 339, suite de t7 (branche t7 fusionnée) : (1) le fil Schicht de la bande Zwilling montre la trace du Verlauf de cette
+Schicht (`src/modules/zwillingRegler/q2rest/objektVerlauf.js`, branché sur 3 lignes existantes de `BandReste.jsx`) ;
+(2) les assistants (Besetzungsabgleich, Ausfall, TÜV du Kompass, Panne, Neuer Auftrag) portent la même référence hachée que
+le lien t7 (`src/modules/zwillingZustand/objektSchluessel1213.js`). AUS : références d'hier, fil d'hier, aucune lecture.
+
+Ligne 24 (Q1 #24, « le goulot commande, protégé en premier ») : le goulot du Soll que le Leitstand mesure (HF2 #47,
+clé zwilling:q1_konzept_1213) range aussi d'abord ce qui le sert dans l'Ablauf-Kontrolle (classique et premium), « Engpass je
+Träger » et « Vom Ereignis gestartet », marqué « Engpass zuerst » (`src/modules/zwillingRegler/q2rest/engpassFuehrt.js`).
+Affichage seul ; maillons 1 et 6 (paie) ne commandent rien ; un Ablauf d'absence ou de paie n'est jamais avancé ; le
+classement des options par effet (HF2 #48) n'est pas touché. AUS ou sans goulot : l'ordre d'hier, à l'octet.
+
+Lignes 19 et 94 (Krankmeldung → chaîne de remplacement, migration `20261213731400_n3_krank_ausfall.sql`) : quand une
+absence s'écrit dans `state:antraege` (Krankmeldung dès sa création ou son accord ; Urlaub et « abwesend » à leur accord),
+un déclencheur serveur (SECURITY DEFINER, search_path '') écrit pour chaque Schicht découverte de la personne, d'aujourd'hui
+à la fin de l'absence, UN fait « ausfall » : même id que le pont du poste (clé t7 hachée), titre « Schicht ohne Besetzung »,
+seul contenu « Ausfall · fehlt von–bis ». Puis `n3_ereignis_start` pose « starten abwesenheit_ersatz » (niveau 0 : l'absence
+touche la paie, la Leitung dit Ja). Ni type, ni motif, ni nom, ni maId ne sortent ; le mot « krank » n'est écrit nulle part ;
+`rechte:gesundheit_lesen_katalog_1122` reste éteinte ; la garde 42501 de `zwilling_ereignis_melden` sur « krankmeldung » est
+intacte. AUS : la fonction rend à la première ligne, rien n'est lu. Inverse : ferme le déclencheur, n'efface rien.
+
 ## Bancs et captures
 - Bancs : `src/__tests__/n3-q2-1213/` (1-glocken-buendel, 2-tausch-pruefung[-karte], 3-schwellen-{vorschlag,regler,pglite}, 4-prognose-ist[-pglite]).
 - Captures, à 2560, 1920, 1440 et 390 px, clair et sombre : `docs/z1-rapports/captures-n3-q2-1213/`.

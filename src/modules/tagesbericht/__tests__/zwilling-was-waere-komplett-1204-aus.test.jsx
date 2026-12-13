@@ -20,7 +20,7 @@ const BASIS = JSON.parse(fs.readFileSync(path.join(process.cwd(), "src/modules/t
 const AUS = [undefined, "aus", "AN", "true", ""];
 const mit = (w) => (w === undefined ? {} : { [KOMPLETT_SCHLUESSEL]: w });
 /** Décision M10 65 : l'empreinte du Cockpit (Was wäre allumé) sous T9 « an », rendu premium de la porte visuelle M10-V5. */
-const AN_PREMIUM_1204 = Object.freeze({ md5: "4f102d6c78b7561fe2dff0e0ad56cbe5", laenge: 26224 });
+const AN_PREMIUM_1204 = Object.freeze({ md5: "2c7e3400eca0eaa2fdcf4cb50b7e7154", laenge: 26315 });
 
 describe("lot T9 — AUS à l'octet (rendu serveur, calculs purs)", () => {
   it("la clé et la base", () => {

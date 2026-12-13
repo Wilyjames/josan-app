@@ -10,7 +10,7 @@
 import { useState } from "react"; import { simAbsichtSetzen } from "../q6/simAbsicht.js";   // Z1 · Q6 l.87 (13.12)
 import { tt } from "../../../i18n.js";
 import { warumKette, fadenObjekt } from "../etape5/gesten.js";
-import VerbundenKnopf from "../../smart/components/VerbundenKnopf.jsx";
+import VerbundenKnopf from "../../smart/components/VerbundenKnopf.jsx"; import AbwesenheitErsatz from "../q2/AbwesenheitErsatz.jsx";   // Z1 Q2 ligne 93 (AUS : rien)
 import { Zp, ZpKarte, ZpZahlen, ZpZahl, ZpAktion, ZpListe, ZpZeile, ZpStatus, ZwillingZeichen } from "./Teile.jsx";
 
 const MAX = 4;
@@ -35,7 +35,7 @@ export function ZpWarum({ e, schutz }) {
   );
 }
 
-export default function BandPremium({ s, view, drole, welt, go, listeOffen = false }) {
+export default function BandPremium({ s, view, drole, welt, go, listeOffen = false, prognose = null }) {   // Z1 Q2 ligne 83 : `prognose` (AUS : null, la bande d'hier)
   const [liste, setListe] = useState(!!listeOffen);
   const [alle, setAlle] = useState(false);
   const lohn = s.schutz === "lohn";
@@ -49,7 +49,7 @@ export default function BandPremium({ s, view, drole, welt, go, listeOffen = fal
           <div className="zp-band">
             <div className="zp-band-text">
               <p className="zp-marke"><ZwillingZeichen g={14} />{tt("Zwilling")} · {tt(s.modul)}</p>
-              <p className="zp-satz">{tt(s.satz)}</p>
+              <p className="zp-satz">{tt(s.satz)}</p>{prognose ? <p className="zp-satz" data-prognose={prognose.art} data-ton={prognose.ton} style={{ color: prognose.ton === "gefahr" ? "var(--st-gefahr)" : prognose.ton === "warn" ? "var(--st-warn)" : "var(--tx-body)", fontWeight: prognose.ton === "offen" ? 400 : 600 }}>{tt(prognose.text)}</p> : null}
             </div>
             <ZpZahlen label={tt("Stand dieses Bildschirms")}>
               <ZpZahl label={tt(s.anzahl === 1 ? "Punkt wartet" : "Punkte warten")} wert={String(s.anzahl)} ton={!s.anzahl ? "ok" : SCHWERE[s.schwere] || "warn"} fuss={s.schwere && s.anzahl ? tt(SCHWERE_TEXT[s.schwere]) : ruhig ? tt("ruhig") : ""} anker="zwilling.modul-band.anzahl" />
@@ -75,7 +75,7 @@ export default function BandPremium({ s, view, drole, welt, go, listeOffen = fal
                       titel={`${tt(e.text)}${e.anzahl > 1 && !lohn ? ` ×${e.anzahl}` : ""}`}
                       meta={!lohn && (e.baustelle || e.tag) ? [e.baustelle, e.tag ? tagKurz(e.tag) : ""].filter(Boolean).join(" · ") : e.nichtGemessen ? tt("nicht gemessen") : ""}
                       rechts={e.anker && typeof go === "function" ? <ZpAktion art="leise" data-geste="oeffnen" onClick={() => gehe(e)}>{tt("Öffnen")}</ZpAktion> : null}
-                      mehr={<div className="zp-chips"><ZpWarum e={e} schutz={s.schutz} />{objekt ? <VerbundenKnopf objekt={objekt} welt={welt} profil={drole} onGehZu={(a) => { if (typeof go === "function" && a && a.view) go(a.view, a.anker ? { anker: a.anker } : undefined); }} /> : null}</div>} />
+                      mehr={<div className="zp-chips"><ZpWarum e={e} schutz={s.schutz} />{e.regel === "ausfall" && e.zwillingVia === "zustand" && !lohn ? <AbwesenheitErsatz faktId={e.id} /> : null}{objekt ? <VerbundenKnopf objekt={objekt} welt={welt} profil={drole} onGehZu={(a) => { if (typeof go === "function" && a && a.view) go(a.view, a.anker ? { anker: a.anker } : undefined); }} /> : null}</div>} />
                   );
                 })}
               </ZpListe>

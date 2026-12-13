@@ -30,6 +30,12 @@ import { abwesenheitAm } from "../../einsatzsteuerung/logic.js";
 import ErsatzNachWirkung from "./ErsatzNachWirkung.jsx";
 import { KettenZwillingPanel } from "./LeitungZwilling.jsx";
 import ZwillingBefund from "./ZwillingBefund.jsx";
+import { sGet } from "../../../lib/storage.js";
+import { bestaetigungRepository } from "../../bestaetigung/repository.js";
+import { wochenStatus } from "../../bestaetigung/logic.js";
+import { useMinutenTakt } from "../../bestaetigung/hooks.js";
+import { fristenStand } from "../leitstand/fristenWirken.js";
+import { planAblaufBefund, planAuffaelligBefund, naechsteWoche } from "./planZwilling.js";
 
 const ein = (an) => (an === undefined ? modulVerhaltenAn() : !!an);
 const montagIso = (w) => { const d = w ? dayDate(w.monday, 0) : null; return d ? isoDay(d) : ""; };
@@ -75,10 +81,46 @@ export function ErsatzImPlan({ an = undefined, ...p }) {
   return <AusfallErsatz {...p} />;
 }
 
-/** `abdeckung` : bancs et scènes (sinon calculée après le premier dessin). `waehlen(i)` : la semaine du plan (setWi). */
-export function PlanZwilling({ an = undefined, week = null, ersatzStart = undefined, ...p }) {
+// ------------------------------------------------------------------------------------------------
+//  plan — « Ablauf prüfen » (③) : la semaine prochaine contre son modèle (planAblaufBefund, planZwilling.js).
+//  Lectures : les Bestätigungen de la semaine prochaine sous la MÊME clé que l'écran (["bestaetigung", tag],
+//  bestaetigungRepository.list) et l'heure d'envoi du plan (state:wa, lue telle quelle comme planTor.js). Rien écrit.
+// ------------------------------------------------------------------------------------------------
+function PlanAblaufInnen({ weeks, waehlen, heute, jetzt, waState, statusMap, fristen }) {
+  const tagHeute = heute || heuteIso();
+  const naechste = useMemo(() => naechsteWoche(weeks, tagHeute), [weeks, tagHeute]);
+  const minute = useMinutenTakt();
+  const bq = useQuery({ queryKey: ["bestaetigung", (naechste && naechste.tag) || "?"], queryFn: () => bestaetigungRepository.list(naechste.tag), enabled: statusMap === undefined && !!naechste });
+  const wq = useQuery({ queryKey: ["bestaetigung", "zwilling-verhalten", "wa"], queryFn: () => sGet("state:wa", {}), enabled: waState === undefined && !!naechste, staleTime: 60000 });
+  const sm = useMemo(() => {
+    if (statusMap !== undefined) return statusMap;
+    if (!naechste || !bq.isSuccess) return null;
+    try { const d = bq.data || {}; return wochenStatus(naechste, d.conf || {}, d.conf2 || {}); } catch { return null; }
+  }, [statusMap, naechste, bq.isSuccess, bq.data]);
+  const wa = useMemo(() => (waState !== undefined ? waState : wq.isSuccess ? (wq.data || {}) : null), [waState, wq.isSuccess, wq.data]);
+  const daten = useMemo(() => ({
+    weeks: Array.isArray(weeks) ? weeks : null, heute: tagHeute, jetzt: jetzt !== undefined ? jetzt : null, takt: minute, statusMap: sm, waState: wa,
+    fristen: fristen !== undefined ? fristen : fristenStand(),
+    oeffnen: typeof waehlen === "function" ? (w) => { const i = (weeks || []).indexOf(w); if (i >= 0) waehlen(i); } : null,
+  }), [weeks, tagHeute, jetzt, sm, wa, fristen, waehlen, minute]);   // `takt` (minute) : « verspätet » suit l'heure (jetzt null → l'instant du calcul)
+  const bereit = !naechste || ((statusMap !== undefined || !bq.isLoading) && (waState !== undefined || !wq.isLoading));
+  return <ZwillingBefund an rechne={planAblaufBefund} daten={daten} bereit={bereit} ueber="Zwilling · Ablauf der nächsten Woche" anker="zwilling.plan-ablauf" />;
+}
+// ------------------------------------------------------------------------------------------------
+//  plan — « Auffälliges erkennen » (⑤) : la semaine affichée contre l'habitude des 8 semaines déjà chargées
+//  (planAuffaelligBefund, planZwilling.js). Aucune lecture : le plan que l'écran a déjà.
+// ------------------------------------------------------------------------------------------------
+function PlanAuffaelligInnen({ weeks, week }) {
+  const daten = useMemo(() => ({ weeks: Array.isArray(weeks) ? weeks : null, week }), [weeks, week]);
+  if (!week) return null;
+  return <ZwillingBefund an rechne={planAuffaelligBefund} daten={daten} ueber="Zwilling · Gewohnheit der Woche" anker="zwilling.plan-auffaellig" />;
+}
+
+/** `abdeckung` : bancs et scènes (sinon calculée après le premier dessin). `waehlen(i)` : la semaine du plan (setWi).
+ *  `heute`, `jetzt`, `waState`, `statusMap`, `fristen` : bancs et scènes du Ablauf (sinon lus). */
+export function PlanZwilling({ an = undefined, week = null, ersatzStart = undefined, heute = undefined, jetzt = undefined, waState = undefined, statusMap = undefined, fristen = undefined, ...p }) {
   if (!ein(an)) return null;
-  return <><PlanInnen {...p} /><AusfallErsatz week={week} antraege={p.antraege} start={ersatzStart} /></>;
+  return <><PlanInnen {...p} /><AusfallErsatz week={week} antraege={p.antraege} start={ersatzStart} heute={heute} /><PlanAblaufInnen weeks={p.weeks} waehlen={p.waehlen} heute={heute} jetzt={jetzt} waState={waState} statusMap={statusMap} fristen={fristen} /><PlanAuffaelligInnen weeks={p.weeks} week={week} /></>;
 }
 
 // ------------------------------------------------------------------------------------------------

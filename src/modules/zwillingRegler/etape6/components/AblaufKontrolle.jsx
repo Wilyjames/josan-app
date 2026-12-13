@@ -7,7 +7,7 @@ import { useCallback, useEffect, useState } from "react";
 import { tt } from "../../../../i18n.js";
 import { kontrolleAn, ablaufKontrolleLesen, ART, befundZeile, traegerText, ursacheText, sortieren } from "../kontrolle.js";
 import { premiumUeberallAn } from "../../premium/schalter.js"; import KontrollePremium from "../../premium/KontrollePremium.jsx";   // Z1 D1 (13.12)
-import { engpassAn } from "../../q2rest/engpassTraeger.js"; import EngpassKarte from "../../q2rest/EngpassKarte.jsx";   // Z1 · N3 6.A1 (13.12) : Engpass je Träger, clé n3:q2_reste_1213 (AUS : rien lu, rien rendu de plus)
+import { engpassAn } from "../../q2rest/engpassTraeger.js"; import { useEngpassGlied, befundeNachEngpass } from "../../q2rest/engpassFuehrt.js"; import EngpassKarte from "../../q2rest/EngpassKarte.jsx"; import EreignisStartKarte from "../../q2rest/EreignisStartKarte.jsx";   // Z1 · N3 6.A1 (13.12) : Engpass je Träger, clé n3:q2_reste_1213 (AUS : rien lu, rien rendu de plus)   // N3 A5 : + EreignisStartKarte (même clé)
 
 export const AK_TITEL = "Ablauf-Kontrolle";
 const ZEIGEN = 4;
@@ -56,7 +56,7 @@ function Befund({ b }) {
   return (
     <li className="z6k-li" data-befund={b.art} data-kette={b.kette_id}>
       <div className="z6k-oben">
-        <span className="z6k-pille" data-ton={a.ton}>{tt(a.titel)}</span>
+        <span className="z6k-pille" data-ton={a.ton}>{tt(a.titel)}</span>{b.engpass ? <span className="z6k-pille" data-ton="warn" data-engpass="">{tt("Engpass zuerst")}</span> : null}
         <span className="z6k-name" title={b.name}>{b.name}</span>
         <span>· {tt("Schritt")} {b.nr}/{b.anzahl}</span>
       </div>
@@ -78,11 +78,11 @@ function Befund({ b }) {
   );
 }
 
-/** @param {{ lesen?: Function, start?: object, engpass?: object }} props — `lesen`/`start`/`engpass` : bancs et scène */
-export default function AblaufKontrolle({ lesen = ablaufKontrolleLesen, start = null, engpass = null } = {}) {   // engpass : props de la carte N3 6.A1 (scène)
+/** @param {{ lesen?: Function, start?: object, engpass?: object, ereignisStart?: object }} props — `lesen`/`start`/`engpass`/`ereignisStart` : bancs et scène */
+export default function AblaufKontrolle({ lesen = ablaufKontrolleLesen, start = null, engpass = null, ereignisStart = null } = {}) {   // engpass : props de la carte N3 6.A1 (scène) ; ereignisStart : carte N3 A5 (scène)
   const an = kontrolleAn();
   const [d, setD] = useState(start);
-  const [alle, setAlle] = useState(false);
+  const [alle, setAlle] = useState(false); const glied = useEngpassGlied();   // Z1 N3 ligne 24 : le goulot du Leitstand (AUS : null)
   const laden = useCallback(async () => { setD(await lesen()); }, [lesen]);
   useEffect(() => {
     if (!an || start) return undefined;
@@ -91,9 +91,9 @@ export default function AblaufKontrolle({ lesen = ablaufKontrolleLesen, start = 
     return () => { lebt = false; };
   }, [an, lesen, start]);
   if (!an) return null;
-  const mitEngpass = (karte) => (engpassAn() ? <>{karte}<EngpassKarte {...(engpass || {})} /></> : karte);   // N3 6.A1 : AUS → la carte d'hier, seule
-  if (premiumUeberallAn()) return mitEngpass(<KontrollePremium d={d} laden={laden} />);   // Z1 D1 : zwilling:premium_ueberall_1213 — AUS : la suite, d'hier
-  const befunde = d && !d.fehler ? sortieren(d.befunde) : [];
+  const mitEngpass = (karte) => (engpassAn() ? <>{karte}<EngpassKarte glied={glied} {...(engpass || {})} /><EreignisStartKarte glied={glied} {...(ereignisStart || {})} /></> : karte);   // N3 6.A1 : AUS → la carte d'hier, seule ; N3 A5 : + Vom Ereignis gestartet
+  if (premiumUeberallAn()) return mitEngpass(<KontrollePremium d={d} laden={laden} glied={glied} />);   // Z1 D1 : zwilling:premium_ueberall_1213 — AUS : la suite, d'hier
+  const befunde = d && !d.fehler ? befundeNachEngpass(sortieren(d.befunde), glied) : [];   // N3 ligne 24 : AUS / sans goulot → sortieren d'hier
   const n = (art) => befunde.filter((b) => b.art === art).length;
   const sicht = alle ? befunde : befunde.slice(0, ZEIGEN);
   return mitEngpass(

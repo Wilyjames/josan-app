@@ -17,6 +17,7 @@ export const REFUS = Object.freeze({
   "23514": "Diese Stufe liegt über der Grenze dieser Zeile.",
   "23P01": "Noch zu wenig gemessener Verlauf für diese Stufe.",
   "0A000": "Das geht hier nicht: eine Übung ändert nichts, und Stufe 5 gibt es noch nicht.",
+  "PT409": "Seit dem Durchspielen hat sich die Grundlage geändert — bitte neu durchspielen.",   // t7 · Q5 348 (zwilling:q5_t7_1213)
 });
 export const REFUS_SONST = "Nicht gespeichert — bitte erneut versuchen.";
 export const refusText = (r) => REFUS[String((r && r.code) || "")] || REFUS_SONST;

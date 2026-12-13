@@ -1,5 +1,7 @@
 // Z1 · F5b (13.12.2026) — scènes « Aushang vor der Schicht » (tableau C l. 104), données INVENTÉES, aucune personne réelle.
 // Format de f5b-szenen.js : { el } (la ligne pure, aucun réseau). Clé : aushang_vor_schicht (Bestätigung, Einsatzleitung).
+// Les Unterweisungen du Team-Chat : la forme EXACTE du serveur (team_unterweisung_offen_buero, 20261213730800) :
+// [{ mitarbeiter_id, offen }] — scène 1 mesurée, scène 3 « nicht gemessen » (refus, panne ou démo).
 // À brancher dans f5b-szenen.js par Z1 (`...SZENEN_AUSHANG`).
 import { createElement as h } from "react";
 import { aushangVorSchicht } from "../../verhalten/aushangVorSchicht.js";
@@ -28,14 +30,18 @@ export const AUSHANG_DATA = { weeks: [{ tag: "14.12-20.12.26", monday: "2026-12-
 ] }] };
 export const AUSHANG_STORE = { items: [{ id: "an1", titel: "Gleissperrung Abschnitt 3", text: "Neue Sperrzeiten ab Montag.", zielgruppe: "alle", erstelltAm: "2026-12-10T08:00:00Z" }] };
 export const AUSHANG_LESUNGEN = { an1: { m3: "2026-12-11T09:00:00Z" } };
-export const AUSHANG_LISTE = aushangVorSchicht({ anschlaege: AUSHANG_STORE, lesungen: AUSHANG_LESUNGEN, mitarbeiter: AUSHANG_MA, data: AUSHANG_DATA, jetzt: AUSHANG_JETZT });
+// Bero : aussi une Unterweisung ouverte ; Carl (a lu l'Aushang) : deux Unterweisungen ; Dora : une, mais aucune Schicht.
+export const AUSHANG_UNTERWEISUNGEN = [{ mitarbeiter_id: "m2", offen: 1 }, { mitarbeiter_id: "m3", offen: 2 }, { mitarbeiter_id: "m4", offen: 1 }];
+export const AUSHANG_LISTE = aushangVorSchicht({ anschlaege: AUSHANG_STORE, lesungen: AUSHANG_LESUNGEN, mitarbeiter: AUSHANG_MA, data: AUSHANG_DATA, unterweisungen: AUSHANG_UNTERWEISUNGEN, jetzt: AUSHANG_JETZT });
+/** Unterweisungen non mesurées (null) : seuls les Aushänge. */
+export const AUSHANG_LISTE_OHNE_UW = aushangVorSchicht({ anschlaege: AUSHANG_STORE, lesungen: AUSHANG_LESUNGEN, mitarbeiter: AUSHANG_MA, data: AUSHANG_DATA, unterweisungen: null, jetzt: AUSHANG_JETZT });
 
 export const SZENEN_AUSHANG = {
   aushang_vor_schicht: [
-    { el: h(AushangVorSchichtZeile, { liste: AUSHANG_LISTE }) },
-    { el: h(AushangVorSchichtZeile, { liste: AUSHANG_LISTE.filter((x) => !x.rot) }) },
+    { el: h(AushangVorSchichtZeile, { liste: AUSHANG_LISTE, unterweisungGemessen: true }) },
+    { el: h(AushangVorSchichtZeile, { liste: AUSHANG_LISTE.filter((x) => !x.rot), unterweisungGemessen: true }) },
     { el: h(AushangVorSchichtZeile, { liste: [
-      ...AUSHANG_LISTE, { name: "Emil Versuch", tag: "Fr 18.12.", baustelle: "Baustelle West an der Autobahnausfahrt", rot: false },
-      { name: "Dora Test", tag: "Sa 19.12.", baustelle: "Baustelle Nord", rot: false }] }) },
+      ...AUSHANG_LISTE_OHNE_UW, { name: "Emil Versuch", tag: "Fr 18.12.", baustelle: "Baustelle West an der Autobahnausfahrt", rot: false, art: "Aushang" },
+      { name: "Dora Test", tag: "Sa 19.12.", baustelle: "Baustelle Nord", rot: false, art: "Aushang" }] }) },
   ],
 };

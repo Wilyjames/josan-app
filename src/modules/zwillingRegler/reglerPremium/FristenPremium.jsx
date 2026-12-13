@@ -11,12 +11,14 @@ import { useMemo, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { BUERO_PROFILE } from "../stand.js";
-import { FRISTEN_KATALOG } from "../leitstand/fristenWirken.js";
+import { fristenKatalog } from "../leitstand/fristenWirken.js";   // Q1 ② : sous la clé, les Fristen de Q1 en plus
 import { Held, Teil, Marke, Filter } from "../premium/leitstandBausteine.jsx";
 import { ZpStatus } from "../premium/Teile.jsx";
 import { NF } from "../premium/zahlen.js";
 import { ReglerHuelle } from "./ZielePremium.jsx";
-import { fristenZeilen, FRIST_ARTEN, FRIST_PORTEES } from "./modellVoll.js";
+import { fristenZeilen, FRIST_ARTEN, FRIST_PORTEES } from "./modellVoll.js"; import { q2An } from "../q2/schalter.js"; import FristRejeu from "../q2/FristRejeu.jsx";
+import FristDurchspielen from "../q1Konzept/FristDurchspielen.jsx";   // Q1 #68 (zwilling:q1_konzept_1213) : l'effet avant « Speichern » ; AUS : rien
+import { zielOhneHebelGrund } from "../leitstand/ziele.js";   // Q1 #22 (zwilling:q1_konzept_1213) : pas d'objectif sans levier ; AUS : null
 
 const EINHEITEN = Object.freeze([["werktage", "Werktage"], ["tage", "Tage"], ["stunden", "Stunden"]]);
 const EINZAHL = Object.freeze({ werktage: "Werktag", tage: "Tag", stunden: "Stunde" });
@@ -59,13 +61,13 @@ export default function FristenPremium({ daten, P, melden, neu, start = null }) 
   const eingestellt = zeilen.filter((f) => f.eigene.length).length;
   const arten = FRIST_ARTEN.filter(([k]) => zeilen.some((f) => f.art === k));
   const sichtbar = filter === "alle" ? zeilen : zeilen.filter((f) => f.art === filter);
-  const vorschlaege = FRISTEN_KATALOG.filter((f) => f.art === art && !f.element.includes("<"));
+  const vorschlaege = fristenKatalog().filter((f) => f.art === art && !f.element.includes("<"));
   const n = Number(String(wert).replace(",", "."));
   const wertOk = wert !== "" && Number.isFinite(n) && n > 0 && n <= 3650;
   const refOk = portee === "firma" || String(ref).trim().length > 0;
   const elOk = /^[A-Za-z0-9_#:.-]{1,120}$/.test(element.trim());
-  const grund = !darf ? "Nur die Leitung stellt Fristen ein." : !elOk ? "Zuerst ein Element wählen oder eingeben." : !refOk ? "Zuerst Profil oder Projekt wählen." : !wertOk ? "Bitte einen Wert über 0 eingeben." : null;
-  const gewaehlt = FRISTEN_KATALOG.find((f) => f.art === art && f.element === element.trim()) || null;
+  const grund = !darf ? "Nur die Leitung stellt Fristen ein." : !elOk ? "Zuerst ein Element wählen oder eingeben." : !refOk ? "Zuerst Profil oder Projekt wählen." : zielOhneHebelGrund(art, element.trim()) || (!wertOk ? "Bitte einen Wert über 0 eingeben." : null);   // Q1 #22 : AUS → null, la chaîne d'hier
+  const gewaehlt = fristenKatalog().find((f) => f.art === art && f.element === element.trim()) || null;
   const waehlen = (f) => {
     setArt(f.art); setElement(f.frei ? f.element : ""); setEinheit(f.einheit);
     try { if (form.current && form.current.scrollIntoView) form.current.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch { /* sans défilement */ }
@@ -103,7 +105,8 @@ export default function FristenPremium({ daten, P, melden, neu, start = null }) 
             {portee === "projekt" ? <input className="zrv-feld" type="text" value={ref} onChange={(e) => setRef(e.target.value)} placeholder={tt("Projekt")} aria-label={tt("Projekt")} /> : null}</div>
           <div className="zrv-feldgruppe"><span>{tt("Wert")}</span>
             <div className="zrv-wert"><input className="zrv-feld" type="text" inputMode="decimal" value={wert} onChange={(e) => setWert(e.target.value.replace(/[^0-9.,]/g, ""))} placeholder={gewaehlt && gewaehlt.hier != null ? NF.format(gewaehlt.hier) : tt("Wert")} aria-label={tt("Wert")} />
-              <Filter label="Einheit" wert={einheit} setzen={setEinheit} optionen={EINHEITEN.map(([k, l]) => [k, l])} /></div></div>
+              <Filter label="Einheit" wert={einheit} setzen={setEinheit} optionen={EINHEITEN.map(([k, l]) => [k, l])} /></div></div>{q2An() ? <FristRejeu premium key={`${art}:${element}:${einheit}:${wertOk ? n : ""}`} art={art} element={element} einheit={einheit} neu={wertOk ? n : null} fristen={daten && Array.isArray(daten.fristen) ? daten.fristen : []} rpc={P && P.fristRejeu ? P.fristRejeu : null} /> : null}
+          <FristDurchspielen art={art} element={element} wert={wertOk ? n : null} P={P} />
           <div className="zrv-aktionen">
             <button type="button" className="zpl-knopf" title={!darf ? tt("Nur die Leitung stellt Fristen ein.") : !elOk ? tt("Zuerst ein Element wählen oder eingeben.") : !refOk ? tt("Zuerst Profil oder Projekt wählen.") : undefined} disabled={laeuft || !darf || !elOk || !refOk} onClick={() => setzen(null)}>{tt("Auf Standard zurück")}</button>
             <button type="button" className="zpl-knopf" data-haupt="" data-geste="frist-speichern" title={grund ? tt(grund) : undefined} disabled={laeuft || !!grund} onClick={() => setzen(n)}>{tt("Speichern")}</button>

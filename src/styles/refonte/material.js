@@ -217,4 +217,8 @@ ${alle(".sec .btn-ghost,.plan-toolbar .btn-ghost,.kf-lt-akt .btn-ghost,.kf-item 
 .shell .rf-kraft>.ks-ansicht{display:flex;flex-wrap:nowrap;gap:4px;padding:4px}
 .shell .rf-kraft>.ks-ansicht>button{flex:1 1 0;min-width:0;min-height:44px;padding:6px 8px;justify-content:center;text-align:center;white-space:normal;font-size:12.5px;line-height:1.25}
 }
+/* N4 13.12 · radar Material : la ligne d'effet (135, zwilling:material_klassement_1213) et le « Warum? » vivant (208, zwilling:material_warum_1213) — la mise en page est portée par l'élément, la classe tient la coupure et l'échelle. */
+.mv-wirkung{min-width:0;overflow-wrap:anywhere;font-size:var(--fs-md)}
+.mv-warum{min-width:0;overflow-wrap:anywhere;font-size:var(--fs-md)}
+.mv-warum>summary{list-style-position:inside}
 `;

@@ -49,6 +49,52 @@ export const REGEL_GLIED = Object.freeze({
 });
 export const gliedDerRegel = (regel) => REGEL_GLIED[txt(regel)] || null;
 
+/**
+ * #47 (décision Z1, 13.12) · LE GOULOT = LE PLUS GRAND ÉCART AU SOLL : parmi les maillons mesurés dont le Soll est > 0, celui
+ * dont l'Ist MESURÉ (jamais estimé) reste le plus loin sous « Soll × maillon 1 » (en heures). Un maillon à Soll 0 % n'est jamais le goulot ; aucun
+ * maillon sous son Soll : pas de goulot.
+ * @returns { engpass: nr | null, luecke_h: heures sous le Soll | null }
+ */
+export function engpassNachSoll(kette, soll = {}) {
+  const leer = { engpass: null, luecke_h: null };
+  if (!kette || !Array.isArray(kette.glieder)) return leer;
+  const g1 = kette.glieder[0];
+  const basis = g1 && g1.gemessen ? num(g1.wirksam) : null;
+  if (basis == null || !(basis > 0)) return leer;
+  let best = null;
+  for (const g of kette.glieder) {
+    if (!g || g.nr === 1 || !g.gemessen || g.geschaetzt) continue;   // mesuré seulement, jamais une estimation (décision Z1)
+    const s = soll && soll[g.nr] ? num(soll[g.nr].wert) : null;
+    if (s == null || !(s > 0)) continue;
+    const luecke = R1(basis * s - (num(g.wirksam) || 0));
+    if (luecke > 0 && (!best || luecke > best.luecke)) best = { nr: g.nr, luecke };
+  }
+  return best ? { engpass: best.nr, luecke_h: best.luecke } : leer;
+}
+
+/** La chaîne avec le goulot du Soll (clé AN) : engpass remplacé, engpassLuecke posé. */
+export const ketteMitSollEngpass = (kette, soll) => {
+  const e = engpassNachSoll(kette, soll);
+  return { ...kette, engpass: e.engpass, engpassLuecke: e.luecke_h, sollLuecke: sollLuecken(kette, soll) };
+};
+
+/** Q1 #48 : l'écart au Soll (h) de CHAQUE maillon mesuré (jamais estimé), comme le goulot ; {} sans base mesurée. */
+export function sollLuecken(kette, soll = {}) {
+  const out = {};
+  if (!kette || !Array.isArray(kette.glieder)) return out;
+  const g1 = kette.glieder[0];
+  const basis = g1 && g1.gemessen ? num(g1.wirksam) : null;
+  if (basis == null || !(basis > 0)) return out;
+  for (const g of kette.glieder) {
+    if (!g || g.nr === 1 || !g.gemessen || g.geschaetzt) continue;
+    const s = soll && soll[g.nr] ? num(soll[g.nr].wert) : null;
+    if (s == null || !(s > 0)) continue;
+    const l = R1(basis * s - (num(g.wirksam) || 0));
+    if (l > 0) out[g.nr] = l;
+  }
+  return out;
+}
+
 /** Tri stable : ce qui débloque le maillon goulot d'abord, puis l'ordre reçu (celui d'hier). `regelVon(x)` lit la règle. */
 export function nachEngpass(liste, engpass, regelVon = (x) => x && x.regel) {
   const e = Number(engpass);

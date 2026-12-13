@@ -13,6 +13,7 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
+import * as K2 from "./hotfix-kette-1213.welt.js";
 
 const LS = "zwilling:leitstand_voll_1213";
 const Q1 = "zwilling:q1_konzept_1213";
@@ -197,5 +198,41 @@ describe("⑥ l'écran du Leitstand", () => {
     await lade({ [LS]: "an" });
     const { leitstandRechnen: aus } = await import("../leitstandPremium/modell.js");
     expect(aus(daten(), FAELLE, "2026-12-10").bilanz).toBeUndefined();
+  });
+});
+
+describe("⑦ #47 (décision Z1, 13.12) · le goulot = le plus grand écart au Soll", () => {
+  const kette = (wirksam) => ({ luecke: 0, glieder: [1, 2, 3, 4, 5, 6, 7].map((nr, i) => ({ nr, label: `G${nr}`, gemessen: wirksam[i] != null, wirksam: wirksam[i] ?? null,
+    verlust: i > 0 && wirksam[i] != null ? Math.max(0, wirksam[i - 1] - wirksam[i]) : 0 })), engpass: 5 });
+  const S = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, { wert: v }]));
+  it("le maillon le plus loin sous Soll × maillon 1 ; Soll 0 % jamais ; aucun sous son Soll : pas de goulot", async () => {
+    await lade({ [Q1]: "an" });
+    const { engpassNachSoll, ketteMitSollEngpass } = await import("../q1Konzept/q1Konzept.js");
+    // 100 h commandées ; maillon 3 : 90 h pour 97 → 7 h ; maillon 5 : 20 h pour Soll 0 → jamais ; maillon 4 : 80 pour 97 → 17 h
+    expect(engpassNachSoll(kette([100, 100, 90, 80, 20]), S({ 2: 1, 3: 0.97, 4: 0.97, 5: 0 }))).toEqual({ engpass: 4, luecke_h: 17 });
+    expect(engpassNachSoll(kette([100, 100, 100, 100, 20]), S({ 2: 1, 3: 0.97, 4: 0.97, 5: 0 }))).toEqual({ engpass: null, luecke_h: null });
+    expect(engpassNachSoll(kette([null]), S({ 2: 1 }))).toEqual({ engpass: null, luecke_h: null });
+    const est = kette([100, 100, 90, 80, 20]); est.glieder[3] = { ...est.glieder[3], geschaetzt: true };   // maillon 4 estimé
+    expect(engpassNachSoll(est, S({ 2: 1, 3: 0.97, 4: 0.97, 5: 0 }))).toEqual({ engpass: 3, luecke_h: 7 });   // jamais une estimation
+    const k = ketteMitSollEngpass(kette([100, 100, 100, 100, 20]), S({ 5: 0 }));
+    expect(k).toMatchObject({ engpass: null, engpassLuecke: null });
+    expect(k.glieder).toHaveLength(7);
+  });
+  it("le Leitstand (modèle premium) : clé AN, goulot du Soll et ses mots ; clé AUS, la chaîne d'hier sans champ neuf", async () => {
+    const daten = { weeks: K2.wochen(), lnState: K2.lnState(), istState: {}, projekte: [], soll: { soll: [], darf_regeln: true }, historie: { zeilen: [] }, fristen: [], quellen: {}, stand: K2.JETZT };
+    await lade({ [LS]: "an" });
+    let M = await import("../leitstandPremium/modell.js");
+    const aus = M.leitstandRechnen(daten, [], "2026-12-13");
+    expect("engpassLuecke" in aus.kette).toBe(false);
+    expect(aus.kette.engpass).toBe(5);                                   // hier : la plus grande perte brute (LN)
+    expect(M.heldSatz(aus)).not.toHaveProperty("nachSoll");
+    await lade({ [LS]: "an", [Q1]: "an" });
+    M = await import("../leitstandPremium/modell.js");
+    const an = M.leitstandRechnen(daten, [], "2026-12-13");
+    expect(an.kette.engpass).not.toBe(5);                                // le dimanche, les LN de la semaine ne sont pas encore dus
+    expect("engpassLuecke" in an.kette).toBe(true);
+    const kachel = an.kacheln.find((x) => x.key === "engpass");
+    expect(kachel.unter).toMatch(an.kette.engpass ? /h unter Soll$/ : /^kein Glied unter Soll$/);
+    expect(M.heldSatz(an)).toMatchObject({ nachSoll: true });
   });
 });

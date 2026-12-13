@@ -3,23 +3,24 @@
   "karte": "KARTE_NETZ + netz:cockpit_1202, zwilling:messung_1203, zwilling:was_waere_1203 an",
   "szenen": {
     "cockpit": {
-      "md5": "fbec0ef29704266c2d1240e617f13c8a",
-      "laenge": 19587
+      "md5": "35359bf01bc7fdce3d5ffb01c1e9a87c",
+      "laenge": 19664
     },
     "cockpitNichtGelesen": {
-      "md5": "c34b5b008fb8c39c21205e2220f1102c",
-      "laenge": 18968
+      "md5": "d1d1217e77ce10fc6a17fbfbb37dc4a9",
+      "laenge": 19045
     },
     "cockpitOhneMessungKey": {
-      "md5": "ee0b0bf3eb55fd280e14f66b662ca811",
-      "laenge": 18479
+      "md5": "0e25c59b9ee5e766832eae4a8f4d06fe",
+      "laenge": 18556
     },
     "tab": {
-      "md5": "7e859c455a5aa59f8783987884dbf072",
-      "laenge": 19648
+      "md5": "917912e30ba9f9730413bf2abb8fa9b1",
+      "laenge": 19725
     }
   },
   "auch_gleich_auf": {
     "35e5c3b641": "rejoué le 04.12 sur un worktree temporaire à 35e5c3b641 (scènes _lernen-aus-szenen.js) : les 4 md5 et longueurs identiques"
-  }
+  },
+  "regelt_1213_q9": "13.12.2026 (t7, décision Z1) : regelé pour Q9 2c14212052 (« 57 tailles hors échelle sur --fs-* ») — dans NetzCockpit.jsx l'icône des lignes passe de font-size:1.5rem à var(--fs-3xl), rien d'autre. Preuve : cette seule ligne retirée (arbre jetable), le banc est vert sur l'ancienne empreinte. Scènes regelées (md5 avant → après) : cockpit fbec0ef2… → 35359bf0… ; cockpitNichtGelesen c34b5b00… → d1d1217e… ; cockpitOhneMessungKey ee0b0bf3… → 0e25c59b… ; tab 7e859c45… → 917912e3…. Les autres scènes : inchangées."
 }

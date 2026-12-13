@@ -86,6 +86,24 @@ describe("② #25 / #58 · rang 4 : le Soll général descendu à chaque maillon
   });
 });
 
+describe("②b chaîne cumulative (avec la décision Z1 sur le goulot) : un maillon ne doit jamais plus que celui d'avant", () => {
+  it("clé AN : chaque Soll plafonné par le précédent (gedeckelt) ; clé AUS : rien", async () => {
+    await lade({ [LS]: "an", [Q1]: "an" });
+    const { sollJeGliederVoll } = await import("../leitstand/kette.js");
+    const s = sollJeGliederVoll(GESAMT(0.9), {}, { vertrag: { 5: { wert: 0, stand: "2026-12-13" } } });
+    expect(s[5]).toMatchObject({ quelle: "vertrag", wert: 0 });
+    expect(s[6]).toMatchObject({ quelle: "gesamt", wert: 0, gedeckelt: 5 });
+    expect(s[7]).toMatchObject({ wert: 0, gedeckelt: 6 });
+    expect(s[4].gedeckelt).toBeUndefined();
+    for (const n of [3, 4, 5, 6, 7]) expect(s[n].wert).toBeLessThanOrEqual(s[n - 1].wert);
+    await lade({ [LS]: "an" });
+    const { sollJeGliederVoll: aus } = await import("../leitstand/kette.js");
+    const a = aus([{ ziel: "glied:3", wert: 0.5, einheit: "anteil", art: "ersetzt" }], {});
+    expect(a[4]).toMatchObject({ quelle: "start", wert: 0.97 });   // hier : pas de plafond
+    expect(a[4].gedeckelt).toBeUndefined();
+  });
+});
+
 describe("③ #56 · rang 2 : le Versandtermin du LN", () => {
   it("le jour du Termin : hebdo lundi (semaine précédente), mercredi, quotidien (veille), manuel / pause → aucun", async () => {
     await lade({ [Q1]: "an" });
@@ -143,7 +161,7 @@ describe("④ #55 / Mission 195 · chaque appelant reçoit les rangs 2 et 3", ()
     const fs = await import("node:fs");
     const path = await import("node:path");
     const dir = path.resolve(__dirname, "..");
-    for (const f of ["leitstand/ReglerVoll.jsx", "reglerPremium/GliederPremium.jsx", "leitstand/ProfilZieleVoll.jsx"]) {
+    for (const f of ["leitstand/ReglerF2b.jsx", "reglerPremium/GliederPremium.jsx", "leitstand/ProfilZieleVoll.jsx"]) {   // Z1 fusion HF3 F2B (13.12) : le calcul du Regler est passé de ReglerVoll à GliederVoll (ReglerF2b.jsx), que ReglerVoll monte
       const s = fs.readFileSync(path.join(dir, f), "utf8");
       expect(s, f).toMatch(/sollJeGliederVoll\([^;]*q1SollOptionen\(/);
     }

@@ -17,12 +17,20 @@
 //   · ersatzBefund — une absence accordée (quel que soit son motif, jamais lu ici : la question est posée à
 //     `abwesend(schicht)`, le prédicat de abwesenheit/deckung.js) rend les Schichten de la personne « ohne Besetzung »
 //     dans les 14 jours ; le remplaçant : même fonction, libre au plan, pas absent, et planbar ce jour-là pour cette
-//     fonction selon `maPlanbar` (la porte de l'Einplanung).
+//     fonction selon `maPlanbar` (la porte de l'Einplanung). L'IMPACT mesuré de ces Schichten (concept, ligne 373),
+//     seulement depuis des sources déjà lues par l'app : heures (schichtStunden/stundenSumme d'etape5/impakt.js —
+//     inconnu = null, jamais 0), LN du Kasten-jour déjà commencé (state:ln, lnKey/lnRecMitInhalt), Fahrgemeinschaft
+//     de la personne ce jour-là (maFgStatusAm), nuits réservées libérées (unterkunftZwilling.js : même règle de nuit).
+//     Une source non lue est dite « nicht gemessen ».
 //   · unfallBefund — chaque « Arbeitsunfall gemeldet » du Verlauf (14 jours) : date, Baustelle. Rien d'autre n'est lu
 //     de l'entrée (ni la personne, ni un mot sur la blessure : ils n'y sont d'ailleurs pas).
 // ============================================================
 import { maPlanbar, funktionsSchluessel, funktionenVon } from "../../verwaltung/logic.js";
 import { namensSchluessel } from "../../../lib/format.js";
+import { schichtStunden, stundenSumme } from "../etape5/impakt.js";
+import { lnKey, lnRecMitInhalt } from "../../ln/logic.js";
+import { maFgStatusAm } from "../../fahrgemeinschaft/logic.js";
+import { arbeitsTage, tageVon, deckt, aktiv } from "./unterkunftZwilling.js";
 
 const TAGE = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
 const iso10 = (t) => String(t || "").slice(0, 10);
@@ -232,13 +240,77 @@ export function datencenterBefund({ dokumente = [], eintraege = [], typen = [], 
 // ------------------------------------------------------------
 export const ERSATZ_HORIZONT = 14;
 const personKey = (s) => (s && s.maId ? `id:${s.maId}` : `n:${namensSchluessel((s && s.name) || "")}`);
+const dezimal = (x) => String(x).replace(".", ",");
+const gleich = (a, b) => (a.maId && b.maId ? a.maId === b.maId : !!namensSchluessel(a.name || "") && namensSchluessel(a.name || "") === namensSchluessel(b.name || ""));
+
+/**
+ * L'impact mesuré des Schichten libérées par une absence — rien d'autre que ce que l'app lit déjà ; une source `null`
+ * (non lue) est dite « nicht gemessen », jamais comptée zéro.
+ *  · LN : la Schicht tombe dans un Kasten-jour (`${weekTag}|${block}|${tag}`) dont le Leistungsnachweis est déjà
+ *    commencé ou envoyé (lnRecMitInhalt : la coquille vide ne compte pas) → « Nachweis ändert sich » ;
+ *  · Fahrt : la Fahrgemeinschaft (bestätigt, ou en « Problem ») où la personne est inscrite ce jour-là (maFgStatusAm) ;
+ *  · Bett : une nuit réservée (deckt) qui ne servait QUE la Schicht libérée — on dort là où l'on travaille, la veille
+ *    ou le jour même (même règle que unterkunftZwilling.js) ; une nuit encore utile à une autre Schicht reste prise.
+ * → { zeile(s) : lignes « Warum? », summe() : phrases du sous-titre, zahlen() : { lnAendert, fahrten, naechte } }
+ */
+export function ersatzWirkung({ alle = [], istAbw = () => null, lnState = null, fahrgemeinschaften = null, unterkuenfte = null } = {}) {
+  const lnGelesen = !!lnState && typeof lnState === "object";
+  const fgListe = Array.isArray(fahrgemeinschaften) ? fahrgemeinschaften : null;
+  const ukListe = Array.isArray(unterkuenfte) ? unterkuenfte.filter(aktiv) : null;
+  const rest = ukListe ? arbeitsTage(alle.filter((x) => !istAbw(x))) : null;
+  const naechteVergeben = new Set();
+  let lnAendert = 0, naechte = 0, lnOhneOrt = 0;
+  const gruppen = new Set();
+  const zeile = (s) => {
+    const out = [];
+    const sh = schichtStunden(s);
+    out.push(sh == null ? "Stunden: ohne Uhrzeit im Plan — nicht gemessen" : `${dezimal(sh)} Stunden Schicht frei`);
+    if (lnGelesen && (s.weekTag == null || s.block == null || s.tag == null)) lnOhneOrt++;
+    if (!lnGelesen || s.weekTag == null || s.block == null || s.tag == null) out.push("LN nicht gemessen");
+    else if (lnRecMitInhalt(lnState[lnKey(s.weekTag, s.block, s.tag)])) { lnAendert++; out.push("Nachweis ändert sich: der Leistungsnachweis dieses Tages ist schon begonnen oder gesendet"); }
+    if (!fgListe) out.push("Fahrt nicht gemessen");
+    else {
+      let st = s.maId ? maFgStatusAm({ fahrgemeinschaften: fgListe, maIdOderName: s.maId, datum: s.datum }) : { stufe: "nicht_organisiert" };
+      if (!st.fg && s.name) st = maFgStatusAm({ fahrgemeinschaften: fgListe, maIdOderName: s.name, datum: s.datum });
+      if (st.fg) {
+        const fg = st.fg;
+        gruppen.add(fg.id || `${fg.datum}|${fg.baustelle}|${(fg.fahrer && fg.fahrer.name) || ""}`);
+        const andere = [fg.fahrer, ...(fg.mitfahrer || [])].filter((p) => p && (p.maId || p.name) && !gleich(p, s)).length;
+        out.push(`Fahrt neu ordnen: Gruppe ${txt(fg.baustelle) || "ohne Baustelle"}${st.stufe === "fahrer" ? ", am Steuer" : ""} (${andere} Mitfahrende)`);
+      }
+    }
+    if (!ukListe) out.push("Bett nicht gemessen");
+    else {
+      for (const u of ukListe) for (const b of u.belegungen || []) {
+        if (!b || !gleich(b, s)) continue;
+        const genutzt = tageVon(rest, b);
+        const frei = [plus(s.datum, -1), s.datum].filter((t) => deckt(b, t) && !genutzt.has(t) && !genutzt.has(plus(t, 1)) && !naechteVergeben.has(`${u.id}|${b.id || b.name}|${t}`));
+        if (!frei.length) continue;
+        for (const t of frei) naechteVergeben.add(`${u.id}|${b.id || b.name}|${t}`);
+        naechte += frei.length;
+        out.push(`Bett: ${n1(frei.length, "Nacht", "Nächte")} frei${u.name ? ` (${u.name})` : ""}`);
+      }
+    }
+    return out;
+  };
+  const lnGemessen = () => lnGelesen && !lnOhneOrt;   // une Schicht sans Kasten-jour : le LN n'est pas mesuré pour le lot
+  return {
+    zeile,
+    zahlen: () => ({ lnAendert: lnGemessen() ? lnAendert : null, fahrten: fgListe ? gruppen.size : null, naechte: ukListe ? naechte : null }),
+    summe: () => [
+      !lnGemessen() ? "LN nicht gemessen" : lnAendert ? `Nachweis ändert sich bei ${n1(lnAendert, "Schicht", "Schichten")}` : "kein begonnener Nachweis betroffen",
+      !fgListe ? "Fahrt nicht gemessen" : gruppen.size ? `Fahrt neu ordnen: ${n1(gruppen.size, "Gruppe", "Gruppen")}` : "keine Fahrgemeinschaft betroffen",
+      !ukListe ? "Bett nicht gemessen" : naechte ? `${n1(naechte, "Nacht", "Nächte")} Bett frei` : "kein gebuchtes Bett betroffen",
+    ],
+  };
+}
 
 /**
  * `schichten` : [{ maId, name, datum, funktion, baustelle, von, bis }] ; `abwesend(s)` : le prédicat de la maison
  * (abwesenheit/deckung.js) — vrai quand une absence accordée couvre ce jour pour cette personne. Rien d'autre de
  * l'absence n'est lu.
  */
-export function ersatzBefund({ schichten = [], abwesend = null, mitarbeiter = [], maDokumente = [], dokumentTypen = [], maFunktionen = {}, einstellungen = null, heute = "", horizont = ERSATZ_HORIZONT } = {}) {
+export function ersatzBefund({ schichten = [], abwesend = null, mitarbeiter = [], maDokumente = [], dokumentTypen = [], maFunktionen = {}, einstellungen = null, heute = "", horizont = ERSATZ_HORIZONT, lnState = null, fahrgemeinschaften = null, unterkuenfte = null } = {}) {
   const istAbw = typeof abwesend === "function" ? abwesend : () => null;
   const ende = gueltigIso(heute) ? plus(heute, horizont - 1) : "";
   const alle = (Array.isArray(schichten) ? schichten : []).filter((s) => s && gueltigIso(s.datum));
@@ -258,8 +330,12 @@ export function ersatzBefund({ schichten = [], abwesend = null, mitarbeiter = []
   const zeilen = [];
   const personen = new Set();
   let ohneErsatz = 0;
+  const wirkung = ersatzWirkung({ alle, istAbw, lnState, fahrgemeinschaften, unterkuenfte });
+  const freigeworden = [];
   for (const s of fenster) {
     if (!istAbw(s)) continue;
+    freigeworden.push(s);
+    const w = wirkung.zeile(s);
     personen.add(personKey(s));
     const code = funktionsSchluessel(s.funktion ? [s.funktion] : [])[0] || "";
     const geplant = plantAm.get(s.datum) || new Set();
@@ -278,21 +354,26 @@ export function ersatzBefund({ schichten = [], abwesend = null, mitarbeiter = []
         `${s.von && s.bis ? `${s.von}–${s.bis} · ` : ""}${s.funktion ? `Funktion ${s.funktion}` : "Ohne Funktion im Plan"}`,
         "Ersatz: gleiche Funktion, laut Plan frei, nicht abwesend, Nachweise zum Tag gültig (wie bei der Einplanung).",
         ...frei.slice(3, 8).map((x) => `auch ${x.name}`),
+        ...w,
       ],
       ton: frei.length ? "orange" : "rot", rang: frei.length ? 1 : 0,
     });
   }
   zeilen.sort((a, b) => a.rang - b.rang);
+  const h = stundenSumme(freigeworden);
+  const hText = h.stunden == null ? "Stunden frei (ohne Uhrzeit im Plan)" : h.bekannt < h.gesamt ? `Stunden frei (${h.bekannt} von ${h.gesamt} Schichten mit Uhrzeit)` : "Stunden frei";
   return {
     titel: !zeilen.length ? "Keine Schicht der nächsten 14 Tage fällt durch eine Abwesenheit aus"
       : ohneErsatz ? `${n1(zeilen.length, "Schicht", "Schichten")} ohne Besetzung, ${ohneErsatz} davon ohne Ersatz`
         : `${n1(zeilen.length, "Schicht", "Schichten")} ohne Besetzung — Ersatz verfügbar`,
     ruhig: !zeilen.length,
     ruhigText: "Keine Schicht der nächsten 14 Tage fällt durch eine Abwesenheit aus",
-    sub: "Eine gemeldete Abwesenheit macht die Schichten der Person frei; vorgeschlagen wird, wer sie übernehmen kann. Besetzt wird wie gewohnt im Plan.",
+    sub: `Eine gemeldete Abwesenheit macht die Schichten der Person frei; vorgeschlagen wird, wer sie übernehmen kann. Besetzt wird wie gewohnt im Plan.${zeilen.length ? ` Wirkung: ${wirkung.summe().join(" · ")}.` : ""}`,
+    wirkung: zeilen.length ? { stunden: h.stunden, stundenBekannt: h.bekannt, ...wirkung.zahlen() } : null,
     zahlen: [
       { n: zeilen.length, text: "ohne Besetzung", ton: zeilen.length ? "orange" : "ok" },
       { n: ohneErsatz, text: "ohne Ersatz", ton: ohneErsatz ? "rot" : "ok" },
+      { n: h.stunden == null ? "—" : dezimal(h.stunden), text: hText, ton: h.stunden ? "info" : "ok" },
       { n: personen.size, text: personen.size === 1 ? "Person abwesend" : "Personen abwesend", ton: personen.size ? "info" : "ok" },
     ],
     zeilen,

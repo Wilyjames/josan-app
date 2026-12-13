@@ -178,7 +178,7 @@ export function ReglerPanel({ porten = null, schliessen = () => {}, start = null
   return (
     <div className="tb-modul zrg-ueber" data-design="ja" data-anker="zwilling.regler" {...(seite ? { "data-seite": "" } : {})} onMouseDown={(e) => { if (!seite && e.target === e.currentTarget) schliessen(); }}>{conceptResteAn() ? <ReglerBreit /> : null}
       <style>{CSS}</style>
-      <div className="zrg-panel" {...(seite ? { role: "region" } : { role: "dialog", "aria-modal": "true" })} aria-labelledby="zrg-titel" tabIndex={-1} ref={ref}>
+      <div className="zrg-panel" {...(seite && (tab === "glieder" || tab === "vergleich") && leitstandAn() ? { "data-breit": "", style: { maxWidth: "none" } } : {})} {...(seite ? { role: "region" } : { role: "dialog", "aria-modal": "true" })} aria-labelledby="zrg-titel" tabIndex={-1} ref={ref}>
         <header className="zrg-kopf">
           <div className="zrg-kopf-zeile">
             <div><h2 id="zrg-titel">{tt(RG_TITEL)}</h2><p>{tt(RG_SATZ)}</p></div>
@@ -197,7 +197,7 @@ export function ReglerPanel({ porten = null, schliessen = () => {}, start = null
           {ok && tab === "ziele" ? <Wahl p={ZielePremium} a={Ziele} daten={daten} P={P} melden={melden} neu={laden} zielStart={zielStart} kette={kette} /> : null}
           {ok && tab === "szenarien" ? <Wahl p={SzenarienPremium} a={Szenarien} daten={daten} P={P} melden={melden} neu={laden} /> : null}
           {ok && tab === "autonomie" ? <Wahl p={AutonomiePremium} a={Autonomie} P={P} melden={melden} start={autonomieStart} /> : null}
-          {ok && tab === "uebersicht" ? <Wahl p={UebersichtPremium} a={Uebersicht} daten={daten} /> : null}
+          {ok && tab === "uebersicht" ? <Wahl p={UebersichtPremium} a={Uebersicht} daten={daten} /> : null}{ok && tab === "uebersicht" && eineSeiteAn() ? <EineSeite daten={daten} P={P} melden={melden} neu={laden} zuTab={(k) => { setTab(k); setMeldung(null); }} /> : null}{ok && tab === "uebersicht" && eineSeiteAn() ? <SollZiele daten={daten} melden={melden} /> : null}
           {ok && tab === "schwellen" && schwellenAn() ? <SchwellenVorschlaege daten={daten} P={P} melden={melden} neu={laden} /> : null}{/* N3 · Q2 reste (13.12), point 3 : n3:q2_reste_1213 — AUS : ni onglet ni lecture */}
           {ok && tab === "einstellen" && q6An() ? <EinstellenPremium daten={daten} P={P} melden={melden} neu={laden} zuTab={(k) => { setTab(k); setMeldung(null); }} /> : null}
           {ok && tab === "verlauf" ? (conceptResteAn() ? <DossierWahl ersatz={daten.verlauf || []} ziele={daten.ziele || []} heute={daten.tag || null} /> : <Wahl p={VerlaufPremium} a={Verlauf} liste={daten.verlauf || []} ziele={daten.ziele || []} heute={daten.tag || null} />) : null}
@@ -397,7 +397,7 @@ function Szenarien({ daten, P, melden, neu }) {
                 {!s.angenommen_am && !s.verworfen_am ? (
                   <div className="zrg-reihe">
                     {(s.meins || darf) ? <button type="button" className="zrg-knopf" disabled={laeuft} onClick={async () => { const r = await P.verwerfen(s.id); melden(r, "Verworfen."); if (!r.fehler) await neu(); }}>{tt("Verwerfen")}</button> : null}
-                    {darf && s.modus === "entwurf" ? <button type="button" className="zrg-knopf" data-haupt="" disabled={laeuft} onClick={async () => { const r = await P.annehmen(s.id); melden(r, "Übernommen — genau wie durchgespielt."); if (!r.fehler) await neu(); }}>{tt("Übernehmen")}</button> : null}
+                    {darf && s.modus === "entwurf" && !q6UebernehmenArt(s.art) ? <button type="button" className="zrg-knopf" data-haupt="" disabled={laeuft} onClick={async () => { const r = await P.annehmen(s.id); melden(r, "Übernommen — genau wie durchgespielt."); if (!r.fehler) await neu(); }}>{tt("Übernehmen")}</button> : null}
                   </div>
                 ) : null}
               </li>
@@ -512,5 +512,5 @@ export function ReglerAnsicht(props = {}) {
   return <ReglerPanel {...simAbsichtNehmen()} {...props} seite />;   /* Q6 l.87 : « Et si ? » depuis un écran ouvre « Szenarien » (AUS : {}) */
 }
 import { leitstandAn, fristenWirkenAn } from "../leitstand/schalter.js"; import { FristenTab, GliederTab, VergleichTab } from "../leitstand/ReglerVoll.jsx"; import { useNetzStufen, NetzStufe } from "../leitstand/NetzStufe.jsx";   // Z1 corrections après l'audit (13.12) — import en bas
-import { q6An } from "../q6/schalter.js"; import EinstellenPremium from "../q6/Einstellen.jsx"; import { simAbsichtNehmen } from "../q6/simAbsicht.js";   // Z1 · Q6 (13.12) : l'onglet « Einstellen » (≤ 3 réglages par profil)
+import { q6An } from "../q6/schalter.js"; import EinstellenPremium from "../q6/Einstellen.jsx"; import { simAbsichtNehmen } from "../q6/simAbsicht.js"; import { q6UebernehmenArt } from "../q6/weitere.js"; import { eineSeiteAn } from "../eineSeite/eineSeite.js"; import EineSeite from "../eineSeite/EineSeite.jsx"; import SollZiele from "../eineSeite/SollZiele.jsx";   // HF1 ligne 13 (13.12) : Soll des objectifs de profil et des conditions, même clé   // Z1 · Q6 (13.12) : l'onglet « Einstellen » (≤ 3 réglages par profil)
 import { schwellenAn } from "../q2rest/schwellenVorschlag.js"; import SchwellenVorschlaege from "../q2rest/SchwellenVorschlaege.jsx";   // N3 · Q2 reste (13.12), point 3 : « Vorgeschlagene Schwellen » (clé n3:q2_reste_1213)

@@ -38,7 +38,7 @@ export const ALARM_TYPEN = [{ id: "fs", name: "Führerschein", kategorie: "fuehr
 export const ALARM_ANFRAGEN = [{ id: "unterlage-angefordert:md:e1", typ: "unterlage_angefordert", an: "ma:m1", created_at: "2026-12-03T09:00:00Z" }];
 
 const e = (name, maId, tag, x = {}) => ({ gemeldet: name, abgerechnet: name, maId, funktion: "SiPo", ...x });
-const WOCHE = { tag: "14.12-20.12.26", monday: "2026-12-14", blocks: [
+export const ALARM_WOCHE = { tag: "14.12-20.12.26", monday: "2026-12-14", blocks: [
   { titles: ["Baustelle Nord", "Baustelle Nord", "Baustelle Nord", "", "", "", ""], days: [{ uhrzeit: "07:00-15:00" }, { uhrzeit: "07:00-15:00" }, { uhrzeit: "07:00-15:00" }],
     pers: [{ perDay: [e("Anna Beispiel", "m1"), e("Anna Beispiel", "m1"), e("Anna Beispiel", "m1")] }, { perDay: [e("Bero Probe", "m2"), e("Bero Probe", "m2"), null] }] },
   { titles: ["", "Baustelle West an der Autobahnausfahrt", "", "", "", "", ""], days: [{}, { uhrzeit: "06:00-14:00" }],
@@ -50,10 +50,22 @@ const ABW = [
 ];
 const SCH = (() => {
   const out = [];
-  for (const b of WOCHE.blocks) b.pers.forEach((p) => p.perDay.forEach((x, d) => { if (x) out.push({ maId: x.maId, name: x.gemeldet, datum: `2026-12-${String(14 + d).padStart(2, "0")}`, funktion: x.funktion, baustelle: b.titles[d], von: "07:00", bis: "15:00" }); }));
+  ALARM_WOCHE.blocks.forEach((b, bi) => b.pers.forEach((p) => p.perDay.forEach((x, d) => { if (x) out.push({ maId: x.maId, name: x.gemeldet, datum: `2026-12-${String(14 + d).padStart(2, "0")}`, funktion: x.funktion, baustelle: b.titles[d], von: "07:00", bis: "15:00", weekTag: ALARM_WOCHE.tag, block: bi, tag: d }); })));
   return out;
 })();
 export const ALARM_ERSATZ = { schichten: SCH, abwesend: abwesenheitsPruefer({ antraege: ABW }), mitarbeiter: MA, maDokumente: [], dokumentTypen: [], maFunktionen: {}, einstellungen: null, heute: HEUTE };
+// L'impact (concept, ligne 373) : LN du Kasten Nord du mardi déjà envoyé, une Fahrgemeinschaft bestätigt du lundi où Anna
+// conduit (Bero et Carl montent), Anna logée du 13 au 20 (Bero aussi, mais il travaille) — tout est INVENTÉ.
+export const ALARM_LN = { "14.12-20.12.26|0|1": { st: "eingereicht", ts: "2026-12-15T16:00:00Z" }, "14.12-20.12.26|0|2": {} };
+export const ALARM_FG = [
+  { id: "fg1", status: "Bestätigt", datum: "2026-12-14", baustelle: "Baustelle Nord", fahrer: { maId: "m1", name: "Anna Beispiel" }, mitfahrer: [{ maId: "m2", name: "Bero Probe" }, { maId: "m3", name: "Carl Muster" }] },
+  { id: "fg2", status: "Abgelehnt", datum: "2026-12-15", baustelle: "Baustelle Nord", fahrer: { maId: "m1", name: "Anna Beispiel" }, mitfahrer: [] },
+];
+export const ALARM_UK = [{ id: "u1", name: "Haus Lindenweg", status: "Aktiv", plaetze: 4, belegungen: [
+  { id: "b1", maId: "m1", name: "Anna Beispiel", von: "2026-12-13", bis: "2026-12-20" },
+  { id: "b2", maId: "m2", name: "Bero Probe", von: "2026-12-13", bis: "2026-12-20" },
+] }];
+export const ALARM_ERSATZ_WIRKUNG = { ...ALARM_ERSATZ, lnState: ALARM_LN, fahrgemeinschaften: ALARM_FG, unterkuenfte: ALARM_UK };
 export const ALARM_UNFAELLE = [
   { id: "arbeitsunfall_gemeldet-u1", aktion: "arbeitsunfall_gemeldet", ts: "2026-12-14T08:40:00Z", details: "Baustelle: Baustelle Nord", ref: { arbeitsunfallId: "u1" } },
   { id: "arbeitsunfall_gemeldet-u2", aktion: "arbeitsunfall_gemeldet", ts: "2026-12-09T13:15:00Z", details: "Baustelle: Baustelle West an der Autobahnausfahrt", ref: { arbeitsunfallId: "u2" } },
@@ -69,6 +81,7 @@ export const SZENEN_ALARM = {
     { rechne: datencenterBefund, daten: { dokumente: [], anfragen: [] }, ueber: "Zwilling · Datencenter" },
   ],
   abwesenheit_ersatz: [
+    { rechne: ersatzBefund, daten: ALARM_ERSATZ_WIRKUNG, ueber: "Zwilling · Ersatz" },
     { rechne: ersatzBefund, daten: ALARM_ERSATZ, ueber: "Zwilling · Ersatz" },
     { rechne: ersatzBefund, daten: { ...ALARM_ERSATZ, abwesend: () => null }, ueber: "Zwilling · Ersatz" },
   ],

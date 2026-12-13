@@ -119,7 +119,7 @@ describe("Q6 l.148 ⑥ l'écran", () => {
     AUS();
     expect(renderToStaticMarkup(h(V, { daten: { szenarien: [] }, P: { vorschau: async () => null }, lesen: async () => ({ weeks: [] }) }))).not.toContain("Gemischt");
     const v = readFileSync(new URL("../reglerPremium/VergleichPremium.jsx", import.meta.url), "utf8");
-    expect(v).toContain('q6An() ? [...SIM_ARTEN_Q6.filter((a) => a.key === "einstellung"), GEMISCHT]');
+    expect(v).toContain('q6An() ? [...SIM_ARTEN_Q6.filter((a) => a.key === "einstellung"), GEMISCHT, EREIGNIS]');
     expect(v).toContain('f === "unterkunft" ? "Unterkünfte oder Personen nicht gelesen');
     expect(v).toMatch(/if \(!q6An\(\)\) return undefined;/);   // AUS : aucune lecture des Unterkünfte
   });

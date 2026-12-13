@@ -85,7 +85,7 @@ export default function KontenPruefung({ pruefung, busyK = "", sammelLauf = null
                       <span className="khf-marke">{tt("Mit keiner Personalakte verknüpft")}</span>
                     </span>
                     <button type="button" className="khf-knopf" data-art={offen === a.id ? "leise" : undefined}
-                      data-anker="stammdaten.konten-pruefung.verknuepfen" disabled={gesperrt} aria-expanded={offen === a.id}
+                      data-anker="stammdaten.konten-pruefung.verknuepfen" title={gesperrt ? tt("Eine andere Prüfung läuft gerade – bitte kurz warten.") : undefined} disabled={gesperrt} aria-expanded={offen === a.id}
                       onClick={() => setOffen(offen === a.id ? "" : a.id)}>
                       {offen === a.id ? tt("Abbrechen") : tt("Mit Akte verknüpfen")}
                     </button>
@@ -115,7 +115,7 @@ export default function KontenPruefung({ pruefung, busyK = "", sammelLauf = null
                             <span className="khf-mail">{(a.last_sign_in_at || a.confirmed) ? tt("Schon angemeldet") : tt("Noch nie angemeldet")}</span>
                             <span className="khf-marke" data-anker="stammdaten.konten-pruefung.zweitkonto">{tt("Zweites Konto derselben Akte")}</span>
                           </span>
-                          <button type="button" className="khf-knopf" data-art="gefahr" disabled={gesperrt}
+                          <button type="button" className="khf-knopf" data-art="gefahr" title={gesperrt ? tt("Eine andere Prüfung läuft gerade – bitte kurz warten.") : undefined} disabled={gesperrt}
                             data-anker="stammdaten.konten-pruefung.deaktivieren" onClick={() => onDeaktivieren(a, g.akte)}>
                             {busyK === a.id ? "…" : tt("Konto deaktivieren")}
                           </button>

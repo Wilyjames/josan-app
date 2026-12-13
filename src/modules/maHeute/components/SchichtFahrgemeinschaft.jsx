@@ -13,7 +13,7 @@ import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 import { fahrgemeinschaftenRepository, fgProblemRepository } from "../../fahrgemeinschaft/repository.js";
-import { fgDerSchicht } from "../logic.js"; const KOMMEN_LAEUFT = new Set();   // rev-maheute 1 : « Ich komme » en cours, par Fahrgemeinschaft — un double tap n'envoie qu'une fois
+import { fgDerSchicht } from "../logic.js"; import { absageWeiterAn, eigeneAbsageWeiterText } from "../../fahrgemeinschaft/absageWeiter.js"; const KOMMEN_LAEUFT = new Set();   // rev-maheute 1 : « Ich komme » en cours, par Fahrgemeinschaft — un double tap n'envoie qu'une fois
 
 export default function SchichtFahrgemeinschaft({ me, name, datum, baustelle, toast, nurLesen = false }) {
   const fgQ = useQuery({ queryKey: ["fahrgemeinschaft", "bestaetigt"], queryFn: () => fahrgemeinschaftenRepository.liste() });
@@ -49,7 +49,7 @@ export default function SchichtFahrgemeinschaft({ me, name, datum, baustelle, to
       <div className="mc-line">🚗 <b>{tt("Meine Fahrgemeinschaft")}</b>{" · "}
         {f.binFahrer ? tt("du fährst") : `${tt("Fahrer")}: ${(f.fg.fahrer && f.fg.fahrer.name) || "—"}`}
         {(f.fg.abfahrtZeit || f.fg.uhrzeit) ? ` · ${tt("Abfahrt")} ${f.fg.abfahrtZeit || f.fg.uhrzeit}` : ""}</div>
-      {f.abgesagt ? <div className="warnrow">↩ {tt("Du hast abgesagt")} — {tt("Die Einsatzleitung organisiert neu.")}</div>
+      {f.abgesagt ? <div className="warnrow" data-anker="ma-fg-absage-weiter">↩ {tt("Du hast abgesagt")} — {tt((absageWeiterAn() && eigeneAbsageWeiterText(fgQ.data, f.fg, { maId, name })) || "Die Einsatzleitung organisiert neu.")}</div>
         : f.zugesagt ? <div className="hint">✓ {tt("Du hast zugesagt")}</div> : null}
       <div className="mc-acts">
         {!f.zugesagt && !f.abgesagt && <button type="button" className="mc-btn gold" data-anker="ma-plan-fg-komme" {...gesperrt} onClick={kommen}>✓ {tt("Ich komme")}</button>}

@@ -26,7 +26,7 @@ export function planEinsaetze(weeks = []) {
     try { l = weekEinsaetze(w); } catch { l = []; }
     for (const e of l) {
       const d = dayDate(w.monday, e.tag);
-      if (d) out.push({ maId: e.maId || "", name: e.name || "", datum: isoDay(d), funktion: e.funktion || "", zweitfunktion: e.zweitfunktion || "", von: e.von || "", bis: e.bis || "", baustelle: e.baustelle || "" });
+      if (d) out.push({ maId: e.maId || "", name: e.name || "", datum: isoDay(d), funktion: e.funktion || "", zweitfunktion: e.zweitfunktion || "", von: e.von || "", bis: e.bis || "", baustelle: e.baustelle || "", weekTag: e.weekTag != null ? e.weekTag : (w.tag || null), block: e.block, tag: e.tag });
     }
   }
   return out;

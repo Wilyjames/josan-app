@@ -75,7 +75,7 @@ function themaSchliessen(topic, t) {
  * (debouncé à 500 ms par abonné) les queryKeys passées — par défaut [[topic]].
  * Retourne une fonction de désabonnement. No-op en mode démo/local.
  */
-export function subscribeBroadcast(topic, queryKeys, { debounceMs = DEBOUNCE_MS } = {}) {
+export function subscribeBroadcast(topic, queryKeys, { debounceMs = DEBOUNCE_MS, beiNachricht = null } = {}) {   // HF1 ligne 11 (13.12) : `beiNachricht`, appelé une fois par rafale (facultatif ; absent = hier)
   // Mode démo (tout en mémoire) ou mode local (pas de Supabase) : rien à faire.
   if (DEMO || typeof window === "undefined" || !window.storage) return () => {};
 
@@ -87,6 +87,7 @@ export function subscribeBroadcast(topic, queryKeys, { debounceMs = DEBOUNCE_MS 
     timer = setTimeout(() => {
       timer = null;
       for (const key of keys) queryClient.invalidateQueries({ queryKey: key });
+      if (typeof beiNachricht === "function") { try { beiNachricht(); } catch { /* un abonné n'en bloque pas un autre */ } }
     }, debounceMs);
   };
   const t = themen.get(topic) || themaOeffnen(topic);

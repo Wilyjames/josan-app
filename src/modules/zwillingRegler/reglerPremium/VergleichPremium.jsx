@@ -24,11 +24,13 @@ import { vergleichUrteil } from "./modellVoll.js";
 import { q2An } from "../q2/schalter.js";   // Q2 (13.12) : « Neue Baustelle » sous zwilling:q2_konzept_1213 (AUS : les trois sortes d'hier)
 import { NEUE_BAUSTELLE, neueBaustelleSimulieren } from "../q2/neueBaustelle.js";
 import { q6An } from "../q6/schalter.js";   // Q6 l.136/143 : « Einstellung testen » dans le même simulateur (AUS : rien)
-import { SIM_ARTEN_Q6, einstellungZeilen, simulierenGemischt, PLAN_ARTEN, planAktionen } from "../leitstand/simulator.js";
+import { SIM_ARTEN_Q6, EINSTELLUNG_ELEMENTE, einstellungZeilen, simulierenGemischt, PLAN_ARTEN, planAktionen, EREIGNIS_ARTEN, EREIGNIS_START, ereignisZeilen } from "../leitstand/simulator.js";
 import { FRISTEN_KATALOG } from "../leitstand/fristenWirken.js";
 
 const ARTEN_HIER = ["ausfall_personal", "plan_baustelle", "vertretung"];
-const artenHier = () => [...(q2An() ? [...SIM_ARTEN.filter((a) => ARTEN_HIER.includes(a.key)), NEUE_BAUSTELLE] : SIM_ARTEN.filter((a) => ARTEN_HIER.includes(a.key))), ...(q6An() ? [...SIM_ARTEN_Q6.filter((a) => a.key === "einstellung"), GEMISCHT] : [])];
+const artenHier = () => [...(q2An() ? [...SIM_ARTEN.filter((a) => ARTEN_HIER.includes(a.key)), NEUE_BAUSTELLE] : SIM_ARTEN.filter((a) => ARTEN_HIER.includes(a.key))), ...(q6An() ? [...SIM_ARTEN_Q6.filter((a) => a.key === "einstellung"), GEMISCHT, EREIGNIS] : [])];
+// Q6 l.159 : la Kette qu'un événement lancerait (serveur, rien n'est écrit)
+const EREIGNIS = Object.freeze({ key: "ereignis", label: "Ereignis", satz: "Welche Kette ein Ereignis starten würde — Schritte, Fristen, Ende; und ob sie selbst startet oder auf ein Ja wartet." });
 // Q6 l.148 : un scénario mêlé — plan, logement, trajets et Fristen sur la même copie
 const GEMISCHT = Object.freeze({ key: "gemischt", label: "Gemischt", satz: "Mehreres zugleich auf derselben Kopie: Personal, Baustelle, Unterkunft und eine Frist — mit Folgen für Übernachtungen und tägliche Fahrten." });
 const gemischtSchritte = (w) => [
@@ -37,13 +39,16 @@ const gemischtSchritte = (w) => [
   ...(w.unterkunft ? [{ art: "unterkunft_weg", unterkunft: w.unterkunft }] : []),
   ...(w.element && w.wert != null ? [{ art: "einstellung" }] : []),
 ];
-const SCHRAUBEN = FRISTEN_KATALOG.filter((f) => f.art === "objektiv" || f.art === "vorwarnung");
+const SCHRAUBEN = FRISTEN_KATALOG.filter((f) => f.art === "objektiv" && EINSTELLUNG_ELEMENTE.includes(f.element));   // HF3 : les Stellschrauben que zwilling_hebel_rejeu rejoue (un seul moteur)
 const schraube = (el) => SCHRAUBEN.find((f) => f.element === el) || null;
 const FEHLER_GRUND = Object.freeze({   // Q6 : jamais un résultat muet — la raison en clair
   nur_traeger: "Nur Geschäftsführung oder Lohnbüro sehen die Vorschuss-Anträge.",
   messung_aus: "Die Messung der Vorschüsse ist gerade ausgeschaltet.",
   keine_regel_in_der_file: "Diese Stellschraube hat noch keine Quelle auf dem Server.",
   nicht_gelesen: "Der Server konnte das Szenario gerade nicht durchspielen.",
+  ohne_ablauf: "Für dieses Ereignis gibt es keine Kette im Katalog — es startet nichts.",
+  ohne_modell: "Die Kette dieses Ereignisses ist archiviert oder fehlt — es startet nichts.",
+  n3_fehlt: "Der Start durch Ereignisse ist auf dem Server noch nicht eingerichtet.",
 });
 // Q6 l.148 : ce qu'un scénario mêlé n'a pas pu lire — dit en clair, sans refuser tout le côté
 const teilHinweis = (f) => (f === "unterkunft" ? "Unterkünfte oder Personen nicht gelesen: Übernachtungen und tägliche Fahrten fehlen."
@@ -51,7 +56,7 @@ const teilHinweis = (f) => (f === "unterkunft" ? "Unterkünfte oder Personen nic
 const LEER_UK = Object.freeze([]);
 const werteFuer = (f) => (f && f.einheit === "stunden" ? [24, 48, 72, 96] : [1, 2, 3, 5]);
 const zahl = (x) => (x == null ? "—" : NF.format(x));
-const bereit = (w) => (w.art === "ausfall_personal" ? !!w.funktion && !!w.anzahl : w.art === "plan_baustelle" ? !!w.baustelle : w.art === "vertretung" ? (w.abwesend || []).length > 0 : w.art === "neue_baustelle" ? !!w.personen && !!w.tage : w.art === "gespeichert" ? !!w.id : w.art === "einstellung" ? !!w.element && w.wert != null : w.art === "gemischt" ? gemischtSchritte(w).length > 0 : false);
+const bereit = (w) => (w.art === "ausfall_personal" ? !!w.funktion && !!w.anzahl : w.art === "plan_baustelle" ? !!w.baustelle : w.art === "vertretung" ? (w.abwesend || []).length > 0 : w.art === "neue_baustelle" ? !!w.personen && !!w.tage : w.art === "gespeichert" ? !!w.id : w.art === "einstellung" ? !!w.element && w.wert != null : w.art === "gemischt" ? gemischtSchritte(w).length > 0 : w.art === "ereignis" ? !!w.ereignis : false);
 
 function Chips({ label, children }) {
   return <ul className="zrv-chips" aria-label={tt(label)}>{children}</ul>;
@@ -105,6 +110,12 @@ function Seite({ name, w, setW, optionen, gespeichert }) {
                 <Chips label="Funktion">{optionen.funktionen.map((f) => <Chip key={f} an={w.funktion === f} onClick={() => setW({ ...w, funktion: w.funktion === f ? "" : f })}>{f}</Chip>)}</Chips>
               </>
             ) : null}
+          </>
+        ) : null}
+        {art === "ereignis" ? (
+          <>
+            <span className="zrv-feldname">{tt("Welches Ereignis?")}</span>
+            <Chips label="Ereignis">{EREIGNIS_ARTEN.map(([k, l]) => <Chip key={k} an={w.ereignis === k} onClick={() => setW({ art, ereignis: k })}>{tt(l)}</Chip>)}</Chips>
           </>
         ) : null}
         {art === "gemischt" ? (
@@ -207,6 +218,7 @@ export default function VergleichPremium({ daten, P, lesen = null, neu = null })
       const einstellung = w.element && w.wert != null ? await (P && P.hebelRejeu ? P : leitstandPorten()).hebelRejeu(w.element, w.wert, 28) : null;
       return simulierenGemischt(sch, { week: naechste, ...(ukQuelle || {}), einstellung });
     }
+    if (w.art === "ereignis") return ereignisZeilen(await P.vorschau("ereignis", { art: w.ereignis }));
     if (w.art === "einstellung") return einstellungZeilen(await (P && P.hebelRejeu ? P : leitstandPorten()).hebelRejeu(w.element, w.wert, 28));
     return simulieren(w.art, w, { week: naechste });
   };
@@ -216,6 +228,7 @@ export default function VergleichPremium({ daten, P, lesen = null, neu = null })
   const darfPlan = q6An() && daten && daten.darf_regeln === true && P && typeof P.speichern === "function";
   const planSpeichern = async (name, w) => {
     const r = roh[name];
+    if (w.art === "neue_baustelle") { await neuSpeichern(name, w, r); return; }   // Q6 l.166, reste
     const aktionen = planAktionen(w.art, w, naechste);
     if (!r || r.fehler || !aktionen.length || !naechste) { setGespeichertText(`${name}: ${tt("In der nächsten Woche gibt es dafür keine Schicht mit Person.")}`); return; }
     setLaeuft(true);
@@ -228,20 +241,35 @@ export default function VergleichPremium({ daten, P, lesen = null, neu = null })
       if (!s.fehler && neu) await neu();
     } finally { setLaeuft(false); }
   };
-  const planNoetig = (w) => w.art !== "vertretung" && w.art !== "gespeichert" && w.art !== "einstellung" && !(w.art === "gemischt" && gemischtSchritte(w).every((x) => x.art === "einstellung"));
+  // Q6 l.166, reste : « Neue Baustelle » → Entwurf ; übernommen, il ouvre le formulaire « Neues Projekt » (la personne enregistre)
+  const neuSpeichern = async (name, w, r) => {
+    if (!r || r.fehler || !naechste) { setGespeichertText(`${name}: ${tt("Der Plan der nächsten Woche ist nicht gelesen.")}`); return; }
+    setLaeuft(true);
+    try {
+      const eingaben = { woche: naechste.tag, personen: Number(w.personen), tage: Number(w.tage), stunden_je_tag: Number(w.stundenJeTag) || 8,
+        ...(w.funktion ? { funktion: String(w.funktion) } : {}), zeilen: (r.zeilen || []).slice(0, 12).map((z) => ({ key: z.key, heute: z.heute, simuliert: z.simuliert })) };
+      const s = await P.speichern({ titel: `${tt("Neue Baustelle")}: ${w.personen} × ${w.tage} ${tt(Number(w.tage) === 1 ? "Tag" : "Tage")}`, art: "neue_baustelle", modus: "entwurf", eingaben });
+      setGespeichertText(s.fehler ? `${name}: ${tt("Nicht gespeichert — bitte erneut versuchen.")}` : `${name}: ${tt("Als Entwurf gespeichert — im Reiter Szenarien „Als Projekt anlegen“.")}`);
+      if (!s.fehler && neu) await neu();
+    } finally { setLaeuft(false); }
+  };
+  const speicherbar = (w) => PLAN_ARTEN.includes(w.art) || w.art === "neue_baustelle";
+  const planNoetig = (w) => w.art !== "vertretung" && w.art !== "gespeichert" && w.art !== "einstellung" && w.art !== "ereignis" && !(w.art === "gemischt" && gemischtSchritte(w).every((x) => x.art === "einstellung"));
   const grund = !naechste && (planNoetig(a) || planNoetig(b)) ? "Der Plan der nächsten Woche ist nicht gelesen." : !bereit(a) || !bereit(b) ? "Zuerst beide Szenarien vollständig wählen." : null;
   if (!ls) return <ReglerHuelle anker="zwilling.regler.premium.vergleich"><Skelett zeilen={4} /></ReglerHuelle>;
   const u0 = erg ? vergleichUrteil(erg) : null;
   // Q6 : une seule colonne durchgespielt (l'autre refusée) — jamais « gleich stark » ; la raison est dite sous le titre
   const nur = fehlt.length === 1 ? (fehlt[0].startsWith("A") ? "B" : "A") : null;
-  const u = u0 && nur ? { ...u0, satz: nur === "A" ? "Nur Szenario A ließ sich durchspielen." : "Nur Szenario B ließ sich durchspielen." } : u0;
+  const mitEreignis = a.art === "ereignis" || b.art === "ereignis";   // Q6 l.159 : deux Ketten se montrent, elles ne se classent pas
+  const u1 = u0 && nur ? { ...u0, satz: nur === "A" ? "Nur Szenario A ließ sich durchspielen." : "Nur Szenario B ließ sich durchspielen." } : u0;
+  const u = u1 && mitEreignis && !nur && fehlt.length < 2 ? { ...u1, a: 0, b: 0, satz: "Welche Kette jedes Ereignis starten würde.", ohneRang: true } : u1;
   const mitEinstellung = a.art === "einstellung" || b.art === "einstellung" || (a.art === "gemischt" && !!a.element) || (b.art === "gemischt" && !!b.element);
   return (
     <ReglerHuelle anker="zwilling.regler.premium.vergleich">
       <Held auge="Vergleich" anker="zwilling.regler.vergleich.held"
         satz={u && fehlt.length > 1 ? tt("Keines der Szenarien ließ sich durchspielen.") : u ? tt(u.satz) : tt("Zwei Szenarien nebeneinander — welches kostet weniger Stunden?")}
-        text={tt(mitEinstellung ? "Plan der nächsten Woche, Stellschrauben auf den echten Fällen der letzten 4 Wochen. Durchspielen ändert nichts — weder Plan noch Fristen." : "Auf dem Plan der nächsten Woche gerechnet. Durchspielen ändert nichts — weder Plan noch Fristen.")}
-        zahl={u && !fehlt.length ? `${u.a} : ${u.b}` : null} zahlText={u && !fehlt.length ? tt("Messgrößen besser, A : B") : null} />
+        text={tt(mitEreignis ? "Ketten aus dem Katalog, ab heute in Werktagen gerechnet. Durchspielen ändert nichts — es startet nichts." : mitEinstellung ? "Plan der nächsten Woche, Stellschrauben auf den echten Fällen der letzten 4 Wochen. Durchspielen ändert nichts — weder Plan noch Fristen." : "Auf dem Plan der nächsten Woche gerechnet. Durchspielen ändert nichts — weder Plan noch Fristen.")}
+        zahl={u && !fehlt.length && !u.ohneRang ? `${u.a} : ${u.b}` : null} zahlText={u && !fehlt.length && !u.ohneRang ? tt("Messgrößen besser, A : B") : null} />
       <section className="zpl-karte" aria-label={tt("Szenarien wählen")} data-anker="zwilling.regler.vergleich">
         <Teil auge="Szenarien" titel={tt("A und B wählen")} />
         {!naechste ? <Leer ikon="fehler" titel={tt("Der Plan der nächsten Woche ist noch nicht gelesen")} text={tt("Ausfall und Baustelle brauchen ihn. Büro-Vertretung und gespeicherte Szenarien gehen auch so.")} /> : null}
@@ -257,14 +285,22 @@ export default function VergleichPremium({ daten, P, lesen = null, neu = null })
       {erg ? (
         <section className="zpl-karte" aria-label={tt("Ergebnis nebeneinander")} data-anker="zwilling.regler.vergleich.ergebnis">
           <Teil auge="Ergebnis" titel={tt("Jede Messgröße: heute, mit A, mit B")}
-            rechts={nur ? <ZpStatus stand="info">{tt(nur === "A" ? "nur A" : "nur B")}</ZpStatus> : fehlt.length > 1 ? null : u.a !== u.b ? <ZpStatus stand="ok">{tt(u.a > u.b ? "A hält mehr" : "B hält mehr")}</ZpStatus> : <ZpStatus stand="info">{tt("gleichauf")}</ZpStatus>} />
-          {darfPlan && [["A", a], ["B", b]].some(([, w]) => PLAN_ARTEN.includes(w.art)) ? (
+            rechts={u.ohneRang ? null : nur ? <ZpStatus stand="info">{tt(nur === "A" ? "nur A" : "nur B")}</ZpStatus> : fehlt.length > 1 ? null : u.a !== u.b ? <ZpStatus stand="ok">{tt(u.a > u.b ? "A hält mehr" : "B hält mehr")}</ZpStatus> : <ZpStatus stand="info">{tt("gleichauf")}</ZpStatus>} />
+          {darfPlan && [["A", a], ["B", b]].some(([, w]) => speicherbar(w)) ? (
             <div className="zrv-aktionen" data-anker="zwilling.regler.vergleich.plan">
-              {[["A", a], ["B", b]].filter(([, w]) => PLAN_ARTEN.includes(w.art)).map(([n, w]) => (
+              {[["A", a], ["B", b]].filter(([, w]) => speicherbar(w)).map(([n, w]) => (
                 <button key={n} type="button" className="zpl-knopf" data-geste="vergleich-plan-speichern" disabled={laeuft} onClick={() => planSpeichern(n, w)}>{tt(`${n} als Entwurf speichern`)}</button>
               ))}
               {gespeichertText ? <p className="zpl-leise" role="status">{gespeichertText}</p> : null}
             </div>
+          ) : null}
+          {[["A", roh.A], ["B", roh.B]].some(([, x]) => x && x.art === "ereignis" && !x.fehler) ? (
+            <ul className="zpl-leise" data-anker="zwilling.regler.vergleich.ereignis">
+              {[["A", roh.A], ["B", roh.B]].filter(([, x]) => x && x.art === "ereignis" && !x.fehler).map(([n, x]) => (
+                <li key={n}>{n}: „{x.name}“ · {tt(EREIGNIS_START[x.start] || x.start)}{x.schon ? ` · ${tt("für dieses Objekt schon gestartet")}` : ""}
+                  {x.roh && x.roh.schritte ? ` · ${x.roh.schritte.map((s) => `${s.nr}. ${s.titel} (${s.faellig ? new Date(`${s.faellig}T00:00:00Z`).toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", timeZone: "UTC" }) : "—"})`).join(" → ")}` : ""}</li>
+              ))}
+            </ul>
           ) : null}
           {fehlt.length || hinweise.length ? <p className="zpl-leise" role="note" data-anker="zwilling.regler.vergleich.grund">{[...fehlt, ...hinweise].join(" · ")}</p> : null}
           {erg.length ? (

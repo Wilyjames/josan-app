@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-12-13T09:40:45.230Z",
+ "erzeugtAm": "2026-12-13T16:02:09.745Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -24,16 +24,16 @@
   ]
  },
  "summe": {
-  "liens": 6862,
+  "liens": 6884,
   "joursEcrits": 28,
   "joursAttendus": 21,
   "gestes": 8118,
   "gestesPorteurs": 6067,
-  "liensOuverts": 6862,
-  "liensFermes": 980,
-  "liensSansGeste": 0,
-  "portesSansGeste": 0,
-  "portesEcriture": 619,
+  "liensOuverts": 6865,
+  "liensFermes": 981,
+  "liensSansGeste": 19,
+  "portesSansGeste": 2,
+  "portesEcriture": 621,
   "chaines": 17,
   "portesCiteesInconnues": 55,
   "lectures": 14187,
@@ -7801,7 +7801,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -7910,7 +7911,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -7935,7 +7937,8 @@
       "lien:bestaetigungRepository.wocheBestaetigen>tabelle:papierkorb",
       "lien:bestaetigungRepository.wocheBestaetigen>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.wocheBestaetigen>tabelle:role_permissions",
-      "lien:bestaetigungRepository.wocheBestaetigen>tabelle:tankbelege"
+      "lien:bestaetigungRepository.wocheBestaetigen>tabelle:tankbelege",
+      "lien:bestaetigungRepository.wocheBestaetigen>tabelle:zuweisungen"
      ]
     },
     {
@@ -8289,7 +8292,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -8314,7 +8318,8 @@
       "lien:bestaetigungRepository.wocheBestaetigen>tabelle:papierkorb",
       "lien:bestaetigungRepository.wocheBestaetigen>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.wocheBestaetigen>tabelle:role_permissions",
-      "lien:bestaetigungRepository.wocheBestaetigen>tabelle:tankbelege"
+      "lien:bestaetigungRepository.wocheBestaetigen>tabelle:tankbelege",
+      "lien:bestaetigungRepository.wocheBestaetigen>tabelle:zuweisungen"
      ]
     },
     {
@@ -10780,7 +10785,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -10805,7 +10811,8 @@
       "lien:bestaetigungRepository.wocheBestaetigen>tabelle:papierkorb",
       "lien:bestaetigungRepository.wocheBestaetigen>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.wocheBestaetigen>tabelle:role_permissions",
-      "lien:bestaetigungRepository.wocheBestaetigen>tabelle:tankbelege"
+      "lien:bestaetigungRepository.wocheBestaetigen>tabelle:tankbelege",
+      "lien:bestaetigungRepository.wocheBestaetigen>tabelle:zuweisungen"
      ]
     },
     {
@@ -13840,7 +13847,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -13865,7 +13873,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -16358,7 +16367,8 @@
       "lien:bestaetigungRepository.wocheBestaetigen>tabelle:papierkorb",
       "lien:bestaetigungRepository.wocheBestaetigen>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.wocheBestaetigen>tabelle:role_permissions",
-      "lien:bestaetigungRepository.wocheBestaetigen>tabelle:tankbelege"
+      "lien:bestaetigungRepository.wocheBestaetigen>tabelle:tankbelege",
+      "lien:bestaetigungRepository.wocheBestaetigen>tabelle:zuweisungen"
      ]
     },
     {
@@ -16570,7 +16580,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -16597,7 +16608,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -16624,7 +16636,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -16651,7 +16664,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -16678,7 +16692,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -16705,7 +16720,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -16732,7 +16748,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -16759,7 +16776,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -16786,7 +16804,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -16813,7 +16832,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -16840,7 +16860,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -16867,7 +16888,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -16894,7 +16916,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -16921,7 +16944,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -16948,7 +16972,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -16975,7 +17000,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -18017,6 +18043,7 @@
     "bestaetigungRepository.antwort>tabelle:rechte_katalog",
     "bestaetigungRepository.antwort>tabelle:role_permissions",
     "bestaetigungRepository.antwort>tabelle:tankbelege",
+    "bestaetigungRepository.antwort>tabelle:zuweisungen",
     "bestaetigungRepository.wocheBestaetigen>kv:state:conf2",
     "bestaetigungRepository.wocheBestaetigen>kv:state:eventlog",
     "bestaetigungRepository.wocheBestaetigen>kv:state:notifv2",
@@ -18035,6 +18062,7 @@
     "bestaetigungRepository.wocheBestaetigen>tabelle:rechte_katalog",
     "bestaetigungRepository.wocheBestaetigen>tabelle:role_permissions",
     "bestaetigungRepository.wocheBestaetigen>tabelle:tankbelege",
+    "bestaetigungRepository.wocheBestaetigen>tabelle:zuweisungen",
     "bestaetigungRepository.zeileEntfernt>kv:state:conf2",
     "bestaetigungRepository.zeileEntfernt>kv:state:eventlog",
     "bestaetigungRepository.zeileEntfernt>kv:state:planungsfaelle",
@@ -20732,6 +20760,7 @@
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>lokal:v2:schalter_gemerkt",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>lokal:verlauf:offen",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:app_state",
+      "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:baustellen",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:event_log",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:konversationen",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:notifications",
@@ -22460,6 +22489,7 @@
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>lokal:v2:schalter_gemerkt",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>lokal:verlauf:offen",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:app_state",
+      "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:baustellen",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:event_log",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:konversationen",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:notifications",
@@ -22703,6 +22733,7 @@
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>lokal:v2:schalter_gemerkt",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>lokal:verlauf:offen",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:app_state",
+      "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:baustellen",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:event_log",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:konversationen",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:notifications",
@@ -22911,6 +22942,7 @@
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>lokal:v2:schalter_gemerkt",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>lokal:verlauf:offen",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:app_state",
+      "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:baustellen",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:event_log",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:konversationen",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:notifications",
@@ -27500,6 +27532,7 @@
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>lokal:v2:schalter_gemerkt",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>lokal:verlauf:offen",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:app_state",
+      "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:baustellen",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:event_log",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:konversationen",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:notifications",
@@ -28370,7 +28403,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -28397,7 +28431,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -28424,7 +28459,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -28451,7 +28487,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -28478,7 +28515,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -28505,7 +28543,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -28532,7 +28571,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -28559,7 +28599,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -28586,7 +28627,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -28613,7 +28655,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -28640,7 +28683,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -28667,7 +28711,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -28694,7 +28739,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -28721,7 +28767,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -29575,6 +29622,7 @@
     "baustelleCascade.verwaisteBaustellendatenBereinigen>lokal:v2:schalter_gemerkt",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>lokal:verlauf:offen",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:app_state",
+    "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:baustellen",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:event_log",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:konversationen",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:notifications",
@@ -29620,6 +29668,7 @@
     "bestaetigungRepository.antwort>tabelle:rechte_katalog",
     "bestaetigungRepository.antwort>tabelle:role_permissions",
     "bestaetigungRepository.antwort>tabelle:tankbelege",
+    "bestaetigungRepository.antwort>tabelle:zuweisungen",
     "bueroRepository.bearbeiten>kv:state:buero",
     "bueroRepository.bearbeiten>kv:state:eventlog",
     "bueroRepository.bearbeiten>kv:state:notifv2",
@@ -31084,7 +31133,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -43771,7 +43821,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -43798,7 +43849,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -43825,7 +43877,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -43852,7 +43905,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -43879,7 +43933,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -43906,7 +43961,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -43933,7 +43989,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -43960,7 +44017,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -43987,7 +44045,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -44014,7 +44073,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -44041,7 +44101,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -44068,7 +44129,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -44095,7 +44157,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -44122,7 +44185,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -44678,6 +44742,7 @@
     "bestaetigungRepository.antwort>tabelle:rechte_katalog",
     "bestaetigungRepository.antwort>tabelle:role_permissions",
     "bestaetigungRepository.antwort>tabelle:tankbelege",
+    "bestaetigungRepository.antwort>tabelle:zuweisungen",
     "bestaetigungRepository.bloeckeVerschieben>kv:state:conf2",
     "bestaetigungRepository.bloeckeVerschieben>kv:state:eventlog",
     "bestaetigungRepository.bloeckeVerschieben>kv:state:planungsfaelle",
@@ -47059,7 +47124,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -48674,7 +48740,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -48718,7 +48785,8 @@
       "lien:bestaetigungRepository.wocheBestaetigen>tabelle:papierkorb",
       "lien:bestaetigungRepository.wocheBestaetigen>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.wocheBestaetigen>tabelle:role_permissions",
-      "lien:bestaetigungRepository.wocheBestaetigen>tabelle:tankbelege"
+      "lien:bestaetigungRepository.wocheBestaetigen>tabelle:tankbelege",
+      "lien:bestaetigungRepository.wocheBestaetigen>tabelle:zuweisungen"
      ]
     },
     {
@@ -57312,7 +57380,8 @@
       "lien:bestaetigungRepository.wocheBestaetigen>tabelle:papierkorb",
       "lien:bestaetigungRepository.wocheBestaetigen>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.wocheBestaetigen>tabelle:role_permissions",
-      "lien:bestaetigungRepository.wocheBestaetigen>tabelle:tankbelege"
+      "lien:bestaetigungRepository.wocheBestaetigen>tabelle:tankbelege",
+      "lien:bestaetigungRepository.wocheBestaetigen>tabelle:zuweisungen"
      ]
     },
     {
@@ -57389,7 +57458,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -57426,7 +57496,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -57453,7 +57524,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -57480,7 +57552,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -57507,7 +57580,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -57534,7 +57608,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -57561,7 +57636,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -57588,7 +57664,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -57615,7 +57692,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -57642,7 +57720,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -57669,7 +57748,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -57696,7 +57776,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -57723,7 +57804,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -57750,7 +57832,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -57777,7 +57860,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -57804,7 +57888,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -58600,6 +58685,7 @@
     "bestaetigungRepository.antwort>tabelle:rechte_katalog",
     "bestaetigungRepository.antwort>tabelle:role_permissions",
     "bestaetigungRepository.antwort>tabelle:tankbelege",
+    "bestaetigungRepository.antwort>tabelle:zuweisungen",
     "bestaetigungRepository.bloeckeVerschieben>kv:state:conf2",
     "bestaetigungRepository.bloeckeVerschieben>kv:state:eventlog",
     "bestaetigungRepository.bloeckeVerschieben>kv:state:planungsfaelle",
@@ -58630,6 +58716,7 @@
     "bestaetigungRepository.wocheBestaetigen>tabelle:rechte_katalog",
     "bestaetigungRepository.wocheBestaetigen>tabelle:role_permissions",
     "bestaetigungRepository.wocheBestaetigen>tabelle:tankbelege",
+    "bestaetigungRepository.wocheBestaetigen>tabelle:zuweisungen",
     "bestaetigungRepository.zeileEntfernt>kv:state:conf2",
     "bestaetigungRepository.zeileEntfernt>kv:state:eventlog",
     "bestaetigungRepository.zeileEntfernt>kv:state:planungsfaelle",
@@ -71733,7 +71820,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -71899,7 +71987,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -71926,7 +72015,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -71953,7 +72043,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -71980,7 +72071,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -72007,7 +72099,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -72034,7 +72127,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -72061,7 +72155,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -72088,7 +72183,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -72115,7 +72211,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -72142,7 +72239,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -72169,7 +72267,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -72196,7 +72295,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -72223,7 +72323,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -73002,6 +73103,7 @@
     "bestaetigungRepository.antwort>tabelle:rechte_katalog",
     "bestaetigungRepository.antwort>tabelle:role_permissions",
     "bestaetigungRepository.antwort>tabelle:tankbelege",
+    "bestaetigungRepository.antwort>tabelle:zuweisungen",
     "bilanzRepository.wochenbildVormerken>kv:state:eventlog",
     "bilanzRepository.wochenbildVormerken>kv:state:smart-bilanz",
     "bilanzRepository.wochenbildVormerken>lokal:verlauf:offen",
@@ -75702,7 +75804,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -77676,7 +77779,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -77703,7 +77807,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -77730,7 +77835,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -77757,7 +77863,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -77784,7 +77891,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -77811,7 +77919,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -77838,7 +77947,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -77865,7 +77975,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -78429,6 +78540,7 @@
     "bestaetigungRepository.antwort>tabelle:rechte_katalog",
     "bestaetigungRepository.antwort>tabelle:role_permissions",
     "bestaetigungRepository.antwort>tabelle:tankbelege",
+    "bestaetigungRepository.antwort>tabelle:zuweisungen",
     "bueroRepository.bearbeiten>kv:state:buero",
     "bueroRepository.bearbeiten>kv:state:eventlog",
     "bueroRepository.bearbeiten>kv:state:notifv2",
@@ -81958,6 +82070,7 @@
       "lien:notationRepository.bewertungLoeschen>kv:state:notation",
       "lien:notationRepository.bewertungZuruecknehmen>kv:state:notation",
       "lien:notationRepository.ereignisEntscheiden>kv:state:notation",
+      "lien:notationRepository.faktVorschlagen>kv:state:notation",
       "lien:notationRepository.puenktlichkeitBuchen>kv:state:notation",
       "lien:notationRepository.puenktlichkeitStornieren>kv:state:notation",
       "lien:notationRepository.regelnSpeichern>kv:state:notation",
@@ -81986,6 +82099,7 @@
       "lien:notationRepository.bewertungLoeschen>kv:state:notation",
       "lien:notationRepository.bewertungZuruecknehmen>kv:state:notation",
       "lien:notationRepository.ereignisEntscheiden>kv:state:notation",
+      "lien:notationRepository.faktVorschlagen>kv:state:notation",
       "lien:notationRepository.puenktlichkeitBuchen>kv:state:notation",
       "lien:notationRepository.puenktlichkeitStornieren>kv:state:notation",
       "lien:notationRepository.regelnSpeichern>kv:state:notation",
@@ -84600,7 +84714,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -84627,7 +84742,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -84654,7 +84770,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -84681,7 +84798,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -84708,7 +84826,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -85126,6 +85245,7 @@
     "bestaetigungRepository.antwort>tabelle:rechte_katalog",
     "bestaetigungRepository.antwort>tabelle:role_permissions",
     "bestaetigungRepository.antwort>tabelle:tankbelege",
+    "bestaetigungRepository.antwort>tabelle:zuweisungen",
     "bueroRepository.monatPruefen>kv:state:buero",
     "bueroRepository.monatPruefen>kv:state:eventlog",
     "bueroRepository.monatPruefen>kv:state:notifv2",
@@ -86478,6 +86598,7 @@
     "notationRepository.bewertungZuruecknehmen>kv:state:notation",
     "notationRepository.ereignisEntscheiden>kv:state:notation",
     "notationRepository.ereignisEntscheiden>kv:state:notifv2",
+    "notationRepository.faktVorschlagen>kv:state:notation",
     "notationRepository.puenktlichkeitBuchen>kv:state:notation",
     "notationRepository.puenktlichkeitBuchen>kv:state:notifv2",
     "notationRepository.puenktlichkeitStornieren>kv:state:notation",
@@ -86981,7 +87102,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -95894,7 +96016,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -95919,7 +96042,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -95944,7 +96068,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -95969,7 +96094,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -95994,7 +96120,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -96019,7 +96146,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -96044,7 +96172,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -96069,7 +96198,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -96094,7 +96224,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -96119,7 +96250,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -96144,7 +96276,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -96169,7 +96302,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -96194,7 +96328,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -96219,7 +96354,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -96528,6 +96664,7 @@
     "bestaetigungRepository.antwort>tabelle:rechte_katalog",
     "bestaetigungRepository.antwort>tabelle:role_permissions",
     "bestaetigungRepository.antwort>tabelle:tankbelege",
+    "bestaetigungRepository.antwort>tabelle:zuweisungen",
     "bueroRepository.bearbeiten>kv:state:buero",
     "bueroRepository.bearbeiten>kv:state:eventlog",
     "bueroRepository.bearbeiten>kv:state:notifv2",
@@ -104594,6 +104731,7 @@
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>lokal:v2:schalter_gemerkt",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>lokal:verlauf:offen",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:app_state",
+      "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:baustellen",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:event_log",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:konversationen",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:notifications",
@@ -105683,7 +105821,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -105708,7 +105847,8 @@
       "lien:bestaetigungRepository.wocheBestaetigen>tabelle:papierkorb",
       "lien:bestaetigungRepository.wocheBestaetigen>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.wocheBestaetigen>tabelle:role_permissions",
-      "lien:bestaetigungRepository.wocheBestaetigen>tabelle:tankbelege"
+      "lien:bestaetigungRepository.wocheBestaetigen>tabelle:tankbelege",
+      "lien:bestaetigungRepository.wocheBestaetigen>tabelle:zuweisungen"
      ]
     },
     {
@@ -109086,7 +109226,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -109111,7 +109252,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -109136,7 +109278,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -109161,7 +109304,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -109186,7 +109330,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -109211,7 +109356,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -109711,6 +109857,7 @@
     "baustelleCascade.verwaisteBaustellendatenBereinigen>lokal:v2:schalter_gemerkt",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>lokal:verlauf:offen",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:app_state",
+    "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:baustellen",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:event_log",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:konversationen",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:notifications",
@@ -109787,6 +109934,7 @@
     "bestaetigungRepository.antwort>tabelle:rechte_katalog",
     "bestaetigungRepository.antwort>tabelle:role_permissions",
     "bestaetigungRepository.antwort>tabelle:tankbelege",
+    "bestaetigungRepository.antwort>tabelle:zuweisungen",
     "bestaetigungRepository.bloeckeVerschieben>kv:state:conf2",
     "bestaetigungRepository.bloeckeVerschieben>kv:state:eventlog",
     "bestaetigungRepository.bloeckeVerschieben>kv:state:planungsfaelle",
@@ -109817,6 +109965,7 @@
     "bestaetigungRepository.wocheBestaetigen>tabelle:rechte_katalog",
     "bestaetigungRepository.wocheBestaetigen>tabelle:role_permissions",
     "bestaetigungRepository.wocheBestaetigen>tabelle:tankbelege",
+    "bestaetigungRepository.wocheBestaetigen>tabelle:zuweisungen",
     "bestaetigungRepository.zeileEntfernt>kv:state:conf2",
     "bestaetigungRepository.zeileEntfernt>kv:state:eventlog",
     "bestaetigungRepository.zeileEntfernt>kv:state:planungsfaelle",
@@ -116424,7 +116573,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -116449,7 +116599,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -116474,7 +116625,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -116499,7 +116651,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -116524,7 +116677,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -116549,7 +116703,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -116574,7 +116729,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -116599,7 +116755,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -116624,7 +116781,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -116649,7 +116807,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -116674,7 +116833,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -116699,7 +116859,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -116724,7 +116885,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -116749,7 +116911,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -116774,7 +116937,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -116876,6 +117040,7 @@
     "bestaetigungRepository.antwort>tabelle:rechte_katalog",
     "bestaetigungRepository.antwort>tabelle:role_permissions",
     "bestaetigungRepository.antwort>tabelle:tankbelege",
+    "bestaetigungRepository.antwort>tabelle:zuweisungen",
     "bueroRepository.bearbeiten>kv:state:buero",
     "bueroRepository.bearbeiten>kv:state:eventlog",
     "bueroRepository.bearbeiten>kv:state:notifv2",
@@ -117482,7 +117647,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -120837,7 +121003,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -120862,7 +121029,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -120887,7 +121055,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -120912,7 +121081,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -120937,7 +121107,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -120962,7 +121133,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -120987,7 +121159,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -121012,7 +121185,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -121037,7 +121211,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -121062,7 +121237,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -121087,7 +121263,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -121112,7 +121289,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -121137,7 +121315,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -121162,7 +121341,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -121187,7 +121367,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -121416,6 +121597,7 @@
     "bestaetigungRepository.antwort>tabelle:rechte_katalog",
     "bestaetigungRepository.antwort>tabelle:role_permissions",
     "bestaetigungRepository.antwort>tabelle:tankbelege",
+    "bestaetigungRepository.antwort>tabelle:zuweisungen",
     "bueroRepository.bearbeiten>kv:state:buero",
     "bueroRepository.bearbeiten>kv:state:eventlog",
     "bueroRepository.bearbeiten>kv:state:notifv2",
@@ -122310,7 +122492,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -125569,7 +125752,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -125594,7 +125778,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -125898,6 +126083,7 @@
     "bestaetigungRepository.antwort>tabelle:rechte_katalog",
     "bestaetigungRepository.antwort>tabelle:role_permissions",
     "bestaetigungRepository.antwort>tabelle:tankbelege",
+    "bestaetigungRepository.antwort>tabelle:zuweisungen",
     "bueroRepository.bearbeiten>kv:state:buero",
     "bueroRepository.bearbeiten>kv:state:eventlog",
     "bueroRepository.bearbeiten>kv:state:notifv2",
@@ -129819,7 +130005,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -129844,7 +130031,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -129869,7 +130057,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -129894,7 +130083,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -129919,7 +130109,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -129944,7 +130135,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -129969,7 +130161,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -129994,7 +130187,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -130019,7 +130213,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -130044,7 +130239,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -130069,7 +130265,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -130463,6 +130660,7 @@
     "bestaetigungRepository.antwort>tabelle:rechte_katalog",
     "bestaetigungRepository.antwort>tabelle:role_permissions",
     "bestaetigungRepository.antwort>tabelle:tankbelege",
+    "bestaetigungRepository.antwort>tabelle:zuweisungen",
     "bueroRepository.eintragen>kv:state:buero",
     "bueroRepository.eintragen>kv:state:eventlog",
     "bueroRepository.eintragen>lokal:v2:boot_auto_neu_laden",
@@ -133861,7 +134059,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -133886,7 +134085,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -133911,7 +134111,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -133936,7 +134137,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -133961,7 +134163,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -133986,7 +134189,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -134011,7 +134215,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -134036,7 +134241,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -134061,7 +134267,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -134086,7 +134293,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -134111,7 +134319,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -134136,7 +134345,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -134161,7 +134371,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -134186,7 +134397,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     }
    ],
@@ -134293,6 +134505,7 @@
     "bestaetigungRepository.antwort>tabelle:rechte_katalog",
     "bestaetigungRepository.antwort>tabelle:role_permissions",
     "bestaetigungRepository.antwort>tabelle:tankbelege",
+    "bestaetigungRepository.antwort>tabelle:zuweisungen",
     "bueroRepository.bearbeiten>kv:state:buero",
     "bueroRepository.bearbeiten>kv:state:eventlog",
     "bueroRepository.bearbeiten>kv:state:notifv2",
@@ -135075,7 +135288,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -135949,6 +136163,7 @@
     "bestaetigungRepository.antwort>tabelle:rechte_katalog",
     "bestaetigungRepository.antwort>tabelle:role_permissions",
     "bestaetigungRepository.antwort>tabelle:tankbelege",
+    "bestaetigungRepository.antwort>tabelle:zuweisungen",
     "bestaetigungRepository.zeileEntfernt>kv:state:conf2",
     "bestaetigungRepository.zeileEntfernt>kv:state:eventlog",
     "bestaetigungRepository.zeileEntfernt>kv:state:planungsfaelle",
@@ -136701,7 +136916,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -137729,6 +137945,7 @@
     "bestaetigungRepository.antwort>tabelle:rechte_katalog",
     "bestaetigungRepository.antwort>tabelle:role_permissions",
     "bestaetigungRepository.antwort>tabelle:tankbelege",
+    "bestaetigungRepository.antwort>tabelle:zuweisungen",
     "bueroRepository.bearbeiten>kv:state:buero",
     "bueroRepository.bearbeiten>kv:state:eventlog",
     "bueroRepository.bearbeiten>kv:state:notifv2",
@@ -139814,7 +140031,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -139839,7 +140057,8 @@
       "lien:bestaetigungRepository.wocheBestaetigen>tabelle:papierkorb",
       "lien:bestaetigungRepository.wocheBestaetigen>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.wocheBestaetigen>tabelle:role_permissions",
-      "lien:bestaetigungRepository.wocheBestaetigen>tabelle:tankbelege"
+      "lien:bestaetigungRepository.wocheBestaetigen>tabelle:tankbelege",
+      "lien:bestaetigungRepository.wocheBestaetigen>tabelle:zuweisungen"
      ]
     },
     {
@@ -139864,7 +140083,8 @@
       "lien:bestaetigungRepository.wocheBestaetigen>tabelle:papierkorb",
       "lien:bestaetigungRepository.wocheBestaetigen>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.wocheBestaetigen>tabelle:role_permissions",
-      "lien:bestaetigungRepository.wocheBestaetigen>tabelle:tankbelege"
+      "lien:bestaetigungRepository.wocheBestaetigen>tabelle:tankbelege",
+      "lien:bestaetigungRepository.wocheBestaetigen>tabelle:zuweisungen"
      ]
     },
     {
@@ -139889,7 +140109,8 @@
       "lien:bestaetigungRepository.wocheBestaetigen>tabelle:papierkorb",
       "lien:bestaetigungRepository.wocheBestaetigen>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.wocheBestaetigen>tabelle:role_permissions",
-      "lien:bestaetigungRepository.wocheBestaetigen>tabelle:tankbelege"
+      "lien:bestaetigungRepository.wocheBestaetigen>tabelle:tankbelege",
+      "lien:bestaetigungRepository.wocheBestaetigen>tabelle:zuweisungen"
      ]
     },
     {
@@ -139914,7 +140135,8 @@
       "lien:bestaetigungRepository.wocheBestaetigen>tabelle:papierkorb",
       "lien:bestaetigungRepository.wocheBestaetigen>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.wocheBestaetigen>tabelle:role_permissions",
-      "lien:bestaetigungRepository.wocheBestaetigen>tabelle:tankbelege"
+      "lien:bestaetigungRepository.wocheBestaetigen>tabelle:tankbelege",
+      "lien:bestaetigungRepository.wocheBestaetigen>tabelle:zuweisungen"
      ]
     },
     {
@@ -139983,6 +140205,7 @@
     "bestaetigungRepository.antwort>tabelle:rechte_katalog",
     "bestaetigungRepository.antwort>tabelle:role_permissions",
     "bestaetigungRepository.antwort>tabelle:tankbelege",
+    "bestaetigungRepository.antwort>tabelle:zuweisungen",
     "bestaetigungRepository.wocheBestaetigen>kv:state:conf2",
     "bestaetigungRepository.wocheBestaetigen>kv:state:eventlog",
     "bestaetigungRepository.wocheBestaetigen>kv:state:notifv2",
@@ -140001,6 +140224,7 @@
     "bestaetigungRepository.wocheBestaetigen>tabelle:rechte_katalog",
     "bestaetigungRepository.wocheBestaetigen>tabelle:role_permissions",
     "bestaetigungRepository.wocheBestaetigen>tabelle:tankbelege",
+    "bestaetigungRepository.wocheBestaetigen>tabelle:zuweisungen",
     "chatRepository.alsGelesen>kv:chat:konv:*",
     "chatRepository.alsGelesen>kv:state:notifv2",
     "chatRepository.alsGelesen>lokal:josan.glocke.rueckzug",
@@ -141566,7 +141790,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -142573,6 +142798,7 @@
     "bestaetigungRepository.antwort>tabelle:rechte_katalog",
     "bestaetigungRepository.antwort>tabelle:role_permissions",
     "bestaetigungRepository.antwort>tabelle:tankbelege",
+    "bestaetigungRepository.antwort>tabelle:zuweisungen",
     "chatRepository.senden>kv:chat:konv:*",
     "chatRepository.senden>kv:state:eventlog",
     "chatRepository.senden>kv:state:notifv2",
@@ -143086,7 +143312,8 @@
       "lien:bestaetigungRepository.antwort>tabelle:papierkorb",
       "lien:bestaetigungRepository.antwort>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.antwort>tabelle:role_permissions",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
+      "lien:bestaetigungRepository.antwort>tabelle:tankbelege",
+      "lien:bestaetigungRepository.antwort>tabelle:zuweisungen"
      ]
     },
     {
@@ -143185,7 +143412,8 @@
       "lien:bestaetigungRepository.wocheBestaetigen>tabelle:papierkorb",
       "lien:bestaetigungRepository.wocheBestaetigen>tabelle:rechte_katalog",
       "lien:bestaetigungRepository.wocheBestaetigen>tabelle:role_permissions",
-      "lien:bestaetigungRepository.wocheBestaetigen>tabelle:tankbelege"
+      "lien:bestaetigungRepository.wocheBestaetigen>tabelle:tankbelege",
+      "lien:bestaetigungRepository.wocheBestaetigen>tabelle:zuweisungen"
      ]
     },
     {
@@ -144043,6 +144271,7 @@
     "bestaetigungRepository.antwort>tabelle:rechte_katalog",
     "bestaetigungRepository.antwort>tabelle:role_permissions",
     "bestaetigungRepository.antwort>tabelle:tankbelege",
+    "bestaetigungRepository.antwort>tabelle:zuweisungen",
     "bestaetigungRepository.wocheBestaetigen>kv:state:conf2",
     "bestaetigungRepository.wocheBestaetigen>kv:state:eventlog",
     "bestaetigungRepository.wocheBestaetigen>kv:state:notifv2",
@@ -144061,6 +144290,7 @@
     "bestaetigungRepository.wocheBestaetigen>tabelle:rechte_katalog",
     "bestaetigungRepository.wocheBestaetigen>tabelle:role_permissions",
     "bestaetigungRepository.wocheBestaetigen>tabelle:tankbelege",
+    "bestaetigungRepository.wocheBestaetigen>tabelle:zuweisungen",
     "bueroRepository.eintragen>kv:state:buero",
     "bueroRepository.eintragen>kv:state:eventlog",
     "bueroRepository.eintragen>lokal:v2:boot_auto_neu_laden",
@@ -144802,6 +145032,7 @@
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>lokal:v2:schalter_gemerkt",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>lokal:verlauf:offen",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:app_state",
+      "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:baustellen",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:event_log",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:konversationen",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:notifications",
@@ -145132,6 +145363,7 @@
     "baustelleCascade.verwaisteBaustellendatenBereinigen>lokal:v2:schalter_gemerkt",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>lokal:verlauf:offen",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:app_state",
+    "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:baustellen",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:event_log",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:konversationen",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:notifications",
@@ -145325,6 +145557,7 @@
     "bestaetigungRepository.antwort>tabelle:rechte_katalog",
     "bestaetigungRepository.antwort>tabelle:role_permissions",
     "bestaetigungRepository.antwort>tabelle:tankbelege",
+    "bestaetigungRepository.antwort>tabelle:zuweisungen",
     "dokumentAblage.korrigieren>kv:state:dokumente",
     "dokumentAblage.korrigieren>kv:state:eventlog",
     "dokumentAblage.korrigieren>lokal:verlauf:offen",
@@ -146679,7 +146912,65 @@
    ]
   }
  },
- "sansGeste": [],
+ "sansGeste": [
+  {
+   "porte": "notationRepository.faktVorschlagen",
+   "modul": "notation",
+   "datei": "src/modules/notation/repository.js",
+   "zeile": 1151,
+   "profile": [],
+   "ecrans": [
+    {
+     "datei": "src/modules/zwillingRegler/q2/NotationFakten.jsx",
+     "zeile": 43,
+     "ecran": "NotationFakten",
+     "ansichten": [],
+     "ancres": [
+      "notation.fakten"
+     ]
+    }
+   ],
+   "liens": [
+    "notationRepository.faktVorschlagen>kv:state:eventlog",
+    "notationRepository.faktVorschlagen>kv:state:notation",
+    "notationRepository.faktVorschlagen>lokal:verlauf:offen",
+    "notationRepository.faktVorschlagen>tabelle:app_state",
+    "notationRepository.faktVorschlagen>tabelle:event_log",
+    "notationRepository.faktVorschlagen>tabelle:kv_dateien_stand",
+    "notationRepository.faktVorschlagen>tabelle:notifications",
+    "notationRepository.faktVorschlagen>tabelle:papierkorb",
+    "notationRepository.faktVorschlagen>tabelle:rechte_katalog",
+    "notationRepository.faktVorschlagen>tabelle:role_permissions"
+   ]
+  },
+  {
+   "porte": "vorhersageRepository.festhalten",
+   "modul": "zwillingRegler",
+   "datei": "src/modules/zwillingRegler/verhalten/vorhersageRepository.js",
+   "zeile": 36,
+   "profile": [],
+   "ecrans": [
+    {
+     "datei": "src/modules/zwillingRegler/verhalten/DiagnoseZwilling.jsx",
+     "zeile": 34,
+     "ecran": "VORHERSAGE_TUEREN",
+     "ansichten": [],
+     "ancres": []
+    }
+   ],
+   "liens": [
+    "vorhersageRepository.festhalten>kv:state:eventlog",
+    "vorhersageRepository.festhalten>lokal:verlauf:offen",
+    "vorhersageRepository.festhalten>tabelle:app_state",
+    "vorhersageRepository.festhalten>tabelle:event_log",
+    "vorhersageRepository.festhalten>tabelle:kv_dateien_stand",
+    "vorhersageRepository.festhalten>tabelle:notifications",
+    "vorhersageRepository.festhalten>tabelle:papierkorb",
+    "vorhersageRepository.festhalten>tabelle:rechte_katalog",
+    "vorhersageRepository.festhalten>tabelle:role_permissions"
+   ]
+  }
+ ],
  "portesCiteesInconnues": {
   "admin-accounts.invite": {
    "gestes": [
@@ -147232,6 +147523,7 @@
     "notationRepository.bewertungLoeschen>kv:state:notation",
     "notationRepository.bewertungZuruecknehmen>kv:state:notation",
     "notationRepository.ereignisEntscheiden>kv:state:notation",
+    "notationRepository.faktVorschlagen>kv:state:notation",
     "notationRepository.puenktlichkeitBuchen>kv:state:notation",
     "notationRepository.puenktlichkeitStornieren>kv:state:notation",
     "notationRepository.regelnSpeichern>kv:state:notation",
@@ -149817,6 +150109,13 @@
     "notationRepository.ereignisEntscheiden>tabelle:papierkorb",
     "notationRepository.ereignisEntscheiden>tabelle:rechte_katalog",
     "notationRepository.ereignisEntscheiden>tabelle:role_permissions",
+    "notationRepository.faktVorschlagen>tabelle:app_state",
+    "notationRepository.faktVorschlagen>tabelle:event_log",
+    "notationRepository.faktVorschlagen>tabelle:kv_dateien_stand",
+    "notationRepository.faktVorschlagen>tabelle:notifications",
+    "notationRepository.faktVorschlagen>tabelle:papierkorb",
+    "notationRepository.faktVorschlagen>tabelle:rechte_katalog",
+    "notationRepository.faktVorschlagen>tabelle:role_permissions",
     "notationRepository.puenktlichkeitBuchen>tabelle:app_state",
     "notationRepository.puenktlichkeitBuchen>tabelle:event_log",
     "notationRepository.puenktlichkeitBuchen>tabelle:kv_dateien_stand",
@@ -150954,6 +151253,13 @@
     "verwaltungRepository.urlaubVorlageSetzen>tabelle:papierkorb",
     "verwaltungRepository.urlaubVorlageSetzen>tabelle:rechte_katalog",
     "verwaltungRepository.urlaubVorlageSetzen>tabelle:role_permissions",
+    "vorhersageRepository.festhalten>tabelle:app_state",
+    "vorhersageRepository.festhalten>tabelle:event_log",
+    "vorhersageRepository.festhalten>tabelle:kv_dateien_stand",
+    "vorhersageRepository.festhalten>tabelle:notifications",
+    "vorhersageRepository.festhalten>tabelle:papierkorb",
+    "vorhersageRepository.festhalten>tabelle:rechte_katalog",
+    "vorhersageRepository.festhalten>tabelle:role_permissions",
     "wirtschaftRegelnRepository.setzen>tabelle:app_state",
     "wirtschaftRegelnRepository.setzen>tabelle:event_log",
     "wirtschaftRegelnRepository.setzen>tabelle:kv_dateien_stand",
@@ -151311,28 +151617,14 @@
    "acteSigne": {
     "schreiber": "App.setStammdaten"
    },
-   "resoluParSonEcrivainSigne": "App.setStammdaten",
-   "definiEn": [
-    "src/legacy/App.jsx:2433"
+   "ecritHorsPorte": [
+    "lokal:zwilling:netz_reiter",
+    "lokal:zwilling:projekt_vorlage"
    ],
-   "parCeQuElleAppelle": [
-    "MITARBEITER_COLLATOR.compare",
-    "istRechtRefus",
-    "letzteSchreibfolge",
-    "mitarbeiterAlphabetisch",
-    "normSd",
-    "ohneNamen",
-    "schreibFehlerText",
-    "stammdatenFolge.plane",
-    "stammdatenLesen",
-    "stammdatenSchreiben"
+   "orte": [
+    "src/modules/zwillingRegler/q6/weitere.js:41"
    ],
-   "liensParCeQuElleAppelle": [
-    "funktionenRepository.funktionenBestaetigen>kv:app:stammdaten",
-    "funktionenRepository.funktionenZuruecknehmen>kv:app:stammdaten",
-    "lohnRepository.vmaRegelSetzen>kv:state:lohnsaetze"
-   ],
-   "motif": "le nom cité est un nom d'acte signé par la coordination, qu'aucun symbole du code ne porte : il est résolu par l'écrivain que le registre signé lui donne (App.setStammdaten), et les liens nommés sont ceux de ce que cet écrivain touche"
+   "motif": "le nom cité n'est pas une porte du Gate Sweep : il écrit hors de toute porte, et aucune porte n'écrit ce fait, donc aucun lien n'existe et aucun des onze contrôles ne couvre ce geste"
   },
   "kunde.stammdatenSpeichern": {
    "gestes": [
@@ -154029,6 +154321,13 @@
     "notationRepository.ereignisEntscheiden>tabelle:papierkorb",
     "notationRepository.ereignisEntscheiden>tabelle:rechte_katalog",
     "notationRepository.ereignisEntscheiden>tabelle:role_permissions",
+    "notationRepository.faktVorschlagen>tabelle:app_state",
+    "notationRepository.faktVorschlagen>tabelle:event_log",
+    "notationRepository.faktVorschlagen>tabelle:kv_dateien_stand",
+    "notationRepository.faktVorschlagen>tabelle:notifications",
+    "notationRepository.faktVorschlagen>tabelle:papierkorb",
+    "notationRepository.faktVorschlagen>tabelle:rechte_katalog",
+    "notationRepository.faktVorschlagen>tabelle:role_permissions",
     "notationRepository.puenktlichkeitBuchen>tabelle:app_state",
     "notationRepository.puenktlichkeitBuchen>tabelle:event_log",
     "notationRepository.puenktlichkeitBuchen>tabelle:kv_dateien_stand",
@@ -155165,6 +155464,13 @@
     "verwaltungRepository.urlaubVorlageSetzen>tabelle:papierkorb",
     "verwaltungRepository.urlaubVorlageSetzen>tabelle:rechte_katalog",
     "verwaltungRepository.urlaubVorlageSetzen>tabelle:role_permissions",
+    "vorhersageRepository.festhalten>tabelle:app_state",
+    "vorhersageRepository.festhalten>tabelle:event_log",
+    "vorhersageRepository.festhalten>tabelle:kv_dateien_stand",
+    "vorhersageRepository.festhalten>tabelle:notifications",
+    "vorhersageRepository.festhalten>tabelle:papierkorb",
+    "vorhersageRepository.festhalten>tabelle:rechte_katalog",
+    "vorhersageRepository.festhalten>tabelle:role_permissions",
     "wirtschaftRegelnRepository.setzen>tabelle:app_state",
     "wirtschaftRegelnRepository.setzen>tabelle:event_log",
     "wirtschaftRegelnRepository.setzen>tabelle:kv_dateien_stand",
@@ -157787,6 +158093,13 @@
     "notationRepository.ereignisEntscheiden>tabelle:papierkorb",
     "notationRepository.ereignisEntscheiden>tabelle:rechte_katalog",
     "notationRepository.ereignisEntscheiden>tabelle:role_permissions",
+    "notationRepository.faktVorschlagen>tabelle:app_state",
+    "notationRepository.faktVorschlagen>tabelle:event_log",
+    "notationRepository.faktVorschlagen>tabelle:kv_dateien_stand",
+    "notationRepository.faktVorschlagen>tabelle:notifications",
+    "notationRepository.faktVorschlagen>tabelle:papierkorb",
+    "notationRepository.faktVorschlagen>tabelle:rechte_katalog",
+    "notationRepository.faktVorschlagen>tabelle:role_permissions",
     "notationRepository.puenktlichkeitBuchen>tabelle:app_state",
     "notationRepository.puenktlichkeitBuchen>tabelle:event_log",
     "notationRepository.puenktlichkeitBuchen>tabelle:kv_dateien_stand",
@@ -158923,6 +159236,13 @@
     "verwaltungRepository.urlaubVorlageSetzen>tabelle:papierkorb",
     "verwaltungRepository.urlaubVorlageSetzen>tabelle:rechte_katalog",
     "verwaltungRepository.urlaubVorlageSetzen>tabelle:role_permissions",
+    "vorhersageRepository.festhalten>tabelle:app_state",
+    "vorhersageRepository.festhalten>tabelle:event_log",
+    "vorhersageRepository.festhalten>tabelle:kv_dateien_stand",
+    "vorhersageRepository.festhalten>tabelle:notifications",
+    "vorhersageRepository.festhalten>tabelle:papierkorb",
+    "vorhersageRepository.festhalten>tabelle:rechte_katalog",
+    "vorhersageRepository.festhalten>tabelle:role_permissions",
     "wirtschaftRegelnRepository.setzen>tabelle:app_state",
     "wirtschaftRegelnRepository.setzen>tabelle:event_log",
     "wirtschaftRegelnRepository.setzen>tabelle:kv_dateien_stand",
@@ -159424,6 +159744,7 @@
     "notationRepository.bewertungLoeschen>tabelle:notifications",
     "notationRepository.bewertungZuruecknehmen>tabelle:notifications",
     "notationRepository.ereignisEntscheiden>tabelle:notifications",
+    "notationRepository.faktVorschlagen>tabelle:notifications",
     "notationRepository.puenktlichkeitBuchen>tabelle:notifications",
     "notationRepository.puenktlichkeitStornieren>tabelle:notifications",
     "notationRepository.regelnSpeichern>tabelle:notifications",
@@ -159576,6 +159897,7 @@
     "verwaltungRepository.urlaubVerbuchen>tabelle:notifications",
     "verwaltungRepository.urlaubVorlageEntfernen>tabelle:notifications",
     "verwaltungRepository.urlaubVorlageSetzen>tabelle:notifications",
+    "vorhersageRepository.festhalten>tabelle:notifications",
     "wirtschaftRegelnRepository.setzen>tabelle:notifications",
     "wirtschaftRegelnRepository.zuruecksetzen>tabelle:notifications",
     "woerterbuchRepository.ablehnen>tabelle:notifications",
@@ -159996,6 +160318,7 @@
     "notationRepository.bewertungLoeschen>tabelle:notifications",
     "notationRepository.bewertungZuruecknehmen>tabelle:notifications",
     "notationRepository.ereignisEntscheiden>tabelle:notifications",
+    "notationRepository.faktVorschlagen>tabelle:notifications",
     "notationRepository.puenktlichkeitBuchen>tabelle:notifications",
     "notationRepository.puenktlichkeitStornieren>tabelle:notifications",
     "notationRepository.regelnSpeichern>tabelle:notifications",
@@ -160148,6 +160471,7 @@
     "verwaltungRepository.urlaubVerbuchen>tabelle:notifications",
     "verwaltungRepository.urlaubVorlageEntfernen>tabelle:notifications",
     "verwaltungRepository.urlaubVorlageSetzen>tabelle:notifications",
+    "vorhersageRepository.festhalten>tabelle:notifications",
     "wirtschaftRegelnRepository.setzen>tabelle:notifications",
     "wirtschaftRegelnRepository.zuruecksetzen>tabelle:notifications",
     "woerterbuchRepository.ablehnen>tabelle:notifications",
@@ -160450,14 +160774,16 @@
     "src/modules/verwaltung/mitarbeiterAnlegen.js:58"
    ],
    "parCeQuElleAppelle": [
+    "ereignisEinmal",
+    "ficheEreignis",
     "frei",
     "logEreignis",
+    "n3Emittieren",
     "neueMitarbeiterFiche",
     "sperre.halten",
     "sperre.laeuft",
     "spur",
-    "standardFunktion",
-    "uid"
+    "standardFunktion"
    ],
    "motif": "le nom cité est résolu dans le code, mais ce qu'il touche n'ouvre aucun lien entre modules"
   },
@@ -162937,6 +163263,13 @@
     "notationRepository.ereignisEntscheiden>tabelle:papierkorb",
     "notationRepository.ereignisEntscheiden>tabelle:rechte_katalog",
     "notationRepository.ereignisEntscheiden>tabelle:role_permissions",
+    "notationRepository.faktVorschlagen>tabelle:app_state",
+    "notationRepository.faktVorschlagen>tabelle:event_log",
+    "notationRepository.faktVorschlagen>tabelle:kv_dateien_stand",
+    "notationRepository.faktVorschlagen>tabelle:notifications",
+    "notationRepository.faktVorschlagen>tabelle:papierkorb",
+    "notationRepository.faktVorschlagen>tabelle:rechte_katalog",
+    "notationRepository.faktVorschlagen>tabelle:role_permissions",
     "notationRepository.puenktlichkeitBuchen>tabelle:app_state",
     "notationRepository.puenktlichkeitBuchen>tabelle:event_log",
     "notationRepository.puenktlichkeitBuchen>tabelle:kv_dateien_stand",
@@ -164076,6 +164409,13 @@
     "verwaltungRepository.urlaubVorlageSetzen>tabelle:papierkorb",
     "verwaltungRepository.urlaubVorlageSetzen>tabelle:rechte_katalog",
     "verwaltungRepository.urlaubVorlageSetzen>tabelle:role_permissions",
+    "vorhersageRepository.festhalten>tabelle:app_state",
+    "vorhersageRepository.festhalten>tabelle:event_log",
+    "vorhersageRepository.festhalten>tabelle:kv_dateien_stand",
+    "vorhersageRepository.festhalten>tabelle:notifications",
+    "vorhersageRepository.festhalten>tabelle:papierkorb",
+    "vorhersageRepository.festhalten>tabelle:rechte_katalog",
+    "vorhersageRepository.festhalten>tabelle:role_permissions",
     "wirtschaftRegelnRepository.setzen>tabelle:app_state",
     "wirtschaftRegelnRepository.setzen>tabelle:event_log",
     "wirtschaftRegelnRepository.setzen>tabelle:kv_dateien_stand",
@@ -164327,17 +164667,14 @@
    "acteSigne": {
     "schreiber": "App.setVerf"
    },
-   "resoluParSonEcrivainSigne": "App.setVerf",
    "ecritHorsPorte": [
-    "kv:state:verf"
+    "lokal:zwilling:netz_reiter",
+    "lokal:zwilling:projekt_vorlage"
    ],
    "orte": [
-    "src/legacy/App.jsx:2061"
+    "src/modules/zwillingRegler/q6/weitere.js:41"
    ],
-   "liensDuMemeFait": [
-    "backup.dashboardsZuruecksetzen>kv:state:verf"
-   ],
-   "motif": "le nom cité est un nom d'acte signé par la coordination, qu'aucun symbole du code ne porte : il est résolu par l'écrivain que le registre signé lui donne (App.setVerf), et les liens nommés sont ceux de ce que cet écrivain touche"
+   "motif": "le nom cité n'est pas une porte du Gate Sweep : il écrit hors de toute porte, et aucune porte n'écrit ce fait, donc aucun lien n'existe et aucun des onze contrôles ne couvre ce geste"
   }
  },
  "ancresIntrouvables": {

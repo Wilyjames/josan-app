@@ -3,8 +3,8 @@
  "basis": "3ae450df14",
  "zustaende": {
   "geladen": {
-   "md5": "475b56b9af91ba4803f1c88157de1dc4",
-   "laenge": 30523,
+   "md5": "88e729f4bdb2a4afd065be3431155004",
+   "laenge": 30600,
    "rufe": [
     "netz_echt_status",
     "netz_leitung_lesen",
@@ -15,8 +15,8 @@
    ]
   },
   "entwurf": {
-   "md5": "bc2a3ec8786baa937e58cc0a58823961",
-   "laenge": 33163,
+   "md5": "b8376f711a15e42035dc30f3783ad61e",
+   "laenge": 33240,
    "rufe": [
     "netz_echt_status",
     "netz_leitung_lesen",
@@ -29,8 +29,8 @@
    ]
   },
   "simuliert": {
-   "md5": "7345af7db5b79ea394fce7fc96f6c9a9",
-   "laenge": 35893,
+   "md5": "1f92b086bb66257c646a9327fd7f1460",
+   "laenge": 35970,
    "rufe": [
     "netz_echt_status",
     "netz_leitung_lesen",
@@ -43,8 +43,8 @@
    ]
   },
   "verworfen": {
-   "md5": "533c8ee0bbdde612c19f8c5e16cd0fab",
-   "laenge": 33121,
+   "md5": "7738904fee3594b4699655eb74255a51",
+   "laenge": 33198,
    "rufe": [
     "netz_echt_status",
     "netz_leitung_lesen",
@@ -58,5 +58,14 @@
   },
   "schreiben": 0,
   "fehler": []
+ },
+ "nachtrag_1213": {
+  "grund": "Nachtrag rouge-t4 13.12 (accord Z1) : md5 et laenge repris pour les rendus du Netz-Cockpit ; la seule difference avec la base, verifiee sur le DOM de <main> contre la prod 26c651ae57, est le lot Q9 2c14212052 (textes visibles, sans cle) : 11 x font-size 1.5rem -> var(--fs-3xl), soit +77 caracteres par etat. Appels (rufe), ecritures et erreurs inchanges.",
+  "szenen": [
+   "geladen",
+   "entwurf",
+   "simuliert",
+   "verworfen"
+  ]
  }
 }

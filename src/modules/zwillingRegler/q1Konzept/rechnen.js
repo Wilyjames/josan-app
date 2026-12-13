@@ -68,3 +68,27 @@ export function q1Rechnen(daten, faelle = [], v = null, heute = "") {
     bilanz: bilanzSchluss(aktiveProjekte(daten && daten.projekte), heute, { projektSoll, bilanzStunden, zeitraum }),
   };
 }
+
+// ------------------------------------------------------------
+//  Q1 #68 · AVANT D'ENREGISTRER, L'EFFET : une Frist « objektiv » qui fixe une échéance de la chaîne (plan_bestaetigt →
+//  maillon 3, ln_3t → maillon 5) — le Soll du maillon aujourd'hui avec la valeur actuelle et avec la valeur proposée, sur les
+//  Schichten des semaines lues. Les étapes d'Ablauf ont leur rejeu au serveur (28 jours) ; les autres sortes n'en ont pas.
+// ------------------------------------------------------------
+export const FRIST_GLIED = Object.freeze({ plan_bestaetigt: 3, ln_3t: 5 });
+
+/**
+ * @returns null (clé AUS, Frist sans maillon, rien de planifié) | { glied, alt: { wert, faellig_h }, neu: { wert, faellig_h }, geplant_h }
+ */
+export function fristWirkungKette(element, wertNeu, daten, heute = "") {
+  if (!q1KonzeptAn() || !daten) return null;
+  const nr = FRIST_GLIED[element];
+  const w = Number(wertNeu);
+  if (!nr || !Number.isFinite(w) || w < 0) return null;
+  let e = [];
+  try { e = ketteVoll(Array.isArray(daten.weeks) ? daten.weeks : [], { lnState: daten.lnState, istState: daten.istState, projekte: daten.projekte || [], stand: daten.stand, vorschau: false }).einsaetze; } catch { e = []; }
+  const tage = fristTage();
+  const alt = fristenSoll(e, heute, tage)[nr];
+  const neu = fristenSoll(e, heute, { ...tage, [element]: w })[nr];
+  if (!alt || !neu) return null;
+  return { glied: nr, alt: { wert: alt.wert, faellig_h: alt.faellig_h }, neu: { wert: neu.wert, faellig_h: neu.faellig_h }, geplant_h: alt.geplant_h };
+}

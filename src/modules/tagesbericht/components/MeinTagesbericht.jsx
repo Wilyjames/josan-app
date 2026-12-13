@@ -90,7 +90,7 @@ import MiniWoche from "./MiniWoche.jsx";
 import { useSchrift } from "./SchriftWahl.jsx";   // M9 schrift2 : la paire vit dans chaque Kasten (ThemaKarte)
 // DESIGN TB.2 n° 15 / 16 : les cases de la colonne de contexte que TagEditor remplit par un portail (clé design, vue Tag).
 import { KontextFachContext } from "../kontextFach.js";
-import { breitAttr, breitStil } from "../bueroBreite.jsx";   // M3 hotfix 08.12 : toute la largeur sous zwilling:mein_fokus_1208 (AUS : {} / null)
+import { breitAttr, breitStil } from "../bueroBreite.jsx"; import { q2An } from "../../zwillingRegler/q2/schalter.js"; import ZieleDesTages from "../../zwillingRegler/q2/ZieleDesTages.jsx";   // Z1 Q2 6.A3 : les objectifs du jour viennent de la boucle (zwilling:q2_konzept_1213 ; AUS : rien)   // M3 hotfix 08.12 : toute la largeur sous zwilling:mein_fokus_1208 (AUS : {} / null)
 
 const SPEICHER_KEY = "tagesbericht:ansicht";
 const REITER_TEXT = { jahr: "Jahr", monat: "Monat", kw: "KW", tag: "Tag" };
@@ -316,7 +316,7 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
   try { designFrueh = !nurLesen && !profil && ansicht === "tag" && tagesberichtDesignAn() === true; } catch { designFrueh = false; }
   // train11 : sous la clé seulement, le TagEditor dit le jour saisi à la carte de la semaine (AUS : aucune prop neuve)
   const lokalProp = designFrueh ? { onLokal: setLokal } : {};
-  const kontext = { vertretung: null, auftraege: null };
+  const kontext = { vertretung: null, auftraege: null }; let q2Ziele = false; try { q2Ziele = ansicht === "tag" && !nurLesen && !profil && q2An() === true; } catch { q2Ziele = false; }
   let inhalt;
   if (fehler) inhalt = <p className="tb-fehler" role="alert">{fehlerText(fehler)}</p>;
   else if (laedt || !bericht) inhalt = <p className="tb-hinweis" role="status">{tt("Tagesbericht wird geladen …")}</p>;
@@ -332,7 +332,7 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
       planMontag={planMontag} onInGeplant={(x) => { setGeplantZusatz({ ...x, n: Date.now() }); tagOeffnen(x.datum); }} /></>;
   } else {
     // C1 : la ligne « In Geplant übernehmen » en attente, pour le jour ouvert seulement (clé tagesbericht:vorrat)
-    const vorratZusatz = vorratAn && geplantZusatz && geplantZusatz.datum === datum
+    const vorratZusatz = (vorratAn || q2Ziele) && geplantZusatz && geplantZusatz.datum === datum
       ? { geplantZusatz, onZusatzUebernommen: () => setGeplantZusatz(null) } : {};
     if (dialogAn())
       // B · Dialog (clé tagesbericht:dialog) : le même éditeur, avec le fil, « Braucht GF » et « Weitergeben »
@@ -356,6 +356,7 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
   if (ansicht === "tag" && !nurLesen && bericht && !fehler && tagesberichtAuftragAn())
     if (designFrueh) kontext.auftraege = <AuftraegeBlock key={datum} datum={datum} heute={heute} />;   // Design TB.2 lot 3
     else inhalt = <><AuftraegeBlock key={datum} datum={datum} heute={heute} />{inhalt}</>;
+  if (q2Ziele && bericht && !fehler && !laedt) { const zb = <ZieleDesTages key={`ziele-${datum}`} drole={drole} welt={vorratWelt} bericht={bericht} datum={datum} heute={heute} onInGeplant={(x) => setGeplantZusatz({ ...x, n: Date.now() })} />; if (designFrueh) kontext.ziele = zb; else inhalt = <>{zb}{inhalt}</>; }   // Z1 Q2 6.A3
 
   // F1 · règle 8 : les brouillons non envoyés d'AUTRES jours, de ce profil, sur cet appareil. FIX9 (nit TB.2) : le rendu
   // ne fait que LIRE ; les brouillons périmés de ce profil s'effacent dans un effet.
@@ -448,7 +449,7 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
             {/* DESIGN3 (audit n° 2) : l'Übergabe/Rückgabe vit dans la vue Tag seulement. Hors Tag elle reste MONTÉE mais
                 cachée (hidden) : une note en cours de saisie survit au passage par KW, Monat ou Jahr (R1 du k97p). */}
             {oben[0] ? <div data-zwei="uebergabe" data-anker="tagesbericht.uebergabe-fach" hidden={ansicht !== "tag" ? true : undefined}>{oben[0]}</div> : null}
-            {kontext.auftraege}
+            {kontext.auftraege}{kontext.ziele}
           </div>
           {/* Design n° 16 : « Seit deinem letzten Bericht » (+ « Aus dem Cockpit »), UN bloc rempli par TagEditor (portail) —
               au bureau en tête de la colonne de contexte, au téléphone juste avant le jour ; vide : display none (R1) */}

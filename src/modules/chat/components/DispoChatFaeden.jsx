@@ -455,7 +455,7 @@ export function DispoFaden({ faden, data, me, tt, toast, drole, schreibRechte, n
               onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); senden(); } }} />
             <div className="chat-send-row">
               <span className="grow" />
-              <button data-anker="einsatzleiter-msgs-envoyer" className="btn-prim sendbtn" disabled={busy || !txt.trim()} onClick={senden}>
+              <button data-anker="einsatzleiter-msgs-envoyer" className="btn-prim sendbtn" aria-label={tt("Senden")} title={tt("Senden")} disabled={busy || !txt.trim()} onClick={senden}>
                 {busy ? "…" : "➤"}</button>
             </div>
           </div>

@@ -92,7 +92,10 @@ describe("T2-a étape 3 · le formulaire Antrag (v31) — montrer, sans rien dé
     expect(ligne(22062)).toContain('<span className="antrag-eur" aria-hidden="true">€</span>');
     // JETON A (B 15:56Z, décision B 3t74) : l'aide Krank dit le destinataire de la table de routage.
     // DÉCISION DE PROPRIETAIRE 09.11.2026 (③, jeton mnwf, une ligne remplacée) : elle le LIT dans la table (antragZiel), plus en dur.
-    expect(ligne(22041)).toContain('{tt("Geht direkt an")+" "+tt(antragZiel("krank").kommtAn)+". "+tt("Nach Bestätigung wirst du im Plan automatisch als abwesend geführt. Die AU kannst du auch später nachreichen.")}');
+    // J2 · 13.12 (décision Z1, couche Z1ANTRAGMODAL) : pour la Krankmeldung, elle nomme les profils que la CLOCHE atteint
+    // (krankEmpfaengerText, la source de la tuile du MA) — plus large que le fil ; toujours lue, jamais en dur.
+    expect(ligne(22041)).toContain('{tt("Geht direkt an")+" "+tt(krankEmpfaengerText())+". "+tt("Nach Bestätigung wirst du im Plan automatisch als abwesend geführt. Die AU kannst du auch später nachreichen.")}');
+    expect(ligne(21987)).toContain("(antragZielMitGlocke(typ))");
     expect(antragZiel("krank").kommtAn).toBe("Verwaltung & Lohnbuchhaltung");
     expect(ligne(22062)).toContain("value={betrag} onChange={e=>setBetrag(e.target.value)}");
   });

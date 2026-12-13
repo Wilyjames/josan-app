@@ -45,6 +45,44 @@ Lue avec `schalterAn` (`src/lib/schalterKarte.js`), comme les autres clés `zwil
 - Prouvé de bout en bout pour LN (le geste et le fait « LN abgelehnt » tombent sur le même objet).
 - RESTE : afficher la trace d'un fait dans l'écran du Zwilling ; les faits Schicht/véhicule des assistants utilisent d'autres
   clés (sid, schluessel, nom) que le Verlauf (semaine|bloc|jour, id) — à unifier avant de les relier.
+- SUITE (N3, branche z1/n3-circuits-1213, clé `n3:q2_reste_1213`, 13.12) :
+  (1) e325ceaf43 — le fil Schicht de la bande Zwilling (Faden, C16) montre les gestes Einsatzsteuerung, Durchführung et LN de
+  CETTE Schicht (heure, module, libellé allemand ; ni auteur, ni détail) ; AUS = rien.
+  (2) 0277279288 — mêmes clés que ce lien pour : Besetzungsabgleich, Ausfall, fait TÜV du Kompass, Panne, Neuer Auftrag
+  (`src/modules/zwillingZustand/objektSchluessel1213.js`). Encore à part : Kraftstoff, Fahrgemeinschaft (pas de bloc ni de jour
+  dans leurs données) et les faits du Kompass qui ne portent qu'un sid (Schicht) — le fil les relie par le plan.
 - Banc : `src/__tests__/q5-t7-1213/l339-geste-objekt.test.js`.
 
-**Retour** : clé ≠ "an". Aucune migration.
+## Ligne 341 — après l'envoi du plan : le Rest LV recalculé, au Projektmanager (décision Z1 13.12)
+
+- AN : après un envoi réussi (`PlanSendenKnopf` → `planGesendetMelden`), une cloche par Baustelle de la semaine part au
+  Projektmanager (`dispo:projektmanager`, vue « projekte », id `plan-lv:<semaine>:<hachage Baustelle>` : un nouvel envoi la
+  met à jour). Ni nom, ni montant, ni prix.
+- **La correspondance fonction → position LV existe** (corrigé : la première version disait le contraire) :
+  la table 102 des LN, en données dans `src/lib/lv/lnAbrufTabelle.js` (`ABRUF_TABELLE`), et par code de fonction dans
+  `src/modules/projekte/sollLvGruppen1212.js` (`LV_GRUPPEN`, `sollLvGruppen`) : 01.01.0010 = 150 SA, 300 SAS ;
+  01.02.0010 = 100 SI, 325, 350, 375 ; 250 BAE = la Zulage seule. Chaque Schicht porte sa fonction (`e.funktion`,
+  `lib/woche.js` weekEinsaetze).
+- **Recalcul par position** (projet du Nachtrag-Modell avec positions-pools en heures) : chaque Schicht planifiée va à la
+  position de sa fonction. Pour chaque position : Rest mesuré (`lvVerbrauch1213.losVerbrauch`), geplant, et « nach Plan »
+  = Rest − geplant. Une fonction sans position dans ce LV est comptée à part (« ohne LV-Position »). « wichtig » dès
+  qu'une position passe sous zéro.
+- Autres projets (hors modèle, ou LV sans position-pool en heures) : le Rest des positions en heures à côté des heures
+  planifiées, comme la première version. Sans projet ou sans position en heures : c'est écrit, rien n'est inventé.
+- Jamais bloquant. Code : `src/modules/zwillingRegler/q5t7/planLv.js` ; appel : `src/modules/zwillingZustand/planAenderung.js`
+  (une ligne, sous la clé). Banc : `src/__tests__/q5-t7-1213/l341-plan-lv-signal.test.js` (⑤ = recalcul par position).
+
+## Ligne 348 — « annehmen » = exactement ce qui a été simulé, avec trace (concept 13.9)
+
+- Migration additive `20261213627100_q5_t7_szenario_genau.sql` (inverse `supabase/rollback/…_inverse.sql` : le corps de
+  20261213090000 à l'octet, rien d'effacé). Non appliquée nulle part.
+- AN : `zwilling_szenario_annehmen` refuse (PT409, texte « Seit dem Durchspielen hat sich die Grundlage geändert — bitte neu
+  durchspielen. ») si, depuis l'enregistrement du scénario, une Frist « schritt » d'un Ablauf touché ou une Vertretung a changé :
+  le résultat montré ne serait plus vrai. La trace `zwilling_regler_verlauf` porte en plus le résultat simulé et sa date.
+  Le rejeu des 28 derniers jours n'est pas comparé (il bouge avec le temps) ; ce sont les réglages de base qui le sont.
+- AUS : comportement d'hier. Droits : inchangés (Leitung seule ; les deux aides neuves : service seulement).
+- « annehmen » des comparaisons Personal-/Baustelle-Ausfall : lot HF3, pas ici.
+- Banc : `src/__tests__/q5-t7-1213/l348-szenario-genau-pglite.test.js`.
+
+
+**Retour** : clé ≠ "an". Une seule migration (ligne 348), additive, avec son inverse ; non appliquée.

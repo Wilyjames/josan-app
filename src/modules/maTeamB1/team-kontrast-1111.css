@@ -36,3 +36,7 @@ html:not([data-theme="dark"]) .maapp.maapp .mx-bm.me .mx-mini{color:var(--tinte)
    l'encre (jetons MA seuls) : 5,9 et 5,1:1, la teinte or reste. La nuit ne change pas ; la pastille pressée de la
    colonne (fond nuit, encre blanche) non plus. */
 html:not([data-theme="dark"]) .maapp :is(.mx-team-leiste>.mx-team-voll:not([aria-pressed="true"]),.mx-ch-h>.mx-team-voll){color:color-mix(in srgb,var(--mx-gold-tief) 70%,var(--tinte))}
+/* Q10 (13.12.2026) · « 4 überfällig » de JOUR sous Team : --st-gefahr y vaut le rouge vif de l'image (team.png,
+   A 10:03Z), 3,87:1 sur --st-gefahr-fl. Décision Z1 (13.12) : >= 4,5:1 en gardant l'image — la MÊME teinte, plus
+   sombre (82 % du rouge, 18 % de l encre --tinte, jetons MA seuls) : #EB003A -> #C5073A, 5,1:1. La nuit ne change pas. */
+html:not([data-theme="dark"]) .maapp .mx-team-ueber{color:color-mix(in srgb,var(--st-gefahr) 82%,var(--tinte))}

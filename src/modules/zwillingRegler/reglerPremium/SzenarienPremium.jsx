@@ -17,6 +17,7 @@ import { ersatzVergleich, fristVergleich, berlinTag, berlinUhr } from "./modell.
 import { q6An } from "../q6/schalter.js";   // Q6 l.166 : le Personal- / Baustelle-Ausfall s'übernimmt dans le plan
 import { PLAN_ARTEN } from "../leitstand/simulator.js";
 import { aktionenAnwenden } from "../q6/planUebernehmen.js";
+import { MODUL_ARTEN, projektVorlageSetzen } from "../q6/weitere.js"; import { zuAnsicht } from "./navigation.js";   // Q6 l.166, reste : « Neue Baustelle » → le formulaire de Projekte
 
 const wann = (iso) => { const t = berlinTag(iso); return t ? `${t.slice(8, 10)}.${t.slice(5, 7)}. · ${berlinUhr(iso)} Uhr` : ""; };
 
@@ -75,14 +76,14 @@ export default function SzenarienPremium({ daten, P, melden, neu }) {
   const [ab, setAb] = useState({ a: null, b: null });
   const [abSim, setAbSim] = useState({});
   const [rueck, setRueck] = useState(null);   // Q6 l.166 : la Rückfrage d'un scénario du plan { id, art, woche, zellen }
-  const planArt = (s) => q6An() && PLAN_ARTEN.includes(s.art) && typeof P.uebernehmen === "function";
+  const planArt = (s) => q6An() && (PLAN_ARTEN.includes(s.art) || s.art === "neue_baustelle") && typeof P.uebernehmen === "function";
   const planFragen = async (s) => {
     setLaeuft(true);
     try {
       const r = await P.uebernehmen(s.id, false);
       if (r.fehler) melden(r);
       else if (r.grund === "plan_geaendert") setRueck({ id: s.id, geaendert: true });
-      else if (r.rueckfrage) setRueck({ id: s.id, art: r.art, woche: r.woche, zellen: r.zellen });
+      else if (r.rueckfrage) setRueck({ id: s.id, art: r.art, woche: r.woche, zellen: r.zellen, schichten: r.schichten });
     } finally { setLaeuft(false); }
   };
   const planUebernehmen = async (s) => {
@@ -91,6 +92,14 @@ export default function SzenarienPremium({ daten, P, melden, neu }) {
       const r = await P.uebernehmen(s.id, true);
       if (r.fehler) { melden(r); return; }
       if (!r.angenommen) { setRueck({ id: s.id, geaendert: true }); return; }
+      if (r.art === "neue_baustelle") {   // rien n'est écrit chez Projekte : le formulaire s'ouvre, la personne enregistre
+        projektVorlageSetzen(r);
+        setRueck(null);
+        melden({}, "Entschieden — „Neues Projekt“ öffnet sich mit dem Zeitraum. Angelegt wird erst mit „Anlegen“.");
+        await neu();
+        zuAnsicht("projekte");
+        return;
+      }
       const a = await aktionenAnwenden({ woche: r.woche, art: r.art, aktionen: r.aktionen });
       await P.angewendet(s.id, a.ok, a.abgelehnt);
       if (!a.ok) setRueck({ id: s.id, nichts: true });
@@ -197,8 +206,8 @@ export default function SzenarienPremium({ daten, P, melden, neu }) {
                       {!s.angenommen_am && !s.verworfen_am && ((s.meins || darf) || (darf && s.modus === "entwurf")) ? (
                         <div className="zpl-reihe">
                           {(s.meins || darf) ? <button type="button" className="zpl-knopf" data-leise="" disabled={laeuft} onClick={async () => { const r = await P.verwerfen(s.id); melden(r, "Verworfen."); if (!r.fehler) await neu(); }}>{tt("Verwerfen")}</button> : null}
-                          {darf && s.modus === "entwurf" && planArt(s) ? <button type="button" className="zpl-knopf" data-haupt="" data-geste="plan-uebernehmen" disabled={laeuft} onClick={() => planFragen(s)}>{tt("Im Plan übernehmen …")}</button> : null}
-                          {darf && s.modus === "entwurf" && !PLAN_ARTEN.includes(s.art) ? <button type="button" className="zpl-knopf" data-haupt="" disabled={laeuft} onClick={async () => { const r = await P.annehmen(s.id); melden(r, "Übernommen — genau wie durchgespielt."); if (!r.fehler) await neu(); }}>{tt("Übernehmen")}</button> : null}
+                          {darf && s.modus === "entwurf" && planArt(s) ? <button type="button" className="zpl-knopf" data-haupt="" data-geste="plan-uebernehmen" disabled={laeuft} onClick={() => planFragen(s)}>{tt(s.art === "neue_baustelle" ? "Als Projekt anlegen …" : "Im Plan übernehmen …")}</button> : null}
+                          {darf && s.modus === "entwurf" && !PLAN_ARTEN.includes(s.art) && !MODUL_ARTEN.includes(s.art) ? <button type="button" className="zpl-knopf" data-haupt="" disabled={laeuft} onClick={async () => { const r = await P.annehmen(s.id); melden(r, "Übernommen — genau wie durchgespielt."); if (!r.fehler) await neu(); }}>{tt("Übernehmen")}</button> : null}
                         </div>
                       ) : null}
                       {rueck && rueck.id === s.id ? (
@@ -207,6 +216,14 @@ export default function SzenarienPremium({ daten, P, melden, neu }) {
                             <p>{tt("Entschieden, aber nichts im Plan geändert: die Schichten sind nicht mehr belegt, oder der Plan wurde gerade woanders gespeichert. Bitte den Plan ansehen.")}</p>
                           ) : rueck.geaendert ? (
                             <p>{tt("Der Plan hat sich seit dem Durchspielen geändert. Bitte im Reiter Vergleich neu durchspielen und neu speichern.")}</p>
+                          ) : rueck.art === "neue_baustelle" ? (
+                            <>
+                              <p><b>{tt("Als Projekt anlegen?")}</b> {tt("Das Formular „Neues Projekt“ öffnet sich mit dem Zeitraum und dem Bedarf; angelegt wird erst, wenn du dort „Anlegen“ drückst.")} {`${rueck.schichten} ${tt(rueck.schichten === 1 ? "Schicht" : "Schichten")} · ${tt("Woche")} ${rueck.woche}`}</p>
+                              <div className="zpl-reihe">
+                                <button type="button" className="zpl-knopf" data-haupt="" data-geste="projekt-anlegen-ja" disabled={laeuft} onClick={() => planUebernehmen(s)}>{tt("Ja, Formular öffnen")}</button>
+                                <button type="button" className="zpl-knopf" data-leise="" disabled={laeuft} onClick={() => setRueck(null)}>{tt("Abbrechen")}</button>
+                              </div>
+                            </>
                           ) : (
                             <>
                               <p><b>{tt("Wirklich im Plan übernehmen?")}</b> {tt(rueck.art === "plan_baustelle" ? "Die Schichten dieser Baustelle werden im Plan geleert." : "Die Personen werden aus diesen Schichten genommen; die Funktion bleibt als offener Bedarf.")} {`${rueck.zellen} ${tt(rueck.zellen === 1 ? "Schicht" : "Schichten")} · ${tt("Woche")} ${rueck.woche}`}</p>

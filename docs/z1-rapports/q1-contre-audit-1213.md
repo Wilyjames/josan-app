@@ -19,8 +19,8 @@ regler-verlauf-1213. Clés allumées dans les bancs : `zwilling:leitstand_voll_1
 `zwilling:alle_sinne_1213`, `zwilling:ein_zustand_1213` (aucune clé interdite).
 
 **Compte** (audit sur la fusion) : OK **24** · PARTIEL **41** · MANQUE **4** · HORS PORTÉE **1** (total 70).
-**Après correction sous clé** `zwilling:q1_konzept_1213` : OK **24** · PARTIEL **37** · CORRIGÉ **8** (dont #56 en partie) · MANQUE **0** · HORS PORTÉE **1**
-(4 MANQUE + chantier ① : #5, #25, #55, #58 ; #56 en partie, reste compté PARTIEL → HF1).
+**Après correction sous clé** `zwilling:q1_konzept_1213` : OK **24** · PARTIEL **27** · CORRIGÉ **18** · MANQUE **0** · HORS PORTÉE **1**
+(4 MANQUE ; chantier ① : #5, #25, #55, #58 ; chantier ② : #65, #66, #67, #70 ; chantier ③ : #3, #10, #22, #48 (#17 en partie). #56 et #68 corrigés en partie, comptés PARTIEL.)
 Les quatre MANQUE : **#33** (le bilan ne referme pas la boucle), **#42** (condition Système sans règle), **#47** (le goulot ne
 fixe aucune priorité), **#57** (rang 3 du Soll — les échéances — jamais fourni). Ils sont codés sous clé dans un second temps
 (section « Les quatre MANQUE corrigés » en fin de rapport).
@@ -35,14 +35,14 @@ Ligne 19 : HORS PORTÉE confirmé (bloc b) de 050000 neutralisé, refus de `rech
 |---|---|---|---|
 | 1 | Inventaire : 1535 décisions, 91 choix de la propriétaire | q1-kapitel-1 › #1 (1535 lignes, 91 eig ; le JSON de 030000 = le catalogue ; herkunft inhaberin) ; relancé katalog-verteilung-1213-pglite (n=1535, i=91) | OK |
 | 2 | Rien hors de l'app | q1-kapitel-1 › #2 (aucun http, fetch, XHR ou WebSocket dans zwillingRegler/, zwillingZustand/, eineHand.js ; Lexoffice seulement côté Kraftstoff) | OK |
-| 3 | Régulateur : Soll, Ist, écart, agit jusqu'à ce que l'écart disparaisse | q1-kapitel-1 › #3 (ketteRechnen, sollJeGliederVoll, profilSollAusGesamt ; ausnahmen → vues réelles ; handDeckt niv. 3+, dauerauftragHand niv. 4) | PARTIEL — rien n'agit à partir de l'écart lui-même : aucun levier lancé et remesuré jusqu'à écart 0 |
+| 3 | Régulateur : Soll, Ist, écart, agit jusqu'à ce que l'écart disparaisse | q1-kapitel-1 › #3 (ketteRechnen, sollJeGliederVoll, profilSollAusGesamt ; ausnahmen → vues réelles ; handDeckt niv. 3+, dauerauftragHand niv. 4) | CORRIGÉ (sous clé, chantier ③) — était PARTIEL : rien n'agissait à partir de l'écart. La boucle (`q1Konzept/regelschleife.js`, bloc « Regelkreis schließt die Lücke » des trois Leitstand) part de l'écart MESURÉ du goulot, propose le levier qui l'aide le plus (#48), la personne le lance (« Hebel starten » ouvre la vue ; le Zwilling n'exécute rien seul), chaque lecture remesure : écart plus petit → « Wirkt », deux mesures (jours différents) sans recul → « Wirkt nicht », levier suivant (les essayés ne reviennent pas), écart nul → « Lücke geschlossen » ; aucun levier sur le goulot : « Kein Hebel », dit. Mémoire du levier lancé : ce poste (la mesure vient du serveur). Banc q1-aktoren ④ ; captures schleife-* (sans levier d'exception : le levier du maillon, #10) |
 | 4 | Une seule boucle, de la commande au bilan | q1-kapitel-1 › #4 (7 maillons mesurés, maillon 1 = LV, maillon 7 = Abrufe, luecke = basis − ende) ; relancé leitstand-voll-1213 ① | OK (clé leitstand_voll) |
 | 5 | Chaque profil tient un maillon ; objectifs descendent, écarts remontent | q1-kapitel-1 › #5 (Soll général → Soll profil ; pertes au profil ; poids = 1) | CORRIGÉ (sous clé, chantier ①, banc q1-soll-1213 ⑤) — était PARTIEL : objectif de chaque profil = sa perte permise en heures descendue du Soll général ; conditions : 0 h bloquée (« toutes ses conditions en règle ») ; Teamleiter : ni maillon ni condition dans les tableaux du ch. 3, ses faits portant une Schicht remontent en heures |
 | 6 | Soll et Ist se déduisent seuls | q1-kapitel-1 › #6 (Startwerte → historie → LV → leitung ; le plan seul mesure 1–3) ; relancé leitstand-voll-1213 ② | OK |
 | 7 | Présent dans chaque module, douze capacités | q1-kapitel-1 › #7 (68 vues ont leur fiche ; bande sur 63 écrans ; satzStand honnête) ; relancé modul-verhalten-1213 | PARTIEL — 6 écrans « fait », 57 « geplant » ; 12 capacités non vérifiées écran par écran |
 | 8 | Tout ce qui est smart devient un organe relié | q1-kapitel-1 › #8 (constats avec titulaire et katalog_id ; 9 hôtes ; Ketten, Dauerauftrag, Josan-Assistent branchés) ; relancé alle-sinne-1213 | PARTIEL — Lohn-Prüfassistent non branché (paie intouchable) ; Planungsassistent ne publie aucun constat |
-| 9 | Chaque décision aux bons profils, règle unique | q1-kapitel-1 › #9 (46 règles = profils de leur ligne ; cloche = profils de sa ligne ; 261 rattachements réels) ; relancés katalog-ueberall-1213, -pglite | PARTIEL — 261 lignes sur 1535 routent réellement (32 décisions sur 489) |
-| 10 | Tous les modules branchés : mesurent et agissent | q1-kapitel-1 › #10 (46 règles ; options = vues réelles ; bande du module) | PARTIEL — « agir » limité à Ketten, Dauerauftrag, Netz |
+| 9 | Chaque décision aux bons profils, règle unique | q1-kapitel-1 › #9 (46 règles = profils de leur ligne ; cloche = profils de sa ligne ; 261 rattachements réels) ; relancés katalog-ueberall-1213, -pglite | CORRIGÉ (sous clé, chantier ③, voie (a) Z1 15:22) — était PARTIEL : 261 lignes sur 1535 routaient (32 décisions sur 489). 37 types de cloche réellement envoyés rattachés à 22 lignes « Glocke » de plus (`q1Konzept/glockeAnker.js` ; migration additive 20261213740100, inverse sans effacement) : le serveur les route aux profils de leur ligne + Vertretung du jour. Règle de tri : texte sans ambiguïté et destinataires profils de l'app ; les 142 autres types gardent l'adresse d'hier, nommés avec leur raison dans la fiche (80 textes ambigus, 40 paie / absences / santé / Kraftstoff, 19 à la personne seule, 1 Lohn, 1 « cockpit », 1 sans ligne). Garde katalog-ueberall-pglite : 140 + exactement les 37 nommés, témoin 38e ⇒ rouge ; q1-aktoren ⑥ |
+| 10 | Tous les modules branchés : mesurent et agissent | q1-kapitel-1 › #10 (46 règles ; options = vues réelles ; bande du module) | CORRIGÉ (sous clé, chantier ③) — était PARTIEL : « agir » limité à Ketten, Dauerauftrag, Netz. Chaque maillon (1–7) agit maintenant pour le Zwilling : la boucle #3 prend l'option d'exception qui l'aide le plus, sinon le levier du ch. 11 du profil qui tient le maillon (ligne d'action réelle allant à ce profil), ouvert dans la vue du maillon ; chaque règle d'exception (conditions et leurs modules) propose des gestes rattachés au catalogue (#17) avec leur effet (#48). « Agir » = ouvrir le geste et remesurer ; l'exécution sans personne reste celle de l'échelle d'autonomie (Ketten niv. 3+, Dauerauftrag niv. 4). Banc q1-aktoren ⑤ ; capture schleife-glied-* |
 | 11 | Un changement se propage au même instant | q1-kapitel-1 › #11 (abonnés notifiés en synchrone sur un poste ; planaenderung émis) ; relancés ein-zustand-1213-pglite, katalog-ueberall-1213-pglite | PARTIEL — entre postes jusqu'à ~3 min (60 s / 120 s / 5 min), pas d'abonnement temps réel |
 | 12 | Le réglage tient sur une page | q1-kapitel-1 › #12 (GLIED_PARAMETER : ≥ 1 paramètre par maillon 2–7, présent dans FRISTEN_KATALOG, et il agit) ; relancés leitstand-voll-1213-schirm ③, concept-reste-1213-rest R1 | PARTIEL — maillon 1 et les 8 conditions sans paramètre. Le tableau se trompe (« pas de paramètre de maillon ») : la regex de R1 est sensible à la casse |
 
@@ -54,12 +54,12 @@ Ligne 19 : HORS PORTÉE confirmé (bloc b) de 050000 neutralisé, refus de `rech
 | 14 | Ist « calculé depuis les données des modules » | q1-kapitel-2 › #14 (wocheMessenVoll : 30 h du plan ; maillon non lu = absent, jamais 0) ; relancé leitstand-voll-1213 › maillons 1/6/7 | OK |
 | 15 | Écart, tendance, prévision, feux | q1-kapitel-2 › #15 (feu, ketteAmpel, lueckenTrend « geschätzt ») ; relancés concept-reste-1213 ⑨, -premium ④ | OK |
 | 16 | Régulateur : classe les écarts, calcule les options | q1-kapitel-2 › #16 (ausnahmen par heures, 2–3 options ; profilZieleVoll ≤ 3 actions triées) ; relancé leitstand-voll-1213 ④ | OK |
-| 17 | Actionneurs : les 1535 décisions/actions | q1-kapitel-2 › #17 (46 règles + 62 leviers → 99 lignes réelles ; anker.js : 295 lignes sur 1535) | PARTIEL — options du régulateur sans katalog_id ; 4 leviers HEBEL pointent des lignes « meldung » |
+| 17 | Actionneurs : les 1535 décisions/actions | q1-kapitel-2 › #17 (46 règles + 62 leviers → 99 lignes réelles ; anker.js : 295 lignes sur 1535) | PARTIEL — options du régulateur sans katalog_id ; 4 leviers HEBEL pointent des lignes « meldung ». **Chantier ③ (clé q1) :** chaque option porte `katalog` (action/décision ; « Jetzt lösen » = la ligne de la règle ; 3 gestes sans ligne propre = null, dit) ; les 4 leviers « meldung » → un geste du même profil (banc q1-aktoren ①). Reste PARTIEL : 1535 lignes, toutes ne sont pas des actionneurs branchés |
 | 18 | Perturbations : Krankmeldung, Sperrpause, panne, Nachweis | q1-kapitel-2 › #18 (stoerungMelden ; clé AUS = rien) ; relancés concept-reste-1213-pglite ⑥, ausfall-1213-pglite | OK (Krankmeldung : #19) |
 | 19 | Anticipation : arrêt maladie → remplacement | q1-kapitel-2 › #19 (bloc b) de 050000 neutralisé, refus rechte:gesundheit_lesen_katalog_1122) ; relancé ausfall-1213-pglite | HORS PORTÉE (motif vérifié : donnée de santé) |
 | 20 | Observateur : enveloppe LV estimée dès le plan confirmé | q1-kapitel-2 › #20 (projektIst depuis le plan, lvMitSchaetzung « geschätzt » — module Projekte) | PARTIEL — pas d'observateur dans la chaîne du Zwilling (vorausblick s'appuie sur les Abrufe = LN) |
-| 21 | Pas d'objectif sans mesure fraîche (refus à la saisie) | q1-kapitel-2 › #21 ; relancés leitstand-voll-1213-pglite ④ (23514), -schirm (bouton désactivé) | PARTIEL — l'onglet Ziele (KettenZiele → zwilling_soll_setzen) n'a pas la garde ; bedingung:* jamais contrôlé |
-| 22 | Pas d'objectif sans levier | q1-kapitel-2 › #22 (chaque profil a ≥ 1 levier vers sa ligne) ; relancé q4-kapitel-9-11-1213 ③ | PARTIEL — lien par profil, pas par objectif ; rien ne refuse un objectif sans levier |
+| 21 | Pas d'objectif sans mesure fraîche (refus à la saisie) | q1-kapitel-2 › #21 ; relancés leitstand-voll-1213-pglite ④ (23514), -schirm (bouton désactivé) | CORRIGÉ (sous clé, migration 20261213740200) — était PARTIEL : l'onglet Ziele (KettenZiele → zwilling_soll_setzen) évitait la garde ; bedingung:* jamais contrôlé. La garde « mesure fraîche » est maintenant dans zwilling_soll_setzen même (toutes les portes : onglet Ziele, Leitstand, appel direct) : maillon sans semaine mesurée dans les 5 dernières → 23514 ; « gesamt » sans maillon 1 et ≥ 5 mesurés → 23514 ; bedingung:* → 23514 (le serveur n'en garde aucune mesure) ; « zuruecksetzen » toujours permis ; clé AUS : corps d'hier (banc : le corps hors du bloc = 060000 au caractère près). L'onglet Ziele ne propose plus de saisie sur un maillon non mesuré et dit pourquoi (« Kein Soll ohne Messung … »). Bancs q1-soll-garde-1213-pglite, q1-aktoren ⑦ ; captures soll-ohne-messung-* |
+| 22 | Pas d'objectif sans levier | q1-kapitel-2 › #22 (chaque profil a ≥ 1 levier vers sa ligne) ; relancé q4-kapitel-9-11-1213 ③ | CORRIGÉ (sous clé, chantier ③) — était PARTIEL : lien par profil, pas par objectif ; rien ne refusait un objectif sans levier. Chaque objectif porte SES leviers (`zielHebel` : gestes des options de ses règles + leviers du ch. 11 qui agissent sur lui + ligne du catalogue ; jamais un « meldung ») et la vue les nomme ; le Regler (les deux onglets Fristen) refuse un Soll sur un objectif sans levier ou inconnu. Un seul objectif sans levier : « Jeder Schalter mit Fiche und Rückweg » (le catalogue n'a aucune ligne), dit « Kein Hebel im Katalog ». Banc q1-aktoren ② ; captures hebel-* |
 | 23 | Temps mort mesuré par boucle | q1-kapitel-2 › #23 (totzeitMessen : médiane, n, beobachter ; « nicht gemessen ») ; relancé concept-reste-1213 ⑤ | OK |
 | 24 | Le goulot commande, protégé en premier | q1-kapitel-2 › #24 (Engpass nommé ; pèse le plus dans profilSollAusGesamt) | PARTIEL — affiché seulement ; ne réordonne ni ausnahmen ni les actions |
 
@@ -90,7 +90,7 @@ Ligne 19 : HORS PORTÉE confirmé (bloc b) de 050000 neutralisé, refus de `rech
 | 45 | Somme des pertes sans double compte | q1-kapitel-3 › #45 ; relancés stundenkette-1213 (600 tirages), hotfix-kette-1213 (1500 mondes) | OK |
 | 46 | Descendre d'un clic | q1-kapitel-3 › #46 (premiumDrill) ; relancé concept-reste-1213-premium | OK |
 | 47 | Le maillon le plus faible fixe la priorité de tous | q1-kapitel-3 › #47 (goulot calculé, ignoré par ausnahmen et profilZieleVoll) | CORRIGÉ (sous clé, banc q1-konzept-1213 ②) — était MANQUE : le goulot ne réordonnait rien |
-| 48 | Chaque action porte ses effets croisés | q1-kapitel-3 › #48 ; relancé raccord-36-1213 | PARTIEL — aucune colonne d'effets au catalogue ; querWirkung seul |
+| 48 | Chaque action porte ses effets croisés | q1-kapitel-3 › #48 ; relancé raccord-36-1213 | CORRIGÉ (sous clé, chantier ③) — était PARTIEL : aucune colonne d'effets au catalogue ; querWirkung seul. Chaque action et décision (1254 lignes, extrait engendré `q1Konzept/katalogAuszug.js` par `scripts/zwilling/katalog-wirkung.mjs`, sans colonne neuve en base) porte son effet : maillons directs (profils), conditions, effets croisés de son domaine (le remplaçant : couvre la Schicht, belastet Unterkunft, Fahrt, Einweisung, LV) ; 1060 lignes en ont un, les 194 autres vont aux personnes, pas à un maillon. Les options d'une exception sont classées par leur effet sur la boucle générale (écart MESURÉ au Soll de chaque maillon, goulot double) et l'écran dit l'effet. Banc q1-aktoren ③ ; captures wirkung-* |
 | 49 | 3 actions triées par heures débloquées pour la chaîne | q1-kapitel-3 › #49 | PARTIEL — deux mesures d'heures pour le même fait (ziele.js / effekt.js) |
 | 50 | Ce qui n'est pas en heures garde son unité | q1-kapitel-3 › #50 | PARTIEL — droits sans unité ; qualité des données et Lexoffice non mesurés |
 
@@ -112,12 +112,12 @@ Ligne 19 : HORS PORTÉE confirmé (bloc b) de 050000 neutralisé, refus de `rech
 | 62 | La Leitung confirme ou remplace en un geste | q1-kapitel-4 › #62 (rendu Übernehmen / Ersetzen / Abgeleiteten Wert nehmen) ; relancés stundenkette-1213-pglite, leitstand-voll-1213-pglite | OK |
 | 63 | Resserrer après 4 semaines tenues ; « jamais atteint » avec la cause | q1-kapitel-4 › #63 (sollBewertung ; rendus « Vier Wochen gehalten … », « nie erreicht ») | PARTIEL — la cause principale n'est pas dite |
 | 64 | Soll historique = meilleur niveau, pas la moyenne | q1-kapitel-4 › #64 (0,945 > moyenne + 0,1, sous le pic isolé) | OK |
-| 65 | Aucun délai figé dans le code | q1-kapitel-4 › #65 (Frist d'étape, abfahrt, objectif agissent) | PARTIEL — avance TÜV figée à 30 j (FUHRPARK_HORIZONT_TAGE), même réglée à 60 |
-| 66 | Cinq sortes de Frist, lieu de réglage | q1-kapitel-4 › #66 (FristenTab : 5 sortes × 3 portées) | PARTIEL — « relance » et « veraltet » sans entrée au FRISTEN_KATALOG ni lecteur |
-| 67 | Trois portées, la plus précise l'emporte | q1-kapitel-4 › #67 (24 / 48 / 72) ; relancé regler-1213-pglite | PARTIEL — les lecteurs ne passent ni projet ni profil (seule firma agit) ; fristFuer saute projet |
-| 68 | Effet rejoué sur 4 semaines avant validation | relancés regler-1213-pglite (vorschau) ; q1-kapitel-4 › #68 | PARTIEL — l'onglet Fristen enregistre sans rejeu (rejeu seulement pour les étapes d'Ablauf) |
+| 65 | Aucun délai figé dans le code | q1-kapitel-4 › #65 (Frist d'étape, abfahrt, objectif agissent) | CORRIGÉ (sous clé, chantier ②, banc q1-fristen-1213 ②) — était PARTIEL : avance TÜV figée à 30 j ; Frist « vorwarnung/fuhrpark » lue (TÜV et Führerschein) ; le texte de la règle TÜV dit l'avance qui agit (« in den nächsten N Tagen », clé AUS : le texte d'hier, banc q1-fristen ②) |
+| 66 | Cinq sortes de Frist, lieu de réglage | q1-kapitel-4 › #66 (FristenTab : 5 sortes × 3 portées) | CORRIGÉ (sous clé, chantier ②, banc q1-fristen-1213 ③) — était PARTIEL : « relance/nachtrag » (Nachtrag nachfassen) et « veraltet/messung » (âge d'une mesure) connues et lues |
+| 67 | Trois portées, la plus précise l'emporte | q1-kapitel-4 › #67 (24 / 48 / 72) ; relancé regler-1213-pglite | CORRIGÉ (sous clé, chantier ② suite, banc q1-fristen-1213 ⑤) — était PARTIEL : les lecteurs passent profil et projet (file, Abläufe, Nachtrag, objectifs, TÜV, Nachweis) ; fristFuer lit la portée projet |
+| 68 | Effet rejoué sur 4 semaines avant validation | relancés regler-1213-pglite (vorschau) ; q1-kapitel-4 › #68 | CORRIGÉ en partie (sous clé, chantier ②, banc q1-fristen-1213 ④) — Schritt : rejeu serveur 4 semaines avant « Speichern » ; Ziel plan_bestaetigt / ln_3t : effet sur le Soll de la chaîne ; reste : rejeu des avances, relances et seuils (aucun historique d'alertes lisible) |
 | 69 | Origine et historique de chaque Frist | relancés regler-1213-pglite, regler-verlauf-1213 ; q1-kapitel-4 › #69 | OK (l'origine « vertrag » existe mais n'est jamais écrite) |
-| 70 | Échéance de document non réglable ; seule l'avance se règle | q1-kapitel-4 › #70 | PARTIEL — l'avance « nachweis »/« tuev » se pose mais personne ne la lit |
+| 70 | Échéance de document non réglable ; seule l'avance se règle | q1-kapitel-4 › #70 | CORRIGÉ (sous clé, chantier ②, banc q1-fristen-1213 ②) — était PARTIEL : avance « nachweis » lue par la Vorschau (avant les Stammdaten), « fuhrpark » par TÜV et Führerschein ; la validité ne se règle toujours pas |
 
 ## Où mettre ce qui manque (PARTIEL et MANQUE), par chantier
 
@@ -191,3 +191,41 @@ contrat, des échéances et du Soll général 90 %) et `profil-{390,1440}{,-dunk
 dus qu'au Versandtermin du lundi, le Soll est juste ; mais le goulot (`ketteSumme`) se calcule sur la perte brute, pas sur
 l'écart au Soll. Sous la clé, #47 réordonne donc sur un goulot qui peut ne pas être en retard. À trancher (Z1) : goulot = écart
 au Soll le plus grand.
+
+## Chantier ② « Fristen » — PARTIEL #65, #66, #68, #70 (même clé, feu vert de C ; #67 ajouté ensuite par Z1, voir plus bas)
+
+Banc : `src/modules/zwillingRegler/__tests__/q1-fristen-1213.test.jsx` (14 tests, vert UTC et Europe/Berlin). Bancs relancés,
+120 fichiers (tout `zwillingRegler/**/__tests__`, chaque banc qui lit vorschau/fuhrpark, vorschauAblauf, nachtragModell,
+fristenWirken, stundenKette, modellVoll, design.*, q9, schalter/) : 1357 verts dans les deux fuseaux ; 2 rouges antérieurs et
+étrangers : `design.schrift-einheitlich` (ClientFehlerTafel) et `nachtrag-modell-1203-aus-md5` (« antrag » sous le Tracker :
+**même empreinte 7b13381c… sur HEAD propre**, rejoué dans un worktree — rien de ce lot n'y touche).
+
+| # | ligne du concept | preuve | statut |
+|---|---|---|---|
+| 65, 70 | Aucun délai figé ; seule l'avance d'alerte se règle | `fristenWirken.q1FristWirkt` ; `lib/vorschau/fuhrpark.js` (TÜV et horizon des Schichten du Führerschein : « vorwarnung/fuhrpark ») ; `lib/vorschauAblauf.js` (« vorwarnung/nachweis » avant `vorschauHorizontTage` des Stammdaten ; un horizon passé par l'appelant reste le sien) ; banc ② : TÜV à 45 j part avec 60, Führerschein à 53 j aussi, Nachweis 45 > 20 | CORRIGÉ |
+| 66 | Cinq sortes de Frist | `Q1_FRISTEN` + `fristenKatalog()` (onglets Fristen d'hier et premium, `fristenZeilen`) ; lecteurs : `nachtragModell.modellParameter` (« relance/nachtrag » : projet, puis Frist, puis 14 j), `stundenKette.frische` (« veraltet/messung », 24 h) ; banc ③ | CORRIGÉ |
+| 68 | Effet rejoué sur 4 semaines avant validation | `q1Konzept/FristDurchspielen.jsx` entre la valeur et « Speichern », dans les deux onglets : Schritt → `zwilling_szenario_vorschau` « frist » (rejeu serveur 28 j existant) ; Ziel plan_bestaetigt / ln_3t → `fristWirkungKette` (Soll du maillon 3 / 5 aujourd'hui, actuel contre proposé) ; autres sortes : la phrase dit qu'aucun rejeu n'existe ; banc ④ | CORRIGÉ en partie ; reste : rejeu des avances / relances / seuils sur 4 semaines (aucun historique des alertes n'est lisible) |
+
+Captures relues : `docs/z1-rapports/captures-q1/fristen-{,premium-}{schritt,ziel,vorwarnung}-{390,1440}{,-dunkel}.png` et
+`fristen-{,premium-}katalog-1440.png`, scène `hotfix-regler.html?tab=fristen&q1=1` (`&premium=1`). Aucun débordement. En mode
+« Ziel », la scène (sans serveur) journalise l'échec de connexion temps réel quand `fristWirkt` lit les Fristen
+(`zwilling:fristen_wirken_1213`, comportement d'hier) — propre à la scène.
+
+**Observé, non touché** : le texte de la règle `fahrzeug_tuev_laeuft_ab` (`lib/entscheidungen.js`) dit « in den nächsten 30 Tagen » ;
+avec une avance réglée autrement, la phrase reste à 30 (fichier sensible, laissé tel quel ; à décider).
+
+## Chantier ② suite — #67 (attribuée par Z1) et décision Z1 sur le goulot (#47)
+
+Bancs : `q1-fristen-1213.test.jsx` ⑤ (portées), `q1-konzept-1213.test.jsx` ⑦ (goulot), `q1-soll-1213.test.jsx` ②b (chaîne
+cumulative) ; tous les bancs q1-* : 120/120 UTC et Berlin.
+
+| # | ligne du concept | preuve | statut |
+|---|---|---|---|
+| 67 | Trois portées, la plus précise l'emporte | `fristGefunden` accepte plusieurs clés de projet (id, titre, Baustelle) ; `q1Portee` (clé AN, AUS : `{}`) passé par le Nachtrag (`modellStand` → id et titre du projet), TÜV / Führerschein (profil fuhrpark), Nachweis (profil verwaltung) ; `fristFuer` / `schwelleFuer` : profil, puis projet du fait, puis firma ; banc ⑤. La file (`entscheidungRang`) et les Abläufe (`folgeAufgabeEntwurf`) : HF4, ligne 210, sous `zwilling:fristen_portee_1213` (arbitrage Z1 13:45 ; mes deux hunks retirés) | CORRIGÉ |
+| 47 (suite) | Le goulot commande | décision Z1 : `engpassNachSoll` — le maillon mesuré le plus loin sous Soll × maillon 1 ; Soll 0 % : jamais ; aucun sous son Soll : pas de goulot (tuile « Keiner », héros « Kein Glied liegt unter seinem Soll. ») ; Leitstand d'hier, D1 premium, ultra premium, Mein Regelkreis ; et la chaîne est cumulative : clé AN, chaque Soll plafonné par celui du maillon précédent (`gedeckelt`) — sans cela, le dimanche, « Freigegeben » (Soll général 90 %) devenait goulot derrière un maillon 5 à Soll 0 % ; banc ⑦, ②b | CORRIGÉ (complément) |
+
+Captures relues : `soll-{390,1440}{,-dunkel}.png` (chaîne : Soll plafonnés, pas de goulot le dimanche), `soll-kacheln-*`,
+`soll-premium-*` (D1 : tuile « Keiner »), `soll-ultra-*` (héros) ; scène `q1-bilanz.html?soll=1` (`&premium=1`, `&ultra=1`).
+**Corrigé au passage** (défaut du lot #33, 5678200a48) : dans le Leitstand D1 premium, le bloc « Bilanz schließt den Kreis »
+s'affichait sans carte (jetons `--tbd-*` absents de cette vue) — ses jetons ont maintenant un repli sur ceux de l'app
+(`--flaeche`, `--linie-weich`, `--tinte`, `--fs-*`), comme le bloc « Durchspielen ».

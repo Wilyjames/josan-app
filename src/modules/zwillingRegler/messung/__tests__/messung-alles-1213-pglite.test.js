@@ -2,7 +2,7 @@
 //  MESURE (Z1, 13.12.2026) — les migrations 2026121363xxxx sur l'arbre ENTIER (PGlite). Clé zwilling:messung_alles_1213.
 //   ① les fichiers : additifs (aucun DELETE/DROP/ALTER d'une table existante), seules des fonctions NEUVES, tables neuves
 //      avec RLS et ligne tabellen_klassen, inverses sans effacement
-//   ② clé AUS (absente, « aus ») : lecture et geste refusés (55000), rien écrit ; aucune fonction existante redéfinie
+//   ② clé AUS (absente, « aus ») : lecture et geste refusés (55000), rien écrit ; aucune fonction existante redéfinie ; ⑪ ligne 30 : sous-étapes du LN par Schicht
 //   ③ droits : non connecté, Mitarbeiter, compte sans profil, compte désactivé → 42501 ; un compte ne reçoit QUE les
 //      mesures de son profil PRINCIPAL (un secondaire « lohn » ne voit rien du Lohn) ; les fonctions d'objectif ne
 //      s'appellent pas directement
@@ -80,7 +80,7 @@ describe("① les fichiers", () => {
     const alt = new Set(VORHER);
     const vorNamen = new Set(VORHER.map((x) => x.split(":")[0]));
     const geaendert = nachher.filter((x) => !alt.has(x)).map((x) => x.split(":")[0]).filter((f) => vorNamen.has(f));
-    expect(geaendert).toEqual([]);   // aucune fonction existante redéfinie
+    expect(geaendert).toEqual([]);   // aucune fonction existante redéfinie ; ⑪ ligne 30 : sous-étapes du LN par Schicht
   });
   it("tables neuves : RLS, aucun droit direct, ligne tabellen_klassen", async () => {
     for (const t of ["zwilling_messung_beginn", "zwilling_messung_geste", ...(hat("fakt_stunden") ? ["zwilling_fakt_stunden"] : []), ...(hat("anker_entscheid") ? ["zwilling_anker_entscheid"] : [])]) {
@@ -484,6 +484,44 @@ describe("⑩ ligne 50 — la condition System dans sa propre unité (Planzeilen
     expect(nach).not.toHaveProperty("datenqualitaet");
     expect((await q("select count(*)::int r from public.kraftstoff_lexoffice_belege"))[0].r).toBe(6);
     await W.exec(lies("supabase/migrations/20261213631400_zwilling_messung_system_daten.sql"));
+  });
+});
+
+describe("⑪ ligne 30 — les sous-étapes du LN par Schicht (Freigabe, Versand, Rücklauf, Prüfung)", () => {
+  it.runIf(hat("ln_stufen"))("une étape par sid, la plus avancée ; version courante ; archiviert et hors période ignorés ; sans nom ; droits ; inverse", async () => {
+    await schalter({ [KEY]: "an" });
+    const dok = (id, wurzel, version, zustand, sids, daten = {}, zr = { von: tag(-5), bis: tag(-1) }, extra = {}) => q(`insert into public.ausgangsdokumente
+      (id, wurzel, version, vorlage, sids, zeitraum, zustand, daten, rueckgabe) values ($1, $2, $3, $4, $5, $6::jsonb, $7, $8::jsonb, $9::jsonb)`,
+      [id, wurzel, version, extra.vorlage || "LNW-FWD", sids, J(zr), zustand, J(daten), extra.rueckgabe ? J(extra.rueckgabe) : null]);
+    const E = (art, version, am) => ({ art, version, am, von: "Anna Arndt" });
+    await dok("d30a", "d30a", 1, "Entwurf", ["s30-1"]);                                                            // vorbereitet
+    await dok("d30b", "d30b", 1, "Entwurf", ["s30-2"], { unterschriften: [{ zone: "ln_management", name: "Anna Arndt" }] });  // Büro
+    await dok("d30c", "d30c", 1, "Entwurf", ["s30-3"], { entscheidungen: [E("freigabe", 1, vor(3))] });           // freigegeben
+    await dok("d30d", "d30d", 1, "gesendet", ["s30-4", "s30-1"], { entscheidungen: [E("freigabe", 1, vor(3))] });  // versendet (et s30-1 : la plus avancée)
+    await dok("d30e", "d30e", 1, "zurück erhalten", ["s30-5"], {}, undefined, { rueckgabe: { name: "Bernd Baum.pdf" } });  // Rücklauf da
+    await dok("d30f", "d30f", 1, "unterschrieben", ["s30-6"], { entscheidungen: [E("angenommen", 1, vor(2))] });  // akzeptiert
+    await dok("d30g", "d30g", 1, "unterschrieben", ["s30-7"], { entscheidungen: [E("angenommen", 1, vor(3)), E("korrektur_angefordert", 1, vor(1))] });  // korrektur (la plus récente)
+    await dok("d30h1", "d30h", 1, "gesendet", ["s30-8"]);                                                          // ancienne version…
+    await dok("d30h2", "d30h", 2, "Entwurf", ["s30-8"], { entscheidungen: [E("freigabe", 1, vor(3))] });          // …version 2 : Freigabe de v1 ne vaut pas → vorbereitet
+    await dok("d30i", "d30i", 1, "archiviert", ["s30-9"]);                                                        // archiviert : rien
+    await dok("d30j", "d30j", 1, "gesendet", ["s30-10"], {}, { von: tag(-200), bis: tag(-190) });                // hors période : rien
+    await dok("d30k", "d30k", 1, "gesendet", ["s30-11"], {}, undefined, { vorlage: "JOS-QM-CL-BAU-001" });       // pas un LN : rien
+    const r = await als("lnb", "select public.zwilling_messung_ln_stufen($1::date, $2::date) r", [tag(-14), tag(0)]);
+    expect(r.sids).toEqual({ "s30-1": "versendet", "s30-2": "buero", "s30-3": "freigegeben", "s30-4": "versendet", "s30-5": "unterschrieben",
+      "s30-6": "akzeptiert", "s30-7": "korrektur", "s30-8": "vorbereitet" });
+    expect(r.dokumente).toBe(8);
+    expect(r.quelle).toMatch(/LN-Dokumente/);
+    expect(J(r)).not.toMatch(NAMEN_VERBOTEN);
+    expect(await als("anon", "select public.zwilling_messung_ln_stufen($1::date, $2::date) r", [tag(-14), tag(0)])).toBe("42501");
+    expect(await als("ma", "select public.zwilling_messung_ln_stufen($1::date, $2::date) r", [tag(-14), tag(0)])).toBe("42501");
+    expect(await als("lnb", "select public.zwilling_messung_ln_stufen($1::date, $2::date) r", [tag(0), tag(-14)])).toBe("22023");
+    await ohne(KEY);
+    expect(await als("lnb", "select public.zwilling_messung_ln_stufen($1::date, $2::date) r", [tag(-14), tag(0)])).toBe("55000");
+    await schalter({ [KEY]: "an" });
+    await W.exec(lies("supabase/rollback/20261213631500_zwilling_messung_ln_stufen_inverse.sql"));
+    expect(await als("lnb", "select public.zwilling_messung_ln_stufen($1::date, $2::date) r", [tag(-14), tag(0)])).toBe("42501");
+    expect((await q("select count(*)::int r from public.ausgangsdokumente where id like 'd30%'"))[0].r).toBe(12);
+    await q("grant execute on function public.zwilling_messung_ln_stufen(date, date) to authenticated");
   });
 });
 
