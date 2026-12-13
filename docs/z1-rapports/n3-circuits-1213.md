@@ -252,3 +252,26 @@ Liste passée : les bancs qui citent les fichiers touchés, les bancs-gardes des
 **Passe Europe/Berlin** (après correctif, tête 8690e40cc0) : 1 092 fichiers verts, 3 sautés, **0 rouge**. Tests : 14 263 verts, 4 en échec attendu, 31 sautés.
 
 Bancs du lot (`src/__tests__/n3-circuits-1213/`) : 16 fichiers, plus `vertretung-pglite`. Ils sont verts en UTC et en Berlin.
+
+## Phase 3 : les quatre manques du contre-audit Q2 (clé `n3:q2_reste_1213`)
+
+Fiche : `docs/schalter/n3-q2-reste-1213.md`. Bancs : `src/__tests__/n3-q2-1213/`. Captures : `docs/z1-rapports/captures-n3-q2-1213/`.
+
+| point | commits | migration |
+|---|---|---|
+| 1. Une cloche par sujet et par jour | b4eecf2acd, fusion 32236b0a7e | aucune |
+| 2. Tausch vérifié (fonction, Nachweis, Einweisung) | 911d4cf2ad, b691782a9f, fusion 4e799f2d2c | aucune |
+| 3. Seuils proposés depuis le réel, appliqués seulement après « Ja » | f484c4b268, 3f764ac59a, fusion c747e6ad2b | aucune |
+| 4. Prognose gegen Ist | 4f8d177db0, plus la liste vertretung baf139c7d5 | 20261213660000_n3_prognose_ist (inverse : garde la table) |
+
+**Limite acceptée par le coordinateur pour cette pose : le contrôle du Tausch n'a pas de garde côté serveur.**
+- Les Anträge de Tausch et leurs décisions s'écrivent dans le blob KV `state:sonstige_antraege`. Le contrôle (fonction, Nachweis, Einweisung) est jugé par le client : à la Zusage du collègue, puis au Genehmigen de la Dispo.
+- Un client qui écrirait le blob directement contournerait ce contrôle.
+- Le chemin serveur `team_tausch_*` est archivé (migration 20261130230300, droit d'exécution retiré).
+- Une garde SQL demanderait de recopier le format compact des semaines et le catalogue des fonctions, soit deux autorités qui divergeraient.
+
+Bancs, UTC puis Berlin :
+- bancs du point et bancs qui citent les fichiers touchés : verts ;
+- rouges dus à l'environnement : `banc-spielen` exige Berlin, `tl-antraege-schirm` exige `lanceur-sur.sh` ;
+- `design.klassen-existieren` : délai dépassé sous charge, vert quand il tourne seul ;
+- rouge préexistant de la fusion : `audit-knopf-ohne-grund`, 12 boutons zwillingRegler, aucun de N3.
