@@ -27,7 +27,7 @@ const WARUM = Object.freeze({
 /** La liste « Wann erinnern? ». `an`, `conf2`, `jetzt` : bancs et scènes. */
 export default function WaErinnerung({ week, eins, statusVon, waState, an = undefined, conf2 = undefined, jetzt = undefined }) {
   const ein = an === undefined ? modulVerhaltenAn() : !!an;
-  const q = useQuery({ queryKey: ["zwilling", "verhalten", "conf2"], queryFn: () => sGet("state:conf2", {}), enabled: ein && conf2 === undefined, staleTime: 60000 });
+  const q = useQuery({ queryKey: ["bestaetigung", "zwilling-verhalten", "conf2"], queryFn: () => sGet("state:conf2", {}), enabled: ein && conf2 === undefined, staleTime: 60000 });
   const daten = conf2 !== undefined ? conf2 : q.data;
   const [alle, setAlle] = useState(false);
   const plan = useMemo(() => {
