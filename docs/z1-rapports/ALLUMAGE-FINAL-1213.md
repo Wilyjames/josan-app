@@ -62,21 +62,23 @@ Décision de Z1 (13.12, 12:36) : la pose qui vient porte la candidate ; les clé
 | 27 j | `zwilling:objekt_unterkunft_1213` | 4 (ein_zustand) | — | **absente** | **non** | HF4 (ligne 189, logement) |
 | 27 m | `zwilling:impakt_mehr_1213` | — | — | **absente** | **non** | J2 (ligne 201) |
 | 27 l | `zwilling:fristen_portee_1213` | 16 (fristen_wirken) | — | **absente** | **non** | HF4 (ligne 210) |
+| 27 n | `zwilling:verteilung_sofort_1213` | 3 (katalog_verteilung) | 691000 **absente** | **absente** | **non** | HF4 (ligne 185) |
+| 27 o | `zwilling:planung_lehren_1213` | — | — | **absente** | **non** | HF4 (ligne 203) — doublon avec raccord_36 (t3), à trancher |
 | 27 k | `zwilling:q5_t7_1213` | 4 (ein_zustand) | — | **absente** | **non** | t7 (lignes Q5 : 347, puis 332-349) |
 
 Plus, en pose 2 : les migrations 640100 à 640700 du 3e tour de `zwilling:q6_konzept_1213` (HF3), et le code des branches pas encore fusionnées sous des clés déjà en pose 1 (J2 sous `ma:zwilling_einfach_1213`, Q3 sous `zwilling:raccord_36_1213`). Sans elles, ces clés allumées donnent l'état de la candidate.
 
 ## Pose 2 — état exact sur la fusion
 
-Contrôle sur `z1/zwilling-fusion-1213` @6107ec9d1b (même méthode). Une clé « pas encore fusionnée » attend l'entrée de sa branche ; sa pose 2 ne peut pas partir sans elle.
+Contrôle sur `z1/zwilling-fusion-1213` @2c33c64399 (même méthode). Une clé « pas encore fusionnée » attend l'entrée de sa branche ; sa pose 2 ne peut pas partir sans elle.
 
 | rang | clé | code sur la fusion | fiche sur la fusion | migrations de la fusion qui nomment la clé | remarque |
 |---|---|---|---|---|---|
-| 19 b | `zwilling:eine_verteilung_1213` | oui (2 fichiers) | oui | 690000 | HF4 (181/182) |
+| 19 b | `zwilling:eine_verteilung_1213` | oui (3 fichiers) | oui | 690000 | HF4 (181/182) |
 | 24 e | `zwilling:q1_konzept_1213` | oui (4 fichiers) | oui | — | HF2 (Q1 : 33, 42, 47, 57) |
-| 25 | `zwilling:q2_konzept_1213` | oui (6 fichiers) | oui | — |  |
-| 26 | `zwilling:messung_alles_1213` | oui (6 fichiers) | oui | 630000, 630100, 630200, 630300, 630310, 630320, 630400, 630500, 630600, 630700, 630800, 630900, 630950, 631000, 631100 |  |
-| 27 | `n3:q2_reste_1213` | **pas encore fusionnée** | **non** | — | N3 (lignes 74, 81, 90, 96, 100, 105, 106, 125, 127, 131) |
+| 25 | `zwilling:q2_konzept_1213` | oui (6 fichiers) | oui | 631200 |  |
+| 26 | `zwilling:messung_alles_1213` | oui (9 fichiers) | oui | 630000, 630100, 630200, 630300, 630310, 630320, 630400, 630500, 630600, 630700, 630800, 630900, 630950, 631000, 631100, 631200, 631300, 631400 |  |
+| 27 | `n3:q2_reste_1213` | oui (30 fichiers) | oui | 660000, 660700, 660900 | N3 (lignes 74, 81, 90, 96, 100, 105, 106, 125, 127, 131) |
 | 27 c | `zwilling:material_klassement_1213` | **pas encore fusionnée** | **non** | — | N4 (ligne 135) |
 | 27 d | `zwilling:ort_im_rang_1213` | **pas encore fusionnée** | **non** | — | N4 (ligne 203) |
 | 27 e | `zwilling:material_warum_1213` | **pas encore fusionnée** | **non** | — | N4 (ligne 208) |
@@ -87,16 +89,23 @@ Contrôle sur `z1/zwilling-fusion-1213` @6107ec9d1b (même méthode). Une clé �
 | 27 j | `zwilling:objekt_unterkunft_1213` | oui (1 fichiers) | oui | — | HF4 (ligne 189, logement) |
 | 27 m | `zwilling:impakt_mehr_1213` | **pas encore fusionnée** | **non** | — | J2 (ligne 201) |
 | 27 l | `zwilling:fristen_portee_1213` | **pas encore fusionnée** | **non** | — | HF4 (ligne 210) |
+| 27 n | `zwilling:verteilung_sofort_1213` | **pas encore fusionnée** | **non** | — | HF4 (ligne 185) |
+| 27 o | `zwilling:planung_lehren_1213` | **pas encore fusionnée** | **non** | — | HF4 (ligne 203) — doublon avec raccord_36 (t3), à trancher |
 | 27 k | `zwilling:q5_t7_1213` | **pas encore fusionnée** | **non** | — | t7 (lignes Q5 : 347, puis 332-349) |
 
-### Migrations sur la fusion absentes de la candidate (23)
+### Migrations sur la fusion absentes de la candidate (42)
 
 Toutes additives, à poser avant d'allumer les clés de la pose 2, dans l'ordre des noms :
 
+- `20261213200400_n3_fz_tuev_sortie.sql`
+- `20261213200500_n3_ks_badge.sql`
+- `20261213200600_n3_ln_kw_fehlt_alle.sql`
 - `20261213210000_q7_sicherheit.sql`
 - `20261213210100_q7_glocke_eigene_kopie.sql`
 - `20261213600400_n1_client_fehler_meldung.sql`
 - `20261213610000_zwilling_nur_hauptprofil_ueberall.sql`
+- `20261213620100_n1_eine_hand_regler_einmal.sql`
+- `20261213620200_n1_motor_schalter_einmal.sql`
 - `20261213630000_zwilling_messung_alles.sql`
 - `20261213630100_zwilling_messung_diagnose.sql`
 - `20261213630200_zwilling_messung_au.sql`
@@ -112,7 +121,21 @@ Toutes additives, à poser avant d'allumer les clés de la pose 2, dans l'ordre 
 - `20261213630950_zwilling_messung_notenpunkte.sql`
 - `20261213631000_zwilling_messung_fakt_stunden.sql`
 - `20261213631100_zwilling_messung_stand.sql`
+- `20261213631200_zwilling_messung_notenpunkte_eine_quelle.sql`
+- `20261213631300_zwilling_messung_anker_entscheid.sql`
+- `20261213631400_zwilling_messung_system_daten.sql`
+- `20261213650000_q7b_client_fehler_search_path.sql`
+- `20261213650100_q7b_messung_nur_server_leitung.sql`
+- `20261213650200_q7c_messung_haerten.sql`
+- `20261213650300_zwilling_kette_woche_mahnen.sql`
+- `20261213660000_n3_prognose_ist.sql`
+- `20261213660700_n3_traeger_ohne_recht.sql`
+- `20261213660900_n3_engpass_traeger.sql`
 - `20261213670000_zwilling_nur_hauptprofil_glocke.sql`
 - `20261213670100_zwilling_nur_hauptprofil_kanaele.sql`
 - `20261213680000_konten_hotfix_akte_verknuepfen.sql`
 - `20261213690000_zwilling_eine_verteilung.sql`
+- `20261213695100_n1_glocke_hauptprofil_einmal.sql`
+- `20261213720000_q7c_search_path_hf2_hf5.sql`
+- `20261213720100_q7d_fakt_stunden_verlauf.sql`
+- `20261213720200_q7d_messung_stand_verbandbuch.sql`
