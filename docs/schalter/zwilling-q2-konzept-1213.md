@@ -32,13 +32,21 @@ Fichiers : `src/modules/zwillingRegler/q2/abwesenheitPrognose.js` ; `etape6/comp
 clé + section ; sa règle CSS vit DANS la section) ; `premium/VorausblickPremium.jsx` (section). Scène :
 `etape6/__tests__/browser/vorausblick.html?s=abw[&prem=1]`.
 
+**AN (4) — 6.P7 Dispoteam, un message devient une tâche liée à son objet** : dans Team (fil à deux), « Als Aufgabe
+übernehmen » vaut pour tout message REÇU qui porte un texte (Nachricht, Frage, Verweis, Empfehlung), pas seulement
+l'Empfehlung. La tâche revient au message (`refTabelle` team_nachrichten, `refId` = id du message) et nomme son objet (le
+Verweis : Schicht, Baustelle, Mitarbeiter, Fahrzeug, Dokument ; sinon le Bezug d'écran), avec le libellé que l'app a écrit.
+Une tâche par message (`clientRequestId` dm-msg-<id>) ; la porte du module (`todoFehler`) juge. Fichiers :
+`src/modules/zwillingRegler/q2/nachrichtAufgabe.js` ; `src/modules/dispoteam/komm/KommTeam.jsx` (3 lignes modifiées, 0 ajoutée ;
+la branche AUS garde l'appel d'hier au caractère près). Le tri des demandes par heures en jeu est chez F5b.
+
 **AUS** (absente, « aus », mal écrite) : les trois sortes d'hier, au caractère près ; le Brett d'hier, au caractère près
 (aucune lecture du plan).
 
 **Hors clé (correction d'affichage)** : `reglerPremium/stil.js` — à 390 px, l'écart sous un chiffre (« −96 ») était coupé
 quand la marque « besser » le précédait ; il passe à la ligne.
 
-**Bancs** : `src/modules/zwillingRegler/__tests__/q2-konzept-1213.test.jsx`, `src/modules/anschlaege/__tests__/q2-aushang-schichten-gefahr-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-abwesenheit-prognose-1213.test.jsx`. Scène du Brett : `src/modules/anschlaege/__tests__/browser/q2-brett.html?q2=1&auf=1`. Scène : `hotfix-regler.html?tab=vergleich&premium=1&q2=1&nb=1`.
+**Bancs** : `src/modules/zwillingRegler/__tests__/q2-konzept-1213.test.jsx`, `src/modules/anschlaege/__tests__/q2-aushang-schichten-gefahr-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-abwesenheit-prognose-1213.test.jsx`, `src/modules/dispoteam/__tests__/q2-nachricht-aufgabe-1213.test.js`. Scène du Brett : `src/modules/anschlaege/__tests__/browser/q2-brett.html?q2=1&auf=1`. Scène : `hotfix-regler.html?tab=vergleich&premium=1&q2=1&nb=1`.
 Captures : `docs/z1-rapports/captures-q2-1213/` (2560×1080, 1920×1080, 1440, 390 ; clair et sombre).
 
 **Retour** : retirer la clé de `read_from`. Rien côté serveur.

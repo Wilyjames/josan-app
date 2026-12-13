@@ -131,7 +131,7 @@ Preuve = banc(s) lancé(s) ici, UTC puis Europe/Berlin (compteurs au §1), ou ca
 | 6.P4 | Abwesenheit : heures touchées, couverture, options ; Krankmeldung → remplacement ; prévision | `raccord7-1213.test.jsx`, `ausfall-1213*.test.*` | **PARTIEL** — impact Urlaub et Ausfall sans motif ; Krankmeldung : HORS PORTÉE (santé) ; prévision des absences : **CORRIGÉ Q2** (Vorausblick « Abwesenheiten je KW » : accordé, demandé, Schichten touchées ; banc `q2-abwesenheit-prognose-1213.test.jsx` 6/6 UTC et Berlin ; captures `vorausblick-abwesenheit-*`) |
 | 6.P5 | Anträge : Tausch vérifié (qualification, Einweisung, effets) ; Vorschuss aux bons profils | `impakt-1213.test.jsx` | **PARTIEL** — effets du Tausch ; **MANQUE** : qualification et Einweisung du collègue (le Tausch ne porte ni sa fonction ni l'Einweisung : lecture du plan et de la Personalakte à brancher) ; Vorschuss : routage seul, jamais de calcul |
 | 6.P6 | Zeitbefund : plan, check-in, LN, heures ; Freigabe proposée | `modul-verhalten-1213.test.jsx` | **PARTIEL** — plan contre heures ; check-in et LN : EN COURS F5b (d8bbebc087) |
-| 6.P7 | Dispoteam : message → tâche liée ; tri par heures | — | **MANQUE** — `msgs_aufgabe` reste « geplant » même chez F5b ; tri : EN COURS F5b (6aaeec31e0) |
+| 6.P7 | Dispoteam : message → tâche liée ; tri par heures | **`src/modules/dispoteam/__tests__/q2-nachricht-aufgabe-1213.test.js`** 8/8 UTC et Berlin ; bancs citant KommTeam et la logique Dispoteam : 116 fichiers, 736/736 UTC et Berlin | **CORRIGÉ Q2** (`zwilling:q2_konzept_1213`) : tout message reçu (Nachricht, Frage, Verweis, Empfehlung) → « Als Aufgabe übernehmen » ; la tâche revient au message et nomme son objet (Verweis ou Bezug) ; tri par heures : EN COURS F5b (6aaeec31e0) |
 | 6.T1 | Heute, Mein Zwilling : sa chaîne, une seule prochaine action | `HF5/ma-kette.test.jsx`, `HF5/dein-stand.test.jsx`, `HF5/ma-kette-lesen-pglite.test.js`, `raccord7-1213.test.jsx` | **OK** (`ma:zwilling_einfach_1213`) — reste : « Als Nächstes » pas toujours le maillon le plus grave (rapport Q8 §5) |
 | 6.T2 | Einreichen : qui traite, la suite ; impact calculé au bureau | `q8-ma-app-1213/ma-krank-empfaenger.test.js`, `ma-gesten-pglite.test.js` | **PARTIEL** — destinataires prouvés ; « la suite » : EN COURS J2 (1485f1e8bd) ; impact calculé au bureau : **MANQUE** ; Krank/Unfall : santé |
 | 6.T3 | Profil, Nachweise : prévenu avant expiration, avec les Schichten perdues | `HF5/ma-kette.test.jsx`, `HF5/dein-stand.test.jsx` | **PARTIEL** — dans Heute ; pas d'alerte dans le Profil lui-même |
@@ -169,7 +169,7 @@ Preuve = banc(s) lancé(s) ici, UTC puis Europe/Berlin (compteurs au §1), ou ca
 ## 6. Ce qui reste (manques non corrigés ici, avec la cause)
 
 Manquent partout, F5b et J2 compris : Abschluss (6.L4), Datencenter (6.V2), Chat (6.K2), Notation (6.V4), Tagesbericht
-prérempli (6.A3), Dispoteam message → tâche (6.P7), qualification et Einweisung du
+prérempli (6.A3), qualification et Einweisung du
 collègue dans le Tausch (6.P5), Checkliste par Schicht (6.T6),
 Behinderung → Nachtrag (6.T7), goulot par titulaire (6.A1), titulaire sans le droit (6.V5), regroupement et tri des
 notifications (6.K1), prévisions comparées au réel (5.4, 6.K5), correction automatique des seuils (5.11).
