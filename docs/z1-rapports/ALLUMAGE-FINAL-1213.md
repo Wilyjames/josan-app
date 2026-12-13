@@ -177,6 +177,8 @@ Préparation seulement : rien n'est posé ni allumé par cette session.
    - `20261213730600` : t3 (cité par t6, en attente) ;
    - `20261213730800` : F5b, ligne 104 (team_unterweisung_offen_buero, Z1 14:54) ;
    - `20261213730700` : N4, rend la ligne n3_ereignis_start à zwilling_ereignis_melden, effacée par 730000 (audit t6 a7cb710e0a) — N4 40bf46ebee (corps de N3 661000 + clause material, search_path vide) — à poser APRÈS 730000 ;
+   - `20261213730900` : N3, ligne 160 (réservé par Z1 ; doublon possible avec N1 696200, à trancher) ;
+   - `20261213731000` : t7, lignes 144 et 188 (Mein Zwilling lit la file par profil) ;
    - `20261213696150`, `20261213696200`, `20261213696300` : N1 (Q7c) — numéros antérieurs, cités par Z1 et t6 ; à poser avec sa branche.
 
 Toutes les clés neuves vont en pose 2, sauf la clé propre de la ligne 163 (Notation → classement des candidats, t3) : elle reste éteinte et son allumage est la décision de la propriétaire (Z1, 14:53). `zwilling:material_klassement_1213` est retirée (t3 f80b14ce87 : le tri passe sous `zwilling:q3_konzept_1213`).
