@@ -29,24 +29,32 @@ export const MESSUNG_ZIELE = Object.freeze({
   "unterkunft:leer": { quelle: "leer", text: "Quelle: Verträge × Belegungen (letzte 28 Nächte)" },
   "fahrgemeinschaft:fahrt_person": { quelle: "fahrt_person", text: "Quelle: Antworten der Mitarbeiter-App („Ich komme“, „Kann nicht mitfahren“)" },
   "statistiker:wirtschaft": { quelle: "wirtschaft", text: "Quelle: aktive Projekte × „Wirtschaftlichkeit geprüft“" },
+  // Ligne 124 (Notation) : des faits vers un nombre, que la personne valide — jamais posé en silence.
+  "einsatzleiter:notenpunkte": { quelle: "notenpunkte", text: "Quelle: Kraftstoff-Anfragen ohne Tankbeleg (ab 7 Tagen) und Pünktlichkeits-Vorschläge × Notation" },
+  "chefin:notenpunkte": { quelle: "notenpunkte", text: "Quelle: Kraftstoff-Anfragen ohne Tankbeleg (ab 7 Tagen) und Pünktlichkeits-Vorschläge × Notation" },
 });
 
 /** Les objectifs ajoutés sous la clé (Ist « Arbeitsunfall » des lignes 276 et 324). */
 export const EXTRA_ZIELE = Object.freeze({
   verwaltung: [{ id: "unfall", text: "Jeder Arbeitsunfall im Verbandbuch bearbeitet", regeln: [] }],
   qm: [{ id: "unfall_ursache", text: "Ursache jedes Arbeitsunfalls bewertet", regeln: [] }],
+  einsatzleiter: [{ id: "notenpunkte", text: "Jeder Notenpunkt aus Fakten binnen 2 Werktagen entschieden", regeln: [] }],
+  chefin: [{ id: "notenpunkte", text: "Jeder Notenpunkt aus Fakten binnen 2 Werktagen entschieden", regeln: [] }],
 });
 
 /** Les seuils des objectifs mesurés qui en ont un (le concept, réglable par zwilling_frist « objektiv »). */
 export const MESSUNG_SCHWELLEN = Object.freeze({
   "unterkunft:anpassung": { art: "alter", wert: 2, einheit: "werktage" },
   "statistiker:wirtschaft": { art: "alter", wert: 7, einheit: "tage" },
+  "einsatzleiter:notenpunkte": { art: "alter", wert: 2, einheit: "werktage" },
+  "chefin:notenpunkte": { art: "alter", wert: 2, einheit: "werktage" },
 });
 
 /** Les gestes (la plus petite saisie) et leur texte. */
 export const GESTEN = Object.freeze({
   belegung_angepasst: { text: "Belegung angepasst", profil: "unterkunft" },
   wirtschaft_geprueft: { text: "Wirtschaftlichkeit geprüft", profil: "statistiker" },
+  notenpunkt: { text: "Annehmen", profil: "einsatzleiter" },   // deux gestes : annehmen (la porte de la Notation) / ablehnen (notenpunkt_abgelehnt)
 });
 
 /** Les objectifs du profil ajoutés sous la clé. */
@@ -70,6 +78,7 @@ export function messungFaelle(def, messung) {
     id: txt(f.id), text: txt(f.text) || "Fall", seit: f.seit == null ? null : txt(f.seit), tag: isoTag(f.tag),
     ...(Number.isFinite(Number(f.stunden)) && f.stunden !== null ? { stunden: Number(f.stunden) } : {}),
     ...(f.geste && GESTEN[f.geste] ? { geste: f.geste, ref: txt(f.ref) } : {}),
+    ...(f.geste === "notenpunkt" && f.vorschlag && typeof f.vorschlag === "object" ? { vorschlag: f.vorschlag } : {}),
   }));
   return { faelle, fakten: q.fakten && typeof q.fakten === "object" ? q.fakten : null };
 }
@@ -99,5 +108,5 @@ export function ruheText(r) {
 /** Les gestes ouverts d'un objectif (au plus 6), pour les boutons. */
 export function offeneGesten(faelle) {
   return (Array.isArray(faelle) ? faelle : []).filter((f) => f && f.geste && f.ref).slice(0, 6)
-    .map((f) => ({ art: f.geste, ref: f.ref, text: f.text, knopf: GESTEN[f.geste].text }));
+    .map((f) => ({ art: f.geste, ref: f.ref, text: f.text, knopf: GESTEN[f.geste].text, ...(f.vorschlag ? { vorschlag: f.vorschlag } : {}) }));
 }

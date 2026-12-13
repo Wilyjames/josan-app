@@ -17,21 +17,25 @@ const CSS = `
 .zmg-knopf:hover:not(:disabled){background:color-mix(in oklab,var(--tbd-gold,currentColor) 10%,transparent)}
 .zmg-knopf:focus-visible{outline:2px solid var(--tbd-ring,var(--tbd-gold,currentColor));outline-offset:2px}
 .zmg-knopf:disabled{opacity:.6;cursor:default}
+.zmg-paar{display:inline-flex;flex-wrap:wrap;gap:6px;max-width:100%}
+.zmg-knopf[data-leise]{border-color:var(--tbd-line,currentColor);color:var(--tbd-body,inherit)}
 .zmg-fehler{width:100%;margin:0;font-size:var(--fs-xs,.75rem);color:var(--tbd-gefahr,inherit)}
 @media(pointer:coarse){.zmg-knopf{min-height:var(--tap,48px)}}
 `;
 
-/** gesten : [{ art, ref, text, knopf }] ; onNeu : relire la mesure. `porten` : bancs. */
+const punkte = (d) => { const n = Number(d); return `${n > 0 ? "+" : n < 0 ? "−" : ""}${Math.abs(n).toLocaleString("de-DE")} ${Math.abs(n) === 1 ? "Punkt" : "Punkte"}`; };
+
+/** gesten : [{ art, ref, text, knopf, vorschlag? }] — vorschlag (Notation, ligne 124) : deux gestes, Annehmen / Ablehnen ; onNeu : relire la mesure. `porten` : bancs. */
 export default function MessungGesten({ gesten = [], onNeu = null, porten = null }) {
   const [laeuft, setLaeuft] = useState(null);
   const [fehler, setFehler] = useState({});
   if (!Array.isArray(gesten) || !gesten.length) return null;
   const P = porten || messungPorten();
-  const klick = async (g) => {
+  const klick = async (g, wahl = null) => {
     const k = `${g.art}|${g.ref}`;
     if (laeuft) return;
     setLaeuft(k);
-    const r = await P.gesteSetzen(g.art, g.ref);
+    const r = wahl === "an" ? await P.punktBuchen(g.vorschlag) : await P.gesteSetzen(wahl === "ab" ? "notenpunkt_abgelehnt" : g.art, g.ref);
     setLaeuft(null);
     if (r && r.fehler) { setFehler((f) => ({ ...f, [k]: gesteRefusText(r) })); return; }
     setFehler((f) => { const n = { ...f }; delete n[k]; return n; });
@@ -45,9 +49,20 @@ export default function MessungGesten({ gesten = [], onNeu = null, porten = null
         return (
           <li key={k} data-geste={g.art}>
             <span className="zmg-text">{tt(g.text)}</span>
-            <button type="button" className="zmg-knopf" data-geste="messung-geste" onClick={() => klick(g)} disabled={!!laeuft} aria-busy={laeuft === k ? "true" : undefined}>
-              {tt(g.knopf)}
-            </button>
+            {g.vorschlag ? (
+              <span className="zmg-paar">
+                <button type="button" className="zmg-knopf" data-geste="messung-geste" data-wahl="an" onClick={() => klick(g, "an")} disabled={!!laeuft} aria-busy={laeuft === k ? "true" : undefined}>
+                  {tt("Annehmen")} ({punkte(g.vorschlag.delta)})
+                </button>
+                <button type="button" className="zmg-knopf" data-geste="messung-geste" data-wahl="ab" data-leise="" onClick={() => klick(g, "ab")} disabled={!!laeuft}>
+                  {tt("Ablehnen")}
+                </button>
+              </span>
+            ) : (
+              <button type="button" className="zmg-knopf" data-geste="messung-geste" onClick={() => klick(g)} disabled={!!laeuft} aria-busy={laeuft === k ? "true" : undefined}>
+                {tt(g.knopf)}
+              </button>
+            )}
             {fehler[k] ? <p className="zmg-fehler" role="alert">{tt(fehler[k])}</p> : null}
           </li>
         );

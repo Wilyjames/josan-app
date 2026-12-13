@@ -28,6 +28,7 @@ a lu cette source (`zwilling_messung_beginn`).
 | 315 | Fahrgemeinschaft · `fahrgemeinschaft:fahrt_person` « Jede geplante Person mit bestätigter Fahrt » | `state:fahrgemeinschaften` : chaque Mitfahrer d'une Fahrgemeinschaft d'aujourd'hui ou de demain sans « Ich komme » (`empfangen`) ou avec « Kann nicht mitfahren » (`absagen`) → un cas (sans nom) ; base = personnes eingeteilt | 1 | **mesuré** (sous clé) — 7c92687f2c |
 | 327 | Statistiker · `statistiker:wirtschaft` « Wirtschaftlichkeit jeder aktiven Baustelle aktuell » | projets actifs (`state:projekte`) × geste neuf **« Wirtschaftlichkeit geprüft »** par chantier (un bouton, dans Mein Regelkreis du Statistiker) ; Frist 7 Tage (réglable) | 2 (un geste) | **mesuré** (sous clé) — c6b967c2b7 |
 | 241 | GF · `chefin:entscheidung_2t` (part Vorschuss) + Lohn · `lohn:vorschuss_2t` | `state:sonstige_antraege` lu côté serveur : demandes `typ = vorschuss` en attente, statut et date seuls (jamais le montant) — remplace la lecture navigateur sous la clé | 1 | **mesuré** (sous clé) — f0d6599ec2 |
+| 124 | Einsatzleitung + GF · `einsatzleiter:notenpunkte`, `chefin:notenpunkte` « Jeder Notenpunkt aus Fakten binnen 2 Werktagen entschieden » (Notation : points proposés depuis les faits) | `state:fuelreq` (Anfrage payée, Schicht passée, sans Tankbeleg ≥ 7 jours, règle `belegFehlt`) × barème réglé `state:notation.regeln` → un point PROPOSÉ (rien écrit) ; + propositions Pünktlichkeit en attente ; deux gestes : **Annehmen** (porte `bewertungEinmalig` de la Notation, ses droits) / **Ablehnen** (geste `notenpunkt_abgelehnt`) ; Träger résolu de Einsatzleitung ou GF | 1 + 2 | **mesuré** (sous clé) — migration `20261213630950` |
 
 Hors liste (dit, non mesuré ici) : 338 « canal d'alarme direct Arbeitsunfall → GF » reste une décision de routage, pas une mesure ;
 « Schichten touchées / couvertes » de l'AU : demande le croisement Wochenplan × absence côté serveur — fait seulement si le
@@ -68,9 +69,16 @@ régénère par `node scripts/messung-schalter-manifest.mjs` (`--pruefen` dit s'
 - `src/modules/tagesbericht/__tests__/vertretung-pglite.test.js` : 24/24 (liste des migrations complétée).
 - Les 48 fichiers de `src/modules/zwillingRegler` : verts avec les changements (AUS).
 
+## Revue Träger (Z1/HF2, 13.12)
+
+Les droits passent par le Träger résolu (`zwilling_verteil_profile`), jamais par le drole seul : `zwilling_messung_darf`,
+`zwilling_messung_lesen(p_profil)` (sans argument : profil principal), geste vérifié par le profil de l'objectif ; l'écran lit
+le profil affiché. `630000` corrigée sur place (posée nulle part) ; banc transversal HF2 mergé et vert. La ligne 124 a ajouté à
+`630000` (même raison) le geste `notenpunkt_abgelehnt` et les objectifs `notenpunkte` (Einsatzleitung, GF).
+
 ## Captures
 
 `docs/z1-rapports/captures-mesure-1213/` : 11 profils mesurés × 2560×1080 / 1920 / 1440 / 390 × clair/sombre (88), plus
-`leer/` (sources vides : Verwaltung, Lohn, Unterkunft, 24) — relues ; 0 débordement, 0 select, 0 champ date, 0 texte brut
+`leer/` (sources vides : Verwaltung, Lohn, Unterkunft, 24), `notation/` (Einsatzleitung, GF, 16) — relues ; 0 débordement, 0 select, 0 champ date, 0 texte brut
 (`bericht.json`). Scène : `src/modules/zwillingRegler/messung/__tests__/browser/messung.html`, script
 `scripts/zwilling/messung-captures.mjs`.

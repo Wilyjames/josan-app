@@ -29,6 +29,19 @@ export function messungPorten(rpc = echtesRpc) {
     // Revue Z1/HF2 (13.12) : la lecture d'un profil dont l'appelant est le Träger résolu (le serveur juge) ; sans profil : son principal.
     lesen: (profil = null) => tor("zwilling_messung_lesen", profil ? { p_profil: profil } : {}, rpc),
     gesteSetzen: (art, ref) => tor("zwilling_messung_geste_setzen", { p_art: art, p_ref: ref }, rpc),
+    /** Ligne 124 : le point proposé, ACCEPTÉ par la personne, posé par la porte de la Notation (ses droits, son Verlauf,
+     *  son « einmalig » : un même fait ne compte qu'une fois). */
+    async punktBuchen(v) {
+      try {
+        const { notationRepository } = await import("../../notation/repository.js");
+        const { verlaufAkteur } = await import("../../../lib/verlauf.js");
+        const a = (() => { try { return verlaufAkteur(); } catch { return null; } })();
+        await notationRepository.bewertungEinmalig({ mitarbeiterId: v.mitarbeiterId, quelle: v.quelle, delta: Number(v.delta),
+          refTabelle: v.refTabelle || null, refId: v.refId || null, notiz: `${v.notiz} — aus Fakten vorgeschlagen, angenommen`,
+          erstelltVon: (a && a.name) || null });
+        return { ok: true };
+      } catch { return { fehler: true, code: "" }; }
+    },
   };
 }
 

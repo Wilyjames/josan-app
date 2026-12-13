@@ -283,6 +283,52 @@ describe("④ chaque objectif", () => {
   });
 });
 
+describe("④b ligne 124 — Notation : des points proposés depuis les faits", () => {
+  const FUEL = { anfragen: [
+      { id: "a1", maId: "ma-anna", name: "Anna Arndt", schichtInfo: { datum: tag(-10) } },
+      { id: "a2", maId: "ma-bernd", name: "Bernd Baum", schichtInfo: { datum: tag(-10) } },
+      { id: "a3", maId: "ma-anna", name: "Anna Arndt", schichtInfo: { datum: tag(-3) } },
+      { id: "a4", maId: "ma-anna", name: "Anna Arndt", schichtInfo: { datum: tag(-10) }, belegVerlust: { am: tag(-2) } },
+      { id: "a5", maId: "ma-anna", name: "Anna Arndt", schichtInfo: { datum: tag(-10) } },
+      { id: "a6", maId: "ma-anna", name: "Anna Arndt", betragFreigegeben: 0, schichtInfo: { datum: tag(-10) } },
+    ],
+    transaktionen: [
+      { id: "t1", anfrageId: "a1", betrag: 40, gesendetAm: vor(9) },
+      { id: "t2", anfrageId: "a2", betrag: 40, gesendetAm: vor(9) },
+      { id: "t3", anfrageId: "a3", betrag: 40, gesendetAm: vor(3) },
+      { id: "t4", anfrageId: "a4", betrag: 40, gesendetAm: vor(9) },
+      { id: "t5", anfrageId: "a5", betrag: 40, gesendetAm: vor(9) },
+      { id: "t6", anfrageId: "a6", betrag: 0, gesendetAm: vor(9) },
+    ],
+    belege: [{ id: "b2", transaktionId: "t2", status: "eingereicht" }, { id: "b5", transaktionId: "t5", status: "fehlt" }],
+    rueckzahlungen: [] };
+  it.runIf(hat("notenpunkte"))("Tankbeleg fehlt ≥ 7 jours → proposé au barème réglé (a1, a5) ; Beleg là, trop récent, Belegverlust, 0 € : rien ; rien écrit", async () => {
+    await schalter({ [KEY]: "an" });
+    await kv("state:fuelreq", FUEL);
+    await kv("state:notation", { bewertungEreignisse: [], stellungnahmen: [], regeln: { deltas: { tankbeleg_fehlt: -3 } },
+      notenVorschlaege: [{ id: "v1", quelle: "puenktlichkeit", status: "vorgeschlagen", createdAt: vor(3) }, { id: "v2", status: "angenommen" }] });
+    const vorher = (await q("select value r from public.app_state where key = 'state:notation'"))[0].r;
+    const r = (await lesen("einsatzleiter")).quellen.notenpunkte;
+    expect(r.faelle.filter((f) => f.vorschlag).map((f) => [f.ref, f.vorschlag.delta, f.vorschlag.mitarbeiterId])).toEqual([["tb:a1", -3, "ma-anna"], ["tb:a5", -3, "ma-anna"]]);
+    expect(r.faelle.find((f) => f.ref === "tb:a1").text).toBe("Anna Arndt: Tankbeleg fehlt seit 9 Tagen → -3 Punkte");
+    expect(r.faelle.filter((f) => !f.vorschlag)).toHaveLength(1);   // v1 Pünktlichkeit offen
+    expect(J(r)).not.toMatch(/"betrag"|€|Euro/);
+    expect((await q("select value r from public.app_state where key = 'state:notation'"))[0].r).toBe(vorher);
+    expect(J((await lesen("chefin")).quellen.notenpunkte)).toBe(J(r));
+  });
+  it.runIf(hat("notenpunkte"))("source désactivée → aucun point ; point posé ou refusé → le fait se tait ; droits", async () => {
+    await kv("state:notation", { bewertungEreignisse: [], regeln: { aktiv: { tankbeleg_fehlt: false } }, notenVorschlaege: [] });
+    expect((await lesen("einsatzleiter")).quellen.notenpunkte.faelle).toEqual([]);
+    await kv("state:notation", { bewertungEreignisse: [{ id: "e1", quelle: "tankbeleg_fehlt", refId: "a1", delta: -2 }], notenVorschlaege: [] });
+    expect((await lesen("einsatzleiter")).quellen.notenpunkte.faelle.map((f) => f.ref)).toEqual(["tb:a5"]);
+    expect(await als("lnb", "select public.zwilling_messung_geste_setzen('notenpunkt_abgelehnt', 'tb:a5') r")).toBe("42501");
+    expect((await als("einsatzleiter", "select public.zwilling_messung_geste_setzen('notenpunkt_abgelehnt', 'tb:a5') r")).ok).toBe(true);
+    expect((await lesen("einsatzleiter")).quellen.notenpunkte.faelle).toEqual([]);
+    expect((await q("select profil r from public.zwilling_messung_geste where art = 'notenpunkt_abgelehnt'"))[0].r).toBe("einsatzleiter");
+    expect(await als("lnb", "select public.zwilling_messung_lesen('einsatzleiter') r")).toBe("42501");
+  });
+});
+
 describe("⑤ donnée vide et « seit »", () => {
   it.runIf(hat("miete"))("magasin vide → basis 0 ; illisible → la source manque (jamais un zéro)", async () => {
     await kv("state:material", { miete: [] });

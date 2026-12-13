@@ -139,6 +139,32 @@ describe("② AN : chaque objectif a sa source", () => {
     expect([z.stand, z.spaet, z.imTakt, z.unbekannt]).toEqual(["abweichung", 1, 1, 1]);
     expect(z.gesten.map((g) => g.knopf)).toEqual(["Wirtschaftlichkeit geprüft", "Wirtschaftlichkeit geprüft"]);
   });
+  it("124 Notation : un point proposé en retard (2 Werktage), un im Takt ; deux gestes Annehmen (−2 Punkte) / Ablehnen", async () => {
+    const z = zielVon(await mit("einsatzleiter"), "notenpunkte");
+    expect([z.stand, z.spaet, z.imTakt]).toEqual(["abweichung", 1, 1]);
+    expect(z.gesten).toHaveLength(1);
+    expect(z.gesten[0].vorschlag).toMatchObject({ quelle: "tankbeleg_fehlt", delta: -2 });
+    await lade({ [LS]: "an", [KEY]: "an" });
+    const { ProfilZieleVollAnsicht } = await import("../../leitstand/ProfilZieleVoll.jsx");
+    const { profilZieleVoll } = await import("../../leitstand/ziele.js");
+    const html = r(h(ProfilZieleVollAnsicht, { drole: "einsatzleiter", r: profilZieleVoll("einsatzleiter", KOMPASS, { heute: HEUTE, messung: MESSUNG }) }));
+    expect(html).toContain("Annehmen (−2 Punkte)");
+    expect(html).toContain("Ablehnen");
+    expect(zielVon(await mit("chefin"), "notenpunkte").stand).toBe("abweichung");
+  });
+  it("124 : Annehmen passe par la porte de la Notation (einmalig), jamais en silence ; Ablehnen par le geste", async () => {
+    await lade({ [KEY]: "an" });
+    const aufrufe = [];
+    vi.doMock("../../../notation/repository.js", () => ({ notationRepository: { bewertungEinmalig: async (a) => { aufrufe.push(a); return { id: "e1" }; } } }));
+    const { messungPorten } = await import("../laden.js");
+    const rpc = async (name, args) => { aufrufe.push([name, args]); return { ok: true }; };
+    const P = messungPorten(rpc);
+    expect(await P.punktBuchen(MESSUNG.quellen.notenpunkte.faelle[0].vorschlag)).toEqual({ ok: true });
+    expect(aufrufe[0]).toMatchObject({ mitarbeiterId: "ma-a", quelle: "tankbeleg_fehlt", delta: -2, refTabelle: "fuelreq", refId: "a1", notiz: "Tankbeleg fehlt seit 9 Tagen — aus Fakten vorgeschlagen, angenommen" });
+    await P.gesteSetzen("notenpunkt_abgelehnt", "tb:a1");
+    expect(aufrufe[1]).toEqual(["zwilling_messung_geste_setzen", { p_art: "notenpunkt_abgelehnt", p_ref: "tb:a1" }]);
+    vi.doUnmock("../../../notation/repository.js");
+  });
   it("source non lue → « nicht gemessen » ; jamais « erreicht » sans mesure ; « Alles erledigt » jamais faux", async () => {
     const res = await mit("material", { quellen: {}, lokal: {}, gelesen: false });
     expect(zielVon(res, "miete").stand).toBe("nicht_gemessen");
