@@ -1,5 +1,5 @@
 -- Copie au caractère près des trois fonctions de 20261213627100_q5_t7_szenario_genau.sql (t7, branche z1/rouge-t7-1213
--- @30cbae0414) : la référence du banc q6-uebernehmen-1213-pglite (640700 part du corps le plus récent). Pas une migration.
+-- @30cbae0414) : la référence du banc q6-annehmen-t7-730300-pglite (730300 part du corps le plus récent). Pas une migration.
 
 create or replace function public.zwilling_q5_t7_an()
 returns boolean language sql stable security definer set search_path = '' as $$

@@ -3,7 +3,7 @@
 -- les demande jamais. Cet inverse, EN PLUS :
 --   · ferme übernehmen et angewendet (plus aucun appel du bureau) ;
 --   · rend à zwilling_szenario_rechnen, zwilling_szenario_speichern (texte de 20261213153000) et zwilling_szenario_annehmen
---     (texte de 20261213627100, t7) leur texte d'hier, recopié au caractère près ;
+--     (texte de 20261213090000) leur texte d'hier, recopié au caractère près ;
 --   · resserre la contrainte zwilling_szenario.art à ('frist', 'vertretung', 'baustelle_stopp') en NOT VALID : les scénarios
 --     du plan déjà enregistrés restent, avec leur Verlauf ; aucune ligne n'est effacée ni modifiée.
 -- RIEN n'est effacé : ni table, ni ligne, ni fonction.
@@ -86,7 +86,7 @@ begin
 end;
 $$;
 
--- le texte de 20261213627100 (t7, le corps le plus récent avant 640700), au caractère près
+-- le texte de 20261213090000
 create or replace function public.zwilling_szenario_annehmen(p_id uuid)
 returns jsonb language plpgsql volatile security definer set search_path = '' as $$
 declare
@@ -104,11 +104,6 @@ begin
   if not found then raise exception 'Unbekanntes Szenario' using errcode = '22023'; end if;
   if s.modus = 'training' then raise exception 'Eine Übung ändert nichts' using errcode = '0A000'; end if;
   if s.angenommen_am is not null or s.verworfen_am is not null then raise exception 'Szenario bereits abgeschlossen' using errcode = '22023'; end if;
-  -- t7 · Q5 348 (clé zwilling:q5_t7_1213) : « exactement ce qui a été simulé » — si la base de la simulation a changé depuis
-  -- (une Frist d'un des Abläufe touchés, ou une Vertretung), le résultat montré n'est plus vrai : rien n'est appliqué.
-  if public.zwilling_q5_t7_an() and public.zwilling_szenario_veraltet(s.art, s.eingaben, s.erstellt_am) then
-    raise exception 'Seit der Simulation geändert' using errcode = 'PT409';
-  end if;
   if s.art = 'frist' then
     for e in select value from jsonb_array_elements(s.eingaben -> 'fristen') loop
       perform public.zwilling_frist_setzen('schritt', (e ->> 'modell') || '#' || (e ->> 'nr'), 'firma', '', (e ->> 'wert')::numeric, 'werktage',
@@ -126,8 +121,7 @@ begin
   end if;
   update public.zwilling_szenario set angenommen_am = now(), angenommen_von = ich where id = p_id;
   insert into public.zwilling_regler_verlauf (art, ziel, vorher, nachher, von, von_profil)
-  values ('szenario', s.id::text, null, jsonb_build_object('titel', s.titel, 'art', s.art, 'eingaben', s.eingaben)
-          || case when public.zwilling_q5_t7_an() then jsonb_build_object('ergebnis', s.ergebnis, 'simuliert_am', s.erstellt_am) else '{}'::jsonb end, ich, v_wer);
+  values ('szenario', s.id::text, null, jsonb_build_object('titel', s.titel, 'art', s.art, 'eingaben', s.eingaben), ich, v_wer);
   return jsonb_build_object('id', p_id, 'angenommen', true);
 end;
 $$;
