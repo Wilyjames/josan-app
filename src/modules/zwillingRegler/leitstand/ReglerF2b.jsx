@@ -18,7 +18,8 @@ import { GLIEDER } from "../stundenKette.js";
 import { fristGefunden } from "./fristenWirken.js";
 import { anteileAusHistorie, sollJeGliederVoll, ketteVoll } from "./kette.js";
 import { useLeitstandDaten, leitstandPorten, refusText } from "./laden.js";
-import { SIM_ARTEN, SERVER_ART, serverEingaben, simulierenGemeinsam, vorschauZeilen, vergleichen } from "./simulator.js";
+import { SIM_ARTEN, SIM_ARTEN_Q6, EINSTELLUNG_ELEMENTE, SERVER_ART, serverEingaben, simulierenGemeinsam, vorschauZeilen, vergleichen } from "./simulator.js";
+import { FRISTEN_KATALOG } from "./fristenWirken.js";
 import { zeitraumFenster } from "./ausnahmen.js";
 import { lernenMonat, querwirkung } from "./lernen.js";
 import { f2bLernenLeser, f2bZusatz } from "./szeneF2b.js";
@@ -194,7 +195,12 @@ export function GliederVoll({ daten, parameter = {}, lesen = null, zuFrist = () 
 // ------------------------------------------------------------
 //  VERGLEICH
 // ------------------------------------------------------------
-const VERGLEICH_ARTEN = ["ausfall_personal", "plan_baustelle", "vertretung", "ablauf_ausfall", "machbarkeit", "einstellung"];
+// HF3 (arbitrage Z1, 13.12) : « ablauf_ausfall » reste au Netz Cockpit (compté là, jamais « nicht gelesen » ici) ;
+// « einstellung » = le moteur de Q6 (zwilling_hebel_rejeu), proposé seulement sous sa clé.
+const VERGLEICH_ARTEN = ["ausfall_personal", "plan_baustelle", "vertretung", "machbarkeit", "einstellung"];
+const artenF2b = () => [...SIM_ARTEN, ...(q6An() ? SIM_ARTEN_Q6.filter((a) => a.key === "einstellung") : [])].filter((a) => VERGLEICH_ARTEN.includes(a.key));
+const SCHRAUBEN = FRISTEN_KATALOG.filter((f) => f.art === "objektiv" && EINSTELLUNG_ELEMENTE.includes(f.element));
+const WERTE = Object.freeze({ stunden: [24, 48, 72, 96], tage: [1, 2, 3, 5], werktage: [1, 2, 3, 5] });
 const FEHLER_TEXT = Object.freeze({ plan_fehlt: "Der Plan der nächsten Woche oder die Stammdaten sind nicht gelesen.", nicht_gelesen: "Nicht gelesen — bitte erneut versuchen.", ungueltig: "Diese Einstellung ist nicht gültig.", unbekannt: "Unbekannte Sorte." });
 
 function Wahl({ name, w, setW, optionen, gespeichert }) {
@@ -203,10 +209,10 @@ function Wahl({ name, w, setW, optionen, gespeichert }) {
   return (
     <ZpKarte anker={`zwilling.regler.vergleich.${name}`}>
       <div data-szenario-seite={name} style={{ display: "contents" }} />
-      <ZpKopf marke={`${tt("Szenario")} ${name}`} titel={tt((SIM_ARTEN.find((a) => a.key === art) || { label: art === "gespeichert" ? "Gespeichert" : "Sorte wählen" }).label)} klein zeichen={false}
-        satz={tt((SIM_ARTEN.find((a) => a.key === art) || { satz: art === "gespeichert" ? "Ein gespeichertes Szenario mit seinem Ergebnis." : "" }).satz)} />
+      <ZpKopf marke={`${tt("Szenario")} ${name}`} titel={tt((artenF2b().find((a) => a.key === art) || { label: art === "gespeichert" ? "Gespeichert" : "Sorte wählen" }).label)} klein zeichen={false}
+        satz={tt((artenF2b().find((a) => a.key === art) || { satz: art === "gespeichert" ? "Ein gespeichertes Szenario mit seinem Ergebnis." : "" }).satz)} />
       <ul className="f2b-wahl" aria-label={tt("Sorte")}>
-        {SIM_ARTEN.filter((a) => VERGLEICH_ARTEN.includes(a.key)).map((a) => knopf(art === a.key, () => setW({ art: a.key }), tt(a.label), a.key))}
+        {artenF2b().map((a) => knopf(art === a.key, () => setW({ art: a.key }), tt(a.label), a.key))}
         {gespeichert.length ? knopf(art === "gespeichert", () => setW({ art: "gespeichert" }), tt("Gespeichert"), "gespeichert") : null}
       </ul>
       {art === "ausfall_personal" ? (
@@ -225,8 +231,8 @@ function Wahl({ name, w, setW, optionen, gespeichert }) {
       ) : null}
       {art === "einstellung" ? (
         <>
-          {optionen.schritte.length ? <ul className="f2b-wahl" aria-label={tt("Schritt")}>{optionen.schritte.slice(0, 12).map((s) => knopf(w.schritt === s.id, () => setW({ ...w, schritt: s.id, ablaufId: s.ablaufId, nr: s.nr }), s.name, s.id))}</ul> : <ZpLeer neutral titel={tt("Abläufe des Netzes nicht gelesen")} />}
-          <ul className="f2b-wahl" aria-label={tt("Frist")}>{[1, 2, 3, 5].map((n) => knopf(w.wert === n, () => setW({ ...w, wert: n }), `${n} ${tt(n === 1 ? "Werktag" : "Werktage")}`, n))}</ul>
+          <ul className="f2b-wahl" aria-label={tt("Stellschraube")}>{SCHRAUBEN.map((f) => knopf(w.element === f.element, () => setW({ art, element: f.element }), tt(f.wo), f.element))}</ul>
+          {w.element ? <ul className="f2b-wahl" aria-label={tt("Wert")}>{(WERTE[(SCHRAUBEN.find((f) => f.element === w.element) || {}).einheit] || WERTE.tage).map((n) => knopf(w.wert === n, () => setW({ ...w, wert: n }), String(n), n))}</ul> : null}
         </>
       ) : null}
       {art === "gespeichert" ? <ul className="f2b-wahl" aria-label={tt("Szenario")}>{gespeichert.map((s) => knopf(w.id === s.id, () => setW({ ...w, id: s.id }), s.titel, s.id))}</ul> : null}
@@ -235,7 +241,7 @@ function Wahl({ name, w, setW, optionen, gespeichert }) {
 }
 
 const bereitF2b = (w) => (w.art === "ausfall_personal" ? !!w.funktion && !!w.anzahl : w.art === "plan_baustelle" ? !!w.baustelle
-  : w.art === "vertretung" ? (w.abwesend || []).length > 0 : w.art === "ablauf_ausfall" ? !!w.funktionId : w.art === "einstellung" ? !!w.schritt && !!w.wert
+  : w.art === "vertretung" ? (w.abwesend || []).length > 0 : w.art === "ablauf_ausfall" ? !!w.funktionId : w.art === "einstellung" ? !!w.element && w.wert != null
     : w.art === "machbarkeit" ? true : w.art === "gespeichert" ? !!w.id : false);
 
 /** Le tableau côte à côte (pur, pour les bancs). */
@@ -301,7 +307,7 @@ export function VergleichVoll({ daten, P, lesen = null, extra = null }) {
   const rechnen = async (w) => {
     if (w.art === "gespeichert") { const s = gespeichert.find((x) => x.id === w.id); return s ? vorschauZeilen(s.art, s.ergebnis) : null; }
     if (w.art === "vertretung") return vorschauZeilen("vertretung", await P.vorschau("vertretung", { abwesend: w.abwesend || [], vertretung: {} }));
-    if (w.art === "einstellung") return simulierenGemeinsam("einstellung", { entwurf: { art: "frist", ablaufId: w.ablaufId, nr: w.nr, wert: w.wert } }, ctx, null);
+    if (w.art === "einstellung") return simulierenGemeinsam("einstellung", { element: w.element, wert: w.wert }, { ...ctx, hebelRejeu: (P && P.hebelRejeu ? P : leitstandPorten()).hebelRejeu }, null);
     return simulierenGemeinsam(w.art, w, ctx, (art, e) => P.vorschau(art, e));
   };
   const beide = async () => {
@@ -317,7 +323,7 @@ export function VergleichVoll({ daten, P, lesen = null, extra = null }) {
     const w = seite === "A" ? a : b; const r = erg && (seite === "A" ? erg.a : erg.b);
     const sa = SERVER_ART[w.art]; const e = sa ? serverEingaben(w.art, w, r) : null;
     if (!e || typeof P.speichern !== "function") return;
-    const t = `${tt((SIM_ARTEN.find((x) => x.key === w.art) || {}).label || w.art)} · ${heute}`;
+    const t = `${tt((artenF2b().find((x) => x.key === w.art) || {}).label || w.art)} · ${heute}`;
     const x = await P.speichern({ titel: t, art: sa, modus: "training", eingaben: e });
     setMeldung(x && !x.fehler ? { text: "Als Übung gespeichert — sie ändert nichts." } : { fehler: true, text: refusText(x) });
   };
@@ -349,6 +355,7 @@ export function VergleichVoll({ daten, P, lesen = null, extra = null }) {
               ))}
             </ZpListe>
           ) : null}
+          {erg && [a, b].some((w) => !SERVER_ART[w.art]) ? <p className="zp-zeile-meta" data-anker="zwilling.regler.vergleich.uebung-hinweis" style={{ margin: 0 }}>{tt("„Als Übung speichern“ gibt es hier nur für „Baustelle fällt aus“. Die anderen Sorten speicherst du im Vergleich des Reglers als Entwurf.")}</p> : null}
         </ZpKarte>
       </div>
     </Zp>

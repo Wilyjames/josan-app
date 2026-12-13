@@ -24,7 +24,7 @@ import { vergleichUrteil } from "./modellVoll.js";
 import { q2An } from "../q2/schalter.js";   // Q2 (13.12) : « Neue Baustelle » sous zwilling:q2_konzept_1213 (AUS : les trois sortes d'hier)
 import { NEUE_BAUSTELLE, neueBaustelleSimulieren } from "../q2/neueBaustelle.js";
 import { q6An } from "../q6/schalter.js";   // Q6 l.136/143 : « Einstellung testen » dans le même simulateur (AUS : rien)
-import { SIM_ARTEN_Q6, einstellungZeilen, simulierenGemischt, PLAN_ARTEN, planAktionen, EREIGNIS_ARTEN, EREIGNIS_START, ereignisZeilen } from "../leitstand/simulator.js";
+import { SIM_ARTEN_Q6, EINSTELLUNG_ELEMENTE, einstellungZeilen, simulierenGemischt, PLAN_ARTEN, planAktionen, EREIGNIS_ARTEN, EREIGNIS_START, ereignisZeilen } from "../leitstand/simulator.js";
 import { FRISTEN_KATALOG } from "../leitstand/fristenWirken.js";
 
 const ARTEN_HIER = ["ausfall_personal", "plan_baustelle", "vertretung"];
@@ -39,7 +39,7 @@ const gemischtSchritte = (w) => [
   ...(w.unterkunft ? [{ art: "unterkunft_weg", unterkunft: w.unterkunft }] : []),
   ...(w.element && w.wert != null ? [{ art: "einstellung" }] : []),
 ];
-const SCHRAUBEN = FRISTEN_KATALOG.filter((f) => f.art === "objektiv" || f.art === "vorwarnung");
+const SCHRAUBEN = FRISTEN_KATALOG.filter((f) => f.art === "objektiv" && EINSTELLUNG_ELEMENTE.includes(f.element));   // HF3 : les Stellschrauben que zwilling_hebel_rejeu rejoue (un seul moteur)
 const schraube = (el) => SCHRAUBEN.find((f) => f.element === el) || null;
 const FEHLER_GRUND = Object.freeze({   // Q6 : jamais un résultat muet — la raison en clair
   nur_traeger: "Nur Geschäftsführung oder Lohnbüro sehen die Vorschuss-Anträge.",

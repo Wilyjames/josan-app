@@ -157,13 +157,16 @@ describe("③ le simulateur commun", () => {
     expect(c).toMatchObject({ fehler: "nicht_gelesen" });
     expect(vorschau).not.toHaveBeenCalled();
   });
-  it("Machbarkeit et Einstellung testen : même entrée, repli honnête", () => {
-    expect(SIM_ARTEN.map((x) => x.key)).toEqual(expect.arrayContaining(["machbarkeit", "einstellung"]));
+  // HF3 (arbitrage Z1) : « Einstellung testen » = le moteur de Q6 (zwilling_hebel_rejeu) seul ; plus de rejeu local ici.
+  it("Machbarkeit et Einstellung testen : même entrée, repli honnête", async () => {
+    expect(SIM_ARTEN.map((x) => x.key)).toEqual(expect.arrayContaining(["machbarkeit"]));
+    expect(SIM_ARTEN.map((x) => x.key)).not.toContain("einstellung");
     expect(simulieren("machbarkeit", {}, { week: woche() })).toMatchObject({ fehler: "plan_fehlt" });
     const m = simulieren("machbarkeit", {}, { week: woche(), weeks: [woche()], machbarkeit: { sd: { mitarbeiter: [] } } });
     expect(m.fehler).toBeUndefined();
     expect(m.zeilen.map((z) => z.key)).toEqual(["posten", "luecken"]);
-    expect(simulieren("einstellung", { entwurf: { art: "frist" } }, {})).toMatchObject({ fehler: "nicht_gelesen" });
+    expect(simulieren("einstellung", { entwurf: { art: "frist" } }, {})).toMatchObject({ fehler: "unbekannt" });
+    expect(await simulierenGemeinsam("einstellung", { element: "ln_3t", wert: 2 }, {}, null)).toMatchObject({ fehler: "aus" });   // clé Q6 éteinte
   });
 });
 
