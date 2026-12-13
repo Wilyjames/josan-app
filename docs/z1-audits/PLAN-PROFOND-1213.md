@@ -130,3 +130,10 @@ Aucune session ne reste sans travail.
 | Q10 | mode sombre et accessibilité (contraste, focus, aria) sur tous les écrans | captures et bancs |
 | Q11 | performance : build Vite, taille des morceaux, temps de rendu des grandes vues, lectures lentes | mesures avant et après |
 | Q12 | repasser toute la suite sur la tête de fusion la plus récente (après les fusions), tranche par tranche | compteurs |
+
+## 8. Voie HOTFIX : priorité absolue
+
+- **Qui :** une session cloud est réservée aux hotfix de la propriétaire. Elle ne fait rien d'autre, et elle passe avant tout lot.
+- **Ordre :** un hotfix va dans la voie HOTFIX, puis la PORTE le contrôle, puis il est posé en staging et en prod tout de suite, avant les autres lots.
+- **Ce qu'un hotfix doit faire :** corriger la cause exacte, pas le symptôme. Il refait l'écran en ultra premium (390 et 1440 px, clair et sombre). Il prouve sa correction par des bancs reprenant les chiffres de la capture de la propriétaire, et par des captures avant et après relues.
+- **HF1 (13.12 08:14) :** « Kette der Stunde ». Les chiffres sont faux (Durchgeführt 0 h et faux Engpass ; Nachgewiesen 0 h « ohne Verlust » ; « System in Ordnung » sans mesure) et l'écran est trop pauvre. Session « Z1 HOTFIX 1 », branche `z1/hotfix-kette-1213`, clés `fix:stundenkette_wahrheit_1213` et `zwilling:kette_premium_1213`.
