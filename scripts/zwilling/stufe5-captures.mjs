@@ -61,6 +61,10 @@ try {
     await S.ruhe(15000);
     await page.getByRole("tab", { name: "Selbstständigkeit" }).first().click().catch(async () => { await page.getByText("Selbstständigkeit", { exact: true }).first().click(); });
     await S.ruhe(15000); await warten(800);
+    const legende = page.locator('[data-stufe="5"]').first();
+    if (await legende.count()) { await legende.scrollIntoViewIfNeeded(); await warten(300); }
+    await page.screenshot({ path: `${OUT}/stufe5-legende-${flag("aus") ? "aus" : "an"}-${w}.png` });
+    const legendeText = (await legende.count()) ? (await legende.innerText()).replace(/\s+/g, " ") : "";
     const such = page.locator('input[placeholder^="Suchen: Eintrag"]').first();
     await such.fill("Aufgabe überfällig"); await warten(600);
     const ziel = page.locator(`[data-autonomie="${AUFGABE}"]`).first();
@@ -81,7 +85,7 @@ try {
       await warten(300);
       await page.screenshot({ path: `${OUT}/stufe5-moeglich-${w}.png` });
     }
-    bericht.push({ w, ...m, fehler: fehler.slice(0, 5) });
+    bericht.push({ w, legende: legendeText, ...m, fehler: fehler.slice(0, 5) });
     await S.ctx.close();
   }
 } finally { await B.zu(); }

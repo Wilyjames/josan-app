@@ -18,6 +18,11 @@ import { Stufe5Zeile } from "../stufe5/Stufe5Zeile.jsx"; import { useStufe5, stu
 const SEITE = 30;
 const norm = (s) => String(s || "").toLocaleLowerCase("de").normalize("NFD").replace(/[̀-ͯ]/g, "");
 const KURZ = { 1: "Melden", 2: "Vorschlagen", 3: "Nach Ja", 4: "Selbst", 5: "Lernt" };
+// Z1 A5 (13.12) : clé zwilling:stufe5_1213 allumée — la légende du niveau 5 dit la vérité (AUS : « Lernt selbst · Noch nicht verfügbar. » comme hier)
+const stufe5Legende = (s5, zeilen) => {
+  const moeglich = Object.keys(s5.je).length, auf5 = zeilen.filter((x) => x.stufe === 5).length;
+  return `${tt("passt eigene Schwellen an")} (${moeglich} ${tt(moeglich === 1 ? "Zeile möglich" : "Zeilen möglich")}, ${auf5} ${tt("auf Stufe 5")})`;
+};
 
 function Leiter({ z, darf, laeuft, setze, s5 = null }) {
   const n = naechsteStufe(z);
@@ -82,8 +87,8 @@ export default function AutonomiePremium({ P, melden, start = null }) {
         </div>
         <ul className="zr-stufen-leg">
           {STUFEN.map((s) => (
-            <li key={s.n} data-stufe={s.n}><b>{s.n < 5 ? <i className={`zr-v${s.n}`} /> : <i style={{ border: "1px dashed var(--tbd-line)" }} />}{s.n} · {tt(s.name)}</b>
-              <small>{s.n < 5 ? `${vert.je[s.n]} ${tt(vert.je[s.n] === 1 ? "Zeile" : "Zeilen")} · ` : ""}{tt(s.rolle)}</small></li>
+            <li key={s.n} data-stufe={s.n}><b>{s.n < 5 ? <i className={`zr-v${s.n}`} /> : <i style={{ border: "1px dashed var(--tbd-line)" }} />}{s.n} · {tt(s.n === 5 && s5 ? "Beobachter" : s.name)}</b>
+              <small>{s.n < 5 ? `${vert.je[s.n]} ${tt(vert.je[s.n] === 1 ? "Zeile" : "Zeilen")} · ` : ""}{s.n === 5 && s5 ? stufe5Legende(s5, zeilen) : tt(s.rolle)}</small></li>
           ))}
         </ul>
       </section>
