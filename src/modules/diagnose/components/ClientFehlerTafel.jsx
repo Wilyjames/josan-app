@@ -43,7 +43,7 @@ function TafelInhalt({ darf = true, client = null }) {   // N1 (13.12) : `client
                   <tr>
                     <td>{String(z.tag)}</td><td><code>{z.ziel}</code></td><td><code>{z.sqlstate}</code></td><td>{String(z.n)}</td>
                   </tr>
-                  {z.meldung && <tr data-anker="cf-meldung"><td colSpan={4} style={{ fontSize: 12, opacity: 0.8, overflowWrap: "anywhere", paddingTop: 0 }}>↳ {tt("Meldung")}: {z.meldung}</td></tr>}
+                  {z.meldung && <tr data-anker="cf-meldung"><td colSpan={4} style={{ fontSize: "var(--fs-sm)", opacity: 0.8, overflowWrap: "anywhere", paddingTop: 0 }}>↳ {tt("Meldung")}: {z.meldung}</td></tr>}
                 </Fragment>
               ))}
             </tbody>
