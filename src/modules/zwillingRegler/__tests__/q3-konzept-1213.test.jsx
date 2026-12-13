@@ -6,7 +6,8 @@
 //   ④ A1 : le Planungsassistent reçoit le Soll de couverture de la boucle ;
 //   ⑤ R3 : Unterkunft et Fahrgemeinschaft connaissent le plan proposé avant qu'il soit écrit ;
 //   ⑥ A8 : les propositions suivent le plan (l'envoi fait relire les modules qui en dépendent) ;
-//   ⑦ O2 : le Vorausblick donne la Machbarkeit et la Wochenprognose Kraftstoff des semaines à venir.
+//   ⑦ O2 : le Vorausblick donne la Machbarkeit et la Wochenprognose Kraftstoff des semaines à venir ;
+//   ⑩ 147/169 : le plan envoyé fait relire le Fuhrpark (véhicules affectés aux besoins « Auto »), sinon « nicht gemessen ».
 // ============================================================
 import { describe, it, expect, vi, afterEach } from "vitest";
 import fs from "node:fs";
@@ -274,11 +275,11 @@ describe("⑥ A8 — les propositions suivent le plan : l'envoi fait relire les 
     await lade({ [Q3]: "an" });
     const { vorschlaegeNachziehen } = await import("../q3/nachziehen.js");
     const c = client();
-    expect(vorschlaegeNachziehen(c)).toEqual(["fahrgemeinschaft", "unterkunft", "material", "kraftstoff"]);
-    expect(c.l).toEqual([["fahrgemeinschaft", "vorschlaege"], ["unterkunft", "entscheidung-roh"], ["material"], ["kraftstoff", "leitstand"]]);
+    expect(vorschlaegeNachziehen(c)).toEqual(["fahrgemeinschaft", "unterkunft", "material", "kraftstoff", "fuhrpark"]);
+    expect(c.l).toEqual([["fahrgemeinschaft", "vorschlaege"], ["unterkunft", "entscheidung-roh"], ["material"], ["kraftstoff", "leitstand"], ["fuhrpark", "uebersicht"]]);
     let n = 0;
     const halb = { invalidateQueries: () => { n += 1; if (n === 2) throw new Error("x"); } };
-    expect(vorschlaegeNachziehen(halb)).toEqual(["fahrgemeinschaft", "material", "kraftstoff"]);
+    expect(vorschlaegeNachziehen(halb)).toEqual(["fahrgemeinschaft", "material", "kraftstoff", "fuhrpark"]);
     expect(vorschlaegeNachziehen(null)).toEqual([]);
   });
   it("AN : l'envoi réussi fait relire, et la carte « Mitgezogen » le dit", async () => {
@@ -286,11 +287,11 @@ describe("⑥ A8 — les propositions suivent le plan : l'envoi fait relire les 
     const { sendungMelden, sendungJetzt } = await import("../q3/mitgezogenStand.js");
     const c = client();
     expect(sendungMelden({ tag: "KW51" }, [{ name: "Testperson A", baustelle: "Baustelle Nord" }], new Date("2026-12-13T08:00:00Z"), c)).toBe(true);
-    expect(c.l).toHaveLength(4);
-    expect(sendungJetzt().nachgezogen).toEqual(["fahrgemeinschaft", "unterkunft", "material", "kraftstoff"]);
+    expect(c.l).toHaveLength(5);
+    expect(sendungJetzt().nachgezogen).toEqual(["fahrgemeinschaft", "unterkunft", "material", "kraftstoff", "fuhrpark"]);
     const { default: Mitgezogen } = await import("../q3/Mitgezogen.jsx");
     const html = r(h(Mitgezogen, { weekTag: "KW51" }));
-    expect(html).toContain("Vorschläge neu gelesen: Fahrgemeinschaft, Unterkunft, Material, Kraftstoff");
+    expect(html).toContain("Vorschläge neu gelesen: Fahrgemeinschaft, Unterkunft, Material, Kraftstoff, Fuhrpark");
   });
 });
 
@@ -352,5 +353,51 @@ describe("⑦ O2 — le Vorausblick donne la Machbarkeit et la Wochenprognose Kr
     expect(html).toContain("Kraftstoff-Prognose je KW");
     expect(html).not.toMatch(/<select|type="date"/);
     expect(r(h(VorausO2, { o2: null }))).toBe("");
+  });
+});
+
+describe("⑩ 147/169 — le plan changé fait relire le Fuhrpark : véhicules affectés aux besoins « Auto » de la semaine envoyée", () => {
+  // KW51 : lundi 14.12, Baustelle Nord, deux personnes avec « Auto » (m1, m2) ; Baustelle Süd, une personne avec « Auto » (m3).
+  const WOCHE = () => {
+    const days = Array.from({ length: 7 }, () => ({}));
+    days[0].uhrzeit = "06:00-14:00";
+    const pd = (n, id) => ({ perDay: { 0: { gemeldet: n, maId: id, funktion: "150", auto: "X" } } });
+    return { tag: "KW51-erfunden", monday: "2026-12-14", blocks: [
+      { titles: Array(7).fill("Baustelle Nord"), days, pers: [pd("Testperson A", "m1"), pd("Testperson B", "m2")] },
+      { titles: Array(7).fill("Baustelle Süd"), days, pers: [pd("Testperson C", "m3")] }] };
+  };
+  const FZ = { fahrzeuge: [{ id: "f1", kennzeichen: "X-1", status: "aktiv", mitarbeiterId: "m1", sitzplaetze: 5, tuevBis: "2027-06-30" }], zuordnungen: [] };
+  it("pur : les besoins « Auto » sans nom, couverts selon la règle de planBedarf ; Fuhrpark non lu = nicht gemessen", async () => {
+    await lade({});
+    const F = await import("../q3/fuhrparkMit.js");
+    const b = F.autoBedarfDerWoche(WOCHE());
+    expect(b.map((x) => [x.maId, x.datum, x.baustelle])).toEqual([["m1", "2026-12-14", "Baustelle Nord"], ["m2", "2026-12-14", "Baustelle Nord"], ["m3", "2026-12-14", "Baustelle Süd"]]);
+    expect(JSON.stringify(b)).not.toContain("Testperson");
+    expect(F.fuhrparkZeile(b, ["Baustelle Nord"], FZ)).toEqual({ stand: "offen", zahl: 1, text: "1 von 2 Auto-Tagen ohne fahrbereites Fahrzeug" });
+    expect(F.fuhrparkZeile(b, ["Baustelle Nord"], null)).toMatchObject({ stand: "ungemessen", zahl: null });
+    expect(F.fuhrparkZeile(b, ["Baustelle Ost"], FZ)).toMatchObject({ stand: "frei", zahl: 0, text: "Kein Auto im gesendeten Plan" });
+    const werkstatt = { ...FZ, fahrzeuge: [{ ...FZ.fahrzeuge[0], status: "werkstatt" }] };
+    expect(F.fuhrparkZeile(b.slice(0, 1), ["Baustelle Nord"], werkstatt).stand).toBe("offen");
+    expect(F.fuhrparkZeile(b.slice(0, 1), ["Baustelle Nord"], FZ)).toMatchObject({ stand: "frei", zahl: 0 });
+  });
+  it("AN : l'envoi garde les besoins, la carte relit le Fuhrpark et le dit ; illisible = nicht gemessen", async () => {
+    await lade({ [Q3]: "an" });
+    const F = await import("../q3/fuhrparkMit.js");
+    const S = await import("../q3/mitgezogenStand.js");
+    const c = { invalidateQueries: () => {} };
+    S.sendungMelden(WOCHE(), [{ name: "Testperson A", baustelle: "Baustelle Nord" }, { name: "Testperson C", baustelle: "Baustelle Süd" }], new Date("2026-12-13T08:00:00Z"), c);
+    expect(S.sendungJetzt().autoBedarf).toHaveLength(3);
+    const { default: Mitgezogen } = await import("../q3/Mitgezogen.jsx");
+    expect(r(h(Mitgezogen, { weekTag: "KW51-erfunden" }))).toMatch(/data-modul="fuhrpark" data-stand="ungemessen"/);   // pendant la lecture
+    F.fuhrparkLeserSetzen(async () => FZ);
+    expect(await F.fuhrparkLesen()).toEqual(FZ);
+    F.fuhrparkLeserSetzen(async () => { throw new Error("42501"); });
+    expect(await F.fuhrparkLesen()).toBeNull();
+  });
+  it("les hôtes : rien de plus que G5 et A8 (l'envoi et la carte d'hier) ; la lecture partage la clé du module", async () => {
+    await lade({});
+    const F = await import("../q3/fuhrparkMit.js");
+    expect(F.FUHRPARK_QK).toEqual(["fuhrpark", "uebersicht"]);
+    expect(lies("src/modules/fuhrpark/hooks.js")).toContain('queryKey: ["fuhrpark", "uebersicht"]');
   });
 });

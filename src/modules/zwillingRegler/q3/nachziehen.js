@@ -16,6 +16,7 @@ export const NACHZIEHEN = Object.freeze([
   { modul: "unterkunft", wort: "Unterkunft", queryKey: [...UK_ENTSCHEIDUNG_ROH_QK] },
   { modul: "material", wort: "Material", queryKey: ["material"] },
   { modul: "kraftstoff", wort: "Kraftstoff", queryKey: ["kraftstoff", "leitstand"] },
+  { modul: "fuhrpark", wort: "Fuhrpark", queryKey: ["fuhrpark", "uebersicht"] },   // 147/169 : les véhicules affectés, relus contre le plan envoyé
 ].map(Object.freeze));
 
 /** Après un envoi réussi : chaque racine est invalidée. → les modules relus (vide si AUS ou client absent). */

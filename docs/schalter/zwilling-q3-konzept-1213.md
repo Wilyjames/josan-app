@@ -48,7 +48,7 @@ chapitres 7 et 8 (organes, raccordements, grands groupes), trouvé par le contre
   rien faire relire. Après un envoi RÉUSSI de « Plan an alle senden », les lectures dont dépendent les propositions sont
   invalidées par leur racine ciblée — `["fahrgemeinschaft","vorschlaege"]` (Fahrgemeinschaft recalcule à l'ouverture ;
   la recomposition de F5b, lecture pure, suit ces données), `["unterkunft","entscheidung-roh"]`, `["material"]`,
-  `["kraftstoff","leitstand"]` — et la carte « Mit dem Plan mitgezogen » écrit « Vorschläge neu gelesen: … ». Aucune
+  `["kraftstoff","leitstand"]`, `["fuhrpark","uebersicht"]` (147/169) — et la carte « Mit dem Plan mitgezogen » écrit « Vorschläge neu gelesen: … ». Aucune
   écriture, aucun recalcul serveur. Fuhrpark : aucune proposition liée au plan dans l'app, rien à relire (dit dans G5).
   Fichiers : `q3/nachziehen.js` ; `q3/mitgezogenStand.js` (appel dans `sendungMelden`, déjà posé à l'envoi par G5) ;
   `q3/Mitgezogen.jsx`. Aucun hôte de plus.
@@ -61,6 +61,15 @@ chapitres 7 et 8 (organes, raccordements, grands groupes), trouvé par le contre
   Source muette → « nicht gemessen ». AUS : la fabrique du Vorausblick d'hier, rien chargé. Fichiers : `q3/vorausO2.js`,
   `q3/vorausO2Laden.js`, `q3/VorausO2.jsx` ; `etape6/components/Vorausblick.jsx` (import, une ligne dans le calcul, la
   fabrique enveloppée, la carte après la carte d'hier — premium compris).
+
+- **Lignes 147 / 169 (ch. 7 raccordement 3, ch. 8 Kinaxis) — le plan changé fait relire le Fuhrpark** : G5 disait
+  « Fuhrpark : nicht gemessen ». Le lien existe : la case « Auto » du Wochenplan est un besoin de véhicule
+  (`fuhrpark/planBedarf.js`). AN : à l'envoi, les besoins « Auto » de la semaine envoyée sont gardés en mémoire
+  (Mitarbeiter-ID, jour, chantier, places — aucun nom) ; l'envoi invalide aussi `["fuhrpark","uebersicht"]` (A8) ; la carte
+  « Mit dem Plan mitgezogen » relit les affectations (même lecture, même clé de cache que le module) et dit, par chantier
+  envoyé, combien d'Auto-Tage n'ont pas de véhicule fahrbereit (règles de `fahrzeugBedarf` : véhicule affecté ce jour-là,
+  roulant, TÜV, places ; permis non lu ici, dit). Fuhrpark illisible → « nicht gemessen ». Fichiers : `q3/fuhrparkMit.js` ;
+  `q3/mitgezogenStand.js`, `q3/nachziehen.js`, `q3/Mitgezogen.jsx`. Aucun hôte de plus.
 
 **Bancs** : `src/modules/zwillingRegler/__tests__/q3-konzept-1213.test.jsx`. Scènes : `zwillingRegler/__tests__/browser/raccord36.html?v=assistent&q3=1`, `raccord36.html?v=vorschlag&q3=1` (`&soll=start` : lecture tombée), `zwillingRegler/__tests__/browser/q3.html?v=mitgezogen|imvorschlag` (`&dark=1`, `&an=0`).
 Scène O2 : `zwillingRegler/etape6/__tests__/browser/vorausblick.html?s=o2`.

@@ -10,6 +10,8 @@ import { mitziehen } from "./mitziehen.js";
 import { useZwillingStand } from "../etape5/zwillingStand.js";
 import { Z36_CSS } from "../r36/stil.js";
 import { NACHZIEHEN } from "./nachziehen.js";
+import { useEffect, useState } from "react";
+import { fuhrparkLesen, fuhrparkZeile } from "./fuhrparkMit.js";
 
 const WORT = Object.freeze(Object.fromEntries(NACHZIEHEN.map((n) => [n.modul, n.wort])));
 
@@ -53,6 +55,18 @@ export const Q3_MIT_CSS = `
 export default function Mitgezogen({ weekTag }) {
   const sendung = useSendung();
   const z = useZwillingStand();
-  if (!q3An() || !sendung || !weekTag || sendung.weekTag !== String(weekTag)) return null;
-  return <MitgezogenKarte zeilen={mitziehen(z && z.welt, sendung.baustellen)} weekTag={sendung.weekTag} orte={sendung.baustellen} nachgezogen={sendung.nachgezogen || []} />;
+  const an = q3An();
+  const [fp, setFp] = useState(undefined);   // undefined : lecture en cours ; null : non lu
+  const am = sendung ? sendung.am : null;
+  useEffect(() => {   // 147/169 : après chaque envoi, les affectations du Fuhrpark relues
+    if (!an || !am) return undefined;
+    let lebt = true;
+    setFp(undefined);
+    fuhrparkLesen().then((d) => { if (lebt) setFp(d); });
+    return () => { lebt = false; };
+  }, [an, am]);
+  if (!an || !sendung || !weekTag || sendung.weekTag !== String(weekTag)) return null;
+  const fz = fp === undefined ? { stand: "ungemessen", zahl: null, text: "Fuhrpark wird gelesen …" } : fuhrparkZeile(sendung.autoBedarf || [], sendung.baustellen, fp);
+  const zeilen = mitziehen(z && z.welt, sendung.baustellen).map((x) => (x.modul === "fuhrpark" ? { ...x, ...fz } : x));
+  return <MitgezogenKarte zeilen={zeilen} weekTag={sendung.weekTag} orte={sendung.baustellen} nachgezogen={sendung.nachgezogen || []} />;
 }

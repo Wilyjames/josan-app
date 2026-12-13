@@ -9,6 +9,7 @@ import { setDemo } from "../../../../lib/storage.js";
 import { _readFromFuerBank } from "../../../../data/backendFlag.js";
 import { zwillingMelden } from "../../etape5/zwillingStand.js";
 import { sendungMelden } from "../../q3/mitgezogenStand.js";
+import { fuhrparkLeserSetzen } from "../../q3/fuhrparkMit.js";
 import Mitgezogen from "../../q3/Mitgezogen.jsx";
 import { entwurfMelden } from "../../q3/entwurfStand.js";
 import ImVorschlag from "../../q3/ImVorschlag.jsx";
@@ -27,7 +28,13 @@ const WELT = {
   lvAlarm: [{ id: "p1", name: "Baustelle Nord Los 2" }],
 };
 zwillingMelden({ profil: "einsatzleiter", view: "plan", welt: WELT, band: null });
-const WOCHE = { tag: "KW51-Szene" };
+// 147/169 : la semaine envoyée porte des besoins « Auto » ; le Fuhrpark (injecté) n'en couvre qu'un.
+const tage = Array.from({ length: 7 }, () => ({})); tage[0].uhrzeit = "06:00-14:00"; tage[1].uhrzeit = "06:00-14:00";
+const pd = (n, id, d = [0, 1]) => ({ perDay: Object.fromEntries(d.map((t) => [t, { gemeldet: n, maId: id, funktion: "150", auto: "X" }])) });
+const WOCHE = { tag: "KW51-Szene", monday: "2026-12-14", blocks: [
+  { titles: Array(7).fill("Baustelle Nord"), days: tage, pers: [pd("Testperson A", "m1"), pd("Testperson B", "m2")] },
+  { titles: Array(7).fill("Baustelle Ost"), days: tage, pers: [pd("Testperson C", "m3", [0])] }] };
+fuhrparkLeserSetzen(async () => ({ fahrzeuge: [{ id: "f1", kennzeichen: "X-1", status: "aktiv", mitarbeiterId: "m1", sitzplaetze: 5 }], zuordnungen: [] }));
 sendungMelden(WOCHE, [{ name: "Testperson A", baustelle: "Baustelle Nord" }, { name: "Testperson B", baustelle: "Baustelle Ost" }], new Date("2026-12-13T08:00:00Z"));
 
 // R3 : le brouillon rangé du Planungsassistent (axes tels que kandidatAchsen les pose).
