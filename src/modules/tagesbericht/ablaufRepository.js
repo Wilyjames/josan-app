@@ -42,6 +42,7 @@ import { dossierProfilAn, ketteMitModell } from "./dossierProfil.js";   // lot D
 import { profilEmpfangAn, rollenVon } from "./profilEmpfang.js";
 import { ablaufSichtAn, anlassText, meldeRolle } from "./ablaufSicht.js";   // M3-AS (07.12) : clé tagesbericht:ablauf_sicht_1207 (AUS : rien ne change)
 import { berlinTagPlus } from "../../lib/dates.js";
+import { schliessenKatalogAn, katalogDarfSchliessen } from "../zwillingRegler/schliessen.js";   // Z1 (13.12) : clé zwilling:schliessen_katalog_1213 (AUS : jamais appelé)
 import { leseFehlerFuer } from "../../lib/leseFehler.js";
 
 export const GELESEN_NICHT = "Abläufe konnten nicht geladen werden.";
@@ -154,7 +155,13 @@ export const ablaufGesten = Object.freeze({
       const aufgabe = alle.find((t) => t && t.id === txt(aufgabeId)) || null;
       if (!aufgabe || aufgabe.refTabelle !== "ketten") return ablaufRefus("nicht_dein_schritt");
       const kette = await ketteAktuell(await ketten.holen(aufgabe.refId));   // lot DP : étape figée sans profil ni parties → ceux du modèle à jour (clé AUS : le dossier tel quel ; hier : await ketten.holen(…))
-      const p = weitergabePruefen({ kette, aufgabe, kontoId: ich.kontoId, rollen: rollenVon(ich) });   // PROFIL lot 1 : `rollen` (lu seulement clé AN)
+      let p = weitergabePruefen({ kette, aufgabe, kontoId: ich.kontoId, rollen: rollenVon(ich) });   // PROFIL lot 1 : `rollen` (lu seulement clé AN)
+      // Z1 (13.12, clé zwilling:schliessen_katalog_1213) : refusé comme « pas ton étape » → le serveur dit si le catalogue me la
+      //  donne (profil nommé ou Vertretung du jour ; jamais paie/geld). AUS : schliessenKatalogAn() faux, la règle d'hier.
+      if (p.refus && p.refus.code === "nicht_dein_schritt" && kette && schliessenKatalogAn()) {
+        const d = await katalogDarfSchliessen(kette.id, folgeNrVonAufgabe(aufgabe));
+        if (d.darf) p = weitergabePruefen({ kette, aufgabe, kontoId: ich.kontoId, rollen: rollenVon(ich), katalogDarf: true });
+      }
       if (p.refus) return p;
       // M3-P2 lot 2 : une partie faite alors que d'autres parties de l'étape restent ouvertes → pas de relais (clé AUS : [])
       const nochOffen = p.teil != null ? teileOffen(kette, p.nr, alle, aufgabe.id) : [];

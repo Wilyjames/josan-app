@@ -39,16 +39,16 @@ comment on table public.zwilling_frist is 'Z1 (13.12.2026) : chaque Frist régla
 alter table public.zwilling_frist enable row level security;
 revoke all on table public.zwilling_frist from public, anon, authenticated;
 
-create table if not exists public.zwilling_soll (
+create table if not exists public.zwilling_regler_soll (
   objektiv      text primary key check (length(objektiv) between 1 and 120),
   wert          numeric not null check (wert >= 0 and wert <= 100),
   aktiv         boolean not null default true,
   geaendert_am  timestamptz not null default now(),
   geaendert_von uuid
 );
-comment on table public.zwilling_soll is 'Z1 (13.12.2026) : le Soll d''un objectif entré par la Leitung (rang 1, prime toujours). Nur über RPC.';
-alter table public.zwilling_soll enable row level security;
-revoke all on table public.zwilling_soll from public, anon, authenticated;
+comment on table public.zwilling_regler_soll is 'Z1 (13.12.2026) : le Soll d''un objectif entré par la Leitung (rang 1, prime toujours). Nur über RPC.';
+alter table public.zwilling_regler_soll enable row level security;
+revoke all on table public.zwilling_regler_soll from public, anon, authenticated;
 
 create table if not exists public.zwilling_autonomie (
   katalog_id    text primary key references public.zwilling_katalog (id),
@@ -302,7 +302,7 @@ begin
   select case when z.objektiv is not null then jsonb_build_object('wert', z.wert, 'herkunft', 'leitung', 'geaendert_am', z.geaendert_am)
               when v_erreichbar is not null then jsonb_build_object('wert', v_erreichbar, 'herkunft', 'verlauf')
               else jsonb_build_object('wert', 90, 'herkunft', 'ausgangswert') end
-    into v_soll from (select 1) d left join public.zwilling_soll z on z.objektiv = v_objektiv and z.aktiv;
+    into v_soll from (select 1) d left join public.zwilling_regler_soll z on z.objektiv = v_objektiv and z.aktiv;
   -- les paramètres : la Frist de chaque étape du modèle, et l'effet rejoué de trois autres valeurs
   for s in select distinct a.nr from public.zwilling_schritt_aufgaben(p_modell, 84) a where a.nr is not null
            union select (e ->> 'nr')::int from public.tagesbericht_ablaeufe t, jsonb_array_elements(t.schritte) e where t.id = p_modell
@@ -339,7 +339,7 @@ begin
   ich := public.zwilling_regler_garde();
   return jsonb_build_object(
     'ziele', coalesce((select jsonb_agg(jsonb_build_object('modell', a.id, 'name', a.name, 'ist', public.zwilling_ablauf_rejeu(a.id, '{}'::jsonb, 28),
-                  'soll', (select z.wert from public.zwilling_soll z where z.objektiv = 'ablauf_fristgerecht:' || a.id and z.aktiv)) order by a.name)
+                  'soll', (select z.wert from public.zwilling_regler_soll z where z.objektiv = 'ablauf_fristgerecht:' || a.id and z.aktiv)) order by a.name)
                   from public.tagesbericht_ablaeufe a where a.archiviert_am is null), '[]'::jsonb),
     'matrix', coalesce((select jsonb_agg(jsonb_build_object('profil', b, 'konten', cardinality(public.zwilling_profil_konten(b)),
                   'abwesend', public.zwilling_profil_abwesend(b, v_tag), 'vertretung', (select v.vertretung from public.zwilling_vertretung v where v.profil = b),
@@ -408,7 +408,7 @@ revoke all on function public.zwilling_frist_setzen(text, text, text, text, nume
 grant execute on function public.zwilling_frist_setzen(text, text, text, text, numeric, text, text) to authenticated, service_role;
 
 -- ⑥ confirmer ou remplacer un Soll (null = revenir au Soll déduit) — Leitung
-create or replace function public.zwilling_soll_setzen(p_objektiv text, p_wert numeric, p_grund text default null)
+create or replace function public.zwilling_regler_soll_setzen(p_objektiv text, p_wert numeric, p_grund text default null)
 returns jsonb language plpgsql volatile security definer set search_path = '' as $$
 declare
   ich uuid;
@@ -421,11 +421,11 @@ begin
   if coalesce(p_objektiv, '') !~ '^ablauf_fristgerecht:[a-z0-9_]{2,40}$' or (p_wert is not null and (p_wert < 0 or p_wert > 100)) then
     raise exception 'Ungültiges Soll' using errcode = '22023';
   end if;
-  select z.wert into v_alt from public.zwilling_soll z where z.objektiv = p_objektiv and z.aktiv;
+  select z.wert into v_alt from public.zwilling_regler_soll z where z.objektiv = p_objektiv and z.aktiv;
   if p_wert is null then
-    update public.zwilling_soll set aktiv = false, geaendert_am = now(), geaendert_von = ich where objektiv = p_objektiv;
+    update public.zwilling_regler_soll set aktiv = false, geaendert_am = now(), geaendert_von = ich where objektiv = p_objektiv;
   else
-    insert into public.zwilling_soll (objektiv, wert, aktiv, geaendert_am, geaendert_von) values (p_objektiv, p_wert, true, now(), ich)
+    insert into public.zwilling_regler_soll (objektiv, wert, aktiv, geaendert_am, geaendert_von) values (p_objektiv, p_wert, true, now(), ich)
     on conflict (objektiv) do update set wert = excluded.wert, aktiv = true, geaendert_am = excluded.geaendert_am, geaendert_von = excluded.geaendert_von;
   end if;
   insert into public.zwilling_regler_verlauf (art, ziel, vorher, nachher, grund, von, von_profil)
@@ -434,8 +434,8 @@ begin
   return jsonb_build_object('objektiv', p_objektiv, 'wert', p_wert, 'vorher', v_alt);
 end;
 $$;
-revoke all on function public.zwilling_soll_setzen(text, numeric, text) from public, anon;
-grant execute on function public.zwilling_soll_setzen(text, numeric, text) to authenticated, service_role;
+revoke all on function public.zwilling_regler_soll_setzen(text, numeric, text) from public, anon;
+grant execute on function public.zwilling_regler_soll_setzen(text, numeric, text) to authenticated, service_role;
 
 -- ⑦ L'AUTONOMIE : lire (toutes les lignes, niveau, plafond, historique) et régler (Geschäftsführung seule) --------------
 create or replace function public.zwilling_autonomie_lesen()

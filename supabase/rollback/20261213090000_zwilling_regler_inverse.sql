@@ -5,7 +5,7 @@
 revoke execute on function public.zwilling_regler_ziel(text) from authenticated;
 revoke execute on function public.zwilling_regler_lesen() from authenticated;
 revoke execute on function public.zwilling_frist_setzen(text, text, text, text, numeric, text, text) from authenticated;
-revoke execute on function public.zwilling_soll_setzen(text, numeric, text) from authenticated;
+revoke execute on function public.zwilling_regler_soll_setzen(text, numeric, text) from authenticated;
 revoke execute on function public.zwilling_autonomie_lesen() from authenticated;
 revoke execute on function public.zwilling_autonomie_setzen(text, int, text) from authenticated;
 revoke execute on function public.zwilling_szenario_speichern(text, text, text, jsonb) from authenticated;
