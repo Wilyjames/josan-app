@@ -71,3 +71,17 @@ Heute d'aujourd'hui au caractère près (les empreintes de prod du banc K2 reste
   - pièce échue → Profil › Nachweise (`onProfil("mitarbeiter-nachweise")`), bouton « Nachweise öffnen ».
   - Sans porte, pas de bouton.
 - Pur : `naechsterSchritt(kette, fuerDich, tueren)` (maKette.js). Banc : `ma-kette.test.jsx` ⑥. Scène : `kette.html?z=fehlt`.
+
+## Après un Einreichen : « wer bearbeitet / was passiert jetzt » (Z1, 13.12, même clé)
+
+- Sur chaque carte de « Für dich › Gesendet », sous « An <Stelle> », une phrase dit qui décide. Ce sont les profils qui décident vraiment : `antragZiel(typ).entscheiden`, dans l'ordre de la maison, l'Administrator en dernier.
+- La même phrase dit la suite, d'après le statut posé par le serveur (rien n'est inventé côté client) :
+  - « Du bekommst hier Bescheid » ;
+  - « Wartet auf die Zusage deines Kollegen » ;
+  - « Rückfrage — bitte im Team antworten » ;
+  - « Genehmigt — die Tage sind für dich frei » ;
+  - « Abgelehnt — Fragen dazu? Schreib im Team ».
+- La Krankmeldung n'a pas de phrase : c'est une donnée de santé, hors portée.
+- Clé éteinte : la carte d'hier, octet pour octet (aucun champ `weiter`).
+- Code : `maTeamB1/wasPassiertJetzt.js` (pur), `gesendetGruppen.js`, `TeamGesendet.jsx` (une ligne).
+- Banc : `hotfix5-ma-einfach-1213/einreichen-weiter.test.jsx`. Scène : `browser/gesendet.html`.
