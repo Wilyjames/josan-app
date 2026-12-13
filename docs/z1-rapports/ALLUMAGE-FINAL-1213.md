@@ -216,7 +216,7 @@ Toutes additives, à poser avant d'allumer les clés de la pose 2, dans l'ordre 
 Préparée par FUSION, auditée par t6. Rien n'est posé ni allumé par cette session. Contenu connu :
 
 - `zwilling:grenzen_l7_1213` (nouvelle clé, allumée par ordre de la propriétaire) — L7 98fad4ec74, branche `z1/l7-grenzen-1213` : lignes 68, 85, 201. La correction de 731200 faite EN PLACE par L7 devient une **migration neuve** de la pose 3, puisque 731200 part telle quelle avec la pose 2 ;
-- E8 : étape 8 et page unique (lignes 372, 385) — à venir ;
+- `zwilling:eine_seite_rueckbau_1213` (nouvelle clé, avec `zwilling:regler_eine_seite_1213`) — E8 defc51dab7, branche `z1/e8-eine-seite-1213` : lignes 372, 385 ; 5 cartes de réglage passent au Regler (Übersicht › Erweitert), cachées au Cockpit pour chefin et master ; aucun code supprimé ;
 - A5 : niveau 5 d'autonomie (ligne 351) — à venir ;
 - R214 a39b43b67a (`z1/r214-rueckbau-1213`) : retrait du code de la carte « Verteilung übernehmen » derrière `zwilling:alt_rueckbau_1213` (déjà an) — simulation 1007 clés identique ;
 - écrans de l'Assistent (Z1) — à venir.
