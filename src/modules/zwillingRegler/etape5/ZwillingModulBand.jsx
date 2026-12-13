@@ -15,6 +15,7 @@ import { tt } from "../../../i18n.js";
 import { bandStand, warumKette, fadenObjekt } from "./gesten.js";
 import { modulBandAn } from "./schalter.js";
 import { zwillingMelden } from "./zwillingStand.js";
+import { raccord7An } from "../raccord7/schalter.js";
 import VerbundenKnopf from "../../smart/components/VerbundenKnopf.jsx";
 
 const MAX = 4;
@@ -104,11 +105,12 @@ export default function ZwillingModulBand({ view = "", drole = "", welt = null, 
   const [liste, setListe] = useState(!!listeOffen);
   const s = useMemo(() => (ein ? bandStand({ profil: drole, view, welt, ansichten, jetzt, faelle }) : null), [ein, drole, view, welt, ansichten, jetzt, faelle]);
   // Z1 · 5b : le stand de cet écran, déposé pour l'aperçu d'impact et pour la voix (Josan-Knopf) — AUS : rien déposé.
+  const melden = ein || raccord7An();   // Z1 raccordement 7 (13.12) : sous zwilling:raccord_7_1213, le monde est déposé même bande éteinte (band: null)
   useEffect(() => {
-    if (!ein) return undefined;
+    if (!melden) return undefined;
     zwillingMelden({ profil: drole, view, welt, ansichten, band: s });
     return () => zwillingMelden(null);
-  }, [ein, drole, view, welt, ansichten, s]);
+  }, [melden, drole, view, welt, ansichten, s]);
   if (!s) return null;
   const lohn = s.schutz === "lohn";
   const gehe = (e) => { if (typeof go === "function") go(view, e && e.anker ? { anker: e.anker } : undefined); };

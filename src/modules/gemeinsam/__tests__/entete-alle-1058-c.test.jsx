@@ -44,6 +44,9 @@ function ohne1058c(rel, s) {
     s = s.replace('{geh ? <StartIcon name="rechts" className="sx-chevron" groesse={18} /> : null}', '<StartIcon name="rechts" className="sx-chevron" groesse={18} />');
     s = s.replace('onGehZu={lageSichtErlaubt(drole, "assistent") ? onGehZu : null} />', "onGehZu={onGehZu} />");
     // Z1 (13.12, clé zwilling:katalog_verteilung_1213) : « Alles erledigt » vrai (portes du plan ET file du Kompass) — pas de 1058-c : retiré aussi (paires exactes).
+    // Z1 raccordement 7 (13.12, clé zwilling:raccord_7_1213) : l'accueil réunit Lage et Mein Zwilling — pas de 1058-c : retiré aussi (paires exactes).
+    s = s.replace('\nimport ZwillingAccueil from "../../zwillingRegler/raccord7/ZwillingAccueil.jsx"; import { raccord7An } from "../../zwillingRegler/raccord7/schalter.js";   // Z1 raccordement 7 (13.12) : import en bas (les lignes du haut sont citées par numéro)\n', "\n");
+    s = s.replace("      {raccord7An() ? <ZwillingAccueil drole={drole} kompass={k} onGehZu={onGehZu} /> : null}{/* Z1 raccordement 7 (13.12) : zwilling:raccord_7_1213 — Lage et Mein Zwilling, un seul accueil — AUS : rien */}\n", "");
     s = s.replace('import ProfilRegelkreis from "../../zwillingRegler/etape4/ProfilRegelkreis.jsx"; import { regelkreisAn } from "../../zwillingRegler/etape4/profilRegelkreis.js";   // Z1 étape 4 (13.12)\n', "");
     s = s.replace("      {regelkreisAn() ? <ProfilRegelkreis drole={drole} kompass={k} onGehZu={onGehZu} /> : null}{/* Z1 étape 4 (13.12) : zwilling:profil_regelkreis_1213 — AUS : rien */}\n", "");
     s = s.replace('import Vorausblick from "../../zwillingRegler/etape6/components/Vorausblick.jsx";   // Z1 étape 6 (13.12) : même clé\n', "");
