@@ -61,7 +61,9 @@ describe("① AUS = hier", () => {
     const s = lies("src/modules/smart/components/Lage.jsx");
     const z = s.split("\n").filter((l) => /ZwillingAccueil|raccord7An/.test(l));
     expect(z.length).toBe(2);
-    expect(s.trimEnd().split("\n").at(-1)).toMatch(/^import ZwillingAccueil from /);   // l'import en bas : les lignes du haut citées par numéro ne bougent pas
+    // l'import en bas : les lignes du haut citées par numéro ne bougent pas (fusion fix2 13.12 : la ligne d'import du Leitstand vient après, en bas aussi)
+    const fin = s.trimEnd().split("\n").filter((l) => !/^import (Leitstand|ProfilZieleVoll) from /.test(l));
+    expect(fin.at(-1)).toMatch(/^import ZwillingAccueil from /);
   });
   it("la voix, l'aperçu, la bande du MA : rien sans la clé", async () => {
     await lade({});

@@ -6,7 +6,7 @@
 //  Rien ne part d'ici sans la fonction de bord, qui ne prend QUE des LN freigegeben (règle d'or au serveur).
 // ============================================================
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import ZeitFeld from "../../../components/ZeitFeld.jsx";   // N4 (13.12, app-B BAS) : plus de type="time" natif
 import { hatRecht } from "../../../lib/rechte.js";
 import { istAdmin } from "../../../lib/roles.js";
 import { versandTextAn, versandTextFeld, versandSpurAn, versandSpur } from "./lnVersandText.js";   // M10-C5 D-C3-9 (clé ln:versand_text_1204, AUS)
@@ -280,7 +280,7 @@ function Zeitplan({ scope, aktuell, global, darf, laeuft, schreiben }) {
             {TAGE.map((t, i) => <option key={t} value={i + 1}>{tt(t)}</option>)}
           </JosanWahl></label>}
         <label className="lnv-feld">{tt("Uhrzeit (Europe/Berlin)")}
-          <input className="inp" type="time" disabled={!darf} value={p.uhrzeit} onChange={(e) => setze("uhrzeit", e.target.value)} /></label>
+          <ZeitFeld className="inp" disabled={!darf} value={p.uhrzeit} onChange={(e) => setze("uhrzeit", e.target.value)} /></label>
         <label className="lnv-feld">{tt("Zeitraum")}
           <JosanWahl className="inp" disabled={!darf} value={p.periode} onChange={(e) => setze("periode", e.target.value)}>
             <option value="vorwoche">{tt("Vorwoche (Mo–So)")}</option><option value="vortag">{tt("Vortag")}</option>

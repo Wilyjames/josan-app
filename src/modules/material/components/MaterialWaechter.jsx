@@ -6,7 +6,7 @@
 //  IDs déterministes → notificationsRepository.sende REMPLACE (pas de spam) ;
 //  un petit cache mémoire évite de réécrire le même lot à chaque render.
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react"; import { useSinnMelden, materialKonstate } from "../../zwillingZustand/assistenten.js"; import { heuteIso as berlinHeuteSinn } from "../../../lib/dates.js";   // Z1 fix 4 (zeilenneutral)
 import { clean } from "../../../lib/format.js";
 import { useMaterial } from "../hooks.js";
 import { artikelStand, baustellenMitMaterialbedarf, offeneRueckgaben, traegerAnteile } from "../logic.js";
@@ -19,7 +19,7 @@ import { notificationsRepository } from "../../notifications/repository.js"; imp
 import { waechterUhrLesen } from "../../notifications/waechterUhr.js"; import { materialRueckgabeServerSchalterAn, materialRueckgabeServerFuehrt } from "../rueckgabeServer.js"; import { materialBestandServerSchalterAn, materialBestandServerFuehrt } from "../bestandServer.js";   // M10 T4b (04.12) : le Mindestbestand au serveur sous sa clé (AUS : hier)   // vague 3 F2 (30.11, C14) : la passation au serveur
 
 export default function MaterialWaechter({ weeks = [], mitarbeiter = [] }) {
-  const mat = useMaterial(); const ruhe = useVorratRuhe();   /* C4 (26.11, tagesbericht:vorrat_ruhe ; AUS : RUHE_LEER, mêmes objets) */
+  const mat = useMaterial(); const ruhe = useVorratRuhe(); useSinnMelden("material_nachbestell_radar", (m) => materialKonstate(m.inventar.map((a) => ({ id: a.id, name: a.name, mindest: a.mindest, verfuegbar: artikelStand(a, m.bewegungen).imLager })), berlinHeuteSinn()), !mat.laedt && mat.inventar.length ? mat : null);   /* Z1 fix 4 (zwilling:alle_sinne_1213, AUS : rien n'est bâti) */   /* C4 (26.11, tagesbericht:vorrat_ruhe ; AUS : RUHE_LEER, mêmes objets) */
   // `null` et non `""` : une signature VIDE est un état légitime (« plus rien
   // n'est überfällig ») — c'est même celui du n°266. Partir de `""` faisait
   // taire le tout premier tour dans ce cas précis, donc le balayage de sortie

@@ -8,7 +8,7 @@
 //  (flip conf2 + persistance du fall + envoi cloche) vit dans le repository
 //  (rueckRepository.abwesenheitAbgleichen). Testable sans React.
 // ============================================================
-import { weekEinsaetze } from "../../lib/woche.js";
+import { weekEinsaetze } from "../../lib/woche.js"; import { N3_SCHALTER, n3An } from "../../lib/business1213.js";   // Z1 N3 (13.12)
 import { dayDate, isoDay, berlinTag } from "../../lib/dates.js";
 import { schalterAn } from "../../data/backendFlag.js";   // P3 P48
 import { sKey, schnappschuss } from "./logic.js";
@@ -128,7 +128,7 @@ export function abwesenheitMaNotif(k) {
     an: "ma:" + k.maId,
     typ: "abwesenheit_konflikt",
     id: `abwesenheit-konflikt-ma:${k.tag}:${k.schichtKey}`,
-    prioritaet: "normal",
+    prioritaet: n3An(N3_SCHALTER.prioritaet) ? "wichtig" : "normal",   // Z1 N3 (13.12) : fix:glocke_prioritaet_zusage_au_1213 — « normal » est rangé « info » (ne compte pas) : le MA risquait de venir quand même
     titel: "Deine Zusage ist aufgehoben",
     text: `${k.baustelle} · ${tagDe(k.tagIso)}: Abwesenheit (${k.grund}) — du musst diese Schicht nicht antreten. Die Einsatzleitung plant neu.`,
     ziel: { view: "plan" },

@@ -75,12 +75,12 @@ import { ABRECHNUNG_KATEGORIEN, BLICK_ROLLEN, abrechnungFehler,
   // 02.10.2026 — libérer une Ist-Zeit : la marque « ok » qu'aucun écran ne
   // posait, et sans laquelle le Leistungsnachweis gardait « geplant ».
   IST_MARKE_OK, istFreigabeRolleFehler, abgleichBeimSpeichern, minutenAmTag, minutenGrenzeText } from "../abrechnung.js";
-import { ABRECHNUNG_NACH_ABSCHLUSS, PRAESENZ_INZWISCHEN, DURCHFUEHRUNG_INZWISCHEN, KRANKMELDUNG_NICHT_ANGELEGT } from "../repository.js";
+import { ABRECHNUNG_NACH_ABSCHLUSS, PRAESENZ_INZWISCHEN, DURCHFUEHRUNG_INZWISCHEN, KRANKMELDUNG_NICHT_ANGELEGT } from "../repository.js"; import { KRANK_DF_GLOCKE_NICHT_GESENDET } from "../../abwesenheit/krankDfTexte.js";   // N4 (13.12)
 import { abschlussRepository } from "../../abschluss/repository.js";
 import { sakraRolleKnoepfeAn, rolleKnoepfeVerstecken, durchfuehrungLesen, GRUND_NEUTRAL } from "../sakraRolleKnoepfe.js";   /* 18.11 (propriétaire via M6) : fiche du Sakra, ce que le rôle ferme se masque, clé AUS */ import { akteurPerson } from "../../../lib/verlauf.js"; import { ZEIT_MA_NUR_IST, istGeprueft, istMaRolle, maZeitFehler } from "../maRecht.js";   // EXT-20
 import { abwesenheitWirkung } from "../../abwesenheit/wirkung.js"; import { grundNachAbschluss, spaetGesperrt } from "../spaeteKorrektur.js";
 import { zfMineursAn } from "../zfMineurs.js";   // T41 · P1 P17 (ZF-m3)
-import { monatZuVorab } from "../../abschluss/monatZuKlartext.js"; import IstOhnePerson from "./IstOhnePerson.jsx";   // T41 · P1 P18 · D6 (14.11) : « Stunden ohne Person », sous read_from zeit:ist_person_zuordnen (AUS)
+import { monatZuVorab } from "../../abschluss/monatZuKlartext.js"; import IstOhnePerson from "./IstOhnePerson.jsx"; import { ZeitbefundAbgleichPanel } from "../../zwillingRegler/verhalten/PlanIstAbgleich.jsx"; /* Z1 fix 5 (13.12) : écarts seuls + Freigabe proposée, clé zwilling:modul_verhalten_1213 (AUS : rien) */   // T41 · P1 P18 · D6 (14.11) : « Stunden ohne Person », sous read_from zeit:ist_person_zuordnen (AUS)
 
 /** Le mot d'un canal, d'un champ, d'un statut — des LIBELLÉS, jamais l'
  *  identifiant nu. Un `tt("praesenz")` chercherait une clé qui n'existe pas et
@@ -403,7 +403,7 @@ export default function Zeiterfassung({
       person: z.person, ort: z.ort, schichtDatum: z.tag, status, grundId,
       akteur, rolle: drole, baustelle: z.baustelle, maId: z.person.maId,
       kanal: regel.kanal, erwartet: (z.durchfuehrung && z.durchfuehrung.status) || "offen", ...(spaet.grund ? { notiz: spaet.grund } : {}) });   // REV-ZB-19
-    const km = r && r.eintrag && r.eintrag.krankmeldung; if (km && !km.angelegt) sage(tt(KRANKMELDUNG_NICHT_ANGELEGT), "err"); else sage(tt("Gespeichert."));   // P051-F3 : la Krankmeldung manquée se DIT
+    const km = r && r.eintrag && r.eintrag.krankmeldung; if (km && !km.angelegt) sage(tt(KRANKMELDUNG_NICHT_ANGELEGT), "err"); else if (km && km.benachrichtigt === false) sage(tt(KRANK_DF_GLOCKE_NICHT_GESENDET), "warn"); else sage(tt("Gespeichert."));   // P051-F3 : la Krankmeldung manquée se DIT
   });
 
   // ------------------------------------------------------------
@@ -843,7 +843,7 @@ export default function Zeiterfassung({
             </p>
           ) : null;
         })()}
-      </header>
+      </header><ZeitbefundAbgleichPanel zeilen={alleZeilen} darf={darfFreigeben} refus={refusFreigeben} onFreigeben={rolleAus ? null : istFreigeben} sicht={sicht} />
 
       {/* ============================================================
           30.09.2026 · I1 (update 16, clause 222) — CE QUE LA CLÔTURE MONTRE
@@ -1128,7 +1128,7 @@ export const ZeiterfassungZeile = memo(function ZeiterfassungZeile({ z, darf, re
     ? (ohneSchicht ? tt("Diese Zeile hat keine Schicht — hier gibt es keine Zelle zu füllen.") : (spaetSperre ? tt(spaetSperre) : ""))
     : sperrGrund; const sperrIst = istSperre == null ? sperrGrund : (ohneSchicht ? tt("Diese Zeile hat keine Schicht — hier gibt es keine Zelle zu füllen.") : (istSperre || (spaetSperre ? tt(spaetSperre) : "")));   // EXT-20 : la case Ist du Mitarbeiter suit SA règle (sa case, la Schicht du Sakra, jamais une case geprüft)
 
-  const IstFeld = sicht === "sakra" ? ZeitFeld : "input"; const istKlasse = sicht === "sakra" ? "inp ze-zf" : "inp ze-inp";   // 09.11 2c
+  const IstFeld = ZeitFeld; const istKlasse = sicht === "sakra" ? "inp ze-zf" : "inp ze-inp";   // 09.11 2c (Sakra) · N4 13.12 (app-A MOYEN) : ZeitFeld dans TOUTES les vues — le navigateur ne peint plus « --:-- » dans sa langue au bureau
   const zid = (sp) => zellId(z.id, sp);
   const aktiv = (sp) => (zelle === zid(sp) ? " ze-zelle-an" : "");
   // La case DÉPLIÉE (Entrée) : elle appartient à cette ligne, et elle nomme
@@ -1160,7 +1160,7 @@ export const ZeiterfassungZeile = memo(function ZeiterfassungZeile({ z, darf, re
         <div className="ze-zeit" data-zelle={zid("ist")} tabIndex={0}
           onFocus={() => setZelle(zid("ist"))}>
           {/* 09.11 MA-DESIGN-2c (APRÈS-A, recette MA réelle) : chez la Sakra (Plan MA), le champ d'heure de la maison
-              (ZeitFeld : « 07:00 Uhr » + icône), jamais l'input[time] nu du navigateur. Les vues Dispo gardent le leur. */}
+              (ZeitFeld : « 07:00 Uhr » + icône), jamais l'input[time] nu du navigateur. N4 (13.12) : les vues Dispo aussi. */}
           <IstFeld className={istKlasse} type="time" value={von} aria-label={tt("Ist von")}
             data-anker="ze-ist-von" disabled={!!sperrIst || laeuft}
             title={sperrIst} onChange={(e) => setVon(e.target.value)} />

@@ -606,7 +606,9 @@ function lesePostfach(p, welt) {
   if (baustellen && !hat(p, ABSICHT.ZAEHLEN) && !hat(p, ABSICHT.OFFEN)) {
     for (const b of baustellen.slice(-8)) zeilen.push({ text: `${txt(b.title)}${b.kunde ? ` (${txt(b.kunde)})` : ""}`, ziel });
   }
-  return antwort(kopf, zeilen, { ziel });
+  // J2 (13.12.2026) : la réponse tirée du plan seul taisait que les Pflichtangaben et les statuts n'étaient pas lus.
+  const fehlt = [!hatPflicht ? "die offenen Pflichtangaben" : "", !hatStatus ? "der Bearbeitungsstand der Dateien" : ""].filter(Boolean);
+  return antwort(kopf, zeilen, { ziel, ...(fehlt.length ? { grenze: `Auf diesem Gerät noch nicht gelesen: ${fehlt.join(" und ")}.` } : {}) });
 }
 
 // ------------------------------------------------------------
