@@ -136,9 +136,10 @@ export function LeitstandAnsicht({ daten, faelle = [], heute, jetzt = new Date()
     const fq = q1 ? q1.faelle : faelle;
     const bed = bedingungenMessen(fq, v.einsaetze);
     const soll = sollJeGliederVoll(daten.soll ? daten.soll.soll : [], anteileAusHistorie(daten.historie ? daten.historie.zeilen : []), { gemessen: v.gemessen, ...(q1 ? { fristen: q1.fristen, vertrag: q1.vertrag } : {}) });
-    const aus = ausnahmen(fq, { einsaetze: v.einsaetze, katalogProfile: (regel) => katalogProfileFuerRegel(regel), engpass: q1 ? q1.engpass : null });
-    const gewichte = profilSollAusGesamt(v.kette, soll, q1 ? [...bed, q1.organisation] : bed);
-    return { ...v, bed, soll, aus, gewichte, kacheln: zustandKacheln({ kette: v.kette, bed, aus }), ...(q1 ? { bilanz: q1.bilanz } : {}) };
+    const kq = q1 ? ketteMitSollEngpass(v.kette, soll) : v.kette;   // Q1 #47 (décision Z1) : goulot = plus grand écart au Soll ; AUS : la chaîne d'hier
+    const aus = ausnahmen(fq, { einsaetze: v.einsaetze, katalogProfile: (regel) => katalogProfileFuerRegel(regel), engpass: q1 ? kq.engpass : null });
+    const gewichte = profilSollAusGesamt(kq, soll, q1 ? [...bed, q1.organisation] : bed);
+    return { ...v, bed, soll, aus, gewichte, kacheln: zustandKacheln({ kette: kq, bed, aus }), ...(q1 ? { kette: kq, bilanz: q1.bilanz } : {}) };
   }, [daten, faelle, fenster.montag, fenster.bis, fenster.vorschau, heute]);
   if (premiumUeberallAn()) return <LeitstandPremium s={{ daten, r, faelle, jetzt, darf, P, neu, onGehZu, zeitraum, setZeitraum, offen, setOffen, entwurf, setEntwurf, laeuft, setLaeuft, meldung, setMeldung }} />;   // Z1 D1 : zwilling:premium_ueberall_1213 — AUS : la suite, d'hier
 
@@ -333,4 +334,4 @@ export default function Leitstand({ faelle = [], heute = "", darf = false, drole
 }
 import { AusnahmeAlter } from "../q6/Frische.jsx";   // Z1 · Q6 (13.12) : l'âge de chaque exception (zwilling:q6_konzept_1213 ; AUS : rien)
 import { leitstandPremiumAn } from "../leitstandPremium/schalter.js"; import { LeitstandPremiumAnsicht } from "../leitstandPremium/LeitstandPremium.jsx";   // Z1 · Leitstand ultra premium (13.12)
-import { q1Rechnen } from "../q1Konzept/rechnen.js"; import { BilanzSchluss } from "../q1Konzept/BilanzSchluss.jsx";   // Q1 (zwilling:q1_konzept_1213)
+import { q1Rechnen } from "../q1Konzept/rechnen.js"; import { BilanzSchluss } from "../q1Konzept/BilanzSchluss.jsx"; import { ketteMitSollEngpass } from "../q1Konzept/q1Konzept.js";   // Q1 (zwilling:q1_konzept_1213)

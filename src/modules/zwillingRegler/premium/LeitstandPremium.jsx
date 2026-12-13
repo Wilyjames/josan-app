@@ -94,7 +94,7 @@ export default function LeitstandPremium({ s }) {
         </ZpZahlen>
         {r.bilanz ? <BilanzSchluss bilanz={r.bilanz} /> : null}{/* Q1 #33 (zwilling:q1_konzept_1213) — AUS : rien */}
         <ZpKette label={tt("Die sieben Glieder")} glieder={glieder}
-          legende={engpass ? `${tt("Engpass")}: ${engpass.nr}. ${tt(engpass.label)} · − ${fmt(engpass.verlust)}` : tt("Kein Glied verliert Stunden.")} />
+          legende={engpass ? `${tt("Engpass")}: ${engpass.nr}. ${tt(engpass.label)} · − ${fmt(kette.engpassLuecke != null ? kette.engpassLuecke : engpass.verlust)}${kette.engpassLuecke != null ? ` ${tt("unter Soll")}` : ""}` : tt("engpassLuecke" in kette ? "Kein Glied liegt unter seinem Soll." : "Kein Glied verliert Stunden.")} />
         {sel ? (
           <div className="zp-detail" data-anker="zwilling.leitstand.detail" data-glied={sel.key}>
             <h3>{sel.nr}. {tt(sel.label)} · {tt(sel.modul)} · {tt(profilName(sel.profil))}</h3>

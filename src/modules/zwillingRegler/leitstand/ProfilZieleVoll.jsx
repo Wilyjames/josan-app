@@ -26,7 +26,7 @@ const STAND = Object.freeze({
   erreicht: { text: "erreicht", ton: "ok" }, abweichung: { text: "Abweichung", ton: "gefahr" },
   nicht_gemessen: { text: "nicht gemessen", ton: "warn" }, nicht_messbar: { text: "noch nicht messbar", ton: "neutral" },
 });
-import { q1KonzeptAn } from "../q1Konzept/q1Konzept.js";
+import { q1KonzeptAn, engpassNachSoll } from "../q1Konzept/q1Konzept.js";
 import { q1SollOptionen, organisationBedingung } from "../q1Konzept/rechnen.js";   // Q1 batch ① (zwilling:q1_konzept_1213) ; AUS : rien
 const h = (x) => `${Number(x).toLocaleString("de-DE", { maximumFractionDigits: 1 })} h`;
 const EINHEIT = { werktage: "Werktage", tage: "Tage", stunden: "Std." };
@@ -189,7 +189,7 @@ export default function ProfilZieleVoll({ drole = "", kompass = null, onGehZu = 
     const gewicht = daten ? (profilSollAusGesamt(kw.kette, soll, eigene)[drole] || null) : null;
     const stand = verteilungStand();
     const gibt = (regel) => !stand || katalogProfileFuerRegel(regel, stand) == null || katalogGibt(drole, regel, stand);
-    return profilZieleVoll(drole, kompass, { heute, jetzt: new Date().toISOString(), fristen: daten ? daten.fristen : null, quellen: daten ? daten.quellen : {}, einsaetze: v.einsaetze, katalogGibt: gibt, gewicht, gesamt: regelkreisLesen, engpass: kw.kette && kw.kette.engpass ? kw.kette.engpass : null });   // Q1 #47 : lu sous zwilling:q1_konzept_1213 seulement
+    return profilZieleVoll(drole, kompass, { heute, jetzt: new Date().toISOString(), fristen: daten ? daten.fristen : null, quellen: daten ? daten.quellen : {}, einsaetze: v.einsaetze, katalogGibt: gibt, gewicht, gesamt: regelkreisLesen, engpass: q1KonzeptAn() ? engpassNachSoll(kw.kette, soll).engpass : (kw.kette && kw.kette.engpass ? kw.kette.engpass : null) });   // Q1 #47 : lu sous zwilling:q1_konzept_1213 seulement — le goulot du Soll (décision Z1)
   }, [an, daten, drole, kompass, heute, regelkreisLesen]);
   if (!an) return null;
   return <ProfilZieleVollAnsicht drole={drole} r={r} onGehZu={onGehZu} porten={P} />;

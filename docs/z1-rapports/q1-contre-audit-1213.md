@@ -19,8 +19,8 @@ regler-verlauf-1213. Clés allumées dans les bancs : `zwilling:leitstand_voll_1
 `zwilling:alle_sinne_1213`, `zwilling:ein_zustand_1213` (aucune clé interdite).
 
 **Compte** (audit sur la fusion) : OK **24** · PARTIEL **41** · MANQUE **4** · HORS PORTÉE **1** (total 70).
-**Après correction sous clé** `zwilling:q1_konzept_1213` : OK **24** · PARTIEL **34** · CORRIGÉ **11** · MANQUE **0** · HORS PORTÉE **1**
-(4 MANQUE ; chantier ① : #5, #25, #55, #58 ; chantier ② : #65, #66, #70. #56 et #68 corrigés en partie, comptés PARTIEL.)
+**Après correction sous clé** `zwilling:q1_konzept_1213` : OK **24** · PARTIEL **33** · CORRIGÉ **12** · MANQUE **0** · HORS PORTÉE **1**
+(4 MANQUE ; chantier ① : #5, #25, #55, #58 ; chantier ② : #65, #66, #67, #70. #56 et #68 corrigés en partie, comptés PARTIEL.)
 Les quatre MANQUE : **#33** (le bilan ne referme pas la boucle), **#42** (condition Système sans règle), **#47** (le goulot ne
 fixe aucune priorité), **#57** (rang 3 du Soll — les échéances — jamais fourni). Ils sont codés sous clé dans un second temps
 (section « Les quatre MANQUE corrigés » en fin de rapport).
@@ -114,7 +114,7 @@ Ligne 19 : HORS PORTÉE confirmé (bloc b) de 050000 neutralisé, refus de `rech
 | 64 | Soll historique = meilleur niveau, pas la moyenne | q1-kapitel-4 › #64 (0,945 > moyenne + 0,1, sous le pic isolé) | OK |
 | 65 | Aucun délai figé dans le code | q1-kapitel-4 › #65 (Frist d'étape, abfahrt, objectif agissent) | CORRIGÉ (sous clé, chantier ②, banc q1-fristen-1213 ②) — était PARTIEL : avance TÜV figée à 30 j ; Frist « vorwarnung/fuhrpark » lue (TÜV et Führerschein) |
 | 66 | Cinq sortes de Frist, lieu de réglage | q1-kapitel-4 › #66 (FristenTab : 5 sortes × 3 portées) | CORRIGÉ (sous clé, chantier ②, banc q1-fristen-1213 ③) — était PARTIEL : « relance/nachtrag » (Nachtrag nachfassen) et « veraltet/messung » (âge d'une mesure) connues et lues |
-| 67 | Trois portées, la plus précise l'emporte | q1-kapitel-4 › #67 (24 / 48 / 72) ; relancé regler-1213-pglite | PARTIEL — les lecteurs ne passent ni projet ni profil (seule firma agit) ; fristFuer saute projet |
+| 67 | Trois portées, la plus précise l'emporte | q1-kapitel-4 › #67 (24 / 48 / 72) ; relancé regler-1213-pglite | CORRIGÉ (sous clé, chantier ② suite, banc q1-fristen-1213 ⑤) — était PARTIEL : les lecteurs passent profil et projet (file, Abläufe, Nachtrag, objectifs, TÜV, Nachweis) ; fristFuer lit la portée projet |
 | 68 | Effet rejoué sur 4 semaines avant validation | relancés regler-1213-pglite (vorschau) ; q1-kapitel-4 › #68 | CORRIGÉ en partie (sous clé, chantier ②, banc q1-fristen-1213 ④) — Schritt : rejeu serveur 4 semaines avant « Speichern » ; Ziel plan_bestaetigt / ln_3t : effet sur le Soll de la chaîne ; reste : rejeu des avances, relances et seuils (aucun historique d'alertes lisible) |
 | 69 | Origine et historique de chaque Frist | relancés regler-1213-pglite, regler-verlauf-1213 ; q1-kapitel-4 › #69 | OK (l'origine « vertrag » existe mais n'est jamais écrite) |
 | 70 | Échéance de document non réglable ; seule l'avance se règle | q1-kapitel-4 › #70 | CORRIGÉ (sous clé, chantier ②, banc q1-fristen-1213 ②) — était PARTIEL : avance « nachweis » lue par la Vorschau (avant les Stammdaten), « fuhrpark » par TÜV et Führerschein ; la validité ne se règle toujours pas |
@@ -192,7 +192,7 @@ dus qu'au Versandtermin du lundi, le Soll est juste ; mais le goulot (`ketteSumm
 l'écart au Soll. Sous la clé, #47 réordonne donc sur un goulot qui peut ne pas être en retard. À trancher (Z1) : goulot = écart
 au Soll le plus grand.
 
-## Chantier ② « Fristen » — PARTIEL #65, #66, #68, #70 (même clé, feu vert de C ; #67 non pris : hors de la liste de C)
+## Chantier ② « Fristen » — PARTIEL #65, #66, #68, #70 (même clé, feu vert de C ; #67 ajouté ensuite par Z1, voir plus bas)
 
 Banc : `src/modules/zwillingRegler/__tests__/q1-fristen-1213.test.jsx` (14 tests, vert UTC et Europe/Berlin). Bancs relancés,
 120 fichiers (tout `zwillingRegler/**/__tests__`, chaque banc qui lit vorschau/fuhrpark, vorschauAblauf, nachtragModell,
@@ -213,3 +213,19 @@ Captures relues : `docs/z1-rapports/captures-q1/fristen-{,premium-}{schritt,ziel
 
 **Observé, non touché** : le texte de la règle `fahrzeug_tuev_laeuft_ab` (`lib/entscheidungen.js`) dit « in den nächsten 30 Tagen » ;
 avec une avance réglée autrement, la phrase reste à 30 (fichier sensible, laissé tel quel ; à décider).
+
+## Chantier ② suite — #67 (attribuée par Z1) et décision Z1 sur le goulot (#47)
+
+Bancs : `q1-fristen-1213.test.jsx` ⑤ (portées), `q1-konzept-1213.test.jsx` ⑦ (goulot), `q1-soll-1213.test.jsx` ②b (chaîne
+cumulative) ; tous les bancs q1-* : 120/120 UTC et Berlin.
+
+| # | ligne du concept | preuve | statut |
+|---|---|---|---|
+| 67 | Trois portées, la plus précise l'emporte | `fristGefunden` accepte plusieurs clés de projet (id, titre, Baustelle) ; `q1Portee` (clé AN, AUS : `{}`) passé par la file (`entscheidungRang` : projet / Baustelle de la Schicht), les Abläufe (`folgeAufgabeEntwurf` : profil de l'étape), le Nachtrag (`modellStand` → id et titre du projet), TÜV / Führerschein (profil fuhrpark), Nachweis (profil verwaltung) ; `fristFuer` / `schwelleFuer` : profil, puis projet du fait, puis firma ; banc ⑤ | CORRIGÉ |
+| 47 (suite) | Le goulot commande | décision Z1 : `engpassNachSoll` — le maillon mesuré le plus loin sous Soll × maillon 1 ; Soll 0 % : jamais ; aucun sous son Soll : pas de goulot (tuile « Keiner », héros « Kein Glied liegt unter seinem Soll. ») ; Leitstand d'hier, D1 premium, ultra premium, Mein Regelkreis ; et la chaîne est cumulative : clé AN, chaque Soll plafonné par celui du maillon précédent (`gedeckelt`) — sans cela, le dimanche, « Freigegeben » (Soll général 90 %) devenait goulot derrière un maillon 5 à Soll 0 % ; banc ⑦, ②b | CORRIGÉ (complément) |
+
+Captures relues : `soll-{390,1440}{,-dunkel}.png` (chaîne : Soll plafonnés, pas de goulot le dimanche), `soll-kacheln-*`,
+`soll-premium-*` (D1 : tuile « Keiner »), `soll-ultra-*` (héros) ; scène `q1-bilanz.html?soll=1` (`&premium=1`, `&ultra=1`).
+**Corrigé au passage** (défaut du lot #33, 5678200a48) : dans le Leitstand D1 premium, le bloc « Bilanz schließt den Kreis »
+s'affichait sans carte (jetons `--tbd-*` absents de cette vue) — ses jetons ont maintenant un repli sur ceux de l'app
+(`--flaeche`, `--linie-weich`, `--tinte`, `--fs-*`), comme le bloc « Durchspielen ».

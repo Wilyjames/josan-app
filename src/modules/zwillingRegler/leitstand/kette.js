@@ -284,6 +284,17 @@ export function sollJeGliederVoll(serverSoll = [], anteile = {}, { vertrag = {},
     if (!s) continue;
     out[g.nr] = { ...s, ...sollBewertung(anteile[g.nr] || [], s.wert), messbar: gemessen ? gemessen.has(g.nr) : true };
   }
+  // Q1 (décision Z1 « goulot = écart au Soll ») : la chaîne est cumulative — un maillon ne doit jamais plus que celui d'avant.
+  // Clé AN : chaque Soll est plafonné par le Soll du maillon précédent (gedeckelt = le maillon qui le plafonne). AUS : rien.
+  if (q1) {
+    let vorher = null, von = null;
+    for (const g of GLIEDER) {
+      const o = out[g.nr];
+      if (!o) continue;
+      if (vorher != null && Number(o.wert) > vorher) out[g.nr] = { ...o, wert: vorher, gedeckelt: von, ...sollBewertung(anteile[g.nr] || [], vorher) };
+      vorher = Number(out[g.nr].wert); von = g.nr;
+    }
+  }
   return out;
 }
 

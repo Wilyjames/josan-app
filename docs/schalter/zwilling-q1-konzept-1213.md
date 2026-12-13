@@ -42,6 +42,10 @@ allumée aussi :
   « plan_bestaetigt » / « ln_3t » → le Soll du maillon aujourd'hui, actuel contre proposé ; autres sortes : la phrase dit
   qu'il n'y a pas encore de rejeu.
 
+**Chantier ② suite** : **#67** les lecteurs passent profil et projet (la plus précise l'emporte : profil, projet, firma) ;
+**#47, décision Z1** : le goulot est le maillon le plus loin sous son Soll (jamais un maillon à Soll 0 %), et chaque Soll est
+plafonné par celui du maillon précédent (chaîne cumulative).
+
 **Lectures** (clé AN seulement) : `push_erreichbarkeit` (déjà autorisée par `plan.select`) ; `ln_mail_einstellungen` (projet, actif,
 Zeitplan — lecture RLS existante `ln_mail_leser`, seulement si `ln:mail_ms_1203` est allumée). Aucune écriture, aucune
 migration, aucune donnée de paie ni de santé.
