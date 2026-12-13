@@ -98,7 +98,7 @@ export const GENANNT = Object.freeze({
   Z1KLARTEXT: { app: [19765], entete: [], gate: [] },   // J2 (13.12, Z1 d) : après Z1MACHAT (ligne disjointe)
   N2ECRANS: { app: [738, 13912], entete: [], gate: [] },   // Z1 lot N2 écrans (13.12) : après Z1R7 (lignes disjointes)
   F5B: { app: [79, 5719, 5723, 5724, 5731, 5732, 5733, 5825, 13065, 17268], entete: [], gate: [] },   // Z1 F5b (13.12) : après N2ECRANS (lignes disjointes) ; M11 groupe « app » : + l.5719 (cockpit), 5724 (plan), 5733 (bilanz), 5825 (antr), 17268 (finanzen)
-  Z1L202: { app: [6101], entete: [], gate: [] },   // Z1 ligne 202 (13.12) : après F5B (lignes disjointes)
+  Z1L202: { app: [5839, 6101], entete: [], gate: [] },   // Z1 ligne 202 (13.12) : après F5B (lignes disjointes)
   Z1LUECKEN: { app: [225, 5697, 6130], entete: [], gate: [] },   // Z1 étapes 6 et 7 (13.12) : après Z1MODULBAND   // Z1 étape 5 (13.12) : après RECHNUNGNR   // M10-L (06.12) : après MEINZWILLING (lignes disjointes)   // Mein digitaler Zwilling (05.12) : après MOBILB (lignes disjointes)
 });
 

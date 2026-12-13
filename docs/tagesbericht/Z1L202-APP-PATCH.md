@@ -9,6 +9,28 @@ même panneau `ZwVh.CockpitKette` (relais f5bAppHosts.js, verhalten/AppZwilling.
 
 Clé AUS : `ZwVh.CockpitKette` rend `null` (aucun nœud, aucune lecture). L'écran est celui d'hier.
 
+Deuxième ligne (13.12, reste ④ de la ligne 202) : l'écran `abwesenheiten` porte la phrase « Zu jedem Antrag: betroffene
+Schichten und Stunden, Abdeckung, Optionen » — exactement le comportement `urlaub_wirkung` déjà codé pour `urlaubverw`
+(verhalten/personalZwilling.js `urlaubBefund`). Il reçoit le même panneau `ZwVh.PersonalZwilling view="urlaubverw"`,
+DEVANT le fragment de l'écran : AbwesenheitenView.jsx et les fichiers lohn ne sont pas touchés. `urlaubBefund` lit les
+Anträge (typ, status, von, bis), les Stammdaten (id, nom, fonctions) et le plan (date, fonction, chantier, heures de
+Schicht) — aucun montant, aucune donnée de paie individuelle. Lecture seule : rien ne s'exécute (la bande n'agit jamais
+sur `abwesenheiten`). Même règle : l'« après » ne contient pas l'« avant » (une espace devant `&&`).
+
+## Ligne 5839
+
+Avant (extrait, mot pour mot) :
+
+```js
+{view==="abwesenheiten"&&<>
+```
+
+Après :
+
+```js
+{view==="abwesenheiten"&&<ZwVh.PersonalZwilling view="urlaubverw" vw={vwSchale} mitarbeiter={data.stammdaten?.mitarbeiter} weeks={data.weeks} antraege={props.antraege}/>}{view==="abwesenheiten" &&<>
+```
+
 ## Ligne 6101
 
 Avant (extrait, mot pour mot) :

@@ -66,3 +66,33 @@ describe("③ GF-Cockpit", () => {
     expect(fs.readFileSync("docs/tagesbericht/Z1L202-APP-PATCH.md", "utf8")).toContain("## Ligne 6101");
   });
 });
+
+describe("④ Abwesenheiten", () => {
+  it("la phrase d'abwesenheiten est urlaub_wirkung : monté devant l'écran par la couche Z1L202, AbwesenheitenView intouché", async () => {
+    const fs = await import("node:fs");
+    expect(VERHALTEN_JE_VIEW.abwesenheiten).toEqual(["urlaub_wirkung"]);
+    expect(VERHALTEN.urlaub_wirkung.montiert).toContain("src/modules/zwillingRegler/f5bAppHosts.js");
+    expect(satzStand("abwesenheiten", { an: true })).toBe("fait");
+    expect(satzStand("abwesenheiten", { an: false })).toBe("geplant");
+    const t = fs.readFileSync("src/legacy/App.jsx", "utf8");
+    const L = t.split("\n");
+    expect(L.length - (t.endsWith("\n") ? 1 : 0)).toBe(22520);
+    expect(L[5838]).toMatch(/^\s*\{view==="abwesenheiten"&&<ZwVh\.PersonalZwilling view="urlaubverw" vw=\{vwSchale\}/);
+    expect(L[5838]).toMatch(/\{view==="abwesenheiten" &&<>$/);
+    expect(t.match(/<ZwVh\.PersonalZwilling /g)).toHaveLength(1);
+    expect(fs.readFileSync("docs/tagesbericht/Z1L202-APP-PATCH.md", "utf8")).toContain("## Ligne 5839");
+  });
+  it("urlaubBefund ne lit ni montant ni donnée de paie ; clé éteinte : rien", async () => {
+    const fs = await import("node:fs");
+    const src = fs.readFileSync("src/modules/zwillingRegler/verhalten/personalZwilling.js", "utf8");
+    const corps = src.slice(src.indexOf("export function urlaubBefund"), src.indexOf("export function stammBefund"));
+    expect(corps.length).toBeGreaterThan(500);
+    expect(corps).not.toMatch(/lohn|betrag|euro|€|stundensatz|\bs[aä]tze?\b|brutto|netto|abrechnung|gehalt|verguetung|vergütung/i);   // « Ersatz » n'est pas un taux
+    const { default: PersonalZwilling } = await import("../verhalten/PersonalZwilling.jsx");
+    const p = { view: "urlaubverw", vw: { maFunktionen: {} }, mitarbeiter: [], weeks: [], antraege: [], heute: "2026-12-14" };
+    const mit = (e) => r(h(QueryClientProvider, { client: queryClient }, e));
+    expect(mit(h(PersonalZwilling, p))).toBe("");
+    karte(MV);
+    expect(mit(h(PersonalZwilling, p))).toContain("Kein Urlaubsantrag wartet auf eine Entscheidung");
+  });
+});

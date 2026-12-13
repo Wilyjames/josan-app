@@ -64,7 +64,7 @@ export const VERHALTEN = Object.freeze({
   fuhrpark_fahrten_plan: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/fuhrparkGeldZwilling.js", montiert: ["src/modules/fuhrpark/components/FuhrparkBereich.jsx"], text: "Fahrten gegen den Plan abgeglichen" }),
   fuhrpark_kosten_prognose: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/fuhrparkGeldZwilling.js", montiert: ["src/modules/fuhrpark/components/FuhrparkBereich.jsx"], text: "Kosten je Fahrzeug, gemessen und vorhergesagt" }),
   bestaetigung_akte_risiko: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/personalZwilling.js", montiert: ["src/modules/verwaltung/components/VerwaltungBereich.jsx"], text: "Bestätigungen der kommenden Woche, Risiko zuerst (Regel der Bestätigung); Schichten, die bis Montag nicht halten, gemeldet" }),
-  urlaub_wirkung: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/personalZwilling.js", montiert: ["src/modules/verwaltung/components/VerwaltungBereich.jsx"], text: "Zu jedem offenen Urlaubsantrag: Schichten und Stunden im Plan, mögliche Vertretungen, Optionen" }),
+  urlaub_wirkung: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/personalZwilling.js", montiert: ["src/modules/verwaltung/components/VerwaltungBereich.jsx", "src/modules/zwillingRegler/f5bAppHosts.js"], text: "Zu jedem offenen Urlaubsantrag: Schichten und Stunden im Plan, mögliche Vertretungen, Optionen" }),
   stamm_nachweis_ein_austritt: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/personalZwilling.js", montiert: ["src/modules/stammdaten/StammdatenSchirm.jsx"], text: "Nachweise gegen den künftigen Plan; Eintritt mit offener Aufnahme, Austritt mit neu zu besetzenden Schichten" }),
   nachweis_gegen_plan: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/personalZwilling.js", montiert: ["src/modules/verwaltung/components/VerwaltungBereich.jsx"], text: "Jeder Nachweis gegen den Tag seiner Schicht und deren Funktion geprüft, bevor er abläuft" }),
   unterweisung_vor_schicht: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/personalZwilling.js", montiert: ["src/modules/verwaltung/components/VerwaltungBereich.jsx"], text: "Abgelaufene Unterweisung vor der Schicht rot; fehlende Pflichtthemen nicht gemessen (kein Katalog)" }),
@@ -100,6 +100,7 @@ export const VERHALTEN_JE_VIEW = Object.freeze({
   kosten: Object.freeze(["kosten_je_baustelle_prognose"]),
   bestaetigungen: Object.freeze(["bestaetigung_akte_risiko"]),
   urlaubverw: Object.freeze(["urlaub_wirkung"]),
+  abwesenheiten: Object.freeze(["urlaub_wirkung"]),   // ligne 202 ④ (13.12) : même panneau, App.jsx l.5839 (couche Z1L202) ; AbwesenheitenView intouché
   stamm: Object.freeze(["stamm_nachweis_ein_austritt"]),
   dokumente: Object.freeze(["nachweis_gegen_plan"]),
   schulungen: Object.freeze(["unterweisung_vor_schicht"]),
