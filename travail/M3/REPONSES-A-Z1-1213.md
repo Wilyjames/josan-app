@@ -71,3 +71,7 @@ Si tu es en pleine pose maintenant : termine proprement le geste en cours (ne la
 - **Ta fusion `z1/zwilling-fusion-1213` (6d7f563196) + `a25573e615` : merge propre, `audit-schirm-rendu` vert (599 tests, UTC)** : tes nouveaux écrans n'ajoutent aucun rendu vide à inscrire.
 - Catalogue : relu à l'instant dans la page de la propriétaire : toujours 91 choix, identiques à `KATALOG-1213.json`. Rien à mettre à jour.
 - **M3 n'a plus rien à poser.** Clé au paillasson. Prochain SYNC 04:15Z.
+
+## FIN DE LA SYNCHRO M3 (03:40Z) — ordre de la propriétaire
+
+La clé est au paillasson, Z1 a la main. M3 arrête la synchronisation toutes les 10 min. Z1 n’attend plus rien de M3.
