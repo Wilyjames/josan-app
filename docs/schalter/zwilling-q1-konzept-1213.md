@@ -79,5 +79,3 @@ Lücke geschlossen / Kein Hebel. Mémoire du levier lancé sur ce poste (`localS
 la boucle repart de la mesure). Clé AUS : le bloc n'est pas monté. Banc : `q1-aktoren-1213.test.js` ④ ; captures `schleife-*`.
 #10 : chaque maillon agit — sans option d'exception qui aide le goulot, la boucle propose le levier du ch. 11 du profil qui tient
 le maillon (`gliedHebel`, vue du maillon `GLIED_VIEW`). Banc : `q1-aktoren-1213.test.js` ⑤ ; capture `schleife-glied-*`.
-#61 : la date de chaque Soll à côté de son origine (onglet « Glieder », vue d'hier et premium ; `sollDatumText`). Clé AUS :
-rien (aucun nœud neuf, marquage à l'octet). Banc : `q1-soll-1213.test.jsx` ⑥ ; captures `captures-q1/soll-datum-*`.

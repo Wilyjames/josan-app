@@ -48,7 +48,7 @@ function GliedZeile({ g, offen, setOffen, fristen, zuFrist, still = false, quer 
         <div className="zrv-mehr">
           <ul className="zpl-zahlen zrv-drei">
             <li className="zpl-zahl"><span>{tt("Ist")}</span><b>{leer ? "—" : anteil(g.ist)}</b><small>{tt(leer ? "keine Messung in den letzten Wochen" : "letzte Woche, Anteil der beauftragten Stunden")}</small></li>
-            <li className="zpl-zahl"><span>{tt("Soll")}</span><b>{g.soll == null ? "—" : anteil(g.soll)}</b><small>{g.quelle ? tt(QK[g.quelle] || g.quelle) : tt("noch kein Soll")}{g.quelle && sollDatumText(g) ? ` · ${tt(sollDatumText(g))}` : null}</small></li>
+            <li className="zpl-zahl"><span>{tt("Soll")}</span><b>{g.soll == null ? "—" : anteil(g.soll)}</b><small>{g.quelle ? tt(QK[g.quelle] || g.quelle) : tt("noch kein Soll")}</small></li>
             <li className="zpl-zahl"><span>{tt("Erreichbar")}</span><b>{g.erreichbar == null ? "—" : anteil(g.erreichbar)}</b><small>{tt(g.erreichbar == null ? "erst nach 4 Wochen Verlauf" : "Median der 4 besten Wochen")}</small></li>
           </ul>
           {g.nieErreicht || g.enger ? (
@@ -172,4 +172,3 @@ export default function GliederPremium({ daten, lesen = null, zuFrist = () => {}
     </ReglerHuelle>
   );
 }
-import { sollDatumText } from "../q1Konzept/q1Konzept.js";   // Q1 #61 (zwilling:q1_konzept_1213)

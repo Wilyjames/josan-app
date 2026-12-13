@@ -24,7 +24,7 @@ export function gliederZiele(anteile = {}, soll = {}) {
     const stand = ist == null ? "ungemessen" : gapPkt == null || gapPkt >= 0 ? "ok" : gapPkt > -5 ? "warn" : "gefahr";
     return {
       nr: g.nr, key: g.key, label: g.label, profil: g.profil, modul: g.modul,
-      ist, soll: sw, quelle: s ? s.quelle : null, ...(q1KonzeptAn() && s ? { stand: s.stand || null } : {}), erreichbar: s && s.erreichbar != null ? Number(s.erreichbar) : null,
+      ist, soll: sw, quelle: s ? s.quelle : null, erreichbar: s && s.erreichbar != null ? Number(s.erreichbar) : null,
       verlauf: w.slice(-8), gapPkt, stand, engpass: false,
       nieErreicht: !!(s && s.nieErreicht), enger: !!(s && s.vorschlag != null), vorschlag: s && s.vorschlag != null ? Number(s.vorschlag) : null,
     };
@@ -111,4 +111,3 @@ export function gesamtZiel(anteile = {}, serverSoll = []) {
   const erreichbar = w.length >= 4 ? R2((beste[1] + beste[2]) / 2 * 100) / 100 : null;
   return { bis: letzte.nr, bisLabel: letzte.label, ist, soll, quelle: g ? "leitung" : null, erreichbar, gapPkt: soll == null ? null : Math.round((ist - soll) * 1000) / 10 };
 }
-import { q1KonzeptAn } from "../q1Konzept/q1Konzept.js";   // Q1 #61 : la date du Soll (clé AN) ; AUS : aucun champ neuf

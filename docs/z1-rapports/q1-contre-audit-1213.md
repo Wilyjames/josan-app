@@ -19,8 +19,8 @@ regler-verlauf-1213. Clés allumées dans les bancs : `zwilling:leitstand_voll_1
 `zwilling:alle_sinne_1213`, `zwilling:ein_zustand_1213` (aucune clé interdite).
 
 **Compte** (audit sur la fusion) : OK **24** · PARTIEL **41** · MANQUE **4** · HORS PORTÉE **1** (total 70).
-**Après correction sous clé** `zwilling:q1_konzept_1213` : OK **24** · PARTIEL **28** · CORRIGÉ **17** · MANQUE **0** · HORS PORTÉE **1**
-(4 MANQUE ; chantier ① : #5, #25, #55, #58 ; chantier ② : #65, #66, #67, #70 ; chantier ③ : #3, #10, #22, #48 (#17 en partie) ; #61. #56 et #68 corrigés en partie, comptés PARTIEL.)
+**Après correction sous clé** `zwilling:q1_konzept_1213` : OK **24** · PARTIEL **29** · CORRIGÉ **16** · MANQUE **0** · HORS PORTÉE **1**
+(4 MANQUE ; chantier ① : #5, #25, #55, #58 ; chantier ② : #65, #66, #67, #70 ; chantier ③ : #3, #10, #22, #48 (#17 en partie). #56 et #68 corrigés en partie, comptés PARTIEL.)
 Les quatre MANQUE : **#33** (le bilan ne referme pas la boucle), **#42** (condition Système sans règle), **#47** (le goulot ne
 fixe aucune priorité), **#57** (rang 3 du Soll — les échéances — jamais fourni). Ils sont codés sous clé dans un second temps
 (section « Les quatre MANQUE corrigés » en fin de rapport).
@@ -108,7 +108,7 @@ Ligne 19 : HORS PORTÉE confirmé (bloc b) de 050000 neutralisé, refus de `rech
 | 58 | Rang 4 : Soll général descendu au maillon | q1-kapitel-4 › #58 (gesamt sur 5–7 ; 95 h au LN) | CORRIGÉ (sous clé, chantier ①, banc q1-soll-1213 ②) — était PARTIEL : maillons 2–4 restaient Startwert ; copié, pas dérivé |
 | 59 | Rang 5 : médiane des 4 meilleures sur 12 | q1-kapitel-4 › #59 (14 semaines → 0,94 ; < 4 → null) ; relancés stundenkette-1213, leitstand-voll-1213-pglite | OK |
 | 60 | Rang 6 : valeur de départ | q1-kapitel-4 › #60 (STARTWERTE) | OK |
-| 61 | Chaque Soll : origine, date, valeur atteignable | q1-kapitel-4 › #61 (rendu : origine, « erreichbar: 98 % », « Startwert des Konzepts ») | CORRIGÉ (sous clé) — était PARTIEL : la date du Soll n'était pas affichée. Chaque Soll de l'onglet « Glieder » (vue d'hier et premium) dit son origine, sa date (« seit TT.MM.JJJJ », réglé ou dérivé d'un réglage) et l'atteignable ; sans date, il le dit (« Startwert, ohne Datum », « heute aus dem Verlauf berechnet », « ohne Datum »). Banc q1-soll ⑥ ; captures soll-datum-* |
+| 61 | Chaque Soll : origine, date, valeur atteignable | q1-kapitel-4 › #61 (rendu : origine, « erreichbar: 98 % », « Startwert des Konzepts ») | PARTIEL — la date du Soll n'est pas affichée |
 | 62 | La Leitung confirme ou remplace en un geste | q1-kapitel-4 › #62 (rendu Übernehmen / Ersetzen / Abgeleiteten Wert nehmen) ; relancés stundenkette-1213-pglite, leitstand-voll-1213-pglite | OK |
 | 63 | Resserrer après 4 semaines tenues ; « jamais atteint » avec la cause | q1-kapitel-4 › #63 (sollBewertung ; rendus « Vier Wochen gehalten … », « nie erreicht ») | PARTIEL — la cause principale n'est pas dite |
 | 64 | Soll historique = meilleur niveau, pas la moyenne | q1-kapitel-4 › #64 (0,945 > moyenne + 0,1, sous le pic isolé) | OK |
