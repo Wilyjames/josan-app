@@ -83,7 +83,7 @@ sont des **placeholders**, identiques avant/après.
 
 ## 5. Ce qui reste, et pourquoi
 
-- **LohnBereich.jsx (3)** : paie intouchable. **WochePruefen.jsx (1, ✕)** : Zwilling, exclu. Seuls restes du cliquet.
+- **LohnBereich.jsx (3)** : **hors portée, garde de paie** (Z1 12:11 : rien sous `src/modules/lohn/**`, `src/lib/lohn*.js`, `lohn.js`, `lohnsaetze.js`, `AbwesenheitenView.jsx`). **WochePruefen.jsx (1, ✕)** : Zwilling, exclu. Seuls restes du cliquet.
 - **Stammdaten › Pausenregel** (6 champs, `fieldset disabled` en lecture seule) et **`DatumFeld` sans nom**
   (Finanzen, Wochenplan) : épinglés ; non repris dans cette phase (Z1 : facultatif). À faire appelant par appelant.
 - **Cartes cliquables contenant des boutons** (axe `nested-interactive`) : choix de la propriétaire du 04.09. Non touché.
