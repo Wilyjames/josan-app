@@ -20,7 +20,7 @@ export function leitstandRechnen(daten, faelle = [], heute, zeitraum = "woche") 
   const v = ketteVoll(w, { lnState: daten.lnState, istState: daten.istState, projekte: daten.projekte, bis: fenster.bis, stand: daten.stand, vorschau: fenster.vorschau });
   const bed = bedingungenMessen(faelle, v.einsaetze);
   const soll = sollJeGliederVoll(daten.soll ? daten.soll.soll : [], anteileAusHistorie(daten.historie ? daten.historie.zeilen : []), { gemessen: v.gemessen });
-  const aus = ausnahmen(faelle, { einsaetze: v.einsaetze, katalogProfile: (regel) => katalogProfileFuerRegel(regel) })
+  const aus = ausnahmen(faelle, { einsaetze: v.einsaetze, fenster, katalogProfile: (regel) => katalogProfileFuerRegel(regel) })
     .map((a) => { const seit = aeltesterFall(faelle, a.regel); return { ...a, seit, alter: alterText(seit, heute) }; });
   const gewichte = profilSollAusGesamt(v.kette, soll, bed);
   return { ...v, fenster, bed, soll, aus, gewichte, kacheln: zustandKacheln({ kette: v.kette, bed, aus }) };

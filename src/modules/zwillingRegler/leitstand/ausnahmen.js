@@ -48,15 +48,19 @@ export function profileDerRegel(regel, { katalogProfile = null, verantwortlich =
  * @param ctx       { einsaetze, katalogProfile, max }
  * @returns [{ regel, text, ic, stunden, stundenArt, faelle, profile, optionen:[{text, view, anker}], erste }]
  */
-export function ausnahmen(faelle = [], { einsaetze = [], katalogProfile = null, max = 6 } = {}) {
+export function ausnahmen(faelle = [], { einsaetze = [], katalogProfile = null, max = 6, fenster = null } = {}) {
   const je = new Map();
+  const imFenster = fensterPruefer(fenster);
   (Array.isArray(faelle) ? faelle : []).forEach((a, i) => {
     if (!a || !a.aktion || !txt(a.aktion.view)) return;   // sans action possible : pas montré
     const r = txt(a.regel) || txt(a.id);
     const g = je.get(r) || { regel: r, text: txt(a.text), ic: a.ic || null, stunden: null, stundenArt: null, faelle: 0, pos: i, erste: a, verantwortlich: a.verantwortlich };
     const n = Number.isInteger(a.anzahl) && a.anzahl > 0 ? a.anzahl : 1;
     g.faelle += n;
-    const hh = stundenVoll(a, einsaetze);
+    let hh = stundenVoll(a, einsaetze);
+    // Arbitrage Z1 (13.12) : les heures d'une exception se limitent à la fenêtre affichée (celle de « beauftragt ») —
+    // un fait hors fenêtre ou sans date reste compté comme Fall, sans heure. Les heures du plan viennent déjà de la fenêtre.
+    if (hh && hh.art !== "plan" && imFenster && !imFenster(a)) hh = null;
     if (hh) { g.stunden = R1((g.stunden || 0) + hh.h); g.stundenArt = g.stundenArt === "geschaetzt" || hh.art === "geschaetzt" ? "geschaetzt" : (g.stundenArt || hh.art); }
     je.set(r, g);
   });
@@ -107,6 +111,16 @@ export function zustandKacheln({ kette = null, bed = [], aus = [], faelleGelesen
 // ------------------------------------------------------------
 //  LE CURSEUR DE TEMPS
 // ------------------------------------------------------------
+const isoTag = (s) => { const t = txt(s).slice(0, 10); return /^\d{4}-\d{2}-\d{2}$/.test(t) ? t : null; };
+/** Le jour d'un fait (la Schicht touchée, sinon son début, sa Frist, son ouverture) ; null : sans date. */
+export function fallTag(a) { return a ? (isoTag(a.tag) || isoTag(a.beginn) || isoTag(a.frist) || isoTag(a.seit)) : null; }
+/** { montag, bis } → (fait) → vrai si son jour est dans [montag, bis] (bis null : la semaine entière) ; null sans fenêtre. */
+export function fensterPruefer(fenster) {
+  if (!fenster || !isoTag(fenster.montag)) return null;
+  const ende = isoTag(fenster.bis) || plus(fenster.montag, 6);
+  return (a) => { const d = fallTag(a); return d != null && d >= fenster.montag && d <= ende; };
+}
+
 export const ZEITRAEUME = Object.freeze([
   { key: "vorwoche", label: "Vorwoche", satz: "Die vergangene Woche, nachgespielt." },
   { key: "woche", label: "Diese Woche", satz: "Diese Woche, nur die Tage bis heute." },

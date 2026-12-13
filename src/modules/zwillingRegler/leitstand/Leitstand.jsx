@@ -136,7 +136,7 @@ export function LeitstandAnsicht({ daten, faelle = [], heute, jetzt = new Date()
     // fix:stundenkette_wahrheit_1213 : la file pas lue (faelle null) → « nicht gemessen », jamais « in Ordnung » ; AUS : comme hier
     const bed = faelle == null && wahrheitAn() ? bedingungenMessen([], v.einsaetze).map((b) => ({ ...b, faelle: null, stunden: null, ungelesen: true })) : bedingungenMessen(faelle || [], v.einsaetze);
     const soll = sollJeGliederVoll(daten.soll ? daten.soll.soll : [], anteileAusHistorie(daten.historie ? daten.historie.zeilen : []), { gemessen: v.gemessen });
-    const aus = ausnahmen(faelle, { einsaetze: v.einsaetze, katalogProfile: (regel) => katalogProfileFuerRegel(regel) });
+    const aus = ausnahmen(faelle, { einsaetze: v.einsaetze, fenster, katalogProfile: (regel) => katalogProfileFuerRegel(regel) });
     const gewichte = profilSollAusGesamt(v.kette, soll, bed);
     return { ...v, bed, soll, aus, gewichte, kacheln: zustandKacheln({ kette: v.kette, bed, aus, faelleGelesen: !(faelle == null && wahrheitAn()) }) };
   }, [daten, faelle, fenster.montag, fenster.bis, fenster.vorschau]);
