@@ -18,10 +18,11 @@ katalog-ueberall-1213 (`.test`, `-pglite`), modul-verhalten-1213, alle-sinne-121
 regler-verlauf-1213. Clés allumées dans les bancs : `zwilling:leitstand_voll_1213`, `zwilling:fristen_wirken_1213`,
 `zwilling:alle_sinne_1213`, `zwilling:ein_zustand_1213` (aucune clé interdite).
 
-**Compte** : OK **24** · PARTIEL **41** · MANQUE **4** · HORS PORTÉE **1** (total 70).
+**Compte** (audit sur la fusion) : OK **24** · PARTIEL **41** · MANQUE **4** · HORS PORTÉE **1** (total 70).
+**Après correction sous clé** `zwilling:q1_konzept_1213` : OK **24** · PARTIEL **41** · CORRIGÉ **4** · MANQUE **0** · HORS PORTÉE **1**.
 Les quatre MANQUE : **#33** (le bilan ne referme pas la boucle), **#42** (condition Système sans règle), **#47** (le goulot ne
 fixe aucune priorité), **#57** (rang 3 du Soll — les échéances — jamais fourni). Ils sont codés sous clé dans un second temps
-(section en fin de rapport).
+(section « Les quatre MANQUE corrigés » en fin de rapport).
 
 **Correction du tableau** : ligne 12, « pas de paramètre de maillon » est faux — `GLIED_PARAMETER` (`leitstand/ReglerVoll.jsx`)
 existe, est affiché et agit ; le banc `concept-reste-1213-rest` R1 ne le voit pas (regex sensible à la casse).
@@ -73,7 +74,7 @@ Ligne 19 : HORS PORTÉE confirmé (bloc b) de 050000 neutralisé, refus de `rech
 | 30 | Maillon 5 : LN signé, libéré, envoyé, Rücklauf | q1-kapitel-3 › #30 (schichtWeg binaire) | PARTIEL — sous-étapes freigegeben, versendet, Rücklauf non mesurées |
 | 31 | Maillon 6 : Ist-Zeit libérée, mois clos | q1-kapitel-3 › #31 (statut ok dans wocheMessenVoll ; « ohne_quelle » dans la Kette der Stunde) | PARTIEL — clôture du mois non lue ; deux vues divergentes |
 | 32 | Maillon 7 : enveloppe LV, Wirtschaftlichkeit | q1-kapitel-3 › #32 (Abrufe en heures ; wirtschaft nicht_messbar) | PARTIEL — Wirtschaftlichkeit sans source (MESURE : statistiker:wirtschaft) |
-| 33 | Le bilan referme la boucle | q1-kapitel-3 › #33 (seul l'objectif Nachtrag) | MANQUE — rien ne compare le maillon 7 cumulé au Soll du maillon 1 ni ne corrige le plan |
+| 33 | Le bilan referme la boucle | q1-kapitel-3 › #33 (seul l'objectif Nachtrag) | CORRIGÉ (sous clé, banc q1-konzept-1213 ⑤ ⑥) — était MANQUE : rien ne comparait le maillon 7 cumulé au Soll du maillon 1 ni ne corrigeait le plan |
 | 34 | Condition rouge = heures bloquées | q1-kapitel-3 › #34 (28 jours à venir) | PARTIEL — leitstandRechnen compte sur les jours échus et dit « Fälle » |
 | 35 | Personne en règle (Verwaltung) | q1-kapitel-3 › #35 (1 Schicht sur 3 comptée) | PARTIEL — f.betroffen non lu ; ma_nicht_planbar jamais en heures |
 | 36 | Personne instruite (QM) | q1-kapitel-3 › #36 (source = un nombre) | PARTIEL — toujours en Fälle |
@@ -82,12 +83,12 @@ Ligne 19 : HORS PORTÉE confirmé (bloc b) de 050000 neutralisé, refus de `rech
 | 39 | Logement (Unterkunft) | q1-kapitel-3 › #39 | OK |
 | 40 | Matériel | q1-kapitel-3 › #40 (sans double compte) | OK |
 | 41 | Carburant | q1-kapitel-3 › #41 (Fälle même avec sid) | PARTIEL — pas converti en heures |
-| 42 | Système (Administrator) | q1-kapitel-3 › #42 (aucune règle, « nicht gemessen ») | MANQUE — pas de règle « compte ou droit manquant pour une personne planifiée » |
+| 42 | Système (Administrator) | q1-kapitel-3 › #42 (aucune règle, « nicht gemessen ») | CORRIGÉ (sous clé, banc q1-konzept-1213 ③) — était MANQUE : pas de règle « compte manquant pour une personne planifiée » |
 | 43 | Le Soll descend aux maillons et aux conditions | q1-kapitel-3 › #43 ; leitstand-voll-1213 | PARTIEL — conditions : soll_h = 0 |
 | 44 | Une seule unité | q1-kapitel-3 › #44 (Lücke ketteVoll > ketteWahrRechnen ; forfait 8 h) | PARTIEL — deux calculs d'heures divergents |
 | 45 | Somme des pertes sans double compte | q1-kapitel-3 › #45 ; relancés stundenkette-1213 (600 tirages), hotfix-kette-1213 (1500 mondes) | OK |
 | 46 | Descendre d'un clic | q1-kapitel-3 › #46 (premiumDrill) ; relancé concept-reste-1213-premium | OK |
-| 47 | Le maillon le plus faible fixe la priorité de tous | q1-kapitel-3 › #47 (goulot calculé, ignoré par ausnahmen et profilZieleVoll) | MANQUE — le goulot ne réordonne rien |
+| 47 | Le maillon le plus faible fixe la priorité de tous | q1-kapitel-3 › #47 (goulot calculé, ignoré par ausnahmen et profilZieleVoll) | CORRIGÉ (sous clé, banc q1-konzept-1213 ②) — était MANQUE : le goulot ne réordonnait rien |
 | 48 | Chaque action porte ses effets croisés | q1-kapitel-3 › #48 ; relancé raccord-36-1213 | PARTIEL — aucune colonne d'effets au catalogue ; querWirkung seul |
 | 49 | 3 actions triées par heures débloquées pour la chaîne | q1-kapitel-3 › #49 | PARTIEL — deux mesures d'heures pour le même fait (ziele.js / effekt.js) |
 | 50 | Ce qui n'est pas en heures garde son unité | q1-kapitel-3 › #50 | PARTIEL — droits sans unité ; qualité des données et Lexoffice non mesurés |
@@ -102,7 +103,7 @@ Ligne 19 : HORS PORTÉE confirmé (bloc b) de 050000 neutralisé, refus de `rech
 | 54 | Fraîcheur et source ; trop vieux = veraltet | q1-kapitel-4 › #54 ; relancé concept-reste-1213-schirm | OK |
 | 55 | Six sources du Soll dans l'ordre | q1-kapitel-4 › #55 (SOLL_QUELLEN, sollAbleiten rangs 1–6) | PARTIEL — sollJeGliederVoll ignore le rang 3 |
 | 56 | Rang 2 : le contrat (Soll LV, dates, Versandtermin) | q1-kapitel-4 › #56 (projektSoll, wochenAnteil, maillon 1 vertrag) | PARTIEL — aucun appelant ne passe `vertrag` ; Versandtermin jamais lu ; Soll par fonction additionné |
-| 57 | Rang 3 : échéances (Nachweis, TÜV, Führerschein, Fristen, Monatsabschluss) | q1-kapitel-4 › #57 (même avec des Fristen réglées, tout reste Startwert) | MANQUE — aucune source de rang 3 |
+| 57 | Rang 3 : échéances (Nachweis, TÜV, Führerschein, Fristen, Monatsabschluss) | q1-kapitel-4 › #57 (même avec des Fristen réglées, tout reste Startwert) | CORRIGÉ pour les maillons 3, 4, 5 (sous clé, banc q1-konzept-1213 ④) — était MANQUE ; reste : maillon 6 (Monatsabschluss, paie) |
 | 58 | Rang 4 : Soll général descendu au maillon | q1-kapitel-4 › #58 (gesamt sur 5–7 ; 95 h au LN) | PARTIEL — maillons 2–4 restent Startwert ; copié, pas dérivé |
 | 59 | Rang 5 : médiane des 4 meilleures sur 12 | q1-kapitel-4 › #59 (14 semaines → 0,94 ; < 4 → null) ; relancés stundenkette-1213, leitstand-voll-1213-pglite | OK |
 | 60 | Rang 6 : valeur de départ | q1-kapitel-4 › #60 (STARTWERTE) | OK |
@@ -139,3 +140,25 @@ Ligne 19 : HORS PORTÉE confirmé (bloc b) de 050000 neutralisé, refus de `rech
   non branché (paie intouchable) ; propagation entre postes jusqu'à ~3 min ; paramètres du maillon 1 et des conditions ; saisie du
   Soll pour les objectifs de profil et les conditions ; garde « mesure fraîche » contournable par l'onglet Ziele (porte
   `zwilling_soll_setzen`).
+
+## Les quatre MANQUE corrigés — clé `zwilling:q1_konzept_1213` (AUS par défaut)
+
+Fiche : `docs/schalter/zwilling-q1-konzept-1213.md`. Banc : `src/modules/zwillingRegler/__tests__/q1-konzept-1213.test.jsx`
+(15 tests, vert UTC et Europe/Berlin). Code : `src/modules/zwillingRegler/q1Konzept/` (`q1Konzept.js` pur, `rechnen.js`,
+`BilanzSchluss.jsx`). Aucune migration, aucune écriture, aucune clé interdite, rien dans la paie.
+
+| # | ligne du concept | preuve | statut |
+|---|---|---|---|
+| 47 | Le maillon le plus faible fixe la priorité de tous | `REGEL_GLIED` + `nachEngpass` dans `ausnahmen()` et `profilZieleVoll()` (engpass de `ketteSumme`, passé par Leitstand, LeitstandPremium/modell, ProfilZieleVoll) ; banc ② : goulot 3 → « schicht_unbestaetigt » d'abord, goulot 2 → ordre d'hier, chez chaque profil | CORRIGÉ |
+| 42 | Système (Administrator) | `systemFaelle` (lecture `push_erreichbarkeit` dans `laden.js`, Leitung) → faits « konto_fehlt » par Schicht, sans nom ; `bedingungenMessen` donne à System la règle et la mesure en heures ; options « Konto anlegen » / « Ersatz einplanen » ; banc ③ : 2 Schichten → 16 h, profil master | CORRIGÉ |
+| 57 | Rang 3 : échéances | `fristenSoll` (Fristen `plan_bestaetigt`, `ln_3t` via `fristWirkt`) → `sollJeGliederVoll(…, { fristen })` source « fristen » rang 3 sur les maillons 3, 4, 5 ; Leitung rang 1 prime ; banc ④ | CORRIGÉ (3–5) ; maillon 6 reste : sa date (Monatsabschluss) n'est lisible que dans la paie, intouchable |
+| 33 | Le bilan referme la boucle | `bilanzSchluss` : maillon 7 cumulé (`bilanzStunden`) contre Soll maillon 1 (`projektSoll`) projeté sur la part écoulée du Zeitraum → « Hält » / « Nachtrag nötig » + plafond h/semaine ; bloc « Bilanz schließt den Kreis » au Leitstand et dans les deux vues premium ; banc ⑤ ⑥ (projection 150 h sur 100 h → Nachtrag, plafond 33,3 h/Woche ; aucun prix) | CORRIGÉ |
+
+AUS : banc ① (clé absente, « aus », « AN », « true ») — chaque fonction rend exactement ce qu'elle rendait, la condition System
+reste « nicht gemessen », aucun bloc Bilanz. Les bancs `q1-kapitel-*-1213` restent verts : ils prouvent l'écart clé éteinte.
+
+Bancs relancés avec la correction (UTC et Berlin, 44 fichiers, 477/479) : q1-*, concept-reste-1213*, stundenkette-1213*,
+leitstand-premium, d1-premium, hotfix-kette, q2/q6-konzept, katalog-ueberall, design.*, q9-textes-garde, schalter/, m2-t12/.
+Deux rouges **antérieurs et étrangers à ce lot** (aucun fichier touché ici) : `design.schrift-einheitlich` (`fontSize:12` dans
+`modules/diagnose/components/ClientFehlerTafel.jsx`) et `m2-t12/t12-etat-cible` (17 gardes `read_from` des migrations 1213 —
+dont `fix:nur_hauptprofil_1213` de 121300 — absentes de `docs/schalter/ETAT-CIBLE.json`) : signalés, non touchés (fichier partagé).

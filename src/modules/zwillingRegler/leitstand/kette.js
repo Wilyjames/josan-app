@@ -23,6 +23,7 @@ import { sollLvGruppen } from "../../projekte/sollLvGruppen1212.js";
 import { trackerParameter } from "../../projekte/trackerEinstellungen.js";
 import { gehoertZuProjekt } from "../../projekte/logic.js";
 import { GLIEDER, BEDINGUNGEN, STARTWERTE, ketteSumme, sollAbleiten, historienSoll, sollJeGlied } from "../stundenKette.js";
+import { q1KonzeptAn } from "../q1Konzept/q1Konzept.js";   // Q1 #57 (zwilling:q1_konzept_1213) : rang 3 du Soll ; AUS : rien
 
 const R1 = (x) => Math.round(x * 10) / 10;
 const txt = (v) => (v == null ? "" : String(v)).trim();
@@ -253,7 +254,8 @@ export function anteileAusHistorie(zeilen = []) {
 }
 
 /** Le Soll de chaque maillon (part du maillon 1) dans l'ordre des 6 sources, avec l'historique et le contrat. */
-export function sollJeGliederVoll(serverSoll = [], anteile = {}, { vertrag = {}, gemessen = null } = {}) {
+export function sollJeGliederVoll(serverSoll = [], anteile = {}, { vertrag = {}, gemessen = null, fristen = null } = {}) {
+  const rang3 = fristen && q1KonzeptAn() ? fristen : {};   // Q1 #57 : { [nr]: { wert, stand } } (q1Konzept.fristenSoll)
   const leit = new Map((serverSoll || []).map((s) => [s.ziel, s]));
   const gesamt = leit.get("gesamt");
   const out = {};
@@ -263,6 +265,7 @@ export function sollJeGliederVoll(serverSoll = [], anteile = {}, { vertrag = {},
     const s = sollAbleiten({
       leitung: l && l.einheit === "anteil" ? { wert: Number(l.wert), stand: l.stand, bestaetigt: l.art === "bestaetigt" } : null,
       vertrag: vertrag[g.nr] != null ? { wert: vertrag[g.nr] } : null,
+      fristen: rang3[g.nr] && rang3[g.nr].wert != null ? { wert: Number(rang3[g.nr].wert), stand: rang3[g.nr].stand || null } : null,
       gesamt: gesamt && g.nr >= 5 && gesamt.einheit === "anteil" ? { wert: Number(gesamt.wert), stand: gesamt.stand } : null,
       historie: historienSoll(anteile[g.nr] || []) != null ? { wert: historienSoll(anteile[g.nr] || []) } : null,
       start: STARTWERTE[g.nr] != null ? { wert: STARTWERTE[g.nr] } : null,
