@@ -45,6 +45,12 @@ Lue avec `schalterAn` (`src/lib/schalterKarte.js`), comme les autres clés `zwil
 - Prouvé de bout en bout pour LN (le geste et le fait « LN abgelehnt » tombent sur le même objet).
 - RESTE : afficher la trace d'un fait dans l'écran du Zwilling ; les faits Schicht/véhicule des assistants utilisent d'autres
   clés (sid, schluessel, nom) que le Verlauf (semaine|bloc|jour, id) — à unifier avant de les relier.
+- SUITE (N3, branche z1/n3-circuits-1213, clé `n3:q2_reste_1213`, 13.12) :
+  (1) e325ceaf43 — le fil Schicht de la bande Zwilling (Faden, C16) montre les gestes Einsatzsteuerung, Durchführung et LN de
+  CETTE Schicht (heure, module, libellé allemand ; ni auteur, ni détail) ; AUS = rien.
+  (2) 0277279288 — mêmes clés que ce lien pour : Besetzungsabgleich, Ausfall, fait TÜV du Kompass, Panne, Neuer Auftrag
+  (`src/modules/zwillingZustand/objektSchluessel1213.js`). Encore à part : Kraftstoff, Fahrgemeinschaft (pas de bloc ni de jour
+  dans leurs données) et les faits du Kompass qui ne portent qu'un sid (Schicht) — le fil les relie par le plan.
 - Banc : `src/__tests__/q5-t7-1213/l339-geste-objekt.test.js`.
 
 ## Ligne 341 — après l'envoi du plan : heures planifiées et Rest LV, au Projektmanager (décision Z1 13.12) — PARTIEL

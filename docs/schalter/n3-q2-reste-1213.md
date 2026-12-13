@@ -62,6 +62,11 @@ Inverse : `supabase/rollback/20261213661000_n3_ereignis_start_inverse.sql` (refu
 Baustelle → baustellenende ; « + Mitarbeiter » → aufnahme ; chaque pièce de la Vorschau des Nachweise → nachweis_ablauf.
 Référence hachée, une fois par objet, jamais attendu (`src/modules/zwillingZustand/n3Emittenten1213.js`).
 
+Ligne 339, suite de t7 (branche t7 fusionnée) : (1) le fil Schicht de la bande Zwilling montre la trace du Verlauf de cette
+Schicht (`src/modules/zwillingRegler/q2rest/objektVerlauf.js`, branché sur 3 lignes existantes de `BandReste.jsx`) ;
+(2) les assistants (Besetzungsabgleich, Ausfall, TÜV du Kompass, Panne, Neuer Auftrag) portent la même référence hachée que
+le lien t7 (`src/modules/zwillingZustand/objektSchluessel1213.js`). AUS : références d'hier, fil d'hier, aucune lecture.
+
 ## Bancs et captures
 - Bancs : `src/__tests__/n3-q2-1213/` (1-glocken-buendel, 2-tausch-pruefung[-karte], 3-schwellen-{vorschlag,regler,pglite}, 4-prognose-ist[-pglite]).
 - Captures, à 2560, 1920, 1440 et 390 px, clair et sombre : `docs/z1-rapports/captures-n3-q2-1213/`.
