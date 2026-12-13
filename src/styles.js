@@ -12654,12 +12654,12 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
  min-height:var(--tap);width:100%;
  background:none;border:none;cursor:pointer;font-family:inherit;text-align:left;
  font-size:var(--t-mikro);font-weight:var(--fw-stark);letter-spacing:.6px;
- color:var(--tx-muted);border-radius:var(--r-s);padding:0 var(--sp-2);
+ color:var(--coque-tinte-2);border-radius:var(--r-s);padding:0 var(--sp-2);
  transition:color var(--tr-fix),background var(--tr-fix)}
 .side-ordnung-b:hover{color:var(--akzent)}
 .side-ordnung-b:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
 .side-ordnung-b[aria-pressed=true]{color:var(--akzent)}
-.side-ordnung-h{font-style:normal;font-size:var(--t-mikro);color:var(--tx-muted);
+.side-ordnung-h{font-style:normal;font-size:var(--t-mikro);color:var(--coque-tinte-2);
  padding-left:var(--sp-2)}
 /* -- 5 · LA BARRE MOBILE EST REMPLIE, PAS REFAITE. .mobbar vient de P0 :
       elle est display:none sur ordinateur et collee en bas sous 430 px,
