@@ -97,6 +97,21 @@ const SPAETER_KLASSIERT = Object.freeze({
   netz_schritt_teile_erledigt: "20261210100000_klassen_nachtrag_1207_1208.sql",
   netz_vorgang_eindeutig_journal: "20261210100000_klassen_nachtrag_1207_1208.sql",
   netz_frist_mindest_journal: "20261210100000_klassen_nachtrag_1207_1208.sql",
+  // · 13.12 (rouge-t4) : créées par 20261213030000 / 050000 / 060000 / 090000 (posées, sans classe → werksreset 23514) ; classées par une migration NEUVE
+  zwilling_katalog: "20261213114400_zwilling_klassen_nachtrag.sql",
+  zwilling_vertretung: "20261213114400_zwilling_klassen_nachtrag.sql",
+  zwilling_anker: "20261213114400_zwilling_klassen_nachtrag.sql",
+  zwilling_katalog_verlauf: "20261213114400_zwilling_klassen_nachtrag.sql",
+  zwilling_fakten: "20261213114400_zwilling_klassen_nachtrag.sql",
+  zwilling_fakt_klingel: "20261213114400_zwilling_klassen_nachtrag.sql",
+  zwilling_soll: "20261213114400_zwilling_klassen_nachtrag.sql",
+  zwilling_soll_verlauf: "20261213114400_zwilling_klassen_nachtrag.sql",
+  zwilling_frist: "20261213114400_zwilling_klassen_nachtrag.sql",
+  zwilling_regler_soll: "20261213114400_zwilling_klassen_nachtrag.sql",
+  zwilling_autonomie: "20261213114400_zwilling_klassen_nachtrag.sql",
+  zwilling_autonomie_messung: "20261213114400_zwilling_klassen_nachtrag.sql",
+  zwilling_szenario: "20261213114400_zwilling_klassen_nachtrag.sql",
+  zwilling_regler_verlauf: "20261213114400_zwilling_klassen_nachtrag.sql",
 });
 
 /** Les tables nées après la photographie de masse : celles dont la classe ne
