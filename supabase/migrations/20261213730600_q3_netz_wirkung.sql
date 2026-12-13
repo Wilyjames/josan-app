@@ -11,7 +11,8 @@
 -- objet (Antrag, Rechnung, Kalender, dossier…) reste « nicht messbar », avec son motif.
 --
 --   ① zwilling_q3_konzept_an() — NEUVE : lit la clé dans app_config.read_from (service_role seulement).
---   ② zwilling_q3_netz_wirkung() — NEUVE, LECTURE SEULE (stable) : AUS → 42501 « ausgeschaltet » ; sinon les propositions
+--   ② zwilling_q3_netz_wirkung() — NEUVE, LECTURE SEULE (stable) : sans compte connecté → 42501 ; AUS → 42501
+--      « ausgeschaltet » ; sinon les propositions
 --      que l'appelant a DÉJÀ le droit de voir, telles que tagesbericht_netz_vorschlaege_lesen() les lui rend (même garde :
 --      Netz éteint → 42501, Leitung, Einsatzleitung et fonctions de ses Abteilungen, Büro sans fonction → rien), chacune
 --      avec { id, tun, ablauf_name, gemessen, grund, schichten, stunden, baustelle, ab } (tun et le NOM de l'Ablauf : ce
@@ -55,6 +56,10 @@ declare
   v_kopf jsonb;
   aus jsonb := '[]'::jsonb;
 begin
+  -- l'appelant d'abord : un compte connecté (anon et sans session → 42501), puis la clé, puis le droit de la liste du Netz
+  if auth.uid() is null then
+    raise exception 'Nicht angemeldet' using errcode = '42501';
+  end if;
   if not public.zwilling_q3_konzept_an() then
     raise exception 'Diese Ansicht ist ausgeschaltet' using errcode = '42501';
   end if;
