@@ -389,3 +389,21 @@ MESURE @7e5ba5650b, `20261213631400_zwilling_messung_system_daten` :
 - Rien sur la paie ni la santé ; aucune de mes fonctions n'est redéfinie. **Aucune correction.**
 - Banc q7c et q7d sur l'arbre avec toutes les branches (MESURE à jour) : 18/18 en UTC et en Berlin.
 - **FUSION** : la fermeture prévue de la date d'Arbeitsunfall pour « schaden » dans `zwilling_messung_stand` existe déjà, c'est **20261213720200** (sha 4d845bebdd). 631100 est déjà dans la liste SANTE_MOTIVEE de q7c. Une seconde migration 65021x ferait doublon.
+
+## Q7f — N3 A5 661000 (@04b65f2301) `n3_ereignis_start`
+
+- **Table `n3_ereignis_start`** : RLS armée, aucun droit pour public, anon ni authenticated, classe `betrieb`, jamais effacée.
+- **Six fonctions neuves**, SECURITY DEFINER, search_path vide :
+  - `n3_ereignis_start_an`, `_ziel`, `_objekt`, `n3_ereignis_start` et `n3_ereignis_netz_liste` sont réservées au service_role ;
+  - `n3_ereignis_starts_lesen` est ouverte à authenticated et gardée : clé allumée, puis compte dispo actif de profil principal chefin, master ou einsatzleiter, sinon 42501.
+- **Trois corps redéfinis**, vérifiés **à l'octet** contre les corps en vigueur, les lignes marquées « -- N3 A5 » mises à part :
+  - `zwilling_ereignis_melden` et `zwilling_ausfall_melden` (corps de fix1 110500) ;
+  - `netz_motor_ereignisse` (corps de 20261204200230).
+  Les gardes de fix1 restent donc entières : krankmeldung, arbeitsunfall et ausfall refusés par la porte des événements ; titre fixe ; `zwilling_zustand_garde`.
+- **Santé** : la correspondance événement → Ablauf exclut krankmeldung et arbeitsunfall. « ausfall » ne porte aucun motif. Seuls `herkunft` et `objekt_ref` (déjà haché) sont lus. **Paie** : une étape de paie est posée au niveau 0, jamais automatique.
+- **Bancs** :
+  - arbre avec N3 @04b65f2301 et toutes les branches : `q7-korrekturen-pglite` (les gardes de fix1 sur les 18 comptes) et q7c, 21/21 en UTC et en Berlin ;
+  - banc de N3 avec mes migrations 650xxx et 720xxx : `7-ereignis-start-pglite` et `-file`, 26/26 en UTC et en Berlin.
+- **Aucune correction.**
+
+HF3 6407xx (`zwilling_szenario_uebernehmen`) et N1 696000/696100 ne sont pas encore sur le dépôt (HF3 s'arrête à 640600).
