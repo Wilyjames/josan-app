@@ -318,3 +318,24 @@ Décision de Z1 : le serveur ne mesure rien, il alerte.
 - Banc `q7b-kette-woche-mahnen-pglite` (7 tests) : vert en UTC et en Berlin, rouge (7) sans la migration.
 - Voisins : 126 fichiers en UTC et en Berlin, 125 verts. Un seul rouge, `audit-l6/v3-f2-material-rueckgabe-server`, déjà rouge avant mes commits : ordre n3 200000, constaté au passage Q7 sur 7e0a28726b.
 - La voie A (une Edge Function qui calcule la semaine) sera un lot à part (décision Z1).
+
+## Q7d — nouvelles migrations : MESURE 631000 et 630950, N3 660700, N1 695100, HF4 690000
+
+Arbre de travail = ma branche + toutes les migrations ajoutées par MESURE @22acd8aed8, N1 @28dd29b070, N3 @19ef6a5718, HF4 (z1/hotfix-digzw-1213) @480a85dfb8, HF2 et HF5. Banc q7c élargi aux plages 69xxxx et 70/71xxxx, avec les clés `n3:q2_reste_1213` et `zwilling:eine_verteilung_1213` allumées (jamais une clé interdite) : 11/11 en UTC et en Berlin. Sur ma branche seule : 11/11 dans les deux fuseaux.
+
+| migration | fonctions SECURITY DEFINER | appelant | search_path | droits / RLS | paie / santé | verdict |
+|---|---|---|---|---|---|---|
+| MESURE 631000 `zwilling_messung_fakt_stunden` | `zwilling_messung_stunden_setzen`, `zwilling_messung_im_spiel`, `zwilling_messung_fakt_sichtbar` | ✔ Träger (`zwilling_verteil_profile`, `zwilling_messung_darf`) ; un fait invisible est ignoré sans le révéler | ✔ vide | ✔ table `zwilling_fakt_stunden` : RLS, aucun droit direct, classée ; aide réservée à service_role | ✔ aucune | ✔ — **voir le reste ci-dessous** |
+| MESURE 630950 `notenpunkte` (aussi dans N1, identique) | `zwilling_messung_q_notenpunkte` | ✔ Träger chefin ou einsatzleiter (le public de la Notation) | ✔ vide | ✔ service_role seulement | ✔ « argent parti » testé, montant jamais rendu ; la personne est nommée (la décision porte sur elle, comme l'écran Notation) | ✔ |
+| N3 660700 `n3_traeger_ohne_recht` | `n3_traeger_ohne_recht` | ✔ master ou chefin actifs | ✔ vide | ✔ aides réservées à service_role | ✔ | ✔ (la clé est testée avant l'appelant : 55000 révèle seulement que la clé est éteinte) |
+| N3 660000 (venue avec la branche) | `n3_prognose_ist_*` | ✔ bureau ; `n3_prognose_ist_darf` est le prédicat de la policy (faux pour un Mitarbeiter), donc ouvert par construction | ✔ vide | ✔ table : select par policy seulement | ✔ | ✔ |
+| N1 695100 | `zwilling_nur_hauptprofil_an` (cache par instruction) | — (service_role seulement) | ✔ vide | ✔ | ✔ | ✔ |
+| HF4 690000 `zwilling_eine_verteilung` | `zwilling_eine_verteilung_an`, `zwilling_katalog_stand` | ✔ `zwilling_buero_garde` | ✔ vide | ✔ interrupteur réservé à service_role | ✔ | ✔ |
+| N1 696000, F5b 710xxx | pas encore dans le dépôt | | | | | le banc q7c les prendra d'office |
+
+**Aucune correction 7201xx nécessaire.**
+
+**Reste signalé, décision à Z1** : `zwilling_messung_stunden_setzen` (631000) laisse le Träger d'un fait **réécrire** ses heures (0 à 10000, upsert) **sans trace**. C'est la même nature que les écritures de mesure fermées en Q7b-2 (intégrité, pas confidentialité) : ces heures servent au tri par heures. L'accès est juste (seulement ses propres faits). Deux voies possibles :
+- (a) garder l'accès et ajouter une trace (table Verlauf : vorher, nachher, von, am), sans casser l'écran ;
+- (b) réserver l'écriture au serveur et à la Leitung, comme en Q7b-2 : cela casserait la mesure faite par le Träger dans son navigateur.
+Ma recommandation : (a), en 7201xx, sur ton accord.

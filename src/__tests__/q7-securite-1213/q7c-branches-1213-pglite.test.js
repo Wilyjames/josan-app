@@ -1,7 +1,8 @@
 // ============================================================
 //  Q7c · CONTRE-AUDIT DES FONCTIONS SECURITY DEFINER DES BRANCHES DU 13.12 (PGlite, toutes les migrations présentes).
 //  MESURE (z1/mesure-1213, 2026121363xxxx), HF2 (z1/hotfix-profil-1213, 2026121367xxxx), HF5 (z1/hotfix-konten-1213,
-//  2026121368xxxx), N1 (2026121362xxxx), et toute migration 2026121364/66xxxx présente — au fil de leur arrivée dans la
+//  2026121368xxxx), N1 (2026121362/69xxxx), N3 (2026121366xxxx), HF4 (2026121369xxxx), F5b (2026121370/71xxxx) et toute
+//  migration 2026121364xxxx présente — au fil de leur arrivée dans la
 //  fusion. Les corrections : 20261213650200 (MESURE) et 20261213720000 (search_path de HF2 / HF5).
 //   ① chaque fonction SECURITY DEFINER qu'elles créent : search_path VIDE, ni anon ni PUBLIC ; exécutable par
 //     authenticated → garde de l'appelant ; aucune lecture de paie ni de santé hors des exceptions motivées ;
@@ -20,17 +21,19 @@ import { q7Welt, versuch, ALLE, U } from "./_q7.js";
 import { MIG, objekteDerMigration, inverseDerMigration, funktionUrteil, tabelleUrteil } from "./_q7-migaudit.js";
 
 const FIX = ["20261213650200_q7c_messung_haerten.sql", "20261213720000_q7c_search_path_hf2_hf5.sql"];
-const ZWEIGE = fs.readdirSync(MIG).filter((f) => /^202612136[234678]\d{4}_.*\.sql$/.test(f)).sort();
+const ZWEIGE = fs.readdirSync(MIG).filter((f) => /^20261213(6[2346789]|7[01])\d{4}_.*\.sql$/.test(f)).sort();
 const LISTE = [...ZWEIGE, ...FIX];
 const MESURE = ZWEIGE.some((f) => f.startsWith("20261213630300_"));
 const HF = ["glocke_empfaenger(text)", "eigene_meldungs_kanaele()", "konten_hotfix_akte_von(uuid)", "konten_hotfix_garde()",
   "konto_akte_verknuepfen(uuid,text)", "konto_zweitkonto_deaktivieren(uuid)"];
 const KEYS = ["zwilling:ein_zustand_1213", "zwilling:katalog_verteilung_1213", "zwilling:regler_1213", "zwilling:alle_sinne_1213",
   "zwilling:leitstand_voll_1213", "josan:voll_handeln_1213", "fix:nur_hauptprofil_1213", "zwilling:messung_alles_1213",
-  "verwaltung:konten_hotfix_1213", "diag:fehler_zaehler"];
+  "verwaltung:konten_hotfix_1213", "diag:fehler_zaehler",
+  "n3:q2_reste_1213", "zwilling:eine_verteilung_1213"];   // jamais les clés interdites (netz:testmodus_1201…)
 /** Ouvertes à tout compte connecté, par construction (refus d'entrée vide vérifié pour les deux premières). */
 const OFFEN_FUER_ALLE = ["client_fehler_zaehlen", "zwilling_josan_ja_messen",
-  "eigene_meldungs_kanaele"];   // les canaux de l'appelant lui-même ; la policy notifications_select l'appelle pour tout compte
+  "eigene_meldungs_kanaele",    // les canaux de l'appelant lui-même ; la policy notifications_select l'appelle pour tout compte
+  "n3_prognose_ist_darf"];      // « mon profil peut-il lire ? » (faux pour un Mitarbeiter) ; la policy de n3_prognose_ist l'appelle
 /** Lecture de santé motivée : le Verbandbuch, pour qui le tient. */
 const SANTE_MOTIVEE = {
   "20261213630310_zwilling_messung_unfall_verwaltung.sql": "Verwaltung, qui tient le Verbandbuch ; nombre et date seulement",
