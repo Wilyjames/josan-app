@@ -6,6 +6,7 @@
 //  ?f=<Frage>   posée à l'ouverture (setter natif + input, puis clic sur « Fragen »)
 //  ?rolle=chefin (défaut) · ?rolle=ma : le Mitarbeiter (drole null, sa personne) · ?rolle=unterkunft …
 //  ?dark=1 · ?an=0 : clé éteinte (l'écran d'hier)
+//  ?premium=1 : D16 (13.12.2026) — allume josan:antwort_premium_1213 (cartes à chiffres)
 //  ?kette=1 : J2 (13.12.2026) — allume aussi josan:wissen_kette_1213 et Mein Regelkreis (zwilling:profil_regelkreis_1213) :
 //             « Was ist der Engpass? », « Wie steht mein Regelkreis? », « Warum ist Nachgewiesen rot? »…
 //  ?voll=1 : + clé josan:voll_handeln_1213 (gestes d'Aufträge, autonomie, scénarios) · ?stufe3=1 : la ligne « Erinnern » réglée au niveau 3
@@ -27,7 +28,8 @@ const karte = { "tagesbericht:modul": "an", "zwilling:mein_zwilling_1205": "an",
   "zwilling:ablauf_kontrolle_1213": "an", "zwilling:ein_zustand_1213": "an", "zwilling:katalog_verteilung_1213": "an", "zwilling:regler_1213": "an",
   ...(AN ? { "josan:wissen_voll_1213": "an" } : {}),
   ...(AN && q.get("kette") === "1" ? { "josan:wissen_kette_1213": "an", "zwilling:profil_regelkreis_1213": "an" } : {}),
-  ...(VOLL ? { "josan:voll_handeln_1213": "an", "josan:buero_auftraege_1121": "an", "josan.antrag_arten": "ein", "josan.handeln": "ein" } : {}) };
+  ...(VOLL ? { "josan:voll_handeln_1213": "an", "josan:buero_auftraege_1121": "an", "josan.antrag_arten": "ein", "josan.handeln": "ein" } : {}),
+  ...(q.get("premium") === "1" ? { "josan:antwort_premium_1213": "an" } : {}) };   // D16 (13.12.2026) : la réponse en carte à chiffres
 schalterLeserSetzen(() => karte);
 _readFromFuerBank(karte);
 const s = document.createElement("style");
