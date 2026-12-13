@@ -162,6 +162,20 @@ export function planStunden(fall, einsaetze = []) {
   if (!treffer.length) return null;
   return R1(treffer.reduce((s, x) => s + x.stunden, 0));
 }
+/** MESURE · ligne 198 (13.12, clé zwilling:messung_alles_1213) — l'objectif d'un profil de CONDITION descend du plan :
+ *  un cas relié à des Schichten planifiées doit être réglé au plus tard 1 Werktag avant la PREMIÈRE d'entre elles (encore
+ *  à venir, ou déjà passée : en retard). → { frist, schicht } ou null (cas sans Schicht : la Frist fixe du concept reste). */
+export function planFrist(fall, einsaetze = [], heute = "") {
+  const treffer = (einsaetze || []).filter((x) => x && x.geplant !== false && isoTag(x.iso) && ((fall.sid && x.sid && String(fall.sid) === x.sid)
+    || (!fall.sid && fall.baustelle && fall.tag && x.baustelle === txt(fall.baustelle) && x.iso === String(fall.tag).slice(0, 10)
+      && (!fall.person || txt(x.e && x.e.name) === txt(fall.person)))));
+  if (!treffer.length) return null;
+  const kommend = treffer.map((x) => x.iso).filter((d) => !heute || d >= heute).sort();
+  const erste = kommend[0] || treffer.map((x) => x.iso).sort()[0];
+  let frist = erste, n = 0;
+  while (n < 1) { frist = plus(frist, -1); const w = new Date(tagMs(frist)).getUTCDay(); if (w >= 1 && w <= 5) n += 1; }
+  return { frist, schicht: erste };
+}
 /** Les heures d'un fait : portées par le fait, sinon le plan, sinon le forfait d'hier (geschätzt) ; null : pas d'heures. */
 export function stundenVoll(fall, einsaetze) {
   const echt = Number(fall && fall.stunden);
@@ -288,13 +302,23 @@ export function profilZieleVoll(profil, kompass, ctx = {}) {
     if (!messbar) return { ...basis, stand: "nicht_gemessen" };
     let spaet = 0, imTakt = 0, unbekannt = 0, stunden = null, art = null;
     const RANG = { gemessen: 0, plan: 1, geschaetzt: 2 };
+    // Ligne 198 : sous la clé, un profil de condition juge chaque cas relié au plan sur la Frist DESCENDUE du plan.
+    const ausPlan = !!(M && PROFIL_REGELKREISE[profil] && PROFIL_REGELKREISE[profil].bedingung && zl.regeln.length);
+    let planN = 0, festN = 0;
     for (const f of faelle) {
-      const s = istSpaet(f, schwelle, { heute, jetzt: ctx.jetzt });
+      const pf = ausPlan ? planFrist(f, einsaetze, heute) : null;
+      if (ausPlan) { if (pf) planN += anzahl(f); else festN += anzahl(f); }
+      const s = pf ? { spaet: heute >= pf.frist, unbekannt: false } : istSpaet(f, schwelle, { heute, jetzt: ctx.jetzt });
       const n = anzahl(f);
       if (!s.spaet) { imTakt += n; continue; }
       spaet += n; if (s.unbekannt) unbekannt += n;
       const hh = stundenVoll(f, einsaetze);
       if (hh) { stunden = R1((stunden || 0) + hh.h); art = art == null || RANG[hh.art] > RANG[art] ? hh.art : art; if (f.id) gezaehlt.set(f.id, { f, hh }); }
+    }
+    if (ausPlan && planN) {
+      const fz = `Frist aus dem Plan: 1 Werktag vor der ersten betroffenen Schicht (${planN} ${planN === 1 ? "Fall" : "Fälle"})${festN ? ` · feste Frist des Konzepts (${festN} ${festN === 1 ? "Fall" : "Fälle"} ohne Schicht)` : ""}`;
+      basis.grund = basis.grund ? `${fz} · ${basis.grund}` : fz;
+      basis.sollQuelle = "plan";
     }
     return { ...basis, stand: spaet ? "abweichung" : "erreicht", faelle: spaet + imTakt, spaet, imTakt, unbekannt, stunden, stundenArt: art };
   });
