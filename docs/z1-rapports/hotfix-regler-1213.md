@@ -146,3 +146,8 @@ Périmètre : `src/modules/zwillingRegler` (tout, dont mes 16 cas), `src/__tests
 - Bancs zwillingRegler + smart + design + audit : 896/897 UTC et Berlin. Le rouge : `katalog-ueberall-1213-schirm` ①,
   **hérité de la fusion** (rouge aussi sur `origin/z1/zwilling-fusion-1213`, vérifié en worktree) : règles CSS
   `.zvr-ueber[data-hf2]` ajoutées sans clé dans la feuille de `VerteilungRegler` (HF2) — pas touché ici.
+- Capture DigZw (demande Z1) : `captures-digzw-1213/` — onglet « Übersicht » du Digitaler Zwilling, avant (`p=0`) / après
+  (`zwilling:digzw_premium_1213`), 2560/1920/1440/390, clair/sombre, scène pilotée comme son banc (horloge fixée,
+  `__magasin` puis `__start`). Aucun débordement. Défaut vu, à HF4 (non touché) : à 2560 le héros « Übersicht » reste seul
+  dans une colonne gauche étroite (~330 px de haut) — tout le reste est à droite, la colonne gauche est vide dessous.
+- Fusion `0b059e45f8`+ remergée sans conflit ; la colonne de tête du Regler à 2560 est laissée à HF2.
