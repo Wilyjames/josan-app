@@ -71,6 +71,7 @@ const CSS = `
 @container zsk (min-width:1080px){.zsk-bed{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .zsk-bed li{display:flex;align-items:center;justify-content:space-between;gap:var(--tbd-s2);padding:var(--tbd-s2) var(--tbd-s3);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r);background:var(--tbd-bg);font-size:var(--tbd-t-sm);color:var(--tbd-ink);min-width:0}
 .zsk-bed li[data-rot]{border-color:color-mix(in oklab,var(--tbd-gefahr) 40%,var(--tbd-line-weich))}
+.zsk-bed b[data-leer]{font-weight:600;color:var(--tbd-muted)}
 .zsk-bed li>span{min-width:0;display:flex;flex-direction:column}
 .zsk-bed small{font-size:var(--fs-xs);color:var(--tbd-muted)}
 .zsk-bed b{font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -211,7 +212,7 @@ function StundenKetteAlt({ daten, faelle = [], heute, jetzt = new Date(), darf =
         {(conceptResteAn() ? bed.filter((b) => b.faelle) : bed).map((b) => (
           <li key={b.key} data-bedingung={b.key} {...(b.faelle ? { "data-rot": "" } : {})}>
             <span>{tt(b.label)}<small>{tt(DROLE_LABEL[b.profil] || b.profil)}</small></span>
-            <b>{b.status === "nicht_gemessen" ? tt("nicht gemessen") : !b.faelle ? tt("in Ordnung") : b.stunden != null ? `${fmt(b.stunden)} ${tt("blockiert")}` : `${b.faelle} ${tt(b.faelle === 1 ? "Fall" : "Fälle")}`}</b>
+            <b {...(b.status === "nicht_gemessen" || (b.status == null && b.faelle == null) ? { "data-leer": "" } : {})}>{b.status === "nicht_gemessen" || (b.status == null && b.faelle == null) ? tt("nicht gemessen") : !b.faelle ? tt("in Ordnung") : b.stunden != null ? `${fmt(b.stunden)} ${tt("blockiert")}` : `${b.faelle} ${tt(b.faelle === 1 ? "Fall" : "Fälle")}`}</b>
           </li>
         ))}
       </ul>{conceptResteAn() ? <BedingungenInOrdnung bed={bed} /> : null}

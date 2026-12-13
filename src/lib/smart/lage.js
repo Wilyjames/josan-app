@@ -262,9 +262,16 @@ function lageMitSmart(profil, welt, q, jetzt, basis) {
     ...(schalterAnLage(VORSCHAU_KETTE_SCHALTER) && welt != null && typeof welt === "object"
       ? { fristKetten: erneuerungVorschlaegeFuer(profil, erneuerungVorschlaege(welt, { jetzt }),
         { darfOeffnen: darfSchreiben("kette", profil, schreibRechteAktuell()) }) } : null),
+    // Z1 · correctif 13.12 (clé zwilling:profil_regelkreis_1213) : ce que mesurent les objectifs du profil, lu sur la file
+    // entière (un compte, jamais un texte) — absent quand la clé est AUS.
+    ...(regelkreisAn() && welt != null && typeof welt === "object"
+      ? { regelkreisLesen: regelkreisLesen(profil, regelnDesProfils(profil), weltMitKetten(welt, q)) } : null),
   };
 }
 
 // SMART CH8 · 12.11.2026 — une échéance propose sa chaîne (read_from["smart.vorschau_kette"]).
 import { erneuerungVorschlaege, erneuerungVorschlaegeFuer, VORSCHAU_KETTE_SCHALTER } from "../ketten/erneuerung.js";
 import { darfSchreiben, schreibRechteAktuell } from "../roles.js";
+// Z1 · correctif 13.12 : la mesure des objectifs de profil sur la file entière (clé zwilling:profil_regelkreis_1213).
+import { regelkreisLesen } from "../entscheidungen.js";
+import { regelkreisAn, regelnDesProfils } from "../../modules/zwillingRegler/etape4/profilRegelkreis.js";

@@ -28,6 +28,17 @@ export async function dossierLesen({ rpc = echtesRpc, an = conceptResteAn } = {}
   return { eintraege: r && Array.isArray(r.eintraege) ? r.eintraege : [], gelesenAm: (r && r.gelesen_am) || null };
 }
 
+/** Le Dossier dans la forme de la chronologie premium : le Soll de la chaîne est une part (0..1), le retour au Soll
+ *  déduit se dit en mots. Les traces du Regler passent telles quelles. */
+export function dossierAlsVerlauf(eintraege = []) {
+  const teil = (x) => (x && x.wert != null && x.einheit == null && Number(x.wert) <= 1 ? { ...x, einheit: "anteil" } : x);
+  return (Array.isArray(eintraege) ? eintraege : []).map((h) => {
+    if (h.quelle !== "kette") return h;
+    const zurueck = h.nachher && (h.nachher.geste === "zuruecksetzen" || h.nachher.wert == null);
+    return { ...h, vorher: teil(h.vorher), nachher: zurueck ? { titel: "abgeleiteter Wert" } : teil(h.nachher) };
+  });
+}
+
 let TITULARE = null;
 export function _titulareSetzen(x) { TITULARE = x; }
 export async function titulareLesen({ rpc = echtesRpc, an = conceptResteAn } = {}) {

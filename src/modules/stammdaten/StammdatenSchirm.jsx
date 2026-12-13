@@ -504,7 +504,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
           // plus l'être par l'homme, et sans une Bestätigung stellvertretend
           // elles ne paraîtront jamais au Lohn-Monat.
           unbestaetigt:offeneZusagen.length,
-          stundenlohn:(m&&m.id&&sd.loehne&&sd.loehne[m.id])?sd.loehne[m.id].std??null:null}}).catch(()=>{});
+          /* Z1 audit-fix 13.12 (audit B HAUT 2) : plus de stundenlohn dans la trace — le journal n'emporte pas de donnée de paie */}}).catch(()=>{});
       // L8 v2 (30.11, C50) : sous lohn:austritt_glocke_1130 (AUS), la Lohnbuchhaltung apprend l'Austritt (jour, mois, alerte mois clos) — austrittLohnGlocke.js
       if(m&&m.id)austrittLohnMelden({maId:m.id,name:m.name||null,datum:stichtag}).catch(e=>console.warn("[stamm] Austritt-Glocke Lohn",e));
       // n°430 : ses Dokumente partent avec lui — archivés (deletedAt) et tracés,

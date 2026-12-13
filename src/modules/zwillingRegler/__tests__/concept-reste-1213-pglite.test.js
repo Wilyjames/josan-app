@@ -23,7 +23,8 @@ const INV = lies(`supabase/rollback/${MIGRATION.replace(".sql", "_inverse.sql")}
 const CR = "zwilling:concept_reste_1213";
 const ZU = "zwilling:ein_zustand_1213";
 const RG = "zwilling:regler_1213";
-const ALT = ["krankmeldung", "planaenderung", "neuer_auftrag", "baustellenende", "aufnahme", "nachweis_ablauf", "ln_abgelehnt", "arbeitsunfall"];
+const ALT = ["krankmeldung", "planaenderung", "neuer_auftrag", "baustellenende", "aufnahme", "nachweis_ablauf", "ln_abgelehnt", "arbeitsunfall", "ausfall"];
+const VORHER = "20261213110500_zwilling_ausfall.sql";   // le dernier corps de zwilling_ereignis_profile / _titel avant celui-ci
 let W;
 
 const helfer = (db) => {
@@ -58,15 +59,19 @@ describe("① le fichier", () => {
     expect(code).not.toMatch(/\b(create|alter)\s+table\b/i);
     expect(code).not.toMatch(/public\.lohn|\blohn\w*\s*\(/i);
     const fonctions = [...code.matchAll(/create or replace function public\.(\w+)\(/g)].map((m) => m[1]);
-    expect(fonctions.sort()).toEqual(["zwilling_concept_reste_an", "zwilling_concept_reste_garde", "zwilling_dossier_lesen", "zwilling_ereignis_profile", "zwilling_regler_titulare"]);
-    // le sur-ensemble : chaque ligne d'hier, mot pour mot
-    const hier = lies("supabase/migrations/20261213050000_zwilling_ein_zustand.sql");
-    for (const a of ALT) {
-      const l = hier.split("\n").find((x) => x.includes(`when '${a}'`));
-      expect(code).toContain(l.trim());
+    expect(fonctions.sort()).toEqual(["zwilling_concept_reste_an", "zwilling_concept_reste_garde", "zwilling_dossier_lesen", "zwilling_ereignis_profile", "zwilling_ereignis_titel", "zwilling_regler_titulare"]);
+    expect(code).not.toMatch(/function public\.zwilling_ereignis_melden\(/);
+    // le sur-ensemble : chaque ligne du dernier corps (fix3 + fix1), mot pour mot, dans la migration ET dans l'inverse
+    const hier = lies(`supabase/migrations/${VORHER}`);
+    for (const f of ["zwilling_ereignis_profile", "zwilling_ereignis_titel"]) {
+      const i = hier.indexOf(`create or replace function public.${f}(`);
+      const koerper = hier.slice(i, hier.indexOf(`grant execute on function public.${f}`, i)).split("\n").map((l) => l.trim()).filter(Boolean);
+      for (const l of koerper) { expect(code, `${f}: ${l}`).toContain(l); expect(INV, `inverse ${f}: ${l}`).toContain(l); }
     }
+    // posée après toute migration qui définit ces deux fonctions
+    const definieren = fs.readdirSync(path.join(process.cwd(), "supabase/migrations")).filter((f) => f !== MIGRATION && /function public\.zwilling_ereignis_(profile|titel)\(/.test(lies(`supabase/migrations/${f}`)));
+    expect(definieren.every((f) => f < MIGRATION)).toBe(true);
     expect(INV).not.toMatch(/\b(delete|drop|truncate)\b/i);
-    expect(MIGRATION > fs.readdirSync(path.join(process.cwd(), "supabase/migrations")).filter((f) => f !== MIGRATION).sort().at(-1)).toBe(true);
   });
 });
 
@@ -139,9 +144,11 @@ describe("⑥ R2 — Sperrpause et Panne suivies", () => {
     await H.schalter({ [CR]: "an", [ZU]: "an" });
     const s = await H.als("einsatzleiter", "select public.zwilling_ereignis_melden('sperrpause', 'schicht', 'KW50-banc-b0-d2', 'Sperrpause entfällt', null) r");
     expect(s.profile).toEqual(["einsatzleiter", "projektmanager", "fahrgemeinschaft", "unterkunft", "lnb"]);
+    expect(await H.als("einsatzleiter", "select public.zwilling_ereignis_melden('ausfall', 'schicht', 'x1', 'x', null) r")).toBe("42501");   // la porte de fix1 tient
     const p = await H.als("fuhrpark", "select public.zwilling_ereignis_melden('panne', 'fahrzeug', 'banc-fz-7', 'Panne', null) r");
     expect(p.profile).toEqual(["fuhrpark", "einsatzleiter", "fahrgemeinschaft"]);
-    const z = await H.q("select id, objekt_art, schwere, inhaber, geschuetzt from public.zwilling_fakten where herkunft in ('sperrpause', 'panne') order by id");
+    const z = await H.q("select id, objekt_art, schwere, inhaber, geschuetzt, titel from public.zwilling_fakten where herkunft in ('sperrpause', 'panne') order by id");
+    expect(z.map((x) => x.titel).sort()).toEqual(["Panne am Fahrzeug — Ersatz und Fahrt prüfen", "Sperrpause entfällt — Einsatz, Fahrt und Unterkunft prüfen"]);
     expect(z.map((x) => x.objekt_art).sort()).toEqual(["fahrzeug", "schicht"]);
     expect(z.every((x) => x.schwere === "orange" && x.geschuetzt === false)).toBe(true);
   });

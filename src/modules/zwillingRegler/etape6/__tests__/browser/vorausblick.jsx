@@ -1,6 +1,6 @@
 // ============================================================
 //  Z1 · ÉTAPE 6 — SCÈNE « Vorausblick » (captures). DONNÉES INVENTÉES, aucun réseau, sous la VRAIE feuille de l'app,
-//  dans la colonne de la Lage (.lage.start-seite.sx). ?s=voll|ruhe|fehler · ?dark=1
+//  dans la colonne de la Lage (.lage.start-seite.sx). ?s=voll|ruhe|fehler|sinne|sinne-kurz · ?dark=1 (sinne : Z1 fix 4, LV + inhabituel)
 // ============================================================
 import { createRoot } from "react-dom/client";
 import { css } from "../../../../../styles.js";
@@ -27,8 +27,16 @@ const VOLL = {
     { id: "e", stueck: "Unterweisung Gleisbau", gueltigBis: "2027-01-03", schichten: 1, ersteTag: "2027-01-06", funktionen: [] }] },
 };
 const RUHE = { abdeckung: { stand: "gemessen", fehlend: [], wochen: [W(51, 8, 9), W(52, 7, 8), W(1, 9, 9), W(2, 8, 10)] }, ablauf: { stand: "gemessen", schichten: 6, treffer: [] } };
+// Z1 fix 4 (zwilling:alle_sinne_1213) : l'enveloppe LV jusqu'à la fin (une prévision « geschätzt ») et l'inhabituel
+const SINNE = { ...VOLL,
+  lv: { stand: "gemessen", alarme: [
+    { id: "lv-alarm:p1:l1:jetzt-erschoepft", titel: "Brückenneubau Nordring (erfunden) · Los 2: erschöpft — Nachtrag beantragen", prioritaet: "kritisch", geschaetzt: false },
+    { id: "lv-alarm:p2:l1:jetzt", titel: "Gleiserneuerung Südkreuz (erfunden) · Los 1: Alarm — Nachtrag beantragen", prioritaet: "wichtig", geschaetzt: false },
+    { id: "lv-alarm:p3:l4:prognose", titel: "Weichentausch Westbahnhof mit sehr langem Projektnamen (erfunden) · Los 4: Prognose — NT einplanen", prioritaet: "info", geschaetzt: true }] },
+  ungewoehnlich: { stand: "gemessen", punkte: 8, ausreisser: [{ titel: "KW 50", wert: 48, richtung: "hoch" }], roh: { median: 20.5 } } };
+const SINNE_KURZ = { ...RUHE, lv: { stand: "gemessen", alarme: [] }, ungewoehnlich: { stand: "zu_wenig_verlauf", punkte: 3, mindestens: 5, ausreisser: [] } };
 const szene = q.get("s") || "voll";
-const start = szene === "ruhe" ? RUHE : szene === "fehler" ? { fehler: true } : VOLL;
+const start = szene === "ruhe" ? RUHE : szene === "fehler" ? { fehler: true } : szene === "sinne" ? SINNE : szene === "sinne-kurz" ? SINNE_KURZ : VOLL;
 createRoot(document.getElementById("root")).render(
   <div className="shell"><aside className="side no-print" aria-label="Menü (Attrappe)" /><main className="main"><div className="content">
     <section className="lage start-seite sx"><Vorausblick start={start} /></section>
