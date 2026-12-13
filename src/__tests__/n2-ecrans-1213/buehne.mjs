@@ -36,7 +36,7 @@ export async function start({ seed } = {}) {
   if (seed) await seed(db);
   const nutzer = new Map(KONTEN.map((k) => [k.email, k]));
   const browser = await chromium.launch({ args: ["--no-sandbox", "--host-resolver-rules=MAP bank.staging.localhost 127.0.0.1"] });
-  async function konto(drole, { breite = 1440, hoehe = 900, dunkel = false } = {}) {
+  async function konto(drole, { breite = 1440, hoehe = 900, dunkel = false, vorher = null } = {}) {   // Q11 : `vorher(page, ctx)` avant le chargement (réseau bridé) ; `zeiten` = start, formulaire, envoi, menu
     const k = KONTEN.find((x) => x.drole === drole); const rest = new PgRest(db, nutzer);
     const ctx = await browser.newContext({ viewport: { width: breite, height: hoehe }, serviceWorkers: "block", locale: "de-DE", timezoneId: "Europe/Berlin" });
     const page = await ctx.newPage(); const log = { reqs: [], konsole: [], fremd: [], offline: false, panne: null };
@@ -66,12 +66,13 @@ export async function start({ seed } = {}) {
       return route.fulfill({ status: a.status, headers: { "content-type": "application/json", "access-control-allow-origin": "*", ...(a.headers || {}) }, body: a.body }); });
     page.on("console", (c) => { if (c.type() === "error") log.konsole.push(c.text().slice(0, 300)); });
     page.on("pageerror", (e) => log.konsole.push("PAGEERROR: " + String(e).slice(0, 300)));
+    if (vorher) await vorher(page, ctx); const zeiten = { start: Date.now() };
     await page.goto(APP, { waitUntil: "domcontentloaded" });
-    await page.waitForSelector("input[type=email]", { timeout: 60000 });
+    await page.waitForSelector("input[type=email]", { timeout: 60000 }); zeiten.formular = Date.now();
     if (drole !== "mitarbeiter") { await page.getByText("Disposition", { exact: true }).first().click().catch(() => {}); await page.waitForTimeout(300); }
     await page.fill("input[type=email]", k.email); await page.fill("input[type=password]", PASSWORT);
-    await page.evaluate(() => document.querySelector("form button[type=submit]").click());
-    await page.waitForSelector(drole === "mitarbeiter" ? ".ma-nav, nav, [data-anker^='ma-']" : "nav.side-nav", { timeout: 90000 });
+    zeiten.submit = Date.now(); await page.evaluate(() => document.querySelector("form button[type=submit]").click());
+    await page.waitForSelector(drole === "mitarbeiter" ? ".ma-nav, nav, [data-anker^='ma-']" : "nav.side-nav", { timeout: 90000 }); zeiten.menu = Date.now();
     await page.waitForTimeout(2500);
     // Le sombre par le geste de l'utilisateur (bouton « Hell / Dunkel » de la coque, ou du profil MA) : forcer
     // data-theme de l'extérieur ne suffit pas (mesuré : l'app repeint d'après app:ui).
@@ -88,7 +89,7 @@ export async function start({ seed } = {}) {
       log.dunkel = await page.evaluate(() => document.documentElement.dataset.theme === "dark");
       if (!log.dunkel) log.konsole.push("BANC: le thème sombre n'a pas pu être posé");
     }
-    return { page, ctx, log, k };
+    return { page, ctx, log, k, zeiten };
   }
   return { db, konto, browser, APP, close: async () => { await browser.close(); server.close(); } };
 }
