@@ -119,4 +119,16 @@ describe("③ rendu réel", () => {
     expect(sichtbar).not.toMatch(/netz:|kette:|folge_|profil:|tba-|nur_traeger|ueber_funktion/);
     expect(h).not.toMatch(UUID);
   });
+  it("les variantes (Premium, D1, Fokus) : même règle — pas de bouton sans la Funktion, AUS à l'octet", () => {
+    const VARIANTEN = { premium: { "ui:mein_zwilling_premium_1205": "an" }, d1: { "ui:mein_zwilling_premium_1205": "an", "zwilling:premium_ueberall_1213": "an" },
+      fokus: { "zwilling:mein_fokus_1208": "an" } };
+    for (const [name, v] of Object.entries(VARIANTEN)) {
+      const hier = mz({ ...ohne(AN, Q2_SCHALTER), ...v }, HIER);
+      expect(mz({ ...AN, ...v }, HIER), name).toBe(hier);
+      const h = mz({ ...AN, ...v }, profilAntwort(SERVER));
+      expect(h, name).toContain("Übernehmen nur durch Träger der Funktion");
+      expect((h.match(/data-geste="uebernehmen"/g) || []).length, name).toBe(2);
+      expect(h.replace(/<[^>]*>/g, " "), name).not.toMatch(/nur_traeger|ueber_funktion|tba-|profil:/);
+    }
+  });
 });

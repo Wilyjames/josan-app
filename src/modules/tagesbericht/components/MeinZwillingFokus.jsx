@@ -238,7 +238,7 @@ export default function MeinZwillingFokus({ daten = null, fehlerKnoten = null, h
       ) : e.art === "katalog" ? (
         <span className="tb-mzf-kenntnis" data-geste="zur-kenntnis" title={tt("Der Träger des Schritts schließt ihn ab.")}>{premiumAn ? `${tt("Zur Kenntnis")} · ${tt("der Träger schließt ab")}` : tt("Zur Kenntnis")}</span>
       ) : e.art === "auftrag" ? (
-        <button type="button" className="tb-mzf-knopf" disabled={laeuft || netzLaeuft} data-geste="uebernehmen" onClick={() => quittieren(e.z)}>{tt("Übernehmen")}</button>
+        e.z && e.z.nur_traeger ? <span className="tb-mzf-kenntnis" data-anker="mein-zwilling.nur-traeger">{tt("Übernehmen nur durch Träger der Funktion")}</span> : <button type="button" className="tb-mzf-knopf" disabled={laeuft || netzLaeuft} data-geste="uebernehmen" onClick={() => quittieren(e.z)}>{tt("Übernehmen")}</button>
       ) : (
         <button type="button" className="tb-mzf-knopf" disabled={sperre} data-geste={e.art === "netz" ? "netz-erledigt" : "erledigt"} aria-label={`${tt(e.art === "netz" ? "Erledigt" : ERLEDIGT_LABEL)}: ${e.titel}`}
           onClick={() => (e.art === "netz" ? netzErledigt(e.z) : melden(e.z, false))}>
