@@ -62,7 +62,7 @@ describe("③ GF-Cockpit", () => {
     expect(L.length - (t.endsWith("\n") ? 1 : 0)).toBe(22520);   // comme awk 'END{print NR}'
 
     expect(L[6100]).toMatch(/^\s*\{view==="gfcockpit"&&<ZwVh\.CockpitKette akteur=\{drole\} weeks=\{data\.weeks\}/);
-    expect(L[6100]).toMatch(/\{\["gfcockpit","berichte","entscheidungen"\]\.includes\(view\) &&$/);
+    expect(L[6100]).toMatch(/\{\["gfcockpit","berichte","entscheidungen"\]\.includes\(view\)&&$/);
     expect(fs.readFileSync("docs/tagesbericht/Z1L202-APP-PATCH.md", "utf8")).toContain("## Ligne 6101");
   });
 });
@@ -78,7 +78,7 @@ describe("④ Abwesenheiten", () => {
     const L = t.split("\n");
     expect(L.length - (t.endsWith("\n") ? 1 : 0)).toBe(22520);
     expect(L[5838]).toMatch(/^\s*\{view==="abwesenheiten"&&<ZwVh\.PersonalZwilling view="urlaubverw" vw=\{vwSchale\}/);
-    expect(L[5838]).toMatch(/\{view==="abwesenheiten" &&<>$/);
+    expect(L[5838]).toMatch(/\{view==="abwesenheiten"&&<>$/);
     expect(t.match(/<ZwVh\.PersonalZwilling /g)).toHaveLength(1);
     expect(fs.readFileSync("docs/tagesbericht/Z1L202-APP-PATCH.md", "utf8")).toContain("## Ligne 5839");
   });
