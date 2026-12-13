@@ -2,7 +2,7 @@
 //  03.11.2026 · Der Kopf des Moduls Material und seine vier Bereiche
 //  (matBereiche.js). Liest nur, was MaterialView schon gerechnet hat.
 // ============================================================
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import MaterialZwillingPanel from "../../zwillingRegler/verhalten/MaterialZwilling.jsx";   /* Z1 F5b (13.12) : Mindestbestand vorhergesagt, Rückgaben am Baustellenende, clé zwilling:modul_verhalten_1213 (AUS : rien) */
 import ModulKopf from "../../gemeinsam/ModulKopf.jsx";
 import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx";
 import { bereichVonSeg } from "../../gemeinsam/modulBereiche.js";
@@ -40,7 +40,7 @@ export default function MaterialModulKopf({ seg, setSeg, mat = {}, engpass = [],
     `${artikel} ${tt("Artikel im Inventar")}`].filter(Boolean).join(" · ");
   const modell = enteteVueAn("material");   // n°1058-a : AN → ni scène ni ModulBereiche ; la bande porte les 5 Bereiche (cibles des gros boutons : ar/woche → Planung, miete → Mietmaterial, verfolgung → QR)
   useModulBandMelden("material", modell ? { bereiche: MAT_BEREICHE, aktiv: bereichVonSeg(MAT_BEREICHE, seg, "planung"), onWahl: setSeg, zahlReiter: { planung: [{ seg: "woche", n: knapp }, { seg: "ar", n: pruef }], lager: [{ seg: "bestand", n: unterMindest }], miete: [{ seg: "miete", n: mieteFaellig }] } } : null);
-  return (<>
+  return (<><MaterialZwillingPanel mat={mat} weeks={weeks} zuSeg={setSeg} />
     {modell ? null : <><ModulKopf anker="material" ueber={`${tt("Material")}${wocheText ? ` · ${wocheText}` : ""}`} titel="Material" satz={satz}
       kennzahl={{ wert: total, label: "Positionen" }}
       aktionen={[
