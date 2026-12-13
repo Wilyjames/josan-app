@@ -37,7 +37,7 @@ export default function ZwillingStimme({ onGehZu = null, an = undefined, stand =
     <section className="jt-zwilling zst" data-anker="josan-tiroir-zwilling" aria-label={tt("Zwilling auf diesem Schirm")}>
       <style>{CSS}</style>
       <h3 className="jt-h">{tt("Zwilling auf diesem Schirm")}</h3>
-      <p className="zst-satz">{satz}<small>{tt(s.modul)} · {tt(s.satz)}</small></p>
+      <p className="zst-satz">{satz}<small>{tt(s.modul)} · {tt(s.satz)}{s.geplant ? ` (${tt("geplant")})` : ""}</small></p>
       {s.beste && typeof onGehZu === "function" ? (
         <button type="button" className="zst-k" data-geste="beste-aktion"
           onClick={() => onGehZu({ view: st.view, anker: s.beste.anker || null })}>{tt("Zuerst")}: {tt(s.beste.text)}</button>
