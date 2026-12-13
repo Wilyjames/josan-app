@@ -75,3 +75,15 @@ end;
 $$;
 revoke all on function public.zwilling_profilziel_soll_setzen(text, text, int) from public, anon;
 grant execute on function public.zwilling_profilziel_soll_setzen(text, text, int) to authenticated, service_role;
+
+-- la classe de la table, dans sa propre migration (règle T38/R16 ; audit t6 Q7q) : 'system', comme zwilling_soll et
+-- zwilling_regler_soll — une Einstellung de la Leitung, jamais effacée par werksreset.
+do $kl$
+begin
+  if to_regclass('public.tabellen_klassen') is not null then
+    insert into public.tabellen_klassen (tabelle, klasse, begruendung, quelle_key, ordnung) values
+      ('zwilling_profilziel_soll', 'system', 'Zwilling (13.12) : Soll eines Profilziels (Kap. 11), von der Leitung gesetzt. Einstellung, nie gelöscht.', null, 0)
+    on conflict (tabelle) do nothing;
+  end if;
+end
+$kl$;
