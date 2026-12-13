@@ -7,7 +7,7 @@
 // ============================================================
 import { useEffect, useState } from "react";
 import { stundenKetteAn } from "./stundenKette.js";
-import { isoDay } from "../../lib/dates.js";
+import { isoDay, weekTagFor } from "../../lib/dates.js";
 
 export const REFUS = Object.freeze({
   "55000": "Die Stundenkette ist gerade ausgeschaltet.",
@@ -50,13 +50,31 @@ export function montagVon(tag) {
   return d.toISOString().slice(0, 10);
 }
 
+/** Les lundis ISO de [von, bis] (de 7 en 7 jours). */
+export function montageZwischen(von, bis) {
+  const aus = [];
+  const d = new Date(`${String(von).slice(0, 10)}T12:00:00Z`);
+  for (let i = 0; i < 60 && d.toISOString().slice(0, 10) <= String(bis).slice(0, 10); i += 1) { aus.push(d.toISOString().slice(0, 10)); d.setUTCDate(d.getUTCDate() + 7); }
+  return aus;
+}
+/** Le tag de plan d'un lundi ISO (la même fonction que l'app : weekTagFor sur le lundi à minuit local). */
+export function tagFuerMontag(iso) {
+  const [y, m, t] = String(iso).slice(0, 10).split("-").map(Number);
+  if (!y || !m || !t) return "";
+  try { return weekTagFor(new Date(y, m - 1, t)); } catch { return ""; }
+}
+
 /** Les semaines du plan dont le lundi est dans [von, bis] (ISO), à partir de l'index. */
 async function wochenImFenster(vonMontag, bisMontag) {
   const { planungRepository, wochenLesen } = await import("../../data/repositories/planung.js");
   const { dayDate } = await import("../../lib/dates.js");
   const idx = await planungRepository.listWeeks();
   if (!Array.isArray(idx)) return null;
-  const alle = (await wochenLesen(idx)).filter(Boolean);
+  // Lire seulement les semaines du fenêtre : leurs tags se calculent depuis le lundi (weekTagFor). Aucun tag trouvé
+  // (index d'un autre format) : la lecture complète d'avant, filtrée ensuite — jamais un faux « rien ».
+  const gesucht = new Set(montageZwischen(vonMontag, bisMontag).map(tagFuerMontag).filter(Boolean));
+  const treffer = idx.filter((t) => gesucht.has(t));
+  const alle = (await wochenLesen(treffer.length ? treffer : idx)).filter(Boolean);
   return alle.filter((w) => { const m = w && w.monday ? dayDate(w.monday, 0) : null; const iso = m ? isoDay(m) : ""; return iso >= vonMontag && iso <= bisMontag; });
 }
 
