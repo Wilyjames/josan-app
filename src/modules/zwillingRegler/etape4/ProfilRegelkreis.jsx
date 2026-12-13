@@ -8,13 +8,13 @@
 import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { premiumUeberallAn } from "../premium/schalter.js"; import RegelkreisPremium from "../premium/RegelkreisPremium.jsx";   // Z1 D1 (13.12)
-import { profilRegelkreis, gliedText } from "./profilRegelkreis.js"; import RegelkreisFrische from "../conceptReste/RegelkreisFrische.jsx"; import { conceptResteAn } from "../conceptReste/schalter.js";   // Z1 C16 (13.12) : zwilling:concept_reste_1213 — AUS : rien
+import { profilRegelkreis, gliedText } from "./profilRegelkreis.js"; import RegelkreisFrische from "../conceptReste/RegelkreisFrische.jsx"; import { conceptResteAn } from "../conceptReste/schalter.js"; import { std } from "../premium/zahlen.js";   // Z1 C16 (13.12) : zwilling:concept_reste_1213 — AUS : rien
 
 const STAND = Object.freeze({
   erreicht: { text: "erreicht", ton: "ok" }, abweichung: { text: "Abweichung", ton: "gefahr" },
   nicht_gemessen: { text: "nicht gemessen", ton: "warn" }, nicht_messbar: { text: "noch nicht messbar", ton: "neutral" },
 });
-const h = (x) => `${Number(x).toLocaleString("de-DE", { maximumFractionDigits: 1 })} h`;
+const h = (x) => std(x);   // PORTE-3 13.12 : durées en « Std. »
 
 const CSS = `
 .zpr.tb-modul[data-design]{max-width:none;margin:0 0 var(--tbd-s5);padding:0;width:auto;display:block}
@@ -79,7 +79,7 @@ export default function ProfilRegelkreis({ drole = "", kompass = null, lesen = n
           </div>
           <div className="zpr-last" data-anker="zwilling.regelkreis.last">
             {!r.gelesen ? <><strong>—</strong><span>{tt("noch nicht gemessen")}</span></>
-              : r.faelle === 0 ? <><strong>0 h</strong><span>{tt("nichts blockiert")}</span></>
+              : r.faelle === 0 ? <><strong>{h(0)}</strong><span>{tt("nichts blockiert")}</span></>
               : r.stunden != null ? <><strong data-ton={r.stunden > 0 ? "gefahr" : undefined}>{r.geschaetzt ? "≈ " : ""}{h(r.stunden)}</strong><span>{tt("blockiert an deinem Glied")}{r.geschaetzt ? ` · ${tt("geschätzt")}` : ""}</span></>
                 : <><strong>{r.faelle}</strong><span>{tt(r.faelle === 1 ? "offener Fall" : "offene Fälle")}</span></>}
           </div>
@@ -120,7 +120,7 @@ export default function ProfilRegelkreis({ drole = "", kompass = null, lesen = n
           </section>
         </div>
         {conceptResteAn() ? <RegelkreisFrische drole={drole} kompass={kompass} /> : null}
-        {r.geschaetzt ? <p className="zpr-hinweis">{tt("„geschätzt“: eine Schicht zählt als 8 h, solange keine gemessenen Stunden vorliegen.")}</p> : null}
+        {r.geschaetzt ? <p className="zpr-hinweis">{tt("„geschätzt“: eine Schicht zählt als 8 Std., solange keine gemessenen Stunden vorliegen.")}</p> : null}
       </section>
     </div>
   );

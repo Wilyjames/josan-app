@@ -150,7 +150,7 @@ describe("③ l'écran", () => {
     const html = r(h(Band, { modell: km, darf: true, setzen: async () => ({}) }));
     expect(html).toContain("98,1 %");
     expect(html).toContain("91,7 %");
-    expect(html).toContain("−55,6 h");
+    expect(html).toContain("−55,6 Std.");
     expect(html).not.toMatch(/>0 %</);
     expect(html.split(">Engpass<").length - 1).toBe(1);
     expect(html.match(/<button[^>]*data-engpass[^>]*>/)[0]).toContain('data-kettenziel="bestaetigt"');

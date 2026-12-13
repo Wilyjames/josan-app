@@ -14,7 +14,7 @@ import { SOLL_QUELLEN } from "../stundenKette.js";
 import { refusText } from "../stundenKetteLaden.js";
 import { zuAnsicht } from "./navigation.js";
 import { Balken, Marke } from "../premium/leitstandBausteine.jsx";
-import { std, anteil, signiert } from "../premium/zahlen.js";
+import { std, anteil, signiert, STD } from "../premium/zahlen.js";
 
 const gueltig = (s) => { const n = Number(String(s || "").replace(",", ".")); return s !== "" && Number.isFinite(n) && n >= 0 && n <= 100; };
 const quelleText = (q) => (SOLL_QUELLEN.find((x) => x.key === q) || {}).label || "";
@@ -96,12 +96,12 @@ export default function KettenZielBand({ modell, darf = false, setzen, neu = () 
                 <small>{z.sollAnteil != null ? `${tt("Soll")} ${anteil(z.sollAnteil)}` : tt("ohne Soll")}</small>
               </span>
               <span className="zr-delta">
-                {z.deltaH == null ? <b data-ton="leer">—</b> : <b {...(z.deltaH < 0 ? { "data-ton": "gefahr" } : {})}>{signiert(z.deltaH, "h")}</b>}
+                {z.deltaH == null ? <b data-ton="leer">—</b> : <b {...(z.deltaH < 0 ? { "data-ton": "gefahr" } : {})}>{signiert(z.deltaH, STD)}</b>}
                 <small>{z.deltaH == null ? tt("kein Vergleich") : z.deltaH < 0 ? tt("unter Soll") : tt("im Soll")}</small>
               </span>
               <span className="zr-fuss">
                 {z.engpass ? <Marke ton="gefahr">{tt("Engpass")}</Marke> : null}
-                {z.deltaH != null ? <span className="zr-nur-schmal"><Marke ton={z.deltaH < 0 ? "gefahr-leise" : "ok"}>{signiert(z.deltaH, "h")} {tt(z.deltaH < 0 ? "unter Soll" : "im Soll")}</Marke></span> : null}
+                {z.deltaH != null ? <span className="zr-nur-schmal"><Marke ton={z.deltaH < 0 ? "gefahr-leise" : "ok"}>{signiert(z.deltaH, STD)} {tt(z.deltaH < 0 ? "unter Soll" : "im Soll")}</Marke></span> : null}
                 {!leer && z.offenH > 0 ? <Marke ton="warn">{std(z.offenH)} {tt("noch nicht erfasst")}</Marke> : null}
                 {leer ? <Marke ton="leer">{tt(z.status === "nicht_erfasst" ? "Einträge stehen noch aus" : "noch keine Messquelle")}</Marke> : null}
                 {z.sollQuelle === "leitung" ? <Marke ton="gold">{tt("Soll von der Leitung")}</Marke> : null}

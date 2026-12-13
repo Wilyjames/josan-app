@@ -6,7 +6,7 @@
 //  principale avec son « pourquoi » en frise. Un monde non lu ne s'affiche jamais comme 0.
 // ============================================================
 import { tt } from "../../../i18n.js";
-import { Zp, ZpKarte, ZpKopf, ZpStatus, ZpErst, ZpAktion, ZpBalken, ZpLeer } from "./Teile.jsx";
+import { Zp, ZpKarte, ZpKopf, ZpStatus, ZpErst, ZpAktion, ZpBalken, ZpLeer } from "./Teile.jsx"; import { STD } from "./zahlen.js";
 
 const std = (x) => String(x).replace(".", ",");
 
@@ -22,7 +22,7 @@ export default function StimmePremium({ s, gesamt = false, kette = [], onBeste =
           zahl={{ wert: String(s.anzahl), label: tt(s.anzahl === 1 ? (gesamt ? "Punkt wartet auf dich" : "Punkt wartet hier") : (gesamt ? "Punkte warten auf dich" : "Punkte warten hier")), ton: !s.anzahl ? "ok" : s.schwere === "rot" ? "gefahr" : "warn" }} />
         {s.stunden != null || s.ungemessen ? (
           <div className="zp-chips">
-            {s.stunden != null ? <ZpStatus stand={s.stunden ? "warn" : "ok"}>{std(s.stunden)} h {tt("im Spiel")}</ZpStatus> : null}
+            {s.stunden != null ? <ZpStatus stand={s.stunden ? "warn" : "ok"}>{std(s.stunden)} {STD} {tt("im Spiel")}</ZpStatus> : null}
             {s.ungemessen ? <ZpStatus stand="ungemessen">{s.ungemessen} {tt("nicht gemessen")}</ZpStatus> : null}
           </div>
         ) : null}

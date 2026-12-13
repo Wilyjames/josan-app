@@ -16,9 +16,9 @@ import { planSchichten } from "./plan.js";
 import { ketteAmpel, lueckenTrend } from "./ampel.js";
 import { drillGlied, GLIED_VIEW } from "./drill.js";
 import { totzeitMessen, dauerText } from "./totzeit.js";
-import { useConceptPlan } from "./laden.js";
+import { useConceptPlan } from "./laden.js"; import { std } from "../premium/zahlen.js";
 
-const fmt = (h) => (h == null ? "—" : `${new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 }).format(h)} h`);
+const fmt = (h) => std(h);   // PORTE-3 13.12 : durées en « Std. »
 const pz = (a) => (a == null ? "—" : `${new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 }).format(a * 100)} %`);
 const FEU = Object.freeze({ gruen: "im Soll", orange: "knapp unter Soll", rot: "unter Soll" });
 const TREND = Object.freeze({ steigt: "Lücke wächst", faellt: "Lücke schrumpft", gleich: "Lücke gleichbleibend" });

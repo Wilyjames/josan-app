@@ -42,7 +42,7 @@ describe("① les pièces communes", () => {
     expect(leer).not.toMatch(/>0</);
     const held = r(h(T.ZpHeld, { wert: undefined, einheit: "h", label: "blockiert" }));
     expect(held).toContain("nicht gemessen");
-    expect(held).not.toMatch(/>0 h</);
+    expect(held).not.toMatch(/>0 Std.</);
     expect(r(h("ul", null, h(T.ZpZahl, { label: "x", wert: 0, ton: "ok" })))).toContain(">0<");
   });
   it("ZpStatus : chaque état a sa FORME (svg distinct) et sa couleur (data-stand)", async () => {
@@ -182,14 +182,14 @@ describe("Lage · Mein Regelkreis (etape4/ProfilRegelkreis.jsx) et Dein Gewicht 
     const { default: PR } = await import("../etape4/ProfilRegelkreis.jsx");
     const html = r(h(PR, { drole: "einsatzleiter", kompass: K, onGehZu: () => {} }));
     expect(html).toContain('class="zp"');
-    expect(html).toMatch(/<b data-ton="gefahr">≈ 48 h<\/b>/);
+    expect(html).toMatch(/<b data-ton="gefahr">≈ 48 Std\.<\/b>/);   // PORTE-3 13.12 : « Std. », jamais « h »
     expect(html.match(/aria-current="step"/g)).toHaveLength(3);
     expect(html.match(/data-art="prim"/g)).toHaveLength(1);
     expect(html).toContain("Schicht unbestätigt (3)");
     sauber(html);
     const leer = r(h(PR, { drole: "einsatzleiter", kompass: { gelesen: false, aufgaben: [], stumm: [] }, onGehZu: () => {} }));
     expect(leer).toContain("nicht gemessen");
-    expect(leer).not.toMatch(/>0 h</);
+    expect(leer).not.toMatch(/>0 Std.</);
     expect(leer).not.toContain("Alles erledigt");
   });
   it("AN : « Alles erledigt » seulement si c'est vrai ; une condition (Kraftstoff) se dit par sa puce, pas par une chaîne", async () => {
@@ -373,7 +373,7 @@ describe("Tiroir du Josan-Knopf : la voix du Zwilling (etape5/ZwillingStimme.jsx
     const html = r(h(S, { stand: { view: "plan", band: BAND }, onGehZu: () => {} }));
     expect(html).toContain('class="zp"');
     expect(html).toMatch(/<b data-ton="gefahr">3<\/b>/);
-    expect(html).toContain("16 h im Spiel");
+    expect(html).toContain("16 Std. im Spiel");
     expect(html).toContain('data-stand="ungemessen"');
     expect(html.match(/data-art="prim"/g)).toHaveLength(1);
     sauber(html);

@@ -12,7 +12,7 @@ import { StoerungMelden } from "./StoerungMelden.jsx";   // Z1-HF4 (13.12) : plu
 import { tt } from "../../../i18n.js";
 import { warumLebendig, zeitDe } from "./warum.js";
 import { fadenObjekte, objektFaden, FADEN_ART } from "./faden.js";
-import { berlinTag } from "../../../lib/dates.js";
+import { berlinTag } from "../../../lib/dates.js"; import { std } from "../premium/zahlen.js";
 
 export const ZCR_CSS = `
 .zcr-warum{min-width:0}
@@ -64,7 +64,7 @@ button.zcr-zeile{cursor:pointer}button.zcr-zeile:hover{background:var(--flaeche)
 
 const WORT = Object.freeze({ fakt: "Festgestellt", aufgetreten: "Aufgetreten", frist: "Frist", betroffen: "Betroffen", schicht: "Schicht",
   ln: "Leistungsnachweis", ereignis: "Ereignis", ursache: "Ursache", ungemessen: "Nicht gemessen", ausloeser: "Regel", katalog: "Im Katalog", unbekannt: "Erstes Ereignis" });
-const fmtH = (h) => `${new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 }).format(h)} h`;
+const fmtH = (h) => std(h);   // PORTE-3 13.12 : durées en « Std. »
 
 /** « Warum? » vivant : la chaîne est recalculée à l'ouverture et toutes les 30 s tant qu'elle est ouverte. */
 export function WarumLebendig({ e, schutz = null, schichten = [], fakten = [], heute = "", jetzt = null }) {

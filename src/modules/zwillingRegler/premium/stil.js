@@ -31,9 +31,9 @@ export const ZP_CSS = `
 .zp-held span{font-size:var(--fs-sm);font-weight:600;color:var(--tx-muted);overflow-wrap:anywhere}
 @container zp (max-width:560px){.zp-held{align-items:flex-start;text-align:left}.zp-held b{font-size:var(--fs-5xl)}.zp-titel{font-size:var(--fs-2xl)}.zp-karte{padding:16px}}
 .zp-zahlen{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:10px;margin:0;padding:0;list-style:none;min-width:0}
-.zp-zahl{display:flex;flex-direction:column;gap:4px;min-width:0;padding:14px 16px;border:1px solid var(--linie-weich);border-radius:14px;background:var(--grund)}
+.zp-zahl{display:flex;flex-direction:column;gap:4px;min-width:0;container-type:inline-size;padding:14px 16px;border:1px solid var(--linie-weich);border-radius:14px;background:var(--grund)}
 .zp-zahl>span{font-size:var(--fs-sm);font-weight:650;color:var(--tx-muted);overflow-wrap:break-word;hyphens:auto}
-.zp-zahl>b{font-size:var(--fs-5xl);font-weight:800;line-height:1.05;letter-spacing:-.015em;font-variant-numeric:tabular-nums;color:var(--tinte);overflow-wrap:anywhere}
+.zp-zahl>b{font-size:var(--fs-5xl);font-weight:800;line-height:1.05;letter-spacing:-.015em;font-variant-numeric:tabular-nums;color:var(--tinte);overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
 .zp-zahl>small{font-size:var(--fs-sm);line-height:1.4;color:var(--tx-muted);overflow-wrap:anywhere}
 .zp-zahl[data-ton=gefahr]{border-color:color-mix(in oklab,var(--st-gefahr) 35%,var(--linie-weich));background:var(--st-gefahr-fl)}
 .zp-zahl[data-ton=gefahr]>b{color:var(--st-gefahr)}
@@ -152,7 +152,7 @@ export const ZP_CSS = `
 .zp-band{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:center;gap:12px 20px;min-width:0}
 .zp-band-text{display:flex;flex-direction:column;gap:4px;min-width:0}
 .zp-band .zp-zahl{padding:10px 14px}
-.zp-band .zp-zahl>b{font-size:var(--fs-3xl)}
+.zp-band .zp-zahl>b{font-size:var(--fs-3xl)}/* PORTE-3 13.12 (prod 19:05) : une tuile étroite (390 px, 3 colonnes ≈ 138 px) réduit sa valeur au lieu de couper « Durchgeführt » */@container (max-width:170px){.zp-zahlen .zp-zahl>b,.zp-band .zp-zahl>b{font-size:var(--fs-xl)}}@container (max-width:120px){.zp-zahlen .zp-zahl>b,.zp-band .zp-zahl>b{font-size:var(--fs-lg)}}
 .zp-band-gesten{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0}
 @container zp (max-width:760px){.zp-band{grid-template-columns:minmax(0,1fr)}}
 @container zp (max-width:560px){.zp-band-gesten>.zp-aktion:not([data-art=leise]){flex:1 1 100%}}
