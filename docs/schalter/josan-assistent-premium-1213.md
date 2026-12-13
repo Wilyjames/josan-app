@@ -35,7 +35,17 @@ Part A — la coque et l'onglet Heute :
    - les phrases en lignes séparées, « Frage » / « Auftrag » en pastille, « noch nicht lesbar » en pastille pointillée ; les listes ne défilent plus dans un cadre ;
    - deux colonnes de cartes dès 1920 px.
 
+7. **« Wörterbuch der Firma »** (`WoerterbuchSchirm.jsx`, admin) et **« Josan denkt mit »** (`JosanBand.jsx`) — CSS seulement, et seulement tant que l'écran Assistent est monté (le bandeau ne change pas sur les autres écrans : l'attribut de `body` n'y est pas) :
+   - le Wörterbuch en carte, ses deux blocs en panneaux, les compteurs en pastilles ;
+   - le bandeau en carte avec le filet d'or, son titre en casse normale, « in deiner Lage wartet etwas » dans un panneau, le nombre en pastille nuit, « Lage öffnen » à droite.
+
 Les parts B (`teil-gespraech.js`, Unterhaltung) et C (`teil-verlauf.js`, Verlauf/Favoriten) ajoutent leurs règles avec le même préfixe.
+
+## Assemblage (13.12.2026)
+
+Sur z1/ap-a-1213 : part A + fusion de z1/ap-b-1213 (@dff1d3227c, `teil-gespraech.js` : Unterhaltung, Aufträge, Favoriten) + fusion de z1/ap-c-1213 (@ca65e42c2c, `teil-verlauf.js` : Verlauf, carte « Josan warnt vor », coquille du Wochenplan). Une seule correction apportée à B : `@media (max-width:600px)` → `37.5rem` (même largeur ; règle : pas de px hors 1px). Le banc `ap-a-1213-premium` lit les trois fragments.
+
+Captures : `docs/releves/assistent-premium-1213/ap-a/` — les 5 onglets, le Katalog (fermé et un domaine ouvert), le Wörterbuch et le bandeau, clé aus et an, à 390, 1440 et 2560 px ; les noms de personnes (données inventées du banc) sont floutés.
 
 ## AUS
 
