@@ -49,7 +49,7 @@ export async function ersatzRangliste({ antrag, week, quellen }) {
   const ctx = ctxFuer ? ctxFuer(dayDate(week.monday, +r.tag)) : null;
   if (!ctx) return { grund: "Ersatz nicht ermittelbar — Kontext des Planungsassistenten unvollständig." };
   const zelle = eigeneZelle(schicht, antrag);
-  const befund = kandidatenBefund(week, +r.tag, ctx, { funktion: (zelle && zelle.funktion) || null, adresse: schicht.adresse || null, ziel: { bi: +r.block } });
+  const befund = kandidatenBefund(week, +r.tag, ctx, { funktion: (zelle && zelle.funktion) || null, adresse: schicht.adresse || null, ziel: { bi: +r.block }, ohneSatz: true });   // Z1 13:05 : aucun tarif lu (rateFor jamais appelé)
   const namen = ersatzOhne(befund && befund.kandidaten, antrag).slice(0, 8);
   if (!namen.length) return { liste: [], grund: "Niemand ist an diesem Tag frei und passend." };
   const rang = wirkungsRangliste(namen, { ctx, adresse: schicht.adresse || "", welt: null, baustelle: schicht.baustelle });
