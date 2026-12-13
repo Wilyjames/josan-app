@@ -554,7 +554,8 @@ describe("⑬ 135 / O3 — Personal, Material et Fahrgemeinschaft dans une seule
     const A = await import("../q3/AlleVorschlaege.jsx");
     const st = A.alleRechnen(D, ZEILEN);
     expect(st.eintraege.map((e) => [e.modul, e.stunden])).toEqual([["material", 75], ["fahrgemeinschaft", 15], ["personal", 12], ["personal", 8], ["material", 0]]);
-    expect(st.quellen).toEqual({ personal: { gelesen: true, anzahl: 2, stunden: 20 }, material: { gelesen: true, anzahl: 2, stunden: 75 }, fahrgemeinschaft: { gelesen: true, anzahl: 1, stunden: 15 } });
+    expect(st.quellen).toEqual({ personal: { gelesen: true, anzahl: 2, stunden: 20 }, material: { gelesen: true, anzahl: 2, stunden: 75 }, fahrgemeinschaft: { gelesen: true, anzahl: 1, stunden: 15 },
+      netz: { gelesen: false, anzahl: 0, stunden: null } });
     const L = await import("../q3/alleVorschlaege.js");
     expect(st.eintraege.map((e) => L.eintragWirkung(e).replace(/ /g, " "))).toEqual(["Betrifft 10 Schichten · 75 Std.", "Betrifft 2 Schichten · 15 Std.", "12 Std. offen", "8 Std. gedeckt", "Keine geplante Schicht in den nächsten 14 Tagen"]);
     expect(st.eintraege.map((e) => e.titel)).toEqual(["Warnleuchte von „Baustelle Nord“ zurückholen", "Fahrgemeinschaft nach Baustelle Nord · Fahrer Testperson B", "Posten offen: Baustelle Süd", "Testperson C → Baustelle Nord", "Absperrgitter von „Baustelle West“ zurückholen"]);
@@ -569,8 +570,28 @@ describe("⑬ 135 / O3 — Personal, Material et Fahrgemeinschaft dans une seule
     expect(ohnePlan.eintraege.filter((e) => e.modul !== "personal").every((e) => e.stunden == null)).toBe(true);
     expect(L.eintragWirkung(ohnePlan.eintraege[2])).toBe("Wirkung nicht gemessen");
     const blind = A.alleRechnen({ heute: "2026-12-14", weeks: null, material: null, fahrgemeinschaft: null }, null);
-    expect(blind.quellen).toEqual({ personal: { gelesen: false, anzahl: 0, stunden: null }, material: { gelesen: false, anzahl: 0, stunden: null }, fahrgemeinschaft: { gelesen: false, anzahl: 0, stunden: null } });
+    expect(blind.quellen).toEqual({ personal: { gelesen: false, anzahl: 0, stunden: null }, material: { gelesen: false, anzahl: 0, stunden: null }, fahrgemeinschaft: { gelesen: false, anzahl: 0, stunden: null },
+      netz: { gelesen: false, anzahl: 0, stunden: null } });
     expect(blind.eintraege).toEqual([]);
+  });
+
+  it("Netz (20261213730600) : la mesure du serveur telle quelle, son motif en allemand, rangée avec le reste", async () => {
+    await lade({ [Q3]: "an" });
+    const A = await import("../q3/AlleVorschlaege.jsx");
+    const L = await import("../q3/alleVorschlaege.js");
+    const NETZ = [{ id: "n1", tun: "starten", ablauf_name: "Ersatz stellen", gemessen: true, grund: null, schichten: 1, stunden: 8, baustelle: "Baustelle Nord", ab: "2026-12-16" },
+      { id: "n2", tun: "melden", ablauf_name: "Arbeitsunfall", gemessen: false, grund: "ohne_schicht", schichten: 0, stunden: null, baustelle: null, ab: null },
+      { id: "n3", tun: "beenden", ablauf_name: null, gemessen: true, grund: "ohne_uhrzeit", schichten: 1, stunden: null, baustelle: "Baustelle Süd", ab: "2026-12-17" }];
+    const st = A.alleRechnen({ ...D, netz: NETZ }, ZEILEN);
+    expect(st.quellen.netz).toEqual({ gelesen: true, anzahl: 3, stunden: 8 });
+    const n = st.eintraege.filter((e) => e.modul === "netz");
+    expect(n.map((e) => [e.titel, e.detail, e.stunden])).toEqual([["Ablauf starten: Ersatz stellen", "Baustelle Nord · 16.12.", 8],
+      ["Schritt melden: Arbeitsunfall", "", null], ["Ablauf beenden: Ablauf", "Baustelle Süd · 17.12.", null]]);
+    expect(n.map((e) => L.eintragWirkung(e).replace(/\u00a0/g, " "))).toEqual(["Betrifft 1 Schicht · 8 Std.", "Anlass ohne Schicht — nicht messbar", "Uhrzeit der Schicht fehlt — Stunden unbekannt"]);
+    // 8 h à égalité avec la ligne du brouillon : l'ordre d'origine (Personal avant Netz) ; les heures inconnues ferment la liste
+    expect(st.eintraege.map((e) => [e.modul, e.stunden])).toEqual([["material", 75], ["fahrgemeinschaft", 15], ["personal", 12], ["personal", 8], ["netz", 8],
+      ["material", 0], ["netz", null], ["netz", null]]);
+    expect(L.netzEintraege(null)).toBe(null);
   });
 
   it("AUS : aucun nœud, aucune lecture ; AN : la carte en allemand, sources dites", async () => {
@@ -596,6 +617,7 @@ describe("⑬ 135 / O3 — Personal, Material et Fahrgemeinschaft dans une seule
     const c = lies("src/modules/zwillingRegler/q3/AlleVorschlaege.jsx");
     expect(c).toContain('queryKey: ["material", "inventar"]');
     expect(c).toContain('queryKey: ["fahrgemeinschaft", "vorschlaege"]');
+    expect(c).toContain('supabase.rpc("zwilling_q3_netz_wirkung", {})');
     expect(lies("src/modules/zwillingRegler/q3/alleVorschlaege.js")).toMatch(/import \{ materialVorschlaegeNachWirkung, EFFEKT_TAGE \} from "\.\.\/\.\.\/material\/vorschlagEffekt\.js";/);
   });
 });

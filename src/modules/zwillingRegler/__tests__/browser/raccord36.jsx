@@ -36,7 +36,9 @@ bilanzPlanLeserSetzen(async () => (q.get("plan") === "0" ? null : PLAN3));
 // Q3 · 135/O3 (?q3=1, v=vorschlag) : un plan de deux semaines (inventé), deux Vorschläge Material, deux Fahrgemeinschaften ; ?quellen=0 : rien de lu.
 const PLANW = (monday, titel, n) => ({ tag: `KW-${monday}`, monday, blocks: [{ titles: Array(7).fill(titel), days: Array.from({ length: 7 }, (_, d) => (d < 5 ? { uhrzeit: "07:00-15:30" } : {})),
   pers: Array.from({ length: n }, (_, k) => ({ perDay: Object.fromEntries([0, 1, 2, 3, 4].map((d) => [d, { gemeldet: `Testperson ${k + 1}`, funktion: "100" }])) })) }] });
-alleVorschlaegeLeserSetzen(async () => (q.get("quellen") === "0" ? { heute: "2026-12-14", weeks: null, material: null, fahrgemeinschaft: null } : {
+alleVorschlaegeLeserSetzen(async () => (q.get("quellen") === "0" ? { heute: "2026-12-14", weeks: null, material: null, fahrgemeinschaft: null, netz: null } : {
+  netz: [{ id: "n1", tun: "starten", ablauf_name: "Ersatz stellen", gemessen: true, grund: null, schichten: 2, stunden: 17, baustelle: "Baustelle Nord", ab: "2026-12-16" },
+    { id: "n2", tun: "melden", ablauf_name: "Arbeitsunfall", gemessen: false, grund: "ohne_schicht", schichten: 0, stunden: null, baustelle: null, ab: null }],
   heute: "2026-12-14", weeks: [PLANW("2026-12-14", "Baustelle Nord", 3), PLANW("2026-12-21", "Baustelle Ost", 2)],
   material: { inventar: [], bewegungen: [], vorschlaege: [{ key: "r|1", typ: "rueckgabe_faellig", titel: "Warnleuchten von „Baustelle Ost“ zurückholen", baustelle: "Baustelle Ost" },
     { key: "r|2", typ: "rueckgabe_faellig", titel: "Absperrgitter von „Baustelle West“ zurückholen", baustelle: "Baustelle West" }] },
