@@ -145,7 +145,7 @@ Preuve = banc(s) lancé(s) ici, UTC puis Europe/Berlin (compteurs au §1), ou ca
 | 6.L1 | LN : préparé, contrôle avant envoi, Rücklauf prévu | — | **EN COURS F5b** (6e74f2e795) |
 | 6.L2 | Projekte : enveloppe LV jusqu'à la fin, Nachtrag à temps, fonction hors LV au planning | `alle-sinne-1213.test.jsx` (lvBisEnde) | **PARTIEL** ; Nachtrag et fonction hors LV : EN COURS F5b (a637ce9d18) |
 | 6.L3 | Projektierung : Sicherungsplan → besoin → pré-planification | `alle-sinne-1213.test.jsx` | **PARTIEL** ; besoin contre Vorplanung : EN COURS F5b (a637ce9d18) |
-| 6.L4 | Abschluss : ce qui empêche de clore, par titulaire, date prévue | — | **MANQUE** (nulle part, F5b compris) |
+| 6.L4 | Abschluss : ce qui empêche de clore, par titulaire, date prévue | **`src/modules/abschluss/__tests__/q2-abschluss-hindernisse-1213.test.jsx`** 7/7 UTC et Berlin (AUS = le panneau d'hier au caractère près ; AN = le même panneau + le bloc seul) ; module abschluss et bancs citant MonatsAbschluss : 68 fichiers, 895/895 UTC et Berlin ; scène `abschluss/__tests__/browser/q2-hindernisse.html?q2=1` | **CORRIGÉ Q2** (`zwilling:q2_konzept_1213`) : bloc « Was den Abschluss aufhält · nach Zuständigen » sous les points du Monatsabschluss — chaque point ouvert de la Prüfung déjà calculée, rangé par profil titulaire (matrice des droits live : les profils qui ouvrent la vue où il se traite) ; date = « Abschluss möglich seit / geplant ab » (règle du mois calendaire), l'écran dit qu'aucun Zieldatum n'est saisi dans l'app ; aucun montant, aucun nom |
 | 6.L5 | Anschläge : qui n'a pas lu, quelles Schichten en risque | `tagesbericht/…/signale.test.js`, **`src/modules/anschlaege/__tests__/q2-aushang-schichten-gefahr-1213.test.jsx`** ; captures `captures-q2-1213/brett-schichten-gefahr-*` | **CORRIGÉ Q2** (`zwilling:q2_konzept_1213`) : dans le Schwarzes Brett, « ⚠ n Schichten in Gefahr · ab TT.MM. » à côté de « Erinnern » ; la liste dépliée nomme chaque non-signé avec ses Schichten planifiées (jour, Baustelle) jusqu'à la fin de validité, au plus 14 jours |
 | 6.G1 | Kraftstoff : Beleg contre trajet, anomalies, lot Lexoffice | `alle-sinne-1213.test.jsx` (plausibilité) | **PARTIEL** ; trajet et lot : EN COURS F5b (5cc00ebf83) |
 | 6.G2 | Lohn : l'avancement seulement, aucun calcul | `modul-band-1213.test.jsx` (`schutz: "lohn"`) | **OK** |
@@ -168,7 +168,7 @@ Preuve = banc(s) lancé(s) ici, UTC puis Europe/Berlin (compteurs au §1), ou ca
 
 ## 6. Ce qui reste (manques non corrigés ici, avec la cause)
 
-Manquent partout, F5b et J2 compris : Abschluss (6.L4), Datencenter (6.V2), Chat (6.K2), Notation (6.V4), qualification et Einweisung du
+Manquent partout, F5b et J2 compris : Datencenter (6.V2), Chat (6.K2), Notation (6.V4), qualification et Einweisung du
 collègue dans le Tausch (6.P5), Checkliste par Schicht (6.T6),
 Behinderung → Nachtrag (6.T7), goulot par titulaire (6.A1), titulaire sans le droit (6.V5), regroupement et tri des
 notifications (6.K1), prévisions comparées au réel (5.4, 6.K5), correction automatique des seuils (5.11).
