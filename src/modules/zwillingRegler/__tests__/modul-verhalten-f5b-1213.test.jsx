@@ -24,7 +24,7 @@ vi.mock("../../../lib/storage.js", async (orig) => {
 
 import { VERHALTEN, VERHALTEN_JE_VIEW, satzStand } from "../verhalten/register.js";
 import ZwillingBefund from "../verhalten/ZwillingBefund.jsx";
-import { erinnerungsZeitpunkt, erinnerungBefund, antwortStunden } from "../verhalten/erinnerungZeitpunkt.js";
+import { erinnerungsPlan, VORLAUF_H } from "../verhalten/erinnerungZeitpunkt.js";   // M11 : version HF3 annexe 5 (identique à z1/hotfix-regler-1213), elle remplace erinnerungsZeitpunkt / erinnerungBefund
 import WaErinnerung from "../verhalten/WaErinnerung.jsx";
 import { zeitbefundAbgleich, checkinIndex, lnFuerZeile } from "../verhalten/planIstAbgleich.js";
 import { ZeitbefundAbgleichPanel } from "../verhalten/PlanIstAbgleich.jsx";
@@ -82,46 +82,41 @@ describe("⓪ le panneau commun", () => {
   });
 });
 
-describe("① Bestätigung · wa : la relance au bon moment", () => {
-  const JETZT = new Date("2026-12-13T08:00:00Z");   // dimanche 09:00 à Berlin
-  const conf2 = {
-    ...antw("Person A (erfunden)", [["30.11-06.12.26", "2026-11-29T17:00:00Z"], ["23.11-29.11.26", "2026-11-22T17:00:00Z"], ["16.11-22.11.26", "2026-11-15T17:30:00Z"]]),
-    ...antw("Person B (erfunden)", [["14.12-20.12.26", "2026-12-12T17:00:00Z"]]),   // semaine regardée : ne compte pas
-  };
-  it("l'heure habituelle se lit à Berlin, sur les semaines PASSÉES seulement", () => {
-    const vor = new Date("2026-12-14T00:00:00Z").getTime();
-    expect(antwortStunden({ conf2, name: "Person A (erfunden)", vorMs: vor }).sort()).toEqual([18, 18, 18.5]);
-    expect(antwortStunden({ conf2, name: "Person B (erfunden)", vorMs: vor })).toEqual([]);
+describe("① Bestätigung · wa : la relance au bon moment (version HF3 annexe 5 — « Wann erinnern? »)", () => {
+  // M11 (13.12) : WaErinnerung.jsx et erinnerungZeitpunkt.js sont ceux de z1/hotfix-regler-1213 (identiques). L'ancienne règle
+  // (antwortStunden / erinnerungsZeitpunkt / erinnerungBefund : l'heure habituelle de réponse) n'existe plus : la relance
+  // suit l'habitude des 8 semaines (antwortGewohnheit, la même que le risque de la Bestätigung) — lent : maintenant,
+  // sinon 48 h avant la première Schicht sans réponse. Les cas ci-dessous la mesurent ; données inventées.
+  const JETZT = "2026-12-13T08:00:00Z";
+  const WOCHE = { tag: "14.12-20.12.26", monday: MONDAY };
+  const ein = (id, name, tag, von = "07:00") => ({ id, name, tag, von, uhrzeit: `${von}-15:00`, baustelle: "Baustelle Nord (erfunden)" });
+  const CONF2 = {}, WA = {};
+  for (const [tag, gesendet] of [["30.11-06.12.26", "2026-11-30T08:00:00Z"], ["23.11-29.11.26", "2026-11-23T08:00:00Z"]]) {
+    const plus = (hStd) => new Date(new Date(gesendet).getTime() + hStd * 3600000).toISOString();
+    CONF2[`${tag}_person a (erfunden)`] = { schichten: { "b0:t1:p0": { st: "bestaetigt", ts: plus(30) } } }; WA[`${tag}_person a (erfunden)`] = gesendet;
+    CONF2[`${tag}_person b (erfunden)`] = { schichten: { "b0:t1:p1": { st: "bestaetigt", ts: plus(2) } } }; WA[`${tag}_person b (erfunden)`] = gesendet;
+  }
+  const EINS = [ein("a1", "Person A (erfunden)", 3), ein("b1", "Person B (erfunden)", 4), ein("c1", "Person C (erfunden)", 3, "06:00"), ein("d1", "Person D (erfunden)", 1)];
+  const STATUS = (x) => ({ st: x.name === "Person D (erfunden)" ? "bestaetigt" : "offen" });
+  it("lent : maintenant ; rapide : 48 h avant ; sans habitude : le Standard, aucune habitude inventée ; confirmé : absent", () => {
+    const p = erinnerungsPlan({ eins: EINS, statusVon: STATUS, conf2: CONF2, waState: WA, monday: MONDAY, jetzt: new Date(JETZT) });
+    expect(p.map((x) => [x.name, x.art, x.jetzt])).toEqual([["Person A (erfunden)", "langsam", true], ["Person C (erfunden)", "standard", false], ["Person B (erfunden)", "vorlauf", false]]);
+    const c = p.find((x) => x.name === "Person C (erfunden)");
+    expect(c.zeitpunktMs).toBe(c.ersteMs - VORLAUF_H * 3600000);
   });
-  it("habitude → la prochaine heure habituelle ; Schicht dans < 24 h → jetzt ; relancée < 12 h → warten ; sans passé → aucun moment inventé", () => {
-    const a = erinnerungsZeitpunkt(z("Person A (erfunden)", { offen: [e("a", 3)] }), { conf2, monday: MONDAY, jetzt: JETZT });
-    expect(a.wann).toBe("spaeter");
-    expect(new Date(a.am).toISOString()).toBe("2026-12-13T17:00:00.000Z");   // 18:00 Berlin, ce dimanche
-    const dringend = erinnerungsZeitpunkt(z("Person A (erfunden)", { offen: [e("b", 0, { von: "06:00" })] }), { conf2, monday: MONDAY, jetzt: JETZT });
-    expect(dringend.wann).toBe("jetzt");
-    const warten = erinnerungsZeitpunkt(z("Person A (erfunden)", { offen: [e("c", 3)], erinnerungen: ["2026-12-13T06:00:00Z"] }), { conf2, monday: MONDAY, jetzt: JETZT });
-    expect(warten.wann).toBe("warten"); expect(warten.gruende[0]).toMatch(/vor 2 h erinnert/);
-    const ohne = erinnerungsZeitpunkt(z("Person C (erfunden)", { offen: [e("d", 4)] }), { conf2, monday: MONDAY, jetzt: JETZT });
-    expect(ohne.wann).toBe("unbekannt"); expect(Number.isNaN(ohne.am)).toBe(true);
-  });
-  it("le Befund : « jetzt » d'abord ; l'action mène à l'écran qui relance ; personne en attente → calme", () => {
-    const go = vi.fn();
-    const zeilen = [z("Person A (erfunden)", { offen: [e("a", 3)] }), z("Person D (erfunden)", { offen: [e("b", 0, { von: "06:00" })] })];
-    const b = erinnerungBefund({ zeilen, conf2, monday: MONDAY, jetzt: JETZT, waehlen: go });
-    expect(b.zeilen[0].wer).toBe("Person D (erfunden)"); expect(b.titel).toBe("1 Person jetzt erinnern");
-    b.aktion.los(); expect(go).toHaveBeenCalled();
-    expect(erinnerungBefund({ zeilen: [z("Person E (erfunden)", { abgelehnt: [e("x", 1)] })], conf2, monday: MONDAY, jetzt: JETZT }).ruhig).toBe(true);
-  });
-  it("AUS : WaErinnerung ne rend rien et ne lit rien ; AN : le panneau se rend", () => {
-    expect(mitClient(h(WaErinnerung, { week: { tag: "14.12-20.12.26", monday: MONDAY, blocks: [] }, waState: {}, go: () => {} }))).toBe("");
+  it("AUS : WaErinnerung ne rend rien et ne lit rien ; AN : la liste à l'écran, sans la personne confirmée", () => {
+    expect(mitClient(h(WaErinnerung, { week: WOCHE, eins: EINS, statusVon: STATUS, waState: WA }))).toBe("");
     expect(GELESEN.keys).toEqual([]);
     KARTE.an.add("zwilling:modul_verhalten_1213");
-    expect(mitClient(h(WaErinnerung, { week: { tag: "14.12-20.12.26", monday: MONDAY, blocks: [] }, waState: {}, go: () => {}, conf2: {} }))).not.toBe(null);
+    const x = mitClient(h(WaErinnerung, { week: WOCHE, eins: EINS, statusVon: STATUS, waState: WA, conf2: CONF2, jetzt: JETZT }));
+    expect(x).toContain('data-anker="zwilling.wa-erinnern"'); expect(x).toContain("1 Person jetzt erinnern");
+    expect(x).not.toContain("Person D (erfunden)"); expect(x).not.toMatch(/<select|type="date"|undefined|NaN/);
   });
-  it("monté sur l'écran wa (App.jsx, couche F5B, ligne existante) ; « geplant » clé éteinte, fait clé allumée", () => {
-    aufBestehenderZeile("src/legacy/App.jsx", "<ZwVh.WaErinnerung week={week} waState={waState} go={go}/>");
-    aufBestehenderZeile("src/legacy/App.jsx", 'import * as ZwVh from "../modules/zwillingRegler/verhalten/appHosts.js";');
-    expect(lies("src/modules/zwillingRegler/verhalten/appHosts.js")).toContain("WaErinnerung");
+  it("monté sur l'écran wa (App.jsx, couche F5B, ligne existante, par le relais hors verhalten/) ; « geplant » clé éteinte, fait clé allumée", () => {
+    aufBestehenderZeile("src/legacy/App.jsx", "<ZwVh.ZwillingWaErinnerung week={week} eins={eins} statusVon={best.statusVon} waState={waState}/>");
+    aufBestehenderZeile("src/legacy/App.jsx", 'import * as ZwVh from "../modules/zwillingRegler/f5bAppHosts.js";');
+    expect(lies("src/modules/zwillingRegler/f5bAppHosts.js")).toContain('export { default as ZwillingWaErinnerung } from "./verhalten/WaErinnerung.jsx";');
+    expect(lies("src/legacy/App.jsx")).not.toContain("zwillingRegler/verhalten");
     expect(satzStand("wa", { an: false })).toBe("geplant");
     expect(satzStand("wa", { an: true })).toBe("fait");
   });

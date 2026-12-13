@@ -18,13 +18,13 @@ banc `modul-band-1213` (et `modul-verhalten-1213` pour les comportements) ; capt
 
 | écran | domaine | module | ce que le Zwilling y fera (ch. 6) | comportement | statut | fil | Was wäre wenn? | vérifié |
 |---|---|---|---|---|---|---|---|---|
-| plan | Planung | Einsatzsteuerung · Wochenplan | Wirkung jeder Änderung vor dem Speichern, Abdeckung der nächsten Wochen, Ersatz nach Wirkung gereiht. | — | geplant | schicht, baustelle | plan | banc + capture |
+| plan | Planung | Einsatzsteuerung · Wochenplan | Wirkung jeder Änderung vor dem Speichern, Abdeckung der nächsten Wochen, Ersatz nach Wirkung gereiht. | `plan_wirkung_vor_speichern` (à coder), `plan_abdeckung`, `plan_ersatz_wirkung` | geplant | schicht, baustelle | plan | banc + capture |
 | unbest | Planung | Bestätigung | Bestätigungen mit Risiko zuerst; Schichten, die bis Montag nicht halten, werden vorher gemeldet. | `bestaetigung_risiko` | fait sous zwilling:modul_verhalten_1213 | schicht, baustelle | plan | banc + capture |
 | bestaetigungen | Planung | Bestätigung | Bestätigungen mit Risiko zuerst; Schichten, die bis Montag nicht halten, werden vorher gemeldet. | `bestaetigung_akte_risiko` | fait sous zwilling:modul_verhalten_1213 | schicht, baustelle | plan | banc |
 | durchfuehrung | Planung | Durchführung · Zeitbefund | Nur Widersprüche zwischen Plan und Ist; was übereinstimmt, wird gesammelt zur Feststellung vorgeschlagen. Plan, Präsenz und gemeldete Stunden abgeglichen; die Freigabe wird vorgeschlagen, wenn alles übereinstimmt. | `durchfuehrung_abgleich`, `zeitbefund_abgleich` | fait sous zwilling:modul_verhalten_1213 | schicht, baustelle | — | banc + capture |
 | abwesenheiten | Planung | Abwesenheit | Zu jedem Antrag: betroffene Schichten und Stunden, Abdeckung, Optionen. | — | geplant | schicht | plan | banc |
 | urlaubverw | Planung | Abwesenheit | Zu jedem Antrag: betroffene Schichten und Stunden, Abdeckung, Optionen. | `urlaub_wirkung` | fait sous zwilling:modul_verhalten_1213 | schicht | plan | banc |
-| antr | Planung | Anträge | Tausch: Qualifikation, Einweisung und Wirkung vor der Entscheidung. Vorschuss: nur der Weg zum richtigen Profil, nie die Rechnung. | — | geplant | schicht | — | banc |
+| antr | Planung | Anträge | Tausch: Qualifikation, Einweisung und Wirkung vor der Entscheidung. Vorschuss: nur der Weg zum richtigen Profil, nie die Rechnung. | `antr_tausch_vorschuss` | fait sous zwilling:modul_verhalten_1213 | schicht | — | banc |
 | wa | Planung | Bestätigung · Planversand | Erinnerung zum richtigen Zeitpunkt, nach den Antwortgewohnheiten. | `bestaetigung_erinnerung` | fait sous zwilling:modul_verhalten_1213 | schicht, baustelle | — | banc |
 | msgs | Planung | Dispoteam | Eine Nachricht wird eine Aufgabe an ihrem Objekt; offene Anfragen nach Wirkung gereiht. | `msgs_anfragen_wirkung`, `nachricht_aufgabe` | fait sous zwilling:modul_verhalten_1213 | schicht, baustelle | — | banc |
 | koord | Abläufe & Koordination | Koordination | Aufgaben entstehen aus einer Abweichung und schließen sich zur Abnahme vor, wenn sie verschwunden ist. | `aufgabe_abweichung` | fait sous zwilling:modul_verhalten_1213 | schicht, baustelle | tagesberichte_team | banc |
@@ -39,7 +39,7 @@ banc `modul-band-1213` (et `modul-verhalten-1213` pour les comportements) ; capt
 | lohnauto | Geld | Lohn | Nur der Fortschritt: was die Freigabe blockiert. Keine Rechnung, kein Lohnbetrag. **(avancement seul)** | — | fait (bande) | — | — | banc |
 | lohnmonat | Geld | Lohn | Nur der Fortschritt: was den Monatsabschluss blockiert. Keine Rechnung, kein Lohnbetrag. **(avancement seul)** | — | fait (bande) | — | — | banc + capture |
 | loehne | Geld | Lohn | Nur der Fortschritt. Keine Rechnung, kein Lohnbetrag. **(avancement seul)** | — | fait (bande) | — | — | banc |
-| finanzen | Geld | Statistik | Wirtschaftlichkeit je Baustelle, gemessen und vorhergesagt. | — | geplant | baustelle | — | banc |
+| finanzen | Geld | Statistik | Wirtschaftlichkeit je Baustelle, gemessen und vorhergesagt. | `finanzen_wirtschaftlichkeit` | fait sous zwilling:modul_verhalten_1213 | baustelle | — | banc |
 | rentab | Geld | Statistik | Wirtschaftlichkeit je Baustelle, gemessen und vorhergesagt. | `wirtschaftlichkeit_prognose` | fait sous zwilling:modul_verhalten_1213 | baustelle | — | banc |
 | statzuord | Geld | Statistik | Kosten-Zuordnung vorgeschlagen. | `kosten_zuordnung_vorschlag` | fait sous zwilling:modul_verhalten_1213 | baustelle | — | banc |
 | statkosten | Geld | Statistik | Kosten je Baustelle, gemessen und vorhergesagt. | `kosten_je_baustelle_prognose` | fait sous zwilling:modul_verhalten_1213 | baustelle | — | banc |
@@ -47,7 +47,7 @@ banc `modul-band-1213` (et `modul-verhalten-1213` pour les comportements) ; capt
 | defizit | Geld | Statistik | Defizite mit ihrer Ursache in der Kette. | `defizit_ursache_kette` | fait sous zwilling:modul_verhalten_1213 | baustelle | — | banc |
 | quartal | Geld | Statistik | Das Quartal, gemessen und vorhergesagt. | `periode_prognose` | fait sous zwilling:modul_verhalten_1213 | — | — | banc |
 | monat | Geld | Statistik | Der Monat, gemessen und vorhergesagt. | `periode_prognose` | fait sous zwilling:modul_verhalten_1213 | — | — | banc |
-| bilanz | Geld | Bilanz | Was diese Woche verhindert wurde, in Stunden. | — | geplant | — | — | banc |
+| bilanz | Geld | Bilanz | Was diese Woche verhindert wurde, in Stunden. | `bilanz_verhindert` | fait sous zwilling:modul_verhalten_1213 | — | — | banc |
 | fzliste | Ressourcen | Fuhrpark | Fahrzeug aus dem Plan vorgeschlagen; TÜV und Führerschein gegen künftige Schichten geprüft. | `fuhrpark_plan` | fait sous zwilling:modul_verhalten_1213 | schicht, baustelle | — | banc |
 | fzzuord | Ressourcen | Fuhrpark | Fahrzeug aus dem Plan vorgeschlagen; ein Schaden macht es unverfügbar und ordnet die Fahrten neu. | `fuhrpark_plan` | fait sous zwilling:modul_verhalten_1213 | schicht, baustelle | — | banc |
 | fzprotokoll | Ressourcen | Fuhrpark | Übergaben und Schäden mit ihrer Wirkung auf die Fahrten. | `fuhrpark_plan` | fait sous zwilling:modul_verhalten_1213 | schicht, baustelle | — | banc |
@@ -78,7 +78,7 @@ banc `modul-band-1213` (et `modul-verhalten-1213` pour les comportements) ; capt
 | verlauf | Verwaltung & Konformität | Verlauf | Das Gedächtnis des Zwillings: nachspielen, belegen, rückgängig machen. | `verlauf_gedaechtnis`, `verlauf_rueckgaengig` | fait sous zwilling:modul_verhalten_1213 | — | — | banc |
 | speicher | Verwaltung & Konformität | Papierkorb | Das Gedächtnis des Zwillings: nachspielen, belegen, rückgängig machen. | `speicher_belege`, `speicher_rueckgaengig` (à coder) | geplant | — | — | banc |
 | diagnose | Kommunikation & Smart | Diagnose | Die Gesundheit des Zwillings: Frische der Messungen, Fehler, Vorhersage gegen Ist. | `diagnose_gesundheit`, `diagnose_vorhersage` | fait sous zwilling:modul_verhalten_1213 | — | — | banc |
-| cockpit | Leitung | Cockpit | Die Kette der Stunde und ihre Ausnahmen. | — | geplant | schicht, baustelle | tagesberichte_team | banc |
+| cockpit | Leitung | Cockpit | Die Kette der Stunde und ihre Ausnahmen. | `cockpit_stundenkette` | fait sous zwilling:modul_verhalten_1213 | schicht, baustelle | tagesberichte_team | banc |
 | gfcockpit | Leitung | Cockpit | Die Kette der Stunde und ihre Ausnahmen. | — | geplant | schicht, baustelle | tagesberichte_team | banc |
 | ziele | Leitung | Ziele | Jedes Ziel mit seinem Ist, gemessen, nie erfasst. | `ziele_ist` | fait sous zwilling:modul_verhalten_1213 | — | — | banc |
 | lage | Zwilling | Lage | vue du Zwilling elle-même — pas de seconde bande | — | — | — | — | banc |

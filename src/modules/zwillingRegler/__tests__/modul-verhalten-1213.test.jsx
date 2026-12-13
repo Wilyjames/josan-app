@@ -102,9 +102,7 @@ describe("① AUS = hier", () => {
       // chaque ajout est sur une ligne qui porte AUSSI du code d'hier (aucune ligne neuve)
       for (const s of stuecke) { const l = t.split("\n").find((x) => x.includes(s)); expect(l.replace(s, "").replace(/\/\*[^*]*\*\//g, "").trim().length, `${f} : ${s}`).toBeGreaterThan(5); }
     }
-    // F5b (13.12) : App.jsx héberge des écrans (wa, Material, Kraftstoff…) ; il ne les reçoit que par la couche déclarée
-    // F5B (docs/tagesbericht/F5B-APP-PATCH.md, _patchStand.js) : UN import, l'espace de noms ZwVh
-    expect(lies("src/legacy/App.jsx").split("zwillingRegler/verhalten").length - 1).toBe(1);
+    expect(lies("src/legacy/App.jsx")).not.toContain("zwillingRegler/verhalten");
     expect(lies("src/modules/abwesenheit/components/AbwesenheitenView.jsx")).not.toContain("zwillingRegler/verhalten");
   });
 });
