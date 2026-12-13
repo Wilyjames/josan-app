@@ -50,6 +50,14 @@ Une seule clé pour les quatre points. **AUS** (défaut) : le comportement d'hie
   - aucune comparaison n'est possible avant la première semaine close prévue au moins 7 jours avant ;
   - la liste des profils de bureau est recopiée dans la fonction.
 
+## 5 · L'événement du journal démarre son Ablauf (A5, ligne 159 de C, concept ch. 7)
+
+AN : un événement écrit par `zwilling_ereignis_melden` ou `zwilling_ausfall_melden` pose la proposition de l'Ablauf qui lui
+correspond dans la file du Netz (migration 20261213661000) ; le moteur du Netz la démarre ou la laisse attendre selon ses niveaux
+(paie et absence : niveau 0, jamais seul). Une fois par événement (table `n3_ereignis_start`). Carte « Vom Ereignis gestartet »
+sous l'Ablauf-Kontrolle (GF, Administrator, Einsatzleitung). AUS : rien ne démarre, portes et lage du moteur d'hier.
+Inverse : `supabase/rollback/20261213661000_n3_ereignis_start_inverse.sql` (refusé sous la clé AN ; garde la table).
+
 ## Bancs et captures
 - Bancs : `src/__tests__/n3-q2-1213/` (1-glocken-buendel, 2-tausch-pruefung[-karte], 3-schwellen-{vorschlag,regler,pglite}, 4-prognose-ist[-pglite]).
 - Captures, à 2560, 1920, 1440 et 390 px, clair et sombre : `docs/z1-rapports/captures-n3-q2-1213/`.
