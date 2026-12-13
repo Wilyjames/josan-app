@@ -336,6 +336,28 @@ describe("Tiroir du Josan-Knopf : la voix du Zwilling (etape5/ZwillingStimme.jsx
   });
 });
 
+describe("Aperçu d'impact (etape5/ImpaktVorschau.jsx)", () => {
+  const ANTRAG = { id: "u1", typ: "urlaub", name: "Testperson A", von: "2026-12-15", bis: "2026-12-18" };
+  const EIN = [{ baustelle: "Baustelle Nord", datum: "2026-12-15", uhrzeit: "07:00-15:30" }, { baustelle: "Baustelle Ost", datum: "2026-12-17", uhrzeit: "22:00-06:00" }];
+  it("AUS : le volet d'hier (ziv-)", async () => {
+    await lade({ "zwilling:raccord_7_1213": "an" });
+    const { default: I } = await import("../etape5/ImpaktVorschau.jsx");
+    const html = r(h(I, { geste: "urlaub", antrag: ANTRAG, einsaetze: EIN, welt: {}, profil: "verwaltung", lektionen: [] }));
+    expect(html).toContain("ziv-sum");
+    expect(html).not.toContain("zp-");
+  });
+  it("AN : toujours replié sous le bouton, les chiffres en statuts ; rien n'écrit (aucun bouton dans l'aperçu)", async () => {
+    await lade({ "zwilling:raccord_7_1213": "an", ...P });
+    const { default: I } = await import("../etape5/ImpaktVorschau.jsx");
+    const html = r(h(I, { geste: "urlaub", antrag: ANTRAG, einsaetze: EIN, welt: {}, profil: "verwaltung", lektionen: [] }));
+    expect(html).toMatch(/^<details class="zp zp-impakt no-print"/);
+    expect(html).not.toMatch(/<details[^>]* open/);
+    expect(html).toContain("2 Schichten");
+    expect(html).not.toContain("<button");
+    sauber(html);
+  });
+});
+
 describe("④ fichiers de la coque intouchés", () => {
   it("App.jsx ne cite pas la clé ; la clé a sa fiche", () => {
     expect(lies("src/legacy/App.jsx")).not.toContain("premium_ueberall_1213");

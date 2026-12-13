@@ -68,4 +68,4 @@ createRoot(document.getElementById("root")).render(
     <main className="main"><div className="content">{inhalt}</div></main>
   </div>,
 );
-if (q.get("auf") === "1") setTimeout(() => { for (const d of document.querySelectorAll(".ziv")) d.open = true; }, 80);
+if (q.get("auf") === "1") setTimeout(() => { for (const d of document.querySelectorAll(".ziv, .zp-impakt")) d.open = true; }, 80);
