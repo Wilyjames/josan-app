@@ -169,3 +169,22 @@ Mes messages à Z1 portaient deux sha faux (« 9e8f2e1c24 », « 1ca2c5c3e5 »).
 - Clé éteinte : les phrases d'avant. `ProfilMaquette.jsx` garde ses 929 lignes.
 - Bancs : `src/__tests__/q8-ma-app-1213/fg-absage-weiter.test.jsx` (règle et vraie carte Heute), `src/modules/ma-profil/__tests__/fg-absage-weiter-1213.test.jsx` (Profil). Les 14 bancs Fahrgemeinschaft et Heute voisins sont verts en UTC et Berlin.
 - Bancs voisins du Profil (57 fichiers) : tous verts, sauf `design.klassen-existieren`, rouge seulement sous charge (délai de 5 s) et vert seul en UTC et en Berlin.
+
+## 10. Tableau C, ligne 104 (6.T6) — la Checkliste ouverte avant la Schicht, condition rouge au bureau (13.12)
+
+- L'Aushang était déjà fait (Q2, 6.L5) et l'Unterweisung est chez F5b (6eff5746c1), je n'y touche pas. Ici : la Baustellen-Checkliste (Anforderung « checkliste »).
+- Clé `zwilling:modul_verhalten_1213` allumée, sur le panneau « Anforderungen » de Team (Dispo) :
+  - sous la Checkliste, en rouge : « ⚠ Vor der Schicht noch offen: MA-Eins Mo 14.12. (Nordring) · MA-Zwei Mi 16.12. (Nordring) » ;
+  - qui est nommé : les destinataires pas encore « erledigt » (statut du serveur) qui ont une Schicht au Plan dans les 14 jours ;
+  - rouge (ligne bordée de rouge) quand la Frist est passée ou que la Schicht commence dans moins de 24 h, orange sinon ;
+  - Plan pas lu, autre sorte d'Anforderung, Checkliste retirée : rien n'est écrit.
+- Clé éteinte : le panneau d'avant.
+- Fichiers :
+  - `anforderungen/checklisteVorSchicht.js` (pur) ;
+  - `DispoAnforderungen.jsx` (prop `data`) ;
+  - `KommTeam.jsx` : 2 lignes, qui passent `data` ;
+  - une règle de couleur, en jetons, dans `dispoTeam.js` et `kommRahmen.css`, ajoutée sur une ligne existante.
+- Le registre `zwillingRegler/verhalten/register.js` n'est pas touché : F5b y travaille. À y inscrire au moment de la fusion, si Z1 le veut.
+- Banc : `src/__tests__/q8-ma-app-1213/checkliste-vor-schicht.test.jsx` (règle, vrai panneau clé AN et AUS), UTC + Berlin.
+- Scène : `browser/checkliste-vor-schicht.*`. Captures 390 et 1440, clair et sombre : la phrase est rouge, rien n'est coupé, la page ne déborde pas.
+- Gardes design et CSS : verts seuls ; sous charge, seul le délai de temps lâche. `design.schrift-einheitlich` reste rouge pour ClientFehlerTafel (ancien, corrigé par HF4).
