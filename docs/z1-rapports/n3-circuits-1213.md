@@ -383,3 +383,12 @@ Limites, dites et non contournées :
 
 Passe large après la fusion (arbeitsunfall, zwillingRegler, zwillingZustand, koordination, audit-l6, preuves-1111, parcours…, 371 fichiers) : deux rouges, `v3-f2-material-rueckgabe-server-pglite` et `p024-material-schicht-bilanz`. Les deux étaient déjà rouges avant la fusion (vérifié sur le parent `6f4d371478^1`), et je ne touche aucun de leurs fichiers.
 
+
+### Les deux rouges préexistants (Z1 14:43)
+
+| banc | cause | correction | sha |
+|---|---|---|---|
+| `v3-f2-material-rueckgabe-server-pglite` | Ma migration 200000 : sa garde exige `_mat_js_s` et `_mat_js_zahl` (de 194100), que ce monde retire exprès. Le monde ne tolère qu'une erreur « does not exist », et la garde lève un autre message. | Avec l'accord de Z1 (voie a), 200000 est ajoutée à la liste `ohne` du banc, comme 202220. Aucune assertion retirée, 200000 n'est pas touchée. | 555aefeb92 |
+| `p024-material-schicht-bilanz` | Ce n'est pas une migration. Le banc cherchait un `<select>` « Empfänger », remplacé par `JosanWahl` (audit-fix d630e07714). | Même geste que e4d26d7cca (p094) : clic sur `.jw-knopf`, puis 1re option active non vide. | cb1c0857dd |
+
+Les deux sont verts en UTC et en Berlin (2 fichiers, 25 tests).
