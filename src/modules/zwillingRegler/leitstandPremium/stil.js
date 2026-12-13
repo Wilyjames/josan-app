@@ -100,6 +100,16 @@ export const LEITSTAND_CSS = `
 .zls-fp-pfeil{font-size:var(--tbd-t-xl);font-weight:700;color:var(--tbd-muted);text-align:center}
 @container zpl (max-width:759px){.zls-fp-pfeil{transform:rotate(90deg);justify-self:start}}
 
+/* — Q6 15.6 : le curseur libre — */
+.zqz{display:inline-flex;flex-wrap:wrap;align-items:center;gap:var(--tbd-s2);padding:4px;border-radius:14px;background:var(--tbd-line-weich);max-width:100%}
+.zqz-pfeil{display:inline-flex;align-items:center;justify-content:center;width:40px;min-height:40px;border:0;border-radius:10px;background:var(--tbd-card);color:var(--tbd-ink);font:inherit;font-size:var(--tbd-t-lg);font-weight:700;cursor:pointer}
+.zqz-pfeil:disabled{opacity:.4;cursor:default}
+.zqz-pfeil:focus-visible,.zqz-heute:focus-visible{outline:2px solid var(--tbd-ring);outline-offset:2px}
+.zqz-woche{display:flex;flex-direction:column;align-items:center;min-width:10.5rem;padding:0 var(--tbd-s2);text-align:center}
+.zqz-woche b{font-size:var(--tbd-t-sm);font-weight:750;color:var(--tbd-ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.zqz-woche small{font-size:var(--tbd-t-xs);color:var(--tbd-muted)}
+.zqz-heute{min-height:40px}
+
 /* — écran large : l'essentiel sous 1080 px — */
 @container zpl (min-width:1500px){.zls .zpl-held{padding:var(--tbd-s4) var(--tbd-s6)}.zls-aus>li{gap:var(--tbd-s2);padding:var(--tbd-s2) var(--tbd-s4)}.zls-aus-optionen .zpl-knopf,.zls-aus-optionen .zp-aktion{min-height:36px}}
 

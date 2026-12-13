@@ -38,6 +38,7 @@ export function leitstandPorten(rpc = echtesRpc) {
   const t = (n, a) => tor(n, a, rpc);
   return {
     historieLesen: () => t("zwilling_kette_woche_lesen", {}),
+    historieSpanne: (wochen = HISTORIE_WOCHEN) => t("zwilling_kette_woche_spanne", { p_wochen: wochen }),   // Q6 15.6 (clé zwilling:q6_konzept_1213)
     historieSchreiben: (montag, glieder) => t("zwilling_kette_woche_schreiben", { p_montag: montag, p_glieder: glieder }),
     async sollSetzen({ ziel, geste, wert = null, einheit = null, abgeleitet = null }) {
       const r = await t("zwilling_leitstand_soll_setzen", { p_ziel: ziel, p_geste: geste, p_wert: wert, p_einheit: einheit, p_abgeleitet: abgeleitet });
@@ -61,10 +62,13 @@ async function verlauf(aktion, ref, vorher, nachher) {
 const plus = (iso, n) => { const d = new Date(`${iso}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 
 async function wochenLesen3(heute) {
+  const mo = montagVon(heute);
+  return wochenLesenZwischen(plus(mo, -7), plus(mo, 7));
+}
+/** Les semaines du plan dont le lundi est entre `von` et `bis` (inclus). wochenLesen3 = ±1 semaine ; Q6 15.6 : la spanne du curseur. */
+async function wochenLesenZwischen(von, bis) {
   const { planungRepository, wochenLesen } = await import("../../../data/repositories/planung.js");
   const { dayDate, isoDay } = await import("../../../lib/dates.js");
-  const mo = montagVon(heute);
-  const von = plus(mo, -7), bis = plus(mo, 7);
   const idx = await planungRepository.listWeeks();
   if (!Array.isArray(idx)) return null;
   const gesucht = new Set(montageZwischen(von, bis).map(tagFuerMontag).filter(Boolean));
@@ -92,12 +96,12 @@ export async function leitstandLesen(heute, { porten = leitstandPorten(), profil
   const sicher = (p) => p.catch(() => null);
   const leitung = profil == null || profil === "chefin" || profil === "master";
   const [weeks, lnState, ist, lv, soll, hist, fr, koord, bef, antr] = await Promise.all([
-    sicher(wochenLesen3(heute)),
+    sicher(q6An() ? (() => { const x = spanne(heute); return wochenLesenZwischen(x.von, x.bis); })() : wochenLesen3(heute)),   // Q6 15.6 : le curseur libre (AUS : ±1 semaine)
     sicher(sGet("state:ln", null)),
     leitung ? sicher(sGet("state:ist", null)) : Promise.resolve(null),
     leitung || profil === "projektmanager" ? sicher((async () => { const { lvCockpitLesen } = await import("../../projekte/lvCockpit.js"); return lvCockpitLesen(); })()) : Promise.resolve(null),
     sicher(sollLesen()),
-    porten.historieLesen(),
+    q6An() ? porten.historieSpanne() : porten.historieLesen(),   // Q6 15.6 : 26 semaines (AUS : 12, la porte d'hier)
     fristenWirkenAn() ? porten.fristenWirksam() : Promise.resolve(null),
     profil === "teamleiter" || profil === "chefin" ? sicher(sGet("state:koordination", null)) : Promise.resolve(null),
     profil === "statistiker" ? sicher(sGet("state:statistik_befunde", null)) : Promise.resolve(null),
@@ -165,3 +169,4 @@ export function useLeitstandDaten(heute, { lesen: eigen = null, profil = null, p
   }, [an, heute, lesen, profil, porten, n]);
   return { daten: d, neu: () => setN((x) => x + 1) };
 }
+import { q6An } from "../q6/schalter.js"; import { spanne, HISTORIE_WOCHEN } from "../q6/zeitraum.js";   // Z1 · Q6 15.6 (13.12) : le curseur libre

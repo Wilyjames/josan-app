@@ -7,7 +7,8 @@ import { dayDate, isoDay } from "../../../lib/dates.js";
 import { bedingungenMessen } from "../stundenKette.js";
 import { katalogProfileFuerRegel } from "../stand.js";
 import { ketteVoll, anteileAusHistorie, sollJeGliederVoll, profilSollAusGesamt } from "../leitstand/kette.js";
-import { ausnahmen, zustandKacheln, zeitraumFenster } from "../leitstand/ausnahmen.js";
+import { ausnahmen, zustandKacheln } from "../leitstand/ausnahmen.js";
+import { fensterFrei } from "../q6/zeitraum.js";   // Q6 15.6 : `w:N` en plus des trois clés d'hier (mêmes fenêtres)
 import { aeltesterFall, alterText } from "../q6/alter.js";
 
 const isoVonWoche = (w) => { const m = w && w.monday ? dayDate(w.monday, 0) : null; return m ? isoDay(m) : ""; };
@@ -15,7 +16,7 @@ const isoVonWoche = (w) => { const m = w && w.monday ? dayDate(w.monday, 0) : nu
 /** Le Leitstand d'une période : null sans plan lu. */
 export function leitstandRechnen(daten, faelle = [], heute, zeitraum = "woche") {
   if (!daten || !Array.isArray(daten.weeks)) return null;
-  const fenster = zeitraumFenster(zeitraum, heute);
+  const fenster = fensterFrei(zeitraum, heute);
   const w = daten.weeks.filter((x) => isoVonWoche(x) === fenster.montag);
   const v = ketteVoll(w, { lnState: daten.lnState, istState: daten.istState, projekte: daten.projekte, bis: fenster.bis, stand: daten.stand, vorschau: fenster.vorschau });
   const bed = bedingungenMessen(faelle, v.einsaetze);
