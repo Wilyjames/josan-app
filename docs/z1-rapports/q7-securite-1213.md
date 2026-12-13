@@ -623,3 +623,11 @@ Méthode : chaque fonction redéfinie est comparée par script à sa **dernière
   - Le miroir des Aufträge (`zwilling_mz_auftraege_spiegeln`, service_role seulement) n'écrit dans la file ni texte libre ni nom : id = md5 tronqué, titre fixe « Auftrag an <Funktion> ».
   - Inverse : ferme les faits miroir (`offen = false`, aucun effacement) et drop les trois fonctions. Banc de t7 avec mes migrations : 6/6 en UTC et en Berlin. **Conforme.**
 - **Arbre fusionné** (toutes les branches, avec 730500 @5913c07b92, 731000, 731200, 736100) : q7c 18/20 en UTC et en Berlin. Deux rouges attendus : les deux tables sans classe (HF3 pour 700000, HF1 pour 736100) et la sorte `plan` (HF3). Ma branche : q7c 20/20 en UTC et en Berlin.
+
+## Q7r — HF1 736100 classée (@789e434a13), N4 203 suite (client)
+
+- **HF1 20261213736100** (@789e434a13) : ajout de la seule ligne `tabellen_klassen` (`zwilling_profilziel_soll` → `system`, décision Z1), bloc conditionnel sur le modèle de 500610, `on conflict do nothing`. 730500 = 5913c07b92 fusionnée (search_path vide). **Conforme.**
+- **N4 203 suite** (@48fb7ee436) : client seul. La seule lecture neuve passe par le dépôt existant (`lehrenRepository.liste`), seulement clé `zwilling:ort_im_rang_1213` allumée. Rien côté sécurité.
+- **Arbre fusionné** (avec 736100 @789e434a13), q7c et t38r16 :
+  - en UTC et en Berlin, plus que les rouges qui attendent HF3 : `zwilling_prognose_woche` sans classe (700000, `betrieb` décidé par Z1) et la sorte `plan` (contrainte en union) ;
+  - `zwilling_profilziel_soll` n'est plus signalée.
