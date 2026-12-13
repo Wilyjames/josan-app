@@ -40,3 +40,6 @@ SYNC 16:57Z — Titulaires posés en prod (zwilling_profil_traeger_setzen, appel
 
 PROD = 8935d1fc92 (20:04Z, bundle index-1RzeTow4.js) — Regler : mise en page sans couleur (Fristen, Getragen von). cmp prod IDENTIQUE f967c8e8, staging IDENTIQUE 988ef557, carte INCHANGÉE 1527, photo paie d5364759 avant=après, err24 0 erreur.
 SYNC 20:05Z Z1 : prod 8935d1fc92, 31 clés pose 1 an ; pose 2 en fusion (portes rouges en cours de correction).
+
+PROD = 2e7314f193 (20:25Z, bundle index-CrxCwb_j.js) — hotfix PORTE-3 0680c280b0 : « Quelle fehlt » sans clé brute, « Std. », tuile sans coupure. cmp prod IDENTIQUE f967c8e8, staging IDENTIQUE 988ef557, carte INCHANGÉE 1527, err24 0.
+SYNC 20:33Z Z1 : prod 2e7314f193 ; R214 simulation en cours ; 187 relevé local en cours ; pose 2 en fusion.
