@@ -86,7 +86,7 @@ describe("① le fichier", () => {
     expect(code).not.toMatch(/\bdelete\s+from\b/i);
     expect(code).not.toMatch(/\b(drop|truncate)\s+(table|function|policy|column)?/i);
     expect([...code.matchAll(/alter table ([\w.]+)/gi)].map((m) => m[1]).every((t) => /^public\.zwilling_/.test(t))).toBe(true);
-    for (const t of ["zwilling_frist", "zwilling_soll", "zwilling_autonomie", "zwilling_autonomie_messung", "zwilling_szenario", "zwilling_regler_verlauf"]) {
+    for (const t of ["zwilling_frist", "zwilling_regler_soll", "zwilling_autonomie", "zwilling_autonomie_messung", "zwilling_szenario", "zwilling_regler_verlauf"]) {
       expect(code).toContain(`alter table public.${t} enable row level security`);
     }
     expect(code).not.toMatch(/\blohn\w*\s*\(|public\.lohn/i);   // aucune table ni fonction de paie lue
@@ -142,11 +142,11 @@ describe("③ Regler", () => {
   it("le Soll de la Leitung prime ; lohn ne le règle pas ; retour au Soll déduit", async () => {
     const H = helfer(W);
     await H.schalter({ [CLE]: "an" });
-    expect(await H.als("lohn", `select public.zwilling_soll_setzen('ablauf_fristgerecht:${MODELL}', 95, null) r`)).toBe("42501");
-    expect(await H.als("chefin", `select public.zwilling_soll_setzen('ablauf_fristgerecht:${MODELL}', 101, null) r`)).toBe("22023");
-    expect(await H.als("chefin", `select public.zwilling_soll_setzen('ablauf_fristgerecht:${MODELL}', 95, 'Banc') r`)).toMatchObject({ wert: 95 });
+    expect(await H.als("lohn", `select public.zwilling_regler_soll_setzen('ablauf_fristgerecht:${MODELL}', 95, null) r`)).toBe("42501");
+    expect(await H.als("chefin", `select public.zwilling_regler_soll_setzen('ablauf_fristgerecht:${MODELL}', 101, null) r`)).toBe("22023");
+    expect(await H.als("chefin", `select public.zwilling_regler_soll_setzen('ablauf_fristgerecht:${MODELL}', 95, 'Banc') r`)).toMatchObject({ wert: 95 });
     expect((await H.als("lohn", `select public.zwilling_regler_ziel('${MODELL}') r`)).soll).toMatchObject({ wert: 95, herkunft: "leitung" });
-    await H.als("master", `select public.zwilling_soll_setzen('ablauf_fristgerecht:${MODELL}', null, null) r`);
+    await H.als("master", `select public.zwilling_regler_soll_setzen('ablauf_fristgerecht:${MODELL}', null, null) r`);
     expect((await H.als("lohn", `select public.zwilling_regler_ziel('${MODELL}') r`)).soll.herkunft).toBe("verlauf");
   });
 });

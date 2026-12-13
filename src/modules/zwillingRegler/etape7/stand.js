@@ -55,8 +55,8 @@ export function reglerPorten(rpc = echtesRpc) {
       return r;
     },
     async sollSetzen({ objektiv, wert, grund = "" }) {
-      const r = await t("zwilling_soll_setzen", { p_objektiv: objektiv, p_wert: wert, p_grund: grund || null });
-      if (!r.fehler) await verlauf("zwilling_soll", objektiv, { wert: r.vorher }, { wert }, grund || null);
+      const r = await t("zwilling_regler_soll_setzen", { p_objektiv: objektiv, p_wert: wert, p_grund: grund || null });
+      if (!r.fehler) await verlauf("zwilling_regler_soll", objektiv, { wert: r.vorher }, { wert }, grund || null);
       return r;
     },
     async autonomieSetzen({ id, stufe, grund = "" }) {
