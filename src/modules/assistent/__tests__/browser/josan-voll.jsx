@@ -6,6 +6,7 @@
 //  ?f=<Frage>   posée à l'ouverture (setter natif + input, puis clic sur « Fragen »)
 //  ?rolle=chefin (défaut) · ?rolle=ma : le Mitarbeiter (drole null, sa personne) · ?rolle=unterkunft …
 //  ?dark=1 · ?an=0 : clé éteinte (l'écran d'hier)
+//  ?voll=1 : + clé josan:voll_handeln_1213 (gestes d'Aufträge, autonomie, scénarios) · ?stufe3=1 : la ligne « Erinnern » réglée au niveau 3
 //  Source volontairement NON lue : kfProjekte (« Welche Projekte laufen gerade? » → « noch nicht gelesen »).
 // ============================================================
 import { createRoot } from "react-dom/client";
@@ -17,11 +18,12 @@ import AssistentFrage from "../../components/AssistentFrage.jsx";
 
 const q = new URLSearchParams(location.search);
 const AN = q.get("an") !== "0";
+const VOLL = q.get("voll") === "1";
 setDemo(true);
 if (q.get("dark") === "1") document.documentElement.dataset.theme = "dark";
 const karte = { "tagesbericht:modul": "an", "zwilling:mein_zwilling_1205": "an", "zwilling:stundenkette_1213": "an",
   "zwilling:ablauf_kontrolle_1213": "an", "zwilling:ein_zustand_1213": "an", "zwilling:katalog_verteilung_1213": "an", "zwilling:regler_1213": "an",
-  ...(AN ? { "josan:wissen_voll_1213": "an" } : {}) };
+  ...(AN ? { "josan:wissen_voll_1213": "an" } : {}), ...(VOLL ? { "josan:voll_handeln_1213": "an", "josan:buero_auftraege_1121": "an", "josan.antrag_arten": "ein", "josan.handeln": "ein" } : {}) };   // voll : les clés des Aufträge allumées en prod le 13.12
 schalterLeserSetzen(() => karte);
 _readFromFuerBank(karte);
 const s = document.createElement("style");
@@ -96,7 +98,8 @@ const WELT = {
       fuehrerscheine: { m1: { nummer: "X1", gueltigBis: "2026-11-01" } },
       fahrzeugAnfragen: [{ id: "a1", maName: "Erika Beispiel", status: "offen", createdAt: "2026-12-10" }], ereignisse: [],
     },
-    r_kraftstoff: { anfragen: [{ id: "k1", name: "Max Muster", status: "eingereicht", createdAt: "2026-12-12" }] },
+    r_kraftstoff: { anfragen: [{ id: "k1", name: "Max Muster", status: "eingereicht", createdAt: "2026-12-12" },
+      ...(VOLL ? [{ id: "k2", maId: "m2", name: "Erika Beispiel", status: "angenommen", createdAt: "2026-12-01", transaktion: { id: "t2", betrag: 40 }, schichtInfo: { datum: "2026-12-02", baustelle: "Bahnhof Muster" } }] : [])] },
     r_unterkuenfte: [{ id: "u1", name: "Haus Muster", plaetze: 4, belegungen: [{ maId: "m1", name: "Max Muster", von: "2026-12-01", bett: "B1" }] },
       { id: "u2", name: "Pension Beispiel", plaetze: 2, belegungen: [{ maId: "m3", name: "Muster Anna", von: "2026-12-10", bett: "1" }, { maId: "m4", name: "Beispiel Ben", von: "2026-12-10", bett: "2" }] }],
     r_fahrgemeinschaften: [{ id: "g1", datum: "2026-12-17", baustelle: "Bahnhof Muster", status: "Bestätigt", fahrer: { name: "Max Muster" },
@@ -123,7 +126,7 @@ const WELT = {
     zwillingKatalog: { zeilen: [], vertreten: [{ profil: "lnb", durch: "chefin" }], gelesenAm: "2026-12-16T09:58:00Z" },
     zwillingMeineAblaeufe: { gelesen: true, schritte: [{ kette_id: "k9", nr: 1, anzahl: 3, name: "Neuer Auftrag", titel: "Material planen", frist: "2026-12-15" }] },
     zwillingRegler: { ziele: [{ modell: "m1", name: "Ersatz-Ablauf", ist: { quote: 70 }, soll: null }], szenarien: [{ id: "s1", titel: "Übung", modus: "entwurf" }], darf_regeln: true },
-    zwillingAutonomie: { zeilen: [{ id: "a1", e: "Ersatz bestätigen", b: "Plan", m: "Einsatzsteuerung", stufe: 2, grenze: 4, verlauf: { ausgefuehrt: 3, korrigiert: 1, fehler: 0 } }] },
+    zwillingAutonomie: { zeilen: [...(q.get("stufe3") === "1" ? [{ id: "8636d4653c", e: "Erinnern / Nachricht senden", stufe: 3, grenze: 4 }] : []), { id: "a1", e: "Ersatz bestätigen", b: "Plan", m: "Einsatzsteuerung", stufe: 2, grenze: 4, verlauf: { ausgefuehrt: 3, korrigiert: 1, fehler: 0 } }] },
     zwillingMeinZwilling: { heute: "2026-12-16", funktionen: [{ name: "Disposition" }], schritte: [], signale: [{ typ: "ln_fehlt", funktion: "Disposition" }],
       auftraege: [{ id: "t1", titel: "Rückruf Kunde", funktion: "Disposition", frist: "2026-12-17" }], vertretung: { ich_vertrete: [], mich_vertreten: [] } },
     zwillingLehren: [{ id: "l1", bereich: "ln", text: "Zugang erst ab 7 Uhr", geltung: { kunde: "Muster AG" } }],
@@ -136,7 +139,8 @@ const rolle = q.get("rolle") || "chefin";
 const KONTEXT = rolle === "ma"
   ? { drole: null, schreibRechte: {}, person: { name: "Muster Anna", maId: "" } }
   : { drole: rolle, schreibRechte: {}, person: { name: "Muster Anna", maId: "" }, kontoId: "k-muster" };
-const tueren = { sende: async () => ({ id: "n1" }), logEreignis: async () => {}, gehZu: (z) => { window.__geoeffnet = z; } };
+const tueren = { sende: async () => ({ id: "n1" }), logEreignis: async () => {}, gehZu: (z) => { window.__geoeffnet = z; },
+  ...(VOLL ? { empfaengerFuer: async (n) => (n ? "ma:m2" : null), ketteStarten: () => ({ ok: true }), veilleSetzen: () => ({ ok: true, wache: "w1" }), unterkunftEntscheiden: () => ({ ok: true }) } : {}) };
 
 createRoot(document.getElementById("root")).render(
   <main className="main">
