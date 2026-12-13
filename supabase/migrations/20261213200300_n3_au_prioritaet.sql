@@ -12,13 +12,8 @@
 -- Banc : src/__tests__/n3-circuits-1213/b-abwesenheit-vertretung-pglite.test.js
 -- =============================================================================
 
-do $n3au$
-begin
-  if to_regprocedure('public._au_fehlt_soll(jsonb, jsonb, timestamptz)') is null then
-    raise exception '20261213200300 : 20261130170000 doit être posée avant' using errcode = 'P0001';
-  end if;
-end
-$n3au$;
+-- Pas de garde qui lève : un monde de banc qui rejoue 20261130170000 APRÈS (src/__tests__/l5/au-fehlt-server-pglite.test.js)
+-- doit pouvoir poser celle-ci avant ; la réécriture d'origine la remplace alors (create or replace).
 
 create or replace function public._au_fehlt_soll(p_antraege jsonb, p_mitarbeiter jsonb, p_jetzt timestamptz default now())
 returns table (o_an text, o_quelle text, o_prio text, o_titel text, o_text text, o_ziel jsonb)

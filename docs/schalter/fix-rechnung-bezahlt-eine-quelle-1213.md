@@ -10,7 +10,7 @@
 - **AUS** : le registre tel quel, aucune requête de plus ; le corps réseau d'hier dans ses effets.
 - **Reste** : le Tracker ne lit pas le seul statut « bez. » du registre sans date (décision E2 : un LN compte au paiement daté).
 - **Paie** : aucun calcul de paie touché (seul le chiffre d'encaissement de la Statistik).
-- **Retour** : `read_from["fix:rechnung_bezahlt_eine_quelle_1213"]` ≠ « an » ; inverse SQL `supabase/rollback/20261213200100_n3_rechnung_eine_quelle_inverse.sql`.
+- **Retour** : `read_from["fix:rechnung_bezahlt_eine_quelle_1213"]` ≠ « an » ; inverse SQL `supabase/rollback/20261213200100_netz_n3_rechnung_eine_quelle_inverse.sql`.
 
 Fichiers : `src/modules/ln/rechnungKreis1213.js`, `src/modules/ln/useRechnregEineQuelle1213.js`, `src/modules/statistik/components/StatistikBereich.jsx` (une ligne).
 Bancs : `src/__tests__/n3-circuits-1213/a-geld-kreislauf.test.js` ⑥, `src/__tests__/n3-circuits-1213/a-rechnung-netz-pglite.test.js`.

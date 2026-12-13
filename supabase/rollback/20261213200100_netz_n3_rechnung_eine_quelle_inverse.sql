@@ -1,5 +1,5 @@
 -- =============================================================================
--- INVERSE de 20261213200100_n3_rechnung_eine_quelle.sql — Z1 lot N3, 13.12.2026. JAMAIS JOUÉ D'OFFICE.
+-- INVERSE de 20261213200100_netz_n3_rechnung_eine_quelle.sql — Z1 lot N3, 13.12.2026. JAMAIS JOUÉ D'OFFICE.
 -- Remet le corps de 20261129900900 à l'octet. Aucune donnée touchée, aucun DELETE.
 -- =============================================================================
 create or replace function public.tagesbericht_netz_ereignisse_rechnung()

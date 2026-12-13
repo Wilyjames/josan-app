@@ -11,7 +11,7 @@
 --  · business:rechnung_ueberfaellig_1213 = an : la borne « échéance ≥ heute − 60 » tombe : le fait reste tant que la
 --    facture n'est ni payée ni stornée.
 -- Mêmes droits (service_role seul), aucune donnée touchée, aucun DELETE, aucune table neuve.
--- INVERSE : supabase/rollback/20261213200100_n3_rechnung_eine_quelle_inverse.sql (le corps de 20261129900900, à l'octet).
+-- INVERSE : supabase/rollback/20261213200100_netz_n3_rechnung_eine_quelle_inverse.sql (le corps de 20261129900900, à l'octet).
 -- Fiches : docs/schalter/fix-rechnung-bezahlt-eine-quelle-1213.md, docs/schalter/business-rechnung-ueberfaellig-1213.md
 -- Banc : src/__tests__/n3-circuits-1213/a-rechnung-netz-pglite.test.js
 -- =============================================================================
