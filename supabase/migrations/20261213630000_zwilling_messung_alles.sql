@@ -63,10 +63,14 @@ revoke all on function public.zwilling_messung_an() from public, anon;
 grant execute on function public.zwilling_messung_an() to authenticated, service_role;
 
 -- ② le droit : le profil principal de l'appelant, clé AN
+-- plpgsql (et non sql) : le corps n'est lu qu'à l'appel — la migration ne dépend à sa pose que d'elle-même (un banc qui
+-- rejoue 121300 après elle monte son monde ; revue t6, 13.12).
 create or replace function public.zwilling_messung_darf(p_profil text)
-returns boolean language sql stable security definer set search_path = '' as $$
-  select auth.uid() is not null and public.zwilling_messung_an()
+returns boolean language plpgsql stable security definer set search_path = '' as $$
+begin
+  return auth.uid() is not null and public.zwilling_messung_an()
      and coalesce(p_profil, '') <> '' and p_profil = any (public.zwilling_verteil_profile(auth.uid()));
+end;
 $$;
 revoke all on function public.zwilling_messung_darf(text) from public, anon, authenticated;
 grant execute on function public.zwilling_messung_darf(text) to service_role;
