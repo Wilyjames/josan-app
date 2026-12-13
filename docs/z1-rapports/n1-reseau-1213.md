@@ -188,5 +188,12 @@ aucune donnée effacée). **Non posées.** `kv_zeilen_lesen` / `app_state_eigen_
 Rouge puis vert : le banc 23514 dans un monde **sans** `20261213600200` → ②③④⑤ rouges (①, la reproduction, passe dans
 les deux) ; le bout-en-bout avec l'ancienne ligne de `doppelTor` → ① rouge (`23514` reçu au lieu de `DOPPELBELEG`).
 
+Résultats (exécutés) :
+
+| lot de bancs | UTC | Europe/Berlin |
+|---|---|---|
+| bancs qui citent `fehlerKlartext`, `kraftstoff/repository` + tout `kraftstoff/__tests__` (419 fichiers) | 4 879 ✓ + 1 échec attendu | 4 879 ✓ + 1 échec attendu |
+| voisins : bancs qui lisent toutes les migrations / rollbacks, bancs Zwilling (`zwilling_regler_lesen`, autonomie), doublons Tankbeleg, droits s2, tous les bancs N1 (38 fichiers) | 332/332 ✓ | 332/332 ✓ |
+
 Écrans : aucun écran ne change de forme (seule la phrase d'un refus) — pas de nouvelle capture.
 Glocke adressée à un rôle (RLS) : laissée au lot t6, non touchée.
