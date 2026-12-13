@@ -8,7 +8,7 @@
 import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../../i18n.js";
 import { kontrolleAn } from "../kontrolle.js";
-import { premiumUeberallAn } from "../../premium/schalter.js"; import VorausblickPremium from "../../premium/VorausblickPremium.jsx"; import VorausblickKraftstoff from "./VorausblickKraftstoff.jsx";   // Z1 D1 (13.12) ; N4 ligne 134 (zwilling:vorausblick_kraftstoff_1213, AUS : null)
+import { premiumUeberallAn } from "../../premium/schalter.js"; import VorausblickPremium from "../../premium/VorausblickPremium.jsx";   // Z1 D1 (13.12)
 import { abdeckung4Wochen, ablaufGegenPlan, NICHT_GEMESSEN, ZU_WENIG_VERLAUF, lvBisEnde, lvMitSchaetzung, ungewoehnlich, planReihe } from "../vorausblick.js";
 import { schalterAn } from "../../../../data/backendFlag.js";
 
@@ -22,7 +22,7 @@ export const NEU_MS = 5 * 60 * 1000;
 const QUELLE_TEXT = Object.freeze({ weeks: "Wochenplan", maDokumente: "Dokumente", qualis: "Nachweise", antraege: "Anträge",
   schulungen: "Schulungen", verf: "Verfügbarkeit", stammdaten: "Stammdaten" });
 
-export const CSS = `
+const CSS = `
 .z6v{display:flex;flex-direction:column;padding:0;overflow:hidden}
 .z6v .z6v-kopf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding:16px 20px;border-bottom:1px solid var(--linie-weich)}
 .z6v .z6v-kopf h3{display:flex;align-items:center;gap:10px;margin:0;font-size:var(--fs-lg);font-weight:650;color:var(--tinte)}
@@ -116,7 +116,7 @@ export default function Vorausblick({ quellen = null, start = null, fabriken = e
     return () => { lebt = false; clearTimeout(t); clearInterval(iv); };
   }, [an, hatQuelle, start, fabriken]);
   if (!an || (!quellen && !start)) return null;
-  if (premiumUeberallAn()) return <><VorausblickPremium d={d} /><VorausblickKraftstoff quellen={quellen} eigeneKarte /></>;   // Z1 D1 : zwilling:premium_ueberall_1213 — AUS : la suite, d'hier
+  if (premiumUeberallAn()) return <VorausblickPremium d={d} />;   // Z1 D1 : zwilling:premium_ueberall_1213 — AUS : la suite, d'hier
 
   const ab = d && d.abdeckung;
   const ap = d && d.ablauf;
@@ -204,7 +204,7 @@ export default function Vorausblick({ quellen = null, start = null, fabriken = e
             </div>
           ) : null}
         </>
-      ) : null}<VorausblickKraftstoff quellen={quellen} />
+      ) : null}
     </section>
   );
 }

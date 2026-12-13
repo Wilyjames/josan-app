@@ -127,13 +127,13 @@ Chaque ligne est sous sa clé, AUS par défaut ; AUS, l'écran et le calcul sont
 
 | ligne | clé | ce qui est fait | reste |
 |---|---|---|---|
-| 134 | `zwilling:vorausblick_kraftstoff_1213` | La Wochenprognose Kraftstoff entre dans le Vorausblick : 4 KW, euros prévus, nombre de Fahrten, Fahrten « ohne Preis », somme des 4 semaines. Une prévision non calculée est « nicht gemessen ». | — |
+| 134 | — | **Retirée** (commit neuf) : doublon de la Wochenprognose Kraftstoff de t3 (`q3_konzept_1213`), que Z1 garde. | — |
 | 135 | `zwilling:material_klassement_1213` | Les Vorschläge du radar Material sont rangés par effet : heures des Schichten planifiées des 14 prochains jours, même tri que le Zwilling. Chaque carte porte la phrase « Betrifft … ». | Le classement commun avec les propositions de personnel du Planungsassistent : ce panneau ne lit pas le Material. |
 | 189 | `zwilling:material_objekt_1213` | Migration additive 20261213730000 : le journal admet « material » comme objet. Le radar et la règle `bestand_niedrig` nomment l'article par une référence hachée. L'inverse n'efface rien. | La part logement attend F5b (ligne 120, « lit payé vide »). |
 | 203 | `zwilling:ort_im_rang_1213` | Dans le brouillon de la semaine, un logement manquant ou du matériel pas prêt au lieu pèse dans le rang, et la raison le dit. | — |
 | 208 | `zwilling:material_warum_1213` | Chaque Vorschlag Material a son « Warum? » vivant : mouvements réels datés, premier événement marqué, rien d'inventé. | Les parts JosanBand et Herkunft ne sont pas de mon module. |
 
-Captures 390, 1440, 1920 et 2560, clair et sombre, relues pour le radar Material (effet et Warum ouvert) et pour la part Kraftstoff du Vorausblick. J'ai corrigé deux défauts vus sur les captures :
+Captures 390, 1440, 1920 et 2560, clair et sombre, relues pour le radar Material (effet et Warum ouvert). J'ai corrigé deux défauts vus sur les captures :
 - la chaîne Warum répétait le motif du radar, déjà écrit sur la carte ;
 - à 390 px, ses deux colonnes étaient serrées.
 
