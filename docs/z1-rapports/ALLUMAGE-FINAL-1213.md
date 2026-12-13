@@ -72,6 +72,7 @@ Décision de Z1 (13.12, 12:36) : la pose qui vient porte la candidate ; les clé
 | 27 y | `zwilling:plan_wirkung_1213` | — | — | **absente** | **non** | N2 (ligne 202 ⑤, 36bcd1d71e + 1bc91be58a, branche z1/n2-ecrans-1213) — ordre de la propriétaire : toutes les clés neuves allumées |
 | 27 z | `zwilling:bilanz_gemessen_1213` | raccord_36_1213 (n'agit que si elle est AN) | — | **absente** | **non** | N2 (ligne 150, abb7fdf47e, branche z1/n2-ecrans-1213) — ordre de la propriétaire : toutes les clés neuves allumées |
 | 27 zb | `zwilling:verlauf_ehrlich_1213` | — | — | **absente** | **non** | V394 (ligne 394 : « Noch zu wenig Verlauf » au lieu de prédire ; branche z1/v394-verlauf-1213) — ordre de la propriétaire : toutes les clés neuves allumées |
+| 27 zc | `zwilling:grenzen_l7_1213` | — | — | **absente** | **non** | L7 (lignes 68, 85, 201 ; 98fad4ec74, branche z1/l7-grenzen-1213 ; 731200 corrigée en place) — ordre de la propriétaire : toutes les clés neuves allumées |
 | 28 a | `zwilling:leitstand_premium_1213` | — | — | **absente** | **non** | fusion (premium du Leitstand) — ordre de la propriétaire : toutes les clés neuves allumées |
 | 28 b | `verwaltung:konten_hotfix_1213` | — | — | **absente** | **non** | fusion (konten hotfix, migration 680000) — ordre de la propriétaire : toutes les clés neuves allumées |
 | 28 c | `bestaetigung:woche_nur_gezeigt_1213` | — | — | **absente** | **non** | fusion (Ganze Woche 9b74cff4ba) — ordre de la propriétaire : toutes les clés neuves allumées |
@@ -115,6 +116,7 @@ Contrôle sur `z1/zwilling-fusion-1213` @de93525e50 (même méthode). Une clé �
 | 27 y | `zwilling:plan_wirkung_1213` | oui (3 fichiers) | oui | — | N2 (ligne 202 ⑤, 36bcd1d71e + 1bc91be58a, branche z1/n2-ecrans-1213) — ordre de la propriétaire : toutes les clés neuves allumées |
 | 27 z | `zwilling:bilanz_gemessen_1213` | oui (4 fichiers) | oui | — | N2 (ligne 150, abb7fdf47e, branche z1/n2-ecrans-1213) — ordre de la propriétaire : toutes les clés neuves allumées |
 | 27 zb | `zwilling:verlauf_ehrlich_1213` | oui (3 fichiers) | oui | — | V394 (ligne 394 : « Noch zu wenig Verlauf » au lieu de prédire ; branche z1/v394-verlauf-1213) — ordre de la propriétaire : toutes les clés neuves allumées |
+| 27 zc | `zwilling:grenzen_l7_1213` | **pas encore fusionnée** | **non** | — | L7 (lignes 68, 85, 201 ; 98fad4ec74, branche z1/l7-grenzen-1213 ; 731200 corrigée en place) — ordre de la propriétaire : toutes les clés neuves allumées |
 | 28 a | `zwilling:leitstand_premium_1213` | oui (11 fichiers) | oui | — | fusion (premium du Leitstand) — ordre de la propriétaire : toutes les clés neuves allumées |
 | 28 b | `verwaltung:konten_hotfix_1213` | oui (4 fichiers) | oui | — | fusion (konten hotfix, migration 680000) — ordre de la propriétaire : toutes les clés neuves allumées |
 | 28 c | `bestaetigung:woche_nur_gezeigt_1213` | oui (3 fichiers) | oui | — | fusion (Ganze Woche 9b74cff4ba) — ordre de la propriétaire : toutes les clés neuves allumées |
@@ -252,7 +254,7 @@ Préparation seulement : rien n'est posé ni allumé par cette session.
    - rang 27 w : `zwilling:lohn_pruefung_1213`
    - rang 27 k : `zwilling:q5_t7_1213`
 3. Clés déjà en pose 1 dont la fusion apporte du code neuf (aucune bascule de plus, l'état allumé change) : `fix:stundenkette_wahrheit_1213` (HF1 : lignes 11-13, 29, 31, 44, 161 ; HF2 « Meine Ziele » 14fc8ab14f), `zwilling:modul_verhalten_1213` (F5b, dont 338), `zwilling:q6_konzept_1213` (HF3, 640100-640800, 730300, 730400), `zwilling:fristen_wirken_1213` (HF1 ligne 12) — vérifier l'état à chaque tête de fusion.
-4. En attente de leur branche (0) : .
+4. En attente de leur branche (1) : `zwilling:grenzen_l7_1213`.
 5. Migrations des branches de lot (numéros fixés par Z1) — chacune marquée « sur la fusion » si elle est déjà dans les 81 ci-dessus, sinon « attendue » :
    - `20261213640700` : HF3 le REND au texte fusionné (aucun changement par rapport à la fusion) ; — **sur la fusion**
    - `20261213640800` : HF3, ligne 159 (simulation d'un événement N3) ; — **sur la fusion**
