@@ -336,8 +336,10 @@ export default function Leitstand({ faelle = [], heute = "", darf = false, drole
   const { daten, neu } = useLeitstandDaten(heute, { lesen, profil: drole });
   if (!an) return null;
   const Ansicht = leitstandPremiumAn() ? LeitstandPremiumAnsicht : LeitstandAnsicht;   // Z1 (13.12) : zwilling:leitstand_premium_1213 — AUS : la vue d'hier
-  return <><Ansicht daten={daten} faelle={faelle} heute={heute} darf={darf && !!(daten && daten.soll && daten.soll.darf_regeln)} neu={neu} onGehZu={onGehZu} /><VorwocheUebungTor daten={daten} faelle={faelle} heute={heute} /></>;   // J2 13.12 (tableau C l. 82) : Übung mit der Vorwoche — zwilling:vorwoche_uebung_1213 (AUS : rien)
+  const darfR = darf && !!(daten && daten.soll && daten.soll.darf_regeln);
+  return <><Ansicht daten={daten} faelle={faelle} heute={heute} darf={darfR} neu={neu} onGehZu={onGehZu} /><VorwocheUebungTor daten={daten} faelle={faelle} heute={heute} /><TempoKarte daten={daten} heute={heute} darf={darfR} neu={neu} /></>;   // J2 13.12 (tableau C l. 82) : Übung mit der Vorwoche — zwilling:vorwoche_uebung_1213 (AUS : rien)   // t7 · Q5 332/336/337 : zwilling:q5_t7_1213 — AUS : null
 }
 import { AusnahmeAlter } from "../q6/Frische.jsx";   // Z1 · Q6 (13.12) : l'âge de chaque exception (zwilling:q6_konzept_1213 ; AUS : rien)
 import { leitstandPremiumAn } from "../leitstandPremium/schalter.js"; import { LeitstandPremiumAnsicht } from "../leitstandPremium/LeitstandPremium.jsx";   // Z1 · Leitstand ultra premium (13.12)
 import { q1Rechnen } from "../q1Konzept/rechnen.js"; import { BilanzSchluss } from "../q1Konzept/BilanzSchluss.jsx";   // Q1 (zwilling:q1_konzept_1213)
+import TempoKarte from "../q5t7/TempoKarte.jsx";   // t7 · Q5 (13.12) : Monat · Soll-Kaskade · Monatsschleife (zwilling:q5_t7_1213 ; AUS : rien)

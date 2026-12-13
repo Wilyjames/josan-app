@@ -7,14 +7,16 @@
 //  aucun bouton natif, aucun texte collé au bord d'une carte, focus visible, aucun débordement horizontal, 0 sortie ;
 //  sous EIN le bloc « erloes-mehrfach » est là (écrans a, b), sous AUS il n'est pas là. DONNÉES INVENTÉES. Aucune donnée réelle.
 // ============================================================
-import { describe, it, expect, beforeAll } from "vitest";
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
 
 const TMP = process.env.BANK_TMP || os.tmpdir();
-const DIST = path.join(TMP, "rech-v5-dist");
+// 13.12 (Z1 t7) : un build PAR fichier — les deux bancs register-v5 tournent en parallèle et se vidaient le dossier commun
+// (« marqueur __MA_VORRAT__ absent de sw.js ») ; retiré après le fichier.
+const DIST = fs.mkdtempSync(path.join(TMP, "rech-v5-dist-"));
 const BILDER = path.join(TMP, "rech-v5-bilder");
 const SKRIPT = path.join("src", "modules", "ln", "__tests__", "hotfix-1113-register-v5", "rendu-v5.mjs");
 const SCHL = "rechnung.register_v5=an";
@@ -36,6 +38,7 @@ beforeAll(() => {
   }
   try { fs.writeFileSync(path.join(TMP, "rech-v5-ergebnis.json"), JSON.stringify(R, null, 1)); } catch { /* rapport seul */ }
 }, 7200000);
+afterAll(() => { fs.rmSync(DIST, { recursive: true, force: true }); });
 
 const finde = (r, nr) => (r.schirme || []).find((s) => s.nr === nr) || { nr, fehler: "absent du rapport" };
 const maengel = (x) => ({ kahl: (x.mass && x.mass.kahl) || [], kleber: (x.mass && x.mass.kleber) || [], fokus: x.fokus || [],

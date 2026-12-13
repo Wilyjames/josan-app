@@ -68,6 +68,6 @@ export async function weltStarten() {
     const el = sichtbar.find((e) => (e.innerText || "").trim() === t) || sichtbar.find((e) => (e.innerText || "").trim().split("\n")[0].trim() === t);
     if (el) el.click(); return !!el; }, { t, sel });
 
-  const stoppen = async () => { await browser.close().catch(() => {}); server.close(); await db.close().catch(() => {}); };
+  const stoppen = async () => { await browser.close().catch(() => {}); server.close(); await db.close().catch(() => {}); fs.rmSync(dist, { recursive: true, force: true }); };
   return { db, app, anmelden, klick, fremd, stoppen };
 }
