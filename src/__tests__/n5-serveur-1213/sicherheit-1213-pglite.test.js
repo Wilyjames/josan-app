@@ -6,9 +6,8 @@
 //    ③ le reste d'audit de staging (audit_gs_glocke_gelesen) passe sous RLS, sans grant ; inverse ;
 //    ④ audit-rls redit sur la base du jour : aucune table de public sans RLS ; aucune SECURITY DEFINER sans
 //      search_path ; les fonctions N5 fermées à anon (et à authenticated sauf la restauration gardée) ;
-//    ⑤ Werksreset : 42804 reproduit (geaendert_von uuid ← texte) — la transaction entière échoue, RIEN n'est
-//      vidé (échec sûr). NON corrigé ici : la fonction efface des données en prod et touche urlaub_konto
-//      (congés, paie) : décision de la propriétaire (rapport N5).
+//    ⑤ Werksreset : toutes les tables classées (20261213500600) ; le 42804 et sa correction (20261213500700,
+//      ordre de Z1) sont prouvés dans werksreset-pglite.test.js.
 //  DONNÉES INVENTÉES.
 // ============================================================
 import fs from "node:fs";
@@ -85,12 +84,11 @@ describe("④ audit-rls, redit", () => {
   });
 });
 
-describe("⑤ Werksreset", () => {
-  it("42804 reproduit ; la transaction entière échoue : rien n'est vidé", async () => {
-    await q("insert into public.erinnerungen (typ, ref_tabelle, ref_id, naechste_am, stufe, eskalation_rolle) values ('dokument_ablauf', 'banc_n5', gen_random_uuid(), now(), 1, 'teamleiter')");
-    const vor = Number((await eins("select count(*) n from public.erinnerungen")).n);
-    const r = await W.als(BUERO, async () => q("select public.werksreset_tabellen('Banc N5', 'Banc N5 : reproduction', false)"));
-    expect(r.code, r.fehler).toBe("42804");
-    expect(Number((await eins("select count(*) n from public.erinnerungen")).n)).toBe(vor);
+describe("⑤ Werksreset (42804 → corrigé par 20261213500700)", () => {
+  it("la garde des classes passe (toutes les tables classées) ; la correction et sa preuve : werksreset-pglite.test.js", async () => {
+    const ohne = await q(`select c.relname from pg_class c where c.relnamespace = 'public'::regnamespace and c.relkind in ('r', 'p') and not c.relispartition
+      and not exists (select 1 from public.tabellen_klassen k where k.tabelle = c.relname)`);
+    expect(ohne).toEqual([]);
   });
 });
+
