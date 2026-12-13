@@ -292,3 +292,13 @@ Banc : `src/__tests__/q7-securite-1213/q7c-branches-1213-pglite.test.js` (11 tes
 ## Bancs Q7c sur ma branche
 
 82 fichiers (voisins Q7b/Q7b-2, q7c, vertretung, scanners de migrations, zwilling 1213) : 82/82 fichiers et 815/815 tests verts en UTC **et** en Europe/Berlin.
+
+## Q7c (suite) — HF5 3760446152 et N1 dd31fbe137
+
+- **HF5 @3760446152** : la migration 20261213680000 est identique à celle de 3242832968. Le verdict ci-dessus vaut toujours : appelant vérifié, et search_path corrigé par 690000.
+- **N1 @dd31fbe137**, 20261213620100 `n1_eine_hand_regler_einmal` :
+  - `zwilling_regler_tx()` et `zwilling_eine_hand_netz(text)` : SECURITY DEFINER, search_path vide, exécutables par service_role seulement (retirées à public, anon et authenticated) ; aucun appelant client, donc aucune garde utilisateur à avoir. Rien sur la paie ni la santé.
+  - Inverse : rend le corps de 120000, n'efface rien.
+  - **Aucune correction nécessaire.**
+- Banc q7c sur un arbre = ma branche + MESURE + HF5 @3760446152 + N1 @dd31fbe137 : 11/11 en UTC et en Berlin.
+- Banc de N1 avec mes migrations (650000, 650100, 650200, 690000) : `n1-eine-hand-einmal-pglite` vert. Son `vertretung-pglite` est rouge seulement parce que la liste de N1 ne nomme pas mes migrations copiées à côté ; la fusion réunira les deux listes.
