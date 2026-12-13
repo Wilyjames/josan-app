@@ -689,3 +689,10 @@ Réécritures **voulues** (relues, en exception) :
   - q6-simulator ① : listes exactes, ordre d'hier gardé, aucune sorte Q6.
   - q6-weitere : suit l'arbitrage.
   - Aucun fichier `supabase/` touché.
+
+## Q7v — N1 20261213696400 `n1_alle_sinne_einmal` (@b369d13b2b) ; bancs N1 ; HF3 b148930b13
+
+- **696400** : `zwilling_alle_sinne_an()` garde sa signature, ses droits (service_role seul) et son search_path vide. La lecture de la clé `zwilling:alle_sinne_1213` est mise en cache pour l'instruction (variable locale à la transaction ; tampon = instant de l'instruction plus les compteurs d'écriture de `app_config`). C'est une **clé de fonction, pas une garde de droits** : le cache ne relâche aucun contrôle de l'appelant. La variable n'est pas forgeable par un client (`set_config` n'est pas une RPC exposée), et une bascule de la clé dans la transaction change le tampon. Inverse : corps de 120000. **Conforme.**
+- **Bancs N1** (39a4b0e48a, 5d40573b20, b369d13b2b) : ajouts aux listes de migrations, justifiés par l'ordre des redéfinitions. Le seul changement d'assertion : dans netz-motor (②), l'égalité du monde SANS à l'octet est gardée pour **toutes** les fonctions sauf `netz_verteilung_an()`, épinglée à part au corps exact de 200500 ; ne peuvent rester que des fonctions créées par les migrations écartées, et cela aussi est vérifié. Étroit et motivé : pas d'affaiblissement.
+- **HF3 b148930b13** (un seul simulateur) : aucun fichier `supabase/`. Le test « ce qui part au serveur : aucun nom » est gardé (sur « plan ») ; les trois sortes de Q6 n'envoient plus rien au serveur F2B (plus strict).
+- **Arbre fusionné** avec 696400 : q7c, q7t et t38r16 **25/25 en UTC et en Berlin**.
