@@ -147,3 +147,210 @@ export const KETTEN_ZEILEN_OHNE_SCHRITT = Object.freeze([
 export function signalAnker(typ) {
   return REGEL_ANKER[String(typ || "")] || null;
 }
+
+// ============================================================
+//  Z1 · CORRECTIF APRÈS L'AUDIT (13.12.2026, ch. 10 « Qui reçoit quoi ») — LES CLOCHES ET LES ÉVÉNEMENTS RATTACHÉS.
+//  Clé zwilling:katalog_ueberall_1213 (fiche docs/schalter/zwilling-katalog-ueberall-1213.md). La migration
+//  20261213110000 recopie ces tables dans zwilling_anker (art « glocke » et « ereignis ») par
+//  scripts/zwilling/katalog-ueberall-sql.mjs ; le banc compare les deux.
+//  Règle de choix : la ligne du module « notifications » dont le déclencheur nomme le type (« Meldung typ „…“ ») ;
+//  chaque type n'en a qu'une. Aucune ligne du catalogue n'est changée, aucun choix eig.
+// ============================================================
+
+/** Les 132 types de cloche (Glocke) nommés par le catalogue → leur ligne. */
+export const GLOCKE_ANKER = Object.freeze({
+  schicht_zuweisung: "38de7e7293",
+  schicht_aenderung: "bc9823b18c",
+  schicht_bestaetigung: "aa4003cf24",
+  baustelle_storniert: "9dbe24d7c3",
+  ma_notfall: "c69d08f18e",
+  ma_problem: "9daa4470ca",
+  ma_absage: "b7217b8fa2",
+  zuweisung_status: "54975b12ae",
+  schicht_problem: "75642fe64f",
+  abwesenheit_konflikt: "34b3179b49",
+  antrag_neu: "898a1efe13",
+  antrag_rueckfrage: "2d47a2ca95",
+  tausch_anfrage: "ec14a51619",
+  tausch_entscheiden: "e233846f56",
+  tausch_umsetzen: "1c2b7bf9ee",
+  einsatz_freigabe_neu_offen: "d08a2b3951",
+  au_eingegangen: "9b92d3eb62",
+  au_fehlt: "4750d435aa",
+  arbeitsunfall: "5d9da7680f",
+  dokument_ablauf: "c338194794",
+  dokument_ungueltig: "726b77cf92",
+  dokument_unklar: "726b77cf92",
+  unterlage_angefordert: "efd40e428f",
+  nachweis_eingereicht: "79d494a15d",
+  fahrgemeinschaft_adresse_pruefen: "a12158f79f",
+  ln_angefordert: "98c01b8848",
+  ln_abgelehnt: "a20c807223",
+  ln_in_korrektur: "c75c440733",
+  ln_unterschrift_angefordert: "da728573da",
+  ln_eskalation: "73e4e766a6",
+  ln_abgelehnt_eskalation: "c3ae3c6551",
+  ln_abrechenbar: "b7d4313311",
+  ln_klaerung: "3c93cb4dab",
+  ln_aktualisieren: "55c2a6f52c",
+  ln_sakra_geaendert: "9543fa9929",
+  ln_unterwegs_reexamen: "88c6b88266",
+  dokument_unterschrieben: "feb880dfda",
+  ln_phase: "d4eaf4ebf4",
+  nachtrag_abrechenbar: "a833080193",
+  kraftstoff_anfrage: "07448118fc",
+  tankbeleg_eingereicht: "7fee3b0a73",
+  tankbeleg_ergaenzt: "b89e3af32e",
+  tankbeleg_doppelt: "e02fe9c4e6",
+  tankbeleg_verloren_gemeldet: "0268471aeb",
+  tankbeleg_mahnung: "d7b2ddb11b",
+  tankbeleg_fehlt: "222112907f",
+  tankbeleg_abgelehnt: "6b13c026a0",
+  tankbeleg_doppelt_freigegeben: "db0a1f9d1b",
+  kraftstoff_nachricht: "456a805448",
+  kraftstoff_rueckzahlung: "f75e2af196",
+  kraftstoff_lohnabzug: "4446ee4961",
+  kraftstoff_lohnabzug_verschoben: "3676a82be6",
+  kraftstoff_freigabe: "2941e64148",
+  kraftstoff_ueber_schaetzung: "f7c8db48aa",
+  fahrgemeinschaft_kraftstoff_konflikt: "e291e8918a",
+  fuhrpark_lohnabzug: "d71cf5ce5b",
+  austritt_lohn_schluss: "5d79a3835e",
+  lohn_klaerung: "734f89fed0",
+  zeit_meldung_folge: "ec0da0caf9",
+  ist_abweichung: "e965463fe4",
+  zeitbefund_abgerechnet: "921d6d7f19",
+  material_nicht_erhalten: "c24076217a",
+  material_bestand_niedrig: "7ecaf92df4",
+  material_rueckgabe_faellig: "af8e64731c",
+  material_rueckgabe_pruefung: "4a69417cf1",
+  material_uebergabe_fehlgeschlagen: "d8805a4a28",
+  material_verlust_ma: "d363884dc5",
+  material_baustelle_entfallen: "3790d4d262",
+  material_verbrauch_abweichend: "a1f987fff1",
+  fz_anfrage: "afc8fb2230",
+  fz_bedarf: "76bd9e971d",
+  fz_tuev: "1003c24b2b",
+  fahrzeug_tuev: "bdf7739317",
+  fz_fuehrerschein: "55a51f0eb8",
+  fz_panne: "d869bcef1a",
+  fahrgemeinschaft_fahrzeug_problem: "7bcb27413c",
+  fahrgemeinschaft_abgelehnt: "c202a7be45",
+  fahrgemeinschaft_storno: "3e7639e23b",
+  fahrgemeinschaft_fahrer_fehlt: "2e21cdd684",
+  unterkunft_suche_offen: "6b7f76a43f",
+  unterkunft_bedarf_offen: "d5989cc214",
+  unterkunft_nachfass: "66f0844dd6",
+  unterkunft_leerstand_warnung: "cb7b1faa7a",
+  unterkunft_abgewaehlt: "f8fad9ea47",
+  unterkunft_zahlung_klaerung: "9dc3d8ed8a",
+  unterkunft_problem: "4ba01eb4d5",
+  unterkunft_bett_doppelt: "5d8e266d77",
+  unterkunft_haus_doppelt: "0b09a36cf9",
+  unterkunft_kapazitaet_unzureichend: "228ed8f3e0",
+  unterkunft_belegung_ohne_konto: "9f88923cd5",
+  unterkunft_austritt_monat_zu: "7ef883c4b8",
+  unterkunft_entscheidung: "9a259f631e",
+  nichtkonformitaet_qm_neu: "f43ec94fd5",
+  nichtkonformitaet: "11e8bb6419",
+  stellungnahme_offen: "b39a15d613",
+  notenvorschlag_offen: "a514d09363",
+  bautagebuch_behinderung: "f8aceeae02",
+  postfach_eingang: "c46288b909",
+  verfuegbarkeit_anfrage: "4ac1b6d927",
+  verfuegbarkeit_beantwortet: "7ae02e83fd",
+  machbarkeit_angenommen: "25097289cd",
+  umbenennen_plan_offen: "0b85cfb970",
+  mehrleistung_gemeldet: "d019e780f9",
+  nachtrag_eingereicht: "853c43d63c",
+  lv_alarm: "0f9497ef8b",
+  projektierung_erinnerung: "c9b1068d9e",
+  statistik_befund: "3483b5a81b",
+  statistik_entscheidung: "557ad598f7",
+  aufgabe_zugewiesen: "c571a252fa",
+  aufgabe_erinnerung: "ab93a9bdf2",
+  aufgabe_eskaliert: "bfb2dbdba5",
+  aufgabe_rueckmeldung: "a5f60b97d8",
+  aufgabe_unzureichend: "d09db4d236",
+  aufgabe_wiedergeoeffnet: "4ce26925cc",
+  aufgabe_organisation: "907461da2a",
+  ziel_zugewiesen: "c284c755be",
+  ziel_unzureichend: "063ad08ecf",
+  ziel_rueckmeldung: "70e2805ab2",
+  bericht_gemeldet: "fb6b175500",
+  kette_freigabe_noetig: "9ebd93679d",
+  assistent_relais: "ec82be6ee6",
+  dossier_weitergegeben: "0bf53b102c",
+  assistent_wache_eingetreten: "ecdd678482",
+  entscheidung_geoeffnet: "4de95e578c",
+  entscheidung_abgelehnt: "936e352d65",
+  entscheidung_vertagt: "028266c9df",
+  entscheidung_geschlossen: "bf9451174f",
+  entscheidung_aufschub_zurueckgenommen: "cf522b26fa",
+  verlauf_richtiggestellt: "557473a200",
+  anschlag_erinnerung: "d9de1bd7e2",
+  tagesbericht_weitergabe: "73d0e1a3bf",
+  tagesbericht_braucht_gf: "a96b7a191d",
+});
+
+/** Rattachements NON SÛRS (sicher: false) : nommés et visibles, mais ils ne déplacent aucun destinataire. */
+export const GLOCKE_ANKER_UNSICHER = Object.freeze({
+  // Le message de chantier ou d'Abteilung écrit au bureau : la ligne la plus proche (« Nachricht eines Mitarbeiters:
+  // Antworten / Archivieren », Cockpit entier) décrit qui PEUT répondre, pas qui doit sonner. Les destinataires restent
+  // ceux que la propriétaire a fixés le 12.09 (fil de chantier : profils du plan + Teamleitung ; fil d'Abteilung : cette
+  // Abteilung seule, jamais une question de paie chez tout le bureau). À trancher par la propriétaire.
+  chat_nachricht: r("ca24cb7af2", false, [], "ligne d'action (qui répond), pas de réception ; destinataires de la propriétaire (12.09)"),
+});
+
+/** Paie, absence, santé : ces cloches ne quittent JAMAIS le chemin d'hier (même règle que ZWILLING_GESCHUETZT). */
+export const GLOCKE_GESCHUETZT = Object.freeze([
+  "abwesenheit_konflikt", "antrag_neu", "antrag_rueckfrage", "au_eingegangen", "au_fehlt", "arbeitsunfall",
+  "kraftstoff_rueckzahlung", "kraftstoff_lohnabzug", "kraftstoff_lohnabzug_verschoben", "kraftstoff_freigabe", "fuhrpark_lohnabzug",
+  "austritt_lohn_schluss", "lohn_klaerung", "zeit_meldung_folge", "ist_abweichung", "zeitbefund_abgerechnet",
+  "unterkunft_zahlung_klaerung", "unterkunft_austritt_monat_zu",
+]);
+
+/** Le destinataire est celui que l'ACTE nomme (titulaire d'une tâche, auteur, profil d'une règle, réponse à une
+ *  question…) : la ligne dit à quel profil cela va d'ordinaire, pas à qui CE message va. Chemin d'hier. */
+export const GLOCKE_ZIEL_VOM_AKT = Object.freeze([
+  "aufgabe_zugewiesen", "aufgabe_erinnerung", "aufgabe_eskaliert", "aufgabe_rueckmeldung", "aufgabe_unzureichend",
+  "aufgabe_wiedergeoeffnet", "aufgabe_organisation", "ziel_zugewiesen", "ziel_unzureichend", "ziel_rueckmeldung",
+  "entscheidung_geoeffnet", "entscheidung_abgelehnt", "entscheidung_vertagt", "entscheidung_geschlossen",
+  "entscheidung_aufschub_zurueckgenommen", "assistent_relais", "assistent_wache_eingetreten", "dossier_weitergegeben",
+  "verlauf_richtiggestellt", "tagesbericht_weitergabe", "tagesbericht_braucht_gf", "bericht_gemeldet", "kette_freigabe_noetig",
+  "ln_klaerung", "ln_sakra_geaendert", "ln_unterwegs_reexamen", "dokument_unterschrieben", "kraftstoff_ueber_schaetzung",
+  "projektierung_erinnerung", "statistik_befund", "statistik_entscheidung",
+]);
+
+/** Les événements de la file unique (zwilling_ereignis_melden, étape 2) → leur ligne. « planaenderung » n'a pas de
+ *  ligne propre au catalogue : il garde ses profils d'hier. */
+export const EREIGNIS_ANKER = Object.freeze({
+  neuer_auftrag: "570320b9c1",
+  baustellenende: "2e2d73e535",
+  aufnahme: "b04164a44b",
+  nachweis_ablauf: "8665c2bfd6",
+  ln_abgelehnt: "7ed277c4b4",
+  krankmeldung: "4011837408",
+  arbeitsunfall: "13e89d0f61",
+});
+/** Absence et santé : rattachés (visibles), destinataires d'hier. */
+export const EREIGNIS_GESCHUETZT = Object.freeze(["krankmeldung", "arbeitsunfall"]);
+
+/** La ligne d'un type de cloche qui DÉPLACE ses destinataires sous la clé, ou null (chemin d'hier). */
+export function glockeZeile(typ) {
+  const t = String(typ || "");
+  if (GLOCKE_GESCHUETZT.includes(t) || GLOCKE_ZIEL_VOM_AKT.includes(t)) return null;
+  return Object.prototype.hasOwnProperty.call(GLOCKE_ANKER, t) ? GLOCKE_ANKER[t] : null;
+}
+
+/** Les rattachements du correctif, à plat (forme de zwilling_anker) : ce que la migration 20261213110000 recopie. */
+export function ueberallAnker() {
+  return [
+    ...Object.entries(GLOCKE_ANKER).map(([element, id]) => ({ art: "glocke", element, id, sicher: true,
+      notiz: GLOCKE_GESCHUETZT.includes(element) ? "paie, absence ou santé : chemin d'hier"
+        : GLOCKE_ZIEL_VOM_AKT.includes(element) ? "destinataire nommé par l'acte : chemin d'hier" : "" })),
+    ...Object.entries(GLOCKE_ANKER_UNSICHER).map(([element, a]) => ({ art: "glocke", element, id: a.id, sicher: false, notiz: a.notiz })),
+    ...Object.entries(EREIGNIS_ANKER).map(([element, id]) => ({ art: "ereignis", element, id, sicher: true,
+      notiz: EREIGNIS_GESCHUETZT.includes(element) ? "absence ou santé : profils d'hier" : "" })),
+  ];
+}
