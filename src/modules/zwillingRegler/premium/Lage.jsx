@@ -20,7 +20,8 @@ const t = (s) => (typeof s === "string" ? tt(s) : s);
 export function ZwStatus({ ton = "grau", text }) {
   const k = FORM[ton] ? ton : "grau";
   return (
-    <span className="zvh-pille" data-ton={k === "grau" ? undefined : k} data-status={k} role="status">
+    <span className="zvh-pille" data-ton={k === "grau" ? undefined : k} data-status={k} role="status"
+      style={k === "grau" ? { background: "var(--grund)", color: "var(--tx-muted)" } : undefined}>
       <span aria-hidden="true">{FORM[k]}</span>&nbsp;{t(text)}
     </span>
   );
@@ -77,14 +78,15 @@ export function ZwLage({ anker, ueber, titel, satz, status = null, zahlen = [], 
 }
 
 /** Le repli : `n` éléments sans activité, cachés derrière un bouton ; ouverts, ils s'affichent tels quels. */
-export function ZwRuhig({ n, einheit = ["Bereich", "Bereiche"], text = "ohne Aktivität", anker, children }) {
-  const [offen, setOffen] = useState(false);
+/** `label` remplace « n <einheit> <text> » ; `start` : ouvert au premier rendu. */
+export function ZwRuhig({ n, einheit = ["Bereich", "Bereiche"], text = "ohne Aktivität", label = null, start = false, anker, children }) {
+  const [offen, setOffen] = useState(!!start);
   if (!n) return null;
   const wort = n === 1 ? einheit[0] : einheit[1];
   return (
     <>
       <button type="button" className="zvh-k zvh-mehr" data-anker={anker || undefined} data-zw-ruhig={offen ? "offen" : "zu"} aria-expanded={offen} onClick={() => setOffen((o) => !o)}>
-        {offen ? tt("Einklappen") : `${n} ${tt(wort)} ${tt(text)} · ${tt("anzeigen")}`}
+        {offen ? tt("Einklappen") : label ? `${tt(label)} · ${tt("anzeigen")}` : `${n} ${tt(wort)} ${tt(text)} · ${tt("anzeigen")}`}
       </button>
       {offen ? children : null}
     </>
