@@ -45,3 +45,22 @@ export default function VertragListe({ g, mehr = 0 }) {
     </div>
   );
 }
+
+/** Ligne 161 : le maillon 5 — les heures encore à prouver, rattachées aux faits LN-Prüfscore et Postfach-Radar de la file. */
+export function LnFaktenListe({ g }) {
+  const f = g && g.nr === 5 ? g.lnFakten : null;
+  if (!f || !(f.gesamt > 0)) return null;
+  return (
+    <div className="kvl" data-anker="zwilling.stundenkette.lnfakten">
+      <style>{CSS}</style>
+      <h4>{tt("Noch nicht nachgewiesen — aus der LN-Prüfung")}</h4>
+      <ul className="kvl-posten" style={{ paddingLeft: 0 }}>
+        {f.arten.map((a) => (
+          <li key={a.key} data-lnfakt={a.key}><span title={tt(a.label)}>{tt(a.label)}</span><b>{h(a.stunden)}{a.faelle ? ` · ${a.faelle} ${tt(a.faelle === 1 ? "Fall" : "Fälle")}` : ""}</b></li>
+        ))}
+        <li data-lnfakt="ohne"><span>{tt("Ohne Meldung der Assistenten")}</span><b>{h(f.ohneFakt)}</b></li>
+      </ul>
+      <p className="kvl-hinweis">{tt("Zuständig: LN-Management. Die Meldungen erklären die offenen Stunden — sie ändern weder Ist noch Verlust.")}</p>
+    </div>
+  );
+}

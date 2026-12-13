@@ -25,7 +25,7 @@ import { dayDate, isoDay, isoWeek, berlinTagPlus } from "../../../lib/dates.js";
 import { istKeinName } from "../../../lib/dispo/wocheErsetzenPlan.js";
 import { dwKey, dsKey } from "../../durchfuehrung/logic.js";
 import { praesenzBrancheVon } from "../../zeitbefund/adapter.js";
-import { vertragFenster } from "./vertrag.js";   // ligne 26 : le Soll du contrat au maillon 1
+import { vertragFenster } from "./vertrag.js"; import { lnFaktenMessen } from "./lnFakten.js";   // ligne 161   // ligne 26 : le Soll du contrat au maillon 1
 import { GLIEDER, BEDINGUNGEN, wochenMessen, ketteSumme, bedingungenMessen, bedingungsEinsaetze, faktTrifft, bedingungInStunden } from "../stundenKette.js";
 
 export const WAHRHEIT_SCHALTER = "fix:stundenkette_wahrheit_1213";
@@ -322,5 +322,12 @@ export function ketteBerechnen(daten, faelle, heute) {
     abschluss: istObjekt(daten.abschluss) ? daten.abschluss : null, mitFreigabe: true });   // ligne 31 : le maillon 6 lu, comme le Leitstand
   const zuk = z && Array.isArray(daten.zukunft) ? zukunftSchichten(daten.zukunft, z.zukunft) : null;
   const vertrag = z && Array.isArray(daten.projekte) ? vertragFenster(daten.weeks, daten.projekte, { von: z.von, bis: z.bis }) : null;   // ligne 26
-  return { wahr: true, kette: ketteWahrRechnen(mess, vertrag), bed: bedingungenWahr(Array.isArray(faelle) ? faelle : null, zuk), zeitraum: z };
+  const kette = ketteWahrRechnen(mess, vertrag);
+  if (z && Array.isArray(daten.fakten)) {   // ligne 161 : les faits LN-Prüfscore / Postfach-Radar au maillon 5, en heures
+    const q = { durch: istObjekt(daten.durch) ? daten.durch : null, ist: istObjekt(daten.ist) ? daten.ist : null,
+      anwesen: istObjekt(daten.anwesen) ? daten.anwesen : null, ln: istObjekt(daten.lnState) ? daten.lnState : null };
+    const lnF = lnFaktenMessen(daten.weeks, (e, week) => schichtWeg(e, week.tag, q), daten.fakten, { von: z.von, bis: heute || null });
+    if (lnF) kette.glieder[4] = { ...kette.glieder[4], lnFakten: lnF };
+  }
+  return { wahr: true, kette, bed: bedingungenWahr(Array.isArray(faelle) ? faelle : null, zuk), zeitraum: z };
 }
