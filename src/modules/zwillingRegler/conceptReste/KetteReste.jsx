@@ -43,13 +43,13 @@ const CSS = `
 .zkr-pfad b{color:var(--tbd-ink);font-weight:650;overflow-wrap:anywhere}
 .zkr-liste{display:flex;flex-direction:column;margin:0;padding:0;list-style:none;min-width:0}
 .zkr-liste>li{border-top:1px solid var(--tbd-line-weich)}.zkr-liste>li:first-child{border-top:0}
-.zkr-k{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--tbd-s3);width:100%;min-height:42px;padding:var(--tbd-s2) var(--tbd-s1);box-sizing:border-box;border:0;background:transparent;color:var(--tbd-ink);font:inherit;font-size:var(--tbd-t-sm);text-align:left;cursor:pointer;border-radius:var(--tbd-r)}
+.zkr .zkr-k{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--tbd-s3);width:100%;min-height:42px;padding:var(--tbd-s2) var(--tbd-s1);box-sizing:border-box;border:0;background:transparent;color:var(--tbd-ink);font:inherit;font-size:var(--tbd-t-sm);text-align:left;cursor:pointer;border-radius:var(--tbd-r)}
 .zkr-k:hover:not(:disabled){background:color-mix(in oklab,var(--tbd-gold) 8%,transparent)}
 .zkr-k:disabled{cursor:default;color:var(--tbd-body)}
 .zkr-k[aria-pressed=true]{background:var(--tbd-gold-blass)}
 .zkr-k:focus-visible{outline:2px solid var(--tbd-ring);outline-offset:-2px}
 .zkr-k>span{min-width:0;overflow-wrap:anywhere;line-height:1.4}
-.zkr-k small{display:block;font-size:11px;color:var(--tbd-muted)}
+.zkr-k small{display:block;font-size:var(--fs-xs);color:var(--tbd-muted)}
 .zkr-k b{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--tbd-gefahr)}
 .zkr-k b[data-null]{color:var(--tbd-muted)}
 .zkr-profil{display:flex;flex-direction:column;gap:2px;padding:var(--tbd-s2) 0}
@@ -59,8 +59,12 @@ const CSS = `
 .zkr-tz li{display:flex;flex-direction:column;gap:4px;padding:var(--tbd-s3);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r);background:var(--tbd-card);min-width:0}
 .zkr-tz li>span{font-size:var(--tbd-t-xs);color:var(--tbd-muted);overflow-wrap:anywhere}
 .zkr-tz strong{font-size:var(--tbd-t-lg);font-weight:700;font-variant-numeric:tabular-nums;color:var(--tbd-ink)}
+.zkr-tz .zkr-marke{white-space:normal;align-self:flex-start;min-height:0;padding:3px 9px;line-height:1.35;max-width:100%;box-sizing:border-box}
 .zkr-tz strong[data-leer]{font-size:var(--tbd-t-sm);font-weight:600;color:var(--tbd-muted)}
-@media(pointer:coarse){.zkr-k{min-height:48px}}
+.zkr .zkr-zurueck{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 var(--tbd-s4);box-sizing:border-box;border:1px solid var(--tbd-line);border-radius:999px;background:var(--tbd-card);color:var(--tbd-ink);font:inherit;font-size:var(--tbd-t-sm);font-weight:600;cursor:pointer;white-space:nowrap}
+.zkr-zurueck:hover{border-color:var(--tbd-gold);background:var(--tbd-gold-blass)}
+.zkr-zurueck:focus-visible{outline:2px solid var(--tbd-ring);outline-offset:2px}
+@media(pointer:coarse){.zkr-k,.zkr-zurueck{min-height:48px}}
 `;
 
 /**
@@ -98,7 +102,7 @@ export default function KetteReste({ daten, faelle = [], heute = "", jetzt = new
         {trend.prognose != null ? <span className="zkr-marke" data-anker="zwilling.kette.prognose">{tt("Prognose nächste Woche")}: {pz(trend.prognose)} {tt("Lücke")} · {tt("geschätzt")}</span> : null}
         {f.stufe === "veraltet" ? <span className="zkr-marke" data-ton="warn" data-anker="zwilling.kette.veraltet">{tt("veraltet")} — {tt("keine sichere Zahl")}</span> : null}
       </div>
-      {g && g.nr > 1 && GLIED_VIEW[g.nr] ? (
+      {g && g.nr > 1 && g.gemessen && GLIED_VIEW[g.nr] ? (
         <div className="zkr-block" data-anker="zwilling.kette.drill" data-glied={g.key}>
           <div className="zkr-pfad"><span>{tt("Lücke")}</span>›<b>{g.nr}. {tt(g.label)}</b>{projekt ? <>›<b>{projekt}</b></> : null}{drill ? <>›<span>{tt("Profil")}</span>›<span>{tt("Aktion")}</span></> : null}</div>
           {!projekt ? (
@@ -123,7 +127,7 @@ export default function KetteReste({ daten, faelle = [], heute = "", jetzt = new
                   </ul>
                 </div>
               )) : <p>{tt("Kein Profil hat hier eine offene Aktion.")}</p>}
-              <div><button type="button" className="zsk-knopf" data-geste="drill-zurueck" onClick={() => setProjekt(null)}>{tt("Zurück zu den Projekten")}</button></div>
+              <div><button type="button" className="zkr-zurueck" data-geste="drill-zurueck" onClick={() => setProjekt(null)}>{tt("Zurück zu den Projekten")}</button></div>
             </>
           ) : null}
         </div>

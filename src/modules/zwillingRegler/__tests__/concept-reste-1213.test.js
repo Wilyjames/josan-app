@@ -93,7 +93,7 @@ describe("③ « Warum? » vivant", () => {
   });
   it("échéance, Schicht vécue ; jamais un fait protégé ; écran de paie réduit", () => {
     const k = warumLebendig(fall("f-nachw"), { schichten: S, fakten: FAKTEN.fakten, jetzt: J, heute: HEUTE });
-    expect(k.find((x) => x.art === "frist")).toMatchObject({ text: "Frist", tag: "14.12." });
+    expect(k.find((x) => x.art === "frist")).toMatchObject({ text: "Frist läuft", tag: "14.12." });
     expect(JSON.stringify(k)).not.toContain("GEHEIM");
     const ln = warumLebendig(fall("f-ln"), { schichten: S, fakten: [], jetzt: J });
     expect(ln.some((x) => x.text === "Durchführung festgestellt" || x.text === "Leistungsnachweis eingegangen" || x.text.startsWith("Schicht beendet"))).toBe(true);

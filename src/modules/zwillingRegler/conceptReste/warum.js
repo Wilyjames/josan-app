@@ -86,7 +86,7 @@ export function warumLebendig(e, { schichten = [], fakten = [], jetzt = new Date
   if (/^\d{4}-\d{2}-\d{2}$/.test(frist)) {
     const j = jetzt instanceof Date ? jetzt.getTime() : ms(jetzt);
     const ueber = j != null && tagMs(frist) + 12 * 3600000 < j;
-    datiert.push({ art: "frist", text: ueber ? "Frist überschritten" : "Frist", zeit: frist, alter: alterText(`${frist}T23:59:00Z`, jetzt), tag: tagDe(frist) });
+    datiert.push({ art: "frist", text: ueber ? "Frist überschritten" : "Frist läuft", zeit: frist, alter: alterText(`${frist}T23:59:00Z`, jetzt), tag: tagDe(frist) });
   }
   if (!lohn && !e.nichtGemessen) {
     const t = schichtenDesFakts(e, schichten, { heute });

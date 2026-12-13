@@ -19,6 +19,9 @@ import { gleicherName, clean } from "../../../lib/format.js";
 import { ZWILLING_GESCHUETZT } from "../../../lib/entscheidungen.js";
 import { GESCHUETZT } from "../../zwillingZustand/zustand.js";
 import { stundenFuerFakt } from "./effekt.js";
+import { berlinTag } from "../../../lib/dates.js";
+
+const tagKurz = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || "")); return m ? `${m[3]}.${m[2]}.` : ""; };
 
 const txt = (v) => clean(v == null ? "" : String(v));
 const R1 = (x) => Math.round(x * 10) / 10;
@@ -77,9 +80,11 @@ export function objektFaden(objekt, { schichten = null, faelle = null, fakten = 
     eintraege.push({ zeit: s.ende || `${s.iso}T12:00:00Z`, tag: s.iso, art: "schicht", modul: "Einsatzsteuerung", view: "plan", zukunft,
       text: !s.geplant ? "Schicht ausgefallen oder storniert" : zukunft ? "Schicht geplant" : "Schicht", wer, stunden: s.geplant ? s.stunden : 0 });
     if (s.geplant && !s.bestaetigt) eintraege.push({ zeit: `${s.iso}T06:00:00Z`, tag: s.iso, art: "bestaetigung", modul: "Bestätigung", view: "unbest", text: "Noch nicht bestätigt", wer, zukunft });
-    if (s.durchTs) eintraege.push({ zeit: s.durchTs, tag: s.iso, art: "durchfuehrung", modul: "Durchführung", view: "durchfuehrung", text: "Durchführung festgestellt", wer: s.durchAkteur || "" });
-    if (s.ln && s.ln.ts) eintraege.push({ zeit: s.ln.ts, tag: s.iso, art: "ln", modul: "Leistungsnachweise", view: "ln", text: "Leistungsnachweis eingegangen", wer });
-    if (s.ln && s.ln.pruefTs) eintraege.push({ zeit: s.ln.pruefTs, tag: s.iso, art: "ln", modul: "Leistungsnachweise", view: "ln", text: s.ln.st === "abgelehnt" ? "Leistungsnachweis abgelehnt" : "Leistungsnachweis geprüft", wer });
+    // Un constat ou un LN se date à SON heure (pas au jour de la Schicht) ; le jour de la Schicht suit dans la ligne.
+    const fuer = `Schicht ${tagKurz(s.iso)}`;
+    if (s.durchTs) eintraege.push({ zeit: s.durchTs, tag: berlinTag(s.durchTs) || s.iso, art: "durchfuehrung", modul: "Durchführung", view: "durchfuehrung", text: "Durchführung festgestellt", wer: [fuer, s.durchAkteur].filter(Boolean).join(" · ") });
+    if (s.ln && s.ln.ts) eintraege.push({ zeit: s.ln.ts, tag: berlinTag(s.ln.ts) || s.iso, art: "ln", modul: "Leistungsnachweise", view: "ln", text: "Leistungsnachweis eingegangen", wer: `${fuer} · ${wer}` });
+    if (s.ln && s.ln.pruefTs) eintraege.push({ zeit: s.ln.pruefTs, tag: berlinTag(s.ln.pruefTs) || s.iso, art: "ln", modul: "Leistungsnachweise", view: "ln", text: s.ln.st === "abgelehnt" ? "Leistungsnachweis abgelehnt" : "Leistungsnachweis geprüft", wer: `${fuer} · ${wer}` });
   }
   const offeneFaelle = Array.isArray(faelle) ? faelle.filter((f) => f && !f.nichtGemessen && !geschuetzt(f.regel) && faktPasst(obj, f)) : [];
   let offenStunden = null;
@@ -91,7 +96,9 @@ export function objektFaden(objekt, { schichten = null, faelle = null, fakten = 
       anker: (f.aktion && f.aktion.anker) || f.anker || null, text: txt(f.text), offen: true, stunden: im ? im.h : null, schwere: f.schwere || null });
   }
   const ereignisse = Array.isArray(fakten) ? fakten.filter((f) => f && !f.geschuetzt && !geschuetzt(f.regel) && ereignisPasst(obj, f)) : [];
+  const offenIds = new Set(offeneFaelle.map((f) => txt(f.id)));
   for (const f of ereignisse) {
+    if (offenIds.has(txt(f.id))) continue;   // le même fait, déjà en ligne comme « offen » : pas deux fois
     eintraege.push({ zeit: f.erste_am || null, tag: f.erste_am ? String(f.erste_am).slice(0, 10) : null, art: "ereignis", modul: "Zwilling", text: txt(f.titel) });
   }
   const t = (x) => { const v = Date.parse(String(x.zeit || "")); return Number.isFinite(v) ? v : 0; };

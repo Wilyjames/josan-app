@@ -93,6 +93,10 @@ describe("③ la Kette der Stunde", () => {
     const KetteReste = (await import("../conceptReste/KetteReste.jsx")).default;
     const daten = { weeks: WEEKS, lnState: LN_STATE, soll: { soll: [] }, stand: JETZT };
     const { sollJeGlieder } = await import("../components/StundenKette.jsx");
+    const ohne = r(h(KetteReste, { daten, faelle: FAELLE, heute: HEUTE, jetzt: new Date(JETZT), offen: 4, soll: sollJeGlieder([]), durchState: DURCH_STATE, projektStart: "Baustelle Nord (erfunden)" }));
+    expect(ohne).not.toContain('data-anker="zwilling.kette.drill"');   // maillon 4 non mesuré par la chaîne : pas de drill-down
+    const { setDurchfuehrung } = await import("../../../lib/woche.js");
+    setDurchfuehrung(DURCH_STATE);   // l'état des constats, tel que l'app le charge
     const html = r(h(KetteReste, { daten, faelle: FAELLE, heute: HEUTE, jetzt: new Date(JETZT), offen: 4, soll: sollJeGlieder([]), durchState: DURCH_STATE, projektStart: "Baustelle Nord (erfunden)", onGehZu: () => {} }));
     expect(html.match(/class="zkr-feu"/g)).toHaveLength(6);
     expect(html).toContain('data-anker="zwilling.kette.drill"');
