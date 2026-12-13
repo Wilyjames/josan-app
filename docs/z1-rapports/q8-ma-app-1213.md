@@ -234,3 +234,20 @@ Mes messages à Z1 portaient deux sha faux (« 9e8f2e1c24 », « 1ca2c5c3e5 »).
 - Fiche : `docs/schalter/zwilling-impakt-mehr-1213.md`.
 - Banc : `src/modules/zwillingRegler/__tests__/impakt-mehr-1213.test.jsx` (5 tests) + `impakt-1213`, UTC + Berlin.
 - Scène : `zwillingRegler/__tests__/browser/impakt-mehr.*`. Captures 390 et 1440, clair et sombre, fermé et ouvert : relues, rien n'est coupé, la page ne déborde pas.
+
+## 14. Tableau C, ligne 213 (M4.7) — le paramétrage d'un profil sur une seule page (13.12)
+
+- Le manque : l'Übersicht du Regler montrait titulaire, Vertretung, objectifs et niveaux, mais en lecture seule. La Vertretung se réglait sur un autre écran (Verteilung).
+- Maintenant, clé `zwilling:regler_eine_seite_1213` allumée, sous la matrice de l'Übersicht, « Profil einstellen » :
+  - on choisit un profil (puces) ;
+  - **Träger** : on coche les comptes, « Speichern » ; « Wahl aufheben » rend la règle du profil principal ;
+  - **Vertretung** : un autre profil ou « keine », « Speichern » ; jamais le profil lui-même ;
+  - **Ziele** : le Soll de chaque objectif d'Ablauf (en %, valeur invalide = bouton fermé) ; les objectifs sans pas en 4 semaines sont repliés ;
+  - **Stufen** : lignes et niveaux du profil, bouton direct vers l'onglet « Selbstständigkeit ».
+- Seule la Leitung a les boutons ; les autres lisent. Rien ne part sans le bouton.
+- Aucune porte neuve : les trois portes existantes gardent leurs droits ; un refus = la phrase allemande du Regler, rien n'est relu.
+- Träger illisibles : le nombre de comptes, comme avant, avec une phrase simple.
+- Clé éteinte : l'Übersicht d'hier, caractère pour caractère. Aucune migration.
+- Fiche : `docs/schalter/zwilling-regler-eine-seite-1213.md`.
+- Banc : `src/modules/zwillingRegler/__tests__/eine-seite-1213.test.jsx` (7 tests : règles, les quatre gestes de la Leitung par leur porte, refus, Soll invalide, sans droit, Träger illisibles, vrai panneau clé AN/AUS), UTC + Berlin.
+- Scène : `zwillingRegler/__tests__/browser/eine-seite.*`. Captures 390 et 1440, clair et sombre, fermé et ouvert, sans droit, premium : relues. Un bouton coupé à 390 a été corrigé (retour à la ligne). Rien ne déborde.
