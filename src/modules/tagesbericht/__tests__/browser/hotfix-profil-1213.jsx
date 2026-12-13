@@ -8,6 +8,8 @@
 //  ?p=leer     : rien en cours (état vide).
 //  ?s=traeger : l'onglet « Träger » de la Verteilung (Fuhrpark, Kraftstoff, Unterkunft, Fahrgemeinschaft, Statistiker sans
 //                profil principal ; ?an=1 : les choix de la propriétaire saisis, sauf Unterkunft — « Ohne Hauptträger »).
+//  ?s=regler   : la matrice du Regler (onglet Übersicht) avec les comptes que rend le banc PGlite (mêmes 20 comptes, assertion) (hotfix-profil-1213-ueberall-pglite) :
+//                AVANT = la somme des profils secondaires (master 3, Fuhrpark 4, Statistiker 4…) ; ?an=1 = le profil principal.
 //  ?an=1 : clé serveur simulée (catalogue filtré) + zwilling:fokus_premium_1213 · ?dark=1 : sombre.
 // ============================================================
 import { createRoot } from "react-dom/client";
@@ -17,6 +19,7 @@ import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
 import { _readFromFuerBank } from "../../../../data/backendFlag.js";
 import MeinZwilling from "../../components/MeinZwilling.jsx";
 import { VerteilungPanel } from "../../../zwillingRegler/components/VerteilungRegler.jsx";
+import { ReglerPanel } from "../../../zwillingRegler/etape7/ReglerSeite.jsx";
 
 const q = new URLSearchParams(location.search);
 const AN = q.get("an") === "1";
@@ -24,7 +27,7 @@ setDemo(true);
 if (q.get("dark") === "1") document.documentElement.dataset.theme = "dark";
 const KARTE = { "tagesbericht:modul": "an", "tagesbericht:design": "an", "zwilling:mein_zwilling_1205": "an", "tagesbericht:ablauf": "an", "tagesbericht:netz": "an",
   "zwilling:schritt_ende_1204": "an", "ui:mein_zwilling_premium_1205": "an", "zwilling:mein_profil_schritte_1208": "an", "zwilling:mein_fokus_1208": "an",
-  "zwilling:katalog_verteilung_1213": "an",
+  "zwilling:katalog_verteilung_1213": "an", ...(q.get("s") === "regler" ? { "zwilling:regler_1213": "an", "zwilling:regler_premium_1213": "an" } : {}),
   ...(AN ? { "zwilling:fokus_premium_1213": "an", "fix:nur_hauptprofil_1213": "an" } : {}) };
 schalterLeserSetzen(() => KARTE);
 _readFromFuerBank(KARTE);
@@ -90,7 +93,21 @@ const TRAEGER = { darf_regeln: true, konten: KONTEN, profile: [
   AN ? T("fahrgemeinschaft", "inhaberin", ["e1"], 0, 2, ["e1"]) : T("fahrgemeinschaft", "neben", ["e1", "v1"], 0, 2),
   T("qm", "haupt", ["v2"], 1, 2)] };
 
-if (q.get("s") === "traeger") {
+const PR = ["master", "chefin", "teamleiter", "einsatzleiter", "statistiker", "kraftstoff", "fuhrpark", "verwaltung", "lohn", "material", "lnb",
+  "projektmanager", "unterkunft", "fahrgemeinschaft", "qm"];
+const KONTEN_VORHER = { master: 3, chefin: 5, teamleiter: 4, einsatzleiter: 5, statistiker: 4, kraftstoff: 4, fuhrpark: 4, verwaltung: 6, lohn: 5,
+  material: 6, lnb: 8, projektmanager: 5, unterkunft: 2, fahrgemeinschaft: 3, qm: 5 };   // = hotfix-profil-1213-ueberall-pglite, clé AUS (assertion)
+const KONTEN_NACHHER = { master: 2, chefin: 3, teamleiter: 1, einsatzleiter: 2, statistiker: 1, kraftstoff: 2, fuhrpark: 2, verwaltung: 3, lohn: 1,
+  material: 2, lnb: 3, projektmanager: 1, unterkunft: 0, fahrgemeinschaft: 2, qm: 2 };
+const REGLER = { ziele: [], fristen: [], szenarien: [], verlauf: [], darf_regeln: true, darf_autonomie: true, tag: "2026-12-13",
+  matrix: PR.map((p, i) => ({ profil: p, konten: (AN ? KONTEN_NACHHER : KONTEN_VORHER)[p], abwesend: false, vertretung: p === "lohn" ? "verwaltung" : null,
+    fristen: 0, zeilen: 40 + i * 13, stufen: { 1: 20 + i * 5, 2: 18 + i * 7 } })) };
+const RP = { lesen: async () => REGLER, ziel: async () => null, autonomieLesen: async () => ({ zeilen: [], darf_autonomie: true }), vorschau: async () => null,
+  speichern: async () => ({}), annehmen: async () => ({}), verwerfen: async () => ({}), fristSetzen: async () => ({}), sollSetzen: async () => ({}), autonomieSetzen: async () => ({}) };
+
+if (q.get("s") === "regler") {
+  createRoot(document.getElementById("root")).render(<ReglerPanel porten={RP} start={REGLER} tabStart="uebersicht" autonomieStart={{ zeilen: [], darf_autonomie: true }} />);
+} else if (q.get("s") === "traeger") {
   createRoot(document.getElementById("root")).render(
     <VerteilungPanel start={{ zeilen: [], vertretungen: [], verlauf: [], anker: [], darf_regeln: true }} traegerAn tStart={TRAEGER}
       tLesen={async () => TRAEGER} tSetzen={async () => ({ konten: [] })} />,

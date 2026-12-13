@@ -10,7 +10,7 @@
 import { describe, it, expect } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { maKette, tagKurz, NICHT_BEKANNT } from "../../modules/maHeute/maKette.js";
+import { maKette, tagKurz, NICHT_BEKANNT, naechsterSchritt } from "../../modules/maHeute/maKette.js";
 import { DeinStandKetteKarte, BUERO_WOERTER } from "../../modules/maHeute/components/DeinStand.jsx";
 
 const SCHICHT = { datum: "2026-12-14", von: "07:00", ort: "Karlsruhe Gbf", duFaehrst: true };
@@ -93,12 +93,48 @@ describe("④ ⑤ les mots et la carte", () => {
     }
   });
   it("une ligne par maillon, l'état en forme + mot, puis l'action avec son bouton", () => {
-    const h = renderToStaticMarkup(createElement(DeinStandKetteKarte, { kette: maKette(VOLL), jetzt: { verb: "Dokumente zur Unterschrift", zahl: 2, sub: "LN BS-021", tuer: () => {} } }));
+    // Z1 13.12 (suite HF5 bis) : « Als Nächstes » prend le maillon le plus grave — la pièce échue qui fait tomber la Schicht
+    // passe avant la signature de « Für dich » ; sa porte est la page Nachweise du Profil.
+    const h = renderToStaticMarkup(createElement(DeinStandKetteKarte, { kette: maKette(VOLL), jetzt: { verb: "Dokumente zur Unterschrift", zahl: 2, sub: "LN BS-021", tuer: () => {} }, tueren: { profil: () => {} } }));
     expect(text(h)).toBe("Dein Stand für Mo 14.12. Schicht Mo 14.12. · 07:00 · Karlsruhe Gbf Fahrt bitte prüfen Du fährst · KA-JS 214 · Führerschein läuft in 9 Tagen ab "
       + "Unterkunft Pension Muster · bis Mi 16.12. Material Für die Schicht: Warnweste Dokumente dringend Sehtest G25 ist am 12.12. abgelaufen — deine Schicht am Mo 14.12. fällt weg · 2 zum Unterschreiben · 1 Aushang zu lesen "
-      + "Als Nächstes 2 Dokumente zur Unterschrift LN BS-021 Öffnen");
+      + "Als Nächstes Sehtest G25 erneuern Ist am 12.12. abgelaufen — deine Schicht am Mo 14.12. fällt weg Nachweise öffnen");
     expect((h.match(/class="zp-st" data-stand=/g) || []).length).toBe(5);
     expect(h).toContain('data-geste="dein-stand.jetzt"');
     expect(renderToStaticMarkup(createElement(DeinStandKetteKarte, { kette: maKette(VOLL), nurLesen: true }))).toBe("");
+  });
+});
+
+describe("⑥ « Als Nächstes » = le maillon le plus grave (Z1 13.12, même clé)", () => {
+  const SIGNATUR = { verb: "Dokumente zur Unterschrift", zahl: 2, sub: "LN BS-021", tuer: () => {} };
+  const FEHLT = { ...GUT, fuehrerschein: { status: "fehlt" }, dokumente: { ablauf: [], unterschreiben: 2, aushaenge: 0 } };
+  it("un permis non hinterlegt qui fait tomber la Fahrt passe avant une signature ; sa porte : le Team", () => {
+    const wege = [];
+    const n = naechsterSchritt(maKette(FEHLT), SIGNATUR, { chat: () => wege.push("chat"), profil: (a) => wege.push(a) });
+    expect(n).toMatchObject({ quelle: "kette", glied: "fahrt", stand: "gefahr", verb: "Führerschein vorzeigen", sub: "Sonst fällt deine Fahrt am Mo 14.12. weg", knopf: "Im Team melden" });
+    n.tuer();
+    expect(wege).toEqual(["chat"]);
+  });
+  it("gefahr avant warn, quel que soit l'ordre de la chaîne ; warn avant « Für dich »", () => {
+    const w = { ...GUT, fahrzeug: null, dokumente: { ablauf: [{ name: "Sehtest G25", bis: "2026-12-20", schichtTage: ["2026-12-21"] }], unterschreiben: 1, aushaenge: 0 } };
+    expect(naechsterSchritt(maKette(w), SIGNATUR, {})).toMatchObject({ glied: "dokumente", stand: "gefahr", verb: "Sehtest G25 erneuern" });
+    const nurWarn = { ...GUT, fuehrerschein: { status: "laeuft_ab", tage: 9 }, dokumente: { ablauf: [], unterschreiben: 2, aushaenge: 0 } };
+    expect(naechsterSchritt(maKette(nurWarn), SIGNATUR, {})).toMatchObject({ glied: "fahrt", stand: "warn", verb: "Führerschein verlängern" });
+  });
+  it("sans maillon grave : la tâche de « Für dich », telle quelle ; sans rien : null", () => {
+    const k = maKette({ ...GUT, dokumente: { ablauf: [], unterschreiben: 2, aushaenge: 0 } });
+    expect(naechsterSchritt(k, SIGNATUR, {})).toMatchObject({ quelle: "fuerdich", verb: "Dokumente zur Unterschrift", zahl: 2 });
+    expect(naechsterSchritt(maKette(GUT), null, {})).toBe(null);
+    expect(naechsterSchritt(maKette({ ...GUT, fahrzeug: undefined }), null, {})).toBe(null);   // pas lu (ungemessen) : jamais une action inventée
+  });
+  it("la pièce échue ouvre la page Nachweise du Profil ; sans porte, pas de bouton", () => {
+    const wege = [];
+    const VOLLK = maKette({ ...GUT, dokumente: { ablauf: [{ name: "G25", bis: "2026-12-12", schichtTage: ["2026-12-14"] }], unterschreiben: 0, aushaenge: 0 } });
+    naechsterSchritt(VOLLK, null, { profil: (a) => wege.push(a) }).tuer();
+    expect(wege).toEqual(["mitarbeiter-nachweise"]);
+    expect(naechsterSchritt(VOLLK, null, {}).tuer).toBeUndefined();
+    const h = renderToStaticMarkup(createElement(DeinStandKetteKarte, { kette: maKette(FEHLT), jetzt: SIGNATUR, tueren: { chat: () => {} } }));
+    expect(text(h)).toContain("Als Nächstes Führerschein vorzeigen Sonst fällt deine Fahrt am Mo 14.12. weg Im Team melden");
+    for (const b of BUERO_WOERTER) expect(text(h), b).not.toContain(b);
   });
 });

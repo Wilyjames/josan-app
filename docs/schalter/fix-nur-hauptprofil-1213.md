@@ -31,7 +31,16 @@ reçoit « aus dem Katalog » des étapes Fuhrpark (Panne/Schaden, Fahrzeug nehm
   `zwilling_verteilung` (+ `quelle`, `ohne_haupttraeger`), `zwilling_meine_ablaeufe` (+ `traeger_quelle`, `durch`),
   `zwilling_fakten_lesen` (cloches, bande), `zwilling_darf_schliessen`.
 - **Inchangées** (gardes de droit) : `zwilling_buero_garde`, `zwilling_darf_regeln`, `zwilling_konto_profile`,
-  `zwilling_profil_konten`, les gardes du Zustand, du Soll et du Regler.
+  `zwilling_profil_konten` (jusqu'à la suite ci-dessous), les gardes du Zustand, du Soll et du Regler.
+
+**Suite « partout »** (`20261213610000_zwilling_nur_hauptprofil_ueberall.sql`, inverse rendant les corps d'hier) :
+`zwilling_profil_konten` suit la clé (AN : les comptes résolus ; AUS : drole ou droles, à l'octet) — elle n'est jamais une
+garde de droit ; la **matrice du Regler** (`zwilling_regler_lesen`, corps 090000 ou N1 600300, non réécrite) compte donc
+chaque compte une seule fois : à son profil principal, comme titulaire choisi, ou comme Träger de repli d'un profil sans
+titulaire principal. `zwilling_ablauf_kontrolle` : ce que je vois = mon profil principal ; le Träger personne = son
+profil principal ; « la Leitung voit tout » inchangé. Restent sur drole + droles, volontairement (gardes de droit) :
+`zwilling_konto_profile` dans les gardes, `zwilling_darf_regeln`, `zwilling_regler_leitung`, gestes Leitung de 110500,
+traces `von_profil`, `zwilling_katalog_lesen.ich`.
 
 **Client, AN** : l'écran de Verteilung (`VerteilungRegler`) montre pour chaque profil ses Träger, la marque « von der
 Inhaberin gewählt », l'alerte « ohne Hauptträger » et (Leitung) le choix des comptes. « Was bei dir liegt » dit pourquoi

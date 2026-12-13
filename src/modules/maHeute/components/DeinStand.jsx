@@ -29,7 +29,7 @@ import { schichtModell } from "../../../lib/planNachricht.js";
 import { isoDay } from "../../../lib/dates.js";
 import { ZU_ART } from "../../../lib/sakra-mappe.js";
 import { fgDerSchicht } from "../logic.js";
-import { maKette, STAND_WORT, NICHT_BEKANNT } from "../maKette.js";
+import { maKette, naechsterSchritt, STAND_WORT, NICHT_BEKANNT } from "../maKette.js";
 import { useFuhrpark } from "../../fuhrpark/hooks.js";
 import { meinFahrzeug, fuehrerscheinStatus } from "../../fuhrpark/logic.js";
 import { maUnterkunftAm } from "../../unterkunft/logic.js";
@@ -153,8 +153,9 @@ export function useMaKetteDaten({ q, name, zeit, lage, zurUnterschrift, aushaeng
 const ZP_STAND = { ok: "ok", info: "info", offen: "offen", warn: "warn", gefahr: "gefahr", ungemessen: "ungemessen" };
 
 /** La carte, pure : la chaîne calculée + la prochaine action (même forme que `jetzt` de DeinStandKarte). */
-export function DeinStandKetteKarte({ kette, jetzt = null, nurLesen = false }) {
+export function DeinStandKetteKarte({ kette, jetzt: fuerDich = null, tueren = {}, nurLesen = false }) {
   if (nurLesen || !kette) return null;
+  const jetzt = naechsterSchritt(kette, fuerDich, tueren);   // Z1 13.12 : le maillon le plus grave passe avant la tâche de « Für dich »
   const erst = jetzt && jetzt.verb ? (
     <ZpErst anker="dein-stand.jetzt" ueber="Als Nächstes" titel={`${jetzt.zahl ? `${jetzt.zahl} ` : ""}${tt(jetzt.verb)}`} grund={ohneBetrag(jetzt.sub)}
       knopf={typeof jetzt.tuer === "function" ? <ZpAktion onClick={jetzt.tuer} data-geste="dein-stand.jetzt">{tt(jetzt.knopf || "Öffnen")}</ZpAktion> : null} />) : null;
@@ -187,7 +188,8 @@ export function DeinStandKetteKarte({ kette, jetzt = null, nurLesen = false }) {
 /** Le montage dans Heute (clé allumée seulement). */
 export function DeinStandKette({ q, name, zeit, lage, zurUnterschrift, aushaenge, fgListe, jetzt, nurLesen }) {
   const d = useMaKetteDaten({ q, name, zeit, lage, zurUnterschrift, aushaenge, fgListe });
-  return <DeinStandKetteKarte kette={maKette(d)} jetzt={jetzt} nurLesen={nurLesen} />;
+  const tueren = { chat: q && q.onTab ? () => q.onTab("chat") : null, profil: (q && q.onProfil) || null };   // les portes de l'app (aufgabenQuellen : Team = onTab("chat"), Profil = onProfil(anker))
+  return <DeinStandKetteKarte kette={maKette(d)} jetzt={jetzt} tueren={tueren} nurLesen={nurLesen} />;
 }
 export { NICHT_BEKANNT };
 
