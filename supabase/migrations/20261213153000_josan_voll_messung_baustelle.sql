@@ -48,6 +48,17 @@ comment on table public.zwilling_josan_ja is
 alter table public.zwilling_josan_ja enable row level security;
 revoke all on table public.zwilling_josan_ja from public, anon, authenticated;
 create index if not exists zwilling_josan_ja_von_am on public.zwilling_josan_ja (von, am);
+-- Z1 fusion (13.12) : la classe de la table, dans la migration QUI LA CRÉE (wache1 ①, règle de t4 : ce qui naît de
+--   l'exploitation = betrieb, vidé par une sortie d'usine).
+do $kl$
+begin
+  if to_regclass('public.tabellen_klassen') is not null then
+    insert into public.tabellen_klassen (tabelle, klasse, begruendung, quelle_key, ordnung) values
+      ('zwilling_josan_ja', 'betrieb', 'Zwilling (13.12) : Journal jedes ausgeführten Ja und seines Ausgangs, aus dem Betrieb (Autonomie-Messung).', null, 0)
+    on conflict (tabelle) do nothing;
+  end if;
+end
+$kl$;
 
 create or replace function public.josan_voll_handeln_an()
 returns boolean language sql stable security definer set search_path = '' as $$

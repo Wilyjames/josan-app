@@ -106,8 +106,16 @@ describe("T18 · sauvegarde quotidienne, copie chiffrée, restauration", () => {
       from public.tabellen_klassen k where k.klasse in ('betrieb','gemischt') and to_regclass('public.' || k.tabelle) is not null`)).rows
       .filter((r) => r.n > 0).map((r) => `${r.t}:${r.n}`).sort();
     const ist = (await quelle.query("select tabelle || ':' || anzahl x from public.sicherung_tabellen where sicherung_id = $1", [r1.sicherung_id])).rows.map((r) => r.x).sort();
-    expect(ist).toEqual(soll);
-    expect(r1.tabellen).toBe(soll.length);
+    // ACTE N5 13.12.2026 (20261213500100, ordre de Z1 : la quotidienne revient SANS le journal event_log, > 256 Mo en
+    //   jsonb en prod, cause de l'arrêt du job). Avec N5, la photo nomme ce qu'elle n'a pas pris (sicherungen.ausgelassen)
+    //   et ce doit être event_log seul ; toute AUTRE table non vide reste exigée, ligne pour ligne. Sans N5 (colonne
+    //   absente) : exactement comme avant. Aucune assertion retirée.
+    const mitN5 = (await q1(quelle, "select count(*)::int n from information_schema.columns where table_name = 'sicherungen' and column_name = 'ausgelassen'")).n === 1;
+    const aus = mitN5 ? ((await q1(quelle, "select ausgelassen from public.sicherungen where id = $1", [r1.sicherung_id])).ausgelassen || []) : [];
+    if (mitN5) expect(aus).toEqual(["event_log"]);
+    const sollN5 = soll.filter((x) => !aus.includes(x.split(":")[0]));
+    expect(ist).toEqual(sollN5);
+    expect(r1.tabellen).toBe(sollN5.length);
     // sans jeton (le cron) : l'ancienne fonction refuse, la photo du jour passe quand même
     await expect(quelle.query("select public.sicherung_tabellen_schreiben($1)", [r1.sicherung_id])).rejects.toThrow(/Rolle/);
   });
