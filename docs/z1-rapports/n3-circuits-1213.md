@@ -392,3 +392,48 @@ Passe large après la fusion (arbeitsunfall, zwillingRegler, zwillingZustand, ko
 | `p024-material-schicht-bilanz` | Ce n'est pas une migration. Le banc cherchait un `<select>` « Empfänger », remplacé par `JosanWahl` (audit-fix d630e07714). | Même geste que e4d26d7cca (p094) : clic sur `.jw-knopf`, puis 1re option active non vide. | cb1c0857dd |
 
 Les deux sont verts en UTC et en Berlin (2 fichiers, 25 tests).
+
+### Ligne 24 — le goulot commande, protégé en premier (Z1, priorité après 339)
+
+Le goulot du Soll que le Leitstand mesure déjà (HF2 #47) range aussi d'abord ce qui le sert, dans quatre écrans : l'Ablauf-Kontrolle (classique et premium), « Engpass je Träger » et « Vom Ereignis gestartet ». La puce « Engpass zuerst » le dit. C'est de l'affichage seul. Les maillons 1 et 6 (la paie) ne commandent rien, et un Ablauf d'absence ou de paie n'est jamais avancé. Clé éteinte ou pas de goulot : l'ordre d'hier. Banc `10-engpass-fuehrt` (10 tests) ; captures `24-engpass-*`. Sha : 65c1f92c42.
+
+### Garde transversale de HF2 et son témoin
+
+- Garde ① (accord de Z1) : mes quatre fonctions qui lisent le profil principal de l'appelant sont inscrites avec leur motif, et un témoin les vérifie. Sha : b4fc1b66c6.
+- Le témoin est durci (audit t6 15:03). Pour chaque test du profil principal, il exige que ce soit bien l'appelant (`auth.uid()` ou `ich uuid := auth.uid()`), sans lecture glissée entre les deux ; des corps synthétiques prouvent qu'il refuse les faux. Sha : 02853b8306.
+
+### g6-inverse-gardes rouge (Z1 15:22)
+
+Il était vert sur la candidate c3f1920597 et rouge chez moi. Trois causes : mes migrations 200000 et 661000 jouées sans leurs aides dans le monde « SANS » ; 610000 (HF2, arrivée après la candidate) qui redéfinit `zwilling_ablauf_kontrolle` après 120000 ; et 034200 absente de la liste. Correction dans le banc seulement : ces migrations entrent dans la liste de pose, avec leur motif. La liste BLEIBEN nomme les fonctions que les inverses n'effacent pas (les six de 120000, plus `zwilling_hp_hauptprofil` de 610000), et chacune est comparée à l'octet. Aucune assertion retirée ; 5/5 en UTC et à Berlin. Sha : 16e2384f7e.
+
+### Ligne 160 — abandonnée
+
+N1 fait déjà l'escalade Netz et le Relais dans `20261213696200_n1_eskalation_katalog.sql` (branche `z1/n1-reseau-1213`). Rien n'est commité ; le numéro 20261213730900 est rendu à Z1.
+
+### Lignes 19 et 94 — une Krankmeldung démarre la chaîne de remplacement, sans motif
+
+- **Avant**, une Krankmeldung ne prévenait personne tant qu'aucun poste n'ouvrait le Wochenplan.
+- **Maintenant (clé `n3:q2_reste_1213`)**, un déclencheur serveur suit chaque écriture de `state:antraege` (migration `20261213731400_n3_krank_ausfall.sql`). Il réagit à une Krankmeldung dès sa création ou son accord, et à un Urlaub ou un « abwesend » à leur accord seulement, comme le pont du poste. Ainsi le fait ne trahit pas le type d'absence.
+- **Pour chaque Schicht découverte**, d'aujourd'hui à la fin de l'absence et hors Schicht stornée, il écrit un seul fait « ausfall ». Ce fait :
+  - porte le même id que celui du poste (clé t7 hachée, hachage vérifié contre `kurzHash`) ;
+  - a pour titre « Schicht ohne Besetzung · date » ;
+  - a pour seul contenu « Ausfall · fehlt von–bis ».
+- **Puis la chaîne existante démarre** : `n3_ereignis_start` pose « starten abwesenheit_ersatz ». Le niveau est 0 : le moteur classe l'absence côté paie, donc la Leitung dit Ja, il ne démarre jamais seul.
+- **Rien ne sort** : ni type, ni motif, ni nom, ni maId. Le mot « krank » n'est écrit dans aucune ligne : ni la file, ni la trace, ni la file du Netz. `rechte:gesundheit_lesen_katalog_1122` reste éteinte, et la garde 42501 sur « krankmeldung » est intacte.
+- **Hors de la paie** : `AbwesenheitenView.jsx` et lohn* ne sont pas touchés ; aucune table de paie n'est lue.
+- **Aucune panne ne bloque l'écriture** de l'absence.
+- **Clé éteinte** : la fonction rend à sa première ligne, sans rien lire.
+- **L'inverse** refuse sous la clé AN. Sinon il rend le déclencheur muet et n'efface rien.
+- **Limite dite** : une Krankmeldung « eingereicht » part avant son accord, alors qu'un Urlaub attend le sien (c'est la demande de Z1). L'heure du fait peut donc laisser deviner une Krankmeldung, mais rien dans le contenu ne la nomme.
+- **Banc** `12-krank-ausfall-pglite` (14 tests). Il vérifie :
+  - Krankmeldung ⇒ un Ausfall sans motif ;
+  - une seule fois, même après accord ou réécriture ;
+  - le comportement de l'Urlaub ;
+  - les 18 comptes : rien de « krank », ni nom ni maId lisible ;
+  - la garde 42501 ;
+  - les droits ;
+  - les pannes ;
+  - clé AUS ⇒ rien ;
+  - l'inverse.
+- **Registre des déclencheurs de `app_state`** (`c-eventlog-stand` ⑤) : 129 → 130, le mien est vérifié par son nom. La liste de vertretung-pglite est complétée.
+Sha : 0daa9b9efd.
