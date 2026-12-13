@@ -144,3 +144,23 @@ describe("203 · logement et matériel du lieu dans le rang de la semaine", () =
     expect(einzeln.map((x) => x.name)).toEqual(["Person A", "Person B"]);
   });
 });
+
+describe("189 · le matériel, objet du journal (part matériel)", async () => {
+  const { objektFuerFakt } = await import("../../modules/zwillingRegler/conceptReste/objekte.js");
+  const { materialKonstate } = await import("../../modules/zwillingZustand/assistenten.js");
+  const { MATERIAL_OBJEKT_SCHALTER } = await import("../../modules/zwillingZustand/materialObjekt.js");
+  const e = { regel: "bestand_niedrig", objekte: ["Signalkabel 50 m"], baustelle: "" };
+  const radar = [{ id: "a1", name: "Signalkabel", mindest: 10, verfuegbar: 4 }];
+  it("AUS : ni la règle ni le radar ne nomment d'objet (hier)", () => {
+    karte();
+    expect(objektFuerFakt(e).objekt_art).toBe(null);
+    expect(materialKonstate(radar, "2026-12-13")[0].objekt_art).toBe(null);
+  });
+  it("AN : « material » avec une référence hachée, jamais le nom", () => {
+    karte(MATERIAL_OBJEKT_SCHALTER);
+    const o = objektFuerFakt(e);
+    expect(o.objekt_art).toBe("material"); expect(o.objekt_ref).toMatch(/^[0-9a-f]{8,}$/); expect(o.objekt_ref).not.toContain("Signal");
+    const k = materialKonstate(radar, "2026-12-13")[0];
+    expect(k.objekt_art).toBe("material"); expect(k.objekt_ref).not.toContain("a1");
+  });
+});

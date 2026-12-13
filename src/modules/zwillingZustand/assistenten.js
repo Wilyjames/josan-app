@@ -9,7 +9,7 @@
 import { useEffect } from "react";
 import { zustandAn } from "./zustand.js";
 import { assistentMelden, ereignisMelden } from "./laden.js";
-import { schalterAn } from "../../data/backendFlag.js";
+import { schalterAn } from "../../data/backendFlag.js"; import { materialObjektAn } from "./materialObjekt.js";   // N4 ligne 189
 
 /** Empreinte courte, stable, [0-9a-f]{16} (FNV-1a 32 bits, deux passes) : un identifiant sûr pour le serveur. */
 export function kurzHash(s) {
@@ -236,7 +236,7 @@ export function materialKonstate(liste, heute = null) {
   return liste.filter((a) => a && a.id && a.mindest != null && a.verfuegbar != null && Number(a.verfuegbar) < Number(a.mindest)).map((a) => {
     const ref = kurzHash(a.id);
     return {
-      id: `artikel:${ref}`, regel: "bestand_niedrig", objekt_art: null, objekt_ref: ref, katalog_id: "5bef0563d6",
+      id: `artikel:${ref}`, regel: "bestand_niedrig", objekt_art: materialObjektAn() ? "material" : null, objekt_ref: ref, katalog_id: "5bef0563d6",   // N4 ligne 189 (AUS : null, comme hier)
       titel: `Nachbestellen · ${kurz(a.name || "Artikel")}`, frist: heute ? plusTage(heute, SINN_FRIST_TAGE) : null,
       schwere: Number(a.verfuegbar) <= 0 ? "orange" : "info", inhaber: ["material"],
       daten: { text: "Unter dem Mindestbestand", stand: Number(a.verfuegbar) <= 0 ? "leer" : "niedrig" },
