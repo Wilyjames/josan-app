@@ -304,3 +304,17 @@ Banc : `src/__tests__/q7-securite-1213/q7c-branches-1213-pglite.test.js` (11 tes
 - Banc de N1 avec mes migrations (650000, 650100, 650200, 720000) : `n1-eine-hand-einmal-pglite` vert. Son `vertretung-pglite` est rouge seulement parce que la liste de N1 ne nomme pas mes migrations copiées à côté ; la fusion réunira les deux listes.
 
 > Renommage (décision Z1) : la migration search_path de HF2/HF5 s'appelle désormais **20261213720000** (690000 est pris par HF4 `eine_verteilung`). Plage 720000–720900 réservée à t6. Elle passe toujours après 670000 et 680000.
+
+## Q7b-3 — la semaine close de la Kette ne manque plus en silence (20261213650300, voie C)
+
+Décision de Z1 : le serveur ne mesure rien, il alerte.
+- `zwilling_kette_woche_mahnen(p_jetzt)` : SECURITY DEFINER, search_path vide, exécutable par aucun rôle du client ni par service_role (le job seul). Elle est sous la clé `zwilling:leitstand_voll_1213` et sous l'horloge des gardiens (`waechter_uhr.aktiv`).
+- Si la semaine close d'avant (lundi, jour de Berlin) manque dans `zwilling_kette_woche` :
+  - une cloche « Kettenwoche nicht gesichert » à `dispo:chefin` et à `dispo:master` (destinataires via `glocke_empfaenger`), datée de la semaine, sans chiffre ni nom, avec la vue `lage` (le Leitstand) ;
+  - une cloche par destinataire et par semaine, jamais de doublon.
+- Dès que la semaine est écrite : retrait sans DELETE au passage suivant. Le job n'écrit jamais dans l'historique.
+- Job pg_cron `zwilling-kette-woche-mahnen`, `23 6 * * 1-5` (07:23 / 08:23 à Berlin) : la cloche part le lundi ; les jours suivants ne servent qu'à la retirer.
+- Inverse : retire le job ; les cloches et l'historique restent.
+- Banc `q7b-kette-woche-mahnen-pglite` (7 tests) : vert en UTC et en Berlin, rouge (7) sans la migration.
+- Voisins : 126 fichiers en UTC et en Berlin, 125 verts. Un seul rouge, `audit-l6/v3-f2-material-rueckgabe-server`, déjà rouge avant mes commits : ordre n3 200000, constaté au passage Q7 sur 7e0a28726b.
+- La voie A (une Edge Function qui calcule la semaine) sera un lot à part (décision Z1).
