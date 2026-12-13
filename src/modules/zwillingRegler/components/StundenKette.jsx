@@ -9,8 +9,9 @@
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
-import { GLIEDER, STARTWERTE, ketteSumme, wochenMessen, bedingungenMessen, sollAbleiten, sollJeGlied, frische, frischeText, SOLL_QUELLEN } from "../stundenKette.js";
+import { GLIEDER, STARTWERTE, sollAbleiten, sollJeGlied, frische, frischeText, SOLL_QUELLEN } from "../stundenKette.js";
 import { sollSetzen, refusText, useStundenKetteDaten } from "../stundenKetteLaden.js";
+import { ketteBerechnen, standText, kettePremiumAn } from "../kettePremium/wahrheit.js"; import KettePremium from "../kettePremium/KettePremium.jsx";   // HF1 (13.12) : fix:stundenkette_wahrheit_1213 · zwilling:kette_premium_1213
 
 export const SK_TITEL = "Kette der Stunde";
 const fmt = (h) => (h == null ? "—" : `${new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 }).format(h)} h`);
@@ -101,16 +102,13 @@ export function sollJeGlieder(serverSoll = [], historie = {}) {
 }
 
 /** La vue pure (bancs, scène) : `daten` = { weeks, lnState, soll, stand } ; `faelle` = la file du Kompass. */
-export function StundenKetteAnsicht({ daten, faelle = [], heute, jetzt = new Date(), darf = false, setzen = sollSetzen, neu = () => {} }) {
+export function StundenKetteAnsicht(p) { return kettePremiumAn() ? <KettePremium {...p} sollJeGlieder={sollJeGlieder} /> : <StundenKetteAlt {...p} />; }   // HF1 : zwilling:kette_premium_1213 (AUS : la vue d'hier)
+function StundenKetteAlt({ daten, faelle = [], heute, jetzt = new Date(), darf = false, setzen = sollSetzen, neu = () => {} }) {
   const [offen, setOffen] = useState(null);
   const [meldung, setMeldung] = useState(null);
   const [laeuft, setLaeuft] = useState(false);
   const [entwurf, setEntwurf] = useState("");
-  const rechnung = useMemo(() => {
-    if (!daten || !Array.isArray(daten.weeks)) return null;
-    const m = wochenMessen(daten.weeks, { lnState: daten.lnState, bis: heute, stand: daten.stand || null });
-    return { kette: ketteSumme(m.jeProjekt), bed: bedingungenMessen(faelle, m.einsaetze) };
-  }, [daten, faelle, heute]);
+  const rechnung = useMemo(() => ketteBerechnen(daten, faelle, heute), [daten, faelle, heute]);   // HF1 : AUS = wochenMessen + ketteSumme + bedingungenMessen, comme hier
   const soll = useMemo(() => sollJeGlieder(daten && daten.soll ? daten.soll.soll : []), [daten]);
 
   const huelle = (kind) => (
@@ -149,7 +147,7 @@ export function StundenKetteAnsicht({ daten, faelle = [], heute, jetzt = new Dat
           <span className="zsk-pille"><b>{fmt(basis)}</b>{tt("beauftragt")}</span>
           <span className="zsk-pille" data-ton={kette.luecke > 0 ? "gefahr" : undefined}><b>{fmt(kette.luecke)}</b>{tt("Lücke")}</span>
           {kette.engpass ? <span className="zsk-pille" data-ton="gefahr">{tt("Engpass")}: <b>{tt(GLIEDER[kette.engpass - 1].label)}</b></span> : null}
-          <span className="zsk-pille" title={tt("Stand der Messung")}>{tt(frischeText(f))}</span>
+          {rechnung.zeitraum ? <span className="zsk-pille">{rechnung.zeitraum.text}</span> : null}<span className="zsk-pille" title={tt("Stand der Messung")}>{tt(rechnung.wahr ? standText(daten.stand, jetzt) : frischeText(f))}</span>
         </div>
       </header>
       <ol className="zsk-kette" aria-label={tt("Die sieben Glieder")}>
@@ -161,8 +159,8 @@ export function StundenKetteAnsicht({ daten, faelle = [], heute, jetzt = new Dat
               <button type="button" className="zsk-glied" aria-pressed={offen === g.nr} data-glied={g.key} {...(kette.engpass === g.nr ? { "data-engpass": "" } : {})}
                 onClick={() => { setOffen(offen === g.nr ? null : g.nr); setMeldung(null); setEntwurf(""); }}>
                 <span className="zsk-glied-kopf"><span>{tt(g.label)}</span><span className="zsk-nr">{g.nr}</span></span>
-                {g.gemessen ? <span className="zsk-ist">{fmt(g.wirksam)}</span> : <span className="zsk-ist" data-leer="">{tt("nicht gemessen")}</span>}
-                {g.gemessen && g.nr > 1 ? <span className="zsk-verlust" {...(g.verlust ? {} : { "data-null": "" })}>{g.verlust ? `− ${fmt(g.verlust)}` : tt("ohne Verlust")}</span> : null}
+                {g.gemessen ? <span className="zsk-ist">{fmt(g.wirksam)}</span> : <span className="zsk-ist" data-leer="">{tt(g.status === "nicht_erfasst" ? "noch nicht erfasst" : "nicht gemessen")}</span>}
+                {g.gemessen && g.nr > 1 ? <span className="zsk-verlust" {...(g.verlust ? {} : { "data-null": "" })}>{g.verlust ? `− ${fmt(g.verlust)}` : g.offen > 0 ? `${tt("kein Verlust")} · ${fmt(g.offen)} ${tt("offen")}` : tt("ohne Verlust")}</span> : null}
                 <span className="zsk-meta">
                   {kette.engpass === g.nr ? <span className="zsk-marke" data-ton="engpass">{tt("Engpass")}</span> : null}
                   {g.geschaetzt ? <span className="zsk-marke" data-ton="geschaetzt">{tt("geschätzt")}</span> : null}
@@ -211,7 +209,7 @@ export function StundenKetteAnsicht({ daten, faelle = [], heute, jetzt = new Dat
         {bed.map((b) => (
           <li key={b.key} data-bedingung={b.key} {...(b.faelle ? { "data-rot": "" } : {})}>
             <span>{tt(b.label)}<small>{tt(DROLE_LABEL[b.profil] || b.profil)}</small></span>
-            <b>{!b.faelle ? tt("in Ordnung") : b.stunden != null ? `${fmt(b.stunden)} ${tt("blockiert")}` : `${b.faelle} ${tt(b.faelle === 1 ? "Fall" : "Fälle")}`}</b>
+            <b>{b.status === "nicht_gemessen" ? tt("nicht gemessen") : !b.faelle ? tt("in Ordnung") : b.stunden != null ? `${fmt(b.stunden)} ${tt("blockiert")}` : `${b.faelle} ${tt(b.faelle === 1 ? "Fall" : "Fälle")}`}</b>
           </li>
         ))}
       </ul>
