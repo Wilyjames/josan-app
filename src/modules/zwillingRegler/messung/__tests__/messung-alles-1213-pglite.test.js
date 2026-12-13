@@ -72,7 +72,7 @@ describe("① les fichiers", () => {
     expect(MIGS[0]).toBe("20261213630000_zwilling_messung_alles.sql");
     for (const f of MIGS) {
       const code = lies(`supabase/migrations/${f}`).split("\n").filter((l) => !l.trim().startsWith("--")).join("\n");
-      expect(code, f).not.toMatch(/\bdelete\s+from\b|\b(drop|truncate)\b|\balter table (?!public\.(zwilling_messung_(beginn|geste)|zwilling_fakt_stunden) enable row level security)/i);
+      expect(code, f).not.toMatch(/\bdelete\s+from\b|\b(drop|truncate)\b|\balter table (?!public\.(zwilling_messung_(beginn|geste)|zwilling_fakt_stunden|zwilling_anker_entscheid) enable row level security)/i);
       const inv = lies(`supabase/rollback/${f.replace(".sql", "_inverse.sql")}`).split("\n").filter((l) => !l.trim().startsWith("--")).join("\n");
       expect(inv, f).not.toMatch(/\bdelete\s+from\b|\b(drop|truncate)\b/i);
     }
@@ -83,7 +83,7 @@ describe("① les fichiers", () => {
     expect(geaendert).toEqual([]);   // aucune fonction existante redéfinie
   });
   it("tables neuves : RLS, aucun droit direct, ligne tabellen_klassen", async () => {
-    for (const t of ["zwilling_messung_beginn", "zwilling_messung_geste", ...(hat("fakt_stunden") ? ["zwilling_fakt_stunden"] : [])]) {
+    for (const t of ["zwilling_messung_beginn", "zwilling_messung_geste", ...(hat("fakt_stunden") ? ["zwilling_fakt_stunden"] : []), ...(hat("anker_entscheid") ? ["zwilling_anker_entscheid"] : [])]) {
       expect((await q("select relrowsecurity r from pg_class where oid = $1::regclass", [`public.${t}`]))[0].r).toBe(true);
       expect((await q("select count(*)::int r from public.tabellen_klassen where tabelle = $1", [t]))[0].r).toBe(1);
       expect(await als("chefin", `select count(*)::int r from public.${t}`)).toBe("42501");
@@ -420,6 +420,28 @@ describe("⑧ 361 — fraîcheur de chaque source, datée par le serveur", () =>
     await W.exec(lies("supabase/rollback/20261213631100_zwilling_messung_stand_inverse.sql"));
     expect((await lesen("statistiker")).quellen.wirtschaft).not.toHaveProperty("stand_quelle");
     await W.exec(lies("supabase/migrations/20261213631100_zwilling_messung_stand.sql"));
+  });
+});
+
+describe("⑨ rattachements incertains tranchés (après 183)", () => {
+  it.runIf(hat("anker_entscheid"))("trois décisions avec preuve, jumelles de ankerEntscheid.js ; zwilling_anker intact ; droits ; AUS ; inverse", async () => {
+    const { ANKER_ENTSCHEID } = await import("../../ankerEntscheid.js");
+    const rows = await q("select art, element, katalog_id id, sicher, weg, beweis from public.zwilling_anker_entscheid order by art, element");
+    const js = [...ANKER_ENTSCHEID].map((e) => ({ art: e.art, element: e.element, id: e.id, sicher: e.sicher, weg: e.weg, beweis: e.beweis }))
+      .sort((a, b) => (a.art + a.element).localeCompare(b.art + b.element));
+    expect(rows).toEqual(js);
+    expect((await q("select count(*)::int r from public.zwilling_anker where not sicher"))[0].r).toBeGreaterThan(0);   // la table d'hier n'est pas touchée
+    const r = await als("chefin", "select public.zwilling_anker_entscheid_lesen() r");
+    expect(r.map((x) => x.element).sort()).toEqual(["chat_nachricht", "fahrzeug_bedarf", "rechnung_fehlt"]);
+    expect(await als("ma", "select public.zwilling_anker_entscheid_lesen() r")).toBe("42501");
+    expect(await als("chefin", "select count(*)::int r from public.zwilling_anker_entscheid")).toBe("42501");
+    await ohne(KEY);
+    expect(await als("chefin", "select public.zwilling_anker_entscheid_lesen() r")).toBe("55000");
+    await schalter({ [KEY]: "an" });
+    await W.exec(lies("supabase/rollback/20261213631300_zwilling_messung_anker_entscheid_inverse.sql"));
+    expect(await als("chefin", "select public.zwilling_anker_entscheid_lesen() r")).toBe("42501");
+    expect((await q("select count(*)::int r from public.zwilling_anker_entscheid"))[0].r).toBe(3);
+    await W.exec("grant execute on function public.zwilling_anker_entscheid_lesen() to authenticated");
   });
 });
 
