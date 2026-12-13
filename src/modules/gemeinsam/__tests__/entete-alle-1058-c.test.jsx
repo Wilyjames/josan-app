@@ -61,6 +61,10 @@ function ohne1058c(rel, s) {
     // Z1 étape 3 (13.12, clé zwilling:stundenkette_1213) : la chaîne de l'heure en tête du Leitstand — paires exactes.
     s = s.replace(/import StundenKette from "\.\.\/\.\.\/zwillingRegler\/components\/StundenKette\.jsx";[^\n]*\n/, "");
     s = s.replace(/ {6}\{stundenKetteAn\(\) && [^\n]*\n/, "");
+    // Z1 fix2 (13.12, clé zwilling:leitstand_voll_1213) : Leitstand et objectifs du ch. 11 — pas de 1058-c : retirés aussi (paires exactes).
+    s = s.replace(/ {6}\{\(drole === "chefin" \|\| drole === "master"\) && leitstandAn\(\) [^\n]*\n/, "");
+    s = s.replace(/ {6}\{leitstandAn\(\) \? <ProfilZieleVoll [^\n]*\n/, "");
+    s = s.replace(/\nimport Leitstand from "\.\.\/\.\.\/zwillingRegler\/leitstand\/Leitstand\.jsx";[^\n]*\n/, "\n");
     s = s.replace("function Erledigen({ zeilen, onGehZu, ruhig = null }) {\n  const offen = ruhig === null ? zeilen.filter((z) => !z.fertig).length : ruhig ? 0 : 1;   // Z1 (13.12) : clé zwilling:katalog_verteilung_1213 — « Alles erledigt » seulement si TOUT est vrai (AUS : ruhig null, hier)",
       "function Erledigen({ zeilen, onGehZu }) {\n  const offen = zeilen.filter((z) => !z.fertig).length;");
     { const a = s.indexOf("  // Z1 · étape 1 (clé zwilling:katalog_verteilung_1213) : une seule vérité"); const e = "  const zuTun = nOffen > 0;";
