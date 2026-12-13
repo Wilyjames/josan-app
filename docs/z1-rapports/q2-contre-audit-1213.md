@@ -128,7 +128,7 @@ Preuve = banc(s) lancé(s) ici, UTC puis Europe/Berlin (compteurs au §1), ou ca
 | 6.P1 | Einsatzsteuerung : impact avant changement, couverture 4 semaines, remplaçants classés, plan pour nouveau chantier | `impakt-1213.test.jsx`, `raccord7-1213.test.jsx`, `vorausblick-karte-1213.test.jsx`, `raccord-36-1213.test.jsx`, `q2-konzept-1213.test.jsx` | **PARTIEL** — impact, couverture, remplaçants : OK ; nouveau chantier : besoin et part tenable simulés (CORRIGÉ Q2), pas encore de pré-plan proposé ; impact logement/matériel/Einweisung absent |
 | 6.P2 | Bestätigung : confirmations à risque, relance au bon moment, signal avant lundi | `modul-verhalten-1213.test.jsx` | **PARTIEL** — risque calculé ; relance au bon moment : EN COURS F5b (a362acda53) |
 | 6.P3 | Durchführung : seulement les contradictions, constatation en lot | `modul-verhalten-1213.test.jsx` (planIstAbgleich) | **OK** |
-| 6.P4 | Abwesenheit : heures touchées, couverture, options ; Krankmeldung → remplacement ; prévision | `raccord7-1213.test.jsx`, `ausfall-1213*.test.*` | **PARTIEL** — impact Urlaub et Ausfall sans motif ; Krankmeldung : HORS PORTÉE (santé) ; prévision des absences : **MANQUE** |
+| 6.P4 | Abwesenheit : heures touchées, couverture, options ; Krankmeldung → remplacement ; prévision | `raccord7-1213.test.jsx`, `ausfall-1213*.test.*` | **PARTIEL** — impact Urlaub et Ausfall sans motif ; Krankmeldung : HORS PORTÉE (santé) ; prévision des absences : **CORRIGÉ Q2** (Vorausblick « Abwesenheiten je KW » : accordé, demandé, Schichten touchées ; banc `q2-abwesenheit-prognose-1213.test.jsx` 6/6 UTC et Berlin ; captures `vorausblick-abwesenheit-*`) |
 | 6.P5 | Anträge : Tausch vérifié (qualification, Einweisung, effets) ; Vorschuss aux bons profils | `impakt-1213.test.jsx` | **PARTIEL** — effets du Tausch ; **MANQUE** : qualification et Einweisung du collègue (le Tausch ne porte ni sa fonction ni l'Einweisung : lecture du plan et de la Personalakte à brancher) ; Vorschuss : routage seul, jamais de calcul |
 | 6.P6 | Zeitbefund : plan, check-in, LN, heures ; Freigabe proposée | `modul-verhalten-1213.test.jsx` | **PARTIEL** — plan contre heures ; check-in et LN : EN COURS F5b (d8bbebc087) |
 | 6.P7 | Dispoteam : message → tâche liée ; tri par heures | — | **MANQUE** — `msgs_aufgabe` reste « geplant » même chez F5b ; tri : EN COURS F5b (6aaeec31e0) |
@@ -169,7 +169,7 @@ Preuve = banc(s) lancé(s) ici, UTC puis Europe/Berlin (compteurs au §1), ou ca
 ## 6. Ce qui reste (manques non corrigés ici, avec la cause)
 
 Manquent partout, F5b et J2 compris : Abschluss (6.L4), Datencenter (6.V2), Chat (6.K2), Notation (6.V4), Tagesbericht
-prérempli (6.A3), Dispoteam message → tâche (6.P7), prévision des absences (6.P4), qualification et Einweisung du
+prérempli (6.A3), Dispoteam message → tâche (6.P7), qualification et Einweisung du
 collègue dans le Tausch (6.P5), Checkliste par Schicht (6.T6),
 Behinderung → Nachtrag (6.T7), goulot par titulaire (6.A1), titulaire sans le droit (6.V5), regroupement et tri des
 notifications (6.K1), prévisions comparées au réel (5.4, 6.K5), correction automatique des seuils (5.11).
