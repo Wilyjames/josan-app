@@ -239,3 +239,56 @@ Le banc q7b ① et ② inclut 650100 ; les quatre fonctions sont classées « Le
 - 1er passage : 79/81 en UTC comme en Berlin. Rouges : `leitstand-voll-1213` ③④⑤ et `alle-sinne-1213` ①④⑥. Ils figeaient l'écriture par einsatzleiter ; ④ et ⑥ étaient rouges en cascade, puisque rien n'avait été écrit avant.
 - Correction : l'écrivain devient chefin, et chaque banc vérifie en plus qu'einsatzleiter reçoit 42501. Aucune assertion n'est retirée.
 - Après correction : les 2 fichiers passent, 19/19 tests dans les deux fuseaux. Les 79 autres étaient verts et n'ont pas changé.
+
+---
+
+# Q7c — Fonctions SECURITY DEFINER des branches MESURE, HF2, HF5 (et N1 à venir)
+
+Banc : `src/__tests__/q7-securite-1213/q7c-branches-1213-pglite.test.js` (11 tests). Il prend d'office toute migration `202612136[234678]xxxx` présente.
+- Joué sur ma branche (branches absentes) : il vérifie que les corrections conditionnelles n'ont rien créé.
+- Joué sur un arbre de travail = ma branche + les migrations de MESURE @c6c82792fd, HF2 @62dc952f76 et HF5 @3242832968 : 11/11 en UTC et en Berlin.
+- Sans mes deux corrections, 7 tests sont rouges : le banc mord.
+
+## Verdict par branche
+
+| branche | migrations | droit de l'appelant | search_path | public / anon | paie / santé |
+|---|---|---|---|---|---|
+| MESURE c6c82792fd | 630000…630900 | ✔ `zwilling_messung_darf` : Träger résolu du profil, clé allumée ; sources réservées à service_role | ✔ vide | ✔ retirée | voir ① et ② |
+| HF2 62dc952f76 (et MESURE, fichiers identiques) | 670000, 670100 | ✔ | ✘ `public, pg_temp` → corrigé par 690000 | ✔ | — |
+| HF5 3242832968 | 680000 | ✔ `konten_hotfix_garde` : disposition active et droit `sonder.mitarbeiter_einladen` | ✘ `public, pg_temp` (4 fonctions) → corrigé par 690000 | ✔ | — |
+| N1 620100 | pas encore dans le dépôt | — | — | — | — |
+
+① **`zwilling_messung_q_schaden` (630300, Fuhrpark) lisait le Verbandbuch** (`public.arbeitsunfaelle`, donnée de santé au sens de l'art. 9 RGPD). Le Fuhrpark voyait chaque déclaration non traitée et sa date (identifiant haché, sans nom ni détail médical).
+- Or le registre n'est ouvert qu'au droit `lesen.verbandbuch` (Verwaltung, Lohn, GF, Administrator), que le Fuhrpark n'a pas. Recoupée avec le planning, la date suffit à désigner la personne.
+- **Corrigé par 20261213650200** : la part Arbeitsunfall ne compte que si l'appelant porte `lesen.verbandbuch` ; la part Schaden/Panne ne change pas.
+- Banc exécuté : le Träger du Fuhrpark voit son Schaden et aucun cas Arbeitsunfall. Avec le droit accordé dans le banc, la part revient (base + 1).
+
+② **`zwilling_messung_an()`** était exécutable par authenticated sans garde (elle dit seulement si la clé est allumée). Aucun écran ne l'appelle, et les autres interrupteurs du jour sont réservés au serveur. **Corrigé par 650200** : droit retiré à authenticated.
+
+**Les autres lectures sensibles de MESURE**, lues et jugées acceptables :
+- 630200 AU (Lohn seulement) : faits d'absence ; ni nom, ni motif, ni diagnostic ; le Lohn suit déjà les AU manquantes.
+- 630310 Arbeitsunfall (Verwaltung, qui tient le Verbandbuch) : nombre et date seulement.
+- 630320 QM : les Nichtkonformitäten, rien de médical.
+- 630900 Vorschuss (chefin et Lohn seulement) : type, statut et date ; jamais le montant ni la personne.
+- Clés lues : antraege, fahrgemeinschaften, fuhrpark, material, nichtkonformitaeten, projekte, sonstige_antraege, unterkunft, unterkunft_vertraege. Aucune clé de paie.
+- Tables neuves `zwilling_messung_beginn` et `zwilling_messung_geste` : RLS, aucun droit direct.
+- Matrice 18 comptes : MA1, MA2 et le compte sans profil reçoivent 42501 partout. Seule exception, voulue : `eigene_meldungs_kanaele`, qui rend les canaux de l'appelant lui-même et que la policy des cloches appelle pour tout compte.
+
+## Corrections
+
+- `20261213650200_q7c_messung_haerten.sql` : ① et ②. Conditionnelle : rien n'est fait si MESURE est absente.
+- `20261213690000_q7c_search_path_hf2_hf5.sql` : `alter function … set search_path = ''` pour `glocke_empfaenger(text)`, `eigene_meldungs_kanaele()`, `konten_hotfix_akte_von(uuid)`, `konten_hotfix_garde()`, `konto_akte_verknuepfen(uuid, text)` et `konto_zweitkonto_deaktivieren(uuid)`. Leurs corps nomment déjà chaque objet par son schéma. Conditionnelle.
+  - **Numéro 690000 et non 6501xx, exprès** : rejoué dans l'ordre, un 6501xx passerait avant 670000 et 680000, dont le `create or replace` remettrait `public, pg_temp`.
+  - Autre voie, à ton choix : corriger la ligne `set search_path` dans 670000, 670100 et 680000 avant leur fusion. 690000 deviendrait alors sans objet, mais resterait sans effet.
+- Les deux inverses rendent l'état des branches et n'effacent rien.
+
+## Bancs des branches avec mes corrections (arbres de travail, sans rien pousser chez elles)
+
+- MESURE : `messung-alles-1213-pglite` 24/24 (UTC et Berlin).
+- HF2 @62dc952f76 : `hotfix-profil-1213-pglite` et `-transversal-pglite` 39/39.
+- HF5 : `konten-hotfix-1213-pglite` 18/18 (UTC et Berlin).
+- **Signalé, indépendant de mes corrections** : sur MESURE @c6c82792fd, `hotfix-profil-1213-pglite` ne monte pas son monde (« 630000 : function zwilling_verteil_profile(uuid) does not exist », 22 tests non joués). C'est déjà le cas sans mes fichiers : son monde ne joue pas 121300 avant 630000.
+
+## Bancs Q7c sur ma branche
+
+82 fichiers (voisins Q7b/Q7b-2, q7c, vertretung, scanners de migrations, zwilling 1213) : 82/82 fichiers et 815/815 tests verts en UTC **et** en Europe/Berlin.
