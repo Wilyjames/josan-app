@@ -1,0 +1,89 @@
+// ============================================================
+//  Z1 · D1 (13.12.2026) — LA BANDE ZWILLING DES MODULES EN PREMIUM (clé zwilling:premium_ueberall_1213 ; AUS : la bande
+//  zmb- d'hier). Même état (bandStand), mêmes gestes (go, Verbunden, simulateur), même protection de la paie (avancement
+//  seul, aucun objet, aucune personne). Ce qui change :
+//   · trois chiffres lisibles d'un coup d'œil (Punkte · Std. im Spiel · nicht gemessen), plus une phrase entassée ;
+//   · UNE action principale (« Zuerst »), la liste en action secondaire ;
+//   · la liste : statut par FORME (carré = dringend, triangle = wichtig, rond = Hinweis, pointillé = nicht gemessen) au
+//     lieu de pastilles « 1 / 1 / 2 » ambiguës ; le compte du fait dit « ×n » ; « Warum? » en frise.
+// ============================================================
+import { useState } from "react";
+import { tt } from "../../../i18n.js";
+import { warumKette, fadenObjekt } from "../etape5/gesten.js";
+import VerbundenKnopf from "../../smart/components/VerbundenKnopf.jsx";
+import { Zp, ZpKarte, ZpZahlen, ZpZahl, ZpAktion, ZpListe, ZpZeile, ZpStatus, ZwillingZeichen } from "./Teile.jsx";
+
+const MAX = 4;
+const tagKurz = (iso) => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ""));
+  if (!m) return String(iso || "");
+  return `${["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"][new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], 12)).getUTCDay()]} ${m[3]}.${m[2]}.`;
+};
+const SCHWERE = { rot: "gefahr", orange: "warn", info: "info" };
+const SCHWERE_TEXT = Object.freeze({ rot: "dringend", orange: "wichtig", info: "Hinweis" });
+const KETTE_WORT = Object.freeze({ fakt: "Festgestellt", ursache: "Ursache", ungemessen: "Nicht gemessen", ausloeser: "Auslöser", katalog: "Im Katalog", erstes: "Erstes Ereignis" });
+
+export function ZpWarum({ e, schutz }) {
+  const k = warumKette(e, { schutz });
+  return (
+    <details className="zp-warum" data-geste="warum">
+      <summary>{tt("Warum?")}</summary>
+      <ol className="zp-ursachen" aria-label={tt("Ursachenkette")}>
+        {k.map((x, i) => <li key={i} data-art={x.art}><small className="zp-zeile-meta">{tt(KETTE_WORT[x.art])}{x.eig ? ` · ${tt("von der Geschäftsführung gewählt")}` : ""}</small> {tt(x.text)}</li>)}
+      </ol>
+    </details>
+  );
+}
+
+export default function BandPremium({ s, view, drole, welt, go, listeOffen = false }) {
+  const [liste, setListe] = useState(!!listeOffen);
+  const [alle, setAlle] = useState(false);
+  const lohn = s.schutz === "lohn";
+  const gehe = (e) => { if (typeof go === "function") go(view, e && e.anker ? { anker: e.anker } : undefined); };
+  const sicht = alle ? s.faelle : s.faelle.slice(0, MAX);
+  const ruhig = !s.anzahl && !s.ungemessen;
+  return (
+    <section className="no-print" data-anker="zwilling.modul-band" data-view={view} aria-label={tt("Digitaler Zwilling")} style={{ margin: "0 0 14px" }}>
+      <Zp>
+        <ZpKarte held ton={s.schwere === "rot" ? "gefahr" : ruhig ? "ok" : undefined}>
+          <div className="zp-band">
+            <div className="zp-band-text">
+              <p className="zp-marke"><ZwillingZeichen g={14} />{tt("Zwilling")} · {tt(s.modul)}</p>
+              <p className="zp-satz">{tt(s.satz)}</p>
+            </div>
+            <ZpZahlen label={tt("Stand dieses Bildschirms")}>
+              <ZpZahl label={tt(s.anzahl === 1 ? "Punkt wartet" : "Punkte warten")} wert={String(s.anzahl)} ton={!s.anzahl ? "ok" : SCHWERE[s.schwere] || "warn"} fuss={s.schwere && s.anzahl ? tt(SCHWERE_TEXT[s.schwere]) : ruhig ? tt("ruhig") : ""} anker="zwilling.modul-band.anzahl" />
+              {!lohn ? <ZpZahl label={tt("Stunden im Spiel")} wert={s.stunden != null ? String(s.stunden).replace(".", ",") : null} einheit="h" ton={s.stunden ? "warn" : "ok"} anker="zwilling.modul-band.stunden" /> : null}
+              {s.ungemessen ? <ZpZahl label={tt("nicht gemessen")} wert={String(s.ungemessen)} ton="ungemessen" fuss={tt("nichts wird angenommen")} /> : null}
+            </ZpZahlen>
+          </div>
+          {s.beste || s.faelle.length || s.simulator ? (
+            <div className="zp-band-gesten">
+              {s.beste ? <ZpAktion data-geste="beste-aktion" onClick={() => gehe(s.beste)}>{tt("Zuerst")}: {tt(s.beste.text)}</ZpAktion> : null}
+              {s.faelle.length ? <ZpAktion art="sek" aria-expanded={liste} data-geste="liste" onClick={() => setListe(!liste)}>{tt(liste ? "Liste schließen" : `Was hier ansteht (${s.faelle.length})`)}</ZpAktion> : null}
+              {s.simulator ? <ZpAktion art="leise" data-geste="was-waere-wenn" onClick={() => { if (typeof go === "function") go(s.simulator.view); }}>{tt(s.simulator.text)}</ZpAktion> : null}
+            </div>
+          ) : null}
+          {s.faelle.length && liste ? (
+            <>
+              <ZpListe label={tt("Was hier ansteht · nach Wirkung")}>
+                {sicht.map((e, i) => {
+                  const objekt = lohn ? null : fadenObjekt(e, s.faden);
+                  const stand = e.nichtGemessen ? "ungemessen" : SCHWERE[e.schwere] || "info";
+                  return (
+                    <ZpZeile key={e.id} erst={i === 0} data-regel={e.regel} vorne={<ZpStatus stand={stand} />}
+                      titel={`${tt(e.text)}${e.anzahl > 1 && !lohn ? ` ×${e.anzahl}` : ""}`}
+                      meta={!lohn && (e.baustelle || e.tag) ? [e.baustelle, e.tag ? tagKurz(e.tag) : ""].filter(Boolean).join(" · ") : e.nichtGemessen ? tt("nicht gemessen") : ""}
+                      rechts={e.anker && typeof go === "function" ? <ZpAktion art="leise" data-geste="oeffnen" onClick={() => gehe(e)}>{tt("Öffnen")}</ZpAktion> : null}
+                      mehr={<div className="zp-chips"><ZpWarum e={e} schutz={s.schutz} />{objekt ? <VerbundenKnopf objekt={objekt} welt={welt} profil={drole} onGehZu={(a) => { if (typeof go === "function" && a && a.view) go(a.view, a.anker ? { anker: a.anker } : undefined); }} /> : null}</div>} />
+                  );
+                })}
+              </ZpListe>
+              {s.faelle.length > MAX ? <ZpAktion art="sek" breit data-geste="alle" onClick={() => setAlle(!alle)}>{tt(alle ? "Weniger zeigen" : `Alle ${s.faelle.length} zeigen`)}</ZpAktion> : null}
+            </>
+          ) : null}
+        </ZpKarte>
+      </Zp>
+    </section>
+  );
+}

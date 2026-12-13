@@ -20,6 +20,7 @@ import { ketteBauen } from "../../zwillingMa/kette.js";
 import { useZwillingQuellen } from "../../zwillingMa/quellen.js";
 import { raccord7An } from "./schalter.js";
 import { maStand, naechsteSchicht } from "./stimme.js";
+import { premiumUeberallAn } from "../premium/schalter.js"; import MaZwillingPremium from "../premium/MaZwillingPremium.jsx";   // Z1 D1 (13.12)
 import { maEinfachAn } from "../../maHeute/components/DeinStand.jsx";
 
 const CSS = `
@@ -126,7 +127,8 @@ export function MaTiroir({ s, naechste, onZu }) {
 }
 
 /** Le rendu, à partir d'un stand déjà calculé (bancs, scènes). */
-export function MaZwillingDarstellung({ s = null, naechste = null, offen: offenStart = false }) {
+export const MaZwillingDarstellung = (p) => (premiumUeberallAn() ? <MaZwillingPremium {...p} /> : <MaZwillingDarstellungHier {...p} />);   // Z1 D1 (13.12) : zwilling:premium_ueberall_1213 — AUS : le rendu d'hier
+function MaZwillingDarstellungHier({ s = null, naechste = null, offen: offenStart = false }) {
   const [offen, setOffen] = useState(!!offenStart);
   const n = s ? s.aufgaben.length : null, b = s ? s.betrifft.length : null;
   return (
