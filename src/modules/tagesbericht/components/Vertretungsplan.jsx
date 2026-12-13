@@ -41,7 +41,7 @@ const vertretungAnSicher = () => { try { return tagesberichtVertretungAn() === t
 
 /** La vue pure (bancs : appelée directement). `daten` = planProjizieren(…) ; `namen` = { profil_id: nom }. */
 export function VertretungsplanAnsicht({ daten, laedt = false, fehler = null, namen = {}, heute, onWoche = () => {}, onHeute = () => {},
-  formular = { profil_id: "", von: "", bis: "" }, onFormular = () => {}, onEintragen = () => {}, onNeuLaden = () => {}, laeuft = false, meldung = null, basisId = "vplan" }) {
+  formular = { profil_id: "", von: "", bis: "" }, onFormular = () => {}, onEintragen = () => {}, onNeuLaden = () => {}, laeuft = false, meldung = null, basisId = "vplan", ohneKacheln = false }) {   // HF4 (13.12) : ohneKacheln — la Lage premium porte les trois chiffres
   // banc 390 : le motif de « Heute vertreten » refusé, visible et lié au bouton (modèle JosanAbendKarte) ; le hook avant les retours
   const grundId = "tb-vplan-" + String(useId()).replace(/[^a-zA-Z0-9_-]/g, "") + "-grund";
   if (fehler) return <p className="tb-fehler" role="alert">{fehler.fehler}</p>;
@@ -75,11 +75,12 @@ export function VertretungsplanAnsicht({ daten, laedt = false, fehler = null, na
         <button type="button" className="tb-navi-heute" onClick={onHeute}>{tt("Heute")}</button>
       </nav>
 
+      {ohneKacheln ? null : (
       <div className="tb-kachel-reihe">
         <div className={"tb-kachel" + (ungedeckt.length ? " tb-vertr-alarm" : "")}><span className="tb-kachel-wert">{ungedeckt.length}</span><span className="tb-kachel-label">{tt("Tage ungedeckt (ab heute)")}</span></div>
         <div className="tb-kachel"><span className="tb-kachel-wert">{vertretenZahl}</span><span className="tb-kachel-label">{tt("Tage in Vertretung (ab heute)")}</span></div>
         <div className="tb-kachel"><span className="tb-kachel-wert">{ohneEnde.length}</span><span className="tb-kachel-label">{tt("Abwesenheiten ohne Ende")}</span></div>
-      </div>
+      </div>)}
 
       {daten.hinweise.length ? (
         <ul className="tb-vertr-hinweise" aria-label={tt("Hinweise")}>
@@ -188,6 +189,6 @@ export default function Vertretungsplan({ heute, namen = {}, onLage = null }) { 
     <VertretungsplanAnsicht daten={planProjizieren(plan, { heute })} laedt={laedt} fehler={fehler} namen={namen} heute={heute}
       onWoche={(n) => setAnker((a) => berlinTagPlus(a, 7 * n))} onHeute={() => setAnker(heute)}
       formular={formular} onFormular={setFormular} onEintragen={onEintragen} onNeuLaden={() => { setMeldung(null); vertretungNeuLaden(); }}
-      laeuft={laeuft} meldung={meldung} />
+      laeuft={laeuft} meldung={meldung} ohneKacheln={typeof onLage === "function"} />
   );
 }
