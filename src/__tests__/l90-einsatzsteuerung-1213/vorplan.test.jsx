@@ -5,11 +5,11 @@
 //   ② la clé zwilling:concept_reste_1213 : AUS → null (aucun nœud), AN → le tableau des 4 semaines, en allemand,
 //      sans <select> ni champ de date natif ; AkteAnsicht ne gagne que le montage (une ligne d'import, une ligne).
 //   ③ rien de la paie n'est lu (aucun import lohn, aucun montant).
-//   ④ (a) « Schicht besetzen » (Einsatztabelle, ImpaktVorschau geste schicht_besetzung, montage Z1R7 d'App.jsx, non
-//      touché) suit AUSSI zwilling:concept_reste_1213 ; les deux clés AUS : rien ; « urlaub » ne suit pas concept_reste.
+//   ④ (a) « Schicht besetzen » : déjà posé par Z1R7 (App.jsx l.10947) sous zwilling:raccord_7_1213 (pose 1, rang 9) —
+//      non rebranché (ordre Z1 13.12).
 //  DONNÉES INVENTÉES. Bancs UTC et Europe/Berlin.
 // ============================================================
-import { describe, it, expect, beforeEach, vi, afterEach } from "vitest";
+import { describe, it, expect, beforeEach } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import fs from "node:fs";
@@ -133,37 +133,13 @@ describe("③ rien de la paie", () => {
   });
 });
 
-describe("④ (a) le volet d'impact « Schicht besetzen » sous concept_reste", () => {
-  afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); });
-  async function lade(karte) {
-    vi.resetModules();
-    const ls = new Map();
-    vi.stubGlobal("localStorage", { getItem: (k) => (ls.has(k) ? ls.get(k) : null), setItem: (k, v) => ls.set(k, String(v)), removeItem: (k) => ls.delete(k), key: (i) => [...ls.keys()][i] ?? null, get length() { return ls.size; } });
-    (await import("../../data/backendFlag.js"))._readFromFuerBank(karte);
-    (await import("../../lib/schalterKarte.js")).schalterLeserSetzen(() => karte);
-    return (await import("../../modules/zwillingRegler/etape5/ImpaktVorschau.jsx")).default;
-  }
-  const SCH = { geste: "schicht_besetzung", schicht: { baustelle: "Baustelle Nord", datum: "2026-12-14", uhrzeit: "07:00-15:30", sid: "sid-7", personen: 2 }, welt: {}, profil: "einsatzleiter", lektionen: [] };
-  const URL = { geste: "urlaub", antrag: { id: "u1", typ: "urlaub", name: "Testperson A", von: "2026-12-14", bis: "2026-12-15" }, einsaetze: [], welt: {}, profil: "verwaltung", lektionen: [] };
-  it("les deux clés AUS : rien (comme hier)", async () => {
-    const IV = await lade({});
-    expect(renderToStaticMarkup(createElement(IV, SCH))).toBe("");
-  });
-  it("concept_reste AN : le volet de la Schicht, le même que sous raccord_7", async () => {
-    const a = renderToStaticMarkup(createElement(await lade({ "zwilling:concept_reste_1213": "an" }), SCH));
-    const b = renderToStaticMarkup(createElement(await lade({ "zwilling:raccord_7_1213": "an" }), SCH));
-    expect(a).toContain('data-geste="schicht_besetzung"');
-    expect(a).toContain("1 Schicht · 8,5 Std. laut Plan");
-    expect(a).toBe(b);
-  });
-  it("« urlaub » ne suit pas concept_reste", async () => {
-    const IV = await lade({ "zwilling:concept_reste_1213": "an" });
-    expect(renderToStaticMarkup(createElement(IV, URL))).toBe("");
-  });
-  it("App.jsx : le montage Z1R7 de la ligne 10947 inchangé, aucune ligne ajoutée", () => {
+describe("④ (a) le volet d'impact « Schicht besetzen » : déjà posé (Z1R7, raccord_7 de la pose 1), non rebranché", () => {
+  it("App.jsx l.10947 porte le montage, aucune ligne ajoutée ; ImpaktVorschau ne suit pas concept_reste", () => {
     const app = fs.readFileSync(path.join(process.cwd(), "src", "legacy", "App.jsx"), "utf8");
     expect(app.split("\n").length - (app.endsWith("\n") ? 1 : 0)).toBe(22520);
     expect(app.split("\n")[10946]).toContain('<ImpaktVorschau geste="schicht_besetzung"');
+    const iv = fs.readFileSync(path.join(process.cwd(), "src", "modules", "zwillingRegler", "etape5", "ImpaktVorschau.jsx"), "utf8");
+    expect(iv).not.toMatch(/conceptResteAn/);
+    expect(iv).toMatch(/R7_GESTEN\.includes\(geste\) \? raccord7An\(\)/);
   });
 });
-
