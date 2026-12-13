@@ -83,7 +83,8 @@ const STYLE_MA = lesen("src/modules/ma-profil/profilStil.js") + lesen("src/modul
   // HF design (13.12) : la feuille `z36-*` des raccordements 3 et 6 (Z36_CSS de zwillingRegler/r36/stil.js), posée en <style> par
   // chacun de ses cinq écrans (BilanzStunden, LehrenNebenan, RadarKurzKarte, VorschlagWirkung, WirkungsRang : `<style>{Z36_CSS}</style>`)
   // — absente de `css`, lue ici comme ReglerSeite.jsx. Une classe qu'elle ne définit pas reste rouge.
-  + lesen("src/modules/zwillingRegler/r36/stil.js")
+  // HOTFIX 3 (13.12) : les feuilles premium `zpl-*` / `zr-*` du Regler, posées en <style> par PremiumStil et ReglerHuelle.
+  + lesen("src/modules/zwillingRegler/r36/stil.js") + lesen("src/modules/zwillingRegler/premium/leitstandStil.js") + lesen("src/modules/zwillingRegler/reglerPremium/stil.js")
   // Z1 D1 (13.12) : premium/stil.js (ZP_CSS, posée dans <head> par <ZpStil/>) — absente de `css`. Une classe qu'elle ne définit pas reste rouge.
   + lesen("src/modules/zwillingRegler/premium/stil.js");   // B1+B5 (29.11) : importée par BelegAblehnen/BelegTeilannahme · M9 (29.11) : erfahrungWahl.css, importée par ErfahrungAbschnitt.jsx
 

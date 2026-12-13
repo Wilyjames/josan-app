@@ -63,6 +63,12 @@ const DOMAENEN = ["planung", "notifications", "chat", "kraftstoff", "ln", "lohn"
 // EXT-28 (28.10.2026) : un schalter par famille de fichiers, prime sur « dateien »
 // pour sa famille (lib/dateienSpeicher.js dateienModusAus ; #36, Variante a).
 const DATEI_SCHALTER = ["dateien_file", "dateien_foto"];
+// Z1 audit-fix 13.12.2026 : clés verrouillées par la propriétaire — même liste que src/lib/gesperrteSchalter.js
+// (banc gesperrte-schalter-audit-fix-1213 : les deux listes restent égales). Ni « domaine », ni « domaine:wert ».
+const GESPERRT = ["notifications:kv", "verlauf:kv", "tagesbericht:datenschutz", "tagesbericht:aufbewahrung_loeschen",
+  "netz:testmodus_1201", "planung:arbzg_streng", "planung:woche_archivieren", "plan:treffpunkt_nur_uk_kraft", "josan.arbzg_tor",
+  "ui:responsive_gesamt", "netz:qe_saisie_1202", "gf:profil_v2", "auth:ma_sitzung_id", "zeit:zf_mineurs",
+  "rechte:gesundheit_lesen_katalog_1122", "kvs:lohnsaetze"];
 const FUNKTION_VERSION = "konfig 2026-11-12.1";   // S-EDGE-14, S-EDGE-16, T23
 
 // ---- s2:rechtUrteil — ein Fehler der Prüfung ist ein NEIN, nie ein Repli.
@@ -228,6 +234,7 @@ const behandeln = async (req: Request): Promise<Response> => {
     if (body?.action === "setzen") {
       const domain = String(body.domain || "");
       const wert = String(body.wert || "");
+      if (GESPERRT.includes(domain) || GESPERRT.includes(domain + ":" + wert)) return json({ error: "Von der Inhaberin gesperrt." }, 403);
       if (!DOMAENEN.includes(domain) && !DATEI_SCHALTER.includes(domain)) return json({ error: "Unbekannte Domäne: " + domain }, 400);
       // P15 (26.10.2026) : le journal passe par un état intermédiaire « dual »
       // (KV + table, lecture unie) avant « tables ». Les autres domaines n'en

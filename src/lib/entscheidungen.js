@@ -1649,14 +1649,14 @@ export const SCHALTER_REGELN = Object.freeze([
 function regelnMitSchalter() {
   let karte = {};
   try { karte = readFromKarte() || {}; } catch { karte = {}; }
-  const an = [...SCHALTER_REGELN, ...C2_REGELN].filter((r) => karte[r.schalter] === "an");   // TB C2 (26.11) : + les règles neuves, chacune sous SA clé
+  const an = [...SCHALTER_REGELN, ...C2_REGELN, ...N3_REGELN].filter((r) => karte[r.schalter] === "an" || (r.auchSchalter && karte[r.auchSchalter] === "an"));   // TB C2 (26.11) : + les règles neuves, chacune sous SA clé ; Z1 N3 (13.12) : + N3_REGELN, et `auchSchalter` (une 2e clé qui allume la règle)
   return an.length ? [...ENTSCHEIDUNG_REGELN, ...an] : ENTSCHEIDUNG_REGELN;
 }
 
 /** Une règle à interrupteur par son code (connue même AUS : rien ne la produit alors). */
 function schalterRegelVon(code) {
   const c = String(code || "");
-  return SCHALTER_REGELN.find((r) => r.regel === c) || C2_REGELN.find((r) => r.regel === c) || null;
+  return SCHALTER_REGELN.find((r) => r.regel === c) || C2_REGELN.find((r) => r.regel === c) || N3_REGELN.find((r) => r.regel === c) || null;   // Z1 N3 (13.12)
 }
 
 /** Un interrupteur SMART lu sur la carte read_from : « an » seulement ; carte
@@ -1719,13 +1719,13 @@ export const C2_REGELN = Object.freeze([
     schwere: "orange", ic: "🚐", impakt: "termin", schicht: "plan", ziel: "fzzuord", besitzer: "fuhrpark",
     text: "Fahrzeug benötigt", abschluss: "Für alle Tage ist ein passendes Fahrzeug zugeordnet, oder der Auto-Bedarf ist entfernt.",
     ursache: "Für einen Einsatz mit Auto-Bedarf im Plan ist kein passendes Fahrzeug zugeordnet." }),
-  c2({ regel: "rechnung_fehlt", schalter: C2_SCHALTER.rechnung_fehlt, quellen: ["rechnungFehlt"],
+  c2({ regel: "rechnung_fehlt", schalter: C2_SCHALTER.rechnung_fehlt, quellen: ["rechnungFehlt"], auchSchalter: "business:rechnung_fehlt_alle_wochen_1213", pastilleSchalter: "business:rechnung_fehlt_alle_wochen_1213",   // Z1 N3 HAUT 6 : la clé N3 allume la règle (toutes les semaines à LN accepté) ET la compte au menu
     schwere: "orange", ic: "🧾", impakt: "geld", schicht: "plan", ziel: "plan", besitzer: "lnb",
     text: "Rechnung fehlt", abschluss: "Die Baustelle trägt eine Rechnungs-Nr. oder den RE-Haken.",
     ursache: "Eine aktive Baustelle dieser Woche hat weder Rechnungs-Nr. noch RE-Haken." }),
 ]);
 /** Compte au menu ? Une règle `pastille: false` (TB C2) jamais. */
-function mitPastille(e) { const r = e && regelVon(e.regel); return !r || r.pastille !== false; }
+function mitPastille(e) { const r = e && regelVon(e.regel); if (r && r.pastille === false && r.pastilleSchalter) { try { if ((readFromKarte() || {})[r.pastilleSchalter] === "an") return true; } catch { /* carte illisible : AUS */ } } return !r || r.pastille !== false; }   // Z1 N3 (13.12) : `pastilleSchalter` AN → la règle compte au menu
 import { fristWirkt } from "../modules/zwillingRegler/leitstand/fristenWirken.js";   // Z1 (13.12) : clé zwilling:fristen_wirken_1213 — import en bas (aucune ligne décalée)
 
 /** Z1 · CORRECTIF (13.12.2026, clé zwilling:profil_regelkreis_1213, déjà allumée) — CE QUE MESURE UN OBJECTIF DE PROFIL.
@@ -1775,3 +1775,24 @@ export function regelkreisLesen(profil, regeln, welt, nurRechtEin = nurRechtAn()
   }
   return out;
 }
+// ------------------------------------------------------------
+//  Z1 · LOT N3 (13.12.2026) — LES RÈGLES DES CIRCUITS MÉTIER (audit app-BUSINESS-1213). Chacune sous SA clé, AUS par défaut ;
+//  la source n'est livrée que par useC2Quellen (nurWennGefragt) quand la clé est AN et que le profil a le droit de la lire.
+//  Elles COMPTENT au menu (pastille) : un fait d'argent ou de loi qui ne compte pas ne se voit pas (constat du lot).
+//  Aucune règle de paie ; aucune donnée de santé dans les textes (BG : le fait et l'échéance, jamais le corps ni l'AU).
+// ------------------------------------------------------------
+export const N3_REGEL_SCHALTER = Object.freeze({
+  rechnung_ueberfaellig: "business:rechnung_ueberfaellig_1213",
+  bg_anzeige_frist: "business:bg_unfallanzeige_frist_1213",
+});
+const n3 = (r) => Object.freeze({ herkunft: "z1-n3", nurWennGefragt: true, ...r });
+export const N3_REGELN = Object.freeze([
+  n3({ regel: "rechnung_ueberfaellig", schalter: N3_REGEL_SCHALTER.rechnung_ueberfaellig, quellen: ["rechnungUeberfaellig"],
+    schwere: "orange", ic: "⏰", impakt: "geld", schicht: "beleg", ziel: "finanzen", besitzer: "chefin",
+    text: "Rechnung überfällig — Zahlung nachfassen", abschluss: "Die Rechnung ist bezahlt (Register oder Zahlungseingang) oder storniert.",
+    ursache: "Das Zahlungsziel einer Rechnung ist überschritten; sie ist weder bezahlt noch storniert. Der Fall bleibt, bis eines davon eintritt." }),
+  n3({ regel: "bg_anzeige_frist", schalter: N3_REGEL_SCHALTER.bg_anzeige_frist, quellen: ["bgAnzeigeFrist"],
+    schwere: "rot", ic: "📋", impakt: "sicherheit", schicht: "beleg", ziel: "medizinisch", besitzer: "verwaltung",
+    text: "BG-Unfallanzeige prüfen (Frist 3 Tage)", abschluss: "Die BG-Unfallanzeige ist erstattet oder als nicht nötig vermerkt.",
+    ursache: "Zu einem Arbeitsunfall im Verbandbuch ist über die BG-Unfallanzeige noch nicht entschieden (§ 193 SGB VII: drei Tage)." }),
+]);

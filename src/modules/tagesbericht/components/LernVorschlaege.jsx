@@ -10,7 +10,7 @@
 //  Écran : texte brut (jamais d'HTML), cibles 44 px (tb-knopf), classes tb-lernen-* (§21 de la feuille).
 // ============================================================
 /* eslint-disable react-refresh/only-export-components -- les textes et le geste `entscheiden` sont exportés pour le banc lernen-vorschlaege */
-import { useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { DiktatFuer, diktatOnlineSichtbar } from "./DiktatKnopf.jsx";   // F4b : le micro en ligne (clé tagesbericht:diktat_online ; éteinte : rien)
 import { heuteIso } from "../../../lib/dates.js";
@@ -141,7 +141,7 @@ export function LernVorschlaegeAnsicht({ vorschlaege = [], darf = false, laedt =
 /** @param {{ heute?: string, namen?: Object<string,string>, weitereNamen?: string[] }} props
  *  `namen` : { profil_id: nom } des comptes (TagesberichteTeam) ; `weitereNamen` : d'autres noms connus de l'app
  *  (la coque peut les passer). Ils ne servent qu'à ÉCARTER un texte, jamais à l'afficher. */
-export default function LernVorschlaege({ heute: heuteVorgabe, namen = {}, weitereNamen = [] } = {}) {
+export default function LernVorschlaege({ heute: heuteVorgabe, namen = {}, weitereNamen = [], onLage = null } = {}) {   // HF4 (13.12) : onLage (absent : rien)
   const heute = heuteVorgabe || heuteIso();
   const z = lernZeitraum(heute);
   const { stamm } = useStamm();
@@ -154,6 +154,8 @@ export default function LernVorschlaege({ heute: heuteVorgabe, namen = {}, weite
     namen: alleNamen, heute,
   }), [l.quellen, l.entscheide, stamm, alleNamen, heute]);
   const darf = !!(l.entscheide && l.entscheide.darf_entscheiden === true);
+  const lageSig = onLage ? vorschlaege.map(idVon).join("\n") : "";   // HF4 : la liste change de référence à chaque rendu (weitereNamen = []) — on compare son contenu
+  useEffect(() => { if (typeof onLage === "function") onLage({ vorschlaege, darf, laedt: !!l.laedt, fehler: l.fehler ? (l.fehler.fehler || String(l.fehler)) : null }); }, [onLage, lageSig, darf, l.laedt, l.fehler]);   // eslint-disable-line react-hooks/exhaustive-deps -- HF4 : le contenu (lageSig), pas la référence
 
   const onSenden = async (modus, v) => {
     const r = await entscheiden({ modus, vorschlag: v, titel: offen && offen.titel, grund: offen && offen.grund, annehmen: l.annehmen, ablehnen: l.ablehnen });
