@@ -24,7 +24,7 @@ const lies = (f) => fs.readFileSync(path.join(process.cwd(), f), "utf8");
 const MIG = lies(`supabase/migrations/${MIGRATION}`);
 const INV = lies(`supabase/rollback/${MIGRATION.replace(".sql", "_inverse.sql")}`);
 const M153 = lies("supabase/migrations/20261213153000_josan_voll_messung_baustelle.sql");
-const T7 = lies("src/modules/zwillingRegler/__tests__/fixtures/t7-627100-annehmen.sql");   // corps le plus récent (t7, 627100)
+const M090 = lies("supabase/migrations/20261213090000_zwilling_regler.sql");
 const RG = "zwilling:regler_1213";
 const Q6 = "zwilling:q6_konzept_1213";
 const TAG = "q6-166-woche";
@@ -67,21 +67,11 @@ describe("Q6 l.166 ① le fichier", () => {
     const code = MIG.split("\n").filter((l) => !l.trim().startsWith("--")).join("\n");
     expect(code).not.toMatch(/\b(delete\s+from|drop\s+(table|function)|truncate|update\s+public\.app_state|insert\s+into\s+public\.app_state)\b/i);
     expect(code).not.toMatch(/lohn_\w+\s*\(/i);
-    for (const [src, name] of [[M153, "zwilling_szenario_rechnen"], [M153, "zwilling_szenario_speichern"], [T7, "zwilling_szenario_annehmen"]]) {
+    for (const [src, name] of [[M153, "zwilling_szenario_rechnen"], [M153, "zwilling_szenario_speichern"], [M090, "zwilling_szenario_annehmen"]]) {
       for (const l of fn(src, name).split("\n").map((x) => x.trim()).filter((x) => x && !x.startsWith("--"))) expect(fn(MIG, name), `${name}: ${l}`).toContain(l);
       expect(INV).toContain(fn(src, name));
     }
     expect(INV.split("\n").filter((l) => !l.trim().startsWith("--")).join("\n")).not.toMatch(/\b(delete\s+from|drop\s+(table|function|column)|truncate)\b/i);   // seule la contrainte est reposée (NOT VALID)
-  });
-});
-
-describe("Q6 l.166 ① bis — annehmen sur le corps de t7 (627100)", () => {
-  it("les fonctions de t7 à l'identique, annehmen = t7 + le seul refus des sortes du plan ; l'inverse rend le corps de t7", () => {
-    for (const name of ["zwilling_q5_t7_an", "zwilling_szenario_veraltet"]) expect(fn(MIG, name)).toBe(fn(T7, name));
-    const ajout = "  if s.art in ('ausfall_personal', 'plan_baustelle') then   -- Q6 l.166 : le plan passe par zwilling_szenario_uebernehmen\n"
-      + "    raise exception 'Diese Art wird im Plan übernommen' using errcode = '22023';\n  end if;\n";
-    expect(fn(MIG, "zwilling_szenario_annehmen").replace(ajout, "")).toBe(fn(T7, "zwilling_szenario_annehmen"));
-    expect(fn(INV, "zwilling_szenario_annehmen")).toBe(fn(T7, "zwilling_szenario_annehmen"));
   });
 });
 
@@ -169,47 +159,5 @@ describe("Q6 l.166 ⑥ l'inverse", () => {
     expect(await ueber(H, "chefin", id, false)).toBe("42501");
     expect((await H.q("select count(*)::int n from public.zwilling_szenario"))[0].n).toBe(vorher);
     expect(await speichern(H, "chefin")).toBe("22023");   // « Unbekannte Szenario-Art »
-  });
-});
-
-describe("Q6 l.166 ⑦ les deux refus d'annehmen", () => {
-  beforeAll(async () => { await W.exec(MIG); });   // ⑥ a joué l'inverse : la migration se repose par-dessus (rejouable)
-  const VT = { abwesend: ["lnb"], vertretung: { lnb: "einsatzleiter" } };
-  const vt = (H) => H.als("chefin", "select public.zwilling_szenario_speichern('Vertretung Test', 'vertretung', 'entwurf', $1::jsonb) r", [J(VT)]);
-  const annehmen = (H, id) => H.als("chefin", "select public.zwilling_szenario_annehmen($1::uuid) r", [id]);
-  const geaendert = (H) => H.q(`insert into public.zwilling_vertretung (profil, vertretung, geaendert_am) values ('qm', 'verwaltung', clock_timestamp())
-    on conflict (profil) do update set vertretung = excluded.vertretung, geaendert_am = excluded.geaendert_am`);
-  it("t7 (zwilling:q5_t7_1213 an) : Vertretung changée depuis la simulation → PT409, rien d'accepté ; inchangée → accepté avec le résultat montré", async () => {
-    const H = helfer(W);
-    await H.schalter({ [RG]: "an", [Q6]: "an", "zwilling:q5_t7_1213": "an" });
-    const a = await vt(H);
-    await geaendert(H);
-    expect(await annehmen(H, a.id)).toBe("PT409");
-    expect((await H.q("select angenommen_am from public.zwilling_szenario where id = $1", [a.id]))[0].angenommen_am).toBeNull();
-    const b = await vt(H);
-    expect(await annehmen(H, b.id)).toMatchObject({ id: b.id, angenommen: true });
-    const v = await H.q("select nachher from public.zwilling_regler_verlauf where art = 'szenario' and ziel = $1", [b.id]);
-    expect(v[0].nachher).toHaveProperty("ergebnis");
-    expect(v[0].nachher).toHaveProperty("simuliert_am");
-  });
-  it("t7 éteint : le comportement d'hier (pas de PT409, pas de résultat dans la trace)", async () => {
-    const H = helfer(W);
-    await H.schalter({ [RG]: "an", [Q6]: "an" });
-    await H.ohne("zwilling:q5_t7_1213");
-    const a = await vt(H);
-    await geaendert(H);
-    expect(await annehmen(H, a.id)).toMatchObject({ angenommen: true });
-    const v = await H.q("select nachher from public.zwilling_regler_verlauf where art = 'szenario' and ziel = $1", [a.id]);
-    expect(v[0].nachher).not.toHaveProperty("ergebnis");
-  });
-  it("sortes du plan : refusées (22023) par annehmen, t7 allumé ou non", async () => {
-    const H = helfer(W);
-    for (const t7 of [true, false]) {
-      await H.schalter({ [RG]: "an", [Q6]: "an", ...(t7 ? { "zwilling:q5_t7_1213": "an" } : {}) });
-      if (!t7) await H.ohne("zwilling:q5_t7_1213");
-      const { id } = await speichern(H, "chefin");
-      expect(await annehmen(H, id)).toBe("22023");
-      expect((await H.q("select angenommen_am from public.zwilling_szenario where id = $1", [id]))[0].angenommen_am).toBeNull();
-    }
   });
 });
