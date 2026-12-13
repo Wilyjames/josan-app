@@ -9,6 +9,13 @@
 //  bout — et chaque réponse se corrige par le chiffre MESURÉ. Une question dont la réponse n'est pas mesurée
 //  n'est pas posée. Rien n'est écrit : on la refait autant de fois qu'on veut (« rejouable »).
 //
+//  N2 · 13.12 (ligne 82, suite) : les DÉCISIONS réelles de la semaine close entrent aussi dans l'Übung. Le Verlauf
+//  relie maintenant chaque geste à l'objet du Zwilling (q5t7/gesteObjekt.js : gesteEreignis — jamais l'auteur, le
+//  détail ni le motif ; jamais paie, santé, absences, Zeitbefund, accident, personne). Trois questions de plus,
+//  posées seulement quand le chiffre est mesuré : le Bereich qui a le plus décidé, la décision la plus fréquente,
+//  combien de Schichten ont été touchées (uebung/vorwocheEntscheidungen.js, chargé à la demande, clé allumée). La
+//  réponse est le chiffre compté ; rien n'est écrit.
+//
 //  Pur. Clé zwilling:vorwoche_uebung_1213 (AUS : l'écran ne l'appelle pas).
 // ============================================================
 import { schalterAn } from "../../../data/backendFlag.js";
@@ -30,9 +37,11 @@ const zahl = (x) => (typeof x === "number" && Number.isFinite(x) ? x : null);
  * @param r  la lecture du Leitstand pour la Vorwoche : { kette: { glieder, engpass, ende, basis, luecke }, bed: [...] }
  * @returns  null (rien de mesuré) | { fragen: [{ id, frage, optionen: [{ key, text }], richtig, erklaerung }] }
  */
-export function vorwocheUebung(r) {
+export function vorwocheUebung(r, dazuFragen = null) {   // N2 13.12 : `dazuFragen` = les questions des décisions (vorwocheEntscheidungen.js, chargé à la demande)
   const kette = r && r.kette;
-  if (!kette || !Array.isArray(kette.glieder)) return null;
+  const ketteDa = !!kette && Array.isArray(kette.glieder);
+  const dazu = Array.isArray(dazuFragen) ? dazuFragen : [];
+  if (!ketteDa) return dazu.length ? { fragen: dazu } : null;
   const fragen = [];
 
   // ① Le maillon qui a perdu le plus (le Engpass mesuré) parmi trois maillons mesurés.
@@ -62,6 +71,7 @@ export function vorwocheUebung(r) {
       optionen: [{ key: "wenig", text: "Weniger als die Hälfte" }, { key: "viel", text: "Die Hälfte oder mehr" }], richtig: anteil < 0.5 ? "wenig" : "viel",
       erklaerung: `${h(ende)} von ${h(basis)} beauftragt (${Math.round(anteil * 100)} %).` });
   }
+  fragen.push(...dazu);
   return fragen.length ? { fragen } : null;
 }
 
