@@ -55,9 +55,16 @@ function ohne1058c(rel, s) {
     s = s.replace('import AblaufKontrolle from "../../zwillingRegler/etape6/components/AblaufKontrolle.jsx";   // Z1 étape 6 (13.12) : clé zwilling:ablauf_kontrolle_1213 (AUS : rien rendu)\n', "");
     s = s.replace("      <AblaufKontrolle />{/* Z1 étape 6 : zwilling:ablauf_kontrolle_1213 — AUS : null */}\n\n", "");
     s = s.replace('import { verteilungAn } from "../../zwillingRegler/stand.js";   // Z1 (13.12)\n', "");
+    // Z1 raccordement 6 (13.12, clé zwilling:raccord_36_1213) : le Radar en carte courte — paires exactes.
+    s = s.replace('import { useRadarLage, radarLageLesen, radarRecht } from "../radarRepository.js"; import { r36An } from "../../zwillingRegler/r36/schalter.js"; import RadarKurzKarte from "../../zwillingRegler/r36/RadarKurzKarte.jsx";   /* Z1 raccordement 6 (13.12) : le Radar en carte courte, clé zwilling:raccord_36_1213 (AUS : la carte d\'hier) */ ', 'import { useRadarLage, radarLageLesen } from "../radarRepository.js"; ');
+    s = s.replace("{r36An() ? <RadarKurzKarte r={radar} recht={radarRecht(drole)} onGehZu={radarOeffnenErlaubt(drole) ? onGehZu : null} /> : <RadarKarte r={radar} onGehZu={radarOeffnenErlaubt(drole) ? onGehZu : null} />}", "<RadarKarte r={radar} onGehZu={radarOeffnenErlaubt(drole) ? onGehZu : null} />");
     // Z1 étape 3 (13.12, clé zwilling:stundenkette_1213) : la chaîne de l'heure en tête du Leitstand — paires exactes.
     s = s.replace(/import StundenKette from "\.\.\/\.\.\/zwillingRegler\/components\/StundenKette\.jsx";[^\n]*\n/, "");
     s = s.replace(/ {6}\{stundenKetteAn\(\) && [^\n]*\n/, "");
+    // Z1 fix2 (13.12, clé zwilling:leitstand_voll_1213) : Leitstand et objectifs du ch. 11 — pas de 1058-c : retirés aussi (paires exactes).
+    s = s.replace(/ {6}\{\(drole === "chefin" \|\| drole === "master"\) && leitstandAn\(\) [^\n]*\n/, "");
+    s = s.replace(/ {6}\{leitstandAn\(\) \? <ProfilZieleVoll [^\n]*\n/, "");
+    s = s.replace(/\nimport Leitstand from "\.\.\/\.\.\/zwillingRegler\/leitstand\/Leitstand\.jsx";[^\n]*\n/, "\n");
     s = s.replace("function Erledigen({ zeilen, onGehZu, ruhig = null }) {\n  const offen = ruhig === null ? zeilen.filter((z) => !z.fertig).length : ruhig ? 0 : 1;   // Z1 (13.12) : clé zwilling:katalog_verteilung_1213 — « Alles erledigt » seulement si TOUT est vrai (AUS : ruhig null, hier)",
       "function Erledigen({ zeilen, onGehZu }) {\n  const offen = zeilen.filter((z) => !z.fertig).length;");
     { const a = s.indexOf("  // Z1 · étape 1 (clé zwilling:katalog_verteilung_1213) : une seule vérité"); const e = "  const zuTun = nOffen > 0;";

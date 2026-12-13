@@ -6,7 +6,7 @@
 //  Lecture tombée : `null` (« nicht gemessen ») — jamais un zéro inventé. AUS : rien n'est lu.
 // ============================================================
 import { useEffect, useState } from "react";
-import { stundenKetteAn } from "./stundenKette.js";
+import { stundenKetteAn } from "./stundenKette.js"; import { wahrheitAn } from "./kettePremium/wahrheit.js";
 import { isoDay, weekTagFor } from "../../lib/dates.js";
 
 export const REFUS = Object.freeze({
@@ -79,6 +79,22 @@ async function wochenImFenster(vonMontag, bisMontag) {
 }
 
 /**
+ * HF1 (13.12, clé fix:stundenkette_wahrheit_1213) — les lectures de la vérité : chaque magasin par `sGetStand` (une lecture
+ * tombée vaut `null`, « nicht gemessen », jamais un `{}` qui se lirait « rien constaté ») et le plan des 4 semaines à venir.
+ * `lnState` est relu de la même façon : un repli muet ne doit pas faire « 0 h nachgewiesen ».
+ */
+export async function wahrLesen(montag, heute, { stand = null } = {}) {
+  const lies = stand || (await import("../../lib/storage.js")).sGetStand;
+  const eins = async (k) => { try { const r = await lies(k, null); return r && !r.gefallen && r.wert && typeof r.wert === "object" ? r.wert : null; } catch { return null; } };
+  const bis = new Date(`${montag}T12:00:00Z`); bis.setUTCDate(bis.getUTCDate() + 7 * 4);
+  const [durch, ist, anwesen, lnState, zukunft] = await Promise.all([
+    eins("state:durchfuehrung"), eins("state:ist"), eins("state:anwesen"), eins("state:ln"),
+    wochenImFenster(montag, bis.toISOString().slice(0, 10)).catch(() => null),
+  ]);
+  return { durch, ist, anwesen, lnState, zukunft, heute };
+}
+
+/**
  * Le crochet de l'écran : { weeks, lnState, soll, stand } ou null tant que rien n'est lu. `lesen` : la porte (bancs, scène).
  * `heute` : le jour de Berlin (ISO).
  */
@@ -102,6 +118,7 @@ export function useStundenKetteDaten(heute, { lesen = null } = {}) {
           sollLesen(),
         ]);
         r = { weeks, lnState, soll: soll && !soll.fehler ? soll : null, stand: new Date().toISOString() };
+        if (wahrheitAn()) Object.assign(r, await wahrLesen(mo, heute));   // HF1 (fix:stundenkette_wahrheit_1213) : les magasins du constat et le plan à venir, lus explicitement
       }
       if (lebt) setD(r);
     })();

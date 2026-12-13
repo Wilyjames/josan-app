@@ -40,7 +40,7 @@ const CSS = `
 .lnvv-anh{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:var(--sp-2)}
 .lnvv-pdf{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:var(--sp-3);padding:var(--sp-3);border:1px solid var(--linie-weich);border-radius:var(--r-m);background:var(--flaeche-hoch);transition:border-color .15s ease,box-shadow .15s ease,transform .15s ease}
 .lnvv-pdf:hover{border-color:var(--linie);box-shadow:var(--sh-1)}
-.lnvv-ikone{width:40px;height:48px;border-radius:8px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:7px;box-sizing:border-box;background:var(--st-gefahr-fl);color:var(--st-gefahr);font-size:10px;font-weight:var(--fw-text);letter-spacing:.6px;position:relative}
+.lnvv-ikone{width:40px;height:48px;border-radius:8px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:7px;box-sizing:border-box;background:var(--st-gefahr-fl);color:var(--st-gefahr);font-size:var(--fs-xxs);font-weight:var(--fw-text);letter-spacing:.6px;position:relative}
 .lnvv-ikone::before{content:"";position:absolute;top:0;right:0;width:12px;height:12px;background:linear-gradient(225deg,var(--flaeche-hoch) 50%,transparent 50%);border-bottom-left-radius:4px}
 .lnvv-pdf-t{min-width:0;display:flex;flex-direction:column;gap:3px}
 .lnvv-name{font-size:var(--fs-md);font-weight:var(--fw-text);color:var(--tinte);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums}

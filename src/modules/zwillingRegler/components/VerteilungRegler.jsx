@@ -56,7 +56,7 @@ const CSS = `
 .zvr-kopf-zeile{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--tbd-s3);min-width:0}
 .zvr-kopf h2{margin:0;font-size:var(--tbd-t-xl);font-weight:700;letter-spacing:-.01em;color:var(--tbd-ink)}
 .zvr-kopf p{margin:4px 0 0;font-size:var(--tbd-t-sm);line-height:1.45;color:var(--tbd-body)}
-.zvr-zu{flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border:1px solid var(--tbd-line);border-radius:999px;background:var(--tbd-card);color:var(--tbd-ink);font-size:20px;line-height:1;cursor:pointer}
+.zvr-zu{flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border:1px solid var(--tbd-line);border-radius:999px;background:var(--tbd-card);color:var(--tbd-ink);font-size:var(--fs-2xl);line-height:1;cursor:pointer}
 .zvr-zu:hover{background:var(--tbd-bg)}
 .zvr-zahlen{display:flex;flex-wrap:wrap;gap:var(--tbd-s2) var(--tbd-s5);margin:0;padding:0;list-style:none;font-size:var(--tbd-t-xs);color:var(--tbd-muted)}
 .zvr-zahlen strong{font-size:var(--tbd-t-md);color:var(--tbd-ink);font-variant-numeric:tabular-nums;margin-right:4px}
