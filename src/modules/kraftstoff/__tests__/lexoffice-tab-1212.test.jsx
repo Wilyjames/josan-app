@@ -105,6 +105,9 @@ describe("① la clé", () => {
 // Les paires ajoutées (texte d'aujourd'hui → texte d'hier) : les retirer rend le fichier d'hier, au md5 près.
 const PAARE = {
   "../components/KraftstoffLeitstand.jsx": { md5: "23823be293ececa15f2c537c825edaf4", paare: [
+    // Z1 F5b (13.12) : le panneau Kraftstoff du Zwilling (clé zwilling:modul_verhalten_1213) n'est pas du lot lexoffice : ses deux ajouts sont retirés aussi.
+    ['import KraftstoffZwillingPanel from "../../zwillingRegler/verhalten/KraftstoffZwilling.jsx"; /* Z1 F5b (13.12) : zwilling:modul_verhalten_1213, profil principal « kraftstoff » seul */ ', ""],
+    ['<KraftstoffZwillingPanel drole={drole} anfragen={lt.anfragen} transaktionen={lt.transaktionen} fahrzeuge={fahrzeuge} weeks={weeks} mitarbeiter={mitarbeiter} preisEurL={preisEurL} zuLexoffice={lxTab ? () => setSeg("lexoffice") : null} />', ""],
     ['import { lexofficeTabAn, KF_BEREICHE_1212, KF_REITER_LABEL_1212 } from "../lexofficeTab1212.js"; import LeitstandLexoffice from "./LeitstandLexoffice.jsx"; import { useLexofficeTabZahl } from "../lexofficeTabKarte.js";   // M3 12.12 kraftstoff:lexoffice_tab_1212 (AUS : les tables d\'hier, rien de monté)\n', ""],
     ['import { KF_BEREICHE as KF_BEREICHE_BASIS, KF_REITER_LABEL as KF_REITER_LABEL_BASIS } from "../kfBereiche.js";', 'import { KF_BEREICHE, KF_REITER_LABEL } from "../kfBereiche.js";'],
     [`  // M3 12.12 kraftstoff:lexoffice_tab_1212 — AN : l'onglet « Lexoffice » (Bereich Belege & Geld) rassemble tout l'envoi vers

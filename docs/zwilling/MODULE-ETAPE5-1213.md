@@ -31,10 +31,10 @@ banc `modul-band-1213` (et `modul-verhalten-1213` pour les comportements) ; capt
 | todos | Abläufe & Koordination | Aufgaben | Aufgaben entstehen aus einer Abweichung, hängen an ihrem Objekt und werden nach Wirkung gereiht. | — | geplant | schicht, baustelle | — | banc |
 | todosall | Abläufe & Koordination | Aufgaben | Aufgaben entstehen aus einer Abweichung, hängen an ihrem Objekt und werden nach Wirkung gereiht. | — | geplant | schicht, baustelle | — | banc |
 | berichte | Abläufe & Koordination | Berichte | Kritische Berichte mit ihrer Ursachenkette; der Tagesbericht ist mit dem vorbelegt, was wirklich getan wurde. | — | geplant | schicht, baustelle | — | banc |
-| ln | LN & Projekte | Leistungsnachweise | LN aus Plan und Durchführung vorbereitet, vor dem Versand geprüft, Rücklauf vorhergesagt. | — | geplant | schicht, baustelle | — | banc |
-| postfach | LN & Projekte | LN-Postfach | Erwartete LN, die noch nicht da sind, mit dem richtigen Zeitpunkt zum Nachfassen. | — | geplant | schicht, baustelle | — | banc |
-| projekte | LN & Projekte | Projekte | LV-Hülle bis zum Ende der Baustelle vorhergesagt; Nachtrag rechtzeitig; Funktion außerhalb des LV schon beim Planen. | — | geplant | baustelle | — | banc |
-| fuel | Geld | Kraftstoff | Tankbeleg mit der geplanten Fahrt und dem Fahrzeug abgeglichen; geprüfte Belege gesammelt zum Versand an Lexoffice. | — | geplant | baustelle | — | banc |
+| ln | LN & Projekte | Leistungsnachweise | LN aus Plan und Durchführung vorbereitet, vor dem Versand geprüft, Rücklauf vorhergesagt. | `ln_vorbereitet_geprueft` | fait sous zwilling:modul_verhalten_1213 | schicht, baustelle | — | banc |
+| postfach | LN & Projekte | LN-Postfach | Erwartete LN, die noch nicht da sind, mit dem richtigen Zeitpunkt zum Nachfassen. | `ln_postfach_erwartet` | fait sous zwilling:modul_verhalten_1213 | schicht, baustelle | — | banc |
+| projekte | LN & Projekte | Projekte | LV-Hülle bis zum Ende der Baustelle vorhergesagt; Nachtrag rechtzeitig; Funktion außerhalb des LV schon beim Planen. | `projekte_huelle` | fait sous zwilling:modul_verhalten_1213 | baustelle | — | banc |
+| fuel | Geld | Kraftstoff | Tankbeleg mit der geplanten Fahrt und dem Fahrzeug abgeglichen; geprüfte Belege gesammelt zum Versand an Lexoffice. | `kraftstoff_plan` | fait sous zwilling:modul_verhalten_1213 | baustelle | — | banc |
 | lohn | Geld | Lohn | Nur der Fortschritt: was die Freigabe blockiert. Keine Rechnung, kein Lohnbetrag. **(avancement seul)** | — | fait (bande) | — | — | banc |
 | lohnauto | Geld | Lohn | Nur der Fortschritt: was die Freigabe blockiert. Keine Rechnung, kein Lohnbetrag. **(avancement seul)** | — | fait (bande) | — | — | banc |
 | lohnmonat | Geld | Lohn | Nur der Fortschritt: was den Monatsabschluss blockiert. Keine Rechnung, kein Lohnbetrag. **(avancement seul)** | — | fait (bande) | — | — | banc + capture |
@@ -48,21 +48,21 @@ banc `modul-band-1213` (et `modul-verhalten-1213` pour les comportements) ; capt
 | quartal | Geld | Statistik | Das Quartal, gemessen und vorhergesagt. | — | geplant | — | — | banc |
 | monat | Geld | Statistik | Der Monat, gemessen und vorhergesagt. | — | geplant | — | — | banc |
 | bilanz | Geld | Bilanz | Was diese Woche verhindert wurde, in Stunden. | — | geplant | — | — | banc |
-| fzliste | Ressourcen | Fuhrpark | Fahrzeug aus dem Plan vorgeschlagen; TÜV und Führerschein gegen künftige Schichten geprüft. | — | geplant | schicht, baustelle | — | banc |
-| fzzuord | Ressourcen | Fuhrpark | Fahrzeug aus dem Plan vorgeschlagen; ein Schaden macht es unverfügbar und ordnet die Fahrten neu. | — | geplant | schicht, baustelle | — | banc |
-| fzprotokoll | Ressourcen | Fuhrpark | Übergaben und Schäden mit ihrer Wirkung auf die Fahrten. | — | geplant | schicht, baustelle | — | banc |
+| fzliste | Ressourcen | Fuhrpark | Fahrzeug aus dem Plan vorgeschlagen; TÜV und Führerschein gegen künftige Schichten geprüft. | `fuhrpark_plan` | fait sous zwilling:modul_verhalten_1213 | schicht, baustelle | — | banc |
+| fzzuord | Ressourcen | Fuhrpark | Fahrzeug aus dem Plan vorgeschlagen; ein Schaden macht es unverfügbar und ordnet die Fahrten neu. | `fuhrpark_plan` | fait sous zwilling:modul_verhalten_1213 | schicht, baustelle | — | banc |
+| fzprotokoll | Ressourcen | Fuhrpark | Übergaben und Schäden mit ihrer Wirkung auf die Fahrten. | `fuhrpark_plan` | fait sous zwilling:modul_verhalten_1213 | schicht, baustelle | — | banc |
 | fzpostfach | Ressourcen | Fuhrpark | Eingänge des Fuhrparks an ihrem Fahrzeug. | — | geplant | schicht, baustelle | — | banc |
-| fzfuehrerschein | Ressourcen | Fuhrpark | Führerscheine gegen die künftigen Schichten geprüft, bevor sie ablaufen. | — | geplant | schicht, baustelle | — | banc |
-| fzadac | Ressourcen | Fuhrpark | Pannen mit ihrer Wirkung auf die Schichten. | — | geplant | schicht, baustelle | — | banc |
-| fzwartung | Ressourcen | Fuhrpark | TÜV und Wartung gegen die künftigen Schichten geprüft. | — | geplant | schicht, baustelle | — | banc |
-| fzereignis | Ressourcen | Fuhrpark | Ereignisse am Fahrzeug mit ihrer Wirkung auf die Fahrten. | — | geplant | schicht, baustelle | — | banc |
+| fzfuehrerschein | Ressourcen | Fuhrpark | Führerscheine gegen die künftigen Schichten geprüft, bevor sie ablaufen. | `fuhrpark_plan` | fait sous zwilling:modul_verhalten_1213 | schicht, baustelle | — | banc |
+| fzadac | Ressourcen | Fuhrpark | Pannen mit ihrer Wirkung auf die Schichten. | `fuhrpark_plan` | fait sous zwilling:modul_verhalten_1213 | schicht, baustelle | — | banc |
+| fzwartung | Ressourcen | Fuhrpark | TÜV und Wartung gegen die künftigen Schichten geprüft. | `fuhrpark_plan` | fait sous zwilling:modul_verhalten_1213 | schicht, baustelle | — | banc |
+| fzereignis | Ressourcen | Fuhrpark | Ereignisse am Fahrzeug mit ihrer Wirkung auf die Fahrten. | `fuhrpark_plan` | fait sous zwilling:modul_verhalten_1213 | schicht, baustelle | — | banc |
 | fzfahrten | Ressourcen | Fuhrpark | Fahrten gegen den Plan abgeglichen. | — | geplant | schicht, baustelle | — | banc |
-| fzversicherung | Ressourcen | Fuhrpark | Versicherungen vor ihrem Ablauf. | — | geplant | schicht, baustelle | — | banc |
+| fzversicherung | Ressourcen | Fuhrpark | Versicherungen vor ihrem Ablauf. | `fuhrpark_plan` | fait sous zwilling:modul_verhalten_1213 | schicht, baustelle | — | banc |
 | fzkosten | Ressourcen | Fuhrpark | Kosten je Fahrzeug, gemessen und vorhergesagt. | — | geplant | schicht, baustelle | — | banc |
-| fahrgemeinschaft | Ressourcen | Fahrgemeinschaft | Gruppen bei jeder Planänderung neu gerechnet, bester Kompromiss der Kilometer. | — | geplant | schicht, baustelle | plan | banc |
-| material | Ressourcen | Material | Bedarf aus Plan und Projektierung; Mindestbestand vorhergesagt; Rückgaben am Baustellenende. | — | geplant | baustelle | — | banc + capture |
-| matverfolgung | Ressourcen | Material | Rückgaben am Baustellenende ausgelöst, überfällige Rückgaben zuerst. | — | geplant | baustelle | — | banc |
-| unterkunft | Ressourcen | Unterkunft | Unterkunft oder Tankgeld verglichen; Buchungen folgen dem Plan; bezahltes leeres Bett gemeldet. | — | geplant | baustelle | plan | banc + capture |
+| fahrgemeinschaft | Ressourcen | Fahrgemeinschaft | Gruppen bei jeder Planänderung neu gerechnet, bester Kompromiss der Kilometer. | `fahrgemeinschaft_plan` | fait sous zwilling:modul_verhalten_1213 | schicht, baustelle | plan | banc |
+| material | Ressourcen | Material | Bedarf aus Plan und Projektierung; Mindestbestand vorhergesagt; Rückgaben am Baustellenende. | `material_bestand` | fait sous zwilling:modul_verhalten_1213 | baustelle | — | banc + capture |
+| matverfolgung | Ressourcen | Material | Rückgaben am Baustellenende ausgelöst, überfällige Rückgaben zuerst. | `material_rueckgaben` | fait sous zwilling:modul_verhalten_1213 | baustelle | — | banc |
+| unterkunft | Ressourcen | Unterkunft | Unterkunft oder Tankgeld verglichen; Buchungen folgen dem Plan; bezahltes leeres Bett gemeldet. | `unterkunft_plan` | fait sous zwilling:modul_verhalten_1213 | baustelle | plan | banc + capture |
 | stamm | Verwaltung & Konformität | Stammdaten | Nachweise gegen den künftigen Plan; ein Eintritt startet die Aufnahme, ein Austritt listet die neu zu besetzenden Schichten. | — | geplant | — | — | banc |
 | dokumente | Verwaltung & Konformität | Pflichten · Nachweise | Nachweise gegen den künftigen Plan geprüft, bevor sie ablaufen. | — | geplant | schicht | — | banc |
 | schulungen | Verwaltung & Konformität | Schulungen | Fehlende Unterweisungen als rote Bedingung vor der Schicht. | — | geplant | schicht | — | banc |

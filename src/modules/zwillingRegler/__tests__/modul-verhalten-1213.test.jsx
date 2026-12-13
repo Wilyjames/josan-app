@@ -232,6 +232,6 @@ describe("⑤ le registre et la phrase", () => {
       expect(bandStand({ profil: "chefin", view: v, faelle: [], verhaltenAn: true }).geplant, v).toBe(false);
       expect(bandStand({ profil: "chefin", view: v, faelle: [], verhaltenAn: false }).geplant, v).toBe(true);
     }
-    for (const v of ["material", "fuel", "unterkunft", "fzliste", "projekte"]) expect(satzStand(v, { an: true }), v).toBe("geplant");
+    for (const v of ["abwesenheiten"]) expect(satzStand(v, { an: true }), v).toBe("geplant");   // F5b : seul « Einsatz freigeben » (AbwesenheitenView, garde de paie) reste geplant
   });
 });

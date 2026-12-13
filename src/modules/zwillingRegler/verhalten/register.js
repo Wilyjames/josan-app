@@ -18,6 +18,16 @@ export const VERHALTEN = Object.freeze({
   bestaetigung_risiko: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/bestaetigungRisiko.js", montiert: ["src/modules/bestaetigung/components/UnbestaetigtBoard.jsx"], text: "Bestätigungen mit Risiko zuerst, nach den Antwortgewohnheiten; Schichten bis Montag ohne Zusage gemeldet" }),
   durchfuehrung_abgleich: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/planIstAbgleich.js", montiert: ["src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx"], text: "Nur Widersprüche zwischen Plan und Ist; Übereinstimmendes gesammelt zur Feststellung" }),
   bestaetigung_erinnerung: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/erinnerungZeitpunkt.js", montiert: ["src/legacy/App.jsx"], text: "Erinnerung zum richtigen Zeitpunkt, nach der gewohnten Antwortzeit jeder Person" }),
+  ln_vorbereitet_geprueft: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/lnZwilling.js", montiert: ["src/modules/ln/components/LnPruefPanel.jsx"], text: "LN aus Plan und Durchführung vorbereitet, vor dem Versand geprüft (Auftragsnummer, Funktionen, Unterschrift), Rücklauf vorhergesagt, Nachfassen zum richtigen Zeitpunkt" }),
+  ln_postfach_erwartet: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/lnZwilling.js", montiert: ["src/modules/dateien/components/BaustellenPostfach.jsx"], text: "Erwartete LN, die noch nicht da sind, mit dem richtigen Zeitpunkt zum Nachfassen" }),
+  fuhrpark_plan: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/fuhrparkZwilling.js", montiert: ["src/modules/fuhrpark/components/FuhrparkBereich.jsx"], text: "Fahrzeug aus dem Plan vorgeschlagen; TÜV, Führerschein und Versicherung gegen die künftigen Schichten; ein offener Schaden macht das Fahrzeug unverfügbar und ordnet die Fahrten neu" }),
+  unterkunft_plan: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/unterkunftZwilling.js", montiert: ["src/modules/unterkunft/components/UnterkunftBereich.jsx"], text: "Buchungen gegen den Plan, bezahltes leeres Bett und Kapazität gemeldet; Unterkunft oder Tankgeld bleibt der Vergleich des Schirms" }),
+  fahrgemeinschaft_plan: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js", montiert: ["src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx"], text: "Gruppen bei jeder Planänderung und jeder Absage neu gerechnet, die übrigen Mitfahrer genannt, bester Kompromiss der Kilometer" }),
+  material_bestand: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/materialZwilling.js", montiert: ["src/modules/material/components/MaterialModulKopf.jsx"], text: "Bedarf aus dem Plan; Mindestbestand vorhergesagt; Rückgaben am Baustellenende ausgelöst (der Bedarf der Projektierung bleibt im Lager-Abgleich der Projektierung)" }),
+  material_rueckgaben: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/materialZwilling.js", montiert: ["src/modules/material/components/MaterialVerfolgung.jsx"], text: "Rückgaben am Baustellenende ausgelöst, überfällige zuerst" }),
+  projekte_huelle: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/projekteZwilling.js", montiert: ["src/modules/projekte/components/ProjekteBereich.jsx"], text: "LV-Hülle bis zum Ende vorhergesagt, Nachtrag rechtzeitig, Funktion außerhalb des LV schon beim Planen" }),
+  projektierung_bedarf: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/projekteZwilling.js", montiert: ["src/modules/projektierung/components/ProjektierungBereich.jsx"], text: "Bedarf an Personen, Funktionen und Material aus dem gelesenen Sicherungsplan, gegen die Vorplanung" }),
+  kraftstoff_plan: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/kraftstoffZwilling.js", montiert: ["src/modules/kraftstoff/components/KraftstoffLeitstand.jsx", "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx"], text: "Anfrage und Tankbeleg gegen die geplante Fahrt, Verbrauch gegen das Fahrzeug, geprüfte Belege gesammelt an Lexoffice — Betrag nur im Kraftstoff-Leitstand und in der eigenen Anfrage" }),
   zeitbefund_abgleich: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/planIstAbgleich.js", montiert: ["src/modules/zeitbefund/components/Zeiterfassung.jsx"], text: "Plan, Präsenz, Check-in per Telefon, LN, Durchführung und gemeldete Stunden abgeglichen; nur Abweichungen; Freigabe vorgeschlagen" }),
 });
 
@@ -25,6 +35,16 @@ export const VERHALTEN = Object.freeze({
 export const VERHALTEN_JE_VIEW = Object.freeze({
   unbest: Object.freeze(["bestaetigung_risiko"]),
   wa: Object.freeze(["bestaetigung_erinnerung"]),
+  ln: Object.freeze(["ln_vorbereitet_geprueft"]),
+  unterkunft: Object.freeze(["unterkunft_plan"]),
+  projekte: Object.freeze(["projekte_huelle"]),
+  // projektierung : pas de fiche dans etape5/modulKarte.js (module derrière projektierung:modul) — le comportement projektierung_bedarf reste au registre, monté sur son écran.
+  material: Object.freeze(["material_bestand"]),
+  fuel: Object.freeze(["kraftstoff_plan"]),
+  matverfolgung: Object.freeze(["material_rueckgaben"]),
+  fahrgemeinschaft: Object.freeze(["fahrgemeinschaft_plan"]),
+  ...Object.fromEntries(["fzliste", "fzzuord", "fzprotokoll", "fzfuehrerschein", "fzadac", "fzwartung", "fzereignis", "fzversicherung"].map((v) => [v, Object.freeze(["fuhrpark_plan"])])),
+  postfach: Object.freeze(["ln_postfach_erwartet"]),
   durchfuehrung: Object.freeze(["durchfuehrung_abgleich", "zeitbefund_abgleich"]),
   lohn: Object.freeze(["band"]),
   lohnauto: Object.freeze(["band"]),

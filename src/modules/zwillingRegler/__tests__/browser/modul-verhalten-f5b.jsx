@@ -10,6 +10,7 @@ import { setDemo } from "../../../../lib/storage.js";
 import { _readFromFuerBank } from "../../../../data/backendFlag.js";
 import ZwillingBefund from "../../verhalten/ZwillingBefund.jsx";
 import { SZENEN } from "./f5b-szenen.js";
+import "../../../kraftstoff/kf-design-1211.css";   // la feuille du module Kraftstoff (scène kraftstoff : la ligne dans la propre demande)
 
 const q = new URLSearchParams(location.search);
 const an = q.get("an") !== "0";

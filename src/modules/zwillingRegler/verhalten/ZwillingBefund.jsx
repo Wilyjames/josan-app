@@ -25,9 +25,9 @@ export const ZVH_RUHIG_CSS = `
 .zvh-ruhig-t .zvh-ueber{white-space:nowrap}
 .zvh-ruhig-t b{font-size:14.5px;font-weight:650;overflow-wrap:anywhere}
 .zvh-ruhig-t span.zvh-sub{font-size:13px}
-.zvh-warum-zeile{grid-column:2;margin-top:2px}
+.zvh-warum-zeile{margin-left:10px;vertical-align:baseline}.zvh-warum-zeile>summary{min-height:0!important;padding:0!important}.zvh-warum-zeile[open]{display:block;margin-left:0}
+.zvh-kopf>.zvh-k{max-width:100%}@media(max-width:640px){.zvh-kopf>.zvh-k{white-space:normal;text-align:center;line-height:1.3;padding:10px 14px}}
 .zvh-z[data-ton=info]{border-left-color:var(--st-info)}.zvh-z[data-ton=ok]{border-left-color:var(--st-ok)}.zvh-z[data-ton=ok] .zvh-grund{color:var(--st-ok)}
-@media(max-width:640px){.zvh-warum-zeile{grid-column:1}}
 `;
 
 function Ruhig({ anker, ueber, text, sub, fehler = false }) {
@@ -61,13 +61,12 @@ function Zeilen({ zeilen, label }) {
           <li key={z.key || i} className="zvh-z" data-ton={z.ton || "orange"} data-anker="zwilling.befund-zeile">
             <span className="zvh-tag">{z.tag ? tt(String(z.tag)) : ""}{z.klein ? <small>{tt(String(z.klein))}</small> : null}</span>
             <span className="zvh-was">{z.wer ? <b>{z.wer}</b> : null}{z.was ? `${z.wer ? " · " : ""}${tt(z.was)}` : ""}</span>
-            <span className="zvh-grund">{tt(z.grund || "")}</span>
-            {z.warum && z.warum.length ? (
+            <span className="zvh-grund">{tt(z.grund || "")}{z.warum && z.warum.length ? (
               <details className="zvh-warum zvh-warum-zeile">
                 <summary><span className="zvh-warum-t">{tt("Warum?")}</span></summary>
                 <ul className="zvh-gruende" aria-label={tt("Warum?")}>{z.warum.map((g, j) => <li key={j}>{tt(g)}</li>)}</ul>
               </details>
-            ) : null}
+            ) : null}</span>
           </li>
         ))}
       </ul>
