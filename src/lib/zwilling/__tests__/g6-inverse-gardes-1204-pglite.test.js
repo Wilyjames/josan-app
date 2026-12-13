@@ -132,6 +132,8 @@ async function poseRueckwaerts(db) {
     expect({ f, marke: !!b && marken.some((m) => b.includes(m)) }).toEqual({ f, marke: false });
   }
 }
+/** Une copie de `o` sans la clé `k`. */
+const ohne = (o, k) => Object.fromEntries(Object.entries(o || {}).filter(([x]) => x !== k));
 /** Le corps posé par la PREMIÈRE migration de SANS_AUCH qui crée `name` (sa dernière définition dans ce fichier), ou null. */
 function geburt(name) {
   for (const f of SANS_AUCH) {
@@ -204,7 +206,7 @@ describe("décision M10 120 : 100050⁻¹, 201900⁻¹, 201910⁻¹ gardés cont
       const t16 = lies(`supabase/migrations/${datei("20261204200500")}.sql`);
       const t16Korpus = t16.slice(t16.indexOf("as $$", t16.indexOf("create or replace function public.netz_verteilung_an()")) + 5, t16.indexOf("$$;", t16.indexOf("create or replace function public.netz_verteilung_an()")));
       expect(sans["netz_verteilung_an()"]?.s).toBe(t16Korpus);
-      const { ["netz_verteilung_an()"]: _t16, ...sansOhneT16 } = sans;
+      const sansOhneT16 = ohne(sans, "netz_verteilung_an()");
       // N3 : les restées = BLEIBEN, exactement ; N1 : chacune créée par une migration de SANS_AUCH
       const NEU_NACH = new Set(SANS_AUCH.flatMap((f) => [...lies(`supabase/migrations/${f}`).matchAll(/create or replace function public\.([a-z_0-9]+)\(/gi)].map((m) => m[1])));
       const uebrig = Object.keys(nachKette).filter((k) => !(k in sans));
@@ -214,8 +216,7 @@ describe("décision M10 120 : 100050⁻¹, 201900⁻¹, 201910⁻¹ gardés cont
         const g = geburt(k.slice(0, k.indexOf("(")));
         expect(g, `${k} : née d'une migration de SANS_AUCH`).not.toBeNull();
         expect(nachKette[k].s, `${k} : le corps posé par ${g.f}, à l'octet`).toBe(g.s);
-        const { s: _s1, ...attrNach } = nachKette[k]; const { s: _s2, ...attrVorher } = vorher[k];
-        expect(attrNach, `${k} : attributs d'avant`).toEqual(attrVorher);
+        expect(ohne(nachKette[k], "s"), `${k} : attributs d'avant`).toEqual(ohne(vorher[k], "s"));
         delete nachKette[k];
       }
       expect(nachKette).toEqual(sansOhneT16);   // ② monde SANS, à l'octet (fonctions publiques)
