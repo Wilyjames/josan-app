@@ -132,3 +132,30 @@ describe("Q6 l.136/143 ⑥ les écrans", () => {
     expect(v).not.toMatch(/nicht gemessen/i);
   });
 });
+
+// HF3 (demande Z1, 13.12) : un seul simulateur. UNE Machbarkeit (simulieren : un Auftrag → son besoin sur le plan ; sinon la
+// semaine, F2B) ; les sortes de Q6 du Vergleich F2B passent par simulierenQ6, jamais par l'ancien format du serveur F2B.
+describe("HF3 un seul simulateur", () => {
+  it("une seule Machbarkeit : simulierenQ6 = simulieren (même calcul), une seule entrée dans les listes", async () => {
+    AN();
+    const w = welt();
+    expect(simulierenQ6("machbarkeit", { auftrag: w.auftrag }, simKopie({ ...w }))).toEqual(simulieren("machbarkeit", { auftrag: w.auftrag }, simKopie({ ...w })));
+    expect([...SIM_ARTEN, ...SIM_ARTEN_Q6].filter((a) => a.key === "machbarkeit")).toHaveLength(1);
+    expect(SIM_ARTEN_Q6.map((a) => a.key)).toEqual(["ersatz", "einstellung"]);
+    const s = src("../leitstand/simulator.js");
+    expect(s.match(/machbarkeit\(\{ auftrag:/g)).toHaveLength(1);
+    expect(s.match(/wochePruefen\(\{ week:/g)).toHaveLength(1);
+  });
+  it("Vergleich F2B : les sortes de Q6 → simulierenQ6, aucun appel au serveur F2B", async () => {
+    AN();
+    const { simulierenGemeinsam, Q6_ARTEN, SERVER_ART } = await import("../leitstand/simulator.js");
+    expect(Q6_ARTEN).toEqual(["ausfall_personal", "ablauf_ausfall", "fahrgemeinschaft"]);
+    expect(Object.keys(SERVER_ART)).toEqual(["plan_baustelle"]);
+    const w = welt();
+    let n = 0;
+    const r = await simulierenGemeinsam("ausfall_personal", { funktion: "100 SI", anzahl: 1 }, { week: w.weeks[0], modus: "training" }, async () => { n += 1; return {}; });
+    expect(n).toBe(0);
+    expect(r).toEqual(simulierenQ6("ausfall_personal", { funktion: "100 SI", anzahl: 1 }, { week: w.weeks[0], modus: "training" }));
+    expect(r.annehmbar).toBe(false);   // passé par simulierenQ6 (Übung marquée)
+  });
+});
