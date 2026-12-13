@@ -54,10 +54,16 @@ règle pure `rechne(daten)`, ligne calme, ligne de panne ; AUS = `null`, rien lu
   rôles autorisés) ; Geld (statzuord, statkosten, kosten, rentab, defizit — aucun montant de paie).
 - Moniteur 21:9 (2560 × 1080) : au-delà de 1800 px les lignes passent en deux colonnes. Captures 2560/1920/1440/390.
 
-**Reste geplant (honnêtement non fait)** : plan, antr, finanzen, bilanz, cockpit (hôtes dans App.jsx, non faits dans ce
-lot) ; abwesenheiten (AbwesenheitenView.jsx sous garde de paie) ; todos (règle prête, non montée) ; ziele (aucun Ist
-mesuré) ; dokumentation, datencenter (aucune jointure lisible) ; notation (évaluation de personnes, laissée) ; verlauf,
-speicher (rückgängig non codé), diagnose (aucune prévision enregistrée), msgs (aucune porte ne crée de tâche), berichte
-(Tagesbericht vorbelegt : module tagesbericht hors lot) — la part manquante est inscrite `codiert: false`.
+**AN — tour 2 (lot F5b, 13.12)** — invalidation ciblée ; todos, msgs (message → tâche), berichte (Tagesbericht
+prérempli) ; verlauf rückgängig ; diagnose (prévision enregistrée, fermée au serveur par 20261213710000) ; ziele (Ist
+mesuré) ; dokumentation/datencenter (document → objet) ; Krankmeldung → remplacement, Arbeitsunfall → GF ; plan
+(Abdeckung, Ersatz nach Wirkung HF3), antr, finanzen, bilanz, cockpit par la couche App F5B (relais
+`src/modules/zwillingRegler/f5bAppHosts.js`) ; WaErinnerung HF3 en tête de WhatsAppExport. gfcockpit rendu à HF3.
 
-**Retour** : `read_from` sans la clé (ou ≠ "an"). Aucune migration.
+**Reste geplant (honnêtement non fait)** : plan (Wirkung vor dem Speichern) ; abwesenheiten (garde de paie) ; berichte
+(Ist du check-in) ; dokumentation (Leitfäden) ; notation (évaluation de personnes, laissée) ; speicher (rückgängig sans
+inverse sûr) — la part manquante est inscrite `codiert: false`.
+
+**Retour** : `read_from` sans la clé (ou ≠ "an"). Une migration additive (20261213710000, inverse
+`supabase/rollback/20261213710000_zwilling_vorhersage_schliessen_inverse.sql`, sans DELETE) : elle ne dépend pas de la
+clé et reste en place.

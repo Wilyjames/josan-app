@@ -78,16 +78,30 @@ Ils sont tous rouges de la même façon sur la base 4d17486fcb (vérifié dans u
 
 Pour interaction.invalidation-clefs, la racine de requête « zwilling » n'a pas d'invalidation ciblée. C'était déjà signalé à la base (fix 5) ; mes panneaux ajoutent des lecteurs à la même entrée. À trancher par Z1 : une invalidation ciblée de « zwilling », ou les clés des modules.
 
+## Tour 2 (13.12.2026, base origin/z1/zwilling-fusion-1213)
+
+Un commit par point, bancs UTC + Berlin verts à chaque sha, poussés sur z1/f5b-module-1213 :
+- **9246482606** — invalidation ciblée : plus aucune lecture sous la racine « zwilling » ; les lectures vivent sous les racines que leurs écrivains invalident déjà (bestaetigung, ln, antraege).
+- **464bf5f7ca** — todos (règle montée), msgs (porte message → tâche), berichte (Tagesbericht prérempli).
+- **a0ddd2440b** — verlauf : rückgängig là où l'acte a un inverse sûr ; diagnose : la prévision est enregistrée (la première ne change jamais) ; ziele : Ist mesuré (MESURE ne publie pas d'Ist par Koordination-Ziel, rien n'est doublé).
+- **9752217967** — dokumentation/datencenter : lien document → objet ; Krankmeldung → remplacement (sans contenu de santé) ; Arbeitsunfall → alarme à la GF.
+- **aae91a88f6** — KettenZwillingPanel retiré de GfCockpit : une seule chaîne, le GfKette de HF3 ; gfcockpit rendu à HF3 dans le registre.
+- **16f992bc92** — couche App F5B (App.jsx 22520 lignes, lignes modifiées seulement, `_patchStand` + `F5B-APP-PATCH.md`, aucune mention de `verhalten/` : relais `src/modules/zwillingRegler/f5bAppHosts.js`) ; pièces HF3 (Ersatz nach Wirkung dans plan et cockpit, WaErinnerung en tête de WhatsAppExport) ; antr, finanzen, bilanz, cockpit faits.
+- **(ce commit)** — `state:zwilling-vorhersage` fermée au serveur : migration additive `20261213710000` (écriture sonder.vollzugriff, lecture ansicht.diagnose ou sonder.vollzugriff, trigger trg_19v : une semaine figée n'est jamais réécrite, même par la Leitung) ; inverse sans DELETE (`supabase/rollback/…_inverse.sql`) ; vertretung-pglite à jour ; banc `vorhersage-schliessen-1213`.
+
+Limites du tour 2 :
+- La migration serveur Ersatz de HF3 (640300) n'est pas sur cette branche : d'ici sa fusion le panneau Ersatz affiche le refus en allemand, jamais un faux classement.
+- wa : mon entrée `bestaetigung_erinnerung` et `wa_erinnerung` de HF3 font doublon à la fusion — n'en garder qu'une.
+- L'inverse SQL laisse la ligne d'écriture (la retirer demanderait un DELETE dans la config de droits) ; la fenêtre des 52 semaines du client laisse sortir la plus ancienne semaine.
+- Le banc d'hygiène qui compte les triggers d'app_state passe de 129 à 130, commentaire daté et assertion sur trg_19v.
+
 ## Ce qui reste « geplant », et pourquoi
 
 C'est dit honnêtement dans le registre, avec la part manquante en `codiert: false` :
-- **plan, antr, finanzen, bilanz, cockpit** : hôtes dans App.jsx, pas faits dans ce lot.
+- **plan** : « Wirkung jeder Änderung vor dem Speichern » (le Wochenplan enregistre cellule par cellule, sans aperçu).
 - **abwesenheiten** : sous la garde de la paie, consigne respectée.
-- **todos** : règle prête, pas montée.
-- **ziele** : il n'y a aucun Ist mesuré.
-- **dokumentation, datencenter** : pas de lien lisible entre un document et son objet.
+- **berichte** : le Ist du check-in dans le Tagesbericht n'est pas codé.
+- **dokumentation** : les Leitfäden ne sont pas codés.
 - **notation** : c'est une évaluation de personnes, je n'y ai rien ajouté.
-- **verlauf, speicher** : « rückgängig » n'est pas codé.
-- **diagnose** : aucune prévision n'est enregistrée, donc on ne peut pas la comparer.
-- **msgs** : aucune porte de l'écran ne crée de tâche.
-- **berichte** : le Tagesbericht pré-rempli dépend du module tagesbericht, hors lot.
+- **speicher** : « rückgängig » n'a pas d'inverse sûr ici.
+- **gfcockpit** : rendu à HF3 (GfKette).

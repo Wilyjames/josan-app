@@ -5,7 +5,8 @@
 //
 //  UNE CLÉ, UNE FILE — l'idiome de smart/bilanzRepository.js mot pour mot : « state:zwilling-vorhersage » dans
 //  app_state, lue par `sGet`, écrite par `sSet` (la version voyage avec), chaque écriture par `seriellesRepository`.
-//  AUCUNE migration : une clé app_state de plus, sous la porte de stockage existante.
+//  Le serveur la ferme (20261213710000_zwilling_vorhersage_schliessen.sql) : écriture sonder.vollzugriff, lecture
+//  ansicht.diagnose ou sonder.vollzugriff, et une semaine figée n'y est jamais réécrite (trg_19v, 42501).
 //
 //  QUI ÉCRIT : le geste « Vorhersage festhalten » du panneau Diagnose (un clic, jamais automatique), pour les
 //  profils à plein accès (droit `sonder.vollzugriff`, standard Administration et Geschäftsführung — la Diagnose
