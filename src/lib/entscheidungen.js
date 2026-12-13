@@ -93,7 +93,8 @@ import { DAYS, berlinTag } from "./dates.js";
 // la file reste celle d'avant.
 import { rechtOderStandard } from "./rechteSpeicher.js";
 import { schalterAn, readFromKarte } from "../data/backendFlag.js";   // SMART CH7 (12.11.) : readFromKarte pour les règles à interrupteur (fin de fichier)
-import { katalogVerteilung, katalogProfileFuerRegel, empfangsProfile } from "../modules/zwillingRegler/stand.js";   // Z1 (13.12) : le catalogue distribue (clé zwilling:katalog_verteilung_1213, AUS = rien)
+import { katalogVerteilung, katalogProfileFuerRegel, empfangsProfile } from "../modules/zwillingRegler/stand.js";
+import { zustandAn, zustandMischen, zustandBeobachten, messungAus } from "../modules/zwillingZustand/zustand.js";   // Z1 (13.12) étape 2 : un seul état (clé zwilling:ein_zustand_1213, AUS = rien)   // Z1 (13.12) : le catalogue distribue (clé zwilling:katalog_verteilung_1213, AUS = rien)
 export const NUR_RECHT_SCHALTER = "entscheidungen:nur_recht";
 const nurRechtAn = () => { try { return schalterAn(NUR_RECHT_SCHALTER); } catch { return false; } };
 
@@ -1358,6 +1359,34 @@ function regelDarf(r, p, ein) {
 }
 
 export function entscheidungenFuer(profil, welt, nurRechtEin = nurRechtAn()) {
+  if (zustandAn()) return entscheidungenMitZustand(profil, welt, nurRechtEin);   // Z1 (13.12) étape 2 : AUS → la fonction d'hier, à l'octet
+  return entscheidungenFuerLokal(profil, welt, nurRechtEin);
+}
+
+/** Z1 · ÉTAPE 2 (13.12.2026) — UN SEUL ÉTAT (clé zwilling:ein_zustand_1213). La file locale d'hier (étape 1 comprise),
+ *  publiée au serveur pour ce qui a été MESURÉ, puis complétée par la file du serveur (Kompass des autres postes, Netz,
+ *  assistants, événements) : Kompass, Lage, bande et pastilles lisent la même. Un fait déjà présent n'entre pas deux fois. */
+const ZUSTAND_GESEHEN = new WeakSet();
+function entscheidungenMitZustand(profil, welt, nurRechtEin) {
+  const p = text(profil);
+  const lokal = entscheidungenFuerLokal(profil, welt, nurRechtEin);
+  if (!istProfil(p)) return lokal;
+  if (welt && typeof welt === "object" && !ZUSTAND_GESEHEN.has(welt)) {   // un même monde n'est mesuré qu'une fois
+    ZUSTAND_GESEHEN.add(welt);
+    const memo = new Map();
+    const inhaber = (c) => { if (!memo.has(c)) memo.set(c, zustandInhaber(c)); return memo.get(c); };
+    try { zustandBeobachten(messungAus(entscheidungen(welt), welt, regelnMitSchalter(), quelleLesen, inhaber)); } catch { /* la publication ne casse jamais la file */ }
+  }
+  return zustandMischen(p, lokal, new Set(ansichtenVon(p)));
+}
+/** Les profils qui portent un fait de cette règle aujourd'hui : ceux qui atteignent son écran (la porte d'hier). */
+function zustandInhaber(regel) {
+  const r = regelVon(regel);
+  return ["master", "chefin", "teamleiter", "einsatzleiter", "statistiker", "kraftstoff", "fuhrpark", "verwaltung", "lohn", "material", "lnb",
+    "projektmanager", "unterkunft", "fahrgemeinschaft", "qm"].filter((q) => istProfil(q) && new Set(ansichtenVon(q)).has(zielFuer(regel, q)) && regelDarf(r, q, nurRechtAn()));
+}
+
+function entscheidungenFuerLokal(profil, welt, nurRechtEin = nurRechtAn()) {
   const p = text(profil);
   const alle = entscheidungen(welt);
   if (!istProfil(p)) return [];

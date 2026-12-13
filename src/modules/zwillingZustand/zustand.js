@@ -1,0 +1,141 @@
+// ============================================================
+//  Z1 · ÉTAPE 2 (13.12.2026) — UN SEUL ÉTAT (clé zwilling:ein_zustand_1213).
+//
+//  La file du serveur (zwilling_fakten_lesen : Kompass de tous les postes, Netz, assistants, événements) entre dans la
+//  file de chaque écran par entscheidungenFuer — Kompass, Lage, bande, pastilles lisent donc la MÊME file. Dans l'autre
+//  sens, ce que ce navigateur MESURE (les règles dont les sources ont répondu) est publié au serveur
+//  (zwilling_fakten_melden), au plus une fois par minute et seulement quand cela a changé.
+//  Ce fichier est pur (ni React ni réseau à l'import) ; le réseau passe par une porte injectable.
+//
+//  AUS (clé absente ou ≠ "an") : zustandAn() faux → rien n'est lu, rien n'est publié, la file d'hier à l'octet.
+// ============================================================
+import { schalterAn } from "../../data/backendFlag.js";
+import { REGEL_ANKER } from "../zwillingRegler/anker.js";
+
+export const ZUSTAND_SCHALTER = "zwilling:ein_zustand_1213";
+export function zustandAn() { try { return schalterAn(ZUSTAND_SCHALTER) === true; } catch { return false; } }
+
+/** Les profils qui ne sont jamais servis au-delà de leurs titulaires (même liste que le serveur). */
+export const GESCHUETZT = Object.freeze(["lohn_ist_abweichung", "monat_nicht_abschliessbar", "lohn_abrechnung_ungesehen", "abwesenheit_offen", "lohn_pruefung", "krankmeldung"]);
+/** Les seuls champs d'un fait du Kompass qui partent (le serveur filtre aussi ; aucun montant). */
+const FELDER = ["ic", "text", "ursache", "baustelle", "sid", "tag", "wochentag", "beginn", "ziel", "anker", "anzahl", "objekte", "person", "stand"];
+
+let STAND = null;   // { fakten: [...], ich: [profils], gelesenAm }
+let VERSION = 0;
+const HOERER = new Set();
+export function zustandSetzen(neu) {
+  STAND = neu && Array.isArray(neu.fakten) ? Object.freeze({ fakten: neu.fakten, ich: Array.isArray(neu.ich) ? neu.ich : [], gelesenAm: neu.gelesenAm || null }) : null;
+  VERSION += 1;
+  HOERER.forEach((f) => { try { f(); } catch { /* rien */ } });
+}
+export const zustandStand = () => STAND;
+export const zustandVersion = () => VERSION;
+export function zustandAbonnieren(f) { HOERER.add(f); return () => HOERER.delete(f); }
+
+const ISO = /^\d{4}-\d{2}-\d{2}/;
+/** Un fait du serveur, à la forme d'une entrée de la file (celle que Kompass, Lage et la bande savent peindre). */
+export function faktAlsEintrag(f, erreichbar) {
+  const d = f && typeof f.daten === "object" && f.daten ? f.daten : {};
+  const ziel = d.ziel && erreichbar && erreichbar.has(d.ziel) ? d.ziel : "lage";
+  const frist = f.frist && ISO.test(String(f.frist)) ? String(f.frist).slice(0, 10) : null;
+  return {
+    id: String(f.id),
+    regel: f.regel || "kette_schritt_wartet",
+    schwere: ["rot", "orange", "info"].includes(f.schwere) ? f.schwere : "info",
+    ic: d.ic || (f.quelle === "netz" ? "kette" : f.quelle === "ereignis" ? "blitz" : "info"),
+    impakt: null,
+    text: String(f.titel || d.text || ""),
+    ursache: d.ursache || (f.quelle === "netz" ? `${d.name || "Ablauf"}${d.nr ? ` · Schritt ${d.nr}${d.anzahl ? `/${d.anzahl}` : ""}` : ""}` : f.quelle === "ereignis" ? "Ereignis — betrifft dich" : "Gemeldet im gemeinsamen Zustand"),
+    besitzer: null,
+    baustelle: d.baustelle || null, sid: d.sid || null, tag: d.tag || null, wochentag: d.wochentag || null, beginn: d.beginn || null,
+    frist,
+    beleg: { schicht: null, quelle: `zustand:${f.quelle}`, autor: null, zeit: f.erste_am || null },
+    ziel,
+    anker: d.anker || null,
+    anzahl: typeof d.anzahl === "number" ? d.anzahl : null,
+    objekte: Array.isArray(d.objekte) ? d.objekte : [],
+    person: d.person || null, grund: null, stand: d.stand || null, betroffen: null,
+    nichtGemessen: false,
+    zwillingVia: "zustand", zustandQuelle: f.quelle, zustandNeu: f.neu === true,
+  };
+}
+
+/** La file d'un profil, complétée par le serveur : ce qui n'y est pas déjà (même identifiant) s'ajoute.
+ *  Seulement pour un profil du compte connecté (le serveur a filtré pour lui). */
+export function zustandMischen(profil, liste, erreichbar, stand = STAND) {
+  if (!stand || !stand.ich.includes(profil)) return liste;
+  const da = new Set(liste.map((e) => String(e.id).toLowerCase()));
+  const plus = [];
+  for (const f of stand.fakten) {
+    if (!f || !f.id) continue;
+    const lokal = f.quelle === "kompass" ? String(f.id).replace(/^kompass:/, "") : null;
+    if (da.has(f.id) || (lokal && da.has(lokal))) continue;
+    if (f.quelle === "kompass" && !erreichbar.has("lage") && !(f.daten && erreichbar.has(f.daten.ziel))) continue;
+    plus.push(faktAlsEintrag(lokal ? { ...f, id: lokal } : f, erreichbar));
+  }
+  return plus.length ? [...liste, ...plus] : liste;
+}
+
+/** Ce que ce navigateur a mesuré, prêt à publier : les règles dont une source a répondu, et leurs faits ouverts. */
+export function messungAus(alle, welt, regeln, quelleLesen, inhaberVon) {
+  const w = welt && typeof welt === "object" ? welt : {};
+  const gemessen = regeln.filter((r) => r.quellen.some((q) => w[q] !== undefined && quelleLesen(w[q]).art !== "stumm")).map((r) => r.regel)
+    .filter((c) => /^[a-z0-9_]{2,60}$/.test(c));
+  const g = new Set(gemessen);
+  const fakten = [];
+  for (const e of alle) {
+    if (!e || e.nichtGemessen || !g.has(e.regel)) continue;
+    const id = String(e.id || "").toLowerCase();
+    if (!/^[a-z0-9_:.#|-]{3,200}$/.test(id)) continue;
+    const daten = {};
+    for (const k of FELDER) if (e[k] != null) daten[k] = e[k];
+    const a = REGEL_ANKER[e.regel];
+    fakten.push({
+      id, herkunft: e.regel, regel: e.regel, katalog_id: a ? a.id : null,
+      objekt_art: e.sid ? "schicht" : e.baustelle ? "baustelle" : null, objekt_ref: e.sid || null,
+      titel: String(e.text || e.regel).slice(0, 300), daten,
+      frist: e.frist && ISO.test(String(e.frist)) ? String(e.frist).slice(0, 10) : null,
+      schwere: e.schwere, inhaber: inhaberVon(e.regel),
+    });
+  }
+  return { gemessen, fakten };
+}
+
+// --- la publication, au plus une fois par minute, seulement quand la mesure a changé -----------------------------------
+export const MELDEN_MS = 60 * 1000;
+let letzterAbdruck = "";
+let letzteZeit = 0;
+let wartend = null;
+let tor = null;   // porte réseau injectable : (name, args) => Promise
+export function zustandTorSetzen(f) { tor = f; }
+const abdruck = (m) => JSON.stringify([m.gemessen, m.fakten.map((f) => [f.id, f.titel, f.frist, f.schwere, f.daten.anzahl])]);
+
+/** Appelé à chaque calcul de la file (clé AN) : retient la dernière mesure et la publie plus tard. */
+export function zustandBeobachten(messung, { jetzt = Date.now(), planen = (f, ms) => setTimeout(f, ms) } = {}) {
+  if (!messung || !messung.gemessen.length) return false;
+  const a = abdruck(messung);
+  if (a === letzterAbdruck) return false;
+  wartend = messung;
+  const warte = Math.max(0, letzteZeit + MELDEN_MS - jetzt);
+  if (!zustandBeobachten.geplant) {
+    zustandBeobachten.geplant = true;
+    planen(() => { zustandBeobachten.geplant = false; zustandJetztMelden(); }, warte);
+  }
+  return true;
+}
+zustandBeobachten.geplant = false;
+
+export async function zustandJetztMelden() {
+  const m = wartend;
+  if (!m || !tor) return null;
+  wartend = null;
+  const a = abdruck(m);
+  letzteZeit = Date.now();
+  try {
+    const r = await tor("zwilling_fakten_melden", { p_quelle: "kompass", p_herkunft: m.gemessen, p_fakten: m.fakten });
+    letzterAbdruck = a;
+    return r;
+  } catch { return null; }
+}
+/** Bancs : remet la publication à zéro. */
+export function _zustandZuruecksetzen() { letzterAbdruck = ""; letzteZeit = 0; wartend = null; zustandBeobachten.geplant = false; tor = null; STAND = null; }
