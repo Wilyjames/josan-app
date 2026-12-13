@@ -13,7 +13,7 @@
 //   3. Planungs-Fälle de la semaine (miroir KV de la table P1).
 // ============================================================
 import { useLayoutEffect, useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { bestaetigungSuchQuellen, ubSchluessel } from "../sucheQuellen.js"; import { boardStilEinsetzen } from "../boardStil.js"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx";   /* SUCHE-MODULE L5 ; M40-BV1 04.12 : porte visuelle du board (feuille du board seul, sur cette ligne : les bancs citent les lignes) */
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { ErsatzZwilling } from "../../zwillingRegler/verhalten/AlarmZwilling.jsx"; import { AushangVorSchicht } from "../../zwillingRegler/verhalten/AushangVorSchicht.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { ErsatzZwilling } from "../../zwillingRegler/verhalten/AlarmZwilling.jsx"; import { AushangVorSchicht } from "../../zwillingRegler/verhalten/AushangVorSchicht.jsx"; import { ubNachStunden } from "../../zwillingRegler/verhalten/listenNachStunden.js";
 import { tt, activeLocale } from "../../../i18n.js"; import Hinweis from "../../../components/Hinweis.jsx";   // MOBIL-B (30.11.2026) · P2-5 : le `title` au tap et au focus
 import { frage } from "../../../lib/frage.js";
 import { waLink, uid, gleicherName, namensSchluessel } from "../../../lib/format.js";
@@ -600,7 +600,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
           contextes il faut pouvoir scroller ». Les trois listes du board
           défilent dans `.feed-scroll` (la boîte que le fil et la boîte de
           réception emploient déjà) au lieu d'allonger la page sans fin. */}
-      {ub.zeilen.length ? <div className="feed-scroll">{risikoReihe(zRisiko, ub.zeilen).map((z) => {
+      {ub.zeilen.length ? <div className="feed-scroll">{ubNachStunden(risikoReihe(zRisiko, ub.zeilen)).map((z) => {
         const offenPanel = erfassenFuer === z.name;
         const tel = telOf(z.name, z.maId);
         return (<div key={z.name} data-such-key={ubSchluessel(z)} className={"ub-row" + (z.ueberfaellig ? " late" : "")}>

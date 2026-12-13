@@ -84,7 +84,7 @@ describe("① AUS = hier", () => {
         ' import BestaetigungRisikoPanel, { RisikoChip } from "../../zwillingRegler/verhalten/BestaetigungRisiko.jsx"; import { useBestaetigungRisiko } from "../../zwillingRegler/verhalten/useBestaetigungRisiko.js"; import { risikoReihe } from "../../zwillingRegler/verhalten/bestaetigungRisiko.js";',
         " const zRisiko = useBestaetigungRisiko({ week, zeilen: ub.zeilen, waState });",
         "<BestaetigungRisikoPanel bild={zRisiko} week={week} />",
-        "risikoReihe(zRisiko, ub.zeilen).map(",
+        "risikoReihe(zRisiko, ub.zeilen)).map(",   // l. 85 (13.12) : enveloppé par ubNachStunden (tri par heures en jeu, AUS = la même liste)
         "<RisikoChip bild={zRisiko} zeile={z} />",
       ],
       "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx": [
