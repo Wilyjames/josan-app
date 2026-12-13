@@ -32,7 +32,7 @@ describe("Q6 l.136/143 ① AUS : rien ne change", () => {
     // HF3 (fusion F2B, 13.12) : F2B ajoute « machbarkeit » et « einstellung » à SIM_ARTEN (son Vergleich, clé du Leitstand) ;
     // les cinq sortes d'hier restent en tête, dans leur ordre, et aucune sorte de Q6 n'y entre.
     expect(SIM_ARTEN.slice(0, 5).map((a) => a.key)).toEqual(["ausfall_personal", "plan_baustelle", "vertretung", "ablauf_ausfall", "fahrgemeinschaft"]);
-    expect(SIM_ARTEN.slice(5).map((a) => a.key)).toEqual(["machbarkeit", "einstellung"]);
+    expect(SIM_ARTEN.slice(5).map((a) => a.key)).toEqual(["machbarkeit"]);   // « einstellung » : celle de Q6 seule (HF3)
     expect(SIM_ARTEN.some((a) => a.key === "ersatz")).toBe(false);
     for (const a of SIM_ARTEN_Q6) expect(simulierenQ6(a.key, {}, {}).fehler).toBe("aus");
     expect(einstellungZeilen({ gemessen: true, heute: {}, simuliert: {} }).fehler).toBe("aus");
@@ -157,5 +157,35 @@ describe("HF3 un seul simulateur", () => {
     expect(n).toBe(0);
     expect(r).toEqual(simulierenQ6("ausfall_personal", { funktion: "100 SI", anzahl: 1 }, { week: w.weeks[0], modus: "training" }));
     expect(r.annehmbar).toBe(false);   // passé par simulierenQ6 (Übung marquée)
+  });
+});
+
+// HF3 (arbitrage Z1, 13.12) : « Einstellung testen » = UN moteur, le serveur (zwilling_hebel_rejeu). Le Vergleich F2B y délègue ;
+// les deux Vergleiche ne proposent que les Stellschrauben que le serveur rejoue ; ablauf_ausfall n'est plus au Vergleich F2B.
+describe("HF3 un seul moteur pour « einstellung »", () => {
+  it("simulierenGemeinsam('einstellung') = einstellungZeilen(zwilling_hebel_rejeu) ; aucun autre moteur dans simulator.js", async () => {
+    AN();
+    const { simulierenGemeinsam, EINSTELLUNG_ELEMENTE } = await import("../leitstand/simulator.js");
+    const rufe = [];
+    const antwort = { gemessen: true, heute: { quote: 0.8, spaet: 2 }, simuliert: { quote: 0.9, spaet: 1 } };
+    const r = await simulierenGemeinsam("einstellung", { element: "ln_3t", wert: 2 }, { hebelRejeu: async (...a) => { rufe.push(a); return antwort; } }, async () => { throw new Error("serveur F2B"); });
+    expect(rufe).toEqual([["ln_3t", 2, 28]]);
+    expect(r).toEqual(einstellungZeilen(antwort));
+    expect(await simulierenGemeinsam("einstellung", { element: "abfahrt", wert: 2 }, { hebelRejeu: async () => antwort })).toMatchObject({ fehler: "nicht_gelesen" });
+    expect(EINSTELLUNG_ELEMENTE).toEqual(["plan_bestaetigt", "ln_3t", "abwesenheit_tag", "ruecklauf_2t", "blockiert_2t", "beleg_48h", "nk_5t", "vorschuss_2t"]);
+    const s = src("../leitstand/simulator.js");
+    expect(s).not.toMatch(/rejeuVergleich|aenderungAus/);
+    expect([...SIM_ARTEN, ...SIM_ARTEN_Q6].filter((a) => a.key === "einstellung")).toHaveLength(1);
+    const sql = readFileSync(new URL("../../../../supabase/migrations/20261213640600_q6_hebel_vorschuss.sql", import.meta.url), "utf8");
+    for (const e of EINSTELLUNG_ELEMENTE) expect(sql).toContain(`('${e}',`);
+  });
+  it("les deux Vergleiche : les Stellschrauben du serveur seules ; F2B sans ablauf_ausfall, avec la phrase « Als Übung speichern »", () => {
+    const v = src("../reglerPremium/VergleichPremium.jsx");
+    expect(v).toContain('const SCHRAUBEN = FRISTEN_KATALOG.filter((f) => f.art === "objektiv" && EINSTELLUNG_ELEMENTE.includes(f.element));');
+    const f = src("../leitstand/ReglerF2b.jsx");
+    expect(f).toContain('const SCHRAUBEN = FRISTEN_KATALOG.filter((f) => f.art === "objektiv" && EINSTELLUNG_ELEMENTE.includes(f.element));');
+    expect(f).toContain('const VERGLEICH_ARTEN = ["ausfall_personal", "plan_baustelle", "vertretung", "machbarkeit", "einstellung"];');
+    expect(f).toContain("„Als Übung speichern“ gibt es hier nur für „Baustelle fällt aus“.");
+    expect(f).toContain('simulierenGemeinsam("einstellung", { element: w.element, wert: w.wert }');
   });
 });

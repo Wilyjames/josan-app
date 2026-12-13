@@ -21,7 +21,6 @@ import { ukBedarf } from "../../unterkunft/ukBedarf.js";   // Q6 l.148 : le loge
 import { kwVon } from "../../gemeinsam/modulNavigation.js";
 import { dayDate } from "../../../lib/dates.js";
 import { wochePruefen } from "../../einsatzsteuerung/wochePruefen.js";   // lot F2B : « Diese Woche prüfen » (Machbarkeit)
-import { aenderungAus, rejeuVergleich } from "../../tagesbericht/rejeuReglage.js";   // lot F2B : « Einstellung testen »
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 const R1 = (x) => Math.round(x * 10) / 10;
@@ -34,7 +33,6 @@ export const SIM_ARTEN = Object.freeze([
   { key: "fahrgemeinschaft", label: "Fahrgemeinschaft", satz: "Die Szenarien der Fahrgemeinschaft für eine Fahrt." },
   // lot F2B : les deux simulateurs de l'app, dans la même entrée et la même forme
   { key: "machbarkeit", label: "Machbarkeit der Woche", satz: "Die offenen Posten der Woche, auf dem Zwilling besetzt: was bleibt offen?" },
-  { key: "einstellung", label: "Einstellung testen", satz: "Eine Frist eines Schritts, auf den letzten 4 Wochen des Netzes nachgespielt." },
 ]);
 
 /** Lot F2B — la sorte du simulateur serveur (zwilling_szenario_rechnen, clé du Leitstand) pour une sorte d'ici. */
@@ -54,10 +52,17 @@ export function serverEingaben(art, eingaben = {}, ergebnis = null) {
 /**
  * Lot F2B — le simulateur COMMUN : le calcul d'ici, puis le serveur (bornes, cohérence, profils touchés sur le catalogue).
  * `vorschau(art, eingaben)` → résultat serveur ou { fehler, code }. Le serveur muet : le résultat d'ici, marqué `serverFehler`.
- * HF3 (arbitrage Z1) : les sortes de Q6 (Q6_ARTEN) passent par simulierenQ6, sans serveur F2B ; clé Q6 éteinte : le calcul
+ * HF3 (arbitrage Z1) : « einstellung » → zwilling_hebel_rejeu (einstellungZeilen) ; les sortes de Q6 (Q6_ARTEN) passent par simulierenQ6, sans serveur F2B ; clé Q6 éteinte : le calcul
  * d'ici. « ablauf_ausfall » sans les données du Netz (ctx.netz) : « nicht_gelesen », jamais un zéro.
  */
 export async function simulierenGemeinsam(art, eingaben = {}, ctx = {}, vorschau = null) {
+  if (art === "einstellung") {   // HF3 : le moteur de Q6 seul (zwilling_hebel_rejeu) ; `ctx.hebelRejeu(element, wert, tage)`
+    if (!q6An()) return { art, fehler: "aus", zeilen: [] };
+    if (!EINSTELLUNG_ELEMENTE.includes(eingaben.element) || typeof ctx.hebelRejeu !== "function") return { art, fehler: "nicht_gelesen", zeilen: [] };
+    let r;
+    try { r = await ctx.hebelRejeu(eingaben.element, eingaben.wert, 28); } catch { r = null; }
+    return einstellungZeilen(r, ctx);
+  }
   if (Q6_ARTEN.includes(art)) {
     if (art === "ablauf_ausfall" && !ctx.netz) return { art, fehler: "nicht_gelesen", zeilen: [] };
     return q6An() ? simulierenQ6(art, eingaben, ctx) : simulieren(art, eingaben, ctx);
@@ -168,20 +173,6 @@ export function simulieren(art, eingaben = {}, ctx = {}) {
       { key: "luecken", label: "Lücken ohne Kandidat", einheit: "", heute: null, simuliert: r.luecken, hoeherBesser: false },
     ], betroffen: [...new Set((r.zeilen || []).map((z) => z.baustelle).filter(Boolean))].sort() };
   }
-  if (art === "einstellung") {
-    if (!ctx.verlauf) return { art, fehler: "nicht_gelesen", zeilen: [] };
-    const a = aenderungAus(eingaben.entwurf || {}, ctx.verlauf);
-    if (!a || a.fehler) return { art, fehler: "ungueltig", text: a && a.fehler ? String(a.fehler) : null, zeilen: [] };
-    const r = rejeuVergleich(ctx.verlauf, a);
-    if (!r || r.fehler) return { art, fehler: "nicht_gelesen", zeilen: [] };
-    const e = r.ergebnis || {};
-    return { art, zeilen: [
-      { key: "verspaetung", label: "Verspätete Schritte", einheit: "", heute: e.verspaetung_alt, simuliert: e.verspaetung_neu, hoeherBesser: false },
-      { key: "glocken", label: "Glocken im Netz", einheit: "", heute: e.glocken_alt, simuliert: e.glocken_neu, hoeherBesser: false },
-      { key: "ueberfaellig", label: "Überfällig am Ende", einheit: "", heute: e.ueberfaellig_alt, simuliert: e.ueberfaellig_neu, hoeherBesser: false },
-      { key: "gesten", label: "Geänderte Gesten des Netzes", einheit: "", heute: 0, simuliert: Number(e.gesten_geaendert) || 0, hoeherBesser: null },
-    ], betroffen: [], hinweise: r.hinweise || [] };
-  }
   return { art, fehler: "unbekannt", zeilen: [] };
 }
 
@@ -226,6 +217,9 @@ export const SIM_ARTEN_Q6 = Object.freeze([
   { key: "ersatz", label: "Ersatz prüfen", satz: "Ein Ersatz für eine Schicht: welche Konflikte er auf dem Plan hätte." },
   { key: "einstellung", label: "Einstellung testen", satz: "Ein anderer Wert einer Stellschraube auf den echten Fällen der letzten 4 Wochen.", server: true },
 ]);
+/** HF3 (arbitrage Z1, 13.12) : « Einstellung testen » = UN moteur, le serveur (zwilling_hebel_rejeu). Les Stellschrauben
+ *  qu'il rejoue (sa liste, 20261213640600) — les deux Vergleiche (premium Q6, F2B) n'en proposent pas d'autre. */
+export const EINSTELLUNG_ELEMENTE = Object.freeze(["plan_bestaetigt", "ln_3t", "abwesenheit_tag", "ruecklauf_2t", "blockiert_2t", "beleg_48h", "nk_5t", "vorschuss_2t"]);
 export const UEBUNG_SATZ = "Übung: mit Beispieldaten gerechnet, lässt sich nie übernehmen.";
 
 /** La Machbarkeit d'un Auftrag sur le plan (Q6 l.143) — appelée par simulieren("machbarkeit") quand un Auftrag est donné. */
