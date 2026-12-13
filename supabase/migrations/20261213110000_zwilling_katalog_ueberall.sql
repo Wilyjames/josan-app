@@ -11,9 +11,9 @@
 --      non archivées) d'un compte du bureau : elle ne rend QUE (konto, von, bis). Ni le type (Urlaub, Krank…), ni le
 --      motif, ni le nom, ni une pièce ne sortent. Aucune table de paie n'est lue ;
 --   ④ zwilling_konto_abwesend : clé allumée, une absence approuvée compte comme la fenêtre d'absence du Tagesbericht ;
---   ⑤ zwilling_glocke_ziele(ids) — pour une cloche rattachée, les profils du jour (même règle que zwilling_verteilung :
---      les profils de la ligne, et la Vertretung d'un profil dont tous les comptes sont absents). Tout compte actif
---      (aussi le Mitarbeiter qui envoie depuis sa App) : la réponse ne porte que des NOMS DE PROFIL ;
+--   ⑤ zwilling_glocke_ziele(ids) — pour une cloche rattachée, les destinataires du jour (règle de zwilling_verteilung :
+--      les profils de la ligne, et la Vertretung d'un profil dont tous les comptes sont absents), par le PROFIL PRINCIPAL
+--      seul (drole, jamais l'addition des droles). Tout compte actif ; le Mitarbeiter ne reçoit que des noms de profil ;
 --   ⑥ zwilling_ereignis_profile : clé allumée, un événement rattaché va aux profils de SA ligne (étape 8 allumée : à eux
 --      seuls ; sinon en plus de ceux d'hier). Krankmeldung et Arbeitsunfall gardent leurs profils d'hier.
 -- AUS (clé absente ou ≠ « an ») : ③ ne rend rien, ④ et ⑥ rendent ce qu'ils rendaient hier, ⑤ répond 55000.
@@ -112,17 +112,34 @@ $$;
 revoke all on function public.zwilling_konto_abwesend(uuid, date) from public, anon, authenticated;
 grant execute on function public.zwilling_konto_abwesend(uuid, date) to service_role;
 
--- ⑤ les destinataires du jour d'une cloche rattachée : des noms de profil, rien d'autre ------------------------------------
+-- ⑤ les destinataires du jour d'une cloche rattachée -------------------------------------------------------------------
+--   RÈGLE DU PROFIL PRINCIPAL (tranchée le 13.12) : un profil, ce sont les comptes actifs dont il est le profil PRINCIPAL
+--   (drole) — jamais l'addition des profils secondaires (droles). Un profil dont tous ces comptes sont absents passe à sa
+--   Vertretung (ses comptes principaux à elle). Réponse par ligne : { profile: [noms], konten: [ids] } — `konten`
+--   seulement pour un compte du bureau (qui seul peut adresser `konto:`) ; au Mitarbeiter, les noms de profil seuls.
+create or replace function public.zwilling_hauptprofil_konten(p_profil text)
+returns uuid[] language sql stable security definer set search_path = '' as $$
+  select coalesce(array_agg(p.id order by p.id), '{}'::uuid[])
+    from public.profiles p
+   where p_profil = any (public.zwilling_buero_profile())
+     and p.role = 'disposition' and coalesce(p.aktiv, true) and p.drole = p_profil;
+$$;
+revoke all on function public.zwilling_hauptprofil_konten(text) from public, anon, authenticated;
+grant execute on function public.zwilling_hauptprofil_konten(text) to service_role;
+
 create or replace function public.zwilling_glocke_ziele(p_ids text[])
 returns jsonb language plpgsql stable security definer set search_path = '' as $$
 declare
   ich uuid := auth.uid();
+  v_buero boolean;
   v_tag date;
   v_id text;
   v_prof text[];
   v_p text;
   v_v text;
+  v_k uuid[];
   v_set text[];
+  v_konten uuid[];
   v_out jsonb := '{}'::jsonb;
 begin
   if ich is null or not exists (select 1 from public.profiles p where p.id = ich and coalesce(p.aktiv, false)) then
@@ -134,6 +151,7 @@ begin
   if p_ids is null or cardinality(p_ids) > 200 then
     raise exception 'Ungültige Liste' using errcode = '22023';
   end if;
+  v_buero := exists (select 1 from public.profiles p where p.id = ich and p.role = 'disposition');
   v_tag := (now() at time zone 'Europe/Berlin')::date;
   foreach v_id in array p_ids loop
     continue when coalesce(v_id, '') !~ '^[0-9a-f]{10}$';
@@ -144,18 +162,27 @@ begin
        and exists (select 1 from public.zwilling_anker a where a.art = 'glocke' and a.katalog_id = k.id and a.sicher);
     continue when v_prof is null;
     v_set := '{}'::text[];
+    v_konten := '{}'::uuid[];
     foreach v_p in array v_prof loop
       continue when not (v_p = any (public.zwilling_buero_profile()));
       v_set := v_set || v_p;
-      if public.zwilling_profil_abwesend(v_p, v_tag) then
+      v_k := public.zwilling_hauptprofil_konten(v_p);
+      if cardinality(v_k) > 0
+         and not exists (select 1 from unnest(v_k) x(id) where not public.zwilling_konto_abwesend(x.id, v_tag)) then
         select z.vertretung into v_v from public.zwilling_vertretung z where z.profil = v_p;
-        if v_v is not null then v_set := v_set || v_v; end if;
+        if v_v is not null then
+          v_set := v_set || v_v;
+          v_konten := v_konten || public.zwilling_hauptprofil_konten(v_v);
+        end if;
         v_v := null;
       end if;
+      v_konten := v_konten || v_k;   -- absents compris : la cloche les attend à leur retour
     end loop;
-    v_out := v_out || jsonb_build_object(v_id, (select coalesce(jsonb_agg(u.b order by u.o), '[]'::jsonb)
-                                                  from unnest(public.zwilling_buero_profile()) with ordinality u(b, o)
-                                                 where u.b = any (v_set)));
+    v_out := v_out || jsonb_build_object(v_id, jsonb_build_object(
+      'profile', (select coalesce(jsonb_agg(u.b order by u.o), '[]'::jsonb)
+                    from unnest(public.zwilling_buero_profile()) with ordinality u(b, o) where u.b = any (v_set)))
+      || case when v_buero then jsonb_build_object('konten',
+           (select coalesce(jsonb_agg(distinct x), '[]'::jsonb) from unnest(v_konten) x)) else '{}'::jsonb end);
   end loop;
   return v_out;
 end;

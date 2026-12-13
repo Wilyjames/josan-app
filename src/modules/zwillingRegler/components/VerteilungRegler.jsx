@@ -321,6 +321,15 @@ const CSS_VORSCHLAG = `
 .zvr-vorschlag-kopf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--tbd-s3);padding:var(--tbd-s4);border:1px solid color-mix(in oklab,var(--tbd-gold) 45%,var(--tbd-line-weich));border-radius:var(--tbd-r-l);background:linear-gradient(135deg,color-mix(in oklab,var(--tbd-gold) 9%,var(--tbd-card)),var(--tbd-card) 70%);min-width:0}
 .zvr-vorschlag-kopf p{margin:0;flex:1 1 260px;min-width:0;font-size:var(--tbd-t-sm);line-height:1.45;color:var(--tbd-body)}
 .zvr-vorschlag-kopf strong{color:var(--tbd-ink)}
+.zvr-kennzahlen{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--tbd-s3);margin:0;padding:0;list-style:none;min-width:0}
+.zvr-kennzahl{display:flex;flex-direction:column;gap:2px;padding:var(--tbd-s3) var(--tbd-s4);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-l);background:var(--tbd-card);min-width:0}
+.zvr-kennzahl b{font-size:28px;line-height:1.1;font-weight:700;letter-spacing:-.02em;color:var(--tbd-ink);font-variant-numeric:tabular-nums}
+.zvr-kennzahl small{font-size:var(--tbd-t-sm);font-weight:600;color:var(--tbd-muted)}
+.zvr-kennzahl span{font-size:var(--tbd-t-xs);font-weight:600;color:var(--tbd-muted);overflow-wrap:anywhere}
+.zvr-kennzahl[data-ton=vorschlag]{border-color:color-mix(in oklab,var(--tbd-gold) 50%,var(--tbd-line-weich));background:color-mix(in oklab,var(--tbd-gold) 8%,var(--tbd-card))}
+.zvr-kennzahl[data-ton=vorschlag] b{color:var(--tbd-gold-tief)}
+.zvr-kennzahl[data-ton=frei] b{color:var(--tbd-gefahr)}
+@media(max-width:640px){.zvr-kennzahlen{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--tbd-s2)}.zvr-kennzahl b{font-size:24px}}
 .zvr-marke[data-ton=vorschlag]{background:var(--tbd-gold-blass);border-color:transparent;color:var(--tbd-gold-tief)}
 .zvr-v-vorschlag{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--tbd-s2);padding:var(--tbd-s2) var(--tbd-s3);border:1px dashed color-mix(in oklab,var(--tbd-gold) 55%,var(--tbd-line));border-radius:var(--tbd-r);background:color-mix(in oklab,var(--tbd-gold) 5%,var(--tbd-card));min-width:0}
 .zvr-v-vorschlag span{min-width:0;font-size:var(--tbd-t-sm);color:var(--tbd-body);overflow-wrap:anywhere}
@@ -359,6 +368,14 @@ export function Vertretungen({ liste, darf, vSetzen, melden, neu }) {
     <>
       {vor ? <style>{CSS_VORSCHLAG}</style> : null}
       <p className="zvr-mehr">{tt(vor ? "Ist an einem Tag niemand des Profils da (Abwesenheit im Tagesbericht oder genehmigte Abwesenheit), bekommt die Vertretung, was das Profil bekommen hätte. Der Grund einer Abwesenheit wird nie gezeigt." : "Ist an einem Tag niemand des Profils da (Abwesenheit im Tagesbericht), bekommt die Vertretung, was das Profil bekommen hätte.")}</p>
+      {vor ? (
+        <ul className="zvr-kennzahlen" aria-label={tt("Vertretung auf einen Blick")} data-anker="zwilling.verteilung.kennzahlen">
+          <li className="zvr-kennzahl"><b>{liste.filter((x) => x.vertretung).length}<small> / {liste.length}</small></b><span>{tt("Profile mit Vertretung")}</span></li>
+          <li className="zvr-kennzahl" data-ton="vorschlag"><b>{offeneV.length}</b><span>{tt(offeneV.length === 1 ? "Vorschlag offen" : "Vorschläge offen")}</span></li>
+          <li className="zvr-kennzahl"><b>{liste.filter((x) => x.abwesend).length}</b><span>{tt("heute abwesend")}</span></li>
+          <li className="zvr-kennzahl" {...(liste.some((x) => x.abwesend && !x.vertretung) ? { "data-ton": "frei" } : {})}><b>{liste.filter((x) => x.abwesend && !x.vertretung).length}</b><span>{tt("abwesend ohne Vertretung")}</span></li>
+        </ul>
+      ) : null}
       {vor && offeneV.length ? (
         <div className="zvr-vorschlag-kopf" data-anker="zwilling.verteilung.vorschlag">
           <p><strong>{offeneV.length} {tt(offeneV.length === 1 ? "Vorschlag" : "Vorschläge")}</strong> — {tt("für Profile ohne Vertretung: das Nachbarprofil desselben Bereichs. Gespeichert wird erst nach Bestätigung.")}</p>

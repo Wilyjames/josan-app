@@ -23,6 +23,11 @@ seule la fenêtre d'absence du Tagesbericht comptait.
 ligne, et la Vertretung d'un profil dont tous les comptes sont absents — la règle de `zwilling_verteilung`). Même id, même
 texte, mêmes gestes ; le retrait de l'émetteur retire toutes les adresses (table `notifications` : une ligne par
 destinataire et par id).
+- RÈGLE DU PROFIL PRINCIPAL (tranchée par Z1 le 13.12, même règle que `fix:nur_hauptprofil_1213`) : envoyée depuis le
+  bureau, la cloche va aux COMPTES dont le profil principal (`drole`) est celui de la ligne (`konto:<id>`), jamais à ceux
+  qui ne l'ont qu'en profil secondaire (`droles`) ; aucun tel compte : la cloche d'hier. Envoyée depuis la
+  Mitarbeiter-App, le serveur refuse `konto:` à un Mitarbeiter : l'adresse reste `dispo:<profil>`, que `glocke_empfaenger`
+  résout encore par `drole` ET `droles` (limite nommée : à régler dans `glocke_empfaenger`, hors de ce correctif) ;
 - étape 8 allumée (`zwilling:alt_rueckbau_1213`) : le catalogue seul ; sinon il AJOUTE ses profils, sans rien retirer ;
 - une cloche `kritisch` (Notfall) ne perd jamais un destinataire ;
 - chemin d'hier : type sans ligne, rattachement non sûr, paie / absence / santé (`GLOCKE_GESCHUETZT`), destinataire nommé
@@ -35,7 +40,8 @@ destinataire et par id).
 même domaine, `src/modules/zwillingRegler/vertretungVorschlag.js` : Teamleiter ↔ Einsatzleitung, Kraftstoff ↔ Fuhrpark,
 Verwaltung ↔ QM, LN-Management ↔ Projektmanager, Unterkunft ↔ Fahrgemeinschaft, Administrator → Geschäftsführung,
 Geschäftsführung → Teamleiter, Statistiker → Projektmanager, Materialwirtschaft → Fuhrpark, Lohnbuchhaltung →
-Geschäftsführung). La Leitung la confirme d'un geste (« Übernehmen », ou « Alle Vorschläge übernehmen ») par la porte
+Geschäftsführung). En tête, quatre chiffres clés : profils avec Vertretung (n / 15), propositions ouvertes, absents du
+jour, absents sans Vertretung (en rouge). La Leitung la confirme d'un geste (« Übernehmen », ou « Alle Vorschläge übernehmen ») par la porte
 d'hier `zwilling_vertretung_setzen`. RIEN n'est écrit sans ce geste ; une Vertretung réglée n'est jamais remplacée.
 
 **Serveur** (`supabase/migrations/20261213110000_zwilling_katalog_ueberall.sql`, additif) :
@@ -44,7 +50,8 @@ d'hier `zwilling_vertretung_setzen`. RIEN n'est écrit sans ce geste ; une Vertr
   (`state:antraege`, statut `genehmigt`, non archivées) d'un compte du bureau — ne rend QUE `(konto, von, bis)`. Ni le type
   (Urlaub, Krank), ni le motif, ni le nom ne sortent ; aucune table de paie lue ;
 - `zwilling_konto_abwesend` : AN, l'absence approuvée compte comme la fenêtre d'absence (donc la Vertretung joue) ;
-- `zwilling_glocke_ziele(ids)` : tout compte actif (le Mitarbeiter aussi, pour sa App) ; ne rend que des noms de profil ;
+- `zwilling_glocke_ziele(ids)` : tout compte actif ; par ligne `{ profile, konten }` — `konten` = comptes dont le profil
+  PRINCIPAL est celui de la ligne (et de sa Vertretung du jour), rendus au seul bureau ; au Mitarbeiter, les noms seuls ;
 - `zwilling_ereignis_profile` : AN, un événement rattaché va aux profils de sa ligne (étape 8 : à eux seuls ; sinon en
   plus) ; Krankmeldung et Arbeitsunfall gardent leurs profils d'hier.
 

@@ -49,6 +49,11 @@ describe("② ④ AN : la proposition", () => {
     const html = r(h(V.Vertretungen, { liste: LISTE, darf: true, vSetzen: noop, melden: () => {}, neu: noop }));
     expect(html).toContain("13 Vorschläge");
     expect(html).toContain("Alle Vorschläge übernehmen");
+    // les chiffres clés d'un coup d'œil : 2/15 réglés, 13 propositions, 2 absents, 1 absent sans Vertretung (qm)
+    expect(html).toMatch(/<b>2<small> \/ 15<\/small><\/b><span>Profile mit Vertretung<\/span>/);
+    expect(html).toMatch(/<b>13<\/b><span>Vorschläge offen<\/span>/);
+    expect(html).toMatch(/<b>2<\/b><span>heute abwesend<\/span>/);
+    expect(html).toMatch(/data-ton="frei"><b>1<\/b><span>abwesend ohne Vertretung<\/span>/);
     expect((html.match(/data-geste="vorschlag-uebernehmen"/g) || []).length).toBe(13);
     expect(html).toContain('data-vertretung-profil="teamleiter"');
     const karte = (p) => html.split('<li class="zvr-v-karte"').find((t) => t.includes(`data-vertretung-profil="${p}"`)) || "";
@@ -71,7 +76,9 @@ describe("② ④ AN : la proposition", () => {
     const V = await lade({ [CLE]: "an" });
     const voll = LISTE.map((x) => ({ ...x, vertretung: x.profil === "master" ? "chefin" : "master" }));
     const html = r(h(V.Vertretungen, { liste: voll, darf: true, vSetzen: noop, melden: () => {}, neu: noop }));
-    expect(html).not.toContain("Vorschl");
+    expect(html).not.toContain('class="zvr-vorschlag-kopf"');
+    expect(html).not.toContain("data-vorschlag");
+    expect(html).toMatch(/<b>0<\/b><span>Vorschläge offen<\/span>/);
   });
 });
 

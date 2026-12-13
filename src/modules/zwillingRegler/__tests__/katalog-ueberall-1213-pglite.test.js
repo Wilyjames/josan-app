@@ -142,16 +142,25 @@ describe("⑤ l'absence approuvée : période et compte, rien d'autre", () => {
 });
 
 describe("⑥ les destinataires d'une cloche", () => {
-  it("la règle de zwilling_verteilung : profils de la ligne + Vertretung du jour ; ligne non rattachée : rien", async () => {
+  it("la règle de zwilling_verteilung (profils + Vertretung du jour) ; au Mitarbeiter : les noms seuls ; ligne non rattachée : rien", async () => {
     const H = helfer(W);
     await H.schalter({ [KAT]: "an", [CLE]: "an" });
     // une ligne de cloche qui va au Lohn (absent, Vertretung chefin) : kraftstoff_lohnabzug (4446ee4961 → kraftstoff, lohn)
     const r = await H.als("ma", "select public.zwilling_glocke_ziele(array['9daa4470ca', '4446ee4961', '75626bf8d8', 'kaputt']) r");
-    expect(r).toEqual({ "9daa4470ca": ["einsatzleiter"], "4446ee4961": ["chefin", "kraftstoff", "lohn"] });
+    expect(r).toEqual({ "9daa4470ca": { profile: ["einsatzleiter"] }, "4446ee4961": { profile: ["chefin", "kraftstoff", "lohn"] } });
     const v = await H.als("chefin", "select public.zwilling_verteilung('4446ee4961') r");
     const ausV = new Set(v.empfang.flatMap((e) => [e.profil, ...(e.vertretung ? [e.vertretung.profil] : [])]));
-    expect([...ausV].sort()).toEqual([...r["4446ee4961"]].sort());
-    expect(J(r)).not.toMatch(/[0-9a-f]{8}-[0-9a-f]{4}-/);   // aucun compte, seulement des noms de profil
+    expect([...ausV].sort()).toEqual([...r["4446ee4961"].profile].sort());
+    expect(J(r)).not.toMatch(/[0-9a-f]{8}-[0-9a-f]{4}-/);   // au Mitarbeiter : aucun compte
+  });
+  it("PROFIL PRINCIPAL : au bureau, les comptes dont c'est le drole — jamais ceux qui ne l'ont qu'en droles", async () => {
+    const H = helfer(W);
+    await H.schalter({ [KAT]: "an", [CLE]: "an" });
+    await H.q("update public.profiles set droles = $2::text[] where id = $1", [sub("master"), ["einsatzleiter", "kraftstoff", "lohn", "chefin"]]);
+    const r = await H.als("lnb", "select public.zwilling_glocke_ziele(array['9daa4470ca', '4446ee4961']) r");
+    expect(r["9daa4470ca"]).toEqual({ profile: ["einsatzleiter"], konten: [sub("einsatzleiter")] });
+    expect([...r["4446ee4961"].konten].sort()).toEqual([sub("chefin"), sub("kraftstoff"), sub("lohn")].sort());   // lohn absent : sa Vertretung chefin en plus
+    expect(J(r)).not.toContain(sub("master"));
   });
 });
 

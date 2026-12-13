@@ -10,6 +10,9 @@
 //  ligne du catalogue (anker.js GLOCKE_ANKER) part aux profils que donne le serveur pour cette ligne aujourd'hui
 //  (zwilling_glocke_ziele : les profils de la ligne, et la Vertretung d'un profil dont tous les comptes sont absents —
 //  la même règle que zwilling_verteilung). Rien d'autre ne change : même id, même texte, mêmes gestes.
+//    · RÈGLE DU PROFIL PRINCIPAL (tranchée le 13.12) : envoyée depuis le bureau, la cloche va aux COMPTES dont le profil
+//      principal (drole) est celui de la ligne (`konto:<id>`), jamais à ceux qui ne l'ont qu'en profil secondaire (droles).
+//      Envoyée depuis la Mitarbeiter-App (le serveur refuse `konto:` à un Mitarbeiter), l'adresse reste `dispo:<profil>`.
 //    · étape 8 allumée (zwilling:alt_rueckbau_1213) : le catalogue SEUL décide ; sinon il AJOUTE ses profils à l'adresse
 //      d'hier, sans rien retirer (même règle que la file, src/lib/entscheidungen.js) ;
 //    · une cloche « kritisch » (Notfall…) ne perd jamais un destinataire : on ajoute toujours, on ne retire pas ;
@@ -67,26 +70,44 @@ export function glockenUmleitenMitHerkunft(lot, ziele, { ersetzen = false, mehre
   }
   return { lot: out, von };
 }
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+/** La réponse du serveur pour une ligne : { profile: [...], konten?: [...] } (konten : seulement pour un compte du bureau). */
+function zielVon(ziele, zeile) {
+  const z = ziele && ziele[zeile];
+  if (!z || typeof z !== "object" || !Array.isArray(z.profile)) return null;
+  const profile = z.profile.filter((p) => BUERO_PROFILE.includes(p));
+  const konten = Array.isArray(z.konten) ? z.konten.filter((k) => typeof k === "string" && UUID.test(k)) : null;
+  return { profile, konten };
+}
 function umleitenEine(n, ziele, ersetzen, mehrere, out) {
   const zeile = n && typeof n === "object" ? glockeZeile(n.typ) : null;
   const alt = zeile ? bueroAdresse(n.an) : null;
-  const kat = zeile && ziele && Array.isArray(ziele[zeile]) ? ziele[zeile].filter((p) => BUERO_PROFILE.includes(p)) : null;
-  if (!alt || !kat || !kat.length) { out.push(n); return; }
+  const z = zeile ? zielVon(ziele, zeile) : null;
+  if (!alt || !z || !z.profile.length) { out.push(n); return; }
   const nurDazu = !ersetzen || String(n.prioritaet || "").toLowerCase() === "kritisch";
-  const set = new Set(kat);
-  if (nurDazu) alt.forEach((p) => set.add(p));
-  const profile = BUERO_PROFILE.filter((p) => set.has(p));
-  // rien ne change (même profil unique, ou `dispo` déjà tout le bureau) : la cloche d'hier, intacte
-  if (n.an === "dispo" && profile.length === BUERO_PROFILE.length) { out.push(n); return; }
-  if (profile.length === 1 && n.an === "dispo:" + profile[0]) { out.push(n); return; }
-  if (profile.length > 1 && !mehrere) { out.push(n); return; }
-  for (const p of profile) out.push({ ...n, an: "dispo:" + p });
+  let adressen;
+  if (z.konten) {
+    // RÈGLE DU PROFIL PRINCIPAL (Z1, 13.12) : les comptes dont le profil PRINCIPAL (drole) est celui de la ligne — jamais
+    // l'addition des profils secondaires. Aucun compte principal : personne ne serait prévenu → la cloche d'hier.
+    if (!z.konten.length) { out.push(n); return; }
+    adressen = [...(nurDazu ? [n.an] : []), ...z.konten.map((k) => "konto:" + k.toLowerCase())];
+  } else {
+    // envoyé depuis la Mitarbeiter-App : le serveur refuse `konto:` à un Mitarbeiter ; l'adresse de profil reste
+    const set = new Set(z.profile);
+    if (nurDazu) alt.forEach((p) => set.add(p));
+    adressen = BUERO_PROFILE.filter((p) => set.has(p)).map((p) => "dispo:" + p);
+    if (n.an === "dispo" && adressen.length === BUERO_PROFILE.length) { out.push(n); return; }
+  }
+  adressen = [...new Set(adressen)];
+  if (adressen.length === 1 && adressen[0] === n.an) { out.push(n); return; }
+  if (adressen.length > 1 && !mehrere) { out.push(n); return; }
+  for (const an of adressen) out.push(an === n.an ? n : { ...n, an });
 }
 
 // ------------------------------------------------------------
 //  LA LECTURE DES DESTINATAIRES (zwilling_glocke_ziele) — en mémoire deux minutes, par ligne.
 // ------------------------------------------------------------
-const ZIELE = new Map();   // katalog_id → { profile, am }
+const ZIELE = new Map();   // katalog_id → { ziel: { profile, konten? }, am }
 export function _zieleVergessen() { ZIELE.clear(); }
 
 async function echtesRpc(name, args) {
@@ -103,17 +124,19 @@ export async function zieleLesen(ids, { rpc = echtesRpc, jetzt = Date.now() } = 
   const fehlt = [];
   for (const id of alle) {
     const e = ZIELE.get(id);
-    if (e && jetzt - e.am < ZIELE_GUELTIG_MS) out[id] = e.profile; else fehlt.push(id);
+    if (e && jetzt - e.am < ZIELE_GUELTIG_MS) out[id] = e.ziel; else fehlt.push(id);
   }
   if (fehlt.length) {
     let d = null;
     try { d = await rpc("zwilling_glocke_ziele", { p_ids: fehlt }); } catch { d = null; }
     if (d && typeof d === "object") {
       for (const id of fehlt) {
-        if (!Array.isArray(d[id])) continue;
-        const profile = Object.freeze(d[id].filter((p) => BUERO_PROFILE.includes(p)));
-        ZIELE.set(id, { profile, am: jetzt });
-        out[id] = profile;
+        const x = d[id];
+        if (!x || typeof x !== "object" || !Array.isArray(x.profile)) continue;
+        const ziel = Object.freeze({ profile: Object.freeze(x.profile.filter((p) => BUERO_PROFILE.includes(p))),
+          ...(Array.isArray(x.konten) ? { konten: Object.freeze(x.konten.filter((k) => typeof k === "string")) } : {}) });
+        ZIELE.set(id, { ziel, am: jetzt });
+        out[id] = ziel;
       }
     }
   }

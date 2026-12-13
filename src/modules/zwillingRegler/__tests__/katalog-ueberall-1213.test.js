@@ -64,7 +64,12 @@ describe("① le rattachement", () => {
 });
 
 const N = (typ, an, extra = {}) => ({ id: `${typ}:x1:${an}`, an, typ, titel: "Titel (erfunden)", text: "Text (erfunden)", ...extra });
-const Z = { "9daa4470ca": ["einsatzleiter"], "7ecaf92df4": ["material", "einsatzleiter"], "c69d08f18e": ["chefin", "einsatzleiter"], "0b85cfb970": ["einsatzleiter"] };
+// réponse au Mitarbeiter (noms de profil seuls) ; KZ : réponse au bureau (comptes du profil PRINCIPAL)
+const P = (...profile) => ({ profile });
+const Z = { "9daa4470ca": P("einsatzleiter"), "7ecaf92df4": P("material", "einsatzleiter"), "c69d08f18e": P("chefin", "einsatzleiter"), "0b85cfb970": P("einsatzleiter") };
+const K1 = "00000000-0000-4000-8000-0000000000e1";
+const K2 = "00000000-0000-4000-8000-0000000000e2";
+const KZ = { "9daa4470ca": { profile: ["einsatzleiter"], konten: [K1] }, "7ecaf92df4": { profile: ["einsatzleiter", "material"], konten: [K1, K2] } };
 
 describe("② la règle pure", () => {
   it("adresse du bureau : dispo:<p> → [p], dispo → les 15 ; ma:, konto:, profil inconnu → null", () => {
@@ -89,10 +94,10 @@ describe("② la règle pure", () => {
     const ma = N("ma_problem", "ma:anna-a");
     expect(glockenUmleiten([ma], Z, { ersetzen: true })[0]).toBe(ma);
     const lohn = N("lohn_klaerung", "dispo:lohn");
-    expect(glockenUmleiten([lohn], { "734f89fed0": ["einsatzleiter"] }, { ersetzen: true })[0]).toBe(lohn);
+    expect(glockenUmleiten([lohn], { "734f89fed0": P("einsatzleiter") }, { ersetzen: true })[0]).toBe(lohn);
     const ohne = N("ma_problem", "dispo:master");
     expect(glockenUmleiten([ohne], {}, { ersetzen: true })[0]).toBe(ohne);   // serveur muet pour cette ligne
-    expect(glockenUmleiten([ohne], { "9daa4470ca": [] }, { ersetzen: true })[0]).toBe(ohne);   // ligne sans profil du bureau
+    expect(glockenUmleiten([ohne], { "9daa4470ca": P() }, { ersetzen: true })[0]).toBe(ohne);   // ligne sans profil du bureau
   });
   it("kritisch (Notfall) ne perd jamais un destinataire, même sous l'étape 8", () => {
     const n = N("ma_notfall", "dispo:master", { prioritaet: "kritisch" });
@@ -103,6 +108,18 @@ describe("② la règle pure", () => {
     expect(glockenUmleiten([n], Z, { ersetzen: true, mehrere: false })[0]).toBe(n);
     const eins = N("ma_problem", "dispo:master");
     expect(glockenUmleiten([eins], Z, { ersetzen: true, mehrere: false })).toEqual([{ ...eins, an: "dispo:einsatzleiter" }]);
+  });
+  it("PROFIL PRINCIPAL : depuis le bureau, les comptes dont c'est le drole (konto:), jamais par les droles ; aucun → hier", () => {
+    const n = N("ma_problem", "dispo:master");
+    expect(glockenUmleiten([n], KZ, { ersetzen: true })).toEqual([{ ...n, an: "konto:" + K1 }]);
+    expect(glockenUmleiten([n], KZ, { ersetzen: false }).map((x) => x.an)).toEqual(["dispo:master", "konto:" + K1]);
+    const m = N("material_bestand_niedrig", "dispo:material");
+    expect(glockenUmleiten([m], KZ, { ersetzen: true }).map((x) => x.an)).toEqual(["konto:" + K1, "konto:" + K2]);
+    expect(glockenUmleiten([m], KZ, { ersetzen: true, mehrere: false })[0]).toBe(m);
+    const leer = { "9daa4470ca": { profile: ["einsatzleiter"], konten: [] } };
+    expect(glockenUmleiten([n], leer, { ersetzen: true })[0]).toBe(n);
+    const kritisch = N("ma_notfall", "dispo:master", { prioritaet: "kritisch" });
+    expect(glockenUmleiten([kritisch], { "c69d08f18e": { profile: ["chefin"], konten: [K2] } }, { ersetzen: true }).map((x) => x.an)).toEqual(["dispo:master", "konto:" + K2]);
   });
   it("`dispo` (tout le bureau) → les profils de la ligne sous l'étape 8", () => {
     expect(glockenUmleiten([N("umbenennen_plan_offen", "dispo")], Z, { ersetzen: true }).map((x) => x.an)).toEqual(["dispo:einsatzleiter"]);
@@ -143,7 +160,7 @@ describe("③ l'accroche au dépôt", () => {
   });
   it("AN : la réponse du serveur décide ; une seule adresse → sende ; plusieurs → sendeAlle, retour de la 1re", async () => {
     const { repo, gesendet } = fauxDepot();
-    const rpc = vi.fn(async (name, args) => { expect(name).toBe("zwilling_glocke_ziele"); return Object.fromEntries(args.p_ids.map((id) => [id, Z[id] || []])); });
+    const rpc = vi.fn(async (name, args) => { expect(name).toBe("zwilling_glocke_ziele"); return Object.fromEntries(args.p_ids.map((id) => [id, Z[id] || P()])); });
     katalogGlockeAnbringen(repo, { an: () => true, backend: () => "tables", ersetzen: () => true, rpc });
     const n = N("ma_problem", "dispo:master");
     const r = await repo.sende(n);
@@ -157,7 +174,7 @@ describe("③ l'accroche au dépôt", () => {
   });
   it("AN : le retour de sendeAlle suit le lot de l'émetteur, compte rendu compris ; une cloche d'hier passe telle quelle", async () => {
     const { repo, gesendet } = fauxDepot();
-    const rpc = vi.fn(async (_n, args) => Object.fromEntries(args.p_ids.map((id) => [id, Z[id] || []])));
+    const rpc = vi.fn(async (_n, args) => Object.fromEntries(args.p_ids.map((id) => [id, Z[id] || P()])));
     katalogGlockeAnbringen(repo, { an: () => true, backend: () => "tables", ersetzen: () => true, rpc });
     const a = N("material_bestand_niedrig", "dispo:material");
     const b = N("aufgabe_zugewiesen", "dispo:lohn");
@@ -185,7 +202,7 @@ describe("③ l'accroche au dépôt", () => {
     expect(repo.zurueckziehen).toBe(zurueck);
   });
   it("les destinataires restent en mémoire deux minutes, par ligne", async () => {
-    const rpc = vi.fn(async (_n, args) => Object.fromEntries(args.p_ids.map((id) => [id, ["einsatzleiter"]])));
+    const rpc = vi.fn(async (_n, args) => Object.fromEntries(args.p_ids.map((id) => [id, P("einsatzleiter")])));
     await zieleLesen(["9daa4470ca"], { rpc, jetzt: 1000 });
     await zieleLesen(["9daa4470ca"], { rpc, jetzt: 60000 });
     expect(rpc).toHaveBeenCalledTimes(1);
