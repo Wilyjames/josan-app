@@ -15,7 +15,8 @@ const FAKE = "https://bank.supabase.co";
 const MIME = { ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".html": "text/html", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".webmanifest": "application/manifest+json", ".pdf": "application/pdf", ".wasm": "application/wasm" };
 
 export async function weltStarten() {
-  const dist = path.join(process.env.BANK_TMP || os.tmpdir(), "josan-parcours-057-dist");
+  // 13.12 (Z1 t7) : un dossier de build par appel — deux bancs (preuves-1111, rev-dispoteam-1111) partagent ce monde et tournent en parallèle
+  const dist = fs.mkdtempSync(path.join(process.env.BANK_TMP || os.tmpdir(), "josan-parcours-057-dist-"));
   execSync(`${JSON.stringify(process.execPath)} node_modules/vite/bin/vite.js build --outDir ${JSON.stringify(dist)} --emptyOutDir`, { stdio: ["ignore", "ignore", "inherit"],
     env: { ...Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(VITEST|TEST$|NODE_ENV$)/.test(k))),
       NODE_ENV: "production", VITE_SUPABASE_URL_STAGING: FAKE, VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank" } });   // le build de prod, pas celui du processus de banc
@@ -68,6 +69,6 @@ export async function weltStarten() {
     const el = sichtbar.find((e) => (e.innerText || "").trim() === t) || sichtbar.find((e) => (e.innerText || "").trim().split("\n")[0].trim() === t);
     if (el) el.click(); return !!el; }, { t, sel });
 
-  const stoppen = async () => { await browser.close().catch(() => {}); server.close(); await db.close().catch(() => {}); };
+  const stoppen = async () => { await browser.close().catch(() => {}); server.close(); await db.close().catch(() => {}); fs.rmSync(dist, { recursive: true, force: true }); };
   return { db, app, anmelden, klick, fremd, stoppen };
 }
