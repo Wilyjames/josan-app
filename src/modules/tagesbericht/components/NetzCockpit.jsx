@@ -125,7 +125,7 @@ const stufeChip = (k) => { const s = STUFEN.find((x) => x.key === k) || STUFEN[1
  *  `an` : les clés des blocs d'aujourd'hui (l'onglet les lit ; bancs). `start` : les lectures d'ouverture (bancs : aucune lecture). */
 export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [], laufendFehler = false, zuordnungen = null, ich = {}, gesten = null,
   onNeuLaden = null, onExperten = null, onHinweisWeg = null, expertenOffen = false, an = {}, netzRepo = netzRepository, leitungRepo = leitungRepository,
-  steuerungRepo = steuerungRepository, einstufungRepo = einstufungRepository, automatikRepo = automatikRepository, messungRepo = messungRepository, start = null, jetzt = null } = {}) {
+  steuerungRepo = steuerungRepository, einstufungRepo = einstufungRepository, automatikRepo = automatikRepository, messungRepo = messungRepository, start = null, jetzt = null, onZahlen = null } = {}) {   // HF4 (13.12) : onZahlen — la Lage premium du Digitaler Zwilling (absent : rien)
   const S = stil();   // M9 (05.12) défaut 4 : graisses sous la clé du lot visuel
   const basis = useId();
   const [daten, setDaten] = useState(() => (start && typeof start === "object" ? start : null));
@@ -184,6 +184,8 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
   const sicht = useMemo(() => cockpitSicht({ laufend, modelle, funktionen, heute, ...(kontext ? { kontext } : {}),
     vorschlaege: daten && daten.vorschlaege, leitung: daten && daten.leitung, echt: daten && daten.echt, versionen: daten && daten.versionen, automatik: daten && daten.automatik,
     fehler: laufendFehler ? [...fehler, "laufend"] : fehler }), [laufend, modelle, funktionen, heute, daten, fehler, laufendFehler, kontext]);
+  const zahlenSig = sicht && sicht.zahlen ? `${sicht.zahlen.erledigt}|${sicht.zahlen.warten}|${sicht.zahlen.probleme}` : "";
+  useEffect(() => { if (typeof onZahlen === "function" && sicht && sicht.zahlen) onZahlen({ ...sicht.zahlen }); }, [onZahlen, zahlenSig]);   // eslint-disable-line react-hooks/exhaustive-deps -- HF4 : le contenu (zahlenSig)
 
   // r2 (B2, M3) : un geste à la fois — verrou synchrone (deux clics avant le rendu suivant ne font qu'UN appel) ; « läuft »
   // levé seulement APRÈS les relectures ; la carte disparaît dès que le serveur a répondu oui (r1 : setLaeuft(false) dans le
@@ -353,7 +355,8 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
         <button type="button" className="tb-hinweis" data-cockpit-geste="wie" onClick={() => setWie(true)}>{netzIc("❓ ", li)}{tt(T.wie_link)}</button>
       </div>
 
-      {/* La bannière : une phrase, une couleur */}
+      {/* La bannière : une phrase, une couleur (HF4 : portée par la Lage premium quand onZahlen est posé — jamais deux fois) */}
+      {onZahlen ? null : (
       <div style={{ ...S.karte, borderInlineStart: `8px solid ${FARBE[sicht.farbe] || FARBE.neutral}` }} data-cockpit="status" data-status={status} role="status">
         <div style={S.zeile}>
           <span aria-hidden="true" style={li ? { ...S.ic, color: FARBE[sicht.farbe] || FARBE.neutral } : S.ic}>{netzIc(sicht.ic, li, { solo: true })}</span>
@@ -366,7 +369,7 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
         </div>
         <p data-cockpit-zeile="" style={S.nurVorlesen}>
           {tt("Heute erledigt")}: {sicht.zahlen.erledigt} · {tt("Wartet auf dich")}: {sicht.gelesen && sicht.gelesen.warten === false && !sicht.warten.length ? "–" : sicht.zahlen.warten} · {tt("Probleme")}: {sicht.zahlen.probleme}</p>
-      </div>
+      </div>)}
 
       <div aria-live="polite" aria-atomic="true">
         {meldung ? <p className={meldung.fehler ? "tb-fehler" : "tb-hinweis"} style={meldung.fehler ? undefined : { ...S.text, fontWeight: 700 }} data-cockpit-meldung="">{meldung.text}</p> : null}
