@@ -200,7 +200,7 @@ Préparation seulement : rien n'est posé ni allumé par cette session.
    - `20261213640800` : HF3, ligne 159 (simulation d'un événement N3) ;
    - `20261213691000` : HF4, `zwilling:verteilung_sofort_1213` (ligne 185) ;
    - `20261213627100` : t7, `zwilling:q5_t7_1213` — numéro antérieur, déjà fixé avant la règle ; à poser avec sa branche ;
-   - `20261213730000` : N4, `zwilling:material_objekt_1213` (ligne 189) ; corrigée SUR PLACE par HF1 (non posée, branche z1/n4-730000-hauptprofil-1213) : ajout côté écriture qui met la garde profil principal au vert — t6 confirme qu'aucune règle n'était effacée ; 740300 annulée ;
+   - `20261213730000` : N4, `zwilling:material_objekt_1213` (ligne 189) ; corrigée SUR PLACE par HF1 (non posée, branche z1/n4-730000-hauptprofil-1213 @28b545d0c4, à auditer) : ajout côté écriture qui met la garde profil principal au vert — t6 confirme qu'aucune règle n'était effacée ; 740300 annulée ;
    - `20261213730200` : t2, ligne 80 « par qui, quand » (ex-628000, renommée eb62a91b12) ;
    - `20261213730300` : HF3, correction de 166 (annehmen sur le corps de t7 627100) — 2f3f253fb2 ;
    - `20261213730400` : HF3, reste de 166 (q6_weitere_uebernehmen) — 0c7c8d58bc ; union des sortes avec 700000 posée par HF3 18656cdaeb (« plan » de F2b gardé) ;
@@ -214,9 +214,11 @@ Préparation seulement : rien n'est posé ni allumé par cette session.
    - `20261213731200` : t2, ligne 68 (q2_frist_rejeu, lecture seule) — cb5d0b97f0, conforme t6 ef670e15c7 ;
    - `20261213731400` : N3, lignes 19 et 94 (Krankmeldung ⇒ Ausfall sans motif ⇒ remplacement, sans clé santé) — ordre de la propriétaire, pas encore poussée ;
    - `20261213736100` : HF1, ligne 13 (zwilling_profilziel_soll, search_path vide) — 594453de7d ; numéro confirmé par Z1 (15:17) ; classe tabellen_klassen « system » ajoutée par HF1 789e434a13 (fichier non posé, correction en place) ;
-   - `20261213740200` : HF2, ligne 21 (zwilling_q1_soll_garde : garde « pas de Soll sans mesure fraîche » dans zwilling_soll_setzen) — 97b47be4f7 ; numéro non annoncé par Z1, à confirmer ; à auditer ;
+   - `20261213740200` : HF2, ligne 21 (zwilling_q1_soll_garde : garde « pas de Soll sans mesure fraîche » dans zwilling_soll_setzen) — 97b47be4f7 ; numéro confirmé par Z1 (16:15) ; à auditer ;
+   - `20261213740400` : F5b, band / eineHand (`zwilling:band_handeln_1213`, ligne 7) — renumérotée par Z1 (740300 reste rendue), pas encore poussée ;
    - `20261213740100` : HF2, ligne 9 (zwilling_q1_glocke_anker : insert dans zwilling_anker, on conflict do nothing) — 31c49e923c.
 
+État prod (Z1, 16:13) : les 28 migrations de la pose 1 sont posées, paie identique ; front en déploiement ; puis 20 clés une par une (11 déjà allumées). md5 (Q10 bade41e589 + c7a85cb55b) à verser ensemble dans FUSION.
 Audit t6 Q7u (dd7c5ab1dc) : 740100 conforme ; arbre fusionné 25/25. HF3 2f3d83f01e corrige les 6 rouges de bancs du merge F2b (CSS F2b posé seulement clé allumée) ; b148930b13 : un seul simulateur (Vergleich F2b par simulierenQ6). À auditer : 730000 corrigée sur place (HF1), 731400 (N3).
 Audit t6 Q7s (541d5efd4b) : arbre fusionné q7c + t38r16 24/24, AUCUN rouge de sécurité ; 700000 et 730400 (HF3 18656cdaeb), 730600 (t3 c55fbaa6d9), 736100, 730500 corrigée : conformes. Hors sécurité : 6 rouges de bancs chez HF3 après le merge de F2b (signalés à HF3 et Z1). 730900 rendue par N3 (rien de commité). t6 Q7t (230004bdc6) : chaque fonction re-posée part du dernier corps ; trois re-poses parties d'un corps ancien, toutes réparées (640700→730300, 730000→730700, 696000→696150) ; le cas fakten_melden × 121300 n'est pas reproduit par t6.
 Audit t6 Q7q (ea3ef19577) : arbre fusionné q7c 18/20 ; rouges : tabellen_klassen de 736100 (HF1) et de 700000 (F2b via HF3).
