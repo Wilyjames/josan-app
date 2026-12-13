@@ -4,6 +4,8 @@
 //  même monde inventé et les mêmes clés allumées (bande, chaîne, Regelkreis, Regler). Clé absente, « aus » ou carte
 //  illisible : la bande, la « Kette der Stunde », « Mein Regelkreis » et la matrice du Regler sont IDENTIQUES à l'octet ;
 //  les listes du Kompass et du Radar sont rendues telles quelles (même objet) ; rien n'est lu.
+//  Fusion Z1 (13.12) : références re-rendues après les lots fix5 (pastille « geplant »), fix1 (conditions sur 4 semaines à venir,
+//  System « nicht gemessen ») et HF design (paliers --fs-*) — seuls écarts vérifiés, rien de la clé concept_reste.
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";

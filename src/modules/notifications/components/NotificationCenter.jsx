@@ -9,7 +9,7 @@
 // ============================================================
 import { useState, useContext } from "react"; import { AktIcon, ErinnernGruppe } from "../glockeLinien.jsx"; import { GLOCKE_PANEL_SCHALTER } from "./glockePanelLage.js"; import { schalterAn } from "../../../lib/schalterKarte.js";   // HOTFIX CLOCHE 17.11 (glocke:panel_v2) : icônes au trait, commande « Erinnerung » groupée
 import "./glockeCibles.css"; import { tt } from "../../../i18n.js";   // W10-glocke (M3, 12.11) : la feuille des cibles s'importe SUR CETTE LIGNE — plusieurs bancs citent NotificationCenter.jsx par numero de ligne (254, 291, 384)
-import { istMaMeldung } from "../maMeldung.js";
+import { istMaMeldung } from "../maMeldung.js"; import { fehlerKlartext } from "../../../lib/fehlerKlartext.js";   // Z1 audit-fix 13.12
 import { anrufZiel } from "../anrufMa.js"; import { AnrufStammdaten } from "../anrufKontext.js";   // 06.11.2026 · anrufen-glocke (B)
 import { frage } from "../../../lib/frage.js";
 import { filterePeriode, ergaenzeOffene, relZeit, relFrist, istOffen, aktionenFuer,
@@ -464,7 +464,7 @@ export default function NotificationCenter({ list, laedt, nichtGelesen = false, 
                       + (r.uebersprungen ? ` · ${r.uebersprungen} ${tt("nicht prüfbar — bleiben")}` : "")
                     : tt("Nichts zu entfernen — alle geprüften Meldungen haben noch einen offenen Vorgang.")));
                 onAufgeraeumt && onAufgeraeumt();
-              } catch (e) { toast && toast(e.message, "err"); }
+              } catch (e) { toast && toast(fehlerKlartext(e), "err"); }   // Z1 audit-fix 13.12 : pas de message brut
               setRaeumt(false);
             }}>🧹 {tt("Erledigte aufräumen")}</button>
         )}

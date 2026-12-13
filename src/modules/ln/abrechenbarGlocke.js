@@ -30,7 +30,7 @@ const txt = (v) => String(v == null ? "" : v).trim();
 export function abrechenbarGlocke(e, { weekTag = "", datum = "" } = {}) {
   if (!lnAbrechenbarGlockeAn() || !e || e.reFlag || !txt(e.key)) return null;
   return {
-    id: abrechenbarId(e.key), an: "dispo:lnb", typ: "ln_abrechenbar", prioritaet: "normal",
+    id: abrechenbarId(e.key), an: "dispo:lnb", typ: "ln_abrechenbar", prioritaet: "wichtig",   // Z1 audit-fix 13.12 (audit business HAUT 7) : une LN abrechenbar attend une facture — pas « normal »
     titel: "LN akzeptiert — abrechenbar",
     text: [txt(e.title) || "Baustelle", txt(datum), "Rechnung zuordnen"].filter(Boolean).join(" · "),
     ziel: { view: "ln", weekTag, bi: e.bi, ...(e.d != null ? { tag: e.d } : {}), lnKey: e.key },

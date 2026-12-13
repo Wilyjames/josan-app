@@ -55,3 +55,14 @@ describe("③ statuts en mots", () => {
     expect(lohnEintraege([{ id: "w", status: "irgendwas_neu", betrag: 1 }])[0].titel).not.toContain("irgendwas_neu");
   });
 });
+
+describe("① bis · qm : des retenues masquées identiques forment UNE ligne « n × … »", () => {
+  it("3 retenues du même jour → « 3 × Lohnabzug prüfen », sans montant ni nom", async () => {
+    const drei = ["A Muster", "B Muster", "C Muster"].map((n, i) => ({ id: "q" + i, status: "vorgeschlagen", betrag: 10 + i, maName: n, monat: "2026-12", createdAt: "2026-12-10" }));
+    const ergebnisse = await quellenLesen([LOHN], { lohn: async () => ({ ok: true, eintraege: lohnEintraege(drei) }) });
+    const h = renderToStaticMarkup(createElement(DomaenenPostfachInhalt, { drole: "qm", ansichten: ["lohn"], jetzt: new Date("2026-12-13T10:00:00Z"), ergebnisseStart: ergebnisse, quellen: {} }));
+    expect((h.match(/data-postfach-eintrag=/g) || []).length).toBe(1);
+    expect(h).toContain("3 × Lohnabzug prüfen");
+    expect(h).not.toMatch(/Muster|€/);
+  });
+});
