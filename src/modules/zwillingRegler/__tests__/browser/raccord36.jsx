@@ -26,7 +26,7 @@ const q = new URLSearchParams(location.search);
 setDemo(true);
 if (q.get("dark") === "1") document.documentElement.dataset.theme = "dark";
 const AN = q.get("an") !== "0";
-_readFromFuerBank({ ...(AN ? { "zwilling:raccord_36_1213": "an" } : {}), ...(q.get("prem") === "1" ? { "zwilling:premium_ueberall_1213": "an" } : {}), ...(q.get("q3") === "1" ? { "zwilling:q3_konzept_1213": "an" } : {}) });   // Q3 : ?q3=1   // Z1 D1 : ?prem=1
+_readFromFuerBank({ ...(AN ? { "zwilling:raccord_36_1213": "an" } : {}), ...(q.get("prem") === "1" ? { "zwilling:premium_ueberall_1213": "an" } : {}), ...(q.get("q3") === "1" ? { "zwilling:q3_konzept_1213": "an" } : {}), ...(q.get("nr") === "1" ? { "zwilling:notation_im_rang_1213": "an" } : {}) });   // 163 : ?nr=1   // Q3 : ?q3=1   // Z1 D1 : ?prem=1
 const s = document.createElement("style"); s.textContent = css; document.head.appendChild(s);
 // Q3 · A1 : le Soll de « Geplant » tel que la boucle le rend (Leitung, bestätigt) — aucun réseau ; ?soll=start : lecture tombée.
 // Q3 · 138 (?q3=1) : les Schichten du plan (inventées) ; ?plan=0 : plan non lu.
@@ -69,7 +69,7 @@ const v = q.get("v") || "assistent";
 let inhalt;
 if (v === "assistent") {
   inhalt = <AssistentPanel tag={0} baustelle="Baustelle Nord" kunde="Kunde A" datumLabel="Mo 14.12.2026"
-    kandidaten={["Testperson B", "Testperson D", "Testperson C", "Testperson A"]} ctx={{ sd: SD }}
+    kandidaten={["Testperson B", "Testperson D", "Testperson C", "Testperson A"]} ctx={{ sd: SD, ...(q.get("nr") === "1" ? { zuverlaessigkeit: { aktiv: true, werte: { m1: 94, m2: 85, m3: 70 }, median: 85 } } : {}) }}
     erklaerungOpt={{ adresse: ADR }} sektionStart={AN ? "wirkung" : "kandidaten"} funktionen={["100 SI"]} funktion="100 SI"
     onEinplanen={() => {}} onSchliessen={() => {}} pruefe={(n) => (n === "Testperson B" ? { erlaubt: false, grund: "Nachweis fehlt: Sakra-Schein" } : { erlaubt: true })} />;
 } else if (v === "vorschlag") {
