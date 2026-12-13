@@ -7,6 +7,7 @@ import { useCallback, useEffect, useState } from "react";
 import { tt } from "../../../../i18n.js";
 import { kontrolleAn, ablaufKontrolleLesen, ART, befundZeile, traegerText, ursacheText, sortieren } from "../kontrolle.js";
 import { premiumUeberallAn } from "../../premium/schalter.js"; import KontrollePremium from "../../premium/KontrollePremium.jsx";   // Z1 D1 (13.12)
+import { engpassAn } from "../../q2rest/engpassTraeger.js"; import EngpassKarte from "../../q2rest/EngpassKarte.jsx";   // Z1 · N3 6.A1 (13.12) : Engpass je Träger, clé n3:q2_reste_1213 (AUS : rien lu, rien rendu de plus)
 
 export const AK_TITEL = "Ablauf-Kontrolle";
 const ZEIGEN = 4;
@@ -77,8 +78,8 @@ function Befund({ b }) {
   );
 }
 
-/** @param {{ lesen?: Function, start?: object }} props — `lesen`/`start` : bancs et scène */
-export default function AblaufKontrolle({ lesen = ablaufKontrolleLesen, start = null } = {}) {
+/** @param {{ lesen?: Function, start?: object, engpass?: object }} props — `lesen`/`start`/`engpass` : bancs et scène */
+export default function AblaufKontrolle({ lesen = ablaufKontrolleLesen, start = null, engpass = null } = {}) {   // engpass : props de la carte N3 6.A1 (scène)
   const an = kontrolleAn();
   const [d, setD] = useState(start);
   const [alle, setAlle] = useState(false);
@@ -90,11 +91,12 @@ export default function AblaufKontrolle({ lesen = ablaufKontrolleLesen, start = 
     return () => { lebt = false; };
   }, [an, lesen, start]);
   if (!an) return null;
-  if (premiumUeberallAn()) return <KontrollePremium d={d} laden={laden} />;   // Z1 D1 : zwilling:premium_ueberall_1213 — AUS : la suite, d'hier
+  const mitEngpass = (karte) => (engpassAn() ? <>{karte}<EngpassKarte {...(engpass || {})} /></> : karte);   // N3 6.A1 : AUS → la carte d'hier, seule
+  if (premiumUeberallAn()) return mitEngpass(<KontrollePremium d={d} laden={laden} />);   // Z1 D1 : zwilling:premium_ueberall_1213 — AUS : la suite, d'hier
   const befunde = d && !d.fehler ? sortieren(d.befunde) : [];
   const n = (art) => befunde.filter((b) => b.art === art).length;
   const sicht = alle ? befunde : befunde.slice(0, ZEIGEN);
-  return (
+  return mitEngpass(
     <section className="sx-karte z6k" data-anker="zwilling.ablauf-kontrolle" aria-labelledby="z6k-t">
       <style>{CSS}</style>
       <div className="z6k-kopf">
