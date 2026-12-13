@@ -856,3 +856,18 @@ Réécritures **voulues** (relues, en exception) :
   - 2 rouges dans `n1-kanaele-konto-inaktiv` (N1 696300) : « corps de 670100 + la garde » et « l'inverse = le corps de 670100 ».
   - C'est la conséquence attendue de 670100 @140e8825ee (= 9d6d037099), qui porte déjà la garde. Ces rouges confirment Q7z : **l'inverse de 696300 rend l'ancien corps, sans S-KOMM-10**. N1 doit adapter l'inverse et son banc.
 - **731400 sur efadf5b75b = 0daa9b9efd**, l'ancien corps **avec la falsification**. Il faut prendre 457ef23f5c (Q7x-2).
+
+## Q7ab — HF3 d83c43827d (731200) et cae6d93731 (730400) ; F5b 740400 ; Q10 700bc5827b ; arbre fusionné à jour
+
+- **HF3 cae6d93731** (730400 corrigée sur place) : `zwilling_q6_ablauf_stand` passe de `sql` à `plpgsql`. **Conforme.**
+  - Même requête, même search_path vide, service_role seul.
+  - Le corps n'est plus lu à la pose : celle-ci ne dépend plus de l'ordre des tables Tagesbericht.
+- **HF3 d83c43827d** (731200 corrigée sur place) : dans `zwilling_frist_rejeu` et `_zaehlen`, « fuhrpark » devient deux règles, `fahrzeug_tuev_laeuft_ab#2` et `fuehrerschein_laeuft_ab#2`. **Conforme.**
+  - Gardes, droits, search_path vide et lecture seule sont inchangés.
+  - Le banc est **plus strict** : « fuhrpark » doit désormais être refusé (22023), et la somme des deux règles redonne les chiffres d'hier.
+- **Branche de HF3** (tête d83c43827d) avec mes migrations : `q2-frist-rejeu`, `q6-union-sortes`, `q6-weitere`, q7c, Q7t-2 et q7w verts en UTC et en Berlin. vertretung est rouge seulement parce que son registre ne contient pas 750000 (artefact).
+- **F5b 740400** (tête de z1/f5b-module-1213) : contenu identique à l'octet à 740200@08ce3de9e6, déjà conforme (Q7z). Plus aucun 740200 sur la branche de F5b. **La collision est levée.**
+- **Q10 700bc5827b** (Übungswelt rebâtie sur 72c9ca29b9) : **conforme**, client seul.
+  - `uebernehmen` et `angewendet` sont refusés en plus (0A000), sans appel serveur. Le serveur refuse de toute façon une Übung.
+- **Arbre fusionné à jour** avec 670100@140e8825ee, 731400@457ef23f5c, 740200@89ef32f351, 740400 (F5b), 730400 et 731200@d83c43827d et 750000 : q7c, Q7t-2 et q7w **24/24 en UTC et en Berlin**.
+- **Encore ouvert** : l'inverse de N1 696300, qui rend l'ancien corps de 670100 sans S-KOMM-10. Le banc N1 est rouge sur efadf5b75b (Q7aa). N1 est inactif : à confier par Z1.
