@@ -23,6 +23,7 @@ import { BUERO_PROFILE } from "../stand.js";
 import { profilName } from "../components/VerteilungRegler.jsx";
 import { reglerPorten, refusText, STUFEN, rejeuText, reglerAn } from "./stand.js";
 import KettenZiele from "./KettenZiele.jsx";   // Z1 (13.12) : les objectifs de la chaîne de l'heure (étape 3) ; sa clé éteinte : null
+import { Wahl, ZielePremium, SzenarienPremium, AutonomiePremium, UebersichtPremium, VerlaufPremium, LadenPremium, LadenHeute, FehlerPremium, FehlerHeute } from "../reglerPremium/index.jsx";   // HOTFIX 3 (13.12) : zwilling:regler_premium_1213 (AUS : les onglets d'aujourd'hui)
 
 export const RG_TITEL = "Regler & Simulation";
 export const RG_SATZ = "Ein Ziel, alle Stellschrauben — vorher auf den letzten vier Wochen durchgespielt.";
@@ -189,16 +190,13 @@ export function ReglerPanel({ porten = null, schliessen = () => {}, start = null
         </header>
         <div className="zrg-koerper" role="tabpanel">
           {meldung ? <p className="zrg-meldung" data-ton={meldung.fehler ? "fehler" : "ok"} role={meldung.fehler ? "alert" : "status"}>{meldung.text}</p> : null}
-          {!daten ? <p className="zrg-leer" role="status">{tt("Wird geladen …")}</p> : null}
-          {daten && daten.fehler ? (
-            <div className="zrg-leer"><p className="zrg-meldung" data-ton="fehler" role="alert">{tt(daten.code === "55000" ? refusText(daten) : "Der Regler konnte nicht gelesen werden.")}</p>
-              <p><button type="button" className="zrg-knopf" onClick={laden}>{tt("Erneut laden")}</button></p></div>
-          ) : null}
-          {ok && tab === "ziele" ? <Ziele daten={daten} P={P} melden={melden} neu={laden} zielStart={zielStart} kette={kette} /> : null}
-          {ok && tab === "szenarien" ? <Szenarien daten={daten} P={P} melden={melden} neu={laden} /> : null}
-          {ok && tab === "autonomie" ? <Autonomie P={P} melden={melden} start={autonomieStart} /> : null}
-          {ok && tab === "uebersicht" ? <Uebersicht daten={daten} /> : null}
-          {ok && tab === "verlauf" ? <Verlauf liste={daten.verlauf || []} /> : null}
+          {!daten ? <Wahl p={LadenPremium} a={LadenHeute} /> : null}
+          {daten && daten.fehler ? <Wahl p={FehlerPremium} a={FehlerHeute} daten={daten} laden={laden} /> : null}
+          {ok && tab === "ziele" ? <Wahl p={ZielePremium} a={Ziele} daten={daten} P={P} melden={melden} neu={laden} zielStart={zielStart} kette={kette} /> : null}
+          {ok && tab === "szenarien" ? <Wahl p={SzenarienPremium} a={Szenarien} daten={daten} P={P} melden={melden} neu={laden} /> : null}
+          {ok && tab === "autonomie" ? <Wahl p={AutonomiePremium} a={Autonomie} P={P} melden={melden} start={autonomieStart} /> : null}
+          {ok && tab === "uebersicht" ? <Wahl p={UebersichtPremium} a={Uebersicht} daten={daten} /> : null}
+          {ok && tab === "verlauf" ? <Wahl p={VerlaufPremium} a={Verlauf} liste={daten.verlauf || []} ziele={daten.ziele || []} heute={daten.tag || null} /> : null}
         </div>
       </div>
     </div>
