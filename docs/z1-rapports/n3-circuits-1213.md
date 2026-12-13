@@ -353,3 +353,33 @@ Aucun écran ne change d'aspect (l'émission est silencieuse) ; ce qu'elle décl
 | `8-emit-baustellenende.test.jsx` : clic réel sur « Archivieren » du panneau | 4 |
 | `8-emit-nachweis.test.jsx` : le crochet de la Vorschau, et son appel dans l'écran | 3 |
 
+### Ligne 339, suite de t7 — la trace du Verlauf et une seule clé par objet (Z1 14:07)
+
+J'ai fusionné la branche `z1/rouge-t7-1213` dans la mienne (commit de fusion 6f4d371478, sans conflit). La seule correction a été d'ajouter la migration t7 `20261213627100` à la liste triée du banc `vertretung-pglite` (6caffd572e). Les bancs t7 et N3 passent en UTC et en Berlin (32 fichiers, 264 tests).
+
+**(1) La trace dans l'écran de l'objet — e325ceaf43.** L'écran du Zwilling d'un objet, c'est le fil (« Faden ») qu'un fait de la bande ouvre. Sous la clé `n3:q2_reste_1213`, le fil d'une Schicht montre en plus les gestes du Verlauf qui touchent cette Schicht : Einsatzsteuerung, Durchführung et Leistungsnachweise. Le lien est celui de t7, sans changement. Chaque ligne donne l'heure, le module et l'action en allemand. Elle ne donne jamais l'auteur, le détail ni le motif, et au plus 12 lignes sont montrées. Rien sur la paie, les absences, le Zeitbefund, un accident ou une maladie : ces domaines ne sont jamais lus, et un geste dont l'action en parle est écarté. Le fil d'une personne ou d'un projet ne change pas. Clé éteinte : aucune lecture, le fil d'hier à l'octet. Dans `BandReste.jsx`, trois lignes existantes sont complétées et aucune n'est ajoutée ; `App.jsx` : 0 ligne.
+
+**(2) Une seule clé par objet — 0277279288.** Les assistants hachent maintenant la même chaîne que le lien t7 :
+
+| assistant | hier | sous la clé |
+|---|---|---|
+| Besetzungsabgleich (Projektierung) | la clé nue `semaine\|bloc\|jour` | `schicht:semaine\|bloc\|jour` |
+| Ausfall (Schicht découverte) | `semaine\|jour\|b<bloc>:t<jour>:p<poste>` (un fait par poste) | `schicht:semaine\|bloc\|jour` (un fait par Schicht) |
+| fait TÜV du Kompass | `fahrzeug:<Kennzeichen>` | `fahrzeug-id:<id>` |
+| Panne (Störung) | l'id brut du véhicule | `fahrzeug-id:<id>`, haché |
+| Neuer Auftrag (mon émetteur) | `projekt\|<id>` | `projekt:<id>` |
+
+Limites, dites et non contournées :
+- Kraftstoff et Fahrgemeinschaft n'ont ni bloc ni jour dans leurs données, et gardent leur clé.
+- Les faits du Kompass qui ne portent qu'un sid de Schicht le gardent aussi ; le fil les rattache par le plan (sid → semaine/bloc/jour).
+- La Sperrpause garde sa référence (un sid).
+
+| banc / preuve (UTC et Berlin) | tests |
+|---|---|
+| `9-objekt-schluessel.test.js` : chaque assistant = la référence de `gesteZuObjekt` ; AUS = hier, à l'octet | 12 |
+| `9-objekt-verlauf.test.jsx` : la trace dans le fil, sans auteur ; jamais paie ni absence ; AUS = à l'octet ; personne et projet sans trace | 7 |
+| voisins (zwillingZustand, zwillingRegler, n3-q2, q5-t7 et les 68 fichiers qui importent les fichiers touchés) | 156 fichiers, 1 826 verts en Berlin ; en UTC, seul `banc-spielen` est rouge, parce qu'il exige le fuseau Berlin |
+| captures `339-verlauf-*` (2560, 1920, 1440, 390 ; clair et sombre ; relues ; 0 débordement, 0 nom, 0 geste d'absence) | 8 |
+
+Passe large après la fusion (arbeitsunfall, zwillingRegler, zwillingZustand, koordination, audit-l6, preuves-1111, parcours…, 371 fichiers) : deux rouges, `v3-f2-material-rueckgabe-server-pglite` et `p024-material-schicht-bilanz`. Les deux étaient déjà rouges avant la fusion (vérifié sur le parent `6f4d371478^1`), et je ne touche aucun de leurs fichiers.
+
