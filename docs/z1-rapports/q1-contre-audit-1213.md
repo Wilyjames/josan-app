@@ -19,8 +19,8 @@ regler-verlauf-1213. Clés allumées dans les bancs : `zwilling:leitstand_voll_1
 `zwilling:alle_sinne_1213`, `zwilling:ein_zustand_1213` (aucune clé interdite).
 
 **Compte** (audit sur la fusion) : OK **24** · PARTIEL **41** · MANQUE **4** · HORS PORTÉE **1** (total 70).
-**Après correction sous clé** `zwilling:q1_konzept_1213` : OK **24** · PARTIEL **27** · CORRIGÉ **18** · MANQUE **0** · HORS PORTÉE **1**
-(4 MANQUE ; chantier ① : #5, #25, #55, #58 ; chantier ② : #65, #66, #67, #70 ; chantier ③ : #3, #10, #22, #48 (#17 en partie) ; #24 (avec #47), #61. #56 et #68 corrigés en partie, comptés PARTIEL.)
+**Après correction sous clé** `zwilling:q1_konzept_1213` : OK **24** · PARTIEL **28** · CORRIGÉ **17** · MANQUE **0** · HORS PORTÉE **1**
+(4 MANQUE ; chantier ① : #5, #25, #55, #58 ; chantier ② : #65, #66, #67, #70 ; chantier ③ : #3, #10, #22, #48 (#17 en partie) ; #61. #56 et #68 corrigés en partie, comptés PARTIEL.)
 Les quatre MANQUE : **#33** (le bilan ne referme pas la boucle), **#42** (condition Système sans règle), **#47** (le goulot ne
 fixe aucune priorité), **#57** (rang 3 du Soll — les échéances — jamais fourni). Ils sont codés sous clé dans un second temps
 (section « Les quatre MANQUE corrigés » en fin de rapport).
@@ -61,7 +61,7 @@ Ligne 19 : HORS PORTÉE confirmé (bloc b) de 050000 neutralisé, refus de `rech
 | 21 | Pas d'objectif sans mesure fraîche (refus à la saisie) | q1-kapitel-2 › #21 ; relancés leitstand-voll-1213-pglite ④ (23514), -schirm (bouton désactivé) | PARTIEL — l'onglet Ziele (KettenZiele → zwilling_soll_setzen) n'a pas la garde ; bedingung:* jamais contrôlé |
 | 22 | Pas d'objectif sans levier | q1-kapitel-2 › #22 (chaque profil a ≥ 1 levier vers sa ligne) ; relancé q4-kapitel-9-11-1213 ③ | CORRIGÉ (sous clé, chantier ③) — était PARTIEL : lien par profil, pas par objectif ; rien ne refusait un objectif sans levier. Chaque objectif porte SES leviers (`zielHebel` : gestes des options de ses règles + leviers du ch. 11 qui agissent sur lui + ligne du catalogue ; jamais un « meldung ») et la vue les nomme ; le Regler (les deux onglets Fristen) refuse un Soll sur un objectif sans levier ou inconnu. Un seul objectif sans levier : « Jeder Schalter mit Fiche und Rückweg » (le catalogue n'a aucune ligne), dit « Kein Hebel im Katalog ». Banc q1-aktoren ② ; captures hebel-* |
 | 23 | Temps mort mesuré par boucle | q1-kapitel-2 › #23 (totzeitMessen : médiane, n, beobachter ; « nicht gemessen ») ; relancé concept-reste-1213 ⑤ | OK |
-| 24 | Le goulot commande, protégé en premier | q1-kapitel-2 › #24 (Engpass nommé ; pèse le plus dans profilSollAusGesamt) | CORRIGÉ (sous clé, avec #47) — était PARTIEL : affiché seulement. Le goulot (= plus grand écart MESURÉ au Soll, décision Z1) réordonne les exceptions du Leitstand (`nachEngpass` dans `ausnahmen`) et les trois actions du jour de chaque profil ; il pèse le plus dans les poids des profils ; la boucle #3 agit d'abord sur lui. Bancs q1-konzept ② (exceptions, actions), ⑦ ; q1-aktoren ④ |
+| 24 | Le goulot commande, protégé en premier | q1-kapitel-2 › #24 (Engpass nommé ; pèse le plus dans profilSollAusGesamt) | PARTIEL — affiché seulement ; ne réordonne ni ausnahmen ni les actions |
 
 ## Chapitre 3 — La boucle générale (lignes 25 à 50)
 
