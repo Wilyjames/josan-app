@@ -40,12 +40,24 @@ non touchés.
 Freigabe ; registre), `modul-band-1213.test.jsx` ⑧ (« geplant »). Scène : `__tests__/browser/modul-verhalten.html`
 (?an=0, ?dark=1).
 
-**Reste (geplant, à coder dans cet ordre)** : Bestätigung « relance au bon moment » (écran `wa`) ; check-in du
-téléphone et LN dans le rapprochement ; Kraftstoff (montant proposé d'après le trajet — à trancher : la règle « aucun
-montant » de la mission) ; LN (préparé, contrôle avant envoi, Rücklauf) ; Fuhrpark (véhicule proposé) ; Unterkunft
-(lit payé vide, réservations qui suivent le plan) ; Fahrgemeinschaft (recalcul à chaque changement de plan) ; Material
-(besoin, Mindestbestand prévu) ; Projekte (enveloppe LV) ; Abwesenheit « Einsatz freigeben » (bloqué :
-`AbwesenheitenView.jsx` sous garde de paie) ; puis les autres modules du chapitre 6 (`docs/zwilling/MODULE-ETAPE5-1213.md`,
-lignes « geplant »).
+**AN — tranche 2 (lot F5b, 13.12, branche z1/f5b-module-1213)** — un panneau commun (`verhalten/ZwillingBefund.jsx`) :
+règle pure `rechne(daten)`, ligne calme, ligne de panne ; AUS = `null`, rien lu. Montés sur des lignes existantes
+(nombre de lignes de chaque hôte = base) ; App.jsx : couche F5B (`docs/tagesbericht/F5B-APP-PATCH.md`, l. 79, 5723,
+5731, 5732, 13065). Registre et liste : `verhalten/register.js`, `docs/zwilling/MODULE-ETAPE5-1213.md` (engendrée).
+- `wa` relance au bon moment ; Zeitbefund avec check-in et LN ; LN (contrôle avant envoi, Rücklauf, Postfach) ;
+  Fuhrpark (véhicule proposé, TÜV/Führerschein/Versicherung, Schaden ; fzpostfach, fzfahrten, fzkosten) ; Unterkunft ;
+  Fahrgemeinschaft ; Material (Mindestbestand prévu, retours) ; Projekte (Projektierung : comportement monté, pas de
+  fiche de bande) ; Kraftstoff (montant du trajet planifié SEULEMENT au Leitstand du profil principal « kraftstoff » et
+  dans la propre demande du Mitarbeiter ; jamais bande, file, Josan, autre profil ; aucun lien avec la paie) ;
+  Monat/Quartal (heures, aucun montant) ; QM (abweichungen, auditmappe, qmcockpit, ueberwachung, koord, todosall) ;
+  gfcockpit ; Personal (bestaetigungen, urlaubverw, stamm, dokumente, schulungen, psakleidung, medizinisch — date seule,
+  rôles autorisés) ; Geld (statzuord, statkosten, kosten, rentab, defizit — aucun montant de paie).
+- Moniteur 21:9 (2560 × 1080) : au-delà de 1800 px les lignes passent en deux colonnes. Captures 2560/1920/1440/390.
+
+**Reste geplant (honnêtement non fait)** : plan, antr, finanzen, bilanz, cockpit (hôtes dans App.jsx, non faits dans ce
+lot) ; abwesenheiten (AbwesenheitenView.jsx sous garde de paie) ; todos (règle prête, non montée) ; ziele (aucun Ist
+mesuré) ; dokumentation, datencenter (aucune jointure lisible) ; notation (évaluation de personnes, laissée) ; verlauf,
+speicher (rückgängig non codé), diagnose (aucune prévision enregistrée), msgs (aucune porte ne crée de tâche), berichte
+(Tagesbericht vorbelegt : module tagesbericht hors lot) — la part manquante est inscrite `codiert: false`.
 
 **Retour** : `read_from` sans la clé (ou ≠ "an"). Aucune migration.
