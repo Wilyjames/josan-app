@@ -494,3 +494,33 @@ HF3 6407xx (`zwilling_szenario_uebernehmen`) et N1 696000/696100 ne sont pas enc
 - N1 corrige par 696150. Ma branche ne touche pas `netz_verteilung_an`. J'audite 696150 dès réception.
 
 **Bancs.** q7 (toutes les sections) sur l'arbre avec toutes les branches : q7c 15/15 en UTC et en Berlin. Q7b y rend 2 rouges que la fusion règle déjà : la liste partagée `SANTE_MOTIVEE` et la clé `messung_alles` (FUSION @eaa2884f34). Ma branche : voir le commit.
+
+## Q7l — HF3 640700 corrigée, t2 628000, t3 730000, HF1 700000 → 730500 ; q7c couvre 73xxxx
+
+**HF3 640700 @874db5b3d0** (contenu qui deviendra 730300 selon Z1) :
+- `zwilling_szenario_annehmen` = corps de t7 627100 au caractère près (comparé par script), plus 3 lignes : sortes `ausfall_personal` et `plan_baustelle` → 22023 « Diese Art wird im Plan übernommen ».
+- `zwilling_q5_t7_an` et `zwilling_szenario_veraltet` : identiques à 627100, mêmes droits (service_role).
+- Droits de `annehmen` : authenticated et service_role, comme 627100. Inverse : `annehmen` = corps de 627100 à l'octet ; rien n'est effacé.
+- Bancs `zwillingRegler/__tests__` complets à 874db5b3d0 avec mes migrations : 55 fichiers, 586/586 en UTC et en Berlin. **Conforme.** L'ordre signalé en Q7j est réglé.
+
+**t2 20261213628000 @ef2e41a07f** (→ 730200, même contenu) :
+- `zwilling_kette_woche_lesen` : même garde (`zwilling_leitstand_garde`), même signature, mêmes droits, search_path vide.
+- Ajoute `geschrieben_am`, le profil principal de l'auteur (jamais un nom ; le banc de t2 vérifie qu'aucun sub ne sort) et ses Vertretungen du jour. Rien sur la paie ni la santé.
+- Inverse : corps de 140000 à l'octet.
+- Cohérent avec ma 650100 : `zwilling_kette_woche_korrigieren` réécrit `geschrieben_am` et `geschrieben_von`, donc « par qui, quand » montre l'auteur de la correction, dont la trace est dans `zwilling_kette_woche_verlauf`.
+- **À la fusion**, le banc de t2 `q2-kette-woche-wer-wann-pglite` écrit encore la semaine comme einsatzleiter. Après 650100 (décision Z1 : écriture réservée au serveur et à la Leitung), il faut écrire comme chefin (`durch_profil` devient alors « chefin ») et vérifier que einsatzleiter reçoit 42501, comme je l'ai fait pour leitstand-voll et alle-sinne. Sur l'arbre fusionné, 2 rouges pour cette seule raison. La branche de t2 n'a pas non plus 600400, que ma 650000 modifie : sans fusion, son monde ne se construit pas. **Conforme côté migration.**
+
+**t3 20261213730000 `n4_zwilling_objekt_material`** (@dd3e2f2ae3) :
+- Sécurité OK : `zwilling_zustand_garde`, santé → 42501, search_path vide, mêmes droits ; la contrainte est élargie sans toucher aucune ligne.
+- **Corps de départ périmé** : `zwilling_ereignis_melden` est re-posée depuis 110500. Or N3 661000 l'avait redéfinie, et au diff il manque `perform public.n3_ereignis_start(v_id);` : la pose effacerait le démarrage d'Ablauf de N3.
+- Signalé à Z1. N4 corrige par une neuve, 730700 (corps de 661000 plus la ligne « material »).
+
+**HF1 20261213700000 `zwilling_echtzeit`** (@ecdb31c76d → 730500) :
+- `zwilling_echtzeit_melden` est SECURITY DEFINER avec `search_path = public, pg_temp`. Il faut `search_path = ''`.
+- Je ne peux pas le corriger dans mon intervalle : un 7209xx passerait avant 730500, qui l'écraserait. HF1 le corrige dans son fichier en le renommant (Z1).
+- Le reste est OK : message vide `{}`, topic lisible par tout compte connecté, aucune policy d'écriture, échec du signal sans effet sur l'écriture. Inverse présent : drop policy, trigger et fonction, aucune ligne effacée.
+
+**Banc renforcé (a7cb710e0a)** :
+- `ZWEIGE` couvre 73xxxx (les renommages du jour), sans recouvrir mon intervalle 72xxxx (FIX).
+- **Q7l** : une fonction re-posée doit garder une ligne posée avant elle. Exigé seulement si la migration d'origine est dans l'arbre, et jugé sur le catalogue final. Trois cas réels du jour : PT409 (627100), `n3_ereignis_start(v_id)` (661000), clé `netz:verteilung_1204` (200500, cas trouvé par N1).
+- Mon détecteur ne voyait pas ces pertes jusqu'ici. Sur l'arbre fusionné, Q7l restera rouge tant que 730700 et 696150 manquent : c'est voulu.
