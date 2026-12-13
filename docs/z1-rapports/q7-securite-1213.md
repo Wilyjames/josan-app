@@ -932,3 +932,19 @@ Réécritures **voulues** (relues, en exception) :
 - **F5b 740500 @77c775af5d** : **CONFORME**.
   - Une ligne `zwilling_anker` (`band`, `ln_fehlt` → ba5bb34441), sous la garde `herkunft ≠ inhaberin`, en `on conflict do nothing`. Elle repose sur le contrôle `art` élargi par 740400.
   - Aucune fonction ni droit touché. L'inverse (`select 1;`) n'efface rien, et la ligne est neutralisée par la clé AUS et l'inverse de 740400.
+
+## Q7af — étape 2 de FUSION, 2888d602fc (pose 1 + les 4 prescriptions) : VERT
+
+- Présents :
+  - 89ef32f351 (`zwilling_q1_konzept_an` en service_role seul) ;
+  - mon inverse 650300 (identique à fecc963990) ;
+  - l'inverse de 696000, qui re-pose `netz_verteilung_an()` sur `netz:verteilung_1204` (200500) ;
+  - le commentaire de 731400 sans la clé ;
+  - 20261213750000.
+- generalprobe (c) : `netz_frist_mindest_gf\(` est ajouté au motif `kontrolle`.
+- generalprobe (d) : l'exception de 620200 est **étroite**. Elle exige la lecture du 01.12, service_role seul et aucune écriture de `app_config`, avec **deux témoins** : ouverte à authenticated → refusée ; écrivant la clé → refusée. Ce n'est pas un affaiblissement.
+- **generalprobe n5, reseau-n1-kanaele-konto-inaktiv, q7c, Q7t-2, q7w : 5 fichiers, 44/44 en UTC et en Berlin.**
+  - (b) vert : chaque fonction retrouve son corps d'avant après les inverses, `netz_verteilung_an` comprise.
+  - (c) vert : aucune fonction SECURITY DEFINER exécutable par un client sans contrôle.
+  - (d) vert : aucune clé interdite hors des deux exceptions motivées.
+- **Verdict de sécurité sur 2888d602fc : CONFORME, aucun trou ouvert.** Les étapes suivantes (HF3, INV, N2, F5b) seront rejouées en delta.
