@@ -5,3 +5,5 @@ revoke execute on function public.zwilling_fakten_melden(text, text[], jsonb) fr
 revoke execute on function public.zwilling_ereignis_melden(text, text, text, text, date) from authenticated;
 revoke execute on function public.zwilling_fakt_schliessen(text) from authenticated;
 revoke execute on function public.zwilling_fakten_lesen() from authenticated;
+-- étape 2b : zwilling_ereignisse_spiegeln() n'est appelable que par service_role (rien à fermer en plus) ; les faits
+-- miroités restent, fermés ou ouverts, comme tout fait.
