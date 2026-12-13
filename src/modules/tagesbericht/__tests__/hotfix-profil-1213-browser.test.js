@@ -1,7 +1,7 @@
 // ============================================================
 //  Z1 HOTFIX 2 (13.12) — « Was bei dir liegt » et l'onglet « Träger » MESURÉS dans Chromium (scène browser/hotfix-profil-1213.jsx).
 //  AVANT (la prod : catalogue d'hier, écran Fokus) et APRÈS (fix:nur_hauptprofil_1213 + zwilling:fokus_premium_1213),
-//  390 et 1440 px, clair et sombre : aucun débord horizontal ; contraste ≥ 4.5 de tout texte APRÈS ; APRÈS, aucune rangée
+//  390, 1440, 1920 et 2560 px (moniteur 21:9 du bureau), 1080 px de haut, clair et sombre : aucun débord horizontal ; contraste ≥ 4.5 de tout texte APRÈS ; APRÈS, aucune rangée
 //  à trous (toutes les lignes d'un groupe ont la même largeur, rien à droite) ; le compte master ne voit plus les étapes
 //  Fuhrpark / Lohn / Verwaltung / Projekt-Controlling. HF2_CAPTURES=<dossier> : les captures (aucune n'est commitée).
 // ============================================================
@@ -26,7 +26,7 @@ beforeAll(async () => {
 afterAll(async () => { if (browser) await browser.close(); if (server) await server.close(); });
 
 async function messen(query, breite, name, wurzelSel = "[data-anker='mein-zwilling']") {
-  const page = await browser.newPage({ viewport: { width: breite, height: 900 } });
+  const page = await browser.newPage({ viewport: { width: breite, height: 1080 } });
   await page.route("**/*", (r) => { const u = new URL(r.request().url()); return u.hostname === "127.0.0.1" || u.protocol === "data:" ? r.continue() : r.abort(); });
   await page.goto(basis + SEITE + "?" + query);
   await page.waitForSelector(wurzelSel + " h2", { timeout: 90000 });
@@ -49,8 +49,8 @@ async function messen(query, breite, name, wurzelSel = "[data-anker='mein-zwilli
 
 const FREMD = ["Panne, Schaden oder Unfall", "Fahrzeug nehmen", "Monatsabschluss Stunden und Lohn", "Krankmeldung oder Absage", "Projekt-Controlling"];
 
-describe("« Was bei dir liegt » : avant / après, 390 / 1440, clair / sombre", () => {
-  for (const p of ["master", "material", "leer"]) for (const breite of [390, 1440]) for (const dark of ["0", "1"]) {
+describe("« Was bei dir liegt » : avant / après, 390 / 1440 / 1920 / 2560, clair / sombre", () => {
+  for (const p of ["master", "material", "leer"]) for (const breite of [390, 1440, 1920, 2560]) for (const dark of ["0", "1"]) {
     const tag = `${p}-${breite}-${dark === "1" ? "dunkel" : "hell"}`;
     it(tag, async () => {
       const vor = await messen(`p=${p}&dark=${dark}`, breite, `vorher-${tag}`);
@@ -71,8 +71,8 @@ describe("« Was bei dir liegt » : avant / après, 390 / 1440, clair / sombre",
   }
 });
 
-describe("l'onglet « Träger » : 390 / 1440, clair / sombre", () => {
-  for (const breite of [390, 1440]) for (const dark of ["0", "1"]) {
+describe("l onglet « Träger » : 390 / 1440 / 1920 / 2560, clair / sombre", () => {
+  for (const breite of [390, 1440, 1920, 2560]) for (const dark of ["0", "1"]) {
     const tag = `traeger-${breite}-${dark === "1" ? "dunkel" : "hell"}`;
     it(tag, async () => {
       const m = await messen(`s=traeger&an=1&dark=${dark}`, breite, tag, "[data-anker='zwilling.verteilung']");

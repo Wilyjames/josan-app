@@ -21,8 +21,7 @@ import MeinZwillingFokus from "../components/MeinZwillingFokus.jsx";
 import { fokusStufen, fokusGrund, fristText, tageUeber, fokusEintraege, profilText } from "../meinZwillingFokus.js";
 import { fokusPremiumAn, FOKUS_PREMIUM_SCHALTER } from "../schalter.js";
 import { FAELLE, H, KATALOG_ALT, DATEN, NETZ, LEER, OHNE } from "./hotfix-profil-1213-faelle.js";
-import TraegerTab from "../../zwillingRegler/components/TraegerTab.jsx";
-import { VerteilungPanel } from "../../zwillingRegler/components/VerteilungRegler.jsx";
+import { VerteilungPanel, TraegerTab } from "../../zwillingRegler/components/VerteilungRegler.jsx";
 import { traegerOrdnung, traegerLesen, traegerSetzen, nurHauptprofilAn, NUR_HAUPTPROFIL_SCHALTER } from "../../zwillingRegler/traeger.js";
 
 const FIX = JSON.parse(fs.readFileSync(path.join(process.cwd(), "src/modules/tagesbericht/__tests__/fixtures/hotfix-profil-1213-aus.json"), "utf8"));

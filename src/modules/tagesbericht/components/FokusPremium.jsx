@@ -7,7 +7,8 @@
 //   · UNE carte par étape, toutes de la même structure : bandeau de Frist + POURQUOI (« Dein Profil: X », « In Vertretung
 //     für X », « Deine Funktion: … ») ; le fil Ablauf → Schritt n von m (points) ; le titre (3 lignes au plus) ; l'action
 //     principale en bas, alignée d'une carte à l'autre (grille auto-fill, cartes étirées : aucune case vide dans une rangée) ;
-//   · 390 px : une colonne, action pleine largeur ; 1440 px : 3 à 4 colonnes (auto-fill, cartes ≥ 19rem, rangées de même hauteur) ; clair et sombre par les jetons --tbd-*.
+//   · 390 px : cartes empilées ; 1440 px : une ligne alignée par étape ; 1920 et 2560 px (moniteur 21:9 du bureau) : les
+//     groupes côte à côte en colonnes (auto-fit : autant de colonnes que de groupes, jamais de colonne étroite ni de trou) ; clair et sombre par les jetons --tbd-*.
 //  Les gestes viennent de MeinZwillingFokus (même fonction `aktion`) : rien de neuf côté serveur.
 // ============================================================
 import { tt } from "../../../i18n.js";
@@ -16,7 +17,8 @@ import { fokusStufen, fokusGrund, fristText } from "../meinZwillingFokus.js";
 
 export const FOKUS_PREMIUM_CSS = `
 .tb-mzf .tb-wbl{display:flex;flex-direction:column;gap:var(--tbd-s6);min-width:0}
-.tb-mzf .tb-wbl-stufe{display:flex;flex-direction:column;gap:var(--tbd-s3);min-width:0}
+.tb-mzf .tb-wbl-stufe{display:flex;flex-direction:column;gap:var(--tbd-s3);min-width:0;container-type:inline-size;container-name:wbl}
+@container mzf (min-width:1500px){.tb-mzf .tb-wbl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr));align-items:start;gap:var(--tbd-s5)}}
 .tb-mzf .tb-wbl-stufe-kopf{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--tbd-s1) var(--tbd-s3);min-width:0;padding-bottom:var(--tbd-s2);border-bottom:1px solid var(--tbd-line-weich)}
 .tb-mzf .tb-wbl-stufe-kopf>h3{display:inline-flex;align-items:center;gap:var(--tbd-s2);margin:0;font-size:var(--tbd-t-lg);font-weight:700;letter-spacing:-.005em;color:var(--tbd-ink)}
 .tb-mzf .tb-wbl-stufe-kopf>h3::before{content:"";flex:none;width:10px;height:10px;border-radius:999px;background:var(--tbd-muted)}
@@ -55,8 +57,8 @@ export const FOKUS_PREMIUM_CSS = `
 .tb-mzf .tb-wbl-fuss .tb-mzf-knopf{flex:1 1 auto;min-height:40px;border-color:transparent;background:var(--tbd-ink);color:var(--tbd-card)}
 .tb-mzf .tb-wbl-fuss .tb-mzf-knopf:hover:not(:disabled){border-color:transparent;background:color-mix(in oklab,var(--tbd-ink) 84%,var(--tbd-ok));color:var(--tbd-card)}
 .tb-mzf .tb-wbl-fuss .tb-mzf-kenntnis{flex:1 1 auto;justify-content:flex-start;gap:var(--tbd-s2);min-height:40px;padding:0;border:0;border-radius:0;color:var(--tbd-body);font-weight:600;letter-spacing:0;white-space:normal}
-.tb-mzf .tb-wbl-fuss .tb-mzf-kenntnis::before{content:"i";display:inline-flex;align-items:center;justify-content:center;flex:none;width:20px;height:20px;border-radius:999px;background:var(--tbd-bg);border:1px solid var(--tbd-line);font-size:12px;font-weight:700;color:var(--tbd-body)}
-@container mzf (min-width:760px){
+.tb-mzf .tb-wbl-fuss .tb-mzf-kenntnis::before{content:"i";display:inline-flex;align-items:center;justify-content:center;flex:none;width:20px;height:20px;border-radius:999px;background:var(--tbd-bg);border:1px solid var(--tbd-line);font-size:var(--tbd-t-xs);font-weight:700;color:var(--tbd-body)}
+@container wbl (min-width:760px){
 .tb-mzf .tb-wbl-karte{grid-template-columns:10rem minmax(0,1fr) 15rem;grid-template-areas:"wann grund fuss" "wann inhalt fuss";grid-template-rows:auto auto;align-items:center;gap:var(--tbd-s2) var(--tbd-s5);padding:var(--tbd-s4) var(--tbd-s5) var(--tbd-s4) calc(var(--tbd-s5) + 4px)}
 .tb-mzf .tb-wbl-oben{display:contents}
 .tb-mzf .tb-wbl-frist{grid-area:wann;justify-self:start;min-height:30px;padding:0 var(--tbd-s3);font-size:var(--tbd-t-sm)}
@@ -145,3 +147,6 @@ export function FokusRuhe({ titel, satz, zusatz = null, anker = "mein-zwilling.r
     </section>
   );
 }
+
+/** Le composant par défaut : le corps premium (l'audit de rendu le peint sans props ; clé AUS : jamais monté). */
+export default FokusStufen;
