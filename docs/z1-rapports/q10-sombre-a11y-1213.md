@@ -178,17 +178,26 @@ toute largeur (le volet Team monté sans sa colonne : artefact de scène probabl
 - `TeamKopf.jsx` seg2 « Offen / Gesendet » → `10910f9e38` : `role="group"` + boutons `aria-pressed` (plus de `role="tab"`/`aria-selected`) ; **rendu identique au pixel** (390, clair et sombre, avant `31c119703b` / après).
 - Pages HF3 rejouées : 40 pages, rien.
 
-**Übungswelt (audit konzept-A : organe simulation « Übungswelt », M4.7 « entraînement sans modification »)** — clé existante
-`zwilling:leitstand_voll_1213` (celle du simulateur commun), aucune clé neuve :
-- `leitstand/simulator.js` : `simulieren(…, { modus: "training" })` et `vorschauZeilen(…, "training")` rendent les mêmes lignes
-  avec `modus: "training"`, `annehmbar: false` ; sans modus, le résultat d'hier.
-- `leitstand/uebung.js` (neuf) : `uebungswelt()` = clé allumée **et** ordre de mission du tutoriel (`josan_tutorial`) dans
-  l'onglet ; `uebungsPorten(P)` : enregistrer = Übung, `annehmen`/Frist/Soll/Autonomie refusés (0A000, « eine Übung ändert
-  nichts ») sans appel au serveur, lecture sans droit de régler. Hors de l'Übungswelt : `P` lui-même.
-- Branché sur les deux seules portes réelles : `ReglerPanel` (`ReglerSeite.jsx`) et l'assistant (`vollHandelnTueren.js`) ;
-  le Vergleich (`ReglerVoll.jsx`, `VergleichPremium.jsx`) simule en Übung et le dit.
-- Banc `leitstand/__tests__/uebungswelt-1213.test.js` (6) : AUS × 3 (clé absente, éteinte, hors tutoriel), AN, témoins ;
-  mutation (« annehmen » rendu au serveur) → rouge.
-- Captures (scène `regler.html?uebung=1`, Szenarien, Ziel-Simulation, Vergleich, Autonomie × 390/1440 × clair/sombre) :
-  sans `uebung`, identiques au pixel à l'arbre d'avant (écarts de 1 px d'anticrénelage, présents aussi entre deux rendus
-  de l'arbre d'avant) ; avec, plus de « Als Entwurf speichern » ni « Übernehmen », pas de débordement, aucune erreur.
+**Übungswelt (l.136/143/211 ; audit konzept-A : organe simulation « Übungswelt », M4.7 « entraînement sans modification »)**
+— **rebâtie sur la fusion `72c9ca29b9`** (ordre Z1 16:44 : la première version `0d0a618641`, écrite sur l'ancien ReglerVoll,
+ne se versait pas ; fusion reprise dans ma branche en `772a82b2dc`, ses fichiers à la version de la fusion). Clé existante
+`zwilling:leitstand_voll_1213`, aucune clé neuve ; **un seul moteur** : le simulateur de HF3 et son marqueur d'Übung
+(`simulator.js#mitModus`, `UEBUNG_SATZ`, déjà utilisé par simulierenQ6 / simulierenGemischt / einstellungZeilen) :
+- `simulator.js` : `simulieren` passe par `mitModus` (donc `simulierenGemeinsam` aussi) ; `vorschauZeilen(art, r, modus)` ;
+  `mitModus` exporté. Sans `ctx.modus` : le résultat d'hier, au caractère près.
+- `leitstand/uebungswelt.js` (neuf) : `uebungswelt()` = clé allumée **et** ordre de mission du tutoriel (`josan_tutorial`)
+  dans l'onglet ; `simModus()`, `alsUebung(r)` ; `uebungsPorten(P)` : enregistrer = Übung ; `annehmen`, `uebernehmen`,
+  `angewendet`, Frist, Soll, Autonomie refusés (0A000, « eine Übung ändert nichts ») sans appel au serveur ; lecture sans
+  droit de régler. Hors de l'Übungswelt : `P` lui-même.
+- Branché : `ReglerPanel` (`ReglerSeite.jsx`, aussi `start` / `autonomieStart`), l'assistant (`vollHandelnTueren.js`), le
+  Vergleich F2B (`ReglerF2b.jsx#VergleichVoll` : `ctx.modus` + `alsUebung`) et le Vergleich premium (`VergleichPremium.jsx`) ;
+  les deux disent « Übung: mit Beispieldaten gerechnet, lässt sich nie übernehmen. »
+- Banc `leitstand/__tests__/uebungswelt-1213.test.js` (6) : AUS × 3 (clé absente, éteinte, hors tutoriel ; simulieren et
+  simulierenGemeinsam inchangés), AN, témoins ; mutation (« uebernehmen » rendu au serveur) → rouge.
+- Captures : scène HF3 `hotfix-regler.html` (`?uebung=1` ajouté), Szenarien / Ziel / Vergleich / Autonomie × premium et non
+  × 390/1440 × clair/sombre (96 rendus) : sans `uebung`, identiques au pixel à la fusion `72c9ca29b9` ; avec, plus de
+  « Als Entwurf speichern », « A/B als Entwurf speichern » ni « Übernehmen », la phrase d'Übung affichée, aucun débordement,
+  aucune erreur.
+
+**Nachtrag md5** : `bade41e589` et `c7a85cb55b` sont dans `e89ee6efe5` et dans `72c9ca29b9` ; le banc
+`nachtrag-modell-1203-aus-md5` est vert sur `72c9ca29b9` en UTC et en Berlin.
