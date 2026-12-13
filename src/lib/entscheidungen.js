@@ -93,6 +93,7 @@ import { DAYS, berlinTag } from "./dates.js";
 // la file reste celle d'avant.
 import { rechtOderStandard } from "./rechteSpeicher.js";
 import { schalterAn, readFromKarte } from "../data/backendFlag.js";   // SMART CH7 (12.11.) : readFromKarte pour les règles à interrupteur (fin de fichier)
+import { katalogVerteilung, katalogProfileFuerRegel, empfangsProfile } from "../modules/zwillingRegler/stand.js";   // Z1 (13.12) : le catalogue distribue (clé zwilling:katalog_verteilung_1213, AUS = rien)
 export const NUR_RECHT_SCHALTER = "entscheidungen:nur_recht";
 const nurRechtAn = () => { try { return schalterAn(NUR_RECHT_SCHALTER); } catch { return false; } };
 
@@ -1361,12 +1362,50 @@ export function entscheidungenFuer(profil, welt, nurRechtEin = nurRechtAn()) {
   const alle = entscheidungen(welt);
   if (!istProfil(p)) return [];
   const erreichbar = new Set(ansichtenVon(p));
+  const kat = katalogVerteilung();   // Z1 (13.12) : clé zwilling:katalog_verteilung_1213 — AUS ou rien lu : null, le chemin d'hier à l'octet
+  if (kat) return entscheidungenNachKatalog(p, alle, erreichbar, nurRechtEin, kat);
   return alle
     .map((e) => {
       const ziel = zielFuer(e.regel, p);
       return ziel === e.ziel ? e : { ...e, ziel };
     })
     .filter((e) => erreichbar.has(e.ziel) && regelDarf(regelVon(e.regel), p, nurRechtEin) && (!Array.isArray(e.fuer) || e.fuer.includes(p)));   // SMART CH7 : un fait nommé `fuer` ne va qu'à ces profils
+}
+
+/** Z1 · ÉTAPE 1 (13.12.2026) — LA FILE QUAND LE CATALOGUE DISTRIBUE (clé AN, état lu).
+ *  Un fait va à ce profil (1) par le chemin d'hier, inchangé ; (2) EN PLUS quand le catalogue (KATALOG-1213) le nomme
+ *  pour cette règle ; (3) EN PLUS quand il remplace aujourd'hui un profil absent qui le reçoit (Vertretung). Rien n'est
+ *  retiré à personne (retrait = étape 8, avec l'accord de la propriétaire). Les droits restent ceux du profil réel
+ *  (regelDarf sur `p`), un fait nommé pour des profils précis (`fuer`) le reste. Un fait reçu par le catalogue dont
+ *  l'écran n'est pas dans le menu du profil se range dans sa Lage (`zwillingVia` dit par où il est venu). */
+const ZWILLING_HEIM = "lage";
+/** Faits de paie et d'absence d'une personne : le catalogue ne les ouvre JAMAIS au-delà de l'écran d'origine (règle de la
+ *  propriétaire : aucune donnée de paie individuelle ailleurs). Ils ne vont qu'à qui atteint déjà leur écran. */
+export const ZWILLING_GESCHUETZT = Object.freeze(["lohn_ist_abweichung", "monat_nicht_abschliessbar", "lohn_abrechnung_ungesehen", "abwesenheit_offen"]);
+function entscheidungenNachKatalog(p, alle, erreichbar, nurRechtEin, kat) {
+  const empf = empfangsProfile(p, kat);
+  const vertretene = empf.slice(1);
+  const heim = erreichbar.has(ZWILLING_HEIM) ? ZWILLING_HEIM : null;
+  const out = [];
+  for (const e of alle) {
+    const r = regelVon(e.regel);
+    const fuerOk = (q) => !Array.isArray(e.fuer) || e.fuer.includes(q);
+    const zielP = zielFuer(e.regel, p);
+    if (erreichbar.has(zielP) && regelDarf(r, p, nurRechtEin) && fuerOk(p)) {   // (1) le chemin d'hier
+      out.push(zielP === e.ziel ? e : { ...e, ziel: zielP });
+      continue;
+    }
+    if (!regelDarf(r, p, nurRechtEin)) continue;   // les droits de la personne réelle
+    if (ZWILLING_GESCHUETZT.includes(r && r.regel)) continue;   // paie, absence : jamais hors de l'écran d'origine
+    const liste = katalogProfileFuerRegel(e.regel, kat) || [];
+    const viaKatalog = empf.some((q) => liste.includes(q) && fuerOk(q));
+    const viaVertretung = !viaKatalog && vertretene.some((q) => new Set(ansichtenVon(q)).has(zielFuer(e.regel, q)) && fuerOk(q));
+    if (!viaKatalog && !viaVertretung) continue;
+    const ziel = erreichbar.has(zielP) ? zielP : heim;
+    if (!ziel) continue;
+    out.push({ ...e, ziel, zwillingVia: viaKatalog ? "katalog" : "vertretung" });
+  }
+  return out;
 }
 
 /** R3.4 · 28.10.2026 (perf boot) — ce profil lit-il au moins UNE de ces
@@ -1379,6 +1418,13 @@ export function brauchtQuelle(profil, quellen, nurRechtEin = nurRechtAn()) {
   if (!istProfil(p)) return false;
   const gesucht = new Set(Array.isArray(quellen) ? quellen : []);
   const erreichbar = new Set(ansichtenVon(p));
+  const kat = katalogVerteilung();   // Z1 (13.12) : AN — une source que le catalogue ou une Vertretung rend utile à ce profil se tire aussi ; AUS : la ligne d'hier
+  if (kat) {
+    const empf = empfangsProfile(p, kat);
+    if (ENTSCHEIDUNG_REGELN.some((r) => r.quellen.some((q) => gesucht.has(q)) && regelDarf(r, p, nurRechtEin) && !ZWILLING_GESCHUETZT.includes(r.regel)
+      && (empf.some((q) => (katalogProfileFuerRegel(r.regel, kat) || []).includes(q))
+        || empf.slice(1).some((q) => new Set(ansichtenVon(q)).has(zielFuer(r.regel, q)))))) return true;
+  }
   return ENTSCHEIDUNG_REGELN.some((r) => r.quellen.some((q) => gesucht.has(q)) && erreichbar.has(zielFuer(r.regel, p)) && regelDarf(r, p, nurRechtEin));
 }
 

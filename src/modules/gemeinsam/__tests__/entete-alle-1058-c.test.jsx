@@ -43,6 +43,14 @@ function ohne1058c(rel, s) {
     s = s.replace('\nimport { lageSichtErlaubt } from "../lageTuer.js";   // audit modC 08.12 : import en bas (les lignes du haut sont citées par numéro)\n', "\n");
     s = s.replace('{geh ? <StartIcon name="rechts" className="sx-chevron" groesse={18} /> : null}', '<StartIcon name="rechts" className="sx-chevron" groesse={18} />');
     s = s.replace('onGehZu={lageSichtErlaubt(drole, "assistent") ? onGehZu : null} />', "onGehZu={onGehZu} />");
+    // Z1 (13.12, clé zwilling:katalog_verteilung_1213) : « Alles erledigt » vrai (portes du plan ET file du Kompass) — pas de 1058-c : retiré aussi (paires exactes).
+    s = s.replace('import { verteilungAn } from "../../zwillingRegler/stand.js";   // Z1 (13.12)\n', "");
+    s = s.replace("function Erledigen({ zeilen, onGehZu, ruhig = null }) {\n  const offen = ruhig === null ? zeilen.filter((z) => !z.fertig).length : ruhig ? 0 : 1;   // Z1 (13.12) : clé zwilling:katalog_verteilung_1213 — « Alles erledigt » seulement si TOUT est vrai (AUS : ruhig null, hier)",
+      "function Erledigen({ zeilen, onGehZu }) {\n  const offen = zeilen.filter((z) => !z.fertig).length;");
+    { const a = s.indexOf("  // Z1 · étape 1 (clé zwilling:katalog_verteilung_1213) : une seule vérité"); const e = "  const zuTun = nOffen > 0;";
+      if (a >= 0) { const b = s.indexOf(e, a); s = s.slice(0, a) + "  const nOffen = zeilen.filter((z) => !z.fertig).length;\n" + s.slice(b); } }
+    s = s.replace(' : ruhig === false ? tt("Noch nicht alles gemessen.") : tt("Alles im grünen Bereich.")}', ' : tt("Alles im grünen Bereich.")}');
+    s = s.replace("<Erledigen zeilen={zeilen} onGehZu={onGehZu} {...(wahr ? { ruhig } : {})} />", "<Erledigen zeilen={zeilen} onGehZu={onGehZu} />");
     // M3 c3ox (29.11) : le jour de Berlin de « seit » (l.139) et son helper en fin de fichier ne sont pas de 1058-c : retirés aussi.
     s = s.replace(/anzeigeTag\(c3oxUtc\(e\.seit\)\) \/\* M3 c3ox \(29\.11\)[^\n]*?\*\//, "anzeigeTag(String(e.seit).slice(0, 10))");
     s = s.replace(/\n\n\/\/ M3 c3ox \(29\.11\) : un instant SANS fuseau[^\n]*\nfunction c3oxUtc\(x\) \{[^\n]*\}\n$/, "\n");

@@ -22,7 +22,8 @@ import { tagesberichtRepository, istFehler } from "../repository.js";
 import { VORRAT_STANDARD } from "../vorrat.js";
 import { meinZwillingPremiumAn, meinProfilSchritteAn, meinFokusAn } from "../schalter.js"; import MeinZwillingFokus from "./MeinZwillingFokus.jsx";   // M3 hotfix 08.12 : sous zwilling:mein_fokus_1208 (AUS : jamais rendu) — import statique, même paquet
 import MeinZwillingPremium, { MeinZwillingPremiumHinweis } from "./MeinZwillingPremium.jsx";
-import { viaText } from "../meinZwillingTag.js";   // M3-DF (08.12)   // hotfix 05.12 : rendu sous ui:mein_zwilling_premium_1205 (AUS : jamais rendu)
+import { viaText } from "../meinZwillingTag.js";
+import { verteilungAn } from "../../zwillingRegler/stand.js"; import { meineAblaeufeLesen } from "../../zwillingRegler/laden.js"; import { VerteilungKarte, LEITUNG } from "../../zwillingRegler/components/VerteilungRegler.jsx";   // Z1 (13.12) : clé zwilling:katalog_verteilung_1213 (AUS : rien lu, rien rendu)   // M3-DF (08.12)   // hotfix 05.12 : rendu sous ui:mein_zwilling_premium_1205 (AUS : jamais rendu)
 import NetzSchrittErledigt from "./NetzSchrittErledigt.jsx"; import { zwillingSchrittEndeAn } from "../zwillingSchrittEnde.js";   // M3-DF (08.12) : sous zwilling:mein_profil_schritte_1208 (AUS : jamais monté) — import statique, déjà dans le même paquet (MeineAblaufSchritte)
 import { klartextBreit } from "../../../lib/klartextBreit.js";   // I1 (10.12) : AUS = le texte d'hier
 
@@ -55,7 +56,7 @@ const Leer = ({ text }) => <p className="tb-hinweis">{tt(text)}</p>;
 
 /** @param {{ lesen?: Function, gesten?: object, uebernehmen?: Function, ich?: object, heute?: string, start?: object }} props
  *  `lesen`, `gesten`, `uebernehmen` : les portes (bancs, scène) ; sinon les vraies. `start` : la première réponse. */
-export default function MeinZwilling({ lesen = null, gesten = ablaufGesten, uebernehmen = null, ich: ichProp = null, heute: heuteProp = null, start = null, netzLesen = undefined } = {}) {
+export default function MeinZwilling({ lesen = null, gesten = ablaufGesten, uebernehmen = null, ich: ichProp = null, heute: heuteProp = null, start = null, netzLesen = undefined, katalogLesen = meineAblaeufeLesen, verteilungLesen = undefined } = {}) {
   const heute = heuteProp || heuteIso();
   const profilAn = meinProfilSchritteAn();   // M3-DF (08.12) : AUS → false, l'écran d'hier
   const netzBlock = profilAn && zwillingSchrittEndeAn() ? <NetzSchrittErledigt {...(netzLesen ? { lesen: netzLesen } : {})} /> : null;   // M3-DF : les étapes du moteur (profil compris, netz:schritt_profil_1207) ; AUS : rien
@@ -77,6 +78,26 @@ export default function MeinZwilling({ lesen = null, gesten = ablaufGesten, uebe
     return () => { lebt = false; };
   }, [holen, start]);
 
+  // Z1 · étape 1 (clé zwilling:katalog_verteilung_1213) : les étapes que le catalogue m'adresse, et le réglage (Leitung).
+  //  AUS : katAn faux — rien n'est lu, rien n'est passé à l'écran (l'écran d'hier à l'octet).
+  const katAn = verteilungAn();
+  const [katalog, setKatalog] = useState(null);   // null : pas encore lu ; "fehler" : illisible ; sinon la liste
+  const katLaden = useCallback(async () => {
+    if (!katAn) return;
+    const r = await katalogLesen();
+    setKatalog(r && !r.fehler ? r.schritte : r ? "fehler" : null);
+  }, [katAn, katalogLesen]);
+  useEffect(() => { katLaden(); }, [katLaden]);
+  const katProps = katAn ? {
+    katalog: Array.isArray(katalog) ? katalog : [],
+    zusatz: (
+      <>
+        {katalog === "fehler" ? <p className="tb-fehler" role="alert" data-anker="zwilling.katalog.nicht-gelesen">{tt("Schritte aus dem Katalog: nicht gelesen.")}</p> : null}
+        {LEITUNG.includes(ich && ich.drole) ? <VerteilungKarte {...(verteilungLesen ? { lesen: verteilungLesen } : {})} /> : null}
+      </>
+    ),
+  } : {};
+
   const melden = async (z, mitWeitergabe) => {
     setLaeuft(true); setMeldung(null);
     const r = await gesten.weitergeben({ aufgabeId: z.aufgabe_id, ich, heute, mitWeitergabe });
@@ -84,7 +105,7 @@ export default function MeinZwilling({ lesen = null, gesten = ablaufGesten, uebe
     if (r && r.refus) setMeldung({ fehler: true, text: r.refus.text });
     else if (r && r.fehler) setMeldung({ fehler: true, text: r.fehler });
     else setMeldung({ fehler: false, text: mitWeitergabe && r && r.weitergegeben ? tt("Erledigt und weitergegeben.") : tt("Als erledigt gemeldet.") });
-    await laden();
+    await laden(); katLaden();
   };
   const quittieren = async (a) => {
     setLaeuft(true); setMeldung(null);
@@ -121,7 +142,7 @@ export default function MeinZwilling({ lesen = null, gesten = ablaufGesten, uebe
   if (meinFokusAn()) {   // M3 hotfix 08.12, clé zwilling:mein_fokus_1208 : toute la largeur, ce qui est listé est compté, cartes par Vorgang (AUS : la suite, à l'octet)
     return <MeinZwillingFokus daten={daten} fehlerKnoten={nichtGelesen} heute={heute} titel={MZ_TITEL} satz={MZ_SATZ} leerText={MZ_LEER} meldung={meldung} laeuft={laeuft}
       melden={melden} quittieren={quittieren} {...(daten && !istFehler(daten) ? { daten: { ...daten, signale: liste(daten.signale).map((g) => ({ ...g, text: signalText(g.typ) })) } } : {})}
-      {...(netzLesen ? { netzLesen } : {})} />;
+      {...(netzLesen ? { netzLesen } : {})} {...katProps} />;
   }
   if (meinZwillingPremiumAn()) {   // hotfix 05.12, clé ui:mein_zwilling_premium_1205 : le rendu seul change (mêmes données, mêmes gestes)
     if (!daten) return <MeinZwillingPremiumHinweis titel={MZ_TITEL} satz={MZ_SATZ} heute={heute} kind={<p className="tb-hinweis" role="status">{tt("Wird geladen …")}</p>} />;

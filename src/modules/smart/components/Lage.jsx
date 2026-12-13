@@ -53,6 +53,7 @@ import { JosanMarke, JosanSatz } from "./JosanBand.jsx";
 // ce que lageFuer a laissé (zahl, grund, règles lues et muettes).
 import Herkunft from "./Herkunft.jsx"; import LageZiele from "./LageZiele.jsx";   // Hotfix 02.11. : die Ziele der Abteilung auf dem Empfang
 import { herkunftVon } from "../../../lib/smart/herkunft.js";   // 03.11. : die Einladung zu den Benachrichtigungen
+import { verteilungAn } from "../../zwillingRegler/stand.js";   // Z1 (13.12)
 import LageKetten from "./LageKetten.jsx"; import ErneuerungVorschlaege from "../../ketten/components/ErneuerungVorschlaege.jsx"; import { zwillingWocheAn } from "../../einsatzsteuerung/zwillingWocheSchalter.js";   // SMART CH7 / CH8 / CH9 (12.11.) : la vue « Ketten » (smart.kette_kompass), une échéance propose sa chaîne (smart.vorschau_kette), « Was wäre, wenn … » depuis la Herkunft (smart.zwilling_woche) — chacun AUS par défaut
 // SMART CH11 · 12.11.2026 (PLAN-SMART-1112) : le matin (« Heute zuerst ») et le soir dans la Lage, interrupteur smart.morgen_abend (AUS = rien de neuf).
 import { lageMorgenAbend, MORGEN_ABEND_TEXT } from "../morgenAbend.js";
@@ -244,8 +245,8 @@ function Heute({ h, onPlan }) {
 }
 
 /** JETZT ERLEDIGEN — je Tür eine Zeile : Verb, Zahl, Tür. */
-function Erledigen({ zeilen, onGehZu }) {
-  const offen = zeilen.filter((z) => !z.fertig).length;
+function Erledigen({ zeilen, onGehZu, ruhig = null }) {
+  const offen = ruhig === null ? zeilen.filter((z) => !z.fertig).length : ruhig ? 0 : 1;   // Z1 (13.12) : clé zwilling:katalog_verteilung_1213 — « Alles erledigt » seulement si TOUT est vrai (AUS : ruhig null, hier)
   return (
     <section className="sx-karte sx-erledigen" data-anker="start.erledigen" aria-labelledby="sx-erl-t">
       <div className="sx-karte-kopf">
@@ -394,7 +395,13 @@ export default function Lage({
   const kw = startKw(zeit);
   const planTuer = onGehZu ? () => onGehZu({ view: "plan", anker: null }) : null;
   const nachts = zeit.getHours() < 5 || zeit.getHours() >= 18;
-  const nOffen = zeilen.filter((z) => !z.fertig).length;
+  // Z1 · étape 1 (clé zwilling:katalog_verteilung_1213) : une seule vérité — les portes du plan ET la file du Kompass ;
+  //  « Alles im grünen Bereich » / « Alles erledigt » seulement quand la file est lue, vide, et qu'aucune source ne se tait.
+  //  AUS : la ligne d'hier (les portes du plan seules).
+  const wahr = verteilungAn();
+  const nPlan = zeilen.filter((z) => !z.fertig).length;
+  const nOffen = wahr ? nPlan + (k && k.gelesen ? k.aufgaben.length : 0) : nPlan;
+  const ruhig = wahr ? nOffen === 0 && !!(k && k.gelesen) && !(Array.isArray(k.stumm) && k.stumm.length) : null;
   const zuTun = nOffen > 0;
   const entwuerfe = handelnAn() && l.auftraege && l.auftraege.gelesen ? wartendeEntwuerfe(l.auftraege.liste) : null;   // G2
   const ma = lageMorgenAbend(drole, l, { jetzt: jetzt ? String(jetzt) : zeit.toISOString() });   // SMART CH11 : null quand smart.morgen_abend est AUS
@@ -411,7 +418,7 @@ export default function Lage({
           {heute && heute.plan && heute.schichten ? (
             <p className="sx-satz" data-anker="start.satz">
               {tt(heute.leute === 1 ? "Heute arbeitet" : "Heute arbeiten")} <b>{heute.leute}</b> {tt(heute.leute === 1 ? "Person" : "Leute")} {tt("auf")} <b>{heute.baustellen.length}</b> {tt(heute.baustellen.length === 1 ? "Baustelle" : "Baustellen")}.
-              {" "}{zuTun ? <><b>{nOffen}</b> {tt(nOffen === 1 ? "Punkt wartet auf dich." : "Punkte warten auf dich.")}</> : tt("Alles im grünen Bereich.")}
+              {" "}{zuTun ? <><b>{nOffen}</b> {tt(nOffen === 1 ? "Punkt wartet auf dich." : "Punkte warten auf dich.")}</> : ruhig === false ? tt("Noch nicht alles gemessen.") : tt("Alles im grünen Bereich.")}
             </p>
           ) : <p className="sx-satz">{tt("Hier siehst du, was heute ist und was jetzt zu tun ist.")}</p>}
         </div>
@@ -424,7 +431,7 @@ export default function Lage({
       {(heute || zeilen.length) ? (
         <div className={"sx-raster" + (heute && zeilen.length ? "" : " sx-raster-eins")}>
           {heute ? <Heute h={heute} onPlan={planTuer} /> : null}
-          {zeilen.length ? <Erledigen zeilen={zeilen} onGehZu={onGehZu} /> : null}
+          {zeilen.length ? <Erledigen zeilen={zeilen} onGehZu={onGehZu} {...(wahr ? { ruhig } : {})} /> : null}
         </div>
       ) : null}
 

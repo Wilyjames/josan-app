@@ -53,6 +53,7 @@
 //  « Aus dem Cockpit » dans la saisie de SON jour et la marque « aus Vorschlag ». Aucun droit neuf, aucune vue, aucun
 //  menu : tant que `tagesberichtVorschlagAn()` est faux, l'éditeur est celui d'hier et rien n'est demandé au serveur.
 // ============================================================
+import { useZwillingVerteilung } from "../zwillingRegler/laden.js";   // Z1 (13.12)
 import { useSyncExternalStore } from "react";
 import { schalterAn } from "../../lib/schalterKarte.js";
 import { konfigWarten } from "../../data/backendFlag.js";
@@ -389,6 +390,7 @@ export function tagesberichtSchalterStand() {
  *  tagesbericht:erinnerung). Rend toujours « le module est-il allumé » (booléen, comme avant) ;
  *  clé du module AUS : false, et rien ne se repeint tant qu'elle le reste. */
 export function useTagesberichtSchalter() {
+  useZwillingVerteilung();   // Z1 (13.12) : le catalogue du Zwilling se lit dans la coque (clé zwilling:katalog_verteilung_1213 ; AUS : rien lu, rien repeint)
   return useSyncExternalStore(tagesberichtKartenAnkunft, tagesberichtSchalterStand, tagesberichtSchalterStand) !== 0;
 }
 

@@ -32,11 +32,13 @@ export const BADGE = {
 
 /** Tous les éléments à faire, à plat, dans un même format ; les étapes du moteur déjà listées par la lecture du jumeau
  *  (même Ablauf, même n°, même titre) ne sont pas répétées. */
-export function fokusEintraege({ schritte = [], netz = [], auftraege = [] } = {}, heute = "") {
+export function fokusEintraege({ schritte = [], netz = [], auftraege = [], katalog = [] } = {}, heute = "") {
   const aus = [];
   const gesehen = new Set();
+  const aufgaben = new Set();   // Z1 (13.12) : une étape déjà listée n'entre pas une seconde fois par le catalogue
   for (const z of liste(schritte)) {
     gesehen.add(`${z.name}|${z.nr}|${z.titel}`);
+    if (z.aufgabe_id) aufgaben.add(z.aufgabe_id);
     aus.push({ key: `a:${z.aufgabe_id}`, art: "schritt", z, vorgang: z.name || tt("Ablauf"), nr: z.nr, anzahl: z.anzahl, titel: z.titel,
       frist: iso(z.frist), meta: `${z.funktion || ""}${viaText(z)}` });
   }
@@ -45,6 +47,15 @@ export function fokusEintraege({ schritte = [], netz = [], auftraege = [] } = {}
     if (gesehen.has(`${name}|${z.nr}|${z.titel}`)) continue;
     aus.push({ key: `n:${z.vorgang}`, art: "netz", z, vorgang: name, nr: z.nr, anzahl: z.anzahl, titel: z.titel || "",
       frist: iso(z.frist), meta: `${z.funktion || ""}${z.via === "profil" ? ` · ${tt("über Profil")}` : ""}` });
+  }
+  // Z1 · étape 1 (clé zwilling:katalog_verteilung_1213) : les étapes que le catalogue m'adresse sans que je les porte —
+  //  « zur Kenntnis » (le porteur les ferme) ; comptées, parce que listées. Clé AUS : `katalog` vide, rien ne change.
+  for (const z of liste(katalog)) {
+    if ((z.aufgabe_id && aufgaben.has(z.aufgabe_id)) || gesehen.has(`${z.name}|${z.nr}|${z.titel}`)) continue;
+    gesehen.add(`${z.name}|${z.nr}|${z.titel}`);
+    aus.push({ key: `k:${z.aufgabe_id || z.kette_id + "#" + z.nr}`, art: "katalog", z, vorgang: z.name || tt("Ablauf"), nr: z.nr, anzahl: z.anzahl,
+      titel: z.titel || "", frist: iso(z.frist),
+      meta: `${z.funktion ? z.funktion + " · " : ""}${z.vertretung ? tt("in Vertretung") + " · " : ""}${tt("aus dem Katalog")}` });
   }
   for (const a of liste(auftraege)) {
     if (a.empfang && a.empfang.art) continue;

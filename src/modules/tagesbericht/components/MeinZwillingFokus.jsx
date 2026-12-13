@@ -99,6 +99,8 @@ const CSS = `
 .tb-mzf .tb-mzf-ruhe h3{margin:0;font-size:var(--tbd-t-xl);font-weight:650;color:var(--tbd-ink)}
 .tb-mzf .tb-mzf-ruhe p{margin:var(--tbd-s1) 0 0;font-size:var(--tbd-t-sm);line-height:1.5;color:var(--tbd-body)}
 .tb-mzf .tb-mzf-hinweis{margin:0;font-size:var(--tbd-t-sm);color:var(--tbd-body)}
+.tb-mzf .tb-mzf-kenntnis{display:inline-flex;align-items:center;min-height:28px;padding:0 var(--tbd-s3);border-radius:999px;border:1px dashed var(--tbd-line);color:var(--tbd-muted);font-size:var(--tbd-t-xs);font-weight:600;letter-spacing:.02em;white-space:nowrap}
+.tb-mzf .tb-mzf-schritt[data-art=katalog] .tb-mzf-titel{color:var(--tbd-body)}
 @media(pointer:coarse){.tb-mzf .tb-mzf-knopf{min-height:var(--tap,44px)}.tb-mzf .tb-mzf-menue>summary{width:var(--tap,44px);height:var(--tap,44px)}.tb-mzf .tb-mzf-menue>div>button{min-height:var(--tap,44px)}}
 @media(max-width:640px){.tb-mzf .tb-mzf-titelblock>h2{font-size:var(--tbd-t-xl)}.tb-mzf .tb-mzf-zahl>strong{font-size:var(--tbd-t-xl)}.tb-mzf .tb-mzf-ruhe{padding:var(--tbd-s5) var(--tbd-s4)}}
 `;
@@ -118,7 +120,8 @@ function Fortschritt({ nr, anzahl }) {
 /** @param {{ daten: object|null, fehlerKnoten?: any, heute: string, titel: string, satz: string, leerText: string, meldung: object|null,
  *  laeuft: boolean, melden: Function, quittieren: Function, netzLesen?: Function, netzErledigen?: Function, netzStart?: Array|null }} props */
 export default function MeinZwillingFokus({ daten = null, fehlerKnoten = null, heute = "", titel = "", satz = "", leerText = "", meldung = null,
-  laeuft = false, melden = () => {}, quittieren = () => {}, netzLesen = meineNetzSchritte, netzErledigen = schrittErledigt, netzStart = null } = {}) {
+  laeuft = false, melden = () => {}, quittieren = () => {}, netzLesen = meineNetzSchritte, netzErledigen = schrittErledigt, netzStart = null,
+  katalog = null, zusatz = null } = {}) {   // Z1 (13.12) : `katalog` (étapes adressées par le catalogue) et `zusatz` (réglage) — clé AUS : null, l'écran d'hier
   const netzAn = Array.isArray(netzStart) || zwillingSchrittEndeAn();
   // undefined : pas encore lu ; null : illisible ; sinon la liste
   const [netz, setNetz] = useState(() => (Array.isArray(netzStart) ? netzStart : netzAn ? undefined : []));
@@ -153,7 +156,8 @@ export default function MeinZwillingFokus({ daten = null, fehlerKnoten = null, h
   const d = daten && typeof daten === "object" && daten.fehler === undefined ? daten : null;
   const tag = (d && d.heute) || heute;
   const funktionen = liste(d && d.funktionen);
-  const eintraege = d ? fokusEintraege({ schritte: d.schritte_gelesen === false ? [] : d.schritte, netz: Array.isArray(netz) ? netz : [], auftraege: d.auftraege }, tag) : [];
+  const eintraege = d ? fokusEintraege({ schritte: d.schritte_gelesen === false ? [] : d.schritte, netz: Array.isArray(netz) ? netz : [], auftraege: d.auftraege,
+    ...(Array.isArray(katalog) ? { katalog } : {}) }, tag) : [];
   const zahlen = fokusZahlen(eintraege);
   const gruppen = fokusGruppen(eintraege);
   const signale = liste(d && d.signale);
@@ -199,6 +203,7 @@ export default function MeinZwillingFokus({ daten = null, fehlerKnoten = null, h
       <style>{CSS}</style>
       {kopf}
       {kinder}
+      {zusatz}
       {breitStil()}
     </div>
   );
@@ -279,7 +284,9 @@ export default function MeinZwillingFokus({ daten = null, fehlerKnoten = null, h
                     <div className="tb-mzf-unten">
                       <span className="tb-mzf-frist" data-status={e.status}>{BADGE[e.status](e.frist)}</span>
                       <div className="tb-mzf-aktion">
-                        {e.art === "auftrag" ? (
+                        {e.art === "katalog" ? (
+                          <span className="tb-mzf-kenntnis" data-geste="zur-kenntnis" title={tt("Der Träger des Schritts schließt ihn ab.")}>{tt("Zur Kenntnis")}</span>
+                        ) : e.art === "auftrag" ? (
                           <button type="button" className="tb-mzf-knopf" disabled={laeuft || netzLaeuft} data-geste="uebernehmen" onClick={() => quittieren(e.z)}>{tt("Übernehmen")}</button>
                         ) : (
                           <button type="button" className="tb-mzf-knopf" disabled={sperre} data-geste={e.art === "netz" ? "netz-erledigt" : "erledigt"} aria-label={`${tt(e.art === "netz" ? "Erledigt" : ERLEDIGT_LABEL)}: ${e.titel}`}
