@@ -25,7 +25,7 @@ Décision de Z1 : pour le Mitarbeiter, le Zwilling est simplement SON point du j
     - **Unterkunft** : « Pension Muster · bis Mi 16.12. ». La ligne n'existe que s'il en a une.
     - **Material** : celui de la Schicht (« Für die Schicht: … », information), ou « Nichts eingetragen ».
     - **Dokumente** : la pièce qui expire et la Schicht qu'il perdrait (« Sehtest G25 läuft am 20.12. ab — sonst fällt deine Schicht am Mo 21.12. weg » ; déjà échue : « ist am … abgelaufen — deine Schicht am … fällt weg »), le permis qui expire s'il ne conduit pas, « N zum Unterschreiben », « N Aushänge zu lesen », ou « Alles erledigt ».
-  - **Puis UNE seule prochaine action, avec son bouton** (« Als Nächstes … Öffnen ») : la première ligne du groupe le plus pressant de la liste de Heute.
+  - **Puis UNE seule prochaine action, avec son bouton** (« Als Nächstes … Öffnen ») : le maillon le plus grave de SA chaîne. Arbitrage Z1 (13.12, revue d'intégration) : la première ligne de la liste de Heute n'y est plus répétée — elle reste une fois, dans « Für dich ».
   - **Tout est bon** : une seule ligne, « Alles bereit für Mo 14.12. ».
   - **Pas lu** : « noch nicht bekannt » (forme en pointillés), jamais un faux ✓. `undefined` veut dire non lu, `null` veut dire lu et vide.
   - **Lectures** : rien de neuf, seulement ce que l'app du MA lit déjà pour lui, dans SES parts (RLS) :
@@ -36,7 +36,7 @@ Décision de Z1 : pour le Mitarbeiter, le Zwilling est simplement SON point du j
     - la Mappe du jour ;
     - la Lage (`lage`, passée de `MaHeuteTor` à `MaHeute` : les pièces qui expirent avec les Schichten touchées, `vorschauFuerPerson`).
   - **Montage** : seulement clé allumée. Clé éteinte, aucune requête de plus.
-  - **Doublon « Für dich »** : laissé, sur décision de Z1 (les compteurs d'abord).
+  - **Doublon « Für dich »** : supprimé (arbitrage Z1 13.12) ; la ligne de la liste, plus complète (bouton, Frist, compteurs), est gardée. Banc : « un seul exemplaire » dans `dein-stand.test.jsx`.
 - **Aucun montant** (les morceaux du sous-texte avec « € » ou « EUR » tombent), **aucun détail médical** (les pièces se nomment par leur nom au catalogue). **Aucun mot de bureau** (le banc les cherche). Vue empruntée (viewAs) : rien.
 - **Rendu** : 390, 1440 et 2560 px, clair et sombre, sans débordement.
 

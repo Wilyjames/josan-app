@@ -25,7 +25,7 @@ import { dayDate, isoDay, isoWeek, berlinTagPlus } from "../../../lib/dates.js";
 import { istKeinName } from "../../../lib/dispo/wocheErsetzenPlan.js";
 import { dwKey, dsKey } from "../../durchfuehrung/logic.js";
 import { praesenzBrancheVon } from "../../zeitbefund/adapter.js";
-import { GLIEDER, BEDINGUNGEN, wochenMessen, ketteSumme, bedingungenMessen, bedingungsEinsaetze } from "../stundenKette.js";
+import { GLIEDER, BEDINGUNGEN, wochenMessen, ketteSumme, bedingungenMessen, bedingungsEinsaetze, faktTrifft, bedingungInStunden } from "../stundenKette.js";
 
 export const WAHRHEIT_SCHALTER = "fix:stundenkette_wahrheit_1213";
 export const PREMIUM_SCHALTER = "zwilling:kette_premium_1213";
@@ -239,9 +239,10 @@ export function bedingungenWahr(faelle, zukunft) {
     if (!zahl) return { ...basis, status: "ok", grund: null };
     let stunden = 0;
     const gezaehlt = new Set();
-    if (plan && b.stunden) for (const f of eigene) {
+    const an = wahrheitAn();   // HF1 lignes C #35 #37 #41 : le lecteur commun (betroffen, personne, Kraftstoff) ; AUS : la règle d'hier
+    if (plan && bedingungInStunden(b, an)) for (const f of eigene) {
       for (const x of plan) {
-        const trifft = (f.sid && x.sid === String(f.sid))
+        const trifft = an ? faktTrifft(f, x, true) : (f.sid && x.sid === String(f.sid))
           || (!f.sid && f.baustelle && f.tag && x.baustelle === txt(f.baustelle) && x.iso === String(f.tag).slice(0, 10) && (!f.person || txt(x.e.name) === txt(f.person)));
         if (trifft && !gezaehlt.has(x.e.id)) { gezaehlt.add(x.e.id); stunden += x.stunden; }
       }

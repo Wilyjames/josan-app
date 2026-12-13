@@ -7,6 +7,11 @@ export const ZRR_CSS = `
 .zrr-tit>span[data-abwesend]{background:var(--tbd-warn-fl);border-color:transparent;color:var(--tbd-warn)}
 .zrr-tit>em{font-style:normal;font-size:var(--tbd-t-sm);color:var(--tbd-gefahr);font-weight:650}
 .zrr-tit>small{font-size:var(--tbd-t-xs);color:var(--tbd-muted)}
+/* Revue d'intégration 13.12 : dans Regler › Übersicht, la colonne « Getragen von » reçoit des NOMS (hier : un nombre de
+   Konten, 70 px) — elle s'élargit, la cellule peut rétrécir, le nom trop long finit en « … » (titre au survol). */
+@container zpl (min-width:761px){.zpl-tabelle:has(.zrr-tit)>:is(.zr-ue-kopf,.zr-ue-zeile){grid-template-columns:minmax(0,1.2fr) minmax(0,1.4fr) minmax(0,1fr) 56px minmax(0,1.5fr)}}
+.zr-ue-zeile>span:has(>.zrr-tit){min-width:0}
+.zrr-tit>span{display:inline-block;line-height:24px}
 .zrr-dossier{display:flex;flex-direction:column;gap:var(--tbd-s3);min-width:0}
 .zrr-hinweis{margin:0;font-size:var(--tbd-t-sm);line-height:1.5;color:var(--tbd-body);max-width:90ch}
 .zrr-liste{display:flex;flex-direction:column;margin:0;padding:0;list-style:none;border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-l);background:var(--tbd-card);min-width:0}
