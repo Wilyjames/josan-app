@@ -22,6 +22,8 @@ import { tagLang } from "../meinZwillingTag.js";
 import { liste, iso, kurz, BADGE, fokusEintraege, fokusZahlen, fokusGruppen } from "../meinZwillingFokus.js";
 import { meineNetzSchritte, schrittErledigt, zwillingSchrittEndeAn } from "../zwillingSchrittEnde.js";
 import { breitAttr, breitStil } from "../bueroBreite.jsx";
+import { fokusPremiumAn } from "../schalter.js";   // Z1 HOTFIX 2 (13.12) : clé zwilling:fokus_premium_1213 (AUS : rien ne change)
+import { FokusStufen, FokusRuhe } from "./FokusPremium.jsx";
 
 const SCHWERE = ["ueberfaellig", "heute", "woche", "spaeter", "ohne"];
 
@@ -124,8 +126,9 @@ function Fortschritt({ nr, anzahl }) {
  *  laeuft: boolean, melden: Function, quittieren: Function, netzLesen?: Function, netzErledigen?: Function, netzStart?: Array|null }} props */
 export default function MeinZwillingFokus({ daten = null, fehlerKnoten = null, heute = "", titel = "", satz = "", leerText = "", meldung = null,
   laeuft = false, melden = () => {}, quittieren = () => {}, netzLesen = meineNetzSchritte, netzErledigen = schrittErledigt, netzStart = null,
-  katalog = null, zusatz = null, katalogSchliessen = false } = {}) {   // Z1 (13.12) : `katalog` (étapes adressées par le catalogue) et `zusatz` (réglage) — clé AUS : null, l'écran d'hier
+  katalog = null, zusatz = null, katalogSchliessen = false, premium = undefined } = {}) {   // Z1 (13.12) : `katalog` (étapes adressées par le catalogue) et `zusatz` (réglage) — clé AUS : null, l'écran d'hier
   const netzAn = Array.isArray(netzStart) || zwillingSchrittEndeAn();
+  const premiumAn = premium === undefined ? fokusPremiumAn() : premium === true;   // Z1 HOTFIX 2 : « Was bei dir liegt » premium
   // undefined : pas encore lu ; null : illisible ; sinon la liste
   const [netz, setNetz] = useState(() => (Array.isArray(netzStart) ? netzStart : netzAn ? undefined : []));
   const [netzMeldung, setNetzMeldung] = useState(null);
@@ -160,7 +163,7 @@ export default function MeinZwillingFokus({ daten = null, fehlerKnoten = null, h
   const tag = (d && d.heute) || heute;
   const funktionen = liste(d && d.funktionen);
   const eintraege = d ? fokusEintraege({ schritte: d.schritte_gelesen === false ? [] : d.schritte, netz: Array.isArray(netz) ? netz : [], auftraege: d.auftraege,
-    ...(Array.isArray(katalog) ? { katalog } : {}) }, tag) : [];
+    ...(Array.isArray(katalog) ? { katalog, nurKatalog: katalogAllein() } : {}) }, tag) : [];   // Z1 étape 8 : zwilling:alt_rueckbau_1213 — le catalogue seul
   const zahlen = fokusZahlen(eintraege);
   const gruppen = fokusGruppen(eintraege);
   const signale = liste(d && d.signale);
@@ -224,6 +227,37 @@ export default function MeinZwillingFokus({ daten = null, fehlerKnoten = null, h
     </>
   );
 
+  // les gestes d'une étape (une seule source : l'écran d'hier et la carte premium)
+  const aktion = (e) => (
+    <div className="tb-mzf-aktion">
+      {e.art === "katalog" && katalogSchliessen === true ? (   // Z1 (13.12) : clé zwilling:schliessen_katalog_1213 — le catalogue me donne le droit de fermer (le serveur juge encore)
+        <button type="button" className="tb-mzf-knopf" disabled={sperre} data-geste="katalog-erledigt" aria-label={`${tt("Erledigt")}: ${e.titel}`}
+          onClick={() => melden(e.z, false)}>
+          <StartIcon name="haken" groesse={16} />{tt("Erledigt")}
+        </button>
+      ) : e.art === "katalog" ? (
+        <span className="tb-mzf-kenntnis" data-geste="zur-kenntnis" title={tt("Der Träger des Schritts schließt ihn ab.")}>{premiumAn ? `${tt("Zur Kenntnis")} · ${tt("der Träger schließt ab")}` : tt("Zur Kenntnis")}</span>
+      ) : e.art === "auftrag" ? (
+        <button type="button" className="tb-mzf-knopf" disabled={laeuft || netzLaeuft} data-geste="uebernehmen" onClick={() => quittieren(e.z)}>{tt("Übernehmen")}</button>
+      ) : (
+        <button type="button" className="tb-mzf-knopf" disabled={sperre} data-geste={e.art === "netz" ? "netz-erledigt" : "erledigt"} aria-label={`${tt(e.art === "netz" ? "Erledigt" : ERLEDIGT_LABEL)}: ${e.titel}`}
+          onClick={() => (e.art === "netz" ? netzErledigt(e.z) : melden(e.z, false))}>
+          <StartIcon name="haken" groesse={16} />{tt("Erledigt")}
+        </button>
+      )}
+      {e.art === "schritt" && e.z.naechster ? (
+        <details className="tb-mzf-menue">
+          <summary aria-label={tt("Weitere Aktionen")} title={tt("Weitere Aktionen")}>⋯</summary>
+          <div role="menu">
+            <button type="button" role="menuitem" disabled={laeuft || netzLaeuft} data-geste="weitergeben" onClick={() => melden(e.z, true)}>
+              {weitergebenText({ funktion_name: e.z.naechster.name, funktion_id: e.z.naechster.funktion_id })}
+            </button>
+          </div>
+        </details>
+      ) : null}
+    </div>
+  );
+
   const vertretungBlock = ichVertrete.length || michVertreten.length ? (
     <section className="tb-mzf-block" data-anker="mein-zwilling.vertretung" aria-label={tt("Meine Vertretung")}>
       <h3>{tt("Vertretung")}</h3>
@@ -266,6 +300,17 @@ export default function MeinZwillingFokus({ daten = null, fehlerKnoten = null, h
           </section>
         </>);
     }
+    if (premiumAn) {
+      return wurzel(
+        <>
+          {hinweise}
+          <FokusRuhe anker={ohneFunktion ? "mein-zwilling.leer" : "mein-zwilling.ruhe"} titel={tt(ohneFunktion ? "Heute nichts für dich" : MZF_RUHE_TITEL)}
+            satz={tt(ohneFunktion ? leerText : MZF_RUHE_SATZ)} zusatz={quittiert ? <p className="tb-mzf-meta">{quittiert} {tt("Auftrag/Aufträge übernommen")}</p> : null} />
+          {neben}{vertretungLeer}
+        </>,
+        { "data-leer": "ja" },
+      );
+    }
     return wurzel(
       <>
         {hinweise}
@@ -280,6 +325,18 @@ export default function MeinZwillingFokus({ daten = null, fehlerKnoten = null, h
     );
   }
 
+  if (premiumAn) {
+    return wurzel(
+      <>
+        {hinweise}
+        <section className="tb-mzf-abschnitt" data-anker="mein-zwilling.schritte" aria-label={tt("Was bei dir liegt")}>
+          <FokusStufen eintraege={eintraege} heute={tag} aktion={aktion} />
+          {quittiert ? <p className="tb-mzf-meta">{quittiert} {tt("Auftrag/Aufträge übernommen")}</p> : null}
+        </section>
+        {neben}{vertretungLeer}
+      </>,
+    );
+  }
   return wurzel(
     <>
       {hinweise}
@@ -298,33 +355,7 @@ export default function MeinZwillingFokus({ daten = null, fehlerKnoten = null, h
                     {e.meta ? <span className="tb-mzf-meta">{e.meta}</span> : null}
                     <div className="tb-mzf-unten">
                       <span className="tb-mzf-frist" data-status={e.status}>{BADGE[e.status](e.frist)}</span>
-                      <div className="tb-mzf-aktion">
-                        {e.art === "katalog" && katalogSchliessen === true ? (   // Z1 (13.12) : clé zwilling:schliessen_katalog_1213 — le catalogue me donne le droit de fermer (le serveur juge encore)
-                          <button type="button" className="tb-mzf-knopf" disabled={sperre} data-geste="katalog-erledigt" aria-label={`${tt("Erledigt")}: ${e.titel}`}
-                            onClick={() => melden(e.z, false)}>
-                            <StartIcon name="haken" groesse={16} />{tt("Erledigt")}
-                          </button>
-                        ) : e.art === "katalog" ? (
-                          <span className="tb-mzf-kenntnis" data-geste="zur-kenntnis" title={tt("Der Träger des Schritts schließt ihn ab.")}>{tt("Zur Kenntnis")}</span>
-                        ) : e.art === "auftrag" ? (
-                          <button type="button" className="tb-mzf-knopf" disabled={laeuft || netzLaeuft} data-geste="uebernehmen" onClick={() => quittieren(e.z)}>{tt("Übernehmen")}</button>
-                        ) : (
-                          <button type="button" className="tb-mzf-knopf" disabled={sperre} data-geste={e.art === "netz" ? "netz-erledigt" : "erledigt"} aria-label={`${tt(e.art === "netz" ? "Erledigt" : ERLEDIGT_LABEL)}: ${e.titel}`}
-                            onClick={() => (e.art === "netz" ? netzErledigt(e.z) : melden(e.z, false))}>
-                            <StartIcon name="haken" groesse={16} />{tt("Erledigt")}
-                          </button>
-                        )}
-                        {e.art === "schritt" && e.z.naechster ? (
-                          <details className="tb-mzf-menue">
-                            <summary aria-label={tt("Weitere Aktionen")} title={tt("Weitere Aktionen")}>⋯</summary>
-                            <div role="menu">
-                              <button type="button" role="menuitem" disabled={laeuft || netzLaeuft} data-geste="weitergeben" onClick={() => melden(e.z, true)}>
-                                {weitergebenText({ funktion_name: e.z.naechster.name, funktion_id: e.z.naechster.funktion_id })}
-                              </button>
-                            </div>
-                          </details>
-                        ) : null}
-                      </div>
+                      {aktion(e)}
                     </div>
                   </article>
                 ))}
@@ -338,3 +369,7 @@ export default function MeinZwillingFokus({ daten = null, fehlerKnoten = null, h
     </>,
   );
 }
+// Z1 · étape 8 (13.12) : « Meine Schritte » lit zwilling_meine_ablaeufe seul quand zwilling:alt_rueckbau_1213 et le catalogue sont AN.
+import { rueckbauAn } from "../../zwillingRegler/etape8/schalter.js";
+import { verteilungAn as katalogVerteilungAn } from "../../zwillingRegler/stand.js";
+function katalogAllein() { return rueckbauAn() && katalogVerteilungAn(); }

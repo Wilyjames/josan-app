@@ -6,9 +6,12 @@
 //  ?f=<Frage>   posée à l'ouverture (setter natif + input, puis clic sur « Fragen »)
 //  ?rolle=chefin (défaut) · ?rolle=ma : le Mitarbeiter (drole null, sa personne) · ?rolle=unterkunft …
 //  ?dark=1 · ?an=0 : clé éteinte (l'écran d'hier)
+//  ?premium=1 : D16 (13.12.2026) — allume josan:antwort_premium_1213 (cartes à chiffres)
+//  ?breit=1 : J3 (13.12.2026) — allume josan:antwort_breit_1213 (la carte sur la largeur du moniteur, deux colonnes)
 //  ?kette=1 : J2 (13.12.2026) — allume aussi josan:wissen_kette_1213 et Mein Regelkreis (zwilling:profil_regelkreis_1213) :
 //             « Was ist der Engpass? », « Wie steht mein Regelkreis? », « Warum ist Nachgewiesen rot? »…
 //  ?voll=1 : + clé josan:voll_handeln_1213 (gestes d'Aufträge, autonomie, scénarios) · ?stufe3=1 : la ligne « Erinnern » réglée au niveau 3
+//            J3 : + KW52, numéros de commande sur Gleis Beispiel, la Pension liée à Gleis Beispiel (stopp, personne qui fait défaut)
 //  Source volontairement NON lue : kfProjekte (« Welche Projekte laufen gerade? » → « noch nicht gelesen »).
 // ============================================================
 import { createRoot } from "react-dom/client";
@@ -27,7 +30,9 @@ const karte = { "tagesbericht:modul": "an", "zwilling:mein_zwilling_1205": "an",
   "zwilling:ablauf_kontrolle_1213": "an", "zwilling:ein_zustand_1213": "an", "zwilling:katalog_verteilung_1213": "an", "zwilling:regler_1213": "an",
   ...(AN ? { "josan:wissen_voll_1213": "an" } : {}),
   ...(AN && q.get("kette") === "1" ? { "josan:wissen_kette_1213": "an", "zwilling:profil_regelkreis_1213": "an" } : {}),
-  ...(VOLL ? { "josan:voll_handeln_1213": "an", "josan:buero_auftraege_1121": "an", "josan.antrag_arten": "ein", "josan.handeln": "ein" } : {}) };
+  ...(VOLL ? { "josan:voll_handeln_1213": "an", "josan:buero_auftraege_1121": "an", "josan.antrag_arten": "ein", "josan.handeln": "ein" } : {}),
+  ...(q.get("premium") === "1" ? { "josan:antwort_premium_1213": "an" } : {}),
+  ...(q.get("breit") === "1" ? { "josan:antwort_breit_1213": "an" } : {}) };   // J3 (13.12.2026) : la carte sur la largeur du moniteur   // D16 (13.12.2026) : la réponse en carte à chiffres
 schalterLeserSetzen(() => karte);
 _readFromFuerBank(karte);
 const s = document.createElement("style");
@@ -47,14 +52,17 @@ const KW51 = { tag: "KW51", monday: "2026-12-14T00:00:00.000Z", blocks: [
     pers: [{ perDay: tage((d) => (d < 5 ? { gemeldet: "Muster Anna", funktion: "SAKRA" } : {})) },
       { perDay: tage((d) => (d < 5 ? { funktion: "SAKRA" } : {})) }] },
   { titles: tage((d) => (d < 5 ? "Gleis Beispiel" : "")), spur: "N",
-    days: tage((d) => (d < 5 ? { uhrzeit: "22:00-06:00" } : {})),
+    days: tage((d) => (d < 5 ? { uhrzeit: "22:00-06:00", ...(VOLL ? { anr: d < 3 ? "5001" : "5002" } : {}) } : {})),   // J3 : les numéros de commande (LV) d'un stopp
     pers: [{ perDay: tage((d) => (d < 5 ? { gemeldet: "Beispiel Ben", funktion: "SIPO" } : {})) }] },
 ] };
+// J3 (?voll=1) : la semaine prochaine, pour les 4 semaines d'un stopp ou d'une personne qui fait défaut
+const KW52 = { tag: "KW52", monday: "2026-12-21", blocks: [{ titles: tage((d) => (d < 3 ? "Gleis Beispiel" : "")), days: tage((d) => (d < 3 ? { uhrzeit: "22:00-06:00", anr: "5002" } : {})),
+  pers: [{ perDay: tage((d) => (d < 3 ? { gemeldet: "Beispiel Ben", funktion: "SIPO" } : {})) }, { perDay: tage((d) => (d < 3 ? { gemeldet: "Muster Anna", funktion: "SAKRA" } : {})) }] }] };
 const JETZT = new Date("2026-12-16T10:00:00");
 
 const WELT = {
   jetzt: JETZT,
-  data: { weeks: [KW50, KW51], stammdaten: {
+  data: { weeks: VOLL ? [KW50, KW51, KW52] : [KW50, KW51], stammdaten: {
     mitarbeiter: [{ id: "m1", name: "Max Muster", funktionen: ["100"] }, { id: "m2", name: "Erika Beispiel" }, { id: "m3", name: "Muster Anna" }, { id: "m4", name: "Beispiel Ben" }],
     kunden: ["Muster AG", "Kunde Muster"], baustellenAdr: { "Bahnhof Muster": "Musterstraße 1" } } },
   antraege: [
@@ -105,7 +113,7 @@ const WELT = {
     r_kraftstoff: { anfragen: [{ id: "k1", name: "Max Muster", status: "eingereicht", createdAt: "2026-12-12" },
       ...(VOLL ? [{ id: "k2", maId: "m2", name: "Erika Beispiel", status: "angenommen", createdAt: "2026-12-01", transaktion: { id: "t2", betrag: 40 }, schichtInfo: { datum: "2026-12-02", baustelle: "Bahnhof Muster" } }] : [])] },
     r_unterkuenfte: [{ id: "u1", name: "Haus Muster", plaetze: 4, belegungen: [{ maId: "m1", name: "Max Muster", von: "2026-12-01", bett: "B1" }] },
-      { id: "u2", name: "Pension Beispiel", plaetze: 2, belegungen: [{ maId: "m3", name: "Muster Anna", von: "2026-12-10", bett: "1" }, { maId: "m4", name: "Beispiel Ben", von: "2026-12-10", bett: "2" }] }],
+      { id: "u2", name: "Pension Beispiel", plaetze: 2, ...(VOLL ? { baustelle: "Gleis Beispiel" } : {}), belegungen: [{ maId: "m3", name: "Muster Anna", von: "2026-12-10", bett: "1" }, { maId: "m4", name: "Beispiel Ben", von: "2026-12-10", bett: "2" }] }],
     r_fahrgemeinschaften: [{ id: "g1", datum: "2026-12-17", baustelle: "Bahnhof Muster", status: "Bestätigt", fahrer: { name: "Max Muster" },
       mitfahrer: [{ name: "Erika Beispiel" }], plaetze: 3, treffpunkt: "Musterplatz" }],
     r_material: { inventar: [{ id: "i1", name: "Warnbake", bestand: 10, mindest: 5 }],

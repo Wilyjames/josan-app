@@ -15,6 +15,7 @@ import { hatRecht } from "../../../lib/rechte.js";
 import { maByName } from "../../../lib/lohn.js";
 import { clean } from "../../../lib/format.js";
 import { stilEinsetzen } from "../../stammdaten/planungNachVertragStil.js";
+import { fehlerKlartext } from "../../../lib/fehlerKlartext.js";   // Q9 (13.12) : le refus du serveur, en phrase allemande
 
 const STUFE_CHIP = { [STUFE.FREI]: ["wchip green", "frei"], [STUFE.TOLERANZ]: ["wchip amber", "Toleranz"], [STUFE.UEBER]: ["wchip red", "über"], [STUFE.OHNE_VERTRAG]: ["wchip slate", "ohne Vertrag"] };
 
@@ -56,7 +57,7 @@ function PanelInhalt({ urteil, kontext, tt = (x) => x, schliessen, platz = null 
   const geste = async (fn, ok) => {
     setBusy(true); setFehler("");
     try { await fn(); if (toast) toast(`${name}: ${tt(ok)}`, "ok"); }
-    catch (e) { const m = (e && e.message) || String(e); setFehler(m); if (toast) toast(m, "err"); }
+    catch (e) { const m = fehlerKlartext((e && e.message) || String(e)); setFehler(m); if (toast) toast(m, "err"); }
     finally { setBusy(false); setStand((x) => x + 1); }
   };
   return (

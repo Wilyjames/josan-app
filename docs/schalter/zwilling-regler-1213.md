@@ -37,3 +37,6 @@ règle) → panneau Ziele · Szenarien · Selbstständigkeit · Übersicht (la m
 - Entrée de menu « Regler » (vue `zwilling_regler`) pour Geschäftsführung et Administrator seulement
   (`tagesberichtMenue` / `tagesberichtNav`, groupe du module) ; la page est le même panneau, posé dans la vue
   (`ReglerAnsicht`). App.jsx l.225 et l.6130 (couche Z1LUECKEN). Clé AUS : le même menu, rien rendu.
+
+## Correctif du 13.12.2026 (audit B, 9) — traces
+- Chaque changement de Frist, de Soll, d'autonomie ou de scénario (enregistré, retenu, écarté) s'écrit AUSSI au Verlauf de l'app par `logEreignis` (comme le catalogue, `laden.js`) ; un refus du serveur n'écrit rien. Banc : `src/modules/zwillingRegler/etape7/__tests__/regler-verlauf-1213.test.js`.

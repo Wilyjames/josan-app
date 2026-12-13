@@ -44,6 +44,7 @@ import { logEreignis, ohneWarten, verlaufAkteur } from "../../lib/verlauf.js"; i
 import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js"; import { nurAblehnungenBehalten } from "./zuruecknehmenRefus.js";   // n°181 (M8 nuit 21.11) : sous clé AUS, la reprise garde les refus
 // 05.09.2026 — S99 : la phrase de refus se traduit AU MOMENT DU THROW.
 import { tt } from "../../i18n.js"; import { nachLadefenster } from "../../lib/sentinelle.js";   // AUD-D19-G1-004
+import { ausfallRepoAnmelden } from "../zwillingZustand/ausfall.js";   // rouge-t3 (13.12) : sans effet au chargement
 
 /** Trace best-effort (Bloc 2, mission 48) : une confirmation/refus DOIT
  *  apparaître dans le Verlauf central (date+heure, utilisateur, rôle,
@@ -339,6 +340,21 @@ async function rpcWoche({ monday }) {
   return data;
 }
 
+/** J2 · 13.12 (Z1 c) — interrupteur `read_from["bestaetigung:woche_nur_gezeigt_1213"] = "an"` (docs/schalter/bestaetigung-woche-nur-gezeigt-1213.md).
+ *  AUS : `woche_bestaetigen(jahr, kw)`, qui confirme au serveur TOUTES les Zuweisungen offen/pendeln envoyées de la semaine.
+ *  AN : seulement les Schichten du clic (`faellige`, ce que l'écran a montré), une par une par `schicht_bestaetigen`
+ *  (même juge serveur `schicht_antwort_richter`) ; une Schicht pas (encore) en tables est sautée comme pour `antwort`. */
+export const WOCHE_NUR_GEZEIGT = "bestaetigung:woche_nur_gezeigt_1213";
+const wocheNurGezeigt = () => { try { return schalterAn(WOCHE_NUR_GEZEIGT); } catch { return false; } };
+async function rpcWocheGezeigt({ tag, faellige }) {
+  const ergebnisse = [];
+  for (const f of faellige || []) {
+    const zid = (f && f.zuweisungId) || await zuweisungIdFinden({ tag, schichtKey: f && f.schichtKey });
+    ergebnisse.push(await rpcAntwort({ zuweisungId: zid, status: "bestaetigt" }));
+  }
+  return ergebnisse;
+}
+
 // ============================================================
 //  Façade
 // ============================================================
@@ -399,7 +415,7 @@ const _bestaetigungRepositoryRoh = {
     const rf = antwortRechtFehler(args && args.name, args && args.maId && (args.faellige || []).length && (args.faellige || []).every((f) => f && clean(f.maId || "") === clean(args.maId)) ? args.maId : null);   // LAUF 4 · M3 : nom de CELLULE ≠ session — le maId de session vaut s'il est celui de CHAQUE Schicht
     if (rf) throw new Error(rf); args = await planTorWoche(args);   // CONF2-1 (21.11) : même porte pour la semaine entière
     if (dualSchreiben())
-      await rpcWoche(args).catch((e) => console.error("[bestaetigung] RPC", e));
+      await (wocheNurGezeigt() ? rpcWocheGezeigt(args) : rpcWoche(args)).catch((e) => console.error("[bestaetigung] RPC", e));   // J2 (13.12) : sous WOCHE_NUR_GEZEIGT (AUS), le serveur ne confirme que les Schichten montrées
     const vorTor = ohneNetzVorher(); const n = await kv.wocheBestaetigen(args).catch((e) => { gehalteneWocheMelden(e, args, melde); ohneNetzGehaltenMerken("woche", args, null, vorTor); throw e; }); if (n > 0) ohneNetzMerken("woche", args, null, vorTor);   // CONF2-1 (b) · le trou (21.11) : la semaine GARDÉE en file est notée aussi · bestaetigung:gehalten_woche_glocke_1121 (AUS) : la semaine GARDÉE sonne chez l'Einsatzplanung (gehalteneGlocke.js)
     // 16.10.2026 · BUGS-947 S180-6 (etape 3) — LA CLEF DE SEMAINE, ET LE CHAMP
     // QU'IL FAUT ALLER CHERCHER. La maison a tranche
@@ -1076,6 +1092,7 @@ export const rueckRepository = seriellesRepository(CONF2_KEY, _rueckRepositoryRo
   }),
 });
 { const inDerFile = rueckRepository.abwesenheitAbgleichen; rueckRepository.abwesenheitAbgleichen = async (...a) => { await nachLadefenster(); return inDerFile(...a); }; }   // revue 11.11 (D5) : la fenêtre de chargement (≤ 8 s) s'attend DEVANT la file de state:conf2 — dedans, elle retenait toute confirmation et le verrou
+ausfallRepoAnmelden(rueckRepository);   // rouge-t3 (13.12) : le dépôt s'annonce au pont Ausfall du Zwilling ; rien n'est posé tant que la clé zwilling:ein_zustand_1213 n'a pas demandé le pont (AUS = hier)
 
 // ============================================================
 //  Seed DÉMO — la semaine courante montre les 4 états (recette) :

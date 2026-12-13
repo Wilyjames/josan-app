@@ -69,3 +69,35 @@ Bancs N4 seuls (`src/__tests__/n4-modules-1213/`, 10 fichiers, 47 tests) : verts
 Harnais navigateur (Chromium/Playwright préinstallés, paquet rolldown des écrans réels + CSS de la maison), 390 et 1440 px, clair et sombre, 72 captures relues : Urlaub-Vorschau, Gespräch ×2, Arbeitsunfall, Schaden, Bußgeld, Unterkunft-Buchhaltung, fzteam (erreur et chargement), Postfach (qm masqué / chefin complet / source tombée), Lexoffice (échec), Kennzahlen, Kraftstoff (Rückzahlungen non lues), Komm Profil, DatumZeitFeld (complet et moitié manquante), Betra.
 Résultat : textes en allemand, aucun message technique, **aucun débordement de page** à 390 ni à 1440. Observations : dans les boîtes Gespräch, le champ date a le focus automatique, et DatumFeld montre alors volontairement la saisie native (comportement de la maison, inchangé) ; hors focus il affiche « So., 13.12.2026 ». Le tableau de la Buchhaltung Unterkunft défile dans son propre cadre à 390 (déjà le cas avant).
 Les captures ne sont pas versées au dépôt (taille) ; elles sont dans le scratchpad de la session.
+
+## 6. Passe « ultra premium » et moniteur 21:9 (consignes du 13.12, 08:20Z et 08:47Z) — sha 3452e44bf1
+
+Les écrans touchés ont été recapturés à **2560×1080, 1920×1080, 1440 et 390**, en clair et en sombre, puis relus. J'ai trouvé et corrigé quatre défauts sur ce que j'avais touché :
+- **DatumZeitFeld** : les deux champs s'étiraient chacun sur ~1 270 px à 2560. C'est maintenant une grille de deux colonnes égales plafonnée à 34rem, empilée pleine largeur à 390 ; l'heure n'est plus tronquée.
+- **fzteam** : la bande grise d'échec traversait l'écran. Elle est remplacée par l'état de la maison (`.empty` : icône, titre, motif sous `--lese`, « Erneut laden »), aussi pour le chargement.
+- **Kraftstoff Rückzahlungen** : la phrase « Durchführung nicht gelesen » est maintenant un `LeseFehlerHinweis` avec « Erneut laden ». Le nombre de lignes du fichier ne change pas ; les paires du banc lexoffice-tab sont régénérées et le md5 attendu reste le même.
+- **Postfach Domänen** : la liste à puces sur une colonne étroite est remplacée par une grille qui suit la largeur (une colonne à 390, plusieurs à 1920/2560). Chez qm, les retenues masquées identiques forment une seule ligne « n × Lohnabzug prüfen », au lieu de n tuiles creuses. Banc ajouté dans `b-postfach-domaenen.test.jsx`.
+
+Bancs repassés après cette passe (fichiers touchés + design + N4, 252 fichiers) :
+
+| fuseau | tests verts | rouges | sautés |
+|---|---|---|---|
+| UTC | 2 871 | 1 | 4 |
+| Europe/Berlin | 2 871 | 1 | 4 |
+
+Le rouge est `design.schrift-einheitlich` : sa liste compte toujours 75 entrées, aucune ne vient d'un de mes fichiers, et il est déjà rouge sur la base. Il faut y ajouter `p015`, toujours bloqué par sa garde de lancement.
+La clé `ui:responsive_gesamt` n'est ni lue ni allumée ; l'adaptation est faite dans les composants, avec les jetons existants.
+
+## 7. Rouges préexistants (après fusion c3ffc1012b)
+
+Chaque rouge est corrigé à sa cause. Aucun banc n'est sauté ni assoupli.
+- **lauf4/kontrollen** : le commit d11db2ab7f (lexoffice_tab_1212) a modifié `LeitstandBelege.jsx` sans relancer `kontrollen.mjs`. Les 5 fiches de jour citaient donc des lignes décalées d'une. Je les ai régénérées ; seules ces références changent.
+- **lauf4/liens ⑦⑧⑨ et leser-anker-poser ⑬** : le code a bougé avec les fusions, mais les registres n'ont pas été régénérés. J'ai relancé `liens.mjs`, `liens.mjs --plan` et `leser-anker-poser.mjs`. Le diff ne contient que des numéros de ligne, 3 gestes neufs et des comptes d'ancres mesurés.
+- **lauf4/heritage ⑤** : ici, c'est le banc qui était faux pour le dépôt d'aujourd'hui.
+  - Il prenait tout fichier `n<chiffre>-*.test.js` pour un banc de défaut du relevé du 11.10.2026. Or le lot N1 du 13.12 range ses bancs dans `n1-reseau-1213/n1-*`, où le préfixe désigne le lot.
+  - Le banc ignore désormais seulement les dossiers `n<k>-<nom>-MMJJ` datés après le relevé. Les 337 bancs hérités restent tous exigés.
+- **design.schrift-einheitlich** : 8 tailles en px étaient écrites en dur dans zwillingRegler. Je les ai remplacées par l'échelle `--fs-*`.
+
+Bancs lauf4 et design (265 fichiers) :
+- **UTC** : 2 360 verts, 0 rouge réel. Les 4 fichiers banc-befunde, banc-doublon, banc-last et banc-spielen refusent de tourner hors Berlin : c'est leur garde de fuseau, voulue.
+- **Europe/Berlin** : 265 fichiers verts sur 265, 2 539 tests verts, 5 sautés, 0 rouge.

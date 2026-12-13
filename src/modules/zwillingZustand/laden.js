@@ -6,6 +6,7 @@
 // ============================================================
 import { useEffect, useSyncExternalStore } from "react";
 import { zustandAn, zustandSetzen, zustandAbonnieren, zustandVersion, zustandTorSetzen, GESCHUETZT } from "./zustand.js";
+import { ausfallBrueckeLaden } from "./ausfall.js";   // aucun effet au chargement : le pont ne se pose que dans useZwillingZustand, clé AN
 
 export const LESEN_MS = 2 * 60 * 1000;
 
@@ -57,6 +58,17 @@ export async function ereignisMelden({ art, objektArt, objektRef, titel, frist =
   } catch (e) { return fehler(e); }
 }
 
+/** Correctif 13.12 (migration 20261213110000) — une Schicht découverte : la Schicht (référence HACHÉE), la date, le profil
+ *  qui doit agir. Aucun motif, aucun type d'absence, aucun nom ne part : le serveur bâtit le titre. */
+export async function ausfallMelden({ schichtRef, tag, handelt = "einsatzleiter" }, { rpc = echtesRpc, an = zustandAn } = {}) {
+  if (!an() || !/^[0-9a-f]{16}$/.test(String(schichtRef || "")) || !/^\d{4}-\d{2}-\d{2}$/.test(String(tag || ""))) return null;
+  try {
+    const r = await rpc("zwilling_ausfall_melden", { p_schicht_ref: schichtRef, p_tag: tag, p_handelt: handelt });
+    zustandNeuLesen();
+    return r;
+  } catch (e) { return fehler(e); }
+}
+
 export function useZwillingZustand() {
   const an = zustandAn();
   useEffect(() => {
@@ -68,6 +80,7 @@ export function useZwillingZustand() {
     const t = setInterval(lies, LESEN_MS);
     const sicht = () => { if (typeof document !== "undefined" && document.visibilityState === "visible") lies(); };
     if (typeof document !== "undefined") document.addEventListener("visibilitychange", sicht);
+    Promise.resolve().then(() => ausfallBrueckeLaden()).catch(() => { /* la file reste lisible sans le pont */ });   // rouge-t3 : import statique (un morceau de 1,5 Ko de plus dépassait MAX_ASSETS 140 de public/sw.js, le build échouait)   // correctif 13.12 : l'Ausfall sans motif
     return () => { aus = true; clearInterval(t); zustandTorSetzen(null); if (typeof document !== "undefined") document.removeEventListener("visibilitychange", sicht); };
   }, [an]);
   return useSyncExternalStore(zustandAbonnieren, zustandVersion, zustandVersion);

@@ -36,24 +36,8 @@ export function reOhneLnGrund(tag, karte) {
  *  l'un de ses `baustellen`), ni archivé ni refusé, dont la DERNIÈRE décision d'examen de sa chaîne
  *  (« angenommen » / « korrektur_angefordert », par horodatage) est « angenommen ». Une acceptation reprise
  *  (korrektur_angefordert après elle) ne couvre plus. Même règle au serveur : trg_05 (migration 20261208120000). */
-export function kastenHatAngenommenesDokument(dokumente, kastenKey) {
-  const k = String(kastenKey || "").trim();
-  if (!k || !Array.isArray(dokumente)) return false;
-  const proKette = new Map();
-  for (const d of dokumente) {
-    if (!d || typeof d !== "object" || !String(d.vorlage || "").startsWith("LNW-")) continue;
-    if (d.zustand === "archiviert" || d.zustand === "abgelehnt") continue;
-    const unter = String(d.baustelle || "").trim() === k || (Array.isArray(d.baustellen) && d.baustellen.some((b) => String(b || "").trim() === k));
-    if (!unter) continue;
-    const kette = String(d.wurzel || d.id || "");
-    for (const e of Array.isArray(d.entscheidungen) ? d.entscheidungen : []) {
-      if (!e || (e.art !== "angenommen" && e.art !== "korrektur_angefordert")) continue;
-      const alt = proKette.get(kette);
-      if (!alt || String(e.am || "") >= String(alt.am || "")) proKette.set(kette, e);
-    }
-  }
-  return [...proKette.values()].some((e) => e.art === "angenommen");
-}
+import { kastenHatAngenommenesDokument } from "./lnDokumentAngenommen.js";   // rouge-t3 (13.12) : la règle pure vit à part (graphe sans backendFlag)
+export { kastenHatAngenommenesDokument };
 
 /** Le Kasten porte-t-il au moins un LN accepté ? (state:ln ; et, M3 AUDIT C7, les documents acceptés au Postfach) */
 export function kastenHatAkzeptiertenLn(lnState, kastenKey, dokumente = null) {

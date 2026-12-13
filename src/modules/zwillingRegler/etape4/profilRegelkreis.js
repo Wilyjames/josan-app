@@ -115,8 +115,15 @@ export function stundenVon(a) {
  *     stunden, geschaetzt, faelle, aktionen:[≤3], alleWahr }
  * stand : "erreicht" | "abweichung" | "nicht_gemessen" (source muette ou file non lue) | "nicht_messbar" (aucune règle).
  * Les heures du profil : chaque fait UNE fois (un fait qui mesure deux objectifs ne compte pas double).
+ *
+ * CORRECTIF 13.12 (clé zwilling:profil_regelkreis_1213, allumée ; étape 8) — `lesen` : regelkreisLesen() de
+ * src/lib/entscheidungen.js, { [regel]: { gibt, gemessen, faelle, treffer } }. Une règle que la file du profil ne REÇOIT
+ * pas (le catalogue ne la lui donne pas) ne dit rien de son objectif : elle se mesure sur la file entière en lecture
+ * (`gesamt: true` sur l'objectif), et à défaut l'objectif passe à « nicht gemessen ». Jamais « erreicht » par une file
+ * vide qui n'aurait pas pu contenir le fait. Sans `lesen` (aucun hôte ne l'a donné) : la mesure d'hier, mais « Alles
+ * erledigt » n'est vrai que si TOUS les objectifs sont « erreicht ».
  */
-export function profilRegelkreis(profil, kompass) {
+export function profilRegelkreis(profil, kompass, lesen = null) {
   const def = PROFIL_REGELKREISE[String(profil || "")];
   if (!def) return null;
   const k = kompass && typeof kompass === "object" ? kompass : null;
@@ -126,11 +133,16 @@ export function profilRegelkreis(profil, kompass) {
   const ziele = def.ziele.map((zl) => {
     if (!zl.regeln.length) return { id: zl.id, text: zl.text, stand: "nicht_messbar", faelle: null, stunden: null, geschaetzt: false };
     if (!gelesen || zl.regeln.some((r) => stumm.has(r))) return { id: zl.id, text: zl.text, stand: "nicht_gemessen", faelle: null, stunden: null, geschaetzt: false };
-    const treffer = aufgaben.filter((a) => zl.regeln.includes(a.regel));
+    const l = lesen && typeof lesen === "object" ? lesen : null;
+    const fremd = l ? zl.regeln.filter((r) => !(l[r] && l[r].gibt === true)) : [];
+    if (fremd.some((r) => !(l[r] && l[r].gemessen === true && Array.isArray(l[r].treffer)))) {
+      return { id: zl.id, text: zl.text, stand: "nicht_gemessen", faelle: null, stunden: null, geschaetzt: false, gesamt: true };
+    }
+    const treffer = [...aufgaben.filter((a) => zl.regeln.includes(a.regel) && !fremd.includes(a.regel)), ...fremd.flatMap((r) => l[r].treffer)];
     const faelle = treffer.reduce((s, a) => s + zahl(a), 0);
     let stunden = null; let geschaetzt = false;
     for (const a of treffer) { const h = stundenVon(a); if (h) { stunden = (stunden || 0) + h.h; geschaetzt = geschaetzt || h.geschaetzt; } }
-    return { id: zl.id, text: zl.text, stand: faelle ? "abweichung" : "erreicht", faelle, stunden, geschaetzt };
+    return { id: zl.id, text: zl.text, stand: faelle ? "abweichung" : "erreicht", faelle, stunden, geschaetzt, ...(fremd.length ? { gesamt: true } : null) };
   });
   let stunden = null; let geschaetzt = false; let faelle = 0;
   const mitH = aufgaben.map((a) => ({ a, h: stundenVon(a) }));
@@ -140,7 +152,7 @@ export function profilRegelkreis(profil, kompass) {
     .sort((x, y) => ((y.h ? y.h.h : -1) - (x.h ? x.h.h : -1)) || ((y.a.rang || 0) - (x.a.rang || 0)) || String(x.a.id).localeCompare(String(y.a.id)))
     .slice(0, 3)
     .map(({ a, h }) => ({ id: a.id, regel: a.regel, text: a.text, anzahl: zahl(a), stunden: h ? h.h : null, geschaetzt: h ? h.geschaetzt : false, aktion: a.aktion || null }));
-  const alleWahr = gelesen && !aufgaben.length && !stumm.size && ziele.every((x) => x.stand === "erreicht" || x.stand === "nicht_messbar");
+  const alleWahr = gelesen && !aufgaben.length && !stumm.size && ziele.every((x) => x.stand === "erreicht");   // correctif 13.12 : « Alles erledigt » seulement si TOUS les objectifs sont « erreicht »
   return { profil, rolle: def.rolle, glied: def.glied || null, glieder: def.glieder || (def.glied ? [def.glied] : []), bedingung: def.bedingung || null,
     regler: def.regler === true, gelesen, ziele, stunden, geschaetzt, faelle, aktionen, alleWahr };
 }
@@ -152,4 +164,17 @@ export function gliedText(r) {
   if (r.glieder && r.glieder.length) return r.glieder.map((g) => `${GLIEDER[g].nr}. ${GLIEDER[g].name}`).join(" · ");
   if (r.bedingung) return `Bedingung: ${BEDINGUNGEN[r.bedingung]}`;
   return "Organisation";
+}
+
+/** Les règles qui mesurent les objectifs d'un profil (correctif 13.12 : ce que l'hôte lit sur la file entière). */
+export function regelnDesProfils(profil) {
+  const def = PROFIL_REGELKREISE[String(profil || "")];
+  return def ? [...new Set(def.ziele.flatMap((zl) => zl.regeln))] : [];
+}
+
+/** La Lage dit « Alles erledigt » / « Alles im grünen Bereich » seulement si la boucle du profil est vraie (tous ses
+ *  objectifs « erreicht ») ; un profil sans boucle ne retient rien. */
+export function regelkreisRuhig(profil, kompass, lesen = null) {
+  const r = profilRegelkreis(profil, kompass, lesen);
+  return !r || r.alleWahr === true;
 }

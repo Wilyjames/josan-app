@@ -10,7 +10,8 @@ import { tt } from "../../../i18n.js";
 import { modulBandAn } from "./schalter.js";
 import { useZwillingStand } from "./zwillingStand.js";
 import { warumKette } from "./gesten.js";
-import { raccord7An } from "../raccord7/schalter.js"; import StimmeGesamt from "../raccord7/StimmeGesamt.jsx";   // Z1 raccordement 7 (13.12) : écran sans bande → la file entière (clé zwilling:raccord_7_1213 ; AUS : rien)
+import { raccord7An } from "../raccord7/schalter.js"; import StimmeGesamt from "../raccord7/StimmeGesamt.jsx";
+import { premiumUeberallAn } from "../premium/schalter.js"; import StimmePremium from "../premium/StimmePremium.jsx";   // Z1 D1 (13.12)   // Z1 raccordement 7 (13.12) : écran sans bande → la file entière (clé zwilling:raccord_7_1213 ; AUS : rien)
 
 const CSS = `
 .zst{display:flex;flex-direction:column;gap:8px;min-width:0}
@@ -34,6 +35,7 @@ export default function ZwillingStimme({ onGehZu = null, an = undefined, stand =
     ? `${s.anzahl} ${tt(s.anzahl === 1 ? "Punkt wartet hier" : "Punkte warten hier")}${s.stunden != null ? ` · ${s.stunden} ${tt("Std. im Spiel")}` : ""}`
     : tt(s.ungemessen ? "Noch nicht alles gemessen" : "Hier ist alles im grünen Bereich");
   const kette = s.beste ? warumKette(s.beste, { schutz: s.schutz }).slice(1).filter((k) => k.text && k.text !== s.beste.text).slice(0, 2) : [];
+  if (premiumUeberallAn()) return <StimmePremium s={s} kette={kette} anker="josan-tiroir-zwilling" onBeste={s.beste && typeof onGehZu === "function" ? () => onGehZu({ view: st.view, anker: s.beste.anker || null }) : null} />;   // Z1 D1 : AUS → la suite, d'hier
   return (
     <section className="jt-zwilling zst" data-anker="josan-tiroir-zwilling" aria-label={tt("Zwilling auf diesem Schirm")}>
       <style>{CSS}</style>

@@ -872,7 +872,7 @@ html[data-komm-voll] .jd-knopf:is(:hover,:focus-visible){opacity:1}
   html[data-komm-voll] #komm-maquette.teamapp .app[data-view="thread"]{row-gap:0}
   /* ⑥ la rangée Frage/Aufgabe/Empfehlung/Verweis « très grosse » : pastilles fines, la saisie reste la vedette */
   #komm-maquette.teamapp #typeRow{gap:6px;padding-block:6px 2px}
-  #komm-maquette.teamapp #typeRow>button{min-height:32px;height:32px;padding:0 11px;font-size:.78rem;gap:5px}
+  #komm-maquette.teamapp #typeRow>button{min-height:32px;height:32px;padding:0 11px;font-size:var(--fs-sm);gap:5px}
   #komm-maquette.teamapp #typeRow>button svg{width:14px;height:14px}
 }
 
@@ -902,7 +902,7 @@ html[data-komm-voll] .jd-knopf:is(:hover,:focus-visible){opacity:1}
      correction du même point : au bureau rien ne change, c'est le §55 qui tient. */
   #komm-maquette.teamapp #left:has(>.km-voll[data-telefon]){position:relative;padding-top:44px}
   #komm-maquette.teamapp .km-voll[data-telefon]{position:absolute;z-index:3;top:0;left:var(--sp-2);height:44px;padding:0;display:flex;align-items:center}
-  #komm-maquette.teamapp .km-voll[data-telefon] .km-voll-knopf{min-height:36px;padding:0 var(--sp-3) 0 var(--sp-2);font-size:.86rem}
+  #komm-maquette.teamapp .km-voll[data-telefon] .km-voll-knopf{min-height:36px;padding:0 var(--sp-3) 0 var(--sp-2);font-size:var(--fs-md)}
 }
 
 /* ---- 21 · 09.11.2026 · KOMM-12 — NON-LUS (Proprietaire : « ce surlignement des messages non lus est trop moche ») :
@@ -937,12 +937,12 @@ html[data-komm-voll] .jd-knopf:is(:hover,:focus-visible){opacity:1}
   background-color:color-mix(in srgb,var(--flaeche) 86%,transparent);
   background-image:linear-gradient(120deg,color-mix(in srgb,var(--st-ok,#2e8b57) 5%,transparent) 0%,color-mix(in srgb,var(--tm-name-3,#2f6db3) 4%,transparent) 45%,color-mix(in srgb,var(--tm-name-5,#7a4fb5) 4%,transparent) 100%);
   box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tm-nacht) 6%,transparent),0 10px 24px -20px color-mix(in srgb,var(--tm-name-5,#7a4fb5) 60%,transparent)}
-#komm-maquette.teamapp .km-online-t{display:flex;align-items:center;gap:8px;font-size:.78rem;font-weight:650;letter-spacing:-.002em;color:var(--tm-nacht)}
+#komm-maquette.teamapp .km-online-t{display:flex;align-items:center;gap:8px;font-size:var(--fs-sm);font-weight:650;letter-spacing:-.002em;color:var(--tm-nacht)}
 #komm-maquette.teamapp .km-on-punkt{position:relative;flex:none;width:8px;height:8px;border-radius:50%;background:var(--st-ok,#2e8b57)}
 #komm-maquette.teamapp .km-on-punkt::after{content:"";position:absolute;inset:-4px;border-radius:50%;background:color-mix(in srgb,var(--st-ok,#2e8b57) 35%,transparent);animation:km-atmen 2.4s ease-out infinite}
 @keyframes km-atmen{0%{transform:scale(.4);opacity:.9}70%{transform:scale(1.25);opacity:0}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){#komm-maquette.teamapp .km-on-punkt::after{animation:none;opacity:.5}}
-#komm-maquette.teamapp .km-online-t b{margin-left:auto;min-width:22px;height:20px;padding:0 7px;border-radius:999px;display:inline-grid;place-items:center;font-size:.72rem;font-variant-numeric:tabular-nums;color:#fff;
+#komm-maquette.teamapp .km-online-t b{margin-left:auto;min-width:22px;height:20px;padding:0 7px;border-radius:999px;display:inline-grid;place-items:center;font-size:var(--fs-sm);font-variant-numeric:tabular-nums;color:#fff;
   background:linear-gradient(150deg,color-mix(in srgb,var(--st-ok,#2e8b57) 80%,#fff),var(--st-ok,#2e8b57));box-shadow:0 4px 10px -6px color-mix(in srgb,var(--st-ok,#2e8b57) 80%,transparent)}
 #komm-maquette.teamapp .km-online-t span{color:color-mix(in srgb,var(--tm-nacht) 55%,transparent);font-weight:500}
 #komm-maquette.teamapp .km-online-av{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 2px;margin:0 -4px;
@@ -951,10 +951,10 @@ html[data-komm-voll] .jd-knopf:is(:hover,:focus-visible){opacity:1}
 #komm-maquette.teamapp .km-on-p{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;width:58px;min-height:var(--tap,44px);padding:4px 0 2px;border:0;background:none;border-radius:14px;cursor:pointer;color:var(--tm-nacht);transition:background .18s ease,transform .18s ease}
 #komm-maquette.teamapp .km-on-p:hover{background:color-mix(in srgb,var(--ab,var(--st-ok,#2e8b57)) 7%,transparent);transform:translateY(-1px)}
 #komm-maquette.teamapp .km-on-p:focus-visible{outline:2px solid var(--st-ok,#2e8b57);outline-offset:1px}
-#komm-maquette.teamapp .km-on-p .av{position:relative;width:42px;height:42px;font-size:.8rem;font-weight:700;color:#fff;
+#komm-maquette.teamapp .km-on-p .av{position:relative;width:42px;height:42px;font-size:var(--fs-md);font-weight:700;color:#fff;
   background:linear-gradient(145deg,color-mix(in srgb,var(--ab,var(--akzent)) 90%,var(--tm-nacht)),color-mix(in srgb,var(--ab,var(--akzent)) 76%,var(--tm-nacht)));/* Q10 (13.12) : l initiale blanche (texte, 12,8 px gras) lisait 4,0:1 sur le disque eclairci vers le blanc ; un leger voile de nuit au lieu du blanc : >= 5,4:1 mesure (de jour --ab = --km-av-* de kommRubriken.css, oklch L <= 0,578 ; de nuit une autre regle pose le fond) */
   box-shadow:0 0 0 2px var(--flaeche),0 0 0 4px color-mix(in srgb,var(--ab,var(--akzent)) 45%,transparent),0 8px 16px -10px color-mix(in srgb,var(--ab,var(--akzent)) 80%,transparent)}
-#komm-maquette.teamapp .km-on-n{max-width:58px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.72rem;font-weight:550;color:color-mix(in srgb,var(--tm-nacht) 78%,transparent)}
+#komm-maquette.teamapp .km-on-n{max-width:58px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--fs-sm);font-weight:550;color:color-mix(in srgb,var(--tm-nacht) 78%,transparent)}
 #komm-maquette.teamapp :is(.km-on-p,.row[data-online]) .av::after{content:"";position:absolute;right:-2px;bottom:-2px;width:12px;height:12px;border-radius:50%;pointer-events:none;
   background:radial-gradient(circle at 35% 35%,color-mix(in srgb,var(--st-ok,#2e8b57) 55%,#fff),var(--st-ok,#2e8b57) 70%);box-shadow:0 0 0 2.5px var(--flaeche),0 0 6px color-mix(in srgb,var(--st-ok,#2e8b57) 60%,transparent)}
 #komm-maquette.teamapp .row[data-online] .av{position:relative;overflow:visible}
@@ -1034,7 +1034,7 @@ html:not([data-komm-voll]) #komm-maquette.teamapp #rail .rb{flex:none}
 #komm-maquette.teamapp .km-postfach-voll .dispo-chat .chat-ta:focus{outline:0;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--akzent) 60%,transparent)}
 #komm-maquette.teamapp .km-postfach-voll .dispo-chat .chat-send-row{display:contents}
 #komm-maquette.teamapp .km-postfach-voll .dispo-chat .chat-send-row>.grow{display:none}
-#komm-maquette.teamapp .km-postfach-voll .dispo-chat .sendbtn{flex:none;width:46px;height:46px;min-width:46px;padding:0;border:0;border-radius:50%;font-size:1.1rem;color:#fff;
+#komm-maquette.teamapp .km-postfach-voll .dispo-chat .sendbtn{flex:none;width:46px;height:46px;min-width:46px;padding:0;border:0;border-radius:50%;font-size:var(--fs-xl);color:#fff;
   background:linear-gradient(150deg,color-mix(in srgb,var(--akzent) 86%,#fff),var(--akzent));box-shadow:0 8px 18px -10px color-mix(in srgb,var(--akzent) 90%,transparent)}
 #komm-maquette.teamapp .km-postfach-voll .dispo-chat .sendbtn:disabled{opacity:.45;box-shadow:none}
 #komm-maquette.teamapp .km-postfach-voll .dispo-chat .hint{margin:var(--sp-3) var(--sp-4);border-radius:14px}
@@ -1297,7 +1297,7 @@ html[data-komm-voll] #komm-maquette.teamapp,html[data-komm-voll] #komm-maquette.
 [data-theme=dark] .km-ni{--ni-grund:#0b141a;--ni-tx:#e9edef;--ni-meta:#8696a0;--ni-titel:#00a884;--ni-linie:#222d34;--ni-fond:#0b141a;--ni-blase:#005c4b;--ni-kopf:#0b141a}
 @media (min-width:900px){.km-ni{left:auto;width:min(460px,100vw);box-shadow:-8px 0 32px rgb(0 0 0 / .18)}}
 .km-ni-kopf{display:flex;align-items:center;gap:var(--sp-4);min-height:64px;padding:0 var(--sp-3);background:var(--ni-kopf);border-bottom:1px solid var(--ni-linie)}
-.km-ni-kopf h2{margin:0;font-size:1.35rem;font-weight:500}
+.km-ni-kopf h2{margin:0;font-size:var(--fs-3xl);font-weight:500}
 .km-ni-zurueck{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer}
 .km-ni-zurueck:hover{background:color-mix(in srgb,currentColor 8%,transparent)}
 .km-ni-zurueck svg{width:24px;height:24px}
@@ -1310,15 +1310,15 @@ html[data-komm-voll] #komm-maquette.teamapp,html[data-komm-voll] #komm-maquette.
 .km-ni svg{fill:currentColor}
 .km-ni svg.blau{color:var(--ni-lu)}
 .km-ni svg.grau{color:var(--ni-meta)}
-.km-ni-abschnitt h3{display:flex;align-items:center;justify-content:space-between;margin:0;padding:var(--sp-4) var(--sp-4) var(--sp-3);border-bottom:1px solid var(--ni-linie);font-size:1.05rem;font-weight:500;color:var(--ni-titel)}
+.km-ni-abschnitt h3{display:flex;align-items:center;justify-content:space-between;margin:0;padding:var(--sp-4) var(--sp-4) var(--sp-3);border-bottom:1px solid var(--ni-linie);font-size:var(--fs-xl);font-weight:500;color:var(--ni-titel)}
 .km-ni-abschnitt h3 svg{width:24px;height:24px}
 .km-ni-abschnitt ul{list-style:none;margin:0;padding:0}
 .km-ni-person{display:flex;align-items:center;gap:var(--sp-4);padding:0 var(--sp-4)}
-.km-ni-av{flex:0 0 auto;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--ab);color:#fff;font-weight:600;font-size:.95rem}
+.km-ni-av{flex:0 0 auto;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--ab);color:#fff;font-weight:600;font-size:var(--fs-lg)}
 .km-ni-wer{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px;padding:var(--sp-3) 0;border-bottom:1px solid var(--ni-linie)}
 .km-ni-person:last-child .km-ni-wer{border-bottom:0}
-.km-ni-wer b{font-weight:500;font-size:1.02rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.km-ni-wer small{color:var(--ni-meta);font-size:.9rem}
+.km-ni-wer b{font-weight:500;font-size:var(--fs-xl);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.km-ni-wer small{color:var(--ni-meta);font-size:var(--fs-lg)}
 .km-ni-rest,.km-ni-leer{margin:0;padding:var(--sp-3) var(--sp-4);color:var(--ni-meta)}
 
 /* §38 · KOMM-12 ⑥ — LES DIMENSIONS D'UNE MESSAGERIE (capture de référence de Proprietaire, 1832 px à 125 % : « voici comment doit être

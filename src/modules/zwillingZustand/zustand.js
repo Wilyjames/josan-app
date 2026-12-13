@@ -10,7 +10,7 @@
 //  AUS (clé absente ou ≠ "an") : zustandAn() faux → rien n'est lu, rien n'est publié, la file d'hier à l'octet.
 // ============================================================
 import { schalterAn } from "../../data/backendFlag.js";
-import { REGEL_ANKER } from "../zwillingRegler/anker.js";
+import { REGEL_ANKER } from "../zwillingRegler/anker.js"; import { conceptResteAn } from "../zwillingRegler/conceptReste/schalter.js"; import { objektFuerFakt } from "../zwillingRegler/conceptReste/objekte.js";   // Z1 C-reste (13.12) R7 — AUS : rien
 
 export const ZUSTAND_SCHALTER = "zwilling:ein_zustand_1213";
 export function zustandAn() { try { return schalterAn(ZUSTAND_SCHALTER) === true; } catch { return false; } }
@@ -92,7 +92,7 @@ export function messungAus(alle, welt, regeln, quelleLesen, inhaberVon) {
     const a = REGEL_ANKER[e.regel];
     fakten.push({
       id, herkunft: e.regel, regel: e.regel, katalog_id: a ? a.id : null,
-      objekt_art: e.sid ? "schicht" : e.baustelle ? "baustelle" : null, objekt_ref: e.sid || null,
+      ...(conceptResteAn() ? objektFuerFakt(e) : { objekt_art: e.sid ? "schicht" : e.baustelle ? "baustelle" : null, objekt_ref: e.sid || null }),
       titel: String(e.text || e.regel).slice(0, 300), daten,
       frist: e.frist && ISO.test(String(e.frist)) ? String(e.frist).slice(0, 10) : null,
       schwere: e.schwere, inhaber: inhaberVon(e.regel),

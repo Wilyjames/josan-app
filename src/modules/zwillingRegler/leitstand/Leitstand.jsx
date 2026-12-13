@@ -23,6 +23,7 @@ import { ketteVoll, verlusteJeGlied, anteileAusHistorie, sollJeGliederVoll, prof
 import { ausnahmen, zustandKacheln, ZEITRAEUME, zeitraumFenster } from "./ausnahmen.js";
 import { leitstandPorten, refusText, useLeitstandDaten } from "./laden.js";
 import { leitstandAn } from "./schalter.js";
+import { premiumUeberallAn } from "../premium/schalter.js"; import LeitstandPremium from "../premium/LeitstandPremium.jsx";   // Z1 D1 (13.12)
 
 export const LS_TITEL = "Leitstand";
 const nf = (x, d = 1) => new Intl.NumberFormat("de-DE", { maximumFractionDigits: d }).format(x);
@@ -49,7 +50,7 @@ const CSS = `
 .zlv-kachel{display:flex;flex-direction:column;gap:2px;min-width:0;padding:var(--tbd-s3) var(--tbd-s4);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-l);background:var(--tbd-bg)}
 .zlv-kachel>span{font-size:var(--tbd-t-xs);font-weight:650;color:var(--tbd-muted);overflow-wrap:anywhere}
 .zlv-kachel>b{font-size:var(--tbd-t-xl);font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums;color:var(--tbd-ink);overflow-wrap:anywhere}
-.zlv-kachel>small{font-size:11px;line-height:1.35;color:var(--tbd-muted);overflow-wrap:anywhere}
+.zlv-kachel>small{font-size:var(--fs-xs);line-height:1.35;color:var(--tbd-muted);overflow-wrap:anywhere}
 .zlv-kachel[data-ton=gefahr]{border-color:color-mix(in oklab,var(--tbd-gefahr) 40%,var(--tbd-line-weich))}.zlv-kachel[data-ton=gefahr]>b{color:var(--tbd-gefahr)}
 .zlv-kachel[data-ton=warn]>b{color:var(--tbd-warn)}.zlv-kachel[data-ton=ok]>b{color:var(--tbd-ok)}
 .zlv-kette{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--tbd-s2);margin:0;padding:0;list-style:none;min-width:0}
@@ -62,12 +63,12 @@ const CSS = `
 .zlv-glied[data-engpass]{border-color:color-mix(in oklab,var(--tbd-gefahr) 55%,var(--tbd-line));background:var(--tbd-gefahr-fl)}
 .zlv-gk{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0;font-size:var(--tbd-t-xs);font-weight:650;color:var(--tbd-muted)}
 .zlv-gk span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.zlv-nr{display:inline-flex;align-items:center;justify-content:center;flex:none;width:20px;height:20px;border-radius:999px;border:1px solid var(--tbd-line-weich);background:var(--tbd-card);font-size:11px}
+.zlv-nr{display:inline-flex;align-items:center;justify-content:center;flex:none;width:20px;height:20px;border-radius:999px;border:1px solid var(--tbd-line-weich);background:var(--tbd-card);font-size:var(--fs-xs)}
 .zlv-ist{font-size:var(--tbd-t-lg);font-weight:700;font-variant-numeric:tabular-nums;color:var(--tbd-ink)}
 .zlv-ist[data-leer]{font-size:var(--tbd-t-sm);font-weight:600;color:var(--tbd-muted)}
 .zlv-verl{font-size:var(--tbd-t-xs);font-weight:650;color:var(--tbd-gefahr);font-variant-numeric:tabular-nums}.zlv-verl[data-null]{color:var(--tbd-ok)}
 .zlv-meta{display:flex;flex-wrap:wrap;gap:4px 6px;min-width:0}
-.zlv-marke{display:inline-flex;align-items:center;min-height:24px;max-width:100%;padding:0 9px;border-radius:999px;border:1px solid var(--tbd-line-weich);background:var(--tbd-card);font-size:12px;font-weight:600;color:var(--tbd-body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.zlv-marke{display:inline-flex;align-items:center;min-height:24px;max-width:100%;padding:0 9px;border-radius:999px;border:1px solid var(--tbd-line-weich);background:var(--tbd-card);font-size:var(--fs-sm);font-weight:600;color:var(--tbd-body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .zlv-marke[data-ton=engpass]{background:var(--tbd-gefahr);border-color:transparent;color:#fff}
 .zlv-marke[data-ton=info]{background:var(--tbd-info-fl);border-color:transparent;color:var(--tbd-info)}
 .zlv-marke[data-ton=warn]{background:var(--tbd-warn-fl);border-color:transparent;color:var(--tbd-warn)}
@@ -107,7 +108,7 @@ const CSS = `
 @container zlv (min-width:620px){.zlv-bed{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .zlv-bed li{display:flex;align-items:center;justify-content:space-between;gap:var(--tbd-s2);padding:var(--tbd-s2) var(--tbd-s3);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r);background:var(--tbd-bg);font-size:var(--tbd-t-sm);color:var(--tbd-ink);min-width:0}
 .zlv-bed li>span{display:flex;flex-direction:column;min-width:0}
-.zlv-bed small{font-size:11px;color:var(--tbd-muted)}
+.zlv-bed small{font-size:var(--fs-xs);color:var(--tbd-muted)}
 .zlv-bed b{white-space:nowrap;font-variant-numeric:tabular-nums}
 .zlv-bed li[data-rot] b{color:var(--tbd-gefahr)}.zlv-bed li[data-leer] b{color:var(--tbd-muted);font-weight:600}
 .zlv-balken{position:relative;height:6px;border-radius:999px;background:var(--tbd-line-weich);overflow:hidden;margin-top:4px}
@@ -137,6 +138,7 @@ export function LeitstandAnsicht({ daten, faelle = [], heute, jetzt = new Date()
     const gewichte = profilSollAusGesamt(v.kette, soll, bed);
     return { ...v, bed, soll, aus, gewichte, kacheln: zustandKacheln({ kette: v.kette, bed, aus }) };
   }, [daten, faelle, fenster.montag, fenster.bis, fenster.vorschau]);
+  if (premiumUeberallAn()) return <LeitstandPremium s={{ daten, r, faelle, jetzt, darf, P, neu, onGehZu, zeitraum, setZeitraum, offen, setOffen, entwurf, setEntwurf, laeuft, setLaeuft, meldung, setMeldung }} />;   // Z1 D1 : zwilling:premium_ueberall_1213 — AUS : la suite, d'hier
 
   const huelle = (kind) => (
     <section className="tb-modul zlv" data-design="ja" data-anker="zwilling.leitstand" aria-label={tt(LS_TITEL)}>
@@ -275,7 +277,7 @@ export function LeitstandAnsicht({ daten, faelle = [], heute, jetzt = new Date()
                     <b>{tt(a.text)}{a.faelle > 1 ? ` (${a.faelle})` : ""}</b>
                     {a.stunden != null ? <span>{a.stundenArt === "geschaetzt" ? "≈ " : ""}{fmt(a.stunden)}</span> : <span data-art="faelle">{a.faelle} {tt(a.faelle === 1 ? "Fall" : "Fälle")}</span>}
                   </div>
-                  <span className="zlv-meta">{a.profile.map((p) => <span key={p} className="zlv-marke">{tt(profilName(p))}</span>)}</span>
+                  <span className="zlv-meta">{a.profile.map((p) => <span key={p} className="zlv-marke">{tt(profilName(p))}</span>)}<AusnahmeAlter faelle={faelle} regel={a.regel} heute={heute} /></span>
                   <div className="zlv-reihe">
                     {a.optionen.map((o, i) => (
                       <button key={`${o.text}:${i}`} type="button" className="zlv-knopf" {...(i === 0 ? { "data-haupt": "" } : {})} data-geste="leitstand-option"
@@ -323,5 +325,8 @@ export default function Leitstand({ faelle = [], heute = "", darf = false, drole
   const an = leitstandAn();
   const { daten, neu } = useLeitstandDaten(heute, { lesen, profil: drole });
   if (!an) return null;
-  return <LeitstandAnsicht daten={daten} faelle={faelle} heute={heute} darf={darf && !!(daten && daten.soll && daten.soll.darf_regeln)} neu={neu} onGehZu={onGehZu} />;
+  const Ansicht = leitstandPremiumAn() ? LeitstandPremiumAnsicht : LeitstandAnsicht;   // Z1 (13.12) : zwilling:leitstand_premium_1213 — AUS : la vue d'hier
+  return <Ansicht daten={daten} faelle={faelle} heute={heute} darf={darf && !!(daten && daten.soll && daten.soll.darf_regeln)} neu={neu} onGehZu={onGehZu} />;
 }
+import { AusnahmeAlter } from "../q6/Frische.jsx";   // Z1 · Q6 (13.12) : l'âge de chaque exception (zwilling:q6_konzept_1213 ; AUS : rien)
+import { leitstandPremiumAn } from "../leitstandPremium/schalter.js"; import { LeitstandPremiumAnsicht } from "../leitstandPremium/LeitstandPremium.jsx";   // Z1 · Leitstand ultra premium (13.12)

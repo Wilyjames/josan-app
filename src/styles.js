@@ -13026,7 +13026,7 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
  .kp-a>*{grid-column:1}
  .kp-a>.kp-akt{grid-column:2;grid-row:1/span 3;margin:0;padding:0;align-self:center}
  .kp-akt>.btn-prim{min-height:36px}
-}
+} @media(min-width:1920px){ /* N2 2560 : plus de carte etiree, colonnes */ .kp-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,720px),1fr));align-items:start} }
 
 /* ============================================================
    02.10.2026 - LA COLONNE DES ACTIONS MANGEAIT LE TEXTE DE LA CARTE.
