@@ -142,3 +142,31 @@ Captures avant/après : `captures-q10-sombre-1213/neu-1213/`.
 
 **Reste** : `client-fehler` à 2560 (carte de 1100 px centrée, scène en chargement) — choix de la fiche, pas un défaut.
 
+
+## 8. Phase 4 — bancs « AUS » à empreinte, écrans de N3, t2, HF4, J2, F5b, HF3, t7, MESURE
+
+**Bancs AUS à empreinte** (demande Z1 14:07) : les 702 fichiers de bancs qui gèlent un rendu (md5, `createHash`,
+« empreinte ») rejoués sur ma tête. **Un seul est changé par Q10** : `nachtrag-modell-1203-aus-md5` (mon
+`c7a85cb55b`, `aria-label « Schließen »` sur le ✕ de `TrackerAntrag.jsx:80`) — regelé par sa procédure
+(`M11_MD5_AUSGABE`) en `bade41e589`, note dans le banc avec le diff exact ; preuve : le même rendu sans l'attribut redonne
+les 36 empreintes de BASE à l'octet. Tous les autres rouges sont identiques sans mes phases 2-3 (`c6c82792fd`) ou sur la
+fusion seule, ou verts relancés seuls : les 19 `tagesbericht/*-aus` (verts sur ma tête de phase 1 `efe84d42b0`, rouges
+dès la fusion), les `zwilling/*-pglite`, `n5-serveur`, `hotfix-profil-1213-pglite` (arrivent avec MESURE), etc. — non regelés,
+ils ne sont pas à moi.
+
+**Écrans** : 81 scènes × clair/sombre × 2560/1920/1440/390 (N3 `34ffa6d5e7` + `024e00cf71`, t2 `a94fbba731`, HF4
+`480a85dfb8`, J2 `52a8d31794`, F5b `e533ffd3be` — 53 vues du « Modul-Verhalten », HF3 `d472088fef`, t7 `12b5c2567c`,
+MESURE `7d1e98ea7c`), axe + captures relues.
+
+| Écran | Défaut | Correction | Mesure | Commit |
+|---|---|---|---|---|
+| Team › Anforderungen (clair) — préexistant, vu sur la scène J2 | puces de filtre et gris de la liste en `--wa-meta` #667781 sur #f6f4ee | `--w1-leise` (l'encre déjà posée pour la liste des chats) ; puce active, rouge, Frist urgente exclues | 4,22 → **5,09:1** | `f270dc383a` |
+| Leitstand sans premium, marque « Engpass » (sombre) — vu sur la scène t7 | blanc sur le rouge clair | `--tbd-card`, comme la marque premium (`67c7505017`) | 2,25 → **6,7:1** | `516ea727db` |
+
+HF4 : « Engpass » déjà corrigé chez moi (`67c7505017`). N3, t2, F5b, HF3, MESURE : rien.
+
+**Ouverts, non corrigés** : `TeamKopf.jsx` l.34-35 `role="tab"` + `aria-pressed` (axe `aria-allowed-attr`) — les feuilles MA
+figées stylent `[aria-pressed]` ; `StundenKette.jsx:49`, même « Engpass » blanc — sa feuille en ligne est figée par
+`concept-reste-1213-aus` et `hotfix-kette-1213` ; la scène J2 `checkliste-vor-schicht` déborde de 14 px des deux côtés à
+toute largeur (le volet Team monté sans sa colonne : artefact de scène probable) ; WochePruefen, DatumFeld, Pausenregel
+(modification refusée par le contrôle de permissions de ma session, notés ouverts par Z1).

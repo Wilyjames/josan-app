@@ -30,9 +30,9 @@ export default function TeamKopf({ titel = "Für dich", zahlen = {}, seg2 = "ope
         </button>
       ))}
     </div>
-    <div className="mx-tseg mx-team-seg2" role="tablist">
-      <button type="button" role="tab" data-a="w-seg2" data-v="open" aria-selected={seg2 === "open"} aria-pressed={seg2 === "open" ? "true" : "false"} onClick={() => onSeg("open")}>{offen == null ? "Offen" : `Offen · ${offen}`}</button>
-      <button type="button" role="tab" data-a="w-seg2" data-v="sent" aria-selected={seg2 === "sent"} aria-pressed={seg2 === "sent" ? "true" : "false"} onClick={() => onSeg("sent")}>{gesendet == null ? "Gesendet" : `Gesendet · ${gesendet}`}</button>
+    <div className="mx-tseg mx-team-seg2" role="group">
+      <button type="button" data-a="w-seg2" data-v="open" aria-pressed={seg2 === "open" ? "true" : "false"} onClick={() => onSeg("open")}>{offen == null ? "Offen" : `Offen · ${offen}`}</button>
+      <button type="button" data-a="w-seg2" data-v="sent" aria-pressed={seg2 === "sent" ? "true" : "false"} onClick={() => onSeg("sent")}>{gesendet == null ? "Gesendet" : `Gesendet · ${gesendet}`}</button>
     </div>
     </div>
   </>);
