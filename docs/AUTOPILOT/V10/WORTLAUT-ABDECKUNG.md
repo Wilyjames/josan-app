@@ -2,7 +2,7 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-12-13 11:06.
+Compile le 2026-12-13 14:50.
 
 ## Le compte
 
@@ -640,7 +640,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 486 | LE FILM VIDÉO DU MITARBEITER NE FAIT PAS PARTIE DE LA CHAÎNE 7 NI | Revier seul | FENSTER-Koordination (der Film des Mitarbeiters ist weder in Kette 7 noch 7 bis, er kommt direkt vor der Seitenabdeckung) | 0 | — |
 | 487 | DÈS QUE LA CHAÎNE EST VERTE, ELLE PART EN PRODUCTION. Reçu le | Revier seul | FENSTER-Koordination (sobald die Kette gruen ist, geht sie in Produktion) | 0 | — |
 | 488 | LA CHAÎNE 7 BIS SE DÉPLOIE VITE. Reçu le 08.10.2026, application | Revier seul | FENSTER-Koordination (Kette 7 bis wird schnell deployt) | 0 | — |
-| 489 | LE COCKPIT : L'EFFET D'ÉCRAN INCURVÉ, PLUS PRÉSENT ET PLUS PREMIUM, SUR LA VERSION ACTUELLE, MONTRÉ AVANT DE PA | code | — | 4 | — |
+| 489 | LE COCKPIT : L'EFFET D'ÉCRAN INCURVÉ, PLUS PRÉSENT ET PLUS PREMIUM, SUR LA VERSION ACTUELLE, MONTRÉ AVANT DE PA | code | — | 6 | — |
 | 490 | LE PLANUNGSASSISTENT S'OUVRE REPLIÉ : TOUS LES JOURS FERMÉS PAR DÉFAUT, LA FLÈCHE LES OUVRE, ET « ERSATZ VORSCH | code | — | 1 | — |
 | 491 | LE FILM DU MITARBEITER NE VA PAS DANS L'APP : IL EST RETIRÉ DES | code | FENSTER-Film (der Film des Mitarbeiters geht nicht in die App, er wird zum Herunterladen uebergeben) | 3 | — |
 | 492 | LE FILM DU MITARBEITER EST À REFAIRE : LES CAPTURES D'ÉCRAN SONT | Revier seul | FENSTER-Film (der Film des Mitarbeiters wird neu gemacht, Aufnahmen premium, ein Video pro Thema) | 0 | — |
