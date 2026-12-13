@@ -113,18 +113,23 @@ describe("Q10 ① — Team (bureau) : les initiales des disques de la liste des 
 });
 
 describe("Q10 ① — MA › Team (clair) : la pastille « ⤢ Vollbild » (en-tête du fil et colonne de gauche)", () => {
-  const MA = lies("src/styles/ma-app.js");
-  // Mesuré au navigateur (13.12) : en-tête du fil #FBF9F5, --akzent de la MA #B0893C, pastille = or à 16 % (repos)
-  // et 30 % (pressée) par-dessus. --tx-gold vaut #6F5926 dans la feuille (:root, les deux thèmes).
+  // La coque src/styles/ma-app.js est GÉNÉRÉE (mq2-generator-regen) : la correction vit dans la feuille de contraste
+  // de Team, écrite à la main, jetons MA seuls (team-ma-jetons).
+  const T = lies("src/modules/maTeamB1/team-kontrast-1111.css");
+  const ma = JSON.parse(lies("src/modules/maTeamB1/werkzeug/ma-jetons-werte.json"));
+  // Mesuré au navigateur (13.12) : en-tête du fil #FBF9F5, --akzent de la MA #B0893C ; pastille = or à 16 % (repos)
+  // et 30 % (pressée) par-dessus.
   const kopf = "#FBF9F5", gold = "#B0893C";
   const flaeche = (anteil) => mischen(gold, kopf, anteil);
+  const rgb = (n) => ma[n].hell.slice(0, 3);
+  const neu = rgb("--mx-gold-tief").map((v, i) => v * 0.7 + rgb("--tinte")[i] * 0.3);
   it("la règle est posée, en clair seulement, sur les deux pastilles (la pressée de la colonne exceptée : nuit)", () => {
-    expect(MA).toContain('html:not([data-theme="dark"]) .maapp :is(.mx-team-leiste>.mx-team-voll:not([aria-pressed="true"]),.mx-ch-h>.mx-team-voll){color:var(--tx-gold)}');
-    expect(css).toMatch(/--tx-gold:#6F5926/);
+    expect(T).toContain('html:not([data-theme="dark"]) .maapp :is(.mx-team-leiste>.mx-team-voll:not([aria-pressed="true"]),.mx-ch-h>.mx-team-voll){color:color-mix(in srgb,var(--mx-gold-tief) 70%,var(--tinte))}');
+    expect(lies("src/styles/ma-app.js")).not.toContain("Q10");
   });
-  it("--tx-gold tient 4,5:1 au repos et pressée ; TÉMOIN : --mx-gold-tief d'avant (#8A6F31) échoue pressée", () => {
-    for (const a of [0.16, 0.3]) expect(kontrast("#6F5926", flaeche(a)), `or à ${a * 100} %`).toBeGreaterThanOrEqual(AA);
-    expect(kontrast("#8A6F31", flaeche(0.3))).toBeLessThan(AA);
+  it("l'or foncé tient 4,5:1 au repos et pressée ; TÉMOIN : --mx-gold-tief seul (d'avant) échoue pressée", () => {
+    for (const a of [0.16, 0.3]) expect(kontrast(neu, flaeche(a)), `or à ${a * 100} %`).toBeGreaterThanOrEqual(AA);
+    expect(kontrast(rgb("--mx-gold-tief"), flaeche(0.3))).toBeLessThan(AA);
   });
 });
 
