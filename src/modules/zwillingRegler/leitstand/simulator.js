@@ -286,3 +286,25 @@ export function simulierenGemischt(schritte = [], ctx = {}) {
   }
   return mitModus({ art, zeilen, betroffen: [...betroffen].filter(Boolean).sort(), teile: liste.map((x) => x.art), fehlt }, ctx);
 }
+
+// ============================================================
+//  Z1 · Q6 ligne 166 (13.12.2026) — LES « AKTIONEN » : les cases exactes du plan que la simulation change (indices
+//  bloc / jour / ligne, AUCUN nom). Les mêmes vont au serveur (zwilling_szenario_speichern), reviennent à l'Übernehmen
+//  et sont appliquées par l'app (q6/planUebernehmen.js) : simuler et exécuter passent par le même mécanisme.
+// ============================================================
+export const PLAN_ARTEN = Object.freeze(["ausfall_personal", "plan_baustelle"]);
+export function planAktionen(art, eingaben = {}, week = null) {
+  if (!q6An() || !PLAN_ARTEN.includes(art) || !week) return [];
+  const { weg } = planWeg(art, eingaben, ketteVoll([week], { vorschau: true }));
+  const out = [];
+  for (const [bi, b] of (week.blocks || []).entries()) {
+    for (const [pi, p] of (b.pers || []).entries()) {
+      for (const d of Object.keys((p && p.perDay) || {})) {
+        const pd = p.perDay[d];
+        const mitPerson = !!pd && ["gemeldet", "abgerechnet", "maId", "abMaId"].some((k) => txt(pd[k]) !== "");   // une case vide ne change rien
+        if (mitPerson && weg({ block: bi, person: pi, tag: Number(d), pd, titel: (b.titles || [])[d] })) out.push({ b: bi, t: Number(d), p: pi });
+      }
+    }
+  }
+  return out;
+}

@@ -24,7 +24,7 @@ import { vergleichUrteil } from "./modellVoll.js";
 import { q2An } from "../q2/schalter.js";   // Q2 (13.12) : « Neue Baustelle » sous zwilling:q2_konzept_1213 (AUS : les trois sortes d'hier)
 import { NEUE_BAUSTELLE, neueBaustelleSimulieren } from "../q2/neueBaustelle.js";
 import { q6An } from "../q6/schalter.js";   // Q6 l.136/143 : « Einstellung testen » dans le même simulateur (AUS : rien)
-import { SIM_ARTEN_Q6, einstellungZeilen, simulierenGemischt } from "../leitstand/simulator.js";
+import { SIM_ARTEN_Q6, einstellungZeilen, simulierenGemischt, PLAN_ARTEN, planAktionen } from "../leitstand/simulator.js";
 import { FRISTEN_KATALOG } from "../leitstand/fristenWirken.js";
 
 const ARTEN_HIER = ["ausfall_personal", "plan_baustelle", "vertretung"];
@@ -159,7 +159,7 @@ function Wert({ z, k }) {
   );
 }
 
-export default function VergleichPremium({ daten, P, lesen = null }) {
+export default function VergleichPremium({ daten, P, lesen = null, neu = null }) {
   const heute = berlinTag(new Date());
   const { daten: ls } = useLeitstandDaten(heute, { lesen, profil: "regler" });
   const [a, setA] = useState({ art: "ausfall_personal", anzahl: 3 });
@@ -168,6 +168,8 @@ export default function VergleichPremium({ daten, P, lesen = null }) {
   const [laeuft, setLaeuft] = useState(false);
   const [fehlt, setFehlt] = useState([]);
   const [hinweise, setHinweise] = useState([]);
+  const [roh, setRoh] = useState({});   // Q6 l.166 : le résultat de chaque côté, pour l'enregistrer tel quel
+  const [gespeichertText, setGespeichertText] = useState(null);
   const gespeichert = (daten && Array.isArray(daten.szenarien) ? daten.szenarien : []).filter((s) => s.ergebnis && (s.art === "vertretung" || s.art === "frist"));
   const naechste = useMemo(() => {
     const f = zeitraumFenster("naechste", heute);
@@ -208,8 +210,24 @@ export default function VergleichPremium({ daten, P, lesen = null }) {
     if (w.art === "einstellung") return einstellungZeilen(await (P && P.hebelRejeu ? P : leitstandPorten()).hebelRejeu(w.element, w.wert, 28));
     return simulieren(w.art, w, { week: naechste });
   };
-  const beide = async () => { setLaeuft(true); try { const ra = await rechnen(a), rb = await rechnen(b); setErg(vergleichen(ra, rb)); setFehlt([["A", ra], ["B", rb]].filter(([, x]) => x && x.fehler && FEHLER_GRUND[x.fehler]).map(([n, x]) => `${n}: ${tt(FEHLER_GRUND[x.fehler])}`));
+  const beide = async () => { setLaeuft(true); try { const ra = await rechnen(a), rb = await rechnen(b); setErg(vergleichen(ra, rb)); setRoh({ A: ra, B: rb }); setGespeichertText(null); setFehlt([["A", ra], ["B", rb]].filter(([, x]) => x && x.fehler && FEHLER_GRUND[x.fehler]).map(([n, x]) => `${n}: ${tt(FEHLER_GRUND[x.fehler])}`));
       setHinweise([["A", ra], ["B", rb]].flatMap(([n, x]) => (x && Array.isArray(x.fehlt) ? x.fehlt.map(teilHinweis).filter(Boolean).map((t) => `${n}: ${tt(t)}`) : []))); } finally { setLaeuft(false); } };
+  // Q6 l.166 : un Personal- ou Baustelle-Ausfall durchgespielt → « Entwurf » avec ses Aktionen (les cases exactes, sans nom)
+  const darfPlan = q6An() && daten && daten.darf_regeln === true && P && typeof P.speichern === "function";
+  const planSpeichern = async (name, w) => {
+    const r = roh[name];
+    const aktionen = planAktionen(w.art, w, naechste);
+    if (!r || r.fehler || !aktionen.length || !naechste) { setGespeichertText(`${name}: ${tt("In der nächsten Woche gibt es dafür keine Schicht mit Person.")}`); return; }
+    setLaeuft(true);
+    try {
+      const titel = w.art === "plan_baustelle" ? `${tt("Baustelle fällt aus")}: ${w.baustelle}` : `${tt("Personal fällt aus")}: ${w.funktion} × ${w.anzahl}`;
+      const eingaben = { woche: naechste.tag, aktionen, zeilen: (r.zeilen || []).slice(0, 12).map((z) => ({ key: z.key, heute: z.heute, simuliert: z.simuliert })),
+        ...(w.art === "plan_baustelle" ? { baustelle: w.baustelle } : { funktion: w.funktion, anzahl: w.anzahl }) };
+      const s = await P.speichern({ titel, art: w.art, modus: "entwurf", eingaben });
+      setGespeichertText(s.fehler ? `${name}: ${tt("Nicht gespeichert — bitte erneut versuchen.")}` : `${name}: ${tt("Als Entwurf gespeichert — im Reiter Szenarien „Im Plan übernehmen“.")}`);
+      if (!s.fehler && neu) await neu();
+    } finally { setLaeuft(false); }
+  };
   const planNoetig = (w) => w.art !== "vertretung" && w.art !== "gespeichert" && w.art !== "einstellung" && !(w.art === "gemischt" && gemischtSchritte(w).every((x) => x.art === "einstellung"));
   const grund = !naechste && (planNoetig(a) || planNoetig(b)) ? "Der Plan der nächsten Woche ist nicht gelesen." : !bereit(a) || !bereit(b) ? "Zuerst beide Szenarien vollständig wählen." : null;
   if (!ls) return <ReglerHuelle anker="zwilling.regler.premium.vergleich"><Skelett zeilen={4} /></ReglerHuelle>;
@@ -240,6 +258,14 @@ export default function VergleichPremium({ daten, P, lesen = null }) {
         <section className="zpl-karte" aria-label={tt("Ergebnis nebeneinander")} data-anker="zwilling.regler.vergleich.ergebnis">
           <Teil auge="Ergebnis" titel={tt("Jede Messgröße: heute, mit A, mit B")}
             rechts={nur ? <ZpStatus stand="info">{tt(nur === "A" ? "nur A" : "nur B")}</ZpStatus> : fehlt.length > 1 ? null : u.a !== u.b ? <ZpStatus stand="ok">{tt(u.a > u.b ? "A hält mehr" : "B hält mehr")}</ZpStatus> : <ZpStatus stand="info">{tt("gleichauf")}</ZpStatus>} />
+          {darfPlan && [["A", a], ["B", b]].some(([, w]) => PLAN_ARTEN.includes(w.art)) ? (
+            <div className="zrv-aktionen" data-anker="zwilling.regler.vergleich.plan">
+              {[["A", a], ["B", b]].filter(([, w]) => PLAN_ARTEN.includes(w.art)).map(([n, w]) => (
+                <button key={n} type="button" className="zpl-knopf" data-geste="vergleich-plan-speichern" disabled={laeuft} onClick={() => planSpeichern(n, w)}>{tt(`${n} als Entwurf speichern`)}</button>
+              ))}
+              {gespeichertText ? <p className="zpl-leise" role="status">{gespeichertText}</p> : null}
+            </div>
+          ) : null}
           {fehlt.length || hinweise.length ? <p className="zpl-leise" role="note" data-anker="zwilling.regler.vergleich.grund">{[...fehlt, ...hinweise].join(" · ")}</p> : null}
           {erg.length ? (
             <div className="zrv-vtab" role="table" aria-label={tt("Ergebnis nebeneinander")}>
