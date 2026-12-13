@@ -1,4 +1,93 @@
-// JOSAN VOLL (Z1, 13.12.2026) — groupe « zwilling » : ce que l'hôte lit pour Josan, en lecture seule.
-// Chaque entrée : nom → async (ctx) => données. ctx = { drole, ansichten, kontoId, person }.
-// Le résultat entre dans welt.wissen[nom] ; une erreur → null (« nicht gelesen »), jamais une exception.
-export const QUELLEN = {};
+// ============================================================
+//  JOSAN VOLL (Z1, 13.12.2026) — groupe « zwilling » : ce que l'hôte lit pour Josan, en lecture seule.
+//  Chaque entrée : nom → async (ctx) => données. ctx = { drole, kontoId, person, kontext }.
+//  Le résultat entre dans welt.wissen[nom] ; une erreur → null (« nicht gelesen »), jamais une exception.
+//
+//  Toutes les lectures passent par les portes DÉJÀ écrites des modules du Zwilling (aucun appel supabase à la main).
+//  Une clé du Zwilling éteinte, un refus du serveur, une vue absente du menu : null. Le plan (welt.data.weeks),
+//  le magasin des LN (welt.lnState) et la file (welt.file) ne sont PAS relus ici : l'hôte les a déjà.
+// ============================================================
+import { ansichtenVon } from "../../../lib/roles.js";
+
+const darf = (ctx, view) => { try { return (ansichtenVon(ctx && ctx.drole) || []).includes(view); } catch { return false; } };
+const ok = (r) => (r && typeof r === "object" && !r.fehler ? r : null);
+const sicher = (f) => async (ctx) => { try { const r = await f(ctx || {}); return r === undefined ? null : r; } catch { return null; } };
+
+export const QUELLEN = {
+  /** Étape 3 : le Soll de la Leitung (zwilling_soll_lesen). La chaîne elle-même se mesure sur welt.data. Clé AUS : null. */
+  zwillingSoll: sicher(async (ctx) => {
+    if (!darf(ctx, "gfcockpit")) return null;
+    const { stundenKetteAn } = await import("../../zwillingRegler/stundenKette.js");
+    if (!stundenKetteAn()) return null;
+    const { sollLesen } = await import("../../zwillingRegler/stundenKetteLaden.js");
+    const r = await sollLesen();
+    // Le Soll refusé n'empêche pas la mesure : la chaîne prend alors les Startwerte (le lecteur le dit).
+    return { soll: r && !r.fehler && Array.isArray(r.soll) ? r.soll : null, stand: new Date().toISOString() };
+  }),
+  /** Étape 6 : les écarts de chaque Ablauf réel à son modèle (zwilling_ablauf_kontrolle). */
+  zwillingAblaufKontrolle: sicher(async (ctx) => {
+    if (!darf(ctx, "lage")) return null;
+    const { ablaufKontrolleLesen } = await import("../../zwillingRegler/etape6/kontrolle.js");
+    const r = ok(await ablaufKontrolleLesen());
+    return r ? { ...r, stand: new Date().toISOString() } : null;
+  }),
+  /** Étape 2 : la file unique du serveur (zwilling_fakten_lesen) ; la même lecture que la coque, toutes les deux minutes. */
+  zwillingZustand: sicher(async () => {
+    const { zustandLesen } = await import("../../zwillingZustand/laden.js");
+    return ok(await zustandLesen());
+  }),
+  /** Étape 1 : l'état du catalogue (zwilling_katalog_stand) — les Vertretungen du jour comprises. */
+  zwillingKatalog: sicher(async () => {
+    const { verteilungLesen } = await import("../../zwillingRegler/laden.js");
+    return ok(await verteilungLesen());
+  }),
+  /** Étape 1 : les étapes que le catalogue m'adresse (zwilling_meine_ablaeufe, titres seulement). */
+  zwillingMeineAblaeufe: sicher(async () => {
+    const { meineAblaeufeLesen } = await import("../../zwillingRegler/laden.js");
+    return ok(await meineAblaeufeLesen());
+  }),
+  /** Étape 7 : objectifs, scénarios enregistrés, matrice (zwilling_regler_lesen). */
+  zwillingRegler: sicher(async () => {
+    const { reglerAn, reglerPorten } = await import("../../zwillingRegler/etape7/stand.js");
+    if (!reglerAn()) return null;
+    return ok(await reglerPorten().lesen());
+  }),
+  /** Étape 7 : le niveau d'autonomie de chaque ligne du catalogue (zwilling_autonomie_lesen). */
+  zwillingAutonomie: sicher(async () => {
+    const { reglerAn, reglerPorten } = await import("../../zwillingRegler/etape7/stand.js");
+    if (!reglerAn()) return null;
+    const r = ok(await reglerPorten().autonomieLesen());
+    return r && Array.isArray(r.zeilen) ? r : null;
+  }),
+  /** Le Netz pour ma personne : étapes, Aufträge, Signale, Vertretung (tagesbericht_mein_zwilling_lesen, filtré au serveur). */
+  zwillingMeinZwilling: sicher(async () => {
+    const { meinZwillingAn } = await import("../../tagesbericht/schalter.js");
+    if (!meinZwillingAn()) return null;
+    const { tagesberichtRepository, istFehler } = await import("../../tagesbericht/repository.js");
+    const r = await tagesberichtRepository.meinZwillingLesen();
+    return !r || istFehler(r) || r.fehler ? null : r;
+  }),
+  /** Erfahrung : le magasin des leçons (state:lehren), en lecture. */
+  zwillingLehren: sicher(async (ctx) => {
+    if (!darf(ctx, "lage")) return null;
+    const { lehrenRepository } = await import("../../../lib/erfahrung/repository.js");
+    const r = await lehrenRepository.liste();
+    return Array.isArray(r) ? r : null;
+  }),
+  /** Ketten : les dossiers (state:ketten), la même lecture que la Lage. */
+  zwillingKetten: sicher(async (ctx) => {
+    if (!darf(ctx, "lage")) return null;
+    const { kettenRepository } = await import("../../../lib/ketten/repository.js");
+    const r = await kettenRepository.liste();
+    return Array.isArray(r) ? r : null;
+  }),
+  /** Bilanz : les photos de la file par semaine (state:smart-bilanz), pour les profils qui lisent la Bilanz. */
+  zwillingBilanzWochen: sicher(async (ctx) => {
+    if (!darf(ctx, "koord")) return null;
+    const { rechtOderStandard } = await import("../../../lib/rechteSpeicher.js");
+    const { bilanzRepository, BILANZ_PROFILE } = await import("../../smart/bilanzRepository.js");
+    if (!rechtOderStandard("sonder.josan_bilanz", String(ctx.drole || ""), BILANZ_PROFILE)) return null;
+    const r = await bilanzRepository.wochen();
+    return Array.isArray(r) ? r : null;
+  }),
+};
