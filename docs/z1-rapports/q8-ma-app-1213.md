@@ -188,3 +188,19 @@ Mes messages à Z1 portaient deux sha faux (« 9e8f2e1c24 », « 1ca2c5c3e5 »).
 - Banc : `src/__tests__/q8-ma-app-1213/checkliste-vor-schicht.test.jsx` (règle, vrai panneau clé AN et AUS), UTC + Berlin.
 - Scène : `browser/checkliste-vor-schicht.*`. Captures 390 et 1440, clair et sombre : la phrase est rouge, rien n'est coupé, la page ne déborde pas.
 - Gardes design et CSS : verts seuls ; sous charge, seul le délai de temps lâche. `design.schrift-einheitlich` reste rouge pour ClientFehlerTafel (ancien, corrigé par HF4).
+
+## 11. Tableau C, ligne 82 (5.12) — la Vertretung s'exerce sur la semaine passée (13.12)
+
+- Avant : le mode « training » enregistrait un scénario, mais il n'y avait pas de copie rejouable de la semaine passée.
+- Ce que l'app garde vraiment de la semaine close : sa chaîne d'heures mesurée (le curseur « Vorwoche (rejouée) » du Leitstand). Elle ne garde pas les décisions une à une, et l'Übung n'en invente pas.
+- Maintenant, clé `zwilling:vorwoche_uebung_1213` allumée, sous le Leitstand, la carte « Übung mit der Vorwoche » :
+  - des questions tirées de la Kette mesurée de la Vorwoche : où elle a perdu le plus, quelle Bedingung a bloqué le plus, combien d'heures sont arrivées au bout ;
+  - après chaque réponse, le chiffre mesuré ; puis le bilan « n von m richtig » ;
+  - « Noch einmal üben » recommence. Rien n'est écrit (aucune RPC, aucun stockage) ;
+  - ce qui n'est pas mesuré n'est pas demandé ; Vorwoche pas mesurée : « Keine Übung möglich ».
+- Le calcul est le même que celui du Leitstand (`ketteVoll`, `bedingungenMessen`, `zeitraumFenster("vorwoche")`).
+- Montage : une ligne existante de `leitstand/Leitstand.jsx`, qui couvre les trois vues de HF3 sans les toucher.
+- Fiche : `docs/schalter/zwilling-vorwoche-uebung-1213.md`.
+- Banc : `src/modules/zwillingRegler/__tests__/vorwoche-uebung-1213.test.jsx`, UTC + Berlin.
+- Voisins : 101 fichiers du Leitstand verts, UTC + Berlin.
+- Scène : `zwillingRegler/__tests__/browser/vorwoche-uebung.*`. Captures 390 et 1440, clair et sombre, avant et après réponses, plus l'état vide : rien n'est coupé, la page ne déborde pas.
