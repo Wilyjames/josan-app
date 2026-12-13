@@ -126,7 +126,11 @@ pour ce qu'elle ne porte pas ; aucun geste n'est retiré.
   d'hier. « Wartet auf dich » (propositions du Netz, validations du moteur) et « Probleme » : la lecture propre — la file
   ne les porte pas.
 File non lue, profil hors du compte, lecture tombée : rien ne change. Pas de nouvel écran (les mêmes cartes, d'autres
-valeurs) : pas de capture. Fichiers : `zwillingRegler/q2/schlangeSchirme.js` (pur) et `q2/useSchlange.js` (neufs) ;
+valeurs) : pas de capture.
+**Reste nommé (PARTIEL, arbitrage Z1 voie 2)** : les Schritte servis par fonction (titulaire, Vertretung D1) que la file ne
+porte pas restent sur `tagesbericht_mein_zwilling_lesen` — cause : découpage par fonction (Schritte) contre découpage par
+profil (file `zwilling_fakten`). La part « ce que la file porte d'autre » est déjà montrée par R3 (« Auch in deiner Liste »).
+Aucun geste retiré ; pas de migration serveur. Fichiers : `zwillingRegler/q2/schlangeSchirme.js` (pur) et `q2/useSchlange.js` (neufs) ;
 `tagesbericht/components/MeinZwilling.jsx` (2 lignes modifiées, 1 ajoutée) ; `tagesbericht/components/NetzCockpit.jsx`
 (3 lignes modifiées, 0 ajoutée).
 
