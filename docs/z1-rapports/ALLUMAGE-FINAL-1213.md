@@ -50,7 +50,7 @@ Décision de Z1 (13.12, 12:36) : la pose qui vient porte la candidate ; les clé
 | 19 b | `zwilling:eine_verteilung_1213` | 3 ; la règle `zwilling_verteil_profile` (121300) | 690000 **absente** | **absente** | **non** | HF4 (181/182) |
 | 24 e | `zwilling:q1_konzept_1213` | 15 (Leitstand) ; 5 (chaîne) | — | **absente** | **non** | HF2 (Q1 : 33, 42, 47, 57) |
 | 25 | `zwilling:q2_konzept_1213` | 17 (Vergleich), 12 (Vorausblick) | — | **absente** | **non** |  |
-| 26 | `zwilling:messung_alles_1213` | 8, 15 | 630000 **absente**, 630900 **absente**, 630950 **absente**, 631000 **absente**, 631100 **absente** | **absente** | **non** |  |
+| 26 | `zwilling:messung_alles_1213` | 8, 15 | 630000 **absente**, 631400 **absente** | **absente** | **non** |  |
 | 27 | `n3:q2_reste_1213` | 4, 12, 13 | 660000 **absente**, 660700 **absente**, 660900 **absente** | **absente** | **non** | N3 (lignes 74, 81, 90, 96, 100, 105, 106, 125, 127, 131) |
 | 27 c | `zwilling:material_klassement_1213` | — | — | **absente** | **non** | N4 (ligne 135) |
 | 27 d | `zwilling:ort_im_rang_1213` | 13 (Planungsassistent) | — | **absente** | **non** | N4 (ligne 203) |
@@ -58,7 +58,7 @@ Décision de Z1 (13.12, 12:36) : la pose qui vient porte la candidate ; les clé
 | 27 f | `zwilling:vorwoche_uebung_1213` | 15 (Leitstand) | — | **absente** | **non** | J2 (ligne 82) |
 | 27 g | `josan:eine_skala_1213` | 2 (josan:voll_handeln_1213) | — | **absente** | **non** | J2 (ligne 350) |
 | 27 h | `zwilling:q3_konzept_1213` | 20 (raccord_36), 13 | — | **absente** | **non** | t3 (lignes 134, 145, 147, 153, 162, 169) |
-| 27 i | `zwilling:material_objekt_1213` | 4 (ein_zustand) | — | **absente** | **non** | N4 (ligne 189, matériel) |
+| 27 i | `zwilling:material_objekt_1213` | 4 (ein_zustand) | 730000 **absente** | **absente** | **non** | N4 (ligne 189, matériel) |
 | 27 j | `zwilling:objekt_unterkunft_1213` | 4 (ein_zustand) | — | **absente** | **non** | HF4 (ligne 189, logement) |
 | 27 k | `zwilling:q5_t7_1213` | 4 (ein_zustand) | — | **absente** | **non** | t7 (lignes Q5 : 347, puis 332-349) |
 
