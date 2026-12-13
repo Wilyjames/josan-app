@@ -76,21 +76,30 @@ Captures (dans `docs/z1-rapports/hotfix-digzw-1213/`, réduites) : `<écran>-ava
   (`weitereNamen = []`) → `onLage` compare le contenu. Trouvée par la capture, corrigée avant tout commit de l'écran.
 - `audit-schirm-rendu` : `DigZwLage.jsx` sans export par défaut → `UebersichtLage` par défaut (peint « nicht gemessen »).
 
-## 5. Ce qui reste rouge (préexistant, hors périmètre, non touché)
+## 5. Suite de Z1 (13.12, après 77a2c104a6) et ce qui reste rouge
 
-- `src/__tests__/design.schrift-einheitlich.test.js` : tailles hors échelle dans `projekte/LnStandKarte`, `SollLvMatrix`,
-  `LnVersandVorschauVoll`, `zwillingRegler/components/StundenKette` (HF1), `etape5/ZwillingModulBand`,
-  `verhalten/stil.js` (fix 5). Déjà rouge sur la base `z1/zwilling-fusion-1213` ; aucun fichier de ce hotfix n'y figure.
-- `design.klassen-existieren` (rouge sur la base : `.z36-*`) est **vert** depuis la fusion de D1.
+- Base fusionnée : `z1/zwilling-fusion-1213` @ `b38bee7dac` (conflit `premium/schalter.js` : version de la base).
+- **Abläufe** : le contenu expert du Netz (« Das Netz lernt », « Was wäre, wenn? », Entlastung, Einstellung testen,
+  Verteilung, Kette-Fusion, Signal-Kanal …) est replié sous la Lage, derrière UN bouton
+  « Das Netz lernt, Was wäre, wenn? und weitere Werkzeuge · anzeigen » (`NetzCockpit.jsx`, prop `expertenFalte` posée par
+  `AblaufVerwaltung` sous la clé seulement). AUS : aucun emplacement ajouté (le bouton prend la place de la carte « Das Netz
+  lernt » ; les 10 autres lignes reçoivent `!expertenZu &&`, toujours vrai hors clé). 2560 × 1080 : 3 656 → 2 030 px.
+- **design.schrift-einheitlich** : `projekte/*`, `StundenKette`, `ZwillingModulBand` et `verhalten/stil.js` sont déjà
+  corrigés dans la base fusionnée (rien à faire de mon côté). Restent `VerteilungRegler` et `leitstand/*`, que Z1 confie à D1 :
+  non touchés.
+- **Rouges « à l'octet » préexistants**, déjà rouges sur la base `b38bee7dac` : 20 cas dans 6 fichiers, vérifiés dans une
+  copie de travail de la base. `netz-vorschlag-eindeutig-1208`, `zwilling-rejeu-global-1204-aus`,
+  `zwilling-rejeu-reglage-1203-aus`, `zwilling-verantwortung-1204-aus`, `zwilling-verteilung-1204-aus`,
+  `lib/zwilling/zwilling-kette-fusion-1204-aus` : empreintes md5 figées sur des bases anciennes (de68a37eea, 3ae450df14,
+  4138fecc75, ecb654f141, b65216a37e). Leur cause n'est pas dans HF4 ; pas re-rendus à l'aveugle — à attribuer.
 
-## 6. Bancs (chiffres, code final après fusion D1 et 2560)
+## 6. Bancs (code final 52523a6e8e)
 
-- `hotfix-digzw-1213.test.jsx` (37) + 88 bancs qui citent les fichiers touchés (dont `app-kopplung`, `erfassungs-stand`,
-  `tb-ersatz-bericht-tag`, `audit-schirm-rendu`) + bancs design, 101 fichiers :
-  - **UTC** : 2 253 verts, 1 rouge (préexistant ci-dessus), 1 sauté (préexistant) ;
-  - **Europe/Berlin** : 2 253 verts, 1 rouge (le même), 1 sauté.
-- `hotfix-digzw-1213-browser.test.js` (Chromium, 31 cas : 10 onglets × 2560×1080/1920×1080/1440/390 × clair/sombre,
-  largeur prise, Lage en colonne et entière dans 1080 px, actions exécutées) : **UTC 31/31, Europe/Berlin 31/31**.
+- 104 fichiers (`hotfix-digzw-1213` + 92 bancs citant les fichiers touchés, dont NetzCockpit/AblaufVerwaltung, + design +
+  audit) : **UTC** 2 254 verts, 21 rouges (les 20 préexistants ci-dessus + `schrift-einheitlich` : VerteilungRegler,
+  leitstand/*, chez D1) ; **Europe/Berlin** : identique.
+- `hotfix-digzw-1213-browser.test.js` (32 cas, dont le repli expert ; 10 onglets × 2560×1080/1920×1080/1440/390 × clair/sombre) :
+  **UTC 32/32, Europe/Berlin 32/32** (passes complètes sur le code final).
 
 ## 7. Commits
 

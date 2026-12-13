@@ -7,7 +7,8 @@
 //      clair et sombre : aucun débordement, aucune erreur de page, 4 chiffres clés au plus, aucune tuile « 0 » non mesurée ;
 //      ≥ 1800 px : la largeur est prise (panneau ≥ 90 % de la fenêtre), la Lage en colonne latérale à gauche, entière
 //      dans les 1080 px de haut, et le contenu à sa droite ;
-//   ③ chaque action principale fait ce qu'elle dit (exécutée) ; le repli « ohne Befund » s'ouvre ;
+//   ③ chaque action principale fait ce qu'elle dit (exécutée) ; le repli « ohne Befund » s'ouvre ; le contenu expert des
+//      Abläufe est replié et s'ouvre d'un geste ;
 //      « Signale im Stamm bearbeiten » ouvre le Stamm sur les Signale dépliés.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -192,6 +193,17 @@ describe("HF4 digzw · ③ chaque action principale fait ce qu'elle dit", () => 
     const a = await aktiv(page);
     expect(a.tag).toBe("INPUT");
     expect(a.inLage).toBe(false);
+    await page.close();
+  }, 120000);
+  it("Abläufe : le contenu expert du Netz (Das Netz lernt, Was wäre, wenn?) est replié, et s'ouvre d'UN geste", async () => {
+    const { page } = await seite("ablauf");
+    const auf = page.locator('[data-anker="digzw.experten.auf"]');
+    await auf.waitFor({ timeout: 30000 });
+    const vorher = await page.evaluate(() => document.documentElement.scrollHeight);
+    expect(await page.locator('[data-panel="ablauf"]').textContent()).not.toContain("Das Netz lernt ");
+    await auf.click();
+    await page.waitForFunction(() => /Was wäre, wenn/.test(document.querySelector('[data-panel="ablauf"]').textContent) && !document.querySelector('[data-anker="digzw.experten.auf"]'));
+    expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeGreaterThan(vorher);
     await page.close();
   }, 120000);
   it("Abläufe : « Zu den Entscheidungen » met le focus sur « Ja, machen » de la première carte", async () => {
