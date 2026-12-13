@@ -254,8 +254,8 @@ Banc : `src/__tests__/q7-securite-1213/q7c-branches-1213-pglite.test.js` (11 tes
 | branche | migrations | droit de l'appelant | search_path | public / anon | paie / santé |
 |---|---|---|---|---|---|
 | MESURE c6c82792fd | 630000…630900 | ✔ `zwilling_messung_darf` : Träger résolu du profil, clé allumée ; sources réservées à service_role | ✔ vide | ✔ retirée | voir ① et ② |
-| HF2 62dc952f76 (et MESURE, fichiers identiques) | 670000, 670100 | ✔ | ✘ `public, pg_temp` → corrigé par 690000 | ✔ | — |
-| HF5 3242832968 | 680000 | ✔ `konten_hotfix_garde` : disposition active et droit `sonder.mitarbeiter_einladen` | ✘ `public, pg_temp` (4 fonctions) → corrigé par 690000 | ✔ | — |
+| HF2 62dc952f76 (et MESURE, fichiers identiques) | 670000, 670100 | ✔ | ✘ `public, pg_temp` → corrigé par 720000 | ✔ | — |
+| HF5 3242832968 | 680000 | ✔ `konten_hotfix_garde` : disposition active et droit `sonder.mitarbeiter_einladen` | ✘ `public, pg_temp` (4 fonctions) → corrigé par 720000 | ✔ | — |
 | N1 620100 | pas encore dans le dépôt | — | — | — | — |
 
 ① **`zwilling_messung_q_schaden` (630300, Fuhrpark) lisait le Verbandbuch** (`public.arbeitsunfaelle`, donnée de santé au sens de l'art. 9 RGPD). Le Fuhrpark voyait chaque déclaration non traitée et sa date (identifiant haché, sans nom ni détail médical).
@@ -277,9 +277,9 @@ Banc : `src/__tests__/q7-securite-1213/q7c-branches-1213-pglite.test.js` (11 tes
 ## Corrections
 
 - `20261213650200_q7c_messung_haerten.sql` : ① et ②. Conditionnelle : rien n'est fait si MESURE est absente.
-- `20261213690000_q7c_search_path_hf2_hf5.sql` : `alter function … set search_path = ''` pour `glocke_empfaenger(text)`, `eigene_meldungs_kanaele()`, `konten_hotfix_akte_von(uuid)`, `konten_hotfix_garde()`, `konto_akte_verknuepfen(uuid, text)` et `konto_zweitkonto_deaktivieren(uuid)`. Leurs corps nomment déjà chaque objet par son schéma. Conditionnelle.
-  - **Numéro 690000 et non 6501xx, exprès** : rejoué dans l'ordre, un 6501xx passerait avant 670000 et 680000, dont le `create or replace` remettrait `public, pg_temp`.
-  - Autre voie, à ton choix : corriger la ligne `set search_path` dans 670000, 670100 et 680000 avant leur fusion. 690000 deviendrait alors sans objet, mais resterait sans effet.
+- `20261213720000_q7c_search_path_hf2_hf5.sql` : `alter function … set search_path = ''` pour `glocke_empfaenger(text)`, `eigene_meldungs_kanaele()`, `konten_hotfix_akte_von(uuid)`, `konten_hotfix_garde()`, `konto_akte_verknuepfen(uuid, text)` et `konto_zweitkonto_deaktivieren(uuid)`. Leurs corps nomment déjà chaque objet par son schéma. Conditionnelle.
+  - **Numéro 720000 et non 6501xx, exprès** : rejoué dans l'ordre, un 6501xx passerait avant 670000 et 680000, dont le `create or replace` remettrait `public, pg_temp`.
+  - Autre voie, à ton choix : corriger la ligne `set search_path` dans 670000, 670100 et 680000 avant leur fusion. 720000 deviendrait alors sans objet, mais resterait sans effet.
 - Les deux inverses rendent l'état des branches et n'effacent rien.
 
 ## Bancs des branches avec mes corrections (arbres de travail, sans rien pousser chez elles)
@@ -295,10 +295,12 @@ Banc : `src/__tests__/q7-securite-1213/q7c-branches-1213-pglite.test.js` (11 tes
 
 ## Q7c (suite) — HF5 3760446152 et N1 dd31fbe137
 
-- **HF5 @3760446152** : la migration 20261213680000 est identique à celle de 3242832968. Le verdict ci-dessus vaut toujours : appelant vérifié, et search_path corrigé par 690000.
+- **HF5 @3760446152** : la migration 20261213680000 est identique à celle de 3242832968. Le verdict ci-dessus vaut toujours : appelant vérifié, et search_path corrigé par 720000.
 - **N1 @dd31fbe137**, 20261213620100 `n1_eine_hand_regler_einmal` :
   - `zwilling_regler_tx()` et `zwilling_eine_hand_netz(text)` : SECURITY DEFINER, search_path vide, exécutables par service_role seulement (retirées à public, anon et authenticated) ; aucun appelant client, donc aucune garde utilisateur à avoir. Rien sur la paie ni la santé.
   - Inverse : rend le corps de 120000, n'efface rien.
   - **Aucune correction nécessaire.**
 - Banc q7c sur un arbre = ma branche + MESURE + HF5 @3760446152 + N1 @dd31fbe137 : 11/11 en UTC et en Berlin.
-- Banc de N1 avec mes migrations (650000, 650100, 650200, 690000) : `n1-eine-hand-einmal-pglite` vert. Son `vertretung-pglite` est rouge seulement parce que la liste de N1 ne nomme pas mes migrations copiées à côté ; la fusion réunira les deux listes.
+- Banc de N1 avec mes migrations (650000, 650100, 650200, 720000) : `n1-eine-hand-einmal-pglite` vert. Son `vertretung-pglite` est rouge seulement parce que la liste de N1 ne nomme pas mes migrations copiées à côté ; la fusion réunira les deux listes.
+
+> Renommage (décision Z1) : la migration search_path de HF2/HF5 s'appelle désormais **20261213720000** (690000 est pris par HF4 `eine_verteilung`). Plage 720000–720900 réservée à t6. Elle passe toujours après 670000 et 680000.

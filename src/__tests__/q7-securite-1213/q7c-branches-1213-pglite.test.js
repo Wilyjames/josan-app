@@ -2,7 +2,7 @@
 //  Q7c · CONTRE-AUDIT DES FONCTIONS SECURITY DEFINER DES BRANCHES DU 13.12 (PGlite, toutes les migrations présentes).
 //  MESURE (z1/mesure-1213, 2026121363xxxx), HF2 (z1/hotfix-profil-1213, 2026121367xxxx), HF5 (z1/hotfix-konten-1213,
 //  2026121368xxxx), N1 (2026121362xxxx), et toute migration 2026121364/66xxxx présente — au fil de leur arrivée dans la
-//  fusion. Les corrections : 20261213650200 (MESURE) et 20261213690000 (search_path de HF2 / HF5).
+//  fusion. Les corrections : 20261213650200 (MESURE) et 20261213720000 (search_path de HF2 / HF5).
 //   ① chaque fonction SECURITY DEFINER qu'elles créent : search_path VIDE, ni anon ni PUBLIC ; exécutable par
 //     authenticated → garde de l'appelant ; aucune lecture de paie ni de santé hors des exceptions motivées ;
 //     tables neuves sous RLS sans droit direct ; inverses sans effacement ;
@@ -10,7 +10,7 @@
 //     ouvertes par construction ;
 //   ③ le Verbandbuch (art. 9 RGPD) ne sort pas vers le Fuhrpark : la part Arbeitsunfall de zwilling_messung_q_schaden ne
 //     compte que pour qui porte lesen.verbandbuch ;
-//   ④ les inverses de 650200 et 690000 rendent l'état des branches.
+//   ④ les inverses de 650200 et 720000 rendent l'état des branches.
 //  Branche absente (pas encore fusionnée) : chaque contrôle vérifie que les corrections conditionnelles n'ont rien posé.
 //  ERFUNDENE DATEN.
 // ============================================================
@@ -19,7 +19,7 @@ import fs from "node:fs";
 import { q7Welt, versuch, ALLE, U } from "./_q7.js";
 import { MIG, objekteDerMigration, inverseDerMigration, funktionUrteil, tabelleUrteil } from "./_q7-migaudit.js";
 
-const FIX = ["20261213650200_q7c_messung_haerten.sql", "20261213690000_q7c_search_path_hf2_hf5.sql"];
+const FIX = ["20261213650200_q7c_messung_haerten.sql", "20261213720000_q7c_search_path_hf2_hf5.sql"];
 const ZWEIGE = fs.readdirSync(MIG).filter((f) => /^202612136[234678]\d{4}_.*\.sql$/.test(f)).sort();
 const LISTE = [...ZWEIGE, ...FIX];
 const MESURE = ZWEIGE.some((f) => f.startsWith("20261213630300_"));
@@ -66,7 +66,7 @@ describe("Q7c ① — les objets des branches, sur le catalogue", () => {
     if (MESURE) expect(n).toBeGreaterThan(20);
   });
 
-  it("690000 : les six fonctions de HF2 / HF5 présentes tournent avec search_path vide ; absentes : rien n'est créé", async () => {
+  it("720000 : les six fonctions de HF2 / HF5 présentes tournent avec search_path vide ; absentes : rien n'est créé", async () => {
     for (const sig of HF) {
       const r = (await db.query(`select p.proconfig from pg_proc p where p.oid = to_regprocedure($1)`, [`public.${sig}`])).rows[0];
       const branche = HF.indexOf(sig) < 2 ? ZWEIGE.some((f) => f.startsWith("2026121367")) : ZWEIGE.some((f) => f.startsWith("2026121368"));
@@ -194,7 +194,7 @@ describe("Q7c ③ — le Verbandbuch ne sort pas vers le Fuhrpark", () => {
 });
 
 describe("Q7c ④ — les inverses rendent l'état des branches", () => {
-  it("690000 puis 650200 rejoués à l'envers, puis réappliqués", async () => {
+  it("720000 puis 650200 rejoués à l'envers, puis réappliqués", async () => {
     const lies = (d, f) => fs.readFileSync(`supabase/${d}/${f}`, "utf8");
     for (const f of [...FIX].reverse()) await db.exec(lies("rollback", f.replace(".sql", "_inverse.sql")));
     try {

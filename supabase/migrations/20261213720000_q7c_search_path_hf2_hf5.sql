@@ -7,10 +7,10 @@
 --     konto_akte_verknuepfen(uuid, text), konto_zweitkonto_deaktivieren(uuid).
 -- Leurs corps nomment déjà chaque objet par son schéma (public.…, auth.uid(), et pg_catalog pour substr, unnest,
 -- coalesce, gen_random_uuid) : seul le search_path change ; corps, droits, entrée et sortie restent.
--- NUMÉRO : postérieur à 680000 exprès. Un 6501xx passerait AVANT 670000 / 680000, dont le « create or replace »
+-- NUMÉRO : postérieur à 680000 exprès (plage 720000–720900 de t6, attribuée par Z1 ; 690000 est à HF4). Un 6501xx passerait AVANT 670000 / 680000, dont le « create or replace »
 -- remettrait « public, pg_temp ». Conditionnel : une fonction absente est sautée.
 -- Aucune donnée lue ni écrite, aucune clé allumée, rien d'effacé.
--- ROLLBACK : supabase/rollback/20261213690000_q7c_search_path_hf2_hf5_inverse.sql.
+-- ROLLBACK : supabase/rollback/20261213720000_q7c_search_path_hf2_hf5_inverse.sql.
 -- BANC : src/__tests__/q7-securite-1213/q7c-branches-1213-pglite.test.js
 -- =============================================================================
 do $q7c$
