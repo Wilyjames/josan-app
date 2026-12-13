@@ -17,6 +17,7 @@ import { DROLE_LABEL } from "../../../lib/roles.js";
 import { sollJeGlied, frische, frischeText, SOLL_QUELLEN } from "../stundenKette.js";
 import { sollSetzen, refusText } from "../stundenKetteLaden.js";
 import { ketteBerechnen, standText, bedingungenOrdnen } from "./wahrheit.js"; import VertragListe, { LnFaktenListe } from "./VertragListe.jsx"; import { useMitLnFakten } from "./useLnFakten.js";   // lignes 26, 161
+import { lvZeileText } from "./lvBeobachter.js";   // MESURE · ligne 20
 import { PremiumDrill, PremiumSeite } from "../conceptReste/PremiumReste.jsx"; import { conceptResteAn } from "../conceptReste/schalter.js";   // Z1 C-reste (13.12) : zwilling:concept_reste_1213 — AUS : rien
 
 export const KP_TITEL = "Kette der Stunde";
@@ -216,6 +217,37 @@ export function LnStufen({ st, h }) {
   );
 }
 
+const LVB_CSS = `.zkp-stufen{display:flex;flex-direction:column;gap:var(--tbd-s2);min-width:0}
+.zkp-lvb small{grid-column:1/-1;font-size:var(--tbd-t-xs);line-height:1.45;color:var(--tbd-muted);overflow-wrap:anywhere}
+.zkp-lvb .zkp-teil>b[data-ton=ueber]{color:var(--tbd-gefahr)}
+.zkp-lvb .zkp-teil>b[data-ton=knapp]{color:var(--tbd-warn)}
+.zkp-lvb-marke{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;font-size:var(--tbd-t-xs);font-weight:700;color:var(--tbd-warn);background:var(--tbd-warn-fl)}`;   // MESURE · ligne 20 : dans le bloc seulement (AUS : la feuille d'hier à l'octet)
+const dmK = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || "")); return m ? `${m[3]}.${m[2]}.` : ""; };
+/** MESURE · ligne 20 — l'observateur de l'enveloppe LV : estimée dès le plan confirmé, jamais une mesure. */
+export function LvBeobachter({ lv }) {
+  return (
+    <div className="zkp-stufen zkp-lvb" data-anker="zwilling.stundenkette.lv_beobachter">
+      <style>{LVB_CSS}</style>
+      <h4>{tt("Beobachter — LV-Hülle aus dem bestätigten Plan")}</h4>
+      <ul className="zkp-teile">
+        {lv.projekte.slice(0, 8).map((z) => {
+          const basis = Math.max(z.lvH, z.spanne[1], z.schaetzungH);
+          return (
+            <li key={z.id} className="zkp-teil" data-lv-projekt={z.id} data-ton={z.ton}>
+              <span title={z.titel}>{z.titel}</span>
+              <b data-ton={z.ton}>≈ {h(z.schaetzungH)} {tt("von")} {h(z.lvH)}<span className="zkp-lvb-marke">{tt("geschätzt")}</span></b>
+              <Balken basis={basis} ist={z.abgerufenH} offen={Math.max(0, z.schaetzungH - z.abgerufenH)} soll={z.lvH} label={`${z.titel}: ≈ ${h(z.schaetzungH)} ${tt("von")} ${h(z.lvH)}`} />
+              <small>{lvZeileText(z)}</small>
+            </li>
+          );
+        })}
+      </ul>
+      <p>{tt("Eine Schätzung ist keine Messung: sie zählt nicht in Lücke und Engpass. Gemessen ist nur, was die Leistungsnachweise abgerufen haben.")}</p>
+      <p>{tt("Quelle")}: {tt(lv.quelle)}{lv.planVon && lv.planBis ? ` · ${tt("Plan gelesen")} ${dmK(lv.planVon)}–${dmK(lv.planBis)} · ${tt("ältere Schichten gelten als abgerufen")}` : ""}</p>
+    </div>
+  );
+}
+
 export default function KettePremium({ daten, faelle = [], heute, jetzt = new Date(), darf = false, setzen = sollSetzen, neu = () => {}, sollJeGlieder = () => ({}), onGehZu = null, durchState = undefined }) {
   const [offen, setOffen] = useState(null);
   const [okAuf, setOkAuf] = useState(false);
@@ -274,6 +306,7 @@ export default function KettePremium({ daten, faelle = [], heute, jetzt = new Da
             ? <p>{tt("Für diesen Zeitraum ist hier noch nichts erfasst")} ({h(g.offen)} {tt("offen")}). {tt("Das zählt weder als Verlust noch als erfüllt — sobald die Einträge da sind, erscheint die Zahl.")}{g.quelle ? ` ${tt("Quelle")}: ${tt(g.quelle)}.` : ""}</p>
             : <p>{tt("Dieses Glied wird noch nicht gemessen — es zählt weder als Verlust noch als erfüllt.")}</p>}
         {g.stufen ? <LnStufen st={g.stufen} h={h} /> : null}
+        {g.lvBeobachter ? <LvBeobachter lv={g.lvBeobachter} /> : null}
         {teile.length ? (
           <>
             <h4>{tt("Je Baustelle")}</h4>

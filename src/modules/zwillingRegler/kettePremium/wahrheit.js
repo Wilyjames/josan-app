@@ -31,6 +31,7 @@ import { GLIEDER, BEDINGUNGEN, wochenMessen, ketteSumme, bedingungenMessen, bedi
 import { messungAn } from "../messung/schalter.js";   // MESURE · lignes 32, 30
 import { aktiveProjekte, bilanzStunden } from "../leitstand/lvAbrufe.js";
 import { gehoertZuProjekt } from "../../projekte/logic.js";
+import { lvBeobachten } from "./lvBeobachter.js";   // MESURE · ligne 20
 
 export const WAHRHEIT_SCHALTER = "fix:stundenkette_wahrheit_1213";
 export const PREMIUM_SCHALTER = "zwilling:kette_premium_1213";
@@ -443,6 +444,11 @@ export function ketteBerechnen(daten, faelle, heute) {
     const st = lnStufenMessen(daten.weeks, daten.lnStufen, { von: z.von, bis: heute, q });
     const g5 = kette.glieder.find((g) => g.nr === 5);
     if (st && g5) kette.glieder[4] = { ...g5, stufen: st };
+  }
+  if (z && messungAn() && Array.isArray(daten.projekte)) {   // MESURE · ligne 20 : l'enveloppe LV estimée dès le plan confirmé (maillon 7, « geschätzt »)
+    const lvB = lvBeobachten(daten.projekte, daten.weeks, { zukunft: Array.isArray(daten.zukunft) ? daten.zukunft : null, von: z.von, heute, jetzt: daten.stand || null, q });
+    const g7 = kette.glieder.find((g) => g.nr === 7);
+    if (lvB && g7) kette.glieder[6] = { ...g7, lvBeobachter: lvB };
   }
   return { wahr: true, kette, bed: bedingungenWahr(Array.isArray(faelle) ? faelle : null, zuk), zeitraum: z };
 }

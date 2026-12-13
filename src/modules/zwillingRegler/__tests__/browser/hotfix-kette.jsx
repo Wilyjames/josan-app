@@ -1,7 +1,7 @@
 // ============================================================
 //  Z1 · HOTFIX HF1 (13.12.2026) — SCÈNE « Kette der Stunde » AVANT / APRÈS (captures). DONNÉES INVENTÉES, aucun réseau.
 //  Le monde de la capture de la prod (../hotfix-kette-1213.welt.js) sous la VRAIE vue et la VRAIE feuille de l'app.
-//  ?wahr=1 (fix:stundenkette_wahrheit_1213) · ?premium=1 (zwilling:kette_premium_1213) · ?v=prod|erfasst|leer · ?mess=1 (ligne 32) · ?dark=1
+//  ?wahr=1 (fix:stundenkette_wahrheit_1213) · ?premium=1 (zwilling:kette_premium_1213) · ?v=prod|erfasst|leer · ?mess=1 (ligne 32) · &lv=1 (ligne 20 : enveloppes LV en heures) · ?dark=1
 // ============================================================
 import { createRoot } from "react-dom/client";
 import { css } from "../../../../styles.js";
@@ -27,8 +27,8 @@ const magasine = v === "erfasst" ? W.erfasst() : v === "leer" ? { durch: null, i
 const daten = { weeks: W.wochen(), lnState: v === "leer" ? null : W.lnState(), soll: { soll: [], darf_regeln: true }, stand: W.JETZT, ...magasine, zukunft: W.zukunft(),
   // MESURE · ligne 32 (?mess=1) : les projets et leurs Abrufe du LV (heures, quantités seules) — maillon 7 « Bilanz »
   ...(q.get("mess") === "1" ? { projekte: [
-    { id: "p1", titel: "Projekt Nord", baustellen: [W.BAUSTELLEN.A], lose: [{ positionen: [{ nr: "1", einheit: "h" }], abrufe: [{ datum: "2026-12-03", mengen: { "1": 60 } }, { datum: "2026-12-09", mengen: { "1": 40 } }] }] },
-    { id: "p2", titel: "Projekt Süd", baustellen: [W.BAUSTELLEN.B], lose: [{ positionen: [{ nr: "1", einheit: "h" }], abrufe: [{ datum: "2026-12-04", mengen: { "1": 120 } }] }] },
+    { id: "p1", titel: "Projekt Nord", baustellen: [W.BAUSTELLEN.A], lose: [{ positionen: [{ nr: "1", einheit: "h", ...(q.get("lv") === "1" ? { mengeLV: 300 } : {}) }], abrufe: [{ datum: "2026-12-03", mengen: { "1": 60 } }, { datum: "2026-12-09", mengen: { "1": 40 } }] }] },
+    { id: "p2", titel: "Projekt Süd", baustellen: [W.BAUSTELLEN.B], lose: [{ positionen: [{ nr: "1", einheit: "h", ...(q.get("lv") === "1" ? { mengeLV: 150 } : {}) }], abrufe: [{ datum: "2026-12-04", mengen: { "1": 120 } }] }] },
   ],
   // MESURE · ligne 30 (?mess=1) : l'étape du LN par Schicht (sid), comme la rend public.zwilling_messung_ln_stufen
   lnStufen: { dokumente: 6, stand: W.JETZT, sids: Object.fromEntries([
