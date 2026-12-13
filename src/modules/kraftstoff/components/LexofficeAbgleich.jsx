@@ -8,7 +8,7 @@
 //  Aucune règle CSS neuve (sec, hint, bst-ok, kf-chip).
 // ============================================================
 import { useEffect, useRef, useState } from "react";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { fehlerKlartext as klartext } from "../../../lib/fehlerKlartext.js";   // N4 (13.12, app-B BAS)
 import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { lexofficeAbgleichen, abgleichText, schonDaZaehlen, lexofficeKarte, lexofficeZeilenLaden, lexofficeAbonnieren,
   lexofficeVeraltet } from "../lexofficeStatus.js";
@@ -37,7 +37,7 @@ export default function LexofficeAbgleich({ toast = null, api = { abgleichen: le
       if (r && r.status === "aufgerufen")
         for (const ms of NACHLESEN_MS) uhren.current.push(setTimeout(() => { lexofficeVeraltet().catch(() => {}); }, ms));
     } catch (e) {
-      const t = tt("Nicht möglich") + " — " + String((e && e.message) || "");
+      const t = tt("Nicht möglich") + " — " + (klartext(e) || tt("unbekannter Fehler"));   // N4 (13.12, app-B BAS) : la meldung reste à l'écran — jamais le texte technique brut
       setMeldung(t);
       if (toast) toast(t);
     } finally { setBusy(false); }

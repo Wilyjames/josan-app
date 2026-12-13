@@ -27,7 +27,7 @@ import {
   machbarkeit, anfrageSchnappschuss, MACHBARKEIT_TEXT, AUSNAHME_TEXT, QUELLEN,
   varianteFehler, annahmeFehler, varianteText,
 } from "../../../lib/zwilling/machbarkeit.js";
-import { MACHBARKEIT_WIRT_ANKER } from "../../../lib/zwilling/anker.js";
+import { MACHBARKEIT_WIRT_ANKER } from "../../../lib/zwilling/anker.js"; import LehrenNebenan from "../../zwillingRegler/r36/LehrenNebenan.jsx";   // Z1 raccordement 6 (13.12) : clé zwilling:raccord_36_1213 (AUS : rien)
 import { useVerwaltung } from "../../verwaltung/hooks.js";
 import { useMaterial } from "../../material/hooks.js";
 import { unterkunftEntscheidungRepository, unterkunftEntscheidungRegelnRepository } from "../../unterkunft/repository.js";
@@ -237,7 +237,7 @@ export function MachbarkeitSimulation({ lauf, projekt, weeks, sd, verf, antraege
         {st.fehlendeQuellen.map((q) => <span key={q} className="kf-chip orange">{tt("Nicht gelesen")}: {tt(QUELLEN[q] || q)}</span>)}
         {st.unlesbareNaechte.length > 0 && <span className="kf-chip rot">{tt("Unlesbare Daten")}: {st.unlesbareNaechte.join(", ")}</span>}
       </div>
-      {st.grenzen.length > 0 && <ul className="mbk-grenzen">{st.grenzen.map((g) => <li key={g} className="fns">{tt(g)}</li>)}</ul>}
+      {st.grenzen.length > 0 && <ul className="mbk-grenzen">{st.grenzen.map((g) => <li key={g} className="fns">{tt(g)}</li>)}</ul>}<LehrenNebenan ort="machbarkeit" baustelle={lauf.auftrag.baustelle} kunde={lauf.auftrag.kunde} funktion={(lauf.auftrag.funktionen || []).map((f) => f.code)} wochen={weeks} />
 
       {ergebnis.zeilen === null
         ? <div className="hint">{tt("Kein Ergebnis: Zeitraum, Funktionen, Wochenplan oder Stammdaten fehlen — ohne sie lässt sich nichts gegenüberstellen.")}</div>

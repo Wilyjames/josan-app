@@ -45,12 +45,16 @@ const WOCHE = (() => {
   return { tag: "KW50-erfunden", monday: "2026-12-07", blocks: [{ titles: ["Baustelle A", "", "", "", "", "", ""], days: Array.from({ length: 7 }, (_, i) => tag(i)), pers }] };
 })();
 
+// correctif 13.12 (audit A) : les conditions se mesurent sur les 4 semaines à venir — une semaine suivante inventée
+const WOCHE_NEXT = { ...WOCHE, tag: "KW51-erfunden", monday: "2026-12-14",
+  blocks: WOCHE.blocks.map((bl) => ({ ...bl, days: bl.days.map((d, i) => ({ ...d, sid: `n-${i}` })) })) };
+
 describe("② la vue", () => {
   it("7 maillons, Lücke, Engpass, « nicht gemessen », Soll avec origine, 8 conditions", async () => {
     await lade({ [CLE]: "an" });
     const { StundenKetteAnsicht } = await import("../components/StundenKette.jsx");
-    const html = r(h(StundenKetteAnsicht, { daten: { weeks: [WOCHE], lnState: {}, soll: { soll: [{ ziel: "glied:5", wert: 0.9, einheit: "anteil", art: "ersetzt" }] }, stand: JETZT },
-      faelle: [{ regel: "einweisung_fehlt", sid: "sid-0" }], heute: "2026-12-10", jetzt: new Date(JETZT), darf: true }));
+    const html = r(h(StundenKetteAnsicht, { daten: { weeks: [WOCHE, WOCHE_NEXT], lnState: {}, soll: { soll: [{ ziel: "glied:5", wert: 0.9, einheit: "anteil", art: "ersetzt" }] }, stand: JETZT },
+      faelle: [{ regel: "einweisung_fehlt", sid: "n-0" }, { regel: "nachweis_laeuft_ab", sid: "sid-0" }], heute: "2026-12-10", jetzt: new Date(JETZT), darf: true }));
     expect(html.match(/data-glied="/g)).toHaveLength(7);
     expect(html).toContain("Lücke");
     expect(html).toContain("Engpass");
@@ -58,7 +62,9 @@ describe("② la vue", () => {
     expect(html).toContain("Soll 90 %");          // la Leitung
     expect(html).toContain("Soll 97 %");          // le Startwert
     expect(html.match(/data-bedingung="/g)).toHaveLength(8);
-    expect(html).toMatch(/blockiert/);
+    expect(html).toMatch(/data-bedingung="einweisung" data-rot=""><span>[^]*?<\/span><b>[^<]*blockiert<\/b>/);   // Schicht à venir : heures bloquées
+    expect(html).toMatch(/data-bedingung="person_regel" data-rot=""><span>[^]*?<\/span><b>1 Fall<\/b>/);       // Schicht passée : un cas, pas d'heure
+    expect(html).toMatch(/data-bedingung="system"><span>[^]*?<\/span><b data-leer="">nicht gemessen<\/b>/);   // aucune règle : jamais « in Ordnung »
     expect(html).not.toMatch(/<select|type="date"/);
   });
   it("plan non lu : la phrase, jamais un zéro", async () => {

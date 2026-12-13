@@ -20,7 +20,7 @@
 //  seedeDemoKraftstoff() : 3 Anfragen (eingereicht / angenommen /
 //  abgelehnt), 1 transaction au Beleg manquant, saldo −12,40 €.
 // ============================================================
-import { sGet, sSet, DEMO, MEM, dualSchreiben, seriellesRepository, aufSchreiben, kuerzlichGeschrieben, sDateiMeta } from "../../lib/storage.js"; import { einreichDoppel, doppelSperrText } from "./doppelbeleg.js"; import { getFile } from "../../lib/files.js"; import { sha256VonDatenUrl } from "../../lib/dokument/empreinte.js"; import { darfDoppelbelegFreigeben } from "./logic.js";
+import { sGet, sSet, DEMO, MEM, dualSchreiben, seriellesRepository, aufSchreiben, kuerzlichGeschrieben, sDateiMeta } from "../../lib/storage.js"; import { einreichDoppel, doppelSperrText } from "./doppelbeleg.js"; import { getFile } from "../../lib/files.js"; import { sha256VonDatenUrl } from "../../lib/dokument/empreinte.js"; import { darfDoppelbelegFreigeben } from "./logic.js"; import { doppelServerBefund } from "./doppelServer.js"; import { alsTeilGelesen } from "./schreibZeile.js";   // N1 (13.12)
 import { torWache } from "../../lib/torwache.js"; import { tagAbsageAn, tagAbsageFehler, abgesagtSchreiben, fahrtenAbgesagtDer, absageText } from "./tagAbsage.js";   // T45.2 : le refus d'un jour, avec son motif (AUS kraftstoff:tag_absage_grund_1119)
 import { logEreignis } from "../../lib/verlauf.js"; import { schichtNeuFehler, schichtBelegtDurch, korrekturAn, korrigierbar, korrekturAnwenden, KORREKTUR_AUS_TEXT, KORREKTUR_ZU_SPAET_TEXT, SCHICHT_BELEGT_TEXT } from "./anfrageKorrektur.js"; // HOTFIX TANK 13.11 (B)(C), interrupteur kraftstoff:anfrage_korrektur, AUS = aujourd'hui
 import { backendFuer, readFromKarte } from "../../data/backendFlag.js"; import { wochenArchivAn, archivierenFehler, archivEintraege, archivAusMagazin } from "./wochenArchiv.js"; import { chatZuruecknehmenAn, darfChatZuruecknehmen, chatZuruecknehmenKnopfAn, chatGlockeNachZuruecknehmen, chatZuruecknehmenGehalten } from "./chatZuruecknehmen.js"; // M2.reste-non-fait 12.11 : Wortlaut 523 ① (dossier KW par MA), collé — aucune ligne ne bouge
@@ -3722,7 +3722,7 @@ function doppelSchluessel(transaktionId, kandidat) {
 }
 
 async function doppelTor(S, kandidat, { transaktionId = null, maId = null, freigabe = null, rolle = null, schreibRechte = null, akteur = "", weg = "" } = {}) {
-  const befund = einreichDoppel(kandidat, S.belege);
+  const befund = einreichDoppel(kandidat, S.belege) || (!DEMO && alsTeilGelesen(FUELREQ_KEY) ? await doppelServerBefund(kandidat, { transaktionId, rpc: async (n, p) => (await sb()).rpc(n, p) }) : null);   // N1 (13.12, 23514 du 07.12) : le MA lit la clé EN PART — ses Belege seulement ; le garde serveur (trg_11) voit ceux des collègues. Il est rejoué à blanc AVANT l'envoi (20261213600200) : même refus nommé, même trace, plus de « Eingabe ungültig »
   if (!befund) return { befund: null, freigabe: null };
   const gegen = befund.andere;
   const schluessel = doppelSchluessel(transaktionId, kandidat);

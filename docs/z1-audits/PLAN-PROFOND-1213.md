@@ -23,6 +23,20 @@ Ce plan fait foi pour toutes les sessions et tous les agents de Z1. On le suit d
    7. « PROD = sha » écrit au bus.
 5. **Règles de la propriétaire** : paie intouchable, clés interdites jamais allumées, lignes eig intouchables, jamais de DELETE en prod, aucun nom ni secret dans le dépôt.
 
+## 0bis. Ce que « rouge » veut dire
+
+Est rouge **tout ce qui ne marche pas dans l'application**, pas seulement un banc qui échoue :
+- un écran manquant, vide à tort, cassé, qui déborde, en anglais ou avec un message technique ;
+- une fonction, un bouton ou une cloche qui ne fait pas ce qu'il dit ;
+- un circuit métier qui se coupe ;
+- une erreur client ou serveur en prod (`client_fehler`, cron, fonctions) ;
+- une ligne du concept affichée sans être codée ;
+- et aussi un banc qui échoue.
+
+Les lots N1 à N5 et C cherchent ces rouges en exécutant l'application. Le lot R ne couvre que les bancs.
+
+À chaque synchro, Z1 relève aussi l'état de la prod en direct (lot L) : erreurs client du jour, échecs des tâches planifiées, fumée de josan-cockpit.de. Tout rouge trouvé va au lot concerné.
+
 ## 1. Lot R : plus aucun rouge dans la suite de tests
 
 - **Ce qu'il faut couvrir** : les 10 264 fichiers de bancs.
@@ -92,3 +106,69 @@ Après chaque pose : clé allumée, contrôle de paie, statut au bus.
 - Contre-audit des 397 lignes du concept, chacune prouvée.
 - Suite entière verte dans les deux fuseaux.
 - Tableau final pour la propriétaire : ce qui est en prod, la clé allumée, ce qu'on voit, ce qui a été vérifié, ce qui reste.
+
+## 7. File d'attente : la tâche suivante de chaque session qui finit
+
+Z1 fait une synchro toutes les 20 minutes. À chaque synchro, Z1 :
+- contrôle le travail rendu (branche, rapport, échantillon de bancs relancés, règles) ;
+- fusionne ce qui est vert ;
+- donne à chaque session libre la première tâche de la file qui n'est pas encore prise.
+
+Aucune session ne reste sans travail.
+
+| # | tâche | preuve |
+|---|---|---|
+| Q1 | contre-audit du concept, ch. 1 à 4 : chaque ligne, avec un banc exécuté ou une capture, et les manques corrigés | tableau ligne → preuve |
+| Q2 | contre-audit du concept, ch. 5 et 6 (capacités, gestes, Zwilling dans chaque module) | idem |
+| Q3 | contre-audit du concept, ch. 7 et 8 (organes, raccordements, Josan) | idem |
+| Q4 | contre-audit du concept, ch. 9 à 11 et ch. 11 profil par profil (15 profils plus MA) | idem |
+| Q5 | contre-audit du concept, ch. 12 à 14 (Soll, propagation, Fristen) | idem |
+| Q6 | contre-audit du concept, ch. 15 à 17 et annexe (Leitstand, Regler, autonomie) | idem |
+| Q7 | sécurité exécutée : RLS et droits de chaque table et de chaque RPC, profil par profil, sur PGlite | bancs |
+| Q8 | Mitarbeiter-App de bout en bout (Heute, Schichten, Stunden, Urlaub, Chat, Dokumente), dans un navigateur, à 390 px | captures et bancs |
+| Q9 | tous les textes visibles : allemand, aucun message technique brut, aucun « undefined » ni « NaN » ; tailles de police hors échelle (47 cas) | bancs |
+| Q10 | mode sombre et accessibilité (contraste, focus, aria) sur tous les écrans | captures et bancs |
+| Q11 | performance : build Vite, taille des morceaux, temps de rendu des grandes vues, lectures lentes | mesures avant et après |
+| Q12 | repasser toute la suite sur la tête de fusion la plus récente (après les fusions), tranche par tranche | compteurs |
+
+## 8. Voie HOTFIX : priorité absolue
+
+- **Qui :** une session cloud est réservée aux hotfix de la propriétaire. Elle ne fait rien d'autre, et elle passe avant tout lot.
+- **Ordre :** un hotfix va dans la voie HOTFIX, puis la PORTE le contrôle, puis il est posé en staging et en prod tout de suite, avant les autres lots.
+- **Ce qu'un hotfix doit faire :** corriger la cause exacte, pas le symptôme. Il refait l'écran en ultra premium (390 et 1440 px, clair et sombre). Il prouve sa correction par des bancs reprenant les chiffres de la capture de la propriétaire, et par des captures avant et après relues.
+- **HF1 (13.12 08:14) :** « Kette der Stunde ». Les chiffres sont faux (Durchgeführt 0 h et faux Engpass ; Nachgewiesen 0 h « ohne Verlust » ; « System in Ordnung » sans mesure) et l'écran est trop pauvre. Session « Z1 HOTFIX 1 », branche `z1/hotfix-kette-1213`, clés `fix:stundenkette_wahrheit_1213` et `zwilling:kette_premium_1213`.
+- **HF2 (13.12 08:20)** : la propriétaire, avec le profil principal Administrator, reçoit des tâches Fuhrpark, Lohn, Verwaltung et Projekt-Controlling.
+  - Cause : `zwilling_konto_profile` additionne `drole` et les 15 profils de `droles`, et `zwilling_meine_ablaeufe` donne à chacun tout le modèle de l'Ablauf.
+  - Correction : seul le profil principal compte. Un profil sans titulaire principal va aux titulaires secondaires hors direction, sinon il est marqué « ohne Hauptträger » dans l'écran de Verteilung.
+  - L'écran « Was bei dir liegt » passe en ultra premium.
+  - Session « Z1 HOTFIX 2 », branche `z1/hotfix-profil-1213`.
+- **Fin d'une session** : quand une session a rendu son travail et que la file n'a plus de tâche pour elle, Z1 l'archive.
+- **HF3 (13.12 08:23)** : « Regler & Simulation ». Les chiffres sont faux (Durchgeführt 0 %, faux Engpass) et l'écran est noyé de cartes d'Ablauf vides. Les 5 onglets passent en ultra premium. Session « Z1 HOTFIX 3 », branche `z1/hotfix-regler-1213`, clé `zwilling:regler_premium_1213`.
+- **D1 (13.12 08:23, lot préventif)** : tous les autres écrans du Zwilling passent en ultra premium avec un langage visuel commun (Lage, Mein Zwilling, bande, tiroir Josan, Verteilung, Vertretung, Bilanz, raccords 3/6/7, MA). Session « Z1 D1 », branche `z1/d1-premium-zwilling-1213`, clé `zwilling:premium_ueberall_1213`.
+
+## 9. Registre des demandes de la propriétaire
+
+Rien n'est oublié : chaque demande a une ligne, un lot et un état. Une ligne n'est close qu'une fois en prod avec sa clé allumée et vérifiée. Z1 met ce registre à jour à chaque synchro.
+
+| # | demande (13.12) | lot | clé | état |
+|---|---|---|---|---|
+| D01 | concept complet, ligne par ligne, prouvé | fix1–5, r36, r7, C-reste, Q1–Q6 | diverses | en cours |
+| D02 | Josan voll (lit tout, Aufträge, scénarios) | josan-voll2, J2 | josan:wissen_voll_1213 (AN), josan:wissen_kette_1213, josan:voll_handeln_1213 | J2 fusionné, josan-voll2 en cours |
+| D03 | plus aucun rouge dans l'application (pas seulement les bancs) | R t0–t7, N1–N5, Q7–Q12 | fix:* | en cours |
+| D04 | toutes les clés développées allumées après contrôle (sauf interdites) | chaque pose | — | en cours |
+| D05 | clés interdites jamais posables depuis l'app | audit-fix local | — | en cours |
+| D06 | audit business : circuits argent et légal | N3 | business:* | en cours |
+| D07 | rouges serveur | serveur-rot (fusionné), N5 | — | en cours |
+| D08 | paralléliser au maximum, synchro, next script, contrôle, archivage | Z1 | — | synchro toutes les 20 min |
+| D09 | HF1 Kette der Stunde : vrais chiffres et premium | HF1 | fix:stundenkette_wahrheit_1213, zwilling:kette_premium_1213 | en cours |
+| D10 | HF2 tâches au profil principal seulement, choix des Träger par la propriétaire, Fokus premium | HF2 | fix:nur_hauptprofil_1213, zwilling:fokus_premium_1213 | en cours ; choix des Träger à saisir en prod après la pose |
+| D11 | HF3 Regler & Simulation premium (5 onglets) | HF3 | zwilling:regler_premium_1213 | en cours |
+| D12 | tous les écrans Zwilling, Mein Zwilling, Regler et Digitaler Zwilling 1000× premium | HF4, D1, HF3 | zwilling:digzw_premium_1213, zwilling:premium_ueberall_1213 | en cours |
+| D13 | ultra premium sur TOUT écran créé ou touché | toutes les sessions (règle) | — | règle diffusée |
+| D14 | raccordements 3/6/7 | r36, r7 | zwilling:raccord_36_1213, zwilling:raccord_7_1213 | fusionnés, attendent la PORTE |
+| D15 | sauvegarde quotidienne, Werksreset, registre des migrations, pg_net | N5 | — | en cours |
+| D16 | réponses de Josan en « cartes à chiffres » premium (AssistentFrage.jsx, sans ligne ajoutée : rendu déplacé dans un composant neuf branché en remplaçant une ligne) | après Q8, session J2 | josan:antwort_premium_1213 | à faire |
+| D17 | Mitarbeiter = concept ch. 6 « Terrain » : sa propre chaîne (Schicht, Fahrt/Fahrzeug, Unterkunft, Material, Dokumente/Führerschein/Nachweise et leur échéance avec les Schichten perdues), une seule prochaine action ; Einreichen : qui traite et la suite ; Kraftstoff : montant proposé d'après le trajet ; aucun mot de bureau | HF5 (session J2), F5b (Kraftstoff) | ma:zwilling_einfach_1213 | en cours |
+| D18 | tous les écrans (d abord les 3 modules Zwilling) adaptés au moniteur du bureau LG 34" 21:9 2560x1080, sans la clé interdite ui:responsive_gesamt | HF1, HF2, HF3, HF4, D1, C, J2, toutes les sessions écran | — | en cours |
+| D19 | prod : « Ich bin krank » et 10 autres ordres interceptés par josan:wissen_voll (refus au MA) | josan-voll2 (fusionné), corrigé sous josan:voll_handeln_1213 → à poser et allumer EN PRIORITÉ | josan:voll_handeln_1213 | fusionné, attend la PORTE |
+| D20 | Josan exécute vraiment (mesure d autonomie des Ja), simulateur Baustelle, heures d une personne absente | J3 | josan:voll_handeln_1213 | en cours |

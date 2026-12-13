@@ -6,7 +6,7 @@ import { vorschauZeile } from "../urlaubGenehmigung.js";
 
 export function UrlaubVorschauZeile({ v, id }) {
   if (!v) return null;
-  const warn = v.art === "bezahltNichtVomKonto" || v.insMinus;
+  const warn = v.art === "bezahltNichtVomKonto" || v.art === "nichtGelesen" || v.insMinus;
   return (
     <div className="fns" data-testid="antrag-urlaub-vorschau" data-id={id} data-art={v.art}
       style={{ marginTop: 4, ...(warn ? { color: "var(--amber, #b45309)", fontWeight: 600 } : {}) }}>
