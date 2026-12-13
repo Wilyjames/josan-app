@@ -136,6 +136,7 @@ export default function AuftraegeLeitung({ heute: heuteVorgabe } = {}) {
         <h3>{tt("Auftrag an Funktion")}</h3>
         <span>{tt("Die Person des Tages erhält ihn: Titular, sonst Vertretung.")}</span>
       </header>
+      {daten && daten.aufgabenGelesen === false ? <p className="tb-fehler" role="alert" data-anker="tagesbericht.auftraege.aufgaben-nicht-gelesen">{tt("Die Aufgaben konnten nicht gelesen werden — der Stand der Aufträge ist nicht sicher.")}</p> : null}
       <div className="tb-auftrag-form">
         <label className="tb-feld">
           <span className="tb-feld-label">{tt("Funktion")}</span>

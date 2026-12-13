@@ -275,7 +275,7 @@ const WIDERRUF = Object.freeze({
   [TUER.VEILLE]: { porte: "veilleZuruecknehmen", text: "Die gesetzte Wache zurücknehmen" },
   [TUER.KETTE]: { porte: "ketteAbbrechen", text: "Die begonnene Kette abbrechen" },
   [TUER.PLAN]: { porte: "planZuruecknehmen", text: "Die Änderung im Plan zurücknehmen" },
-  [TUER.UNTERKUNFT]: { porte: "unterkunftZuruecknehmen", text: "Die vorbereitete Entscheidung zurücknehmen" },
+  [TUER.UNTERKUNFT]: { porte: "unterkunftZuruecknehmen", text: "Die vorbereitete Entscheidung zurücknehmen" }, szenarioSpeichern: { porte: "szenarioVerwerfen", text: "Das gespeicherte Szenario verwerfen" },   // Z1 josan:voll_handeln_1213 : la porte n'existe que sous la clé (vollHandelnTueren.js)
 });
 
 /**

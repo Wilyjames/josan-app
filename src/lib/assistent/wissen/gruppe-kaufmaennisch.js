@@ -319,6 +319,12 @@ function leserLohnPruefung(p, welt) {
     return ueberblickAntwort(`Lohn: ${zahlWort(signale.length, "Hinweis", "Hinweise")} zur Prüfung`, signale, ziel);
   }
   const artZeilen = arten.map(([, x]) => ({ text: `${x.satz} — zuständig: ${(x.verantwortlich || []).map(rolleWort).join(", ")}`, ziel }));
+  // J2 (13.12.2026) : sans la file lue, « nichts offen » et la liste des arts sans réserve disaient une lecture qui
+  // n'avait pas eu lieu. Désormais : « nicht gelesen » ; le catalogue des arts (savoir fixe) reste, marqué comme tel.
+  if (!istListe(ist) && !istListe(ungesehen)) {
+    if (nurOffen(p)) return nichtGemessen(titel, ziel);
+    return { ...antwort(`${titel}: die aktuellen Hinweise sind auf diesem Gerät noch nicht gelesen. Er prüft ${arten.length} Anomaliearten:`, artZeilen, { ziel, grenze, max: 30 }), gemessen: false };
+  }
   if (nurOffen(p)) return antwort(signale.length ? "Für den Lohn ist zu prüfen:" : "Aus der Entscheidungsliste ist für den Lohn nichts offen, soweit gelesen.", signale, { ziel, grenze });
   return antwort(`Der Lohn-Prüfassistent prüft ${arten.length} Anomaliearten:`, [...signale, ...artZeilen], { ziel, grenze, max: 30 });
 }
