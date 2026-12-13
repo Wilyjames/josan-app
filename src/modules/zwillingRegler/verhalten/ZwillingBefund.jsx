@@ -25,8 +25,8 @@ export const ZVH_RUHIG_CSS = `
 .zvh[data-fehler] .zvh-ruhig-punkt{background:var(--st-warn);box-shadow:0 0 0 4px var(--st-warn-fl)}
 .zvh-ruhig-t{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;min-width:0}
 .zvh-ruhig-t .zvh-ueber{white-space:nowrap}
-.zvh-ruhig-t b{font-size:14.5px;font-weight:650;overflow-wrap:anywhere}
-.zvh-ruhig-t span.zvh-sub{font-size:13px}
+.zvh-ruhig-t b{font-size:var(--fs-lg);font-weight:650;overflow-wrap:anywhere}
+.zvh-ruhig-t span.zvh-sub{font-size:var(--fs-md)}
 .zvh-warum-zeile{margin-left:10px;vertical-align:baseline}.zvh-warum-zeile>summary{min-height:0!important;padding:0!important}.zvh-warum-zeile[open]{display:block;margin-left:0}
 .zvh-kopf>.zvh-k{max-width:100%}@media(max-width:640px){.zvh-kopf>.zvh-k{white-space:normal;text-align:center;line-height:1.3;padding:10px 14px}}
 .zvh-z[data-ton=info]{border-left-color:var(--st-info)}.zvh-z[data-ton=ok]{border-left-color:var(--st-ok)}.zvh-z[data-ton=ok] .zvh-grund{color:var(--st-ok)}
