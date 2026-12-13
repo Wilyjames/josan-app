@@ -258,7 +258,11 @@ describe("⑤ l'état vu par le décideur et le MA ; la carte Heute", () => {
   });
   it("la boîte « verschieben » : pré-remplie, « Abbrechen », pas de liste de comptes", () => {
     const h = renderToStaticMarkup(createElement(Dialog2, { modus: "verschieben", name: "Testa Muster", vorher: { lokal: "2026-12-15T23:30", bis: "23:45", ort: "Büro" }, onFertig: () => {} }));
-    expect(h).toContain('value="2026-12-15T23:30"');
+    // N4 (13.12, audit app-A MOYEN) : le début se pré-remplit dans les DEUX champs de la maison (date + heure), plus
+    // dans un datetime-local natif — même valeur « 2026-12-15T23:30 », coupée en deux.
+    expect(h).toContain('value="2026-12-15"');
+    expect(h).toContain('value="23:30"');
+    expect(h).not.toContain('datetime-local');
     expect(h).toContain('value="23:45"');
     expect(h).toContain("Abbrechen");
     expect(h).toContain("Gesprächstermin verschieben");

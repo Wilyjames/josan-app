@@ -20,20 +20,21 @@ import { ketteBauen } from "../../zwillingMa/kette.js";
 import { useZwillingQuellen } from "../../zwillingMa/quellen.js";
 import { raccord7An } from "./schalter.js";
 import { maStand, naechsteSchicht } from "./stimme.js";
+import { maEinfachAn } from "../../maHeute/components/DeinStand.jsx";
 
 const CSS = `
 .mzw{display:flex;flex-direction:column;gap:10px;margin:0 0 14px;padding:12px 14px;border:1px solid var(--linie-weich,var(--linie));border-radius:16px;background:linear-gradient(120deg,color-mix(in oklab,var(--akzent) 7%,var(--flaeche)),var(--flaeche) 60%);color:var(--tinte);min-width:0;max-width:100%;box-sizing:border-box}
 .mzw *{box-sizing:border-box}
 .mzw-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;min-width:0}
-.mzw-marke{display:inline-flex;align-items:center;gap:6px;flex:none;padding:3px 10px 3px 6px;border-radius:999px;background:var(--akzent-weich);color:var(--akzent-tx);font-size:12px;font-weight:700;letter-spacing:.02em}
+.mzw-marke{display:inline-flex;align-items:center;gap:6px;flex:none;padding:3px 10px 3px 6px;border-radius:999px;background:var(--akzent-weich);color:var(--akzent-tx);font-size:var(--fs-sm);font-weight:700;letter-spacing:.02em}
 .mzw-stand{flex:1 1 14rem;min-width:0;display:flex;flex-direction:column;gap:2px}
-.mzw-stand b{font-size:14px;font-weight:650;line-height:1.35;overflow-wrap:anywhere}
-.mzw-stand span{font-size:12.5px;line-height:1.45;color:var(--tx-muted);overflow-wrap:anywhere}
+.mzw-stand b{font-size:var(--fs-md);font-weight:650;line-height:1.35;overflow-wrap:anywhere}
+.mzw-stand span{font-size:var(--fs-sm);line-height:1.45;color:var(--tx-muted);overflow-wrap:anywhere}
 .mzw-gesten{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
-.mzw-k{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;max-width:100%;padding:0 14px;border:1px solid var(--linie);border-radius:999px;background:var(--flaeche);color:var(--tinte);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;text-align:left;overflow-wrap:anywhere}
+.mzw-k{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;max-width:100%;padding:0 14px;border:1px solid var(--linie);border-radius:999px;background:var(--flaeche);color:var(--tinte);font:inherit;font-size:var(--fs-md);font-weight:600;cursor:pointer;text-align:left;overflow-wrap:anywhere}
 .mzw-k[data-haupt]{border-color:transparent;background:var(--tinte);color:var(--flaeche)}
 .mzw-k:focus-visible{outline:2px solid var(--akzent);outline-offset:2px}
-.mzw-pille{display:inline-flex;align-items:center;min-height:20px;padding:0 8px;border-radius:999px;font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mzw-pille{display:inline-flex;align-items:center;min-height:20px;padding:0 8px;border-radius:999px;font-size:var(--fs-xs);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .mzw-pille[data-ton=rot]{background:var(--st-gefahr-fl);color:var(--st-gefahr)}
 .mzw-pille[data-ton=orange]{background:var(--st-warn-fl);color:var(--st-warn)}
 .mzw-pille[data-ton=blau]{background:var(--st-info-fl);color:var(--st-info)}
@@ -44,19 +45,19 @@ const CSS = `
 .mzw-tkopf{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .mzw-tkopf>div{min-width:0;flex:1 1 auto}
 .mzw-tkopf>.mzw-k{flex:none;white-space:nowrap}
-.mzw-tkopf h2{margin:0;font-size:18px;font-weight:700;outline:none}
+.mzw-tkopf h2{margin:0;font-size:var(--fs-xl);font-weight:700;outline:none}
 .mzw-tiroir .mzw-tkopf h2[tabindex]:focus,.mzw-tiroir .mzw-tkopf h2[tabindex]:focus-visible{outline:none;box-shadow:none}
-.mzw-tkopf p{margin:2px 0 0;font-size:12.5px;color:var(--tx-muted)}
+.mzw-tkopf p{margin:2px 0 0;font-size:var(--fs-sm);color:var(--tx-muted)}
 .mzw-teil{display:flex;flex-direction:column;gap:6px;min-width:0}
-.mzw-teil h3{margin:0;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--tx-muted)}
+.mzw-teil h3{margin:0;font-size:var(--fs-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--tx-muted)}
 .mzw-liste{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;border:1px solid var(--linie-weich,var(--linie));border-radius:12px;overflow:hidden}
 .mzw-f{display:flex;flex-direction:column;gap:3px;padding:10px 12px;border-top:1px solid var(--linie-weich,var(--linie));min-width:0}
 .mzw-f:first-child{border-top:0}
 .mzw-fz{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px;min-width:0}
-.mzw-fz b{font-size:13.5px;font-weight:650;overflow-wrap:anywhere}
-.mzw-f small{font-size:12px;color:var(--tx-muted);overflow-wrap:anywhere}
-.mzw-leise{margin:0;padding:10px 12px;border-radius:10px;background:var(--grund);font-size:13px;color:var(--tx-body)}
-.mzw-fuss{margin:0;font-size:12px;line-height:1.45;color:var(--tx-muted)}
+.mzw-fz b{font-size:var(--fs-md);font-weight:650;overflow-wrap:anywhere}
+.mzw-f small{font-size:var(--fs-sm);color:var(--tx-muted);overflow-wrap:anywhere}
+.mzw-leise{margin:0;padding:10px 12px;border-radius:10px;background:var(--grund);font-size:var(--fs-md);color:var(--tx-body)}
+.mzw-fuss{margin:0;font-size:var(--fs-sm);line-height:1.45;color:var(--tx-muted)}
 `;
 
 const Ikon = () => (
@@ -160,5 +161,6 @@ function MitQuellen({ daten, me, name }) {
 export default function MaZwilling({ daten = null, me = null, name = "", nurLesen = false, an = undefined } = {}) {
   const ein = an === undefined ? raccord7An() : !!an;
   if (!ein || nurLesen || !name) return null;
+  if (maEinfachAn()) return null;   // HOTFIX 5 (13.12, ma:zwilling_einfach_1213) : « Dein Stand » sur Heute remplace la bande et le tiroir (mots de bureau)
   return <MitQuellen daten={daten} me={me} name={name} />;
 }

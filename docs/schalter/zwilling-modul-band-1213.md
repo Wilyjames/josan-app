@@ -30,3 +30,12 @@ Plan senden) et section « Zwilling auf diesem Schirm » dans le tiroir du Josan
 `docs/zwilling/IMPAKT-ETAPE5B-1213.md`. AUS : rien rendu, rien lu. Banc `impakt-1213.test.jsx`, scène `browser/impakt.html`.
 
 **Retour** : `read_from` sans la clé (ou ≠ "an") ; relu dans les 5 minutes. Aucune migration.
+
+**Correction fix 5 (13.12.2026, Audit A point 7 — même clé, part à la prochaine pose)** : la phrase du chapitre 6 de chaque
+écran n'est plus présentée comme un fait. Tant que ses comportements ne sont pas codés, montés et allumés
+(`src/modules/zwillingRegler/verhalten/register.js`, clé `zwilling:modul_verhalten_1213`), la bande et le tiroir du
+Josan-Knopf l'affichent avec la pastille « geplant » (title : « Geplant: der Zwilling tut das auf diesem Schirm noch
+nicht. »). Écrans de paie : « nur der Fortschritt » est ce que la bande fait — pas de pastille. Carte corrigée : `wa`
+est l'écran WhatsApp (plus le Zeitbefund) ; le Zeitbefund est l'onglet Zeiterfassung de la `durchfuehrung`. La liste
+`docs/zwilling/MODULE-ETAPE5-1213.md` est désormais engendrée (`scripts/zwilling/module-liste.mjs`). Banc :
+`modul-band-1213.test.jsx` ⑧.

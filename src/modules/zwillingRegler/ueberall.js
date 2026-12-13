@@ -1,0 +1,203 @@
+// ============================================================
+//  Z1 · CORRECTIF APRÈS L'AUDIT (13.12.2026, ch. 10) — LE CATALOGUE DÉCIDE AUSSI DES CLOCHES.
+//  Clé zwilling:katalog_ueberall_1213 (fiche docs/schalter/zwilling-katalog-ueberall-1213.md).
+//
+//  Avant : seules 130 lignes du catalogue (règles, modèles, étapes de chaîne) pilotaient un destinataire. Les cloches de
+//  la Glocke — celles que la Mitarbeiter-App, le Chat et chaque module émettent — partaient à l'adresse écrite dans le
+//  code (`dispo:<profil>`).
+//
+//  AN : au moment d'ENVOYER, une cloche adressée au bureau (`dispo` ou `dispo:<profil>`) dont le type est rattaché à une
+//  ligne du catalogue (anker.js GLOCKE_ANKER) part aux profils que donne le serveur pour cette ligne aujourd'hui
+//  (zwilling_glocke_ziele : les profils de la ligne, et la Vertretung d'un profil dont tous les comptes sont absents —
+//  la même règle que zwilling_verteilung). Rien d'autre ne change : même id, même texte, mêmes gestes.
+//    · RÈGLE DU PROFIL PRINCIPAL (tranchée le 13.12) : envoyée depuis le bureau, la cloche va aux COMPTES dont le profil
+//      principal (drole) est celui de la ligne (`konto:<id>`), jamais à ceux qui ne l'ont qu'en profil secondaire (droles).
+//      Envoyée depuis la Mitarbeiter-App (le serveur refuse `konto:` à un Mitarbeiter), l'adresse reste `dispo:<profil>`.
+//    · étape 8 allumée (zwilling:alt_rueckbau_1213) : le catalogue SEUL décide ; sinon il AJOUTE ses profils à l'adresse
+//      d'hier, sans rien retirer (même règle que la file, src/lib/entscheidungen.js) ;
+//    · une cloche « kritisch » (Notfall…) ne perd jamais un destinataire : on ajoute toujours, on ne retire pas ;
+//    · restent sur le chemin d'hier : un type sans ligne, un rattachement non sûr, paie / absence / santé
+//      (GLOCKE_GESCHUETZT), un destinataire nommé par l'acte (GLOCKE_ZIEL_VOM_AKT), une cloche à un Mitarbeiter
+//      (`ma:`), à un compte (`konto:`), une ligne qui ne nomme aucun profil du bureau, et tout envoi quand le serveur
+//      n'a pas répondu (rien n'est jamais perdu ni inventé) ;
+//    · plusieurs destinataires = plusieurs adresses sous le MÊME id : la table `notifications` les range par
+//      (destinataire, id) et le retrait de l'émetteur les retire toutes. Le magasin KV, lui, range par id : hors du
+//      backend `tables`, une cloche qui irait à plusieurs profils garde son adresse d'hier.
+//  AUS : la Glocke d'hier, à l'octet (le dépôt n'est pas touché).
+// ============================================================
+import { schalterAn } from "../../lib/schalterKarte.js";   // la carte déjà lue, sans relance de lecture (comme signalEinmal dans la Glocke)
+import { BUERO_PROFILE } from "./stand.js";
+import { glockeZeile } from "./anker.js";
+
+export const UEBERALL_SCHALTER = "zwilling:katalog_ueberall_1213";
+const RUECKBAU = "zwilling:alt_rueckbau_1213";
+export const ZIELE_GUELTIG_MS = 2 * 60 * 1000;
+
+export function ueberallAn() {
+  try { return schalterAn(UEBERALL_SCHALTER) === true; } catch { return false; }
+}
+function rueckbau() {
+  try { return schalterAn(RUECKBAU) === true; } catch { return false; }
+}
+
+/** Les profils du bureau d'une adresse d'hier : `dispo:<p>` → [p] ; `dispo` (tout le bureau) → les 15 ; autre → null. */
+export function bueroAdresse(an) {
+  const s = String(an || "");
+  if (s === "dispo") return [...BUERO_PROFILE];
+  if (s.startsWith("dispo:")) { const p = s.slice(6); return BUERO_PROFILE.includes(p) ? [p] : null; }
+  return null;
+}
+
+/**
+ * LA RÈGLE, PURE. `lot` : les cloches telles que l'émetteur les a écrites. `ziele` : { <katalog_id>: [profils] } (réponse
+ * du serveur, déjà Vertretung comprise). Rend le lot à envoyer : une cloche non concernée est rendue TELLE QUELLE (même
+ * objet) ; une cloche concernée devient une cloche par profil (même id, `an` changé), dans l'ordre de roles.js.
+ * `mehrere` : false quand le dépôt ne sait pas ranger deux adresses sous un même id (KV) → une seule adresse ou rien.
+ */
+export function glockenUmleiten(lot, ziele, opt = {}) {
+  return glockenUmleitenMitHerkunft(lot, ziele, opt).lot;
+}
+/** La même règle ; `von[j]` dit de quelle cloche de l'émetteur vient la j-ième cloche envoyée. */
+export function glockenUmleitenMitHerkunft(lot, ziele, { ersetzen = false, mehrere = true } = {}) {
+  const out = [];
+  const von = [];
+  const liste = Array.isArray(lot) ? lot : [];
+  for (let i = 0; i < liste.length; i += 1) {
+    const n = liste[i];
+    const vor = out.length;
+    umleitenEine(n, ziele, ersetzen, mehrere, out);
+    for (let j = vor; j < out.length; j += 1) von.push(i);
+  }
+  return { lot: out, von };
+}
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+/** La réponse du serveur pour une ligne : { profile: [...], konten?: [...] } (konten : seulement pour un compte du bureau). */
+function zielVon(ziele, zeile) {
+  const z = ziele && ziele[zeile];
+  if (!z || typeof z !== "object" || !Array.isArray(z.profile)) return null;
+  const profile = z.profile.filter((p) => BUERO_PROFILE.includes(p));
+  const konten = Array.isArray(z.konten) ? z.konten.filter((k) => typeof k === "string" && UUID.test(k)) : null;
+  return { profile, konten };
+}
+function umleitenEine(n, ziele, ersetzen, mehrere, out) {
+  const zeile = n && typeof n === "object" ? glockeZeile(n.typ) : null;
+  const alt = zeile ? bueroAdresse(n.an) : null;
+  const z = zeile ? zielVon(ziele, zeile) : null;
+  if (!alt || !z || !z.profile.length) { out.push(n); return; }
+  const nurDazu = !ersetzen || String(n.prioritaet || "").toLowerCase() === "kritisch";
+  let adressen;
+  if (z.konten) {
+    // RÈGLE DU PROFIL PRINCIPAL (Z1, 13.12) : les comptes dont le profil PRINCIPAL (drole) est celui de la ligne — jamais
+    // l'addition des profils secondaires. Aucun compte principal : personne ne serait prévenu → la cloche d'hier.
+    if (!z.konten.length) { out.push(n); return; }
+    adressen = [...(nurDazu ? [n.an] : []), ...z.konten.map((k) => "konto:" + k.toLowerCase())];
+  } else {
+    // envoyé depuis la Mitarbeiter-App : le serveur refuse `konto:` à un Mitarbeiter ; l'adresse de profil reste
+    const set = new Set(z.profile);
+    if (nurDazu) alt.forEach((p) => set.add(p));
+    adressen = BUERO_PROFILE.filter((p) => set.has(p)).map((p) => "dispo:" + p);
+    if (n.an === "dispo" && adressen.length === BUERO_PROFILE.length) { out.push(n); return; }
+  }
+  adressen = [...new Set(adressen)];
+  if (adressen.length === 1 && adressen[0] === n.an) { out.push(n); return; }
+  if (adressen.length > 1 && !mehrere) { out.push(n); return; }
+  for (const an of adressen) out.push(an === n.an ? n : { ...n, an });
+}
+
+// ------------------------------------------------------------
+//  LA LECTURE DES DESTINATAIRES (zwilling_glocke_ziele) — en mémoire deux minutes, par ligne.
+// ------------------------------------------------------------
+const ZIELE = new Map();   // katalog_id → { ziel: { profile, konten? }, am }
+export function _zieleVergessen() { ZIELE.clear(); }
+
+async function echtesRpc(name, args) {
+  const { supabase } = await import("../../supabase.js");
+  const { data, error } = await supabase.rpc(name, args);
+  if (error) throw error;
+  return data;
+}
+
+/** Les destinataires du jour pour ces lignes ; une ligne que le serveur n'a pas rendue reste absente (chemin d'hier). */
+export async function zieleLesen(ids, { rpc = echtesRpc, jetzt = Date.now() } = {}) {
+  const alle = [...new Set((ids || []).filter((x) => typeof x === "string" && /^[0-9a-f]{10}$/.test(x)))];
+  const out = {};
+  const fehlt = [];
+  for (const id of alle) {
+    const e = ZIELE.get(id);
+    if (e && jetzt - e.am < ZIELE_GUELTIG_MS) out[id] = e.ziel; else fehlt.push(id);
+  }
+  if (fehlt.length) {
+    let d = null;
+    try { d = await rpc("zwilling_glocke_ziele", { p_ids: fehlt }); } catch { d = null; }
+    if (d && typeof d === "object") {
+      for (const id of fehlt) {
+        const x = d[id];
+        if (!x || typeof x !== "object" || !Array.isArray(x.profile)) continue;
+        const ziel = Object.freeze({ profile: Object.freeze(x.profile.filter((p) => BUERO_PROFILE.includes(p))),
+          ...(Array.isArray(x.konten) ? { konten: Object.freeze(x.konten.filter((k) => typeof k === "string")) } : {}) });
+        ZIELE.set(id, { ziel, am: jetzt });
+        out[id] = ziel;
+      }
+    }
+  }
+  return out;
+}
+
+// ------------------------------------------------------------
+//  L'ACCROCHE AU DÉPÔT DE LA GLOCKE (une ligne en fin de notifications/repository.js, comme signalEinmalAnbringen).
+//  `sende` et `sendeAlle` passent par la règle ; le retrait, la lecture et les gestes ne changent pas.
+// ------------------------------------------------------------
+export function katalogGlockeAnbringen(repo, { backend = () => "", an = ueberallAn, ersetzen = rueckbau, rpc } = {}) {
+  if (!repo || typeof repo !== "object" || repo.__katalogUeberall) return repo;
+  const sende = repo.sende;
+  const sendeAlle = repo.sendeAlle;
+  if (typeof sende !== "function" || typeof sendeAlle !== "function") return repo;
+  const ein = () => { try { return an() === true; } catch { return false; } };
+  const gleich = (lot) => ({ lot, von: lot.map((_, i) => i) });
+  const umleiten = async (lot) => {
+    const ids = lot.map((n) => (n && typeof n === "object" ? glockeZeile(n.typ) : null)).filter((z, i) => z && bueroAdresse(lot[i].an));
+    if (!ids.length) return gleich(lot);
+    let ziele;
+    try { ziele = await zieleLesen(ids, rpc ? { rpc } : {}); } catch { return gleich(lot); }
+    let mehrere = false;
+    try { mehrere = backend() === "tables"; } catch { mehrere = false; }
+    let ers = false;
+    try { ers = ersetzen() === true; } catch { ers = false; }
+    return glockenUmleitenMitHerkunft(lot, ziele, { ersetzen: ers, mehrere });
+  };
+  // AUS : l'appel d'hier, sans même un tour de plus (la fonction n'est pas async : la promesse rendue est celle d'hier)
+  repo.sende = function sendeNachKatalog(n) {
+    if (!ein()) return sende.call(this, n);
+    return sendeAn.call(this, n);
+  };
+  async function sendeAn(n) {
+    const { lot } = await umleiten([n]);
+    if (lot.length === 1 && lot[0] === n) return sende.call(this, n);
+    if (lot.length === 1) return sende.call(this, lot[0]);
+    const r = await sendeAlle.call(this, lot);
+    return Array.isArray(r) && r.length ? r[0] : r;
+  }
+  repo.sendeAlle = function sendeAlleNachKatalog(liste) {
+    if (!ein()) return sendeAlle.call(this, liste);
+    return sendeAlleAn.call(this, liste);
+  };
+  async function sendeAlleAn(liste) {
+    const lot = Array.isArray(liste) ? liste.filter(Boolean) : [];
+    if (!lot.length) return sendeAlle.call(this, liste);
+    const { lot: neu, von } = await umleiten(lot);
+    if (neu.length === lot.length && neu.every((x, i) => x === lot[i])) return sendeAlle.call(this, liste);
+    const r = await sendeAlle.call(this, neu);
+    if (!Array.isArray(r)) return r;
+    // le retour suit le lot de l'ÉMETTEUR (une entrée par cloche écrite par lui : celle de sa première adresse)
+    const zurueck = lot.map((_, i) => r[von.indexOf(i)]);
+    // le compte rendu du serveur que porte le tableau (mitServerBericht, propriété non énumérable) suit aussi
+    for (const k of Object.getOwnPropertyNames(r)) {
+      if (/^\d+$/.test(k) || k === "length") continue;
+      const d = Object.getOwnPropertyDescriptor(r, k);
+      if (d) Object.defineProperty(zurueck, k, d);
+    }
+    return zurueck;
+  }
+  Object.defineProperty(repo, "__katalogUeberall", { value: true, enumerable: false });
+  return repo;
+}

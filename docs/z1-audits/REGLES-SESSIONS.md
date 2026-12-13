@@ -13,3 +13,19 @@ RÈGLES ABSOLUES (de la propriétaire de Josan GmbH, via Z1, coordinatrice) :
 - Bancs : `TZ=UTC npx vitest run <fichiers> --exclude '**/*-browser.test.*' --exclude '**/browser/**'` puis `TZ=Europe/Berlin` ; tout doit être vert dans les DEUX fuseaux. Installe d'abord les dépendances (npm ci). Si la mémoire manque, réduis --maxWorkers et passe par paquets.
 - Commits petits et fréquents, pousse régulièrement (git push -u origin <ta branche>, réessaie en cas d'erreur réseau) pour que rien ne se perde si ta session s'arrête.
 - Rapport final en français simple dans un fichier docs/z1-rapports/<ta branche sans le préfixe z1/>.md poussé sur ta branche : ce qui était rouge (fichier, cause), ce que tu as corrigé (fichier:ligne, sha), ce qui reste rouge et pourquoi, résultats UTC et Berlin chiffrés. Écris aussi ce rapport en dernier message.
+- ULTRA PREMIUM (exigence de la propriétaire, 13.12) : TOUT écran créé ou modifié doit être ultra premium. Cela veut dire :
+  - hiérarchie visuelle forte et chiffres clés lisibles d'un coup d'œil ;
+  - aucune grille à trous, aucune pastille minuscule, aucune répétition creuse (« in Ordnung » ×8) ;
+  - l'action principale évidente ;
+  - un état vide et un état d'échec élégants ;
+  - 390 et 1440 px, en clair et en sombre ;
+  - seulement les jetons et classes de design existants ;
+  - captures relues par toi-même jusqu'à ce que ce soit irréprochable.
+- Distribution des tâches : seul le PROFIL PRINCIPAL (drole) d'un compte compte, jamais la somme de ses profils secondaires (voir hotfix 2, clé fix:nur_hauptprofil_1213).
+- MONITEUR DU BUREAU (exigence de la propriétaire, 13.12) : l'écran de travail est un LG 34 pouces 21:9 incurvé, en 2560 × 1080 (WORTLAUT 489, docs/ANFORDERUNGEN-WORTLAUT.md l.8802). Tout écran créé ou touché doit :
+  - utiliser pleinement et harmonieusement la largeur de 2560 px : ni colonne étroite perdue au milieu, ni cartes étirées sur toute la largeur, ni grand vide ;
+  - organiser le contenu en colonnes ou en grille qui s'adaptent à la largeur ;
+  - tenir sans défilement de page à 1080 px de haut pour l'essentiel ;
+  - rester parfait sur un écran normal (1440, 1920) et à 390 px.
+  Captures obligatoires à 2560×1080, 1920×1080, 1440 et 390, en clair et en sombre.
+  La clé `ui:responsive_gesamt` est INTERDITE, ne l'allume jamais. L'adaptation se fait dans les composants eux-mêmes, avec les jetons existants. Ne touche jamais aux valeurs figées du bloc « WORTLAUT 489 » (cockpit, src/styles.js).

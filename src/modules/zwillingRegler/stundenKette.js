@@ -258,6 +258,8 @@ export function wochenMessen(weeks = [], opt = {}) {
 export function bedingungenMessen(faelle = [], einsaetze = []) {
   const geplant = einsaetze.filter((x) => x.geplant);
   return BEDINGUNGEN.map((b) => {
+    // correctif 13.12 (audit A) : une condition sans règle (System) n'est pas mesurée — « nicht gemessen », jamais « in Ordnung »
+    if (!b.regeln.length) return { key: b.key, label: b.label, profil: b.profil, faelle: null, stunden: null, einheit: null, gemessen: false };
     const eigene = (faelle || []).filter((f) => f && b.regeln.includes(f.regel) && !f.nichtGemessen);
     let stunden = 0, verbunden = 0;
     const gezaehlt = new Set();
@@ -272,4 +274,15 @@ export function bedingungenMessen(faelle = [], einsaetze = []) {
     return { key: b.key, label: b.label, profil: b.profil, faelle: faelleZahl,
       stunden: b.stunden && verbunden ? R1(stunden) : null, einheit: b.stunden && verbunden ? "h" : "Fälle" };
   });
+}
+
+/** Correctif 13.12 (audit A) — UNE CONDITION BLOQUE DES HEURES À VENIR. Les Schichten sur lesquelles se mesurent les
+ *  conditions : d'aujourd'hui (compris) aux 4 semaines suivantes, SÉPARÉMENT de la chaîne (qui ne compte que le passé,
+ *  `bis: heute`). `weeks` : le plan lu (semaine en cours, précédente et les 4 suivantes). */
+export const BEDINGUNG_TAGE = 28;
+export function bedingungsEinsaetze(weeks = [], heute = "", opt = {}) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(heute || ""))) return [];
+  const bis = new Date(`${heute}T12:00:00Z`); bis.setUTCDate(bis.getUTCDate() + BEDINGUNG_TAGE);
+  const ende = bis.toISOString().slice(0, 10);
+  return wochenMessen(weeks, { ...opt, bis: ende }).einsaetze.filter((x) => x.iso >= heute && x.iso <= ende);
 }

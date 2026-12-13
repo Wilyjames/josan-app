@@ -24,7 +24,7 @@
 import { ttFor } from "../../i18n.js";
 import { sperrText } from "../../modules/einsatzsteuerung/logic.js";
 import { SPRACHEN, FRAGE, SITUATION, MELDUNG } from "./faktenraum.js";
-import { FACH_FRAGEN, fachSaetze } from "./fachsaetze.js";
+import { FACH_FRAGEN, fachSaetze } from "./fachsaetze.js"; import { auftragGesten } from "./wissen/vollHandeln.js";   // Z1 josan:voll_handeln_1213 : les Aufträge proposés par une réponse de domaine (AUS : aucun)
 
 const LOCALE = Object.freeze({ de: "de-DE", fr: "fr-FR", en: "en-GB", tr: "tr-TR", pl: "pl-PL", ro: "ro-RO" });
 
@@ -356,8 +356,8 @@ export function formulieren(ergebnis, sprache = "de") {
     satz(a.kopf || "", null, "frage", !a.gemessen, { kopf: true, quelleText: q });
     for (const z of a.zeilen || []) satz(z.text, null, "frage", false, { block: a.domain === "hilfe" ? "beispiele" : true, quelleText: q });   // « Was kannst du? » : des exemples, pas des faits
     if (a.grenze) satz(a.grenze, null, "frage", true, { quelleText: q });
-    const gesten = a.ziel && a.ziel.view
-      ? [{ id: `wissen_${a.domain}`, art: "navigation", label: `${q} öffnen`, ziel: a.ziel }] : [];
+    const gesten = [...(a.ziel && a.ziel.view
+      ? [{ id: `wissen_${a.domain}`, art: "navigation", label: `${q} öffnen`, ziel: a.ziel }] : []), ...auftragGesten(a)];   // Z1 josan:voll_handeln_1213 : sans a.auftraege (AUS), la même liste
     return { sprache: lang, art: "antwort", saetze, gesten: gestenText(gesten) };
   }
 

@@ -14,12 +14,12 @@ import { raccord7An } from "../raccord7/schalter.js"; import StimmeGesamt from "
 
 const CSS = `
 .zst{display:flex;flex-direction:column;gap:8px;min-width:0}
-.zst-satz{margin:0;font-size:13.5px;font-weight:600;line-height:1.45;overflow-wrap:anywhere}
-.zst-satz small{display:block;font-size:12px;font-weight:500;color:var(--tx-muted)}
-.zst-k{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;max-width:100%;min-height:36px;padding:0 12px;box-sizing:border-box;border:1px solid transparent;border-radius:999px;background:var(--tinte);color:var(--flaeche);font:inherit;font-size:13px;font-weight:600;cursor:pointer;text-align:left;overflow-wrap:anywhere}
+.zst-satz{margin:0;font-size:var(--fs-md);font-weight:600;line-height:1.45;overflow-wrap:anywhere}
+.zst-satz small{display:block;font-size:var(--fs-sm);font-weight:500;color:var(--tx-muted)}
+.zst-k{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;max-width:100%;min-height:36px;padding:0 12px;box-sizing:border-box;border:1px solid transparent;border-radius:999px;background:var(--tinte);color:var(--flaeche);font:inherit;font-size:var(--fs-md);font-weight:600;cursor:pointer;text-align:left;overflow-wrap:anywhere}
 .zst-k:focus-visible{outline:2px solid var(--akzent);outline-offset:2px}
 .zst-warum{margin:0;padding:0 0 0 14px;border-left:2px solid var(--linie);list-style:none;display:flex;flex-direction:column;gap:3px}
-.zst-warum li{font-size:12px;line-height:1.45;color:var(--tx-body);overflow-wrap:anywhere}
+.zst-warum li{font-size:var(--fs-sm);line-height:1.45;color:var(--tx-body);overflow-wrap:anywhere}
 @media(pointer:coarse){.zst-k{min-height:44px}}
 `;
 
@@ -38,7 +38,7 @@ export default function ZwillingStimme({ onGehZu = null, an = undefined, stand =
     <section className="jt-zwilling zst" data-anker="josan-tiroir-zwilling" aria-label={tt("Zwilling auf diesem Schirm")}>
       <style>{CSS}</style>
       <h3 className="jt-h">{tt("Zwilling auf diesem Schirm")}</h3>
-      <p className="zst-satz">{satz}<small>{tt(s.modul)} · {tt(s.satz)}</small></p>
+      <p className="zst-satz">{satz}<small>{tt(s.modul)} · {tt(s.satz)}{s.geplant ? ` (${tt("geplant")})` : ""}</small></p>
       {s.beste && typeof onGehZu === "function" ? (
         <button type="button" className="zst-k" data-geste="beste-aktion"
           onClick={() => onGehZu({ view: st.view, anker: s.beste.anker || null })}>{tt("Zuerst")}: {tt(s.beste.text)}</button>
