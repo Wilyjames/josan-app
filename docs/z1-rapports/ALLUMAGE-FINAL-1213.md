@@ -187,6 +187,6 @@ Préparation seulement : rien n'est posé ni allumé par cette session.
 
 Audit t6 Q7n (a6ac8ec39b) : conformes 640700 (rendue), 696150, 696200, 696300, 730200, 730300, 730700, 730800 ; arbre fusionné q7c 17/19 (Q7o edc3212fc2) : rouges 730500 (search_path, corrigée depuis par Z1 5913c07b92, à réauditer) et la sorte « plan » (730400 × 700000) ; à auditer : 730400 corrigée (union des sortes), 700000 (F2b via HF3), 730500 corrigée, 730900, 731000, 740100 ; 730600 conforme (t6, + 2328ebb9c3).
 
-Toutes les clés neuves vont en pose 2, sauf la clé propre de la ligne 163 (Notation → classement des candidats, t3) : elle reste éteinte et son allumage est la décision de la propriétaire (Z1, 14:53). `zwilling:material_klassement_1213` est retirée (t3 f80b14ce87 : le tri passe sous `zwilling:q3_konzept_1213`).
+Toutes les clés neuves vont en pose 2, sauf la clé propre de la ligne 163 (Notation → classement des candidats, t3) : elle reste éteinte et son allumage est la décision de la propriétaire (Z1, 14:53) : `zwilling:notation_im_rang_1213`, t3 9a6851a102. `zwilling:material_klassement_1213` est retirée (t3 f80b14ce87 : le tri passe sous `zwilling:q3_konzept_1213`).
 
 Q7c est rouge sur l'arbre fusionné tant que 730700, 730500 (corrigée) et 696150 ne sont pas versées : c'est voulu (Z1, 14:48).
