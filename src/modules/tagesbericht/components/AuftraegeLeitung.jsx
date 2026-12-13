@@ -46,7 +46,7 @@ function heuteBei(funktionId, heute, stamm) {
 }
 
 /** @param {{ heute?: string }} props */
-export default function AuftraegeLeitung({ heute: heuteVorgabe } = {}) {
+export default function AuftraegeLeitung({ heute: heuteVorgabe, onLage = null } = {}) {   // HF4 (13.12) : onLage (clé zwilling:digzw_premium_1213 ; absent : rien)
   const heute = heuteVorgabe || heuteIso();
   const { stamm } = useStamm();
   const [daten, setDaten] = useState(null);
@@ -78,6 +78,7 @@ export default function AuftraegeLeitung({ heute: heuteVorgabe } = {}) {
   const abteilungen = useMemo(() => new Map(((daten && daten.abteilungen) || []).map((x) => [x.funktion_id, x.rolle])), [daten]);
   const liste = (daten && daten.auftraege) || [];
   const uebersicht = useMemo(() => auftragUebersicht(liste), [liste]);
+  useEffect(() => { if (typeof onLage === "function") onLage({ liste: (daten && daten.auftraege) || [], fehler: ladeFehler || null, laedt: !daten && !ladeFehler }); }, [onLage, ladeFehler, daten]);   // HF4
   const rolle = rolleWahl || abteilungen.get(form.funktion) || "";
   const gespeicherteRolle = abteilungen.get(form.funktion) || "";
   const gelesen = daten != null;   // sans lecture, les Abteilungen sont INCONNUES (jamais « vides »)
