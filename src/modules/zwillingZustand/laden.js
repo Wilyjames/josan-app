@@ -6,6 +6,7 @@
 // ============================================================
 import { useEffect, useSyncExternalStore } from "react";
 import { zustandAn, zustandSetzen, zustandAbonnieren, zustandVersion, zustandTorSetzen, GESCHUETZT } from "./zustand.js";
+import { ausfallBrueckeLaden } from "./ausfall.js";   // aucun effet au chargement : le pont ne se pose que dans useZwillingZustand, clé AN
 
 export const LESEN_MS = 2 * 60 * 1000;
 
@@ -79,7 +80,7 @@ export function useZwillingZustand() {
     const t = setInterval(lies, LESEN_MS);
     const sicht = () => { if (typeof document !== "undefined" && document.visibilityState === "visible") lies(); };
     if (typeof document !== "undefined") document.addEventListener("visibilitychange", sicht);
-    import("./ausfall.js").then((m) => m.ausfallBrueckeLaden()).catch(() => { /* la file reste lisible sans le pont */ });   // correctif 13.12 : l'Ausfall sans motif
+    Promise.resolve().then(() => ausfallBrueckeLaden()).catch(() => { /* la file reste lisible sans le pont */ });   // rouge-t3 : import statique (un morceau de 1,5 Ko de plus dépassait MAX_ASSETS 140 de public/sw.js, le build échouait)   // correctif 13.12 : l'Ausfall sans motif
     return () => { aus = true; clearInterval(t); zustandTorSetzen(null); if (typeof document !== "undefined") document.removeEventListener("visibilitychange", sicht); };
   }, [an]);
   return useSyncExternalStore(zustandAbonnieren, zustandVersion, zustandVersion);

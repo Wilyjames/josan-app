@@ -1,7 +1,7 @@
 // ============================================================
 //  Z1 · HOTFIX 3 (13.12.2026) — SCÈNE « Regler & Simulation » AVANT / APRÈS (captures). DONNÉES INVENTÉES, aucun réseau.
 //  La page du menu « Regler » (ReglerAnsicht), comme la capture de la prod, sous la VRAIE feuille de l'app.
-//  ?tab=ziele|szenarien|autonomie|uebersicht|verlauf|ziel · ?premium=1 (zwilling:regler_premium_1213)
+//  ?tab=ziele|glieder|fristen|szenarien|vergleich|autonomie|uebersicht|verlauf|ziel (les trois du Regler complet : clés de fix2 allumées) · ?premium=1 (zwilling:regler_premium_1213)
 //  ?wahr=1 (fix:stundenkette_wahrheit_1213, HF1) · ?dark=1 · ?leer=1 (états vides) · ?fehler=1 (échec) · ?drole=lohn (sans droits)
 //  ?ab=1 (Szenarien : A et B marqués) · ?sim=1 (Szenarien : Ersatz durchgespielt ; Ziel : variante durchgespielt) · ?auf=1 (Ziele : tout déplié)
 // ============================================================
@@ -12,6 +12,7 @@ import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
 import { _readFromFuerBank } from "../../../../data/backendFlag.js";
 import { setDurchfuehrung, setBestaetigungsTor } from "../../../../lib/woche.js";
 import { ReglerAnsicht } from "../../etape7/ReglerSeite.jsx";
+import { leitstandLeserSetzen } from "../../leitstand/laden.js";
 import * as K from "../hotfix-kette-1213.welt.js";
 import * as R from "../hotfix-regler-1213.welt.js";
 import KATALOG from "../../../../../docs/ZWILLING-1213/KATALOG-1213.json";
@@ -20,7 +21,8 @@ const q = new URLSearchParams(location.search);
 setDemo(true);
 if (q.get("dark") === "1") document.documentElement.dataset.theme = "dark";
 const karte = { "zwilling:regler_1213": "an", "zwilling:stundenkette_1213": "an", "tagesbericht:design": "an",
-  ...(q.get("premium") === "1" ? { "zwilling:regler_premium_1213": "an" } : {}), ...(q.get("wahr") === "1" ? { "fix:stundenkette_wahrheit_1213": "an" } : {}) };
+  "zwilling:leitstand_voll_1213": "an", "zwilling:fristen_wirken_1213": "an",
+  ...(q.get("premium") === "1" ? { "zwilling:regler_premium_1213": "an" } : {}), ...(q.get("wahr") === "1" ? { "fix:stundenkette_wahrheit_1213": "an" } : {}), ...(q.get("q6") === "1" ? { "zwilling:q6_konzept_1213": "an" } : {}), ...(q.get("q2") === "1" ? { "zwilling:q2_konzept_1213": "an" } : {}) };
 schalterLeserSetzen(() => karte); _readFromFuerBank(karte);
 const s = document.createElement("style"); s.textContent = css; document.head.appendChild(s);
 // comme en prod (HF1) : la porte de Bestätigung branchée, et un état de Durchführung VIDE posé au démarrage
@@ -29,6 +31,8 @@ setDurchfuehrung({});
 
 const LEITUNG = q.get("drole") !== "lohn";
 const LEER = q.get("leer") === "1";
+const HEUTE = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });
+leitstandLeserSetzen(async () => R.leitstand(HEUTE, LEER));
 const LESEN = R.lesen(LEITUNG, LEER);
 const AUTO = { zeilen: LEER ? [] : KATALOG.slice(0, 400).map((z, i) => ({ id: z.id, d: z.d, m: z.m, b: z.b, e: z.e, art: z.art, v: z.v,
   stufe: z.m === "lohn" ? 1 : z.art === "aktion" ? (i % 17 === 0 ? 3 : 2) : 1, grenze: z.m === "lohn" ? 1 : z.d === "geld" ? 3 : 4, gesetzt: i % 17 === 0,
@@ -58,3 +62,17 @@ if (tab === "ziel" && q.get("sim") === "1") spaeter(() => {
   klick('[data-parameter="tankkontrolle#2"] .zr-variante, [data-parameter="tankkontrolle#2"] .zrg-chip', (b) => b.textContent.startsWith("5"));
   spaeter(() => klick('[data-geste="simulieren"]'), 80);
 }, 300);
+if (tab === "vergleich" && q.get("sim") === "1") spaeter(() => {
+  klick('[data-szenario-seite="A"] .zrv-chip, [data-szenario-seite="A"] .zrg-chip', (b) => b.textContent.startsWith("100"));
+  spaeter(() => { klick('[data-szenario-seite="B"] .zrv-chip, [data-szenario-seite="B"] .zrg-chip', (b) => b.textContent.startsWith("150")); spaeter(() => klick('[data-geste="vergleich-rechnen"]'), 80); }, 60);
+}, 400);
+// Q2 (13.12) : ?q2=1&nb=1 — A « drei Sipo krank » (100 SI × 3), B « Neue Baustelle » (4 Personen × 5 Tage), durchgespielt
+if (tab === "vergleich" && q.get("nb") === "1") spaeter(() => {
+  klick('[data-szenario-seite="A"] .zrv-chip', (b) => b.textContent.startsWith("100"));
+  spaeter(() => klick('[data-szenario-seite="A"] .zrv-chip', (b) => b.textContent === "3"), 40);
+  spaeter(() => klick('[data-szenario-seite="B"] .zrv-chip', (b) => b.textContent === "Neue Baustelle"), 80);
+  spaeter(() => klick('[data-szenario-seite="B"] .zrv-chip', (b) => b.textContent === "4"), 140);
+  spaeter(() => klick('[data-szenario-seite="B"] [aria-label="Tage"] .zrv-chip', (b) => b.textContent === "5"), 200);
+  spaeter(() => klick('[data-geste="vergleich-rechnen"]'), 280);
+}, 400);
+if (tab === "fristen" && q.get("sim") === "1") spaeter(() => klick('[data-frist="objektiv:plan_bestaetigt"] .zpl-knopf, [data-frist="objektiv:plan_bestaetigt"] .zrg-knopf'), 300);

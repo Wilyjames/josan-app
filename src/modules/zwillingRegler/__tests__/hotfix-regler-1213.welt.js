@@ -61,7 +61,7 @@ export const VERLAUF = [
   { art: "soll", ziel: "ablauf_fristgerecht:tankkontrolle", vorher: null, nachher: { wert: 95 }, von_profil: "master", am: "2026-12-09T08:15:00Z" },
 ];
 export const lesen = (darf = true, leer = false) => ({
-  ziele: leer ? [] : ZIELE, matrix: leer ? [] : MATRIX, fristen: [], szenarien: leer ? [] : SZENARIEN, verlauf: leer ? [] : VERLAUF,
+  ziele: leer ? [] : ZIELE, matrix: leer ? [] : MATRIX, fristen: leer ? [] : FRISTEN, szenarien: leer ? [] : SZENARIEN, verlauf: leer ? [] : VERLAUF,
   darf_regeln: darf, darf_autonomie: darf, tag: "2026-12-13",
 });
 export function vorschau(art, eingaben) {
@@ -81,3 +81,43 @@ export function vorschau(art, eingaben) {
   for (const p of abw) { const ziel = vt[p] || (p === "fuhrpark" ? "einsatzleiter" : p === "kraftstoff" ? "fuhrpark" : null); if (ziel && !abw.includes(ziel)) sim[ziel] += heute[p]; else ohne += Math.round(heute[p] / 10); sim[p] = 0; }
   return { art: "vertretung", heute: { je_profil: heute, ohne_empfaenger: 6 }, simuliert: { je_profil: sim, ohne_empfaenger: abw.length ? Math.max(0, ohne - 6) : 6 } };
 }
+
+// ------------------------------------------------------------
+//  Le Regler complet (fix2 : Glieder, Fristen, Vergleich) — la lecture du Leitstand, INVENTÉE. Les parts de la chaîne sur
+//  8 semaines : Bestätigt glisse sous son Soll (le goulot), Nachgewiesen tient à peine, Freigegeben et Bilanz sans mesure.
+// ------------------------------------------------------------
+export const FRISTEN = [
+  { art: "objektiv", element: "plan_bestaetigt", portee: "firma", portee_ref: "", wert: 3, einheit: "tage", herkunft: "leitung" },
+  { art: "vorwarnung", element: "abfahrt", portee: "profil", portee_ref: "einsatzleiter", wert: 96, einheit: "stunden", herkunft: "leitung" },
+];
+const isoPlus = (iso, n) => { const d = new Date(`${iso}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const montag = (iso) => { const d = new Date(`${iso}T12:00:00Z`); return isoPlus(iso, -((d.getUTCDay() + 6) % 7)); };
+const leer = (i, uhr) => ({ uhrzeit: uhr, kunde: "", anr: "", ln: "", lo: "", re: "", status: "", kritisch: "", tp: "", ap: "", pnr: "", shareId: "", sap: "", sid: `s-${i}` });
+const block = (titel, tage, n, sid0, fn) => ({
+  titles: Array.from({ length: 7 }, (_, d) => (tage.includes(d) ? titel : "")),
+  days: Array.from({ length: 7 }, (_, d) => leer(`${sid0}-${d}`, tage.includes(d) ? "06:00-14:30 P30" : "")),
+  pers: Array.from({ length: n }, (_, i) => ({ perDay: Object.fromEntries(tage.map((d) => [d, { gemeldet: `Person ${sid0}${i} (erfunden)`, funktion: i === 0 ? "150" : fn }])) })),
+});
+/** Les semaines du plan : la précédente, la courante, la prochaine (lundi en ISO comme la lecture de l'app). */
+export function planWochen(heute) {
+  const mo = montag(heute);
+  return [-7, 0, 7].map((k, i) => ({ tag: `KW-erfunden-${i}`, monday: isoPlus(mo, k),
+    blocks: [block("Baustelle Nord · Gleis 3", [0, 1, 2, 3], 4, `n${i}`, "100"), block("Baustelle Süd · Weiche 12", [0, 1, 2], 3, `s${i}`, "120")] }));
+}
+const ANTEILE = { 2: [0.99, 0.99, 0.98, 0.99, 0.99, 0.98, 0.99, 0.99], 3: [0.97, 0.96, 0.95, 0.94, 0.93, 0.92, 0.9, 0.88], 4: [0.94, 0.95, 0.94, 0.95, 0.93, 0.94, 0.95, 0.94], 5: [0.86, 0.87, 0.88, 0.86, 0.87, 0.88, 0.89, 0.88] };
+export function historie(heute) {
+  const mo = montag(heute);
+  const z = [];
+  for (let w = 0; w < 8; w++) {
+    const m = isoPlus(mo, -7 * (8 - w));
+    z.push({ montag: m, glied: 1, stunden: 320 });
+    for (const nr of [2, 3, 4, 5]) z.push({ montag: m, glied: nr, stunden: Math.round(320 * ANTEILE[nr][w] * 10) / 10 });
+  }
+  return z;
+}
+/** La lecture complète (leitstandLesen) pour les scènes et les bancs ; `leer` : aucune semaine mesurée. */
+export const leitstand = (heute, leer2 = false) => ({
+  weeks: planWochen(heute), lnState: {}, istState: {}, projekte: [], lvMeldungen: null,
+  soll: { soll: [{ ziel: "gesamt", wert: 0.9, einheit: "anteil", art: "ersetzt" }, { ziel: "glied:3", wert: 0.95, einheit: "anteil", art: "ersetzt" }, { ziel: "glied:5", wert: 0.9, einheit: "anteil", art: "ersetzt" }], darf_regeln: true },
+  historie: { zeilen: leer2 ? [] : historie(heute) }, fristen: FRISTEN, quellen: {}, stand: `${heute}T09:00:00Z`,
+});

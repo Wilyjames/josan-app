@@ -162,7 +162,7 @@ export const REGLER_CSS = `
 .zr-fehlt[data-zustand=grenze],.zr-fehlt[data-zustand=spaeter]{color:var(--tbd-muted)}
 
 /* — ÜBERSICHT — */
-.zr-ue-kopf,.zr-ue-zeile{display:grid;grid-template-columns:minmax(0,1.4fr) 70px minmax(0,1.2fr) 70px minmax(0,1.6fr);align-items:center;gap:var(--tbd-s3);padding:var(--tbd-s3) var(--tbd-s5)}
+.zr-ue-kopf,.zr-ue-zeile{display:grid;grid-template-columns:minmax(0,1.1fr) 70px minmax(0,1fr) 70px minmax(0,2.2fr);align-items:center;gap:var(--tbd-s3);padding:var(--tbd-s3) var(--tbd-s5)}
 .zr-ue-kopf>span:nth-child(2),.zr-ue-kopf>span:nth-child(4),.zr-ue-zeile>span:nth-child(2),.zr-ue-zeile>span:nth-child(4){text-align:right}
 .zr-ue-zeile{font-size:var(--tbd-t-sm)}
 .zr-ue-zeile[data-abwesend]{background:color-mix(in oklab,var(--tbd-warn-fl) 55%,var(--tbd-card))}
@@ -171,7 +171,9 @@ export const REGLER_CSS = `
 .zr-ue-profil small{font-size:var(--tbd-t-xs);color:var(--tbd-muted)}
 .zr-ue-zeilen{display:flex;flex-direction:column;gap:4px;min-width:0}
 .zr-ue-zeilen>span{display:flex;justify-content:space-between;gap:var(--tbd-s2);font-size:var(--tbd-t-xs);color:var(--tbd-muted)}
-.zr-ue-zeilen>span b{color:var(--tbd-ink);font-weight:750}
+.zr-ue-zeilen>span b{color:var(--tbd-ink);font-weight:750;white-space:nowrap}
+/* Z1 HF2 (13.12) : « Zeilen und Stufen » a la plus grande part de la ligne (les niveaux tiennent sur une ligne à 1920 en page) ; le total ne se coupe jamais */
+.zr-ue-zeilen>span>span{min-width:0}
 .zr-ue-vertretung{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @container zpl (max-width:760px){
   .zr-ue-kopf{display:none}
@@ -206,12 +208,6 @@ export const REGLER_CSS = `
   .zpl:is([data-anker="zwilling.regler.premium.ziele"],[data-anker="zwilling.regler.premium.szenarien"],[data-anker="zwilling.regler.premium.ziel"]){display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start;column-gap:var(--tbd-s5)}
   .zpl:is([data-anker="zwilling.regler.premium.ziele"],[data-anker="zwilling.regler.premium.szenarien"],[data-anker="zwilling.regler.premium.ziel"])>:is(style,.zpl-held,.zpl-zahlen,.zpl-knopf,.zpl-leer,.zpl-skelett){grid-column:1/-1}
   .zpl[data-anker="zwilling.regler.premium.ziel"]{grid-auto-flow:row dense}
-  .zpl:is([data-anker="zwilling.regler.premium.autonomie"],[data-anker="zwilling.regler.premium.uebersicht"]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);grid-template-rows:auto 1fr;align-items:start;column-gap:var(--tbd-s5)}
-  .zpl:is([data-anker="zwilling.regler.premium.autonomie"],[data-anker="zwilling.regler.premium.uebersicht"])>.zpl-karte:last-of-type{grid-column:2;grid-row:1/span 2}
-  .zpl:is([data-anker="zwilling.regler.premium.autonomie"],[data-anker="zwilling.regler.premium.uebersicht"])>:is(.zpl-held,.zpl-zahlen,.zpl-karte:not(:last-of-type)){grid-column:1}
-  .zpl[data-anker="zwilling.regler.premium.uebersicht"]>.zpl-zahlen{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .zpl[data-anker="zwilling.regler.premium.uebersicht"]{grid-template-rows:auto auto 1fr}
-  .zpl[data-anker="zwilling.regler.premium.uebersicht"]>.zpl-karte:last-of-type{grid-row:1/span 3}
   .zpl[data-anker="zwilling.regler.premium.autonomie"] .zr-stufen-leg{grid-template-columns:repeat(2,minmax(0,1fr))}
   .zpl[data-anker="zwilling.regler.premium.autonomie"] .zr-auto{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
   .zpl[data-anker="zwilling.regler.premium.autonomie"] .zr-auto>li{grid-template-columns:minmax(0,1fr)}
@@ -222,6 +218,136 @@ export const REGLER_CSS = `
   .zpl[data-anker="zwilling.regler.premium.verlauf"] .zr-tage{display:grid;grid-template-columns:repeat(auto-fill,minmax(560px,1fr));align-items:start;gap:var(--tbd-s5)}
 }
 
+/* — Z1 HF2 (13.12) : Übersicht et Selbstständigkeit passent en deux colonnes selon la LARGEUR RÉELLE du Regler (conteneur zp, le cadre premium autour de .zpl — un conteneur ne se règle pas lui-même),
+     plus selon l'écran : le Regler en fenêtre garde 1180 px même sur le 2560 × 1080, sa colonne de tête tombait à ~370 px (titre
+     coupé mot à mot). En deux colonnes, la tête s'empile (titre, phrase, puis le chiffre) dans sa colonne. — */
+@container zp (min-width:1500px){
+  .zpl:is([data-anker="zwilling.regler.premium.autonomie"],[data-anker="zwilling.regler.premium.uebersicht"]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);grid-template-rows:auto 1fr;align-items:start;column-gap:var(--tbd-s5)}
+  .zpl:is([data-anker="zwilling.regler.premium.autonomie"],[data-anker="zwilling.regler.premium.uebersicht"])>.zpl-karte:last-of-type{grid-column:2;grid-row:1/span 2}
+  .zpl:is([data-anker="zwilling.regler.premium.autonomie"],[data-anker="zwilling.regler.premium.uebersicht"])>:is(.zpl-held,.zpl-zahlen,.zpl-karte:not(:last-of-type)){grid-column:1}
+  .zpl[data-anker="zwilling.regler.premium.uebersicht"]>.zpl-zahlen{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .zpl[data-anker="zwilling.regler.premium.uebersicht"]{grid-template-rows:auto auto 1fr}
+  .zpl[data-anker="zwilling.regler.premium.uebersicht"]>.zpl-karte:last-of-type{grid-row:1/span 3}
+  .zpl:is([data-anker="zwilling.regler.premium.autonomie"],[data-anker="zwilling.regler.premium.uebersicht"])>.zpl-held{grid-template-columns:minmax(0,1fr);align-items:start;gap:var(--tbd-s4)}
+  .zpl:is([data-anker="zwilling.regler.premium.autonomie"],[data-anker="zwilling.regler.premium.uebersicht"])>.zpl-held .zpl-held-zahl{align-items:flex-start;text-align:left;min-width:0;padding-top:var(--tbd-s4);border-top:1px solid var(--tbd-line-weich)}
+}
+
+/* — GLIEDER (Regler complet) : la chaîne d'un coup d'œil puis chaque maillon, dépliable — */
+.zpl .zp-kette{margin:0}
+.zrv-erst{padding:0;overflow:hidden}
+.zrv-erst>.zp-erst{margin:0;border:0;border-radius:inherit}
+/* kit D1 (premium/stil.js l. 66-68) : une règle tronquée met chaque valeur en rouge — ici seule la valeur d'un goulot l'est */
+.zpl .zp-glied-wert{color:var(--tbd-muted)}
+.zpl .zp-glied[data-stand=gefahr] .zp-glied-wert{color:var(--tbd-gefahr)}
+.zpl .zp-glied[data-stand=warn] .zp-glied-wert{color:var(--tbd-warn)}
+.zrv-kopf .zr-name small{white-space:normal;overflow:visible}
+.zrv-glieder{display:flex;flex-direction:column;gap:var(--tbd-s2);margin:0;padding:0;list-style:none}
+.zrv-glied{display:flex;flex-direction:column;min-width:0;border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-l);background:var(--tbd-card)}
+.zrv-glied[data-stand=ungemessen]{background:var(--tbd-bg)}
+.zrv-glied[data-engpass]{border:2px solid var(--tbd-gefahr);box-shadow:0 0 0 4px color-mix(in oklab,var(--tbd-gefahr) 12%,transparent)}
+.zrv-glied[data-engpass] .zr-nr{background:var(--tbd-gefahr);color:#fff}
+.zrv-glied[data-stand=ungemessen] .zr-nr{background:var(--tbd-line-weich);color:var(--tbd-muted)}
+.zrv-kopf{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name zahl" "balken balken" "status status";align-items:center;gap:var(--tbd-s2) var(--tbd-s3);width:100%;min-width:0;padding:var(--tbd-s3) var(--tbd-s4);border:0;border-radius:inherit;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.zrv-kopf>.zr-name{grid-area:name}.zrv-kopf>.zpl-balken{grid-area:balken}.zrv-kopf>.zr-zahl{grid-area:zahl}
+.zrv-status{grid-area:status;display:flex;flex-wrap:wrap;align-items:center;gap:6px var(--tbd-s3);min-width:0}
+@container zpl (min-width:760px){.zrv-kopf{grid-template-columns:minmax(190px,240px) minmax(0,1fr) minmax(150px,180px) minmax(170px,210px);grid-template-areas:"name balken zahl status"}.zrv-status{flex-direction:column;align-items:flex-start;gap:4px}}
+.zrv-kopf[aria-expanded=true]{border-bottom:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-l) var(--tbd-r-l) 0 0}
+.zrv-mehr{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--tbd-s3);padding:var(--tbd-s4)}
+.zrv-drei{grid-template-columns:repeat(3,minmax(0,1fr))}
+@container zpl (min-width:760px){.zrv-drei{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.zrv-drei .zpl-zahl{padding:var(--tbd-s3)}
+.zrv-drei .zpl-zahl small{overflow-wrap:anywhere}
+.zrv-hebel-kopf{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px var(--tbd-s3)}
+.zrv-hebel-kopf b{font-size:var(--tbd-t-sm);font-weight:750;color:var(--tbd-ink)}
+.zrv-hebel-kopf small{font-size:var(--tbd-t-xs);color:var(--tbd-muted)}
+.zrv-quer{display:flex;flex-direction:column;gap:2px;margin:0;padding:var(--tbd-s3);border-radius:var(--tbd-r);border:1px dashed var(--tbd-line);font-size:var(--tbd-t-sm);color:var(--tbd-body)}
+.zrv-quer b{font-size:var(--tbd-t-xs);font-weight:750;color:var(--tbd-gold-tief)}
+.zrv-quer small{font-size:var(--tbd-t-xs);color:var(--tbd-muted)}
+.zrv-hebel{display:flex;flex-direction:column;gap:var(--tbd-s2);margin:0;padding:0;list-style:none}
+.zrv-hebel>li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:var(--tbd-s2) var(--tbd-s4);padding:var(--tbd-s3);border-radius:var(--tbd-r);background:var(--tbd-bg);min-width:0}
+.zrv-hebel-text,.zrv-hebel-wert{display:flex;flex-direction:column;gap:2px;min-width:0}
+.zrv-hebel-text b{font-size:var(--tbd-t-sm);font-weight:700;line-height:1.35;color:var(--tbd-ink);overflow-wrap:anywhere}
+.zrv-hebel-text small,.zrv-hebel-wert small{font-size:var(--tbd-t-xs);color:var(--tbd-muted)}
+.zrv-hebel-wert{align-items:flex-end;text-align:right}
+.zrv-hebel-wert b{font-size:var(--tbd-t-md);font-weight:800;white-space:nowrap;color:var(--tbd-ink)}
+
+/* — FRISTEN — */
+.zrv-fristen-raster{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--tbd-s5);align-items:start;min-width:0}
+@container zpl (min-width:1000px){.zrv-fristen-raster{grid-template-columns:minmax(0,1.7fr) minmax(380px,1fr);grid-template-rows:auto 1fr}.zrv-fristen-raster>.zpl-held{grid-column:2;grid-row:1}.zrv-fristen-raster>.zrv-form{grid-column:2;grid-row:2}.zrv-fristen-raster>[data-anker="zwilling.regler.fristen"]{grid-column:1;grid-row:1/span 2}}
+.zrv-fristen{display:flex;flex-direction:column;gap:var(--tbd-s2);margin:0;padding:0;list-style:none}
+.zrv-frist{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:var(--tbd-s2) var(--tbd-s4);padding:var(--tbd-s3) var(--tbd-s4);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-l);background:var(--tbd-card);min-width:0}
+.zrv-frist[data-eigen]{border-left:4px solid var(--tbd-gold)}
+.zrv-frist[data-gewaehlt]{border-color:var(--tbd-ink);box-shadow:var(--tbd-schatten)}
+.zrv-frist-text{display:flex;flex-direction:column;gap:4px;min-width:0}
+.zrv-frist-oben{display:flex;flex-wrap:wrap;align-items:center;gap:6px var(--tbd-s2);min-width:0}
+.zrv-frist-oben small,.zrv-frist-text>small{font-size:var(--tbd-t-xs);color:var(--tbd-muted)}
+.zrv-frist-text>b{font-size:var(--tbd-t-md);font-weight:700;line-height:1.35;color:var(--tbd-ink);overflow-wrap:anywhere}
+.zrv-frist-wert{display:flex;flex-direction:column;align-items:flex-end;gap:2px;min-width:0;text-align:right}
+.zrv-frist-wert>b{font-size:var(--tbd-t-lg);font-weight:800;white-space:nowrap;color:var(--tbd-ink)}
+.zrv-frist[data-eigen] .zrv-frist-wert>b{color:var(--tbd-gold-tief)}
+.zrv-frist-wert>small{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:4px;font-size:var(--tbd-t-xs);color:var(--tbd-muted)}
+.zrv-feldgruppe{display:flex;flex-direction:column;gap:var(--tbd-s2);min-width:0}
+.zrv-feldgruppe>span,.zrv-feldname{font-size:var(--tbd-t-xs);font-weight:700;letter-spacing:.04em;color:var(--tbd-muted)}
+.zrv-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none;min-width:0}
+.zrv-chip{display:inline-flex;align-items:center;min-height:36px;max-width:100%;padding:0 var(--tbd-s3);border:1px solid var(--tbd-line);border-radius:999px;background:var(--tbd-card);color:var(--tbd-body);font:inherit;font-size:var(--tbd-t-sm);font-weight:600;line-height:1.25;text-align:left;cursor:pointer;overflow-wrap:anywhere}
+.zrv-chip[aria-pressed=true]{border-color:var(--tbd-ink);background:var(--tbd-ink);color:var(--tbd-card)}
+@media(pointer:coarse){.zrv-chip{min-height:42px}}
+.zrv-feld{width:100%;min-width:0;min-height:40px;padding:0 var(--tbd-s3);border:1px solid var(--tbd-line);border-radius:var(--tbd-r);background:var(--tbd-card);color:var(--tbd-ink);font:inherit;font-size:var(--tbd-t-sm)}
+.zrv-feld:focus{outline:2px solid var(--tbd-ink);outline-offset:1px}
+.zrv-wert{display:flex;flex-wrap:wrap;align-items:center;gap:var(--tbd-s2);min-width:0}
+.zrv-wert>.zrv-feld{width:7rem;flex:none}
+.zrv-aktionen{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:var(--tbd-s2)}
+.zrv-aktionen[data-mitte]{justify-content:center}
+.zrv-grund{text-align:right}
+.zrv-grund[data-mitte]{text-align:center;margin-top:calc(-1 * var(--tbd-s2))}
+
+/* — VERGLEICH — */
+.zrv-seite>div{gap:var(--tbd-s2)}
+.zrv-vtab{display:flex;flex-direction:column;min-width:0}
+.zrv-vzeile{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));align-items:center;gap:var(--tbd-s3);padding:var(--tbd-s3) 0;border-top:1px solid var(--tbd-line-weich)}
+.zrv-vkopf{border-top:0;padding-top:0}
+.zrv-vkopf>span{font-size:var(--tbd-t-xs);font-weight:700;color:var(--tbd-muted)}
+.zrv-vkopf>span:not(:first-child){text-align:right}
+.zrv-v-name{display:flex;flex-direction:column;gap:2px;min-width:0;font-size:var(--tbd-t-sm);font-weight:650;color:var(--tbd-ink);overflow-wrap:anywhere}
+.zrv-v-name small{font-size:var(--tbd-t-xs);font-weight:500;color:var(--tbd-muted)}
+.zrv-v-wert{display:flex;flex-direction:column;align-items:flex-end;gap:2px;min-width:0;text-align:right}
+.zrv-v-wert b{font-size:var(--tbd-t-lg);font-weight:800;color:var(--tbd-ink);white-space:nowrap}
+.zrv-v-wert[data-spalte=heute] b{font-weight:650;color:var(--tbd-body)}
+.zrv-v-wert small{display:inline-flex;align-items:center;gap:6px;font-size:var(--tbd-t-xs);color:var(--tbd-muted);white-space:nowrap}
+.zrv-v-wert[data-ton=gut] b{color:var(--tbd-ok)}
+.zrv-besser{font-style:normal;padding:0 6px;border-radius:999px;background:var(--tbd-ok-fl);color:var(--tbd-ok);font-size:var(--tbd-t-xs);font-weight:700}
+.zrv-v-wert[data-ton=schlecht] b{color:var(--tbd-body)}
+
+/* — le moniteur large pour les trois onglets du Regler complet — */
+@media(min-width:1800px){
+  .zpl[data-anker="zwilling.regler.premium.glieder"]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);grid-template-rows:auto auto auto 1fr;align-items:start;column-gap:var(--tbd-s5)}
+  .zpl[data-anker="zwilling.regler.premium.glieder"]>:is(style,.zpl-skelett){grid-column:1/-1}
+  .zpl[data-anker="zwilling.regler.premium.glieder"]>:is(.zpl-held,.zpl-leer,.zrv-erst,.zrv-ueberblick,.zrv-gesamt){grid-column:1}
+  .zpl[data-anker="zwilling.regler.premium.glieder"]>.zrv-liste{grid-column:2;grid-row:1/span 4}
+  .zpl[data-anker="zwilling.regler.premium.glieder"] .zrv-kopf{padding-block:10px}
+  .zpl[data-anker="zwilling.regler.premium.glieder"] .zrv-mehr{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:start;column-gap:var(--tbd-s5);padding:var(--tbd-s3) var(--tbd-s4)}
+  .zpl[data-anker="zwilling.regler.premium.glieder"] .zrv-mehr>.zrv-drei{grid-column:1;grid-row:1/span 2}
+  .zpl[data-anker="zwilling.regler.premium.glieder"] .zrv-mehr>.zrv-quer{grid-column:1;grid-row:3}
+  .zpl[data-anker="zwilling.regler.premium.glieder"] .zrv-mehr>.zpl-reihe{grid-column:1;grid-row:4}
+  .zpl[data-anker="zwilling.regler.premium.glieder"] .zrv-mehr>.zrv-hebel-kopf{grid-column:2;grid-row:1}
+  .zpl[data-anker="zwilling.regler.premium.glieder"] .zrv-mehr>:is(.zrv-hebel,p.zpl-leise){grid-column:2;grid-row:2/span 3}
+  .zpl[data-anker="zwilling.regler.premium.glieder"] .zrv-drei .zpl-zahl{padding:10px var(--tbd-s3)}
+  .zpl[data-anker="zwilling.regler.premium.fristen"] .zrv-fristen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+  .zpl[data-anker="zwilling.regler.premium.fristen"] .zrv-frist{grid-template-columns:minmax(0,1fr) auto;row-gap:2px;padding:10px var(--tbd-s4)}
+  .zpl[data-anker="zwilling.regler.premium.fristen"] .zrv-frist>.zpl-knopf{min-height:34px}
+  .zpl[data-anker="zwilling.regler.premium.fristen"] .zrv-frist-text{gap:2px}
+  .zpl[data-anker="zwilling.regler.premium.fristen"] .zrv-frist-wert>b{font-size:var(--tbd-t-md)}
+  .zpl[data-anker="zwilling.regler.premium.fristen"] .zrv-frist-text{grid-column:1/-1}
+  .zpl[data-anker="zwilling.regler.premium.fristen"] .zrv-frist-wert{flex-direction:row;align-items:center;justify-content:flex-start;gap:var(--tbd-s2);text-align:left}
+  .zpl[data-anker="zwilling.regler.premium.fristen"] .zrv-fristen-raster{grid-template-columns:minmax(0,1.9fr) minmax(400px,1fr)}
+  .zpl[data-anker="zwilling.regler.premium.fristen"] .zrv-fristen-raster>.zpl-held{padding:var(--tbd-s5)}
+  .zpl[data-anker="zwilling.regler.premium.fristen"] .zrv-fristen-raster>.zpl-held h2{font-size:var(--tbd-t-xl)}
+  .zpl[data-anker="zwilling.regler.premium.fristen"] .zrv-form .zrv-chip{min-height:32px}
+  @media(min-width:2400px){.zpl[data-anker="zwilling.regler.premium.fristen"] .zrv-fristen{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .zpl[data-anker="zwilling.regler.premium.vergleich"]{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start;column-gap:var(--tbd-s5)}
+  .zpl[data-anker="zwilling.regler.premium.vergleich"]>:is(style,.zpl-held,.zpl-skelett){grid-column:1/-1}
+}
+
 /* — les règles étroites, en dernier (elles l'emportent sur les règles de base) — */
-@container zpl (max-width:520px){.zr-sz{grid-template-columns:minmax(0,1fr)}.zr-zeilen>li{grid-template-columns:minmax(0,1fr) auto;row-gap:4px}.zr-zeilen .zr-doppel{grid-column:1/-1;grid-row:2}}
+@container zpl (max-width:520px){.zrv-modul{display:none}.zrv-hebel>li{grid-template-columns:minmax(0,1fr) auto}.zrv-hebel>li>.zpl-knopf{grid-column:1/-1;justify-self:start}.zrv-frist{grid-template-columns:minmax(0,1fr) auto}.zrv-frist-text{grid-column:1/-1}.zrv-frist-wert{flex-direction:row;align-items:center;justify-content:flex-start;gap:var(--tbd-s2);text-align:left}.zrv-drei{grid-template-columns:minmax(0,1fr)}.zrv-drei .zpl-zahl{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;column-gap:var(--tbd-s3)}.zrv-drei .zpl-zahl small{grid-column:1/-1}.zrv-vzeile{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:6px}.zrv-vzeile>.zrv-v-name{grid-column:1/-1}.zrv-v-wert small{flex-wrap:wrap;justify-content:flex-end;row-gap:2px}.zrv-vkopf>span:first-child{display:none}.zrv-grund{text-align:left}.zr-sz{grid-template-columns:minmax(0,1fr)}.zr-zeilen>li{grid-template-columns:minmax(0,1fr) auto;row-gap:4px}.zr-zeilen .zr-doppel{grid-column:1/-1;grid-row:2}}
 `;

@@ -10,6 +10,7 @@ import { tt } from "../../../i18n.js";
 import { lueckeText } from "./klassement.js";
 import { Achsen } from "./WirkungsRang.jsx";
 import { Z36_CSS } from "./stil.js";
+import { premiumUeberallAn } from "../premium/schalter.js"; import { LueckePremium, VorschlagPremium } from "../premium/R36Premium.jsx";   // Z1 D1 (13.12)
 
 const Ikon = () => (
   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -20,6 +21,7 @@ const Ikon = () => (
 /** L'écart de la semaine en heures. `luecke` : `lueckeInStunden(...)`. */
 export function LueckeStunden({ luecke }) {
   if (!luecke) return null;
+  if (premiumUeberallAn()) return <LueckePremium luecke={luecke} />;   // Z1 D1 : AUS → la suite, d'hier
   const ton = !luecke.posten ? "ok" : "rot";
   return (
     <section className="z36 z36-karte" data-anker="planung.zwilling-luecke" aria-label={tt("Lücke in Stunden")}>
@@ -40,6 +42,7 @@ export function LueckeStunden({ luecke }) {
 /** La ligne d'effet d'une proposition. `w` : une entrée de `vorschlaegeNachWirkung(...)`. */
 export default function VorschlagWirkung({ w }) {
   if (!w) return null;
+  if (premiumUeberallAn()) return <VorschlagPremium w={w} />;   // Z1 D1 : AUS → la suite, d'hier
   if (w.leer) {
     return (
       <div className="z36 z36-zeile" data-anker="planung.zwilling-wirkung" data-leer="1">

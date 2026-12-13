@@ -1,0 +1,44 @@
+# zwilling:q2_konzept_1213
+
+**Clé** : `read_from["zwilling:q2_konzept_1213"] = "an"` (AUS par défaut). Z1, Q2 (13.12.2026) — contre-audit du concept
+(ch. 5 et 6). Clé **client** seulement (aucune migration, aucune porte serveur) : fiche seule.
+
+**Dépend de** : `zwilling:leitstand_voll_1213` et `zwilling:regler_premium_1213` (onglet « Vergleich » premium du Regler).
+
+**AN** : concept ch. 5, capacité 7 « Simuler » — « Et si un cinquième chantier commence ? ». Dans « Vergleich », une
+quatrième sorte de scénario, « Neue Baustelle » : nombre de personnes (pastilles 2 à 10), nombre de jours (1 à 5),
+fonction facultative (pastilles du plan). Sur le plan de la semaine prochaine (copie, rien n'est écrit) : Beauftragt
+monte du besoin (8 h par Schicht), Geplant et Bestätigt restent, « Schichten ohne Person » = le besoin, « Aus freien Tagen
+deckbar » = les jours ouvrés libres des personnes déjà au plan (même fonction si choisie), plafonnés au besoin.
+Comparable côte à côte à « Personal fällt aus » (« drei Sipo krank »). Aucun nom de personne, aucune paie.
+Fichiers : `src/modules/zwillingRegler/q2/` (`schalter.js`, `neueBaustelle.js`) ; `reglerPremium/VergleichPremium.jsx`
+(liste des sortes, champs, calcul).
+
+**AN (2)** : concept ch. 6 « Anschläge : qui n'a pas lu, et quelles Schichten cela met en risque » (et Terrain « ce qui
+n'est pas lu devient une condition rouge visible au bureau avant la Schicht »). Dans le Schwarzes Brett (vue gestion), à côté
+de « n ohne Lesebestätigung · Erinnern » : « ⚠ n Schichten in Gefahr · ab TT.MM. » — les Schichten PLANIFIÉES à venir des
+Mitarbeiter visés qui n'ont pas signé, d'aujourd'hui à la fin de validité de l'Aushang (au plus 14 jours) ; la liste
+dépliée nomme chacun avec ses jours et ses Baustellen, la plus proche d'abord. Lecture seule : rien n'est bloqué. La liste
+des non-signés est celle de `offeneLeser` (une seule règle). Fichiers : `src/modules/zwillingRegler/q2/aushangRisiko.js`
+(calcul pur + lecture du plan : semaines de la fenêtre seulement) ; `src/modules/anschlaege/components/SchwarzesBrett.jsx`
+(9 lignes ; prop `risikoPlanStart` pour bancs et scène). Plan illisible : aucune pastille, rien n'est inventé.
+
+**AN (3) — 6.P4 prévision des absences** : dans le Vorausblick de la Lage (classique et premium), section « Abwesenheiten
+je KW » : pour chacune des 4 prochaines KW, les personnes et jours ouvrés d'absence ACCORDÉE, l'Urlaub DEMANDÉ (« +n
+beantragt ») et les Schichten planifiées qui tombent sur ces jours. Source : les Anträge que l'hôte lit déjà pour la
+Bedarfsprognose (`state:antraege`) et le plan — aucune lecture neuve. Le motif n'est jamais rendu ; aucune maladie future
+n'est devinée (l'écran le dit). Anträge non lus → « nicht gemessen » ; plan non lu → Schichten non mesurées (jamais 0).
+Fichiers : `src/modules/zwillingRegler/q2/abwesenheitPrognose.js` ; `etape6/components/Vorausblick.jsx` (calcul gardé par la
+clé + section ; sa règle CSS vit DANS la section) ; `premium/VorausblickPremium.jsx` (section). Scène :
+`etape6/__tests__/browser/vorausblick.html?s=abw[&prem=1]`.
+
+**AUS** (absente, « aus », mal écrite) : les trois sortes d'hier, au caractère près ; le Brett d'hier, au caractère près
+(aucune lecture du plan).
+
+**Hors clé (correction d'affichage)** : `reglerPremium/stil.js` — à 390 px, l'écart sous un chiffre (« −96 ») était coupé
+quand la marque « besser » le précédait ; il passe à la ligne.
+
+**Bancs** : `src/modules/zwillingRegler/__tests__/q2-konzept-1213.test.jsx`, `src/modules/anschlaege/__tests__/q2-aushang-schichten-gefahr-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-abwesenheit-prognose-1213.test.jsx`. Scène du Brett : `src/modules/anschlaege/__tests__/browser/q2-brett.html?q2=1&auf=1`. Scène : `hotfix-regler.html?tab=vergleich&premium=1&q2=1&nb=1`.
+Captures : `docs/z1-rapports/captures-q2-1213/` (2560×1080, 1920×1080, 1440, 390 ; clair et sombre).
+
+**Retour** : retirer la clé de `read_from`. Rien côté serveur.

@@ -132,6 +132,13 @@ export const MEIN_FOKUS_SCHALTER = "zwilling:mein_fokus_1208";
 export function meinFokusAn() {
   try { return schalterAn(MEIN_FOKUS_SCHALTER) === true; } catch { return false; }
 }
+/** Z1 HOTFIX 2 (13.12) — « Was bei dir liegt » ultra premium : clé `zwilling:fokus_premium_1213` (client ; seule la valeur exacte
+ *  « an » allume, toute erreur = AUS ; ne vaut que sous zwilling:mein_fokus_1208). AN : groupé par urgence, une carte par étape
+ *  qui dit pourquoi, grille sans trous. AUS : l'écran Fokus d'hier. Fiche : docs/schalter/zwilling-fokus-premium-1213.md. */
+export const FOKUS_PREMIUM_SCHALTER = "zwilling:fokus_premium_1213";
+export function fokusPremiumAn() {
+  try { return schalterAn(FOKUS_PREMIUM_SCHALTER) === true; } catch { return false; }
+}
 
 /** Le module est-il allumé ? Sans carte (démo sans carte, banc, carte pas encore lue, lecteur en panne) : éteint. */
 export function tagesberichtAn() {

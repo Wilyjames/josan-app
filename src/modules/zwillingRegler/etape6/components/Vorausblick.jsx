@@ -8,8 +8,10 @@
 import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../../i18n.js";
 import { kontrolleAn } from "../kontrolle.js";
+import { premiumUeberallAn } from "../../premium/schalter.js"; import VorausblickPremium from "../../premium/VorausblickPremium.jsx";   // Z1 D1 (13.12)
 import { abdeckung4Wochen, ablaufGegenPlan, NICHT_GEMESSEN, ZU_WENIG_VERLAUF, lvBisEnde, lvMitSchaetzung, ungewoehnlich, planReihe } from "../vorausblick.js";
 import { schalterAn } from "../../../../data/backendFlag.js";
+import { q2An } from "../../q2/schalter.js"; import { abwesenheitPrognose, abwesenheitKacheln, ABW_HINWEIS } from "../../q2/abwesenheitPrognose.js";   // Z1 · Q2 (13.12) : prévision des absences, clé zwilling:q2_konzept_1213 (AUS : rien de plus)
 
 /** Z1 fix 4 : l'enveloppe LV et l'inhabituel (clé zwilling:alle_sinne_1213 ; AUS : ni lecture ni rendu de plus). */
 export const SINNE_SCHALTER = "zwilling:alle_sinne_1213";
@@ -75,6 +77,7 @@ export function vorausblickRechnen(q, { prognose, vorschau, jetzt = new Date(), 
     try { tr = lvDaten && Array.isArray(lvDaten.projekte) ? lvTracker(lvDaten.projekte, { reg: lvDaten.reg, zuordnung: lvDaten.zuordnung, nachtraege: lvDaten.nachtraege, heute: heute(jetzt) }) : null; } catch { tr = null; }
     raus.lv = lvMitSchaetzung(lvBisEnde(tr));
   }
+  if (q2An()) raus.abwesenheit = abwesenheitPrognose({ antraege: q && Array.isArray(q.antraege) ? q.antraege : null, weeks: q && Array.isArray(q.weeks) ? q.weeks : null, heute: heute(jetzt) });   // Q2 : AUS, aucune clé de plus
   if (typeof zaehlen === "function") raus.ungewoehnlich = ungewoehnlich(planReihe(q && Array.isArray(q.weeks) ? q.weeks : null, heute(jetzt), zaehlen));
   return raus;
 }
@@ -115,6 +118,7 @@ export default function Vorausblick({ quellen = null, start = null, fabriken = e
     return () => { lebt = false; clearTimeout(t); clearInterval(iv); };
   }, [an, hatQuelle, start, fabriken]);
   if (!an || (!quellen && !start)) return null;
+  if (premiumUeberallAn()) return <VorausblickPremium d={d} />;   // Z1 D1 : zwilling:premium_ueberall_1213 — AUS : la suite, d'hier
 
   const ab = d && d.abdeckung;
   const ap = d && d.ablauf;
@@ -167,6 +171,24 @@ export default function Vorausblick({ quellen = null, start = null, fabriken = e
                 </ul>
               )}
           </div>
+          {d.abwesenheit ? (
+            <div className="z6v-teil" data-teil="abwesenheit">
+              <style>{".z6v [data-teil=abwesenheit] .z6v-kachel span{white-space:normal;overflow:visible;line-height:1.35}"}</style>
+              <h4>{tt("Abwesenheiten je KW")}</h4>
+              {d.abwesenheit.stand !== "gemessen" ? <p className="z6v-hinweis">{tt("Nicht gemessen — die Anträge sind nicht geladen.")}</p> : (
+                <>
+                  <ul className="z6v-kw">
+                    {abwesenheitKacheln(d.abwesenheit).map((k) => (
+                      <li key={k.montag} className="z6v-kachel" {...(k.ton && k.ton !== "ok" ? { "data-ton": k.ton } : {})} data-kw={k.kw}>
+                        <b>{tt("KW")} {k.kw}</b><strong>{k.wert}</strong><span title={tt(k.fuss)}>{tt(k.fuss)}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="z6v-hinweis">{tt(ABW_HINWEIS)}{d.abwesenheit.planGelesen ? "" : ` ${tt("Betroffene Schichten nicht gemessen — der Wochenplan ist nicht geladen.")}`}</p>
+                </>
+              )}
+            </div>
+          ) : null}
           {d.lv ? (
             <div className="z6v-teil" data-teil="lv">
               <h4>{tt("LV-Budget bis Projektende")}</h4>
