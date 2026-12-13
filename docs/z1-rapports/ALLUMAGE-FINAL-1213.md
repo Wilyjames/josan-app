@@ -56,5 +56,6 @@ Décision de Z1 (13.12, 12:36) : la pose qui vient porte la candidate ; les clé
 | 27 c | `zwilling:material_klassement_1213` | — | — | **absente** | **non** | N4 (ligne 135) |
 | 27 d | `zwilling:ort_im_rang_1213` | 13 (Planungsassistent) | — | **absente** | **non** | N4 (ligne 203) |
 | 27 e | `zwilling:material_warum_1213` | — | — | **absente** | **non** | N4 (ligne 208) |
+| 27 f | `zwilling:vorwoche_uebung_1213` | 15 (Leitstand) | — | **absente** | **non** | J2 (ligne 82) |
 
 Plus, en pose 2 : les migrations 640100 à 640600 du 3e tour de `zwilling:q6_konzept_1213` (HF3), et le code des branches pas encore fusionnées sous des clés déjà en pose 1 (J2 sous `ma:zwilling_einfach_1213`, Q3 sous `zwilling:raccord_36_1213`). Sans elles, ces clés allumées donnent l'état de la candidate.
