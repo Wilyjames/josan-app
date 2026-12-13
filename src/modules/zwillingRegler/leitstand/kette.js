@@ -177,9 +177,21 @@ export function wocheMessenVoll(week, { lnState = null, istState = null, projekt
     else if (soll && anteil != null) m.glieder[1] = { stunden: R1(soll.stunden * anteil), quelle: soll.quelle === "lv" ? "LV-Hülle, anteilig je Woche" : "Soll je Funktion (Projekt), anteilig je Woche", stand, geschaetzt: true, vertrag: true };
     if (!vorschau) {
       const b = bilanzStunden(p, montag, bis && bis < plusTage(montag, 6) ? bis : plusTage(montag, 6));
-      if (b != null) m.glieder[7] = { stunden: b, quelle: "LV-Tracker (Abrufe der LN, nur Mengen)", stand };
+      if (b != null && wq && messungAn()) {
+        // MESURE · ligne 32 (clé zwilling:messung_alles_1213), dans le Leitstand comme dans la Kette der Stunde : les heures
+        // appelées, bornées par les heures nachgewiesen (ja) du projet ; le reste des heures encore en route est « offen »
+        // (un Abruf peut encore venir) — jamais une perte inventée au maillon 7.
+        const vor = [6, 5, 4, 3].map((nr) => m.glieder[nr]).find(Boolean);
+        const unterwegs = vor ? vor.stunden : 0;
+        const g5 = m.glieder[5];
+        const ja = Math.min(b, g5 ? Math.max(0, g5.stunden - (g5.offen || 0)) : 0, unterwegs);
+        m.glieder[7] = { stunden: unterwegs, offen: Math.max(0, unterwegs - ja), quelle: "LV-Tracker (Abrufe der LN, nur Mengen)", stand };
+      } else if (b != null) m.glieder[7] = { stunden: b, quelle: "LV-Tracker (Abrufe der LN, nur Mengen)", stand };
     }
     void k;
+  }
+  if (wq && messungAn() && !vorschau && Object.values(jeProjekt).some((m) => m.glieder[7])) {   // MESURE · ligne 32 : un chantier sans LV en heures reste « offen » au maillon 7
+    for (const m of Object.values(jeProjekt)) if (!m.glieder[7]) { const vor = [6, 5, 4, 3].map((nr) => m.glieder[nr]).find(Boolean); const u = vor ? vor.stunden : 0; m.glieder[7] = { stunden: u, offen: u, quelle: "LV-Tracker (Abrufe der LN, nur Mengen)", stand }; }
   }
   return { jeProjekt, einsaetze, ...(wq && wahr.abschluss && typeof wahr.abschluss === "object" && istGelesen ? { abgeschlossen } : {}) };
 }

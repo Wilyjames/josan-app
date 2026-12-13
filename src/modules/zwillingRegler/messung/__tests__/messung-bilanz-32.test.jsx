@@ -117,3 +117,23 @@ describe("⑤ la lecture", () => {
     expect(fall.projekte).toBe(null);
   });
 });
+
+describe("⑥ le Leitstand (base HF1, magasins lus) : la même règle au maillon 7", () => {
+  it("clé messung : aucun Abruf manquant n'est une perte ; Ist = heures appelées bornées ; le reste offen ; HF1 seul : la règle d'hier", async () => {
+    const { nurFreigabeStatus, nurIstErfasst } = await import("../../leitstand/laden.js");
+    const leit = async (karte) => {
+      const M = { ...(await lade(karte)), ...(await import("../../leitstand/kette.js")) };
+      const e = W.erfasst();
+      return M.ketteVoll(W.wochen(), { lnState: W.lnState(), istState: nurFreigabeStatus(e.ist), projekte: projekte(), bis: W.HEUTE, stand: W.JETZT,
+        wahr: { durch: e.durch, ist: nurIstErfasst(e.ist), anwesen: e.anwesen } }).kette;
+    };
+    const hf1 = await leit(WAHR);
+    const mit = await leit(MESS);
+    const g7 = mit.glieder[6];
+    expect(g7.gemessen).toBe(true);
+    expect(g7.verlust).toBe(0);
+    expect(g7.offen).toBeGreaterThan(0);
+    expect(mit.luecke).toBeLessThanOrEqual(hf1.luecke);
+    expect(mit.glieder.slice(0, 6).map((g) => g.verlust)).toEqual(hf1.glieder.slice(0, 6).map((g) => g.verlust));
+  });
+});

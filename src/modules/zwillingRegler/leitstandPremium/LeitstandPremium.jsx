@@ -153,9 +153,10 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
                   <button type="button" className="zls-glied" aria-expanded={auf} data-glied={g.key} {...(eng ? { "data-engpass": "" } : {})} {...(!g.gemessen ? { "data-leer": "" } : {})}
                     onClick={() => setOffen(auf ? null : g.nr)}>
                     <span className="zls-name"><span className="zls-nr" aria-hidden="true">{g.nr}</span><span><b>{tt(g.label)}</b><small>{profilName(g.profil)}</small></span></span>
-                    <Balken basis={basis || 1} ist={g.gemessen ? g.wirksam : 0} leer={!g.gemessen} soll={s && basis != null && g.nr > 1 ? sollJeGlied(basis, s.wert) : null}
-                      istTon={eng ? "gefahr" : "ist"} label={g.gemessen ? `${tt("Ist")} ${std(g.wirksam)}` : tt("nicht gemessen")} />
-                    <span className="zls-zahl"><b>{g.gemessen ? std(g.wirksam) : "—"}</b>
+                    {/* ligne 44 (fix:stundenkette_wahrheit_1213, repris par MESURE) : la valeur PROUVÉE (Ist), l'offen hachuré à part — comme premium/LeitstandPremium (gliedAnzeige) ; sans offen : comme hier */}
+                    <Balken basis={basis || 1} ist={g.gemessen ? (g.offen > 0 ? g.ist : g.wirksam) : 0} offen={g.gemessen && g.offen > 0 ? g.offen : 0} leer={!g.gemessen} soll={s && basis != null && g.nr > 1 ? sollJeGlied(basis, s.wert) : null}
+                      istTon={eng ? "gefahr" : "ist"} label={g.gemessen ? `${tt("Ist")} ${std(g.offen > 0 ? g.ist : g.wirksam)}` : tt("nicht gemessen")} />
+                    <span className="zls-zahl"><b>{g.gemessen ? std(g.offen > 0 ? g.ist : g.wirksam) : "—"}</b>
                       <small>{!g.gemessen ? tt("nicht gemessen") : g.geschaetzt ? tt("geschätzt") : s && g.nr > 1 ? `${tt("Soll")} ${anteil(s.wert)}` : basis ? anteil(g.wirksam / basis) : ""}</small></span>
                   </button>
                   {auf ? <GliedDetail g={g} s={s} basis={basis} verl={verlusteJeGlied(g.nr, einsaetze, faelle, gemessen)} darf={darf} P={P} neu={neu} /> : null}
