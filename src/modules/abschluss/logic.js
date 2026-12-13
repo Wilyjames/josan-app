@@ -42,8 +42,14 @@ function abschlussDokumente(dokumente) {
 export function lnDokumentDeckt(key, dokumente, index = abgeleiteteLnIndex(dokumente)) {
   const [tag, bi, d] = String(key || "").split("|");
   if (!tag || bi === undefined || d === undefined || !Array.isArray(dokumente)) return false;
-  if (kastenHatAngenommenesDokument(dokumente, `${tag}|${bi}`)) return true;
-  return !!abgeleiteterLn(index, abgeleiteteSid(tag, +bi, +d));
+  const kasten = `${tag}|${bi}`;
+  if (kastenHatAngenommenesDokument(dokumente, kasten)) return true;
+  if (abgeleiteterLn(index, abgeleiteteSid(tag, +bi, +d))) return true;   // cellule sans sid stocké (pont de migration)
+  // LN dérivé du plan (507) rangé sous ce Kasten : `sids` posé, ni archivé ni refusé — l'écran LN le tient pour « abgeleitet »
+  // ou « unterschrieben » (lnVorhanden). Sans les semaines, le Kasten fait foi (le document est rangé sous sa clé).
+  return dokumente.some((x) => x && /^LNW-/i.test(String(x.vorlage || "")) && Array.isArray(x.sids) && x.sids.length > 0
+    && x.zustand !== "archiviert" && x.zustand !== "abgelehnt"
+    && (String(x.baustelle || "").trim() === kasten || (Array.isArray(x.baustellen) && x.baustellen.some((b) => String(b || "").trim() === kasten))));
 }
 
 /** 12.11.2026 · abschluss-ln-box (M2, écart chef-lib-a) — les clés de Schicht que l'ÉCRAN 07 tient pour
