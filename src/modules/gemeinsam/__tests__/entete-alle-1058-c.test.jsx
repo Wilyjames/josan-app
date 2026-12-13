@@ -44,6 +44,8 @@ function ohne1058c(rel, s) {
     s = s.replace('{geh ? <StartIcon name="rechts" className="sx-chevron" groesse={18} /> : null}', '<StartIcon name="rechts" className="sx-chevron" groesse={18} />');
     s = s.replace('onGehZu={lageSichtErlaubt(drole, "assistent") ? onGehZu : null} />', "onGehZu={onGehZu} />");
     // Z1 (13.12, clé zwilling:katalog_verteilung_1213) : « Alles erledigt » vrai (portes du plan ET file du Kompass) — pas de 1058-c : retiré aussi (paires exactes).
+    s = s.replace('import ProfilRegelkreis from "../../zwillingRegler/etape4/ProfilRegelkreis.jsx"; import { regelkreisAn } from "../../zwillingRegler/etape4/profilRegelkreis.js";   // Z1 étape 4 (13.12)\n', "");
+    s = s.replace("      {regelkreisAn() ? <ProfilRegelkreis drole={drole} kompass={k} onGehZu={onGehZu} /> : null}{/* Z1 étape 4 (13.12) : zwilling:profil_regelkreis_1213 — AUS : rien */}\n", "");
     s = s.replace('import { verteilungAn } from "../../zwillingRegler/stand.js";   // Z1 (13.12)\n', "");
     s = s.replace("function Erledigen({ zeilen, onGehZu, ruhig = null }) {\n  const offen = ruhig === null ? zeilen.filter((z) => !z.fertig).length : ruhig ? 0 : 1;   // Z1 (13.12) : clé zwilling:katalog_verteilung_1213 — « Alles erledigt » seulement si TOUT est vrai (AUS : ruhig null, hier)",
       "function Erledigen({ zeilen, onGehZu }) {\n  const offen = zeilen.filter((z) => !z.fertig).length;");
