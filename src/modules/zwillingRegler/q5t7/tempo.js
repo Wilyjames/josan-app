@@ -167,7 +167,7 @@ export function monatsLernen(zeilen = [], { gesamt = null, heute = "" } = {}) {
     const vorher = wochen.filter((w) => monatDerWoche(w.montag) < m.monat).map((w) => wochenAnteil(w, bis)).filter((x) => x != null);
     const prognose = historienSoll(vorher);   // ce que la boucle pouvait annoncer au début du mois (null : moins de 4 semaines)
     const ist = m.anteil;
-    return { monat: m.monat, name: m.name, prognose, ist, abweichung_pkt: prognose == null ? null : R1((ist - prognose) * 100),
+    return { monat: m.monat, name: m.name, prognose, ist, abweichung_pkt: prognose == null ? null : R1(R1(ist * 100) - R1(prognose * 100)),   // l'écart des deux chiffres AFFICHÉS
       getroffen: prognose == null ? null : Math.abs(ist - prognose) <= 0.02 };
   });
   const schwelle = historienSoll(wochen.map((w) => wochenAnteil(w, bis)).filter((x) => x != null));   // le seuil corrigé (atteignable)

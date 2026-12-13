@@ -17,4 +17,22 @@ Lue avec `schalterAn` (`src/lib/schalterKarte.js`), comme les autres clés `zwil
 - Banc : `src/modules/arbeitsunfall/__tests__/q5-t7-unfall-qm-fuhrpark-1213.test.js` (AUS à l'identique ; AN : cibles ouvrables par
   leur profil ; ni nom ni santé).
 
+## Lignes 332, 336, 337 — le mois, le Soll qui descend, la boucle mensuelle (concept ch. 12)
+
+- **AN** : sous le Leitstand (export par défaut de `leitstand/Leitstand.jsx`, les trois vues), la carte
+  « Monat · Soll-Kaskade · Monatsschleife » (`src/modules/zwillingRegler/q5t7/TempoKarte.jsx`, calculs purs `q5t7/tempo.js`).
+  Elle ne lit que ce que le Leitstand a déjà lu (historique `zwilling_kette_woche`, Soll, plan de la semaine) : aucune lecture neuve.
+  - **332 — vitesse Entreprise** : par mois (une semaine = le mois de son jeudi), la part des heures beauftragées arrivée au dernier
+    maillon MESURÉ ; « Bilanz » n'est pas mesurée dans l'app : la carte le dit, sans chiffre inventé ; le mois en cours est marqué « läuft ».
+  - **336 — le Soll descend** : Soll général → heures du mois → heures de la semaine par Baustelle → heures du jour par maillon et
+    profil → nombre de Schichten du jour à confirmer. Chaque niveau dit d'où vient son Soll. Sans Schicht aujourd'hui : dit, pas « 0 / 0 ».
+  - **337 — boucle mensuelle** : par mois clos, la prévision faite AVANT le mois contre l'Ist (écart en points des chiffres affichés),
+    le seuil corrigé (milieu des quatre meilleures des douze dernières semaines), le maillon qui perd le plus, et une proposition :
+    premier Soll, resserrer (au plus +2 points) un Soll tenu, ou ramener un Soll manqué deux mois de suite.
+  - **Geste** : « Als Gesamt-Soll übernehmen » (Leitung seulement, `darf_regeln`) → `zwilling_leitstand_soll_setzen` (ziel `gesamt`,
+    droit vérifié côté serveur). Rien n'est appliqué seul.
+- Bancs : `q5t7/__tests__/tempo-1213.test.js` (pur), `q5t7/__tests__/tempo-karte-1213.test.jsx` (AUS = rien ; AN ; sans droit).
+- Scène : `leitstand/__tests__/browser/leitstand.html?montiert=1&q5t7=1`. Captures : `docs/z1-rapports/captures-q5-t7-1213/`
+  (2560, 1920, 1440, 390 ; clair et sombre ; aucun débordement, aucun select, aucune erreur console).
+
 **Retour** : clé ≠ "an". Aucune migration.
