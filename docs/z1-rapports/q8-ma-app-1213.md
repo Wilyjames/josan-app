@@ -251,3 +251,10 @@ Mes messages à Z1 portaient deux sha faux (« 9e8f2e1c24 », « 1ca2c5c3e5 »).
 - Fiche : `docs/schalter/zwilling-regler-eine-seite-1213.md`.
 - Banc : `src/modules/zwillingRegler/__tests__/eine-seite-1213.test.jsx` (7 tests : règles, les quatre gestes de la Leitung par leur porte, refus, Soll invalide, sans droit, Träger illisibles, vrai panneau clé AN/AUS), UTC + Berlin.
 - Scène : `zwillingRegler/__tests__/browser/eine-seite.*`. Captures 390 et 1440, clair et sombre, fermé et ouvert, sans droit, premium : relues. Un bouton coupé à 390 a été corrigé (retour à la ligne). Rien ne déborde.
+
+## 15. Tableau C, ligne 79 (Q2 5.9) — LIMITE (décision Z1, 13.12)
+
+- Le reste de la ligne : à la Stufe 4 « Selbst in Grenzen », Josan exécuterait un Auftrag sans « Ja ».
+- Décision : LIMITE. Chez Josan, le « Ja » reste toujours. La Stufe décide seulement entre « exécuter après Ja » et « préparer seulement ». La Stufe 4 sans « Ja » ne vaut que pour Ketten, Daueraufträge et le Netz « Auto ».
+- Raison : la garde « 0 écriture sans oui » (handeln-mit-ja, nachricht-vorab-1121, plan-vorab-1121, a7-auftragkarte, eine-skala-1213) n'est jamais contournée. Pas de variante Dauerauftrag.
+- Écrit dans la fiche `docs/schalter/josan-eine-skala-1213.md` (§ Grenze). Aucun code changé.
