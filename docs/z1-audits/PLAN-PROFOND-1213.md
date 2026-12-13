@@ -168,3 +168,4 @@ Rien n'est oublié : chaque demande a une ligne, un lot et un état. Une ligne n
 | D14 | raccordements 3/6/7 | r36, r7 | zwilling:raccord_36_1213, zwilling:raccord_7_1213 | fusionnés, attendent la PORTE |
 | D15 | sauvegarde quotidienne, Werksreset, registre des migrations, pg_net | N5 | — | en cours |
 | D16 | réponses de Josan en « cartes à chiffres » premium (AssistentFrage.jsx, sans ligne ajoutée : rendu déplacé dans un composant neuf branché en remplaçant une ligne) | après Q8, session J2 | josan:antwort_premium_1213 | à faire |
+| D17 | Mitarbeiter : pas de mots de bureau (Funktion, Ablauf, Vertretung) ; le Zwilling du MA = « Dein Stand » : prochaine Schicht, la seule chose à faire, « Alles erledigt » | HF5 (session J2) | ma:zwilling_einfach_1213 | en cours |
