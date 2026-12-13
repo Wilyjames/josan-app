@@ -18,7 +18,7 @@ import { entscheidungenFuerOhneVeroeffentlichung } from "../../../lib/entscheidu
 import { lektionKurz } from "../../../lib/smart/erfahrungSaetze.js";
 import { useErfahrungLageQuellen } from "../../erfahrung/hooks.js";
 import { raccord7An } from "../raccord7/schalter.js";
-import { R7_GESTEN, schichtBesetzungImpakt, urlaubImpakt, einsaetzeImZeitraum } from "../raccord7/stimme.js";
+import { R7_GESTEN, schichtBesetzungImpakt, urlaubImpakt, einsaetzeImZeitraum } from "../raccord7/stimme.js"; import { q2An } from "../q2/schalter.js"; import AbwesenheitErsatz from "../q2/AbwesenheitErsatz.jsx"; import { zellenImZeitraum } from "../q2/abwesenheitErsatz.js";   // Z1 Q2 ligne 93 (AUS : rien)
 import { premiumUeberallAn } from "../premium/schalter.js"; import ImpaktPremium from "../premium/ImpaktPremium.jsx"; import { impaktMehr, impaktMehrAn, IMPAKT_MEHR_GESTEN } from "../impaktMehr/impaktMehr.js";   // Z1 D1 (13.12)   // Z1 raccordement 7 (13.12) : deux formulaires d'App.jsx, clé zwilling:raccord_7_1213 (AUS : rien)
 import { q2ImpaktAn, folgenPruefen, folgenZeilen, FOLGE_ART, FOLGE_WORT, FOLGE_TITEL } from "../q2rest/impaktFolgen.js"; import { useImpaktFolgen } from "../q2rest/impaktFolgenLesen.js";   // N3 Q2 6.P1 (13.12) : lit, Einweisung, matériel — clé n3:q2_reste_1213 (AUS : rien lu, rien rendu)
 
@@ -196,5 +196,5 @@ export default function ImpaktVorschau({ geste = "", f = null, antrag = null, la
   const folgen = useImpaktFolgen({ geste, antrag, lage, einsaetze }, q2, folgenDaten);
   const iq = folgen ? { ...i, folgen } : i;
   if (!iq) return null;
-  return lektionen !== undefined ? <Karte i={iq} lektionen={lektionen} /> : <MitErfahrung i={iq} />;
+  return <>{lektionen !== undefined ? <Karte i={iq} lektionen={lektionen} /> : <MitErfahrung i={iq} />}{geste === "urlaub" && iq.schichten > 0 && q2An() ? <AbwesenheitErsatz zellen={zellenImZeitraum(weeks, { name: antrag && antrag.name, von: antrag && antrag.von, bis: antrag && (antrag.bis || antrag.von) })} /> : null}</>;   // Z1 Q2 ligne 93 : la couverture (AUS : la carte d'hier seule)
 }

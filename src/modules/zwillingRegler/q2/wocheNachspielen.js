@@ -79,5 +79,23 @@ export function damalsUndHeute(historie, montag, kette) {
     const d = z.find((x) => Number(x.glied) === nr);
     return { nr, damals: d ? (d.stunden == null ? null : Number(d.stunden)) : undefined, heute: heuteVon(nr) };
   });
-  return { gesichert: z.length > 0, zeilen };
+  return { gesichert: z.length > 0, zeilen, wer: werUndWann(z) };
+}
+
+/** « Par qui, quand » (20261213730200) : l'instant d'écriture, le PROFIL principal de l'auteur (jamais un nom) et ses
+ *  Vertretungen ce jour-là. → { am, profil, vertretung: [] } ; null si le serveur ne les rend pas (lecture d'avant). */
+export function werUndWann(zeilen) {
+  const z = (Array.isArray(zeilen) ? zeilen : []).find((x) => x && x.geschrieben_am);
+  if (!z) return null;
+  return { am: String(z.geschrieben_am), profil: z.durch_profil || null, vertretung: Array.isArray(z.in_vertretung) ? z.in_vertretung.filter(Boolean) : [] };
+}
+
+/** La phrase : « Gesichert am 07.12.2026, 08:14 · von: Einsatzleitung (in Vertretung für: Geschäftsführung) ». */
+export function werUndWannText(w, label = (p) => p) {
+  if (!w) return null;
+  let wann = "";
+  try { wann = new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }).format(new Date(w.am)); } catch { wann = ""; }
+  const von = w.profil ? `von: ${label(w.profil)}` : "von: einem Büroprofil";
+  const vertr = w.vertretung.length ? ` (in Vertretung für: ${w.vertretung.map(label).join(", ")})` : "";
+  return `Gesichert${wann ? ` am ${wann}` : ""} · ${von}${vertr}`;
 }

@@ -19,8 +19,8 @@ import { kurzHash } from "../../zwillingZustand/assistenten.js";
 const HORIZONT = 14;
 const plus = (t, n) => { const d = new Date(`${t}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 const kurz = (t) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(t || "")); return m ? `${m[3]}.${m[2]}.` : ""; };
-const deckt = (b, t) => !!(b && b.von && t >= String(b.von).slice(0, 10) && (!b.bis || t <= String(b.bis).slice(0, 10)));
-const aktiv = (u) => u && !u.geloescht && !/beendet|gekündigt|inaktiv/i.test(String(u.status || "Aktiv"));
+export const deckt = (b, t) => !!(b && b.von && t >= String(b.von).slice(0, 10) && (!b.bis || t <= String(b.bis).slice(0, 10)));
+export const aktiv = (u) => u && !u.geloescht && !/beendet|gekündigt|inaktiv/i.test(String(u.status || "Aktiv"));
 
 /** Les jours (ISO) où chaque personne travaille : clés maId:<id> et name:<clé de nom>. `schichten` : [{ maId, name, datum }]. */
 export function arbeitsTage(schichten = []) {
@@ -33,7 +33,7 @@ export function arbeitsTage(schichten = []) {
   }
   return m;
 }
-const tageVon = (tage, b) => tage.get(`id:${b.maId}`) || tage.get(`n:${namensSchluessel(b.name || "")}`) || new Set();
+export const tageVon = (tage, b) => tage.get(`id:${b.maId}`) || tage.get(`n:${namensSchluessel(b.name || "")}`) || new Set();
 
 /** Les constats bruts (une seule boucle pour le panneau ET pour le journal) : [{ art: "kap"|"ohne"|"leer", u, b?, leer[], bezahlt, spitze? }]. */
 function unterkunftFunde({ unterkuenfte = [], schichten = [], heute = "" } = {}) {

@@ -15,7 +15,7 @@ import StellungnahmeBereich from "../../components/StellungnahmeBereich.jsx";
 const q = new URLSearchParams(location.search);
 setDemo(true);
 if (q.get("dark") === "1") document.documentElement.dataset.theme = "dark";
-const karte = q.get("q2") === "1" ? { "zwilling:q2_konzept_1213": "an" } : {};
+const karte = { ...(q.get("q2") === "1" ? { "zwilling:q2_konzept_1213": "an" } : {}), ...(q.get("mv") === "1" ? { "zwilling:modul_verhalten_1213": "an" } : {}) };   // ?mv=1 : ligne 202, sous la clé des comportements
 schalterLeserSetzen(() => karte); _readFromFuerBank(karte);
 setVerlaufAkteur({ name: "Büro", rolle: "einsatzleiter", drole: "einsatzleiter" });
 const s = document.createElement("style"); s.textContent = css; document.head.appendChild(s);

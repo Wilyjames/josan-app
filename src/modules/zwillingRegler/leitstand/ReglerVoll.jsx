@@ -19,7 +19,7 @@ import { fristenKatalog, fristGefunden } from "./fristenWirken.js";   // Q1 ② 
 import { anteileAusHistorie, sollJeGliederVoll, ketteVoll } from "./kette.js";
 import { useLeitstandDaten } from "./laden.js";
 import { SIM_ARTEN, simulieren, vorschauZeilen, vergleichen } from "./simulator.js";
-import { zeitraumFenster } from "./ausnahmen.js";
+import { zeitraumFenster } from "./ausnahmen.js"; import { q2An } from "../q2/schalter.js"; import { sollDatum, sollDatumText } from "../q2/sollDatum.js"; import FristRejeu from "../q2/FristRejeu.jsx";
 import { q1SollOptionen } from "../q1Konzept/rechnen.js";   // Q1 batch ① (zwilling:q1_konzept_1213) ; AUS : {}
 import { q6An } from "../q6/schalter.js";   // Q6 l.209 : effets croisés mesurés et rejeu sur 4 semaines (AUS : rien ne change)
 import { wirkungGemessen } from "../q6/wirkung.js";
@@ -112,7 +112,7 @@ export function FristenTab({ daten, P, melden, neu, start = null }) {
         <div className="zrg-reihe" style={{ justifyContent: "flex-start" }}>
           <input className="zrg-eingabe" style={{ width: "7rem" }} type="text" inputMode="decimal" value={wert} onChange={(e) => setWert(e.target.value.replace(/[^0-9.,]/g, ""))} placeholder={tt("Wert")} aria-label={tt("Wert")} />
           <ul className="zrg-chips" aria-label={tt("Einheit")}>{EINHEITEN.map(([k, l]) => <li key={k}><button type="button" className="zrg-chip" aria-pressed={einheit === k} onClick={() => setEinheit(k)}>{tt(l)}</button></li>)}</ul>
-        </div>
+        </div>{q2An() ? <FristRejeu key={`${art}:${element}:${einheit}:${wertOk ? n : ""}`} art={art} element={element} einheit={einheit} neu={wertOk ? n : null} fristen={liste} rpc={P && P.fristRejeu ? P.fristRejeu : null} /> : null}
         <FristDurchspielen art={art} element={element} wert={wertOk ? n : null} P={P} />
         {darf && elOk && refOk && zielOhneHebelGrund(art, element.trim()) ? <p className="zrg-hinweis" role="note" data-ton="warn">{tt(zielOhneHebelGrund(art, element.trim()))}</p> : null}
         <div className="zrg-reihe">
@@ -146,7 +146,7 @@ export function GliederTab({ daten, lesen = null, zuFrist = () => {} }) {
               <div className="zrg-oben"><span className="zrg-marke" data-ton="info">{g.nr}. {tt(g.label)}</span><span className="zrg-meta">{tt(profilName(g.profil))} · {tt(g.modul)}</span>
                 {s && s.nieErreicht ? <span className="zrg-marke" data-ton="warn">{tt("nie erreicht")}</span> : null}{s && s.vorschlag != null ? <span className="zrg-marke" data-ton="ok">{tt("enger möglich")}</span> : null}</div>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(3,minmax(0,1fr))", gap: "var(--tbd-s2)", margin: "var(--tbd-s2) 0" }} data-kennzahlen="">
-                {[["Ist", w.length ? pz(w[w.length - 1]) : "—", "letzte Woche"], ["Soll", s ? pz(s.wert) : "—", s ? QK[s.quelle] : ""], ["Erreichbar", s && s.erreichbar != null ? pz(s.erreichbar) : "—", s && s.erreichbar != null ? "Historie" : "zu wenig Verlauf"]].map(([t, v, u]) => (
+                {[["Ist", w.length ? pz(w[w.length - 1]) : "—", "letzte Woche"], ["Soll", s ? pz(s.wert) : "—", s ? (q2An() ? `${tt(QK[s.quelle])} · ${sollDatumText(sollDatum(s, { zeilen: ls && ls.historie ? ls.historie.zeilen : [], nr: g.nr }), tt)}` : QK[s.quelle]) : ""], ["Erreichbar", s && s.erreichbar != null ? pz(s.erreichbar) : "—", s && s.erreichbar != null ? "Historie" : "zu wenig Verlauf"]].map(([t, v, u]) => (
                   <div key={t} style={{ minWidth: 0, padding: "var(--tbd-s2) var(--tbd-s3)", border: "1px solid var(--tbd-line-weich)", borderRadius: "var(--tbd-r)", background: "var(--tbd-bg)" }}>
                     <div style={{ fontSize: "var(--tbd-t-xs)", fontWeight: 650, color: "var(--tbd-muted)" }}>{tt(t)}</div>
                     <div style={{ fontSize: "var(--tbd-t-lg)", fontWeight: 700, color: "var(--tbd-ink)", fontVariantNumeric: "tabular-nums" }}>{v}</div>

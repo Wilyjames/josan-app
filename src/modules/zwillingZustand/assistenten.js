@@ -325,6 +325,62 @@ export function projektierungKonstate(gesamt) {
   });
 }
 
+// ---- Planungsassistent (q1-kapitel-1 > #8, 13.12) ------------------------------------------------------------------
+/** `quelle` = { vorschlaege, datum, baustelle, kunde, nurLesen } : les propositions que le panneau reçoit DÉJÀ
+ *  (planungsVorschlaege.js, calculées par App.jsx pour UN jour et UN Kasten). Seuls les MANQUES partent : une fonction
+ *  ouverte (avec ou sans personne habituelle) et le Sakra absent. Les propositions de confort (Stammteam, personne
+ *  habituelle) et « Kein Stil erkennbar » ne sont pas des constats. Aucun nom ne part (ni la personne proposée, ni
+ *  `daten.namen`) ; heures : aucune (le panneau ne lit pas l'heure de la Schicht — rien n'est inventé).
+ *  Un lecteur seul (`nurLesen`) ne publie rien : le constat est celui de qui planifie. */
+const PLANUNG_FUNKTION = { luecke_funktion: true };
+export function planungIso(datum) {
+  if (datum instanceof Date && !Number.isNaN(datum.getTime())) {
+    const z = (n) => String(n).padStart(2, "0");
+    return `${datum.getFullYear()}-${z(datum.getMonth() + 1)}-${z(datum.getDate())}`;
+  }
+  return tagIso(datum);
+}
+/** Le groupe publié : UN jour × UN Kasten (le serveur ferme les faits du groupe absents du passage, jamais ceux
+ *  d'un autre jour). L'identité est hachée : ni chantier, ni client ne partent dans le nom. */
+export function planungHerkunft(quelle) {
+  const iso = quelle && planungIso(quelle.datum);
+  if (!iso) return null;
+  return `planung_${kurzHash(`${iso}|${kurz(quelle.baustelle, 200)}|${kurz(quelle.kunde, 200)}`)}`;
+}
+export function planungKonstate(quelle) {
+  if (!quelle || quelle.nurLesen === true || !Array.isArray(quelle.vorschlaege)) return null;
+  const iso = planungIso(quelle.datum);
+  if (!iso) return null;
+  if (quelle.vorschlaege.some((v) => v && v.art === "warnung" && v.titelSchluessel === "Kein Stil erkennbar")) return null;   // rien mesuré : rien ne part, rien ne se ferme
+  const ort = `${iso}|${kurz(quelle.baustelle, 200)}|${kurz(quelle.kunde, 200)}`;
+  const zaehler = new Map();
+  const out = [];
+  for (const v of quelle.vorschlaege) {
+    if (!v || !v.art) continue;
+    const t = v.titelSchluessel;
+    const d = v.daten || {};
+    const sakra = v.art === "sakra_wie_sonst" || (v.art === "warnung" && t === "Kein Sakra im Team");
+    const funktion = PLANUNG_FUNKTION[v.art] || (v.art === "warnung" && t === "Funktion ohne Namen");
+    if (!sakra && !funktion) continue;
+    const art = sakra ? "sakra" : `fn_${String(d.funktionKurz || d.funktion || "").toLowerCase()}`;
+    const n = (zaehler.get(art) || 0) + 1;
+    zaehler.set(art, n);
+    if (sakra && n > 1) continue;
+    const ref = kurzHash(`${ort}|${art}|${n}`);
+    const ohneName = !sakra && v.art === "warnung";
+    out.push({
+      id: `${sakra ? "sakra" : "funktion"}:${ref}`, regel: sakra ? "planung_sakra_fehlt" : "planung_funktion_offen",
+      objekt_art: "schicht", objekt_ref: ref, katalog_id: "b26e24a5c3",
+      titel: sakra ? `Kein Sakra im Team${d.baustelle || quelle.baustelle ? " · " + kurz(d.baustelle || quelle.baustelle) : ""}`
+        : `Offene Funktion${d.funktionKurz ? " " + kurz(d.funktionKurz, 20) : ""}${d.baustelle || quelle.baustelle ? " · " + kurz(d.baustelle || quelle.baustelle) : ""}`,
+      frist: iso, schwere: sakra ? "rot" : "orange", inhaber: ["einsatzleiter"],
+      daten: { text: sakra ? "Planungsassistent: dem Team fehlt ein Sakra" : ohneName
+        ? "Planungsassistent: keine übliche Besetzung bekannt" : "Planungsassistent: offene Funktion, übliche Besetzung bekannt", anzahl: 1 },
+    });
+  }
+  return out;
+}
+
 // ---- Lohn-Prüfassistent ---------------------------------------------------------------------------------------------
 /** `punkte` = pruefPunkte(...) du module de paie, `ursachen` = PRUEF_URSACHE (lu, jamais modifié). Ne part QUE
  *  { code du type d'anomalie, rôle verantwortlich } : aucun montant, aucun nom, aucun compte, aucune Frist, aucune

@@ -156,14 +156,51 @@ et tout le Leitstand (chaîne, tuiles, exceptions, poids) est recalculé par les
 « Spätere Woche » retombe sur « Vorwoche » puis « Diese Woche ». Pour une semaine rejouée, « Damals gesichert, heute
 nachgespielt » : la chaîne écrite UNE fois à la clôture (`zwilling_kette_woche`, jamais réécrite) contre la même semaine
 avec le stand d'aujourd'hui, maillon par maillon (un écart est marqué) ; rien de gesichert → l'écran le dit. Aucune
-lecture nouvelle, aucune migration ; les heures de la chaîne seulement (ni paie, ni santé, ni personne). Reste nommé :
-« par qui, quand » au niveau de la ligne — `zwilling_kette_woche_lesen` ne rend ni `geschrieben_am` ni `geschrieben_von` ;
-les exposer demanderait une migration (non faite). Fichiers : `q2/wocheNachspielen.js` et `q2/WocheNachspielen.jsx`
+lecture nouvelle ; les heures de la chaîne seulement (ni paie, ni santé, ni personne). « Par qui, quand » (fermé sur
+autorisation de Z1, migration additive `20261213730200_q2_kette_woche_wer_wann`) : la MÊME lecture
+`zwilling_kette_woche_lesen` (mêmes gardes, même signature, mêmes droits ; aucune table, colonne ni RLS touchée — les
+colonnes `geschrieben_am` / `geschrieben_von` existaient depuis 20261213140000) rend aussi, par ligne, l'instant
+d'écriture, le PROFIL principal de l'auteur (jamais un nom ni un uuid) et ses Vertretungen ce jour-là ; l'écran dit
+« Gesichert am 30.11.2026, 08:14 · von: Geschäftsführung (in Vertretung für: …) », ou, serveur d'avant la migration,
+« Wer und wann gesichert hat: vom Server nicht geliefert. ». Inverse : `supabase/rollback/20261213730200_…_inverse.sql`
+(la lecture d'avant, rien d'effacé). La migration n'est appliquée nulle part. Banc PGlite
+`src/modules/zwillingRegler/leitstand/__tests__/q2-kette-woche-wer-wann-pglite.test.js`. Capture
+`leitstand-wer-wann-{2560,1920,1440,390}-{hell,dunkel}.png` (scène `?q2=1&wer=1&z=woche:2026-11-23`) — relue. Fichiers : `q2/wocheNachspielen.js` et `q2/WocheNachspielen.jsx`
 (neufs) ; `leitstand/ausnahmen.js` (2 lignes modifiées) ; `leitstand/Leitstand.jsx` (4 modifiées) ;
 `premium/LeitstandPremium.jsx` (4 modifiées) ; `leitstandPremium/LeitstandPremium.jsx` (3 modifiées). Scène :
 `src/modules/zwillingRegler/leitstand/__tests__/browser/leitstand.html?q2=1&z=woche:2026-11-23` (`&premium=1`, `&prem=1`).
 Captures : `docs/z1-rapports/captures-q2-1213/leitstand-woche-nachspielen{,-premium,-d1}-{2560,1920,1440,390}-{hell,dunkel}.png`
 — relues : gestes, KW et phrase, tableau damals/heute, aucun débordement, aucune erreur de console.
+
+**AN (14) — ligne 93 du tri de C (Q2 6.P4) : Abwesenheit, la COUVERTURE — remplaçants classés par effet** pour une
+Urlaub à accorder et pour un Ausfall sans motif. Rien n'est recalculé : le moteur est celui de HF3 (« Ersatz nach
+Wirkung », serveur `zwilling_ersatz_optionen` / `zwilling_ersatz_fuer_fakt`, migration 20261213640300) ; le client
+`verhalten/ersatzNachWirkung.js` est la copie IDENTIQUE de celle de hotfix-regler et de F5b. Il classe par la semaine la
+moins chargée, n'écarte personne de déjà planifié, ne lit ni tarif ni motif.
+· Urlaub (aperçu raccord 7, sous la carte « Was diese Entscheidung bewirkt ») : les cases du Wochenplan de la personne
+  dans la période (`q2/abwesenheitErsatz.js`, `zellenImZeitraum` : semaine, bloc, jour, rang ; storniert exclue) ; trois
+  Schichten au plus, chacune avec ses remplaçants ; « und n weitere Schicht(en) — im Wochenplan ». Aucune Schicht : rien.
+· Ausfall sans motif : sous le fait « ausfall » de la file, dans la liste de la bande Zwilling (classique et premium) —
+  le serveur retrouve la case par le fait (référence hachée, aucun nom). Écran de paie : rien.
+Lecture seule : le choix reste un geste du Wochenplan. LIMITE nommée : le moteur serveur (640300) et ses clés
+(`zwilling:leitstand_voll_1213` et `zwilling:q6_konzept_1213`) sont sur hotfix-regler ; d'ici la fusion, et clés
+éteintes, le panneau affiche le refus du serveur en allemand (« Ersatzvorschläge nicht lesbar — bitte erneut versuchen. »
+/ « … gerade ausgeschaltet. »), jamais un faux classement — comme F5b. `AbwesenheitenView.jsx` non touché. Fichiers :
+`q2/abwesenheitErsatz.js`, `q2/AbwesenheitErsatz.jsx`, `verhalten/ersatzNachWirkung.js` (neufs) ;
+`etape5/ImpaktVorschau.jsx` (2 lignes modifiées) ; `etape5/ZwillingModulBand.jsx` (2) ; `premium/BandPremium.jsx` (2).
+Scène `src/modules/zwillingRegler/__tests__/browser/q2-abwesenheit-ersatz.html?v=urlaub|srv|band&prem=1`. Captures :
+`docs/z1-rapports/captures-q2-1213/abwesenheit-ersatz-{urlaub,server,band,band-premium}-*` — relues (le refus d'avant la
+fusion ; la réponse du serveur injectée : rangs, « weitere frei », « niemand frei » ; sans débordement).
+
+**AN (15) — ligne 89 du tri de C (maquette 5.M) : l'aperçu d'une demande d'Urlaub porte TROIS options.** Aux deux
+d'hier (Genehmigen, Ablehnen), `urlaubImpakt` ajoute « In Prüfung lassen — erst den Ersatz klären » : le geste réel déjà
+sous la demande (« → in Prüfung », statut in_pruefung) — rien n'est décidé, aucune heure ne s'ouvre, l'Einsatzleitung
+clarifie le remplacement (la Deckung de la ligne 93 dit qui pourrait remplacer). Rangée par effet avec les deux autres
+(`nachWirkung`). Pas de titulaire nouveau. AUS : les deux options d'hier, à l'objet près. Fichier : `raccord7/stimme.js`
+(1 ligne modifiée — l'import —, 11 ajoutées : `urlaubPruefenOption` et son appel). LIMITE nommée : le volet « Einsatz freigeben /
+ablehnen » d'`AbwesenheitenView.jsx` (freigabeImpakt) reste non monté — fichier sous la garde de paie, non touché.
+Captures : `docs/z1-rapports/captures-q2-1213/urlaub-drei-optionen-{2560,1920,1440,390}-{hell,dunkel}.png` (carte ouverte,
+scène `q2-abwesenheit-ersatz.html?v=urlaub&offen=1`) — relues.
 
 **AUS** (absente, « aus », mal écrite) : les trois sortes d'hier, au caractère près ; le Brett d'hier, au caractère près
 (aucune lecture du plan).
@@ -171,7 +208,41 @@ Captures : `docs/z1-rapports/captures-q2-1213/leitstand-woche-nachspielen{,-prem
 **Hors clé (correction d'affichage)** : `reglerPremium/stil.js` — à 390 px, l'écart sous un chiffre (« −96 ») était coupé
 quand la marque « besser » le précédait ; il passe à la ligne.
 
-**Bancs** : `src/modules/zwillingRegler/__tests__/q2-konzept-1213.test.jsx`, `src/modules/anschlaege/__tests__/q2-aushang-schichten-gefahr-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-abwesenheit-prognose-1213.test.jsx`, `src/modules/dispoteam/__tests__/q2-nachricht-aufgabe-1213.test.js`, `src/modules/tagesbericht/__tests__/q2-ziele-des-tages-1213.test.jsx`, `src/modules/abschluss/__tests__/q2-abschluss-hindernisse-1213.test.jsx`, `src/modules/verwaltung/__tests__/q2-anforderung-erfuellt-1213.test.js`, `src/modules/notation/__tests__/q2-notation-fakten-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-chat-problem-1213.test.jsx`, `src/modules/zwillingZustand/__tests__/q2-eine-schlange-1213.test.jsx`, `src/modules/tagesbericht/__tests__/q2-schlange-schirme-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-band-prognose-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-woche-nachspielen-1213.test.jsx`. Scène du Brett : `src/modules/anschlaege/__tests__/browser/q2-brett.html?q2=1&auf=1`. Scène : `hotfix-regler.html?tab=vergleich&premium=1&q2=1&nb=1`.
+**Bancs** : `src/modules/zwillingRegler/__tests__/q2-konzept-1213.test.jsx`, `src/modules/anschlaege/__tests__/q2-aushang-schichten-gefahr-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-abwesenheit-prognose-1213.test.jsx`, `src/modules/dispoteam/__tests__/q2-nachricht-aufgabe-1213.test.js`, `src/modules/tagesbericht/__tests__/q2-ziele-des-tages-1213.test.jsx`, `src/modules/abschluss/__tests__/q2-abschluss-hindernisse-1213.test.jsx`, `src/modules/verwaltung/__tests__/q2-anforderung-erfuellt-1213.test.js`, `src/modules/notation/__tests__/q2-notation-fakten-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-chat-problem-1213.test.jsx`, `src/modules/zwillingZustand/__tests__/q2-eine-schlange-1213.test.jsx`, `src/modules/tagesbericht/__tests__/q2-schlange-schirme-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-band-prognose-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-woche-nachspielen-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-abwesenheit-ersatz-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-urlaub-optionen-1213.test.jsx`. Scène du Brett : `src/modules/anschlaege/__tests__/browser/q2-brett.html?q2=1&auf=1`. Scène : `hotfix-regler.html?tab=vergleich&premium=1&q2=1&nb=1`.
 Captures : `docs/z1-rapports/captures-q2-1213/` (2560×1080, 1920×1080, 1440, 390 ; clair et sombre).
+
+**AN (16) — ligne 63 du tri de C : « nie erreicht » dit sa CAUSE PRINCIPALE.** Sous le signal « In den letzten Wochen
+nie erreicht » (classique, D1 premium, Leitstand premium), une phrase : « Hauptursache im gewählten Zeitraum: <cause>
+(− h · % des Verlusts) ». Source : `verlusteJeGlied(...).jeRegel` que l'écran calcule DÉJÀ pour la colonne « Verlust je
+Ursache » (`src/modules/zwillingRegler/q2/hauptursache.js`, pur). La cause est celle du Zeitraum affiché : l'historique
+`zwilling_kette_woche` ne garde que des heures, aucune cause par semaine — la phrase le dit (« im gewählten Zeitraum »).
+Sans Zuordnung je Schicht : « Hauptursache: nicht bestimmbar … » ; sans perte : « … kein Verlust an diesem Glied ».
+Banc : `src/modules/zwillingRegler/__tests__/q2-hauptursache-1213.test.jsx`. Scène : `leitstand.html?q2=1&nie=1&glied=5`
+(`&prem=1`, `&premium=1`). Captures `leitstand-hauptursache{,-d1,-premium}-*`.
+
+**AN (17) — ligne 61 du tri de C : chaque Soll du Leitstand affiche aussi sa DATE** (l'origine et la valeur atteignable
+y étaient déjà). `src/modules/zwillingRegler/q2/sollDatum.js`, pur : Soll de la Leitung → « am 27.11.2026 »
+(`zwilling_soll.geaendert_am`, jour de Berlin) ; dérivé du Gesamt-Soll → « Gesamt-Soll vom … » ; tiré de l'historique →
+« Verlauf bis Woche vom … » (la dernière semaine servie de `zwilling_kette_woche`) ; Vertrag, Fristen, Startwert : aucune
+date tenue → « ohne Datum ». Écrans : Leitstand classique, D1 premium, Leitstand premium, onglet Glieder du Regler.
+Banc : `src/modules/zwillingRegler/__tests__/q2-soll-datum-1213.test.jsx`. Captures `leitstand-soll-datum{,-d1,-premium}-*`,
+`regler-glieder-soll-datum-*`.
+
+**AN (18) — ligne 68 du tri de C : l'effet rejoué sur les quatre dernières semaines, pour les Fristen qui n'en avaient pas.**
+HF2 (556c4728ae, sur hotfix-profil) rejoue « schritt » et les deux Ziele de la chaîne (plan_bestaetigt, ln_3t). Ici, dans
+l'onglet Fristen du Regler (vue fix2 et premium), avant « Speichern » : « Vor dem Speichern: die letzten vier Wochen »,
+« Heute » (valeur en vigueur : réglage firma, sinon le Standard) / « Mit diesem Wert », pour vorwarnung (fuhrpark,
+nachweis, abfahrt), objektiv (entscheidung_2t, blockiert_2t, abwesenheit_tag, ruecklauf_2t, beleg_48h, nk_5t), relance
+(nachtrag) et veraltet (messung). Calcul au serveur : **migration additive `20261213731200_q2_frist_rejeu.sql`** —
+`zwilling_frist_rejeu(p_art, p_element, p_einheit, p_alt, p_neu)`, lecture seule, des nombres (anzahl, spaet, quote),
+jamais un nom ni un identifiant ; données : `zwilling_fakten` (erste_am, geschlossen_am, frist ; faits protégés exclus) et
+`nachtrag_verlauf` ; garde du Regler (42501 / 55000) puis clé q2 (55000) ; hors catalogue / hors borne : 22023.
+Inverse `supabase/rollback/20261213731200_q2_frist_rejeu_inverse.sql` (retire les deux fonctions neuves, aucune donnée).
+LIMITES dites à l'écran : « Veraltet nach » — aucun historique des moments de mesure : rejeu sur les faits ouverts
+d'AUJOURD'HUI ; « vorschuss_2t » — aucun fait daté : « keine datierten Fälle ». Mise en commun avec HF2 à la fusion :
+la branche « autres sortes » de FristDurchspielen (« noch kein Nachspielen ») est couverte par ce bloc sous la clé q2.
+Bancs : `src/modules/zwillingRegler/__tests__/q2-frist-rejeu-1213-pglite.test.js` (serveur),
+`src/modules/zwillingRegler/__tests__/q2-frist-rejeu-1213.test.jsx` (client). Scène :
+`hotfix-regler.html?tab=fristen&q2=1` (`&premium=1`). Captures `regler-frist-rejeu{,-premium}-*`.
 
 **Retour** : retirer la clé de `read_from`. Rien côté serveur.

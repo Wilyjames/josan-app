@@ -7,7 +7,8 @@ import { tt } from "../../../i18n.js";
 import { dayDate, isoDay } from "../../../lib/dates.js";
 import { GLIEDER } from "../stundenKette.js";
 import { q2An } from "./schalter.js";
-import { verfuegbareWochen, wocheSchritte, freieWoche, damalsUndHeute } from "./wocheNachspielen.js";
+import { verfuegbareWochen, wocheSchritte, freieWoche, damalsUndHeute, werUndWannText } from "./wocheNachspielen.js";
+import { DROLE_LABEL } from "../../../lib/roles.js";
 
 const nf = (x) => new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 }).format(x);
 const h = (x) => (x === undefined ? "—" : x == null ? tt("nicht gemessen") : `${nf(x)} h`);
@@ -52,6 +53,7 @@ export default function WocheNachspielen({ zeitraum, waehlen, heute, daten, kett
           <h4>{tt("Damals gesichert, heute nachgespielt")}</h4>
           <p>{vgl.gesichert ? tt("Beim Wochenabschluss wurde die Kette einmal gesichert und nie überschrieben. Daneben: dieselbe Woche mit dem heutigen Stand.")
             : tt("Für diese Woche wurde beim Abschluss nichts gesichert — nur der heutige Stand ist sichtbar.")}</p>
+          {vgl.gesichert ? <p data-anker="zwilling.leitstand.wer-wann">{vgl.wer ? werUndWannText(vgl.wer, (p) => tt(DROLE_LABEL[p] || p)) : tt("Wer und wann gesichert hat: vom Server nicht geliefert.")}</p> : null}
           <dl className="zwn-tab">
             <dt className="zwn-k">{tt("Glied")}</dt><dd className="zwn-k">{tt("Damals")}</dd><dd className="zwn-k">{tt("Heute")}</dd>
             {vgl.zeilen.map((z) => {

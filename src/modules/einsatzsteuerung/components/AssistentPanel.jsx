@@ -38,7 +38,7 @@
 // ============================================================
 import { useRef, useState } from "react"; import { useNachDemZeichnen } from "../../../lib/nachDemZeichnen.js";
 import { tapSperre } from "../tapSperre.js";   // Revue M1 11.11 : double tap = une seule écriture
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { useSinnMelden, planungHerkunft, planungKonstate } from "../../zwillingZustand/assistenten.js";
 import { kandidatErklaerung, erklaerungSumme, gewichtsUebersicht, RICHTUNG } from "../../../lib/planungsErklaerung.js";
 import { VORSCHLAG_ART, HINDERNIS } from "../../../lib/planungsVorschlaege.js";
 import { sperrText } from "../logic.js";
@@ -192,7 +192,7 @@ export default function AssistentPanel({
   //  n ont pas repondu, l onglet paraît et il le DIT.
   // ------------------------------------------------------------
   bedarf: bedarfQuelle = null,
-}) { const bedarf = useNachDemZeichnen(bedarfQuelle);   // R3.4 : une FONCTION (le Wochenplan) se calcule après le premier dessin ; d'ici là `rechnet`
+}) { const bedarf = useNachDemZeichnen(bedarfQuelle); useSinnMelden(planungHerkunft({ datum: erklaerungOpt && erklaerungOpt.datum, baustelle, kunde }) || "planung_ohne_tag", planungKonstate, { vorschlaege, datum: erklaerungOpt && erklaerungOpt.datum, baustelle, kunde, nurLesen });   /* Z1 ligne 8 (zwilling:alle_sinne_1213, AUS : rien n'est bâti) : les manques du Planungsassistent → file du Zwilling */   // R3.4 : une FONCTION (le Wochenplan) se calcule après le premier dessin ; d'ici là `rechnet`
   const [offen, setOffen] = useState(offenStart);        // le candidat deplie
   const [sektion, setSektion] = useState(sektionStart);
   const breite = fensterBreite();

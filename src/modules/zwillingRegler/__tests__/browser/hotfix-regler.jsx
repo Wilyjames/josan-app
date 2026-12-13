@@ -41,8 +41,10 @@ const AUTO = { zeilen: LEER ? [] : KATALOG.slice(0, 400).map((z, i) => ({ id: z.
   verlauf: { ausgefuehrt: i % 17 === 0 ? 34 : i % 13 === 0 ? 12 : i % 7, korrigiert: i % 11 === 0 ? 1 : 0, fehler: 0, erlaubt: i % 17 === 0 ? 4 : i % 13 === 0 ? 3 : 2 } })), darf_autonomie: LEITUNG };
 const porten = {
   lesen: async () => (q.get("fehler") === "1" ? { fehler: true, code: "" } : LESEN), ziel: async (m) => R.detail(m), autonomieLesen: async () => AUTO,
-  vorschau: async (art, e) => (art === "ereignis" ? EREIGNIS_DEMO(e) : R.vorschau(art, e)),   // Q6 l.159 : la Kette d'un événement (inventée) speichern: async () => ({ id: "neu" }), annehmen: async () => ({ angenommen: true }), verwerfen: async () => ({}),
-  fristSetzen: async () => ({}), sollSetzen: async () => ({}), autonomieSetzen: async () => ({}),
+  vorschau: async (art, e) => (art === "ereignis" ? EREIGNIS_DEMO(e) : R.vorschau(art, e)), speichern: async () => ({ id: "neu" }), annehmen: async () => ({ angenommen: true }), verwerfen: async () => ({}),   // Q6 l.159 : la Kette d'un événement (inventée)
+  fristSetzen: async () => ({}), sollSetzen: async () => ({}), autonomieSetzen: async () => ({}),   // Z1 Q2 ligne 68 : le rejeu serveur des Fristen (20261213731200), chiffres inventés
+  fristRejeu: async (_n, a) => (a.p_element === "vorschuss_2t" ? { quelle: false, grund: "keine_daten" } : { art: a.p_art, element: a.p_element, quelle: true, tage: a.p_art === "veraltet" ? 0 : 28,
+    heute: { anzahl: 12, spaet: 3, quote: 75 }, simuliert: a.p_neu < a.p_alt ? { anzahl: 13, spaet: 6, quote: 53.8 } : { anzahl: 11, spaet: 1, quote: 90.9 } }),
   // Q6 l.136 : « Einstellung testen » (rejeu serveur inventé) ; vorschuss_2t refusé (messung_aus) pour montrer la raison
   uebernehmen: async (id, ok) => (ok ? { angenommen: true, art: "ausfall_personal", woche: "14.12-20.12.26", aktionen: [] } : { rueckfrage: true, art: "ausfall_personal", woche: "14.12-20.12.26", zellen: 6 }),
   angewendet: async () => ({}),

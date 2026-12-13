@@ -16,7 +16,7 @@ import { Held, Teil, Marke, Filter } from "../premium/leitstandBausteine.jsx";
 import { ZpStatus } from "../premium/Teile.jsx";
 import { NF } from "../premium/zahlen.js";
 import { ReglerHuelle } from "./ZielePremium.jsx";
-import { fristenZeilen, FRIST_ARTEN, FRIST_PORTEES } from "./modellVoll.js";
+import { fristenZeilen, FRIST_ARTEN, FRIST_PORTEES } from "./modellVoll.js"; import { q2An } from "../q2/schalter.js"; import FristRejeu from "../q2/FristRejeu.jsx";
 import FristDurchspielen from "../q1Konzept/FristDurchspielen.jsx";   // Q1 #68 (zwilling:q1_konzept_1213) : l'effet avant « Speichern » ; AUS : rien
 import { zielOhneHebelGrund } from "../leitstand/ziele.js";   // Q1 #22 (zwilling:q1_konzept_1213) : pas d'objectif sans levier ; AUS : null
 
@@ -105,7 +105,7 @@ export default function FristenPremium({ daten, P, melden, neu, start = null }) 
             {portee === "projekt" ? <input className="zrv-feld" type="text" value={ref} onChange={(e) => setRef(e.target.value)} placeholder={tt("Projekt")} aria-label={tt("Projekt")} /> : null}</div>
           <div className="zrv-feldgruppe"><span>{tt("Wert")}</span>
             <div className="zrv-wert"><input className="zrv-feld" type="text" inputMode="decimal" value={wert} onChange={(e) => setWert(e.target.value.replace(/[^0-9.,]/g, ""))} placeholder={gewaehlt && gewaehlt.hier != null ? NF.format(gewaehlt.hier) : tt("Wert")} aria-label={tt("Wert")} />
-              <Filter label="Einheit" wert={einheit} setzen={setEinheit} optionen={EINHEITEN.map(([k, l]) => [k, l])} /></div></div>
+              <Filter label="Einheit" wert={einheit} setzen={setEinheit} optionen={EINHEITEN.map(([k, l]) => [k, l])} /></div></div>{q2An() ? <FristRejeu premium key={`${art}:${element}:${einheit}:${wertOk ? n : ""}`} art={art} element={element} einheit={einheit} neu={wertOk ? n : null} fristen={daten && Array.isArray(daten.fristen) ? daten.fristen : []} rpc={P && P.fristRejeu ? P.fristRejeu : null} /> : null}
           <FristDurchspielen art={art} element={element} wert={wertOk ? n : null} P={P} />
           <div className="zrv-aktionen">
             <button type="button" className="zpl-knopf" title={!darf ? tt("Nur die Leitung stellt Fristen ein.") : !elOk ? tt("Zuerst ein Element wählen oder eingeben.") : !refOk ? tt("Zuerst Profil oder Projekt wählen.") : undefined} disabled={laeuft || !darf || !elOk || !refOk} onClick={() => setzen(null)}>{tt("Auf Standard zurück")}</button>
