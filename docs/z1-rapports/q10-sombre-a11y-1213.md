@@ -61,35 +61,34 @@ ou dialogues fermés en démo) : ils sont tenus par le cliquet du banc (§ 3).
   `responsive_gesamt` ;
 - **mutation réelle** faite : remettre `--tx-muted` sur `.side-ordnung-h` → le banc rougit (1 échec), remis.
 
-## 4. Ce qui reste, et pourquoi
+## 4. Phase 2 (demande Z1 : « les RESTE faisables »)
 
-- **App.jsx (7 boutons muets, dont l'envoi « Material-Mitteilung » ×12 à l'écran Material et l'envoi Disposition)**,
-  **MsgsView.jsx (2)** et **DispoChatFaeden** : je les avais nommés, puis **retirés** — App.jsx demande une couche
-  déclarée (4 bancs de couplage à étendre, conflit quasi sûr avec les couches Z1 en cours) et MsgsView /
-  DispoChatFaeden sont **épinglés octet pour octet** (T36·E1, `ma-chat-sprache-ui` ⑥). Ils sont au relevé du cliquet.
-- **LohnBereich.jsx (3)** : paie intouchable. **WochePruefen.jsx (1, ✕)** : écran du Zwilling, exclu.
-- **Stammdaten › Pausenregel** : 6 champs sans étiquette (axe), mais le bloc est un `fieldset disabled` en lecture
-  seule ; la correction cassait T36·E1/E2 (DOM épinglé) → retirée.
-- **`DatumFeld` sans nom** (Finanzen, Wochenplan) : un `title` par défaut changeait le HTML de dizaines d'écrans
-  épinglés → retiré ; à faire appelant par appelant.
-- **Cartes entièrement cliquables contenant des boutons** (axe `nested-interactive` : Koordination, Berichte,
-  Überwachung, Wochenplan ×21, Dokumente) : choix explicite de la propriétaire du 04.09 (« la carte entière est la
-  porte »), au clavier par Enter/Espace (`koordination/logic.js` `klickbar`). Non touché.
-- **Mein Konto à 2560** : formulaire tassé à gauche d'une carte de 2200 px — il vit dans App.jsx, non touché.
-- Écrans à peu de données (Fuhrpark › ADAC, Postfach, Versicherung…) : le vide sous le contenu vient des données de
-  recette, pas de la mise en page.
-- Faux positifs écartés : les puces « sélectionnées » claires en sombre (`--tinte` en fond, état inversé voulu,
-  ≥ 12:1), le héros vert de la MA (dégradé), les sous-titres `.zentrale-glied-u` / `.mod-bereich-unter` (masqués,
-  lecteur d'écran), le focus des champs de recherche (porté par `.fsearch-bar:focus-within`).
-- **MA › Team (clair)** : « 4 überfällig » (#EB003A sur rose, 3,87:1) suit la décision d'image tracée « Team en
-  clair (A 10:03Z, team.png) : … « überfällig » en rouge vif » (`ma-app.js` 1460-1465, coque générée, banc
-  `team-thema`). Je ne l'ai pas renversée : à arbitrer par la propriétaire.
-- **Team (bureau, clair)** : les trois mini-avatars « en ligne » du bandeau (`.km-on-p .av`, blanc, 4,0 à 4,1:1),
-  juste sous le seuil ; l'encre de nuit y ferait moins bien (fond plus sombre que la liste). À reprendre avec la
-  palette d'avatars (`--km-av-*`), pas un jeton de plus.
+| Point | Correction | Mesure | Commit |
+|---|---|---|---|
+| **App.jsx, 9 boutons muets** (↻, 2× Senden, 2× ✎, 2× 🗑, ✕ Abbrechen, ✕ Datei entfernen) | couche **Q10A11Y** : 8 lignes **modifiées**, 0 ajoutée (22520 lignes), `aria-label`/`title` allemands ; déclarée dans `_patchStand.js` (SCHICHTEN + GENANNT `[15349, 15385, 15898, 21441, 21444, 21445, 21459, 21768]`) et `docs/tagesbericht/Q10A11Y-APP-PATCH.md` (avant/après par ligne) ; `app-kopplung`, `erfassungs-stand`, `tb-ersatz-bericht-tag` étendus et verts | — | `5c741b725b` |
+| **Mein Konto à 2560** | sans App.jsx : `verwaltung.js`, bloc `@media (min-width:1800px)` en fin de feuille, `column-width:640px`, en-tête `column-span:all`, sections `break-inside:avoid` | 2560 : 3 colonnes, hauteur 1949 → **1080** (plus de grand vide) ; 1920 : 2 colonnes ; 1440 inchangé | `6e3377820b` |
+| **MA « 4 überfällig »** (clair) | `team-kontrast-1111.css` : `color-mix(--st-gefahr 82 %, --tinte)` → `#C5073A`, même teinte (écart < 6°), image gardée | 3,87 → **5,1:1** | `28883990b8` |
+| **Team, mini-avatars « Jetzt online »** (clair) | `kommRahmen.css` `.km-on-p .av` : dégradé `--ab` mêlé à `--tm-nacht` (90 → 76 %) ; texte reste blanc ; sombre inchangé | 4,0 → **≥ 5,46:1** (texte, donc seuil 4,5 et non 3) | `267952bc6d` |
+| **MsgsView** (✕, Senden) | `aria-label` ; épingles T36·E1 (RUECKBAU) et E2 (`replace` sur le HTML) retirent **exactement** ces attributs avant hachage : le hash reste celui d'origine, preuve que rien d'autre ne bouge | E1/E2 verts | `d8c74c7876` |
+| **DispoChatFaeden** (Senden) | `aria-label`/`title` ; `dispoNurEntwurf` (`_audioGarde.js`) retire exactement cet attribut | 76 fichiers chat verts | `f3fde479fd` |
+| Banc-garde | mini-avatars (L réels de `--km-av-i`, témoin ancien mélange ≥ 8/12 en échec), überfällig (témoin #EB003A < 4,5), Konto 2560, cliquet : App.jsx et MsgsView sortis du relevé | 26 cas verts | `3cec561db2` |
+
+Captures avant/après : `captures-q10-sombre-1213/konto-2560-dunkel-*`, `konto-1920-hell-nachher`,
+`ma-team-ueberfaellig-*`, `team-online-{hell,dunkel}-*`. Les valeurs pâles des champs de Mein Konto en sombre
+sont des **placeholders**, identiques avant/après.
+
+## 5. Ce qui reste, et pourquoi
+
+- **LohnBereich.jsx (3)** : paie intouchable. **WochePruefen.jsx (1, ✕)** : Zwilling, exclu. Seuls restes du cliquet.
+- **Stammdaten › Pausenregel** (6 champs, `fieldset disabled` en lecture seule) et **`DatumFeld` sans nom**
+  (Finanzen, Wochenplan) : épinglés ; non repris dans cette phase (Z1 : facultatif). À faire appelant par appelant.
+- **Cartes cliquables contenant des boutons** (axe `nested-interactive`) : choix de la propriétaire du 04.09. Non touché.
+- Écrans à peu de données (Fuhrpark › ADAC, Postfach, Versicherung…) : vide dû aux données de recette.
+- Faux positifs écartés : puces sélectionnées inversées en sombre, héros vert MA (dégradé), sous-titres masqués,
+  focus des recherches (`.fsearch-bar:focus-within`).
 - Le focus est visible partout où je l'ai essayé (`:focus-visible` commun, anneau or).
 
-## 5. Bancs
+## 6. Bancs
 
 Passage final sur la tête de branche, **727 fichiers de bancs** : tous ceux qui citent un fichier touché, les
 **44 bancs design** (`git ls-files | grep -E 'design[^/]*\.test\.'`), les 60 bancs de la coque MA (`ma-app.js`),
