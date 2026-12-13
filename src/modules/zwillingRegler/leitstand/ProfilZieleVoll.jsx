@@ -168,7 +168,7 @@ export function ProfilZieleVollAnsicht({ drole, r, onGehZu = null, porten = null
 }
 
 /** L'écran monté. Clé éteinte : null (l'appelant garde « Mein Regelkreis » d'hier). */
-export default function ProfilZieleVoll({ drole = "", kompass = null, onGehZu = null, heute = "", lesen = null } = {}) {
+export default function ProfilZieleVoll({ drole = "", kompass = null, onGehZu = null, heute = "", lesen = null, regelkreisLesen = null } = {}) {
   const an = leitstandAn();
   const { daten } = useLeitstandDaten(heute, { lesen, profil: drole });
   const P = useMemo(() => leitstandPorten(), []);
@@ -184,8 +184,8 @@ export default function ProfilZieleVoll({ drole = "", kompass = null, onGehZu = 
     const gewicht = daten ? (profilSollAusGesamt(kw.kette, soll, eigene)[drole] || null) : null;
     const stand = verteilungStand();
     const gibt = (regel) => !stand || katalogProfileFuerRegel(regel, stand) == null || katalogGibt(drole, regel, stand);
-    return profilZieleVoll(drole, kompass, { heute, jetzt: new Date().toISOString(), fristen: daten ? daten.fristen : null, quellen: daten ? daten.quellen : {}, einsaetze: v.einsaetze, katalogGibt: gibt, gewicht });
-  }, [an, daten, drole, kompass, heute]);
+    return profilZieleVoll(drole, kompass, { heute, jetzt: new Date().toISOString(), fristen: daten ? daten.fristen : null, quellen: daten ? daten.quellen : {}, einsaetze: v.einsaetze, katalogGibt: gibt, gewicht, gesamt: regelkreisLesen });
+  }, [an, daten, drole, kompass, heute, regelkreisLesen]);
   if (!an) return null;
   return <ProfilZieleVollAnsicht drole={drole} r={r} onGehZu={onGehZu} porten={P} />;
 }
