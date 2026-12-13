@@ -1,16 +1,21 @@
 -- =============================================================================
 -- 20261213630000 · ZWILLING — TOUT OBJECTIF EST MESURÉ (MESURE pour Z1, 13.12.2026 ; clé zwilling:messung_alles_1213, AUS).
 -- Fiche : docs/schalter/zwilling-messung-alles-1213.md · tableau : docs/z1-rapports/mesure-1213.md.
--- Dépend de 20261213610000 (zwilling_hp_hauptprofil : le profil principal d'un compte du bureau).
+-- Dépend de 20261213121300 (zwilling_verteil_profile : les profils dont un compte est le Träger résolu — choix de la
+-- propriétaire, sinon profil principal, sinon secondaire hors direction ; clé fix:nur_hauptprofil_1213 jugée par elle).
+-- Revue Z1/HF2 (13.12) : jamais le drole seul (zwilling_hp_hauptprofil) — un profil sans titulaire principal resterait vide.
 --
 -- LA BASE (les objectifs viennent chacun dans leur migration, 2026121363xx00) :
 --  ① zwilling_messung_an() : read_from["zwilling:messung_alles_1213"] = "an".
---  ② zwilling_messung_darf(p_profil) : connecté, clé AN, et p_profil = le PROFIL PRINCIPAL du compte (jamais un secondaire).
+--  ② zwilling_messung_darf(p_profil) : connecté, clé AN, et le compte est le TRÄGER RÉSOLU de p_profil
+--     (p_profil = any (zwilling_verteil_profile(auth.uid())), sans condition propre sur fix:nur_hauptprofil_1213).
 --     Chaque fonction d'objectif l'appelle (le droit est revérifié à chaque étage).
 --  ③ zwilling_messung_beginn (table neuve) : le premier jour où la clé a lu une source — « Noch keine Messung seit <Datum> ».
 --  ④ zwilling_messung_geste (table neuve) : la plus petite saisie, un geste daté (« Belegung angepasst »,
 --     « Wirtschaftlichkeit geprüft ») ; écrit seulement par zwilling_messung_geste_setzen, jamais effacé.
---  ⑤ zwilling_messung_lesen() : LA lecture du Leitstand. Le profil principal de l'appelant → ses objectifs → pour chacun la
+--  ⑤ zwilling_messung_lesen(p_profil) : LA lecture du Leitstand pour un profil dont l'appelant est le Träger (darf) ;
+--     zwilling_messung_lesen() sans argument : son profil principal (drole s'il en est Träger, sinon son premier profil
+--     de Träger). Profil → ses objectifs → pour chacun la
 --     fonction public.zwilling_messung_q_<objectif>(profil) si elle existe (posée par sa migration), sinon rien (« nicht
 --     gemessen » à l'écran). Agrégats seulement : aucun nom, aucun montant, aucun contenu médical.
 -- ADDITIF : deux tables neuves (RLS, aucun droit direct, leur ligne tabellen_klassen ici), cinq fonctions neuves. Inverse :
@@ -61,7 +66,7 @@ grant execute on function public.zwilling_messung_an() to authenticated, service
 create or replace function public.zwilling_messung_darf(p_profil text)
 returns boolean language sql stable security definer set search_path = '' as $$
   select auth.uid() is not null and public.zwilling_messung_an()
-     and coalesce(p_profil, '') <> '' and p_profil = any (public.zwilling_hp_hauptprofil(auth.uid()));
+     and coalesce(p_profil, '') <> '' and p_profil = any (public.zwilling_verteil_profile(auth.uid()));
 $$;
 revoke all on function public.zwilling_messung_darf(text) from public, anon, authenticated;
 grant execute on function public.zwilling_messung_darf(text) to service_role;
@@ -143,7 +148,7 @@ declare
   v_profil text := case p_art when 'belegung_angepasst' then 'unterkunft' when 'wirtschaft_geprueft' then 'statistiker' else null end;
   v_am timestamptz;
 begin
-  if auth.uid() is null or cardinality(public.zwilling_hp_hauptprofil(auth.uid())) = 0 then
+  if auth.uid() is null or cardinality(public.zwilling_verteil_profile(auth.uid())) = 0 then
     raise exception 'Nur für das Büro' using errcode = '42501';
   end if;
   if not public.zwilling_messung_an() then raise exception 'Die Messung ist ausgeschaltet' using errcode = '55000'; end if;
@@ -161,33 +166,51 @@ $$;
 revoke all on function public.zwilling_messung_geste_setzen(text, text) from public, anon;
 grant execute on function public.zwilling_messung_geste_setzen(text, text) to authenticated, service_role;
 
--- ⑤ la lecture
-create or replace function public.zwilling_messung_lesen()
+-- ⑤ la lecture : pour un profil dont l'appelant est le Träger
+create or replace function public.zwilling_messung_lesen(p_profil text)
 returns jsonb language plpgsql volatile security definer set search_path = '' as $$
 declare
-  v_hp text[];
-  v_profil text;
   v_ziel text;
   v_fn text;
   v_r jsonb;
   v_out jsonb := '{}'::jsonb;
 begin
-  if auth.uid() is null then raise exception 'Nur für das Büro' using errcode = '42501'; end if;
-  v_hp := public.zwilling_hp_hauptprofil(auth.uid());
-  if cardinality(v_hp) = 0 then raise exception 'Nur für das Büro' using errcode = '42501'; end if;
+  if auth.uid() is null or cardinality(public.zwilling_verteil_profile(auth.uid())) = 0 then
+    raise exception 'Nur für das Büro' using errcode = '42501';
+  end if;
   if not public.zwilling_messung_an() then raise exception 'Die Messung ist ausgeschaltet' using errcode = '55000'; end if;
-  v_profil := v_hp[1];
-  foreach v_ziel in array public.zwilling_messung_ziele(v_profil) loop
+  if not public.zwilling_messung_darf(p_profil) then
+    raise exception 'Nur der Träger dieses Profils' using errcode = '42501';
+  end if;
+  foreach v_ziel in array public.zwilling_messung_ziele(p_profil) loop
     v_fn := 'zwilling_messung_q_' || v_ziel;
     if to_regprocedure('public.' || v_fn || '(text)') is null then continue; end if;
     begin
-      execute format('select public.%I($1)', v_fn) using v_profil into v_r;
+      execute format('select public.%I($1)', v_fn) using p_profil into v_r;
     exception when others then v_r := null;   -- une source illisible : « nicht gemessen », jamais un zéro
     end;
     if v_r is null or jsonb_typeof(v_r) <> 'object' then continue; end if;
     v_out := v_out || jsonb_build_object(v_ziel, v_r || jsonb_build_object('seit', public.zwilling_messung_seit(v_ziel)));
   end loop;
-  return jsonb_build_object('profil', v_profil, 'stand', now(), 'quellen', v_out);
+  return jsonb_build_object('profil', p_profil, 'stand', now(), 'quellen', v_out);
+end;
+$$;
+revoke all on function public.zwilling_messung_lesen(text) from public, anon;
+grant execute on function public.zwilling_messung_lesen(text) to authenticated, service_role;
+
+-- sans argument : le profil principal (le drole s'il en est le Träger, sinon le premier profil dont il est le Träger)
+create or replace function public.zwilling_messung_lesen()
+returns jsonb language plpgsql volatile security definer set search_path = '' as $$
+declare
+  v_tr text[];
+  v_profil text;
+begin
+  if auth.uid() is null then raise exception 'Nur für das Büro' using errcode = '42501'; end if;
+  v_tr := public.zwilling_verteil_profile(auth.uid());
+  if cardinality(v_tr) = 0 then raise exception 'Nur für das Büro' using errcode = '42501'; end if;
+  select p.drole into v_profil from public.profiles p where p.id = auth.uid();
+  if v_profil is null or not (v_profil = any (v_tr)) then v_profil := v_tr[1]; end if;
+  return public.zwilling_messung_lesen(v_profil);
 end;
 $$;
 revoke all on function public.zwilling_messung_lesen() from public, anon;

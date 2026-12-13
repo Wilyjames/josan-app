@@ -5,5 +5,6 @@
 -- read_from["zwilling:messung_alles_1213"] (absente ou « aus » : rien n'est lu, rien n'est écrit).
 -- =============================================================================
 revoke execute on function public.zwilling_messung_lesen() from authenticated;
+revoke execute on function public.zwilling_messung_lesen(text) from authenticated;
 revoke execute on function public.zwilling_messung_geste_setzen(text, text) from authenticated;
 revoke execute on function public.zwilling_messung_an() from authenticated;

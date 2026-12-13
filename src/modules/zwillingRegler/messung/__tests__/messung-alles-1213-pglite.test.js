@@ -120,6 +120,22 @@ describe("③ droits", () => {
     expect(r.profil).toBe("verwaltung");
     expect(Object.keys(r.quellen)).toEqual(hat("unfall_verwaltung") ? ["unfall"] : []);
   });
+  it("le Träger résolu, jamais le drole seul (revue HF2) : lesen(profil) jugé par zwilling_verteil_profile", async () => {
+    const FIX = "fix:nur_hauptprofil_1213";
+    // clé fix AUS : les profils d'hier du compte (drole + droles) — verwlohn lit « lohn »
+    expect((await als("verwlohn", "select public.zwilling_messung_lesen('lohn') r")).profil).toBe("lohn");
+    expect(await als("verwlohn", "select public.zwilling_messung_lesen('fuhrpark') r")).toBe("42501");
+    // clé fix AN : lohn a son titulaire principal, verwlohn n'en est plus le Träger
+    await schalter({ [FIX]: "an" });
+    expect(await als("verwlohn", "select public.zwilling_messung_lesen('lohn') r")).toBe("42501");
+    // le Träger choisi par la propriétaire : un compte Material reçoit la mesure du Fuhrpark, le titulaire principal non
+    await q("insert into public.zwilling_profil_traeger (profil, konto) values ('fuhrpark', $1)", [KONTEN.material.sub]);
+    expect((await als("material", "select public.zwilling_messung_lesen('fuhrpark') r")).profil).toBe("fuhrpark");
+    expect(await als("fuhrpark", "select public.zwilling_messung_lesen('fuhrpark') r")).toBe("42501");
+    expect((await lesen("material")).profil).toBe("material");   // sans argument : son profil principal
+    await q("update public.zwilling_profil_traeger set entfernt_am = now() where profil = 'fuhrpark'");
+    await ohne(FIX);
+  });
   it("un profil sans objectif mesuré ici (lnb) : aucune source", async () => {
     expect((await lesen("lnb")).quellen).toEqual({});
   });

@@ -26,7 +26,8 @@ export const gesteRefusText = (r) => GESTE_REFUS[String((r && r.code) || "")] ||
 /** Les portes serveur de la mesure. */
 export function messungPorten(rpc = echtesRpc) {
   return {
-    lesen: () => tor("zwilling_messung_lesen", {}, rpc),
+    // Revue Z1/HF2 (13.12) : la lecture d'un profil dont l'appelant est le Träger résolu (le serveur juge) ; sans profil : son principal.
+    lesen: (profil = null) => tor("zwilling_messung_lesen", profil ? { p_profil: profil } : {}, rpc),
     gesteSetzen: (art, ref) => tor("zwilling_messung_geste_setzen", { p_art: art, p_ref: ref }, rpc),
   };
 }
@@ -79,7 +80,7 @@ async function alleWochen() {
  * → { quellen, seit, lokal, gelesen }
  */
 export async function messungLesen(profil, { heute = null, lv = null, porten = messungPorten(), wochen = alleWochen } = {}) {
-  const r = await porten.lesen();
+  const r = await porten.lesen(profil || null);
   const lokal = {};
   if (profil === "projektmanager" && lv && Array.isArray(lv.projekte)) {
     try {
