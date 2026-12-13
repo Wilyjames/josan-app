@@ -118,6 +118,6 @@ export function historie(heute) {
 /** La lecture complète (leitstandLesen) pour les scènes et les bancs ; `leer` : aucune semaine mesurée. */
 export const leitstand = (heute, leer2 = false) => ({
   weeks: planWochen(heute), lnState: {}, istState: {}, projekte: [], lvMeldungen: null,
-  soll: { soll: [{ ziel: "glied:3", wert: 0.95, einheit: "anteil", art: "ersetzt" }, { ziel: "glied:5", wert: 0.9, einheit: "anteil", art: "ersetzt" }], darf_regeln: true },
+  soll: { soll: [{ ziel: "gesamt", wert: 0.9, einheit: "anteil", art: "ersetzt" }, { ziel: "glied:3", wert: 0.95, einheit: "anteil", art: "ersetzt" }, { ziel: "glied:5", wert: 0.9, einheit: "anteil", art: "ersetzt" }], darf_regeln: true },
   historie: { zeilen: leer2 ? [] : historie(heute) }, fristen: FRISTEN, quellen: {}, stand: `${heute}T09:00:00Z`,
 });

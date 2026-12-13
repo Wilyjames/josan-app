@@ -49,7 +49,7 @@ const CSS = `
 .zlv-kachel{display:flex;flex-direction:column;gap:2px;min-width:0;padding:var(--tbd-s3) var(--tbd-s4);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-l);background:var(--tbd-bg)}
 .zlv-kachel>span{font-size:var(--tbd-t-xs);font-weight:650;color:var(--tbd-muted);overflow-wrap:anywhere}
 .zlv-kachel>b{font-size:var(--tbd-t-xl);font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums;color:var(--tbd-ink);overflow-wrap:anywhere}
-.zlv-kachel>small{font-size:11px;line-height:1.35;color:var(--tbd-muted);overflow-wrap:anywhere}
+.zlv-kachel>small{font-size:var(--fs-xs);line-height:1.35;color:var(--tbd-muted);overflow-wrap:anywhere}
 .zlv-kachel[data-ton=gefahr]{border-color:color-mix(in oklab,var(--tbd-gefahr) 40%,var(--tbd-line-weich))}.zlv-kachel[data-ton=gefahr]>b{color:var(--tbd-gefahr)}
 .zlv-kachel[data-ton=warn]>b{color:var(--tbd-warn)}.zlv-kachel[data-ton=ok]>b{color:var(--tbd-ok)}
 .zlv-kette{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--tbd-s2);margin:0;padding:0;list-style:none;min-width:0}
@@ -62,12 +62,12 @@ const CSS = `
 .zlv-glied[data-engpass]{border-color:color-mix(in oklab,var(--tbd-gefahr) 55%,var(--tbd-line));background:var(--tbd-gefahr-fl)}
 .zlv-gk{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0;font-size:var(--tbd-t-xs);font-weight:650;color:var(--tbd-muted)}
 .zlv-gk span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.zlv-nr{display:inline-flex;align-items:center;justify-content:center;flex:none;width:20px;height:20px;border-radius:999px;border:1px solid var(--tbd-line-weich);background:var(--tbd-card);font-size:11px}
+.zlv-nr{display:inline-flex;align-items:center;justify-content:center;flex:none;width:20px;height:20px;border-radius:999px;border:1px solid var(--tbd-line-weich);background:var(--tbd-card);font-size:var(--fs-xs)}
 .zlv-ist{font-size:var(--tbd-t-lg);font-weight:700;font-variant-numeric:tabular-nums;color:var(--tbd-ink)}
 .zlv-ist[data-leer]{font-size:var(--tbd-t-sm);font-weight:600;color:var(--tbd-muted)}
 .zlv-verl{font-size:var(--tbd-t-xs);font-weight:650;color:var(--tbd-gefahr);font-variant-numeric:tabular-nums}.zlv-verl[data-null]{color:var(--tbd-ok)}
 .zlv-meta{display:flex;flex-wrap:wrap;gap:4px 6px;min-width:0}
-.zlv-marke{display:inline-flex;align-items:center;min-height:24px;max-width:100%;padding:0 9px;border-radius:999px;border:1px solid var(--tbd-line-weich);background:var(--tbd-card);font-size:12px;font-weight:600;color:var(--tbd-body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.zlv-marke{display:inline-flex;align-items:center;min-height:24px;max-width:100%;padding:0 9px;border-radius:999px;border:1px solid var(--tbd-line-weich);background:var(--tbd-card);font-size:var(--fs-sm);font-weight:600;color:var(--tbd-body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .zlv-marke[data-ton=engpass]{background:var(--tbd-gefahr);border-color:transparent;color:#fff}
 .zlv-marke[data-ton=info]{background:var(--tbd-info-fl);border-color:transparent;color:var(--tbd-info)}
 .zlv-marke[data-ton=warn]{background:var(--tbd-warn-fl);border-color:transparent;color:var(--tbd-warn)}
@@ -107,7 +107,7 @@ const CSS = `
 @container zlv (min-width:620px){.zlv-bed{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .zlv-bed li{display:flex;align-items:center;justify-content:space-between;gap:var(--tbd-s2);padding:var(--tbd-s2) var(--tbd-s3);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r);background:var(--tbd-bg);font-size:var(--tbd-t-sm);color:var(--tbd-ink);min-width:0}
 .zlv-bed li>span{display:flex;flex-direction:column;min-width:0}
-.zlv-bed small{font-size:11px;color:var(--tbd-muted)}
+.zlv-bed small{font-size:var(--fs-xs);color:var(--tbd-muted)}
 .zlv-bed b{white-space:nowrap;font-variant-numeric:tabular-nums}
 .zlv-bed li[data-rot] b{color:var(--tbd-gefahr)}.zlv-bed li[data-leer] b{color:var(--tbd-muted);font-weight:600}
 .zlv-balken{position:relative;height:6px;border-radius:999px;background:var(--tbd-line-weich);overflow:hidden;margin-top:4px}
