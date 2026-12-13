@@ -583,7 +583,11 @@ describe("NETZ · netz-schutz-erweitert, classement explicite (20261202000480)",
     // la base : le corps de 000480 d'avant lisait read_from à chaque appel (et netz_motor_schalter dans netz_motor_stufe)
     await db.exec(`create or replace function public.netz_schutz_basis(p_ablauf text, p_nr int, p_signal text) returns text language plpgsql stable security definer set search_path = ''
       as $b$ begin if coalesce((select value->>'netz:schutz_erweitert_1202' from public.app_config where key='read_from'),'') = 'an' then return public.netz_schutz_wortliste(coalesce(p_ablauf, '') || coalesce(p_signal, '')); end if; return null; end $b$;`);
-    const basis = await zaehlen("select count(public.netz_schutz_basis(e.a, e.n, e.s)) + count(public.netz_motor_schalter('netz:stufen_1201')) from banc_el e cross join unnest(array['starten', 'schliessen', 'weitergeben', 'erinnern']) k(aktion)");
+    // N1 (13.12) : 20261213620200 met netz_motor_schalter en cache d'instruction — le « hier » qu'il représentait ici (une lecture de
+    // read_from à chaque appel) est désormais posé à la main, comme netz_schutz_basis ci-dessus (hier : count(public.netz_motor_schalter('netz:stufen_1201')))
+    await db.exec(`create or replace function public.netz_schalter_basis(p_cle text) returns boolean language sql stable security definer set search_path = ''
+      as $b$ select coalesce((select c.value ->> p_cle = 'an' from public.app_config c where c.key = 'read_from'), false) $b$;`);
+    const basis = await zaehlen("select count(public.netz_schutz_basis(e.a, e.n, e.s)) + count(public.netz_schalter_basis('netz:stufen_1201')) from banc_el e cross join unnest(array['starten', 'schliessen', 'weitergeben', 'erinnern']) k(aktion)");
     expect(basis.ac).toBeGreaterThanOrEqual(2 * 4 * liste.length);
     console.log(`(C) app_config : ${neu.ac} lecture(s) pour ${4 * liste.length} niveaux (base : ${basis.ac}) ; table : ${neu.kl} ; ${neu.ms} ms`);
     // une écriture d'app_config ou de la table DANS la transaction : la lecture suivante la voit
