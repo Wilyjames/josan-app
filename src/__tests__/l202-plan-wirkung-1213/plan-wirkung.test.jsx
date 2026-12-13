@@ -49,7 +49,7 @@ function coque(start) {
   const updateWeek = (i, mut) => {
     const weeks = s.weeks.slice(); const ix = typeof i === "string" ? weeks.findIndex((w) => w && w.tag === i) : i;
     const alt = s.weeks[ix]; const w = wocheAendern(weeks[ix], mut);
-    weeks[ix] = w; saveWeekDebounced(w), PW.planWirkungMerken({ i, alt, neu: w, zurueck: updateWeek });
+    weeks[ix] = w; saveWeekDebounced(w); PW.planWirkungMerken({ i, alt, neu: w, zurueck: updateWeek });
     s.weeks = weeks;
   };
   s.updateWeek = updateWeek;
@@ -211,7 +211,7 @@ describe("⑦ App.jsx et la paie", () => {
     expect(Z.length).toBe(22521);
     expect(app).toContain("verzoegerung:400,");
     expect(app).toContain("const saveWeekDebounced=(w)=>saveT.current.plane(w.tag,w);");
-    expect(Z[2409]).toContain("weeks[ix]=w;saveWeekDebounced(w),planWirkungMerken({i,alt:d.weeks[ix],neu:w,zurueck:updateWeek});");
+    expect(Z[2409]).toContain("weeks[ix]=w;saveWeekDebounced(w);planWirkungMerken({i,alt:d.weeks[ix],neu:w,zurueck:updateWeek});");
     expect(Z[524]).toContain('import { planWirkungMerken } from "../lib/planung/planWirkung.js";');
     expect(app.split("planWirkung").length - 1).toBe(3);
   });
@@ -228,7 +228,7 @@ describe("④bis une ligne ajoutée, le réducteur différé, le réducteur rejo
     const s = { weeks: [start], gespeichert: [], warte: [] };
     const updateWeek = (i, mut) => { s.warte.push((weeks0) => {
       const weeks = weeks0.slice(); const ix = typeof i === "string" ? weeks.findIndex((w) => w && w.tag === i) : i;
-      const w = wocheAendern(weeks[ix], mut); weeks[ix] = w; s.gespeichert.push(w), PW.planWirkungMerken({ i, alt: weeks0[ix], neu: w, zurueck: updateWeek });
+      const w = wocheAendern(weeks[ix], mut); weeks[ix] = w; s.gespeichert.push(w); PW.planWirkungMerken({ i, alt: weeks0[ix], neu: w, zurueck: updateWeek });
       return weeks; }); };
     s.rendern = () => { while (s.warte.length) { const f = s.warte.shift(); f(s.weeks); s.weeks = f(s.weeks); } };   // deux passages
     s.updateWeek = updateWeek;
