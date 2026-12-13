@@ -53,16 +53,16 @@ Il reste ces lignes. « A » renvoie à `konzept-A-1213.md`, « B » à `konzept
 | C2 | B ch.12 « Vitesse Schicht : … pas de vue une heure précise » (l.688) | **fait** : en tête du fil d'une Schicht, « besetzt », « bestätigt » et « Bedingungen grün / offen » | ④ de `concept-reste-1213.test.js`, ② de `…-schirm` | a2be4f1521 |
 | C3 | M4.1 « "Alles erledigt" seulement si vrai… netzCockpit « Alles erledigt 🎉 » inchangé » | **fait** : `wahrheit.js` ; l'écran affiche « Alles erledigt » seulement s'il n'y a rien en attente, aucun problème et aucune erreur | ⑨ de `concept-reste-1213.test.js`, ⑦ de `…-schirm` | a2be4f1521, b48904a5ed |
 | C4 | M4.5 « Six gestes sur chaque écran » | **partiel** : la bande porte maintenant 4 des 6 gestes (bande, tri, Warum, fil). L'aperçu d'impact et « Et si ? » appartiennent au raccord 7 et à josan-voll2 | — | — |
-| R1 | A ch.1 « Le réglage tient sur une page : paramètres = Fristen d'étape seulement ; maillons sans paramètres » (l.21) | **reste** : il faut des paramètres serveur par maillon dans `zwilling_regler_*`, une migration que fix2 modifie déjà (risque de conflit) ; à reprendre après la pose de fix2 | — | — |
-| R2 | A ch.2 « Perturbations : Sperrpause et panne non suivies » (l.33) | **reste** : aucun module n'émet ces événements ; l'émission passe par `ereignisMelden`, que fix1 branche (Planänderung). À reprendre sur sa base | — | — |
-| R3 | A ch.5 cap.1 « Un seul état… file locale + file serveur mélangées » ; ch.7 raccordement 1 « Mein Zwilling / Netz Cockpit lisent leurs sources » ; ch.7 constat « deux mondes » (l.155, l.303) | **reste** : cela remplace la source de quatre écrans ; c'est le travail de fix3 (catalogue partout) et de fix4 (assistants dans la file) ; le faire ici doublerait leur travail | — | — |
-| R4 | A ch.5 cap.10 « Rejouer et prouver : reconstitution d'une semaine » (l.164) | **reste** : il faut des instantanés historiques. Le curseur de temps du Leitstand est à fix2 (B6) ; à construire ensemble | — | — |
-| R5 | A ch.5 cap.12 « entraînement sur la semaine passée » (l.166) | **reste** : le scénario `training` du simulateur commun est à fix2 (A12) | — | — |
-| R6 | A ch.7 « Le Dossier garde chaque décision du régulateur » (l.322) | **reste** : il faut une écriture serveur et une migration additive. Pas fait faute de temps ; aucune écriture n'a été ajoutée dans ce lot | — | — |
-| R7 | A ch.8 Celonis « pas de position LV » ; M4.2 « objets véhicule, logement, position LV jamais remplis » (l.336) | **reste** : ces objets sont remplis par les émetteurs (assistants de fix4) | — | — |
-| R8 | M4.1 « autres postes relisent en ≤ 5 min » | **reste** : il faudrait un abonnement temps réel à `zwilling_katalog` ; c'est un changement de la coque (fichier sensible), non fait | — | — |
-| R9 | M4.1 « Vérification profil par profil… pas de résultat détaillé dans le dépôt » | **reste** : cette vérification demande staging et prod, qui sont interdits à cette session | — | — |
-| R10 | M4.7 « nombre de comptes au lieu du titulaire » ; B ch.15 P « lecture seule ; on ne règle rien depuis cette page » | **reste** : il faut changer le RPC `zwilling_regler_lesen` (migration) et ajouter des gestes d'écriture ; fix2 touche ce RPC | — | — |
+| R1 | A ch.1 « Le réglage tient sur une page : paramètres = Fristen d'étape seulement ; maillons sans paramètres » (l.21) | **fait (par fix2, prouvé ici)** : décision selon le concept — on ne crée PAS de paramètres de maillon (le concept dit justement qu'il n'y en a pas) ; seules les Fristen se règlent (`leitstand/ReglerVoll.jsx`, `zwilling_frist_setzen`) | `concept-reste-1213-rest.test.jsx` « R1, R4, R5 » | 01e95b7d2e |
+| R2 | A ch.2 « Perturbations : Sperrpause et panne non suivies » (l.33) | **fait** : deux événements neufs dans la file unique (`sperrpause` → Einsatzleitung, Projektleitung, Fahrgemeinschaft, Unterkunft, LN ; `panne` → Fuhrpark, Einsatzleitung, Fahrgemeinschaft), connus du serveur seulement clé allumée (migration 20261213170000, `zwilling_ereignis_profile` en sur-ensemble, les huit d'hier mot pour mot) ; geste « Störung: Sperrpause entfällt » / « Panne » dans le fil d'une Schicht, en deux temps (choisir, confirmer) | `concept-reste-1213-pglite.test.js` ②⑥⑦, `concept-reste-1213-rest.test.jsx` R2 | 01e95b7d2e |
+| R3 | A ch.5 cap.1 « Un seul état… file locale + file serveur mélangées » ; ch.7 raccordement 1 (l.155, l.303) | **reste, décidé** : c'est le cœur de fix3 (`zwilling:katalog_ueberall_1213`) et fix4 (`zwilling:alle_sinne_1213`), pas encore fusionnés ; le refaire ici remplacerait la source de quatre écrans en double et en conflit avec eux. Mes écrans lisent déjà la file du serveur quand elle est là (fil, Warum) | — | — |
+| R4 | A ch.5 cap.10 « Rejouer et prouver : reconstitution d'une semaine » (l.164) | **fait (par fix2, prouvé ici)** : le curseur du Leitstand « Vorwoche (rejouée) » et `zwilling_ablauf_rejeu` ; ma tendance de la Lücke rejoue aussi chaque semaine sur la mesure de la vue | `concept-reste-1213-rest.test.jsx`, `concept-reste-1213-premium.test.jsx` ④ | 01e95b7d2e |
+| R5 | A ch.5 cap.12 « entraînement sur la semaine passée » (l.166) | **fait (par l'étape 7/fix2, prouvé ici)** : « Als Übung speichern » (mode `training`, ne change rien) dans les Szenarien du Regler | `concept-reste-1213-rest.test.jsx` | 01e95b7d2e |
+| R6 | A ch.7 « Le Dossier garde chaque décision du régulateur » (l.322) | **fait** : les décisions étaient écrites dans deux journaux (`zwilling_regler_verlauf`, `zwilling_soll_verlauf`) ; `zwilling_dossier_lesen` les rend en UNE liste (Leitung seulement) ; l'onglet « Verlauf » du Regler devient « Dossier » (Regler + Soll de la chaîne, avant → après, qui, quand) ; lecture tombée : la liste d'hier, dite | `concept-reste-1213-pglite.test.js` ④, `concept-reste-1213-rest.test.jsx` R6 | 01e95b7d2e |
+| R7 | A ch.8 Celonis « pas de position LV » ; M4.2 « objets véhicule, logement, position LV jamais remplis » (l.336) | **partiel, décidé** : la Panne remplit maintenant l'objet `fahrzeug` de la file ; logement et position LV restent aux émetteurs de fix4 (assistants), non fusionnés | `concept-reste-1213-pglite.test.js` ⑥ | 01e95b7d2e |
+| R8 | M4.1 « autres postes relisent en ≤ 5 min » | **fait (déjà en place, prouvé)** : `zwillingRegler/laden.js` relit le catalogue toutes les 5 min et au retour sur l'onglet ; mes lectures (`conceptReste/laden.js`) aussi. Mon rapport précédent se trompait | `concept-reste-1213-rest.test.jsx` R8 | 01e95b7d2e |
+| R9 | M4.1 « Vérification profil par profil… pas de résultat détaillé » | **fait en local** : chaque profil du bureau a son maillon ou sa condition et ses objectifs, chacun avec sa source ou « noch nicht messbar » (tableau des captures `regler-*`). La vérification sur staging/prod reste à Z1 : interdite à cette session | `concept-reste-1213-rest.test.jsx` R9 | 01e95b7d2e |
+| R10 | M4.7 « nombre de comptes au lieu du titulaire » ; B ch.15 P « lecture seule » | **fait** : `zwilling_regler_titulare` (Leitung seulement, comptes actifs, absence du jour) ; la matrice dit « Getragen von » + noms (absent marqué, « Niemand trägt dieses Profil ») ; la moitié « lecture seule » est levée par fix2 (Fristen, Soll, autonomie réglables) | `concept-reste-1213-pglite.test.js` ⑤, `concept-reste-1213-rest.test.jsx` R10 | 01e95b7d2e |
 | R11 | M2 Lesebestätigung, M5/M6 comptes rendus | **hors code** : ce sont des règles de méthode, qu'aucun banc ne prouve | — | — |
 
 ## 3. Bancs
@@ -94,7 +94,8 @@ Défauts trouvés à la relecture, puis corrigés :
   - les heures du tri ;
   - le temps mort réel ;
   - la file du serveur, qui ne donne les événements que si `zwilling:ein_zustand_1213` est allumée.
-- Reprendre R1 à R10 après les poses de fix1 à fix4.
+- Appliquer la migration `20261213170000_zwilling_concept_reste.sql` en staging (additive, inverse sans effacement) avant d'allumer la clé : sans elle, Dossier et titulaires disent « nicht gelesen » et gardent l'écran d'hier.
+- Reprendre R3 et la fin de R7 sur la base de fix3 et fix4.
 
 ## 6. Compteurs finaux (tête de la branche avant ce rapport : 57f04780e0)
 
@@ -106,3 +107,36 @@ Défauts trouvés à la relecture, puis corrigés :
 | Europe/Berlin | 227 verts, 1 rouge | 2660 verts, 1 rouge |
 
 Le seul rouge est `design.schrift-einheitlich`. Il existait avant ce lot et compte le même nombre de tailles, 75 avant comme après. Aucune ne vient de `conceptReste/`.
+
+## 7. Deuxième passe, après la fusion c8314e827f (demande de Z1)
+
+Fusion de `z1/zwilling-fusion-1213` (f3f33bb1ab) : 2dab6d0778. La référence « clé éteinte » a été rendue de nouveau sur cette tête, dans un worktree, sans les lignes du lot (le passage design HF avait changé les tailles de la bande) : f108bd02a2. Le code de la passe : 01e95b7d2e, puis la finition grand écran et ce rapport.
+
+**1. Le reste du concept dans la Kette premium** (`conceptReste/PremiumReste.jsx`, `premium.js`, branché dans `kettePremium/KettePremium.jsx` : 1 import ajouté, 2 lignes de rendu ajoutées, la signature modifiée sur place).
+- Dans le détail d'un maillon mesuré qui perd : « Wer holt die Stunden zurück » (Lücke › maillon › toutes Baustellen ou une › profil › action), le chiffre perdu, le profil et ses actions (la première marquée), « Warum? » vivant sur chaque fait, les Schichten perdues (4 montrées, 2 colonnes sur grand écran) chacune avec son fil.
+- Dans la colonne : « Tempo des Regelkreises » — tendance de la Lücke semaine contre semaine (KW 49 : 4,1 % → KW 50 : 14,8 %, prognose « geschätzt »), temps mort de chaque boucle (sans médiane : l'attente la plus ancienne, jamais « nicht gemessen » à côté de « über Grenze »).
+- Mêmes règles que la vue (`fix:stundenkette_wahrheit_1213` : « noch nicht erfasst » n'est jamais une perte). Preuve : pour chaque maillon mesuré, les heures du drill = la perte affichée par la vue, Baustelle par Baustelle (20 h, 67,2 h, 16 h).
+- **Rien en double** : pas de feux (la vue colore déjà le Soll), pas de « Schwächstes Glied » (la vue a l'Engpass), pas de second « veraltet » ni de second « in Ordnung ». KetteReste reste seulement dans la vue d'hier.
+- **Les deux clés éteintes** = l'écran d'hier ; clé du reste éteinte avec premium allumée = la vue premium de la fusion, **à l'octet** (référence `fixtures/conceptReste-premium-vorher.json`, rendue sur f3f33bb1ab, identique UTC et Berlin).
+
+**2. Les lignes R1–R10** : voir le tableau de la section 2 (chaque ligne : fait, ou décidé avec la raison). Migration additive `20261213170000_zwilling_concept_reste.sql` (date après toutes les existantes, aucune table, garde bureau + clé + Leitung, inverse qui n'efface rien) ; prouvée sur l'arbre entier des migrations (PGlite, 7/7).
+
+**3. Écrans, grand écran** : captures à 2560×1080, 1920×1080, 1440 et 390, clair et sombre, relues — `docs/z1-rapports/captures-c-reste-1213/v2/` (48 fichiers ; pour 1920 et 2560, la vue 1080 px `-sicht`). Défauts trouvés et corrigés à la relecture :
+- le Regler restait une colonne de 1180 px à 2560 : sous la clé, la page s'élargit (1640 px à partir de 1800, 2040 px à partir de 2300) et la matrice passe à 4 puis 5 colonnes ; un premier essai perdait contre la feuille du Regler (spécificité) et écrasait cinq colonnes dans 1060 px — corrigé ;
+- le Dossier dépendait de la feuille du Regler : autonome, en rangées (quand · quoi · avant → après · source) sur grand écran, en cartes à 390 ; colonne des valeurs alignée ;
+- le temps mort disait « nicht gemessen » à côté de « über Grenze » ;
+- dans la chaîne d'hier (premium éteinte), les deux tuiles s'étiraient sur 1060 px chacune : tuiles et feux côte à côte au-delà de 1400 px ; l'action principale du drill bornée ;
+- la ligne d'exception de « Mein Regelkreis » avait sa pastille à 2000 px du texte : bornée à 760 px.
+L'essentiel de la Kette premium (chiffres clés, 3 premiers maillons, conditions, tendance, temps mort) tient dans 1080 px à 2560 ; le détail ouvert d'un maillon prolonge la page.
+
+**Compteurs de la passe** (tête 01e95b7d2e + finition) : 82 fichiers — bancs du lot (6 fichiers, dont PGlite), tous les bancs `zwillingRegler/__tests__`, ceux qui citent ReglerSeite, KettePremium, BandReste, ZwillingModulBand, `zwilling_ereignis_*`, et les bancs design.
+
+| fuseau | fichiers | cas |
+|---|---|---|
+| UTC | 80 verts, 2 rouges | 867 verts, 2 rouges |
+| Europe/Berlin | 80 verts, 2 rouges | 867 verts, 2 rouges |
+
+Les deux rouges sont **déjà rouges sur la fusion f3f33bb1ab sans mon lot** (vérifié dans un worktree) :
+- `raccord7-1213.test.jsx` ① « la source de la Lage » : la dernière ligne de Lage.jsx est l'import du Leitstand de fix2, le banc attend celui de ZwillingAccueil ;
+- `design.schrift-einheitlich` : six tailles en px dans `leitstand/Leitstand.jsx`, `ProfilZieleVoll.jsx`, `ReglerVoll.jsx` (fix2). Aucune dans mes fichiers.
+Bancs du lot seuls après la finition : 75/75 en UTC, 75/75 en Berlin (avec `design.klassen-existieren`).

@@ -10,7 +10,7 @@ import { tt } from "../../../i18n.js";
 import { profilName } from "../components/VerteilungRegler.jsx";
 import { Held, Kennzahl, Teil, Marke, Leer, Filter } from "../premium/leitstandBausteine.jsx";
 import { ReglerHuelle } from "./ZielePremium.jsx";
-import { uebersicht, verlaufGruppen, VERLAUF_ARTEN } from "./modell.js";
+import { uebersicht, verlaufGruppen, VERLAUF_ARTEN } from "./modell.js"; import { Titulare, ZieleJeProfil } from "../conceptReste/ReglerReste.jsx"; import { conceptResteAn } from "../conceptReste/schalter.js";   // Z1 C-reste (13.12) : zwilling:concept_reste_1213 — AUS : rien
 
 const berlinHeute = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });
 
@@ -39,14 +39,14 @@ export function UebersichtPremium({ daten }) {
         <Filter label="Filter" wert={filter} setzen={setFilter} optionen={[["alle", "Alle", u.profile], ["abwesend", "Heute abwesend", u.abwesend], ["ohne", "Ohne Vertretung", u.ohneVertretung]]} />
         {zeilen.length ? (
           <ul className="zpl-tabelle">
-            <li data-kopf="" className="zr-ue-kopf"><span>{tt("Profil")}</span><span>{tt("Konten")}</span><span>{tt("Vertretung")}</span><span>{tt("Fristen")}</span><span>{tt("Zeilen und Stufen")}</span></li>
+            <li data-kopf="" className="zr-ue-kopf"><span>{tt("Profil")}</span><span>{tt(conceptResteAn() ? "Getragen von" : "Konten")}</span><span>{tt("Vertretung")}</span><span>{tt("Fristen")}</span><span>{tt("Zeilen und Stufen")}</span></li>
             {zeilen.map((x) => {
               const st = x.stufen || {};
               const summe = Object.values(st).reduce((s, n) => s + (Number(n) || 0), 0) || 1;
               return (
                 <li key={x.profil} className="zr-ue-zeile" data-matrix={x.profil} {...(x.abwesend ? { "data-abwesend": "" } : {})}>
                   <span className="zr-ue-profil"><b>{tt(profilName(x.profil))}</b>{x.abwesend ? <small><Marke ton="warn">{tt("heute abwesend")}</Marke></small> : null}</span>
-                  <span><span className="zr-schmal-label">{tt("Konten")} </span><b>{x.konten}</b></span>
+                  {conceptResteAn() ? <span><span className="zr-schmal-label">{tt("Getragen von")} </span><Titulare profil={x.profil} konten={x.konten} /></span> : <span><span className="zr-schmal-label">{tt("Konten")} </span><b>{x.konten}</b></span>}
                   <span className="zr-ue-vertretung">{x.vertretung ? <><span className="zr-schmal-label">{tt("Vertretung")}: </span>{tt(profilName(x.vertretung))}</> : <span className="zpl-leise" title={tt("keine Vertretung")}><span className="zr-schmal-label">{tt("Vertretung")}: </span>—</span>}</span>
                   <span><span className="zr-schmal-label">{tt("Fristen")} </span><b>{x.fristen}</b></span>
                   <span className="zr-ue-zeilen">
@@ -60,7 +60,7 @@ export function UebersichtPremium({ daten }) {
             })}
           </ul>
         ) : <Leer ikon="leer" titel={tt(filter === "abwesend" ? "Heute fehlt niemand" : "Jedes Profil hat eine Vertretung")} text={tt("Mit „Alle“ siehst du wieder jedes Profil.")} aktion={<button type="button" className="zpl-knopf" onClick={() => setFilter("alle")}>{tt("Alle zeigen")}</button>} />}
-      </section>
+      </section>{conceptResteAn() ? <section className="zpl-karte"><ZieleJeProfil profile={zeilen.map((x) => x.profil)} /></section> : null}
     </ReglerHuelle>
   );
 }
