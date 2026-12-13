@@ -364,7 +364,14 @@ describe("T18 (C) v3 · la nuit du Worker par table", () => {
     expect(r.bestaetigt).toBe(1);
     expect(r.txMs).toBeGreaterThanOrEqual(11 * 60 * 1000);
     const arten = r.warnungen.map((w) => w.art + ":" + (w.tabelle || "")).sort();
-    expect(arten).toEqual(["T18_TABELLE_GROSS:event_log", "T18_TX_LANG:"]);
+    // rouge-t3 (13.12) : le seuil de banc (500 000 o) n'isole plus event_log seul — le catalogue Zwilling
+    // (20261213030000, ≈ 0,9 Mo de vraies lignes) le passe aussi. On attend donc UNE alarme par table
+    // au-dessus du seuil d'après le plan lui-même (event_log en tête), aucune pour les autres, + T18_TX_LANG.
+    const plan = JSON.parse((await q1("select public.sicherung_export_plan()::text p")).p);
+    const gross = plan.tabellen.filter((t) => Number(t.bytes) > 500000).map((t) => "T18_TABELLE_GROSS:" + t.tabelle);
+    expect(gross).toContain("T18_TABELLE_GROSS:event_log");
+    expect(gross.length).toBeLessThan(plan.tabellen.length);
+    expect(arten).toEqual([...gross, "T18_TX_LANG:"].sort());
     const m = JSON.parse(new TextDecoder().decode(f.o.get(schluessel3Fuer("2026-11-26").taeglich.manifest).b));
     expect([m.tx_ms, m.warnungen]).toEqual([r.txMs, r.warnungen]);
     expect(fs.readFileSync("workers/sicherung/src/index.js", "utf8")).toMatch(/x\.art === "T18_TABELLE_GROSS" \|\| x\.art === "T18_TX_LANG"/);
