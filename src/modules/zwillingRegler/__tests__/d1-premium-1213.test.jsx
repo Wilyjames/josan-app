@@ -421,6 +421,26 @@ describe("Mein digitaler Zwilling, vue Büro hors Fokus (tagesbericht/components
   });
 });
 
+describe("Bilanz der Woche (smart/components/BilanzSchirm.jsx)", () => {
+  const B = { stand: "gemessen", vollstaendig: true, zeitraum: { von: "2026-12-07", bis: "2026-12-13" },
+    angenommen: { gelesen: true, liste: [{ id: "a1", text: "Schicht ohne Besetzung" }] }, verschwunden: { gelesen: true, liste: [] },
+    vertagt: { gelesen: true, liste: [] }, abgelehnt: { gelesen: true, liste: [] }, geschlossen: { gelesen: false, liste: [] } };
+  it("AUS : l'écran d'hier (bz)", async () => {
+    await lade({});
+    const { default: BS } = await import("../../smart/components/BilanzSchirm.jsx");
+    expect(r(h(BS, { bilanz: B }))).toContain('class="bz card"');
+  });
+  it("AN : cinq tuiles (liste non lue = « nicht gemessen », jamais 0), les listes vides en UNE ligne (plus de « Nichts in diesem Zeitraum » ×3)", async () => {
+    await lade(P);
+    const { default: BS } = await import("../../smart/components/BilanzSchirm.jsx");
+    const html = r(h(BS, { bilanz: B }));
+    expect(html.match(/class="zp-zahl"/g)).toHaveLength(5);
+    expect(html).toMatch(/Mit Entscheidung geschlossen<\/span><b>nicht gemessen<\/b>/);
+    expect((html.match(/nichts in diesem Zeitraum/g) || []).length).toBe(1);
+    sauber(html);
+  });
+});
+
 describe("④ fichiers de la coque intouchés", () => {
   it("App.jsx ne cite pas la clé ; la clé a sa fiche", () => {
     expect(lies("src/legacy/App.jsx")).not.toContain("premium_ueberall_1213");
