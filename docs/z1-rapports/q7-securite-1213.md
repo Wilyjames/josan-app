@@ -1001,3 +1001,16 @@ Réécritures **voulues** (relues, en exception) :
 - Bancs sur 9244e8294d : `schritt-steuerung-1204-aus` (banc **intact**), les 6 bancs V394 et les voisins NetzSteuerung/NetzRegelTest, 20 fichiers, **123/123 en UTC et en Berlin**.
 - **V394 : CONFORME.** À revérifier quand FUSION l'aura versée (passe de delta).
 - `behinderungKandidaten.js` : exception accordée par Z1, inscrite par FUSION dans l'instantané de `hotfix-profil-1213-transversal`, avec ce rapport (Q7ai) comme motif.
+
+## Q7ak — PASSE FINALE DE LA POSE 2 sur la tête de FUSION de93525e50 : CONFORME
+
+- **Présents et vérifiés** sur de93525e50 :
+  - 89ef32f351 (`zwilling_q1_konzept_an` en service_role seul) et 20261213750000 ;
+  - mes inverses 650300 et 696000 (prescriptions Q7ad) et l'inverse 696300 (garde S-KOMM-10) ;
+  - 731400 @457ef23f5c (falsification fermée) et V394 9244e8294d (App.jsx : 22520 lignes ; 5 lignes déclarées dans `docs/tagesbericht/V394-APP-PATCH.md`, celles de Q7ah) ;
+  - l'exception `behinderungKandidaten.js` inscrite dans `hotfix-profil-1213-transversal` avec le motif de Q7ai ;
+  - mes 5 fichiers q7 identiques à l'octet (`_q7-migaudit`, q7b, q7c, Q7t-2, q7w).
+- **Bancs** : tout le dossier q7, generalprobe n5, `reseau-n1-kanaele-konto-inaktiv`, `w4-reihenfolge-31-32`, `hotfix-profil-1213-transversal`, `schritt-steuerung-1204-aus`, vertretung, perf-timeouts, `waechter-tick-schnell`, `12-krank-ausfall`, les 6 bancs V394 et `modul-verhalten-f5b-app`.
+  - **27 fichiers, 266/266 en UTC et 266/266 en Europe/Berlin.**
+- **Verdict de sécurité de la pose 2 (de93525e50) : CONFORME. Aucun trou ouvert, aucune garde affaiblie, aucun inverse qui efface ou qui rend un corps infidèle.**
+- Suite : la pose 3 (z1/pose3-1213 : nouvelle migration L7 pour `q2_frist_rejeu`, R214, puis E8 et A5), à auditer à réception du sha.
