@@ -45,7 +45,7 @@ import EskalationVerantwortungKarte from "./EskalationVerantwortungKarte.jsx"; i
 import VerteilungKarte from "./VerteilungKarte.jsx"; import { verteilungHier } from "../zwillingVerteilung.js";   // M10-A4 (04.12) lot T16 zwilling-verteilung (clé AUS : jamais monté)
 import ProfilVerteilungKarte from "./ProfilVerteilungKarte.jsx"; import { profilVerteilungHier } from "../profilVerteilung.js";   // M3-P3 (07.12) lot 3 profil « Profil-Verteilung (v2) » (clé netz:profil_verteilung_1207 AUS : jamais monté)
 import Stufe3VorschlagKarte from "./Stufe3VorschlagKarte.jsx"; import { stufe3VorschlagAn, stufe3VorschlagDarf } from "../stufe3Vorschlag.js";   // M10-A3 (04.12) lot T14 : « Alles auf Stufe 3 außer Lohn und Geld » (clé netz:stufe3_vorschlag_1204 AUS : jamais monté)
-import SignalKanalKarte from "./SignalKanalKarte.jsx"; import { signalKanalAn } from "../zwillingSignalKanal.js"; import { conceptResteAn as netzErledigtWahrAn } from "../../zwillingRegler/conceptReste/schalter.js"; import { NetzLeerWahr } from "../../zwillingRegler/conceptReste/EinZustand.jsx"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx"; /* N1 (13.12) : « Nicht gelesen » au lieu de « Alles erledigt » */ /* Z1 C-reste (13.12) : « Alles erledigt » seulement si vrai (zwilling:concept_reste_1213 ; AUS : hier) */   // M10-A14 (04.12) lot t6b Kanal und Ruhezeiten (clé netz:signal_kanal_1204 AUS : jamais monté)
+import { useSchlangeStand } from "../../zwillingRegler/q2/useSchlange.js"; import { cockpitAusSchlange } from "../../zwillingRegler/q2/schlangeSchirme.js"; /* Z1 Q2 ligne 144 (AUS : null) */ import SignalKanalKarte from "./SignalKanalKarte.jsx"; import { signalKanalAn } from "../zwillingSignalKanal.js"; import { conceptResteAn as netzErledigtWahrAn } from "../../zwillingRegler/conceptReste/schalter.js"; import { NetzLeerWahr } from "../../zwillingRegler/conceptReste/EinZustand.jsx"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx"; /* N1 (13.12) : « Nicht gelesen » au lieu de « Alles erledigt » */ /* Z1 C-reste (13.12) : « Alles erledigt » seulement si vrai (zwilling:concept_reste_1213 ; AUS : hier) */   // M10-A14 (04.12) lot t6b Kanal und Ruhezeiten (clé netz:signal_kanal_1204 AUS : jamais monté)
 
 // M10-V5 (04.12) porte visuelle — « Was wäre » COMPLET (clé zwilling:was_waere_komplett_1204 AN) : en-tête, boutons de scénario
 // (décision M10 65 : nouvelle empreinte AN explicite dans zwilling-was-waere-komplett-1204-aus ; AUS à l'octet), formulaire et résultat ; DEUX graisses
@@ -184,9 +184,9 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
   }, [eindeutig, fuhrpark, drole]);
   const [expertenAuf, setExpertenAuf] = useState(false);   // HF4 : le contenu expert replié s'ouvre d'UN geste (expertenFalte seulement)
   const expertenZu = expertenFalte === true && !expertenAuf;
-  const sicht = useMemo(() => cockpitSicht({ laufend, modelle, funktionen, heute, ...(kontext ? { kontext } : {}),
+  const schlange = useSchlangeStand(daten); const sichtRoh = useMemo(() => cockpitSicht({ laufend, modelle, funktionen, heute, ...(kontext ? { kontext } : {}),
     vorschlaege: daten && daten.vorschlaege, leitung: daten && daten.leitung, echt: daten && daten.echt, versionen: daten && daten.versionen, automatik: daten && daten.automatik,
-    fehler: laufendFehler ? [...fehler, "laufend"] : fehler }), [laufend, modelle, funktionen, heute, daten, fehler, laufendFehler, kontext]);
+    fehler: laufendFehler ? [...fehler, "laufend"] : fehler }), [laufend, modelle, funktionen, heute, daten, fehler, laufendFehler, kontext]); const sicht = schlange ? cockpitAusSchlange(sichtRoh, schlange) : sichtRoh;   // Z1 Q2 ligne 144 : « Jetzt » des Abläufe lu dans la file unique (AUS : la vue d'hier)
   const zahlenSig = sicht && sicht.zahlen ? `${sicht.zahlen.erledigt}|${sicht.zahlen.warten}|${sicht.zahlen.probleme}` : "";
   useEffect(() => { if (typeof onZahlen === "function" && sicht && sicht.zahlen) onZahlen({ ...sicht.zahlen }); }, [onZahlen, zahlenSig]);   // eslint-disable-line react-hooks/exhaustive-deps -- HF4 : le contenu (zahlenSig)
 

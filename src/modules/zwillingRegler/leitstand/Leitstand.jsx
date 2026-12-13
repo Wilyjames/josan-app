@@ -23,7 +23,7 @@ import { ketteVoll, verlusteJeGlied, anteileAusHistorie, sollJeGliederVoll, prof
 import { wahrheitAn } from "../kettePremium/wahrheit.js";
 import { ausnahmen, zustandKacheln, ZEITRAEUME, zeitraumFenster, ausnahmenDeckel } from "./ausnahmen.js";
 import { leitstandPorten, refusText, useLeitstandDaten } from "./laden.js";
-import { leitstandAn } from "./schalter.js";
+import { leitstandAn } from "./schalter.js"; import WocheNachspielen from "../q2/WocheNachspielen.jsx"; import { freiZeitraum } from "../q2/wocheNachspielen.js";   // Z1 Q2 ligne 80 (AUS : rien)
 import { premiumUeberallAn } from "../premium/schalter.js"; import LeitstandPremium from "../premium/LeitstandPremium.jsx"; import { VorwocheUebungTor } from "../uebung/VorwocheUebung.jsx";   // Z1 D1 (13.12)
 
 export const LS_TITEL = "Leitstand";
@@ -146,7 +146,7 @@ export function LeitstandAnsicht({ daten, faelle = [], heute, jetzt = new Date()
     const gewichte = profilSollAusGesamt(v.kette, soll, q1 ? [...bed, q1.organisation] : bed);
     return { ...v, bed, soll, aus, gewichte, kacheln: zustandKacheln({ kette: v.kette, bed, aus, faelleGelesen: !ungelesen }), ...(q1 ? { bilanz: q1.bilanz } : {}) };
   }, [daten, faelle, fenster.montag, fenster.bis, fenster.vorschau, heute, zeitraum]);
-  if (premiumUeberallAn()) return <LeitstandPremium s={{ daten, r, faelle, jetzt, darf, P, neu, onGehZu, zeitraum, setZeitraum, offen, setOffen, entwurf, setEntwurf, laeuft, setLaeuft, meldung, setMeldung }} />;   // Z1 D1 : zwilling:premium_ueberall_1213 — AUS : la suite, d'hier
+  if (premiumUeberallAn()) return <LeitstandPremium s={{ daten, r, faelle, jetzt, darf, P, neu, onGehZu, heute, zeitraum, setZeitraum, offen, setOffen, entwurf, setEntwurf, laeuft, setLaeuft, meldung, setMeldung }} />;   // Z1 D1 : zwilling:premium_ueberall_1213 — AUS : la suite, d'hier
 
   const huelle = (kind) => (
     <section className="tb-modul zlv" data-design="ja" data-anker="zwilling.leitstand" aria-label={tt(LS_TITEL)}>
@@ -177,7 +177,7 @@ export function LeitstandAnsicht({ daten, faelle = [], heute, jetzt = new Date()
     if (onGehZu) onGehZu({ view: o.view, anker: o.anker || null });
   };
   const gewListe = Object.entries(gewichte).map(([p, g]) => ({ p, ...g })).filter((g) => g.gewicht > 0).sort((a, b) => b.gewicht - a.gewicht);
-  const ZR = ZEITRAEUME.find((z) => z.key === zeitraum) || ZEITRAEUME[1];
+  const ZR = ZEITRAEUME.find((z) => z.key === zeitraum) || freiZeitraum(zeitraum, heute) || ZEITRAEUME[1];
 
   return (
     <section className="tb-modul zlv" data-design="ja" data-anker="zwilling.leitstand" data-zeitraum={zeitraum} aria-label={tt(LS_TITEL)}>
@@ -192,7 +192,7 @@ export function LeitstandAnsicht({ daten, faelle = [], heute, jetzt = new Date()
           {ZEITRAEUME.map((z) => <button key={z.key} type="button" aria-pressed={zeitraum === z.key} data-zeitraum={z.key} onClick={() => { setZeitraum(z.key); setOffen(null); setMeldung(null); }}>{tt(z.label)}</button>)}
         </div>
       </header>
-      <p className="zlv-satz">{tt(ZR.satz)}</p>
+      <p className="zlv-satz">{tt(ZR.satz)}</p><WocheNachspielen zeitraum={zeitraum} heute={heute} daten={daten} kette={kette} waehlen={(k) => { setZeitraum(k); setOffen(null); setMeldung(null); }} />
       <ul className="zlv-kacheln" aria-label={tt("Zustand")}>
         {kacheln.map((k) => (
           <li key={k.key} className="zlv-kachel" data-kachel={k.key} data-ton={k.ton}>

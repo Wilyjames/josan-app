@@ -12,7 +12,7 @@ import { premiumUeberallAn } from "../../premium/schalter.js"; import Vorausblic
 import { abdeckung4Wochen, ablaufGegenPlan, NICHT_GEMESSEN, ZU_WENIG_VERLAUF, lvBisEnde, lvMitSchaetzung, ungewoehnlich, planReihe } from "../vorausblick.js";
 import { schalterAn } from "../../../../data/backendFlag.js";
 import { prognoseIstAn } from "../../q2rest/prognoseIst.js"; import PrognoseIstKarte from "../../q2rest/PrognoseIstKarte.jsx";   // Z1 · N3 point 4 (13.12) : Prognose gegen Ist, clé n3:q2_reste_1213 (AUS : rien lu, rien écrit, rien rendu de plus)
-import { q2An } from "../../q2/schalter.js"; import { abwesenheitPrognose, abwesenheitKacheln, ABW_HINWEIS } from "../../q2/abwesenheitPrognose.js";   // Z1 · Q2 (13.12) : prévision des absences, clé zwilling:q2_konzept_1213 (AUS : rien de plus)
+import { q2An } from "../../q2/schalter.js"; import { vorausblickMelden } from "../../q2/bandPrognose.js"; /* Q2 ligne 83 : le résultat déposé pour la bande Zwilling (AUS : rien) */ import { abwesenheitPrognose, abwesenheitKacheln, ABW_HINWEIS } from "../../q2/abwesenheitPrognose.js";   // Z1 · Q2 (13.12) : prévision des absences, clé zwilling:q2_konzept_1213 (AUS : rien de plus)
 
 /** Z1 fix 4 : l'enveloppe LV et l'inhabituel (clé zwilling:alle_sinne_1213 ; AUS : ni lecture ni rendu de plus). */
 export const SINNE_SCHALTER = "zwilling:alle_sinne_1213";
@@ -114,7 +114,7 @@ export default function Vorausblick({ quellen = null, start = null, fabriken = e
     let lebt = true;
     const rechne = async () => {
       try {
-        const f = await fabriken(); const q = quelleRef.current; if (!q) return; const qv = q(); const r = vorausblickRechnen(qv, f); if (lebt) setD(r);
+        const f = await fabriken(); const q = quelleRef.current; if (!q) return; const qv = q(); const r = vorausblickRechnen(qv, f); if (lebt) setD(r); if (q2An()) vorausblickMelden(r);   // Q2 ligne 83 (t2)
         if (piAn) {   // N3 point 4 : la photographie du jour (au mieux) puis la comparaison — un échec ne touche jamais le Vorausblick
           try { const { prognoseIstNachziehen } = await import("../../q2rest/prognoseIstLaden.js"); const v = await prognoseIstNachziehen({ q: qv, f, d: r, ...(prognoseIstPorte || {}) }); if (lebt) setVg(v || { fehler: true }); }
           catch { if (lebt) setVg({ fehler: true }); }

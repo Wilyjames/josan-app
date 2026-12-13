@@ -13,7 +13,7 @@ import { SOLL_QUELLEN, sollJeGlied, frische, frischeText } from "../stundenKette
 import { REGEL_ANKER } from "../anker.js";
 import { verlusteJeGlied, gliedAnzeige } from "../leitstand/kette.js";
 import { wahrheitAn } from "../kettePremium/wahrheit.js";
-import { ZEITRAEUME } from "../leitstand/ausnahmen.js";
+import { ZEITRAEUME } from "../leitstand/ausnahmen.js"; import WocheNachspielen from "../q2/WocheNachspielen.jsx"; import { freiZeitraum } from "../q2/wocheNachspielen.js";   // Z1 Q2 ligne 80 (AUS : rien)
 import { refusText } from "../leitstand/laden.js";
 import { Zp, ZpKarte, ZpKopf, ZpZahlen, ZpZahl, ZpKette, ZpUmschalter, ZpAbschnitt, ZpListe, ZpZeile, ZpStatus, ZpAktion, ZpBalken, ZpRuhig, ZpLeer, ZpFehler, ZpMeldung } from "./Teile.jsx";
 import { BilanzSchluss } from "../q1Konzept/BilanzSchluss.jsx";   // Q1 #33
@@ -37,7 +37,7 @@ function Huelle({ marke, children }) {
 
 /** s : l'état de LeitstandAnsicht (daten, r, faelle, jetzt, darf, P, neu, onGehZu, zeitraum…, offen…, entwurf…, laeuft…, meldung…). */
 export default function LeitstandPremium({ s }) {
-  const { daten, r, faelle, jetzt, darf, P, neu, onGehZu, zeitraum, setZeitraum, offen, setOffen, entwurf, setEntwurf, laeuft, setLaeuft, meldung, setMeldung } = s;
+  const { daten, r, faelle, jetzt, darf, P, neu, onGehZu, heute = "", zeitraum, setZeitraum, offen, setOffen, entwurf, setEntwurf, laeuft, setLaeuft, meldung, setMeldung } = s;
   if (!daten) return <Huelle marke={tt("Gesamter Regelkreis")}><ZpLeer neutral titel={tt("Der Leitstand wird gemessen …")} /></Huelle>;
   if (!r) return <Huelle marke={tt("Gesamter Regelkreis")}><ZpFehler titel="Der Wochenplan ist nicht gelesen." text={tt("Keine Zahl wird geschätzt, solange der Plan fehlt.")} /></Huelle>;
 
@@ -47,7 +47,7 @@ export default function LeitstandPremium({ s }) {
   const sel = offen ? kette.glieder[offen - 1] : null;
   const selSoll = offen ? soll[offen] : null;
   const verl = offen ? verlusteJeGlied(offen, einsaetze, faelle, gemessen) : null;
-  const ZR = ZEITRAEUME.find((z) => z.key === zeitraum) || ZEITRAEUME[1];
+  const ZR = ZEITRAEUME.find((z) => z.key === zeitraum) || freiZeitraum(zeitraum, heute) || ZEITRAEUME[1];
   const geste = async (ziel, g, wert) => {
     setLaeuft(true); setMeldung(null);
     try {
@@ -88,7 +88,7 @@ export default function LeitstandPremium({ s }) {
         <ZpKopf marke={`${tt("Gesamter Regelkreis")} · ${tt(frischeText(f))}`} titel={tt("Leitstand")}
           satz={`${tt(ZR.satz)} ${tt("Jede beauftragte Stunde bis in die Bilanz — gemessen, nie eingetippt.")}`}
           rechts={<ZpUmschalter label={tt("Zeitraum")} wert={zeitraum} optionen={ZEITRAEUME.map((z) => ({ key: z.key, label: tt(z.label) }))}
-            onWahl={(k) => { setZeitraum(k); setOffen(null); setMeldung(null); }} />} />
+            onWahl={(k) => { setZeitraum(k); setOffen(null); setMeldung(null); }} />} /><WocheNachspielen zeitraum={zeitraum} heute={heute} daten={daten} kette={kette} waehlen={(k) => { setZeitraum(k); setOffen(null); setMeldung(null); }} />
         <ZpZahlen label={tt("Zustand")}>
           {kacheln.map((k) => (
             <ZpZahl key={k.key} anker={`zwilling.leitstand.${k.key}`} label={tt(k.titel)} wert={k.wert == null ? null : k.einheit ? nf(k.wert) : tt(k.wert)} einheit={k.einheit}
