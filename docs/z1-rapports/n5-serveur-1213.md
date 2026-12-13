@@ -1,6 +1,6 @@
 # Rapport N5 — serveur (Z1, 13.12.2026) — branche `z1/n5-serveur-1213`
 
-Base : `origin/z1/zwilling-fusion-1213` (79ef226566). Aucun accès aux bases : tout est prouvé sur le modèle PGlite
+Base : `origin/z1/zwilling-fusion-1213` (79ef226566), puis fusion de sa tête 2c2227b8ba (demande de Z1, 08:14Z). Aucun accès aux bases : tout est prouvé sur le modèle PGlite
 (toutes les migrations du dépôt, `src/__tests__/lot-f-lesen-1111/_welt.js`). Rien n'est posé, aucune clé allumée,
 aucune fonction de paie touchée.
 
@@ -13,9 +13,10 @@ aucune fonction de paie touchée.
 | 3 | `20261213500300_n5_waisen_vorfilter.sql` | `…500300_n5_waisen_vorfilter_inverse.sql` | `app_state_datei_waisen_berechnen` : pré-filtre littéral, une requête par table |
 | 4 | `20261213500400_n5_kv_zeilen_lesen_ordnung.sql` | `…500400_n5_kv_zeilen_lesen_ordnung_inverse.sql` | `kv_zeilen_lesen` : la liste à la racine n'est plus quadratique (944 → 52 ms) |
 | 5 | `20261213500500_n5_netz_und_auditrest_haerten.sql` | `…500500_n5_netz_und_auditrest_haerten_inverse.sql` | pg_net fermé à anon/authenticated ; reste d'audit de staging sous RLS |
-| 6 | `20261213500600_n5_zwilling_klassen.sql` | `…500600_n5_zwilling_klassen_inverse.sql` (vide exprès) | les 14 tables `zwilling_*` du 13.12 reçoivent leur classe |
+| 6 | `20261213500600_n5_zwilling_klassen.sql` | `…500600_n5_zwilling_klassen_inverse.sql` (vide exprès) | les 17 tables `zwilling_*` du 13.12 reçoivent leur classe |
+| 7 | `20261213500700_n5_werksreset_geaendert_von_uuid.sql` | `…500700_n5_werksreset_geaendert_von_uuid_inverse.sql` | Werksreset : `urlaub_konto.geaendert_von = auth.uid()` (uuid) au lieu d'un texte ; 42804 disparu |
 
-Toutes sont additives et rejouables. 2, 3 et 4 ne remplacent un corps QUE s'il a le md5 du dépôt (sinon un
+Toutes sont additives et rejouables. 2, 3, 4 et 7 ne remplacent un corps QUE s'il a le md5 du dépôt (sinon un
 avertissement, rien ne change). Aucun DELETE, DROP, TRUNCATE ajouté (vérifié par chaque banc) ; le seul
 `delete from` de la n°1 est celui de la restauration de 432340/433820, recopiée à l'identique.
 
@@ -91,35 +92,69 @@ métier voulu. Reste côté client (hors N5) : vérifier que l'écran montre ce 
 | `konto_vor_anfrage()` exécutable par anon | justifié (db_pre_request, sort si `auth.uid()` est null) |
 | tables sans RLS dans `s0x_sicherung`, `befaehigung_sicherung`, `nur_staging` | justifié : hors du dépôt, aucun USAGE pour anon/authenticated |
 | `public.audit_gs_glocke_gelesen` (staging) sans RLS | **corrigé** : `20261213500500` ② (RLS, aucun grant ; sans effet si la table manque) |
-| pg_net ouvert à anon/authenticated | **corrigé** : `20261213500500` ① ; les six appelants de `net.http_*` sont SECURITY DEFINER (banc ①) ; si le propriétaire supabase_admin empêche le REVOKE, un NOTICE nomme chaque droit resté ouvert → à fermer au tableau de bord |
+| pg_net ouvert à anon/authenticated | `20261213500500` ① : REVOKE nominatif pour anon/authenticated. Vérifié avant : aucun appel client, Edge ou Worker (grep de src, supabase/functions, workers, scripts), les six appelants SQL de `net.http_*` sont SECURITY DEFINER (banc ①), les crons tournent en postgres. **Limite** (docs/AUTOPILOT/PG-NET-LE-TROU-QUI-NE-SE-REFERME-PAS.md) : en prod les droits sont accordés à PUBLIC par supabase_admin ; postgres ne peut rien retirer, et retirer PUBLIC couperait push_uhr_ticken. La migration ne touche jamais PUBLIC, ne casse rien, et son NOTICE nomme ce qui reste. La vraie barrière : `net` absent des schémas exposés de l'API (tableau de bord) |
 | 279 SECURITY DEFINER sans contrôle visible | justifié par l'audit (≈ 60 relues, toutes gardées) ; non repris un par un |
-| `werksreset_tabellen` cassée (42804, `geaendert_von` uuid ← texte) | reproduite (banc ⑤) ; l'échec est sûr (toute la transaction échoue, rien n'est vidé). **Non corrigée** : la fonction efface des données en prod et touche `urlaub_konto` (congés, paie). Correction prête : `geaendert_von = auth.uid()`. Décision de la propriétaire |
-| **NOUVEAU** : 14 tables `zwilling_*` (13.12) sans classe | **corrigé** : `20261213500600` (7 referenz, 7 system, aucune betrieb) ; rendait le Werksreset 23514 pour tout profil et `t38r16-klassen-in-der-migration` ③ rouge |
+| `werksreset_tabellen` cassée (42804, `geaendert_von` uuid ← texte) | **corrigé sur ordre de Z1** (08:14Z) : `20261213500700`, une seule expression greffée (`geaendert_von = auth.uid()`, le profil qui déclenche ; `p_wer` reste au protocole). Banc `werksreset-pglite.test.js` (3/3) : sans la greffe 42804 et rien de vidé ; avec : simulation inchangée, tables de saisie vidées, paramétrage intact, `urlaub_konto` : verbraucht = 0, basis_genommen = 0, anspruch / uebertrag / korrektur_tage intacts, geaendert_von = uuid du profil ; corps identique à l'expression près. Aucun calcul de paie changé. **Attention à la pose** : la sortie d'usine redevient POSSIBLE en prod (elle vide les tables de saisie) |
+| **NOUVEAU** : 17 tables `zwilling_*` (13.12, dont 3 arrivées avec la fusion 2c2227b8ba) sans classe | **corrigé** : `20261213500600` (7 referenz, 10 system, aucune betrieb) ; rendait le Werksreset 23514 pour tout profil et `t38r16-klassen-in-der-migration` ③ rouge |
 | `whatsapp_rueckmeldung_*` (42703) | justifié : portes mortes connues, aucun appelant |
 | registre : `20261208034200` posée en prod/staging, absente de la fusion | **à fusionner par Z1** depuis `z1/serveur-rot-1213` (21bca04662 : migration, inverse, banc, fiche) ; pas dupliqué ici (date antérieure aux migrations du jour) |
-| registre : 433820/433830 non enregistrées en prod | action de Z1 (insert dans `schema_migrations`), rien à rejouer |
-| `20261105030100` (E4) non posée en prod, sans effet en staging | action de Z1 (re-poser ; elle se contrôle elle-même) |
-| `20261116100000_projektierung_kv_rechte` | en attente (rien d'allumé) |
+| registre : 433820/433830 corps en prod, non enregistrées | voir « Procédure du registre » ci-dessous |
+| `20261105030100` (E4) non posée en prod, sans effet en staging | voir « Procédure du registre » |
+| `20261116100000_projektierung_kv_rechte` posée nulle part | voir « Procédure du registre » |
 | lignes de registre sans fichier en staging, noms en `.sql` | sans danger, cosmétique |
 | Edge / Worker | `sicherung_taeglich` garde sa signature ; le Worker n'attend que l'appel ; pas de deno ici |
 | banc T18 ⑫ rouge sur la fusion (hors N5) | **corrigé (banc)** : la liste figée `[event_log]` était fausse depuis `zwilling_katalog` (0,89 Mo > seuil de banc 0,5 Mo, averti à juste titre) ; même exigence sans liste figée |
 
+## Procédure du registre (c'est Z1 qui pose)
+
+1. **433820 et 433830 : ENREGISTRER, ne pas rejouer.** Leurs corps sont en prod (`sicherung_tabelle_ablegen` existe,
+   `sicherung_aufbewahrung_markieren` porte « 433830 »). Les deux sont rejouables (if not exists, create or replace,
+   on conflict) et sans paie, mais il n'y a rien à rejouer. Avant N5 500100 (qui en dépend) :
+   `begin; select 1 from pg_proc where proname = 'sicherung_tabelle_ablegen'; select position('433830' in prosrc) > 0 from pg_proc where proname = 'sicherung_aufbewahrung_markieren';`
+   puis, si les deux sont vrais : `insert into supabase_migrations.schema_migrations (version, name) values ('20261113433820', 'sicherung_tabellen_in_teilen'), ('20261113433830', 'sicherung_aufbewahrung_7_12') on conflict (version) do nothing; commit;`
+2. **20261105030100 (E4) : POSER en prod, RE-POSER en staging.** Elle remplace « 10 minutes » par « 5 minutes » dans
+   trois corps (`verlauf_anhaengen`, `eventlog_kv_eintrag`, `verlauf_uebernahme_aus_kv`) par remplacement contrôlé
+   (exactement une occurrence, sinon erreur ; déjà remplacé → NOTICE) : idempotente. Aucune table de paie, aucun
+   DELETE ; seul effet : un horodatage de navigateur en avance de plus de 5 min est remplacé par l'heure du serveur.
+   Contrôle avant : `select position('10 minutes' in prosrc) > 0 from pg_proc where proname = 'verlauf_anhaengen';`
+   (vrai attendu) ; poser le fichier ; contrôle après : `'5 minutes'` présent. En staging elle est enregistrée mais
+   sans effet : la rejouer à la main (le registre ne la rejoue pas), même contrôle.
+3. **20261116100000 (Projektierung) : POSER quand le module Projektierung est ouvert.** Elle écrit des lignes de
+   matrice (`app_state_schreibmatrix`, `…_ergaenzung`, `app_state_lesematrix`) pour trois clés du module, toutes en
+   `on conflict` (idempotente), aucune paie, aucun DELETE, rien d'allumé. Effet : écriture ouverte aux profils
+   `schreiben.plan` (master, chefin, einsatzleiter), lecture fermée aux autres profils Dispo. Sans elle, personne
+   ne peut ranger un dossier Projektierung. Pas d'urgence tant que le module n'est pas utilisé ; à poser avec lui.
+4. **20261208034200** : fusionner `z1/serveur-rot-1213` (21bca04662) ; déjà en prod et staging, rien à poser.
+
 ## 5. Bancs
 
 Bancs N5 (`src/__tests__/n5-serveur-1213/`), UTC puis Europe/Berlin : sicherung-schlank 10/10, waechter-tick-schnell
-6/6, eigen-eintrag-23514 5/5, waisen-vorfilter 5/5, kv-zeilen-lesen-ordnung 5/5, sicherheit-1213 5/5 — **36/36 dans
-chaque fuseau**.
+6/6, eigen-eintrag-23514 5/5, waisen-vorfilter 5/5, kv-zeilen-lesen-ordnung 5/5, sicherheit-1213 5/5,
+werksreset 3/3 — **39/39 dans chaque fuseau**, rejoués verts après la fusion 2c2227b8ba.
 
-Bancs existants qui touchent ces fonctions : RESULTATS_BANCS
+Bancs existants qui touchent ces fonctions (sauvegarde, restauration, KV, app_state, Werksreset, tick, catalogues
+de migrations) : 171 fichiers rejoués dans les deux fuseaux. Premier passage : 168 verts, 3 rouges dans les deux
+fuseaux, tous des listes figées de migrations à mettre à jour, pas des régressions :
+`m3-perf-timeouts-1130` ⓪ (re-pose 1130 puis 500300), `w4-reihenfolge-31-32` (même catalogue : 500300 ajouté),
+`tagesbericht/vertretung` (liste NACH : 500100…500700 rangées). Trois autres retouchés et justifiés dans leur commit :
+`t18-sicherung` ② et `sicherung-teile` ③ (avec N5, `event_log` est exclu et nommé dans `ausgelassen`),
+`t18-worker-tabellen` ⑫ (liste figée remplacée par l'invariant « chaque table signalée pèse plus de 500 000 o » ;
+`zwilling_katalog` 0,89 Mo signalée à bon droit — rouge déjà présent sur la fusion). Second passage : tout vert,
+UTC et Berlin. Suite complète : 2098 verts, 2 échecs attendus (`fails`), 24 sautés d'origine.
+
+Point 4 de Z1 : `netz-profil-empfang-1206` et `tagesbericht-basis` rejoués seuls, 3 fois en UTC et 3 fois en
+Europe/Berlin, un seul worker : 60/60 à chaque passage (≈ 29 s). Pas de rouge reproductible : le md5 rouge et le
+timeout vus une fois viennent de la charge (bancs PGlite parallèles), pas du code. Rien changé.
 
 ## Ce qui reste
 
-1. Décision : vider une quotidienne jamais prouvée sur R2 (rotation N5) ; Werksreset (42804) ; mise en prod des 6
+1. Décision : vider une quotidienne jamais prouvée sur R2 (rotation N5) ; pose de 500700 (rend la sortie d'usine de nouveau possible) ; mise en prod des 7
    migrations dans l'ordre ci-dessus, puis vérifier que le job tourne (`cron.job_run_details`) et la place prise.
 2. La quotidienne ne contient pas le KV (`app_state` et `kv_zeilen` sont de classe `system` depuis T18) : la
    sauvegarde du KV reste l'export R2 (cassé) et les photos manuelles. À décider : une copie du KV dans la
    quotidienne (taille à mesurer en prod).
-3. Fusionner `z1/serveur-rot-1213` (034200) ; enregistrer 433820/433830 ; re-poser E4 030100.
+3. Procédure du registre ci-dessus : enregistrer 433820/433830, poser E4 030100 (prod) et la re-poser (staging),
+   Projektierung avec le module, fusionner `z1/serveur-rot-1213` (034200).
 4. `app_state_eigen_viele_lesen` : rien d'anormal au banc ; si les timeouts persistent après la pose, relire
    `pg_stat_statements` remis à zéro et la taille des clés demandées par appel (64 au plus).
 5. pg_net : vérifier après la pose le NOTICE (droits restés ouverts) et les schémas exposés de l'API.
