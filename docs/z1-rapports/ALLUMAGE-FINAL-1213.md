@@ -60,6 +60,7 @@ Décision de Z1 (13.12, 12:36) : la pose qui vient porte la candidate ; les clé
 | 27 h | `zwilling:q3_konzept_1213` | 20 (raccord_36), 13 | — | **absente** | **non** | t3 (lignes 134, 145, 147, 153, 162, 169) |
 | 27 i | `zwilling:material_objekt_1213` | 4 (ein_zustand) | 730000 **absente** | **absente** | **non** | N4 (ligne 189, matériel) |
 | 27 j | `zwilling:objekt_unterkunft_1213` | 4 (ein_zustand) | — | **absente** | **non** | HF4 (ligne 189, logement) |
+| 27 m | `zwilling:impakt_mehr_1213` | — | — | **absente** | **non** | J2 (ligne 201) |
 | 27 l | `zwilling:fristen_portee_1213` | 16 (fristen_wirken) | — | **absente** | **non** | HF4 (ligne 210) |
 | 27 k | `zwilling:q5_t7_1213` | 4 (ein_zustand) | — | **absente** | **non** | t7 (lignes Q5 : 347, puis 332-349) |
 
