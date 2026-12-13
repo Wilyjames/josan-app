@@ -10,7 +10,7 @@
 //  le départ d'une Schicht : sorte « vorwarnung », élément « abfahrt », heures). Les objectifs du ch. 11 lisent les
 //  Fristen « objektiv » (leitstand/ziele.js).
 // ============================================================
-import { fristenWirkenAn } from "./schalter.js";
+import { fristenWirkenAn } from "./schalter.js"; import { schalterAn } from "../../../data/backendFlag.js";   // Z1-HF4 (13.12) : clé zwilling:fristen_portee_1213
 
 export const FRISTEN_HALTEN_MS = 10 * 60 * 1000;
 let FRISTEN = null;
@@ -60,6 +60,21 @@ export function fristWirkt(art, element, hier, { einheit = "werktage", projekt =
   if (!f || f.einheit !== einheit) return hier;
   const w = Number(f.wert);
   return Number.isFinite(w) && w > 0 ? w : hier;
+}
+
+// Z1-HF4 (13.12) — audit A l. 210 : les portées projet et profil AGISSENT, clé NEUVE zwilling:fristen_portee_1213 (AUS).
+// Hier, les deux lecteurs (Abläufe, file de décisions) n'appelaient fristWirkt qu'avec l'unité : seule la portée firma
+// pouvait jouer. `fristOrt` rend { projekt, profil } (chantier de l'objet, profil qui porte l'étape ou la règle) quand la
+// clé est allumée, sinon {} — l'appel d'hier, à l'identique. La correspondance reste exacte (texte réglé = nom du chantier).
+export const FRISTEN_PORTEE_SCHALTER = "zwilling:fristen_portee_1213";
+export const fristenPorteeAn = () => { try { return schalterAn(FRISTEN_PORTEE_SCHALTER) === true; } catch { return false; } };
+const ortTxt = (v) => (typeof v === "string" ? v.replace(/\s+/g, " ").trim() : "");
+export function fristOrt({ projekt = null, profil = null } = {}) {
+  if (!fristenPorteeAn()) return {};
+  const o = {};
+  if (ortTxt(projekt)) o.projekt = ortTxt(projekt);
+  if (ortTxt(profil)) o.profil = ortTxt(profil);
+  return o;
 }
 
 /** Les Fristen connues (sorte, élément, unité attendue, valeur d'hier, où elles agissent) — l'onglet « Fristen » du Regler. */
