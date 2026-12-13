@@ -36,8 +36,7 @@ const INVV = lies("supabase/rollback/20261204200320_netz_stufe3_vorschlag_invers
 const INVW2 = lies("supabase/rollback/20261206110300_netz_kunde_stufe3_rechnung_inverse.sql");
 const md5 = (s) => crypto.createHash("md5").update(s).digest("hex");
 const korpus = (s, name) => { const i = s.indexOf(`create or replace function public.${name}(`); const a = s.indexOf("as $$", i) + 5; return s.slice(a, s.indexOf("$$;", a)); };
-import { ohneZ1Fix4 } from "./_ohne-z1-fix4.js";   // HF1 (13.12) zéro rouge : les lignes « Z1 fix 4 » de 20261213120000, retirées comme « -- lot T14 »
-const ohneT14 = (s) => ohneZ1Fix4(s).split("\n").filter((l) => !l.includes("-- lot T14") && !l.includes("-- W2 1206")).join("\n");   // M40-W2 (06.12) : et les lignes de 20261206110300, posée après
+const ohneT14 = (s) => s.split("\n").filter((l) => !l.includes("-- lot T14") && !l.includes("-- W2 1206")).join("\n");   // M40-W2 (06.12) : et les lignes de 20261206110300, posée après
 const START = {
   netz_motor_schutz: korpus(lies("supabase/migrations/20261202000520_netz_echt_alles.sql"), "netz_motor_schutz"),
   netz_motor_stufe: korpus(lies("supabase/migrations/20261204200000_netz_geld_stufe1.sql"), "netz_motor_stufe"),
