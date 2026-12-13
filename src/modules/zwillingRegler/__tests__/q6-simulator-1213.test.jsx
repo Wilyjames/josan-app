@@ -29,7 +29,11 @@ const kontext = (w, ersatz) => ({ datum: "2026-10-13", funktion: "100 SI", baust
 describe("Q6 l.136/143 ① AUS : rien ne change", () => {
   it("les nouvelles sortes rendent « aus », les cinq sortes d'hier restent", () => {
     AUS();
-    expect(SIM_ARTEN.map((a) => a.key)).toEqual(["ausfall_personal", "plan_baustelle", "vertretung", "ablauf_ausfall", "fahrgemeinschaft"]);
+    // HF3 (fusion F2B, 13.12) : F2B ajoute « machbarkeit » et « einstellung » à SIM_ARTEN (son Vergleich, clé du Leitstand) ;
+    // les cinq sortes d'hier restent en tête, dans leur ordre, et aucune sorte de Q6 n'y entre.
+    expect(SIM_ARTEN.slice(0, 5).map((a) => a.key)).toEqual(["ausfall_personal", "plan_baustelle", "vertretung", "ablauf_ausfall", "fahrgemeinschaft"]);
+    expect(SIM_ARTEN.slice(5).map((a) => a.key)).toEqual(["machbarkeit", "einstellung"]);
+    expect(SIM_ARTEN.some((a) => a.key === "ersatz")).toBe(false);
     for (const a of SIM_ARTEN_Q6) expect(simulierenQ6(a.key, {}, {}).fehler).toBe("aus");
     expect(einstellungZeilen({ gemessen: true, heute: {}, simuliert: {} }).fehler).toBe("aus");
   });
