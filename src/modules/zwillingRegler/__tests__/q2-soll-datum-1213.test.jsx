@@ -1,7 +1,7 @@
 // ============================================================
 //  Z1 · Q2 ligne 61 (13.12.2026) — chaque Soll affiche aussi sa DATE (clé zwilling:q2_konzept_1213).
 //  Données inventées (hotfix-regler-1213.welt.js).
-//   ① le calcul pur : Leitung → « festgelegt am » (geaendert_am, jour de Berlin) ; Gesamt → « Gesamt-Soll vom » ;
+//   ① le calcul pur : Leitung → « am » (geaendert_am, jour de Berlin) ; Gesamt → « Gesamt-Soll vom » ;
 //      Historie → « Verlauf bis Woche vom » (dernière semaine servie) ; Vertrag / Fristen / Start → « ohne Datum »
 //   ② les écrans du Leitstand (classique, D1 premium, Leitstand premium) : AUS à l'octet ; AN : la date à côté de
 //      l'origine et de la valeur atteignable ; sans <select>, sans champ date
@@ -34,7 +34,7 @@ describe("① le calcul pur", () => {
     { montag: "2026-11-30", glied: 1, stunden: 300 }, { montag: "2026-11-30", glied: 4, stunden: 290 }, { montag: "2026-12-07", glied: 4, stunden: 100 }];
   it("Leitung et Gesamt : le jour de Berlin de geaendert_am", () => {
     expect(sollDatum({ quelle: "leitung", stand: "2026-12-06T23:30:00Z" })).toEqual({ art: "festgelegt", datum: "2026-12-07" });
-    expect(sollDatumText(sollDatum({ quelle: "leitung", stand: "2026-12-06T23:30:00Z" }))).toBe("festgelegt am 07.12.2026");
+    expect(sollDatumText(sollDatum({ quelle: "leitung", stand: "2026-12-06T23:30:00Z" }))).toBe("am 07.12.2026");
     expect(sollDatumText(sollDatum({ quelle: "gesamt", stand: "2026-12-01T08:00:00Z" }))).toBe("Gesamt-Soll vom 01.12.2026");
   });
   it("Historie : la dernière semaine qui porte le maillon ET le maillon 1", () => {
@@ -59,10 +59,10 @@ describe("② les écrans du Leitstand", () => {
     it(`${name} : AUS à l'octet ; AN : Leitung datée, Historie datée, à côté de l'origine et de « erreichbar »`, () => {
       karte(k);
       const aus5 = r(h(A, props(5)));
-      expect(aus5).not.toMatch(/soll-datum|festgelegt am/);
+      expect(aus5).not.toMatch(/soll-datum/);
       karte(MIT(k));
       const an5 = r(h(A, props(5)));
-      expect(an5.match(ANKER)[1]).toBe(" · festgelegt am 06.12.2026");
+      expect(an5.match(ANKER)[1]).toBe(" · am 06.12.2026");
       expect(an5).toMatch(/Von der Leitung festgelegt/);
       expect(an5).toMatch(/erreichbar/);
       const an4 = r(h(A, props(4)));

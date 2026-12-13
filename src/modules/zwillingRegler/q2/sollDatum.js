@@ -39,7 +39,7 @@ export function sollDatum(soll, { zeilen = [], nr = null } = {}) {
 
 export function sollDatumText(x, tt = (s) => s) {
   if (!x) return "";
-  if (x.art === "festgelegt") return `${tt("festgelegt am")} ${de(x.datum)}`;
+  if (x.art === "festgelegt") return `${tt("am")} ${de(x.datum)}`;   // l origine dit déjà « Von der Leitung festgelegt »
   if (x.art === "abgeleitet") return `${tt("Gesamt-Soll vom")} ${de(x.datum)}`;
   if (x.art === "verlauf") return `${tt("Verlauf bis Woche vom")} ${de(x.datum)}`;
   return tt("ohne Datum");

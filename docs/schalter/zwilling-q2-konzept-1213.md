@@ -220,4 +220,12 @@ Sans Zuordnung je Schicht : « Hauptursache: nicht bestimmbar … » ; sans pert
 Banc : `src/modules/zwillingRegler/__tests__/q2-hauptursache-1213.test.jsx`. Scène : `leitstand.html?q2=1&nie=1&glied=5`
 (`&prem=1`, `&premium=1`). Captures `leitstand-hauptursache{,-d1,-premium}-*`.
 
+**AN (17) — ligne 61 du tri de C : chaque Soll du Leitstand affiche aussi sa DATE** (l'origine et la valeur atteignable
+y étaient déjà). `src/modules/zwillingRegler/q2/sollDatum.js`, pur : Soll de la Leitung → « am 27.11.2026 »
+(`zwilling_soll.geaendert_am`, jour de Berlin) ; dérivé du Gesamt-Soll → « Gesamt-Soll vom … » ; tiré de l'historique →
+« Verlauf bis Woche vom … » (la dernière semaine servie de `zwilling_kette_woche`) ; Vertrag, Fristen, Startwert : aucune
+date tenue → « ohne Datum ». Écrans : Leitstand classique, D1 premium, Leitstand premium, onglet Glieder du Regler.
+Banc : `src/modules/zwillingRegler/__tests__/q2-soll-datum-1213.test.jsx`. Captures `leitstand-soll-datum{,-d1,-premium}-*`,
+`regler-glieder-soll-datum-*`.
+
 **Retour** : retirer la clé de `read_from`. Rien côté serveur.
