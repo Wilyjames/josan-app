@@ -87,7 +87,7 @@ const Ikon = () => (
   </svg>
 );
 
-const KETTE_WORT = Object.freeze({ fakt: "Festgestellt", ursache: "Ursache", ungemessen: "Nicht gemessen", ausloeser: "Auslöser", katalog: "Im Katalog", erstes: "Erstes Ereignis" });
+const KETTE_WORT = Object.freeze({ fakt: "Festgestellt", ursache: "Ursache", ungemessen: "Nicht gemessen", ausloeser: "Auslöser", katalog: "Im Katalog", erstes: "Erstes Ereignis" }); const GEHANDELT_STIL = { flexWrap: "wrap", gap: "4px 8px", padding: "6px 6px 6px 12px", borderRadius: 14, lineHeight: 1.35 }; const GRENZE_STIL = { flexBasis: "100%", paddingRight: 6, fontWeight: 500, color: "var(--tx-body)" };
 
 function Warum({ e, schutz }) {
   const k = warumKette(e, { schutz });
@@ -104,13 +104,13 @@ function Warum({ e, schutz }) {
 }
 
 /** Z1 Fähigkeit 9 : ce que le Zwilling a fait seul sur cet écran (une fois), avec « Rückgängig » tant que pas repris. */
-function BandGehandelt({ h }) {
+function BandGehandelt({ h }) {   // Z1 F5b (13.12) : styles en ligne — rendus seulement quand une action est partie (AUS : la bande d'hier à l'octet)
   const [zurueck, setZurueck] = useState(null);
   return (
-    <span className="zmb-pille" data-ton="ok" data-geste="gehandelt" role="status">
+    <span className="zmb-pille" data-ton="ok" data-geste="gehandelt" role="status" style={GEHANDELT_STIL}>
       {tt("Vom Zwilling erledigt")}: {tt(h.text)}{" "}
-      {zurueck ? tt(zurueck.zurueck ? "Zurückgenommen" : "Rückgängig nicht möglich")
-        : <button type="button" className="zmb-k" data-geste="rueckgaengig" onClick={async () => setZurueck(await h.rueckgaengig())}>{tt("Rückgängig")}</button>}
+      {zurueck ? <b>· {tt(zurueck.zurueck ? "Zurückgenommen" : "Rückgängig nicht möglich")}</b>
+        : <button type="button" className="zmb-k" data-geste="rueckgaengig" onClick={async () => setZurueck(await h.rueckgaengig())}>{tt("Rückgängig")}</button>}{h.grenze ? <span className="zmb-fall-m" data-geste="rueckgaengig-grenze" style={GRENZE_STIL}>{" "}{tt(h.grenze)}</span> : null}
     </span>
   );
 }
@@ -119,7 +119,7 @@ function BandGehandelt({ h }) {
  * @param {{ view: string, drole: string, welt: object, ansichten: string[], go: Function, an?: boolean, faelle?: Array, jetzt?: string }} p
  * `an` et `faelle` : bancs et scènes ; sinon la clé et la file réelles.
  */
-export default function ZwillingModulBand({ view = "", drole = "", welt = null, ansichten = [], go = null, an = undefined, faelle = undefined, jetzt = undefined, listeOffen = false, wasWaereOffen = false, wasWaereQuellen = null } = {}) {
+export default function ZwillingModulBand({ view = "", drole = "", welt = null, ansichten = [], go = null, an = undefined, faelle = undefined, jetzt = undefined, listeOffen = false, wasWaereOffen = false, wasWaereQuellen = null, handelnSzene = null } = {}) {
   const ein = an === undefined ? modulBandAn() : !!an;
   const [alle, setAlle] = useState(false);
   const [liste, setListe] = useState(!!listeOffen);
@@ -132,7 +132,7 @@ export default function ZwillingModulBand({ view = "", drole = "", welt = null, 
     zwillingMelden({ profil: drole, view, welt, ansichten, band: s });
     return () => zwillingMelden(null);
   }, [melden, drole, view, welt, ansichten, s]);
-  const handeln = useBandHandeln({ bandAn: ein && !premiumUeberallAn(), view, schutz: s ? s.schutz : null, fakt: s ? s.beste : null, profil: drole });   // Z1 Fähigkeit 9 : AUS → null ; bande premium : rien ne part (elle ne montrerait pas « Rückgängig »)
+  const handeln0 = useBandHandeln({ bandAn: ein && !premiumUeberallAn(), view, schutz: s ? s.schutz : null, fakt: s ? s.beste : null, profil: drole }); const handeln = handelnSzene || handeln0;   /* scènes de capture seulement (handelnSzene) */   // Z1 Fähigkeit 9 : AUS → null ; bande premium : rien ne part (elle ne montrerait pas « Rückgängig »)
   if (!s) return null;
   const wwAn = ein && wasWaereUeberallAn() && ((wasWaereFuer(view) || {}).arten || []).length > 0;   // Z1 Zeile 201 : AUS → false, la bande d'hier
   const wwKnopf = wwAn ? <button type="button" className="zmb-k" aria-expanded={ww} data-geste="was-waere-inline" onClick={() => setWw(!ww)}>{tt("Was wäre wenn?")}</button> : null;

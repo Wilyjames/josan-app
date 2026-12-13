@@ -51,7 +51,7 @@ oder nicht anwendbar. Im Zweifel steht `·`.
 
 | Schirm | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | Σ |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| `ln` Leistungsnachweise | ✓ | ✓ | ✓ | ✓ | · | ✓ | ✓ | · | · | ✓ | · | ½ | 7 |
+| `ln` Leistungsnachweise | ✓ | ✓ | ✓ | ✓ | · | ✓ | ✓ | · | ✓ | ✓ | · | ½ | 8 |
 | `postfach` LN-Postfach | ✓ | ✓ | ✓ | · | · | ✓ | ✓ | · | · | ✓ | · | ½ | 6 |
 | `projekte` Projekte | ✓ | ✓ | · | ✓ | ✓ | ✓ | ✓ | · | · | ✓ | · | ½ | 7 |
 
@@ -143,7 +143,7 @@ oder nicht anwendbar. Im Zweifel steht `·`.
 
 ## Summen
 
-63 Schirme mit Bande (die 9 Zwilling-Ansichten ohne Bande zählen hier nicht), 350 belegte Felder.
+63 Schirme mit Bande (die 9 Zwilling-Ansichten ohne Bande zählen hier nicht), 351 belegte Felder.
 
 | Nr. | Fähigkeit | Schirme ✓ |
 |:-:|---|:-:|
@@ -155,7 +155,7 @@ oder nicht anwendbar. Im Zweifel steht `·`.
 | 6 | Empfehlen | 63 / 63 |
 | 7 | Simulieren | 56 / 63 |
 | 8 | Optimieren | 4 / 63 |
-| 9 | Handeln | 0 / 63 |
+| 9 | Handeln | 1 / 63 |
 | 10 | Nachvollziehen | 50 / 63 |
 | 11 | Lernen | 3 / 63 |
 | 12 | Antworten & Üben | 0 / 63 (+ 63 ½) |
@@ -176,8 +176,9 @@ Schirme mit den wenigsten Fähigkeiten (3): `lohn`, `lohnauto`, `lohnmonat`, `lo
 - **11 Lernen** — nur die Lektion aus der Erfahrung in der Wirkungsvorschau (Gedächtnis); dass der Zwilling seine Schwellen
   selbst korrigiert, ist auf keinem Schirm belegt.
 - **3, 4, 5, 8** — nur aus Verhalten (`codiert: true`, Register `src/modules/zwillingRegler/verhalten/register.js`), Tabelle unten.
-- **9 Handeln** — überall geplant: kein Modulschirm führt nach Autonomiestufe aus; die Stufen (`src/lib/ketten/eineHand.js`)
-  gelten für Ketten, Daueraufträge und Netz.
+- **9 Handeln** — nur `ln`: „Unterschrift anfordern“ (Regel ln_unterschrift_fehlt) läuft selbst ab Stufe 3 der Katalogzeile
+  der Aktion (ebf8ef5cfe, eine Hand, Anker art='band'), einmal, im Verlauf, mit Rückgängig — nur bei offenem LN-Postfach.
+  Sonst geplant: die beste Aktion öffnet nur ihre Stelle (`verhalten/bandHandeln.js`, Schalter zwilling:band_handeln_1213).
 - **12 Antworten & Üben** — überall geplant: „Frage an Josan“ steht im Josan-Knopf der App-Hülle, Üben auf einer Kopie ist
   nicht belegt.
 - Verhalten, die auf einem Schirm montiert sind, ohne dass seine Phrase sie ankündigt: `unbest`: `abwesenheit_ersatz`, `aushang_vor_schicht`.

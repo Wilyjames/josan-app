@@ -157,7 +157,7 @@ export const IMPAKT_JE_VIEW = Object.freeze({
 });
 
 const OHNE_BAND = "nicht anwendbar: keine Bande — der Schirm ist selbst eine Ansicht des Zwillings; diese Matrix prüft nur Bande und Verhalten des Kapitels 6";
-const HANDELN_GEPLANT = "Auf keinem Modulschirm führt der Zwilling nach Autonomiestufe aus: die beste Aktion der Bande öffnet nur ihre Stelle, und keine hat eine Schreibung des Moduls mit sicherem Rückweg und eine Katalogzeile mit Stufe in der einen Hand (verhalten/bandHandeln.js, Schalter zwilling:band_handeln_1213; die Autonomiestufen gelten für Ketten, Daueraufträge und Netz, lib/ketten/eineHand.js).";
+const HANDELN_GEPLANT = "Auf diesem Schirm führt der Zwilling nichts nach Autonomiestufe aus: die beste Aktion der Bande öffnet nur ihre Stelle, und keine hat eine Schreibung des Moduls mit sicherem Rückweg und eine Katalogzeile mit Stufe in der einen Hand (verhalten/bandHandeln.js, Schalter zwilling:band_handeln_1213; die Autonomiestufen gelten für Ketten, Daueraufträge und Netz, lib/ketten/eineHand.js).";
 const ANTWORTEN_GEPLANT = "„Frage an Josan“ steht im Josan-Knopf der App-Hülle (für Profile mit Assistent); Üben auf einer Kopie ist nicht belegt — die Fähigkeit zählt erst mit beiden.";
 /** Z1 (13.12) : « Antworten » est belegt (AssistentFrage dans le tiroir Josan de chaque écran, profils avec Assistent),
  *  « Üben auf einer Kopie » ne l'est pas : la capacité compte à MOITIÉ (`halb`), jamais comme ✓. */
@@ -198,7 +198,7 @@ export function faehigkeitenDerAnsicht(view) {
   const ids = verhaltenDerAnsicht(view);
   for (const fid of FAEHIGKEIT_IDS) {
     const belege = bandBelege(view, m, fid);
-    if (fid === "handeln" && bandHandelnViews().includes(view)) belege.push({ art: "handeln", quelle: "src/modules/zwillingRegler/verhalten/bandHandeln.js", wie: `Bande: „Zuerst“ läuft selbst ab Stufe 3 der Katalogzeile (eine Hand), einmal, im Verlauf, mit Rückgängig — ${Object.entries(BAND_HANDLUNGEN).filter(([, h]) => h.views && h.views.includes(view)).map(([r, h]) => h.text || r).join(", ")}` });   // Z1 Fähigkeit 9 : BAND_HANDLUNGEN vide au 13.12 → nulle part
+    if (fid === "handeln" && bandHandelnViews().includes(view)) belege.push({ art: "handeln", quelle: "src/modules/zwillingRegler/verhalten/bandHandeln.js", wie: `Bande: „Zuerst“ läuft selbst ab Stufe 3 der Katalogzeile (eine Hand), einmal, im Verlauf, mit Rückgängig — ${Object.entries(BAND_HANDLUNGEN).filter(([, h]) => h.views && h.views.includes(view)).map(([r, h]) => h.text || r).join(", ")}` });   // Z1 Fähigkeit 9 : au tour 3 (13.12), seule ln (ln_unterschrift_fehlt, ligne de l'action rattachée art='band')
     for (const id of ids) {
       const t = VERHALTEN_FAEHIGKEITEN[id];
       if (t && t.f.includes(fid)) belege.push({ art: "verhalten", id, quelle: VERHALTEN[id].datei, wie: `Verhalten ${id}: ${t.warum}` });

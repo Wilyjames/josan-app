@@ -126,9 +126,18 @@ describe("① ② le fichier, les rattachements, le catalogue intact", () => {
     const kat = async () => (await H.q(`select count(*)::int n, count(*) filter (where herkunft = 'inhaberin')::int i,
       count(*) filter (where profile <> profile_vorschlag or geaendert_am is not null)::int g from public.zwilling_katalog`))[0];
     expect(await kat()).toEqual({ n: 1535, i: 91, g: 0 });
+    // Z1 F5b (13.12, migration 20261213740200 accordée par Z1) : l'arbre porte désormais une ligne art='band', que le contrôle
+    // de 110000 ne connaît pas. Rejouer 110000 SEULE sur l'arbre entier n'est donc plus un état atteignable ; on rejoue
+    // l'arbre DANS L'ORDRE à partir de 110000 : la ligne de bande est mise de côté (banc seulement), 110000 rejouée,
+    // puis 740200 rejouée la rend. Les comptes d'hier restent exigés à l'identique, et la ligne de bande revient.
+    const band = await H.q("select art, element, katalog_id, sicher, notiz from public.zwilling_anker where art = 'band'");
+    expect(band).toHaveLength(1);
+    await H.q("delete from public.zwilling_anker where art = 'band'");
     await W.exec(MIG);
     expect(await arten()).toMatchObject({ regel: 46, modell: 53, kette: 36, glocke: 133 + HF2_Q1_9.length, ereignis: 7 });
     expect(await rattachements(H)).toEqual(ERWARTET);
+    await W.exec(fs.readFileSync(path.join(process.cwd(), "supabase/migrations/20261213740200_zwilling_band_eine_hand.sql"), "utf8"));
+    expect(await H.q("select art, element, katalog_id, sicher, notiz from public.zwilling_anker where art = 'band'")).toEqual(band);
     expect(await kat()).toEqual({ n: 1535, i: 91, g: 0 });
   });
   it("TÉMOIN (HF2 Q1 #9) : une 38e ligne — nommée « HF2 Q1 #9 » ou non — casse le compte ; les 37 seules le tiennent", async () => {
