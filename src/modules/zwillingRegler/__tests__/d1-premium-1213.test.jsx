@@ -383,6 +383,44 @@ describe("Kompass (components/Kompass.jsx)", () => {
   });
 });
 
+describe("Mein digitaler Zwilling, vue Büro hors Fokus (tagesbericht/components/MeinZwilling.jsx)", () => {
+  const D = { heute: "2026-12-13", schritte_gelesen: true, funktionen: [{ funktion_id: "f1", name: "Disposition Nord", als: "titular" }],
+    schritte: [{ aufgabe_id: "s1", name: "Neue Baustelle", nr: 2, anzahl: 5, titel: "Team einplanen", funktion: "Disposition Nord", frist: "2026-12-12", naechster: { name: "Einsatzplanung Ost", funktion_id: "f2" } }],
+    auftraege: [], signale: [], vertretung: { ich_vertrete: [], mich_vertreten: [] } };
+  const PROPS = { ich: { kontoId: "k", name: "", drole: "einsatzleiter" }, heute: "2026-12-13", lesen: async () => D, gesten: { weitergeben: async () => ({}) }, uebernehmen: async () => ({}) };
+  const KARTE = { "tagesbericht:modul": "an", "zwilling:mein_zwilling_1205": "an" };
+  it("AUS : le rendu d'hier (tb-mz)", async () => {
+    await lade(KARTE);
+    const { default: MZ } = await import("../../tagesbericht/components/MeinZwilling.jsx");
+    expect(r(h(MZ, { ...PROPS, start: D }))).toContain("tb-mz-kopf");
+  });
+  it("AN : chiffre fort, UNE action principale (le premier Schritt), rubriques vides repliées en une ligne (plus de « Kein … » ×3)", async () => {
+    await lade({ ...KARTE, ...P });
+    const { default: MZ } = await import("../../tagesbericht/components/MeinZwilling.jsx");
+    const html = r(h(MZ, { ...PROPS, start: D }));
+    expect(html).toContain('class="zp"');
+    expect(html.match(/data-art="prim"/g)).toHaveLength(1);
+    expect(html).not.toContain("Kein Auftrag für deine Funktionen");
+    expect(html).toContain("Aufträge · Signale");
+    sauber(html);
+  });
+  it("AN : échec = message clair + « Erneut laden », jamais le mot brut du serveur ; chargement ≠ 0", async () => {
+    await lade({ ...KARTE, ...P });
+    const { MeinZwillingD1Tor } = await import("../premium/MeinZwillingD1.jsx");
+    const f = r(h(MeinZwillingD1Tor, { daten: { fehler: "PGRST116 permission denied" }, istFehler: (x) => !!x.fehler, laden: async () => {}, setLaeuft: () => {}, titel: "Mein digitaler Zwilling", satz: "" }));
+    expect(f).toContain("konnte nicht gelesen werden");
+    expect(f).toContain('data-geste="zp-erneut"');
+    expect(f).not.toContain("PGRST");
+    expect(r(h(MeinZwillingD1Tor, { daten: null, istFehler: () => false, titel: "x", satz: "" }))).not.toMatch(/>0</);
+  });
+  it("AN, sous la clé Fokus (HOTFIX 2) : « Was bei dir liegt » passe avant ce rendu", async () => {
+    await lade({ ...KARTE, ...P, "zwilling:mein_fokus_1208": "an" });
+    const { default: MZ } = await import("../../tagesbericht/components/MeinZwilling.jsx");
+    const html = r(h(MZ, { ...PROPS, start: D }));
+    expect(html).not.toContain('data-zp="1213"');
+  });
+});
+
 describe("④ fichiers de la coque intouchés", () => {
   it("App.jsx ne cite pas la clé ; la clé a sa fiche", () => {
     expect(lies("src/legacy/App.jsx")).not.toContain("premium_ueberall_1213");

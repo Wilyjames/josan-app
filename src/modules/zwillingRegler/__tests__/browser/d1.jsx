@@ -1,7 +1,7 @@
 // ============================================================
 //  Z1 · D1 (13.12.2026) — SCÈNE « Zwilling premium überall » (captures AVANT/APRÈS). DONNÉES INVENTÉES, aucun réseau.
 //  Les VRAIS composants sous la VRAIE feuille de l'app. ?p=0 : clé zwilling:premium_ueberall_1213 éteinte (l'écran d'hier).
-//  ?v=ma|ma-tiroir|ma-leer|ma-platz|kompass|kompass-leer|kompass-stumm   ?dark=1
+//  ?v=ma|ma-tiroir|ma-leer|ma-platz|kompass|kompass-leer|kompass-stumm|mz|mz-leer|mz-fehler   ?dark=1
 // ============================================================
 import { createRoot } from "react-dom/client";
 import { css } from "../../../../styles.js";
@@ -11,6 +11,7 @@ import { _readFromFuerBank } from "../../../../data/backendFlag.js";
 import { MaZwillingDarstellung } from "../../raccord7/MaZwilling.jsx";
 import MeinZwillingPlatz from "../../../maHeute/components/MeinZwillingPlatz.jsx";
 import Kompass from "../../../../components/Kompass.jsx";
+import MeinZwilling from "../../../tagesbericht/components/MeinZwilling.jsx";
 
 const q = new URLSearchParams(location.search);
 setDemo(true);
@@ -50,6 +51,17 @@ const KOMPASS = { gelesen: true, ohneVerantwortlichen: 1, ohneFrist: 2, aufschue
 if (v === "kompass") inhalt = <section className="lage start-seite sx"><Kompass kompass={KOMPASS} onGehZu={() => {}} onVertagen={() => {}} onAblehnen={() => {}} /></section>;
 else if (v === "kompass-leer") inhalt = <section className="lage start-seite sx"><Kompass kompass={{ gelesen: true, aufgaben: [], vertagt: [], stumm: [], ohneVerantwortlichen: 0, ohneFrist: 0 }} onGehZu={() => {}} /></section>;
 else if (v === "kompass-stumm") inhalt = <section className="lage start-seite sx"><Kompass kompass={{ gelesen: false }} /></section>;
+const MZ_D = { heute: "2026-12-13", schritte_gelesen: true,
+  funktionen: [{ funktion_id: "f1", name: "Disposition Nord", als: "titular" }, { funktion_id: "f2", name: "Einsatzplanung Ost", als: "vertretung" }],
+  schritte: [{ aufgabe_id: "s1", name: "Neue Baustelle", nr: 2, anzahl: 5, titel: "Team für Baustelle Ost einplanen", funktion: "Disposition Nord", frist: "2026-12-12", naechster: { name: "Einsatzplanung Ost", funktion_id: "f2" } },
+    { aufgabe_id: "s2", name: "Ersatz", nr: 1, anzahl: 3, titel: "Ersatz für Schicht Mi 16.12. finden", funktion: "Einsatzplanung Ost", frist: "2026-12-14" }],
+  auftraege: [{ id: "a1", titel: "Fahrgemeinschaft Baustelle Nord prüfen", funktion: "Disposition Nord", frist: "2026-12-16" }],
+  signale: [{ typ: "schicht_unbestaetigt", funktion: "Disposition Nord" }],
+  vertretung: { ich_vertrete: [{ funktion_id: "f2", funktion: "Einsatzplanung Ost", datum: "2026-12-13", titular: "Testperson D" }], mich_vertreten: [{ funktion_id: "f1", funktion: "Disposition Nord", rang: 1, name: "Testperson E" }] } };
+const MZ_P = { ich: { kontoId: "k1", name: "Testperson F", drole: "einsatzleiter" }, heute: "2026-12-13", gesten: { weitergeben: async () => ({}) }, uebernehmen: async () => ({}) };
+if (v === "mz") inhalt = <MeinZwilling {...MZ_P} start={MZ_D} lesen={async () => MZ_D} />;
+else if (v === "mz-leer") inhalt = <MeinZwilling {...MZ_P} start={{ heute: "2026-12-13", funktionen: [], schritte: [], auftraege: [], signale: [], vertretung: {} }} lesen={async () => ({})} />;
+else if (v === "mz-fehler") inhalt = <MeinZwilling {...MZ_P} lesen={async () => ({ fehler: "PGRST116 permission denied" })} />;
 const MA = v.startsWith("ma");
 createRoot(document.getElementById("root")).render(MA ? inhalt : (
   <div className="shell">
