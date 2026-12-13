@@ -19,7 +19,7 @@
 //  Le PDF, lui, n'est jamais enregistré.
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { ProjektierungZwillingPanel } from "../../zwillingRegler/verhalten/ProjekteZwilling.jsx";   /* Z1 F5b (13.12) : Bedarf aus dem Sicherungsplan gegen die Vorplanung, clé zwilling:modul_verhalten_1213 (AUS : rien) */
 import ModulKopf from "../../gemeinsam/ModulKopf.jsx";
 import { bereichVonSeg, bereichZiel } from "../../gemeinsam/modulBereiche.js"; import { enteteVueAn, useModulBandMelden } from "../../gemeinsam/enteteModell.js";   /* n°1058-c · ui:entete_alle_1123 */
 import { Schritte } from "./Schritte.jsx";
@@ -636,7 +636,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
     aktiv: bereichAktiv, da, onWahl: (x) => { if (x === "liste") zurListe(); else setReiter(x); },
     zentrale: { id: "projekt", linie: "doc", titel: "Projektierung", satz: dossier ? `${istBeispiel(dossier) ? `${tt("Beispiel")} · ` : ""}${dossier.nummer} · ${tt(standWort(ausgabe))} · ${tt("Version")} ${dossier.version}` : tt("Aus dem Sicherungsplan werden Annäherungsstrecken, Projektierungsblätter, Stücklisten und Pläne berechnet. Die PDF-Datei wird nur in diesem Browser gelesen und nie gespeichert, das Dossier schon.") } } : null);
   return (
-    <div className="pj" data-anker="projektierung" data-zustand={dossier ? "dossier" : "liste"}>
+    <div className="pj" data-anker="projektierung" data-zustand={dossier ? "dossier" : "liste"}>{dossier && <ProjektierungZwillingPanel bedarf={bedarf} schichten={schichten} titel={(dossier.modell && dossier.modell.kopf && (dossier.modell.kopf.baustelle || dossier.modell.kopf.titel)) || ""} />}
       {bandAn ? null : <ModulKopf anker="projektierung" ueber={tt("Sicherungsplanung")} titel="Projektierung"
         satz={dossier ? `${istBeispiel(dossier) ? `${tt("Beispiel")} · ` : ""}${dossier.nummer} · ${tt(standWort(ausgabe))} · ${tt("Version")} ${dossier.version}`
           : tt("Aus dem Sicherungsplan werden Annäherungsstrecken, Projektierungsblätter, Stücklisten und Pläne berechnet. Die PDF-Datei wird nur in diesem Browser gelesen und nie gespeichert, das Dossier schon.")}
