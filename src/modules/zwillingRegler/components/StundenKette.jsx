@@ -160,7 +160,7 @@ function StundenKetteAlt({ daten, faelle = [], heute, jetzt = new Date(), darf =
                 onClick={() => { setOffen(offen === g.nr ? null : g.nr); setMeldung(null); setEntwurf(""); }}>
                 <span className="zsk-glied-kopf"><span>{tt(g.label)}</span><span className="zsk-nr">{g.nr}</span></span>
                 {g.gemessen ? <span className="zsk-ist">{fmt(g.wirksam)}</span> : <span className="zsk-ist" data-leer="">{tt(g.status === "nicht_erfasst" ? "noch nicht erfasst" : "nicht gemessen")}</span>}
-                {g.gemessen && g.nr > 1 ? <span className="zsk-verlust" {...(g.verlust ? {} : { "data-null": "" })}>{g.verlust ? `− ${fmt(g.verlust)}` : tt("ohne Verlust")}</span> : null}
+                {g.gemessen && g.nr > 1 ? <span className="zsk-verlust" {...(g.verlust ? {} : { "data-null": "" })}>{g.verlust ? `− ${fmt(g.verlust)}` : g.offen > 0 ? `${tt("kein Verlust")} · ${fmt(g.offen)} ${tt("offen")}` : tt("ohne Verlust")}</span> : null}
                 <span className="zsk-meta">
                   {kette.engpass === g.nr ? <span className="zsk-marke" data-ton="engpass">{tt("Engpass")}</span> : null}
                   {g.geschaetzt ? <span className="zsk-marke" data-ton="geschaetzt">{tt("geschätzt")}</span> : null}
