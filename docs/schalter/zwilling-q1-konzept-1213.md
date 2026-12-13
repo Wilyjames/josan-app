@@ -192,3 +192,11 @@ permis. Clé AUS : le corps d'hier (hors du bloc, au caractère près). Inverse 
 L'onglet Ziele (`KettenZiele.jsx`) : sous la clé, un maillon non mesuré n'offre aucune saisie, la raison est dite
 (« Kein Soll ohne Messung — es lässt sich festlegen, sobald eine Woche gemessen ist. ») ; « Wieder ableiten » reste.
 Bancs : `q1-soll-garde-1213-pglite.test.js`, `q1-aktoren-1213.test.js` ⑦ ; captures `soll-ohne-messung-*`.
+
+### Une condition, un chiffre — « Meine Ziele » et le Leitstand (HF2, Z1 13.12 16:22)
+Sous `fix:stundenkette_wahrheit_1213` (la clé de HF1, 347e8eb0f3), les conditions de « Meine Ziele » (`ProfilZieleVoll.jsx`,
+`profilBedingungen`) se mesurent sur la même source que le Leitstand : les Schichten à venir (`bedingungsEinsaetze`). Avant, le
+profil comptait les jours échus de la semaine : son poids dans le Gesamtziel divergeait du Leitstand pour la même condition.
+Clé éteinte : l'appel d'hier à l'identique. Banc `profil-leitstand-gleich-1213.test.js` ; l'égalité avec le Leitstand réel de HF1
+(woche et monat) vérifiée sur z1/hotfix-kette-1213 + ce changement, UTC et Berlin. Captures `profil-gleich-*`
+(clé AN : « Gewicht im Gesamtziel » apparaît pour la condition Unterkunft d'un jour à venir).

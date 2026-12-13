@@ -186,7 +186,7 @@ export default function ProfilZieleVoll({ drole = "", kompass = null, onGehZu = 
     const diese = weeks.filter((w) => { const m = w && w.monday ? dayDate(w.monday, 0) : null; return m && isoDay(m) === mo; });
     const kw = ketteVoll(diese, { lnState: daten && daten.lnState, istState: daten && daten.istState, projekte: daten ? daten.projekte : [], bis: heute || null, stand: daten && daten.stand });
     const soll = sollJeGliederVoll(daten && daten.soll ? daten.soll.soll : [], anteileAusHistorie(daten && daten.historie ? daten.historie.zeilen : []), { gemessen: kw.gemessen, ...q1SollOptionen(daten, heute, v.einsaetze) });   // Q1 #55/195 : rangs 2 et 3 (clé AUS : {})
-    const eigene = [...bedingungenMessen(kompass && kompass.gelesen ? kompass.aufgaben : [], kw.einsaetze), ...(q1KonzeptAn() ? [organisationBedingung(kompass && kompass.gelesen ? kompass.aufgaben : [], kw.einsaetze)] : [])].filter((b) => b.profil === drole);   // Q1 #5 : le Teamleiter
+    const eigene = [...profilBedingungen(kompass && kompass.gelesen ? kompass.aufgaben : [], daten, heute, kw.einsaetze), ...(q1KonzeptAn() ? [organisationBedingung(kompass && kompass.gelesen ? kompass.aufgaben : [], kw.einsaetze)] : [])].filter((b) => b.profil === drole);   // Q1 #5 : le Teamleiter
     const gewicht = daten ? (profilSollAusGesamt(kw.kette, soll, eigene)[drole] || null) : null;
     const stand = verteilungStand();
     const gibt = (regel) => !stand || katalogProfileFuerRegel(regel, stand) == null || katalogGibt(drole, regel, stand);
@@ -195,3 +195,14 @@ export default function ProfilZieleVoll({ drole = "", kompass = null, onGehZu = 
   if (!an) return null;
   return <ProfilZieleVollAnsicht drole={drole} r={r} onGehZu={onGehZu} porten={P} />;
 }
+
+// HF2 (Z1 16:22) — UNE CONDITION, UN CHIFFRE : sous fix:stundenkette_wahrheit_1213, les conditions du profil se mesurent sur la
+// même source que le Leitstand (HF1 347e8eb0f3 : les Schichten À VENIR, bedingungsEinsaetze) ; clé éteinte : la semaine en
+// cours (kw.einsaetze), d'hier à l'identique.
+export function profilBedingungen(aufgaben, daten, heute, kwEinsaetze) {
+  return bedingungenMessen(aufgaben, wahrheitAn()
+    ? bedingungsEinsaetze(daten && Array.isArray(daten.weeks) ? daten.weeks : [], heute, { lnState: daten && daten.lnState, stand: (daten && daten.stand) || null })
+    : kwEinsaetze);
+}
+import { bedingungsEinsaetze } from "../stundenKette.js";
+import { wahrheitAn } from "../kettePremium/wahrheit.js";
