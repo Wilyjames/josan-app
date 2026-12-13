@@ -985,7 +985,7 @@ export function AlleAufgaben({ ko, toast, akteur, startRolle = "" }) {
   const tagListe = useMemo(() => (selIso
     ? todosAmTag(gefiltert, selIso)
     : []), [gefiltert, selIso]);
-  const tz = todoZusammenfassung(ko.todos);
+  const tz = todoZusammenfassung(ko.todos); const aufGelesen = ko.gelesen !== false;   // N2 13.12 : useKoordination dit `gelesen` (false = première lecture pas revenue ou lecture TOMBÉE) — alors « — », jamais « 0 offen »
   // 23.09.2026 (Gate Sweep ⑦) — LA CLEF DE CET ENVOI. Frappée au premier
   // clic, gardée tant que l'envoi n'a pas réussi : un double clic repart
   // avec la MÊME clef et la porte rend la pièce déjà née ; après un succès
@@ -1011,7 +1011,7 @@ export function AlleAufgaben({ ko, toast, akteur, startRolle = "" }) {
         <div className="sec-h"><span className="sec-n">{secIkone("📋")}</span>
           <span className="sec-t">{tt("ALLE AUFGABEN — ALLE ABTEILUNGEN")}</span>
           <span className={"kf-chip " + (tz.ueberfaellig > 0 ? "rot" : "orange")}>
-            {tz.offen} {tt("offen")} · {tz.ueberfaellig} {tt("überfällig")}</span>
+            {aufGelesen ? tz.offen : "—"} {tt("offen")} · {aufGelesen ? tz.ueberfaellig : "—"} {tt("überfällig")}</span>
           <div className="sec-act taa-kopf-akt no-print">
             <div className="td-seg">
               <button className={ansicht === "kalender" ? "on" : ""} onClick={() => setAnsicht("kalender")}>📅 {tt("Kalender")}</button>
@@ -1026,7 +1026,7 @@ export function AlleAufgaben({ ko, toast, akteur, startRolle = "" }) {
           {/* Les quatre tuiles de la maison : l'étiquette en petites capitales
               AU-DESSUS, le chiffre seul sur sa ligne, la sous-ligne grise en
               dessous. Chacune POSE son filtre — au clic et au clavier. */}
-          <div className="kpis taa-kpis">
+          {!aufGelesen && !ko.laedt && <div className="warnrow" role="alert" data-anker="koordination.aufgaben-nicht-gelesen">{tt("Aufgaben nicht gelesen — die Liste konnte nicht geladen werden. Die Zahlen sind nicht gemessen.")}</div>}{/* N2 13.12 */}<div className="kpis taa-kpis">
             {TAA_KPIS.map((k) => {
               const an = kpiAktiv(k);
               return (
@@ -1034,9 +1034,9 @@ export function AlleAufgaben({ ko, toast, akteur, startRolle = "" }) {
                   data-anker={k.id === "ueberfaellig" ? "teamleiter-eskalation-aufgabe-fallige" : undefined} aria-pressed={an} title={tt("Filter setzen")} {...klickbar(() => kpiSchalten(k))}>
                   <div className={"ka " + k.farbe} />
                   <div className="kl">{tt(k.label)}</div>
-                  <div className="kv">{tz[k.id]}</div>
+                  <div className="kv">{aufGelesen ? tz[k.id] : "—"}</div>
                   <div className="fns kpi-sub">
-                    {tz.gesamt ? prozent((tz[k.id] / tz.gesamt) * 100) : "—"} {tt("von")} {tz.gesamt}
+                    {aufGelesen ? <>{tz.gesamt ? prozent((tz[k.id] / tz.gesamt) * 100) : "—"} {tt("von")} {tz.gesamt}</> : tt(ko.laedt ? "Wird geladen …" : "nicht gelesen")}
                   </div>
                 </div>
               );
