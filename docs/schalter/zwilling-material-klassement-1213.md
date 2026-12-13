@@ -1,4 +1,7 @@
-# zwilling:material_klassement_1213
+# zwilling:material_klassement_1213 — RETIRÉE (13.12, t3) : la ligne 135 vit sous `zwilling:q3_konzept_1213`
+
+> 13.12.2026 (Z1, une seule clé) : `MATERIAL_KLASSEMENT_SCHALTER` vaut désormais `zwilling:q3_konzept_1213` ; cette clé-ci n'allume plus rien et sort de la pose 2. Fiche de référence : `docs/schalter/zwilling-q3-konzept-1213.md` (lignes 135 / O3). Le texte ci-dessous est l'histoire de la ligne.
+
 
 **Clé** : `read_from["zwilling:material_klassement_1213"] = "an"` (AUS par défaut). Lot N4, 13.12.2026, ligne 135 du
 tableau final (organe « propositions classées pour le régulateur », part Material).
