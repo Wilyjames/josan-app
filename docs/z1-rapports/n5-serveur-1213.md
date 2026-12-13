@@ -132,9 +132,9 @@ Bancs N5 (`src/__tests__/n5-serveur-1213/`), UTC puis Europe/Berlin : sicherung-
 6/6, eigen-eintrag-23514 5/5, waisen-vorfilter 5/5, kv-zeilen-lesen-ordnung 5/5, sicherheit-1213 5/5,
 werksreset 3/3 — **39/39 dans chaque fuseau**, rejoués verts après la fusion 2c2227b8ba.
 Après la reprise de 114400 (t4) et 500610 : N5, t18 (sauvegarde, worker), sicherung-teile, t38r16 (classes),
-vertretung et la garde `wache1-jede-tabelle-sagt-ihre-klasse` rejoués : 16 fichiers, 126 tests verts en UTC et en
-Europe/Berlin (la garde `wache1` a demandé de nommer les 3 tables de 500610 dans `SPAETER_KLASSIERT`, comme t4 l'a
-fait pour ses 14 ; c'est fait).
+vertretung et la garde `wache1-jede-tabelle-sagt-ihre-klasse` rejoués : 16 fichiers, 125/126 en UTC et en
+Europe/Berlin ; le seul rouge, `wache1` ①, demandait de nommer les 3 tables de 500610 dans `SPAETER_KLASSIERT`
+(comme t4 pour ses 14) : fait (5a9b73a2ce), `wache1` rejoué 9/9 en UTC et en Europe/Berlin.
 
 Bancs existants qui touchent ces fonctions (sauvegarde, restauration, KV, app_state, Werksreset, tick, catalogues
 de migrations) : 171 fichiers rejoués dans les deux fuseaux. Premier passage : 168 verts, 3 rouges dans les deux
