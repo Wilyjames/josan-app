@@ -1690,7 +1690,7 @@ export function KostenTab({ st, data, toast, drole = "statistiker", schreibRecht
                         390 px le champ ne déborde plus de sa ligne. */}
                     <input className="inp w-menge" type="number" inputMode="numeric" value={a.prozent} placeholder="%"
                       onChange={(e) => setForm({ ...form, aufteilung: form.aufteilung.map((x, j) => j === i ? { ...x, prozent: e.target.value } : x) })} />
-                    <button className="btn ghost sm" onClick={() => setForm({ ...form, aufteilung: form.aufteilung.filter((_, j) => j !== i) })}>✕</button>
+                    <button className="btn ghost sm" aria-label={tt("Entfernen")} onClick={() => setForm({ ...form, aufteilung: form.aufteilung.filter((_, j) => j !== i) })}>✕</button>
                   </div>
                 ))}
                 <button className="btn ghost sm" onClick={() => setForm({ ...form, aufteilung: [...(form.aufteilung || []), { baustelle: "", prozent: "" }] })}>+ {tt("Baustelle")}</button>
