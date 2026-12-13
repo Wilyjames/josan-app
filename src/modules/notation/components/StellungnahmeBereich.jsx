@@ -11,7 +11,7 @@
 //      Sichtbar nur für Disposition/Leitung — NIE für den Mitarbeiter (§3.4).
 // ============================================================
 import { useCallback, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { useSinnMelden, notationKonstate } from "../../zwillingZustand/assistenten.js";   // Z1 fix 4 (zeilenneutral)
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { useSinnMelden, notationKonstate } from "../../zwillingZustand/assistenten.js"; import { notationBauen } from "../../zwillingRegler/q3/planStunden.js";   // Z1 fix 4 (zeilenneutral)
 import { tt } from "../../../i18n.js"; import Hinweis from "../../../components/Hinweis.jsx"; /* MOBIL-B (30.11.2026) · P2-5 : le `title` au tap et au focus */ import { schalterAn } from "../../../data/backendFlag.js";   // P85 (T41)
 import { frage } from "../../../lib/frage.js";
 import { dateLabel } from "../../../lib/dates.js";
@@ -655,7 +655,7 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
   // 05.09.2026 — décision n°20 : ce que la machine a constaté et que personne
   // n'a encore tranché. La règle de tri vit dans `logic.js` (les plus récentes
   // d'abord) — l'écran ne s'en refait pas une seconde.
-  const offeneVs = useMemo(() => offeneVorschlaege(no.notenVorschlaege), [no.notenVorschlaege]); useSinnMelden("notation", notationKonstate, no.laedt === false ? { vorschlaege: offeneVs, stellungnahmen: offen } : null);   // Z1 fix 4 (zwilling:alle_sinne_1213, AUS : rien ne part ; seuls des nombres partent)
+  const offeneVs = useMemo(() => offeneVorschlaege(no.notenVorschlaege), [no.notenVorschlaege]); useSinnMelden("notation", notationBauen(notationKonstate), no.laedt === false ? { vorschlaege: offeneVs, stellungnahmen: offen } : null);   // Z1 fix 4 (zwilling:alle_sinne_1213, AUS : rien ne part ; seuls des nombres partent)
   // Le barème réglé par l'entreprise — toujours complété par le standard.
   const regeln = useMemo(() => notationRegelnMitStandard(no.regeln), [no.regeln]);
   const aktionen = useMemo(() => objektivAktionen(regeln), [regeln]);

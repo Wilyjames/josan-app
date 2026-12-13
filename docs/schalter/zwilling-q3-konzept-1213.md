@@ -62,6 +62,14 @@ chapitres 7 et 8 (organes, raccordements, grands groupes), trouvé par le contre
   `q3/vorausO2Laden.js`, `q3/VorausO2.jsx` ; `etape6/components/Vorausblick.jsx` (import, une ligne dans le calcul, la
   fabrique enveloppée, la carte après la carte d'hier — premium compris).
 
+- **R2 (ch. 7) — tous les sens écrivent avec titulaire, Frist ET heures** : Statistik posait `stunden: 0` sans mesure.
+  AN : chaque décision de l'Entscheidungscenter porte les heures PLANIFIÉES sur son chantier du jour à sa Frist (7 jours
+  si passée) — Schichten qui comptent, net du plan, lues dans le Wochenplan des semaines de la fenêtre (mêmes lectures
+  que la chaîne de l'heure, une fois par 5 min) ; plan non lu → `stundenStand: "nicht_gemessen"`, aucune heure. Notation :
+  le `stunden: 0` est retiré (« nicht gemessen ») — une note ne se rattache à aucune heure du plan. Material : aucune
+  heure n'était posée, aucune Schicht ne s'y rattache → inchangé. Aucun nom. Fichier : `q3/planStunden.js` ; une ligne
+  existante de `statistik/components/WirtschaftCockpit.jsx` et de `notation/components/StellungnahmeBereich.jsx` (+ import).
+
 **Bancs** : `src/modules/zwillingRegler/__tests__/q3-konzept-1213.test.jsx`. Scènes : `zwillingRegler/__tests__/browser/raccord36.html?v=assistent&q3=1`, `raccord36.html?v=vorschlag&q3=1` (`&soll=start` : lecture tombée), `zwillingRegler/__tests__/browser/q3.html?v=mitgezogen|imvorschlag` (`&dark=1`, `&an=0`).
 Scène O2 : `zwillingRegler/etape6/__tests__/browser/vorausblick.html?s=o2`.
 Captures : `docs/z1-rapports/captures-q3k-1213/`.
