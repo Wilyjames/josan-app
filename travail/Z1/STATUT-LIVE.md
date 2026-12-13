@@ -43,3 +43,6 @@ SYNC 20:05Z Z1 : prod 8935d1fc92, 31 clés pose 1 an ; pose 2 en fusion (portes 
 
 PROD = 2e7314f193 (20:25Z, bundle index-CrxCwb_j.js) — hotfix PORTE-3 0680c280b0 : « Quelle fehlt » sans clé brute, « Std. », tuile sans coupure. cmp prod IDENTIQUE f967c8e8, staging IDENTIQUE 988ef557, carte INCHANGÉE 1527, err24 0.
 SYNC 20:33Z Z1 : prod 2e7314f193 ; R214 simulation en cours ; 187 relevé local en cours ; pose 2 en fusion.
+PROD = 76df04f499 (23:04Z, bundle index-BfNDwKFp.js) — écrans Josan-Assistent premium (AP-A/B/C) + R214 (retrait VerteilungKarte) + Ziele je Profil (sélecteurs .zrr-ziele). cmp prod IDENTIQUE f967c8e8, staging IDENTIQUE 988ef557, photo-paie d5364759 inchangée, err24 0.
+ALLUMAGE 23:19Z josan:assistent_premium_1213 = an : cmp IDENTIQUE, carte 1528 EGALE cible, cloches 0.
+SYNC 23:20Z Z1 : prod 76df04f499 ; NM (Nachtrag-Modell premium) en cours ; pose 2 attend verdict t1/portes ; A5 et INV archivées.
