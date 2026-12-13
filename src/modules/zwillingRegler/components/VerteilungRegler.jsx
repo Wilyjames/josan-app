@@ -122,6 +122,10 @@ const CSS = `
 .zvr-filter .zvr-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1 * var(--tbd-s4));padding-inline:var(--tbd-s4);scroll-padding-inline:var(--tbd-s4)}
 .zvr-filter .zvr-chips::-webkit-scrollbar{display:none}.zvr-filter .zvr-chips>li{flex:none}.zvr-zahlen{gap:var(--tbd-s1) var(--tbd-s4)}}
 .zvr-ueber .zvr-panel:focus,.zvr-ueber .zvr-panel:focus-visible{outline:none !important;box-shadow:var(--tbd-schatten-hoch)}
+`;
+
+// HF2 (Träger, clé fix:nur_hauptprofil_1213) : largeur 2560 de l'écran, émise SEULEMENT clé AN (rendu AUS identique).
+const CSS_HF2 = `
 .zvr-ueber[data-hf2] .zvr-panel{width:min(2400px,100%);container-type:inline-size;container-name:zvrp}
 @media(min-width:900px){.zvr-ueber[data-hf2] .zvr-panel{width:min(2400px,calc(100% - 48px))}}
 .zvr-ueber[data-hf2] .zvr-vertretung{grid-template-columns:minmax(0,1fr)}
@@ -188,6 +192,7 @@ export function VerteilungPanel({ lesen = katalogLesen, setzen = zeileSetzen, vS
   return (
     <div className="tb-modul zvr-ueber" data-design="ja" data-anker="zwilling.verteilung" {...(traegerAn ? { "data-hf2": "ja" } : {})} onMouseDown={(e) => { if (e.target === e.currentTarget) schliessen(); }}>
       <style>{CSS}</style>
+      {traegerAn ? <style>{CSS_HF2}</style> : null}
       <div className="zvr-panel" role="dialog" aria-modal="true" aria-labelledby="zvr-titel" tabIndex={-1} ref={zu}>
         <header className="zvr-kopf">
           <div className="zvr-kopf-zeile">
