@@ -62,7 +62,7 @@ const CSS = `
 .zpv-liste>li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px var(--tbd-s3);padding:var(--tbd-s3) var(--tbd-s4);border-top:1px solid var(--tbd-line-weich);font-size:var(--tbd-t-sm);color:var(--tbd-ink);min-width:0}
 .zpv-liste>li:first-child{border-top:0}
 .zpv-liste>li>span:first-child{overflow-wrap:anywhere;line-height:1.4}
-.zpv-liste small{grid-column:1/-1;font-size:11px;line-height:1.35;color:var(--tbd-muted);overflow-wrap:anywhere}
+.zpv-liste small{grid-column:1/-1;font-size:var(--fs-xs);line-height:1.35;color:var(--tbd-muted);overflow-wrap:anywhere}
 .zpv-stand{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:2px 9px;border-radius:999px;font-size:var(--tbd-t-xs);font-weight:650;border:1px solid transparent}
 .zpv-stand::before{content:"";width:7px;height:7px;border-radius:999px;background:currentColor}
 .zpv-stand[data-ton=ok]{background:var(--tbd-ok-fl);color:var(--tbd-ok)}.zpv-stand[data-ton=gefahr]{background:var(--tbd-gefahr-fl);color:var(--tbd-gefahr)}

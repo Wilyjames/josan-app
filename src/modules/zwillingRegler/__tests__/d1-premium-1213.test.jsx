@@ -514,6 +514,28 @@ describe("Leitstand et Mein Regelkreis complet (leitstand/Leitstand.jsx, leitsta
     expect(an.match(/data-art="prim"/g)).toHaveLength(1);
     expect(an).toContain("Jetzt lösen");
   });
+  it("arbitrage Z1 : les deux clés allumées (premium_ueberall + leitstand_premium de HF3) → un seul Leitstand, celui de HF3", async () => {
+    const LP = "zwilling:leitstand_premium_1213";
+    const karte = { [LS]: "an", [LP]: "an", ...P };
+    await lade(karte);
+    const { default: Leitstand, LeitstandAnsicht } = await import("../leitstand/Leitstand.jsx");
+    const monte = r(h(Leitstand, { heute: "2026-12-10", lesen: async () => null }));
+    expect(monte).toContain('data-anker="zwilling.leitstand.premium"');
+    expect(monte).not.toContain('data-d1="leitstand"');
+    expect(monte.match(/data-anker="zwilling\.leitstand"/g) || []).toHaveLength(1);
+    // la vue pure elle-même ne prend plus la version D1 quand la clé de HF3 est allumée
+    const pur = r(h(LeitstandAnsicht, { daten: DATEN, faelle: FAELLE, heute: "2026-12-10", jetzt: new Date(JETZT), darf: true, porten: {} }));
+    expect(pur).not.toContain('data-d1="leitstand"');
+    // premium_ueberall seul : la version D1 ; leitstand_premium seul : celle de HF3
+    await lade({ [LS]: "an", ...P });
+    const A = await import("../leitstand/Leitstand.jsx");
+    expect(r(h(A.LeitstandAnsicht, { daten: DATEN, faelle: FAELLE, heute: "2026-12-10", jetzt: new Date(JETZT), darf: true, porten: {} }))).toContain('data-d1="leitstand"');
+    await lade({ [LS]: "an", [LP]: "an" });
+    const B = await import("../leitstand/Leitstand.jsx");
+    const nurHf3 = r(h(B.default, { heute: "2026-12-10", lesen: async () => null }));
+    expect(nurHf3).toContain('data-anker="zwilling.leitstand.premium"');
+    expect(nurHf3).not.toContain('data-d1="leitstand"');
+  });
   it("AN : un maillon non mesuré dit « nicht gemessen » (jamais 0) et son Soll reste désactivé avec sa raison", async () => {
     const an = await leit({ [LS]: "an", ...P }, { offenStart: 7, faelle: [] });
     expect(an).toContain('data-anker="zwilling.leitstand.detail"');

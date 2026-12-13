@@ -24,7 +24,7 @@ const gueltig = (s) => { const n = Number(String(s || "").replace(",", ".")); re
 
 function Huelle({ marke, children }) {
   return (
-    <Zp anker="zwilling.leitstand">
+    <Zp anker="zwilling.leitstand" data-d1="leitstand">
       <ZpKarte held label={tt("Leitstand")}>
         <ZpKopf marke={marke} titel={tt("Leitstand")} />
         {children}
@@ -79,7 +79,7 @@ export default function LeitstandPremium({ s }) {
   });
 
   return (
-    <Zp anker="zwilling.leitstand" data-zeitraum={zeitraum}>
+    <Zp anker="zwilling.leitstand" data-zeitraum={zeitraum} data-d1="leitstand">
       <ZpKarte held label={tt("Leitstand")}>
         <ZpKopf marke={`${tt("Gesamter Regelkreis")} · ${tt(frischeText(f))}`} titel={tt("Leitstand")}
           satz={`${tt(ZR.satz)} ${tt("Jede beauftragte Stunde bis in die Bilanz — gemessen, nie eingetippt.")}`}

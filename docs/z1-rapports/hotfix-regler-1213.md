@@ -116,3 +116,17 @@ Périmètre : `src/modules/zwillingRegler` (tout, dont mes 16 cas), `src/__tests
 - Szenarien « effet en heures » : le simulateur serveur (`zwilling_szenario_vorschau`) ne compte que des lignes et des
   étapes ; une conversion en heures demanderait une mesure serveur neuve (hors hotfix).
 - Pose : clé AUS ; à allumer après la PORTE, avec `fix:stundenkette_wahrheit_1213` de HF1.
+
+## Suite — le Leitstand en ULTRA PREMIUM (clé `zwilling:leitstand_premium_1213`, AUS par défaut)
+- Demande : « Fais aussi le Leitstand en ultra premium avec le kit Zp ». Fiche : `docs/schalter/zwilling-leitstand-premium-1213.md`.
+- Même lecture, mêmes calculs, mêmes ports que la vue d'hier ; une ligne `Wahl` dans `leitstand/Leitstand.jsx`. Kit Zp de D1
+  (cadre `<Zp>`, ZpStatus, ZpAktion) + pièces `zpl-` + feuille propre `zls-` ; les jetons `--tbd-*` via `section.tb-modul[data-design]`.
+- Écran : héros (maillon qui perd le plus, part jusqu'au bout, fraîcheur, Zeitraum en puces), 4 tuiles, chaîne en flux
+  (pertes entre maillons, Soll sur chaque barre, maillon ouvert avec pertes et gestes Soll), exceptions par heures avec l'âge
+  (Q6), poids des profils, conditions. 2560 et 1920 : trois colonnes, l'essentiel sous 1080 px ; 1440 : deux ; 390 : une.
+- Défauts vus en captures et corrigés : rendu sans jetons (cadre `tb-modul` manquant), colonne de droite rétrécie,
+  1920 en deux colonnes (exceptions sous 1080 → seuil trois colonnes à 1500 px), Zeitraum coupé sur deux lignes à 390.
+- Captures avant/après 2560/1920/1440/390 × clair/sombre + maillon ouvert : `captures-leitstand-premium-1213/` (aucun débordement).
+- Banc `leitstand-premium-1213` 5/5 (modèle = chiffres d'hier ; AN monté ; maillon ouvert ; AUS au caractère près ; Leitstand
+  éteint = rien). `design.klassen-existieren` lit la nouvelle feuille. zwillingRegler + design : 438/438 UTC et Berlin ;
+  smart + design : 487/487 UTC et Berlin.

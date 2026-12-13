@@ -250,6 +250,9 @@ export const REGLER_CSS = `
 .zrv-hebel-kopf{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px var(--tbd-s3)}
 .zrv-hebel-kopf b{font-size:var(--tbd-t-sm);font-weight:750;color:var(--tbd-ink)}
 .zrv-hebel-kopf small{font-size:var(--tbd-t-xs);color:var(--tbd-muted)}
+.zrv-quer{display:flex;flex-direction:column;gap:2px;margin:0;padding:var(--tbd-s3);border-radius:var(--tbd-r);border:1px dashed var(--tbd-line);font-size:var(--tbd-t-sm);color:var(--tbd-body)}
+.zrv-quer b{font-size:var(--tbd-t-xs);font-weight:750;color:var(--tbd-gold-tief)}
+.zrv-quer small{font-size:var(--tbd-t-xs);color:var(--tbd-muted)}
 .zrv-hebel{display:flex;flex-direction:column;gap:var(--tbd-s2);margin:0;padding:0;list-style:none}
 .zrv-hebel>li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:var(--tbd-s2) var(--tbd-s4);padding:var(--tbd-s3);border-radius:var(--tbd-r);background:var(--tbd-bg);min-width:0}
 .zrv-hebel-text,.zrv-hebel-wert{display:flex;flex-direction:column;gap:2px;min-width:0}
@@ -307,13 +310,17 @@ export const REGLER_CSS = `
 
 /* — le moniteur large pour les trois onglets du Regler complet — */
 @media(min-width:1800px){
-  .zpl[data-anker="zwilling.regler.premium.glieder"]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);grid-template-rows:auto auto 1fr;align-items:start;column-gap:var(--tbd-s5)}
+  .zpl[data-anker="zwilling.regler.premium.glieder"]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);grid-template-rows:auto auto auto 1fr;align-items:start;column-gap:var(--tbd-s5)}
   .zpl[data-anker="zwilling.regler.premium.glieder"]>:is(style,.zpl-skelett){grid-column:1/-1}
-  .zpl[data-anker="zwilling.regler.premium.glieder"]>:is(.zpl-held,.zpl-leer,.zrv-erst,.zrv-ueberblick){grid-column:1}
-  .zpl[data-anker="zwilling.regler.premium.glieder"]>.zrv-liste{grid-column:2;grid-row:1/span 3}
+  .zpl[data-anker="zwilling.regler.premium.glieder"]>:is(.zpl-held,.zpl-leer,.zrv-erst,.zrv-ueberblick,.zrv-gesamt){grid-column:1}
+  .zpl[data-anker="zwilling.regler.premium.glieder"]>.zrv-liste{grid-column:2;grid-row:1/span 4}
   .zpl[data-anker="zwilling.regler.premium.glieder"] .zrv-kopf{padding-block:10px}
   .zpl[data-anker="zwilling.regler.premium.glieder"] .zrv-mehr{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:start;column-gap:var(--tbd-s5);padding:var(--tbd-s3) var(--tbd-s4)}
-  .zpl[data-anker="zwilling.regler.premium.glieder"] .zrv-mehr>.zrv-drei{grid-row:1/span 3}
+  .zpl[data-anker="zwilling.regler.premium.glieder"] .zrv-mehr>.zrv-drei{grid-column:1;grid-row:1/span 2}
+  .zpl[data-anker="zwilling.regler.premium.glieder"] .zrv-mehr>.zrv-quer{grid-column:1;grid-row:3}
+  .zpl[data-anker="zwilling.regler.premium.glieder"] .zrv-mehr>.zpl-reihe{grid-column:1;grid-row:4}
+  .zpl[data-anker="zwilling.regler.premium.glieder"] .zrv-mehr>.zrv-hebel-kopf{grid-column:2;grid-row:1}
+  .zpl[data-anker="zwilling.regler.premium.glieder"] .zrv-mehr>:is(.zrv-hebel,p.zpl-leise){grid-column:2;grid-row:2/span 3}
   .zpl[data-anker="zwilling.regler.premium.glieder"] .zrv-drei .zpl-zahl{padding:10px var(--tbd-s3)}
   .zpl[data-anker="zwilling.regler.premium.fristen"] .zrv-fristen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
   .zpl[data-anker="zwilling.regler.premium.fristen"] .zrv-frist{grid-template-columns:minmax(0,1fr) auto;row-gap:2px;padding:10px var(--tbd-s4)}
