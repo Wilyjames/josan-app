@@ -5836,7 +5836,7 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
             nicht verfügbar), périodes von–bis, « heute abwesend » en tête. */}
         {/* n°213 : la porte du « nachreichen » a besoin de l'ECRIVAIN unique de
             state:antraege — `setAntraege` (n°119 : il rend son verdict). */}
-        {view==="abwesenheiten"&&<ZwVh.PersonalZwilling view="urlaubverw" vw={vwSchale} mitarbeiter={data.stammdaten?.mitarbeiter} weeks={data.weeks} antraege={props.antraege}/>}{view==="abwesenheiten" &&<>
+        {view==="abwesenheiten"&&<ZwVh.PersonalZwilling view="urlaubverw" vw={vwSchale} mitarbeiter={data.stammdaten?.mitarbeiter} weeks={data.weeks} antraege={props.antraege}/>}{view==="abwesenheiten"&&<>
           {/* ============================================================
               29.09.2026 · Z4, CLAUSE 226 — LA MÊME DONNÉE, ICI AUSSI.
               L'Übersicht des absences reste le volet par DÉFAUT et n'est ni
@@ -6098,7 +6098,7 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
             et la règle de la file cesse d'écrire « nicht gemessen ». Même
             précaution que pour la Verwaltung : un catalogue vide se lit « non
             lu » tant que la mission B3 n'a pas donné sa marque à cette clé. */}
-        {view==="gfcockpit"&&<ZwVh.CockpitKette akteur={drole} weeks={data.weeks} lnState={props.lnState} welt={menueWelt} oeffne={go} istErreichbar={(v)=>allow.includes(v)} antraege={props.antraege}/>}{["gfcockpit","berichte","entscheidungen"].includes(view) &&
+        {view==="gfcockpit"&&<ZwVh.CockpitKette akteur={drole} weeks={data.weeks} lnState={props.lnState} welt={menueWelt} oeffne={go} istErreichbar={(v)=>allow.includes(v)} antraege={props.antraege}/>}{["gfcockpit","berichte","entscheidungen"].includes(view)&&
           <GfCockpit view={view} gfReiter toast={props.toast} akteur={drole} person={akteurPerson(verlaufAkteur())||""}
             benutzerVorname={dispoVorname(props.account?.email,props.dispoProfiles)}
             mitarbeiter={data.stammdaten.mitarbeiter} data={data} fin={props.fin} fuelwk={props.fuelwk} rechnreg={props.rechnreg} ist={props.ist} befund={props.befund}
