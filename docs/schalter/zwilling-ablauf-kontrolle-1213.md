@@ -27,3 +27,11 @@ enveloppes LV ; reiheMessen → l'inhabituel seulement avec assez d'historique, 
 `etape6-1213.test.jsx` (carte, Warum, prévision, détection) ; scène `__tests__/browser/kontrolle.html`.
 
 **Retour** : clé ≠ "an". Inverse (ferme la porte, n'efface rien) : `supabase/rollback/20261213080000_zwilling_ablauf_kontrolle_inverse.sql`.
+
+## Complément (13.12, Z1) — la carte « Vorausblick »
+
+Sous la même clé, la Lage montre une carte « Vorausblick » : la couverture des 4 prochaines KW (bedarfsprognose) et les
+Nachweise qui expirent avant un Einsatz planifié (ablaufVorschau). Calcul côté client, une fois après le premier dessin
+puis toutes les 5 minutes ; une source non lue est dite « nicht gemessen », jamais un zéro. Les sources viennent de
+`Dispo` (App.jsx l.225 et l.5697, couche Z1LUECKEN). Non branchés : LV (`lvBisEnde`) et anomalies (`ungewoehnlich`) —
+les projets et le verlauf ne sont pas disponibles dans `Dispo`. Clé AUS : prop `null`, la carte rend `null`.

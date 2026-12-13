@@ -2,6 +2,7 @@
 //  Z1 · ÉTAPE 7 (13.12.2026) — SCÈNE « Regler & Simulation » (captures). DONNÉES INVENTÉES, aucun réseau.
 //  ?s=karte (Mein Zwilling + la carte) | ziele | ziel | ziel-sim | szenarien | autonomie | uebersicht | verlauf
 //  ?dark=1 · ?drole=lohn (sans droits de réglage) · ?an=0 (clé éteinte : l'écran d'hier)
+//  ?kette=1 : les objectifs de la chaîne de l'heure (clé de l'étape 3) · ?s=seite : la page du menu « Regler »
 // ============================================================
 import { createRoot } from "react-dom/client";
 import { css } from "../../../../../styles.js";
@@ -9,7 +10,7 @@ import { setDemo } from "../../../../../lib/storage.js";
 import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
 import { _readFromFuerBank } from "../../../../../data/backendFlag.js";
 import MeinZwilling from "../../../../tagesbericht/components/MeinZwilling.jsx";
-import { ReglerPanel } from "../../ReglerSeite.jsx";
+import { ReglerPanel, ReglerAnsicht } from "../../ReglerSeite.jsx";
 import KATALOG from "../../../../../../docs/ZWILLING-1213/KATALOG-1213.json";
 
 const q = new URLSearchParams(location.search);
@@ -19,7 +20,7 @@ setDemo(true);
 if (q.get("dark") === "1") document.documentElement.dataset.theme = "dark";
 const karte = { "tagesbericht:modul": "an", "zwilling:mein_zwilling_1205": "an", "tagesbericht:ablauf": "an", "tagesbericht:netz": "an",
   "zwilling:schritt_ende_1204": "an", "ui:mein_zwilling_premium_1205": "an", "zwilling:mein_profil_schritte_1208": "an", "zwilling:mein_fokus_1208": "an",
-  "tagesbericht:design": "an", "zwilling:katalog_verteilung_1213": "an", ...(AN ? { "zwilling:regler_1213": "an" } : {}) };
+  "tagesbericht:design": "an", "zwilling:katalog_verteilung_1213": "an", ...(AN ? { "zwilling:regler_1213": "an" } : {}), ...(q.get("kette") === "1" ? { "zwilling:stundenkette_1213": "an" } : {}) };
 schalterLeserSetzen(() => karte);
 _readFromFuerBank(karte);
 const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
@@ -67,19 +68,33 @@ const porten = {
   speichern: async () => ({ id: "neu" }), annehmen: async () => ({ angenommen: true }), verwerfen: async () => ({}),
   fristSetzen: async () => ({}), sollSetzen: async () => ({}), autonomieSetzen: async () => ({}),
 };
+const KETTE_DATEN = (() => {
+  const tag = (i, b) => ({ uhrzeit: i < 5 ? "06:00-14:30" : "", kunde: "", anr: "", ln: "", lo: "", re: "", status: "", kritisch: "", tp: "", ap: "", pnr: "", shareId: "", sap: "", sid: `sid-${b}-${i}` });
+  const pers = (n, b) => Array.from({ length: n }, (_, k) => ({ perDay: Object.fromEntries(Array.from({ length: 5 }, (_, i) => [i, { gemeldet: `Person ${b}${k} (erfunden)`, funktion: "150", ...(k === 0 && i > 2 ? {} : { bestaetigt: true }) }])) }));
+  const block = (t, n, b) => ({ titles: Array.from({ length: 7 }, (_, i) => (i < 5 ? t : "")), days: Array.from({ length: 7 }, (_, i) => tag(i, b)), pers: pers(n, b) });
+  const woche = { tag: "07.12-13.12.26", monday: "2026-12-07", blocks: [block("Baustelle Nord (erfunden)", 4, "n"), block("Baustelle Süd (erfunden)", 3, "s")] };
+  return { weeks: [woche], lnState: {}, stand: "2026-12-13T07:40:00Z",
+    soll: { soll: [{ ziel: "glied:5", wert: 0.9, einheit: "anteil", art: "ersetzt", stand: "2026-12-12T10:00:00Z" }], darf_regeln: LEITUNG } };
+})();
+const kette = { lesen: async () => KETTE_DATEN, heute: "2026-12-11", setzen: async () => ({}) };
 const s = q.get("s") || "karte";
 const H = "2026-12-13";
-createRoot(document.getElementById("root")).render(
+if (s === "seite") createRoot(document.getElementById("root")).render(
+  <div className="shell"><aside className="side no-print" aria-label="Menü (Attrappe)" /><main className="main"><div className="content">
+    <ReglerAnsicht porten={porten} start={LESEN} kette={kette} />
+  </div></main></div>,
+);
+else createRoot(document.getElementById("root")).render(
   <div className="shell"><aside className="side no-print" aria-label="Menü (Attrappe)" /><main className="main"><div className="content">
     <MeinZwilling lesen={async () => ({ heute: H, funktionen: [{ funktion_id: "f", name: "Lager & Fuhrpark", als: "haupt" }], schritte: [], schritte_gelesen: true, auftraege: [], signale: [], vertretung: {} })}
       gesten={{ weitergeben: async () => ({}) }} uebernehmen={async () => ({})} ich={{ kontoId: "k", name: "", drole: q.get("drole") || "chefin" }} heute={H}
       netzLesen={async () => ({ schritte: [] })} katalogLesen={async () => ({ gelesen: true, schritte: [] })} verteilungLesen={async () => ({ fehler: true })} reglerPorten={porten} />
   </div></main></div>,
 );
-if (s !== "karte") {
+if (s !== "karte" && s !== "seite") {
   const d = document.createElement("div"); document.body.appendChild(d);
   const tab = s.startsWith("ziel") ? "ziele" : s;
-  createRoot(d).render(<ReglerPanel porten={porten} start={LESEN} tabStart={tab} zielStart={s.startsWith("ziel") && s !== "ziele" ? ZIEL : null} autonomieStart={AUTO} />);
+  createRoot(d).render(<ReglerPanel porten={porten} start={LESEN} kette={kette} tabStart={tab} zielStart={s.startsWith("ziel") && s !== "ziele" ? ZIEL : null} autonomieStart={AUTO} />);
   if (s === "ziel-sim") setTimeout(() => {
     const c = document.querySelectorAll('[data-parameter="abwesenheit_ersatz#2"] .zrg-chip')[1]; if (c) c.click();
     setTimeout(() => { const b = document.querySelector('[data-geste="simulieren"]'); if (b) b.click(); }, 60);

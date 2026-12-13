@@ -56,6 +56,7 @@ import { herkunftVon } from "../../../lib/smart/herkunft.js";   // 03.11. : die 
 import { verteilungAn } from "../../zwillingRegler/stand.js";   // Z1 (13.12)
 import StundenKette from "../../zwillingRegler/components/StundenKette.jsx"; import { stundenKetteAn } from "../../zwillingRegler/stundenKette.js"; import { berlinTag } from "../../../lib/dates.js";   // Z1 étape 3 (13.12)
 import ProfilRegelkreis from "../../zwillingRegler/etape4/ProfilRegelkreis.jsx"; import { regelkreisAn } from "../../zwillingRegler/etape4/profilRegelkreis.js";   // Z1 étape 4 (13.12)
+import Vorausblick from "../../zwillingRegler/etape6/components/Vorausblick.jsx";   // Z1 étape 6 (13.12) : même clé
 import AblaufKontrolle from "../../zwillingRegler/etape6/components/AblaufKontrolle.jsx";   // Z1 étape 6 (13.12) : clé zwilling:ablauf_kontrolle_1213 (AUS : rien rendu)
 import LageKetten from "./LageKetten.jsx"; import ErneuerungVorschlaege from "../../ketten/components/ErneuerungVorschlaege.jsx"; import { zwillingWocheAn } from "../../einsatzsteuerung/zwillingWocheSchalter.js";   // SMART CH7 / CH8 / CH9 (12.11.) : la vue « Ketten » (smart.kette_kompass), une échéance propose sa chaîne (smart.vorschau_kette), « Was wäre, wenn … » depuis la Herkunft (smart.zwilling_woche) — chacun AUS par défaut
 // SMART CH11 · 12.11.2026 (PLAN-SMART-1112) : le matin (« Heute zuerst ») et le soir dans la Lage, interrupteur smart.morgen_abend (AUS = rien de neuf).
@@ -378,6 +379,7 @@ export default function Lage({
   onAuftragAnnehmen = null, onAuftragVerwerfen = null, onDossier = null, bilanz = null,
   dossiers = null, onDossiers = null, heute = null, erledigen = null,
   radarLaden = radarLageLesen, relaisLaden = relaisLageLesen, warnungen = null,
+  vorausblick = null,   // Z1 étape 6 (13.12) : les sources de l'hôte pour le Vorausblick (clé zwilling:ablauf_kontrolle_1213 ; absent : rien)
 }) {
   const radar = useRadarLage(drole, { laden: radarLaden });
   const relais = useRelaisLage({ laden: relaisLaden });
@@ -495,6 +497,7 @@ export default function Lage({
       </section>
 
       <AblaufKontrolle />{/* Z1 étape 6 : zwilling:ablauf_kontrolle_1213 — AUS : null */}
+      <Vorausblick quellen={vorausblick} />{/* Z1 étape 6 : Vorausblick, même clé — AUS ou sans sources : null */}
 
       {l.ketten ? <LageKetten ketten={l.ketten} onGehZu={onGehZu}
         ziel={((l.dimensionen || []).find((d) => d.id === "kette") || {}).ziel || null} /> : null}

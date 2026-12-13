@@ -477,12 +477,14 @@ describe("n°301 · KETTE — la feuille et les écrans, aux deux bouts", () => 
       expect(vr, "VerteilungRegler.jsx : et il dit pourquoi").toContain("LE PORTAIL (n°301)");
     }
     //  13.12.2026 · Z1 ÉTAPE 7 (clé zwilling:regler_1213 ; AUS : jamais monté) — `modules/zwillingRegler/etape7/ReglerSeite.jsx` :
-    //  le panneau plein écran du Regler, même raison que VerteilungRegler : au corps, après un clic, une seule fois, et il le dit.
+    //  le panneau « Regler & Simulation » s'ouvre depuis la même carte de « Mein digitaler Zwilling » (cadre à
+    //  `container-type`) : même raison, même geste — au corps, après un clic, une seule fois. La page du menu « Regler »
+    //  (ReglerAnsicht) n'a PAS de portail : posée dans la vue, sans voile.
     {
-      const rs = readFileSync(join(RACINE, "modules", "zwillingRegler", "etape7", "ReglerSeite.jsx"), "utf8");
-      expect((rs.match(/createPortal\(/g) || []).length, "ReglerSeite.jsx : un seul appel").toBe(1);
-      expect(rs, "ReglerSeite.jsx : le portail vise le corps, après un clic").toMatch(/\{offen && typeof document !== "undefined" \? createPortal\(<ReglerPanel [^\n]*?\/>, document\.body\) : null\}/);
-      expect(rs, "ReglerSeite.jsx : et il dit pourquoi").toContain("LE PORTAIL (n°301)");
+      const rg = readFileSync(join(RACINE, "modules", "zwillingRegler", "etape7", "ReglerSeite.jsx"), "utf8");
+      expect((rg.match(/createPortal\(/g) || []).length, "ReglerSeite.jsx : un seul appel").toBe(1);
+      expect(rg, "ReglerSeite.jsx : le portail vise le corps, après un clic").toMatch(/\{offen && typeof document !== "undefined" \? createPortal\(<ReglerPanel [^\n]*?\/>, document\.body\) : null\}/);
+      expect(rg, "ReglerSeite.jsx : et il dit pourquoi").toContain("LE PORTAIL (n°301)");
     }
     expect(portails.sort(), "un portail de plus se justifie par écrit, ici")
       .toEqual(["components/DateiVorschau.jsx", "components/DokumentLeser.jsx", "components/Hinweis.jsx", "components/KundenModus.jsx", "legacy/App.jsx",

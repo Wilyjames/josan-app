@@ -27,3 +27,13 @@ règle) → panneau Ziele · Szenarien · Selbstständigkeit · Übersicht (la m
 
 **Retour** : `read_from` sans la clé ; inverse serveur (ferme les portes, n'efface rien) :
 `supabase/rollback/20261213090000_zwilling_regler_inverse.sql`.
+
+## Complément (13.12, Z1) — la chaîne de l'heure et l'entrée de menu
+
+- Onglet « Ziele » : en plus des objectifs « Schritte des Ablaufs fristgerecht », les six objectifs de la chaîne de
+  l'heure (maillons 2–7 : part des heures beauftragées qui atteint le maillon). Ist mesuré (la mesure de l'étape 3),
+  Soll des six sources avec son origine ; la Leitung confirme, remplace ou revient au déduit par la porte de l'étape 3
+  (`zwilling_soll_setzen`). Il faut AUSSI `zwilling:stundenkette_1213` ; éteinte : rien de neuf.
+- Entrée de menu « Regler » (vue `zwilling_regler`) pour Geschäftsführung et Administrator seulement
+  (`tagesberichtMenue` / `tagesberichtNav`, groupe du module) ; la page est le même panneau, posé dans la vue
+  (`ReglerAnsicht`). App.jsx l.225 et l.6130 (couche Z1LUECKEN). Clé AUS : le même menu, rien rendu.
