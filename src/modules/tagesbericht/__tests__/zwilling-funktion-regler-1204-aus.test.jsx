@@ -27,7 +27,7 @@ const BASIS = JSON.parse(fs.readFileSync(DATEI, "utf8"));
 // cockpit_t9 (T9 AN, T7 AUS) la reprend à l'octet. Même principe pour cockpit_alles (toutes les clés AN du jumeau sauf T7) : rendu premium
 // des portes visuelles 5 et 6 (T9, T10, G1-bis …) ; vérifié contre la base : même texte (hors glyphes remplacés par des icônes) et
 // mêmes boutons/champs avec les mêmes attributs data-/aria-/disabled/title. Les formes sans clé AN restent la base à l'octet (fixture inchangée).
-const ERWARTET = { ...BASIS.md5, cockpit_t9: "4f102d6c78b7561fe2dff0e0ad56cbe5", cockpit_alles: "08a660b28851f5e1e55438bffb7a3001" };
+const ERWARTET = { ...BASIS.md5, cockpit_t9: "2c7e3400eca0eaa2fdcf4cb50b7e7154", cockpit_alles: "ac2ef9efa94c946f6952ffc3bcd1315f" };
 const AUS = [undefined, "aus", "AN", "true", ""];
 const mit = (w) => (w === undefined ? {} : { [REGLER_SCHLUESSEL]: w });
 const SSR = NAMEN.filter((n) => n !== "rein");

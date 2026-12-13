@@ -163,7 +163,7 @@ export function PremiumDrill({ g, daten, faelle = [], heute = "", von = "", wahr
                 <ul className="zcp-aktionen">
                   {pr.aktionen.slice(0, 4).map((a, i) => (
                     <li key={i}>
-                      <button type="button" className="zcp-akt" data-geste="drill-aktion" {...(a === ersteAktion ? { "data-haupt": "" } : {})} title={geh(a.view, a.anker) ? undefined : tt("Dieser Schritt hat hier kein Ziel zum Öffnen.")} disabled={!geh(a.view, a.anker)} onClick={geh(a.view, a.anker)}>
+                      <button type="button" className="zcp-akt" data-geste="drill-aktion" {...(a === ersteAktion ? { "data-haupt": "" } : {})} disabled={!geh(a.view, a.anker)} title={!geh(a.view, a.anker) ? tt("Für diesen Schritt gibt es hier keine Ansicht zum Öffnen.") : ""} onClick={geh(a.view, a.anker)}>
                         <span>{tt(a.text)}{!projekt && a.projekt ? <small>{a.projekt}</small> : null}</span>
                         {a.stunden != null ? <b>{h(a.stunden)}</b> : <b data-null="">{tt("Std. unbekannt")}</b>}
                       </button>

@@ -6,6 +6,9 @@
 //      heures du projet de la Baustelle, consommation mesurée (Abrufe) ; « wichtig » quand geplant > Rest
 //   ③ honnête : Baustelle sans projet, projet sans position en heures → dit ; ni nom, ni montant ; cible ouvrable
 //   ④ jamais bloquant : une lecture qui tombe ne lève pas
+//   ⑤ projet du Nachtrag-Modell : le RECALCUL PAR POSITION — chaque Schicht va à la position de sa fonction (table 102 des LN,
+//      sollLvGruppen1212) ; Rest mesuré, geplant, Rest nach Plan ; « wichtig » si une position ne suffit pas ; fonction sans
+//      position comptée à part ; ni montant (aucun prix) ni nom
 //  Semaine au format réel du Wochenplan (blocks / days / pers). DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, vi, afterEach } from "vitest";
@@ -23,10 +26,10 @@ async function lade(karte) {
 afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); });
 
 const leer = (i, uhr) => ({ uhrzeit: uhr, kunde: "", anr: "", ln: "", lo: "", re: "", status: "", kritisch: "", tp: "", ap: "", pnr: "", shareId: "", sap: "", sid: `s-${i}` });
-const block = (titel, tage, n, sid0) => ({
+const block = (titel, tage, n, sid0, fn = () => "100") => ({
   titles: Array.from({ length: 7 }, (_, d) => (tage.includes(d) ? titel : "")),
   days: Array.from({ length: 7 }, (_, d) => leer(`${sid0}-${d}`, tage.includes(d) ? "06:00-14:30 P30" : "")),
-  pers: Array.from({ length: n }, (_, i) => ({ perDay: Object.fromEntries(tage.map((d) => [d, { gemeldet: `Person ${sid0}${i} (erfunden)`, funktion: "100" }])) })),
+  pers: Array.from({ length: n }, (_, i) => ({ perDay: Object.fromEntries(tage.map((d) => [d, { gemeldet: `Person ${sid0}${i} (erfunden)`, funktion: fn(i) }])) })),
 });
 const WOCHE = { tag: "KW51-erfunden", monday: "2026-12-14", blocks: [block("Baustelle Nord · Gleis 3", [0, 1, 2, 3], 4, "n"), block("Baustelle Süd · Weiche 12", [0, 1], 2, "s"), block("Baustelle Ost (ohne Projekt)", [0], 1, "o")] };
 const PROJEKTE = [
@@ -79,5 +82,24 @@ describe("Q5 · 341 — heures planifiées ↔ Rest LV, au Projektmanager", () =
   it("④ jamais bloquant", async () => {
     const M = await lade({ [Q5]: "an" });
     expect(await M.planLvMelden(WOCHE, { lesen: async () => { throw new Error("weg"); }, senden: vi.fn() })).toBeNull();
+  });
+
+  it("⑤ Nachtrag-Modell : Rest LV recalculé position par position, selon la fonction de chaque Schicht", async () => {
+    const M = await lade({ [Q5]: "an" });
+    // Nord : 1 Sakra (150 → 01.01) + 2 Sipo (100 → 01.02) + 1 « 200 » (sans position dans ce LV), 4 jours × 8 h
+    const fn = (i) => (i === 0 ? "150 SA" : i === 3 ? "200" : "100 SI");
+    const W = { tag: "KW51-erfunden", monday: "2026-12-14", blocks: [block("Baustelle Nord · Gleis 3", [0, 1, 2, 3], 4, "n", fn)] };
+    const P = [{ ...PROJEKTE[0], nachtragModell: true, lose: [{ ...PROJEKTE[0].lose[0], positionen: PROJEKTE[0].lose[0].positionen.map((x) => ({ ...x, preis: 99 })) }] }];
+    const [n] = M.planLvSignale(W, { projekte: P });
+    expect(n.text).toBe("Baustelle Nord · Gleis 3 · KW51-erfunden · geplant 128 h · "
+      + "01.01.0010 Sicherungsaufsicht: Rest 50 h, geplant 32 h → nach Plan 18 h · "
+      + "01.02.0010 Sicherungsposten: Rest 20 h, geplant 64 h → nach Plan −44 h · ohne LV-Position 32 h");
+    expect(n).toMatchObject({ prioritaet: "wichtig", titel: "Plan gesendet · LV-Position reicht nicht" });
+    expect(n.daten).toEqual({ baustelle_ref: expect.any(String), geplant_h: 128, ohne_h: 32, positionen: [
+      { nr: "01.01.0010", rest_h: 50, geplant_h: 32, nach_plan_h: 18 }, { nr: "01.02.0010", rest_h: 20, geplant_h: 64, nach_plan_h: -44 }] });
+    expect(JSON.stringify(n)).not.toMatch(/99|€|EUR|preis|Person|erfunden\)/);   // ni prix ni montant ni nom
+    // le même plan, assez de Rest : « info »
+    const P2 = [{ ...P[0], lose: [{ ...P[0].lose[0], abrufe: [] }] }];
+    expect(M.planLvSignale(W, { projekte: P2 })[0]).toMatchObject({ prioritaet: "info", titel: "Plan gesendet · LV-Rest je Position" });
   });
 });
