@@ -32,3 +32,15 @@ export function audioBlaseNurAnsicht(patch) {
     .replace("ladeDatei = dateiFuerAnsicht }", "ladeDatei = getFile }")).sort();
   return JSON.stringify(weg) === JSON.stringify(neu);   // un retour à l'état de base (patch vide) passe aussi
 }
+
+// 13.12.2026 (Z1, signalé par PORTE-4) : la même règle pour AudioAufnahme.jsx — seule passe la correction Q9 2c14212052
+// « aucun message technique brut sous le micro » : l'import de fehlerKlartext (lib/fehlerKlartext.js) et le texte d'erreur
+// d'envoi passé par fehlerKlartext. Toute autre ligne changée dans AudioAufnahme.jsx rougit, comme avant.
+export function audioAufnahmeNurKlartext(patch) {
+  const zeilen = String(patch || "").split("\n").filter((z) => /^[+-]/.test(z) && !/^(\+\+\+|---) /.test(z));
+  const weg = zeilen.filter((z) => z[0] === "-").map((z) => z.slice(1).trim()).sort();
+  const neu = zeilen.filter((z) => z[0] === "+" && !/^\+import \{ fehlerKlartext \} from "\.\.\/\.\.\/\.\.\/lib\/fehlerKlartext\.js";/.test(z))
+    .map((z) => z.slice(1).trim()
+      .replace('setSendeFehler(e && e.message ? fehlerKlartext(e.message) : "Nicht gesendet");', 'setSendeFehler((e && e.message) || "Nicht gesendet");')).sort();
+  return JSON.stringify(weg) === JSON.stringify(neu);   // un retour à l'état de base (patch vide) passe aussi
+}
