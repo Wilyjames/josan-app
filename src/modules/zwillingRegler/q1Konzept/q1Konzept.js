@@ -51,7 +51,7 @@ export const gliedDerRegel = (regel) => REGEL_GLIED[txt(regel)] || null;
 
 /**
  * #47 (décision Z1, 13.12) · LE GOULOT = LE PLUS GRAND ÉCART AU SOLL : parmi les maillons mesurés dont le Soll est > 0, celui
- * dont l'Ist reste le plus loin sous « Soll × maillon 1 » (en heures). Un maillon à Soll 0 % n'est jamais le goulot ; aucun
+ * dont l'Ist MESURÉ (jamais estimé) reste le plus loin sous « Soll × maillon 1 » (en heures). Un maillon à Soll 0 % n'est jamais le goulot ; aucun
  * maillon sous son Soll : pas de goulot.
  * @returns { engpass: nr | null, luecke_h: heures sous le Soll | null }
  */
@@ -63,7 +63,7 @@ export function engpassNachSoll(kette, soll = {}) {
   if (basis == null || !(basis > 0)) return leer;
   let best = null;
   for (const g of kette.glieder) {
-    if (!g || g.nr === 1 || !g.gemessen) continue;
+    if (!g || g.nr === 1 || !g.gemessen || g.geschaetzt) continue;   // mesuré seulement, jamais une estimation (décision Z1)
     const s = soll && soll[g.nr] ? num(soll[g.nr].wert) : null;
     if (s == null || !(s > 0)) continue;
     const luecke = R1(basis * s - (num(g.wirksam) || 0));

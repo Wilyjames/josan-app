@@ -212,6 +212,8 @@ describe("⑦ #47 (décision Z1, 13.12) · le goulot = le plus grand écart au S
     expect(engpassNachSoll(kette([100, 100, 90, 80, 20]), S({ 2: 1, 3: 0.97, 4: 0.97, 5: 0 }))).toEqual({ engpass: 4, luecke_h: 17 });
     expect(engpassNachSoll(kette([100, 100, 100, 100, 20]), S({ 2: 1, 3: 0.97, 4: 0.97, 5: 0 }))).toEqual({ engpass: null, luecke_h: null });
     expect(engpassNachSoll(kette([null]), S({ 2: 1 }))).toEqual({ engpass: null, luecke_h: null });
+    const est = kette([100, 100, 90, 80, 20]); est.glieder[3] = { ...est.glieder[3], geschaetzt: true };   // maillon 4 estimé
+    expect(engpassNachSoll(est, S({ 2: 1, 3: 0.97, 4: 0.97, 5: 0 }))).toEqual({ engpass: 3, luecke_h: 7 });   // jamais une estimation
     const k = ketteMitSollEngpass(kette([100, 100, 100, 100, 20]), S({ 5: 0 }));
     expect(k).toMatchObject({ engpass: null, engpassLuecke: null });
     expect(k.glieder).toHaveLength(7);
