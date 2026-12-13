@@ -41,6 +41,10 @@ for (const tracker of [false, true]) for (const flagge of [false, true]) {
 // 04.12.2026 (tour 3) · int15 #10, demande et accord de M3 (13:42Z) : le titre « LV & Lose » prend la tuile d'icône et les
 // capitales des autres cartes — le rendu change EXPRÈS, les 32 empreintes de LvLosePanel sont regelées (clé éteinte :
 // 3336b157… → aed5a10d… ; Tracker allumé : les 8 vues, mêmes chiffres). Aucune borne relevée ; les 4 « register » inchangées.
+// 13.12.2026 · Q10 (accessibilité, ordre Z1) : c7a85cb55b donne au bouton ✕ du NT-Antrag (TrackerAntrag.jsx:80) un nom
+// accessible — diff exact : `data-testid="nt-antrag-zu" onClick=` → `data-testid="nt-antrag-zu" aria-label={tt("Schließen")} onClick=`.
+// Tracker ALLUMÉ seulement, « antrag » (2 empreintes) regelé par M11_MD5_AUSGABE (4074b7e8… → 7b13381c…). Preuve : le
+// même rendu SANS cet attribut redonne les 36 empreintes de BASE à l'octet. Clé du modèle éteinte, Tracker éteint : inchangés.
 const BASE = {
   "lv t=false f=false cockpit": "aed5a10de4fea4f08793b34958fcc6e4",
   "lv t=false f=false alarm": "aed5a10de4fea4f08793b34958fcc6e4",

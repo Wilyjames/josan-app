@@ -1893,6 +1893,8 @@ html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp #right .
 /* ① + ⑩ · l'heure et l'aperçu des lignes de la liste (l. 1350-1352, 1384-1385, 1431-1433) */
 #komm-maquette#komm-maquette#komm-maquette.teamapp :is(#clist,#left) .row:is(.row,[aria-current="true"],:hover):not(.unread) :is(.tm,.pv){color:var(--w1-leise)}
 #komm-maquette#komm-maquette#komm-maquette.teamapp :is(#clist,#left) .row:is(.row,[aria-current="true"],:hover).unread .pv{color:var(--w1-leise)}   /* l'aperçu garde le gris du redessin (l. 1350) : seule l'heure porte l'accent des non-lus */
+/* Q10 (13.12) : Team › Anforderungen, de jour — les puces de filtre et les gris de la liste (« 1 von 3 · von dir », la Frist, « Erledigt », « Keine ») étaient en --wa-meta #667781 sur #f6f4ee = 4,22:1 ; même encre que la liste des chats (--w1-leise, ≥ 4,5). Puce active, texte rouge et Frist urgente inchangés. */
+#komm-maquette#komm-maquette#komm-maquette.teamapp :is(.dt-chip:not([aria-pressed="true"]),.dt-anf-text small:not([data-ton]),.dt-anf-frist:not(.u),.dt-anf-erledigt summary,.dt-anforderungen .dt-keine){color:var(--w1-leise)}
 html:not([data-theme=dark]) #komm-maquette#komm-maquette#komm-maquette.teamapp :is(#clist,#left) .row:is(.row,[aria-current="true"],:hover).unread .tm{color:color-mix(in srgb,var(--wa-knopf) 68%,var(--tm-nacht))}
 [data-theme=dark] #komm-maquette#komm-maquette#komm-maquette.teamapp :is(#clist,#left) .row:is(.row,[aria-current="true"],:hover).unread .tm{color:color-mix(in srgb,var(--wa-knopf) 86%,var(--tm-auf-nacht))}
 
