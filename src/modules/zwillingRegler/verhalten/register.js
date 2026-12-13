@@ -23,7 +23,6 @@ export const VERHALTEN = Object.freeze({
   gf_kette: Object.freeze({ codiert: true, mitLeitstand: true, datei: "src/modules/zwillingRegler/verhalten/GfKette.jsx", montiert: ["src/modules/koordination/components/GfCockpit.jsx"], text: "Die Kette der Stunde und ihre Ausnahmen, im Zahlen-Cockpit" }),
   // WhatsApp — HF3 annexe 5 (13.12) : codé (WaErinnerung.jsx, erinnerungZeitpunkt.js), PAS ENCORE MONTÉ — l'écran vit dans
   // App.jsx, le montage passe par la couche arbitrée de F5b ; jusque-là la phrase reste « geplant ».
-  wa_erinnerung: Object.freeze({ codiert: false, datei: "src/modules/zwillingRegler/verhalten/WaErinnerung.jsx", montiert: [], text: "Erinnerung zum richtigen Zeitpunkt, nach den Antwortgewohnheiten" }),
 });
 
 /** Les comportements que la phrase de CET écran annonce. Absent : rien de codé (phrase « geplant »). */
@@ -31,7 +30,6 @@ export const VERHALTEN_JE_VIEW = Object.freeze({
   unbest: Object.freeze(["bestaetigung_risiko"]),
   durchfuehrung: Object.freeze(["durchfuehrung_abgleich", "zeitbefund_abgleich"]),
   gfcockpit: Object.freeze(["gf_kette"]),
-  wa: Object.freeze(["wa_erinnerung"]),
   lohn: Object.freeze(["band"]),
   lohnauto: Object.freeze(["band"]),
   lohnmonat: Object.freeze(["band"]),

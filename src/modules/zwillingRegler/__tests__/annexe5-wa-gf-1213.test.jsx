@@ -125,15 +125,12 @@ describe("③ Ersatz nach Wirkung : l'API pour F5b", () => {
 });
 
 describe("④ le registre", () => {
-  it("gfcockpit : fait seulement avec les deux clés ; wa : geplant (pas monté) ; App.jsx sans verhalten/", async () => {
+  it("gfcockpit : fait seulement avec les deux clés ; App.jsx sans verhalten/ (wa : l'entrée de F5b fait foi, arbitrage Z1)", async () => {
     await lade({});
     const { satzStand, VERHALTEN } = await import("../verhalten/register.js");
     expect(satzStand("gfcockpit", { an: true, leitstand: true })).toBe("fait");
     expect(satzStand("gfcockpit", { an: true, leitstand: false })).toBe("geplant");
     expect(satzStand("gfcockpit", { an: false, leitstand: true })).toBe("geplant");
-    expect(satzStand("wa", { an: true, leitstand: true })).toBe("geplant");
-    expect(VERHALTEN.wa_erinnerung.codiert).toBe(false);
-    expect(fs.existsSync(VERHALTEN.wa_erinnerung.datei)).toBe(true);
     expect(fs.readFileSync("src/legacy/App.jsx", "utf8")).not.toContain("zwillingRegler/verhalten");
   });
 });
