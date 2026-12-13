@@ -27,7 +27,9 @@ import { schichtWeg } from "../kettePremium/wahrheit.js";
 
 const R1 = (x) => Math.round(x * 10) / 10;
 const txt = (v) => (v == null ? "" : String(v)).trim();
-const num = (v) => { const n = typeof v === "number" ? v : Number(String(v == null ? "" : v).replace(",", ".")); return Number.isFinite(n) ? n : null; };
+// Revue d'intégration 13.12 : null ou "" = « nicht gemessen », jamais 0 (Number("") vaut 0 — l'historique d'un maillon non
+// mesuré devenait « 0 % » dans le Regler, et « Durchgeführt » le pire maillon).
+const num = (v) => { if (v == null || (typeof v === "string" && !v.trim())) return null; const n = typeof v === "number" ? v : Number(String(v).replace(",", ".")); return Number.isFinite(n) ? n : null; };
 const LN_BELEGT = new Set(["akzeptiert", "unterschrieben", "abgeleitet"]);
 const isoOk = (s) => /^\d{4}-\d{2}-\d{2}$/.test(String(s || "").slice(0, 10));
 const plusTage = (iso, n) => { const d = new Date(`${iso}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };

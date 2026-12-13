@@ -96,7 +96,15 @@ await ctx.route("**/*", async (route) => {
 const page = await ctx.newPage();
 const fehler = [];
 page.on("pageerror", (e) => fehler.push({ wo: "page", text: String(e.message).slice(0, 200) }));
-page.on("console", (m) => { if (m.type() === "error") fehler.push({ wo: "console", text: m.text().slice(0, 200) }); });
+page.on("console", (m) => { if (m.type() === "error") fehler.push({ wo: "console", text: m.text().slice(0, 200), schirm: AKTUELL.name }); });
+//  Les réponses en erreur (la source des « Failed to load resource ») : chemin, statut, message du serveur.
+const AKTUELL = { name: "anmelden" };
+const antwortFehler = [];
+page.on("response", async (res) => {
+  if (res.status() < 400) return;
+  let body = ""; try { body = (await res.text()).slice(0, 240); } catch { /* corps illisible */ }
+  antwortFehler.push({ schirm: AKTUELL.name, status: res.status(), pfad: res.url().replace(FAKE, "").split("?")[0], body });
+});
 
 async function ruhe(ms = 900) {
   await page.waitForFunction(() => !document.querySelector(".boot") && !/Lädt …|Lade …|wird geladen/i.test((document.body || {}).innerText || ""), null, { timeout: 30000 }).catch(() => {});
@@ -109,7 +117,49 @@ async function messen(name) {
     const zu = txt.split("\n").filter((z) => rx.test(z)).slice(0, 5);
     const breit = [...document.querySelectorAll("body *")].filter((e) => { const r = e.getBoundingClientRect(); return r.width && r.right > window.innerWidth + 1 && getComputedStyle(e).position !== "fixed"; })
       .slice(0, 5).map((e) => `${e.tagName.toLowerCase()}.${String(e.className).split(" ")[0]} r=${Math.round(e.getBoundingClientRect().right)}`);
-    return { scrollWidth: document.documentElement.scrollWidth, technisch: zu, breit, select: document.querySelectorAll("select").length,
+    // Chevauchements : ① deux kits différents (zp-, zpl-, zvh-, zkp-, zlv- …) dont les racines se recouvrent sans s'emboîter ;
+    //   ② deux textes feuilles qui se recouvrent (≥ 30 % du plus petit) — un texte posé sur un autre.
+    const vis = (e) => { const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); return r.width > 1 && r.height > 1 && cs.visibility !== "hidden" && cs.display !== "none" && Number(cs.opacity) > 0.05; };
+    const kitVon = (e) => { const m = String(e.className && e.className.baseVal != null ? e.className.baseVal : e.className).match(/(?:^|\s)(z[a-z0-9]{1,4})-/); return m ? m[1] : null; };
+    const wurzeln = [];
+    for (const e of document.querySelectorAll("[class*='z']")) {
+      const k = kitVon(e); if (!k || !vis(e)) continue;
+      let p = e.parentElement, innen = false;
+      while (p) { if (kitVon(p) === k) { innen = true; break; } p = p.parentElement; }
+      if (!innen) wurzeln.push({ e, k, r: e.getBoundingClientRect() });
+    }
+    // le rectangle réellement visible : coupé par chaque ancêtre qui masque son débordement (accordéon fermé, carrousel)
+    const geschnitten = (e, r0) => {
+      let r = { left: r0.left, top: r0.top, right: r0.right, bottom: r0.bottom };
+      for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) {
+        const cs = getComputedStyle(p);
+        if (cs.overflowX !== "visible" || cs.overflowY !== "visible" || cs.contain.includes("paint")) {
+          const q = p.getBoundingClientRect();
+          r = { left: Math.max(r.left, q.left), top: Math.max(r.top, q.top), right: Math.min(r.right, q.right), bottom: Math.min(r.bottom, q.bottom) };
+        }
+      }
+      return { ...r, width: Math.max(0, r.right - r.left), height: Math.max(0, r.bottom - r.top) };
+    };
+    const schnitt = (a, b) => Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
+    const kits = [];
+    for (let i = 0; i < wurzeln.length; i++) for (let j = i + 1; j < wurzeln.length; j++) {
+      const a = wurzeln[i], b = wurzeln[j];
+      if (a.k === b.k || a.e.contains(b.e) || b.e.contains(a.e)) continue;
+      const f = schnitt(a.r, b.r);
+      if (f > 16) kits.push(`${a.k}:${String(a.e.className).split(" ")[0]} × ${b.k}:${String(b.e.className).split(" ")[0]} (${Math.round(f)} px²)`);
+    }
+    const blatt = [...document.querySelectorAll("body *")].filter((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && vis(e) && !e.closest("svg"))
+      .filter((e) => (typeof e.checkVisibility !== "function" || e.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })))
+      .map((e) => { const rg = document.createRange(); rg.selectNodeContents(e); return { e, r: geschnitten(e, rg.getBoundingClientRect()) }; }).filter((x) => x.r.width > 1 && x.r.height > 1);
+    const texte = [];
+    for (let i = 0; i < blatt.length && texte.length < 8; i++) for (let j = i + 1; j < blatt.length; j++) {
+      const a = blatt[i], b = blatt[j];
+      if (a.e.contains(b.e) || b.e.contains(a.e)) continue;
+      const f = schnitt(a.r, b.r); if (!f) continue;
+      const klein = Math.min(a.r.width * a.r.height, b.r.width * b.r.height);
+      if (f >= 0.3 * klein) { texte.push(`« ${a.e.textContent.trim().slice(0, 30)} » × « ${b.e.textContent.trim().slice(0, 30)} »`); if (texte.length >= 8) break; }
+    }
+    return { scrollWidth: document.documentElement.scrollWidth, technisch: zu, breit, kits: kits.slice(0, 8), texte, select: document.querySelectorAll("select").length,
       dateInput: [...document.querySelectorAll('input[type="date"]')].filter((i) => !(i.nextElementSibling && i.nextElementSibling.classList.contains("datum-anzeige"))).length, laenge: txt.length };
   }, TECHNISCH.source);
   return { name, ...m, ueberlauf: m.scrollWidth > BREITE };
@@ -171,6 +221,17 @@ async function schritt(x) {
   const [art, a, b, c] = x;
   if (art === "tab") return reiter(a);
   if (art === "klick") { const ok = await klickText(a, b); await ruhe(600); return ok; }
+  if (art === "anker") {   // un élément par son data-anker (le dernier visible, ou le n-ième)
+    const ok = await page.evaluate(([a, n]) => { const l = [...document.querySelectorAll(`[data-anker="${a}"]`)].filter((e) => e.getBoundingClientRect().height > 0); const el = n == null ? l.pop() : l[n]; if (!el) return false; el.scrollIntoView({ block: "center" }); el.click(); return true; }, [a, b == null ? null : b]);
+    await ruhe(600); return ok;
+  }
+  if (art === "menue") {   // une entrée du menu latéral (le burger d'abord sur téléphone)
+    let ok = await page.evaluate((a) => { const el = document.querySelector(`[data-anker="menue-eintrag-${a}"]`); if (!el || !el.getBoundingClientRect().height) return false; el.click(); return true; }, a);
+    if (!ok) { await klickText("Menü", "erst"); await warten(400); ok = await page.evaluate((a) => { const el = document.querySelector(`[data-anker="menue-eintrag-${a}"]`); if (!el) return false; el.click(); return true; }, a); }
+    await ruhe(1200); return ok;
+  }
+  if (art === "start") { await page.goto(APP, { waitUntil: "commit" }); await ruhe(2500); return true; }
+  if (art === "warte") { await warten(Number(a) || 500); return true; }
   if (art === "tippe") {   // une vraie frappe (Playwright fill), dans le dernier champ visible
     const loc = page.locator(`${a.split(",").map((x) => x.trim() + " >> visible=true").join(", ")}`)[c === "erst" ? "first" : "last"]();
     try { await loc.fill(b, { timeout: 5000 }); return true; } catch { return false; }
@@ -192,7 +253,7 @@ async function reiter(id) {
   return ok;
 }
 
-const bericht = { start: new Date().toISOString(), konto: konto.email, breite: BREITE, schirme: [], fehler };
+const bericht = { start: new Date().toISOString(), konto: konto.email, breite: BREITE, schirme: [], fehler, antwortFehler };
 let code = 0;
 async function anmelden() {
   await page.goto(APP, { waitUntil: "commit" });
@@ -204,6 +265,20 @@ async function anmelden() {
   await page.waitForFunction(() => !document.querySelector("input[type=password]") && (document.body.innerText || "").length > 200, null, { timeout: 120000 });
   await ruhe(2500);
 }
+//  --selbsttest : le témoin des mesures — une page qui DOIT déclencher chevauchement de kits, texte sur texte et débordement,
+//  et une page propre qui ne doit rien déclencher. Sans lui, une mesure muette ne prouverait rien.
+if (process.argv.includes("--selbsttest")) {
+  await page.setContent(`<body style="margin:0"><div class="zp-karte" style="position:absolute;left:0;top:0;width:200px;height:80px"><span>Durchgeführt 7,5 h</span></div>
+    <div class="zpl-zeile" style="position:absolute;left:40px;top:4px;width:200px;height:80px"><span>Nachgewiesen 3 h</span></div>
+    <div style="width:${BREITE + 300}px">breit</div></body>`);
+  const rot = await messen("selbsttest-rot");
+  await page.setContent(`<body style="margin:0"><div class="zp-karte"><span>Eins</span></div><div class="zpl-zeile"><span>Zwei</span></div>
+    <div class="zp-zu" style="height:0;overflow:hidden"><span>verdeckt</span></div><span>danach</span></body>`);
+  const gruen = await messen("selbsttest-gruen");
+  const ok = rot.kits.length > 0 && rot.texte.length > 0 && rot.ueberlauf && !gruen.kits.length && !gruen.texte.length && !gruen.ueberlauf;
+  console.log(JSON.stringify({ ok, rot: { kits: rot.kits, texte: rot.texte, ueberlauf: rot.ueberlauf }, gruen: { kits: gruen.kits, texte: gruen.texte, ueberlauf: gruen.ueberlauf } }));
+  await browser.close(); server.close(); process.exit(ok ? 0 : 1);
+}
 try {
   await anmelden();
   if (process.argv.includes("--erkunden")) {
@@ -211,20 +286,24 @@ try {
     bericht.knoepfe = await knoepfe();
     await bild(`erkunden-${konto.drole}-${BREITE}`);
   }
-  const WEG = arg("weg", null);
-  if (WEG) {
-    const name = arg("name", "schirm");
+  //  --weg '[…]' --name x : un écran ; --wege fichier.json : { name: weg, … } — chaque écran repart de l'accueil.
+  const WEGE = arg("wege", null) ? JSON.parse(fs.readFileSync(arg("wege"), "utf8")) : arg("weg", null) ? { [arg("name", "schirm")]: JSON.parse(arg("weg")) } : {};
+  bericht.wege = {};
+  for (const [name, weg] of Object.entries(WEGE)) {
+    AKTUELL.name = name;
+    if (Object.keys(WEGE).length > 1) await schritt(["start"]);
     const ok = [];
-    for (const x of JSON.parse(WEG)) ok.push(await schritt(x));
-    bericht.weg = ok;
+    for (const x of weg) ok.push(await schritt(x));
+    bericht.wege[name] = ok;
     if (process.argv.includes("--knoepfe")) bericht.knoepfe = await knoepfe();
     for (const dunkel of [false, true]) {
       await thema(dunkel);
       const m = await messen(`${name}-${konto.drole}-${BREITE}-${dunkel ? "dunkel" : "hell"}`);
       await bild(m.name);
+      if (!dunkel) fs.writeFileSync(path.join(AUS, `${name}-${konto.drole}-${BREITE}.txt`), (await zeilen()).join("\n"));
       m.fehlerBisher = fehler.length;
       bericht.schirme.push(m);
-      if (m.ueberlauf || m.technisch.length || m.select || m.dateInput) code = 1;
+      if (m.ueberlauf || m.technisch.length || m.select || m.dateInput || m.kits.length || m.texte.length) code = 1;
     }
     await thema(false);
   }

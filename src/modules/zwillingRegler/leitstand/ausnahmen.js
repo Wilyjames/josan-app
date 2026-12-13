@@ -81,15 +81,25 @@ export function zustandKacheln({ kette = null, bed = [], aus = [], faelleGelesen
   const bedOffen = (bed || []).filter((b) => b.faelle > 0).length;
   const ausH = (aus || []).reduce((s, a) => s + (a.stunden || 0), 0);
   const ton = (h) => (h > 0 ? "gefahr" : "ok");
+  // Revue d'intégration 13.12 : des cas ouverts SANS heure reliée ne font pas « 0 h » — on compte les Fälle.
+  const bedMitH = (bed || []).some((b) => b.faelle > 0 && b.stunden != null);
+  const bedFaelle = (bed || []).reduce((s, b) => s + (b.faelle > 0 ? b.faelle : 0), 0);
+  const ausMitH = (aus || []).some((a) => a.stunden != null);
+  const ausFaelle = (aus || []).reduce((s, a) => s + (Number(a.faelle) || 0), 0);
+  const faelleText = (n) => `${n} ${n === 1 ? "Fall" : "Fälle"}`;
   return [
     { key: "luecke", titel: "Lücke der Woche", wert: kette && kette.luecke != null ? kette.luecke : null, einheit: "h", ton: kette && kette.luecke > 0 ? "gefahr" : "ok",
       unter: kette && kette.luecke != null ? "beauftragt, aber nicht bis zum Ende der Kette" : "nicht gemessen" },
     { key: "engpass", titel: "Engpass", wert: engpass ? engpass.label : null, einheit: "", ton: engpass ? "warn" : "ok",
       unter: engpass ? `${R1((kette.glieder[engpass.nr - 1] || {}).verlust || 0).toLocaleString("de-DE")} h verloren` : "kein Glied verliert" },
-    { key: "bedingungen", titel: "Bedingungen", wert: R1(bedH), einheit: "h", ton: bedOffen ? ton(bedH || 1) : "ok",
-      unter: bedOffen ? `${bedOffen} offen` : "alle in Ordnung" },
-    { key: "ausnahmen", titel: "Ausnahmen", wert: R1(ausH), einheit: "h", ton: aus.length ? ton(ausH || 1) : "ok",
-      unter: aus.length ? `${aus.length} mit Handlung` : "keine offene Ausnahme" },
+    bedOffen && !bedMitH
+      ? { key: "bedingungen", titel: "Bedingungen", wert: faelleText(bedFaelle), einheit: "", ton: "gefahr", unter: `${bedOffen} offen · ohne Stundenbezug` }
+      : { key: "bedingungen", titel: "Bedingungen", wert: R1(bedH), einheit: "h", ton: bedOffen ? ton(bedH || 1) : "ok",
+        unter: bedOffen ? `${bedOffen} offen` : "alle in Ordnung" },
+    aus.length && !ausMitH
+      ? { key: "ausnahmen", titel: "Ausnahmen", wert: faelleText(ausFaelle), einheit: "", ton: "gefahr", unter: `${aus.length} mit Handlung · ohne Stundenbezug` }
+      : { key: "ausnahmen", titel: "Ausnahmen", wert: R1(ausH), einheit: "h", ton: aus.length ? ton(ausH || 1) : "ok",
+        unter: aus.length ? `${aus.length} mit Handlung` : "keine offene Ausnahme" },
   // fix:stundenkette_wahrheit_1213 : la file des cas pas lue — ni « alle in Ordnung », ni « keine offene Ausnahme », ni 0 h
   ].map((k) => (!faelleGelesen && (k.key === "bedingungen" || k.key === "ausnahmen") ? { ...k, wert: null, ton: "ok", unter: "Fälle nicht gelesen" } : k));
 }
