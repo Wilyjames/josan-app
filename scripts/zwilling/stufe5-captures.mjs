@@ -29,9 +29,9 @@ async function vorDemStart(db) {
   await db.query("update public.zwilling_autonomie set stufe = 5 where katalog_id = $1", [AUFGABE]);
   await db.query(`insert into public.zwilling_stufe5 (katalog_id, art, element, einheit, minimum, maximum, gesetzt_von, geprueft_am)
     values ($1, 'relance', 'aufgabe_eskalation', 'stunden', 12, 20, $2, now())`, [AUFGABE, chefin]);
-  await db.query("insert into public.zwilling_frist (art, element, portee, portee_ref, wert, einheit, herkunft) values ('relance', 'aufgabe_eskalation', 'firma', '', 16, 'stunden', 'abgeleitet')");
+  await db.query("insert into public.zwilling_frist (art, element, portee, portee_ref, wert, einheit, herkunft) values ('relance', 'aufgabe_eskalation', 'firma', '', 14, 'stunden', 'abgeleitet')");
   await db.query(`insert into public.zwilling_stufe5_anpassung (katalog_id, art, element, einheit, vorher, nachher, grund, basis, am)
-    values ($1, 'relance', 'aufgabe_eskalation', 'stunden', null, 16, 'Zwilling, Stufe 5: Median der letzten 4 Wochen 15,5 Stunden (7 Fälle)', '{"anzahl":7,"median":15.5,"vorschlag":16}'::jsonb, now() - interval '3 hours')`, [AUFGABE]);
+    values ($1, 'relance', 'aufgabe_eskalation', 'stunden', null, 14, 'Zwilling, Stufe 5: Median der letzten 4 Wochen 14 Stunden (7 Fälle)', '{"anzahl":7,"median":14,"vorschlag":14,"min":12,"max":20,"alt":24}'::jsonb, now() - interval '3 hours')`, [AUFGABE]);
   for (let i = 1; i <= 7; i++) {
     await db.query(`insert into public.zwilling_fakten (id, quelle, herkunft, regel, titel, offen, erste_am, letzte_am, geschlossen_am)
       values ($1, 'kompass', 'banc_s5', 'aufgabe_ueberfaellig', 'Banc', false, now() - interval '5 days', now() - interval '4 days', now() - interval '5 days' + make_interval(hours => $2))`, [`banc_s5:c:${i}`, 10 + i]);

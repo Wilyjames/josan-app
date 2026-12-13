@@ -13,6 +13,7 @@ import { refus5Text, wertText, schwelleText, grenzenOk, wann, STUFE5_MARKE } fro
 
 const CSS5 = `
 .zs5{display:flex;flex-direction:column;gap:var(--tbd-s2);margin-top:var(--tbd-s2);padding:var(--tbd-s3) var(--tbd-s4);border:1px solid var(--tbd-line-weich);border-left:var(--tbd-s1) solid var(--tbd-gold);border-radius:var(--tbd-r);background:color-mix(in oklab,var(--tbd-gold-blass) 45%,var(--tbd-card));min-width:0}
+.zr-auto>li>.zs5{grid-column:1/-1}
 .zs5-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:var(--tbd-s2)}
 .zs5-marke{display:inline-flex;align-items:center;min-height:1.6rem;padding:0 var(--tbd-s3);border-radius:9999rem;background:var(--tbd-ink);color:var(--tbd-card);font-size:var(--fs-xs);font-weight:650}
 .zs5-marke[data-aus]{background:var(--tbd-card);color:var(--tbd-body);border:1px solid var(--tbd-line)}

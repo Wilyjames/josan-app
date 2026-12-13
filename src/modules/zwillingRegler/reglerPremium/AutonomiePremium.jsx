@@ -27,7 +27,7 @@ function Leiter({ z, darf, laeuft, setze, s5 = null }) {
         const zustand = s < z.stufe ? "erreicht" : s === z.stufe ? "aktuell" : s > z.grenze || (s === 5 && !stufe5Frei(s5, z)) ? "gesperrt" : s === n.stufe && n.zustand === "bereit" ? "naechste" : "offen";
         const gesperrt = s === 5 ? !stufe5Frei(s5, z) : s > z.grenze || (s > 2 && s > z.stufe && s > ((z.verlauf && z.verlauf.erlaubt) || 2));
         const titel = s === 5 ? tt(stufe5Frei(s5, z) || (s5 && z.stufe === 5) ? STUFE5_MARKE : s5 && s5.je[z.id] ? "Erst Stufe 4 mit ausreichend Verlauf, dann die Grenzen festlegen." : "Stufe 5 kommt später.") : s > z.grenze ? tt("Für diese Zeile ist die Obergrenze erreicht.") : gesperrt ? tt("Erst nach ausreichend Verlauf auf der Stufe darunter.") : tt(STUFEN[s - 1].rolle);
-        const inhalt = <><b>{s}</b><span>{tt(KURZ[s])}</span></>;
+        const inhalt = <><b>{s}</b><span>{tt(s === 5 && s5 && s5.je[z.id] ? "Schwellen" : KURZ[s])}</span></>;
         return (
           <li key={s}>
             {darf ? (
@@ -109,10 +109,10 @@ export default function AutonomiePremium({ P, melden, start = null }) {
                   </div>
                   <div className="zr-auto-rechts">
                     <Leiter z={z} darf={darf} laeuft={laeuft === z.id} setze={setze} s5={s5} />
-                    <span className="zr-fehlt" data-zustand={n.zustand === "bereit" && n.stufe <= 2 ? "frei" : n.zustand}>{tt(n.zustand === "bereit" && n.stufe <= 2 ? `Stufe ${n.stufe} jederzeit möglich.` : n.text)}</span>
+                    <span className="zr-fehlt" data-zustand={n.zustand === "bereit" && n.stufe <= 2 ? "frei" : n.zustand}>{tt(s5 && s5.je[z.id] && z.stufe >= 4 ? (z.stufe === 5 ? "Passt die eigene Schwelle an — nur innerhalb der Grenzen." : "Stufe 5 möglich: Grenzen festlegen, dann einschalten.") : n.zustand === "bereit" && n.stufe <= 2 ? `Stufe ${n.stufe} jederzeit möglich.` : n.text)}</span>
                     <span className="zpl-leise">{tt("Verlauf 4 Wochen")}: {z.verlauf.ausgefuehrt} {tt("ausgeführt")} · {z.verlauf.korrigiert} {tt("korrigiert")} · {z.verlauf.fehler} {tt("Fehler")}</span>
-                    <Stufe5Zeile z={z} s5={s5} melden={melden} nachher={holen} nurLesen={!!(P && P.uebung)} />
                   </div>
+                  <Stufe5Zeile z={z} s5={s5} melden={melden} nachher={holen} nurLesen={!!(P && P.uebung)} />
                 </li>
               );
             })}

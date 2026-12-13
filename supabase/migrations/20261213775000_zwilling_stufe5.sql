@@ -413,7 +413,8 @@ begin
         'grenzen', (select jsonb_build_object('min', c.minimum, 'max', c.maximum, 'aktiv', c.aktiv, 'gesperrt_bis', c.gesperrt_bis, 'geprueft_am', c.geprueft_am)
                       from public.zwilling_stufe5 c where c.katalog_id = k.id),
         'messung', public.zwilling_stufe5_messwert(k.id),
-        'letzte', (select jsonb_build_object('id', a.id, 'vorher', case when a.vorher is not null and (a.vorher ->> 'aktiv')::boolean then (a.vorher ->> 'wert')::numeric end,
+        'letzte', (select jsonb_build_object('id', a.id, 'vorher', coalesce(case when a.vorher is not null and (a.vorher ->> 'aktiv')::boolean then (a.vorher ->> 'wert')::numeric end,
+                                                                              (a.basis ->> 'alt')::numeric),
                       'nachher', a.nachher, 'grund', a.grund, 'am', a.am, 'zurueck_am', a.rueckgaengig_am)
                      from public.zwilling_stufe5_anpassung a where a.katalog_id = k.id order by a.id desc limit 1)) x
         from public.zwilling_katalog k
