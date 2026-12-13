@@ -79,7 +79,11 @@ const STYLE_MA = lesen("src/modules/ma-profil/profilStil.js") + lesen("src/modul
   // Z1 (13.12) : trois feuilles posées à l'exécution, donc absentes de `css` — kf-lexoffice-1212.css (import de LeitstandLexoffice.jsx:21 et
   // LexofficeVerweis.jsx:9), lnPostfachDesign1212.css (import de LnEingangTafel.jsx:45, racine `ln-p1212`), et la feuille `zrg-*` du Regler
   // (const CSS de ReglerSeite.jsx, posée en <style> ; KettenZiele.jsx n'est rendu que dans ReglerSeite.jsx:212). Une classe qu'elles ne définissent pas reste rouge.
-  + lesen("src/modules/kraftstoff/kf-lexoffice-1212.css") + lesen("src/modules/ln/lnPostfachDesign1212.css") + lesen("src/modules/zwillingRegler/etape7/ReglerSeite.jsx");   // B1+B5 (29.11) : importée par BelegAblehnen/BelegTeilannahme · M9 (29.11) : erfahrungWahl.css, importée par ErfahrungAbschnitt.jsx
+  + lesen("src/modules/kraftstoff/kf-lexoffice-1212.css") + lesen("src/modules/ln/lnPostfachDesign1212.css") + lesen("src/modules/zwillingRegler/etape7/ReglerSeite.jsx")
+  // HF design (13.12) : la feuille `z36-*` des raccordements 3 et 6 (Z36_CSS de zwillingRegler/r36/stil.js), posée en <style> par
+  // chacun de ses cinq écrans (BilanzStunden, LehrenNebenan, RadarKurzKarte, VorschlagWirkung, WirkungsRang : `<style>{Z36_CSS}</style>`)
+  // — absente de `css`, lue ici comme ReglerSeite.jsx. Une classe qu'elle ne définit pas reste rouge.
+  + lesen("src/modules/zwillingRegler/r36/stil.js");   // B1+B5 (29.11) : importée par BelegAblehnen/BelegTeilannahme · M9 (29.11) : erfahrungWahl.css, importée par ErfahrungAbschnitt.jsx
 
 
 function jsx(dir) {
@@ -130,6 +134,14 @@ describe("chaque classe écrite en clair existe dans la feuille de style", () =>
     expect([...new Set(fehlend)],
       "ces classes n'existent pas : le texte s'affiche sans mise en forme, sans erreur")
       .toEqual([]);
+  });
+
+  it("TÉMOIN · le banc lit zwillingRegler/r36/stil.js : sans cette feuille, .z36-kopf est signalée ; retirer sa règle la fait rougir", () => {
+    const Z36 = lesen("src/modules/zwillingRegler/r36/stil.js");
+    const re = /\.z36-kopf(?![a-z0-9-])/;
+    expect(re.test(STYLE_MA), "la règle .z36-kopf est dans la feuille lue").toBe(true);
+    expect(re.test(STYLE + STYLE_MA.replace(Z36, "")), "sans r36/stil.js, la classe est introuvable (banc rouge)").toBe(false);
+    expect(re.test(STYLE_MA.replace(/\.z36-kopf/g, ".z36-xxx")), "règle retirée → rouge").toBe(false);
   });
 
   it("TÉMOIN · le banc lit ma-b3.css : sans cette feuille, .mxb3-datei est signalée ; retirer sa règle la fait rougir", () => {

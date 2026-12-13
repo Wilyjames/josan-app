@@ -39,13 +39,13 @@ const CSS = `
 .zsk-glied[data-engpass]{border-color:color-mix(in oklab,var(--tbd-gefahr) 55%,var(--tbd-line));background:var(--tbd-gefahr-fl)}
 .zsk-glied-kopf{display:flex;align-items:center;min-height:20px;justify-content:space-between;gap:6px;min-width:0;font-size:var(--tbd-t-xs);font-weight:650;letter-spacing:.02em;color:var(--tbd-muted)}
 .zsk-glied-kopf span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.zsk-nr{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:999px;background:var(--tbd-card);border:1px solid var(--tbd-line-weich);font-size:11px;font-variant-numeric:tabular-nums;flex:none}
+.zsk-nr{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:999px;background:var(--tbd-card);border:1px solid var(--tbd-line-weich);font-size:var(--fs-xs);font-variant-numeric:tabular-nums;flex:none}
 .zsk-ist{font-size:var(--tbd-t-xl);font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--tbd-ink)}
 .zsk-ist[data-leer]{font-size:var(--tbd-t-sm);font-weight:600;color:var(--tbd-muted)}
 .zsk-verlust{font-size:var(--tbd-t-xs);font-weight:650;font-variant-numeric:tabular-nums;color:var(--tbd-gefahr)}
 .zsk-verlust[data-null]{color:var(--tbd-ok)}
-.zsk-meta{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:11px;line-height:1.35;color:var(--tbd-muted)}
-.zsk-marke{display:inline-flex;align-items:center;min-height:20px;padding:0 7px;border-radius:999px;background:var(--tbd-card);border:1px solid var(--tbd-line-weich);font-size:11px;font-weight:600;color:var(--tbd-body);white-space:nowrap}
+.zsk-meta{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:var(--fs-xs);line-height:1.35;color:var(--tbd-muted)}
+.zsk-marke{display:inline-flex;align-items:center;min-height:20px;padding:0 7px;border-radius:999px;background:var(--tbd-card);border:1px solid var(--tbd-line-weich);font-size:var(--fs-xs);font-weight:600;color:var(--tbd-body);white-space:nowrap}
 .zsk-marke[data-ton=engpass]{background:var(--tbd-gefahr);border-color:transparent;color:#fff}
 .zsk-marke[data-ton=geschaetzt]{background:var(--tbd-info-fl);border-color:transparent;color:var(--tbd-info)}
 .zsk-marke[data-ton=veraltet]{background:var(--tbd-warn-fl);border-color:transparent;color:var(--tbd-warn)}
@@ -72,7 +72,7 @@ const CSS = `
 .zsk-bed li{display:flex;align-items:center;justify-content:space-between;gap:var(--tbd-s2);padding:var(--tbd-s2) var(--tbd-s3);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r);background:var(--tbd-bg);font-size:var(--tbd-t-sm);color:var(--tbd-ink);min-width:0}
 .zsk-bed li[data-rot]{border-color:color-mix(in oklab,var(--tbd-gefahr) 40%,var(--tbd-line-weich))}
 .zsk-bed li>span{min-width:0;display:flex;flex-direction:column}
-.zsk-bed small{font-size:11px;color:var(--tbd-muted)}
+.zsk-bed small{font-size:var(--fs-xs);color:var(--tbd-muted)}
 .zsk-bed b{font-variant-numeric:tabular-nums;white-space:nowrap}
 .zsk-bed li[data-rot] b{color:var(--tbd-gefahr)}
 .zsk h4{margin:0;font-size:var(--tbd-t-sm);font-weight:650;color:var(--tbd-body)}

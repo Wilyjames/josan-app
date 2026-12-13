@@ -153,6 +153,22 @@ li[data-status=nicht_gemessen]>strong{font-size:var(--tbd-t-xs);font-weight:650;
 .zkp-ok small{display:block;font-weight:500;color:var(--tbd-body)}
 .zkp-ok>i{font-style:normal;font-size:var(--tbd-t-xs);font-weight:650;white-space:nowrap}
 .zkp-hinweis{margin:0;font-size:var(--tbd-t-xs);line-height:1.5;color:var(--tbd-muted)}
+.zkp-leib{display:flex;flex-direction:column;gap:var(--tbd-s5);min-width:0}
+.zkp-weg,.zkp-seite{display:flex;flex-direction:column;gap:var(--tbd-s4);min-width:0}
+@container zkp (min-width:1400px){
+.zkp-leib{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(400px,1fr);gap:var(--tbd-s6);align-items:start}
+.zkp-seite{position:sticky;top:var(--tbd-s4);padding:var(--tbd-s4) var(--tbd-s5);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-xl);background:var(--tbd-bg)}
+.zkp-seite .zkp-teil-kopf{flex-direction:column;align-items:flex-start;gap:4px}
+.zkp-seite .zkp-bed>li,.zkp-seite .zkp-ok{padding:var(--tbd-s2) var(--tbd-s3)}
+.zkp.tb-modul[data-design]{gap:var(--tbd-s4);padding:var(--tbd-s5) var(--tbd-s6)}
+.zkp-zahl{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:2px var(--tbd-s3);padding:var(--tbd-s3) var(--tbd-s4)}
+.zkp-zahl>span{flex-basis:100%}
+.zkp-glied{padding:var(--tbd-s2) var(--tbd-s5);row-gap:4px}
+.zkp-drop{min-height:16px}.zkp-drop::before{height:16px}
+.zkp-unter{margin-top:2px}
+.zkp-teile{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--tbd-s2) var(--tbd-s6)}
+.zkp-detail{gap:var(--tbd-s2);padding:var(--tbd-s3) var(--tbd-s5)}
+}
 @media(max-width:640px){.zkp.tb-modul[data-design]{padding:var(--tbd-s4);gap:var(--tbd-s4)}.zkp-zeit{justify-content:flex-start}.zkp-detail{padding:var(--tbd-s3) var(--tbd-s4)}}
 @media(pointer:coarse){.zkp-knopf,.zkp-feld{min-height:44px}}
 `;
@@ -291,6 +307,8 @@ export default function KettePremium({ daten, faelle = [], heute, jetzt = new Da
         <li className="zkp-zahl" data-ton="engpass"><span>{tt("Engpass")}</span><b>{engpass ? tt(engpass.label) : tt("keiner")}</b><small>{engpass ? <><i>− {h(engpass.verlust)}</i> · {profilText(engpass.profil)}</> : tt("Kein Glied verliert Stunden")}</small></li>
       </ul>
 
+      <div className="zkp-leib">
+      <div className="zkp-weg">
       <div className="zkp-teil-kopf">
         <h3>{tt("Der Weg der Stunden")}</h3>
         <p className="zkp-legende" aria-hidden="true">
@@ -340,6 +358,8 @@ export default function KettePremium({ daten, faelle = [], heute, jetzt = new Da
         })}
       </ol>
       {sel ? null : <p className="zkp-hinweis">{tt("Ein Glied antippen: Verlust je Baustelle, Quelle und Soll.")}</p>}
+      </div>
+      <div className="zkp-seite">
 
       <div className="zkp-teil-kopf">
         <h3>{tt("Bedingungen")}</h3>
@@ -380,6 +400,8 @@ export default function KettePremium({ daten, faelle = [], heute, jetzt = new Da
         {tt(rechnung.wahr ? standText(daten.stand, jetzt) : frischeText(f))}
         {rechnung.wahr ? ` · ${tt("Lücke = beauftragt minus das letzte gemessene Glied; was noch nicht erfasst ist, zählt nicht als Verlust.")}` : ""}
       </p>
+      </div>
+      </div>
     </section>
   );
 }
