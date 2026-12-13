@@ -17,7 +17,7 @@ import { freigabeImpakt, tauschImpakt, planSendenImpakt, bestaetigungImpakt } fr
 import { entscheidungenFuerOhneVeroeffentlichung } from "../../../lib/entscheidungen.js";
 import { lektionKurz } from "../../../lib/smart/erfahrungSaetze.js";
 import { useErfahrungLageQuellen } from "../../erfahrung/hooks.js";
-import { raccord7An } from "../raccord7/schalter.js";
+import { raccord7An } from "../raccord7/schalter.js"; import { conceptResteAn } from "../conceptReste/schalter.js";   // Z1 ligne 90
 import { R7_GESTEN, schichtBesetzungImpakt, urlaubImpakt, einsaetzeImZeitraum } from "../raccord7/stimme.js";
 import { premiumUeberallAn } from "../premium/schalter.js"; import ImpaktPremium from "../premium/ImpaktPremium.jsx";   // Z1 D1 (13.12)   // Z1 raccordement 7 (13.12) : deux formulaires d'App.jsx, clé zwilling:raccord_7_1213 (AUS : rien)
 import { q2ImpaktAn, folgenPruefen, folgenZeilen, FOLGE_ART, FOLGE_WORT, FOLGE_TITEL } from "../q2rest/impaktFolgen.js"; import { useImpaktFolgen } from "../q2rest/impaktFolgenLesen.js";   // N3 Q2 6.P1 (13.12) : lit, Einweisung, matériel — clé n3:q2_reste_1213 (AUS : rien lu, rien rendu)
@@ -172,7 +172,7 @@ function MitErfahrung({ i }) {
  * `an`, `welt`, `profil`, `lektionen` : bancs et scènes ; sinon la clé, le stand déposé par la bande et l'Erfahrung.
  */
 export default function ImpaktVorschau({ geste = "", f = null, antrag = null, lage = null, einsaetze = null, an = undefined, welt = undefined, profil = undefined, lektionen = undefined, schicht = null, weeks = null, q2an = undefined, folgenDaten = undefined } = {}) {   // N3 Q2 6.P1 : `q2an`, `folgenDaten` — bancs et scènes
-  const ein = an === undefined ? (R7_GESTEN.includes(geste) ? raccord7An() : modulBandAn()) : !!an;   // R7 : « schicht_besetzung » et « urlaub » suivent leur propre clé
+  const ein = an === undefined ? (R7_GESTEN.includes(geste) ? (raccord7An() || (geste === "schicht_besetzung" && conceptResteAn())) : modulBandAn()) : !!an;   // R7 : « schicht_besetzung » et « urlaub » suivent leur propre clé ; Z1 ligne 90 (13.12) : « Schicht besetzen » aussi sous zwilling:concept_reste_1213 (les deux AUS : rien, comme hier)
   const stand = useZwillingStand();
   const w = welt !== undefined ? welt : (stand && stand.welt) || null;
   const p = profil !== undefined ? profil : (stand && stand.profil) || "";
