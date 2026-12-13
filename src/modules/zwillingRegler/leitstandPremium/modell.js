@@ -7,7 +7,7 @@ import { dayDate, isoDay } from "../../../lib/dates.js";
 import { bedingungenMessen } from "../stundenKette.js";
 import { katalogProfileFuerRegel } from "../stand.js";
 import { ketteVoll, anteileAusHistorie, sollJeGliederVoll, profilSollAusGesamt } from "../leitstand/kette.js";
-import { ausnahmen, zustandKacheln, zeitraumFenster } from "../leitstand/ausnahmen.js";
+import { ausnahmen, zustandKacheln, zeitraumFenster, ausnahmenDeckel } from "../leitstand/ausnahmen.js";
 import { aeltesterFall, alterText } from "../q6/alter.js";
 
 const isoVonWoche = (w) => { const m = w && w.monday ? dayDate(w.monday, 0) : null; return m ? isoDay(m) : ""; };
@@ -20,7 +20,7 @@ export function leitstandRechnen(daten, faelle = [], heute, zeitraum = "woche") 
   const v = ketteVoll(w, { lnState: daten.lnState, istState: daten.istState, projekte: daten.projekte, bis: fenster.bis, stand: daten.stand, vorschau: fenster.vorschau });
   const bed = bedingungenMessen(faelle, v.einsaetze);
   const soll = sollJeGliederVoll(daten.soll ? daten.soll.soll : [], anteileAusHistorie(daten.historie ? daten.historie.zeilen : []), { gemessen: v.gemessen });
-  const aus = ausnahmen(faelle, { einsaetze: v.einsaetze, fenster, katalogProfile: (regel) => katalogProfileFuerRegel(regel) })
+  const aus = ausnahmen(faelle, { einsaetze: v.einsaetze, fenster, deckel: ausnahmenDeckel(v.kette), katalogProfile: (regel) => katalogProfileFuerRegel(regel) })
     .map((a) => { const seit = aeltesterFall(faelle, a.regel); return { ...a, seit, alter: alterText(seit, heute) }; });
   const gewichte = profilSollAusGesamt(v.kette, soll, bed);
   return { ...v, fenster, bed, soll, aus, gewichte, kacheln: zustandKacheln({ kette: v.kette, bed, aus }) };

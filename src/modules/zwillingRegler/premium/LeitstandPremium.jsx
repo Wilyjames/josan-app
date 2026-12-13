@@ -153,7 +153,7 @@ export default function LeitstandPremium({ s }) {
                   <ZpZeile key={a.regel} rang={i + 1} erst={i === 0} data-regel={a.regel} anker={i === 0 ? "zwilling.leitstand.ausnahmen" : undefined}
                     titel={`${tt(a.text)}${a.faelle > 1 ? ` (${a.faelle})` : ""}`} meta={a.profile.map((p) => tt(profilName(p))).join(" · ")}
                     rechts={a.stunden != null
-                      ? <ZpStatus stand="gefahr">{a.stundenArt === "geschaetzt" ? "≈ " : ""}{fmt(a.stunden)}</ZpStatus>
+                      ? <ZpStatus stand="gefahr">{a.gedeckelt ? "≤ " : a.stundenArt === "geschaetzt" ? "≈ " : ""}{fmt(a.stunden)}</ZpStatus>
                       : <ZpStatus stand="offen">{a.faelle} {tt(a.faelle === 1 ? "Fall" : "Fälle")}</ZpStatus>}
                     mehr={<div className="zp-reihe">{a.optionen.map((o, j) => (
                       <ZpAktion key={`${o.text}:${j}`} art={i > 0 ? "leise" : j === 0 ? "prim" : "sek"} data-geste="leitstand-option" disabled={!onGehZu} title={ohneZiel} onClick={() => option(a, o, j)}>{tt(o.text)}</ZpAktion>

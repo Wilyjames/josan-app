@@ -48,7 +48,7 @@ export function profileDerRegel(regel, { katalogProfile = null, verantwortlich =
  * @param ctx       { einsaetze, katalogProfile, max }
  * @returns [{ regel, text, ic, stunden, stundenArt, faelle, profile, optionen:[{text, view, anker}], erste }]
  */
-export function ausnahmen(faelle = [], { einsaetze = [], katalogProfile = null, max = 6, fenster = null } = {}) {
+export function ausnahmen(faelle = [], { einsaetze = [], katalogProfile = null, max = 6, fenster = null, deckel = null } = {}) {
   const je = new Map();
   const imFenster = fensterPruefer(fenster);
   (Array.isArray(faelle) ? faelle : []).forEach((a, i) => {
@@ -64,6 +64,9 @@ export function ausnahmen(faelle = [], { einsaetze = [], katalogProfile = null, 
     if (hh) { g.stunden = R1((g.stunden || 0) + hh.h); g.stundenArt = g.stundenArt === "geschaetzt" || hh.art === "geschaetzt" ? "geschaetzt" : (g.stundenArt || hh.art); }
     je.set(r, g);
   });
+  // Arbitrage Z1 (13.12) : une exception ne met pas en jeu plus d'heures que la semaine n'en porte (le plafond : beauftragt
+  // ou geplant de la même fenêtre, le plus grand) — au-delà, « ≤ » et le plafond, jamais un cumul de forfaits.
+  if (Number.isFinite(deckel) && deckel >= 0) for (const g of je.values()) if (g.stunden != null && g.stunden > deckel) { g.stunden = R1(deckel); g.gedeckelt = true; }
   return [...je.values()]
     .sort((x, y) => ((y.stunden == null ? -1 : y.stunden) - (x.stunden == null ? -1 : x.stunden)) || (y.faelle - x.faelle) || (x.pos - y.pos))
     .slice(0, Math.max(0, max))
@@ -73,17 +76,26 @@ export function ausnahmen(faelle = [], { einsaetze = [], katalogProfile = null, 
       const weitere = eigen.filter(([, v]) => v !== erste.view || eigen.length === 1).map(([text, view]) => ({ text, view, anker: null }));
       const optionen = [erste, ...weitere].slice(0, 3);
       if (optionen.length < 2) optionen.push({ text: "In die Aufgabenliste", view: "todosall", anker: null });
-      return { regel: g.regel, text: g.text, ic: g.ic, stunden: g.stunden, stundenArt: g.stundenArt, faelle: g.faelle,
+      return { regel: g.regel, text: g.text, ic: g.ic, stunden: g.stunden, stundenArt: g.stundenArt, faelle: g.faelle, gedeckelt: g.gedeckelt === true,
         profile: profileDerRegel(g.regel, { katalogProfile, verantwortlich: g.verantwortlich }), optionen, erste: g.erste };
     });
 }
 
 /** Les quatre tuiles d'état. `kette` : ketteSumme ; `bed` : bedingungenMessen ; `aus` : ausnahmen. */
+/** Le plafond des heures d'exception d'une fenêtre : le plus grand de beauftragt et geplant mesurés ; null sans mesure. */
+export function ausnahmenDeckel(kette) {
+  const w = ((kette && kette.glieder) || []).slice(0, 2).filter((g) => g && g.gemessen && Number.isFinite(g.wirksam)).map((g) => g.wirksam);
+  return w.length ? Math.max(...w) : null;
+}
+
 export function zustandKacheln({ kette = null, bed = [], aus = [], faelleGelesen = true } = {}) {
   const engpass = kette && kette.engpass ? GLIEDER[kette.engpass - 1] : null;
   const bedH = (bed || []).reduce((s, b) => s + (b.stunden || 0), 0);
   const bedOffen = (bed || []).filter((b) => b.faelle > 0).length;
-  const ausH = (aus || []).reduce((s, a) => s + (a.stunden || 0), 0);
+  const ausDeckel = ausnahmenDeckel(kette);
+  const ausSumme = (aus || []).reduce((s, a) => s + (a.stunden || 0), 0);
+  const ausH = ausDeckel != null && ausSumme > ausDeckel ? ausDeckel : ausSumme;   // arbitrage Z1 13.12 : jamais plus que la semaine
+  const ausGedeckelt = ausH < ausSumme || (aus || []).some((a) => a.gedeckelt);
   const ton = (h) => (h > 0 ? "gefahr" : "ok");
   // Revue d'intégration 13.12 : des cas ouverts SANS heure reliée ne font pas « 0 h » — on compte les Fälle.
   const bedMitH = (bed || []).some((b) => b.faelle > 0 && b.stunden != null);
@@ -103,7 +115,7 @@ export function zustandKacheln({ kette = null, bed = [], aus = [], faelleGelesen
     aus.length && !ausMitH
       ? { key: "ausnahmen", titel: "Ausnahmen", wert: faelleText(ausFaelle), einheit: "", ton: "gefahr", unter: `${aus.length} mit Handlung · ohne Stundenbezug` }
       : { key: "ausnahmen", titel: "Ausnahmen", wert: R1(ausH), einheit: "h", ton: aus.length ? ton(ausH || 1) : "ok",
-        unter: aus.length ? `${aus.length} mit Handlung` : "keine offene Ausnahme" },
+        unter: aus.length ? `${aus.length} mit Handlung${ausGedeckelt ? " · höchstens die Stunden der Woche" : ""}` : "keine offene Ausnahme" },
   // fix:stundenkette_wahrheit_1213 : la file des cas pas lue — ni « alle in Ordnung », ni « keine offene Ausnahme », ni 0 h
   ].map((k) => (!faelleGelesen && (k.key === "bedingungen" || k.key === "ausnahmen") ? { ...k, wert: null, ton: "ok", unter: "Fälle nicht gelesen" } : k));
 }

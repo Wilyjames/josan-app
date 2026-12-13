@@ -171,7 +171,7 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
                   <div className="zls-aus-kopf">
                     <span className="zls-aus-text"><b>{tt(a.text)}{a.faelle > 1 ? ` · ${a.faelle} ${tt("Fälle")}` : ""}</b>
                       <span className="zls-aus-meta">{a.profile.map((p) => <span key={p}>{profilName(p)}</span>)}{a.alter ? <Marke ton={a.seit && a.alter !== "seit heute" && a.alter !== "seit gestern" ? "warn" : null} data-alter="">{tt(a.alter)}</Marke> : null}</span></span>
-                    <span className="zls-aus-h">{a.stunden != null ? <><b>{a.stundenArt === "geschaetzt" ? "≈ " : ""}{std(a.stunden)}</b><small>{tt("in Gefahr")}</small></> : <><b>{a.faelle}</b><small>{tt(a.faelle === 1 ? "Fall" : "Fälle")}</small></>}</span>
+                    <span className="zls-aus-h">{a.stunden != null ? <><b>{a.gedeckelt ? "≤ " : a.stundenArt === "geschaetzt" ? "≈ " : ""}{std(a.stunden)}</b><small>{tt("in Gefahr")}</small></> : <><b>{a.faelle}</b><small>{tt(a.faelle === 1 ? "Fall" : "Fälle")}</small></>}</span>
                   </div>
                   <div className="zls-aus-optionen">
                     {a.optionen.map((o, i) => i === 0

@@ -21,7 +21,7 @@ import { REGEL_ANKER } from "../anker.js";
 import { katalogProfileFuerRegel } from "../stand.js";
 import { ketteVoll, verlusteJeGlied, anteileAusHistorie, sollJeGliederVoll, profilSollAusGesamt, gliedAnzeige } from "./kette.js";
 import { wahrheitAn } from "../kettePremium/wahrheit.js";
-import { ausnahmen, zustandKacheln, ZEITRAEUME, zeitraumFenster } from "./ausnahmen.js";
+import { ausnahmen, zustandKacheln, ZEITRAEUME, zeitraumFenster, ausnahmenDeckel } from "./ausnahmen.js";
 import { leitstandPorten, refusText, useLeitstandDaten } from "./laden.js";
 import { leitstandAn } from "./schalter.js";
 import { premiumUeberallAn } from "../premium/schalter.js"; import LeitstandPremium from "../premium/LeitstandPremium.jsx";   // Z1 D1 (13.12)
@@ -136,7 +136,7 @@ export function LeitstandAnsicht({ daten, faelle = [], heute, jetzt = new Date()
     // fix:stundenkette_wahrheit_1213 : la file pas lue (faelle null) → « nicht gemessen », jamais « in Ordnung » ; AUS : comme hier
     const bed = faelle == null && wahrheitAn() ? bedingungenMessen([], v.einsaetze).map((b) => ({ ...b, faelle: null, stunden: null, ungelesen: true })) : bedingungenMessen(faelle || [], v.einsaetze);
     const soll = sollJeGliederVoll(daten.soll ? daten.soll.soll : [], anteileAusHistorie(daten.historie ? daten.historie.zeilen : []), { gemessen: v.gemessen });
-    const aus = ausnahmen(faelle, { einsaetze: v.einsaetze, fenster, katalogProfile: (regel) => katalogProfileFuerRegel(regel) });
+    const aus = ausnahmen(faelle, { einsaetze: v.einsaetze, fenster: { montag: fenster.montag, bis: fenster.bis }, deckel: ausnahmenDeckel(v.kette), katalogProfile: (regel) => katalogProfileFuerRegel(regel) });
     const gewichte = profilSollAusGesamt(v.kette, soll, bed);
     return { ...v, bed, soll, aus, gewichte, kacheln: zustandKacheln({ kette: v.kette, bed, aus, faelleGelesen: !(faelle == null && wahrheitAn()) }) };
   }, [daten, faelle, fenster.montag, fenster.bis, fenster.vorschau]);
@@ -278,7 +278,7 @@ export function LeitstandAnsicht({ daten, faelle = [], heute, jetzt = new Date()
                 <li key={a.regel} data-regel={a.regel}>
                   <div className="zlv-aus-kopf">
                     <b>{tt(a.text)}{a.faelle > 1 ? ` (${a.faelle})` : ""}</b>
-                    {a.stunden != null ? <span>{a.stundenArt === "geschaetzt" ? "≈ " : ""}{fmt(a.stunden)}</span> : <span data-art="faelle">{a.faelle} {tt(a.faelle === 1 ? "Fall" : "Fälle")}</span>}
+                    {a.stunden != null ? <span>{a.gedeckelt ? "≤ " : a.stundenArt === "geschaetzt" ? "≈ " : ""}{fmt(a.stunden)}</span> : <span data-art="faelle">{a.faelle} {tt(a.faelle === 1 ? "Fall" : "Fälle")}</span>}
                   </div>
                   <span className="zlv-meta">{a.profile.map((p) => <span key={p} className="zlv-marke">{tt(profilName(p))}</span>)}<AusnahmeAlter faelle={faelle} regel={a.regel} heute={heute} /></span>
                   <div className="zlv-reihe">

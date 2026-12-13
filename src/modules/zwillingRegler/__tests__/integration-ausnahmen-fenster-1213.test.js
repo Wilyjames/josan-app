@@ -7,7 +7,7 @@
 //  Témoin : sans fenêtre (l'appel d'hier), le cumul sans borne reparaît.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { ausnahmen, zustandKacheln, zeitraumFenster, fallTag, fensterPruefer } from "../leitstand/ausnahmen.js";
+import { ausnahmen, zustandKacheln, zeitraumFenster, fallTag, fensterPruefer, ausnahmenDeckel } from "../leitstand/ausnahmen.js";
 import { leitstandRechnen } from "../leitstandPremium/modell.js";
 import { STUNDEN_JE_FALL } from "../etape4/profilRegelkreis.js";
 
@@ -71,6 +71,41 @@ describe("les heures d'une exception : seulement dans la fenêtre", () => {
   it("le curseur déplace la borne : Nächste Woche compte les faits du 14 au 20", () => {
     const [a] = ausnahmen(faelle, { fenster: zeitraumFenster("naechste", HEUTE) });
     expect(a.stunden).toBe(tage.filter((t) => t >= "2026-12-14" && t <= "2026-12-20").length * H);
+  });
+});
+
+describe("le plafond : jamais plus d'heures que la semaine n'en porte (scène : 165 h contre 68 h beauftragt)", () => {
+  const kette = (b, g) => ({ glieder: [{ nr: 1, gemessen: b != null, wirksam: b }, { nr: 2, gemessen: g != null, wirksam: g }] });
+  it("le plafond : le plus grand de beauftragt et geplant mesurés ; rien de mesuré → pas de plafond", () => {
+    expect(ausnahmenDeckel(kette(68, 53))).toBe(68);
+    expect(ausnahmenDeckel(kette(40, 53))).toBe(53);
+    expect(ausnahmenDeckel(kette(null, null))).toBeNull();
+    expect(ausnahmenDeckel(null)).toBeNull();
+  });
+  const naechste = Array.from({ length: 21 }, (_, i) => pflicht(`2026-12-${String(14 + (i % 7)).padStart(2, "0")}`, { stunden: 7.85 }));
+  it("une exception au-delà du plafond : « ≤ » le plafond, ses Fälle intacts", () => {
+    const [a] = ausnahmen(naechste, { fenster: zeitraumFenster("naechste", HEUTE), deckel: 68 });
+    expect(a.stunden).toBe(68);
+    expect(a.gedeckelt).toBe(true);
+    expect(a.faelle).toBe(21);
+  });
+  it("témoin : sans plafond, 165 h pour une semaine de 68 h", () => {
+    const [a] = ausnahmen(naechste, { fenster: zeitraumFenster("naechste", HEUTE) });
+    expect(a.stunden).toBe(165.7);   // 21 × 7,85 h, arrondi au dixième à chaque ajout
+    expect(a.gedeckelt).toBe(false);
+  });
+  it("sous le plafond : rien ne change", () => {
+    const [a] = ausnahmen(naechste.slice(0, 3), { fenster: zeitraumFenster("naechste", HEUTE), deckel: 68 });
+    expect(a.stunden).toBe(23.7);
+    expect(a.gedeckelt).toBe(false);
+  });
+  it("la tuile : la somme des exceptions plafonnée aussi, et elle le dit", () => {
+    const aus = [{ regel: "a", stunden: 50, faelle: 3 }, { regel: "b", stunden: 40, faelle: 2 }];
+    const k = zustandKacheln({ kette: kette(68, 53), aus }).find((x) => x.key === "ausnahmen");
+    expect(k.wert).toBe(68);
+    expect(k.unter).toBe("2 mit Handlung · höchstens die Stunden der Woche");
+    const frei = zustandKacheln({ kette: kette(68, 53), aus: [{ regel: "a", stunden: 20, faelle: 1 }] }).find((x) => x.key === "ausnahmen");
+    expect([frei.wert, frei.unter]).toEqual([20, "1 mit Handlung"]);
   });
 });
 
