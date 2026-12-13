@@ -25,7 +25,7 @@ const MA = [{ id: "m1", name: "Person A (erfunden)" }, { id: "m2", name: "Person
 queryClient.setQueryData(["q2", "notation-fakten"], {
   verwaltung: { dokumentTypen: [{ id: "t1", name: "Staplerschein", kategorie: "qualifikation" }, { id: "t2", name: "Sicherungsposten-Nachweis", kategorie: "qualifikation" }],
     maDokumente: [{ id: "d1", mitarbeiterId: "m1", typId: "t1", ablaufAm: plus(-12) }, { id: "d2", mitarbeiterId: "m2", typId: "t2", ablaufAm: plus(-40) }] },
-  belegGlocken: [{ id: "beleg-fehlt:b1", an: "ma:m3", typ: "tankbeleg_fehlt", created_at: plus(-6) + "T08:00:00Z" }],
+  anfragen: [{ id: "a1", maId: "m3", transaktion: { betrag: 80, gesendetAm: plus(-13) + "T08:00:00Z" }, beleg: null }],
 });
 createRoot(document.getElementById("root")).render(
   <QueryClientProvider client={queryClient}><div className="shell"><aside className="side no-print" aria-label="Menü (Attrappe)" /><main className="main"><div className="content">

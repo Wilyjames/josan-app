@@ -74,8 +74,9 @@ elle se lisait, la ligne se lit au Verlauf.
 
 **AN (8) — 6.V4 Notation, des points objectifs proposés depuis les faits** : sur l'écran Notation, le bloc « Aus erfassten
 Fakten · nur Vorschläge ». Le barème connaît des sources objectives qu'aucune porte ne proposait ; seulement ce que l'app a
-déjà enregistré, par personne : la réclamation « Tankbeleg fehlt » encore ouverte (cloche de Kraftstoff, jamais son montant)
-et un Nachweis échu non renouvelé de la Personalakte planifiable (jamais un type médical). « LN verspätet » n'est pas
+déjà enregistré, par personne : une Kraftstoff-Anfrage dont le Beleg manque depuis au moins 7 jours (la règle du module,
+`belegFehltSeitTagen`, lue au Leitstand ; clé = l'Anfrage, refTabelle « fuelreq » — la MÊME que la mesure de la ligne 124 :
+un fait, une clé ; jamais un montant) et un Nachweis échu non renouvelé de la Personalakte planifiable (jamais un type médical). « LN verspätet » n'est pas
 enregistré par personne : rien n'est proposé, l'écran le dit. Un fait déjà proposé ou compté ne revient pas ; source
 désactivée ou à 0 point : rien. « Vorschlagen » crée une proposition (`notationRepository.faktVorschlagen`, compte Mitarbeiter
 refusé, une par fait, trace `notenvorschlag_erstellt`) qui rejoint « Notenpunkt vorgeschlagen » ; la décision (n°20,
@@ -83,6 +84,9 @@ refusé, une par fait, trace `notenvorschlag_erstellt`) qui rejoint « Notenpunk
 l'écran le dit. Fichiers : `src/modules/zwillingRegler/q2/notationFakten.js`, `q2/NotationFakten.jsx` ;
 `notation/repository.js` (la porte `faktVorschlagen` ajoutée, 2 lignes de la décision modifiées) ;
 `notation/components/StellungnahmeBereich.jsx` (4 lignes modifiées, 0 ajoutée). Scène : `notation/__tests__/browser/q2-fakten.html?q2=1`.
+
+Répartition avec MESURE (ligne 124, z1/mesure-1213), arbitrée par Z1 : une seule source qui PROPOSE — ce bloc
+(`faktVorschlagen` → `notenVorschlaege`) ; MESURE COMPTE (proposé, décidé, délai). Même fait = même clé (quelle + refId).
 
 **AUS** (absente, « aus », mal écrite) : les trois sortes d'hier, au caractère près ; le Brett d'hier, au caractère près
 (aucune lecture du plan).

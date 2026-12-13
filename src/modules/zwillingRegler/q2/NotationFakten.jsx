@@ -10,17 +10,18 @@ import { heuteIso, berlinDatum } from "../../../lib/dates.js";
 import { quelleLabel } from "../../notation/logic.js";
 import { notationRepository } from "../../notation/repository.js";
 import { verwaltungRepository } from "../../verwaltung/repository.js";
-import { notificationsRepository } from "../../notifications/repository.js";
+import { kraftstoffRepository } from "../../kraftstoff/repository.js";
 import { faktVorschlaege, NICHT_ERFASST } from "./notationFakten.js";
 
-/** Les faits, lus une fois : la Personalakte planifiable (types + échéances) et les réclamations de Tankbeleg ouvertes.
+/** Les faits, lus une fois : la Personalakte planifiable (types + échéances) et les Anfragen Kraftstoff (le Leitstand,
+ *  la lecture que le Cockpit et le nettoyage des cloches font déjà).
  *  Une source illisible = `null` (l'écran le dit), jamais une liste vide. */
 async function faktenLesen() {
   const [v, g] = await Promise.all([
     verwaltungRepository.uebersicht().catch(() => null),
-    notificationsRepository.meldungenVomTyp(["tankbeleg_fehlt"]).catch(() => null),
+    kraftstoffRepository.leitstand().catch(() => null),
   ]);
-  return { verwaltung: v && Array.isArray(v.maDokumente) ? v : null, belegGlocken: Array.isArray(g) ? g : null };
+  return { verwaltung: v && Array.isArray(v.maDokumente) ? v : null, anfragen: g && Array.isArray(g.anfragen) ? g.anfragen : null };
 }
 
 /** @param {{ notation:{ notenVorschlaege, bewertungEreignisse, regeln }, mitarbeiter:Array, darf:boolean, toast?:Function,
@@ -32,7 +33,7 @@ export default function NotationFakten({ notation, mitarbeiter = [], darf = fals
   if (!f) return null;
   const v = f.verwaltung;
   const liste = faktVorschlaege({ maDokumente: v ? v.maDokumente : [], dokumentTypen: v ? v.dokumentTypen : [],
-    belegGlocken: f.belegGlocken || [], heute: heuteIso(), regeln: notation.regeln,
+    anfragen: f.anfragen || [], heute: heuteIso(), regeln: notation.regeln,
     notenVorschlaege: notation.notenVorschlaege, ereignisse: notation.bewertungEreignisse,
     mitarbeiter: mitarbeiter.length ? mitarbeiter : null });
   const name = (id) => (mitarbeiter.find((m) => m.id === id) || {}).name || id;
@@ -68,7 +69,7 @@ export default function NotationFakten({ notation, mitarbeiter = [], darf = fals
           </div>
         ) : <div className="fns">{tt("Keine erfassten Fakten ohne Vorschlag.")}</div>}
         {!v ? <div className="fns" role="status">{tt("Personalakte nicht gelesen — abgelaufene Nachweise werden nicht gezeigt.")}</div> : null}
-        {!f.belegGlocken ? <div className="fns" role="status">{tt("Tankbeleg-Erinnerungen nicht gelesen.")}</div> : null}
+        {!f.anfragen ? <div className="fns" role="status">{tt("Kraftstoff-Anfragen nicht gelesen — fehlende Tankbelege werden nicht gezeigt.")}</div> : null}
         <div className="fns">{NICHT_ERFASST.map((qq) => tt(quelleLabel(qq))).join(", ")}: {tt("wird pro Person nicht erfasst — kein Vorschlag.")}</div>
       </div>
     </section>

@@ -4,8 +4,10 @@
 //
 //  Le barème connaît trois sources objectives (DELTA_STANDARD : ln_verspaetung, tankbeleg_fehlt, dokument_verspaetung)
 //  qu'AUCUNE porte ne proposait. Ici, seulement ce que l'app a DÉJÀ enregistré, par personne :
-//   · tankbeleg_fehlt     : la réclamation « Tankbeleg fehlt » encore ouverte chez la personne (cloche `beleg-fehlt:<id>`,
-//                           posée par Kraftstoff ; jamais son montant) ;
+//   · tankbeleg_fehlt     : une Kraftstoff-Anfrage (state:fuelreq) dont le Beleg manque depuis au moins 7 jours, selon LA
+//                           règle du module (kraftstoff/logic.js#belegFehltSeitTagen) ; clé = l'Anfrage (refTabelle
+//                           « fuelreq », refId = son id), la même que la mesure de MESURE (ligne 124) : un fait, une clé ;
+//                           jamais un montant ;
 //   · dokument_verspaetung: un Nachweis de la Personalakte planifiable échu et non renouvelé (aucune pièce du même type,
 //                           valable ou sans échéance, pour la même personne) ; jamais un type médical (ni nom ni date) ;
 //   · ln_verspaetung      : l'app n'enregistre pas de retard de LN PAR PERSONNE → rien n'est proposé, l'écran le dit.
@@ -14,6 +16,9 @@
 // ============================================================
 import { deltaFuer } from "../../notation/logic.js";
 import { istMedizinisch } from "../../verwaltung/logic.js";
+import { belegFehltSeit, belegFehltSeitTagen } from "../../kraftstoff/logic.js";
+
+export const BELEG_REIFE_TAGE = 7;   // même seuil que la mesure (MESURE ligne 124)
 
 export const FAKT_QUELLEN = Object.freeze(["tankbeleg_fehlt", "dokument_verspaetung"]);
 export const NICHT_ERFASST = Object.freeze(["ln_verspaetung"]);
@@ -21,11 +26,11 @@ export const NICHT_ERFASST = Object.freeze(["ln_verspaetung"]);
 const tag = (v) => (/^\d{4}-\d{2}-\d{2}/.test(String(v || "")) ? String(v).slice(0, 10) : null);
 
 /**
- * @param {{ maDokumente?:Array, dokumentTypen?:Array, belegGlocken?:Array, heute:string, regeln?:object,
+ * @param {{ maDokumente?:Array, dokumentTypen?:Array, anfragen?:Array, jetzt?:Date, heute:string, regeln?:object,
  *           notenVorschlaege?:Array, ereignisse?:Array, mitarbeiter?:Array }} p
  * @returns {Array<{ key, mitarbeiterId, quelle, delta, refTabelle, refId, notiz, seit:string|null }>}
  */
-export function faktVorschlaege({ maDokumente = [], dokumentTypen = [], belegGlocken = [], heute = "", regeln = null,
+export function faktVorschlaege({ maDokumente = [], dokumentTypen = [], anfragen = [], jetzt = new Date(), heute = "", regeln = null,
   notenVorschlaege = [], ereignisse = [], mitarbeiter = null } = {}) {
   const h = tag(heute);
   const bekannt = new Set([...(notenVorschlaege || []), ...(ereignisse || [])]
@@ -38,11 +43,14 @@ export function faktVorschlaege({ maDokumente = [], dokumentTypen = [], belegGlo
     if (!delta) return;
     raus.push({ ...x, key: `${x.quelle}|${x.refId}`, delta });
   };
-  for (const g of belegGlocken || []) {
-    const m = /^ma:(.+)$/.exec(String((g && g.an) || ""));
-    if (!g || g.typ !== "tankbeleg_fehlt" || !m || !g.id) continue;
-    nimm({ mitarbeiterId: m[1], quelle: "tankbeleg_fehlt", refTabelle: "notifications", refId: g.id,
-      notiz: "Tankbeleg fehlt — Erinnerung offen", seit: tag(g.created_at || g.createdAt) });
+  for (const a of anfragen || []) {
+    if (!a || !a.id || !a.maId || a.deletedAt) continue;
+    const tage = belegFehltSeitTagen(a, jetzt);
+    if (tage == null || tage < BELEG_REIFE_TAGE) continue;
+    const ab = belegFehltSeit(a, jetzt);
+    const reif = ab ? new Date(ab.getTime() + BELEG_REIFE_TAGE * 86400000).toISOString() : null;
+    nimm({ mitarbeiterId: String(a.maId).trim(), quelle: "tankbeleg_fehlt", refTabelle: "fuelreq", refId: a.id,
+      notiz: `Tankbeleg fehlt seit ${tage} Tagen`, seit: tag(reif) });
   }
   if (h) {
     const typen = new Map((dokumentTypen || []).filter(Boolean).map((t) => [t.id, t]));

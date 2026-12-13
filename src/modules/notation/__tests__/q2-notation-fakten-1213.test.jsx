@@ -34,22 +34,29 @@ const DOKS = [
   { id: "d4", mitarbeiterId: "m1", typId: "t-g25", ablaufAm: "2026-01-01" },                // médical : jamais
   { id: "d5", mitarbeiterId: "m3", typId: "t-stapler", ablaufAm: "2026-12-20" },            // encore valable
 ];
-const GLOCKEN = [{ id: "beleg-fehlt:b7", an: "ma:m3", typ: "tankbeleg_fehlt", created_at: "2026-12-02T08:00:00Z", text: "Für die Zahlung von 80,00 € fehlt noch der Beleg." },
-  { id: "x", an: "dispo:kraftstoff", typ: "tankbeleg_fehlt" }];
+const JETZT = new Date("2026-12-13T10:00:00Z");
+/** Anfragen Kraftstoff (forme du Leitstand) : argent parti, Beleg absent depuis 11 jours (fait) / 3 jours (pas mûr) /
+ *  versement à 0 € (chasse close) / Beleg là. */
+const ANFRAGEN = [
+  { id: "a7", maId: "m3", transaktion: { betrag: 80, gesendetAm: "2026-12-02T08:00:00Z" }, beleg: null },
+  { id: "a8", maId: "m1", transaktion: { betrag: 60, gesendetAm: "2026-12-10T08:00:00Z" }, beleg: null },
+  { id: "a9", maId: "m1", transaktion: { betrag: 0, gesendetAm: "2026-11-01T08:00:00Z" }, beleg: null },
+  { id: "a10", maId: "m1", transaktion: { betrag: 50, gesendetAm: "2026-11-01T08:00:00Z" }, beleg: { id: "b1", status: "eingereicht" } },
+];
 const karte = (k) => { schalterLeserSetzen(k ? () => k : null); _readFromFuerBank(k || {}); };
 
 describe("① le calcul : seulement des faits enregistrés", () => {
-  const f = (o = {}) => faktVorschlaege({ maDokumente: DOKS, dokumentTypen: TYPEN, belegGlocken: GLOCKEN, heute: HEUTE, ...o });
-  it("Tankbeleg-Erinnerung ouverte chez la personne, Nachweis échu non renouvelé — rien d'autre", () => {
+  const f = (o = {}) => faktVorschlaege({ maDokumente: DOKS, dokumentTypen: TYPEN, anfragen: ANFRAGEN, jetzt: JETZT, heute: HEUTE, ...o });
+  it("Tankbeleg manquant depuis ≥ 7 jours (règle du module, clé = l'Anfrage), Nachweis échu non renouvelé — rien d'autre", () => {
     const l = f();
-    expect(l.map((x) => x.key).sort()).toEqual(["dokument_verspaetung|d1", "tankbeleg_fehlt|beleg-fehlt:b7"]);
+    expect(l.map((x) => x.key).sort()).toEqual(["dokument_verspaetung|d1", "tankbeleg_fehlt|a7"]);
     expect(l.find((x) => x.quelle === "dokument_verspaetung")).toMatchObject({ mitarbeiterId: "m1", delta: -2, notiz: "Staplerschein abgelaufen, nicht erneuert", seit: "2026-11-30" });
-    expect(l.find((x) => x.quelle === "tankbeleg_fehlt")).toMatchObject({ mitarbeiterId: "m3", delta: -2, seit: "2026-12-02" });
+    expect(l.find((x) => x.quelle === "tankbeleg_fehlt")).toMatchObject({ mitarbeiterId: "m3", delta: -2, refTabelle: "fuelreq", refId: "a7", notiz: "Tankbeleg fehlt seit 11 Tagen", seit: "2026-12-09" });
     expect(JSON.stringify(l)).not.toMatch(/G25|€|80,00/);
   });
   it("déjà proposé ou déjà compté : ne revient pas ; source désactivée : rien ; personne inconnue : rien", () => {
-    expect(f({ notenVorschlaege: [{ quelle: "dokument_verspaetung", refId: "d1" }] }).map((x) => x.key)).toEqual(["tankbeleg_fehlt|beleg-fehlt:b7"]);
-    expect(f({ ereignisse: [{ quelle: "tankbeleg_fehlt", refId: "beleg-fehlt:b7" }] }).map((x) => x.key)).toEqual(["dokument_verspaetung|d1"]);
+    expect(f({ notenVorschlaege: [{ quelle: "dokument_verspaetung", refId: "d1" }] }).map((x) => x.key)).toEqual(["tankbeleg_fehlt|a7"]);
+    expect(f({ ereignisse: [{ quelle: "tankbeleg_fehlt", refId: "a7" }] }).map((x) => x.key)).toEqual(["dokument_verspaetung|d1"]);
     expect(f({ regeln: { aktiv: { tankbeleg_fehlt: false, dokument_verspaetung: false } } })).toEqual([]);
     expect(f({ mitarbeiter: [{ id: "m9" }] })).toEqual([]);
   });
@@ -77,7 +84,7 @@ describe("② la porte : proposer n'est pas poser", () => {
     await expect(notationRepository.faktVorschlagen({ mitarbeiterId: "m1", quelle: "manuell", refId: "x" })).rejects.toThrow("Unbekannte Quelle");
     await expect(notationRepository.faktVorschlagen({ mitarbeiterId: "m1", quelle: "tankbeleg_fehlt", refId: "" })).rejects.toThrow("Ohne erfassten Fakt");
     setVerlaufAkteur({ name: "MA", rolle: "mitarbeiter", drole: "mitarbeiter" });
-    await expect(notationRepository.faktVorschlagen({ mitarbeiterId: "m1", quelle: "tankbeleg_fehlt", refId: "beleg-fehlt:b7" })).rejects.toThrow("Keine Berechtigung");
+    await expect(notationRepository.faktVorschlagen({ mitarbeiterId: "m1", quelle: "tankbeleg_fehlt", refId: "a7" })).rejects.toThrow("Keine Berechtigung");
   });
 });
 
@@ -95,7 +102,7 @@ describe("③ l'écran Notation", async () => {
     expect(gestern).not.toContain("notation.fakten");
     for (const k of [{ [Q2_SCHALTER]: "aus" }, { [Q2_SCHALTER]: "AN" }]) { karte(k); expect(rendre()).toBe(gestern); }
     karte({ [Q2_SCHALTER]: "an" });
-    queryClient.setQueryData(["q2", "notation-fakten"], { verwaltung: { maDokumente: DOKS, dokumentTypen: TYPEN }, belegGlocken: GLOCKEN });
+    queryClient.setQueryData(["q2", "notation-fakten"], { verwaltung: { maDokumente: DOKS, dokumentTypen: TYPEN }, anfragen: ANFRAGEN });
     const an = rendre();
     const block = an.match(/<section class="sec" data-anker="notation\.fakten">[\s\S]*?<\/section>/)[0];
     expect(an.replace(block, "")).toBe(gestern);
@@ -107,19 +114,19 @@ describe("③ l'écran Notation", async () => {
     expect(block).not.toMatch(/G25|€|<select|type="date"/);
   });
   it("sources illisibles : l'écran le dit ; sans droit d'écrire : aucun geste", () => {
-    const h = renderToStaticMarkup(<QueryClientProvider client={queryClient}><NotationFakten notation={NO} mitarbeiter={MA} darf={false} fakten={{ verwaltung: null, belegGlocken: null }} /></QueryClientProvider>);
+    const h = renderToStaticMarkup(<QueryClientProvider client={queryClient}><NotationFakten notation={NO} mitarbeiter={MA} darf={false} fakten={{ verwaltung: null, anfragen: null }} /></QueryClientProvider>);
     expect(h).toContain("Personalakte nicht gelesen");
-    expect(h).toContain("Tankbeleg-Erinnerungen nicht gelesen");
-    const h2 = renderToStaticMarkup(<QueryClientProvider client={queryClient}><NotationFakten notation={NO} mitarbeiter={MA} darf={false} fakten={{ verwaltung: { maDokumente: DOKS, dokumentTypen: TYPEN }, belegGlocken: GLOCKEN }} /></QueryClientProvider>);
+    expect(h).toContain("Kraftstoff-Anfragen nicht gelesen");
+    const h2 = renderToStaticMarkup(<QueryClientProvider client={queryClient}><NotationFakten notation={NO} mitarbeiter={MA} darf={false} fakten={{ verwaltung: { maDokumente: DOKS, dokumentTypen: TYPEN }, anfragen: ANFRAGEN }} /></QueryClientProvider>);
     expect(h2).toContain("Staplerschein");
     expect(h2).not.toContain("Vorschlagen</button>");
   });
   it("une proposition de fait dit son fait ; la ponctualité garde sa ligne d'hier (minutes)", () => {
     karte(null);
-    H.no = { ...NO, notenVorschlaege: [...VS, { id: "v2", mitarbeiterId: "m3", quelle: "tankbeleg_fehlt", delta: -2, status: "vorgeschlagen", createdAt: "2026-12-11T07:00:00Z", notiz: "Tankbeleg fehlt — Erinnerung offen" }] };
+    H.no = { ...NO, notenVorschlaege: [...VS, { id: "v2", mitarbeiterId: "m3", quelle: "tankbeleg_fehlt", delta: -2, status: "vorgeschlagen", createdAt: "2026-12-11T07:00:00Z", notiz: "Tankbeleg fehlt seit 11 Tagen" }] };
     const h = rendre();
     expect(h).toContain("+12′");
-    expect(h).toContain("Tankbeleg fehlt — Erinnerung offen");
+    expect(h).toContain("Tankbeleg fehlt seit 11 Tagen");
     expect((h.match(/0′/g) || []).length).toBe(0);
   });
 });
