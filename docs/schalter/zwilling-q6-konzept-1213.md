@@ -1,0 +1,35 @@
+# zwilling:q6_konzept_1213
+
+**Clé** : `read_from["zwilling:q6_konzept_1213"] = "an"` (AUS par défaut). Z1, Q6 (13.12.2026) — contre-audit du concept
+(ch. 15 à 17, annexe). Clé **client** seulement (aucune migration, aucune porte serveur) : fiche seule.
+
+**Dépend de** : `zwilling:leitstand_voll_1213` (le Leitstand).
+
+**AN** : ch. 15 « chaque chiffre porte sa fraîcheur » — dans le Leitstand, chaque exception affiche l'âge de son plus
+ancien cas daté (« seit heute », « seit gestern », « seit n Tagen » ; mise en avant dès 3 jours). Un cas sans date
+n'affiche rien : aucun âge n'est inventé. Fichiers : `src/modules/zwillingRegler/q6/` (`schalter.js`, `alter.js`,
+`Frische.jsx`) ; une ligne dans `leitstand/Leitstand.jsx` (+ l'import en bas).
+
+**AUS** (absente, « aus », mal écrite) : le Leitstand d'hier, au caractère près.
+
+**Banc** : `src/modules/zwillingRegler/__tests__/q6-konzept-1213.test.jsx`. Scène : `leitstand/__tests__/browser/leitstand.html?q6=1`.
+
+**Retour** : retirer la clé de `read_from`. Rien côté serveur.
+
+Les corrections Q6 du Regler (Soll général comme objectif, effets croisés calculés) sont sous `zwilling:regler_premium_1213`
+(voir `zwilling-regler-premium-1213.md`).
+
+**Ajouts (13.12, demande Z1 après la fusion)** — sous la même clé, côté client seulement :
+- **Carte « vom Fakt zur Prognose »** (concept 16.4 / 16.6) dans le Leitstand premium (`zwilling:leitstand_premium_1213`) :
+  le fait (exception la plus chère de la semaine), la prévision (même cause sur les Schichten planifiées de la semaine
+  prochaine, goulot du plan), les options classées avec un seul bouton principal. Sans plan pour la semaine prochaine :
+  « Keine Prognose », aucun chiffre estimé. Fichiers : `q6/prognose.js`, `q6/FaktenPrognose.jsx`.
+- **Onglet « Einstellen » du Regler** (concept 15.14 / 15.15) : une carte par profil, au plus trois éléments — Ziel (Soll du
+  maillon principal, via `sollSetzen`), Vertretung (via `vertretungSetzen`), Selbstständigkeit (état des niveaux ; le réglage
+  ligne par ligne reste dans son onglet). Fichiers : `q6/einstellen.js`, `q6/Einstellen.jsx`, `q6/stil.js` ; deux lignes
+  dans `etape7/ReglerSeite.jsx` (+ l'import en bas).
+- Banc : `src/modules/zwillingRegler/__tests__/q6-einstellen-prognose-1213.test.jsx`. Scènes : `hotfix-regler.html?tab=einstellen&premium=1&q6=1`,
+  `leitstand.html?s=leitstand&premium=1&q6=1`. Captures : `docs/z1-rapports/captures-q6-1213/` (`einstellen-*`, `fakt-prognose-*`).
+- **LN incomplet dans l'impact d'une absence** (concept 16.2) : `src/lib/impakt.js#abwesenheitsImpakt` ajoute, clé AN,
+  les Leistungsnachweise touchés (un par chantier et jour des Schichten de la personne, annulées exclues) et la proposition
+  « Ersatz auch im Leistungsnachweis eintragen ». Aucun motif médical. AUS : identique. Banc : `src/lib/__tests__/q6-impakt-ln-1213.test.js`.

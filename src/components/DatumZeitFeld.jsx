@@ -47,7 +47,7 @@ export default function DatumZeitFeld({ value, onChange, min, max, disabled, cla
       <DatumFeld className={feldKlasse} id={id} ref={ref} value={datum} min={minD} max={maxD} disabled={disabled} autoFocus={autoFocus}
         aria-invalid={ungueltig || ohneDatum || undefined} aria-label={label} style={{ width: "100%", minWidth: 0 }}
         onChange={(e) => melden(e.target.value, zeit)} />
-      <ZeitFeld className={feldKlasse} value={zeit} disabled={disabled} aria-invalid={ungueltig} fehler={ohneZeit} aria-label={zeitLabel || tt("Uhrzeit")}
+      <ZeitFeld className={feldKlasse} value={zeit} disabled={disabled} aria-invalid={ungueltig} fehler={ohneZeit} aria-label={zeitLabel || tt("Uhrzeit")} max={maxD && datum === maxD ? teilen(max).zeit || undefined : undefined} min={minD && datum === minD ? teilen(min).zeit || undefined : undefined}   /* N2 (fusion 13.12) : l'heure bornée le jour de la borne, comme le natif */
         style={{ width: "100%", minWidth: 0 }}
         onChange={(e) => melden(datum, e.target.value)} />
     </span>
