@@ -65,12 +65,12 @@ const CSS = `
 
 /**
  * @param {{ daten, faelle, heute, jetzt, offen, soll, onGehZu, durchState? }} p
- * `durchState` : bancs et scènes ; sinon l'état lu par useConceptPlan (même lecture que les autres écrans du reste).
+ * `durchState`, `projektStart` : bancs et scènes ; sinon l'état lu par useConceptPlan (même lecture que les autres écrans du reste).
  */
-export default function KetteReste({ daten, faelle = [], heute = "", jetzt = new Date(), offen = null, soll = {}, onGehZu = null, durchState = undefined }) {
+export default function KetteReste({ daten, faelle = [], heute = "", jetzt = new Date(), offen = null, soll = {}, onGehZu = null, durchState = undefined, projektStart = null }) {
   const geladen = useConceptPlan(durchState === undefined);
   const durch = durchState !== undefined ? durchState : geladen ? geladen.durchState : null;
-  const [projekt, setProjekt] = useState(null);
+  const [projekt, setProjekt] = useState(projektStart);
   const rechnung = useMemo(() => {
     if (!daten || !Array.isArray(daten.weeks)) return null;
     const m = wochenMessen(daten.weeks, { lnState: daten.lnState, bis: heute, stand: daten.stand || null });
