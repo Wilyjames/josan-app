@@ -23,6 +23,7 @@
 //
 //  ÉTAT : ROUGE tant qu'un seul avis part sans destinataire.
 // ============================================================
+import { berlinZurueck } from "../lauf4/_berlin.js";   // rouge-t2 (13.12) : en premier — le joueur exige Europe/Berlin (spieler.mjs:92 zeitzonePruefen, les gestes portent l'heure de Berlin) ; sous TZ=UTC le jour du 26.11 tombait sur ce refus avant toute mesure (même geste que M9 01.12)
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { mkdtempSync, rmSync, writeFileSync, appendFileSync } from "node:fs";
 import { join } from "node:path";
@@ -152,6 +153,7 @@ describe("D1 · aucun avis ne part sans destinataire (le 26.11 réel)", () => {
   afterAll(() => {
     try { espion && espion.mockRestore(); } catch { /* déjà rendu */ }
     try { rmSync(TMP, { recursive: true, force: true }); } catch { /* part avec la machine */ }
+    berlinZurueck();   // rouge-t2 (13.12) : le fuseau d'avant le banc
   });
 
   it("⓪ la FORME de ce que le semeur repose, parce qu'un nom d'appelant ne dit pas pourquoi", async () => {

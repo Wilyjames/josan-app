@@ -77,21 +77,24 @@ export const GETRENNT = Object.freeze({
 /** Les leviers du ch. 11 et leur ligne du catalogue (null : le catalogue n'a pas de ligne propre pour ce geste). */
 const h = (text, katalog = null) => Object.freeze({ text, katalog });
 export const HEBEL = Object.freeze({
-  chefin: [h("Urlaubsantrag genehmigen / ablehnen"), h("Vorschuss genehmigen / ablehnen"), h("Wochenkontingent freigeben"), h("Planungs-Strategie wählen"), h("Abweichende Abrechnung „Gesehen“", "1b8ada00c9")],
-  teamleiter: [h("Aufgabe zuweisen", "d809c4ee38"), h("Abschließen (geprüft) / Unzureichend"), h("Fakt: Delegieren / Übernehmen", "4be9c1bcc7"), h("Ziel anlegen", "b16f9a99aa"), h("Organisation akzeptieren", "6671fab705")],
-  master: [h("Rechte und Rollen setzen"), h("Aufgabe löschen (mit Grund)", "0f402c4f19"), h("Wiederherstellen aus dem Papierkorb", "a743c8eedb"), h("Planungs-Strategie wählen")],
-  einsatzleiter: [h("Ersatz vorschlagen / Ersetzen", "e830962c32"), h("Plan senden", "b44dde27b1"), h("Krankmeldung bestätigen / ablehnen"), h("Anwesenheit qualifizieren", "c6e5ffb5a7"), h("Kasten durchgeführt")],
-  lohn: [h("Ist-Zeit „Freigeben“"), h("Vorschuss genehmigen / ablehnen"), h("Genehmigten Vorschuss vom Lohn abziehen", "33e0ec36bd"), h("Urlaubskonto prüfen", "dfdcf48c9e")],
-  verwaltung: [h("Nachweis erneuern", "7366d95638"), h("Mitarbeiter anlegen / ändern", "e460ad06d3"), h("BG-Unfallanzeige erstattet"), h("AU-Bescheinigung hochladen", "9225f958e5")],
-  lnb: [h("LN freigeben"), h("LN versenden (Vorschau, Senden)", "f4cbdba847"), h("Rücklauf prüfen / Korrektur anfordern", "b4644d6c6e"), h("Nachweis-Vorlage wählen")],
-  projektmanager: [h("Nachtrag erfassen / einreichen", "f56da55361"), h("Mehrleistung bestätigen", "4a6424522d"), h("Machbarkeit prüfen und entscheiden", "b87759d370"), h("Soll je Funktion setzen")],
-  kraftstoff: [h("Tankbeleg prüfen", "e291e8918a"), h("Tankgeld-Anfrage entscheiden"), h("Zuordnung freigeben / verwerfen", "9fe8ecdfdc"), h("An Lexoffice senden", "66067d9a10")],
-  fuhrpark: [h("Fahrzeug zuordnen / entziehen"), h("Übergabe dokumentieren", "b61c552329"), h("Schaden bearbeiten", "67512fcd0e"), h("Arbeitsunfall als bearbeitet markieren")],
-  material: [h("Bereitstellung bestätigen"), h("Rückgabe buchen", "db4cd05d4f"), h("Nachbestellen prüfen", "5bef0563d6"), h("Material einem Einsatz zuordnen", "f4c5874f55")],
-  unterkunft: [h("Entscheidung festhalten (Unterkunft oder Tankgeld)", "a6062708b3"), h("Belegung ändern", "40c54061b6"), h("Vertrag beenden / stornieren", "b2c50145a4"), h("Parameter bearbeiten")],
-  fahrgemeinschaft: [h("Vorschlag bestätigen (Fahrer, Fahrzeug, Treffpunkt)"), h("Vorschlag ablehnen", "e4fa86911d"), h("Gruppe neu bilden nach Planänderung", "8a0bd763f2")],
-  qm: [h("Nichtkonformität bewerten", "9ded7270dc"), h("Wirksamkeit prüfen"), h("Abschließen (geprüft) / Unzureichend"), h("Kontrolle vervollständigen", "d074bd5e4a"), h("Einweisung Pflicht setzen", "991b283ab2")],
-  statistiker: [h("Befund abschließen", "ff5ed4370f"), h("Pauschale setzen / entfernen"), h("Rechnung bezahlt / offen markieren")],
+  // Q4 (13.12, contre-audit ch. 11) : chaque levier porte la ligne du catalogue qui le nomme ET qui va à ce profil (v) —
+  // 25 leviers étaient dits « ohne eigene Zeile » alors que le catalogue a leur ligne, et 25 pointaient vers une ligne
+  // voisine (dont deux qui n'allaient même pas au profil). Banc : __tests__/q4-kapitel-9-11-1213.test.js.
+  chefin: [h("Urlaubsantrag genehmigen / ablehnen", "6b630ac89e"), h("Vorschuss genehmigen / ablehnen", "3924ddaa8a"), h("Wochenkontingent freigeben", "68f3fca140"), h("Planungs-Strategie wählen", "31bfacc2ca"), h("Abweichende Abrechnung „Gesehen“", "1b8ada00c9")],
+  teamleiter: [h("Aufgabe zuweisen", "9963932999"), h("Abschließen (geprüft) / Unzureichend", "fa27fd2776"), h("Fakt: Delegieren / Übernehmen", "d2ce10573c"), h("Ziel anlegen", "642aecef4b"), h("Organisation akzeptieren", "76cd42bd15")],
+  master: [h("Rechte und Rollen setzen", "d985d643d9"), h("Aufgabe löschen (mit Grund)", "0f402c4f19"), h("Wiederherstellen aus dem Papierkorb", "a048c593f9"), h("Planungs-Strategie wählen", "31bfacc2ca")],
+  einsatzleiter: [h("Ersatz vorschlagen / Ersetzen", "7b53b1dddf"), h("Plan senden", "75626bf8d8"), h("Krankmeldung bestätigen / ablehnen", "5366475675"), h("Anwesenheit qualifizieren", "c6e5ffb5a7"), h("Kasten durchgeführt", "7e1c2c2aad")],
+  lohn: [h("Ist-Zeit „Freigeben“", "5bae7798e1"), h("Vorschuss genehmigen / ablehnen", "3924ddaa8a"), h("Genehmigten Vorschuss vom Lohn abziehen", "33e0ec36bd"), h("Urlaubskonto prüfen", "d89f26f139")],
+  verwaltung: [h("Nachweis erneuern", "7366d95638"), h("Mitarbeiter anlegen / ändern", "e460ad06d3"), h("BG-Unfallanzeige erstattet", "c6b52e6016"), h("AU-Bescheinigung hochladen", "9225f958e5")],
+  lnb: [h("LN freigeben", "4e1eddfe3c"), h("LN versenden (Vorschau, Senden)", "adfcb2da0e"), h("Rücklauf prüfen / Korrektur anfordern", "08099938b4"), h("Nachweis-Vorlage wählen", "172629f8a7")],
+  projektmanager: [h("Nachtrag erfassen / einreichen", "f56da55361"), h("Mehrleistung bestätigen", "81f3da902f"), h("Machbarkeit prüfen und entscheiden", "37130478e9"), h("Soll je Funktion setzen", "b610deae35")],
+  kraftstoff: [h("Tankbeleg prüfen", "e53e959e43"), h("Tankgeld-Anfrage entscheiden", "945965b688"), h("Zuordnung freigeben / verwerfen", "4b8f44ef66"), h("An Lexoffice senden", "8045d199e3")],
+  fuhrpark: [h("Fahrzeug zuordnen / entziehen", "0cbe5a38d1"), h("Übergabe dokumentieren", "b61c552329"), h("Schaden bearbeiten", "67512fcd0e"), h("Arbeitsunfall als bearbeitet markieren", "825ae083a4")],
+  material: [h("Bereitstellung bestätigen", "c31efc3c4f"), h("Rückgabe buchen", "db4cd05d4f"), h("Nachbestellen prüfen", "cd6faebfd4"), h("Material einem Einsatz zuordnen", "a0d27986e5")],
+  unterkunft: [h("Entscheidung festhalten (Unterkunft oder Tankgeld)", "fd63bfef84"), h("Belegung ändern", "40c54061b6"), h("Vertrag beenden / stornieren", "f86fbda479"), h("Parameter bearbeiten", "718e82e51d")],
+  fahrgemeinschaft: [h("Vorschlag bestätigen (Fahrer, Fahrzeug, Treffpunkt)", "a0de82e8b3"), h("Vorschlag ablehnen", "efea7caf12"), h("Gruppe neu bilden nach Planänderung", "8a0bd763f2")],
+  qm: [h("Nichtkonformität bewerten", "9ded7270dc"), h("Wirksamkeit prüfen", "a366317ea7"), h("Abschließen (geprüft) / Unzureichend", "fa27fd2776"), h("Kontrolle vervollständigen", "e7d22331bf"), h("Einweisung Pflicht setzen", "7d9537485f")],
+  statistiker: [h("Befund abschließen", "b7dec4297d"), h("Pauschale setzen / entfernen", "74db4028cb"), h("Rechnung bezahlt / offen markieren", "9b719d8893")],
 });
 
 // ------------------------------------------------------------
@@ -219,7 +222,8 @@ export function zieleDefinition(profil) {
 /**
  * @param profil   code du profil
  * @param kompass  sa file (kompassFuerProfil) : { gelesen, aufgaben, stumm }
- * @param ctx      { heute, jetzt, fristen, quellen: { ziele, befunde, vorschuss, lv_erschoepft }, einsaetze, gewicht, katalogGibt }
+ * @param ctx      { heute, jetzt, fristen, quellen: { ziele, befunde, vorschuss, lv_erschoepft }, einsaetze, gewicht, katalogGibt, gesamt }
+ *   gesamt (Q4) : regelkreisLesen(profil, règles, monde) → une règle donnée à un autre profil se mesure sur la file entière.
  *   katalogGibt(regel) → false : la règle n'est plus donnée au profil par le catalogue → l'objectif est « nicht gemessen ».
  * @returns null | { profil, rolle, gelesen, ziele:[{id,text,stand,faelle,spaet,imTakt,unbekannt,stunden,stundenArt,schwelle,grund}],
  *   stunden, stundenArt, faelle, aktionen:[≤3], hebel:[{text,katalog}], gewicht, alleWahr }
@@ -246,7 +250,19 @@ export function profilZieleVoll(profil, kompass, ctx = {}) {
     let messbar = false;
     if (zl.regeln.length) {
       if (!gelesen || zl.regeln.some((r) => stumm.has(r))) return { ...basis, stand: "nicht_gemessen", grund: "Die Liste ist noch nicht gelesen." };
-      if (!zl.regeln.some((r) => gibt(r))) return { ...basis, stand: "nicht_gemessen", grund: "Der Katalog gibt diesem Profil den Fall nicht mehr." };
+      // Q4 (13.12, contre-audit ch. 11 — « tous se mesurent avec les données que l'app possède déjà ») : une règle que le
+      // catalogue donne à un AUTRE profil se mesure sur la file entière (`ctx.gesamt` = regelkreisLesen de
+      // lib/entscheidungen.js, droits compris), comme le correctif 13.12 de l'étape 4 ; jamais « erreicht » par une file qui
+      // n'aurait pas pu contenir le fait. Sans `ctx.gesamt` : comme avant.
+      const G = ctx.gesamt && typeof ctx.gesamt === "object" ? ctx.gesamt : null;
+      const fremd = zl.regeln.filter((r) => !gibt(r));
+      if (G && fremd.length) {
+        if (fremd.some((r) => !(G[r] && G[r].gemessen === true && Array.isArray(G[r].treffer)))) {
+          return { ...basis, stand: "nicht_gemessen", gesamt: true, grund: "Der Fall liegt bei einem anderen Profil und ist gerade nicht gelesen." };
+        }
+        faelle.push(...fremd.flatMap((r) => G[r].treffer));
+        basis.gesamt = true;
+      } else if (!zl.regeln.some((r) => gibt(r))) return { ...basis, stand: "nicht_gemessen", grund: "Der Katalog gibt diesem Profil den Fall nicht mehr." };
       faelle.push(...aufgaben.filter((a) => zl.regeln.includes(a.regel) && gibt(a.regel)));
       messbar = true;
     }
