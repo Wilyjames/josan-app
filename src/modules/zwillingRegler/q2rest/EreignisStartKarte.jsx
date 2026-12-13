@@ -31,13 +31,13 @@ function Start({ s, erst }) {
   return (
     <ZpZeile erst={erst} vorne={<span className="n3es-ikon" data-stand={st.stand}><Blitz /></span>}
       titel={s.name || s.ablauf} meta={tt(startMeta(s))} data-ablauf={s.ablauf} data-art={s.art}
-      rechts={<ZpStatus stand={st.stand}>{tt(st.wort)}</ZpStatus>}
+      rechts={<>{<ZpStatus stand={st.stand}>{tt(st.wort)}</ZpStatus>}{s.engpass ? <ZpStatus stand="warn">{tt("Engpass zuerst")}</ZpStatus> : null}</>}
       mehr={<p className="n3es-satz">{tt(st.satz)}</p>} />
   );
 }
 
 /** @param {{ lesen?: Function, start?: object, drole?: string }} props — `lesen`/`start`/`drole` : bancs et scène */
-export default function EreignisStartKarte({ lesen = ereignisStartsLesen, start = null, drole = null }) {
+export default function EreignisStartKarte({ lesen = ereignisStartsLesen, start = null, drole = null, glied = null }) {   // glied : N3 ligne 24
   const rolle = drole != null ? drole : (() => { try { const a = verlaufAkteur(); return (a && a.drole) || ""; } catch { return ""; } })();
   const darf = ereignisStartDarf(rolle);
   const [d, setD] = useState(start);
@@ -50,7 +50,7 @@ export default function EreignisStartKarte({ lesen = ereignisStartsLesen, start 
     return () => { lebt = false; };
   }, [darf, lesen, start, rolle]);
   if (!darf) return null;
-  const liste = d && !d.fehler && Array.isArray(d.starts) ? d.starts : [];
+  const liste = startsNachEngpass(d && !d.fehler && Array.isArray(d.starts) ? d.starts : [], glied);   // N3 ligne 24 : ce qui touche le goulot d'abord
   const sicht = alle ? liste : liste.slice(0, ZEIGEN);
   const laeuft = liste.filter((s) => s.gestartet).length;
   const wartet = liste.filter((s) => !s.gestartet && (s.stand === "offen" || s.stand === "ohne")).length;
@@ -89,3 +89,4 @@ export default function EreignisStartKarte({ lesen = ereignisStartsLesen, start 
     </Zp>
   );
 }
+import { startsNachEngpass } from "./engpassFuehrt.js";   // Z1 N3 (13.12) ligne 24
