@@ -9,8 +9,10 @@
 //   ④ les niveaux du moteur : niveau 2 sur le signal → le moteur pose le départ (mode test : « würde starten ») ; niveau 1
 //      (défaut) → la proposition attend son Ja ; paie (l'absence en est) → niveau 0, jamais ; le fait fermé → signal_weg
 //   ⑤ la lecture du bureau : GF / Administrator / Einsatzleitung (profil principal) ; autres → 42501 ; AUS → 55000
-//   ⑥ l'inverse : refusé sous la clé AN ; sinon les corps d'hier, la table et ses lignes restent
+//   ⑥ l'inverse : refusé sous la clé AN, et (INV 13.12) tant que 730000 / 730700 sont posées par-dessus ; dans l'ordre inverse
+//      strict, les corps d'hier, la table et ses lignes restent
 // ============================================================
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
@@ -203,7 +205,38 @@ describe("⑤ la lecture du bureau", () => {
   });
 });
 
+// INV (13.12, ordre Z1) : posées après 661000, elles redéfinissent zwilling_ereignis_melden (N4) ; l'inverse de 661000 refuse
+// (55000) tant que leur corps est en place — il n'efface plus en silence la clause « material » de 730700.
+const NACH_661000 = ["20261213730000_n4_zwilling_objekt_material", "20261213730700_n4_zwilling_ereignis_n3_material"]
+  .filter((f) => fs.existsSync(path.join(process.cwd(), `supabase/migrations/${f}.sql`)));
 describe("⑥ l'inverse", () => {
+  it("INV (13.12) témoin : les md5 « posé » de la garde sont ceux des trois corps du fichier 20261213661000", () => {
+    const mig = lies("supabase/migrations/20261213661000_n3_ereignis_start.sql");
+    const korpus = (name) => { const i = mig.lastIndexOf(`create or replace function public.${name}(`); const a = mig.indexOf("as $$", i) + 5; return mig.slice(a, mig.indexOf("$$;", a)); };
+    const md5 = (t) => crypto.createHash("md5").update(t, "utf8").digest("hex");
+    for (const [f, m] of [["zwilling_ereignis_melden", "0d48ec9c167bb57f0fc43baa28b6e9d0"], ["zwilling_ausfall_melden", "c8319918be12a10881b903ea50abd3ef"], ["netz_motor_ereignisse", "9a386f0a2c39d926b3823ce4ac2d6b5e"]]) {
+      expect(md5(korpus(f)), f).toBe(m);
+      expect(INV, f).toContain(`'${m}'`);
+    }
+  });
+  it("INV (13.12) contre-épreuve : 730700 posé par-dessus → 55000, les trois corps inchangés ; après 730700⁻¹ seul, encore 55000 (corps de 730000)", async () => {
+    const korpus = async () => (await q("select proname, md5(prosrc) m from pg_proc where pronamespace = 'public'::regnamespace and proname in ('zwilling_ereignis_melden', 'zwilling_ausfall_melden', 'netz_motor_ereignisse') order by 1"));
+    await db.exec("begin");
+    try {
+      await ohne(CLE);
+      expect(NACH_661000).toHaveLength(2);
+      expect((await eins("select prosrc from pg_proc where proname = 'zwilling_ereignis_melden'")).prosrc).toContain("zwilling_material_objekt_an");
+      const vor = await korpus();
+      await db.exec("savepoint s1");
+      await expect(db.exec(INV)).rejects.toMatchObject({ code: "55000", message: expect.stringContaining("redéfini") });
+      await db.exec("rollback to savepoint s1");
+      expect(await korpus()).toEqual(vor);
+      await db.exec(lies(`supabase/rollback/${NACH_661000[1]}_inverse.sql`));
+      await db.exec("savepoint s2");
+      await expect(db.exec(INV)).rejects.toMatchObject({ code: "55000", message: expect.stringContaining("redéfini") });
+      await db.exec("rollback to savepoint s2");
+    } finally { await db.exec("rollback"); }
+  });
   it("refusé sous la clé AN ; sinon les corps d'hier, la table et ses lignes restent", async () => {
     await db.exec("begin");
     try {
@@ -214,11 +247,16 @@ describe("⑥ l'inverse", () => {
     try {
       await ohne(CLE);
       const n = (await eins("select count(*)::int n from public.n3_ereignis_start")).n;
+      for (const f of NACH_661000.slice().reverse()) await db.exec(lies(`supabase/rollback/${f}_inverse.sql`));   // INV (13.12) : l'ordre inverse strict — ce qui est posé par-dessus d'abord
       await db.exec(INV);
       expect((await eins("select count(*)::int n from public.n3_ereignis_start")).n).toBe(n);
       expect((await eins("select to_regprocedure('public.n3_ereignis_start(text)') r")).r).toBeNull();
       const src = (await eins("select prosrc from pg_proc where proname = 'zwilling_ereignis_melden'")).prosrc;
       expect(src).not.toContain("N3 A5");
+      // les trois corps écrits = ceux d'avant 661000 (les md5 « hier » de la garde, mesurés au monde arrêté à 660900)
+      expect(await q("select proname, md5(prosrc) m from pg_proc where pronamespace = 'public'::regnamespace and proname in ('zwilling_ereignis_melden', 'zwilling_ausfall_melden', 'netz_motor_ereignisse') order by 1"))
+        .toEqual([{ proname: "netz_motor_ereignisse", m: "98a02d6ea9ba83ff986d9ab28b014f42" }, { proname: "zwilling_ausfall_melden", m: "09d2742869e40c97c34346f24ca0d45b" },
+          { proname: "zwilling_ereignis_melden", m: "9e94ae127903087ddf74d56b65e9eeb7" }]);
       expect((await eins("select prosrc from pg_proc where proname = 'netz_motor_ereignisse'")).prosrc).not.toContain("zwilling");
       await schalter({ [ZUSTAND]: "an" });
       expect(await melden("projektmanager", "neuer_auftrag", "projekt", "ffff000000000001")).toMatchObject({ id: "ereignis:neuer_auftrag:projekt:ffff000000000001" });
