@@ -7,7 +7,7 @@
 //   · la liste : statut par FORME (carré = dringend, triangle = wichtig, rond = Hinweis, pointillé = nicht gemessen) au
 //     lieu de pastilles « 1 / 1 / 2 » ambiguës ; le compte du fait dit « ×n » ; « Warum? » en frise.
 // ============================================================
-import { useState } from "react";
+import { useState } from "react"; import { simAbsichtSetzen } from "../q6/simAbsicht.js";   // Z1 · Q6 l.87 (13.12)
 import { tt } from "../../../i18n.js";
 import { warumKette, fadenObjekt } from "../etape5/gesten.js";
 import VerbundenKnopf from "../../smart/components/VerbundenKnopf.jsx";
@@ -61,7 +61,7 @@ export default function BandPremium({ s, view, drole, welt, go, listeOffen = fal
             <div className="zp-band-gesten">
               {s.beste ? <ZpAktion data-geste="beste-aktion" onClick={() => gehe(s.beste)}>{tt("Zuerst")}: {tt(s.beste.text)}</ZpAktion> : null}
               {s.faelle.length ? <ZpAktion art="sek" aria-expanded={liste} data-geste="liste" onClick={() => setListe(!liste)}>{tt(liste ? "Liste schließen" : `Was hier ansteht (${s.faelle.length})`)}</ZpAktion> : null}
-              {s.simulator ? <ZpAktion art="leise" data-geste="was-waere-wenn" onClick={() => { if (typeof go === "function") go(s.simulator.view); }}>{tt(s.simulator.text)}</ZpAktion> : null}
+              {s.simulator ? <ZpAktion art="leise" data-geste="was-waere-wenn" onClick={() => { simAbsichtSetzen(s.simulator); if (typeof go === "function") go(s.simulator.view); }}>{tt(s.simulator.text)}</ZpAktion> : null}
             </div>
           ) : null}
           {s.faelle.length && liste ? (

@@ -20,6 +20,7 @@ import { ZpKette, ZpStatus, ZpErst, ZpAktion } from "../premium/Teile.jsx";
 import { anteil, signiert, NF } from "../premium/zahlen.js";
 import { ReglerHuelle } from "./ZielePremium.jsx";
 import { gliederZiele, gliedTrend, querWirkung, gesamtZiel } from "./modellVoll.js";
+import { q1SollOptionen } from "../q1Konzept/rechnen.js";   // Q1 batch ① (zwilling:q1_konzept_1213) ; AUS : {}
 
 const QK = Object.freeze({ leitung: "von der Leitung", vertrag: "aus dem Vertrag", fristen: "aus Fristen", gesamt: "aus dem Gesamt-Soll", historie: "bester gehaltener Wert", start: "Startwert" });
 const EINHEIT = Object.freeze({ werktage: ["Werktag", "Werktage"], tage: ["Tag", "Tage"], stunden: ["Stunde", "Stunden"] });
@@ -72,6 +73,7 @@ function GliedZeile({ g, offen, setOffen, fristen, zuFrist, still = false, quer 
                       <small>{tt("wirkt auf")} {p.wirkt.map((n) => tt(GLIEDER[n - 1].label)).join(" → ")}</small></span>
                     <span className="zrv-hebel-wert">{f ? <><b>{wertText(f.wert, f.einheit)}</b><small>{tt("eingestellt")}</small></> : <><b>{wertText(p.hier, p.einheit)}</b><small>{tt("Standard")}</small></>}</span>
                     <button type="button" className="zpl-knopf" data-geste="glied-frist" onClick={() => zuFrist({ art: p.art, element: p.element, einheit: p.einheit })}>{tt("Frist einstellen")}</button>
+                    {q6An() ? <HebelRejeu p={p} /> : null}{/* Q6 15.11 : le rejeu serveur — AUS : rien */}
                   </li>
                 );
               })}
@@ -110,7 +112,7 @@ function GesamtKarte({ z, darf, porten, neu }) {
         <div className="zrv-wert">
           <input className="zrv-feld" type="text" inputMode="decimal" value={entwurf} onChange={(e) => setEntwurf(e.target.value.replace(/[^0-9.,]/g, ""))} placeholder={z.erreichbar != null ? NF.format(Math.round(z.erreichbar * 1000) / 10) : tt("Wert")} aria-label={tt("Neues Gesamt-Soll in Prozent")} />
           <span className="zpl-leise">%</span>
-          <button type="button" className="zpl-knopf" data-haupt="" data-geste="gesamt-soll" disabled={laeuft || !gueltig} onClick={setzen}>{tt("Gesamt-Soll setzen")}</button>
+          <button type="button" className="zpl-knopf" data-haupt="" data-geste="gesamt-soll" title={!gueltig ? tt("Bitte einen Wert zwischen 0 und 100 % eingeben.") : undefined} disabled={laeuft || !gueltig} onClick={setzen}>{tt("Gesamt-Soll setzen")}</button>
         </div>
       ) : <p className="zpl-leise">{tt("Nur die Leitung setzt das Gesamt-Soll.")}</p>}
       {meldung ? <p className="zpl-leise" role={meldung.fehler ? "alert" : "status"} {...(meldung.fehler ? { "data-ton": "fehler" } : {})}>{meldung.text}</p> : null}
@@ -123,7 +125,7 @@ export default function GliederPremium({ daten, lesen = null, zuFrist = () => {}
   const { daten: ls, neu } = useLeitstandDaten(heute, { lesen, profil: "regler" });
   const fristen = daten && Array.isArray(daten.fristen) ? daten.fristen : [];
   const anteile = useMemo(() => anteileAusHistorie(ls && ls.historie ? ls.historie.zeilen : []), [ls]);
-  const soll = useMemo(() => sollJeGliederVoll(ls && ls.soll ? ls.soll.soll : [], anteile), [ls, anteile]);
+  const soll = useMemo(() => sollJeGliederVoll(ls && ls.soll ? ls.soll.soll : [], anteile, q1SollOptionen(ls, heute)), [ls, anteile, heute]);   // Q1 #55/195 : rangs 2 et 3 (clé AUS : {})
   const m = useMemo(() => gliederZiele(anteile, soll), [anteile, soll]);
   const gz = useMemo(() => gesamtZiel(anteile, ls && ls.soll ? ls.soll.soll : []), [anteile, ls]);
   const [offen, setOffen] = useState(undefined);
@@ -161,6 +163,7 @@ export default function GliederPremium({ daten, lesen = null, zuFrist = () => {}
       </section> : null}
       {gz ? <GesamtKarte z={gz} darf={!!(ls.soll && ls.soll.darf_regeln === true)} porten={porten} neu={neu} /> : null}
       <section className="zpl-karte zrv-liste" aria-label={tt("Glieder")} data-anker="zwilling.regler.glieder">
+        {q6An() ? <style>{EINSTELLEN_CSS}</style> : null}
         <Teil auge="Glieder" titel={tt("Jedes Glied mit seinen Stellschrauben")}
           rechts={<p className="zpl-legende" aria-hidden="true"><span><i className="zpl-b-ist" />{tt("Ist")}</span><span><i className="zpl-l-soll" />{tt("Soll")}</span></p>} />
         <ul className="zrv-glieder">
@@ -171,3 +174,4 @@ export default function GliederPremium({ daten, lesen = null, zuFrist = () => {}
     </ReglerHuelle>
   );
 }
+import { q6An } from "../q6/schalter.js"; import { HebelRejeu } from "../q6/HebelRejeu.jsx"; import { EINSTELLEN_CSS } from "../q6/stil.js";   // Z1 · Q6 15.11 (13.12) : durchspielen par le serveur

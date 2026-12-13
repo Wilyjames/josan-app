@@ -7,17 +7,17 @@
 //  Aucun libellé allemand neuf : chacun existe déjà dans l'application.
 //  Banc : src/__tests__/fehler-zaehler-1130/fehler-zaehler-tafel.test.jsx
 // ============================================================
-import { memo, useState } from "react";
+import { Fragment, memo, useState } from "react";
 import { tt } from "../../../i18n.js";
-import { UEBERSICHT_TAGE, uebersichtLaden, UEBERSICHT_NICHT_ERLAUBT, uebersichtFehlerText } from "../clientFehler.js";   // AUDIT-FIX modB 08.12 (B05)
+import { UEBERSICHT_TAGE, uebersichtLaden, UEBERSICHT_NICHT_ERLAUBT, uebersichtFehlerText, meldungenLaden, mitMeldung } from "../clientFehler.js";   // AUDIT-FIX modB 08.12 (B05)
 
-function TafelInhalt({ darf = true }) {   // AUDIT-FIX modB 08.12 (B05) : `darf` = miroir de config.write (DiagnoseView) ; sans lui, rien n'est offert
+function TafelInhalt({ darf = true, client = null }) {   // N1 (13.12) : `client` = un client injecté (page de banc des captures) ; absent : le vrai   // AUDIT-FIX modB 08.12 (B05) : `darf` = miroir de config.write (DiagnoseView) ; sans lui, rien n'est offert
   const [zeilen, setZeilen] = useState(null);
   const [laeuft, setLaeuft] = useState(false);
   const [fehler, setFehler] = useState(null);
   const laden = async () => {
     setLaeuft(true); setFehler(null);
-    try { setZeilen(await uebersichtLaden()); }
+    try { const z = await uebersichtLaden(client); setZeilen(mitMeldung(z, z.length ? await meldungenLaden(client) : [])); }   // N1 (13.12) : le message de chaque refus
     catch (e) { setFehler(uebersichtFehlerText(e)); }   // B05 : une phrase, pas « 42501 »
     finally { setLaeuft(false); }
   };
@@ -39,9 +39,12 @@ function TafelInhalt({ darf = true }) {   // AUDIT-FIX modB 08.12 (B05) : `darf`
             <thead><tr><th>{tt("Tag")}</th><th>{tt("Ziel")}</th><th>SQLSTATE</th><th>{tt("Anzahl")}</th></tr></thead>
             <tbody>
               {zeilen.map((z) => (
-                <tr key={`${z.tag}|${z.ziel}|${z.sqlstate}`}>
-                  <td>{String(z.tag)}</td><td><code>{z.ziel}</code></td><td><code>{z.sqlstate}</code></td><td>{String(z.n)}</td>
-                </tr>
+                <Fragment key={`${z.tag}|${z.ziel}|${z.sqlstate}`}>
+                  <tr>
+                    <td>{String(z.tag)}</td><td><code>{z.ziel}</code></td><td><code>{z.sqlstate}</code></td><td>{String(z.n)}</td>
+                  </tr>
+                  {z.meldung && <tr data-anker="cf-meldung"><td colSpan={4} style={{ fontSize: "var(--fs-sm)", opacity: 0.8, overflowWrap: "anywhere", paddingTop: 0 }}>↳ {tt("Meldung")}: {z.meldung}</td></tr>}
+                </Fragment>
               ))}
             </tbody>
           </table>

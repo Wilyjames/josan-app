@@ -11,8 +11,11 @@
 // ============================================================
 import { useEffect, useState } from "react";
 import { leitstandAn, fristenWirkenAn } from "./schalter.js";
+import { q1KonzeptAn } from "../q1Konzept/q1Konzept.js";   // Q1 #42
+import { messungAn } from "../messung/schalter.js";   // MESURE (13.12) : clé zwilling:messung_alles_1213
 import { montagVon, montageZwischen, tagFuerMontag, sollLesen } from "../stundenKetteLaden.js";
 import { wochenZeile, ketteVoll } from "./kette.js";
+import { wahrheitAn } from "../kettePremium/wahrheit.js";
 
 async function echtesRpc(name, args) {
   const { supabase } = await import("../../../supabase.js");
@@ -38,6 +41,12 @@ export function leitstandPorten(rpc = echtesRpc) {
   const t = (n, a) => tor(n, a, rpc);
   return {
     historieLesen: () => t("zwilling_kette_woche_lesen", {}),
+    historieSpanne: (wochen = HISTORIE_WOCHEN) => t("zwilling_kette_woche_spanne", { p_wochen: wochen }),   // Q6 15.6 (clé zwilling:q6_konzept_1213)
+    hebelRejeu: (element, wert, tage = 28) => t("zwilling_hebel_rejeu", { p_element: element, p_wert: wert, p_tage: tage }),   // Q6 15.11 (clé zwilling:q6_konzept_1213)
+    ersatzOffen: () => t("zwilling_ersatz_offene", {}),   // Q6 16.3 (clé zwilling:q6_konzept_1213) : les Ausfälle ouverts, trois options chacun
+    vorausblickFakten: (wochen = 8) => t("zwilling_vorausblick_fakten", { p_wochen: wochen }),   // Q6 16.6 : la prévision tirée de la file
+    vorwarnungMelden: () => t("zwilling_vorwarnung_melden", {}),   // Q6 annexe 6 : un préavis avant l'écart (frist aujourd'hui / demain)
+    titulare: () => t("zwilling_q6_titulare", {}),   // Q6 15.14 : qui porte chaque profil (Leitung ; noms, absent sans motif)
     historieSchreiben: (montag, glieder) => t("zwilling_kette_woche_schreiben", { p_montag: montag, p_glieder: glieder }),
     async sollSetzen({ ziel, geste, wert = null, einheit = null, abgeleitet = null }) {
       const r = await t("zwilling_leitstand_soll_setzen", { p_ziel: ziel, p_geste: geste, p_wert: wert, p_einheit: einheit, p_abgeleitet: abgeleitet });
@@ -61,10 +70,13 @@ async function verlauf(aktion, ref, vorher, nachher) {
 const plus = (iso, n) => { const d = new Date(`${iso}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 
 async function wochenLesen3(heute) {
+  const mo = montagVon(heute);
+  return wochenLesenZwischen(plus(mo, -7), plus(mo, 7));
+}
+/** Les semaines du plan dont le lundi est entre `von` et `bis` (inclus). wochenLesen3 = ±1 semaine ; Q6 15.6 : la spanne du curseur. */
+async function wochenLesenZwischen(von, bis) {
   const { planungRepository, wochenLesen } = await import("../../../data/repositories/planung.js");
   const { dayDate, isoDay } = await import("../../../lib/dates.js");
-  const mo = montagVon(heute);
-  const von = plus(mo, -7), bis = plus(mo, 7);
   const idx = await planungRepository.listWeeks();
   if (!Array.isArray(idx)) return null;
   const gesucht = new Set(montageZwischen(von, bis).map(tagFuerMontag).filter(Boolean));
@@ -80,6 +92,25 @@ export function nurFreigabeStatus(ist) {
   for (const [k, v] of Object.entries(ist)) if (v && typeof v === "object") out[k] = { st: v.st != null ? String(v.st) : (v.abgleich != null ? String(v.abgleich) : "") };
   return out;
 }
+/** L'Ist-Zeit relevée ou non, par case — un simple témoin, aucune heure n'est gardée (fix:stundenkette_wahrheit_1213). */
+export function nurIstErfasst(ist) {
+  if (!ist || typeof ist !== "object") return null;
+  const out = {};
+  for (const [k, v] of Object.entries(ist)) if (v && typeof v === "object" && String(v.von || "").trim() && String(v.bis || "").trim()) out[k] = { von: "erfasst", bis: "erfasst" };
+  return out;
+}
+/**
+ * Revue d'intégration 13.12 (fix:stundenkette_wahrheit_1213) : les magasins du constat, lus EXPLICITEMENT (sGetStand) —
+ * une lecture tombée = null (« nicht gemessen »), jamais un zéro. Le Leitstand mesurait Durchgeführt depuis le marqueur
+ * global du plan, posé à {} au démarrage même quand la lecture tombe : 0 h affichées pour une semaine non saisie.
+ */
+export async function wahrLesenLeitstand({ stand = null, mitIst = true } = {}) {
+  const lies = stand || (await import("../../../lib/storage.js")).sGetStand;
+  const eins = async (k) => { try { const r = await lies(k, null); return r && !r.gefallen && r.wert && typeof r.wert === "object" ? r.wert : null; } catch { return null; } };
+  const [durch, ist, anwesen] = await Promise.all([eins("state:durchfuehrung"), mitIst ? eins("state:ist") : Promise.resolve(null), eins("state:anwesen")]);
+  return { durch, ist: nurIstErfasst(ist), anwesen };
+}
+
 /** Les Vorschuss-Anträge sans montant. */
 export const ohneBetrag = (antraege) => (Array.isArray(antraege) ? antraege.map((a) => (a ? { id: a.id, typ: a.typ, status: a.status, createdAt: a.createdAt, deletedAt: a.deletedAt } : a)) : null);
 
@@ -87,22 +118,50 @@ export const ohneBetrag = (antraege) => (Array.isArray(antraege) ? antraege.map(
  * Tout ce que lit le Leitstand complet. `porten`, `lesen` : bancs et scène.
  * → { weeks, lnState, istState, projekte, lvMeldungen, soll, historie, fristen, quellen, stand }
  */
-export async function leitstandLesen(heute, { porten = leitstandPorten(), profil = null } = {}) {
+export async function leitstandLesen(heute, { porten = leitstandPorten(), profil = null, standLeser = null, messungLeser = null } = {}) {
   const { sGet } = await import("../../../lib/storage.js");
   const sicher = (p) => p.catch(() => null);
   const leitung = profil == null || profil === "chefin" || profil === "master";
-  const [weeks, lnState, ist, lv, soll, hist, fr, koord, bef, antr] = await Promise.all([
-    sicher(wochenLesen3(heute)),
+  if (q6An() && porten.vorwarnungMelden) porten.vorwarnungMelden();   // Q6 annexe 6 : sans attendre — la porte ne lève jamais (tor), la lecture n'en dépend pas
+  const [weeks, lnState, ist, lv, soll, hist, fr, koord, bef, antr, ersatz, vorausblick] = await Promise.all([
+    sicher(q6An() ? (() => { const x = spanne(heute); return wochenLesenZwischen(x.von, x.bis); })() : wochenLesen3(heute)),   // Q6 15.6 : le curseur libre (AUS : ±1 semaine)
     sicher(sGet("state:ln", null)),
     leitung ? sicher(sGet("state:ist", null)) : Promise.resolve(null),
     leitung || profil === "projektmanager" ? sicher((async () => { const { lvCockpitLesen } = await import("../../projekte/lvCockpit.js"); return lvCockpitLesen(); })()) : Promise.resolve(null),
     sicher(sollLesen()),
-    porten.historieLesen(),
+    q6An() ? porten.historieSpanne() : porten.historieLesen(),   // Q6 15.6 : 26 semaines (AUS : 12, la porte d'hier)
     fristenWirkenAn() ? porten.fristenWirksam() : Promise.resolve(null),
     profil === "teamleiter" || profil === "chefin" ? sicher(sGet("state:koordination", null)) : Promise.resolve(null),
     profil === "statistiker" ? sicher(sGet("state:statistik_befunde", null)) : Promise.resolve(null),
     profil === "lohn" || profil === "chefin" ? sicher((async () => { const { sonstigeAntraegeRepository } = await import("../../antraege/repository.js"); return sonstigeAntraegeRepository.uebersicht(); })()) : Promise.resolve(null),
+    q6An() && porten.ersatzOffen ? sicher(porten.ersatzOffen()) : Promise.resolve(null),   // Q6 16.3 (AUS : rien n'est lu)
+    q6An() && porten.vorausblickFakten ? sicher(porten.vorausblickFakten()) : Promise.resolve(null),   // Q6 16.6 (AUS : rien n'est lu)
   ]);
+  const wahr = wahrheitAn() ? await wahrLesenLeitstand({ stand: standLeser, mitIst: leitung }) : null;
+  // Q1 #42 (zwilling:q1_konzept_1213) : qui est actif sans compte dans l'app (push_erreichbarkeit, plan.select) — les CLÉS seules
+  let kontoFehltMa;
+  if (leitung && q1KonzeptAn()) {
+    const e = await sicher((async () => { const { erreichbarkeitLesen } = await import("../../notifications/erreichbarkeit.js"); return erreichbarkeitLesen(); })());
+    kontoFehltMa = e && Array.isArray(e.ohne_konto) ? e.ohne_konto.map((x) => String((x && x.ma) || "")).filter(Boolean) : null;
+  }
+  // Q1 #56 (zwilling:q1_konzept_1213) : le Versandtermin des LN (ln_mail_einstellungen : projet, actif, Zeitplan) — rang 2 du
+  // Soll du maillon 5. Lu seulement si le versand automatique existe (ln:mail_ms_1203) ; refusé ou absent : null.
+  let lnVersand;
+  if (q1KonzeptAn()) {
+    lnVersand = await sicher((async () => {
+      const { lnMailAn } = await import("../../projekte/lnVersand/lnVersandDaten.js");
+      if (!lnMailAn()) return null;
+      const { supabase } = await import("../../../supabase.js");
+      const { data, error } = await supabase.from("ln_mail_einstellungen").select("projekt_key,aktiv,plan");
+      return error || !Array.isArray(data) ? null : data.map((x) => ({ projekt_key: String(x.projekt_key), aktiv: x.aktiv === true, plan: x.plan && typeof x.plan === "object" ? x.plan : {} }));
+    })());
+    if (lnVersand === undefined) lnVersand = null;
+  }
+  // MESURE (13.12, clé zwilling:messung_alles_1213) : AUS → rien lu, et l'objet rendu reste celui d'hier (pas de champ).
+  const mitMessung = messungAn();
+  const messung = mitMessung
+    ? await (messungLeser ? messungLeser({ profil, heute, lv }) : import("../messung/laden.js").then((m) => m.messungLesen(profil, { heute, lv }))).catch(() => null)
+    : null;
   let lvMeldungen = null;
   if (lv && Array.isArray(lv.projekte)) {
     try {
@@ -114,11 +173,14 @@ export async function leitstandLesen(heute, { porten = leitstandPorten(), profil
     weeks: Array.isArray(weeks) ? weeks : null,
     lnState: lnState && typeof lnState === "object" ? lnState : null,
     istState: nurFreigabeStatus(ist),
+    wahr,
     projekte: lv && Array.isArray(lv.projekte) ? lv.projekte : [],
     lvMeldungen,
     soll: soll && !soll.fehler ? soll : null,
     historie: hist && !hist.fehler ? hist : null,
     fristen: fr && !fr.fehler && Array.isArray(fr.fristen) ? fr.fristen : null,
+    ...(kontoFehltMa !== undefined ? { kontoFehltMa } : {}),   // Q1 #42 : clé AN seulement (AUS : la forme d'hier)
+    ...(lnVersand !== undefined ? { lnVersand } : {}),         // Q1 #56 : clé AN seulement
     quellen: {
       ziele: koord && Array.isArray(koord.ziele) ? koord.ziele : undefined,
       befunde: bef && Array.isArray(bef.befunde) ? bef.befunde : undefined,
@@ -126,6 +188,9 @@ export async function leitstandLesen(heute, { porten = leitstandPorten(), profil
       lv_erschoepft: lvMeldungen || undefined,
     },
     stand: new Date().toISOString(),
+    ...(q6An() ? { ersatz: Array.isArray(ersatz) ? ersatz : null,   // Q6 16.3 : AUS, ces clés n'existent pas (à l'octet)
+      vorausblick: vorausblick && !vorausblick.fehler && Array.isArray(vorausblick.regeln) ? vorausblick : null } : {}),   // Q6 16.6
+    ...(mitMessung ? { messung } : {}),
   };
 }
 
@@ -137,7 +202,7 @@ export async function vorwocheSichern(daten, heute, { porten = leitstandPorten()
   const { dayDate, isoDay } = await import("../../../lib/dates.js");
   const w = daten.weeks.filter((x) => { const m = x && x.monday ? dayDate(x.monday, 0) : null; return m && isoDay(m) === vor; });
   if (!w.length) return null;
-  const v = ketteVoll(w, { lnState: daten.lnState, istState: daten.istState, projekte: daten.projekte, bis: plus(vor, 6), stand: daten.stand });
+  const v = ketteVoll(w, { lnState: daten.lnState, istState: daten.istState, projekte: daten.projekte, bis: plus(vor, 6), stand: daten.stand, wahr: daten.wahr || null });
   if (!v.gemessen.has(1)) return null;
   return porten.historieSchreiben(vor, wochenZeile(vor, v.kette).glieder);
 }
@@ -184,3 +249,4 @@ export function useLeitstandDaten(heute, { lesen: eigen = null, profil = null, p
   }, [an, heute, lesen, profil, porten, n]);
   return { daten: d, neu: () => setN((x) => x + 1) };
 }
+import { q6An } from "../q6/schalter.js"; import { spanne, HISTORIE_WOCHEN } from "../q6/zeitraum.js";   // Z1 · Q6 15.6 (13.12) : le curseur libre

@@ -92,7 +92,7 @@ const S_BASIS = Object.freeze({
   h: { margin: 0, fontSize: "var(--t-kopf)", fontWeight: 800, color: "var(--tinte)", lineHeight: 1.25 },
   satz: { margin: 0, fontSize: "var(--fs-md)", fontWeight: 700, color: "var(--tinte)", lineHeight: 1.35 },
   text: { margin: 0, fontSize: "var(--fs-sm)", color: "var(--tinte)", lineHeight: 1.45 },
-  ic: { fontSize: "var(--fs-3xl)", lineHeight: 1, flex: "0 0 auto" },
+  ic: { fontSize: "1.5rem", lineHeight: 1, flex: "0 0 auto" },
   zeile: { display: "flex", gap: "var(--sp-3)", alignItems: "flex-start", minWidth: 0 },
   knoepfe: { display: "flex", flexWrap: "wrap", gap: "var(--sp-2)", minWidth: 0 },
   gross: { flex: "1 1 140px", minHeight: "52px", fontSize: "var(--fs-md)" },
@@ -489,7 +489,7 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
         <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-cockpit-lohn="">{tt(T.lohn)}</p>
       </div>
       {an.messung === true && an.leitung === true && daten && messung !== undefined ? <MessungKarte messung={messung} funktionen={funktionen} /> : null}{/* M9 (03.12) zwilling-messung : clé zwilling:messung_1203 (AUS : rien) */}
-      {expertenZu ? <ExpertenFalte onAuf={() => setExpertenAuf(true)} /> : (an.messung === true && an.leitung === true && daten && messung !== undefined ? <LernKarte ich={ich} messung={messung} modelle={modelle} funktionen={funktionen} /> : null)}{/* M10 (03.12) zwilling-lernen : clé zwilling:lernen_1203 et rôle Leitung (AUS : rien) */}   {/* HF4 (13.12) : sous la clé zwilling:digzw_premium_1213 (expertenFalte), le contenu expert replié derrière UN geste ; AUS : expertenZu faux, la ligne d'hier */}
+      {expertenZu ? <ExpertenFalte onAuf={() => setExpertenAuf(true)} /> : (an.messung === true && an.leitung === true && daten && messung !== undefined ? <LernKarte ich={ich} messung={messung} modelle={modelle} funktionen={funktionen} /> : null)}{/* M10 (03.12) zwilling-lernen : clé zwilling:lernen_1203 et rôle Leitung (AUS : rien) */}{/* HF4 (13.12) : sous la clé zwilling:digzw_premium_1213 (expertenFalte), le contenu expert replié derrière UN geste ; AUS : expertenZu faux, la ligne d'hier */}
       {!expertenZu && an.wasWaere === true && an.steuerung === true ? <WasWaereKarte modelle={modelle} funktionen={funktionen} laufend={laufendFehler ? null : laufend}
         zuordnungen={zuordnungen} heute={heute} {...(wasWaereKomplettAn() ? { komplett: true, messung, steuerungRepo, ...(funktionReglerHier(an, ich && ich.drole) ? { lastRepo: funktionLastRepository } : {}) } : {})} /> : null}{/* M9 (03.12) zwilling-was-waere : clé zwilling:was_waere_1203 et droit de la Steuerung (AUS : rien) ; M10 (04.12) T9 : + zwilling:was_waere_komplett_1204 (AUS : les props d'hier) ; M10-A16 (04.12) décision 14 : + lastRepo sous T7 (funktionReglerHier ; AUS : les props d'hier) */}
       {!expertenZu && funktionReglerHier(an, ich && ich.drole) ? <FunktionReglerKarte modelle={modelle} funktionen={funktionen} laufend={laufendFehler ? null : laufend} zuordnungen={zuordnungen} heute={heute} steuerungRepo={steuerungRepo} /> : null}{/* M10-A8 (04.12) lot T7 : clé zwilling:funktion_regler_1204, carte « Was wäre » et droit de la Steuerung, Leitung seule (AUS : rien) */}

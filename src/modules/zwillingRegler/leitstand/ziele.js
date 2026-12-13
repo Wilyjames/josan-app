@@ -18,6 +18,8 @@
 //  Pur. Aucune donnée de paie, aucune donnée de santé.
 // ============================================================
 import { PROFIL_REGELKREISE, STUNDEN_JE_FALL } from "../etape4/profilRegelkreis.js";
+import { q1KonzeptAn, nachEngpass } from "../q1Konzept/q1Konzept.js";   // Q1 #47 (zwilling:q1_konzept_1213) : le goulot d'abord ; AUS : rien
+import { extraZiele, messungZiel, messungFaelle, quelleZeile, nochKeineMessung, offeneGesten, MESSUNG_SCHWELLEN } from "../messung/ziele.js";   // MESURE (13.12) : clé zwilling:messung_alles_1213, seulement si ctx.messung
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 const isoTag = (s) => { const t = txt(s).slice(0, 10); return /^\d{4}-\d{2}-\d{2}$/.test(t) ? t : null; };
@@ -77,21 +79,24 @@ export const GETRENNT = Object.freeze({
 /** Les leviers du ch. 11 et leur ligne du catalogue (null : le catalogue n'a pas de ligne propre pour ce geste). */
 const h = (text, katalog = null) => Object.freeze({ text, katalog });
 export const HEBEL = Object.freeze({
-  chefin: [h("Urlaubsantrag genehmigen / ablehnen"), h("Vorschuss genehmigen / ablehnen"), h("Wochenkontingent freigeben"), h("Planungs-Strategie wählen"), h("Abweichende Abrechnung „Gesehen“", "1b8ada00c9")],
-  teamleiter: [h("Aufgabe zuweisen", "d809c4ee38"), h("Abschließen (geprüft) / Unzureichend"), h("Fakt: Delegieren / Übernehmen", "4be9c1bcc7"), h("Ziel anlegen", "b16f9a99aa"), h("Organisation akzeptieren", "6671fab705")],
-  master: [h("Rechte und Rollen setzen"), h("Aufgabe löschen (mit Grund)", "0f402c4f19"), h("Wiederherstellen aus dem Papierkorb", "a743c8eedb"), h("Planungs-Strategie wählen")],
-  einsatzleiter: [h("Ersatz vorschlagen / Ersetzen", "e830962c32"), h("Plan senden", "b44dde27b1"), h("Krankmeldung bestätigen / ablehnen"), h("Anwesenheit qualifizieren", "c6e5ffb5a7"), h("Kasten durchgeführt")],
-  lohn: [h("Ist-Zeit „Freigeben“"), h("Vorschuss genehmigen / ablehnen"), h("Genehmigten Vorschuss vom Lohn abziehen", "33e0ec36bd"), h("Urlaubskonto prüfen", "dfdcf48c9e")],
-  verwaltung: [h("Nachweis erneuern", "7366d95638"), h("Mitarbeiter anlegen / ändern", "e460ad06d3"), h("BG-Unfallanzeige erstattet"), h("AU-Bescheinigung hochladen", "9225f958e5")],
-  lnb: [h("LN freigeben"), h("LN versenden (Vorschau, Senden)", "f4cbdba847"), h("Rücklauf prüfen / Korrektur anfordern", "b4644d6c6e"), h("Nachweis-Vorlage wählen")],
-  projektmanager: [h("Nachtrag erfassen / einreichen", "f56da55361"), h("Mehrleistung bestätigen", "4a6424522d"), h("Machbarkeit prüfen und entscheiden", "b87759d370"), h("Soll je Funktion setzen")],
-  kraftstoff: [h("Tankbeleg prüfen", "e291e8918a"), h("Tankgeld-Anfrage entscheiden"), h("Zuordnung freigeben / verwerfen", "9fe8ecdfdc"), h("An Lexoffice senden", "66067d9a10")],
-  fuhrpark: [h("Fahrzeug zuordnen / entziehen"), h("Übergabe dokumentieren", "b61c552329"), h("Schaden bearbeiten", "67512fcd0e"), h("Arbeitsunfall als bearbeitet markieren")],
-  material: [h("Bereitstellung bestätigen"), h("Rückgabe buchen", "db4cd05d4f"), h("Nachbestellen prüfen", "5bef0563d6"), h("Material einem Einsatz zuordnen", "f4c5874f55")],
-  unterkunft: [h("Entscheidung festhalten (Unterkunft oder Tankgeld)", "a6062708b3"), h("Belegung ändern", "40c54061b6"), h("Vertrag beenden / stornieren", "b2c50145a4"), h("Parameter bearbeiten")],
-  fahrgemeinschaft: [h("Vorschlag bestätigen (Fahrer, Fahrzeug, Treffpunkt)"), h("Vorschlag ablehnen", "e4fa86911d"), h("Gruppe neu bilden nach Planänderung", "8a0bd763f2")],
-  qm: [h("Nichtkonformität bewerten", "9ded7270dc"), h("Wirksamkeit prüfen"), h("Abschließen (geprüft) / Unzureichend"), h("Kontrolle vervollständigen", "d074bd5e4a"), h("Einweisung Pflicht setzen", "991b283ab2")],
-  statistiker: [h("Befund abschließen", "ff5ed4370f"), h("Pauschale setzen / entfernen"), h("Rechnung bezahlt / offen markieren")],
+  // Q4 (13.12, contre-audit ch. 11) : chaque levier porte la ligne du catalogue qui le nomme ET qui va à ce profil (v) —
+  // 25 leviers étaient dits « ohne eigene Zeile » alors que le catalogue a leur ligne, et 25 pointaient vers une ligne
+  // voisine (dont deux qui n'allaient même pas au profil). Banc : __tests__/q4-kapitel-9-11-1213.test.js.
+  chefin: [h("Urlaubsantrag genehmigen / ablehnen", "6b630ac89e"), h("Vorschuss genehmigen / ablehnen", "3924ddaa8a"), h("Wochenkontingent freigeben", "68f3fca140"), h("Planungs-Strategie wählen", "31bfacc2ca"), h("Abweichende Abrechnung „Gesehen“", "1b8ada00c9")],
+  teamleiter: [h("Aufgabe zuweisen", "9963932999"), h("Abschließen (geprüft) / Unzureichend", "fa27fd2776"), h("Fakt: Delegieren / Übernehmen", "d2ce10573c"), h("Ziel anlegen", "642aecef4b"), h("Organisation akzeptieren", "76cd42bd15")],
+  master: [h("Rechte und Rollen setzen", "d985d643d9"), h("Aufgabe löschen (mit Grund)", "0f402c4f19"), h("Wiederherstellen aus dem Papierkorb", "a048c593f9"), h("Planungs-Strategie wählen", "31bfacc2ca")],
+  einsatzleiter: [h("Ersatz vorschlagen / Ersetzen", "7b53b1dddf"), h("Plan senden", "75626bf8d8"), h("Krankmeldung bestätigen / ablehnen", "5366475675"), h("Anwesenheit qualifizieren", "c6e5ffb5a7"), h("Kasten durchgeführt", "7e1c2c2aad")],
+  lohn: [h("Ist-Zeit „Freigeben“", "5bae7798e1"), h("Vorschuss genehmigen / ablehnen", "3924ddaa8a"), h("Genehmigten Vorschuss vom Lohn abziehen", "33e0ec36bd"), h("Urlaubskonto prüfen", "d89f26f139")],
+  verwaltung: [h("Nachweis erneuern", "7366d95638"), h("Mitarbeiter anlegen / ändern", "e460ad06d3"), h("BG-Unfallanzeige erstattet", "c6b52e6016"), h("AU-Bescheinigung hochladen", "9225f958e5")],
+  lnb: [h("LN freigeben", "4e1eddfe3c"), h("LN versenden (Vorschau, Senden)", "adfcb2da0e"), h("Rücklauf prüfen / Korrektur anfordern", "08099938b4"), h("Nachweis-Vorlage wählen", "172629f8a7")],
+  projektmanager: [h("Nachtrag erfassen / einreichen", "f56da55361"), h("Mehrleistung bestätigen", "81f3da902f"), h("Machbarkeit prüfen und entscheiden", "37130478e9"), h("Soll je Funktion setzen", "b610deae35")],
+  kraftstoff: [h("Tankbeleg prüfen", "e53e959e43"), h("Tankgeld-Anfrage entscheiden", "945965b688"), h("Zuordnung freigeben / verwerfen", "4b8f44ef66"), h("An Lexoffice senden", "8045d199e3")],
+  fuhrpark: [h("Fahrzeug zuordnen / entziehen", "0cbe5a38d1"), h("Übergabe dokumentieren", "b61c552329"), h("Schaden bearbeiten", "67512fcd0e"), h("Arbeitsunfall als bearbeitet markieren", "825ae083a4")],
+  material: [h("Bereitstellung bestätigen", "c31efc3c4f"), h("Rückgabe buchen", "db4cd05d4f"), h("Nachbestellen prüfen", "cd6faebfd4"), h("Material einem Einsatz zuordnen", "a0d27986e5")],
+  unterkunft: [h("Entscheidung festhalten (Unterkunft oder Tankgeld)", "fd63bfef84"), h("Belegung ändern", "40c54061b6"), h("Vertrag beenden / stornieren", "f86fbda479"), h("Parameter bearbeiten", "718e82e51d")],
+  fahrgemeinschaft: [h("Vorschlag bestätigen (Fahrer, Fahrzeug, Treffpunkt)", "a0de82e8b3"), h("Vorschlag ablehnen", "efea7caf12"), h("Gruppe neu bilden nach Planänderung", "8a0bd763f2")],
+  qm: [h("Nichtkonformität bewerten", "9ded7270dc"), h("Wirksamkeit prüfen", "a366317ea7"), h("Abschließen (geprüft) / Unzureichend", "fa27fd2776"), h("Kontrolle vervollständigen", "e7d22331bf"), h("Einweisung Pflicht setzen", "7d9537485f")],
+  statistiker: [h("Befund abschließen", "b7dec4297d"), h("Pauschale setzen / entfernen", "74db4028cb"), h("Rechnung bezahlt / offen markieren", "9b719d8893")],
 });
 
 // ------------------------------------------------------------
@@ -219,7 +224,8 @@ export function zieleDefinition(profil) {
 /**
  * @param profil   code du profil
  * @param kompass  sa file (kompassFuerProfil) : { gelesen, aufgaben, stumm }
- * @param ctx      { heute, jetzt, fristen, quellen: { ziele, befunde, vorschuss, lv_erschoepft }, einsaetze, gewicht, katalogGibt }
+ * @param ctx      { heute, jetzt, fristen, quellen: { ziele, befunde, vorschuss, lv_erschoepft }, einsaetze, gewicht, katalogGibt, gesamt }
+ *   gesamt (Q4) : regelkreisLesen(profil, règles, monde) → une règle donnée à un autre profil se mesure sur la file entière.
  *   katalogGibt(regel) → false : la règle n'est plus donnée au profil par le catalogue → l'objectif est « nicht gemessen ».
  * @returns null | { profil, rolle, gelesen, ziele:[{id,text,stand,faelle,spaet,imTakt,unbekannt,stunden,stundenArt,schwelle,grund}],
  *   stunden, stundenArt, faelle, aktionen:[≤3], hebel:[{text,katalog}], gewicht, alleWahr }
@@ -236,17 +242,34 @@ export function profilZieleVoll(profil, kompass, ctx = {}) {
   const quellen = ctx.quellen || {};
   const einsaetze = ctx.einsaetze || [];
   const gezaehlt = new Map();   // id du fait → heures (un fait qui mesure deux objectifs ne compte qu'une fois)
-  const ziele = d.ziele.map((zl) => {
+  // MESURE (13.12, clé zwilling:messung_alles_1213) : ctx.messung = la lecture zwilling_messung_lesen (+ sources de l'écran).
+  // Absent (clé AUS) : M null, chaque ligne ci-dessous rend exactement ce qu'elle rendait.
+  const M = ctx.messung && typeof ctx.messung === "object" ? ctx.messung : null;
+  const ziele = (M ? [...d.ziele, ...extraZiele(profil)] : d.ziele).map((zl) => {
     const key = `${profil}:${zl.id}`;
-    const schwelle = schwelleFuer(profil, zl.id, ctx.fristen);
-    const quelle = QUELLE_ZIELE[key];
+    const mdef = M ? messungZiel(profil, zl.id) : null;
+    let schwelle = schwelleFuer(profil, zl.id, ctx.fristen);
+    if (!schwelle && mdef && MESSUNG_SCHWELLEN[key]) schwelle = { ...MESSUNG_SCHWELLEN[key], quelle: "konzept" };
+    const quelle = mdef ? null : QUELLE_ZIELE[key];
     const basis = { id: zl.id, text: zl.text, schwelle, faelle: null, spaet: null, imTakt: null, unbekannt: 0, stunden: null, stundenArt: null, grund: null };
-    if (!zl.regeln.length && !quelle) return { ...basis, stand: "nicht_messbar", grund: OHNE_QUELLE[key] || "Für dieses Ziel gibt es in der App noch keine Quelle." };
+    if (!zl.regeln.length && !quelle && !mdef) return { ...basis, stand: "nicht_messbar", grund: OHNE_QUELLE[key] || "Für dieses Ziel gibt es in der App noch keine Quelle." };
     let faelle = [];
     let messbar = false;
     if (zl.regeln.length) {
       if (!gelesen || zl.regeln.some((r) => stumm.has(r))) return { ...basis, stand: "nicht_gemessen", grund: "Die Liste ist noch nicht gelesen." };
-      if (!zl.regeln.some((r) => gibt(r))) return { ...basis, stand: "nicht_gemessen", grund: "Der Katalog gibt diesem Profil den Fall nicht mehr." };
+      // Q4 (13.12, contre-audit ch. 11 — « tous se mesurent avec les données que l'app possède déjà ») : une règle que le
+      // catalogue donne à un AUTRE profil se mesure sur la file entière (`ctx.gesamt` = regelkreisLesen de
+      // lib/entscheidungen.js, droits compris), comme le correctif 13.12 de l'étape 4 ; jamais « erreicht » par une file qui
+      // n'aurait pas pu contenir le fait. Sans `ctx.gesamt` : comme avant.
+      const G = ctx.gesamt && typeof ctx.gesamt === "object" ? ctx.gesamt : null;
+      const fremd = zl.regeln.filter((r) => !gibt(r));
+      if (G && fremd.length) {
+        if (fremd.some((r) => !(G[r] && G[r].gemessen === true && Array.isArray(G[r].treffer)))) {
+          return { ...basis, stand: "nicht_gemessen", gesamt: true, grund: "Der Fall liegt bei einem anderen Profil und ist gerade nicht gelesen." };
+        }
+        faelle.push(...fremd.flatMap((r) => G[r].treffer));
+        basis.gesamt = true;
+      } else if (!zl.regeln.some((r) => gibt(r))) return { ...basis, stand: "nicht_gemessen", grund: "Der Katalog gibt diesem Profil den Fall nicht mehr." };
       faelle.push(...aufgaben.filter((a) => zl.regeln.includes(a.regel) && gibt(a.regel)));
       messbar = true;
     }
@@ -254,6 +277,14 @@ export function profilZieleVoll(profil, kompass, ctx = {}) {
       const m = QUELLEN_MESSEN[quelle] ? QUELLEN_MESSEN[quelle](quellen[quelle], { heute }) : null;
       if (m) { faelle.push(...m.faelle); messbar = true; }
       else if (!zl.regeln.length) return { ...basis, stand: "nicht_gemessen", grund: "Die Quelle ist gerade nicht gelesen." };
+    }
+    if (mdef) {
+      const m = messungFaelle(mdef, M);
+      const qz = quelleZeile(mdef, m);
+      basis.grund = qz; basis.quelle = mdef.quelle; basis.gesten = [];
+      if (!m) { if (!zl.regeln.length) return { ...basis, stand: "nicht_gemessen", grund: `${qz} · gerade nicht gelesen` }; }
+      else if (m.leer) { if (!zl.regeln.length) return { ...basis, stand: "nicht_gemessen", grund: `${nochKeineMessung(m.seit)} · ${qz}` }; }
+      else { faelle.push(...m.faelle); messbar = true; basis.gesten = offeneGesten(m.faelle); }
     }
     if (!messbar) return { ...basis, stand: "nicht_gemessen" };
     let spaet = 0, imTakt = 0, unbekannt = 0, stunden = null, art = null;
@@ -271,11 +302,13 @@ export function profilZieleVoll(profil, kompass, ctx = {}) {
   let stunden = null, stundenArt = null;
   for (const { hh } of gezaehlt.values()) { stunden = R1((stunden || 0) + hh.h); if (stundenArt !== "geschaetzt") stundenArt = hh.art === "geschaetzt" ? "geschaetzt" : (stundenArt || hh.art); }
   const faelle = aufgaben.reduce((s, a) => s + anzahl(a), 0);
-  const aktionen = aufgaben.map((a) => ({ a, hh: stundenVoll(a, einsaetze) }))
-    .sort((x, y) => ((y.hh ? y.hh.h : -1) - (x.hh ? x.hh.h : -1)) || ((y.a.rang || 0) - (x.a.rang || 0)) || String(x.a.id).localeCompare(String(y.a.id)))
+  const sortiert = aufgaben.map((a) => ({ a, hh: stundenVoll(a, einsaetze) }))
+    .sort((x, y) => ((y.hh ? y.hh.h : -1) - (x.hh ? x.hh.h : -1)) || ((y.a.rang || 0) - (x.a.rang || 0)) || String(x.a.id).localeCompare(String(y.a.id)));
+  const aktionen = (ctx.engpass && q1KonzeptAn() ? nachEngpass(sortiert, ctx.engpass, (x) => x.a.regel) : sortiert)
     .slice(0, 3)
     .map(({ a, hh }) => ({ id: a.id, regel: a.regel, text: a.text, anzahl: anzahl(a), stunden: hh ? hh.h : null, stundenArt: hh ? hh.art : null, aktion: a.aktion || null }));
   const alleWahr = gelesen && !aufgaben.length && !stumm.size && ziele.every((x) => x.stand === "erreicht");
   return { profil, rolle: d.def.rolle, glied: d.def.glied || null, glieder: d.def.glieder || (d.def.glied ? [d.def.glied] : []), bedingung: d.def.bedingung || null,
-    regler: d.def.regler === true, gelesen, ziele, stunden, stundenArt, faelle, aktionen, hebel: HEBEL[profil] || [], gewicht: ctx.gewicht || null, alleWahr };
+    regler: d.def.regler === true, gelesen, ziele, stunden, stundenArt, faelle, aktionen, hebel: HEBEL[profil] || [], gewicht: ctx.gewicht || null, alleWahr,
+    ...(M ? { messung: true } : {}) };
 }

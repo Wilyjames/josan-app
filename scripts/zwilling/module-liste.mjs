@@ -13,10 +13,12 @@ const CAPTURE = new Set(["plan", "lohnmonat", "material", "unterkunft", "unbest"
 const zeilen = [];
 for (const [v, m] of Object.entries(MODUL_KARTE)) {
   if (m.ohneBand) { zeilen.push(`| ${v} | ${m.bereich} | ${m.modul} | vue du Zwilling elle-même — pas de seconde bande | — | — | — | — | banc |`); continue; }
-  const an = satzStand(v, { an: true }) === "fait";
-  const aus = satzStand(v, { an: false }) === "fait";
-  const stand = an ? (aus ? "fait (bande)" : "fait sous zwilling:modul_verhalten_1213") : "geplant";
   const ids = (VERHALTEN_JE_VIEW[v] || []).filter((i) => i !== "band");
+  // Z1 fusion (13.12) : un comportement « mitLeitstand » (HF3, gf_kette) exige AUSSI la clé du Leitstand — l'état « AN » l'allume et la nomme
+  const mitLeitstand = ids.some((i) => VERHALTEN[i] && VERHALTEN[i].mitLeitstand);
+  const an = satzStand(v, { an: true, leitstand: true }) === "fait";
+  const aus = satzStand(v, { an: false, leitstand: true }) === "fait";
+  const stand = an ? (aus ? "fait (bande)" : `fait sous zwilling:modul_verhalten_1213${mitLeitstand ? " et la clé du Leitstand" : ""}`) : "geplant";
   const verh = ids.length ? ids.map((i) => `\`${i}\`${VERHALTEN[i].codiert ? "" : " (à coder)"}`).join(", ") : "—";
   zeilen.push(`| ${v} | ${m.bereich} | ${m.modul} | ${m.satz}${m.schutz === "lohn" ? " **(avancement seul)**" : ""} | ${verh} | ${stand} | ${(m.faden || []).join(", ") || "—"} | ${m.simulator ? m.simulator.view : "—"} | ${CAPTURE.has(v) ? "banc + capture" : "banc"} |`);
 }

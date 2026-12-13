@@ -1,0 +1,38 @@
+MEIN REGELKREIS · UNTERKUNFT
+
+Bringt jede entsandte Person unter, ohne leere Betten zu bezahlen.
+2
+Ziele mit Abweichung
+Bedingung: Unterkunft
+Keine Aktion offen.
+Die Abweichungen stehen unter „Meine Ziele“.
+Meine Ziele
+2 Abweichungen
+
+Keine entfernte Schicht ohne Entscheidung Unterkunft oder Tankgeld
+
+erreicht
+
+Buchungen nach jeder Planänderung angepasst
+
+Frist: nach 2 Werktage · 1 im Takt · Quelle: Planänderungen × „Belegung angepasst“
+
+1 Fall
+Planänderung · KW 50
+Belegung angepasst
+Planänderung · KW 51
+Belegung angepasst
+
+Keine bezahlte Unterkunft ohne Belegung
+
+Quelle: Verträge × Belegungen (letzte 28 Nächte)
+
+1 Fall
+Danach
+nach freigegebenen Stunden
+Nichts weiter offen.
+Deine Hebel
+Entscheidung festhalten (Unterkunft oder Tankgeld)
+Belegung ändern
+Vertrag beenden / stornieren
+Parameter bearbeiten

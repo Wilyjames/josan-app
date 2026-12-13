@@ -25,7 +25,7 @@ import {
   ANTRAG_TYP, typInfo, statusInfo, antragFehler, antraegeVon,
   schichtStartIso, puenktlichkeitInfo, schonEingecheckt, schichtFindetStatt, checkinTagFehler, checkinRef, vorschussAbzugText,
 } from "../logic.js";
-import { CHECKIN_STATUS, checkinStatusStufe, aktuellerStatus, statusMelden, eigeneStatusLesen } from "../checkinStatus.js";   // 07.11. ma-checkin-ns (c)
+import { CHECKIN_STATUS, checkinStatusStufe, aktuellerStatus, statusMelden, eigeneStatusLesen } from "../checkinStatus.js"; import { tauschPruefungAn } from "../tauschPruefung1213.js"; import { MaTauschZusage } from "./TauschPruefung1213.jsx";   // N3 Q2 (13.12)   // 07.11. ma-checkin-ns (c)
 
 const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
 
@@ -489,12 +489,13 @@ export default function MaSonstigeAntraege({ me, mitarbeiter = [], week, weeks =
                       d'actions de la maison — 44 px, repli, et pleine largeur
                       chacune sous 390 px, pour qu'un doigt ganté ne dise
                       jamais oui à la place de non. */}
-                  <div className="kf-lt-akt">
-                    <button className="bst-ok" disabled={nurLesen || antwortet === a.id} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={() => kollegeAntwort(a, "ja")}>
+                  {(() => { const knoepfe = (q2Gesperrt) => (<div className="kf-lt-akt">
+                    <button className="bst-ok" disabled={nurLesen || antwortet === a.id} {...(q2Gesperrt ? { disabled: true } : {})} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={() => kollegeAntwort(a, "ja")}>
                       ✓ {tt("Ich tausche mit dir")}</button>
                     <button className="bst-nein solid" disabled={nurLesen || antwortet === a.id} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={() => kollegeAntwort(a, "nein")}>
                       ✕ {tt("Geht bei mir nicht")}</button>
-                  </div>
+                  </div>);
+                  return tauschPruefungAn() ? <MaTauschZusage a={a}>{knoepfe}</MaTauschZusage> : knoepfe(false); })()}{/* N3 Q2 (13.12) · clé n3:q2_reste_1213 : la Zusage vérifiée (fonction, Nachweis) — AUS : les boutons d'hier */}
                 </div>))}
             </div></div>
         </section>}

@@ -936,7 +936,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouer le même retour (même id) rend celui qui est rangé, sans seconde entrée ni seconde ligne de Verlauf",
-     "quelle": "src/modules/bestaetigung/repository.js:593"
+     "quelle": "src/modules/bestaetigung/repository.js:594"
     },
     {
      "porte": "rueckRepository.erfassen",
@@ -946,7 +946,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "whatsapp_rueckmeldung_erfasst",
-     "quelle": "src/modules/bestaetigung/repository.js:625"
+     "quelle": "src/modules/bestaetigung/repository.js:626"
     },
     {
      "porte": "rueckRepository.erfassen",
@@ -1137,7 +1137,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:warueck",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/bestaetigung/repository.js:703"
+      "clefQuelle": "src/modules/bestaetigung/repository.js:704"
      },
      {
       "was": "état final",
@@ -1174,7 +1174,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:warueck",
-      "clefQuelle": "src/modules/bestaetigung/repository.js:703"
+      "clefQuelle": "src/modules/bestaetigung/repository.js:704"
      },
      "endzustand": "la file state:warueck porte les deux retours (Mitarbeiter 2 et Mitarbeiter 7) : la seconde écriture, rejouée par sSeriell sur l'état frais, relit la file avant d'y ajouter le sien"
     }
@@ -1301,7 +1301,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "deux relances du même instant comptent pour un seul cran : le second appel saute les hommes déjà marqués à cet horodatage et n'écrit rien",
-     "quelle": "src/modules/bestaetigung/repository.js:581"
+     "quelle": "src/modules/bestaetigung/repository.js:582"
     },
     {
      "porte": "rueckRepository.erinnern",
@@ -1311,7 +1311,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "bestaetigung_erinnert",
-     "quelle": "src/modules/bestaetigung/repository.js:678"
+     "quelle": "src/modules/bestaetigung/repository.js:679"
     },
     {
      "porte": "rueckRepository.erinnern",
@@ -1490,7 +1490,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:erinner",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/bestaetigung/repository.js:769"
+      "clefQuelle": "src/modules/bestaetigung/repository.js:770"
      },
      {
       "was": "état final",
@@ -1527,7 +1527,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:erinner",
-      "clefQuelle": "src/modules/bestaetigung/repository.js:769"
+      "clefQuelle": "src/modules/bestaetigung/repository.js:770"
      },
      "endzustand": "state:erinner porte un cran pour Mitarbeiter 2, Mitarbeiter 7 et Mitarbeiter 4 : la seconde mutation, rejouée sur l'état frais, relit state:erinner avant d'y ajouter le sien"
     }
@@ -1650,7 +1650,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "un cas déjà entschieden n'est pas retranché : la porte rend le cas tel quel, sans changer entschieden_von ni entschieden_am",
-     "quelle": "src/modules/bestaetigung/repository.js:698"
+     "quelle": "src/modules/bestaetigung/repository.js:699"
     },
     {
      "porte": "rueckRepository.fallErledigt",
@@ -1660,7 +1660,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "planungs_fall_entschieden",
-     "quelle": "src/modules/bestaetigung/repository.js:797"
+     "quelle": "src/modules/bestaetigung/repository.js:798"
     },
     {
      "porte": "rueckRepository.fallErledigt",
@@ -1820,7 +1820,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:planungsfaelle",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/bestaetigung/repository.js:942"
+      "clefQuelle": "src/modules/bestaetigung/repository.js:943"
      },
      {
       "was": "état final",
@@ -1857,7 +1857,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:planungsfaelle",
-      "clefQuelle": "src/modules/bestaetigung/repository.js:942"
+      "clefQuelle": "src/modules/bestaetigung/repository.js:943"
      },
      "endzustand": "le cas est entschieden une seule fois (auteur et heure du premier) ; la seconde écriture, rejouée sur l'état frais, trouve le cas déjà tranché et le rend"
     }
@@ -2045,7 +2045,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, la porte ne trouve plus de retour à l'état offen avec cet id et rend null : aucune seconde application, aucune seconde ligne de Verlauf",
-     "quelle": "src/modules/bestaetigung/repository.js:692"
+     "quelle": "src/modules/bestaetigung/repository.js:693"
     },
     {
      "porte": "rueckRepository.validieren",
@@ -2055,7 +2055,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "whatsapp_rueckmeldung_validiert",
-     "quelle": "src/modules/bestaetigung/repository.js:728"
+     "quelle": "src/modules/bestaetigung/repository.js:729"
     },
     {
      "porte": "rueckRepository.validieren",
@@ -27267,7 +27267,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, la porte ne trouve plus de retour offen avec cet id et rend null : aucune seconde écriture de la file, aucune seconde ligne de Verlauf",
-     "quelle": "src/modules/bestaetigung/repository.js:762"
+     "quelle": "src/modules/bestaetigung/repository.js:763"
     },
     {
      "porte": "rueckRepository.verwerfen",
@@ -27277,7 +27277,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "whatsapp_rueckmeldung_verworfen",
-     "quelle": "src/modules/bestaetigung/repository.js:769"
+     "quelle": "src/modules/bestaetigung/repository.js:770"
     },
     {
      "porte": "rueckRepository.verwerfen",
@@ -27467,7 +27467,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:warueck",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/bestaetigung/repository.js:913"
+      "clefQuelle": "src/modules/bestaetigung/repository.js:914"
      },
      {
       "was": "état final",
@@ -27504,7 +27504,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:warueck",
-      "clefQuelle": "src/modules/bestaetigung/repository.js:913"
+      "clefQuelle": "src/modules/bestaetigung/repository.js:914"
      },
      "endzustand": "le retour est verworfen une seule fois, avec le motif du premier ; la seconde écriture, rejouée sur l'état frais, ne trouve plus de retour offen et rend null"
     }
@@ -27689,7 +27689,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, la porte ne trouve plus le retour à l'état validiert (il est zurueckgenommen) et rend null : aucune seconde restauration, aucune seconde ligne de Verlauf",
-     "quelle": "src/modules/bestaetigung/repository.js:693"
+     "quelle": "src/modules/bestaetigung/repository.js:694"
     },
     {
      "porte": "rueckRepository.zuruecknehmen",
@@ -27699,7 +27699,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "whatsapp_rueckmeldung_zurueckgenommen",
-     "quelle": "src/modules/bestaetigung/repository.js:705"
+     "quelle": "src/modules/bestaetigung/repository.js:706"
     },
     {
      "porte": "rueckRepository.zuruecknehmen",

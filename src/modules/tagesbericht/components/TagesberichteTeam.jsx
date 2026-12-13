@@ -439,7 +439,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
     <div role="tabpanel" data-panel={reiter} data-digzw="premium">
       {reiter === "cockpit" ? <UebersichtLage heute={heute} heuteDaten={heuteDaten} gesehen={gesehen} gesamt={gesamt} periode={p.label} gesten={premiumGesten} /> : null}
       {reiter === "kalender" ? <LageAus lage={kalenderLage({ gesamt, personen: personen.length, periode: p.label }, premiumGesten)} /> : null}
-      {reiter === "lesen" && !liestPerson ? <LageAus lage={berichteLage({ heute: heuteDaten, gesehen, personen: Object.keys(namen).length }, premiumGesten)} /> : null}
+      {reiter === "lesen" && !liestPerson ? <LageAus lage={berichteLage({ heute: heuteDaten, gesehen, personen: personen.length }, premiumGesten)} /> : null}
       {reiter === "stand" ? <LageAus lage={standLage(lagen.stand)} /> : null}
       {reiter === "auftraege" ? <LageAus lage={auftraegeLage(lagen.auftraege)} /> : null}
       {reiter === "vertretung" ? <LageAus lage={vertretungLage(lagen.vertretung)} /> : null}

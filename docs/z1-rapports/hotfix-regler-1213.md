@@ -151,3 +151,11 @@ Périmètre : `src/modules/zwillingRegler` (tout, dont mes 16 cas), `src/__tests
   `__magasin` puis `__start`). Aucun débordement. Défaut vu, à HF4 (non touché) : à 2560 le héros « Übersicht » reste seul
   dans une colonne gauche étroite (~330 px de haut) — tout le reste est à droite, la colonne gauche est vide dessous.
 - Fusion `0b059e45f8`+ remergée sans conflit ; la colonne de tête du Regler à 2560 est laissée à HF2.
+- Décision Z1 : mon Leitstand premium est LE Leitstand. Vérifié : clés `leitstand_premium` + `premium_ueberall` AN → un seul
+  Leitstand monté (le mien), celui de D1 absent — banc `leitstand-premium-1213` (6/6) et capture par l'export par défaut
+  (`?montiert=1`, comme `Lage`) : `captures-leitstand-premium-1213/beide-schluessel-an-*`.
+- Q6 16.2 réalisé côté client (LN incomplet dans l'impact d'absence) ; 16.3 relu et précisé.
+- Q6 serveur (demande Z1 « le reste serveur ») : 15.6 curseur libre (640100, fe9886804a) ; 15.11 rejeu par levier (640200,
+  a0f9b785dd) ; 16.3 moteur de remplacement serveur (640300) et 16.6 + annexe 6 (640400) — voir le tableau Q6 et la fiche.
+  Bancs zwillingRegler + zwillingZustand + smart + design + audit + vertretung-pglite : 1053/1054 UTC et Berlin (le rouge
+  hérité `design.schrift-einheitlich` = `diagnose/components/ClientFehlerTafel.jsx` fontSize:12, signalé à Z1).

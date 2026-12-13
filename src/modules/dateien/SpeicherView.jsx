@@ -15,7 +15,7 @@ import { lnFreigabeDateien } from "../ln/speicherFreigabe.js";
 import { alleUploadsFreigeben, lnWocheFreigeben } from "./speicherAlle.js";
 import { sGet } from "../../lib/storage.js";
 import { tt } from "../../i18n.js";
-import { wirdVomCacheGeleert } from "../../lib/geraete-schluessel.js";
+import { wirdVomCacheGeleert } from "../../lib/geraete-schluessel.js"; import { SpeicherZwillingPanel } from "../zwillingRegler/verhalten/GedaechtnisZwilling.jsx";
 import { Empty, Kpi, Sec, kvFarbe } from "../../legacy/App.jsx";
 const {useState}=React;
 export function SpeicherView({lnState,setLnState,antraege,setAntraege,lohn,setLohn,qualis,toast,drole}){
@@ -115,7 +115,7 @@ export function SpeicherView({lnState,setLnState,antraege,setAntraege,lohn,setLo
     // la raison, vivent dans `lib/geraete-schluessel.js`, où un banc les lit.
     let nicht=0;try{Object.keys(localStorage).forEach(k=>{if(!wirdVomCacheGeleert(k))return;try{localStorage.removeItem(k);}catch{nicht++;}});}catch{nicht=-1;}   /* N4 (13.12, app-B BAS) : un échec se DIT — on ne recharge pas en annonçant « vidé » */
     if(nicht!==0){toast(nicht>0?`${nicht} ${tt(nicht===1?"Eintrag konnte nicht gelöscht werden — die Seite wurde nicht neu geladen.":"Einträge konnten nicht gelöscht werden — die Seite wurde nicht neu geladen.")}`:tt("Der App-Cache ist nicht zugänglich — nichts gelöscht, die Seite wurde nicht neu geladen."),"err");return;}location.reload();};
-  return(<div className="rf-verwaltung-speicher" data-anker="speicher">
+  return(<div className="rf-verwaltung-speicher" data-anker="speicher"><SpeicherZwillingPanel lnState={lnState}/>
     <Sec n="💾" t="SPEICHER-ÜBERSICHT" sub="Der Browser-Speicher ist begrenzt. „Freigeben“ löscht nur die Dateien — Status, Namen und Nachweise (wer/wann/geprüft) bleiben dauerhaft erhalten."
       actions={<button className="linkbtn rf-verwaltung-speicher-messen" onClick={messen} disabled={busy}>{busy?tt("messe …"):(sizes?tt("↻ neu messen"):tt("Größen messen"))}</button>}>
       {sizes&&<div className="kpis rf-verwaltung-speicher-kpis"><Kpi l="Belegt (Dateien gesamt)" v={fmtB(sizes.__tot||0)} c={C.prim}/>

@@ -26,6 +26,7 @@ import { clean, euro, zahlAusDe, namensSchluessel } from "../../lib/format.js";
 // n°114 : la règle « seul un Nachtrag accordé compte » vit déjà là — on la
 // réutilise plutôt que d'en écrire une seconde qui divergerait un jour.
 import { nachtragErloesCt } from "./nachtrag.js"; import { sollLvGruppenAn, sollLvGruppen, sollKandidatenLv } from "./sollLvGruppen1212.js";   // 12.12 · projekte:soll_lv_gruppen_1212
+import { readFromKarte } from "../../lib/schalterKarte.js"; import { behinderungLabel } from "../bautagebuch/logic.js";   // N3 6.T7 (13.12) : Behinderung → Nachtrag-Kandidat, clé n3:q2_reste_1213
 
 export const PROJEKTE_KEY = "state:projekte";
 export const NACHTRAG_KEY = "state:nachtraege";
@@ -43,7 +44,11 @@ export const NACHTRAG_TYP = {
   ausfall: "Ausfallschicht (bezahlt)",
   budget: "Budget-Schwelle erreicht",
   frei: "Frei erfasst",
+  behinderung: "Behinderung (Bautagebuch)",   // N3 6.T7 (13.12) : seul un candidat clé n3:q2_reste_1213 AN porte ce typ
 };
+/** N3 6.T7 (13.12.2026) : une Behinderung du Bautagebuch devient un CANDIDAT de Nachtrag (clé n3:q2_reste_1213 ; AUS : rien lu). */
+export const BEHINDERUNG_NT_SCHALTER = "n3:q2_reste_1213";
+export const behinderungNachtragAn = () => { try { return readFromKarte()[BEHINDERUNG_NT_SCHALTER] === "an"; } catch { return false; } };
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100; export const zahlDe = (x) => String(R2(x)).replace(".", ","); // W3 · 27.10 : « 335,6 h » — la donnée reste un nombre, seul le texte parle allemand
 
@@ -406,7 +411,7 @@ export function budgetStand(projekt, ist, nachtraege = []) {
 
 /** LES CANDIDATS — la machine détecte, l'homme décide (règle n°34).
  *  `vorhandene` = les Nachträge déjà erfasst (leur ref bloque le doublon). */
-export function nachtragKandidaten({ projekt, ist, katalogKunde = {}, vorhandene = [] } = {}) {
+export function nachtragKandidaten({ projekt, ist, katalogKunde = {}, vorhandene = [], bautagebuch = null } = {}) {   // N3 6.T7 : `bautagebuch` = les entrées lues (bautagebuch_liste), lues seulement clé AN
   if (!projekt || !ist) return [];
   const g24 = schalterAn(NACHTRAG_G24_SCHALTER); const eigene = (vorhandene || []).filter((n) => n.projektId === projekt.id && n.status !== "abgelehnt" && !(g24 && n.status === "storniert"));   // G24 n°669 : sous AN, un Nachtrag storniert ne bloque plus son candidat (des heures saisies par erreur puis stornées reviennent) ; AUS = la ligne d'avant
   const schon = new Set(eigene.map((n) => n.ref).filter(Boolean));
@@ -478,6 +483,26 @@ export function nachtragKandidaten({ projekt, ist, katalogKunde = {}, vorhandene
       `${a.datum || "?"} · ${a.baustelle} · ${a.name} — Ausfallschicht ${a.bezahlt ? "bezahlt" : "unbezahlt"}`,
       a.stunden, "h", a.betrag, a.datum, "af:" + a.id);
   // 5 · Le budget ? PAS ICI — voir `budgetHinweis` juste en dessous (n°116).
+  // 6 · N3 6.T7 (clé n3:q2_reste_1213 ; AUS : la liste d'hier) — chaque Behinderung du Bautagebuch d'une Baustelle du
+  //     projet (gehoertZuProjekt, par le nom de Baustelle) est un candidat « behinderung », ref `bh:<id>` : Menge = heures
+  //     touchées si saisies, sinon 1 Ereignis ; Betrag = heures × prix de la fonction si les deux sont connus, sinon 0.
+  //     Un Nachtrag de même ref (non abgelehnt) le retire. Rien n'est créé : l'homme décide.
+  if (behinderungNachtragAn() && Array.isArray(bautagebuch)) {
+    for (const e of bautagebuch) {
+      if (!e || e.archiviert_am || !gehoertZuProjekt(projekt, { baustelle: e.baustelle })) continue;
+      const tag = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(e.tag || ""));
+      const datum = tag ? `${tag[3]}.${tag[2]}.${tag[1]}` : "?";
+      for (const b of Array.isArray(e.behinderungen) ? e.behinderungen : []) {
+        if (!b || !clean(b.id)) continue;
+        const h = zahlAusDe(b.stunden);
+        const stunden = h != null && h > 0 ? h : null;
+        const fn = clean(b.funktion);
+        mach("bh:" + clean(b.id), "behinderung",
+          `${datum} · ${clean(e.baustelle)} — Behinderung: ${behinderungLabel(b.art)}${clean(b.text) ? ` (${clean(b.text)})` : ""}`,
+          stunden || 1, stunden ? "h" : "Ereignis", stunden && fn ? stunden * preisVon(projekt, katalogKunde, fn) : 0, tag ? tag[0] : "");
+      }
+    }
+  }
   return out.sort((x, y) => y.betrag - x.betrag);
 }
 

@@ -27,6 +27,11 @@ import { leitstandRechnen, heldSatz } from "./modell.js";
 import { q6An } from "../q6/schalter.js";
 import { faktenPrognose } from "../q6/prognose.js";
 import { FaktenPrognoseKarte } from "../q6/FaktenPrognose.jsx";
+import { BilanzSchluss } from "../q1Konzept/BilanzSchluss.jsx";   // Q1 #33
+import { Zeitregler } from "../q6/Zeitregler.jsx";
+import { zeitraumSatz } from "../q6/zeitraum.js";
+import { ErsatzOptionenKarte } from "../q6/ErsatzOptionen.jsx";
+import { FaktenVorausblickKarte } from "../q6/FaktenVorausblick.jsx";
 
 const profilName = (p) => tt(DROLE_LABEL[p] || p);
 const gueltig = (s) => { const n = Number(String(s || "").replace(",", ".")); return s !== "" && Number.isFinite(n) && n >= 0 && n <= 100; };
@@ -79,12 +84,12 @@ function GliedDetail({ g, s, basis, verl, darf, P, neu }) {
           </div>
           {darf ? (
             <div className="zls-soll-gesten">
-              {s.vorschlag != null ? <button type="button" className="zpl-knopf" data-geste="soll-enger" disabled={laeuft || !s.messbar} onClick={() => geste("ersetzen", s.vorschlag)}>{tt("Vorschlag übernehmen")}</button> : null}
+              {s.vorschlag != null ? <button type="button" className="zpl-knopf" data-geste="soll-enger" title={!s.messbar ? tt("Dieses Glied wird noch nicht gemessen.") : undefined} disabled={laeuft || !s.messbar} onClick={() => geste("ersetzen", s.vorschlag)}>{tt("Vorschlag übernehmen")}</button> : null}
               {s.quelle !== "leitung"
-                ? <button type="button" className="zpl-knopf" data-geste="soll-bestaetigen" disabled={laeuft || !s.messbar} onClick={() => geste("bestaetigen", s.wert)}>{tt("Übernehmen")}</button>
+                ? <button type="button" className="zpl-knopf" data-geste="soll-bestaetigen" title={!s.messbar ? tt("Dieses Glied wird noch nicht gemessen.") : undefined} disabled={laeuft || !s.messbar} onClick={() => geste("bestaetigen", s.wert)}>{tt("Übernehmen")}</button>
                 : <button type="button" className="zpl-knopf" data-geste="soll-zuruecksetzen" disabled={laeuft} onClick={() => geste("zuruecksetzen", null)}>{tt("Abgeleiteten Wert nehmen")}</button>}
               <span className="zls-feld"><input type="text" inputMode="decimal" value={entwurf} aria-label={tt("Neues Soll in Prozent")} placeholder={NF.format(s.wert * 100)} onChange={(e) => setEntwurf(e.target.value.replace(/[^0-9.,]/g, ""))} />%</span>
-              <button type="button" className="zpl-knopf" data-haupt="" data-geste="soll-ersetzen" disabled={laeuft || !gueltig(entwurf) || !s.messbar} onClick={() => geste("ersetzen", Number(entwurf.replace(",", ".")) / 100)}>{tt("Soll setzen")}</button>
+              <button type="button" className="zpl-knopf" data-haupt="" data-geste="soll-ersetzen" title={!s.messbar ? tt("Dieses Glied wird noch nicht gemessen.") : !gueltig(entwurf) ? tt("Bitte einen Wert zwischen 0 und 100 % eingeben.") : undefined} disabled={laeuft || !gueltig(entwurf) || !s.messbar} onClick={() => geste("ersetzen", Number(entwurf.replace(",", ".")) / 100)}>{tt("Soll setzen")}</button>
             </div>
           ) : null}
           {darf && !s.messbar ? <p className="zpl-leise">{tt("Ein Soll erst, wenn dieses Glied gemessen wird.")}</p> : null}
@@ -108,7 +113,7 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
   const h = heldSatz(r);
   const basis = h.basis;
   const f = frische(daten.stand, jetzt);
-  const ZR = ZEITRAEUME.find((z) => z.key === zeitraum) || ZEITRAEUME[1];
+  const ZR = q6An() ? { satz: zeitraumSatz(zeitraum, ZEITRAEUME) } : (ZEITRAEUME.find((z) => z.key === zeitraum) || ZEITRAEUME[1]);
   const option = (a, o, i) => {
     const anker = REGEL_ANKER[a.regel];
     if (anker && a.erste && a.erste.id != null) { try { P.autonomieMelden(anker.id, String(a.erste.id), i === 0 ? "ausgefuehrt" : "korrigiert"); } catch { /* la mesure n'empêche jamais le geste */ } }
@@ -126,14 +131,18 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
         text={<>{tt(ZR.satz)} {basis != null ? <>{tt("Von")} <b>{std(basis)}</b> {tt("beauftragt")} {h.luecke > 0 ? <>{tt("erreichen")} <b>{std(h.luecke)}</b> {tt("das Ende der Kette nicht")}.</> : tt("erreichen alle das Ende der Kette.")}</> : null}</>}
         zahl={h.anteil == null ? null : anteil(h.anteil)} zahlText={tt("bis zum Ende der Kette")}
         zahlFuss={`${tt("Stand")} ${tt(frischeText(f))}`} fussTon={f.stufe === "veraltet" ? "gefahr" : null}
-        chips={<Filter label="Zeitraum" wert={zeitraum} setzen={(k) => { setZeitraum(k); setOffen(null); }} optionen={ZEITRAEUME.map((z) => [z.key, z.label])} />} />
+        chips={q6An() ? <Zeitregler wert={zeitraum} heute={heute} setzen={(k) => { setZeitraum(k); setOffen(null); }} />   /* Q6 15.6 : le curseur libre */
+          : <Filter label="Zeitraum" wert={zeitraum} setzen={(k) => { setZeitraum(k); setOffen(null); }} optionen={ZEITRAEUME.map((z) => [z.key, z.label])} />} />
 
       <ul className="zpl-zahlen zls-kacheln" aria-label={tt("Zustand")}>
         {kacheln.map((k) => <Kennzahl key={k.key} anker={k.key} label={k.titel} ton={k.ton === "gefahr" ? "gefahr" : k.ton === "ok" ? "ok" : null}
           wert={k.wert == null ? tt("nicht gemessen") : k.einheit ? std(k.wert) : tt(k.wert)} fuss={tt(k.unter)} />)}
       </ul>
 
+      {r.bilanz ? <BilanzSchluss bilanz={r.bilanz} /> : null}{/* Q1 #33 (zwilling:q1_konzept_1213) — AUS : rien */}
       {q6An() ? <FaktenPrognoseKarte fp={faktenPrognose(daten, faelle, heute)} option={option} onGehZu={onGehZu} /> : null}{/* Q6 (16.4 / 16.6) : du fait à la prévision — AUS : rien */}
+      {q6An() ? <ErsatzOptionenKarte ersatz={daten.ersatz} onGehZu={onGehZu} /> : null}{/* Q6 16.3 : trois remplaçants calculés par le serveur — AUS : rien */}
+      {q6An() ? <FaktenVorausblickKarte vb={daten.vorausblick} /> : null}{/* Q6 16.6 : la prévision tirée des faits — AUS : rien */}
 
       <div className="zls-raster">
         <section className="zpl-karte zls-kette-karte" aria-label={tt("Die sieben Glieder")} data-anker="zwilling.leitstand.kette">
@@ -171,12 +180,12 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
                   <div className="zls-aus-kopf">
                     <span className="zls-aus-text"><b>{tt(a.text)}{a.faelle > 1 ? ` · ${a.faelle} ${tt("Fälle")}` : ""}</b>
                       <span className="zls-aus-meta">{a.profile.map((p) => <span key={p}>{profilName(p)}</span>)}{a.alter ? <Marke ton={a.seit && a.alter !== "seit heute" && a.alter !== "seit gestern" ? "warn" : null} data-alter="">{tt(a.alter)}</Marke> : null}</span></span>
-                    <span className="zls-aus-h">{a.stunden != null ? <><b>{a.stundenArt === "geschaetzt" ? "≈ " : ""}{std(a.stunden)}</b><small>{tt("in Gefahr")}</small></> : <><b>{a.faelle}</b><small>{tt(a.faelle === 1 ? "Fall" : "Fälle")}</small></>}</span>
+                    <span className="zls-aus-h">{a.stunden != null ? <><b>{a.gedeckelt ? "≤ " : a.stundenArt === "geschaetzt" ? "≈ " : ""}{std(a.stunden)}</b><small>{tt("in Gefahr")}</small></> : <><b>{a.faelle}</b><small>{tt(a.faelle === 1 ? "Fall" : "Fälle")}</small></>}</span>
                   </div>
                   <div className="zls-aus-optionen">
                     {a.optionen.map((o, i) => i === 0
                       ? <ZpAktion key={`${o.text}:${i}`} data-geste="leitstand-option" disabled={!onGehZu} onClick={() => option(a, o, i)}>{tt(o.text)}</ZpAktion>
-                      : <button key={`${o.text}:${i}`} type="button" className="zpl-knopf" data-geste="leitstand-option" disabled={!onGehZu} onClick={() => option(a, o, i)}>{tt(o.text)}</button>)}
+                      : <button key={`${o.text}:${i}`} type="button" className="zpl-knopf" data-geste="leitstand-option" title={onGehZu ? undefined : tt("Von hier aus lässt sich kein Bildschirm öffnen.")} disabled={!onGehZu} onClick={() => option(a, o, i)}>{tt(o.text)}</button>)}
                   </div>
                 </li>
               ))}

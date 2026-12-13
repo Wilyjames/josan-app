@@ -17,7 +17,7 @@ import { akteurPerson, verlaufAkteur } from "../../lib/verlauf.js";
 import { dispoLeser } from "../anschlaege/logic.js";
 import { chatRepository } from "../chat/repository.js";
 import { pultAntwortSenden, pultAntwortZiel, pultFadenInhaber } from "../chat/pultAntwort.js";
-import JosanWahl from "../gemeinsam/JosanWahl.jsx";
+import JosanWahl from "../gemeinsam/JosanWahl.jsx"; import MsgsZwillingPanel from "../zwillingRegler/verhalten/MsgsZwilling.jsx"; import { AnfrageAufgabenZwilling } from "../zwillingRegler/verhalten/AufgabenZwilling.jsx";
 import { mitteilungNotif } from "../notifications/ereignisse.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { INVITE_AN_MITARBEITER, themenSatz } from "../schale/mitteilung-themen.js";
@@ -113,7 +113,7 @@ export function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles,pul
   const brettRechte=(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null;
   const dayKey=(ts)=>new Date(ts).toLocaleDateString(activeLocale(),{weekday:"long",day:"2-digit",month:"2-digit"});
   let lastDay="";
-  return(<div className="rf-komm rf-komm-msgs">
+  return(<div className="rf-komm rf-komm-msgs"><MsgsZwillingPanel msgs={msgs} mitarbeiter={mas} weeks={data.weeks} sichtbar={vis} oeffnen={(id)=>{setSel(id);setMobV("thread");}}/><AnfrageAufgabenZwilling msgs={msgs} mitarbeiter={mas} weeks={data.weeks} sichtbar={vis} drole={drole} schreibRechte={brettRechte} toast={toast}/>
     {!allTopics&&<div className="mc-themen">
       {tt("Sichtbare Themen für deine Rolle:")} {allowed.map(t=>tt(TOPICS[t])).join(" · ")}.</div>}
     <div className="msg-toolbar mc-filter no-print">

@@ -1,0 +1,81 @@
+// ============================================================
+//  Z1 · F5b (13.12.2026) — FAHRGEMEINSCHAFT (concept ch. 6, Terrain : « Kann nicht mitfahren recompose le groupe et
+//  prévient les autres » ; Ressourcen : « Groupes recalculés à chaque changement de plan, meilleur compromis de
+//  kilomètres »). Clé zwilling:modul_verhalten_1213. Logique PURE, aucune écriture.
+//
+//  UNE AUTORITÉ : les règles de la Fahrgemeinschaft (fahrgemeinschaft/logic.js) — `fgPlanGeaendert` (qui n'est plus au
+//  plan ce jour), `planEintraegeAm` (le plan d'un jour), les propositions déjà calculées (km de référence, km du groupe,
+//  économie). Le Zwilling regarde les 14 jours qui viennent, chaque groupe confirmé :
+//   · « kann nicht mitfahren » (fg.absagen) ou personne sortie du plan → le groupe est à recomposer ; les AUTRES membres
+//     sont nommés (ceux à prévenir) ;
+//   · la proposition du même jour et du même chantier qui reprend le groupe → son conducteur et ses km économisés ;
+//   · les propositions ouvertes (pas encore confirmées) → le meilleur compromis de km, en tête.
+//  Aucun montant (les km seulement), aucune donnée de santé (le motif d'une absence n'est pas lu).
+// ============================================================
+import { fgPlanGeaendert, planEintraegeAm } from "../../fahrgemeinschaft/logic.js";
+
+const HORIZONT = 14;
+const plus = (t, n) => { const d = new Date(`${t}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const kurz = (t) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(t || "")); return m ? `${m[3]}.${m[2]}.` : ""; };
+const norm = (s) => String(s || "").trim().toLowerCase();
+const nameVon = (p) => (p && (p.name || p.maId)) || "";
+const km = (n) => `${Math.round(+n || 0)} km`;
+
+/** Le Befund. `weeks` : le plan ; `fahrgemeinschaften` : les groupes confirmés ; `vorschlaege` : les propositions. */
+export function fahrgemeinschaftBefund({ weeks = [], fahrgemeinschaften = [], vorschlaege = [], heute = "", zuVorschlaegen = null } = {}) {
+  const bis = plus(heute, HORIZONT - 1);
+  const imFenster = (t) => t && t >= heute && t <= bis;
+  const planJe = new Map();
+  const planAm = (t) => { if (!planJe.has(t)) planJe.set(t, planEintraegeAm(weeks, t)); return planJe.get(t); };
+  const zeilen = [];
+  let neu = 0;
+  const benutzt = new Set();
+  for (const fg of (Array.isArray(fahrgemeinschaften) ? fahrgemeinschaften : []).filter((f) => f && imFenster(f.datum) && ["Bestätigt", "Problem"].includes(f.status))) {
+    const raus = new Map();
+    for (const [wer, a] of Object.entries(fg.absagen || {})) raus.set(norm((a && a.name) || wer), { name: (a && a.name) || wer, warum: "kann nicht mitfahren" });
+    const eintraege = planAm(fg.datum);
+    if (eintraege) for (const p of fgPlanGeaendert(fg, { eintraege })) {
+      const n = (/^Fahrer (.+?) ist nicht mehr/.exec(p.text) || /^(.+?) ist nicht mehr eingeplant/.exec(p.text) || [])[1] || "";
+      if (n && !raus.has(norm(n))) raus.set(norm(n), { name: n, warum: "nicht mehr eingeplant", fahrer: p.typ === "fahrer_ausgefallen" });
+    }
+    if (!raus.size) continue;
+    neu++;
+    const alle = [fg.fahrer, ...(fg.mitfahrer || [])].filter(Boolean);
+    const bleiben = alle.filter((p) => !raus.has(norm(nameVon(p))));
+    const fahrerRaus = fg.fahrer && raus.has(norm(nameVon(fg.fahrer)));
+    const v = fahrerRaus ? (Array.isArray(vorschlaege) ? vorschlaege : []).find((x) => x && !benutzt.has(x) && x.datum === fg.datum && norm(x.baustelle) === norm(fg.baustelle) && x.fahrer && !raus.has(norm(nameVon(x.fahrer)))) : null;
+    if (v) benutzt.add(v);
+    const wer = [...raus.values()].map((r) => `${r.name} ${r.warum}`).join(" · ");
+    zeilen.push({
+      key: fg.id || `${fg.datum}|${fg.baustelle}`, tag: kurz(fg.datum), klein: fahrerRaus ? "Fahrer fällt aus" : "Gruppe neu",
+      wer: fg.baustelle || "Fahrgemeinschaft", was: `Fahrer ${nameVon(fg.fahrer) || "—"}`,
+      grund: v ? `${wer} → neu: Fahrer ${nameVon(v.fahrer)}${v.kmErsparnis ? `, spart ${km(v.kmErsparnis)}` : ""}` : fahrerRaus ? `${wer} → Gruppe neu zusammensetzen` : `${wer} → Platz frei, Fahrer ${nameVon(fg.fahrer)} bleibt`,
+      warum: [bleiben.length ? `Zu informieren: ${bleiben.map(nameVon).join(", ")}` : "Niemand bleibt in der Gruppe.", v ? `Vorschlag aus dem aktuellen Plan: ${1 + (v.mitfahrer || []).length} Personen` : fahrerRaus ? "Kein Vorschlag mit verfügbarem Fahrer für diesen Tag." : "Der freie Platz kann neu vergeben werden."],
+      ton: fahrerRaus ? "rot" : "orange", rang: fahrerRaus ? 0 : 1,
+    });
+  }
+  const offen = (Array.isArray(vorschlaege) ? vorschlaege : []).filter((v) => v && imFenster(v.datum) && (+v.kmErsparnis || 0) > 0 && !(v.status && v.status !== "offen"));
+  const kmSumme = offen.reduce((s, v) => s + (+v.kmErsparnis || 0), 0);
+  for (const v of [...offen].sort((a, b) => (+b.kmErsparnis || 0) - (+a.kmErsparnis || 0)).slice(0, 3)) {
+    zeilen.push({
+      key: `v|${v.datum}|${v.baustelle}|${nameVon(v.fahrer)}`, tag: kurz(v.datum), klein: "bester Kompromiss",
+      wer: v.baustelle || "Baustelle", was: `Fahrer ${nameVon(v.fahrer)} + ${(v.mitfahrer || []).length}`,
+      grund: `spart ${km(v.kmErsparnis)} gegenüber Einzelfahrten`, warum: [`${km(v.kmReferenz)} einzeln, ${km(v.kmFahrgemeinschaft)} gemeinsam`], ton: "info", rang: 2,
+    });
+  }
+  zeilen.sort((a, b) => a.rang - b.rang);
+  return {
+    titel: neu ? `${neu} ${neu === 1 ? "Fahrgemeinschaft muss" : "Fahrgemeinschaften müssen"} neu zusammengesetzt werden` : offen.length ? `${km(kmSumme)} sparbar mit ${offen.length} offenen Vorschlägen` : "Alle Fahrgemeinschaften passen zum Plan",
+    ruhig: !zeilen.length,
+    ruhigText: "Alle Fahrgemeinschaften der nächsten 14 Tage passen zum aktuellen Plan",
+    sub: "Bei jeder Planänderung und jeder Absage neu gerechnet; die übrigen Mitfahrer werden genannt, der neue Vorschlag nimmt den besten Kompromiss der Kilometer.",
+    zahlen: [
+      { n: neu, text: "Gruppen neu bilden", ton: neu ? "orange" : "ok" },
+      { n: offen.length, text: "offene Vorschläge", ton: "info" },
+      { n: Math.round(kmSumme), text: "km sparbar", ton: "info" },
+    ],
+    zeilen,
+    listeLabel: "Fahrgemeinschaften nach Dringlichkeit",
+    aktion: zeilen.length && typeof zuVorschlaegen === "function" ? { text: "Zu den Vorschlägen", anker: "zwilling.fg-vorschlaege", los: zuVorschlaegen } : null,
+  };
+}

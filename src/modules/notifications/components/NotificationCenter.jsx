@@ -13,7 +13,7 @@ import { istMaMeldung } from "../maMeldung.js"; import { fehlerKlartext } from "
 import { anrufZiel } from "../anrufMa.js"; import { AnrufStammdaten } from "../anrufKontext.js";   // 06.11.2026 · anrufen-glocke (B)
 import { frage } from "../../../lib/frage.js";
 import { filterePeriode, ergaenzeOffene, relZeit, relFrist, istOffen, aktionenFuer,
-  schichtVergangen, hinweisMitBaustelle } from "../logic.js"; import { gruppiereMitArchiv, istHochzuholen, hochHinweis } from "../alter.js";   /* QCM 30.10.2026 · E3 — « Archiver les infos après 30 jours, faire remonter les alertes critiques après 7 jours » */
+  schichtVergangen, hinweisMitBaustelle } from "../logic.js"; import { gruppiereMitArchiv, istHochzuholen, hochHinweis } from "../alter.js";   import { buendelAn, buendelnAbschnitte, istBuendel } from "../tagesBuendel1213.js"; import BuendelZeile from "./glockeBuendel1213.jsx";   /* N3 Q2 (13.12) point 1 : une ligne par sujet et par jour (n3:q2_reste_1213) */ /* QCM 30.10.2026 · E3 — « Archiver les infos après 30 jours, faire remonter les alertes critiques après 7 jours » */
 // Konzept Optimierung 08.08 §11.1 : regrouper, prioriser, dire quoi faire.
 import { meldungenGruppieren, naechsteAktion, prioKlasse } from "../../../lib/aktionen.js";
 // §11.1 — le balayage groupé : ce qui est RÉGLÉ s'en va, ce qu'on ne sait
@@ -219,7 +219,7 @@ function Anhaenge({ n }) {
   );
 }
 
-function Eintrag({ n, now, onOeffnen, onAktion, onKorrigieren }) {
+export function Eintrag({ n, now, onOeffnen, onAktion, onKorrigieren }) {
   const [grund, setGrund] = useState("");
   const offen = istOffen(n);
   // P047-F4 (11.11.2026) : une `info` n'est jamais « offen » (elle ne bloque
@@ -373,14 +373,14 @@ export default function NotificationCenter({ list, laedt, nichtGelesen = false, 
   // accusé) que les sept jours glissants avaient laissées dehors. Le badge
   // et le panneau ne peuvent plus se contredire en silence.
   const gefiltert = ergaenzeOffene(filterePeriode(list || [], periode, now), list).map((n) => hinweisMitBaustelle(n, wochen));   // F6 (parcours 087) : un Hinweis porte le nom de sa Baustelle
-  const { zuErledigen, infos, archiv } = gruppiereMitArchiv(gefiltert, now);   /* E3 : derselbe Schnitt wie `gruppiere`, plus das Archiv — und die hochgeholten stehen oben (alter.js) */
+  const { zuErledigen, infos, archiv } = gruppiereMitArchiv(gefiltert, now);   const B = buendelAn() ? buendelnAbschnitte({ zuErledigen, infos }) : null; const zeilenZE = B ? B.zuErledigen : zuErledigen, zeilenIn = B ? B.infos : infos; const zeile = (n) => (istBuendel(n) ? <BuendelZeile key={n.id} b={n} Zeile={Eintrag} now={now} onOeffnen={onOeffnen} onAktion={onAktion} onKorrigieren={onKorrigieren} /> : <Eintrag key={n.id} n={n} now={now} onOeffnen={onOeffnen} onAktion={onAktion} onKorrigieren={onKorrigieren} />);   /* N3 Q2 (13.12) point 1 : clé AN, un sujet par jour = une ligne ; AUS, les mêmes listes qu'hier */ /* E3 : derselbe Schnitt wie `gruppiere`, plus das Archiv — und die hochgeholten stehen oben (alter.js) */
   const ungelesen = (list || []).some((n) => !n.gelesen_am);
 
   // §11.1 — au-delà de six lignes, la liste ne se lit plus : on regroupe
   // par problème. En dessous, regrouper n'apporterait rien.
   const [modus, setModus] = useState("auto");
   const gruppiert = modus === "einzeln" ? false
-    : modus === "gruppen" ? true : zuErledigen.length >= GRUPPE_AB;
+    : modus === "gruppen" ? true : zeilenZE.length >= GRUPPE_AB;
   // (pas de useMemo ici : la liste tient dans une cloche, et le compilateur
   // React mémoïse mieux que nous ce qui ne dépend que du rendu.)
   // n°163 : le traducteur descend AVEC les données — le titre d'un groupe est
@@ -514,8 +514,8 @@ export default function NotificationCenter({ list, laedt, nichtGelesen = false, 
           </button>
         )}
         {zuErledigen.length > 0 && (
-          <div className="nc-sec">{tt("Zu erledigen")}<i>{zuErledigen.length}</i>
-            {zuErledigen.length >= GRUPPE_AB && (
+          <div className="nc-sec">{tt("Zu erledigen")}<i>{zeilenZE.length}</i>
+            {zeilenZE.length >= GRUPPE_AB && (
               <button className="nc-modus" onClick={() => setModus(gruppiert ? "einzeln" : "gruppen")}>
                 {gruppiert ? tt("einzeln zeigen") : tt("gruppieren")}
               </button>
@@ -527,25 +527,25 @@ export default function NotificationCenter({ list, laedt, nichtGelesen = false, 
             <Gruppe key={g.typ} g={g} now={now} onOeffnen={onOeffnen} onAktion={onAktion}
               onKorrigieren={onKorrigieren} />
           ))
-          : zuErledigen.map((n) => (
+          : B ? zeilenZE.map(zeile) : zuErledigen.map((n) => (
             <Eintrag key={n.id} n={n} now={now} onOeffnen={onOeffnen} onAktion={onAktion}
               onKorrigieren={onKorrigieren} />
           ))}
-        {infos.length > 0 && <div className="nc-sec">{tt("Infos")}<i>{infos.length}</i></div>}
+        {infos.length > 0 && <div className="nc-sec">{tt("Infos")}<i>{zeilenIn.length}</i></div>}
         {/* 08.10.2026 · Wortlaut 477 (clause 442, listes bornées) — la section
             « Infos » rendait TOUT l'historique sous « Alle » : des centaines de
             lignes montées d'un coup dans un panneau qui n'en montre que huit.
             Elle s'ouvre sur les plus récentes, et la suite vient par pages.
             « Zu erledigen » n'est jamais tronqué : ce qui reste à faire se voit
             en entier (et se regroupe au-delà de six). */}
-        {infos.slice(0, infosZahl).map((n) => (
+        {B ? zeilenIn.slice(0, infosZahl).map(zeile) : infos.slice(0, infosZahl).map((n) => (
           <Eintrag key={n.id} n={n} now={now} onOeffnen={onOeffnen} onAktion={onAktion}
             onKorrigieren={onKorrigieren} />
         ))}
-        {infos.length > infosZahl && (
+        {zeilenIn.length > infosZahl && (
           <button className="nc-modus nc-mehr" data-anker="glocke.infos-mehr"
             onClick={() => setInfosZahl((z) => z + INFOS_SEITE)}>
-            {tt("Weitere Infos zeigen")} ({infos.length - infosZahl})
+            {tt("Weitere Infos zeigen")} ({zeilenIn.length - infosZahl})
           </button>
         )}{archiv.length > 0 && (<div className="nc-sec">{tt("Archiv")}<i>{archiv.length}</i><button className="nc-modus" data-testid="glocke.archiv" onClick={() => setArchivOffen((o) => !o)}>{archivOffen ? tt("ausblenden") : tt("zeigen")}</button></div>)}{archivOffen && archiv.map((n) => (<Eintrag key={n.id} n={n} now={now} onOeffnen={onOeffnen} onAktion={onAktion} onKorrigieren={onKorrigieren} />))}{/* E3 ① : archiviert heißt beiseite, nicht fort — der Eintrag steht hier, mit Datum, Lesemarke und Rückweg (QCM 30.10.2026) */}
       </div>

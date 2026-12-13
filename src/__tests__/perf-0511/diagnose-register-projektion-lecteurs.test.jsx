@@ -1584,6 +1584,9 @@ const REQUIRE_NUTZUNG = {
 const LAUFZEIT = {};
 /** Les chaînes et gabarits qui nomment diagnose/ ou un .json, hors des sources d'import : chacun avec sa raison. */
 const PFADE = {
+  // 13.12.2026 (Z1 F5b) — le registre des comportements du Zwilling nomme l'écran hôte de son panneau Diagnose.
+  "src/modules/zwillingRegler/verhalten/register.js : \"src/modules/diagnose/components/DiagnoseView.jsx\"":
+    "le chemin de l'écran hôte dans le registre des comportements (verhalten/register.js, champ montiert) : lu par les bancs et le script de liste, jamais importé ni chargé à l'exécution",
   // 29.11.2026 (M9, relevé des rouges préexistants du train38) — DEUX NOMS DE TÉLÉCHARGEMENT DE PLUS, même famille
   //  que storage.js et backup.js : le fichier « Meine Daten » du Tagesbericht que le navigateur enregistre.
   "src/modules/tagesbericht/components/MeineDaten.jsx : \"tagesbericht-meine-daten-ueberblick.json\"":

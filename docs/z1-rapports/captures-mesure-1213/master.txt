@@ -1,0 +1,34 @@
+MEIN REGELKREIS · ADMINISTRATOR
+
+Hält das System: Rechte, Konten, Daten, Einstellungen.
+1
+Ziel mit Abweichung
+Bedingung: System
+Keine Aktion offen.
+Die Abweichungen stehen unter „Meine Ziele“.
+Meine Ziele
+1 Abweichung
+
+Kein Konto ohne Personalakte, keine Dublette
+
+erreicht
+
+Keine wiederholten Fehler im Diagnose
+
+Quelle: Fehlerzähler der App (gleicher Fehler ≥ 2× in 7 Tagen)
+
+1 Fall
+
+Jeder Schalter mit Fiche und Rückweg
+
+Quelle: Schalter-Verzeichnis der App (Fiche und Rückweg je Schalter)
+
+erreicht
+Danach
+nach freigegebenen Stunden
+Nichts weiter offen.
+Deine Hebel
+Rechte und Rollen setzen
+Aufgabe löschen (mit Grund)
+Wiederherstellen aus dem Papierkorb
+Planungs-Strategie wählen
