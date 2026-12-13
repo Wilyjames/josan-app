@@ -18,6 +18,7 @@ import { NF } from "../premium/zahlen.js";
 import { ReglerHuelle } from "./ZielePremium.jsx";
 import { fristenZeilen, FRIST_ARTEN, FRIST_PORTEES } from "./modellVoll.js";
 import FristDurchspielen from "../q1Konzept/FristDurchspielen.jsx";   // Q1 #68 (zwilling:q1_konzept_1213) : l'effet avant « Speichern » ; AUS : rien
+import { zielOhneHebelGrund } from "../leitstand/ziele.js";   // Q1 #22 (zwilling:q1_konzept_1213) : pas d'objectif sans levier ; AUS : null
 
 const EINHEITEN = Object.freeze([["werktage", "Werktage"], ["tage", "Tage"], ["stunden", "Stunden"]]);
 const EINZAHL = Object.freeze({ werktage: "Werktag", tage: "Tag", stunden: "Stunde" });
@@ -65,7 +66,7 @@ export default function FristenPremium({ daten, P, melden, neu, start = null }) 
   const wertOk = wert !== "" && Number.isFinite(n) && n > 0 && n <= 3650;
   const refOk = portee === "firma" || String(ref).trim().length > 0;
   const elOk = /^[A-Za-z0-9_#:.-]{1,120}$/.test(element.trim());
-  const grund = !darf ? "Nur die Leitung stellt Fristen ein." : !elOk ? "Zuerst ein Element wählen oder eingeben." : !refOk ? "Zuerst Profil oder Projekt wählen." : !wertOk ? "Bitte einen Wert über 0 eingeben." : null;
+  const grund = !darf ? "Nur die Leitung stellt Fristen ein." : !elOk ? "Zuerst ein Element wählen oder eingeben." : !refOk ? "Zuerst Profil oder Projekt wählen." : zielOhneHebelGrund(art, element.trim()) || (!wertOk ? "Bitte einen Wert über 0 eingeben." : null);   // Q1 #22 : AUS → null, la chaîne d'hier
   const gewaehlt = fristenKatalog().find((f) => f.art === art && f.element === element.trim()) || null;
   const waehlen = (f) => {
     setArt(f.art); setElement(f.frei ? f.element : ""); setEinheit(f.einheit);

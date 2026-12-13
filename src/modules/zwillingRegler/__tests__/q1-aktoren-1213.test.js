@@ -3,10 +3,14 @@
 //   ① #17 · chaque option du régulateur nomme sa ligne du catalogue (action / décision), « Jetzt lösen » celle de la
 //      règle ; un geste sans ligne propre reste null. Les leviers « meldung » pointent vers un geste du même profil.
 //      Clé AUS : les options et les leviers d'hier, à l'octet.
+//   ② #22 · pas d'objectif sans levier : chaque objectif a SES leviers (lignes réelles) ; un objectif sans levier est dit,
+//      et le Regler refuse d'y poser un Soll (les deux onglets Fristen). Clé AUS : rien de neuf.
 //  DONNÉES INVENTÉES.
 // ============================================================
 import fs from "node:fs";
 import { describe, it, expect, vi, afterEach } from "vitest";
+import { createElement as h } from "react";
+import { renderToStaticMarkup as r } from "react-dom/server";
 
 const Q1 = "zwilling:q1_konzept_1213";
 vi.setConfig({ testTimeout: 180000 });
@@ -74,5 +78,73 @@ describe("① #17 · les actionneurs portent leur ligne du catalogue", () => {
         expect(BY.get(x.katalog).v, `${p} · ${x.text}`).toContain(p);
       }
     }
+  });
+});
+
+const text = (html) => html.replace(/<style>[\s\S]*?<\/style>/g, "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+const kompass = { gelesen: true, aufgaben: [], stumm: [] };
+const tab = (T, start) => r(h(T, { daten: { darf_regeln: true, fristen: [] }, P: {}, melden: () => {}, neu: async () => {}, start }));
+
+describe("② #22 · pas d'objectif sans levier", () => {
+  it("clé AUS : aucun objectif ne porte de levier, aucun refus neuf (les deux onglets)", async () => {
+    await lade({});
+    const { profilZieleVoll, zielOhneHebelGrund } = await import("../leitstand/ziele.js");
+    for (const z of profilZieleVoll("master", kompass, { heute: "2026-12-13" }).ziele) expect("hebel" in z).toBe(false);
+    expect(zielOhneHebelGrund("objektiv", "schalter_fiche")).toBeNull();
+    const { FristenTab } = await import("../leitstand/ReglerVoll.jsx");
+    expect(text(tab(FristenTab, { art: "objektiv", element: "schalter_fiche", einheit: "tage" }))).not.toContain("Hebel");
+  });
+
+  it("clé AN : chaque objectif des 15 profils a ses leviers (lignes réelles, jamais un avis) — sauf la fiche des Schalter, dite « ohne Hebel »", async () => {
+    await lade({ [Q1]: "an" });
+    const { profilZieleVoll } = await import("../leitstand/ziele.js");
+    const { PROFIL_REGELKREISE } = await import("../etape4/profilRegelkreis.js");
+    const ohne = [];
+    let n = 0;
+    for (const p of Object.keys(PROFIL_REGELKREISE)) for (const z of profilZieleVoll(p, kompass, { heute: "2026-12-13" }).ziele) {
+      n += 1;
+      expect(Array.isArray(z.hebel), `${p}:${z.id}`).toBe(true);
+      expect(z.ohneHebel).toBe(z.hebel.length === 0);
+      if (!z.hebel.length) ohne.push(`${p}:${z.id}`);
+      for (const x of z.hebel) { expect(BY.has(x.katalog), x.katalog).toBe(true); expect(BY.get(x.katalog).art, `${p}:${z.id} · ${x.text}`).not.toBe("meldung"); }
+    }
+    expect(n).toBeGreaterThanOrEqual(45);
+    expect(ohne).toEqual(["master:schalter_fiche"]);
+    // le lien est par objectif : deux objectifs du même profil n'ont pas les mêmes leviers
+    const lohn = profilZieleVoll("lohn", kompass, { heute: "2026-12-13" }).ziele;
+    expect(lohn.find((z) => z.id === "au_3t").hebel.map((x) => x.katalog)).toEqual(["9225f958e5"]);
+    expect(lohn.find((z) => z.id === "vorschuss_2t").hebel.map((x) => x.katalog)).not.toContain("9225f958e5");
+  });
+
+  it("clé AN : le Regler refuse un Soll sur un objectif sans levier ou inconnu ; les objectifs avec levier passent", async () => {
+    await lade({ [Q1]: "an" });
+    const { zielOhneHebelGrund } = await import("../leitstand/ziele.js");
+    expect(zielOhneHebelGrund("objektiv", "schalter_fiche")).toMatch(/keinen Hebel/);
+    expect(zielOhneHebelGrund("objektiv", "erfunden_9")).toMatch(/kennt der Zwilling nicht/);
+    expect(zielOhneHebelGrund("relance", "schalter_fiche")).toBeNull();   // une autre sorte n'est pas un objectif
+    const { fristenKatalog } = await import("../leitstand/fristenWirken.js");
+    for (const f of fristenKatalog().filter((x) => x.art === "objektiv")) expect(zielOhneHebelGrund("objektiv", f.element), f.element).toBeNull();
+    const { FristenTab } = await import("../leitstand/ReglerVoll.jsx");
+    const html = tab(FristenTab, { art: "objektiv", element: "schalter_fiche", einheit: "tage" });
+    expect(text(html)).toContain("Für dieses Ziel gibt es keinen Hebel im Katalog: ohne Hebel wird kein Ziel gesetzt.");
+    expect(html).toMatch(/data-geste="frist-speichern" disabled=""/);
+    expect(text(tab(FristenTab, { art: "objektiv", element: "plan_bestaetigt", einheit: "tage" }))).not.toContain("keinen Hebel");
+    const P = (await import("../reglerPremium/FristenPremium.jsx"));
+    const T = P.FristenPremium || P.default;
+    expect(text(r(h(T, { daten: { darf_regeln: true, fristen: [] }, P: {}, melden: () => {}, neu: async () => {}, start: { art: "objektiv", element: "schalter_fiche", einheit: "tage" } })))).toContain("keinen Hebel");
+  });
+
+  it("clé AN : la vue des objectifs nomme les leviers de chaque objectif", async () => {
+    await lade({ [Q1]: "an", "zwilling:leitstand_voll_1213": "an" });
+    const { ProfilZieleVollAnsicht } = await import("../leitstand/ProfilZieleVoll.jsx");
+    const { profilZieleVoll } = await import("../leitstand/ziele.js");
+    const html = r(h(ProfilZieleVollAnsicht, { drole: "lohn", r: profilZieleVoll("lohn", kompass, { heute: "2026-12-13" }) }));
+    expect(text(html)).toContain("Hebel: AU-Bescheinigung für den Mitarbeiter hochladen");
+    const m = r(h(ProfilZieleVollAnsicht, { drole: "master", r: profilZieleVoll("master", kompass, { heute: "2026-12-13" }) }));
+    expect(text(m)).toContain("Kein Hebel im Katalog — dieses Ziel wird nicht geregelt.");
+    await lade({ "zwilling:leitstand_voll_1213": "an" });
+    const A = (await import("../leitstand/ProfilZieleVoll.jsx")).ProfilZieleVollAnsicht;
+    const Z = await import("../leitstand/ziele.js");
+    expect(text(r(h(A, { drole: "lohn", r: Z.profilZieleVoll("lohn", kompass, { heute: "2026-12-13" }) })))).not.toContain("Hebel:");
   });
 });

@@ -76,3 +76,9 @@ if (tab === "vergleich" && q.get("nb") === "1") spaeter(() => {
   spaeter(() => klick('[data-geste="vergleich-rechnen"]'), 280);
 }, 400);
 if (tab === "fristen" && q.get("sim") === "1") spaeter(() => klick('[data-frist="objektiv:plan_bestaetigt"] .zpl-knopf, [data-frist="objektiv:plan_bestaetigt"] .zrg-knopf'), 300);
+// ?ohnehebel=1 (HF2 Q1 #22) : « Ziel » + l'élément « schalter_fiche » (objectif sans levier) tapé dans le champ, puis une valeur
+if (tab === "fristen" && q.get("ohnehebel") === "1") spaeter(() => {
+  const tippen = (sel, wert) => { const i = document.querySelector(sel); if (!i) return; Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(i, wert); i.dispatchEvent(new Event("input", { bubbles: true })); };
+  tippen('input[aria-label="Element"]', "schalter_fiche");
+  spaeter(() => tippen('input[aria-label="Wert"]', "5"), 60);
+}, 300);

@@ -64,3 +64,7 @@ la condition System reste « nicht gemessen » (banc `q1-konzept-1213.test.jsx` 
 (`q1Konzept/aktoren.js`, table `OPTION_ZEILE` ; « Jetzt lösen » = la ligne de la règle ; un geste sans ligne propre : `null`).
 Les quatre leviers du ch. 11 qui nommaient un avis (« meldung ») nomment le geste du même profil (`HEBEL_GESTE`). Clé AUS :
 options et leviers d'hier, sans champ neuf. Banc : `q1-aktoren-1213.test.js` ①.
+#22 : chaque objectif a ses leviers (`zielHebel`, table `ZIEL_HEBEL`) ; la vue « Meine Ziele » (et sa version premium) les nomme
+(« Hebel: … », ou « Kein Hebel im Katalog — dieses Ziel wird nicht geregelt. ») ; « Frist einstellen » refuse un Soll
+(sorte « Ziel ») sur un objectif sans levier ou inconnu (`zielOhneHebelGrund`). Clé AUS : aucune ligne neuve, aucun refus neuf.
+Banc : `q1-aktoren-1213.test.js` ② ; captures `captures-q1/hebel-*`.
