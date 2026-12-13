@@ -15,6 +15,7 @@ import { verlusteJeGlied } from "../leitstand/kette.js";
 import { ZEITRAEUME } from "../leitstand/ausnahmen.js";
 import { refusText } from "../leitstand/laden.js";
 import { Zp, ZpKarte, ZpKopf, ZpZahlen, ZpZahl, ZpKette, ZpUmschalter, ZpAbschnitt, ZpListe, ZpZeile, ZpStatus, ZpAktion, ZpBalken, ZpRuhig, ZpLeer, ZpFehler, ZpMeldung } from "./Teile.jsx";
+import { BilanzSchluss } from "../q1Konzept/BilanzSchluss.jsx";   // Q1 #33
 
 const nf = (x, d = 1) => new Intl.NumberFormat("de-DE", { maximumFractionDigits: d }).format(x);
 const fmt = (h) => (h == null ? "—" : `${nf(h)} h`);
@@ -91,6 +92,7 @@ export default function LeitstandPremium({ s }) {
               ton={k.key === "luecke" || k.key === "engpass" ? (k.ton === "ok" ? undefined : k.ton) : undefined} fuss={tt(k.unter)} />
           ))}
         </ZpZahlen>
+        {r.bilanz ? <BilanzSchluss bilanz={r.bilanz} /> : null}{/* Q1 #33 (zwilling:q1_konzept_1213) — AUS : rien */}
         <ZpKette label={tt("Die sieben Glieder")} glieder={glieder}
           legende={engpass ? `${tt("Engpass")}: ${engpass.nr}. ${tt(engpass.label)} · − ${fmt(engpass.verlust)}` : tt("Kein Glied verliert Stunden.")} />
         {sel ? (
