@@ -93,6 +93,15 @@ export function ressortZwillingAn() {
 export const MEIN_ZWILLING_ANSICHT = "mein_zwilling";
 export const MEIN_ZWILLING_SCHALTER = "zwilling:mein_zwilling_1205";
 export const MENUE_EINTRAG_MEIN_ZWILLING = "Mein digitaler Zwilling";
+/** Z1 ÉTAPE 7 (13.12) — l'entrée « Regler » (clé `zwilling:regler_1213`) : Geschäftsführung et Administrator seulement,
+ *  dans le groupe du module. AUS (absente, « aus », autre valeur, carte illisible) : le même menu, le même tableau. Le
+ *  serveur garde ses portes (zwilling_regler_garde). */
+export const REGLER_ANSICHT = "zwilling_regler";
+export const REGLER_SCHALTER = "zwilling:regler_1213";
+export const MENUE_EINTRAG_REGLER = "Regler";
+export function reglerMenueAn(drole) {
+  try { return (drole === "chefin" || drole === "master") && schalterAn(REGLER_SCHALTER) === true; } catch { return false; }
+}
 export function meinZwillingAn() {
   try { return tagesberichtAn() && schalterAn(MEIN_ZWILLING_SCHALTER) === true; } catch { return false; }
 }
@@ -319,6 +328,7 @@ export function tagesberichtMenue(menu, drole, { istHauptprofil: haupt = false, 
   // lot 5 : le stand, sous la clé propre en plus (darfStand = darfTagesberichtStand(drole), jugé par l'appelant)
   if (darfStand === true && tagesberichtErinnerungAn() && !menu.includes(STAND_ANSICHT)) neu.push(STAND_ANSICHT);
   if (meinZwillingAn() && !menu.includes(MEIN_ZWILLING_ANSICHT)) neu.push(MEIN_ZWILLING_ANSICHT);   // Mein digitaler Zwilling : tout profil Büro (AUS : rien)
+  if (reglerMenueAn(drole) && !menu.includes(REGLER_ANSICHT)) neu.push(REGLER_ANSICHT);   // Z1 étape 7 : chefin, master (AUS : rien)
   return neu.length ? [...menu, ...neu] : menu;
 }
 
@@ -336,6 +346,7 @@ export function tagesberichtNav(nav, allow, icon) {
   const eintraege = [];
   if (allow.includes(TAGESBERICHT_ANSICHT) && !hatEintrag(nav, TAGESBERICHT_ANSICHT)) eintraege.push([TAGESBERICHT_ANSICHT, MENUE_EINTRAG, icon]);
   if (allow.includes(MEIN_ZWILLING_ANSICHT) && meinZwillingAn() && !hatEintrag(nav, MEIN_ZWILLING_ANSICHT)) eintraege.push([MEIN_ZWILLING_ANSICHT, MENUE_EINTRAG_MEIN_ZWILLING, icon]);   // AUS : jamais
+  if (allow.includes(REGLER_ANSICHT) && !hatEintrag(nav, REGLER_ANSICHT)) { let an = false; try { an = schalterAn(REGLER_SCHALTER) === true; } catch { an = false; } if (an) eintraege.push([REGLER_ANSICHT, MENUE_EINTRAG_REGLER, icon]); }   // Z1 étape 7 (AUS : jamais)
   if (allow.includes(TEAM_ANSICHT) && !hatEintrag(nav, TEAM_ANSICHT)) eintraege.push([TEAM_ANSICHT, ressortZwillingAn() ? ZWILLING_TITEL : MENUE_EINTRAG_TEAM, icon]);   // hotfix 05.12 : AUS, la chaîne d'hier
   // M8 design3 (demande de la gérante, clé tagesbericht:design SEULEMENT) : « Stand » est déjà un onglet de la rangée de
   //  Tagesberichte Team (même condition : tagesbericht:erinnerung) — un compte qui a AUSSI la vue Team n'a plus l'entrée
@@ -348,7 +359,7 @@ export function tagesberichtNav(nav, allow, icon) {
   // Hotfix 06.12 (propriétaire) — clé ui:zwilling_menue_oben_1206 : le groupe EN PREMIER, dans l'ordre Digitaler Zwilling
   //  (vue Team), Mein digitaler Zwilling, Mein Tagesbericht, Stand ; mêmes entrées, mêmes conditions. AUS : la place d'hier.
   if (zwillingMenueObenAn() === true) {   // lecteur gardé (try/catch dans zwillingMenueObenAn) : sans carte, faux
-    const rang = [TEAM_ANSICHT, MEIN_ZWILLING_ANSICHT, TAGESBERICHT_ANSICHT, STAND_ANSICHT];
+    const rang = [TEAM_ANSICHT, MEIN_ZWILLING_ANSICHT, REGLER_ANSICHT, TAGESBERICHT_ANSICHT, STAND_ANSICHT];
     return [[MENUE_GRUPPE, eintraege.slice().sort((a, b) => rang.indexOf(a[0]) - rang.indexOf(b[0]))], ...nav];
   }
   const gruppe = [MENUE_GRUPPE, eintraege];
