@@ -162,7 +162,7 @@ export const REGLER_CSS = `
 .zr-fehlt[data-zustand=grenze],.zr-fehlt[data-zustand=spaeter]{color:var(--tbd-muted)}
 
 /* — ÜBERSICHT — */
-.zr-ue-kopf,.zr-ue-zeile{display:grid;grid-template-columns:minmax(0,1.4fr) 70px minmax(0,1.2fr) 70px minmax(0,1.6fr);align-items:center;gap:var(--tbd-s3);padding:var(--tbd-s3) var(--tbd-s5)}
+.zr-ue-kopf,.zr-ue-zeile{display:grid;grid-template-columns:minmax(0,1.1fr) 70px minmax(0,1fr) 70px minmax(0,2.2fr);align-items:center;gap:var(--tbd-s3);padding:var(--tbd-s3) var(--tbd-s5)}
 .zr-ue-kopf>span:nth-child(2),.zr-ue-kopf>span:nth-child(4),.zr-ue-zeile>span:nth-child(2),.zr-ue-zeile>span:nth-child(4){text-align:right}
 .zr-ue-zeile{font-size:var(--tbd-t-sm)}
 .zr-ue-zeile[data-abwesend]{background:color-mix(in oklab,var(--tbd-warn-fl) 55%,var(--tbd-card))}
@@ -171,7 +171,9 @@ export const REGLER_CSS = `
 .zr-ue-profil small{font-size:var(--tbd-t-xs);color:var(--tbd-muted)}
 .zr-ue-zeilen{display:flex;flex-direction:column;gap:4px;min-width:0}
 .zr-ue-zeilen>span{display:flex;justify-content:space-between;gap:var(--tbd-s2);font-size:var(--tbd-t-xs);color:var(--tbd-muted)}
-.zr-ue-zeilen>span b{color:var(--tbd-ink);font-weight:750}
+.zr-ue-zeilen>span b{color:var(--tbd-ink);font-weight:750;white-space:nowrap}
+/* Z1 HF2 (13.12) : « Zeilen und Stufen » a la plus grande part de la ligne (les niveaux tiennent sur une ligne à 1920 en page) ; le total ne se coupe jamais */
+.zr-ue-zeilen>span>span{min-width:0}
 .zr-ue-vertretung{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @container zpl (max-width:760px){
   .zr-ue-kopf{display:none}
