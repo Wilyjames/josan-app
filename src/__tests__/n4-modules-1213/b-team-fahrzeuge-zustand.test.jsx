@@ -15,7 +15,8 @@ describe("fzteam · états de lecture", () => {
     Q.zustand = { isError: true, isSuccess: false, isPending: false, error: new TypeError("Cannot read properties of undefined (reading 'rpc')") };
     const h = html();
     expect(h).not.toMatch(/Cannot read|TypeError|rpc/);
-    expect(h).toContain("Fahrzeuge des Teams konnten nicht geladen werden");
+    expect(h).toContain("Fahrzeuge des Teams nicht geladen");
+    expect(h).toContain("nicht unbedingt leer");
     expect(h).toContain("Erneut laden");
     expect(h).toContain('data-anker="team-fahrzeuge-fehler"');
   });

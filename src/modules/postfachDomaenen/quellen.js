@@ -114,9 +114,16 @@ export function lohnEintraege(lohnabzuege) {
  *  tout profil qui a la vue `lohn` (qm par exemple) : pour lui, AFFICHAGE masqué — titre sans montant, pas de
  *  nom. Aucun calcul, aucune lecture, aucune donnée stockée ne change. */
 export function lohnSichtMaskieren(eintraege) {
-  return (Array.isArray(eintraege) ? eintraege : []).map((e) => (e && e.domaene === "lohn"
-    ? { ...e, objekt: null, titel: String(e.titel || "").replace(/\s*-?[\d.]+,\d{2}\s*€/g, "").replace(/\s+/g, " ").trim() }
-    : e));
+  const aus = [], gruppe = new Map();
+  for (const e of Array.isArray(eintraege) ? eintraege : []) {
+    if (!e || e.domaene !== "lohn") { aus.push(e); continue; }
+    const m = { ...e, objekt: null, titel: String(e.titel || "").replace(/\s*-?[\d.]+,\d{2}\s*€/g, "").replace(/\s+/g, " ").trim() };
+    // Sans nom ni montant, des lignes identiques ne diraient rien de plus : UNE ligne « n × … » (pas de répétition creuse).
+    const k = [m.titel, m.zeitraum, m.stand].join("|");
+    if (gruppe.has(k)) { gruppe.get(k).n += 1; continue; }
+    const g = { e: m, n: 1 }; gruppe.set(k, g); aus.push(g);
+  }
+  return aus.map((x) => (x && x.e && typeof x.n === "number" ? (x.n > 1 ? { ...x.e, titel: `${x.n} × ${x.e.titel}`, geste: x.e.geste ? { ansicht: x.e.geste.ansicht, id: null } : null } : x.e) : x));
 }
 
 /** Les lecteurs réels, chargés à la demande (rien n'est importé tant que
