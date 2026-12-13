@@ -66,7 +66,8 @@ const INT7_NACH = ["20261206100000", "20261206110300", "20261206120500", "202612
 const SANS_AUCH = ["20261208034200_zwilling_meine_schritte_profil_aktiv.sql", "20261213120000_zwilling_alle_sinne.sql", "20261213200000_n3_lv_verbrauch_server.sql", "20261213610000_zwilling_nur_hauptprofil_ueberall.sql",
   "20261213620100_n1_eine_hand_regler_einmal.sql", "20261213696400_n1_alle_sinne_einmal.sql",
   "20261213122000_rouge_t4_alle_sinne_einmal.sql", "20261213661000_n3_ereignis_start.sql",   // Z1 fusion : + 122000 (rouge-t4) et 661000 (N3 A5)
-  "20261213650100_q7b_messung_nur_server_leitung.sql", "20261213730000_n4_zwilling_objekt_material.sql", "20261213730700_n4_zwilling_ereignis_n3_material.sql"]   // INV
+  "20261213650100_q7b_messung_nur_server_leitung.sql", "20261213730000_n4_zwilling_objekt_material.sql", "20261213730700_n4_zwilling_ereignis_n3_material.sql",   // INV
+  "20261213740400_zwilling_band_eine_hand.sql", "20261213740500_zwilling_band_ln_anfordern.sql"]   // Z1 fusion : + 740400 (F5b, bande) — redéfinit zwilling_eine_hand_lesen() (née de 120000) ; + 740500, qui s'appuie sur le contrôle art='band' de 740400
   .filter((f) => fs.existsSync(path.join(process.cwd(), "supabase/migrations", f))).sort();
 const POSE_REEL = [...INT5, ...PROD_ZWISCHEN, ...INT6, ...INT6_NACH, ...INT7, ...INT7_NACH];   // M40-I7B : l'int7 après l'int6 ; M40-P8 : puis 20261206100000
 // INV (13.12, ordre Z1) — LES TROIS INTENTIONS, ENSEMBLE, CHACUNE DANS SON MONDE (aucune assertion retirée, aucune affaiblie) :
