@@ -184,7 +184,8 @@ export function leseEngpass(p, welt) {
   for (const b of bed.slice(0, 3)) zeilen.push({ text: `Bedingung ${b.label}: ${b.stunden != null ? `${std(b.stunden)} blockiert` : zahlWort(b.faelle, "Fall", "Fälle")} · zuständig: ${profil(b.profil)}`, ziel: KETTE_ZIEL });
   const zweiter = k.glieder.filter((g) => g.verlust > 0 && g.nr !== eng.nr).sort((a, b) => b.verlust - a.verlust)[0];
   if (zweiter) zeilen.push({ text: `Danach: ${zweiter.label} mit ${std(zweiter.verlust)} verloren · zuständig: ${profil(zweiter.profil)}`, ziel: KETTE_ZIEL });
-  return antwort(`${T}: ${eng.nr}. ${eng.label} — ${std(eng.verlust)} von ${std(k.kette.luecke)} Lücke (diese und letzte Woche). Zuständig: ${profil(eng.profil)}. Was dieses Glied freimacht, geht bei allen Profilen vor.`,
+  zeilen.splice(1, 0, { text: "Was dieses Glied freimacht, geht bei allen Profilen vor.", ziel: KETTE_ZIEL });
+  return antwort(`Engpass: ${eng.nr}. ${eng.label} — ${std(eng.verlust)} von ${std(k.kette.luecke)} Lücke (diese und letzte Woche).`,
     zeilen, { ziel: KETTE_ZIEL, grenze: [sollQuelle(k), stand(k, welt)].filter(Boolean).join(" ") });
 }
 
@@ -205,8 +206,11 @@ export function leseGlieder(p, welt) {
     return antwort(`${x.nr}. ${x.label}: ${!x.gemessen ? "nicht gemessen" : x.rot ? "unter Soll" : "im Soll"} (diese und letzte Woche, ${std(k.basis)} beauftragt).`, zeilen,
       { ziel: KETTE_ZIEL, grenze: [x.soll ? `Soll-Quelle: ${x.soll.label}.` : "", stand(k, welt)].filter(Boolean).join(" ") });
   }
+  const ohne = k.glieder.filter((g) => !g.gemessen);
+  const zeilenG = [...k.glieder.filter((g) => g.gemessen).map(gliedZeile),
+    ...(ohne.length ? [{ text: `Nicht gemessen: ${ohne.map((g) => `${g.nr}. ${g.label}`).join(", ")}`, ziel: KETTE_ZIEL }] : [])];
   return antwort(`${T} (diese und letzte Woche): ${std(k.basis)} beauftragt, ${std(k.kette.luecke)} verloren, ${zahlWort(rot.length, "Glied", "Glieder")} unter Soll.`,
-    k.glieder.map(gliedZeile), { ziel: KETTE_ZIEL, grenze: [sollQuelle(k), stand(k, welt)].filter(Boolean).join(" ") });
+    zeilenG, { ziel: KETTE_ZIEL, grenze: [sollQuelle(k), stand(k, welt)].filter(Boolean).join(" ") });
 }
 
 // ------------------------------------------------------------
@@ -220,15 +224,19 @@ export function leseBedingungen(p, welt) {
   const bed = bedingungenFuer(p, welt, k);
   const rot = bed.filter((b) => b.faelle > 0);
   const summe = rot.reduce((s, b) => s + (b.stunden || 0), 0);
-  const z = (b) => ({ text: `${b.faelle ? "Rot" : "Grün"} · ${b.label}: ${b.faelle ? (b.stunden != null ? `${std(b.stunden)} blockiert (${zahlWort(b.faelle, "Fall", "Fälle")})` : `${zahlWort(b.faelle, "Fall", "Fälle")}, nicht in Stunden messbar`) : "nichts offen"} · zuständig: ${profil(b.profil)}`, ziel: KETTE_ZIEL });
+  const z = (b) => ({ text: `${b.faelle ? "Rot" : "Grün"} · ${b.label}: ${b.faelle ? (b.stunden != null ? `${std(b.stunden)} blockiert (${zahlWort(b.faelle, "Fall", "Fälle")})` : zahlWort(b.faelle, "Fall", "Fälle")) : "nichts offen"} · zuständig: ${profil(b.profil)}`, ziel: KETTE_ZIEL });
   if (p.ueberblick) return antwort(rot.length ? `Bedingungen: ${zahlWort(rot.length, "rot", "rot")}${summe ? `, ${std(summe)} blockiert` : ""}` : "Bedingungen: alle grün", rot.slice(0, 3).map(z), { ziel: KETTE_ZIEL });
   const genannt = bedingungErkennen(p.text);
-  const grenze = `Gezählt sind nur Stunden einer geplanten Schicht, die ein Fall trifft; jede Stunde einmal. ${stand(k, welt)}`;
+  // Une seule fois, pas sur chaque ligne : ce qui est compté en Fälle et pourquoi.
+  const inFaellen = rot.some((b) => b.stunden == null);
+  const grenze = `Gezählt sind nur Stunden einer geplanten Schicht, die ein Fall trifft; jede Stunde einmal.${inFaellen ? " Ohne solche Schicht steht der Fall in Fällen, nicht in Stunden." : ""} ${stand(k, welt)}`;
   if (genannt) {
     const b = bed.find((x) => x.key === genannt.key);
     if (b) return antwort(b.faelle ? `${b.label} ist rot: ${b.stunden != null ? `${std(b.stunden)} geplante Stunden blockiert (${zahlWort(b.faelle, "Fall", "Fälle")})` : `${zahlWort(b.faelle, "Fall", "Fälle")}, nicht in Stunden messbar`}. Zuständig: ${profil(b.profil)}.` : `${b.label} ist grün: nichts offen. Zuständig: ${profil(b.profil)}.`, [z(b)], { ziel: KETTE_ZIEL, grenze });
   }
-  const zeilen = [...rot.sort((a, b) => (b.stunden || 0) - (a.stunden || 0)), ...bed.filter((b) => !b.faelle)].map(z);
+  const gruen = bed.filter((b) => !b.faelle);
+  const zeilen = [...rot.sort((a, b) => (b.stunden || 0) - (a.stunden || 0)).map(z),
+    ...(gruen.length ? [{ text: `Grün: ${gruen.map((b) => b.label).join(", ")}`, ziel: KETTE_ZIEL }] : [])];
   return antwort(rot.length ? `${T}: ${zahlWort(rot.length, "Bedingung ist rot", "Bedingungen sind rot")}${summe ? `, ${std(summe)} geplante Stunden blockiert` : ""}.` : `${T}: alle grün, soweit gemessen.`,
     zeilen, { ziel: KETTE_ZIEL, grenze });
 }
@@ -287,13 +295,15 @@ function kreisVon(drole, welt, { ohneSchutz = false } = {}) {
 const KREIS_GLIED_NR = Object.fromEntries(Object.entries(KREIS_GLIEDER).map(([k, v]) => [k, v.nr]));
 const kreisAn = () => { try { return regelkreisAn() || raccord7An(); } catch { return false; } };
 const hText = (st, g) => (st == null ? "" : `${g ? "≈ " : ""}${std(st)}${g ? " (geschätzt)" : ""}`);
+/** Sur une ligne de faits : « ≈ » suffit à dire l'estimation (pas « (geschätzt) » à chaque ligne). */
+const hKurz = (st, g) => (st == null ? "" : `${g ? "≈ " : ""}${std(st)}`);
 function zielZeile(z) {
-  const det = z.stand === "abweichung" ? `: ${zahlWort(z.faelle, "Fall", "Fälle")}${z.stunden != null ? ` · ${hText(z.stunden, z.geschaetzt)} blockiert` : ""}` : "";
+  const det = z.stand === "abweichung" ? `: ${zahlWort(z.faelle, "Fall", "Fälle")}${z.stunden != null ? ` · ${hKurz(z.stunden, z.geschaetzt)} blockiert` : ""}` : "";
   return { text: `${STAND_WORT[z.stand] || z.stand} · ${z.text}${det}`, ziel: KREIS_ZIEL };
 }
 function aktionZeile(a, i) {
   const t = istGeschuetzt(a) ? SCHUTZ_TEXT : txt(a.text) || "Punkt";
-  return { text: `${i + 1}. ${t}${a.stunden != null ? ` · macht ${hText(a.stunden, a.geschaetzt)} frei` : ""}`, ziel: a.aktion && a.aktion.view ? { view: a.aktion.view, ...(a.aktion.anker ? { anker: a.aktion.anker } : {}) } : KREIS_ZIEL };
+  return { text: `${i + 1}. ${t}${a.stunden != null ? ` · macht ${hKurz(a.stunden, a.geschaetzt)} frei` : ""}`, ziel: a.aktion && a.aktion.view ? { view: a.aktion.view, ...(a.aktion.anker ? { anker: a.aktion.anker } : {}) } : KREIS_ZIEL };
 }
 
 export function leseRegelkreis(p, welt) {
@@ -321,11 +331,11 @@ export function leseRegelkreis(p, welt) {
     return antwort(`${z.text}: ${z.stand === "abweichung" ? `rot, ${zahlWort(z.faelle, "Fall", "Fälle")}` : STAND_KOPF[z.stand] || z.stand}.`, zeilen, { ziel: KREIS_ZIEL, grenze });
   }
   const erstes = /zuerst|als erstes|prioritat|wichtigste|d abord|en premier|first|priorit/.test(woerter(p.text).join(" "));
-  const zeilen = erstes ? r.aktionen.map(aktionZeile) : [...r.ziele.map(zielZeile), ...r.aktionen.map((a, i) => ({ ...aktionZeile(a, i), text: `Zuerst ${aktionZeile(a, i).text}` }))];
+  const zeilen = erstes ? r.aktionen.map(aktionZeile) : [{ text: `${profil(p.drole)} · ${gliedText(r)}`, ziel: KREIS_ZIEL }, ...r.ziele.map(zielZeile), ...r.aktionen.map((a, i) => ({ ...aktionZeile(a, i), text: `Als Nächstes ${aktionZeile(a, i).text}` }))];
   if (gewicht && gewicht.gelesen && gewicht.anteil != null && !erstes) zeilen.push({ text: `Gewicht in der Gesamtschleife: ${zahl(gewicht.anteil)} % der blockierten Stunden`, ziel: KREIS_ZIEL });
   const kopf = erstes
     ? (r.aktionen.length ? `Zuerst, nach freigemachten Stunden: ${zahlWort(r.aktionen.length, "Aktion", "Aktionen")}.` : "Nichts zu tun: dein Regelkreis ist frei, soweit gemessen.")
-    : `${T} (${profil(p.drole)} · ${gliedText(r)}): ${r.alleWahr ? "alles erledigt" : `${offen.length} von ${r.ziele.length} Zielen rot`}; ${kopfLast}.`;
+    : `${T}: ${r.alleWahr ? "alles erledigt" : `${offen.length} von ${r.ziele.length} Zielen rot`}; ${kopfLast}.`;
   return antwort(kopf, zeilen, { ziel: KREIS_ZIEL, grenze: "Ziele sind Startwerte (Konzept, Kapitel 11), bis die Leitung sie regelt. Stunden ohne eigene Messung sind geschätzt (eine Schicht ≈ 8 Std.)." });
 }
 
@@ -339,12 +349,12 @@ export function leseAlleKreise(p, welt) {
   const z = (x) => {
     const o = x.k.r.ziele.filter((y) => y.stand === "abweichung");
     const schutz = x.k.r.ziele.some((y) => y.stand === "geschuetzt") ? " · Lohn- und Abwesenheitsziele hier nicht gezählt" : "";
-    return { text: `${o.length ? "Rot" : "Grün"} · ${profil(x.d)} (${gliedText(x.k.r)}): ${o.length ? `${zahlWort(o.length, "Ziel", "Ziele")} rot${x.k.r.stunden ? ` · ${hText(x.k.r.stunden, x.k.r.geschaetzt)}` : ""}` : "alle messbaren Ziele im Soll"}${schutz}`, ziel: KREIS_ZIEL };
+    return { text: `${o.length ? "Rot" : "Grün"} · ${profil(x.d)} (${gliedText(x.k.r)}): ${o.length ? `${zahlWort(o.length, "Ziel", "Ziele")} rot${x.k.r.stunden ? ` · ${hKurz(x.k.r.stunden, x.k.r.geschaetzt)} blockiert` : ""}` : "alle messbaren Ziele im Soll"}${schutz}`, ziel: KREIS_ZIEL };
   };
   rot.sort((a, b) => (b.k.r.stunden || 0) - (a.k.r.stunden || 0));
   if (p.ueberblick) return antwort(rot.length ? `Regelkreise: ${rot.length} von ${kreise.length} rot` : "Regelkreise: alle grün", rot.slice(0, 3).map(z), { ziel: KREIS_ZIEL });
   return antwort(rot.length ? `${T}: ${rot.length} von ${kreise.length} Profilen haben ein rotes Ziel.` : `${T}: alle ${kreise.length} Profile grün, soweit gemessen.`,
-    [...rot, ...kreise.filter((x) => !rot.includes(x))].map(z), { ziel: KREIS_ZIEL, grenze: "Punkte zu Lohn und Abwesenheit zählen hier nicht: sie stehen nur auf ihrem eigenen Bildschirm. Nicht messbare Ziele gelten nie als grün." });
+    [...rot.map(z), ...(() => { const g = kreise.filter((x) => !rot.includes(x)); return g.length ? [{ text: `Grün: ${g.map((x) => profil(x.d)).join(", ")}`, ziel: KREIS_ZIEL }] : []; })()], { ziel: KREIS_ZIEL, grenze: "Punkte zu Lohn und Abwesenheit zählen hier nicht: sie stehen nur auf ihrem eigenen Bildschirm. Nicht messbare Ziele gelten nie als grün. Stunden mit „≈“ sind geschätzt (eine Schicht ≈ 8 Std.)." });
 }
 
 // ------------------------------------------------------------
@@ -403,7 +413,7 @@ export function leseWarum(p, welt) {
     const nrs = eigene ? (eigene.glieder || (eigene.glied ? [eigene.glied] : [])).map((x) => KREIS_GLIED_NR[x]) : [];
     if (nrs.includes(g.nr) && kreisAn()) {
       const a = leseRegelkreis({ ...p, text: "" }, welt);
-      return a.gemessen ? { ...a, kopf: `${g.label} ist dein Glied. Die Kette in Stunden misst die Geschäftsführung. Dein Regelkreis${a.kopf.replace(/^Mein Regelkreis/, "")}` } : a;
+      return a.gemessen ? { ...a, kopf: `${g.label} ist dein Glied${a.kopf.replace(/^Mein Regelkreis/, "")}`, grenze: `Die Kette in Stunden misst die Geschäftsführung. ${a.grenze || ""}`.trim() } : a;
     }
     return antwort(`Die Kette der Stunde (${g.label}) gehört nicht zu deinem Bereich.`, [], { grenze: "Frag die Geschäftsführung; dein eigener Teil steht in „Mein Regelkreis“." });
   }
