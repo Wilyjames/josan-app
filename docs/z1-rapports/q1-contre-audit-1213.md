@@ -19,8 +19,8 @@ regler-verlauf-1213. Clés allumées dans les bancs : `zwilling:leitstand_voll_1
 `zwilling:alle_sinne_1213`, `zwilling:ein_zustand_1213` (aucune clé interdite).
 
 **Compte** (audit sur la fusion) : OK **24** · PARTIEL **41** · MANQUE **4** · HORS PORTÉE **1** (total 70).
-**Après correction sous clé** `zwilling:q1_konzept_1213` : OK **24** · PARTIEL **31** · CORRIGÉ **14** · MANQUE **0** · HORS PORTÉE **1**
-(4 MANQUE ; chantier ① : #5, #25, #55, #58 ; chantier ② : #65, #66, #67, #70 ; chantier ③ : #22, #48 (#17 en partie). #56 et #68 corrigés en partie, comptés PARTIEL.)
+**Après correction sous clé** `zwilling:q1_konzept_1213` : OK **24** · PARTIEL **30** · CORRIGÉ **15** · MANQUE **0** · HORS PORTÉE **1**
+(4 MANQUE ; chantier ① : #5, #25, #55, #58 ; chantier ② : #65, #66, #67, #70 ; chantier ③ : #3, #22, #48 (#17 en partie). #56 et #68 corrigés en partie, comptés PARTIEL.)
 Les quatre MANQUE : **#33** (le bilan ne referme pas la boucle), **#42** (condition Système sans règle), **#47** (le goulot ne
 fixe aucune priorité), **#57** (rang 3 du Soll — les échéances — jamais fourni). Ils sont codés sous clé dans un second temps
 (section « Les quatre MANQUE corrigés » en fin de rapport).
@@ -35,7 +35,7 @@ Ligne 19 : HORS PORTÉE confirmé (bloc b) de 050000 neutralisé, refus de `rech
 |---|---|---|---|
 | 1 | Inventaire : 1535 décisions, 91 choix de la propriétaire | q1-kapitel-1 › #1 (1535 lignes, 91 eig ; le JSON de 030000 = le catalogue ; herkunft inhaberin) ; relancé katalog-verteilung-1213-pglite (n=1535, i=91) | OK |
 | 2 | Rien hors de l'app | q1-kapitel-1 › #2 (aucun http, fetch, XHR ou WebSocket dans zwillingRegler/, zwillingZustand/, eineHand.js ; Lexoffice seulement côté Kraftstoff) | OK |
-| 3 | Régulateur : Soll, Ist, écart, agit jusqu'à ce que l'écart disparaisse | q1-kapitel-1 › #3 (ketteRechnen, sollJeGliederVoll, profilSollAusGesamt ; ausnahmen → vues réelles ; handDeckt niv. 3+, dauerauftragHand niv. 4) | PARTIEL — rien n'agit à partir de l'écart lui-même : aucun levier lancé et remesuré jusqu'à écart 0 |
+| 3 | Régulateur : Soll, Ist, écart, agit jusqu'à ce que l'écart disparaisse | q1-kapitel-1 › #3 (ketteRechnen, sollJeGliederVoll, profilSollAusGesamt ; ausnahmen → vues réelles ; handDeckt niv. 3+, dauerauftragHand niv. 4) | CORRIGÉ (sous clé, chantier ③) — était PARTIEL : rien n'agissait à partir de l'écart. La boucle (`q1Konzept/regelschleife.js`, bloc « Regelkreis schließt die Lücke » des trois Leitstand) part de l'écart MESURÉ du goulot, propose le levier qui l'aide le plus (#48), la personne le lance (« Hebel starten » ouvre la vue ; le Zwilling n'exécute rien seul), chaque lecture remesure : écart plus petit → « Wirkt », deux mesures (jours différents) sans recul → « Wirkt nicht », levier suivant (les essayés ne reviennent pas), écart nul → « Lücke geschlossen » ; aucun levier sur le goulot : « Kein Hebel », dit. Mémoire du levier lancé : ce poste (la mesure vient du serveur). Banc q1-aktoren ④ ; captures schleife-* |
 | 4 | Une seule boucle, de la commande au bilan | q1-kapitel-1 › #4 (7 maillons mesurés, maillon 1 = LV, maillon 7 = Abrufe, luecke = basis − ende) ; relancé leitstand-voll-1213 ① | OK (clé leitstand_voll) |
 | 5 | Chaque profil tient un maillon ; objectifs descendent, écarts remontent | q1-kapitel-1 › #5 (Soll général → Soll profil ; pertes au profil ; poids = 1) | CORRIGÉ (sous clé, chantier ①, banc q1-soll-1213 ⑤) — était PARTIEL : objectif de chaque profil = sa perte permise en heures descendue du Soll général ; conditions : 0 h bloquée (« toutes ses conditions en règle ») ; Teamleiter : ni maillon ni condition dans les tableaux du ch. 3, ses faits portant une Schicht remontent en heures |
 | 6 | Soll et Ist se déduisent seuls | q1-kapitel-1 › #6 (Startwerte → historie → LV → leitung ; le plan seul mesure 1–3) ; relancé leitstand-voll-1213 ② | OK |

@@ -136,7 +136,7 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
           wert={k.wert == null ? tt("nicht gemessen") : k.einheit ? std(k.wert) : tt(k.wert)} fuss={tt(k.unter)} />)}
       </ul>
 
-      {r.bilanz ? <BilanzSchluss bilanz={r.bilanz} /> : null}{/* Q1 #33 (zwilling:q1_konzept_1213) — AUS : rien */}
+      {r.bilanz ? <BilanzSchluss bilanz={r.bilanz} /> : null}{/* Q1 #33 (zwilling:q1_konzept_1213) — AUS : rien */}{r.bilanz ? <RegelSchleife kette={kette} aus={aus} onGehZu={onGehZu} jetzt={jetzt} /> : null}{/* Q1 #3 : la boucle agit jusqu'à écart 0 — AUS : rien */}
       {q6An() ? <FaktenPrognoseKarte fp={faktenPrognose(daten, faelle, heute)} option={option} onGehZu={onGehZu} /> : null}{/* Q6 (16.4 / 16.6) : du fait à la prévision — AUS : rien */}
 
       <div className="zls-raster">
@@ -223,3 +223,4 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
     </Huelle>
   );
 }
+import { RegelSchleife } from "../q1Konzept/RegelSchleife.jsx";   // Q1 #3 (zwilling:q1_konzept_1213)

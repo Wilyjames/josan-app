@@ -73,3 +73,7 @@ Banc : `q1-aktoren-1213.test.js` ② ; captures `captures-q1/hebel-*`.
 « Jetzt lösen », sont classées par leur effet sur la boucle générale (`sollLuecke` : l'écart mesuré au Soll de chaque maillon,
 goulot double ; sans écart mesuré : 1 par maillon) ; le Leitstand (et sa version premium) dit l'effet de chaque option. Clé AUS :
 aucune option ne porte d'effet, l'ordre d'hier. Banc : `q1-aktoren-1213.test.js` ③ ; captures `captures-q1/wirkung-*`.
+#3 : « Regelkreis schließt die Lücke » (Leitstand, vue d'hier, premium et ultra) : l'écart mesuré du goulot, le levier qui l'aide
+le plus, « Hebel starten » (ouvre la vue — rien ne s'exécute seul), puis à chaque lecture : Wirkt / Wirkt nicht → levier suivant /
+Lücke geschlossen / Kein Hebel. Mémoire du levier lancé sur ce poste (`localStorage` « zwilling:q1_regelschleife » ; illisible :
+la boucle repart de la mesure). Clé AUS : le bloc n'est pas monté. Banc : `q1-aktoren-1213.test.js` ④ ; captures `schleife-*`.

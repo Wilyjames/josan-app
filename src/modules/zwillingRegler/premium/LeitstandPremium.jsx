@@ -93,7 +93,7 @@ export default function LeitstandPremium({ s }) {
               ton={k.key === "luecke" || k.key === "engpass" ? (k.ton === "ok" ? undefined : k.ton) : undefined} fuss={tt(k.unter)} />
           ))}
         </ZpZahlen>
-        {r.bilanz ? <BilanzSchluss bilanz={r.bilanz} /> : null}{/* Q1 #33 (zwilling:q1_konzept_1213) — AUS : rien */}
+        {r.bilanz ? <BilanzSchluss bilanz={r.bilanz} /> : null}{/* Q1 #33 (zwilling:q1_konzept_1213) — AUS : rien */}{r.bilanz ? <RegelSchleife kette={kette} aus={aus} onGehZu={onGehZu} jetzt={jetzt} /> : null}{/* Q1 #3 : la boucle agit jusqu'à écart 0 — AUS : rien */}
         <ZpKette label={tt("Die sieben Glieder")} glieder={glieder}
           legende={engpass ? `${tt("Engpass")}: ${engpass.nr}. ${tt(engpass.label)} · − ${fmt(kette.engpassLuecke != null ? kette.engpassLuecke : engpass.verlust)}${kette.engpassLuecke != null ? ` ${tt("unter Soll")}` : ""}` : tt("engpassLuecke" in kette ? "Kein Glied liegt unter seinem Soll." : "Kein Glied verliert Stunden.")} />
         {sel ? (
@@ -197,3 +197,4 @@ export default function LeitstandPremium({ s }) {
     </Zp>
   );
 }
+import { RegelSchleife } from "../q1Konzept/RegelSchleife.jsx";   // Q1 #3 (zwilling:q1_konzept_1213)

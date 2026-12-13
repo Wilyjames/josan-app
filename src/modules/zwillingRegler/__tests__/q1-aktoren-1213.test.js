@@ -7,6 +7,8 @@
 //      et le Regler refuse d'y poser un Soll (les deux onglets Fristen). Clé AUS : rien de neuf.
 //   ③ #48 · chaque action du catalogue (1254) porte ses effets sur les maillons (direct, conditions, effets croisés) ;
 //      les options sont classées par leur effet sur la boucle générale (écart MESURÉ au Soll, goulot double). Clé AUS : rien.
+//   ④ #3 · la boucle agit à partir de l'écart du goulot : levier proposé, lancé, remesuré ; « wirkt » / « wirkt nicht » →
+//      levier suivant / « Lücke geschlossen ». Clé AUS : rien à l'écran.
 //  DONNÉES INVENTÉES.
 // ============================================================
 import fs from "node:fs";
@@ -212,5 +214,65 @@ describe("③ #48 · chaque action porte ses effets sur les autres maillons", ()
     const ohne = ausnahmen([fall("schicht_problem", "ailleurs")], { kette: null })[0];
     const ersatz = ohne.optionen.find((o) => o.text === "Ersatz vorschlagen");
     expect(ersatz.gewicht).toBe(ersatz.wirkung.direkt.length - 2);   // 3 maillons (2, 3, 4) + 1 via les conditions déjà comptées ; 4 charges
+  });
+});
+
+describe("④ #3 · le régulateur agit à partir de l'écart, jusqu'à ce qu'il disparaisse", () => {
+  const T0 = new Date("2026-12-14T08:00:00.000Z");
+  const plus = (std) => new Date(T0.getTime() + std * 3600000);
+  const LN = (luecke) => ({ engpass: 5, engpassLuecke: luecke, sollLuecke: luecke ? { 5: luecke } : {} });
+
+  it("proposé → lancé → remesuré : sans recul deux jours de suite, le levier suivant ; avec recul « wirkt » ; écart nul « geschlossen »", async () => {
+    await lade({ [Q1]: "an" });
+    const { ausnahmen } = await import("../leitstand/ausnahmen.js");
+    const S = await import("../q1Konzept/regelschleife.js");
+    const aus = ausnahmen([fall("ln_fehlt", "ailleurs"), fall("schicht_problem", "ailleurs")], { kette: LN(40) });
+    let s = S.schleifeSchritt(null, { kette: LN(40), aus, jetzt: T0 });
+    expect(s).toMatchObject({ stand: "vorschlag", glied: 5, luecke: 40, hebel: { regel: "ln_fehlt", text: "LN vorbereiten", katalog: "f4cbdba847" }, gestartet: null });
+    s = S.schleifeStarten(s, T0);
+    expect(s).toMatchObject({ stand: "laeuft", start_luecke: 40 });
+    s = S.schleifeSchritt(s, { kette: LN(40), aus, jetzt: plus(1) });   // relu une heure plus tard : pas une nouvelle mesure
+    expect(s.stand).toBe("laeuft");
+    s = S.schleifeSchritt(s, { kette: LN(40), aus, jetzt: plus(24) });
+    expect(s.stand).toBe("laeuft");
+    s = S.schleifeSchritt(s, { kette: LN(41), aus, jetzt: plus(48) });
+    expect(s).toMatchObject({ stand: "wirkt_nicht", vorheriger: { text: "LN vorbereiten" }, hebel: { text: "Sakra erinnern" }, gestartet: null });
+    expect(s.versucht).toEqual(["ln_fehlt|LN vorbereiten"]);
+    s = S.schleifeSchritt(s, { kette: LN(41), aus, jetzt: plus(49) });   // pas encore lancé : la proposition reste
+    expect(s).toMatchObject({ stand: "wirkt_nicht", hebel: { text: "Sakra erinnern" } });
+    s = S.schleifeStarten(s, plus(50));
+    s = S.schleifeSchritt(s, { kette: LN(25), aus, jetzt: plus(72) });
+    expect(s).toMatchObject({ stand: "wirkt", luecke: 25, start_luecke: 41 });
+    s = S.schleifeSchritt(s, { kette: { engpass: null, engpassLuecke: null }, aus: [], jetzt: plus(96) });
+    expect(s).toMatchObject({ stand: "geschlossen", luecke: 0 });
+    // plus aucun levier n'aide le goulot : dit, jamais inventé
+    const ohne = S.schleifeSchritt(null, { kette: LN(10), aus: ausnahmen([fall("kraftstoff_offen", "ailleurs")], { kette: LN(10) }), jetzt: T0 });
+    expect(ohne).toMatchObject({ stand: "ohne_hebel", hebel: null });
+    // pas d'écart mesuré : rien à régler
+    expect(S.schleifeSchritt(null, { kette: { engpass: null, engpassLuecke: null }, aus, jetzt: T0 }).stand).toBe("ruhig");
+  });
+
+  it("l'écran : la boucle en allemand, « Hebel starten » ; rien quand il n'y a rien à régler", async () => {
+    await lade({ [Q1]: "an" });
+    const { ausnahmen } = await import("../leitstand/ausnahmen.js");
+    const { RegelSchleife, schleifeTexte } = await import("../q1Konzept/RegelSchleife.jsx");
+    const aus = ausnahmen([fall("ln_fehlt", "ailleurs")], { kette: LN(40) });
+    const html = text(r(h(RegelSchleife, { kette: LN(40), aus, onGehZu: () => {}, jetzt: T0 })));
+    expect(html).toContain("Regelkreis schließt die Lücke");
+    expect(html).toContain("„Nachgewiesen“ liegt 40 h unter seinem Soll.");
+    expect(html).toContain("Hebel: LN vorbereiten");
+    expect(html).toContain("Hebel starten");
+    expect(r(h(RegelSchleife, { kette: { engpass: null, engpassLuecke: null }, aus: [], jetzt: T0 }))).toBe("");
+    expect(schleifeTexte({ stand: "wirkt_nicht", glied: 5, luecke: 41, vorheriger: { text: "LN vorbereiten" }, hebel: { text: "Sakra erinnern" } }).zeilen[0])
+      .toBe("„LN vorbereiten“ hat die Lücke nach zwei Messungen nicht verkleinert.");
+  });
+
+  it("clé AUS : le Leitstand ne monte pas la boucle", async () => {
+    const fs = await import("node:fs");
+    const path = await import("node:path");
+    for (const f of ["leitstand/Leitstand.jsx", "premium/LeitstandPremium.jsx", "leitstandPremium/LeitstandPremium.jsx"]) {
+      const src = fs.readFileSync(path.resolve(__dirname, "..", f), "utf8");
+      expect(src, f).toMatch(/\{r\.bilanz \? <RegelSchleife kette=\{kette\} aus=\{aus\}/);   // r.bilanz n'existe que clé AN
+    }
   });
 });
