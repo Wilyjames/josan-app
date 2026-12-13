@@ -5,7 +5,7 @@
 //  (scripts/r33/boot-bank/pgrest.mjs) sur PGlite avec TOUTES les migrations et la
 //  welt de la boot-bank (DONNÉES INVENTÉES). Connexion du compte Mitarbeiter,
 //  390 × 844, de-DE, Europe/Berlin, sans service worker.
-//   ① chaque onglet (Heute, Plan, Stunden, Chat, Tank, Material, Anträge, Profil) :
+//   ① chaque onglet (Heute, Plan, Stunden, Team, Tank, Material) et le Profil et la feuille « Antrag stellen » :
 //      capture clair + sombre, débordement horizontal, erreurs de la page,
 //      texte technique brut à l'écran (undefined, NaN, [object, PGRST, SQLSTATE…) ; <select> ; <input type="date">
 //      brut (DatumFeld, le champ maison du 04.09 avec son calque allemand, est compté à part) ;
@@ -29,7 +29,9 @@ const DIST = path.resolve(arg("dist", path.join(process.env.BANK_TMP || "/tmp", 
 const AUS = path.resolve(arg("aus", path.join(process.env.BANK_TMP || "/tmp", "josan-q8-bilder")));
 const FAKE = "https://bank.supabase.co";
 const HOST = "bank.staging.localhost";
-export const REITER = ["heute", "plan", "stunden", "chat", "tank", "material", "antr", "profil"];
+export const REITER = ["heute", "plan", "stunden", "chat", "tank", "material"];
+//  Deux écrans hors de la barre : le profil (avatar › Profil) et la feuille des demandes (Team › Antrag stellen).
+export const SCHIRME = [["profil", [["tab", "heute"], ["klick", "ES"], ["klick", "Profil"]]], ["antraege", [["tab", "chat"], ["klick", "Antrag stellen"]]]];
 //  Ce qu'un Mitarbeiter ne doit jamais lire.
 export const TECHNISCH = /\bundefined\b|\bNaN\b|\[object |PGRST\d|SQLSTATE|\b42501\b|\bP0001\b|TypeError|ReferenceError|Failed to fetch|NetworkError|JWT|row-level security|violates|stack trace/i;
 
@@ -202,6 +204,19 @@ try {
   for (const id of NUR_GESTEN ? [] : REITER) {
     const da = await reiter(id);
     if (!da) { bericht.reiter.push({ name: id, fehlt: true }); continue; }
+    for (const dunkel of [false, true]) {
+      await thema(dunkel);
+      const m = await messen(`${id}-${dunkel ? "dunkel" : "hell"}`);
+      await bild(m.name);
+      bericht.reiter.push(m);
+    }
+    await thema(false);
+  }
+  for (const [id, weg] of NUR_GESTEN ? [] : SCHIRME) {
+    await page.reload(); await page.waitForSelector('[data-anker^="ma-tab-"]', { timeout: 120000 }); await ruhe(1200);
+    const ok = [];
+    for (const x of weg) ok.push(await schritt(x));
+    if (!ok.every(Boolean)) { bericht.reiter.push({ name: id, fehlt: true }); continue; }
     for (const dunkel of [false, true]) {
       await thema(dunkel);
       const m = await messen(`${id}-${dunkel ? "dunkel" : "hell"}`);
