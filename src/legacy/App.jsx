@@ -5836,7 +5836,7 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
             nicht verfügbar), périodes von–bis, « heute abwesend » en tête. */}
         {/* n°213 : la porte du « nachreichen » a besoin de l'ECRIVAIN unique de
             state:antraege — `setAntraege` (n°119 : il rend son verdict). */}
-        {view==="abwesenheiten"&&<>
+        {view==="abwesenheiten"&&<ZwVh.PersonalZwilling view="urlaubverw" vw={vwSchale} mitarbeiter={data.stammdaten?.mitarbeiter} weeks={data.weeks} antraege={props.antraege}/>}{view==="abwesenheiten" &&<>
           {/* ============================================================
               29.09.2026 · Z4, CLAUSE 226 — LA MÊME DONNÉE, ICI AUSSI.
               L'Übersicht des absences reste le volet par DÉFAUT et n'est ni

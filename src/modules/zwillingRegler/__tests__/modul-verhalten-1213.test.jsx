@@ -230,6 +230,6 @@ describe("⑤ le registre et la phrase", () => {
       expect(bandStand({ profil: "chefin", view: v, faelle: [], verhaltenAn: true }).geplant, v).toBe(false);
       expect(bandStand({ profil: "chefin", view: v, faelle: [], verhaltenAn: false }).geplant, v).toBe(true);
     }
-    for (const v of ["abwesenheiten"]) expect(satzStand(v, { an: true }), v).toBe("geplant");   // F5b : seul « Einsatz freigeben » (AbwesenheitenView, garde de paie) reste geplant
+    for (const v of ["abwesenheiten"]) { expect(satzStand(v, { an: false }), v).toBe("geplant"); expect(satzStand(v, { an: true }), v).toBe("fait"); }   // ligne 202 ④ (13.12) : urlaub_wirkung monté devant l'écran (App.jsx l.5839, couche Z1L202), AbwesenheitenView intouché — avant : « geplant » (F5b, garde de paie)
   });
 });

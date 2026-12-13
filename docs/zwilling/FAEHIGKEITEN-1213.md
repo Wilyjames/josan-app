@@ -237,7 +237,7 @@ Schirme mit den wenigsten Fähigkeiten (3): `lohn`, `lohnauto`, `lohnmonat`, `lo
 | `tagesbericht_vorbelegt` | 6 | tagesberichtBefund schlägt den Text des Tages vor; übernommen wird er auf Klick | `src/modules/zwillingRegler/verhalten/aufgabenZwilling.js` | `berichte` |
 | `unterkunft_plan` | 5 | unterkunftBefund meldet bezahltes leeres Bett, Buchung ohne Plan und Überbelegung; der Vergleich Unterkunft/Tankgeld ist NICHT diese Regel | `src/modules/zwillingRegler/verhalten/unterkunftZwilling.js` | `unterkunft` |
 | `unterweisung_vor_schicht` | 4 | unterweisungBefund: abgelaufene Unterweisung vor der künftigen Schicht | `src/modules/zwillingRegler/verhalten/personalZwilling.js` | `schulungen` |
-| `urlaub_wirkung` | 6, 7 | urlaubBefund: Schichten und Stunden des Antrags im Plan vor der Entscheidung, mögliche Vertretungen und Optionen | `src/modules/zwillingRegler/verhalten/personalZwilling.js` | `urlaubverw` |
+| `urlaub_wirkung` | 6, 7 | urlaubBefund: Schichten und Stunden des Antrags im Plan vor der Entscheidung, mögliche Vertretungen und Optionen | `src/modules/zwillingRegler/verhalten/personalZwilling.js` | `abwesenheiten`, `urlaubverw` |
 | `verlauf_gedaechtnis` | 10 | verlaufBefund: Spur eines Objekts nachspielen, Einträge ohne Urheber belegen | `src/modules/zwillingRegler/verhalten/gedaechtnisZwilling.js` | `verlauf` |
 | `verlauf_rueckgaengig` | 10 | rueckwegBefund: der Rückweg einer Verlaufsspur (Papierkorb, Rücknahme), mit Rückfrage — keine selbstständige Ausführung | `src/modules/zwillingRegler/verhalten/rueckwegZwilling.js` | `verlauf` |
 | `vorsorge_vor_schicht` | 4 | Fällige Vorsorge gegen den Tag der künftigen Schicht (nur Datum) | `src/modules/zwillingRegler/verhalten/personalZwilling.js` | `medizinisch` |
