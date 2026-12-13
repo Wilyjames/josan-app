@@ -101,13 +101,23 @@ lit le thème « problem » (`themenVon`) ; AUS : le même objet gelé vide, auc
 `src/hooks/useC2Quellen.js` (3 lignes modifiées, 4 ajoutées). App.jsx : 0 ligne. Pas d'écran neuf : le fait vit dans la file
 (Entscheidungsfeld, Kompass, Regelkreis).
 
+**AN (10) — ligne 140 du tri de C, « une seule file » : la file vient du serveur seul** (avec `zwilling:ein_zustand_1213`).
+Hier (étape 2), chaque écran calculait sa file LOCALE, la publiait, puis la FUSIONNAIT avec la file du serveur. Sous la clé
+Q2, le navigateur mesure et publie toujours (`zustandBeobachten`), mais `entscheidungenFuer` rend la file que
+`zwilling_fakten_lesen` a servie à ce profil, seule (`zustandNurServer` : mêmes identifiants, même filtre d'atteignabilité,
+sans doublon) — Kompass, Lage, bande et pastilles lisent donc une seule file, celle du serveur. Serveur pas encore lu, ou
+profil hors du compte : la file d'hier, sans mélange. La porte de publication relit la file dès qu'elle a publié (sinon
+jusqu'à trois minutes d'écart). Sans `zwilling:ein_zustand_1213`, rien ne change. Fichiers : `zwillingZustand/zustand.js`
+(`zustandNurServer` ajoutée) ; `lib/entscheidungen.js` (1 ligne modifiée, 1 ajoutée) ; `zwillingZustand/laden.js` (2 lignes
+modifiées).
+
 **AUS** (absente, « aus », mal écrite) : les trois sortes d'hier, au caractère près ; le Brett d'hier, au caractère près
 (aucune lecture du plan).
 
 **Hors clé (correction d'affichage)** : `reglerPremium/stil.js` — à 390 px, l'écart sous un chiffre (« −96 ») était coupé
 quand la marque « besser » le précédait ; il passe à la ligne.
 
-**Bancs** : `src/modules/zwillingRegler/__tests__/q2-konzept-1213.test.jsx`, `src/modules/anschlaege/__tests__/q2-aushang-schichten-gefahr-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-abwesenheit-prognose-1213.test.jsx`, `src/modules/dispoteam/__tests__/q2-nachricht-aufgabe-1213.test.js`, `src/modules/tagesbericht/__tests__/q2-ziele-des-tages-1213.test.jsx`, `src/modules/abschluss/__tests__/q2-abschluss-hindernisse-1213.test.jsx`, `src/modules/verwaltung/__tests__/q2-anforderung-erfuellt-1213.test.js`, `src/modules/notation/__tests__/q2-notation-fakten-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-chat-problem-1213.test.jsx`. Scène du Brett : `src/modules/anschlaege/__tests__/browser/q2-brett.html?q2=1&auf=1`. Scène : `hotfix-regler.html?tab=vergleich&premium=1&q2=1&nb=1`.
+**Bancs** : `src/modules/zwillingRegler/__tests__/q2-konzept-1213.test.jsx`, `src/modules/anschlaege/__tests__/q2-aushang-schichten-gefahr-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-abwesenheit-prognose-1213.test.jsx`, `src/modules/dispoteam/__tests__/q2-nachricht-aufgabe-1213.test.js`, `src/modules/tagesbericht/__tests__/q2-ziele-des-tages-1213.test.jsx`, `src/modules/abschluss/__tests__/q2-abschluss-hindernisse-1213.test.jsx`, `src/modules/verwaltung/__tests__/q2-anforderung-erfuellt-1213.test.js`, `src/modules/notation/__tests__/q2-notation-fakten-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-chat-problem-1213.test.jsx`, `src/modules/zwillingZustand/__tests__/q2-eine-schlange-1213.test.jsx`. Scène du Brett : `src/modules/anschlaege/__tests__/browser/q2-brett.html?q2=1&auf=1`. Scène : `hotfix-regler.html?tab=vergleich&premium=1&q2=1&nb=1`.
 Captures : `docs/z1-rapports/captures-q2-1213/` (2560×1080, 1920×1080, 1440, 390 ; clair et sombre).
 
 **Retour** : retirer la clé de `read_from`. Rien côté serveur.

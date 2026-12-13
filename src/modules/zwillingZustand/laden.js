@@ -6,7 +6,7 @@
 // ============================================================
 import { useEffect, useSyncExternalStore } from "react";
 import { zustandAn, zustandSetzen, zustandAbonnieren, zustandVersion, zustandTorSetzen, GESCHUETZT } from "./zustand.js";
-import { ausfallBrueckeLaden } from "./ausfall.js";   // aucun effet au chargement : le pont ne se pose que dans useZwillingZustand, clé AN
+import { ausfallBrueckeLaden } from "./ausfall.js"; import { q2An } from "../zwillingRegler/q2/schalter.js";   // aucun effet au chargement : le pont ne se pose que dans useZwillingZustand, clé AN
 
 export const LESEN_MS = 2 * 60 * 1000;
 
@@ -73,7 +73,7 @@ export function useZwillingZustand() {
   const an = zustandAn();
   useEffect(() => {
     if (!an) return undefined;
-    zustandTorSetzen(echtesRpc);
+    zustandTorSetzen(q2An() ? async (n, a) => { const r = await echtesRpc(n, a); if (n === "zwilling_fakten_melden") zustandNeuLesen(); return r; } : echtesRpc);   // Z1 Q2 ligne 140 : la file vient du serveur seul — relue dès la publication (AUS : la porte d'hier)
     let aus = false;
     const lies = () => { if (!aus) zustandNeuLesen(); };
     lies();
