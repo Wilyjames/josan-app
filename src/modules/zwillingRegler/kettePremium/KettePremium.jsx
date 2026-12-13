@@ -18,11 +18,11 @@ import { sollJeGlied, frische, frischeText, SOLL_QUELLEN } from "../stundenKette
 import { sollSetzen, refusText } from "../stundenKetteLaden.js";
 import { ketteBerechnen, standText, bedingungenOrdnen } from "./wahrheit.js"; import VertragListe, { LnFaktenListe } from "./VertragListe.jsx"; import { useMitLnFakten } from "./useLnFakten.js";   // lignes 26, 161
 import { lvZeileText } from "./lvBeobachter.js";   // MESURE · ligne 20
-import { PremiumDrill, PremiumSeite } from "../conceptReste/PremiumReste.jsx"; import { conceptResteAn } from "../conceptReste/schalter.js";   // Z1 C-reste (13.12) : zwilling:concept_reste_1213 — AUS : rien
+import { PremiumDrill, PremiumSeite } from "../conceptReste/PremiumReste.jsx"; import { conceptResteAn } from "../conceptReste/schalter.js"; import { std } from "../premium/zahlen.js";   // Z1 C-reste (13.12) : zwilling:concept_reste_1213 — AUS : rien
 
 export const KP_TITEL = "Kette der Stunde";
 const NF = new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 });
-const h = (x) => (x == null ? "—" : `${NF.format(x)} h`);
+const h = (x) => std(x);   // PORTE-3 13.12 : durées en « Std. »
 const pz = (a) => `${NF.format(Math.round(a * 1000) / 10)} %`;
 const R1 = (x) => Math.round(x * 10) / 10;
 const profilText = (p) => tt(DROLE_LABEL[p] || p);

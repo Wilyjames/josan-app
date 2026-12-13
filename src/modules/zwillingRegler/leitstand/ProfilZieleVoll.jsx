@@ -21,7 +21,7 @@ import { montagVon } from "./ausnahmen.js";
 import { leitstandPorten, useLeitstandDaten } from "./laden.js";
 import { leitstandAn } from "./schalter.js";
 import { messungAn } from "../messung/schalter.js"; import MessungGesten from "../messung/MessungGesten.jsx"; import { ruheText } from "../messung/ziele.js";   // MESURE (13.12) : clé zwilling:messung_alles_1213
-import { premiumUeberallAn } from "../premium/schalter.js"; import ProfilZieleVollPremium from "../premium/ProfilZieleVollPremium.jsx";   // Z1 D1 (13.12)
+import { premiumUeberallAn } from "../premium/schalter.js"; import ProfilZieleVollPremium from "../premium/ProfilZieleVollPremium.jsx"; import { std } from "../premium/zahlen.js";   // Z1 D1 (13.12)
 
 const STAND = Object.freeze({
   erreicht: { text: "erreicht", ton: "ok" }, abweichung: { text: "Abweichung", ton: "gefahr" },
@@ -29,7 +29,7 @@ const STAND = Object.freeze({
 });
 import { q1KonzeptAn, engpassNachSoll } from "../q1Konzept/q1Konzept.js";
 import { q1SollOptionen, organisationBedingung } from "../q1Konzept/rechnen.js";   // Q1 batch ① (zwilling:q1_konzept_1213) ; AUS : rien
-const h = (x) => `${Number(x).toLocaleString("de-DE", { maximumFractionDigits: 1 })} h`;
+const h = (x) => std(x);   // PORTE-3 13.12 : durées en « Std. »
 const EINHEIT = { werktage: "Werktage", tage: "Tage", stunden: "Std." };
 const EINHEIT_1 = { werktage: "Werktag", tage: "Tag", stunden: "Std." };
 const einh = (s) => tt((Number(s.wert) === 1 ? EINHEIT_1 : EINHEIT)[s.einheit] || s.einheit);
@@ -116,7 +116,7 @@ export function ProfilZieleVollAnsicht({ drole, r, onGehZu = null, porten = null
           </div>
           <div className="zpv-last" data-anker="zwilling.regelkreis.last">
             {!r.gelesen ? <><strong>—</strong><span>{tt("noch nicht gemessen")}</span></>
-              : r.stunden == null && !offen ? <><strong>0 h</strong><span>{tt("nichts überfällig")}</span></>
+              : r.stunden == null && !offen ? <><strong>{h(0)}</strong><span>{tt("nichts überfällig")}</span></>
               : r.stunden != null ? <><strong data-ton={r.stunden > 0 ? "gefahr" : undefined}>{r.stundenArt === "geschaetzt" ? "≈ " : ""}{h(r.stunden)}</strong><span>{tt("überfällig an deinem Glied")}{r.stundenArt === "plan" ? ` · ${tt("aus dem Plan")}` : r.stundenArt === "geschaetzt" ? ` · ${tt("geschätzt")}` : ""}</span></>
                 : <><strong>{offen}</strong><span>{tt(offen === 1 ? "Ziel mit Abweichung" : "Ziele mit Abweichung")}</span></>}
           </div>
@@ -171,7 +171,7 @@ export function ProfilZieleVollAnsicht({ drole, r, onGehZu = null, porten = null
             </ul>
           </section>
         </div>
-        {r.stundenArt === "geschaetzt" ? <p className="zpv-hinweis">{tt("„geschätzt“: ein Fall ohne Schicht im Plan zählt als 8 h.")}</p> : null}
+        {r.stundenArt === "geschaetzt" ? <p className="zpv-hinweis">{tt("„geschätzt“: ein Fall ohne Schicht im Plan zählt als 8 Std.")}</p> : null}
       </section>
     </div>
   );

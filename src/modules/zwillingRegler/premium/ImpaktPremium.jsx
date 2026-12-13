@@ -7,7 +7,7 @@
 // ============================================================
 import { tt } from "../../../i18n.js";
 import { lektionKurz } from "../../../lib/smart/erfahrungSaetze.js";
-import { ZpStil, ZpListe, ZpZeile, ZpStatus, ZpAbschnitt, ZpFuss, ZpChips, ZpChip, ZwillingZeichen } from "./Teile.jsx";
+import { ZpStil, ZpListe, ZpZeile, ZpStatus, ZpAbschnitt, ZpFuss, ZpChips, ZpChip, ZwillingZeichen } from "./Teile.jsx"; import { STD } from "./zahlen.js";
 import ImpaktFolgen from "../q2rest/ImpaktFolgen.jsx"; import { folgenPruefen } from "../q2rest/impaktFolgen.js";   // N3 Q2 6.P1 (13.12) : `i.folgen` n'existe que sous n3:q2_reste_1213
 
 const ART = { rot: "gefahr", ok: "ok", info: "info" };
@@ -26,7 +26,7 @@ export default function ImpaktPremium({ i, lektionen }) {
         <span className="zp-marke"><ZwillingZeichen g={14} />{tt("Vorschau")}</span>
         <span className="zp-chips">
           {i.schichten ? <ZpStatus stand="info">{zahl(i.schichten, "Schicht", "Schichten")}</ZpStatus> : null}
-          {i.stunden != null ? <ZpStatus stand="info">{std(i.stunden)} h {tt("laut Plan")}</ZpStatus> : i.schichten ? <ZpStatus stand="ungemessen">{tt("Stunden nicht im Plan")}</ZpStatus> : null}
+          {i.stunden != null ? <ZpStatus stand="info">{std(i.stunden)} {STD} {tt("laut Plan")}</ZpStatus> : i.schichten ? <ZpStatus stand="ungemessen">{tt("Stunden nicht im Plan")}</ZpStatus> : null}
           {profile.size ? <ZpStatus stand="warn">{zahl(profile.size, "Profil betroffen", "Profile betroffen")}</ZpStatus> : null}
           {i.folgen && folgenPruefen(i.folgen) ? <ZpStatus stand="warn">{zahl(folgenPruefen(i.folgen), "Folge prüfen", "Folgen prüfen")}</ZpStatus> : null}
           {i.rot ? <ZpStatus stand="gefahr">{zahl(i.rot, "Punkt wird rot", "Punkte werden rot")}</ZpStatus> : null}

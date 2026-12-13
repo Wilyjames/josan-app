@@ -66,7 +66,7 @@ describe("② les deux clés : ajouté une fois, rien en double", () => {
     expect(zahl(html, "Messung veraltet")).toBe(0);
     expect(html.match(/class="zkp-glied"/g)).toHaveLength(7);
     // ce que la vue premium montrait reste là : chiffres, Engpass, conditions
-    for (const s of ["1.052 h", "103,2 h", "Engpass", "64 h blockiert"]) expect(text(html)).toContain(s);
+    for (const s of ["1.052 Std.", "103,2 Std.", "Engpass", "64 Std. blockiert"]) expect(text(html)).toContain(s);
   });
 });
 
@@ -93,7 +93,7 @@ describe("③ drill-down : profil et action, mêmes heures que la vue", () => {
     const html = r(h(M.R.PremiumDrill, { g, daten: d, faelle: W.faelle(), heute: W.HEUTE, von: rech.zeitraum.von, wahr: true, jetzt: W.JETZT, onGehZu: () => {}, durchState: d.durch }));
     const t = text(html);
     expect(t).toContain("Wer holt die Stunden zurück");
-    expect(t).toContain("67,2 h");
+    expect(t).toContain("67,2 Std.");
     expect(t).toContain("8 Schichten");
     expect(t).toContain("Bestätigungen einholen");
     expect(html.match(/data-haupt=""/g)).toHaveLength(1);

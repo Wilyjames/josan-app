@@ -65,7 +65,7 @@ export const PROFIL_REGELKREISE = Object.freeze({
     z("nachtrag_frueh", "Nachtrag vor Erschöpfung einer Hülle eingereicht"),
     z("ausser_lv", "Keine Stunde außerhalb des LV ohne Nachtrag") ] },
   kraftstoff: { rolle: "Prüft den Kraftstoff und sendet ihn an Lexoffice — die einzige Verbindung der App zu Lexoffice.", glied: null, bedingung: "kraftstoff", ziele: [
-    z("beleg_48h", "Jeder Tankbeleg binnen 48 h geprüft", ["kraftstoff_offen"]),
+    z("beleg_48h", "Jeder Tankbeleg binnen 48 Std. geprüft", ["kraftstoff_offen"]),
     z("lexoffice", "Jeder freigegebene Beleg an Lexoffice gesendet", ["beleg_fehlt"]),
     z("anfrage", "Keine Anfrage beim Büro blockiert", ["anforderung_ueberfaellig_kraftstoff"]) ] },
   fuhrpark: { rolle: "Hält Fahrzeuge und Fahrer in Ordnung; erhält auch die Arbeitsunfälle.", glied: null, bedingung: "fahrzeug", ziele: [

@@ -15,12 +15,12 @@ import { verlusteJeGlied, gliedAnzeige } from "../leitstand/kette.js";
 import { wahrheitAn } from "../kettePremium/wahrheit.js";
 import { ZEITRAEUME } from "../leitstand/ausnahmen.js"; import WocheNachspielen from "../q2/WocheNachspielen.jsx"; import { freiZeitraum } from "../q2/wocheNachspielen.js"; import { q2An } from "../q2/schalter.js"; import { hauptursache, hauptursacheText } from "../q2/hauptursache.js"; import { sollDatum, sollDatumText } from "../q2/sollDatum.js";   // Z1 Q2 ligne 80 (AUS : rien) · Z1 Q2 ligne 63 (AUS : rien)
 import { refusText } from "../leitstand/laden.js";
-import { Zp, ZpKarte, ZpKopf, ZpZahlen, ZpZahl, ZpKette, ZpUmschalter, ZpAbschnitt, ZpListe, ZpZeile, ZpStatus, ZpAktion, ZpBalken, ZpRuhig, ZpLeer, ZpFehler, ZpMeldung } from "./Teile.jsx";
+import { Zp, ZpKarte, ZpKopf, ZpZahlen, ZpZahl, ZpKette, ZpUmschalter, ZpAbschnitt, ZpListe, ZpZeile, ZpStatus, ZpAktion, ZpBalken, ZpRuhig, ZpLeer, ZpFehler, ZpMeldung } from "./Teile.jsx"; import { std } from "./zahlen.js";
 import { BilanzSchluss } from "../q1Konzept/BilanzSchluss.jsx";   // Q1 #33
 import { wirkungText } from "../q1Konzept/wirkung.js";   // Q1 #48 (zwilling:q1_konzept_1213) : AUS → aucune option ne porte d'effet
 
 const nf = (x, d = 1) => new Intl.NumberFormat("de-DE", { maximumFractionDigits: d }).format(x);
-const fmt = (h) => (h == null ? "—" : `${nf(h)} h`);
+const fmt = (h) => std(h);   // PORTE-3 13.12 : durées en « Std. »
 const pz = (a) => `${nf(a * 100)} %`;
 const profilName = (p) => DROLE_LABEL[p] || p;
 const gueltig = (s) => { const n = Number(String(s || "").replace(",", ".")); return s !== "" && Number.isFinite(n) && n >= 0 && n <= 100; };

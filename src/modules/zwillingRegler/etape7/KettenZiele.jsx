@@ -12,11 +12,11 @@ import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { GLIEDER, ketteSumme, wochenMessen, frische, frischeText, SOLL_QUELLEN, stundenKetteAn } from "../stundenKette.js";
 import { sollSetzen as echtesSollSetzen, refusText, useStundenKetteDaten } from "../stundenKetteLaden.js";
-import { sollJeGlieder } from "../components/StundenKette.jsx";
+import { sollJeGlieder } from "../components/StundenKette.jsx"; import { std as stdH } from "../premium/zahlen.js";
 
 const NF = new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 });
 const pz = (a) => (a == null ? "–" : `${NF.format(a * 100)} %`);
-const std = (h) => (h == null ? "–" : `${NF.format(h)} h`);
+const std = (h) => (h == null ? "–" : stdH(h));   // PORTE-3 13.12 : durées en « Std. »
 const gueltig = (s) => { const n = Number(String(s || "").replace(",", ".")); return s !== "" && Number.isFinite(n) && n >= 0 && n <= 100; };
 const ton = (ist, soll) => (ist == null || soll == null ? null : ist >= soll ? null : ist >= soll - 0.05 ? "warn" : "gefahr");
 

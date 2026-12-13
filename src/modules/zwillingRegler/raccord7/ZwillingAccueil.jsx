@@ -21,7 +21,7 @@ import ProfilRegelkreis from "../etape4/ProfilRegelkreis.jsx";
 import { regelkreisAn } from "../etape4/profilRegelkreis.js";
 import { meinZwillingAn } from "../../tagesbericht/schalter.js";
 import { profilGewicht } from "./stimme.js";
-import { premiumUeberallAn } from "../premium/schalter.js"; import GewichtPremium from "../premium/GewichtPremium.jsx";   // Z1 D1 (13.12)
+import { premiumUeberallAn } from "../premium/schalter.js"; import GewichtPremium from "../premium/GewichtPremium.jsx"; import { std } from "../premium/zahlen.js";   // Z1 D1 (13.12)
 
 // Même cible que la coque (App.jsx : MeinZwilling=faul(()=>import("../modules/tagesbericht/index.js")…)) : même morceau.
 // Par faul() et non React.lazy nu (audit2 F2) : un morceau introuvable (hors ligne, après un déploiement) reste dans la
@@ -52,7 +52,7 @@ const CSS = `
 .zac-mz .tb-modul[data-design]{max-width:none;margin:0;width:auto}
 @media(max-width:640px){.zac-karte{padding:14px}.zac-kopf h2{font-size:var(--fs-xl)}.zac-zahl b{font-size:var(--fs-2xl)}}
 `;
-const h = (x) => `${Number(x).toLocaleString("de-DE", { maximumFractionDigits: 1 })} h`;
+const h = (x) => std(x);   // PORTE-3 13.12 : durées en « Std. »
 const last = (l) => (l.stunden != null ? `${l.geschaetzt ? "≈ " : ""}${h(l.stunden)}` : `${l.faelle} ${tt(l.faelle === 1 ? "Fall" : "Fälle")}`);
 
 /** Le poids du profil dans la boucle générale. `g` : profilGewicht(...). */
@@ -72,14 +72,14 @@ export function GewichtKarte({ drole = "", g = null }) {
       {!x.gelesen ? <p className="zac-leer" role="status">{tt("Die Gesamtschleife ist noch nicht gelesen — sobald die Liste da ist, steht hier dein Anteil.")}</p> : (
         <>
           <ul className="zac-zahlen">
-            <li className="zac-zahl" data-anker="zwilling.accueil.mein"><span>{tt("Bei dir")}</span><b>{x.mein.faelle ? last(x.mein) : "0 h"}</b><small>{x.mein.faelle} {tt(x.mein.faelle === 1 ? "offener Punkt" : "offene Punkte")}</small></li>
-            <li className="zac-zahl" data-anker="zwilling.accueil.gesamt"><span>{tt("Gesamtschleife")}</span><b>{x.gesamt.faelle ? last(x.gesamt) : "0 h"}</b><small>{x.gesamt.faelle} {tt(x.gesamt.faelle === 1 ? "offener Punkt" : "offene Punkte")}</small></li>
+            <li className="zac-zahl" data-anker="zwilling.accueil.mein"><span>{tt("Bei dir")}</span><b>{x.mein.faelle ? last(x.mein) : h(0)}</b><small>{x.mein.faelle} {tt(x.mein.faelle === 1 ? "offener Punkt" : "offene Punkte")}</small></li>
+            <li className="zac-zahl" data-anker="zwilling.accueil.gesamt"><span>{tt("Gesamtschleife")}</span><b>{x.gesamt.faelle ? last(x.gesamt) : h(0)}</b><small>{x.gesamt.faelle} {tt(x.gesamt.faelle === 1 ? "offener Punkt" : "offene Punkte")}</small></li>
             <li className="zac-zahl" data-ton="akzent" data-anker="zwilling.accueil.anteil"><span>{tt("Dein Anteil")}</span>
               <b>{x.anteil != null ? `${x.anteil} %` : x.anteilFaelle != null ? `${x.anteilFaelle} %` : "—"}</b>
               <small>{x.anteil != null ? tt("der blockierten Stunden") : x.anteilFaelle != null ? tt("der offenen Punkte") : tt("nichts blockiert")}</small></li>
           </ul>
           {(x.anteil ?? x.anteilFaelle) != null ? <div className="zac-balken" role="img" aria-label={`${tt("Dein Anteil")}: ${x.anteil ?? x.anteilFaelle} %`}><i style={{ width: `${x.anteil ?? x.anteilFaelle}%` }} /></div> : null}
-          {x.mein.geschaetzt || x.gesamt.geschaetzt ? <p className="zac-fuss">{tt("„≈“ geschätzt: eine Schicht zählt als 8 h, solange keine gemessenen Stunden vorliegen. Jeder Punkt zählt einmal.")}</p> : null}
+          {x.mein.geschaetzt || x.gesamt.geschaetzt ? <p className="zac-fuss">{tt("„≈“ geschätzt: eine Schicht zählt als 8 Std., solange keine gemessenen Stunden vorliegen. Jeder Punkt zählt einmal.")}</p> : null}
         </>
       )}
     </section>

@@ -3,8 +3,8 @@
 // ============================================================
 export const NF = new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 });
 export const NF0 = new Intl.NumberFormat("de-DE", { maximumFractionDigits: 0 });
-/** « 1.052 h » · « 55,6 h » · « — » */
-export const std = (x) => (x == null || !Number.isFinite(Number(x)) ? "—" : `${NF.format(Number(x))} h`);
+/** « 1.052 Std. » · « 55,6 Std. » · « — » (PORTE-3 13.12 : jamais « h » à l'écran ; einheitText traduit une unité « h » de donnée) */
+export const STD = "Std."; export const einheitText = (e) => (e === "h" ? STD : e); export const std = (x) => (x == null || !Number.isFinite(Number(x)) ? "—" : `${NF.format(Number(x))} ${STD}`);
 /** une part 0..1 → « 91,7 % » */
 export const anteil = (a) => (a == null || !Number.isFinite(Number(a)) ? "—" : `${NF.format(Math.round(Number(a) * 1000) / 10)} %`);
 /** un pourcentage 0..100 → « 88,1 % » */

@@ -54,11 +54,11 @@ describe("① AUS : à l'octet comme avant le hotfix — et le défaut de la cap
   it("le défaut reproduit, chiffre par chiffre : 1.052 / 1.032 −20 / 964,8 −67,2 / 0 h Engpass / 0 h « ohne Verlust » (System : nicht gemessen depuis fix1)", async () => {
     const M = await lade(BASIS);
     const html = ansicht(M, datenVon());
-    expect(glied(html, "beauftragt")).toContain("1.052 h");
-    expect(glied(html, "geplant")).toMatch(/1\.032 h − 20 h/);
-    expect(glied(html, "bestaetigt")).toMatch(/964,8 h − 67,2 h/);
-    expect(glied(html, "durchgefuehrt")).toMatch(/ 0 h − 964,8 h Engpass/);
-    expect(glied(html, "nachgewiesen")).toMatch(/ 0 h ohne Verlust/);
+    expect(glied(html, "beauftragt")).toContain("1.052 Std.");
+    expect(glied(html, "geplant")).toMatch(/1\.032 Std. − 20 Std./);
+    expect(glied(html, "bestaetigt")).toMatch(/964,8 Std. − 67,2 Std./);
+    expect(glied(html, "durchgefuehrt")).toMatch(/ 0 Std. − 964,8 Std. Engpass/);
+    expect(glied(html, "nachgewiesen")).toMatch(/ 0 Std. ohne Verlust/);
     expect(text(html)).toContain("Engpass: Durchgeführt");
     expect(text(html)).toContain("gerade eben");
     // fusion fix1 (13.12, audit A) : une condition sans règle n'est plus « in Ordnung » même AUS — « nicht gemessen » (référence re-rendue, seul écart)
@@ -104,12 +104,12 @@ describe("② fix:stundenkette_wahrheit_1213 : plus aucun faux chiffre", () => {
   it("l'écran d'hier sous la clé : plus de 0 h, plus de faux Engpass, plus de faux « in Ordnung », la période et l'heure réelle", async () => {
     const M = await lade(WAHR);
     const html = ansicht(M, datenVon());
-    expect(glied(html, "durchgefuehrt")).not.toMatch(/ 0 h/);
+    expect(glied(html, "durchgefuehrt")).not.toMatch(/ 0 Std./);
     expect(glied(html, "durchgefuehrt")).not.toContain("Engpass");
-    expect(glied(html, "nachgewiesen")).not.toMatch(/ 0 h/);
+    expect(glied(html, "nachgewiesen")).not.toMatch(/ 0 Std./);
     expect(glied(html, "nachgewiesen")).not.toContain("ohne Verlust");
     expect(text(html)).toContain("Engpass: Bestätigt");
-    expect(text(html)).toContain("87,2 h Lücke");
+    expect(text(html)).toContain("87,2 Std. Lücke");
     expect(text(html)).toContain("KW 49–50 · 30.11.–13.12.2026");
     expect(text(html)).toContain("Stand 08:14 Uhr");
     expect(text(html)).not.toContain("gerade eben");
@@ -183,15 +183,15 @@ describe("⑤ zwilling:kette_premium_1213 : la vue de direction", () => {
     expect(html.match(/class="zkp-glied"/g)).toHaveLength(7);
     expect(html).toMatch(/data-glied="bestaetigt" data-engpass=""/);
     expect(html.match(/data-engpass=""/g)).toHaveLength(1);
-    expect(t).toContain("Lücke (festgestellt) 87,2 h");
-    expect(t).toContain("Engpass Bestätigt − 67,2 h · Einsatzleitung");
+    expect(t).toContain("Lücke (festgestellt) 87,2 Std.");
+    expect(t).toContain("Engpass Bestätigt − 67,2 Std. · Einsatzleitung");
     expect(t).toContain("Zeitraum: KW 49–50 · 30.11.–13.12.2026");
     expect(t).toContain("Stand 08:14 Uhr");
-    expect(t).toContain("492,8 h noch nicht erfasst");
+    expect(t).toContain("492,8 Std. noch nicht erfasst");
     expect(t).toContain("4 Bedingungen in Ordnung");
-    expect(t).toContain("64 h blockiert");
+    expect(t).toContain("64 Std. blockiert");
     expect(t).toContain("Keine Regel misst diese Bedingung bisher.");
-    expect(t).not.toMatch(/ 0 h /);
+    expect(t).not.toMatch(/ 0 Std. /);
     expect(html).not.toMatch(/<select|type="date"/);
     // les profils responsables, avec leur intitulé
     for (const p of ["Projektmanager", "Einsatzleitung", "LN-Management", "Lohnbuchhaltung"]) expect(t).toContain(p);

@@ -10,13 +10,13 @@ import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { gliedText, GLIEDER } from "../etape4/profilRegelkreis.js";
 import { Zp, ZpKarte, ZpKopf, ZpKette, ZpStatus, ZpErst, ZpAktion, ZpListe, ZpZeile, ZpAbschnitt, ZpLeer, ZpFuss, ZpChips, ZpChip } from "./Teile.jsx";
-import { zpStunden } from "./zahl.js";
+import { zpStunden } from "./zahl.js"; import { STD } from "./zahlen.js";
 import { ruheText } from "../messung/ziele.js";   // MESURE (13.12) : seulement quand r.messung (clé zwilling:messung_alles_1213)
 
 const ZIEL = { erreicht: "ok", abweichung: "gefahr", nicht_gemessen: "ungemessen", nicht_messbar: "offen" };
 const ZIEL_WORT = { erreicht: "erreicht", nicht_gemessen: "nicht gemessen", nicht_messbar: "noch nicht messbar" };
 const ungefaehr = (art) => (art === "geschaetzt" ? "≈ " : "");
-const menge = (x) => (x.stunden != null ? `${ungefaehr(x.stundenArt)}${zpStunden(x.stunden)} h` : `${x.spaet} ${tt(x.spaet === 1 ? "Fall" : "Fälle")}`);
+const menge = (x) => (x.stunden != null ? `${ungefaehr(x.stundenArt)}${zpStunden(x.stunden)} ${STD}` : `${x.spaet} ${tt(x.spaet === 1 ? "Fall" : "Fälle")}`);
 const OHNE_ZIEL = "Für diesen Schritt gibt es kein Ziel-Fenster in deinem Menü.";
 
 /** r : profilZieleVoll(...) ; meta(x) : la ligne « Frist … » d'hier ; geh(a, i) : le geste (ou undefined). */
@@ -41,11 +41,11 @@ export default function ProfilZieleVollPremium({ drole, r, meta, geh, gesten = n
         <ZpChips label={tt("Dein Platz im Regelkreis")}>
           {!kette ? <ZpChip ton="akzent">{tt(gliedText(r))}</ZpChip> : null}
           {gew ? <ZpChip ton="akzent" data-anker="zwilling.regelkreis.gewicht">{tt("Gewicht im Gesamtziel")}: {Math.round(gew.gewicht * 100)} %{gew.geschaetzt ? ` (${tt("geschätzt")})` : ""}</ZpChip> : null}
-          {gew && gew.soll_h > 0 ? <ZpChip>{tt("Soll aus dem Gesamtziel")}: {zpStunden(gew.soll_h)} h</ZpChip> : null}
+          {gew && gew.soll_h > 0 ? <ZpChip>{tt("Soll aus dem Gesamtziel")}: {zpStunden(gew.soll_h)} {STD}</ZpChip> : null}
         </ZpChips>
         {erst ? (
           <ZpErst titel={`${tt(erst.text)}${erst.anzahl > 1 ? ` (${erst.anzahl})` : ""}`} anker="zwilling.regelkreis.zuerst"
-            grund={erst.stunden != null ? `${ungefaehr(erst.stundenArt)}${zpStunden(erst.stunden)} h ${tt("werden frei")}` : `${erst.anzahl} ${tt(erst.anzahl === 1 ? "Fall" : "Fälle")}`}
+            grund={erst.stunden != null ? `${ungefaehr(erst.stundenArt)}${zpStunden(erst.stunden)} ${STD} ${tt("werden frei")}` : `${erst.anzahl} ${tt(erst.anzahl === 1 ? "Fall" : "Fälle")}`}
             knopf={<ZpAktion data-geste="regelkreis-aktion" data-regel={erst.regel} onClick={geh(erst, 0)} disabled={!geh(erst, 0)} title={ohne(erst, 0)}>{tt("Jetzt öffnen")}</ZpAktion>} />
         ) : r.alleWahr ? <ZpLeer titel={tt("Alles erledigt — dein Glied hält.")} anker="zwilling.regelkreis.ruhe" />
           : <ZpLeer neutral titel={tt(r.gelesen ? "Keine Aktion offen." : "Deine Liste wird gelesen …")} text={r.gelesen ? tt(r.messung ? ruheText(r) : "Einige Ziele sind noch nicht gemessen.") : ""} />}
@@ -63,7 +63,7 @@ export default function ProfilZieleVollPremium({ drole, r, meta, geh, gesten = n
               <ZpListe als="ol" label={tt("Danach")}>
                 {weiter.map((a, i) => (
                   <ZpZeile key={a.id} rang={i + 2} titel={`${tt(a.text)}${a.anzahl > 1 ? ` (${a.anzahl})` : ""}`}
-                    meta={a.stunden != null ? `${ungefaehr(a.stundenArt)}${zpStunden(a.stunden)} h ${tt("frei")}` : `${a.anzahl} ${tt(a.anzahl === 1 ? "Fall" : "Fälle")}`}
+                    meta={a.stunden != null ? `${ungefaehr(a.stundenArt)}${zpStunden(a.stunden)} ${STD} ${tt("frei")}` : `${a.anzahl} ${tt(a.anzahl === 1 ? "Fall" : "Fälle")}`}
                     rechts={<ZpAktion art="leise" data-geste="regelkreis-aktion" data-regel={a.regel} onClick={geh(a, i + 1)} disabled={!geh(a, i + 1)} title={ohne(a, i + 1)}>{tt("Öffnen")}</ZpAktion>} />
                 ))}
               </ZpListe>
@@ -75,7 +75,7 @@ export default function ProfilZieleVollPremium({ drole, r, meta, geh, gesten = n
             </ZpChips>
           </ZpAbschnitt>
         </div>
-        {r.stundenArt === "geschaetzt" ? <ZpFuss>{tt("„geschätzt“: ein Fall ohne Schicht im Plan zählt als 8 h.")}</ZpFuss> : null}
+        {r.stundenArt === "geschaetzt" ? <ZpFuss>{tt("„geschätzt“: ein Fall ohne Schicht im Plan zählt als 8 Std.")}</ZpFuss> : null}
       </ZpKarte>
     </Zp>
   );

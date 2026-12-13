@@ -85,7 +85,7 @@ describe("① AUS : wie heute", () => {
     expect([...quelleFehltListe()].sort()).toEqual([...CHATS].sort());
     expect(inGnade()).toEqual([]);
     expect(band()).toContain(TEXT);
-    expect(band()).toContain("Chat (6)");
+    expect(band()).toContain("Chat"); expect(band()).not.toMatch(/\(\d+\)/);   // PORTE-3 13.12 (prod 19:05) : plus de compteur à l'écran
     sichtbarWerden(); await leise();             // AUS : der Wecker tut nichts
     expect([...quelleFehltListe()].sort()).toEqual([...CHATS].sort());
   });
@@ -120,7 +120,7 @@ describe("③ EIN : das Scheitern wiederholt sich → das Band", () => {
     netz.fehler = CHATS.map(() => failedToFetch());   // die Neulesung fällt auch
     sichtbarWerden(); await leise();
     expect([...quelleFehltListe()].sort()).toEqual([...CHATS].sort());
-    expect(band()).toContain("Chat (6)");
+    expect(band()).toContain("Chat"); expect(band()).not.toMatch(/\(\d+\)/);   // PORTE-3 13.12 (prod 19:05) : plus de compteur à l'écran
     expect(band()).toContain(TEXT);
     expect(inGnade()).toEqual([]);
   });

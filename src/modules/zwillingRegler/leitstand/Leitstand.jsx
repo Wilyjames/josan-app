@@ -29,7 +29,7 @@ import { wirkungText } from "../q1Konzept/wirkung.js";   // Q1 #48 (zwilling:q1_
 
 export const LS_TITEL = "Leitstand";
 const nf = (x, d = 1) => new Intl.NumberFormat("de-DE", { maximumFractionDigits: d }).format(x);
-const fmt = (h) => (h == null ? "—" : `${nf(h)} h`);
+const fmt = (h) => std(h);   // PORTE-3 13.12 : durées en « Std. »
 const pz = (a) => `${nf(a * 100)} %`;
 const profilName = (p) => DROLE_LABEL[p] || p;
 const isoVonWoche = (w) => { const m = w && w.monday ? dayDate(w.monday, 0) : null; return m ? isoDay(m) : ""; };
@@ -51,7 +51,7 @@ const CSS = `
 @container zlv (min-width:760px){.zlv-kacheln{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--tbd-s3)}}
 .zlv-kachel{display:flex;flex-direction:column;gap:2px;min-width:0;padding:var(--tbd-s3) var(--tbd-s4);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-l);background:var(--tbd-bg)}
 .zlv-kachel>span{font-size:var(--tbd-t-xs);font-weight:650;color:var(--tbd-muted);overflow-wrap:anywhere}
-.zlv-kachel>b{font-size:var(--tbd-t-xl);font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums;color:var(--tbd-ink);overflow-wrap:anywhere}
+.zlv-kachel>b{font-size:var(--tbd-t-xl);font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums;color:var(--tbd-ink);overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}@container zlv (max-width:559px){.zlv-kachel>b{font-size:var(--fs-xl)}}
 .zlv-kachel>small{font-size:var(--fs-xs);line-height:1.35;color:var(--tbd-muted);overflow-wrap:anywhere}
 .zlv-kachel[data-ton=gefahr]{border-color:color-mix(in oklab,var(--tbd-gefahr) 40%,var(--tbd-line-weich))}.zlv-kachel[data-ton=gefahr]>b{color:var(--tbd-gefahr)}
 .zlv-kachel[data-ton=warn]>b{color:var(--tbd-warn)}.zlv-kachel[data-ton=ok]>b{color:var(--tbd-ok)}
@@ -342,7 +342,7 @@ export default function Leitstand({ faelle = [], heute = "", darf = false, drole
   const darfR = darf && !!(daten && daten.soll && daten.soll.darf_regeln);
   return <><Ansicht daten={daten} faelle={faelle} heute={heute} darf={darfR} neu={neu} onGehZu={onGehZu} /><VorwocheUebungTor daten={daten} faelle={faelle} heute={heute} /><TempoKarte daten={daten} heute={heute} darf={darfR} neu={neu} /></>;   // J2 13.12 (tableau C l. 82) : Übung mit der Vorwoche — zwilling:vorwoche_uebung_1213 (AUS : rien)   // t7 · Q5 332/336/337 : zwilling:q5_t7_1213 — AUS : null
 }
-import { AusnahmeAlter } from "../q6/Frische.jsx";   // Z1 · Q6 (13.12) : l'âge de chaque exception (zwilling:q6_konzept_1213 ; AUS : rien)
+import { AusnahmeAlter } from "../q6/Frische.jsx"; import { std } from "../premium/zahlen.js";   // Z1 · Q6 (13.12) : l'âge de chaque exception (zwilling:q6_konzept_1213 ; AUS : rien)
 import { leitstandPremiumAn } from "../leitstandPremium/schalter.js"; import { LeitstandPremiumAnsicht } from "../leitstandPremium/LeitstandPremium.jsx";   // Z1 · Leitstand ultra premium (13.12)
 import { q1Rechnen } from "../q1Konzept/rechnen.js"; import { BilanzSchluss } from "../q1Konzept/BilanzSchluss.jsx"; import { ketteMitSollEngpass } from "../q1Konzept/q1Konzept.js";   // Q1 (zwilling:q1_konzept_1213)
 import { RegelSchleife } from "../q1Konzept/RegelSchleife.jsx";   // Q1 #3 (zwilling:q1_konzept_1213)
