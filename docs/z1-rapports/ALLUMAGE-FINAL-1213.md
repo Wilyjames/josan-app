@@ -85,7 +85,7 @@ Plus, en pose 2 : les migrations 640100 à 640700 du 3e tour de `zwilling:q6_kon
 
 ## Pose 2 — état exact sur la fusion
 
-Contrôle sur `z1/zwilling-fusion-1213` @6ad0172098 (même méthode). Une clé « pas encore fusionnée » attend l'entrée de sa branche ; sa pose 2 ne peut pas partir sans elle.
+Contrôle sur `z1/zwilling-fusion-1213` @d3a3e0af2f (même méthode). Une clé « pas encore fusionnée » attend l'entrée de sa branche ; sa pose 2 ne peut pas partir sans elle.
 
 | rang | clé | code sur la fusion | fiche sur la fusion | migrations de la fusion qui nomment la clé | remarque |
 |---|---|---|---|---|---|
@@ -108,8 +108,8 @@ Contrôle sur `z1/zwilling-fusion-1213` @6ad0172098 (même méthode). Une clé �
 | 27 q | `zwilling:regler_eine_seite_1213` | oui (6 fichiers) | oui | 736100 | J2 (ligne 213, portes existantes) |
 | 27 r | `zwilling:material_lehren_1213` | oui (3 fichiers) | oui | — | N4 (ligne 130) |
 | 27 s | `zwilling:notation_im_rang_1213` | oui (4 fichiers) | oui | — | t3 (ligne 163) — allumée par ordre de la propriétaire (Z1 15:28) |
-| 27 t | `zwilling:was_waere_ueberall_1213` | **pas encore fusionnée** | **non** | — | F5b (ligne 201) — ordre de la propriétaire : toutes les clés neuves allumées |
-| 27 u | `zwilling:band_handeln_1213` | oui (1 fichiers) | **non** | — | F5b (ligne 7, Handeln eineHand) / t2 — ordre de la propriétaire : toutes les clés neuves allumées |
+| 27 t | `zwilling:was_waere_ueberall_1213` | oui (2 fichiers) | **non** | — | F5b (ligne 201) — ordre de la propriétaire : toutes les clés neuves allumées |
+| 27 u | `zwilling:band_handeln_1213` | oui (2 fichiers) | **non** | 740400 | F5b (ligne 7, Handeln eineHand) / t2 — ordre de la propriétaire : toutes les clés neuves allumées |
 | 27 v | `fix:kein_falscher_null_1213` | oui (2 fichiers) | oui | — | t3 / N4 — ordre de la propriétaire : toutes les clés neuves allumées |
 | 27 y | `zwilling:plan_wirkung_1213` | **pas encore fusionnée** | **non** | — | N2 (ligne 202 ⑤, 36bcd1d71e + 1bc91be58a, branche z1/n2-ecrans-1213) — ordre de la propriétaire : toutes les clés neuves allumées |
 | 27 z | `zwilling:bilanz_gemessen_1213` | **pas encore fusionnée** | **non** | — | N2 (ligne 150, abb7fdf47e, branche z1/n2-ecrans-1213) — ordre de la propriétaire : toutes les clés neuves allumées |
@@ -123,7 +123,7 @@ Contrôle sur `z1/zwilling-fusion-1213` @6ad0172098 (même méthode). Une clé �
 | 27 w | `zwilling:lohn_pruefung_1213` | oui (1 fichiers) | **non** | — | HF1 22bb0a23ff + branchement Z1 0ba64d75d7 (ligne 155, ordre de la propriétaire ; contrôle de paie avant et après par Z1) |
 | 27 k | `zwilling:q5_t7_1213` | oui (11 fichiers) | oui | 627100, 730300, 730400 | t7 (lignes Q5 : 347, puis 332-349) |
 
-### Migrations sur la fusion absentes de la candidate (79)
+### Migrations sur la fusion absentes de la candidate (80)
 
 Toutes additives, à poser avant d'allumer les clés de la pose 2, dans l'ordre des noms :
 
@@ -205,13 +205,14 @@ Toutes additives, à poser avant d'allumer les clés de la pose 2, dans l'ordre 
 - `20261213736100_zwilling_profilziel_soll.sql`
 - `20261213740100_zwilling_q1_glocke_anker.sql`
 - `20261213740200_zwilling_q1_soll_garde.sql`
+- `20261213740400_zwilling_band_eine_hand.sql`
 - `20261213750000_q7w_search_path_rest.sql`
 
-### Séquence prête — pose 2 depuis la fusion @6ad0172098
+### Séquence prête — pose 2 depuis la fusion @d3a3e0af2f
 
 Préparation seulement : rien n'est posé ni allumé par cette session.
 
-1. Poser les 79 migrations ci-dessus dans l'ordre des noms (inverse de chacune dans `supabase/rollback/` : toutes présentes).
+1. Poser les 80 migrations ci-dessus dans l'ordre des noms (inverse de chacune dans `supabase/rollback/` : toutes présentes).
 2. Allumer, dans cet ordre, les clés dont le code est sur la fusion :
    - rang 19 b : `zwilling:eine_verteilung_1213`
    - rang 24 e : `zwilling:q1_konzept_1213`
@@ -232,6 +233,7 @@ Préparation seulement : rien n'est posé ni allumé par cette session.
    - rang 27 q : `zwilling:regler_eine_seite_1213`
    - rang 27 r : `zwilling:material_lehren_1213`
    - rang 27 s : `zwilling:notation_im_rang_1213`
+   - rang 27 t : `zwilling:was_waere_ueberall_1213`
    - rang 27 u : `zwilling:band_handeln_1213`
    - rang 27 v : `fix:kein_falscher_null_1213`
    - rang 28 a : `zwilling:leitstand_premium_1213`
@@ -244,8 +246,8 @@ Préparation seulement : rien n'est posé ni allumé par cette session.
    - rang 27 w : `zwilling:lohn_pruefung_1213`
    - rang 27 k : `zwilling:q5_t7_1213`
 3. Clés déjà en pose 1 dont la fusion apporte du code neuf (aucune bascule de plus, l'état allumé change) : `fix:stundenkette_wahrheit_1213` (HF1 : lignes 11-13, 29, 31, 44, 161 ; HF2 « Meine Ziele » 14fc8ab14f), `zwilling:modul_verhalten_1213` (F5b, dont 338), `zwilling:q6_konzept_1213` (HF3, 640100-640800, 730300, 730400), `zwilling:fristen_wirken_1213` (HF1 ligne 12) — vérifier l'état à chaque tête de fusion.
-4. En attente de leur branche (3) : `zwilling:was_waere_ueberall_1213`, `zwilling:plan_wirkung_1213`, `zwilling:bilanz_gemessen_1213`.
-5. Migrations des branches de lot (numéros fixés par Z1) — chacune marquée « sur la fusion » si elle est déjà dans les 79 ci-dessus, sinon « attendue » :
+4. En attente de leur branche (2) : `zwilling:plan_wirkung_1213`, `zwilling:bilanz_gemessen_1213`.
+5. Migrations des branches de lot (numéros fixés par Z1) — chacune marquée « sur la fusion » si elle est déjà dans les 80 ci-dessus, sinon « attendue » :
    - `20261213640700` : HF3 le REND au texte fusionné (aucun changement par rapport à la fusion) ; — **sur la fusion**
    - `20261213640800` : HF3, ligne 159 (simulation d'un événement N3) ; — **sur la fusion**
    - `20261213691000` : HF4, `zwilling:verteilung_sofort_1213` (ligne 185) ; — **sur la fusion**
@@ -263,14 +265,16 @@ Préparation seulement : rien n'est posé ni allumé par cette session.
    - `20261213696150`, `20261213696200`, `20261213696300`, `20261213696400` : N1 (3bda2aceb7, 83cd22e82f, a22fb1976d, e6f001c561 — zwilling_alle_sinne_an() gardée pour l'instruction, même réponse) — numéros antérieurs ; à poser avec sa branche ; 696400 conforme t6 Q7v beedc11138 ; — **sur la fusion / sur la fusion / sur la fusion / sur la fusion**
    - `20261213700000` : F2b (Leitstand), entre par la branche de HF3 (merge de F2b) ; merge F2b b9a169bca1 ; union des sortes et classe zwilling_prognose_woche = betrieb, corrigées sur place (non posée, décision Z1) — HF3 18656cdaeb ; — **sur la fusion**
    - `20261213731200` : t2, ligne 68 (q2_frist_rejeu, lecture seule) — cb5d0b97f0, conforme t6 ef670e15c7 ; — **sur la fusion**
-   - `20261213731400` : N3, lignes 19 et 94 (n3_krank_ausfall : Krankmeldung ⇒ Ausfall sans motif ⇒ remplacement, sans clé santé) — 0daa9b9efd, ordre de la propriétaire ; blocage LEVÉ (Z1 17:10) : t6 6d82e89212 juge 731400 @457ef23f5c CONFORME (falsification de Q7x 0b52512e79 fermée ; sonde : 0 fait pour toutes les variantes, chemin légitime à 3 faits) ; à poser seulement dans la version 2fc9f730ec + 457ef23f5c, attendue sur la fusion (N3 archivée) ; — **sur la fusion**
+   - `20261213731400` : N3, lignes 19 et 94 (n3_krank_ausfall : Krankmeldung ⇒ Ausfall sans motif ⇒ remplacement, sans clé santé) — 0daa9b9efd, ordre de la propriétaire ; blocage LEVÉ (Z1 17:10) : t6 6d82e89212 juge 731400 @457ef23f5c CONFORME (falsification de Q7x 0b52512e79 fermée ; sonde : 0 fait pour toutes les variantes, chemin légitime à 3 faits) ; version 2fc9f730ec + 457ef23f5c versée dans la fusion d3a3e0af2f (8acf25a33b, 5ac52a58b2) — c'est elle qui part en pose 2 ; — **sur la fusion**
    - `20261213736100` : HF1, ligne 13 (zwilling_profilziel_soll, search_path vide) — 594453de7d ; numéro confirmé par Z1 (15:17) ; classe tabellen_klassen « system » ajoutée par HF1 789e434a13 (fichier non posé, correction en place) ; — **sur la fusion**
    - `20261213740200` : HF2, ligne 21 (zwilling_q1_soll_garde : garde « pas de Soll sans mesure fraîche » dans zwilling_soll_setzen) — 97b47be4f7 ; numéro confirmé par Z1 (16:15) ; droit de zwilling_q1_konzept_an réservé à service_role par Z1 (89ef32f351 + efadf5b75b, branche z1/fusion-fixes-1213 ; q7c vert) ; — **sur la fusion**
-   - `20261213740400` : F5b, band / eineHand (`zwilling:band_handeln_1213`, ligne 7) — renumérotée 740400 par Z1 (740300 reste rendue) ; F5b bd0eef5544 (branche `z1/f5b-module-1213`) : fichier, inverse et renvois en 740400 — la collision 740200 relevée par t6 Q7z ne vaut plus que si FUSION verse l'ancien nom ; — **attendue**
+   - `20261213740400` : F5b, band / eineHand (`zwilling:band_handeln_1213`, ligne 7) — renumérotée 740400 par Z1 (740300 reste rendue) ; F5b bd0eef5544 (branche `z1/f5b-module-1213`) : fichier, inverse et renvois en 740400 — la collision 740200 relevée par t6 Q7z ne vaut plus que si FUSION verse l'ancien nom ; — **sur la fusion**
    - `20261213740100` : HF2, ligne 9 (zwilling_q1_glocke_anker : insert dans zwilling_anker, on conflict do nothing) — 31c49e923c. — **sur la fusion**
 
 Correctif Z1 9d6d037099 (z1/fusion-fixes-1213) : 670100, garde S-KOMM-10 rendue (rouge de sécurité trouvé par t1). t6 Q7y (c916af158a) : t7 @0f9a68cd2d conforme.
 **INCIDENT PROD (Z1, 13.12 16:58 UTC)** : l'app de la propriétaire a planté sur téléphone (limite d'erreur « Dieser Bereich konnte nicht geladen werden ») juste après l'allumage du groupe 3 de la pose 1. Z1 a remis sur « aus » les 20 clés allumées l'après-midi (G1, G2, G3) ; l'app remarche, paie identique ; les 11 clés du matin restent « an ». PORTE-3 cherche la clé en cause en local. Z1 (17:08) confirme : la pose 2 attend la cause. Clés en cause possibles : G1 josan:voll_handeln_1213, fix:stundenkette_wahrheit_1213, zwilling:raccord_7_1213, zwilling:modul_verhalten_1213, zwilling:alle_sinne_1213 ; G2 zwilling:kette_premium_1213, zwilling:leitstand_voll_1213, zwilling:fristen_wirken_1213, zwilling:katalog_ueberall_1213, zwilling:raccord_36_1213 ; G3 zwilling:regler_premium_1213, josan:wissen_kette_1213, ma:zwilling_einfach_1213, zwilling:concept_reste_1213, zwilling:q6_konzept_1213. **Suspect reproduit par C (17:15, candidate 71bdb31a92)** : `ma:zwilling_einfach_1213` — `src/modules/maHeute/components/DeinStand.jsx:121-122` lit `sm.fahrzeug.du` hors du try ; `schichtModell` (`src/lib/planNachricht.js:222`) rend un objet sans `fahrzeug` pour une Schicht qui n'a pas lieu, et `nextShifts` garde « Ausfallschicht bezahlt » (wirk.zaehlt) ⇒ TypeError dans MaHeute (accueil du Mitarbeiter). Même code sur la fusion 71c11dfa94 (introduit par 51c2b19d9a). Transmis à PORTE-3. **Correctifs sur la candidate (Z1 17:25)** : 30cba4f30a (useSinnMelden/sinnAbgleichen passent par sinnBauen : un sens ne casse jamais l'écran) + 7753802f0f (DeinStand ne lit plus sm.fahrzeug quand la Schicht n'a pas lieu). t6 Q7ac (140551180b) : les deux CONFORMES, aucun constat perdu sur source valide, paie non touchée, 691/691 UTC et Berlin. Staging en cours ; prod après le verdict local de PORTE-3 ; à verser aussi dans la fusion.
+**Prod (Z1, 18:21)** : PROD = 7753802f0f depuis 17:33:49Z (bundle index-CV2zx8QN.js) — les correctifs de l'incident 30cba4f30a + 7753802f0f ; cmp paie IDENTIQUE avant et après, carte inchangée, +5 : 0 erreur ; staging = 7753802f0f. G2 allumé à 18:04Z (paie IDENTIQUE, cloches 0) ; G3 en cours. FUSION d3a3e0af2f a reçu toute la file de départ (correctifs de l'incident, N3 731400, Q10 Übungswelt, F5b 740400, N2 ligne 82) ; t6 et t1 font la passe finale. Restent hors de la fusion : N2 202 ⑤ (36bcd1d71e + 1bc91be58a) et ligne 150 (abb7fdf47e), PORTE-3 5192c8e0f8 (403 du MA corrigés côté client, branche z1/porte3-1213, à verser en pose 2).
+t6 generalprobe n5 (rapport fecc963990, rouge PORTE-4) : un seul vrai trou, zwilling_q1_konzept_an, déjà corrigé (89ef32f351) ; F2b : le banc retarde (garde netz_frist_mindest_gf, exécutée par q7c) ; clés interdites : une lecture identique au 01.12 (620200) et un commentaire (731400) ; inverses : 650300 corrigé par t6 ; 696000 infidèle (netz_verteilung_an) et 696300 sans S-KOMM-10, à corriger par FUSION (696300 : corrigé en place, f11787f06f).
 **Prod (Z1, 18:14)** : G1 rallumé à 17:44Z, la propriétaire confirme sur téléphone que tout marche ; G2 à G4 en cours d'allumage depuis 18:00Z. Nouveaux tenants : INV — rollen-inventar et g6, puis le resserrage de n3_ereignis_starts_lesen ; N2 — agenten-datumfeld.
 Shas N2 notés (Z1 17:25) : Q11 perf sans clé 1d4802fbc5 + aabf57b0f8 + 16b4e19b79 + 788063c3bb + cda4ffc038 (les cinq déjà sur la fusion) ; ligne 202 ⑤ 36bcd1d71e + correctif 1bc91be58a (zwilling:plan_wirkung_1213, banc l202 15/15) ; ligne 82 e5c6a15c60 + b9f32ea8e8 + f0a32921fe — 202 ⑤ et 82 sur la branche `z1/n2-ecrans-1213`, à verser par FUSION.
 Audit t6 Q7ab (658f53de9b) : HF3 731200/730400, F5b 740400 (collision levée) et Q10 700bc5827b conformes ; arbre fusionné avec toutes les versions corrigées 24/24 UTC et Berlin. Seul ouvert : l'inverse de N1 696300 (rend 670100 sans S-KOMM-10), confié à FUSION.
