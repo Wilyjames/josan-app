@@ -21,10 +21,15 @@
 --   ④ profil nul ou vide → 22023 « Unbekanntes Profil » (le refus déjà écrit pour un profil inconnu).
 -- Aucun droit changé (create or replace garde les EXECUTE), aucune donnée lue pour être changée, aucun DELETE,
 --  aucune clé. Les gardes de droit (42501) passent toujours AVANT, dans le même ordre.
+-- GARDE : chaque corps n'est remplacé que si la fonction existe déjà (un monde de banc rejoué sans la migration
+--  d'origine ne reçoit rien ; cf. dialog-pglite ⓪).
 -- ROLLBACK : supabase/rollback/20261213600100_n1_netz_eingaben_klar_inverse.sql (les corps d'avant, à l'identique).
 -- =============================================================================
 
 -- ① ---------------------------------------------------------------------------------------------------------------
+do $n1$ begin
+  if to_regprocedure('public.app_state_eigen_id(jsonb,jsonb)') is not null then   -- GARDE : un monde sans la migration d'origine ne reçoit rien
+    execute $f1$
 create or replace function public.app_state_eigen_id(p_e jsonb, p_idspec jsonb)
 returns text
 language sql
@@ -39,9 +44,15 @@ as $$
                       where nullif(p_e ->> f, '') is null)
    order by a.ao
    limit 1;
-$$;
+$$
+    $f1$;
+  end if;
+end $n1$;
 
 -- ② ---------------------------------------------------------------------------------------------------------------
+do $n1$ begin
+  if to_regprocedure('public.kv_zeilen_liste_text(text,jsonb,text,text)') is not null then   -- GARDE : un monde sans la migration d'origine ne reçoit rien
+    execute $f1$
 create or replace function public.kv_zeilen_liste_text(p_text text, p_s jsonb, p_id text, p_neu text)
 returns text
 language plpgsql
@@ -71,9 +82,15 @@ begin
           select p_neu, 9223372036854775807 where v_pos is null and p_neu is not null) x;
   return v;
 end;
-$$;
+$$
+    $f1$;
+  end if;
+end $n1$;
 
 -- ③ ---------------------------------------------------------------------------------------------------------------
+do $n1$ begin
+  if to_regprocedure('public.tagesbericht_faden_gelesen(uuid,date)') is not null then   -- GARDE : un monde sans la migration d'origine ne reçoit rien
+    execute $f1$
 create or replace function public.tagesbericht_faden_gelesen(p_profil uuid, p_datum date)
 returns jsonb
 language plpgsql
@@ -110,9 +127,15 @@ begin
   perform public.tagesbericht_dialog_glocken_aufraeumen(ich);   -- k97p n° 3 : offres verfallen, « Braucht GF » d'hier
   return jsonb_build_object('gemerkt', true);
 end;
-$$;
+$$
+    $f1$;
+  end if;
+end $n1$;
 
 -- ④ ---------------------------------------------------------------------------------------------------------------
+do $n1$ begin
+  if to_regprocedure('public.zwilling_vertretung_setzen(text,text)') is not null then   -- GARDE : un monde sans la migration d'origine ne reçoit rien
+    execute $f1$
 create or replace function public.zwilling_vertretung_setzen(p_profil text, p_vertretung text)
 returns jsonb language plpgsql volatile security definer set search_path = '' as $$
 declare
@@ -136,4 +159,7 @@ begin
           case when 'chefin' = any (public.zwilling_konto_profile(ich)) then 'chefin' else 'master' end);
   return jsonb_build_object('profil', p_profil, 'vertretung', v_neu, 'vorher', v_alt);
 end;
-$$;
+$$
+    $f1$;
+  end if;
+end $n1$;
