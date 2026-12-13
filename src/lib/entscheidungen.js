@@ -1751,6 +1751,13 @@ export const N3_REGELN = Object.freeze([
     schwere: "orange", ic: "🧮", impakt: "geld", schicht: "befund", ziel: "projekte", besitzer: "projektmanager",
     text: "Stunden ohne LV-Position — Nachtrag prüfen", abschluss: "Ein Nachtrag ist zur Funktion erfasst, oder für die Funktion ist ein Soll vereinbart.",
     ursache: "Auf einem Projekt wurden Stunden in einer Funktion geleistet, für die das LV keine Position (kein Soll) hat." }),
+  // Z1 N3 « reste Q2 » (13.12) · 6.V5 : clé n3:q2_reste_1213 ; source n3_traeger_ohne_recht (20261213660700), Administrator et GF seulement
+  n3({ regel: "traeger_ohne_recht", schalter: "n3:q2_reste_1213", quellen: ["traegerOhneRecht"],
+    schwere: "orange", ic: "🔑", impakt: "termin", schicht: "befund", ziel: "stamm", besitzer: "master",
+    text: "Träger ohne Recht für den Ablauf-Schritt", abschluss: "Das Konto hat das Recht des Schritts (Hauptprofil), oder die Zuordnung ist geändert.",
+    ursache: "Eine Person trägt eine Funktion, die in einem aktiven Ablauf ein Schritt ist, aber ihr Konto (Hauptprofil) öffnet den Bildschirm dieses Schritts nicht. Kommt der Schritt zu ihr, bleibt er liegen.",
+    textJeStand: { vertretung: { text: "Vertretung ohne Recht für den Ablauf-Schritt",
+      ursache: "Eine Person vertritt eine Funktion, die in einem aktiven Ablauf ein Schritt ist, aber ihr Konto (Hauptprofil) öffnet den Bildschirm dieses Schritts nicht. Im Vertretungsfall bleibt der Schritt liegen." } } }),
 ]);
 import { fristWirkt } from "../modules/zwillingRegler/leitstand/fristenWirken.js";   // Z1 (13.12) : clé zwilling:fristen_wirken_1213 — import en bas (aucune ligne décalée)
 
