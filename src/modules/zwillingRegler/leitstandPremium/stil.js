@@ -110,6 +110,29 @@ export const LEITSTAND_CSS = `
 .zqz-woche small{font-size:var(--tbd-t-xs);color:var(--tbd-muted)}
 .zqz-heute{min-height:40px}
 
+/* — Q6 16.3 : trois options prêtes pour chaque Ausfall — */
+.zqa-karte{display:flex;flex-direction:column;gap:var(--tbd-s3);min-width:0}
+.zqa-faelle{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--tbd-s3);margin:0;padding:0;list-style:none;min-width:0}
+@container zpl (min-width:900px){.zqa-faelle{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container zpl (min-width:1500px){.zqa-faelle{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.zqa-fall{display:flex;flex-direction:column;align-items:flex-start;gap:var(--tbd-s2);padding:var(--tbd-s3);border-radius:14px;background:var(--tbd-line-weich);min-width:0;overflow-wrap:anywhere}
+.zqa-fall>b{font-size:var(--tbd-t-sm);font-weight:750;color:var(--tbd-ink)}
+.zqa-optionen{display:flex;flex-direction:column;gap:var(--tbd-s2);margin:0;padding:0 0 0 1.25rem;min-width:0;width:100%}
+.zqa-optionen li{display:flex;flex-direction:column;gap:2px;min-width:0}
+.zqa-name{font-size:var(--tbd-t-sm);font-weight:700;color:var(--tbd-ink)}
+.zqa-optionen small,.zqa-fuss{font-size:var(--tbd-t-xs);color:var(--tbd-muted)}
+
+/* — Q6 16.6 : la prévision tirée des faits — */
+.zqv-karte{display:flex;flex-direction:column;gap:var(--tbd-s3);min-width:0}
+.zqv-liste{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--tbd-s2);margin:0;padding:0;list-style:none;min-width:0}
+@container zpl (min-width:900px){.zqv-liste{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container zpl (min-width:1500px){.zqv-liste{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.zqv-liste li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:2px var(--tbd-s2);padding:var(--tbd-s2) var(--tbd-s3);border-radius:12px;background:var(--tbd-line-weich);min-width:0;overflow-wrap:anywhere}
+.zqv-liste li>b{font-size:var(--tbd-t-sm);font-weight:700;color:var(--tbd-ink);min-width:0}
+.zqv-zahl{font-size:var(--tbd-t-lg);font-weight:750;font-variant-numeric:tabular-nums;color:var(--tbd-ink)}
+.zqv-liste li>small{grid-column:1/-1;font-size:var(--tbd-t-xs);color:var(--tbd-muted)}
+.zqv-liste li[data-ton=gefahr] .zqv-zahl,.zqv-liste li[data-ton=gefahr]>b{color:var(--tbd-gefahr)}
+
 /* — écran large : l'essentiel sous 1080 px — */
 @container zpl (min-width:1500px){.zls .zpl-held{padding:var(--tbd-s4) var(--tbd-s6)}.zls-aus>li{gap:var(--tbd-s2);padding:var(--tbd-s2) var(--tbd-s4)}.zls-aus-optionen .zpl-knopf,.zls-aus-optionen .zp-aktion{min-height:36px}}
 

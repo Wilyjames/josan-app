@@ -33,3 +33,19 @@ Les corrections Q6 du Regler (Soll général comme objectif, effets croisés cal
 - **LN incomplet dans l'impact d'une absence** (concept 16.2) : `src/lib/impakt.js#abwesenheitsImpakt` ajoute, clé AN,
   les Leistungsnachweise touchés (un par chantier et jour des Schichten de la personne, annulées exclues) et la proposition
   « Ersatz auch im Leistungsnachweis eintragen ». Aucun motif médical. AUS : identique. Banc : `src/lib/__tests__/q6-impakt-ln-1213.test.js`.
+
+**Ajouts serveur (13.12, demande Z1 « le reste serveur de Q6 »)** — sous la même clé ; chaque migration additive, sa garde
+(bureau 42501, clé du Leitstand ou du Regler puis Q6 55000, borne 22023), son inverse qui ferme les portes sans rien effacer :
+- **15.6** `20261213640100_q6_leitstand_spanne` : `zwilling_kette_woche_spanne(p_wochen 1..26)` ; client : curseur libre ‹ KW ›
+  (−12 … +4), `q6/zeitraum.js`, `q6/Zeitregler.jsx`. Bancs `q6-spanne-1213-pglite`, `q6-zeitraum-1213`.
+- **15.11** `20261213640200_q6_hebel_rejeu` : `zwilling_hebel_rejeu(élément, valeur, jours 7..84)` sur les faits réels ;
+  client : « Durchspielen » par levier (`q6/HebelRejeu.jsx`). Bancs `q6-hebel-1213-pglite`, `q6-hebel-1213`.
+- **16.3** `20261213640300_q6_ersatz_motor` : `zwilling_ersatz_optionen`, `zwilling_ersatz_fuer_fakt`, `zwilling_ersatz_offene`
+  — trois remplaçants classés avec leur effet, lecture seule, jamais quelqu'un déjà planifié ce jour-là ; absences comptées,
+  jamais motivées. Client : carte « Ausfall · drei Optionen bereit » (`q6/ErsatzOptionen.jsx`). Bancs `q6-ersatz-1213-pglite`, `q6-ersatz-1213`.
+- **16.6 + annexe 6** `20261213640400_q6_vorausblick_fakten` : `zwilling_vorausblick_fakten(5..26)` (prévision par règle tirée
+  de la file) et `zwilling_vorwarnung_melden()` (préavis « frist_droht » avant l'écart, n'écrit que des lignes `vorwarnung:%`).
+  Client : carte « Aus den Fakten » (`q6/FaktenVorausblick.jsx`, `q6/vorausblick.js`), préavis demandé à l'ouverture du
+  Leitstand. Bancs `q6-vorausblick-1213-pglite`, `q6-vorausblick-1213`.
+- AUS : aucune de ces portes n'est appelée, le Leitstand et le Regler d'hier à l'octet. Retour : retirer la clé ; à défaut,
+  jouer les inverses de `supabase/rollback/2026121364*` (portes fermées ; les préavis déjà émis restent, fermés à leur frist).

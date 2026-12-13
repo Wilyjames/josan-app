@@ -155,3 +155,7 @@ Périmètre : `src/modules/zwillingRegler` (tout, dont mes 16 cas), `src/__tests
   Leitstand monté (le mien), celui de D1 absent — banc `leitstand-premium-1213` (6/6) et capture par l'export par défaut
   (`?montiert=1`, comme `Lage`) : `captures-leitstand-premium-1213/beide-schluessel-an-*`.
 - Q6 16.2 réalisé côté client (LN incomplet dans l'impact d'absence) ; 16.3 relu et précisé.
+- Q6 serveur (demande Z1 « le reste serveur ») : 15.6 curseur libre (640100, fe9886804a) ; 15.11 rejeu par levier (640200,
+  a0f9b785dd) ; 16.3 moteur de remplacement serveur (640300) et 16.6 + annexe 6 (640400) — voir le tableau Q6 et la fiche.
+  Bancs zwillingRegler + zwillingZustand + smart + design + audit + vertretung-pglite : 1053/1054 UTC et Berlin (le rouge
+  hérité `design.schrift-einheitlich` = `diagnose/components/ClientFehlerTafel.jsx` fontSize:12, signalé à Z1).

@@ -29,6 +29,8 @@ import { faktenPrognose } from "../q6/prognose.js";
 import { FaktenPrognoseKarte } from "../q6/FaktenPrognose.jsx";
 import { Zeitregler } from "../q6/Zeitregler.jsx";
 import { zeitraumSatz } from "../q6/zeitraum.js";
+import { ErsatzOptionenKarte } from "../q6/ErsatzOptionen.jsx";
+import { FaktenVorausblickKarte } from "../q6/FaktenVorausblick.jsx";
 
 const profilName = (p) => tt(DROLE_LABEL[p] || p);
 const gueltig = (s) => { const n = Number(String(s || "").replace(",", ".")); return s !== "" && Number.isFinite(n) && n >= 0 && n <= 100; };
@@ -137,6 +139,8 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
       </ul>
 
       {q6An() ? <FaktenPrognoseKarte fp={faktenPrognose(daten, faelle, heute)} option={option} onGehZu={onGehZu} /> : null}{/* Q6 (16.4 / 16.6) : du fait à la prévision — AUS : rien */}
+      {q6An() ? <ErsatzOptionenKarte ersatz={daten.ersatz} onGehZu={onGehZu} /> : null}{/* Q6 16.3 : trois remplaçants calculés par le serveur — AUS : rien */}
+      {q6An() ? <FaktenVorausblickKarte vb={daten.vorausblick} /> : null}{/* Q6 16.6 : la prévision tirée des faits — AUS : rien */}
 
       <div className="zls-raster">
         <section className="zpl-karte zls-kette-karte" aria-label={tt("Die sieben Glieder")} data-anker="zwilling.leitstand.kette">
