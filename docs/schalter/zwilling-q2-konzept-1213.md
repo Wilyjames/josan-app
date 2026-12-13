@@ -82,7 +82,7 @@ refusé, une par fait, trace `notenvorschlag_erstellt`) qui rejoint « Notenpunk
 `ereignisEntscheiden`) pose le point de SA source (hier : toujours la ponctualité — inchangé pour elle). Sources illisibles :
 l'écran le dit. Fichiers : `src/modules/zwillingRegler/q2/notationFakten.js`, `q2/NotationFakten.jsx` ;
 `notation/repository.js` (la porte `faktVorschlagen` ajoutée, 2 lignes de la décision modifiées) ;
-`notation/components/StellungnahmeBereich.jsx` (3 lignes modifiées, 0 ajoutée). Scène : `notation/__tests__/browser/q2-fakten.html?q2=1`.
+`notation/components/StellungnahmeBereich.jsx` (4 lignes modifiées, 0 ajoutée). Scène : `notation/__tests__/browser/q2-fakten.html?q2=1`.
 
 **AUS** (absente, « aus », mal écrite) : les trois sortes d'hier, au caractère près ; le Brett d'hier, au caractère près
 (aucune lecture du plan).
