@@ -35,7 +35,7 @@ create or replace function public.zwilling_echtzeit_melden()
 returns trigger
 language plpgsql
 security definer
-set search_path = public, pg_temp
+set search_path = ''
 as $$
 begin
   if to_regprocedure('realtime.send(jsonb,text,text,boolean)') is null then return null; end if;
