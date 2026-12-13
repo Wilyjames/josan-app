@@ -32,6 +32,9 @@ const REFUS = Object.freeze({
 });
 
 export const MZF_RUHE_TITEL = "Alles erledigt";
+/** N1 (13.12) : le titre quand une lecture est tombée (jamais « Alles erledigt » sans savoir). */
+export const MZF_NICHT_GELESEN_TITEL = "Nicht alles gelesen";
+export const MZF_NICHT_GELESEN_SATZ = "Ob noch etwas offen ist, ist gerade unbekannt. Bitte später erneut öffnen.";
 export const MZF_RUHE_SATZ = "Heute liegt nichts bei dir — keine offenen Schritte oder Aufträge für deine Funktionen.";
 
 const CSS = `
@@ -251,6 +254,18 @@ export default function MeinZwillingFokus({ daten = null, fehlerKnoten = null, h
 
   if (!eintraege.length) {
     const ohneFunktion = !funktionen.length;
+    // N1 (13.12) : une lecture tombée (Abläufe, étapes du Netz) n'est jamais « Alles erledigt » — on ne sait pas ; une
+    //  lecture en cours non plus (« werden gelesen … » suffit, pas de « Alles erledigt » qui clignote).
+    if (!ohneFunktion && netz === undefined && d.schritte_gelesen !== false) return wurzel(<>{hinweise}</>);
+    if (!ohneFunktion && (d.schritte_gelesen === false || netz === null)) {
+      return wurzel(
+        <>
+          {hinweise}
+          <section className="tb-mzf-ruhe" data-anker="mein-zwilling.nicht-gelesen" aria-label={tt(MZF_NICHT_GELESEN_TITEL)}>
+            <div><h3>{tt(MZF_NICHT_GELESEN_TITEL)}</h3><p>{tt(MZF_NICHT_GELESEN_SATZ)}</p></div>
+          </section>
+        </>);
+    }
     return wurzel(
       <>
         {hinweise}
