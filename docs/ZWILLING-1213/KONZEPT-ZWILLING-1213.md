@@ -11,6 +11,9 @@ Aujourd'hui le Zwilling est un écran de tâches. Il devient le régulateur de l
 
 - Une seule boucle générale traverse toute l'app : elle suit l'heure de sécurisation, de la commande jusqu'au bilan.
 - Chaque profil tient un maillon de cette boucle : ses objectifs en descendent, ses écarts y remontent.
+- Le Soll et l'Ist se déduisent seuls : si la Leitung n'entre rien, la boucle tourne quand même.
+- Le Zwilling est présent dans chaque module et sur chaque écran, avec ses douze capacités.
+- Tout ce qui est déjà smart dans l'app (Josan-Assistent, Planungsassistent, Lohn-Prüfassistent, Smart, Ketten, Netz) devient un organe du Zwilling, relié aux autres.
 - Chaque décision de l'app arrive aux bons profils, par une règle unique et lisible.
 - Tous les modules sont branchés : chacun mesure pour le Zwilling et agit pour lui.
 - Un changement à un endroit se propage partout où il a un effet, au même instant.
@@ -88,7 +91,7 @@ Une heure n'avance que si toutes ses conditions sont au vert. Une condition roug
 
 ### Comment la boucle générale tient toutes les autres
 
-- Le Soll descend. La propriétaire règle le Soll général. Le Zwilling en déduit le Soll de chaque maillon et de chaque condition. Les objectifs des profils du chapitre 7 ne sont plus indépendants : ce sont les parts de chaque profil dans l'objectif général.
+- Le Soll descend. La propriétaire règle le Soll général. Le Zwilling en déduit le Soll de chaque maillon et de chaque condition. Les objectifs des profils du chapitre 11 ne sont plus indépendants : ce sont les parts de chaque profil dans l'objectif général.
 - L'écart remonte dans une seule unité. Chaque écart d'un profil est traduit en heures bloquées ou perdues. Deux Nachweise expirés, un LN non signé et une Schicht à découvert deviennent comparables.
 - Les écarts s'additionnent. L'écart général est la somme des pertes de chaque maillon. On descend d'un clic : écart général, maillon, projet, profil, action. Rien n'est compté deux fois, rien n'échappe.
 - Le goulot commande. Le maillon le plus faible de la semaine fixe la priorité de tous les profils. Si la preuve est en retard, les actions qui débloquent des LN passent devant chez tout le monde.
@@ -98,7 +101,235 @@ Une heure n'avance que si toutes ses conditions sont au vert. Une condition roug
 > Ce qui ne se traduit pas en heures (Tankbelege envoyés à Lexoffice, droits, qualité des données) reste mesuré dans sa propre unité et apparaît comme condition de gestion. Le concept ne force pas une conversion qui serait fausse.
 
 
-## 4. Ce que font les grands groupes, et ce que Josan en reprend
+## 4. Soll et Ist sans saisie
+
+La boucle ne doit jamais attendre qu'on la paramètre. L'Ist est toujours mesuré. Le Soll est déduit automatiquement tant que la Leitung ne l'a pas entré.
+
+
+### L'Ist n'est jamais saisi
+
+- Il est calculé depuis les événements des modules : plan, confirmation, Durchführung, LN, Ist-Zeit, documents, véhicules, logements.
+- Quand la mesure arrive tard, l'observateur donne une estimation, marquée « estimé », remplacée par la mesure dès qu'elle existe.
+- Chaque Ist montre sa fraîcheur et sa source. Un Ist trop vieux est affiché comme tel, jamais comme une valeur sûre.
+
+
+### D'où vient le Soll, par ordre de priorité
+
+| Rang | Source | Exemple |
+|---|---|---|
+| 1 | Entré par la Leitung. Il prime toujours. | « LN envoyé sous 2 jours ouvrés ». |
+| 2 | Le contrat connu de l'app. | Soll LV par projet et par fonction, dates du chantier, Versandtermin du LN. |
+| 3 | Les échéances connues de l'app. | Validité d'un Nachweis, TÜV, Führerschein, Fristen, date du Monatsabschluss. |
+| 4 | Le Soll général, descendu au maillon. | Pour prouver 95 % des heures, il faut 97 % de Schichten confirmées deux jours avant. |
+| 5 | L'historique : le meilleur niveau tenu durablement. | Médiane des quatre meilleures semaines sur les douze dernières. |
+| 6 | La valeur de départ du concept. | Chapitre 11, quand l'app n'a pas encore assez d'historique. |
+
+- Chaque Soll affiche son origine, sa date et la valeur atteignable. On sait toujours si un chiffre vient de la Leitung, du contrat ou d'un calcul.
+- La Leitung confirme ou remplace un Soll déduit en un geste. Rien n'est bloqué en attendant.
+- Le Zwilling propose de resserrer un Soll tenu quatre semaines de suite, et signale un Soll jamais atteint avec la cause principale.
+- Un Soll déduit de l'historique ne récompense pas la moyenne : il vise le meilleur niveau déjà prouvé, donc atteignable.
+
+
+### Toutes les Fristen sont réglables
+
+Aucun délai n'est figé dans le code. Chaque Frist est un paramètre que la Leitung peut changer, avec une valeur déduite tant qu'elle ne l'a pas fait.
+
+| Frist | Exemple | Où elle se règle |
+|---|---|---|
+| Délai d'un objectif | LN envoyé sous 3 jours ouvrés ; décision d'Urlaub sous 2 jours ouvrés. | Regler, sur l'objectif. |
+| Délai d'une étape d'Ablauf | Étape « Ersatz bestätigen » : 2 heures. | Regler, sur l'étape du modèle. |
+| Rythme des relances | AU manquant : rappel après 3, 7 et 14 jours. | Regler, sur l'alerte. |
+| Avance d'une alerte | Nachweis : prévenir 30 jours avant l'expiration. | Regler, sur l'alerte. |
+| Seuil de retard | Ablauf « veraltet » après 30 jours sans mouvement. | Regler, sur le modèle. |
+
+- Trois portées : pour toute l'entreprise, pour un projet ou un client, pour un profil. La plus précise l'emporte.
+- Avant de valider un changement de Frist, le Zwilling montre son effet rejoué sur les quatre dernières semaines : combien d'alertes en plus ou en moins, quel effet sur la chaîne de l'heure.
+- Chaque Frist garde son origine (Leitung, contrat, déduite) et l'historique de ses changements.
+- Les échéances qui viennent d'un document (validité d'un Nachweis, TÜV, date d'un contrat) ne se règlent pas : c'est l'avance de l'alerte qui se règle.
+
+
+## 5. Le Zwilling à fond : douze capacités
+
+Un jumeau numérique complet ne se limite pas à montrer. Les modèles de maturité vont de la description jusqu'à l'action autonome. Le Zwilling de Josan couvre toute l'échelle, et chaque capacité sert dans chaque module.
+
+| Capacité | Ce que fait le Zwilling | Exemple chez Josan |
+|---|---|---|
+| 1. Voir | Un seul état vivant de l'entreprise, le même pour tous. | La chaîne de l'heure de la semaine, par projet. |
+| 2. Comprendre | Remonte la chaîne des causes d'un écart. | LN en retard : signature manquante, parce que le Sakra a changé, parce qu'une Krankmeldung est arrivée vendredi. |
+| 3. Contrôler le déroulé | Compare chaque Ablauf réel à son modèle. | Étape sautée, étape en retard, titulaire absent sans Vertretung. |
+| 4. Prévoir | Calcule les semaines à venir. | Couverture des quatre prochaines semaines, enveloppe LV, Nachweise qui expirent. |
+| 5. Détecter l'anormal | Repère ce qui sort de l'habitude. | Tankbeleg qui ne correspond pas au trajet planifié ; heures qui contredisent le plan. |
+| 6. Recommander | Donne la meilleure action sur l'écran où l'on est. | « Relancer la signature du LN Mühlberg : 64 heures débloquées. » |
+| 7. Simuler | Montre l'effet avant d'enregistrer, et teste des cas durs. | « Et si trois Sipo sont malades en semaine 2 ? » « Et si un cinquième chantier commence ? » |
+| 8. Optimiser | Cherche la meilleure variante parmi toutes. | Remplaçant, groupes de Fahrgemeinschaft, Unterkunft ou Tankgeld. |
+| 9. Agir | Exécute, selon le niveau d'autonomie accordé. | Relance d'une confirmation, préparation d'un LN. |
+| 10. Rejouer et prouver | Remonte le temps : ce qui était connu, par qui, quand. | Reconstituer une semaine pour un client ou un audit. |
+| 11. Apprendre | Corrige ses seuils et garde les leçons. | Une leçon fermée dans « Erfahrung » revient quand la même situation se présente. |
+| 12. Répondre et former | Répond en langage courant, et entraîne sur une copie. | « Frage an Josan » ; une Vertretung s'exerce sur la semaine passée sans rien modifier. |
+
+
+### Six gestes présents sur chaque écran
+
+- La bande Zwilling en tête : l'état de ce qu'on regarde (personne, Schicht, chantier, véhicule), la prévision, la meilleure action.
+- L'aperçu d'impact avant d'enregistrer : qui est touché, combien d'heures, quelles conditions passent au rouge.
+- Le tri par effet : toute liste se range par heures en jeu, pas par date de création.
+- « Pourquoi ? » sur chaque alerte : la chaîne des causes, jusqu'au premier événement.
+- « Et si ? » depuis n'importe quel écran : un scénario sur une copie, comparable à la situation réelle.
+- Le fil de l'objet : toute l'histoire d'une personne, d'une Schicht ou d'un projet, tous modules confondus.
+
+(Maquette : la bande Zwilling sur une demande d'Urlaub, avec les heures touchées, les profils touchés et trois options.)
+
+
+## 6. Le Zwilling dans chaque module
+
+Aucun module ne reste en dehors. Pour chacun, voici ce que le Zwilling y fait. Tout part de données et d'actions que l'app possède déjà.
+
+
+### Planung
+
+| Module | Ce que le Zwilling y fait |
+|---|---|
+| Einsatzsteuerung, Wochenplan | Aperçu d'impact avant chaque changement (logement, trajet, matériel, enveloppe LV, Einweisung). Couverture prévue sur quatre semaines. Remplaçants classés. Proposition de plan pour un nouveau chantier. |
+| Bestätigung | Repère d'avance les confirmations à risque d'après les habitudes de réponse. Relance au bon moment. Signale avant le lundi les Schichten qui ne tiendront pas. |
+| Durchführung | Compare le prévu et le constaté, ne montre que les contradictions, propose la constatation en lot quand tout concorde. |
+| Abwesenheit | Sur chaque demande : heures touchées, couverture, options. Une Krankmeldung lance la chaîne de remplacement. Prévision des absences des semaines à venir. |
+| Anträge (Tausch, Vorschuss) | Tausch : vérifie qualification, Einweisung et effets avant la décision. Vorschuss : amène la demande aux bons profils, sans toucher au calcul. |
+| Zeitbefund, Zeitmeldung | Rapproche plan, check-in, LN et heures déclarées. Ne présente que les écarts. Propose la Freigabe quand tout concorde. |
+| Dispoteam | Un message devient une tâche liée à son objet. Les demandes ouvertes sont triées par heures en jeu. |
+
+
+### Terrain (Mitarbeiter-App)
+
+| Module | Ce que le Zwilling y fait |
+|---|---|
+| Heute, Mein Zwilling | L'employé voit sa propre chaîne : Schicht, trajet, logement, matériel, documents à signer. Une seule prochaine action. |
+| Einreichen (Krank, Urlaub, Unfall) | Dès l'envoi, il voit qui traite et ce qui se passe ensuite. Le bureau reçoit l'impact déjà calculé. |
+| Profil, Nachweise | Prévenu avant l'expiration, avec les Schichten qu'il perdrait. |
+| Kraftstoff-Anfrage | Montant proposé d'après le trajet planifié ; écart à justifier seulement s'il y en a un. |
+| Fahrgemeinschaft | « Kann nicht mitfahren » recompose le groupe et prévient les autres. |
+| Checkliste, Unterweisung, Aushang | Ce qui n'est pas lu ou coché devient une condition rouge visible au bureau avant la Schicht. |
+| Arbeitsunfall, Bautagebuch | Alarme directe. Une Behinderung signalée remonte au projet (Mehrleistung, Nachtrag). |
+
+
+### Abläufe & Koordination
+
+| Module | Ce que le Zwilling y fait |
+|---|---|
+| Abläufe, Ketten | Chaque Ablauf réel est comparé à son modèle : étape en retard, étape sautée, durée prévue, goulot par titulaire. Vertretung proposée quand le titulaire est absent. |
+| Koordination, Todo | Les tâches naissent d'un écart, sont liées à leur objet, et se proposent à la clôture quand l'écart a disparu. |
+| Tagesbericht | Prérempli avec ce que le profil a réellement fait dans l'app. Les objectifs du jour viennent de sa boucle. |
+
+
+### LN & Projekte
+
+| Module | Ce que le Zwilling y fait |
+|---|---|
+| LN | LN préparé depuis le plan et la Durchführung. Contrôle avant envoi (signature, fonctions, lettres). Rücklauf prévu, relance au bon moment. |
+| Projekte | Enveloppe LV prévue jusqu'à la fin du chantier. Nachtrag proposé à temps. Fonction hors LV signalée au moment de planifier, pas après. |
+| Projektierung | Le Sicherungsplan lu donne le besoin en personnes, fonctions et matériel, puis une pré-planification. |
+| Abschluss | Liste ce qui empêche de clore, par titulaire, avec la date de clôture prévue. |
+| Anschläge | Qui n'a pas lu, et quelles Schichten cela met en risque. |
+
+
+### Geld
+
+| Module | Ce que le Zwilling y fait |
+|---|---|
+| Kraftstoff | Tankbeleg rapproché du trajet planifié et du véhicule. Anomalies signalées. Envoi à Lexoffice proposé en lot pour les Belege contrôlés. |
+| Lohn | Uniquement l'avancement : ce qui bloque la Freigabe (heures non validées, AU manquant). Aucun calcul, aucune lecture de paie individuelle. |
+| Statistik | Wirtschaftlichkeit par chantier, mesurée et prévue. Kosten-Zuordnung proposée. |
+
+
+### Ressourcen
+
+| Module | Ce que le Zwilling y fait |
+|---|---|
+| Fuhrpark | Véhicule proposé d'après le plan. TÜV et Führerschein comparés aux Schichten futures. Un Schaden rend le véhicule indisponible et recompose les trajets. |
+| Fahrgemeinschaft | Groupes recalculés à chaque changement de plan, meilleur compromis de kilomètres. |
+| Material | Besoin déduit du plan et de la Projektierung. Mindestbestand prévu. Retours lancés à la Baustellenende. |
+| Unterkunft | Unterkunft ou Tankgeld comparés. Réservations qui suivent le plan. Lit payé et vide signalé. |
+
+
+### Verwaltung & Konformität
+
+| Module | Ce que le Zwilling y fait |
+|---|---|
+| Verwaltung, Stammdaten, Pflichten | Nachweise comparés au plan futur. Un Eintritt lance la chaîne d'accueil ; un Austritt liste les Schichten à réaffecter. |
+| Datencenter, Dateien | Un document reçu se rattache à son objet et ferme la demande correspondante. |
+| Audit, Kontrollen | Une Nichtkonformität est reliée à sa cause dans la chaîne. L'efficacité d'une mesure se mesure : l'écart est-il revenu ? Les contrôles vont là où le risque est le plus haut. |
+| Notation | Points objectifs proposés depuis les faits enregistrés. |
+| Rechte, Konto | Compte sans Personalakte, titulaire ou Vertretung sans le droit nécessaire. |
+| Verlauf, Rückgängig, Papierkorb | La mémoire du Zwilling : rejouer, prouver, annuler. |
+
+
+### Kommunikation & Smart
+
+| Module | Ce que le Zwilling y fait |
+|---|---|
+| Notifications | Une notification par événement et par profil, regroupée, triée par heures en jeu. Elle s'éteint seule quand l'écart est réglé. |
+| Chat | Un message reste lié à sa Schicht. Un problème déclaré devient un événement de la boucle. |
+| Assistent | Josan devient la voix du Zwilling : question en langage courant, réponse avec les données de l'app, exécution après « Ja » (chapitre 7). |
+| Smart, Erfahrung | Décisions et leçons gardées, rappelées quand la même situation revient. |
+| Diagnose | La santé du Zwilling lui-même : fraîcheur des mesures, erreurs, prévisions comparées au réel. |
+
+
+## 7. Tout ce qui est déjà smart devient un organe du Zwilling
+
+L'app contient déjà environ 90 briques intelligentes, relevées dans le code. Elles ont été construites une par une et beaucoup travaillent seules. Le Zwilling ne les remplace pas : il les relie. Chacune devient un organe de la même boucle.
+
+
+### Ce qui existe, et son rôle dans la boucle
+
+| Organe | Briques existantes | Rôle dans le Zwilling |
+|---|---|---|
+| Les sens | Kompass (file de décisions, environ 36 règles), Vorschau, Radar et Audit-Probe, Sentinelle, Messung du Netz, Lohn-Prüfassistent, LN-Prüfscore, LN Postfach-Radar, Plausibilität Kraftstoff, Nachbestell-Radar Material, LV-Wächter, Pflichten-Deckung | Mesurent l'Ist et détectent les écarts, chacun dans son domaine. |
+| La prévision | Bedarfsprognose, Vorschau (1 à 365 jours), Wochenprognose Kraftstoff, Machbarkeit prüfen | Donnent l'Ist des semaines à venir. |
+| Les propositions | Planungsassistent (Zu tun, Vorschlag, Strategie), Vorschläge Fahrgemeinschaft, Entscheidung Unterkunft oder Tankgeld, Kosten-Zuordnung Statistik, Notenvorschlag, LN-Abruf-Vorschlag, Besetzungsvorschlag de la Projektierung, Vorschläge Material, Vorschläge des Netzes | Calculent les options du régulateur. |
+| La simulation | « Was wäre wenn » du plan, Vergleich de deux stratégies, Ersatz-Simulation, Szenarien Fahrgemeinschaft, « Einstellung testen » (rejoue quatre semaines réelles), « Was wäre, wenn? » du Netz, Übungswelt du Tutorial | Testent une option avant de l'exécuter, et servent à l'entraînement. |
+| Les mains | Les 18 Aufträge de Josan, les Ketten, les Daueraufträge, l'envoi planifié des LN, les niveaux d'automatisation 0 à 3 du Netz, le Relais vers le profil compétent | Exécutent les actions, toujours avec trace et retour possible. |
+| La mémoire | Erfahrung (leçons), Gedächtnis, Dossier de décision, Bilanz de la semaine, Lernen (« War das hilfreich? »), style du planificateur, « Das Netz lernt », Wörterbuch, Entscheidungscenter Statistik | Gardent ce qui a été décidé et appris, et le ressortent au bon moment. |
+| La voix et le visage | Josan-Knopf sur chaque écran, « Frage an Josan » (6 langues, voix), Lage, bande « Josan denkt mit », Morgen et Abend, Mein digitaler Zwilling, Zwilling du Mitarbeiter, Verbunden, « Warum? », Katalog, notifications | Montrent l'état et parlent avec chaque profil. |
+
+
+### Ce qui n'est pas relié aujourd'hui
+
+- Deux mondes séparés : la file de décisions calculée dans le navigateur (Kompass, Lage, bande, Josan) et le Netz calculé sur le serveur (Abläufe, Signale, Mein Zwilling). Ils ne partagent pas le même état.
+- Des assistants qui travaillent seuls dans leur module : Lohn-Prüfassistent, LN-Prüfscore, Fahrgemeinschaft, Plausibilität Kraftstoff, Entscheidungscenter Statistik, Notation, Projektierung.
+- Des mémoires qui ne sont pas lues : Machbarkeit et les Ketten ne lisent pas les leçons d'Erfahrung ; le Radar n'apparaît pas dans la Lage.
+- Plusieurs simulateurs et plusieurs échelles d'autonomie, chacun pour sa partie.
+
+
+### Les sept raccordements
+
+| Raccordement | Ce qui change |
+|---|---|
+| 1. Un seul état | La file de décisions et le Netz deviennent une seule file, tenue sur le serveur. Tous les écrans lisent la même. |
+| 2. Tous les sens y écrivent | Chaque constat d'un assistant isolé devient un fait de la file : avec son titulaire, sa Frist et ses heures en jeu. Un écart vu par le LN-Prüfscore ou par le Prüfassistent arrive dans la boucle générale. |
+| 3. Un seul classement | Toutes les propositions sont classées par leur effet sur la chaîne de l'heure. Le Planungsassistent tient compte du logement, du trajet et de l'enveloppe LV ; Unterkunft et Fahrgemeinschaft connaissent le plan proposé avant qu'il soit écrit. |
+| 4. Un seul simulateur | « Was wäre wenn », Ersatz-Simulation, Machbarkeit, Szenarien et « Einstellung testen » travaillent sur la même copie de l'entreprise. Un scénario peut mêler plan, logement, trajets et Fristen. |
+| 5. Une seule main | Aufträge de Josan, Ketten, Daueraufträge et Netz exécutent les mêmes actions du catalogue, avec une seule échelle d'autonomie. L'échelle 0 à 3 du Netz est reprise dans les niveaux du chapitre 14. |
+| 6. Une seule mémoire | Les leçons d'Erfahrung sont lues par la Machbarkeit, les Ketten et le Planungsassistent. La Bilanz compte les heures sauvées. Le Radar entre dans la Lage. |
+| 7. Une seule voix | Josan est la voix du Zwilling : « Frage an Josan » répond avec la chaîne de l'heure, les prévisions et les scénarios. Lage et Mein Zwilling deviennent un seul écran d'accueil. Le Josan-Knopf porte la bande Zwilling sur chaque écran. |
+
+
+### Chaque assistant, avant et après
+
+| Assistant | Aujourd'hui | Relié au Zwilling |
+|---|---|---|
+| Planungsassistent | Propose un plan et des remplaçants d'après disponibilité, documents, distances et stratégie. | Reçoit le Soll de couverture de la boucle. Classe aussi par effet sur logement, trajets, matériel et enveloppe LV. Ses postes non pourvus deviennent des écarts chiffrés en heures. |
+| Josan-Assistent | Répond aux questions, exécute 18 Aufträge après « Ja », tient des Daueraufträge et des veilles. | Répond sur toute la boucle (« où perdons-nous des heures cette semaine ? »). Peut lancer un scénario. Ses Aufträge sont les actions du catalogue. |
+| Lohn-Prüfassistent | Montre les anomalies du mois avec le rôle responsable. Ne corrige jamais un chiffre. | Inchangé dans son calcul. Seuls le type d'anomalie et le rôle responsable entrent dans la file, jamais un montant. Le Zwilling prévoit ainsi ce qui bloquera le Monatsabschluss. |
+| Smart (Lage, Bilanz, Dossier, Relais, Verbunden) | Écran d'accueil par profil, bilan de la semaine, dossiers de décision, passage au profil compétent. | La Lage montre la boucle du profil et son poids dans la boucle générale. Verbunden devient le fil de l'objet. Le Dossier garde chaque décision du régulateur. |
+| Ketten | Un « Ja » lance des étapes contrôlées (Ersatz, Neuer Auftrag, Baustellenende, Aufnahme, Audit-Probe). | Lancées par les événements de la boucle, simulées sur la copie commune, comparées à leur modèle. |
+| Netz et Mein Zwilling | Signale, Abläufe, niveaux 0 à 3, rejeu sur quatre semaines, apprentissage proposé. | Devient le moteur du régulateur. Sa distribution passe par le catalogue ; ses réglages par le Regler. |
+| LN-Prüfscore, Postfach-Radar | Montrent les écarts d'un LN et les LN attendus non arrivés. | Alimentent le maillon « Prouvée » en heures. |
+| Fahrgemeinschaft, Unterkunft, Material, Kraftstoff | Proposent, vérifient et préviennent, chacun dans son module. | Leurs constats deviennent des conditions de la chaîne ; leurs propositions suivent chaque changement de plan. |
+| Erfahrung, Statistik, Notation | Leçons, Befunde, propositions de note. | Mémoire commune ; le bilan du maillon 7 ; les faits qui nourrissent le classement des candidats. |
+
+> L'intelligence artificielle garde sa place actuelle : elle reformule seulement une question que le moteur ne comprend pas, sur un texte pseudonymisé. Elle ne répond pas et n'écrit rien elle-même. Tout le reste du Zwilling est calculé par des règles lisibles.
+
+
+## 8. Ce que font les grands groupes, et ce que Josan en reprend
 
 | Référence | Principe | Repris dans le Zwilling |
 |---|---|---|
@@ -108,13 +339,13 @@ Une heure n'avance que si toutes ses conditions sont au vert. Une condition roug
 | Siemens, jumeau exécutable | Un capteur virtuel estime ce qu'on ne peut pas encore mesurer. | L'observateur. |
 | Kinaxis, planification concurrente | Tous les plans se recalculent ensemble. | Un changement de planning met à jour Unterkunft, Material, Fahrgemeinschaft, Fuhrpark et projets. |
 | Centres de contrôle (Lufthansa, rail) | Détecter, mesurer l'impact, proposer des options classées, exécuter. | Deux ou trois options par incident ; les Schichten confirmées ne bougent pas. |
-| o9, graphe de connaissance | Le graphe raisonne, l'IA explique. | « Frag den Zwilling » répond avec les données de l'app. |
+| o9, graphe de connaissance | Le graphe raisonne, l'IA explique. | « Frage an Josan » répond avec les données de l'app. |
 | Recherche sur l'autonomie des agents | L'autonomie se règle par type d'action. | Cinq niveaux, réglés par la propriétaire. |
 
 > Les sources sont listées en fin de document. Les rapports Gartner sont payants : seuls leurs résumés publics ont été lus.
 
 
-## 5. L'app telle qu'elle est : le terrain de la régulation
+## 9. L'app telle qu'elle est : le terrain de la régulation
 
 L'inventaire a lu les 73 dossiers de modules et l'ancien écran central. Il en sort 1535 lignes. Une ligne est une décision (accepter, refuser, libérer), une action (saisir, envoyer, attribuer) ou une alerte qui demande à quelqu'un d'agir.
 
@@ -133,7 +364,7 @@ L'inventaire a lu les 73 dossiers de modules et l'ancien écran central. Il en s
 Les modules purement techniques (navigation, coque, recherche, tutoriels, permissions de l'appareil) ne contiennent aucune décision. Ce que l'app ne fait pas n'apparaît nulle part dans ce concept : pas de relance de factures, pas de comptabilité externe, pas de commande de matériel. Le seul lien avec Lexoffice est l'envoi des Tankbelege, dans le module Kraftstoff.
 
 
-## 6. Qui reçoit quoi
+## 10. Qui reçoit quoi
 
 La distribution suit les 15 profils de l'app, plus l'employé lui-même et le Sakra sur place. Une ligne peut aller à plusieurs profils. Les règles ci-dessous sont tirées des réponses de la propriétaire.
 
@@ -182,7 +413,7 @@ La distribution suit les 15 profils de l'app, plus l'employé lui-même et le Sa
 Aujourd'hui quatre mécanismes décident séparément qui reçoit quoi : le Kompass, la bande « Josan denkt mit », « Meine Schritte » et le moteur des Abläufe. Ils sont remplacés par une seule table, le catalogue, lue par tous. Les étapes d'argent ne sont plus masquées à leur titulaire : elles restent protégées par les droits, comme aujourd'hui.
 
 
-## 7. Les boucles, profil par profil
+## 11. Les boucles, profil par profil
 
 Chaque profil tient un maillon ou une condition de la boucle générale, et reçoit sa boucle. Les objectifs ci-dessous sont des valeurs de départ, à régler par la propriétaire. Tous se mesurent avec les données que l'app possède déjà, et tous les leviers cités existent dans le catalogue.
 
@@ -445,7 +676,7 @@ Mesure la rentabilité et prépare les chiffres des autres boucles.
 - Rechnung bezahlt / offen markieren
 
 
-## 8. La même boucle, à quatre vitesses
+## 12. La même boucle, à quatre vitesses
 
 La boucle générale tourne à quatre vitesses. Chaque vitesse fixe le Soll de la vitesse en dessous ; la propriétaire règle celle du haut.
 
@@ -453,7 +684,7 @@ La boucle générale tourne à quatre vitesses. Chaque vitesse fixe le Soll de l
 |---|---|---|---|---|
 | Entreprise | mois | Le Soll général : part des heures commandées qui arrivent au bilan, dans les contrats. | Décisions de la Geschäftsführung, Strategie, Kontingent. | semaines |
 | Projet | semaine | La chaîne de l'heure d'un projet : enveloppe LV, preuve à temps. | Nachtrag, répartition des fonctions, relance du Rücklauf. | 7 à 14 jours |
-| Profil | jour | Le maillon ou la condition du profil (chapitre 7). | Les actions du profil, Vertretung, délégation. | 1 à 3 jours |
+| Profil | jour | Le maillon ou la condition du profil (chapitre 11). | Les actions du profil, Vertretung, délégation. | 1 à 3 jours |
 | Schicht | heure | Une heure précise : couverte, confirmée, conditions au vert. | Ersatz, relance, véhicule, Fahrgemeinschaft. | minutes |
 
 Une cinquième boucle, lente, apprend : chaque mois le Zwilling compare ses prévisions à ce qui s'est passé, corrige ses seuils et propose un nouveau Soll général.
@@ -461,7 +692,7 @@ Une cinquième boucle, lente, apprend : chaque mois le Zwilling compare ses pré
 Un canal d'alarme direct existe en plus : un Arbeitsunfall ou un risque de sécurité arrive immédiatement à la Geschäftsführung, sans passer par les niveaux.
 
 
-## 9. Tout est relié : la propagation
+## 13. Tout est relié : la propagation
 
 Chaque geste dans l'app devient un événement. Le Zwilling connaît les objets qu'il touche et prévient tous les profils concernés au même instant. L'app possède déjà des chaînes de ce type ; elles deviennent le modèle général.
 
@@ -482,7 +713,7 @@ Chaque geste dans l'app devient un événement. Le Zwilling connaît les objets 
 Un scénario est une copie de la situation où le Zwilling applique les mêmes actions qu'en vrai. On compare deux scénarios côte à côte, on retient l'un, et ses actions s'exécutent. Ce qui a été simulé est exactement ce qui sera fait, avec la trace de la décision.
 
 
-## 10. L'autonomie, action par action
+## 14. L'autonomie, action par action
 
 | Niveau | Rôle de l'humain | Le Zwilling | Exemple |
 |---|---|---|---|
@@ -492,10 +723,12 @@ Un scénario est une copie de la situation où le Zwilling applique les mêmes a
 | 4 | Superviseur | exécute seul dans des limites fixées | Relance d'une confirmation, rappel d'un AU manquant. |
 | 5 | Observateur | ajuste ses propres seuils | Heure de relance selon les habitudes de réponse. |
 
+Cette échelle reprend celle qui existe déjà dans le Netz (0 Aus, 1 Vorschlagen, 2 Auto mit Einspruch, 3 Auto) et le « Ja » des Aufträge de Josan : les niveaux 1 et 2 correspondent à Vorschlagen, le niveau 3 au « Ja », le niveau 4 à Auto mit Einspruch et Auto. Le niveau 5 n'existe pas encore : aujourd'hui le Netz propose ses apprentissages, il ne les applique jamais seul.
+
 Chaque ligne du catalogue reçoit un niveau, réglé par la propriétaire. Tout commence au niveau 1 ou 2. Une action ne monte d'un niveau qu'après un historique mesuré : nombre d'exécutions, corrections humaines, erreurs. Les actions du Zwilling sont journalisées comme celles d'un collaborateur.
 
 
-## 11. Trois écrans
+## 15. Trois écrans
 
 
 ### Leitstand : la boucle générale, puis les exceptions
@@ -527,7 +760,7 @@ On saisit un objectif, le Soll général ou celui d'un maillon. Le Zwilling mont
 Une matrice : profil, titulaire, Vertretung, objectifs, niveau d'autonomie. Tout est prérempli depuis ce concept et depuis les données actuelles. Il faut trois réglages au plus par profil. Les dizaines de cartes de réglage actuelles disparaissent.
 
 
-## 12. Un lundi matin, de bout en bout
+## 16. Un lundi matin, de bout en bout
 
 | Heure | Ce qui se passe |
 |---|---|
@@ -539,24 +772,26 @@ Une matrice : profil, titulaire, Vertretung, objectifs, niveau d'autonomie. Tout
 | 05:52 | Le remplaçant confirme. Le Leitstand repasse au vert. L'événement rejoint l'historique qui sert aux prochaines prévisions. |
 
 
-## 13. Mise en œuvre
+## 17. Mise en œuvre
 
 D'abord la boucle générale, ensuite ses maillons. Chaque étape arrive avec sa clé, sur staging puis en prod, avec la paie contrôlée identique avant et après.
 
 | Étape | Contenu | Résultat visible |
 |---|---|---|
 | 1 | Le catalogue devient la table de distribution unique : profils par ligne, Vertretung, fin du masquage des étapes d'argent. | Chaque profil reçoit ses Abläufe et ses alertes. « Alles erledigt » dit vrai. |
-| 2 | Le journal d'événements et le modèle unique : chaque module émet ses événements, reliés aux mêmes objets (personne, Schicht, chantier, position LV, véhicule, logement, LN). | La propagation du chapitre 9 fonctionne pour tous les modules. |
-| 3 | La boucle générale : la chaîne de l'heure mesurée de bout en bout, par projet et par semaine, avec ses conditions et son goulot. | Le Leitstand montre la chaîne ; on voit où les heures se perdent. |
+| 2 | Un seul état : la file de décisions du navigateur et le Netz du serveur deviennent une seule file ; chaque module y émet ses événements, reliés aux mêmes objets (personne, Schicht, chantier, position LV, véhicule, logement, LN). | La propagation du chapitre 13 fonctionne pour tous les modules. |
+| 3 | La boucle générale : la chaîne de l'heure mesurée de bout en bout, avec ses conditions et son goulot. Soll et Ist déduits automatiquement (chapitre 4). | Le Leitstand montre la chaîne ; on voit où les heures se perdent, sans rien avoir paramétré. |
 | 4 | Les 15 profils branchés comme maillons et conditions : Soll descendu du Soll général, écarts en heures, priorités communes. | Mein Zwilling pour chaque profil, trié par effet sur la boucle générale. |
-| 5 | L'observateur et les prévisions : enveloppes LV, couverture des semaines à venir. | Les alertes arrivent avant l'écart. |
-| 6 | Le Regler, les effets croisés, les scénarios et les niveaux d'autonomie. | On règle le Soll général ou un maillon sur une page. |
-| 7 | Retrait des anciennes cartes et des quatre anciens mécanismes de distribution. | Un seul Zwilling, une seule boucle. |
+| 5 | Le Zwilling dans chaque module (chapitre 6) et le raccordement des assistants existants (chapitre 7) : bande Zwilling, aperçu d'impact, tri par effet, « Pourquoi ? », module par module dans l'ordre de la chaîne. | Chaque écran de l'app montre l'état, la prévision et la meilleure action. |
+| 6 | Prévisions, observateur, détection d'anomalies, contrôle du déroulé des Abläufe. | Les alertes arrivent avant l'écart. |
+| 7 | Regler avec Fristen réglables, simulateur commun, cas durs, effets croisés, échelle d'autonomie unique, mode entraînement. | On règle, on simule et on délègue sur une page. |
+| 8 | Retrait des anciennes cartes et des quatre anciens mécanismes de distribution. | Un seul Zwilling, une seule boucle. |
 
 
 ### Ce qui existe déjà et sert de base
 
 - Les données de tous les modules et les 53 modèles d'Ablauf avec leurs étapes.
+- Environ 90 briques intelligentes déjà en place (chapitre 7), dont le Josan-Assistent, le Planungsassistent, le Lohn-Prüfassistent et le Netz.
 - La mesure réelle des délais par étape, et un simulateur qui rejoue les quatre dernières semaines.
 - Dix chaînes de propagation (Abwesenheit, Baustellenende, Neuer Auftrag, Aufnahme, Audit-Probe, Erneuerung Nachweis, TÜV, Führerschein, Material, Ersatz).
 - Le Soll par enveloppe LV des quatre projets Offenbach, en prod depuis le 12.12.2026.
@@ -574,8 +809,10 @@ D'abord la boucle générale, ensuite ses maillons. Chaque étape arrive avec sa
 
 - 91 lignes sur 1535 portent le choix de la propriétaire. Les autres sont des propositions : contrôlées contre ses réponses, elles tombent juste 64 fois sur 91, et à un profil près 79 fois sur 91.
 - L'inventaire a repéré les actions par recherche dans le code, pas par lecture ligne à ligne de chaque fichier. Quelques actions peuvent manquer ou apparaître deux fois.
+- Les briques smart du chapitre 7 ont été relevées par recherche dans le code ; leur état exact (clé allumée ou non) est à vérifier une par une avant de les raccorder.
+- Les douze capacités ne sont pas toutes au même point : voir, contrôler le déroulé et rejouer s'appuient sur ce qui existe ; prévoir, détecter l'anormal et optimiser sont à construire et dépendent de la quantité d'historique.
 - La traduction des écarts en heures et les effets croisés entre maillons sont à construire : l'app possède les données, pas encore ce calcul.
-- Les objectifs chiffrés du chapitre 7 sont des valeurs de départ, pas des mesures.
+- Les objectifs chiffrés du chapitre 11 sont des valeurs de départ, pas des mesures.
 - Les maquettes montrent des chiffres d'exemple.
 
 
@@ -589,6 +826,10 @@ D'abord la boucle générale, ensuite ses maillons. Chaque étape arrive avec sa
 - Timefold, real-time planning : docs.timefold.ai/employee-shift-scheduling/latest/real-time-planning
 - Lufthansa Group, Decision Support for Schedule Recovery (INFORMS 2026)
 - TU Delft, régulation prédictive pour une tour de contrôle : repository.tudelft.nl
+- IBM, Digital twin maturity model : ibm.com/think/topics/digital-twin-maturity-model
+- Park et van der Aalst, action-oriented process mining : arxiv.org/abs/2107.13066
+- SAP Signavio, Digital Twin of an Organization : signavio.com/wiki/digital-twin-of-an-organization
+- SHRM, Beyond workforce forecasting : shrm.org/topics-tools/news/beyond-workforce-forecasting-simulate-outcomes
 - Feng et al. 2025, niveaux d'autonomie des agents : arxiv.org/abs/2506.12469
 
 
