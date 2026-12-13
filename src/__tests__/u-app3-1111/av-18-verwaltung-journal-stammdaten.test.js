@@ -15,10 +15,10 @@ describe("AV-18 — journal Verwaltung avec le domaine stammdaten", () => {
     expect(JSON.parse(m[1])).toContain("stammdaten");
   });
 
-  it("le geste s'écrit bien dans ce domaine — et son retrait porte le taux", () => {
+  it("le geste s'écrit bien dans ce domaine — et son retrait ne porte plus le taux", () => {
     const schirm = readFileSync("src/modules/stammdaten/StammdatenSchirm.jsx", "utf8");
     expect(schirm).toMatch(/logEreignis\(\{domaene:"stammdaten",aktion:"mitarbeiter_entfernt"/);
-    expect(schirm).toMatch(/stundenlohn:/);
+    expect(schirm).not.toMatch(/stundenlohn:/);   // Z1 audit-fix 13.12 (audit B HAUT 2) : la trace n'emporte plus le taux ; la vue bornée reste muette
     expect(ENGE_SICHT_OHNE, "donc la vue bornée se tait sur cette paire")
       .toContainEqual({ domaene: "stammdaten", aktion: "mitarbeiter_entfernt" });
   });

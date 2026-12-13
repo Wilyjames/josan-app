@@ -252,15 +252,15 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
           <ZahlFeld className="inp w-menge" min="1" max={transfer.max}
             value={transfer.menge} onChange={(e) => setTransfer({ ...transfer, menge: e.target.value })} /></label>
         <label className="lbl">{tt("Empfänger")}
-        <select className="inp w-kurz" value={transfer.empfaenger}
+        <JosanWahl className="inp w-kurz" value={transfer.empfaenger}
           onChange={(e) => setTransfer({ ...transfer, empfaenger: e.target.value })}>
           <option value="">{tt("— Empfänger (Pflicht) —")}</option>
-          {geplant.length > 0 && <optgroup label={tt("Auf der Ziel-Baustelle eingeplant")}>
-            {geplant.map((n) => <option key={n} value={n}>✓ {n}</option>)}</optgroup>}
-          <optgroup label={tt("Andere (Grund Pflicht)")}>
+          {geplant.length > 0 && <><option value="__gruppe_geplant" disabled>{tt("Auf der Ziel-Baustelle eingeplant")}</option>
+            {geplant.map((n) => <option key={n} value={n}>✓ {n}</option>)}</>}
+          <option value="__gruppe_andere" disabled>{tt("Andere (Grund Pflicht)")}</option>
             {mitarbeiter.filter((m) => !geplant.some((n) => normName(n) === normName(m.name)))
-              .map((m) => <option key={m.id} value={m.name}>{m.name}</option>)}</optgroup>
-        </select></label>
+              .map((m) => <option key={m.id} value={m.name}>{m.name}</option>)}
+        </JosanWahl></label>
         <label className="lbl">{tt("Zustand")}
         <JosanWahl className="inp w-kurz" value={transfer.zustand}
           onChange={(e) => setTransfer({ ...transfer, zustand: e.target.value })}>
@@ -972,15 +972,15 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                               {baustellen.filter((b) => normName(b) !== normName(z.baustelle))
                                 .map((b) => <option key={b} value={b} />)}</datalist>
                             <label className="lbl">{tt("Empfänger")}
-                            <select className="inp sm w-kurz" value={a.empfaenger || ""}
+                            <JosanWahl className="inp sm w-kurz" value={a.empfaenger || ""}
                               onChange={(e) => setSammelAus((x) => ({ ...x, [z.id]: { ...a, empfaenger: e.target.value } }))}>
                               <option value="">{tt("— Empfänger (Pflicht) —")}</option>
-                              {geplantDort.length > 0 && <optgroup label={tt("Auf der Ziel-Baustelle eingeplant")}>
-                                {geplantDort.map((n) => <option key={n} value={n}>✓ {n}</option>)}</optgroup>}
-                              <optgroup label={tt("Andere (Grund Pflicht)")}>
+                              {geplantDort.length > 0 && <><option value="__gruppe_geplant" disabled>{tt("Auf der Ziel-Baustelle eingeplant")}</option>
+                                {geplantDort.map((n) => <option key={n} value={n}>✓ {n}</option>)}</>}
+                              <option value="__gruppe_andere" disabled>{tt("Andere (Grund Pflicht)")}</option>
                                 {mitarbeiter.filter((m) => !geplantDort.some((n) => normName(n) === normName(m.name)))
-                                  .map((m) => <option key={m.id} value={m.name}>{m.name}</option>)}</optgroup>
-                            </select></label>
+                                  .map((m) => <option key={m.id} value={m.name}>{m.name}</option>)}
+                            </JosanWahl></label>
                             {a.empfaenger && !istDortGeplant && (
                               <label className="lbl">{tt("Warum NICHT ein Eingeplanter? (Pflicht)")}
                                 <input className="inp sm w-text"

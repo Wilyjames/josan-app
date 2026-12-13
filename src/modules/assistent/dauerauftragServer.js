@@ -66,7 +66,7 @@ export function dauerauftragServer({ rpc = standardRpc } = {}) {
     /** MES préparations : `wartet_auf_ja` d'abord. */
     async vorbereitungen() {
       const r = await rpc("smart_vorbereitungen_lesen", {});
-      return Array.isArray(r) ? r : [];
+      return Array.isArray(r) ? await mitEinerHand(r) : [];   // Z1 fix 4 (zwilling:alle_sinne_1213) : AUS, la liste telle quelle
     },
     /** Le oui ou le non à UNE préparation — rien d'autre n'est écrit. */
     async antworten(vorbereitung, ja) {
@@ -93,4 +93,14 @@ export function vorbereitungsGesten(r, { dauerListe = null, onVorbereiten = null
     nein: async (v) => { await r.antworten(v, false); },
     sichern: async () => { await r.uebernehmen(dauerListe); },
   };
+}
+
+// Z1 · FIX 4 (13.12.2026) — « une seule main » : une préparation « wartet auf Ja » tant que la ligne du catalogue
+// (« Vom Server vorbereitet ») n'est pas au niveau 4 ; la raison voyage avec elle. AUS : la liste reçue, intacte.
+import { eineHandLesen, dauerauftragHand } from "../../lib/ketten/eineHand.js";
+export async function mitEinerHand(liste, { lesen = eineHandLesen } = {}) {
+  const hand = await lesen();
+  if (!hand) return liste;
+  const h = dauerauftragHand(hand);
+  return liste.map((v) => (v && txt(v.stand) === VORBEREITUNG_STAND.WARTET && h ? { ...v, hand: h } : v));
 }

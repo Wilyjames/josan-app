@@ -42,7 +42,7 @@ import { tt } from "../../../i18n.js";
 import { kandidatErklaerung, erklaerungSumme, gewichtsUebersicht, RICHTUNG } from "../../../lib/planungsErklaerung.js";
 import { VORSCHLAG_ART, HINDERNIS } from "../../../lib/planungsVorschlaege.js";
 import { sperrText } from "../logic.js";
-import { funktionsKuerzel, funktionsCode } from "../../../lib/funktionen.js";
+import { funktionsKuerzel, funktionsCode } from "../../../lib/funktionen.js"; import { r36An } from "../../zwillingRegler/r36/schalter.js"; import WirkungsRang from "../../zwillingRegler/r36/WirkungsRang.jsx";   // Z1 raccordement 3 (13.12) : onglet « Wirkung », clé zwilling:raccord_36_1213 (AUS : rien)
 
 const TAGE = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
 
@@ -297,7 +297,7 @@ export default function AssistentPanel({
           // S2 : l onglet n existe QUE si la prevision a ete passee. Son
           // compte est le nombre de lignes, et `null` quand les sources n ont
           // pas repondu — jamais un zero qui dirait « aucun besoin ».
-          ...(bedarf ? [["bedarf", "Bedarf", bedarf.rechnet ? "…" : Array.isArray(bedarf.zeilen) ? bedarf.zeilen.length : null]] : []),
+          ...(bedarf ? [["bedarf", "Bedarf", bedarf.rechnet ? "…" : Array.isArray(bedarf.zeilen) ? bedarf.zeilen.length : null]] : []), ...(r36An() ? [["wirkung", "Wirkung", kandidaten.length]] : []),
         ].map(([id, wort, n]) => (
             <button key={id} type="button" role="tab" aria-selected={sektion === id}
               className={"chip-pick" + (sektion === id ? " on" : "")}
@@ -521,7 +521,7 @@ export default function AssistentPanel({
           cote de la capacite et N EST PAS soustrait du deficit : combler un
           trou avec des gens qu on n a pas appeles serait une promesse.
           ============================================================ */}
-      {sektion === "bedarf" && bedarf && (
+      {sektion === "wirkung" && r36An() ? <WirkungsRang kandidaten={kandidaten} ctx={ctx} adresse={(erklaerungOpt && erklaerungOpt.adresse) || ""} baustelle={baustelle} onEinplanen={onEinplanen} pruefe={pruefe} nurLesen={lesen} /> : null}{sektion === "bedarf" && bedarf && (
         <div className="w4a-liste" data-anker="vorschau.bedarf">
           {bedarf.rechnet ? <div className="empty" data-anker="vorschau.bedarf.rechnet" aria-busy="true">{tt("Bedarf wird berechnet…")}</div> : !Array.isArray(bedarf.zeilen)
             ? (

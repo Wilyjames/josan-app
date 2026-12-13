@@ -61,6 +61,7 @@ export default function AuftraegeBlock({ datum, heute }) {
         <h3>{tt("Aufträge")}</h3>
         <span>{tt("an deine Funktionen")}</span>
       </header>
+      {daten && daten.aufgabenGelesen === false ? <p className="tb-fehler" role="alert" data-anker="tagesbericht.auftraege.aufgaben-nicht-gelesen">{tt("Die Aufgaben konnten nicht gelesen werden — der Stand der Aufträge ist nicht sicher.")}</p> : null}
       <ul className="tb-auftrag-liste">
         {liste.map((a) => {
           const vertretung = a.als === "vertretung";

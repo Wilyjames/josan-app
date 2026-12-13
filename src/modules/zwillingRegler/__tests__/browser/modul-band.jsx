@@ -12,7 +12,7 @@ import ZwillingModulBand from "../../etape5/ZwillingModulBand.jsx";
 const q = new URLSearchParams(location.search);
 setDemo(true);
 if (q.get("dark") === "1") document.documentElement.dataset.theme = "dark";
-_readFromFuerBank({ "smart.verbunden_alle": "ein", ...(q.get("an") === "0" ? {} : { "zwilling:modul_band_1213": "an" }) });
+_readFromFuerBank({ "smart.verbunden_alle": "ein", ...(q.get("an") === "0" ? {} : { "zwilling:modul_band_1213": "an" }), ...(q.get("prem") === "1" ? { "zwilling:premium_ueberall_1213": "an" } : {}) });   // Z1 D1 : ?prem=1
 const s = document.createElement("style"); s.textContent = css; document.head.appendChild(s);
 
 const v = q.get("v") || "plan";

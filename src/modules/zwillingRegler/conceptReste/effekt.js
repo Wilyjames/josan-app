@@ -1,0 +1,81 @@
+// ============================================================
+//  Z1 · C16 (13.12.2026) — LE TRI PAR EFFET, PARTOUT (concept ch. 5, geste 3 : « toute liste se range par heures en jeu,
+//  pas par date de création » ; clé zwilling:concept_reste_1213).
+//
+//  Les heures en jeu d'un fait sont MESURÉES sur le plan, jamais estimées à partir de rien :
+//   · le fait porte déjà `stunden`                       → elles ;
+//   · il nomme une Schicht (`sid`)                       → les heures planifiées de cette Schicht (de cette personne si
+//                                                           le fait la nomme) ;
+//   · il nomme les objets touchés (`betroffen`)          → la somme des Schichten nommées ;
+//   · il nomme une personne                              → ses heures planifiées à partir du jour du fait (ou d'aujourd'hui) :
+//                                                           un Nachweis qui expire bloque des heures FUTURES ;
+//   · il nomme un chantier et un jour                    → les heures de ce chantier ce jour-là ;
+//   · rien de tout cela                                  → null (« heures inconnues ») : rangé après, jamais un zéro.
+//  Chaque heure n'est comptée qu'une fois par fait. Pur : ni React, ni réseau.
+// ============================================================
+import { gleicherName, clean } from "../../../lib/format.js";
+
+const txt = (v) => clean(v == null ? "" : String(v));
+const R1 = (x) => Math.round(x * 10) / 10;
+const zahl = (x) => { const n = Number(x); return Number.isFinite(n) ? n : null; };
+
+/** Les Schichten du plan qu'un fait touche (déduplication par id). */
+export function schichtenDesFakts(e, schichten = [], { heute = "" } = {}) {
+  if (!e || !Array.isArray(schichten) || !schichten.length) return [];
+  const geplant = schichten.filter((s) => s.geplant);
+  const person = txt(e.person);
+  const passtPerson = (s) => !person || gleicherName(s.name, person);
+  const ab = txt(e.tag).slice(0, 10) || txt(heute).slice(0, 10);
+  let treffer = [];
+  if (txt(e.sid)) treffer = geplant.filter((s) => s.sid === txt(e.sid) && passtPerson(s));
+  if (!treffer.length && Array.isArray(e.betroffen) && e.betroffen.length) {
+    for (const b of e.betroffen) {
+      if (!b || typeof b !== "object") continue;
+      const bp = txt(b.person || b.name);
+      treffer.push(...geplant.filter((s) => (txt(b.sid) ? s.sid === txt(b.sid) : true)
+        && (!txt(b.tag) || s.iso === txt(b.tag).slice(0, 10)) && (!txt(b.baustelle) || s.baustelle === txt(b.baustelle))
+        && (!bp || gleicherName(s.name, bp)) && (txt(b.sid) || txt(b.tag) || bp)));
+    }
+  }
+  if (!treffer.length && person && !txt(e.sid)) {
+    treffer = geplant.filter((s) => gleicherName(s.name, person) && (!ab || s.iso >= ab) && (!txt(e.baustelle) || s.baustelle === txt(e.baustelle)));
+  }
+  if (!treffer.length && !person && txt(e.baustelle) && txt(e.tag)) {
+    treffer = geplant.filter((s) => s.baustelle === txt(e.baustelle) && s.iso === txt(e.tag).slice(0, 10));
+  }
+  const seen = new Set();
+  return treffer.filter((s) => (seen.has(s.id) ? false : (seen.add(s.id), true)));
+}
+
+/** Les heures en jeu d'un fait : { h, quelle: "fakt"|"plan", schichten } ou null (inconnues). */
+export function stundenFuerFakt(e, schichten = [], opt = {}) {
+  if (!e) return null;
+  const eigen = zahl(e.stunden);
+  if (eigen != null && eigen >= 0) return { h: R1(eigen), quelle: "fakt", schichten: null };
+  const t = schichtenDesFakts(e, schichten, opt);
+  if (!t.length) return null;
+  return { h: R1(t.reduce((a, s) => a + (s.stunden || 0), 0)), quelle: "plan", schichten: t.length };
+}
+
+/** La liste annotée : chaque fait reçoit `imSpiel` ({ h, quelle, schichten } | null). L'original n'est pas modifié. */
+export function mitStunden(liste = [], schichten = [], opt = {}) {
+  return (Array.isArray(liste) ? liste : []).map((e) => (e && typeof e === "object" ? { ...e, imSpiel: stundenFuerFakt(e, schichten, opt) } : e));
+}
+
+/**
+ * Le tri par effet, générique, pour n'importe quelle liste d'un module.
+ * @param liste   les lignes
+ * @param stunden (ligne) → nombre | null   — les heures en jeu de la ligne (null : inconnues, rangées après)
+ * @param danach  (a, b) → nombre           — l'ordre d'avant, gardé à heures égales (stable)
+ */
+export function nachEffektSortieren(liste = [], stunden = (x) => (x && x.imSpiel ? x.imSpiel.h : null), danach = () => 0) {
+  return (Array.isArray(liste) ? liste : []).map((x, i) => ({ x, i, h: zahl(stunden(x)) }))
+    .sort((a, b) => ((b.h ?? -1) - (a.h ?? -1)) || danach(a.x, b.x) || (a.i - b.i))
+    .map((y) => y.x);
+}
+
+/** La somme des heures CONNUES d'une liste annotée (null si aucune n'est connue). */
+export function summeImSpiel(liste = []) {
+  const h = (Array.isArray(liste) ? liste : []).map((x) => (x && x.imSpiel ? x.imSpiel.h : null)).filter((x) => x != null);
+  return h.length ? R1(h.reduce((a, b) => a + b, 0)) : null;
+}
