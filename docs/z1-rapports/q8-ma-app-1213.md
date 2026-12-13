@@ -126,3 +126,22 @@ Correction de Z1 d'après le concept, ch. 6. La clé reste `ma:zwilling_einfach_
   - C'est la liste exacte des cloches. Le banc joue le vrai bloc de `submit`. LN-Management absent.
   - Le libellé du fil de routage (`einreichenAbteilungLabel`) ne change pas.
   - Reste dans l'ancienne app : la modale Antrag d'App.jsx dit encore « Kommt an: Verwaltung & Lohnbuchhaltung » (`antragZiel("krank").kommtAn`). Non touchée, ce serait une couche de plus : à décider.
+
+## 7. Suite Z1 — ch. 6 : trois étapes sous `ma:zwilling_einfach_1213` (13.12)
+
+Fusion `z1/zwilling-fusion-1213` d'abord (86b44406dc), dans 3529e6f760.
+
+1. **« Als Nächstes » = le maillon le plus grave** (b519cc9f48).
+   - L'ordre : « dringend » d'abord (permis non hinterlegt qui fait tomber la Fahrt, pièce échue qui fait tomber une Schicht), puis « bitte prüfen » (pas de véhicule, Mitfahrt abgesagt, permis qui expire), puis seulement la tâche de « Für dich ».
+   - Les portes : Fahrt → Team ; pièce → Profil › Nachweise. Sans porte, pas de bouton. Un maillon pas lu ne donne jamais d'action.
+   - Dans le banc ⑤ de ma-kette, l'attente « signature » devient « Sehtest G25 erneuern ». C'est la correction demandée.
+2. **Après un Einreichen : qui décide, et la suite** (1485f1e8bd).
+   - Chaque carte « Für dich › Gesendet » dit qui décide vraiment (`antragZiel.entscheiden`) et ce qui se passe maintenant, d'après le statut du serveur.
+   - La Krankmeldung n'a pas de phrase (santé). Clé éteinte : la carte d'hier, octet pour octet.
+3. **Kraftstoff proposé d'après le trajet planifié** (55da2482de).
+   - La carte « Nach deinem Plan » sur la page Tank montre la prochaine Fahrt sans Anfrage, ses km aller-retour, le montant proposé et le bouton « Anfrage stellen ».
+   - Le montant vient de la ligne `wochenVerbrauch` du MA (plan × véhicule × prix, même `betragVorschlag` que l'Anfrage). Montant manquant : son motif, jamais un chiffre inventé.
+
+Captures (scènes, vrais composants) à 390, 1440 et 2560 px, en clair et en sombre : chaîne `?z=fehlt`, Gesendet, Tank. Rien n'est coupé et la page ne déborde pas.
+
+Mes messages à Z1 portaient deux sha faux (« 9e8f2e1c24 », « 1ca2c5c3e5 »). Les bons sha sont ceux ci-dessus.
