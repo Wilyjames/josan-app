@@ -313,6 +313,8 @@ describe("⑧ D38 · coût : mémoïsé, < 1 s sur le plus gros projet du banc, 
       "src/modules/projekte/components/LvLosePanel.jsx",
       "src/modules/projekte/components/NachtragModellPanel.jsx",
       "src/modules/projekte/lnStandMassgeblich.js",   // 11.12 · projekte:ln_stand_massgeblich_1211 (096738aaf0) : la table 102 lue pour la consommation des LN ENVOYÉS — appelée seulement sous sa clé (lnStandMassgeblichAn), aucun calcul AUS
+      "src/modules/zwillingRegler/q3/schichtLv.js",   // 13.12 · Q3 l.167 (239e6f7736, zwilling:q3_konzept_1213) : lit ABRUF_TABELLE / K_BUEP_GRUPPE / kBuepAn / posNr (lettre du LN → position LV) — pur, lecture seule, aucun montant, n'appelle ni abrufVorschlaegeFuerProjekt ni abrufHinzufuegen
+      "src/modules/zwillingRegler/q5t7/planLv.js",    // 13.12 · t7 Q5 l.341 (538ffdb7a6, zwilling:q5_t7_1213) : ne l'importe PAS — le nom figure dans l'en-tête (renvoi documentaire à ABRUF_TABELLE) ; aucun montant
     ]);
     const nutzer = execSync("git grep -l AbrufVorschlaege -- src", { encoding: "utf8" }).trim().split("\n").filter(Boolean)
       .filter((f) => !/__tests__\//.test(f) && f !== "src/modules/projekte/components/AbrufVorschlaege.jsx").sort();

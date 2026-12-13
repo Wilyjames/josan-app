@@ -178,7 +178,7 @@ export function GliederVoll({ daten, parameter = {}, lesen = null, zuFrist = () 
                       <ZpZeile key={`${p.art}:${p.element}`} titel={tt(p.text)}
                         meta={f ? `${tt("eingestellt")}: ${zahl(Number(f.wert))} ${einheitText(f.wert, f.einheit)} · ${tt("Standard")} ${zahl(p.hier)} ${einheitText(p.hier, p.einheit)}` : `${tt("Standard")}: ${zahl(p.hier)} ${einheitText(p.hier, p.einheit)}`}
                         rechts={<ZpAktion art="leise" onClick={() => zuFrist({ art: p.art, element: p.element, einheit: p.einheit })}>{tt("Frist einstellen")}</ZpAktion>}
-                        mehr={q6An() ? <><WirktAuf w={wirkungGemessen(anteile, g.nr, p)} /><HebelRejeu p={p} /></> : null} />
+                        mehr={q6An() ? <><WirktAuf w={wirkungGemessen(anteile, g.nr, p)} /><HebelRejeu p={p} /></> : <small>{tt("wirkt auf")}: {p.wirkt.map((n) => tt(GLIEDER[n - 1].label)).join(", ")}</small>} />
                     );
                   })}
                 </ZpListe>
