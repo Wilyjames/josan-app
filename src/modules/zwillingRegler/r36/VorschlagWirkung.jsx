@@ -10,7 +10,7 @@ import { tt } from "../../../i18n.js";
 import { lueckeText } from "./klassement.js";
 import { Achsen } from "./WirkungsRang.jsx";
 import { Z36_CSS } from "./stil.js";
-import { premiumUeberallAn } from "../premium/schalter.js"; import { LehrenPremium, LueckePremium, VorschlagPremium, GerettetPremium, RadarPremium } from "../premium/R36Premium.jsx";   // Z1 D1 (13.12)
+import { premiumUeberallAn } from "../premium/schalter.js"; import { LueckePremium, VorschlagPremium } from "../premium/R36Premium.jsx";   // Z1 D1 (13.12)
 
 const Ikon = () => (
   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

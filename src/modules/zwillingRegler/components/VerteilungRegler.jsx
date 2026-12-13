@@ -132,13 +132,15 @@ const Verteiler = () => (
 /** La carte d'entrée (Geschäftsführung, Administrator). `offenStart` : bancs et captures. */
 export function VerteilungKarte({ lesen = katalogLesen, setzen = zeileSetzen, vSetzen = vertretungSetzen, offenStart = false } = {}) {
   const [offen, setOffen] = useState(offenStart);
-  if (premiumUeberallAn()) return <VerteilungKartePremium titel={tt(VR_TITEL)} satz={tt("Entscheidungen, Aktionen und Meldungen den Profilen zuordnen — und die Vertretung jedes Profils festlegen.")} oeffnen={() => setOffen(true)} panel={offen && typeof document !== "undefined" ? createPortal(<VerteilungPanel lesen={lesen} setzen={setzen} vSetzen={vSetzen} schliessen={() => setOffen(false)} />, document.body) : null} />;   // Z1 D1
+  const prem = premiumUeberallAn();   // Z1 D1 : zwilling:premium_ueberall_1213 — AUS : la carte d'hier, même portail (n°301)
   return (
-    <section className="zvr-karte" data-anker="zwilling.verteilung.karte" aria-label={tt(VR_TITEL)}>
+    <section className={prem ? undefined : "zvr-karte"} data-anker="zwilling.verteilung.karte" aria-label={tt(VR_TITEL)}>
       <style>{CSS}</style>
+      {prem ? <VerteilungKartePremium titel={tt(VR_TITEL)} satz={tt("Entscheidungen, Aktionen und Meldungen den Profilen zuordnen — und die Vertretung jedes Profils festlegen.")} oeffnen={() => setOffen(true)} /> : <>
       <span className="zvr-karte-ikon"><Verteiler /></span>
       <div><h3>{tt(VR_TITEL)}</h3><p>{tt("Entscheidungen, Aktionen und Meldungen den Profilen zuordnen — und die Vertretung jedes Profils festlegen.")}</p></div>
       <button type="button" className="zvr-knopf" data-haupt="" data-geste="verteilung-oeffnen" onClick={() => setOffen(true)}>{tt("Verteilung öffnen")}</button>
+      </>}
       {offen && typeof document !== "undefined"
         ? createPortal(<VerteilungPanel lesen={lesen} setzen={setzen} vSetzen={vSetzen} schliessen={() => setOffen(false)} />, document.body) : null}
     </section>

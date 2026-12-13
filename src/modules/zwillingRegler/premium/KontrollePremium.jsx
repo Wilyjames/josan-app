@@ -9,22 +9,10 @@
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { ART, befundZeile, traegerText, ursacheText, sortieren } from "../etape6/kontrolle.js";
+import { nachSchritt } from "./zahl.js";
 import { Zp, ZpKarte, ZpKopf, ZpZahlen, ZpZahl, ZpListe, ZpZeile, ZpStatus, ZpAktion, ZpLeer, ZpFehler } from "./Teile.jsx";
 
 const ZEIGEN = 4;
-
-/** Les constats d'un même Schritt (kette_id + nr) réunis, dans l'ordre de gravité. */
-export function nachSchritt(befunde) {
-  const m = new Map();
-  for (const b of sortieren(befunde)) {
-    const k = `${b.kette_id}:${b.nr}`;
-    if (!m.has(k)) m.set(k, { ...b, arten: [], ursachen: [] });
-    const s = m.get(k);
-    s.arten.push(b);
-    for (const u of Array.isArray(b.ursachen) ? b.ursachen : []) if (!s.ursachen.some((x) => x.art === u.art && x.am === u.am && x.text === u.text)) s.ursachen.push(u);
-  }
-  return [...m.values()];
-}
 
 function Schritt({ s, erst }) {
   const [auf, setAuf] = useState(false);

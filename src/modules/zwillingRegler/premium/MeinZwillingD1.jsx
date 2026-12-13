@@ -9,7 +9,7 @@
 import { tt } from "../../../i18n.js";
 import { ERLEDIGT_LABEL, weitergebenText } from "../../tagesbericht/ablauf.js";
 import { viaText } from "../../tagesbericht/meinZwillingTag.js";
-import { Zp, ZpKarte, ZpKopf, ZpZahlen, ZpZahl, ZpErst, ZpAktion, ZpListe, ZpZeile, ZpStatus, ZpAbschnitt, ZpLeer, ZpFehler, ZpMeldung, ZpChips, ZpChip, ZpFuss } from "./Teile.jsx";
+import { Zp, ZpKarte, ZpKopf, ZpZahlen, ZpZahl, ZpAktion, ZpListe, ZpZeile, ZpStatus, ZpAbschnitt, ZpLeer, ZpFehler, ZpMeldung, ZpChips, ZpChip, ZpFuss } from "./Teile.jsx";
 
 const datumDe = (iso) => (/^\d{4}-\d{2}-\d{2}/.test(String(iso || "")) ? `${iso.slice(8, 10)}.${iso.slice(5, 7)}.` : "");
 const liste = (v) => (Array.isArray(v) ? v : []);

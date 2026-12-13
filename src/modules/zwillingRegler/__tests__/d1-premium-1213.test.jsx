@@ -48,9 +48,10 @@ describe("① les pièces communes", () => {
   it("ZpStatus : chaque état a sa FORME (svg distinct) et sa couleur (data-stand)", async () => {
     await lade({});
     const T = await import("../premium/Teile.jsx");
-    const formen = T.ZP_STAENDE.map((s) => r(h(T.ZpStatus, { stand: s }, "x")));
-    expect(new Set(formen.map((f) => f.replace(/data-stand="[^"]*"/, ""))).size).toBe(T.ZP_STAENDE.length);
-    for (const [i, s] of T.ZP_STAENDE.entries()) expect(formen[i]).toContain(`data-stand="${s}"`);
+    const { ZP_STAENDE } = await import("../premium/zahl.js");
+    const formen = ZP_STAENDE.map((s) => r(h(T.ZpStatus, { stand: s }, "x")));
+    expect(new Set(formen.map((f) => f.replace(/data-stand="[^"]*"/, ""))).size).toBe(ZP_STAENDE.length);
+    for (const [i, s] of ZP_STAENDE.entries()) expect(formen[i]).toContain(`data-stand="${s}"`);
   });
   it("la feuille zp n'emploie que les jetons de l'app et l'échelle de police", async () => {
     const { ZP_CSS } = await import("../premium/stil.js");

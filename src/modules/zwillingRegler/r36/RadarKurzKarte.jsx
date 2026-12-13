@@ -7,7 +7,7 @@
 import { tt } from "../../../i18n.js";
 import { radarKurz } from "./gedaechtnis.js";
 import { Z36_CSS } from "./stil.js";
-import { premiumUeberallAn } from "../premium/schalter.js"; import { LehrenPremium, LueckePremium, VorschlagPremium, GerettetPremium, RadarPremium } from "../premium/R36Premium.jsx";   // Z1 D1 (13.12)
+import { premiumUeberallAn } from "../premium/schalter.js"; import { RadarPremium } from "../premium/R36Premium.jsx";   // Z1 D1 (13.12)
 
 const TON = Object.freeze({ ok: "ok", luecken: "rot", leer: "grau", ungemessen: "grau" });
 

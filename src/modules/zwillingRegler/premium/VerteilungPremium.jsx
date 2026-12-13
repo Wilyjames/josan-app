@@ -13,7 +13,7 @@ import { Zp, ZpKarte, ZpKopf, ZpZahlen, ZpZahl, ZpAktion, ZpRuhig, ZpAbschnitt, 
 /** La carte d'entrée dans « Mein digitaler Zwilling ». */
 export function VerteilungKartePremium({ titel, satz, oeffnen, panel = null }) {
   return (
-    <Zp anker="zwilling.verteilung.karte" aria-label={titel}>
+    <Zp anker="zwilling.verteilung.karte.zp">
       <ZpKarte held>
         <ZpKopf marke={tt("Zwilling · Leitung")} titel={titel} satz={satz} klein
           rechts={<ZpAktion data-geste="verteilung-oeffnen" onClick={oeffnen}>{tt("Verteilung öffnen")}</ZpAktion>} />
