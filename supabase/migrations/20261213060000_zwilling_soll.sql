@@ -1,5 +1,5 @@
 -- =============================================================================
--- 20261213050000 · ZWILLING — LE SOLL DE LA LEITUNG POUR LA CHAÎNE DE L'HEURE (Z1, étape 3, 13.12.2026 ;
+-- 20261213060000 · ZWILLING — LE SOLL DE LA LEITUNG POUR LA CHAÎNE DE L'HEURE (Z1, étape 3, 13.12.2026 ;
 -- clé zwilling:stundenkette_1213). Fiche : docs/schalter/zwilling-stundenkette-1213.md.
 --
 -- Le Soll est DÉDUIT par le client (6 sources, concept ch. 4) ; ce fichier ne garde que la source de rang 1 : ce que la

@@ -1,5 +1,5 @@
 // ============================================================
-//  Z1 · ÉTAPE 3 (13.12.2026) — 20261213050000_zwilling_soll, sur l'arbre ENTIER des migrations (PGlite).
+//  Z1 · ÉTAPE 3 (13.12.2026) — 20261213060000_zwilling_soll, sur l'arbre ENTIER des migrations (PGlite).
 //   ① additif (ni DELETE, ni DROP, ni ALTER d'une table existante), RLS sur les deux tables neuves ; l'inverse n'efface rien
 //   ② clé AUS : 55000 ; aucun accès direct ; anonyme, Mitarbeiter, inactif, sans profil : refus
 //   ③ clé AN : le bureau lit ; seuls Geschäftsführung et Administrator posent un Soll ; valeurs hors bornes : 22023
@@ -14,7 +14,7 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, KONTEN } from "../../../__tests__/m2-s-droits/_welt.js";
 
 const J = (x) => JSON.stringify(x);
-const MIGRATION = "20261213050000_zwilling_soll.sql";
+const MIGRATION = "20261213060000_zwilling_soll.sql";
 const lies = (f) => fs.readFileSync(path.join(process.cwd(), f), "utf8");
 const MIG = lies(`supabase/migrations/${MIGRATION}`);
 const INV = lies(`supabase/rollback/${MIGRATION.replace(".sql", "_inverse.sql")}`);

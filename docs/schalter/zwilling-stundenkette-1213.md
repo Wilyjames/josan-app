@@ -12,7 +12,7 @@
 - Les 8 conditions : en heures bloquées quand le fait de la file se relie à une Schicht (sid, ou chantier + jour), sinon
   en « Fälle » (condition de gestion).
 - Le Soll : 6 sources dans l'ordre (Leitung, Vertrag, Fristen, Gesamt-Soll, Historie, Startwert), origine affichée ; la
-  Leitung « übernimmt » ou « ersetzt » en un geste, ou revient au Soll déduit (`20261213050000_zwilling_soll.sql`).
+  Leitung « übernimmt » ou « ersetzt » en un geste, ou revient au Soll déduit (`20261213060000_zwilling_soll.sql`).
 
 **Non mesuré dans cette étape** (dit à l'écran) : maillon 6 « Freigegeben » (aucune source hors donnée de paie
 individuelle), maillon 7 « Bilanz » (vitesse projet/mois) ; un besoin encore sans personne n'est pas une ligne du plan.
@@ -23,4 +23,4 @@ individuelle), maillon 7 « Bilanz » (vitesse projet/mois) ; un besoin encore s
 fraîcheur, mesure, conditions), `…-pglite.test.js` (serveur sur l'arbre entier), `…-schirm.test.jsx` (écran, AUS).
 
 **Retour** : `read_from` sans la clé ; inverse serveur (ferme les portes, n'efface rien) :
-`supabase/rollback/20261213050000_zwilling_soll_inverse.sql`.
+`supabase/rollback/20261213060000_zwilling_soll_inverse.sql`.
