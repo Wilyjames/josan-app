@@ -22,7 +22,7 @@ setDemo(true);
 if (q.get("dark") === "1") document.documentElement.dataset.theme = "dark";
 const karte = { "zwilling:regler_1213": "an", "zwilling:stundenkette_1213": "an", "tagesbericht:design": "an",
   "zwilling:leitstand_voll_1213": "an", "zwilling:fristen_wirken_1213": "an",
-  ...(q.get("premium") === "1" ? { "zwilling:regler_premium_1213": "an" } : {}), ...(q.get("wahr") === "1" ? { "fix:stundenkette_wahrheit_1213": "an" } : {}) };
+  ...(q.get("premium") === "1" ? { "zwilling:regler_premium_1213": "an" } : {}), ...(q.get("wahr") === "1" ? { "fix:stundenkette_wahrheit_1213": "an" } : {}), ...(q.get("q6") === "1" ? { "zwilling:q6_konzept_1213": "an" } : {}) };
 schalterLeserSetzen(() => karte); _readFromFuerBank(karte);
 const s = document.createElement("style"); s.textContent = css; document.head.appendChild(s);
 // comme en prod (HF1) : la porte de Bestätigung branchée, et un état de Durchführung VIDE posé au démarrage
