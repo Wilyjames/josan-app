@@ -47,19 +47,24 @@ Lue avec `schalterAn` (`src/lib/schalterKarte.js`), comme les autres clés `zwil
   clés (sid, schluessel, nom) que le Verlauf (semaine|bloc|jour, id) — à unifier avant de les relier.
 - Banc : `src/__tests__/q5-t7-1213/l339-geste-objekt.test.js`.
 
-## Ligne 341 — après l'envoi du plan : heures planifiées et Rest LV, au Projektmanager (décision Z1 13.12) — PARTIEL
+## Ligne 341 — après l'envoi du plan : le Rest LV recalculé, au Projektmanager (décision Z1 13.12)
 
 - AN : après un envoi réussi (`PlanSendenKnopf` → `planGesendetMelden`), une cloche par Baustelle de la semaine part au
   Projektmanager (`dispo:projektmanager`, vue « projekte », id `plan-lv:<semaine>:<hachage Baustelle>` : un nouvel envoi la
-  met à jour). Elle pose côte à côte deux chiffres MESURÉS : les heures des Schichten planifiées de la semaine sur la
-  Baustelle, et le Rest LV des positions EN HEURES des projets qui portent cette Baustelle (consommation N3 :
-  `lvVerbrauch1213.losVerbrauch`). « wichtig » quand le planifié dépasse le Rest. Ni nom, ni montant.
-- Sans projet pour la Baustelle, ou sans position en heures : c'est écrit dans la cloche, aucun chiffre n'est inventé.
-- **La correspondance fonction / Schicht → position LV n'existe pas dans l'app.** Rien n'est converti en positions et
-  l'enveloppe LV n'est pas recalculée : la ligne 341 reste PARTIEL pour ce recalcul.
-- Jamais bloquant : une lecture qui tombe n'empêche pas l'envoi. Code : `src/modules/zwillingRegler/q5t7/planLv.js`,
-  appel dans `src/modules/zwillingZustand/planAenderung.js` (une ligne, sous la clé). Banc :
-  `src/__tests__/q5-t7-1213/l341-plan-lv-signal.test.js`.
+  met à jour). Ni nom, ni montant, ni prix.
+- **La correspondance fonction → position LV existe** (corrigé : la première version disait le contraire) :
+  la table 102 des LN, en données dans `src/lib/lv/lnAbrufTabelle.js` (`ABRUF_TABELLE`), et par code de fonction dans
+  `src/modules/projekte/sollLvGruppen1212.js` (`LV_GRUPPEN`, `sollLvGruppen`) : 01.01.0010 = 150 SA, 300 SAS ;
+  01.02.0010 = 100 SI, 325, 350, 375 ; 250 BAE = la Zulage seule. Chaque Schicht porte sa fonction (`e.funktion`,
+  `lib/woche.js` weekEinsaetze).
+- **Recalcul par position** (projet du Nachtrag-Modell avec positions-pools en heures) : chaque Schicht planifiée va à la
+  position de sa fonction. Pour chaque position : Rest mesuré (`lvVerbrauch1213.losVerbrauch`), geplant, et « nach Plan »
+  = Rest − geplant. Une fonction sans position dans ce LV est comptée à part (« ohne LV-Position »). « wichtig » dès
+  qu'une position passe sous zéro.
+- Autres projets (hors modèle, ou LV sans position-pool en heures) : le Rest des positions en heures à côté des heures
+  planifiées, comme la première version. Sans projet ou sans position en heures : c'est écrit, rien n'est inventé.
+- Jamais bloquant. Code : `src/modules/zwillingRegler/q5t7/planLv.js` ; appel : `src/modules/zwillingZustand/planAenderung.js`
+  (une ligne, sous la clé). Banc : `src/__tests__/q5-t7-1213/l341-plan-lv-signal.test.js` (⑤ = recalcul par position).
 
 ## Ligne 348 — « annehmen » = exactement ce qui a été simulé, avec trace (concept 13.9)
 
