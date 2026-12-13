@@ -646,7 +646,33 @@ Passe 12 profils, toutes les lectures REST en 500 après la connexion :
 
 ## 7. Bancs et compteurs
 
-{{BAENKE}}
+Ensemble : **2963 fichiers de bancs** = tous les bancs qui citent un fichier touché par N2 + tous les bancs design (`src/**/design*.test.*`), en 10 tranches de 300, `--maxWorkers=2`, bancs navigateur exclus (`BANK_AUSSCHLUSS`).
+
+| passe | verts | rouges | sautés |
+|---|---|---|---|
+| UTC (pendant les balayages Chromium) | 30 081 | 8 | 189 |
+| Europe/Berlin (après correctifs) | 30 247 | 3 | 24 |
+
+Les 3 rouges Berlin, tous déjà rouges sur la base 43fec33572, aucun dans un fichier N2 :
+- `design.schrift-einheitlich` (75 tailles hors échelle : LnStandKarte, SollLvMatrix, LnVersandVorschauVoll, zwillingRegler) ;
+- `s6-kette-erfahrung` et `audit2-f2-kein-nacktes-lazy` (fichiers Zwilling, §8).
+Plus 2 fichiers parcours-015 qui refusent de démarrer hors `lanceur-sur.sh` (garde d'environnement, 0 test lancé).
+
+Les 8 rouges UTC, un par un :
+- `agenten-format-lohn-hochladen` : suivait encore le champ natif → banc mis à jour (453d0d1097), vert UTC et Berlin ;
+- `n340` série `n<NNN>` : mes fichiers `n2-…` → renommés (e5979109ea), vert ;
+- `w2-datenschicht` : carte echtzeit périmée depuis M3, rouge sur la base → régénérée, +1 ligne (2973ad443c), 103/103 UTC et Berlin ;
+- `banc-spielen` : exige TZ=Berlin (vert dans la passe Berlin) ;
+- `datei-kopf-pglite` (mesure de temps), `t36/importe-aufgeloest` : rouges sous charge seulement, verts seuls en UTC et Berlin ;
+- `design.schrift-einheitlich`, `s6-kette-erfahrung`, `audit2-f2-kein-nacktes-lazy` : rouges de la base (ci-dessus).
+
+Contrôles ciblés après les derniers correctifs (UTC puis Berlin, tous verts) :
+- bancs N2 + n340 : 26/26 et 26/26 ;
+- bancs qui lisent ma-responsiv.css / ma-stil / mx-page : 106/106 et 106/106 ;
+- styles.js / Kompass / design (439 fichiers, UTC) : 6390 verts, 3 rouges = `schrift-einheitlich` (base) + 2 rouges sous charge, verts seuls (`ma-blatt-sakra-chromium`, `tutorial-moteur-monde-chapitres` : 38/38 UTC et Berlin avec `datei-kopf-pglite`) ;
+- bancs echtzeitKarte + w2 : 103/103 et 103/103.
+
+Banc navigateur `schirme-browser.test.js` : lancé à part (scène Chromium, il reconstruit son build) ; ses passes sont les balayages du §2 (`befund {}` hors limites du double nommées au §5).
 
 ## 8. Ce qui reste rouge et pourquoi
 
@@ -656,5 +682,5 @@ Passe 12 profils, toutes les lectures REST en 500 après la connexion :
 4. **Faux zéros** Material-QR et Kraftstoff Leitstand en panne : lots N4 / local (audits).
 5. **`design.schrift-einheitlich`** : rouge sur la base `origin/z1/zwilling-fusion-1213` avant mes commits (75 tailles hors échelle dans LnStandKarte, SollLvMatrix, LnVersandVorschauVoll, fichiers zwillingRegler) — pas touché (fichiers d'autres lots).
 6. **parcours-015** (tl-abwesenheiten-schirm, tl-antraege-schirm) : refusent de tourner hors de `lanceur-sur.sh` (garde d'environnement), pas un défaut.
-7. `lot-f-lesen-1111/datei-kopf-pglite` « GEWINN » : mesure de temps, rouge sous charge (4 balayages Chromium en parallèle), vert seul — voir §7.
+7. `lot-f-lesen-1111/datei-kopf-pglite` « GEWINN » : mesure de temps, rouge sous charge (balayages Chromium en parallèle), vert seul et vert dans la passe Berlin — voir §7.
 8. **Rouges de la base, fichiers Zwilling (pas touchés par N2)** : `s6-kette-erfahrung` (lib/assistent/wissen/gruppe-zwilling.js importe l'Erfahrungsgedächtnis hors des trois écrans permis) et `audit2-f2-kein-nacktes-lazy` (`lazy(` nu dans zwillingRegler/raccord7/ZwillingAccueil.jsx, commit f506bfe005 du raccordement 7). À corriger par le lot Zwilling (`faul()` de FaulerBildschirm.jsx ; liste des importeurs).
