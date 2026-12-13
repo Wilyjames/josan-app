@@ -45,8 +45,8 @@ banc `modul-band-1213` (et `modul-verhalten-1213` pour les comportements) ; capt
 | statkosten | Geld | Statistik | Kosten je Baustelle, gemessen und vorhergesagt. | — | geplant | baustelle | — | banc |
 | kosten | Geld | Statistik | Kosten je Baustelle, gemessen und vorhergesagt. | — | geplant | baustelle | — | banc |
 | defizit | Geld | Statistik | Defizite mit ihrer Ursache in der Kette. | — | geplant | baustelle | — | banc |
-| quartal | Geld | Statistik | Das Quartal, gemessen und vorhergesagt. | — | geplant | — | — | banc |
-| monat | Geld | Statistik | Der Monat, gemessen und vorhergesagt. | — | geplant | — | — | banc |
+| quartal | Geld | Statistik | Das Quartal, gemessen und vorhergesagt. | `periode_prognose` | fait sous zwilling:modul_verhalten_1213 | — | — | banc |
+| monat | Geld | Statistik | Der Monat, gemessen und vorhergesagt. | `periode_prognose` | fait sous zwilling:modul_verhalten_1213 | — | — | banc |
 | bilanz | Geld | Bilanz | Was diese Woche verhindert wurde, in Stunden. | — | geplant | — | — | banc |
 | fzliste | Ressourcen | Fuhrpark | Fahrzeug aus dem Plan vorgeschlagen; TÜV und Führerschein gegen künftige Schichten geprüft. | `fuhrpark_plan` | fait sous zwilling:modul_verhalten_1213 | schicht, baustelle | — | banc |
 | fzzuord | Ressourcen | Fuhrpark | Fahrzeug aus dem Plan vorgeschlagen; ein Schaden macht es unverfügbar und ordnet die Fahrten neu. | `fuhrpark_plan` | fait sous zwilling:modul_verhalten_1213 | schicht, baustelle | — | banc |

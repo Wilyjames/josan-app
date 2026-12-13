@@ -9,6 +9,7 @@ import { fahrgemeinschaftBefund } from "../../verhalten/fahrgemeinschaftZwilling
 import { materialBefund } from "../../verhalten/materialZwilling.js";
 import { projekteBefund, projektierungBefund } from "../../verhalten/projekteZwilling.js";
 import { kraftstoffBefund, eigeneAnfrageHinweis } from "../../verhalten/kraftstoffZwilling.js";
+import { periodeBefund } from "../../verhalten/periodeZwilling.js";
 import { PlanHinweisZeile } from "../../verhalten/KraftstoffZwilling.jsx";
 import { SZENEN_PERSONAL } from "./f5b-szenen-personal.js";
 import { SZENEN_QM } from "./f5b-szenen-qm.js";
@@ -105,7 +106,15 @@ const KF_ANFRAGEN = [
 ];
 const KF_FZ = [{ fahrzeugId: "f1", kennzeichen: "XX-JS 104", name: "Transporter 4", istVerbrauch: 11.8, sollVerbrauch: 9.2, messungen: 4 }];
 
+const PB = ["Baustelle Nord", "Baustelle West an der Autobahnausfahrt", "Baustelle Süd"];
+const pw = (monday, tag, statusVon) => ({ tag, monday, blocks: PB.map((bst, bi) => ({ titles: Array(7).fill(bst),
+  days: Array.from({ length: 7 }, (_, d) => ({ uhrzeit: d < 5 ? (bi === 1 ? "06:00-16:00" : "07:00-15:30") : "", status: d < 5 ? statusVon(bi, d) : "" })),
+  pers: [0, 1, 2].slice(0, bi + 1).map((pi) => ({ perDay: Array.from({ length: 7 }, (_, d) => (d < 5 ? { gemeldet: ["Anna Beispiel", "Bero Probe", "Cem Muster"][pi] } : {})) })) })) });
+const P_WEEKS = [pw("2026-11-02", "KW45", () => "Erfolgreich"), pw("2026-11-09", "KW46", () => "Erfolgreich"), pw("2026-11-16", "KW47", () => "Erfolgreich"), pw("2026-11-23", "KW48", () => "Erfolgreich"),
+  pw("2026-11-30", "KW49", (bi, d) => (bi === 2 && d === 3 ? "Storniert" : "Erfolgreich")), pw("2026-12-07", "KW50", (bi, d) => (bi === 0 && d >= 3 ? "" : "Erfolgreich")), pw("2026-12-14", "KW51", () => ""), pw("2026-12-21", "KW52", (bi, d) => (d < 3 ? "" : "Storniert"))];
+
 export const SZENEN = {
+  monat: [{ rechne: periodeBefund, daten: { weeks: P_WEEKS, heute: "2026-12-13", art: "monat", oeffnen: () => {} }, ueber: "Zwilling · Monat" }, { rechne: periodeBefund, daten: { weeks: [], heute: "2026-12-13", art: "quartal" }, ueber: "Zwilling · Quartal" }],
   ...SZENEN_PERSONAL, ...SZENEN_QM, ...SZENEN_GEDAECHTNIS, ...SZENEN_GELD,
   kraftstoff: [
     { rechne: kraftstoffBefund, daten: { anfragen: KF_ANFRAGEN, wochen: KF_WOCHEN, fahrzeugVerbrauch: KF_FZ, zuLexoffice: () => {} }, ueber: "Zwilling · Kraftstoff" },

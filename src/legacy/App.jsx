@@ -5720,7 +5720,7 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
         {/* 05.09.2026, S79 : `goto` — le panneau de l'Abschluss renvoie vers
             l'écran où un point ouvert se traite ; sans lui les chiffres du
             panneau ne mènent nulle part (même contrat qu'au Cockpit). */}
-        {view==="monat"&&<MonatView {...props} goto={go}/>}
+        {view==="monat"&&<><ZwVh.PeriodeZwilling weeks={data.weeks} art="monat" oeffnen={(e)=>{const i=(data.weeks||[]).findIndex((w)=>w&&w.tag===e.weekTag);if(i>=0)setWi(i);go("plan");}}/><MonatView {...props} goto={go}/></>}
         {view==="plan"&&<PlanEdit {...props} week={week} planZiel={planZiel} oeffneZiel={oeffneZiel}
           josanBand={bandUnten?<JosanBand beifahrer={josanBeifahrer} frisch={beifahrerJetzt}
             onGehZu={(a)=>go(a.view,a.anker?{anker:a.anker}:undefined)}
@@ -5728,8 +5728,8 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
             onLage={()=>go("lage")}
             onDossier={(s)=>setSmartDossier(s&&s.id?s.id:null)}/>:null}
           josanBandZahl={bandUnten&&josanBeifahrer&&josanBeifahrer.gelesen&&josanBeifahrer.saetze?(josanBeifahrer.saetze.length+(josanBeifahrer.weitere||0))||null:null}/>}
-        {view==="quartal"&&<QuartalView data={data} zurQuartalsbilanz={gfCockpitPeriodeAn()&&allow.includes("rentab")?()=>{periodeSchreiben((()=>{try{return sessionStorage;}catch{return null;}})(),"quartal");go("rentab");}:null} openWeek={(i)=>{setWi(i);go("plan");}}
-          anlegen={props.addWeek&&darfSchreiben("plan",drole,(data.stammdaten&&data.stammdaten.schreibrechte)||null)?(mon)=>{props.addWeek(mon);go("plan");}:null}/>}
+        {view==="quartal"&&<><ZwVh.PeriodeZwilling weeks={data.weeks} art="quartal" oeffnen={(e)=>{const i=(data.weeks||[]).findIndex((w)=>w&&w.tag===e.weekTag);if(i>=0)setWi(i);go("plan");}}/><QuartalView data={data} zurQuartalsbilanz={gfCockpitPeriodeAn()&&allow.includes("rentab")?()=>{periodeSchreiben((()=>{try{return sessionStorage;}catch{return null;}})(),"quartal");go("rentab");}:null} openWeek={(i)=>{setWi(i);go("plan");}}
+          anlegen={props.addWeek&&darfSchreiben("plan",drole,(data.stammdaten&&data.stammdaten.schreibrechte)||null)?(mon)=>{props.addWeek(mon);go("plan");}:null}/></>}
         {view==="bilanz"&&(week?<Bilanz week={week} sd={data.stammdaten} drole={drole} anfragen={bilanzLt.anfragen} lnState={props.lnState} antraege={props.antraege}/>:<KeineWoche go={go}/>)}
         {view==="fuel"&&<KraftstoffFuelView {...props} week={week} drole={drole}/>}
         {view==="material"&&<MaterialView {...props} week={week} drole={drole}

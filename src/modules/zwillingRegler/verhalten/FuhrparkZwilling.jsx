@@ -30,7 +30,7 @@ export default function FuhrparkZwillingPanel({ view, fp, data, mitarbeiter, akt
         if (toast) toast(`✓ ${v.kennzeichen || ""} → ${b.name}`);
       } catch (e) { if (toast) toast(tt((e && e.message) || "Zuordnung fehlgeschlagen"), "err"); }
     };
-    let lage = [];
+    let lage;
     try { lage = fuhrparkLage({ data, mitarbeiter: mitarbeiter || [], fp, heute: heute || heuteIso() }); } catch { lage = null; }
     return { lage, view, uebernehmen, darf: !nurLesen };
   }, [ein, fp, data, mitarbeiter, akteur, toast, nurLesen, view, heute]);

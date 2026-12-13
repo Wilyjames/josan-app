@@ -88,7 +88,7 @@ export const GENANNT = Object.freeze({
   RECHNUNGNR: { app: [17071, 17347, 17353], entete: [], gate: [] },
   Z1MODULBAND: { app: [80, 5683], entete: [], gate: [] },
   Z1R7: { app: [266, 10947, 13596, 19961], entete: [], gate: [] },   // Z1 raccordement 7 (13.12) : après Z1LUECKEN (lignes disjointes)
-  F5B: { app: [79, 13065], entete: [], gate: [] },   // Z1 F5b (13.12) : après Z1R7 (lignes disjointes)
+  F5B: { app: [79, 5723, 5731, 5732, 13065], entete: [], gate: [] },   // Z1 F5b (13.12) : après Z1R7 (lignes disjointes)
   Z1LUECKEN: { app: [225, 5697, 6130], entete: [], gate: [] },   // Z1 étapes 6 et 7 (13.12) : après Z1MODULBAND   // Z1 étape 5 (13.12) : après RECHNUNGNR   // M10-L (06.12) : après MEINZWILLING (lignes disjointes)   // Mein digitaler Zwilling (05.12) : après MOBILB (lignes disjointes)
 });
 

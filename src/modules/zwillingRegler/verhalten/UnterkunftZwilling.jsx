@@ -10,10 +10,11 @@ import { unterkunftBefund } from "./unterkunftZwilling.js";
 import ZwillingBefund from "./ZwillingBefund.jsx";
 
 /** Les Schichten du plan, à plat : [{ maId, name, datum }]. */
+// eslint-disable-next-line react-refresh/only-export-components -- règle partagée (sans état), lue aussi par les bancs
 export function planSchichten(weeks = []) {
   const out = [];
   for (const w of Array.isArray(weeks) ? weeks : []) {
-    let l = [];
+    let l;
     try { l = weekEinsaetze(w); } catch { l = []; }
     for (const e of l) { const d = dayDate(w.monday, e.tag); if (d) out.push({ maId: e.maId || "", name: e.name || "", datum: isoDay(d), baustelle: e.baustelle || "" }); }
   }

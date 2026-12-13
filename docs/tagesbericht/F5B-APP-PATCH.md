@@ -23,6 +23,57 @@ Après :
 "../lib/smart/verbunden.js" ; import * as ZwVh from "../modules/zwillingRegler/verhalten/appHosts.js";   /* Z1 F5b (13.12) : les comportements du ch. 6 sur les écrans d'App.jsx, clé zwilling:modul_verhalten_1213 (AUS : rien rendu, rien lu) */
 ```
 
+## Ligne 5723
+
+Écran `monat` : en tête, « gemessen und vorhergesagt » (verhalten/PeriodeZwilling.jsx, règle periodeZwilling.js) — des
+heures et des Schichten, aucun montant ; les semaines sont celles que l'écran a déjà (`data.weeks`), aucune lecture neuve.
+L'action « Status im Plan nachtragen » ouvre la semaine de la première Schicht passée sans statut (`setWi` + `go("plan")`,
+comme `openWeek` de l'écran Quartal).
+
+Avant (extrait, mot pour mot) :
+
+```js
+{view==="monat"&&<MonatView {...props} goto={go}/>}
+```
+
+Après :
+
+```js
+{view==="monat"&&<><ZwVh.PeriodeZwilling weeks={data.weeks} art="monat" oeffnen={(e)=>{const i=(data.weeks||[]).findIndex((w)=>w&&w.tag===e.weekTag);if(i>=0)setWi(i);go("plan");}}/><MonatView {...props} goto={go}/></>}
+```
+
+## Ligne 5731
+
+Écran `quartal` : le même panneau, `art="quartal"` ; le fragment s'ouvre ici et se ferme ligne 5732.
+
+Avant (extrait, mot pour mot) :
+
+```js
+{view==="quartal"&&<QuartalView data={data}
+```
+
+Après :
+
+```js
+{view==="quartal"&&<><ZwVh.PeriodeZwilling weeks={data.weeks} art="quartal" oeffnen={(e)=>{const i=(data.weeks||[]).findIndex((w)=>w&&w.tag===e.weekTag);if(i>=0)setWi(i);go("plan");}}/><QuartalView data={data}
+```
+
+## Ligne 5732
+
+La fermeture du fragment ouvert ligne 5731.
+
+Avant (extrait, mot pour mot) :
+
+```js
+go("plan");}:null}/>}
+```
+
+Après :
+
+```js
+go("plan");}:null}/></>}
+```
+
 ## Ligne 13065
 
 Écran WhatsApp (`wa`) : en tête, « Erinnerung zum richtigen Zeitpunkt » (verhalten/WaErinnerung.jsx). L'action mène à

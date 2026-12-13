@@ -31,7 +31,7 @@ export function funktionAusserhalbLv({ weeks = [], projekt, heute = "" } = {}) {
   const von = Date.parse(`${heute}T00:00:00Z`), bis = von + VORLAUF * TAG;
   const out = new Map();
   for (const w of Array.isArray(weeks) ? weeks : []) {
-    let l = [];
+    let l;
     try { l = weekEinsaetze(w); } catch { l = []; }
     for (const e of l) {
       const d = dayDate(w.monday, e.tag);
@@ -55,7 +55,7 @@ export function projekteBefund({ projekte = [], nachtraege = [], weeks = [], kat
   let huelle = 0, nachtrag = 0, ausserhalb = 0;
   for (const p of (Array.isArray(projekte) ? projekte : []).filter((x) => x && !x.archiviert && !x.geloescht)) {
     const name = p.titel || p.pnr || "Projekt";
-    let ist = null;
+    let ist;
     try { ist = projektIst({ weeks, projekt: p, katalogKunde: kataloge[p.kunde] || {}, heute }); } catch { ist = null; }
     const soll = sollStundenVon(p);
     const st = ist ? stundenStand({ ist: ist.gesamtStunden, soll, zeitraum: p.zeitraum || null, heute }) : null;

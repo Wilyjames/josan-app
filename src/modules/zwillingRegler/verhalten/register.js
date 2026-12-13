@@ -28,6 +28,7 @@ export const VERHALTEN = Object.freeze({
   projekte_huelle: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/projekteZwilling.js", montiert: ["src/modules/projekte/components/ProjekteBereich.jsx"], text: "LV-Hülle bis zum Ende vorhergesagt, Nachtrag rechtzeitig, Funktion außerhalb des LV schon beim Planen" }),
   projektierung_bedarf: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/projekteZwilling.js", montiert: ["src/modules/projektierung/components/ProjektierungBereich.jsx"], text: "Bedarf an Personen, Funktionen und Material aus dem gelesenen Sicherungsplan, gegen die Vorplanung" }),
   kraftstoff_plan: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/kraftstoffZwilling.js", montiert: ["src/modules/kraftstoff/components/KraftstoffLeitstand.jsx", "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx"], text: "Anfrage und Tankbeleg gegen die geplante Fahrt, Verbrauch gegen das Fahrzeug, geprüfte Belege gesammelt an Lexoffice — Betrag nur im Kraftstoff-Leitstand und in der eigenen Anfrage" }),
+  periode_prognose: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/periodeZwilling.js", montiert: ["src/legacy/App.jsx"], text: "Monat und Quartal: Stunden gemessen (Status der Schichten) und bis zum Ende vorhergesagt (Plan), ohne Beträge" }),
   zeitbefund_abgleich: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/planIstAbgleich.js", montiert: ["src/modules/zeitbefund/components/Zeiterfassung.jsx"], text: "Plan, Präsenz, Check-in per Telefon, LN, Durchführung und gemeldete Stunden abgeglichen; nur Abweichungen; Freigabe vorgeschlagen" }),
 });
 
@@ -41,6 +42,8 @@ export const VERHALTEN_JE_VIEW = Object.freeze({
   // projektierung : pas de fiche dans etape5/modulKarte.js (module derrière projektierung:modul) — le comportement projektierung_bedarf reste au registre, monté sur son écran.
   material: Object.freeze(["material_bestand"]),
   fuel: Object.freeze(["kraftstoff_plan"]),
+  monat: Object.freeze(["periode_prognose"]),
+  quartal: Object.freeze(["periode_prognose"]),
   matverfolgung: Object.freeze(["material_rueckgaben"]),
   fahrgemeinschaft: Object.freeze(["fahrgemeinschaft_plan"]),
   ...Object.fromEntries(["fzliste", "fzzuord", "fzprotokoll", "fzfuehrerschein", "fzadac", "fzwartung", "fzereignis", "fzversicherung"].map((v) => [v, Object.freeze(["fuhrpark_plan"])])),

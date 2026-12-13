@@ -125,4 +125,5 @@ export default function ZwillingBefund({ rechne, daten, anker = "zwilling.befund
 }
 
 /** Utilitaires partagés par les règles des modules (dates locales, sans fuseau inventé). */
+// eslint-disable-next-line react-refresh/only-export-components -- constante partagée par les règles des modules
 export const TAGE_KURZ = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];

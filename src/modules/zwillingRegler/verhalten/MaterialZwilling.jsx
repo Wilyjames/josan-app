@@ -17,7 +17,7 @@ export default function MaterialZwillingPanel({ mat, weeks, nurRueckgaben = fals
     if (!ein || !mat || !Array.isArray(mat.inventar)) return null;
     const w = Array.isArray(weeks) ? weeks : [];
     const bewegungen = mat.bewegungen || [];
-    let inventar = [], rueckgaben = [];
+    let inventar, rueckgaben;
     try { inventar = nurRueckgaben ? [] : lagerInventar(mat.inventar, materialVerlauf(w, { inventar: mat.inventar, bewegungen, rueckgaben: mat.rueckgaben || [] }), { bewegungen, verbrauch: mat.verbrauch || null }); } catch { inventar = null; }
     try { rueckgaben = offeneRueckgaben(mat.inventar, bewegungen, w, new Date(), mat.rueckgaben || []); } catch { rueckgaben = null; }
     return { inventar, rueckgaben, bewegungen, schichten: planSchichten(w), heute: heute || heuteIso(), nurRueckgaben, zuSeg };

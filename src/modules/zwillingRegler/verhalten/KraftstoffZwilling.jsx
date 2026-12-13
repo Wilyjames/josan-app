@@ -22,7 +22,7 @@ function LeitstandInnen({ anfragen, transaktionen, fahrzeuge, weeks, mitarbeiter
   const vw = useVerbrauchsWochen({ weeks: weeks || [], mitarbeiter: mitarbeiter || [], preisEurL, anfragen: anfragen || [], enabled: true });
   const daten = useMemo(() => {
     if (!vw.wochen) return null;
-    let fahrzeugVerbrauch = [];
+    let fahrzeugVerbrauch;
     try { fahrzeugVerbrauch = echterVerbrauch({ anfragen: anfragen || [], transaktionen: transaktionen || [] }, { preisEurL, fahrzeuge: fahrzeuge || [] }); } catch { fahrzeugVerbrauch = []; }
     return { anfragen: anfragen || [], wochen: vw.wochen, schwelleProzent: vw.regeln && vw.regeln.schwelleProzent, zuLexoffice, fahrzeugVerbrauch };
   }, [vw.wochen, vw.regeln, anfragen, transaktionen, fahrzeuge, preisEurL, zuLexoffice]);
@@ -30,6 +30,7 @@ function LeitstandInnen({ anfragen, transaktionen, fahrzeuge, weeks, mitarbeiter
 }
 
 /** La porte : clé allumée ET profil principal « kraftstoff ». Aucun autre profil, jamais. */
+// eslint-disable-next-line react-refresh/only-export-components -- la porte est lue par le banc (aucun état)
 export function kraftstoffPanelSichtbar(drole, an = undefined) {
   return (an === undefined ? modulVerhaltenAn() : !!an) && drole === KRAFTSTOFF_PROFIL;
 }

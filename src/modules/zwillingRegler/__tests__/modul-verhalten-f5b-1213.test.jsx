@@ -41,6 +41,8 @@ import MaterialZwillingPanel from "../verhalten/MaterialZwilling.jsx";
 import { projekteBefund, projektierungBefund, funktionAusserhalbLv } from "../verhalten/projekteZwilling.js";
 import { ProjekteZwillingPanel, ProjektierungZwillingPanel } from "../verhalten/ProjekteZwilling.jsx";
 import { kraftstoffBefund, eigeneAnfrageHinweis, anfrageGegenPlan } from "../verhalten/kraftstoffZwilling.js";
+import { periodeBefund, periodeGrenzen } from "../verhalten/periodeZwilling.js";
+import PeriodeZwillingPanel from "../verhalten/PeriodeZwilling.jsx";
 import KraftstoffZwillingPanel, { KraftstoffPlanHinweis, kraftstoffPanelSichtbar } from "../verhalten/KraftstoffZwilling.jsx";
 
 export const lies = (f) => fs.readFileSync(path.join(process.cwd(), f), "utf8");
@@ -412,6 +414,39 @@ describe("⑨ Kraftstoff : montant du trajet planifié — seulement au Leitstan
     expect(lies("src/modules/kraftstoff/components/KraftstoffLeitstand.jsx").split("\n").length).toBe(192);   // wc -l 191, comme la base
     expect(lies("src/modules/kraftstoff/components/KraftstoffAnfrage.jsx").split("\n").length).toBe(1157);   // wc -l 1156, comme la base
     expect(satzStand("fuel", { an: false })).toBe("geplant"); expect(satzStand("fuel", { an: true })).toBe("fait");
+  });
+});
+
+describe("⑩ Monat / Quartal : gemessen (statut) et vorhergesagt (plan), en heures, sans montant", () => {
+  const tagW = (monday, tag, eintraege) => ({ tag, monday, blocks: [{ titles: Array.from({ length: 7 }, (_, i) => (eintraege[i] ? "Baustelle Nord (erfunden)" : "")),
+    days: Array.from({ length: 7 }, (_, i) => ({ uhrzeit: eintraege[i] ? "07:00-15:00" : "", status: eintraege[i] || "" })),
+    pers: [{ perDay: Array.from({ length: 7 }, (_, i) => (eintraege[i] ? { gemeldet: "Anna Beispiel" } : {})) }] }] });
+  const WEEKS = [
+    tagW("2026-11-23", "KW48", { 0: "Erfolgreich", 1: "Erfolgreich" }),
+    tagW("2026-12-07", "KW50", { 0: "Erfolgreich", 1: "Storniert", 2: "neu" }),
+    tagW("2026-12-14", "KW51", { 0: "neu", 1: "neu" }),
+  ].map((w) => { w.blocks[0].days.forEach((d) => { if (d.status === "neu") d.status = ""; }); return w; });
+  it("bornes : mois et trimestre, et la période précédente", () => {
+    expect(periodeGrenzen("2026-12-13", "monat")).toMatchObject({ von: "2026-12-01", bis: "2026-12-31", vorVon: "2026-11-01", vorBis: "2026-11-30", name: "Dezember 2026" });
+    expect(periodeGrenzen("2026-02-10", "quartal")).toMatchObject({ von: "2026-01-01", bis: "2026-03-31", vorVon: "2025-10-01", vorBis: "2025-12-31", name: "Q1 2026" });
+  });
+  it("gemessen = statut posé ; storniert hors compte ; passé sans statut = « nicht gemessen » ; futur = vorhergesagt", () => {
+    const b = periodeBefund({ weeks: WEEKS, heute: "2026-12-13", art: "monat", oeffnen: () => {} });
+    expect(b.zahlen.map((z) => z.n)).toEqual(["7,5 h", "15 h", 1]);   // 8 h de plan moins la pause légale (netMinutes)
+    expect(b.titel).toBe("Dezember 2026: 22,5 h vorhergesagt (+50\u00a0% zum Vormonat)");
+    expect(b.zeilen[0]).toMatchObject({ key: "ohne", tag: "nicht gemessen" });
+    expect(b.aktion.text).toBe("Status im Plan nachtragen →");
+    expect(JSON.stringify(b)).not.toMatch(/€|EUR|Lohn/);
+    expect(periodeBefund({ weeks: [], heute: "2026-12-13" }).ruhig).toBe(true);
+  });
+  it("AUS : rien ; montée sur les lignes 5723/5731/5732 d'App.jsx (couche F5B), App.jsx garde ses lignes", () => {
+    expect(r(h(PeriodeZwillingPanel, { weeks: WEEKS }))).toBe("");
+    expect(r(h(PeriodeZwillingPanel, { weeks: WEEKS, an: true, heute: "2026-12-13" }))).toContain("Dezember 2026");
+    const app = lies("src/legacy/App.jsx").split("\n");
+    expect(app.length).toBe(22521);
+    expect(app[5722]).toContain('<ZwVh.PeriodeZwilling weeks={data.weeks} art="monat"');
+    expect(app[5730]).toContain('<ZwVh.PeriodeZwilling weeks={data.weeks} art="quartal"');
+    for (const v of ["monat", "quartal"]) { expect(satzStand(v, { an: false })).toBe("geplant"); expect(satzStand(v, { an: true })).toBe("fait"); }
   });
 });
 
