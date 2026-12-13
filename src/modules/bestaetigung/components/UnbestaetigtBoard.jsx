@@ -44,7 +44,7 @@ import { rueckRepository, CONF_KEY } from "../repository.js";
 // il commande, et la commande porte les sept étapes.
 import { rueckmeldungErfassen, rueckmeldungValidieren, rueckmeldungZuruecknehmen, projektionAus } from "../befehle.js";
 import { useQuery } from "@tanstack/react-query"; import { queryClient } from "../../../data/queryClient.js"; import { planungsfaelleAlleAn, faelleAndererWochen } from "../planungsfaelleAlle.js";   // F3 C03 (30.11) : les Fälle des autres semaines
-import { useUnbestaetigt } from "../hooks.js"; import ImpaktVorschau from "../../zwillingRegler/etape5/ImpaktVorschau.jsx";   /* Z1 5b (13.12) : aperçu d'impact, clé zwilling:modul_band_1213 */ import { schichtFreigegeben } from "../../einsatzsteuerung/planSenden.js";
+import { useUnbestaetigt } from "../hooks.js"; import ImpaktVorschau from "../../zwillingRegler/etape5/ImpaktVorschau.jsx";   /* Z1 5b (13.12) : aperçu d'impact, clé zwilling:modul_band_1213 */ import { schichtFreigegeben } from "../../einsatzsteuerung/planSenden.js"; import BestaetigungRisikoPanel, { RisikoChip } from "../../zwillingRegler/verhalten/BestaetigungRisiko.jsx"; import { useBestaetigungRisiko } from "../../zwillingRegler/verhalten/useBestaetigungRisiko.js"; import { risikoReihe } from "../../zwillingRegler/verhalten/bestaetigungRisiko.js";   /* Z1 fix 5 (13.12) : risque d'abord, clé zwilling:modul_verhalten_1213 (AUS : rien lu, ordre d'hier) */
 import { useAbwesenheitsPruefer } from "../../abwesenheit/useAbwesenheitsPruefer.js"; import AblehnungKorrigieren from "./AblehnungKorrigieren.jsx";   // HOTFIX 10.11.2026 (Proprietaire) : « rattraper une Schicht qui a été abgelehnt, avec Grund » (même ligne : numéros cités par LAUF-4)
 
 const TAGE = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
@@ -71,7 +71,7 @@ const RELANCE_FARBE = { ersatz: "rot", el_alarm: "rot", prioritaer: "orange",
 const OFFENE_RUFE = new Map();
 
 export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, drole, schreibRechte = null, waState, conf, setConf, msgs, setMsgs, toast, antraege = [] }) {
-  const ub = useUnbestaetigt(week, { waState });   useLayoutEffect(() => { boardStilEinsetzen(); }, []);   // décision 118 (M10, 05.12) : la feuille du board au premier montage, avant la peinture — plus à l'import
+  const ub = useUnbestaetigt(week, { waState }); const zRisiko = useBestaetigungRisiko({ week, zeilen: ub.zeilen, waState });   useLayoutEffect(() => { boardStilEinsetzen(); }, []);   // décision 118 (M10, 05.12) : la feuille du board au premier montage, avant la peinture — plus à l'import
   // F3 C03 (clé bestaetigung:planungsfaelle_alle_1130) : les Planungs-Fälle encore ouverts des AUTRES semaines. AUS : rien n'est lu.
   const alleFaelleAn = planungsfaelleAlleAn();
   const qAlleFaelle = useQuery({ queryKey: ["planungsfaelle", "alle"], queryFn: () => rueckRepository.offeneFaelleAlle(), enabled: alleFaelleAn });
@@ -575,7 +575,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
   const abgelehnteSchichten = planEins.map((e) => ({ e, st: ub.statusMap && ub.statusMap.get(e.id) })).filter((x) => x.st && x.st.st === "abgelehnt"); const amText = (iso) => iso ? new Date(iso).toLocaleString(activeLocale(),   // HOTFIX 10.11.2026 — CHAQUE REFUS DE LA SEMAINE, ET SON GESTE DE CORRECTION : un refus déjà « entschieden » (inscrit en Vertretung) quitte « Wer hat nicht bestätigt » (rueck.js, `abgelehntEntschieden`) et « Rückgängig » ne remet que la situation antérieure — sans cette liste, un homme qui a refusé puis travaillé ne pouvait plus être confirmé
     { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "—";
 
-  return (<div className="ub rf-komm rf-komm-best"><SucheKopf modulId="bestaetigungen" quellen={bestaetigungSuchQuellen({ zeilen: ub.zeilen, label: { wort: tt }, oeffnen: (k) => zuSchirm("unbest", k, { aktuelleView: "unbest" }) })} views={["unbest"]} view="unbest" label={tt("Bestätigungen durchsuchen")} platzhalter={tt("Mitarbeiter, Baustelle oder Stand suchen")} kurz={tt("Bestätigungen durchsuchen")} />
+  return (<div className="ub rf-komm rf-komm-best"><SucheKopf modulId="bestaetigungen" quellen={bestaetigungSuchQuellen({ zeilen: ub.zeilen, label: { wort: tt }, oeffnen: (k) => zuSchirm("unbest", k, { aktuelleView: "unbest" }) })} views={["unbest"]} view="unbest" label={tt("Bestätigungen durchsuchen")} platzhalter={tt("Mitarbeiter, Baustelle oder Stand suchen")} kurz={tt("Bestätigungen durchsuchen")} /><BestaetigungRisikoPanel bild={zRisiko} week={week} />
     {/* ---------- 1) Wer hat nicht bestätigt ---------- */}
     <section className="sec" data-anker="einsatzleiter-unbest-board-lecture">
       <div className="sec-h"><span className="sec-n">!</span>
@@ -600,12 +600,12 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
           contextes il faut pouvoir scroller ». Les trois listes du board
           défilent dans `.feed-scroll` (la boîte que le fil et la boîte de
           réception emploient déjà) au lieu d'allonger la page sans fin. */}
-      {ub.zeilen.length ? <div className="feed-scroll">{ub.zeilen.map((z) => {
+      {ub.zeilen.length ? <div className="feed-scroll">{risikoReihe(zRisiko, ub.zeilen).map((z) => {
         const offenPanel = erfassenFuer === z.name;
         const tel = telOf(z.name, z.maId);
         return (<div key={z.name} data-such-key={ubSchluessel(z)} className={"ub-row" + (z.ueberfaellig ? " late" : "")}>
           <div className="ub-main">
-            <div className="ub-name"><b>{z.name}</b>
+            <div className="ub-name"><b>{z.name}</b><RisikoChip bild={zRisiko} zeile={z} />
               {(() => { const p = zaehlungPro.get(namensSchluessel(z.name));
                 return p ? <span className="ub-chip blau" title={tt("Schichten bestätigt")}>
                   {p.n}/{p.m}</span> : null; })()}

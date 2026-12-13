@@ -1,7 +1,9 @@
 // ============================================================
 //  NETZ — « Leitstand des Netzes » : la LECTURE au montage (M9 01.12, lot C). Rendu sans DOM (mini-rendu mod-1111).
 //   ① lu au montage, une fois ; la réponse s'affiche ;
-//   ② refus du serveur (55000 clé éteinte, 42501 compte) ou panne : rien n'est rendu, aucune erreur ne remonte ;
+//   ② refus du serveur (55000 clé éteinte, 42501 compte) : rien n'est rendu ; panne (réseau, réponse vide) : « nicht
+//      gelesen » et « Erneut laden » (N1 13.12 : un échec n'est jamais un panneau qui disparaît en silence) ;
+//      aucune erreur ne remonte ; une relecture en panne garde la dernière lecture, marquée « nicht gelesen » ;
 //   ③ « Details » : le détail d'un Ablauf en un clic (aria-expanded), jusqu'à l'étape ;
 //   ④ AblaufVerwaltung, clé AUS : le Leitstand n'est pas monté, AUCUNE lecture.
 //  DONNÉES INVENTÉES.
@@ -31,9 +33,10 @@ describe("NETZ · Leitstand (lecture)", () => {
     expect(r.allesText()).toContain("Leitstand des Netzes");
   });
 
-  it("② refus (55000, 42501) ou panne : rien, aucune erreur", async () => {
-    for (const antwort of [async () => ({ fehler: "Der Leitstand des Netzes ist ausgeschaltet", code: "55000" }),
-      async () => ({ fehler: "Keine Berechtigung", code: "42501" }), async () => { throw new Error("offline"); }, async () => null]) {
+  it("② refus (55000, 42501) : rien ; panne : « nicht gelesen », aucune erreur", async () => {
+    for (const [antwort, still] of [[async () => ({ fehler: "Der Leitstand des Netzes ist ausgeschaltet", code: "55000" }), true],
+      [async () => ({ fehler: "Keine Berechtigung", code: "42501" }), true], [async () => { throw new Error("offline"); }, false],
+      [async () => null, false], [async () => ({ fehler: "Keine Verbindung", code: null }), false]]) {
       zuruecksetzen();
       const repo = { leitstand: vi.fn(antwort) };
       const el = createElement(NetzLeitstand, { modelle: M, funktionen: F, repo });
@@ -41,8 +44,27 @@ describe("NETZ · Leitstand (lecture)", () => {
       await ruhe();
       const r = zeichnen(el);
       expect(repo.leitstand).toHaveBeenCalledTimes(1);
-      expect(r.alle).toHaveLength(0);
+      if (still) expect(r.alle).toHaveLength(0);
+      else {
+        expect(r.allesText()).toContain("Der Leitstand konnte nicht gelesen werden");
+        expect(r.allesText()).toContain("Erneut laden");
+        expect(r.allesText()).not.toMatch(/offline|null|undefined/);
+      }
     }
+  });
+
+  it("② une relecture en panne garde la dernière lecture et le dit", async () => {
+    let n = 0;
+    const repo = { leitstand: vi.fn(async () => (n++ === 0 ? GF : { fehler: "Keine Verbindung", code: null })) };
+    const el = createElement(NetzLeitstand, { modelle: M, funktionen: F, repo });
+    zeichnen(el); await ruhe();
+    let r = zeichnen(el);
+    expect(r.allesText()).not.toContain("nicht gelesen werden");
+    r.finde((k) => k.tag === "button" && r.text(k) === "Neu laden")[0].props.onClick(); await ruhe();
+    r = zeichnen(el);
+    expect(repo.leitstand).toHaveBeenCalledTimes(2);
+    expect(r.allesText()).toContain("Der Leitstand konnte nicht gelesen werden");
+    expect(r.allesText()).toContain("Kennzahlen");
   });
 
   it("③ « Details » : un clic ouvre l'Ablauf jusqu'à l'étape", () => {

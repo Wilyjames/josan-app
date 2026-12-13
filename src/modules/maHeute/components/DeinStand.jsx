@@ -78,3 +78,5 @@ export function DeinStandKarte({ jetzt = null, schicht = null, erledigt = false,
     </section>
   );
 }
+
+export default DeinStandKarte;   // audit-schirm-rendu : chaque écran a un composant par défaut, peint sans poison

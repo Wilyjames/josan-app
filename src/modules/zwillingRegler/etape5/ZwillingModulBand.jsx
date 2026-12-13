@@ -9,6 +9,8 @@
 //   · « Was wäre wenn? » : le simulateur existant du module (Planungsassistent, Netz), si le profil l'atteint.
 //  Rien n'est écrit, rien n'est calculé de neuf : la file de décisions (mêmes droits que le Kompass). Écran de paie :
 //  l'avancement seul. Styles propres (préfixe zmb-, jetons de l'app), clair et sombre, 390 px à 1440 px.
+//  fix 5 (13.12.2026, Audit A point 7) : la phrase du chapitre 6 porte « geplant » tant que son comportement n'est pas
+//  codé et allumé (../verhalten/register.js) — la bande ne présente plus une promesse comme un fait.
 // ============================================================
 import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
@@ -16,7 +18,8 @@ import { bandStand, warumKette, fadenObjekt } from "./gesten.js";
 import { modulBandAn } from "./schalter.js";
 import { zwillingMelden } from "./zwillingStand.js";
 import { raccord7An } from "../raccord7/schalter.js";
-import VerbundenKnopf from "../../smart/components/VerbundenKnopf.jsx";
+import { premiumUeberallAn } from "../premium/schalter.js"; import BandPremium from "../premium/BandPremium.jsx";   // Z1 D1 (13.12)
+import VerbundenKnopf from "../../smart/components/VerbundenKnopf.jsx"; import BandReste from "../conceptReste/BandReste.jsx"; import { useBandReste } from "../conceptReste/bandReste.js";   // Z1 C16 (13.12) : zwilling:concept_reste_1213 — AUS : rien
 
 const MAX = 4;
 /** « 2026-12-15 » → « Di 15.12. » (jour de Berlin) ; autre chose : tel quel. */
@@ -28,45 +31,48 @@ export function tagKurz(iso) {
   return `${wt} ${m[3]}.${m[2]}.`;
 }
 const SCHWERE_TEXT = Object.freeze({ rot: "dringend", orange: "wichtig", info: "Hinweis" });
+/** fix 5 (Audit A, point 7) : une phrase du chapitre 6 dont le comportement n'est pas codé n'est pas un fait. */
+const GEPLANT_TITEL = "Geplant: der Zwilling tut das auf diesem Schirm noch nicht.";
 
 const CSS = `
 .zmb{--zmb-r:14px;display:flex;flex-direction:column;gap:10px;margin:0 0 16px;padding:12px 16px;border:1px solid var(--linie-weich);border-radius:var(--zmb-r);background:linear-gradient(120deg,color-mix(in oklab,var(--akzent) 6%,var(--flaeche)),var(--flaeche) 55%);box-shadow:0 1px 2px color-mix(in srgb,var(--tinte) 5%,transparent),0 4px 16px color-mix(in srgb,var(--tinte) 4%,transparent);color:var(--tinte);min-width:0;box-sizing:border-box}
 .zmb-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;min-width:0}
-.zmb-marke{display:inline-flex;align-items:center;gap:6px;flex:none;padding:3px 10px 3px 6px;border-radius:999px;background:var(--akzent-weich);color:var(--akzent-tx);font-size:12px;font-weight:700;letter-spacing:.02em}
+.zmb-marke{display:inline-flex;align-items:center;gap:6px;flex:none;padding:3px 10px 3px 6px;border-radius:999px;background:var(--akzent-weich);color:var(--akzent-tx);font-size:var(--fs-sm);font-weight:700;letter-spacing:.02em}
 .zmb-marke svg{flex:none}
 .zmb-stand{flex:1 1 16rem;min-width:0;display:flex;flex-direction:column;gap:2px}
-.zmb-stand b{font-size:14px;font-weight:650;line-height:1.35}
-.zmb-stand span{font-size:12.5px;line-height:1.45;color:var(--tx-muted)}
+.zmb-stand b{font-size:var(--fs-md);font-weight:650;line-height:1.35}
+.zmb-stand span{font-size:var(--fs-sm);line-height:1.45;color:var(--tx-muted)}
 .zmb-gesten{display:flex;flex-wrap:wrap;align-items:center;gap:6px;flex:none}
-.zmb-k{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:34px;padding:0 12px;box-sizing:border-box;border:1px solid var(--linie);border-radius:999px;background:var(--flaeche);color:var(--tinte);font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s}
+.zmb-k{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:34px;padding:0 12px;box-sizing:border-box;border:1px solid var(--linie);border-radius:999px;background:var(--flaeche);color:var(--tinte);font:inherit;font-size:var(--fs-md);font-weight:600;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s}
 .zmb-k:hover{border-color:var(--akzent);background:var(--akzent-weich)}
 .zmb-k[data-haupt]{border-color:transparent;background:var(--tinte);color:var(--flaeche)}
 .zmb-k[data-haupt]:hover{background:color-mix(in oklab,var(--tinte) 86%,var(--akzent));color:var(--flaeche)}
 .zmb-k:focus-visible,.zmb-warum>summary:focus-visible{outline:2px solid var(--akzent);outline-offset:2px}
-.zmb-pille{display:inline-flex;align-items:center;min-height:20px;padding:0 8px;border-radius:999px;font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums}
+.zmb-pille{display:inline-flex;align-items:center;min-height:20px;padding:0 8px;border-radius:999px;font-size:var(--fs-xs);font-weight:700;font-variant-numeric:tabular-nums}
 .zmb-pille[data-ton=rot]{background:var(--st-gefahr-fl);color:var(--st-gefahr)}
 .zmb-pille[data-ton=orange]{background:var(--st-warn-fl);color:var(--st-warn)}
 .zmb-pille[data-ton=ok]{background:var(--st-ok-fl);color:var(--st-ok)}
 .zmb-pille[data-ton=info]{background:var(--st-info-fl);color:var(--st-info)}
+.zmb-pille[data-ton=geplant]{min-height:22px;padding:0 9px;border:1px dashed var(--linie);background:transparent;color:var(--tx-body);font-size:var(--fs-sm);font-weight:650;white-space:nowrap}
 .zmb-liste{display:flex;flex-direction:column;margin:0;padding:0;list-style:none;border-top:1px solid var(--linie-weich)}
 .zmb-fall{display:flex;flex-direction:column;gap:6px;padding:10px 0;border-bottom:1px solid var(--linie-weich);min-width:0}
 .zmb-fall:last-child{border-bottom:0;padding-bottom:2px}
 .zmb-fall-z{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;min-width:0}
-.zmb-fall-t{flex:1 1 14rem;min-width:0;font-size:13.5px;font-weight:600;line-height:1.4;overflow-wrap:anywhere}
-.zmb-fall-m{font-size:12px;color:var(--tx-muted);overflow-wrap:anywhere}
+.zmb-fall-t{flex:1 1 14rem;min-width:0;font-size:var(--fs-md);font-weight:600;line-height:1.4;overflow-wrap:anywhere}
+.zmb-fall-m{font-size:var(--fs-sm);color:var(--tx-muted);overflow-wrap:anywhere}
 .zmb-warum{min-width:0}
-.zmb-warum>summary{display:inline-flex;align-items:center;gap:4px;min-height:28px;padding:0 10px;border-radius:999px;border:1px dashed var(--linie);color:var(--tx-body);font-size:12px;font-weight:600;cursor:pointer;list-style:none}
+.zmb-warum>summary{display:inline-flex;align-items:center;gap:4px;min-height:28px;padding:0 10px;border-radius:999px;border:1px dashed var(--linie);color:var(--tx-body);font-size:var(--fs-sm);font-weight:600;cursor:pointer;list-style:none}
 .zmb-warum>summary::-webkit-details-marker{display:none}
 .zmb-warum[open]>summary{border-style:solid;background:var(--grund)}
 .zmb-kette{position:relative;margin:8px 0 0;padding:0 0 0 18px;list-style:none;display:flex;flex-direction:column;gap:6px}
 .zmb-kette::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;border-radius:2px;background:var(--linie)}
-.zmb-kette li{position:relative;font-size:12.5px;line-height:1.45;color:var(--tx-body);overflow-wrap:anywhere}
+.zmb-kette li{position:relative;font-size:var(--fs-sm);line-height:1.45;color:var(--tx-body);overflow-wrap:anywhere}
 .zmb-kette li::before{content:"";position:absolute;left:-17px;top:5px;width:8px;height:8px;border-radius:999px;background:var(--flaeche);border:2px solid var(--akzent)}
 .zmb-kette li[data-art=fakt]{color:var(--tinte);font-weight:600}
-.zmb-kette small{display:block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--tx-muted)}
-.zmb-mehr{margin:0;font-size:12px;color:var(--tx-muted)}
+.zmb-kette small{display:block;font-size:var(--fs-xs);font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--tx-muted)}
+.zmb-mehr{margin:0;font-size:var(--fs-sm);color:var(--tx-muted)}
 .zmb .vb-leiste{margin:0;display:flex;flex-direction:column;gap:8px;min-width:0}
-.zmb .vb-leiste>button{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;min-height:28px;padding:0 10px;border:1px solid var(--linie);border-radius:999px;background:transparent;color:var(--tx-body);font:inherit;font-size:12px;font-weight:600;line-height:1;cursor:pointer}
+.zmb .vb-leiste>button{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;min-height:28px;padding:0 10px;border:1px solid var(--linie);border-radius:999px;background:transparent;color:var(--tx-body);font:inherit;font-size:var(--fs-sm);font-weight:600;line-height:1;cursor:pointer}
 .zmb .vb-leiste>button:hover{border-color:var(--akzent);background:var(--akzent-weich)}
 @media(pointer:coarse){.zmb .vb-leiste>button{min-height:38px}}
 @media(max-width:640px){.zmb{padding:12px;margin-bottom:12px}.zmb-gesten{width:100%}.zmb-gesten>.zmb-k{flex:1 1 auto}}
@@ -103,7 +109,7 @@ export default function ZwillingModulBand({ view = "", drole = "", welt = null, 
   const ein = an === undefined ? modulBandAn() : !!an;
   const [alle, setAlle] = useState(false);
   const [liste, setListe] = useState(!!listeOffen);
-  const s = useMemo(() => (ein ? bandStand({ profil: drole, view, welt, ansichten, jetzt, faelle }) : null), [ein, drole, view, welt, ansichten, jetzt, faelle]);
+  const s0 = useMemo(() => (ein ? bandStand({ profil: drole, view, welt, ansichten, jetzt, faelle }) : null), [ein, drole, view, welt, ansichten, jetzt, faelle]); const { s, reste } = useBandReste(ein, s0);   // Z1 C16 : AUS → s = s0
   // Z1 · 5b : le stand de cet écran, déposé pour l'aperçu d'impact et pour la voix (Josan-Knopf) — AUS : rien déposé.
   const melden = ein || raccord7An();   // Z1 raccordement 7 (13.12) : sous zwilling:raccord_7_1213, le monde est déposé même bande éteinte (band: null)
   useEffect(() => {
@@ -112,6 +118,7 @@ export default function ZwillingModulBand({ view = "", drole = "", welt = null, 
     return () => zwillingMelden(null);
   }, [melden, drole, view, welt, ansichten, s]);
   if (!s) return null;
+  if (premiumUeberallAn()) return <BandPremium s={s} view={view} drole={drole} welt={welt} go={go} listeOffen={listeOffen} />;   // Z1 D1 : AUS → la suite, d'hier
   const lohn = s.schutz === "lohn";
   const gehe = (e) => { if (typeof go === "function") go(view, e && e.anker ? { anker: e.anker } : undefined); };
   const satz = s.anzahl
@@ -126,7 +133,7 @@ export default function ZwillingModulBand({ view = "", drole = "", welt = null, 
         <div className="zmb-stand">
           <b>{satz}{s.schwere && s.schwere !== "info" ? <> <span className="zmb-pille" data-ton={s.schwere}>{tt(SCHWERE_TEXT[s.schwere])}</span></> : null}
             {!s.anzahl && !s.ungemessen ? <> <span className="zmb-pille" data-ton="ok">{tt("ruhig")}</span></> : null}</b>
-          <span>{tt(s.modul)} · {tt(s.satz)}</span>
+          <span>{tt(s.modul)} · {tt(s.satz)}{s.geplant ? <> <span className="zmb-pille zmb-geplant" data-ton="geplant" data-satz="geplant" title={tt(GEPLANT_TITEL)}>{tt("geplant")}</span></> : null}</span>
         </div>
         <div className="zmb-gesten">
           {s.beste ? <button type="button" className="zmb-k" data-haupt="" data-geste="beste-aktion" onClick={() => gehe(s.beste)}>{tt("Zuerst")}: {tt(s.beste.text)}</button> : null}
@@ -144,10 +151,10 @@ export default function ZwillingModulBand({ view = "", drole = "", welt = null, 
                   <div className="zmb-fall-z">
                     <span className="zmb-pille" data-ton={e.nichtGemessen ? "info" : e.schwere}>{e.anzahl != null && !lohn ? e.anzahl : e.nichtGemessen ? "?" : "!"}</span>
                     <span className="zmb-fall-t">{tt(e.text)}</span>
-                    {!lohn && (e.baustelle || e.tag) ? <span className="zmb-fall-m">{[e.baustelle, e.tag ? tagKurz(e.tag) : ""].filter(Boolean).join(" · ")}</span> : null}
+                    {!lohn && (e.baustelle || e.tag) ? <span className="zmb-fall-m">{[e.baustelle, e.tag ? tagKurz(e.tag) : ""].filter(Boolean).join(" · ")}</span> : null}{e.imSpiel ? <span className="zmb-pille" data-ton="info" data-imspiel="">{String(e.imSpiel.h).replace(".", ",")} {tt("Std. im Spiel")}</span> : null}
                   </div>
                   <div className="zmb-fall-z">
-                    <Warum e={e} schutz={s.schutz} />
+                    {reste.an ? <BandReste e={e} schutz={s.schutz} plan={reste.plan} faelle={s.faelle} fakten={reste.fakten} go={go} jetzt={jetzt} /> : <Warum e={e} schutz={s.schutz} />}
                     {e.anker && typeof go === "function" ? <button type="button" className="zmb-k" data-geste="oeffnen" onClick={() => gehe(e)}>{tt("Öffnen")}</button> : null}
                     {objekt ? <VerbundenKnopf objekt={objekt} welt={welt} profil={drole} onGehZu={(a) => { if (typeof go === "function" && a && a.view) go(a.view, a.anker ? { anker: a.anker } : undefined); }} /> : null}
                   </div>
