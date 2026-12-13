@@ -175,7 +175,7 @@ Préparation seulement : rien n'est posé ni allumé par cette session.
    - `20261213730400` : HF3, reste de 166 (ablauf_ausfall, fahrgemeinschaft, neue Baustelle) ;
    - `20261213730500` : HF1, ligne 11 (700000 est pris par F2b) ; renommée (3b75a51151) mais encore `search_path = public, pg_temp` : doit passer à search_path '' (audit t6 a7cb710e0a, Q7c) ;
    - `20261213730600` : t3 (cité par t6, en attente) ;
-   - `20261213730800` : F5b, ligne 104 (team_unterweisung_offen_buero, Z1 14:54) ;
+   - `20261213730800` : F5b, ligne 104 (team_unterweisung_offen_buero) — a0e4da709f, search_path vide ;
    - `20261213730700` : N4, rend la ligne n3_ereignis_start à zwilling_ereignis_melden, effacée par 730000 (audit t6 a7cb710e0a) — N4 40bf46ebee (corps de N3 661000 + clause material, search_path vide) — à poser APRÈS 730000 ;
    - `20261213730900` : N3, Relais de la 160 SEULEMENT s'il manque chez N1 696200 (Z1 15:01) ; sinon numéro rendu ;
    - `20261213731000` : t7, lignes 144 et 188 (Mein Zwilling lit la file par profil) ;
