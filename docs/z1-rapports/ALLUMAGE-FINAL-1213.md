@@ -52,7 +52,6 @@ Décision de Z1 (13.12, 12:36) : la pose qui vient porte la candidate ; les clé
 | 25 | `zwilling:q2_konzept_1213` | 17 (Vergleich), 12 (Vorausblick) | — | **absente** | **non** |  |
 | 26 | `zwilling:messung_alles_1213` | 8, 15 | 630000 **absente**, 631500 **absente** | **absente** | **non** |  |
 | 27 | `n3:q2_reste_1213` | 4, 12, 13 | 660000 **absente**, 660700 **absente**, 660900 **absente** | **absente** | **non** | N3 (lignes 74, 81, 90, 96, 100, 105, 106, 125, 127, 131) |
-| 27 c | `zwilling:material_klassement_1213` | — | — | **absente** | **non** | N4 (ligne 135) |
 | 27 d | `zwilling:ort_im_rang_1213` | 13 (Planungsassistent) | — | **absente** | **non** | N4 (ligne 203) |
 | 27 e | `zwilling:material_warum_1213` | — | — | **absente** | **non** | N4 (ligne 208) |
 | 27 f | `zwilling:vorwoche_uebung_1213` | 15 (Leitstand) | — | **absente** | **non** | J2 (ligne 82) |
@@ -81,7 +80,6 @@ Contrôle sur `z1/zwilling-fusion-1213` @eaa2884f34 (même méthode). Une clé �
 | 25 | `zwilling:q2_konzept_1213` | oui (6 fichiers) | oui | 631200 |  |
 | 26 | `zwilling:messung_alles_1213` | oui (10 fichiers) | oui | 630000, 630100, 630200, 630300, 630310, 630320, 630400, 630500, 630600, 630700, 630800, 630900, 630950, 631000, 631100, 631200, 631300, 631400 |  |
 | 27 | `n3:q2_reste_1213` | oui (30 fichiers) | oui | 660000, 660700, 660900 | N3 (lignes 74, 81, 90, 96, 100, 105, 106, 125, 127, 131) |
-| 27 c | `zwilling:material_klassement_1213` | **pas encore fusionnée** | **non** | — | N4 (ligne 135) |
 | 27 d | `zwilling:ort_im_rang_1213` | **pas encore fusionnée** | **non** | — | N4 (ligne 203) |
 | 27 e | `zwilling:material_warum_1213` | **pas encore fusionnée** | **non** | — | N4 (ligne 208) |
 | 27 f | `zwilling:vorwoche_uebung_1213` | **pas encore fusionnée** | **non** | — | J2 (ligne 82) |
@@ -165,7 +163,7 @@ Préparation seulement : rien n'est posé ni allumé par cette session.
    - rang 27 : `n3:q2_reste_1213`
    - rang 27 j : `zwilling:objekt_unterkunft_1213`
 3. Clés déjà en pose 1 dont la fusion apporte du code neuf (aucune bascule de plus, l'état allumé change) : `fix:stundenkette_wahrheit_1213` (HF1 @623b81db2c ; lignes 29/31/44 pas encore fusionnées), `zwilling:modul_verhalten_1213` (F5b @22df5ce740), `zwilling:q6_konzept_1213` (HF3 @0fe73177e9, 640100-640700).
-4. En attente de leur branche (14) : `zwilling:material_klassement_1213`, `zwilling:ort_im_rang_1213`, `zwilling:material_warum_1213`, `zwilling:vorwoche_uebung_1213`, `josan:eine_skala_1213`, `zwilling:q3_konzept_1213`, `zwilling:material_objekt_1213`, `zwilling:impakt_mehr_1213`, `zwilling:fristen_portee_1213`, `zwilling:verteilung_sofort_1213`, `zwilling:warum_erstes_1213`, `zwilling:regler_eine_seite_1213`, `zwilling:material_lehren_1213`, `zwilling:q5_t7_1213`.
+4. En attente de leur branche (13) : `zwilling:ort_im_rang_1213`, `zwilling:material_warum_1213`, `zwilling:vorwoche_uebung_1213`, `josan:eine_skala_1213`, `zwilling:q3_konzept_1213`, `zwilling:material_objekt_1213`, `zwilling:impakt_mehr_1213`, `zwilling:fristen_portee_1213`, `zwilling:verteilung_sofort_1213`, `zwilling:warum_erstes_1213`, `zwilling:regler_eine_seite_1213`, `zwilling:material_lehren_1213`, `zwilling:q5_t7_1213`.
 5. Migrations attendues des branches pas encore fusionnées (numéros fixés par Z1, 14:42), à poser après les 50 ci-dessus, dans l'ordre des noms :
    - `20261213640700` : HF3 le REND au texte fusionné (aucun changement par rapport à la fusion) ;
    - `20261213640800` : HF3, ligne 159 (simulation d'un événement N3) ;
@@ -177,7 +175,10 @@ Préparation seulement : rien n'est posé ni allumé par cette session.
    - `20261213730400` : HF3, reste de 166 (ablauf_ausfall, fahrgemeinschaft, neue Baustelle) ;
    - `20261213730500` : HF1, ligne 11 (700000 est pris par F2b) ; renommée (3b75a51151) mais encore `search_path = public, pg_temp` : doit passer à search_path '' (audit t6 a7cb710e0a, Q7c) ;
    - `20261213730600` : t3 (cité par t6, en attente) ;
+   - `20261213730800` : F5b, ligne 104 (team_unterweisung_offen_buero, Z1 14:54) ;
    - `20261213730700` : N4, rend la ligne n3_ereignis_start à zwilling_ereignis_melden, effacée par 730000 (audit t6 a7cb710e0a) — N4 40bf46ebee (corps de N3 661000 + clause material, search_path vide) — à poser APRÈS 730000 ;
    - `20261213696150`, `20261213696200`, `20261213696300` : N1 (Q7c) — numéros antérieurs, cités par Z1 et t6 ; à poser avec sa branche.
+
+Toutes les clés neuves vont en pose 2, sauf la clé propre de la ligne 163 (Notation → classement des candidats, t3) : elle reste éteinte et son allumage est la décision de la propriétaire (Z1, 14:53). `zwilling:material_klassement_1213` est retirée (t3 f80b14ce87 : le tri passe sous `zwilling:q3_konzept_1213`).
 
 Q7c est rouge sur l'arbre fusionné tant que 730700, 730500 (corrigée) et 696150 ne sont pas versées : c'est voulu (Z1, 14:48).
