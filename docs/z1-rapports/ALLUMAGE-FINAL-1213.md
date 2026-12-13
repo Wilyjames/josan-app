@@ -1,6 +1,6 @@
 # Liste d'allumage finale — prochaine pose (13.12.2026)
 
-Tenue par C. Présence vérifiée sur `z1/pose-candidate-1213` @c3f1920597, par `git grep` et `git ls-tree`. La liste est régénérée à chaque nouvelle tête de la candidate.
+Tenue par C. Présence vérifiée sur `z1/pose-candidate-1213` @e7fd4bb11f, par `git grep` et `git ls-tree`. La liste est régénérée à chaque nouvelle tête de la candidate.
 
 Chaque clé s'allume par `read_from["<clé>"] = "an"`. Elle s'éteint par « aus » ou en retirant la ligne, ce qui rend l'écran d'hier.
 **Aucune clé interdite** (contrôle par script contre la liste des règles). Aucune clé de santé. La paie n'est pas touchée.
@@ -65,6 +65,7 @@ Décision de Z1 (13.12, 12:36) : la pose qui vient porte la candidate ; les clé
 | 27 p | `zwilling:warum_erstes_1213` | — | — | **absente** | **non** | N4 (ligne 208) |
 | 27 q | `zwilling:regler_eine_seite_1213` | — | — | **absente** | **non** | J2 (ligne 213, portes existantes) |
 | 27 r | `zwilling:material_lehren_1213` | — | — | **absente** | **non** | N4 (ligne 130) |
+| 27 s | `zwilling:notation_im_rang_1213` | — | — | **absente** | **non** | t3 (ligne 163) — allumée par ordre de la propriétaire (Z1 15:28) |
 | 27 k | `zwilling:q5_t7_1213` | 4 (ein_zustand) | 627100 **absente** | **absente** | **non** | t7 (lignes Q5 : 347, puis 332-349) |
 
 Plus, en pose 2 : les migrations 640100 à 640700 du 3e tour de `zwilling:q6_konzept_1213` (HF3, sur la fusion depuis le squash 0fe73177e9) et 640800 (HF3 405cff162b, pas encore fusionnée), et le code des branches pas encore fusionnées sous des clés déjà en pose 1 (J2 sous `ma:zwilling_einfach_1213`, Q3 sous `zwilling:raccord_36_1213`). Sans elles, ces clés allumées donnent l'état de la candidate.
@@ -93,6 +94,7 @@ Contrôle sur `z1/zwilling-fusion-1213` @eaa2884f34 (même méthode). Une clé �
 | 27 p | `zwilling:warum_erstes_1213` | **pas encore fusionnée** | **non** | — | N4 (ligne 208) |
 | 27 q | `zwilling:regler_eine_seite_1213` | **pas encore fusionnée** | **non** | — | J2 (ligne 213, portes existantes) |
 | 27 r | `zwilling:material_lehren_1213` | **pas encore fusionnée** | **non** | — | N4 (ligne 130) |
+| 27 s | `zwilling:notation_im_rang_1213` | **pas encore fusionnée** | **non** | — | t3 (ligne 163) — allumée par ordre de la propriétaire (Z1 15:28) |
 | 27 k | `zwilling:q5_t7_1213` | **pas encore fusionnée** | **non** | — | t7 (lignes Q5 : 347, puis 332-349) |
 
 ### Migrations sur la fusion absentes de la candidate (50)
@@ -163,7 +165,7 @@ Préparation seulement : rien n'est posé ni allumé par cette session.
    - rang 27 : `n3:q2_reste_1213`
    - rang 27 j : `zwilling:objekt_unterkunft_1213`
 3. Clés déjà en pose 1 dont la fusion apporte du code neuf (aucune bascule de plus, l'état allumé change) : `fix:stundenkette_wahrheit_1213` (HF1 @623b81db2c ; lignes 29/31/44 pas encore fusionnées), `zwilling:modul_verhalten_1213` (F5b @22df5ce740), `zwilling:q6_konzept_1213` (HF3 @0fe73177e9, 640100-640700).
-4. En attente de leur branche (13) : `zwilling:ort_im_rang_1213`, `zwilling:material_warum_1213`, `zwilling:vorwoche_uebung_1213`, `josan:eine_skala_1213`, `zwilling:q3_konzept_1213`, `zwilling:material_objekt_1213`, `zwilling:impakt_mehr_1213`, `zwilling:fristen_portee_1213`, `zwilling:verteilung_sofort_1213`, `zwilling:warum_erstes_1213`, `zwilling:regler_eine_seite_1213`, `zwilling:material_lehren_1213`, `zwilling:q5_t7_1213`.
+4. En attente de leur branche (14) : `zwilling:ort_im_rang_1213`, `zwilling:material_warum_1213`, `zwilling:vorwoche_uebung_1213`, `josan:eine_skala_1213`, `zwilling:q3_konzept_1213`, `zwilling:material_objekt_1213`, `zwilling:impakt_mehr_1213`, `zwilling:fristen_portee_1213`, `zwilling:verteilung_sofort_1213`, `zwilling:warum_erstes_1213`, `zwilling:regler_eine_seite_1213`, `zwilling:material_lehren_1213`, `zwilling:notation_im_rang_1213`, `zwilling:q5_t7_1213`.
 5. Migrations attendues des branches pas encore fusionnées (numéros fixés par Z1, 14:42), à poser après les 50 ci-dessus, dans l'ordre des noms :
    - `20261213640700` : HF3 le REND au texte fusionné (aucun changement par rapport à la fusion) ;
    - `20261213640800` : HF3, ligne 159 (simulation d'un événement N3) ;
@@ -183,12 +185,12 @@ Préparation seulement : rien n'est posé ni allumé par cette session.
    - `20261213700000` : F2b (Leitstand), entre par la branche de HF3 (merge de F2b) ; contrainte des sortes corrigée en union avec 730400 (conflit trouvé par t6 69502c7702, HF3 fait foi) ; t6 Q7q : une table sans classe tabellen_klassen, à corriger par HF3 ;
    - `20261213731200` : t2, ligne 68 (q2_frist_rejeu, lecture seule) — cb5d0b97f0, conforme t6 ef670e15c7 ;
    - `20261213731400` : N3, lignes 19 et 94 (Krankmeldung ⇒ Ausfall sans motif ⇒ remplacement, sans clé santé) — ordre de la propriétaire, pas encore poussée ;
-   - `20261213736100` : HF1, ligne 13 (zwilling_profilziel_soll, search_path vide) — 594453de7d ; numéro confirmé par Z1 (15:17) ; t6 Q7q : une table sans classe tabellen_klassen (werksreset refusé), à corriger par HF1 ;
+   - `20261213736100` : HF1, ligne 13 (zwilling_profilziel_soll, search_path vide) — 594453de7d ; numéro confirmé par Z1 (15:17) ; classe tabellen_klassen « system » ajoutée par HF1 789e434a13 (fichier non posé, correction en place) ;
    - `20261213740100` : HF2, ligne 9 (zwilling_q1_glocke_anker : insert dans zwilling_anker, on conflict do nothing) — pas encore poussée.
 
 Audit t6 Q7q (ea3ef19577) : arbre fusionné q7c 18/20 ; rouges : tabellen_klassen de 736100 (HF1) et de 700000 (F2b via HF3).
 Audit t6 Q7n (a6ac8ec39b) : conformes 640700 (rendue), 696150, 696200, 696300, 730200, 730300, 730700, 730800 ; arbre fusionné q7c 17/19 (Q7o edc3212fc2) : rouges 730500 (search_path, corrigée depuis par Z1 5913c07b92, à réauditer) et la sorte « plan » (730400 × 700000) ; à auditer : 730400 corrigée (union des sortes), 700000 (F2b via HF3), 730500 corrigée, 730900, 731000, 740100 ; 730600 conforme (t6, + 2328ebb9c3).
 
-Toutes les clés neuves vont en pose 2, sauf la clé propre de la ligne 163 (Notation → classement des candidats, t3) : elle reste éteinte et son allumage est la décision de la propriétaire (Z1, 14:53) : `zwilling:notation_im_rang_1213`, t3 9a6851a102. `zwilling:material_klassement_1213` est retirée (t3 f80b14ce87 : le tri passe sous `zwilling:q3_konzept_1213`).
+Toutes les clés neuves vont en pose 2, allumées — y compris `zwilling:notation_im_rang_1213` (ligne 163, t3 9a6851a102) : la propriétaire accorde toutes les autorisations (Z1, 15:28). Les clés interdites restent hors allumage, sauf ordre explicite de la propriétaire nommant la clé. La ligne 338 (Arbeitsunfall → GF) s'allume par `zwilling:modul_verhalten_1213`, déjà en pose 1 : son code (F5b 9752217967) arrive avec la fusion. `zwilling:material_klassement_1213` est retirée (t3 f80b14ce87 : le tri passe sous `zwilling:q3_konzept_1213`).
 
 Q7c est rouge sur l'arbre fusionné tant que 730700, 730500 (corrigée) et 696150 ne sont pas versées : c'est voulu (Z1, 14:48).
