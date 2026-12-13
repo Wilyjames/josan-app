@@ -329,6 +329,7 @@ export const ECHTZEIT_OHNE_LESER = [
   "ln:struktur_1203",
   "ln:versand_spur_1204",
   "ln:versand_text_1204",
+  "ln:versand_vorschau_voll_1212",
   "ln:zeitraum_baustelle",
   "lohn:abrechnung_loeschen_glocke_1121",
   "lohn:abrechnungen_gruppen",
