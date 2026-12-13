@@ -628,7 +628,7 @@ const _kettenRoh = {
     if (!def) return kRefus("unbekannte_kette", { kette: txt(kette) });
     return {
       vorschau: kettenVorschau(def, {
-        darfBereich: darfBereichFuer(drole), sammelErlaubt: SAMMEL_JA_ERLAUBT,
+        darfBereich: darfBereichFuer(drole), sammelErlaubt: SAMMEL_JA_ERLAUBT, hand: await eineHandLesen(),   // Z1 fix 4 (zwilling:alle_sinne_1213 ; AUS : null, sans appel)
       }),
       sammelJaErlaubt: SAMMEL_JA_ERLAUBT,
     };
@@ -839,7 +839,7 @@ const _kettenRoh = {
     if (!def) return kRefus("unbekannte_kette", { kette: txt(k.kette) });
     const { rolle } = handelnde(von, drole);
     const plan = sammelFreigabe(def, {
-      darfBereich: darfBereichFuer(rolle), sammelErlaubt: SAMMEL_JA_ERLAUBT,
+      darfBereich: darfBereichFuer(rolle), sammelErlaubt: SAMMEL_JA_ERLAUBT, hand: await eineHandLesen(),   // Z1 fix 4 : le même niveau que l'aperçu
     });
     const r = await _kettenRoh.freigeben({
       ketteId: id, schritte: plan.freigegeben, von, drole, jetzt, sammel: true,
@@ -942,7 +942,7 @@ const _kettenRoh = {
         am,
       } : s)),
     };
-    await sSet(KETTEN_KEY, frisch.map((x) => (x.id === id ? neu : x)));
+    await sSet(KETTEN_KEY, frisch.map((x) => (x.id === id ? neu : x))); eineHandMessen(kFrisch.kette, d.nr, id, rang, stand);   // Z1 fix 4 : l'historique du Regler (AUS : rien ne part ; jamais d'exception)
     await spure({
       aktion: r && r.ok ? "kette_schritt_erledigt" : "kette_schritt_fehlgeschlagen",
       akteur: person, rolle: DROLE_LABEL[rolle] || rolle, ref: id,
@@ -1307,3 +1307,6 @@ async function ersatzSiehtSchicht(ktx, woche) {
       bi: Number(k.block), pi: k.pi == null ? null : Number(k.pi) }) === true;
   } catch (e) { console.warn("[kette] Sichtbarkeit des Ersatzes nicht gelesen", e); return null; }
 }
+
+// Z1 · fix 4 (13.12.2026) — « une seule main » (zwilling:alle_sinne_1213) : import EN FIN de fichier (hissé).
+import { eineHandLesen, eineHandMessen } from "./eineHand.js";

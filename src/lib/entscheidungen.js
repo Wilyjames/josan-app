@@ -1117,7 +1117,7 @@ export function entscheidungRang(e, jetzt) {
     const stunden = (start - now) / STUNDE;
     if (stunden <= 0) rang += RANG_ABFAHRT_LAEUFT;
     else if (stunden <= 24) rang += Math.round(RANG_ABFAHRT_24H - stunden * 10);
-    else if (stunden <= 72) rang += Math.round(RANG_ABFAHRT_72H - stunden);
+    else if (stunden <= fristWirkt("vorwarnung", "abfahrt", 72, { einheit: "stunden" })) rang += Math.max(0, Math.round(RANG_ABFAHRT_72H - stunden));   // Z1 (13.12) zwilling:fristen_wirken_1213 : la fenêtre réglée (AUS : 72 h, à l'identique)
   }
 
   // ② L'IMPACT.
@@ -1726,3 +1726,52 @@ export const C2_REGELN = Object.freeze([
 ]);
 /** Compte au menu ? Une règle `pastille: false` (TB C2) jamais. */
 function mitPastille(e) { const r = e && regelVon(e.regel); return !r || r.pastille !== false; }
+import { fristWirkt } from "../modules/zwillingRegler/leitstand/fristenWirken.js";   // Z1 (13.12) : clé zwilling:fristen_wirken_1213 — import en bas (aucune ligne décalée)
+
+/** Z1 · CORRECTIF (13.12.2026, clé zwilling:profil_regelkreis_1213, déjà allumée) — CE QUE MESURE UN OBJECTIF DE PROFIL.
+ *  Depuis l'étape 8, le catalogue seul distribue : un profil peut ne plus recevoir le fait qui mesure son objectif, et sa
+ *  file vide disait « erreicht » à tort. Pour chaque règle demandée : `gibt` — la file de CE profil la reçoit-elle (le
+ *  même chemin que `entscheidungenFuer` : catalogue + Vertretung, ou le chemin d'hier) ; `gemessen` — une de ses sources
+ *  a répondu ; `faelle` / `stunden` — ce que la file ENTIÈRE en compte, en lecture seule (aucun texte, aucun nom, aucune
+ *  personne : un compte et des heures). Les droits restent ceux du profil réel : une règle qu'il n'a pas le droit de
+ *  voir, ou un fait de paie et d'absence hors de son écran, n'est pas compté (`gemessen: false` → « nicht gemessen »). */
+const REGELKREIS_FILE = new WeakMap();
+export function regelkreisLesen(profil, regeln, welt, nurRechtEin = nurRechtAn()) {
+  const p = text(profil);
+  const out = {};
+  const liste = Array.isArray(regeln) ? [...new Set(regeln.map(text).filter(Boolean))] : [];
+  if (!istProfil(p) || !welt || typeof welt !== "object") return out;
+  let alle = REGELKREIS_FILE.get(welt);   // un même monde n'est jugé qu'une fois (la Lage se redessine souvent)
+  if (!alle) { alle = entscheidungen(welt); REGELKREIS_FILE.set(welt, alle); }
+  const erreichbar = new Set(ansichtenVon(p));
+  const kat = katalogVerteilung();
+  const rueckbau = rueckbauAn();
+  const aktiv = new Set(regelnMitSchalter().map((x) => x.regel));   // une règle dont la clé est AUS ne produit rien : elle ne mesure rien
+  for (const code of liste) {
+    const r = regelVon(code);
+    if (!r) { out[code] = { gibt: false, gemessen: false, faelle: null, stunden: null }; continue; }
+    const darf = regelDarf(r, p, nurRechtEin);
+    const geschuetzt = ZWILLING_GESCHUETZT.includes(r.regel);
+    const alt = erreichbar.has(zielFuer(code, p)) && darf;
+    let gibt;
+    if (!kat) gibt = alt;
+    else {
+      const altWeg = !rueckbau || geschuetzt || katalogProfileFuerRegel(code, kat) === null;
+      if (altWeg && alt) gibt = true;
+      else if (!darf || geschuetzt) gibt = false;
+      else {
+        const empf = empfangsProfile(p, kat);
+        const kl = katalogProfileFuerRegel(code, kat) || [];
+        const via = empf.some((q) => kl.includes(q)) || empf.slice(1).some((q) => new Set(ansichtenVon(q)).has(zielFuer(code, q)));
+        gibt = via && (erreichbar.has(zielFuer(code, p)) || erreichbar.has(ZWILLING_HEIM));
+      }
+    }
+    const eigene = alle.filter((e) => e.regel === code);
+    const gemessen = darf && (!geschuetzt || alt) && eigene.length > 0 && !eigene.some((e) => e.nichtGemessen);
+    const leer = darf && (!geschuetzt || alt) && aktiv.has(code) && !eigene.length && r.quellen.some((q) => quelleLesen(welt[q]).art !== "stumm");
+    if (!gemessen && !leer) { out[code] = { gibt, gemessen: false, faelle: null, stunden: null }; continue; }
+    out[code] = { gibt, gemessen: true, faelle: eigene.reduce((s, e) => s + (Number.isFinite(e.anzahl) && e.anzahl > 0 ? Math.trunc(e.anzahl) : 1), 0),
+      treffer: eigene.map((e) => ({ regel: code, anzahl: e.anzahl, stunden: e.stunden })) };
+  }
+  return out;
+}

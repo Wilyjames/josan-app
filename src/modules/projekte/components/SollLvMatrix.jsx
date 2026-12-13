@@ -57,7 +57,7 @@ export const SOLL_LV_CSS = `
 .pj-sl-kopf>small{font-size:var(--fs-xs);color:var(--tx-muted);letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;line-height:1.15}
 .pj-sl-gruppe[data-art=pool] .pj-sl-kopf{border-bottom-color:color-mix(in srgb,var(--akzent) 45%,var(--linie))}
 .pj-sl-gruppe[data-art=zulage] .pj-sl-kopf{border-bottom-color:color-mix(in srgb,var(--st-info,var(--akzent)) 45%,var(--linie))}
-.pj-sl-tag{align-self:center;justify-self:center;max-width:100%;box-sizing:border-box;padding:2px 8px;border-radius:999px;font-size:11px;line-height:1.35;font-weight:600;letter-spacing:.01em;text-align:center;color:var(--tx-muted);background:color-mix(in srgb,var(--tx-muted) 10%,transparent);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pj-sl-tag{align-self:center;justify-self:center;max-width:100%;box-sizing:border-box;padding:2px 8px;border-radius:999px;font-size:var(--fs-xs);line-height:1.35;font-weight:600;letter-spacing:.01em;text-align:center;color:var(--tx-muted);background:color-mix(in srgb,var(--tx-muted) 10%,transparent);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .pj-sl-tag[data-art=pool]{color:var(--akzent-tx,var(--akzent));background:color-mix(in srgb,var(--akzent) 11%,transparent)}
 .pj-sl-tag[data-art=zulage]{color:var(--st-info,var(--akzent));background:color-mix(in srgb,var(--st-info,var(--akzent)) 11%,transparent)}
 .pj-sl-tag[data-art=eigen]{color:var(--tx-body);background:color-mix(in srgb,var(--tx-body) 8%,transparent)}
@@ -91,7 +91,7 @@ export const SOLL_LV_CSS = `
  .pj-sl-kopf{grid-column:1/2;flex-direction:row;align-items:baseline;justify-content:flex-start;gap:6px;padding:0;border:0;align-self:center}
  .pj-sl-tag{grid-column:2/4;justify-self:end;align-self:center;text-align:right;-webkit-line-clamp:3}
  .pj-sl-zelle{display:flex;flex-direction:column;gap:4px}
- .pj-sl-mlbl{position:static;width:auto;height:auto;overflow:visible;clip:auto;display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--tx-muted)}
+ .pj-sl-mlbl{position:static;width:auto;height:auto;overflow:visible;clip:auto;display:inline-flex;align-items:center;gap:3px;font-size:var(--fs-xs);font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--tx-muted)}
 }
 @media (prefers-reduced-motion:reduce){.pj-sl-meter>i,.sec .pj-sl .pj-sl-zelle .inp.cell{transition:none}}
 `;

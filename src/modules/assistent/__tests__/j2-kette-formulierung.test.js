@@ -18,7 +18,7 @@ describe("J2 — la chaîne dans l'écran de Josan", () => {
     const e = frageStellen("Was ist der Engpass?", { drole: "chefin" }, zwillingWelt());
     const f = formulieren(e, "de");
     expect(f.art).toBe("antwort");
-    expect(f.saetze[0].text).toMatch(/^Engpass der Kette: 5\. Nachgewiesen/);
+    expect(f.saetze[0].text).toMatch(/^Engpass: 5\. Nachgewiesen — 30 Std\./);
     expect(f.saetze.some((s) => /Baustelle Muster: 30 Std\. verloren an Nachgewiesen/.test(s.text))).toBe(true);
     expect(f.gesten[0]).toMatchObject({ art: "navigation", ziel: { view: "lage", anker: "zwilling.stundenkette" } });
   });

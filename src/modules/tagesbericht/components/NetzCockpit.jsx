@@ -44,7 +44,7 @@ import EskalationVerantwortungKarte from "./EskalationVerantwortungKarte.jsx"; i
 import VerteilungKarte from "./VerteilungKarte.jsx"; import { verteilungHier } from "../zwillingVerteilung.js";   // M10-A4 (04.12) lot T16 zwilling-verteilung (clé AUS : jamais monté)
 import ProfilVerteilungKarte from "./ProfilVerteilungKarte.jsx"; import { profilVerteilungHier } from "../profilVerteilung.js";   // M3-P3 (07.12) lot 3 profil « Profil-Verteilung (v2) » (clé netz:profil_verteilung_1207 AUS : jamais monté)
 import Stufe3VorschlagKarte from "./Stufe3VorschlagKarte.jsx"; import { stufe3VorschlagAn, stufe3VorschlagDarf } from "../stufe3Vorschlag.js";   // M10-A3 (04.12) lot T14 : « Alles auf Stufe 3 außer Lohn und Geld » (clé netz:stufe3_vorschlag_1204 AUS : jamais monté)
-import SignalKanalKarte from "./SignalKanalKarte.jsx"; import { signalKanalAn } from "../zwillingSignalKanal.js";   // M10-A14 (04.12) lot t6b Kanal und Ruhezeiten (clé netz:signal_kanal_1204 AUS : jamais monté)
+import SignalKanalKarte from "./SignalKanalKarte.jsx"; import { signalKanalAn } from "../zwillingSignalKanal.js"; import { conceptResteAn as netzErledigtWahrAn } from "../../zwillingRegler/conceptReste/schalter.js"; import { netzAllesErledigtWahr } from "../../zwillingRegler/conceptReste/wahrheit.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx"; /* N1 (13.12) : « Nicht gelesen » au lieu de « Alles erledigt » */ /* Z1 C-reste (13.12) : « Alles erledigt » seulement si vrai (zwilling:concept_reste_1213 ; AUS : hier) */   // M10-A14 (04.12) lot t6b Kanal und Ruhezeiten (clé netz:signal_kanal_1204 AUS : jamais monté)
 
 // M10-V5 (04.12) porte visuelle — « Was wäre » COMPLET (clé zwilling:was_waere_komplett_1204 AN) : en-tête, boutons de scénario
 // (décision M10 65 : nouvelle empreinte AN explicite dans zwilling-was-waere-komplett-1204-aus ; AUS à l'octet), formulaire et résultat ; DEUX graisses
@@ -361,11 +361,11 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
         </div>
         <div style={{ display: "grid", gap: "var(--sp-2)", gridTemplateColumns: "repeat(auto-fit, minmax(72px, 1fr))", minWidth: 0 }} data-cockpit="zahlen" aria-hidden="true">
           {zahl(sicht.zahlen.erledigt, "Heute erledigt")}
-          {zahl(sicht.zahlen.warten, "Wartet auf dich")}
+          {zahl(sicht.gelesen && sicht.gelesen.warten === false && !sicht.warten.length ? "–" : sicht.zahlen.warten, "Wartet auf dich")}
           {zahl(sicht.zahlen.probleme, "Probleme")}
         </div>
         <p data-cockpit-zeile="" style={S.nurVorlesen}>
-          {tt("Heute erledigt")}: {sicht.zahlen.erledigt} · {tt("Wartet auf dich")}: {sicht.zahlen.warten} · {tt("Probleme")}: {sicht.zahlen.probleme}</p>
+          {tt("Heute erledigt")}: {sicht.zahlen.erledigt} · {tt("Wartet auf dich")}: {sicht.gelesen && sicht.gelesen.warten === false && !sicht.warten.length ? "–" : sicht.zahlen.warten} · {tt("Probleme")}: {sicht.zahlen.probleme}</p>
       </div>
 
       <div aria-live="polite" aria-atomic="true">
@@ -373,9 +373,13 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
       </div>
 
       {/* Wartet auf dich */}
-      {!laedt && !warten.length ? (
+      {!laedt && !warten.length && sicht.gelesen && sicht.gelesen.warten === false ? (
+        <div style={S.bereich} data-cockpit="warten" data-cockpit-nicht-gelesen="">
+          <LeseFehlerHinweis fehler onErneut={laden} text={tt(T.warten_nicht_gelesen)} className="tb-hinweis" />
+        </div>
+      ) : !laedt && !warten.length ? (
         <div style={S.bereich} data-cockpit="warten">
-          <p style={S.leerGross} data-cockpit-leer="">{li ? ohneEmoji(tt(T.leer)) : tt(T.leer)}</p>
+          <p style={S.leerGross} data-cockpit-leer="">{netzErledigtWahrAn() && !netzAllesErledigtWahr(sicht) ? tt("Nichts wartet auf dich — aber nicht alles ist erledigt.") : li ? ohneEmoji(tt(T.leer)) : tt(T.leer)}</p>
         </div>
       ) : (
         <div style={S.bereich} data-cockpit="warten">
@@ -406,7 +410,7 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
       )}
 
       {/* Läuft gerade */}
-      {!sicht.laufen.length && !sicht.netzLaeuft ? leereZeile("🔄", T.laufen_titel, 0, T.laufen_leer, "laufen") : (
+      {!sicht.laufen.length && !sicht.netzLaeuft ? leereZeile("🔄", T.laufen_titel, sicht.gelesen && sicht.gelesen.laufen === false ? "–" : 0, sicht.gelesen && sicht.gelesen.laufen === false ? T.laufen_nicht_gelesen : T.laufen_leer, "laufen") : (
         <div style={S.bereich} data-cockpit="laufen">
           <h3 style={S.h}>{netzIc("🔄 ", li)}{tt(T.laufen_titel)} ({sicht.laufen.length + (sicht.netzLaeuft || 0)})</h3>
           <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-cockpit-was="">{tt(T.laufen_was)}</p>

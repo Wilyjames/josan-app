@@ -32,7 +32,16 @@ export const BADGE = {
 
 /** Tous les éléments à faire, à plat, dans un même format ; les étapes du moteur déjà listées par la lecture du jumeau
  *  (même Ablauf, même n°, même titre) ne sont pas répétées. */
-export function fokusEintraege({ schritte = [], netz = [], auftraege = [], katalog = [] } = {}, heute = "") {
+export function fokusEintraege({ schritte = [], netz = [], auftraege = [], katalog = [], nurKatalog = false } = {}, heute = "") {
+  // Z1 · étape 8 (clé zwilling:alt_rueckbau_1213, avec le catalogue lu) : « Meine Schritte » lit zwilling_meine_ablaeufe
+  //  SEUL. Une étape d'hier (moteur, Netz) n'entre que si le catalogue me la donne — elle garde alors son geste ; les
+  //  autres se taisent. Les Aufträge (pas des étapes d'Ablauf) restent. `nurKatalog` faux : l'écran d'avant, à l'octet.
+  if (nurKatalog === true) {
+    const kIds = new Set(liste(katalog).map((z) => z.aufgabe_id).filter(Boolean));
+    const kSig = new Set(liste(katalog).map((z) => `${z.name}|${z.nr}|${z.titel}`));
+    schritte = liste(schritte).filter((z) => (z.aufgabe_id && kIds.has(z.aufgabe_id)) || kSig.has(`${z.name}|${z.nr}|${z.titel}`));
+    netz = liste(netz).filter((z) => kSig.has(`${z.name || z.ablauf}|${z.nr}|${z.titel}`));
+  }
   const aus = [];
   const gesehen = new Set();
   const aufgaben = new Set();   // Z1 (13.12) : une étape déjà listée n'entre pas une seconde fois par le catalogue
@@ -45,6 +54,7 @@ export function fokusEintraege({ schritte = [], netz = [], auftraege = [], katal
   for (const z of liste(netz)) {
     const name = z.name || z.ablauf;
     if (gesehen.has(`${name}|${z.nr}|${z.titel}`)) continue;
+    if (nurKatalog === true) gesehen.add(`${name}|${z.nr}|${z.titel}`);   // étape 8 : l'étape du Netz que le catalogue donne n'entre pas deux fois
     aus.push({ key: `n:${z.vorgang}`, art: "netz", z, vorgang: name, nr: z.nr, anzahl: z.anzahl, titel: z.titel || "",
       frist: iso(z.frist), meta: `${z.funktion || ""}${z.via === "profil" ? ` · ${tt("über Profil")}` : ""}` });
   }
