@@ -911,3 +911,24 @@ Réécritures **voulues** (relues, en exception) :
   - (d) 731400 : N3 ou FUSION reformule le commentaire sans nommer la clé (rien d'autre ne change).
   - (d) 620200 : exception motivée dans generalprobe, sur le modèle de 110700 (« lue comme le 01.12, service_role seul, jamais allumée »), à décider par Z1.
   - (b) : FUSION corrige l'inverse de 696000 (netz_verteilung_an → corps de 200500) et celui de 696300 (corps de 670100 corrigée).
+
+## Q7ae — passe finale sur la tête de FUSION d3a3e0af2f ; N2 ligne 150 (abb7fdf47e) ; F5b 740500 (77c775af5d)
+
+- **d3a3e0af2f** (+ q7 de t6), en UTC et en Berlin :
+  - verts : q7c, Q7t-2, q7w et **`reseau-n1-kanaele-konto-inaktiv`**. L'inverse de 696300 est **corrigé** (garde S-KOMM-10). 89ef32f351 est présent ; 20261213750000 est présent.
+  - **generalprobe n5 reste rouge**, avec les mêmes points qu'en Q7ad. Les 4 prescriptions approuvées par Z1 **ne sont pas encore sur cette tête** :
+    - (b) mon inverse 650300 corrigé (fecc963990) manque, et l'inverse de 696000 rend encore le corps de 696000 pour `netz_verteilung_an` ;
+    - (c) le motif du banc pour `netz_frist_mindest_gf` ;
+    - (d) le commentaire de 731400 et l'exception motivée de 620200.
+  - **Aucun vrai trou** : le seul (`zwilling_q1_konzept_an`) est corrigé. **Verdict de pose : en attente** de la tête suivante de FUSION, avec les 4 prescriptions et generalprobe vert.
+- **N2 abb7fdf47e** (ligne 150, `zwilling:bilanz_gemessen_1213`, client seul) : **CONFORME**.
+  - **Lecture seule** : le plan (`wochenImFenster`, même lecture qu'avant) et `state:ist`, par le stockage du client. Le serveur rend à chaque profil ce qu'il lit déjà (projections r35) : rien de neuf n'est ouvert.
+  - **Paie** : aucun calcul changé. `arbzgArbeitsMinuten` (lib/arbzg.js, pas un fichier de paie) est seulement appelé. Une Ist qui ne vit que dans la Lohnabrechnung est **comptée « nur über die Lohnabrechnung messbar »** et pas lue au-delà de sa présence. Ni lohn*, ni AbwesenheitenView, ni App.jsx, ni `supabase/`.
+  - **Sortie** : par cas (le texte du fait, déjà montré par la Bilanz), heures **agrégées sur le trupp** de la Schicht, nombres et raisons. **Aucun nom**, aucun identifiant de personne.
+  - **Profils** : la carte reste dans `BilanzWoche` (même audience qu'hier).
+  - **AUS** : la seule ligne ajoutée à `BilanzStunden` rend tôt sous la clé ; sinon la carte d'hier. Pas de hook avant ce retour : l'ordre des hooks est sûr.
+  - **stundenKetteLaden.js** : seul le mot `export` est ajouté.
+  - Bancs : 11 fichiers, **390/390 en UTC et en Berlin**.
+- **F5b 740500 @77c775af5d** : **CONFORME**.
+  - Une ligne `zwilling_anker` (`band`, `ln_fehlt` → ba5bb34441), sous la garde `herkunft ≠ inhaberin`, en `on conflict do nothing`. Elle repose sur le contrôle `art` élargi par 740400.
+  - Aucune fonction ni droit touché. L'inverse (`select 1;`) n'efface rien, et la ligne est neutralisée par la clé AUS et l'inverse de 740400.
