@@ -1,6 +1,6 @@
 # Liste d'allumage finale — prochaine pose (13.12.2026)
 
-Tenue par C. Présence vérifiée sur `z1/pose-candidate-1213` @8935d1fc92, par `git grep` et `git ls-tree`. La liste est régénérée à chaque nouvelle tête de la candidate.
+Tenue par C. Présence vérifiée sur `z1/pose-candidate-1213` @2e7314f193, par `git grep` et `git ls-tree`. La liste est régénérée à chaque nouvelle tête de la candidate.
 
 Chaque clé s'allume par `read_from["<clé>"] = "an"`. Elle s'éteint par « aus » ou en retirant la ligne, ce qui rend l'écran d'hier.
 **Aucune clé interdite** (contrôle par script contre la liste des règles). Aucune clé de santé. La paie n'est pas touchée.
@@ -18,8 +18,8 @@ Décision de Z1 (13.12, 12:36) : la pose qui vient porte la candidate ; les clé
 | 5 | `zwilling:stundenkette_1213` | — | 060000 ✓ | oui (28 fichiers) | oui |  |
 | 6 | `fix:stundenkette_wahrheit_1213` | 5 | — | oui (8 fichiers) | oui |  |
 | 7 | `zwilling:kette_premium_1213` | 5, 6 | — | oui (6 fichiers) | oui | sans 6, la vue premium montre les chiffres d'hier |
-| 8 | `zwilling:profil_regelkreis_1213` | 3 | — | oui (12 fichiers) | oui |  |
-| 9 | `zwilling:raccord_7_1213` | 4 | — | oui (9 fichiers) | oui |  |
+| 8 | `zwilling:profil_regelkreis_1213` | 3 | — | oui (13 fichiers) | oui |  |
+| 9 | `zwilling:raccord_7_1213` | 4 | — | oui (10 fichiers) | oui |  |
 | 10 | `zwilling:modul_band_1213` | — | — | oui (10 fichiers) | oui |  |
 | 11 | `zwilling:modul_verhalten_1213` | 10 | — | oui (3 fichiers) | oui |  |
 | 12 | `zwilling:ablauf_kontrolle_1213` | — | 080000 ✓ | oui (14 fichiers) | oui |  |
@@ -35,7 +35,7 @@ Décision de Z1 (13.12, 12:36) : la pose qui vient porte la candidate ; les clé
 | 22 | `ma:zwilling_einfach_1213` | — | — | oui (2 fichiers) | oui | côté Mitarbeiter (J2) |
 | 23 | `zwilling:concept_reste_1213` | 4, 13 ; 5 + 7 (drill premium) ; 10 (bande) | 170000 ✓ | oui (7 fichiers) | oui |  |
 | 24 | `zwilling:q6_konzept_1213` | 15 | 640100 **absente**, 640800 **absente** | oui (3 fichiers) | oui | pose 1 = tours 1 et 2 (code présent) ; le 3e tour (migrations 640100-640800) va en pose 2 |
-| 28 | `zwilling:premium_ueberall_1213` | — | — | oui (12 fichiers) | oui | visuel |
+| 28 | `zwilling:premium_ueberall_1213` | — | — | oui (13 fichiers) | oui | visuel |
 | 29 | `zwilling:digzw_premium_1213` | — | — | oui (3 fichiers) | oui | visuel |
 | 30 | `zwilling:fokus_premium_1213` | — | — | oui (2 fichiers) | oui | visuel |
 | 31 | `josan:antwort_premium_1213` | 1 | — | oui (4 fichiers) | oui | visuel |
@@ -86,7 +86,7 @@ Plus, en pose 2 : les migrations 640100 à 640700 du 3e tour de `zwilling:q6_kon
 
 ## Pose 2 — état exact sur la fusion
 
-Contrôle sur `z1/zwilling-fusion-1213` @eed1d773d2 (même méthode). Une clé « pas encore fusionnée » attend l'entrée de sa branche ; sa pose 2 ne peut pas partir sans elle.
+Contrôle sur `z1/zwilling-fusion-1213` @91e1d21d51 (même méthode). Une clé « pas encore fusionnée » attend l'entrée de sa branche ; sa pose 2 ne peut pas partir sans elle.
 
 | rang | clé | code sur la fusion | fiche sur la fusion | migrations de la fusion qui nomment la clé | remarque |
 |---|---|---|---|---|---|
@@ -114,7 +114,7 @@ Contrôle sur `z1/zwilling-fusion-1213` @eed1d773d2 (même méthode). Une clé �
 | 27 v | `fix:kein_falscher_null_1213` | oui (2 fichiers) | oui | — | t3 / N4 — ordre de la propriétaire : toutes les clés neuves allumées |
 | 27 y | `zwilling:plan_wirkung_1213` | oui (3 fichiers) | oui | — | N2 (ligne 202 ⑤, 36bcd1d71e + 1bc91be58a, branche z1/n2-ecrans-1213) — ordre de la propriétaire : toutes les clés neuves allumées |
 | 27 z | `zwilling:bilanz_gemessen_1213` | oui (4 fichiers) | oui | — | N2 (ligne 150, abb7fdf47e, branche z1/n2-ecrans-1213) — ordre de la propriétaire : toutes les clés neuves allumées |
-| 27 zb | `zwilling:verlauf_ehrlich_1213` | **pas encore fusionnée** | **non** | — | V394 (ligne 394 : « Noch zu wenig Verlauf » au lieu de prédire ; branche z1/v394-verlauf-1213) — ordre de la propriétaire : toutes les clés neuves allumées |
+| 27 zb | `zwilling:verlauf_ehrlich_1213` | oui (3 fichiers) | oui | — | V394 (ligne 394 : « Noch zu wenig Verlauf » au lieu de prédire ; branche z1/v394-verlauf-1213) — ordre de la propriétaire : toutes les clés neuves allumées |
 | 28 a | `zwilling:leitstand_premium_1213` | oui (11 fichiers) | oui | — | fusion (premium du Leitstand) — ordre de la propriétaire : toutes les clés neuves allumées |
 | 28 b | `verwaltung:konten_hotfix_1213` | oui (4 fichiers) | oui | — | fusion (konten hotfix, migration 680000) — ordre de la propriétaire : toutes les clés neuves allumées |
 | 28 c | `bestaetigung:woche_nur_gezeigt_1213` | oui (3 fichiers) | oui | — | fusion (Ganze Woche 9b74cff4ba) — ordre de la propriétaire : toutes les clés neuves allumées |
@@ -211,7 +211,7 @@ Toutes additives, à poser avant d'allumer les clés de la pose 2, dans l'ordre 
 - `20261213740500_zwilling_band_ln_anfordern.sql`
 - `20261213750000_q7w_search_path_rest.sql`
 
-### Séquence prête — pose 2 depuis la fusion @eed1d773d2
+### Séquence prête — pose 2 depuis la fusion @91e1d21d51
 
 Préparation seulement : rien n'est posé ni allumé par cette session.
 
@@ -241,6 +241,7 @@ Préparation seulement : rien n'est posé ni allumé par cette session.
    - rang 27 v : `fix:kein_falscher_null_1213`
    - rang 27 y : `zwilling:plan_wirkung_1213`
    - rang 27 z : `zwilling:bilanz_gemessen_1213`
+   - rang 27 zb : `zwilling:verlauf_ehrlich_1213`
    - rang 28 a : `zwilling:leitstand_premium_1213`
    - rang 28 b : `verwaltung:konten_hotfix_1213`
    - rang 28 c : `bestaetigung:woche_nur_gezeigt_1213`
@@ -251,7 +252,7 @@ Préparation seulement : rien n'est posé ni allumé par cette session.
    - rang 27 w : `zwilling:lohn_pruefung_1213`
    - rang 27 k : `zwilling:q5_t7_1213`
 3. Clés déjà en pose 1 dont la fusion apporte du code neuf (aucune bascule de plus, l'état allumé change) : `fix:stundenkette_wahrheit_1213` (HF1 : lignes 11-13, 29, 31, 44, 161 ; HF2 « Meine Ziele » 14fc8ab14f), `zwilling:modul_verhalten_1213` (F5b, dont 338), `zwilling:q6_konzept_1213` (HF3, 640100-640800, 730300, 730400), `zwilling:fristen_wirken_1213` (HF1 ligne 12) — vérifier l'état à chaque tête de fusion.
-4. En attente de leur branche (1) : `zwilling:verlauf_ehrlich_1213`.
+4. En attente de leur branche (0) : .
 5. Migrations des branches de lot (numéros fixés par Z1) — chacune marquée « sur la fusion » si elle est déjà dans les 81 ci-dessus, sinon « attendue » :
    - `20261213640700` : HF3 le REND au texte fusionné (aucun changement par rapport à la fusion) ; — **sur la fusion**
    - `20261213640800` : HF3, ligne 159 (simulation d'un événement N3) ; — **sur la fusion**
@@ -278,7 +279,7 @@ Préparation seulement : rien n'est posé ni allumé par cette session.
 
 Correctif Z1 9d6d037099 (z1/fusion-fixes-1213) : 670100, garde S-KOMM-10 rendue (rouge de sécurité trouvé par t1). t6 Q7y (c916af158a) : t7 @0f9a68cd2d conforme.
 **INCIDENT PROD (Z1, 13.12 16:58 UTC)** : l'app de la propriétaire a planté sur téléphone (limite d'erreur « Dieser Bereich konnte nicht geladen werden ») juste après l'allumage du groupe 3 de la pose 1. Z1 a remis sur « aus » les 20 clés allumées l'après-midi (G1, G2, G3) ; l'app remarche, paie identique ; les 11 clés du matin restent « an ». PORTE-3 cherche la clé en cause en local. Z1 (17:08) confirme : la pose 2 attend la cause. Clés en cause possibles : G1 josan:voll_handeln_1213, fix:stundenkette_wahrheit_1213, zwilling:raccord_7_1213, zwilling:modul_verhalten_1213, zwilling:alle_sinne_1213 ; G2 zwilling:kette_premium_1213, zwilling:leitstand_voll_1213, zwilling:fristen_wirken_1213, zwilling:katalog_ueberall_1213, zwilling:raccord_36_1213 ; G3 zwilling:regler_premium_1213, josan:wissen_kette_1213, ma:zwilling_einfach_1213, zwilling:concept_reste_1213, zwilling:q6_konzept_1213. **Suspect reproduit par C (17:15, candidate 71bdb31a92)** : `ma:zwilling_einfach_1213` — `src/modules/maHeute/components/DeinStand.jsx:121-122` lit `sm.fahrzeug.du` hors du try ; `schichtModell` (`src/lib/planNachricht.js:222`) rend un objet sans `fahrzeug` pour une Schicht qui n'a pas lieu, et `nextShifts` garde « Ausfallschicht bezahlt » (wirk.zaehlt) ⇒ TypeError dans MaHeute (accueil du Mitarbeiter). Même code sur la fusion 71c11dfa94 (introduit par 51c2b19d9a). Transmis à PORTE-3. **Correctifs sur la candidate (Z1 17:25)** : 30cba4f30a (useSinnMelden/sinnAbgleichen passent par sinnBauen : un sens ne casse jamais l'écran) + 7753802f0f (DeinStand ne lit plus sm.fahrzeug quand la Schicht n'a pas lieu). t6 Q7ac (140551180b) : les deux CONFORMES, aucun constat perdu sur source valide, paie non touchée, 691/691 UTC et Berlin. Staging en cours ; prod après le verdict local de PORTE-3 ; à verser aussi dans la fusion.
-**Ordre de la propriétaire (13.12, ~19:50)** : « 394, 187 et 214 doivent être finis maintenant ». Réponse de Z1 (20:06) : 394 → t6 conforme avec 1 prescription, puis FUSION verse ; 187 → Z1 lance la vérification profil par profil sur la prod actuelle (procédure de C : 15 profils du bureau, Lage « Mein Regelkreis », Leitstand et Regler pour chefin/master, critères a-f) ; 214 → Z1 GARDE le délai d'une semaine (rappel du 20.12 ; la règle M4.8 sert à attraper les erreurs tardives) et en informe lui-même la propriétaire. **Puis (Z1 20:12), décision de la propriétaire : une simulation complète remplace la semaine** — R214 : inventaire, simulation avec les 1007 clés de prod avant/après, retrait derrière alt_rueckbau_1213 ; rappel du 20.12 gardé a posteriori. 187 relevée par R187 en local sur le code et les clés de prod. PROD = 8935d1fc92 depuis 20:04Z (mise en page du Regler) ; hotfix PORTE-3 en test.
+**Ordre de la propriétaire (13.12, ~19:50)** : « 394, 187 et 214 doivent être finis maintenant ». Réponse de Z1 (20:06) : 394 → t6 conforme avec 1 prescription, puis FUSION verse ; 187 → Z1 lance la vérification profil par profil sur la prod actuelle (procédure de C : 15 profils du bureau, Lage « Mein Regelkreis », Leitstand et Regler pour chefin/master, critères a-f) ; 214 → Z1 GARDE le délai d'une semaine (rappel du 20.12 ; la règle M4.8 sert à attraper les erreurs tardives) et en informe lui-même la propriétaire. **Puis (Z1 20:12), décision de la propriétaire : une simulation complète remplace la semaine** — R214 : inventaire, simulation avec les 1007 clés de prod avant/après, retrait derrière alt_rueckbau_1213 ; rappel du 20.12 gardé a posteriori. 187 relevée par R187 en local sur le code et les clés de prod. R214 en cours sur `z1/r214-rueckbau-1213` (73e24ccd27 : retrait de la carte « Verteilung übernehmen » derrière zwilling:alt_rueckbau_1213 ; tête 6996444380) — la simulation avec les 1007 clés est attendue. PROD = 8935d1fc92 depuis 20:04Z (mise en page du Regler) ; hotfix PORTE-3 en test.
 Audit t6 final (rapport 8c56e2ea35) : FUSION @2888d602fc CONFORME — generalprobe n5 et tous les bancs q7 44/44 UTC et Berlin, aucun trou ouvert.
 **Passe ÉCRANS pose 2 (N2, 63ad7b57d5, branche z1/n2-ecrans-1213)** : sur la fusion d3a3e0af2f avec les 64 clés pose 1+2, chefin et master (390 à 2560) → 1er clic « Lage » = « Dieser Bereich konnte nicht geladen werden » (TypeError reading 'regeln' dans profilZieleVoll) quand `zwilling:q1_konzept_1213` et `zwilling:messung_alles_1213` sont allumées ensemble (extraZiele absents de d.ziele). Correctif d'une ligne (leitstand/ziele.js:332), clé éteinte à l'octet ; banc n2-pose2-ecrans-1213/q1-mal-messung rouge sans, vert avec (UTC et Berlin). **La pose 2 ne doit pas partir sans ce commit.** (versé dans la fusion depuis.) Passe ÉCRANS (b), versée dans la fusion : 6b6a82e989 (l'app Mitarbeiter ne frappe plus aux portes du bureau, 403) + 8388635a6d (Projekte n'appelle plus bautagebuch_liste refusée ; banc de combinaison des 64 clés). N2 signale aussi 6 rouges déjà présents sur la base (q1-fristen, q1-kapitel-1, q1-kapitel-3, q4-kapitel-9-11), non touchés.
 **POSE 1 ENTIÈREMENT ALLUMÉE EN PROD (Z1, 18:26)** sur 7753802f0f : G1 17:44Z, G2 18:04Z, G3 18:13Z, G4 18:21Z — les 31 clés sont « an ». Paie IDENTIQUE à chaque groupe, photo paie d5364759… inchangée, carte = cible (EGAL 1527), cloches 0, err24 0 erreur. Pose 2 : FUSION fusionne z1/pose-candidate-1213 dans sa tête (16 commits de la prod lui manquaient).
