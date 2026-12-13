@@ -57,7 +57,7 @@ import { nkSichtbarFuer, nkStatus, nkOffeneSchritte } from "../audit/nichtkonfor
 import { SPERRE } from "../../modules/einsatzsteuerung/logic.js";
 import { wasFehlt } from "../../modules/zeitbefund/logic.js";
 import { LN_AKZEPTIERT_ST } from "../../modules/ln/logic.js";
-import { lnWarteschlange, warteschlangeBilanz, dossierMeta } from "../../modules/ln/dossier.js"; import { wissenAn } from "./wissen/vertrag.js"; import { wissenStellen, domainErkennen, ALLE_DOMAENEN } from "./wissen/stellen.js"; /* JOSAN VOLL (Z1, 13.12.2026) */ import { istBuero } from "../einsatzbereich.js";
+import { lnWarteschlange, warteschlangeBilanz, dossierMeta } from "../../modules/ln/dossier.js"; import { wissenAn } from "./wissen/vertrag.js"; import { wissenStellen, domainErkennen, ALLE_DOMAENEN, KETTE_DOMAENEN } from "./wissen/stellen.js"; /* JOSAN VOLL (Z1, 13.12.2026) */ import { istBuero } from "../einsatzbereich.js";
 
 const txt = (v) => clean(v == null ? "" : String(v));
 
@@ -1208,7 +1208,7 @@ export const FRAGEN = Object.freeze({
 export const ansichtFuerFrage = (id) => {
   const d = FRAGEN[String(id || "")];
   if (d && d.ansicht) return d.ansicht;
-  const w = /^wissen:/.test(String(id || "")) ? ALLE_DOMAENEN.find((x) => `wissen:${x.id}` === String(id)) : null;   // JOSAN VOLL (Z1, 13.12.2026) : le Relais d'un domaine va au profil qui porte sa vue
+  const w = /^wissen:/.test(String(id || "")) ? [...ALLE_DOMAENEN, ...KETTE_DOMAENEN].find((x) => `wissen:${x.id}` === String(id)) : null;   // J2 : + les domaines de la chaîne ; JOSAN VOLL (Z1, 13.12.2026) : le Relais d'un domaine va au profil qui porte sa vue
   return w && w.ansicht ? [].concat(w.ansicht)[0] : null;
 };
 

@@ -6,6 +6,8 @@
 //  ?f=<Frage>   posée à l'ouverture (setter natif + input, puis clic sur « Fragen »)
 //  ?rolle=chefin (défaut) · ?rolle=ma : le Mitarbeiter (drole null, sa personne) · ?rolle=unterkunft …
 //  ?dark=1 · ?an=0 : clé éteinte (l'écran d'hier)
+//  ?kette=1 : J2 (13.12.2026) — allume aussi josan:wissen_kette_1213 et Mein Regelkreis (zwilling:profil_regelkreis_1213) :
+//             « Was ist der Engpass? », « Wie steht mein Regelkreis? », « Warum ist Nachgewiesen rot? »…
 //  Source volontairement NON lue : kfProjekte (« Welche Projekte laufen gerade? » → « noch nicht gelesen »).
 // ============================================================
 import { createRoot } from "react-dom/client";
@@ -21,7 +23,8 @@ setDemo(true);
 if (q.get("dark") === "1") document.documentElement.dataset.theme = "dark";
 const karte = { "tagesbericht:modul": "an", "zwilling:mein_zwilling_1205": "an", "zwilling:stundenkette_1213": "an",
   "zwilling:ablauf_kontrolle_1213": "an", "zwilling:ein_zustand_1213": "an", "zwilling:katalog_verteilung_1213": "an", "zwilling:regler_1213": "an",
-  ...(AN ? { "josan:wissen_voll_1213": "an" } : {}) };
+  ...(AN ? { "josan:wissen_voll_1213": "an" } : {}),
+  ...(AN && q.get("kette") === "1" ? { "josan:wissen_kette_1213": "an", "zwilling:profil_regelkreis_1213": "an" } : {}) };
 schalterLeserSetzen(() => karte);
 _readFromFuerBank(karte);
 const s = document.createElement("style");
