@@ -23,6 +23,7 @@ import { ketteVoll, verlusteJeGlied, anteileAusHistorie, sollJeGliederVoll, prof
 import { ausnahmen, zustandKacheln, ZEITRAEUME, zeitraumFenster } from "./ausnahmen.js";
 import { leitstandPorten, refusText, useLeitstandDaten } from "./laden.js";
 import { leitstandAn } from "./schalter.js";
+import { premiumUeberallAn } from "../premium/schalter.js"; import LeitstandPremium from "../premium/LeitstandPremium.jsx";   // Z1 D1 (13.12)
 
 export const LS_TITEL = "Leitstand";
 const nf = (x, d = 1) => new Intl.NumberFormat("de-DE", { maximumFractionDigits: d }).format(x);
@@ -137,6 +138,7 @@ export function LeitstandAnsicht({ daten, faelle = [], heute, jetzt = new Date()
     const gewichte = profilSollAusGesamt(v.kette, soll, bed);
     return { ...v, bed, soll, aus, gewichte, kacheln: zustandKacheln({ kette: v.kette, bed, aus }) };
   }, [daten, faelle, fenster.montag, fenster.bis, fenster.vorschau]);
+  if (premiumUeberallAn()) return <LeitstandPremium s={{ daten, r, faelle, jetzt, darf, P, neu, onGehZu, zeitraum, setZeitraum, offen, setOffen, entwurf, setEntwurf, laeuft, setLaeuft, meldung, setMeldung }} />;   // Z1 D1 : zwilling:premium_ueberall_1213 — AUS : la suite, d'hier
 
   const huelle = (kind) => (
     <section className="tb-modul zlv" data-design="ja" data-anker="zwilling.leitstand" aria-label={tt(LS_TITEL)}>
@@ -275,7 +277,7 @@ export function LeitstandAnsicht({ daten, faelle = [], heute, jetzt = new Date()
                     <b>{tt(a.text)}{a.faelle > 1 ? ` (${a.faelle})` : ""}</b>
                     {a.stunden != null ? <span>{a.stundenArt === "geschaetzt" ? "≈ " : ""}{fmt(a.stunden)}</span> : <span data-art="faelle">{a.faelle} {tt(a.faelle === 1 ? "Fall" : "Fälle")}</span>}
                   </div>
-                  <span className="zlv-meta">{a.profile.map((p) => <span key={p} className="zlv-marke">{tt(profilName(p))}</span>)}</span>
+                  <span className="zlv-meta">{a.profile.map((p) => <span key={p} className="zlv-marke">{tt(profilName(p))}</span>)}<AusnahmeAlter faelle={faelle} regel={a.regel} heute={heute} /></span>
                   <div className="zlv-reihe">
                     {a.optionen.map((o, i) => (
                       <button key={`${o.text}:${i}`} type="button" className="zlv-knopf" {...(i === 0 ? { "data-haupt": "" } : {})} data-geste="leitstand-option"
@@ -323,5 +325,8 @@ export default function Leitstand({ faelle = [], heute = "", darf = false, drole
   const an = leitstandAn();
   const { daten, neu } = useLeitstandDaten(heute, { lesen, profil: drole });
   if (!an) return null;
-  return <LeitstandAnsicht daten={daten} faelle={faelle} heute={heute} darf={darf && !!(daten && daten.soll && daten.soll.darf_regeln)} neu={neu} onGehZu={onGehZu} />;
+  const Ansicht = leitstandPremiumAn() ? LeitstandPremiumAnsicht : LeitstandAnsicht;   // Z1 (13.12) : zwilling:leitstand_premium_1213 — AUS : la vue d'hier
+  return <Ansicht daten={daten} faelle={faelle} heute={heute} darf={darf && !!(daten && daten.soll && daten.soll.darf_regeln)} neu={neu} onGehZu={onGehZu} />;
 }
+import { AusnahmeAlter } from "../q6/Frische.jsx";   // Z1 · Q6 (13.12) : l'âge de chaque exception (zwilling:q6_konzept_1213 ; AUS : rien)
+import { leitstandPremiumAn } from "../leitstandPremium/schalter.js"; import { LeitstandPremiumAnsicht } from "../leitstandPremium/LeitstandPremium.jsx";   // Z1 · Leitstand ultra premium (13.12)

@@ -21,10 +21,13 @@ import { ZpStatus } from "../premium/Teile.jsx";
 import { NF, signiert } from "../premium/zahlen.js";
 import { ReglerHuelle } from "./ZielePremium.jsx";
 import { vergleichUrteil } from "./modellVoll.js";
+import { q2An } from "../q2/schalter.js";   // Q2 (13.12) : « Neue Baustelle » sous zwilling:q2_konzept_1213 (AUS : les trois sortes d'hier)
+import { NEUE_BAUSTELLE, neueBaustelleSimulieren } from "../q2/neueBaustelle.js";
 
 const ARTEN_HIER = ["ausfall_personal", "plan_baustelle", "vertretung"];
+const artenHier = () => (q2An() ? [...SIM_ARTEN.filter((a) => ARTEN_HIER.includes(a.key)), NEUE_BAUSTELLE] : SIM_ARTEN.filter((a) => ARTEN_HIER.includes(a.key)));
 const zahl = (x) => (x == null ? "—" : NF.format(x));
-const bereit = (w) => (w.art === "ausfall_personal" ? !!w.funktion && !!w.anzahl : w.art === "plan_baustelle" ? !!w.baustelle : w.art === "vertretung" ? (w.abwesend || []).length > 0 : w.art === "gespeichert" ? !!w.id : false);
+const bereit = (w) => (w.art === "ausfall_personal" ? !!w.funktion && !!w.anzahl : w.art === "plan_baustelle" ? !!w.baustelle : w.art === "vertretung" ? (w.abwesend || []).length > 0 : w.art === "neue_baustelle" ? !!w.personen && !!w.tage : w.art === "gespeichert" ? !!w.id : false);
 
 function Chips({ label, children }) {
   return <ul className="zrv-chips" aria-label={tt(label)}>{children}</ul>;
@@ -33,14 +36,14 @@ const Chip = ({ an, onClick, children }) => <li><button type="button" className=
 
 function Seite({ name, w, setW, optionen, gespeichert }) {
   const art = w.art;
-  const satz = (SIM_ARTEN.find((a) => a.key === art) || { satz: art === "gespeichert" ? "Ein gespeichertes Szenario mit seinem Ergebnis." : "" }).satz;
+  const satz = (artenHier().find((a) => a.key === art) || { satz: art === "gespeichert" ? "Ein gespeichertes Szenario mit seinem Ergebnis." : "" }).satz;
   return (
     <section className="zr-sz zrv-seite" data-szenario-seite={name} {...(bereit(w) ? { "data-wahl": "" } : {})}>
       <span className="zr-sz-buchstabe">{name}</span>
       <div>
         <h4>{tt("Szenario")} {name}</h4>
         <Chips label="Sorte">
-          {SIM_ARTEN.filter((a) => ARTEN_HIER.includes(a.key)).map((a) => <Chip key={a.key} an={art === a.key} onClick={() => setW({ art: a.key })}>{tt(a.label)}</Chip>)}
+          {artenHier().map((a) => <Chip key={a.key} an={art === a.key} onClick={() => setW({ art: a.key })}>{tt(a.label)}</Chip>)}
           {gespeichert.length ? <Chip an={art === "gespeichert"} onClick={() => setW({ art: "gespeichert" })}>{tt("Gespeichert")}</Chip> : null}
         </Chips>
         {satz ? <p className="zpl-leise">{tt(satz)}</p> : null}
@@ -64,6 +67,20 @@ function Seite({ name, w, setW, optionen, gespeichert }) {
           <>
             <span className="zrv-feldname">{tt("Wer fehlt im Büro?")}</span>
             <Chips label="Abwesend">{BUERO_PROFILE.map((p) => <Chip key={p} an={(w.abwesend || []).includes(p)} onClick={() => setW({ ...w, abwesend: (w.abwesend || []).includes(p) ? w.abwesend.filter((x) => x !== p) : [...(w.abwesend || []), p] })}>{tt(DROLE_LABEL[p] || p)}</Chip>)}</Chips>
+          </>
+        ) : null}
+        {art === "neue_baustelle" ? (
+          <>
+            <span className="zrv-feldname">{tt("Wie viele Personen braucht sie?")}</span>
+            <Chips label="Personen">{[2, 4, 6, 8, 10].map((k) => <Chip key={k} an={w.personen === k} onClick={() => setW({ ...w, personen: k })}>{k}</Chip>)}</Chips>
+            <span className="zrv-feldname">{tt("An wie vielen Tagen?")}</span>
+            <Chips label="Tage">{[1, 2, 3, 4, 5].map((k) => <Chip key={k} an={w.tage === k} onClick={() => setW({ ...w, tage: k })}>{k}</Chip>)}</Chips>
+            {optionen.funktionen.length ? (
+              <>
+                <span className="zrv-feldname">{tt("Welche Funktion? (frei lassen: alle)")}</span>
+                <Chips label="Funktion">{optionen.funktionen.map((f) => <Chip key={f} an={w.funktion === f} onClick={() => setW({ ...w, funktion: w.funktion === f ? "" : f })}>{f}</Chip>)}</Chips>
+              </>
+            ) : null}
           </>
         ) : null}
         {art === "gespeichert" ? <Chips label="Szenario">{gespeichert.map((s) => <Chip key={s.id} an={w.id === s.id} onClick={() => setW({ ...w, id: s.id })}>{s.titel}</Chip>)}</Chips> : null}
@@ -106,6 +123,7 @@ export default function VergleichPremium({ daten, P, lesen = null }) {
   const rechnen = async (w) => {
     if (w.art === "gespeichert") { const s = gespeichert.find((x) => x.id === w.id); return s ? vorschauZeilen(s.art, s.ergebnis) : null; }
     if (w.art === "vertretung") return vorschauZeilen("vertretung", await P.vorschau("vertretung", { abwesend: w.abwesend || [], vertretung: {} }));
+    if (w.art === "neue_baustelle") return neueBaustelleSimulieren(w, { week: naechste });
     return simulieren(w.art, w, { week: naechste });
   };
   const beide = async () => { setLaeuft(true); try { setErg(vergleichen(await rechnen(a), await rechnen(b))); } finally { setLaeuft(false); } };

@@ -72,3 +72,42 @@ export function vergleichUrteil(erg = []) {
       : `Szenario ${a > b ? "A" : "B"} hält mehr: besser in ${Math.max(a, b)} von ${z.length} Messgrößen.`;
   return { a, b, gleich, satz };
 }
+
+// ------------------------------------------------------------
+//  Q6 (contre-audit du concept, ch. 15 « Regler ») — ce qui manquait au Regler complet :
+//   · les EFFETS CROISÉS calculés (non plus une liste déclarée) : sur les 4 dernières semaines mesurées, la part du maillon
+//     k rapportée à celle du maillon n ; un point gagné sur n en porte r_k sur chaque maillon k en aval ;
+//   · le SOLL GÉNÉRAL saisi comme objectif : Ist = part du dernier maillon mesuré, atteignable = sa médiane des 4 meilleures.
+// ------------------------------------------------------------
+const R2 = (x) => Math.round(x * 100) / 100;
+
+/** Effets croisés d'un point gagné sur le maillon `nr` : [{ nr, label, pkt }] (null sans 2 semaines communes mesurées). */
+export function querWirkung(anteile = {}, nr) {
+  const quelle = Array.isArray(anteile[nr]) ? anteile[nr].slice(-4) : [];
+  if (quelle.length < 2) return null;
+  const out = [];
+  for (const g of GLIEDER) {
+    if (g.nr <= nr) continue;
+    const ziel = Array.isArray(anteile[g.nr]) ? anteile[g.nr].slice(-4) : [];
+    const n = Math.min(quelle.length, ziel.length);
+    if (n < 2) continue;
+    const q = quelle.slice(-n), z = ziel.slice(-n);
+    const r = z.reduce((s, x, i) => s + (q[i] > 0 ? Math.min(1, x / q[i]) : 0), 0) / n;
+    out.push({ nr: g.nr, label: g.label, pkt: R2(r) });
+  }
+  return out.length ? out : null;
+}
+
+/** Le Soll général comme objectif : { bis, ist, soll, quelle, erreichbar, gapPkt } ; null sans maillon mesuré. */
+export function gesamtZiel(anteile = {}, serverSoll = []) {
+  const mess = GLIEDER.filter((g) => g.nr > 1 && Array.isArray(anteile[g.nr]) && anteile[g.nr].length);
+  if (!mess.length) return null;
+  const letzte = mess[mess.length - 1];
+  const w = anteile[letzte.nr].map(Number).filter(Number.isFinite);
+  const ist = w[w.length - 1];
+  const g = (Array.isArray(serverSoll) ? serverSoll : []).find((s) => s && s.ziel === "gesamt" && s.einheit === "anteil");
+  const soll = g ? Number(g.wert) : null;
+  const beste = w.slice(-12).sort((a, b) => b - a).slice(0, 4);
+  const erreichbar = w.length >= 4 ? R2((beste[1] + beste[2]) / 2 * 100) / 100 : null;
+  return { bis: letzte.nr, bisLabel: letzte.label, ist, soll, quelle: g ? "leitung" : null, erreichbar, gapPkt: soll == null ? null : Math.round((ist - soll) * 1000) / 10 };
+}

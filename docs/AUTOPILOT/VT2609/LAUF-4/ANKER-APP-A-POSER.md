@@ -33,7 +33,7 @@ l’ancre (`[data-anker="antrag"][data-id="…"]`), ce que `selektorVon` accepte
 
 | forme | lignes |
 |---|---|
-| `data-anker="…"` littéral | 5 975 |
+| `data-anker="…"` littéral | 6 010 |
 | dont au schéma K16 (`data-id` à côté) | 239 |
 | `data-anker={… + …}` **cuite** | 512 |
 | `data-testid={… + …}` **cuite** | 124 |

@@ -98,10 +98,21 @@ export function ZpKette({ glieder = [], label = "", legende = "" }) {
     <>
     <ol className="zp-kette" aria-label={label}>
       {glieder.map((g, i) => (
-        <li key={g.id || i} className="zp-glied" data-stand={g.stand || "offen"} data-ich={g.ich ? "" : undefined} aria-current={g.ich ? "step" : undefined}>
-          <span className="zp-knoten"><span>{g.nr != null ? g.nr : i + 1}</span></span>
-          <span className="zp-glied-name">{g.name}</span>
-          {g.wert ? <span className="zp-glied-wert">{g.wert}</span> : null}
+        <li key={g.id || i} className="zp-glied" data-stand={g.stand || "offen"} data-ich={g.ich ? "" : undefined} aria-current={g.ich ? "step" : undefined} data-glied={g.id}>
+          {g.onClick ? (   /* D1 · Leitstand : un maillon qui s'ouvre (chiffre fort, perte, détail sous la chaîne) */
+            <button type="button" aria-pressed={!!g.offen} aria-label={g.aria} onClick={g.onClick}>
+              <span className="zp-knoten"><span>{g.nr != null ? g.nr : i + 1}</span></span>
+              <span className="zp-glied-name">{g.name}</span>
+              <span className="zp-glied-gross" data-ungemessen={g.gross == null ? "" : undefined}>{g.gross == null ? tt("nicht gemessen") : g.gross}</span>
+              {g.fuss ? <span className="zp-glied-fuss" data-ton={g.fussTon}>{g.fuss}</span> : null}
+            </button>
+          ) : (
+            <>
+              <span className="zp-knoten"><span>{g.nr != null ? g.nr : i + 1}</span></span>
+              <span className="zp-glied-name">{g.name}</span>
+              {g.wert ? <span className="zp-glied-wert">{g.wert}</span> : null}
+            </>
+          )}
         </li>
       ))}
     </ol>
@@ -110,8 +121,17 @@ export function ZpKette({ glieder = [], label = "", legende = "" }) {
   );
 }
 
-export function ZpAktion({ art = "prim", breit = false, children, ...rest }) {
-  return <button type="button" className="zp-aktion" data-art={art} data-breit={breit ? "" : undefined} {...rest}>{children}</button>;
+/** Le sélecteur à boutons (jamais de <select>) : optionen = [{ key, label }]. */
+export function ZpUmschalter({ optionen = [], wert, onWahl, label = "" }) {
+  return (
+    <div className="zp-umschalter" role="group" aria-label={label}>
+      {optionen.map((o) => <button key={o.key} type="button" aria-pressed={wert === o.key} data-wahl={o.key} onClick={() => onWahl(o.key)}>{o.label}</button>)}
+    </div>
+  );
+}
+
+export function ZpAktion({ art = "prim", breit = false, children, onClick, ...rest }) {   // Z1 HF3 : onClick nommé (audit-gesten ① : un bouton porte son geste en clair)
+  return <button type="button" className="zp-aktion" data-art={art} data-breit={breit ? "" : undefined} onClick={onClick} {...rest}>{children}</button>;
 }
 
 /** L'action principale, évidente : surtitre, quoi, pourquoi, un bouton. */
