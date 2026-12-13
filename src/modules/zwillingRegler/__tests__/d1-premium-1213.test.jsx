@@ -285,6 +285,36 @@ describe("Raccords 3 et 6 (r36/*.jsx) : Wirkung, Erfahrung, Lücke, Radar, Geret
   });
 });
 
+describe("Bande Zwilling des modules (etape5/ZwillingModulBand.jsx)", () => {
+  const fall = (id, x = {}) => ({ id, regel: "einweisung_fehlt", schwere: "orange", impakt: "sicherheit", text: "Einweisung fehlt",
+    ursache: "Für die Schicht ist keine Einweisung eingetragen.", ziel: "plan", anker: "plan.x", anzahl: 1, beleg: {}, nichtGemessen: false, ...x });
+  it("AUS : la bande d'hier (zmb-)", async () => {
+    await lade({ "zwilling:modul_band_1213": "an" });
+    const { default: B } = await import("../etape5/ZwillingModulBand.jsx");
+    const html = r(h(B, { view: "plan", drole: "einsatzleiter", faelle: [fall("a")] }));
+    expect(html).toContain("zmb-kopf");
+    expect(html).not.toContain("zp-");
+  });
+  it("AN : chiffres en tuiles, UNE action principale, statut par forme ; le compte d'un fait dit « ×n », plus une pastille « 1 » ambiguë", async () => {
+    await lade({ "zwilling:modul_band_1213": "an", ...P });
+    const { default: B } = await import("../etape5/ZwillingModulBand.jsx");
+    const html = r(h(B, { view: "plan", drole: "einsatzleiter", faelle: [fall("a", { anzahl: 3 }), fall("b", { schwere: "rot", text: "Schicht ohne Besetzung" })], listeOffen: true }));
+    expect(html).toContain('class="zp"');
+    expect(html.match(/data-art="prim"/g)).toHaveLength(1);
+    expect(html).toContain("Einweisung fehlt ×3");
+    expect(html).toContain('data-stand="gefahr"');
+    sauber(html);
+  });
+  it("AN, écran de paie : avancement seul — ni heures, ni compte, ni objet", async () => {
+    await lade({ "zwilling:modul_band_1213": "an", ...P });
+    const { default: B } = await import("../etape5/ZwillingModulBand.jsx");
+    const html = r(h(B, { view: "lohnmonat", drole: "lohn", faelle: [fall("l", { ziel: "lohnmonat", regel: "monat_nicht_abschliessbar", text: "Monat nicht abschließbar", anzahl: 7, baustelle: "B", sid: "s1" })], listeOffen: true }));
+    expect(html).not.toContain("×7");
+    expect(html).not.toContain("Stunden im Spiel");
+    expect(html).not.toContain("Verbunden");
+  });
+});
+
 describe("④ fichiers de la coque intouchés", () => {
   it("App.jsx ne cite pas la clé ; la clé a sa fiche", () => {
     expect(lies("src/legacy/App.jsx")).not.toContain("premium_ueberall_1213");

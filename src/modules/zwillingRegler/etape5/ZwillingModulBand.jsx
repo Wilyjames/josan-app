@@ -17,6 +17,7 @@ import { modulBandAn } from "./schalter.js";
 import { zwillingMelden } from "./zwillingStand.js";
 import { raccord7An } from "../raccord7/schalter.js";
 import VerbundenKnopf from "../../smart/components/VerbundenKnopf.jsx";
+import { premiumUeberallAn } from "../premium/schalter.js"; import BandPremium from "../premium/BandPremium.jsx";   // Z1 D1 (13.12)
 
 const MAX = 4;
 /** « 2026-12-15 » → « Di 15.12. » (jour de Berlin) ; autre chose : tel quel. */
@@ -112,6 +113,7 @@ export default function ZwillingModulBand({ view = "", drole = "", welt = null, 
     return () => zwillingMelden(null);
   }, [melden, drole, view, welt, ansichten, s]);
   if (!s) return null;
+  if (premiumUeberallAn()) return <BandPremium s={s} view={view} drole={drole} welt={welt} go={go} listeOffen={listeOffen} />;   // Z1 D1 : AUS → la suite, d'hier
   const lohn = s.schutz === "lohn";
   const gehe = (e) => { if (typeof go === "function") go(view, e && e.anker ? { anker: e.anker } : undefined); };
   const satz = s.anzahl

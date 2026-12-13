@@ -96,11 +96,11 @@ export const ZP_CSS = `
 .zp-rang{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:999px;background:var(--grund);color:var(--tx-muted);font-size:var(--fs-sm);font-weight:800;font-variant-numeric:tabular-nums}
 .zp-zeile[data-erst] .zp-rang{background:var(--tinte);color:var(--flaeche)}
 @container zp (max-width:560px){.zp-zeile{grid-template-columns:auto minmax(0,1fr);padding:12px 14px}.zp-zeile-rechts{grid-column:1/3;justify-content:flex-start}.zp-zeile-mehr{grid-column:1/3}.zp-zeile[data-ohne-vorne]{grid-template-columns:minmax(0,1fr)}.zp-zeile[data-ohne-vorne] .zp-zeile-rechts,.zp-zeile[data-ohne-vorne] .zp-zeile-mehr{grid-column:1/2}}
-.zp-aktion{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;max-width:100%;padding:0 18px;border:1px solid var(--tinte);border-radius:12px;background:var(--tinte);color:var(--flaeche);font:inherit;font-size:var(--fs-md);font-weight:750;line-height:1.25;text-align:center;cursor:pointer;overflow-wrap:anywhere}
+.zp-aktion{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;max-width:100%;padding:9px 18px;border:1px solid var(--tinte);border-radius:12px;background:var(--tinte);color:var(--flaeche);font:inherit;font-size:var(--fs-md);font-weight:750;line-height:1.25;text-align:center;cursor:pointer;overflow-wrap:anywhere}
 .zp-aktion:hover:not(:disabled){filter:brightness(1.12)}
 .zp-aktion[data-art=sek]{background:var(--flaeche);color:var(--tinte);border-color:var(--linie)}
 .zp-aktion[data-art=sek]:hover:not(:disabled){border-color:var(--akzent);filter:none}
-.zp-aktion[data-art=leise]{min-height:36px;padding:0 12px;background:transparent;color:var(--tinte);border-color:var(--linie);border-radius:999px;font-size:var(--fs-sm)}
+.zp-aktion[data-art=leise]{min-height:36px;padding:6px 12px;background:transparent;color:var(--tinte);border-color:var(--linie);border-radius:999px;font-size:var(--fs-sm)}
 .zp-aktion:focus-visible,.zp-ruhig>summary:focus-visible{outline:2px solid var(--akzent);outline-offset:2px}
 .zp-aktion:disabled{opacity:.5;cursor:not-allowed}
 .zp-aktion[data-breit]{width:100%}
@@ -133,7 +133,7 @@ export const ZP_CSS = `
 .zp-fehler strong{font-size:var(--fs-lg);font-weight:750;color:var(--st-gefahr);overflow-wrap:anywhere}
 .zp-fehler span{font-size:var(--fs-md);line-height:1.45;color:var(--tx-body);overflow-wrap:anywhere}
 .zp-fuss{margin:0;font-size:var(--fs-sm);line-height:1.5;color:var(--tx-muted);overflow-wrap:anywhere}
-.zp-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none;min-width:0}
+.zp-chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0;padding:0;list-style:none;min-width:0}
 .zp-chip{display:inline-flex;align-items:center;gap:6px;min-height:28px;max-width:100%;padding:0 12px;border-radius:999px;border:1px solid var(--linie);background:var(--flaeche);font-size:var(--fs-sm);font-weight:650;color:var(--tx-body);overflow-wrap:anywhere}
 .zp-chip[data-ton=akzent]{border-color:transparent;background:var(--akzent-weich);color:var(--akzent-tx)}
 .zp-meldung{margin:0;padding:10px 14px;border-radius:12px;font-size:var(--fs-md);font-weight:600;background:var(--st-ok-fl);color:var(--st-ok)}
@@ -151,5 +151,18 @@ export const ZP_CSS = `
 .zp-schicht span{font-size:var(--fs-md);color:var(--tx-body);overflow-wrap:anywhere}
 .zp-zeile-rechts .zp-aktion[data-art=leise]{white-space:nowrap}
 .zp .zvr-mehr{display:none}
+.zp-band{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:center;gap:12px 20px;min-width:0}
+.zp-band-text{display:flex;flex-direction:column;gap:4px;min-width:0}
+.zp-band .zp-zahl{padding:10px 14px}
+.zp-band .zp-zahl>b{font-size:var(--fs-3xl)}
+.zp-band-gesten{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0}
+@container zp (max-width:760px){.zp-band{grid-template-columns:minmax(0,1fr)}}
+@container zp (max-width:560px){.zp-band-gesten>.zp-aktion:not([data-art=leise]){flex:1 1 100%}}
+.zp-warum{min-width:0}
+.zp-warum>summary{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border:1px solid var(--linie);border-radius:999px;font-size:var(--fs-sm);font-weight:700;color:var(--tinte);cursor:pointer;list-style:none}
+.zp-warum>summary::-webkit-details-marker{display:none}
+.zp-warum[open]{flex:1 1 100%}
+.zp-warum[open]>summary{background:var(--grund)}
+.zp-warum>.zp-ursachen{margin-top:10px}
 @media(pointer:coarse){.zp-aktion[data-art=leise]{min-height:44px}}
 `;
