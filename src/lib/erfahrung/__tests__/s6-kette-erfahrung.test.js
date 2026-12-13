@@ -382,6 +382,12 @@ describe("S6-K ⑥ la leçon propose, la porte décide — prouvé dans la sourc
       // synchrone d'affichage, aucune écriture, aucune porte de plan, de paie ou de droits ; condition vérifiée
       // juste dessous comme pour la coque et l'Akte.
       "lib/assistent/wissen/gruppe-zwilling.js",
+      // 13.12.2026 (Z1 · raccordement 6, zwilling:raccord_36_1213 ; signalé par PORTE-3) : concept ch. 7 « les leçons
+      // d'Erfahrung sont lues par la Machbarkeit, les Ketten et le Planungsassistent ». `r36/gedaechtnis.js` n'appelle que
+      // le juge PUR `lehrenFuer` ; `r36/LehrenNebenan.jsx` ne lit que `lehrenRepository.liste()` et AFFICHE (clé AUS : aucun
+      // appel). Aucune écriture, aucune porte de plan, de paie ou de droits ; le cas suivant (VERBOTEN) garde l'autre sens.
+      "modules/zwillingRegler/r36/gedaechtnis.js",
+      "modules/zwillingRegler/r36/LehrenNebenan.jsx",
     ]);
     expect(importeurs.filter((r) => !erlaubt.has(r))).toEqual([]);
     const app = readFileSync(join(SRC, "legacy", "App.jsx"), "utf8");
