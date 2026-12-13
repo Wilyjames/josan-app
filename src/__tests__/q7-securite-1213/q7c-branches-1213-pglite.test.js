@@ -23,7 +23,7 @@ import { MIG, objekteDerMigration, inverseDerMigration, funktionUrteil, tabelleU
 const FIX = ["20261213650200_q7c_messung_haerten.sql", "20261213720000_q7c_search_path_hf2_hf5.sql", "20261213720100_q7d_fakt_stunden_verlauf.sql",
   "20261213720200_q7d_messung_stand_verbandbuch.sql", "20261213720300_q7e_vorhersage_garde_search_path.sql",
   "20261213720400_q7f_waechter_schutz_search_path.sql"];
-const ZWEIGE = fs.readdirSync(MIG).filter((f) => /^20261213(6[2346789]|7[013])\d{4}_.*\.sql$/.test(f)).sort();
+const ZWEIGE = fs.readdirSync(MIG).filter((f) => /^20261213(6[2346789]|7[0134])\d{4}_.*\.sql$/.test(f)).sort();
 const LISTE = [...ZWEIGE, ...FIX];
 const MESURE = ZWEIGE.some((f) => f.startsWith("20261213630300_"));
 const HF = ["glocke_empfaenger(text)", "eigene_meldungs_kanaele()", "konten_hotfix_akte_von(uuid)", "konten_hotfix_garde()",
