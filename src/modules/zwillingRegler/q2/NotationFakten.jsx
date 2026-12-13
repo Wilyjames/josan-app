@@ -42,6 +42,7 @@ export default function NotationFakten({ notation, mitarbeiter = [], darf = fals
     try {
       await notationRepository.faktVorschlagen({ mitarbeiterId: x.mitarbeiterId, quelle: x.quelle, refTabelle: x.refTabelle, refId: x.refId, notiz: x.notiz, seit: x.seit });
       await queryClient.invalidateQueries({ queryKey: ["notation"] });
+      await queryClient.invalidateQueries({ queryKey: ["q2", "notation-fakten"] });   // Z1 fusion (13.12, n°39) : la liste des faits relue tout de suite, pas au balayage des 15 s
       toast && toast("✓ " + tt("Vorschlag angelegt — bitte entscheiden"));
     } catch (e) { toast && toast(tt(e.message), "err"); }
     setLaeuft(null);

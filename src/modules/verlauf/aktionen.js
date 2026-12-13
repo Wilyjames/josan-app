@@ -1377,7 +1377,7 @@ export const AKTION_LABEL = {
   woche_archiviert: "Woche archiviert",   // kraftstoff/repository.js
   zwilling_soll: "Sollwert im Zwilling gesetzt",   // Z1 (13.12) : zwillingRegler/stundenKetteLaden.js (étape 7, geste Soll) — banc k1676 ②
   zwilling_profil_traeger: "Träger eines Profils im Zwilling gewählt",   // t7 (13.12) : zwillingRegler/traeger.js (HF2, onglet Träger) — banc k1676 ②
-  zwilling_vorhersage_festgehalten: "Vorhersage im Zwilling festgehalten",   // Z1 fusion (13.12) : zwillingRegler/verhalten/vorhersageRepository.js (F5b, festhalten) — banc k1676 ②
+  zwilling_vorhersage_festgehalten: "Vorhersage im Zwilling festgehalten",   // Z1 fusion (13.12) : zwillingRegler/verhalten/vorhersageRepository.js, geste festhalten de F5b — banc k1676 ②
   // 23.10.2026 · O1 — DEUX CODES QUE LE DEPOT EMETTAIT SANS LIBELLE, et le
   // journal les montrait donc en code nu (banc k1676 clause ②, rouge du
   // train 3). Ils ne sont PAS a leur place alphabetique : `aus_schicht_behalten`
