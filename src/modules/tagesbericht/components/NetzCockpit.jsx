@@ -44,7 +44,7 @@ import EskalationVerantwortungKarte from "./EskalationVerantwortungKarte.jsx"; i
 import VerteilungKarte from "./VerteilungKarte.jsx"; import { verteilungHier } from "../zwillingVerteilung.js";   // M10-A4 (04.12) lot T16 zwilling-verteilung (clé AUS : jamais monté)
 import ProfilVerteilungKarte from "./ProfilVerteilungKarte.jsx"; import { profilVerteilungHier } from "../profilVerteilung.js";   // M3-P3 (07.12) lot 3 profil « Profil-Verteilung (v2) » (clé netz:profil_verteilung_1207 AUS : jamais monté)
 import Stufe3VorschlagKarte from "./Stufe3VorschlagKarte.jsx"; import { stufe3VorschlagAn, stufe3VorschlagDarf } from "../stufe3Vorschlag.js";   // M10-A3 (04.12) lot T14 : « Alles auf Stufe 3 außer Lohn und Geld » (clé netz:stufe3_vorschlag_1204 AUS : jamais monté)
-import SignalKanalKarte from "./SignalKanalKarte.jsx"; import { signalKanalAn } from "../zwillingSignalKanal.js";   // M10-A14 (04.12) lot t6b Kanal und Ruhezeiten (clé netz:signal_kanal_1204 AUS : jamais monté)
+import SignalKanalKarte from "./SignalKanalKarte.jsx"; import { signalKanalAn } from "../zwillingSignalKanal.js";   // M10-A14 (04.12) lot t6b Kanal und Ruhezeiten (clé netz:signal_kanal_1204 AUS : jamais monté) import { conceptResteAn as netzErledigtWahrAn } from "../../zwillingRegler/conceptReste/schalter.js"; import { netzAllesErledigtWahr } from "../../zwillingRegler/conceptReste/wahrheit.js";   // Z1 C-reste (13.12) : « Alles erledigt » seulement si vrai (zwilling:concept_reste_1213 ; AUS : hier)
 
 // M10-V5 (04.12) porte visuelle — « Was wäre » COMPLET (clé zwilling:was_waere_komplett_1204 AN) : en-tête, boutons de scénario
 // (décision M10 65 : nouvelle empreinte AN explicite dans zwilling-was-waere-komplett-1204-aus ; AUS à l'octet), formulaire et résultat ; DEUX graisses
@@ -375,7 +375,7 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
       {/* Wartet auf dich */}
       {!laedt && !warten.length ? (
         <div style={S.bereich} data-cockpit="warten">
-          <p style={S.leerGross} data-cockpit-leer="">{li ? ohneEmoji(tt(T.leer)) : tt(T.leer)}</p>
+          <p style={S.leerGross} data-cockpit-leer="">{netzErledigtWahrAn() && !netzAllesErledigtWahr(sicht) ? tt("Nichts wartet auf dich — aber nicht alles ist erledigt.") : li ? ohneEmoji(tt(T.leer)) : tt(T.leer)}</p>
         </div>
       ) : (
         <div style={S.bereich} data-cockpit="warten">
