@@ -5,7 +5,7 @@
 //   ② l'aide zwilling_frist_wirkt : clé AUS = hier ; Frist réglée = elle ; autre unité = hier
 //   ③ les greffes, de bout en bout : délai d'étape du Netz (netz_motor_vorgang_oeffnen), « Aufgabe eskaliert »
 //      (aufgabe_eskalation_soll), waechter TÜV 60 (_fz_tuev60_soll), paliers du Netz (zwilling_frist_netz_palier)
-//   ④ le simulateur : sortes neuves sous la clé ; bornes ; Übung seulement ; ablauf_ausfall calculé par le serveur
+//   ④ le simulateur : « plan » sous la clé ; bornes ; Übung seulement (HF3, arbitrage Z1 : les trois autres sortes sont à Q6)
 //   ⑤ la cinquième boucle : prévision d'une semaine à venir, une fois ; lecture
 //   ⑥ inverse : greffes retirées (texte d'hier), portes fermées, lignes intactes
 //  DONNÉES INVENTÉES (comptes de banc _welt.js).
@@ -193,37 +193,27 @@ describe("③ les greffes, de bout en bout", () => {
 
 describe("④ le simulateur commun", () => {
   const Z = [{ key: "glied:2", heute: 120, simuliert: 96 }, { key: "schichten", heute: 15, simuliert: 12 }, { key: "offen", heute: 0, simuliert: 3 }];
+  // HF3 (arbitrage Z1, 13.12) : ausfall_personal, ablauf_ausfall et fahrgemeinschaft sont les sortes de Q6 (640800, 730400 :
+  // simuler et exécuter par le même mécanisme) ; la greffe f2b:10 ne traite plus que « plan ». Les trois passent par la
+  // porte Q6 (clé zwilling:q6_konzept_1213 éteinte ici : 55000), jamais par zwilling_f2b_szenario.
   it("clé AUS : sorte inconnue (22023), comme hier", async () => {
     await schalter({ [RG]: "an" });
     await ohne(LS);
-    expect(await als("chefin", "select public.zwilling_szenario_vorschau('ausfall_personal', $1::jsonb) r", [J({ funktion: "Sipo", anzahl: 3, zeilen: Z })])).toBe("22023");
+    expect(await als("chefin", "select public.zwilling_szenario_vorschau('plan', $1::jsonb) r", [J({ baustelle: "BS Nord", zeilen: [{ key: "glied:1", heute: 80, simuliert: 40 }] })])).toBe("22023");
   });
-  it("clé AN : ausfall_personal, plan, fahrgemeinschaft bornés ; profils touchés", async () => {
+  it("clé AN : plan borné, profils touchés ; les trois sortes de Q6 ne passent pas par F2B", async () => {
     await schalter({ [RG]: "an", [LS]: "an" });
-    const r = await als("chefin", "select public.zwilling_szenario_vorschau('ausfall_personal', $1::jsonb) r", [J({ funktion: "Sipo", anzahl: 3, zeilen: Z, baustellen: 2 })]);
-    expect(r.art).toBe("ausfall_personal");
-    expect(r.zeilen.map((z) => z.simuliert)).toEqual([96, 12, 3]);
-    expect(r.profile.zeilen).toBeGreaterThan(0);
-    expect(Object.keys(r.profile.je_profil)).toContain("einsatzleiter");
-    // un Ausfall n'ajoute pas d'heures
-    expect(await als("chefin", "select public.zwilling_szenario_vorschau('ausfall_personal', $1::jsonb) r",
-      [J({ funktion: "Sipo", anzahl: 3, zeilen: [{ key: "glied:2", heute: 10, simuliert: 20 }] })])).toBe("22023");
-    expect(await als("chefin", "select public.zwilling_szenario_vorschau('ausfall_personal', $1::jsonb) r", [J({ funktion: "Sipo", anzahl: 30, zeilen: Z })])).toBe("22023");
     const p = await als("chefin", "select public.zwilling_szenario_vorschau('plan', $1::jsonb) r", [J({ baustelle: "BS Nord", zeilen: [{ key: "glied:1", heute: 80, simuliert: 40 }] })]);
     expect(p.baustelle).toBe("BS Nord");
     expect(Object.keys(p.profile.je_profil).length).toBeGreaterThan(0);
-    const f = await als("chefin", "select public.zwilling_szenario_vorschau('fahrgemeinschaft', $1::jsonb) r", [J({ empfohlen: "B", zeilen: [{ key: "sz:A", heute: null, simuliert: 3 }, { key: "sz:B", heute: null, simuliert: 2 }] })]);
-    expect(f.empfohlen, J(f)).toBe("B");
-    expect(f.zeilen[0].heute).toBe(null);
-  });
-  it("ablauf_ausfall : compté par le serveur sur les étapes ouvertes de la fonction", async () => {
-    await schalter({ [RG]: "an", [LS]: "an" });
-    const n = (await q("select count(*)::int n from public.netz_motor_vorgaenge where stand = 'offen' and funktion_id = 'f2b_fn'"))[0].n;
-    expect(n).toBeGreaterThan(0);
-    const r = await als("chefin", "select public.zwilling_szenario_vorschau('ablauf_ausfall', $1::jsonb) r", [J({ funktion_id: "f2b_fn", tage: 60 })]);
-    expect(r.zeilen.find((z) => z.key === "schritte").simuliert).toBe(n);
-    expect(r.zeilen.find((z) => z.key === "ablaeufe").simuliert).toBe(1);
-    expect(await als("chefin", "select public.zwilling_szenario_vorschau('ablauf_ausfall', $1::jsonb) r", [J({ funktion_id: "X Y" })])).toBe("22023");
+    for (const [art, e] of [["ausfall_personal", { funktion: "Sipo", anzahl: 3, zeilen: Z, baustellen: 2 }], ["fahrgemeinschaft", { empfohlen: "B", zeilen: [{ key: "sz:A", heute: null, simuliert: 3 }] }],
+      ["ablauf_ausfall", { funktion_id: "f2b_fn", tage: 60 }]]) {
+      expect(await als("chefin", "select public.zwilling_szenario_vorschau($1, $2::jsonb) r", [art, J(e)]), art).toBe("55000");
+    }
+    const d = await def("public.zwilling_szenario_rechnen(text,jsonb)");
+    expect(d).toContain("if p_art = 'plan' and public.zwilling_leitstand_an() then return public.zwilling_f2b_szenario(p_art, p_eingaben); end if;");
+    expect(d.indexOf("zwilling_q6_plan_szenario_rechnen")).toBeLessThan(d.indexOf("f2b:10"));
+    expect(d.indexOf("zwilling_q6_weitere_rechnen")).toBeLessThan(d.indexOf("f2b:10"));
   });
   it("une sorte neuve ne s'enregistre qu'en Übung, et ne s'applique jamais", async () => {
     await schalter({ [RG]: "an", [LS]: "an" });
