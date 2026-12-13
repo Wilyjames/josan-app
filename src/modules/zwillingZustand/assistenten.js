@@ -10,6 +10,7 @@ import { useEffect } from "react";
 import { zustandAn } from "./zustand.js";
 import { assistentMelden, ereignisMelden } from "./laden.js";
 import { schalterAn } from "../../data/backendFlag.js";
+import { messungAn } from "../zwillingRegler/messung/schalter.js";   // MESURE · ligne 145 : l'unité propre des constats (clé zwilling:messung_alles_1213)
 
 import { kurzHash } from "./kurzHash.js";   // Z1-HF4 (13.12) : sortie à l'identique (conceptReste/objekte.js la lit sans tirer ce module : plus de cycle zwillingRegler ↔ zwillingZustand)
 export { kurzHash };
@@ -243,6 +244,11 @@ export function leerstandKonstate(funde, heute = null) {
     };
   });
 }
+// MESURE · ligne 145 (13.12, clé zwilling:messung_alles_1213) : ce qui ne se traduit pas en heures garde SON unité
+// (concept ch. 3, ligne 50) — Material : pièces sous le Mindestbestand ; Statistik : jours de retard (ou jusqu'à la Frist) ;
+// Notation : cas. AN : `daten.einheit` + `daten.menge`, et plus de « stunden: 0 » (un zéro inventé). AUS : à l'octet.
+const MESS_EINHEIT = () => { try { return messungAn(); } catch { return false; } };
+const tageZwischen = (a, b) => { const x = tagIso(a), y = tagIso(b); return x && y ? Math.round((Date.parse(`${y}T12:00:00Z`) - Date.parse(`${x}T12:00:00Z`)) / 86400000) : null; };
 
 // ---- Material (Nachbestell-Radar) -----------------------------------------------------------------------------------
 /** `liste` = [{ id, name, mindest, verfuegbar }] : les articles que le radar voit sous le Mindestbestand.
@@ -255,7 +261,8 @@ export function materialKonstate(liste, heute = null) {
       id: `artikel:${ref}`, regel: "bestand_niedrig", objekt_art: null, objekt_ref: ref, katalog_id: "5bef0563d6",
       titel: `Nachbestellen · ${kurz(a.name || "Artikel")}`, frist: heute ? plusTage(heute, SINN_FRIST_TAGE) : null,
       schwere: Number(a.verfuegbar) <= 0 ? "orange" : "info", inhaber: ["material"],
-      daten: { text: "Unter dem Mindestbestand", stand: Number(a.verfuegbar) <= 0 ? "leer" : "niedrig" },
+      daten: { text: "Unter dem Mindestbestand", stand: Number(a.verfuegbar) <= 0 ? "leer" : "niedrig",
+        ...(MESS_EINHEIT() ? { einheit: "Stück unter Mindestbestand", menge: rund1(Number(a.mindest) - Number(a.verfuegbar)) } : {}) },
     };
   });
 }
@@ -275,7 +282,10 @@ export function statistikKonstate(entscheidungen, heute) {
       id: `entscheidung:${ref}`, regel: "statistik_massnahme", objekt_art: "baustelle", objekt_ref: kurzHash(e.baustelle || e.id), katalog_id: "954c411b44",
       titel: `Maßnahme ${ueber ? "überfällig" : "fällig"} · ${kurz(e.baustelle || "Baustelle")} · ${kurz(e.status, 40)}`,
       frist: tagIso(e.frist), schwere: ueber ? "orange" : "info", inhaber: [...new Set([STAT_DROLE[e.bereich] || "statistiker", "statistiker"])],
-      daten: { text: "Entscheidungscenter", stand: kurz(e.status, 40), stunden: 0 },
+      daten: MESS_EINHEIT()
+        ? { text: "Entscheidungscenter", stand: kurz(e.status, 40), einheit: ueber ? "Tage überfällig" : "Tage bis zur Frist",
+          menge: Math.abs(tageZwischen(heute, e.frist) || 0) }
+        : { text: "Entscheidungscenter", stand: kurz(e.status, 40), stunden: 0 },
     };
   });
 }
@@ -290,7 +300,7 @@ export function notationKonstate(quelle) {
     const l = Array.isArray(liste) ? liste.filter(Boolean) : [];
     if (!l.length) return;
     out.push({ id, regel, katalog_id: kat, titel: `${titel} · ${l.length}`, frist: plusTage(fruehester(l.map((x) => tagIso(x.createdAt))), SINN_FRIST_TAGE),
-      schwere: "info", inhaber, daten: { text: titel, anzahl: l.length, stunden: 0 } });
+      schwere: "info", inhaber, daten: MESS_EINHEIT() ? { text: titel, anzahl: l.length, einheit: "Fälle", menge: l.length } : { text: titel, anzahl: l.length, stunden: 0 } });
   };
   add(quelle.vorschlaege, "notenvorschlaege", "notenvorschlag_offen", "4ce18e1d5b", "Notenvorschläge offen", ["einsatzleiter"]);
   add(quelle.stellungnahmen, "stellungnahmen", "stellungnahme_offen", "a4591e374e", "Stellungnahmen offen", ["einsatzleiter"]);

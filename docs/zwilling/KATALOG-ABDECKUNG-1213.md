@@ -71,3 +71,37 @@ Engendré depuis `src/modules/zwillingRegler/anker.js` et `docs/ZWILLING-1213/KA
 | terrain | 161 | 17 |
 | geld | 132 | 0 |
 | zentral | 113 | 0 |
+
+<!-- signale-glocke:start (engendré par scripts/zwilling/katalog-abdeckung-signale.mjs — ne pas éditer) -->
+## Signaux du Netz et cloches (Glocke) — comptés (MESURE ligne 183)
+
+| | nombre |
+|---|---|
+| signaux de la table validée (VORRAT_STANDARD) | 38 |
+| signaux rattachés à une ligne | 38 / 38 |
+| … dont la ligne existe au catalogue | 38 / 38 |
+| types de cloche rattachés (sûrs) | 132 |
+| types de cloche rattachés (incertains) | 1 |
+| … dont la ligne existe au catalogue | 133 / 133 |
+| cloches qui suivent la ligne sous la clé | 83 |
+| cloches au chemin d'hier : paie, absence, santé | 18 |
+| cloches au chemin d'hier : destinataire nommé par l'acte | 31 |
+| types nommés par le catalogue (« Meldung typ „…“ ») | 130 |
+| … rattachés | 130 / 130 |
+
+### Incertains (à confirmer par la propriétaire)
+
+- signal `fahrzeug_bedarf`
+- signal `rechnung_fehlt`
+- cloche `chat_nachricht`
+
+### Nommés par le catalogue sans rattachement
+
+- aucun
+
+### Rattachés sans que le catalogue nomme le type (ligne la plus proche)
+
+- `chat_nachricht`
+- `dokument_ungueltig`
+- `dokument_unklar`
+<!-- signale-glocke:ende -->
