@@ -194,6 +194,38 @@ describe("Lage · Mein Regelkreis (etape4/ProfilRegelkreis.jsx) et Dein Gewicht 
   });
 });
 
+describe("Lage · Ablauf-Kontrolle (etape6/components/AblaufKontrolle.jsx)", () => {
+  const B = (art, kette, nr, extra = {}) => ({ art, kette_id: kette, name: "Abwesenheit · Ersatz finden", nr, anzahl: 3, titel: "Ersatz suchen", traeger: { art: "person", profil: "fuhrpark" }, ursachen: [{ art: "start", am: "2026-12-04T07:00:00Z" }], ...extra });
+  const VOLL = { gelesen: true, befunde: [B("verspaetet", "k1", 2, { tage: 3, frist: "2026-12-10" }), B("ohne_vertretung", "k1", 2), B("uebersprungen", "k2", 1)] };
+  it("AUS : la carte d'hier (z6k-), une carte par constat", async () => {
+    await lade({ "zwilling:ablauf_kontrolle_1213": "an" });
+    const { default: AK } = await import("../etape6/components/AblaufKontrolle.jsx");
+    const html = r(h(AK, { start: VOLL, lesen: async () => VOLL }));
+    expect(html).toContain("z6k-kopf");
+    expect(html.match(/class="z6k-li"/g)).toHaveLength(3);
+  });
+  it("AN : un Schritt = UNE ligne (ses deux constats en statuts), un chiffre fort, trois tuiles", async () => {
+    await lade({ "zwilling:ablauf_kontrolle_1213": "an", ...P });
+    const { default: AK } = await import("../etape6/components/AblaufKontrolle.jsx");
+    const html = r(h(AK, { start: VOLL, lesen: async () => VOLL }));
+    expect(html).toContain('class="zp"');
+    expect(html.match(/class="zp-zeile"|class="zp-zeile" /g) || html.match(/data-kette=/g)).toHaveLength(2);
+    expect(html).toContain('data-befund="verspaetet ohne_vertretung"');
+    expect(html).toMatch(/<b data-ton="gefahr">2<\/b><span>Schritte außer Plan/);
+    sauber(html);
+  });
+  it("AN : repos = « im Plan » (vrai 0), échec = message clair + « Erneut laden », en cours = jamais 0", async () => {
+    await lade({ "zwilling:ablauf_kontrolle_1213": "an", ...P });
+    const { default: KP } = await import("../premium/KontrollePremium.jsx");
+    expect(r(h(KP, { d: { gelesen: true, befunde: [] }, laden: () => {} }))).toContain("Alle laufenden Abläufe sind im Plan.");
+    const f = r(h(KP, { d: { fehler: true, code: "PGRST" }, laden: () => {} }));
+    expect(f).toContain("Die Abläufe konnten nicht geprüft werden.");
+    expect(f).toContain('data-geste="zp-erneut"');
+    expect(f).not.toContain("PGRST");
+    expect(r(h(KP, { d: null, laden: () => {} }))).not.toMatch(/>0</);
+  });
+});
+
 describe("④ fichiers de la coque intouchés", () => {
   it("App.jsx ne cite pas la clé ; la clé a sa fiche", () => {
     expect(lies("src/legacy/App.jsx")).not.toContain("premium_ueberall_1213");
