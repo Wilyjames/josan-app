@@ -59,3 +59,15 @@ Heute d'aujourd'hui au caractère près (les empreintes de prod du banc K2 reste
 ## Retour
 
 `read_from` sans la clé (ou ≠ « an ») ; relu dans les 5 minutes. Rien en base, aucune migration.
+
+## « Als Nächstes » = le maillon le plus grave (Z1, 13.12, même clé)
+
+- Un maillon « dringend » passe avant tout. Par exemple : un Führerschein non hinterlegt qui fait tomber la Fahrt, ou une pièce échue qui fait tomber une Schicht.
+- Puis un maillon « bitte prüfen » : pas de véhicule, Mitfahrt abgesagt, ou Führerschein qui expire bientôt.
+- Puis seulement la première tâche de « Für dich » (signature, Aushang…).
+- Dans un même rang, c'est l'ordre de la chaîne qui décide. Un maillon pas lu (« noch nicht bekannt ») ne donne jamais d'action.
+- Les portes :
+  - Fahrt → Team (`onTab("chat")`), bouton « Im Team melden » ou « Im Team fragen » ;
+  - pièce échue → Profil › Nachweise (`onProfil("mitarbeiter-nachweise")`), bouton « Nachweise öffnen ».
+  - Sans porte, pas de bouton.
+- Pur : `naechsterSchritt(kette, fuerDich, tueren)` (maKette.js). Banc : `ma-kette.test.jsx` ⑥. Scène : `kette.html?z=fehlt`.
