@@ -1234,3 +1234,7 @@ fehlerZaehlerSenderSetzen(async (eintraege) => {
   if (error) throw mitStatus(error, status);
   return data;
 });
+// N1 (13.12.2026, lot réseau) : la liste blanche des messages de refus (mots écrits par le code) pour le compteur —
+// sans elle, lib/fehlerZaehler.js n'envoie aucun message. Ajouté EN FIN DE FICHIER (supabase.js cité par numéro de ligne).
+import { FEHLER_WORTSCHATZ } from "./lib/fehlerWortschatz.js"; import { fehlerWortschatzSetzen } from "./lib/fehlerZaehler.js";
+fehlerWortschatzSetzen(FEHLER_WORTSCHATZ);

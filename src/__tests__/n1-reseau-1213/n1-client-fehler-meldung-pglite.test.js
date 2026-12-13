@@ -17,7 +17,7 @@
 import fs from "node:fs";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, KONTEN } from "../m2-s-droits/_welt.js";
-import { meldungSaeubern, fehlerMerken, fehlerZaehlerSetzen, fehlerZaehlerSenderSetzen, fehlerZaehlerSenden, fehlerZaehlerZuruecksetzen, fehlerZaehlerFetch } from "../../lib/fehlerZaehler.js";
+import { meldungSaeubern, fehlerWortschatzSetzen, fehlerMerken, fehlerZaehlerSetzen, fehlerZaehlerSenderSetzen, fehlerZaehlerSenden, fehlerZaehlerZuruecksetzen, fehlerZaehlerFetch } from "../../lib/fehlerZaehler.js";
 import { mitMeldung, meldungenLaden } from "../../modules/diagnose/clientFehler.js";
 import { FEHLER_WORTSCHATZ } from "../../lib/fehlerWortschatz.js";
 import { wortschatz } from "../../../scripts/n1-fehler-wortschatz.mjs";
@@ -53,6 +53,7 @@ const MUSTER = [
 ];
 
 beforeAll(async () => {
+  fehlerWortschatzSetzen(FEHLER_WORTSCHATZ);   // ce que fait src/supabase.js au chargement
   db = await weltAufbauen({});
   await q(`insert into public.app_config (key, value) values ('read_from', $1::jsonb) on conflict (key) do update set value = public.app_config.value || excluded.value`,
     [J({ "diag:fehler_zaehler": "an" })]);
@@ -107,6 +108,11 @@ describe("N1 · le compteur des refus garde leur message", () => {
       expect(meldungSaeubern(t), J(t)).toBe(sql);
     }
     expect(meldungSaeubern(null)).toBeNull();
+    // sans liste blanche (module seul, comme le banc fehler-zaehler-client du 30.11) : aucun message
+    fehlerWortschatzSetzen(null);
+    expect(meldungSaeubern("Dieser Tankbeleg wurde bereits eingereicht")).toBeNull();
+    fehlerWortschatzSetzen(FEHLER_WORTSCHATZ);
+    expect(fs.readFileSync("src/supabase.js", "utf8")).toMatch(/fehlerWortschatzSetzen\(FEHLER_WORTSCHATZ\)/);
     // la liste blanche : un nom écrit sans guillemets devient « … »
     expect(meldungSaeubern("Anna Arndt darf nicht")).toBe("… darf nicht");
     expect(meldungSaeubern("unbekannter Typ \"ueberstunden\" bei Anna Arndt")).not.toMatch(/Anna|Arndt|ueberstunden/);

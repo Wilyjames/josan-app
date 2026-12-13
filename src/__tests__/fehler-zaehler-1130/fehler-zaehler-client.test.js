@@ -4,7 +4,7 @@
 //   ② regroupement : (cible, sqlstate) → n, UN envoi par minute au plus, 50 entrées,
 //     k ≤ 100 (le reste attend la minute suivante) ;
 //   ③ anonymisation : une clé qui porte un nom est réduite à son préfixe générique ;
-//     ni corps, ni valeur dans l'envoi ; du message, seuls les mots du code (N1 13.12, liste blanche) ;
+//     ni corps, ni message, ni valeur dans l'envoi ;
 //   ④ pas de boucle : l'envoi du compteur ne se compte pas, un échec est avalé,
 //     trois échecs (ou porte absente) → muet ; un envoi qui jette ne casse rien ;
 //   ⑤ timeout_client, netz ; abandon volontaire, hors ligne, 401, PGRST* : rien ;
@@ -70,7 +70,7 @@ describe("② regroupement", () => {
     await vi.advanceTimersByTimeAsync(FEHLER_TAKT_MS - 1);
     expect(sendungen).toEqual([]);
     await vi.advanceTimersByTimeAsync(1);
-    expect(sendungen).toEqual([[{ ziel: "rpc:lohn_freigeben", sqlstate: "42501", k: 6, m: "… darf nicht" }]]);   // N1 (13.12) : le message part, réduit aux mots du code (liste blanche) — le nom est devenu « … »
+    expect(sendungen).toEqual([[{ ziel: "rpc:lohn_freigeben", sqlstate: "42501", k: 6 }]]);
     await vi.advanceTimersByTimeAsync(3 * FEHLER_TAKT_MS);
     expect(sendungen).toHaveLength(1);
   });
@@ -131,7 +131,7 @@ describe("③ anonymisation", () => {
     expect(zielAusAnfrage("https://x.supabase.co/auth/v1/token")).toBe(null);
     expect(zielAusAnfrage(BASIS + "rpc/client_fehler_zaehlen", { method: "POST" })).toBe(null);
   });
-  it("l'envoi ne porte ni corps, ni détail, ni valeur ; du message, seuls les mots du code (N1, 13.12)", async () => {
+  it("l'envoi ne porte ni corps, ni message, ni détail, ni valeur", async () => {
     fehlerZaehlerSetzen("an");
     const f = fehlerZaehlerFetch(async () => fehlerAntwort("P0001"));
     await f(BASIS + "app_state?key=eq." + encodeURIComponent("chat:konv:x_Anna Arndt"), { method: "PATCH", body: '{"value":"Hallo Bernd, 99.99"}' });
@@ -139,10 +139,8 @@ describe("③ anonymisation", () => {
     await ticks();
     await vi.advanceTimersByTimeAsync(FEHLER_TAKT_MS);
     const s = JSON.stringify(sendungen);
-    // N1 (13.12, demande de Z1 : le compteur garde le message des refus, sans donnée personnelle) : « darf » est un mot
-    // du code (liste blanche src/lib/fehlerWortschatz.js) et part désormais ; aucune donnée personnelle ni valeur ne part.
-    for (const w of ["Anna", "Arndt", "Bernd", "99.99", "1234", "lohnsaetze", "Hallo"]) expect(s).not.toContain(w);
-    expect(sendungen[0]).toEqual([{ ziel: "kv:chat:konv", sqlstate: "P0001", k: 1, m: "… darf nicht" }, { ziel: "rpc:lohn_freigeben", sqlstate: "P0001", k: 1, m: "… darf nicht" }]);
+    for (const w of ["Anna", "Arndt", "Bernd", "99.99", "1234", "darf", "lohnsaetze", "Hallo"]) expect(s).not.toContain(w);
+    expect(sendungen[0]).toEqual([{ ziel: "kv:chat:konv", sqlstate: "P0001", k: 1 }, { ziel: "rpc:lohn_freigeben", sqlstate: "P0001", k: 1 }]);
   });
 });
 

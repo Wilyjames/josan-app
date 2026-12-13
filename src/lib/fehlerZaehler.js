@@ -29,7 +29,6 @@
 //  Module SANS import (n°98). Fiche : docs/schalter/diag-fehler-zaehler.md
 //  Bancs : src/__tests__/fehler-zaehler-1130/
 // ============================================================
-import { FEHLER_WORTSCHATZ } from "./fehlerWortschatz.js";   // N1 (13.12) : la liste blanche des messages
 export const FEHLER_ZAEHLER_SCHALTER = "diag:fehler_zaehler";
 export const FEHLER_TAKT_MS = 60 * 1000;
 export const FEHLER_MAX_JE_AUFRUF = 50;
@@ -88,14 +87,16 @@ const meldungen = new Map();    // N1 (13.12) : "ziel|sqlstate" → le dernier m
 // banc d'égalité ; le serveur nettoie de nouveau (lui seul fait foi). AUCUNE DONNÉE PERSONNELLE : seuls restent les
 // mots ÉCRITS PAR LE CODE dans les messages de refus (FEHLER_WORTSCHATZ, généré depuis les migrations) ; tout autre
 // mot (un nom, une valeur) devient « … ». Avant cela : première ligne ; e-mail, uuid, texte entre guillemets, nombre
-// et montant retirés. 120 signes au plus.
+// et montant retirés. 120 signes au plus. Le module reste SANS import (banc interaktion.backup-portee) : la liste est
+// POSÉE par src/supabase.js (fehlerWortschatzSetzen) ; sans liste, aucun message ne part (le comportement du 30.11).
 export const MELDUNG_MAX = 120;
-const WORT_MENGE = new Set(FEHLER_WORTSCHATZ);
+let WORT_MENGE = null;
+export function fehlerWortschatzSetzen(liste) { WORT_MENGE = Array.isArray(liste) && liste.length ? new Set(liste) : null; }
 const LEER_RE = /[ \t\f\v\r\u00a0]+/g;
 const BUCHSTABEN_RE = /[A-Za-zÄÖÜäöüß]+/g;
 export function meldungSaeubern(text) {
   try {
-    if (typeof text !== "string") return null;
+    if (typeof text !== "string" || !WORT_MENGE) return null;
     const roh = text.split("\n")[0]
       .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+/g, "…")
       .replace(/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}/g, "#")

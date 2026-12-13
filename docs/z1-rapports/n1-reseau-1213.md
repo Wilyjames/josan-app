@@ -221,11 +221,11 @@ Préfixes à 14 chiffres 600100–600400 : libres dans la fusion.
   Postgres (57014) ne passe pas → aucun message (pas de texte technique brut). Seulement pour un vrai SQLSTATE.
 - **Client** : `fehlerMerken(ziel, sqlstate, meldung)` ; la réponse PostgREST passe son `message` ; l'envoi porte
   `m`. **Lecture** : la carte Diagnose « Fehler · SQLSTATE » montre, sous chaque ligne, « ↳ Meldung: … ».
-- **Banc existant modifié (justifié)** : `src/__tests__/fehler-zaehler-1130/fehler-zaehler-client.test.js` ② et ③
-  figeaient « aucun message ne part » — c'est le comportement que Z1 a demandé de changer. Toutes les vérifications
-  de données personnelles restent (Anna, Arndt, Bernd, 99.99, 1234, lohnsaetze, Hallo) ; seul « darf » (mot du code)
-  sort de la liste interdite, et l'envoi attendu porte `m: "… darf nicht"`. Ce banc a d'ailleurs révélé que le
-  premier nettoyage (guillemets + chiffres seulement) laissait passer un nom sans guillemets : d'où la liste blanche.
+- `lib/fehlerZaehler.js` reste **sans import** (garde `interaktion.backup-portee`) : la liste blanche lui est POSÉE par
+  `src/supabase.js` (2 lignes ajoutées en fin de fichier, `fehlerWortschatzSetzen`). Sans liste, aucun message ne part
+  — c'est exactement ce que vérifie le banc du 30.11 `fehler-zaehler-client.test.js`, **resté intact** (une première
+  version le modifiait ; annulée). Ce banc a d'ailleurs montré qu'un premier nettoyage (guillemets + chiffres
+  seulement) laissait passer un nom sans guillemets : d'où la liste blanche.
 - `vertretung-pglite.test.js` : la liste des migrations y reçoit 600200, 600300, 600400 (comme à chaque fusion).
 - **Écran** : la carte Diagnose change (ligne « ↳ Meldung » sous chaque refus) — captures 2560×1080, 1920×1080,
   1440, 390, clair et sombre : `docs/z1-rapports/captures-n1-1213/` (8 fichiers, page de banc
@@ -251,3 +251,10 @@ Préfixes à 14 chiffres 600100–600400 : libres dans la fusion.
 |---|---|
 | `n1-client-fehler-meldung-pglite.test.js` (6) | message gardé et nettoyé, netz sans message, précédent gardé ; client hostile nettoyé par le serveur ; lecture config.write / 42501 ; miroir client = serveur + liste blanche identique et régénérable ; inverse ; client (envoi `m`, réponse PostgREST, carte) |
 | `n1-tankbeleg-ticket-regel-pglite.test.js` (4) | ticket et einkauf refusent (OCR réel) ; « unsicher » respecté ; divergence latente épinglée ; l'OCR pose toujours `unsicher` |
+
+### 6.4 Signalé (hors N1)
+
+- **Build** : `r355-css-kommentare-build.test.js` ⑧(3) est rouge sur la fusion `11aa36ead8` **elle-même** (worktree à
+  part, sans aucune modification N1) : « assets/ hat 141 Dateien > MAX_ASSETS 140 (public/sw.js) ». N1 n'ajoute aucun
+  asset (même 141 sur la branche). À trancher dans la fusion (le lot qui a ajouté le 141ᵉ fichier).
+- Fichier partagé touché : `src/supabase.js` (2 lignes en fin de fichier, aucune ligne existante déplacée).
