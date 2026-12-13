@@ -158,7 +158,7 @@ const KEIN_ERSATZ = Object.freeze({ ersatz: false, onGoto: null }); export const
           onClick={() => setF({ periode: ersatz ? "woche" : "tag", datum: ersatz ? montagVon(isoDay(new Date())) : isoDay(new Date()), titel: "", text: "", baustelle: "", sid: "", anlagen: [] })}>＋ {tt("Bericht")}</button>}
       </div>
       {f && <div className="sec-b">
-        <BerichtFormular f={f} patch={patch} onSenden={senden} onAbbrechen={() => setF(null)} toast={toast} perioden={ersatz && f.periode !== "tag" ? ["woche"] : BERICHT_PERIODEN} onGoto={onGoto} />{kzAn && <BerichtKennzahlenBand drole={drole} onGemessen={kennzahlenGemessen} />}<TagesberichtVorschlag f={f} patch={patch} />{/* Z1 F5b (13.12) : Tagesbericht aus dem Tag, Schalter zwilling:modul_verhalten_1213 (AUS : rien) */}
+        <BerichtFormular f={f} patch={patch} onSenden={senden} onAbbrechen={() => setF(null)} toast={toast} perioden={ersatz && f.periode !== "tag" ? ["woche"] : BERICHT_PERIODEN} onGoto={onGoto} />{kzAn && <BerichtKennzahlenBand drole={drole} onGemessen={kennzahlenGemessen} />}<TagesberichtVorschlag f={f} patch={patch} drole={drole} />{/* Z1 F5b (13.12) : Tagesbericht aus dem Tag, Schalter zwilling:modul_verhalten_1213 (AUS : rien) */}
       </div>}
       {!f && !!meine.length && <div className="sec-b">
         <div className="hint">{tt("Meine Berichte")}</div>

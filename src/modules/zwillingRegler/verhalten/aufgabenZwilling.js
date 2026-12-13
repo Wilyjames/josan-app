@@ -12,8 +12,10 @@
 //                 (besitzerRolle = drole), titre « Anfrage von … zur Schicht … » — le texte du message n'est JAMAIS
 //                 recopié. Une clé stable (clientRequestId) par anfrage : deux clics, une tâche ; la tâche déjà née se lit.
 //   · berichte  — « Der Tagesbericht ist mit dem vorbelegt, was wirklich getan wurde. » Les faits MESURÉS du jour du
-//                 Bericht (Schichten du plan, Durchführung, Leistungsnachweise) mis en texte ; ce qui n'est pas lu sur
-//                 cet écran (Ist-Zeiten, Check-in) est dit « nicht gemessen ». Le texte n'entre dans le champ que par
+//                 Bericht (Schichten du plan, Durchführung, Leistungsnachweise, Ist-Zeiten par Einsatz, Check-in du
+//                 téléphone) mis en texte ; une source qui n'a pas répondu est dite « nicht gemessen » (row 108 :
+//                 `ist` = les magasins state:anwesen/ist/durchfuehrung lus, `checkin` = les lignes de ma_status_lesen ;
+//                 ni nom, ni montant, ni donnée de santé — des comptes et des heures). Le texte n'entre dans le champ que par
 //                 le geste « Aus dem Tag übernehmen » ; la personne garde la main (rien n'est envoyé).
 // ============================================================
 import { aufgabenReiheBefund } from "./qmZwilling.js";
@@ -23,6 +25,9 @@ import { weekEinsaetze, NICHT_DURCHGEFUEHRT } from "../../../lib/woche.js";
 import { dayDate, isoDay } from "../../../lib/dates.js";
 import { lnManagementListe } from "../../ln/management.js";
 import { namensSchluessel } from "../../../lib/format.js";
+import { befundKarte } from "../../zeitbefund/leser.js";
+import { checkinRef } from "../../antraege/logic.js";
+import { aktuellerStatus } from "../../antraege/checkinStatus.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
 const TAGE = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
@@ -138,8 +143,49 @@ export function anfrageAufgabenBefund({ msgs = [], mitarbeiter = [], weeks = [],
 //  berichte — der Tagesbericht, vorbelegt mit dem, was wirklich getan wurde
 // ------------------------------------------------------------------------------------------------
 
-/** Les faits MESURÉS d'un jour (ISO) dans la semaine ouverte. `lnState` : null/undefined = non lu. */
-export function tagesFakten({ week = null, lnState = undefined, datum = "" } = {}) {
+const hm = (v) => { const m = /^(\d{1,2}):(\d{2})/.exec(txt(v)); return m ? Number(m[1]) * 60 + Number(m[2]) : null; };
+const pauseMin = (p) => { if (p == null || p === "") return 0; if (typeof p === "number") return Number.isFinite(p) ? p : 0; const a = hm(p); if (a != null) return a; const n = Number(txt(p).replace(",", ".")); return Number.isFinite(n) ? n : 0; };
+/** Les minutes nettes d'un relevé Ist (décompte du Lohn-Manager s'il existe, sinon von–bis moins la pause) ; null sans von/bis. */
+function istMinuten(r) {
+  if (!r) return null;
+  if (r.abrechnung && Number.isFinite(Number(r.abrechnung.minuten)) && r.abrechnung.minuten != null) return Math.max(0, Number(r.abrechnung.minuten));
+  const a = hm(r.von), b = hm(r.bis);
+  if (a == null || b == null) return null;
+  return Math.max(0, (b >= a ? b - a : b + 1440 - a) - pauseMin(r.pause));
+}
+/** Ist-Zeiten du jour, Einsatz par Einsatz (befundKarte : la même autorité que la Zeiterfassung). `magazine` null = non lu. */
+export function istFakten(einsaetze, magazine) {
+  if (!magazine || typeof magazine !== "object") return { istGelesen: false };
+  let karte;
+  try { karte = befundKarte({ anwesen: magazine.anwesen || {}, ist: magazine.ist || {}, durchfuehrung: magazine.durchfuehrung || {} }); } catch { return { istGelesen: false }; }
+  let erfasst = 0, minuten = 0;
+  for (const e of einsaetze) {
+    let r;
+    try { r = karte.istFuer(e); } catch { r = null; }
+    const m = istMinuten(r);
+    if (m == null) continue;
+    erfasst++; minuten += m;
+  }
+  return { istGelesen: true, istErfasst: erfasst, istMinuten: minuten };
+}
+/** Check-in du téléphone (ma_status_lesen), par la référence de la carte du jour (checkinRef). `zeilen` non tableau = non lu. */
+export function checkinFakten(week, einsaetze, zeilen) {
+  if (!Array.isArray(zeilen)) return { checkinGelesen: false };
+  const karte = new Map();
+  for (const z of zeilen) if (z && z.ref) karte.set(String(z.ref), z);
+  let vorOrt = 0, unterwegs = 0, ohne = 0, unzuordenbar = 0;
+  for (const e of einsaetze) {
+    if (!e || !e.maId) { unzuordenbar++; continue; }   // sans maId, la référence du téléphone ne se construit pas : ni « vor Ort » ni « ohne »
+    const st = aktuellerStatus(karte.get(checkinRef(week, e, e.maId)));
+    if (st === "vorort" || st === "feierabend") vorOrt++; else if (st === "unterwegs") unterwegs++; else ohne++;
+  }
+  return { checkinGelesen: true, checkinVorOrt: vorOrt, checkinUnterwegs: unterwegs, checkinOhne: ohne, checkinUnzuordenbar: unzuordenbar };
+}
+const stunden = (min) => `${String(Math.round((min / 60) * 10) / 10).replace(".", ",")} h`;
+
+/** Les faits MESURÉS d'un jour (ISO) dans la semaine ouverte. `lnState` : null/undefined = non lu ;
+ *  `ist` : { anwesen, ist, durchfuehrung } lus (null/undefined = non lu) ; `checkin` : lignes ma_status_lesen (non tableau = non lu). */
+export function tagesFakten({ week = null, lnState = undefined, datum = "", ist = undefined, checkin = undefined } = {}) {
   const tag = txt(datum).slice(0, 10);
   if (!tag || !week || !week.monday) return { gemessen: false, tag, grund: "die geöffnete Woche ist nicht gelesen" };
   let eins;
@@ -166,6 +212,7 @@ export function tagesFakten({ week = null, lnState = undefined, datum = "" } = {
     gemessen: true, tag, schichten: amTag.length, personen: new Set(amTag.map((e) => e.maId || e.name)).size,
     baustellen: [...baustellen.values()].map((x) => ({ name: x.name, schichten: x.schichten, durch: x.durch })).sort((a, b) => b.schichten - a.schichten || a.name.localeCompare(b.name)),
     durch, nicht, offen, konstatGemessen, lnGelesen, lnDa, lnFehlt,
+    ...istFakten(amTag, ist), ...checkinFakten(week, amTag, checkin),
   };
 }
 
@@ -176,31 +223,36 @@ export function tagesberichtText(f) {
   z.push(f.schichten ? `· Schichten im Plan: ${f.schichten} an ${f.baustellen.length} ${plural(f.baustellen.length, "Baustelle", "Baustellen")} (${f.baustellen.map((b) => `${b.name} ${b.schichten}`).join(", ")})` : "· Keine Schicht im Plan");
   if (f.schichten) z.push(f.konstatGemessen ? `· Durchgeführt: ${f.durch} · nicht durchgeführt: ${f.nicht} · Konstat offen: ${f.offen}` : "· Durchführung: nicht gemessen");
   if (f.schichten) z.push(f.lnGelesen ? `· Leistungsnachweise: ${f.lnDa} da, ${f.lnFehlt} fehlen` : "· Leistungsnachweise: nicht gemessen");
-  z.push("· Ist-Zeiten: auf diesem Schirm nicht gemessen");
-  z.push("· Check-in: auf diesem Schirm nicht gemessen");
+  if (!f.istGelesen) z.push("· Ist-Zeiten: nicht gemessen");
+  else if (f.schichten) z.push(`· Ist-Zeiten: ${f.istErfasst} von ${f.schichten} ${plural(f.schichten, "Schicht", "Schichten")} erfasst, ${stunden(f.istMinuten)}`);
+  if (!f.checkinGelesen) z.push("· Check-in: nicht gemessen");
+  else if (f.schichten) z.push(`· Check-in: ${f.checkinVorOrt} vor Ort${f.checkinUnterwegs ? `, ${f.checkinUnterwegs} unterwegs` : ""}, ${f.checkinOhne} ohne Check-in${f.checkinUnzuordenbar ? `, ${f.checkinUnzuordenbar} ohne Konto nicht zuordenbar` : ""}`);
   return z.join("\n");
 }
 
 /** berichte — le Befund de la proposition. `periode` : seul le Tagesbericht (« tag ») est vorbelegt ;
  *  `text` : le champ tel qu'il est ; `uebernehmen(neuerText)` : le geste (pose le texte, n'envoie rien). */
-export function tagesberichtBefund({ week = null, lnState = undefined, datum = "", periode = "tag", text = "", uebernehmen = null } = {}) {
+export function tagesberichtBefund({ week = null, lnState = undefined, datum = "", periode = "tag", text = "", uebernehmen = null, ist = undefined, checkin = undefined } = {}) {
   if (periode !== "tag") return { titel: "Nur der Tagesbericht wird vorbelegt", ruhig: true, ruhigText: "Der Wochenbericht wird nicht vorbelegt — nur der Tagesbericht" };
-  const f = tagesFakten({ week, lnState, datum });
+  const f = tagesFakten({ week, lnState, datum, ist, checkin });
   if (!f.gemessen) return { titel: "Tag nicht gemessen", ruhig: true, ruhigText: `Aus dem Tag nichts gemessen — ${f.grund}`, ruhigSub: "Der Bericht wird wie gewohnt geschrieben." };
   const block = tagesberichtText(f);
   const schon = txt(text).includes(block);
   const neu = txt(text) ? `${String(text).replace(/\s+$/, "")}\n\n${block}` : block;
   return {
     titel: f.schichten ? `${f.schichten} ${plural(f.schichten, "Schicht", "Schichten")} am ${kurzTag(f.tag)}${f.konstatGemessen ? `, ${f.durch} durchgeführt` : ""}` : `Keine Schicht im Plan am ${kurzTag(f.tag)}`,
-    sub: "Der Bericht kann mit dem beginnen, was wirklich getan wurde: Plan, Konstat, Leistungsnachweise. Was hier nicht gelesen wird, steht als „nicht gemessen“ da. Übernommen wird nur auf deinen Klick — der Text bleibt deiner.",
+    sub: "Der Bericht kann mit dem beginnen, was wirklich getan wurde: Plan, Konstat, Leistungsnachweise, Ist-Zeiten, Check-in. Was hier nicht gelesen wird, steht als „nicht gemessen“ da. Übernommen wird nur auf deinen Klick — der Text bleibt deiner.",
     zahlen: [
       { n: f.schichten, text: "Schichten", ton: "info" },
       f.konstatGemessen ? { n: f.durch, text: "durchgeführt", ton: f.offen || f.nicht ? "orange" : "ok" } : { n: "–", text: "Konstat nicht gemessen", ton: "info" },
       f.lnGelesen ? { n: f.lnFehlt, text: "LN fehlen", ton: f.lnFehlt ? "orange" : "ok" } : { n: "–", text: "LN nicht gemessen", ton: "info" },
     ],
-    zeilen: f.baustellen.slice(0, 12).map((b) => ({ key: b.name, tag: `${b.schichten}×`, klein: "Schichten", wer: b.name, was: "", grund: f.konstatGemessen ? `${b.durch} von ${b.schichten} durchgeführt` : "Durchführung nicht gemessen", ton: f.konstatGemessen && b.durch < b.schichten ? "orange" : "info" })),
+    zeilen: [...(f.schichten ? [   // row 108 : Ist et Check-in en tête de la liste (trois chiffres au plus en tête : la bande tient au téléphone)
+      f.istGelesen ? { key: "ist", tag: `${f.istErfasst}/${f.schichten}`, klein: "Ist", wer: "Ist-Zeiten", was: "", grund: `${f.istErfasst} von ${f.schichten} erfasst, ${stunden(f.istMinuten)}`, ton: f.istErfasst < f.schichten ? "orange" : "ok" } : { key: "ist", tag: "–", klein: "Ist", wer: "Ist-Zeiten", was: "", grund: "nicht gemessen", ton: "info" },
+      f.checkinGelesen ? { key: "checkin", tag: `${f.checkinVorOrt}/${f.schichten}`, klein: "vor Ort", wer: "Check-in", was: "", grund: `${f.checkinVorOrt} vor Ort${f.checkinUnterwegs ? `, ${f.checkinUnterwegs} unterwegs` : ""}, ${f.checkinOhne} ohne Check-in${f.checkinUnzuordenbar ? `, ${f.checkinUnzuordenbar} nicht zuordenbar` : ""}`, ton: f.checkinOhne ? "orange" : "ok" } : { key: "checkin", tag: "–", klein: "vor Ort", wer: "Check-in", was: "", grund: "nicht gemessen", ton: "info" },
+    ] : []), ...f.baustellen.slice(0, 12).map((b) => ({ key: b.name, tag: `${b.schichten}×`, klein: "Schichten", wer: b.name, was: "", grund: f.konstatGemessen ? `${b.durch} von ${b.schichten} durchgeführt` : "Durchführung nicht gemessen", ton: f.konstatGemessen && b.durch < b.schichten ? "orange" : "info" }))],
     ruhig: false,
-    listeLabel: "Der Tag nach Baustelle",
+    listeLabel: "Der Tag: Ist-Zeiten, Check-in, Baustellen",
     aktion: { text: schon ? "Schon übernommen" : "Aus dem Tag übernehmen", anker: "zwilling.tagesbericht-uebernehmen", grund: schon ? "Der Text steht schon im Bericht." : "", los: typeof uebernehmen === "function" ? () => uebernehmen(neu) : null },
   };
 }

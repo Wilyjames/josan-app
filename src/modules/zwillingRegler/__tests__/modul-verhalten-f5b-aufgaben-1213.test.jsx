@@ -25,6 +25,9 @@ vi.mock("../../../lib/storage.js", async (orig) => {
 });
 // la Koordination de l'écran (msgs) : un double qui compte les lectures et les écritures
 const KO = vi.hoisted(() => ({ gerufen: 0, wert: null }));
+// le check-in (ma_status_lesen) : un double qui compte les lectures (AUS : aucune)
+const CK = vi.hoisted(() => ({ gerufen: 0 }));
+vi.mock("../../antraege/checkinStatus.js", async (orig) => ({ ...(await orig()), statusLesenFuer: async () => { CK.gerufen++; return null; } }));
 vi.mock("../../koordination/hooks.js", async (orig) => ({ ...(await orig()), useKoordination: () => { KO.gerufen++; return KO.wert; } }));
 
 import { meineAufgabenBefund, eigeneAufgaben, anfrageAufgabenBefund, anfrageAufgabe, anfrageSchluessel, tagesFakten, tagesberichtText, tagesberichtBefund } from "../verhalten/aufgabenZwilling.js";
@@ -33,7 +36,7 @@ import TagesberichtVorschlag from "../verhalten/TagesberichtZwilling.jsx";
 import { todoFehler } from "../../koordination/logic.js";
 import { QM_FAELLE } from "./browser/f5b-szenen-qm.js";
 import { MSGS, WOCHE_KOMMEND, WOCHE_LAUFEND, LN_STATE } from "./browser/f5b-szenen-gedaechtnis.js";
-import { AUFG_TODOS, AUFG_ABGLEICH, AUFG_ANGELEGT, AUFG_MA, AUFG_JETZT, SZENEN_AUFGABEN } from "./browser/f5b-szenen-aufgaben.js";
+import { AUFG_TODOS, AUFG_ABGLEICH, AUFG_ANGELEGT, AUFG_MA, AUFG_JETZT, AUFG_IST, AUFG_CHECKIN, AUFG_WOCHE, SZENEN_AUFGABEN } from "./browser/f5b-szenen-aufgaben.js";
 
 const lies = (f) => fs.readFileSync(path.join(process.cwd(), f), "utf8");
 function aufBestehenderZeile(datei, stueck) {
@@ -49,9 +52,9 @@ const BASIS = "54a96c400a";
 const basisZeilen = (f) => execSync(`git show ${BASIS}:${f}`, { encoding: "utf8", maxBuffer: 1 << 26 }).split("\n").length;
 const zeilenGleich = (f) => expect(lies(f).split("\n").length, f).toBe(basisZeilen(f));
 const mitClient = (el) => r(h(QueryClientProvider, { client: new QueryClient({ defaultOptions: { queries: { retry: false } } }) }, el));
-const AUS_FREI = (html) => { expect(html).toBe(""); expect(GELESEN.keys).toEqual([]); expect(KO.gerufen).toBe(0); };
+const AUS_FREI = (html) => { expect(html).toBe(""); expect(GELESEN.keys).toEqual([]); expect(KO.gerufen).toBe(0); expect(CK.gerufen).toBe(0); };
 
-beforeEach(() => { KARTE.an = new Set(); GELESEN.keys = []; KO.gerufen = 0; KO.wert = null; });
+beforeEach(() => { KARTE.an = new Set(); GELESEN.keys = []; KO.gerufen = 0; KO.wert = null; CK.gerufen = 0; });
 
 describe("todos : Aufgaben aus einer Abweichung, an ihrem Objekt, nach Wirkung gereiht", () => {
   it("la règle : tâche du fait le plus fort d'abord (rouge), fait verschwunden (source a répondu) → Abnahme, fait muet → nicht gemessen, sans objet → orange", () => {
@@ -136,8 +139,8 @@ describe("berichte : der Tagesbericht ist mit dem vorbelegt, was wirklich getan 
     const t = tagesberichtText(f);
     expect(t).toContain("Schichten im Plan: 2 an 1 Baustelle (Baustelle Nord 2)");
     expect(t).toContain("Durchführung: nicht gemessen");
-    expect(t).toContain("Ist-Zeiten: auf diesem Schirm nicht gemessen");
-    expect(t).toContain("Check-in: auf diesem Schirm nicht gemessen");
+    expect(t).toContain("Ist-Zeiten: nicht gemessen");
+    expect(t).toContain("Check-in: nicht gemessen");
     expect(t).not.toMatch(/Anna|Bero/);
     expect(tagesFakten({ week: WOCHE_LAUFEND, lnState: undefined, datum: "2026-12-10" })).toMatchObject({ lnGelesen: false, schichten: 2 });
     expect(tagesberichtText(tagesFakten({ week: WOCHE_LAUFEND, lnState: undefined, datum: "2026-12-10" }))).toContain("Leistungsnachweise: nicht gemessen");
@@ -154,14 +157,42 @@ describe("berichte : der Tagesbericht ist mit dem vorbelegt, was wirklich getan 
     expect(tagesberichtBefund({ week: WOCHE_LAUFEND, datum: "2026-12-10", periode: "woche" }).ruhig).toBe(true);
     expect(tagesberichtBefund({ week: WOCHE_KOMMEND, datum: "2026-12-10" }).ruhigText).toMatch(/nicht in der geöffneten Woche/);
   });
+  it("row 108 : Ist-Zeiten comptées par Einsatz (heures nettes), Check-in compté par la référence du jour ; aucun nom ; une source non lue → « nicht gemessen »", () => {
+    const f = tagesFakten({ week: AUFG_WOCHE, lnState: LN_STATE, datum: "2026-12-10", ist: AUFG_IST, checkin: AUFG_CHECKIN });
+    expect(f).toMatchObject({ schichten: 2, istGelesen: true, istErfasst: 1, istMinuten: 480, checkinGelesen: true, checkinVorOrt: 1, checkinUnterwegs: 0, checkinOhne: 1 });
+    const t = tagesberichtText(f);
+    expect(t).toContain("· Ist-Zeiten: 1 von 2 Schichten erfasst, 8 h");
+    expect(t).toContain("· Check-in: 1 vor Ort, 1 ohne Check-in");
+    expect(t).not.toMatch(/Carl|Dora|m3|m4|€|krank/i);
+    // la ligne de check-in d'un autre jour (m1, mardi) ne compte pas le jeudi ; « unterwegs » se dit à part
+    const u = tagesFakten({ week: AUFG_WOCHE, datum: "2026-12-10", ist: { ist: { "07.12-13.12.26_1_3_0": { von: "22:00", bis: "06:00", pause: "0:45" } } }, checkin: [{ ref: "07.12-13.12.26:1:3:m4", unterwegsAm: "2026-12-10T05:40:00Z" }] });
+    expect(u).toMatchObject({ istErfasst: 1, istMinuten: 435, checkinVorOrt: 0, checkinUnterwegs: 1, checkinOhne: 1 });
+    expect(tagesberichtText(u)).toContain("Ist-Zeiten: 1 von 2 Schichten erfasst, 7,3 h");
+    expect(tagesberichtText(u)).toContain("Check-in: 0 vor Ort, 1 unterwegs, 1 ohne Check-in");
+    // lu mais vide : 0 erfasst (pas « nicht gemessen ») ; non lu : « nicht gemessen »
+    expect(tagesberichtText(tagesFakten({ week: AUFG_WOCHE, datum: "2026-12-10", ist: { anwesen: null, ist: null, durchfuehrung: null }, checkin: [] }))).toMatch(/Ist-Zeiten: 0 von 2 Schichten erfasst, 0 h[\s\S]*Check-in: 0 vor Ort, 2 ohne Check-in/);
+    const n = tagesberichtText(tagesFakten({ week: AUFG_WOCHE, datum: "2026-12-10", ist: null, checkin: null }));
+    expect(n).toContain("Ist-Zeiten: nicht gemessen");
+    expect(n).toContain("Check-in: nicht gemessen");
+    // une semaine sans maId effectif : la référence du téléphone ne se construit pas → « nicht zuordenbar », jamais « ohne Check-in »
+    expect(tagesFakten({ week: WOCHE_LAUFEND, datum: "2026-12-10", checkin: AUFG_CHECKIN })).toMatchObject({ checkinVorOrt: 0, checkinOhne: 0, checkinUnzuordenbar: 2 });
+    expect(tagesberichtText(tagesFakten({ week: WOCHE_LAUFEND, datum: "2026-12-10", checkin: AUFG_CHECKIN }))).toContain("Check-in: 0 vor Ort, 0 ohne Check-in, 2 ohne Konto nicht zuordenbar");
+    const b = tagesberichtBefund({ week: AUFG_WOCHE, lnState: LN_STATE, datum: "2026-12-10", ist: AUFG_IST, checkin: AUFG_CHECKIN });
+    expect(b.zahlen).toHaveLength(3);   // la bande des chiffres tient au téléphone : Ist et Check-in sont des lignes
+    expect(b.zeilen.slice(0, 2).map((z) => [z.wer, z.grund, z.ton])).toEqual([["Ist-Zeiten", "1 von 2 erfasst, 8 h", "orange"], ["Check-in", "1 vor Ort, 1 ohne Check-in", "orange"]]);
+  });
   it("AUS : rien rendu, rien lu ; AN : la proposition ; montée sur une ligne existante de la TodoEcke, même nombre de lignes", () => {
     const f0 = { periode: "tag", datum: "2026-12-10", text: "" };
-    AUS_FREI(r(h(TagesberichtVorschlag, { f: f0, patch: () => {}, week: WOCHE_LAUFEND, lnState: LN_STATE })));
+    AUS_FREI(r(h(TagesberichtVorschlag, { f: f0, patch: () => {}, drole: "einsatzleiter", week: WOCHE_LAUFEND, lnState: LN_STATE })));
+    AUS_FREI(mitClient(h(TagesberichtVorschlag, { f: f0, patch: () => {}, drole: "einsatzleiter", week: WOCHE_LAUFEND, lnState: LN_STATE })));
     KARTE.an.add(SCHALTER);
     expect(r(h(TagesberichtVorschlag, { f: f0, patch: () => {}, week: WOCHE_LAUFEND, lnState: LN_STATE }))).toContain("Aus dem Tag übernehmen");
+    // AN, rien encore rendu par les lectures : Ist et Check-in « nicht gemessen » ; faits donnés : comptés
+    expect(r(h(TagesberichtVorschlag, { f: f0, patch: () => {}, drole: "einsatzleiter", week: WOCHE_LAUFEND, lnState: LN_STATE }))).toMatch(/Ist-Zeiten[\s\S]*nicht gemessen[\s\S]*Check-in[\s\S]*nicht gemessen/);
+    expect(r(h(TagesberichtVorschlag, { f: f0, patch: () => {}, week: AUFG_WOCHE, lnState: LN_STATE, ist: AUFG_IST, checkin: AUFG_CHECKIN }))).toMatch(/1 von 2 erfasst, 8 h[\s\S]*1 vor Ort, 1 ohne Check-in/);
     expect(r(h(TagesberichtVorschlag, { f: { ...f0, periode: "woche" }, patch: () => {}, week: WOCHE_LAUFEND }))).toBe("");
     const f = "src/modules/todo/components/TodoEcke.jsx";
-    aufBestehenderZeile(f, "<TagesberichtVorschlag f={f} patch={patch} />");
+    aufBestehenderZeile(f, "<TagesberichtVorschlag f={f} patch={patch} drole={drole} />");
     aufBestehenderZeile(f, 'import TagesberichtVorschlag from "../../zwillingRegler/verhalten/TagesberichtZwilling.jsx";');
     zeilenGleich(f);
     // le module Tagesbericht n'est pas touché, et aucune clé interdite n'est lue

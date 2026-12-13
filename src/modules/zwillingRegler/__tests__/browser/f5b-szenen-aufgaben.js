@@ -14,6 +14,11 @@ export const AUFG_MA = [{ id: "m1", name: "Anna Beispiel" }, { id: "m2", name: "
 export const AUFG_TODOS = [...QM_TODOS, { id: "t6", titel: "Einweisung nachholen", status: "offen", besitzerRolle: "einsatzleiter", deadline: "2026-12-17", refTabelle: "entscheidungen", refId: "bestaetigung_offen:x7" }];
 export const AUFG_ABGLEICH = { "ln_fehlt:b9": "erledigt", "bestaetigung_offen:x7": "unklar" };
 export const AUFG_ANGELEGT = [{ id: "a1", titel: "Anfrage von Bero Probe zur Schicht", status: "offen", besitzerRolle: "einsatzleiter", clientRequestId: "msgs-anfrage:m2:2026-12-11T10:00:00Z" }];
+/** Row 108 : Ist-Zeiten et Check-in du jeudi 10.12 (Baustelle West : bloc 1, jour 3 — deux postes, m3 et m4). */
+/** La semaine courante, les postes portant leur maId effectif (abMaId : la personne abgerechnet) — la référence du check-in. */
+export const AUFG_WOCHE = { ...WOCHE_LAUFEND, blocks: WOCHE_LAUFEND.blocks.map((b) => ({ ...b, pers: b.pers.map((p) => ({ perDay: p.perDay.map((x) => (x && x.maId ? { ...x, abMaId: x.maId } : x)) })) })) };
+export const AUFG_IST = { anwesen: {}, durchfuehrung: {}, ist: { "07.12-13.12.26_1_3_0": { von: "07:00", bis: "15:30", pause: 30 } } };
+export const AUFG_CHECKIN = [{ ref: "07.12-13.12.26:1:3:m3", vorOrtAm: "2026-12-10T05:58:00Z" }, { ref: "07.12-13.12.26:0:1:m1", vorOrtAm: "2026-12-08T05:50:00Z" }];
 const anfragen = (x = {}) => anfrageAufgabenBefund({ msgs: MSGS, mitarbeiter: AUFG_MA, weeks: [WOCHE_KOMMEND], heute: "2026-12-13", jetzt: AUFG_JETZT, todos: AUFG_ANGELEGT, drole: "einsatzleiter", darf: true, rolleOk: true, ...x });
 
 export const SZENEN_AUFGABEN = {
@@ -26,7 +31,7 @@ export const SZENEN_AUFGABEN = {
     { el: h(AnfrageAufgabenAnsicht, { befund: anfragen({ msgs: [] }) }) },
   ],
   "berichte-tag": [
-    { rechne: tagesberichtBefund, daten: { week: WOCHE_LAUFEND, lnState: LN_STATE, datum: "2026-12-10", periode: "tag", text: "", uebernehmen: leer }, ueber: "Zwilling · Tagesbericht aus dem Tag" },
+    { rechne: tagesberichtBefund, daten: { week: AUFG_WOCHE, lnState: LN_STATE, datum: "2026-12-10", periode: "tag", text: "", ist: AUFG_IST, checkin: AUFG_CHECKIN, uebernehmen: leer }, ueber: "Zwilling · Tagesbericht aus dem Tag" },
     { rechne: tagesberichtBefund, daten: { week: WOCHE_KOMMEND, lnState: undefined, datum: "2026-12-10", periode: "tag", text: "" }, ueber: "Zwilling · Tagesbericht aus dem Tag" },
   ],
 };
