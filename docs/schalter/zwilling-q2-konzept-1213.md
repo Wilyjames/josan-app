@@ -72,13 +72,25 @@ AUS : l'appel d'hier. Fichiers : `src/modules/zwillingRegler/q2/anforderungErfue
 (2 lignes modifiées, 0 ajoutée) ; `verlauf/aktionen.js` (le libellé, 1 ligne). Pas d'écran neuf : la demande disparaît là où
 elle se lisait, la ligne se lit au Verlauf.
 
+**AN (8) — 6.V4 Notation, des points objectifs proposés depuis les faits** : sur l'écran Notation, le bloc « Aus erfassten
+Fakten · nur Vorschläge ». Le barème connaît des sources objectives qu'aucune porte ne proposait ; seulement ce que l'app a
+déjà enregistré, par personne : la réclamation « Tankbeleg fehlt » encore ouverte (cloche de Kraftstoff, jamais son montant)
+et un Nachweis échu non renouvelé de la Personalakte planifiable (jamais un type médical). « LN verspätet » n'est pas
+enregistré par personne : rien n'est proposé, l'écran le dit. Un fait déjà proposé ou compté ne revient pas ; source
+désactivée ou à 0 point : rien. « Vorschlagen » crée une proposition (`notationRepository.faktVorschlagen`, compte Mitarbeiter
+refusé, une par fait, trace `notenvorschlag_erstellt`) qui rejoint « Notenpunkt vorgeschlagen » ; la décision (n°20,
+`ereignisEntscheiden`) pose le point de SA source (hier : toujours la ponctualité — inchangé pour elle). Sources illisibles :
+l'écran le dit. Fichiers : `src/modules/zwillingRegler/q2/notationFakten.js`, `q2/NotationFakten.jsx` ;
+`notation/repository.js` (la porte `faktVorschlagen` ajoutée, 2 lignes de la décision modifiées) ;
+`notation/components/StellungnahmeBereich.jsx` (3 lignes modifiées, 0 ajoutée). Scène : `notation/__tests__/browser/q2-fakten.html?q2=1`.
+
 **AUS** (absente, « aus », mal écrite) : les trois sortes d'hier, au caractère près ; le Brett d'hier, au caractère près
 (aucune lecture du plan).
 
 **Hors clé (correction d'affichage)** : `reglerPremium/stil.js` — à 390 px, l'écart sous un chiffre (« −96 ») était coupé
 quand la marque « besser » le précédait ; il passe à la ligne.
 
-**Bancs** : `src/modules/zwillingRegler/__tests__/q2-konzept-1213.test.jsx`, `src/modules/anschlaege/__tests__/q2-aushang-schichten-gefahr-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-abwesenheit-prognose-1213.test.jsx`, `src/modules/dispoteam/__tests__/q2-nachricht-aufgabe-1213.test.js`, `src/modules/tagesbericht/__tests__/q2-ziele-des-tages-1213.test.jsx`, `src/modules/abschluss/__tests__/q2-abschluss-hindernisse-1213.test.jsx`, `src/modules/verwaltung/__tests__/q2-anforderung-erfuellt-1213.test.js`. Scène du Brett : `src/modules/anschlaege/__tests__/browser/q2-brett.html?q2=1&auf=1`. Scène : `hotfix-regler.html?tab=vergleich&premium=1&q2=1&nb=1`.
+**Bancs** : `src/modules/zwillingRegler/__tests__/q2-konzept-1213.test.jsx`, `src/modules/anschlaege/__tests__/q2-aushang-schichten-gefahr-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-abwesenheit-prognose-1213.test.jsx`, `src/modules/dispoteam/__tests__/q2-nachricht-aufgabe-1213.test.js`, `src/modules/tagesbericht/__tests__/q2-ziele-des-tages-1213.test.jsx`, `src/modules/abschluss/__tests__/q2-abschluss-hindernisse-1213.test.jsx`, `src/modules/verwaltung/__tests__/q2-anforderung-erfuellt-1213.test.js`, `src/modules/notation/__tests__/q2-notation-fakten-1213.test.jsx`. Scène du Brett : `src/modules/anschlaege/__tests__/browser/q2-brett.html?q2=1&auf=1`. Scène : `hotfix-regler.html?tab=vergleich&premium=1&q2=1&nb=1`.
 Captures : `docs/z1-rapports/captures-q2-1213/` (2560×1080, 1920×1080, 1440, 390 ; clair et sombre).
 
 **Retour** : retirer la clé de `read_from`. Rien côté serveur.
