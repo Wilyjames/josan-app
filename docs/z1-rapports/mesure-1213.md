@@ -1,0 +1,76 @@
+# MESURE (Z1, 13.12.2026) — tout objectif du concept est mesuré
+
+Branche `z1/mesure-1213` (base : fusion `z1/zwilling-fusion-1213` @ 095a96c556). Clé neuve **`zwilling:messung_alles_1213`**
+(AUS = rendu d'hier à l'octet ; serveur : `read_from ->> 'zwilling:messung_alles_1213' = 'an'`).
+Entrée : liste de C (tableau ab94505b2b sur `z1/c-reste-1213`, `TABLEAU-FINAL-CONCEPT-1213.md`, audit B ch. 11) : les 10 lignes
+« MESURE en cours », les parts partielles Arbeitsunfall (276, 300, 324) et Vorschuss (241), l'AU (268).
+
+Principe : une seule lecture serveur `zwilling_messung_lesen()` (SECURITY DEFINER, compte du bureau, **profil principal
+seulement** : chaque compte ne reçoit que les mesures de son profil principal, `zwilling_hp_hauptprofil`). Une fonction par
+objectif (`zwilling_messung_q_<objectif>`), appelée par la lecture seule, chacune revérifie le droit. Agrégats seulement : ni
+nom, ni montant, ni contenu médical. Le Leitstand (« Mein Regelkreis », `ProfilZieleVoll`) affiche la mesure avec sa
+**source nommée** ; donnée vide → « Noch keine Messung seit <Datum> » (jamais « erreicht ») ; `seit` = premier jour où la clé
+a lu cette source (`zwilling_messung_beginn`).
+
+| Ligne | Profil · objectif (`ziele.js`) | Source choisie | Type | État |
+|---|---|---|---|---|
+| 254 | Admin · `master:diagnose` « Keine wiederholten Fehler im Diagnose » | `client_fehler_zaehler` (jour, cible, sqlstate, n) des 7 derniers jours : même (cible, sqlstate) ≥ 2 fois → un cas ; aucun message lu | 1 (existe, non lu) | **mesuré** (sous clé) — e6c4811e38 |
+| 255 | Admin · `master:schalter_fiche` « Jeder Schalter mit Fiche und Rückweg » | manifeste généré au build (`scripts/messung-schalter-manifest.mjs` → `src/modules/zwillingRegler/messung/schalterManifest.json`) : clés lues par le code (`schalterAn("…")`, `read_from ->> '…'`) × fiche `docs/schalter/<clé>.md` × retour (AUS/inverse nommé dans la fiche) ; lu par l'écran Admin | 1 (dépôt → donnée de l'app) | **mesuré** (sous clé) — 21e0a0aa27 |
+| 268 | Lohn · `lohn:au_3t` « Keine fehlende AU nach 3 Tagen » | `state:antraege` lu côté serveur : Krankmeldungen accordées, sans AU (`fileId` vide et `auVorhanden` ≠ true), commencées depuis ≥ 3 jours calendaires (même règle que `_au_fehlt_soll`) → compte ; + faits d'absence agrégés : jours d'arrêt et nombre d'absences des 28 derniers jours. Ni nom, ni motif, ni pièce ; `AbwesenheitenView.jsx` non touché ; aucune clé santé | 1 | **mesuré** (sous clé) — 6247134b7c |
+| 287 | PM · `projektmanager:ausser_lv` « Keine Stunde außerhalb des LV ohne Nachtrag » | même règle que N3 (`business:stunden_ohne_lv_position_1213`) : `nachtragKandidaten` de type `funktion_fremd` sur Wochenplan × LV-Soll × Nachträge (déjà lus par le Leitstand du PM) ; un cas par (projet, fonction), avec ses heures | 1 (calcul existant, lu au client du PM, agrégé) | **mesuré** (sous clé) — 6a750774d7 |
+| 299 | Fuhrpark · `fuhrpark:schaden` « Jeder Schaden und jeder Arbeitsunfall bearbeitet » | Schaden : `state:fuhrpark.ereignisse` (Schaden/Panne, `panneStatus` ≠ erledigt) ; Arbeitsunfall : `arbeitsunfaelle.bearbeitet_am` (colonne existante, geste « bearbeitet » du Verbandbuch) — compte seul, aucun champ médical | 1 (le statut existe déjà) | **mesuré** (sous clé) — 0a0b253a52 |
+| 276 | Verwaltung · Ist « Arbeitsunfall » | `arbeitsunfaelle` non archivées sans `bearbeitet_am` → objectif mesuré « Jeder Arbeitsunfall im Verbandbuch bearbeitet » | 1 | **mesuré** (sous clé) — 5f38f21f63 |
+| 300 | Fuhrpark · Ist « Arbeitsunfall » | compris dans 299 (même lecture) | 1 | **mesuré** (sous clé) — 0a0b253a52 |
+| 324 | QM · Ist « Arbeitsunfall (Ursache) » | `state:nichtkonformitaeten` : dossiers `herkunft.ref = arbeitsunfall:<id>` sans `bewertung` ni `abschluss` → « Ursache jedes Arbeitsunfalls bewertet » | 1 | **mesuré** (sous clé) — e1c1a1fdc6 |
+| 305 | Material · `material:miete` « Kein Mietmaterial verspätet zurückgegeben » | `state:material.miete` : `rueckgabeGeplant` (déjà obligatoire à la saisie) < aujourd'hui sans `rueckgabeIst`, non archivé | 1 (la date existe déjà) | **mesuré** (sous clé) — 20ce0653f0 |
+| 310 | Unterkunft · `unterkunft:anpassung` « Buchungen nach jeder Planänderung angepasst » | faits `zwilling_fakten` herkunft `planaenderung` (envoi du plan) × geste neuf **« Belegung angepasst »** (un bouton sur la Planänderung, dans Mein Regelkreis de l'Unterkunft) ; Frist 2 Werktage (réglable) | 2 (un geste) | **mesuré** (sous clé) — aa89af877b |
+| 311 | Unterkunft · `unterkunft:leer` « Keine bezahlte Unterkunft ohne Belegung » | `state:unterkunft_vertraege` (contrat actif) × `state:unterkunft` (Belegungen) : nuits sous contrat sans aucun occupant, 28 dernières nuits, un cas par maison et semaine (compte de nuits, sans montant) | 1 | **mesuré** (sous clé) — f52678123a |
+| 315 | Fahrgemeinschaft · `fahrgemeinschaft:fahrt_person` « Jede geplante Person mit bestätigter Fahrt » | `state:fahrgemeinschaften` : chaque Mitfahrer d'une Fahrgemeinschaft d'aujourd'hui ou de demain sans « Ich komme » (`empfangen`) ou avec « Kann nicht mitfahren » (`absagen`) → un cas (sans nom) ; base = personnes eingeteilt | 1 | **mesuré** (sous clé) — 7c92687f2c |
+| 327 | Statistiker · `statistiker:wirtschaft` « Wirtschaftlichkeit jeder aktiven Baustelle aktuell » | projets actifs (`state:projekte`) × geste neuf **« Wirtschaftlichkeit geprüft »** par chantier (un bouton, dans Mein Regelkreis du Statistiker) ; Frist 7 Tage (réglable) | 2 (un geste) | **mesuré** (sous clé) — c6b967c2b7 |
+| 241 | GF · `chefin:entscheidung_2t` (part Vorschuss) + Lohn · `lohn:vorschuss_2t` | `state:sonstige_antraege` lu côté serveur : demandes `typ = vorschuss` en attente, statut et date seuls (jamais le montant) — remplace la lecture navigateur sous la clé | 1 | **mesuré** (sous clé) — f0d6599ec2 |
+
+Hors liste (dit, non mesuré ici) : 338 « canal d'alarme direct Arbeitsunfall → GF » reste une décision de routage, pas une mesure ;
+« Schichten touchées / couvertes » de l'AU : demande le croisement Wochenplan × absence côté serveur — fait seulement si le
+temps le permet, sinon reste nommé ici.
+
+Règles tenues : migrations additives `2026121363xxxx`, RLS sur chaque table neuve avec sa ligne `tabellen_klassen` dans la
+même migration, inverse dans `supabase/rollback/` sans rien effacer, chaque migration ajoutée à
+`vertretung-pglite.test.js` ; aucune ligne dans `App.jsx` ni `AssistentFrage.jsx` ; rien sous `src/modules/lohn/**`,
+`src/lib/lohn*.js`, `lohn.js`, `lohnsaetze.js`, `AbwesenheitenView.jsx` ; aucune clé interdite.
+
+## Avancement (13.12.2026)
+
+Base `d2c3633d10` puis un commit par objectif (shas dans le tableau). Toutes les lignes de la liste de C sont **mesurées sous
+la clé `zwilling:messung_alles_1213`** (AUS par défaut) ; rien n'est en prod ni en staging (interdit à cette session) : à poser
+par Z1 (migrations `20261213630000` → `630900`, puis la clé).
+
+Constat utile : quatre « manque » du tableau de C étaient faux — la date de retour du Mietmaterial (`rueckgabeGeplant`,
+obligatoire), le « bearbeitet » de l'Arbeitsunfall (`bearbeitet_am`, 30.11), le statut des Schäden (`panneStatus`) et les
+réponses « Ich komme / Kann nicht mitfahren » existaient déjà. Deux saisies neuves seulement (un bouton chacune) : 310
+« Belegung angepasst », 327 « Wirtschaftlichkeit geprüft ».
+
+Écran : « Keine Aktion offen » disait toujours « Einige Ziele sind noch nicht gemessen » ; sous la clé il dit ce qui est vrai
+pour ce profil (« Die Abweichungen stehen unter „Meine Ziele“ » / « Alle Ziele sind gemessen »).
+
+Reste nommé (hors liste de C) : AU « Schichten touchées / couvertes » (croisement Wochenplan × absence côté serveur) et le
+taux d'absence (il faut l'effectif) ne sont pas mesurés ici ; 315 compte les personnes eingeteilt dans une Fahrgemeinschaft
+(le croisement avec le Wochenplan reste la règle `fahrt_nach_planaenderung`, objectif voisin) ; 255 : le manifeste se
+régénère par `node scripts/messung-schalter-manifest.mjs` (`--pruefen` dit s'il est périmé) — à mettre dans le build par Z1.
+
+## Bancs
+
+- `src/modules/zwillingRegler/messung/__tests__/messung-alles-1213-pglite.test.js` (arbre entier) : 23/23 UTC · 23/23 Berlin —
+  fichiers additifs, aucune fonction existante redéfinie, tables RLS + tabellen_klassen, clé AUS → 55000 et rien écrit, droits
+  (anon, Mitarbeiter, sans profil, désactivé, secondaire), chaque objectif au chiffre près sans nom ni montant, source vide,
+  « seit » posé une fois, gestes, inverses sans effacement.
+- `…/messung-alles-1213.test.jsx` (écran) : 22/22 UTC · 22/22 Berlin — AUS identique au caractère près pour les 15 profils
+  (vue d'hier et premium), chaque objectif, Frist réglée, source non lue, gestes, pas de select ni de champ date ni de #000.
+- `src/modules/tagesbericht/__tests__/vertretung-pglite.test.js` : 24/24 (liste des migrations complétée).
+- Les 48 fichiers de `src/modules/zwillingRegler` : verts avec les changements (AUS).
+
+## Captures
+
+`docs/z1-rapports/captures-mesure-1213/` : 11 profils mesurés × 2560×1080 / 1920 / 1440 / 390 × clair/sombre (88), plus
+`leer/` (sources vides : Verwaltung, Lohn, Unterkunft, 24) — relues ; 0 débordement, 0 select, 0 champ date, 0 texte brut
+(`bericht.json`). Scène : `src/modules/zwillingRegler/messung/__tests__/browser/messung.html`, script
+`scripts/zwilling/messung-captures.mjs`.

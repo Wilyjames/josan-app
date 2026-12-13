@@ -20,6 +20,7 @@ import { dayDate, isoDay } from "../../../lib/dates.js";
 import { montagVon } from "./ausnahmen.js";
 import { leitstandPorten, useLeitstandDaten } from "./laden.js";
 import { leitstandAn } from "./schalter.js";
+import { messungAn } from "../messung/schalter.js"; import MessungGesten from "../messung/MessungGesten.jsx"; import { ruheText } from "../messung/ziele.js";   // MESURE (13.12) : clé zwilling:messung_alles_1213
 import { premiumUeberallAn } from "../premium/schalter.js"; import ProfilZieleVollPremium from "../premium/ProfilZieleVollPremium.jsx";   // Z1 D1 (13.12)
 
 const STAND = Object.freeze({
@@ -85,7 +86,7 @@ const CSS = `
 `;
 
 /** La vue pure. `r` : profilZieleVoll(...). */
-export function ProfilZieleVollAnsicht({ drole, r, onGehZu = null, porten = null }) {
+export function ProfilZieleVollAnsicht({ drole, r, onGehZu = null, porten = null, onMessungNeu = null }) {
   if (!r) return null;
   const P = porten || null;
   const offen = r.ziele.filter((x) => x.stand === "abweichung").length;
@@ -94,7 +95,8 @@ export function ProfilZieleVollAnsicht({ drole, r, onGehZu = null, porten = null
     if (P && anker && a.id != null && i === 0) { try { P.autonomieMelden(anker.id, String(a.id), "ausgefuehrt"); } catch { /* la mesure n'empêche jamais le geste */ } }
     onGehZu({ view: a.aktion.view, anker: a.aktion.anker || null });
   } : undefined);
-  if (premiumUeberallAn()) return <ProfilZieleVollPremium drole={drole} r={r} geh={geh} meta={(x) => [x.schwelle ? `${tt("Frist")}: ${schwelleText(x.schwelle)}${x.schwelle.quelle === "leitung" ? ` (${tt("von der Leitung")})` : ""}` : "", x.imTakt ? `${x.imTakt} ${tt("im Takt")}` : "", x.unbekannt ? `${x.unbekannt} ${tt("ohne Datum")}` : "", x.grund ? tt(x.grund) : ""].filter(Boolean).join(" · ")} />;   // Z1 D1 : zwilling:premium_ueberall_1213 — AUS : la suite, d'hier
+  const gesten = (x) => (x.gesten && x.gesten.length ? <MessungGesten gesten={x.gesten} onNeu={onMessungNeu} /> : null);   // MESURE : seulement sous la clé (x.gesten n'existe pas AUS)
+  if (premiumUeberallAn()) return <ProfilZieleVollPremium drole={drole} r={r} geh={geh} gesten={gesten} meta={(x) => [x.schwelle ? `${tt("Frist")}: ${schwelleText(x.schwelle)}${x.schwelle.quelle === "leitung" ? ` (${tt("von der Leitung")})` : ""}` : "", x.imTakt ? `${x.imTakt} ${tt("im Takt")}` : "", x.unbekannt ? `${x.unbekannt} ${tt("ohne Datum")}` : "", x.grund ? tt(x.grund) : ""].filter(Boolean).join(" · ")} />;   // Z1 D1 : zwilling:premium_ueberall_1213 — AUS : la suite, d'hier
   return (
     <div className="tb-modul zpv" data-design="ja" data-anker="zwilling.regelkreis" data-voll="" data-profil={drole}>
       <style>{CSS}</style>
@@ -134,6 +136,7 @@ export function ProfilZieleVollAnsicht({ drole, r, onGehZu = null, porten = null
                       {x.grund ? `${x.schwelle || x.imTakt ? " · " : ""}${tt(x.grund)}` : ""}
                     </small>
                   ) : null}
+                  {gesten(x)}
                 </li>
               ))}
             </ul>
@@ -155,7 +158,7 @@ export function ProfilZieleVollAnsicht({ drole, r, onGehZu = null, porten = null
             ) : r.alleWahr ? (
               <p className="zpv-ruhe" data-anker="zwilling.regelkreis.ruhe" role="status">{tt("Alles erledigt — dein Glied hält.")}</p>
             ) : (
-              <p className="zpv-hinweis" role="status">{tt(r.gelesen ? "Keine Aktion offen. Einige Ziele sind noch nicht gemessen." : "Deine Liste wird gelesen …")}</p>
+              <p className="zpv-hinweis" role="status">{r.messung && r.gelesen ? `${tt("Keine Aktion offen.")} ${tt(ruheText(r))}` : tt(r.gelesen ? "Keine Aktion offen. Einige Ziele sind noch nicht gemessen." : "Deine Liste wird gelesen …")}</p>
             )}
             <h3>{tt("Deine Hebel")}</h3>
             <ul className="zpv-hebel" data-anker="zwilling.regelkreis.hebel">
@@ -172,7 +175,7 @@ export function ProfilZieleVollAnsicht({ drole, r, onGehZu = null, porten = null
 /** L'écran monté. Clé éteinte : null (l'appelant garde « Mein Regelkreis » d'hier). */
 export default function ProfilZieleVoll({ drole = "", kompass = null, onGehZu = null, heute = "", lesen = null, regelkreisLesen = null } = {}) {
   const an = leitstandAn();
-  const { daten } = useLeitstandDaten(heute, { lesen, profil: drole });
+  const { daten, neu } = useLeitstandDaten(heute, { lesen, profil: drole });
   const P = useMemo(() => leitstandPorten(), []);
   const r = useMemo(() => {
     if (!an) return null;
@@ -186,8 +189,8 @@ export default function ProfilZieleVoll({ drole = "", kompass = null, onGehZu = 
     const gewicht = daten ? (profilSollAusGesamt(kw.kette, soll, eigene)[drole] || null) : null;
     const stand = verteilungStand();
     const gibt = (regel) => !stand || katalogProfileFuerRegel(regel, stand) == null || katalogGibt(drole, regel, stand);
-    return profilZieleVoll(drole, kompass, { heute, jetzt: new Date().toISOString(), fristen: daten ? daten.fristen : null, quellen: daten ? daten.quellen : {}, einsaetze: v.einsaetze, katalogGibt: gibt, gewicht, gesamt: regelkreisLesen });
+    return profilZieleVoll(drole, kompass, { heute, jetzt: new Date().toISOString(), fristen: daten ? daten.fristen : null, quellen: daten ? daten.quellen : {}, ...(messungAn() && daten && daten.messung ? { messung: daten.messung } : {}), einsaetze: v.einsaetze, katalogGibt: gibt, gewicht, gesamt: regelkreisLesen });
   }, [an, daten, drole, kompass, heute, regelkreisLesen]);
   if (!an) return null;
-  return <ProfilZieleVollAnsicht drole={drole} r={r} onGehZu={onGehZu} porten={P} />;
+  return <ProfilZieleVollAnsicht drole={drole} r={r} onGehZu={onGehZu} porten={P} onMessungNeu={neu} />;
 }
