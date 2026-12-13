@@ -93,7 +93,7 @@ describe("ligne 12 · sur la page des Glieder", () => {
   });
   it("monté dans les deux vues des Glieder (hier et premium)", () => {
     const lies = (f) => fs.readFileSync(f, "utf8");
-    expect(lies("src/modules/zwillingRegler/leitstand/ReglerVoll.jsx")).toMatch(/<WeitereStellschrauben fristen=\{fristen\} zuFrist=\{zuFrist\} \/>/);
+    expect(lies("src/modules/zwillingRegler/leitstand/ReglerF2b.jsx")).toMatch(/<WeitereStellschrauben fristen=\{fristen\} zuFrist=\{zuFrist\} \/>/);   // Z1 fusion HF3 F2B (13.12) : la page des Glieder vit dans GliederVoll (ReglerF2b.jsx), que ReglerVoll monte
     expect(lies("src/modules/zwillingRegler/reglerPremium/GliederPremium.jsx")).toMatch(/fristenWirkenAn\(\) \? <section className="zpl-karte"><WeitereStellschrauben/);
   });
 });
