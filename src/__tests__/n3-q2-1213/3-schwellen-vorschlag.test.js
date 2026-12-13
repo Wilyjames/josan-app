@@ -94,6 +94,8 @@ describe("③ Soll %", () => {
     expect(V.sollVorschlag(ziel({ sollHerkunft: "verlauf" })).ohne.grund).toContain("folgt schon");
     expect(V.sollVorschlag(ziel({ wochen: [80, 90, 70] })).ohne.grund).toMatch(/^Zu wenig Daten — 3 von mindestens 4/);
     expect(V.sollVorschlag(ziel({ sollWert: 83 })).ohne.grund).toMatch(/^Passt/);
+    expect(V.sollVorschlag(ziel({ sollHerkunft: "ausgangswert", wochen: [80] })).ohne.grund).toMatch(/^Zu wenig Daten/);
+    expect(V.sollVorschlag(ziel({ sollHerkunft: "ausgangswert" })).ohne.grund).toContain("nicht von der Leitung gesetzt");
   });
   it("toutes les propositions d'un objectif : 3 (Soll, Schritt 1, Schritt 2), 1 sans (Schritt 3)", () => {
     const r = V.schwellenVorschlaege([ziel(), { fehler: true, code: "42501" }, null]);

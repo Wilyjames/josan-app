@@ -14,7 +14,8 @@ import { schwellenVorschlaege, vorschlagUebernehmen, verworfenLesen, verworfenMe
 
 const ZIELE_MAX = 12;
 const zahl = (x) => String(Math.round(Number(x) * 10) / 10).replace(".", ",");
-const wert = (v, x) => (v.einheit === "prozent" ? `${zahl(x)} %` : `${zahl(x)} ${tt(Number(x) === 1 ? "Werktag" : "Werktage")}`);
+const nb = (t) => String(t).replace(/(\d) %/g, "$1\u00a0%");   // « 89 % » ne se coupe jamais
+const wert = (v, x) => (v.einheit === "prozent" ? `${zahl(x)}\u00a0%` : `${zahl(x)} ${tt(Number(x) === 1 ? "Werktag" : "Werktage")}`);
 
 const CSS = `
 .zsv-liste{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--tbd-s3);margin:0;padding:0;list-style:none;min-width:0}
@@ -50,7 +51,7 @@ function VorschlagKarte({ v, darf, laeuft, uebernehmen, verwerfen }) {
         <s>{wert(v, v.aktuell)}</s><i aria-hidden="true">→</i><strong>{wert(v, v.vorschlag)}</strong>
         <Marke ton={v.richtung === "enger" ? "info" : "gold"}>{tt(v.richtung === "enger" ? "strenger" : "großzügiger")}</Marke>
       </p>
-      <p className="zsv-grund">{tt(v.begruendung)}</p>
+      <p className="zsv-grund">{nb(tt(v.begruendung))}</p>
       {darf ? (
         <div className="zsv-tun">
           <button type="button" className="zpl-knopf" data-geste="schwelle-verwerfen" disabled={laeuft} onClick={() => verwerfen(v)}>{tt("Verwerfen")}</button>
@@ -96,7 +97,7 @@ export default function SchwellenVorschlaege({ daten, P, melden = () => {}, neu 
       <style>{CSS}</style>
       <Held auge="Schwellen" anker="zwilling.regler.schwellen.held"
         satz={!details ? tt("Der Zwilling misst die letzten Wochen …") : offen.length ? tt("Der Zwilling schlägt neue Schwellen vor — aus dem, was wirklich passiert ist.") : tt("Keine neue Schwelle nötig.")}
-        text={`${tt("Gemessen auf den echten Schritten der letzten 4 Wochen (Fristen) und 12 Wochen (Soll). Ziel:")} ${Math.round(ZIEL_ANTEIL * 100)} % ${tt("der Schritte fristgerecht. Nichts ändert sich ohne dein „Übernehmen“.")}`}
+        text={`${tt("Gemessen auf den echten Schritten der letzten 4 Wochen (Fristen) und 12 Wochen (Soll). Ziel:")} ${Math.round(ZIEL_ANTEIL * 100)}\u00a0% ${tt("der Schritte fristgerecht. Nichts ändert sich ohne dein „Übernehmen“.")}`}
         zahl={details ? String(offen.length) : null} zahlText={tt(offen.length === 1 ? "Vorschlag" : "Vorschläge")}
         zahlFuss={nVerworfen ? `${nVerworfen} ${tt("verworfen")}` : null} />
       <section className="zpl-karte" aria-label={tt("Vorgeschlagene Schwellen")} data-anker="zwilling.regler.schwellen">
@@ -115,7 +116,7 @@ export default function SchwellenVorschlaege({ daten, P, melden = () => {}, neu 
         <section className="zpl-karte" aria-label={tt("Ohne Vorschlag")} data-anker="zwilling.regler.schwellen.ohne">
           <Aufklapper offen={ohneOffen} setzen={setOhneOffen} titel={`${ohne.length} ${tt(ohne.length === 1 ? "Schwelle ohne Vorschlag" : "Schwellen ohne Vorschlag")}`}
             unter={`${tt("Mindestens")} ${MIN_STICHPROBE} ${tt("Schritte je Frist, 4 gemessene Wochen je Soll")}`}>
-            <ul className="zsv-ohne">{ohne.map((o, i) => <li key={`${o.element || o.objektiv || ""}:${i}`}><b>{tt(o.schwelle)}</b><small>{o.ziel}</small><span>{tt(o.grund)}</span></li>)}</ul>
+            <ul className="zsv-ohne">{ohne.map((o, i) => <li key={`${o.element || o.objektiv || ""}:${i}`}><b>{tt(o.schwelle)}</b><small>{o.ziel}</small><span>{nb(tt(o.grund))}</span></li>)}</ul>
           </Aufklapper>
         </section>
       ) : null}

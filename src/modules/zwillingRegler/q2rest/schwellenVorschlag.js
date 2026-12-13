@@ -86,8 +86,8 @@ export function sollVorschlag(z) {
   const n = wochen.length;
   const soll = z && z.soll && endlich(z.soll.wert) ? z.soll : null;
   if (!soll || !/^ablauf_fristgerecht:[a-z0-9_]{2,40}$/.test(String((z && z.objektiv) || ""))) return { ohne: { ...basis, grund: "Kein Soll hinterlegt.", stichprobe: n } };
-  if (soll.herkunft !== "leitung") return { ohne: { ...basis, stichprobe: n, grund: "Das Soll folgt schon dem gemessenen Verlauf." } };
   if (n < MIN_WOCHEN) return { ohne: { ...basis, stichprobe: n, grund: `Zu wenig Daten — ${n} von mindestens ${MIN_WOCHEN} gemessenen Wochen.` } };
+  if (soll.herkunft !== "leitung") return { ohne: { ...basis, stichprobe: n, grund: soll.herkunft === "verlauf" ? "Das Soll folgt schon dem gemessenen Verlauf." : "Das Soll ist nicht von der Leitung gesetzt — der Zwilling leitet es selbst ab." } };
   const beste = wochen.map((w) => Number(w.quote)).sort((a, b) => b - a).slice(0, 4).sort((a, b) => a - b);
   const median = (beste[1] + beste[2]) / 2;
   const vorschlag = Math.max(0, Math.min(100, Math.round(median)));

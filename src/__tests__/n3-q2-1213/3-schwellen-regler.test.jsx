@@ -6,7 +6,7 @@
 //      les propositions du réel avec « Übernehmen » / « Verwerfen » ; rendre n'écrit rien (aucune porte d'écriture)
 //   ③ sans droit (pas la Leitung) : aucune action, « Nur ansehen » ; trop peu de données : expliqué, rien proposé ;
 //      une proposition écartée par ce lecteur n'est plus montrée
-//   ④ premium : ni <select>, ni champ date, ni mot technique brut
+//   ④ premium : ni <select>, « 89 % » insécable,, ni champ date, ni mot technique brut
 // ============================================================
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { createElement as h } from "react";
@@ -76,10 +76,10 @@ describe("② AN", () => {
     const { html, P } = await karte({ ...REGLER, [KEY]: "an" });
     expect(html).toContain("Vorgeschlagene Schwellen");
     expect((html.match(/data-vorschlag=/g) || []).length).toBe(3);
-    expect(html).toContain("92 % der letzten 12 Schritte waren in 4 Werktagen erledigt (11 von 12).");
+    expect(html).toContain("92\u00a0% der letzten 12 Schritte waren in 4 Werktagen erledigt (11 von 12).");
     expect(html).toContain("5 Werktage</s>");
     expect(html).toContain("<strong>4 Werktage</strong>");
-    expect(html).toContain("<strong>82 %</strong>");
+    expect(html).toContain("<strong>82\u00a0%</strong>");
     expect((html.match(/data-geste="schwelle-uebernehmen"/g) || []).length).toBe(3);
     expect((html.match(/data-geste="schwelle-verwerfen"/g) || []).length).toBe(3);
     expect(html).toContain("1 Schwelle ohne Vorschlag");
