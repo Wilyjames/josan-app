@@ -19,7 +19,7 @@ import { clean } from "../../../lib/format.js";
 // 05.09.2026 — S65 : toute date de la maison passe par le champ de la maison.
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { useNotation } from "../hooks.js";
-import { notationRepository } from "../repository.js"; import { q2An } from "../../zwillingRegler/q2/schalter.js"; import NotationFakten from "../../zwillingRegler/q2/NotationFakten.jsx";   // Z1 Q2 6.V4 (AUS : rien)
+import { notationRepository } from "../repository.js"; import { q2An } from "../../zwillingRegler/q2/schalter.js"; import NotationFakten from "../../zwillingRegler/q2/NotationFakten.jsx"; import NotationZwilling from "../../zwillingRegler/verhalten/NotationZwilling.jsx";   // Z1 Q2 6.V4 (AUS : rien) · ligne 202 : aussi sous zwilling:modul_verhalten_1213
 import {
   noteStufe100, NOTE_FARBE, notationFuerMa, offeneStellungnahmen,
   objektivAktionen, quelleLabel, schuldStand, offeneSchuldfragen,
@@ -878,7 +878,7 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
           sont devenues des points de note et se reprennent là où les points se
           reprennent (`NotenPosten`, ↺ Zurücknehmen), jamais deux portes pour
           le même geste. ============================================================ */}
-      {q2An() ? <NotationFakten notation={no} mitarbeiter={mitarbeiter} darf={darf} toast={toast} /> : null}{offeneVs.length > 0 && (
+      {q2An() ? <NotationFakten notation={no} mitarbeiter={mitarbeiter} darf={darf} toast={toast} /> : <NotationZwilling notation={no} mitarbeiter={mitarbeiter} darf={darf} toast={toast} />}{offeneVs.length > 0 && (
         <section className="sec">
           <div className="sec-h"><span className="sec-n">{secIkone("⚖")}</span>
             <span className="sec-t">{tt("Notenpunkt vorgeschlagen")} ({offeneVs.length})</span>

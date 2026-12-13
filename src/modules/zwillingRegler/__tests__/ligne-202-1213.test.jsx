@@ -1,0 +1,50 @@
+// ============================================================
+//  Z1 · ligne 202 (13.12.2026) — les restes « geplant » du ch. 6, sur le registre de F5b (verhalten/register.js).
+//   ① Notation : « Objektive Punkte aus den erfassten Fakten vorgeschlagen » — le comportement de Q2 6.V4, inscrit et
+//      monté sous zwilling:modul_verhalten_1213 ; jamais deux fois avec la clé q2 ; les deux clés éteintes : rien.
+//  Données inventées.
+// ============================================================
+import { describe, it, expect, afterEach } from "vitest";
+import { createElement as h } from "react";
+import { renderToStaticMarkup as r } from "react-dom/server";
+import { QueryClientProvider } from "@tanstack/react-query";
+import { queryClient } from "../../../data/queryClient.js";
+import { _readFromFuerBank } from "../../../data/backendFlag.js";
+import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
+import { Q2_SCHALTER } from "../q2/schalter.js";
+import { MODUL_VERHALTEN_SCHALTER } from "../verhalten/schalter.js";
+import { VERHALTEN, VERHALTEN_JE_VIEW, satzStand } from "../verhalten/register.js";
+import NotationZwilling from "../verhalten/NotationZwilling.jsx";
+
+const karte = (k) => { _readFromFuerBank(k || {}); schalterLeserSetzen(k ? () => k : null); };
+afterEach(() => karte(null));
+const MV = { [MODUL_VERHALTEN_SCHALTER]: "an" };
+const Q2 = { [Q2_SCHALTER]: "an" };
+
+describe("① Notation", () => {
+  const NO = { laedt: false, bewertungEreignisse: [], stellungnahmen: [], notenVorschlaege: [], regeln: null, regelnEigen: false, refresh: () => {} };
+  const TYPEN = [{ id: "t-stapler", name: "Staplerschein", kategorie: "qualifikation" }];
+  const DOKS = [{ id: "d1", mitarbeiterId: "m1", typId: "t-stapler", ablaufAm: "2026-01-31" }];
+  const MA = [{ id: "m1", name: "Person A (erfunden)" }];
+  const zeig = () => r(h(QueryClientProvider, { client: queryClient }, h(NotationZwilling, { notation: NO, mitarbeiter: MA, fakten: { verwaltung: { maDokumente: DOKS, dokumentTypen: TYPEN }, anfragen: [] } })));
+  it("inscrit au registre, monté sur l'écran Notation ; la phrase est « fait » clé allumée, « geplant » sinon", () => {
+    expect(VERHALTEN.notation_fakten).toMatchObject({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/NotationZwilling.jsx", montiert: ["src/modules/notation/components/StellungnahmeBereich.jsx"] });
+    expect(VERHALTEN_JE_VIEW.notation).toEqual(["notation_fakten"]);
+    expect(satzStand("notation", { an: true })).toBe("fait");
+    expect(satzStand("notation", { an: false })).toBe("geplant");
+  });
+  it("clés éteintes : rien ; modul_verhalten seule : le bloc ; avec q2 : rien ici (q2 le rend déjà, jamais deux fois)", () => {
+    karte({});
+    expect(zeig()).toBe("");
+    karte(MV);
+    const an = zeig();
+    expect(an).toMatch(/data-anker="notation\.fakten"/);
+    expect(an).toMatch(/Aus erfassten Fakten/);
+    expect(an).toMatch(/nur Vorschläge/);
+    expect(an).not.toMatch(/€|undefined|NaN/);
+    karte({ ...MV, ...Q2 });
+    expect(zeig()).toBe("");
+    karte(Q2);
+    expect(zeig()).toBe("");
+  });
+});

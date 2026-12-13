@@ -74,7 +74,7 @@ banc `modul-band-1213` (et `modul-verhalten-1213` pour les comportements) ; capt
 | qmcockpit | Verwaltung & Konformität | QM | Kontrollen dorthin, wo das Risiko am höchsten ist. | `kontrolle_risiko` | fait sous zwilling:modul_verhalten_1213 | baustelle | — | banc |
 | ueberwachung | Verwaltung & Konformität | Überwachung | Kontrollen dorthin, wo das Risiko am höchsten ist. | `kontrolle_risiko` | fait sous zwilling:modul_verhalten_1213 | baustelle | — | banc |
 | dokumentation | Verwaltung & Konformität | Dokumentation | Nachweise und Leitfäden an ihrem Objekt. | `dokumentation_objekt`, `dokumentation_leitfaeden` (à coder) | geplant | — | — | banc |
-| notation | Verwaltung & Konformität | Notation | Objektive Punkte aus den erfassten Fakten vorgeschlagen. | — | geplant | — | — | banc |
+| notation | Verwaltung & Konformität | Notation | Objektive Punkte aus den erfassten Fakten vorgeschlagen. | `notation_fakten` | fait sous zwilling:modul_verhalten_1213 | — | — | banc |
 | verlauf | Verwaltung & Konformität | Verlauf | Das Gedächtnis des Zwillings: nachspielen, belegen, rückgängig machen. | `verlauf_gedaechtnis`, `verlauf_rueckgaengig` | fait sous zwilling:modul_verhalten_1213 | — | — | banc |
 | speicher | Verwaltung & Konformität | Papierkorb | Das Gedächtnis des Zwillings: nachspielen, belegen, rückgängig machen. | `speicher_belege`, `speicher_rueckgaengig` (à coder) | geplant | — | — | banc |
 | diagnose | Kommunikation & Smart | Diagnose | Die Gesundheit des Zwillings: Frische der Messungen, Fehler, Vorhersage gegen Ist. | `diagnose_gesundheit`, `diagnose_vorhersage` | fait sous zwilling:modul_verhalten_1213 | — | — | banc |

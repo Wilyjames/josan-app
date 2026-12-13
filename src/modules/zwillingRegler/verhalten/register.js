@@ -71,6 +71,7 @@ export const VERHALTEN = Object.freeze({
   psa_vor_schicht: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/personalZwilling.js", montiert: ["src/modules/verwaltung/components/VerwaltungBereich.jsx"], text: "PSA-Quittung gegen den Tag der Schicht und Lager unter Mindestbestand als Bedingung vor der Schicht" }),
   vorsorge_vor_schicht: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/personalZwilling.js", montiert: ["src/modules/verwaltung/components/VerwaltungBereich.jsx"], text: "Fällige Vorsorge gegen den Tag der Schicht, nur Datum, ohne Gesundheitsangaben" }),
   dokumentation_objekt: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/alarmZwilling.js", montiert: ["src/modules/dokumentation/components/DokumentationBereich.jsx"], text: "Jede archivierte Dokumentation an ihrem Objekt (Fokus: Mitarbeiter oder Fahrzeug); ein Fokus ohne erkanntes Objekt wird gemeldet" }),
+  notation_fakten: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/NotationZwilling.jsx", montiert: ["src/modules/notation/components/StellungnahmeBereich.jsx"], text: "Objektive Punkte aus erfassten Fakten vorgeschlagen (Tankbeleg fehlt seit 7 Tagen, Nachweis abgelaufen und nicht erneuert) — nur Vorschläge, die Entscheidung bleibt beim Menschen; LN-Verspätung je Person wird nicht erfasst und so gesagt" }),   // ligne 202 (13.12) : le comportement de Q2 6.V4
   dokumentation_leitfaeden: Object.freeze({ codiert: false, text: "Leitfäden an ihrem Objekt (die App führt keine Leitfäden)" }),
   datencenter_eingang_objekt: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/alarmZwilling.js", montiert: ["src/modules/datencenter/components/DatencenterView.jsx"], text: "Jedes neue Dokument an seinem Objekt (Baustelle, Schicht, Mitarbeiter, Fahrzeug) und die offene Anfrage, die es erfüllt; Schließen auf Knopfdruck" }),
   abwesenheit_ersatz: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/alarmZwilling.js", montiert: ["src/modules/bestaetigung/components/UnbestaetigtBoard.jsx"], text: "Eine gemeldete Abwesenheit (Grund nie gelesen) macht die Schichten der nächsten 14 Tage frei; Ersatz mit gleicher Funktion, frei, einsetzbar vorgeschlagen, mit gemessener Wirkung (freie Stunden, Nachweis ändert sich, Fahrt neu ordnen, Bett frei; nicht gelesen = nicht gemessen) — an den Einsatzleiter" }),
@@ -92,6 +93,7 @@ export const VERHALTEN_JE_VIEW = Object.freeze({
   material: Object.freeze(["material_bestand"]),
   fuel: Object.freeze(["kraftstoff_plan"]),
   dokumentation: Object.freeze(["dokumentation_objekt", "dokumentation_leitfaeden"]),
+  notation: Object.freeze(["notation_fakten"]),   // ligne 202 (13.12)
   datencenter: Object.freeze(["datencenter_eingang_objekt"]),
   ziele: Object.freeze(["ziele_ist"]),
   todos: Object.freeze(["meine_aufgaben_wirkung"]),
