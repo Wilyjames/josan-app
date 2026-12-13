@@ -92,7 +92,7 @@ const S_BASIS = Object.freeze({
   h: { margin: 0, fontSize: "var(--t-kopf)", fontWeight: 800, color: "var(--tinte)", lineHeight: 1.25 },
   satz: { margin: 0, fontSize: "var(--fs-md)", fontWeight: 700, color: "var(--tinte)", lineHeight: 1.35 },
   text: { margin: 0, fontSize: "var(--fs-sm)", color: "var(--tinte)", lineHeight: 1.45 },
-  ic: { fontSize: "1.5rem", lineHeight: 1, flex: "0 0 auto" },
+  ic: { fontSize: "var(--fs-3xl)", lineHeight: 1, flex: "0 0 auto" },
   zeile: { display: "flex", gap: "var(--sp-3)", alignItems: "flex-start", minWidth: 0 },
   knoepfe: { display: "flex", flexWrap: "wrap", gap: "var(--sp-2)", minWidth: 0 },
   gross: { flex: "1 1 140px", minHeight: "52px", fontSize: "var(--fs-md)" },
