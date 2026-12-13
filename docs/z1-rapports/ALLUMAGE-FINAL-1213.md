@@ -200,7 +200,7 @@ Préparation seulement : rien n'est posé ni allumé par cette session.
    - `20261213640800` : HF3, ligne 159 (simulation d'un événement N3) ;
    - `20261213691000` : HF4, `zwilling:verteilung_sofort_1213` (ligne 185) ;
    - `20261213627100` : t7, `zwilling:q5_t7_1213` — numéro antérieur, déjà fixé avant la règle ; à poser avec sa branche ;
-   - `20261213730000` : N4, `zwilling:material_objekt_1213` (ligne 189) ;
+   - `20261213730000` : N4, `zwilling:material_objekt_1213` (ligne 189) ; corrigée SUR PLACE par HF1 (non posée, Z1 15:51) pour garder la règle profil principal de zwilling_fakten_melden (740300 annulée) ;
    - `20261213730200` : t2, ligne 80 « par qui, quand » (ex-628000, renommée eb62a91b12) ;
    - `20261213730300` : HF3, correction de 166 (annehmen sur le corps de t7 627100) — 2f3f253fb2 ;
    - `20261213730400` : HF3, reste de 166 (q6_weitere_uebernehmen) — 0c7c8d58bc ; union des sortes avec 700000 posée par HF3 18656cdaeb (« plan » de F2b gardé) ;
@@ -214,10 +214,9 @@ Préparation seulement : rien n'est posé ni allumé par cette session.
    - `20261213731200` : t2, ligne 68 (q2_frist_rejeu, lecture seule) — cb5d0b97f0, conforme t6 ef670e15c7 ;
    - `20261213731400` : N3, lignes 19 et 94 (Krankmeldung ⇒ Ausfall sans motif ⇒ remplacement, sans clé santé) — ordre de la propriétaire, pas encore poussée ;
    - `20261213736100` : HF1, ligne 13 (zwilling_profilziel_soll, search_path vide) — 594453de7d ; numéro confirmé par Z1 (15:17) ; classe tabellen_klassen « system » ajoutée par HF1 789e434a13 (fichier non posé, correction en place) ;
-   - `20261213740300` : HF1, corrige 730000 (N4) qui effaçait la règle profil principal dans zwilling_fakten_melden — à poser APRÈS 730000 et 730700 ; pas encore poussée ;
    - `20261213740100` : HF2, ligne 9 (zwilling_q1_glocke_anker : insert dans zwilling_anker, on conflict do nothing) — pas encore poussée.
 
-Audit t6 Q7s (541d5efd4b) : arbre fusionné q7c + t38r16 24/24, AUCUN rouge de sécurité ; 700000 et 730400 (HF3 18656cdaeb), 730600 (t3 c55fbaa6d9), 736100, 730500 corrigée : conformes. Hors sécurité : 6 rouges de bancs chez HF3 après le merge de F2b (signalés à HF3 et Z1). 730900 rendue par N3 (rien de commité).
+Audit t6 Q7s (541d5efd4b) : arbre fusionné q7c + t38r16 24/24, AUCUN rouge de sécurité ; 700000 et 730400 (HF3 18656cdaeb), 730600 (t3 c55fbaa6d9), 736100, 730500 corrigée : conformes. Hors sécurité : 6 rouges de bancs chez HF3 après le merge de F2b (signalés à HF3 et Z1). 730900 rendue par N3 (rien de commité). t6 Q7t (230004bdc6) : chaque fonction re-posée part du dernier corps ; trois re-poses parties d'un corps ancien, toutes réparées (640700→730300, 730000→730700, 696000→696150) ; le cas fakten_melden × 121300 n'est pas reproduit par t6.
 Audit t6 Q7q (ea3ef19577) : arbre fusionné q7c 18/20 ; rouges : tabellen_klassen de 736100 (HF1) et de 700000 (F2b via HF3).
 Audit t6 Q7n (a6ac8ec39b) : conformes 640700 (rendue), 696150, 696200, 696300, 730200, 730300, 730700, 730800 ; arbre fusionné q7c 17/19 (Q7o edc3212fc2) : rouges 730500 (search_path, corrigée depuis par Z1 5913c07b92, à réauditer) et la sorte « plan » (730400 × 700000) ; à auditer : 730400 corrigée (union des sortes), 700000 (F2b via HF3), 730500 corrigée, 730900, 731000, 740100 ; 730600 conforme (t6, + 2328ebb9c3).
 
