@@ -109,3 +109,20 @@ Régression de ces pas : tous les bancs qui importent `entscheidungen.js`, `abla
 Un premier passage plus large (tagesbericht + lib entiers) a dépassé la limite de 30 min sans sortie et a été arrêté : il n'est PAS compté.
 
 Hors de mon périmètre ou à trancher (nommés, non codés) : 195 (sources LV et Fristen du Soll : aucune donnée de l'app ne porte une part par maillon — la créer serait inventer ; à fixer par la propriétaire) ; 193 (« System » : le concept dit « compte ou droit manquant » — aucune règle de la file ne le mesure ; il faut une source « personne planifiée sans compte ») ; 213 (ReglerSeite : autre session) ; 215 (moteur des Abläufe : N1) ; 182 (moteur du Netz : N1, migration 620300 annoncée sous ma clé).
+
+### Suite du lot (13.12, après 13:37 UTC)
+
+| # | état | sha | clé | preuve |
+|---|---|---|---|---|
+| 185 | FAIT sous clé | `01eb6f4611` | `zwilling:verteilung_sofort_1213` | migration `20261213691000` : tampon (16 hex) lu toutes les 30 s, catalogue relu s'il change ; change après ligne, Vertretung, Träger ; null clé AUS ; hors bureau refusé ; garde HF2 ; inverse. Bancs `verteilung-sofort-1213-pglite` 3/3, `verteilung-sofort-1213` 3/3 ; migrations statiques + zwillingRegler + zwillingZustand 1580/1580 UTC = Berlin. |
+| 203 | FAIT sous clé · reste par choix | `8b77a39309` | `zwilling:planung_lehren_1213` | « Aus der Erfahrung » dans le Planungsassistent (une carte par chantier, ≤ 3) ; banc `planung-lehren-1213` 3/3 ; einsatzsteuerung + zwillingRegler 2042/2042 UTC = Berlin (une première version cassait 32 cas — commentaire `//` avalant un import ; corrigé avant le commit). Logement/matériel/LV hors rang : choix de r36, dit à l'écran. |
+| 208 | FAIT sous clé | `bf45039d1f` | `zwilling:warum_ueberall_1213` | la bande Josan remonte au premier événement (warum.js) ; banc `warum-ueberall-1213` 3/3 ; smart + lib/smart + zwilling + bandes 2516 passés (2 sautés : conditions chromium/rouge préexistantes) UTC = Berlin. Herkunft (chiffre, déjà vivant) et MaterialVorschlaege (motif à saisir) ne sont pas des Warum d'événement. |
+
+**Restent PARTIEL, non codés — cause nommée :**
+- 188 (une seule file serveur) : retirer le calcul local de la file touche Kompass, Lage, bandes et Netz-Cockpit d'un coup ; chantier à part entière, pas un correctif.
+- 193 (« System ») : aucune source « personne planifiée sans compte ni droit » — à créer (règle de la file + lecture des comptes) ; décision de Z1.
+- 195 (Soll LV et Fristen) : l'app ne porte aucune part par maillon venue du LV ou des Fristen ; l'inventer est interdit ; à fixer par la propriétaire.
+- 198 (objectifs des profils de condition) : le concept dit « déduits du Soll général » sans formule pour une condition ; à fixer.
+- 201, 202 (six gestes partout ; ch. 6 « geplant ») : ~60 écrans ; lot dédié.
+- 209 (rejeu sur 4 semaines des effets croisés du Regler), 211 (un simulateur commun) : refonte de trois simulateurs ; lot dédié.
+- 213 (ReglerSeite : autre session), 215 (moteur des Abläufe : N1), 182 (moteur du Netz : N1).
