@@ -994,3 +994,10 @@ Réécritures **voulues** (relues, en exception) :
   - `q7c-branches` importe cette liste. Les 5 entrées sont identiques à la liste locale retirée.
   - Ma branche : dossier q7 **95/95** en UTC et en Berlin. Sur eed1d773d2 avec ces fichiers : q7b et q7c **33/33**.
   - FUSION peut désormais prendre mes trois fichiers tels quels (sur-ensemble de sa version).
+
+## Q7aj — V394 : prescription faite (9244e8294d) ; exception behinderungKandidaten accordée (Z1)
+
+- **9244e8294d** : la case `VerlaufAbdeckung` passe en **dernier enfant** de `<div id={listeId}>` (vérifié dans le diff : retirée après l'indice, posée juste avant `</div>`). Rien d'autre ne change. App.jsx : toujours 22520 lignes.
+- Bancs sur 9244e8294d : `schritt-steuerung-1204-aus` (banc **intact**), les 6 bancs V394 et les voisins NetzSteuerung/NetzRegelTest, 20 fichiers, **123/123 en UTC et en Berlin**.
+- **V394 : CONFORME.** À revérifier quand FUSION l'aura versée (passe de delta).
+- `behinderungKandidaten.js` : exception accordée par Z1, inscrite par FUSION dans l'instantané de `hotfix-profil-1213-transversal`, avec ce rapport (Q7ai) comme motif.
