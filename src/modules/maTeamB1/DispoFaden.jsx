@@ -14,7 +14,7 @@ import { absageZurueckAn, istAbsageNachricht, absageGlockeZurueck } from "../not
 import { abteilungIkone } from "../../lib/abteilungIkonen.js";
 
 const g = abteilungIkone("disposition");
-import { GESENDET_AN_STELLE, themenSatz } from "../schale/mitteilung-themen.js";
+import { GESENDET_AN_STELLE, themenSatz } from "../schale/mitteilung-themen.js"; import { wartetInSchlange } from "../../lib/ehrlicheRueckmeldung.js";   // Q8 (13.12) : la file dit la vérité quand le réseau tombe sans que le téléphone le sache
 import I from "./Ikon.jsx"; import { activeLocale } from "../../i18n.js";
 import NachrichtText from "./NachrichtText.jsx";   // MA-13 : le plan de semaine de la Dispo n'arrive plus en pavé brut
 import TeamVollbildKnopf from "./TeamVollbild.jsx"; import { useTeamEntwurf } from "./teamEntwurf.js";
@@ -59,7 +59,7 @@ export default function DispoFaden({ me, name, msgs = [], setMsgs = null, toast 
     // t-mateam PR-ma-c-02 : le verdict d'abord — sur refus le texte reste, et un seul « NICHT gespeichert »
     await dispoSenden({ n, setMsgs, sperre: sendet, nachher: () => {
       setTxt(""); setZitat(null);
-      toast(themenSatz(offline() ? GESPEICHERT_OFFLINE : GESENDET_AN_STELLE, TOPICS[topic]));   // rev-mateam P007-4
+      toast(themenSatz(offline() || wartetInSchlange("state:msgs") ? GESPEICHERT_OFFLINE : GESENDET_AN_STELLE, TOPICS[topic]));   // rev-mateam P007-4 · Q8 (13.12) : en file = « Gespeichert … sobald wieder Netz », jamais « Gesendet »
     } });
   };
   const antworten = (m) => { const z = msgZitat(m, name); if (!z) return; const th = antwortThema(m, { themaAbteilung }); setZitat({ ...z, thema: msgTopic(m) }); setGewaehlt(null); if (th) setTopic(th); if (eingabe.current) eingabe.current.focus(); };   // L7 (C47) : AUS = la règle d'hier (antwortThema)

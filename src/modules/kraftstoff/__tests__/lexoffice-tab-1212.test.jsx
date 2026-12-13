@@ -121,6 +121,12 @@ const PAARE = {
     ['{lxTab && <button className={seg === "lexoffice" ? "on" : ""} data-gruppe="belege" role="tab" data-anker="kraftstoff.reiter-lexoffice" aria-selected={seg === "lexoffice"} onClick={() => { setLxFokus(null); setSeg("lexoffice"); }}>📤 {tt("Lexoffice")}{lxZahl > 0 && <i className="seg-badge">{lxZahl}</i>}</button>}', ""],
     [' onLexoffice={lxTab ? (id) => { setLxFokus(id); setSeg("lexoffice"); } : null}', ""],
     ['      {seg === "lexoffice" && lxTab && <LeitstandLexoffice lt={lt} drole={drole} schreibRechte={schreibRechte} toast={toast} mitarbeiter={mitarbeiter} fokus={lxFokus} />}\n', ""],
+    // Z1 audit-fix 13.12 (audit B HAUT 1) : le Leitstand non lu dit « — » et LeseFehlerHinweis ; ces paires, et seulement elles, retirées ici.
+    // (fusion Z1 13.12 : la paire d'import d'audit-fix n'existe plus — LeseFehlerHinweis vient de l'import de N4, retiré plus haut)
+    ["satz={lt.gelesen === false ? \"—\" : leitstandKopfSatz(", "satz={leitstandKopfSatz("],
+    ["kennzahl={{ wert: lt.gelesen === false ? \"—\" : offen", "kennzahl={{ wert: offen"],
+    ["zahlen={lt.gelesen === false ? {} : { eingang: offen, belege: zuPruefen + fehlt + offeneZuordnung + rueckOffen }}", "zahlen={{ eingang: offen, belege: zuPruefen + fehlt + offeneZuordnung + rueckOffen }}"],
+    ["{lt.fehler && <LeseFehlerHinweis fehler onErneut={lt.erneut} />}", ""],
   ] },
   "../components/LeitstandBelege.jsx": { md5: "cc338fa7a710e2f67ce7dffaf41b1e96", paare: [
     ['import LexofficeVerweis from "./LexofficeVerweis.jsx";   // M3 12.12 kraftstoff:lexoffice_tab_1212 : sous AN, le renvoi vers l\'onglet Lexoffice (AUS : jamais monté)\n', ""],

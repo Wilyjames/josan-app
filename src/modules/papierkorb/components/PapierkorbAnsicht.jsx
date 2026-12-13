@@ -49,7 +49,7 @@ export default function PapierkorbAnsicht({ drole = "", toast = () => {}, lesen 
       await qc.invalidateQueries({ queryKey: PAPIERKORB_QK });
       if (r && r.ok) [DOKUMENTE_QK, ...papierkorbZielQk(((q.data || []).find((x) => x.id === z.id) || {}).domaene)].forEach((k) => qc.invalidateQueries({ queryKey: k }));   // la fiche revenue dans la liste des Ausgangsdokumente — REVUE R3 : et dans la liste de SON domaine (Projekte, LN, Akten …)
     } catch (e) {
-      toast(papierkorbBueroVerweigert(e) ? tt(PAPIERKORB_BUERO_PROJEKT_SATZ) : String((e && e.message) || e), "err");   // M9 (03.12) OF-1 : le refus de la garde trg_18d en clair ; tout autre refus tel quel
+      toast(papierkorbBueroVerweigert(e) ? tt(PAPIERKORB_BUERO_PROJEKT_SATZ) : fehlerKlartext(e), "err");   // M9 (03.12) OF-1 : le refus de la garde trg_18d en clair ; tout autre refus tel quel
     } finally { frei(z.id); }
   }
 
@@ -91,7 +91,7 @@ export default function PapierkorbAnsicht({ drole = "", toast = () => {}, lesen 
       }
       await qc.invalidateQueries({ queryKey: PAPIERKORB_QK });
     } catch (e) {
-      toast(String((e && e.message) || e), "err");
+      toast(fehlerKlartext(e), "err");   // Z1 audit-fix 13.12 : pas de message brut
     } finally { frei(z.id); }
   }
 

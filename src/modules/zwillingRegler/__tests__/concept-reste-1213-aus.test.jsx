@@ -1,9 +1,12 @@
 // ============================================================
 //  Z1 · C16 + C-reste (13.12.2026) — BANC « CLÉ ÉTEINTE = RENDU D'HIER » (clé zwilling:concept_reste_1213).
-//  Les références `fixtures/conceptReste-vorher.json` ont été rendues sur le commit d'AVANT le lot (worktree), avec le
+//  Les références `fixtures/conceptReste-vorher.json` ont été rendues sur la tête de fusion f3f33bb1ab SANS les lignes du lot
+//  (worktree, diff du lot retiré — le passage design HF a changé les tailles de la bande depuis), avec le
 //  même monde inventé et les mêmes clés allumées (bande, chaîne, Regelkreis, Regler). Clé absente, « aus » ou carte
 //  illisible : la bande, la « Kette der Stunde », « Mein Regelkreis » et la matrice du Regler sont IDENTIQUES à l'octet ;
 //  les listes du Kompass et du Radar sont rendues telles quelles (même objet) ; rien n'est lu.
+//  Fusion Z1 (13.12) : références re-rendues après les lots fix5 (pastille « geplant »), fix1 (conditions sur 4 semaines à venir,
+//  System « nicht gemessen ») et HF design (paliers --fs-*) — seuls écarts vérifiés, rien de la clé concept_reste.
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";

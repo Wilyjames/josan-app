@@ -11,7 +11,7 @@ import Vorausblick from "../../components/Vorausblick.jsx";
 const q = new URLSearchParams(location.search);
 setDemo(true);
 if (q.get("dark") === "1") document.documentElement.dataset.theme = "dark";
-_readFromFuerBank({ "zwilling:ablauf_kontrolle_1213": "an" });
+_readFromFuerBank({ "zwilling:ablauf_kontrolle_1213": "an", ...(q.get("prem") === "1" ? { "zwilling:premium_ueberall_1213": "an" } : {}) });   // Z1 D1 : ?prem=1
 const s = document.createElement("style"); s.textContent = css; document.head.appendChild(s);
 
 const W = (kw, bedarf, kapazitaet, funktionen = []) => { const defizit = Math.max(0, bedarf - kapazitaet);

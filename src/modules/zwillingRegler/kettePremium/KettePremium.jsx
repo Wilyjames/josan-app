@@ -17,6 +17,7 @@ import { DROLE_LABEL } from "../../../lib/roles.js";
 import { sollJeGlied, frische, frischeText, SOLL_QUELLEN } from "../stundenKette.js";
 import { sollSetzen, refusText } from "../stundenKetteLaden.js";
 import { ketteBerechnen, standText, bedingungenOrdnen } from "./wahrheit.js";
+import { PremiumDrill, PremiumSeite } from "../conceptReste/PremiumReste.jsx"; import { conceptResteAn } from "../conceptReste/schalter.js";   // Z1 C-reste (13.12) : zwilling:concept_reste_1213 — AUS : rien
 
 export const KP_TITEL = "Kette der Stunde";
 const NF = new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 });
@@ -193,7 +194,7 @@ function bedStatus(b) {
   return { ...b, status: b.faelle > 0 ? (b.stunden != null ? "blockiert" : "faelle") : "ok", grund: null, geprueft: null };
 }
 
-export default function KettePremium({ daten, faelle = [], heute, jetzt = new Date(), darf = false, setzen = sollSetzen, neu = () => {}, sollJeGlieder = () => ({}) }) {
+export default function KettePremium({ daten, faelle = [], heute, jetzt = new Date(), darf = false, setzen = sollSetzen, neu = () => {}, sollJeGlieder = () => ({}), onGehZu = null, durchState = undefined }) {
   const [offen, setOffen] = useState(null);
   const [okAuf, setOkAuf] = useState(false);
   const [meldung, setMeldung] = useState(null);
@@ -263,6 +264,7 @@ export default function KettePremium({ daten, faelle = [], heute, jetzt = new Da
             </ul>
           </>
         ) : null}
+        {conceptResteAn() ? <PremiumDrill g={g} daten={daten} faelle={faelle} heute={heute} von={zeitraum ? zeitraum.von : ""} wahr={!!rechnung.wahr} jetzt={jetzt} onGehZu={onGehZu} durchState={durchState} /> : null}
         {s ? (
           <>
             <h4>{tt("Soll")}</h4>
@@ -400,6 +402,7 @@ export default function KettePremium({ daten, faelle = [], heute, jetzt = new Da
         {tt(rechnung.wahr ? standText(daten.stand, jetzt) : frischeText(f))}
         {rechnung.wahr ? ` · ${tt("Lücke = beauftragt minus das letzte gemessene Glied; was noch nicht erfasst ist, zählt nicht als Verlust.")}` : ""}
       </p>
+      {conceptResteAn() ? <PremiumSeite daten={daten} heute={heute} von={zeitraum ? zeitraum.von : ""} wahr={!!rechnung.wahr} jetzt={jetzt} durchState={durchState} /> : null}
       </div>
       </div>
     </section>
