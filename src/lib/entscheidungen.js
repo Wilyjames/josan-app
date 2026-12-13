@@ -1117,7 +1117,7 @@ export function entscheidungRang(e, jetzt) {
     const stunden = (start - now) / STUNDE;
     if (stunden <= 0) rang += RANG_ABFAHRT_LAEUFT;
     else if (stunden <= 24) rang += Math.round(RANG_ABFAHRT_24H - stunden * 10);
-    else if (stunden <= 72) rang += Math.round(RANG_ABFAHRT_72H - stunden);
+    else if (stunden <= fristWirkt("vorwarnung", "abfahrt", 72, { einheit: "stunden" })) rang += Math.max(0, Math.round(RANG_ABFAHRT_72H - stunden));   // Z1 (13.12) zwilling:fristen_wirken_1213 : la fenêtre réglée (AUS : 72 h, à l'identique)
   }
 
   // ② L'IMPACT.
@@ -1726,3 +1726,4 @@ export const C2_REGELN = Object.freeze([
 ]);
 /** Compte au menu ? Une règle `pastille: false` (TB C2) jamais. */
 function mitPastille(e) { const r = e && regelVon(e.regel); return !r || r.pastille !== false; }
+import { fristWirkt } from "../modules/zwillingRegler/leitstand/fristenWirken.js";   // Z1 (13.12) : clé zwilling:fristen_wirken_1213 — import en bas (aucune ligne décalée)
