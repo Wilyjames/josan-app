@@ -3863,6 +3863,12 @@
    "basis": "z1/zwilling-fusion-1213 @ 6ad0172098 (pose 2)",
    "stellen": 30,
    "grund": "INV (ordre Z1) : Stellen neuves de la pose 2 (N3, F5b, J2, HF2, HF3, Q2) lues dans le code et inscrites selon ce qu'elles font ; toutes restreignent ou nomment, aucune n'ouvre un droit ; rien d'élargi"
+  },
+  {
+   "am": "2026-12-13",
+   "basis": "z1/zwilling-fusion-1213 @ 4ae32e55bd",
+   "stellen": 1,
+   "grund": "Z1 fusion : F5b ligne 201 (wasWaereJeAnsicht.js, BUERO_PROFILE.includes(drole)) — profil supposé absent dans la simulation « Was wäre wenn? », ne décide d'aucun accès ; kein_recht 54 → 55 ; rien d'élargi"
   }
  ]
 }
