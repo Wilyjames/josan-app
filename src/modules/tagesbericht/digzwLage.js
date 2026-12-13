@@ -110,6 +110,14 @@ export function standLage(lage) {
   const v = lage.verzug || [], a = lage.aktuell || [];
   const tage = v.reduce((s, z) => s + (z.offen || []).length, 0);
   const erinnerbar = v.filter((z) => !z.heute_erinnert).length;
+  // Revue d'intégration 13.12 : personne n'est zugeordnet dans la période — rien n'est mesuré, pas « Alle auf dem Laufenden · 0 ».
+  if (!lage.laedt && !v.length && !a.length) {
+    return { anker: "digzw.lage.stand", ueber: `Offene Berichte · ${lage.zeitraum || ""}`.replace(/ · $/, ""), titel: "Im Zeitraum ist niemand zugeordnet", satz: null,
+      status: { ton: "grau", text: "Noch nichts gemessen" },
+      zahlen: [{ key: "verzug", label: "nicht auf dem Laufenden", wert: null }, { key: "tage", label: "offene Tage", wert: null },
+        { key: "aktuell", label: "auf dem Laufenden", wert: null }, { key: "erinnerbar", label: "heute noch erinnerbar", wert: null }],
+      haupt: null };
+  }
   const ton = lage.laedt ? "grau" : v.length ? (tage >= 5 ? "rot" : "orange") : "ok";
   return {
     anker: "digzw.lage.stand", ueber: `Offene Berichte · ${lage.zeitraum || ""}`.replace(/ · $/, ""),
@@ -162,6 +170,14 @@ export function vertretungLage(lage) {
   const ung = h.filter((x) => x.art === "ungedeckt").length;
   const ohneEnde = h.filter((x) => x.art === "ohne_ende").length;
   const vertreten = (d.funktionen || []).reduce((n, f) => n + (d.tage || []).filter((t) => t >= lage.heute && f.zellen && f.zellen[t] && f.zellen[t].art === "vertreten").length, 0);
+  // Revue d'intégration 13.12 : aucune Funktion au plan — rien n'est couvert ni découvert, pas « Jede Funktion ist gedeckt · 0 ».
+  if (!(d.funktionen || []).length) {
+    return { anker: "digzw.lage.vertretung", ueber: `Vertretung · ${lage.zeitraum || ""}`.replace(/ · $/, ""), titel: "Keine Funktion im Plan",
+      satz: "Sobald eine Funktion im Plan steht, zählt hier ab heute: ungedeckte Tage, Tage in Vertretung, Abwesenheiten ohne Ende.",
+      status: { ton: "grau", text: "Noch nichts gemessen" },
+      zahlen: [{ key: "ungedeckt", label: "ungedeckt", wert: null }, { key: "vertreten", label: "in Vertretung", wert: null }, { key: "ohneEnde", label: "ohne Ende", wert: null }],
+      haupt: null };
+  }
   const ton = ung ? "rot" : ohneEnde ? "orange" : "ok";
   return {
     anker: "digzw.lage.vertretung", ueber: `Vertretung · ${lage.zeitraum || ""}`.replace(/ · $/, ""),
