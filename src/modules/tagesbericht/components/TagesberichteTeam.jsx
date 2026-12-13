@@ -82,6 +82,13 @@ const NUR_LESEN_REITER = Object.freeze(["cockpit", "lesen"]);
 import { kontenNamenLesen, namenMitProfil } from "../kontenNamen.js";
 // M8 heute (HOTFIX 27.11) : la carte « Heute » en tête du Cockpit et « Weiter » dans Lesen, sous tagesbericht:design SEULEMENT.
 import HeuteKarte, { heuteListe, ersterUngelesen, naechsterNach } from "./HeuteKarte.jsx";
+// Z1 HOTFIX 4 (13.12) : « Digitaler Zwilling » ULTRA PREMIUM, clé zwilling:digzw_premium_1213 (AUS : l'écran d'hier, aucun nœud ni requête de plus)
+import { digzwPremiumAn } from "../../zwillingRegler/premium/schalter.js";
+import { ZwRuhig } from "../../zwillingRegler/premium/Lage.jsx";
+import UebersichtLage, { LageAus, StammLage } from "./DigZwLage.jsx";
+import { useCockpitBefund } from "../digzwBefund.js";
+import { kalenderLage, berichteLage, standLage, auftraegeLage, vertretungLage, zieleLage, lernenLage, ablaufLage } from "../digzwLage.js";
+import { cockpitDaten } from "./TeamCockpit.jsx";
 import { breitAttr, breitStil } from "../bueroBreite.jsx";   // M3 hotfix 08.12 : toute la largeur sous zwilling:mein_fokus_1208 (AUS : {} / null)
 /** n° 12 : la bande dit « Nur lesen » sous le titre des onglets où l'Admin n'écrit rien (copie gelée, la même à chaque
  *  rendu) ; sinon la liste REÇUE, le même objet. */
@@ -270,8 +277,13 @@ function nachZwilling(liste) {
 }
 // R2 du k97p (C1-d) : `vorratWelt` (le menueWelt de la coque) et `drole`, lus SEULEMENT par la tuile sous tagesbericht:signale
 //  (docs/tagesbericht/SIGNALE-APP-PATCH.md) ; clé AUS : jamais lus.
-export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpit", vorratWelt = null, drole = "" } = {}) {
+export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpit", vorratWelt = null, drole = "", ablaufProps = null } = {}) {   // HF4 : ablaufProps (scène du banc, clé premium seulement)
   const heute = heuteVorgabe || heuteIso();
+  const premium = digzwPremiumAn();   // HF4 (13.12) : AUS → rien ne change plus bas
+  const [lagen, setLagen] = useState({});
+  const [signaleOffen, setSignaleOffen] = useState(false);   // HF4 : « Signale im Stamm bearbeiten » ouvre le repli des Signale
+  const melden = useMemo(() => Object.fromEntries(["stand", "auftraege", "vertretung", "ziele", "vorschlaege", "ablauf"]
+    .map((k) => [k, (l) => setLagen((alt) => (alt[k] === l ? alt : { ...alt, [k]: l }))])), []);
   const mitStand = erinnerungAn();
   const mitLernen = lernenAn();
   const mitVertretung = vertretungAn();
@@ -394,6 +406,66 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
   // (MeinTagesbericht nurLesen) — la barre de période et la ligne de titre de l'écran se taisent,
   // pour ne pas montrer deux barres et deux en-têtes. Cockpit et Kalender les gardent.
   const liestPerson = reiter === "lesen" && !!leser.profil;
+  const zeigeNavi = reiter !== "stamm" && reiter !== "stand" && reiter !== "vorschlaege" && reiter !== "vertretung" && reiter !== "ziele" && reiter !== "auftraege" && reiter !== "ablauf" && !liestPerson;
+  const periodeNavi = (
+        <nav className={designAn() ? "tb-navi tb-navi-team" : "tb-navi"} aria-label={tt("Zeitraum")}>
+          {PERIODEN.map((x) => (
+            <button key={x.key} type="button" aria-pressed={art === x.key} data-periode={x.key}
+              className={art === x.key ? "tb-knopf tb-knopf-prim" : "tb-knopf"} onClick={() => setArt(x.key)}>
+              {tt(x.label)}
+            </button>
+          ))}
+          <button type="button" className="tb-navi-pfeil" aria-label={tt("Zurück")} data-schritt="-1" onClick={() => setAnker(verschieben(art, anker, -1))}>‹</button>
+          <strong aria-live="polite">{p.label}</strong>
+          <button type="button" className="tb-navi-pfeil" aria-label={tt("Weiter")} data-schritt="1" onClick={() => setAnker(verschieben(art, anker, 1))}>›</button>
+          <button type="button" className="tb-navi-heute" onClick={() => setAnker(heute)}>{tt("Heute")}</button>
+        </nav>
+        );
+
+
+  // ---------------- HF4 (13.12) · le panneau ULTRA PREMIUM (clé zwilling:digzw_premium_1213 seulement) ----------------
+  //  Chaque onglet : la Lage (titre-fait, statut forme + couleur, chiffres clés, UNE action principale), puis l'écran
+  //  d'hier, inchangé, dans un repère `digzw.inhalt.<onglet>` (cible des actions). Cockpit : les tuiles sans Befund repliées.
+  const gesamt = premium && team ? cockpitDaten({ team, von: p.von, bis: p.bis, heute, namen }).gesamt : null;
+  const premiumGesten = {
+    lesen: (id) => heuteOeffnen(id), stand: () => waehlen("stand"), vertretung: () => waehlen("vertretung"),
+    kalender: () => waehlen("kalender"), heute: () => setAnker(heute),
+  };
+  const premiumPanel = premium ? (
+    <div role="tabpanel" data-panel={reiter} data-digzw="premium">
+      {reiter === "cockpit" ? <UebersichtLage heute={heute} heuteDaten={heuteDaten} gesehen={gesehen} gesamt={gesamt} periode={p.label} gesten={premiumGesten} /> : null}
+      {reiter === "kalender" ? <LageAus lage={kalenderLage({ gesamt, personen: personen.length, periode: p.label }, premiumGesten)} /> : null}
+      {reiter === "lesen" && !liestPerson ? <LageAus lage={berichteLage({ heute: heuteDaten, gesehen, personen: Object.keys(namen).length }, premiumGesten)} /> : null}
+      {reiter === "stand" ? <LageAus lage={standLage(lagen.stand)} /> : null}
+      {reiter === "auftraege" ? <LageAus lage={auftraegeLage(lagen.auftraege)} /> : null}
+      {reiter === "vertretung" ? <LageAus lage={vertretungLage(lagen.vertretung)} /> : null}
+      {reiter === "ziele" ? <LageAus lage={zieleLage(lagen.ziele)} /> : null}
+      {reiter === "vorschlaege" ? <LageAus lage={lernenLage(lagen.vorschlaege)} /> : null}
+      {reiter === "stamm" ? <StammLage heute={heute} /> : null}
+      {reiter === "ablauf" ? <LageAus lage={ablaufLage(lagen.ablauf)} /> : null}
+      {zeigeNavi ? periodeNavi : null}
+      <>
+        {reiter === "cockpit" ? <>{heuteKarte}{dialogAn() ? <>{nurLesenHier("cockpit") ? <p className="tb-nur-lesen-zeile"><NurLesenMarke /></p> : null}<OffenePunkte namen={namen} onTagOeffnen={onTagOeffnen} /></> : null}
+          <TeamCockpit von={p.von} bis={p.bis} namen={namen} onPersonOeffnen={onPersonOeffnen} onMonatOeffnen={onMonatOeffnen} />
+          <CockpitKacheln heute={heute} onVertretung={() => waehlen("vertretung")} onStamm={() => { setSignaleOffen(true); waehlen("stamm"); }} vorratWelt={vorratWelt} drole={drole} /></> : null}
+        {reiter === "kalender" ? <TeamKalender team={team} von={p.von} bis={p.bis} heute={heute} namen={namen} laden={laden} fehler={fehler} onTagOeffnen={onTagOeffnen}
+          onMonatWaehlen={(j, m) => { setArt("monat"); setAnker(`${j}-${zwei(m)}-01`); }} /> : null}
+        {reiter === "lesen" ? <>{nurLesenHier("lesen") ? <p className="tb-nur-lesen-zeile"><NurLesenMarke /></p> : null}{designAn() ? <SchriftWahl /> : null}<PersonLeser profil={leser.profil} personen={personen} namen={namen} laden={laden}
+          datum={leser.datum} ansicht={leser.ansicht} onWahl={(id) => setLeser({ profil: id || null, datum: null, ansicht: null })}
+          {...(weiter ? { weiter } : {})} onAufgaben={aufgabenOeffnen} /></> : null}
+        {reiter === "stamm" ? <>{designAn() && stammFokus
+          ? <StammEditor key={`fokus:${stammFokus.profil_id}`} konten={stammKonten} fokus={stammFokus} onZurueck={() => setReiter("lesen")} />
+          : <StammEditor konten={stammKonten} />}
+          {signaleAn() ? <ZwRuhig n={1} label="Signale aus dem Cockpit zuordnen" start={signaleOffen} anker="digzw.signale"><SignaleReferenz heute={heute} /></ZwRuhig> : null}<HinweisAngaben heute={heute} /></> : null}
+        {reiter === "stand" ? <ErfassungsStand heute={heute} bandMelden={false} onLage={melden.stand} /> : null}
+        {reiter === "auftraege" ? <AuftraegeLeitung heute={heute} onLage={melden.auftraege} /> : null}
+        {reiter === "vorschlaege" ? <LernVorschlaege heute={heute} namen={namen} onLage={melden.vorschlaege} /> : null}
+        {reiter === "vertretung" ? <><Vertretungsplan heute={heute} namen={namen} onLage={melden.vertretung} />{designAn() && uebergabeAnSicher() ? <UebergabeLeitung namen={namen} /> : null}</> : null}
+        {reiter === "ziele" ? <><ZieleTeam heute={heute} namen={namen} onLage={melden.ziele} />{zielgespraechAn() ? <ZielgespraecheTeam heute={heute} namen={namen} /> : null}</> : null}
+        {reiter === "ablauf" ? <AblaufVerwaltung heute={heute} {...(ablaufProps || {})} onLage={melden.ablauf} /> : null}
+      </>
+    </div>
+  ) : null;
 
   return (
     <div className="tb-modul" data-anker="tagesbericht.team" data-design={designAn() ? "ja" : undefined} {...(designAn() ? schrift.attribute : {})} {...breitAttr()}>
@@ -414,21 +486,9 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
         </div>
       )}
 
-      {reiter !== "stamm" && reiter !== "stand" && reiter !== "vorschlaege" && reiter !== "vertretung" && reiter !== "ziele" && reiter !== "auftraege" && reiter !== "ablauf" && !liestPerson && (
-        <nav className={designAn() ? "tb-navi tb-navi-team" : "tb-navi"} aria-label={tt("Zeitraum")}>
-          {PERIODEN.map((x) => (
-            <button key={x.key} type="button" aria-pressed={art === x.key} data-periode={x.key}
-              className={art === x.key ? "tb-knopf tb-knopf-prim" : "tb-knopf"} onClick={() => setArt(x.key)}>
-              {tt(x.label)}
-            </button>
-          ))}
-          <button type="button" className="tb-navi-pfeil" aria-label={tt("Zurück")} data-schritt="-1" onClick={() => setAnker(verschieben(art, anker, -1))}>‹</button>
-          <strong aria-live="polite">{p.label}</strong>
-          <button type="button" className="tb-navi-pfeil" aria-label={tt("Weiter")} data-schritt="1" onClick={() => setAnker(verschieben(art, anker, 1))}>›</button>
-          <button type="button" className="tb-navi-heute" onClick={() => setAnker(heute)}>{tt("Heute")}</button>
-        </nav>
-      )}
+      {!premium && zeigeNavi && periodeNavi}
 
+      {premium ? premiumPanel : (
       <div role="tabpanel" data-panel={reiter}>
         {/* M8 heute : sous la clé design, la carte « Heute » vit en TÊTE de ce même emplacement d'enfant (avant les points
             ouverts et les Kennzahlen) ; clé AUS : l'expression d'hier, mot pour mot */}
@@ -478,7 +538,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
         {reiter === "ziele" && <ZieleTeam heute={heute} namen={namen} />}
         {reiter === "ablauf" && <AblaufVerwaltung heute={heute} />}
         {reiter === "ziele" && zielgespraechAn() && <ZielgespraecheTeam heute={heute} namen={namen} />}
-      </div>
+      </div>)}
       {/* Design lot 7 (n° 2) : le Leitsatz EN BAS, une fois, AUSSI sous la bande (elle porte la phrase du Ressort) ;
           une personne ouverte dans Lesen apporte le sien (MeinTagesbericht, designLesen) */}
       {/* n° 12 (M9) : la source du repère « Nur lesen » vit dans la MÊME case (clé design seulement ; elle ne rend rien) */}
@@ -486,5 +546,23 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
         : designAn() && !liestPerson ? <p className="tb-leitsatz tb-leitsatz-fuss">{tt(LEITSATZ)}</p> : null}
       {breitStil()}
     </div>
+  );
+}
+
+/** HF4 (13.12, clé premium seulement) : les tuiles du Cockpit. Une tuile sans Befund (rien d'ungedeckt, aucune Frist) se
+ *  replie sous « n Prüfungen ohne Befund · anzeigen » ; une tuile non lue (clé éteinte, échec) reste visible telle quelle. */
+function CockpitKacheln({ heute, onVertretung, onStamm, vorratWelt, drole }) {
+  const befund = useCockpitBefund(heute);
+  const ung = ungedecktAn() ? <UngedecktKachel key="u" heute={heute} onVertretung={onVertretung} /> : null;
+  const fr = fristenAn() ? <FristenWoche key="f" heute={heute} /> : null;
+  const sichtbar = [], ruhig = [];
+  if (ung) (befund.ungedeckt === false ? ruhig : sichtbar).push(ung);
+  if (fr) (befund.fristen === false ? ruhig : sichtbar).push(fr);
+  return (
+    <>
+      {sichtbar}
+      {signaleAn() ? <SignaleKachel onStamm={onStamm} welt={vorratWelt} drole={drole} heute={heute} /> : null}
+      <ZwRuhig n={ruhig.length} einheit={["Prüfung", "Prüfungen"]} text="ohne Befund" anker="digzw.ruhig">{ruhig}</ZwRuhig>
+    </>
   );
 }

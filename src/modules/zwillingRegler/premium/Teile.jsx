@@ -28,7 +28,6 @@ const FORM = {
   offen: <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" strokeWidth="2" /></svg>,
   ungemessen: <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" strokeWidth="1.6" strokeDasharray="2.6 2.2" /></svg>,
 };
-export const ZP_STAENDE = Object.keys(FORM);
 
 export const ZwillingZeichen = ({ g = 16 }) => (
   <svg width={g} height={g} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
@@ -186,5 +185,3 @@ export function Zp({ children, anker = undefined, ...rest }) {
   return <div className="zp" data-anker={anker} data-zp="1213" {...rest}><ZpStil />{children}</div>;
 }
 
-/** Heures lisibles « 12,5 h » ; null → null (jamais 0). */
-export const zpStunden = (x) => (x == null || !Number.isFinite(Number(x)) ? null : Number(x).toLocaleString("de-DE", { maximumFractionDigits: 1 }));

@@ -25,10 +25,26 @@ Lue avec `schalterAn` comme les autres clés `zwilling:*` (`src/modules/zwilling
 - **C-reste** : feux vert/orange/rouge de chaque maillon contre son Soll, tendance de la Lücke et prévision « geschätzt »
   (ch. 2) ; « veraltet » sur la chaîne (ch. 4) ; « Alles erledigt 🎉 » du Netz-Cockpit seulement si rien n'attend, aucun
   problème, aucune erreur (mission §4.1).
+- **Dans la vue premium** (`zwilling:kette_premium_1213`, `conceptReste/PremiumReste.jsx`) : dans le détail d'un maillon
+  mesuré qui perd, « Wer holt die Stunden zurück » (toutes Baustellen ou une, profil, action, Schichten perdues avec leur
+  fil, « Warum? » vivant sur chaque fait) ; dans la colonne, « Tempo des Regelkreises » (tendance de la Lücke, temps mort).
+  Mêmes règles que la vue (`fix:stundenkette_wahrheit_1213` : « noch nicht erfasst » n'est jamais une perte). Rien de ce que
+  la vue premium montre déjà n'est refait (chiffres clés, Soll, « veraltet », conditions).
+- **Dossier** (A ch. 7, R6) : l'onglet « Verlauf » du Regler devient « Dossier » — Regler et Soll de la chaîne dans une liste.
+- **Titulaire** (M4.7, R10) : « Getragen von » + noms (absent marqué) au lieu du seul nombre de comptes ; grand écran :
+  la page du Regler s'élargit (4 puis 5 colonnes) à partir de 1800 px.
+- **Perturbations** (A ch. 2, R2) : dans le fil d'une Schicht, « Störung: Sperrpause entfällt » (et « Panne » quand le fait
+  porte un véhicule), en deux temps, puis l'événement part dans la file unique (`zwilling_ereignis_melden`).
 
-Lectures (clé AN seulement, lecture seule) : le Wochenplan de −2 à +4 semaines, `state:ln`, `state:durchfuehrung`, la file
-du serveur déjà tenue par la coque. Aucune donnée de paie lue (ni taux, ni montant, ni Zeitbefund), aucun fait protégé
-(`GESCHUETZT`), aucune écriture, aucune migration, aucun appel serveur nouveau.
+Lectures (clé AN seulement) : le Wochenplan de −2 à +4 semaines, `state:ln`, `state:durchfuehrung`, la file du serveur
+déjà tenue par la coque ; `zwilling_dossier_lesen` et `zwilling_regler_titulare` (Leitung seulement). Une seule écriture :
+le signalement d'une perturbation (`zwilling_ereignis_melden`, porte existante, clé `zwilling:ein_zustand_1213` aussi).
+Aucune donnée de paie lue, aucun fait protégé (`GESCHUETZT`).
+
+**Migration** : `supabase/migrations/20261213170000_zwilling_concept_reste.sql` (additive : aucune table ; deux lectures,
+une garde ; `zwilling_ereignis_profile` remplacée par un sur-ensemble — les huit événements d'hier à l'identique,
+« sperrpause » / « panne » connus seulement clé allumée). Inverse : `supabase/rollback/20261213170000_zwilling_concept_reste_inverse.sql`
+(n'efface rien). Clé éteinte côté serveur : 55000 et événements neufs inconnus. Non appliquée ici.
 
 **AUS** : rien n'est lu, rien n'est rendu ; chaque écran est celui d'hier (banc `concept-reste-1213-aus.test.jsx`).
 

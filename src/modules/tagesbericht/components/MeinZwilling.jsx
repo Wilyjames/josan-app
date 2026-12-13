@@ -27,6 +27,7 @@ import { schliessenKatalogAn } from "../../zwillingRegler/schliessen.js";   // Z
 import { verteilungAn } from "../../zwillingRegler/stand.js"; import { meineAblaeufeLesen } from "../../zwillingRegler/laden.js"; import { VerteilungKarte, LEITUNG } from "../../zwillingRegler/components/VerteilungRegler.jsx"; import { reglerAn } from "../../zwillingRegler/etape7/stand.js"; import { ReglerKarte } from "../../zwillingRegler/etape7/ReglerSeite.jsx";   // Z1 (13.12) : clé zwilling:katalog_verteilung_1213 (AUS : rien lu, rien rendu)   // M3-DF (08.12)   // hotfix 05.12 : rendu sous ui:mein_zwilling_premium_1205 (AUS : jamais rendu)
 import NetzSchrittErledigt from "./NetzSchrittErledigt.jsx"; import { zwillingSchrittEndeAn } from "../zwillingSchrittEnde.js";   // M3-DF (08.12) : sous zwilling:mein_profil_schritte_1208 (AUS : jamais monté) — import statique, déjà dans le même paquet (MeineAblaufSchritte)
 import { klartextBreit } from "../../../lib/klartextBreit.js";   // I1 (10.12) : AUS = le texte d'hier
+import { premiumUeberallAn } from "../../zwillingRegler/premium/schalter.js"; import { MeinZwillingD1Tor } from "../../zwillingRegler/premium/MeinZwillingD1.jsx";   // Z1 D1 (13.12)
 
 export const MZ_TITEL = "Mein digitaler Zwilling";
 export const MZ_SATZ = "Was heute über deine Funktionen bei dir liegt.";
@@ -152,6 +153,7 @@ export default function MeinZwilling({ lesen = null, gesten = ablaufGesten, uebe
       melden={melden} quittieren={quittieren} {...(daten && !istFehler(daten) ? { daten: { ...daten, signale: liste(daten.signale).map((g) => ({ ...g, text: signalText(g.typ) })) } } : {})}
       {...(netzLesen ? { netzLesen } : {})} {...katProps} />;
   }
+  if (premiumUeberallAn()) return <MeinZwillingD1Tor daten={daten} istFehler={istFehler} laden={laden} setLaeuft={setLaeuft} heute={heute} titel={titelMz} satz={satzMz} leerText={MZ_LEER} meldung={meldung} laeuft={laeuft} melden={melden} quittieren={quittieren} signalText={(g) => signalText(g.typ)} zusatz={katProps.zusatz || null} extra={netzBlock} />;   // Z1 D1 : zwilling:premium_ueberall_1213 (hors Fokus, HOTFIX 2) — AUS : la suite, d'hier
   if (meinZwillingPremiumAn()) {   // hotfix 05.12, clé ui:mein_zwilling_premium_1205 : le rendu seul change (mêmes données, mêmes gestes)
     if (!daten) return <MeinZwillingPremiumHinweis titel={titelMz} satz={satzMz} heute={heute} kind={<p className="tb-hinweis" role="status">{tt("Wird geladen …")}</p>} />;
     if (istFehler(daten)) return <MeinZwillingPremiumHinweis titel={titelMz} satz={satzMz} heute={heute} kind={<>{nichtGelesen}</>} />;

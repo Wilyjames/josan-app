@@ -106,11 +106,11 @@ describe("① la clé", () => {
 const PAARE = {
   "../components/KraftstoffLeitstand.jsx": { md5: "23823be293ececa15f2c537c825edaf4", paare: [
     // N4 (13.12, app-B MOYEN « Durchführung nicht gelesen ») : paires ajoutées après le lot Lexoffice, retirées d'abord.
-    ["/durchfuehrung/logic.js\"; import { leseFehlerFuer } from \"../../../lib/leseFehler.js\"; const DURCH_UNGELESEN = \"Durchführung nicht gelesen — Rückzahlungsfälle unvollständig\";   // N4 (13.12) : sGet ne jette pas — la Durchführung non lue se lit au Lesefehler-Stand", "/durchfuehrung/logic.js\";"],
+    ["/durchfuehrung/logic.js\"; import { leseFehlerFuer } from \"../../../lib/leseFehler.js\"; import { LeseFehlerHinweis } from \"../../../components/LeseFehler.jsx\"; const DURCH_UNGELESEN = \"Durchführung nicht gelesen — Rückzahlungsfälle unvollständig\";   // N4 (13.12) : sGet ne jette pas — la Durchführung non lue se lit au Lesefehler-Stand", "/durchfuehrung/logic.js\";"],
     ["> sGet(DURCH_KEY, {}) }); const durchGelesen = !!durchQ.isSuccess && !leseFehlerFuer(DURCH_KEY), durchFehlt = !durchGelesen && (!!durchQ.isError || !!durchQ.isSuccess);   // N4 (13.12, app-B MOYEN) : lecture tombée = les cas « nicht durchgeführt » manquent — le compteur dit « — » et l'écran le dit ; en cours : aucun chiffre incomplet", "> sGet(DURCH_KEY, {}) });"],
     [">↩ {tt(\"Rückzahlungen\")}{durchFehlt ? <i className=\"seg-badge\" data-anker=\"kraftstoff.rueck-ungelesen\" title={tt(DURCH_UNGELESEN)} aria-label={tt(DURCH_UNGELESEN)}>—</i> : durchGelesen && ", ">↩ {tt(\"Rückzahlungen\")}{"],
     ["dnungListe} rueckFaelle={durchGelesen ? rueckFaelle : null", "dnungListe} rueckFaelle={rueckFaelle"],
-    ["     {seg === \"rueck\" && durchFehlt && <div className=\"hint\" role=\"status\" data-anker=\"kraftstoff.durchfuehrung-ungelesen\">{tt(DURCH_UNGELESEN)}</div>}{seg === \"rueck\" && ", "     {seg === \"rueck\" && "],
+    ["     {seg === \"rueck\" && durchFehlt && <div data-anker=\"kraftstoff.durchfuehrung-ungelesen\"><LeseFehlerHinweis fehler text={tt(DURCH_UNGELESEN)} onErneut={() => durchQ.refetch()} /></div>}{seg === \"rueck\" && ", "     {seg === \"rueck\" && "],
     ['import { lexofficeTabAn, KF_BEREICHE_1212, KF_REITER_LABEL_1212 } from "../lexofficeTab1212.js"; import LeitstandLexoffice from "./LeitstandLexoffice.jsx"; import { useLexofficeTabZahl } from "../lexofficeTabKarte.js";   // M3 12.12 kraftstoff:lexoffice_tab_1212 (AUS : les tables d\'hier, rien de monté)\n', ""],
     ['import { KF_BEREICHE as KF_BEREICHE_BASIS, KF_REITER_LABEL as KF_REITER_LABEL_BASIS } from "../kfBereiche.js";', 'import { KF_BEREICHE, KF_REITER_LABEL } from "../kfBereiche.js";'],
     [`  // M3 12.12 kraftstoff:lexoffice_tab_1212 — AN : l'onglet « Lexoffice » (Bereich Belege & Geld) rassemble tout l'envoi vers
@@ -121,6 +121,12 @@ const PAARE = {
     ['{lxTab && <button className={seg === "lexoffice" ? "on" : ""} data-gruppe="belege" role="tab" data-anker="kraftstoff.reiter-lexoffice" aria-selected={seg === "lexoffice"} onClick={() => { setLxFokus(null); setSeg("lexoffice"); }}>📤 {tt("Lexoffice")}{lxZahl > 0 && <i className="seg-badge">{lxZahl}</i>}</button>}', ""],
     [' onLexoffice={lxTab ? (id) => { setLxFokus(id); setSeg("lexoffice"); } : null}', ""],
     ['      {seg === "lexoffice" && lxTab && <LeitstandLexoffice lt={lt} drole={drole} schreibRechte={schreibRechte} toast={toast} mitarbeiter={mitarbeiter} fokus={lxFokus} />}\n', ""],
+    // Z1 audit-fix 13.12 (audit B HAUT 1) : le Leitstand non lu dit « — » et LeseFehlerHinweis ; ces paires, et seulement elles, retirées ici.
+    // (fusion Z1 13.12 : la paire d'import d'audit-fix n'existe plus — LeseFehlerHinweis vient de l'import de N4, retiré plus haut)
+    ["satz={lt.gelesen === false ? \"—\" : leitstandKopfSatz(", "satz={leitstandKopfSatz("],
+    ["kennzahl={{ wert: lt.gelesen === false ? \"—\" : offen", "kennzahl={{ wert: offen"],
+    ["zahlen={lt.gelesen === false ? {} : { eingang: offen, belege: zuPruefen + fehlt + offeneZuordnung + rueckOffen }}", "zahlen={{ eingang: offen, belege: zuPruefen + fehlt + offeneZuordnung + rueckOffen }}"],
+    ["{lt.fehler && <LeseFehlerHinweis fehler onErneut={lt.erneut} />}", ""],
   ] },
   "../components/LeitstandBelege.jsx": { md5: "cc338fa7a710e2f67ce7dffaf41b1e96", paare: [
     ['import LexofficeVerweis from "./LexofficeVerweis.jsx";   // M3 12.12 kraftstoff:lexoffice_tab_1212 : sous AN, le renvoi vers l\'onglet Lexoffice (AUS : jamais monté)\n', ""],

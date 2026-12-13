@@ -113,7 +113,7 @@ export function useStundenKetteDaten(heute, { lesen = null } = {}) {
         const vor = new Date(`${mo}T12:00:00Z`); vor.setUTCDate(vor.getUTCDate() - 7);
         const { sGet } = await import("../../lib/storage.js");
         const [weeks, lnState, soll] = await Promise.all([
-          wochenImFenster(vor.toISOString().slice(0, 10), mo).catch(() => null),
+          wochenImFenster(vor.toISOString().slice(0, 10), (() => { const n = new Date(`${mo}T12:00:00Z`); n.setUTCDate(n.getUTCDate() + 28); return n.toISOString().slice(0, 10); })()).catch(() => null),   // correctif 13.12 : + les 4 semaines à venir (conditions)
           sGet("state:ln", null).catch(() => null),
           sollLesen(),
         ]);

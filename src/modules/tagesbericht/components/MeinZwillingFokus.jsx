@@ -160,7 +160,7 @@ export default function MeinZwillingFokus({ daten = null, fehlerKnoten = null, h
   const tag = (d && d.heute) || heute;
   const funktionen = liste(d && d.funktionen);
   const eintraege = d ? fokusEintraege({ schritte: d.schritte_gelesen === false ? [] : d.schritte, netz: Array.isArray(netz) ? netz : [], auftraege: d.auftraege,
-    ...(Array.isArray(katalog) ? { katalog } : {}) }, tag) : [];
+    ...(Array.isArray(katalog) ? { katalog, nurKatalog: katalogAllein() } : {}) }, tag) : [];   // Z1 étape 8 : zwilling:alt_rueckbau_1213 — le catalogue seul
   const zahlen = fokusZahlen(eintraege);
   const gruppen = fokusGruppen(eintraege);
   const signale = liste(d && d.signale);
@@ -338,3 +338,7 @@ export default function MeinZwillingFokus({ daten = null, fehlerKnoten = null, h
     </>,
   );
 }
+// Z1 · étape 8 (13.12) : « Meine Schritte » lit zwilling_meine_ablaeufe seul quand zwilling:alt_rueckbau_1213 et le catalogue sont AN.
+import { rueckbauAn } from "../../zwillingRegler/etape8/schalter.js";
+import { verteilungAn as katalogVerteilungAn } from "../../zwillingRegler/stand.js";
+function katalogAllein() { return rueckbauAn() && katalogVerteilungAn(); }

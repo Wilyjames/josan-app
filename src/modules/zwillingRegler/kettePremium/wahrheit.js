@@ -25,7 +25,7 @@ import { dayDate, isoDay, isoWeek, berlinTagPlus } from "../../../lib/dates.js";
 import { istKeinName } from "../../../lib/dispo/wocheErsetzenPlan.js";
 import { dwKey, dsKey } from "../../durchfuehrung/logic.js";
 import { praesenzBrancheVon } from "../../zeitbefund/adapter.js";
-import { GLIEDER, BEDINGUNGEN, wochenMessen, ketteSumme, bedingungenMessen } from "../stundenKette.js";
+import { GLIEDER, BEDINGUNGEN, wochenMessen, ketteSumme, bedingungenMessen, bedingungsEinsaetze } from "../stundenKette.js";
 
 export const WAHRHEIT_SCHALTER = "fix:stundenkette_wahrheit_1213";
 export const PREMIUM_SCHALTER = "zwilling:kette_premium_1213";
@@ -265,7 +265,7 @@ export function ketteBerechnen(daten, faelle, heute) {
   if (!daten || !Array.isArray(daten.weeks)) return null;
   if (!wahrheitAn()) {
     const m = wochenMessen(daten.weeks, { lnState: daten.lnState, bis: heute, stand: daten.stand || null });
-    return { kette: ketteSumme(m.jeProjekt), bed: bedingungenMessen(faelle, m.einsaetze) };
+    return { kette: ketteSumme(m.jeProjekt), bed: bedingungenMessen(faelle, bedingungsEinsaetze(daten.weeks, heute, { lnState: daten.lnState, stand: daten.stand || null })) };   // fix1 (13.12) : les conditions sur les 4 semaines à venir
   }
   const z = zeitraum(heute);
   const mess = ketteWahrMessen(daten.weeks, { von: z ? z.von : null, bis: heute || null,
