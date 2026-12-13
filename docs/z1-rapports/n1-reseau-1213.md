@@ -16,7 +16,8 @@ réelle touchée. Paie : rien touché. Clés interdites : jamais allumées, mêm
 - **Côté client, 9 écrans ou chemins** montraient un échec comme « 0 », « Alles erledigt », « Keine … » ou un panneau
   qui disparaît, ou un texte technique brut : corrigés (« Nicht gelesen » + « Erneut laden », chiffre « – »).
 - Erreurs connues de serveur-1213 §2 : 22023 (`tagesbericht_auftraege_lesen`) corrigé côté client ; 23514
-  (`app_state_eigen_schreiben_eintrag`) **reproduit** (garde de forme de `state:antraege`), écrivain fautif non trouvé ;
+  (`app_state_eigen_schreiben_eintrag`) : **écrivain trouvé et corrigé à la source** (suite, §5 : le Tankbeleg du
+  Mitarbeiter, doublon d'un collègue invisible dans sa part) ;
   coupures de `josan_gedaechtnis_lesen` : reprise propre ; lenteurs `kv_zeilen_lesen` / `app_state_eigen_viele_lesen` :
   rien à alléger côté client (déjà découpé et repris), cause serveur (lot N5).
 
@@ -118,11 +119,10 @@ Résultats (exécutés) :
 
 ## 4. Ce qui reste
 
-1. **23514** : le mécanisme est prouvé (garde de forme de `state:antraege`, clé `antraege.form_check`), mais
-   **l'écrivain client qui a envoyé les deux demandes invalides le 07.12 n'est pas identifié** : les formulaires du
-   Mitarbeiter (`MaC2Antrag`, `abwesenheitDatumFehler`) et `zeitbefund.abwesenheitEintragen` refusent déjà ces cas.
-   Sans le message de prod (règle et id dans le texte du refus), impossible d'aller plus loin. Proposition : que le
-   compteur `client_fehler` garde le `constraint` (antraege_form_<regel>) du refus.
+1. **23514** : écrivain trouvé (§5). Les deux refus du 07.12 n'ont pas de message en prod : la cause prouvée en
+   exécutant est le Tankbeleg (un 23514 que le Mitarbeiter ne peut pas prévoir : il ne voit pas les Belege des
+   autres) ; le garde de forme de `state:antraege` (premier passage) reste possible, mais les formulaires le préviennent.
+   Proposition maintenue : que le compteur `client_fehler` garde le message du refus.
 2. **Glocke** : QM voit aussi la copie destinée à l'Administrator d'une cloche adressée à `dispo:qm` (politique RLS par
    adresse `an`, même contenu). Pas de fuite de contenu ; seul l'état « lu » de l'autre copie est visible. À trancher
    par Z1 (politique `empfaenger_id = auth.uid()` pour les cloches de rôle).
@@ -133,3 +133,60 @@ Résultats (exécutés) :
    existants de leur module (ablauf-pglite, netz-*-pglite, lot-b-1111…), non rejoués en entier ici.
 5. `20261213600100` redéfinit `zwilling_vertretung_setzen` (fichier du lot fix3 `20261213030000` non touché) : si
    fix3 redéfinit la fonction dans une migration plus récente, y reporter la ligne « N1 ».
+
+## 5. Suite du 13.12 (2e message de Z1) — l'écrivain du 23514, les 5 plus lentes
+
+### 5.1 L'écrivain du 23514 : le Tankbeleg du Mitarbeiter
+
+- **Qui écrit** : le Mitarbeiter qui envoie son Tankbeleg (écran Tank → `kraftstoffRepository.belegEinreichen`, ou
+  « Beleg nachreichen » → `belegErgaenzen`), par `sSet("state:fuelreq")` → `app_state_eigen_schreiben_eintrag`.
+- **Pourquoi** : il lit `state:fuelreq` **en part** (ses Anfragen, ses Transaktionen, SES Belege). Le contrôle des
+  doublons du client (`doppelTor` → `einreichDoppel`, `src/modules/kraftstoff/repository.js:3725`) ne compare donc qu'à
+  ses propres Belege. Le garde serveur `trg_11_tankbeleg_doppel` (`tankbeleg_doppel_pruefen`) compare à **tous** les
+  Belege : même photo, même ticket, même km au même montant — typiquement deux collègues de la même voiture.
+  → `23514 « Dieser Tankbeleg wurde bereits eingereicht »`, affiché « Die Eingabe ist ungültig — bitte die Angaben
+  prüfen. », sans trace ni cloche pour le Kraftstoff-Manager.
+- **Reproduit** (PGlite, vrais droits) : la part lue par la Mitarbeiterin n'a pas le Beleg du collègue ; son envoi par
+  la porte « une demande = une ligne » → 23514, rien d'écrit. Et de bout en bout avec le vrai `supabase.js` /
+  `storage.js` / `kraftstoffRepository` : sans la correction, le vrai geste tombe sur `23514`.
+- **Corrigé à la source**, le garde serveur restant tel quel (rien d'affaibli) :
+  - migration `20261213600200_n1_tankbeleg_doppel_vorpruefen.sql` : `kraftstoff_beleg_doppel_vorpruefen(p_beleg)` rejoue
+    **le vrai garde à blanc** (sous-transaction toujours annulée) pour SA Transaktion et rend `{doppelt, rang, gegen}` ;
+    Transaktion d'un autre 42501, inconnue P0002, candidat illisible 22023, anon refusé. Inverse :
+    `supabase/rollback/20261213600200_…_inverse.sql` (retire le droit d'exécution, n'efface rien) ;
+  - **garde de l'appelant** : `doppelTor` l'appelle quand la clé est lue en part (`src/modules/kraftstoff/doppelServer.js`,
+    tolérant : serveur sans la fonction → comportement d'avant) → même erreur `DOPPELBELEG`, même phrase (« … bereits
+    eingereicht (gleicher Kilometerstand und gleicher Betrag). Ist es ein zweiter, echter Beleg, gibt ihn der
+    Kraftstoff-Manager mit Grund frei. »), même trace `doppelVersuche` qu'un doublon vu chez lui, **avant** l'écriture ;
+  - l'écran : si le refus serveur arrive quand même (course), `fehlerKlartext` dit la phrase claire, plus « ungültig »
+    (`src/lib/fehlerKlartext.js`, une ligne ajoutée à la ligne existante des `VORAB`).
+- Remarque : la règle « ticket » du garde ne s'est pas déclenchée sur le modèle, même par écriture directe ; la fonction
+  ne fait que rejouer le garde, ce point est hors N1.
+
+### 5.2 Les 5 plus lentes du balayage (moyenne sur 20 comptes × 4 entrées, modèle PGlite, 1535 lignes de catalogue)
+
+| fonction | avant | cause | correction | après |
+|---|---|---|---|---|
+| `zwilling_regler_lesen` | moy. 649 ms, max 895 | la « matrix » recalculait les 1535 lignes du catalogue pour CHACUN des 15 profils (2 × 15 × 1535 appels) | réécrite : chaque ligne une fois, puis compte par profil ; mêmes fonctions appelées, même sortie | **836 → 154 ms** (×5,4), sortie identique sur 4 états |
+| `zwilling_autonomie_lesen` | moy. 120 ms | `zwilling_autonomie_verlauf` parcourt `zwilling_autonomie_messung` pour chaque ligne, sans index — la table grossit à chaque action | index `(katalog_id, am)` | avec 6000 mesures : **1154 → 171 ms** (×6,7), sortie identique |
+| `zwilling_katalog_lesen` | moy. 33 ms | construire 1535 objets (le reste < 5 ms) | aucune : rien à gagner à sortie identique | — |
+| `app_state_eigen_schreiben`, `app_state_eigen_schreiben_eintrag` | moy. 4 ms | — | aucune : déjà rapides | — |
+
+Migration `20261213600300_n1_zwilling_lesen_schneller.sql` (corps de `zwilling_regler_lesen` + index, garde
+d'existence) ; inverse `supabase/rollback/20261213600300_…_inverse.sql` (le corps d'avant à l'identique, l'index retiré,
+aucune donnée effacée). **Non posées.** `kv_zeilen_lesen` / `app_state_eigen_viele_lesen` ne sont pas lents sur le modèle
+(< 5 ms) : leur lenteur en prod vient du volume (lot N5).
+
+### 5.3 Bancs de la suite
+
+| banc | ce qu'il prouve |
+|---|---|
+| `n1-tankbeleg-doppel-23514-pglite.test.js` (6) | ① 23514 reproduit ; ② pré-contrôle datei / kmstand → doppelt, autre plein → non, rien d'écrit ; ③ Nachreichen ; ④ droits + inverse ; ⑤ `doppelServerBefund` ; ⑥ phrase claire |
+| `n1-tankbeleg-doppel-client-pglite.test.js` (2) | de bout en bout (vrai client) : refus `DOPPELBELEG` avant l'écriture, rien d'écrit ; un autre plein passe |
+| `n1-langsam-gleich-pglite.test.js` (3) | égalité avant/après de `zwilling_regler_lesen` (ancien corps rejoué sous un autre nom) sur 4 états + ×3 au moins ; `zwilling_autonomie_lesen` identique avec/sans index, plan par l'index ; inverse |
+
+Rouge puis vert : le banc 23514 dans un monde **sans** `20261213600200` → ②③④⑤ rouges (①, la reproduction, passe dans
+les deux) ; le bout-en-bout avec l'ancienne ligne de `doppelTor` → ① rouge (`23514` reçu au lieu de `DOPPELBELEG`).
+
+Écrans : aucun écran ne change de forme (seule la phrase d'un refus) — pas de nouvelle capture.
+Glocke adressée à un rôle (RLS) : laissée au lot t6, non touchée.
