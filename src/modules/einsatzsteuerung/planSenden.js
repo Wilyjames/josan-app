@@ -872,9 +872,10 @@ export async function planAnAlleSenden({ week, wi, hinweise, stammdaten, wochen,
   const maeAn = maeClientAn();   //  D5 (39) : le lot sous mae:client ; AUS = l'envoi du 38
   const abwesend = await abwesenheitsLeser({ antraege, freigaben, monday: week && week.monday, ...(maeAn ? { freigabenStand, freigabenLesen } : {}) });
   const abgelehnt = await abgelehntLeser({ week, statusMap }); const entfernt = await entferntGlockenLesen();   // CONF2-3 : AUS → null, rien n'est lu
+  const nachweis = await nachweisSperre({ week, eins: eins || planSendenEinsaetze(week), stammdaten, bestaetigen, toast, akteur: akteurDerSitzung });   // Z1 N3 (13.12, business:nachweis_abgelaufen_sperre_1213, AUS : rien lu, personne bloqué) : une Schicht après l'échéance d'un Nachweis ne part pas sans motif de la GF (nachweisSperre1213.js)
   const { eins: einsaetze, namenVon } = maeAn ? personenKanon(   //  Tour 3 (R2) : un message par personne (maId)
-    (eins || planSendenEinsaetze(week)).filter((e) => !abwesend(zellSicht(e)) && !abgelehnt(e)), stammdaten)
-    : { eins: (eins || planSendenEinsaetze(week)).filter((e) => !abwesend(e) && !abgelehnt(e)), namenVon: (n) => [n] };
+    (eins || planSendenEinsaetze(week)).filter((e) => !abwesend(zellSicht(e)) && !abgelehnt(e) && !nachweis.gesperrt(e)), stammdaten)
+    : { eins: (eins || planSendenEinsaetze(week)).filter((e) => !abwesend(e) && !abgelehnt(e) && !nachweis.gesperrt(e)), namenVon: (n) => [n] };
   const names = nurNeue
     ? planSendenLage({ week, waState, stammdaten, eins: einsaetze, entfernt }).zuSenden
     : planEmpfaenger(einsaetze);
@@ -1102,3 +1103,4 @@ export function waMaIdEinzeln(week, eins, name, stammdaten, curKey, am) {
   return waMaIdEintraege(week, eins, [{ name, maId: (ficheFuer(stammdaten, name, eins) || {}).id }], [curKey], am);
 }
 import { verlaufAkteur as akteurDerSitzung } from "../../lib/akteurKarte.js";   // M9 B6bis-2 (30.11) : l'acteur sans le journal (aucun import en retour)
+import { nachweisSperre } from "./nachweisSperre1213.js";   // Z1 N3 (13.12) : business:nachweis_abgelaufen_sperre_1213 — import en bas (aucune ligne décalée)

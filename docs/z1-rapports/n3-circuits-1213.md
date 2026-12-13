@@ -188,10 +188,36 @@ HAUT 1 (ArbZG) : non traité, sur ordre. HAUT 7 (cloche « LN akzeptiert ») : c
 
 ## MOYEN de l'audit non traités (et pourquoi)
 
-- **Justificatif périmé le jour de la Schicht, blocage à l'envoi du plan.** Il faut un geste d'écran et une décision (refus ou motif GF), dans la Planung : hors circuits, à confier avec le lot écrans.
-- **« LN der KW fehlt » au serveur pour les modes autres que infrago_buero.** Non fait, faute de temps. La règle client existe.
-- **« Stunden ohne LV-Position ».** Le calcul vit dans le modèle des groupes LV d'Offenbach (`sollLvGruppen1212.js`), propre à quatre projets. Une règle générale demande une décision sur la base.
 - **Base de calcul LV affichée sur chaque carte.** C'est un écran : non fait (exigence ultra premium, lot écrans).
+- Les trois autres MOYEN laissés en phase 1 sont traités en phase 2 (ci-dessous).
+
+## Phase 2 (demande du coordinateur, 13.12 09:15Z)
+
+Partie de la fusion `z1/zwilling-fusion-1213` @2c2227b8ba (merge fe409d24a7), puis commit c67d96a251.
+Toutes les nouvelles règles sont sous une nouvelle clé, **éteinte**, avec sa fiche.
+Les migrations sont additives ; chaque inverse a une garde (refus 55000 tant que la clé est AN) et n'efface rien.
+Rien sous lohn. App.jsx et AssistentFrage : aucune ligne. Aucun écran créé ni modifié.
+
+| clé | ce qui change | migration | banc |
+|---|---|---|---|
+| `business:fz_tuev_sortie_1213` | le serveur retire la cloche TÜV d'une échéance réglée (TÜV renouvelé, véhicule retiré ou stillgelegt) ; jamais de DELETE | 20261213200400 | f-fuhrpark-n3-pglite |
+| `business:fz_panne_werkstatt_1213` | une panne passe le véhicule `verfuegbar`/`unterwegs` en `werkstatt` ; « erledigt » le rend `verfuegbar`, seulement s'il est encore en werkstatt pour cette panne | — | f-fuhrpark-n3-pglite |
+| `fix:ks_glocken_badge_1213` | le rappel Tankbeleg J+3 et « Tankbeleg eingereicht » passent en `wichtig` (comptés) : client, règle serveur, RPC du mode tables | 20261213200500 | e-kraftstoff-n3-pglite |
+| `business:stunden_ohne_lv_position_1213` | règle « Stunden ohne LV-Position » pour le Projektmanager (écran Projekte), avec les heures | — | a-stunden-ohne-lv |
+| `business:ln_kw_fehlt_alle_modi_1213` | « LN der KW fehlt » au serveur pour les Kästen hors infrago_buero (même règle du jour ; couverture : croix LN, `state:ln` sauf abgelehnt, document né du plan) → lnb + chefin | 20261213200600 | a-ln-kw-fehlt-alle-pglite |
+| `business:nachweis_abgelaufen_sperre_1213` | à l'envoi du plan, une Schicht après l'échéance d'un Nachweis ne part pas ; la GF (profil principal chefin/master) peut l'envoyer avec un motif obligatoire, écrit au Verlauf | — | b-nachweis-abgelaufen-sperre |
+
+Points par demande :
+1. **Unterkunft** : déjà couvert. La migration 20261208010200 (`_uk_bedarf_soll_kreis`, sous `unterkunft:plan_kreis_1208`) aligne le serveur sur les lits attribués. Son banc `uk-plan-kreis-1208-pglite` est vert. Je n'ai rien dupliqué et je n'ai pas allumé `plan_kreis_1208`.
+2. **Fuhrpark, écran** : aucune modification. Le chip de statut existant affiche « Werkstatt » (orange) dès l'écriture ; le besoin du plan et l'Übernahme excluent déjà `werkstatt`. Pas de captures, puisqu'aucun écran n'a changé.
+3. **Kraftstoff** : les deux cloches comptent sous la clé, aussi au serveur. Sinon le passage serveur rabaissait J+3 en `info`.
+4. **Les trois MOYEN** : faits (trois dernières lignes du tableau). Limites :
+   - « LN der KW fehlt » lit le magasin `state:ln` (mode KV) ; en mode tables du LN, la cloche peut sonner à tort ;
+   - la garde Nachweis agit à l'envoi du plan, pas à la Bestätigung : une Schicht non envoyée ne se confirme pas.
+
+**Rouge hors lot constaté** (non touché : migration d'un autre lot) : `20261213120000_zwilling_alle_sinne` (fusion) casse deux bancs :
+- `netz-motor-2-1201-pglite` ⓪ : corps de `netz_motor_stufe` redéfini sans le marquage attendu ;
+- `netz-echt-anwenden-1202-pglite` ① : `netz_echt_frei_tx()` absente dans le monde « sans 000520 », car la migration en dépend.
 
 ## Bancs : résultats chiffrés
 
@@ -210,3 +236,96 @@ HAUT 1 (ArbZG) : non traité, sur ordre. HAUT 7 (cloche « LN akzeptiert ») : c
 - Tests : 10 094 verts, 4 en échec attendu, 31 sautés.
 
 **Ce qui reste rouge** : rien dans le périmètre passé. La suite entière (10 264 fichiers) n'a pas été repassée ici : c'est le lot R.
+
+### Bancs de la phase 2
+
+Liste passée : les bancs qui citent les fichiers touchés, les bancs-gardes des migrations et le lot, soit 1 095 fichiers.
+
+**Passe UTC** :
+- 1 089 fichiers verts, 3 sautés, 3 rouges. Tests : 14 090 verts, 4 en échec attendu, 203 sautés.
+- Les 3 rouges :
+  - `banc-spielen` exige `TZ=Europe/Berlin` par construction : rouge attendu en UTC, vert en Berlin ;
+  - `l6-v2-passation-pglite` venait du lot. Son monde est sans 20261130161000, et 200500 y changeait le type de retour. Corrigé : le corps n'est posé que sur la forme de 161000 ;
+  - `b4-porte-stellvertretend-pglite` venait du lot. Ce banc lit la fin de `kraftstoff/repository.js`, et mon import ajouté en bas la décalait. Corrigé : l'import est sur la ligne d'import existante. Aucun banc n'a été modifié.
+  - Repasse UTC de ces bancs et des bancs Kraftstoff du lot : 4 fichiers, 31 tests, verts.
+
+**Passe Europe/Berlin** (après correctif, tête 8690e40cc0) : 1 092 fichiers verts, 3 sautés, **0 rouge**. Tests : 14 263 verts, 4 en échec attendu, 31 sautés.
+
+Bancs du lot (`src/__tests__/n3-circuits-1213/`) : 16 fichiers, plus `vertretung-pglite`. Ils sont verts en UTC et en Berlin.
+
+## Phase 3 : les quatre manques du contre-audit Q2 (clé `n3:q2_reste_1213`)
+
+Fiche : `docs/schalter/n3-q2-reste-1213.md`. Bancs : `src/__tests__/n3-q2-1213/`. Captures : `docs/z1-rapports/captures-n3-q2-1213/`.
+
+| point | commits | migration |
+|---|---|---|
+| 1. Une cloche par sujet et par jour | b4eecf2acd, fusion 32236b0a7e | aucune |
+| 2. Tausch vérifié (fonction, Nachweis, Einweisung) | 911d4cf2ad, b691782a9f, fusion 4e799f2d2c | aucune |
+| 3. Seuils proposés depuis le réel, appliqués seulement après « Ja » | f484c4b268, 3f764ac59a, fusion c747e6ad2b | aucune |
+| 4. Prognose gegen Ist | 4f8d177db0, plus la liste vertretung baf139c7d5 | 20261213660000_n3_prognose_ist (inverse : garde la table) |
+
+**Limite acceptée par le coordinateur pour cette pose : le contrôle du Tausch n'a pas de garde côté serveur.**
+- Les Anträge de Tausch et leurs décisions s'écrivent dans le blob KV `state:sonstige_antraege`. Le contrôle (fonction, Nachweis, Einweisung) est jugé par le client : à la Zusage du collègue, puis au Genehmigen de la Dispo.
+- Un client qui écrirait le blob directement contournerait ce contrôle.
+- Le chemin serveur `team_tausch_*` est archivé (migration 20261130230300, droit d'exécution retiré).
+- Une garde SQL demanderait de recopier le format compact des semaines et le catalogue des fonctions, soit deux autorités qui divergeraient.
+
+Bancs, UTC puis Berlin :
+- bancs du point et bancs qui citent les fichiers touchés : verts ;
+- rouges dus à l'environnement : `banc-spielen` exige Berlin, `tl-antraege-schirm` exige `lanceur-sur.sh` ;
+- `design.klassen-existieren` : délai dépassé sous charge, vert quand il tourne seul ;
+- rouge préexistant de la fusion : `audit-knopf-ohne-grund`, 12 boutons zwillingRegler, aucun de N3.
+
+### Lignes du tableau de C (TABLEAU-FINAL-CONCEPT-1213, @1e48f91784) livrées par N3
+
+Toutes sous la clé `n3:q2_reste_1213`. Bancs dans `src/__tests__/n3-q2-1213/`, verts en UTC et en Europe/Berlin.
+
+| n° | ligne | preuve (banc) | sha |
+|---|---|---|---|
+| 74 | 5.4 Prévoir : prévision gardée pour être comparée au réel | `4-prognose-ist.test.jsx` (13), `4-prognose-ist-pglite.test.js` (7) ; captures `4-prognose-*` | 4f8d177db0 (+ baf139c7d5) |
+| 81 | 5.11 Apprendre : seuils corrigés à partir du réel (proposés, appliqués après « Ja ») | `3-schwellen-vorschlag.test.js`, `3-schwellen-regler.test.jsx`, `3-schwellen-pglite.test.js` (29 au total) ; captures `3-schwellen-*` | f484c4b268, 3f764ac59a (fusion c747e6ad2b) |
+| 96 | 6.P5 Anträge : Tausch vérifié (qualification, Nachweis, Einweisung) | `2-tausch-pruefung.test.js` (16), `2-tausch-pruefung-karte.test.jsx` (8) ; captures `2-tausch-*` | 911d4cf2ad, b691782a9f (fusion 4e799f2d2c) |
+| 127 | 6.K1 Notifications : regroupées (une par sujet et par jour), triées | `1-glocken-buendel.test.jsx` (13) ; captures `1-glocken-*` | b4eecf2acd (fusion 32236b0a7e) |
+| 131 | 6.K5 Diagnose : prévisions contre réel | mêmes bancs que la ligne 74 | 4f8d177db0 |
+
+Fiche : `docs/schalter/n3-q2-reste-1213.md` (9878d248ef).
+
+
+Lignes attribuées à N3 par C puis livrées (même clé ; 6.T3, ligne 101, retirée de N3 et faite par J2 : z1/j2-josan-1213 @ 4d3066e560) :
+
+| ligne Q2 | ce qui est fait | preuve (banc, UTC et Berlin) | sha |
+|---|---|---|---|
+| 6.P1 | volet d'impact : lit au mauvais chantier ou resté réservé, Einweisung Pflicht non enregistrée, matériel nominatif (« Schicht besetzen » de l'Einsatztabelle non couvert : App.jsx gelé) | `5-impakt-folgen.test.jsx` ; captures `p1-impakt-*`, `p1-impakt-alt-*` | e68a48b894 (fusion 802c193f8e) |
+| 6.T2 | impact au bureau seulement (la suite « wer bearbeitet » est faite par J2) : Schicht, heures, couverture avant/après, 3 remplaçants ; Vorschuss sans montant | `6-einreichen-impakt.test.jsx` ; captures `t2-impakt-*` | e68a48b894 (fusion 802c193f8e) |
+| 6.A1 | « Engpass je Träger » (migration 20261213660900, lecture, GF et Admin) | `5-engpass-traeger-pglite.test.js` (8), `5-engpass-traeger.test.jsx` (6) ; captures `a1-engpass-*` | d8d1da6a7b (fusion f0a6ea7886, liste dbd0d03d18) |
+| 6.V5 | « Träger ohne Recht » (migration 20261213660700, lecture, GF et Admin, règle de file) | `6-traeger-ohne-recht-pglite.test.js` (9), `6-traeger-ohne-recht-file.test.jsx` (5) ; captures `v5-rechte-*` | d5fe14ff9f (fusion abafcbe0d2, liste 2816399583) |
+| 6.T7 | Behinderung du Bautagebuch → candidat Nachtrag `bh:<id>`, la décision reste humaine | `6-behinderung-nachtrag.test.js` (5) ; captures `t7-behinderung-*` | 024e00cf71 (fusion f0a6ea7886) |
+
+Deux régressions des points 1 et 2, trouvées à la vérification et corrigées selon la convention écrite de chaque banc :
+- `design.klassen-existieren` : le banc lit maintenant `glockeBuendel1213.css` (19ef6a5718) ;
+- `audit-schirm-rendu` : les rendus nus ne tombent plus (34ffa6d5e7).
+
+**6.T2, tarif (décision Z1 13:05 : NON à `rateFor`) :** le classement des remplaçants ne lit plus aucun tarif. `kandidatenBefund` et `kandidatScore` prennent un paramètre `ohneSatz` (faux par défaut : aucun classement existant ne bouge) ; la carte du bureau le passe à vrai, et `rateFor` n'est alors jamais appelé. Preuve : `6-ersatz-ohne-tarif.test.js` (5), un espion sur `rateFor` — appelé sans le paramètre (l'espion entend), jamais avec, ni dans `kandidatenBefund`, ni dans `kandidatScore`, ni sur le chemin complet de la carte. Bancs : 37 fichiers, 519 tests verts en UTC et en Berlin. Sha 81dc577ed6 (ligne 100 réglée).
+
+### A5 = ligne 159 de C (concept ch. 7, manque 1) — l'événement du journal démarre son Ablauf
+
+Le manque, dit par C : un événement du journal (`zwilling_fakten`, portes `zwilling_ereignis_melden` et `zwilling_ausfall_melden`) prévenait les bons profils, mais l'Ablauf de l'étape 6 qui lui correspond se lançait ensuite à la main. Le manque (2), la simulation sur la copie commune, est à HF3.
+
+Ce qui est fait (clé `n3:q2_reste_1213`, migration `20261213661000_n3_ereignis_start.sql`) :
+- quand l'événement arrive (ou se rouvre), la porte qui l'écrit pose la proposition « starten » de l'Ablauf correspondant dans la file du Netz. Le moteur du Netz en fait ce qu'il fait de toute proposition, avec les niveaux d'autonomie existants (`netz_motor_stufe`, et « une seule main » quand sa clé est allumée) : au niveau 2 ou plus il démarre seul, en dessous la proposition attend le Ja de la Leitung ;
+- la paie reste au niveau 0, jamais automatique. L'Ablauf d'absence (`abwesenheit_ersatz`) est classé paie par le garde existant du Netz : une Schicht découverte ne démarre donc jamais seule son remplacement, elle attend un Ja ;
+- un même événement ne lance jamais deux fois la même Kette : table de trace `n3_ereignis_start` (clé fait + geste + Ablauf), plus l'index unique de la file du Netz ;
+- le fait fermé ferme la proposition (le moteur lit le groupe « zwilling » dans `netz_motor_ereignisse`) ;
+- aucun motif d'absence, aucun type, aucune donnée de santé n'est lu ni écrit. `krankmeldung` et `arbeitsunfall` restent refusés par la porte et ne démarrent rien ;
+- clé éteinte : rien ne démarre, les portes et la lage du moteur sont celles d'hier (les trois corps redéfinis = corps en vigueur à l'octet + lignes « -- N3 A5 », prouvé par banc ; l'inverse les rend à l'octet et garde la table).
+
+Correspondance : Neuer Auftrag → `neue_baustelle` ; Baustellenende → `baustellenende` ; Aufnahme → `neueinstellung` ; Nachweis läuft ab → `nachweis_ablauf` ; Schicht ohne Besetzung → `abwesenheit_ersatz` (niveau 0) ; LN abgelehnt → « melden » à l'étape 4 de `ln_anforderung`. **Limites :** `planaenderung` n'a aucun Ablauf au catalogue, donc rien n'est démarré. Aujourd'hui, seuls `planaenderung`, `ln_abgelehnt` et `ausfall` sont émis par l'app ; Neuer Auftrag, Baustellenende, Aufnahme et Nachweis sont acceptés par la porte mais aucun écran ne les émet encore. Leur départ est prêt et prouvé au banc ; il jouera dès qu'ils seront émis. Dans le monde du banc, le moteur tourne en mode test (comme en prod tant que la décision écrite manque) : le départ de niveau 2 y est un geste « würde starten », le Vorgang n'est pas ouvert.
+
+Écran : carte « Vom Ereignis gestartet » sous l'Ablauf-Kontrolle (GF, Administrator, Einsatzleitung par leur profil principal) : chaque événement, son Ablauf, son heure, et où il en est (gestartet, wartet auf Ja, Stufe 0, Ja, Nein, geschlossen) ; « Zu den Vorschlägen » ouvre l'onglet des Abläufe, rien n'est décidé sur la carte.
+
+| preuve | tests |
+|---|---|
+| `7-ereignis-start-pglite.test.js` (arbre entier des migrations) : AUS, départ, une seule fois, correspondance sans santé, niveaux du moteur, lecture, inverse | 14 |
+| `7-ereignis-start-file.test.js` : corps d'hier à l'octet, inverse, additif, plage 6609xx–6619xx | 12 |
+| `7-ereignis-start-karte.test.jsx` : porte, mots, écran | 9 |
+| captures `a5-ereignis-start-*` (2560, 1920, 1440, 390 ; clair et sombre ; relues, 0 débordement) | 8 |
