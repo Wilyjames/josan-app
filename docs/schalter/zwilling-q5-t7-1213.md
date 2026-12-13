@@ -1,0 +1,50 @@
+# zwilling:q5_t7_1213
+
+**Clé** : `read_from["zwilling:q5_t7_1213"] = "an"` (AUS par défaut). Lot t7, suite du contre-audit Q5
+(`docs/z1-rapports/q5-contre-audit-1213.md`, tableau final `docs/z1-rapports/TABLEAU-FINAL-CONCEPT-1213.md`, lignes 332 à 354).
+Lue avec `schalterAn` (`src/lib/schalterKarte.js`), comme les autres clés `zwilling:*`.
+
+**AUS** : rien ne change, à l'octet.
+
+## Ligne 347 — Arbeitsunfall : la QM et le Fuhrpark (concept ch. 13)
+
+- **AN** : `unfallGlocken` (`src/modules/arbeitsunfall/logic.js`) ajoute deux cloches aux deux d'hier (Verwaltung, Einsatzleitung) :
+  - `dispo:qm` → vue « abweichungen » : « Ursache und Maßnahme festhalten » ;
+  - `dispo:fuhrpark` → vue « fzereignis » : « Fahrzeug beteiligt? Verbandbuch und BG-Anzeige prüfen ».
+- Ces cloches portent encore moins que celles d'hier : la Baustelle et l'heure, **sans nom, sans rien de médical** (art. 9 DSGVO).
+  Ids `arbeitsunfall:<id>:qm` et `arbeitsunfall:<id>:fuhrpark` : une seule cloche par profil, même si l'envoi est rejoué.
+- La part Geschäftsführung (alarme directe) relève du lot F5b (UnfallAlarm, GfCockpit) : elle n'est pas ici.
+- Banc : `src/modules/arbeitsunfall/__tests__/q5-t7-unfall-qm-fuhrpark-1213.test.js` (AUS à l'identique ; AN : cibles ouvrables par
+  leur profil ; ni nom ni santé).
+
+## Lignes 332, 336, 337 — le mois, le Soll qui descend, la boucle mensuelle (concept ch. 12)
+
+- **AN** : sous le Leitstand (export par défaut de `leitstand/Leitstand.jsx`, les trois vues), la carte
+  « Monat · Soll-Kaskade · Monatsschleife » (`src/modules/zwillingRegler/q5t7/TempoKarte.jsx`, calculs purs `q5t7/tempo.js`).
+  Elle ne lit que ce que le Leitstand a déjà lu (historique `zwilling_kette_woche`, Soll, plan de la semaine) : aucune lecture neuve.
+  - **332 — vitesse Entreprise** : par mois (une semaine = le mois de son jeudi), la part des heures beauftragées arrivée au dernier
+    maillon MESURÉ ; « Bilanz » n'est pas mesurée dans l'app : la carte le dit, sans chiffre inventé ; le mois en cours est marqué « läuft ».
+  - **336 — le Soll descend** : Soll général → heures du mois → heures de la semaine par Baustelle → heures du jour par maillon et
+    profil → nombre de Schichten du jour à confirmer. Chaque niveau dit d'où vient son Soll. Sans Schicht aujourd'hui : dit, pas « 0 / 0 ».
+  - **337 — boucle mensuelle** : par mois clos, la prévision faite AVANT le mois contre l'Ist (écart en points des chiffres affichés),
+    le seuil corrigé (milieu des quatre meilleures des douze dernières semaines), le maillon qui perd le plus, et une proposition :
+    premier Soll, resserrer (au plus +2 points) un Soll tenu, ou ramener un Soll manqué deux mois de suite.
+  - **Geste** : « Als Gesamt-Soll übernehmen » (Leitung seulement, `darf_regeln`) → `zwilling_leitstand_soll_setzen` (ziel `gesamt`,
+    droit vérifié côté serveur). Rien n'est appliqué seul.
+- Bancs : `q5t7/__tests__/tempo-1213.test.js` (pur), `q5t7/__tests__/tempo-karte-1213.test.jsx` (AUS = rien ; AN ; sans droit).
+- Scène : `leitstand/__tests__/browser/leitstand.html?montiert=1&q5t7=1`. Captures : `docs/z1-rapports/captures-q5-t7-1213/`
+  (2560, 1920, 1440, 390 ; clair et sombre ; aucun débordement, aucun select, aucune erreur console).
+
+## Ligne 339 — chaque geste relié à son objet (concept 13.0) — PARTIEL
+
+- Le journal unique des gestes existe déjà : le Verlauf de l'app (`logEreignis`, ~1 100 appels, 146 fichiers). Le manque était
+  le lien avec les objets du Zwilling. `src/modules/zwillingRegler/q5t7/gesteObjekt.js` (pur, en lecture) le fait avec la même
+  référence hachée que les faits (`kurzHash`) : ln, Schicht (Planung, Durchführung), projet, document, véhicule, logement.
+- Jamais relié : paie, absences, Zeitbefund, Personalakte, Arbeitsunfall, chat, et tout geste qui parle de maladie ou d'accident.
+  Ce qui sort : sorte d'objet, référence hachée, domaine, action, date — ni personne, ni détail, ni motif.
+- Prouvé de bout en bout pour LN (le geste et le fait « LN abgelehnt » tombent sur le même objet).
+- RESTE : afficher la trace d'un fait dans l'écran du Zwilling ; les faits Schicht/véhicule des assistants utilisent d'autres
+  clés (sid, schluessel, nom) que le Verlauf (semaine|bloc|jour, id) — à unifier avant de les relier.
+- Banc : `src/__tests__/q5-t7-1213/l339-geste-objekt.test.js`.
+
+**Retour** : clé ≠ "an". Aucune migration.
