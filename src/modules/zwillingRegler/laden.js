@@ -24,7 +24,7 @@ export async function verteilungLesen({ rpc = echtesRpc, an = verteilungAn } = {
   let d;
   try { d = await rpc("zwilling_katalog_stand", {}); } catch { return null; }
   if (!d || !Array.isArray(d.zeilen)) return null;
-  const stand = { zeilen: d.zeilen, vertreten: Array.isArray(d.vertreten) ? d.vertreten : [], gelesenAm: d.gelesen_am || null };
+  const stand = { zeilen: d.zeilen, vertreten: Array.isArray(d.vertreten) ? d.vertreten : [], gelesenAm: d.gelesen_am || null, ...(Array.isArray(d.meine) ? { meine: d.meine } : {}) };   // Z1-HF4 l. 181 : la règle unique (zwilling:eine_verteilung_1213 ; AUS : le serveur ne l'envoie pas — l'état d'hier)
   verteilungStandSetzen(stand);
   return stand;
 }
