@@ -184,7 +184,7 @@ describe("répétition générale de la pose serveur du 13.12 (PGlite)", () => {
     const zweimal = Object.entries(SCHRITTE).filter(([f]) => NEU.includes(f)).flatMap(([, l]) => l)
       .filter((s, i, a) => a.indexOf(s) !== i).filter((s, i, a) => a.indexOf(s) === i);
     console.log("[pose] redéfinies plusieurs fois :", zweimal.join(", "));
-    expect(zweimal.some((s) => s.startsWith("ereignis_profile") || s.includes(".ereignis_profile"))).toBe(true);
+    expect(zweimal.some((s) => /(^|\.)zwilling_ereignis_profile\(/.test(s))).toBe(true);   // 110000 puis 110500 ; szenario_rechnen : 090000 est déjà en prod, 153000 la redéfinit une fois
     for (const s of zweimal) expect(NACH.fn[s]?.h).toBe(VOLL.fn[s]?.h);
   });
 
@@ -220,13 +220,25 @@ describe("répétition générale de la pose serveur du 13.12 (PGlite)", () => {
     const neu = Object.keys(NACH.fn).filter((s) => !(s in VOR.fn) && NACH.fn[s].sd);
     const offen = (acl) => acl === "" || /(^|[{,])=[^,}]*X/.test(acl) || /(anon|authenticated)=[^,}]*X/.test(acl);
     const kontrolle = /auth\.uid\(\)|auth\.role\(\)|auth\.jwt\(\)|current_user|session_user|_darf\b|_darf\(|recht|rolle|role|ist_buero|buero_ist|profil|josan_stufe|leitung/i;
-    const quellen = Object.fromEntries(NEU.map((f) => [f, lies(MIG, f)]));
+    // le corps de la DERNIÈRE définition d'une fonction dans le dépôt (ordre des migrations)
+    const alleQuellen = alle.map((f) => lies(MIG, f)).join("\n");
+    const koerper = (name) => {
+      const re = new RegExp(`create\\s+(or\\s+replace\\s+)?function\\s+(public\\.)?${name}\\s*\\([\\s\\S]*?\\$(\\w*)\\$[\\s\\S]*?\\$\\3\\$`, "gi");
+      const alleTreffer = alleQuellen.match(re);
+      return alleTreffer ? alleTreffer[alleTreffer.length - 1] : null;
+    };
+    // contrôlée = le corps vérifie l'appelant, ou appelle une garde (…_garde) qui le vérifie elle-même
+    const geprueft = (body) => {
+      if (!body) return false;
+      if (kontrolle.test(body)) return true;
+      const garden = [...body.matchAll(/public\.(\w+_garde)\s*\(/g)].map((m) => m[1]);
+      return garden.length > 0 && garden.every((g) => { const b = koerper(g); return b && /auth\.uid\(\)/.test(b) && /42501/.test(b); });
+    };
     const ohne = [];
     for (const s of neu) {
       if (!offen(NACH.fn[s].acl)) continue;
       const name = s.replace(/\(.*$/, "").replace(/^public\./, "");
-      const body = Object.values(quellen).join("\n").match(new RegExp(`function\\s+(public\\.)?${name}\\s*\\([\\s\\S]*?\\$(\\w*)\\$[\\s\\S]*?\\$\\2\\$`, "i"));
-      if (!body || !kontrolle.test(body[0])) ohne.push(s);
+      if (!geprueft(koerper(name))) ohne.push(s);
     }
     console.log(`[pose] fonctions neuves SECURITY DEFINER : ${neu.length} ; exécutables par un client sans contrôle visible :`, JSON.stringify(ohne));
     expect(ohne).toEqual([]);
@@ -241,7 +253,11 @@ describe("répétition générale de la pose serveur du 13.12 (PGlite)", () => {
       const s = lies(MIG, f);
       for (const k of VERBOTEN) if (s.includes(k)) treffer.push(`${f} : ${k}`);
     }
-    expect(treffer).toEqual([]);
+    // seule exception : 110700 NOMME planung:arbzg_streng pour en INTERDIRE l'allumage (décision de la propriétaire) —
+    // p_an = true → 55000 « von der Inhaberin gesperrt », rien n'est lu ni écrit sous la clé : ce n'est pas une dépendance.
+    const AUSNAHME = "20261213110700_audit_fix_arbzg_gesperrt.sql : planung:arbzg_streng";
+    expect(lies(MIG, "20261213110700_audit_fix_arbzg_gesperrt.sql")).toMatch(/errcode = '55000', hint = 'von_der_inhaberin_gesperrt'/);
+    expect(treffer.filter((t) => t !== AUSNAHME)).toEqual([]);
   });
 
   it("variante B (aucune migration du 13.12 en prod) : aucune erreur, même état final", () => {

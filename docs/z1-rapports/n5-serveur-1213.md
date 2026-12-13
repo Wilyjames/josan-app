@@ -162,3 +162,19 @@ timeout vus une fois viennent de la charge (bancs PGlite parallèles), pas du co
 4. `app_state_eigen_viele_lesen` : rien d'anormal au banc ; si les timeouts persistent après la pose, relire
    `pg_stat_statements` remis à zéro et la taille des clés demandées par appel (64 au plus).
 5. pg_net : vérifier après la pose le NOTICE (droits restés ouverts) et les schémas exposés de l'API.
+
+## Répétition générale de la pose (demande de Z1, 09:31Z)
+
+Banc `src/__tests__/n5-serveur-1213/pose-generalprobe-pglite.test.js`, 10/10 en UTC et en Europe/Berlin. Sur un
+monde « prod » (registre de l'audit), on pose le registre (433820/433830 rejouées : 0 corps changé ; E4 030100),
+puis les 19 migrations neuves du 13.12. Résultats :
+- aucune erreur, aucun avertissement ;
+- état final identique au rejeu complet ;
+- inverses dans l'ordre inverse : rien effacé, corps d'avant rendus ;
+- 34 fonctions SECURITY DEFINER neuves, toutes gardées ; 4 tables neuves, toutes sous RLS ;
+- aucune clé interdite utilisée ; paie inchangée ;
+- variante B (aucune migration du 13.12 en prod) : même état final.
+
+Procédure pas à pas : `docs/z1-rapports/pose-serveur-1213.md`. Correction de ma procédure de registre :
+433820/433830 se **re-posent** avec `migration-anwenden.mjs` (rejeu sans effet, prouvé), au lieu d'un insert à la
+main que la décision 7 du 01.10 interdit.
