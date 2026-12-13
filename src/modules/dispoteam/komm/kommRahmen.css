@@ -952,7 +952,7 @@ html[data-komm-voll] .jd-knopf:is(:hover,:focus-visible){opacity:1}
 #komm-maquette.teamapp .km-on-p:hover{background:color-mix(in srgb,var(--ab,var(--st-ok,#2e8b57)) 7%,transparent);transform:translateY(-1px)}
 #komm-maquette.teamapp .km-on-p:focus-visible{outline:2px solid var(--st-ok,#2e8b57);outline-offset:1px}
 #komm-maquette.teamapp .km-on-p .av{position:relative;width:42px;height:42px;font-size:.8rem;font-weight:700;color:#fff;
-  background:linear-gradient(145deg,color-mix(in srgb,var(--ab,var(--akzent)) 74%,#fff),var(--ab,var(--akzent)) 70%,color-mix(in srgb,var(--ab,var(--akzent)) 82%,var(--tm-nacht)));
+  background:linear-gradient(145deg,color-mix(in srgb,var(--ab,var(--akzent)) 90%,var(--tm-nacht)),color-mix(in srgb,var(--ab,var(--akzent)) 76%,var(--tm-nacht)));/* Q10 (13.12) : l initiale blanche (texte, 12,8 px gras) lisait 4,0:1 sur le disque eclairci vers le blanc ; un leger voile de nuit au lieu du blanc : >= 5,4:1 mesure (de jour --ab = --km-av-* de kommRubriken.css, oklch L <= 0,578 ; de nuit une autre regle pose le fond) */
   box-shadow:0 0 0 2px var(--flaeche),0 0 0 4px color-mix(in srgb,var(--ab,var(--akzent)) 45%,transparent),0 8px 16px -10px color-mix(in srgb,var(--ab,var(--akzent)) 80%,transparent)}
 #komm-maquette.teamapp .km-on-n{max-width:58px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.72rem;font-weight:550;color:color-mix(in srgb,var(--tm-nacht) 78%,transparent)}
 #komm-maquette.teamapp :is(.km-on-p,.row[data-online]) .av::after{content:"";position:absolute;right:-2px;bottom:-2px;width:12px;height:12px;border-radius:50%;pointer-events:none;
