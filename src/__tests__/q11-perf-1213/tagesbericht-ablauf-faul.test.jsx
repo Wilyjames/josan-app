@@ -9,6 +9,8 @@
 //      ni faulVorladen ni la coque ne le préchargent.
 //   ② même écran : une fois chargé, l'onglet « Abläufe » de TagesberichteTeam contient mot pour mot le
 //      rendu d'AblaufVerwaltung (la Grenze de faul n'ajoute aucun nœud).
+//   ③ tagesbericht:design n'est jamais coupé : allumée, l'écran Team reste sous data-design="ja", l'onglet
+//      Abläufe s'y pose ; aucun fichier touché ne pose ni n'éteint la clé.
 // ============================================================
 import { describe, it, expect, vi } from "vitest";
 import { createElement } from "react";
@@ -90,3 +92,26 @@ describe("② même écran une fois chargé", () => {
     expect(team).toContain(allein);
   });
 });
+
+describe("③ tagesbericht:design jamais coupé", () => {
+  it("clé design allumée : data-design=\"ja\" et l'onglet Abläufe posé dessous, chargé", async () => {
+    const T = await import("../../modules/tagesbericht/components/TagesberichteTeam.jsx");
+    const { DESIGN_SCHALTER, tagesberichtDesignAn } = await import("../../modules/tagesbericht/schalter.js");
+    const { schalterLeserSetzen } = await import("../../lib/schalterKarte.js");
+    schalterLeserSetzen(() => ({ "tagesbericht:modul": "an", "tagesbericht:ablauf": "an", [DESIGN_SCHALTER]: "an" }));
+    expect(DESIGN_SCHALTER).toBe("tagesbericht:design");
+    expect(tagesberichtDesignAn()).toBe(true);
+    await T.ablaufVorladen();
+    const h = renderToStaticMarkup(createElement(T.default, { heute: "2026-11-20", start: "ablauf" }));
+    expect(h).toContain('data-design="ja"');
+    expect(h).toContain('data-panel="ablauf"');
+    expect(h).toContain("tb-ablauf");
+  });
+  it("aucun fichier de cette suite ne nomme la clé pour l'éteindre", () => {
+    for (const f of [["src", "modules", "tagesbericht", "components", "TagesberichteTeam.jsx"], ["src", "supabase.js"], ["src", "lib", "kvEigen.js"]]) {
+      const q = lies(...f);
+      expect(q).not.toMatch(/["']tagesbericht:design["']\s*[:,]\s*["'](aus|off)["']/);
+    }
+  });
+});
+
