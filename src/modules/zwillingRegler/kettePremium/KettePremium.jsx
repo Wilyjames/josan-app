@@ -368,7 +368,7 @@ export default function KettePremium({ daten, faelle = [], heute, jetzt = new Da
 
       <div className="zkp-teil-kopf">
         <h3>{tt("Bedingungen")}</h3>
-        <p>{zeitraum ? `${tt("nächste 4 Wochen")} · ${zeitraum.zukunft.text}` : tt("nächste 4 Wochen")}{blockH > 0 ? ` · ${h(blockH)} ${tt("blockiert")}` : ""}</p>
+        <p>{zeitraum ? `${zeitraum.zukunft.tage && zeitraum.zukunft.tage !== 28 ? `${tt("nächste")} ${zeitraum.zukunft.tage} ${tt(zeitraum.zukunft.tage === 1 ? "Tag" : "Tage")}` : tt("nächste 4 Wochen")} · ${zeitraum.zukunft.text}` : tt("nächste 4 Wochen")}{blockH > 0 ? ` · ${h(blockH)} ${tt("blockiert")}` : ""}</p>
       </div>
       <ul className="zkp-bed" aria-label={tt("Bedingungen")}>
         {[...blockiert, ...ungemessen].map((b) => (

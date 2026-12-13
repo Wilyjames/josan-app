@@ -25,7 +25,8 @@ import { dayDate, isoDay, isoWeek, berlinTagPlus } from "../../../lib/dates.js";
 import { istKeinName } from "../../../lib/dispo/wocheErsetzenPlan.js";
 import { dwKey, dsKey } from "../../durchfuehrung/logic.js";
 import { praesenzBrancheVon } from "../../zeitbefund/adapter.js";
-import { vertragFenster } from "./vertrag.js"; import { lnFaktenMessen } from "./lnFakten.js";   // ligne 161   // ligne 26 : le Soll du contrat au maillon 1
+import { vertragFenster } from "./vertrag.js"; import { lnFaktenMessen } from "./lnFakten.js";   // ligne 161
+import { bedingungVorlauf } from "../leitstand/fristenWirken.js";   // ligne 12   // ligne 26 : le Soll du contrat au maillon 1
 import { GLIEDER, BEDINGUNGEN, wochenMessen, ketteSumme, bedingungenMessen, bedingungsEinsaetze, faktTrifft, bedingungInStunden } from "../stundenKette.js";
 
 export const WAHRHEIT_SCHALTER = "fix:stundenkette_wahrheit_1213";
@@ -231,11 +232,12 @@ export function zeitraum(heute) {
   const h = String(heute || "").slice(0, 10);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(h)) return null;
   const von = berlinTagPlus(montagIso(h), -7);
-  const zVon = berlinTagPlus(h, 1), zBis = berlinTagPlus(h, ZUKUNFT_TAGE);
+  const tage = bedingungVorlauf();   // HF1 ligne 12 : la Frist « bedingung_vorlauf » (clé AUS : 28 = ZUKUNFT_TAGE)
+  const zVon = berlinTagPlus(h, 1), zBis = berlinTagPlus(h, tage);
   const kw = kwSpanne(von, h), zkw = kwSpanne(zVon, zBis);
   return {
     von, bis: h, kw, text: `${kw} · ${dm(von)}–${dmy(h)}`,
-    zukunft: { von: zVon, bis: zBis, kw: zkw, text: `${zkw} · ${dm(zVon)}–${dmy(zBis)}` },
+    zukunft: { von: zVon, bis: zBis, kw: zkw, tage, text: `${zkw} · ${dm(zVon)}–${dmy(zBis)}` },
   };
 }
 const UHR = new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" });
