@@ -275,3 +275,19 @@ Bancs, UTC puis Berlin :
 - rouges dus à l'environnement : `banc-spielen` exige Berlin, `tl-antraege-schirm` exige `lanceur-sur.sh` ;
 - `design.klassen-existieren` : délai dépassé sous charge, vert quand il tourne seul ;
 - rouge préexistant de la fusion : `audit-knopf-ohne-grund`, 12 boutons zwillingRegler, aucun de N3.
+
+### Lignes du tableau de C (TABLEAU-FINAL-CONCEPT-1213, @1e48f91784) livrées par N3
+
+Toutes sous la clé `n3:q2_reste_1213`. Bancs dans `src/__tests__/n3-q2-1213/`, verts en UTC et en Europe/Berlin.
+
+| n° | ligne | preuve (banc) | sha |
+|---|---|---|---|
+| 74 | 5.4 Prévoir : prévision gardée pour être comparée au réel | `4-prognose-ist.test.jsx` (13), `4-prognose-ist-pglite.test.js` (7) ; captures `4-prognose-*` | 4f8d177db0 (+ baf139c7d5) |
+| 81 | 5.11 Apprendre : seuils corrigés à partir du réel (proposés, appliqués après « Ja ») | `3-schwellen-vorschlag.test.js`, `3-schwellen-regler.test.jsx`, `3-schwellen-pglite.test.js` (29 au total) ; captures `3-schwellen-*` | f484c4b268, 3f764ac59a (fusion c747e6ad2b) |
+| 96 | 6.P5 Anträge : Tausch vérifié (qualification, Nachweis, Einweisung) | `2-tausch-pruefung.test.js` (16), `2-tausch-pruefung-karte.test.jsx` (8) ; captures `2-tausch-*` | 911d4cf2ad, b691782a9f (fusion 4e799f2d2c) |
+| 127 | 6.K1 Notifications : regroupées (une par sujet et par jour), triées | `1-glocken-buendel.test.jsx` (13) ; captures `1-glocken-*` | b4eecf2acd (fusion 32236b0a7e) |
+| 131 | 6.K5 Diagnose : prévisions contre réel | mêmes bancs que la ligne 74 | 4f8d177db0 |
+
+Fiche : `docs/schalter/n3-q2-reste-1213.md` (9878d248ef).
+
+Attribuées à N3 par C, en cours : 6.P1, 6.T2 (impact au bureau seulement ; la suite « wer bearbeitet » est faite par J2), 6.T3, 6.A1, 6.V5, 6.T7.
