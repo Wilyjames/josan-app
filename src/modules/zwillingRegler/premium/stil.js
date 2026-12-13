@@ -39,6 +39,7 @@ export const ZP_CSS = `
 .zp-zahl[data-ton=warn]{border-color:color-mix(in oklab,var(--st-warn) 35%,var(--linie-weich));background:var(--st-warn-fl)}
 .zp-zahl[data-ton=warn]>b{color:var(--st-warn)}
 .zp-zahl[data-ton=ok]>b{color:var(--st-ok)}
+@container zp (max-width:560px){.zp-zahlen{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.zp-zahl{padding:10px 12px}.zp-zahl>b{font-size:var(--fs-3xl)}}
 .zp-zahl[data-ton=akzent]>b{color:var(--akzent-tx)}
 .zp-zahl[data-ton=ungemessen]{border-style:dashed;background:transparent}
 .zp-zahl[data-ton=ungemessen]>b{font-size:var(--fs-2xl);color:var(--tx-muted);font-weight:700}
@@ -96,8 +97,8 @@ export const ZP_CSS = `
 .zp-erst span{font-size:var(--fs-sm);color:var(--tx-muted);overflow-wrap:anywhere}
 @container zp (max-width:560px){.zp-erst .zp-aktion{width:100%}}
 .zp-abschnitt{display:flex;flex-direction:column;gap:10px;min-width:0}
-.zp-abschnitt>h3{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;font-size:var(--fs-md);font-weight:750;color:var(--tx-body)}
-.zp-abschnitt>h3>span{font-size:var(--fs-sm);font-weight:650;color:var(--tx-muted)}
+.zp-abschnitt>h3{display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:8px;margin:0;font-size:var(--fs-md);font-weight:750;color:var(--tx-body)}
+.zp-abschnitt>h3>span:last-child:not(.zp-st){margin-left:auto;font-size:var(--fs-sm);font-weight:650;color:var(--tx-muted)}
 .zp-raster{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-width:0}
 @container zp (min-width:860px){.zp-raster{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
 .zp-ruhig{border:1px dashed var(--linie);border-radius:14px;background:transparent;min-width:0}
@@ -135,5 +136,6 @@ export const ZP_CSS = `
 .zp-schicht b{font-size:var(--fs-4xl);font-weight:800;line-height:1.1;letter-spacing:-.015em;overflow-wrap:anywhere}
 .zp-schicht span{font-size:var(--fs-md);color:var(--tx-body);overflow-wrap:anywhere}
 .zp-zeile-rechts .zp-aktion[data-art=leise]{white-space:nowrap}
+.zp .zvr-mehr{display:none}
 @media(pointer:coarse){.zp-aktion[data-art=leise]{min-height:44px}}
 `;

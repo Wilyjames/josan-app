@@ -107,6 +107,41 @@ describe("Mitarbeiter : bande et tiroir « Mein Zwilling » (raccord7/MaZwilling
   });
 });
 
+describe("Mein digitaler Zwilling · Verteilung nach Katalog (VerteilungRegler.jsx)", () => {
+  const V = (profil, vertretung, abwesend) => ({ profil, vertretung, abwesend, konten: 1 });
+  const START = { zeilen: [{ id: "z1", d: "planung", m: "Plan", b: "Wochenplan", e: "Plan senden", fr: "", art: "aktion", v: ["einsatzleiter"], herkunft: "inhaberin", geaendert_am: null }],
+    vertretungen: [V("qm", null, true), V("fuhrpark", "einsatzleiter", true), V("lohn", null, false), V("material", null, false)], verlauf: [], darf_regeln: true };
+  it("AUS : la carte et le panneau d'hier (zvr-), aucune pièce zp", async () => {
+    await lade({ "zwilling:katalog_verteilung_1213": "an" });
+    const M = await import("../components/VerteilungRegler.jsx");
+    expect(r(h(M.VerteilungKarte))).toContain('class="zvr-karte"');
+    const p = r(h(M.VerteilungPanel, { start: START }));
+    expect(p).toContain('class="zvr-zahlen"');
+    expect(p).not.toContain("zp-");
+  });
+  it("AN : carte = en-tête + action principale ; panneau = tuiles chiffrées, dont « Heute ohne Vertretung » en danger", async () => {
+    await lade({ "zwilling:katalog_verteilung_1213": "an", ...P });
+    const M = await import("../components/VerteilungRegler.jsx");
+    const k = r(h(M.VerteilungKarte));
+    expect(k).toContain('class="zp"');
+    expect(k).toContain('data-geste="verteilung-oeffnen"');
+    const p = r(h(M.VerteilungPanel, { start: START }));
+    expect(p).not.toContain('class="zvr-zahlen"');
+    expect(p).toMatch(/Heute ohne Vertretung<\/span><b>1<\/b>/);
+    expect(p).toContain('data-ton="gefahr"');
+    sauber(p.replace(/<style>[\s\S]*?<\/style>/g, ""));
+  });
+  it("AN, onglet Vertretung : ce qui brûle en tête, puis le réglé, et « keine Vertretung » ×n replié en UNE ligne", async () => {
+    await lade({ "zwilling:katalog_verteilung_1213": "an", ...P });
+    const G = await import("../premium/VerteilungPremium.jsx");
+    const html = r(h(G.VertretungGruppen, { liste: START.vertretungen, karten: (l) => h("ul", null, l.map((x) => h("li", { key: x.profil, "data-p": x.profil }, x.profil))) }));
+    const pos = (p) => html.indexOf(`data-p="${p}"`);
+    expect(pos("qm")).toBeLessThan(pos("fuhrpark"));
+    expect(pos("fuhrpark")).toBeLessThan(pos("lohn"));
+    expect(html).toMatch(/<details class="zp-ruhig"[^>]*><summary>.*2<\/span>Profile ohne eingetragene Vertretung/);
+  });
+});
+
 describe("④ fichiers de la coque intouchés", () => {
   it("App.jsx ne cite pas la clé ; la clé a sa fiche", () => {
     expect(lies("src/legacy/App.jsx")).not.toContain("premium_ueberall_1213");
