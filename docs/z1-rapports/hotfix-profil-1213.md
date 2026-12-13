@@ -1,0 +1,89 @@
+# Rapport HOTFIX 2 — « Was bei dir liegt » : seul le profil principal compte (13.12.2026)
+
+Branche `z1/hotfix-profil-1213` (partie de `z1/zwilling-fusion-1213` @ 5707997baf). Rien n'est posé, aucune clé allumée.
+
+## 1. La plainte et sa cause exacte (vérifiée)
+
+Capture prod : le compte de la propriétaire (principal **Administrator** = `master`) reçoit « aus dem Katalog » :
+Panne/Schaden (Fuhrpark), Fahrzeug nehmen ×2 (Fuhrpark), Monatsabschluss Stunden und Lohn, Krankmeldung oder Absage,
+Projekt-Controlling. Aucune de ces lignes du catalogue ne nomme `master` (0a1d476592 → fuhrpark, material ;
+c515064200 → fuhrpark ; e107707936 → lohn ; 4011837408 → verwaltung, lohn ; 4e19221872 → statistiker, projektmanager).
+
+Cause, confirmée dans `20261213030000_zwilling_katalog_verteilung.sql` et reproduite sur PGlite :
+1. `zwilling_konto_profile(uid)` = `drole` **+ tous les `droles`** → le compte master à 15 profils « porte » tout le bureau ;
+2. `zwilling_meine_ablaeufe()` donne **toutes** les étapes de l'Ablauf à chaque profil de la ligne (le modèle entier).
+   Le banc montre l'avant : ce compte reçoit exactement les 6 étapes de la capture.
+
+Ce n'était pas un choix de la propriétaire : `droles` sert à basculer de vue. La voie « moteur » (Netz) avait déjà la même
+correction le 08.12 (`20261208034100_zwilling_mein_fokus_profil_aktiv`) ; la voie du catalogue (13.12) l'avait perdue.
+
+## 2. La correction — clé `fix:nur_hauptprofil_1213` (AUS par défaut)
+
+Migration additive `supabase/migrations/20261213121300_zwilling_nur_hauptprofil.sql` (sha 81fa803ce5), inverse
+`supabase/rollback/20261213121300_zwilling_nur_hauptprofil_inverse.sql` (remet les corps d'hier à l'octet, ferme les deux
+portes neuves, n'efface rien). Fiche `docs/schalter/fix-nur-hauptprofil-1213.md`.
+
+- **Seul le profil principal** compte. Comptes d'un profil, dans l'ordre : (a) les **Träger choisis par la propriétaire**
+  (table neuve `zwilling_profil_traeger`, passe avant tout, même un compte de direction — cas Statistiker) ; (b) les
+  comptes qui l'ont en **principal** ; (c) ceux qui l'ont en **secondaire, sauf direction** (principal master/chefin) ;
+  (d) personne → **« ohne Hauptträger »** (la ligne reste au profil, visible dans la Verteilung).
+- **Étape par étape** : chaque compte ne reçoit que l'étape de **son** profil (Funktion → Abteilung, sinon `besitzerRolle`
+  de la tâche) ; profil inconnu : seule la **première étape ouverte** va aux profils de la ligne.
+- Suit la même règle : `zwilling_meine_ablaeufe`, `zwilling_verteilung` (+ `quelle`, `ohne_haupttraeger`),
+  `zwilling_vertreten_von` et `zwilling_profil_abwesend` (Vertretung), `zwilling_e6_profil_da`, `zwilling_fakten_lesen`
+  (cloches, bande, compteurs), `zwilling_darf_schliessen`. **Gardes de droit inchangées** (`zwilling_buero_garde`,
+  `zwilling_darf_regeln`, `zwilling_konto_profile`, `zwilling_profil_konten`, gardes Zustand/Soll/Regler).
+- RPC neuves : `zwilling_traeger_lesen()` (bureau) et `zwilling_profil_traeger_setzen(profil, konten uuid[])`
+  (Geschäftsführung/Administrator, comptes actifs du bureau, journal `zwilling_profil_traeger_verlauf` + Verlauf de l'app,
+  jamais effacé). Saisie possible clé AUS (pour que Z1 entre les choix avant d'allumer).
+- Catalogue : aucune ligne modifiée, lignes eig intouchées.
+
+**Preuve PGlite** (`src/modules/tagesbericht/__tests__/hotfix-profil-1213-pglite.test.js`, 22/22), 20 comptes = la
+répartition de prod (chefin 3, einsatzleiter 2, lnb 3, lohn 1, master 2, material 2, projektmanager 1, qm 2, teamleiter 1,
+verwaltung 3 ; fuhrpark, kraftstoff, unterkunft, fahrgemeinschaft, statistiker seulement en secondaire) :
+- clé absente ou « aus » : **toutes** les sorties des 7 fonctions, pour les 20 comptes, identiques à avant la migration ;
+- clé AN : master (15 profils) → **0** des 6 étapes ; direction → rien par ses secondaires ; material+fuhrpark → les
+  étapes Fuhrpark ; lohn → Monatsabschluss + l'étape Lohn de Krankmeldung ; verwaltung → l'étape Verwaltung seulement ;
+  Projekt-Controlling → projektmanager ; aucune étape perdue ; unterkunft → « ohne Hauptträger » ;
+- Träger choisis : Statistiker → un compte master (direction) reçoit les tâches Statistiker ; Fuhrpark 1, Kraftstoff 2,
+  Unterkunft 1, Fahrgemeinschaft 1 ; retrait = règle du principal ; droits (42501) ; journal ;
+- Vertretung : les Träger Fuhrpark absents → la Vertretung reçoit, « durch » dit pour qui ; inverse vérifié.
+
+## 3. L'écran « Was bei dir liegt » ultra premium — clé `zwilling:fokus_premium_1213` (AUS par défaut)
+
+`src/modules/tagesbericht/components/FokusPremium.jsx` (sha ff6e930e83), branché dans `MeinZwillingFokus.jsx` ; fiche
+`docs/schalter/zwilling-fokus-premium-1213.md`. Groupé par urgence (Überfällig → Heute → Diese Woche → Später → Ohne
+Frist, chiffre par groupe) ; **une ligne par étape** : Frist · pourquoi (« Dein Profil: X », « In Vertretung für X »,
+« Von der Inhaberin zugeteilt: X », « Deine Funktion: … ») + fil Ablauf → Schritt n von m + titre · action pleine ; au
+téléphone, carte empilée. Plus de cartes de hauteurs disparates : aucune rangée à trous (mesuré). État vide centré.
+Uniquement jetons `--tbd-*` (préfixe `tb-wbl-` : `tb-mzp-` existait déjà dans la feuille de l'app).
+
+**Verteilung** : onglet « Träger » (sha ed1b41eaac, sous `fix:nur_hauptprofil_1213`) : bandeau « N Profil(e) ohne
+Hauptträger: … », profils sans Träger en tête, marques « Von der Inhaberin gewählt / Hauptprofil / Über Zweitprofil »,
+choix des comptes par puces (jamais `<select>`), « Wahl aufheben ».
+
+Captures relues (AVANT/APRÈS, 390 et 1440, clair et sombre, + Träger) : AVANT reproduit la capture (6 étapes étrangères,
+cartes à trous) ; APRÈS, master ne voit que ses étapes, lignes alignées, contraste ≥ 4,5 partout.
+`src/App.jsx` : aucune ligne touchée. Paie : rien touché.
+
+## 4. Bancs
+
+| Banc | UTC | Berlin |
+|---|---|---|
+| hotfix-profil-1213-pglite (serveur) | 22/22 | 22/22 |
+| hotfix-profil-1213.test.jsx (AUS à l'octet contre l'empreinte d'avant, premium, Träger) | 19/19 | 19/19 |
+| hotfix-profil-1213-browser (Chromium, 390/1440, clair/sombre) | 16/16 | 16/16 |
+| bancs liés (fichiers et fonctions touchés, design, App) : RESULTAT_LIES | | |
+
+Rouge rencontré : `vertretung-pglite.test.js` (liste des migrations postérieures à D1) — ajout de 121300 à la liste,
+comme pour les six migrations du 13.12 ; assertion inchangée (sha 7786e015ba).
+
+## 5. Après la pose (Z1)
+
+1. Poser 20261213121300 (staging puis prod). 2. Saisir les Träger choisis par la propriétaire par
+`zwilling_profil_traeger_setzen` (Fuhrpark 1 compte, Kraftstoff 2, Unterkunft 1, Fahrgemeinschaft 1, Statistiker 1 —
+compte de direction, choix explicite). 3. Allumer `fix:nur_hauptprofil_1213`, puis `zwilling:fokus_premium_1213`.
+
+Reste hors de ce hotfix (signalé) : la matrice du Regler (`zwilling_regler_lesen`, voie HF3) compte encore les comptes
+par `zwilling_profil_konten` (drole + droles) — affichage seulement ; `zwilling_ablauf_kontrolle` laisse la Leitung tout
+voir (droit, inchangé).
