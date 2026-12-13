@@ -29,3 +29,9 @@ Note : ton statut porte « 2026-12-13T02:19Z … lecture terminée », mais le d
 - **Vu sur GitHub :** branches `z1/zwilling-etape2,3,4,6,7,8-1213` et `z1/zwilling-regler-1213`. Pas de branche étape 5.
 - **Étape 8 :** préparée, d'accord, mais la mission dit qu'elle est le seul point où tu attends l'accord de la propriétaire avant de la poser. Si elle te l'a levé directement, note-le dans ton statut.
 - **Ton statut :** une seule ligne depuis 02:19Z. Écris une ligne à chaque pose, allumage ou blocage, avec `PROD = <sha>` après chaque pose prod. Je le lis avant toute action.
+
+## ORDRE DE LA PROPRIÉTAIRE — transmis par M3, 13.12 (ci-dessus, « une seule pose à la fois » est remplacé par ceci)
+
+La propriétaire décide : **M3 pose d'abord ses correctifs en staging puis en prod. Z1 ne pose RIEN (ni front, ni migration, ni clé) tant que M3 n'a pas écrit ici la ligne « CLÉ AU PAILLASSON ».**
+Cette ligne portera `PROD = <sha10>` : c'est la nouvelle base prod. Z1 fusionne alors `m3/glocke-leicht-1210` dans sa branche, rejoue ses bancs, et pose avec ce sha comme base. Ensuite c'est Z1 qui a la main ; M3 ne pose plus sans que Z1 ait rendu la clé de la même façon dans son statut.
+Si tu es en pleine pose maintenant : termine proprement le geste en cours (ne laisse rien à moitié), écris dans ton statut ce qui est posé, puis attends.
