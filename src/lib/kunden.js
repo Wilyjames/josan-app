@@ -52,7 +52,7 @@
 //  module métier hors `funktionen.js` (le catalogue officiel des treize
 //  codes). Ses bancs se jouent sans horloge et sans magasin.
 // ============================================================
-import { FUNKTIONS_KATALOG, funktionsCode, funktionsKuerzel } from "./funktionen.js";
+import { FUNKTIONS_KATALOG, funktionsCode, funktionsKuerzel } from "./funktionen.js"; import { schalterAn as karteSchalterAn } from "./schalterKarte.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
 const gross = (v) => txt(v).toUpperCase();
@@ -213,6 +213,15 @@ const VERBOT_300_FWD = Object.freeze({
 // reste, vide, pour le jour où un autre contresens devra être tenu.
 void VERBOT_300_FWD;
 export const ROLLEN_VERBOTEN = Object.freeze({});
+
+// 13.12.2026 · funktion:sas_infrago_1213 (Propriétaire : « corrige »). Dans l'app, 300 SAS = Schaltantragsteller
+// (14.10). Sur la légende InfraGO, « O » = « SAS (Sicherungs- und Aufsichtskraft) » : écrire O pour un
+// Schaltantragsteller serait une fausse fonction déclarée au donneur d'ordre, et la légende InfraGO n'a AUCUNE
+// lettre pour lui. Clé AN : 300 n'a plus de lettre « sûre » sur l'InfraGO — la ligne passe « zu ergänzen » et le
+// bureau choisit (lnwBuchstabe de la Schicht, ou rollenCodes du Kunde). Clé AUS : « O », comme hier. FWD/FSG inchangés.
+export const SAS_INFRAGO_SCHALTER = "funktion:sas_infrago_1213";
+export const sasInfragoAn = () => { try { return karteSchalterAn(SAS_INFRAGO_SCHALTER) === true; } catch { return false; } };
+const SAS_INFRAGO_ZEILE = Object.freeze(K("„O“ bedeutet in der InfraGO-Legende „Sicherungs- und Aufsichtskraft“ — für 300 SAS (Schaltantragsteller) gibt es dort keinen Buchstaben; das Büro wählt ihn."));
 
 export const KUNDEN_REFUS = {
   kein_kunde: "Kein Kunde angegeben",
@@ -467,7 +476,7 @@ export function rollenCodeFuer(kunde, funktion) {
   // garde-fou qui cache le manque — il rendrait « aucun code connu » pour un
   // type dont la table aurait disparu, au lieu de tomber franchement.
   const tabelle = ROLLEN_MAPPING[typ];
-  const zeile = tabelle[josan] || null;
+  const zeile = (typ === LNW_INFRAGO && josan === "300" && sasInfragoAn()) ? SAS_INFRAGO_ZEILE : (tabelle[josan] || null);   // 13.12 · funktion:sas_infrago_1213
 
   // ① l'interdit, avant tout le reste.
   const eigen = kunde && kunde.rollenCodes ? txt(kunde.rollenCodes[josan]).toUpperCase() : "";

@@ -29,6 +29,7 @@
 import { schalterAn } from "../../data/backendFlag.js";
 import { zahlAusDe } from "../../lib/format.js";
 import { FUNKTIONS_KATALOG } from "../../lib/funktionen.js";
+import { sasInfragoAn } from "../../lib/kunden.js";
 
 export const SOLL_LV_GRUPPEN_SCHALTER = "projekte:soll_lv_gruppen_1212";
 /** Seul « an » allume ; toute erreur = AUS. */
@@ -36,12 +37,14 @@ export const sollLvGruppenAn = () => { try { return schalterAn(SOLL_LV_GRUPPEN_S
 
 /** Le groupe de positions → ses fonctions (table 102 des LN, par code). Ordre = ordre d'affichage. */
 export const LV_GRUPPEN = Object.freeze([
-  Object.freeze({ gruppe: "01.01", art: "pool", nr: "01.01.0010", codes: Object.freeze(["150", "300"]) }),
+  Object.freeze({ gruppe: "01.01", art: "pool", nr: "01.01.0010", codes: Object.freeze(["150", "300"]) }),   // 13.12 · funktion:sas_infrago_1213 AN : 300 (Schaltantragsteller) sort du pool → « nicht im LV » (gruppenCodes)
   Object.freeze({ gruppe: "01.02", art: "pool", nr: "01.02.0010", codes: Object.freeze(["100", "325", "350", "375"]) }),
   Object.freeze({ gruppe: "03.02", art: "zulage", nr: "03.02.0010", codes: Object.freeze(["250"]) }),
 ]);
 
 const txt = (v) => (v == null ? "" : String(v).trim());
+/** Les codes d'un groupe : sous funktion:sas_infrago_1213, 300 SAS (= Schaltantragsteller dans l'app) n'est pas une Sicherungsaufsicht. */
+const gruppenCodes = (g) => (g.gruppe === "01.01" && sasInfragoAn() ? g.codes.filter((c) => c !== "300") : g.codes);
 const nrKey = (v) => txt(v).replace(/\.+$/, "");
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 const num = (v) => { const n = typeof v === "number" ? v : zahlAusDe(v); return n == null || !Number.isFinite(+n) ? null : +n; };
@@ -89,7 +92,7 @@ export function sollLvGruppen(projekt, { codes = null } = {}) {
     const istPool = g.art === "pool" && p && p.einheit === "h";
     const istZulage = g.art === "zulage" && !!p;
     if (!istPool && !istZulage) continue;   // position absente (ou pas en heures) : ses fonctions restent « nicht im LV »
-    const mitglieder = g.codes.filter((c) => alle.includes(c));
+    const mitglieder = gruppenCodes(g).filter((c) => alle.includes(c));
     const poolCodes = [], eigene = [];
     for (const c of mitglieder) {
       inGruppe.add(c);
