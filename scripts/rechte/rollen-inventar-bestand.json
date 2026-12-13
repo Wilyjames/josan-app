@@ -6,7 +6,7 @@
   "tor": 59,
   "admin_fest": 64,
   "empfaenger": 73,
-  "kein_recht": 54,
+  "kein_recht": 55,
   "standardliste": 33,
   "zuordnung": 36
  },
@@ -3678,6 +3678,15 @@
    "einordnung": "empfaenger",
    "recht": "neu: glocke.tankbeleg_eingereicht",
    "notiz": "13.12.2026 · INV (base z1/zwilling-fusion-1213, pose 2) : N3 20261213200500 (fix:ks_glocken_badge_1213) : la même cloche « Tankbeleg eingereicht » au profil kraftstoff que la ligne d'avant ('info') ; seule la PRIORITÉ lit la clé (AN : 'wichtig'). Destinataire inchangé. Aucun droit changé, rien d'élargi."
+  },
+  {
+   "sig": "src/modules/zwillingRegler/etape5/wasWaereJeAnsicht.js#verwendung#BUERO_PROFILE.includes(drole)#1",
+   "art": "verwendung",
+   "ort": "src/modules/zwillingRegler/etape5/wasWaereJeAnsicht.js:186",
+   "rollen": [],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "13.12.2026 · Z1 fusion (F5b ligne 201, « Was wäre wenn? ») : dans la simulation d'une absence (Vertretung), le profil supposé absent est celui de l'écran s'il est un profil de bureau, sinon celui de l'entrée ou le premier de BUERO_PROFILE — un choix de scénario simulé, ne décide d'aucun accès. Aucun droit changé, rien d'élargi."
   }
  ],
  "nachtraege": [
