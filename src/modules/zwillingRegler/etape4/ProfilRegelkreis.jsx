@@ -8,6 +8,7 @@
 import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { profilRegelkreis, gliedText } from "./profilRegelkreis.js";
+import { premiumUeberallAn } from "../premium/schalter.js"; import RegelkreisPremium from "../premium/RegelkreisPremium.jsx";   // Z1 D1 (13.12)
 
 const STAND = Object.freeze({
   erreicht: { text: "erreicht", ton: "ok" }, abweichung: { text: "Abweichung", ton: "gefahr" },
@@ -64,6 +65,7 @@ export default function ProfilRegelkreis({ drole = "", kompass = null, onGehZu =
   if (!r) return null;
   const offen = r.ziele.filter((x) => x.stand === "abweichung").length;
   const geh = (a) => (onGehZu && a.aktion && a.aktion.view ? () => onGehZu({ view: a.aktion.view, anker: a.aktion.anker || null }) : undefined);
+  if (premiumUeberallAn()) return <RegelkreisPremium r={r} drole={drole} geh={geh} />;   // Z1 D1 : zwilling:premium_ueberall_1213 — AUS : la suite, d'hier
   return (
     <div className="tb-modul zpr" data-design="ja" data-anker="zwilling.regelkreis" data-profil={drole}>
       <style>{CSS}</style>

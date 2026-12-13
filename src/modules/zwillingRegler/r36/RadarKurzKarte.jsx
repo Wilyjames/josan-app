@@ -7,6 +7,7 @@
 import { tt } from "../../../i18n.js";
 import { radarKurz } from "./gedaechtnis.js";
 import { Z36_CSS } from "./stil.js";
+import { premiumUeberallAn } from "../premium/schalter.js"; import { LehrenPremium, LueckePremium, VorschlagPremium, GerettetPremium, RadarPremium } from "../premium/R36Premium.jsx";   // Z1 D1 (13.12)
 
 const TON = Object.freeze({ ok: "ok", luecken: "rot", leer: "grau", ungemessen: "grau" });
 
@@ -14,6 +15,7 @@ const TON = Object.freeze({ ok: "ok", luecken: "rot", leer: "grau", ungemessen: 
 export default function RadarKurzKarte({ r = undefined, recht = false, onGehZu = null }) {
   const k = radarKurz(r, { recht });
   if (!k) return null;
+  if (premiumUeberallAn()) return <RadarPremium k={k} onGehZu={onGehZu} />;   // Z1 D1 : AUS → la suite, d'hier
   return (
     <section className="z36 z36-karte sx-karte" data-anker="lage.radar-kurz" data-stand={k.stand} aria-label={tt("Compliance-Radar")}>
       <style>{Z36_CSS}</style>

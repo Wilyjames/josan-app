@@ -70,7 +70,8 @@ describe("lot 5 · ① AUS = prod, au caractère près", () => {
 export const INVENTAR = {
   VerbundenKnopf: ["src/modules/assistent/components/AntwortDimensionen.jsx", "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "src/modules/ln/components/LnwTab.jsx", "src/modules/lohn/components/LohnBereich.jsx", "src/modules/smart/components/DossierSchirm.jsx",
-    "src/modules/verwaltung/components/VerwaltungBereich.jsx", "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx"],   // Z1 5b (13.12) : la bande Zwilling de l'étape 5 monte le fil « Verbunden » (clé zwilling:modul_band_1213 ; AUS : rien)
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx", "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx",
+    "src/modules/zwillingRegler/premium/BandPremium.jsx"],   // Z1 D1 (13.12) : la même bande en premium (clé zwilling:premium_ueberall_1213) monte le même fil « Verbunden »   // Z1 5b (13.12) : la bande Zwilling de l'étape 5 monte le fil « Verbunden » (clé zwilling:modul_band_1213 ; AUS : rien)
   ListenFilter: ["src/modules/fuhrpark/components/FuhrparkBereich.jsx"],
   ModulSuche: ["src/modules/fuhrpark/suche/FuhrparkSuche.jsx", "src/modules/suche/SucheKopf.jsx"],
   SucheKopf: ["src/modules/abwesenheit/components/AbwesenheitenView.jsx", "src/modules/antraege/components/SonstigeAntraegeBereich.jsx",

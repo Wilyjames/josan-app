@@ -14,7 +14,7 @@ import { zwillingMelden } from "../../etape5/zwillingStand.js";
 const q = new URLSearchParams(location.search);
 setDemo(true);
 if (q.get("dark") === "1") document.documentElement.dataset.theme = "dark";
-_readFromFuerBank({ "entscheidungen:tausch_offen": "an", ...(q.get("an") === "0" ? {} : { "zwilling:modul_band_1213": "an" }) });
+_readFromFuerBank({ "entscheidungen:tausch_offen": "an", ...(q.get("an") === "0" ? {} : { "zwilling:modul_band_1213": "an" }), ...(q.get("prem") === "1" ? { "zwilling:premium_ueberall_1213": "an" } : {}) });   // Z1 D1 : ?prem=1
 const s = document.createElement("style"); s.textContent = css; document.head.appendChild(s);
 
 const g = q.get("g") || "freigabe";
@@ -69,4 +69,4 @@ createRoot(document.getElementById("root")).render(
     <main className="main"><div className="content">{inhalt}</div></main>
   </div>,
 );
-if (q.get("auf") === "1") setTimeout(() => { for (const d of document.querySelectorAll(".ziv")) d.open = true; }, 80);
+if (q.get("auf") === "1") setTimeout(() => { for (const d of document.querySelectorAll(".ziv, .zp-impakt")) d.open = true; }, 80);

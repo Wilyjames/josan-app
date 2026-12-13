@@ -22,7 +22,7 @@ setDemo(true);
 if (q.get("dark") === "1") document.documentElement.dataset.theme = "dark";
 const karte = { "tagesbericht:modul": "an", "zwilling:mein_zwilling_1205": "an", "tagesbericht:ablauf": "an", "tagesbericht:netz": "an",
   "zwilling:schritt_ende_1204": "an", "ui:mein_zwilling_premium_1205": "an", "zwilling:mein_profil_schritte_1208": "an", "zwilling:mein_fokus_1208": "an",
-  "tagesbericht:design": "an", ...(AN ? { "zwilling:katalog_verteilung_1213": "an" } : {}) };
+  "tagesbericht:design": "an", ...(AN ? { "zwilling:katalog_verteilung_1213": "an" } : {}), ...(q.get("p") === "1" ? { "zwilling:premium_ueberall_1213": "an" } : {}) };   // Z1 D1 : ?p=1 premium
 schalterLeserSetzen(() => karte);
 _readFromFuerBank(karte);
 const s = document.createElement("style");

@@ -18,6 +18,7 @@ import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { BUERO_PROFILE } from "../stand.js";
 import { katalogLesen, zeileSetzen, vertretungSetzen, refusText, REFUS_SONST } from "../laden.js";
+import { premiumUeberallAn } from "../premium/schalter.js"; import { VerteilungKartePremium, VerteilungZahlenPremium, VertretungGruppen } from "../premium/VerteilungPremium.jsx";   // Z1 D1 (13.12) : zwilling:premium_ueberall_1213 (AUS : rien d'ici)
 
 export const VR_TITEL = "Verteilung nach Katalog";
 export const VR_SATZ = "Wer welche Entscheidung, Aktion und Meldung der App bekommt — eine Tabelle für alle Module.";
@@ -56,7 +57,7 @@ const CSS = `
 .zvr-kopf-zeile{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--tbd-s3);min-width:0}
 .zvr-kopf h2{margin:0;font-size:var(--tbd-t-xl);font-weight:700;letter-spacing:-.01em;color:var(--tbd-ink)}
 .zvr-kopf p{margin:4px 0 0;font-size:var(--tbd-t-sm);line-height:1.45;color:var(--tbd-body)}
-.zvr-zu{flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border:1px solid var(--tbd-line);border-radius:999px;background:var(--tbd-card);color:var(--tbd-ink);font-size:20px;line-height:1;cursor:pointer}
+.zvr-zu{flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border:1px solid var(--tbd-line);border-radius:999px;background:var(--tbd-card);color:var(--tbd-ink);font-size:var(--fs-2xl);line-height:1;cursor:pointer}
 .zvr-zu:hover{background:var(--tbd-bg)}
 .zvr-zahlen{display:flex;flex-wrap:wrap;gap:var(--tbd-s2) var(--tbd-s5);margin:0;padding:0;list-style:none;font-size:var(--tbd-t-xs);color:var(--tbd-muted)}
 .zvr-zahlen strong{font-size:var(--tbd-t-md);color:var(--tbd-ink);font-variant-numeric:tabular-nums;margin-right:4px}
@@ -131,6 +132,7 @@ const Verteiler = () => (
 /** La carte d'entrée (Geschäftsführung, Administrator). `offenStart` : bancs et captures. */
 export function VerteilungKarte({ lesen = katalogLesen, setzen = zeileSetzen, vSetzen = vertretungSetzen, offenStart = false } = {}) {
   const [offen, setOffen] = useState(offenStart);
+  if (premiumUeberallAn()) return <VerteilungKartePremium titel={tt(VR_TITEL)} satz={tt("Entscheidungen, Aktionen und Meldungen den Profilen zuordnen — und die Vertretung jedes Profils festlegen.")} oeffnen={() => setOffen(true)} panel={offen && typeof document !== "undefined" ? createPortal(<VerteilungPanel lesen={lesen} setzen={setzen} vSetzen={vSetzen} schliessen={() => setOffen(false)} />, document.body) : null} />;   // Z1 D1
   return (
     <section className="zvr-karte" data-anker="zwilling.verteilung.karte" aria-label={tt(VR_TITEL)}>
       <style>{CSS}</style>
@@ -180,7 +182,7 @@ export function VerteilungPanel({ lesen = katalogLesen, setzen = zeileSetzen, vS
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
             </button>
           </div>
-          {ok ? (
+          {ok && premiumUeberallAn() ? <VerteilungZahlenPremium zahlen={zahlen} darf={darf} vertretungen={daten.vertretungen || []} /> : ok ? (   /* Z1 D1 : AUS → la ligne d'hier */
             <ul className="zvr-zahlen" aria-label={tt("Überblick")}>
               <li><strong>{zahlen.gesamt}</strong>{tt("Zeilen")}</li>
               <li><strong>{zahlen.inhaberin}</strong>{tt("von der Geschäftsführung gewählt")}</li>
@@ -204,7 +206,7 @@ export function VerteilungPanel({ lesen = katalogLesen, setzen = zeileSetzen, vS
             </div>
           ) : null}
           {ok && tab === "zeilen" ? <Zeilen zeilen={zeilen} darf={darf} setzen={setzen} melden={setMeldung} neu={laden} /> : null}
-          {ok && tab === "vertretung" ? <Vertretungen liste={daten.vertretungen || []} darf={darf} vSetzen={vSetzen} melden={setMeldung} neu={laden} /> : null}
+          {ok && tab === "vertretung" ? (premiumUeberallAn() ? <><p className="zvr-mehr">{tt("Ist an einem Tag niemand des Profils da (Abwesenheit im Tagesbericht), bekommt die Vertretung, was das Profil bekommen hätte.")}</p><VertretungGruppen liste={daten.vertretungen || []} karten={(l) => <Vertretungen liste={l} darf={darf} vSetzen={vSetzen} melden={setMeldung} neu={laden} />} /></> : <Vertretungen liste={daten.vertretungen || []} darf={darf} vSetzen={vSetzen} melden={setMeldung} neu={laden} />) : null}
           {ok && tab === "verlauf" ? <Verlauf liste={daten.verlauf || []} zeilen={zeilen} /> : null}
         </div>
       </div>
