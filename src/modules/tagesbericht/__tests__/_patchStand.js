@@ -70,7 +70,8 @@ export const SCHICHTEN = Object.freeze([
   { wer: "Z1AUDIT", doc: "Z1AUDIT-APP-PATCH.md", de: "de Z1AUDIT", feld: "z1audit", extrait: true },   // Z1 audit-fix (13.12) : l.10785, 10819 (menu de fonction du Wochenplan → JosanWahl) — après Z1R7 (lignes disjointes)   // Z1 raccordement 7 (13.12) : l.266 (imports), 10947 (Einsatztabelle), 13596 (Urlaub), 19961 (Heute MA) — clé zwilling:raccord_7_1213, après Z1LUECKEN   // Z1 étapes 6 et 7 (13.12) : l.225 (imports), 5697 (Vorausblick), 6130 (vue Regler) — après Z1MODULBAND   // Z1 étape 5 (13.12) : l.80 (import), 5683 (bande Zwilling sous ZentraleBand) — clé zwilling:modul_band_1213   // M10-L (06.12, mission 21 pt 4, oui de principe M3 06:00Z) : l.17071, 17347, 17353 — après MEINZWILLING (lignes disjointes)   // Mein digitaler Zwilling (05.12, arbitrage M3 13:20Z) : l.719, 6129 — après MOBILB (lignes disjointes)
   { wer: "Z1MACHAT", doc: "Z1MACHAT-APP-PATCH.md", de: "de Z1MACHAT", feld: "z1machat", extrait: true },   // J2 (13.12) : l.21407, 21419 — l'ancien MaChat attend le verdict de state:msgs avant son toast (file hors ligne → « Gespeichert ») — après Z1AUDIT (ligne disjointe)
   { wer: "Z1KLARTEXT", doc: "Z1KLARTEXT-APP-PATCH.md", de: "de Z1KLARTEXT", feld: "z1klartext", extrait: true },   // J2 (13.12, Z1 d) : l.19765 — l'erreur du submit des Anträge (toast et fehler de la feuille) passe par fehlerKlartext — après Z1MACHAT (ligne disjointe)
-  { wer: "F5B", doc: "F5B-APP-PATCH.md", de: "de F5B", feld: "f5b", extrait: true },   // Z1 F5b (13.12) : l.79 (import ZwVh) et les écrans hôtes — clé zwilling:modul_verhalten_1213, après Z1KLARTEXT
+  { wer: "N2ECRANS", doc: "N2ECRANS-APP-PATCH.md", de: "de N2ECRANS", feld: "n2ecrans", extrait: true },   // Z1 lot N2 écrans (13.12) : l.738 (import MonatFeld), 13912 (mois de LohnView) — après Z1R7 (lignes disjointes), aucune clé
+  { wer: "F5B", doc: "F5B-APP-PATCH.md", de: "de F5B", feld: "f5b", extrait: true },   // Z1 F5b (13.12) : l.79 (import ZwVh) et les écrans hôtes — clé zwilling:modul_verhalten_1213, après N2ECRANS
 ]);
 /** Les lignes que chaque patch nomme, par fichier (la forme des docs, épinglée). */
 export const GENANNT = Object.freeze({
@@ -94,7 +95,8 @@ export const GENANNT = Object.freeze({
   Z1AUDIT: { app: [10785, 10819], entete: [], gate: [] },   // Z1 audit-fix (13.12) : après Z1R7 (lignes disjointes)   // Z1 raccordement 7 (13.12) : après Z1LUECKEN (lignes disjointes)
   Z1MACHAT: { app: [21407, 21419], entete: [], gate: [] },   // J2 (13.12) : après Z1AUDIT (ligne disjointe)
   Z1KLARTEXT: { app: [19765], entete: [], gate: [] },   // J2 (13.12, Z1 d) : après Z1MACHAT (ligne disjointe)
-  F5B: { app: [79, 5723, 5731, 5732, 13065], entete: [], gate: [] },   // Z1 F5b (13.12) : après Z1KLARTEXT (lignes disjointes)
+  N2ECRANS: { app: [738, 13912], entete: [], gate: [] },   // Z1 lot N2 écrans (13.12) : après Z1R7 (lignes disjointes)
+  F5B: { app: [79, 5719, 5723, 5724, 5731, 5732, 5733, 5825, 13065, 17268], entete: [], gate: [] },   // Z1 F5b (13.12) : après N2ECRANS (lignes disjointes) ; M11 groupe « app » : + l.5719 (cockpit), 5724 (plan), 5733 (bilanz), 5825 (antr), 17268 (finanzen)
   Z1LUECKEN: { app: [225, 5697, 6130], entete: [], gate: [] },   // Z1 étapes 6 et 7 (13.12) : après Z1MODULBAND   // Z1 étape 5 (13.12) : après RECHNUNGNR   // M10-L (06.12) : après MEINZWILLING (lignes disjointes)   // Mein digitaler Zwilling (05.12) : après MOBILB (lignes disjointes)
 });
 

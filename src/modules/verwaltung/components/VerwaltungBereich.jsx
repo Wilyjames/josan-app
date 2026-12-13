@@ -1372,8 +1372,8 @@ export function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichne
                   ? " · " + d.fuerFunktionen.map(funktionsKuerzel).join(", ") : ""}</span>}
               <span data-anker="verwaltung.dokument.status"><StatusChip status={d.status} tage={d.tage} /></span>
               <span className="grow" />
-              {!wacheFehler && !istMedizinisch(d.kategorie) && <button className="linkbtn no-print" onClick={() => formSetzen({ ...d, pruefung: undefined })}>✎</button>}
-              {!wacheFehler && <button className="linkbtn no-print" onClick={() => loeschen(d.id)} data-anker="verwaltung.verwaltung.dokument-loeschen" data-verwaltung-key={d.id}>🗑</button>}
+              {!wacheFehler && !istMedizinisch(d.kategorie) && <button aria-label={tt("Bearbeiten")} className="linkbtn no-print" onClick={() => formSetzen({ ...d, pruefung: undefined })}>✎</button>}
+              {!wacheFehler && <button aria-label={tt("Löschen")} className="linkbtn no-print" onClick={() => loeschen(d.id)} data-anker="verwaltung.verwaltung.dokument-loeschen" data-verwaltung-key={d.id}>🗑</button>}
             </div>
             <div className="kf-item-z">
               <span>📅 {tt("ausgestellt")}: {tag(d.ausgestelltAm)}</span>
@@ -1682,7 +1682,7 @@ export function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [],
                     : <button className="btn-ghost sm no-print" title={tt("Als bezahlt markieren")}
                         onClick={async () => { const vorher = stempelNehmen(); try { const r = await vw.schulungSpeichern({ ...s, bezahlt: "bezahlt" }); if (!ehrlichMelden(vorher, toast, tt("Schulung als bezahlt markiert ✓"))) return; if (avisWeg(r)) toast && toast("⚠ " + tt(AVIS_WEG_TEXT), "warn"); } catch (e) { toast && toast(tt(e.message), "err"); } }}>
                         ⏳ {tt("offen — bezahlt?")}</button>}</td>
-                  <td className="no-print">{!wacheFehler && <><button className="linkbtn" data-anker="verwaltung.schulung-bearbeiten" data-id={s.id} onClick={() => formSetzen({ ...s, kosten: s.kosten })}>✎</button> <button className="linkbtn" data-anker="verwaltung.schulung-loeschen" data-id={s.id} onClick={() => loeschen(s.id)}>🗑</button></>}</td>
+                  <td className="no-print">{!wacheFehler && <><button aria-label={tt("Bearbeiten")} className="linkbtn" data-anker="verwaltung.schulung-bearbeiten" data-id={s.id} onClick={() => formSetzen({ ...s, kosten: s.kosten })}>✎</button> <button aria-label={tt("Löschen")} className="linkbtn" data-anker="verwaltung.schulung-loeschen" data-id={s.id} onClick={() => loeschen(s.id)}>🗑</button></>}</td>
                 </tr>);
               })}
             </tbody>
@@ -2098,7 +2098,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
                       <td className="r" data-lbl={tt("Übertrag")} style={urlaubZahlZelle()}><ZahlFeld className="inp cell w-menge" punktIstDezimal nachkomma={6} value={entwurf.uebertrag} onChange={(e) => setEntwurf({ ...entwurf, uebertrag: e.target.value })} /></td>
                       <td className="r" data-lbl={tt("Rest")}>—</td>
                       {luAn(LU_SCHALTER.KONTOJAHR_ANZEIGE) ? <td data-lbl={tt("Kontojahr")}><input className="inp cell w-menge" type="number" aria-label={tt("Kontojahr")} title={tt("Kontojahr")} value={entwurf.jahr} onChange={(e) => setEntwurf({ ...entwurf, jahr: e.target.value })} />{/^\d{4}$/.test(String(entwurf.jahr)) && <span className="hint"> {tt("Übertrag verfällt")} {uebertragVerfaelltAm(entwurf.jahr).split("-").reverse().join(".")}</span>}{luAn(LU_SCHALTER.JAHRESWECHSEL) && <> <DatumFeld className="inp cell" data-testid="verwaltung-urlaub-hinweis" aria-label={tt("Hinweis auf den Verfall gegeben am")} title={tt("Hinweis auf den Verfall gegeben am")} value={entwurf.uebertragHinweisAm || ""} onChange={(e) => setEntwurf({ ...entwurf, uebertragHinweisAm: e.target.value })} /></>}</td> : <td data-lbl={tt("Übertrag verfällt")}><input className="inp cell w-menge" type="number" value={entwurf.jahr} onChange={(e) => setEntwurf({ ...entwurf, jahr: e.target.value })} />{luAn(LU_SCHALTER.JAHRESWECHSEL) && <> <DatumFeld className="inp cell" data-testid="verwaltung-urlaub-hinweis" aria-label={tt("Hinweis auf den Verfall gegeben am")} title={tt("Hinweis auf den Verfall gegeben am")} value={entwurf.uebertragHinweisAm || ""} onChange={(e) => setEntwurf({ ...entwurf, uebertragHinweisAm: e.target.value })} /></>}</td>}{/* Audit 18-K1 (P1 P38, sous urlaub:kontojahr_anzeige ; AUS = la cellule d'aujourd'hui) : ce champ est l'ANNÉE du compte, il le dit ; la date de déchéance suit à côté. */}
-                      <td className="no-print">{!wacheFehler && <button className="linkbtn" onClick={() => speichern(m.id)}>✓ {tt("Speichern")}</button>} <button className="linkbtn" onClick={() => setEdit(null)}>✕</button></td>
+                      <td className="no-print">{!wacheFehler && <button className="linkbtn" onClick={() => speichern(m.id)}>✓ {tt("Speichern")}</button>} <button className="linkbtn" aria-label={tt("Abbrechen")} onClick={() => setEdit(null)}>✕</button></td>
                     </> : <>
                       <td className="r" data-lbl={tt("Anspruch")} data-anker="urlaub-anspruch" title={anspr.ausVertrag ? tt(anspruchHinweis(m)) : anspr.wert == null ? "" : tt("abweichend vom Standard gespeichert")}>{anspr.wert == null ? (urlaubSaisieFestAn() ? <span data-testid="urlaub-anspruch-nicht-erfasst">{tt(URLAUB_NICHT_ERFASST)}</span> : <>—<div className="fns orange" data-testid="urlaub-anspruch-fehlt">{tt("Kein Urlaubsanspruch hinterlegt — Vertragsart prüfen")}</div></>) : <Hinweis text={anspr.ausVertrag ? tt(anspruchHinweis(m)) : tt("abweichend vom Standard gespeichert")}>{anspr.wert}</Hinweis>}{unterMin && <span className="kf-chip orange" data-anker="urlaub-unter-minimum" data-testid="urlaub-unter-minimum" title={unterMin.satz}> ⚠ {tt(UNTER_MINIMUM_CHIP)}</span>}</td>{/* AUD-D03-G1-002 (04.11.2026) : 37 lignes « — » sans raison VISIBLE (le motif n'était qu'au survol du Rest) — il s'écrit sous le tiret */}
                       {/* n°235 : le nombre RÉSERVÉ reste visible — c'est le
@@ -2830,7 +2830,7 @@ export function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = f
                       <td className="fns" data-lbl={tt("Größe")}>{a.groesse || "—"}</td>
                       <td data-lbl={tt("Bestand")} className={"r mono b " + (unter ? "rot" : "")}>{a.bestand} {a.einheit}</td>
                       <td className="r mono" data-lbl={tt("Mindest")}>{a.mindest ?? "—"}</td>
-                      <td className="no-print">{!wacheFehler && <><button className="linkbtn" onClick={() => setArtForm({ ...a, bestand: a.bestand, mindest: a.mindest ?? "" })}>✎</button> <button className="linkbtn" onClick={() => artLoeschen(a.id)} data-anker="verwaltung.verwaltung.psa-artikel-loeschen">🗑</button></>}</td>
+                      <td className="no-print">{!wacheFehler && <><button aria-label={tt("Bearbeiten")} className="linkbtn" onClick={() => setArtForm({ ...a, bestand: a.bestand, mindest: a.mindest ?? "" })}>✎</button> <button aria-label={tt("Löschen")} className="linkbtn" onClick={() => artLoeschen(a.id)} data-anker="verwaltung.verwaltung.psa-artikel-loeschen">🗑</button></>}</td>
                     </tr>
                   );
                 })}
@@ -2914,7 +2914,7 @@ export function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = f
                       <td data-lbl={tt("Status")}><span className={"kf-chip " + st.farbe}>{tt(st.label)}</span></td>
                       <td className="no-print">
                         {b.status !== "geliefert" && !wacheBestellung && <button className="btn-ghost sm" onClick={() => bestLiefern(b)} data-anker="verwaltung.verwaltung.psa-bestellung-liefern">📦 {tt("geliefert")}</button>}
-                        {b.status !== "geliefert" && !wacheBestellung && <button className="linkbtn" onClick={() => setBestForm({ ...b, betrag: b.betrag })}>✎</button>}
+                        {b.status !== "geliefert" && !wacheBestellung && <button aria-label={tt("Bearbeiten")} className="linkbtn" onClick={() => setBestForm({ ...b, betrag: b.betrag })}>✎</button>}
                         {/* 04.09.2026, ronde 7 — « geliefert » n'était plus qu'un
                             texte : le seul recours contre une case cochée par
                             erreur était d'EFFACER la commande (fournisseur,
@@ -2932,7 +2932,7 @@ export function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = f
                             toast={toast}
                             onGrund={(g) => vw.psaLieferungStornieren({ id: b.id, grund: g, akteur, drole: rolle })} />
                         )}{" "}
-                        {!wacheBestellung && <button className="linkbtn" onClick={() => bestLoeschen(b.id)} data-anker="verwaltung.verwaltung.psa-bestellung-loeschen">🗑</button>}
+                        {!wacheBestellung && <button aria-label={tt("Löschen")} className="linkbtn" onClick={() => bestLoeschen(b.id)} data-anker="verwaltung.verwaltung.psa-bestellung-loeschen">🗑</button>}
                       </td>
                     </tr>
                   );

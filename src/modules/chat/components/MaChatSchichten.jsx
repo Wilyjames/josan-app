@@ -831,7 +831,7 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
               <button type="button" role="menuitem" className="btn-ghost sm" data-anker="ma-chat.anhaengen.termin" onClick={() => { setAnhMenu(false); setTerminNeu(true); }}>📅 {tt("Termin")}</button>
             </span>}
             <span className="grow" />
-            <button className="btn-prim sendbtn" disabled={busy || (!txt.trim() && !anhang)} onClick={senden}>{busy ? "…" : "➤"}</button>
+            <button className="btn-prim sendbtn" aria-label={tt("Senden")} title={tt("Senden")} disabled={busy || (!txt.trim() && !anhang)} onClick={senden}>{busy ? "…" : "➤"}</button>
             </>}</div>
         </div>
       )}
