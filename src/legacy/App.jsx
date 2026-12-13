@@ -19762,7 +19762,7 @@ function MA({data:weltRoh,name,maId,wi,setWi,updateWeek,antraege,setAntraege,hin
             +(payload.grund?` — ${payload.grund}`:"")+glockeNz,
           ziel:{view:"antr"}});notificationsRepository.sendeAlle(glocken).catch(e=>console.warn("[antrag] notification",e));   /* Audit 02-M6 : UN lot — une lecture et une écriture de state:notifv2, au lieu d'une par destinataire */if(auOhneNetz)return toast(KRANK_AU_OHNE_NETZ_TEXT,"warn"),{ok:true};if(dokOhneNetz)return toast(tt(ANHANG_OHNE_NETZ_TEXT),"warn"),{ok:true};
       toast(wartetInSchlange("state:antraege")?WARTET_TEXT:(FIX4()?tt(typ==="krank"?"Krankmeldung gesendet — gute Besserung!":"Antrag gesendet"):(typ==="krank"?"Krankmeldung gesendet — gute Besserung!":"Antrag gesendet")));   /* BA01-APP-3 (M1.ba-01, hotfix 33a) : hors ligne, l’Antrag n’est que dans la file — on ne dit pas « gesendet » */return{ok:true};
-    }catch(err){toast(err.message,"err");return{ok:geschrieben,fehler:err.message};}};
+    }catch(err){const fk=tt(fehlerKlartext(err));toast(fk,"err");return{ok:geschrieben,fehler:fk};}};
   const bd=geburtstagHeute(me?.geburtstag);
   const bdId=(bd&&me)?("bday-"+me.id+"-"+new Date().getFullYear()):null;
   const bdNeu=!!bdId&&!(msgs||[]).some(m=>m.id===bdId);
