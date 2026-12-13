@@ -86,7 +86,7 @@ Plus, en pose 2 : les migrations 640100 à 640700 du 3e tour de `zwilling:q6_kon
 
 ## Pose 2 — état exact sur la fusion
 
-Contrôle sur `z1/zwilling-fusion-1213` @91e1d21d51 (même méthode). Une clé « pas encore fusionnée » attend l'entrée de sa branche ; sa pose 2 ne peut pas partir sans elle.
+Contrôle sur `z1/zwilling-fusion-1213` @de93525e50 (même méthode). Une clé « pas encore fusionnée » attend l'entrée de sa branche ; sa pose 2 ne peut pas partir sans elle.
 
 | rang | clé | code sur la fusion | fiche sur la fusion | migrations de la fusion qui nomment la clé | remarque |
 |---|---|---|---|---|---|
@@ -99,7 +99,7 @@ Contrôle sur `z1/zwilling-fusion-1213` @91e1d21d51 (même méthode). Une clé �
 | 27 e | `zwilling:material_warum_1213` | oui (2 fichiers) | oui | — | N4 (ligne 208) |
 | 27 f | `zwilling:vorwoche_uebung_1213` | oui (3 fichiers) | oui | — | J2 (ligne 82) |
 | 27 g | `josan:eine_skala_1213` | oui (4 fichiers) | oui | — | J2 (ligne 350) |
-| 27 h | `zwilling:q3_konzept_1213` | oui (10 fichiers) | oui | 730600 | t3 (lignes 134, 145, 147, 153, 162, 169) |
+| 27 h | `zwilling:q3_konzept_1213` | oui (11 fichiers) | oui | 730600 | t3 (lignes 134, 145, 147, 153, 162, 169) |
 | 27 i | `zwilling:material_objekt_1213` | oui (4 fichiers) | oui | 730000, 730700 | N4 (ligne 189, matériel) |
 | 27 j | `zwilling:objekt_unterkunft_1213` | oui (2 fichiers) | oui | — | HF4 (ligne 189, logement) |
 | 27 m | `zwilling:impakt_mehr_1213` | oui (5 fichiers) | oui | — | J2 (ligne 201) |
@@ -211,7 +211,7 @@ Toutes additives, à poser avant d'allumer les clés de la pose 2, dans l'ordre 
 - `20261213740500_zwilling_band_ln_anfordern.sql`
 - `20261213750000_q7w_search_path_rest.sql`
 
-### Séquence prête — pose 2 depuis la fusion @91e1d21d51
+### Séquence prête — pose 2 depuis la fusion @de93525e50
 
 Préparation seulement : rien n'est posé ni allumé par cette session.
 
