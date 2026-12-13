@@ -960,3 +960,22 @@ Réécritures **voulues** (relues, en exception) :
   - Le banc compare toujours tout le catalogue entre A et B : la garde n'est pas touchée, et le réglage vide reste exigé.
 - **Constaté** sur la tête de FUSION c6e8ce7736 : sans la ligne, « même catalogue » rouge (reproduit) ; avec elle, **3/3 en UTC et en Berlin**.
 - Sur ma branche seule, ce banc reste rouge pour la raison d'avant (600400 ; FUSION l'a réglée par sa propre ligne 600400). Il n'est vert qu'avec la ligne de FUSION.
+
+## Q7ah — V394 (z1/v394-verlauf-1213 : 48482a6821, 7fe8ba7ded, e1afaf9ca6 ; clé zwilling:verlauf_ehrlich_1213) : UNE PRESCRIPTION
+
+- **App.jsx** (`src/legacy/App.jsx` ; `src/App.jsx` n'existe pas) :
+  - **22520 lignes avant et après** : aucune ligne ajoutée ni retirée.
+  - Mais ce sont **5 lignes modifiées, pas 1** : l'import kraftstoff, `fuelPrognoseEhrlich(fuelPrognose(…))`, l'indice « Noch keine berechnete Woche », la puce « Anomalie » (`anomalieBasisReicht`) et l'indice Material (`vs.verlauf`).
+  - Chacune est **nécessaire** : la logique de ces trois écrans vit dans App.jsx, et c'est le seul point d'appel.
+  - Clé coupée, `fuelPrognoseEhrlich` rend l'objet tel quel, `anomalieBasisReicht` rend `true`, et `vs.verlauf` est absent : rendu d'hier.
+- **Paie** : aucun fichier de paie (ni lohn*, ni AbwesenheitenView, ni `supabase/`). Kraftstoff, Material, Projekte, Wirtschaft et Netz : prévisions seulement, aucun calcul de paie.
+- **Interface** : aucun `<select>`, aucun `<input type="date">`, aucun `px` ni `#000` ajouté (le seul `marginTop:8` est celui d'hier, gardé sur la branche AUS). Textes en allemand. La fiche `docs/schalter/zwilling-verlauf-ehrlich-1213.md` est présente.
+- **Derrière la clé** : chaque nouveauté est gardée par `verlaufEhrlichAn()` / `schalterAn(...)`. `bestandslage` : la boucle d'hier est intacte clé coupée (`add` pour chaque article). `rejeuErgebnis` et l'`ergebnis` envoyé ne changent pas.
+- **Bancs** (6 bancs V394 + 44 voisins), en UTC et en Berlin : 399/404.
+  - `q1-kapitel-1-1213` (#12) et `f2b-leitstand-1213` (index des fiches) sont **rouges aussi sur la base** (48482a6821~1) : pas V394.
+    - V394 ajoute seulement `zwilling:verlauf_ehrlich_1213` à l'index de f2b, qui manque déjà `bilanz_gemessen` et `plan_wirkung` : registre à tenir à la fusion.
+  - **`schritt-steuerung-1204-aus` : 3 rouges dus à V394** (vert sur la base). Clé coupée, le rendu serveur de NetzSteuerung (cas `offenSchutz`) diffère d'hier **seulement par les identifiants `useId`** (`_R_17d_` → `_R_17l_`, `_R_27d_` → `_R_27l_`). Le balisage est identique une fois ces ids normalisés.
+    - Cause : la case `{verlauf && !gesperrt ? <VerlaufAbdeckung …/> : null}`, même nulle, prend une place d'enfant **avant** NetzSchutzEinstufung et NetzSchutzListe dans `<div id={listeId}>`. Elle décale leur chemin d'arbre, donc leurs `useId`.
+- **PRESCRIPTION** (au titulaire de V394) : placer cette case en **dernier enfant** de `<div id={listeId}>` dans `NetzSteuerung.jsx`, comme le fait déjà la règle r3 (P2) « dernier enfant — rien d'autre ne bouge ». Le banc AUS redevient alors vert, à l'octet, **sans le toucher**.
+  - NetzRegelTest : ses bancs AUS (`zwilling-rejeu-global-1204-aus`…) sont verts. Rien à faire, ou la même règle par prudence.
+- **Verdict** : CONFORME sur l'App.jsx (nombre de lignes), la paie, l'interface et la clé, **sauf** la prescription NetzSteuerung (AUS « à l'octet »). Après la correction, rejouer `schritt-steuerung-1204-aus` en UTC et en Berlin.
