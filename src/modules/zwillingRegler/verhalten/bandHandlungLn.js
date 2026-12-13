@@ -2,7 +2,7 @@
 //  Z1 / F5b · Fähigkeit 9 « Handeln » (13.12.2026) — LA PREMIÈRE ACTION DE BANDE RELIÉE : « Unterschrift anfordern ».
 //  Règle de bande : ln_unterschrift_fehlt (« Unterschrift oder Seite fehlt »), écran LN.
 //  Ligne du catalogue de l'action, telle qu'elle est : ebf8ef5cfe « Unterschrift anfordern (Anfrage senden / Text
-//  kopieren) » (aktion, eig=false), rattachée par zwilling_anker art='band' (migration 20261213740200).
+//  kopieren) » (aktion, eig=false), rattachée par zwilling_anker art='band' (migration 20261213740400).
 //
 //  ÉCRITURE : LA fonction du bouton « An die Empfänger senden » du LnPostfach — unterschriftAnfordern
 //  (src/modules/ln/unterschriftAnfordern.js), avec LES MÊMES entrées que ce clic : le dossier, son document, les données

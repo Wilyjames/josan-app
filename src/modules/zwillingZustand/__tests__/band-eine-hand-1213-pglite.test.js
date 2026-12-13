@@ -1,5 +1,5 @@
 // ============================================================
-//  Z1 / F5b (13.12.2026) — 20261213740200_zwilling_band_eine_hand, sur l'arbre ENTIER des migrations (PGlite).
+//  Z1 / F5b (13.12.2026) — 20261213740400_zwilling_band_eine_hand, sur l'arbre ENTIER des migrations (PGlite).
 //   ① le fichier : additif (aucun DELETE/DROP TABLE/TRUNCATE/UPDATE, aucune table neuve) ; l'inverse n'efface rien
 //   ② la ligne art='band' : une seule, vers une ligne « aktion » qui n'est pas un choix de la propriétaire
 //   ③ la seule main rend 'band' avec le niveau de la ligne (le même que zwilling_eine_hand_stufe) ; garde et droits d'hier
@@ -13,7 +13,7 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, KONTEN } from "../../../__tests__/m2-s-droits/_welt.js";
 
 const J = (x) => JSON.stringify(x);
-const MIGRATION = "20261213740200_zwilling_band_eine_hand.sql";
+const MIGRATION = "20261213740400_zwilling_band_eine_hand.sql";
 const lies = (f) => fs.readFileSync(path.join(process.cwd(), f), "utf8");
 const MIG = lies(`supabase/migrations/${MIGRATION}`);
 const INV = lies(`supabase/rollback/${MIGRATION.replace(".sql", "_inverse.sql")}`);

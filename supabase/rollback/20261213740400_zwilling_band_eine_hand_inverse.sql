@@ -1,5 +1,5 @@
 -- =============================================================================
--- Inverse de 20261213740200_zwilling_band_eine_hand.sql — n'efface RIEN.
+-- Inverse de 20261213740400_zwilling_band_eine_hand.sql — n'efface RIEN.
 -- zwilling_eine_hand_lesen() reprend le corps d'hier (20261213120000), sans la clé 'band'. La ligne art='band' et le
 -- contrôle élargi restent en place : sans la clé 'band' dans la lecture, aucune action de bande ne trouve de niveau
 -- (« ohne Zeile », elle reste un clic). Rejouable.

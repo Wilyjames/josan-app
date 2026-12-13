@@ -1,7 +1,7 @@
 -- =============================================================================
--- 20261213740200 · ZWILLING — UNE ACTION DE BANDE RATTACHÉE À SA LIGNE DU CATALOGUE (« la seule main »)
+-- 20261213740400 · ZWILLING — UNE ACTION DE BANDE RATTACHÉE À SA LIGNE DU CATALOGUE (« la seule main »)
 -- (Z1 / lot F5b, 13.12.2026 ; numéro donné par Z1 ; capacité 9 « Handeln », clé client zwilling:band_handeln_1213).
--- Inverse : supabase/rollback/20261213740200_zwilling_band_eine_hand_inverse.sql (n'efface rien).
+-- Inverse : supabase/rollback/20261213740400_zwilling_band_eine_hand_inverse.sql (n'efface rien).
 --
 -- ADDITIF :
 --   ① le contrôle de zwilling_anker.art s'ÉLARGIT à « band » (aucune ligne touchée, comme 20261213110000) ;

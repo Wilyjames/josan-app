@@ -20,7 +20,7 @@
 //  Verlauf pour la durée), écrit une ligne au Verlauf (zwilling_band_gehandelt) et offre « Rückgängig ».
 //
 //  ÉTAT VÉRIFIÉ (13.12.2026, tour 3) — UNE action reliée : ln_unterschrift_fehlt → unterschriftAnfordern (./bandHandlungLn.js),
-//  ligne du catalogue de l'ACTION ebf8ef5cfe rattachée par zwilling_anker art='band' (migration 20261213740200) ; son
+//  ligne du catalogue de l'ACTION ebf8ef5cfe rattachée par zwilling_anker art='band' (migration 20261213740400) ; son
 //  niveau est lu dans la clé 'band' de la seule main. Les entrées du clic viennent de l'écran ouvert (./bandKontext.js) :
 //  sans elles, grund « ohne_kontext », l'action reste un clic. Avant elle (premier état vérifié), AUCUNE ne remplissait :
 //   · le clic « Zuerst » de la bande (etape5/ZwillingModulBand.jsx) n'écrit rien : il OUVRE l'ancre du fait
