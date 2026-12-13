@@ -77,3 +77,5 @@ aucune option ne porte d'effet, l'ordre d'hier. Banc : `q1-aktoren-1213.test.js`
 le plus, « Hebel starten » (ouvre la vue — rien ne s'exécute seul), puis à chaque lecture : Wirkt / Wirkt nicht → levier suivant /
 Lücke geschlossen / Kein Hebel. Mémoire du levier lancé sur ce poste (`localStorage` « zwilling:q1_regelschleife » ; illisible :
 la boucle repart de la mesure). Clé AUS : le bloc n'est pas monté. Banc : `q1-aktoren-1213.test.js` ④ ; captures `schleife-*`.
+#10 : chaque maillon agit — sans option d'exception qui aide le goulot, la boucle propose le levier du ch. 11 du profil qui tient
+le maillon (`gliedHebel`, vue du maillon `GLIED_VIEW`). Banc : `q1-aktoren-1213.test.js` ⑤ ; capture `schleife-glied-*`.

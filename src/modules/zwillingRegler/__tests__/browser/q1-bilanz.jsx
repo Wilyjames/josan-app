@@ -42,7 +42,7 @@ const daten = { weeks: [], lnState: {}, istState: {}, projekte, soll: { soll: []
 const SOLL = { weeks: K.wochen(), lnState: K.lnState(), istState: {}, projekte: [{ id: "pA", titel: "Gleis 3 (erfunden)", baustellen: [K.BAUSTELLEN.A] }, { id: "pB", titel: "Weiche 12 (erfunden)", baustellen: [K.BAUSTELLEN.B] }],
   soll: { soll: [{ ziel: "gesamt", wert: 0.9, einheit: "anteil", art: "ersetzt", stand: "2026-12-01" }], darf_regeln: true }, historie: { zeilen: [] }, fristen: [], quellen: {}, stand: K.JETZT,
   lnVersand: [{ projekt_key: "*", aktiv: true, plan: { rhythmus: "woechentlich", wochentag: 1 } }, { projekt_key: "pA", aktiv: true, plan: {} }], kontoFehltMa: [] };
-if (q.get("wirkung") === "1") SOLL.soll.soll.push({ ziel: "glied:5", wert: 0.5, einheit: "anteil", art: "ersetzt", stand: "2026-12-01" }, { ziel: "glied:6", wert: 0.05, einheit: "anteil", art: "ersetzt", stand: "2026-12-01" });   // HF2 Q1 #3 : un Soll « Nachgewiesen » réglé, pour un goulot mesuré
+if (q.get("wirkung") === "1") SOLL.soll.soll.push({ ziel: "glied:5", wert: 0.5, einheit: "anteil", art: "ersetzt", stand: "2026-12-01" }, { ziel: q.get("glied6") === "1" ? "glied:6:aus" : "glied:6", wert: 0.05, einheit: "anteil", art: "ersetzt", stand: "2026-12-01" });   // HF2 Q1 #3 : un Soll « Nachgewiesen » réglé, pour un goulot mesuré
 const profilR = () => profilZieleVoll("einsatzleiter", { gelesen: true, aufgaben: [] }, { heute: K.HEUTE, einsaetze: [],
   gewicht: { soll_h: 940, ist_h: 905, verlust_h: 95, gewicht: 0.48, glieder: [2, 3, 4], budget_h: 60, soll_quelle: "gesamt" } });
 
