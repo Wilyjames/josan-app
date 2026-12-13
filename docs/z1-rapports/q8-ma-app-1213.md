@@ -204,3 +204,17 @@ Mes messages à Z1 portaient deux sha faux (« 9e8f2e1c24 », « 1ca2c5c3e5 »).
 - Banc : `src/modules/zwillingRegler/__tests__/vorwoche-uebung-1213.test.jsx`, UTC + Berlin.
 - Voisins : 101 fichiers du Leitstand verts, UTC + Berlin.
 - Scène : `zwillingRegler/__tests__/browser/vorwoche-uebung.*`. Captures 390 et 1440, clair et sombre, avant et après réponses, plus l'état vide : rien n'est coupé, la page ne déborde pas.
+
+## 12. Tableau C, ligne 350 (14.2) — le « Ja » des Aufträge de Josan sur l'échelle unique (13.12)
+
+- Le manque (Q5) : le Regler montre une seule échelle (`zwilling_autonomie_einheitlich` : la Leitung, sinon le Netz 0-3 repris en 1-4, sinon le départ). Mais le « Ja » de Josan lisait `zwilling_autonomie_stufe`, sans le Netz : le même geste pouvait être « Auto » dans le Netz et « seulement préparé » chez Josan.
+- Maintenant, clé `josan:eine_skala_1213` allumée :
+  - Josan lit la ligne de l'échelle unique (nouvelle source `zwillingEineSkala`, par la porte existante du Leitstand) ;
+  - l'aperçu dit d'où vient le niveau : « von der Leitung », « aus dem Netz · Netz 2 (Auto mit Einspruch) » ou « Startwert » ;
+  - le brouillon de l'hôte (`handeln.js`) garde ce contrôle ; avant, il le perdait ;
+  - rien ne part jamais sans « Ja » ;
+  - échelle pas lue : la lecture d'hier.
+- Clé éteinte : Josan d'hier, caractère pour caractère. Aucune migration, aucune nouvelle porte d'écriture.
+- Fiche : `docs/schalter/josan-eine-skala-1213.md`.
+- Banc : `src/lib/assistent/wissen/__tests__/eine-skala-1213.test.js` (défaut clé AUS, Netz → Ja, Leitung → prépare, pas lu → hier, source, brouillon), UTC + Berlin.
+- Scène : `josan-voll.html?voll=1&skala=1`. Captures 390 et 1440, clair et sombre : la ligne « Selbstständigkeit … aus dem Netz » est visible, rien ne déborde.
