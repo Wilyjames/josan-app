@@ -20,6 +20,7 @@ import { dayDate, isoDay } from "../../../lib/dates.js";
 import { montagVon } from "./ausnahmen.js";
 import { leitstandPorten, useLeitstandDaten } from "./laden.js";
 import { leitstandAn } from "./schalter.js";
+import { premiumUeberallAn } from "../premium/schalter.js"; import ProfilZieleVollPremium from "../premium/ProfilZieleVollPremium.jsx";   // Z1 D1 (13.12)
 
 const STAND = Object.freeze({
   erreicht: { text: "erreicht", ton: "ok" }, abweichung: { text: "Abweichung", ton: "gefahr" },
@@ -93,6 +94,7 @@ export function ProfilZieleVollAnsicht({ drole, r, onGehZu = null, porten = null
     if (P && anker && a.id != null && i === 0) { try { P.autonomieMelden(anker.id, String(a.id), "ausgefuehrt"); } catch { /* la mesure n'empêche jamais le geste */ } }
     onGehZu({ view: a.aktion.view, anker: a.aktion.anker || null });
   } : undefined);
+  if (premiumUeberallAn()) return <ProfilZieleVollPremium drole={drole} r={r} geh={geh} meta={(x) => [x.schwelle ? `${tt("Frist")}: ${schwelleText(x.schwelle)}${x.schwelle.quelle === "leitung" ? ` (${tt("von der Leitung")})` : ""}` : "", x.imTakt ? `${x.imTakt} ${tt("im Takt")}` : "", x.unbekannt ? `${x.unbekannt} ${tt("ohne Datum")}` : "", x.grund ? tt(x.grund) : ""].filter(Boolean).join(" · ")} />;   // Z1 D1 : zwilling:premium_ueberall_1213 — AUS : la suite, d'hier
   return (
     <div className="tb-modul zpv" data-design="ja" data-anker="zwilling.regelkreis" data-voll="" data-profil={drole}>
       <style>{CSS}</style>
