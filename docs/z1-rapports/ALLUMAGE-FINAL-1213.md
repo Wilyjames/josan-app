@@ -26,6 +26,7 @@ Chaque clé s'allume par `read_from["<clé>"] = "an"`. Elle s'éteint par « aus
 | 17 | `zwilling:regler_premium_1213` | 13 ; 5 + 6 (Ziele), 15 (Glieder), 16 (Fristen) | — | oui (5 fichiers) | oui |  |
 | 18 | `zwilling:schliessen_katalog_1213` | 3 | 100000 ✓, 121300 ✓ | oui (3 fichiers) | oui |  |
 | 19 | `zwilling:katalog_ueberall_1213` | 3 | 110000 ✓ | oui (5 fichiers) | oui |  |
+| 19 b | `zwilling:eine_verteilung_1213` | 3 ; la règle `zwilling_verteil_profile` (121300) | 690000 **absente** | **absente** | **non** | HF4 (181/182) |
 | 20 | `zwilling:raccord_36_1213` | 4 | — | oui (3 fichiers) | oui |  |
 | 21 | `josan:wissen_kette_1213` | 1, 5, 8 ou 9 | — | oui (5 fichiers) | oui |  |
 | 22 | `ma:zwilling_einfach_1213` | — | — | oui (2 fichiers) | oui | côté Mitarbeiter (J2) |
