@@ -75,5 +75,9 @@ dossier, sautée, en retard (Frist de sa tâche), porteur absent sans Vertretung
   portes neuves ; n'efface rien.
 - Bancs : `src/modules/zwillingZustand/__tests__/alle-sinne-1213-pglite.test.js` (serveur, arbre entier),
   `alle-sinne-1213.test.jsx` (client : AUS à l'octet, sept sens, Lohn, une seule main, Vorausblick).
+- Scènes (données inventées) : `src/modules/zwillingRegler/etape6/__tests__/browser/vorausblick.html?s=sinne|sinne-kurz`,
+  `src/modules/zwillingZustand/__tests__/browser/eine-hand.html` (aperçu de Kette + préparation de Dauerauftrag).
+- Distribution : rien n'additionne les droles d'un compte ici ; la règle « profil principal seul » relève de
+  `fix:nur_hauptprofil_1213` (session HOTFIX), que les helpers existants (`zwilling_konto_profile`) suivront.
 
 **Retour** : clé ≠ "an".
