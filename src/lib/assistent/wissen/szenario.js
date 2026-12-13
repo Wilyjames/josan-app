@@ -8,9 +8,13 @@
 //  der Stunde »). Pour un profil, l'hôte appelle ensuite le simulateur commun `zwilling_szenario_vorschau("vertretung")`
 //  — une LECTURE — et la réponse se complète (lignes du catalogue sans destinataire, charge de la Vertretung), avec le
 //  geste « Als Szenario speichern », qui attend « Ja ».
-//  Une Baustelle : le simulateur commun ne connaît que Fristen et Vertretungen ; Josan le dit, compte les heures du
-//  Wochenplan qui tombent, et ne propose pas d'enregistrer ce que le serveur ne sait pas garder.
-//  Une PERSONNE nommée : la famille d'hier (FACH.SIMULATION, wochenLots.wasWaereWenn) garde la question.
+//  Une Baustelle (J3, 13.12.2026) : Josan compte sur le Wochenplan des 4 semaines les heures et Schichten qui tombent,
+//  les personnes libérées, le LV (numéros de commande du plan), l'Unterkunft liée et les Fahrzeuge libérés — des
+//  NOMBRES ; puis le simulateur commun `zwilling_szenario_vorschau("baustelle_stopp")` (migration 20261213153000) borne
+//  ces nombres et rend les profils touchés sur le catalogue ; geste « Als Szenario speichern » (toujours en Übung).
+//  Une PERSONNE nommée (J3) : ses heures du plan sur 4 semaines et les Schichten à couvrir — un nombre et des cases du
+//  plan, JAMAIS un motif ni une donnée de santé ; la proposition de la semaine (wochenLots.wasWaereWenn, celle de
+//  FACH.SIMULATION) est reprise en une ligne. Sans la vue « plan », la question reste à FACH.SIMULATION (son refus).
 //  Ce fichier est pur : aucun appel réseau, aucune écriture.
 // ============================================================
 import { normalisieren } from "../lesehilfe.js";
@@ -18,7 +22,8 @@ import { ansichtenVon, DROLE_LABEL } from "../../roles.js";
 import { berlinTag, dayDate, isoDay } from "../../dates.js";
 import { GLIEDER, BEDINGUNGEN, ketteSumme, wochenMessen } from "../../../modules/zwillingRegler/stundenKette.js";
 import { montagVon } from "../../../modules/zwillingRegler/stundenKetteLaden.js";
-import { vollHandelnAn } from "./vollHandeln.js";
+import { vollHandelnAn, darfAuftrag } from "./vollHandeln.js";
+import { wasWaereWenn } from "../../planung/wochenLots.js";
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 const liste = (v) => (Array.isArray(v) ? v : []);
@@ -65,7 +70,8 @@ export function szenarioErkennen(text, welt = null) {
   const n = flach(text);
   if (!WENN.test(n)) return null;
   const nennt = (wort) => n.includes(` ${flach(wort).trim()} `);
-  if (personen(welt).some((p) => flach(p).trim().length >= 3 && n.includes(flach(p)))) return null;   // FACH.SIMULATION garde la personne
+  const person = personen(welt).filter((p) => flach(p).trim().length >= 3 && n.includes(flach(p))).sort((a, c) => c.length - a.length)[0];
+  if (person) return AUSFALL.test(n) ? { art: "person", person } : null;   // J3 : ses heures du plan ; sinon FACH.SIMULATION garde la personne
   if (STOPP.test(n)) {
     const b = baustellen(welt).filter((x) => flach(x).trim().length >= 3 && n.includes(flach(x))).sort((a, c) => c.length - a.length)[0];
     if (b) return { art: "baustelle", baustelle: b };
@@ -148,33 +154,146 @@ export function profilSzenario(profil, welt) {
   };
 }
 
-/** La réponse « une Baustelle s'arrête » : les heures planifiées qui tombent, d'aujourd'hui à 4 semaines. */
-export function baustelleSzenario(baustelle, welt) {
+const PLUS27 = (heute) => { const d = new Date(`${heute}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + 27); return d.toISOString().slice(0, 10); };
+const ddmm = (iso) => `${iso.slice(8, 10)}.${iso.slice(5, 7)}.`;
+const WOCHENTAG = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
+const tagText = (iso) => `${WOCHENTAG[new Date(`${iso}T12:00:00Z`).getUTCDay()]} ${ddmm(iso)}`;
+const gleich = (a, b) => flach(a) === flach(b);
+const eins = (n, ein, viele) => `${n} ${n === 1 ? ein : viele}`;
+
+/** Les Einsätze du Wochenplan d'aujourd'hui à 4 semaines (aujourd'hui compris). `null` sans plan. */
+function vierWochen(welt) {
   const weeks = welt && welt.data && Array.isArray(welt.data.weeks) ? welt.data.weeks : null;
+  if (!weeks) return null;
   const heute = heuteVon(welt);
-  const bis = (() => { const d = new Date(`${heute}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + 27); return d.toISOString().slice(0, 10); })();
+  const bis = PLUS27(heute);
+  const m = wochenMessen(weeks.filter((w) => { const iso = montagIso(w); return iso && iso <= bis && iso >= montagVon(heute); }), { bis });
+  return { heute, bis, einsaetze: m.einsaetze.filter((x) => x.iso >= heute && x.iso <= bis) };
+}
+
+/** Ce que le stopp libère dans les Unterkünfte liées à la Baustelle (nombres). `null` : la source n'est pas lue. */
+function unterkunftFrei(welt, baustelle, heute, bis) {
+  const l = welt && welt.wissen ? welt.wissen.r_unterkuenfte : null;
+  if (!Array.isArray(l)) return null;
+  const haeuser = l.filter((u) => u && !u.deletedAt && !u.archiviert && txt(u.baustelle) && gleich(u.baustelle, baustelle));
+  const betten = haeuser.reduce((s, u) => s + (Number(u.plaetze) > 0 ? Math.round(Number(u.plaetze)) : Array.isArray(u.betten) ? u.betten.length : 0), 0);
+  const belegungen = haeuser.reduce((s, u) => s + liste(u.belegungen).filter((b) => b && txt(b.von) && txt(b.von).slice(0, 10) <= bis && (!txt(b.bis) || txt(b.bis).slice(0, 10) >= heute)).length, 0);
+  return { haeuser: haeuser.length, betten, belegungen };
+}
+
+/** Les Fahrzeuge dont la personne attribuée n'a, en 4 semaines, de Schicht planifiée QUE sur cette Baustelle. `null` : non lu. */
+function fahrzeugeFrei(welt, baustelle, einsaetze, heute) {
+  const fp = welt && welt.wissen ? welt.wissen.r_fuhrpark : null;
+  if (!fp || !Array.isArray(fp.zuordnungen)) return null;
+  const geplant = einsaetze.filter((x) => x.geplant);
+  const nurHier = (z) => {
+    const id = txt(z.mitarbeiterId); const name = txt(z.mitarbeiterName);
+    const seine = geplant.filter((x) => (id && txt(x.e && x.e.maId) === id) || (name && gleich(x.e && x.e.name, name)));
+    return seine.length > 0 && seine.every((x) => gleich(x.baustelle, baustelle));
+  };
+  const offen = fp.zuordnungen.filter((z) => z && txt(z.fahrzeugId) && (txt(z.mitarbeiterId) || txt(z.mitarbeiterName)) && (!txt(z.bis) || txt(z.bis).slice(0, 10) >= heute));
+  return { frei: new Set(offen.filter(nurHier).map((z) => txt(z.fahrzeugId))).size };
+}
+
+/**
+ *  Les entrées du simulateur commun pour un stopp (forme de `zwilling_baustelle_stopp_rechnen`) : des nombres et des
+ *  numéros de commande, aucun nom de personne.
+ */
+export function baustelleEingaben(baustelle, welt) {
+  const v = vierWochen(welt);
+  if (!v) return null;
+  const eigene = v.einsaetze.filter((x) => txt(x.baustelle) === baustelle);
+  const rund = (h) => Math.round(h * 10) / 10;
+  const geplant = eigene.filter((x) => x.geplant);
+  const lv = new Map();
+  for (const x of eigene) { const anr = txt(x.e && x.e.anr).slice(0, 40); if (anr) lv.set(anr, (lv.get(anr) || 0) + x.stunden); }
+  return {
+    baustelle, von: v.heute, bis: v.bis,
+    plan: { beauftragt: rund(eigene.reduce((s, x) => s + x.stunden, 0)), geplant: rund(geplant.reduce((s, x) => s + x.stunden, 0)), schichten: geplant.length,
+      personen: new Set(geplant.map((x) => txt(x.e && (x.e.maId || x.e.name))).filter(Boolean)).size },
+    lv: [...lv.entries()].sort((a, b) => b[1] - a[1]).slice(0, 50).map(([anr, h]) => ({ anr, stunden: rund(h) })),
+    unterkunft: unterkunftFrei(welt, baustelle, v.heute, v.bis),
+    fahrzeuge: fahrzeugeFrei(welt, baustelle, v.einsaetze, v.heute),
+  };
+}
+
+/** La réponse « une Baustelle s'arrête » : ce qui tombe et ce qui se libère sur 4 semaines ; le simulateur commun complète. */
+export function baustelleSzenario(baustelle, welt) {
   const titel = `Stopp ${baustelle}`;
-  if (!weeks) {
+  const e = baustelleEingaben(baustelle, welt);
+  if (!e) {
     return { art: "wissen", domain: SZENARIO_DOMAIN, titel: "Wochenplan", gemessen: false, kopf: `${titel}: der Wochenplan ist auf diesem Gerät nicht gelesen.`, zeilen: [],
       grenze: "Keine Zahl wird geschätzt, solange der Plan fehlt.", ziel: { view: "plan" } };
   }
-  const m = wochenMessen(weeks.filter((w) => { const iso = montagIso(w); return iso && iso <= bis && iso >= montagVon(heute); }), { bis });
-  const eigene = m.einsaetze.filter((x) => x.iso >= heute && x.iso <= bis && txt(x.baustelle) === baustelle);
-  const beauftragt = eigene.reduce((s, x) => s + x.stunden, 0);
-  const geplant = eigene.filter((x) => x.geplant).reduce((s, x) => s + x.stunden, 0);
-  const leute = new Set(eigene.filter((x) => x.geplant).map((x) => txt(x.e && x.e.name)).filter(Boolean));
-  const tage = new Set(eigene.map((x) => x.iso));
-  const zeilen = eigene.length ? [
-    { text: `Beauftragt: ${std(beauftragt)} fallen weg (${tage.size} ${tage.size === 1 ? "Tag" : "Tage"} bis ${bis.slice(8, 10)}.${bis.slice(5, 7)}.)`, ziel: { view: "plan" } },
-    { text: `Geplant: ${std(geplant)} in ${eigene.filter((x) => x.geplant).length} Schichten werden frei · ${leute.size} ${leute.size === 1 ? "Person wird" : "Personen werden"} für andere Baustellen planbar`, ziel: { view: "plan" } },
-    { text: "Bestätigt, Durchgeführt, Nachgewiesen: diese Stunden kommen gar nicht erst an — kein Verlust, sondern weniger Auftrag.", ziel: { view: "lage", anker: "zwilling.stundenkette" } },
-  ] : [];
+  const p = e.plan;
+  const leer = p.beauftragt <= 0;
+  const zeilen = leer ? [] : [
+    { text: `Beauftragt: ${std(p.beauftragt)} fallen weg (bis ${ddmm(e.bis)})`, ziel: { view: "plan" } },
+    { text: `Geplant: ${std(p.geplant)} in ${eins(p.schichten, "Schicht", "Schichten")} werden frei · ${eins(p.personen, "Person wird", "Personen werden")} für andere Baustellen planbar`, ziel: { view: "plan" } },
+    { text: e.lv.length ? `LV: ${eins(e.lv.length, "Auftragsnummer", "Auftragsnummern")} betroffen — ${e.lv.slice(0, 3).map((x) => `${x.anr} (${std(x.stunden)})`).join(", ")}${e.lv.length > 3 ? " …" : ""}`
+      : "LV: keine Auftragsnummer im Plan dieser Baustelle", ziel: { view: "projekte" } },
+    { text: e.unterkunft == null ? "Unterkunft: nicht gelesen (nicht in deinem Bereich oder nicht geladen)"
+      : e.unterkunft.haeuser ? `Unterkunft: ${eins(e.unterkunft.haeuser, "Haus", "Häuser")} an dieser Baustelle · ${eins(e.unterkunft.betten, "Platz", "Plätze")} · ${eins(e.unterkunft.belegungen, "Belegung", "Belegungen")} im Zeitraum`
+        : "Unterkunft: kein Haus ist dieser Baustelle zugeordnet", ziel: { view: "unterkunft" } },
+    { text: e.fahrzeuge == null ? "Fahrzeuge: nicht gelesen (nicht in deinem Bereich oder nicht geladen)"
+      : `Fahrzeuge: ${e.fahrzeuge.frei ? `${eins(e.fahrzeuge.frei, "Fahrzeug wird", "Fahrzeuge werden")} frei (die Person fährt in vier Wochen nur hierhin)` : "keines wird frei"}`, ziel: { view: "fzliste" } },
+    { text: "Gemeinsamer Simulator (betroffene Profile im Katalog): wird gerechnet …", ziel: { view: "lage" }, rechnet: true },
+  ];
+  return {
+    art: "wissen", domain: SZENARIO_DOMAIN, titel: "Wochenplan", quelle: "Wochenplan · Kette der Stunde · zwilling_szenario_vorschau", gemessen: true,
+    kopf: leer ? `${titel}: in den nächsten vier Wochen ist auf ${baustelle} keine Stunde im Plan.`
+      : `${titel}: ${std(p.beauftragt)} der Kette der Stunde fallen in den nächsten vier Wochen weg, ${std(p.geplant)} davon schon geplant.`,
+    zeilen, ziel: { view: "plan" },
+    grenze: "Nur eine Rechnung: nichts wird geändert. Gespeichert wird ein Baustellen-Stopp nur als Übung — entschieden wird im Plan.",
+    ...(leer ? {} : { szenario: { art: "baustelle_stopp", eingaben: e, titel, baustelle, rechnen: true } }),
+  };
+}
+
+/** Le droit d'une question sur une personne : la vue « plan » (comme FACH.SIMULATION). */
+export function darfPersonSzenario(kontext) {
+  const d = kontext && kontext.drole;
+  if (!d) return false;
+  try { return (ansichtenVon(d) || []).includes("plan"); } catch { return false; }
+}
+
+/**
+ *  La réponse « une personne nommée fait défaut » : ses heures du plan sur 4 semaines et les Schichten à couvrir.
+ *  Un nombre et des cases du plan (jour, Baustelle, Funktion) ; aucun motif, aucune donnée de santé.
+ */
+export function personSzenario(person, welt, kontext = null) {
+  const v = vierWochen(welt);
+  const titel = `Ausfall ${person}`;
+  if (!v) {
+    return { art: "wissen", domain: SZENARIO_DOMAIN, titel: "Wochenplan", gemessen: false, kopf: `${titel}: der Wochenplan ist auf diesem Gerät nicht gelesen.`, zeilen: [],
+      grenze: "Keine Zahl wird geschätzt, solange der Plan fehlt.", ziel: { view: "plan" } };
+  }
+  const sd = welt && welt.data && welt.data.stammdaten;
+  const ma = sd && Array.isArray(sd.mitarbeiter) ? sd.mitarbeiter.find((m) => m && gleich(m.name, person)) : null;
+  const maId = ma ? txt(ma.id) : "";
+  const seine = v.einsaetze.filter((x) => x.geplant && ((maId && txt(x.e && x.e.maId) === maId) || gleich(x.e && x.e.name, person)))
+    .sort((a, b) => (a.iso < b.iso ? -1 : a.iso > b.iso ? 1 : 0));
+  const stunden = seine.reduce((s, x) => s + x.stunden, 0);
+  const baustellenZahl = new Set(seine.map((x) => txt(x.baustelle))).size;
+  const zeilen = seine.slice(0, 4).map((x) => ({ text: `${tagText(x.iso)} · ${txt(x.baustelle)}${txt(x.e && x.e.funktion) ? ` · ${txt(x.e.funktion)}` : ""} · ${std(x.stunden)} zu besetzen`, ziel: { view: "plan" } }));
+  if (seine.length > 4) zeilen.push({ text: `… und ${eins(seine.length - 4, "weitere Schicht", "weitere Schichten")} bis ${ddmm(v.bis)}`, ziel: { view: "plan" } });
+  // la proposition de la semaine en cours (la même que « Was wäre wenn … » d'hier), en une ligne
+  const weeks = welt.data.weeks;
+  const woche = weeks.find((w) => montagIso(w) === montagVon(v.heute));
+  if (seine.length && woche && typeof welt.ctxFuer === "function") {
+    let r = null;
+    try { r = wasWaereWenn({ week: woche, ctxFuer: welt.ctxFuer, ohne: ma ? ma.name : person }); } catch { r = null; }
+    if (r && r.gemessen && r.zahl) zeilen.push({ text: `Diese Woche: ${eins(r.posten, "Posten", "Posten")} — für ${r.zahl.uebernommen} gibt es einen Vorschlag, ${r.zahl.offen} ${r.zahl.offen === 1 ? "bleibt" : "bleiben"} offen`, ziel: { view: "plan" } });
+  }
+  const ersatz = seine.length && darfAuftrag("ersatz-suchen", kontext, "plan")
+    ? [{ auftrag: "ersatz-suchen", label: "Ersatz suchen", lesart: { verb: "such", objekt: "kette", roh: "Ersatz suchen" }, ansicht: "plan" }] : null;
   return {
     art: "wissen", domain: SZENARIO_DOMAIN, titel: "Wochenplan", quelle: "Wochenplan · Kette der Stunde", gemessen: true,
-    kopf: eigene.length ? `${titel}: ${std(beauftragt)} der Kette der Stunde fallen in den nächsten vier Wochen weg, ${std(geplant)} davon schon geplant.`
-      : `${titel}: in den nächsten vier Wochen ist auf ${baustelle} keine Stunde im Plan.`,
+    kopf: seine.length
+      ? `${titel}: ${std(stunden)} im Plan der nächsten vier Wochen, ${eins(seine.length, "Schicht", "Schichten")} auf ${eins(baustellenZahl, "Baustelle", "Baustellen")} zu besetzen.`
+      : `${titel}: in den nächsten vier Wochen ist keine Schicht für ${person} geplant.`,
     zeilen, ziel: { view: "plan" },
-    grenze: "Der gemeinsame Simulator rechnet heute Fristen und Vertretungen, noch keine Baustellen: diese Zahlen kommen aus dem Wochenplan und lassen sich nicht als Szenario speichern. Nichts wird geändert.",
+    grenze: "Nur Planstunden: kein Grund, keine Gesundheitsangabe. Nichts wird geändert; die Abwesenheit selbst wird auf ihrem Bildschirm erfasst.",
+    ...(ersatz ? { auftraege: ersatz } : {}),
   };
 }
 
@@ -186,10 +305,11 @@ export function szenarioStellen(text, kontext = null, welt = null) {
   if (!vollHandelnAn()) return null;
   const s = szenarioErkennen(text, welt);
   if (!s) return null;
+  if (s.art === "person" && !darfPersonSzenario(kontext)) return null;   // J3 : sans la vue « plan », FACH.SIMULATION garde la question (et son refus)
   const kopf = { erkannt: true, spracheDerFrage: "de", fehlend: [], praezisierung: null, refus: null, verstanden: [], frage: `wissen:${SZENARIO_DOMAIN}`, parameter: { art: s.art } };
-  if (!darfSzenario(kontext)) return { ...kopf, refus: { code: "kein_recht", text: "Szenarien des Zwillings gehören nicht zu deinem Bereich." } };
+  if (s.art !== "person" && !darfSzenario(kontext)) return { ...kopf, refus: { code: "kein_recht", text: "Szenarien des Zwillings gehören nicht zu deinem Bereich." } };
   let antwort;
-  try { antwort = s.art === "profil" ? profilSzenario(s.profil, welt || {}) : baustelleSzenario(s.baustelle, welt || {}); } catch {
+  try { antwort = s.art === "profil" ? profilSzenario(s.profil, welt || {}) : s.art === "person" ? personSzenario(s.person, welt || {}, kontext) : baustelleSzenario(s.baustelle, welt || {}); } catch {
     antwort = { art: "wissen", domain: SZENARIO_DOMAIN, titel: SZENARIO_TITEL, gemessen: false, kopf: `${SZENARIO_TITEL}: konnte nicht gerechnet werden.`, zeilen: [] };
   }
   return { ...kopf, antwort };
@@ -211,6 +331,7 @@ export function szenarioMitVorschau(e, vorschau, { refusText = null } = {}) {
     const warum = typeof refusText === "function" ? refusText(vorschau) : "Der gemeinsame Simulator hat nicht geantwortet.";
     return { ...e, antwort: { ...a, zeilen: [...ohneRechnen, { text: `Gemeinsamer Simulator: ${warum}`, ziel: { view: "lage" } }], szenario: { ...s, rechnen: false } } };
   }
+  if (s.art === "baustelle_stopp") return baustelleMitVorschau(e, a, s, ohneRechnen, vorschau);   // J3
   const h = vorschau.heute || {}; const si = vorschau.simuliert || {};
   const jeH = h.je_profil || {}; const jeS = si.je_profil || {};
   const zeilen = [...ohneRechnen];
@@ -220,6 +341,19 @@ export function szenarioMitVorschau(e, vorschau, { refusText = null } = {}) {
     .sort((x, y) => (anzahl(jeS[y]) - anzahl(jeH[y])) - (anzahl(jeS[x]) - anzahl(jeH[x])));
   for (const p of mehr.slice(0, 3)) zeilen.push({ text: `${label(p)} bekäme ${anzahl(jeS[p])} statt ${anzahl(jeH[p])} Punkte`, ziel: { view: "lage" } });
   if (anzahl(jeH[s.profil]) != null) zeilen.push({ text: `${L} erhält heute ${anzahl(jeH[s.profil])} Punkte des Katalogs`, ziel: { view: "lage" } });
+  const geste = { auftrag: "szenario-speichern", label: "Als Szenario speichern", lesart: { roh: `Szenario: ${s.titel}` }, ansicht: "lage",
+    szenario: { titel: s.titel, art: s.art, eingaben: s.eingaben } };
+  return { ...e, antwort: { ...a, zeilen, szenario: { ...s, rechnen: false, gerechnet: true }, auftraege: [geste] } };
+}
+
+/** J3 : la réponse d'un stopp complétée par le simulateur commun (profils touchés sur le catalogue), avec le geste. */
+function baustelleMitVorschau(e, a, s, ohneRechnen, vorschau) {
+  const je = vorschau.profile && vorschau.profile.je_profil && typeof vorschau.profile.je_profil === "object" ? vorschau.profile.je_profil : {};
+  const profile = Object.keys(je).filter((p) => anzahl(je[p]) > 0).sort((x, y) => anzahl(je[y]) - anzahl(je[x]) || (x < y ? -1 : 1));
+  const zeilen = [...ohneRechnen];
+  zeilen.push(profile.length
+    ? { text: `Betroffene Profile: ${profile.slice(0, 4).map((p) => `${label(p)} (${anzahl(je[p])} ${anzahl(je[p]) === 1 ? "Punkt" : "Punkte"})`).join(", ")}${profile.length > 4 ? ` und ${profile.length - 4} weitere` : ""} — Punkte des Katalogs, die ein Stopp berührt`, ziel: { view: "lage" } }
+    : { text: "Betroffene Profile: kein Punkt des Katalogs wird berührt", ziel: { view: "lage" } });
   const geste = { auftrag: "szenario-speichern", label: "Als Szenario speichern", lesart: { roh: `Szenario: ${s.titel}` }, ansicht: "lage",
     szenario: { titel: s.titel, art: s.art, eingaben: s.eingaben } };
   return { ...e, antwort: { ...a, zeilen, szenario: { ...s, rechnen: false, gerechnet: true }, auftraege: [geste] } };
