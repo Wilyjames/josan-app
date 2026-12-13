@@ -218,3 +218,19 @@ Mes messages à Z1 portaient deux sha faux (« 9e8f2e1c24 », « 1ca2c5c3e5 »).
 - Fiche : `docs/schalter/josan-eine-skala-1213.md`.
 - Banc : `src/lib/assistent/wissen/__tests__/eine-skala-1213.test.js` (défaut clé AUS, Netz → Ja, Leitung → prépare, pas lu → hier, source, brouillon), UTC + Berlin.
 - Scène : `josan-voll.html?voll=1&skala=1`. Captures 390 et 1440, clair et sombre : la ligne « Selbstständigkeit … aus dem Netz » est visible, rien ne déborde.
+
+## 13. Tableau C, ligne 201 (M4.5) — l'aperçu d'impact sur trois formulaires de plus (13.12)
+
+- Seulement la part « aperçu d'impact sur les ~6 formulaires ». La part « Was wäre wenn » est celle de HF3 (ligne 87), pas refaite.
+- Maintenant, clé `zwilling:impakt_mehr_1213` allumée, la carte « Vorschau · Wirkung ansehen » est aussi sur :
+  - Unterkunft · « N zuweisen » : qui reçoit un lit, si la maison a assez de lits libres, ce qui se ferme dans la file ;
+  - Fahrgemeinschaft · « Speichern » : places contre équipage, qui doit être prévenu, véhicule et Kraftstoff ;
+  - Schicht-Detail · Einweisung : la Schicht devient-elle rouge, combien d'heures selon le plan.
+- Rien n'est écrit. Aucun montant, aucune donnée de santé. Un chiffre inconnu reste « nicht bekannt », jamais 0.
+- Le registre `IMPAKT_FORMULARE` marque ces trois formulaires « angebunden ». Restent « offen » : abwesenheiten (fichier sous la garde de paie) et durchfuehrung.
+- Le banc `impakt-1213` disait « plus de 3 offen » ; il vérifie maintenant la liste exacte des restes (le reste voulu a changé : justifié dans le commit).
+- « Präsenz feststellen » n'est pas pris : ce geste mène à la paie. À décider avec Z1.
+- Clé éteinte : les trois formulaires d'hier, caractère pour caractère. Aucune migration.
+- Fiche : `docs/schalter/zwilling-impakt-mehr-1213.md`.
+- Banc : `src/modules/zwillingRegler/__tests__/impakt-mehr-1213.test.jsx` (5 tests) + `impakt-1213`, UTC + Berlin.
+- Scène : `zwillingRegler/__tests__/browser/impakt-mehr.*`. Captures 390 et 1440, clair et sombre, fermé et ouvert : relues, rien n'est coupé, la page ne déborde pas.
