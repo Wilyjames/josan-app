@@ -104,7 +104,7 @@ export default function AutonomiePremium({ P, melden, start = null }) {
                   </div>
                   <div className="zr-auto-rechts">
                     <Leiter z={z} darf={darf} laeuft={laeuft === z.id} setze={setze} />
-                    <span className="zr-fehlt" data-zustand={n.zustand}>{tt(n.text)}</span>
+                    <span className="zr-fehlt" data-zustand={n.zustand === "bereit" && n.stufe <= 2 ? "frei" : n.zustand}>{tt(n.zustand === "bereit" && n.stufe <= 2 ? `Stufe ${n.stufe} jederzeit möglich.` : n.text)}</span>
                     <span className="zp-leise">{tt("Verlauf 4 Wochen")}: {z.verlauf.ausgefuehrt} {tt("ausgeführt")} · {z.verlauf.korrigiert} {tt("korrigiert")} · {z.verlauf.fehler} {tt("Fehler")}</span>
                   </div>
                 </li>

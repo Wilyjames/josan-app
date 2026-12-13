@@ -43,7 +43,7 @@ export default function ZielDetailPremium({ modell, P, darf, melden, neu, zuruec
     Promise.resolve(P.ziel(modell)).then((r) => { if (lebt) setZ(r); }, () => { if (lebt) setZ({ fehler: true, code: "" }); });
     return () => { lebt = false; };
   }, [start, P, modell]);
-  const zurueckKnopf = <button type="button" className="zp-knopf" data-leise="" onClick={zurueck} style={{ alignSelf: "flex-start" }}>← {tt("Alle Ziele")}</button>;
+  const zurueckKnopf = <button type="button" className="zp-knopf" data-leise="" onClick={zurueck} style={{ alignSelf: "flex-start", justifySelf: "start" }}>← {tt("Alle Ziele")}</button>;
   if (!z) return <>{zurueckKnopf}<Skelett zeilen={3} /></>;
   if (z.fehler) return <>{zurueckKnopf}<Leer ton="fehler" ikon="fehler" role="alert" titel={tt("Dieses Ziel konnte nicht gelesen werden")} text={tt(refusText(z))} aktion={<button type="button" className="zp-knopf" onClick={holen}>{tt("Erneut laden")}</button>} /></>;
 
