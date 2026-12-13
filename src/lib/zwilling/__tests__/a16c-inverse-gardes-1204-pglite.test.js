@@ -23,7 +23,7 @@ const FAELLE = {
   "20261204200400_netz_schritt_ende": { f: "netz_motor_ticken", vorher: ["20261204201990_netz_schritt_ende_greffe", "20261204201950_netz_verantwortung_motor"] },
   "20261204200230_netz_motor_t2": { f: "netz_motor_fakt_da", vorher: ["20261204201990_netz_schritt_ende_greffe"] },
   "20261204100000_netz_signal_schwelle": { f: "netz_motor_aktion_anlegen", vorher: ["20261204201990_netz_schritt_ende_greffe"] },
-  "20261204200000_netz_geld_stufe1": { f: "netz_motor_stufe", vorher: ["20261204200320_netz_stufe3_vorschlag", "20261204200310_netz_kunde_stufe3"] },
+  "20261204200000_netz_geld_stufe1": { f: "netz_motor_stufe", vorher: ["20261213120000_zwilling_alle_sinne", "20261204200320_netz_stufe3_vorschlag", "20261204200310_netz_kunde_stufe3"] },   // HF1 (13.12) zéro rouge : + 20261213120000 (repose netz_motor_stufe sur le corps de 200310 : son inverse d'abord, rejouée en dernier) — ajout de liste, aucune assertion touchée
 };
 
 let db;
