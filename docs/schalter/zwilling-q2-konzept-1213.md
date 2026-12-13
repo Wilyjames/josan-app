@@ -32,13 +32,92 @@ Fichiers : `src/modules/zwillingRegler/q2/abwesenheitPrognose.js` ; `etape6/comp
 clé + section ; sa règle CSS vit DANS la section) ; `premium/VorausblickPremium.jsx` (section). Scène :
 `etape6/__tests__/browser/vorausblick.html?s=abw[&prem=1]`.
 
+**AN (4) — 6.P7 Dispoteam, un message devient une tâche liée à son objet** : dans Team (fil à deux), « Als Aufgabe
+übernehmen » vaut pour tout message REÇU qui porte un texte (Nachricht, Frage, Verweis, Empfehlung), pas seulement
+l'Empfehlung. La tâche revient au message (`refTabelle` team_nachrichten, `refId` = id du message) et nomme son objet (le
+Verweis : Schicht, Baustelle, Mitarbeiter, Fahrzeug, Dokument ; sinon le Bezug d'écran), avec le libellé que l'app a écrit.
+Une tâche par message (`clientRequestId` dm-msg-<id>) ; la porte du module (`todoFehler`) juge. Fichiers :
+`src/modules/zwillingRegler/q2/nachrichtAufgabe.js` ; `src/modules/dispoteam/komm/KommTeam.jsx` (3 lignes modifiées, 0 ajoutée ;
+la branche AUS garde l'appel d'hier au caractère près). Le tri des demandes par heures en jeu est chez F5b.
+
+**AN (5) — 6.A3 Tagesbericht, les objectifs du jour viennent de la boucle** : dans « Mein Tagesbericht », onglet Tag, SON
+rapport seulement (jamais en lecture, jamais le rapport d'un autre), le bloc « Ziele des Tages · aus deinem Regelkreis » :
+les objectifs de la boucle du profil principal (étape 4, `profilRegelkreis`) en écart aujourd'hui, avec leurs Fälle (et les
+heures, marquées geschätzt, quand la règle en a), puis ses trois actions au plus. Source : la file que la coque lit déjà
+(menueWelt → `kompassFuerProfil`, + `regelkreisLesen` pour les règles que la file ne donne pas au profil) — aucune lecture
+neuve. « In Geplant übernehmen » passe la ligne au TagEditor par le geste existant (`geplantZusatz`) : elle s'ajoute au champ
+Geplant de la première tâche du jour, comme une frappe ; jour futur ou sans tâche → aucun geste (l'écran le dit). File non lue
+→ « Nicht gemessen » ; profil sans boucle → « kein Regelkreis ». Classes existantes du bloc Aufträge : aucune règle CSS.
+Fichiers : `src/modules/zwillingRegler/q2/zieleDesTages.js`, `q2/ZieleDesTages.jsx` ; `tagesbericht/components/MeinTagesbericht.jsx`
+(4 lignes modifiées, 1 ajoutée ; AUS : l'empreinte d'hier). Scène : `tagesbericht/__tests__/browser/q2-ziele.html?q2=1[&k=design][&leer=1]`.
+
+**AN (6) — 6.L4 Abschluss, ce qui empêche de clore, par titulaire, avec la date** : sous les points du Monatsabschluss
+(mois ouvert, Prüfung présente), le bloc « Was den Abschluss aufhält · nach Zuständigen ». Chaque point ouvert de la
+Prüfung que l'écran a DÉJÀ calculée (`abschlussPruefung` : aucun calcul de plus, aucun montant) est rangé chez ses
+titulaires : les profils dont la matrice des droits LIVE (`profileMitAnsicht`) ouvre la vue où ses cas se traitent (la table
+des lieux de l'écran ; Prüfassistent et Klärungen : la vue Lohn). Geschäftsführung, Administrator et QM, qui ouvrent tout,
+ne sont nommés que si personne d'autre ne tient la vue ; un point sans titulaire est dit. Date : l'app ne tient pas de date
+de clôture saisie ; la règle est le mois calendaire (`abschliessbarAb`) → « Abschluss geplant ab » (mois en cours) ou
+« Abschluss möglich seit » (rouge s'il reste des points) — l'écran le dit. Fichiers : `src/modules/zwillingRegler/q2/abschlussHindernisse.js`,
+`q2/AbschlussHindernisse.jsx` ; `abschluss/components/MonatsAbschluss.jsx` (2 lignes modifiées, 0 ajoutée). Rien sous lohn.
+Scène : `abschluss/__tests__/browser/q2-hindernisse.html?q2=1[&leer=1]`.
+
+**AN (7) — 6.V2 Datencenter / Dateien, le document reçu ferme sa demande** : au même endroit que les clés de la nuit
+21.11 (`verwaltungRepository.dokumentSpeichern`), la pièce enregistrée lit les demandes ENCORE OUVERTES (cloches
+`dokument_angefordert` et `unterlage_angefordert`), ferme celles qu'elle règle — même personne, même type, pièce neuve ou
+nouvelle date ; Datencenter : l'entrée renouvelée ou une plus ancienne du type — et écrit au Verlauf « Anforderung erfüllt »
+(`anforderung_erfuellt`) : la pièce, la personne, les demandes fermées. Pièce médicale : ni type ni id de demande (le nombre
+seul). Rien d'ouvert → rien d'écrit. Ne lève jamais. Sous Q2, ce chemin remplace l'appel des deux clés de la nuit 21.11 ;
+AUS : l'appel d'hier. Fichiers : `src/modules/zwillingRegler/q2/anforderungErfuellt.js` ; `verwaltung/repository.js`
+(2 lignes modifiées, 0 ajoutée) ; `verlauf/aktionen.js` (le libellé, 1 ligne). Pas d'écran neuf : la demande disparaît là où
+elle se lisait, la ligne se lit au Verlauf.
+
+**AN (8) — 6.V4 Notation, des points objectifs proposés depuis les faits** : sur l'écran Notation, le bloc « Aus erfassten
+Fakten · nur Vorschläge ». Le barème connaît des sources objectives qu'aucune porte ne proposait ; seulement ce que l'app a
+déjà enregistré, par personne : une Kraftstoff-Anfrage dont le Beleg manque depuis au moins 7 jours (la règle du module,
+`belegFehltSeitTagen`, lue au Leitstand ; clé = l'Anfrage, refTabelle « fuelreq » — la MÊME que la mesure de la ligne 124 :
+un fait, une clé ; jamais un montant) et un Nachweis échu non renouvelé de la Personalakte planifiable (jamais un type médical). « LN verspätet » n'est pas
+enregistré par personne : rien n'est proposé, l'écran le dit. Un fait déjà proposé ou compté ne revient pas ; source
+désactivée ou à 0 point : rien. « Vorschlagen » crée une proposition (`notationRepository.faktVorschlagen`, compte Mitarbeiter
+refusé, une par fait, trace `notenvorschlag_erstellt`) qui rejoint « Notenpunkt vorgeschlagen » ; la décision (n°20,
+`ereignisEntscheiden`) pose le point de SA source (hier : toujours la ponctualité — inchangé pour elle). Sources illisibles :
+l'écran le dit. Fichiers : `src/modules/zwillingRegler/q2/notationFakten.js`, `q2/NotationFakten.jsx` ;
+`notation/repository.js` (la porte `faktVorschlagen` ajoutée, 2 lignes de la décision modifiées) ;
+`notation/components/StellungnahmeBereich.jsx` (4 lignes modifiées, 0 ajoutée). Scène : `notation/__tests__/browser/q2-fakten.html?q2=1`.
+
+Répartition avec MESURE (ligne 124, z1/mesure-1213), arbitrée par Z1 : une seule source qui PROPOSE — ce bloc
+(`faktVorschlagen` → `notenVorschlaege`) ; MESURE COMPTE (proposé, décidé, délai). Même fait = même clé (quelle + refId).
+
+**AN (9) — 6.K2 Chat, le problème déclaré devient un événement de la boucle, lié à sa Schicht** : « Problem melden »
+(chat/einreichen.js → fil Disposition, thème « problem ») écrivait un message que seul l'avertissement du Cockpit comptait.
+Sous la clé, la règle `problem_gemeldet` (lib/entscheidungen.js, `Q2_REGELN`, `nurWennGefragt`, `pastille: false` : le
+Cockpit l'annonce déjà) entre dans la file : un fait par message « problem » non lu du Mitarbeiter (la définition du
+Cockpit), chez l'Einsatzleitung (`besitzer`), ziel `msgs`. Chaque fait est lié à la Schicht que le PLAN donne à la personne
+ce jour-là (`chat/logic.js#maSchichten`, le fil `s_<KW>_b<block>_t<tag>`) : une seule ce jour → Baustelle et Schicht nommées ;
+aucune ou plusieurs → « ohne Schicht » (jamais devinée). Le texte libre ne sort jamais (il peut porter une donnée de santé).
+Source livrée par `useC2Quellen` (state:msgs, la clé de cache `["q2","msgs"]`) seulement sous la clé ET pour un profil qui
+lit le thème « problem » (`themenVon`) ; AUS : le même objet gelé vide, aucune requête. Fichiers :
+`src/modules/zwillingRegler/q2/chatProblem.js` ; `src/lib/entscheidungen.js` (2 lignes modifiées, le tableau `Q2_REGELN` ajouté) ;
+`src/hooks/useC2Quellen.js` (3 lignes modifiées, 4 ajoutées). App.jsx : 0 ligne. Pas d'écran neuf : le fait vit dans la file
+(Entscheidungsfeld, Kompass, Regelkreis).
+
+**AN (10) — ligne 140 du tri de C, « une seule file » : la file vient du serveur seul** (avec `zwilling:ein_zustand_1213`).
+Hier (étape 2), chaque écran calculait sa file LOCALE, la publiait, puis la FUSIONNAIT avec la file du serveur. Sous la clé
+Q2, le navigateur mesure et publie toujours (`zustandBeobachten`), mais `entscheidungenFuer` rend la file que
+`zwilling_fakten_lesen` a servie à ce profil, seule (`zustandNurServer` : mêmes identifiants, même filtre d'atteignabilité,
+sans doublon) — Kompass, Lage, bande et pastilles lisent donc une seule file, celle du serveur. Serveur pas encore lu, ou
+profil hors du compte : la file d'hier, sans mélange. La porte de publication relit la file dès qu'elle a publié (sinon
+jusqu'à trois minutes d'écart). Sans `zwilling:ein_zustand_1213`, rien ne change. Fichiers : `zwillingZustand/zustand.js`
+(`zustandNurServer` ajoutée) ; `lib/entscheidungen.js` (1 ligne modifiée, 1 ajoutée) ; `zwillingZustand/laden.js` (2 lignes
+modifiées).
+
 **AUS** (absente, « aus », mal écrite) : les trois sortes d'hier, au caractère près ; le Brett d'hier, au caractère près
 (aucune lecture du plan).
 
 **Hors clé (correction d'affichage)** : `reglerPremium/stil.js` — à 390 px, l'écart sous un chiffre (« −96 ») était coupé
 quand la marque « besser » le précédait ; il passe à la ligne.
 
-**Bancs** : `src/modules/zwillingRegler/__tests__/q2-konzept-1213.test.jsx`, `src/modules/anschlaege/__tests__/q2-aushang-schichten-gefahr-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-abwesenheit-prognose-1213.test.jsx`. Scène du Brett : `src/modules/anschlaege/__tests__/browser/q2-brett.html?q2=1&auf=1`. Scène : `hotfix-regler.html?tab=vergleich&premium=1&q2=1&nb=1`.
+**Bancs** : `src/modules/zwillingRegler/__tests__/q2-konzept-1213.test.jsx`, `src/modules/anschlaege/__tests__/q2-aushang-schichten-gefahr-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-abwesenheit-prognose-1213.test.jsx`, `src/modules/dispoteam/__tests__/q2-nachricht-aufgabe-1213.test.js`, `src/modules/tagesbericht/__tests__/q2-ziele-des-tages-1213.test.jsx`, `src/modules/abschluss/__tests__/q2-abschluss-hindernisse-1213.test.jsx`, `src/modules/verwaltung/__tests__/q2-anforderung-erfuellt-1213.test.js`, `src/modules/notation/__tests__/q2-notation-fakten-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-chat-problem-1213.test.jsx`, `src/modules/zwillingZustand/__tests__/q2-eine-schlange-1213.test.jsx`. Scène du Brett : `src/modules/anschlaege/__tests__/browser/q2-brett.html?q2=1&auf=1`. Scène : `hotfix-regler.html?tab=vergleich&premium=1&q2=1&nb=1`.
 Captures : `docs/z1-rapports/captures-q2-1213/` (2560×1080, 1920×1080, 1440, 390 ; clair et sombre).
 
 **Retour** : retirer la clé de `read_from`. Rien côté serveur.

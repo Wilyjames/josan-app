@@ -177,3 +177,11 @@ Cause commune : chacun demande une lecture nouvelle (plan × Personalakte, lectu
 captures ; ils n'ont pas été faits dans cette session après la tranche 2 du lot R. Aucun n'exige de toucher la paie.
 Hors portée par règle : Krankmeldung → remplacement et Arbeitsunfall (santé, clé `rechte:gesundheit_lesen_katalog_1122`
 interdite) ; options d'Urlaub dans `AbwesenheitenView.jsx` (paie).
+
+## 7. Lignes du tri de C confiées par Z1
+
+| Ligne | Exigence | Preuve exécutée | Verdict |
+|---|---|---|---|
+| 140 | Une seule file : elle vient du serveur seul (zwilling_fakten) ; le navigateur ne calcule plus sa file locale pour l'afficher ni ne la fusionne | **`src/modules/zwillingZustand/__tests__/q2-eine-schlange-1213.test.jsx`** 5/5 UTC et Berlin ; voisins (entscheidungen, kompass, useC2Quellen, catalogue, zwillingZustand : 145 fichiers) 2301/2301 Berlin, 2136/2136 UTC (banc-spielen exige Berlin) | **CORRIGÉ Q2** (`zwilling:q2_konzept_1213` avec `zwilling:ein_zustand_1213`) : file du serveur seule, mesure locale toujours publiée, relecture après publication ; serveur pas lu → file d'hier sans mélange |
+| 144 | Mein Zwilling et le Netz-Cockpit lisent la file unique | — | EN COURS (périmètre demandé à C) |
+
