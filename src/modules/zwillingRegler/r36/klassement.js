@@ -17,7 +17,7 @@
 import { naeheStufe, NAEHE_KM } from "../../../lib/planungsAssistent.js";
 import { namensSchluessel } from "../../../lib/format.js";
 import { nachWirkung, stundenSumme } from "../etape5/impakt.js";
-import { schalterAn } from "../../../data/backendFlag.js";
+import { schalterAn } from "../../../data/backendFlag.js"; import { lehrenNebenan, kundeAusWochen } from "./gedaechtnis.js";   // N4 13.12 · 203 suite (raccordements 3 et 7) : le juge unique d'Erfahrung, via r36
 
 /** N4 · 13.12.2026 — ligne 203 (M4.5, raccordements 3/6/7) : dans le brouillon de la SEMAINE, les lignes portent sur des
  *  chantiers différents ; ce qui tient au lieu (logement déjà manquant, matériel pas prêt) n'y vaut donc plus « pour tous
@@ -29,6 +29,18 @@ export function ortImRangAn() { try { return schalterAn(ORT_IM_RANG_SCHALTER) ==
  *  contraire propre à la personne (10), plus qu'un trajet inconnu (1). Le lit déjà compté contre la personne (long
  *  trajet) ne compte pas deux fois. */
 export const ORT_GEWICHT = 3;
+/** N4 · 13.12.2026 — ligne 203, suite (raccordements 3 et 7 : Erfahrung dans le brouillon). Même clé. Une leçon qui vaut
+ *  pour le chantier de la ligne (client lu dans le plan, fonction du poste ; juge `lehrenFuer` via `lehrenNebenan`) pèse
+ *  2 par leçon, au plus 2 leçons : moins que le lieu mesuré (3), plus qu'un trajet inconnu (1). Une leçon ne décide rien :
+ *  elle met la ligne plus loin pour qu'on la regarde, et la raison la cite. Magasin non lu / muet : rien ne pèse. */
+export const ERFAHRUNG_GEWICHT = 2;
+export const ERFAHRUNG_MAX = 2;
+export function erfahrungAmOrt(lehren, { baustelle = "", funktion = "", wochen = null } = {}) {
+  if (!Array.isArray(lehren)) return [];
+  const kunde = kundeAusWochen(wochen, baustelle) || "";
+  const r = lehrenNebenan(lehren, { baustelle, kunde, funktion });
+  return r.stand === "gelesen" ? r.treffen.slice(0, ERFAHRUNG_MAX).map((t) => t.text) : [];
+}
 export function ortMinus(achsen, ort) {
   const o = ort || {};
   const bettEigen = achsen.some((a) => a.key === "unterkunft" && !a.ort && a.stand === STAND.MINUS);
@@ -196,7 +208,7 @@ export function lueckeText(lk) {
  * construit déjà), lu une fois par jour.
  * → [{ zeile, rang, achsen, grund, offeneStunden, leer }]
  */
-export function vorschlaegeNachWirkung(zeilen, { ctxFuer = null, welt = null } = {}) {
+export function vorschlaegeNachWirkung(zeilen, { ctxFuer = null, welt = null, lehren = undefined, wochen = null } = {}) {
   const l = Array.isArray(zeilen) ? zeilen : [];
   const ctxJe = new Map();
   const ctxVon = (z) => {
@@ -213,17 +225,25 @@ export function vorschlaegeNachWirkung(zeilen, { ctxFuer = null, welt = null } =
     const ort = ortsLage(welt, z.baustelle);
     const achsen = kandidatAchsen(z.vorschlag, { ctx: ctxVon(z), adresse: z.adresse || "", ort });
     const amOrt = ortImRangAn() ? ortMinus(achsen, ort) : [];
-    return { zeile: z, i, achsen, offeneStunden: 0, rot: wirkungsGewicht(achsen) + amOrt.length * ORT_GEWICHT, amOrt };
+    const erfahrung = ortImRangAn() ? erfahrungAmOrt(lehren, { baustelle: z.baustelle, funktion: z.funktion, wochen }) : [];
+    return { zeile: z, i, achsen, offeneStunden: 0, rot: wirkungsGewicht(achsen) + amOrt.length * ORT_GEWICHT + erfahrung.length * ERFAHRUNG_GEWICHT, amOrt, erfahrung };
   });
   // Les postes vides ne concourent pas avec les propositions : ils ferment la liste, dans l'ordre du plan.
   const voll = nachWirkung(optionen.filter((o) => !o.leer));
   const leer = optionen.filter((o) => o.leer);
   return [...voll, ...leer].map((o, k) => ({ zeile: o.zeile, rang: k + 1, achsen: o.achsen,
-    grund: o.leer ? "" : ortGrund(begruendung(o.achsen), o.amOrt), offeneStunden: o.leer ? o.offeneStunden : 0, leer: !!o.leer }));
+    grund: o.leer ? "" : erfahrungGrund(ortGrund(begruendung(o.achsen), o.amOrt), o.erfahrung), offeneStunden: o.leer ? o.offeneStunden : 0, leer: !!o.leer }));
 }
 
 /** La raison, complétée (clé AN) de ce que le lieu fait peser sur le rang de la ligne. */
 function ortGrund(grund, amOrt) {
   if (!Array.isArray(amOrt) || !amOrt.length) return grund;
   return `${String(grund).replace(" · Ort gilt für alle gleich", "")} · Weiter hinten wegen des Orts: ${amOrt.join(", ")}`;
+}
+
+/** La raison, complétée (clé AN) des leçons qui ont pesé : leur texte, raccourci, jamais un nom de personne ajouté. */
+const kurz = (t, n = 90) => { const x = txt(t); if (x.length <= n) return x; const s = x.slice(0, n - 1); const i = s.lastIndexOf(" "); return `${(i > n / 2 ? s.slice(0, i) : s).replace(/[\s,;:—–-]+$/u, "")} …`; };
+function erfahrungGrund(grund, erfahrung) {
+  if (!Array.isArray(erfahrung) || !erfahrung.length) return grund;
+  return `${String(grund).replace(" · Ort gilt für alle gleich", "")} · Aus der Erfahrung: ${erfahrung.map((t) => kurz(t)).join(" / ")}`;
 }
