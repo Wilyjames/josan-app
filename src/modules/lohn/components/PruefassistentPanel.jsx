@@ -19,6 +19,7 @@ import { lohnAnomalien, lohnSimulation, lohnErklaerung, gemischteStunden, lohnZe
 // celle de Josan, et elle le porte.
 import { JosanMarke } from "../../smart/components/JosanBand.jsx";
 import { DROLE_LABEL } from "../../../lib/roles.js";
+import { useLohnPruefMelden } from "../../zwillingZustand/lohnPruefung.js";   // Z1 13.12 · ligne 155 (ordre de la propriétaire) : type d'anomalie + rôles vers la file, rien d'individuel ; clé zwilling:lohn_pruefung_1213
 // 04.09 (R01 · A9) — « ANSEHEN » a ete lu a 3,74:1 par la sonde (le jeton
 // `.kf-chip.orange`) ; l'encre lisible et son calcul sont dans `../farben.js`.
 import { AMBER_LESBAR } from "../farben.js"; import { vormonatVergleich } from "../vormonatVergleich.js"; const zahlDe = (x) => (Math.round((+x || 0) * 100) / 100).toLocaleString("de-DE"), euroDe = (x) => `${(Math.round((+x || 0) * 100) / 100).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;   // 30.10.2026 · K1-LOHN-AZK-CSS (Inhaber, Foto 3) : les Kacheln parlent allemand — « 1.182,25 h », « 27.121,92 € » (toLocaleString de-DE), plus « 1182.25 »
@@ -97,6 +98,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
   // 07.10.2026 · §7.5 — les causes groupées, la phrase de tête, la mémoire.
   // Tout vient de la logique pure ; l'écran ne compte rien lui-même.
   const punkte = useMemo(() => pruefPunkte(anomalien, res), [anomalien, res]);
+  useLohnPruefMelden(punkte, monat);
   const gruppen = useMemo(() => pruefGruppen(punkte, "ursache"), [punkte]);
   const kopf = useMemo(() => beifahrerKopf(punkte, abschluss), [punkte, abschluss]);
   const gedaechtnis = useMemo(() => {
