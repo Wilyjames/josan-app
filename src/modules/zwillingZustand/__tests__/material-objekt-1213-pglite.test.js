@@ -70,8 +70,12 @@ describe("① le fichier", () => {
     const inv = INV.replace(/--[^\n]*/g, "");
     expect(inv).not.toMatch(/\b(delete|truncate)\b|\bdrop\s+(table|constraint|column)\b|\balter\s+table\b/i);
   });
-  it("les deux portes : le corps le plus récent, à la seule clause « material » près", () => {
-    const ohneMaterial = (s) => s.replace(/\n\s+or \(f ->> 'objekt_art' = 'material' and public\.zwilling_material_objekt_an\(\)\)/, "")
+  // Correction Z1 · HF1 (13.12, avant pose, sens validé par Z1) : dans zwilling_fakten_melden, les profils du témoin passent par
+  // zwilling_verteil_profile (règle « profil principal seulement » de HF2 121300 ; AUS = zwilling_konto_profile, comme hier).
+  it("les deux portes : le corps le plus récent, à la clause « material » près (et, pour fakten_melden, les profils du témoin par la règle du profil principal)", () => {
+    expect(koerper(MIG, "zwilling_fakten_melden")).toMatch(/meine := public\.zwilling_verteil_profile\(ich\);/);
+    expect(koerper(MIG, "zwilling_fakten_melden")).not.toMatch(/zwilling_konto_profile\(/);
+    const ohneMaterial = (s) => s.replace(/meine := public\.zwilling_verteil_profile\(ich\);[^\n]*/, "meine := public.zwilling_konto_profile(ich);").replace(/\n\s+or \(f ->> 'objekt_art' = 'material' and public\.zwilling_material_objekt_an\(\)\)/, "")
       .replace(/or \(p_objekt_art not in (\([^)]*\))\n\s+and not \(p_objekt_art = 'material' and public\.zwilling_material_objekt_an\(\)\)\) then/, "or p_objekt_art not in $1 then");
     expect(ohneMaterial(koerper(MIG, "zwilling_fakten_melden"))).toBe(koerper(ALT_FM, "zwilling_fakten_melden"));
     expect(ohneMaterial(koerper(MIG, "zwilling_ereignis_melden"))).toBe(koerper(ALT_EM, "zwilling_ereignis_melden"));
