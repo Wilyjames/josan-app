@@ -17,6 +17,7 @@ import { ketteBerechnen, standText } from "../kettePremium/wahrheit.js";
 import { PremiumStil, Held, Teil, Balken, Marke, Trend, Aufklapper, Leer } from "../premium/leitstandBausteine.jsx";
 import { prozent, anteil, std, signiert } from "../premium/zahlen.js";
 import { REGLER_CSS } from "./stil.js";
+import { Zp } from "../premium/Teile.jsx";
 import { ketteZiele, ablaufZiele, gesamtziel, ruhigText } from "./modell.js";
 import KettenZielBand from "./KettenZielBand.jsx";
 import ZielDetailPremium from "./ZielDetailPremium.jsx";
@@ -24,8 +25,9 @@ import ZielDetailPremium from "./ZielDetailPremium.jsx";
 const berlinHeute = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });
 const DETAILS_MAX = 12;   // les objectifs actifs dont on lit la tendance et le levier (les pires d'abord)
 
+/** Le cadre commun : la racine `.zp` du kit D1 (langage partagé avec HF4 et D1), puis `.zpl` (pièces du Leitstand/Regler). */
 export function ReglerHuelle({ children, anker }) {
-  return <div className="zpl" data-anker={anker}><PremiumStil /><style>{REGLER_CSS}</style>{children}</div>;
+  return <Zp data-regler=""><div className="zpl" data-anker={anker}><PremiumStil /><style>{REGLER_CSS}</style>{children}</div></Zp>;
 }
 
 function ZielZeile({ z, oeffnen }) {

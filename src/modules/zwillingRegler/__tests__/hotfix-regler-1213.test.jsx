@@ -213,7 +213,7 @@ describe("④ Selbstständigkeit, Szenarien, Verlauf", () => {
 
 describe("⑤ les règles de la maison", () => {
   const DATEIEN = fs.readdirSync(path.join(ROOT, "src/modules/zwillingRegler/reglerPremium")).map((f) => `src/modules/zwillingRegler/reglerPremium/${f}`)
-    .concat(fs.readdirSync(path.join(ROOT, "src/modules/zwillingRegler/premium")).map((f) => `src/modules/zwillingRegler/premium/${f}`));
+    .concat(["leitstandStil.js", "leitstandBausteine.jsx", "zahlen.js"].map((f) => `src/modules/zwillingRegler/premium/${f}`));   // les pièces de HF3 ; le kit commun (stil.js, Teile.jsx, schalter.js) a ses propres bancs chez D1/HF4
   it("ni <select>, ni champ date, ni message brut ; seulement les jetons de la maison (aucune couleur en dur sauf #fff sur rouge)", () => {
     for (const f of DATEIEN) {
       const s = fs.readFileSync(path.join(ROOT, f), "utf8").split("\n").filter((l) => !/^\s*(\/\/|\/\*\*|\*)/.test(l)).join("\n");   // le code, pas les commentaires
