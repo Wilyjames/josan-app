@@ -17,6 +17,7 @@
 import { naeheStufe, NAEHE_KM } from "../../../lib/planungsAssistent.js";
 import { namensSchluessel } from "../../../lib/format.js";
 import { nachWirkung, stundenSumme } from "../etape5/impakt.js";
+import { notationAchse } from "../notationImRang.js";   // 163 / A9 : clé propre zwilling:notation_im_rang_1213, AUS = aucun axe
 import { schalterAn } from "../../../data/backendFlag.js";
 
 /** N4 · 13.12.2026 — ligne 203 (M4.5, raccordements 3/6/7) : dans le brouillon de la SEMAINE, les lignes portent sur des
@@ -105,7 +106,7 @@ export function wegStufe(ctx, name, adresse) {
 }
 
 /** Les quatre axes d'un candidat, avec la phrase allemande de chacun. `ort` : `ortsLage(...)`. */
-export function kandidatAchsen(name, { ctx = null, adresse = "", ort = null } = {}) {
+export function kandidatAchsen(name, { ctx = null, adresse = "", ort = null, funktion = "" } = {}) {
   const o = ort || ortsLage(null, "");
   const weg = wegStufe(ctx, name, adresse);
   const achsen = [];
@@ -130,15 +131,17 @@ export function kandidatAchsen(name, { ctx = null, adresse = "", ort = null } = 
   if (o.lv.stand === "offen") achsen.push({ key: "lv", stand: STAND.MINUS, ort: true, text: "LV-Rahmen fast ausgeschöpft — jede Stunde mehr prüfen" });
   else if (o.lv.stand === "frei") achsen.push({ key: "lv", stand: STAND.NEUTRAL, ort: true, text: "LV-Rahmen: kein Alarm" });
   else achsen.push({ key: "lv", stand: STAND.UNGEMESSEN, ort: true, text: "LV-Rahmen nicht gemessen" });
+  const notation = notationAchse(name, { ctx, funktion, STAND }); if (notation) achsen.push(notation);   // 163 : AUS → null
   return achsen;
 }
 
 /** Ce qui pèse contre le candidat LUI-MÊME (les axes du lieu exclus). */
-export const eigeneMinus = (achsen) => achsen.filter((a) => !a.ort && a.stand === STAND.MINUS).length;
+export const eigeneMinus = (achsen) => achsen.filter((a) => !a.ort && a.stand === STAND.MINUS && a.gewicht == null).length;   // 163 : un axe à poids propre (Notation) compte à part
 /** Le poids du tri : un effet contraire mesuré pèse plus que tout inconnu ; un trajet inconnu passe après un trajet
  *  connu sans effet contraire, jamais devant (même règle que les heures : l'inconnu après le zéro). */
 export const wirkungsGewicht = (achsen) => eigeneMinus(achsen) * 10
-  + achsen.filter((a) => a.key === "weg" && a.stand === STAND.UNGEMESSEN).length;
+  + achsen.filter((a) => a.key === "weg" && a.stand === STAND.UNGEMESSEN).length
+  + achsen.reduce((n, a) => n + (a.gewicht != null && a.stand === STAND.MINUS ? Number(a.gewicht) || 0 : 0), 0);   // 163 : AUS → 0
 
 /** La raison du rang, en allemand, sans nombre technique. */
 export function begruendung(achsen, { rang, vorher } = {}) {
@@ -211,7 +214,7 @@ export function vorschlaegeNachWirkung(zeilen, { ctxFuer = null, welt = null } =
       return { zeile: z, i, achsen: [], offeneStunden: h.stunden == null ? null : h.stunden, rot: 0, leer: true };
     }
     const ort = ortsLage(welt, z.baustelle);
-    const achsen = kandidatAchsen(z.vorschlag, { ctx: ctxVon(z), adresse: z.adresse || "", ort });
+    const achsen = kandidatAchsen(z.vorschlag, { ctx: ctxVon(z), adresse: z.adresse || "", ort, funktion: z.funktion || "" });
     const amOrt = ortImRangAn() ? ortMinus(achsen, ort) : [];
     return { zeile: z, i, achsen, offeneStunden: 0, rot: wirkungsGewicht(achsen) + amOrt.length * ORT_GEWICHT, amOrt };
   });
