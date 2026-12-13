@@ -119,6 +119,14 @@ describe("① garde statique : aucune distribution neuve par l'addition des drol
     }
     expect(fehler).toEqual([]);
   });
+  it("le profil principal SANS le Träger choisi (zwilling_hp_hauptprofil) : seulement où il est juste (revu) — un profil sans titulaire principal resterait sans personne", () => {
+    // juste : le profil d'une PERSONNE qui porte une étape (Ablauf-Kontrolle). Tout droit ou toute lecture « par profil » doit
+    // passer par le Träger résolu (zwilling_verteil_profile / zwilling_hp_konto_profile / zwilling_hp_konten), qui commence par
+    // le choix de la propriétaire (Fuhrpark, Kraftstoff, Unterkunft, Fahrgemeinschaft, Statistiker n'ont pas de titulaire principal).
+    const ERLAUBT = { zwilling_ablauf_kontrolle: "le profil de la personne qui porte l'étape" };
+    const fehler = F.filter((x) => x.body.includes("zwilling_hp_hauptprofil(") && !ERLAUBT[x.name]).map((f) => `${f.datei} · ${f.name}`);
+    expect(fehler, "droit ou lecture par le seul profil principal : utiliser le Träger résolu").toEqual([]);
+  });
   it("client : un fichier NEUF qui lit `droles` fait rougir (revue avant d'entrer dans l'instantané)", () => {
     const jetzt = clientDateien().filter((f) => /\bdroles\b/.test(fs.readFileSync(path.join(CWD, f), "utf8"))).sort();
     expect(jetzt.filter((f) => !CLIENT_DROLES.includes(f)), "fichier client neuf qui lit droles").toEqual([]);
