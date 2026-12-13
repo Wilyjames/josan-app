@@ -63,8 +63,19 @@ Périmètre : `src/modules/zwillingRegler` (tout, dont mes 16 cas), `src/__tests
   (`etape5/ZwillingModulBand.jsx`) et de la **Kette** (`components/StundenKette.jsx`), fichiers que je n'ai pas touchés ;
   **mêmes 3 rouges sur la base HF1 `2c14212052`** (mesuré dans un worktree). Mesure clé par clé sur ma branche :
   **regler = identique à l'octet**, regelkreis = identique ; band, kette = différents (hérités).
+- Après renommage `zpl-*` et fusion de HF4 (`3bd764d438`), même périmètre sans les 10 autres bancs design : UTC 375 / 378,
+  Europe/Berlin 375 / 378 — les 3 mêmes rouges hérités, rien de neuf.
 - Bancs design : verts (mes 3 tailles hors échelle passées sur `--fs-*`, mes feuilles déclarées).
 - Lint : mes fichiers propres (les 4 avertissements `set-state-in-effect` de `ReglerSeite.jsx` existaient déjà).
+
+## Langage commun avec HF4 et D1 (message de Z1 en cours de route)
+- HF4 (`z1/hotfix-digzw-1213`) : **fusionnée** dans ma branche, sans conflit (`3bd764d438`).
+- D1 (`z1/d1-premium-zwilling-1213`) : D1 pose sa feuille `zp-*` (`premium/stil.js`, dans `<head>`). Ma première feuille
+  utilisait le même préfixe et le même chemin : **9 classes en collision** (`.zp`, `.zp-held`, `.zp-zahl`…). Corrigé
+  (`zpl-*`, fichiers `premium/leitstandStil.js` / `leitstandBausteine.jsx`) ; capture identique au pixel après renommage.
+  La fusion de D1 n'est **pas faite** : elle entre en conflit avec la fusion du jour (via HF1) sur
+  `etape4/ProfilRegelkreis.jsx` et `etape5/ZwillingModulBand.jsx` — fichiers de D1 / HF1, pas les miens ; je n'ai pas
+  tranché à leur place. Sur mes fichiers, seule la ligne de `design.klassen-existieren.test.js` est à combiner.
 
 ## Reste
 - `concept-reste-1213-aus` : 3 rouges hérités (bande + Kette d'avant HF1 / fusion), à signaler à HF1 / C-reste.
