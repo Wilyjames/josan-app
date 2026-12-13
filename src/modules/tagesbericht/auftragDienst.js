@@ -13,7 +13,7 @@
 // ============================================================
 import { tagesberichtRepository as repo, istFehler } from "./repository.js";
 import { auftragTodo, auftraegeMitAufgaben, uebernahmePatch } from "./auftrag.js";
-import { berlinTagPlus, heuteIso } from "../../lib/dates.js";
+import { berlinTagPlus, heuteIso } from "../../lib/dates.js"; import { fehlerKlartext } from "../../lib/fehlerKlartext.js";   // N1 (13.12)
 
 /** N1 (13.12) : la fenêtre que le serveur accepte (tagesbericht_auftraege_lesen : 60 jours en arrière, 7 en avant, jour de
  *  Berlin). Hors de cette fenêtre, la lecture ne part pas (22023 évité, compteur client_fehler du 01.12). */
@@ -44,7 +44,7 @@ async function koord() {
     },
   };
 }
-const fehlerText = (e, standard) => (e && typeof e.message === "string" && e.message.trim() ? e.message.trim() : standard);
+const fehlerText = (e, standard) => (e && typeof e.message === "string" && e.message.trim() ? fehlerKlartext(e.message.trim()) : standard);   // N1 : jamais le texte technique brut
 
 /** Les Aufträge d'un jour, joints aux todos. → { datum, quittung_stunden, auftraege, abteilungen, aufgabenGelesen }
  *  | { datum, auftraege: [], ausserhalb: true } (jour hors de la fenêtre du serveur : aucune lecture) | { fehler, code }.

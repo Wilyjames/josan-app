@@ -138,3 +138,16 @@ describe("③ josan_gedaechtnis_lesen : hors ligne, rien ne part ; reprise au re
     expect(lesungen()).toBe(3);
   });
 });
+
+describe("④ aucun texte technique brut dans les refus du Netz côté client", () => {
+  afterEach(() => { _bancClientSetzen(null); _bancKoordSetzen(null); });
+  it("auftragSenden : la tâche (koordination) tombe → phrase allemande, jamais « Failed to fetch » ni « TypeError »", async () => {
+    const { auftragSenden } = await import("../../modules/tagesbericht/auftragDienst.js");
+    _bancClientSetzen({ rpc: async () => ({ data: { id: "tba-n1", rolle: "qm", frist: "2026-12-14T10:00:00Z" }, error: null }) });
+    _bancKoordSetzen({ lesen: async () => { throw new TypeError("Failed to fetch"); }, speichern: async (t) => t, akteur: () => ({ drole: "chefin" }) });
+    const r = await auftragSenden({ id: "tba-n1", titel: "Prüfen", funktion: "f", frist: "2026-12-14T10:00:00Z" });
+    expect(r.schritt).toBe("aufgabe");
+    expect(r.fehler).not.toMatch(/Failed to fetch|TypeError/);
+    expect(r.fehler.length).toBeGreaterThan(5);
+  });
+});
