@@ -73,7 +73,9 @@ describe("② ③ la garde", () => {
     await H.ohne(Q1);
     expect(await H.als("chefin", setzen("glied:6"))).toMatchObject({ ziel: "glied:6" });
     expect(await H.als("chefin", setzen("bedingung:unterkunft"))).toMatchObject({ ziel: "bedingung:unterkunft" });
-    expect(await H.als("chefin", "select public.zwilling_q1_konzept_an() r")).toBe(false);
+    // Z1 13.12 (t6 q7c) : zwilling_q1_konzept_an est réservée à service_role (lue par zwilling_soll_setzen, security definer)
+    expect(await H.q("select public.zwilling_q1_konzept_an() r").then((r) => r[0].r)).toBe(false);
+    expect(await H.q("select has_function_privilege('authenticated', 'public.zwilling_q1_konzept_an()', 'execute') r").then((r) => r[0].r)).toBe(false);
   });
 
   it("clé AN : non mesuré → 23514, rien écrit ; mesuré → posé ; gesamt ; bedingung:* → 23514 ; zuruecksetzen permis ; le Leitstand aussi", async () => {

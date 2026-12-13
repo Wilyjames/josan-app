@@ -12,8 +12,8 @@ create or replace function public.zwilling_q1_konzept_an()
 returns boolean language sql stable security definer set search_path = '' as $$
   select coalesce((select value ->> 'zwilling:q1_konzept_1213' from public.app_config where key = 'read_from'), '') = 'an';
 $$;
-revoke all on function public.zwilling_q1_konzept_an() from public, anon;
-grant execute on function public.zwilling_q1_konzept_an() to authenticated, service_role;
+revoke all on function public.zwilling_q1_konzept_an() from public, anon, authenticated;   -- Z1 13.12 (t6 q7c) : convention du jour, service_role seul ; lue par zwilling_soll_setzen (security definer)
+grant execute on function public.zwilling_q1_konzept_an() to service_role;
 
 create or replace function public.zwilling_soll_setzen(p_ziel text, p_geste text, p_wert numeric default null, p_einheit text default null,
   p_abgeleitet jsonb default null)
