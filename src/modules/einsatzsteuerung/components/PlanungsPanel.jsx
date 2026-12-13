@@ -42,7 +42,7 @@ import { dayDate, isoDay } from "../../../lib/dates.js";
 import { zwillingBlaseLesen } from "../zwillingBlase.js";
 import { relaisStellen } from "../../smart/relaisRepository.js";   // SMART CH4 (12.11)
 // M1.ba-02 · F-BA02-01 : la Sollbesetzung manquante entre dans « Zu tun » (même règle que le rouge du plan).
-import { sollLueckenDerWoche, abgelehnteDerWoche } from "../sollZuTun.js"; import { r36An } from "../../zwillingRegler/r36/schalter.js"; import { useZwillingStand } from "../../zwillingRegler/etape5/zwillingStand.js"; import { vorschlaegeNachWirkung, lueckeInStunden, ortImRangAn } from "../../zwillingRegler/r36/klassement.js"; import { useLehrenFuerRang } from "../../zwillingRegler/r36/LehrenNebenan.jsx"; import VorschlagWirkung, { LueckeStunden } from "../../zwillingRegler/r36/VorschlagWirkung.jsx"; import AbdeckungSoll from "../../zwillingRegler/q3/AbdeckungSoll.jsx"; import { useEntwurfMelden } from "../../zwillingRegler/q3/entwurfStand.js";   // Z1 raccordement 3 (13.12) : clé zwilling:raccord_36_1213 (AUS : rien)   /* N4 13.12 · 203 suite : Erfahrung dans le brouillon (zwilling:ort_im_rang_1213, AUS : aucune lecture) */
+import { sollLueckenDerWoche, abgelehnteDerWoche } from "../sollZuTun.js"; import { r36An } from "../../zwillingRegler/r36/schalter.js"; import { useZwillingStand } from "../../zwillingRegler/etape5/zwillingStand.js"; import { vorschlaegeNachWirkung, lueckeInStunden, ortImRangAn } from "../../zwillingRegler/r36/klassement.js"; import { useLehrenFuerRang } from "../../zwillingRegler/r36/LehrenNebenan.jsx"; import VorschlagWirkung, { LueckeStunden } from "../../zwillingRegler/r36/VorschlagWirkung.jsx"; import AbdeckungSoll from "../../zwillingRegler/q3/AbdeckungSoll.jsx"; import AlleVorschlaege from "../../zwillingRegler/q3/AlleVorschlaege.jsx"; import { useEntwurfMelden } from "../../zwillingRegler/q3/entwurfStand.js";   // Z1 raccordement 3 (13.12) : clé zwilling:raccord_36_1213 (AUS : rien)   /* N4 13.12 · 203 suite : Erfahrung dans le brouillon (zwilling:ort_im_rang_1213, AUS : aucune lecture) */
 
 /** Ce que la phrase n'a pas dit, en mots. Des clés que `tt()` traduit. */
 const SATZ_FEHLT = {
@@ -580,7 +580,7 @@ export default function PlanungsPanel({
                     {r.zahl.vorgeschlagen} / {r.zahl.offen} {tt("offene Posten haben einen Vorschlag.")}
                     {r.zahl.leer ? ` ${r.zahl.leer} ${tt("bleiben offen.")}` : ""}
                   </p>
-                  {r36W ? <LueckeStunden luecke={lueckeInStunden(r.zeilen.filter((z) => !z.vorschlag))} /> : null}<AbdeckungSoll week={week} zeilen={r.zeilen} />{(r36W ? r36W.map((w) => w.zeile) : r.zeilen).map((z, zi) => {
+                  {r36W ? <LueckeStunden luecke={lueckeInStunden(r.zeilen.filter((z) => !z.vorschlag))} /> : null}<AbdeckungSoll week={week} zeilen={r.zeilen} /><AlleVorschlaege zeilen={r.zeilen.filter((z) => !z.vorschlag || !stand[schluessel(z)])} />{(r36W ? r36W.map((w) => w.zeile) : r.zeilen).map((z, zi) => {
                     const s = stand[schluessel(z)] || null;
                     return (
                       <article key={schluessel(z)} className={"pa2-karte" + (s && s.name ? " pa2-karte-fest" : "")} data-anker="planung.vorschlag-zeile">

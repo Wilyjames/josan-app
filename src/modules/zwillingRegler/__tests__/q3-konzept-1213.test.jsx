@@ -10,6 +10,7 @@
 //   ⑩ 147/169 : le plan envoyé fait relire le Fuhrpark (véhicules affectés aux besoins « Auto »), sinon « nicht gemessen ».
 //   ⑪ 167 : une Schicht relie personne, chantier, position du LV, LN et heures (drill-down de la Kette).
 //   ⑫ 138 / O6 : la Bilanz « Gerettete Stunden » mesure les heures sur les Schichten du plan, plus seulement les cas.
+//   ⑬ 135 / O3 : Personal, Material et Fahrgemeinschaft dans UNE liste rangée par heures en jeu (Planungsassistent).
 // ============================================================
 import { describe, it, expect, vi, afterEach } from "vitest";
 import fs from "node:fs";
@@ -530,5 +531,71 @@ describe("⑫ 138 / O6 — la Bilanz « Gerettete Stunden » mesure les heures s
     expect(k).toMatch(/<GerettetPremium g=\{g\} zusatz=\{<BilanzPlanZeile g=\{g\} \/>\} \/> : <GerettetPremium g=\{g\} \/>/);   // premium : la ligne dans la carte
     expect(lies("src/modules/zwillingRegler/premium/R36Premium.jsx")).toMatch(/export function GerettetPremium\(\{ g, zusatz = null \}\)/);
     expect(lies("src/modules/zwillingRegler/q3/bilanzPlan.js")).toMatch(/import \{ stundenFuerFakt \} from "\.\.\/conceptReste\/effekt\.js";/);
+  });
+});
+
+describe("⑬ 135 / O3 — Personal, Material et Fahrgemeinschaft dans une seule liste rangée par effet", () => {
+  // KW51 : lundi 14.12, Baustelle Nord du lundi au vendredi, deux personnes, 06:00–14:00 (7,5 h nettes) : 10 Schichten, 75 h.
+  const WOCHE = () => {
+    const days = Array.from({ length: 7 }, (_, d) => (d < 5 ? { uhrzeit: "06:00-14:00" } : {}));
+    const pd = (n) => ({ perDay: Object.fromEntries([0, 1, 2, 3, 4].map((d) => [d, { gemeldet: n, funktion: "100" }])) });
+    return { tag: "KW51-erfunden", monday: "2026-12-14", blocks: [{ titles: Array(7).fill("Baustelle Nord"), days, pers: [pd("Testperson A"), pd("Testperson B")] }] };
+  };
+  const ZEILEN = [{ datum: "2026-12-15", baustelle: "Baustelle Nord", funktion: "Sipo", vorschlag: "Testperson C", uhrzeit: "06:00-14:00" },
+    { datum: "2026-12-16", baustelle: "Baustelle Süd", funktion: "Sipo", uhrzeit: "06:00-18:00" }];
+  const MAT = [{ key: "rueckgabe|w1", typ: "rueckgabe_faellig", titel: "Warnleuchte von „Baustelle Nord“ zurückholen", baustelle: "Baustelle Nord" },
+    { key: "rueckgabe|w2", typ: "rueckgabe_faellig", titel: "Absperrgitter von „Baustelle West“ zurückholen", baustelle: "Baustelle West" }];
+  const FG = [{ id: "fgv-1", datum: "2026-12-14", baustelle: "Baustelle Nord", status: "Vorschlag", fahrer: { name: "Testperson B" } },
+    { id: "fgv-2", datum: "2026-12-15", baustelle: "Baustelle Nord", status: "Bestätigt" }, { id: "fgv-3", datum: "2027-02-01", baustelle: "Baustelle Nord", status: "Vorschlag" }];
+  const D = { heute: "2026-12-14", weeks: [WOCHE()], material: { vorschlaege: MAT, inventar: [], bewegungen: [] }, fahrgemeinschaft: FG };
+
+  it("pur : une liste, la même mesure (heures des Schichten planifiées), le tri du jumeau ; ouvert seulement, dans les 14 jours", async () => {
+    await lade({ [Q3]: "an" });
+    const A = await import("../q3/AlleVorschlaege.jsx");
+    const st = A.alleRechnen(D, ZEILEN);
+    expect(st.eintraege.map((e) => [e.modul, e.stunden])).toEqual([["material", 75], ["fahrgemeinschaft", 15], ["personal", 12], ["personal", 8], ["material", 0]]);
+    expect(st.quellen).toEqual({ personal: { gelesen: true, anzahl: 2, stunden: 20 }, material: { gelesen: true, anzahl: 2, stunden: 75 }, fahrgemeinschaft: { gelesen: true, anzahl: 1, stunden: 15 } });
+    const L = await import("../q3/alleVorschlaege.js");
+    expect(st.eintraege.map((e) => L.eintragWirkung(e).replace(/ /g, " "))).toEqual(["Betrifft 10 Schichten · 75 Std.", "Betrifft 2 Schichten · 15 Std.", "12 Std. offen", "8 Std. gedeckt", "Keine geplante Schicht in den nächsten 14 Tagen"]);
+    expect(st.eintraege.map((e) => e.titel)).toEqual(["Warnleuchte von „Baustelle Nord“ zurückholen", "Fahrgemeinschaft nach Baustelle Nord · Fahrer Testperson B", "Posten offen: Baustelle Süd", "Testperson C → Baustelle Nord", "Absperrgitter von „Baustelle West“ zurückholen"]);
+  });
+
+  it("pur : jamais un zéro inventé — plan non lu = heures inconnues (rangées après) ; module non lu = « nicht gelesen »", async () => {
+    await lade({ [Q3]: "an" });
+    const A = await import("../q3/AlleVorschlaege.jsx");
+    const L = await import("../q3/alleVorschlaege.js");
+    const ohnePlan = A.alleRechnen({ ...D, weeks: null }, ZEILEN);
+    expect(ohnePlan.eintraege.slice(0, 2).map((e) => e.modul)).toEqual(["personal", "personal"]);   // le brouillon porte ses heures
+    expect(ohnePlan.eintraege.filter((e) => e.modul !== "personal").every((e) => e.stunden == null)).toBe(true);
+    expect(L.eintragWirkung(ohnePlan.eintraege[2])).toBe("Wirkung nicht gemessen");
+    const blind = A.alleRechnen({ heute: "2026-12-14", weeks: null, material: null, fahrgemeinschaft: null }, null);
+    expect(blind.quellen).toEqual({ personal: { gelesen: false, anzahl: 0, stunden: null }, material: { gelesen: false, anzahl: 0, stunden: null }, fahrgemeinschaft: { gelesen: false, anzahl: 0, stunden: null } });
+    expect(blind.eintraege).toEqual([]);
+  });
+
+  it("AUS : aucun nœud, aucune lecture ; AN : la carte en allemand, sources dites", async () => {
+    await lade({});
+    let gelesen = 0;
+    const A0 = await import("../q3/AlleVorschlaege.jsx");
+    A0.alleVorschlaegeLeserSetzen(() => { gelesen += 1; return D; });
+    expect(r(h(A0.default, { zeilen: ZEILEN }))).toBe("");
+    expect(gelesen).toBe(0);
+    await lade({ [Q3]: "an" });
+    const A = await import("../q3/AlleVorschlaege.jsx");
+    const html = r(h(A.AlleVorschlaegeKarte, { stand: A.alleRechnen(D, ZEILEN) })).replace(/ /g, " ");
+    for (const t of ["Alle Vorschläge nach Wirkung", "5 Vorschläge", "Personal <b>2 · 20 Std.</b>", "Material <b>2 · 75 Std.</b>", "Fahrgemeinschaft <b>1 · 15 Std.</b>",
+      "Betrifft 10 Schichten · 75 Std.", "Posten offen: Baustelle Süd", "16.12. · Sipo"]) expect(html).toContain(t);
+    const blind = r(h(A.AlleVorschlaegeKarte, { stand: A.alleRechnen({ heute: "2026-12-14", weeks: [WOCHE()], material: null, fahrgemeinschaft: null }, ZEILEN) }));
+    expect(blind).toContain("nicht gelesen");
+  });
+
+  it("l'hôte : une ligne dans PlanungsPanel (l'import accolé, la carte après A1) ; les lectures partagent les clés des modules", () => {
+    const p = lies("src/modules/einsatzsteuerung/components/PlanungsPanel.jsx");
+    expect(p).toMatch(/<AbdeckungSoll week=\{week\} zeilen=\{r\.zeilen\} \/><AlleVorschlaege zeilen=\{r\.zeilen\.filter\(\(z\) => !z\.vorschlag \|\| !stand\[schluessel\(z\)\]\)\} \/>/);
+    expect(p).toMatch(/import AbdeckungSoll from "\.\.\/\.\.\/zwillingRegler\/q3\/AbdeckungSoll\.jsx"; import AlleVorschlaege from "\.\.\/\.\.\/zwillingRegler\/q3\/AlleVorschlaege\.jsx";/);
+    const c = lies("src/modules/zwillingRegler/q3/AlleVorschlaege.jsx");
+    expect(c).toContain('queryKey: ["material", "inventar"]');
+    expect(c).toContain('queryKey: ["fahrgemeinschaft", "vorschlaege"]');
+    expect(lies("src/modules/zwillingRegler/q3/alleVorschlaege.js")).toMatch(/import \{ materialVorschlaegeNachWirkung, EFFEKT_TAGE \} from "\.\.\/\.\.\/material\/vorschlagEffekt\.js";/);
   });
 });

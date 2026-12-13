@@ -20,6 +20,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { LEHREN_QK } from "../../../../lib/erfahrung/repository.js";
 import { abdeckungLeserSetzen } from "../../q3/AbdeckungSoll.jsx";
 import { bilanzPlanLeserSetzen } from "../../q3/BilanzPlan.jsx";
+import { alleVorschlaegeLeserSetzen } from "../../q3/AlleVorschlaege.jsx";
 
 const q = new URLSearchParams(location.search);
 setDemo(true);
@@ -32,6 +33,15 @@ const s = document.createElement("style"); s.textContent = css; document.head.ap
 const PLAN3 = [["e1", "s-1", "2026-12-08", 7.5, "Testperson A", "Baustelle Nord"], ["e2", "s-2", "2026-12-08", 7.5, "Testperson B", "Baustelle Nord"], ["e3", "s-3", "2026-12-09", 8, "Testperson A", "Baustelle Süd"]]
   .map(([id, sid, iso, stunden, name, baustelle]) => ({ id, sid, iso, stunden, name, baustelle, geplant: true }));
 bilanzPlanLeserSetzen(async () => (q.get("plan") === "0" ? null : PLAN3));
+// Q3 · 135/O3 (?q3=1, v=vorschlag) : un plan de deux semaines (inventé), deux Vorschläge Material, deux Fahrgemeinschaften ; ?quellen=0 : rien de lu.
+const PLANW = (monday, titel, n) => ({ tag: `KW-${monday}`, monday, blocks: [{ titles: Array(7).fill(titel), days: Array.from({ length: 7 }, (_, d) => (d < 5 ? { uhrzeit: "07:00-15:30" } : {})),
+  pers: Array.from({ length: n }, (_, k) => ({ perDay: Object.fromEntries([0, 1, 2, 3, 4].map((d) => [d, { gemeldet: `Testperson ${k + 1}`, funktion: "100" }])) })) }] });
+alleVorschlaegeLeserSetzen(async () => (q.get("quellen") === "0" ? { heute: "2026-12-14", weeks: null, material: null, fahrgemeinschaft: null } : {
+  heute: "2026-12-14", weeks: [PLANW("2026-12-14", "Baustelle Nord", 3), PLANW("2026-12-21", "Baustelle Ost", 2)],
+  material: { inventar: [], bewegungen: [], vorschlaege: [{ key: "r|1", typ: "rueckgabe_faellig", titel: "Warnleuchten von „Baustelle Ost“ zurückholen", baustelle: "Baustelle Ost" },
+    { key: "r|2", typ: "rueckgabe_faellig", titel: "Absperrgitter von „Baustelle West“ zurückholen", baustelle: "Baustelle West" }] },
+  fahrgemeinschaft: [{ id: "fg1", datum: "2026-12-15", baustelle: "Baustelle Nord", status: "Vorschlag", fahrer: { name: "Testperson 2" } },
+    { id: "fg2", datum: "2026-12-22", baustelle: "Baustelle Ost", status: "Vorschlag", fahrer: { name: "Testperson 5" } }] }));
 const BILANZ3 = q.get("q3") === "1" ? { bilanz: { angenommen: { gelesen: true, liste: [{ id: "a", stunden: 3 }, { id: "b" }, { id: "c", baustelle: "Baustelle Nord", tag: "2026-12-08" }, { id: "d" }] } },
   vorher: [{ id: "b", sid: "s-3", person: "Testperson A" }] } : { bilanz: { angenommen: { gelesen: true, liste: [{ id: "a" }, { id: "b" }, { id: "c" }] } }, vorher: [{ id: "a" }] };
 abdeckungLeserSetzen(async () => (q.get("soll") === "start" ? { fehler: true, code: "55000" } : { soll: [{ ziel: "glied:2", wert: 0.95, einheit: "anteil", art: "bestaetigt", stand: "2026-12-12T08:00:00Z" }] }));

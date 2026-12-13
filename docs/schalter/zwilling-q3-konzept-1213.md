@@ -94,6 +94,19 @@ chapitres 7 et 8 (organes, raccordements, grands groupes), trouvé par le contre
   `q3/BilanzPlan.jsx` ; `r36/BilanzStunden.jsx` (import, crochet, calcul, ligne) ; `premium/R36Premium.jsx`
   (`GerettetPremium` accepte `zusatz`, absent = hier). Scène : `raccord36.html?v=lage&q3=1` (`&prem=1`, `&plan=0`).
 
+- **Lignes 135 et O3 (ch. 7, organe « propositions classées pour le régulateur ») — une seule liste, rangée par effet** :
+  N4 rangeait les Vorschläge Material par effet dans le module Material (`material/vorschlagEffekt.js`, fusionné ici le
+  13.12, 704e3ca947) ; le Planungsassistent ne rangeait que le personnel. AN : dans l'onglet « Vorschlag », après la carte
+  A1, « Alle Vorschläge nach Wirkung » met dans UNE liste les lignes du brouillon (candidat proposé ou poste vide, heures de
+  la Schicht, `stundenSumme`), les Vorschläge Material (mesure de N4 telle quelle : Schichten planifiées des 14 jours au
+  chantier) et les Fahrgemeinschaften encore proposées dans les 14 jours (Schichten planifiées du chantier ce jour-là),
+  rangées par `nachEffektSortieren` (le tri du jumeau). Une source non lue = « nicht gelesen », jamais zéro ; plan non lu =
+  heures inconnues, rangées après. Lectures : `conceptPlanLesen`, `["material","inventar"]`,
+  `["fahrgemeinschaft","vorschlaege"]` (les clés des modules, relues par A8 à l'envoi). Netz et Notation ne sont pas dans la
+  liste (aucune proposition mesurable en heures dans l'app). Fichiers : `q3/alleVorschlaege.js`, `q3/AlleVorschlaege.jsx` ;
+  `einsatzsteuerung/components/PlanungsPanel.jsx` (l'import accolé à celui d'A1, la carte après A1). Scène :
+  `raccord36.html?v=vorschlag&q3=1` (`&quellen=0` : rien de lu).
+
 **Bancs** : `src/modules/zwillingRegler/__tests__/q3-konzept-1213.test.jsx`. Scènes : `zwillingRegler/__tests__/browser/raccord36.html?v=assistent&q3=1`, `raccord36.html?v=vorschlag&q3=1` (`&soll=start` : lecture tombée), `zwillingRegler/__tests__/browser/q3.html?v=mitgezogen|imvorschlag` (`&dark=1`, `&an=0`).
 Scène O2 : `zwillingRegler/etape6/__tests__/browser/vorausblick.html?s=o2`.
 Captures : `docs/z1-rapports/captures-q3k-1213/`.
