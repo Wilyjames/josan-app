@@ -84,7 +84,7 @@ Plus, en pose 2 : les migrations 640100 à 640700 du 3e tour de `zwilling:q6_kon
 
 ## Pose 2 — état exact sur la fusion
 
-Contrôle sur `z1/zwilling-fusion-1213` @71c11dfa94 (même méthode). Une clé « pas encore fusionnée » attend l'entrée de sa branche ; sa pose 2 ne peut pas partir sans elle.
+Contrôle sur `z1/zwilling-fusion-1213` @6ad0172098 (même méthode). Une clé « pas encore fusionnée » attend l'entrée de sa branche ; sa pose 2 ne peut pas partir sans elle.
 
 | rang | clé | code sur la fusion | fiche sur la fusion | migrations de la fusion qui nomment la clé | remarque |
 |---|---|---|---|---|---|
@@ -205,7 +205,7 @@ Toutes additives, à poser avant d'allumer les clés de la pose 2, dans l'ordre 
 - `20261213740200_zwilling_q1_soll_garde.sql`
 - `20261213750000_q7w_search_path_rest.sql`
 
-### Séquence prête — pose 2 depuis la fusion @71c11dfa94
+### Séquence prête — pose 2 depuis la fusion @6ad0172098
 
 Préparation seulement : rien n'est posé ni allumé par cette session.
 
