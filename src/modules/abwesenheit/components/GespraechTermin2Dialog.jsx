@@ -9,7 +9,7 @@
 //  Ouverte hors de l'arbre de l'app (gespraechTerminFrage.js, gespraechTermin2Fragen) : App.jsx n'est pas touché.
 // ============================================================
 import { useEffect, useRef, useState } from "react";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import DatumZeitFeld from "../../../components/DatumZeitFeld.jsx"; import ZeitFeld from "../../../components/ZeitFeld.jsx";   // N4 (13.12, app-A MOYEN) : plus de datetime-local / time natifs
 import { clean } from "../../../lib/format.js";
 import { gespraechMaEingabe } from "../gespraechTermin.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : jamais de <select> natif (M13, 03.12 : le choix du compte était revenu natif)
@@ -63,10 +63,10 @@ export default function GespraechTermin2Dialog({ modus = "wahl", name = "", kont
             </JosanWahl>
           </>}
           <label className="lbl" htmlFor="gespraech-termin2-beginn">{tt("Datum und Uhrzeit")}</label>
-          <input id="gespraech-termin2-beginn" ref={wahl ? null : ersterRef} className="inp frage-voll" type="datetime-local" value={lokal}
+          <DatumZeitFeld id="gespraech-termin2-beginn" ref={wahl ? null : ersterRef} className="frage-voll" value={lokal}
             onChange={(e) => { setLokal(e.target.value); setFehler(""); }} data-anker="gespraech-termin2-beginn" />
           <label className="lbl" htmlFor="gespraech-termin2-ende">{tt("Ende (optional)")}</label>
-          <input id="gespraech-termin2-ende" className="inp frage-voll" type="time" value={bis}
+          <ZeitFeld id="gespraech-termin2-ende" className="inp frage-voll" value={bis}
             onChange={(e) => { setBis(e.target.value); setFehler(""); }} data-anker="gespraech-termin2-ende" />
           <label className="lbl" htmlFor="gespraech-termin2-ort">{tt("Ort (optional)")}</label>
           <input id="gespraech-termin2-ort" className="inp frage-voll" maxLength={GESPRAECH_ORT_MAX} value={ort}
