@@ -137,7 +137,36 @@ Sur tous les écrans mesurés :
 
 ## Contrôle après correction
 
-(rempli après le passage de contrôle — voir ci-dessous)
+Nouveau build (branche fusionnée avec `z1/zwilling-fusion-1213` @095a96c556), mêmes 12 clés, 6 passages : chefin 390 / 1440 / 1920, einsatzleiter 1440, master 1440, MA 390, clair et sombre.
+
+- Débordement de page : 0 (largeur de défilement = largeur d'écran partout).
+- Texte technique, `<select>`, `<input type="date">` : 0.
+- Chevauchement entre kits : 0. Console : 0 erreur, 0 réponse en erreur.
+- Restent seulement deux sortes de signalements, relus sur capture :
+  - la barre du bas fixe, le bouton Josan et la plaquette « STAGING · TEST » passent sur le contenu dans la capture pleine page. C'est un artefact de capture : à l'écran, ces éléments restent en bas de la fenêtre ;
+  - MA 390, « Ab morgen » : le nom du lieu est coupé proprement (« Karls… ») ; le détecteur voit la boîte du texte avant la coupe.
+- Les zones larges (`zentrale-glieder` +3 px, matrice des Berichte, onglets Josan) défilent dans leur propre conteneur ; la page ne déborde pas. Ces zones étaient déjà ainsi avant la revue.
+- Textes vérifiés sur le nouveau build :
+  - Leitstand : « 7,5 h · kein Verlust · 15,5 h offen » ;
+  - Vorwoche : « nicht gemessen » ;
+  - Bedingungen : « 21 Fälle · 1 offen · ohne Stundenbezug » ;
+  - Glieder : « Bestätigt bremst », 4 maillons « nicht gemessen » ;
+  - DigZw : « Noch nichts gemessen » ;
+  - Fristen : Held empilé ;
+  - Mein Zwilling : carte Regler stylée.
+- L'analyseur de zéros suspects ne trouve plus rien.
+
+### Zéro rouge (demande du 13.12, avant la revue)
+
+| Banc | Cause | Correction |
+|---|---|---|
+| t18-worker-tabellen-pglite | déjà vert sur la base 095a96c556 (corrigé en amont dans la fusion) | aucune |
+| concept-reste-1213-aus | déjà vert sur la base (références refaites en amont, 2fb5873249 / ca68260bbb) | aucune |
+| a16c-ordre-de-pose-1204-pglite | le monde B rejouait des migrations datées après la pose (20261208034200, 20261213120000) avant de reposer int6/int7, qui les écrasaient | ces migrations sont rejouées après (01ef7f1a27) |
+| g6-inverse-gardes-1204-pglite | 20261213200000 a besoin des fonctions d'int5 (garde 42883 : le monde SANS plantait, les 5 tests sautaient) et 20261213120000 redéfinit une fonction de la pose | les deux mondes sont construits jusqu'à la fin de la pose testée (`bis`) (01ef7f1a27) |
+| design.schrift-einheitlich (rouge en plus, venu de la fusion) | `ClientFehlerTafel.jsx` : `fontSize: 12` | `var(--fs-sm)` (01ef7f1a27) |
+
+Aucune migration réécrite, rien sous lohn, App.jsx inchangé.
 
 ## Bancs
 
