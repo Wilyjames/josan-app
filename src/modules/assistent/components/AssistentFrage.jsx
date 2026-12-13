@@ -177,7 +177,7 @@ const FELD_WORT = Object.freeze({
 function VerstandenLeiste({ eintrag, onKorrektur }) {
   const [offen, setOffen] = useState(null);
   const [wert, setWert] = useState("");
-  const liste = (eintrag && eintrag.e && Array.isArray(eintrag.e.verstanden)) ? eintrag.e.verstanden : [];
+  const liste = (eintrag && eintrag.e && Array.isArray(eintrag.e.verstanden)) ? eintrag.e.verstanden.filter((x) => !(eintrag.e.antwort && eintrag.e.antwort.art === "wissen" && ["verb", "objekt", "bedingung"].includes(x.feld))) : [];   // JOSAN VOLL (Z1, 13.12.2026) : une réponse de domaine ne montre pas « Gemeint: wo » ni « Thema: ln » (le domaine ne les lit pas) ; la date, la personne, le lieu restent
   if (!liste.length) return null;
 
   const korrigieren = (fall) => {

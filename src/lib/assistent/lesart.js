@@ -46,6 +46,7 @@ export const BLOCK_TITEL = Object.freeze({
   wirksamkeit_offen: "Wirksamkeit zu prüfen",
   auffaellig: "Auffällige Werte",
   schritte: "Schritte",
+  beispiele: "Beispiele",   // JOSAN VOLL (Z1, 13.12.2026) : « Was kannst du? »
   fakten: "Fakten",
 });
 

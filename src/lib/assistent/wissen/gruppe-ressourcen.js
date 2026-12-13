@@ -365,7 +365,7 @@ function leseUnterkunft(p, welt) {
     return { text: `${txt(u.name) || "Unterkunft"}${u.baustelle ? ` (${txt(u.baustelle)})` : ""}: ${k} von ${b} Betten belegt, ${Math.max(0, b - k)} frei`, ziel };
   });
   const kopf = `${zahlWort(uk.length, "Unterkunft", "Unterkünfte")} mit ${betten} Betten: heute ${belegt} belegt, ${Math.max(0, betten - belegt)} frei.`;
-  if (hat(p, ABSICHT.ZAEHLEN)) return antwort(kopf, [], { ziel });
+  if (hat(p, ABSICHT.ZAEHLEN)) return antwort(kopf, uk.length > 1 ? zeilen : [], { ziel });   // plusieurs maisons : où sont les lits libres
   if (p.ueberblick) return ueberblickAntwort(kopf, [], ziel);
   return antwort(kopf, zeilen, { ziel });
 }
