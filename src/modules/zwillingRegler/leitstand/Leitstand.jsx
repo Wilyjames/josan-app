@@ -16,14 +16,15 @@ import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { dayDate, isoDay } from "../../../lib/dates.js";
-import { SOLL_QUELLEN, bedingungenMessen, sollJeGlied, frische, frischeText } from "../stundenKette.js";
+import { SOLL_QUELLEN, bedingungenMessen, bedingungsEinsaetze, sollJeGlied, frische, frischeText } from "../stundenKette.js";
 import { REGEL_ANKER } from "../anker.js";
 import { katalogProfileFuerRegel } from "../stand.js";
-import { ketteVoll, verlusteJeGlied, anteileAusHistorie, sollJeGliederVoll, profilSollAusGesamt } from "./kette.js";
-import { ausnahmen, zustandKacheln, ZEITRAEUME, zeitraumFenster } from "./ausnahmen.js";
+import { ketteVoll, verlusteJeGlied, anteileAusHistorie, sollJeGliederVoll, profilSollAusGesamt, gliedAnzeige } from "./kette.js";
+import { wahrheitAn } from "../kettePremium/wahrheit.js";
+import { ausnahmen, zustandKacheln, ZEITRAEUME, zeitraumFenster, ausnahmenDeckel } from "./ausnahmen.js";
 import { leitstandPorten, refusText, useLeitstandDaten } from "./laden.js";
 import { leitstandAn } from "./schalter.js";
-import { premiumUeberallAn } from "../premium/schalter.js"; import LeitstandPremium from "../premium/LeitstandPremium.jsx";   // Z1 D1 (13.12)
+import { premiumUeberallAn } from "../premium/schalter.js"; import LeitstandPremium from "../premium/LeitstandPremium.jsx"; import { VorwocheUebungTor } from "../uebung/VorwocheUebung.jsx";   // Z1 D1 (13.12)
 
 export const LS_TITEL = "Leitstand";
 const nf = (x, d = 1) => new Intl.NumberFormat("de-DE", { maximumFractionDigits: d }).format(x);
@@ -131,13 +132,20 @@ export function LeitstandAnsicht({ daten, faelle = [], heute, jetzt = new Date()
   const r = useMemo(() => {
     if (!daten || !Array.isArray(daten.weeks)) return null;
     const w = daten.weeks.filter((x) => isoVonWoche(x) === fenster.montag);
-    const v = ketteVoll(w, { lnState: daten.lnState, istState: daten.istState, projekte: daten.projekte, bis: fenster.bis, stand: daten.stand, vorschau: fenster.vorschau, historie: daten.historie });
-    const bed = bedingungenMessen(faelle, v.einsaetze);
-    const soll = sollJeGliederVoll(daten.soll ? daten.soll.soll : [], anteileAusHistorie(daten.historie ? daten.historie.zeilen : []), { gemessen: v.gemessen });
-    const aus = ausnahmen(faelle, { einsaetze: v.einsaetze, katalogProfile: (regel) => katalogProfileFuerRegel(regel) });
-    const gewichte = profilSollAusGesamt(v.kette, soll, bed);
-    return { ...v, bed, soll, aus, gewichte, kacheln: zustandKacheln({ kette: v.kette, bed, aus }) };
-  }, [daten, faelle, fenster.montag, fenster.bis, fenster.vorschau]);
+    const v = ketteVoll(w, { lnState: daten.lnState, istState: daten.istState, projekte: daten.projekte, bis: fenster.bis, stand: daten.stand, vorschau: fenster.vorschau, wahr: daten.wahr || null, historie: daten.historie });   // MESURE · ligne 53 : historie
+    const q1 = q1Rechnen(daten, faelle, v, heute);   // Q1 (zwilling:q1_konzept_1213) : System, rang 3, goulot, bilan ; AUS : null
+    const fq = q1 ? q1.faelle : faelle;
+    // fix:stundenkette_wahrheit_1213 : la file pas lue (faelle null) → « nicht gemessen », jamais « in Ordnung » ; AUS : comme hier
+    const ungelesen = faelle == null && wahrheitAn();
+    // HF1 ligne C #34 (fix:stundenkette_wahrheit_1213) : une condition bloque des heures À VENIR — les 4 semaines qui suivent,
+    // comme la Kette der Stunde (hier : les jours échus de la période). La Vorwoche reste la semaine rejouée.
+    const bedPlan = wahrheitAn() && zeitraum !== "vorwoche" ? bedingungsEinsaetze(daten.weeks, heute, { lnState: daten.lnState, stand: daten.stand || null }) : v.einsaetze;
+    const bed = ungelesen ? bedingungenMessen([], bedPlan).map((b) => ({ ...b, faelle: null, stunden: null, ungelesen: true })) : bedingungenMessen(fq || [], bedPlan);
+    const soll = sollJeGliederVoll(daten.soll ? daten.soll.soll : [], anteileAusHistorie(daten.historie ? daten.historie.zeilen : []), { gemessen: v.gemessen, ...(q1 ? { fristen: q1.fristen, vertrag: q1.vertrag } : {}) });
+    const aus = ausnahmen(fq, { einsaetze: v.einsaetze, fenster: { montag: fenster.montag, bis: fenster.bis }, deckel: ausnahmenDeckel(v.kette), katalogProfile: (regel) => katalogProfileFuerRegel(regel), engpass: q1 ? q1.engpass : null });
+    const gewichte = profilSollAusGesamt(v.kette, soll, q1 ? [...bed, q1.organisation] : bed);
+    return { ...v, bed, soll, aus, gewichte, kacheln: zustandKacheln({ kette: v.kette, bed, aus, faelleGelesen: !ungelesen }), ...(q1 ? { bilanz: q1.bilanz } : {}) };
+  }, [daten, faelle, fenster.montag, fenster.bis, fenster.vorschau, heute, zeitraum]);
   if (premiumUeberallAn()) return <LeitstandPremium s={{ daten, r, faelle, jetzt, darf, P, neu, onGehZu, zeitraum, setZeitraum, offen, setOffen, entwurf, setEntwurf, laeuft, setLaeuft, meldung, setMeldung }} />;   // Z1 D1 : zwilling:premium_ueberall_1213 — AUS : la suite, d'hier
 
   const huelle = (kind) => (
@@ -194,6 +202,7 @@ export function LeitstandAnsicht({ daten, faelle = [], heute, jetzt = new Date()
           </li>
         ))}
       </ul>
+      {r.bilanz ? <BilanzSchluss bilanz={r.bilanz} /> : null}{/* Q1 #33 (zwilling:q1_konzept_1213) — AUS : rien */}
       <ol className="zlv-kette" aria-label={tt("Die sieben Glieder")}>
         {kette.glieder.map((g) => {
           const s = soll[g.nr];
@@ -203,8 +212,9 @@ export function LeitstandAnsicht({ daten, faelle = [], heute, jetzt = new Date()
               <button type="button" className="zlv-glied" aria-pressed={offen === g.nr} data-glied={g.key} {...(kette.engpass === g.nr ? { "data-engpass": "" } : {})}
                 onClick={() => { setOffen(offen === g.nr ? null : g.nr); setEntwurf(""); setMeldung(null); }}>
                 <span className="zlv-gk"><span>{tt(g.label)}</span><span className="zlv-nr">{g.nr}</span></span>
-                {g.gemessen ? <span className="zlv-ist">{fmt(g.wirksam)}</span> : <span className="zlv-ist" data-leer="">{tt("nicht gemessen")}</span>}
-                {g.gemessen && g.nr > 1 ? <span className="zlv-verl" {...(g.verlust ? {} : { "data-null": "" })}>{g.verlust ? `− ${fmt(g.verlust)}` : tt("ohne Verlust")}</span> : null}
+                {g.offen > 0 ? <span className="zlv-ist">{fmt(g.ist)}</span> : g.gemessen ? <span className="zlv-ist">{fmt(g.wirksam)}</span> : <span className="zlv-ist" data-leer="">{tt("nicht gemessen")}</span>}
+                {g.offen > 0 && g.nr > 1 ? <span className="zlv-verl" data-offen="" {...(g.verlust ? {} : { "data-null": "" })}>{tt(gliedAnzeige(g, fmt).fuss)}</span>
+                  : g.gemessen && g.nr > 1 ? <span className="zlv-verl" {...(g.verlust ? {} : { "data-null": "" })}>{g.verlust ? `− ${fmt(g.verlust)}` : tt("ohne Verlust")}</span> : null}
                 <span className="zlv-meta">
                   {kette.engpass === g.nr ? <span className="zlv-marke" data-ton="engpass">{tt("Engpass")}</span> : null}
                   {g.geschaetzt ? <span className="zlv-marke" data-ton="info">{tt("geschätzt")}</span> : null}
@@ -220,7 +230,7 @@ export function LeitstandAnsicht({ daten, faelle = [], heute, jetzt = new Date()
         <div className="zlv-detail" data-anker="zwilling.leitstand.detail" data-glied={sel.key}>
           <h3>{sel.nr}. {tt(sel.label)} · {tt(sel.modul)} · {tt(profilName(sel.profil))}</h3>
           {sel.gemessen
-            ? <p>{tt("Ist")}: <b>{fmt(sel.wirksam)}</b>{sel.quelle ? ` · ${tt("Quelle")}: ${tt(sel.quelle)}` : ""}{sel.nr > 1 ? ` · ${tt("Verlust")}: ${fmt(sel.verlust)}` : ""}</p>
+            ? <p>{tt("Ist")}: <b>{fmt(sel.offen > 0 ? sel.ist : sel.wirksam)}</b>{sel.offen > 0 ? ` · ${tt("noch offen")}: ${fmt(sel.offen)}` : ""}{sel.quelle ? ` · ${tt("Quelle")}: ${tt(sel.quelle)}` : ""}{sel.nr > 1 ? ` · ${tt("Verlust")}: ${fmt(sel.verlust)}` : ""}</p>
             : <p>{tt("Dieses Glied wird in diesem Zeitraum nicht gemessen — es zählt weder als Verlust noch als erfüllt.")}</p>}
           <div className="zlv-drei">
             <div>
@@ -275,7 +285,7 @@ export function LeitstandAnsicht({ daten, faelle = [], heute, jetzt = new Date()
                 <li key={a.regel} data-regel={a.regel}>
                   <div className="zlv-aus-kopf">
                     <b>{tt(a.text)}{a.faelle > 1 ? ` (${a.faelle})` : ""}</b>
-                    {a.stunden != null ? <span>{a.stundenArt === "geschaetzt" ? "≈ " : ""}{fmt(a.stunden)}</span> : <span data-art="faelle">{a.faelle} {tt(a.faelle === 1 ? "Fall" : "Fälle")}</span>}
+                    {a.stunden != null ? <span>{a.gedeckelt ? "≤ " : a.stundenArt === "geschaetzt" ? "≈ " : ""}{fmt(a.stunden)}</span> : <span data-art="faelle">{a.faelle} {tt(a.faelle === 1 ? "Fall" : "Fälle")}</span>}
                   </div>
                   <span className="zlv-meta">{a.profile.map((p) => <span key={p} className="zlv-marke">{tt(profilName(p))}</span>)}<AusnahmeAlter faelle={faelle} regel={a.regel} heute={heute} /></span>
                   <div className="zlv-reihe">
@@ -287,7 +297,7 @@ export function LeitstandAnsicht({ daten, faelle = [], heute, jetzt = new Date()
                 </li>
               ))}
             </ul>
-          ) : <p className="zlv-leer" role="status">{tt("Keine Ausnahme mit Handlung offen.")}</p>}
+          ) : <p className="zlv-leer" role="status">{tt(faelle == null && wahrheitAn() ? "Die Fälle sind nicht gelesen — keine Ausnahme wird geschätzt." : "Keine Ausnahme mit Handlung offen.")}</p>}
         </section>
         <section aria-label={tt("Gewicht der Profile")}>
           <h3>{tt("Gewicht der Profile")}</h3>
@@ -305,7 +315,7 @@ export function LeitstandAnsicht({ daten, faelle = [], heute, jetzt = new Date()
           <h3 style={{ marginTop: "var(--tbd-s4)" }}>{tt("Bedingungen")}</h3>
           <ul className="zlv-bed" aria-label={tt("Bedingungen")}>
             {bed.map((b) => {
-              const ohneRegel = b.key === "system";
+              const ohneRegel = b.key === "system" || b.ungelesen === true;
               return (
                 <li key={b.key} data-bedingung={b.key} {...(b.faelle ? { "data-rot": "" } : ohneRegel ? { "data-leer": "" } : {})}>
                   <span>{tt(b.label)}{tt(profilName(b.profil)) !== tt(b.label) ? <small>{tt(profilName(b.profil))}</small> : null}</span>
@@ -326,7 +336,8 @@ export default function Leitstand({ faelle = [], heute = "", darf = false, drole
   const { daten, neu } = useLeitstandDaten(heute, { lesen, profil: drole });
   if (!an) return null;
   const Ansicht = leitstandPremiumAn() ? LeitstandPremiumAnsicht : LeitstandAnsicht;   // Z1 (13.12) : zwilling:leitstand_premium_1213 — AUS : la vue d'hier
-  return <Ansicht daten={daten} faelle={faelle} heute={heute} darf={darf && !!(daten && daten.soll && daten.soll.darf_regeln)} neu={neu} onGehZu={onGehZu} />;
+  return <><Ansicht daten={daten} faelle={faelle} heute={heute} darf={darf && !!(daten && daten.soll && daten.soll.darf_regeln)} neu={neu} onGehZu={onGehZu} /><VorwocheUebungTor daten={daten} faelle={faelle} heute={heute} /></>;   // J2 13.12 (tableau C l. 82) : Übung mit der Vorwoche — zwilling:vorwoche_uebung_1213 (AUS : rien)
 }
 import { AusnahmeAlter } from "../q6/Frische.jsx";   // Z1 · Q6 (13.12) : l'âge de chaque exception (zwilling:q6_konzept_1213 ; AUS : rien)
 import { leitstandPremiumAn } from "../leitstandPremium/schalter.js"; import { LeitstandPremiumAnsicht } from "../leitstandPremium/LeitstandPremium.jsx";   // Z1 · Leitstand ultra premium (13.12)
+import { q1Rechnen } from "../q1Konzept/rechnen.js"; import { BilanzSchluss } from "../q1Konzept/BilanzSchluss.jsx";   // Q1 (zwilling:q1_konzept_1213)

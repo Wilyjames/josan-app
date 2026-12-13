@@ -32,7 +32,7 @@ const karte = { "tagesbericht:modul": "an", "zwilling:mein_zwilling_1205": "an",
   ...(AN && q.get("kette") === "1" ? { "josan:wissen_kette_1213": "an", "zwilling:profil_regelkreis_1213": "an" } : {}),
   ...(VOLL ? { "josan:voll_handeln_1213": "an", "josan:buero_auftraege_1121": "an", "josan.antrag_arten": "ein", "josan.handeln": "ein" } : {}),
   ...(q.get("premium") === "1" ? { "josan:antwort_premium_1213": "an" } : {}),
-  ...(q.get("breit") === "1" ? { "josan:antwort_breit_1213": "an" } : {}) };   // J3 (13.12.2026) : la carte sur la largeur du moniteur   // D16 (13.12.2026) : la réponse en carte à chiffres
+  ...(q.get("breit") === "1" ? { "josan:antwort_breit_1213": "an" } : {}), ...(q.get("skala") === "1" ? { "josan:eine_skala_1213": "an" } : {}) };   // J3 (13.12.2026) : la carte sur la largeur du moniteur   // D16 (13.12.2026) : la réponse en carte à chiffres
 schalterLeserSetzen(() => karte);
 _readFromFuerBank(karte);
 const s = document.createElement("style");
@@ -138,6 +138,7 @@ const WELT = {
     zwillingKatalog: { zeilen: [], vertreten: [{ profil: "lnb", durch: "chefin" }], gelesenAm: "2026-12-16T09:58:00Z" },
     zwillingMeineAblaeufe: { gelesen: true, schritte: [{ kette_id: "k9", nr: 1, anzahl: 3, name: "Neuer Auftrag", titel: "Material planen", frist: "2026-12-15" }] },
     zwillingRegler: { ziele: [{ modell: "m1", name: "Ersatz-Ablauf", ist: { quote: 70 }, soll: null }], szenarien: [{ id: "s1", titel: "Übung", modus: "entwurf" }], darf_regeln: true },
+    ...(q.get("skala") === "1" ? { zwillingEineSkala: { zeilen: [{ id: "8636d4653c", netz: 2, stufe: 4, quelle: "netz" }] } } : {}),   // J2 13.12 (tableau C l. 350) : l'échelle unique — Erinnern sur « Auto mit Einspruch » dans le Netz
     zwillingAutonomie: { zeilen: [...(q.get("stufe3") === "1" ? [{ id: "8636d4653c", e: "Erinnern / Nachricht senden", stufe: 3, grenze: 4 }] : []), { id: "a1", e: "Ersatz bestätigen", b: "Plan", m: "Einsatzsteuerung", stufe: 2, grenze: 4, verlauf: { ausgefuehrt: 3, korrigiert: 1, fehler: 0 } }] },
     zwillingMeinZwilling: { heute: "2026-12-16", funktionen: [{ name: "Disposition" }], schritte: [], signale: [{ typ: "ln_fehlt", funktion: "Disposition" }],
       auftraege: [{ id: "t1", titel: "Rückruf Kunde", funktion: "Disposition", frist: "2026-12-17" }], vertretung: { ich_vertrete: [], mich_vertreten: [] } },

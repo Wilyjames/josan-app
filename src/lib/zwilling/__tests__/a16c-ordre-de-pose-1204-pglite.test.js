@@ -17,7 +17,7 @@
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen } from "../../../__tests__/m2-s-droits/_welt.js";
-import { spielen } from "../../../__tests__/bugs947/l15/_pglite-dekor.js";
+import { spielen, migrationsListe } from "../../../__tests__/bugs947/l15/_pglite-dekor.js";
 
 // les migrations de l'intégration 6 (absentes de l'intégration 5 finale f30288e3ac), ordre numérique = ordre de pose de l'int6
 const INT6 = [
@@ -50,12 +50,21 @@ const STAND = `select p.oid::regprocedure::text sig, md5(p.prosrc) k, p.prosecde
   has_function_privilege('service_role', p.oid, 'execute') s
   from pg_catalog.pg_proc p where p.pronamespace = 'public'::regnamespace order by 1`;
 
+// Z1 HF1 (13.12, « zéro rouge ») : les migrations datées APRÈS la dernière de INT7_NACH ont été posées après toute cette pose.
+// Le monde B les jouait AVANT la pose de l'int6/int7 ; la pose les écrasait alors avec un corps plus ancien (20261213120000 redéfinit
+// netz_motor_stufe, que 200310 de l'int6 repose ; 20261208034200 redéfinit tagesbericht_mein_zwilling_profil_schritte, que 021500 de
+// INT7_NACH repose) — deux fonctions différentes entre A et B, un rouge du banc, pas de la base. Ordre de pose réel : elles viennent
+// APRÈS, dans leur ordre numérique. Ajout de liste : aucune assertion retirée, aucune borne changée.
+const SPAETER = () => { const max = [...INT7_NACH].sort().at(-1); return migrationsListe().filter((f) => f > max && !INT7_NACH.includes(f)); };
+
 let A, B;
 beforeAll(async () => {
   A = await weltAufbauen();
-  B = await weltAufbauen({ ohne: [...INT6, ...INT6_NACH, ...INT7, ...INT7_NACH] });   // D78 : et sans 101300 ; M40-I7B : l'int7 aussi, posée après l'int6 ; M40-P8 : et 20261206100000
+  const spaeter = SPAETER();
+  B = await weltAufbauen({ ohne: [...INT6, ...INT6_NACH, ...INT7, ...INT7_NACH, ...spaeter] });   // D78 : et sans 101300 ; M40-I7B : l'int7 aussi, posée après l'int6 ; M40-P8 : et 20261206100000 ; Z1 HF1 : et tout ce qui est posé après
   for (const f of [...INT6, ...INT6_NACH]) await spielen(B, f);
   for (const f of [...INT7, ...INT7_NACH]) await spielen(B, f);
+  for (const f of spaeter) await spielen(B, f);
 }, 3_600_000);
 afterAll(async () => { await A?.close(); await B?.close(); });
 

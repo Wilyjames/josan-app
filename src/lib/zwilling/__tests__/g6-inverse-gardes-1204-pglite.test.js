@@ -56,6 +56,12 @@ const INT6_NACH = ["20261205101300"];   // D78 : posée juste après 201960, dan
 // absente du monde SANS, inverse jouée avant celles de l'int7, rejouée après ; aucune assertion retirée, aucune borne relevée.
 const INT7_NACH = ["20261206100000", "20261206110300", "20261206120500", "20261207070500", "20261207210500", "20261208000500", "20261208000700", "20261208003400", "20261208010500", "20261208020500", "20261208021000", "20261208021500", "20261208022000", "20261208023000", "20261208034000", "20261208034100"];   // rot-o (11.12, PIN) : + 20261208003400 (exige 202100 de l'int7), 20261208034000 (exige 201990 de l'int6 et 20261207210500) et 20261208034100 (exige 034000 et 210500) — ajout de liste, ordre numérique, comme 8714e20720 ; aucune assertion touchée   // MOTIF train-1208d : + 20261208023000 (lot DP, son inverse en premier, rejouée en dernier) — ajout de liste   // M3-V3 (08.12) : + 20261208000500 et 20261208000700 (garde Lohn + Profil-Verteilung v3, exigent les lots 2 et 3) — ajout de liste ;   // PROFIL (06.12) lot 1 : 20261206120500 (repose ticken et ausfuehren de l'int6) posée après ; son inverse se joue en premier ; ajout de liste   // M40-W2 (06.12) : 20261206110300 (redéfinit deux corps de 200310) posée après ; son inverse se joue en premier ; ajout de liste   // M3-P2 (07.12) lot 2 : + 20261207070500 (repose les corps du lot 1), posée après, son inverse avant — ajout de liste   // M3-NE (08.12) : + 20261208010500 (faits de fin, repose ticken et ausfuehren après 20261207070500 et exige 20261207210500) — ajout de liste
 const POSE_REEL = [...INT5, ...PROD_ZWISCHEN, ...INT6, ...INT6_NACH, ...INT7, ...INT7_NACH];   // M40-I7B : l'int7 après l'int6 ; M40-P8 : puis 20261206100000
+// Z1 HF1 (13.12, « zéro rouge ») : les deux mondes s'arrêtent à la FIN de la pose qu'ils éprouvent (la dernière de POSE_REEL).
+// Des migrations posées bien après (12–13.12) redéfinissent des fonctions de cette pose (20261213120000 : netz_motor_stufe) ou
+// EXIGENT ses objets (20261213200000 : _mat_js_* de 200140, garde 42883 — le monde SANS tombait, les 5 tests étaient sautés).
+// Retirer l'int5 sous elles n'a pas de sens : la chaîne à rebours se joue sur le monde tel qu'il était au bout de la pose. Ces lots
+// ont leurs propres bancs. Aucune assertion retirée, aucune borne changée ; seule la fin du monde du banc est fixée.
+const BIS = () => `${datei([...POSE_REEL].sort().at(-1))}.sql`;
 const TICKEN = "public.material_bestand_ticken(timestamptz)";
 const MD5_200140 = "941feaa8110d330275720c205f29c491";   // corps posé par 20261204200140 (D77 b)
 const R201960 = "20261204201960";   // K1-1 : dans l'ordre réel, son inverse refuse (corps = M12 après 101300⁻¹)
@@ -94,10 +100,10 @@ async function passeRendu() {
 const body = async (f) => (await db.query("select string_agg(p.prosrc, E'\\n--\\n' order by p.oid) s from pg_catalog.pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname = $1", [f])).rows[0].s;
 
 beforeAll(async () => {
-  const w = await weltAufbauen({ ohne: POSE_REEL.map((n) => `${datei(n)}.sql`) });   // le monde SANS les 34 migrations (D77 : et sans 100000)
+  const w = await weltAufbauen({ ohne: POSE_REEL.map((n) => `${datei(n)}.sql`), bis: BIS() });   // le monde SANS les 34 migrations (D77 : et sans 100000) ; Z1 HF1 : jusqu'à la fin de la pose
   sans = await funktionen(w);
   await w.close();
-  db = await weltAufbauen();
+  db = await weltAufbauen({ bis: BIS() });
 }, 3_600_000);
 afterAll(async () => { await db?.close(); });
 

@@ -32,7 +32,7 @@ import FgStatistik from "./FgStatistik.jsx"; import { FG_NUR_LESEN, mitfahrerEin
 // n°124 : la boîte de la maison remplace la fenêtre système —
 // invisible en WebView native, et validée d'un geste distrait.
 import { frage } from "../../../lib/frage.js";
-import DatumFeld from "../../../components/DatumFeld.jsx"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { FAHRG_KEY } from "../repository.js";   // T28 (12.11) : la panne n'est pas « rien »
+import DatumFeld from "../../../components/DatumFeld.jsx"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { FAHRG_KEY } from "../repository.js"; import ImpaktVorschau from "../../zwillingRegler/etape5/ImpaktVorschau.jsx";   // T28 (12.11) : la panne n'est pas « rien »
 // 04.09.2026, R7 — la matrice d'écriture (roles.js:784), lue par l'écran.
 import { darfSchreiben } from "../../../lib/roles.js"; import { baustellenPersonal, baustellenAuswahl } from "../../../lib/einsatzbereich.js";   // EXT-15 : Büro-Personal fährt nicht zur Baustelle
 
@@ -523,7 +523,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
                     <button className="btn-ghost sm" onClick={() => setBearbeiten(null)}>{tt("Abbrechen")}</button>
                     <button className="btn-prim fp-einst-btn"
                       onClick={() => einmal("speichern:" + f.id, () => fahrtSpeichern(f))}>{tt("Speichern")}</button>
-                  </div>
+                  </div><ImpaktVorschau geste="fahrt_aendern" daten={{ fahrt: f, neu: bearbeiten }} />
                 </div>}
             </div>))}
           {/* 05.09.2026, langue de design §7 : l'etat vide a une forme. */}

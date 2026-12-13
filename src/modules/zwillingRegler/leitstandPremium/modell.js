@@ -4,11 +4,13 @@
 //  fonction, plus la phrase du héros et l'âge de chaque exception (jamais inventé : sans date, rien).
 // ============================================================
 import { dayDate, isoDay } from "../../../lib/dates.js";
-import { bedingungenMessen } from "../stundenKette.js";
+import { bedingungenMessen, bedingungsEinsaetze } from "../stundenKette.js";
+import { wahrheitAn } from "../kettePremium/wahrheit.js";
 import { katalogProfileFuerRegel } from "../stand.js";
 import { ketteVoll, anteileAusHistorie, sollJeGliederVoll, profilSollAusGesamt } from "../leitstand/kette.js";
-import { ausnahmen, zustandKacheln, zeitraumFenster } from "../leitstand/ausnahmen.js";
+import { ausnahmen, zustandKacheln, zeitraumFenster, ausnahmenDeckel } from "../leitstand/ausnahmen.js";
 import { aeltesterFall, alterText } from "../q6/alter.js";
+import { q1Rechnen } from "../q1Konzept/rechnen.js";   // Q1 (zwilling:q1_konzept_1213) ; AUS : null
 
 const isoVonWoche = (w) => { const m = w && w.monday ? dayDate(w.monday, 0) : null; return m ? isoDay(m) : ""; };
 
@@ -17,13 +19,16 @@ export function leitstandRechnen(daten, faelle = [], heute, zeitraum = "woche") 
   if (!daten || !Array.isArray(daten.weeks)) return null;
   const fenster = zeitraumFenster(zeitraum, heute);
   const w = daten.weeks.filter((x) => isoVonWoche(x) === fenster.montag);
-  const v = ketteVoll(w, { lnState: daten.lnState, istState: daten.istState, projekte: daten.projekte, bis: fenster.bis, stand: daten.stand, vorschau: fenster.vorschau, historie: daten.historie });
-  const bed = bedingungenMessen(faelle, v.einsaetze);
-  const soll = sollJeGliederVoll(daten.soll ? daten.soll.soll : [], anteileAusHistorie(daten.historie ? daten.historie.zeilen : []), { gemessen: v.gemessen });
-  const aus = ausnahmen(faelle, { einsaetze: v.einsaetze, katalogProfile: (regel) => katalogProfileFuerRegel(regel) })
+  const v = ketteVoll(w, { lnState: daten.lnState, istState: daten.istState, projekte: daten.projekte, bis: fenster.bis, stand: daten.stand, vorschau: fenster.vorschau, wahr: daten.wahr || null, historie: daten.historie });   // ligne 44 : le même chemin que le Leitstand classique · MESURE ligne 53 : historie
+  const q1 = q1Rechnen(daten, faelle, v, heute);
+  const fq = q1 ? q1.faelle : faelle;
+  // HF1 ligne C #34 (fix:stundenkette_wahrheit_1213) : les conditions sur les 4 semaines À VENIR (hier : jours échus) ; Vorwoche rejouée
+  const bed = bedingungenMessen(fq, wahrheitAn() && zeitraum !== "vorwoche" ? bedingungsEinsaetze(daten.weeks, heute, { lnState: daten.lnState, stand: daten.stand || null }) : v.einsaetze);
+  const soll = sollJeGliederVoll(daten.soll ? daten.soll.soll : [], anteileAusHistorie(daten.historie ? daten.historie.zeilen : []), { gemessen: v.gemessen, ...(q1 ? { fristen: q1.fristen, vertrag: q1.vertrag } : {}) });
+  const aus = ausnahmen(fq, { einsaetze: v.einsaetze, fenster, deckel: ausnahmenDeckel(v.kette), katalogProfile: (regel) => katalogProfileFuerRegel(regel), engpass: q1 ? q1.engpass : null })
     .map((a) => { const seit = aeltesterFall(faelle, a.regel); return { ...a, seit, alter: alterText(seit, heute) }; });
-  const gewichte = profilSollAusGesamt(v.kette, soll, bed);
-  return { ...v, fenster, bed, soll, aus, gewichte, kacheln: zustandKacheln({ kette: v.kette, bed, aus }) };
+  const gewichte = profilSollAusGesamt(v.kette, soll, q1 ? [...bed, q1.organisation] : bed);
+  return { ...v, fenster, bed, soll, aus, gewichte, kacheln: zustandKacheln({ kette: v.kette, bed, aus }), ...(q1 ? { bilanz: q1.bilanz } : {}) };
 }
 
 /** La phrase du héros : { satz, ton } — le goulot et ce qu'il coûte, ou « die Kette hält ». */

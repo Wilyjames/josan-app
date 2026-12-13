@@ -20,6 +20,7 @@ import { ZpKette, ZpStatus, ZpErst, ZpAktion } from "../premium/Teile.jsx";
 import { anteil, signiert, NF } from "../premium/zahlen.js";
 import { ReglerHuelle } from "./ZielePremium.jsx";
 import { gliederZiele, gliedTrend, querWirkung, gesamtZiel } from "./modellVoll.js";
+import { q1SollOptionen } from "../q1Konzept/rechnen.js";   // Q1 batch ① (zwilling:q1_konzept_1213) ; AUS : {}
 
 const QK = Object.freeze({ leitung: "von der Leitung", vertrag: "aus dem Vertrag", fristen: "aus Fristen", gesamt: "aus dem Gesamt-Soll", historie: "bester gehaltener Wert", start: "Startwert" });
 const EINHEIT = Object.freeze({ werktage: ["Werktag", "Werktage"], tage: ["Tag", "Tage"], stunden: ["Stunde", "Stunden"] });
@@ -123,7 +124,7 @@ export default function GliederPremium({ daten, lesen = null, zuFrist = () => {}
   const { daten: ls, neu } = useLeitstandDaten(heute, { lesen, profil: "regler" });
   const fristen = daten && Array.isArray(daten.fristen) ? daten.fristen : [];
   const anteile = useMemo(() => anteileAusHistorie(ls && ls.historie ? ls.historie.zeilen : []), [ls]);
-  const soll = useMemo(() => sollJeGliederVoll(ls && ls.soll ? ls.soll.soll : [], anteile), [ls, anteile]);
+  const soll = useMemo(() => sollJeGliederVoll(ls && ls.soll ? ls.soll.soll : [], anteile, q1SollOptionen(ls, heute)), [ls, anteile, heute]);   // Q1 #55/195 : rangs 2 et 3 (clé AUS : {})
   const m = useMemo(() => gliederZiele(anteile, soll), [anteile, soll]);
   const gz = useMemo(() => gesamtZiel(anteile, ls && ls.soll ? ls.soll.soll : []), [anteile, ls]);
   const [offen, setOffen] = useState(undefined);

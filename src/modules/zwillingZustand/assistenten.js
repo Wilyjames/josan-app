@@ -12,16 +12,8 @@ import { assistentMelden, ereignisMelden } from "./laden.js";
 import { schalterAn } from "../../data/backendFlag.js";
 import { messungAn } from "../zwillingRegler/messung/schalter.js";   // MESURE · ligne 145 : l'unité propre des constats (clé zwilling:messung_alles_1213)
 
-/** Empreinte courte, stable, [0-9a-f]{16} (FNV-1a 32 bits, deux passes) : un identifiant sûr pour le serveur. */
-export function kurzHash(s) {
-  const t = String(s == null ? "" : s);
-  const fnv = (seed) => {
-    let h = seed >>> 0;
-    for (let i = 0; i < t.length; i += 1) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
-    return h.toString(16).padStart(8, "0");
-  };
-  return fnv(2166136261) + fnv(374761393);
-}
+import { kurzHash } from "./kurzHash.js";   // Z1-HF4 (13.12) : sortie à l'identique (conceptReste/objekte.js la lit sans tirer ce module : plus de cycle zwillingRegler ↔ zwillingZustand)
+export { kurzHash };
 
 const letzte = new Map();
 const gemeldet = new Set();
@@ -229,6 +221,29 @@ export function unterkunftKonstate(befunde) {
   });
 }
 
+// ---- Unterkunft · Leerstand (Z1-HF4 13.12, audit A l. 189, clé zwilling:objekt_unterkunft_1213) ------------------
+/** `funde` = leerstandGlocken(...).funde (UnterkunftWaechter) : un constat par maison louée vide ou sous-occupée, relié à
+ *  l'OBJET logement (objekt_art « unterkunft », référence hachée de l'id de la maison — jamais un nom de personne).
+ *  Aucun montant ne part (le coût reste dans le module) ; pas d'heures (une maison vide ne porte aucune Schicht).
+ *  Clé AUS : null — rien ne part, l'assistant reste celui d'hier. */
+export const OBJEKT_UNTERKUNFT_SCHALTER = "zwilling:objekt_unterkunft_1213";
+export function objektUnterkunftAn() {
+  try { return schalterAn(OBJEKT_UNTERKUNFT_SCHALTER) === true; } catch { return false; }
+}
+export function leerstandKonstate(funde, heute = null) {
+  if (!objektUnterkunftAn() || !Array.isArray(funde)) return null;
+  return funde.filter((f) => f && f.unterkunftId && (f.typ === "leer" || f.typ === "unterbelegt")).map((f) => {
+    const ref = kurzHash(`unterkunft:${f.unterkunftId}`);
+    const leer = f.typ === "leer";
+    return {
+      id: `unterkunft:${ref}`, regel: "unterkunft_leerstand", objekt_art: "unterkunft", objekt_ref: ref, katalog_id: "1e559adf53",
+      titel: `Leerstand · ${kurz(f.name || "Haus")} · ${leer ? "ohne Belegung" : "kaum belegt"}`,
+      frist: heute ? plusTage(heute, SINN_FRIST_TAGE) : null, schwere: leer ? "orange" : "info", inhaber: ["verwaltung", "unterkunft"],
+      daten: { text: "Haus gemietet, Belegung leer oder gering", stand: leer ? "leer" : "unterbelegt",
+        ...(leer ? {} : { anzahl: Number(f.leerePlaetze) || 0 }), stunden: 0 },
+    };
+  });
+}
 // MESURE · ligne 145 (13.12, clé zwilling:messung_alles_1213) : ce qui ne se traduit pas en heures garde SON unité
 // (concept ch. 3, ligne 50) — Material : pièces sous le Mindestbestand ; Statistik : jours de retard (ou jusqu'à la Frist) ;
 // Notation : cas. AN : `daten.einheit` + `daten.menge`, et plus de « stunden: 0 » (un zéro inventé). AUS : à l'octet.

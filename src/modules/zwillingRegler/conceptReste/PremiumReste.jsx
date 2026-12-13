@@ -14,6 +14,7 @@ import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { isoWeek } from "../../../lib/dates.js";
 import { premiumSchichten, premiumDrill, premiumTrend, schichtTag } from "./premium.js";
+import { wahrheitAn } from "../kettePremium/wahrheit.js";   // ligne 29 (HF1)
 import { totzeitMessen, dauerText } from "./totzeit.js";
 import { objektFaden } from "./faden.js";
 import { useConceptPlan } from "./laden.js";
@@ -123,8 +124,10 @@ export function PremiumDrill({ g, daten, faelle = [], heute = "", von = "", wahr
   const { schichten } = useSchichten(daten, wahr, durchState);
   const [projekt, setProjekt] = useState(null);
   const [faden, setFaden] = useState(null);
-  const drill = useMemo(() => (g && g.gemessen && g.verlust > 0 ? premiumDrill(g.nr, { schichten, faelle, heute, von, projekt }) : null),
-    [g, schichten, faelle, heute, von, projekt]);
+  // ligne 29 (HF1) : clé fix:stundenkette_wahrheit_1213, le maillon 4 s'ouvre aussi sur ses heures « noch nicht erfasst » (titulaire Sakra)
+  const offen4 = !!(g && wahr && g.nr === 4 && g.offen > 0 && wahrheitAn());
+  const drill = useMemo(() => (g && ((g.gemessen && g.verlust > 0) || offen4) ? premiumDrill(g.nr, { schichten, faelle, heute, von, projekt }) : null),
+    [g, schichten, faelle, heute, von, projekt, offen4]);
   const fadenDaten = useMemo(() => {
     const s = faden ? drill && drill.verloren.find((x) => x.id === faden) : null;
     if (!s) return null;
@@ -154,6 +157,7 @@ export function PremiumDrill({ g, daten, faelle = [], heute = "", von = "", wahr
           <span>{tt("Verloren")}</span>
           <strong>{h(drill.verlustPlan)}</strong>
           <small>{n} {tt(n === 1 ? "Schicht" : "Schichten")}{projekt ? ` · ${projekt}` : drill.baustellen.length > 1 ? ` · ${drill.baustellen.length} ${tt("Baustellen")}` : drill.baustellen.length ? ` · ${drill.baustellen[0].projekt}` : ""}</small>
+          {drill.offenPlan > 0 ? <small data-offen="">{tt("noch nicht festgestellt")}: {h(drill.offenPlan)}</small> : null}
         </div>
         {drill.profile.length ? (
           <div className="zcp-profile">
@@ -165,7 +169,7 @@ export function PremiumDrill({ g, daten, faelle = [], heute = "", von = "", wahr
                     <li key={i}>
                       <button type="button" className="zcp-akt" data-geste="drill-aktion" {...(a === ersteAktion ? { "data-haupt": "" } : {})} disabled={!geh(a.view, a.anker)} onClick={geh(a.view, a.anker)}>
                         <span>{tt(a.text)}{!projekt && a.projekt ? <small>{a.projekt}</small> : null}</span>
-                        {a.stunden != null ? <b>{h(a.stunden)}</b> : <b data-null="">{tt("Std. unbekannt")}</b>}
+                        {a.offen > 0 && !a.stunden ? <b data-offen="">{h(a.offen)} {tt("offen")}</b> : a.stunden != null ? <b>{h(a.stunden)}{a.offen > 0 ? ` · ${h(a.offen)} ${tt("offen")}` : ""}</b> : <b data-null="">{tt("Std. unbekannt")}</b>}
                       </button>
                       {a.fakt ? <WarumLebendig e={a.fakt} schichten={schichten} heute={heute} jetzt={jetzt} /> : null}
                     </li>

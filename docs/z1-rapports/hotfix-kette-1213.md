@@ -98,3 +98,25 @@ tronqué en 390, ton du % quand l'écart est encore offen, « keine Quelle » vs
 - Les heures bloquées ne se comptent que pour un Fall qui porte un `sid` ou chantier + jour d'une Schicht à venir ; sinon
   la condition se compte en Fälle.
 - Pour la prod : allumer `fix:stundenkette_wahrheit_1213` et `zwilling:kette_premium_1213` ensemble (la PORTE décide).
+
+## Suite du 13.12 — les lignes du tableau final (C) confiées à HF1, une par commit
+
+Toutes sous la même clé `fix:stundenkette_wahrheit_1213` ; clé éteinte, chaque banc vérifie que le calcul d'hier revient
+à l'identique. Bancs verts en UTC et en Berlin (zwillingRegler + zwillingZustand : 83 fichiers, 900 tests).
+
+| Ligne | Commit | Ce qui change, en clair | Banc |
+|---|---|---|---|
+| 34, 35, 36, 37, 41 | `347e8eb0f3` | Les conditions comptent les heures des Schichten qu'elles bloquent (personne, Einweisung, TÜV, permis, carburant). | `c-bedingungen-stunden-1213` |
+| 26 / 56 | `f32a987b27` | Maillon 1 = le Soll du contrat, par projet et par fonction (un pool du LV compté une fois), au prorata de la période. Plus de Soll que de plan : perte au maillon 2. Plus de plan que de Soll : « über dem Soll geplant », pas une perte. | `hf1-zeile26-soll-vertrag-1213` |
+| 29 | `9462fcdc8b` | Maillon 4 : le Sakra du chantier est nommé à côté de l'Einsatzleitung, avec ses heures perdues et encore ouvertes. | `hf1-zeile29-sakra-1213` |
+| 31 | `55030c2048` | Maillon 6 : une seule règle pour la Kette der Stunde et le Leitstand (statut du Zeitbefund) ; la clôture du mois est lue, statut seul. | `hf1-zeile31-freigabe-1213` |
+| 44 | `e1feb20f74` | Leitstand et Kette der Stunde donnent les mêmes heures maillon par maillon ; plus de forfait de 8 h. (Ligne passée ensuite à MESURE : décision à Z1.) | `hf1-zeile44-eine-einheit-1213` |
+| 161 | `328da6fd32` | Maillon 5 : les messages du LN-Prüfscore et du Postfach-Radar disent, en heures, pourquoi des Schichten ne sont pas encore prouvées. | `hf1-zeile161-ln-fakten-1213` |
+
+Une référence de banc mise à jour (ligne 31) : `fixtures/conceptReste-premium-vorher.json` fige la vue premium AVEC cette
+clé ; seule la ligne du maillon 6 change (« nicht gemessen » → « noch nicht erfasst »), justifié dans le commit.
+
+Captures (2560 / 1440 / 390, clair et sombre) relues : aucun débordement, aucune erreur ; à 390 seuls la bande
+« zentrale-glieder » et le badge STAGING dépassent, comme avant. Limite : le monde de capture n'a ni projet avec Soll et
+Zeitraum, ni Sakra en fonction 150/175 — à l'écran le maillon 1 reste sur le plan et le maillon 4 dit « kein Sakra im
+Plan » ; la liste du Soll et le Sakra nommé sont prouvés par les bancs.

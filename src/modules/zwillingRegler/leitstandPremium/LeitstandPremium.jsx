@@ -27,6 +27,7 @@ import { leitstandRechnen, heldSatz } from "./modell.js";
 import { q6An } from "../q6/schalter.js";
 import { faktenPrognose } from "../q6/prognose.js";
 import { FaktenPrognoseKarte } from "../q6/FaktenPrognose.jsx";
+import { BilanzSchluss } from "../q1Konzept/BilanzSchluss.jsx";   // Q1 #33
 
 const profilName = (p) => tt(DROLE_LABEL[p] || p);
 const gueltig = (s) => { const n = Number(String(s || "").replace(",", ".")); return s !== "" && Number.isFinite(n) && n >= 0 && n <= 100; };
@@ -133,6 +134,7 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
           wert={k.wert == null ? tt("nicht gemessen") : k.einheit ? std(k.wert) : tt(k.wert)} fuss={tt(k.unter)} />)}
       </ul>
 
+      {r.bilanz ? <BilanzSchluss bilanz={r.bilanz} /> : null}{/* Q1 #33 (zwilling:q1_konzept_1213) — AUS : rien */}
       {q6An() ? <FaktenPrognoseKarte fp={faktenPrognose(daten, faelle, heute)} option={option} onGehZu={onGehZu} /> : null}{/* Q6 (16.4 / 16.6) : du fait à la prévision — AUS : rien */}
 
       <div className="zls-raster">
@@ -171,7 +173,7 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
                   <div className="zls-aus-kopf">
                     <span className="zls-aus-text"><b>{tt(a.text)}{a.faelle > 1 ? ` · ${a.faelle} ${tt("Fälle")}` : ""}</b>
                       <span className="zls-aus-meta">{a.profile.map((p) => <span key={p}>{profilName(p)}</span>)}{a.alter ? <Marke ton={a.seit && a.alter !== "seit heute" && a.alter !== "seit gestern" ? "warn" : null} data-alter="">{tt(a.alter)}</Marke> : null}</span></span>
-                    <span className="zls-aus-h">{a.stunden != null ? <><b>{a.stundenArt === "geschaetzt" ? "≈ " : ""}{std(a.stunden)}</b><small>{tt("in Gefahr")}</small></> : <><b>{a.faelle}</b><small>{tt(a.faelle === 1 ? "Fall" : "Fälle")}</small></>}</span>
+                    <span className="zls-aus-h">{a.stunden != null ? <><b>{a.gedeckelt ? "≤ " : a.stundenArt === "geschaetzt" ? "≈ " : ""}{std(a.stunden)}</b><small>{tt("in Gefahr")}</small></> : <><b>{a.faelle}</b><small>{tt(a.faelle === 1 ? "Fall" : "Fälle")}</small></>}</span>
                   </div>
                   <div className="zls-aus-optionen">
                     {a.optionen.map((o, i) => i === 0

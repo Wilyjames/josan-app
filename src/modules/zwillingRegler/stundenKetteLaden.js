@@ -6,7 +6,7 @@
 //  Lecture tombée : `null` (« nicht gemessen ») — jamais un zéro inventé. AUS : rien n'est lu.
 // ============================================================
 import { useEffect, useState } from "react";
-import { stundenKetteAn } from "./stundenKette.js"; import { messungAn } from "./messung/schalter.js"; import { wahrheitAn, zeitraum } from "./kettePremium/wahrheit.js";
+import { stundenKetteAn } from "./stundenKette.js"; import { messungAn } from "./messung/schalter.js"; import { wahrheitAn, nurAbschlussStatus, zeitraum } from "./kettePremium/wahrheit.js";
 import { isoDay, weekTagFor } from "../../lib/dates.js";
 
 export const REFUS = Object.freeze({
@@ -96,16 +96,16 @@ export async function wahrLesen(montag, heute, { stand = null, rpc = null } = {}
   const lies = stand || (await import("../../lib/storage.js")).sGetStand;
   const eins = async (k) => { try { const r = await lies(k, null); return r && !r.gefallen && r.wert && typeof r.wert === "object" ? r.wert : null; } catch { return null; } };
   const bis = new Date(`${montag}T12:00:00Z`); bis.setUTCDate(bis.getUTCDate() + 7 * 4);
-  const [durch, ist, anwesen, lnState, zukunft] = await Promise.all([
+  const [durch, ist, anwesen, lnState, zukunft, projekte, abschluss] = await Promise.all([
     eins("state:durchfuehrung"), eins("state:ist"), eins("state:anwesen"), eins("state:ln"),
     wochenImFenster(montag, bis.toISOString().slice(0, 10)).catch(() => null),
+    eins("state:projekte"),   // ligne 26 : le Soll du contrat au maillon 1 (lecture tombée : null → le plan, comme avant)
+    eins("state:monatsabschluss"),   // ligne 31 : la clôture du mois, réduite au statut aussitôt (aucun chiffre de la paie gardé)
   ]);
-  const r = { durch, ist, anwesen, lnState, zukunft, heute };
-  // MESURE · ligne 32 (clé zwilling:messung_alles_1213) : les projets (Abrufe du LV, quantités seules) pour le maillon 7.
-  //   AUS : rien lu, l'objet reste celui d'hier. Une lecture tombée : pas de champ (maillon 7 « nicht gemessen »).
+  const r = { durch, ist, anwesen, lnState, zukunft, heute, projekte: Array.isArray(projekte) ? projekte : null, abschluss: nurAbschlussStatus(abschluss) };
+  // MESURE · ligne 30 (clé zwilling:messung_alles_1213) : l'étape du LN par Schicht (serveur, étapes seules) ; tombée : pas
+  //   de champ (« nicht gemessen »). Les projets (ligne 32, maillon 7) sont déjà lus ci-dessus (ligne 26).
   if (messungAn()) {
-    const p = await eins("state:projekte"); if (Array.isArray(p)) r.projekte = p;
-    // MESURE · ligne 30 : l'étape du LN par Schicht (serveur, étapes seules) ; tombée : pas de champ (« nicht gemessen »)
     const z = zeitraum(heute);
     if (z) { const s = await lnStufenLesen(z.von, z.bis, { rpc }); if (s) r.lnStufen = s; }
   }

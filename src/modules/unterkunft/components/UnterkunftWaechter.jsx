@@ -64,7 +64,7 @@ import { REGELN_STANDARD } from "../logic.js";
 import { baustellenAdresse } from "../../../lib/baustellen-adresse.js";
 import { heuteIso } from "../../../lib/dates.js";
 import { useVerbrauchEinstellungen } from "../../fuhrpark/hooks.js";
-import { torWache } from "../../../lib/torwache.js"; import { sinnAbgleichen, unterkunftKonstate } from "../../zwillingZustand/assistenten.js";   // Z1 fix 4 (zeilenneutral)
+import { torWache } from "../../../lib/torwache.js"; import { sinnAbgleichen, unterkunftKonstate, leerstandKonstate } from "../../zwillingZustand/assistenten.js";   // Z1 fix 4 (zeilenneutral)
 
 /** Le préfixe des cloches de ce veilleur : il émet ET il retire, et il ne
  *  touche qu'à ses propres avis (§11.1 de la maison). */
@@ -241,7 +241,7 @@ export default function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbe
       if (regeln && unterkuenfte && zuordnungen && vertraege
         && !serverFuehrt(uhr, WAECHTER_FAMILIEN.UK_LEERSTAND)) {
         const l = leerstandGlocken({ unterkuenfte, zuordnungen, vertraege, heute,
-          warnAuslastung: regeln.warnAuslastung, tt });
+          warnAuslastung: regeln.warnAuslastung, tt }); sinnAbgleichen("unterkunft_leerstand", (f) => leerstandKonstate(f, heute), l.funde);   // Z1-HF4 l. 189 (zwilling:objekt_unterkunft_1213, AUS : rien ne part)
         await tore.leerstand.lauf(sollSignatur(l.lot, l.sollIds), async () => {
           if (l.lot.length) await notificationsRepository.sendeAlle(l.lot);
           await notificationsRepository.raeumeAuf({ praefix: UK_LEERSTAND_PRAEFIX,
