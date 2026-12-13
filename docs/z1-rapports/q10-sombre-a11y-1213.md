@@ -7,6 +7,10 @@ Lage, carte MA « Dein Stand ») : aucun fichier de `zwillingRegler/**`, `MeinZw
 `MeinZwillingPlatz` touché. Ni paie (`src/modules/lohn/**`, `AbwesenheitenView.jsx`), ni App.jsx, ni
 `ui:responsive_gesamt`, ni le bloc « WORTLAUT 489 » de `styles.js`.
 
+> Mise à jour : la phase 2 (§ 4, demande Z1) a touché App.jsx par couche déclarée (Q10A11Y) ; la phase 3 (§ 7, demande
+> Z1 de 12:10) relit les écrans NEUFS de la fusion `095a96c556`, de HF2, HF5 et MESURE — Zwilling compris — et en corrige
+> cinq, sans App.jsx. Paie, `ui:responsive_gesamt` et WORTLAUT 489 : toujours intouchés.
+
 ## 1. Comment j'ai mesuré
 
 - La vraie app en recette (`?dev=dispo`, profil Administrator ; MA : `?dev=ma&welt=palette&mid=ma-13`), Chromium.
@@ -106,3 +110,35 @@ coque MA générée) : chaque fois **le code a été corrigé ou retiré, jamais
 Rouges **préexistants**, identiques sur la base `c3ffc1012b`, hors de mon périmètre :
 `design.schrift-einheitlich` (tailles en px dans `zwillingRegler/**`, écrans du Zwilling refaits par d'autres sessions)
 et `tagesbericht/vertretung-pglite` (migrations). Aucun rouge neuf.
+
+## 7. Phase 3 — écrans neufs de la fusion `095a96c556`, HF2 `62dc952f76`, HF5 `3242832968`, MESURE `c6c82792fd`
+
+**Fusion sur la branche** : `095a96c556` puis `c6c82792fd` (qui contient HF2) fusionnés (`8cd5bd05b8`, `3729256a93`).
+Conflits résolus : les 4 bancs de couplage App.jsx (couches Z1AUDIT, Z1MACHAT, Z1KLARTEXT, N2ECRANS de la fusion +
+Q10A11Y, lignes disjointes ; App.jsx s'est fusionné seul, 22520 lignes) et `kommRahmen.css` (taille `--fs-md` de la
+fusion + mon dégradé des mini-avatars). **HF5 n'est pas fusionné** : il entre en conflit avec MESURE dans
+`vertretung-pglite.test.js` (deux branches de Z1, pas à moi de trancher) ; son écran (Konten prüfen) a été relu sur sa
+propre tête — rien à corriger.
+
+**Relecture** : 36 scènes navigateur des bancs (données inventées, aucun réseau), clés premium allumées comme dans les
+fiches `docs/schalter/*-1213.md` : Regler (9 onglets), Leitstand (+ maillon ouvert), D1 (MA, Kompass, Mein Zwilling,
+Bilanz), raccord 7 (Lage, Stimme, MA), raccord 36 (Planungs-Assistent), Regelkreis, Concept-Reste, Verteilung, Impakt,
+Q4-Profile, Vorausblick, Josan voll, Brett Q2, Client-Fehler, Digitaler Zwilling (6 onglets), HF-Profil, Messung,
+MA HF5 (Heute, Kette), Q8 (Krank-Kachel, Team-Push), Konten (HF5). **Sombre et clair, à 2560×1080, 1920×1080, 1440 et
+390** : captures relues + axe (contraste, noms accessibles, ARIA), débordement horizontal mesuré.
+
+| Écran | Défaut | Correction | Mesure | Commit |
+|---|---|---|---|---|
+| Regler / Leitstand premium, marque « Engpass » (sombre) | blanc sur le rouge clair du sombre | encre `--tbd-card` (blanc en clair, nuit en sombre) | 2,25 → **6,7:1** | `67c7505017` |
+| Planungs-Assistent, onglet actif (sombre) — **préexistant**, le panneau ne s'ouvre qu'au clic | encre sombre de `.chip-pick.on` sur le `--navy` de `.seg button.on` | `--nacht-elfenbein` ; `styles.js` : 1 ligne modifiée, 0 ajoutée | 1,1 → **13:1** | `7eb635dc20` |
+| Tagesberichte Team › Aufträge, « Auftrag senden » (sombre) — **préexistant** | `--tbd-ink` (clair en sombre) sur l'or | `--akzent-tinte` dans la refonte (`tagesbericht.js` est figé à l'octet avant son bloc premium, banc `mein-zwilling-premium-aus-1205`) | 1,53 → **≥ 4,5:1** | `c784eca95c` |
+| Regler › Fristen à 1440 | colonne de droite : 12rem au chiffre, 90 px au titre (« eingesteIlt », « Standa rd ») | le héros s'empile, comme Autonomie/Übersicht | titre 90 → **314 px** (1920 : 460, 2560 : 675) | `3832c5981c` |
+| MA Anträge & Belege à 1440 | « Krankmeldung » déborde de sa tuile | `Krank&shy;meldung`, comme `Leistungs&shy;nachweis` | coupé proprement | `a15f969438` |
+
+Rien d'autre : 0 nœud axe restant sur les 36 scènes × 2 thèmes × 4 largeurs ; aucun débordement horizontal ; à 2560
+les grilles remplissent la largeur (2100-2190 px utiles). Banc-garde ④ (`4a3882d579`) : une garde par correction,
+avec témoin (l'ancienne valeur échoue) ; mutation faite (retour du blanc sur « Engpass » → le banc rougit).
+Captures avant/après : `captures-q10-sombre-1213/neu-1213/`.
+
+**Reste** : `client-fehler` à 2560 (carte de 1100 px centrée, scène en chargement) — choix de la fiche, pas un défaut.
+
