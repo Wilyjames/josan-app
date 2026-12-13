@@ -55,7 +55,7 @@ export function LnFaktenListe({ g }) {
       <style>{CSS}</style>
       <h4>{tt("Noch nicht nachgewiesen — aus der LN-Prüfung")}</h4>
       <ul className="kvl-posten" style={{ paddingLeft: 0 }}>
-        {f.arten.map((a) => (
+        {f.arten.filter((a) => a.stunden > 0).map((a) => (
           <li key={a.key} data-lnfakt={a.key}><span title={tt(a.label)}>{tt(a.label)}</span><b>{h(a.stunden)}{a.faelle ? ` · ${a.faelle} ${tt(a.faelle === 1 ? "Fall" : "Fälle")}` : ""}</b></li>
         ))}
         <li data-lnfakt="ohne"><span>{tt("Ohne Meldung der Assistenten")}</span><b>{h(f.ohneFakt)}</b></li>

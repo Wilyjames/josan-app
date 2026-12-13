@@ -83,5 +83,10 @@ describe("ligne 161 · l'écran du maillon 5", () => {
     expect(html).toContain("LN-Management");
     expect(html).not.toMatch(/<select|type="date"/);
     expect(renderToStaticMarkup(<LnFaktenListe g={k.glieder[3]} />)).toBe("");
+    // file lue sans fait LN : pas de lignes à 0 h, seulement les heures sans message
+    const leer = renderToStaticMarkup(<LnFaktenListe g={ketteBerechnen(daten([]), [], W.HEUTE).kette.glieder[4]} />);
+    expect(leer).toContain('data-lnfakt="ohne"');
+    expect(leer).not.toContain('data-lnfakt="pruefen"');
+    expect(leer).not.toContain('data-lnfakt="fehlt"');
   });
 });
