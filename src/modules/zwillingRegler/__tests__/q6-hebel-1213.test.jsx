@@ -34,7 +34,7 @@ describe("① le composant et son port", () => {
     const p = { art: "objektiv", element: "plan_bestaetigt", einheit: "tage", hier: 2, text: "Plan vor Wochenbeginn bestätigt" };
     const x = r(h(HebelRejeu, { p, porten: { hebelRejeu: async () => ({}) } }));
     expect(x).toContain('data-element="plan_bestaetigt"');
-    expect(x).toMatch(/data-geste="hebel-durchspielen" disabled=""/);
+    expect(x).toMatch(/data-geste="hebel-durchspielen" title="Bitte zuerst einen anderen Wert eingeben \(0 oder mehr\)." disabled=""/);   // audit-knopf-ohne-grund : le refus dit pourquoi
     expect(x).not.toMatch(/<select|type="date"/);
     const rufe = [];
     const { leitstandPorten } = await import("../leitstand/laden.js");

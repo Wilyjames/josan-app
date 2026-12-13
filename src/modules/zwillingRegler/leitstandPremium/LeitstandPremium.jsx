@@ -83,12 +83,12 @@ function GliedDetail({ g, s, basis, verl, darf, P, neu }) {
           </div>
           {darf ? (
             <div className="zls-soll-gesten">
-              {s.vorschlag != null ? <button type="button" className="zpl-knopf" data-geste="soll-enger" disabled={laeuft || !s.messbar} onClick={() => geste("ersetzen", s.vorschlag)}>{tt("Vorschlag übernehmen")}</button> : null}
+              {s.vorschlag != null ? <button type="button" className="zpl-knopf" data-geste="soll-enger" title={!s.messbar ? tt("Dieses Glied wird noch nicht gemessen.") : undefined} disabled={laeuft || !s.messbar} onClick={() => geste("ersetzen", s.vorschlag)}>{tt("Vorschlag übernehmen")}</button> : null}
               {s.quelle !== "leitung"
-                ? <button type="button" className="zpl-knopf" data-geste="soll-bestaetigen" disabled={laeuft || !s.messbar} onClick={() => geste("bestaetigen", s.wert)}>{tt("Übernehmen")}</button>
+                ? <button type="button" className="zpl-knopf" data-geste="soll-bestaetigen" title={!s.messbar ? tt("Dieses Glied wird noch nicht gemessen.") : undefined} disabled={laeuft || !s.messbar} onClick={() => geste("bestaetigen", s.wert)}>{tt("Übernehmen")}</button>
                 : <button type="button" className="zpl-knopf" data-geste="soll-zuruecksetzen" disabled={laeuft} onClick={() => geste("zuruecksetzen", null)}>{tt("Abgeleiteten Wert nehmen")}</button>}
               <span className="zls-feld"><input type="text" inputMode="decimal" value={entwurf} aria-label={tt("Neues Soll in Prozent")} placeholder={NF.format(s.wert * 100)} onChange={(e) => setEntwurf(e.target.value.replace(/[^0-9.,]/g, ""))} />%</span>
-              <button type="button" className="zpl-knopf" data-haupt="" data-geste="soll-ersetzen" disabled={laeuft || !gueltig(entwurf) || !s.messbar} onClick={() => geste("ersetzen", Number(entwurf.replace(",", ".")) / 100)}>{tt("Soll setzen")}</button>
+              <button type="button" className="zpl-knopf" data-haupt="" data-geste="soll-ersetzen" title={!s.messbar ? tt("Dieses Glied wird noch nicht gemessen.") : !gueltig(entwurf) ? tt("Bitte einen Wert zwischen 0 und 100 % eingeben.") : undefined} disabled={laeuft || !gueltig(entwurf) || !s.messbar} onClick={() => geste("ersetzen", Number(entwurf.replace(",", ".")) / 100)}>{tt("Soll setzen")}</button>
             </div>
           ) : null}
           {darf && !s.messbar ? <p className="zpl-leise">{tt("Ein Soll erst, wenn dieses Glied gemessen wird.")}</p> : null}
@@ -183,7 +183,7 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
                   <div className="zls-aus-optionen">
                     {a.optionen.map((o, i) => i === 0
                       ? <ZpAktion key={`${o.text}:${i}`} data-geste="leitstand-option" disabled={!onGehZu} onClick={() => option(a, o, i)}>{tt(o.text)}</ZpAktion>
-                      : <button key={`${o.text}:${i}`} type="button" className="zpl-knopf" data-geste="leitstand-option" disabled={!onGehZu} onClick={() => option(a, o, i)}>{tt(o.text)}</button>)}
+                      : <button key={`${o.text}:${i}`} type="button" className="zpl-knopf" data-geste="leitstand-option" title={onGehZu ? undefined : tt("Von hier aus lässt sich kein Bildschirm öffnen.")} disabled={!onGehZu} onClick={() => option(a, o, i)}>{tt(o.text)}</button>)}
                   </div>
                 </li>
               ))}

@@ -24,7 +24,7 @@ export function HebelRejeu({ p, porten = null }) {
     <div className="zqh" data-anker="zwilling.regler.glieder.rejeu" data-element={p.element}>
       <span className="zqh-tun">
         <label className="zqe-feld"><input type="text" inputMode="decimal" value={wert} placeholder={String(p.hier)} aria-label={`${tt(p.text)} — ${tt("anderer Wert")}`} onChange={(e) => { setWert(e.target.value); setR(null); }} /><span aria-hidden="true">{tt(p.einheit === "stunden" ? "h" : p.einheit === "werktage" ? "WT" : "T")}</span></label>
-        <button type="button" className="zpl-knopf" data-geste="hebel-durchspielen" disabled={!gueltig || laeuft} onClick={spielen}>{tt("Durchspielen")}</button>
+        <button type="button" className="zpl-knopf" data-geste="hebel-durchspielen" title={!gueltig ? tt("Bitte zuerst einen anderen Wert eingeben (0 oder mehr).") : undefined} disabled={!gueltig || laeuft} onClick={spielen}>{tt("Durchspielen")}</button>
       </span>
       {r ? (r.fehler ? <small className="zqh-fehler" role="status">{tt(refusText(r))}</small>
         : r.gemessen === false ? <small role="status">{tt("Nicht gemessen: diese Stellschraube hat keine Fälle in der gemeinsamen Liste.")}</small>

@@ -164,7 +164,7 @@ export default function KetteReste({ daten, faelle = [], heute = "", jetzt = new
                   <h5><span>{tt(DROLE_LABEL[pr.profil] || pr.profil)}</span><span>{pr.stunden != null ? fmt(pr.stunden) : ""}</span></h5>
                   <ul className="zkr-liste">
                     {pr.aktionen.slice(0, 4).map((a, i) => (
-                      <li key={i}><button type="button" className="zkr-k" data-geste="drill-aktion" {...(pr === drill.profile[0] && i === 0 ? { "data-haupt": "" } : {})} disabled={!geh(a.view, a.anker)} onClick={geh(a.view, a.anker)}>
+                      <li key={i}><button type="button" className="zkr-k" data-geste="drill-aktion" {...(pr === drill.profile[0] && i === 0 ? { "data-haupt": "" } : {})} title={geh(a.view, a.anker) ? undefined : tt("Dieser Schritt hat hier kein Ziel zum Öffnen.")} disabled={!geh(a.view, a.anker)} onClick={geh(a.view, a.anker)}>
                         <span>{tt(a.text)}</span>{a.stunden != null ? <b>{fmt(a.stunden)}</b> : <b data-null="">{tt("Std. unbekannt")}</b>}</button></li>
                     ))}
                   </ul>
