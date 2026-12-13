@@ -19,7 +19,7 @@
 //  Elle part UNE fois par fait (clé déterministe « band_handeln|vue|id du fait » : einmalJeTab pour l'onglet, puis le
 //  Verlauf pour la durée), écrit une ligne au Verlauf (zwilling_band_gehandelt) et offre « Rückgängig ».
 //
-//  ÉTAT VÉRIFIÉ (13.12.2026, tour 3) — UNE action reliée : ln_unterschrift_fehlt → unterschriftAnfordern (./bandHandlungLn.js),
+//  ÉTAT VÉRIFIÉ (13.12.2026, tour 3) — DEUX actions reliées : ln_fehlt → mgmt.lnAnfordern, première demande seule (740500) ; ln_unterschrift_fehlt → unterschriftAnfordern (./bandHandlungLn.js),
 //  ligne du catalogue de l'ACTION ebf8ef5cfe rattachée par zwilling_anker art='band' (migration 20261213740400) ; son
 //  niveau est lu dans la clé 'band' de la seule main. Les entrées du clic viennent de l'écran ouvert (./bandKontext.js) :
 //  sans elles, grund « ohne_kontext », l'action reste un clic. Avant elle (premier état vérifié), AUCUNE ne remplissait :
@@ -36,7 +36,7 @@
 import { HAND_NOETIG_SAMMEL, HAND_WORT } from "../../../lib/ketten/eineHand.js";
 import { REGEL_AUSLOESER } from "../etape5/regelAusloeser.js";
 import { einmalJeTab } from "../../../lib/dokument/einmalJeTab.js";
-import { LN_UNTERSCHRIFT, LN_UNTERSCHRIFT_REGEL } from "./bandHandlungLn.js";
+import { LN_UNTERSCHRIFT, LN_UNTERSCHRIFT_REGEL, LN_FEHLT, LN_FEHLT_REGEL } from "./bandHandlungLn.js";
 
 export const BAND_HANDELN_SCHALTER = "zwilling:band_handeln_1213";
 /** Décision Z1 : niveau 3 (« exécute après accord » ; l'accord = le niveau réglé par la GF), seuil de eineHand. */
@@ -61,7 +61,7 @@ const NIE_MUSTER = /lohn|loehne|gehalt|abwesen|urlaub|krank|gesund|vorsorge|medi
  *     schreiben: async (fakt, ctx) => …,   // LA fonction que le clic du module appelle
  *     umkehren:  async (fakt, ctx) => … }  // son inverse sûr ; absent → l'action reste un clic
  */
-export const BAND_HANDLUNGEN = Object.freeze({ [LN_UNTERSCHRIFT_REGEL]: LN_UNTERSCHRIFT });
+export const BAND_HANDLUNGEN = Object.freeze({ [LN_UNTERSCHRIFT_REGEL]: LN_UNTERSCHRIFT, [LN_FEHLT_REGEL]: LN_FEHLT });
 
 /** Ce qui a été examiné et reste un clic, avec la raison (pour le rapport et le banc). */
 export const BAND_HANDELN_NUR_KLICK = Object.freeze([
@@ -69,7 +69,7 @@ export const BAND_HANDELN_NUR_KLICK = Object.freeze([
   Object.freeze({ was: "Entscheidung schließen (Koordination)", warum: "verlangt eine Entscheidung und ihren Grund von einem Menschen; nicht die Aktion der Bande" }),
   Object.freeze({ was: "Vertagen / Ablehnen (Koordination)", warum: "verlangt Grund und Frist von einem Menschen; nicht die Aktion der Bande" }),
   Object.freeze({ was: "Aufgabe übernehmen", warum: "nicht die Aktion der Bande; Rückweg nur über Löschung und Papierkorb (kein sicheres Inverses der Anlage)" }),
-  Object.freeze({ was: "LN anfordern (ln_fehlt)", warum: "nur die erste Anfrage wäre umkehrbar (erledigen); die Box und ihre Empfänger leben im Zeitraum-Schirm — noch kein Relais, bleibt ein Klick" }),
+  Object.freeze({ was: "LN erneut erinnern (Mahnung)", warum: "der Mahnungszähler geht nicht zurück — nur die erste Anforderung läuft selbst (ln_fehlt)" }),
   Object.freeze({ was: "Anforderung erinnern", warum: "erinnert_zahl und die Verlaufszeile gehen nicht zurück — kein sicheres Inverses" }),
   Object.freeze({ was: "Unbestätigte erinnern", warum: "state:erinner speist die Eskalation, WhatsApp lässt sich nicht zurückholen" }),
   Object.freeze({ was: "Kraftstoff nachfassen / Beleg erinnern", warum: "führt zu Lohnverrechnung — nie selbst" }),

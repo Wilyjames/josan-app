@@ -17,6 +17,10 @@ const MIGRATION = "20261213740400_zwilling_band_eine_hand.sql";
 const lies = (f) => fs.readFileSync(path.join(process.cwd(), f), "utf8");
 const MIG = lies(`supabase/migrations/${MIGRATION}`);
 const INV = lies(`supabase/rollback/${MIGRATION.replace(".sql", "_inverse.sql")}`);
+// Z1 F5b (13.12, accord Z1 ②) : la seconde ligne de bande, ln_fehlt → ba5bb34441 (migration 20261213740500).
+const MIGRATION2 = "20261213740500_zwilling_band_ln_anfordern.sql";
+const MIG2 = lies(`supabase/migrations/${MIGRATION2}`);
+const INV2 = lies(`supabase/rollback/${MIGRATION2.replace(".sql", "_inverse.sql")}`);
 const CLE = "zwilling:alle_sinne_1213";
 const LESEN = "select public.zwilling_eine_hand_lesen() r";
 const ohneKommentar = (s) => s.split("\n").filter((l) => !l.trim().startsWith("--")).join("\n");
@@ -60,12 +64,26 @@ describe("① le fichier", () => {
 });
 
 describe("② la ligne de bande", () => {
-  it("une seule, vers ebf8ef5cfe (aktion, pas un choix de la propriétaire)", async () => {
+  it("deux, chacune vers la ligne « aktion » de SON action (pas un choix de la propriétaire)", async () => {
     const H = helfer(W);
     const r = await H.q(`select a.element, a.katalog_id, a.sicher, k.art, k.herkunft from public.zwilling_anker a
       join public.zwilling_katalog k on k.id = a.katalog_id where a.art = 'band' order by a.element`);
-    expect(r).toEqual([{ element: "ln_unterschrift_fehlt", katalog_id: "ebf8ef5cfe", sicher: true, art: "aktion", herkunft: r[0].herkunft }]);
-    expect(r[0].herkunft).not.toBe("inhaberin");
+    expect(r.map(({ herkunft, ...x }) => x)).toEqual([
+      { element: "ln_fehlt", katalog_id: "ba5bb34441", sicher: true, art: "aktion" },
+      { element: "ln_unterschrift_fehlt", katalog_id: "ebf8ef5cfe", sicher: true, art: "aktion" }]);
+    for (const z of r) expect(z.herkunft).not.toBe("inhaberin");
+  });
+  it("740500 : une seule insertion, rien d'autre ; l'inverse ne change rien à la base", async () => {
+    const code = ohneKommentar(MIG2);
+    expect(code).not.toMatch(/\b(delete\s+from|drop\s|truncate|update\s+public|alter\s|create\s)/i);
+    expect((code.match(/insert\s+into/gi) || []).length).toBe(1);
+    expect(code).toMatch(/where k\.id = 'ba5bb34441' and k\.herkunft is distinct from 'inhaberin'/);
+    expect(code).toMatch(/on conflict \(art, element\) do nothing/);
+    expect(ohneKommentar(INV2).trim()).toBe("select 1;");
+    const H = helfer(W);
+    const vor = await H.q("select art, element, katalog_id, sicher, notiz from public.zwilling_anker where art = 'band' order by element");
+    await W.exec(MIG2); await W.exec(INV2); await W.exec(INV2);
+    expect(await H.q("select art, element, katalog_id, sicher, notiz from public.zwilling_anker where art = 'band' order by element")).toEqual(vor);
   });
   it("les autres sortes de rattachement restent permises (aucune ligne d'hier refusée)", async () => {
     const H = helfer(W);
@@ -87,7 +105,7 @@ describe("③ la seule main rend 'band'", () => {
     await H.schalter({ [CLE]: "an" });
     await H.ohne("zwilling:regler_1213");
     const r = await H.als("einsatzleiter", LESEN);
-    expect(r.band).toEqual({ ln_unterschrift_fehlt: expect.objectContaining({ katalog_id: "ebf8ef5cfe", stufe: 1 }) });
+    expect(r.band).toEqual({ ln_unterschrift_fehlt: expect.objectContaining({ katalog_id: "ebf8ef5cfe", stufe: 1 }), ln_fehlt: expect.objectContaining({ katalog_id: "ba5bb34441", stufe: 1 }) });
     expect(r).toHaveProperty("kette");
     expect(r).toHaveProperty("modell");
     expect(r.noetig).toEqual({ sammel: 3, allein: 4 });
@@ -96,6 +114,7 @@ describe("③ la seule main rend 'band'", () => {
     const soll = (await H.q("select public.zwilling_eine_hand_stufe('ebf8ef5cfe') s"))[0].s;
     const r2 = await H.als("einsatzleiter", LESEN);
     expect(r2.band.ln_unterschrift_fehlt.stufe).toBe(soll);
+    expect(r2.band.ln_fehlt).toEqual(expect.objectContaining({ katalog_id: "ba5bb34441" }));
     expect(soll).toBeLessThanOrEqual(3);
     await H.ohne("zwilling:regler_1213");
   });
@@ -111,7 +130,7 @@ describe("④ l'inverse", () => {
     expect(r).not.toHaveProperty("band");
     expect(r).toHaveProperty("kette");
     const n = await H.q("select count(*)::int n from public.zwilling_anker where art = 'band'");
-    expect(n[0].n).toBe(1);
+    expect(n[0].n).toBe(2);
     expect(await H.als("ma", LESEN)).toBe("42501");
   });
 });
