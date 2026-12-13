@@ -8,6 +8,7 @@
 // ============================================================
 import { useEffect, useSyncExternalStore } from "react";
 import { verteilungAn, verteilungStandSetzen, verteilungAbonnieren, verteilungVersion } from "./stand.js";
+import { zwillingEchtzeit } from "../zwillingZustand/echtzeit.js"; import { zustandAn } from "../zwillingZustand/zustand.js";   // HF1 ligne 11
 
 export const NEU_LESEN_MS = 5 * 60 * 1000;
 
@@ -45,9 +46,10 @@ export function useZwillingVerteilung() {
     const lies = () => { if (!aus) verteilungNeuLesen(); };
     lies();
     const t = setInterval(lies, NEU_LESEN_MS);
+    const echt = zwillingEchtzeit(lies, { an: zustandAn });   // HF1 ligne 11 : le catalogue relu au signal du serveur (clé zwilling:ein_zustand_1213)
     const sicht = () => { if (typeof document !== "undefined" && document.visibilityState === "visible") lies(); };
     if (typeof document !== "undefined") document.addEventListener("visibilitychange", sicht);
-    return () => { aus = true; clearInterval(t); if (typeof document !== "undefined") document.removeEventListener("visibilitychange", sicht); };
+    return () => { aus = true; clearInterval(t); echt(); if (typeof document !== "undefined") document.removeEventListener("visibilitychange", sicht); };
   }, [an]);
   return useSyncExternalStore(verteilungAbonnieren, verteilungVersion, verteilungVersion);
 }
