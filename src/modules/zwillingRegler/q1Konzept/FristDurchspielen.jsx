@@ -14,7 +14,7 @@ import { q1KonzeptAn } from "./q1Konzept.js";
 import { fristWirkungKette, FRIST_GLIED } from "./rechnen.js";
 import { useLeitstandDaten } from "../leitstand/laden.js";
 import { rejeuText } from "../etape7/stand.js";
-import { GLIEDER } from "../stundenKette.js";
+import { GLIEDER } from "../stundenKette.js"; import { q2An } from "../q2/schalter.js"; import { REJEU_FRISTEN } from "../q2/FristRejeu.jsx";   // Z1 Q2 ligne 68
 
 export const DURCHSPIELEN_CSS = `
 .zq1d{display:flex;flex-direction:column;gap:var(--tbd-s2,8px);margin:0;padding:var(--tbd-s3,12px);border:1px dashed var(--tbd-line,var(--linie));border-radius:var(--tbd-r-s,12px);background:var(--tbd-bg,var(--grund));min-width:0;container-type:inline-size;container-name:zq1d}
@@ -97,7 +97,7 @@ function KetteWirkung({ element, wert, lesen }) {
  * @param art, element, wert (nombre valide ou null), P (porten du Regler, `vorschau`), lesen (banc : lecteur du Leitstand)
  */
 export default function FristDurchspielen({ art, element = "", wert = null, P = null, lesen = null }) {
-  if (!q1KonzeptAn()) return null;
+  if (!q1KonzeptAn()) return null; if (q2An() && REJEU_FRISTEN[`${art}:${String(element || "").trim()}`]) return null;   // Z1 Q2 ligne 68 : ces Fristen ont leur rejeu (q2/FristRejeu.jsx, 20261213731200)
   const el = String(element || "").trim();
   const ok = wert != null && Number.isFinite(Number(wert)) && Number(wert) > 0;
   if (!el || !ok) return null;
