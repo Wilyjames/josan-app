@@ -212,7 +212,7 @@ describe("④ #68 · avant « Speichern », l'effet", () => {
   });
 });
 
-describe("⑤ #67 · trois portées : les lecteurs passent profil et projet (clé AN) ; la plus précise l'emporte", () => {
+describe("⑤ #67 · trois portées : les lecteurs passent profil et projet (clé AN) ; la plus précise l'emporte (file et Abläufe : HF4, ligne 210)", () => {
   const L = [
     { art: "vorwarnung", element: "abfahrt", portee: "firma", portee_ref: "", wert: 72, einheit: "stunden" },
     { art: "vorwarnung", element: "abfahrt", portee: "projekt", portee_ref: "Projekt A", wert: 200, einheit: "stunden" },
@@ -232,28 +232,19 @@ describe("⑤ #67 · trois portées : les lecteurs passent profil et projet (cl�
     expect(W.fristGefunden("vorwarnung", "abfahrt", { projekt: ["x", "Projekt A"] }, L).wert).toBe(200);
     expect(W.fristGefunden("vorwarnung", "abfahrt", { projekt: "Projekt A" }, L).wert).toBe(200);   // une chaîne, comme hier
   });
-  it("la file : la fenêtre d'urgence du projet de la Schicht (clé AN) ; AUS : celle de la firme", async () => {
+  it("la file (entscheidungRang) et les Abläufe (folgeAufgabeEntwurf) restent à HF4 (zwilling:fristen_portee_1213) : la clé q1 ne les touche pas", async () => {
     const e = { beginn: "2026-12-20T06:00:00Z", impakt: "termin", baustelle: "Projekt A" };   // 166 h avant
-    await lade({ [FR]: "an" });
-    let W = await import("../leitstand/fristenWirken.js"); W.fristenSetzen(L);
-    let { entscheidungRang } = await import("../../../lib/entscheidungen.js");
-    const aus = entscheidungRang(e, "2026-12-13T08:00:00Z");
-    await lade({ [FR]: "an", [Q1]: "an" });
-    W = await import("../leitstand/fristenWirken.js"); W.fristenSetzen(L);
-    ({ entscheidungRang } = await import("../../../lib/entscheidungen.js"));
-    expect(entscheidungRang(e, "2026-12-13T08:00:00Z")).toBeGreaterThan(aus);   // 166 h < 200 h du projet
-    expect(entscheidungRang({ ...e, baustelle: "Projekt B" }, "2026-12-13T08:00:00Z")).toBe(aus);
-  });
-  it("Abläufe : la Frist d'étape du profil de l'étape (clé AN) ; AUS : celle de la firme", async () => {
     const kette = { id: "k-q1", kontext: { folge: { modell: { id: "aufnahme", name: "Aufnahme" }, schritte: [{ nr: 1, titel: "Ersatz", frist_werktage: 2, profil: "einsatzleiter" }] } } };
-    await lade({ [FR]: "an" });
-    let W = await import("../leitstand/fristenWirken.js"); W.fristenSetzen(L);
-    let { folgeAufgabeEntwurf } = await import("../../tagesbericht/ablauf.js");
-    expect(folgeAufgabeEntwurf({ kette, nr: 1, empfaengerId: "k1", heute: "2026-12-14" }).deadline).toBe("2026-12-21");   // firma : 5 jours ouvrés
-    await lade({ [FR]: "an", [Q1]: "an" });
-    W = await import("../leitstand/fristenWirken.js"); W.fristenSetzen(L);
-    ({ folgeAufgabeEntwurf } = await import("../../tagesbericht/ablauf.js"));
-    expect(folgeAufgabeEntwurf({ kette, nr: 1, empfaengerId: "k1", heute: "2026-12-14" }).deadline).toBe("2026-12-15");   // profil : 1 jour ouvré
+    const lauf = async (karte) => {
+      await lade(karte);
+      (await import("../leitstand/fristenWirken.js")).fristenSetzen(L);
+      const { entscheidungRang } = await import("../../../lib/entscheidungen.js");
+      const { folgeAufgabeEntwurf } = await import("../../tagesbericht/ablauf.js");
+      return [entscheidungRang(e, "2026-12-13T08:00:00Z"), folgeAufgabeEntwurf({ kette, nr: 1, empfaengerId: "k1", heute: "2026-12-14" }).deadline];
+    };
+    const firma = await lauf({ [FR]: "an" });
+    expect(firma[1]).toBe("2026-12-21");   // firma : 5 jours ouvrés
+    expect(await lauf({ [FR]: "an", [Q1]: "an" })).toEqual(firma);
   });
   it("Nachtrag : la Frist du projet (id ou titre) ; les objectifs de profil : la Frist du projet du fait", async () => {
     await lade({ [FR]: "an", [Q1]: "an" });
