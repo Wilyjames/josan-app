@@ -46,7 +46,7 @@ import { useUnbestaetigt } from "../../bestaetigung/hooks.js";
 import { belegFehlt } from "../../kraftstoff/logic.js";
 import { laeuftAbListe } from "../../verwaltung/logic.js";
 import { lnManagementListe, arbeitsliste } from "../../ln/management.js";
-import { getFehler, clearFehler, aufFehler, DIAG_MAX } from "../errorLog.js";
+import { getFehler, clearFehler, aufFehler, DIAG_MAX } from "../errorLog.js"; import { fehlerKlartext } from "../../../lib/fehlerKlartext.js";
 import { backupHerunterladen, backupWiederherstellen, backupPruefen, dashboardsZuruecksetzen, dashboardResetAudit,
   letztesResetBackup, letztesResetBackupWiederherstellen, adminProtokolleLoeschen,
   // 04.09.2026 — une restauration s'annule : la photo d'avant, et le retour.
@@ -366,13 +366,13 @@ export default function DiagnoseView(props) {
     supabase.rpc("app_speicher_statistik").then(({ data, error }) => {
       if (!lebt) return;
       if (error) {
-        setServerSpeicher({ status: "fehler", daten: null, fehler: error.message || "Server nicht erreichbar" });
+        setServerSpeicher({ status: "fehler", daten: null, fehler: fehlerKlartext(error.message || "Server nicht erreichbar") });   // N2 13.12 : plus le texte brut du serveur (« … does not exist ») à l écran
         return;
       }
       setServerSpeicher({ status: "ok", daten: supabaseSpeicherStatistik(data), fehler: "" });
     }).catch((error) => {
       if (lebt) setServerSpeicher({ status: "fehler", daten: null,
-        fehler: error?.message || "Server nicht erreichbar" });
+        fehler: fehlerKlartext(error?.message || "Server nicht erreichbar") });
     });
     return () => { lebt = false; };
   }, [bump]);
