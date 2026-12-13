@@ -214,7 +214,7 @@ Préparation seulement : rien n'est posé ni allumé par cette session.
    - `20261213731200` : t2, ligne 68 (q2_frist_rejeu, lecture seule) — cb5d0b97f0, conforme t6 ef670e15c7 ;
    - `20261213731400` : N3, lignes 19 et 94 (Krankmeldung ⇒ Ausfall sans motif ⇒ remplacement, sans clé santé) — ordre de la propriétaire, pas encore poussée ;
    - `20261213736100` : HF1, ligne 13 (zwilling_profilziel_soll, search_path vide) — 594453de7d ; numéro confirmé par Z1 (15:17) ; classe tabellen_klassen « system » ajoutée par HF1 789e434a13 (fichier non posé, correction en place) ;
-   - `20261213740100` : HF2, ligne 9 (zwilling_q1_glocke_anker : insert dans zwilling_anker, on conflict do nothing) — pas encore poussée.
+   - `20261213740100` : HF2, ligne 9 (zwilling_q1_glocke_anker : insert dans zwilling_anker, on conflict do nothing) — 31c49e923c.
 
 Audit t6 Q7s (541d5efd4b) : arbre fusionné q7c + t38r16 24/24, AUCUN rouge de sécurité ; 700000 et 730400 (HF3 18656cdaeb), 730600 (t3 c55fbaa6d9), 736100, 730500 corrigée : conformes. Hors sécurité : 6 rouges de bancs chez HF3 après le merge de F2b (signalés à HF3 et Z1). 730900 rendue par N3 (rien de commité). t6 Q7t (230004bdc6) : chaque fonction re-posée part du dernier corps ; trois re-poses parties d'un corps ancien, toutes réparées (640700→730300, 730000→730700, 696000→696150) ; le cas fakten_melden × 121300 n'est pas reproduit par t6.
 Audit t6 Q7q (ea3ef19577) : arbre fusionné q7c 18/20 ; rouges : tabellen_klassen de 736100 (HF1) et de 700000 (F2b via HF3).
