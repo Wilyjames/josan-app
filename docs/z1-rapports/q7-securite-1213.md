@@ -407,3 +407,12 @@ MESURE @7e5ba5650b, `20261213631400_zwilling_messung_system_daten` :
 - **Aucune correction.**
 
 HF3 6407xx (`zwilling_szenario_uebernehmen`) et N1 696000/696100 ne sont pas encore sur le dépôt (HF3 s'arrête à 640600).
+
+## Q7g — N1 696000 (@3ead73dc5c, branche @00c0578776) `n1_netz_traeger_verteilung`
+
+- `netz_verteilung_an()`, `netz_verteilung_konten(text)` et `netz_motor_traeger(text, date)` (redéfinie) : SECURITY DEFINER, search_path vide, **service_role seulement**, retirées à public, anon et authenticated. Ce sont les mêmes droits que `netz_motor_traeger` dans 001100.
+- Aucun appelant client, donc aucune garde utilisateur à avoir. Rien sur la paie ni la santé. Inverse : rend 001100 à l'octet, sans effacement.
+- Bancs :
+  - q7c sur l'arbre avec N1 @00c0578776 et toutes les branches : 13/13 en UTC et en Berlin ;
+  - banc de N1 `n1-netz-traeger-verteilung-pglite` avec mes migrations 650 et 720 : 5/5 en UTC et en Berlin.
+- **Aucune correction.** 696100 (`notifications_waechter_schutz`) est annoncée et pas encore poussée.
