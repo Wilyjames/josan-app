@@ -142,6 +142,21 @@ export async function vorwocheSichern(daten, heute, { porten = leitstandPorten()
   return porten.historieSchreiben(vor, wochenZeile(vor, v.kette).glieder);
 }
 
+/** Q11 (13.12.2026) — UNE lecture en vol par (jour, profil). La Lage monte le Leitstand ET ProfilZieleVoll : chacun
+ *  appelait leitstandLesen (Wochenplan ×3 semaines, Soll, historique…) et vorwocheSichern, soit tout en double et
+ *  l'écriture de l'historique deux fois (mesuré, scène q11 : 4 lectures doublées à chaque ouverture de la Lage).
+ *  Le second appelant reçoit la MÊME promesse tant que la première n'est pas revenue — même résultat, une seule
+ *  lecture. Revenue, elle est oubliée : l'ouverture suivante relit. Un geste `neu()`, des portes ou un lecteur
+ *  donnés relisent toujours eux-mêmes. Banc : src/__tests__/q11-perf-1213/leitstand-eine-lesung.test.jsx */
+const LAUFEND = new Map();
+export function geteilteLesung(schluessel, f) {
+  const p = LAUFEND.get(schluessel);
+  if (p) return p;
+  const q = Promise.resolve().then(f).finally(() => { if (LAUFEND.get(schluessel) === q) LAUFEND.delete(schluessel); });
+  LAUFEND.set(schluessel, q);
+  return q;
+}
+
 /** La porte de lecture des scènes et des bancs (null : la vraie lecture). */
 let LESER = null;
 export const leitstandLeserSetzen = (f) => { LESER = typeof f === "function" ? f : null; };
@@ -157,8 +172,12 @@ export function useLeitstandDaten(heute, { lesen: eigen = null, profil = null, p
     let lebt = true;
     (async () => {
       const P = porten || leitstandPorten();
-      const r = lesen ? await lesen() : await leitstandLesen(heute, { porten: P, profil });
-      if (!lesen && (profil === "chefin" || profil === "master")) { try { await vorwocheSichern(r, heute, { porten: P }); } catch { /* l'historique attend la prochaine ouverture */ } }
+      const lauf = async () => {
+        const r = await leitstandLesen(heute, { porten: P, profil });
+        if (profil === "chefin" || profil === "master") { try { await vorwocheSichern(r, heute, { porten: P }); } catch { /* l'historique attend la prochaine ouverture */ } }
+        return r;
+      };
+      const r = lesen ? await lesen() : (porten || n > 0 ? await lauf() : await geteilteLesung(`${heute}|${profil}`, lauf));
       if (lebt) setD(r);
     })();
     return () => { lebt = false; };
