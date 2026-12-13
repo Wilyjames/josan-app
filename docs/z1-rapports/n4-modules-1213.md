@@ -129,14 +129,34 @@ Chaque ligne est sous sa clé, AUS par défaut ; AUS, l'écran et le calcul sont
 |---|---|---|---|
 | 134 | — | **Retirée** (commit neuf) : doublon de la Wochenprognose Kraftstoff de t3 (`q3_konzept_1213`), que Z1 garde. | — |
 | 130 | `zwilling:material_lehren_1213` | Les leçons d'Erfahrung reviennent au moment de l'Ausgabe vers un chantier : la carte « Aus der Erfahrung » de r36 (même juge, même lecture), pour le client lu dans le plan. | Kraftstoff et Fuhrpark n'ont pas de domaine de leçon. |
-| 135 | `zwilling:material_klassement_1213` | Les Vorschläge du radar Material sont rangés par effet : heures des Schichten planifiées des 14 prochains jours, même tri que le Zwilling. Chaque carte porte la phrase « Betrifft … ». | Le classement commun avec les propositions de personnel du Planungsassistent : ce panneau ne lit pas le Material. |
-| 189 | `zwilling:material_objekt_1213` | Migration additive 20261213730000 : le journal admet « material » comme objet. Le radar et la règle `bestand_niedrig` nomment l'article par une référence hachée. L'inverse n'efface rien. | La part logement attend F5b (ligne 120, « lit payé vide »). |
+| 135 | `zwilling:material_klassement_1213` | Les Vorschläge du radar Material sont rangés par effet : heures des Schichten planifiées des 14 prochains jours, même tri que le Zwilling. Chaque carte porte la phrase « Betrifft … ». | Le mélange avec les propositions de personnel du Planungsassistent est fait par t3 sur `vorschlagEffekt.js`, sous `q3_konzept_1213` (une seule clé). |
+| 189 | `zwilling:material_objekt_1213` | Migration additive 20261213730000 : le journal admet « material » comme objet. Le radar et la règle `bestand_niedrig` nomment l'article par une référence hachée. L'inverse n'efface rien. | La part logement est faite par HF4 (480a85dfb8, `zwilling:objekt_unterkunft_1213`). |
 | 203 | `zwilling:ort_im_rang_1213` | Dans le brouillon de la semaine, un logement manquant ou du matériel pas prêt au lieu pèse dans le rang, et la raison le dit. | — |
 | 208 | `zwilling:material_warum_1213` | Chaque Vorschlag Material a son « Warum? » vivant : mouvements réels datés, premier événement marqué, rien d'inventé. | — |
 | 208 (suite) | `zwilling:warum_erstes_1213` | Bande Josan : « Warum? » remonte au premier événement de la file du serveur (même juge que le Zwilling). Herkunft : section « Seit wann », heures des sources et plus ancienne tâche de la file, marquée. Rien de daté : on le dit. | — |
+
+| 141 | — | **Limite paie**, rien codé : le seul assistant non relié est le Lohn-Prüfassistent (`src/modules/lohn/**`, intouchable). | — |
 
 Captures 390, 1440, 1920 et 2560, clair et sombre, relues pour le radar Material (effet et Warum ouvert). J'ai corrigé deux défauts vus sur les captures :
 - la chaîne Warum répétait le motif du radar, déjà écrit sur la carte ;
 - à 390 px, ses deux colonnes étaient serrées.
 
 Rouge préexistant de la fusion, corrigé : `lauf4/kontrollen` ⑦. Deux citations de `bestaetigung/repository.js` étaient périmées (:576 → :601, :444 → :463) après 9b74cff4ba.
+
+## 10. Les commits, ligne par ligne
+
+| ligne | sha | ce que c'est |
+|---|---|---|
+| 135, 203, 208 (Material) | 60dcdf114d | classement par effet, poids du lieu dans le rang, « Warum? » vivant du radar |
+| 189 (matériel) | 905198087a | migration additive 20261213730000 (et son inverse), clé `zwilling:material_objekt_1213` |
+| 134 | 8c61ee1567 | retirée : doublon de t3 |
+| 208 (JosanBand, Herkunft) | b297ee15db | clé `zwilling:warum_erstes_1213` ; retirée par 34580a6642, puis rendue par 7182bf373f (décision finale de Z1) |
+| 130 | f67951657e | leçons rappelées à l'Ausgabe d'un chantier, clé `zwilling:material_lehren_1213` |
+| — | 11fd520429 | registres lauf4 régénérés après la 130 |
+| 208, 135 | 0e77a283c6 | `.mv-warum` et `.mv-wirkung` définies dans la feuille Material (design.klassen-existieren) |
+
+Rouges que je n'ai pas corrigés parce qu'ils ne viennent pas de mes commits ; tous deux sont déjà corrigés sur
+`z1/zwilling-fusion-1213` :
+- `s6-kette-erfahrung` ⑥ : r36/gedaechtnis.js et LehrenNebenan.jsx, corrigé par rouge-t4 dfde10f1d9 ;
+- `audit-knopf-ohne-grund` : 12 boutons de zwillingRegler, corrigé par `fix:zwilling_knopf_grund_1213`.
+
