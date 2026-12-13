@@ -20,6 +20,9 @@ import { TAGESBERICHT_CSS } from "../../../styles/tagesbericht.js";
 
 const REGEL = "@container zpl (min-width:1000px){.zrv-fristen-raster>.zpl-held{grid-template-columns:minmax(0,1fr);gap:var(--tbd-s3)}.zrv-fristen-raster>.zpl-held>.zpl-held-zahl{align-items:flex-start;text-align:left;min-width:0}}";
 const REGEL_Q10 = "@container zpl (min-width:1000px){.zrv-fristen-raster>.zpl-held{grid-template-columns:minmax(0,1fr);align-items:start;gap:var(--tbd-s4)}.zrv-fristen-raster>.zpl-held .zpl-held-zahl{align-items:flex-start;text-align:left;min-width:0}}";
+// Fusion 13.12 : la PROD (8935d1fc92, z1/regler-layout-1213) empile aussi le Held hors container, sur la ligne de base de
+// .zrv-fristen-raster — troisième correctif du même défaut ; le témoin le retire avec les deux autres.
+const REGEL_PROD = " .zrv-fristen-raster>.zpl-held{grid-template-columns:minmax(0,1fr)}.zrv-fristen-raster>.zpl-held .zpl-held-zahl{align-items:flex-start;text-align:left;min-width:0}";
 const seite = () => renderToStaticMarkup(h(ReglerHuelle, { anker: "zwilling.regler.premium.fristen" },
   h("div", { className: "zrv-fristen-raster" },
     h(Held, { auge: "Fristen", satz: "Alle Fristen folgen dem Standard.", text: "Fünf Sorten, drei Reichweiten. Die genaueste gewinnt: Profil vor Projekt vor Firma.", zahl: "0", zahlText: "eigene Fristen" }),
@@ -56,9 +59,10 @@ describe("⑦ Regler › Fristen : le Held de la colonne de droite", () => {
       expect(r.gebrochen).toBe(false);
     });
   }
-  it("témoin : sans la règle (ni sa jumelle Q10), le titre retombe sous 150 px (un mot par ligne)", async () => {
+  it("témoin : sans la règle (ni sa jumelle Q10, ni celle de la prod), le titre retombe sous 150 px (un mot par ligne)", async () => {
     expect(seite()).toContain(REGEL_Q10);
-    const r = await messen(seite().replaceAll(REGEL, "").replaceAll(REGEL_Q10, ""), 1100);
+    expect(seite()).toContain(REGEL_PROD);
+    const r = await messen(seite().replaceAll(REGEL, "").replaceAll(REGEL_Q10, "").replaceAll(REGEL_PROD, ""), 1100);
     expect(r.titel).toBeLessThan(150);
     expect(r.zeilen).toBeGreaterThan(3);
   });

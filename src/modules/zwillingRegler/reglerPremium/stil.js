@@ -163,7 +163,7 @@ export const REGLER_CSS = `
 
 /* — ÜBERSICHT — */
 .zr-ue-kopf,.zr-ue-zeile{display:grid;grid-template-columns:minmax(0,1.1fr) 70px minmax(0,1fr) 70px minmax(0,2.2fr);align-items:center;gap:var(--tbd-s3);padding:var(--tbd-s3) var(--tbd-s5)}
-.zr-ue-kopf>span:nth-child(2),.zr-ue-kopf>span:nth-child(4),.zr-ue-zeile>span:nth-child(2),.zr-ue-zeile>span:nth-child(4){text-align:right}
+.zr-ue-kopf>span:nth-child(2),.zr-ue-kopf>span:nth-child(4),.zr-ue-zeile>span:nth-child(2),.zr-ue-zeile>span:nth-child(4){text-align:right} .zpl-tabelle:has(.zrr-tit)>:is(.zr-ue-kopf,.zr-ue-zeile){grid-template-columns:minmax(0,1.2fr) minmax(0,1.5fr) minmax(0,1fr) 70px minmax(0,1.5fr)}.zpl-tabelle:has(.zrr-tit)>:is(.zr-ue-kopf,.zr-ue-zeile)>span:nth-child(2){text-align:left}.zpl-tabelle .zr-ue-zeile .zrr-tit{justify-content:flex-start}
 .zr-ue-zeile{font-size:var(--tbd-t-sm)}
 .zr-ue-zeile[data-abwesend]{background:color-mix(in oklab,var(--tbd-warn-fl) 55%,var(--tbd-card))}
 .zr-ue-profil{display:flex;flex-direction:column;gap:2px;min-width:0}
@@ -272,7 +272,7 @@ export const REGLER_CSS = `
 .zrv-hebel-wert b{font-size:var(--tbd-t-md);font-weight:800;white-space:nowrap;color:var(--tbd-ink)}
 
 /* — FRISTEN — */
-.zrv-fristen-raster{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--tbd-s5);align-items:start;min-width:0}
+.zrv-fristen-raster{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--tbd-s5);align-items:start;min-width:0} .zrv-fristen-raster>.zpl-held{grid-template-columns:minmax(0,1fr)}.zrv-fristen-raster>.zpl-held .zpl-held-zahl{align-items:flex-start;text-align:left;min-width:0}
 @container zpl (min-width:1000px){.zrv-fristen-raster{grid-template-columns:minmax(0,1.7fr) minmax(380px,1fr);grid-template-rows:auto 1fr}.zrv-fristen-raster>.zpl-held{grid-column:2;grid-row:1}.zrv-fristen-raster>.zrv-form{grid-column:2;grid-row:2}.zrv-fristen-raster>[data-anker="zwilling.regler.fristen"]{grid-column:1;grid-row:1/span 2}}@container zpl (min-width:1000px){.zrv-fristen-raster>.zpl-held{grid-template-columns:minmax(0,1fr);align-items:start;gap:var(--tbd-s4)}.zrv-fristen-raster>.zpl-held .zpl-held-zahl{align-items:flex-start;text-align:left;min-width:0}}/* Q10 : la colonne de droite (380-725 px) gardait 12rem au chiffre et 90 px au titre à 1440 (« eingesteIlt » coupé) — empilé comme Autonomie/Übersicht */
 /* Revue d'intégration 13.12 : dans la colonne de droite (380–400 px), le Held suivait la largeur de TOUTE la page (container zpl ≥ 760 px) :
    texte et chiffre côte à côte, le chiffre à 12rem, le titre à ~90 px (« Standa-rd. »). Dans cette colonne, il s'empile toujours. */
