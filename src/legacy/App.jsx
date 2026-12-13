@@ -415,7 +415,7 @@ import { rueckRepository } from "../modules/bestaetigung/repository.js"; import 
 // 04.09.2026 — S03/S99 : « le mois est-il verrouillé ? » se pose AUSSI dans
 // App.jsx. Jusqu'ici la seule occurrence du fichier était un commentaire.
 import { abschlussRepository } from "../modules/abschluss/repository.js";
-import MitAutoRecap from "../modules/kraftstoff/components/MitAutoRecap.jsx"; import { useLeitstand, useLeitstandBadge } from "../modules/kraftstoff/hooks.js"; import { seedeDemoKraftstoff, FUELREQ_KEY } from "../modules/kraftstoff/repository.js"; import { wocheDynamisch, besondereFahrten, schichtTag, kraftstoffProBaustelle, baustellenkaesten, pauschalKraftstoff, fuelPrognose, belegFehlt, schichtKoordinaten } from "../modules/kraftstoff/logic.js"; import KraftstoffWaechter from "../modules/kraftstoff/components/KraftstoffWaechter.jsx";
+import MitAutoRecap from "../modules/kraftstoff/components/MitAutoRecap.jsx"; import { useLeitstand, useLeitstandBadge } from "../modules/kraftstoff/hooks.js"; import { seedeDemoKraftstoff, FUELREQ_KEY } from "../modules/kraftstoff/repository.js"; import { wocheDynamisch, besondereFahrten, schichtTag, kraftstoffProBaustelle, baustellenkaesten, pauschalKraftstoff, fuelPrognose, belegFehlt, schichtKoordinaten } from "../modules/kraftstoff/logic.js"; import { fuelPrognoseEhrlich, anomalieBasisReicht } from "../modules/kraftstoff/prognoseVerlauf.js"; import KraftstoffWaechter from "../modules/kraftstoff/components/KraftstoffWaechter.jsx";
 // n°110 : le gros Warnung du Mitarbeiters — SES LN manquants (Sakra/BÜP).
 import { useMaLnOffen } from "../modules/ln/hooks.js"; import { lnFreigabeDateien } from "../modules/ln/speicherFreigabe.js"; /* doku-d123 D-1 */ import { maZielTab, maTeamStart } from "../modules/notifications/maZiel.js"; /* E5 4b : un compte des LN manquants, Heute = Anträge */ import { lnTagGedeckt } from "../modules/ln/dossier.js"; /* R3.4 S5 : LN akzeptiert = LN */ import { kastenDuplikatZiel, DUPLIKAT_ANS_ENDE_HINWEIS } from "../modules/ln/kastenNummern.js"; /* R3.3 a : dupB, Kopie ans Ende statt Umnummerierung */ import { maZielAnker, maAnkerSpringen } from "../modules/notifications/maZiel.js"; /* n°159 */
 import { lnAnfrageRepository } from "../modules/ln/anfrageRepository.js"; import { ERLOES_SCHICHT_QK, schichtRechnungKarte } from "../modules/ln/erloesSchicht.js"; import { erloesSchichtRepository } from "../modules/ln/erloesSchichtRepository.js";   // QCM A1 (K1-ERLOES) : la Nr. du Rechnungsausgang posée sur la Schicht, lue par FinanzenView
@@ -15260,7 +15260,7 @@ function KraftstoffView({data,week,fuelwk,setFuelwk,toast,drole,setStammdaten,an
       <FuelSec week={week} sd={sd} drole={drole} setStammdaten={setStammdaten} anfragen={anfragen}/>
       <MitAutoRecap weeks={data.weeks} anfragen={anfragen} startIso={berlinTag(week.monday)} onBeleg={onBeleg}/></div>:<Empty>{tt("Keine Woche vorhanden.")}</Empty>)}
     {seg==="verlauf"&&<>
-    {(()=>{const pg=fuelPrognose(data,fuelwk,week&&week.tag);if(!pg)return null;
+    {(()=>{const pg=fuelPrognoseEhrlich(fuelPrognose(data,fuelwk,week&&week.tag));if(!pg)return null;
       const ist=pg.ist;return(<Sec n="⛽" t="Kraftstoff-Prognose — laufende Woche"
         sub={`Voraussichtlicher Kraftstoff dieser Woche aus den geplanten „mit Auto“-Schichten × Ø-Verbrauch je Auto-Schicht (Basis: ${pg.basisWochen} berechnete Woche${pg.basisWochen===1?"":"n"}). Indikativ — der Wochen-Verlauf unten bleibt maßgeblich.`}>
         <div className="prog-grid">
@@ -15274,7 +15274,7 @@ function KraftstoffView({data,week,fuelwk,setFuelwk,toast,drole,setStammdaten,an
               que la semaine est encore comptée à l'ancienne règle. */}
           <div className="prog-card" title={ist?wochenMonatsTitel(ist)||undefined:undefined}><span className="prog-k">{ist?tt("Bereits berechnet (Ist)"):tt("Ist")}</span><b className="prog-v">{ist?euro(ist.eur):tt("noch offen")}</b></div>
         </div>
-        {!pg.hatBasis&&<div className="hint" style={{marginTop:8}}>{tt("Noch keine berechnete Woche als Basis — berechne unten mindestens eine Woche für eine belastbare Prognose.")}</div>}
+        {pg.verlauf?<div className="hint" style={{marginTop:"var(--sp-2)"}} data-verlauf-ehrlich="zu_wenig">{tt(pg.verlauf.text)}</div>:!pg.hatBasis&&<div className="hint" style={{marginTop:8}}>{tt("Noch keine berechnete Woche als Basis — berechne unten mindestens eine Woche für eine belastbare Prognose.")}</div>}
       </Sec>);})()}
     <Sec n="↔" t="VERBRAUCHS-VERLAUF — WOCHE FÜR WOCHE"
       sub={`Je Woche einmal „berechnen“ (Straßenroute, Hin & Rück) — Ergebnis bleibt gespeichert. Anomalie-Markierung ab +30 % über dem Schnitt der berechneten Wochen (${avg?avg.toFixed(0)+" km":"–"}).`}>
@@ -15283,7 +15283,7 @@ function KraftstoffView({data,week,fuelwk,setFuelwk,toast,drole,setStammdaten,an
       <div className="table-scroll"><table className="tbl">
         <thead><tr><th>{tt("Woche")}</th><th className="r">{tt("Auto-Einsätze")}</th><th className="r">{tt("km H+R")}</th><th className="r">{tt("Liter")}</th><th className="r">{tt("Kosten")}</th><th/><th/></tr></thead>
         <tbody>{rowsAll.map(r=>(<tr key={r.tag}>
-          <td className="b">{r.tag}{r.rec&&avg>0&&r.rec.km>avg*1.3&&<span className="wchip red" style={{marginLeft:6}}>{tt("Anomalie +")}{Math.round((r.rec.km/avg-1)*100)} %</span>}</td>
+          <td className="b">{r.tag}{r.rec&&avg>0&&anomalieBasisReicht(known.length)&&r.rec.km>avg*1.3&&<span className="wchip red" style={{marginLeft:6}}>{tt("Anomalie +")}{Math.round((r.rec.km/avg-1)*100)} %</span>}</td>
           <td className="r">{r.n}</td>
           <td className="r">{r.rec?String(r.rec.km.toFixed(1)).replace(".",","):"–"}</td>
           <td className="r">{r.rec?String(r.rec.l.toFixed(1)).replace(".",","):"–"}</td>
@@ -15715,7 +15715,7 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
                   name:v.name,menge:String(v.menge),status:"",standort:""}));},0);
                 setBedarfBi(null);if(ft3())doppelklick.halten(dk3,wocheFertig&&week&&wocheFertig(week.tag));}}>{tt("alle übernehmen")}</button>}
             </div>
-            {!vs.length&&<div className="hint">{tt("Diese Baustelle wurde noch nie mit Material geplant — es gibt nichts, woraus sich etwas ableiten ließe.")}</div>}
+            {vs.verlauf?<div className="hint" data-verlauf-ehrlich={vs.verlauf.kein?"kein":"zu_wenig"}>{tt(vs.verlauf.text)}</div>:!vs.length&&<div className="hint">{tt("Diese Baustelle wurde noch nie mit Material geplant — es gibt nichts, woraus sich etwas ableiten ließe.")}</div>}
             {vs.length>0&&!neu.length&&<div className="hint">{tt("Alles Vorgeschlagene steht schon in der Liste.")}</div>}
             {neu.map((v,i)=>(
               <div key={i} className="kf-item-z">

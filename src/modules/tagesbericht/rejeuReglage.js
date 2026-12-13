@@ -16,7 +16,8 @@
 //  CE FICHIER EST PUR : ni React, ni I/O, ni horloge. Ids et nombres, aucun nom de personne, aucune donnée de paie
 //  (le verlauf ne rend la paie qu'en compte ; ce nombre est redit tel quel).
 // ============================================================
-import { rejoue, berlinTag, tagPlus, werteVon, PALIER_NAMEN, AKTIONEN, elementSchutz, stufeVon } from "../../lib/zwilling/reglerSimulation.js";
+import { rejoue, berlinTag, tagPlus, werteVon, PALIER_NAMEN, AKTIONEN, elementSchutz, stufeVon, verlaufAbdeckung } from "../../lib/zwilling/reglerSimulation.js";
+import { netzAbdeckungText, nachgespieltText } from "../../lib/zwilling/verlaufEhrlichText.js";   // Z1 V394 (13.12) : mots purs, aucune clé lue ici
 
 const txt = (v) => (v == null ? "" : String(v).trim());
 const istObj = (x) => !!x && typeof x === "object" && !Array.isArray(x);
@@ -440,6 +441,15 @@ export function rejeuVergleich(verlauf, a, { takt = 15 } = {}) {
     rn = rejoue(plan.neu.verlauf, plan.neu.einstellung, { stichtag: plan.stichtag, takt });
   } catch { return { fehler: REJEU_TEXT.nicht_gelesen, nichtGelesen: true }; }
   return rejeuErgebnis(plan, ra, rn);
+}
+
+/** Z1 V394 (13.12.2026, clé zwilling:verlauf_ehrlich_1213 — c'est l'ÉCRAN qui la lit) : ce que les « 4 dernières semaines »
+ *  couvrent vraiment, en mots. → { text, warnung, kein, zuWenig, nachgespielt } | null. Ajout pur : rejeuErgebnis et
+ *  l'`ergebnis` envoyé avec « Übernehmen » restent ceux d'hier. */
+export function rejeuAbdeckung(verlauf) {
+  const ab = verlaufAbdeckung(verlauf);
+  const w = netzAbdeckungText(ab);
+  return w ? { ...w, abdeckung: ab, nachgespielt: nachgespieltText(ab) } : null;
 }
 
 // ---- en mots (l'écran) ----

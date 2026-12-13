@@ -17,6 +17,7 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : aucun
 import { steuerungRepository as SREPO, netzSchutzListeAn } from "../netzVorschlaege.js";   // M9 (02.12) netz-schutz-erweitert : + netzSchutzListeAn (hier : SREPO seul)
 import NetzSchutzListe from "./NetzSchutzListe.jsx";   // M9 (02.12) netz-schutz-erweitert : « Automatisch ohne Schutz » (hier : sans)
 import NetzSchutzEinstufung from "./NetzSchutzEinstufung.jsx";   // M9 (02.12) netz-schutz-erweitert : « Einstufung » (import statique : aucun chunk neuf) (hier : sans)
+import VerlaufAbdeckung, { nachgespieltSatz } from "./VerlaufAbdeckung.jsx";   // Z1 V394 (13.12) : clé zwilling:verlauf_ehrlich_1213 (AUS : rien, les phrases d'hier)
 import { simuliereEinstellung, simuliereEchtbetrieb } from "../../../lib/zwilling/reglerSimulation.js";   // M9 (01.12) netz-simulationsbericht (echt) : + simuliereEchtbetrieb (hier : simuliereEinstellung seul)
 import { simulierenZerlegt, altCacheNeu } from "../../../lib/zwilling/reglerSimulationSchnell.js";   // M10 (04.12) lot P « Steuerung schnell » : le jumeau rapide, par tranches — sous la clé zwilling:steuerung_tempo_1204 seulement (hier : sans)
 import { steuerungTempoAn, TEMPO_TEXT, prozent } from "../steuerungTempo.js";   // M10 (04.12) lot P (hier : sans)
@@ -140,7 +141,7 @@ export default function NetzSteuerung({ modelle = [], funktionen = [], repo = SR
       catch { r = { fehler: STEUERUNG_TEXT.nicht_gespeichert, code: null }; }
       if (istFehler(r)) { setSim({ ergebnis, echt, schluessel, id: null }); await fehler(r); return; }   // M9 (01.12) netz-simulationsbericht (echt) : + echt (hier : sans)
       setSim({ ergebnis, echt, schluessel, id: r && r.simulation_id ? r.simulation_id : null });   // M9 (01.12) netz-simulationsbericht (echt) : + echt (hier : sans)
-      setMeldung({ fehler: false, text: tt("Simuliert: vier Wochen nachgespielt. Prüfen Sie den Unterschied, dann „Übernehmen“.") });
+      setMeldung({ fehler: false, text: tt(nachgespieltSatz(verlauf, "Simuliert: vier Wochen nachgespielt. Prüfen Sie den Unterschied, dann „Übernehmen“.")) });
     } finally { setLaeuft(false); }
   };
   const uebernehmen = async () => {
@@ -194,7 +195,7 @@ export default function NetzSteuerung({ modelle = [], funktionen = [], repo = SR
       catch { r = { fehler: STEUERUNG_TEXT.nicht_gespeichert, code: null }; }
       if (istFehler(r)) { setSim({ ergebnis, echt, schluessel: null, id: null, zurueck: v }); await fehler(r); return; }   // M9 (01.12) netz-simulationsbericht (echt) : + echt (hier : sans)
       setSim({ ergebnis, echt, schluessel: null, id: r && r.simulation_id ? r.simulation_id : null, zurueck: v });   // M9 (01.12) netz-simulationsbericht (echt) : + echt (hier : sans)
-      setMeldung({ fehler: false, text: tt("Zurücksetzen simuliert: vier Wochen nachgespielt. Prüfen Sie den Unterschied, dann „Zurücksetzen“.") });
+      setMeldung({ fehler: false, text: tt(nachgespieltSatz(verlauf, "Zurücksetzen simuliert: vier Wochen nachgespielt. Prüfen Sie den Unterschied, dann „Zurücksetzen“.")) });
     } finally { setLaeuft(false); }
   };
   const gruppeUmschalten = (k) => setGruppen((alt) => { const n = new Set(alt); if (n.has(k)) n.delete(k); else n.add(k); return n; });
@@ -304,6 +305,7 @@ export default function NetzSteuerung({ modelle = [], funktionen = [], repo = SR
       {offen ? (
         <div id={listeId}>
           <p className="tb-hinweis">{tt("Jede Änderung braucht einen Grund, wird zuerst mit den letzten vier Wochen simuliert und erst dann übernommen. Jede Version lässt sich zurücksetzen.")}</p>
+          {verlauf && !gesperrt ? <VerlaufAbdeckung verlauf={verlauf} /> : null}{/* Z1 V394 (13.12) : clé zwilling:verlauf_ehrlich_1213 (AUS : null) */}
           <div aria-live="polite" aria-atomic="true">
             {meldung ? <p className={meldung.fehler ? "tb-fehler" : "tb-hinweis"}>{meldung.text}</p> : null}
           </div>

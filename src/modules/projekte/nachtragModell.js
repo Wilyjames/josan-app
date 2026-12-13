@@ -31,6 +31,7 @@ import { beantragtAmVon, verlaufTs, mengeGenehmigtVon } from "./trackerStatus.js
 import { HANDLUNG, handlungsbedarf } from "./alarmZentrale.js";
 import { trackerProjekt, trackerParam } from "./trackerDaten.js"; import { rechnungMehrereLnAn, budgetBestelltAn } from "./trackerSchalter1204.js";   // M10-C5 pt 33 / pt 34 (AUS)
 import { trackerParameter as w6Parameter } from "./trackerEinstellungen.js";
+import { verlaufEhrlichAn, PROJEKT_MINDEST_LN, projektVerlaufText } from "../../lib/zwilling/verlaufEhrlich.js";   // Z1 V394 (13.12) : clé zwilling:verlauf_ehrlich_1213 (AUS : hier)
 
 export const NACHTRAG_MODELL_SCHALTER = "projekte:nachtrag_modell_1203";
 /** D5 : un Nachtrag « Beantragt » sans décision depuis plus de N jours → nachfassen. */
@@ -213,6 +214,7 @@ export function modellLos(los, { rang = 0, register = [], param = {}, heute = ""
   if (lnTag !== null) daten.push(lnTag);
   const letzterTag = daten.length ? Math.max(...daten) : null;
   const monateAbStart = letzterTag === null ? 0 : Math.max(1, beginn === null ? 1 : (letzterTag - beginn) / MOIS);
+  const zuKurz = daten.length < PROJEKT_MINDEST_LN && verlaufEhrlichAn();   // Z1 V394 (13.12) : sous la clé, pas de projection sans rythme (voir tracker.js)
   const restMonate = ende === null || heuteTag === null ? 0 : Math.max(0, (ende - heuteTag) / MOIS);   // D8 : depuis heute
   const summe = (gruppe, nr) => gruppe.reduce((s, x) => s + (x.mengen[nr] || 0), 0);
   const lnSchon = lnV ? new Set((lnV.lnNummern || []).map(schluessel)) : null;   // ln_stand_massgeblich_1211 : une LN-Nr. envoyée ne compte qu'une fois, par son LN
@@ -233,10 +235,10 @@ export function modellLos(los, { rang = 0, register = [], param = {}, heute = ""
     const status = statusVon(restAnteil, gesamt, P);                                     // D9 : gesamt 0 → « – »
     const inOffenenRE = summe(ohneLn(offen), nr);
     const verbrauch = monateAbStart > 0 ? mengeVerbraucht / monateAbStart : 0;
-    const reichweite = verbrauch > 0 ? rest / verbrauch : null;
-    const erschoepftAm = verbrauch > 0 && heuteTag !== null ? isoVonTag(heuteTag + Math.floor(reichweite * MOIS + 1e-9)) : null;   // D8
+    const reichweite = verbrauch > 0 && !zuKurz ? rest / verbrauch : null;
+    const erschoepftAm = verbrauch > 0 && !zuKurz && heuteTag !== null ? isoVonTag(heuteTag + Math.floor(reichweite * MOIS + 1e-9)) : null;   // D8
     const ntSchwelle = istAlarm(status) ? Math.max(0, aufrunden(gesamt * P.ziel - rest)) : 0;            // R
-    const ntBedarf = verbrauch > 0 ? Math.max(0, aufrunden(verbrauch * restMonate - rest)) : 0;          // W (D8)
+    const ntBedarf = verbrauch > 0 && !zuKurz ? Math.max(0, aufrunden(verbrauch * restMonate - rest)) : 0;          // W (D8)
     const ntVorschlag = Math.max(ntSchwelle, ntBedarf);                                                  // D7
     const z = { zeile, nr, nrAnzeige: txt(p.nrAnzeige) || txt(p.nr), kurztext: txt(p.kurztext), einheit: txt(p.einheit), preisCt, preis: preisRoh, lvBetragCt, mengeLV, mengeNT, gesamt,
       betragGesamtCt, betragGesamt: eur(betragGesamtCt), mengeBezahlt, betragBezahltCt, betragBezahlt: eur(betragBezahltCt),
@@ -282,6 +284,7 @@ export function modellLos(los, { rang = 0, register = [], param = {}, heute = ""
     balken: balken(restAnteil, 86) };
   kpi.genehmigtBruttoCt = brutto(kpi.genehmigtCt, P.mwst);
   kpi.ohnePosition = new Set(reg.filter((r) => r.ohnePosition).map((r) => r.nachtragId)).size;   // revue M3 (7)
+  if (zuKurz) kpi.prognoseVerlauf = { ln: daten.length, mindest: PROJEKT_MINDEST_LN, text: projektVerlaufText(daten.length) };   // Z1 V394 (AN seulement)
   // La ligne SUMME du tableau des positions (§1.3 H28/J28/L28) : en quantités × prix, comme le classeur.
   const sRestCt = budgetCt - lnWertBezahltCt, sAnteil = budgetCt === 0 ? 0 : sRestCt / budgetCt;
   const summeZeile = { betragGesamt: kpi.budget, betragBezahlt: eur(lnWertBezahltCt), betragRest: eur(sRestCt), restAnteil: sAnteil, status: statusVon(sAnteil, budgetCt, P) };
@@ -293,6 +296,7 @@ export function modellLos(los, { rang = 0, register = [], param = {}, heute = ""
   const block = { id: L.id, projektNr: txt(L.projektNr), titel, parameter: { ...P, firma: txt(param.auftraggeber) || "Auftraggeber" }, letzterBezahlt: kpi.letzterBezahlterLN,
     monateAbStart, budget: { soll: kpi.budget, restQuote: restAnteil, status: kpi.status }, zeilen, ohneMenge: positionen.filter((p) => p.ohneMenge).map((p) => p.nr),
     ln, abrufe: L.abrufe || [], posAlarm: kpi.posAlarm, posAchtung: kpi.posAchtung };
+  if (kpi.prognoseVerlauf) block.prognoseVerlauf = kpi.prognoseVerlauf;   // Z1 V394 (AN seulement)
   block.handlungsbedarf = handlungsbedarf(block);
   return { losId: L.id, rang, code: losCode(L, rang), titel, projektNr: txt(L.projektNr), bestellNr: txt(L.bestellNr), zeitraum: L.zeitraum || null,
     ln, positionen, summe: summeZeile, kpi, kachel: kachelText(kpi), register: reg, alarm: block };
