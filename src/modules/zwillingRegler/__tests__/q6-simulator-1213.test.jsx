@@ -123,7 +123,7 @@ describe("Q6 l.136/143 ⑥ les écrans", () => {
     AUS();
     expect(renderToStaticMarkup(h(V, { daten: { szenarien: [] }, P, lesen }))).not.toContain("Einstellung testen");
     const v = src("../reglerPremium/VergleichPremium.jsx");
-    expect(v).toContain('q6An() ? SIM_ARTEN_Q6.filter((a) => a.key === "einstellung")');
+    expect(v).toContain('q6An() ? [...SIM_ARTEN_Q6.filter((a) => a.key === "einstellung"), GEMISCHT] : []');
     for (const g of ["nur_traeger", "messung_aus", "keine_regel_in_der_file", "nicht_gelesen"]) expect(v).toMatch(new RegExp(`${g}: "`));
     expect(v).not.toMatch(/nicht gemessen/i);
   });

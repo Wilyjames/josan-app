@@ -88,4 +88,16 @@ if (tab === "vergleich" && q.get("es") === "1") spaeter(() => {
   spaeter(() => klick('[data-szenario-seite="B"] [aria-label="Wert"] .zrv-chip', (b) => b.textContent === "1"), 300);
   spaeter(() => klick('[data-geste="vergleich-rechnen"]'), 380);
 }, 400);
+// Q6 l.148 : ?q6=1&gm=1 — A « Gemischt » (100 SI × 2 + une Baustelle + Frist Plan vor Wochenbeginn = 3 T), B « Personal fällt aus » (100 SI × 2)
+if (tab === "vergleich" && q.get("gm") === "1") spaeter(() => {
+  klick('[data-szenario-seite="A"] .zrv-chip', (b) => b.textContent === "Gemischt");
+  spaeter(() => klick('[data-szenario-seite="A"] [aria-label="Funktion"] .zrv-chip', (b) => b.textContent.startsWith("100")), 60);
+  spaeter(() => klick('[data-szenario-seite="A"] [aria-label="Anzahl"] .zrv-chip', (b) => b.textContent === "2"), 120);
+  spaeter(() => klick('[data-szenario-seite="A"] [aria-label="Baustelle"] .zrv-chip'), 180);
+  spaeter(() => klick('[data-szenario-seite="A"] [aria-label="Stellschraube"] .zrv-chip', (b) => b.textContent.startsWith("Ziel Einsatzleitung: Plan")), 240);
+  spaeter(() => klick('[data-szenario-seite="A"] [aria-label="Wert"] .zrv-chip', (b) => b.textContent === "3"), 300);
+  spaeter(() => klick('[data-szenario-seite="B"] .zrv-chip', (b) => b.textContent.startsWith("100")), 360);
+  spaeter(() => klick('[data-szenario-seite="B"] [aria-label="Anzahl"] .zrv-chip', (b) => b.textContent === "2"), 420);
+  spaeter(() => klick('[data-geste="vergleich-rechnen"]'), 500);
+}, 600);
 if (tab === "fristen" && q.get("sim") === "1") spaeter(() => klick('[data-frist="objektiv:plan_bestaetigt"] .zpl-knopf, [data-frist="objektiv:plan_bestaetigt"] .zrg-knopf'), 300);

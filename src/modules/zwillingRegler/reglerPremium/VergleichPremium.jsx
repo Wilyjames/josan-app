@@ -7,7 +7,7 @@
 //      des deux marqué. Simuler ne change jamais rien.
 //  Même calcul que VergleichTab (simulieren, vorschauZeilen, vergleichen, P.vorschau) ; rien n'est écrit.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { berlinTag, dayDate, isoDay } from "../../../lib/dates.js";
@@ -24,11 +24,19 @@ import { vergleichUrteil } from "./modellVoll.js";
 import { q2An } from "../q2/schalter.js";   // Q2 (13.12) : « Neue Baustelle » sous zwilling:q2_konzept_1213 (AUS : les trois sortes d'hier)
 import { NEUE_BAUSTELLE, neueBaustelleSimulieren } from "../q2/neueBaustelle.js";
 import { q6An } from "../q6/schalter.js";   // Q6 l.136/143 : « Einstellung testen » dans le même simulateur (AUS : rien)
-import { SIM_ARTEN_Q6, einstellungZeilen } from "../leitstand/simulator.js";
+import { SIM_ARTEN_Q6, einstellungZeilen, simulierenGemischt } from "../leitstand/simulator.js";
 import { FRISTEN_KATALOG } from "../leitstand/fristenWirken.js";
 
 const ARTEN_HIER = ["ausfall_personal", "plan_baustelle", "vertretung"];
-const artenHier = () => [...(q2An() ? [...SIM_ARTEN.filter((a) => ARTEN_HIER.includes(a.key)), NEUE_BAUSTELLE] : SIM_ARTEN.filter((a) => ARTEN_HIER.includes(a.key))), ...(q6An() ? SIM_ARTEN_Q6.filter((a) => a.key === "einstellung") : [])];
+const artenHier = () => [...(q2An() ? [...SIM_ARTEN.filter((a) => ARTEN_HIER.includes(a.key)), NEUE_BAUSTELLE] : SIM_ARTEN.filter((a) => ARTEN_HIER.includes(a.key))), ...(q6An() ? [...SIM_ARTEN_Q6.filter((a) => a.key === "einstellung"), GEMISCHT] : [])];
+// Q6 l.148 : un scénario mêlé — plan, logement, trajets et Fristen sur la même copie
+const GEMISCHT = Object.freeze({ key: "gemischt", label: "Gemischt", satz: "Mehreres zugleich auf derselben Kopie: Personal, Baustelle, Unterkunft und eine Frist — mit Folgen für Übernachtungen und tägliche Fahrten." });
+const gemischtSchritte = (w) => [
+  ...(w.funktion && w.anzahl ? [{ art: "ausfall_personal", funktion: w.funktion, anzahl: w.anzahl }] : []),
+  ...(w.baustelle ? [{ art: "plan_baustelle", baustelle: w.baustelle }] : []),
+  ...(w.unterkunft ? [{ art: "unterkunft_weg", unterkunft: w.unterkunft }] : []),
+  ...(w.element && w.wert != null ? [{ art: "einstellung" }] : []),
+];
 const SCHRAUBEN = FRISTEN_KATALOG.filter((f) => f.art === "objektiv" || f.art === "vorwarnung");
 const schraube = (el) => SCHRAUBEN.find((f) => f.element === el) || null;
 const FEHLER_GRUND = Object.freeze({   // Q6 : jamais un résultat muet — la raison en clair
@@ -37,9 +45,13 @@ const FEHLER_GRUND = Object.freeze({   // Q6 : jamais un résultat muet — la r
   keine_regel_in_der_file: "Diese Stellschraube hat noch keine Quelle auf dem Server.",
   nicht_gelesen: "Der Server konnte das Szenario gerade nicht durchspielen.",
 });
+// Q6 l.148 : ce qu'un scénario mêlé n'a pas pu lire — dit en clair, sans refuser tout le côté
+const teilHinweis = (f) => (f === "unterkunft" ? "Unterkünfte oder Personen nicht gelesen: Übernachtungen und tägliche Fahrten fehlen."
+  : f.startsWith("einstellung:") ? `Frist: ${FEHLER_GRUND[f.slice(12)] || FEHLER_GRUND.nicht_gelesen}` : null);
+const LEER_UK = Object.freeze([]);
 const werteFuer = (f) => (f && f.einheit === "stunden" ? [24, 48, 72, 96] : [1, 2, 3, 5]);
 const zahl = (x) => (x == null ? "—" : NF.format(x));
-const bereit = (w) => (w.art === "ausfall_personal" ? !!w.funktion && !!w.anzahl : w.art === "plan_baustelle" ? !!w.baustelle : w.art === "vertretung" ? (w.abwesend || []).length > 0 : w.art === "neue_baustelle" ? !!w.personen && !!w.tage : w.art === "gespeichert" ? !!w.id : w.art === "einstellung" ? !!w.element && w.wert != null : false);
+const bereit = (w) => (w.art === "ausfall_personal" ? !!w.funktion && !!w.anzahl : w.art === "plan_baustelle" ? !!w.baustelle : w.art === "vertretung" ? (w.abwesend || []).length > 0 : w.art === "neue_baustelle" ? !!w.personen && !!w.tage : w.art === "gespeichert" ? !!w.id : w.art === "einstellung" ? !!w.element && w.wert != null : w.art === "gemischt" ? gemischtSchritte(w).length > 0 : false);
 
 function Chips({ label, children }) {
   return <ul className="zrv-chips" aria-label={tt(label)}>{children}</ul>;
@@ -95,6 +107,28 @@ function Seite({ name, w, setW, optionen, gespeichert }) {
             ) : null}
           </>
         ) : null}
+        {art === "gemischt" ? (
+          <>
+            <span className="zrv-feldname">{tt("Personal: welche Funktion fällt aus? (frei lassen: keine)")}</span>
+            {optionen.funktionen.length ? <Chips label="Funktion">{optionen.funktionen.map((f) => <Chip key={f} an={w.funktion === f} onClick={() => setW({ ...w, funktion: w.funktion === f ? "" : f, anzahl: w.anzahl || 1 })}>{f}</Chip>)}</Chips>
+              : <p className="zpl-leise">{tt("Im Plan der nächsten Woche ist noch niemand eingeteilt.")}</p>}
+            {w.funktion ? <Chips label="Anzahl">{[1, 2, 3, 4, 5].map((k) => <Chip key={k} an={w.anzahl === k} onClick={() => setW({ ...w, anzahl: k })}>{k}</Chip>)}</Chips> : null}
+            <span className="zrv-feldname">{tt("Baustelle: welche fällt aus? (frei lassen: keine)")}</span>
+            {optionen.baustellen.length ? <Chips label="Baustelle">{optionen.baustellen.map((b) => <Chip key={b} an={w.baustelle === b} onClick={() => setW({ ...w, baustelle: w.baustelle === b ? "" : b })}>{b}</Chip>)}</Chips>
+              : <p className="zpl-leise">{tt("Im Plan der nächsten Woche steht noch keine Baustelle.")}</p>}
+            <span className="zrv-feldname">{tt("Unterkunft: welche fällt weg? (frei lassen: keine)")}</span>
+            {optionen.unterkuenfte.length ? <Chips label="Unterkunft">{optionen.unterkuenfte.map((u) => <Chip key={u.id} an={w.unterkunft === u.id} onClick={() => setW({ ...w, unterkunft: w.unterkunft === u.id ? "" : u.id })}>{u.name}</Chip>)}</Chips>
+              : <p className="zpl-leise">{tt(optionen.unterkuenfte === LEER_UK ? "Die Unterkünfte werden gelesen …" : "Keine Unterkunft eingetragen.")}</p>}
+            <span className="zrv-feldname">{tt("Frist: welche Stellschraube? (frei lassen: keine)")}</span>
+            <Chips label="Stellschraube">{SCHRAUBEN.map((f) => <Chip key={f.element} an={w.element === f.element} onClick={() => setW({ ...w, element: w.element === f.element ? "" : f.element, wert: null })}>{tt(f.wo)}</Chip>)}</Chips>
+            {w.element ? (
+              <>
+                <span className="zrv-feldname">{tt("Welcher Wert?")} <small>{tt("heute")}: {schraube(w.element).hier} {tt(schraube(w.element).einheit === "stunden" ? "h" : schraube(w.element).einheit === "werktage" ? "WT" : "T")}</small></span>
+                <Chips label="Wert">{werteFuer(schraube(w.element)).map((k) => <Chip key={k} an={w.wert === k} onClick={() => setW({ ...w, wert: k })}>{k}</Chip>)}</Chips>
+              </>
+            ) : null}
+          </>
+        ) : null}
         {art === "einstellung" ? (
           <>
             <span className="zrv-feldname">{tt("Welche Stellschraube?")}</span>
@@ -133,34 +167,57 @@ export default function VergleichPremium({ daten, P, lesen = null }) {
   const [erg, setErg] = useState(null);
   const [laeuft, setLaeuft] = useState(false);
   const [fehlt, setFehlt] = useState([]);
+  const [hinweise, setHinweise] = useState([]);
   const gespeichert = (daten && Array.isArray(daten.szenarien) ? daten.szenarien : []).filter((s) => s.ergebnis && (s.art === "vertretung" || s.art === "frist"));
   const naechste = useMemo(() => {
     const f = zeitraumFenster("naechste", heute);
     return ls && Array.isArray(ls.weeks) ? ls.weeks.find((w) => { const m = w && w.monday ? dayDate(w.monday, 0) : null; return m && isoDay(m) === f.montag; }) || null : null;
   }, [ls, heute]);
-  const optionen = useMemo(() => {
+  const planOptionen = useMemo(() => {
     if (!naechste) return { funktionen: [], baustellen: [] };
     const v = ketteVoll([naechste], { vorschau: true });
     const f = [...new Set(v.einsaetze.filter((x) => x.geplant).map((x) => String(x.e.funktion || "")).filter(Boolean))].sort();
     const bs = [...new Set(v.einsaetze.map((x) => x.baustelle).filter((x) => x && x !== "—"))].sort().slice(0, 16);
     return { funktionen: f, baustellen: bs };
   }, [naechste]);
+  // Q6 l.148 : les Unterkünfte, les personnes et les règles — lus seulement si la clé est allumée (AUS : rien n'est lu)
+  const [ukQuelle, setUkQuelle] = useState(null);
+  useEffect(() => {
+    if (!q6An()) return undefined;
+    let aus = false;
+    (async () => {
+      try {
+        const { sGet } = await import("../../../lib/storage.js");
+        const [u, sd, rg] = await Promise.all([sGet("state:unterkunft", null), sGet("app:stammdaten", null), sGet("state:unterkunft_regeln", null)]);
+        if (!aus) setUkQuelle({ unterkuenfte: u && Array.isArray(u.unterkuenfte) ? u.unterkuenfte : null, mitarbeiter: sd && Array.isArray(sd.mitarbeiter) ? sd.mitarbeiter : null,
+          baustellenAdr: sd && sd.baustellenAdr && typeof sd.baustellenAdr === "object" ? sd.baustellenAdr : {}, regeln: rg && typeof rg === "object" ? rg : null });
+      } catch { if (!aus) setUkQuelle({ unterkuenfte: null, mitarbeiter: null }); }
+    })();
+    return () => { aus = true; };
+  }, []);
+  const optionen = useMemo(() => ({ ...planOptionen, unterkuenfte: !ukQuelle ? LEER_UK : (ukQuelle.unterkuenfte || []).filter((u) => u && u.id).map((u) => ({ id: u.id, name: String(u.name || u.adresse || u.id) })).slice(0, 16) }), [planOptionen, ukQuelle]);
   const rechnen = async (w) => {
     if (w.art === "gespeichert") { const s = gespeichert.find((x) => x.id === w.id); return s ? vorschauZeilen(s.art, s.ergebnis) : null; }
     if (w.art === "vertretung") return vorschauZeilen("vertretung", await P.vorschau("vertretung", { abwesend: w.abwesend || [], vertretung: {} }));
     if (w.art === "neue_baustelle") return neueBaustelleSimulieren(w, { week: naechste });
+    if (w.art === "gemischt") {
+      const sch = gemischtSchritte(w);
+      const einstellung = w.element && w.wert != null ? await (P && P.hebelRejeu ? P : leitstandPorten()).hebelRejeu(w.element, w.wert, 28) : null;
+      return simulierenGemischt(sch, { week: naechste, ...(ukQuelle || {}), einstellung });
+    }
     if (w.art === "einstellung") return einstellungZeilen(await (P && P.hebelRejeu ? P : leitstandPorten()).hebelRejeu(w.element, w.wert, 28));
     return simulieren(w.art, w, { week: naechste });
   };
-  const beide = async () => { setLaeuft(true); try { const ra = await rechnen(a), rb = await rechnen(b); setErg(vergleichen(ra, rb)); setFehlt([["A", ra], ["B", rb]].filter(([, x]) => x && x.fehler && FEHLER_GRUND[x.fehler]).map(([n, x]) => `${n}: ${tt(FEHLER_GRUND[x.fehler])}`)); } finally { setLaeuft(false); } };
-  const planNoetig = (w) => w.art !== "vertretung" && w.art !== "gespeichert" && w.art !== "einstellung";
+  const beide = async () => { setLaeuft(true); try { const ra = await rechnen(a), rb = await rechnen(b); setErg(vergleichen(ra, rb)); setFehlt([["A", ra], ["B", rb]].filter(([, x]) => x && x.fehler && FEHLER_GRUND[x.fehler]).map(([n, x]) => `${n}: ${tt(FEHLER_GRUND[x.fehler])}`));
+      setHinweise([["A", ra], ["B", rb]].flatMap(([n, x]) => (x && Array.isArray(x.fehlt) ? x.fehlt.map(teilHinweis).filter(Boolean).map((t) => `${n}: ${tt(t)}`) : []))); } finally { setLaeuft(false); } };
+  const planNoetig = (w) => w.art !== "vertretung" && w.art !== "gespeichert" && w.art !== "einstellung" && !(w.art === "gemischt" && gemischtSchritte(w).every((x) => x.art === "einstellung"));
   const grund = !naechste && (planNoetig(a) || planNoetig(b)) ? "Der Plan der nächsten Woche ist nicht gelesen." : !bereit(a) || !bereit(b) ? "Zuerst beide Szenarien vollständig wählen." : null;
   if (!ls) return <ReglerHuelle anker="zwilling.regler.premium.vergleich"><Skelett zeilen={4} /></ReglerHuelle>;
   const u0 = erg ? vergleichUrteil(erg) : null;
   // Q6 : une seule colonne durchgespielt (l'autre refusée) — jamais « gleich stark » ; la raison est dite sous le titre
   const nur = fehlt.length === 1 ? (fehlt[0].startsWith("A") ? "B" : "A") : null;
   const u = u0 && nur ? { ...u0, satz: nur === "A" ? "Nur Szenario A ließ sich durchspielen." : "Nur Szenario B ließ sich durchspielen." } : u0;
-  const mitEinstellung = a.art === "einstellung" || b.art === "einstellung";
+  const mitEinstellung = a.art === "einstellung" || b.art === "einstellung" || (a.art === "gemischt" && !!a.element) || (b.art === "gemischt" && !!b.element);
   return (
     <ReglerHuelle anker="zwilling.regler.premium.vergleich">
       <Held auge="Vergleich" anker="zwilling.regler.vergleich.held"
@@ -183,7 +240,7 @@ export default function VergleichPremium({ daten, P, lesen = null }) {
         <section className="zpl-karte" aria-label={tt("Ergebnis nebeneinander")} data-anker="zwilling.regler.vergleich.ergebnis">
           <Teil auge="Ergebnis" titel={tt("Jede Messgröße: heute, mit A, mit B")}
             rechts={nur ? <ZpStatus stand="info">{tt(nur === "A" ? "nur A" : "nur B")}</ZpStatus> : fehlt.length > 1 ? null : u.a !== u.b ? <ZpStatus stand="ok">{tt(u.a > u.b ? "A hält mehr" : "B hält mehr")}</ZpStatus> : <ZpStatus stand="info">{tt("gleichauf")}</ZpStatus>} />
-          {fehlt.length ? <p className="zpl-leise" role="note" data-anker="zwilling.regler.vergleich.grund">{fehlt.join(" · ")}</p> : null}
+          {fehlt.length || hinweise.length ? <p className="zpl-leise" role="note" data-anker="zwilling.regler.vergleich.grund">{[...fehlt, ...hinweise].join(" · ")}</p> : null}
           {erg.length ? (
             <div className="zrv-vtab" role="table" aria-label={tt("Ergebnis nebeneinander")}>
               <div className="zrv-vzeile zrv-vkopf" role="row">{["Messgröße", "Heute", "A", "B"].map((x) => <span key={x} role="columnheader">{tt(x)}</span>)}</div>
