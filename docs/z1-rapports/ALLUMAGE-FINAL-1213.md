@@ -209,7 +209,7 @@ Préparation seulement : rien n'est posé ni allumé par cette session.
    - `20261213730800` : F5b, ligne 104 (team_unterweisung_offen_buero) — a0e4da709f, search_path vide ;
    - `20261213730700` : N4, rend la ligne n3_ereignis_start à zwilling_ereignis_melden, effacée par 730000 (audit t6 a7cb710e0a) — N4 40bf46ebee (corps de N3 661000 + clause material, search_path vide) — à poser APRÈS 730000 ;
    - `20261213731000` : t7, lignes 144 et 188 (Mein Zwilling lit la file par profil) — ec20346698, conforme t6 Q7q ;
-   - `20261213696150`, `20261213696200`, `20261213696300` : N1 (3bda2aceb7, 83cd22e82f, a22fb1976d) — numéros antérieurs ; à poser avec sa branche ;
+   - `20261213696150`, `20261213696200`, `20261213696300`, `20261213696400` : N1 (3bda2aceb7, 83cd22e82f, a22fb1976d, e6f001c561 — zwilling_alle_sinne_an() gardée pour l'instruction, même réponse) — numéros antérieurs ; à poser avec sa branche ; 696400 conforme t6 Q7v beedc11138 ;
    - `20261213700000` : F2b (Leitstand), entre par la branche de HF3 (merge de F2b) ; merge F2b b9a169bca1 ; union des sortes et classe zwilling_prognose_woche = betrieb, corrigées sur place (non posée, décision Z1) — HF3 18656cdaeb ;
    - `20261213731200` : t2, ligne 68 (q2_frist_rejeu, lecture seule) — cb5d0b97f0, conforme t6 ef670e15c7 ;
    - `20261213731400` : N3, lignes 19 et 94 (Krankmeldung ⇒ Ausfall sans motif ⇒ remplacement, sans clé santé) — ordre de la propriétaire, pas encore poussée ;
