@@ -91,7 +91,7 @@ describe("① le fichier", () => {
       }
     }
     for (const x of [MIG, INV]) expect(ohneKomm(x)).not.toMatch(/\b(delete\s+from|drop\s+(table|function|column)|truncate)\b/i);
-    expect(INV).toMatch(/'ereignis'\)\) not valid;/);
+    expect(INV).toMatch(/'ereignis', 'plan',\s+'ablauf_ausfall', 'fahrgemeinschaft'\)\) not valid;/);   // HF3 (arbitrage Z1) : l'union de 700000
   });
 });
 
