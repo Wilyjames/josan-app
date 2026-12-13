@@ -124,7 +124,7 @@ oder nicht anwendbar. Im Zweifel steht `·`.
 | Schirm | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | Σ |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | `cockpit` Cockpit | ✓ | ✓ | · | · | ✓ | ✓ | ✓ | ✓ | · | ✓ | · | ½ | 7 |
-| `gfcockpit` Cockpit | ✓ | ✓ | · | · | ✓ | ✓ | ✓ | ✓ | · | ✓ | · | ½ | 7 |
+| `gfcockpit` Cockpit | ✓ | ✓ | · | · | · | ✓ | ✓ | · | · | ✓ | · | ½ | 5 |
 | `ziele` Ziele | ✓ | ✓ | · | · | · | ✓ | · | · | · | · | · | ½ | 3 |
 
 ### Zwilling
@@ -143,7 +143,7 @@ oder nicht anwendbar. Im Zweifel steht `·`.
 
 ## Summen
 
-63 Schirme mit Bande (die 9 Zwilling-Ansichten ohne Bande zählen hier nicht), 306 belegte Felder.
+63 Schirme mit Bande (die 9 Zwilling-Ansichten ohne Bande zählen hier nicht), 304 belegte Felder.
 
 | Nr. | Fähigkeit | Schirme ✓ |
 |:-:|---|:-:|
@@ -151,10 +151,10 @@ oder nicht anwendbar. Im Zweifel steht `·`.
 | 2 | Verstehen | 63 / 63 |
 | 3 | Ablauf prüfen | 10 / 63 |
 | 4 | Vorhersagen | 27 / 63 |
-| 5 | Auffälliges erkennen | 11 / 63 |
+| 5 | Auffälliges erkennen | 10 / 63 |
 | 6 | Empfehlen | 63 / 63 |
 | 7 | Simulieren | 11 / 63 |
-| 8 | Optimieren | 5 / 63 |
+| 8 | Optimieren | 4 / 63 |
 | 9 | Handeln | 0 / 63 |
 | 10 | Nachvollziehen | 50 / 63 |
 | 11 | Lernen | 3 / 63 |
@@ -196,7 +196,7 @@ Schirme mit den wenigsten Fähigkeiten (3): `lohn`, `lohnauto`, `lohnmonat`, `lo
 | `bestaetigung_erinnerung` | 6 | erinnerungsPlan schlägt den Zeitpunkt der Erinnerung nach der gewohnten Antwortzeit vor; der Versand bleibt beim Menschen | `src/modules/zwillingRegler/verhalten/erinnerungZeitpunkt.js` | `wa` |
 | `bestaetigung_risiko` | 3, 4 | risikoBild sagt aus den Antwortgewohnheiten (8 Wochen) voraus, wer nicht bestätigt; meldet Schichten, deren Zusage bis Montag fehlt (Schritt verspätet) | `src/modules/zwillingRegler/verhalten/bestaetigungRisiko.js` | `unbest` |
 | `bilanz_verhindert` | 10 | verhindertBefund belegt aus Momentaufnahme und Verlauf, welcher Fall vor Schichtbeginn geschlossen wurde | `src/modules/zwillingRegler/verhalten/appZwilling.js` | `bilanz` |
-| `cockpit_stundenkette` | 5, 8 | kettenBefund nennt die Ausnahmen der Stundenkette; CockpitKette zeigt Ersatz nach Wirkung für die Ausfälle | `src/modules/zwillingRegler/verhalten/leitungZwilling.js` | `cockpit`, `gfcockpit` |
+| `cockpit_stundenkette` | 5, 8 | kettenBefund nennt die Ausnahmen der Stundenkette; CockpitKette zeigt Ersatz nach Wirkung für die Ausfälle | `src/modules/zwillingRegler/verhalten/leitungZwilling.js` | `cockpit` |
 | `datencenter_eingang_objekt` | 6 | datencenterBefund schlägt die offene Anfrage vor, die das Dokument erfüllt; geschlossen wird auf Knopfdruck | `src/modules/zwillingRegler/verhalten/alarmZwilling.js` | `datencenter` |
 | `defizit_ursache_kette` | 2 | defizitUrsache sucht die Ursache in der Kette Plan → Einsatz → Kosten → Rechnung | `src/modules/zwillingRegler/verhalten/geldZwilling.js` | `defizit` |
 | `diagnose_gesundheit` | 5 | diagnoseBefund: veraltete Messungen und Fehler der letzten 24 Stunden | `src/modules/zwillingRegler/verhalten/diagnoseZwilling.js` | `diagnose` |
