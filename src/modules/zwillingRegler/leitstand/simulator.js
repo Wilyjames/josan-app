@@ -38,26 +38,31 @@ export const SIM_ARTEN = Object.freeze([
 ]);
 
 /** Lot F2B — la sorte du simulateur serveur (zwilling_szenario_rechnen, clé du Leitstand) pour une sorte d'ici. */
-export const SERVER_ART = Object.freeze({ ausfall_personal: "ausfall_personal", plan_baustelle: "plan", ablauf_ausfall: "ablauf_ausfall", fahrgemeinschaft: "fahrgemeinschaft" });
+//  HF3 (arbitrage Z1, 13.12) : ausfall_personal, ablauf_ausfall et fahrgemeinschaft sont les sortes de Q6 (un seul simulateur :
+//  simulierenQ6, enregistrées et übernommen par 640800 / 730400) ; le serveur F2B ne calcule plus que « plan ».
+export const SERVER_ART = Object.freeze({ plan_baustelle: "plan" });
+export const Q6_ARTEN = Object.freeze(["ausfall_personal", "ablauf_ausfall", "fahrgemeinschaft"]);
 
 /** Ce que l'appareil envoie au serveur : ses nombres mesurés (jamais un nom). null : rien à envoyer. */
 export function serverEingaben(art, eingaben = {}, ergebnis = null) {
   const z = (ergebnis && Array.isArray(ergebnis.zeilen) ? ergebnis.zeilen : []).slice(0, 12)
     .map((x) => ({ key: x.key, heute: x.heute == null ? null : Math.max(0, Number(x.heute) || 0), simuliert: Math.max(0, Number(x.simuliert) || 0) }));
-  if (art === "ausfall_personal") return z.length ? { funktion: txt(eingaben.funktion), anzahl: Math.max(1, Math.min(20, Math.trunc(Number(eingaben.anzahl) || 1))), zeilen: z, baustellen: (ergebnis.betroffen || []).length } : null;
   if (art === "plan_baustelle") return z.length ? { baustelle: txt(eingaben.baustelle), zeilen: z } : null;
-  if (art === "fahrgemeinschaft") return z.length ? { empfohlen: ergebnis.empfohlen || null, zeilen: z } : null;
-  if (art === "ablauf_ausfall") return { funktion_id: txt(eingaben.funktionId), tage: Math.max(1, Math.min(60, Math.trunc(Number(eingaben.tage) || 10))), ab_tag: Math.max(0, Math.min(30, Math.trunc(Number(eingaben.abTag) || 0))) };
   return null;
 }
 
 /**
- * Lot F2B — le simulateur COMMUN : le calcul d'ici, puis le serveur (bornes, cohérence, profils touchés sur le catalogue ;
- * pour « ablauf_ausfall » : les étapes ouvertes du Netz comptées par le serveur). `vorschau(art, eingaben)` → résultat
- * serveur ou { fehler, code }. Le serveur muet : le résultat d'ici, marqué `serverFehler`.
+ * Lot F2B — le simulateur COMMUN : le calcul d'ici, puis le serveur (bornes, cohérence, profils touchés sur le catalogue).
+ * `vorschau(art, eingaben)` → résultat serveur ou { fehler, code }. Le serveur muet : le résultat d'ici, marqué `serverFehler`.
+ * HF3 (arbitrage Z1) : les sortes de Q6 (Q6_ARTEN) passent par simulierenQ6, sans serveur F2B ; clé Q6 éteinte : le calcul
+ * d'ici. « ablauf_ausfall » sans les données du Netz (ctx.netz) : « nicht_gelesen », jamais un zéro.
  */
 export async function simulierenGemeinsam(art, eingaben = {}, ctx = {}, vorschau = null) {
-  const lokal = art === "ablauf_ausfall" && !ctx.netz ? { art, zeilen: [], betroffen: [] } : simulieren(art, eingaben, ctx);
+  if (Q6_ARTEN.includes(art)) {
+    if (art === "ablauf_ausfall" && !ctx.netz) return { art, fehler: "nicht_gelesen", zeilen: [] };
+    return q6An() ? simulierenQ6(art, eingaben, ctx) : simulieren(art, eingaben, ctx);
+  }
+  const lokal = simulieren(art, eingaben, ctx);
   const sa = SERVER_ART[art];
   if (!sa || typeof vorschau !== "function" || lokal.fehler) return lokal;
   const e = serverEingaben(art, eingaben, lokal);
@@ -65,12 +70,7 @@ export async function simulierenGemeinsam(art, eingaben = {}, ctx = {}, vorschau
   let r;
   try { r = await vorschau(sa, e); } catch { r = { fehler: true, code: "" }; }
   if (!r || r.fehler) return lokal.zeilen.length ? { ...lokal, serverFehler: String((r && r.code) || "") } : { art, fehler: "nicht_gelesen", zeilen: [] };
-  const out = { ...lokal, server: true, profile: r.profile || null };
-  if (art === "ablauf_ausfall") {
-    const lab = { schritte: "Schritte in der Zeit", ablaeufe: "Abläufe betroffen" };
-    out.zeilen = (r.zeilen || []).map((x) => ({ key: x.key, label: lab[x.key] || x.key, einheit: "", heute: x.heute, simuliert: x.simuliert, hoeherBesser: false }));
-  }
-  return out;
+  return { ...lokal, server: true, profile: r.profile || null };
 }
 
 /** Une semaine sans certaines cases (copie : la semaine d'origine n'est jamais touchée). `weg(e)` : la case disparaît. */
@@ -155,6 +155,9 @@ export function simulieren(art, eingaben = {}, ctx = {}) {
       betroffen: [], empfohlen: l ? l.empfohlen : null };
   }
   if (art === "machbarkeit") {
+    // HF3 (demande Z1) : UNE Machbarkeit. Un Auftrag donné : son besoin sur le plan (lib/zwilling/machbarkeit, Q6 l.143) ;
+    // sinon : la semaine (wochePruefen, F2B). Même entrée, même forme.
+    if (eingaben && eingaben.auftrag) return machbarkeitAuftrag(eingaben, ctx);
     const m = ctx.machbarkeit || {};
     if (!ctx.week || !m.sd) return { art, fehler: "plan_fehlt", zeilen: [] };
     const r = wochePruefen({ week: ctx.week, weeks: ctx.weeks || [ctx.week], sd: m.sd, verf: m.verf || null, antraege: m.antraege || null, dokumente: m.dokumente || null, jetzt: ctx.jetzt || null });
@@ -221,10 +224,26 @@ export const delta = (z) => (z && z.heute != null && z.simuliert != null ? R1(z.
 
 export const SIM_ARTEN_Q6 = Object.freeze([
   { key: "ersatz", label: "Ersatz prüfen", satz: "Ein Ersatz für eine Schicht: welche Konflikte er auf dem Plan hätte." },
-  { key: "machbarkeit", label: "Machbarkeit", satz: "Ein Auftrag auf dem Plan: Personal, Material, Unterkunft — wo es Lücken gäbe." },
   { key: "einstellung", label: "Einstellung testen", satz: "Ein anderer Wert einer Stellschraube auf den echten Fällen der letzten 4 Wochen.", server: true },
 ]);
 export const UEBUNG_SATZ = "Übung: mit Beispieldaten gerechnet, lässt sich nie übernehmen.";
+
+/** La Machbarkeit d'un Auftrag sur le plan (Q6 l.143) — appelée par simulieren("machbarkeit") quand un Auftrag est donné. */
+function machbarkeitAuftrag(eingaben = {}, ctx = {}) {
+  const art = "machbarkeit";
+  const z = ctx && typeof ctx === "object" ? ctx : {};
+  const e = machbarkeit({ auftrag: eingaben.auftrag || eingaben, weeks: z.weeks, sd: z.sd, verf: z.verf, antraege: z.antraege,
+      dokumente: z.dokumente, material: z.material, unterkuenfte: z.unterkuenfte, preise: z.preise, jetzt: z.jetzt });
+    const fn = (e.zeilen || []).filter((x) => x && x.art === "funktion");
+    if (!fn.length) return { art, fehler: "nicht_gelesen", zeilen: [], roh: e };
+    const zaehl = (st) => (e.zeilen || []).filter((x) => x && x.status === st).length;
+    return { art, roh: e, betroffen: [txt(eingaben.auftrag ? eingaben.auftrag.baustelle : eingaben.baustelle)].filter(Boolean), zeilen: [
+      { key: "luecken", label: "Nächte mit Lücke", einheit: "", heute: 0, simuliert: fn.reduce((s, x) => s + (x.luecken || []).length, 0), hoeherBesser: false },
+      { key: "gedeckt", label: "Punkte gedeckt", einheit: "", heute: null, simuliert: zaehl(ZEILEN_STAND.GEDECKT), hoeherBesser: true },
+      { key: "offen", label: "Punkte noch zu bestätigen", einheit: "", heute: null, simuliert: zaehl(ZEILEN_STAND.ZU_BESTAETIGEN), hoeherBesser: false },
+      { key: "unklar", label: "Punkte nicht beurteilbar", einheit: "", heute: null, simuliert: zaehl(ZEILEN_STAND.NICHT_BEURTEILBAR), hoeherBesser: false },
+    ] };
+}
 
 /** La copie commune : chaque simulateur lit la même, jamais l'original (les semaines sont clonées). */
 export function simKopie(q = {}) {
@@ -247,19 +266,7 @@ export function simulierenQ6(art, eingaben = {}, ctx = {}) {
       { key: "zu_bestaetigen", label: "Noch zu bestätigen", einheit: "", heute: 0, simuliert: sim.unsicher.length, hoeherBesser: false },
     ] }, z);
   }
-  if (art === "machbarkeit") {
-    const e = machbarkeit({ auftrag: eingaben.auftrag || eingaben, weeks: z.weeks, sd: z.sd, verf: z.verf, antraege: z.antraege,
-      dokumente: z.dokumente, material: z.material, unterkuenfte: z.unterkuenfte, preise: z.preise, jetzt: z.jetzt });
-    const fn = (e.zeilen || []).filter((x) => x && x.art === "funktion");
-    if (!fn.length) return mitModus({ art, fehler: "nicht_gelesen", zeilen: [], roh: e }, z);
-    const zaehl = (st) => (e.zeilen || []).filter((x) => x && x.status === st).length;
-    return mitModus({ art, roh: e, betroffen: [txt(eingaben.auftrag ? eingaben.auftrag.baustelle : eingaben.baustelle)].filter(Boolean), zeilen: [
-      { key: "luecken", label: "Nächte mit Lücke", einheit: "", heute: 0, simuliert: fn.reduce((s, x) => s + (x.luecken || []).length, 0), hoeherBesser: false },
-      { key: "gedeckt", label: "Punkte gedeckt", einheit: "", heute: null, simuliert: zaehl(ZEILEN_STAND.GEDECKT), hoeherBesser: true },
-      { key: "offen", label: "Punkte noch zu bestätigen", einheit: "", heute: null, simuliert: zaehl(ZEILEN_STAND.ZU_BESTAETIGEN), hoeherBesser: false },
-      { key: "unklar", label: "Punkte nicht beurteilbar", einheit: "", heute: null, simuliert: zaehl(ZEILEN_STAND.NICHT_BEURTEILBAR), hoeherBesser: false },
-    ] }, z);
-  }
+  if (art === "machbarkeit") return mitModus(simulieren(art, eingaben, z), z);   // HF3 : la Machbarkeit unique (simulieren)
   return mitModus(simulieren(art, eingaben, z), z);   // les sortes d'hier, sur la même copie
 }
 

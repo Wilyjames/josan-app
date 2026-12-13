@@ -131,24 +131,31 @@ describe("② la cinquième boucle et les effets croisés", () => {
 });
 
 describe("③ le simulateur commun", () => {
-  const ergebnis = simulieren("ausfall_personal", { funktion: "150", anzahl: 1 }, { week: woche() });
-  it("ce qui part au serveur : des nombres, aucun nom", () => {
-    const e = serverEingaben("ausfall_personal", { funktion: "150", anzahl: 1 }, ergebnis);
-    expect(e.funktion).toBe("150");
+  // HF3 (arbitrage Z1, 13.12) : le serveur F2B ne calcule plus que « plan » ; ausfall_personal, ablauf_ausfall et
+  // fahrgemeinschaft sont les sortes de Q6 (simulierenQ6) : rien ne part au serveur F2B pour elles.
+  const ergebnis = simulieren("plan_baustelle", { baustelle: "Baustelle A" }, { week: woche() });
+  it("ce qui part au serveur : des nombres, aucun nom ; les sortes de Q6 : rien", () => {
+    const e = serverEingaben("plan_baustelle", { baustelle: "Baustelle A" }, ergebnis);
+    expect(e.baustelle).toBe("Baustelle A");
     expect(e.zeilen.length).toBeGreaterThan(0);
     expect(JSON.stringify(e)).not.toMatch(/Person/);
-    expect(serverEingaben("ablauf_ausfall", { funktionId: "qm", tage: 99 })).toEqual({ funktion_id: "qm", tage: 60, ab_tag: 0 });
+    for (const a of ["ausfall_personal", "ablauf_ausfall", "fahrgemeinschaft"]) expect(serverEingaben(a, { funktion: "150", anzahl: 1 }, ergebnis), a).toBeNull();
   });
-  it("le serveur ajoute les profils ; muet : le calcul d'ici, marqué", async () => {
+  it("le serveur ajoute les profils ; muet : le calcul d'ici, marqué ; les sortes de Q6 n'appellent pas le serveur F2B", async () => {
     const vorschau = vi.fn(async (art) => ({ art, zeilen: [], profile: { je_profil: { einsatzleiter: 3 }, zeilen: 3 } }));
-    const a = await simulierenGemeinsam("ausfall_personal", { funktion: "150", anzahl: 1 }, { week: woche() }, vorschau);
-    expect(vorschau).toHaveBeenCalledWith("ausfall_personal", expect.any(Object));
+    const a = await simulierenGemeinsam("plan_baustelle", { baustelle: "Baustelle A" }, { week: woche() }, vorschau);
+    expect(vorschau).toHaveBeenCalledWith("plan", expect.any(Object));
     expect(a).toMatchObject({ server: true, profile: { zeilen: 3 } });
     const b = await simulierenGemeinsam("plan_baustelle", { baustelle: "Baustelle A" }, { week: woche() }, async () => ({ fehler: true, code: "55000" }));
     expect(b.serverFehler).toBe("55000");
     expect(b.zeilen.length).toBeGreaterThan(0);
-    const c = await simulierenGemeinsam("ablauf_ausfall", { funktionId: "qm" }, {}, async () => ({ zeilen: [{ key: "schritte", heute: 0, simuliert: 4 }], profile: null }));
-    expect(c.zeilen[0]).toMatchObject({ label: "Schritte in der Zeit", simuliert: 4 });
+    vorschau.mockClear();
+    const p = await simulierenGemeinsam("ausfall_personal", { funktion: "150", anzahl: 1 }, { week: woche() }, vorschau);
+    expect(vorschau).not.toHaveBeenCalled();
+    expect(p).toEqual(simulieren("ausfall_personal", { funktion: "150", anzahl: 1 }, { week: woche() }));
+    const c = await simulierenGemeinsam("ablauf_ausfall", { funktionId: "qm" }, {}, vorschau);
+    expect(c).toMatchObject({ fehler: "nicht_gelesen" });
+    expect(vorschau).not.toHaveBeenCalled();
   });
   it("Machbarkeit et Einstellung testen : même entrée, repli honnête", () => {
     expect(SIM_ARTEN.map((x) => x.key)).toEqual(expect.arrayContaining(["machbarkeit", "einstellung"]));
