@@ -75,8 +75,10 @@ Europe/Berlin 756/756 verts, 0 rouge.** Voisins des fichiers touchés par Q2 (`h
 |---|---|---|---|---|
 | 5.7 « Et si un cinquième chantier commence ? » | Sorte « Neue Baustelle » dans Vergleich premium, clé neuve **`zwilling:q2_konzept_1213`** (AUS = les trois sortes d'hier) : personnes (2-10), jours (1-5), fonction facultative, pastilles seulement ; Beauftragt +besoin, Geplant/Bestätigt inchangés, Schichten ohne Person, « Aus freien Tagen deckbar » (jours ouvrés libres des personnes du plan, plafonnés au besoin) ; rien n'est écrit, aucun nom | `ZR/q2/schalter.js`, `ZR/q2/neueBaustelle.js`, `ZR/reglerPremium/VergleichPremium.jsx`, fiche `docs/schalter/zwilling-q2-konzept-1213.md` | `ZR/__tests__/q2-konzept-1213.test.jsx` 7/7 UTC, 7/7 Berlin | ff49669a50 |
 | 5.7 cas dur « trois Sipo malades » | Codé (`leitstand/simulator.js`) mais jamais exécuté par un banc → exécuté : −96 h Geplant, commande inchangée, 12 Schichten sans personne, Nord touché | (banc seul) | même banc ② | ff49669a50 |
+| 6.L5 « Anschläge : quelles Schichten cela met en risque » | Schwarzes Brett (vue gestion) : « ⚠ n Schichten in Gefahr · ab TT.MM. » ; liste dépliée : chaque non-signé avec ses Schichten planifiées (jour, Baustelle) jusqu'à la fin de validité, ≤ 14 jours ; lecture seule, même liste de non-signés que « Erinnern » (`offeneLeser`) ; plan illisible → aucune pastille | `ZR/q2/aushangRisiko.js`, `src/modules/anschlaege/components/SchwarzesBrett.jsx` (9 lignes), scène `src/modules/anschlaege/__tests__/browser/q2-brett.*` | `q2-aushang-schichten-gefahr-1213.test.jsx` 7/7 UTC, 7/7 Berlin ; dossier anschlaege + bancs citant le Brett : 46 fichiers, 480/480 UTC et Berlin | (ce commit) |
 | écran Vergleich à 390 px | l'écart sous un chiffre (« −96 ») était coupé derrière « besser » ; il passe à la ligne | `ZR/reglerPremium/stil.js` (une règle dans le `@container zpl` étroit) | captures relues | ff49669a50 |
 
+Captures : `docs/z1-rapports/captures-q2-1213/brett-schichten-gefahr-{2560,1920,1440,390}-{hell,dunkel}.png` (scène `q2-brett.html?q2=1&auf=1`) — relues : pastille rouge lisible à côté de « Erinnern », liste nommée avec jours et Baustellen, aucun débordement, aucune erreur de console.
 Captures : `docs/z1-rapports/captures-q2-1213/vergleich-neue-baustelle-{2560,1920,1440,390}-{hell,dunkel}.png`
 (scène `hotfix-regler.html?tab=vergleich&premium=1&q2=1&nb=1`) — relues : la largeur 2560 est occupée en deux colonnes
 (scénarios | résultat), aucun débordement (scrollWidth = largeur à chaque taille), aucune erreur de page, textes allemands,
@@ -135,7 +137,7 @@ Preuve = banc(s) lancé(s) ici, UTC puis Europe/Berlin (compteurs au §1), ou ca
 | 6.T3 | Profil, Nachweise : prévenu avant expiration, avec les Schichten perdues | `HF5/ma-kette.test.jsx`, `HF5/dein-stand.test.jsx` | **PARTIEL** — dans Heute ; pas d'alerte dans le Profil lui-même |
 | 6.T4 | Kraftstoff-Anfrage : montant proposé d'après le trajet | — | **EN COURS J2** (55da2482de) et **F5b** (5cc00ebf83) |
 | 6.T5 | Fahrgemeinschaft : « Kann nicht mitfahren » recompose et prévient | `maHeute/…/rev-1111-fg-doppeltipp.test.jsx`, `rev-1111-fg-frist.test.jsx`, `HF5/ma-kette.test.jsx` | **PARTIEL** — l'absage est enregistrée ; recomposition et avis : EN COURS F5b (2e30c9a367) |
-| 6.T6 | Checkliste, Unterweisung, Aushang → condition rouge au bureau avant la Schicht | `concept-reste-1213.test.js` ④, `tagesbericht/…/signale.test.js` | **PARTIEL** — Aushang en retard signalé ; Unterweisung avant Schicht : EN COURS F5b (6eff5746c1) ; Checkliste par Schicht : **MANQUE** |
+| 6.T6 | Checkliste, Unterweisung, Aushang → condition rouge au bureau avant la Schicht | `concept-reste-1213.test.js` ④, `tagesbericht/…/signale.test.js` | **PARTIEL** — Aushang non signé → Schichten en risque visibles au bureau avant la Schicht (**CORRIGÉ Q2**, voir 6.L5) ; Unterweisung avant Schicht : EN COURS F5b (6eff5746c1) ; Checkliste par Schicht : **MANQUE** |
 | 6.T7 | Arbeitsunfall, Bautagebuch : alarme ; Behinderung → projet | `WT/gruppe-betrieb-1213.test.js` | **PARTIEL** — Behinderung comptée ; Behinderung → Nachtrag : **MANQUE** ; Arbeitsunfall : HORS PORTÉE (santé) |
 | 6.A1 | Abläufe, Ketten : contre le modèle, goulot par titulaire, Vertretung proposée | `ablauf-kontrolle-1213-pglite.test.js`, `alle-sinne-1213-pglite.test.js`, `katalog-ueberall-1213.test.js` | **PARTIEL** — contrôle prouvé ; goulot par titulaire : **MANQUE** ; Vertretung signalée, pas proposée dans l'Ablauf |
 | 6.A2 | Koordination, Todo : tâches nées d'un écart, proposées à la clôture | — | **EN COURS F5b** (314184a49d) ; `todos` reste « geplant » chez F5b |
@@ -144,7 +146,7 @@ Preuve = banc(s) lancé(s) ici, UTC puis Europe/Berlin (compteurs au §1), ou ca
 | 6.L2 | Projekte : enveloppe LV jusqu'à la fin, Nachtrag à temps, fonction hors LV au planning | `alle-sinne-1213.test.jsx` (lvBisEnde) | **PARTIEL** ; Nachtrag et fonction hors LV : EN COURS F5b (a637ce9d18) |
 | 6.L3 | Projektierung : Sicherungsplan → besoin → pré-planification | `alle-sinne-1213.test.jsx` | **PARTIEL** ; besoin contre Vorplanung : EN COURS F5b (a637ce9d18) |
 | 6.L4 | Abschluss : ce qui empêche de clore, par titulaire, date prévue | — | **MANQUE** (nulle part, F5b compris) |
-| 6.L5 | Anschläge : qui n'a pas lu, quelles Schichten en risque | `tagesbericht/…/signale.test.js` | **PARTIEL** — non-lu signalé ; Schichten en risque : **MANQUE** |
+| 6.L5 | Anschläge : qui n'a pas lu, quelles Schichten en risque | `tagesbericht/…/signale.test.js`, **`src/modules/anschlaege/__tests__/q2-aushang-schichten-gefahr-1213.test.jsx`** ; captures `captures-q2-1213/brett-schichten-gefahr-*` | **CORRIGÉ Q2** (`zwilling:q2_konzept_1213`) : dans le Schwarzes Brett, « ⚠ n Schichten in Gefahr · ab TT.MM. » à côté de « Erinnern » ; la liste dépliée nomme chaque non-signé avec ses Schichten planifiées (jour, Baustelle) jusqu'à la fin de validité, au plus 14 jours |
 | 6.G1 | Kraftstoff : Beleg contre trajet, anomalies, lot Lexoffice | `alle-sinne-1213.test.jsx` (plausibilité) | **PARTIEL** ; trajet et lot : EN COURS F5b (5cc00ebf83) |
 | 6.G2 | Lohn : l'avancement seulement, aucun calcul | `modul-band-1213.test.jsx` (`schutz: "lohn"`) | **OK** |
 | 6.G3 | Statistik : Wirtschaftlichkeit mesurée et prévue, Kosten-Zuordnung | `alle-sinne-1213.test.jsx` | **PARTIEL** ; prévision et Zuordnung : EN COURS F5b (9142a1a004, 6eff5746c1) |
@@ -168,7 +170,7 @@ Preuve = banc(s) lancé(s) ici, UTC puis Europe/Berlin (compteurs au §1), ou ca
 
 Manquent partout, F5b et J2 compris : Abschluss (6.L4), Datencenter (6.V2), Chat (6.K2), Notation (6.V4), Tagesbericht
 prérempli (6.A3), Dispoteam message → tâche (6.P7), prévision des absences (6.P4), qualification et Einweisung du
-collègue dans le Tausch (6.P5), Schichten en risque d'un Aushang non lu (6.L5), Checkliste par Schicht (6.T6),
+collègue dans le Tausch (6.P5), Checkliste par Schicht (6.T6),
 Behinderung → Nachtrag (6.T7), goulot par titulaire (6.A1), titulaire sans le droit (6.V5), regroupement et tri des
 notifications (6.K1), prévisions comparées au réel (5.4, 6.K5), correction automatique des seuils (5.11).
 Cause commune : chacun demande une lecture nouvelle (plan × Personalakte, lectures d'Aushang, journaux) et un écran avec
