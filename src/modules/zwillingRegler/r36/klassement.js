@@ -17,6 +17,26 @@
 import { naeheStufe, NAEHE_KM } from "../../../lib/planungsAssistent.js";
 import { namensSchluessel } from "../../../lib/format.js";
 import { nachWirkung, stundenSumme } from "../etape5/impakt.js";
+import { schalterAn } from "../../../data/backendFlag.js";
+
+/** N4 · 13.12.2026 — ligne 203 (M4.5, raccordements 3/6/7) : dans le brouillon de la SEMAINE, les lignes portent sur des
+ *  chantiers différents ; ce qui tient au lieu (logement déjà manquant, matériel pas prêt) n'y vaut donc plus « pour tous
+ *  pareil » et pèse dans le rang. Clé zwilling:ort_im_rang_1213, AUS : le rang d'hier. Le rang des candidats d'UNE
+ *  Schicht (wirkungsRangliste : un seul lieu) ne change pas — là, le lieu vaut vraiment pour tous. */
+export const ORT_IM_RANG_SCHALTER = "zwilling:ort_im_rang_1213";
+export function ortImRangAn() { try { return schalterAn(ORT_IM_RANG_SCHALTER) === true; } catch { return false; } }
+/** Le poids du lieu : 3 par effet contraire mesuré au lieu (logement manquant, matériel pas prêt) — moins qu'un effet
+ *  contraire propre à la personne (10), plus qu'un trajet inconnu (1). Le lit déjà compté contre la personne (long
+ *  trajet) ne compte pas deux fois. */
+export const ORT_GEWICHT = 3;
+export function ortMinus(achsen, ort) {
+  const o = ort || {};
+  const bettEigen = achsen.some((a) => a.key === "unterkunft" && !a.ort && a.stand === STAND.MINUS);
+  const gruende = [];
+  if (o.unterkunft && o.unterkunft.stand === "offen" && !bettEigen) gruende.push("Am Ort fehlt schon eine Unterkunft");
+  if (o.material && o.material.stand === "offen") gruende.push("Material am Ort nicht bereit");
+  return gruende;
+}
 
 const txt = (v) => (v == null ? "" : String(v).trim());
 const norm = (v) => txt(v).toLowerCase().replace(/\s+/g, " ");
@@ -190,12 +210,20 @@ export function vorschlaegeNachWirkung(zeilen, { ctxFuer = null, welt = null } =
       const h = stundenSumme([z]);
       return { zeile: z, i, achsen: [], offeneStunden: h.stunden == null ? null : h.stunden, rot: 0, leer: true };
     }
-    const achsen = kandidatAchsen(z.vorschlag, { ctx: ctxVon(z), adresse: z.adresse || "", ort: ortsLage(welt, z.baustelle) });
-    return { zeile: z, i, achsen, offeneStunden: 0, rot: wirkungsGewicht(achsen) };
+    const ort = ortsLage(welt, z.baustelle);
+    const achsen = kandidatAchsen(z.vorschlag, { ctx: ctxVon(z), adresse: z.adresse || "", ort });
+    const amOrt = ortImRangAn() ? ortMinus(achsen, ort) : [];
+    return { zeile: z, i, achsen, offeneStunden: 0, rot: wirkungsGewicht(achsen) + amOrt.length * ORT_GEWICHT, amOrt };
   });
   // Les postes vides ne concourent pas avec les propositions : ils ferment la liste, dans l'ordre du plan.
   const voll = nachWirkung(optionen.filter((o) => !o.leer));
   const leer = optionen.filter((o) => o.leer);
   return [...voll, ...leer].map((o, k) => ({ zeile: o.zeile, rang: k + 1, achsen: o.achsen,
-    grund: o.leer ? "" : begruendung(o.achsen), offeneStunden: o.leer ? o.offeneStunden : 0, leer: !!o.leer }));
+    grund: o.leer ? "" : ortGrund(begruendung(o.achsen), o.amOrt), offeneStunden: o.leer ? o.offeneStunden : 0, leer: !!o.leer }));
+}
+
+/** La raison, complétée (clé AN) de ce que le lieu fait peser sur le rang de la ligne. */
+function ortGrund(grund, amOrt) {
+  if (!Array.isArray(amOrt) || !amOrt.length) return grund;
+  return `${String(grund).replace(" · Ort gilt für alle gleich", "")} · Weiter hinten wegen des Orts: ${amOrt.join(", ")}`;
 }
