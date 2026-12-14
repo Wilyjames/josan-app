@@ -46,3 +46,6 @@ SYNC 20:33Z Z1 : prod 2e7314f193 ; R214 simulation en cours ; 187 relevé local 
 PROD = 76df04f499 (23:04Z, bundle index-BfNDwKFp.js) — écrans Josan-Assistent premium (AP-A/B/C) + R214 (retrait VerteilungKarte) + Ziele je Profil (sélecteurs .zrr-ziele). cmp prod IDENTIQUE f967c8e8, staging IDENTIQUE 988ef557, photo-paie d5364759 inchangée, err24 0.
 ALLUMAGE 23:19Z josan:assistent_premium_1213 = an : cmp IDENTIQUE, carte 1528 EGALE cible, cloches 0.
 SYNC 23:20Z Z1 : prod 76df04f499 ; NM (Nachtrag-Modell premium) en cours ; pose 2 attend verdict t1/portes ; A5 et INV archivées.
+PROD = dcda72b4dd (01:10Z, bundle index-Dl0yLbdF.js) — Nachtrag-Modell premium (NM 52079cb91b) sur 76df04f499. cmp prod IDENTIQUE f967c8e8, staging IDENTIQUE 988ef557, carte INCHANGÉE 1528, err 0.
+ALLUMAGE 01:24Z projekte:nachtrag_premium_1213 = an : cmp IDENTIQUE, carte 1529 EGALE cible, cloches 0.
+SYNC 01:25Z Z1 : prod dcda72b4dd ; pose 2 = z1/pose2-1214 ff39579eb3 (verdict t1 : aucun défaut produit) → migrations staging en cours ; pose 3 en fusion ; DOK lancé (travail/Z1/PROMPT-DOK-1214.md).
