@@ -181,7 +181,7 @@ export function ReglerPanel({ porten = null, schliessen = () => {}, start = null
       <div className="zrg-panel" {...(seite ? { role: "region" } : { role: "dialog", "aria-modal": "true" })} aria-labelledby="zrg-titel" tabIndex={-1} ref={ref}>
         <header className="zrg-kopf">
           <div className="zrg-kopf-zeile">
-            <div><h2 id="zrg-titel">{tt(RG_TITEL)}</h2><p>{tt(RG_SATZ)}</p></div>
+            <div><h2 id="zrg-titel">{tt(seite && navOrdnungAn() ? EINTRAG_NEU.zwilling_regler : RG_TITEL)}</h2><p>{tt(RG_SATZ)}</p></div>
             {seite ? null : <button type="button" className="zrg-zu" aria-label={tt("Schließen")} data-geste="regler-schliessen" onClick={schliessen}>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
             </button>}
@@ -509,4 +509,5 @@ export function ReglerAnsicht(props = {}) {
   if (!reglerAn()) return null;
   return <ReglerPanel {...props} seite />;
 }
+import { navOrdnungAn, EINTRAG_NEU } from "../../../lib/navOrdnungPremium1214.js";   // hotfix 14.12 : la page du menu porte le nom du menu, « Zwilling-Steuerung » (AUS : « Regler & Simulation »)
 import { leitstandAn, fristenWirkenAn } from "../leitstand/schalter.js"; import { FristenTab, GliederTab, VergleichTab } from "../leitstand/ReglerVoll.jsx"; import { useNetzStufen, NetzStufe } from "../leitstand/NetzStufe.jsx";   // Z1 corrections après l'audit (13.12) — import en bas

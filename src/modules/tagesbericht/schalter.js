@@ -62,6 +62,7 @@ import { droleListe, istProfil, istAdmin } from "../../lib/roles.js";
 import { rechtOderStandard } from "../../lib/rechteSpeicher.js";
 import { zwillingMenueObenAn } from "../../lib/zwillingMenueOben1206.js";   // hotfix 06.12 : le groupe en tête (AUS : rien)
 import { TAGESBERICHT_SCHALTER } from "./konstanten.js";
+import { navPremium } from "../gemeinsam/zentralen.js"; import { navOrdnungAn } from "../../lib/navOrdnungPremium1214.js";   // hotfix 14.12 : le rangement de la barre (AUS : rien)
 
 export const TAGESBERICHT_ANSICHT = "tagesbericht";
 export const TEAM_ANSICHT = "tagesberichte_team";
@@ -348,7 +349,8 @@ const hatEintrag = (nav, v) => nav.some((g) => Array.isArray(g) && Array.isArray
  * Projektierung) ; sans « Mein Konto », le groupe vient en dernier. Rien à peindre, ou déjà
  * peint (rejeu) : le tableau REÇU, le même.
  */
-export function tagesberichtNav(nav, allow, icon) {
+export function tagesberichtNav(nav, allow, icon) { return navPremium(tagesberichtNavRoh(nav, allow, icon)); }   // hotfix 14.12 : clé nav:ordnung_premium_1214 — AN, le menu rangé (Cockpit en tête) ; AUS, le tableau d'hier, le même
+function tagesberichtNavRoh(nav, allow, icon) {
   if (!Array.isArray(nav) || !Array.isArray(allow) || !tagesberichtAn()) return nav;
   const eintraege = [];
   if (allow.includes(TAGESBERICHT_ANSICHT) && !hatEintrag(nav, TAGESBERICHT_ANSICHT)) eintraege.push([TAGESBERICHT_ANSICHT, MENUE_EINTRAG, icon]);
@@ -401,7 +403,8 @@ export function tagesberichtSchalterStand() {
   return (tagesberichtErinnerungAn() ? 2 : 1)
     + etapen(() => tagesberichtDialogAn(), 4) + etapen(() => tagesberichtZieleAn(), 8) + etapen(() => tagesberichtVertretungAn(), 16)
     + etapen(() => meinZwillingAn(), 32)
-    + etapen(() => zwillingMenueObenAn(), 64);   // hotfix 06.12 : bit 64, le groupe en tête repeint (AUS : 0)   // Mein digitaler Zwilling : bit 32 (AUS : 0, la valeur d'hier)
+    + etapen(() => zwillingMenueObenAn(), 64)
+    + etapen(() => navOrdnungAn(), 128);   // hotfix 14.12 : bit 128, la barre rangée repeint (AUS : 0, la valeur d'hier)   // hotfix 06.12 : bit 64, le groupe en tête repeint (AUS : 0)   // Mein digitaler Zwilling : bit 32 (AUS : 0, la valeur d'hier)
 }
 
 /** À appeler dans la coque, à côté de useProjektierungSchalter : repeint le menu quand la carte
