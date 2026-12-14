@@ -46,16 +46,23 @@ const ohne = (...k) => q("update public.app_config set value = value - $1::text[
 const vormerken = (k, art, refs) => als(k, "select public.geld_autopilot_vormerken($1, $2::text[]) r", [art, refs]);
 const erledigt = (k, art, ref) => als(k, "select public.geld_autopilot_erledigt($1, $2) r", [art, ref]);
 const abgleich = async () => (await eins("select public.geld_lexoffice_auto_abgleichen(now()) r")).r;
-const NEU = ["geld_autopilot_darf", "geld_autopilot_vormerken", "geld_autopilot_erledigt", "geld_lexoffice_auto_abgleichen"];
+const NEU = ["geld_autopilot_recht", "geld_autopilot_vormerken", "geld_autopilot_erledigt", "geld_lexoffice_auto_abgleichen"];
 const fnMd5 = async () => Object.fromEntries((await q(`select p.oid::regprocedure::text f, md5(p.prosrc) m from pg_proc p
   join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public'
    and (p.proname like 'kraftstoff\\_lexoffice\\_%' or p.proname like 'kosten\\_zuordnung\\_%' or p.proname = any($1)) order by 1`,
 [["geld_autopilot_an", "geld_lexoffice_frist_stunden", "geld_lexoffice_auto_reif", "geld_lexoffice_freigabe_um", "geld_autopilot_empfaenger",
   "geld_autopilot_glocke", "geld_lexoffice_auto_freigeben", "geld_lexoffice_einspruch_setzen", "geld_autopilot_heute"]])).map((r) => [r.f, r.m]));
 
+/** le lecteur unique d'AUTO (20261214120400) n'est pas sur cette branche : un faux, même signature, niveau réglable */
+const STUFE_STUB = `create table if not exists public.banc_autopilot_stufe (id int primary key, stufe int);
+  insert into public.banc_autopilot_stufe values (1, 4) on conflict (id) do update set stufe = 4;
+  create or replace function public.autopilot_darf(p_domaene text, p_noetig int) returns boolean language sql stable as
+  $f$ select p_domaene = 'geld' and coalesce((select stufe from public.banc_autopilot_stufe where id = 1), 0) >= p_noetig $f$;`;
+const stufe = (n) => q("update public.banc_autopilot_stufe set stufe = $1 where id = 1", [n]);
 let HIER;
 beforeAll(async () => {
   db = await weltAufbauen({ ohne: [MIG_F] });
+  await db.exec(STUFE_STUB);
   HIER = await fnMd5();
 }, 900_000);
 afterAll(async () => { await db?.close(); });
@@ -81,7 +88,7 @@ describe("AUTO-GELD · 20261214160100 · lot 2", () => {
       (select count(*)::int from public.tabellen_klassen k where k.tabelle = 'geld_autopilot_vormerkung') kl
       from pg_class c where c.oid = 'public.geld_autopilot_vormerkung'::regclass`);
     expect(t).toEqual({ rls: true, anon: false, sel: false, ins: false, kl: 1 });
-    for (const [f, auth] of [["geld_lexoffice_auto_abgleichen(timestamptz)", false], ["geld_autopilot_darf(text)", false],
+    for (const [f, auth] of [["geld_lexoffice_auto_abgleichen(timestamptz)", false], ["geld_autopilot_recht(text)", false],
       ["geld_autopilot_vormerken(text,text[])", true], ["geld_autopilot_erledigt(text,text)", true]]) {
       expect(await eins(`select has_function_privilege('anon', 'public.${f}', 'execute') a, has_function_privilege('authenticated', 'public.${f}', 'execute') u,
         has_function_privilege('service_role', 'public.${f}', 'execute') s`), f).toEqual({ a: false, u: auth, s: false });
@@ -118,6 +125,16 @@ describe("AUTO-GELD · 20261214160100 · lot 2", () => {
       for (const art of ["leistungszeitraum", "kosten_vorschlag"]) expect(await vormerken("chefin", art, ["x"]), art).toBe("22023");
       expect(await vormerken("kraftstoff", "lexoffice_freigabe", ["x"])).toBe("22023");
       expect(await erledigt("ma", "zuordnung_tankbeleg", "r-1")).toBe("42501");
+    });
+
+    it("niveau du domaine geld < 4, ou lecteur d'AUTO absent : rien réservé", async () => {
+      await stufe(3);
+      expect(await vormerken("kraftstoff", "zuordnung_tankbeleg", ["n-3"])).toEqual([]);
+      await stufe(4);
+      await db.exec("drop function public.autopilot_darf(text, int)");
+      expect(await vormerken("kraftstoff", "zuordnung_tankbeleg", ["n-3"])).toEqual([]);
+      await db.exec(STUFE_STUB);
+      expect(await vormerken("kraftstoff", "zuordnung_tankbeleg", ["n-3"])).toEqual(["n-3"]);
     });
 
     it("④ une fois ; jamais deux navigateurs ; faite = plus jamais ; échouée = rendue après une heure ; trace ; plafond", async () => {

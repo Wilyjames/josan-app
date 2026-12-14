@@ -13,6 +13,8 @@
 //   ⑧ délai propre (72 Std.), pas celui du Netz ; vérification d'avance allumée : jamais avant un Abgleich sans trouvaille
 //   ⑨ plafond 25 par passage ; carte = nombres + liste (heure de Freigabe), aucun nom, aucun montant
 //   ⑩ inverse : fonctions retirées, tables et lignes gardées ; re-aller
+//   ⑫ niveau du domaine geld (lecteur unique d'AUTO) : < 4 ou lecteur absent → proposer seulement (une cloche par jour,
+//     rien ne part, aucune annonce) ; ≥ 4 → agit seul ; plafond des cloches lu au moteur
 //   ⑪ contre-audit ULTRA D2 : re-Prüfung (verworfen → wartet_freigabe) et montant changé relancent délai ET annonce ;
 //     l'Abgleich ne relance rien ; name_abweichend et montant nul restent humains (R3)
 // ============================================================
@@ -86,9 +88,16 @@ const leer = async () => {
 const glocken = (typ = "geld_autopilot_lexoffice") => q("select an, count(*)::int n from public.notifications where typ = $1 group by an order by an", [typ]);
 const HINWEIS = "geld_autopilot_lexoffice_hinweis";
 
+/** le lecteur unique d'AUTO (20261214120400) n'est pas sur cette branche : un faux, même signature, niveau réglable */
+const STUFE_STUB = `create table if not exists public.banc_autopilot_stufe (id int primary key, stufe int);
+  insert into public.banc_autopilot_stufe values (1, 4) on conflict (id) do update set stufe = 4;
+  create or replace function public.autopilot_darf(p_domaene text, p_noetig int) returns boolean language sql stable as
+  $f$ select p_domaene = 'geld' and coalesce((select stufe from public.banc_autopilot_stufe where id = 1), 0) >= p_noetig $f$;`;
+const stufe = (n) => q("update public.banc_autopilot_stufe set stufe = $1 where id = 1", [n]);
 let HIER;
 beforeAll(async () => {
   db = await weltAufbauen({ ohne: [MIG_F, "20261214160100_geld_autopilot_lot2.sql"] });   // lot 2 (160100) dépend du lot 1 : hors du monde, joué par son banc
+  await db.exec(STUFE_STUB);
   HIER = await fnMd5();
 }, 900_000);
 afterAll(async () => { await db?.close(); });
@@ -108,7 +117,7 @@ describe("AUTO-GELD · 20261214160000 · Lexoffice-Freigabe automatisch, mit Ank
     const sauber = MIG.replace(/--[^\n]*/g, "");
     expect(sauber).not.toMatch(/\bdelete\s+from\b/i);
     expect(sauber).not.toMatch(/\blohn/i);
-    expect(sauber).not.toMatch(/netz_motor/i);
+    expect(sauber).not.toMatch(/einspruch_stunden/i);   // le délai ne lit pas le Netz (le plafond des cloches, lui, y est lu : décision G)
     for (const t of TABELLEN) {
       const r = await eins(`select c.relrowsecurity rls, has_table_privilege('anon', 'public.${t}', 'select') anon,
         has_table_privilege('authenticated', 'public.${t}', 'insert') ins, has_table_privilege('authenticated', 'public.${t}', 'update') upd,
@@ -285,7 +294,8 @@ describe("AUTO-GELD · 20261214160000 · Lexoffice-Freigabe automatisch, mit Ank
       const jung = await zeile({ alter: 1 }); await gewarnt(jung, 1);
       expect((await lauf()).freigegeben).toBe(25);
       const k = await als("kraftstoff", "select public.geld_autopilot_heute() r");
-      expect(Object.keys(k).sort()).toEqual(["an", "demnaechst", "frist_stunden", "heute_automatisch", "liste", "wartet_auf_dich"]);
+      expect(Object.keys(k).sort()).toEqual(["allein", "an", "demnaechst", "frist_stunden", "heute_automatisch", "liste", "wartet_auf_dich"]);
+      expect(k.allein).toBe(true);
       expect(k.demnaechst).toBe(3);
       expect(k.heute_automatisch).toBeGreaterThanOrEqual(25);
       expect(k.liste.length).toBe(3);
@@ -352,6 +362,54 @@ describe("AUTO-GELD · 20261214160000 · Lexoffice-Freigabe automatisch, mit Ank
       expect((await lauf()).freigegeben).toBe(0);
       expect((await st(n)).status).toBe("wartet_freigabe");
       expect((await st(null0)).status, r0).toBe("wartet_freigabe");
+    });
+  });
+
+  describe("⑫ niveau du domaine geld (clés AN)", () => {
+    beforeAll(async () => { await schalter({ [GELD]: "an", [MEISTER]: "an", [LEX]: "an" }); });
+    afterAll(async () => { await stufe(4); await db.exec(STUFE_STUB); });
+
+    it("niveau 3 (et 2) : rien ne part, aucune annonce, une cloche « wartet auf deine Freigabe » par jour ; la carte n'annonce aucune heure", async () => {
+      await leer();
+      const a = await zeile({ alter: 100 }); await gewarnt(a, 100);
+      const neu = await zeile({ alter: 1 });
+      await stufe(3);
+      const r = await lauf(6);
+      expect(r).toMatchObject({ lauf: "gelaufen", modus: "vorschlag", bereit: 2, freigegeben: 0 });
+      expect(r.hinweis_glocken).toBeGreaterThan(0);
+      expect((await lauf(6)).hinweis_glocken, "une par jour").toBe(0);
+      expect((await st(a)).status).toBe("wartet_freigabe");
+      expect((await q("select 1 from public.geld_lexoffice_hinweis h join public.kraftstoff_lexoffice_belege b on b.id = h.lexoffice_id where b.beleg_id = $1", [neu])).length, "aucune annonce").toBe(0);
+      const g = await eins("select an, titel from public.notifications where typ = 'geld_autopilot_lexoffice_bereit' limit 1");
+      expect(g).toEqual({ an: "dispo:kraftstoff", titel: "Tankbelege warten auf deine Freigabe an Lexoffice" });
+      const k = await als("kraftstoff", "select public.geld_autopilot_heute() r");
+      expect(k.allein).toBe(false);
+      expect(k.liste.every((x) => x.freigabe_um === null)).toBe(true);
+      await stufe(2);
+      expect((await lauf()).modus).toBe("vorschlag");
+      await stufe(4);
+      expect((await lauf()).freigegeben, "niveau 4 : agit seul").toBe(1);
+    });
+
+    it("lecteur d'AUTO absent : comme aujourd'hui (proposer seulement)", async () => {
+      await leer();
+      const a = await zeile({ alter: 100 }); await gewarnt(a, 100);
+      await db.exec("drop function public.autopilot_darf(text, int)");
+      expect(await lauf()).toMatchObject({ modus: "vorschlag", freigegeben: 0 });
+      expect((await st(a)).status).toBe("wartet_freigabe");
+      await db.exec(STUFE_STUB);
+      expect((await lauf()).freigegeben).toBe(1);
+    });
+
+    it("plafond des cloches lu au moteur (max_glocken_pro_empfaenger_tag)", async () => {
+      const alt = await eins("select werte from public.netz_motor_einstellungen where id = 1");
+      await q("update public.netz_motor_einstellungen set werte = werte || '{\"max_glocken_pro_empfaenger_tag\": 1}'::jsonb where id = 1");
+      const kid = KONTEN.kraftstoff.sub;
+      await q(`insert into public.notifications (empfaenger_id, an, typ, prioritaet, titel, text, quelle_id)
+        values ($1, 'dispo:kraftstoff', 'geld_autopilot_banc2', 'info', 'x', 'x', 'banc-moteur-1')`, [kid]);
+      await q("select public.geld_autopilot_glocke('geld_autopilot_banc2', 'banc-moteur-2', 't', 't', now())");
+      expect((await eins("select count(*)::int n from public.notifications where empfaenger_id = $1 and typ = 'geld_autopilot_banc2'", [kid])).n).toBe(1);
+      await q("update public.netz_motor_einstellungen set werte = $1::jsonb where id = 1", [JSON.stringify(alt.werte)]);
     });
   });
 

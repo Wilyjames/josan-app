@@ -12,6 +12,16 @@ export function geldAutopilotAn() {
   try { return schalterAn(AUTOPILOT_MEISTER_SCHALTER) === true && schalterAn(GELD_AUTOPILOT_SCHALTER) === true; } catch { return false; }
 }
 
+// Le lecteur unique d'AUTO (src/lib/autopilot/autopilot.js, travail/AUTO/INTERFACE-1214.md). Absent de cette branche
+// tant que la fusion n'est pas faite : le glob rend alors {} et le niveau est « non lu » (= le comportement d'aujourd'hui).
+const AUTO_LESER = import.meta.glob("../../lib/autopilot/autopilot.js", { eager: true });
+
+/** Niveau du domaine geld ≥ noetig (4 = agit seul) — clés du domaine AN ET lecteur d'AUTO d'accord. Sinon faux. */
+export function geldAutopilotDarf(noetig = 4, leser = AUTO_LESER["../../lib/autopilot/autopilot.js"]) {
+  try { return geldAutopilotAn() && !!leser && typeof leser.autopilotDarf === "function" && leser.autopilotDarf("geld", noetig) === true; }
+  catch { return false; }
+}
+
 const zahl = (v) => (Number.isFinite(Number(v)) && Number(v) >= 0 ? Math.floor(Number(v)) : 0);
 const text = (v) => (typeof v === "string" ? v : "");
 
@@ -24,12 +34,16 @@ export function geldAutopilotKarte(r) {
     .filter((x) => x && text(x.beleg_id))
     .map((x) => ({ belegId: x.beleg_id, teilId: text(x.teil_id) || null, nummer: text(x.voucher_nummer),
       datum: text(x.beleg_datum), freigabeUm: text(x.freigabe_um) || null, einspruch: x.einspruch === true }));
+  const allein = r.allein === true;
   return {
+    allein,
     erledigt: zahl(r.heute_automatisch),
     wartet: zahl(r.wartet_auf_dich),
     demnaechst: zahl(r.demnaechst),
     liste,
-    satz: `Tankbelege gehen nach Ankündigung in ${frist} automatisch an Lexoffice, wenn niemand Einspruch erhebt.`,
+    satz: allein
+      ? `Tankbelege gehen nach Ankündigung in ${frist} automatisch an Lexoffice, wenn niemand Einspruch erhebt.`
+      : "Tankbelege warten auf deine Freigabe an Lexoffice — automatisch erst ab Selbstständigkeit 4.",
   };
 }
 

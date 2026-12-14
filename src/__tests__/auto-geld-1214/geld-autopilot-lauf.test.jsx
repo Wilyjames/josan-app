@@ -3,7 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, it, expect, vi } from "vitest";
-import { geldAutopilotLauf, geldAutopilotTakt, GELD_AUTOPILOT_ARTEN } from "../../modules/kraftstoff/geldAutopilotLauf1214.js";
+import { geldAutopilotLauf, geldAutopilotTakt, geldZuordnungAutopilot, GELD_AUTOPILOT_ARTEN } from "../../modules/kraftstoff/geldAutopilotLauf1214.js";
 
 const rpcAus = (reserviert) => vi.fn(async (name, args) => {
   if (name === "geld_autopilot_vormerken") return reserviert ? reserviert(args.p_refs) : args.p_refs;
@@ -69,12 +69,26 @@ describe("Geld-Autopilot · exécuteur (lot 2)", () => {
     expect(ausfuehren.mock.calls.map((c) => c[0].ref)).toEqual(["x", "y", "z"]);
   });
 
-  it("les deux écrans passent par le hook, avec la porte d'hier ; Statistik n'a plus d'automatisme (D et E retirés)", () => {
+  it("C : la Zuordnung est libérée à la Prüfung (belegAutoZuordnen), par la porte d'hier, au niveau ≥ 4 seulement", async () => {
+    const rpc = rpcAus(); const freigeben = vi.fn(async () => ({}));
+    expect(await geldZuordnungAutopilot({ belegId: "tb-1", rpc, freigeben }), "niveau non lu / clés AUS").toBe(false);
+    expect(await geldZuordnungAutopilot({ belegId: "tb-1", an: () => false, rpc, freigeben })).toBe(false);
+    expect(rpc).not.toHaveBeenCalled();
+    expect(await geldZuordnungAutopilot({ belegId: "tb-1", an: () => true, rpc, freigeben })).toBe(true);
+    expect(freigeben).toHaveBeenCalledWith({ belegId: "tb-1", akteur: "Geld-Autopilot (automatisch)" });
+    expect(rpc.mock.calls.map((c) => c[0])).toEqual(["geld_autopilot_vormerken", "geld_autopilot_erledigt"]);
+    const nein = vi.fn(async () => { throw new Error("Monat abgeschlossen"); });
+    expect(await geldZuordnungAutopilot({ belegId: "tb-2", an: () => true, rpc: rpcAus(), freigeben: nein }), "la porte refuse : reste à la main").toBe(false);
     const lies = (f) => fs.readFileSync(path.join(process.cwd(), f), "utf8");
-    const zu = lies("src/modules/kraftstoff/components/LeitstandZuordnung.jsx");
-    expect(zu).toMatch(/useGeldAutopilot\(\{ art: "zuordnung_tankbeleg", bereit: !!onZuordnen/);
+    expect(lies("src/modules/kraftstoff/repository.js")).toMatch(/if \(!w\.geschrieben\) return null;[^\n]*\n\s*try \{ await geldZuordnungAutopilot\(\{ belegId: beleg\.id \}\); \} catch/);
+    expect(lies("src/modules/kraftstoff/components/LeitstandZuordnung.jsx"), "plus de prise à l'ouverture de l'écran").not.toMatch(/useGeldAutopilot/);
+  });
+
+  it("l'archivage passe par le hook et la porte d'hier ; Statistik n'a plus d'automatisme (D et E retirés)", () => {
+    const lies = (f) => fs.readFileSync(path.join(process.cwd(), f), "utf8");
     const dos = lies("src/modules/kraftstoff/components/KraftstoffDossier.jsx");
     expect(dos).toMatch(/useGeldAutopilot\(\{ art: "woche_archiviert", bereit: darf &&[^]*kraftstoffRepository\.wocheArchivieren\(/);
     expect(lies("src/modules/statistik/components/StatistikBereich.jsx")).not.toMatch(/useGeldAutopilot|geldAutopilotLauf/);
   });
+;
 });

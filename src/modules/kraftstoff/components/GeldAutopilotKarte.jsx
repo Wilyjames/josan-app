@@ -58,10 +58,10 @@ export function GeldAutopilotAnsicht({ k, busy = "", fehler = false, onEinspruch
             return (
               <li key={id} className="geld-auto-zeile" data-einspruch={z.einspruch ? "ja" : undefined}>
                 <span className="geld-auto-beleg">{z.nummer || tt("Tankbeleg")}{z.datum ? ` · ${anzeigeTag(z.datum)}` : ""}</span>
-                <span className="geld-auto-wann">{z.einspruch
+                <span className="geld-auto-wann">{!k.allein ? tt("Wartet auf deine Freigabe") : z.einspruch
                   ? tt("Einspruch erhoben — Freigabe von Hand")
                   : `${tt("Automatische Freigabe")}: ${z.freigabeUm ? berlinZeit(z.freigabeUm) : "—"}`}</span>
-                {onEinspruch && (
+                {onEinspruch && k.allein && (
                   <button type="button" className="geld-auto-knopf" disabled={busy === id}
                     data-anker="kraftstoff.geld-autopilot-einspruch" onClick={() => onEinspruch(z)}>
                     {z.einspruch ? tt("Einspruch aufheben") : tt("Einspruch")}

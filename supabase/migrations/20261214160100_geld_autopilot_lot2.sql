@@ -21,7 +21,8 @@
 --     lexoffice_abgleich, zuordnung_tankbeleg, woche_archiviert.
 --  ② public.geld_autopilot_vormerkung (art, ref) : la réservation du pilote, une ligne par unité, jamais effacée.
 --     RLS ; AUCUN droit client (les deux fonctions ci-dessous seulement) ; classe betrieb.
---  ③ public.geld_autopilot_vormerken(art, refs[]) — authenticated : clé AUS → '{}' (rien, en silence) ; non connecté
+--  ③ public.geld_autopilot_vormerken(art, refs[]) — authenticated : clé AUS ou niveau geld < 4 (geld_autopilot_darf,
+--     lecteur unique d'AUTO) → '{}' (rien, en silence) ; non connecté
 --     → 42501 ; droit du geste (kraftstoff.bearbeiten ou sonder.vollzugriff) sinon 42501 ; au plus 25 refs par appel ; rend les refs RÉSERVÉES : neuves, ou réservées
 --     sans succès depuis plus d'une heure (une panne passagère se rejoue). Une ref déjà menée à bien n'est JAMAIS rendue.
 --  ④ public.geld_autopilot_erledigt(art, ref) — authenticated, mêmes gardes : marque la réservation de l'appelant
@@ -70,7 +71,7 @@ end
 $kl$;
 
 -- la porte commune de ③ et ④ : connecté, et le droit du geste ----------------------------------------------------
-create or replace function public.geld_autopilot_darf(p_art text)
+create or replace function public.geld_autopilot_recht(p_art text)
 returns boolean language plpgsql stable security definer set search_path = '' as $$
 begin
   if auth.uid() is null then
@@ -85,7 +86,7 @@ begin
   return false;
 end;
 $$;
-revoke all on function public.geld_autopilot_darf(text) from public, anon, authenticated, service_role;
+revoke all on function public.geld_autopilot_recht(text) from public, anon, authenticated, service_role;
 
 -- ③ -------------------------------------------------------------------------------------------------------------
 create or replace function public.geld_autopilot_vormerken(p_art text, p_refs text[])
@@ -96,13 +97,13 @@ declare
   v_got text;
   v_n int := 0;
 begin
-  if not public.geld_autopilot_an() then
+  if not public.geld_autopilot_darf(4) then   -- niveau du domaine geld < 4 (ou lecteur d'AUTO absent) : rien d'automatique
     return '{}';
   end if;
   if p_art is null or p_art not in ('zuordnung_tankbeleg', 'woche_archiviert') then
     raise exception using errcode = '22023', message = 'Unbekannter Autopilot-Schritt';
   end if;
-  if not public.geld_autopilot_darf(p_art) then
+  if not public.geld_autopilot_recht(p_art) then
     raise exception using errcode = '42501', message = 'Keine Berechtigung';
   end if;
   foreach v_ref in array coalesce(p_refs, '{}') loop
@@ -132,7 +133,7 @@ begin
   if not public.geld_autopilot_an() then
     return false;
   end if;
-  if not public.geld_autopilot_darf(p_art) then
+  if not public.geld_autopilot_recht(p_art) then
     raise exception using errcode = '42501', message = 'Keine Berechtigung';
   end if;
   update public.geld_autopilot_vormerkung set erledigt_am = now()

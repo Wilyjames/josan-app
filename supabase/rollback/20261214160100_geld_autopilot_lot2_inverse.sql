@@ -19,4 +19,4 @@ $job$;
 drop function if exists public.geld_lexoffice_auto_abgleichen(timestamptz);
 drop function if exists public.geld_autopilot_erledigt(text, text);
 drop function if exists public.geld_autopilot_vormerken(text, text[]);
-drop function if exists public.geld_autopilot_darf(text);
+drop function if exists public.geld_autopilot_recht(text);

@@ -5,13 +5,16 @@
 //  Sous les deux clés (autopilot:geld_1214 + zwilling:autopilot_1214) et pour un profil qui a le droit, l'écran le
 //  fait seul à l'ouverture, au lieu d'attendre le clic. Le serveur RÉSERVE chaque unité (20261214160100) :
 //  une seule fois, jamais deux navigateurs, jamais après qu'un humain a défait la décision.
-//  Clés AUS : rien n'est lu, rien n'est appelé — l'app d'aujourd'hui.
+//  Clés AUS, ou niveau du domaine geld < 4 (lecteur unique d'AUTO), ou lecteur absent : rien n'est appelé — l'app d'aujourd'hui.
+//  La Zuordnung Tankbeleg ne passe plus par l'écran : elle est libérée à la Prüfung, dans belegAutoZuordnen (DOK, C).
 // ============================================================
 import { useEffect, useRef } from "react";
-import { geldAutopilotAn } from "./geldAutopilot1214.js";
+import { geldAutopilotDarf } from "./geldAutopilot1214.js";
 
 export const GELD_AUTOPILOT_ARTEN = ["zuordnung_tankbeleg", "woche_archiviert"];
 const MAX = 25;
+/** Un exécuteur n'agit seul qu'au niveau ≥ 4 du domaine geld (AUTOPILOT_REGEL.ALLEIN, lecteur unique d'AUTO). */
+const allein = () => geldAutopilotDarf(4);
 
 async function standardRpc(name, args) {
   const { supabase } = await import("../../supabase.js");
@@ -21,7 +24,7 @@ async function standardRpc(name, args) {
 }
 
 /** Un passage : réserve au serveur, exécute par la porte de l'écran, marque fait. Rend le nombre d'unités faites. */
-export async function geldAutopilotLauf({ art, kandidaten, ausfuehren, rpc = standardRpc, an = geldAutopilotAn }) {
+export async function geldAutopilotLauf({ art, kandidaten, ausfuehren, rpc = standardRpc, an = allein }) {
   if (!GELD_AUTOPILOT_ARTEN.includes(art) || !an()) return 0;
   const nachRef = new Map();
   for (const k of kandidaten || []) {
@@ -49,7 +52,7 @@ export async function geldAutopilotLauf({ art, kandidaten, ausfuehren, rpc = sta
  *  Un battement de l'écran (le corps de l'effet du hook, sans React) : `zustand` = { versucht: Set, laeuft: bool },
  *  propre à l'écran ouvert. Chaque ref n'est tentée qu'une fois ; un passage à la fois. Rend la promesse du passage, ou null.
  */
-export function geldAutopilotTakt(zustand, { art, bereit, kandidaten, ausfuehren, fertig = null, an = geldAutopilotAn, rpc = standardRpc }) {
+export function geldAutopilotTakt(zustand, { art, bereit, kandidaten, ausfuehren, fertig = null, an = allein, rpc = standardRpc }) {
   if (!bereit || zustand.laeuft || !an()) return null;
   const liste = (kandidaten || []).filter((k) => k && k.ref && !zustand.versucht.has(k.ref)).slice(0, MAX);
   if (!liste.length) return null;
@@ -64,7 +67,7 @@ export function geldAutopilotTakt(zustand, { art, bereit, kandidaten, ausfuehren
 /**
  *  L'écran appelle ce hook avec ses Vorschläge du moment. `bereit` = l'écran a le droit et ses données sont lues.
  */
-export function useGeldAutopilot({ art, kandidaten, ausfuehren, bereit, an = geldAutopilotAn, rpc = standardRpc, fertig = null }) {
+export function useGeldAutopilot({ art, kandidaten, ausfuehren, bereit, an = allein, rpc = standardRpc, fertig = null }) {
   const zustand = useRef(null);
   const letzte = useRef({ kandidaten, ausfuehren, fertig, an, rpc });
   useEffect(() => { letzte.current = { kandidaten, ausfuehren, fertig, an, rpc }; });
@@ -75,4 +78,20 @@ export function useGeldAutopilot({ art, kandidaten, ausfuehren, bereit, an = gel
     geldAutopilotTakt(zustand.current, { art, bereit, kandidaten: L.kandidaten, an: L.an, rpc: L.rpc,
       ausfuehren: (k) => letzte.current.ausfuehren(k), fertig: (n) => letzte.current.fertig && letzte.current.fertig(n) });
   }, [bereit, schluessel, art]);
+}
+
+/**
+ *  C (DOK, 14.12) — à la fin de la Prüfung, belegAutoZuordnen vient d'écrire le Vorschlag de la Schicht-Baustelle
+ *  (« la machine propose ») : au niveau ≥ 4, il est libéré tout de suite par la porte d'hier
+ *  (lnManagementRepository.tankbelegZuordnungFreigeben : mois clos, trace, cloche), réservé au serveur. Sinon rien.
+ */
+export async function geldZuordnungAutopilot({ belegId, an = allein, rpc = standardRpc, freigeben = null }) {
+  if (!belegId || !an()) return false;
+  const n = await geldAutopilotLauf({ art: "zuordnung_tankbeleg", kandidaten: [{ ref: String(belegId) }], an, rpc,
+    ausfuehren: async () => {
+      if (freigeben) return freigeben({ belegId, akteur: "Geld-Autopilot (automatisch)" });
+      const { lnManagementRepository } = await import("../ln/managementRepository.js");
+      return lnManagementRepository.tankbelegZuordnungFreigeben({ belegId, akteur: "Geld-Autopilot (automatisch)" });
+    } });
+  return n > 0;
 }
