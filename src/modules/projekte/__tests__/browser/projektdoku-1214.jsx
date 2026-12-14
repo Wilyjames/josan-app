@@ -16,7 +16,7 @@ import { queryClient } from "../../../../data/queryClient.js";
 import { heuteIso } from "../../../../lib/dates.js";
 import ProjekteBereich from "../../components/ProjekteBereich.jsx";
 import { _bancDokuClientSetzen } from "../../projektDokuRepository.js";
-import { PROJEKT, wochen, nachtraege, hinweise, ln, speicherServer } from "../fixtures/projektdoku-1214.js";
+import { PROJEKT, PROJEKT_EINZELN, wochen, nachtraege, hinweise, ln, speicherServer } from "../fixtures/projektdoku-1214.js";
 import { baustellenDesProjekts, dokuInhalt, dokuGabarit, dokuDokument, kwVorwoche, mitErgaenzung } from "../../projektDoku1214.js";
 
 const q = new URLSearchParams(location.search);
@@ -59,7 +59,7 @@ async function pdfZeigen() {
 
 (async () => {
   if (q.get("pdf") === "1") { await pdfZeigen(); return; }
-  await sSet("state:projekte", [PROJEKT]);
+  await sSet("state:projekte", [PROJEKT_EINZELN, PROJEKT]);   // DOK (14.12) : le 2e projet d'abord — l'onglet du module trie
   await sSet("state:nachtraege", nachtraege(heute));
   await sSet("state:hinweise", hinweise(tag));
   await sSet("state:ln", ln(tag));

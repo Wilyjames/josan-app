@@ -22,6 +22,12 @@ export const PROJEKT = Object.freeze({
   ],
 });
 
+/** Un 2e projet (inventé), à UNE Baustelle, rangé AVANT Offenbach dans le stockage : l'onglet du module doit pourtant
+ *  proposer Offenbach (4 Lose) en tête (ordre Z1 14.12, Q1). */
+export const PROJEKT_EINZELN = Object.freeze({
+  id: "pj-ha-erfunden", titel: "Hanau Bahnsteig (erfunden)", kunde: "Auftraggeber (erfunden)", pnr: "HA-26-001", anrs: [], baustellen: [], lose: [],
+});
+
 /** La semaine ÉCOULÉE (celle que le bouton du lundi documente), dépliée comme l'app la tient. */
 export function wochen(heute) {
   const K = kwVorwoche(heute);

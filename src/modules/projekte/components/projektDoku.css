@@ -220,4 +220,6 @@
 .kf-lt[data-pj-gruppe="dokumentation"] [data-pj-teil]:not([data-pj-teil="dokumentation"]),
 .kf-lt[data-pj-gruppe="dokumentation"] [data-pj-haupt]{display:none}
 .pd-modul{min-width:0}
+.sec.pd .pd-wahlen{display:flex;flex-wrap:wrap;gap:var(--sp-3);align-items:flex-end;flex:0 1 auto;min-width:0}
+.sec.pd .pd-wahlen-zwei{flex:1 1 100%}  /* projet + KW : leur rangée, côte à côte (un conteneur flex qui passe à la ligne se mesure à son plus large enfant) */
 .sec.pd .pd-projektwahl{flex:0 1 26rem}

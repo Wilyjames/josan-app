@@ -142,6 +142,7 @@ export default function ProjektDokumentation({ projekt, weeks = [], nachtraege =
           <h3 className="pd-hero-titel">{tt("Wochenbericht je Baustelle")}</h3>
           <span className="pd-hero-unter">{tt("Aus dem aktuellen Stand der Planung · unterschrieben von der Baustellenkoordination")}</span>
         </div>
+        <div className={"pd-wahlen" + (projektWahl ? " pd-wahlen-zwei" : "")}>
         {projektWahl && projektWahl.liste.length > 0 && (
           /* onglet « Dokumentation » du module (ordre Z1, Q1) : le projet se choisit ici — plusieurs Baustellen d'abord */
           <label className="pd-kw pd-projektwahl"><span>{tt("Projekt")}</span>
@@ -157,6 +158,7 @@ export default function ProjektDokumentation({ projekt, weeks = [], nachtraege =
             </JosanWahl>
           </label>
         )}
+        </div>
       </div>
       {baustellen.length > 0 && (
         <div className="pd-reiter" role="tablist" aria-label={tt("Baustellen")} data-testid="pd-baustellen">

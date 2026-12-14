@@ -76,6 +76,24 @@ for (const breite of [390, 768, 1440, 2560]) for (const dunkel of [false, true])
   });
 }
 // ② le cycle complet (Teamleiter, 1440 et 390, clair) : erzeugen → Ergänzung → Speichern → pad → signé (2 zones) → Neu erstellen
+// ②b l'onglet « Dokumentation » du MODULE (ordre Z1, Q1) : choix du projet (Offenbach en tête), puis le même écran
+for (const breite of [390, 768, 1440, 2560]) for (const dunkel of [false, true]) await lauf(`modul-chefin-${breite}-${dunkel ? "dunkel" : "hell"}`, async () => {
+  const { page, ctx, fehler } = await seite({ breite, dunkel, rolle: "chefin" });
+  await page.click('[data-anker="projekte.bereich-dokumentation"]', { timeout: 60_000 });
+  await page.waitForSelector('[data-testid="pd-modul"] [data-testid="pd-hero"]', { timeout: 60_000 });
+  const wahl = await page.evaluate(() => { const w = document.querySelector('[data-testid="pd-projekt"]'); return w ? (w.textContent || "").trim().slice(0, 80) : "—"; });
+  const liste = await page.evaluate(() => [...document.querySelectorAll("[data-pj-haupt]")].filter((e) => e.offsetParent !== null).length);
+  await aufnahme(page, `modul-chefin-${breite}-${dunkel ? "dunkel" : "hell"}`, fehler);
+  mesures.push(`modul-chefin-${breite}-${dunkel ? "dunkel" : "hell"}\tprojekt=${wahl}\tliste_sichtbar=${liste}`);
+  await ctx.close();
+});
+await lauf("modul-aus", async () => {
+  const { page, ctx } = await seite({ breite: 1440, an: false, rolle: "chefin" });
+  await page.waitForSelector('[data-anker="projekte.bereiche"]', { timeout: 60_000 });
+  const n = await page.locator('[data-anker="projekte.bereich-dokumentation"]').count();
+  mesures.push(`modul-aus\tonglet_dokumentation=${n}`);
+  await ctx.close();
+});
 for (const breite of [1440, 390]) await lauf(`ablauf-${breite}`, async () => {
   const { page, ctx, fehler } = await seite({ breite, rolle: "teamleiter" });
   await projektOeffnen(page);
