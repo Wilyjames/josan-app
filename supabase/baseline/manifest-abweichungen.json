@@ -5331,6 +5331,16 @@
       "spalte:komm_autopilot_1214_spur.id",
       "spalte:komm_autopilot_1214_spur.tag",
       "tabelle:komm_autopilot_1214_spur"
+    ],
+    "20261214190100": [
+      "funktion:komm_autopilot_1214_aufgaben_schliessen()",
+      "funktion:komm_autopilot_1214_chat_probleme()",
+      "funktion:komm_autopilot_1214_lot3_ticken()",
+      "funktion:komm_autopilot_1214_schalter(p_key text)",
+      "koerper:komm_autopilot_1214_aufgaben_schliessen()",
+      "koerper:komm_autopilot_1214_chat_probleme()",
+      "koerper:komm_autopilot_1214_lot3_ticken()",
+      "koerper:komm_autopilot_1214_schalter(p_key text)"
     ]
   },
   "jamais": {

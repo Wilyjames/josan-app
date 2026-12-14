@@ -20,6 +20,18 @@ sauf la paie » — domaine Kommunikation & Smart (Glocken, Chat, Tagesbericht :
 - écran `komm_autopilot_1214_heute()` (compte bureau actif) : `automatisch_heute`, par sorte, et `wartet` (les offres
   de Weitergabe encore dans le délai, pour la personne qui lit).
 
+**Lot 3** (`20261214190100_komm_autopilot_1214_lot3.sql`, additif) — `komm_autopilot_1214_lot3_ticken()` (service_role,
+job pg_cron `komm-autopilot-1214-lot3`, xx:26 et xx:56), mêmes deux clés, plus la clé d'hier de chaque source :
+  - **Koordination** (sous `koordination:befund_wiederkehr`) : une Aufgabe née d'une mesure (`auto_vorschlag`,
+    `koordination_wiederkehr`), ouverte, posée depuis 14 jours, dont le fait n'est plus revu depuis 14 jours → `erledigt`
+    (« automatisch », nachweis écrit). Réversible (Wiederöffnen). Témoin muet (aucun fait vu depuis 2 jours) → rien.
+    Les tâches confiées par une personne ne sont jamais closes. Écriture sous version (un autre appareil plus rapide → rien).
+  - **Chat** (sous `zwilling:ein_zustand_1213`, et seulement si `zwilling:q2_konzept_1213` ≠ "an" — sinon le navigateur
+    publie déjà la même règle) : « Problem melden » non lu (14 derniers jours) → un fait `zwilling_fakten`
+    (`ereignis`/`chat_problem`, règle `problem_gemeldet`, titulaire `einsatzleiter`), sans texte libre ni nom ; fermé
+    seul dès que le message est lu. Inverse : `supabase/rollback/20261214190100_komm_autopilot_1214_lot3_inverse.sql`.
+  Banc : `src/modules/tagesbericht/__tests__/komm-autopilot-1214-lot3-pglite.test.js`.
+
 **AUS** (l'une des deux clés ≠ "an") : le tic rend `{"an": false}` sans rien lire ni écrire ; l'écran `{"an": false}`.
 **Paie** : rien lu, rien changé. **Inverse** : `supabase/rollback/20261214190000_komm_autopilot_1214_inverse.sql`.
 **Client** : KommTeam range les fils de chantier par heures en jeu (`src/modules/dispoteam/komm/kommNachStunden.js`) ;
