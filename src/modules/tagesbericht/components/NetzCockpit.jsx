@@ -17,7 +17,7 @@
 //  Styles : jetons du thème en ligne + classes existantes (tb-knopf, tb-knopf-prim, tb-hinweis, tb-fehler, kf-chip) ;
 //  aucune feuille neuve. Aucun identifiant technique ni nom de personne dans le DOM du Cockpit (bancs).
 // ============================================================
-import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react"; import AutopilotKarte from "./AutopilotKarte.jsx"; import { AUTOPILOT_TEXT } from "../netzCockpit.js";
 import { Zp, ZpAktion } from "../../zwillingRegler/premium/Teile.jsx";   // HF4 : le repli expert (kit commun)
 import { tt } from "../../../i18n.js";
 import { istFehler } from "../repository.js";
@@ -373,9 +373,7 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
         </div>
         <p data-cockpit-zeile="" style={S.nurVorlesen}>
           {tt(sicht.autopilot ? AUTOPILOT_TEXT.erledigt : "Heute erledigt")}: {sicht.zahlen.erledigt} · {tt("Wartet auf dich")}: {sicht.gelesen && sicht.gelesen.warten === false && !sicht.warten.length ? "–" : sicht.zahlen.warten} · {tt("Probleme")}: {sicht.zahlen.probleme}</p>
-      </div>)}
-
-      {sicht.autopilot ? <AutopilotKarte autopilot={sicht.autopilot} /> : null}{/* Z1 AUTO-1214 : clé maîtresse (AUS : absent) */}
+      </div>)}{sicht.autopilot ? <AutopilotKarte autopilot={sicht.autopilot} /> : null}{/* Z1 AUTO-1214 : clé maîtresse (AUS : absent) */}
 
       <div aria-live="polite" aria-atomic="true">
         {meldung ? <p className={meldung.fehler ? "tb-fehler" : "tb-hinweis"} style={meldung.fehler ? undefined : { ...S.text, fontWeight: 700 }} data-cockpit-meldung="">{meldung.text}</p> : null}
@@ -399,8 +397,7 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
               {eintraege.map((k) => { if (k.gruppe) return gruppeKarte(k); const nach = k.quelle === "vorschlag" && gestartetOhneEntscheidung(k.roh && k.roh.id); return (   // r3 : démarré, décision pas écrite
                 <li key={k.key} style={{ ...S.karte, ...S.spalte }} data-cockpit-karte="warten" data-quelle={k.quelle}>
                   <div style={S.zeile}><span aria-hidden="true" style={S.ic}>{netzIc(k.ic, li, { solo: true })}</span><p style={S.satz}>{k.satz}</p></div>
-                  {k.anlass ? <p style={S.text}>{tt("Anlass")}: {k.anlass}</p> : null}
-                  {k.autopilotText ? <p style={S.text} data-cockpit-autopilot={k.autopilotGrund}>{tt(k.autopilotText)}</p> : null}
+                  {k.anlass ? <p style={S.text}>{tt("Anlass")}: {k.anlass}</p> : null}{k.autopilotText ? <p style={S.text} data-cockpit-autopilot={k.autopilotGrund}>{tt(k.autopilotText)}</p> : null}
                   {k.kontext ? <p style={{ ...S.text, fontWeight: 700 }} data-cockpit-kontext="">{k.kontext}</p> : null}{/* M3 (08.12) : clé AN seulement (AUS : jamais de kontext) */}
                   {stufeChip(k.stufe)}
                   <p style={S.text}>{netzIc("✅ ", li)}{tt(k.jaFolge)}<br />{netzIc("✋ ", li)}{tt(k.neinFolge)}</p>
@@ -717,4 +714,3 @@ function ExpertenFalte({ onAuf }) {
     </Zp>
   );
 }
-import AutopilotKarte from "./AutopilotKarte.jsx"; import { AUTOPILOT_TEXT } from "../netzCockpit.js";   // Z1 AUTO-1214 (14.12) : la carte de l'autopilote (montée sous la clé seulement) — import en bas

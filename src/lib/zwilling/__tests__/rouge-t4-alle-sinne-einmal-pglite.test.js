@@ -35,7 +35,7 @@ const setzen = (w) => (w === undefined
   : q(`insert into public.app_config (key, value) values ('read_from', jsonb_build_object($1::text, $2::text))
        on conflict (key) do update set value = public.app_config.value || excluded.value`, [CLE, w]));
 
-beforeAll(async () => { db = await weltAufbauen(); }, 1_800_000);
+beforeAll(async () => { db = await weltAufbauen({ ohne: ["20261214120100_autopilot_netz.sql", "20261214120500_autopilot_glocken.sql"] }); }, 1_800_000);
 afterAll(async () => { await db?.close(); });
 
 describe("① les corps", () => {

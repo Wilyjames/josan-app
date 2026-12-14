@@ -740,5 +740,4 @@ export function wasWaereDarf(drole) {
 export const MESSUNG_SCHALTER = "zwilling:messung_1203";
 export function messungAn() {
   try { return tagesberichtNetzAn() && schalterAn(MESSUNG_SCHALTER) === true; } catch { return false; }
-}
-import { autopilotMeisterAn } from "../../lib/autopilot/autopilot.js";   // Z1 AUTO-1214 (14.12) : la clé maîtresse de l'autopilote — import en bas
+} import { autopilotMeisterAn } from "../../lib/autopilot/autopilot.js";   // Z1 AUTO-1214 (14.12) : la clé maîtresse de l'autopilote — import en bas

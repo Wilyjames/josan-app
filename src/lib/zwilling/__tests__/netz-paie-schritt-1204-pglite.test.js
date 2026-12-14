@@ -101,7 +101,7 @@ const name = (x) => (x.s ? `signal ${x.s}` : x.n == null ? `Ablauf ${x.a}` : `${
 const A = {};
 
 beforeAll(async () => {
-  db = await weltAufbauen({ ohne: ["20261213120000_zwilling_alle_sinne.sql", "20261213122000_rouge_t4_alle_sinne_einmal.sql"] });   // rouge-t4 (13.12) : 120000 (Z1 fix 4) et 122000 reposent netz_motor_stufe APRÈS le lot T14 (et 122000 netz_schutz_cache) ; ce banc juge T14 contre ses corps de départ — la base est sans elles (ajout de liste ; leurs corps sont jugés par rouge-t4-alle-sinne-einmal-pglite)
+  db = await weltAufbauen({ ohne: ["20261213120000_zwilling_alle_sinne.sql", "20261213122000_rouge_t4_alle_sinne_einmal.sql", "20261214120100_autopilot_netz.sql", "20261214120500_autopilot_glocken.sql"] });   // rouge-t4 (13.12) : 120000 (Z1 fix 4) et 122000 reposent netz_motor_stufe APRÈS le lot T14 (et 122000 netz_schutz_cache) ; ce banc juge T14 contre ses corps de départ — la base est sans elles (ajout de liste ; leurs corps sont jugés par rouge-t4-alle-sinne-einmal-pglite)
   await schalter(KEYS);
   for (const a of PROD) {
     await q("insert into public.tagesbericht_ablaeufe (id, name, version, schritte) values ($1, $2, 1, $3::jsonb) on conflict do nothing", [a.id, a.name, J(PSCHRITTE(a))]);
