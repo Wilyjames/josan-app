@@ -1,6 +1,6 @@
 # RENDU-3 ULTRA — uploads branchés au Zwilling — 14.12.2026
 
-Statut : **commencé**.
+Statut : **TERMINÉ** — branche `ultra/uploads-zwilling-1214` @ **78efefd8f3** (base dfa3a8d662). Bilan final en bas (« BILAN FINAL »). Rien posé, aucune clé allumée.
 - RENDU-2 : déjà terminé et poussé (1ef892b51c) ; rien à y reprendre.
 - Étape 1 : relevé poussé dans travail/ULTRA/UPLOADS-1214.md.
 - Étape 2 : branche `ultra/uploads-zwilling-1214` depuis dfa3a8d662 — en cours.
@@ -92,3 +92,54 @@ Ce que j'ai écrit plus haut, « Netz → Verbindungen », est périmé. C'est l
   - 125 fichiers voisins (zwillingRegler, assistant, design-klassen, q10) : **2110 réussis + 1 ignoré, UTC ET Europe/Berlin.** Build vert.
   - Deux bancs d'écran (concept-reste-1213-schirm l.155, hf1-zeile13 l.133) suivent le nouveau texte ET vérifient en plus qu'aucun « Kap. 11 » ne s'affiche (renforcés, pas affaiblis).
 - Collision possible : Z1 HF / HF-TEXTE (POSE 2) touchent peut-être les mêmes fichiers du Regler. Texte court, à garder des deux côtés.
+
+
+## BILAN FINAL — mission 3 (`ultra/uploads-zwilling-1214` @ 78efefd8f3, base dfa3a8d662)
+Clé unique : `zwilling:uploads_verbunden_1214` (AUS par défaut ; exige aussi l'état unique `zwilling:ein_zustand_1213`). AUS = la prod d'aujourd'hui (bancs ③ serveur, ① client, aus-md5).
+
+| Upload | Verdict | Par quoi |
+|---|---|---|
+| TÜV-Bericht (Fahrzeug-Postfach) | **branché par ULTRA** | fait « neues TÜV-Datum eintragen », ligne 5419ac8929, fermé quand tuevBis change |
+| ADAC-Ausweis (Fahrzeug-Postfach) | **branché par ULTRA** | fait « neues ADAC-Datum eintragen », ligne 42e3dce656, fermé quand adacBis change |
+| Nachweis déposé par le MA | **branché par ULTRA** | fait « prüfen und übernehmen », ligne 79d494a15d, Verwaltung, fermé à l'Übernahme |
+| LN déposé depuis le Plan du MA | **branché par ULTRA** | Glocke ln_eingereicht + Anforderung fermée, portes existantes |
+| Photo du signalement d'écart MA | **branché par ULTRA** | champ photo + « Foto ansehen » QM, un dossier pour deux photos |
+| Führerschein | déjà branché (par la date) | gueltigBis → fuehrerschein_laeuft_ab + Kette erneuerung_fuehrerschein |
+| Rückgabe-Protokoll mit Mangel | déjà construit (S97) | GF « Ja » FAIT 11:48 ; reste à DOK : clé netz_rueckgabe_mangel + redéploiement edge |
+| Tankbeleg Baustellen-Postfach | laissé | coût direct de Baustelle par conception |
+| Versicherung | laissé | montants, Kfz-Kosten (domaine Geld) |
+| Werkstatt-Rechnung d'une Panne | laissé | coûts, validation Leitung ; cycle Panne déjà au Netz (S60) |
+| Rechnung / Mietvertrag | laissé | aucune fermeture lisible au serveur |
+| ln-mail (Drähte) | laissé | décision, pas un upload |
+| Baustellenfotos | laissé | faible valeur |
+| AU, Krankmeldung, paie | exclus | santé et paie, hors mission |
+
+**Bancs (run final unique sur 78efefd8f3)**
+- **UTC : 687 fichiers, 8212 réussis + 3 échecs attendus + 1 ignoré, 0 échec (54 min).** C'est le delta comportement (MaPlan, LN, kurzHash, audit/NK, uploads) plus les 299 bancs PGlite qui rejouent toutes les migrations avec un contrôle de structure.
+- **Europe/Berlin : 396 fichiers (delta comportement), 4848 réussis + 2 échecs attendus, 0 échec (26 min).**
+- Bancs du lot :
+  - uploads-zwilling-pglite 14/14 ;
+  - ln-plan-verbunden 4/4 ;
+  - abweichung-foto 5/5 ;
+  - tous rouges avant, verts après, UTC + Berlin.
+- Autres : vertretung-pglite 24/24 ; T12 6/6 ; m02 vergleich 0 ; c-eventlog ⑤ acte de registre 131 → 132 ; t36 + j1 (MaPlan 790 lignes) ; f5b-qm (hôtes NK au même nombre de lignes). Build vert.
+
+**Fichiers touchés (22)** : migration 20261214180000 + inverse ; manifest-abweichungen.json ; ETAT-CIBLE.json ; fiche docs/schalter/zwilling-uploads-verbunden-1214.md ; MaPlan.jsx (2 lignes existantes) ; ln/repository.js (export) ; MaAbweichungMelden.jsx, NkRegister.jsx, nichtkonformitaeten.js (lignes existantes) ; NkFoto1214.jsx, uploadsVerbunden1214.js (neufs) ; bancs : ultra-uploads-1214/*, t36/_ultra1214-maplan.js + e1, vertretung-pglite l.197, c-eventlog ⑤.
+- App.jsx, AssistentFrage.jsx, WORTLAUT 489, paie : aucune ligne.
+
+**Collisions au train** :
+- vertretung-pglite l.197, ETAT-CIBLE (fin), manifest-abweichungen : avec AUTO-GELD, garder les deux, ordre 160000, 160100, 180000.
+- c-eventlog ⑤ : additionner les +1 de chaque lot, chacun vérifié par son nom.
+
+**Point d'attention santé** : le fait « Nachweis eingereicht » ne porte ni le type ni le nom du Nachweis. Mais une arbeitsmedizinische Vorsorge peut être un Nachweis : à garder en tête si le fait est enrichi un jour.
+
+**Pour la pose (DOK)** :
+1. migration 20261214180000 ;
+2. front ;
+3. clé `zwilling:uploads_verbunden_1214` = an, avec l'état unique.
+
+Inverse : supabase/rollback/20261214180000_zwilling_uploads_verbunden_inverse.sql (rien n'est effacé).
+
+**À côté** :
+- HOTFIX `ultra/hotfix-uebersicht-1214` @ f9fd3e3d60 (base prod), à poser (section plus haut).
+- Contre-vérification D3 d'AUTO-GELD : CONFORME (RENDU-2, 2bceda606a).
