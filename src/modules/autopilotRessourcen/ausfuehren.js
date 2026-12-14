@@ -43,7 +43,7 @@ async function einGeste(g, { rpc, haende, verlauf }) {
     if (error || !r) return { schluessel: g.schluessel, stand: "abgelehnt" };
     if (r.zustand !== "wartet") return { schluessel: g.schluessel, stand: r.zustand };
     if (!r.faellig) return { schluessel: g.schluessel, stand: "einspruch_laeuft", faellig_ab: r.faellig_ab };
-    const aus = await hand(g.geste);
+    const aus = await hand({ ...g.geste, schluessel: g.schluessel });
     const zu = aus === "hinfaellig"
       ? await rpc("ressourcen_autopilot_1214_hinfaellig", { p_id: r.id, p_grund: "Fakt nicht mehr da" })
       : await rpc("ressourcen_autopilot_1214_ausgefuehrt", { p_id: r.id });

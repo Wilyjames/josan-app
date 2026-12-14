@@ -14,7 +14,7 @@ import { euro, gleicherName } from "../../../lib/format.js";
 import { geocode, hav, geoCacheVorladen } from "../../../lib/geo.js";
 import { fgVorschlagRepository, fahrgemeinschaftenRepository, fgProblemRepository } from "../repository.js";
 import { fgAnalyse, baustellenMitBedarf, fgNichtDabei, fgPlanGeaendert, fgDurchfuehrungFehler, ersparnisAnzeige } from "../logic.js"; import { berlinTag } from "../../../lib/dates.js";   // 04.11.2026 · AUD-D13-001
-import { notificationsRepository } from "../../notifications/repository.js";
+import { notificationsRepository } from "../../notifications/repository.js"; import RessourcenAutopilot from "../../autopilotRessourcen/RessourcenAutopilot.jsx"; import { fgAnalyseHand, fgLage, fgAdressenGeladen } from "../../autopilotRessourcen/haende.js";   /* AUTO-RES 14.12 : l'analyse du lendemain lancée seule, autopilot:ressourcen_1214 + zwilling:autopilot_1214 (AUS : rien de monté) */
 import { fahrzeugNutzungssperre } from "../../fuhrpark/logic.js"; import { analyseMarke, analyseGiltFuer, tagDe } from "../fgTueren1111.js";   // audit 11.11.2026
 // n°64 : un Treffpunkt peut être un lien de carte très long — texte d'un côté,
 // lien court de l'autre, partout où il s'affiche.
@@ -125,7 +125,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
 
   const analysieren = async () => {
     if (!gewaehlt) return;
-    setLaeuft(true);
+    setLaeuft(true); let gespeichert = false;   /* AUTO-RES 14.12 : la main du pilote sait si l'analyse est enregistrée (le bouton ignore la valeur rendue) */
     try {
       const r = fgAnalyse({ datum, baustelle: gewaehlt,
         baustellenAdr: baustellenAdresse(baustellenAdr, gewaehlt),
@@ -161,13 +161,13 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
       ]);
       const stumm = nebenwege.filter((x) => x.status === "rejected").length;
       await fgVorschlagRepository.speichern({ datum, baustelle: gewaehlt,
-        vorschlaege: r.vorschlaege }, akteur);
+        vorschlaege: r.vorschlaege }, akteur); gespeichert = true;
       setLetzteAnalyse({ ...r, fuer: analyseMarke(datum, gewaehlt) });   // audit 11.11.2026 : le panneau « warum » appartient à CE jour et CETTE Baustelle
       toast && toast(tt("Analyse aktualisiert ✓") + ` — ${r.vorschlaege.length} ${tt("Vorschlag/Vorschläge")}`
         + (stumm ? ` · ⚠ ${stumm}× ${tt("Benachrichtigung nicht zugestellt")}` : ""),
         stumm ? "warn" : undefined);
     } catch (e) { toast && toast(e.message, "err"); }
-    setLaeuft(false);
+    setLaeuft(false); return gespeichert;
   };
   const [letzteAnalyse, setLetzteAnalyse] = useState(null);
 
@@ -231,7 +231,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
   const tagesFgs = fahrgemeinschaften.filter((f) => f.datum === datum);
 
   return (
-    <>
+    <><RessourcenAutopilot bereit={!!gewaehlt && planGeladen && !laeuft && darfSchreiben("fahrgemeinschaft", drole, schreibRechte) && fgAdressenGeladen({ eintraege: eintraegeBs, mitarbeiter, koords, gleich: gleicherName })} lage={fgLage({ datum, baustelle: gewaehlt, eintraege: eintraegeBs, vorschlaege })} haende={{ fg_analyse: fgAnalyseHand({ analysieren, baustelle: gewaehlt, datum }) }} />
       <section className="sec" data-anker="fg.vorschlaege">
         <div className="sec-h"><span className="sec-n">{secIkone("🎯")}</span>
           <span className="sec-t">{tt("VORSCHLÄGE")} ({tagesVorschlaege.length})</span>
