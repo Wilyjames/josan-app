@@ -79,11 +79,12 @@ describe("AUTO-PLAN lot 2 · règle et geste (client)", () => {
       ruf({ an: true, a: { ...A, status: "pruefung" } });
       expect(sa.tauschUmsetzen).not.toHaveBeenCalled();
       const F = await import("../../data/backendFlag.js");
-      F._readFromFuerBank({ "autopilot:planung_1214": "an", "zwilling:autopilot_1214": "an" });
+      F._readFromFuerBank({ "autopilot:plan_1214": "an", "zwilling:autopilot_1214": "an" });
       const S = await import("../../lib/schalterKarte.js");
-      S.schalterLeserSetzen(() => ({ "autopilot:planung_1214": "an", "zwilling:autopilot_1214": "an" }));
+      S.schalterLeserSetzen(() => ({ "autopilot:plan_1214": "an", "zwilling:autopilot_1214": "an" }));
+      (await import("../../lib/autopilot/autopilot.js")).autopilotStufenSetzen({ plan: 5 });
       const { autopilotPlanungAn } = await import("../../modules/autopilotPlanung/schalter.js");
-      expect(autopilotPlanungAn(), "les deux clés sont bien lues").toBe(true);
+      expect(autopilotPlanungAn({ noetig: 4 }), "les deux clés et le niveau 5 sont bien lus").toBe(true);
       ruf({ an: undefined });
       expect(sa.tauschUmsetzen, "décision DOK 14.12 : éteint même sous l'autopilote").not.toHaveBeenCalled();
       const { TAUSCH_AUTO_FREIGEGEBEN } = await import("../../modules/autopilotPlanung/tauschAuto.js");
@@ -113,6 +114,8 @@ const schalter = (k, wert) => (wert
   ? q(`insert into public.app_config (key, value) values ('read_from', jsonb_build_object($1::text, $2::text)) on conflict (key) do update set value = public.app_config.value || jsonb_build_object($1::text, $2::text)`, [k, wert])
   : q("update public.app_config set value = value - $1::text where key = 'read_from'", [k]));
 const melden = (wer, art, obj) => als(db, wer, async () => (await q("select public.autopilot_planung_melden($1, $2) r", [art, obj]))[0].r);
+const stufe = (n) => q(`insert into public.zwilling_selbststaendigkeit (bereich, stufe, version)
+  values ('planung', $1, coalesce((select max(version) from public.zwilling_selbststaendigkeit where bereich = 'planung'), 0) + 1)`, [n]);
 const spur = () => q("select art, grund, profil, anzahl, objekt from public.autopilot_planung_spur where art = 'tausch_umgesetzt' order by id");
 
 describe("AUTO-PLAN lot 2 · 20261214130100 sous PGlite", () => {
@@ -120,16 +123,22 @@ describe("AUTO-PLAN lot 2 · 20261214130100 sous PGlite", () => {
     db = await basisAufbauen({ ohne: [MIG] });
     await spielen(db, MIG);
     await spielen(db, MIG);   // rejouable
-    await schalter("autopilot:planung_1214", null); await schalter("zwilling:autopilot_1214", null);
+    await schalter("autopilot:plan_1214", null); await schalter("zwilling:autopilot_1214", null);
   }, 600000);
   afterAll(async () => { await db?.close(); });
 
   it("④ AUS, AN, une seule trace, droits, liste fermée, inverse", async () => {
     expect(await melden("einsatzleiter", "tausch_umgesetzt", "antrag-t1")).toEqual({ an: false });
-    await schalter("autopilot:planung_1214", "an");
+    await schalter("autopilot:plan_1214", "an");
     expect(await melden("einsatzleiter", "tausch_umgesetzt", "antrag-t1"), "maîtresse absente").toEqual({ an: false });
     expect(await spur()).toEqual([]);
     await schalter("zwilling:autopilot_1214", "an");
+    await stufe(2);
+    expect(await melden("einsatzleiter", "tausch_umgesetzt", "antrag-t1"), "niveau 2 : agir seul exige 4").toEqual({ an: false });
+    await stufe(3);
+    expect(await melden("einsatzleiter", "tausch_umgesetzt", "antrag-t1"), "niveau 3 : non").toEqual({ an: false });
+    expect(await spur()).toEqual([]);
+    await stufe(4);
     expect(await melden("einsatzleiter", "tausch_umgesetzt", "antrag-t1")).toEqual({ an: true, neu: true });
     expect(await melden("chefin", "tausch_umgesetzt", "antrag-t1"), "deux bureaux : une ligne").toEqual({ an: true, neu: false });
     expect(await spur()).toEqual([{ art: "tausch_umgesetzt", grund: "Schichttausch genehmigt — automatisch im Plan eingetragen", profil: "dispo:einsatzleiter", anzahl: 1, objekt: "antrag-t1" }]);

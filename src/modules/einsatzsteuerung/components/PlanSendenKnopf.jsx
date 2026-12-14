@@ -152,6 +152,6 @@ export default function PlanSendenZeile({ data, week, wi, hinweise, drole, toast
             freigabenStand: pruefung })   // tour 6 (M1') : le clic suit l'état de lecture de la ligne
             .then((ok) => { if (ok === true) sendungMelden(week, lage.einsaetze); return ok; }).then((ok) => { if (ok === true) planGesendetMelden(week, lage.zuSenden); return ok; }).catch((e) => toast(e && e.message ? e.message : String(e), "err")); }}>
           {schonGesendet ? tt("Nicht gesendete Schichten senden") : tt("Plan an alle senden")} ({n}){sendenHinweisAn() && <> <span className="plansend-h">{tt("Planen ist still — senden ist dein Klick")}</span></>}</button>}
-      </div>{n > 0 && <ImpaktVorschau geste="plan_senden" lage={lage} />}<Mitgezogen weekTag={week.tag} /><AutopilotPlanKarte />{/* AUTO-PLAN (14.12) : « Heute automatisch erledigt » — autopilot:planung_1214 + zwilling:autopilot_1214 (AUS : rien rendu, rien lu) */}{/* Z1 5b (13.12) : aperçu d'impact avant l'envoi — clé zwilling:modul_band_1213 (AUS : rien) */}
+      </div>{n > 0 && <ImpaktVorschau geste="plan_senden" lage={lage} />}<Mitgezogen weekTag={week.tag} /><AutopilotPlanKarte />{/* AUTO-PLAN (14.12) : « Heute automatisch erledigt » — autopilot:plan_1214 + zwilling:autopilot_1214 (AUS : rien rendu, rien lu) */}{/* Z1 5b (13.12) : aperçu d'impact avant l'envoi — clé zwilling:modul_band_1213 (AUS : rien) */}
     </DispoFalte>);
 }

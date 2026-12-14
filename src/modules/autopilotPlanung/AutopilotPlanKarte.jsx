@@ -1,13 +1,13 @@
 // ============================================================
 //  Z1 · AUTO-PLAN (14.12.2026) — LA CARTE DE L'AUTOPILOTE AU WOCHENPLAN : « Heute automatisch erledigt: n ».
-//  AUS (autopilot:planung_1214 ou zwilling:autopilot_1214 ≠ « an ») : rien rendu, rien lu — la ligne d'hier, à l'octet.
+//  AUS (autopilot:plan_1214 ou zwilling:autopilot_1214 ≠ « an » ; le niveau, le serveur le juge) : rien rendu, rien lu — la ligne d'hier, à l'octet.
 //  AN : lit autopilot_planung_heute() (bureau de la Disposition actif ; 42501 sinon → rien affiché) et dit ce que le
 //  serveur a fait SEUL aujourd'hui, avec la raison de chaque geste. Lecture refusée ou tombée : rien (aucune affirmation
 //  sans donnée). Aucun nom, aucun montant. Habit premium de la maison (bleu nuit, doré, crème), jetons de l'app.
 // ============================================================
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../i18n.js";
-import { autopilotPlanungAn } from "./schalter.js";
+import { autopilotPlanungSchalterAn } from "./schalter.js";
 
 const sb = async () => (await import("../../supabase.js")).supabase;
 
@@ -61,6 +61,6 @@ function Gelesen() {
 
 /** AUS : aucun hook, aucun rendu (l'hôte d'hier, à l'octet, même sans QueryClient). */
 export default function AutopilotPlanKarte({ an = undefined } = {}) {
-  const ein = an === undefined ? autopilotPlanungAn() : !!an;
+  const ein = an === undefined ? autopilotPlanungSchalterAn() : !!an;
   return ein ? <Gelesen /> : null;
 }

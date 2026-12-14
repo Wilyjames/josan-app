@@ -1,6 +1,12 @@
-# autopilot:planung_1214
+# autopilot:plan_1214
 
-**Clé** : `read_from["autopilot:planung_1214"] = "an"` (AUS par défaut). Z1, fenêtre AUTO-PLAN, 14.12.2026 :
+> 14.12 (DOK) : la clé s'appelait `autopilot:planung_1214` ; elle prend le nom du lecteur unique d'AUTO (domaine `plan`).
+> Branchement sur l'interface AUTO (`travail/AUTO/INTERFACE-1214.md`, migration 20261214120400) : chaque geste lit le
+> niveau du réglage « Selbstständigkeit » (bereich `planung`) — **2 = proposer** (rappel du Planungsfall, Vorschau, carte),
+> **4 = agir seul** (Tausch, de plus éteint par `TAUSCH_AUTO_FREIGEGEBEN = false`). Serveur : `autopilot_darf('plan', n)` ;
+> client : `autopilotAn('plan')` / `autopilotDarf('plan', n)` (`src/modules/autopilotPlanung/schalter.js`).
+
+**Clé** : `read_from["autopilot:plan_1214"] = "an"` (AUS par défaut). Z1, fenêtre AUTO-PLAN, 14.12.2026 :
 « tout le système tourne seul, von allein, sauf la paie ». Elle n'agit QUE si la clé maîtresse
 `read_from["zwilling:autopilot_1214"] = "an"` (fenêtre AUTO) l'est aussi. Les deux AUS = l'app d'aujourd'hui, à l'octet.
 Serveur : `public.autopilot_planung_an()` (20261214130000). Client : `autopilotPlanungAn()`

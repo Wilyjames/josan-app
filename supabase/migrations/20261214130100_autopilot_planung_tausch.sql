@@ -1,7 +1,7 @@
 -- =============================================================================
 -- 20261214130100 · Z1 · AUTO-PLAN lot 2 (14.12.2026) — LE TAUSCH ACCORDÉ S'INSCRIT SEUL AU PLAN : SA TRACE « automatisch ».
--- Même règle que 20261214130000 : read_from["autopilot:planung_1214"] ET read_from["zwilling:autopilot_1214"] à « an »,
--- sinon AUS (la fonction rend {an:false} et n'écrit rien). Le geste lui-même vit dans le navigateur de la Disposition
+-- Les deux clés read_from["autopilot:plan_1214"] ET read_from["zwilling:autopilot_1214"] à « an » ET le niveau « plan » ≥ 4
+-- (autopilot_darf('plan', 4), interface AUTO 20261214120400), sinon AUS (la fonction rend {an:false} et n'écrit rien). Le geste lui-même vit dans le navigateur de la Disposition
 -- (src/modules/autopilotPlanung/tauschAuto.js) : seul l'hôte tient les semaines et leur écriture. Le serveur ne
 -- reçoit ici que la TRACE de ce que l'autopilote a fait, pour la carte « Heute automatisch erledigt ».
 --
@@ -29,7 +29,7 @@ begin
                                                                       and coalesce(p.aktiv, false)) then
     raise exception 'Keine Berechtigung — nur das aktive Büro der Disposition' using errcode = '42501';
   end if;
-  if not public.autopilot_planung_an() then
+  if not public.autopilot_darf('plan', 4) then   -- agir seul : niveau ≥ 4 du réglage unique (interface AUTO)
     return pg_catalog.jsonb_build_object('an', false);
   end if;
   if p_art is distinct from 'tausch_umgesetzt' then
@@ -48,4 +48,4 @@ $$;
 revoke all on function public.autopilot_planung_melden(text, text) from public, anon;
 grant execute on function public.autopilot_planung_melden(text, text) to authenticated, service_role;
 comment on function public.autopilot_planung_melden(text, text) is
-  'AUTO-PLAN lot 2 (14.12.2026) : Spur « automatisch » eines vom Autopiloten im Plan eingetragenen Schichttauschs (nur aktive Disposition, nur unter autopilot:planung_1214 + zwilling:autopilot_1214).';
+  'AUTO-PLAN lot 2 (14.12.2026) : Spur « automatisch » eines vom Autopiloten im Plan eingetragenen Schichttauschs (nur aktive Disposition, nur unter autopilot:plan_1214 + zwilling:autopilot_1214).';

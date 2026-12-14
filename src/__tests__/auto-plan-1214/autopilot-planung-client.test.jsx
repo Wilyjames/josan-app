@@ -1,6 +1,6 @@
 // ============================================================
 //  Z1 · AUTO-PLAN (14.12.2026) — la clé côté client et la Vorschau de la cellule du Wochenplan (concept §6).
-//   ① autopilotPlanungAn : les DEUX clés « an », sinon faux (une seule, « ein », absente)
+//   ① autopilotPlanungAn : les DEUX clés « an » (sinon faux : une seule, « ein », absente) PUIS le niveau du réglage unique (interface AUTO : ≥ 2 proposer, ≥ 4 agir seul)
 //   ② ImpaktVorschau geste « schicht_besetzung » : AUS (aucune clé R7 ni autopilote) → rien ; autopilote seul → l'aperçu ;
 //      la clé R7 seule → l'aperçu d'hier ; les autres gestes R7 (« urlaub ») ne suivent PAS l'autopilote
 //   ③ App.jsx : aucune ligne ajoutée par cette fenêtre (la cellule porte déjà le geste)
@@ -11,23 +11,25 @@ import { describe, it, expect, vi, afterEach } from "vitest";
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 
-async function lade(karte) {
+async function lade(karte, stufen = { plan: 2 }) {
   const ls = new Map();
   vi.stubGlobal("localStorage", { getItem: (k) => (ls.has(k) ? ls.get(k) : null), setItem: (k, v) => ls.set(k, String(v)), removeItem: (k) => ls.delete(k), key: (i) => [...ls.keys()][i] ?? null, get length() { return ls.size; }, clear: () => ls.clear() });
   const F = await import("../../data/backendFlag.js");
   F._readFromFuerBank(karte);
   const S = await import("../../lib/schalterKarte.js");
   S.schalterLeserSetzen(() => karte);
+  const A = await import("../../lib/autopilot/autopilot.js");
+  A.autopilotStufenSetzen(stufen);   // le réglage unique, lu (interface AUTO) ; null = pas encore lu
 }
 afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); });
 
-const BEIDE = { "autopilot:planung_1214": "an", "zwilling:autopilot_1214": "an" };
+const BEIDE = { "autopilot:plan_1214": "an", "zwilling:autopilot_1214": "an" };
 const SCHICHT = { baustelle: "Baustelle Test", datum: "2026-12-15", uhrzeit: "07:00-15:30", sid: "s1", personen: 1 };
 
 describe("AUTO-PLAN · client", () => {
   it("① les deux clés, sinon AUS", async () => {
-    for (const [karte, soll] of [[{}, false], [{ "autopilot:planung_1214": "an" }, false], [{ "zwilling:autopilot_1214": "an" }, false],
-      [{ "autopilot:planung_1214": "ein", "zwilling:autopilot_1214": "an" }, false], [BEIDE, true]]) {
+    for (const [karte, soll] of [[{}, false], [{ "autopilot:plan_1214": "an" }, false], [{ "zwilling:autopilot_1214": "an" }, false],
+      [{ "autopilot:plan_1214": "ein", "zwilling:autopilot_1214": "an" }, false], [BEIDE, true]]) {
       vi.resetModules();
       await lade(karte);
       const { autopilotPlanungAn } = await import("../../modules/autopilotPlanung/schalter.js");
@@ -36,17 +38,31 @@ describe("AUTO-PLAN · client", () => {
     const { autopilotPlanungAn } = await import("../../modules/autopilotPlanung/schalter.js");
     expect(autopilotPlanungAn({ an: true, meister: false })).toBe(false);
     expect(autopilotPlanungAn({ an: true, meister: true })).toBe(true);
+    expect(autopilotPlanungAn({ an: true, meister: true, stufe: 1 }), "niveau 1 : rien").toBe(false);
+    expect(autopilotPlanungAn({ an: true, meister: true, stufe: 3, noetig: 4 }), "agir seul : 4").toBe(false);
+    expect(autopilotPlanungAn({ an: true, meister: true, stufe: 4, noetig: 4 })).toBe(true);
+    for (const [stufen, noetig, soll] of [[{ plan: 1 }, 2, false], [{ plan: 2 }, 2, true], [{ plan: 3 }, 4, false], [{ plan: 4 }, 4, true], [{ geld: 5 }, 2, false]]) {
+      vi.resetModules();
+      await lade(BEIDE, stufen);
+      const M = await import("../../modules/autopilotPlanung/schalter.js");
+      expect(M.autopilotPlanungAn({ noetig }), `${JSON.stringify(stufen)} ≥ ${noetig}`).toBe(soll);
+      expect(M.autopilotPlanungSchalterAn()).toBe(true);
+    }
+    vi.resetModules();
+    await lade({ "zwilling:autopilot_1214": "an" }, { plan: 5 });
+    expect((await import("../../modules/autopilotPlanung/schalter.js")).autopilotPlanungAn(), "clé de domaine absente : AUS même au niveau 5").toBe(false);
   });
 
   it("② la Vorschau de la cellule suit l'autopilote ; AUS = rien", async () => {
-    const zeig = async (karte, geste = "schicht_besetzung", extra = { schicht: SCHICHT }) => {
+    const zeig = async (karte, geste = "schicht_besetzung", extra = { schicht: SCHICHT }, stufen = { plan: 2 }) => {
       vi.resetModules();
-      await lade(karte);
+      await lade(karte, stufen);
       const IV = (await import("../../modules/zwillingRegler/etape5/ImpaktVorschau.jsx")).default;
       return r(h(IV, { geste, welt: {}, profil: "einsatzleiter", lektionen: [], ...extra }));
     };
     expect(await zeig({})).toBe("");
-    expect(await zeig({ "autopilot:planung_1214": "an" })).toBe("");
+    expect(await zeig({ "autopilot:plan_1214": "an" })).toBe("");
+    expect(await zeig(BEIDE, "schicht_besetzung", { schicht: SCHICHT }, { plan: 1 }), "niveau 1 : rien").toBe("");
     const mit = await zeig(BEIDE);
     expect(mit).toContain('data-geste="schicht_besetzung"');
     expect(await zeig({ "zwilling:raccord_7_1213": "an" })).toContain('data-geste="schicht_besetzung"');

@@ -3446,7 +3446,7 @@
   },
   {
    "quelle": "read_from",
-   "cle": "autopilot:planung_1214",
+   "cle": "autopilot:plan_1214",
    "prod": null,
    "staging": null,
    "valeur_ein": "an",

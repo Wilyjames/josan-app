@@ -172,7 +172,7 @@ function MitErfahrung({ i }) {
  * `an`, `welt`, `profil`, `lektionen` : bancs et scènes ; sinon la clé, le stand déposé par la bande et l'Erfahrung.
  */
 export default function ImpaktVorschau({ geste = "", f = null, antrag = null, lage = null, einsaetze = null, an = undefined, welt = undefined, profil = undefined, lektionen = undefined, schicht = null, weeks = null, daten = null, q2an = undefined, folgenDaten = undefined } = {}) {   // N3 Q2 6.P1 : `q2an`, `folgenDaten` — bancs et scènes ; J2 : `daten`
-  const ein = an === undefined ? (IMPAKT_MEHR_GESTEN.includes(geste) ? impaktMehrAn() : R7_GESTEN.includes(geste) ? raccord7An() || (geste === "schicht_besetzung" && autopilotPlanungAn()) : modulBandAn()) : !!an;   // AUTO-PLAN (14.12) : la Vorschau de la cellule du Wochenplan aussi sous autopilot:planung_1214 + zwilling:autopilot_1214 (AUS : la clé R7 seule, d'hier)   // J2 (tableau C l. 201) : trois formulaires de plus, clé zwilling:impakt_mehr_1213   // R7 : « schicht_besetzung » et « urlaub » suivent leur propre clé
+  const ein = an === undefined ? (IMPAKT_MEHR_GESTEN.includes(geste) ? impaktMehrAn() : R7_GESTEN.includes(geste) ? raccord7An() || (geste === "schicht_besetzung" && autopilotPlanungAn()) : modulBandAn()) : !!an;   // AUTO-PLAN (14.12) : la Vorschau de la cellule du Wochenplan aussi sous autopilot:plan_1214 + zwilling:autopilot_1214 (AUS : la clé R7 seule, d'hier)   // J2 (tableau C l. 201) : trois formulaires de plus, clé zwilling:impakt_mehr_1213   // R7 : « schicht_besetzung » et « urlaub » suivent leur propre clé
   const stand = useZwillingStand();
   const w = welt !== undefined ? welt : (stand && stand.welt) || null;
   const p = profil !== undefined ? profil : (stand && stand.profil) || "";

@@ -1,10 +1,10 @@
 -- =============================================================================
 -- 20261214130000 · Z1 · AUTO-PLAN (14.12.2026) — LA PLANUNG TOURNE SEULE, SAUF LA PAIE (premier lot).
--- Clé du domaine read_from["autopilot:planung_1214"] ET clé maîtresse read_from["zwilling:autopilot_1214"] (posée par la
--- fenêtre AUTO) : les DEUX à « an », sinon AUS. AUS = l'app d'hier, à l'octet (chaque garde rend à sa première ligne).
+-- Clé du domaine read_from["autopilot:plan_1214"] ET clé maîtresse read_from["zwilling:autopilot_1214"] (posée par la
+-- fenêtre AUTO) : les DEUX à « an », sinon AUS ; puis le niveau du réglage unique (autopilot_darf, interface AUTO). AUS = l'app d'hier, à l'octet (chaque garde rend à sa première ligne).
 --
 -- CE QUE POSE CETTE MIGRATION (additive ; aucune table effacée, aucune ligne effacée, aucun DELETE) :
---  ① public.autopilot_planung_an() — la règle des deux clés (service_role seulement) ;
+--  ① public.autopilot_planung_an() — autopilot_darf('plan', 2) : les deux clés + niveau ≥ 2 (service_role seulement) ;
 --  ② public.autopilot_planung_spur — la trace « automatisch » : ce que le serveur a fait SEUL dans la Planung, quand,
 --     pourquoi (grund, en allemand), pour quel PROFIL de l'app. Append-only : ni UPDATE ni DELETE ouverts, RLS sans
 --     politique (lue par ③ seulement), classée dans tabellen_klassen ;
@@ -22,11 +22,12 @@
 -- ② gardée avec ses lignes).
 -- =============================================================================
 
--- ① les deux clés --------------------------------------------------------------------------------------------------------
+-- ① le lecteur unique (interface AUTO, 20261214120400) : domaine « plan », niveau ≥ 2 (« proposer » : une cloche au bon
+--    profil, une carte, un aperçu — rien n'est écrit à la place d'un humain). AUS (maîtresse ou autopilot:plan_1214 ≠ « an »)
+--    → faux, l'app d'hier. Un geste qui agit seul exige 4 : public.autopilot_darf('plan', 4) (voir 20261214130100).
 create or replace function public.autopilot_planung_an()
 returns boolean language sql stable security definer set search_path = '' as $$
-  select coalesce((select c.value ->> 'autopilot:planung_1214' = 'an' and c.value ->> 'zwilling:autopilot_1214' = 'an'
-                     from public.app_config c where c.key = 'read_from'), false);
+  select public.autopilot_darf('plan', 2);
 $$;
 revoke all on function public.autopilot_planung_an() from public, anon, authenticated;
 grant execute on function public.autopilot_planung_an() to service_role;
@@ -219,5 +220,5 @@ end $$;
   execute $q$revoke all on function public.planungsfall_offen_erinnern(timestamptz) from public, anon, authenticated$q$;
   execute $q$grant execute on function public.planungsfall_offen_erinnern(timestamptz) to service_role$q$;
   execute $q$comment on function public.planungsfall_offen_erinnern(timestamptz) is
-  'Vague 4 G3 (30.11.2026) : je offenem Planungsfall (state:planungsfaelle, status offen) eine Glocke je Berliner Tag an dispo:einsatzleiter (planungsfall-offen:<fallId>:<Tag>), Vortage und geschlossene Fälle zurückgezogen, nie nachts, Garde 1064. Schalter read_from["bestaetigung:planungsfall_erinnerung_1130"] = "an", AUS bei der Pose. AUTO-PLAN (14.12) : läuft auch unter autopilot_planung_an() (autopilot:planung_1214 + zwilling:autopilot_1214), Spur in autopilot_planung_spur.'$q$;
+  'Vague 4 G3 (30.11.2026) : je offenem Planungsfall (state:planungsfaelle, status offen) eine Glocke je Berliner Tag an dispo:einsatzleiter (planungsfall-offen:<fallId>:<Tag>), Vortage und geschlossene Fälle zurückgezogen, nie nachts, Garde 1064. Schalter read_from["bestaetigung:planungsfall_erinnerung_1130"] = "an", AUS bei der Pose. AUTO-PLAN (14.12) : läuft auch unter autopilot_planung_an() (autopilot:plan_1214 + zwilling:autopilot_1214), Spur in autopilot_planung_spur.'$q$;
 end $ap$;

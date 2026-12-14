@@ -3,7 +3,7 @@
 //  droits de production). DONNÉES INVENTÉES.
 //   ① AUS (aucune clé, une seule des deux, valeur ≠ « an ») : autopilot_planung_an faux ; la cloche des Planungsfälle
 //      rend {lauf:"aus"} comme hier ; la carte rend {an:false} ; aucune trace
-//   ② les DEUX clés « an », clé propre absente : la cloche tourne seule, une trace « automatisch » par lauf qui écrit,
+//   ② les DEUX clés « an » et le niveau « plan » ≥ 2 (interface AUTO, autopilot_darf ; niveau 1 → AUS), clé propre absente : la cloche tourne seule, une trace « automatisch » par lauf qui écrit,
 //      avec raison et profil ; la carte compte « heute automatisch erledigt »
 //   ③ clé propre « an » : la cloche d'hier, sans trace (ce n'est pas l'autopilote qui agit)
 //   ④ droits : carte 42501 pour anon et Mitarbeiter ; table fermée ; SECURITY DEFINER, search_path vide ; aucun DELETE
@@ -19,7 +19,7 @@ import { spielen, ohneSupabaseExtension } from "../bugs947/l15/_pglite-dekor.js"
 
 const MIG = "20261214130000_autopilot_planung.sql";
 const INVERSE = path.join(process.cwd(), "supabase", "rollback", "20261214130000_autopilot_planung_inverse.sql");
-const DOM = "autopilot:planung_1214";
+const DOM = "autopilot:plan_1214";
 const MEI = "zwilling:autopilot_1214";
 const EIGEN = "bestaetigung:planungsfall_erinnerung_1130";
 const A = "aaaaaaaa-0000-4000-8000-0000001214a1";
@@ -35,6 +35,8 @@ const schalter = (k, wert) => (wert
   : q("update public.app_config set value = value - $1::text where key = 'read_from'", [k]));
 const lauf = async (t) => (await q("select public.planungsfall_offen_erinnern($1::timestamptz) r", [t]))[0].r;
 const an = async () => (await q("select public.autopilot_planung_an() a"))[0].a;
+const stufe = (n) => q(`insert into public.zwilling_selbststaendigkeit (bereich, stufe, version)
+  values ('planung', $1, coalesce((select max(version) from public.zwilling_selbststaendigkeit where bereich = 'planung'), 0) + 1)`, [n]);   // le réglage unique (interface AUTO)
 const spur = () => q("select art, grund, profil, anzahl from public.autopilot_planung_spur order by id");
 const heute = () => als(db, "einsatzleiter", async () => (await q("select public.autopilot_planung_heute() r"))[0].r);
 const l1 = async (t) => (await q("select public.l1_abgelehnt_ohne_ersatz_ticken($1::timestamptz) r", [t]))[0].r;
@@ -70,6 +72,12 @@ describe("AUTO-PLAN · autopilote de la Planung (premier lot)", () => {
 
   it("② les deux clés : la cloche tourne seule, trace « automatisch », carte comptée", async () => {
     await schalter(DOM, "an"); await schalter(MEI, "an");
+    expect(await an(), "réglage « planung » absent : le global de départ (4, 120200)").toBe(true);
+    await stufe(1);
+    expect(await an(), "niveau 1 : rien").toBe(false);
+    expect(await lauf(TAG), "niveau 1 : la cloche d'hier (AUS)").toEqual({ lauf: "aus" });
+    expect(await spur()).toEqual([]);
+    await stufe(2);
     expect(await an()).toBe(true);
     const r = await lauf(TAG);
     expect(r.lauf).toBe("gelaufen");

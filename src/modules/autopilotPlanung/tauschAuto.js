@@ -1,6 +1,6 @@
 // ============================================================
 //  Z1 · AUTO-PLAN lot 2 (14.12.2026) — « TAUSCH JETZT IM PLAN EINTRAGEN » SANS SECOND CLIC.
-//  Sous autopilot:planung_1214 + zwilling:autopilot_1214 : dès qu'un Schichttausch est GENEHMIGT par la Disposition
+//  Sous autopilot:plan_1214 + zwilling:autopilot_1214 : dès qu'un Schichttausch est GENEHMIGT par la Disposition
 //  (sa décision reste humaine, c'est elle qui accorde), l'échange s'inscrit seul au plan — par le même chemin que le
 //  bouton (`sa.tauschUmsetzen` → `tauschAnwenden` de l'hôte), donc avec TOUS ses garde-fous d'hier : jour annulé
 //  (schichtTor), case qui ne porte plus le demandeur, Schicht déjà décomptée (abgerechnet), doublon du repreneur.
@@ -15,7 +15,7 @@
 import { useEffect } from "react";
 import { heuteIso } from "../../lib/dates.js";
 import { tt } from "../../i18n.js";
-import { autopilotPlanungAn } from "./schalter.js";
+import { autopilotPlanungAn, AUTOPILOT_REGEL } from "./schalter.js";
 
 /** Décision de la propriétaire attendue : false = jamais automatique, même sous l'autopilote. */
 export const TAUSCH_AUTO_FREIGEGEBEN = false;
@@ -54,7 +54,7 @@ export async function tauschAutoUmsetzen({ a, sa, drole, tauschAnwenden, toast =
 }
 
 export function useTauschAutoUmsetzen({ a, sa, drole, tauschAnwenden, darf, fehler, toast, an = undefined, heute = undefined }) {
-  const ein = an === undefined ? TAUSCH_AUTO_FREIGEGEBEN && autopilotPlanungAn() : !!an;
+  const ein = an === undefined ? TAUSCH_AUTO_FREIGEGEBEN && autopilotPlanungAn({ noetig: AUTOPILOT_REGEL.ALLEIN }) : !!an;
   const bereit = ein && tauschAutoBereit({ a, darf, anwenden: tauschAnwenden, fehler, heute: heute === undefined ? heuteIso() : heute });
   const id = a && a.id;
   useEffect(() => {
