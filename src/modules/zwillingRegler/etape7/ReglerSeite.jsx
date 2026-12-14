@@ -181,7 +181,7 @@ export function ReglerPanel({ porten = null, schliessen = () => {}, start = null
       <div className="zrg-panel" {...(seite && (tab === "glieder" || tab === "vergleich") && leitstandAn() ? { "data-breit": "", style: { maxWidth: "none" } } : {})} {...(seite ? { role: "region" } : { role: "dialog", "aria-modal": "true" })} aria-labelledby="zrg-titel" tabIndex={-1} ref={ref}>
         <header className="zrg-kopf">
           <div className="zrg-kopf-zeile">
-            <div><h2 id="zrg-titel">{tt(RG_TITEL)}</h2><p>{tt(RG_SATZ)}</p></div>
+            <div><h2 id="zrg-titel">{tt(seite && navOrdnungAn() ? EINTRAG_NEU.zwilling_regler : RG_TITEL)}</h2><p>{tt(RG_SATZ)}</p></div>
             {seite ? null : <button type="button" className="zrg-zu" aria-label={tt("Schließen")} data-geste="regler-schliessen" onClick={schliessen}>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
             </button>}
@@ -513,6 +513,7 @@ export function ReglerAnsicht(props = {}) {
   if (!reglerAn()) return null;
   return <ReglerPanel {...simAbsichtNehmen()} {...props} seite />;   /* Q6 l.87 : « Et si ? » depuis un écran ouvre « Szenarien » (AUS : {}) */
 }
+import { navOrdnungAn, EINTRAG_NEU } from "../../../lib/navOrdnungPremium1214.js";   // hotfix 14.12 : la page du menu porte le nom du menu, « Zwilling-Steuerung » (AUS : « Regler & Simulation »)
 import { leitstandAn, fristenWirkenAn } from "../leitstand/schalter.js"; import { uebungsPorten, ohneRechte } from "../leitstand/uebungswelt.js"; import { FristenTab, GliederTab, VergleichTab } from "../leitstand/ReglerVoll.jsx"; import { useNetzStufen, NetzStufe } from "../leitstand/NetzStufe.jsx";   // Z1 corrections après l'audit (13.12) — import en bas
 import { q6An } from "../q6/schalter.js"; import EinstellenPremium from "../q6/Einstellen.jsx"; import { simAbsichtNehmen } from "../q6/simAbsicht.js"; import { q6UebernehmenArt } from "../q6/weitere.js"; import { eineSeiteAn } from "../eineSeite/eineSeite.js"; import EineSeite from "../eineSeite/EineSeite.jsx"; import SollZiele from "../eineSeite/SollZiele.jsx"; import { erweitertAn } from "../eineSeiteRueckbau/schalter.js"; import NetzErweitert from "../eineSeiteRueckbau/Erweitert.jsx";   // HF1 ligne 13 (13.12) : Soll des objectifs de profil et des conditions, même clé   // Z1 · Q6 (13.12) : l'onglet « Einstellen » (≤ 3 réglages par profil)
 import { schwellenAn } from "../q2rest/schwellenVorschlag.js"; import SchwellenVorschlaege from "../q2rest/SchwellenVorschlaege.jsx";   // N3 · Q2 reste (13.12), point 3 : « Vorgeschlagene Schwellen » (clé n3:q2_reste_1213)
