@@ -1,0 +1,54 @@
+# AUTO-1214 · interface du lecteur unique (pour les sept fenêtres de domaine)
+
+Une seule échelle : le réglage « Selbstständigkeit » 1–5 (Regler › Selbstständigkeit, réglé par la Geschäftsführung d'un « Ja »),
+global, ou par domaine. **AUS** (clé maîtresse `zwilling:autopilot_1214` ou clé du domaine `autopilot:<domaine>_1214` ≠ « an »)
+= le comportement d'aujourd'hui, à l'octet.
+
+## Règle niveau → comportement
+
+| Niveau | Ce que fait l'automatisme du domaine |
+|---|---|
+| 1–2 | il **propose** seulement (une carte, une cloche au bon profil) |
+| 3 | il **prépare** et **attend un « Ja »** |
+| 4–5 | il **agit seul**, avec le délai d'opposition déjà attaché à son geste (client / irréversible 24 Std., Lexoffice 3 jours, Weitergabe 3 jours) — ces délais ne sont PAS des réglages de la page |
+
+Toujours : Lohn = 1 (aucun domaine « lohn » / « paie »), Projekte = 2 au départ (bereich `projekte`, réglable seulement d'un Ja explicite).
+
+## Codes de domaine (fenêtre → bereich du réglage)
+
+| code | fenêtre | bereich |
+|---|---|---|
+| `netz` | AUTO | `ablaeufe` (la maîtresse seule, pas de clé de domaine) |
+| `plan` | AUTO-PLAN | `planung` |
+| `terrain` | AUTO-TERRAIN | `terrain` |
+| `ln` | AUTO-LN | `leistung` |
+| `geld` | AUTO-GELD | `geld` |
+| `res` | AUTO-RES | `ressourcen` |
+| `verw` | AUTO-VERW | `konformitaet` |
+| `komm` | AUTO-KOMM | `kommunikation` |
+
+Le catalogue a en plus les bereiche `zentral` et `projekte` (pas de fenêtre ; réglables à la page).
+
+## Serveur (SQL)
+
+| Fonction | Rend | Droits | Migration |
+|---|---|---|---|
+| `public.autopilot_stufe(p_domaene text)` | `int` 1..5 (null : domaine inconnu) — bereich réglé, sinon global, sinon 2 | service_role | 20261214120200 |
+| `public.autopilot_darf(p_domaene text, p_noetig int)` | `boolean` : maîtresse AN ∧ domaine AN ∧ `autopilot_stufe ≥ p_noetig` (p_noetig 1..5) | service_role | 20261214120400 |
+| `public.autopilot_an(p_domaene text)` / `public.autopilot_tx(p_domaene text)` | `boolean` = `autopilot_darf(d, 4)` (tx : cache de l'instruction) | service_role | 20261214120000, redéfinis 120200 |
+| `public.autopilot_stufen_lesen()` | `jsonb` `{ "netz": 4, "plan": 4, … }` ; `{}` clé AUS | authenticated (profil actif) | 20261214120400 |
+| `public.zwilling_autonomie_stufe(katalog_id text)` | `int` : le niveau d'une ligne du catalogue (ligne explicite > bereich > global ; plafonds lohn 1, paie 2) | service_role | 20261214120200 |
+
+Usage dans une fonction de domaine : `if public.autopilot_darf('plan', 4) then … agir seul … elsif public.autopilot_darf('plan', 3) then … préparer, attendre le Ja … else … proposer (comme aujourd'hui) … end if;`
+
+## Client (`src/lib/autopilot/autopilot.js`)
+
+| Export | Rôle |
+|---|---|
+| `autopilotAn(domaene)` | maîtresse AN ∧ domaine AN (clés seulement) |
+| `autopilotStufenLaden(rpc?)` | lit `autopilot_stufen_lesen` une fois (démarrage, ou après un Ja) ; échec → null |
+| `autopilotStufe(domaene)` | 1..5, ou null (clé AUS, non lu, inconnu) |
+| `autopilotDarf(domaene, noetig = 4)` | `autopilotStufe(domaene) ≥ noetig` |
+| `AUTOPILOT_REGEL` | `{ VORSCHLAG: 2, NACH_JA: 3, ALLEIN: 4 }` |
+
+Null / faux = le comportement d'aujourd'hui. Un exécuteur navigateur n'agit seul que si `autopilotDarf(d, AUTOPILOT_REGEL.ALLEIN)`.

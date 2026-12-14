@@ -5373,6 +5373,12 @@
     "20261214120300": [
       "funktion:autopilot_mz_ergaenzen(p jsonb, p_meine text[], p_vertr text[], p_ketten jsonb, p_tmap jsonb)",
       "koerper:autopilot_mz_ergaenzen(p jsonb, p_meine text[], p_vertr text[], p_ketten jsonb, p_tmap jsonb)"
+    ],
+    "20261214120400": [
+      "funktion:autopilot_darf(p_domaene text, p_noetig integer)",
+      "funktion:autopilot_stufen_lesen()",
+      "koerper:autopilot_darf(p_domaene text, p_noetig integer)",
+      "koerper:autopilot_stufen_lesen()"
     ]
   },
   "jamais": {

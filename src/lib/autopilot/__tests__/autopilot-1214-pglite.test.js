@@ -471,3 +471,28 @@ describe("⑦ la Selbstständigkeit : un seul réglage 1–5 (global, domaine, P
     await ohne(MEISTER); await ohne("zwilling:regler_1213");
   });
 });
+
+describe("⑧ l'interface du lecteur unique (20261214120400)", () => {
+  it("autopilot_darf : maîtresse + domaine + niveau ≥ nötig ; lohn / inconnu / hors 1..5 : faux ; fermé au client", async () => {
+    const darf = async (d, n) => (await eins("select public.autopilot_darf($1, $2) r", [d, n])).r;
+    expect(await darf("netz", 4)).toBe(false);
+    await schalter({ [MEISTER]: "an", "autopilot:plan_1214": "an" });
+    expect([await darf("netz", 4), await darf("netz", 5), await darf("plan", 4), await darf("geld", 1)]).toEqual([true, false, true, false]);
+    await q("insert into public.zwilling_selbststaendigkeit (bereich, stufe, version, grund) values ('planung', 3, 950, 'Banc')");
+    expect([await darf("plan", 3), await darf("plan", 4)]).toEqual([true, false]);
+    for (const [d, n] of [["lohn", 1], ["paie", 1], ["x", 1], ["plan", 0], ["plan", 6], [null, 1]]) expect(await darf(d, n), `${d} ${n}`).toBe(false);
+    await q("insert into public.zwilling_selbststaendigkeit (bereich, stufe, version, grund) values ('planung', null, 951, 'Banc')");
+    for (const k of ["master", "anon"]) expect(await als(k, "select public.autopilot_darf('netz', 1)::text r")).toBe("42501");
+    await ohne(MEISTER); await ohne("autopilot:plan_1214");
+  });
+  it("autopilot_stufen_lesen : {} AUS ; les huit niveaux AN ; anon et sans profil refusés", async () => {
+    expect(await als("master", "select public.autopilot_stufen_lesen()::text r")).toBe("{}");
+    await schalter({ [MEISTER]: "an" });
+    const r = JSON.parse(await als("ma", "select public.autopilot_stufen_lesen()::text r"));
+    expect(Object.keys(r).sort()).toEqual(["geld", "komm", "ln", "netz", "plan", "res", "terrain", "verw"]);
+    for (const v of Object.values(r)) expect(v).toBeGreaterThanOrEqual(1);
+    expect(String(await als("anon", "select public.autopilot_stufen_lesen()::text r"))).toMatch(/^42501/);
+    expect(String(await als("ohne", "select public.autopilot_stufen_lesen()::text r"))).toMatch(/^42501/);
+    await ohne(MEISTER);
+  });
+});

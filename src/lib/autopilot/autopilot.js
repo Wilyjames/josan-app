@@ -27,3 +27,34 @@ export function autopilotAn(domaene) {
   if (domaene === "netz") return autopilotMeisterAn();   // le Netz suit la maîtresse seule (AUTO)
   return autopilotMeisterAn() && an(autopilotDomaeneSchalter(domaene));
 }
+
+// ============================================================
+//  AUTO-1214 (14.12, interface du lecteur unique, migration 20261214120400) — LE NIVEAU 1–5 D'UN DOMAINE (réglage
+//  « Selbstständigkeit »). Règle : ≤ 2 propose · 3 prépare et attend un Ja · ≥ 4 agit seul (avec les délais de son geste).
+//  Les niveaux viennent du serveur (autopilot_stufen_lesen) : une lecture au démarrage, autopilotStufenLaden(). Non lus,
+//  clé AUS, domaine inconnu → null / faux : le comportement d'aujourd'hui.
+// ============================================================
+export const AUTOPILOT_REGEL = Object.freeze({ VORSCHLAG: 2, NACH_JA: 3, ALLEIN: 4 });
+let stufen = null;
+/** Bancs et scènes : pose les niveaux lus (null = non lus). */
+export function autopilotStufenSetzen(s) { stufen = s && typeof s === "object" && !Array.isArray(s) ? { ...s } : null; }
+/** Lit les niveaux au serveur (une fois au démarrage, ou après un « Ja »). Échec → null (comportement d'aujourd'hui). */
+export async function autopilotStufenLaden(rpc = null) {
+  try {
+    const call = rpc || (async (n, a) => { const { supabase } = await import("../../supabase.js"); const { data, error } = await supabase.rpc(n, a); if (error) throw error; return data; });
+    const d = await call("autopilot_stufen_lesen", {});
+    autopilotStufenSetzen(d && typeof d === "object" && Object.keys(d).length ? d : null);
+  } catch { autopilotStufenSetzen(null); }
+  return stufen;
+}
+/** Le niveau 1–5 du domaine, ou null (clé AUS, domaine inconnu, niveaux non lus). */
+export function autopilotStufe(domaene) {
+  if (!autopilotAn(domaene) || !stufen) return null;
+  const n = stufen[domaene];
+  return Number.isInteger(n) && n >= 1 && n <= 5 ? n : null;
+}
+/** Vrai si le domaine peut faire ce geste qui exige `noetig` (3 = préparer et attendre un Ja, 4 = agir seul). */
+export function autopilotDarf(domaene, noetig = AUTOPILOT_REGEL.ALLEIN) {
+  const n = autopilotStufe(domaene);
+  return n != null && Number.isInteger(noetig) && noetig >= 1 && noetig <= 5 && n >= noetig;
+}
