@@ -35,6 +35,13 @@ Cockpit doit sortir chaque semaine un rapport de projet par Baustelle, signé pa
 - **PDF** : le moteur de la maison `src/lib/dokument/pdf.js` (`baueDokumentPdf` via `dokumentPdfHerunterladen` /
   `dokumentPdfDrucken`) — bandeau bleu nuit, logo doré, cartouches crème, pagination, zones de signature (vides tant
   que personne n'a signé). Aucun nouveau moteur.
+- **Signer et télécharger dans l'app** : après « Speichern », chaque zone a son bouton doré « Unterschreiben » (pad
+  dans la page, nom + fonction, « Unterschrift speichern ») ; une fois signé, **« PDF herunterladen »** devient le bouton
+  principal (doré, « PDF wird erstellt … » pendant la fabrication). Bureau : téléchargement direct ; téléphone/PWA : la
+  feuille de partage ou le lecteur intégré (`dateiAusgeben`, sortie commune). Nom du fichier :
+  `Josan_projekt-dokumentation_Wochenbericht_<Baustelle>_KW<n>-<année>_v<fassung>.pdf`. Preuve navigateur :
+  `scripts/dok-1214/captures.mjs` ⑤b (vrai événement download, fichier relu : `%PDF`, pages, signataires, images) →
+  `docs/releves/projektdoku-1214/ablauf-*-7-pdf-heruntergeladen-seite-*.png` + `mesures.txt`.
 - Feuille : `src/modules/projekte/components/projektDoku.css` (tout sous `.sec.pd`).
 
 **Droits** (role_permissions existants, aucun droit neuf, aucun rôle nommé côté serveur) :
