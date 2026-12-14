@@ -7,16 +7,22 @@
 
 ## Der Befund (Prod, 14.12)
 
-„1 Woche nicht gedeckt — 192 Personentage fehlen“, KW 51 „Bedarf 192 · einsetzbar 0“, unsicher 0.
+„1 Woche nicht gedeckt — 192 Personentage fehlen“, KW 51 „Bedarf 192 · einsetzbar 0“, unsicher 0 (SI 121, SA 55, MO LF 12).
 
-Ursache (im Bank nachgestellt, src/__tests__/hf-abdeckung-1214/abdeckung.test.jsx): unter einem Dispo-Profil, das medizinische
-Nachweise nicht liest (`medizinVerdeckt`), fragt `maPlanbar` für jede Person und jeden kommenden Tag den Server
-(`planbar_medizinisch`). Solange die Antwort fehlt, heißt es „Pflichtnachweis (wird geprüft)“ = planbar: false — und die
-Bedarfsprognose zählte das als Ausschluss „Nachweis“, für die ganze Belegschaft. Die Karte wurde beim Eintreffen der
-Antworten nicht neu gerechnet. Dominanter Ausschluss: `nachweis` (alle Personentage).
+Ursache (Zählungen in Prod, nur lesend, DOK 14.12): die Prognose verlangte für jede Funktion mit Schein-Pflicht
+(`FUNKTION_SCHEIN`: 100, 150/175, 275 …) ZUSÄTZLICH einen Titel im Register `state:qualis`. Dort stehen 7 Titel, keiner
+für SI, SA oder MO LF — die echten Nachweise liegen als Prüfungen in der Verwaltung (65 Personen SI, 34 SA gültig und
+geprüft). Ergebnis: 100 % „Schein fehlt“. Nicht die Ursache: Pflicht-Typen (keiner), Regel `auch_fehlend` (Prod:
+`nur_abgelaufen`), ungeprüfte Prüfungen. Dieselbe Lücke in `lib/zwilling/machbarkeit.js` (Projekt-Machbarkeit).
+Nebenbefund, ebenfalls abgedeckt: unter einem Dispo-Profil ohne Medizin-Recht zählte ein noch offenes Server-Urteil
+(„wird geprüft“) als Ausschluss.
 
 ## Was AN ändert
 
+- Eine gültige und geprüfte Prüfung im Dossier (Typ mit `voraussetzungFuerFunktionen` für die Funktion) gilt als Schein
+  dieser Funktion. Kein Titel im Register und keine gültige Prüfung → „unsicher“ (`UNSICHER.SCHEIN_OFFEN`, „kein Schein
+  eingetragen“), nie „fehlt“. Ein ABGELAUFENER Titel ohne gültige Prüfung bleibt ein Ausschluss. Gleiche Regel in
+  `machbarkeit.js` (zu bestätigen statt ausgeschlossen).
 - Ein Nein, dessen Gründe ALLE „nicht möglich“ sind (wird geprüft, Prüfung nicht möglich, Lesung der Verwaltung gefallen),
   schließt nicht mehr aus: die Person ist „unsicher“ (`UNSICHER.NACHWEIS_OFFEN`, „Nachweis noch nicht geprüft“) — weder
   einsetzbar noch fehlend. Ein echter Grund (fehlt, abgelaufen, nicht kontrolliert) schließt weiter aus.
@@ -37,8 +43,7 @@ Antworten nicht neu gerechnet. Dominanter Ausschluss: `nachweis` (alle Personent
 ## Was AN NICHT ändert
 
 - Die Planungs-Sperre selbst (Wochenplan, Senden): unverändert — „wird geprüft“ bleibt dort gesperrt.
-- `lib/zwilling/machbarkeit.js` (Projekt-Machbarkeit) zählt „wird geprüft“ weiter als Ausschluss (nicht Teil dieses Hotfix).
 
 ## Bänke
 
-src/__tests__/hf-abdeckung-1214/abdeckung.test.jsx (16 Tests; auf ccb6a8debb 10/16 rot), UTC und Europe/Berlin.
+src/__tests__/hf-abdeckung-1214/abdeckung.test.jsx (22 Tests; auf ccb6a8debb 15/22 rot, die 7 grünen = AUS unverändert), UTC und Europe/Berlin.

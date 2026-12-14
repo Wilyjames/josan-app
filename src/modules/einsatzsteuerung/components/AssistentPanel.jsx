@@ -86,7 +86,7 @@ const AUSNAHME_WORT = {
   schein_abgelaufen: "Schein abgelaufen",
   anderweitig_eingeplant: "anderweitig eingeplant",
   verfuegbarkeit_nicht_erklaert: "Verfügbarkeit nicht erklärt",
-  verfuegbarkeit_nicht_gelesen: "Verfügbarkeit nicht gelesen", nachweis_offen: "Nachweis noch nicht geprüft",
+  verfuegbarkeit_nicht_gelesen: "Verfügbarkeit nicht gelesen", nachweis_offen: "Nachweis noch nicht geprüft", schein_offen: "kein Schein eingetragen",
 };
 
 const HINDERNIS_WORT = {

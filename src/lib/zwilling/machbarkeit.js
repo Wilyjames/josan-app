@@ -77,7 +77,7 @@ import { clean, namensSchluessel, gleicherName, arbzgHinweise, splitUhrzeit, eur
 import { funktionsCode, funktionsKuerzel } from "../funktionen.js";
 import { netMinutes, statusWirkung } from "../lohn.js";
 import { arbzgMap, qualifikationFuer } from "../planungsAssistent.js";
-import { AUSNAHME, UNSICHER } from "../bedarfsprognose.js";
+import { AUSNAHME, UNSICHER } from "../bedarfsprognose.js"; import { hfAbdeckungAn, nurNichtGeprueft, scheinLage } from "../hotfixAbdeckung1214.js";
 import { maPlanbar } from "../../modules/verwaltung/logic.js";
 import { abwesenheitAm, schulungAm } from "../../modules/einsatzsteuerung/logic.js";
 import { preisVon } from "../../modules/projekte/logic.js";
@@ -170,7 +170,7 @@ export const AUSNAHME_TEXT = Object.freeze({
   [AUSNAHME.ANDERWEITIG_EINGEPLANT]: "anderweitig eingeplant",
   [MACHBARKEIT_AUSNAHME.ARBZG_RUHE]: "weniger als 11 Stunden Ruhe (ArbZG)",
   [UNSICHER.VERFUEGBARKEIT_NICHT_ERKLAERT]: "Verfügbarkeit nicht erklärt",
-  [UNSICHER.VERFUEGBARKEIT_NICHT_GELESEN]: "Verfügbarkeit nicht gelesen", [UNSICHER.NACHWEIS_OFFEN]: "Nachweis noch nicht geprüft",
+  [UNSICHER.VERFUEGBARKEIT_NICHT_GELESEN]: "Verfügbarkeit nicht gelesen", [UNSICHER.NACHWEIS_OFFEN]: "Nachweis noch nicht geprüft", [UNSICHER.SCHEIN_OFFEN]: "kein Schein eingetragen",
 });
 
 /** Les limites que la projection connaît d'elle-même, nommées une fois. */
@@ -398,7 +398,7 @@ export function machbarkeit({
   const planbarAm = (maId, code, nacht) => {
     const k = `${maId}|${code}|${nacht.iso}`;
     if (!planbarCache.has(k)) planbarCache.set(k,
-      maPlanbar(docsJePerson.get(maId) || [] /* dossier LU : sans pièce = lu et vide */, dokumentTypen, [code], nacht.datum, sd, { maId }).planbar);   // DROITS-FUITES B2 : maId
+      ((r) => r.planbar || (hfAbdeckungAn() && nurNichtGeprueft(r) ? UNSICHER.NACHWEIS_OFFEN : false))(maPlanbar(docsJePerson.get(maId) || [] /* dossier LU : sans pièce = lu et vide */, dokumentTypen, [code], nacht.datum, sd, { maId })));   // DROITS-FUITES B2 : maId
     return planbarCache.get(k);
   };
   const arbzgVorher = new Map();
@@ -445,7 +445,7 @@ export function machbarkeit({
     if (schulungen && schulungAm({ schulungen }, ma, nacht.iso)) return { ok: false, grund: AUSNAHME.SCHULUNG };
     if (maDokumente && dokumentTypen && !planbarAm(maId, code, nacht)) return { ok: false, grund: AUSNAHME.NACHWEIS };
     if (qualis) {
-      const s = qualifikationFuer(qualis, ma.name, code, nacht.datum, maId);
+      const s = hfAbdeckungAn() ? scheinLage(qualis, ma, maId, code, nacht.datum, nacht.iso, docsJePerson.get(maId) || [], dokumentTypen) : qualifikationFuer(qualis, ma.name, code, nacht.datum, maId);   // hotfix:abdeckung_1214 : la Prüfung au dossier vaut le Schein ; « offen » n'exclut pas
       if (s === "abgelaufen") return { ok: false, grund: AUSNAHME.SCHEIN_ABGELAUFEN };
       if (s === "fehlt") return { ok: false, grund: AUSNAHME.SCHEIN_FEHLT };
     }
@@ -458,7 +458,7 @@ export function machbarkeit({
     if (v === "nein") return { ok: false, grund: AUSNAHME.NICHT_VERFUEGBAR };
     if (v === null) return { ok: true, sicher: false, grund: UNSICHER.VERFUEGBARKEIT_NICHT_GELESEN };
     if (v === "") return { ok: true, sicher: false, grund: UNSICHER.VERFUEGBARKEIT_NICHT_ERKLAERT };
-    return { ok: true, sicher: true };
+    return hfAbdeckungAn() && maDokumente && dokumentTypen && planbarAm(maId, code, nacht) === UNSICHER.NACHWEIS_OFFEN ? { ok: true, sicher: false, grund: UNSICHER.NACHWEIS_OFFEN } : hfAbdeckungAn() && qualis && scheinLage(qualis, ma, maId, code, nacht.datum, nacht.iso, docsJePerson.get(maId) || [], dokumentTypen) === "offen" ? { ok: true, sicher: false, grund: UNSICHER.SCHEIN_OFFEN } : { ok: true, sicher: true };   // hotfix:abdeckung_1214
   };
 
   const personKey = (ma) => text(ma.id) || `name:${namensSchluessel(ma.name)}`;

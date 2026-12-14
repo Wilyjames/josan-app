@@ -18,6 +18,8 @@ import { bedarfsprognose, UNSICHER } from "../../lib/bedarfsprognose.js";
 import { abdeckung4Wochen } from "../../modules/zwillingRegler/etape6/vorausblick.js";
 import { abdeckungBefund } from "../../modules/zwillingRegler/verhalten/appZwilling.js";
 import { PlanZwilling } from "../../modules/zwillingRegler/verhalten/AppZwilling.jsx";
+import { machbarkeit } from "../../lib/zwilling/machbarkeit.js";
+import { AUSNAHME } from "../../lib/bedarfsprognose.js";
 import { medizinProfilSetzen, medizinRpcSetzen, medizinZuruecksetzen } from "../../modules/verwaltung/medizinUrteil.js";
 
 const karte = (an) => schalterLeserSetzen(() => (an ? { [HF_ABDECKUNG_SCHALTER]: "an", "zwilling:modul_verhalten_1213": "an" } : {}));
@@ -187,5 +189,85 @@ describe("les mots de la propriétaire et les tuiles cliquables (14.12)", () => 
     const html = renderToStaticMarkup(h(QueryClientProvider, { client: new QueryClient() }, h(PlanZwilling, { an: true, weeks: [], abdeckung: ab })));
     expect(html).not.toContain("zvh-zahl-k");
     expect(html).not.toContain("zvh-fn-k");
+  });
+});
+
+// ------------------------------------------------------------------------------------------------
+//  LA CAUSE RÉELLE (comptes prod de DOK, 14.12, lecture seule) : state:qualis = 7 titres, aucun SI / SA / MO LF ;
+//  les preuves sont des pièces Prüfung de la Verwaltung (65 SI, 34 SA valables et contrôlées), 32 types, aucun pflicht,
+//  régime nur_abgelaufen. La prévision exigeait EN PLUS un titre au registre → 100 % « Schein fehlt ».
+//  Données inventées, même forme.
+// ------------------------------------------------------------------------------------------------
+const PRUEF = [["p-si", ["100"]], ["p-sa", ["150", "175"]], ["p-mo", ["275"]], ["p-hib", ["375"]]].map(([id, f]) => ({ id, name: `Prüfungsschein ${f[0]}`, kategorie: "pruefung", pflicht: false, voraussetzungFuerFunktionen: f, warnungTage: [30, 7] }));
+const MED = [{ id: "t-ba", name: "Bahnarzt-Untersuchung", kategorie: "medizinisch", pflicht: false, voraussetzungFuerFunktionen: [], warnungTage: [30] }];
+const QUALIS7 = ["Erste Hilfe", "Gabelstapler", "HIB-Schein", "ATWS-Bediener", "Erste Hilfe", "Höhenarbeit", "Gabelstapler"].map((name, i) => ({ id: `q${i}`, maId: i % 2 ? "m-a" : "m-b", name, ablauf: "2028-06-30" }));
+const MA3 = [{ id: "m-a", name: "A. Muster" }, { id: "m-b", name: "B. Beispiel" }, { id: "m-c", name: "C. Probe" }];
+const dok = (maId, typId, extra = {}) => ({ id: `${maId}-${typId}`, mitarbeiterId: maId, typId, ablaufAm: "2028-01-31", createdAt: "2026-10-01", pruefung: { status: "geprueft" }, ...extra });
+function prodWelt() {
+  const w = welt();
+  const [b] = w.weeks[0].blocks;
+  const p2 = { perDay: b.pers[0].perDay.map((c, d) => (d < 2 ? { ...c, funktion: "100 SI" } : c)) };
+  const tage = Object.keys(w.verf["m-a"]);
+  return { ...w, weeks: [{ ...w.weeks[0], blocks: [{ ...b, pers: [...b.pers, p2] }] }], sd: { mitarbeiter: MA3, dokumentRegel: "nur_abgelaufen" },
+    verf: Object.fromEntries(MA3.map((m) => [m.id, Object.fromEntries(tage.map((t) => [t, "ja"]))])),
+    dokumentTypen: [...PRUEF, ...MED], qualis: QUALIS7,
+    maDokumente: [dok("m-a", "p-si"), dok("m-a", "p-sa"),
+      dok("m-b", "p-si", { createdAt: "2026-05-01", pruefung: undefined })] };   // m-b : SI d'avant le 04.08 (Bestandsschutz) ; m-c : rien
+}
+const je = (p) => Object.fromEntries(p.zeilen.map((z) => [z.funktion, { bedarf: z.bedarf, k: z.kapazitaet, u: z.unsicher, nach: z.detail.nachGrund }]));
+
+describe("la cause réelle — registre qualis sans SI/SA/MO, preuves au dossier Verwaltung", () => {
+  it("AUS (prod d'aujourd'hui) : 100 % « Schein fehlt », einsetzbar 0, unsicher 0", () => {
+    karte(false);
+    expect(je(bedarfsprognose(prodWelt()))).toEqual({
+      "100": { bedarf: 2, k: 0, u: 0, nach: { schein_fehlt: 6 } },
+      "150": { bedarf: 2, k: 0, u: 0, nach: { schein_fehlt: 6 } } });
+  });
+  it("AN : la Prüfung valable et contrôlée au dossier VAUT le Schein ; sans rien, « unsicher », jamais exclu", () => {
+    karte(true);
+    const p = bedarfsprognose(prodWelt());
+    expect(je(p)).toEqual({
+      "100": { bedarf: 2, k: 4, u: 2, nach: {} },    // m-a (geprüft) et m-b (Bestandsschutz) ; m-c : rien → offen
+      "150": { bedarf: 2, k: 2, u: 4, nach: {} } });  // m-a seule ; m-b et m-c → offen
+    expect(new Set(p.zeilen.flatMap((z) => z.detail.unsicher.map((x) => x.grund)))).toEqual(new Set([UNSICHER.SCHEIN_OFFEN]));
+    const b = abdeckungBefund({ abdeckung: abdeckung4Wochen(p) });
+    expect(b.zeilen[0].grund).toBe("besetzbar, 6 Personen-Tage noch offen (kein Schein eingetragen 6)");
+  });
+  it("AN : une Prüfung NON contrôlée (après le 04.08) ou expirée ne vaut pas le Schein", () => {
+    karte(true);
+    const w = prodWelt();
+    const p = bedarfsprognose({ ...w, maDokumente: [dok("m-a", "p-si", { pruefung: undefined }), dok("m-b", "p-si", { ablaufAm: "2026-01-31" })] });
+    expect(je(p)["100"]).toMatchObject({ k: 0 });
+    expect(je(p)["100"].nach).toEqual({ nachweis: 4 });   // la porte des pièces les exclut (ungeprüft / abgelaufen), comme avant
+  });
+  it("AN : un titre EXPIRÉ au registre, sans Prüfung valable, reste une exclusion datée", () => {
+    karte(true);
+    const w = prodWelt();
+    const p = bedarfsprognose({ ...w, maDokumente: [], qualis: [{ id: "x", maId: "m-c", name: "Sicherungsposten", ablauf: "2026-01-31" }] });
+    expect(p.zeilen.find((z) => z.funktion === "100").detail.nachGrund).toEqual({ schein_abgelaufen: 2 });
+  });
+  it("machbarkeit (Projekt-Machbarkeit) : même défaut AUS, même correctif AN", () => {
+    const w = prodWelt();
+    const nacht = Object.keys(w.verf["m-a"])[0];
+    const arg = { auftrag: { baustelle: "Musterstadt", kunde: "Muster AG", anr: "A-1", naechte: [nacht], uhrzeit: "22:00-06:00", funktionen: [{ code: "100", anzahl: 3 }] },
+      weeks: [], sd: w.sd, verf: w.verf, antraege: [], dokumente: { maDokumente: w.maDokumente, dokumentTypen: w.dokumentTypen, qualis: w.qualis, schulungen: [] }, jetzt: w.jetzt };
+    const n = (r) => r.zeilen.find((z) => z.code === "100").naechte[0];
+    karte(false);
+    expect(n(machbarkeit(arg)).ausgeschlossen.map((x) => x.grund)).toEqual([AUSNAHME.SCHEIN_FEHLT, AUSNAHME.SCHEIN_FEHLT, AUSNAHME.SCHEIN_FEHLT]);
+    karte(true);
+    const an = n(machbarkeit(arg));
+    expect([...an.sicher].sort()).toEqual(["A. Muster", "B. Beispiel"]);
+    expect(an.zuBestaetigen).toEqual([{ name: "C. Probe", grund: UNSICHER.SCHEIN_OFFEN }]);
+    expect(an.ausgeschlossen).toEqual([]);
+  });
+  it("machbarkeit : verdict médical en attente → zu bestätigen (Nachweis noch nicht geprüft), plus exclu", () => {
+    const w = prodWelt();
+    const nacht = Object.keys(w.verf["m-a"])[0];
+    const arg = { auftrag: { baustelle: "Musterstadt", kunde: "Muster AG", anr: "A-1", naechte: [nacht], uhrzeit: "22:00-06:00", funktionen: [{ code: "100", anzahl: 1 }] },
+      weeks: [], sd: { mitarbeiter: [MA3[0]] }, verf: w.verf, antraege: [], dokumente: { maDokumente: [], dokumentTypen: [BAHNARZT], qualis: null, schulungen: [] }, jetzt: w.jetzt };
+    const n = (r) => r.zeilen.find((z) => z.code === "100").naechte[0];
+    dispoWartet();
+    karte(false); expect(n(machbarkeit(arg)).ausgeschlossen.map((x) => x.grund)).toEqual([AUSNAHME.NACHWEIS]);
+    karte(true); expect(n(machbarkeit(arg)).zuBestaetigen).toEqual([{ name: "A. Muster", grund: UNSICHER.NACHWEIS_OFFEN }]);
   });
 });

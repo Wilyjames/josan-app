@@ -35,7 +35,7 @@ export const AUSNAHME_WORT_1214 = Object.freeze({
 });
 /** Les motifs « unsicher » (bedarfsprognose UNSICHER), en mots. */
 export const UNSICHER_WORT_1214 = Object.freeze({
-  nachweis_offen: "Nachweis noch nicht geprüft", verfuegbarkeit_nicht_erklaert: "keine Rückmeldung zur Verfügbarkeit",
+  nachweis_offen: "Nachweis noch nicht geprüft", schein_offen: "kein Schein eingetragen", verfuegbarkeit_nicht_erklaert: "keine Rückmeldung zur Verfügbarkeit",
   verfuegbarkeit_nicht_gelesen: "Verfügbarkeit nicht gelesen",
 });
 

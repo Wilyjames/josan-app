@@ -98,7 +98,7 @@ import { clean, namensSchluessel } from "./format.js";
 import { funktionsCode, funktionsKuerzel, normFunktion } from "./funktionen.js";
 import { FUNKTION_SCHEIN, qualifikationFuer } from "./planungsAssistent.js";
 import { vorschauHorizont } from "./vorschauAblauf.js";
-import { maPlanbar } from "../modules/verwaltung/logic.js"; import { hfAbdeckungAn, nurNichtGeprueft } from "./hotfixAbdeckung1214.js";
+import { maPlanbar } from "../modules/verwaltung/logic.js"; import { hfAbdeckungAn, nurNichtGeprueft, scheinLage } from "./hotfixAbdeckung1214.js";
 import { abwesenheitAm, schulungAm } from "../modules/einsatzsteuerung/logic.js";
 import { gehoertZuProjekt } from "../modules/projekte/logic.js";
 
@@ -119,7 +119,7 @@ export const AUSNAHME = Object.freeze({
 /** Le motif qui n'EXCLUT pas mais qui ne compte pas non plus : le §8. */
 export const UNSICHER = Object.freeze({
   VERFUEGBARKEIT_NICHT_ERKLAERT: "verfuegbarkeit_nicht_erklaert",
-  VERFUEGBARKEIT_NICHT_GELESEN: "verfuegbarkeit_nicht_gelesen", NACHWEIS_OFFEN: "nachweis_offen",
+  VERFUEGBARKEIT_NICHT_GELESEN: "verfuegbarkeit_nicht_gelesen", NACHWEIS_OFFEN: "nachweis_offen", SCHEIN_OFFEN: "schein_offen",
 });
 
 export const BEDARF_SPALTEN = Object.freeze([
@@ -331,7 +331,7 @@ export function bedarfsprognose({
     const r = maPlanbar(docsJePerson.get(maId) || [], dokumentTypen, [code], datum, sd, { maId }); const v = r.planbar || (hfAb && nurNichtGeprueft(r) ? UNSICHER.NACHWEIS_OFFEN : false);   // DROITS-FUITES B2 : la personne, pour le oui / non du serveur
     planbarCache.set(k, v);
     return v;
-  };
+  }; const scheinCache = new Map(); const schein1214 = (ma, maId, nk, code, t) => { const k = `${maId || nk}|${code}|${t.iso}`; if (!scheinCache.has(k)) scheinCache.set(k, scheinLage(qualis, ma, maId, code, t.datum, t.iso, docsJePerson.get(maId) || [], dokumentTypen)); return scheinCache.get(k); };
 
   const zeilen = [];
   for (const z of [...kws.values()].sort((a, b) =>
@@ -380,7 +380,7 @@ export function bedarfsprognose({
             merken(ausgenommen, AUSNAHME.NACHWEIS); continue;
           }
           if (Array.isArray(qualis)) {
-            const schein = qualifikationFuer(qualis, ma.name, code, t.datum, maId);
+            const schein = hfAb ? schein1214(ma, maId, nk, code, t) : qualifikationFuer(qualis, ma.name, code, t.datum, maId);   // hotfix:abdeckung_1214 : la Prüfung au dossier vaut le Schein ; « offen » ne l'exclut pas
             if (schein === "abgelaufen") { merken(ausgenommen, AUSNAHME.SCHEIN_ABGELAUFEN); continue; }
             if (schein === "fehlt") { merken(ausgenommen, AUSNAHME.SCHEIN_FEHLT); continue; }
             // `unbekannt` = la fonction n'a pas d'exigence répertoriée. Ce n'est
@@ -403,7 +403,7 @@ export function bedarfsprognose({
               unsicher++; merken(unsicherListe, UNSICHER.VERFUEGBARKEIT_NICHT_ERKLAERT); continue;
             }
           }
-          if (hfAb && (!Array.isArray(maDokumente) || !Array.isArray(dokumentTypen) || planbarAm(maId, code, t.datum, t.iso) === UNSICHER.NACHWEIS_OFFEN)) { unsicher++; merken(unsicherListe, UNSICHER.NACHWEIS_OFFEN); continue; } kapazitaet++;   // hotfix:abdeckung_1214 : pièce non vérifiée ou dossier non lu → unsicher, jamais 0 ni einsetzbar
+          if (hfAb && (!Array.isArray(maDokumente) || !Array.isArray(dokumentTypen) || planbarAm(maId, code, t.datum, t.iso) === UNSICHER.NACHWEIS_OFFEN)) { unsicher++; merken(unsicherListe, UNSICHER.NACHWEIS_OFFEN); continue; } if (hfAb && Array.isArray(qualis) && schein1214(ma, maId, nk, code, t) === "offen") { unsicher++; merken(unsicherListe, UNSICHER.SCHEIN_OFFEN); continue; } kapazitaet++;   // hotfix:abdeckung_1214 : pièce non vérifiée ou dossier non lu → unsicher, jamais 0 ni einsetzbar
           const k = maId || `name:${nk}`;
           const m = mobil.get(k) || { name: clean(ma.name), maId: maId || null, tage: [] };
           m.tage.push(t.iso);

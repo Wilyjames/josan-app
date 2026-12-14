@@ -12,9 +12,17 @@
 //   · un effectif vide alors que le plan demande du monde : Stammdaten « nicht gelesen » ;
 //   · la carte se refait quand le serveur répond ; elle dit ses unités (Personentage), sépare le déficit SÛR de
 //     l'incertain, et nomme le motif dominant.
+//  CAUSE RÉELLE (prod 14.12, comptes DOK) : la prévision exigeait AUSSI un titre dans le registre state:qualis (7 titres,
+//  aucun SI / SA / MO LF) alors que les preuves sont les pièces Prüfung de la Verwaltung (65 SI, 34 SA valables et
+//  contrôlées) → 100 % « Schein fehlt ». Sous la clé : une Prüfung valable et contrôlée au dossier, pour la fonction,
+//  VAUT le Schein ; un registre sans titre pour la personne ne l'exclut plus, il la dit « unsicher » (SCHEIN_OFFEN).
+//  Un titre EXPIRÉ sans Prüfung valable reste une exclusion (fait daté).
 //  AUS (absente, « aus », autre valeur, carte illisible) : l'app d'aujourd'hui, bit pour bit.
 // ============================================================
 import { schalterAn } from "./schalterKarte.js";
+import { qualifikationFuer } from "./planungsAssistent.js";
+import { funktionsSchluessel } from "./funktionen.js";
+import { voraussetzungsFunktionen, dokumentPruefung } from "../modules/verwaltung/logic.js";
 
 export const HF_ABDECKUNG_SCHALTER = "hotfix:abdeckung_1214";
 
@@ -56,4 +64,25 @@ export function wocheSicherZaehlen(w, z) {
     }
   }
   return w;
+}
+
+/** Une pièce au dossier, d'un type exigé pour `code`, valable le jour `iso` et contrôlée (geprüft ou Bestandsschutz). */
+export function pruefungDeckt(docs, dokumentTypen, code, iso) {
+  if (!Array.isArray(docs) || !docs.length || !Array.isArray(dokumentTypen)) return false;
+  const ks = funktionsSchluessel([code]);
+  if (!ks.length) return false;
+  const typen = new Set(dokumentTypen.filter((t) => t && !t.deletedAt && voraussetzungsFunktionen(t).some((k) => ks.includes(k))).map((t) => t.id));
+  if (!typen.size) return false;
+  return docs.some((d) => d && !d.deletedAt && typen.has(d.typId)
+    && (!d.ablaufAm || String(d.ablaufAm).slice(0, 10) >= String(iso || "").slice(0, 10)) && dokumentPruefung(d) === "geprueft");
+}
+
+/** Le Schein d'une personne pour une fonction, ce jour-là, sous la clé :
+ *  « ja » (registre ou Prüfung au dossier), « abgelaufen » (titre expiré, aucune Prüfung valable), « offen » (rien au
+ *  registre, aucune Prüfung valable : pas un verdict sur la personne), « unbekannt » / « ungelesen » comme avant. */
+export function scheinLage(qualis, ma, maId, code, datum, iso, docs, dokumentTypen) {
+  const s = qualifikationFuer(qualis, ma && ma.name, code, datum, maId);
+  if (s !== "fehlt" && s !== "abgelaufen") return s;
+  if (pruefungDeckt(docs, dokumentTypen, code, iso)) return "ja";
+  return s === "fehlt" ? "offen" : s;
 }
