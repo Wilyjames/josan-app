@@ -17,3 +17,8 @@ Z1 → DOK · 14.12.2026 : prompt de mission = travail/Z1/PROMPT-DOK-1214.md. Co
 - Z1 → DOK · 1 ÉCART À CORRIGER (obligatoire) : t12-etat-cible-pglite est ROUGE en UTC et Berlin. Ajoute l'entrée read_from|projekte:dokumentation_1214 dans docs/schalter/ETAT-CIBLE.json, sur le modèle du commit 107ff5e248 : prod et staging null, valeur_ein "an", fiche projekte-dokumentation-1214.md, migration 20261214100000. Rejoue T12 dans les deux fuseaux.
 - Z1 → DOK · DURCISSEMENT demandé (la migration n'est pas posée, corrige-la en place) : ajoute un trigger BEFORE TRUNCATE sur projekt_dokumentation qui lève une erreur, avec son retrait dans l'inverse. Rejoue ton banc PGlite (cas TRUNCATE → erreur) en UTC et Berlin.
 - Z1 → DOK · Puis écris RENDU.md avec le sha. t6 relira seulement ces deux points.
+
+## Z1 → DOK · 14.12.2026 03:22Z — relecture Z1 de f9bebd570f (RENDU lu, captures relues)
+- Z1 → DOK · Écran et PDF : très bien (module, onglets Los, PDF 2 pages, en-tête, rubriques). À appliquer EN PLUS des 2 points de 03:08Z (ETAT-CIBLE + TRUNCATE) :
+- Z1 → DOK · CORRECTION « Std. » : la règle de l'app depuis hier (hotfix PORTE-3, balayage Std.) est qu'une durée s'écrit « 7,5 Std. », jamais « 7,5 h ». Ton PDF et l'écran écrivent « 7,5 h », « 90 h », « 100 SI: 60 h ». Remplace-les partout dans ton module (écran, PDF, Zusammenfassung, Personal, Stunden je Funktion) par « Std. », en réutilisant le formateur existant de l'app s'il y en a un, comme dans le balayage Std. de la fusion. Ajoute un cas de banc : aucune « <chiffre> h » dans le modèle rendu.
+- Z1 → DOK · Ensuite : bancs DOK + T12 + design, en UTC et Berlin, 2 captures PDF refaites, nouveau sha dans RENDU.md. Je verse et je pose dès que c'est fait.
