@@ -20,7 +20,7 @@ import { waechterTor, sollSignatur, istVerweigerung } from "../../notifications/
 import { rechteDienst } from "../../../lib/dienste.js";
 import { verlaufAkteur } from "../../../lib/verlauf.js";
 import { lvCockpitLesen, LV_COCKPIT_QK } from "../lvCockpit.js";
-import { lvAlarme, LV_ALARM_PRAEFIX, LV_ALARM_TYP } from "../lvLose.js"; import { trackerAn } from "../trackerEinstellungen.js"; import { lvAlarmeTracker } from "../alarmZentrale.js"; import { berlinTag } from "../../../lib/dates.js";   // T51 W6 + W4
+import { lvAlarme, LV_ALARM_PRAEFIX, LV_ALARM_TYP } from "../lvLose.js"; import { trackerAn } from "../trackerEinstellungen.js"; import { lvAlarmeTracker } from "../alarmZentrale.js"; import { berlinTag } from "../../../lib/dates.js"; import { useSinnMelden } from "../../zwillingZustand/assistenten.js"; import { lvWaechterAusCockpit, LV_SINN_NAME } from "../lvWaechterSinn1214.js";   // T51 W6 + W4 ; AUTO-GELD 14.12 concept #133 (concept:lv_waechter_1214, AUS : rien n'est bâti)
 import { gesendetBereinigen } from "../lvGesendet.js"; import { verbrauchLauf } from "../lvVerbrauchLauf1213.js"; import { N3_SCHALTER, n3An } from "../../../lib/business1213.js";   // Z1 N3 (13.12) : HAUT 2 (business:lv_verbrauch_alarm_1213) et HAUT 3 (business:lv_alarm_server_1213), AUS = hier
 
 export default function LvWaechter({ drole = null }) {
@@ -28,7 +28,7 @@ export default function LvWaechter({ drole = null }) {
   const aktiv = !!rolle && rechteDienst.darf("projekte", rolle);
   const q = useQuery({ queryKey: LV_COCKPIT_QK, queryFn: lvCockpitLesen, enabled: aktiv });
   const gesendet = useRef(new Set());
-  const [tor] = useState(() => waechterTor());
+  const [tor] = useState(() => waechterTor()); useSinnMelden(LV_SINN_NAME, lvWaechterAusCockpit, aktiv && q.isSuccess && q.data ? q.data : null);   /* AUTO-GELD 14.12 concept #133 : le sens LV-Wächter (clé concept:lv_waechter_1214 + alle_sinne + ein_zustand ; AUS : rien n'est bâti, aucun appel) */
   const gesendetV = useRef(new Set());   // Z1 N3 : la famille lv-verbrauch:* (préfixe propre)
 
   useEffect(() => {
