@@ -3476,6 +3476,16 @@
   },
   {
    "quelle": "read_from",
+   "cle": "autopilot:res_1214",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/autopilot-res-1214.md",
+   "migration": "20261214170100_res_psa_netz.sql",
+   "bemerkung": "14.12 (FUSION POSE 3, couverture T12) : garde lue côté serveur par le lecteur commun autopilot_darf('res', …) (20261214120400, read_from['autopilot:' || domaine || '_1214']), appelé par 20261214170100_res_psa_netz.sql ; null = AUS. Non posée, non allumée."
+  },
+  {
+   "quelle": "read_from",
    "cle": "zwilling:autopilot_1214",
    "prod": null,
    "staging": null,
