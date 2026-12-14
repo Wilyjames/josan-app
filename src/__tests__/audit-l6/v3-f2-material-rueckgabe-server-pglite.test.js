@@ -127,7 +127,7 @@ const setze = async (key, v) => q("insert into public.app_state (key, value, ver
 const aktiv = () => q("select quelle_id, an, empfaenger_id, text, daten from public.notifications where typ = 'material_rueckgabe_faellig' and zurueckgezogen_am is null order by quelle_id, empfaenger_id");
 
 beforeAll(async () => {
-  db = await basisAufbauen({ ohne: [M, M196, "20261204202220_netz_material_rueckgabe_lage.sql", "20261213200000_n3_lv_verbrauch_server.sql"] });   // Z1 (13.12) : 200000 (N3) exige _mat_js_s de 194100 (sa garde lève) — hors de ce monde sans 194100, comme 202220   // M40-T6AB (04.12) lot T6a-bis : 202220 exige 196300 (sa garde) — hors de ce monde qui rejoue 194100/196300 (hier : [M, M196])
+  db = await basisAufbauen({ ohne: [M, M196, "20261204202220_netz_material_rueckgabe_lage.sql", "20261213200000_n3_lv_verbrauch_server.sql", "20261214170100_res_psa_netz.sql"] });   // FUSION POSE 3 (14.12) : 170100 (AUTO-RES) exige tagesbericht_netz_an / autopilot_darf / _mat_js_zahl (900300, 120400, 200140) — hors de ce monde, comme 200000   // Z1 (13.12) : 200000 (N3) exige _mat_js_s de 194100 (sa garde lève) — hors de ce monde sans 194100, comme 202220   // M40-T6AB (04.12) lot T6a-bis : 202220 exige 196300 (sa garde) — hors de ce monde qui rejoue 194100/196300 (hier : [M, M196])
   await setze("state:material", MAT);
   await setze("plan:index", WOCHEN.map((w) => w.monday));
   for (const w of WOCHEN) await setze("plan:week:" + w.monday, w);

@@ -77,7 +77,7 @@ describe("③ l'edge netz-vorschlaege", () => {
     expect(src).toMatch(/import \{ t15bisSchalter, drahtKatalogT15bis \} from "\.\.\/\.\.\/\.\.\/src\/lib\/zwilling\/drahtT15bis\.js";/);
     const i = (re) => src.search(re);
     expect(i(/const t15bis = t15bisSchalter\(karte\);/)).toBeGreaterThan(i(/const karte = await karteLesen\(sb\);/));
-    expect(src).toMatch(/vorschlaege: drahtKatalogResPsa\(drahtKatalogLnOffenbach\(drahtKatalogT15bis\(drahtKatalogT15\(drahtKatalog\(qeAn, t2, t45\), t15\), t15bis\), lnOffenbach\), resPsa\), t2 \}\);/);   // AUTO-RES (14.12) : + l'enveloppe S110 drahtKatalogResPsa (même objet AUS) (hier : vorschlaege: drahtKatalogLnOffenbach(…), t2 }) ; M3-LN (08.12) : + l\'enveloppe R39 + S109 (même objet AUS) (hier : …, t15bis), t2 });)
+    expect(src).toMatch(/vorschlaege: drahtKatalogResPsa\(drahtKatalogNkVerw\(drahtKatalogLnOffenbach\(drahtKatalogT15bis\(drahtKatalogT15\(drahtKatalog\(qeAn, t2, t45\), t15\), t15bis\), lnOffenbach\), nkVerwSchalter\(karte\)\), resPsa\), t2 \}\);/);   // AUTO-RES (14.12) : + l'enveloppe S110 drahtKatalogResPsa (même objet AUS) (hier : vorschlaege: drahtKatalogLnOffenbach(…), t2 }) ; M3-LN (08.12) : + l\'enveloppe R39 + S109 (même objet AUS) (hier : …, t15bis), t2 });)   // FUSION POSE 3 (14.12) : la composition réelle du bord — NkVerw (AUTO, 120700) à l'intérieur, ResPsa (AUTO-RES) à l'extérieur ; ligne entière toujours exigée
     expect(src.match(/karteLesen\(sb\)/g)).toHaveLength(1);
     expect(src.match(/const t15bis = /g)).toHaveLength(1);
     expect(src).not.toMatch(/tagesbericht_netz_ereignisse_plan/);   // aucun appel de groupe ajouté pour T15-bis

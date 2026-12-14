@@ -48,11 +48,13 @@ describe("AUTO-1214 · NK d'AUTO-VERW → Netz (20261214120700)", () => {
     expect(neu.find((l) => !alt.includes(l))).toContain("'regel:tausch_offen', 'regel:nk_frist_ueberschritten', 'regel:nk_wirksamkeit_offen')");
   });
   it("② sans la source : la réponse d'hier, à l'octet", async () => {
-    expect(await eins("select to_regprocedure('public.verw_nk_offene_schritte(timestamptz)') is null r")).toBe(true);
-    const heute = await regel();
-    expect(heute).toEqual([{ typ: "regel:tausch_offen", objekt: "t1" }]);
+    // la source ôtée DANS la transaction (POSE 3 : 20261214180100 d'AUTO-VERW est dans la welt), rendue au rollback
     await db.exec("begin");
     try {
+      await db.exec("drop function if exists public.verw_nk_offene_schritte(timestamptz)");
+      expect(await eins("select to_regprocedure('public.verw_nk_offene_schritte(timestamptz)') is null r")).toBe(true);
+      const heute = await regel();
+      expect(heute).toEqual([{ typ: "regel:tausch_offen", objekt: "t1" }]);
       await db.exec(lies(`supabase/rollback/${MIG.replace(".sql", "_inverse.sql")}`));
       expect(await regel()).toEqual(heute);
     } finally { await db.exec("rollback"); }
