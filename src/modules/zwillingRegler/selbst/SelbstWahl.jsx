@@ -7,7 +7,10 @@
 import { useCallback, useEffect, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { ZpStil } from "../premium/Teile.jsx";
-import { selbstAn, selbstPorten, SELBST_STUFEN, SELBST_BEREICHE, SELBST_TEXT as T, vorschauSatz, selbstSchalterListe } from "./selbst.js";
+import { selbstAn, selbstPorten, SELBST_STUFEN, SELBST_BEREICHE, SELBST_TEXT as T, vorschauSatz, selbstSchalterListe } from "./selbst.js"; import { stufe5An } from "../stufe5/stand.js";
+// Les inscriptions des fenêtres (convention de l'interface AUTO-1214) : chaque fenêtre pose src/modules/<module>/autopilot*/selbst.js,
+// qui appelle selbstSchalterRegistrieren(...) à son chargement. Chargées ici une fois, avec la page (aucune autre lecture).
+import.meta.glob("../../*/autopilot*/selbst.js", { eager: true });
 
 const CSS = `
 .zsw{display:flex;flex-direction:column;gap:1rem;padding:1.25rem 1.4rem;border:1px solid var(--linie-weich);border-radius:1.1rem;background:linear-gradient(135deg,color-mix(in oklab,var(--akzent) 10%,var(--flaeche)) 0%,var(--flaeche) 60%);color:var(--tinte)}
@@ -39,12 +42,12 @@ function Wahl({ wert, setzen, darf, laeuft, klein = false, folgt = null }) {
   return (
     <ul className={klein ? "zsw-klein" : "zsw-wahl"} aria-label={tt("Stufe")}>
       {folgt != null ? (
-        <li><button type="button" className="zsw-stufe" aria-pressed={wert == null} disabled={!darf || laeuft} onClick={() => setzen(null)}>
+        <li><button type="button" className="zsw-stufe" aria-pressed={wert == null} disabled={!darf || laeuft} title={!darf ? tt(T.nurGf) : ""} onClick={() => setzen(null)}>
           <b>{folgt}</b><span>{tt(T.wieGlobal)}</span></button></li>
       ) : null}
       {SELBST_STUFEN.map((s) => (
         <li key={s.n}>
-          <button type="button" className="zsw-stufe" data-stufe={s.n} aria-pressed={wert === s.n} disabled={!darf || laeuft} onClick={() => setzen(s.n)}>
+          <button type="button" className="zsw-stufe" data-stufe={s.n} aria-pressed={wert === s.n} disabled={!darf || laeuft || (s.n === 5 && !stufe5An())} title={!darf ? tt(T.nurGf) : s.n === 5 && !stufe5An() ? tt("Stufe 5 ist noch nicht freigegeben.") : ""} onClick={() => setzen(s.n)}>
             <b>{s.n}</b><span>{tt(s.satz)}</span>
           </button>
         </li>
@@ -68,7 +71,7 @@ function Zusatz({ s, darf, sagen }) {
       <h4>{tt(s.titel)}</h4>
       {s.satz ? <span className="zsw-leise">{tt(s.satz)}</span> : null}
       <ul className="zsw-klein">
-        <li><button type="button" className="zsw-stufe" aria-pressed={an} disabled={!darf || laeuft} onClick={kippen}><b>{an ? "✓" : "–"}</b><span>{tt(an ? "Eingeschaltet" : "Ausgeschaltet")}</span></button></li>
+        <li><button type="button" className="zsw-stufe" aria-pressed={an} disabled={!darf || laeuft} title={!darf ? tt(T.nurGf) : ""} onClick={kippen}><b>{an ? "✓" : "–"}</b><span>{tt(an ? "Eingeschaltet" : "Ausgeschaltet")}</span></button></li>
       </ul>
     </li>
   );
@@ -128,7 +131,7 @@ export default function SelbstWahl({ porten = null, start = null, nurLesen = fal
       <Wahl wert={gewaehlt} setzen={(n) => setWahl(n)} darf={darf} laeuft={laeuft} />
       {vorschau ? <p className="zsw-vorschau" data-anker="zwilling.selbststaendigkeit.vorschau">{tt(vorschauSatz(vorschau))}</p> : null}
       <div className="zsw-reihe">
-        {darf ? <button type="button" className="zsw-ja" disabled={laeuft || gewaehlt === d.global} onClick={ja}>{tt(T.ja)}</button>
+        {darf ? <button type="button" className="zsw-ja" disabled={laeuft || gewaehlt === d.global} title={gewaehlt === d.global ? tt("Diese Stufe gilt schon.") : ""} onClick={ja}>{tt(T.ja)}</button>
           : <span className="zsw-leise">{tt(T.nurGf)}</span>}
         <span className="zsw-leise" data-anker="zwilling.selbststaendigkeit.lohn">{tt(T.lohn)}: {tt(T.lohnFest)}</span>
         {bereiche.length ? <button type="button" className="zsw-link" aria-expanded={offen} onClick={() => setOffen(!offen)}>{tt(offen ? T.bereichZu : T.bereich)}</button> : null}

@@ -1,0 +1,51 @@
+// ============================================================
+//  HOTFIX 14.12 (DOK, via AUTO-PLAN) — clé client `hotfix:abdeckung_1214`. Fiche : docs/schalter/hotfix-abdeckung-1214.md.
+//
+//  « Abdeckung der nächsten Wochen » disait « einsetzbar 0 » pour TOUT l'effectif : sous un profil Dispo qui ne lit pas
+//  les pièces médicales (medizinVerdeckt), chaque (personne, jour à venir) attend le verdict du serveur
+//  (planbar_medizinisch) ; tant qu'il n'est pas rendu, `maPlanbar` dit « wird geprüft » — planbar: false — et la
+//  prévision le comptait comme une EXCLUSION (« Nachweis »). La carte ne se refaisait pas à l'arrivée des réponses.
+//  Sous la clé (« an ») :
+//   · un refus dont TOUS les motifs sont « nicht möglich » (wird geprüft, Prüfung nicht möglich, lecture tombée) n'exclut
+//     plus : la personne est « unsicher » (UNSICHER.NACHWEIS_OFFEN), jamais comptée 0 ni comptée einsetzbar ;
+//   · un dossier non lu (Verwaltung en chargement ou en erreur) est « unsicher », plus jamais « lu et vide » ;
+//   · un effectif vide alors que le plan demande du monde : Stammdaten « nicht gelesen » ;
+//   · la carte se refait quand le serveur répond ; elle dit ses unités (Personentage), sépare le déficit SÛR de
+//     l'incertain, et nomme le motif dominant.
+//  AUS (absente, « aus », autre valeur, carte illisible) : l'app d'aujourd'hui, bit pour bit.
+// ============================================================
+import { schalterAn } from "./schalterKarte.js";
+
+export const HF_ABDECKUNG_SCHALTER = "hotfix:abdeckung_1214";
+
+/** La clé est-elle allumée ? Sans carte, ou carte illisible : éteinte. */
+export function hfAbdeckungAn() {
+  try { return schalterAn(HF_ABDECKUNG_SCHALTER) === true; } catch { return false; }
+}
+
+/** Un verdict `maPlanbar` négatif dont chaque motif dit « la vérification n'a pas pu se faire » (ni fehlt, ni abgelaufen). */
+export function nurNichtGeprueft(urteil) {
+  const g = urteil && !urteil.planbar && Array.isArray(urteil.gruende) ? urteil.gruende : null;
+  return !!g && g.length > 0 && g.every((x) => !!x && (x.nichtMoeglich === true || x.lesefehler === true));
+}
+
+/** Une ligne de la prévision (bedarfsprognose) ajoutée à sa semaine (abdeckung4Wochen) : le déficit SÛR
+ *  (Bedarf − einsetzbar − unsicher), par fonction, et les Personentage par motif (exclus / unsicher). */
+export function wocheSicherZaehlen(w, z) {
+  const u = Array.isArray(z.unsicher) ? z.unsicher.length : Number(z.unsicher) || 0;
+  const s = Math.max(0, (Number(z.bedarf) || 0) - (Number(z.kapazitaet) || 0) - u);
+  w.defizitSicher = (w.defizitSicher || 0) + s;
+  if (!w.funktionenSicher) w.funktionenSicher = [];
+  if (s > 0) {
+    w.funktionenSicher.push({ funktion: z.funktionKurz || z.funktion, defizit: s });
+    w.funktionenSicher.sort((a, b) => b.defizit - a.defizit);
+  }
+  const d = (z && z.detail) || {};
+  w.nachGrund = { ...(w.nachGrund || {}) };
+  for (const [g, n] of Object.entries(d.nachGrund || {})) w.nachGrund[g] = (w.nachGrund[g] || 0) + (Number(n) || 0);
+  w.unsicherGrund = { ...(w.unsicherGrund || {}) };
+  for (const x of Array.isArray(d.unsicher) ? d.unsicher : []) {
+    if (x && x.grund) w.unsicherGrund[x.grund] = (w.unsicherGrund[x.grund] || 0) + (Array.isArray(x.tage) ? x.tage.length : 1);
+  }
+  return w;
+}

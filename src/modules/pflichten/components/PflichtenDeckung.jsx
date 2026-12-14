@@ -28,7 +28,7 @@
 // ============================================================
 import { useMemo } from "react";
 import { tt } from "../../../i18n.js";
-import { pflichtenFuer, offeneEntscheidungen, PFLICHT_ART, GRENZE } from "../../../lib/pflichten/registre.js"; import { deckungenVon, deckungsScore, DECKUNG, DECKUNG_ERGEBNISSE, DECKUNG_SATZ } from "../../../lib/pflichten/deckung.js"; import { medizinVerdeckt, medizinStand, serverTyp } from "../../verwaltung/medizinUrteil.js"; import { DROLE_LABEL } from "../../../lib/roles.js"; import { schalterAn } from "../../../data/backendFlag.js";
+import { pflichtenFuer, offeneEntscheidungen, PFLICHT_ART, GRENZE } from "../../../lib/pflichten/registre.js"; import { deckungenVon, deckungsScore, DECKUNG, DECKUNG_ERGEBNISSE, DECKUNG_SATZ } from "../../../lib/pflichten/deckung.js"; import { medizinVerdeckt, medizinStand, serverTyp } from "../../verwaltung/medizinUrteil.js"; import { DROLE_LABEL } from "../../../lib/roles.js"; import { schalterAn } from "../../../data/backendFlag.js"; import { useSinnMelden } from "../../zwillingZustand/assistenten.js"; import { pflichtenDeckungKonstate, pflichtenSinnName } from "../pflichtenDeckungSinn1214.js";
 
 /** La couleur de la pastille, par résultat. `nicht_bewertet` est BLEU — ni vert
  *  (ce serait un faux vert) ni rouge (ce serait un reproche). */
@@ -129,7 +129,7 @@ export default function PflichtenDeckung({
   const medT = medizinStand(); const deckungen = useMemo(() => { void medT; const r = deckungenVon(ergebnis.pflichten, (p) => { if (VERDECKT(p)) return null; try { return typeof nachweiseFuer === "function" ? nachweiseFuer(p) : null; } catch (e) { console.warn("[pflichten] nachweiseFuer", e); return null; } });
     return r.liste ? { ...r, liste: r.liste.map((x) => (VERDECKT(x.pflicht) ? { ...x, deckung: { ...x.deckung, blockierend: null } } : x)) } : r; }, [ergebnis, nachweiseFuer, medT]);   // D1 : « nicht bewertet », et aucun blocage affirmé sur une pièce invisible   // 11.11.2026 : une recherche absente ou qui jette rend « nicht bewertet » ligne par ligne — elle ne blanchit plus l'écran
 
-  const score = useMemo(() => deckungsScore(deckungen), [deckungen]);
+  const score = useMemo(() => deckungsScore(deckungen), [deckungen]); useSinnMelden(pflichtenSinnName(objekt), pflichtenDeckungKonstate, objekt && deckungen && deckungen.liste ? { objekt, liste: deckungen.liste } : null);   /* AUTO-GELD 14.12 concept #133 : le sens Pflichten-Deckung (clé concept:lv_waechter_1214 + alle_sinne + ein_zustand ; AUS : rien n'est bâti, aucun appel) */
   // ------------------------------------------------------------
   //  S182-3 (BUGS-947) — UN VERT QUI COUVRAIT DES LIGNES NON COUVERTES.
   //

@@ -22,7 +22,7 @@ import { faktTrifft } from "../stundenKette.js"; import { wahrheitAn } from "../
 import { messungAn } from "../messung/schalter.js";   // MESURE · ligne 49
 import { q1KonzeptAn, nachEngpass } from "../q1Konzept/q1Konzept.js";   // Q1 #47 (zwilling:q1_konzept_1213) : le goulot d'abord ; AUS : rien
 import { extraZiele, messungZiel, messungFaelle, quelleZeile, nochKeineMessung, offeneGesten, MESSUNG_SCHWELLEN } from "../messung/ziele.js";   // MESURE (13.12) : clé zwilling:messung_alles_1213, seulement si ctx.messung
-import { QUELLE_ZIELE_F2B, QUELLEN_F2B, QUELLE_VORBEHALT } from "./quellenF2b.js";   // lot F2B : les objectifs restés sans source
+import { QUELLE_ZIELE_F2B, QUELLEN_F2B, QUELLE_VORBEHALT } from "./quellenF2b.js"; import { kontoOhneAkteMessen } from "../../verwaltung/kontoOhneAkte1214.js";   // lot F2B : les objectifs restés sans source
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 const isoTag = (s) => { const t = txt(s).slice(0, 10); return /^\d{4}-\d{2}-\d{2}$/.test(t) ? t : null; };
@@ -51,7 +51,7 @@ export const QUELLE_ZIELE = Object.freeze({
   "lohn:vorschuss_2t": "vorschuss",
   "chefin:entscheidung_2t": "vorschuss",   // la part « Vorschuss » de l'objectif GF, en plus de ses règles
   "projektmanager:nachtrag_frueh": "lv_erschoepft",
-  ...QUELLE_ZIELE_F2B,   // lot F2B : diagnose, schalter_fiche, ausser_lv, schaden, Unterkunft ×2, wirtschaft, miete, fahrt_person
+  ...QUELLE_ZIELE_F2B, "master:konto_akte": "konto_akte", "verwaltung:stammdaten": "konto_akte",   /* concept #253 (concept:konto_ohne_akte_1214) : en plus des règles ; AUS : la mesure rend null = hier */   // lot F2B : diagnose, schalter_fiche, ausser_lv, schaden, Unterkunft ×2, wirtschaft, miete, fahrt_person
 });
 
 /** Pourquoi un objectif reste sans mesure (dit à l'écran, jamais « erreicht »). */
@@ -222,7 +222,7 @@ export const QUELLEN_MESSEN = Object.freeze({
     for (const m of meldungen) { const id = txt(m && m.id); if (/:jetzt-erschoepft:/.test(id)) ids.add(id.replace(/:[^:]+$/, "")); }
     return { faelle: [...ids].map((id) => ({ id: `lv:${id}`, text: "LV-Position erschöpft ohne Nachtrag" })) };
   },
-  ...QUELLEN_F2B,   // lot F2B (quellenF2b.js)
+  ...QUELLEN_F2B, konto_akte: kontoOhneAkteMessen,   /* concept #253 : null si la clé est AUS */   // lot F2B (quellenF2b.js)
 });
 
 // ------------------------------------------------------------

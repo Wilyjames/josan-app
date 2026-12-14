@@ -25,3 +25,11 @@ html[data-hf-texte-1214] .lage-dossier-wort { letter-spacing: .02em; hyphens: au
   html[data-hf-texte-1214] .tb-navi:has(> [data-periode]) > strong { flex: 1 1 0; min-width: 0; text-align: center }
   html[data-hf-texte-1214] .tb-navi:has(> [data-periode]) > .tb-navi-heute { flex: 0 0 auto; white-space: nowrap }
 }
+/* HF-TEXTE (14.12, retour DOK sur captures AUTO-KOMM) — Dispoteam › Anfragen à 390 : l'étiquette de bande (« Dringend », « Diese Woche »,
+   en capitales) se coupait en « DRIN-/GEND » (hyphens:auto hérité, le <b> rétrécissait devant le sous-titre) et partait au bord, à 12 de
+   l'écran quand les lignes commencent à 20. Sous la clé : l'étiquette ne se coupe jamais, tient sur une ligne ; le sous-titre passe dessous
+   s'il le faut ; la bande s'aligne sur le contenu des lignes (--km-rand). AUS : rien de ceci. */
+html[data-hf-texte-1214] #komm-maquette.teamapp .km-anf-band { flex-wrap: wrap; row-gap: 0; padding-inline: var(--km-rand, 1.25rem) }
+html[data-hf-texte-1214] #komm-maquette.teamapp .km-anf-band > b,
+html[data-hf-texte-1214] #komm-maquette.teamapp .km-anf-band > small { flex: none; white-space: nowrap; hyphens: none; overflow-wrap: normal }
+html[data-hf-texte-1214] #komm-maquette.teamapp .km-anf-band > span { flex: 1 1 12rem; min-width: 0; hyphens: manual }

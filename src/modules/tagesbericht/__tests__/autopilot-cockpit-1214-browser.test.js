@@ -38,7 +38,7 @@ const messen = (page) => page.evaluate(() => {
   const text = (document.querySelector("[data-cockpit='status']") || {}).textContent || "";
   const zahl = (label) => { const m = text.match(new RegExp(`${label}: (\\d+)`)); return m ? Number(m[1]) : null; };
   return { erledigt: zahl("Heute (?:automatisch )?erledigt"), warten: zahl("Wartet auf dich"), probleme: zahl("Probleme"),
-    auto: /Heute automatisch erledigt/.test(text), alles: document.body.innerText,
+    auto: /Heute automatisch erledigt/.test(text), alles: document.body.innerText, karte: ((document.querySelector("[data-cockpit='autopilot']") || {}).textContent || ""),
     scroll: document.documentElement.scrollWidth - document.documentElement.clientWidth };
 });
 
@@ -55,7 +55,7 @@ describe("Abläufe · Netz — avant / après l'autopilote", () => {
       await nach.close();
       expect([a.erledigt, a.warten, a.probleme, a.auto]).toEqual([0, 100, 29, false]);
       expect(a.scroll).toBeLessThanOrEqual(0);
-      expect(b.auto).toBe(true);
+      expect(b.auto).toBe(false); expect(b.karte).toContain("Heute automatisch erledigt"); expect(b.karte).toContain("Das Netz arbeitet selbst");   // DOK 14.12 : le bandeau compte personnes + automatiques → « Heute erledigt » ; « automatisch » sur la carte seule
       expect(b.erledigt).toBeGreaterThanOrEqual(91);
       expect(b.warten).toBe(9);                               // 3 Lohn + 4 Projekte + 2 Einspruch
       expect(b.probleme).toBe(10);                            // Urlaub (Lohn) et Nachtrag (Projekte) : 6 retards + 3 Weitergaben ; + l'étape refusée

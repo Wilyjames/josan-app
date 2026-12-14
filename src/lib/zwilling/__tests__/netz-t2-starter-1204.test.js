@@ -66,7 +66,7 @@ describe("① le registre des démarreurs : code = généré = liens D1", () => 
     const vises = new Set(T2_STARTER.filter((s) => s.wirkung === "startet").map((s) => s.ablauf));
     for (const a of ["schicht_tausch", "urlaub_antrag", "vorschuss", "mitarbeitergespraech", "neueinstellung", "nachweis_ablauf"]) expect(vises.has(a), a).toBe(true);
     expect(T2_STARTER.some((s) => ["ln_anforderung", "tankbeleg"].includes(s.ablauf))).toBe(false);
-    expect(T2_REGELN).toEqual(["tausch_offen"]);
+    expect(T2_REGELN).toEqual(["tausch_offen", "nk_frist_ueberschritten", "nk_wirksamkeit_offen"]);   // AUTO-1214 (14.12, DOK) : + les deux files NK d'AUTO-VERW (liens S110/S111 hors T2_STARTER, drahtNkVerw1214.js)
   });
   it("le noyau accepte chaque lien sur les modèles réels : ni source ni Ablauf inconnus (catalogue T2 AN)", () => {
     const v = verdrahten({ funktionen: MODELLE.funktionen, aufgaben: [], ablaeufe: MODELLE.modelle, draehte: drahtKatalog(false, T2_AN),
