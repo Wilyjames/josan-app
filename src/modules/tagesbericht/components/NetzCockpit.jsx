@@ -373,7 +373,7 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
         </div>
         <p data-cockpit-zeile="" style={S.nurVorlesen}>
           {tt(sicht.autopilot ? AUTOPILOT_TEXT.erledigt : "Heute erledigt")}: {sicht.zahlen.erledigt} · {tt("Wartet auf dich")}: {sicht.gelesen && sicht.gelesen.warten === false && !sicht.warten.length ? "–" : sicht.zahlen.warten} · {tt("Probleme")}: {sicht.zahlen.probleme}</p>
-      </div>)}{sicht.autopilot ? <AutopilotKarte autopilot={sicht.autopilot} /> : null}{/* Z1 AUTO-1214 : clé maîtresse (AUS : absent) */}
+      </div>)}
 
       <div aria-live="polite" aria-atomic="true">
         {meldung ? <p className={meldung.fehler ? "tb-fehler" : "tb-hinweis"} style={meldung.fehler ? undefined : { ...S.text, fontWeight: 700 }} data-cockpit-meldung="">{meldung.text}</p> : null}
@@ -511,7 +511,7 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
       {frage && frage.art === "folgen" ? <Bestaetigen titel={tt(FRAGE.folgen_titel)} text={tt(FRAGE.folgen_text)} okLabel={tt(FRAGE.folgen_ok)} gefahr ic={netzIc("🧱", li)}
         onOk={() => { const ref = frage.ref; setFrage(null); motor(ref, "nicht_mehr_verfolgen", tt("Der Schritt wird nicht mehr verfolgt.")); }} onAbbrechen={() => setFrage(null)} /> : null}
       {wie ? <HilfeBlatt titel={tt(T.wie_link)} okLabel={tt(FRAGE.wie_ok)} onZu={() => setWie(false)} /> : null}
-      {!eineSeiteRueckbauAn(ich && ich.drole) && an.steuerung === true && pauseFragtAn() ? <NetzPauseFragtKarte onFertig={laden} /> : null}{/* M10-A10 (04.12) T11 : ⏸ = tout à « fragt vorher » (réel), ▶ = l'état d'avant, à l'identique — clé netz:pause_fragt_1204, droit de la Steuerung (AUS : rien) */}{/* M10-A1 intégration 5 : montage déplacé en DERNIER enfant de la section (était après la carte « Steuern ») — sinon la place de chaque carte suivante change (WasWaereKarte « section/10 » → « 11 ») et les empreintes AUS de T9 (aus-klick) rougissent */}{an.steuerung === true && eineSeiteRueckbauAn(ich && ich.drole) ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-cockpit-erweitert="">{tt(ERWEITERT_TEXT.hinweis)}</p> : null}{/* Z1 E8 (13.12) : les réglages du Netz sont au Regler, Übersicht › Erweitert (AUS : rien, dernier enfant) */}
+      {!eineSeiteRueckbauAn(ich && ich.drole) && an.steuerung === true && pauseFragtAn() ? <NetzPauseFragtKarte onFertig={laden} /> : null}{/* M10-A10 (04.12) T11 : ⏸ = tout à « fragt vorher » (réel), ▶ = l'état d'avant, à l'identique — clé netz:pause_fragt_1204, droit de la Steuerung (AUS : rien) */}{/* M10-A1 intégration 5 : montage déplacé en DERNIER enfant de la section (était après la carte « Steuern ») — sinon la place de chaque carte suivante change (WasWaereKarte « section/10 » → « 11 ») et les empreintes AUS de T9 (aus-klick) rougissent */}{an.steuerung === true && eineSeiteRueckbauAn(ich && ich.drole) ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-cockpit-erweitert="">{tt(ERWEITERT_TEXT.hinweis)}</p> : null}{/* Z1 E8 (13.12) : les réglages du Netz sont au Regler, Übersicht › Erweitert (AUS : rien, dernier enfant) */}{sicht.autopilot ? <AutopilotKarte autopilot={sicht.autopilot} /> : null}{/* Z1 AUTO-1214 : clé maîtresse ; DERNIER enfant (AUS : aucun chemin de rendu ne bouge) */}
     </section>
   );
 }
