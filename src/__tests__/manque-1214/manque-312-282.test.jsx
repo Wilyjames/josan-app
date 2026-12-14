@@ -73,8 +73,8 @@ describe("n°312 · Plan senden : avertissement Unterkunft (concept:plan_unterku
     F._readFromFuerBank({ [PLAN_UNTERKUNFT_SCHALTER]: "an" });
     const m = knopf();
     expect(m).toContain('data-testid="plan-senden-unterkunft"');
-    expect(m).toContain("2 Personen weit weg eingeplant ohne Unterkunft");
-    expect(m).toContain("Senden ist trotzdem möglich");
+    expect(m).toMatch(/<span class="wchip amber" style="text-transform:none;[^"]*">⚠ 2 Personen weit weg ohne Unterkunft<\/span>/);   // casse normale, une ligne courte (DOK 14.12)
+    expect(m).toMatch(/<small class="fns"[^>]*>Senden ist trotzdem möglich\.<\/small>/);
     expect(m).toMatch(/title="Bilal \(Hbf Speyer\)\nCarlo \(Hbf Speyer\)"/);
     expect(m).toMatch(/<button class="linkbtn"[^>]*>Plan an alle senden \(\d+\)/);
     expect(m).not.toMatch(/disabled/);
@@ -127,8 +127,11 @@ describe("n°282 · le Zeitbefund dans la boucle LN (concept:zeitbefund_ln_1214)
       grund: "Zeitbefund offen · Woche ab 07.12. · 2 Schichten · Baustelle Nord (erfunden)" }]);
     expect(lnZeitbefundOffenQuelle({ weeks: [KW50], status: zeitbefundStatusAus(IST), ln: LN, heute: "2026-12-13" })).toEqual([]);   // semaine pas écoulée
     expect(lnZeitbefundOffenQuelle({ weeks: [KW50], status: zeitbefundStatusAus(IST), ln: LN, heute: "2027-02-01" })).toEqual([]);   // hors fenêtre (4 semaines)
-    for (const [status, ln] of [[undefined, LN], [zeitbefundStatusAus(IST), undefined], [null, LN], [zeitbefundStatusAus(IST), null]]) {
-      expect(lnZeitbefundOffenQuelle({ weeks: [KW50], status, ln, heute: HEUTE })).toBe(undefined);   // pas lu / refusé : se tait
+    for (const [status, ln] of [[undefined, LN], [zeitbefundStatusAus(IST), undefined]]) {
+      expect(lnZeitbefundOffenQuelle({ weeks: [KW50], status, ln, heute: HEUTE })).toBe(undefined);   // pas encore lu : se tait
+    }
+    for (const [status, ln] of [[null, LN], [zeitbefundStatusAus(IST), null]]) {
+      expect(lnZeitbefundOffenQuelle({ weeks: [KW50], status, ln, heute: HEUTE })).toBe(null);   // refusé / tombé : « nicht gemessen » (DOK 14.12)
     }
   });
   const welt = () => ({ jetzt: `${HEUTE}T10:00:00.000Z`, lnZeitbefundOffen: lnZeitbefundOffenQuelle({ weeks: [KW50], status: zeitbefundStatusAus(IST), ln: LN, heute: HEUTE }) });
@@ -146,6 +149,10 @@ describe("n°282 · le Zeitbefund dans la boucle LN (concept:zeitbefund_ln_1214)
     expect(f[0]).toMatchObject({ besitzer: "lnb", text: "Zeitbefund offen — LN erst nach Freigabe versenden" });
     expect(zaehlerFuerMenue("lnb", welt())).toEqual(ohne);
     expect(entscheidungen({ jetzt: `${HEUTE}T10:00:00.000Z` }).filter((e) => e.regel === ZEITBEFUND_LN_REGEL)).toEqual([]);
+    const refus = entscheidungen({ jetzt: `${HEUTE}T10:00:00.000Z`, lnZeitbefundOffen: lnZeitbefundOffenQuelle({ weeks: [KW50], status: null, ln: LN, heute: HEUTE }) })
+      .filter((e) => e.regel === ZEITBEFUND_LN_REGEL);
+    expect(refus.length).toBe(1);
+    expect(refus[0].nichtGemessen).toBe(true);   // lecture de state:ist refusée : « nicht gemessen », jamais un silence
   });
   it("⑨ la boucle LN : AUS l'objectif d'hier (le même objet) ; AN « LN der Woche … versendet » lit le Zeitbefund", () => {
     const zl = PROFIL_REGELKREISE.lnb.ziele.find((z) => z.id === "ln_3t");
