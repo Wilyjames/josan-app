@@ -56,6 +56,7 @@ describe("BandPremium — groupe 1 clé AN, rien clé AUS", () => {
     it(`① clé AN, ${breite}, ${dunkel ? "sombre" : "clair"}`, async () => {
       const p = await seite(`an=1${dunkel ? "&dark=1" : ""}`, breite);
       const m = await zaehlen(p);
+      expect(await p.evaluate(() => document.getElementById("root").dataset.schrift)).toBe("inter");   // la vraie police, vérifiée
       expect([m.gehandelt, m.lebendig, m.faden]).toEqual([1, 2, 2]);
       expect(m.text).toContain("Vom Zwilling erledigt: Einweisung angefordert");
       expect(await lesbar(p, "[data-geste='gehandelt']")).toBeGreaterThanOrEqual(4.5);
