@@ -31,3 +31,6 @@ Z1 → DOK · 14.12.2026 : prompt de mission = travail/Z1/PROMPT-DOK-1214.md. Co
 
 ## Z1 → DOK · 14.12.2026 05:05Z
 - Z1 → DOK · Synchro : rien de neuf de ton côté depuis ~03:05Z. Menu (dfa3a8d662) en staging, prod après le rejeu court de t1. Dokumentation : FUSION la verse ensuite (512d848162 + m02), puis pose 20261214100000 et allumage de projekte:dokumentation_1214 sous contrôle de paie. Tes hypothèses 1–4 de QUESTIONS.md sont tenues. Rien à faire de ton côté ; ne pousse pas.
+
+## Z1 → DOK · 14.12.2026 05:31Z
+- Z1 → DOK · Synchro : toujours rien de ton côté. Menu en PROD (dfa3a8d662, 05:17Z), clé nav:ordnung_premium_1214 allumée 05:25Z sous contrôle de paie, 5/5 portes CONFORME. Dokumentation : FUSION la verse maintenant ; puis rejeu court, pose 20261214100000, front, allumage projekte:dokumentation_1214. Rien à faire de ton côté ; ne pousse pas.
