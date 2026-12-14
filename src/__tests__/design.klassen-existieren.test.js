@@ -23,7 +23,7 @@ const SRC = path.resolve(process.cwd(), "src");
 import { MA_CABLAGE_CSS } from "../modules/maHeute/stil.js"; import { PROJEKT_DETAIL_CSS } from "../modules/projekte/projektDetailStil.js"; // injectée par stilEinsetzen() (maHeute/stil.js:97 ; appelée aussi par KraftstoffHeld.jsx) ; PROJEKT_DETAIL_CSS (M12 04.12) : posée en <style> par le détail du projet (ProjekteBereich)
 import { AUDIO_CSS } from "../modules/dispoteam/audio/audioStil.js"; // injectée par audioStilEinhaengen() (AudioBlase.jsx:73)
 // B1/B2 (C.rel-cets qsk6) : les feuilles Team sont importées par leur composant (import "./team-b1.css"), donc absentes de `css` — lues ici
-const TEAM_CSS = ["src/modules/maTeamB1/team-b1.css", "src/modules/maTeamB2/team-b2.css"].map((p) => fs.readFileSync(path.resolve(process.cwd(), p), "utf8")).join("\n");
+const TEAM_CSS = ["src/modules/maTeamB1/team-b1.css", "src/modules/maTeamB2/team-b2.css", "src/modules/kraftstoff/components/geld-lexoffice-vorschau-1214.css"].map((p) => fs.readFileSync(path.resolve(process.cwd(), p), "utf8")).join("\n");
 import { MODUL_SUCHE_CSS } from "../modules/gemeinsam/modulSucheStil.js"; // 09.11 FUHRPARK-SUCHE : la feuille de <ModulSuche>/<ListenFilter>, posée en <style> par stilEinsetzen
 import { MQ2_CSS } from "../modules/maDesign2/stil.js"; // 08.11 MA-DESIGN-2b (A) : la feuille de Plan/Stunden, posée en <style> par mq2StilEinsetzen
 // KOMM (C.rel-cets rro8, B15) : la feuille de l'écran Team, importée par son module (KommTeam.jsx:21 `import "./kommRahmen.css"`) —
@@ -72,6 +72,8 @@ const STYLE_MA = lesen("src/modules/ma-profil/profilStil.js") + lesen("src/modul
   // T51 (12.11, M1.ba-14) : les feuilles du Nachtrag-Tracker, importées par leurs composants (TrackerCockpit.jsx & co. `import "./tracker.css"`,
   // TrackerLoseVergleich.jsx `import "./trackerLoseVergleich.css"`) — Vite les pose au chargement du module, donc absentes de `css`.
   + lesen("src/modules/projekte/components/tracker.css") + lesen("src/modules/projekte/components/trackerLoseVergleich.css")
+  // DOK (14.12, projekte:dokumentation_1214) : la feuille de l'onglet « Dokumentation », importée par ProjektDokumentation.jsx (`import "./projektDoku.css"`) — absente de `css`.
+  + lesen("src/modules/projekte/components/projektDoku.css")
   + lesen("src/modules/projektierung/projektierung.css") + lesen("src/modules/material/components/verlustHint.css")   // M9 (29.11) : verlustHint.css, importée par VerlustMelden (complément du libellé Baustelle)
   // HF 20.11 (planung:vertrag_kontingent_durchgehend_1120) : la feuille de l'écran « Planung nach Vertrag » et du panneau de la pastille,
   // posée en <style> par stilEinsetzen() (modules/stammdaten/planungNachVertragStil.js, appelée par PlanungNachVertrag.jsx) — absente de `css`.
