@@ -8,7 +8,7 @@
 // ============================================================
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
-import { refus5Text, wertText, schwelleText, grenzenOk, wann, STUFE5_MARKE } from "./stand.js";
+import { refus5Text, wertText, schwelleText, grenzenOk, grenzenGrund, wann, STUFE5_MARKE } from "./stand.js";
 
 
 const CSS5 = `
@@ -99,7 +99,7 @@ export function Stufe5Zeile({ z, s5, melden = () => {}, nachher = () => {}, nurL
         </div>
       ) : null}
       <div className="zs5-reihe">
-        {zeigeGrenzen ? <button type="button" className="zrg-knopf" data-haupt="" disabled={laeuft || !ok} onClick={speichern}>{tt(aktiv ? "Grenzen speichern" : "Stufe 5 einschalten")}</button> : null}
+        {zeigeGrenzen ? <button type="button" className="zrg-knopf" data-haupt="" disabled={laeuft || !ok} title={laeuft ? tt("Wird gespeichert …") : !ok ? tt(grenzenGrund(min, max, einheit)) : undefined} onClick={speichern}>{tt(aktiv ? "Grenzen speichern" : "Stufe 5 einschalten")}</button> : null}
         {darfSetzen && aktiv && !offen ? <button type="button" className="zrg-knopf" disabled={laeuft} onClick={() => setOffen(true)}>{tt("Grenzen ändern")}</button> : null}
         {kannZurueck ? <button type="button" className="zrg-knopf" disabled={laeuft} onClick={zurueck}>{tt("Rückgängig")}</button> : null}
         {!aktiv && darfSetzen && !bereit ? <span className="zs5-leise">{tt("Erst mit Stufe 4 und ausreichend gemessenem Verlauf.")}</span> : null}

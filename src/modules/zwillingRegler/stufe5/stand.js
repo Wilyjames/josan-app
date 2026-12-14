@@ -85,6 +85,16 @@ export function grenzenOk(min, max, einheit) {
   return Number.isInteger(min) && Number.isInteger(max) && min >= 1 && max <= kappe && min <= max;
 }
 
+/** Le motif réel quand grenzenOk refuse (title du bouton, audit-knopf-ohne-grund) — la première règle violée, dans l'ordre de grenzenOk ; « » si les limites passent. */
+export function grenzenGrund(min, max, einheit) {
+  const kappe = einheit === "stunden" ? 720 : 90;
+  if (!Number.isInteger(min) || !Number.isInteger(max)) return "Grenzen nur in ganzen Werten";
+  if (min < 1) return "Das Minimum muss mindestens 1 sein";
+  if (max > kappe) return einheit === "stunden" ? "Das Maximum darf höchstens 720 Stunden sein" : "Das Maximum darf höchstens 90 Tage sein";
+  if (min > max) return "Das Minimum liegt über dem Maximum";
+  return "";
+}
+
 /** La date courte : « 13.12., 09:40 ». */
 export function wann(iso) {
   try {
