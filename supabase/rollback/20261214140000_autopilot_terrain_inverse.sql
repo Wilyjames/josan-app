@@ -1,6 +1,7 @@
--- INVERSE de 20261214140000_autopilot_terrain.sql (AUTO-TERRAIN, 14.12.2026) — sans effacement.
--- ① team_anforderung_auto_erinnern reprend son corps d'origine (20261108203000), à l'octet ; ② la garde des clés rend toujours false : le lauf rend { "aus": true } sans rien écrire,
--- Einspruch et lecture rendent 55000 ; ③ le journal et ses lignes restent (Spur des Akts), aucun accès direct.
+-- INVERSE de 20261214140000_autopilot_terrain.sql (AUTO-TERRAIN, 14.12.2026) — sans effacement de données.
+-- ① team_anforderung_auto_erinnern reprend son corps d'origine (20261108203000), à l'octet ; ② les 8 fonctions NÉES
+-- dans 140000 sont retirées (drop function, comme les autres lots AUTO : garde g6 N3) ; ③ le journal et ses lignes
+-- restent (Spur des Akts ; aucun DELETE, aucun drop table), sans accès direct (RLS, aucune policy).
 do $t$
 begin
   if to_regprocedure('cron.unschedule(text)') is not null
@@ -11,13 +12,6 @@ begin
   end if;
 end
 $t$;
-
-create or replace function public.autopilot_terrain_1214_an()
-returns boolean language sql stable security definer set search_path = '' as $$
-  select false;
-$$;
-revoke all on function public.autopilot_terrain_1214_an() from public, anon, authenticated;
-grant execute on function public.autopilot_terrain_1214_an() to service_role;
 
 -- ① le corps d'origine de la relance (20261108203000, l.493-533), à l'octet
 create or replace function public.team_anforderung_auto_erinnern()
@@ -61,3 +55,13 @@ begin
 end $$;
 revoke execute on function public.team_anforderung_auto_erinnern() from public, anon, authenticated;
 grant execute on function public.team_anforderung_auto_erinnern() to service_role;
+
+-- ② les fonctions nées dans 140000 (après ①, qui ne les appelle plus)
+drop function if exists public.autopilot_terrain_1214_takt();
+drop function if exists public.autopilot_terrain_1214_heute();
+drop function if exists public.autopilot_terrain_1214_einspruch(bigint);
+drop function if exists public.autopilot_terrain_1214_lauf(timestamptz);
+drop function if exists public.autopilot_terrain_1214_darf(int);
+drop function if exists public.autopilot_terrain_1214_regel(text);
+drop function if exists public.autopilot_terrain_1214_grenze(text, int);
+drop function if exists public.autopilot_terrain_1214_an();
