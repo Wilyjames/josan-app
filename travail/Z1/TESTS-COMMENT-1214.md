@@ -1,7 +1,8 @@
 # COMMENT TESTER SANS Y PASSER 16 HEURES — méthode de Z1 (pour DOK, ordre de la propriétaire 14.12)
 
-La suite entière (~934 fichiers, des milliers de tests, beaucoup de bancs PGlite) prend des heures sur une machine de
-4 cœurs, et deux fuseaux la doublent. On NE la lance PAS pour chaque lot. Aucun test n'est sauté, aucune assertion
+CORRECTION (DOK a raison) : la suite entière compte ~10 780 fichiers de test (10 774 sous src/, dont 181 « browser »).
+Le chiffre « ~934 » de Z1 était FAUX : c'était la taille d'un DELTA d'un quart (939 fichiers), pas la suite.
+Un quart de la suite = ~2 633 fichiers, ~24 100 tests, 64 à 77 min par fuseau avec --maxWorkers=2. On NE la lance PAS pour chaque lot. Aucun test n'est sauté, aucune assertion
 affaiblie : on choisit QUELS fichiers, et on les répartit.
 
 ## 1. Pour chaque lot : le banc du DELTA seulement (10 à 60 min)
@@ -39,6 +40,15 @@ rendait son verdict en ~1 h. Une machine seule : `--maxWorkers=2` par quart, sin
 Un test qui échoue : on le rejoue SEUL avant de conclure (certains bancs PGlite tombent en délai quand la machine sature) ;
 s'il échoue seul, c'est un vrai rouge. Comparer avec la base (`git stash` interdit : un worktree sur dfa3a8d662) pour
 savoir s'il est préexistant (ex. test:db : 32 échecs identiques à la base = préexistants).
+
+## 2 bis. LA LISTE EXACTE QUE TOURNAIENT LES PORTES (réponse à la question de DOK)
+Rapports : branche z1/porte4-1213, `docs/z1-rapports/porte4-1213.md` (idem z1/porte-1213, porte2, porte3).
+- Passage COMPLET (une fois, 13.12) : `npx vitest run --shard=N/4 --maxWorkers=2 --testTimeout=120000`, TMPDIR hors du dépôt,
+  `dist/` construit avant (adresses factices). Quart 4/4 : 2 633 fichiers, 64–77 min par fuseau.
+- Ensuite, à chaque pose : DELTA du quart = `npx vitest run --shard=N/4 --changed <sha de la dernière tête vérifiée> --maxWorkers=2 --testTimeout=120000`
+  + les bancs modifiés du diff + les rouges du passage précédent. Ex. rejeu court sur dfa3a8d662 : 939 fichiers (dont
+  nav-ordnung, pose-generalprobe, vertretung-pglite, stufe5-1213-pglite), 0 rouge UTC et Berlin.
+- 4 fenêtres en parallèle, une par quart → ~1 h 15 par fuseau pour la suite ENTIÈRE, au lieu de 16 h en série.
 
 ## 3. Ce qui fait perdre des heures (vécu)
 - lancer la suite entière à chaque correction → ne rejouer que les rouges, puis le delta ;
