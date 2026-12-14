@@ -7,7 +7,7 @@
 //   ⑤ A2 : sans Einspruch, retirée seule après 24 h (cloches retirées, Verlauf serveur) ; répondue entre-temps → hinfaellig
 //   ⑥ plafond 3 cloches / destinataire / jour ; types d'autres fenêtres jamais touchés
 //   ⑦ droits : lauf service_role seulement ; anon refusé
-//   ⑧ inverse : lauf { aus: true } même clés AN, journal intact
+//   ⑧ inverse : les 8 fonctions nées ici retirées (g6 N3), journal intact, relance d'origine rendue
 //  DONNÉES INVENTÉES (comptes de banc _welt.js) ; aucune personne réelle, aucune donnée de paie.
 // ============================================================
 import fs from "node:fs";
@@ -21,6 +21,17 @@ const MIGRATION = "20261214140000_autopilot_terrain.sql";
 const lies = (f) => fs.readFileSync(path.join(process.cwd(), f), "utf8");
 const MIG = lies(`supabase/migrations/${MIGRATION}`);
 const INV = lies(`supabase/rollback/${MIGRATION.replace(".sql", "_inverse.sql")}`);
+const MIG2_HEUTE = null;
+const ohneKomm = (s) => s.split("\n").filter((l) => !l.trim().startsWith("--")).join("\n");
+// L'inverse (garde g6 N3, FUSION 14.12) : aucune donnée effacée ; seuls des « drop function », EXACTEMENT les fonctions nées ici.
+const geboren = (sql) => [...ohneKomm(sql).matchAll(/create or replace function public\.(autopilot_terrain_1214_\w+)\(/g)].map((m) => m[1]);
+const gedroppt = (sql) => [...ohneKomm(sql).matchAll(/drop function if exists public\.(\w+)\(/g)].map((m) => m[1]);
+function inverseStreng(inv, mig) {
+  const code = ohneKomm(inv);
+  expect(code).not.toMatch(/\b(delete|truncate)\b/i);
+  expect(code.match(/\bdrop\s+\w+/gi) || []).toEqual(gedroppt(inv).map(() => "drop function"));   // jamais drop table / index / policy
+  expect([...new Set(gedroppt(inv))].sort()).toEqual([...new Set(geboren(mig))].filter((n) => !(mig === MIG2_HEUTE && n === "autopilot_terrain_1214_heute")).sort());
+}
 const sub = (k) => KONTEN[k].sub;
 let W;
 let q;
@@ -71,7 +82,8 @@ describe("① le fichier", () => {
     expect(code).not.toMatch(/\b(drop|truncate)\b/i);
     expect(code).not.toMatch(/lohn|lohnsaetze|kvs:|state:ist|abwesenheit|vorschuss/i);
     expect(code).toContain("alter table public.autopilot_terrain_1214_journal enable row level security");
-    expect(INV).not.toMatch(/\b(delete|drop|truncate)\b/i);
+    inverseStreng(INV, MIG);
+    expect(geboren(MIG)).toHaveLength(8);
     const k = await q("select klasse from public.tabellen_klassen where tabelle = 'autopilot_terrain_1214_journal'");
     expect(k).toEqual([{ klasse: "system" }]);
     const sd = await q(`select proname, prosecdef, proconfig from pg_proc where proname like 'autopilot_terrain_1214_%' order by 1`);
@@ -165,11 +177,14 @@ describe("⑦ droits", () => {
 });
 
 describe("⑧ inverse", () => {
-  it("clés AN, inverse posé : lauf { aus: true }, journal intact", async () => {
+  it("inverse posé : les fonctions nées ici retirées, journal intact, relance d'origine rendue (et elle tourne)", async () => {
     const vor = (await q("select count(*)::int n from public.autopilot_terrain_1214_journal"))[0].n;
     await W.exec(INV);
-    await anforderung("banc-inv", "checkliste", "einsatzleiter", ["ma"], 30);
-    expect(await lauf(new Date().toISOString())).toEqual({ aus: true });
+    expect(await q("select proname from pg_proc where proname = any($1::text[])", [geboren(MIG)])).toEqual([]);
     expect((await q("select count(*)::int n from public.autopilot_terrain_1214_journal"))[0].n).toBe(vor);
+    const src = (await q("select prosrc from pg_proc where proname = 'team_anforderung_auto_erinnern'"))[0].prosrc;
+    expect(src).not.toMatch(/autopilot_terrain/);
+    await anforderung("banc-inv", "checkliste", "einsatzleiter", ["ma"], 30);
+    expect(await als("service", "select public.team_anforderung_auto_erinnern() r")).toEqual(expect.any(Number));
   });
 });

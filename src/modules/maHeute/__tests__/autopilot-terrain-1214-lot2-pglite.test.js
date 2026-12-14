@@ -12,7 +12,7 @@
 //   ④d le Takt : le job existant appelle autopilot_terrain_1214_takt ; aucun pg_cron propre
 //   ⑤ écran : heute_automatisch = mes gestes ; tout le domaine pour qui écrit le plan
 //   ⑥ droits : lauf B service_role seulement
-//   ⑦ inverse : lauf B { aus: true } même clés AN, journal intact
+//   ⑦ inverse : les 7 fonctions du lot 2 retirées (g6 N3), heute() au corps de naissance, lot 1 et journal intacts
 //  DONNÉES INVENTÉES (comptes de banc _welt.js) ; aucune personne réelle, aucune donnée de paie.
 // ============================================================
 import fs from "node:fs";
@@ -26,6 +26,17 @@ const MIGRATION = "20261214140100_autopilot_terrain_lot2.sql";
 const lies = (f) => fs.readFileSync(path.join(process.cwd(), f), "utf8");
 const MIG = lies(`supabase/migrations/${MIGRATION}`);
 const INV = lies(`supabase/rollback/${MIGRATION.replace(".sql", "_inverse.sql")}`);
+const MIG2_HEUTE = MIG;   // heute() est née dans 140000 : ici, l'inverse la RÉTABLIT (corps de naissance), il ne la retire pas
+const ohneKomm = (s) => s.split("\n").filter((l) => !l.trim().startsWith("--")).join("\n");
+// L'inverse (garde g6 N3, FUSION 14.12) : aucune donnée effacée ; seuls des « drop function », EXACTEMENT les fonctions nées ici.
+const geboren = (sql) => [...ohneKomm(sql).matchAll(/create or replace function public\.(autopilot_terrain_1214_\w+)\(/g)].map((m) => m[1]);
+const gedroppt = (sql) => [...ohneKomm(sql).matchAll(/drop function if exists public\.(\w+)\(/g)].map((m) => m[1]);
+function inverseStreng(inv, mig) {
+  const code = ohneKomm(inv);
+  expect(code).not.toMatch(/\b(delete|truncate)\b/i);
+  expect(code.match(/\bdrop\s+\w+/gi) || []).toEqual(gedroppt(inv).map(() => "drop function"));   // jamais drop table / index / policy
+  expect([...new Set(gedroppt(inv))].sort()).toEqual([...new Set(geboren(mig))].filter((n) => !(mig === MIG2_HEUTE && n === "autopilot_terrain_1214_heute")).sort());
+}
 const sub = (k) => KONTEN[k].sub;
 let W;
 let q;
@@ -98,7 +109,8 @@ describe("① le fichier", () => {
     // la seule clé KV lue : state:msgs (les Absagen), en lecture
     expect(code.match(/app_state[^;]*/g)).toEqual(["app_state s where s.key = 'state:msgs'"]);
     expect(code).not.toMatch(/(update|insert into)\s+public\.(app_state|mitteilungen)/i);
-    expect(INV).not.toMatch(/\b(delete|drop|truncate)\b/i);
+    inverseStreng(INV, MIG);
+    expect(gedroppt(INV)).toHaveLength(7);
     const sd = await q(`select prosecdef, proconfig from pg_proc where proname = 'autopilot_terrain_1214_lauf_b'`);
     expect(sd).toEqual([{ prosecdef: true, proconfig: ['search_path=""'] }]);
   });
@@ -322,11 +334,19 @@ describe("⑥b la ligne de réglage et le niveau d'AUTO", () => {
 });
 
 describe("⑦ inverse", () => {
-  it("clés AN, inverse posé : lauf B { aus: true }, journal intact", async () => {
+  it("inverse posé : les 7 fonctions du lot 2 retirées, heute() au corps de 140000 à l'octet, lot 1 intact, journal intact", async () => {
     const vor = (await q("select count(*)::int n from public.autopilot_terrain_1214_journal"))[0].n;
     await W.exec(INV);
+    expect(await q("select proname from pg_proc where proname = any($1::text[])", [gedroppt(INV)])).toEqual([]);
+    const M140 = lies("supabase/migrations/20261214140000_autopilot_terrain.sql");
+    const i = M140.indexOf("create or replace function public.autopilot_terrain_1214_heute()");
+    const geburt = M140.slice(M140.indexOf("as $$", i) + 5, M140.indexOf("$$;", i));
+    expect((await q("select prosrc from pg_proc where proname = 'autopilot_terrain_1214_heute'"))[0].prosrc).toBe(geburt);
+    expect((await q("select count(*)::int n from pg_proc where proname like 'autopilot_terrain_1214_%'"))[0].n).toBe(8);
     await meldung("banc-inv", "ma_absage", "dispo:einsatzleiter", 150);
-    expect(await laufB(um(60))).toEqual({ aus: true });
+    const t = await als("service", "select public.autopilot_terrain_1214_takt() r");   // le Takt tourne sans le lot 2
+    expect(t.lauf).toEqual(expect.objectContaining({ aus: false }));
+    expect(t).not.toHaveProperty("lauf_b");
     expect((await q("select count(*)::int n from public.autopilot_terrain_1214_journal"))[0].n).toBe(vor);
   });
 });

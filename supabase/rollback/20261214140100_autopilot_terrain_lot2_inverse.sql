@@ -1,6 +1,7 @@
--- INVERSE de 20261214140100_autopilot_terrain_lot2.sql (AUTO-TERRAIN lot 2, 14.12.2026) — sans effacement.
--- ① le Takt B est désarmé ; ② le lauf B rend toujours { "aus": true } sans rien lire ni écrire ;
--- ③ autopilot_terrain_1214_heute reprend le corps du lot 1 (mes gestes seulement) ; ④ le journal et ses lignes restent.
+-- INVERSE de 20261214140100_autopilot_terrain_lot2.sql (AUTO-TERRAIN lot 2, 14.12.2026) — sans effacement de données.
+-- ① le Takt B est désarmé ; ② les 7 fonctions NÉES dans 140100 sont retirées (drop function, comme les autres lots AUTO :
+-- garde g6 N3) ; ③ autopilot_terrain_1214_heute (née dans 140000) reprend son corps de naissance, à l'octet ;
+-- ④ le journal, ses lignes et la valeur app_config de l'interrupteur GF restent (aucun DELETE).
 do $t$
 begin
   if to_regprocedure('cron.unschedule(text)') is not null
@@ -12,12 +13,13 @@ begin
 end
 $t$;
 
-create or replace function public.autopilot_terrain_1214_lauf_b(p_jetzt timestamptz default now())
-returns jsonb language sql volatile security definer set search_path = '' as $$
-  select jsonb_build_object('aus', true);
-$$;
-revoke all on function public.autopilot_terrain_1214_lauf_b(timestamptz) from public, anon, authenticated;
-grant execute on function public.autopilot_terrain_1214_lauf_b(timestamptz) to service_role;
+drop function if exists public.autopilot_terrain_1214_lauf_b(timestamptz);
+drop function if exists public.autopilot_terrain_1214_meldung_gf_lesen();
+drop function if exists public.autopilot_terrain_1214_meldung_gf_setzen(boolean);
+drop function if exists public.autopilot_terrain_1214_meldung_gf_an();
+drop function if exists public.autopilot_terrain_1214_ist_gf(uuid);
+drop function if exists public.autopilot_terrain_1214_absagen(timestamptz);
+drop function if exists public.autopilot_terrain_1214_vertretung(text, date);
 
 create or replace function public.autopilot_terrain_1214_heute()
 returns jsonb
