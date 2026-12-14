@@ -17,7 +17,7 @@
 //  Styles : jetons du thème en ligne + classes existantes (tb-knopf, tb-knopf-prim, tb-hinweis, tb-fehler, kf-chip) ;
 //  aucune feuille neuve. Aucun identifiant technique ni nom de personne dans le DOM du Cockpit (bancs).
 // ============================================================
-import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react"; import AutopilotKarte from "./AutopilotKarte.jsx"; import { AUTOPILOT_TEXT } from "../netzCockpit.js";
 import { Zp, ZpAktion } from "../../zwillingRegler/premium/Teile.jsx";   // HF4 : le repli expert (kit commun)
 import { tt } from "../../../i18n.js";
 import { istFehler } from "../repository.js";
@@ -367,12 +367,12 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
           <p style={{ ...S.satz, fontSize: "var(--t-kopf)" }} data-cockpit-satz="">{laedt && !start ? tt(T.laedt) : tt(sicht.satz)}</p>
         </div>
         <div style={{ display: "grid", gap: "var(--sp-2)", gridTemplateColumns: "repeat(auto-fit, minmax(72px, 1fr))", minWidth: 0 }} data-cockpit="zahlen" aria-hidden="true">
-          {zahl(sicht.zahlen.erledigt, "Heute erledigt")}
+          {zahl(sicht.zahlen.erledigt, sicht.autopilot ? AUTOPILOT_TEXT.erledigt : "Heute erledigt")}
           {zahl(sicht.gelesen && sicht.gelesen.warten === false && !sicht.warten.length ? "–" : sicht.zahlen.warten, "Wartet auf dich")}
           {zahl(sicht.zahlen.probleme, "Probleme")}
         </div>
         <p data-cockpit-zeile="" style={S.nurVorlesen}>
-          {tt("Heute erledigt")}: {sicht.zahlen.erledigt} · {tt("Wartet auf dich")}: {sicht.gelesen && sicht.gelesen.warten === false && !sicht.warten.length ? "–" : sicht.zahlen.warten} · {tt("Probleme")}: {sicht.zahlen.probleme}</p>
+          {tt(sicht.autopilot ? AUTOPILOT_TEXT.erledigt : "Heute erledigt")}: {sicht.zahlen.erledigt} · {tt("Wartet auf dich")}: {sicht.gelesen && sicht.gelesen.warten === false && !sicht.warten.length ? "–" : sicht.zahlen.warten} · {tt("Probleme")}: {sicht.zahlen.probleme}</p>
       </div>)}
 
       <div aria-live="polite" aria-atomic="true">
@@ -397,7 +397,7 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
               {eintraege.map((k) => { if (k.gruppe) return gruppeKarte(k); const nach = k.quelle === "vorschlag" && gestartetOhneEntscheidung(k.roh && k.roh.id); return (   // r3 : démarré, décision pas écrite
                 <li key={k.key} style={{ ...S.karte, ...S.spalte }} data-cockpit-karte="warten" data-quelle={k.quelle}>
                   <div style={S.zeile}><span aria-hidden="true" style={S.ic}>{netzIc(k.ic, li, { solo: true })}</span><p style={S.satz}>{k.satz}</p></div>
-                  {k.anlass ? <p style={S.text}>{tt("Anlass")}: {k.anlass}</p> : null}
+                  {k.anlass ? <p style={S.text}>{tt("Anlass")}: {k.anlass}</p> : null}{k.autopilotText ? <p style={S.text} data-cockpit-autopilot={k.autopilotGrund}>{tt(k.autopilotText)}</p> : null}
                   {k.kontext ? <p style={{ ...S.text, fontWeight: 700 }} data-cockpit-kontext="">{k.kontext}</p> : null}{/* M3 (08.12) : clé AN seulement (AUS : jamais de kontext) */}
                   {stufeChip(k.stufe)}
                   <p style={S.text}>{netzIc("✅ ", li)}{tt(k.jaFolge)}<br />{netzIc("✋ ", li)}{tt(k.neinFolge)}</p>
@@ -511,7 +511,7 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
       {frage && frage.art === "folgen" ? <Bestaetigen titel={tt(FRAGE.folgen_titel)} text={tt(FRAGE.folgen_text)} okLabel={tt(FRAGE.folgen_ok)} gefahr ic={netzIc("🧱", li)}
         onOk={() => { const ref = frage.ref; setFrage(null); motor(ref, "nicht_mehr_verfolgen", tt("Der Schritt wird nicht mehr verfolgt.")); }} onAbbrechen={() => setFrage(null)} /> : null}
       {wie ? <HilfeBlatt titel={tt(T.wie_link)} okLabel={tt(FRAGE.wie_ok)} onZu={() => setWie(false)} /> : null}
-      {!eineSeiteRueckbauAn(ich && ich.drole) && an.steuerung === true && pauseFragtAn() ? <NetzPauseFragtKarte onFertig={laden} /> : null}{/* M10-A10 (04.12) T11 : ⏸ = tout à « fragt vorher » (réel), ▶ = l'état d'avant, à l'identique — clé netz:pause_fragt_1204, droit de la Steuerung (AUS : rien) */}{/* M10-A1 intégration 5 : montage déplacé en DERNIER enfant de la section (était après la carte « Steuern ») — sinon la place de chaque carte suivante change (WasWaereKarte « section/10 » → « 11 ») et les empreintes AUS de T9 (aus-klick) rougissent */}{an.steuerung === true && eineSeiteRueckbauAn(ich && ich.drole) ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-cockpit-erweitert="">{tt(ERWEITERT_TEXT.hinweis)}</p> : null}{/* Z1 E8 (13.12) : les réglages du Netz sont au Regler, Übersicht › Erweitert (AUS : rien, dernier enfant) */}
+      {!eineSeiteRueckbauAn(ich && ich.drole) && an.steuerung === true && pauseFragtAn() ? <NetzPauseFragtKarte onFertig={laden} /> : null}{/* M10-A10 (04.12) T11 : ⏸ = tout à « fragt vorher » (réel), ▶ = l'état d'avant, à l'identique — clé netz:pause_fragt_1204, droit de la Steuerung (AUS : rien) */}{/* M10-A1 intégration 5 : montage déplacé en DERNIER enfant de la section (était après la carte « Steuern ») — sinon la place de chaque carte suivante change (WasWaereKarte « section/10 » → « 11 ») et les empreintes AUS de T9 (aus-klick) rougissent */}{an.steuerung === true && eineSeiteRueckbauAn(ich && ich.drole) ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-cockpit-erweitert="">{tt(ERWEITERT_TEXT.hinweis)}</p> : null}{/* Z1 E8 (13.12) : les réglages du Netz sont au Regler, Übersicht › Erweitert (AUS : rien, dernier enfant) */}{sicht.autopilot ? <AutopilotKarte autopilot={sicht.autopilot} /> : null}{/* Z1 AUTO-1214 : clé maîtresse ; DERNIER enfant (AUS : aucun chemin de rendu ne bouge) */}
     </section>
   );
 }

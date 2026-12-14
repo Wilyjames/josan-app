@@ -282,7 +282,7 @@ export function netzLauf({ lage = {}, register = [], vorschlaege = [], t2 = null
     // M10 (04.12) lot T2 (B05) : la fin « urlaub-storno:<id> » vaut pour le départ « antrag:<id> » (correspondance explicite) (hier : —)
     const bezug = bezugAn && f.quelle === QUELLE.GLOCKE && f.typ === "urlaub_storniert" ? urlaubStornoBezug(f.objekt) : null;
     for (const p of r.vorschlaege) {
-      if (f.quelle === QUELLE.REGEL && !p.draht) continue;   // M10 (04.12) lot T2 : une règle du serveur ne vaut que par ses LIENS (pas de « melden » dérivé de l'Aufgabe) (hier : aucune règle au serveur)
+      if (f.quelle === QUELLE.REGEL && (!p.draht || (p.tun === "melden" && !laeuft(p.ablauf, p.anlass, f.objekt)))) continue;   // M10 (04.12) lot T2 : une règle du serveur ne vaut que par ses LIENS (pas de « melden » dérivé de l'Aufgabe) (hier : aucune règle au serveur)   // AUTO-1214 (14.12, DOK) : un « melden » de règle seulement sur l'Ablauf qui TOURNE pour cet objet (relance NK)
       if (p.tun === "starten" && laeuft(p.ablauf, p.anlass, f.objekt)) continue;
       // D2 (B08) : clore un Ablauf qui ne tourne pas pour cet objet n'a pas de sens — pas de proposition
       if (p.tun === "beenden" && !laeuft(p.ablauf, p.anlass, f.objekt) && !(bezug && laeuft(p.ablauf, "", bezug))) continue;   // M10 (04.12) lot T2 : + le bezug (hier : sans)

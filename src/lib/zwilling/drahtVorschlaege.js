@@ -335,7 +335,7 @@ export const T2_KETTEN = Object.freeze(["aufnahme", "erneuerung_nachweis"]);
 /** Les règles de la file calculées en SQL (groupe « regel »). nachweis_laeuft_ab, pflicht_vor_einsatz et ma_nicht_planbar ne
  *  se calculent pas proprement en SQL (plan, pièces, qualifications, Stamm de paie) ; ln_fehlt et kraftstoff_offen : modules
  *  interdits à ce lot (voir la fiche netz-regel-server-1204.md). */
-export const T2_REGELN = Object.freeze(["tausch_offen"]);
+export const T2_REGELN = Object.freeze(["tausch_offen", "nk_frist_ueberschritten", "nk_wirksamkeit_offen"]);   // AUTO-1214 (14.12, DOK) : + les deux files NK d'AUTO-VERW (20261214120700 ; liens S110/S111, drahtNkVerw1214.js) (hier : tausch_offen seul)
 
 /**
  * LE REGISTRE DES DÉMARREURS SERVEUR (lot T2) : chaque départ, sa source, son lien (validé D1 : « ja »), son Ablauf, sa clé et

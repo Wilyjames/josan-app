@@ -25,7 +25,7 @@ export function reactMock(vrai) {
     const z = welt.speicher.get(zelle(() => ({ deps: null, auf: null, nie: true })));
     if (z.nie || !deps || !depsGleich(z.deps, deps)) { z.nie = false; z.deps = deps || null; welt.effekte.push(() => { if (z.auf) z.auf(); z.auf = fn() || null; }); }
   };
-  const api = { ...vrai, useState, useRef, useMemo, useEffect, useLayoutEffect: useEffect,
+  const api = { ...vrai, useState, useRef, useMemo, useEffect, useLayoutEffect: useEffect, useInsertionEffect: useEffect,   /* AUTO-1214 : comme useLayoutEffect (ZpStil) */
     useCallback: (fn, deps) => useMemo(() => fn, deps), useId: () => "id" + zelle(() => ({})),
     useSyncExternalStore: (_s, get) => get(), useReducer: undefined };
   return { ...api, default: { ...(vrai.default || vrai), ...api } };
