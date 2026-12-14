@@ -48,7 +48,7 @@ grant execute on function public.ln_autopilot_1214_an() to authenticated, servic
 -- ② la table ------------------------------------------------------------------------------------------------------------
 create table if not exists public.ln_autopilot_vorgaenge (
   id               bigint generated always as identity primary key,
-  art              text not null check (art in ('anfrage_erstanforderung', 'anfrage_erinnerung', 'versand_nachholen')),
+  art              text not null check (art in ('anfrage_erstanforderung', 'anfrage_erinnerung')),
   schluessel       text not null check (schluessel ~ '^[A-Za-z0-9_.:|-]{1,200}$'),
   katalog_id       text not null check (katalog_id ~ '^[0-9a-f]{10}$'),
   sofort           boolean not null,
@@ -99,7 +99,6 @@ returns jsonb language sql immutable set search_path = '' as $$
   select case p_art
     when 'anfrage_erstanforderung' then '{"katalog_id": "ba5bb34441", "sofort": true}'::jsonb
     when 'anfrage_erinnerung'      then '{"katalog_id": "790a060994", "sofort": false}'::jsonb
-    when 'versand_nachholen'       then '{"katalog_id": "7fa320b8b6", "sofort": false}'::jsonb
   end;
 $$;
 revoke all on function public.ln_autopilot_art(text) from public, anon, authenticated, service_role;

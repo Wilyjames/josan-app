@@ -11,8 +11,6 @@ import { restText } from "./regeln.js";
 const ART_TEXT = Object.freeze({
   anfrage_erstanforderung: "LN angefordert",
   anfrage_erinnerung: "Erinnerungen",
-  versand_nachholen: "Versand nachgeholt",
-  nachtrag_aus_mehrleistung: "Nachträge aus Mehrleistungen",
 });
 
 export default function LnAutopilotKarte({ autopilot }) {

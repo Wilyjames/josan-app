@@ -109,7 +109,7 @@ describe("② clés AN : réversible tout de suite, irréversible après le dél
     const r = await probe(async () => {
       await karte(AN);
       return als(db, "lnb", async () => {
-        const v = await vormerken("versand_nachholen", "proj-a:2026-W50");
+        const v = await vormerken("anfrage_erinnerung", "anf:einspruch:1");
         const ohne = await code(() => q("select public.ln_autopilot_einspruch($1, '')", [v.id]));
         const e = (await q("select public.ln_autopilot_einspruch($1, 'Kunde hat schon erhalten') r", [v.id]))[0].r;
         const nochmal = (await q("select public.ln_autopilot_einspruch($1, 'Kunde hat schon erhalten') r", [v.id]))[0].r;
@@ -120,7 +120,7 @@ describe("② clés AN : réversible tout de suite, irréversible après le dél
         return { v, ohne, e, nochmal, a };
       }).then(async (x) => ({ ...x, vl: await verlauf() }));
     });
-    expect(r.v).toMatchObject({ katalog_id: "7fa320b8b6", sofort: false });
+    expect(r.v).toMatchObject({ katalog_id: "790a060994", sofort: false });
     expect(r.ohne).toBe("22023");
     expect(r.e).toMatchObject({ ok: true, stand: "widersprochen", einspruch_grund: "Kunde hat schon erhalten" });
     expect(r.nochmal).toMatchObject({ ok: false, grund: "widersprochen" });
@@ -180,67 +180,5 @@ describe("③ droits", () => {
     for (const k of ["notifications:kv", "verlauf:kv", "tagesbericht:datenschutz", "kvs:lohnsaetze", "planung:arbzg_streng", "gf:profil_v2"]) expect(sql).not.toContain(k);
     expect((await q("select klasse from public.tabellen_klassen where tabelle = 'ln_autopilot_vorgaenge'"))[0]).toEqual({ klasse: "system" });
     expect((await q("select relrowsecurity r from pg_class where relname = 'ln_autopilot_vorgaenge'"))[0].r).toBe(true);
-  });
-});
-
-// ---- lot 2 (migration 20261214150100) ---------------------------------------------------------------------------
-const MIG2 = "supabase/migrations/20261214150100_ln_autopilot_lot2_1214.sql";
-const INV2 = "supabase/rollback/20261214150100_ln_autopilot_lot2_1214_inverse.sql";
-describe("④ lot 2 : Mehrleistung → Nachtrag (sofort) ; versand_nachholen fermé par « Jetzt senden »", () => {
-  it("nachtrag_aus_mehrleistung : katalog 4a6424522d, échue tout de suite, aucune cloche, trace « Automatisch », compteur je_art", async () => {
-    const r = await probe(async () => {
-      await karte(AN);
-      const x = await als(db, "lnb", async () => {
-        const v = await vormerken("nachtrag_aus_mehrleistung", "ml:m-1", "Nachtrag erfasst · Projekt Alpha · Mehr Schotter", "Mehrleistung vom Einsatz gemeldet");
-        const a = (await q("select public.ln_autopilot_ausgefuehrt($1, '{\"nachtrag\":\"n-1\"}'::jsonb) r", [v.id]))[0].r;
-        const h = (await q("select public.ln_autopilot_heute() r"))[0].r;
-        return { v, a, h };
-      });
-      return { ...x, g: await glocken(), l: await verlauf() };
-    });
-    expect(r.v).toMatchObject({ katalog_id: "4a6424522d", sofort: true, faellig: true, neu: true });
-    expect(r.a).toMatchObject({ ok: true, stand: "ausgefuehrt" });
-    expect(r.h.je_art).toEqual({ nachtrag_aus_mehrleistung: 1 });
-    expect(r.g).toEqual([]);
-    expect(r.l).toEqual([expect.objectContaining({ aktion: "ln_autopilot_automatisch", akteur_name: "Automatisch" })]);
-  });
-  it("une art inconnue reste refusée (22023) ; la contrainte de la table refuse toujours l'inconnu", async () => {
-    const r = await probe(async () => {
-      await karte(AN);
-      const c = await als(db, "lnb", () => code(() => vormerken("nachtrag_einreichen", "x")));
-      const t = await code(() => q("insert into public.ln_autopilot_vorgaenge (art, schluessel, katalog_id, sofort, titel, grund, faellig_ab) values ('irgendwas', 'x', '0000000000', true, 'T', 'Grund', now())"));
-      return { c, t };
-    });
-    expect(r).toEqual({ c: "22023", t: "23514" });
-  });
-  it("versand_nachholen : le service vormerkt (24 Std., une cloche) ; « Jetzt senden » (entfallen_schluessel) ferme et retire la cloche ; clés AUS → 55000", async () => {
-    const r = await probe(async () => {
-      await karte(AN);
-      const v = await vormerken("versand_nachholen", "proj_1:2026-W49", "LN-Versand nachholen · Projekt Alpha · KW 49", "Termin verpasst: 2 freigegebene LN");
-      const e = (await q("select public.ln_autopilot_entfallen_schluessel('versand_nachholen', 'proj_1:2026-W49', 'Von Hand nachgeholt') r"))[0].r;
-      const nochmal = (await q("select public.ln_autopilot_entfallen_schluessel('versand_nachholen', 'proj_1:2026-W49', 'Von Hand nachgeholt') r"))[0].r;
-      const fremd = await als(db, "fuhrpark", () => code(() => q("select public.ln_autopilot_entfallen_schluessel('versand_nachholen', 'x', 'grund')")));
-      const g = await glocken();
-      await karte({ "autopilot:ln_1214": "aus" });
-      const aus = await code(() => q("select public.ln_autopilot_entfallen_schluessel('versand_nachholen', 'x', 'grund')"));
-      return { v, e, nochmal, fremd, g, aus };
-    });
-    expect(r.v).toMatchObject({ katalog_id: "7fa320b8b6", sofort: false, faellig: false });
-    expect(r.e).toMatchObject({ ok: true, stand: "entfallen" });
-    expect(r.nochmal).toEqual({ ok: false });
-    expect(r.fremd).toBe("42501");
-    expect(r.g.length).toBeGreaterThan(0);
-    expect(r.g.every((x) => x.weg)).toBe(true);
-    expect(r.aus).toBe("55000");
-  });
-  it("texte : SECURITY DEFINER avec search_path '' ; aucun DELETE ; aucune clé interdite ; inverse sans effacement, refusé sous AN", async () => {
-    const sql = fs.readFileSync(path.join(process.cwd(), MIG2), "utf8");
-    const inv = fs.readFileSync(path.join(process.cwd(), INV2), "utf8");
-    for (const d of sql.match(/security definer[^\n]*/g) || []) expect(d).toMatch(/set search_path = ''/);
-    expect(sql).not.toMatch(/\bdelete\s+from\b|\bdrop\s+(table|function)\b|\btruncate\b/i);
-    expect(inv).not.toMatch(/\bdelete\s+from\b|\bdrop\s+(table|constraint|function)\b|\btruncate\b/i);
-    expect(inv).toContain("autopilot:ln_1214' from public.app_config");
-    for (const k of ["notifications:kv", "verlauf:kv", "tagesbericht:datenschutz", "kvs:lohnsaetze", "planung:arbzg_streng", "gf:profil_v2"]) expect(sql).not.toContain(k);
-    expect(sql).toMatch(/revoke all on function public\.ln_autopilot_entfallen_schluessel\(text, text, text\) from public, anon;/);
   });
 });

@@ -3,7 +3,7 @@
 //  humain (catalogue docs/ZWILLING-1213/KATALOG-1213.json, domaine leistung, modules ln et projekte, art aktion /
 //  entscheidung), et ce qu'il devient sous autopilot:ln_1214 :
 //    automatisch — codé, part seul (réversible : tout de suite ; irréversible / client : après 24 Std. d'Einspruch) ;
-//    geplant     — automatisable hors paie, lot suivant (raison et voie dites) ;
+//    geplant     — automatisable hors paie, lot suivant (raison et voie dites) ; JAMAIS dans Projekte (décision 14.12) ;
 //    mensch      — reste humain, avec la raison, à UN profil (jamais tout le monde).
 //  Généré du catalogue (classement à la main), vérifié par le banc ln-autopilot-1214.test.js. Aucun champ de paie.
 // ============================================================
@@ -508,8 +508,8 @@ export const LN_AUTOPILOT_INVENTAR = Object.freeze([
   "ort": "LN · Vorbereiten (LNW)",
   "was": "Akte anlegen",
   "wartet": "Baustelle ohne Akte",
-  "wird": "geplant",
-  "warum": "umkehrbar — Akte für Baustelle ohne Akte anlegen, sofort",
+  "wird": "mensch",
+  "warum": "Entscheidung der Eigentümerin (14.12.): die Akte gehört zur Baustelle/zum Projekt — bleibt beim Menschen",
   "profil": "dispo:lnb"
  },
  {
@@ -544,8 +544,8 @@ export const LN_AUTOPILOT_INVENTAR = Object.freeze([
   "ort": "Projekte · LN-Versand",
   "was": "Jetzt versenden (nur freigegebene)",
   "wartet": "LN freigegeben, noch nicht versendet",
-  "wird": "geplant",
-  "warum": "läuft schon zum Termin (ln-mail); „Jetzt“ bleibt als Abkürzung",
+  "wird": "mensch",
+  "warum": "Entscheidung der Eigentümerin (14.12.): alles in Projekte läuft nicht automatisch — bleibt beim Menschen (höchstens Vorschlag oder Glocke an das richtige Profil)",
   "profil": "dispo:projektmanager"
  },
  {
@@ -553,8 +553,8 @@ export const LN_AUTOPILOT_INVENTAR = Object.freeze([
   "ort": "Projekte · LN-Versand",
   "was": "Erneut senden (mit Grund)",
   "wartet": "manuell",
-  "wird": "geplant",
-  "warum": "nur mit Grund und auf Wunsch — kein Auslöser zum Automatisieren",
+  "wird": "mensch",
+  "warum": "Entscheidung der Eigentümerin (14.12.): alles in Projekte läuft nicht automatisch — bleibt beim Menschen (höchstens Vorschlag oder Glocke an das richtige Profil)",
   "profil": "dispo:projektmanager"
  },
  {
@@ -562,8 +562,8 @@ export const LN_AUTOPILOT_INVENTAR = Object.freeze([
   "ort": "Projekte · LN-Versand",
   "was": "Verpasste Termine — Versand nachholen?",
   "wartet": "automatischer Termin verpasst",
-  "wird": "automatisch",
-  "warum": "automatisch (Lot 2): Edge ln-mail merkt den verpassten Termin vor (Glocke an dispo:lnb), nach 24 Std. Einspruch wie „Jetzt senden“ nachgeholt; Einspruch → Glocke „Versand nachholen?“ wie heute",
+  "wird": "mensch",
+  "warum": "Entscheidung der Eigentümerin (14.12.): alles in Projekte läuft nicht automatisch — bleibt beim Menschen (höchstens Vorschlag oder Glocke an das richtige Profil)",
   "profil": "dispo:projektmanager"
  },
  {
@@ -571,8 +571,8 @@ export const LN_AUTOPILOT_INVENTAR = Object.freeze([
   "ort": "Projekte · LN-Versand · Rückläufe",
   "was": "Unterschrift Bauüberwacher vorhanden ✓ (Rücklauf einem LN zuordnen) / Verwerfen",
   "wartet": "Antwort-Mail eingegangen (Rücklauf)",
-  "wird": "geplant",
-  "warum": "eindeutiger Rücklauf (Versand/Konversation, bekannter Absender) — nach 24 Std. Einspruch bestätigen",
+  "wird": "mensch",
+  "warum": "Entscheidung der Eigentümerin (14.12.): alles in Projekte läuft nicht automatisch — bleibt beim Menschen (höchstens Vorschlag oder Glocke an das richtige Profil)",
   "profil": "dispo:projektmanager"
  },
  {
@@ -607,8 +607,8 @@ export const LN_AUTOPILOT_INVENTAR = Object.freeze([
   "ort": "Projekte & Nachträge",
   "was": "Neues Projekt anlegen (auch aus Plan-Nummern ohne Projekt übernehmen)",
   "wartet": "manuell / Nummer im Plan ohne Projekt",
-  "wird": "geplant",
-  "warum": "Nummer im Plan ohne Projekt: Projekt automatisch anlegen (umkehrbar: archivieren)",
+  "wird": "mensch",
+  "warum": "Entscheidung der Eigentümerin (14.12.): alles in Projekte läuft nicht automatisch — bleibt beim Menschen (höchstens Vorschlag oder Glocke an das richtige Profil)",
   "profil": "dispo:projektmanager"
  },
  {
@@ -634,8 +634,8 @@ export const LN_AUTOPILOT_INVENTAR = Object.freeze([
   "ort": "Projekt-Detail · Zuordnung",
   "was": "Baustelle / A-Nummer dem Projekt zuordnen oder entfernen",
   "wartet": "passende Baustellen des Kunden vorgeschlagen",
-  "wird": "geplant",
-  "warum": "umkehrbar — eindeutig vorgeschlagene Baustelle dem Projekt zuordnen (nur bei genau einem Treffer)",
+  "wird": "mensch",
+  "warum": "Entscheidung der Eigentümerin (14.12.): alles in Projekte läuft nicht automatisch — bleibt beim Menschen (höchstens Vorschlag oder Glocke an das richtige Profil)",
   "profil": "dispo:projektmanager"
  },
  {
@@ -670,8 +670,8 @@ export const LN_AUTOPILOT_INVENTAR = Object.freeze([
   "ort": "Projekt-Detail · Nachträge",
   "was": "Als Nachtrag erfassen (Kandidat Mehrstunden/Budget)",
   "wartet": "Ist über Soll (Kandidat)",
-  "wird": "geplant",
-  "warum": "umkehrbar — Kandidat Ist über Soll als Nachtrag-Entwurf anlegen, sofort",
+  "wird": "mensch",
+  "warum": "Entscheidung der Eigentümerin (14.12.): alles in Projekte läuft nicht automatisch — bleibt beim Menschen (höchstens Vorschlag oder Glocke an das richtige Profil)",
   "profil": "dispo:projektmanager"
  },
  {
@@ -688,8 +688,8 @@ export const LN_AUTOPILOT_INVENTAR = Object.freeze([
   "ort": "Projekt-Detail · Nachträge",
   "was": "Nachtrag zur Prüfung geben",
   "wartet": "Nachtrag erfasst",
-  "wird": "geplant",
-  "warum": "umkehrbar — erfassten Nachtrag zur Prüfung geben, sofort",
+  "wird": "mensch",
+  "warum": "Entscheidung der Eigentümerin (14.12.): alles in Projekte läuft nicht automatisch — bleibt beim Menschen (höchstens Vorschlag oder Glocke an das richtige Profil)",
   "profil": "dispo:projektmanager"
  },
  {
@@ -697,8 +697,8 @@ export const LN_AUTOPILOT_INVENTAR = Object.freeze([
   "ort": "Projekt-Detail · Nachträge",
   "was": "Nachtrag einreichen (beim Kunden)",
   "wartet": "Nachtrag geprüft",
-  "wird": "geplant",
-  "warum": "geht zum Kunden — nach 24 Std. Einspruch einreichen, wenn geprüft",
+  "wird": "mensch",
+  "warum": "Entscheidung der Eigentümerin (14.12.): alles in Projekte läuft nicht automatisch — bleibt beim Menschen (höchstens Vorschlag oder Glocke an das richtige Profil)",
   "profil": "dispo:projektmanager"
  },
  {
@@ -769,8 +769,8 @@ export const LN_AUTOPILOT_INVENTAR = Object.freeze([
   "ort": "Projekt-Detail · Mehrleistungen",
   "was": "Als Nachtrag erfassen (gemeldete Mehrleistung übernehmen)",
   "wartet": "Glocke mehrleistung_gemeldet",
-  "wird": "automatisch",
-  "warum": "automatisch (Lot 2): gemeldete Mehrleistung eines eindeutigen Projekts → Nachtrag „erfasst“ ohne Betrag, sofort, über die Porte des Knopfs (clientRequestId ml:<id>: nie doppelt); Betrag bleibt beim Projektmanager",
+  "wird": "mensch",
+  "warum": "Entscheidung der Eigentümerin (14.12.): alles in Projekte läuft nicht automatisch — bleibt beim Menschen (höchstens Vorschlag oder Glocke an das richtige Profil)",
   "profil": "dispo:projektmanager"
  },
  {
@@ -814,8 +814,8 @@ export const LN_AUTOPILOT_INVENTAR = Object.freeze([
   "ort": "Projekt-Detail · LV / Lose",
   "was": "Abruf-Vorschlag aus gesendetem LN übernehmen",
   "wartet": "LN gesendet (Schalter Abruf-Vorschlag)",
-  "wird": "geplant",
-  "warum": "umkehrbar (Abruf-Zeile entfernen) — sofort für vollständig zugeordnete Zeilen; „zuzuordnen“ bleibt beim Menschen",
+  "wird": "mensch",
+  "warum": "Entscheidung der Eigentümerin (14.12.): alles in Projekte läuft nicht automatisch — bleibt beim Menschen (höchstens Vorschlag oder Glocke an das richtige Profil)",
   "profil": "dispo:projektmanager"
  },
  {
@@ -823,8 +823,8 @@ export const LN_AUTOPILOT_INVENTAR = Object.freeze([
   "ort": "Projekt-Detail · LV / Lose",
   "was": "Nachtrag beantragen (Los fast ausgeschöpft)",
   "wartet": "LV-Alarm",
-  "wird": "geplant",
-  "warum": "umkehrbar — LV-Alarm: Nachtrag-Entwurf anlegen; Einreichen beim Kunden bleibt mit Frist",
+  "wird": "mensch",
+  "warum": "Entscheidung der Eigentümerin (14.12.): alles in Projekte läuft nicht automatisch — bleibt beim Menschen (höchstens Vorschlag oder Glocke an das richtige Profil)",
   "profil": "dispo:projektmanager"
  },
  {

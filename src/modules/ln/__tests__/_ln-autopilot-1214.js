@@ -7,7 +7,7 @@
 // ============================================================
 export const TEILE_AUTOPILOT_1214 = Object.freeze([
  " import { useLnAutopilot } from \"../autopilot1214/useLnAutopilot.js\"; import LnAutopilotKarte from \"../autopilot1214/LnAutopilotKarte.jsx\";   /* Z1 AUTO-LN (14.12) */",
- "   const lnAutopilot = useLnAutopilot(mgmt, lnState, { akteur, drole });   /* Z1 AUTO-LN (14.12) : le LN-Autopilot (autopilot:ln_1214 + zwilling:autopilot_1214) ; AUS : null, rien lu */",
+ "   const lnAutopilot = useLnAutopilot(mgmt, lnState);   /* Z1 AUTO-LN (14.12) : le LN-Autopilot (autopilot:ln_1214 + zwilling:autopilot_1214) ; AUS : null, rien lu */",
  "<LnAutopilotKarte autopilot={lnAutopilot} />"
 ]);
 

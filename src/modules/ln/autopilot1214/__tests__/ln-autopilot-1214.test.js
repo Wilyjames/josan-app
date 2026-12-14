@@ -127,6 +127,8 @@ describe("④ carte et inventaire", () => {
       if (k && k.eig) expect(z.wird).toBe("mensch");
       expect(String(z.warum || "").length).toBeGreaterThan(5);
     }
-    expect(LN_AUTOPILOT_INVENTAR.filter((z) => z.wird === "automatisch").map((z) => z.id).sort()).toEqual(["790a060994", "ba5bb34441", "ad821d01a3", "4a6424522d", "7fa320b8b6"].sort());   // lot 2 : + Sakra anschreiben (même porte), Mehrleistung → Nachtrag, Versand nachholen
+    expect(LN_AUTOPILOT_INVENTAR.filter((z) => z.wird === "automatisch").map((z) => z.id).sort()).toEqual(["790a060994", "ba5bb34441", "ad821d01a3"].sort());   // lot 2 : + Sakra anschreiben (même porte que ba5bb34441)
+    // décision de la propriétaire (14.12, via DOK) : RIEN d'automatique ni de prévu dans Projekte (Nachträge, LV, Abrufe, LN-Versand, Doku…)
+    for (const z of LN_AUTOPILOT_INVENTAR) if (/^Projekt/.test(z.ort)) expect(z.wird, `${z.id} ${z.ort}`).toBe("mensch");
   });
 });

@@ -15,8 +15,8 @@
 // ============================================================
 export const ERINNERN_TAGE = 3;
 export const MAX_MAHNUNGEN = 3;
-export const KATALOG = Object.freeze({ erst: "ba5bb34441", erinnern: "790a060994", nachholen: "7fa320b8b6" });
-export const ART = Object.freeze({ erst: "anfrage_erstanforderung", erinnern: "anfrage_erinnerung", nachholen: "versand_nachholen" });
+export const KATALOG = Object.freeze({ erst: "ba5bb34441", erinnern: "790a060994" });   // décision de la propriétaire (14.12, via DOK) : rien d'automatique dans Projekte (le LN-Versand nachholen reste humain)
+export const ART = Object.freeze({ erst: "anfrage_erstanforderung", erinnern: "anfrage_erinnerung" });
 const TAG_MS = 86400000;
 const txt = (v) => (v == null ? "" : String(v).trim());
 const zeit = (v) => { const t = v instanceof Date ? v.getTime() : Date.parse(v || ""); return Number.isFinite(t) ? t : null; };
