@@ -297,28 +297,26 @@ describe("⑥ droits", () => {
 });
 
 describe("⑥b la ligne de réglage et le niveau d'AUTO", () => {
-  it("un identifiant stable par geste, son niveau requis ; le niveau vient d'autopilot_darf('terrain', n) quand AUTO est posé", async () => {
+  it("un identifiant stable par geste, son niveau requis ; le niveau vient d'autopilot_darf('terrain', n) d'AUTO", async () => {
     const ids = ["terrain:anforderung_absender", "terrain:anforderung_schliessen", "terrain:meldung_eskalation", "terrain:checkin_ma", "terrain:checkin_sakra", "terrain:feierabend_ma"];
     const r = await q("select g, public.autopilot_terrain_1214_regel(g) ->> 'noetig' n, public.autopilot_terrain_1214_regel(g) ->> 'klasse' k from unnest($1::text[]) g", [ids]);
     expect(r.map((x) => [x.g, x.n, x.k])).toEqual([[ids[0], "1", "person"], [ids[1], "4", "unumkehrbar"], [ids[2], "1", "plan"], [ids[3], "1", "person"], [ids[4], "1", "person"], [ids[5], "1", "person"]]);
-    // AUTO posé, réglage terrain sous 1 (banc : la fonction d'AUTO simulée) → aucune cloche
-    await W.exec("create function public.autopilot_darf(p_domaene text, p_noetig int) returns boolean language sql as $$ select p_domaene = 'terrain' and p_noetig <= 0 $$");
+    // le réglage unique d'AUTO (zwilling_selbststaendigkeit, bereich « terrain ») : niveau 1 = proposer → les cloches partent
+    const niveau = (n, v) => q("insert into public.zwilling_selbststaendigkeit (bereich, stufe, version, grund) values ('terrain', $1, $2, 'Banc AUTO-TERRAIN')", [n, v]);
+    await niveau(1, 960);
     await schicht(7, 20, [["anna-a", "SAS"]]);
     await laufB(um(50));
-    expect(await glocken(`auto-terrain:checkin-ma:${ref(7, "anna-a")}`)).toEqual([]);
-    // réglage 3 (préparer, attendre un Ja) : les cloches partent, le retrait A2 (niveau 4) n'est pas annoncé
-    await W.exec("create or replace function public.autopilot_darf(p_domaene text, p_noetig int) returns boolean language sql as $$ select p_domaene = 'terrain' and p_noetig <= 3 $$");
-    await laufB(um(50));
     expect((await glocken(`auto-terrain:checkin-ma:${ref(7, "anna-a")}`)).length).toBe(1);
+    // niveau 3 (préparer, attendre un Ja) : le retrait A2 (niveau requis 4) n'est pas annoncé
+    await niveau(3, 961);
     await q(`insert into public.team_anforderung (id, typ, von, erstellt_am, frist) values ('banc-niveau3', 'checkliste', $1, now() - interval '10 days', now() - interval '9 days')`, [sub("einsatzleiter")]);
     await q("insert into public.team_anforderung_empfaenger (anforderung_id, profil) values ('banc-niveau3', $1)", [sub("ma2")]);
     await als("service", "select public.autopilot_terrain_1214_lauf($1::timestamptz) r", [um(50)]);
     expect(await q("select count(*)::int n from public.autopilot_terrain_1214_journal where ref = 'banc-niveau3'")).toEqual([{ n: 0 }]);
-    // réglage 4 : le retrait est annoncé (Einspruch 24 Std.)
-    await W.exec("create or replace function public.autopilot_darf(p_domaene text, p_noetig int) returns boolean language sql as $$ select p_domaene = 'terrain' and p_noetig <= 4 $$");
+    // niveau 4 : le retrait est annoncé (Einspruch 24 Std.)
+    await niveau(4, 962);
     await als("service", "select public.autopilot_terrain_1214_lauf($1::timestamptz) r", [um(50)]);
     expect(await q("select art, stand from public.autopilot_terrain_1214_journal where ref = 'banc-niveau3'")).toEqual([{ art: "anforderung_schliessen", stand: "einspruch" }]);
-    await W.exec("drop function public.autopilot_darf(text, int)");
     await q("update public.schichten set status = 'storniert' where block_index = 7");
   });
 });

@@ -59,6 +59,8 @@ beforeAll(async () => {
   // les comptes de banc sont-ils des comptes de test ? team_dispo_konto les refuserait : on vérifie la prémisse
   const ok = (await q("select public.team_dispo_konto($1) d, public.team_ma_konto($2) m", [sub("einsatzleiter"), sub("ma")]))[0];
   expect(ok).toEqual({ d: true, m: true });
+  // le réglage unique d'AUTO (Selbstständigkeit) : terrain au niveau 4 = le retrait A2 agit seul (avec son Einspruch)
+  await q("insert into public.zwilling_selbststaendigkeit (bereich, stufe, version, grund) values ('terrain', 4, 950, 'Banc AUTO-TERRAIN')");
 }, 600000);
 afterAll(async () => { if (W) await W.close(); });
 
