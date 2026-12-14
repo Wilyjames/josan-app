@@ -187,19 +187,19 @@ function DossierInnen({ lt, weeks, mitarbeiter, preisEurL, drole, schreibRechte,
 //  LE MITARBEITER : ses semaines archivées (la semaine en cours est
 //  au-dessus, « Meine Woche »). Le serveur ne lui rend que ses lignes.
 // ------------------------------------------------------------
-export function MeineKraftstoffWochen({ me, name, karte = false, an = wochenArchivAn(readFromKarte()) }) {
+export function MeineKraftstoffWochen({ me, name, karte = false, leerZeile = false, an = wochenArchivAn(readFromKarte()) }) {   // leerZeile : HOTFIX 14.12 hotfix:tank_ma_premium_1214 (vide → une ligne, même texte)
   if (!an) return null;
-  return <MeineInnen me={me} name={name} karte={karte} />;
+  return <MeineInnen me={me} name={name} karte={karte} leerZeile={leerZeile} />;
 }
 
-function MeineInnen({ me, name, karte }) {
+function MeineInnen({ me, name, karte, leerZeile = false }) {
   const maId = (me && me.id) || "";
   const nom = name || (me && me.name) || "";
   const archivQ = useQuery({ queryKey: [...WOCHEN_ARCHIV_QK, "meine", maId], queryFn: () => kraftstoffRepository.wochenArchiv() });
   const zeilen = useMemo(() => dossierDesMitarbeiters({ maId, name: nom, weeks: [], live: [], archiv: archivQ.data || [] }),
     [archivQ.data, maId, nom]);
   // `karte` : le téléphone du Mitarbeiter (TankMa, maquette v22) — la même table dans une carte mx.
-  if (karte) return (
+  if (karte && leerZeile && archivQ.isSuccess && !zeilen.length) return <p className="tkp-zeile" data-anker="kraftstoff.meine-wochen"><b>{tt("Meine Wochen · Kraftstoff (Archiv)")}</b><span>{tt("Noch keine archivierte Woche.")}</span></p>; if (karte) return (
     <section className="mx-card" data-anker="kraftstoff.meine-wochen">
       <div className="mx-sec-h"><h3>{tt("Meine Wochen · Kraftstoff (Archiv)")}</h3></div>
       {archivQ.isError && <p className="mx-lead">{tt("Dieser Bereich konnte nicht geladen werden.")}</p>}

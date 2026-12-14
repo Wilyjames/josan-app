@@ -7,7 +7,7 @@
 //     poids des profils, conditions (celles « in Ordnung » repliées).
 //  Un maillon non mesuré dit « nicht gemessen », jamais 0. Aucun <select>, aucun champ date.
 // ============================================================
-import { tt } from "../../../i18n.js";
+import { zrHotfix } from "../../../lib/hotfixAnzeige1214.js"; import { tt } from "../../../i18n.js";   // HOTFIX 14.12 ③
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { SOLL_QUELLEN, sollJeGlied, frische, frischeText } from "../stundenKette.js";
 import { REGEL_ANKER } from "../anker.js";
@@ -48,7 +48,7 @@ export default function LeitstandPremium({ s }) {
   const sel = offen ? kette.glieder[offen - 1] : null;
   const selSoll = offen ? soll[offen] : null;
   const verl = offen ? verlusteJeGlied(offen, einsaetze, faelle, gemessen) : null;
-  const ZR = ZEITRAEUME.find((z) => z.key === zeitraum) || freiZeitraum(zeitraum, heute) || ZEITRAEUME[1];
+  const ZR = zrHotfix(ZEITRAEUME.find((z) => z.key === zeitraum) || freiZeitraum(zeitraum, heute) || ZEITRAEUME[1]);   // HOTFIX 14.12 ③
   const geste = async (ziel, g, wert) => {
     setLaeuft(true); setMeldung(null);
     try {

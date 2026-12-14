@@ -1,0 +1,155 @@
+{
+ "tz": "UTC",
+ "paie": [
+  {
+   "v": "plan",
+   "istPaie": false,
+   "haupt": null,
+   "zonen": 1,
+   "zonenGleich": true,
+   "hInZonen": 0
+  },
+  {
+   "v": "postfach",
+   "istPaie": false,
+   "haupt": null,
+   "zonen": 1,
+   "zonenGleich": true,
+   "hInZonen": 0
+  },
+  {
+   "v": "abwesenheiten",
+   "istPaie": true,
+   "haupt": true,
+   "zonen": 1,
+   "zonenGleich": true,
+   "hInZonen": 0
+  },
+  {
+   "v": "lohnauto",
+   "istPaie": true,
+   "haupt": true,
+   "zonen": 3,
+   "zonenGleich": true,
+   "hInZonen": 0
+  },
+  {
+   "v": "lohn",
+   "istPaie": true,
+   "haupt": true,
+   "zonen": 2,
+   "zonenGleich": true,
+   "hInZonen": 0
+  },
+  {
+   "v": "lohnmonat",
+   "istPaie": true,
+   "haupt": true,
+   "zonen": 3,
+   "zonenGleich": true,
+   "hInZonen": 0
+  },
+  {
+   "v": "loehne",
+   "istPaie": true,
+   "haupt": true,
+   "zonen": 6,
+   "zonenGleich": true,
+   "hInZonen": 5
+  },
+  {
+   "v": "monat",
+   "istPaie": false,
+   "haupt": null,
+   "zonen": 1,
+   "zonenGleich": true,
+   "hInZonen": 0
+  },
+  {
+   "v": "stamm",
+   "istPaie": false,
+   "haupt": null,
+   "zonen": 4,
+   "zonenGleich": true,
+   "hInZonen": 5
+  }
+ ],
+ "saisie": {
+  "input": "7,5 h",
+  "textarea": "7,5 h",
+  "contenteditable": "7,5 h",
+  "option": "7,5 h",
+  "textbox": "7,5 h",
+  "temoin": "7,5 Std.",
+  "getippt": "neu 8 h"
+ },
+ "druck": {
+  "vor": {
+   "temoin": "7,5 Std.",
+   "std": 1
+  },
+  "druck": {
+   "temoin": "7,5 h",
+   "std": 0
+  },
+  "nach": {
+   "temoin": "7,5 Std.",
+   "std": 1
+  }
+ },
+ "kosten": {
+  "ausObs": 0,
+  "ausAttr": false,
+  "anObs": 1,
+  "anRuheRufe": 2,
+  "anMsSumme": 242.40000000130385,
+  "anMsMax": 48.60000000055879,
+  "schwer": "stamm",
+  "schwerKnoten": 2662,
+  "schwerMs": 18.899999999441206,
+  "schwerLangAus": 277,
+  "schwerLangAn": 95,
+  "stdpp": 0,
+  "views": 70,
+  "median3": {
+   "aus": {
+    "v": "stamm",
+    "lang": 166,
+    "ms": 0,
+    "runden": [
+     {
+      "lang": 166,
+      "ms": 0
+     },
+     {
+      "lang": 429,
+      "ms": 0
+     },
+     {
+      "lang": 106,
+      "ms": 0
+     }
+    ]
+   },
+   "an": {
+    "v": "stamm",
+    "lang": 139,
+    "ms": 16.500000000931323,
+    "runden": [
+     {
+      "lang": 179,
+      "ms": 20.40000000037253
+     },
+     {
+      "lang": 139,
+      "ms": 16.500000000931323
+     },
+     {
+      "lang": 109,
+      "ms": 16.299999999813735
+     }
+    ]
+   }
+  }
+ }
+}

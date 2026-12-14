@@ -32,7 +32,7 @@ export function ZieleJeProfil({ profile = [] }) {
   return (
     <section className="zrr-ziele" aria-label={tt("Ziele je Profil")} data-anker="zwilling.regler.ziele-je-profil">
       <style>{CSS}</style>
-      <h3>{tt("Ziele je Profil")}<small>{tt("Startwerte Kap. 11, solange nichts festgelegt ist")}</small></h3>
+      <h3>{tt("Ziele je Profil")}<small>{tt("Startwerte, solange die Leitung nichts festgelegt hat")}</small></h3>
       <ul>
         {profile.map((p) => <li key={p}><b>{profilText(p)}</b><ReglerMatrixZiele profil={p} /></li>)}
       </ul>

@@ -60,10 +60,10 @@ const START = Object.freeze({ funktion: "", last: "", haupt: BESETZUNG_WIE, vert
 
 /** @param {{ modelle?, funktionen?, laufend?: Array | null, zuordnungen?: Array | null, heute: string, steuerungRepo?: object | null, repo?: object }} props
  *  `repo` : bancs (sinon funktionLastRepository). */
-export default function FunktionReglerKarte({ modelle = [], funktionen = [], laufend = null, zuordnungen = null, heute, steuerungRepo = null,
+export default function FunktionReglerKarte({ modelle = [], funktionen = [], laufend = null, zuordnungen = null, heute, steuerungRepo = null, startOffen = false,
   repo = funktionLastRepository } = {}) {
   const basis = useId();
-  const [offen, setOffen] = useState(false);
+  const [offen, setOffen] = useState(startOffen === true);   // cockpit5 (14.12) : `startOffen` (défaut : fermé, comme hier)
   const [last, setLast] = useState(undefined);   // undefined : pas lue ; null : illisible ; sinon la réponse de netz_funktion_last_lesen
   const [liest, setLiest] = useState(false);
   const [laeuft, setLaeuft] = useState(false);

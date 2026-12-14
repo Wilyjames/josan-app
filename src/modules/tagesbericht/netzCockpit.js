@@ -12,6 +12,7 @@
 // ============================================================
 import { berlinTag } from "../../lib/dates.js";
 import { vorschlagText } from "./netzVorschlaege.js";
+import { hfTexteAn } from "../../lib/hotfixTexte1214.js";   // hotfix 14.12
 
 const txt = (v) => (v == null ? "" : String(v).trim());
 const liste = (x) => (Array.isArray(x) ? x : []);
@@ -30,6 +31,9 @@ export function ohneTechnik(s) {
   return txt(s).replace(TECHNIK, "").replace(UUID, "").replace(JETON, "").replace(SIGNAL, "").replace(/\bdarf_3\b/gi, "")
     .replace(/\s{2,}/g, " ").replace(/\s+([,.;:)])/g, "$1").replace(/[\s(:·,–-]+$/, "").trim();
 }
+
+/** Hotfix 14.12 (clé hotfix:texte_1214) : « Was ist das hier? » quand le stand du Netz n'est pas lisible — aucun mode affirmé. */
+export const WAS_TEXT_UNBEKANNT = "Hier siehst du alle Abläufe im Betrieb – zum Beispiel Urlaubsantrag, Krankmeldung, Tankbeleg. Was das Netz tun möchte, steht unter „Wartet auf dich“.";
 
 export const COCKPIT_TEXT = Object.freeze({
   titel: "Cockpit",
@@ -184,6 +188,7 @@ export function neueText(anzahl) {
 export function wasText(status) {
   if (status === "auto") return COCKPIT_TEXT.was_text;
   if (status === "fragt") return COCKPIT_TEXT.was_text_fragt;
+  if (status === "unbekannt" && hfTexteAn()) return WAS_TEXT_UNBEKANNT;   // hotfix 14.12 (clé hotfix:texte_1214) : un stand illisible ne dit plus « Testbetrieb »
   return COCKPIT_TEXT.was_text_test;
 }
 
