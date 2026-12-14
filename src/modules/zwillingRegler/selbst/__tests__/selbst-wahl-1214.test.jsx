@@ -80,3 +80,12 @@ describe("AUTO-1214 · l'accroche d'un interrupteur de fenêtre", () => {
     expect(renderToStaticMarkup(<SelbstWahl start={D()} porten={{ lesen: vi.fn(), setzen: vi.fn() }} />)).not.toContain("zusatz");
   });
 });
+
+describe("AUTO-1214 · la convention de chargement des interrupteurs de fenêtre", () => {
+  it("SelbstWahl charge src/modules/*/autopilot*/selbst.js (motif publié dans INTERFACE-1214.md)", () => {
+    const src = fs.readFileSync(path.join(process.cwd(), "src/modules/zwillingRegler/selbst/SelbstWahl.jsx"), "utf8");
+    expect(src).toContain('import.meta.glob("../../*/autopilot*/selbst.js", { eager: true })');
+    const doc = fs.readFileSync(path.join(process.cwd(), "docs/autopilot/INTERFACE-1214.md"), "utf8");
+    expect(doc).toContain("src/modules/<module>/autopilot*/selbst.js");
+  });
+});

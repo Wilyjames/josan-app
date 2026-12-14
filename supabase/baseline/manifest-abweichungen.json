@@ -5380,6 +5380,16 @@
       "koerper:autopilot_darf(p_domaene text, p_noetig integer)",
       "koerper:autopilot_stufen_lesen()"
     ],
+    "20261214120500": [
+      "funktion:netz_autopilot_glocken_erloeschen()",
+      "koerper:netz_autopilot_glocken_erloeschen()"
+    ],
+    "20261214120600": [
+      "funktion:netz_autopilot_bereich(p_ablauf text)",
+      "funktion:netz_autopilot_je_bereich(p_von timestamp with time zone, p_bis timestamp with time zone)",
+      "koerper:netz_autopilot_bereich(p_ablauf text)",
+      "koerper:netz_autopilot_je_bereich(p_von timestamp with time zone, p_bis timestamp with time zone)"
+    ],
     "20261214180000": [
       "funktion:autopilot_verwaltung_an()",
       "funktion:verw_sicherheitsrisiko_melden(p_objekt_art text, p_objekt_ref text)",
