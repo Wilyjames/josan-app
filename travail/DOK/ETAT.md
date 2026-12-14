@@ -1,5 +1,14 @@
 # ETAT DOK — Projekt-Dokumentation hebdomadaire (clé projekte:dokumentation_1214)
 
+## 2026-12-14T01:59Z — ÉTAPE 2 (logique + écran) POUSSÉE
+
+- Branche : `dok/projektdoku-1214` = **54eeef8ee2**.
+- Fait : logique pure `src/modules/projekte/projektDoku1214.js` ; dépôt `projektDokuRepository.js` (3 RPC, textes allemands) ; écran `components/ProjektDokumentation.jsx` + `projektDoku.css` (onglets Baustelle/Los, KW, « Dokumentation erzeugen », Ergänzungen, zones de signature, pad, Speichern, Neu erstellen, PDF/Drucken par lib/dokument/pdf.js, historique) ; insertion dans ProjekteBereich.jsx (2 lignes, import paresseux, garde `projektDokuAn() &&`, aucun hook neuf) ; fiche `docs/schalter/projekte-dokumentation-1214.md`.
+- Bancs : pglite 9/9 UTC + 9/9 Berlin ; plan (suit le plan / figé) 7/7 UTC + 7/7 Berlin ; écran 5/5 UTC + 5/5 Berlin. Related + design/v10/px/klassen/kontrast : en cours (UTC puis Berlin).
+- Migrations : 20261214100000 (seule).
+- Reste : bancs transverses, captures (390/768/1440/2560, AN/AUS, clair/sombre, 3 profils, PDF), RENDU.
+- Blocages : aucun.
+
 ## 2026-12-14T01:49Z — ÉTAPE 1 (serveur) POUSSÉE
 
 - Branche : `dok/projektdoku-1214` = **46e1e5eb5d** (base PROD dcda72b4dd).
