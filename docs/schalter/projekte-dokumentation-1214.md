@@ -20,6 +20,11 @@ Cockpit doit sortir chaque semaine un rapport de projet par Baustelle, signé pa
     **Leistungsnachweise** (`state:ln` par Schicht-Tag), **Nachträge** du Los touchés dans la semaine,
     **Abweichungen** (Storniert, Ausfall) ;
   - une rubrique sans source dit « Keine Einträge in dieser Woche ».
+- Mise en page (premium, bleu nuit / doré / crème) : bandeau nuit (KW, Baustellen en pastilles avec leur état
+  offen / gespeichert / unterschrieben), feuille crème à en-tête (logo, statut, Zeitraum, Projekt-Nr., Ort, Stand der
+  Planung), 4 chiffres clés (Personen, Schichten, Stunden netto, Abweichungen), rubriques numérotées 01–09, Personal
+  groupé par jour, cartes de signature, pied collant (PDF, Drucken, Speichern). Feuille de style locale
+  `components/projektDoku.css` (tout sous `.sec.pd`, échelle `--fs-*`, aucun px hors 1px).
 - Avant « Speichern » : ajouts libres (Anmerkungen, Anweisungen) et zones de signature (fonction, 1 à 6).
 - **Une seule version vivante** : tant qu'aucune signature n'est posée, l'écran montre le plan ACTUEL ; « Speichern »
   réécrit la même ligne (si le plan a bougé depuis, l'écran le dit et la signature attend un nouvel enregistrement).
