@@ -58,3 +58,17 @@ gf:profil_v2, kvs:lohnsaetze, …). FARBE-R refusé par la propriétaire.
   relancer la mission chez lui depuis sa branche. Ces sessions restent sur le compte de Z1, que DOK ne peut pas archiver.
 - La synchro DOK de Z1 (send_later) est supprimée. Le contrôle du 20.12 (trig_01FcuCMfoaXH8asGyVGgAJ4q) reste chez Z1 :
   DOK en programme un à lui.
+
+## RENDUS REÇUS À LA PASSATION (rien n'est posé ni allumé), avec les décisions qu'ils attendent : à DOK
+- AUTO z1/autopilot-1214 @ e711dec8f7 : migrations 120000 (lecteur commun autopilot_an / autopilot_tx, client lib/autopilot/autopilot.js)
+  et 120100 (Netz : classes sauf paie au niveau du réglage ; unumkehrbar et kunde au niveau 2 avec 24 Std. d'Einspruch).
+  115 tests verts. Décisions : (a) kunde au niveau 2 ; (b) geld n'est plus limité au niveau 1 sous la clé ;
+  (c) netz:motor_1201 AN et un pg_cron de netz_vorschlaege_folgen. Build et suite complète pas encore faits.
+- AUTO-KOMM z1/auto-komm-1214 @ 20162ebe49 : migration 190000. Vertretung sans clic, cloche qui s'éteint seule, Weitergabe acceptée
+  après 24 h. 9/9 + 24/24, build vert. Risque : une tâche acceptée pour quelqu'un qui n'a pas répondu en 24 h.
+- AUTO-RES z1/auto-res-1214 @ 68b24a13d3 : migration 170000, exécuteur navigateur. 14/14 + 12/12, build vert. Question (a) :
+  redéfinir les corps des tickers serveur existants (à l'octet + une condition OR) ? (b) ne pas toucher waechter_uhr (partagé GELD).
+- AUTO-GELD z1/auto-geld-1214 @ dd64153cd9 : migration 160000, Freigabe Lexoffice automatique après 24 Std. + Einspruch, carte
+  dans le Leitstand. 8/8, build vert. Décision 1 : la Freigabe Lexoffice était un choix humain de la propriétaire (20261201005100)
+  → la propriétaire confirme ou bloque. 2 : zwilling_autonomie_grenze limite geld à 3 (redéfinition chez AUTO seulement).
+- AUTO-TERRAIN 8d6281d354 (migration 140000, A1/A2, 7/7). À la fusion : garder l'entrée ETAT-CIBLE de la clé maîtresse d'AUTO.
