@@ -1,3 +1,9 @@
+> RÉSUMÉ (5 lignes) — sha de la branche : celui de ce commit (code = dfa3a8d662, inchangé).
+> Vérifié : dfa3a8d662 = HF-NAV versé, 2684/2684 UTC+Berlin, build vert, PORTE CONFORME.
+> DOK non versé (tête finale non déclarée) ; correctif prêt : travail/FUSION/dokfix-sur-512d848162.patch (1618/1618 ciblés).
+> Reste : squash de la tête finale DOK + patch, chaîne LAUF 4, fichenIndex, WORTLAUT, bancs UTC+Berlin, vérif t6 (a)–(e).
+> Jamais z1/farbe-*. Le squash local 6b1059853b n'a jamais été poussé : ne pas le reprendre.
+
 # FUSION — état au 14.12.2026, 06:40Z (passation à la coordination DOK)
 
 Branche : z1/zwilling-fusion-1213. Dernière tête poussée et vérifiée : **dfa3a8d662**
