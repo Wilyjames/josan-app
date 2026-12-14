@@ -198,7 +198,7 @@ export function dokuInhalt({ projekt, baustelle, kw, weeks = [], nachtraege = []
       }
     }
     const lnE = ln && typeof ln === "object" ? ln[`${t.w.tag}|${t.bi}|${t.d}`] : null;
-    lnZeilen.push({ datum: t.iso, tag: TAGE[t.d] || "", schicht: t.baustelle || clean(baustelle.titel), stand: lnWort(lnE && lnE.st) });
+    lnZeilen.push({ datum: t.iso, tag: TAGE[t.d] || "", schicht: t.baustelle || clean(baustelle.titel), stand: ln === null ? "Quelle nicht lesbar" : lnWort(lnE && lnE.st) });   // null : le LN n'a pas pu être lu (on ne dit pas « fehlt »)
   }
   for (const m of material.values()) materialListe.push({ name: m.name, menge: m.menge, einheit: m.einheit, tage: [...m.tage].sort().map(deDatum).join(", ") });
   materialListe.sort((a, b) => a.name.localeCompare(b.name, "de"));
@@ -348,11 +348,6 @@ export function dokuDokument(inhalt, { id = null, unterschriften = [], erstelltA
       .map((s) => ({ zone: s.zone, name: [clean(s.name), clean(s.funktion)].filter(Boolean).join(" · "), zeit: s.zeit, bild: s.bild })),
   };
 }
-
-/** Le nom du fichier PDF. */
-export const dokuDateiName = (inhalt) => inhalt
-  ? `Projekt-Dokumentation_${clean(inhalt.baustelle.titel).replace(/[^A-Za-z0-9ÄÖÜäöüß._-]+/g, "-").slice(0, 60)}_${inhalt.kw.kw}.pdf`
-  : "Projekt-Dokumentation.pdf";
 
 // ------------------------------------------------------------
 //  LES DROITS (miroir du serveur ; le serveur rejuge : 42501)

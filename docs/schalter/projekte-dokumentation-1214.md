@@ -1,0 +1,66 @@
+# projekte:dokumentation_1214
+
+**Clé** : `read_from["projekte:dokumentation_1214"] = "an"` (AUS par défaut). Une seule clé pour l'écran ET le serveur
+(`public.projekt_doku_an()`, migration `20261214100000_projekt_dokumentation.sql`).
+
+**Pourquoi** (demande de la cheffe, transmise par la propriétaire ; mission DOK de Z1, 14.12.2026) : Offenbach démarre ; le
+Cockpit doit sortir chaque semaine un rapport de projet par Baustelle, signé par les coordinateurs de chantier.
+
+**AN** :
+- Module Projekte › un projet ouvert : section **« Dokumentation »** (après le Nachtrag-Modell / LV), un onglet par
+  Baustelle — les **Lose** du projet (Offenbach : 4 Lose) ; sans Lose, les Baustellen du plan rattachées au projet.
+- Choix de la **KW** (lundi → dimanche, jour de Berlin ; par défaut la semaine écoulée : le bouton du lundi après le
+  Leistungsnachweis). Bouton **« Dokumentation erzeugen »** : le document se calcule sur l'état ACTUEL de la planification
+  (aucune saisie de données) — `src/modules/projekte/projektDoku1214.js` :
+  - **Personal** : qui, quel jour, quelle fonction, de quand à quand, heures NETTES du plan (pause du plan déduite) —
+    jamais un montant, aucune donnée de paie ;
+  - **Anmerkungen** : Bemerkungen des Schichten ; **Anweisungen** : Hinweise (Sicherheit …), Einweisung, Betra, SiPla,
+    Art der Arbeit, Unterlagen, Hinweis du Kasten (`state:hinweise`) ;
+  - **Material** (mouvements planifiés ; jour annulé / Ausfall : rien), **Bautagebuch** (si `doku:bautagebuch` an),
+    **Leistungsnachweise** (`state:ln` par Schicht-Tag), **Nachträge** du Los touchés dans la semaine,
+    **Abweichungen** (Storniert, Ausfall) ;
+  - une rubrique sans source dit « Keine Einträge in dieser Woche ».
+- Avant « Speichern » : ajouts libres (Anmerkungen, Anweisungen) et zones de signature (fonction, 1 à 6).
+- **Une seule version vivante** : tant qu'aucune signature n'est posée, l'écran montre le plan ACTUEL ; « Speichern »
+  réécrit la même ligne (si le plan a bougé depuis, l'écran le dit et la signature attend un nouvel enregistrement).
+- **Signature** : pad (doigt ou souris, `SignaturPad`), nom en clair, fonction ; date et heure du SERVEUR. L'app ne
+  fabrique jamais une signature (Wortlaut 218). Dès la 1re signature : contenu **figé** (garde serveur, trigger) ;
+  dernière zone → « unterschrieben ». Correction : **« Neu erstellen »** (motif) → l'ancienne fassung reste, « ersetzt »,
+  la nouvelle naît dans la même transaction (fassung + 1). Historique « Frühere Fassungen » avec leur PDF.
+- **PDF** : le moteur de la maison `src/lib/dokument/pdf.js` (`baueDokumentPdf` via `dokumentPdfHerunterladen` /
+  `dokumentPdfDrucken`) — bandeau bleu nuit, logo doré, cartouches crème, pagination, zones de signature (vides tant
+  que personne n'a signé). Aucun nouveau moteur.
+- Feuille : `src/modules/projekte/components/projektDoku.css` (tout sous `.sec.pd`).
+
+**Droits** (role_permissions existants, aucun droit neuf, aucun rôle nommé côté serveur) :
+
+| Profil | voit | erzeugen / speichern | unterschreiben |
+|---|---|---|---|
+| Administrator (master), Geschäftsführung (chefin) | oui | oui | oui |
+| Projektmanager | oui | oui | oui |
+| Statistiker | oui | oui (schreiben.projekte) | oui |
+| Teamleiter | oui | oui (baustellen.write) | oui |
+| Einsatzleitung | oui | oui (schreiben.plan, baustellen.write) | oui |
+| Lohn, LN-Management | oui (projekte.select) | non | non |
+| autres profils, Mitarbeiter, anon | non (42501) | non | non |
+
+Serveur : lire = `projekte.select` ; écrire / signer = `projekte.select` ET (`schreiben.projekte` | `schreiben.nachtrag` |
+`schreiben.plan` | `baustellen.write`). Écran : `dokuRechte` (même règle, `rechteDienst.darf` + `rechtOderStandard`).
+
+**AUS** : l'app exactement comme avant — la section n'est pas montée, aucun fichier du module n'est chargé (import
+paresseux), aucune lecture ; les 3 RPC répondent 55000.
+
+**Serveur** : table `projekt_dokumentation` (RLS, aucun droit de table, classe `betrieb`, index unique partiel = une
+vivante par projet × Baustelle × KW, trigger : rien de signé ne se réécrit, rien ne s'efface) ; RPC
+`projekt_doku_lesen`, `projekt_doku_speichern`, `projekt_doku_unterschreiben` (SECURITY DEFINER, `search_path = ''`,
+REVOKE public/anon). Inverse : `supabase/rollback/20261214100000_projekt_dokumentation_inverse.sql` (ferme les RPC,
+n'efface rien).
+
+**Bancs** : `src/modules/projekte/__tests__/projektdoku-1214-pglite.test.js` (droits, figé, pas de doublon, inverse),
+`src/modules/projekte/__tests__/projektdoku-1214-plan.test.js` (le document suit le plan ; figé après signature ; PDF
+mesuré sans débordement), `src/modules/projekte/__tests__/projektdoku-1214-schirm.test.jsx` (écran AN/AUS).
+
+**Relevés** : `docs/releves/projektdoku-1214/`.
+
+**Allumage proposé** : 1) migration 20261214100000 (staging puis prod) ; 2) front ; 3) clé an en staging, essai
+GF + Teamleiter + Lohn ; 4) clé an en prod. **Retour** : clé AUS (l'inverse en plus si besoin).
