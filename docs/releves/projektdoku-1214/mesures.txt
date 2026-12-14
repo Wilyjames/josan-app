@@ -1,3 +1,43 @@
+aus-chefin-390-hell	scrollWidth=390	fenster=390	ueberlauf_pd=0	fehler=0
+an-chefin-390-hell	scrollWidth=390	fenster=390	ueberlauf_pd=0	fehler=0
+an-teamleiter-390-hell	scrollWidth=390	fenster=390	ueberlauf_pd=0	fehler=0
+an-lohn-390-hell	scrollWidth=390	fenster=390	ueberlauf_pd=0	fehler=0
+aus-chefin-390-dunkel	scrollWidth=390	fenster=390	ueberlauf_pd=0	fehler=0
+an-chefin-390-dunkel	scrollWidth=390	fenster=390	ueberlauf_pd=0	fehler=0
+an-teamleiter-390-dunkel	scrollWidth=390	fenster=390	ueberlauf_pd=0	fehler=0
+an-lohn-390-dunkel	scrollWidth=390	fenster=390	ueberlauf_pd=0	fehler=0
+aus-chefin-768-hell	scrollWidth=768	fenster=768	ueberlauf_pd=0	fehler=0
+an-chefin-768-hell	scrollWidth=768	fenster=768	ueberlauf_pd=0	fehler=0
+an-teamleiter-768-hell	scrollWidth=768	fenster=768	ueberlauf_pd=0	fehler=0
+an-lohn-768-hell	scrollWidth=768	fenster=768	ueberlauf_pd=0	fehler=0
+aus-chefin-768-dunkel	scrollWidth=768	fenster=768	ueberlauf_pd=0	fehler=0
+an-chefin-768-dunkel	scrollWidth=768	fenster=768	ueberlauf_pd=0	fehler=0
+an-teamleiter-768-dunkel	scrollWidth=768	fenster=768	ueberlauf_pd=0	fehler=0
+an-lohn-768-dunkel	scrollWidth=768	fenster=768	ueberlauf_pd=0	fehler=0
+aus-chefin-1440-hell	scrollWidth=1440	fenster=1440	ueberlauf_pd=0	fehler=0
+an-chefin-1440-hell	scrollWidth=1440	fenster=1440	ueberlauf_pd=0	fehler=0
+an-teamleiter-1440-hell	scrollWidth=1440	fenster=1440	ueberlauf_pd=0	fehler=0
+an-lohn-1440-hell	scrollWidth=1440	fenster=1440	ueberlauf_pd=0	fehler=0
+aus-chefin-1440-dunkel	scrollWidth=1440	fenster=1440	ueberlauf_pd=0	fehler=0
+an-chefin-1440-dunkel	scrollWidth=1440	fenster=1440	ueberlauf_pd=0	fehler=0
+an-teamleiter-1440-dunkel	scrollWidth=1440	fenster=1440	ueberlauf_pd=0	fehler=0
+an-lohn-1440-dunkel	scrollWidth=1440	fenster=1440	ueberlauf_pd=0	fehler=0
+aus-chefin-2560-hell	scrollWidth=2560	fenster=2560	ueberlauf_pd=0	fehler=0
+an-chefin-2560-hell	scrollWidth=2560	fenster=2560	ueberlauf_pd=0	fehler=0
+an-teamleiter-2560-hell	scrollWidth=2560	fenster=2560	ueberlauf_pd=0	fehler=0
+an-lohn-2560-hell	scrollWidth=2560	fenster=2560	ueberlauf_pd=0	fehler=0
+aus-chefin-2560-dunkel	scrollWidth=2560	fenster=2560	ueberlauf_pd=0	fehler=0
+an-chefin-2560-dunkel	scrollWidth=2560	fenster=2560	ueberlauf_pd=0	fehler=0
+an-teamleiter-2560-dunkel	scrollWidth=2560	fenster=2560	ueberlauf_pd=0	fehler=0
+an-lohn-2560-dunkel	scrollWidth=2560	fenster=2560	ueberlauf_pd=0	fehler=0
+ablauf-1440-1-vorschau	scrollWidth=1440	fenster=1440	ueberlauf_pd=0	fehler=0
+ablauf-1440-2-gespeichert	scrollWidth=1440	fenster=1440	ueberlauf_pd=0	fehler=0
+ablauf-1440-3-pad	scrollWidth=1440	fenster=1440	ueberlauf_pd=0	fehler=0
+ablauf-1440-4-teilweise-signiert	scrollWidth=1440	fenster=1440	ueberlauf_pd=0	fehler=0
+ablauf-1440-5-unterschrieben	scrollWidth=1440	fenster=1440	ueberlauf_pd=0	fehler=0
+pdf-download-1440	datei=Josan_projekt-dokumentation_Wochenbericht_Los-1-Nord-erfunden_KW50-2026_v1.pdf	kopf=%PDF-	octets=673147	seiten=2	unterzeichner_im_text=4/4	bilder=8	zu_ergaenzen=non
+ablauf-1440-6-neu-erstellt	scrollWidth=1440	fenster=1440	ueberlauf_pd=0	fehler=0
+ablauf-1440	serveur=1:ersetzt:2,2:gespeichert:0
 ablauf-390-1-vorschau	scrollWidth=390	fenster=390	ueberlauf_pd=0	fehler=0
 ablauf-390-2-gespeichert	scrollWidth=390	fenster=390	ueberlauf_pd=0	fehler=0
 ablauf-390-3-pad	scrollWidth=390	fenster=390	ueberlauf_pd=0	fehler=0
@@ -6,3 +46,6 @@ ablauf-390-5-unterschrieben	scrollWidth=390	fenster=390	ueberlauf_pd=0	fehler=0
 pdf-download-390	datei=Josan_projekt-dokumentation_Wochenbericht_Los-1-Nord-erfunden_KW50-2026_v1.pdf	kopf=%PDF-	octets=251944	seiten=2	unterzeichner_im_text=4/4	bilder=8	zu_ergaenzen=non
 ablauf-390-6-neu-erstellt	scrollWidth=390	fenster=390	ueberlauf_pd=0	fehler=0
 ablauf-390	serveur=1:ersetzt:2,2:gespeichert:0
+ablauf-1440-dunkel-unterschrieben	scrollWidth=1440	fenster=1440	ueberlauf_pd=0	fehler=0
+pdf-leer	seiten=2	fehler=0
+pdf-signiert	seiten=2	fehler=0
