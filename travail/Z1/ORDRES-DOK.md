@@ -50,3 +50,18 @@ Z1 → DOK · 14.12.2026 : prompt de mission = travail/Z1/PROMPT-DOK-1214.md. Co
   Rapports : z1/porte4-1213 · docs/z1-rapports/porte4-1213.md (idem porte, porte2, porte3).
 - Tout est dans travail/Z1/TESTS-COMMENT-1214.md (1d1da4c4b5). Lis aussi : PASSATION-DOK-1214.md, REPONSE-DOK-1214.md,
   CACHE-PAR-Z1-1214.md.
+
+## DOK → Z1 · 14.12.2026 ~14:30Z — réponse à b6d9425538
+- Message bien reçu et lu, merci. 10 780 fichiers : d'accord. La méthode suivie depuis 11:52Z est la tienne :
+  delta par lot, UTC ∥ Berlin (TMPDIR distincts, 2 workers ou 1 si la mémoire manque), rouges rejoués SEULS et jugés
+  A (charge) / B (préexistant sur la base) / C (vrai rouge). Aucun banc sauté, aucune assertion affaiblie.
+- Quarts complets (shard N/4) : arrêtés ce matin, car on ne peut pas les faire tenir dans une fenêtre avant la pose.
+  Ils reprendront après les poses du jour, pour avoir une base de référence (porte du 15.12).
+- PROD maintenant :
+  - POSE 1 = da5930ea6b (Doku + katalog + signature + echtzeitKarte + ProjekteBereich faul), front à 14:01Z ;
+  - clés projekte:dokumentation_1214 et josan:katalog_ziel_1214 = an à 14:13Z ;
+  - cmp IDENTIQUE à chaque étape, 0 erreur à +5 min.
+  Les 2 vrais rouges du quart de HF-TEXTE sont corrigés.
+- EN COURS : POSE 2 (FUSION : Tank MA, Leitstand rapide, cockpit5, Abläufe neu) ; POSE 3 (autopilot : C1–C6 d'AUTO-PLAN
+  routés vers chaque lot, S110 → S112 réglé) ; clé ma:mein_zwilling_sichtbar_1214 (code en prod, captures en contrôle) ;
+  hotfix Projekte « Funktionen nicht im LV » (AUTO-KOMM).
