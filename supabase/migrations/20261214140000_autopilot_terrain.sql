@@ -69,9 +69,9 @@ $k$;
 
 -- ③ les plafonds du Netz (lecture seule) ------------------------------------------------------------------------
 create or replace function public.autopilot_terrain_1214_grenze(p_name text, p_standard int)
-returns int language sql stable security definer set search_path = '' as $$
-  select coalesce((select case when jsonb_typeof(e.werte -> p_name) = 'number' then (e.werte ->> p_name)::int end
-                     from public.netz_motor_einstellungen e where e.id = 1), p_standard);
+returns int language plpgsql stable security definer set search_path = '' as $$ declare v int; begin   -- sans Netz (to_regclass null) : p_standard
+  if to_regclass('public.netz_motor_einstellungen') is null then return p_standard; end if; execute 'select case when jsonb_typeof(e.werte -> $1) = ''number'' then (e.werte ->> $1)::int end
+                     from public.netz_motor_einstellungen e where e.id = 1' into v using p_name; return coalesce(v, p_standard); end
 $$;
 revoke all on function public.autopilot_terrain_1214_grenze(text, int) from public, anon, authenticated;
 grant execute on function public.autopilot_terrain_1214_grenze(text, int) to service_role;
