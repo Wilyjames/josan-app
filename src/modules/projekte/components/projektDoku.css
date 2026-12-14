@@ -210,3 +210,16 @@
   .sec.pd .pd-wahlen{flex:1 1 100%;margin-left:0;justify-content:stretch}
   .sec.pd .pd-wahlen .jw{flex:1 1 100%;width:100%;max-width:none}
 }
+
+/* ---- ÉCRAN DE TRAVAIL 21:9 (LG 34", 2560 × 1080 ; aussi 1920 × 1080) : requête de CONTENEUR, jetons existants.
+   ≥ 87,5rem : la feuille prend toute la largeur ; Personal (le plus long) à gauche, les autres rubriques à droite ;
+   en-tête de lettre, chiffres clés et signatures sur toute la largeur. En dessous : une colonne, comme avant. ---- */
+.sec.pd .pd-b{container-type:inline-size;container-name:pdb}
+.sec.pd .pd-rubriken,.sec.pd .pd-rubriken-rest{display:contents}
+@container pdb (min-width:87.5rem){
+  .sec.pd .pd-b>:not(.pd-hinweis){max-width:none}
+  .sec.pd .pd-rubriken{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0 var(--sp-5);align-items:start}
+  .sec.pd .pd-rubriken-rest{display:flex;flex-direction:column;gap:var(--sp-4);min-width:0}   /* même respiration que la feuille */
+  .sec.pd .pd-zonen{grid-template-columns:repeat(auto-fill,minmax(24rem,1fr))}   /* une carte de signature ne traverse pas l'écran */
+  .sec.pd .pd-kacheln{grid-template-columns:repeat(4,minmax(0,1fr))}
+}

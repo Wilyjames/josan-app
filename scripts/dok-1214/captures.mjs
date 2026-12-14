@@ -21,8 +21,8 @@ const basis = "http://127.0.0.1:" + server.httpServer.address().port;
 const browser = await chromium.launch();
 const mesures = [];
 
-async function seite({ breite, dunkel = false, an = true, rolle = "chefin", pdf = false, init = null }) {
-  const ctx = await browser.newContext({ viewport: { width: breite, height: 900 }, deviceScaleFactor: 1, locale: "de-DE", timezoneId: "Europe/Berlin" });
+async function seite({ breite, hoehe = 900, dunkel = false, an = true, rolle = "chefin", pdf = false, init = null }) {
+  const ctx = await browser.newContext({ viewport: { width: breite, height: hoehe }, deviceScaleFactor: 1, locale: "de-DE", timezoneId: "Europe/Berlin" });
   const page = await ctx.newPage();
   const fehler = [];
   page.on("pageerror", (e) => fehler.push(String(e)));
@@ -93,6 +93,30 @@ await lauf("modul-aus", async () => {
   await page.waitForSelector('[data-anker^="zentrale."]', { timeout: 60_000 });
   const n = await page.locator('[data-anker^="zentrale."][data-anker$=".dokumentation"]').count();
   mesures.push(`modul-aus\tonglet_dokumentation=${n}`);
+  await ctx.close();
+});
+// ②c L'ÉCRAN DE TRAVAIL du bureau (ordre de la propriétaire 14.12 ; WORTLAUT 489 : LG 34" 21:9, 2560 × 1080) et 1920 × 1080 :
+//     onglet du module, document généré puis signé ; pleine page + « -sicht » (ce que montrent les 1080 px sans défiler)
+for (const [breite, hoehe] of [[2560, 1080], [1920, 1080]]) for (const dunkel of [false, true]) await lauf(`arbeit-${breite}x${hoehe}-${dunkel ? "dunkel" : "hell"}`, async () => {
+  const name = `arbeit-${breite}x${hoehe}-${dunkel ? "dunkel" : "hell"}`;
+  const { page, ctx, fehler } = await seite({ breite, hoehe, dunkel, rolle: "teamleiter" });
+  await page.click('[data-anker^="zentrale."][data-anker$=".dokumentation"]', { timeout: 60_000 });
+  await page.waitForSelector('[data-testid="pd-modul"] [data-testid="pd-erzeugen"]', { timeout: 60_000 });
+  await page.click('[data-testid="pd-erzeugen"]'); await page.waitForSelector('[data-testid="pd-blatt"]');
+  await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(300);
+  await messen(page, `${name}-vorschau`, fehler);
+  await page.screenshot({ path: path.join(AUS, `${name}-vorschau-sicht.png` ) });
+  await page.screenshot({ path: path.join(AUS, `${name}-vorschau.png`), fullPage: true });
+  const spalten = await page.evaluate(() => { const r = document.querySelector(".pd-rubriken"); return r ? getComputedStyle(r).gridTemplateColumns.split(" ").length : 0; });
+  mesures.push(`${name}\tspalten_rubriken=${spalten}`);
+  await page.click('[data-testid="pd-speichern"]'); await page.waitForSelector('[data-testid="pd-signieren-k1"]');
+  await page.click('[data-testid="pd-signieren-k1"]'); await page.waitForSelector('[data-testid="pd-pad"]');
+  await page.fill('[data-testid="pd-pad-name"]', "Kai Erfunden"); await page.fill('[data-testid="pd-pad-funktion"]', "Teamleiter");
+  await signieren(page); await page.click('[data-testid="pd-pad-speichern"]'); await page.waitForSelector('[data-testid="pd-eingefroren"]');
+  await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(300);
+  await messen(page, `${name}-unterschrieben`, fehler);
+  await page.screenshot({ path: path.join(AUS, `${name}-unterschrieben-sicht.png`) });
+  await page.screenshot({ path: path.join(AUS, `${name}-unterschrieben.png`), fullPage: true });
   await ctx.close();
 });
 for (const breite of [1440, 390]) await lauf(`ablauf-${breite}`, async () => {

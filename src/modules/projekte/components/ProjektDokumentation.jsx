@@ -240,6 +240,8 @@ export default function ProjektDokumentation({ projekt, weeks = [], nachtraege =
             </div>
             {I.summe.jeFunktion.length > 0 && <div className="pd-chips" aria-label={tt("Stunden je Funktion")}>{I.summe.jeFunktion.map((f) => <span key={f.funktion} className="pd-chip"><b>{f.funktion}</b>{stundenDe(f.stunden)}</span>)}</div>}
 
+            {/* écran de travail 21:9 (2560 × 1080) : au-delà de 87,5rem de conteneur, Personal à gauche, le reste à droite */}
+            <div className="pd-rubriken">
             <Rubrik nr={n()} titel="Personal" anzahl={I.personal.length} id="personal">
               {!tageGruppen.length ? <Leer /> : (
                 <div className="pd-tage" data-pd-liste="personal">
@@ -260,6 +262,7 @@ export default function ProjektDokumentation({ projekt, weeks = [], nachtraege =
                 </div>
               )}
             </Rubrik>
+            <div className="pd-rubriken-rest">
             <Rubrik nr={n()} titel="Anmerkungen" anzahl={I.anmerkungen.length} id="anmerkungen">
               <Liste id="anmerkungen" spalten={[{ feld: "datum", label: "Datum", gewicht: 1 }, { feld: "text", label: "Anmerkung", gewicht: 4, haupt: true }, { feld: "von", label: "Von", gewicht: 1.4 }]}
                 zeilen={I.anmerkungen.map((x) => ({ datum: deDatum(x.datum), text: x.text, von: x.von }))} />
@@ -292,6 +295,8 @@ export default function ProjektDokumentation({ projekt, weeks = [], nachtraege =
               <Liste id="abweichungen" spalten={[{ feld: "datum", label: "Datum", gewicht: 1 }, { feld: "name", label: "Name", gewicht: 2, haupt: true }, { feld: "grund", label: "Grund", gewicht: 2, marke: true }]}
                 zeilen={I.abweichungen.map((x) => ({ datum: `${x.tag} ${deDatum(x.datum)}`, name: x.name, grund: tt(x.grund) }))} />
             </Rubrik>
+            </div>
+            </div>
 
             <section className="pd-rubrik pd-unterschriften" aria-label={tt("Unterschriften")} data-testid="pd-unterschriften">
               <h4 className="pd-rubrik-t"><span className="pd-nr">{n()}</span><span>{tt("Unterschriften der Baustellenkoordination")}</span></h4>
