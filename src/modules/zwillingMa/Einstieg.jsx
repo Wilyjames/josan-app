@@ -4,7 +4,7 @@
 // ============================================================
 import { useState } from "react";
 import { tt } from "../../i18n.js";
-import { maErweitertAn } from "./schalter.js";
+import { maErweitertAn, maZwillingSichtbarAn, MZ_TITEL, MZ_UNTER } from "./schalter.js";
 
 // Import STATIQUE (aucun chunk neuf : la borne MAX_ASSETS 140 du service worker est atteinte — un chunk de plus = 141,
 // build refusé). Les modules lourds déjà découpés (sakra-mappe, ablaufRepository, abschluss) restent chargés à la demande
@@ -17,7 +17,7 @@ export function MeinStandZeile({ nurLesen = false, onOeffnen, Ic = null }) {
   return (
     <div className="mx-rows" data-anker="ma-kopf-mein-stand-zeile"><button type="button" className="mx-row" data-anker="ma-kopf-mein-stand" onClick={onOeffnen}>
       <span className="mx-ri" aria-hidden="true">{Ic ? <Ic n="inbox" /> : null}</span>
-      <span className="mx-tx"><b>{tt("Mein Stand")}</b><small>{tt("Was läuft, wer dran ist")}</small></span>
+      <span className="mx-tx"><b>{tt(maZwillingSichtbarAn() ? MZ_TITEL : "Mein Stand")}</b><small>{tt(maZwillingSichtbarAn() ? MZ_UNTER : "Was läuft, wer dran ist")}</small></span>
       {Ic ? <Ic n="chev" /> : null}
     </button></div>
   );
