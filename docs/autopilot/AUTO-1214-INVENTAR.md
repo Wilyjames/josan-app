@@ -111,3 +111,21 @@ bfd06620ce | projektierung | In den Entwurf zurückholen (mit Grund)
 e1a59bdf5c | projektierung | An das Lager melden (Materialbedarf)
 3d96065cf2 | bautagebuch | Bautagebuch speichern (Wetter, Leistung, Behinderungen, Mängel, Fotos, Personal)
 ```
+
+## La Selbstständigkeit 1–5 (lot 3, 120200 réécrite, non posée)
+
+Ordre de la propriétaire (14.12, relayé par DOK) : « on appuie sur un Ja, point ». Un réglage global 1–5, au plus un par bereich
+(9 domaines + Projekte), versionné (`zwilling_selbststaendigkeit`), réglé par la Geschäftsführung seule. Une seule échelle :
+`zwilling_autonomie_stufe` (donc eine_hand, assistants, Josan voll, Leitstand) et `autopilot_an/tx(domaine)` des fenêtres lisent
+le même niveau (≥ 4 = agit seul ; 3 = attend un Ja ; ≤ 2 = propose). Plafonds fixes : lohn 1, ancres de paie 2 ; 5 seulement pour
+une ligne à seuil (clé zwilling:stufe5_1213). Réglages ligne par ligne d'hier et lignes de la propriétaire : gardés.
+Départs : global 4, Projekte 2. Aperçu (catalogue du banc, sans réglage ligne par ligne) :
+
+| Global | Seules (≥ 4) | Après Ja (3) | Proposent (≤ 2) | Restent : Lohn / Projekte / eig |
+|---|---|---|---|---|
+| 1 ou 2 | 0 | 0 | 765 | 14 / 52 / 38 (+ 661 par la stufe) |
+| 3 | 0 | 661 | 104 | 14 / 52 / 38 |
+| 4 (départ) ou 5 | 661 | 0 | 104 | 14 / 52 / 38 |
+
+Écran : `src/modules/zwillingRegler/selbst/SelbstWahl.jsx`, en tête de Regler › Selbstständigkeit (la liste par ligne passe
+dessous, repliée « Für Fachleute ») et de la page de réglage (EineSeite), sous zwilling:autopilot_1214 seulement.

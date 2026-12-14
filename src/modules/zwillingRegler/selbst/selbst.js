@@ -1,0 +1,71 @@
+// ============================================================
+//  Z1 · AUTO-1214 (14.12.2026) — LA SELBSTSTÄNDIGKEIT DU ZWILLING : un seul réglage 1–5 (le client).
+//  Serveur : zwilling_selbststaendigkeit_lesen / zwilling_selbststaendigkeit_setzen (migration 20261214120200), sous la clé
+//  maîtresse zwilling:autopilot_1214. AUS : la carte n'est jamais montée, rien n'est lu (autopilotMeisterAn).
+//  Concept §14 (niveaux 1–5), §15 (« une page, trois réglages au plus ») : un choix, un aperçu, un « Ja ».
+// ============================================================
+import { autopilotMeisterAn } from "../../../lib/autopilot/autopilot.js";
+
+export const selbstAn = () => autopilotMeisterAn();
+
+/** Les cinq niveaux, une phrase simple chacun (ordre de la propriétaire, 14.12). */
+export const SELBST_STUFEN = Object.freeze([
+  { n: 1, satz: "Ich informiere" },
+  { n: 2, satz: "Ich schlage vor" },
+  { n: 3, satz: "Ich mache es nach deinem Ja" },
+  { n: 4, satz: "Ich mache es selbst, du kannst widersprechen" },
+  { n: 5, satz: "Ich passe auch meine Schwellen an" },
+]);
+
+/** Les bereiche réglables, dans l'ordre de la page (Lohn n'en est pas un : immer Stufe 1). */
+export const SELBST_BEREICHE = Object.freeze({
+  planung: "Planung", terrain: "Mitarbeiter & Baustelle", leistung: "Leistungsnachweise", projekte: "Projekte", geld: "Geld",
+  ressourcen: "Ressourcen", konformitaet: "Verwaltung & Nachweise", kommunikation: "Kommunikation", ablaeufe: "Abläufe & Netz",
+  zentral: "Zentrale",
+});
+
+export const SELBST_TEXT = Object.freeze({
+  marke: "Selbstständigkeit",
+  titel: "Wie selbstständig arbeitet dein Zwilling?",
+  satz: "Ein Schritt genügt: wähle die Stufe und sag Ja. Lohn bleibt immer bei dir.",
+  ja: "Ja, so einstellen",
+  bereich: "Für einen Bereich anders",
+  bereichZu: "Bereiche schließen",
+  wieGlobal: "Wie überall",
+  lohn: "Lohn",
+  lohnFest: "immer Stufe 1",
+  experte: "Für Fachleute: jede Zeile einzeln",
+  gespeichert: "Eingestellt.",
+  nurGf: "Nur die Geschäftsführung stellt das ein.",
+});
+
+const GRUND = { lohn: "Lohn", projekte: "Projekte", eigene: "deine Zeilen", zeilen: "einzeln eingestellte Zeilen", bereich: "Bereiche", stufe: "deine Stufe" };
+
+/** « 661 Aktionen laufen von allein · 104 bleiben bei dir: Lohn, Projekte, deine Zeilen » — pur. */
+export function vorschauSatz(v) {
+  if (!v || typeof v !== "object" || !Number.isFinite(v.allein)) return "";
+  const gruende = Object.entries(v.warum || {}).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]).map(([k]) => GRUND[k] || k);
+  const allein = `${v.allein} ${v.allein === 1 ? "Aktion läuft" : "Aktionen laufen"} von allein`;
+  const bleiben = v.bleiben ? ` · ${v.bleiben} ${v.bleiben === 1 ? "bleibt" : "bleiben"} bei dir${gruende.length ? `: ${gruende.join(", ")}` : ""}` : "";
+  const ja = v.nach_ja ? ` · ${v.nach_ja} nach deinem Ja` : "";
+  return `${allein}${ja}${bleiben}`;
+}
+
+async function echtesRpc(name, args) {
+  const { supabase } = await import("../../../supabase.js");
+  const { data, error } = await supabase.rpc(name, args);
+  if (error) throw error;
+  return data;
+}
+
+/** Les portes (bancs : `rpc` remplacé). Refus : { fehler: true, code }. */
+export function selbstPorten(rpc = echtesRpc) {
+  const tor = async (n, a) => {
+    try { const d = await rpc(n, a); return d == null ? { fehler: true, code: "" } : d; }
+    catch (e) { return { fehler: true, code: String((e && e.code) || "") }; }
+  };
+  return {
+    lesen: () => tor("zwilling_selbststaendigkeit_lesen", {}),
+    setzen: ({ stufe, bereich = null }) => tor("zwilling_selbststaendigkeit_setzen", { p_stufe: stufe, p_domaene: bereich, p_grund: null }),
+  };
+}
