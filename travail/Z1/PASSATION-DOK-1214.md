@@ -88,3 +88,10 @@ gf:profil_v2, kvs:lohnsaetze, …). FARBE-R refusé par la propriétaire.
 | FUSION | z1/zwilling-fusion-1213 | a9210cc06a | état + patch DOKFIX ; code = prod |
 | Z1 | z1/hotfix-anzeige-1214 | 8d41935037 | banc complet, build, pose, clé hotfix:anzeige_1214 |
 | Z1 | z1/josan-katalog-1214 | 0ab7d1d462 | bancs Josan, build, pose ; Aufträge, onglet Heute |
+
+## OUTILS DE Z1 (copiés dans travail/Z1/outils-1214/ ; ils citent les chemins du conteneur de Z1 : à adapter)
+allumer.sh (allumage par groupes : cmp avant/après, carte = cible, cloches +5 min), poser-garde.sh + poser2.sh
+(pose de migration, STOP si le cmp n'est pas IDENTIQUE), photo-paie.sh, g-oubli2.txt (groupe 3 des clés).
+Le déploiement passe par travail/M8/outils-pose/dg-m8.sh (déjà sur le bus).
+Groupe 3, 1re ligne allumée 06:42:55Z (IDENTIQUE, carte 1576) ; la 2e ligne (bg_unfallanzeige, fz_tuev_sortie, ln_kw_fehlt,
+netz:eskalation_katalog) était en cours : à vérifier sur la carte prod.
