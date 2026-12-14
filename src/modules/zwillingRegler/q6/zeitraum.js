@@ -5,8 +5,7 @@
 //  Semaine passée : rejouée entière ; semaine courante : jusqu'à aujourd'hui ; semaine future : prévision (plan + confirmations).
 //  Les trois clés d'hier (vorwoche / woche / naechste) restent valables.
 // ============================================================
-import { zeitraumFenster, montagVon } from "../leitstand/ausnahmen.js";
-import { hotfixAnzeigeAn, WOCHE_SATZ_1214 } from "../../../lib/hotfixAnzeige1214.js";   // HOTFIX 14.12 ③
+import { zeitraumFenster, montagVon } from "../leitstand/ausnahmen.js"; import { hotfixAnzeigeAn, WOCHE_SATZ_1214 } from "../../../lib/hotfixAnzeige1214.js";   // HOTFIX 14.12 ③
 
 export const ZURUECK = 12;
 export const VOR = 4;

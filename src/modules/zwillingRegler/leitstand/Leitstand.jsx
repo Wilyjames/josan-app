@@ -12,8 +12,7 @@
 //     Zwilling ou une autre écrit l'historique d'autonomie de la ligne du catalogue.
 //  Aucun <select>, aucun champ date ; textes allemands ; refus sans mot technique. Enveloppe tb-modul[data-design].
 // ============================================================
-import { zrHotfix } from "../../../lib/hotfixAnzeige1214.js";   // HOTFIX 14.12 ③
-import { useMemo, useState } from "react";
+import { zrHotfix } from "../../../lib/hotfixAnzeige1214.js"; import { useMemo, useState } from "react";   // HOTFIX 14.12 ③
 import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { dayDate, isoDay } from "../../../lib/dates.js";

@@ -53,8 +53,7 @@
 //  « Aus dem Cockpit » dans la saisie de SON jour et la marque « aus Vorschlag ». Aucun droit neuf, aucune vue, aucun
 //  menu : tant que `tagesberichtVorschlagAn()` est faux, l'éditeur est celui d'hier et rien n'est demandé au serveur.
 // ============================================================
-import { hotfixAnzeigeAn } from "../../lib/hotfixAnzeige1214.js";   // HOTFIX 14.12 ⑤
-import { useZwillingVerteilung } from "../zwillingRegler/laden.js";   // Z1 (13.12)
+import { hotfixAnzeigeAn } from "../../lib/hotfixAnzeige1214.js"; import { useZwillingVerteilung } from "../zwillingRegler/laden.js";   // Z1 (13.12)   // HOTFIX 14.12 ⑤
 import { useZwillingZustand } from "../zwillingZustand/laden.js";   // Z1 (13.12) étape 2
 import { useSyncExternalStore } from "react";
 import { schalterAn } from "../../lib/schalterKarte.js";

@@ -26,8 +26,7 @@ import { offeneKaskadenHinweise, kaskadeWiederaufnahmeVorschau, baustelleKaskade
 // J-LOHN-BLOCK (23.10) — la boîte au motif obligatoire et le nom de qui jette :
 // les mêmes que le pied du tiroir (App.jsx, `WarteschlangeFuss`, S97).
 import { frage } from "../lib/frage.js"; import { schalterAn } from "../data/backendFlag.js"; import KaskadeListe from "./KaskadeListe.jsx"; import { KASKADE_LEISTE_KOMPAKT_SCHALTER, kaskadeTelefon } from "./kaskadeLeiste.js";   /* 17.11 · ui:kaskade_leiste_kompakt (AUS) : la bannière repliée au téléphone */
-import { verlaufAkteur, aufAkteur } from "../lib/verlauf.js";
-import { hotfixAnzeigeAn } from "../lib/hotfixAnzeige1214.js"; import { offPremiumStilEinsetzen } from "../styles/offPremium1214.js";   // HOTFIX 14.12 ①②
+import { verlaufAkteur, aufAkteur } from "../lib/verlauf.js"; import { hotfixAnzeigeAn } from "../lib/hotfixAnzeige1214.js"; import { offPremiumStilEinsetzen } from "../styles/offPremium1214.js";   // HOTFIX 14.12 ①②
 import { quelleFehltListe, aufQuelleFehlt } from "../lib/kvEigen.js"; import { ohneProfil } from "../lib/leseFehlerProfil.js"; import "../lib/leseFehlerGnade.js"; import { quelleFehltGeteilt, useRechteStand, akteurRollen } from "../lib/kvLeseRecht.js"; import { planAusGeraet, aufPlanAusGeraet, planRejeuOffen, aufPlanRejeuOffen, planRejeuErneut, planRejeuVerstanden } from "../data/repositories/planung.js";   // K4-NOTATION-BAU (ROT 6531963988)  +  K1-OFFLINE G35/G36 : la semaine montrée depuis l'appareil, la semaine rejouée que les tables n'ont pas prise
 
 // 05.09 (a9-r06, ma-ansicht-serrure) : en VUE EMPRUNTÉE (la Disposition regarde
@@ -84,13 +83,7 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
   //  le DIRE, sans jamais l'envoyer »). Le bandeau les compte, les nomme, et
   //  s'arrête là : aucun bouton, parce qu'il n'y a aucun geste juste ici.
   // ============================================================
-  const [fremd, setFremd] = useState([]);
-  // HOTFIX 14.12 ①② (hotfix:anzeige_1214 ; AUS = hier, bit pour bit) : la charte, et rien de garé sur « Profil wählen ».
-  const premium = hotfixAnzeigeAn(); if (premium) offPremiumStilEinsetzen();
-  const offKlasse = premium ? "off-leiste off-premium no-print" : "off-leiste no-print";
-  const leisteStil = (farbe) => (premium ? undefined : { background: farbe });
-  const [, setAkteurStand] = useState(0);
-  useEffect(() => aufAkteur(() => setAkteurStand((n) => n + 1)), []);   // ② : le profil choisi, la saisie garée revient au bandeau
+  const [fremd, setFremd] = useState([]); const premium = hotfixAnzeigeAn(); if (premium) offPremiumStilEinsetzen(); const offKlasse = premium ? "off-leiste off-premium no-print" : "off-leiste no-print"; const leisteStil = (farbe) => (premium ? undefined : { background: farbe }); const [, setAkteurStand] = useState(0); useEffect(() => aufAkteur(() => setAkteurStand((n) => n + 1)), []);   // HOTFIX 14.12 ①② (hotfix:anzeige_1214 ; AUS = hier, bit pour bit) : la charte, et rien de garé sur « Profil wählen ». · ② : le profil choisi, la saisie garée revient au bandeau
   const [busy, setBusy] = useState(false);
   // HOTFIX 06.11.2026 (incident staging) : les cascades ouvertes que CETTE session pourrait reprendre (lecture seule).
   const [kaskaden, setKaskaden] = useState([]);
@@ -239,7 +232,7 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
       <span className="off-punkt" />
       <b>{tt("Quelle fehlt")}</b>
       <span>{quellenText(fehltGeteilt.lesefehler)} — {tt("die Daten konnten nicht gelesen werden. Angezeigtes kann unvollständig sein.")}</span>
-    </div>) : null; const sichtHinweis = fehltGeteilt.eingeschraenkt.length > 0 ? (<div className={offKlasse} role="status" data-testid="sicht-hinweis" style={leisteStil("var(--flaeche-tief)")}><span className="off-punkt" /><b>{tt("Eingeschränkte Sicht")}</b><span>{quellenText(fehltGeteilt.eingeschraenkt)} — {tt("ohne Leserecht wird nur die Dispo-Sicht dieses Schlüssels gezeigt. Das ist kein Lesefehler.")}</span></div>) : null;   // K4-NOTATION-BAU (ROT 6531963988 B2) : die Projektion IST das Recht
+    </div>) : null; const sichtHinweis = fehltGeteilt.eingeschraenkt.length > 0 ? (<div className={offKlasse} role="status" data-testid="sicht-hinweis" style={premium ? undefined : { background: "var(--flaeche-tief)" }}><span className="off-punkt" /><b>{tt("Eingeschränkte Sicht")}</b><span>{quellenText(fehltGeteilt.eingeschraenkt)} — {tt("ohne Leserecht wird nur die Dispo-Sicht dieses Schlüssels gezeigt. Das ist kein Lesefehler.")}</span></div>) : null;   // K4-NOTATION-BAU (ROT 6531963988 B2) : die Projektion IST das Recht
   // S86 : « rien à dire » inclut désormais la file d'un AUTRE compte — sinon
   // le bandeau se taisait précisément dans le cas qu'il vient d'apprendre.
   const teilHinweis = teilAb.length > 0 ? (
