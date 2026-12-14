@@ -715,7 +715,7 @@ export function netzEchtFortsetzenAn() {
  *  docs/schalter/netz-vorschlaege-folgen-1202.md (hier : sans) */
 export const NETZ_VORSCHLAEGE_FOLGEN_SCHALTER = "netz:vorschlaege_folgen_1202";
 export function netzVorschlaegeFolgenAn() {
-  try { return tagesberichtNetzAn() && schalterAn(NETZ_VORSCHLAEGE_FOLGEN_SCHALTER) === true; } catch { return false; }
+  try { return tagesberichtNetzAn() && (schalterAn(NETZ_VORSCHLAEGE_FOLGEN_SCHALTER) === true || autopilotMeisterAn()); } catch { return false; }   // Z1 AUTO-1214 : + la clé maîtresse zwilling:autopilot_1214 (AUS : la ligne d'hier)
 }
 
 /** M9 (03.12) zwilling-was-waere : « WAS WÄRE, WENN? » DANS LE COCKPIT — clé CLIENT seule `zwilling:was_waere_1203` (aucune
@@ -740,4 +740,4 @@ export function wasWaereDarf(drole) {
 export const MESSUNG_SCHALTER = "zwilling:messung_1203";
 export function messungAn() {
   try { return tagesberichtNetzAn() && schalterAn(MESSUNG_SCHALTER) === true; } catch { return false; }
-}
+} import { autopilotMeisterAn } from "../../lib/autopilot/autopilot.js";   // Z1 AUTO-1214 (14.12) : la clé maîtresse de l'autopilote — import en bas

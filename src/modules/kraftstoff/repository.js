@@ -24,7 +24,7 @@ import { sGet, sSet, DEMO, MEM, dualSchreiben, seriellesRepository, aufSchreiben
 import { torWache } from "../../lib/torwache.js"; import { tagAbsageAn, tagAbsageFehler, abgesagtSchreiben, fahrtenAbgesagtDer, absageText } from "./tagAbsage.js";   // T45.2 : le refus d'un jour, avec son motif (AUS kraftstoff:tag_absage_grund_1119)
 import { logEreignis } from "../../lib/verlauf.js"; import { schichtNeuFehler, schichtBelegtDurch, korrekturAn, korrigierbar, korrekturAnwenden, KORREKTUR_AUS_TEXT, KORREKTUR_ZU_SPAET_TEXT, SCHICHT_BELEGT_TEXT } from "./anfrageKorrektur.js"; // HOTFIX TANK 13.11 (B)(C), interrupteur kraftstoff:anfrage_korrektur, AUS = aujourd'hui
 import { backendFuer, readFromKarte } from "../../data/backendFlag.js"; import { wochenArchivAn, archivierenFehler, archivEintraege, archivAusMagazin } from "./wochenArchiv.js"; import { chatZuruecknehmenAn, darfChatZuruecknehmen, chatZuruecknehmenKnopfAn, chatGlockeNachZuruecknehmen, chatZuruecknehmenGehalten } from "./chatZuruecknehmen.js"; // M2.reste-non-fait 12.11 : Wortlaut 523 ① (dossier KW par MA), collé — aucune ligne ne bouge
-import { queryClient } from "../../data/queryClient.js";
+import { queryClient } from "../../data/queryClient.js"; import { geldZuordnungAutopilot } from "./geldAutopilotLauf1214.js";
 import { packWeek } from "../../lib/woche.js";
 import { clean, euro } from "../../lib/format.js";
 import { heuteMonat, berlinTag } from "../../lib/dates.js";
@@ -196,7 +196,7 @@ async function belegAutoZuordnen(beleg, anfrage, akteur) {
       automatisch: true, status: "vorschlag",
     };
     const w = await zuordnungAendern(beleg.id, (alt) => (alt ? undefined : rec)); if (!w.geschrieben) return null; // 27.10.2026 (audit, défaut 8) : « déjà rangé » se juge sur la carte RELUE dans la file de la clé — le geste humain simultané gagne
-    return rec;
+    try { await geldZuordnungAutopilot({ belegId: beleg.id }); } catch { /* AUTO-GELD C (14.12) : niveau geld ≥ 4 seulement, sinon rien ; jamais un échec de la Prüfung */ } return rec;
   } catch (e) { console.warn("[kraftstoff] Auto-Zuordnung", e); return null; }
 }
 

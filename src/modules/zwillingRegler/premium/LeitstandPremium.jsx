@@ -14,7 +14,7 @@ import { REGEL_ANKER } from "../anker.js";
 import { verlusteJeGlied, gliedAnzeige } from "../leitstand/kette.js";
 import { wahrheitAn } from "../kettePremium/wahrheit.js";
 import { ZEITRAEUME } from "../leitstand/ausnahmen.js"; import WocheNachspielen from "../q2/WocheNachspielen.jsx"; import { freiZeitraum } from "../q2/wocheNachspielen.js"; import { q2An } from "../q2/schalter.js"; import { hauptursache, hauptursacheText } from "../q2/hauptursache.js"; import { sollDatum, sollDatumText } from "../q2/sollDatum.js";   // Z1 Q2 ligne 80 (AUS : rien) · Z1 Q2 ligne 63 (AUS : rien)
-import { refusText } from "../leitstand/laden.js";
+import { refusText } from "../leitstand/laden.js"; import { ProjektFaden, fadenPremiumAn } from "../conceptReste/FadenPremium.jsx";
 import { Zp, ZpKarte, ZpKopf, ZpZahlen, ZpZahl, ZpKette, ZpUmschalter, ZpAbschnitt, ZpListe, ZpZeile, ZpStatus, ZpAktion, ZpBalken, ZpRuhig, ZpLeer, ZpFehler, ZpMeldung } from "./Teile.jsx"; import { std } from "./zahlen.js";
 import { BilanzSchluss } from "../q1Konzept/BilanzSchluss.jsx";   // Q1 #33
 import { wirkungText } from "../q1Konzept/wirkung.js";   // Q1 #48 (zwilling:q1_konzept_1213) : AUS → aucune option ne porte d'effet
@@ -108,7 +108,7 @@ export default function LeitstandPremium({ s }) {
             <div className="zp-raster" data-drei="">
               <ZpAbschnitt titel={tt("Verlust je Projekt")}>
                 {sel.jeProjekt && sel.jeProjekt.length
-                  ? <ZpListe>{sel.jeProjekt.slice(0, 8).map((p) => <ZpZeile key={p.projekt} titel={p.projekt} rechts={<b>− {fmt(p.verlust)}</b>} />)}</ZpListe>
+                  ? <ZpListe>{sel.jeProjekt.slice(0, 8).map((p) => <ZpZeile key={p.projekt} titel={p.projekt} rechts={<b>− {fmt(p.verlust)}</b>} {...(fadenPremiumAn() ? { mehr: <ProjektFaden projekt={p.projekt} faelle={faelle} heute={heute} onGehZu={onGehZu} /> } : {})} />)}</ZpListe>
                   : <ZpLeer titel={tt("Kein Verlust an diesem Glied.")} />}
               </ZpAbschnitt>
               <ZpAbschnitt titel={tt("Verlust je Profil")}>

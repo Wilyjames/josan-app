@@ -28,7 +28,7 @@ import BestaetigungenTab from "./BestaetigungenTab.jsx"; import { istPflichtAusn
 import { VERWALTUNG_RUECKWEG_ROLLEN, VERWALTUNG_KEY, PERSONALAKTE_KEY, verwaltungRepository } from "../repository.js"; import { ablaufEingabeNeu, ablaufPasseSpielen } from "../ablaufBestand.js";
 // S41 (KONF2) — ce que la maison DIT d'une saisie retenue, et à qui elle
 // appartient : écrit une seule fois, ici seulement lu.
-import { haltGrundSatz, ausstandStempel, neuZurueckgehalten } from "../../../lib/kollisionsText.js";
+import { haltGrundSatz, ausstandStempel, neuZurueckgehalten } from "../../../lib/kollisionsText.js"; import { useDokumentAnfordernAuto } from "../autopilot/dokumentAnfordernAuto.js";
 import { verlaufAkteur } from "../../../lib/verlauf.js"; import { useSchreibWache } from "./schreibWache.js"; import { zeigtSchulungsEuro, SCHULUNG_EURO_VERBORGEN } from "../schulungBetraege.js";
 import { ortMelden } from "../../../lib/navigation/ort.js"; import { pflegeErlaubt } from "../oeffnenPflege.js"; import { VerwaltungKostenZwilling } from "../../zwillingRegler/verhalten/GeldZwilling.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx"; import PersonalZwilling from "../../zwillingRegler/verhalten/PersonalZwilling.jsx";   /* Z1 F5b (13.12) : clé zwilling:modul_verhalten_1213, AUS = rien rendu ni lu */
@@ -236,7 +236,7 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
       qualis: Array.isArray(qualis) ? qualis : null, jetzt: new Date(),
     })
     : null),
-  [weeks, qualis, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, einstellungen]); useNachweisEreignisse(vorschau);   // Z1 N3 A5 (n3:q2_reste_1213) : chaque pièce de la Vorschau → nachweis_ablauf, une fois, référence hachée (AUS : rien)
+  [weeks, qualis, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, einstellungen]); useNachweisEreignisse(vorschau); useDokumentAnfordernAuto(vorschau, vw, useSchreibWache("verwaltung", "dokumentAnfordern"));   // Z1 N3 A5 (n3:q2_reste_1213) : chaque pièce de la Vorschau → nachweis_ablauf, une fois, référence hachée (AUS : rien)
   // Les quatre types standard sont semés une seule fois. Le marqueur persistant
   // empêche qu'un type renommé ou supprimé revienne au prochain F5.
   // 10.09.2026 : puis, une fois, les doublons du catalogue se fondent (décision

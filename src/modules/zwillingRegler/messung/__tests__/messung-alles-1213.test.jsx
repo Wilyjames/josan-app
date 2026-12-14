@@ -206,7 +206,7 @@ describe("③ sources de l'écran", () => {
   it("schalter_fiche : le manifeste est à jour et ne montre aucune clé à l'écran", async () => {
     const { manifestBauen } = await import("../../../../../scripts/messung-schalter-manifest.mjs");
     const datei = JSON.parse(fs.readFileSync(path.join(process.cwd(), "src/modules/zwillingRegler/messung/schalterManifest.json"), "utf8"));
-    expect(Object.keys(datei)).toEqual(Object.keys(manifestBauen()));   // la forme ; l'actualité : node scripts/messung-schalter-manifest.mjs --pruefen
+    expect(Object.keys(datei)).toEqual(Object.keys(manifestBauen())); expect(datei).toEqual(manifestBauen());   // la forme, puis l'actualité (AUTO-LN 14.12, #255 : rouge si non régénéré — node scripts/messung-schalter-manifest.mjs)
     expect(datei.schalter).toBeGreaterThan(800);
     expect(datei.ohneFiche.every((x) => /^[0-9a-f]{10}$/.test(x))).toBe(true);   // aucune clé en clair dans l'app
     const { schalterFicheMessen } = await import("../laden.js");

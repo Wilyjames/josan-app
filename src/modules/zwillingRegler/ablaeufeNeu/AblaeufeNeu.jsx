@@ -53,7 +53,7 @@ export function NaturKarte({ g, S, li = false, laeuft = false, onJa = () => {}, 
       <div style={{ ...S.knoepfe, ...S.unten }}>
         <button type="button" className="tb-knopf" style={{ ...S.jaNein, flex: "1 1 10rem", whiteSpace: "normal", hyphens: "none" }} aria-expanded={offen} aria-controls={`${basis}-liste`} data-geste="natur-ansehen"
           onClick={() => setOffen(!offen)}>{tt(offen ? T.alle_zu : T.alle_ansehen)} ({n})</button>
-        {g.lohn ? null : <button type="button" className="tb-knopf-prim" style={{ ...S.jaNein, flex: "1 1 10rem", whiteSpace: "normal", hyphens: "none" }} disabled={laeuft || g.jaGesperrt} data-geste="natur-alle"
+        {g.lohn ? null : <button type="button" className="tb-knopf-prim" style={{ ...S.jaNein, flex: "1 1 10rem", whiteSpace: "normal", hyphens: "none" }} disabled={laeuft || g.jaGesperrt} title={g.jaGesperrt ? tt(g.gesperrtText || "Gerade nicht möglich") : undefined} data-geste="natur-alle"
           onClick={() => setFrage(true)}>{netzIc("✅ ", li)}{tt(T.alle_ok)} ({n})</button>}
       </div>
       {offen ? (
@@ -62,8 +62,8 @@ export function NaturKarte({ g, S, li = false, laeuft = false, onJa = () => {}, 
             <li key={x.key} style={{ display: "grid", gap: "var(--sp-2)", minWidth: 0, paddingBlock: "var(--sp-2)", borderBottom: "1px solid var(--linie)" }} data-natur-zeile="" data-quelle={x.quelle}>
               <p style={{ ...S.text, overflowWrap: "anywhere" }}>{i + 1}. {x.satz}{x.kontext ? ` · ${x.kontext}` : x.anlass ? ` · ${tt("Anlass")}: ${x.anlass}` : ""}</p>
               <div style={S.knoepfe}>
-                <button type="button" className="tb-knopf-prim" disabled={laeuft || x.jaGesperrt} data-cockpit-geste="ja" onClick={() => onJa(x)}>{netzIc("✅ ", li)}{tt(nach ? NACHTRAGEN_KNOPF : T.ja)}</button>
-                <button type="button" className="tb-knopf" disabled={laeuft || nach} data-cockpit-geste="nein" onClick={() => onNein(x)}>{netzIc("✋ ", li)}{tt(T.nein)}</button>
+                <button type="button" className="tb-knopf-prim" disabled={laeuft || x.jaGesperrt} title={x.jaGesperrt ? tt(x.gesperrtText || "Gerade nicht möglich") : undefined} data-cockpit-geste="ja" onClick={() => onJa(x)}>{netzIc("✅ ", li)}{tt(nach ? NACHTRAGEN_KNOPF : T.ja)}</button>
+                <button type="button" className="tb-knopf" disabled={laeuft || nach} title={nach ? tt("Schon gestartet — hier nur die Entscheidung nachtragen") : undefined} data-cockpit-geste="nein" onClick={() => onNein(x)}>{netzIc("✋ ", li)}{tt(T.nein)}</button>
               </div>
             </li>); })}
         </ol>) : null}

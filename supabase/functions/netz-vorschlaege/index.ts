@@ -20,7 +20,7 @@
 // dans le dépôt. Journal : des nombres seulement — jamais un type d'objet, un id, un nom.
 // GROUPES D2 : tagesbericht_netz_ereignisse_<groupe>() pour chaque groupe de NETZ_EREIGNIS_GRUPPEN (netzLauf.js) ;
 // une fonction absente (groupe pas encore posé) ou éteinte (clé AUS) est ignorée. M10 (04.12) : + « material » quand
-// material:miete_ende_server_1204 ou material:bestand_niedrig_server_1204 est AN (netzEreignisGruppen).
+// material:miete_ende_server_1204 ou material:bestand_niedrig_server_1204 est AN (netzEreignisGruppen). AUTO-RES (14.12) : + « psa » quand zwilling:autopilot_1214 et autopilot:res_1214 sont AN (drahtResPsa1214.js).
 // PAIE : aucun lien (la LAGE ne contient aucune table de paie ; un lien de paie a stufe 0 et ne produit rien).
 
 import { createClient } from "npm:@supabase/supabase-js@2";
@@ -28,7 +28,7 @@ import { netzLauf, ereignisseSammeln, LAUF_VERSION, NETZ_EREIGNIS_GRUPPEN, t2Gru
 import { drahtKatalog, DRAHT_QE_SCHALTER, t2Schalter, DRAHT_T45_SCHALTER } from "../../../src/lib/zwilling/drahtVorschlaege.js";   // M9 (02.12) : liens QE derrière netz:draht_qe_1202 (hier : DRAHT_VORSCHLAEGE) ; M10 (04.12) lot T2 : + t2Schalter ; lots T4b + T5 : S100–S102 derrière leurs clés serveur
 import { t15Schalter, t15Gruppen, drahtKatalogT15, NETZ_EREIGNIS_GRUPPE_T15 } from "../../../src/lib/zwilling/drahtT15.js";   // M10-A16b (04.12) intégration 6, lot T15 : le lien S103 sous fuhrpark:fuehrerschein_d2_1204 (hier : —)
 import { t15bisSchalter, drahtKatalogT15bis } from "../../../src/lib/zwilling/drahtT15bis.js";   // M40-P8 (06.12) lot T15-bis : les liens S104–S108 sous netz:signale_server_plan_1204 (hier : —)
-import { lnOffenbachSchalter, drahtKatalogLnOffenbach } from "../../../src/lib/zwilling/drahtLnOffenbach1208.js";   // M3-LN (08.12) : les liens R39 + S109 sous ln:offenbach_signal_1208 (hier : —)
+import { lnOffenbachSchalter, drahtKatalogLnOffenbach } from "../../../src/lib/zwilling/drahtLnOffenbach1208.js"; import { drahtKatalogNkVerw, nkVerwSchalter } from "../../../src/lib/zwilling/drahtNkVerw1214.js"; import { resPsaSchalter, resPsaGruppen, drahtKatalogResPsa, NETZ_EREIGNIS_GRUPPE_RES_PSA } from "../../../src/lib/zwilling/drahtResPsa1214.js"; /* AUTO-RES (14.12) : S112 et le groupe « psa » sous zwilling:autopilot_1214 + autopilot:res_1214 (hier : —) */   // M3-LN (08.12) : les liens R39 + S109 sous ln:offenbach_signal_1208 (hier : —)
 import KERN from "../../../src/lib/zwilling/netzKern.gen.json" with { type: "json" };
 
 /** G3 (M3 t25p) : comparaison en temps constant (toute la longueur est parcourue, quelle que soit la 1re différence). */
@@ -69,11 +69,11 @@ Deno.serve(async (req: Request) => {
     const qeAn = karte[DRAHT_QE_SCHALTER] === "an";
     const t2 = t2Schalter(karte);
     const t45 = Object.fromEntries(Object.values(DRAHT_T45_SCHALTER).map((k) => [k, karte[k] === "an"]));
-    const lnOffenbach = lnOffenbachSchalter(karte);   // M3-LN (08.12) : la MÊME carte (une seule lecture) porte la clé de R39 + S109 ; aucun groupe à ajouter (le fait est une Glocke, déjà dans la lage)
+    const lnOffenbach = lnOffenbachSchalter(karte); const resPsa = resPsaSchalter(karte);   /* AUTO-RES (14.12) : la MÊME carte porte les deux clés du groupe « psa » (hier : —) */   // M3-LN (08.12) : la MÊME carte (une seule lecture) porte la clé de R39 + S109 ; aucun groupe à ajouter (le fait est une Glocke, déjà dans la lage)
     const t15bis = t15bisSchalter(karte);   // M40-P8 (06.12) lot T15-bis : la MÊME carte (une seule lecture) porte la clé de S104–S108 ; aucun groupe à ajouter (« plan » est déjà lu)
     const t15 = t15Schalter(karte);   // M10-A16b (04.12) intégration 6, lot T15 : la MÊME carte (une seule lecture) porte la clé de S103 (hier : —)
-    const gruppen = t15Gruppen(netzEreignisGruppen(t45[DRAHT_T45_SCHALTER.S101] === true || t45[DRAHT_T45_SCHALTER.S102] === true), t15);   // M10-A16b lot T15 : + « fuehrerschein » APRÈS ceux d'hier, clé AN seulement ; AUS : le même objet (hier : netzEreignisGruppen(…))
-    for (const gruppe of gruppen.filter((g) => g === NETZ_EREIGNIS_GRUPPE_MATERIAL || g === NETZ_EREIGNIS_GRUPPE_T15)) {   // M10-A16b lot T15 : + le groupe fuehrerschein (hier : material seul)
+    const gruppen = resPsaGruppen(t15Gruppen(netzEreignisGruppen(t45[DRAHT_T45_SCHALTER.S101] === true || t45[DRAHT_T45_SCHALTER.S102] === true), t15), resPsa);   // M10-A16b lot T15 : + « fuehrerschein » APRÈS ceux d'hier, clé AN seulement ; AUS : le même objet (hier : netzEreignisGruppen(…))
+    for (const gruppe of gruppen.filter((g) => g === NETZ_EREIGNIS_GRUPPE_MATERIAL || g === NETZ_EREIGNIS_GRUPPE_T15 || g === NETZ_EREIGNIS_GRUPPE_RES_PSA)) {   // M10-A16b lot T15 : + le groupe fuehrerschein (hier : material seul)
       const { data, error } = await sb.rpc(`tagesbericht_netz_ereignisse_${gruppe}`);
       antworten.push({ gruppe, data, error: error ? true : false });
     }
@@ -97,7 +97,7 @@ Deno.serve(async (req: Request) => {
       }
       Object.assign(lageT2, t2FaktenAufteilen(ereignisseSammeln(antwortenT2, gruppenT2).ereignisse, t2));
     }
-    const r = netzLauf({ lage: lageT2, register: KERN.register, vorschlaege: drahtKatalogLnOffenbach(drahtKatalogT15bis(drahtKatalogT15(drahtKatalog(qeAn, t2, t45), t15), t15bis), lnOffenbach), t2 });   // M3-LN (08.12) : + R39, S109 à la fin, clé AN seulement ; AUS : le même catalogue (hier : drahtKatalogT15bis(…))   // M40-P8 (06.12) lot T15-bis : + S104–S108 à la fin, clé AN seulement ; AUS : le même catalogue (hier : drahtKatalogT15(…))   // M10-A16b (04.12) lot T15 : + S103 à la fin, clé AN seulement ; AUS : le même catalogue (hier : drahtKatalog(qeAn, t2, t45))   // M10 (04.12) lot T2 (hier : lage { ...lage, ereignisse }, drahtKatalog(qeAn)) ; lots T4b + T5 : + t45 ; M10-A1 : les deux
+    const r = netzLauf({ lage: lageT2, register: KERN.register, vorschlaege: drahtKatalogResPsa(drahtKatalogNkVerw(drahtKatalogLnOffenbach(drahtKatalogT15bis(drahtKatalogT15(drahtKatalog(qeAn, t2, t45), t15), t15bis), lnOffenbach), nkVerwSchalter(karte)), resPsa), t2 });   // M3-LN (08.12) : + R39, S109 à la fin, clé AN seulement ; AUS : le même catalogue (hier : drahtKatalogT15bis(…))   // M40-P8 (06.12) lot T15-bis : + S104–S108 à la fin, clé AN seulement ; AUS : le même catalogue (hier : drahtKatalogT15(…))   // M10-A16b (04.12) lot T15 : + S103 à la fin, clé AN seulement ; AUS : le même catalogue (hier : drahtKatalog(qeAn, t2, t45))   // M10 (04.12) lot T2 (hier : lage { ...lage, ereignisse }, drahtKatalog(qeAn)) ; lots T4b + T5 : + t45 ; M10-A1 : les deux
     const { data: geschrieben, error: e2 } = await sb.rpc("tagesbericht_netz_vorschlaege_schreiben",
       { p_zeilen: r.zeilen, p_bis: bis, p_zaehler: r.zaehler });
     if (e2) throw e2;

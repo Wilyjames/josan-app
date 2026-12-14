@@ -1,3 +1,13 @@
+> RÉSUMÉ (14.12, ~19:30Z) — POSE 3 = **a84c850d31** (poussée). Base prod db7c9c4f9e (HF-IOS sur 4bc171abc4 POSE 2bis).
+> Lots : AUTO 27b1a5d986 (+ lecteur 120000–120700), AUTO-RES 6c881d8116 + 249115b692 + 5fc5c8ed42 (cherry-pick -x 304072c050), AUTO-VERW 4b8aea2071 + #253 (patch d68bbf44…, git am → 16c3962eaf, arbre ff37538064),
+> AUTO-PLAN f8738f2b21 + 9745dc6092 + 37e0177a9f, AUTO-GELD f2605f72cc + 43f27da455 + de3c166933 (③), AUTO-TERRAIN 323437165c + #88 2f3084644a + 58082cc8da (patchs, sha identiques),
+> AUTO-KOMM #90 a513919976 + 19c89e54ed (①②) + 12a5b2cfa4, AUTO-LN b3749e5d87 + 0e63628814, HF-TEXTE c11bf49304, ULTRA af2e5264d6 (200000, DOK), hotfix-lv 95af7bba71.
+> Migrations à poser : 120000…120700, 130000, 130100, 140000, 140100, 160000, 160100, 170100, 180000, 180100, 180200, 190000, 200000 (161000 déjà en prod). Edge : netz-vorschlaege.
+> g6 : SANS_AUCH + 130000/130100/140000/140100/160000/160100/170100 ; 10/10 UTC et Berlin. m02 : 0 écart non expliqué. Chaîne « Rien à relancer ».
+> Delta final 1519 fichiers / 16266 tests UTC ∥ Berlin : A design.klassen, h2bis-tour7, p017 (verts seuls) ; B p016-radar (rouge en prod) ; w2-datenschicht corrigé (echtzeitKarte régénérée). Build index-BLIomyQS.js.
+> Générateurs par lot : fichenIndex, messung/schalterManifest, echtzeitKarte. Rouges C trouvés et corrigés chez leurs lots : TERRAIN inverses (N3), KOMM KommTeam +2 lignes / 190000 koerper, GELD .drole.
+> POSE 2b = e3fc9c6a5c (= arbre prod 46145857ee). POSE 2 = 5765f5a82b.
+
 > RÉSUMÉ (14.12, ~12:00Z) — POSE 1 = **d4f4573834** (3f1f64620a + correctif signature jsonb, dok/doku-signatur-1214). POSE 2 = **961d6bef98** (poussée), sans cockpit5 (attendu de DOK).
 > POSE 2 sur d4f4573834 : hotfix-anzeige rétabli (revert du revert) + F e9f152ea4f ; HF-TEXTE lots 1-3 e30c14c4ec ; AUTO-KOMM 6ec78bfbd3 seul (entrée ETAT-CIBLE client retirée, T12) ;
 > ULTRA f9fd3e3d60 ; Tank MA H/H2/H3 (tête 3f24120e7b) + design.klassen lit tank-premium-1214.css. Aucune migration neuve depuis POSE 1. Build vert (index-rwVXGR_A.js, factices).
