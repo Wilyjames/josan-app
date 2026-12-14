@@ -1,3 +1,9 @@
+> RÉSUMÉ (14.12, ~12:00Z) — POSE 1 = **d4f4573834** (3f1f64620a + correctif signature jsonb, dok/doku-signatur-1214). POSE 2 = **961d6bef98** (poussée), sans cockpit5 (attendu de DOK).
+> POSE 2 sur d4f4573834 : hotfix-anzeige rétabli (revert du revert) + F e9f152ea4f ; HF-TEXTE lots 1-3 e30c14c4ec ; AUTO-KOMM 6ec78bfbd3 seul (entrée ETAT-CIBLE client retirée, T12) ;
+> ULTRA f9fd3e3d60 ; Tank MA H/H2/H3 (tête 3f24120e7b) + design.klassen lit tank-premium-1214.css. Aucune migration neuve depuis POSE 1. Build vert (index-rwVXGR_A.js, factices).
+> Deltas UTC ∥ Berlin (méthode Z1) : 468 + 157 fichiers ; rouges rejoués seuls : charge verts seuls ; vrais (t12, design.klassen) corrigés sans affaiblir.
+> Branche locale pose2-local = ancien repère (peut être supprimée). Suite entière : en 4 quarts chez DOK.
+
 > RÉSUMÉ (14.12, ~10:40Z) — candidate POSE 1 = **3f1f64620a** (z1/zwilling-fusion-1213, poussée), suite entière en 4 quarts chez DOK sur adf47bcb08.
 > Contient : DOK 0b8693e6a6 (squash) + _garde + 55 m02 ; josan-katalog 0ab7d1d462 + correctif cee33ecd8e ; MA e404b39bb1 + e7bf6b4977 + correctif 3f1f64620a.
 > Hotfix-anzeige 8d41935037 versé puis RETIRÉ (revert 157b6ff399, décision DOK) : deux bancs se contredisent. Migration neuve : 20261214100000 seule (+ inverse).
