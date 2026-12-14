@@ -91,7 +91,7 @@ import { useCockpitBefund } from "../digzwBefund.js";
 import { DIGZW_CSS } from "../digzwStil.js";
 import { kalenderLage, berichteLage, standLage, auftraegeLage, vertretungLage, zieleLage, lernenLage, ablaufLage } from "../digzwLage.js";
 import { cockpitDaten } from "./TeamCockpit.jsx";
-import { breitAttr, breitStil } from "../bueroBreite.jsx";   // M3 hotfix 08.12 : toute la largeur sous zwilling:mein_fokus_1208 (AUS : {} / null)
+import { breitAttr, breitStil } from "../bueroBreite.jsx"; import { hfTexteAn } from "../../../lib/hotfixTexte1214.js";   // M3 hotfix 08.12 : toute la largeur sous zwilling:mein_fokus_1208 (AUS : {} / null)
 /** n° 12 : la bande dit « Nur lesen » sous le titre des onglets où l'Admin n'écrit rien (copie gelée, la même à chaque
  *  rendu) ; sinon la liste REÇUE, le même objet. */
 const MIT_NUR_LESEN = new WeakMap();
@@ -476,7 +476,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
     <div className="tb-modul" data-anker="tagesbericht.team" data-design={designAn() ? "ja" : undefined} {...(designAn() ? schrift.attribute : {})} {...breitAttr()}>
       {!bandAn && !liestPerson && (
         <p className="tb-kopf-unter" data-anker="tagesbericht.team.titel">
-          <strong>{tt(zwillingAn() ? ZWILLING_TITEL : "Tagesberichte · Team")}</strong>{designAn() ? null : <> · <span className="tb-leitsatz">{tt(LEITSATZ)}</span></>}
+          <strong>{tt(zwillingAn() ? ZWILLING_TITEL : "Tagesberichte · Team")}</strong>{designAn() ? null : <>{hfTexteAn() ? " " : " · "}<span className="tb-leitsatz">{tt(LEITSATZ)}</span></>}
         </p>
       )}
 

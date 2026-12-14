@@ -54,6 +54,16 @@ describe("stdEinheit — les durées en « Std. »", () => {
     expect(stdEinheit(" h", "Typ B4")).toBe(" h");
   });
 
+  it("jamais « Std.. » : un seul point, aussi quand React coupe le texte", () => {
+    expect(stdEinheit("Woche: 37,5 Std..")).toBe("Woche: 37,5 Std.");
+    expect(stdEinheit("7 Std.. Danach frei")).toBe("7 Std. Danach frei");
+    expect(stdEinheit(".", "7 Std.")).toBe("");
+    expect(stdEinheit(". Weiter", "37,5 Std.")).toBe(" Weiter");
+    expect(stdEinheit("Bitte warten …")).toBe("Bitte warten …");
+    expect(stdEinheit("Std...")).toBe("Std...");
+    expect(stdEinheit(".", "Kapitel 7")).toBe(".");
+  });
+
   it("idempotent", () => { for (const t of ["7,5 h", "5h", "24 h/W"]) expect(stdEinheit(stdEinheit(t))).toBe(stdEinheit(t)); });
 });
 

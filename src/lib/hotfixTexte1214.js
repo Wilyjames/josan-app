@@ -7,6 +7,7 @@
 //  Sous la clé (« an ») :
 //   · « 7,5 h », « 24 h », « 312,5 h », « 5h », « 7:30 h » → « 7,5 Std. », « 24 Std. », « 312,5 Std. », « 5 Std. », « 7:30 Std. » ;
 //     une heure d'horloge (« 7:30 », « 07:30 Uhr ») ne bouge pas : elle n'a pas de « h » ;
+//   · « 7 Std.. » → « 7 Std. » (jamais deux points) ;
 //   · « im Regler » → « in der Zwilling-Steuerung » (le nom du menu depuis nav:ordnung_premium_1214) ; identifiants intacts.
 //  La PAIE reste sur l'ancien chemin : les vues de paie (PAIE_VIEWS) et tout ce qui est dans une zone de paie ne sont
 //  jamais réécrits ; les exports (DATEV, Stundenzettel, PDF, CSV, impression) ne passent pas par le DOM de l'app et
@@ -32,15 +33,18 @@ export const istPaieView = (view) => PAIE_VIEWS.includes(view);
 const ZAHL_H = /(?<![\p{L}\p{N}_.,:])(\d(?:[\d.,:]*\d)?)([ \u00a0\u202f]?)h(?![\p{L}\p{N}_])(\.(?!\d))?/gu;
 // Le morceau d'après, quand React a coupé « {x} h » en deux nœuds : « h », « h · … », « h)».
 const KOPF_H = /^([ \u00a0\u202f]?)h(?![\p{L}\p{N}_])(\.(?!\d))?/u;
+// « Std.. » (une phrase qui finit par « … Std. » suivie d'un point) : un seul point. « Std... » (points de suite) reste.
+const STD_PUNKT = /\bStd\.\.(?!\.)/g;
 const REGLER = /\b([Ii])m Regler\b/g;
 
 /** Le texte avec ses durées en « Std. ». `vorher` : le texte du nœud précédent (même parent), s'il y en a un. */
 export function stdEinheit(text, vorher = "") {
-  if (typeof text !== "string" || !text.includes("h")) return text;
-  let t = text.replace(ZAHL_H, (_, z, sp) => `${z}${sp || " "}Std.`);
+  if (typeof text !== "string" || (!text.includes("h") && !text.includes("."))) return text;
+  let t = text.replace(STD_PUNKT, "Std.").replace(ZAHL_H, (_, z, sp) => `${z}${sp || " "}Std.`);
   if (typeof vorher === "string" && /(?:^|[^\p{L}\p{N}_])[\d.,:\u2212-]*\d[ \u00a0\u202f]?$/u.test(vorher)) {
     t = t.replace(KOPF_H, (_, sp) => `${/[ \u00a0\u202f]$/.test(vorher) ? "" : sp || " "}Std.`);
   }
+  if (typeof vorher === "string" && /\bStd\.$/.test(vorher)) t = t.replace(/^\.(?!\.)/, "");   // « {x} Std. » puis « . »
   return t;
 }
 
