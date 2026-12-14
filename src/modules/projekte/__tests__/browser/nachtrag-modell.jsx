@@ -4,6 +4,8 @@
 //  sous la VRAIE feuille, dans la coque .shell de la prod. Données INVENTÉES (jeu T51 : 4 Lose × 17 positions, LN,
 //  factures, registre) à la forme d'un projet Offenbach — aucun nom, aucun montant réel. Aucun réseau.
 //  ?v=cockpit|alarm|nachtraege|antrag|los:los_011|lv|parameter   ?dark=1
+//  NM 14.12 : <main> en largeur pleine — dans une grille, ses marges auto (≥ 1900 px) le rétrécissaient à son contenu, ce que la prod
+//  (page Projekte pleine largeur) ne fait pas ; la colonne vide de gauche est la place du menu (--side-w), comme en prod.
 // ============================================================
 import { createRoot } from "react-dom/client";
 import { QueryClientProvider } from "@tanstack/react-query";
@@ -32,7 +34,7 @@ const p = { ...vierLose(), nachtragModell: true, mwstSatz: 0.19 };
 p.vertrag = { auftraggeber: "Kunde X (erfunden)", vergabeNr: "V-0000 (erfunden)", massnahme: "Maßnahme Offenbach (erfunden) — Alle Lose" };
 p.lose[0].budgetNetto = 140000; p.lose[0].bestellNr = "B-0000 (erfunden)";
 createRoot(document.getElementById("root")).render(
-  <div className="app-bg"><div className="shell"><div aria-hidden="true" /><main className="content">
+  <div className="app-bg"><div className="shell"><div aria-hidden="true" /><main className="content" style={{ width: "100%", boxSizing: "border-box" }}>
     <QueryClientProvider client={queryClient}>
       <NachtragModellPanel projekt={p} darf={rD} darfNachtrag={rN} darfEntscheiden={rE} darfLeitung={rL} drole={rolle} ansichtStart={q.get("v") || "cockpit"} toast={() => {}} />
     </QueryClientProvider>

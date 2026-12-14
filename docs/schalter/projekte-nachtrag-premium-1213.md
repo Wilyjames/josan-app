@@ -14,9 +14,22 @@ bouton en pastille isolée, champs de largeurs inégales, lignes sans en-têtes,
   restylées (6 tuiles sur une ligne, 3 puis 2 selon la place ; méta en pastilles).
 - Tableaux du modèle : plus d'ascenseur vertical interne (donc plus de chevauchement de l'en-tête), cadre, en-têtes en
   casse normale, Kurztext lisible ; le défilement horizontal reste DANS le tableau.
+- Tableau des positions (22 colonnes) en DEUX tableaux de lecture : « Stand je Position » (F…P, avec SUMME) et
+  « Offene Rechnungen & Prognose » (Q…W). Mêmes valeurs, mêmes formats, mêmes alertes ; en-têtes courts (libellé entier
+  en `title` et pour le lecteur d'écran), deux lignes au plus. Dès 1280 de large : tout visible, sans défilement ; en
+  dessous, défilement DANS le cadre, colonne Position épinglée. Alarm-Zentrale : entière dès 1440.
+- En-tête du module (onglets) : UNE ligne horizontale à toutes les largeurs (défilement latéral si la place manque).
+- Cockpit : tuiles par 3 ; tuiles Los et blocs Los sans aucun trait vertical (la teinte du Los reste sur la ligne
+  horizontale du haut et sur la pastille).
+- LN sans Rechnungs-Nr. : liste encadrée, une rangée alignée par LN.
 - `LnErfassen` : carte repliable, trois champs de même largeur, tableau Position · Kurztext · Menge (l'unité collée à la
   quantité), bouton « LN speichern » en pied de carte avec la raison quand il est grisé. Même état, même enregistrement.
 - Feuille : fin de `src/modules/projekte/components/tracker.css`, tout sous `.nm-p13` / `.lnp13` / `.trl-p13`.
+
+**Hors module (coque, non touchée)** : le voile gris en haut des captures pleine page et le fondu sur les bords sont
+`.app-bg::after` (« écran incurvé », bloc WORTLAUT 489 de styles.js + `scrollFein.js`), une couche fixe plein écran
+présente en prod dès 1021 px. Les captures pleine page sont prises SANS cette couche (sinon elle ne couvre que le premier
+écran) ; deux captures « ecran-avec-voile » montrent le rendu réel.
 
 **AUS** : à l'octet comme avant (classe absente, props `premium` à false, ancien balisage).
 

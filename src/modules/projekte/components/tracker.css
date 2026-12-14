@@ -56,12 +56,28 @@
 .sec.nm.nm-p13 .tbl>tbody>tr>td:first-child{text-align:left}
 .sec.nm.nm-p13 .table-scroll{max-height:none;overflow-x:auto;overflow-y:hidden;margin:0 0 var(--sp-4);padding:0 0 var(--sp-2);border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent}
 .sec.nm.nm-p13 .table-scroll>.tbl{margin:0;border:0}
-.sec.nm.nm-p13 :is([data-testid=tracker-alarm-tabelle],[data-testid=nt-antrag-tabelle])>tbody>tr>td:nth-child(2){min-width:15rem;white-space:normal;line-height:1.35}
+.sec.nm.nm-p13 [data-testid=nt-antrag-tabelle]>tbody>tr>td:nth-child(2){min-width:15rem;white-space:normal;line-height:1.35}
+.sec.nm.nm-p13 [data-testid=tracker-alarm-tabelle]{width:100%}
+.sec.nm.nm-p13 [data-testid=tracker-alarm-tabelle] :is(th,td){padding:var(--sp-2) .25rem}
+.sec.nm.nm-p13 [data-testid=tracker-alarm-tabelle]>tbody>tr>td{font-size:var(--fs-xs)}
+.sec.nm.nm-p13 [data-testid=tracker-alarm-tabelle]>tbody>tr>td:nth-child(2){min-width:7rem;white-space:normal;line-height:1.35}
+.sec.nm.nm-p13 [data-testid=tracker-alarm-tabelle] td:is(:nth-child(4),:last-child) :is(.trk-st,.kf-chip){white-space:normal;border-radius:var(--r-s)}
 .sec.nm.nm-p13 .tlv-p13{margin:0 0 var(--sp-4)}
 .sec.nm.nm-p13 [data-testid=nt-antrag-tabelle] td{white-space:nowrap}
-.sec.nm.nm-p13 [data-testid=trl-positionen]>thead>tr>th{min-width:6.5rem}
-.sec.nm.nm-p13 [data-testid=trl-positionen]>thead>tr>th:nth-child(2){min-width:15rem}
-.sec.nm.nm-p13 [data-testid=trl-positionen]>tbody>tr>td:nth-child(2){min-width:15rem;white-space:normal;line-height:1.35}
+/* ①b les positions en deux tableaux de lecture (Stand · Prognose, TrackerLos#PositionenPremium) : en-têtes courts sur deux
+      lignes au plus, chiffres compacts en tnum, Kurztext qui se replie, statut qui peut passer à la ligne — dès 1280 de
+      large tout tient sans défilement ; en dessous, chaque tableau défile DANS son cadre, la colonne Position épinglée */
+.trl-p13-titel{margin:var(--sp-4) 0 var(--sp-2);font-size:var(--fs-sm);font-weight:600;color:var(--tinte)}
+.sec.nm.nm-p13 .trl-p13-tbl{width:100%}
+.sec.nm.nm-p13 .trl-p13-tbl :is(th,td){padding:var(--sp-2) .3rem}
+.sec.nm.nm-p13 .trl-p13-tbl>thead>tr>th{hyphens:manual;overflow-wrap:normal}
+.sec.nm.nm-p13 .trl-p13-tbl>tbody>tr>td{font-size:var(--fs-xs)}
+.sec.nm.nm-p13 .trl-p13-tbl>tbody>tr>td:nth-child(2){min-width:9rem;white-space:normal;line-height:1.35}
+.sec.nm.nm-p13 .trl-p13-tbl td .trk-st{white-space:normal;padding:0 var(--sp-1);border-radius:var(--r-s)}
+@media (min-width:38.8125rem){
+ .sec.nm.nm-p13 [data-testid=trl-prognose] :is(th,td):first-child{position:sticky;left:0;z-index:2;background:var(--flaeche);box-shadow:inset -1px 0 0 var(--linie)}
+}
+.trl-p13-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .sec.nm.nm-p13 [data-testid=trl-erfassung]>thead>tr>th{white-space:nowrap}
 .sec.nm.nm-p13 [data-testid=trl-erfassung] td .inp{min-width:9rem}
 /* ② la vue Los : en-tête avec la pastille du Los (plus de barre latérale), six tuiles compactes sur une ligne, méta en pastilles */
@@ -80,13 +96,14 @@
 .sec.nm.nm-p13 .trl-meta>span>b{color:var(--tinte);font-weight:600}
 @container (max-width:64rem){.sec.nm.nm-p13 .trl-p13 .trk-kacheln{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @container (max-width:30rem){.sec.nm.nm-p13 .trl-p13 .trk-kacheln{grid-template-columns:repeat(2,minmax(0,1fr))}.sec.nm.nm-p13 .trl-p13 .trk-k-label{white-space:normal}}
-/* ②b le Cockpit : tuiles par 3 (jamais 4 + 2 avec un trou ; libellés longs entiers), les 4 Lose sur une ligne, plus de
-      barre de couleur épaisse à gauche (la teinte du Los reste sur sa barre de progression et sa pastille) */
+/* ②b le Cockpit : tuiles par 3 (jamais 4 + 2 avec un trou ; libellés longs entiers), les 4 Lose sur une ligne, AUCUN trait
+      vertical (la teinte du Los, posée en ligne sur la bordure gauche, ne se peint plus : filet neutre en ombre intérieure) — la
+      teinte reste sur la ligne HORIZONTALE du haut (barre de progression) et sur la pastille, comme les autres modules */
 .sec.nm.nm-p13 .trk-kacheln:not([data-testid=trk-lose]){grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:auto}
 .sec.nm.nm-p13 [data-testid=trk-lose]{grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))}
-.sec.nm.nm-p13 .trk-kachel-los{border-left-width:1px}
+.sec.nm.nm-p13 .trk-kachel-los{border:0;box-shadow:inset 0 0 0 1px var(--linie)}
 .sec.nm.nm-p13 .trk-kachel-los>.trk-k-label{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.3}
-.sec.nm.nm-p13 .trk-losblock{border-width:1px;border-style:solid;border-top-color:var(--linie);border-right-color:var(--linie);border-bottom-color:var(--linie);border-radius:var(--r-m);padding:var(--sp-3);background:var(--flaeche)}
+.sec.nm.nm-p13 .trk-losblock{border:0;border-radius:var(--r-m);padding:var(--sp-3);background:var(--flaeche);box-shadow:inset 0 0 0 1px var(--linie)}
 @media (max-width:38.75rem){.sec.nm.nm-p13 .trk-kacheln:not([data-testid=trk-lose]){grid-template-columns:repeat(2,minmax(0,1fr))}.sec.nm.nm-p13 .trk-kacheln .trk-k-label{white-space:normal}}
 /* ③ « Leistungsnachweis erfassen » : une carte repliable, trois champs de même largeur, un tableau à en-têtes
       (Position · Kurztext · Menge), l'unité collée à la quantité, le bouton en pied de carte */
@@ -134,3 +151,17 @@
  .lnp13-mf>.inp{width:6rem}
  .lnp13-fuss>.btn-dark{flex:1 1 100%;justify-content:center}
 }
+/* ④ les LN sans Rechnungs-Nr. (NachtragModellPanel, [data-testid=nm-ohne-rechnung]) : une liste encadrée, une rangée par LN
+      sur la même grille (LN · « ohne Rechnung » · champ), au lieu de pastilles qui flottent sous le tableau Erfassung */
+.sec.nm.nm-p13 [data-testid=nm-ohne-rechnung]{display:block;max-height:none;overflow:hidden;margin:0;padding:0;border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche)}
+.sec.nm.nm-p13 [data-testid=nm-ohne-rechnung]>li{margin:0;padding:var(--sp-1) var(--sp-3);border:0;border-bottom:1px solid var(--linie-weich);border-radius:0;background:transparent;box-shadow:none}
+.sec.nm.nm-p13 [data-testid=nm-ohne-rechnung]>li:last-child{border-bottom:0}
+.sec.nm.nm-p13 [data-testid=nm-ohne-rechnung]>li>b{flex:0 0 8rem;font-weight:600;color:var(--tinte)}
+.sec.nm.nm-p13 [data-testid=nm-ohne-rechnung]>li>.fns{flex:0 0 8rem;color:var(--tx-muted)}
+.sec.nm.nm-p13 [data-testid=nm-ohne-rechnung]>li>.inp{flex:0 1 16rem;min-width:0;width:auto;min-height:var(--tap,2.75rem);margin:0;box-sizing:border-box}
+/* ⑤ l'en-tête du module (les onglets Cockpit … Parameter) : UNE ligne horizontale à toutes les largeurs, comme les autres
+      modules — jamais un second rang ; quand la place manque, la ligne glisse de côté (barre de défilement masquée),
+      l'onglet actif reste souligné d'or */
+.sec.nm.nm-p13 .nm-reiter{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.sec.nm.nm-p13 .nm-reiter::-webkit-scrollbar{display:none}
+.sec.nm.nm-p13 .nm-reiter>button{flex:0 0 auto;white-space:nowrap}
