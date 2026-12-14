@@ -1,5 +1,11 @@
 # ETAT DOK — Projekt-Dokumentation hebdomadaire (clé projekte:dokumentation_1214)
 
+## 2026-12-14T05:36Z — EN ATTENTE (rien à faire, ne pousse pas — ordres Z1 04:38Z / 05:05Z / 05:31Z)
+
+- Ordres lus jusqu'à 05:31Z. Relecture de z1/dok-fix-1214 = 512d848162 faite (QUESTIONS 5-10 : conforme, 61/61 UTC + Berlin ; remarques non bloquantes : relevés écran encore en « h », poids sous AUS, inverse TRUNCATE, sha du RENDU).
+- `dok/projektdoku-1214` inchangée depuis f9bebd570f ; rien poussé dessus. Rien posé, rien allumé (à Z1).
+- OÙ REPRENDRE : lire ORDRES-DOK.md ; agir seulement sur ordre.
+
 ## 2026-12-14T04:05Z — RENDU ÉCRIT (travail/DOK/RENDU.md) — en attente de la relecture de Z1
 
 - sha final **f9bebd570f** sur `dok/projektdoku-1214` (fusion 311fd3d800 incluse, arbre propre, tout poussé).
