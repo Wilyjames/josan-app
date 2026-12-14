@@ -336,7 +336,7 @@ export function LeitstandAnsicht({ daten, faelle = [], heute, jetzt = new Date()
 /** L'écran monté (Lage de la Geschäftsführung et de l'Administrator). Clé éteinte : null. */
 export default function Leitstand({ faelle = [], heute = "", darf = false, drole = "chefin", onGehZu = null, lesen = null } = {}) {
   const an = leitstandAn();
-  const { daten, neu } = useLeitstandDaten(heute, { lesen, profil: drole });
+  const { daten, neu } = useLeitstandDaten(heute, { lesen, profil: drole }); faelle = useStabilNachInhalt(faelle, leitstandSchnellAn());
   if (!an) return null;
   const Ansicht = leitstandPremiumAn() ? LeitstandPremiumAnsicht : LeitstandAnsicht;   // Z1 (13.12) : zwilling:leitstand_premium_1213 — AUS : la vue d'hier
   const darfR = darf && !!(daten && daten.soll && daten.soll.darf_regeln);
@@ -346,5 +346,5 @@ import { AusnahmeAlter } from "../q6/Frische.jsx"; import { std } from "../premi
 import { leitstandPremiumAn } from "../leitstandPremium/schalter.js"; import { LeitstandPremiumAnsicht } from "../leitstandPremium/LeitstandPremium.jsx";   // Z1 · Leitstand ultra premium (13.12)
 import { q1Rechnen } from "../q1Konzept/rechnen.js"; import { BilanzSchluss } from "../q1Konzept/BilanzSchluss.jsx"; import { ketteMitSollEngpass } from "../q1Konzept/q1Konzept.js";   // Q1 (zwilling:q1_konzept_1213)
 import { RegelSchleife } from "../q1Konzept/RegelSchleife.jsx";   // Q1 #3 (zwilling:q1_konzept_1213)
-import TempoKarte from "../q5t7/TempoKarte.jsx";   // t7 · Q5 (13.12) : Monat · Soll-Kaskade · Monatsschleife (zwilling:q5_t7_1213 ; AUS : rien)
+import TempoKarte from "../q5t7/TempoKarte.jsx"; import { leitstandSchnellAn, useStabilNachInhalt } from "./schnell.js"; /* HOTFIX 14.12 hotfix:leitstand_schnell_1214 (AUS : rien) */   // t7 · Q5 (13.12) : Monat · Soll-Kaskade · Monatsschleife (zwilling:q5_t7_1213 ; AUS : rien)
 import { useEngpassMelden } from "../q2rest/engpassFuehrt.js";   // Z1 N3 (13.12) ligne 24 (n3:q2_reste_1213)
