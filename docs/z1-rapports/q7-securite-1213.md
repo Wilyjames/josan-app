@@ -1035,3 +1035,12 @@ Réécritures **voulues** (relues, en exception) :
   - 4c31f6b667 : un témoin de plus (integration-ue-spalte), plus strict.
 - **q7c étendu** : `ZWEIGE` couvre 76xxxx et 77xxxx (jamais 72xxxx FIX ni 75xxxx t6), et les clés `zwilling:grenzen_l7_1213` et `zwilling:stufe5_1213` sont allumées. 760000 et 775000 sont donc exécutées sur les 18 comptes.
 - **Bancs** sur 1b1282759e (+ q7c étendu) : dossier q7, generalprobe n5, n1-kanaele, w4-reihenfolge, vertretung, et tous les bancs modifiés ou liés à L7 et A5. **30 fichiers, 250/250 en UTC et en Berlin.**
+
+## Q7am — delta Nachtrag-Modell (1b1282759e → e67134a2f5) : CONFORME côté sécurité ; une remarque de forme
+
+- **Delta** : le merge dcda72b4dd (Nachtrag-Modell), fa0fbad628 (chaîne LAUF 4 + fichenIndex) et e67134a2f5 (mon q7c @b8b8332c4d).
+  - **Client seul** : aucun fichier `supabase/`, ni lohn*, ni AbwesenheitenView, ni App.jsx, ni KATALOG. Aucun banc modifié hors de mon q7c.
+  - Aucun appel serveur, stockage navigateur ou lecture de `droles` ajouté.
+  - Tout est sous la clé `projekte:nachtrag_premium_1213` (`nachtragPremiumAn`, fiche `docs/schalter/projekte-nachtrag-premium-1213.md`). Clé coupée, les styles d'hier sont gardés (les `4px solid` et `paddingLeft: 8` sont déplacés tels quels dans la branche AUS).
+- **Bancs** sur e67134a2f5 : q7c (mon fichier, 76/77xxxx), Q7t-2 et generalprobe n5, **32/32 en UTC et en Berlin**. Le catalogue serveur est inchangé depuis 1b1282759e (Q7al).
+- **Remarque de forme** (pas de sécurité ; règle d'interface de Z1) : `tracker.css` ajoute **19 `1px`**. Ce sont des filets de bordure et le motif standard « lecteur d'écran seul » (`width:1px;height:1px;clip`). À trancher par Z1 : jetons de ligne (`var(--linie…)` en épaisseur), ou exception admise pour les filets et le motif sr-only.
