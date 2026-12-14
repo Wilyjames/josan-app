@@ -1091,3 +1091,26 @@ Réécritures **voulues** (relues, en exception) :
     - même chose pour `NEU_B`.
   - Le pas d'inverse (b) contrôle alors aussi 110000 et son inverse.
 - **q7c** : `ZWEIGE` reste limité au 13.12, c'est voulu. Les poses du 14.12 sont couvertes par q7t (dernier corps) et par la generalprobe une fois corrigée.
+
+## Q7ap — DOKFIX z1/dok-fix-1214 @512d848162 (base f9bebd570f) : les 3 corrections CONFORMES ; ⑦ n'est PAS affaibli ; un écart m02 (déjà là, je l'avais manqué au Q7an)
+
+- **(1) ETAT-CIBLE** : l'entrée `read_from|projekte:dokumentation_1214` (prod et staging null, valeur_ein `an`, fiche et migration justes) suit le modèle de 107ff5e248. **T12 est vert** en UTC et en Berlin.
+- **(2) Garde BEFORE TRUNCATE** :
+  - `projekt_doku_kein_truncate()` : plpgsql SECURITY DEFINER, search_path vide, lève 42501, retirée à public, anon et authenticated ;
+  - trigger `before truncate … for each statement` ;
+  - le banc ④ vérifie TRUNCATE → 42501 et les lignes gardées ; le banc ⑦ vérifie que le type de trigger porte TRUNCATE (32) et BEFORE (2) ;
+  - un `TRUNCATE … CASCADE` venu d'une table voisine déclenche aussi la garde.
+  - **Inverse** : il retire le trigger puis la fonction, rien d'autre (les lignes restent, ⑧). Au re-aller la garde revient (⑧).
+  - La migration est **corrigée en place**. C'est admissible **seulement parce que 20261214100000 n'est posée nulle part** (le commit le dit, je ne peux pas le vérifier sans accès). Si elle avait été posée, il faudrait un fichier neuf.
+- **(3) Assertion ⑦ : pas un affaiblissement.**
+  - L'ancienne règle « aucun "truncate" » devient deux choses :
+    - « aucun "truncate table" » sur le texte brut ;
+    - « aucun "truncate" » une fois retirés les commentaires `--`, `before truncate`, le nom de la garde et `(truncate verboten)`.
+  - Toute instruction TRUNCATE réelle (`truncate x`, `truncate only x`, `truncate table x`) reste attrapée. Les seuls morceaux enlevés sont des formes qui ne peuvent pas être une instruction TRUNCATE. L'obfuscation (`execute 'trunc'||'ate'`) passait déjà avant.
+  - En plus, la garde est vérifiée **par comportement** (42501, lignes intactes, trigger présent, type et moment), ce qui est plus fort qu'avant.
+  - Petit trou théorique : `--` à l'intérieur d'une chaîne cacherait le reste de la ligne. Le durcissement facultatif serait de ne retirer que les commentaires en début de ligne (`/^\s*--[^\n]*/gm`).
+- **Durées « Std. »** : `stundenText` de `tagesbericht/logic.js` (formateur d'affichage, pas de paie), seulement sur l'écran et le PDF DOK, derrière la clé. Ni App.jsx, ni lohn, ni clé interdite touchés.
+- **Bancs sur 512d848162** (UTC et Berlin) : DOK pglite, plan, schirm, T12, generalprobe, vertretung, q7t et m02-relevé sont verts.
+- **ÉCART (présent dès la base f9bebd570f, donc aussi au Q7an où je n'avais pas lancé m02)** : `m02-manifest-rekonstruktion` est **rouge** avec 55 écarts non rangés, tous de `projekt_dokumentation` / `projekt_doku_*` :
+  - 11 constraint, 19 spalte, 1 tabelle, 3 index, 2 trigger, 8 funktion, 8 koerper, 3 recht.
+  - **Prescription** : ranger ces 55 entrées sous `"20261214100000"` dans `supabase/baseline/manifest-abweichungen.json`, comme FUSION l'a fait pour 110000 (1c91c885fe). Puis rejouer m02 en UTC et en Berlin. À la fusion avec FUSION, garder les deux clés 20261214100000 et 20261214110000.
