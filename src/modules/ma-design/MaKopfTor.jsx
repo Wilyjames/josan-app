@@ -22,7 +22,7 @@ import { teamPastilleAn } from "../maHeute/teamRest.js"; import TeamRestZaehler 
 import { useGlockeSaatBereit } from "./paletteSaat.js";
 import DeineLageKarte from "./DeineLage.jsx";
 import { deineLageQuelle } from "./deineLageQuelle.js";
-import { MeinStandZeile, MeinStandInhalt } from "../zwillingMa/Einstieg.jsx";   // M3 08.12 : jumeau étendu MA (zwilling:ma_erweitert_1208 ; AUS : null, rien chargé)
+import { MeinStandZeile, MeinStandInhalt } from "../zwillingMa/Einstieg.jsx"; import { maErweitertAn, maZwillingSichtbarAn, MZ_TITEL, MZ_OEFFNEN } from "../zwillingMa/schalter.js";   // M3 08.12 : jumeau étendu MA (zwilling:ma_erweitert_1208 ; AUS : null, rien chargé)
 
 const rechtsVon = (el) => {
   const kinder = el && el.props ? Children.toArray(el.props.children) : [];
@@ -117,7 +117,7 @@ export default function MaKopfTor({ altEl = null, name = "", daten = null, meId 
   }, [alt, nurLesen, werId]); // eslint-disable-line react-hooks/exhaustive-deps
   // Au bureau, le panneau (« MA-13 · Profil ») ouvre ce menu : l'en-tête n'y montre plus l'avatar (dk-*.png).
   useEffect(() => (alt ? undefined : kopfMenuSetzen(() => setMenu(true))), [alt]);
-  useEffect(() => { paletteWeltMarkieren(); }, []);
+  useEffect(() => { paletteWeltMarkieren(); }, []);  useEffect(() => { if (alt || nurLesen || !maErweitertAn() || !maZwillingSichtbarAn()) return undefined; const auf = () => setStandBlatt(true); window.addEventListener(MZ_OEFFNEN, auf); return () => window.removeEventListener(MZ_OEFFNEN, auf); }, [alt, nurLesen]);   // DOK 14.12 : « Alles ansehen » de Heute (ma:mein_zwilling_sichtbar_1214)
   if (alt) return altEl;
   const rechts = rechtsVon(altEl);
   const glocke = rechts.filter((k) => istHaupt(k) && k.props["data-anker"] !== "ma-avatar");
@@ -148,7 +148,7 @@ export default function MaKopfTor({ altEl = null, name = "", daten = null, meId 
     {lageBlatt ? <Sheet titel={tt("Deine Lage")} onZu={() => setLageBlatt(null)}>
       <DeineLageKarte {...lageBlatt} offen />
     </Sheet> : null}
-    {standBlatt && !nurLesen ? <Sheet titel={tt("Mein Stand")} onZu={() => setStandBlatt(false)}>
+    {standBlatt && !nurLesen ? <Sheet titel={tt(maZwillingSichtbarAn() ? MZ_TITEL : "Mein Stand")} onZu={() => setStandBlatt(false)}>
       <MeinStandInhalt daten={daten} meId={meId} name={name} onZu={() => setStandBlatt(false)} />
     </Sheet> : null}</>);
 }
