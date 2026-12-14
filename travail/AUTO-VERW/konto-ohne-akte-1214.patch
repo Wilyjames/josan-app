@@ -1,0 +1,400 @@
+From a4d4e43ccf61dc9f4ab4bce879ef20cb51286e20 Mon Sep 17 00:00:00 2001
+From: Z1 <z1@bus>
+Date: Mon, 14 Dec 2026 17:48:17 +0100
+Subject: [PATCH] =?UTF-8?q?concept=20#253=20:=20=C2=AB=20Konto=20ohne=20Pe?=
+ =?UTF-8?q?rsonalakte=20=C2=BB=20mesur=C3=A9=20(concept:konto=5Fohne=5Fakt?=
+ =?UTF-8?q?e=5F1214,=20AUS=20=3D=20prod=20=C3=A0=20l'octet)=20=E2=80=94=20?=
+ =?UTF-8?q?master:konto=5Fakte=20et=20verwaltung:stammdaten=20comptent=20k?=
+ =?UTF-8?q?ontenPruefung().verwaist=20en=20plus=20de=20leurs=20r=C3=A8gles?=
+ =?UTF-8?q?=20;=20lecture=20admin-accounts=20list=20+=20app:stammdaten=20c?=
+ =?UTF-8?q?l=C3=A9=20AN=20seulement=20;=20lignes=20existantes=20de=20ziele?=
+ =?UTF-8?q?.js=20/=20laden.js=20;=20fiche,=20fichenIndex,=20banc=204/4,=20?=
+ =?UTF-8?q?16=20relev=C3=A9s=20390/1440=20clair/sombre?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ docs/schalter/concept-konto-ohne-akte-1214.md | 21 ++++
+ scripts/konto-akte-1214/captures.mjs          | 44 +++++++++
+ .../browser/konto-ohne-akte-1214.html         |  4 +
+ .../browser/konto-ohne-akte-1214.jsx          | 31 ++++++
+ .../__tests__/konto-ohne-akte-1214.test.js    | 96 +++++++++++++++++++
+ src/modules/verwaltung/kontoOhneAkte1214.js   | 70 ++++++++++++++
+ src/modules/zwillingRegler/leitstand/laden.js |  6 +-
+ src/modules/zwillingRegler/leitstand/ziele.js |  6 +-
+ 8 files changed, 272 insertions(+), 6 deletions(-)
+ create mode 100644 docs/schalter/concept-konto-ohne-akte-1214.md
+ create mode 100644 scripts/konto-akte-1214/captures.mjs
+ create mode 100644 src/modules/verwaltung/__tests__/browser/konto-ohne-akte-1214.html
+ create mode 100644 src/modules/verwaltung/__tests__/browser/konto-ohne-akte-1214.jsx
+ create mode 100644 src/modules/verwaltung/__tests__/konto-ohne-akte-1214.test.js
+ create mode 100644 src/modules/verwaltung/kontoOhneAkte1214.js
+
+diff --git a/docs/schalter/concept-konto-ohne-akte-1214.md b/docs/schalter/concept-konto-ohne-akte-1214.md
+new file mode 100644
+index 0000000000..b944cebb4d
+--- /dev/null
++++ b/docs/schalter/concept-konto-ohne-akte-1214.md
+@@ -0,0 +1,21 @@
++# Runbook · Schalter `concept:konto_ohne_akte_1214` — Konto ohne Personalakte im Regelkreis (Konzept #253)
++
++14.12.2026, Z1 AUTO-VERW. **Geliefert AUS** — AUS = der Leitstand von gestern, aufs Byte (nichts wird gelesen, kein Aufruf).
++
++## Was der Schalter einschaltet
++- **Administrator** · Ziel „Kein Konto ohne Personalakte, keine Dublette“ (`master:konto_akte`) : zählt zusätzlich zu den Dubletten (Regel `dokument_auffaelligkeit`) jedes aktive Mitarbeiter-Konto, das die App keiner lebenden Personalakte zuordnet.
++- **Verwaltung** · Ziel „Stammdaten vollständig für jede geplante Person“ (`verwaltung:stammdaten`) : dieselben Konten — die Verwaltung sieht sie in ihrem Regelkreis.
++- Die Regel ist die EINE der App (`kontenPruefung().verwaist`, `src/modules/stammdaten/kontenHotfix1213.js` : `mitarbeiter_id`, sonst E-Mail ; Testkonten und deaktivierte Konten zählen nicht) — dieselben Konten wie « Konten prüfen » in den Stammdaten. Behoben wird dort (« Mit Akte verknüpfen », Schalter `verwaltung:konten_hotfix_1213`).
++- Gelesen (nur AN, nur für Administrator, Geschäftsführung, Verwaltung) : die Kontenliste (`admin-accounts` « list », dieselben Rechte wie die Stammdaten) und die Akten (`app:stammdaten`). Abgelehnt oder Fehler → „nicht gemessen“ für diese Quelle, nie „0 Fälle“.
++- Ein Fall trägt nur die Konto-ID : kein Name, keine Adresse, kein Akteninhalt.
++
++## Pose
++Keine Migration. Front ausrollen, dann einschalten :
++```sql
++update public.app_config set value = value || '{"concept:konto_ohne_akte_1214": "an"}'::jsonb where key = 'read_from';
++```
++## Rückweg
++Schalter aus (`value - 'concept:konto_ohne_akte_1214'`) : der Leitstand von gestern. Nichts wurde geschrieben, nichts ist zurückzunehmen.
++
++Code : `src/modules/verwaltung/kontoOhneAkte1214.js` ; je eine bestehende Zeile in `zwillingRegler/leitstand/ziele.js` (25, 54, 225) und `laden.js` (13, 126, 138).
++Bank : `src/modules/verwaltung/__tests__/konto-ohne-akte-1214.test.js`. Relevés : `docs/releves/konto-ohne-akte-1214/` (`node scripts/konto-akte-1214/captures.mjs`).
+diff --git a/scripts/konto-akte-1214/captures.mjs b/scripts/konto-akte-1214/captures.mjs
+new file mode 100644
+index 0000000000..1f3ad63966
+--- /dev/null
++++ b/scripts/konto-akte-1214/captures.mjs
+@@ -0,0 +1,44 @@
++// ============================================================
++//  Z1 · concept #253 (14.12.2026) — relevés « Konto ohne Personalakte » : Mein Regelkreis (Administrator, Verwaltung),
++//  clé AN et AUS, 390 et 1440, clair et sombre. Scène : src/modules/verwaltung/__tests__/browser/konto-ohne-akte-1214.html
++//  (données INVENTÉES, aucun réseau). Sortie : docs/releves/konto-ohne-akte-1214/ + mesures.txt.
++//  node scripts/konto-akte-1214/captures.mjs
++// ============================================================
++import fs from "node:fs";
++import path from "node:path";
++import { createServer } from "vite";
++import { chromium } from "playwright";
++
++const WURZEL = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
++const AUS = path.join(WURZEL, "docs/releves/konto-ohne-akte-1214");
++const SEITE = "/src/modules/verwaltung/__tests__/browser/konto-ohne-akte-1214.html";
++fs.mkdirSync(AUS, { recursive: true });
++const server = await createServer({ root: WURZEL, configFile: path.join(WURZEL, "vite.config.js"), logLevel: "error", server: { port: 0, host: "127.0.0.1", hmr: false } });
++await server.listen();
++const basis = "http://127.0.0.1:" + server.httpServer.address().port;
++const browser = await chromium.launch();
++const mesures = [];
++try {
++  for (const p of ["master", "verwaltung"]) for (const an of [1, 0]) for (const breite of [390, 1440]) for (const dunkel of [0, 1]) {
++    const ctx = await browser.newContext({ viewport: { width: breite, height: 900 }, deviceScaleFactor: 1, locale: "de-DE", timezoneId: "Europe/Berlin" });
++    const page = await ctx.newPage();
++    const fehler = [];
++    page.on("pageerror", (e) => fehler.push(String(e)));
++    page.on("console", (m) => { if (m.type() === "error") fehler.push(m.text()); });
++    await page.route("**/*", (r) => { const u = new URL(r.request().url()); return u.hostname === "127.0.0.1" || u.protocol === "data:" || u.protocol === "blob:" ? r.continue() : r.abort(); });
++    await page.goto(`${basis}${SEITE}?p=${p}&an=${an}&dark=${dunkel}`);
++    await page.waitForSelector("text=Personalakte", { timeout: 60000 }).catch(() => {});
++    await page.addStyleTag({ content: ".app-bg::after{display:none!important}" });
++    await page.waitForTimeout(400);
++    const m = await page.evaluate(() => ({ breite: document.documentElement.scrollWidth, fenster: window.innerWidth, text: document.body.innerText }));
++    const name = `${p}-${an ? "an" : "aus"}-${breite}-${dunkel ? "dunkel" : "hell"}`;
++    const zeile = (m.text.split("\n").find((l) => /Personalakte|Stammdaten vollständig/.test(l)) || "").slice(0, 90);
++    mesures.push(`${name}\tscrollWidth=${m.breite}\tfenster=${m.fenster}\tfehler=${fehler.length}${fehler.length ? " " + fehler.slice(0, 2).join(" | ").slice(0, 200) : ""}\tziel="${zeile}"`);
++    await page.screenshot({ path: path.join(AUS, name + ".png"), fullPage: true });
++    await ctx.close();
++  }
++} finally {
++  fs.writeFileSync(path.join(AUS, "mesures.txt"), mesures.join("\n") + "\n");
++  await browser.close(); await server.close();
++}
++console.log(mesures.join("\n"));
+diff --git a/src/modules/verwaltung/__tests__/browser/konto-ohne-akte-1214.html b/src/modules/verwaltung/__tests__/browser/konto-ohne-akte-1214.html
+new file mode 100644
+index 0000000000..a984dd94ab
+--- /dev/null
++++ b/src/modules/verwaltung/__tests__/browser/konto-ohne-akte-1214.html
+@@ -0,0 +1,4 @@
++<!doctype html>
++<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Konto ohne Personalakte Bank</title>
++<link rel="stylesheet" href="/fonts/inter.css"><style>html,body{margin:0}body{background:var(--grund)}</style></head>
++<body><div id="root"></div><script type="module" src="./konto-ohne-akte-1214.jsx"></script></body></html>
+diff --git a/src/modules/verwaltung/__tests__/browser/konto-ohne-akte-1214.jsx b/src/modules/verwaltung/__tests__/browser/konto-ohne-akte-1214.jsx
+new file mode 100644
+index 0000000000..02b5452587
+--- /dev/null
++++ b/src/modules/verwaltung/__tests__/browser/konto-ohne-akte-1214.jsx
+@@ -0,0 +1,31 @@
++// ============================================================
++//  Z1 · concept #253 (14.12.2026) — SCÈNE : « Mein Regelkreis » complet (Administrator, Verwaltung) avec la mesure
++//  « Konto ohne Personalakte ». DONNÉES INVENTÉES, aucun réseau. ?p=master|verwaltung · ?an=1|0 · ?dark=1
++// ============================================================
++import { createRoot } from "react-dom/client";
++import { css } from "../../../../styles.js";
++import { setDemo } from "../../../../lib/storage.js";
++import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
++import { _readFromFuerBank } from "../../../../data/backendFlag.js";
++import { ProfilZieleVollAnsicht } from "../../../zwillingRegler/leitstand/ProfilZieleVoll.jsx";
++import { profilZieleVoll } from "../../../zwillingRegler/leitstand/ziele.js";
++
++const q = new URLSearchParams(location.search);
++setDemo(true);
++if (q.get("dark") === "1") document.documentElement.dataset.theme = "dark";
++const karte = { "zwilling:leitstand_voll_1213": "an", ...(q.get("an") === "0" ? {} : { "concept:konto_ohne_akte_1214": "an" }) };
++schalterLeserSetzen(() => karte); _readFromFuerBank(karte);
++const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
++
++const MITARBEITER = [{ id: "ma-1", name: "Person Eins (erfunden)", email: "eins@beispiel.invalid", aktiv: true }];
++const KONTEN = [
++  { id: "k-1", email: "eins@beispiel.invalid", role: "mitarbeiter", aktiv: true, mitarbeiter_id: "ma-1", last_sign_in_at: "2026-12-01T08:00:00Z" },
++  { id: "k-2", email: "zwei@beispiel.invalid", role: "mitarbeiter", aktiv: true, mitarbeiter_id: null, last_sign_in_at: "2026-12-03T08:00:00Z" },
++  { id: "k-3", email: "drei@beispiel.invalid", role: "mitarbeiter", aktiv: true, mitarbeiter_id: "ma-weg", last_sign_in_at: null },
++  { id: "k-4", email: "probe@josan-test.invalid", role: "mitarbeiter", aktiv: true, mitarbeiter_id: null, last_sign_in_at: null },
++];
++const p = q.get("p") === "verwaltung" ? "verwaltung" : "master";
++const aufgaben = p === "master" ? [{ id: "d1", regel: "dokument_auffaelligkeit", text: "Dublette im Datencenter", stand: "2026-12-11", aktion: { view: "datencenter" } }] : [];
++const r = profilZieleVoll(p, { gelesen: true, aufgaben, stumm: [] }, { heute: "2026-12-14", quellen: { konto_akte: { konten: KONTEN, mitarbeiter: MITARBEITER, heute: "2026-12-14" }, diagnose: [], schalter_fiche: { readFrom: {}, index: { keys: {} } } } });
++
++createRoot(document.getElementById("root")).render(<div className="app-bg" style={{ minHeight: "100vh" }}><div style={{ maxWidth: "70rem", margin: "0 auto", padding: "1rem" }}><ProfilZieleVollAnsicht drole={p} r={r} onGehZu={() => {}} /></div></div>);
+diff --git a/src/modules/verwaltung/__tests__/konto-ohne-akte-1214.test.js b/src/modules/verwaltung/__tests__/konto-ohne-akte-1214.test.js
+new file mode 100644
+index 0000000000..9590d6ee25
+--- /dev/null
++++ b/src/modules/verwaltung/__tests__/konto-ohne-akte-1214.test.js
+@@ -0,0 +1,96 @@
++// ============================================================
++//  Z1 · concept #253 (14.12.2026) — « Konto ohne Personalakte » mesuré (clé concept:konto_ohne_akte_1214).
++//   ① AUS : la mesure rend null, le chargeur ne lit rien (aucun appel), le Leitstand rend l'objet d'hier à l'octet
++//   ② AN : master:konto_akte compte chaque compte Mitarbeiter actif sans fiche (règle eigeneAkte), en plus des règles ;
++//      compte de test, compte inactif, compte relié par id ou par e-mail : non comptés ; aucun nom dans un fait
++//   ③ AN : la Verwaltung le voit aussi (verwaltung:stammdaten)
++//   ④ chargeur AN : liste et fiches lues pour master / chefin / verwaltung seulement ; refus → undefined, jamais 0 cas
++//  Données inventées.
++// ============================================================
++import { describe, it, expect, afterEach } from "vitest";
++import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
++import { kontoOhneAkteAn, kontoOhneAkteMessen, kontoOhneAkteLesen, KONTO_OHNE_AKTE_1214 } from "../kontoOhneAkte1214.js";
++import { profilZieleVoll } from "../../zwillingRegler/leitstand/ziele.js";
++import { f2bQuellenLesen } from "../../zwillingRegler/leitstand/laden.js";
++
++const an = () => schalterLeserSetzen(() => ({ [KONTO_OHNE_AKTE_1214]: "an" }));
++afterEach(() => schalterLeserSetzen(null));
++
++const MITARBEITER = [
++  { id: "ma-1", name: "Erfunden Eins", email: "eins@beispiel.invalid", aktiv: true },
++  { id: "ma-2", name: "Erfunden Zwei", email: "zwei@beispiel.invalid", aktiv: true },
++];
++const KONTEN = [
++  { id: "k-verknuepft", email: "x@beispiel.invalid", role: "mitarbeiter", aktiv: true, mitarbeiter_id: "ma-1", last_sign_in_at: "2026-12-01T08:00:00Z" },
++  { id: "k-per-mail", email: "zwei@beispiel.invalid", role: "mitarbeiter", aktiv: true, mitarbeiter_id: null, last_sign_in_at: "2026-12-01T08:00:00Z" },
++  { id: "k-ohne-b", email: "ohne-b@beispiel.invalid", role: "mitarbeiter", aktiv: true, mitarbeiter_id: null, last_sign_in_at: null },
++  { id: "k-ohne-a", email: "ohne-a@beispiel.invalid", role: "mitarbeiter", aktiv: true, mitarbeiter_id: "ma-geloescht", last_sign_in_at: "2026-12-02T08:00:00Z" },
++  { id: "k-inaktiv", email: "alt@beispiel.invalid", role: "mitarbeiter", aktiv: false, mitarbeiter_id: null, last_sign_in_at: null },
++  { id: "k-test", email: "probe@josan-test.invalid", role: "mitarbeiter", aktiv: true, mitarbeiter_id: null, last_sign_in_at: null },
++  { id: "k-dispo", email: "buero@beispiel.invalid", role: "disposition", aktiv: true, mitarbeiter_id: null, last_sign_in_at: null },
++];
++const QUELLE = { konten: KONTEN, mitarbeiter: MITARBEITER, heute: "2026-12-14" };
++const KOMPASS = { gelesen: true, stumm: [], aufgaben: [{ id: "f-dok-1", regel: "dokument_auffaelligkeit", seit: "2026-12-10" }] };
++const CTX = (quellen) => ({ heute: "2026-12-14", quellen });
++const ziel = (r, id) => r.ziele.find((z) => z.id === id);
++
++describe("concept #253 · Konto ohne Personalakte", () => {
++  it("① AUS : mesure null, Leitstand d'hier à l'octet, rien n'est lu", async () => {
++    schalterLeserSetzen(null);
++    expect(kontoOhneAkteAn()).toBe(false);
++    expect(kontoOhneAkteMessen(QUELLE)).toBeNull();
++    for (const p of ["master", "verwaltung"]) {
++      expect(JSON.stringify(profilZieleVoll(p, KOMPASS, CTX({ konto_akte: QUELLE })))).toBe(JSON.stringify(profilZieleVoll(p, KOMPASS, CTX({}))));
++    }
++    let gerufen = 0;
++    const sGet = async (k) => { gerufen += 1; return k === "app:stammdaten" ? { mitarbeiter: MITARBEITER } : null; };
++    const q = await f2bQuellenLesen("verwaltung", { sGet, rpc: async () => [], kontenListe: async () => { gerufen += 1; return KONTEN; } });
++    expect("konto_akte" in q).toBe(false);
++    expect(gerufen).toBe(0);
++    expect(await kontoOhneAkteLesen({ sGet, liste: async () => KONTEN })).toBeNull();
++  });
++
++  it("② AN : master:konto_akte compte les comptes sans fiche, en plus des Dubletten ; aucun nom", () => {
++    an();
++    const m = kontoOhneAkteMessen(QUELLE);
++    expect(m.faelle.map((f) => f.id)).toEqual(["konto_ohne_akte:k-ohne-a", "konto_ohne_akte:k-ohne-b"]);
++    const s = JSON.stringify(m);
++    for (const verboten of ["@", "Erfunden", "ohne-a@", "probe"]) expect(s).not.toContain(verboten);
++    const z = ziel(profilZieleVoll("master", KOMPASS, CTX({ konto_akte: QUELLE })), "konto_akte");
++    expect(z.stand).toBe("abweichung");
++    expect(z.faelle).toBe(3);   // 1 Dublette (règle d'hier) + 2 comptes sans Personalakte
++    const vorher = ziel(profilZieleVoll("master", KOMPASS, CTX({})), "konto_akte");
++    expect(vorher.faelle).toBe(1);
++    const leer = ziel(profilZieleVoll("master", { gelesen: true, stumm: [], aufgaben: [] }, CTX({ konto_akte: { ...QUELLE, konten: KONTEN.slice(0, 2) } })), "konto_akte");
++    expect(leer.stand).toBe("erreicht");
++    expect(kontoOhneAkteMessen({ konten: null, mitarbeiter: MITARBEITER })).toBeNull();   // non lue : jamais « erreicht » par la source
++  });
++
++  it("③ AN : la Verwaltung le voit aussi (Stammdaten vollständig)", () => {
++    an();
++    const z = ziel(profilZieleVoll("verwaltung", { gelesen: true, stumm: [], aufgaben: [] }, CTX({ konto_akte: QUELLE })), "stammdaten");
++    expect(z.stand).toBe("abweichung");
++    expect(z.faelle).toBe(2);
++  });
++
++  it("④ chargeur AN : master / chefin / verwaltung seulement ; refus → undefined ; seuls les champs de la règle", async () => {
++    an();
++    const sGet = async (k) => (k === "app:stammdaten" ? { mitarbeiter: MITARBEITER } : null);
++    const rpc = async () => [];
++    let gesehen = null;
++    const liste = async () => { gesehen = true; return KONTEN.map((k) => ({ ...k, name: "Erfunden", drole: "x" })); };
++    for (const p of ["master", "chefin", "verwaltung"]) {
++      const q = await f2bQuellenLesen(p, { sGet, rpc, kontenListe: liste });
++      expect(q.konto_akte.konten).toHaveLength(KONTEN.length);
++      expect(Object.keys(q.konto_akte.konten[0]).sort()).toEqual(["aktiv", "email", "id", "last_sign_in_at", "mitarbeiter_id", "role"]);
++      expect(kontoOhneAkteMessen(q.konto_akte).faelle).toHaveLength(2);
++    }
++    expect(gesehen).toBe(true);
++    gesehen = null;
++    const qe = await f2bQuellenLesen("einsatzleiter", { sGet, rpc, kontenListe: liste });
++    expect("konto_akte" in qe).toBe(false);
++    expect(gesehen).toBeNull();
++    const qr = await f2bQuellenLesen("verwaltung", { sGet, rpc, kontenListe: async () => { throw new Error("403"); } });
++    expect(qr.konto_akte).toBeUndefined();
++  });
++});
+diff --git a/src/modules/verwaltung/kontoOhneAkte1214.js b/src/modules/verwaltung/kontoOhneAkte1214.js
+new file mode 100644
+index 0000000000..34961c0e4f
+--- /dev/null
++++ b/src/modules/verwaltung/kontoOhneAkte1214.js
+@@ -0,0 +1,70 @@
++// ============================================================
++//  Z1 · concept #253 (14.12.2026) — « KONTO OHNE PERSONALAKTE », MESURÉ ET SIGNALÉ.
++//
++//  Le concept (ch. 11, Administrator) : « Aucun compte sans Personalakte ni doublon » ; (Verwaltung & Konformität,
++//  Rechte, Konto) : « Compte sans Personalakte ». L'audit (AUTO-LN #253) : l'objectif master.konto_akte ne mesurait que
++//  les Dubletten des documents (règle dokument_auffaelligkeit) ; le compte d'app sans dossier personnel n'était compté
++//  nulle part dans le Leitstand.
++//
++//  CE MODULE N'A PAS DE RÈGLE À LUI : il lit `kontenPruefung().verwaist` (stammdaten/kontenHotfix1213.js), la règle
++//  unique de l'app (eigeneAkte : mitarbeiter_id, sinon l'e-mail ; comptes de test ignorés ; comptes inactifs ignorés).
++//  Le même compte que l'écran « Konten prüfen » montre aux Stammdaten.
++//
++//  OÙ CELA SE VOIT (clé AN) : dans le Leitstand, l'objectif Administrator « Kein Konto ohne Personalakte, keine
++//  Dublette » (master:konto_akte) ET l'objectif Verwaltung « Stammdaten vollständig » (verwaltung:stammdaten) comptent
++//  chaque compte sans Personalakte, en plus de leurs règles d'hier.
++//  Un fait = { id: "konto_ohne_akte:<id du compte>", text } : aucun nom, aucune adresse, aucun contenu de dossier.
++//
++//  CLÉ `concept:konto_ohne_akte_1214` (AUS par défaut) : AUS = rien n'est lu (aucun appel), la mesure rend null,
++//  le Leitstand est celui d'hier, à l'octet. Toute erreur de lecture = AUS.
++//  Fiche : docs/schalter/concept-konto-ohne-akte-1214.md
++// ============================================================
++import { schalterAn } from "../../lib/schalterKarte.js";
++import { kontenPruefung } from "../stammdaten/kontenHotfix1213.js";
++
++export const KONTO_OHNE_AKTE_1214 = "concept:konto_ohne_akte_1214";
++/** Le seul lecteur de la clé ; toute erreur de lecture = AUS. */
++export function kontoOhneAkteAn() { try { return schalterAn(KONTO_OHNE_AKTE_1214) === true; } catch { return false; } }
++
++/** Les objectifs du Leitstand qui comptent ce fait (profil:objectif). */
++export const KONTO_OHNE_AKTE_ZIELE = Object.freeze(["master:konto_akte", "verwaltung:stammdaten"]);
++/** Les profils pour lesquels le chargeur lit la liste des comptes. */
++export const KONTO_OHNE_AKTE_PROFILE = Object.freeze(["master", "chefin", "verwaltung"]);
++
++export const KONTO_OHNE_AKTE_TEXT = "Konto ohne Personalakte — in den Stammdaten mit einer Akte verknüpfen";
++
++const txt = (v) => String(v == null ? "" : v).trim();
++
++/** La mesure (pure). d : { konten:[profil], mitarbeiter:[fiche], heute } ; null si la clé est AUS ou la source non lue. */
++export function kontoOhneAkteMessen(d) {
++  if (!kontoOhneAkteAn()) return null;
++  if (!d || !Array.isArray(d.konten) || !Array.isArray(d.mitarbeiter)) return null;
++  const { verwaist } = kontenPruefung({ konten: d.konten, mitarbeiter: d.mitarbeiter, heute: txt(d.heute) });
++  const ids = [...new Set(verwaist.map((p) => txt(p && p.id)).filter(Boolean))].sort();
++  return { faelle: ids.map((id) => ({ id: `konto_ohne_akte:${id}`, text: KONTO_OHNE_AKTE_TEXT })) };
++}
++
++const FELDER = ["id", "email", "role", "aktiv", "mitarbeiter_id", "last_sign_in_at", "confirmed"];
++
++async function echteListe() {
++  const { supabase } = await import("../../supabase.js");
++  const { data, error } = await supabase.functions.invoke("admin-accounts", { body: { action: "list" } });
++  if (error || !data || !Array.isArray(data.profiles)) return null;
++  return data.profiles;
++}
++
++/** La lecture (clé AN seulement) : la liste des comptes (admin-accounts « list », mêmes droits que l'écran des
++ *  Stammdaten) et les fiches (app:stammdaten). Un refus ou une erreur : null (« nicht gemessen »), jamais un zéro.
++ *  Seuls les champs de la règle sortent de la lecture. */
++export async function kontoOhneAkteLesen({ sGet, liste = echteListe, heute = "" } = {}) {
++  if (!kontoOhneAkteAn() || typeof sGet !== "function") return null;
++  try {
++    const [konten, sd] = await Promise.all([liste(), sGet("app:stammdaten", null)]);
++    if (!Array.isArray(konten) || !sd || !Array.isArray(sd.mitarbeiter)) return null;
++    return {
++      konten: konten.map((p) => (p ? Object.fromEntries(FELDER.filter((k) => Object.prototype.hasOwnProperty.call(p, k)).map((k) => [k, p[k]])) : p)),   // seulement les champs présents : nieAngemeldet lit la présence de last_sign_in_at
++      mitarbeiter: sd.mitarbeiter,
++      heute,
++    };
++  } catch { return null; }
++}
+diff --git a/src/modules/zwillingRegler/leitstand/laden.js b/src/modules/zwillingRegler/leitstand/laden.js
+index 29bf3ea5e0..a9367f1f1f 100644
+--- a/src/modules/zwillingRegler/leitstand/laden.js
++++ b/src/modules/zwillingRegler/leitstand/laden.js
+@@ -10,7 +10,7 @@
+ //  Une lecture tombée : null (« nicht gemessen »), jamais un zéro. Les portes rendent { … } ou { fehler, code }.
+ // ============================================================
+ import { useEffect, useState } from "react";
+-import { leitstandAn, fristenWirkenAn } from "./schalter.js";
++import { leitstandAn, fristenWirkenAn } from "./schalter.js"; import { kontoOhneAkteAn, kontoOhneAkteLesen, KONTO_OHNE_AKTE_PROFILE } from "../../verwaltung/kontoOhneAkte1214.js";
+ import { q1KonzeptAn } from "../q1Konzept/q1Konzept.js";   // Q1 #42
+ import { messungAn } from "../messung/schalter.js";   // MESURE (13.12) : clé zwilling:messung_alles_1213
+ import { montagVon, montageZwischen, tagFuerMontag, sollLesen } from "../stundenKetteLaden.js";
+@@ -123,7 +123,7 @@ export const ohneBetrag = (antraege) => (Array.isArray(antraege) ? antraege.map(
+  * Diagnose et les fiches). Chaque lecture tombée : null (« nicht gemessen »). Les montants (Unterkunft : contrats) ne
+  * sortent jamais de la mesure ; les Ereignisse du Fuhrpark sont réduits à typ, statut et date ; rien de la santé.
+  */
+-export async function f2bQuellenLesen(profil, { weeks = null, lv = null, sGet, rpc = echtesRpc } = {}) {
++export async function f2bQuellenLesen(profil, { weeks = null, lv = null, sGet, rpc = echtesRpc, kontenListe } = {}) {
+   const sicher = (p) => Promise.resolve().then(() => p()).catch(() => null);
+   const leitung = profil == null || profil === "chefin" || profil === "master";
+   const q = {};
+@@ -135,7 +135,7 @@ export async function f2bQuellenLesen(profil, { weeks = null, lv = null, sGet, r
+       return { readFrom: readFromKarte(), index };
+     });
+   }
+-  if (profil === "projektmanager" && lv && Array.isArray(lv.projekte)) q.ausser_lv = { projekte: lv.projekte, nachtraege: lv.nachtraege || [] };
++  if (KONTO_OHNE_AKTE_PROFILE.includes(profil) && kontoOhneAkteAn()) q.konto_akte = await sicher(() => kontoOhneAkteLesen({ sGet, liste: kontenListe })); if (profil === "projektmanager" && lv && Array.isArray(lv.projekte)) q.ausser_lv = { projekte: lv.projekte, nachtraege: lv.nachtraege || [] };   /* concept #253 (début de ligne) : clé AN seulement ; AUS : rien lu, la forme d'hier */
+   if (profil === "statistiker") q.wirtschaft = lv && Array.isArray(lv.projekte) ? { projekte: lv.projekte } : null;
+   if (profil === "fuhrpark") {
+     q.schaden = await sicher(async () => {
+diff --git a/src/modules/zwillingRegler/leitstand/ziele.js b/src/modules/zwillingRegler/leitstand/ziele.js
+index 1dcb434877..391af0a4db 100644
+--- a/src/modules/zwillingRegler/leitstand/ziele.js
++++ b/src/modules/zwillingRegler/leitstand/ziele.js
+@@ -22,7 +22,7 @@ import { faktTrifft } from "../stundenKette.js"; import { wahrheitAn } from "../
+ import { messungAn } from "../messung/schalter.js";   // MESURE · ligne 49
+ import { q1KonzeptAn, nachEngpass } from "../q1Konzept/q1Konzept.js";   // Q1 #47 (zwilling:q1_konzept_1213) : le goulot d'abord ; AUS : rien
+ import { extraZiele, messungZiel, messungFaelle, quelleZeile, nochKeineMessung, offeneGesten, MESSUNG_SCHWELLEN } from "../messung/ziele.js";   // MESURE (13.12) : clé zwilling:messung_alles_1213, seulement si ctx.messung
+-import { QUELLE_ZIELE_F2B, QUELLEN_F2B, QUELLE_VORBEHALT } from "./quellenF2b.js";   // lot F2B : les objectifs restés sans source
++import { QUELLE_ZIELE_F2B, QUELLEN_F2B, QUELLE_VORBEHALT } from "./quellenF2b.js"; import { kontoOhneAkteMessen } from "../../verwaltung/kontoOhneAkte1214.js";   // lot F2B : les objectifs restés sans source
+ 
+ const txt = (v) => (v == null ? "" : String(v)).trim();
+ const isoTag = (s) => { const t = txt(s).slice(0, 10); return /^\d{4}-\d{2}-\d{2}$/.test(t) ? t : null; };
+@@ -51,7 +51,7 @@ export const QUELLE_ZIELE = Object.freeze({
+   "lohn:vorschuss_2t": "vorschuss",
+   "chefin:entscheidung_2t": "vorschuss",   // la part « Vorschuss » de l'objectif GF, en plus de ses règles
+   "projektmanager:nachtrag_frueh": "lv_erschoepft",
+-  ...QUELLE_ZIELE_F2B,   // lot F2B : diagnose, schalter_fiche, ausser_lv, schaden, Unterkunft ×2, wirtschaft, miete, fahrt_person
++  ...QUELLE_ZIELE_F2B, "master:konto_akte": "konto_akte", "verwaltung:stammdaten": "konto_akte",   /* concept #253 (concept:konto_ohne_akte_1214) : en plus des règles ; AUS : la mesure rend null = hier */   // lot F2B : diagnose, schalter_fiche, ausser_lv, schaden, Unterkunft ×2, wirtschaft, miete, fahrt_person
+ });
+ 
+ /** Pourquoi un objectif reste sans mesure (dit à l'écran, jamais « erreicht »). */
+@@ -222,7 +222,7 @@ export const QUELLEN_MESSEN = Object.freeze({
+     for (const m of meldungen) { const id = txt(m && m.id); if (/:jetzt-erschoepft:/.test(id)) ids.add(id.replace(/:[^:]+$/, "")); }
+     return { faelle: [...ids].map((id) => ({ id: `lv:${id}`, text: "LV-Position erschöpft ohne Nachtrag" })) };
+   },
+-  ...QUELLEN_F2B,   // lot F2B (quellenF2b.js)
++  ...QUELLEN_F2B, konto_akte: kontoOhneAkteMessen,   /* concept #253 : null si la clé est AUS */   // lot F2B (quellenF2b.js)
+ });
+ 
+ // ------------------------------------------------------------
+-- 
+2.43.0
+
