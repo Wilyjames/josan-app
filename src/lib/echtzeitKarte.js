@@ -207,7 +207,7 @@ export const ECHTZEIT_KARTE = {
   "state:koordination": [["dateien"],["datencenter"],["eventlog"],["koordination"],["ln"],["notifications"],["smart"],["statistik"],["zwilling-ma"]],
   "state:kundenkataloge": [["akten"],["projekte"],["qm-freigaben"]],
   "state:lehren": [["erfahrung"],["lehren"],["lohn"],["unterweisung"]],
-  "state:ln": [["akten"],["alle-profil"],["anschlaege"],["dateien"],["datencenter"],["erfahrung"],["eventlog"],["fahrgemeinschaft"],["fin"],["kraftstoff"],["ln"],["lohn"],["notation"],["team-alle"],["team-gruppen-meine"],["unterweisung"],["zwilling-ma"]],
+  "state:ln": [["akten"],["alle-profil"],["anschlaege"],["dateien"],["datencenter"],["erfahrung"],["eventlog"],["fahrgemeinschaft"],["fin"],["kraftstoff"],["ln"],["lohn"],["notation"],["projekte"],["team-alle"],["team-gruppen-meine"],["unterweisung"],["zwilling-ma"]],
   "state:ln_postfach": [["ln"],["nichtkonformitaeten"]],
   "state:lnanfragen": [["alle-profil"],["kraftstoff"],["ln"],["team-gruppen-meine"],["zwilling-ma"]],
   "state:lnklaerung": [["durchfuehrung"],["ln"]],

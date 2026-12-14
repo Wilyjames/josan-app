@@ -108,7 +108,7 @@ export default function SollZiele({ daten, melden = () => {}, porten = null, sta
       <div>
         <h3 id="zsz-titel">{tt("Soll je Regelkreis")}</h3>
         <p className="zsz-satz">{tt(darf
-          ? "Das Soll jedes Profilziels (Kapitel 11) und jeder Bedingung — auf dieser Seite. Ohne Eingabe gilt der Startwert: kein offener Fall, keine blockierte Stunde."
+          ? "Das Soll jedes Profilziels und jeder Bedingung — auf dieser Seite. Ohne Eingabe gilt der Startwert: kein offener Fall, keine blockierte Stunde."
           : "Das Soll jedes Profilziels und jeder Bedingung. Einstellen kann nur die Leitung — du siehst den Stand.")}</p>
       </div>
       <div className="zsz-raster">
@@ -126,7 +126,7 @@ export default function SollZiele({ daten, melden = () => {}, porten = null, sta
               return (
                 <Zeile key={z.id} id={`p:${z.id}`} text={tt(z.text)} soll={s ? s.wert : null} darf={darf} laeuft={laeuft}
                   attr={{ "data-sz-ziel": z.id, "data-herkunft": s ? "leitung" : "start" }}
-                  unter={<>{tt("Soll")}: <b>{s && s.wert > 0 ? `${tt("höchstens")} ${faelleText(s.wert)}` : faelleText(0)}</b> · {s ? tt("von der Leitung") : tt("Startwert Kap. 11")}{z.regeln.length ? "" : ` · ${tt("noch nicht messbar")}`}</>}
+                  unter={<>{tt("Soll")}: <b>{s && s.wert > 0 ? `${tt("höchstens")} ${faelleText(s.wert)}` : faelleText(0)}</b> · {s ? tt("von der Leitung") : tt("Startwert")}{z.regeln.length ? "" : ` · ${tt("noch nicht messbar")}`}</>}
                   wert={eingabe[`p:${z.id}`]} setWert={setWert} lesen={faelleLesen}
                   speichern={(w) => zielSetzen(z, w)} zurueck={() => zielSetzen(z, null)} />
               );

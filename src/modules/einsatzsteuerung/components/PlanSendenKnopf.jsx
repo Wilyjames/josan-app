@@ -23,7 +23,7 @@ import { tt } from "../../../i18n.js";
 import { DispoFalte } from "./DispoFalten.jsx"; import AutopilotPlanKarte from "../../autopilotPlanung/AutopilotPlanKarte.jsx"; import ImpaktVorschau from "../../zwillingRegler/etape5/ImpaktVorschau.jsx"; import { planGesendetMelden } from "../../zwillingZustand/planAenderung.js"; import Mitgezogen from "../../zwillingRegler/q3/Mitgezogen.jsx"; import { sendungMelden } from "../../zwillingRegler/q3/mitgezogenStand.js";   // Z1 5b (13.12) : aperçu d'impact, clé zwilling:modul_band_1213 ; correctif 13.12 : la Planänderung part avec le plan (zwilling:ein_zustand_1213, AUS : rien) · Q3 G5 (13.12) : « Mit dem Plan mitgezogen » après l'envoi (clé zwilling:q3_konzept_1213, AUS : rien)
 import { planAnAlleSenden, planSendenLage, versandUnvollstaendig, waSicht, letzterVersand, versandWort } from "../planSenden.js";
 import { useWaOhne } from "../useWaOhne.js"; import { maeClientAn } from "../../bestaetigung/maeClient.js";
-import { darfSchreiben } from "../../../lib/roles.js"; import { PlanSendenSipla } from "../../projektierung/components/KastenSipla.jsx"; import { nichtGesendetHinweisAn } from "../nichtGesendetSchalter.js"; import { sendenHinweisAn } from "../sendenHinweisSchalter.js";   /* T44 P39 (verdict M6 cfhu) : la phrase d'aide, ÉTEINTE */
+import { darfSchreiben } from "../../../lib/roles.js"; import { PlanSendenSipla } from "../../projektierung/components/KastenSipla.jsx"; import { nichtGesendetHinweisAn } from "../nichtGesendetSchalter.js"; import { sendenHinweisAn } from "../sendenHinweisSchalter.js"; import PlanUnterkunftHinweis from "./PlanUnterkunftHinweis.jsx";   /* MANQUE n°312 (14.12) : concept:plan_unterkunft_1214 (AUS : rien) */   /* T44 P39 (verdict M6 cfhu) : la phrase d'aide, ÉTEINTE */
 
 // ============================================================
 //  M1.ba-02 · F-BA02-03 (12.11.2026, faute terrain de ba-04 routée par M1) —
@@ -145,7 +145,7 @@ export default function PlanSendenZeile({ data, week, wi, hinweise, drole, toast
         {lage.veraltet.length > 0 && <span className="wchip amber"
           title={lage.veraltet.join(", ")}>⚠ {lage.veraltet.length} {lage.veraltet.length === 1 ? tt("Änderung noch nicht gesendet") : tt("Änderungen noch nicht gesendet")}</span>}
         {unvollstaendig.length > 0 && <span className="wchip red" data-testid="plan-senden-unvollstaendig"
-          title={unvollstaendig.join(", ")}>⚠ {tt("Versand unvollständig")} ({unvollstaendig.length})</span>}<PlanSendenSipla weekTag={week.tag} drole={drole} />
+          title={unvollstaendig.join(", ")}>⚠ {tt("Versand unvollständig")} ({unvollstaendig.length})</span>}<PlanSendenSipla weekTag={week.tag} drole={drole} /><PlanUnterkunftHinweis data={data} week={week} />
         {n > 0 && <button className="linkbtn" {...(sendenHinweisAn() ? { title: tt("Planen ist still — senden ist dein Klick") } : {})} onClick={() => {
           planAnAlleSenden({ week, wi, hinweise, stammdaten: data.stammdaten, wochen: data.weeks,
             eins: lage.einsaetze, setMsgs, setWaState, toast, nurNeue: true, waState,

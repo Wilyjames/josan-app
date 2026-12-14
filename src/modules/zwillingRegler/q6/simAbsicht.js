@@ -4,7 +4,7 @@
 //  Clé zwilling:q6_konzept_1213. AUS : simulatorFuer d'hier (le simulateur du module seul), rien n'est noté.
 //  L'intention (l'onglet à ouvrir) voyage par sessionStorage, une seule fois ; illisible : le Regler s'ouvre comme d'habitude.
 // ============================================================
-import { q6An } from "./schalter.js";
+import { q6An } from "./schalter.js"; import { ablaeufeNeuAn, REGLER_TABS_NEU } from "../ablaeufeNeu/schalter.js";   // HF-TEXTE Abläufe neu (14.12) : les liens vers Übersicht / Selbstständigkeit (AUS : rien)
 
 export const SIM_GEMEINSAM = Object.freeze({ view: "zwilling_regler", text: "Was wäre, wenn? — Simulator", tab: "szenarien", gemeinsam: true });
 const KEY = "zwilling:sim_absicht";
@@ -23,10 +23,10 @@ export function simAbsichtSetzen(sim) {
 
 /** À l'ouverture du Regler : l'onglet noté (une fois), sous la clé ; sinon {}. */
 export function simAbsichtNehmen() {
-  if (!q6An()) return {};
+  if (!q6An() && !ablaeufeNeuAn()) return {};
   try {
     const t = sessionStorage.getItem(KEY);
     if (t) sessionStorage.removeItem(KEY);
-    return t === "szenarien" ? { tabStart: "szenarien" } : {};
+    return t === "szenarien" && q6An() ? { tabStart: "szenarien" } : ablaeufeNeuAn() && REGLER_TABS_NEU.includes(t) ? { tabStart: t } : {};
   } catch { return {}; }
 }

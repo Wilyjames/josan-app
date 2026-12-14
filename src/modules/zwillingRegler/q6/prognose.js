@@ -13,8 +13,8 @@ import { leitstandRechnen, heldSatz } from "../leitstandPremium/modell.js";
  *   prognose null : la semaine prochaine n'a aucune heure planifiée.
  *   gleich null   : la même cause ne touche aucune Schicht planifiée la semaine prochaine.
  */
-export function faktenPrognose(daten, faelle = [], heute) {
-  const jetzt = leitstandRechnen(daten, faelle, heute, "woche");
+export function faktenPrognose(daten, faelle = [], heute, woche = null) {   // hotfix:leitstand_schnell_1214 : « woche » = le leitstandRechnen(…, "woche") déjà calculé (sinon recalculé, comme hier)
+  const jetzt = woche || leitstandRechnen(daten, faelle, heute, "woche");
   if (!jetzt) return null;
   const fakt = jetzt.aus[0] || null;
   const naechste = leitstandRechnen(daten, faelle, heute, "naechste");

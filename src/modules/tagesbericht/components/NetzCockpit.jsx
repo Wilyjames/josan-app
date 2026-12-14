@@ -29,7 +29,7 @@ import { steuerungFehler } from "../netzSteuerung.js";
 import { messungSicht, MESSUNG_TEXT } from "../netzMessung.js";   // M9 (03.12) zwilling-messung (clé AUS : jamais appelé)
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // M9 (03.12) zwilling-was-waere : la liste de la maison (Wortlaut 459)
 import LinienIcon from "../../gemeinsam/LinienIcon.jsx";   // M10-V5 (04.12) porte visuelle : l'icône au trait de « Durchspielen » (T9 AN seulement)
-import { netzLinienAn, netzIc, ohneEmoji } from "../netzLinien.jsx";   // M9 (05.12) lot E : les emoji → icônes au trait sous netz:audit_bild_1205 (AUS : l'octet d'hier)
+import { ablaeufeNeuHier, nachNatur, naturAlleTun, naturAlleText, ABLAEUFE_TEXT } from "../../zwillingRegler/ablaeufeNeu/schalter.js"; import { ReglerLinks, NaturKarte } from "../../zwillingRegler/ablaeufeNeu/AblaeufeNeu.jsx"; /* HF-TEXTE Abläufe neu (14.12) : zwilling:ablaeufe_neu_1214 (AUS : rien) */ import { netzLinienAn, netzIc, ohneEmoji } from "../netzLinien.jsx";   // M9 (05.12) lot E : les emoji → icônes au trait sous netz:audit_bild_1205 (AUS : l'octet d'hier)
 import { ausfallSzenario, ereignisSzenario, mehrSzenario, ereignisListe, WAS_WAERE_TEXT as WW, WAS_WAERE_LISTE, WAS_WAERE_MAX_TAGE, WAS_WAERE_MAX_MEHR } from "../wasWaere.js"; import { AusfallUebernehmen } from "../../zwillingRegler/q6/AusfallUebernehmen.jsx";   // M9 (03.12) zwilling-was-waere (clé AUS : jamais appelé)
 import { wasWaereKomplettAn, komplettDraehte, ausfallKomplett, ereignisKomplett, mehrKomplett, KOMPLETT_TEXT as KT } from "../wasWaereKomplett.js";   // M10 (04.12) lot T9 : clé zwilling:was_waere_komplett_1204 (AUS : jamais appelé)
 import LernKarte from "./LernKarte.jsx";   // M10 (03.12) zwilling-lernen (clé zwilling:lernen_1203 AUS : jamais monté)
@@ -46,7 +46,7 @@ import EskalationVerantwortungKarte from "./EskalationVerantwortungKarte.jsx"; i
 import { katalogErsetzt } from "../zwillingVerteilung.js";   // N1 ligne 215 (13.12) : garde katalogErsetzt, conservée après R214
 import ProfilVerteilungKarte from "./ProfilVerteilungKarte.jsx"; import { profilVerteilungHier } from "../profilVerteilung.js";   // M3-P3 (07.12) lot 3 profil « Profil-Verteilung (v2) » (clé netz:profil_verteilung_1207 AUS : jamais monté)
 import Stufe3VorschlagKarte from "./Stufe3VorschlagKarte.jsx"; import { stufe3VorschlagAn, stufe3VorschlagDarf } from "../stufe3Vorschlag.js";   // M10-A3 (04.12) lot T14 : « Alles auf Stufe 3 außer Lohn und Geld » (clé netz:stufe3_vorschlag_1204 AUS : jamais monté)
-import { eineSeiteRueckbauAn, ERWEITERT_TEXT } from "../../zwillingRegler/eineSeiteRueckbau/schalter.js"; /* Z1 E8 (13.12) : zwilling:eine_seite_rueckbau_1213 (AUS : faux) */ import { useSchlangeStand } from "../../zwillingRegler/q2/useSchlange.js"; import { cockpitAusSchlange } from "../../zwillingRegler/q2/schlangeSchirme.js"; /* Z1 Q2 ligne 144 (AUS : null) */ import SignalKanalKarte from "./SignalKanalKarte.jsx"; import { signalKanalAn } from "../zwillingSignalKanal.js"; import { conceptResteAn as netzErledigtWahrAn } from "../../zwillingRegler/conceptReste/schalter.js"; import { NetzLeerWahr } from "../../zwillingRegler/conceptReste/EinZustand.jsx"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx"; /* N1 (13.12) : « Nicht gelesen » au lieu de « Alles erledigt » */ /* Z1 C-reste (13.12) : « Alles erledigt » seulement si vrai (zwilling:concept_reste_1213 ; AUS : hier) */   // M10-A14 (04.12) lot t6b Kanal und Ruhezeiten (clé netz:signal_kanal_1204 AUS : jamais monté)
+import CockpitFuenf from "../../zwillingRegler/cockpitFuenf/CockpitFuenf.jsx"; import { imCockpitOben, cockpitFuenfSichtbar } from "../../zwillingRegler/cockpitFuenf/schalter.js"; /* HF-TEXTE cockpit5 (14.12) : zwilling:cockpit_fuenf_offen_1214 (AUS : rien) */ import { eineSeiteRueckbauAn, ERWEITERT_TEXT } from "../../zwillingRegler/eineSeiteRueckbau/schalter.js"; /* Z1 E8 (13.12) : zwilling:eine_seite_rueckbau_1213 (AUS : faux) */ import { useSchlangeStand } from "../../zwillingRegler/q2/useSchlange.js"; import { cockpitAusSchlange } from "../../zwillingRegler/q2/schlangeSchirme.js"; /* Z1 Q2 ligne 144 (AUS : null) */ import SignalKanalKarte from "./SignalKanalKarte.jsx"; import { signalKanalAn } from "../zwillingSignalKanal.js"; import { conceptResteAn as netzErledigtWahrAn } from "../../zwillingRegler/conceptReste/schalter.js"; import { NetzLeerWahr } from "../../zwillingRegler/conceptReste/EinZustand.jsx"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx"; /* N1 (13.12) : « Nicht gelesen » au lieu de « Alles erledigt » */ /* Z1 C-reste (13.12) : « Alles erledigt » seulement si vrai (zwilling:concept_reste_1213 ; AUS : hier) */   // M10-A14 (04.12) lot t6b Kanal und Ruhezeiten (clé netz:signal_kanal_1204 AUS : jamais monté)
 
 // M10-V5 (04.12) porte visuelle — « Was wäre » COMPLET (clé zwilling:was_waere_komplett_1204 AN) : en-tête, boutons de scénario
 // (décision M10 65 : nouvelle empreinte AN explicite dans zwilling-was-waere-komplett-1204-aus ; AUS à l'octet), formulaire et résultat ; DEUX graisses
@@ -299,7 +299,7 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
   const status = sicht.status;
   const laufendAn = status === "auto" || status === "fragt";
   const warten = sicht.warten.filter((k) => !weg.has(k.key));   // r2 (B2) : la carte traitée disparaît tout de suite
-  const eintraege = eindeutig ? wartenGruppieren(warten) : warten;   // M3 (08.12) : clé AN — n cartes du même Ablauf et de la même étape → une (AUS : la liste d'hier)
+  const eintraege = ablaeufeNeuHier(ich && ich.drole) ? nachNatur(warten) : eindeutig ? wartenGruppieren(warten) : warten; const naturAlle = (g) => nach(() => naturAlleTun(g, { annehmen, annehmenArgs: { modelle, funktionen, ich, gesten, repo: netzRepo }, leitungRepo, istFehler, weg: (key) => setWeg((w) => new Set([...w, key])) }), (r) => ({ text: tt(naturAlleText(r.alle, r.alle)), fehler: false }), { alles: true });   // HF-TEXTE Abläufe neu (14.12) : « Alle bestätigen » (AUS : jamais appelé)   // M3 (08.12) : clé AN — n cartes du même Ablauf et de la même étape → une (AUS : la liste d'hier)
   const fortsetzenAn = an.fortsetzen === true;
   const li = netzLinienAn();   // M9 (05.12) lot E
   const neuText = an.steuerung === true && an.einstufung === true && daten && daten.einstufung ? neueText(daten.einstufung.anzahl_offen) : "";
@@ -355,7 +355,7 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
           <button type="button" className="tb-knopf" aria-expanded={wasOffen} aria-controls={`${basis}-was`} data-cockpit-geste="was"
             onClick={wasUmschalten}>{tt(wasOffen ? "Zuklappen" : "Aufklappen")}</button>
         </div>
-        {wasOffen ? <p id={`${basis}-was`} style={S.text} data-cockpit-was-text="">{tt(wasText(status))}</p> : null}
+        {wasOffen ? <p id={`${basis}-was`} style={S.text} data-cockpit-was-text="">{tt(ablaeufeNeuHier(ich && ich.drole) ? ABLAEUFE_TEXT.was : wasText(status))}</p> : null}
         <button type="button" className="tb-hinweis" data-cockpit-geste="wie" onClick={() => setWie(true)}>{netzIc("❓ ", li)}{tt(T.wie_link)}</button>
       </div>
 
@@ -396,7 +396,7 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
           <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-cockpit-was="">{tt(T.warten_was)}</p>
           {warten.length ? (
             <ul style={S.raster}>
-              {eintraege.map((k) => { if (k.gruppe) return gruppeKarte(k); const nach = k.quelle === "vorschlag" && gestartetOhneEntscheidung(k.roh && k.roh.id); return (   // r3 : démarré, décision pas écrite
+              {eintraege.map((k) => { if (k.natur) return <NaturKarte key={k.key} g={k} S={S} li={li} laeuft={laeuft} onJa={ja} onNein={nein} stufeChip={stufeChip} onAlle={naturAlle} />; if (k.gruppe) return gruppeKarte(k); const nach = k.quelle === "vorschlag" && gestartetOhneEntscheidung(k.roh && k.roh.id); return (   // r3 : démarré, décision pas écrite
                 <li key={k.key} style={{ ...S.karte, ...S.spalte }} data-cockpit-karte="warten" data-quelle={k.quelle}>
                   <div style={S.zeile}><span aria-hidden="true" style={S.ic}>{netzIc(k.ic, li, { solo: true })}</span><p style={S.satz}>{k.satz}</p></div>
                   {k.anlass ? <p style={S.text}>{tt("Anlass")}: {k.anlass}</p> : null}
@@ -465,7 +465,7 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
       )}
 
       {/* Les gros boutons */}
-      <div style={{ ...S.karte }} data-cockpit="steuerung">
+      {ablaeufeNeuHier(ich && ich.drole) ? <ReglerLinks S={S} li={li} expertenOffen={expertenOffen} onExperten={() => experten({ umschalten: true })} neuText={neuText} lohnText={T.lohn} expertenText={KNOPF_TEXT.experten.text} expertenZuText={T.experten_zu} weiter={<>{an.steuerung === true && laufendAn && !pauseFragtAn() ? steuerKnopf(KNOPF_TEXT.pause, () => setFrage({ art: "pause" }), { daten: "pause", gesperrt: !sicht.pauseZiel, grund: FRAGE.pause_fehlt }) : null}{an.steuerung === true && (status === "test" || status === "pausiert") ? steuerKnopf(fortsetzenAn ? KNOPF_TEXT.weiter_an : KNOPF_TEXT.weiter, () => setFrage({ art: "weiter" }), { prim: true, daten: "weiter" }) : null}</>} /> : <div style={{ ...S.karte }} data-cockpit="steuerung">
         <h3 style={{ ...S.h, display: "flex", alignItems: "center", gap: "var(--sp-2)" }}><span aria-hidden="true" style={S.ic}>{netzIc("🎛️", li, { solo: true })}</span> {tt("Steuern")}</h3>
         <div style={{ display: "grid", gap: "var(--sp-3)", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))", minWidth: 0 }}>
           {an.steuerung === true && laufendAn && !pauseFragtAn() ? steuerKnopf(KNOPF_TEXT.pause, () => setFrage({ art: "pause" }), { daten: "pause", gesperrt: !sicht.pauseZiel, grund: FRAGE.pause_fehlt }) : null}{/* M10-A1 intégration 5 (demande T11 Q1) : sous netz:pause_fragt_1204 AN, l'ancien ⏸ (Testbetrieb) cède la place à la vraie pause ; clé AUS : pauseFragtAn() faux, le bouton d'hier à l'identique */}
@@ -477,10 +477,10 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
           data-cockpit-geste="einstufen" onClick={() => experten({ steuerung: true, einstufung: true })}>{netzIc("🏷️ ", li)}{tt(neuText)}</button> : null}{/* r3 : dernier enfant (aucune position déplacée) ; le chemin de « Alles prüfen » */}
         {meldung && meldung.steuern ? <p className={meldung.fehler ? "tb-fehler" : "tb-hinweis"} style={meldung.fehler ? undefined : { ...S.text, fontWeight: 700 }} aria-hidden="true"
           data-cockpit-meldung-steuern="">{meldung.text}</p> : null}{/* r3c (P2) : redit près du bouton (aria-hidden : la zone vivante du haut l'annonce déjà) */}
-      </div>
+      </div>}
 
       {/* Les niveaux, une fois, en petit */}
-      <div style={S.karte} data-cockpit="stufen">
+      {ablaeufeNeuHier(ich && ich.drole) ? null : <div style={S.karte} data-cockpit="stufen">
         <h3 style={{ ...S.h, fontSize: "var(--fs-md)" }}>{tt(T.stufen_titel)}</h3>
         <ul style={{ ...S.raster, gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 200px), 1fr))" }}>
           {(li ? STUFEN_KLAR : STUFEN).map((x) => (   // hotfix 05.12 (propriétaire) : sous la clé, Lohn dit une fois (netzCockpit.js STUFEN_KLAR)
@@ -491,19 +491,19 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
           ))}
         </ul>
         <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-cockpit-lohn="">{tt(T.lohn)}</p>
-      </div>
+      </div>}
       {an.messung === true && an.leitung === true && daten && messung !== undefined ? <MessungKarte messung={messung} funktionen={funktionen} /> : null}{/* M9 (03.12) zwilling-messung : clé zwilling:messung_1203 (AUS : rien) */}
       {expertenZu ? <ExpertenFalte onAuf={() => setExpertenAuf(true)} /> : (an.messung === true && an.leitung === true && daten && messung !== undefined ? <LernKarte ich={ich} messung={messung} modelle={modelle} funktionen={funktionen} /> : null)}{/* M10 (03.12) zwilling-lernen : clé zwilling:lernen_1203 et rôle Leitung (AUS : rien) */}{/* HF4 (13.12) : sous la clé zwilling:digzw_premium_1213 (expertenFalte), le contenu expert replié derrière UN geste ; AUS : expertenZu faux, la ligne d'hier */}
       {!expertenZu && an.wasWaere === true && an.steuerung === true ? <WasWaereKarte modelle={modelle} funktionen={funktionen} laufend={laufendFehler ? null : laufend}
         zuordnungen={zuordnungen} heute={heute} {...(wasWaereKomplettAn() ? { komplett: true, messung, steuerungRepo, ...(funktionReglerHier(an, ich && ich.drole) ? { lastRepo: funktionLastRepository } : {}) } : {})} /> : null}{/* M9 (03.12) zwilling-was-waere : clé zwilling:was_waere_1203 et droit de la Steuerung (AUS : rien) ; M10 (04.12) T9 : + zwilling:was_waere_komplett_1204 (AUS : les props d'hier) ; M10-A16 (04.12) décision 14 : + lastRepo sous T7 (funktionReglerHier ; AUS : les props d'hier) */}
-      {!eineSeiteRueckbauAn(ich && ich.drole) && !expertenZu && funktionReglerHier(an, ich && ich.drole) ? <FunktionReglerKarte modelle={modelle} funktionen={funktionen} laufend={laufendFehler ? null : laufend} zuordnungen={zuordnungen} heute={heute} steuerungRepo={steuerungRepo} /> : null}{/* M10-A8 (04.12) lot T7 : clé zwilling:funktion_regler_1204, carte « Was wäre » et droit de la Steuerung, Leitung seule (AUS : rien) */}
+      {imCockpitOben(ich && ich.drole, "funktion") ? null : <>{!eineSeiteRueckbauAn(ich && ich.drole) && !expertenZu && funktionReglerHier(an, ich && ich.drole) ? <FunktionReglerKarte modelle={modelle} funktionen={funktionen} laufend={laufendFehler ? null : laufend} zuordnungen={zuordnungen} heute={heute} steuerungRepo={steuerungRepo} /> : null}</>}{/* M10-A8 (04.12) lot T7 : clé zwilling:funktion_regler_1204, carte « Was wäre » et droit de la Steuerung, Leitung seule (AUS : rien) */}
       {!expertenZu && entlastungHier(an, ich && ich.drole) ? <EntlastungKarte modelle={modelle} funktionen={funktionen} laufend={laufendFehler ? null : laufend} messung={messung} messungRepo={messungRepo} /> : null}{/* M10 (03.12) zwilling-qv2-entlastung : clé zwilling:qv2_entlastung_1203, droit de la Steuerung, rôle Leitung (AUS : rien) */}
       {!expertenZu && an.steuerung === true && rejeuReglageDarf(ich && ich.drole) && zwillingRejeuReglageAn() ? <NetzRegelTest modelle={modelle} funktionen={funktionen} /> : null}{/* M10 (03.12) lot R : clé zwilling:rejeu_reglage_1203, Leitung seule (AUS : rien) */}
       {!expertenZu && ketteFusionHier(an, ich && ich.drole) ? <KetteFusionKarte modelle={modelle} laufend={laufendFehler ? null : laufend} /> : null}{/* M10 (04.12) lot T12 : clé zwilling:kette_fusion_1204, droit de la Steuerung, rôle Leitung (AUS : rien) */}
       {!expertenZu && !katalogErsetzt() && an.steuerung === true && rejeuReglageDarf(ich && ich.drole) && zwillingRejeuReglageAn() && zwillingVerantwortungAn() ? <EskalationVerantwortungKarte modelle={modelle} funktionen={funktionen} /> : null}{/* M10-A13 (04.12) lot T17 : clés zwilling:eskalation_1204 + zwilling:eskalation_verantwortung_1204, Leitung seule (AUS : rien) */}
       {!expertenZu && !katalogErsetzt() && profilVerteilungHier(an, ich && ich.drole) ? <ProfilVerteilungKarte /> : null}{/* M3-P3 (07.12) lot 3 profil : clé netz:profil_verteilung_1207, droit de la Steuerung, rôle Leitung (AUS : rien) */}
       {!expertenZu && !katalogErsetzt() && an.steuerung === true && stufe3VorschlagDarf(ich && ich.drole) && stufe3VorschlagAn() ? <Stufe3VorschlagKarte modelle={modelle} /> : null}{/* M10-A3 (04.12) lot T14 : clé netz:stufe3_vorschlag_1204, Leitung seule (AUS : rien) */}
-      {!eineSeiteRueckbauAn(ich && ich.drole) && !expertenZu && an.steuerung === true && rejeuReglageDarf(ich && ich.drole) && signalKanalAn() ? <SignalKanalKarte /> : null}{/* M10-A14 (04.12) lot t6b : clé netz:signal_kanal_1204, Leitung seule (AUS : rien) */}
+      {imCockpitOben(ich && ich.drole, "kanal") ? null : <>{!eineSeiteRueckbauAn(ich && ich.drole) && !expertenZu && an.steuerung === true && rejeuReglageDarf(ich && ich.drole) && signalKanalAn() ? <SignalKanalKarte /> : null}</>}{/* M10-A14 (04.12) lot t6b : clé netz:signal_kanal_1204, Leitung seule (AUS : rien) */}
 
       {frage && frage.art === "pause" ? <Bestaetigen titel={tt(FRAGE.pause_titel)} text={tt(FRAGE.pause_text)} okLabel={tt(FRAGE.pause_ok)} gefahr={false} ic={netzIc("⏸️", li)}
         onOk={pausieren} onAbbrechen={() => setFrage(null)} /> : null}
@@ -514,7 +514,7 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
       {frage && frage.art === "folgen" ? <Bestaetigen titel={tt(FRAGE.folgen_titel)} text={tt(FRAGE.folgen_text)} okLabel={tt(FRAGE.folgen_ok)} gefahr ic={netzIc("🧱", li)}
         onOk={() => { const ref = frage.ref; setFrage(null); motor(ref, "nicht_mehr_verfolgen", tt("Der Schritt wird nicht mehr verfolgt.")); }} onAbbrechen={() => setFrage(null)} /> : null}
       {wie ? <HilfeBlatt titel={tt(T.wie_link)} okLabel={tt(FRAGE.wie_ok)} onZu={() => setWie(false)} /> : null}
-      {!eineSeiteRueckbauAn(ich && ich.drole) && an.steuerung === true && pauseFragtAn() ? <NetzPauseFragtKarte onFertig={laden} /> : null}{/* M10-A10 (04.12) T11 : ⏸ = tout à « fragt vorher » (réel), ▶ = l'état d'avant, à l'identique — clé netz:pause_fragt_1204, droit de la Steuerung (AUS : rien) */}{/* M10-A1 intégration 5 : montage déplacé en DERNIER enfant de la section (était après la carte « Steuern ») — sinon la place de chaque carte suivante change (WasWaereKarte « section/10 » → « 11 ») et les empreintes AUS de T9 (aus-klick) rougissent */}{an.steuerung === true && eineSeiteRueckbauAn(ich && ich.drole) ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-cockpit-erweitert="">{tt(ERWEITERT_TEXT.hinweis)}</p> : null}{/* Z1 E8 (13.12) : les réglages du Netz sont au Regler, Übersicht › Erweitert (AUS : rien, dernier enfant) */}
+      {imCockpitOben(ich && ich.drole, "pause") ? null : <>{!eineSeiteRueckbauAn(ich && ich.drole) && an.steuerung === true && pauseFragtAn() ? <NetzPauseFragtKarte onFertig={laden} /> : null}</>}{/* M10-A10 (04.12) T11 : ⏸ = tout à « fragt vorher » (réel), ▶ = l'état d'avant, à l'identique — clé netz:pause_fragt_1204, droit de la Steuerung (AUS : rien) */}{/* M10-A1 intégration 5 : montage déplacé en DERNIER enfant de la section (était après la carte « Steuern ») — sinon la place de chaque carte suivante change (WasWaereKarte « section/10 » → « 11 ») et les empreintes AUS de T9 (aus-klick) rougissent */}{ablaeufeNeuHier(ich && ich.drole) ? null : <>{cockpitFuenfSichtbar(ich && ich.drole) ? null : <>{an.steuerung === true && eineSeiteRueckbauAn(ich && ich.drole) ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-cockpit-erweitert="">{tt(ERWEITERT_TEXT.hinweis)}</p> : null}</>}</>}{/* Z1 E8 (13.12) : les réglages du Netz sont au Regler, Übersicht › Erweitert (AUS : rien, dernier enfant) */}{cockpitFuenfSichtbar(ich && ich.drole) ? <CockpitFuenf ich={ich} onFertig={laden} /> : null}{/* HF-TEXTE cockpit5 (14.12) : les 5 réglages du Netz, ouverts, sans clic (zwilling:cockpit_fuenf_offen_1214 ; AUS : rien) */}
     </section>
   );
 }

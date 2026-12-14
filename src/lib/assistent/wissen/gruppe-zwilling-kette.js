@@ -340,7 +340,7 @@ export function leseRegelkreis(p, welt) {
   const kopf = erstes
     ? (r.aktionen.length ? `Zuerst, nach freigemachten Stunden: ${zahlWort(r.aktionen.length, "Aktion", "Aktionen")}.` : "Nichts zu tun: dein Regelkreis ist frei, soweit gemessen.")
     : `${T}: ${r.alleWahr ? "alles erledigt" : `${offen.length} von ${r.ziele.length} Zielen rot`}; ${kopfLast}.`;
-  return antwort(kopf, zeilen, { ziel: KREIS_ZIEL, grenze: "Ziele sind Startwerte (Konzept, Kapitel 11), bis die Leitung sie regelt. Stunden ohne eigene Messung sind geschätzt (eine Schicht ≈ 8 Std.)." });
+  return antwort(kopf, zeilen, { ziel: KREIS_ZIEL, grenze: "Ziele sind Startwerte, bis die Leitung sie regelt. Stunden ohne eigene Messung sind geschätzt (eine Schicht ≈ 8 Std.)." });
 }
 
 /** Tous les profils (vue gfcockpit) : objectifs rouges et heures, sans fait protégé. */

@@ -14,7 +14,7 @@ import { heuteIso } from "../../lib/dates.js";
 import { adresseBauen, maAdresseBauen } from "../../lib/navigation/adresse.js";
 import { kontenAusCache, kontenMerken } from "../../lib/kontenCache.js";
 import { ketteBauen } from "./kette.js";
-import { useZwillingQuellen, maAusStamm } from "./quellen.js";
+import { useZwillingQuellen, maAusStamm } from "./quellen.js"; import { maKetteOhneLohnwort } from "./maWortfilter.js"; import { maZwillingSichtbarAn } from "./schalter.js";
 
 export const ZWMA_CSS = `
 .zwma{color:var(--tinte);min-width:0;max-width:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:12px;overflow-wrap:anywhere}
@@ -107,7 +107,7 @@ function BereichKarte({ b, sicht, onGeste }) {
 }
 
 /** Le rendu, à partir d'une chaîne déjà assemblée (bancs : sans lecture). */
-export function ZwillingMaDarstellung({ kette, sicht = "ma", titel, satz, onGeste = geheZu }) {
+export function ZwillingMaDarstellung({ kette: roh, sicht = "ma", titel, satz, onGeste = geheZu }) { const kette = maKetteOhneLohnwort(roh, { an: maZwillingSichtbarAn(), sicht });   // ma:mein_zwilling_sichtbar_1214 : chez le MA, ni mot de paie ni « nicht lesbar » (AUS : la chaîne telle quelle)
   useEffect(() => { zwmaStilEinsetzen(); }, []);
   const z = kette.zusammenfassung;
   return (
