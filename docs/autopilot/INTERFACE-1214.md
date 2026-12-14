@@ -77,3 +77,15 @@ selbstSchalterRegistrieren({
 
 La page « Wie selbstständig arbeitet dein Zwilling? » le montre sous les cinq choix (clé maîtresse AN seulement), un clic de la
 Geschäftsführung = un `setzen(!an)`. Le stockage, le droit et la trace restent chez la fenêtre (sa migration, sa clé de domaine).
+
+## NK d'AUTO-VERW → Netz (20261214120700, DOK 14.12)
+
+- Faits serveur, groupe « regel » (`tagesbericht_netz_ereignisse_regel`, clé de groupe `netz:regel_server_1204`) : `regel:nk_frist_ueberschritten`
+  et `regel:nk_wirksamkeit_offen`, objet = l'id du dossier NK (forme `[A-Za-z0-9_.-]{1,80}` ; un id hors forme est écarté). Source :
+  `verw_nk_offene_schritte` (AUTO-VERW 20261214180100), lue À L'APPEL seulement si elle existe ; hors de ses clés
+  (`autopilot:verw_1214` + `zwilling:autopilot_1214`) elle rend `{lauf:"aus"}` → aucun fait. `netz_motor_fakt_da` juge les deux sortes
+  (une proposition se ferme quand le fait disparaît).
+- Liens (client et bord `netz-vorschlaege`, `src/lib/zwilling/drahtNkVerw1214.js`) : S110 / S111 **startet** `nichtkonformitaet`, sous les
+  deux clés ; un Ablauf par dossier (jamais redémarré s'il tourne). `T2_REGELN` porte les deux sortes.
+- Non classés dans `netz_schutz_klassen` : ils restent « neu » (un humain) tant que la Leitung ne les classe pas. Le bord n'est pas
+  redéployé (rien posé en staging ni en prod).
