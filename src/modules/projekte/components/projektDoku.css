@@ -203,4 +203,11 @@
   .sec.pd .pd-fuss .pd-aktionen{width:100%}
   .sec.pd .pd-fuss .pd-gold-knopf{flex:1 1 100%;justify-content:center}
 }
+/* très grand écran : une page, pas une banderole — feuille et bandeau alignés sur 80rem, centrés */
+.sec.pd .pd-hero>*,.sec.pd .pd-b>:not(.pd-hinweis){box-sizing:border-box;width:100%;max-width:80rem;margin-inline:auto}
+/* tablette : les Baustellen par paires (4 Lose = 2 × 2, jamais 3 + 1) ; bureau : en ligne */
+@media (min-width:30.01rem) and (max-width:63.99rem){.sec.pd .pd-reiter{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:63.99rem){.sec.pd .pd-meta{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* souris + grand écran : les champs à l'échelle de la feuille (au doigt, la taille de l'app reste : pas de zoom iOS) */
+@media (min-width:64rem) and (hover:hover){.shell .sec.pd .pd-feld .inp,.sec.pd .pd-feld .inp{font-size:var(--fs-sm)}}
 @media (prefers-reduced-motion:reduce){.sec.pd .pd-reiter>button{transition:none}}
