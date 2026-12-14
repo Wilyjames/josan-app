@@ -48,3 +48,19 @@ uploads et tout soit interconnecté. Je veux voir le jumeau numérique actif dan
    Lexoffice 2 (3 Tage), Weitergabe 2 (3 Tage), reste 3. Le verrou serveur netz_motor_stufen_schutz (classé ⇒ ≤ 1) devient « ≤ niveau
    de la console pour cette classe ». Tous les automatismes des domaines lisent leur niveau et leur délai dans cette console.
 3. Interconnexion : chaque upload / document / fait de chaque module alimente le jumeau (file unique de faits, Verlauf, Abläufe).
+- ~07:40Z · DÉCISION DE LA PROPRIÉTAIRE : OPTION B — la condition « gemessener Verlauf » (§14 : 10 / 30 exécutions en 28 j) est levée : niveau 4 tout de suite
+  pour les actions du catalogue, SAUF paie (lohn 1, ancres paie 2) et Projekte (reste 2 = proposer). Lignes de la propriétaire (eig) intouchées.
+  Réalisé par AUTO 20261214120200 (zwilling_autopilot_frei, sous zwilling:autopilot_1214), corrigé pour exclure Projekte. Constat DOK en prod (lecture
+  seule, 07:35Z) : zwilling_autonomie vide, zwilling_autonomie_messung vide (0 exécution mesurée), erlaubt = 2 pour les 765 actions.
+- ~07:45Z · ORDRE DE LA PROPRIÉTAIRE : « On doit pouvoir choisir 1, 2, 3, 4, 5 dans le panel de contrôle. Tout flexible. Pas 100 ou 150 paramètres. Tout
+  interconnecté : on appuie sur un Ja, point. Le plus simple possible ; pas besoin d'être expert. » → AUTO : UN réglage global 1–5 (+ au plus 9 domaines),
+  un aperçu chiffré, un bouton « Ja, so einstellen », dans Regler › Selbstständigkeit et EineSeite ; UNE échelle lue par Netz (eine_hand), assistants,
+  Josan et autopilot_an(domaine) des autres fenêtres ; paie figée (lohn 1, ancres 2) ; départ global 4, Projekte 2 ; délais d'opposition décidés
+  attachés à leurs gestes, pas à la page. Les autres fenêtres AUTO se brancheront sur ce lecteur commun (consigne quand AUTO l'aura livré).
+- ~07:45Z · ULTRA (contre-audit 160000) : NON CONFORME — D2 bloquant (délai d'Einspruch contourné par re-Prüfung / changement de montant), D1 faible, R3, R4 → transmis à AUTO-GELD, correction en place avant toute pose.
+- ~07:50Z · ORDRE DE LA PROPRIÉTAIRE, capture de l'écran PROD Abläufe · Netz (Wartet auf dich 100, Probleme 29, heute erledigt 0, 30 laufende) : « Tout cet ancien système doit être updaté. » → AUTO (lot 1b écran + 120100 + réglage 1–5) : avec clé AN et niveau 4, ces propositions s'exécutent seules et comptent dans « Heute automatisch erledigt » ; « Wartet » = vrai humain seulement ; captures avant/après ; requête SELECT pour mesurer en prod.
+
+## Décisions de la propriétaire ~08:45Z
+- Escalade d'une Meldung non lue vers la GF après 2 h : NON pour l'instant, mais RÉGLABLE (« on doit pouvoir einstellen ») → éteinte par défaut, un seul interrupteur, GF seule (→ AUTO-TERRAIN).
+- 3 libellés du menu HF-TEXTE (« Bestätigungen je Person », « Personalkosten », « Medizinische Unterlagen ») : OUI → lot 2 64a6775a23 accepté, prochaine fusion.
+- ULTRA : travail profond, pas de lecture seule → mission 3 = construire le branchement des uploads au Zwilling (PROMPT-ULTRA-3-1214.md, 90f82a1f5b).

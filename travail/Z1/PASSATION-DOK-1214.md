@@ -100,3 +100,30 @@ netz:eskalation_katalog) était en cours : à vérifier sur la carte prod.
 2e ligne allumée 06:50:47Z : business:bg_unfallanzeige_frist_1213, business:fz_tuev_sortie_1213, business:ln_kw_fehlt_alle_modi_1213,
 netz:eskalation_katalog_1213. cmp IDENTIQUE avant/après (f967c8e8…), carte = cible, 1580 ; cloches +5 min : 0.
 Plus aucun allumage en cours chez Z1. Les 13 clés oubliées trouvées par l'inventaire sont toutes allumées.
+
+## RAPPORTS DU CONCEPT (oubliés dans la 1re passation — ajoutés 07:05Z)
+Branche `z1/c-reste-1213` (tête 7da7a0a6fd), dossier `docs/z1-rapports/` :
+- `TABLEAU-FINAL-CONCEPT-1213.md` : les 397 exigences, ligne par ligne (compte final FAIT 87 · sous clé 310 · 0 · 0) ;
+- `ALLUMAGE-FINAL-1213.md` (34 rangs, ordre des clés) et `ALLUMAGE-LIGNE-PAR-LIGNE-1213.md` ;
+- `AUDITS-CORRECTIONS-1213.md` (chaque audit, chaque correction : prod / fusion / abandonnée) ;
+- `CONCEPT-11-POINTS-1213.md`, `c-reste-1213.md`, contre-audits `q1…q6-contre-audit-1213.md`, `n3-circuits-1213.md`, `mesure-1213.md`.
+Textes de référence : `docs/ZWILLING-1213/KONZEPT-ZWILLING-1213.md`, `AUFTRAG-Z1-1213.md`, `KATALOG-1213.json` (branche
+`m3/zwilling-konzept-1213`) ; audits `docs/z1-audits/konzept-A-1213.md` et `konzept-B-1213.md`.
+Réponse aux 4 questions de DOK, liste RESTE/partiel élément par élément et constat zwilling_autonomie : `travail/Z1/REPONSE-DOK-1214.md`.
+
+## ZWILLING DU MITARBEITER (question de la propriétaire, 07:10Z)
+En prod, clés an : zwilling:raccord_7_1213 (bande + tiroir sur Heute MA, src/modules/zwillingRegler/raccord7/MaZwilling.jsx),
+ma:zwilling_einfach_1213 (version simple), zwilling:modul_verhalten_1213 (Fahrgemeinschaft recompose, une prochaine action).
+NIVEAU : LECTURE SEULE — aucun bouton n'écrit, rien ne part seul côté terrain.
+À FAIRE : (1) capture du Heute MA en prod à 390 (non contrôlé par Z1 le 14.12 : l'inventaire écrans a couvert GF,
+Teamleiter, Einsatzleitung) ; (2) poser AUTO-TERRAIN lot 1 (z1/auto-terrain-1214 8d6281d354, Anforderungen sans réponse) ;
+(3) lot 2 : Absage/Problem → un profil, check-in manquant, Ist-Zeit non saisie, Anträge non-paie, carte « automatisch ».
+
+## DÉFAUT VU PAR LA PROPRIÉTAIRE SUR LE TÉLÉPHONE D'UN MA (07:18 Berlin) — à corriger en premier côté terrain
+Heute MA, aucune Schicht en KW 51 : sous la clé ma:zwilling_einfach_1213, le Zwilling du MA = la carte « Dein Stand »
+(src/modules/maHeute/components/DeinStand.jsx, montée par MaHeute ; la bande raccord7 est volontairement retirée, HOTFIX 5).
+Sur l'écran : « Alles erledigt » ALORS QUE « Für dich · 1 offen » (Verfügbarkeit pflegen) juste dessous → contradiction ;
+la propriétaire ne voit pas de Zwilling du tout. À faire (clé neuve, AUS = aujourd'hui) :
+1) jamais « Alles erledigt » si la liste Für dich a un élément ouvert : montrer cet élément ;
+2) sans Schicht dans la semaine : une ligne utile (« Keine Schicht bis So 20.12. » + ce qui manque, ex. Verfügbarkeit) ;
+3) un titre reconnaissable sans mot de bureau (« Dein Stand », marque Josan) ; capture 390 relue avant pose.
