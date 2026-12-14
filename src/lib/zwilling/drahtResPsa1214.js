@@ -6,7 +6,7 @@
 //  seulement si le domaine « res » peut agir (public.autopilot_darf('res', 1) : lecteur unique d'AUTO).
 //
 //  LE LIEN (PROPOSITION, comme tout drahtVorschlaege.js : « offen » tant que la Leitung n'a pas dit « Ja ») :
-//   · S110 startet materialbestellung — même Ablauf que S84 (règle du navigateur) et S102 (Mindestbestand du Lager
+//   · S112 startet materialbestellung — même Ablauf que S84 (règle du navigateur) et S102 (Mindestbestand du Lager
 //     Material, serveur) ; marque `schutz: geld` comme S102 (une commande coûte). Le niveau d'exécution est celui du Netz
 //     (réglage « Selbstständigkeit », AUTO) ; jamais la paie.
 //
@@ -25,7 +25,7 @@ export const RES_PSA_FAKT = "psa:unter_mindest";
 
 /** Le lien proposé. */
 export const DRAHT_RES_PSA_1214 = Object.freeze([
-  Object.freeze({ id: "S110", von: `ereignis:${RES_PSA_FAKT}`, nach: "materialbestellung", wirkung: "startet", schutz: Object.freeze(["geld"]),
+  Object.freeze({ id: "S112", von: `ereignis:${RES_PSA_FAKT}`, nach: "materialbestellung", wirkung: "startet", schutz: Object.freeze(["geld"]),
     wenn: "PSA-Artikel unter dem Mindestbestand, ohne offene Bestellung (AUTO-RES 14.12 ; Schalter autopilot:res_1214)" }),
 ]);
 
@@ -38,7 +38,7 @@ export function resPsaSchalter(lesen) {
   } catch { return false; }
 }
 
-/** Le catalogue `basis` plus, À LA FIN, le lien S110 quand la clé est AN. AUS : `basis`, le même objet. Un id déjà présent
+/** Le catalogue `basis` plus, À LA FIN, le lien S112 quand la clé est AN. AUS : `basis`, le même objet. Un id déjà présent
  *  n'est jamais ajouté une seconde fois. */
 export function drahtKatalogResPsa(basis, an = false) {
   if (an !== true || !Array.isArray(basis)) return basis;

@@ -1,11 +1,11 @@
 // ============================================================
 //  Z1 / AUTO-RES (14.12.2026) — « PSA unter Mindestbestand » porté par le Netz : le groupe D2 « psa » (20261214170100)
-//  et le lien S110 (src/lib/zwilling/drahtResPsa1214.js). PGlite, toutes les migrations, droits de production.
+//  et le lien S112 (src/lib/zwilling/drahtResPsa1214.js). PGlite, toutes les migrations, droits de production.
 //  DONNÉES INVENTÉES (ids « p-* », noms « Test … »).
 //   ① AUS : tagesbericht:netz absent → {aus} ; clé maîtresse ou clé res absente → [] (rien lu)
 //   ② AN : parité avec verwaltung/logic.js#psaUnterMindest, moins les articles déjà commandés ; seuls psaArtikel et
 //      psaBestellungen sont lus ; document illisible → []
-//   ③ le Netz : D2 → netzLauf → « Ablauf starten: materialbestellung » (S110, niveau 1), écrit par la porte existante
+//   ③ le Netz : D2 → netzLauf → « Ablauf starten: materialbestellung » (S112, niveau 1), écrit par la porte existante
 //   ④ droits (service_role seul, SECURITY DEFINER, search_path '') · ⑤ inverse (refus sous la clé, puis la fonction tombe)
 // ============================================================
 import fs from "node:fs";
@@ -111,16 +111,16 @@ describe("RES PSA · ② AN : la règle du navigateur", () => {
 });
 
 describe("RES PSA · ③ le Netz : un fait, une proposition, niveau 1", () => {
-  it("D2 → netzLauf → Ablauf starten: materialbestellung (S110), après le « Ja » ; écrit par la porte existante", async () => {
+  it("D2 → netzLauf → Ablauf starten: materialbestellung (S112), après le « Ja » ; écrit par la porte existante", async () => {
     await allesAn();
     const fakten = await d2();
     const lage = { heute: "2026-12-14", feiertage: [], funktionen: [{ id: "material_logistik", name: "material_logistik", position: 1 }], aufgaben: [],
-      ablaeufe: MODELLE.modelle, glocken: [], dossiers: [], entscheidungen: [{ draht_id: "S110", entscheidung: "ja", stufe: 2 }], ereignisse: fakten };
+      ablaeufe: MODELLE.modelle, glocken: [], dossiers: [], entscheidungen: [{ draht_id: "S112", entscheidung: "ja", stufe: 2 }], ereignisse: fakten };
     expect(netzLauf({ lage, register: KERN.register, vorschlaege: drahtKatalog(false) }).zeilen).toEqual([]);
     const karte = { "zwilling:autopilot_1214": "an", "autopilot:res_1214": "an" };
     expect(resPsaGruppen(["material"], resPsaSchalter(karte))).toEqual(["material", "psa"]);
     const an = netzLauf({ lage, register: KERN.register, vorschlaege: drahtKatalogResPsa(drahtKatalog(false), resPsaSchalter(karte)) });
-    expect(an.zeilen.map((z) => [z.draht_id, z.tun, z.ablauf_id, z.stufe])).toEqual(Array.from({ length: 4 }, () => ["S110", "starten", "materialbestellung", 1]));
+    expect(an.zeilen.map((z) => [z.draht_id, z.tun, z.ablauf_id, z.stufe])).toEqual(Array.from({ length: 4 }, () => ["S112", "starten", "materialbestellung", 1]));
     const w = await q("select public.tagesbericht_netz_vorschlaege_schreiben($1::jsonb, $2::timestamptz, $3::jsonb) r", [JSON.stringify(an.zeilen), J, "{}"]);
     expect(w[0].r).toEqual({ neu: 4, schon_da: 0, ungueltig: 0 });
     await allesAus();

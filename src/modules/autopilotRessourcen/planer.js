@@ -24,7 +24,7 @@ function geste(inventarId, rest) {
 }
 
 // ② (PSA unter Mindest → Bestellentwurf) RETIRÉ du navigateur le 14.12 (décision DOK) : porté par le Netz — fait D2
-//    psa:unter_mindest (20261214170100) et lien S110 → materialbestellung (src/lib/zwilling/drahtResPsa1214.js).
+//    psa:unter_mindest (20261214170100) et lien S112 → materialbestellung (src/lib/zwilling/drahtResPsa1214.js).
 
 /** ③ Fahrgemeinschaft: Analyse für morgen fällig (statt „Analyse aktualisieren“ je Baustelle).
  *  einsaetze: [{ baustelle, tag, maIds: [] }] ; letzteAnalyse: { "<baustelle>|<tag>": iso } ; ab 2 MA. */

@@ -3,7 +3,7 @@
 -- =============================================================================
 -- POURQUOI (décision DOK 14.12, « une seule main », concept §7) : l'article PSA sous son Mindestbestand ne doit plus être
 --  traité par un exécuteur du navigateur (retiré, z1/auto-res-1214), mais porté par le Netz : un fait D2, un lien proposé
---  (S110, src/lib/zwilling/drahtResPsa1214.js) qui démarre l'Ablauf existant « materialbestellung » — au niveau du Netz.
+--  (S112, src/lib/zwilling/drahtResPsa1214.js) qui démarre l'Ablauf existant « materialbestellung » — au niveau du Netz.
 --
 -- CE QUE POSE CETTE MIGRATION (rejouable ; AUCUNE table, AUCUNE colonne, AUCUNE écriture, 0 DELETE) : UNE fonction de
 --  lecture, public.tagesbericht_netz_ereignisse_psa(), service_role seul, sur le modèle de tagesbericht_netz_ereignisse_material
