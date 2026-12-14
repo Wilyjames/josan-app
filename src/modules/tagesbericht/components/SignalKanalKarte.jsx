@@ -40,9 +40,9 @@ function signalName(s) {
 const signalRoh = (s) => s !== KANAL_ALLE && signalName(s) === s;
 
 /** @param {{ verlaufRepo?, repo?, start? }} props — `start` (bancs) : { verlauf, kanaele } déjà lus, carte ouverte, aucune lecture. */
-export default function SignalKanalKarte({ verlaufRepo = steuerungRepository, repo = kanalRepository, start = null } = {}) {
+export default function SignalKanalKarte({ verlaufRepo = steuerungRepository, repo = kanalRepository, start = null, startOffen = false } = {}) {
   const basis = useId();
-  const [offen, setOffen] = useState(() => !!start);
+  const [offen, setOffen] = useState(() => !!start || startOffen === true);   // cockpit5 (14.12) : `startOffen` (défaut : fermé)
   const [verlauf, setVerlauf] = useState(() => (start ? start.verlauf : undefined));   // undefined : pas lu ; null : nicht gelesen
   const [antwort, setAntwort] = useState(() => (start ? start.kanaele : undefined));
   const [gesperrt, setGesperrt] = useState(null);
