@@ -39,8 +39,8 @@
 -- ① les clés ------------------------------------------------------------------------------------------------------------
 create or replace function public.ln_autopilot_1214_an()
 returns boolean language sql stable security definer set search_path = '' as $$
-  select coalesce((select c.value ->> 'zwilling:autopilot_1214' = 'an' and c.value ->> 'autopilot:ln_1214' = 'an'
-                     from public.app_config c where c.key = 'read_from'), false);
+  select coalesce((select c.value ->> 'zwilling:autopilot_1214' from public.app_config c where c.key = 'read_from'), '') = 'an'
+     and coalesce((select c.value ->> 'autopilot:ln_1214' from public.app_config c where c.key = 'read_from'), '') = 'an';
 $$;
 revoke all on function public.ln_autopilot_1214_an() from public, anon;
 grant execute on function public.ln_autopilot_1214_an() to authenticated, service_role;
