@@ -48,3 +48,7 @@ uploads et tout soit interconnecté. Je veux voir le jumeau numérique actif dan
    Lexoffice 2 (3 Tage), Weitergabe 2 (3 Tage), reste 3. Le verrou serveur netz_motor_stufen_schutz (classé ⇒ ≤ 1) devient « ≤ niveau
    de la console pour cette classe ». Tous les automatismes des domaines lisent leur niveau et leur délai dans cette console.
 3. Interconnexion : chaque upload / document / fait de chaque module alimente le jumeau (file unique de faits, Verlauf, Abläufe).
+- ~07:40Z · DÉCISION DE LA PROPRIÉTAIRE : OPTION B — la condition « gemessener Verlauf » (§14 : 10 / 30 exécutions en 28 j) est levée : niveau 4 tout de suite
+  pour les actions du catalogue, SAUF paie (lohn 1, ancres paie 2) et Projekte (reste 2 = proposer). Lignes de la propriétaire (eig) intouchées.
+  Réalisé par AUTO 20261214120200 (zwilling_autopilot_frei, sous zwilling:autopilot_1214), corrigé pour exclure Projekte. Constat DOK en prod (lecture
+  seule, 07:35Z) : zwilling_autonomie vide, zwilling_autonomie_messung vide (0 exécution mesurée), erlaubt = 2 pour les 765 actions.
