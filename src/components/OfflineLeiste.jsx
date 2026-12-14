@@ -27,7 +27,6 @@ import { offeneKaskadenHinweise, kaskadeWiederaufnahmeVorschau, baustelleKaskade
 // les mêmes que le pied du tiroir (App.jsx, `WarteschlangeFuss`, S97).
 import { frage } from "../lib/frage.js"; import { schalterAn } from "../data/backendFlag.js"; import KaskadeListe from "./KaskadeListe.jsx"; import { KASKADE_LEISTE_KOMPAKT_SCHALTER, kaskadeTelefon } from "./kaskadeLeiste.js";   /* 17.11 · ui:kaskade_leiste_kompakt (AUS) : la bannière repliée au téléphone */
 import { verlaufAkteur, aufAkteur } from "../lib/verlauf.js";
-import { hotfixAnzeigeAn } from "../lib/hotfixAnzeige1214.js"; import { offPremiumStilEinsetzen } from "../styles/offPremium1214.js";   // HOTFIX 14.12 ①②
 import { quelleFehltListe, aufQuelleFehlt } from "../lib/kvEigen.js"; import { ohneProfil } from "../lib/leseFehlerProfil.js"; import "../lib/leseFehlerGnade.js"; import { quelleFehltGeteilt, useRechteStand, akteurRollen } from "../lib/kvLeseRecht.js"; import { planAusGeraet, aufPlanAusGeraet, planRejeuOffen, aufPlanRejeuOffen, planRejeuErneut, planRejeuVerstanden } from "../data/repositories/planung.js";   // K4-NOTATION-BAU (ROT 6531963988)  +  K1-OFFLINE G35/G36 : la semaine montrée depuis l'appareil, la semaine rejouée que les tables n'ont pas prise
 
 // 05.09 (a9-r06, ma-ansicht-serrure) : en VUE EMPRUNTÉE (la Disposition regarde
@@ -85,12 +84,6 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
   //  s'arrête là : aucun bouton, parce qu'il n'y a aucun geste juste ici.
   // ============================================================
   const [fremd, setFremd] = useState([]);
-  // HOTFIX 14.12 ①② (hotfix:anzeige_1214 ; AUS = hier, bit pour bit) : la charte, et rien de garé sur « Profil wählen ».
-  const premium = hotfixAnzeigeAn(); if (premium) offPremiumStilEinsetzen();
-  const offKlasse = premium ? "off-leiste off-premium no-print" : "off-leiste no-print";
-  const leisteStil = (farbe) => (premium ? undefined : { background: farbe });
-  const [, setAkteurStand] = useState(0);
-  useEffect(() => aufAkteur(() => setAkteurStand((n) => n + 1)), []);   // ② : le profil choisi, la saisie garée revient au bandeau
   const [busy, setBusy] = useState(false);
   // HOTFIX 06.11.2026 (incident staging) : les cascades ouvertes que CETTE session pourrait reprendre (lecture seule).
   const [kaskaden, setKaskaden] = useState([]);
@@ -235,15 +228,15 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
 
   if (modus() !== "team") return null;
   const fehltGeteilt = ohneProfil() ? { lesefehler: [], eingeschraenkt: [] } : quelleFehltGeteilt(quelleFehlt, akteurRollen(verlaufAkteur()));   /* HOTFIX 10.11 (Profil wählen) : ohne gewähltes Profil kein Urteil — die Rechte fehlen noch, und vor dem Profil gefallene Lesungen werden beim Profil neu gelesen (lib/leseFehlerProfil.js) */ const fehltHinweis = fehltGeteilt.lesefehler.length > 0 ? (   // K4-NOTATION-BAU : « Lesefehler » nur für wen GANZ lesen darf (Lesezeile der Matrix) — die Zeile hätte kommen müssen
-    <div className={offKlasse} role="alert" style={leisteStil(C.amber)}>
+    <div className="off-leiste no-print" role="alert" style={{ background: C.amber }}>
       <span className="off-punkt" />
       <b>{tt("Quelle fehlt")}</b>
       <span>{quellenText(fehltGeteilt.lesefehler)} — {tt("die Daten konnten nicht gelesen werden. Angezeigtes kann unvollständig sein.")}</span>
-    </div>) : null; const sichtHinweis = fehltGeteilt.eingeschraenkt.length > 0 ? (<div className={offKlasse} role="status" data-testid="sicht-hinweis" style={leisteStil("var(--flaeche-tief)")}><span className="off-punkt" /><b>{tt("Eingeschränkte Sicht")}</b><span>{quellenText(fehltGeteilt.eingeschraenkt)} — {tt("ohne Leserecht wird nur die Dispo-Sicht dieses Schlüssels gezeigt. Das ist kein Lesefehler.")}</span></div>) : null;   // K4-NOTATION-BAU (ROT 6531963988 B2) : die Projektion IST das Recht
+    </div>) : null; const sichtHinweis = fehltGeteilt.eingeschraenkt.length > 0 ? (<div className="off-leiste no-print" role="status" data-testid="sicht-hinweis" style={{ background: "var(--flaeche-tief)" }}><span className="off-punkt" /><b>{tt("Eingeschränkte Sicht")}</b><span>{quellenText(fehltGeteilt.eingeschraenkt)} — {tt("ohne Leserecht wird nur die Dispo-Sicht dieses Schlüssels gezeigt. Das ist kein Lesefehler.")}</span></div>) : null;   // K4-NOTATION-BAU (ROT 6531963988 B2) : die Projektion IST das Recht
   // S86 : « rien à dire » inclut désormais la file d'un AUTRE compte — sinon
   // le bandeau se taisait précisément dans le cas qu'il vient d'apprendre.
   const teilHinweis = teilAb.length > 0 ? (
-    <div className={offKlasse} role="alert" style={leisteStil(C.amber)}>
+    <div className="off-leiste no-print" role="alert" style={{ background: C.amber }}>
       <span className="off-punkt" />
       <b>{teilAb.length} {teilAb.length === 1 ? tt("Eingabe konnte nicht gesendet werden") : tt("Eingaben konnten nicht gesendet werden")}</b>
       <span>{teilAb.map((x) => anzeigeText(x.key) + (x.teilText ? ": " + tt(x.teilText) : "")).join(", ")} — {tt("sie bleiben gespeichert. Erneut versuchen?")}{teilAb.some((x) => x.teilAutoAus) ? " " + tt("Automatisch wird es nicht mehr versucht.") : ""}</span>{/* K4-TEIL-ABGELEHNT : der Grund auf Deutsch (storage.js, Dateiende) */}
@@ -278,7 +271,7 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
     }
   };
   const kaskadeHinweis = kaskaden.length > 0 ? (
-    <div className={offKlasse} role="alert" style={leisteStil(C.amber)}>
+    <div className="off-leiste no-print" role="alert" style={{ background: C.amber }}>
       <span className="off-punkt" />
       <b>{tt(KASKADE_UNTERBROCHEN)}</b>
       <KaskadeListe kaskaden={kaskaden} kompakt={schalterAn(KASKADE_LEISTE_KOMPAKT_SCHALTER) === true} telefon={kaskadeTelefon()} puce={(k) => (
@@ -288,7 +281,7 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
         </span>)} />
       {meldung && <span className="off-wartend" role="status">{meldung}</span>}
     </div>) : null;
-  const beiseiteKopieren = () => { const text = kopierText(beiseite); try { const p = navigator.clipboard && navigator.clipboard.writeText(text); if (p && p.then) p.then(() => setMeldung(tt("Kopiert — in eine Nachricht einfügen, damit nichts verloren geht.")), () => setMeldung(tt("Kopieren nicht möglich"))); else setMeldung(tt("Kopieren nicht möglich")); } catch { setMeldung(tt("Kopieren nicht möglich")); } }; const beiseiteHinweis = beiseite.length > 0 ? (<div className={offKlasse} role="alert" data-testid="beiseite-hinweis" style={leisteStil(C.amber)}><span className="off-punkt" /><b>{beiseite.length} {beiseite.length === 1 ? tt("Eingabe vom Server abgelehnt") : tt("Eingaben vom Server abgelehnt")}</b><span>{beiseite.map((x) => anzeigeText(x.key)).join(", ")} — {(() => { const u = abgelehntGrundAn() ? abgelehntUrsache(beiseite) : null; return u ? `${u}${/[.!?]$/.test(u) ? "" : "."} ${tt("Nicht gespeichert — sie liegt im Papierkorb dieses Geräts.")}` : tt("keine Berechtigung. Nicht gespeichert — sie liegt im Papierkorb dieses Geräts."); })()}</span><button className="off-btn" onClick={beiseiteKopieren}>{tt("Kopieren")}</button><button className="off-btn" disabled={nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={() => { for (const x of beiseite) beiseiteGesehen(x.key); teilZaehlen(); }}>{tt("Verstanden")}</button>{meldung && !kaskaden.length && <span className="off-wartend" role="status">{meldung}</span>}</div>) : null; const planRejeuZeile = planRejeu.length > 0 ? (<span className="off-wartend" role="alert"><b>{planRejeu.length === 1 ? tt("Plan-Woche nicht übernommen") : `${planRejeu.length} ${tt("Plan-Wochen nicht übernommen")}`}</b> {planRejeu.map((x) => `${tt("Woche")} ${x.tag}: ${tt(x.text)}`).join(" · ")}{planRejeu.some((x) => x.erneut) && <button className="off-btn" disabled={busy || nurLesen || !online} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={() => { planRejeuErneut().catch((e) => console.warn("[planung] rejeu erneut", e)); }}>{tt("Erneut versuchen")}</button>}{planRejeu.some((x) => x.grund !== "netz") && <button className="off-btn" disabled={nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={() => { for (const x of planRejeu) if (x.grund !== "netz") planRejeuVerstanden(x.tag); }}>{tt("Verstanden")}</button>}</span>) : null; const planRejeuHinweis = planRejeuZeile ? (<div className={offKlasse} role="alert" style={leisteStil(C.amber)}><span className="off-punkt" />{planRejeuZeile}</div>) : null; const geraetHinweis = planGeraet.length > 0 ? (<div className={offKlasse} role="status" style={leisteStil(C.slate)}><span className="off-punkt" /><b>{tt("Keine Verbindung zum Server")}</b><span className="off-alt">{tt("Du siehst zuletzt geladene Daten.")}</span></div>) : null; const r35Hinweis = (fehltHinweis || sichtHinweis || teilHinweis || beiseiteHinweis) || planRejeuHinweis || geraetHinweis || kaskadeHinweis ? <>{kaskadeHinweis}{beiseiteHinweis}{teilHinweis}{fehltHinweis}{sichtHinweis}{planRejeuHinweis}{geraetHinweis}</> : null;   // K1-OFFLINE G35/G36 : la semaine rejouée refusée se DIT, en allemand ; en ligne, le plan servi par l'appareil aussi  +  Vereinigung (K3-TRAIN-2): sichtHinweis (K4-QUELLE-NOTATION) bleibt in Bedingung und Fragment  +  HOTFIX 06.11.2026 : l'avis « Löschung unterbrochen – prüfen » (kaskadeHinweis)
+  const beiseiteKopieren = () => { const text = kopierText(beiseite); try { const p = navigator.clipboard && navigator.clipboard.writeText(text); if (p && p.then) p.then(() => setMeldung(tt("Kopiert — in eine Nachricht einfügen, damit nichts verloren geht.")), () => setMeldung(tt("Kopieren nicht möglich"))); else setMeldung(tt("Kopieren nicht möglich")); } catch { setMeldung(tt("Kopieren nicht möglich")); } }; const beiseiteHinweis = beiseite.length > 0 ? (<div className="off-leiste no-print" role="alert" data-testid="beiseite-hinweis" style={{ background: C.amber }}><span className="off-punkt" /><b>{beiseite.length} {beiseite.length === 1 ? tt("Eingabe vom Server abgelehnt") : tt("Eingaben vom Server abgelehnt")}</b><span>{beiseite.map((x) => anzeigeText(x.key)).join(", ")} — {(() => { const u = abgelehntGrundAn() ? abgelehntUrsache(beiseite) : null; return u ? `${u}${/[.!?]$/.test(u) ? "" : "."} ${tt("Nicht gespeichert — sie liegt im Papierkorb dieses Geräts.")}` : tt("keine Berechtigung. Nicht gespeichert — sie liegt im Papierkorb dieses Geräts."); })()}</span><button className="off-btn" onClick={beiseiteKopieren}>{tt("Kopieren")}</button><button className="off-btn" disabled={nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={() => { for (const x of beiseite) beiseiteGesehen(x.key); teilZaehlen(); }}>{tt("Verstanden")}</button>{meldung && !kaskaden.length && <span className="off-wartend" role="status">{meldung}</span>}</div>) : null; const planRejeuZeile = planRejeu.length > 0 ? (<span className="off-wartend" role="alert"><b>{planRejeu.length === 1 ? tt("Plan-Woche nicht übernommen") : `${planRejeu.length} ${tt("Plan-Wochen nicht übernommen")}`}</b> {planRejeu.map((x) => `${tt("Woche")} ${x.tag}: ${tt(x.text)}`).join(" · ")}{planRejeu.some((x) => x.erneut) && <button className="off-btn" disabled={busy || nurLesen || !online} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={() => { planRejeuErneut().catch((e) => console.warn("[planung] rejeu erneut", e)); }}>{tt("Erneut versuchen")}</button>}{planRejeu.some((x) => x.grund !== "netz") && <button className="off-btn" disabled={nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={() => { for (const x of planRejeu) if (x.grund !== "netz") planRejeuVerstanden(x.tag); }}>{tt("Verstanden")}</button>}</span>) : null; const planRejeuHinweis = planRejeuZeile ? (<div className="off-leiste no-print" role="alert" style={{ background: C.amber }}><span className="off-punkt" />{planRejeuZeile}</div>) : null; const geraetHinweis = planGeraet.length > 0 ? (<div className="off-leiste no-print" role="status" style={{ background: C.slate }}><span className="off-punkt" /><b>{tt("Keine Verbindung zum Server")}</b><span className="off-alt">{tt("Du siehst zuletzt geladene Daten.")}</span></div>) : null; const r35Hinweis = (fehltHinweis || sichtHinweis || teilHinweis || beiseiteHinweis) || planRejeuHinweis || geraetHinweis || kaskadeHinweis ? <>{kaskadeHinweis}{beiseiteHinweis}{teilHinweis}{fehltHinweis}{sichtHinweis}{planRejeuHinweis}{geraetHinweis}</> : null;   // K1-OFFLINE G35/G36 : la semaine rejouée refusée se DIT, en allemand ; en ligne, le plan servi par l'appareil aussi  +  Vereinigung (K3-TRAIN-2): sichtHinweis (K4-QUELLE-NOTATION) bleibt in Bedingung und Fragment  +  HOTFIX 06.11.2026 : l'avis « Löschung unterbrochen – prüfen » (kaskadeHinweis)
   if (r35Hinweis && online && !offen && !fremd.length) return r35Hinweis;   // r35 : « Quelle fehlt » et la saisie refusée passent avant le silence
   if (online && !offen && !fremd.length) return null;
   // ============================================================
@@ -303,7 +296,7 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
   //  ligne grise dit que l'écran montre du déjà-chargé, sans aucun bouton :
   //  c'est un fait à savoir, pas une question.
   // ============================================================
-  if (online && r35Hinweis) return r35Hinweis; if (online && premium && ohneProfil()) return null;   // HOTFIX 14.12 ② : sur « Profil wählen », aucun geste ne marche ; la saisie garée attend, ni envoyée ni perdue
+  if (online && r35Hinweis) return r35Hinweis;
   // PR-off-c-01 (M2.p-off-c) : une saisie GARÉE (wartetAufBestaetigung : retour d'un autre compte sans version lue,
   // dépôt vorab, liste_ohne_id…) ne repart pas seule ; sur l'écran du Mitarbeiter (pas de tiroir du bureau) elle n'avait
   // AUCUNE sortie en ligne. Derrière le Schalter read_from["offline_leiste:halt_online"] = "an" (absent = AUS = l'ordre
@@ -406,8 +399,8 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
   };
 
   const ohneAuto = teilAb.filter((x) => x.teilAutoAus).length; const autoOffen = Math.max(0, offen - ohneAuto); return (   // mod-components 16 : ce qui ne repartira PAS seul n'est pas promis « automatisch gesendet »
-    <div data-anker="mitarbeiter-hors-ligne" className={offKlasse} role="status" aria-live="polite"
-      style={premium ? undefined : { background: online ? C.amber : C.slate }}>
+    <div data-anker="mitarbeiter-hors-ligne" className="off-leiste no-print" role="status" aria-live="polite"
+      style={{ background: online ? C.amber : C.slate }}>
       <span className="off-punkt" />
       <b>{online ? tt("Wieder online") : tt("Kein Netz")}</b>
       <span>
@@ -446,7 +439,7 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
         </span>))}
       {halt.map((x) => { const z = haltZeile(x); const g = haltGesten(x); return (
         <span key={x.key} className="off-halt">
-          <span title={z.roh}>{premium ? <>{tt("Betrifft")}: </> : null}{z.was}</span>{" "}{istSensibelGeparkt(x) && <OfflineSensibel eintrag={x} />}
+          <span title={z.roh}>{z.was}</span>{" "}{istSensibelGeparkt(x) && <OfflineSensibel eintrag={x} />}
           {g.zuGross && <span>{tt("zu groß, um die Kollegen-Version zu sichern")}</span>}{" "}
           {online && wartend > 0 && g.senden &&
             <button className="off-btn" disabled={busy || nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}
