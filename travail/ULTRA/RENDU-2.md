@@ -61,3 +61,42 @@ Les corrections de D2a, D2b, D1, R3 et R4 sont bonnes et vérifiées par les fon
 ## Remarques (non bloquantes, fermées par la même correction que D3)
 - **R5 — M:175-176.** Si l'INSERT du repère échoue, le déclencheur avale l'erreur (warning). L'ancienne annonce reste alors valable : l'échec laisse passer au lieu de bloquer. → L'empreinte de D3 ferme ce cas.
 - **R6 — M:311-323, course voisine de D1.** Une modification validée pendant le SELECT `for update of b skip locked` est revérifiée par Postgres sur la nouvelle version de la ligne. En revanche, la sous-requête sur `geld_lexoffice_frist` (via `frist_ab`, M:189) garde l'ancien instantané, et l'UPDATE ne relit que l'Einspruch. Fenêtre de quelques millisecondes ; ce cas n'est pas démontrable en pglite (une seule connexion). → L'empreinte vérifiée dans le WHERE de l'UPDATE ferme ce cas.
+
+---
+
+## Contre-vérification du correctif D3 (ordre DOK, SYNC 10:25Z) — `z1/auto-geld-1214` @ ed51a09b3b (correctif cdd86d6ee3)
+
+### Verdict : **CONFORME** — D3 fermé ; R5 et R6 fermés par la même empreinte. Trois remarques non bloquantes (R7–R9).
+
+### Ce qui a été lu
+- Fichier lu : 20261214160000 (M) à ed51a09b3b.
+- `geld_lexoffice_abdruck(b)` (M:220-225) : md5 du statut et des 8 colonnes matérielles. Ce sont exactement celles que surveille le déclencheur (M:194-195). Fonction definer, `search_path ''`, révoquée.
+- L'annonce garde l'empreinte (M:359-361).
+- `geld_lexoffice_gewarnt_am` exige l'empreinte identique ET `gewarnt_am ≥ frist_ab` (M:230-233). Le SELECT de la Freigabe passe par cette fonction.
+- L'UPDATE revérifie l'empreinte sur la ligne qu'il modifie, `x` (M:381). C'est le point R6.
+- **Liveness** : une empreinte qui ne correspond plus rend `gewarnt_am` nul. L'unité revient donc dans `v_neu` (M:338-339) et elle est annoncée de nouveau. Rien ne reste bloqué sans annonce.
+- Comparé à ce qui part réellement chez Lexoffice (`kern.js:243` : numéro, `beleg_datum`, `betrag`, `kontakt_name`, pièces `datei_ids`) : montant, date, pièces et Bezeichnung sont dans l'empreinte. Exception : voir R7.
+- Inverse : `drop function geld_lexoffice_abdruck` ajouté ; tables et lignes gardées.
+
+### Contre-épreuve ULTRA 3 — fonctions RÉELLES, lecteur unique RÉEL (120400, sans le faux du banc)
+Monde complet. Annonce posée dans le passé par le **vrai** passage (`geld_lexoffice_auto_freigeben(now() − 99 h)`). Résultat : **6/6 en UTC, 6/6 en Europe/Berlin.**
+- **Témoin** : rien n'a changé, donc l'unité part au passage. La chaîne marche : le test n'est pas vide.
+- **D3a** : clé `autopilot:geld_1214` retirée, puis `kraftstoff_lexoffice_betrag_folgen('99.99')`, puis clés rallumées.
+  - 1er passage : `freigegeben 0`, `angekuendigt 1`.
+  - +71 h : 0.
+  - Après la nouvelle annonce + 73 h : part, `betrag_gesendet` 99.99.
+- **D3b** : clé maîtresse retirée, puis `kraftstoff_lexoffice_zurueckziehen`, puis `kraftstoff_lexoffice_eintragen` d'un AUTRE ticket (77.70, `f-autre`), puis clés rallumées.
+  - 1er passage : 0.
+  - Après la nouvelle annonce + 73 h : part à 77.70.
+- **R5** : clés AN, déclencheur `trg_97` désactivé (repère non écrit), puis `betrag_folgen` → 0. L'empreinte suffit.
+- **A→B→A** (clés AUS, 99.99 puis retour à 41.70) : le contenu est identique à l'annonce, donc l'unité part à 41.70. C'est attendu : rien de non annoncé ne part.
+- Bancs de la branche à ed51a09b3b (auto-geld-1214 ×4, schon-da-1208, tankbeleg-1201 ; 8 fichiers) : **166/166 en UTC, 166/166 en Europe/Berlin.**
+
+### Remarques (non bloquantes)
+- **R7 — `kontakt_name` hors de la ligne.**
+  - Ce qui part est `coalesce(bezeichnung, kraftstoff_lexoffice_name(beleg_id))` (033000:66). Quand `bezeichnung` est nulle, le nom vient de l'état Kraftstoff, hors de `kraftstoff_lexoffice_belege` : ni le déclencheur ni l'empreinte ne le voient.
+  - Ce n'est pas nouveau, c'est déjà le cas sur le chemin humain. L'annonce ne montre aucun nom, et `name_abweichend` bloque le cas divergent.
+  - À savoir seulement.
+- **R8 — compteur trompeur.** Le passage rend `angekuendigt = cardinality(v_neu)` (M:396), même quand la cloche du jour est déjà partie et que rien n'est enregistré (annonce reportée au lendemain, comportement voulu). C'est sans danger, car la Freigabe lit `geld_lexoffice_hinweis`. Mais le nombre affiché ou journalisé peut dire « annoncé » à tort. Correctif suggéré : compter les lignes réellement insérées.
+- **R9 — banc.** Le commentaire « le lecteur unique d'AUTO n'est pas sur cette branche : un faux » est périmé depuis le merge 727ac4b981. Le faux `autopilot_darf` remplace le vrai dans le monde du banc. L'intégration avec le vrai lecteur n'y est donc pas jouée ; la contre-épreuve ci-dessus la joue (niveau par défaut : la Freigabe part).
+- Note de pose : si une version antérieure de 160000 (sans la colonne `abdruck`) avait été posée quelque part, `create table if not exists` n'ajouterait pas la colonne. Selon DOK, rien n'est posé (POSE 3), donc rien à faire.
