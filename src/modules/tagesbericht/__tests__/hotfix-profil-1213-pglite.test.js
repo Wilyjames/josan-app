@@ -119,7 +119,7 @@ beforeAll(async () => {
   // N1 (13.12, ordre Z1 « plus aucun rouge ») : + la suite posée depuis qui dépend aussi de 121300 et refuse sans elle (42883) —
   // la Messung de Z1 (630000…630950 : zwilling_verteil_profile) et 696300 (suite de 670100) ; même raison que 610000 / 670000 / 670100
   W = await weltAufbauen({ ohne: [MIGRATION, "20261213610000_zwilling_nur_hauptprofil_ueberall.sql", "20261213670000_zwilling_nur_hauptprofil_glocke.sql", "20261213670100_zwilling_nur_hauptprofil_kanaele.sql",
-    ...fs.readdirSync(path.join(process.cwd(), "supabase/migrations")).filter((f) => f.startsWith("20261213630") || f.startsWith("20261213696300_"))] });
+    ...fs.readdirSync(path.join(process.cwd(), "supabase/migrations")).filter((f) => f.startsWith("20261213630") || f.startsWith("20261213696300_")), "20261214160000_geld_autopilot_lexoffice.sql", "20261214160100_geld_autopilot_lot2.sql"] });   // FUSION (15.12, ordre DOK) : + 160000 (geld_autopilot_empfaenger, language sql : zwilling_hp_konten de 121300 lue à la création → 42883) et sa suite 160100 ; même raison que 610000 / 670000
   // les comptes de banc à un seul profil sortent du bureau actif ; les comptes de prod entrent
   await q("update public.profiles set aktiv = false where id = any ($1::uuid[])", [DROLES.map((d) => KONTEN[d].sub)]);
   for (const n of NAMEN) {
