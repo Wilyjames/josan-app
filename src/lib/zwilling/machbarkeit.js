@@ -170,7 +170,7 @@ export const AUSNAHME_TEXT = Object.freeze({
   [AUSNAHME.ANDERWEITIG_EINGEPLANT]: "anderweitig eingeplant",
   [MACHBARKEIT_AUSNAHME.ARBZG_RUHE]: "weniger als 11 Stunden Ruhe (ArbZG)",
   [UNSICHER.VERFUEGBARKEIT_NICHT_ERKLAERT]: "Verfügbarkeit nicht erklärt",
-  [UNSICHER.VERFUEGBARKEIT_NICHT_GELESEN]: "Verfügbarkeit nicht gelesen",
+  [UNSICHER.VERFUEGBARKEIT_NICHT_GELESEN]: "Verfügbarkeit nicht gelesen", [UNSICHER.NACHWEIS_OFFEN]: "Nachweis noch nicht geprüft",
 });
 
 /** Les limites que la projection connaît d'elle-même, nommées une fois. */
