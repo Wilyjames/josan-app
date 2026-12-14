@@ -23,7 +23,7 @@ import { MIG, objekteDerMigration, inverseDerMigration, funktionUrteil, tabelleU
 const FIX = ["20261213650200_q7c_messung_haerten.sql", "20261213720000_q7c_search_path_hf2_hf5.sql", "20261213720100_q7d_fakt_stunden_verlauf.sql",
   "20261213720200_q7d_messung_stand_verbandbuch.sql", "20261213720300_q7e_vorhersage_garde_search_path.sql",
   "20261213720400_q7f_waechter_schutz_search_path.sql"];
-const ZWEIGE = fs.readdirSync(MIG).filter((f) => /^20261213(6[2346789]|7[0134])\d{4}_.*\.sql$/.test(f)).sort();
+const ZWEIGE = fs.readdirSync(MIG).filter((f) => /^20261213(6[2346789]|7[013467])\d{4}_.*\.sql$/.test(f)).sort();
 const LISTE = [...ZWEIGE, ...FIX];
 const MESURE = ZWEIGE.some((f) => f.startsWith("20261213630300_"));
 const HF = ["glocke_empfaenger(text)", "eigene_meldungs_kanaele()", "konten_hotfix_akte_von(uuid)", "konten_hotfix_garde()",
@@ -31,7 +31,8 @@ const HF = ["glocke_empfaenger(text)", "eigene_meldungs_kanaele()", "konten_hotf
 const KEYS = ["zwilling:ein_zustand_1213", "zwilling:katalog_verteilung_1213", "zwilling:regler_1213", "zwilling:alle_sinne_1213",
   "zwilling:leitstand_voll_1213", "josan:voll_handeln_1213", "fix:nur_hauptprofil_1213", "zwilling:messung_alles_1213",
   "verwaltung:konten_hotfix_1213", "diag:fehler_zaehler",
-  "n3:q2_reste_1213", "zwilling:eine_verteilung_1213", "zwilling:q3_konzept_1213"];   // jamais les clés interdites (netz:testmodus_1201…)
+  "n3:q2_reste_1213", "zwilling:eine_verteilung_1213", "zwilling:q3_konzept_1213",
+  "zwilling:grenzen_l7_1213", "zwilling:stufe5_1213"];   // pose 3 (14.12) : L7 760000 et A5 775000 — ZWEIGE couvre 76xxxx/77xxxx (jamais 72xxxx FIX ni 75xxxx t6)   // jamais les clés interdites (netz:testmodus_1201…)
 /** Ouvertes à tout compte connecté, par construction (refus d'entrée vide vérifié pour les deux premières). */
 const OFFEN_FUER_ALLE = ["client_fehler_zaehlen", "zwilling_josan_ja_messen",
   "eigene_meldungs_kanaele",    // les canaux de l'appelant lui-même ; la policy notifications_select l'appelle pour tout compte

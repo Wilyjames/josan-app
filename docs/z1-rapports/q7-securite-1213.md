@@ -1014,3 +1014,24 @@ Réécritures **voulues** (relues, en exception) :
   - **27 fichiers, 266/266 en UTC et 266/266 en Europe/Berlin.**
 - **Verdict de sécurité de la pose 2 (de93525e50) : CONFORME. Aucun trou ouvert, aucune garde affaiblie, aucun inverse qui efface ou qui rend un corps infidèle.**
 - Suite : la pose 3 (z1/pose3-1213 : nouvelle migration L7 pour `q2_frist_rejeu`, R214, puis E8 et A5), à auditer à réception du sha.
+
+## Q7al — POSE 3 sur la tête de FUSION 1b1282759e (avance rapide depuis ff39579eb3) : CONFORME
+
+- **ff39579eb3 (pose 2 figée)** : de93525e50 plus un banc. `zwilling_echtzeit_lesen` (730500) est identique à Q7q : `for select to authenticated`, broadcast, topic `zwilling`, `auth.uid()` non nul, aucune policy d'écriture, émetteur `{}` retiré aux clients. Confirmé à Z1.
+- **L7 — 20261213760000_l7_frist_rejeu** : **conforme**.
+  - 731200 est identique à l'octet à de93525e50 (posée avec la pose 2, non réécrite).
+  - La migration neuve re-pose les deux fonctions de 731200 depuis leur **dernier corps** (éléments `#2` de HF3 compris ; Q7t-2 vert). SECURITY DEFINER, search_path vide, mêmes REVOKE et GRANT.
+  - `vorschuss_2t` (clé neuve `zwilling:grenzen_l7_1213`) passe par la porte de lecture de MESURE (`zwilling_messung_kv`). Elle exige garde du Regler, Q2, messung AN et **Träger de chefin ou de lohn**.
+  - Champs lus : `typ`, `status`, `createdAt`, `entschiedenAm`, `updatedAt`, `deletedAt`. **Jamais le montant ni la personne** : trois nombres en sortie, aucune donnée de paie individuelle.
+  - L'inverse rend les corps de 731200 et n'efface rien.
+- **A5 — 20261213775000_zwilling_stufe5** : **conforme**.
+  - 2 tables neuves avec RLS, tout retiré aux clients (accès par RPC seulement), classées `system` dans `tabellen_klassen`.
+  - Fonctions de lecture en service_role seul. `zwilling_stufe5_setzen` et `zwilling_autonomie_setzen` passent par `zwilling_regler_garde()`, Geschäftsführung seule (42501 sinon), clé `zwilling:stufe5_1213`.
+  - **La paie est exclue de Stufe 5** : `modul <> 'lohn'`, `domaene <> 'geld'`, et les ancres lohn et Abwesenheit plafonnées à 1 ou 2.
+  - `zwilling_autonomie_grenze` et `zwilling_autonomie_setzen` partent de leur dernier corps (Q7t-2 vert).
+  - `ETAT-CIBLE` (107ff5e248) : clé `null` en prod et en staging (AUS).
+- **Bancs d'horloge** (d07af83ca1, 1b1282759e) : horloge figée (`clock.install`, `setSystemTime`), jour de Berlin, horizon du monde daté (J+20 → J+7).
+  - Dans parcours-076, une assertion reçoit l'**année de début** d'une semaine à cheval (« 28.12-03.01.27 ») : bornes exactes, **pas d'affaiblissement**.
+  - 4c31f6b667 : un témoin de plus (integration-ue-spalte), plus strict.
+- **q7c étendu** : `ZWEIGE` couvre 76xxxx et 77xxxx (jamais 72xxxx FIX ni 75xxxx t6), et les clés `zwilling:grenzen_l7_1213` et `zwilling:stufe5_1213` sont allumées. 760000 et 775000 sont donc exécutées sur les 18 comptes.
+- **Bancs** sur 1b1282759e (+ q7c étendu) : dossier q7, generalprobe n5, n1-kanaele, w4-reihenfolge, vertretung, et tous les bancs modifiés ou liés à L7 et A5. **30 fichiers, 250/250 en UTC et en Berlin.**
