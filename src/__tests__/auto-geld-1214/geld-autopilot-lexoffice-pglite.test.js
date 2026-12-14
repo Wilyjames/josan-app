@@ -98,7 +98,7 @@ const STUFE_STUB = `create table if not exists public.banc_autopilot_stufe (id i
 const stufe = (n) => q("update public.banc_autopilot_stufe set stufe = $1 where id = 1", [n]);
 let HIER;
 beforeAll(async () => {
-  db = await weltAufbauen({ ohne: [MIG_F, "20261214160100_geld_autopilot_lot2.sql"] });   // lot 2 (160100) dépend du lot 1 : hors du monde, joué par son banc
+  db = await weltAufbauen({ ohne: [MIG_F, "20261214160100_geld_autopilot_lot2.sql", "20261214160200_geld_lexoffice_nie_automatisch.sql"] });   // lot 2 (160100) dépend du lot 1 : hors du monde, joué par son banc
   await db.exec(STUFE_STUB);
   HIER = await fnMd5();
 }, 900_000);
