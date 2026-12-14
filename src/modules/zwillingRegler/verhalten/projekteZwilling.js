@@ -26,7 +26,7 @@ const kurz = (t) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(t || ""))
 
 /** Les Schichten planifiées d'un projet entre heute et heute + 28 jours, dont la fonction n'est pas au LV. */
 export function funktionAusserhalbLv({ weeks = [], projekt, heute = "" } = {}) {
-  const lv = new Set(Object.keys((projekt && projekt.sollStunden) || {}).map((c) => String(c).trim()).filter(Boolean));
+  const lv = lvCodesFuer(projekt, new Set(Object.keys((projekt && projekt.sollStunden) || {}).map((c) => String(c).trim()).filter(Boolean)));
   if (!lv.size) return [];
   const von = Date.parse(`${heute}T00:00:00Z`), bis = von + VORLAUF * TAG;
   const out = new Map();
@@ -36,7 +36,7 @@ export function funktionAusserhalbLv({ weeks = [], projekt, heute = "" } = {}) {
     for (const e of l) {
       const d = dayDate(w.monday, e.tag);
       const t = d ? Date.parse(`${isoDay(d)}T00:00:00Z`) : NaN;
-      if (!Number.isFinite(t) || t < von || t > bis || !gehoertZuProjekt(projekt, e)) continue;
+      if (!Number.isFinite(t) || t < von || t > bis || !gehoertZuProjekt(projekt, e) || !lvSchichtZaehlt(e)) continue;
       const c = fnCode(e.funktion);
       if (!c || lv.has(c)) continue;
       const k = c;
@@ -123,4 +123,4 @@ export function projektierungBefund({ bedarf = null, schichten = [], titel = "" 
     listeLabel: "Bedarf aus dem Sicherungsplan",
   };
 }
-const ROLLE = Object.freeze({ sicherungsaufsicht: "Sicherungsaufsicht", bediener_warnsystem: "Bediener Warnsystem", posten_handschalter: "Posten am Handschalter", sicherungsposten: "Sicherungsposten", absperrposten: "Absperrposten", bahnerder: "Bahnerder" });
+const ROLLE = Object.freeze({ sicherungsaufsicht: "Sicherungsaufsicht", bediener_warnsystem: "Bediener Warnsystem", posten_handschalter: "Posten am Handschalter", sicherungsposten: "Sicherungsposten", absperrposten: "Absperrposten", bahnerder: "Bahnerder" }); import { lvCodesFuer, lvSchichtZaehlt } from "./projekteLvZuordnung.js";

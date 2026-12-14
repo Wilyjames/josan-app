@@ -8,18 +8,18 @@
 // ============================================================
 import { useEffect, useState } from "react";
 import { q6An } from "./schalter.js";
-import { netzReiterNehmen, netzReiterSetzen } from "./weitere.js";
+import { netzReiterNehmen, netzReiterSetzen } from "./weitere.js"; import { ablaeufeNeuAn, ablaufZielNehmen } from "../ablaeufeNeu/schalter.js"; import { ZIEL_EREIGNIS } from "../../suche/ziel.js";   // HF-TEXTE Abläufe neu (14.12) : renvois vers « ablauf » (AUS : rien)
 
 export const NETZ_REITER_EVENT = "zwilling:netz_reiter";
 
 /** Chez Tagesberichte Team, à la place de useState(start). → [reiter, setReiter] */
 export function useNetzReiter(start) {
-  const [reiter, setReiter] = useState(() => netzReiterNehmen(start));
+  const [reiter, setReiter] = useState(() => ablaufZielNehmen(netzReiterNehmen(start)));
   useEffect(() => {
-    if (!q6An() || typeof window === "undefined") return undefined;
-    const an = () => { if (netzReiterNehmen(null) === "vertretung") setReiter("vertretung"); };
-    window.addEventListener(NETZ_REITER_EVENT, an);
-    return () => window.removeEventListener(NETZ_REITER_EVENT, an);
+    if ((!q6An() && !ablaeufeNeuAn()) || typeof window === "undefined") return undefined;
+    const an = () => { if (q6An() && netzReiterNehmen(null) === "vertretung") setReiter("vertretung"); else if (ablaufZielNehmen(null)) setReiter("ablauf"); };
+    window.addEventListener(NETZ_REITER_EVENT, an); const ab = ablaeufeNeuAn(); if (ab) { window.addEventListener(ZIEL_EREIGNIS, an); window.addEventListener("popstate", an); }
+    return () => { window.removeEventListener(NETZ_REITER_EVENT, an); if (ab) { window.removeEventListener(ZIEL_EREIGNIS, an); window.removeEventListener("popstate", an); } };
   }, []);
   return [reiter, setReiter];
 }

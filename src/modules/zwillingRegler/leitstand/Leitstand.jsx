@@ -12,7 +12,7 @@
 //     Zwilling ou une autre écrit l'historique d'autonomie de la ligne du catalogue.
 //  Aucun <select>, aucun champ date ; textes allemands ; refus sans mot technique. Enveloppe tb-modul[data-design].
 // ============================================================
-import { useMemo, useState } from "react";
+import { zrHotfix } from "../../../lib/hotfixAnzeige1214.js"; import { useMemo, useState } from "react";   // HOTFIX 14.12 ③
 import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { dayDate, isoDay } from "../../../lib/dates.js";
@@ -179,7 +179,7 @@ export function LeitstandAnsicht({ daten, faelle = [], heute, jetzt = new Date()
     if (onGehZu) onGehZu({ view: o.view, anker: o.anker || null });
   };
   const gewListe = Object.entries(gewichte).map(([p, g]) => ({ p, ...g })).filter((g) => g.gewicht > 0).sort((a, b) => b.gewicht - a.gewicht);
-  const ZR = ZEITRAEUME.find((z) => z.key === zeitraum) || freiZeitraum(zeitraum, heute) || ZEITRAEUME[1];
+  const ZR = zrHotfix(ZEITRAEUME.find((z) => z.key === zeitraum) || freiZeitraum(zeitraum, heute) || ZEITRAEUME[1]);   // HOTFIX 14.12 ③
 
   return (
     <section className="tb-modul zlv" data-design="ja" data-anker="zwilling.leitstand" data-zeitraum={zeitraum} aria-label={tt(LS_TITEL)}>
@@ -336,7 +336,7 @@ export function LeitstandAnsicht({ daten, faelle = [], heute, jetzt = new Date()
 /** L'écran monté (Lage de la Geschäftsführung et de l'Administrator). Clé éteinte : null. */
 export default function Leitstand({ faelle = [], heute = "", darf = false, drole = "chefin", onGehZu = null, lesen = null } = {}) {
   const an = leitstandAn();
-  const { daten, neu } = useLeitstandDaten(heute, { lesen, profil: drole });
+  const { daten, neu } = useLeitstandDaten(heute, { lesen, profil: drole }); faelle = useStabilNachInhalt(faelle, leitstandSchnellAn());
   if (!an) return null;
   const Ansicht = leitstandPremiumAn() ? LeitstandPremiumAnsicht : LeitstandAnsicht;   // Z1 (13.12) : zwilling:leitstand_premium_1213 — AUS : la vue d'hier
   const darfR = darf && !!(daten && daten.soll && daten.soll.darf_regeln);
@@ -346,5 +346,5 @@ import { AusnahmeAlter } from "../q6/Frische.jsx"; import { std } from "../premi
 import { leitstandPremiumAn } from "../leitstandPremium/schalter.js"; import { LeitstandPremiumAnsicht } from "../leitstandPremium/LeitstandPremium.jsx";   // Z1 · Leitstand ultra premium (13.12)
 import { q1Rechnen } from "../q1Konzept/rechnen.js"; import { BilanzSchluss } from "../q1Konzept/BilanzSchluss.jsx"; import { ketteMitSollEngpass } from "../q1Konzept/q1Konzept.js";   // Q1 (zwilling:q1_konzept_1213)
 import { RegelSchleife } from "../q1Konzept/RegelSchleife.jsx";   // Q1 #3 (zwilling:q1_konzept_1213)
-import TempoKarte from "../q5t7/TempoKarte.jsx";   // t7 · Q5 (13.12) : Monat · Soll-Kaskade · Monatsschleife (zwilling:q5_t7_1213 ; AUS : rien)
+import TempoKarte from "../q5t7/TempoKarte.jsx"; import { leitstandSchnellAn, useStabilNachInhalt } from "./schnell.js"; /* HOTFIX 14.12 hotfix:leitstand_schnell_1214 (AUS : rien) */   // t7 · Q5 (13.12) : Monat · Soll-Kaskade · Monatsschleife (zwilling:q5_t7_1213 ; AUS : rien)
 import { useEngpassMelden } from "../q2rest/engpassFuehrt.js";   // Z1 N3 (13.12) ligne 24 (n3:q2_reste_1213)
