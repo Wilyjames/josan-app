@@ -12,10 +12,11 @@
 //  QUOI : seulement les pièces du dossier personnel (quelle maDokument) d'une personne connue, dont le type est retrouvé
 //  par le document ; jamais une Qualifikation sans type, jamais un document inconnu. Un document médical reste tu dans la
 //  cloche (règle du geste : le type n'est pas nommé).
+//  Les niveaux sont chargés au centre par AUTO (backendFlag, au passage de la carte AN) : ce module ne les lit pas lui-même.
 //  Aucune donnée de paie. Un échec ne remonte jamais à l'écran (le geste humain reste là).
 // ============================================================
-import { useEffect, useState } from "react";
-import { autopilotDarf, autopilotStufe, autopilotStufenLaden, AUTOPILOT_REGEL } from "../../../lib/autopilot/autopilot.js";
+import { useEffect } from "react";
+import { autopilotDarf, AUTOPILOT_REGEL } from "../../../lib/autopilot/autopilot.js";
 import { autopilotVerwAn, VERW_DOMAENE } from "./schalter.js";
 
 export const AUTO_AKTEUR = "automatisch";
@@ -64,20 +65,8 @@ export async function anfordernAusfuehren(kandidaten, anfordern) {
   return n;
 }
 
-// Les niveaux du lecteur unique ne sont lus nulle part au démarrage de l'app (14.12) : clés AN seulement, une lecture par
-// session (autopilotStufenLaden, la porte d'AUTO). AUS : aucun appel.
-let laden = null;
-export function _ladenLeeren() { laden = null; }
-function stufenSicher(rpc) {
-  if (!autopilotVerwAn() || autopilotStufe(VERW_DOMAENE) != null) return null;
-  if (!laden) laden = autopilotStufenLaden(rpc).catch(() => null);
-  return laden;
-}
-
 /** Crochet de VerwaltungBereich : `wache` = la garde d'écriture du bouton (null = ouverte). AUS : rien n'est bâti. */
-export function useDokumentAnfordernAuto(vorschau, vw, wache, { rpc = null } = {}) {
-  const [, neu] = useState(0);
-  useEffect(() => { const p = stufenSicher(rpc); if (p) p.then(() => neu((x) => x + 1)); }, []);   // eslint-disable-line react-hooks/exhaustive-deps
+export function useDokumentAnfordernAuto(vorschau, vw, wache) {
   const an = !wache && !!vw && typeof vw.dokumentAnfordern === "function" && anfordernAutoAn();
   const liste = an ? anfordernKandidaten(vorschau, vw.maDokumente) : null;
   const sig = liste && liste.length ? JSON.stringify(liste) : "";
