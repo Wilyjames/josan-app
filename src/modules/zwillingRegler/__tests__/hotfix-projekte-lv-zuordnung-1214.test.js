@@ -6,7 +6,8 @@
 //   ① AUS (absente / « aus » / « AN ») : la carte d'hier — « 3 geplante Funktionen stehen nicht im LV » (le faux rouge) ;
 //   ② AN : les trois sont au LV → carte calme ;
 //   ③ AN : une fonction sans position (425) et 300 SAS (hors pool sous funktion:sas_infrago_1213) restent signalées ;
-//   ④ AN : une clé saisie avec son sigle (« 100 SI ») vaut le code 100 ; sans Soll saisi : rien inventé.
+//   ④ AN : une clé saisie avec son sigle (« 100 SI ») vaut le code 100 ; sans Soll saisi : rien inventé ;
+//   ⑥ AN (2e correctif) : une Schicht « Ausfallschicht » ou « Storniert » ne compte pas (règle de projektIst).
 // ============================================================
 import { describe, it, expect, vi, afterEach } from "vitest";
 
@@ -15,11 +16,11 @@ const KEY = "hotfix:projekte_lv_zuordnung_1214";
 const SAS = "funktion:sas_infrago_1213";
 
 /** Une semaine de plan : une Schicht par jour (d = index du jour), Baustelle rattachée par la ANr. */
-const woche = (monday, tagLabel, fnJeTag) => ({
+const woche = (monday, tagLabel, fnJeTag, statusJeTag = []) => ({
   tag: tagLabel, monday,
   blocks: [{
     titles: Array.from({ length: 7 }, (_, i) => (fnJeTag[i] ? "Baustelle Ost (erfunden)" : "")),
-    days: Array.from({ length: 7 }, (_, i) => ({ status: fnJeTag[i] ? "Geplant" : "", uhrzeit: fnJeTag[i] ? "07:00-17:00" : "", anr: fnJeTag[i] ? "9001" : "" })),
+    days: Array.from({ length: 7 }, (_, i) => ({ status: fnJeTag[i] ? (statusJeTag[i] || "Geplant") : "", uhrzeit: fnJeTag[i] ? "07:00-17:00" : "", anr: fnJeTag[i] ? "9001" : "" })),
     pers: [{ perDay: Array.from({ length: 7 }, (_, i) => (fnJeTag[i] ? { funktion: fnJeTag[i], gemeldet: `Person ${i} (erfunden)` } : {})) }],
   }],
 });
@@ -88,9 +89,22 @@ describe("hotfix:projekte_lv_zuordnung_1214 — fonctions d'un groupe du LV, pas
     const { readFileSync } = await import("node:fs");
     const src = readFileSync(new URL("../verhalten/projekteZwilling.js", import.meta.url), "utf8").split("\n");
     expect(src[28]).toContain("const lv = lvCodesFuer(projekt, new Set(Object.keys((projekt && projekt.sollStunden) || {})");
+    expect(src[38]).toContain("|| !gehoertZuProjekt(projekt, e) || !lvSchichtZaehlt(e)) continue;");
     expect(src.length).toBe(127);
-    expect(src[125]).toMatch(/bahnerder: "Bahnerder" \}\); import \{ lvCodesFuer \} from "\.\/projekteLvZuordnung\.js";$/);
+    expect(src[125]).toMatch(/bahnerder: "Bahnerder" \}\); import \{ lvCodesFuer, lvSchichtZaehlt \} from "\.\/projekteLvZuordnung\.js";$/);
     const neu = readFileSync(new URL("../verhalten/projekteLvZuordnung.js", import.meta.url), "utf8");
     expect(neu).not.toMatch(/€|betrag/i);
+  });
+
+  it("⑥ AN : Ausfall et stornierte ne comptent pas — AUS : signalées comme hier", async () => {
+    // lundi 425 Ausfallschicht ; mardi 425 Storniert ; mercredi 425 planifiée (la seule qui compte)
+    const weeks = [woche("2026-12-14", "14.12-20.12.26", ["425", "425", "425", "", "", "", ""], ["Ausfallschicht", "Storniert", "Geplant"])];
+    const aus = await lade({ [SAS]: "an" });
+    expect(aus.funktionAusserhalbLv({ weeks, projekt: PROJEKT, heute: HEUTE }).map((x) => [x.code, x.n, x.erste])).toEqual([["425", 3, "2026-12-14"]]);
+    const an = await lade({ [SAS]: "an", [KEY]: "an" });
+    expect(an.funktionAusserhalbLv({ weeks, projekt: PROJEKT, heute: HEUTE }).map((x) => [x.code, x.n, x.erste])).toEqual([["425", 1, "2026-12-16"]]);
+    const nurAusfall = [woche("2026-12-14", "14.12-20.12.26", ["425", "425", "", "", "", "", ""], ["Ausfallschicht", "Storniert"])];
+    expect(an.funktionAusserhalbLv({ weeks: nurAusfall, projekt: PROJEKT, heute: HEUTE })).toEqual([]);
+    expect(an.projekteBefund({ projekte: [PROJEKT], weeks: nurAusfall, heute: HEUTE }).ruhig).toBe(true);
   });
 });

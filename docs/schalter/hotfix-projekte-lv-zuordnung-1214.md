@@ -15,6 +15,9 @@ Rückweg : clé absente ou ≠ "an" → la carte « ZWILLING · PROJEKTE » d'au
 Soll propre). Une fonction sans position reste signalée (ex. 425 ; 300 SAS, hors pool sous `funktion:sas_infrago_1213`).
 Un projet sans Soll saisi reste sans LV par fonction : rien n'est inventé.
 
+**2e correctif (même clé)** : une Schicht « Ausfallschicht » ou « Storniert » ne compte plus (règle de `projektIst` :
+`/Ausfall/` sur `wirk.label`, puis `geplanteSchicht`). Hier, la carte les comptait comme des fonctions planifiées.
+
 Fichiers : `src/modules/zwillingRegler/verhalten/projekteLvZuordnung.js` (clé et règle, pur) ; `projekteZwilling.js` (ligne 29
 complétée, import en fin de la dernière ligne : aucun numéro de ligne ne bouge).
 Banc : `src/modules/zwillingRegler/__tests__/hotfix-projekte-lv-zuordnung-1214.test.js` (UTC et Europe/Berlin), données inventées.

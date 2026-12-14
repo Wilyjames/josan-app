@@ -10,12 +10,15 @@
 //   2. une clé saisie avec son sigle (« 100 SI ») n'était pas ramenée au code (`fnCode`), alors que la Schicht l'est.
 //  LA RÈGLE (AN) : LV = codes saisis ramenés par fnCode ∪ fonctions d'un groupe du LV (pool, Zulage, Soll propre saisi).
 //  Une fonction SANS position (« ohne ») reste signalée. Un projet sans Soll saisi reste sans LV par fonction (rien inventé).
+//  2e correctif (même clé, 14.12) : une Schicht en Ausfall ou stornierte ne compte pas — la règle de projektIst
+//  (projekte/logic.js : `/Ausfall/` sur wirk.label, puis `geplanteSchicht` = wirk.zaehlt ou unbestaetigt).
 //  AUS (absente, autre valeur, carte illisible) : l'ensemble d'hier, rendu tel quel — la carte d'aujourd'hui à l'octet.
 //  PUR : ni React, ni stockage, ni horloge. Heures seulement, aucun montant lu. PAIE : rien.
 // ============================================================
 import { schalterAn } from "../../../data/backendFlag.js";
 import { fnCode } from "../../projekte/logic.js";
 import { sollLvGruppen } from "../../projekte/sollLvGruppen1212.js";
+import { geplanteSchicht } from "../../../lib/woche.js";
 
 export const PROJEKTE_LV_ZUORDNUNG_SCHALTER = "hotfix:projekte_lv_zuordnung_1214";
 /** Seul « an » allume ; toute erreur = AUS. */
@@ -29,4 +32,11 @@ export function lvCodesFuer(projekt, hier) {
   try { gr = sollLvGruppen(projekt); } catch { gr = null; }
   for (const f of Object.values((gr && gr.funktionen) || {})) if (f && f.art !== "ohne" && f.code) lv.add(String(f.code));
   return lv;
+}
+
+/** Une Schicht compte-t-elle pour le LV ? AUS : toujours (hier). AN : ni Ausfall, ni stornierte (règle de projektIst). */
+export function lvSchichtZaehlt(e) {
+  if (!projekteLvZuordnungAn()) return true;
+  if (/Ausfall/.test((e && e.wirk && e.wirk.label) || "")) return false;
+  return geplanteSchicht(e);
 }
