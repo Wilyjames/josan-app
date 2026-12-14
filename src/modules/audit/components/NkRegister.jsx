@@ -34,7 +34,7 @@
 import { useCallback, useInsertionEffect, useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { NkWirksamkeitPanel } from "../../zwillingRegler/verhalten/QmZwilling.jsx";   /* Z1 F5b (13.12) : clé zwilling:modul_verhalten_1213 (AUS : rien) */
 import { useQuery, useQueryClient } from "@tanstack/react-query"; import { nkListeNachGeste, nkGesteWort, nkSchreibFehler } from "../nkGeste.js";   // R3.4 Q1 ; G20 (24 #7) : le refus du serveur en mots allemands
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import NkFoto1214 from "./NkFoto1214.jsx";   // ULTRA 14.12 · zwilling:uploads_verbunden_1214
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { darfSchreiben, SCHREIB_BEREICHE, DROLE_LABEL } from "../../../lib/roles.js";
 import { berlinDatum, isoTageLesbar } from "../../../lib/dates.js";
@@ -336,7 +336,7 @@ function Dossier({ n, drole, schreibRechte, busy, panel, onPanel, onPorte, mitar
         {n.erfasstVon ? <span>{wer(n.erfasstVon, n.erfasstRolle)}</span> : null}
       </div>
 
-      {n.beschreibung ? <p className="nk-d-grund">{isoTageLesbar(n.beschreibung)}</p> : null}
+      {n.beschreibung ? <p className="nk-d-grund">{isoTageLesbar(n.beschreibung)}</p> : null} {n.herkunft && n.herkunft.art === "meldung" ? <NkFoto1214 fileId={n.herkunft.ref} /> : null}{/* ULTRA 14.12 · zwilling:uploads_verbunden_1214 : AUS, rien */}
 
       {/* R3.3 (Inhaber, Etappe 2 point 5) : les Meldungen qui completent ce
           dossier — qui, quand, quoi. */}
@@ -345,7 +345,7 @@ function Dossier({ n, drole, schreibRechte, busy, panel, onPanel, onPorte, mitar
           {n.ergaenzungen.map((e, i) => (
             <li key={i} className="nk-m" data-anker="nk.ergaenzung">
               <span><b>{wer(e.von, e.rolle)}</b>{" · "}{tag(e.am)}</span>
-              <span className="nk-m-t">{e.beschreibung ? isoTageLesbar(e.beschreibung) : tt("zu ergänzen")}</span>
+              <span className="nk-m-t">{e.beschreibung ? isoTageLesbar(e.beschreibung) : tt("zu ergänzen")}</span> {e.ref ? <NkFoto1214 fileId={e.ref} /> : null}
             </li>
           ))}
         </ul>

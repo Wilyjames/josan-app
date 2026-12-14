@@ -35,7 +35,7 @@ import { meinFahrzeug, fuehrerscheinStatus } from "../../fuhrpark/logic.js";
 import { maUnterkunftAm } from "../../unterkunft/logic.js";
 import { unterkunftRepository, UNTERKUNFT_QK } from "../../unterkunft/repository.js";
 import { mappeSchichtVon } from "../../ma-design/mappeSchicht.js";
-import { Zp, ZpKarte, ZpListe, ZpZeile, ZpStatus, ZpErst, ZpAktion } from "../../zwillingRegler/premium/Teile.jsx";
+import { Zp, ZpKarte, ZpListe, ZpZeile, ZpStatus, ZpErst, ZpAktion } from "../../zwillingRegler/premium/Teile.jsx"; import { maErweitertAn, maZwillingSichtbarAn, MZ_TITEL, meinZwillingOeffnen } from "../../zwillingMa/schalter.js";   // DOK 14.12 (ma:mein_zwilling_sichtbar_1214)
 
 export const MA_EINFACH_SCHALTER = "ma:zwilling_einfach_1213";
 export function maEinfachAn() {
@@ -159,6 +159,7 @@ export function DeinStandKetteKarte({ kette, jetzt: fuerDich = null, tueren = {}
   const erst = jetzt && jetzt.verb ? (
     <ZpErst anker="dein-stand.jetzt" ueber="Als Nächstes" titel={`${jetzt.zahl ? `${jetzt.zahl} ` : ""}${tt(jetzt.verb)}`} grund={ohneBetrag(jetzt.sub)}
       knopf={typeof jetzt.tuer === "function" ? <ZpAktion onClick={jetzt.tuer} data-geste="dein-stand.jetzt">{tt(jetzt.knopf || "Öffnen")}</ZpAktion> : null} />) : null;
+  if (maZwillingSichtbarAn()) return <MeinZwillingSichtbar kette={kette} erst={erst} />;   // DOK 14.12 : jamais caché, tout visible
   return (
     <Zp anker="dein-stand" data-bereit={kette.bereit ? "ja" : "nein"}>
       <ZpKarte anker="dein-stand.karte" label={tt("Dein Stand")}>
@@ -180,6 +181,33 @@ export function DeinStandKetteKarte({ kette, jetzt: fuerDich = null, tueren = {}
           </>
         )}
         {erst}
+      </ZpKarte>
+    </Zp>
+  );
+}
+
+/** DOK 14.12.2026 — ordre de la propriétaire (« où il voit tout ; pourquoi cacher ? ») : clé ma:mein_zwilling_sichtbar_1214.
+ *  « Mein digitaler Zwilling » : TOUS les maillons, toujours (même quand tout est prêt : la ligne « Alles bereit » vient
+ *  EN PLUS, jamais à la place), la prochaine action, et « Alles ansehen » qui ouvre la vue complète (menu de l'avatar).
+ *  Jamais « Alles bereit / Alles erledigt » quand une chose reste à faire (passation Z1 1d8fbd5a8f) : alors « Dein Stand für … ». */
+function MeinZwillingSichtbar({ kette, erst }) {
+  return (
+    <Zp anker="dein-stand" data-bereit={kette.bereit ? "ja" : "nein"} data-sichtbar="ja">
+      <ZpKarte anker="dein-stand.karte" label={tt(MZ_TITEL)}>
+        <h3 className="zp-titel" data-anker="mein-zwilling.titel" style={{ margin: 0 }}>{tt(MZ_TITEL)}</h3>
+        <p className="zp-zeile-titel" data-anker={kette.bereit && !erst ? "dein-stand.bereit" : "dein-stand.tag"} style={{ margin: 0, display: "flex", alignItems: "center", gap: "var(--sp-2)" }}>
+          {kette.bereit && !erst ? <><ZpStatus stand="ok" />{tt(kette.titel)}</> : tt(kette.tag ? `Dein Stand für ${kette.tag}` : "Dein Stand")}
+        </p>
+        <ZpListe label={tt(MZ_TITEL)}>
+          {kette.glieder.map((g) => (
+            <ZpZeile key={g.id} anker={`dein-stand.${g.id}`} data-stand={g.stand}
+              vorne={<ZpStatus stand={ZP_STAND[g.stand] || "offen"} />}
+              titel={<>{tt(g.wort)}{STAND_WORT[g.stand] && g.stand !== "ungemessen" ? <span className="zp-zeile-meta" style={{ display: "inline", marginLeft: "var(--sp-2)" }}>{tt(STAND_WORT[g.stand])}</span> : null}</>}
+              meta={g.hinweis ? `${g.wert} — ${g.hinweis}` : g.wert} />
+          ))}
+        </ZpListe>
+        {erst}
+        {maErweitertAn() ? <ZpAktion art="sek" breit onClick={meinZwillingOeffnen} data-geste="mein-zwilling.alles" data-anker="mein-zwilling.alles">{tt("Alles ansehen")}</ZpAktion> : null}
       </ZpKarte>
     </Zp>
   );

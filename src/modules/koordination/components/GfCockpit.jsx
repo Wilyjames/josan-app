@@ -11,7 +11,7 @@
 //    · berichte  — Berichte, die die Abteilungen hochmelden
 // ============================================================
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { stammZielFuer } from "../stammZiel.js"; /* VT2609 #26 (M1.ba-02) : la ligne vise la personne — posé sur une ligne existante, des bancs citent GfCockpit.jsx par numéro de ligne */ import { useEffektPlan, kompassNachEffekt } from "../../zwillingRegler/conceptReste/listen.js"; /* Z1 C16 (13.12) : tri par effet sous zwilling:concept_reste_1213 — AUS : la liste d'hier */
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import GfKette from "../../zwillingRegler/verhalten/GfKette.jsx";   /* Z1 HF3 annexe 5 (13.12) : la chaîne et ses exceptions (zwilling:modul_verhalten_1213 + Leitstand) — AUS : rien */
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import GfKette from "../../zwillingRegler/verhalten/GfKette.jsx"; import RessourcenKarte from "../../autopilotRessourcen/RessourcenKarte.jsx"; /* AUTO-RES (14.12) : la carte des Ressourcen chez la GF, je_bereich d'AUTO (zwilling:autopilot_1214 + autopilot:res_1214 ; AUS : rien) */   /* Z1 HF3 annexe 5 (13.12) : la chaîne et ses exceptions (zwilling:modul_verhalten_1213 + Leitstand) — AUS : rien */
 import { scrollMerken, scrollSetzen, scrollWiederherstellen } from "../../../lib/scrollRueckkehr.js";
 import { useQuery } from "@tanstack/react-query"; import { lvCockpitLesen, lvCockpitStand, LV_COCKPIT_QK } from "../../projekte/lvCockpit.js";   // lv-lose L3
 // 01.10.2026 · S5 (concept DB, R13) — LE REGISTRE DES NICHTKONFORMITÄTEN DANS
@@ -32,7 +32,7 @@ import { useKoordination } from "../hooks.js"; import { schalterAn } from "../..
 // 01.10.2026 · S4 (Wortlaut 274, §9) — le Kompass en tête de l'écran
 // d'accueil de la Geschäftsführung. Il ne calcule rien : `lib/kompass.js`
 // tourne la file déjà bâtie ici, et le composant la rend.
-import Kompass from "../../../components/Kompass.jsx"; import { UnfallAlarm } from "../../zwillingRegler/verhalten/AlarmZwilling.jsx"; import { BerichteZwillingPanel } from "../../zwillingRegler/verhalten/LeitungZwilling.jsx";   /* Z1 F5b (13.12) : Berichte und Kette der Stunde, Schalter zwilling:modul_verhalten_1213 (AUS : rien) */
+import Kompass from "../../../components/Kompass.jsx"; import { UnfallAlarm } from "../../zwillingRegler/verhalten/AlarmZwilling.jsx"; import { SicherheitsAlarm } from "../../verwaltung/autopilot/SicherheitsAlarm.jsx"; import { BerichteZwillingPanel } from "../../zwillingRegler/verhalten/LeitungZwilling.jsx";   /* Z1 F5b (13.12) : Berichte und Kette der Stunde, Schalter zwilling:modul_verhalten_1213 (AUS : rien) */
 import { kompassFuerProfil } from "../../../lib/kompass.js";
 // 29.09.2026 · D4 — LE MORGEN-DIGEST DEVIENT UNE VUE DE LA FILE UNIQUE.
 import EntscheidungsSicht from "./EntscheidungsSicht.jsx";
@@ -504,8 +504,8 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
     { jetzt: new Date().toISOString(), aufschuebe: ko ? ko.entscheidungAufschuebe : null }), effektPlan);
 
   return (
-    <div className="kf-lt ko-schirm ko-gfcockpit"><UnfallAlarm drole={akteur} />{/* Z1 F5b (13.12) : Alarm Arbeitsunfall an die GF (eine Kette nur, GfKette HF3), Schalter zwilling:modul_verhalten_1213 (AUS : rien) */}
-      <GfKette kompass={kompass} akteur={akteur} oeffne={oeffne} /><section className="sec" data-anker="kompass-gfcockpit">
+    <div className="kf-lt ko-schirm ko-gfcockpit"><UnfallAlarm drole={akteur} /><SicherheitsAlarm drole={akteur} />{/* Z1 AUTO-VERW (14.12) : Alarm Sicherheitsrisiko direkt an die GF, Schalter autopilot:verw_1214 + zwilling:autopilot_1214 (AUS : rien) */}{/* Z1 F5b (13.12) : Alarm Arbeitsunfall an die GF (eine Kette nur, GfKette HF3), Schalter zwilling:modul_verhalten_1213 (AUS : rien) */}
+      <GfKette kompass={kompass} akteur={akteur} oeffne={oeffne} /><RessourcenKarte /><section className="sec" data-anker="kompass-gfcockpit">
         <div className="sec-b">
           <Kompass kompass={kompass} titel="Kompass"
             onGehZu={(view, a, anker) => oeffne(view, a, anker)} />

@@ -1,0 +1,178 @@
+Quelle fehlt
+Mitteilungen — die Daten konnten nicht gelesen werden. Angezeigtes kann unvollständig sein.
+JOSAN
+COCKPIT
+✕
+Suchen …
+Tutorial
+Cockpit
+1
+Koordination
+Digitaler Zwilling
+Mein digitaler Zwilling
+Zwilling-Steuerung
+Disposition
+Kraftstoff
+Kommunikation
+8
+Lohn & Gehalt
+1
+Projekte
+Projektierung
+Leistungsnachweise
+3
+Controlling
+Qualitätsmanagement
+Personal
+Material
+Fuhrpark
+Unterkunft
+Fahrgemeinschaften
+Protokoll & Archiv
+Verwaltung & System
+4
+Mein Konto
+☑
+Nach Nutzung ordnen
+nicht gemessen
+MITARBEITER-ANSICHT
+›
+AB
+Arvid Brachfeld
+ES
+Enno Sandmark
+JF
+Joris Fernbach
+LT
+Linus Tannreich
+SM
+Sverre Morgental
+100 %
+Standard
+▾
+Abmelden
+☰
+RESSORT · 10 MODULE
+Digitaler Zwilling
+Der Betrieb als lebendes Modell: Abläufe, Ziele, Vertretung, Lernen.
+Übersicht
+Kalender
+Berichte
+Offene Berichte
+Abläufe
+Aufträge
+Vertretung
+Ziele
+Lernen
+Einstellungen
+ABLÄUFE · NETZ
+Das Netz arbeitet automatisch
+Ketten von Funktionen: jede Stufe geht an die Person, die die Funktion heute trägt.
+Neuer Ablauf
+Ruhig
+wartet auf dich
+0
+Probleme
+0
+heute erledigt
+0
+laufende Abläufe
+0
+Was ist das hier?
+Zuklappen
+Hier siehst du alle Abläufe im Betrieb – zum Beispiel Urlaubsantrag, Krankmeldung, Tankbeleg. Gerade ist Testbetrieb: Das Netz schlägt nur vor und macht nichts von allein. Was es tun möchte, steht unter „Wartet auf dich“.
+Wie funktioniert das?
+Im Netz wartet nichts auf dich — in deiner Liste stehen noch 4 Punkte.
+Läuft gerade (0) · Gerade läuft kein Ablauf.
+Probleme (0) · Nichts hängt.
+Steuern
+Automatik fortsetzen
+Stellt die Automatik so wieder her, wie die Chefin sie eingestellt hat; Lohn bleibt bei dir.
+Alles prüfen
+Zeigt, welche Abläufe automatisch laufen dürfen.
+Expertenansicht
+Zeigt alle Einstellungen und Listen wie bisher.
+So entscheidet das Netz
+Automatisch
+z. B. Erinnerung an offenen Urlaubsantrag
+Fragt dich vorher
+z. B. Krankmeldung weitergeben
+Lohn entscheidest immer du.
+So läuft es
+Letzte 30 Tage: noch keine erledigten Schritte gemessen.
+Gemessen an den Schritten, die das Netz verfolgt hat.
+Das Netz lernt, Was wäre, wenn? und weitere Werkzeuge · anzeigen
+Einstellungen des Netzes
+Steuerung, Verbindungen, Höchstlast je Funktion, Kanal und Ruhezeiten, Pause — hier direkt einstellbar, mit derselben Wirkung wie bisher.
+Automatik pausieren – das Netz fragt vorher
+Testbetrieb: Es passiert ohnehin nichts von allein – nichts zu pausieren.
+Steuerung des Netzes
+Jede Änderung braucht einen Grund, wird zuerst mit den letzten vier Wochen simuliert und erst dann übernommen. Jede Version lässt sich zurücksetzen.
+Global
+Signale
+Abläufe und Schritte
+Funktionen
+Einstufung
+Automatisch ohne Schutz
+Schritt steuern
+Grund der Änderung (Pflicht)
+Änderungen im Entwurf: 0
+Simulieren
+Übernehmen
+Versionen
+Noch keine Version über die Steuerung.
+Verlauf: 0 von 4 Wochen
+Noch kein Verlauf: in diesem Zeitraum ist nichts geschehen, das sich nachspielen ließe — kein belastbares Ergebnis.
+Verbindungen (Stufe)
+Hier entscheidest du, welche Verbindung des Netzes Vorschläge machen darf. Höchstens „Vorschlagen“: nichts startet von allein.
+Ein Fakt startet einen Ablauf
+90 offen
+▾
+Ein Schritt öffnet einen Unter-Ablauf
+17 offen
+▾
+Das Ende eines Ablaufs startet den nächsten
+24 offen
+▾
+Ein Fakt meldet einen Schritt
+39 offen
+▾
+Ein Fakt beendet einen Ablauf
+8 offen
+▾
+Kanal und Ruhezeiten
+Wie das Netz meldet, was es selbst getan hat: sofort als Glocke, gesammelt in einer Übersicht am Morgen, oder still. In den Ruhezeiten wartet eine Glocke bis zum Ende der Ruhezeit. Die Grenzen (Glocken je Person und Tag, je Lauf) bleiben, wie sie sind.
+Grenzen unverändert: höchstens 3 Glocken je Person und Tag, 10 je Lauf — eine Sammelmeldung oder ein stiller Hinweis zählt wie eine Glocke.
+Sammelmeldung nicht bereit: der Zustell-Lauf läuft nicht (seit mehr als 2 Stunden kein Takt). Das Netz läutet bis dahin wie bisher.
+Signal
+Alle Signale
+▾
+Kanal
+Glocke sofort
+▾
+Ruhezeit
+keine Ruhezeit
+▾
+Sammelmeldung um
+07:00
+▾
+Wochenende ruhig
+nein
+▾
+Simulieren
+Gilt jetzt: Glocke sofort · keine Ruhezeit · Sammelmeldung 07:00
+Funktion einstellen
+Schließen
+Höchstlast pro Tag, Hauptperson und Vertretung — erst durchspielen, dann übernehmen.
+Keine Funktion vorhanden.
+Hauptperson, Vertretung und Ausfall sind hier nur angenommen — nichts wird eingetragen.
+Ich werde Gespräche führen, bis wir gemeinsam unsere Ziele erreichen.
+JOSAN DENKT MIT
+Hier ist nichts zu entscheiden; in deiner Lage wartet etwas.
+4
+Lage öffnen
+Digitaler Zwilling
+Mein digitaler Zwilling
+☰
+Mehr
+⚠ STAGING · TEST

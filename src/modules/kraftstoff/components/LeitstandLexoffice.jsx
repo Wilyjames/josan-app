@@ -19,6 +19,7 @@ import { useLexofficeKarte } from "../lexofficeTabKarte.js";
 import { lexofficeSchluesselAn } from "../lexofficeSchluessel.js";
 import { LX_FAECHER, lexofficeTabDaten, lxDetails, lxHinweise } from "../lexofficeTab1212.js";
 import "../kf-lexoffice-1212.css";
+import GeldAutopilotKarte from "./GeldAutopilotKarte.jsx";   // AUTO-GELD 14.12 : autopilot:geld_1214 + zwilling:autopilot_1214 (AUS : rien de monté)
 
 const GESENDET_ZUERST = 8;   // au-delà, « Alle anzeigen »
 
@@ -116,6 +117,7 @@ export default function LeitstandLexoffice({ lt, drole = null, schreibRechte = n
             <LinienIcon name="sync" size={15} /> {tt("Aktualisieren")}</button>
         </div>
       </header>
+      <GeldAutopilotKarte />
 
       <div className="kflx-zahlen" role="group" aria-label={tt("Nach Status filtern")} data-anker="kraftstoff.lexoffice-tab-zahlen">
         <button type="button" className="kflx-kachel" data-ton="alle" aria-pressed={filter === "alle"} onClick={() => setFilter("alle")}>

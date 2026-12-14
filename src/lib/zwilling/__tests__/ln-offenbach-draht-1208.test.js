@@ -130,7 +130,7 @@ describe("⑤ allumable : les accroches (edge, Verbindungen, textes)", () => {
     const src = fs.readFileSync(path.join(process.cwd(), "supabase/functions/netz-vorschlaege/index.ts"), "utf8");
     expect(src).toMatch(/import \{ lnOffenbachSchalter, drahtKatalogLnOffenbach \} from "\.\.\/\.\.\/\.\.\/src\/lib\/zwilling\/drahtLnOffenbach1208\.js";/);
     expect(src.search(/const lnOffenbach = lnOffenbachSchalter\(karte\);/)).toBeGreaterThan(src.search(/const karte = await karteLesen\(sb\);/));
-    expect(src).toMatch(/vorschlaege: drahtKatalogNkVerw\(drahtKatalogLnOffenbach\(drahtKatalogT15bis\(.*\), lnOffenbach\), nkVerwSchalter\(karte\)\), t2 \}\);/);
+    expect(src).toMatch(/vorschlaege: drahtKatalogResPsa\(drahtKatalogNkVerw\(drahtKatalogLnOffenbach\(drahtKatalogT15bis\(.*\), lnOffenbach\), nkVerwSchalter\(karte\)\), resPsa\), t2 \}\);/);   // AUTO-RES (14.12) : + l'enveloppe S112 drahtKatalogResPsa autour de drahtKatalogNkVerw (S110, S111 d'AUTO) (même objet AUS) (hier : vorschlaege: drahtKatalogNkVerw(drahtKatalogLnOffenbach(…), nkVerwSchalter(karte)), t2 })
     expect(src.match(/karteLesen\(sb\)/g)).toHaveLength(1);
     expect(LAUF_VERSION).toBe("netz-vorschlaege 2026-12-08.1");
   });

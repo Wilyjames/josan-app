@@ -56,7 +56,7 @@ import { antraegeMaTeil } from "../zeitbefund/adapter.js";
 import { MA_IST_NICHT_ERFASST } from "../zeitbefund/maIstAnzeige.js"; import { maIstLage, MA_IST_GEPRUEFT_LESEN } from "../zeitbefund/maLohnSicht.js";   // 30.11 : Istzeit Lohn → MA (affichage seul)
 import { maIstHinweise } from "../zeitbefund/maIstHinweis.js";
 import { istGeleistet } from "../zeitbefund/maStundenZeitraum.js";
-import { istRueckfrage } from "../zeitbefund/zeiterfassung.js";
+import { istRueckfrage } from "../zeitbefund/zeiterfassung.js"; import { lnPlanVerbinden } from "../zwillingZustand/uploadsVerbunden1214.js";   // ULTRA 14.12 · zwilling:uploads_verbunden_1214 (AUS : rien)
 import { C } from "../../styles.js"; import { dialogA11y } from "../../lib/dialogFokus.js"; import { zeTeamDesktopAttribute } from "../zeitbefund/zeTeamDesktop.js";   // M3.css 18.11 : ui:ze_team_desktop (AUS : rien)
 const {useEffect,useMemo,useRef,useState}=React;
 
@@ -97,7 +97,7 @@ export function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,
       const meta={st:"hochgeladen",fileId:fid,fname:pf.name,wer:name,quelle:"mitarbeiter",
         baustelle:lnForm.baustelle,anr:clean(lnForm.anr),von:vo,bis:bi2,tage,ts:new Date().toISOString()};
       const lnR=await rueckmeldung(setLnState(p=>{const nn={...(p||{})};tage.forEach(dd2=>{nn[lnKey(week.tag,lnForm.block,dd2)]=meta;});return nn;}),"state:ln");   // nuit 1121 · W1-f : refusé → le refus a déjà sa phrase ; en file hors ligne → WARTET_TEXT
-      if(lnR.ok&&lnR.wartet)toast(tt(WARTET_TEXT));else if(lnR.ok)toast(lnZuM?`${tt("LN hochgeladen")} · ${tt(lnLohnWirkungText(lnZuM))}`:tt("LN hochgeladen — Danke!"));}catch(err){toast(tt(err.message)+(err.datei?" · "+err.datei:""),"err");}
+      if(lnR.ok&&!lnR.wartet)lnPlanVerbinden({keys:tage.map(dd2=>lnKey(week.tag,lnForm.block,dd2)),meta,vorher:(lnState||{})[lnKey(week.tag,lnForm.block,tage[0])]||null});/* ULTRA 14.12 · zwilling:uploads_verbunden_1214 (AUS : rien) : Glocke ln_eingereicht + Anforderung, par les portes existantes ; posé sur la ligne du toast (790 lignes, banc j1) */if(lnR.ok&&lnR.wartet)toast(tt(WARTET_TEXT));else if(lnR.ok)toast(lnZuM?`${tt("LN hochgeladen")} · ${tt(lnLohnWirkungText(lnZuM))}`:tt("LN hochgeladen — Danke!"));}catch(err){toast(tt(err.message)+(err.datei?" · "+err.datei:""),"err");}
     lnLaeuft.current=false;setLnSendet(false);setLnForm(null);};
   // ============================================================
   //  04.09.2026 — S20 · L'IST-ZEIT D'UN MOIS CLOS NE MENT PLUS.

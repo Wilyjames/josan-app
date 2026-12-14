@@ -25,7 +25,7 @@ import { heuteIso } from "../../../lib/dates.js";
 import { darfSchreiben } from "../../../lib/roles.js";
 import { readFromKarte } from "../../../data/backendFlag.js";
 import { queryClient } from "../../../data/queryClient.js";
-import { kraftstoffRepository } from "../repository.js";
+import { kraftstoffRepository } from "../repository.js"; import { useGeldAutopilot } from "../geldAutopilotLauf1214.js";
 import { useVerbrauchsWochen } from "../hooks.js";
 import { FAHRT_MOTIVE, wochenTage } from "../verbrauchSchaetzung.js";
 import { kwLabel } from "../meineWoche.js"; import { instantTag } from "../belegStellvertretend.js";   // M3 c3ox (29.11) : le jour de Berlin de eingefrorenAm (l.46)
@@ -125,7 +125,7 @@ function DossierInnen({ lt, weeks, mitarbeiter, preisEurL, drole, schreibRechte,
     weeks: alle, live: wochen, archiv, heuteIso: heute }) : []), [person, wochen, alle, archiv, heute]);
   const offen = useMemo(() => (archivQ.isSuccess ? zuArchivieren(alle, archiv, heute) : []), [archivQ.isSuccess, alle, archiv, heute]);
   const darf = darfSchreiben("kraftstoff", drole, schreibRechte);
-  const [laeuft, setLaeuft] = useState(false);
+  const [laeuft, setLaeuft] = useState(false); useGeldAutopilot({ art: "woche_archiviert", bereit: darf && !!wochen && !laedt && !fehler && archivQ.isSuccess && !laeuft, kandidaten: offen.map((week) => ({ ref: String(week.tag), week, woche: (wochen || []).find((w) => w && w.weekTag === week.tag) })).filter((k) => k.woche), ausfuehren: ({ week, woche }) => kraftstoffRepository.wocheArchivieren({ week, woche, heuteIso: heute, akteur: wer, rolle: drole, schreibRechte }), fertig: (n) => { queryClient.invalidateQueries({ queryKey: WOCHEN_ARCHIV_QK }); if (toast) toast(`${n} ${tt(n === 1 ? "Woche archiviert" : "Wochen archiviert")}`); } });   /* AUTO-GELD lot 2 (14.12) : sous autopilot:geld_1214 + zwilling:autopilot_1214, les semaines closes s'archivent seules (réservées au serveur, 20261214160100) ; AUS : rien */
 
   const archivieren = async () => {
     if (!wochen || laeuft) return;
@@ -187,19 +187,19 @@ function DossierInnen({ lt, weeks, mitarbeiter, preisEurL, drole, schreibRechte,
 //  LE MITARBEITER : ses semaines archivées (la semaine en cours est
 //  au-dessus, « Meine Woche »). Le serveur ne lui rend que ses lignes.
 // ------------------------------------------------------------
-export function MeineKraftstoffWochen({ me, name, karte = false, an = wochenArchivAn(readFromKarte()) }) {
+export function MeineKraftstoffWochen({ me, name, karte = false, leerZeile = false, an = wochenArchivAn(readFromKarte()) }) {   // leerZeile : HOTFIX 14.12 hotfix:tank_ma_premium_1214 (vide → une ligne, même texte)
   if (!an) return null;
-  return <MeineInnen me={me} name={name} karte={karte} />;
+  return <MeineInnen me={me} name={name} karte={karte} leerZeile={leerZeile} />;
 }
 
-function MeineInnen({ me, name, karte }) {
+function MeineInnen({ me, name, karte, leerZeile = false }) {
   const maId = (me && me.id) || "";
   const nom = name || (me && me.name) || "";
   const archivQ = useQuery({ queryKey: [...WOCHEN_ARCHIV_QK, "meine", maId], queryFn: () => kraftstoffRepository.wochenArchiv() });
   const zeilen = useMemo(() => dossierDesMitarbeiters({ maId, name: nom, weeks: [], live: [], archiv: archivQ.data || [] }),
     [archivQ.data, maId, nom]);
   // `karte` : le téléphone du Mitarbeiter (TankMa, maquette v22) — la même table dans une carte mx.
-  if (karte) return (
+  if (karte && leerZeile && archivQ.isSuccess && !zeilen.length) return <p className="tkp-zeile" data-anker="kraftstoff.meine-wochen"><b>{tt("Meine Wochen · Kraftstoff (Archiv)")}</b><span>{tt("Noch keine archivierte Woche.")}</span></p>; if (karte) return (
     <section className="mx-card" data-anker="kraftstoff.meine-wochen">
       <div className="mx-sec-h"><h3>{tt("Meine Wochen · Kraftstoff (Archiv)")}</h3></div>
       {archivQ.isError && <p className="mx-lead">{tt("Dieser Bereich konnte nicht geladen werden.")}</p>}

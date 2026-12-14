@@ -14,8 +14,8 @@
 // ============================================================
 import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
-import { bandStand, warumKette, fadenObjekt } from "./gesten.js";
-import { modulBandAn, wasWaereUeberallAn } from "./schalter.js"; import { simAbsichtSetzen } from "../q6/simAbsicht.js";   // Z1 · Q6 l.87 (13.12) : sans renvoi commun, sans effet
+import { bandStand, warumKette, fadenObjekt } from "./gesten.js"; import { fadenPremiumAn } from "../conceptReste/FadenPremium.jsx";
+import { modulBandAn, wasWaereUeberallAn } from "./schalter.js"; import { simAbsichtSetzen } from "../q6/simAbsicht.js"; import { ablaufSimSetzen } from "../ablaeufeNeu/schalter.js";   // Z1 · Q6 l.87 (13.12) : sans renvoi commun, sans effet
 import WasWaerePanel from "./WasWaerePanel.jsx"; import { wasWaereFuer } from "./wasWaereJeAnsicht.js"; import { grenzenL7An } from "../grenzenL7/schalter.js"; import { ohneStundenwert } from "../grenzenL7/ohneStundenwert.js";   // Z1 Zeile 201 (13.12) : zwilling:was_waere_ueberall_1213 — « Was wäre wenn? » inline ; AUS : rien
 import { zwillingMelden } from "./zwillingStand.js";
 import { raccord7An } from "../raccord7/schalter.js";
@@ -137,7 +137,7 @@ export default function ZwillingModulBand({ view = "", drole = "", welt = null, 
   const wwAn = ein && wasWaereUeberallAn() && ((wasWaereFuer(view, { grenzen: grenzenL7An() }) || {}).arten || []).length > 0;   // Z1 Zeile 201 : AUS → false, la bande d'hier
   const wwKnopf = wwAn ? <button type="button" className="zmb-k" aria-expanded={ww} data-geste="was-waere-inline" onClick={() => setWw(!ww)}>{tt("Was wäre wenn?")}</button> : null;
   const wwPanel = wwAn && ww ? <WasWaerePanel view={view} drole={drole} s={s} go={go} jetzt={jetzt} quellen={wasWaereQuellen} /> : null;
-  if (premiumUeberallAn()) return <BandPremium s={s} view={view} drole={drole} welt={welt} go={go} listeOffen={listeOffen} {...(prognose ? { prognose } : {})} {...(wwAn ? { wasWaere: { offen: ww, umschalten: () => setWw(!ww), panel: wwPanel } } : {})} {...(bandPremiumResteAn() ? { handeln, reste: { ...reste, jetzt } } : {})} />;   // Z1 D1 : AUS → la suite, d'hier
+  if (premiumUeberallAn()) return <BandPremium s={s} view={view} drole={drole} welt={welt} go={go} listeOffen={listeOffen} {...(prognose ? { prognose } : {})} {...(wwAn ? { wasWaere: { offen: ww, umschalten: () => setWw(!ww), panel: wwPanel } } : {})} {...(bandPremiumResteAn() ? { handeln, reste: { ...reste, jetzt } } : {})} {...(fadenPremiumAn() ? { faden: reste } : {})} />;   // Z1 D1 : AUS → la suite, d'hier
   const lohn = s.schutz === "lohn";
   const gehe = (e) => { if (typeof go === "function") go(view, e && e.anker ? { anker: e.anker } : undefined); };
   const satz = s.anzahl
@@ -158,7 +158,7 @@ export default function ZwillingModulBand({ view = "", drole = "", welt = null, 
           {s.beste ? <button type="button" className="zmb-k" data-haupt="" data-geste="beste-aktion" onClick={() => gehe(s.beste)}>{tt("Zuerst")}: {tt(s.beste.text)}</button> : null}
           {handeln ? <BandGehandelt h={handeln} /> : null}
           {s.faelle.length ? <button type="button" className="zmb-k" aria-expanded={liste} data-geste="liste" onClick={() => setListe(!liste)}>{tt(liste ? "Weniger" : "Was hier ansteht")} {liste ? "" : <span className="zmb-pille" data-ton="info">{s.faelle.length}</span>}</button> : null}
-          {wwAn ? wwKnopf : s.simulator ? <button type="button" className="zmb-k" data-geste="was-waere-wenn" onClick={() => { simAbsichtSetzen(s.simulator); if (typeof go === "function") go(s.simulator.view); }}>{tt(s.simulator.text)}</button> : null}
+          {wwAn ? wwKnopf : s.simulator ? <button type="button" className="zmb-k" data-geste="was-waere-wenn" onClick={() => { simAbsichtSetzen(s.simulator); ablaufSimSetzen(s.simulator); if (typeof go === "function") go(s.simulator.view); }}>{tt(s.simulator.text)}</button> : null}
         </div>
       </div>
       {wwPanel}

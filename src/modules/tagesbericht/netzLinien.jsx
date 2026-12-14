@@ -14,6 +14,7 @@
 import LinienIcon from "../gemeinsam/LinienIcon.jsx";
 import { schalterAn } from "../../lib/schalterKarte.js";
 import { tagesberichtNetzAn } from "./schalter.js";
+import { hfTexteAn } from "../../lib/hotfixTexte1214.js";
 
 export const NETZ_LINIEN_SCHALTER = "netz:audit_bild_1205";
 
@@ -47,7 +48,7 @@ export function ohneEmoji(t) {
  * @param {string} e @param {boolean} an @param {{ name?: string, size?: number, solo?: boolean }} [o]
  */
 export function netzIc(e, an, o = {}) {
-  if (!an) return e;
+  if (!an && !hfTexteAn()) return e;   // hotfix 14.12 (clé hotfix:texte_1214) : l'emoji (« ■ » sans police emoji) devient l'icône au trait de la maison
   const name = o.name || NETZ_EMOJI_LINIE[nackt(e)];
   if (!name) return e;
   const ic = <LinienIcon name={name} size={o.size || (o.solo ? 22 : 18)} className="tb-netz-ic" />;

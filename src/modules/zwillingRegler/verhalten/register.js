@@ -11,7 +11,7 @@
 //                livré et monté sur les écrans listés (le banc modul-verhalten-1213 le vérifie fichier par fichier).
 // ============================================================
 import { modulVerhaltenAn } from "./schalter.js";
-import { leitstandAn } from "../leitstand/schalter.js";
+import { leitstandAn } from "../leitstand/schalter.js"; import { verhaltenRestAn, VERHALTEN_REST_SCHALTER } from "./speicherRueckweg.js";
 
 export const VERHALTEN = Object.freeze({
   band: Object.freeze({ codiert: true, ohneSchalter: true, text: "Was die Bande selbst zeigt" }),
@@ -46,7 +46,7 @@ export const VERHALTEN = Object.freeze({
   aufgaben_wirkung: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/qmZwilling.js", montiert: ["src/modules/koordination/components/TeamleiterBereich.jsx"], text: "Offene Aufgaben nach der Wirkung ihrer Abweichung gereiht, dann nach Frist; Aufgabe ohne Objekt genannt" }),
   verlauf_gedaechtnis: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/gedaechtnisZwilling.js", montiert: ["src/modules/verlauf/components/VerlaufView.jsx"], text: "Spur eines Objekts nachspielen, Einträge ohne Urheber belegen, Löschungen mit dem Rückweg über den Papierkorb" }),
   verlauf_rueckgaengig: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/rueckwegZwilling.js", montiert: ["src/modules/verlauf/components/VerlaufView.jsx"], text: "Rückgängig machen über die Tür, die das Objekt hat: Papierkorb (solange es dort liegt), Rücknahme der Entscheidung oder Vertagung — mit Rückfrage, Recht und Verlauf" }),
-  speicher_rueckgaengig: Object.freeze({ codiert: false, text: "Rückgängig im Speicher: eine Freigabe ist endgültig, die App hat dafür keine Tür (der Zwilling sagt es, statt eine zu erfinden)" }),
+  speicher_rueckgaengig: Object.freeze({ get codiert() { return verhaltenRestAn(); }, schalter: VERHALTEN_REST_SCHALTER, datei: "src/modules/zwillingRegler/verhalten/speicherRueckweg.js", montiert: ["src/modules/dateien/SpeicherView.jsx"], text: "Rückgängig im Speicher: eine Freigabe ist endgültig, die App hat dafür keine Tür (der Zwilling sagt es, statt eine zu erfinden)" }),
   ziele_ist: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/zieleZwilling.js", montiert: ["src/modules/koordination/components/TeamleiterBereich.jsx"], text: "Jedes Ziel mit dem Ist seiner Abteilung im Zeitraum (Aufgaben in der Frist erledigt), gemessen, nie erfasst; ohne Kennzahl „nicht gemessen“" }),
   speicher_belege: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/gedaechtnisZwilling.js", montiert: ["src/modules/dateien/SpeicherView.jsx"], text: "Kein Beleg wird vor seiner Prüfung freigegeben; Freigabe endgültig, Nachweise bleiben" }),
   diagnose_gesundheit: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/diagnoseZwilling.js", montiert: ["src/modules/diagnose/components/DiagnoseView.jsx"], text: "Frische der Messungen, Fehler der letzten 24 Stunden, Vorhersage gegen Ist als nicht gemessen" }),

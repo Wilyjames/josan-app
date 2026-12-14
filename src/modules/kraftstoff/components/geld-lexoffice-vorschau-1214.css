@@ -1,0 +1,37 @@
+/* ============================================================
+   AUTO-GELD (14.12.2026) HOTFIX — la feuille « Vor dem Senden prüfen » (LexofficeVorschauBlatt.jsx, clé
+   hotfix:lexoffice_vorschau_1214). PORTÉE : `.glv` et ses descendants seulement ; aucun autre écran ne bouge.
+   Jetons de la maison (espaces, couleurs, rayons), rem, aucun px sauf 1px. Une colonne au téléphone, deux au grand écran.
+   ============================================================ */
+.glv .glv-h{margin:0}
+.glv .glv-b{display:flex;flex-direction:column;gap:var(--sp-3)}
+.glv .glv-satz{margin:0}
+.glv .glv-gitter{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-3)}
+@media (min-width:46rem){.glv .glv-gitter{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.glv .glv-feld{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0;padding:var(--sp-2);border:1px solid var(--linie-weich);border-radius:var(--r-s);background:var(--flaeche)}
+.glv .glv-feld.glv-an{border-color:var(--akzent)}
+.glv .glv-feld .inp,.glv .glv-feld .datum-feld{width:100%;box-sizing:border-box;min-height:var(--tap)}
+.glv .glv-titel{font-size:var(--fs-sm);font-weight:var(--fw-stark);color:var(--tinte)}
+.glv .glv-wert{font-size:var(--fs-md);color:var(--tinte);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.glv .glv-klein{font-size:var(--fs-xs);color:var(--tx-muted)}
+.glv .glv-lesen{background:var(--flaeche-tief)}
+.glv .glv-geaendert{align-self:flex-start;font-size:var(--fs-xs);font-weight:var(--fw-stark);color:var(--akzent);overflow-wrap:anywhere}
+.glv .glv-saetze{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.glv .glv-satzknopf{min-height:var(--tap);min-width:4.5rem}
+.glv .glv-satzknopf.on{border-color:var(--akzent);color:var(--akzent);font-weight:var(--fw-stark)}
+.glv .glv-anhaenge{display:flex;flex-direction:column;gap:var(--sp-2)}
+.glv .glv-anhangreihe{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.glv .glv-anhang{display:flex;flex-direction:column;align-items:flex-start;gap:var(--sp-1);padding:var(--sp-2);border:1px solid var(--linie-weich);border-radius:var(--r-s);background:var(--flaeche-tief);max-width:100%}
+.glv .glv-bild{display:block;max-width:100%;width:9rem;max-height:12rem;object-fit:contain;border-radius:var(--r-s)}
+.glv .glv-pdf{display:flex;align-items:center;justify-content:center;width:9rem;height:6rem;border:1px dashed var(--linie);border-radius:var(--r-s);color:var(--tx-muted);font-size:var(--fs-sm)}
+.glv .glv-fehler{white-space:normal;margin:0}
+.glv .glv-knoepfe{display:flex;flex-wrap:wrap;gap:var(--sp-2);justify-content:flex-end}
+.glv .glv-senden{margin-top:0}
+@media (max-width:35rem){.glv .glv-knoepfe{flex-direction:column-reverse;align-items:stretch}.glv .glv-knoepfe > *{width:100%}}
+.glv .glv-wahl{position:relative;display:block}
+.glv .glv-wahlknopf{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);text-align:left;cursor:pointer}
+.glv .glv-wahltext{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.glv .glv-liste{display:flex;flex-direction:column;margin-top:var(--sp-1);max-height:16rem;overflow-y:auto;border:1px solid var(--linie);border-radius:var(--r-s);background:var(--flaeche)}
+.glv .glv-option{display:block;width:100%;min-height:var(--tap);padding:var(--sp-2);text-align:left;border:0;border-bottom:1px solid var(--linie-weich);background:transparent;color:var(--tinte);font:inherit;cursor:pointer}
+.glv .glv-option.on{color:var(--akzent);font-weight:var(--fw-stark)}
+.glv .glv-haken{display:flex;align-items:center;gap:var(--sp-2);min-height:var(--tap);font-size:var(--fs-sm);color:var(--tinte)}
