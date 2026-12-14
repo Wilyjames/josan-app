@@ -7,7 +7,14 @@
 Cockpit doit sortir chaque semaine un rapport de projet par Baustelle, signé par les coordinateurs de chantier.
 
 **AN** :
-- Module Projekte › un projet ouvert : section **« Dokumentation »** (après le Nachtrag-Modell / LV), un onglet par
+- Module Projekte › **onglet « Dokumentation »** du module (à côté de Projekte & Nachträge / Baustellen-Register /
+  Preiskatalog ; ordre Z1, Q1) : choix du **projet** dans le bandeau — d'abord les projets à plusieurs Baustellen
+  (Offenbach en tête), puis les autres, archivés exclus (`dokuProjektListe`) — puis le même écran (Baustellen, KW,
+  erzeugen, signer, PDF). Câblage : `pjDokuEinstieg` (`pjBereiche.js`) ajoute l'onglet à `pjListe` sous clé AN ;
+  `components/ProjektDokuModul.jsx` (import paresseux, monté seulement l'onglet choisi) ; aucun hook neuf dans
+  ProjekteBereich.jsx. AUS : pas d'onglet, mêmes objets qu'avant.
+- Le même écran reste aussi en raccourci dans le projet ouvert :
+Module Projekte › un projet ouvert : section **« Dokumentation »** (après le Nachtrag-Modell / LV), un onglet par
   Baustelle — les **Lose** du projet (Offenbach : 4 Lose) ; sans Lose, les Baustellen du plan rattachées au projet.
 - Choix de la **KW** (lundi → dimanche, jour de Berlin ; par défaut la semaine écoulée : le bouton du lundi après le
   Leistungsnachweis). Bouton **« Dokumentation erzeugen »** : le document se calcule sur l'état ACTUEL de la planification
@@ -55,6 +62,11 @@ Cockpit doit sortir chaque semaine un rapport de projet par Baustelle, signé pa
 | Einsatzleitung | oui | oui (schreiben.plan, baustellen.write) | oui |
 | Lohn, LN-Management | oui (projekte.select) | non | non |
 | autres profils, Mitarbeiter, anon | non (42501) | non | non |
+
+**Signataires attendus** (ordre Z1, Q2) : les **coordinateurs de Baustelle** — Teamleiter / Einsatzleitung — une zone
+par coordinateur (fonction réglable, 1 à 6 zones). Le **nom saisi est libre** (en clair, 2 à 120 signes) : l'app ne le
+rapproche d'aucun compte ; le serveur garde en plus qui était connecté (`von`) et l'heure du serveur. Aucun droit neuf,
+aucune ligne W4.
 
 Serveur : lire = `projekte.select` ; écrire / signer = `projekte.select` ET (`schreiben.projekte` | `schreiben.nachtrag` |
 `schreiben.plan` | `baustellen.write`). Écran : `dokuRechte` (même règle, `rechteDienst.darf` + `rechtOderStandard`).
