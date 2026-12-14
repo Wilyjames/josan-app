@@ -22,6 +22,10 @@
 --     classe) sont rejugés par netz_motor_stufe : niveau 3 → « wartet », dû tout de suite ; niveau 2 → « wartet », dû après
 --     einspruch_stunden ; paie / neu / niveau 1 → restent. Au plus 25 par passage, les plus anciens d'abord ; le moteur les
 --     exécute à son passage, avec ses plafonds de cloches (10 / lauf, 3 / empfänger / jour, 25 actions / lauf) intacts.
+--  ⑤ bis public.netz_autopilot_aufraeumen() (point 3) — une étape dont la fermeture a été refusée et où plus rien ne s'est
+--     passé depuis 14 jours (cas mort) : « nicht mehr verfolgen », fait par le moteur (grund tot_autopilot) ; jamais la paie.
+--     Les autres « Probleme » ont déjà leur sortie automatique dans le moteur : « wartet auf Weitergabe » → weitergeben,
+--     « überfällig » → erinnern par paliers (Vertretung, Leitung, GF) — sous la clé, au niveau du réglage.
 --  ⑥ public.netz_automatik_heute() — le corps EN VIGUEUR + sous la clé : public.netz_autopilot_heute() : automatisch_heute
 --     (tout ce que le Netz a fait seul aujourd'hui, jour de Berlin), einspruch (gestes de niveau 2 encore annulables),
 --     mensch (les propositions qui attendent VRAIMENT un humain : paie, non classé, Einspruch en cours ; id + grund).
@@ -71,7 +75,7 @@ declare
   r record;
   st jsonb;
   v_st int;
-  n int := 0; n_bleibt int := 0;
+  n int := 0; n_bleibt int := 0; n_tot int := 0;
 begin
   if not public.zwilling_autopilot_an() or not public.netz_motor_an() or public.netz_motor_testmodus() then
     return jsonb_build_object('nachgezogen', 0, 'lauf', 'aus');
@@ -89,9 +93,41 @@ begin
      where x.id = r.id and x.zustand = 'vorgeschlagen';
     n := n + 1;
   end loop;
+  n_tot := public.netz_autopilot_aufraeumen();   -- ⑤ bis (point 3)
   update public.zwilling_autopilot_uhr set letzte_zaehler = coalesce(letzte_zaehler, '{}'::jsonb)
-         || jsonb_build_object('nachgezogen', n, 'nachgezogen_bleibt', n_bleibt) where id = 1;
-  return jsonb_build_object('nachgezogen', n, 'bleibt', n_bleibt, 'lauf', 'gelaufen');
+         || jsonb_build_object('nachgezogen', n, 'nachgezogen_bleibt', n_bleibt, 'nicht_mehr_verfolgt', n_tot) where id = 1;
+  return jsonb_build_object('nachgezogen', n, 'bleibt', n_bleibt, 'nicht_mehr_verfolgt', n_tot, 'lauf', 'gelaufen');
+end;
+$$;
+
+-- ⑤ bis (point 3) les étapes « mortes » : fermeture refusée (abgelehnt / eingespruch), plus rien depuis 14 jours → le geste
+-- « nicht_mehr_verfolgen » de la Leitung, fait par le moteur (même effet que netz_motor_entscheiden, erledigt_von « motor »,
+-- grund « tot_autopilot ») ; jamais une étape classée paie ; au plus 25 par passage
+create or replace function public.netz_autopilot_aufraeumen()
+returns int language plpgsql volatile security definer set search_path = '' as $$
+declare
+  v record;
+  n int := 0;
+begin
+  if not public.zwilling_autopilot_an() or not public.netz_motor_an() or public.netz_motor_testmodus() then return 0; end if;
+  for v in select x.* from public.netz_motor_vorgaenge x
+            where x.stand = 'offen'
+              and exists (select 1 from public.netz_motor_aktionen a where a.vorgang_id = x.id and not a.simuliert and a.aktion = 'schliessen'
+                           and a.zustand in ('abgelehnt', 'eingespruch'))
+              and not exists (select 1 from public.netz_motor_aktionen a where a.vorgang_id = x.id and not a.simuliert
+                               and greatest(a.erstellt_am, coalesce(a.erledigt_am, a.erstellt_am)) > now() - interval '14 days')
+            order by x.eroeffnet_am, x.id limit 25 for update skip locked loop
+    continue when public.netz_motor_schutz(v.ablauf_id, v.nr, v.signal) is not distinct from 'paie';
+    update public.netz_motor_aktionen x set zustand = 'hinfaellig', faellig_ab = null, erledigt_am = now(), erledigt_von = 'motor'
+     where x.vorgang_id = v.id and not x.simuliert and x.zustand in ('vorgeschlagen', 'wartet');
+    update public.netz_motor_vorgaenge x set stand = 'geschlossen', geschlossen_am = now(), geschlossen_von = 'motor', grund = 'tot_autopilot'
+     where x.id = v.id;
+    insert into public.netz_motor_aktionen (schluessel, aktion, vorgang_id, ablauf_id, nr, anlass, signal, grund, stufe, simuliert, zustand, erledigt_am, erledigt_von)
+    values ('halt:vorgang:' || v.id::text || ':' || floor(extract(epoch from clock_timestamp()) * 1000)::bigint::text, 'schliessen', v.id,
+            v.ablauf_id, v.nr, v.anlass, v.signal, 'tot_autopilot', 1, false, 'ausgefuehrt', now(), 'motor');
+    n := n + 1;
+  end loop;
+  return n;
 end;
 $$;
 
@@ -129,7 +165,7 @@ $$;
 do $rv$
 declare f text;
 begin
-  foreach f in array array['zwilling_autopilot_seit()', 'netz_autopilot_nachziehen()', 'netz_autopilot_heute(timestamptz, timestamptz)'] loop
+  foreach f in array array['zwilling_autopilot_seit()', 'netz_autopilot_nachziehen()', 'netz_autopilot_aufraeumen()', 'netz_autopilot_heute(timestamptz, timestamptz)'] loop
     execute format('revoke all on function public.%s from public, anon, authenticated', f);
     execute format('grant execute on function public.%s to service_role', f);
   end loop;

@@ -19,6 +19,7 @@ const J = (x) => JSON.stringify(x);
 const lies = (f) => fs.readFileSync(path.join(process.cwd(), f), "utf8");
 const M0 = "20261214120000_autopilot_meister.sql";
 const M1 = "20261214120100_autopilot_netz.sql";
+const M2 = "20261214120200_autopilot_autonomie.sql";
 const PROD = JSON.parse(lies("src/lib/zwilling/__tests__/fixtures/ablaeufe-prod-20261128-schutz.json")).ablaeufe;
 const MEISTER = "zwilling:autopilot_1214";
 const KEYS = { "tagesbericht:modul": "an", "tagesbericht:ablauf": "an", "tagesbericht:netz": "an", "netz:motor_1201": "an",
@@ -81,12 +82,12 @@ beforeAll(async () => {
 afterAll(async () => { await db?.close(); });
 
 describe("① les fichiers", () => {
-  for (const f of [M0, M1]) {
+  for (const f of [M0, M1, M2]) {
     it(`${f} : additif, aucun DELETE, search_path '', REVOKE ; inverse sans effacement de ligne`, () => {
       const code = lies(`supabase/migrations/${f}`).split("\n").filter((l) => !l.trim().startsWith("--")).join("\n");
       expect(code).not.toMatch(/\bdelete\s+from\b/i);
       expect(code).not.toMatch(/\b(drop|truncate)\s+(table|function|policy|column)/i);
-      expect(code).not.toMatch(/public\.lohn|lohnsaetze|kvs:|abwesenheit|stundenzettel|zeitbefund/i);
+      expect(code).not.toMatch(/public\.(lohn|abwesenheit|stundenzettel|zeitbefund|urlaub)|lohnsaetze|kvs:/i);   // aucune table de paie lue (les NOMS d'ancres de paie, eux, sont cités pour les exclure)
       const defs = [...code.matchAll(/create or replace function public\.(\w+)\(/g)].map((m) => m[1]);
       expect(defs.length).toBeGreaterThan(0);
       const securityDefiner = (code.match(/security definer/g) || []).length;
@@ -230,6 +231,27 @@ describe("⑤ gestes repris, propositions, Cockpit", () => {
     if (einspruchGeste) expect(await zustand(einspruchGeste)).toMatchObject({ zustand: "wartet", stufe: 2, spaet: true });
     expect((await eins("select an_seit is not null r from public.zwilling_autopilot_uhr")).r).toBe(true);
   });
+  it("point 3 : étape morte (fermeture refusée, 14 jours sans rien) → nicht mehr verfolgt par le moteur ; paie et étape récente : restent", async () => {
+    await ohne(MEISTER);
+    const g = await grille();
+    const lohn = g.find((z) => z.r.schutz === "paie");
+    const frei = g.find((z) => z.r.schutz !== "paie" && z.r.schutz !== "neu");
+    const vg = async (z, tage, key) => {
+      const id = (await eins(`insert into public.netz_motor_vorgaenge (ablauf_id, nr, anlass, herkunft, eroeffnet_am) values ($1, $2, $3, 'motor', now() - make_interval(days => $4)) returning id`, [z.ablauf, z.nr, "banc:tot:" + key, tage + 1])).id;
+      await q(`insert into public.netz_motor_aktionen (schluessel, aktion, vorgang_id, ablauf_id, nr, anlass, stufe, simuliert, zustand, erstellt_am, erledigt_am, erledigt_von)
+        values ($1, 'schliessen', $2, $3, $4, $5, 1, false, 'abgelehnt', now() - make_interval(days => $6), now() - make_interval(days => $6), $7)`,
+        ["banc:tot:" + key, id, z.ablauf, z.nr, "banc:tot:" + key, tage, KONTEN.master.sub]);
+      return id;
+    };
+    const tot = await vg(frei, 20, "frei"); const totLohn = await vg(lohn, 20, "lohn"); const jung = await vg(frei, 3, "jung");
+    expect((await eins("select public.netz_autopilot_aufraeumen() r")).r).toBe(0);   // clé AUS : rien
+    await schalter({ [MEISTER]: "an" });
+    expect((await eins("select public.netz_autopilot_aufraeumen() r")).r).toBe(1);
+    const st = async (id) => eins("select stand, grund, geschlossen_von from public.netz_motor_vorgaenge where id = $1", [id]);
+    expect(await st(tot)).toEqual({ stand: "geschlossen", grund: "tot_autopilot", geschlossen_von: "motor" });
+    expect((await st(totLohn)).stand).toBe("offen");
+    expect((await st(jung)).stand).toBe("offen");
+  });
   it("propositions : paie et non classé restent « offen » ; le Cockpit les dit humaines (lohn / neu)", async () => {
     for (const id of [V.lohn, V.neu]) expect((await eins("select stand r from public.tagesbericht_netz_vorschlaege where id = $1", [id])).r).toBe("offen");
     const h = await als("master", "select public.netz_automatik_heute() r");
@@ -249,5 +271,36 @@ describe("⑤ gestes repris, propositions, Cockpit", () => {
     await eins("select public.zwilling_autopilot_seit() r");
     expect((await eins("select an_seit r from public.zwilling_autopilot_uhr")).r).toBeNull();
     await ohne("netz:vorschlaege_folgen_1202");
+  });
+});
+
+describe("⑥ l'autonomie du Zwilling, action par action (§14)", () => {
+  const STUFEN = `select k.id, k.art, k.modul, k.domaene, k.herkunft, public.zwilling_autonomie_stufe(k.id) s,
+      exists (select 1 from public.zwilling_anker a where a.katalog_id = k.id and a.art = 'regel'
+              and a.element in ('lohn_ist_abweichung', 'monat_nicht_abschliessbar', 'lohn_abrechnung_ungesehen', 'abwesenheit_offen')) paie
+    from public.zwilling_katalog k order by k.id`;
+  it("clé AUS : à l'octet de l'inverse, sur tout le catalogue", async () => {
+    const jetzt = J(await q(STUFEN));
+    await db.exec("begin");
+    await db.exec(lies(`supabase/rollback/${M2.replace(".sql", "_inverse.sql")}`));
+    const hier = J(await q(STUFEN));
+    await db.exec("rollback");
+    expect(jetzt).toBe(hier);
+  });
+  it("clé AN : chaque action hors paie et hors ligne de la propriétaire ≥ 4 ; paie, lignes eig, alertes et décisions : comme hier", async () => {
+    const aus = await q(STUFEN);
+    await schalter({ [MEISTER]: "an" });
+    const an = await q(STUFEN);
+    await ohne(MEISTER);
+    expect(aus.length).toBeGreaterThan(1000);
+    let frei = 0;
+    aus.forEach((z, i) => {
+      const ok = z.art === "aktion" && z.modul !== "lohn" && z.herkunft !== "inhaberin" && !z.paie;
+      if (ok) { frei += 1; expect(an[i].s, z.id).toBeGreaterThanOrEqual(4); expect(an[i].s).toBeGreaterThanOrEqual(z.s); }
+      else expect(an[i].s, z.id).toBe(z.s);
+      if (z.modul === "lohn") expect(an[i].s).toBe(1);
+      if (z.paie) expect(an[i].s).toBeLessThanOrEqual(2);
+    });
+    expect(frei).toBeGreaterThan(500);
   });
 });
