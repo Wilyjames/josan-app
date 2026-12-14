@@ -234,7 +234,7 @@ export function PremiumSeite({ daten, heute = "", von = "", wahr = false, jetzt 
       <div data-anker="zwilling.kette.totzeit">
         {tzGemessen ? (
           <ul className="zcp-tz" aria-label={tt("Totzeit je Regelkreis")}>
-            {totzeit.map((t) => (
+            {totzeit.map((t) => leitstandResteAn() ? <TotzeitKlar key={t.key} t={t} /> : (
               <li key={t.key} data-totzeit={t.key} {...(t.beobachter ? { "data-beobachter": "" } : {})}>
                 <b>{tt("Totzeit")} · {tt(t.label)}</b>
                 {t.gemessen ? <strong>{dauerText(t.medianH)}</strong> : t.wartend ? <strong data-wartet="">{dauerText(t.aeltesteWartendH)}</strong> : <strong data-leer="">{tt("nicht gemessen")}</strong>}
@@ -252,4 +252,4 @@ export function PremiumSeite({ daten, heute = "", von = "", wahr = false, jetzt 
       {tzBeobachter ? <p className="zcp-fuss">{tt("Über der Grenze trägt die Schätzung die Schleife, bis die Messung eintrifft.")}</p> : null}
     </div>
   );
-}
+} import { leitstandResteAn } from "../leitstandPremium/resteSchalter.js"; import { TotzeitKlar } from "../leitstandPremium/TotzeitKlar.jsx";

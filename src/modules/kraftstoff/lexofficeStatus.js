@@ -93,7 +93,7 @@ export async function lexofficeZeilenLaden({ jetzt = Date.now() } = {}) {
       const { supabase } = await import("../../supabase.js");
       const { data, error } = await supabase.from("kraftstoff_lexoffice_belege")
         .select("id,beleg_id,teil_id,status,betrag_gesendet,betrag_aktuell,beleg_datum,datei_ids,bezeichnung,betrag_manuell,lexoffice_voucher_id,zurueckgezogen_am,post_versucht,trocken_am,letzter_fehler,lease_bis,adoptiert_am,betrag_lexoffice,name_abweichend,pruefen_grund"
-          + (lexofficeVersandAn() ? VERSAND_SPALTEN : "") + schonDaSpalten() + strengSpalten()).order("eingereiht_am", { ascending: false }).limit(2000);   // schonDaSpalten : M3 08.12 (AUS : "")
+          + (lexofficeVersandAn() ? VERSAND_SPALTEN : "") + schonDaSpalten() + strengSpalten() + (!lexofficeSchonDaAn() && schalterAn("hotfix:lexoffice_vorschau_1214") === true ? ",voucher_nummer" : "")).order("eingereiht_am", { ascending: false }).limit(2000);   // schonDaSpalten : M3 08.12 (AUS : "")
       if (error) return stand ? stand.karte : new Map();
       stand = { am: jetzt, karte: karteBauen(data) };
       melden(stand.karte);   // M10-L 06.12 (B2 T2) : les cartes abonnées (clé kraftstoff:lexoffice_status_frisch_1206 AN) ; AUS : personne n'est abonné
@@ -480,7 +480,7 @@ export function lexofficeSchonDaAnzeige(z, basis = lexofficeAnzeige, jetzt = Dat
     return { ...a, imLexofficeChip: imLexofficeText(z), hinweis };
   }
   if (z.abgleich_am && z.abgleich_treffer === false && ABGLEICHBAR.has(z.status))
-    return { ...a, abgleich: "Mit Lexoffice abgeglichen: nicht vorhanden (" + tsLabel(z.abgleich_am) + ")" };
+    return { ...a, abgleich: schalterAn("hotfix:lexoffice_vorschau_1214") === true ? "Noch nicht in Lexoffice — wird beim Senden angelegt (geprüft " + tsLabel(z.abgleich_am) + ")" : "Mit Lexoffice abgeglichen: nicht vorhanden (" + tsLabel(z.abgleich_am) + ")" };   /* AUTO-GELD 14.12 HOTFIX : la phrase claire sous la clé (AUS : celle d'hier) */
   return a;
 }
 
