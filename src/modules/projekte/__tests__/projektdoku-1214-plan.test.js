@@ -14,7 +14,7 @@ import {
   kwVon, kwAusSchluessel, kwVorwoche, baustellenDesProjekts, dokuInhalt, mitErgaenzung, dokuAnsicht, dokuGabarit, dokuDokument,
   zonenNorm, dokuStand, LEER_TEXT, ZONEN_STANDARD, dokuRechte,
 } from "../projektDoku1214.js";
-import { messeDokumentPdf } from "../../../lib/dokument/pdf.js";
+import { messeDokumentPdf, dokumentDateiName } from "../../../lib/dokument/pdf.js";
 import { ZU_ERGAENZEN_TEXT } from "../../../lib/dokument/objekt.js";
 
 const leerTag = { uhrzeit: "", kunde: "", anr: "", status: "", pnr: "", ln: "", lo: "", re: "", kritisch: "", tp: "", ap: "", shareId: "", sap: "" };
@@ -143,6 +143,9 @@ describe("DOK 1214 · Projekt-Dokumentation — le document suit le plan", () =>
     const G = dokuGabarit(I, zonen);
     const ohne = dokuDokument(I);
     expect(ohne.unterschriften).toEqual([]);
+    // le fichier téléchargé porte un nom lisible : Baustelle, KW, numéro de fassung
+    expect(dokumentDateiName(G, dokuDokument(I, { fassung: 2 }))).toMatch(/^Josan_projekt-dokumentation_Wochenbericht_Los-[A-Za-z0-9-]+_KW\d{1,2}-\d{4}_v2\.pdf$/);
+    expect(dokumentDateiName(G, ohne)).toMatch(/_v1\.pdf$/);
     const plan = await messeDokumentPdf(G, ohne);
     expect(plan.ueberlaeufe).toEqual([]);
     expect(plan.unterschriften.map((u) => u.unterschrift)).toEqual([null, null]);

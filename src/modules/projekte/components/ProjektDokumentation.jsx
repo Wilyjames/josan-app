@@ -126,7 +126,8 @@ export default function ProjektDokumentation({ projekt, weeks = [], nachtraege =
     try {
       const m = await import("../../../lib/dokument/pdf.js");
       const G = dokuGabarit(inhalt, fassung ? fassung.zonen : zonen);
-      const D = dokuDokument(inhalt, { id: fassung ? fassung.id : null, unterschriften: fassung ? fassung.unterschriften : (lebend && ansicht.eingefroren ? lebend.unterschriften : []) });
+      const D = dokuDokument(inhalt, { id: fassung ? fassung.id : null, unterschriften: fassung ? fassung.unterschriften : (lebend && ansicht.eingefroren ? lebend.unterschriften : []),
+        fassung: fassung ? fassung.fassung : (lebend && !imNeu ? lebend.fassung : 1) });
       if (drucken) { const ok = await m.dokumentPdfDrucken(G, D); if (!ok) melde(tt("Drucken wurde blockiert — bitte „PDF“ verwenden."), "err"); }
       else await m.dokumentPdfHerunterladen(G, D);
     } catch { melde(tt("Das PDF konnte nicht erstellt werden."), "err"); } finally { setPdfLaeuft(false); }

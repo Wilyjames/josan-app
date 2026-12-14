@@ -318,7 +318,17 @@ export function dokuGabarit(inhalt, zonen = ZONEN_STANDARD) {
 }
 
 /** Le document du moteur : champs d'en-tête, tables (cellules jamais vides), signatures posées. */
-export function dokuDokument(inhalt, { id = null, unterschriften = [], erstelltAm = null } = {}) {
+/** Le nom du fichier téléchargé, lisible : « Wochenbericht_Los-1-Nord_KW50-2026 » (umlauts translittérés, rien d'autre que [A-Za-z0-9-_]). */
+export function dokuAkte(inhalt) {
+  if (!inhalt || !inhalt.kw) return null;
+  const slug = (t) => String(t || "").replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/Ä/g, "Ae").replace(/Ö/g, "Oe").replace(/Ü/g, "Ue").replace(/ß/g, "ss")
+    .normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  const bst = slug(inhalt.baustelle && inhalt.baustelle.titel) || "Baustelle";
+  const m = /^(\d{4})-W(\d{2})$/.exec(String(inhalt.kw.kw || ""));
+  return m ? `Wochenbericht_${bst}_KW${Number(m[2])}-${m[1]}` : `Wochenbericht_${bst}`;
+}
+
+export function dokuDokument(inhalt, { id = null, unterschriften = [], erstelltAm = null, fassung = 1 } = {}) {
   if (!inhalt) return null;
   const I = inhalt, d = (x) => deDatum(x) || "—";
   const plus = (liste, text, feld) => (clean(text) ? [...liste, ...String(text).split(/\n+/).map((t) => clean(t)).filter(Boolean).map((t) => ({ datum: "Ergänzung", [feld]: t, von: "", art: "Ergänzung" }))] : liste);
@@ -326,6 +336,7 @@ export function dokuDokument(inhalt, { id = null, unterschriften = [], erstelltA
   const anw = plus(I.anweisungen || [], I.ergaenzung && I.ergaenzung.anweisungen, "text");
   return {
     id: id || `doku-${I.projekt.id}-${I.baustelle.id}-${I.kw.kw}`, vorlage: "projekt-dokumentation", vorlageVersion: "1214",
+    akte: dokuAkte(I), version: Number(fassung) > 0 ? Number(fassung) : 1,
     erstelltAm: erstelltAm || I.stand || null,
     felder: {
       projekt: zelle(I.projekt.titel), kunde: zelle(I.projekt.kunde), baustelle: zelle(I.baustelle.titel), projektNr: zelle(I.baustelle.projektNr || I.projekt.pnr),
