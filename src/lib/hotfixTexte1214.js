@@ -31,9 +31,16 @@ export const istPaieView = (view) => PAIE_VIEWS.includes(view);
 
 // Un nombre (entier, « 7,5 », « 1.234,5 », « 7:30 ») suivi de « h » seul : pas une lettre, pas un chiffre après
 // (« 24 h/W » oui, « 5 hPa », « 3 Hz », « 7 h30 », « B4h » non). Le point qui suit (« 11 h. ») est absorbé par « Std. ».
-const ZAHL_H = /(?<![\p{L}\p{N}_.,:])(\d(?:[\d.,:]*\d)?)([ \u00a0\u202f]?)h(?![\p{L}\p{N}_])(\.(?!\d))?/gu;
+// Un trait d'union après (« 24h-Service », « 8-h-Minimum ») : un mot composé, laissé tel quel.
+const ZAHL_H = /(?<![\p{L}\p{N}_.,:])(\d(?:[\d.,:]*\d)?)([ \u00a0\u202f]?)h(?![\p{L}\p{N}_-])(\.(?!\d))?/gu;
 // Le morceau d'après, quand React a coupé « {x} h » en deux nœuds : « h », « h · … », « h)».
-const KOPF_H = /^([ \u00a0\u202f]?)h(?![\p{L}\p{N}_])(\.(?!\d))?/u;
+const KOPF_H = /^([ \u00a0\u202f]?)h(?![\p{L}\p{N}_-])(\.(?!\d))?/u;
+// « H:MM h » est une DURÉE dans l'app (fmtH : « 7:30 h », « 15:00 h netto », jamais de zéro devant) — sauf deux cas
+// d'HEURE d'horloge, laissés tels quels : un zéro devant (« 06:30 h », « 07:00 h » : saisies d'import, Treffpunkt) et
+// un mot d'heure juste avant (« um 22:00 h », « ab 6:30 h », « Treffpunkt 6:30 h », « Beginn: 7:00 h »).
+const UHR_NULL = /^0\d:\d{2}$/;
+const UHR_WORT = /(?:^|[^\p{L}])(?:um|ab|bis|gegen|Treff(?:punkt)?|Beginn|Start|Ende|Schichtbeginn|Uhrzeit|Abfahrt|Ankunft)\s*:?\s*$/iu;
+const istUhrzeit = (zahl, davor) => /^\d{1,2}:\d{2}$/.test(zahl) && (UHR_NULL.test(zahl) || UHR_WORT.test(davor));
 // « Std.. » (une phrase qui finit par « … Std. » suivie d'un point) : un seul point. « Std... » (points de suite) reste.
 const STD_PUNKT = /\bStd\.\.(?!\.)/g;
 const REGLER = /\b([Ii])m Regler\b/g;
@@ -41,8 +48,9 @@ const REGLER = /\b([Ii])m Regler\b/g;
 /** Le texte avec ses durées en « Std. ». `vorher` : le texte du nœud précédent (même parent), s'il y en a un. */
 export function stdEinheit(text, vorher = "") {
   if (typeof text !== "string" || (!text.includes("h") && !text.includes("."))) return text;
-  let t = text.replace(STD_PUNKT, "Std.").replace(ZAHL_H, (_, z, sp) => `${z}${sp || " "}Std.`);
-  if (typeof vorher === "string" && /(?:^|[^\p{L}\p{N}_])[\d.,:\u2212-]*\d[ \u00a0\u202f]?$/u.test(vorher)) {
+  let t = text.replace(STD_PUNKT, "Std.").replace(ZAHL_H, (m, z, sp, _p, off, ganz) => (istUhrzeit(z, String(vorher || "") + ganz.slice(0, off)) ? m : `${z}${sp || " "}Std.`));
+  const vz = typeof vorher === "string" ? /(\d(?:[\d.,:]*\d)?)[ \u00a0\u202f]?$/.exec(vorher) : null;
+  if (vz && !istUhrzeit(vz[1], vorher.slice(0, vz.index)) && /(?:^|[^\p{L}\p{N}_])[\d.,:\u2212-]*\d[ \u00a0\u202f]?$/u.test(vorher)) {
     t = t.replace(KOPF_H, (_, sp) => `${/[ \u00a0\u202f]$/.test(vorher) ? "" : sp || " "}Std.`);
   }
   if (typeof vorher === "string" && /\bStd\.$/.test(vorher)) t = t.replace(/^\.(?!\.)/, "");   // « {x} Std. » puis « . »

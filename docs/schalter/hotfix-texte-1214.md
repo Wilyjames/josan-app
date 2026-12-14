@@ -17,6 +17,18 @@ que `backendFlag.schalterAn`). Livrée **AUS** : rien n'est appelé, l'app d'auj
 | Lage → Dossiers à 390 : « AUFGESCHOBEN » sort de sa carte (105/120) ; Tagesbericht « Heute » 42/51 | `gemeinsam/hfTexte1214.css` | césure allemande + espacement resserré ; le bouton « Heute » ne rétrécit plus |
 | `div.side-foot` 250/248, `button.fs-btn` et `button.ui-ic` 38/32 | la zone de touche invisible `::after` (navigation/zielZonen.css, cible 44) dépasse la boîte à droite et en bas | `gemeinsam/hfTexte1214.css` : à la souris (`pointer: fine`) pas de zone sur ces quatre boutons du pied (la cible visible fait 32, ≥ 24 WCAG 2.5.8) ; au tactile elle reste. Attribut `html[data-hf-texte-1214]`, absent AUS |
 
+## Les quatre conditions de DOK (14.12) — prouvées par `scripts/hf-texte-1214/preuves.mjs` (UTC et Europe/Berlin)
+
+1. **Paie** : exclusion par racine (`PAIE_ZONE` dans gemeinsam/hfTexte1214.js : ancres et classes « lohn », `table.loehne`,
+   `.tarif-matrix` et leur section — la grille des Lohnsätze est aussi montrée dans Stammdaten —, Abwesenheiten,
+   Monatsabschluss) + vues de paie. Banc : texte AN = AUS à l'octet sur les 5 vues de paie et sur chaque zone de paie des 70 vues.
+2. **Saisie / impression** : jamais dans input, textarea, select, option, optgroup, contenteditable, role=textbox ; avant
+   `print` chaque texte réécrit reprend son original, il revient après. PDF (jsPDF, lib/dokument/pdf.js) et exports : données, pas DOM.
+3. **Motif** : nombre + « h » seulement ; heures d'horloge (« 06:30 h », « um 22:00 h », « Treffpunkt 6:30 h ») et composés
+   (« 24h-Service ») laissés ; liste des faux positifs dans le banc vitest.
+4. **Coût** : AUS aucun observateur, aucun écouteur, aucun attribut ; AN un seul observateur, `takeRecords()` après chaque
+   écriture (il ne se réveille jamais lui-même) ; un passage complet seulement en sortant d'une vue de paie.
+
 ## La paie reste sur l'ancien chemin
 
 - Vues jamais réécrites : `lohnauto`, `lohnmonat`, `lohn`, `loehne`, `abwesenheiten` ; ni une zone dont la classe ou l'ancre contient « lohn ».

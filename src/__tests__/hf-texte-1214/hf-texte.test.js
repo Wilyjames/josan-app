@@ -64,6 +64,33 @@ describe("stdEinheit — les durées en « Std. »", () => {
     expect(stdEinheit(".", "Kapitel 7")).toBe(".");
   });
 
+  // DOK ③ (14.12) : seul le motif durée. La liste des faux positifs écartés, et ceux qui restent des durées.
+  it("DOK ③ — jamais réécrits : mots, unités, heures d'horloge, composés", () => {
+    for (const t of [
+      "50 km/h", "120 km/h Höchstgeschwindigkeit", "5 hPa", "3 Hz", "B4h", "Typ H7h", "7 h30", "Hoch 7 h30", "h", "hallo",
+      "Schicht 06:00–14:30", "07:30 Uhr", "um 22:00 h", "Um 6:30 h", "ab 06:30 h", "bis 22:00 h", "gegen 5:45 h",
+      "Treffpunkt 6:30 h", "Treffpunkt: 6:30 h", "Treff 5:00 h", "Beginn: 7:00 h", "Abfahrt 4:30 h", "06:30 h", "07:00 h",
+      "24h-Service", "8 h-Schicht", "Mo–Fr 7–16", "h-Wert 3",
+    ]) expect(stdEinheit(t), t).toBe(t);
+    expect(stdEinheit(" h", "um 22:00")).toBe(" h");
+    expect(stdEinheit(" h", "06:30")).toBe(" h");
+    expect(stdEinheit(" h", "Treffpunkt 6:30 ")).toBe(" h");
+  });
+  it("DOK ③ — restent des durées : H:MM sans zéro devant, sans mot d'heure", () => {
+    expect(stdEinheit("2 Einsätze · 15:00 h netto")).toBe("2 Einsätze · 15:00 Std. netto");
+    expect(stdEinheit("22:00 h im Monat")).toBe("22:00 Std. im Monat");
+    expect(stdEinheit("Saldo −43:06 h")).toBe("Saldo −43:06 Std.");
+    expect(stdEinheit("Dauer 10:30 h")).toBe("Dauer 10:30 Std.");
+    expect(stdEinheit(" h", "7:30")).toBe(" Std.");
+    expect(stdEinheit("Ruhezeit 11 h ab Schichtende")).toBe("Ruhezeit 11 Std. ab Schichtende");
+    expect(stdEinheit("-2,5 h")).toBe("-2,5 Std.");
+  });
+  it("DOK ④ — idempotent sur tout le corpus : une réécriture ne se réécrit jamais (pas de boucle)", () => {
+    const corpus = ["7,5 h", "5h", "24 h/W", "Woche: 37,5 Std..", "15:00 h netto", "um 22:00 h", "im Regler, 7,5 h", "Std...", "Ende nach 11 h.", "1.234,5 h"];
+    for (const t of corpus) { const a = texteNeu(t); expect(texteNeu(a), t).toBe(a); }
+    for (const [t, v] of [[" h", "7,5"], [".", "7 Std."], ["h · geplant", "24 "]]) { const a = stdEinheit(t, v); expect(stdEinheit(a, v), t).toBe(a); }
+  });
+
   it("idempotent", () => { for (const t of ["7,5 h", "5h", "24 h/W"]) expect(stdEinheit(stdEinheit(t))).toBe(stdEinheit(t)); });
 });
 
