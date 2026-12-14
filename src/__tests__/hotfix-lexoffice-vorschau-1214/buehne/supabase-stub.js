@@ -23,6 +23,13 @@ export const supabase = {
     (window.__rpc = window.__rpc || []).push({ name, args });
     const jetzt = new Date().toISOString();
     const z = (window.__lexZeilen || []).find((x) => x.beleg_id === args.p_beleg_id && (x.teil_id || null) === (args.p_teil_id || null));
+    if (name === "geld_autopilot_heute") {   // incident 14.12 21:49Z : la réponse de 20261214160200 (ou celle d'avant, window.__geldAlt)
+      const offen = (window.__lexZeilen || []).filter((x) => x.status === "wartet_freigabe");
+      const alt = window.__geldAlt === true;
+      return { data: { an: true, allein: alt, ...(alt ? {} : { lexoffice_nie_automatisch: true }), frist_stunden: 72, heute_automatisch: 0, wartet_auf_dich: 0, demnaechst: offen.length,
+        liste: offen.map((x) => ({ beleg_id: x.beleg_id, teil_id: x.teil_id, voucher_nummer: x.voucher_nummer, beleg_datum: x.beleg_datum,
+          freigabe_um: alt ? "2026-12-17T21:49:00Z" : null, einspruch: false })) }, error: null };
+    }
     if (name === "kraftstoff_lexoffice_abgleichen") return { data: { status: "aufgerufen", offen: 1 }, error: null };
     if (name === "kraftstoff_lexoffice_erledigt" && z) { z.erledigt_am = jetzt; return { data: { status: z.status, erledigt_am: jetzt }, error: null }; }
     if (name === "kraftstoff_lexoffice_doch_senden" && z) { Object.assign(z, { status: "wartet", doch_senden: true, freigegeben_am: jetzt, naechster_versuch: jetzt }); return { data: { status: "wartet" }, error: null }; }
