@@ -6,7 +6,7 @@
 // ============================================================
 import { bezug } from "../../gemeinsam/barrierefrei.js"; import { useEffect, useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { antragSuchQuellen, antragSchluessel } from "../sucheQuellen.js";   /* SUCHE-MODULE L5 */
 import { tt } from "../../../i18n.js"; import DatumZeitFeld from "../../../components/DatumZeitFeld.jsx";   // N4 (13.12, app-A MOYEN) : plus de datetime-local natif
-import { dateLabel } from "../../../lib/dates.js";
+import { dateLabel } from "../../../lib/dates.js"; import { useTauschAutoUmsetzen } from "../../autopilotPlanung/tauschAuto.js";   // AUTO-PLAN lot 2 (14.12) : autopilot:plan_1214 + zwilling:autopilot_1214 (AUS : rien)
 import { euro, clean } from "../../../lib/format.js";
 import { getFile } from "../../../lib/files.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
@@ -96,7 +96,7 @@ export function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }
         anwenden: tauschAnwenden ? async (x) => tauschAnwenden(x) : null });
       toast && toast("✓ " + tt("Tausch im Plan eingetragen"));
     } catch (e) { toast && toast(tt(e.message), "err"); }
-  };
+  }; useTauschAutoUmsetzen({ a, sa, drole, tauschAnwenden, toast, darf: kannBearbeiten(drole, a.typ), fehler: umsetzFehler });   // AUTO-PLAN lot 2 (14.12) : genehmigt → im Plan, sans second clic, sous l'autopilote (AUS : rien)
   // ============================================================
   //  04.09.2026 — LES DEUX PORTES DE RETOUR, SUR LA CARTE TRANCHÉE.
   //

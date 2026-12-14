@@ -5629,6 +5629,36 @@
       "koerper:autopilot_terrain_1214_meldung_gf_lesen()",
       "funktion:autopilot_terrain_1214_meldung_gf_setzen(p_an boolean)",
       "koerper:autopilot_terrain_1214_meldung_gf_setzen(p_an boolean)"
+    ],
+    "20261214130000": [
+      "constraint:autopilot_planung_spur.autopilot_planung_spur_anzahl_check",
+      "constraint:autopilot_planung_spur.autopilot_planung_spur_art_check",
+      "constraint:autopilot_planung_spur.autopilot_planung_spur_grund_check",
+      "constraint:autopilot_planung_spur.autopilot_planung_spur_objekt_check",
+      "constraint:autopilot_planung_spur.autopilot_planung_spur_pkey",
+      "constraint:autopilot_planung_spur.autopilot_planung_spur_profil_check",
+      "funktion:autopilot_planung_an()",
+      "funktion:autopilot_planung_heute()",
+      "index:autopilot_planung_spur_am",
+      "index:autopilot_planung_spur_pkey",
+      "koerper:autopilot_planung_an()",
+      "koerper:autopilot_planung_heute()",
+      "recht:autopilot_planung_spur anon",
+      "recht:autopilot_planung_spur authenticated",
+      "recht:autopilot_planung_spur service_role",
+      "spalte:autopilot_planung_spur.am",
+      "spalte:autopilot_planung_spur.anzahl",
+      "spalte:autopilot_planung_spur.art",
+      "spalte:autopilot_planung_spur.grund",
+      "spalte:autopilot_planung_spur.id",
+      "spalte:autopilot_planung_spur.objekt",
+      "spalte:autopilot_planung_spur.profil",
+      "tabelle:autopilot_planung_spur"
+    ],
+    "20261214130100": [
+      "funktion:autopilot_planung_melden(p_art text, p_objekt text)",
+      "index:autopilot_planung_spur_tausch_einmal",
+      "koerper:autopilot_planung_melden(p_art text, p_objekt text)"
     ]
   },
   "jamais": {
