@@ -78,3 +78,17 @@ Ce que j'ai écrit plus haut, « Netz → Verbindungen », est périmé. C'est l
   4. Contrôler : un Rückgabe-Protokoll avec un nouveau Mangel (données d'essai) → le fait `ereignis:fuhrpark:rueckgabe_mangel` → proposition `fahrzeug_schaden` en Stufe 1.
 - ULTRA n'a aucun accès prod : rien de vérifié côté serveur, rien allumé.
 - **11:48 — décision GF FAITE** : la propriétaire a dit « Ja » sur S97, qui est maintenant à « Stand: Vorschlagen erlaubt » (capture 11:48). DOK peut faire les points 1 à 4 ci-dessus le moment venu (migration posée ? clé `tagesbericht:netz_rueckgabe_mangel`, redéploiement edge, contrôle).
+
+## HOTFIX TRÈS URGENT (ordre de la propriétaire, 11:41) — `ultra/hotfix-uebersicht-1214` @ **f9fd3e3d60** (base PROD dfa3a8d662) — À POSER PAR DOK
+- **Défaut 1 (capture 11:41, téléphone)** : Regler › Übersicht « Wer trägt, wer vertritt » écrasé (« Ad… », « Stufe 1: 111 » une lettre par ligne).
+  - Cause : reglerPremium/stil.js:166 posait la grille à 5 colonnes des lignes à Titulare sans condition de largeur ; plus spécifique, elle battait la grille du téléphone.
+  - Correction : la règle passe sous `@container zpl (min-width:761px)` ; au téléphone, les noms ont leur propre ligne. Même ligne, aucune ligne ajoutée. Grand écran inchangé.
+- **Défaut 2 (captures 11:42)** : jargon interne à l'écran — « Startwerte Kap. 11 », « (Kapitel 11) », « Fiche ».
+  - Retiré de « Ziele je Profil », « Soll je Regelkreis », de la réponse de l'assistant et de l'objectif Administrator (« Jeder Schalter mit Beschreibung und Rückweg »).
+  - La valeur interne `herkunft` reste.
+- Pas de clé (correctif d'affichage, comme les HF de Z1) ; aucune migration ; App.jsx / AssistentFrage.jsx / paie : aucune ligne.
+- Bancs :
+  - `hotfix-ue-schmal-1214-browser` : rouge avant (Administrator coupé) → vert après (350/300/1100). `integration-ue-spalte-1213-browser` (Z1) vert.
+  - 125 fichiers voisins (zwillingRegler, assistant, design-klassen, q10) : **2110 réussis + 1 ignoré, UTC ET Europe/Berlin.** Build vert.
+  - Deux bancs d'écran (concept-reste-1213-schirm l.155, hf1-zeile13 l.133) suivent le nouveau texte ET vérifient en plus qu'aucun « Kap. 11 » ne s'affiche (renforcés, pas affaiblis).
+- Collision possible : Z1 HF / HF-TEXTE (POSE 2) touchent peut-être les mêmes fichiers du Regler. Texte court, à garder des deux côtés.
