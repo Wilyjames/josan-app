@@ -5750,6 +5750,11 @@
       "spalte:komm_autopilot_1214_spur.id",
       "spalte:komm_autopilot_1214_spur.tag",
       "tabelle:komm_autopilot_1214_spur"
+    ],
+    "20261214120800": [
+      "funktion:zwilling_autonomie_stufen()",
+      "index:zwilling_anker_katalog_idx",
+      "koerper:zwilling_autonomie_stufen()"
     ]
   },
   "jamais": {
