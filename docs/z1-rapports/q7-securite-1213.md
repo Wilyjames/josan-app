@@ -1072,3 +1072,22 @@ Réécritures **voulues** (relues, en exception) :
 - **ÉCART** : `t12-etat-cible-pglite` est **rouge** (« ETAT-CIBLE.json couvre exactement chaque garde lue par une migration ») : il manque `read_from|projekte:dokumentation_1214`.
   - **Prescription** (titulaire DOK) : ajouter l'entrée à `docs/schalter/ETAT-CIBLE.json` sur le modèle de 107ff5e248 (`prod: null`, `staging: null`, `valeur_ein: "an"`, fiche `docs/schalter/projekte-dokumentation-1214.md`, migration 20261214100000). Puis rejouer T12 en UTC et en Berlin.
 - **Durcissement facultatif** (pas un écart) : un `TRUNCATE` par service_role contournerait le déclencheur par ligne. Un déclencheur `before truncate … for each statement` qui lève fermerait aussi cette porte de serveur.
+
+## Q7ao — FUSION 1c91c885fe : 20261214110000_stufe5_cle_une_fois — migration CONFORME ; UN écart de banc (generalprobe)
+
+- **① `zwilling_stufe5_tx()`** : SECURITY DEFINER, search_path vide. Retirée à public, anon et authenticated, exécutable par service_role seul. C'est le motif de `zwilling_regler_tx` (620100) **ligne pour ligne**, sans le compteur de lectures : le tampon est statement_timestamp plus les écritures d'app_config de la transaction. Elle appelle `zwilling_stufe5_an()` inchangée et ne lit rien d'autre.
+- **② `zwilling_autonomie_grenze`** : `diff` contre le **dernier** corps (775000, lignes 165 à 178) : **une seule ligne** change (`stufe5_an()` devient `stufe5_tx()`). Mêmes REVOKE et GRANT (service_role). Le CASE donne toujours 1 pour lohn et 2 pour les règles de paie et d'absence **avant** l'appel au cache.
+- **Inverse** : `diff` contre 775000 : **identique à l'octet**, puis `drop function if exists` de ①, qui est neuve. Aucune donnée ni table touchée.
+- **Clé coupée** : même réponse (le cache renvoie ce que donne `stufe5_an()`). Aucune clé interdite. Paie : seul le littéral `'lohn'` déjà présent dans 775000.
+- **Cache forgé** (remarque, pas un écart) : n'importe quel rôle peut poser le GUC `josan.zwilling_stufe5`, mais seulement **dans la même instruction**. Ce n'est pas faisable par PostgREST, où une RPC est une instruction et où `set_config` n'est pas exposée. Et même ainsi :
+  - le seul appelant client, `zwilling_autonomie_setzen`, n'utilise la grenze que pour refuser `p_stufe > grenze` avec `p_stufe ≤ 4` : un « t » forgé (5 au lieu de 4) ne permet rien de plus ;
+  - le niveau 5 passe toujours par `stufe5_an()` non mise en cache.
+  - Même exposition que 620100.
+- **Bancs sur 1c91c885fe** (UTC et Berlin) : stufe5-1213, n1 eine-hand-einmal, T12, m02 (reconstruction et relevé), vertretung, q7t et w4 sont verts.
+- **ÉCART : `pose-generalprobe-pglite` est rouge dans les deux fuseaux, la suite ne se construit pas.** Le monde A (la prod d'avant le 13.12) écarte `NEU` = les fichiers `20261213*` non posés, mais rejoue `20261214110000`. Celui-ci appelle `zwilling_stufe5_schwelle` de 775000, qui est absente, d'où l'erreur `function public.zwilling_stufe5_schwelle(text) does not exist`.
+  - DOK 100000 passait parce qu'il ne dépend de rien du 13.12.
+  - **Prescription (FUSION)**, essayée en local et **11/11 verts en UTC et en Berlin** :
+    - `NEU = alle.filter((f) => (f.startsWith("20261213") || f.startsWith("20261214")) && !SCHON…)` ;
+    - même chose pour `NEU_B`.
+  - Le pas d'inverse (b) contrôle alors aussi 110000 et son inverse.
+- **q7c** : `ZWEIGE` reste limité au 13.12, c'est voulu. Les poses du 14.12 sont couvertes par q7t (dernier corps) et par la generalprobe une fois corrigée.
