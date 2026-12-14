@@ -180,7 +180,7 @@
 .sec.pd .pd-pad-kopf{display:flex;flex-direction:column;gap:.125rem}
 .sec.pd .pd-pad-kopf b{font-size:var(--fs-md);color:var(--pd-tinte)}
 .sec.pd .pd-pad-felder{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:var(--sp-3)}
-.sec.pd .pd-pad-flaeche{border:1px dashed var(--pd-gold);border-radius:var(--r-m);padding:var(--sp-2);background:var(--pd-creme)}
+.sec.pd .pd-pad-flaeche{min-width:0}  /* le SignaturPad porte déjà son cadre : pas de second cadre autour */
 .sec.pd .pd-klein{margin:0;font-size:var(--fs-xs);color:var(--pd-leise)}
 .sec.pd .pd-aktionen{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center}
 
