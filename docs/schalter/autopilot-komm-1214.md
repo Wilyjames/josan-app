@@ -20,8 +20,18 @@ sauf la paie » — domaine Kommunikation & Smart (Glocken, Chat, Tagesbericht :
     quelle `komm:uebergabe-erinnerung`), posée par le tic les jours ouvrés entre 07 et 19 h, une par personne, relancée au plus
     une fois par jour, aux mêmes destinataires que le rappel du Tagesbericht. `tagesbericht_auto_glocke_1128` n'est PAS touchée
     (relevé m02 des écarts anciens, décision DOK 14.12 soir). Sous les deux clés (et `tagesbericht:uebergabe_quittung` /
-    `tagesbericht:rueckgabe`), elle nomme « Übergabe von <Funktion> lesen und bestätigen » et « Rückgabe-Notiz für <Funktion>
-    schreiben (bis TT.MM.) » ; plus rien d'ouvert → elle se retire. L'accusé et le texte restent humains.
+    `tagesbericht:rueckgabe`), plus rien d'ouvert → elle se retire. L'accusé et le texte restent humains.
+    Forme acceptée par DOK (14.12 soir) : une cloche vivante par personne, relance au plus une fois par jour, jours ouvrés
+    07–19 h (Berlin), retirée quand plus rien n'est ouvert. **Texte exact de la cloche** (notification, priorité « wichtig »,
+    type `tagesbericht_erinnerung`, ouvre « Mein Tagesbericht ») :
+    - Titre : `Übergabe offen`
+    - Texte : `Übergabe: ` + les lignes ouvertes jointes par `; ` + `.` (360 caractères au plus), une ligne par cas :
+      - A4 : `Übergabe von <Funktion> lesen und „Gelesen und übernommen“ bestätigen`
+      - A5 : `Rückgabe-Notiz für <Funktion> schreiben (bis TT.MM.)`
+    - Relance, même texte encore ouvert : lue un jour précédent (jamais deux fois le même jour), ou retirée puis rouverte →
+      le texte, puis ` · erneut TT.MM. HH:MM` (heure de Berlin). Non lue : rien (« unveraendert »).
+    - Exemple : `Übergabe: Übergabe von Disposition Nord lesen und „Gelesen und übernommen“ bestätigen; Rückgabe-Notiz für
+      Einsatzplanung Ost schreiben (bis 18.12.).`
 - trace `komm_autopilot_1214_spur` (classe `system`, jamais effacée, jamais un nom) ;
 - écran `komm_autopilot_1214_heute()` (compte bureau actif) : `automatisch_heute`, par sorte, et `wartet` (les offres
   de Weitergabe encore dans le délai, pour la personne qui lit).
