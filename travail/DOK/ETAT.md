@@ -1,5 +1,14 @@
 # ETAT DOK — Projekt-Dokumentation hebdomadaire (clé projekte:dokumentation_1214)
 
+## 2026-12-14T01:49Z — ÉTAPE 1 (serveur) POUSSÉE
+
+- Branche : `dok/projektdoku-1214` = **46e1e5eb5d** (base PROD dcda72b4dd).
+- Fait : migration `20261214100000_projekt_dokumentation.sql` (table + 3 RPC + garde trigger), inverse `supabase/rollback/20261214100000_projekt_dokumentation_inverse.sql` (aucun effacement), banc `src/modules/projekte/__tests__/projektdoku-1214-pglite.test.js` **9/9 UTC, 9/9 Berlin** ; ajout de 100000 à la liste NACH de `vertretung-pglite.test.js`.
+- Droits (role_permissions existants, aucun droit neuf) : lire = projekte.select ; erzeugen/speichern/unterschreiben = projekte.select ET (schreiben.projekte | schreiben.nachtrag | schreiben.plan | baustellen.write) → GF, Admin, Projektmanager, Statistiker, Teamleiter, Einsatzleitung. Lohn / LN-Management : lecture seule.
+- En cours : logique pure `src/modules/projekte/projektDoku1214.js` (plan → document), puis écran + PDF.
+- Reste : écran, PDF, bancs « suit le plan », bancs transverses, captures, fiche, RENDU.
+- Blocages : aucun.
+
 ## 2026-12-14T~02:00Z — DÉMARRAGE
 
 - Branche : `dok/projektdoku-1214`, base = PROD dcda72b4dd (pas encore poussée, aucun commit).
