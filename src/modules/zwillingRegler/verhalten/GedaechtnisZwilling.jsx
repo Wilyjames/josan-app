@@ -9,7 +9,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { modulVerhaltenAn } from "./schalter.js";
-import { verlaufBefund, speicherBefund } from "./gedaechtnisZwilling.js";
+import { verlaufBefund, speicherBefund } from "./gedaechtnisZwilling.js"; import { speicherRueckwegBefund, verhaltenRestAn } from "./speicherRueckweg.js";
 import { rueckwegBefund, rueckwegKandidaten } from "./rueckwegZwilling.js";
 import ZwillingBefund, { ZVH_RUHIG_CSS } from "./ZwillingBefund.jsx";
 import { ZVH_CSS } from "./stil.js";
@@ -170,5 +170,5 @@ export function SpeicherZwillingPanel({ lnState, an = undefined }) {
   const ein = an === undefined ? modulVerhaltenAn() : !!an;
   const daten = useMemo(() => (ein && lnState && typeof lnState === "object" ? { lnState } : null), [ein, lnState]);
   if (!daten) return null;
-  return <ZwillingBefund an rechne={speicherBefund} daten={daten} ueber="Zwilling · Belege vor der Freigabe" anker="zwilling.speicher" />;
+  return <><ZwillingBefund an rechne={speicherBefund} daten={daten} ueber="Zwilling · Belege vor der Freigabe" anker="zwilling.speicher" />{verhaltenRestAn() ? <ZwillingBefund an rechne={speicherRueckwegBefund} daten={daten} ueber="Zwilling · Rückgängig im Speicher" anker="zwilling.speicher-rueckweg" /> : null}</>;
 }
