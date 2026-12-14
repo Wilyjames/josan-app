@@ -284,17 +284,17 @@ export function automatikErledigt(automatik) {
 export const AUTOPILOT_TEXT = Object.freeze({
   marke: "Autopilot",
   titel: "Das Netz arbeitet selbst",
-  satz: "Alles läuft von allein – nur der Lohn, neue noch nicht eingestufte Abläufe und laufende Einsprüche warten auf dich.",
+  satz: "Alles läuft von allein – nur der Lohn, Projekte, neue noch nicht eingestufte Abläufe und laufende Einsprüche warten auf dich.",
   erledigt: "Heute automatisch erledigt",
   warten: "Wartet wirklich auf dich",
   einspruch: "Einspruch läuft",
   einspruchFuss: (h) => (h ? `Ohne Nein macht das Netz es nach ${h} Std. selbst.` : "Ohne Nein macht das Netz es nach Ablauf der Frist selbst."),
-  grund: Object.freeze({ lohn: "Lohn – das entscheidest du selbst.", neu: "Noch nicht eingestuft – bitte einmal prüfen.", einspruch: "Einspruch möglich – sonst macht das Netz es selbst.", frage: "Das Netz fragt dich vorher." }),
+  grund: Object.freeze({ lohn: "Lohn – das entscheidest du selbst.", projekte: "Projekte – das entscheidest du selbst.", neu: "Noch nicht eingestuft – bitte einmal prüfen.", einspruch: "Einspruch möglich – sonst macht das Netz es selbst.", frage: "Das Netz fragt dich vorher." }),
 });
 export function autopilotSicht(automatik) {
   if (!istObj(automatik) || automatik.autopilot !== true || typeof automatik.fehler === "string") return null;
   const mensch = new Map(liste(automatik.mensch).filter((x) => istObj(x) && txt(x.id)).map((x) => [txt(x.id), Object.keys(AUTOPILOT_TEXT.grund).includes(txt(x.grund)) ? txt(x.grund) : "frage"]));
-  return Object.freeze({ mensch, automatisch: automatikZahl(automatik, "automatisch_heute") || 0, einspruch: automatikZahl(automatik, "einspruch") || 0,
+  return Object.freeze({ mensch, menschlich: Array.isArray(automatik.menschlich) ? new Map(automatik.menschlich.filter((x) => istObj(x) && txt(x.ablauf)).map((x) => [txt(x.ablauf), Object.keys(AUTOPILOT_TEXT.grund).includes(txt(x.grund)) ? txt(x.grund) : "frage"])) : null, automatisch: automatikZahl(automatik, "automatisch_heute") || 0, einspruch: automatikZahl(automatik, "einspruch") || 0,
     stunden: automatikZahl(automatik, "einspruch_stunden") });
 }
 
@@ -339,15 +339,15 @@ export function cockpitSicht({ laufend = [], vorschlaege = null, leitung = null,
   const apMarke = (k, g) => Object.freeze({ ...k, ...(g === "lohn" ? { stufe: "lohn" } : {}), autopilotGrund: g, autopilotText: AUTOPILOT_TEXT.grund[g] });
   const warten = [
     ...liste(vorschlaege).filter((v) => istObj(v) && txt(v.id) && (!ap || ap.mensch.has(txt(v.id)))).map((v) => { const k = vorschlagKarte(v, { modelle, funktionen, ...(typeof kontext === "function" ? { kontext: kontext(v) } : {}) }); return ap ? apMarke(k, ap.mensch.get(txt(v.id))) : k; }),
-    ...liste(leitung && leitung.offen).filter((a) => istObj(a) && /^pt_[0-9a-f]{12}$/.test(txt(a.ref)) && (!ap || ["paie", "neu"].includes(txt(a.schutz)))).map((a) => { const k = motorKarte(a, { modelle, funktionen, testmodus }); return ap ? apMarke(k, txt(a.schutz) === "paie" ? "lohn" : "neu") : k; }),
+    ...liste(leitung && leitung.offen).filter((a) => istObj(a) && /^pt_[0-9a-f]{12}$/.test(txt(a.ref)) && (!ap || ["paie", "neu"].includes(txt(a.schutz)) || (ap.menschlich && ap.menschlich.get(txt(a.ablauf_id)) === "projekte"))).map((a) => { const k = motorKarte(a, { modelle, funktionen, testmodus }); return ap ? apMarke(k, txt(a.schutz) === "paie" ? "lohn" : txt(a.schutz) === "neu" ? "neu" : "projekte") : k; }),
   ];
   const laufen = liste(laufend).map(laufKarte).filter(Boolean);
-  const probleme = problemKarten({ laufend, leitung, modelle, heute, fehler });
+  const alleProbleme = problemKarten({ laufend, leitung, modelle, heute, fehler }), ketteAblauf = ap && ap.menschlich ? new Map(liste(laufend).filter((l) => istObj(l) && istObj(l.kette)).map((l) => [l.kette.id, txt(l.kette.kontext && l.kette.kontext.folge && l.kette.kontext.folge.modell && l.kette.kontext.folge.modell.id)])) : null, probleme = ketteAblauf ? alleProbleme.filter((p) => !["weitergeben", "details"].includes(p.art) || ap.menschlich.has(ketteAblauf.get(p.ketteId) || "")) : alleProbleme;   // Z1 AUTO-1214 : sous l'autopilote (le serveur rend « menschlich »), le moteur relance et transmet seul ; restent les Abläufe humains (paie, Projekte, non classé) — AUS : la liste d'hier
   // N1 (13.12) : ce qui n'a pas été lu n'est ni « vide » ni « 0 » — l'écran le dit (« Nicht gelesen »)
   const f = liste(fehler);
   const gelesen = Object.freeze({ warten: !f.includes("vorschlaege") && !f.includes("leitung"), laufen: !f.includes("laufend") });
   return Object.freeze({ status, ...STATUS[status], warten, laufen, probleme, gelesen,
     zahlen: { erledigt: heuteErledigt({ laufend, leitung, heute }) + (ap ? ap.automatisch : automatikErledigt(automatik)), warten: warten.length, probleme: probleme.length },
-    ...(ap ? { autopilot: Object.freeze({ automatisch: ap.automatisch, einspruch: ap.einspruch, stunden: ap.stunden, warten: warten.length }) } : {}),   // Z1 AUTO-1214 (AUS : absent)
+    ...(ap ? { autopilot: Object.freeze({ automatisch: ap.automatisch, einspruch: ap.einspruch, stunden: ap.stunden, warten: warten.length, probleme_automatisch: alleProbleme.length - probleme.length }) } : {}),   // Z1 AUTO-1214 (AUS : absent)
     pauseZiel: pauseZiel(versionen), ...(automatikZahl(automatik, "laeuft") !== null ? { netzLaeuft: automatikZahl(automatik, "laeuft") } : {}) });
 }

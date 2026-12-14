@@ -1,6 +1,9 @@
 -- =============================================================================
 -- 20261214120100 · Z1 AUTO-1214 (14.12.2026) — LE NETZ TOURNE SEUL, SAUF LA PAIE (points 1, 2 et 6, côté serveur).
 -- =============================================================================
+-- Lot 3 (14.12, DOK) : le Netz lit LE réglage unique Selbstständigkeit (autopilot_an/tx('netz') = clé maîtresse ET niveau du
+-- domaine Abläufe ≥ 4, 20261214120200) ; un Ablauf « Projekte » (netz_autopilot_projekte) garde son niveau d'hier ; le Cockpit
+-- reçoit « menschlich » (les Abläufe dont les gestes restent humains) pour ne garder que les vrais Probleme.
 -- Ordre de la propriétaire (14.12, 07:04 Berlin) : « tout laufe automatiquement, von allein, sauf la paie ».
 -- Sous la clé maîtresse zwilling:autopilot_1214 (20261214120000) ; AUS = l'app d'aujourd'hui, à l'octet : chaque ajout est
 -- une branche « if … zwilling_autopilot_… » qui ne fait rien quand la clé est absente ou ≠ « an ».
@@ -57,7 +60,7 @@ create or replace function public.zwilling_autopilot_seit()
 returns timestamptz language plpgsql volatile security definer set search_path = '' as $$
 declare v timestamptz;
 begin
-  if public.zwilling_autopilot_an() then
+  if public.autopilot_an('netz') then
     update public.zwilling_autopilot_uhr set an_seit = coalesce(an_seit, now()), letzter_lauf = now() where id = 1 returning an_seit into v;
   else
     update public.zwilling_autopilot_uhr set an_seit = null where id = 1 and an_seit is not null;
@@ -77,7 +80,7 @@ declare
   v_st int;
   n int := 0; n_bleibt int := 0; n_tot int := 0;
 begin
-  if not public.zwilling_autopilot_an() or not public.netz_motor_an() or public.netz_motor_testmodus() then
+  if not public.autopilot_an('netz') or not public.netz_motor_an() or public.netz_motor_testmodus() then
     return jsonb_build_object('nachgezogen', 0, 'lauf', 'aus');
   end if;
   for r in select a.id, a.aktion, a.ablauf_id, a.nr, a.signal from public.netz_motor_aktionen a
@@ -109,7 +112,7 @@ declare
   v record;
   n int := 0;
 begin
-  if not public.zwilling_autopilot_an() or not public.netz_motor_an() or public.netz_motor_testmodus() then return 0; end if;
+  if not public.autopilot_an('netz') or not public.netz_motor_an() or public.netz_motor_testmodus() then return 0; end if;
   for v in select x.* from public.netz_motor_vorgaenge x
             where x.stand = 'offen'
               and exists (select 1 from public.netz_motor_aktionen a where a.vorgang_id = x.id and not a.simuliert and a.aktion = 'schliessen'
@@ -131,6 +134,20 @@ begin
 end;
 $$;
 
+-- ⑤ ter un Ablauf « Projekte » (décision de la propriétaire, 14.12) : rattaché par l'ancre modell du catalogue à une ligne
+-- Projekte (zwilling_autopilot_projekte, 20261214120200 : modul projekte / projektierung / dokumentation / bautagebuch, ancres
+-- nachtrag / lv / abruf / projekt / Baustellen-Register / neuer Auftrag). Le moteur ne le promeut pas : il garde son niveau d'hier.
+create or replace function public.netz_autopilot_projekte(p_ablauf text)
+returns boolean language plpgsql stable security definer set search_path = '' as $$
+begin
+  if p_ablauf is null or to_regprocedure('public.zwilling_autopilot_projekte(text)') is null then return false; end if;
+  return exists (select 1 from public.zwilling_anker a where a.art = 'modell' and a.element = p_ablauf
+                   and public.zwilling_autopilot_projekte(a.katalog_id));
+end;
+$$;
+revoke all on function public.netz_autopilot_projekte(text) from public, anon, authenticated;
+grant execute on function public.netz_autopilot_projekte(text) to service_role;
+
 -- ⑥ ce que le Netz a fait seul aujourd'hui, et ce qui attend VRAIMENT un humain (des nombres et des id, aucun nom)
 create or replace function public.netz_autopilot_heute(p_von timestamptz, p_bis timestamptz)
 returns jsonb language plpgsql stable security definer set search_path = '' as $$
@@ -143,6 +160,7 @@ begin
   select coalesce(jsonb_agg(jsonb_build_object('id', m.id, 'grund', m.grund) order by m.erstellt_am, m.id), '[]'::jsonb) into v_mensch
     from (select x.id, x.erstellt_am,
                  case when s ->> 'schutz' = 'paie' then 'lohn'
+                      when public.netz_autopilot_projekte(x.ablauf_id) then 'projekte'
                       when (s ->> 'stufe')::int = 2 then 'einspruch'
                       when s ->> 'schutz' = 'neu' then 'neu' else 'frage' end grund
             from (select v.* from public.tagesbericht_netz_vorschlaege v where v.stand = 'offen' order by v.erstellt_am, v.id limit 200) x
@@ -158,7 +176,15 @@ begin
          and v.automatisch_grund in ('stufe3', 'motor_erledigt', 'periode_vorbei') and v.automatisch_am >= p_von and v.automatisch_am < p_bis)::int,
     'einspruch', (select count(*) from public.netz_motor_aktionen a where not a.simuliert and a.zustand = 'wartet' and a.stufe = 2
                     and a.faellig_ab > now())::int,
-    'mensch', v_mensch);
+    'mensch', v_mensch,
+    -- les Abläufe dont les gestes restent à un humain (paie, Projekte, non classé, niveau d'hier ≤ 1) : le Cockpit n'y montre
+    -- « wartet auf die Weitergabe » / « überfällig » que pour eux ; ailleurs le moteur relance et transmet seul
+    'menschlich', (select coalesce(jsonb_agg(jsonb_build_object('ablauf', m.id, 'grund', m.grund) order by m.id), '[]'::jsonb)
+                     from (select a.id, case when j.s ->> 'schutz' = 'paie' then 'lohn' when public.netz_autopilot_projekte(a.id) then 'projekte'
+                                             when j.s ->> 'schutz' = 'neu' then 'neu' else 'frage' end grund
+                             from public.tagesbericht_ablaeufe a
+                            cross join lateral (select public.netz_motor_stufe('weitergeben', a.id, null, null, false) s) j
+                            where (j.s ->> 'stufe')::int < 2) m));
 end;
 $$;
 
@@ -237,7 +263,7 @@ begin
   if v_standard and v_st > 1 and not (left(v_cache, 1) = 't' and v_schutz is null) and not coalesce(v_alles, false) then   -- M9 (02.12) netz-echt-anwenden (F2, décision M3) : le défaut 3 de la décision ne vaut QUE pour un geste darf_3 (clé netz:schutz_erweitert_1202 AN, classé « frei », aucun mot §7) ; tout autre — non classé (« neu »), clé AUS — reste à 1, la paie à 0 (hier : —)
     v_st := least(v_st, 1);   -- M9 (02.12) netz-echt-alles : sous la décision « tous les Abläufe », le défaut 3 vaut pour tout élément (hier : darf_3 seul)
   end if;
-  if not coalesce(p_simulation, false) and public.zwilling_autopilot_tx() then   -- AUTO-1214 (14.12) zwilling:autopilot_1214 : « tout laufe seul, sauf la paie » (hier : —)
+  if not coalesce(p_simulation, false) and public.autopilot_tx('netz') and not public.netz_autopilot_projekte(p_ablauf) then   -- AUTO-1214 (14.12) zwilling:autopilot_1214 : « tout laufe seul, sauf la paie » ; niveau du domaine Abläufe ≥ 4 (le réglage unique) ; un Ablauf Projekte garde son niveau d'hier (hier : —)
     if v_schutz is distinct from 'paie' and v_schutz is distinct from 'neu'   -- AUTO-1214 : la paie reste une proposition (≤ 1, règle ci-dessus) ; « neu » (non classé, peut cacher la paie) aussi
        and (case when left(v_cache, 1) = 't' then substr(v_cache, 2, 1) = 't' else public.netz_motor_schalter('netz:stufen_1201') end) then   -- AUTO-1214 : jamais au-dessus de la clé des niveaux du Netz (garde-fou intact)
       v_st := greatest(v_st, least(v_gewollt, v_max, case when v_schutz in ('unumkehrbar', 'kunde') then 2 else 3 end));   -- AUTO-1214 : le niveau du réglage ; irréversible / client = niveau 2 (Einspruch einspruch_stunden, annulable, puis seul)
@@ -269,7 +295,7 @@ security definer
 set search_path = ''
 as $$
   select coalesce((select value->>'netz:vorschlaege_folgen_1202' from public.app_config where key='read_from'),'') = 'an'
-      or public.zwilling_autopilot_an()   -- AUTO-1214 (14.12) : sous la clé maîtresse, les propositions suivent le niveau effectif (hier : —)
+      or public.autopilot_an('netz')   -- AUTO-1214 (14.12) : sous la clé maîtresse, les propositions suivent le niveau effectif (hier : —)
 $$;
 revoke all on function public.netz_vorschlaege_folgen_an() from public, anon, authenticated;
 grant execute on function public.netz_vorschlaege_folgen_an() to service_role;
@@ -297,7 +323,7 @@ declare
   n_gelesen int := 0; n_stufe3 int := 0; n_motor int := 0; n_periode int := 0; n_gestartet int := 0; n_bleibt int := 0;
   v_ms int;
   v_z jsonb;
-  v_auto boolean := public.zwilling_autopilot_an();   -- AUTO-1214 (14.12) : la clé maîtresse, lue une fois par passage (hier : —)
+  v_auto boolean := public.autopilot_an('netz');   -- AUTO-1214 (14.12) : la clé maîtresse, lue une fois par passage (hier : —)
   v_h int;   -- AUTO-1214 : le délai d'Einspruch du réglage (einspruch_stunden, 1…168) (hier : —)
   n_einspruch int := 0;   -- AUTO-1214 : propositions de niveau 2 encore dans leur délai d'Einspruch (hier : —)
   v_seit timestamptz;   -- AUTO-1214 : depuis quand l'autopilote tourne (le délai d'Einspruch ne compte qu'à partir de là) (hier : —)
@@ -424,7 +450,7 @@ begin
                       and v.automatisch_grund = 'stufe3' and v.automatisch_am >= v_von and v.automatisch_am < v_bis),
     -- D1 (M3) : seules les étapes nées du moteur (herkunft motor) ; celles d'un dossier sont déjà dans « Läuft gerade »
     'laeuft', (select count(*) from public.netz_motor_vorgaenge v where v.stand = 'offen' and v.herkunft = 'motor'))
-    || case when public.zwilling_autopilot_an() then public.netz_autopilot_heute(v_von, v_bis) else '{}'::jsonb end;   -- AUTO-1214 (14.12) : sous la clé maîtresse, ce que le Netz a fait seul et ce qui attend VRAIMENT un humain (AUS : les trois nombres d'hier)
+    || case when public.autopilot_an('netz') then public.netz_autopilot_heute(v_von, v_bis) else '{}'::jsonb end;   -- AUTO-1214 (14.12) : sous la clé maîtresse, ce que le Netz a fait seul et ce qui attend VRAIMENT un humain (AUS : les trois nombres d'hier)
 end;
 $$;
 revoke all on function public.netz_automatik_heute() from public, anon;

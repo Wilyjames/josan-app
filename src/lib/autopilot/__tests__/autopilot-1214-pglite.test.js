@@ -153,8 +153,9 @@ describe("③ clé AUS : les corps d'hier, à l'octet", () => {
 });
 
 describe("④ clé AN : le Netz seul, sauf la paie", () => {
-  let aus; let an;
+  let aus; let an; let projekte;
   beforeAll(async () => {
+    projekte = new Set((await q("select a.id from public.tagesbericht_ablaeufe a where public.netz_autopilot_projekte(a.id)")).map((x) => x.id));
     aus = await grille();
     await schalter({ [MEISTER]: "an" });
     an = await grille();
@@ -180,6 +181,7 @@ describe("④ clé AN : le Netz seul, sauf la paie", () => {
       const r = an[i].r;
       expect(r.stufe).toBeGreaterThanOrEqual(z.r.stufe);
       if (z.r.schutz === "paie" || z.r.schutz === "neu") return;
+      if (projekte.has(z.ablauf)) { expect(r.stufe, `Projekte ${z.ablauf}`).toBe(z.r.stufe); expect(r.autopilot).toBeUndefined(); return; }   // décision de la propriétaire : Projekte garde son niveau d'hier
       const ziel = Math.min(z.r.gewollt, ["unumkehrbar", "kunde"].includes(z.r.schutz) ? 2 : 3);
       expect(r.stufe, `${z.ablauf} ${z.aktion} ${z.nr} ${z.r.schutz}`).toBe(Math.max(z.r.stufe, ziel));
       expect(r.autopilot).toBe(true);
@@ -187,6 +189,21 @@ describe("④ clé AN : le Netz seul, sauf la paie", () => {
       if (r.stufe > z.r.stufe) promu += 1;
     });
     expect(promu).toBeGreaterThan(0);
+  });
+  it("Projekte : la grille en a (nachtrag, projekt_…), aucun de leurs gestes n'est promu", () => {
+    expect(projekte.size).toBeGreaterThan(0);
+    expect(aus.some((z) => projekte.has(z.ablauf))).toBe(true);
+    aus.forEach((z, i) => { if (projekte.has(z.ablauf)) expect(an[i].r.stufe, `${z.ablauf} ${z.aktion} ${z.nr}`).toBe(z.r.stufe); });
+  });
+  it("une seule échelle : le domaine Abläufe sous 4 (réglage Selbstständigkeit) → le Netz fait comme hier", async () => {
+    await q("insert into public.zwilling_selbststaendigkeit (bereich, stufe, version, grund) values ('ablaeufe', 3, 900, 'Banc')");
+    await schalter({ [MEISTER]: "an" });
+    const drei = await grille();
+    await q("insert into public.zwilling_selbststaendigkeit (bereich, stufe, version, grund) values ('ablaeufe', null, 901, 'Banc')");
+    const wieder = await grille();
+    await ohne(MEISTER);
+    expect(J(drei)).toBe(J(aus));
+    expect(J(wieder)).toBe(J(an));
   });
   it("garde-fou : la clé des niveaux du Netz AUS → rien n'est promu", async () => {
     await schalter({ [MEISTER]: "an", "netz:stufen_1201": "aus" });
@@ -345,7 +362,7 @@ describe("⑦ la Selbstständigkeit : un seul réglage 1–5 (global, domaine, P
   const setzen = (k, st, d = null) => als(k, "select public.zwilling_selbststaendigkeit_setzen($1, $2, 'Banc')::text r", [st, d]);
   const lesen = async (k) => { const r = await als(k, "select public.zwilling_selbststaendigkeit_lesen()::text r"); return r && r[0] === "{" ? JSON.parse(r) : r; };
   it("départs : global 4, projekte 2 ; la table versionnée : RLS, tabellen_klassen, aucun accès direct", async () => {
-    expect(await q("select bereich, stufe, version from public.zwilling_selbststaendigkeit order by id")).toEqual([
+    expect(await q("select bereich, stufe, version from public.zwilling_selbststaendigkeit where version < 900 order by id")).toEqual([
       { bereich: "global", stufe: 4, version: 1 }, { bereich: "projekte", stufe: 2, version: 1 }]);
     expect((await eins("select klasse r from public.tabellen_klassen where tabelle = 'zwilling_selbststaendigkeit'")).r).toBe("system");
     for (const k of ["master", "anon"]) expect(await als(k, "select count(*)::int r from public.zwilling_selbststaendigkeit")).toBe("42501");
@@ -400,7 +417,7 @@ describe("⑦ la Selbstständigkeit : un seul réglage 1–5 (global, domaine, P
     await setzen("chefin", null, "planung");
     expect(await stufe(frei)).toBe(4);
     expect((await eins("select public.autopilot_an('plan') r")).r).toBe(true);
-    expect(await q("select stufe, version from public.zwilling_selbststaendigkeit where bereich = 'planung' order by version")).toEqual([
+    expect(await q("select stufe, version from public.zwilling_selbststaendigkeit where bereich = 'planung' and version < 900 order by version")).toEqual([
       { stufe: 3, version: 1 }, { stufe: null, version: 2 }]);
     expect((await eins("select count(*)::int r from public.zwilling_regler_verlauf where ziel like 'bereich:%'")).r).toBeGreaterThanOrEqual(8);
     await ohne("autopilot:plan_1214"); await ohne(MEISTER); await ohne("zwilling:regler_1213");

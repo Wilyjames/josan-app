@@ -52,8 +52,21 @@ describe("① cockpitSicht", () => {
     expect(s.warten[1].stufe).toBe("lohn");
     expect(s.zahlen.erledigt - hier.zahlen.erledigt).toBe(57 - 35);
     expect(s.zahlen.warten).toBe(2);
-    expect(s.autopilot).toEqual({ automatisch: 57, einspruch: 2, stunden: 24, warten: 2 });
-    expect(s.probleme).toEqual(hier.probleme);
+    expect(s.autopilot).toEqual({ automatisch: 57, einspruch: 2, stunden: 24, warten: 2, probleme_automatisch: 0 });
+    expect(s.probleme).toEqual(hier.probleme);   // le serveur ne rend pas « menschlich » : la liste d'hier
+  });
+  it("« menschlich » : les Probleme ne gardent que les Abläufe humains ; un geste Projekte reste, avec sa raison", () => {
+    const hier = cockpitSicht({ ...basis, automatik: ALT });
+    const keinMensch = cockpitSicht({ ...basis, automatik: { ...AUTO, menschlich: [] } });
+    const auto = hier.probleme.filter((p) => ["weitergeben", "details"].includes(p.art)).length;
+    expect(auto).toBeGreaterThan(0);
+    expect(keinMensch.probleme.length).toBe(hier.probleme.length - auto);
+    expect(keinMensch.autopilot.probleme_automatisch).toBe(auto);
+    expect(keinMensch.probleme.every((p) => !["weitergeben", "details"].includes(p.art))).toBe(true);
+    const mensch = cockpitSicht({ ...basis, automatik: { ...AUTO, menschlich: [{ ablauf: "urlaubsantrag", grund: "lohn" }, { ablauf: "krankmeldung", grund: "projekte" }] } });
+    expect(mensch.probleme.filter((p) => p.art === "details").length).toBe(hier.probleme.filter((p) => p.art === "details").length);
+    expect(mensch.warten.map((k) => [k.key, k.autopilotGrund])).toEqual([[`v:${VORSCHLAEGE[0].id}`, "einspruch"], ["m:pt_bbbbbbbbbbbb", "projekte"], ["m:pt_cccccccccccc", "lohn"]]);
+    expect(mensch.warten[1].autopilotText).toBe(AUTOPILOT_TEXT.grund.projekte);
   });
   it("un grund inconnu devient « frage » ; une liste mensch illisible : rien n'attend", () => {
     expect(autopilotSicht({ ...AUTO, mensch: [{ id: "a", grund: "<x>" }] }).mensch.get("a")).toBe("frage");
