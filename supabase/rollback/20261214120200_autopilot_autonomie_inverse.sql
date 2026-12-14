@@ -1,5 +1,5 @@
 -- INVERSE de 20261214120200_autopilot_autonomie.sql — zwilling_autonomie_stufe de 20261213090000 à l'octet.
--- zwilling_autopilot_frei reste (inerte : plus aucun corps ne l'appelle). Aucune ligne effacée.
+-- zwilling_autopilot_frei et zwilling_autopilot_projekte restent (inertes : plus aucun corps ne les appelle). Aucune ligne effacée.
 create or replace function public.zwilling_autonomie_stufe(p_id text)
 returns int language sql stable security definer set search_path = '' as $$
   select least(coalesce((select a.stufe from public.zwilling_autonomie a where a.katalog_id = p_id),

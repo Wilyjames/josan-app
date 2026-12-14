@@ -277,7 +277,10 @@ describe("⑤ gestes repris, propositions, Cockpit", () => {
 describe("⑥ l'autonomie du Zwilling, action par action (§14)", () => {
   const STUFEN = `select k.id, k.art, k.modul, k.domaene, k.herkunft, public.zwilling_autonomie_stufe(k.id) s,
       exists (select 1 from public.zwilling_anker a where a.katalog_id = k.id and a.art = 'regel'
-              and a.element in ('lohn_ist_abweichung', 'monat_nicht_abschliessbar', 'lohn_abrechnung_ungesehen', 'abwesenheit_offen')) paie
+              and a.element in ('lohn_ist_abweichung', 'monat_nicht_abschliessbar', 'lohn_abrechnung_ungesehen', 'abwesenheit_offen')) paie,
+      (k.modul in ('projekte', 'projektierung', 'dokumentation', 'bautagebuch') or k.id = '6d7add5cc7'
+       or exists (select 1 from public.zwilling_anker a where a.katalog_id = k.id
+                  and a.element ~ '^(nachtrag|lv_|abruf|projekt|baustellen_register|neue_baustelle)')) projekte
     from public.zwilling_katalog k order by k.id`;
   it("clé AUS : à l'octet de l'inverse, sur tout le catalogue", async () => {
     const jetzt = J(await q(STUFEN));
@@ -295,12 +298,41 @@ describe("⑥ l'autonomie du Zwilling, action par action (§14)", () => {
     expect(aus.length).toBeGreaterThan(1000);
     let frei = 0;
     aus.forEach((z, i) => {
-      const ok = z.art === "aktion" && z.modul !== "lohn" && z.herkunft !== "inhaberin" && !z.paie;
+      const ok = z.art === "aktion" && z.modul !== "lohn" && z.herkunft !== "inhaberin" && !z.paie && !z.projekte;
       if (ok) { frei += 1; expect(an[i].s, z.id).toBeGreaterThanOrEqual(4); expect(an[i].s).toBeGreaterThanOrEqual(z.s); }
       else expect(an[i].s, z.id).toBe(z.s);
       if (z.modul === "lohn") expect(an[i].s).toBe(1);
       if (z.paie) expect(an[i].s).toBeLessThanOrEqual(2);
     });
     expect(frei).toBeGreaterThan(500);
+  });
+  it("Projekte (décision de la propriétaire) : chaque ligne Projekte garde son niveau d'aujourd'hui sous la clé ; la liste est celle du rendu", async () => {
+    const aus = await q(STUFEN);
+    await schalter({ [MEISTER]: "an" });
+    const an = await q(STUFEN);
+    await ohne(MEISTER);
+    const pa = aus.map((z, i) => [z, an[i]]).filter(([z]) => z.projekte && z.art === "aktion");
+    expect(pa.length).toBeGreaterThan(40);                       // le banc doit voir des lignes Projekte
+    for (const [z, a] of pa) { expect(a.s, z.id).toBe(z.s); expect(a.s, z.id).toBeLessThanOrEqual(2); }
+    for (const id of ["816767e15f", "570320b9c1", "4e19221872", "3a8b9f99c7", "6d7add5cc7", "a833080193"]) {
+      const i = aus.findIndex((z) => z.id === id);
+      if (i >= 0 && aus[i].herkunft !== "inhaberin") expect(an[i].s, id).toBe(aus[i].s);
+    }
+    expect((await eins("select public.zwilling_autopilot_projekte('6d7add5cc7') r")).r).toBe(true);
+    expect(await als("master", "select public.zwilling_autopilot_projekte('6d7add5cc7')::text r")).toBe("42501");
+  });
+  it("zwilling_eine_hand_netz : darf vrai pour un Ablauf libre, faux pour un Ablauf Projekte ; paie inchangée", async () => {
+    const hand = async (m) => (await eins("select public.zwilling_eine_hand_netz($1) r", [m])).r;
+    const libre = (await eins(`select a.element m from public.zwilling_anker a join public.zwilling_katalog k on k.id = a.katalog_id
+      where a.art = 'modell' and k.art = 'aktion' and k.herkunft <> 'inhaberin' and public.zwilling_autopilot_frei(k.id) order by a.element limit 1`)).m;
+    await schalter({ "zwilling:regler_1213": "an", [MEISTER]: "an" });
+    const l = await hand(libre), n = await hand("nachtrag"), pk = await hand("projekt_controlling");
+    await ohne(MEISTER);
+    const nAus = await hand("nachtrag");
+    await ohne("zwilling:regler_1213");
+    expect(l.hand.darf, libre).toBe(true);
+    expect(n.hand.darf).toBe(false);
+    expect(pk.hand.darf).toBe(false);
+    expect(n.hand.stufe).toBe(nAus.hand.stufe);
   });
 });
