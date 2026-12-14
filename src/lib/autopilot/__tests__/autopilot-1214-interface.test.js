@@ -41,3 +41,30 @@ describe("AUTO-1214 · interface du lecteur unique (client)", () => {
     expect(await autopilotStufenLaden(async () => { throw new Error("x"); })).toBeNull();
   });
 });
+
+import fs from "node:fs";
+import { autopilotKarteGekommen } from "../autopilot.js";
+describe("④ l'appel central des niveaux, à l'arrivée de la carte des clés (DOK 14.12, AUTO-PLAN)", () => {
+  it("AUS : aucun appel ; passage AN : UN appel ; carte rafraîchie AN : aucun de plus ; retour AUS : niveaux oubliés", async () => {
+    const rufe = [];
+    const laden = async () => { rufe.push(1); autopilotStufenSetzen(STUFEN); return STUFEN; };
+    autopilotKarteGekommen(null, laden); autopilotKarteGekommen({ "zwilling:autopilot_1214": "aus" }, laden); autopilotKarteGekommen({}, laden);
+    expect(rufe.length).toBe(0);
+    await autopilotKarteGekommen({ "zwilling:autopilot_1214": "an" }, laden);
+    autopilotKarteGekommen({ "zwilling:autopilot_1214": "an", x: "an" }, laden);
+    expect(rufe.length).toBe(1);
+    karte({ "zwilling:autopilot_1214": true, "autopilot:plan_1214": true });
+    expect(autopilotStufe("plan")).toBe(3);
+    autopilotKarteGekommen({}, laden);
+    expect(autopilotStufe("plan")).toBeNull();
+    await autopilotKarteGekommen({ "zwilling:autopilot_1214": "an" }, laden);
+    expect(rufe.length).toBe(2);
+    autopilotKarteGekommen(null, laden);
+  });
+  it("branché dans backendFlag.konfigSetzen (aucune ligne ajoutée, rien dans App.jsx)", () => {
+    const z = fs.readFileSync("src/data/backendFlag.js", "utf8").split("\n");
+    expect(z[261]).toMatch(/^function konfigSetzen\(neu\) \{.* autopilotKarteGekommen\(neu\); \}/);
+    expect(z[17].split("//")[0]).toContain('import { autopilotKarteGekommen } from "../lib/autopilot/autopilot.js";');
+    expect(fs.readFileSync("src/legacy/App.jsx", "utf8")).not.toMatch(/autopilotKarteGekommen|autopilotStufenLaden/);
+  });
+});

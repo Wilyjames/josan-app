@@ -38,6 +38,7 @@ Le catalogue a en plus les bereiche `zentral` et `projekte` (pas de fenêtre ; r
 | `public.autopilot_an(p_domaene text)` / `public.autopilot_tx(p_domaene text)` | `boolean` = `autopilot_darf(d, 4)` (tx : cache de l'instruction) | service_role | 20261214120000, redéfinis 120200 |
 | `public.autopilot_stufen_lesen()` | `jsonb` `{ "netz": 4, "plan": 4, … }` ; `{}` clé AUS | authenticated (profil actif) | 20261214120400 |
 | `public.zwilling_autonomie_stufe(katalog_id text)` | `int` : le niveau d'une ligne du catalogue (ligne explicite > bereich > global ; plafonds lohn 1, paie 2) | service_role | 20261214120200 |
+| `public.netz_automatik_heute()` → clé `je_bereich` | sous la maîtresse : `{ "<bereich>": { "automatisch_heute": n, "einspruch": n } }` (bereich : ressourcen, planung, … ; « ablaeufe » pour un Ablauf sans ancre ; code → bereich par `autopilot_bereich(code)`) ; la somme = les totaux ; aucun nom | Leitung seule (42501 sinon), inchangé | 20261214120600 |
 
 Usage dans une fonction de domaine : `if public.autopilot_darf('plan', 4) then … agir seul … elsif public.autopilot_darf('plan', 3) then … préparer, attendre le Ja … else … proposer (comme aujourd'hui) … end if;`
 
@@ -46,7 +47,7 @@ Usage dans une fonction de domaine : `if public.autopilot_darf('plan', 4) then �
 | Export | Rôle |
 |---|---|
 | `autopilotAn(domaene)` | maîtresse AN ∧ domaine AN (clés seulement) |
-| `autopilotStufenLaden(rpc?)` | lit `autopilot_stufen_lesen` une fois (démarrage, ou après un Ja) ; échec → null |
+| `autopilotStufenLaden(rpc?)` | lit `autopilot_stufen_lesen` ; échec → null. Appelé UNE fois au centre : `autopilotKarteGekommen` (dans `backendFlag.konfigSetzen`) le lance quand la carte des clés arrive avec la maîtresse AN ; AUS : aucun appel. Une fenêtre ne l'appelle plus elle-même (sauf relire après un Ja) |
 | `autopilotStufe(domaene)` | 1..5, ou null (clé AUS, non lu, inconnu) |
 | `autopilotDarf(domaene, noetig = 4)` | `autopilotStufe(domaene) ≥ noetig` |
 | `AUTOPILOT_REGEL` | `{ VORSCHLAG: 2, NACH_JA: 3, ALLEIN: 4 }` |
@@ -56,7 +57,11 @@ Null / faux = le comportement d'aujourd'hui. Un exécuteur navigateur n'agit seu
 ## Accroche : UN interrupteur de fenêtre sur la page de réglage
 
 Pour un réglage propre à une fenêtre (ex. AUTO-TERRAIN « Eskalation an die GF », éteint par défaut, décision de la propriétaire).
-La fenêtre l'enregistre une fois au chargement de son module :
+**Convention de fichier (obligatoire)** : l'inscription vit dans `src/modules/<module>/autopilot*/selbst.js` (un dossier dont le nom
+commence par `autopilot`, directement sous le module, et un fichier `selbst.js`), par exemple
+`src/modules/terrain/autopilotTerrain/selbst.js`. La page la charge d'elle-même (`import.meta.glob("../../*/autopilot*/selbst.js",
+{ eager: true })` dans SelbstWahl.jsx) : rien d'autre à brancher. Le fichier ne fait que s'inscrire (aucun effet de bord d'écran).
+Contenu :
 
 ```js
 import { selbstSchalterRegistrieren } from "../zwillingRegler/selbst/selbst.js";

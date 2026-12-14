@@ -58,3 +58,15 @@ export function autopilotDarf(domaene, noetig = AUTOPILOT_REGEL.ALLEIN) {
   const n = autopilotStufe(domaene);
   return n != null && Number.isInteger(noetig) && noetig >= 1 && noetig <= 5 && n >= noetig;
 }
+/** DOK (14.12, AUTO-PLAN) : l'appel CENTRAL des niveaux, une fois la carte des clés arrivée (backendFlag.konfigSetzen l'appelle,
+ *  sans ligne dans App.jsx). Clé maîtresse AUS (ou carte absente) : AUCUN appel, niveaux oubliés. Passage à AN : UNE lecture ;
+ *  les rafraîchissements suivants de la carte (toutes les 5 min) ne relisent pas tant que la clé reste AN. Hors navigateur : rien. */
+let karteAn = false;
+export function autopilotKarteGekommen(karte, laden = autopilotStufenLaden) {
+  const jetzt = !!karte && typeof karte === "object" && karte[AUTOPILOT_SCHALTER] === "an";
+  if (!jetzt) { if (karteAn) autopilotStufenSetzen(null); karteAn = false; return null; }
+  if (karteAn) return null;
+  karteAn = true;
+  if (typeof window === "undefined" && laden === autopilotStufenLaden) return null;
+  return laden();
+}
