@@ -17,7 +17,7 @@
 //  Styles : jetons du thème en ligne + classes existantes (tb-knopf, tb-knopf-prim, tb-hinweis, tb-fehler, kf-chip) ;
 //  aucune feuille neuve. Aucun identifiant technique ni nom de personne dans le DOM du Cockpit (bancs).
 // ============================================================
-import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react"; import AutopilotKarte from "./AutopilotKarte.jsx"; import { AUTOPILOT_TEXT } from "../netzCockpit.js";
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react"; import AutopilotKarte from "./AutopilotKarte.jsx";
 import { Zp, ZpAktion } from "../../zwillingRegler/premium/Teile.jsx";   // HF4 : le repli expert (kit commun)
 import { tt } from "../../../i18n.js";
 import { istFehler } from "../repository.js";
@@ -367,12 +367,12 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
           <p style={{ ...S.satz, fontSize: "var(--t-kopf)" }} data-cockpit-satz="">{laedt && !start ? tt(T.laedt) : tt(sicht.satz)}</p>
         </div>
         <div style={{ display: "grid", gap: "var(--sp-2)", gridTemplateColumns: "repeat(auto-fit, minmax(72px, 1fr))", minWidth: 0 }} data-cockpit="zahlen" aria-hidden="true">
-          {zahl(sicht.zahlen.erledigt, sicht.autopilot ? AUTOPILOT_TEXT.erledigt : "Heute erledigt")}
+          {zahl(sicht.zahlen.erledigt, "Heute erledigt")}
           {zahl(sicht.gelesen && sicht.gelesen.warten === false && !sicht.warten.length ? "–" : sicht.zahlen.warten, "Wartet auf dich")}
           {zahl(sicht.zahlen.probleme, "Probleme")}
         </div>
         <p data-cockpit-zeile="" style={S.nurVorlesen}>
-          {tt(sicht.autopilot ? AUTOPILOT_TEXT.erledigt : "Heute erledigt")}: {sicht.zahlen.erledigt} · {tt("Wartet auf dich")}: {sicht.gelesen && sicht.gelesen.warten === false && !sicht.warten.length ? "–" : sicht.zahlen.warten} · {tt("Probleme")}: {sicht.zahlen.probleme}</p>
+          {tt("Heute erledigt")}: {sicht.zahlen.erledigt} · {tt("Wartet auf dich")}: {sicht.gelesen && sicht.gelesen.warten === false && !sicht.warten.length ? "–" : sicht.zahlen.warten} · {tt("Probleme")}: {sicht.zahlen.probleme}</p>
       </div>)}
 
       <div aria-live="polite" aria-atomic="true">
