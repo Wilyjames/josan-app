@@ -328,3 +328,16 @@ Note : la ligne 134 cite N4 60dcdf114d (clé `zwilling:vorausblick_kraftstoff_12
 | 385 | `zwilling:alt_rueckbau_1213` | `zwilling:alt_rueckbau_1213` an (pose 1) | fusion (pose 2) — e59a4f20dd, 206b83a428 |
 | 389 | `zwilling:regler_1213` | `zwilling:regler_1213` an (pose 1) | prod (clé de pose 1) |
 | 394 | `zwilling:verlauf_ehrlich_1213` | `zwilling:verlauf_ehrlich_1213` an (pose 2) | fusion (pose 2) — 91e1d21d51, 9244e8294d, 48482a6821, 7fe8ba7ded |
+
+## Additif (14.12, ~01:35Z) — de 308 à 310 lignes « FAIT sous clé »
+
+La liste ci-dessus est l'instantané de 21:15 (13.12). Depuis, d'après le tableau régénéré :
+
+| Ligne | Clé | État attendu | Code |
+|---|---|---|---|
+| 214 | `zwilling:alt_rueckbau_1213` | an (pose 1) | prod — R214 a39b43b67a, dans la candidate 76df04f499 (en prod depuis 23:04Z) |
+| 351 | `zwilling:stufe5_1213` | an (pose 3) | fusion (pose 3) — A5 979b431843 (40c396f806), migration 20261213775000 ; audit t6 conforme b8b8332c4d |
+| 372 | `zwilling:eine_seite_rueckbau_1213` (avec `zwilling:regler_eine_seite_1213`) | an (pose 3) | fusion (pose 3) — E8 defc51dab7 (7dab3869cf) |
+| 385 | `zwilling:eine_seite_rueckbau_1213` (était listée sous alt_rueckbau) | an (pose 3) | fusion (pose 3) — E8 defc51dab7 (7dab3869cf) |
+
+Lignes 68, 85, 201 : clé inchangée ; leurs limites sont levées en plus par `zwilling:grenzen_l7_1213` (pose 3, L7 98fad4ec74 versée en 56108a897e, migration neuve 20261213760000).
