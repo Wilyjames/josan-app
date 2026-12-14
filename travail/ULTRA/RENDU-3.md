@@ -20,3 +20,8 @@ Statut : **commencé**.
   - Elle propose aussi la Kette **erneuerung_fuehrerschein** (lib/ketten/erneuerung.js:117).
   - Une nouvelle date saisie ferme le fait à la mesure suivante.
   - → classé **déjà branché (par la date)**. Rien à construire.
+- Correction du relevé (candidat 8, « protocole de restitution avec Mangel ») : **déjà construit, pas d'upload manquant**.
+  - S62 (`glocke:fz_protokoll → fahrzeug_schaden`) a reçu « ja, stufe 1 » (draht-entscheidungen-20261128.json:217, :695), mais la Glocke ne dit pas s'il y a un Mangel (drahtVorschlaege.js:88).
+  - Sa source serveur est **S97** (`ereignis:fuhrpark:rueckgabe_mangel`, drahtVorschlaege.js:89), livrée par `20261129901200_netz_d2_rueckgabe_mangel.sql`. Elle ne garde qu'un booléen : ni texte, ni plaque, ni conducteur.
+  - Pourquoi rien ne part : (1) S97 est en NACH_D1 (drahtVorschlaege.js:224), donc sans décision, donc « offen ». **À la GF de décider** (Netz → Verbindungen, `tagesbericht_draht_entscheiden`, 42501 pour tout autre auteur). La propriétaire demande le même choix que pour S62 : « ja, Stufe 1 ». (2) Clés `tagesbericht:netz` et `tagesbericht:netz_rueckgabe_mangel` à allumer par DOK. (3) Fonction edge du Netz à redéployer (elle embarque drahtVorschlaege.js), par DOK. (4) Vérifier en prod que 20261129901200 est posée (non vérifié : aucun accès).
+  - ULTRA ne code rien ici : un second chemin serait un deuxième moteur.
