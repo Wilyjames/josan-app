@@ -1,5 +1,5 @@
 -- =============================================================================
--- 20261214180000 · ULTRA (14.12.2026) — LES UPLOADS ENTRENT DANS L'ÉTAT UNIQUE DU ZWILLING (clé zwilling:uploads_verbunden_1214).
+-- 20261214200000 · ULTRA (14.12.2026) — LES UPLOADS ENTRENT DANS L'ÉTAT UNIQUE DU ZWILLING (clé zwilling:uploads_verbunden_1214).
 -- =============================================================================
 -- ORDRE : travail/DOK/PROMPT-ULTRA-3-1214.md (« tous les uploads branchés au Zwilling », ne rien refaire de ce qui marche).
 -- RELEVÉ : travail/ULTRA/UPLOADS-1214.md (bus coord/bus-1111). Deux dépôts de fichier attendaient un geste que le Zwilling ne
@@ -39,7 +39,7 @@
 --  du jour), au profil de métier (ch. 10) ; le geste humain qu'il demande (saisir le TÜV-Datum, übernehmen) ferme la règle
 --  Kompass existante par son propre chemin. Aucune action automatique, aucun montant, aucun nom, aucune donnée de santé.
 -- PAIE : rien lu, rien changé (aucune table ni fonction de paie). Aucun DELETE. Aucune clé allumée.
--- INVERSE : supabase/rollback/20261214180000_zwilling_uploads_verbunden_inverse.sql (retire le déclencheur et les fonctions ;
+-- INVERSE : supabase/rollback/20261214200000_zwilling_uploads_verbunden_inverse.sql (retire le déclencheur et les fonctions ;
 --  les faits restent, les ouverts sont fermés — aucun effacement).
 -- BANC : src/__tests__/ultra-uploads-1214/uploads-zwilling-pglite.test.js · fiche docs/schalter/zwilling-uploads-verbunden-1214.md
 -- =============================================================================

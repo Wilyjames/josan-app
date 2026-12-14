@@ -7,7 +7,7 @@ mécanismes existants (concept ch. 7 « une seule main », ch. 10 « qui reçoit
 **Relevé** : `travail/ULTRA/UPLOADS-1214.md` (bus `coord/bus-1111`). Les uploads déjà reliés (Tankbeleg MA, LN, Kontrolle,
 LV, Material, …) ne sont pas touchés.
 
-**Serveur** (`20261214180000_zwilling_uploads_verbunden.sql`, additif : fonctions neuves et un déclencheur, aucune table créée
+**Serveur** (`20261214200000_zwilling_uploads_verbunden.sql`, additif : fonctions neuves et un déclencheur, aucune table créée
 ni modifiée, aucune fonction existante redéfinie, aucune table de paie lue, aucun DELETE) :
 
 - `trg_98_zwilling_uploads` : AFTER INSERT OR UPDATE OF value ON `app_state`. Il ne se déclenche que pour `state:fuhrpark`,
@@ -43,7 +43,7 @@ avait ouvert.
 **Banc** : `src/__tests__/ultra-uploads-1214/uploads-zwilling-pglite.test.js`. Rouge sans la migration (7 échecs sur 9), vert
 avec (9 sur 9) ; cas ADAC ajouté ensuite : rouge 3 échecs sur 10, vert 14 sur 14 (avec le banc client), en UTC et en Europe/Berlin. `vertretung-pglite` connaît la migration.
 
-**Retour** : clé ≠ "an". Inverse serveur : `supabase/rollback/20261214180000_zwilling_uploads_verbunden_inverse.sql`. Il retire
+**Retour** : clé ≠ "an". Inverse serveur : `supabase/rollback/20261214200000_zwilling_uploads_verbunden_inverse.sql`. Il retire
 le déclencheur et les fonctions ; les faits restent, et ceux encore ouverts sont fermés (`zu = inverse`). Rien n'est effacé.
 
 **Photo du signalement d'écart (client seulement, pas de serveur)** : `MaAbweichungMelden` portait un champ photo qui ne
