@@ -11,7 +11,7 @@ import { useState } from "react"; import { simAbsichtSetzen } from "../q6/simAbs
 import { tt } from "../../../i18n.js";
 import { warumKette, fadenObjekt } from "../etape5/gesten.js";
 import VerbundenKnopf from "../../smart/components/VerbundenKnopf.jsx"; import AbwesenheitErsatz from "../q2/AbwesenheitErsatz.jsx";   // Z1 Q2 ligne 93 (AUS : rien)
-import { Zp, ZpKarte, ZpZahlen, ZpZahl, ZpAktion, ZpListe, ZpZeile, ZpStatus, ZwillingZeichen } from "./Teile.jsx";
+import { Zp, ZpKarte, ZpZahlen, ZpZahl, ZpAktion, ZpListe, ZpZeile, ZpStatus, ZwillingZeichen } from "./Teile.jsx"; import { bandPremiumResteAn, GEPLANT_IM_BAND_TITEL, ZpGehandelt } from "./bandPremiumReste.jsx"; import BandReste from "../conceptReste/BandReste.jsx";
 import { ohneStundenwert } from "../grenzenL7/ohneStundenwert.js";   // L7 (13.12) : « ohne Stundenwert » (AUS : rien)
 
 const MAX = 4;
@@ -36,7 +36,7 @@ export function ZpWarum({ e, schutz }) {
   );
 }
 
-export default function BandPremium({ s, view, drole, welt, go, listeOffen = false, prognose = null, wasWaere = null }) {   // Z1 Q2 ligne 83 : `prognose` (AUS : null, la bande d'hier) ; Z1 Zeile 201 : wasWaere { offen, umschalten, panel } (clé zwilling:was_waere_ueberall_1213) ; AUS : absent
+export default function BandPremium({ s, view, drole, welt, go, listeOffen = false, prognose = null, wasWaere = null, handeln = null, reste = null }) {   // Z1 Q2 ligne 83 : `prognose` (AUS : null, la bande d'hier) ; Z1 Zeile 201 : wasWaere { offen, umschalten, panel } (clé zwilling:was_waere_ueberall_1213) ; AUS : absent
   const [liste, setListe] = useState(!!listeOffen);
   const [alle, setAlle] = useState(false);
   const lohn = s.schutz === "lohn";
@@ -50,7 +50,7 @@ export default function BandPremium({ s, view, drole, welt, go, listeOffen = fal
           <div className="zp-band">
             <div className="zp-band-text">
               <p className="zp-marke"><ZwillingZeichen g={14} />{tt("Zwilling")} · {tt(s.modul)}</p>
-              <p className="zp-satz">{tt(s.satz)}</p>{prognose ? <p className="zp-satz" data-prognose={prognose.art} data-ton={prognose.ton} style={{ color: prognose.ton === "gefahr" ? "var(--st-gefahr)" : prognose.ton === "warn" ? "var(--st-warn)" : "var(--tx-body)", fontWeight: prognose.ton === "offen" ? 400 : 600 }}>{tt(prognose.text)}</p> : null}
+              <p className="zp-satz">{tt(s.satz)}{s.geplant && bandPremiumResteAn() ? <> <span className="zp-chip" data-ton="geplant" data-satz="geplant" title={tt(GEPLANT_IM_BAND_TITEL)}>{tt("geplant")}</span></> : null}</p>{prognose ? <p className="zp-satz" data-prognose={prognose.art} data-ton={prognose.ton} style={{ color: prognose.ton === "gefahr" ? "var(--st-gefahr)" : prognose.ton === "warn" ? "var(--st-warn)" : "var(--tx-body)", fontWeight: prognose.ton === "offen" ? 400 : 600 }}>{tt(prognose.text)}</p> : null}
             </div>
             <ZpZahlen label={tt("Stand dieses Bildschirms")}>
               <ZpZahl label={tt(s.anzahl === 1 ? "Punkt wartet" : "Punkte warten")} wert={String(s.anzahl)} ton={!s.anzahl ? "ok" : SCHWERE[s.schwere] || "warn"} fuss={s.schwere && s.anzahl ? tt(SCHWERE_TEXT[s.schwere]) : ruhig ? tt("ruhig") : ""} anker="zwilling.modul-band.anzahl" />
@@ -60,7 +60,7 @@ export default function BandPremium({ s, view, drole, welt, go, listeOffen = fal
           </div>
           {s.beste || s.faelle.length || s.simulator || wasWaere ? (
             <div className="zp-band-gesten">
-              {s.beste ? <ZpAktion data-geste="beste-aktion" onClick={() => gehe(s.beste)}>{tt("Zuerst")}: {tt(s.beste.text)}</ZpAktion> : null}
+              {s.beste ? <ZpAktion data-geste="beste-aktion" onClick={() => gehe(s.beste)}>{tt("Zuerst")}: {tt(s.beste.text)}</ZpAktion> : null}{handeln ? <ZpGehandelt h={handeln} /> : null}
               {s.faelle.length ? <ZpAktion art="sek" aria-expanded={liste} data-geste="liste" onClick={() => setListe(!liste)}>{tt(liste ? "Liste schließen" : `Was hier ansteht (${s.faelle.length})`)}</ZpAktion> : null}
               {wasWaere ? <ZpAktion art="leise" aria-expanded={wasWaere.offen} data-geste="was-waere-inline" onClick={wasWaere.umschalten}>{tt("Was wäre wenn?")}</ZpAktion> : s.simulator ? <ZpAktion art="leise" data-geste="was-waere-wenn" onClick={() => { simAbsichtSetzen(s.simulator); if (typeof go === "function") go(s.simulator.view); }}>{tt(s.simulator.text)}</ZpAktion> : null}
             </div>
@@ -77,7 +77,7 @@ export default function BandPremium({ s, view, drole, welt, go, listeOffen = fal
                       titel={`${tt(e.text)}${e.anzahl > 1 && !lohn ? ` ×${e.anzahl}` : ""}`}
                       meta={[!lohn && (e.baustelle || e.tag) ? [e.baustelle, e.tag ? tagKurz(e.tag) : ""].filter(Boolean).join(" · ") : e.nichtGemessen ? tt("nicht gemessen") : "", ohneStundenwert(e, lohn) ? tt("ohne Stundenwert") : ""].filter(Boolean).join(" · ")}
                       rechts={e.anker && typeof go === "function" ? <ZpAktion art="leise" data-geste="oeffnen" onClick={() => gehe(e)}>{tt("Öffnen")}</ZpAktion> : null}
-                      mehr={<div className="zp-chips"><ZpWarum e={e} schutz={s.schutz} />{e.regel === "ausfall" && e.zwillingVia === "zustand" && !lohn ? <AbwesenheitErsatz faktId={e.id} /> : null}{objekt ? <VerbundenKnopf objekt={objekt} welt={welt} profil={drole} onGehZu={(a) => { if (typeof go === "function" && a && a.view) go(a.view, a.anker ? { anker: a.anker } : undefined); }} /> : null}</div>} />
+                      mehr={<div className="zp-chips">{reste && reste.an ? <BandReste e={e} schutz={s.schutz} plan={reste.plan} faelle={s.faelle} fakten={reste.fakten} go={go} jetzt={reste.jetzt} /> : <ZpWarum e={e} schutz={s.schutz} />}{e.regel === "ausfall" && e.zwillingVia === "zustand" && !lohn ? <AbwesenheitErsatz faktId={e.id} /> : null}{objekt ? <VerbundenKnopf objekt={objekt} welt={welt} profil={drole} onGehZu={(a) => { if (typeof go === "function" && a && a.view) go(a.view, a.anker ? { anker: a.anker } : undefined); }} /> : null}</div>} />
                   );
                 })}
               </ZpListe>

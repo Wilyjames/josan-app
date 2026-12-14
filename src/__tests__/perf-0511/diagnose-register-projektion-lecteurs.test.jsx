@@ -1501,7 +1501,7 @@ const IMPORT_META = {
   //  un glob « eager » sur UN fichier littéral, sans motif. Mesuré : sa fermeture (rejeuRechner.js → rejeuRechner.worker.js,
   //  lib/zwilling/reglerSimulation.js) ne nomme ni diagnose/ ni un .json, et ces fichiers sont eux-mêmes recensés.
   "src/modules/tagesbericht/components/SchrittSteuerung.jsx : import.meta.glob(\"../../zwillingRechner/rejeuRechner.js\", { eager: true })":
-    "un glob eager sur UN fichier littéral (le jumeau du lot R, rejeuRechner.js), pas un motif : pour Vite c'est un import statique de ce seul fichier ; sa fermeture (rejeuRechner.worker.js, lib/zwilling/reglerSimulation.js) ne charge ni registre ni lecteur, et chacun de ces fichiers est recensé ici comme les autres",
+    "un glob eager sur UN fichier littéral (le jumeau du lot R, rejeuRechner.js), pas un motif : pour Vite c'est un import statique de ce seul fichier ; sa fermeture (rejeuRechner.worker.js, lib/zwilling/reglerSimulation.js) ne charge ni registre ni lecteur, et chacun de ces fichiers est recensé ici comme les autres", "src/modules/zwillingRegler/selbst/SelbstWahl.jsx : import.meta.glob(\"../../*/autopilot*/selbst.js\", { eager: true })": "AUTO-1214 lot 3g (14.12) : le point d'inscription des fenêtres autopilote (convention src/modules/<module>/autopilot*/selbst.js, chacune ajoute son interrupteur à la page Selbstständigkeit). Mesuré au 14.12 : AUCUN fichier ne répond au motif ; le motif ne peut nommer que des selbst.js, jamais diagnose/ ni un registre .json",
 };
 /** require : chacun avec sa raison. */
 const REQUIRE_NUTZUNG = {
