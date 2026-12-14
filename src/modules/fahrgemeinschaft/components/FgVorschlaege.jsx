@@ -14,7 +14,7 @@ import { euro, gleicherName } from "../../../lib/format.js";
 import { geocode, hav, geoCacheVorladen } from "../../../lib/geo.js";
 import { fgVorschlagRepository, fahrgemeinschaftenRepository, fgProblemRepository } from "../repository.js";
 import { fgAnalyse, baustellenMitBedarf, fgNichtDabei, fgPlanGeaendert, fgDurchfuehrungFehler, ersparnisAnzeige } from "../logic.js"; import { berlinTag } from "../../../lib/dates.js";   // 04.11.2026 · AUD-D13-001
-import { notificationsRepository } from "../../notifications/repository.js"; import RessourcenAutopilot from "../../autopilotRessourcen/RessourcenAutopilot.jsx"; import { fgAnalyseHand, fgLage, fgAdressenGeladen } from "../../autopilotRessourcen/haende.js";   /* AUTO-RES 14.12 : l'analyse du lendemain lancée seule, autopilot:ressourcen_1214 + zwilling:autopilot_1214 (AUS : rien de monté) */
+import { notificationsRepository } from "../../notifications/repository.js"; import RessourcenAutopilot from "../../autopilotRessourcen/RessourcenAutopilot.jsx"; import { fgAnalyseHand, fgLage, fgAdressenGeladen } from "../../autopilotRessourcen/haende.js";   /* AUTO-RES 14.12 : l'analyse du lendemain lancée seule, autopilot:res_1214 + zwilling:autopilot_1214, niveau ≥ 4 (AUS : rien de monté) */
 import { fahrzeugNutzungssperre } from "../../fuhrpark/logic.js"; import { analyseMarke, analyseGiltFuer, tagDe } from "../fgTueren1111.js";   // audit 11.11.2026
 // n°64 : un Treffpunkt peut être un lien de carte très long — texte d'un côté,
 // lien court de l'autre, partout où il s'affiche.

@@ -1,8 +1,8 @@
 // ============================================================
 //  Z1 / AUTO-RES (14.12.2026) — LE DÉCLENCHEUR DU PILOTE DES RESSOURCES.
 //  Monté dans un écran d'un profil du module (Verwaltung › PSA, Fahrgemeinschaft › Vorschläge), avec les MAINS de cet
-//  écran (haende.js) et la situation qu'il a déjà lue (lage). Clés AUS (autopilot:ressourcen_1214 ou
-//  zwilling:autopilot_1214) : rien de monté, rien lu, rien écrit — l'écran d'aujourd'hui, bit pour bit.
+//  écran (haende.js) et la situation qu'il a déjà lue (lage). Lecteur unique d'AUTO, domaine « res » : clé autopilot:res_1214
+//  ou zwilling:autopilot_1214 AUS, ou niveau < 4 : rien de monté, rien lu, rien écrit — l'écran d'aujourd'hui, bit pour bit.
 //  Clés AN : un passage quand la situation change (plafond 25 gestes, une seule fois par geste et par onglet),
 //  trace au Verlauf existant. Ne rend rien à l'écran.
 //  La carte (« Heute automatisch erledigt » / « Wartet auf dich ») : vue prête (RessourcenAutopilotAnsicht, karte.js),

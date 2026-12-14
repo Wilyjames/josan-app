@@ -1,19 +1,31 @@
 // Z1 / AUTO-RES (14.12.2026) — logique pure du pilote des ressources. Données inventées.
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, afterEach } from "vitest";
+import { autopilotLeserSetzen, autopilotStufenSetzen } from "../../../lib/autopilot/autopilot.js";
 import { autopilotRessourcenAn, AUTOPILOT_RESSOURCEN_SCHALTER, AUTOPILOT_MASTER_SCHALTER } from "../schalter.js";
 import { INVENTAR, automatisierbar, inventarZaehlen } from "../inventar.js";
 import { psaBestellentwuerfe, fgAnalysenFaellig, ressourcenPlanen } from "../planer.js";
 
 const karte = (o) => (k) => o[k] === "an";
 
-describe("clé", () => {
-  it("les deux clés « an » ; une seule AUS, ou une erreur = faux", () => {
+describe("clé : le lecteur unique d'AUTO, domaine « res », niveau ≥ 4", () => {
+  afterEach(() => { autopilotLeserSetzen(null); autopilotStufenSetzen(null); });
+  it("deux clés AN et niveau ≥ 4 : vrai ; sinon faux (clé AUS, niveaux non lus, niveau 3, erreur)", () => {
+    expect(AUTOPILOT_RESSOURCEN_SCHALTER).toBe("autopilot:res_1214");
+    expect(AUTOPILOT_MASTER_SCHALTER).toBe("zwilling:autopilot_1214");
     const beide = { [AUTOPILOT_RESSOURCEN_SCHALTER]: "an", [AUTOPILOT_MASTER_SCHALTER]: "an" };
-    expect(autopilotRessourcenAn(karte(beide))).toBe(true);
-    expect(autopilotRessourcenAn(karte({ [AUTOPILOT_RESSOURCEN_SCHALTER]: "an" }))).toBe(false);
-    expect(autopilotRessourcenAn(karte({ [AUTOPILOT_MASTER_SCHALTER]: "an" }))).toBe(false);
-    expect(autopilotRessourcenAn(karte({ [AUTOPILOT_RESSOURCEN_SCHALTER]: "ja", [AUTOPILOT_MASTER_SCHALTER]: "an" }))).toBe(false);
-    expect(autopilotRessourcenAn(() => { throw new Error("x"); })).toBe(false);
+    autopilotLeserSetzen(karte(beide));
+    expect(autopilotRessourcenAn()).toBe(false);                 // niveaux non lus
+    autopilotStufenSetzen({ res: 4 });
+    expect(autopilotRessourcenAn()).toBe(true);
+    autopilotStufenSetzen({ res: 3 });
+    expect(autopilotRessourcenAn()).toBe(false);                 // 3 = préparer et attendre un Ja : pas seul
+    autopilotStufenSetzen({ res: 5 });
+    autopilotLeserSetzen(karte({ [AUTOPILOT_RESSOURCEN_SCHALTER]: "an" }));
+    expect(autopilotRessourcenAn()).toBe(false);
+    autopilotLeserSetzen(karte({ [AUTOPILOT_MASTER_SCHALTER]: "an" }));
+    expect(autopilotRessourcenAn()).toBe(false);
+    autopilotLeserSetzen(() => { throw new Error("x"); });
+    expect(autopilotRessourcenAn()).toBe(false);
   });
 });
 
