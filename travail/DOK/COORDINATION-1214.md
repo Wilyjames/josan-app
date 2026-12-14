@@ -38,3 +38,13 @@ En attente de la propriétaire : poses de hotfix-anzeige 8d41935037, josan-katal
 - ~07:25Z · CORRECTIONS de la propriétaire :
   · Lexoffice : « droit d'opposition 3 jours » → Freigabe automatique seulement après 72 Std. sans Einspruch, avertissement dès l'entrée dans le délai, préavis 24 Std. avant → AUTO-GELD.
   · « Tout ce qui est Projekte ne doit pas laufen automatiquement » → module Projekte (Projekte, Nachträge, LV/Tracker/Alarm, Abrufe, Baustellen-Register, Projekt-Dokumentation, LN-Versand de l'onglet Projekte) = HUMAIN partout ; au plus proposition/cloche à un profil. Transmis à AUTO (exclusion par domaine dans 120100/120200), AUTO-LN (lot 2 repassé en « mensch »), et vérification demandée à PLAN, TERRAIN, RES, VERW, KOMM. Question en suspens : LN anfordern / Erneut erinnern (module LN) restent s'ils ne touchent aucun objet Projekte.
+
+## ~07:35Z · ORDRE DE LA PROPRIÉTAIRE — phase suivante : LA CONSOLE
+« Continue d'abord et finis ce qui est en train d'être fait. Ensuite, tu fais la console avec tous les niveaux. Le but, c'était que tous les
+uploads et tout soit interconnecté. Je veux voir le jumeau numérique actif dans son plein potentiel dans l'application. »
+1. D'abord : finir les lots en cours (AUTO-*, HF-TEXTE), FUSION, pose prod (POSE-1214.md).
+2. Ensuite : UNE console d'autonomie (Digitaler Zwilling) — niveau 1 Vorschlag / 2 Warnung + Einspruchsfrist réglable / 3 automatisch,
+   par domaine ET par classe ; la propriétaire règle dans l'app, sans programmation. Serveur : paie figée à 1. Départs : Projekte 1,
+   Lexoffice 2 (3 Tage), Weitergabe 2 (3 Tage), reste 3. Le verrou serveur netz_motor_stufen_schutz (classé ⇒ ≤ 1) devient « ≤ niveau
+   de la console pour cette classe ». Tous les automatismes des domaines lisent leur niveau et leur délai dans cette console.
+3. Interconnexion : chaque upload / document / fait de chaque module alimente le jumeau (file unique de faits, Verlauf, Abläufe).
