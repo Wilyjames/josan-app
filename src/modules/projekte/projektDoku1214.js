@@ -387,7 +387,7 @@ export function dokuRechte({ darf, recht, drole }) {
 // ------------------------------------------------------------
 //  CE QUE L'ÉCRAN MONTRE — la règle « fidèle au plan ACTUEL, une seule version vivante, figé après signature ».
 // ------------------------------------------------------------
-const ohneStand = (i) => (i ? JSON.stringify({ ...i, stand: null, ergaenzung: null }) : "");
+const stabil = (v) => (Array.isArray(v) ? v.map(stabil) : v && typeof v === "object" ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, stabil(v[k])])) : v); const stabilText = (v) => (v === undefined ? "" : JSON.stringify(stabil(JSON.parse(JSON.stringify(v))))); const ohneStand = (i) => (i ? stabilText({ ...i, stand: null, ergaenzung: null }) : "");   /* AUTO-TERRAIN (14.12) : clés triées à toute profondeur (le jsonb du serveur les réordonne), tableaux dans l'ordre */
 /** Deux contenus sont-ils les mêmes (hors instant de calcul et hors ajouts tapés) ? */
 export const inhaltGleich = (a, b) => ohneStand(a) === ohneStand(b);
 
@@ -406,6 +406,6 @@ export function dokuAnsicht({ lebend = null, berechnet = null, ergaenzung = null
   const erg = ergaenzung || (lebend && lebend.inhalt && lebend.inhalt.ergaenzung) || { anmerkungen: "", anweisungen: "" };
   const inhalt = berechnet ? mitErgaenzung(berechnet, erg) : null;
   const veraltet = !!(lebend && inhalt && (!inhaltGleich(lebend.inhalt, inhalt)
-    || JSON.stringify(lebend.inhalt.ergaenzung || {}) !== JSON.stringify(inhalt.ergaenzung || {})));
+    || stabilText(lebend.inhalt.ergaenzung || {}) !== stabilText(inhalt.ergaenzung || {})));
   return { inhalt, eingefroren: false, veraltet, unterschreibbar: !!lebend && !veraltet };
 }
