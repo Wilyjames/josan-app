@@ -25,8 +25,8 @@ export const zrHotfix = (zr) => (zr && zr.key === "woche" && hotfixAnzeigeAn() ?
 const wochentag = (iso) => { const d = new Date(`${String(iso || "").slice(0, 10)}T12:00:00Z`); return Number.isNaN(d.getTime()) ? null : d.getUTCDay(); };
 /** La semaine en cours n'a aucun jour clos (on est lundi) : « woche » (ou « w:0 » du curseur Q6) devient la semaine d'avant. */
 export const wocheOhneTag = (zeitraum, heute) => hotfixAnzeigeAn() && (zeitraum === "woche" || zeitraum === "w:0") && wochentag(heute) === 1;
-/** Le réglage à calculer : « vorwoche » le lundi, sinon le réglage choisi tel quel. */
-export const zeitraumHotfix = (zeitraum, heute) => (wocheOhneTag(zeitraum, heute) ? "vorwoche" : zeitraum);
+/** Le réglage de DÉPART : « vorwoche » le lundi (le curseur s'y place, « › » / « Spätere Woche » mènent à la semaine en cours), sinon tel quel. */
+export const zeitraumHotfix = (zeitraum, heute) => (wocheOhneTag(zeitraum, heute) ? "vorwoche" : zeitraum); /** Le lundi, « vorwoche » EST la dernière semaine close : le curseur le dit, la phrase aussi (une fois). */ export const vorwocheZu = (zeitraum, heute) => hotfixAnzeigeAn() && zeitraum === "vorwoche" && wochentag(heute) === 1;
 /** La semaine ISO (KW) du jour `iso`. */
 export const kalenderwoche = (iso) => {
   const d = new Date(`${String(iso).slice(0, 10)}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + 3 - ((d.getUTCDay() + 6) % 7));

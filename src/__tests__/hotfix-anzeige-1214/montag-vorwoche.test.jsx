@@ -6,6 +6,10 @@
 //   ② AN, un mardi : la semaine en cours (jours clos), la phrase d'hier ;
 //   ③ AN : une tuile sans valeur est neutre (ni verte ni rouge), « — », « nicht gemessen » dit une fois ;
 //   ④ AUS (clé absente) : la vue d'avant, au caractère près (même balisage que sans ce correctif) ;
+//   ⑤ Q6 AN, un lundi AN : le curseur dit la semaine montrée (« KW 50 · 07.12.–13.12. · letzte abgeschlossene Woche »), jamais
+//     « KW 51 · diese Woche » au-dessus de chiffres de KW 50 ; « › » et « Diese Woche » mènent à la semaine en cours (KW 51) ;
+//   ⑦ Q2 AN : « Spätere Woche › » est actif et mène à KW 51 (clé AUS : grisé comme hier) ;
+//   ⑥ Q6 AUS-clé, un lundi : le curseur d'avant (« KW 51 · diese Woche »).
 //  Les deux modes du héros : Q6 (zwilling:q6_konzept_1213) allumé et éteint.  DONNÉES INVENTÉES (hotfix-regler-1213.welt.js).
 // ============================================================
 import { describe, it, expect, vi, afterEach } from "vitest";
@@ -70,3 +74,41 @@ for (const q6 of [false, true]) {
     });
   });
 }
+
+const regler = (html) => (/<span class="zqz-woche"[^>]*><b>([^<]*)<\/b><small>([^<]*)<\/small>/.exec(html) || []).slice(1);
+const knoepfe = (el, aus = []) => { if (!el || typeof el !== "object") return aus; if (Array.isArray(el)) { el.forEach((x) => knoepfe(x, aus)); return aus; } if (el.props && el.props["data-geste"]) aus.push(el.props); knoepfe(el.props && el.props.children, aus); return aus; };
+describe("Leitstand un lundi — le curseur Q6 dit la semaine montrée", () => {
+  const q6 = { [LS]: "an", [PREM]: "an", [Q6]: "an" };
+  it("⑤ AN : « KW 50 · 07.12.–13.12. » + « letzte abgeschlossene Woche », la ligne une fois, aucun « KW 51 »", async () => {
+    const html = await ansicht({ ...q6, [HF]: "an" }, MONTAG);
+    const [woche, klein] = regler(html);
+    expect(woche).toMatch(/^KW 50 · 07\.12\.?–13\.12\.?/);
+    expect(klein).toBe("letzte abgeschlossene Woche");
+    expect(html).not.toMatch(/KW 51 ·/);
+    expect(html.split(ZEILE)).toHaveLength(2);
+  });
+  it("⑤ bis : « › » et « Diese Woche » mènent à la semaine en cours (KW 51)", async () => {
+    await lade({ ...q6, [HF]: "an" }, MONTAG);
+    const { Zeitregler } = await import("../../modules/zwillingRegler/q6/Zeitregler.jsx");
+    const { wochenText } = await import("../../modules/zwillingRegler/q6/zeitraum.js");
+    const gesetzt = [];
+    const k = knoepfe(Zeitregler({ wert: "vorwoche", heute: MONTAG, zu: true, setzen: (x) => gesetzt.push(x) }));
+    k.find((x) => x["data-geste"] === "zeit-vor").onClick();
+    k.find((x) => x["data-geste"] === "zeit-heute").onClick();
+    expect(gesetzt).toEqual(["woche", "woche"]);
+    expect(wochenText("woche", MONTAG)).toMatch(/^KW 51 /);
+  });
+  it("⑦ Q2 AN : « Spätere Woche › » actif sous la clé (→ « woche » = KW 51), grisé sans elle", async () => {
+    const q2 = { ...q6, "zwilling:q2_konzept_1213": "an" };
+    const knopf = (html) => (/<button type="button" data-geste="spaeter"[^>]*>/.exec(html) || [""])[0];
+    expect(knopf(await ansicht({ ...q2, [HF]: "an" }, MONTAG))).not.toMatch(/disabled/);
+    expect(knopf(await ansicht(q2, MONTAG, null))).toMatch(/disabled/);
+    const { wocheSchritte, verfuegbareWochen } = await import("../../modules/zwillingRegler/q2/wocheNachspielen.js");
+    expect(wocheSchritte("vorwoche", MONTAG, verfuegbareWochen(["2026-12-07", "2026-12-14"], MONTAG)).spaeter).toBe("woche");
+  });
+  it("⑥ clé AUS : le curseur d'avant, « KW 51 · diese Woche »", async () => {
+    const [woche, klein] = regler(await ansicht(q6, MONTAG));
+    expect(woche).toMatch(/^KW 51 · 14\.12\.?–20\.12\.?/);
+    expect(klein).toBe("diese Woche");
+  });
+});

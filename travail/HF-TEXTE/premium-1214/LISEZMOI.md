@@ -23,5 +23,9 @@ Débordement 0, texte technique 0, select 0, input date 0. Connu et identique AU
 Mitteilungen … » (les 400 /notifications du banc) et la chaîne `zentrale-glied` défilante à 390.
 
 ## Reste ouvert
-- Le Zeitregler dit encore « KW 51 · diese Woche » au-dessus de chiffres de KW 50 (la phrase le dit ; le régleur n'est pas changé).
 - Les entrées dépliées montrent encore l'id brut (S31…) : hors de cette demande.
+
+## ② bis (16:10Z, retour DOK) — le curseur dit la semaine montrée — `kw50/` (390, clair/sombre, AUS/AN)
+- Sous la clé, le lundi, le Leitstand DÉMARRE sur « vorwoche » : curseur « KW 50 · 07.12.–13.12. · letzte abgeschlossene Woche »,
+  phrase une fois ; « › », « Diese Woche » et « Spätere Woche › » (actif) mènent à KW 51. Le mardi et clé AUS : rien ne change.
+- Fichiers : hotfixAnzeige1214.js (vorwocheZu), LeitstandPremium.jsx, q6/Zeitregler.jsx, q2/WocheNachspielen.jsx (prop `zu`, 0 ligne ajoutée).
