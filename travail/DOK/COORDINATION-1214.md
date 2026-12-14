@@ -25,5 +25,5 @@ GELD (1) Freigabe Lexoffice automatique (choix humain de la propriétaire 202612
 RES tickers serveur sous clé ; VERW garde-fou zwilling_ereignis_profile.
 
 ## PROD
-Rien posé ni allumé par DOK. Groupe 3 TERMINÉ par Z1 à 06:50:47Z (cmp IDENTIQUE f967c8e8…, carte 1580, 0 cloche) : plus aucun allumage en cours.
+Rien posé ni allumé par DOK. Groupe 3 TERMINÉ par Z1 à 06:50:47Z (cmp IDENTIQUE f967c8e8…, carte 1580, 0 cloche à +5 min) : les 13 clés oubliées sont toutes an ; confirmé par Z1 (bus 4bda0fbd55), aucune vérification DOK requise. Plus aucun allumage en cours nulle part.
 En attente de la propriétaire : poses de hotfix-anzeige 8d41935037, josan-katalog 0ab7d1d462, Dokumentation (après FUSION) ; contrôle du 20.12 (contenu inconnu chez DOK).
