@@ -1,0 +1,16 @@
+/* HOTFIX 14.12 · hotfix:tank_ma_premium_1214 — bornée sous [data-tank-premium="1214"] (posé seulement quand la clé est AN). */
+.maapp .mx-page[data-tank-premium="1214"]{gap:0.75rem}
+.maapp [data-tank-premium="1214"] .mx-card{padding:0.25rem 0 0.5rem}
+.maapp [data-tank-premium="1214"] .mx-sec-h{padding:0.875rem 1rem 0.375rem;align-items:center}
+.maapp [data-tank-premium="1214"] .mx-lead{margin:0.25rem 1rem 0.375rem;line-height:1.4}
+.maapp [data-tank-premium="1214"] .mx-sec-h .tkp-badge{margin-left:0.25rem;display:inline-flex;align-items:center;justify-content:center;min-width:1.5rem;height:1.5rem;padding:0 0.5rem;border-radius:999rem;background:var(--mx-gold-tief);color:var(--flaeche);font-size:var(--mx-fs-xs);font-weight:var(--mx-fw-stark);font-variant-numeric:tabular-nums;overflow:visible}
+.maapp [data-tank-premium="1214"] .tkp-hilfe{overflow-wrap:anywhere}
+.maapp [data-tank-premium="1214"] .mx-tkk{padding-top:0;padding-bottom:0.25rem}
+.maapp [data-tank-premium="1214"] .mx-tkv{display:inline-block;margin:0.25rem 1rem 0.625rem}
+.maapp [data-tank-premium="1214"] .tkp-still{color:var(--tx-muted);font-weight:500;cursor:default}
+.maapp [data-tank-premium="1214"] .tkp-zeile{display:flex;flex-wrap:wrap;align-items:baseline;gap:0.125rem 0.5rem;margin:0;padding:0.625rem 1rem;border:1px solid var(--linie);border-radius:var(--mx-r);background:transparent;font-size:var(--mx-fs-sm);color:var(--tx-muted);line-height:1.4;min-width:0}
+.maapp [data-tank-premium="1214"] .tkp-zeile b{color:var(--tinte);font-weight:var(--mx-fw-stark)}
+.maapp [data-tank-premium="1214"] .tkp-zeile small{font-size:var(--mx-fs-xs);color:var(--tx-muted)}
+.maapp [data-tank-premium="1214"] .tkp-zeile span{flex:1 1 100%;min-width:0;overflow-wrap:anywhere}
+/* l'en-tête collant (téléphone) : le contenu glisse dessous en fondu, plus d'ombre coupée net */
+@media (max-width:63.9375em){.maapp .mx-top[data-tank-premium="1214"]::after{content:"";position:absolute;left:0;right:0;top:100%;height:0.875rem;background:linear-gradient(var(--grund),color-mix(in srgb,var(--grund) 0%,transparent));pointer-events:none}}

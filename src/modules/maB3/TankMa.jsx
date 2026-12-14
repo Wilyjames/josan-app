@@ -14,7 +14,7 @@ import { statusInfo, anfrageZeitpunkt, belegFehlt, fahrtenDerAnfrage, fahrtenFre
 import { useMeineWoche } from "../kraftstoff/components/VerbrauchMeineWoche.jsx"; import { MeineKraftstoffWochen } from "../kraftstoff/components/KraftstoffDossier.jsx"; // M2.reste-non-fait : Wortlaut 523 ① (collé)
 import { meineWocheKacheln, kwLabel } from "../kraftstoff/meineWoche.js";
 import { tankUebersicht, anfrageTitel, anfrageBetrag, zurAnfrageScrollen } from "../kraftstoff/tankHeld.js";
-import Blatt from "./Blatt.jsx";
+import Blatt from "./Blatt.jsx"; import { tankPremiumAn, tankPremiumAttr, tankHilfe, TankLeerZeile } from "./tankPremium1214.jsx";   // HOTFIX 14.12 hotfix:tank_ma_premium_1214 (AUS : rien)
 import TankBlattKonto from "./TankBlattKonto.jsx";
 import TankBlattDetail from "./TankBlattDetail.jsx";
 import TankBlattBeleg from "./TankBlattBeleg.jsx";
@@ -46,7 +46,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
   const laedt = kf.laedt;
   const anfragen = useKaNummern(kf.anfragen || []);
   const u = tankUebersicht({ anfragen, saldo: kf.saldo, jetzt: new Date() });
-  const n = u.fehlt.length;
+  const n = u.fehlt.length; const P = tankPremiumAn();   // HOTFIX 14.12 : AUS = l'écran d'hier
   const mw = useMeineWoche({ me, name, sd });
   const kacheln = meineWocheKacheln(mw.z);
   const pruef = anfragen.find((x) => x.status === "eingereicht");
@@ -169,7 +169,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
           </div>
         </section>
   );
-  const woche = !mw.weeksQ.isLoading && (
+  const woche = P && !mw.weeksQ.isLoading && !mw.z ? <TankLeerZeile titel="Meine Woche · Kraftstoff" zusatz={kwLabel(mw.w && mw.w.weekTag)} text={wocheLead} /> : !mw.weeksQ.isLoading && (
         <section className="mx-card">
           <div className="mx-sec-h">
             <h3>
@@ -202,14 +202,14 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
           </p>
         </section>
   );
-  const wochenArchiv = <MeineKraftstoffWochen me={me} name={name} karte />;   // M2.reste-non-fait : Wortlaut 523 ① — AUS kraftstoff:wochen_archiv : rend null
+  const wochenArchiv = <MeineKraftstoffWochen me={me} name={name} karte leerZeile={P} />;   // M2.reste-non-fait : Wortlaut 523 ① — AUS kraftstoff:wochen_archiv : rend null
   const list = (
         <section className="mx-card" id="tk-liste">
           <div className="mx-sec-h">
             <h3>
               {"Meine Anfragen"}
             </h3>
-            <small>
+            <small className={P ? "tkp-badge" : undefined}>
               {anfragen.length}
             </small>
           </div>
@@ -272,12 +272,12 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
               );
             })}
           </div>
-          <p className="mx-lead" style={{ paddingBottom: "12px" }}>
-            {t04 ? "Neueste zuerst. Solange eine Anfrage nicht bearbeitet ist, kannst du sie korrigieren oder zurückziehen. Fragen dazu im Chat " : "Neueste zuerst. Eine gesendete Anfrage kann man nicht ändern. Fragen dazu im Chat "}
+          <p className={P ? "mx-lead tkp-hilfe" : "mx-lead"} style={P ? undefined : { paddingBottom: "12px" }}>
+            {P ? tankHilfe(t04) : t04 ? "Neueste zuerst. Solange eine Anfrage nicht bearbeitet ist, kannst du sie korrigieren oder zurückziehen. Fragen dazu im Chat " : "Neueste zuerst. Eine gesendete Anfrage kann man nicht ändern. Fragen dazu im Chat "}
             <b role="button" tabIndex={0} onClick={() => onTeam && onTeam("kraftstoff")} onKeyDown={tasteKlick(() => onTeam && onTeam("kraftstoff"))}>
               {"Kraftstoff"}
             </b>
-            {" in Team."}
+            {P ? "" : " in Team."}
           </p>
         </section>
   );
@@ -296,15 +296,15 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
               {u.saldo < 0 ? "Offene Differenz — wird mit der nächsten Freigabe verrechnet, sobald freigeschaltet." : "Kein offener Betrag."}
             </span>
           </button>
-          <button className="mx-tkv" data-a="tkKonto" onClick={() => setBlatt({ art: "konto" })}>
+          {P && !(kf.bewegungen || []).length ? <span className="mx-tkv tkp-still" aria-disabled="true">{"Verlauf: noch keine Buchung"}</span> : <button className="mx-tkv" data-a="tkKonto" onClick={() => setBlatt({ art: "konto" })}>
             {"Verlauf ansehen (" + (kf.bewegungen || []).length + ")"}
-          </button>
+          </button>}
         </section>
   );
   return (
     <div {...kfDesignAttr()}>
       {mitKopf && (
-      <header className="mx-top">
+      <header className="mx-top" {...tankPremiumAttr(P)}>
         <span className="mx-hi">
           <small>
             {kopfDatum()}
@@ -329,7 +329,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
         </button>
       </header>
       )}
-      <div className="mx-page">
+      <div className="mx-page" {...tankPremiumAttr(P)}>
         {buero ? (
           <>
             <div className="mx-col">
@@ -338,17 +338,17 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
               {list}
             </div>
             <div className="mx-col">
-              {woche}{wochenArchiv}
-              {konto}
+              {P ? konto : <>{woche}{wochenArchiv}</>}
+              {P ? <>{woche}{wochenArchiv}</> : konto}
             </div>
           </>
         ) : (
           <>
             {hero}
             {warn}
-            {woche}{wochenArchiv}
+            {P ? konto : <>{woche}{wochenArchiv}</>}
             {list}
-            {konto}
+            {P ? <>{woche}{wochenArchiv}</> : konto}
             <div style={{ height: "6px" }} />
           </>
         )}
