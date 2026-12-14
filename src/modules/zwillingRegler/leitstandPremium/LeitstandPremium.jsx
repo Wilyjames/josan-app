@@ -190,7 +190,7 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
                     {a.optionen.map((o, i) => i === 0
                       ? <ZpAktion key={`${o.text}:${i}`} data-geste="leitstand-option" disabled={!onGehZu} onClick={() => option(a, o, i)}>{tt(o.text)}</ZpAktion>
                       : <button key={`${o.text}:${i}`} type="button" className="zpl-knopf" data-geste="leitstand-option" title={onGehZu ? undefined : tt("Von hier aus lässt sich kein Bildschirm öffnen.")} disabled={!onGehZu} onClick={() => option(a, o, i)}>{tt(o.text)}</button>)}
-                  </div>
+                  </div>{ketteResteAn() ? <WirkungZeilen optionen={a.optionen} /> : null}{/* AUTO-LN #48 (concept:leitstand_kette_reste_1214) : AUS → rien */}
                 </li>
               ))}
             </ul>
@@ -228,9 +228,9 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
             ) : null}
           </section>
         </div>
-      </div>
+      </div>{ketteResteAn() ? <KetteResteKarte daten={daten} faelle={faelle} heute={heute} jetzt={jetzt} kette={kette} soll={soll} /> : null}{/* AUTO-LN #15 #26 #30 #54 #24 : AUS → rien */}
     {leitstandResteAn() ? <PremiumSeite daten={daten} heute={heute} von={r.fenster ? r.fenster.montag : ""} wahr={!!daten.wahr} jetzt={jetzt} /> : null}</Huelle>
   );
 }
-import { RegelSchleife } from "../q1Konzept/RegelSchleife.jsx";   // Q1 #3 (zwilling:q1_konzept_1213)
+import { RegelSchleife } from "../q1Konzept/RegelSchleife.jsx"; import { ketteResteAn } from "../ketteReste1214/schalter.js"; import KetteResteKarte, { WirkungZeilen } from "../ketteReste1214/KetteResteKarte.jsx";   // Q1 #3 (zwilling:q1_konzept_1213) · AUTO-LN groupe 2 (14.12, concept:leitstand_kette_reste_1214)
 import { leitstandResteAn } from "./resteSchalter.js"; import { PremiumDrill, PremiumSeite } from "../conceptReste/PremiumReste.jsx";
