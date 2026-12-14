@@ -10,6 +10,7 @@
 import { tt } from "../../i18n.js";
 import { zentraleBand, kontoBand, EIGENER_KOPF } from "./zentralen.js"; import { useModulBand, modulBandGlieder, enteteVueAn, enteteAlleAn, ENTETE_ALLE_VIEWS } from "./enteteModell.js"; function ZentraleBandModell(p) { return ZentraleBand({ ...p, mb: useModulBand(p.view) }); }   // n°1055 · ui:entete_modell_1123 : sous AN (3 vues), seul ce composant s'abonne ; AUS : aucun hook, la bande d'aujourd'hui
 import LinienIcon from "./LinienIcon.jsx"; import "./zentraleBand.css"; import { ueberlauf } from "./ueberlauf.js"; import { bereichZahl } from "./modulBereiche.js"; const bandGlieder = (mb) => modulBandGlieder(mb).map((g) => { const zahl = mb.zahlen ? bereichZahl(mb.bereiche, g.view, mb.zahlen, null, mb.da || (() => true)) : 0; return zahl > 0 ? { ...g, zahl } : g; });   // M9 C-3 (03.12) : `zahlen` optionnel du Ressort → pastille ; absent → les Glieder d'hier, à l'octet
+import { useHfTexte1214 } from "./hfTexte1214.js";   // hotfix 14.12 : « Std. », « Zwilling-Steuerung », pied du menu
 
 // REFONTE 11.2026 (canvas v32, Szene.dc.html) : le sigle du Ressort dans la pastille de gauche,
 // peint par la feuille (refonte/szene.js, attribut data-kurz) : aucun texte ajoute au DOM.
@@ -61,7 +62,8 @@ const zeigeAktiv = (el) => {
 // débordement est posé sur la bande (data-ueberlauf = start | mitte | ende), le fondu se met du côté qui déborde
 // (zentraleBand.css). Rien n'est posé quand tout tient (gemeinsam/ueberlauf.js).
 
-export default function ZentraleBand({ view, nav, go, konto = null, mb = undefined }) { if (mb === undefined && !konto && enteteVueAn(view)) return <ZentraleBandModell view={view} nav={nav} go={go} />;
+export default function ZentraleBand({ view, nav, go, konto = null, mb = undefined }) { useHfTexte1214(konto ? undefined : view);   // hotfix 14.12 : clé hotfix:texte_1214 (AUS : rien)
+  if (mb === undefined && !konto && enteteVueAn(view)) return <ZentraleBandModell view={view} nav={nav} go={go} />;
   // 04.11.2026 : « Mein Konto » trägt seine Zentrale — die Karten sind seine Abschnitte.
   const z0 = konto ? kontoBand(konto) : (zentraleBand(view, nav) || (mb && mb.zentrale) || null); const z = z0 && mb ? { ...z0, glieder: [...bandGlieder(mb), ...(z0.glieder || []).filter((g) => g.view !== view)] } : z0;   // n°1055 : sous AN, les Bereiche annoncés par l'écran deviennent les pastilles (modèle Personal)
   if (!z) return null;

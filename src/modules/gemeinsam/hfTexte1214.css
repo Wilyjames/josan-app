@@ -1,0 +1,11 @@
+/* HOTFIX 14.12 — clé client hotfix:texte_1214 (attribut html[data-hf-texte-1214], posé par hfTexte1214.js ; AUS : absent).
+   Défaut 3 : div.side-foot faisait 250 pour 248 de large, button.fs-btn et button.ui-ic 38 pour 32. La cause : la zone
+   de touche invisible (::after de navigation/zielZonen.css, cible 44 au tactile) dépasse la boîte à droite et en bas.
+   À la souris (pointer:fine : bureau 1440, 2560) cette zone n'a pas d'objet — la cible visible fait déjà 32, au-dessus
+   du minimum de 24 (WCAG 2.5.8) — et le pied du menu ne déborde plus. Au tactile (iPad, téléphone) elle reste entière. */
+@media (pointer: fine) {
+  html[data-hf-texte-1214] .side-foot .ui-tgl .ui-ic::after,
+  html[data-hf-texte-1214] .side-foot .fs-grp .fs-btn::after,
+  html[data-hf-texte-1214] .side-foot .side-out::after,
+  html[data-hf-texte-1214] .side-foot .jw .jw-knopf::after { content: none }
+}
