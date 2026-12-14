@@ -2,7 +2,7 @@
 import { describe, it, expect } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import fs from "node:fs";
-import { terrainKarteSicht, terrainHeuteLesen, terrainSchalterAnmelden, terrainSchalterBeschreibung } from "../autopilotTerrain.js";
+import { terrainKarteSicht, terrainHeuteLesen, terrainSchalterBeschreibung } from "../autopilotTerrain.js";
 import { AutopilotTerrainKarteAnsicht } from "../components/AutopilotTerrainKarte.jsx";
 
 const JETZT = Date.parse("2026-12-14T10:00:00Z");
@@ -35,11 +35,13 @@ describe("terrainKarteSicht", () => {
     expect(s.schalter).toBeUndefined();
     expect(renderToStaticMarkup(<AutopilotTerrainKarteAnsicht sicht={s} />)).not.toContain('role="switch"');
   });
-  it("accroche Selbstständigkeit : enregistrée si le module d'AUTO est là, rien sinon ; setzen refusé → { fehler }", async () => {
-    expect(await terrainSchalterAnmelden({})).toBe(false);
-    const reg = [];
-    expect(await terrainSchalterAnmelden({ x: async () => ({ selbstSchalterRegistrieren: (s) => reg.push(s) }) })).toBe(true);
-    expect(reg.map((s) => [s.id, s.bereich, s.titel])).toEqual([["terrain:eskalation_gf", "terrain", "Eskalation an die GF"]]);
+  it("accroche Selbstständigkeit : autopilotTerrain/selbst.js inscrit terrain:eskalation_gf ; setzen refusé → { fehler }", async () => {
+    const { selbstSchalterListe } = await import("../../zwillingRegler/selbst/selbst.js");
+    await import("../autopilotTerrain/selbst.js");
+    expect(selbstSchalterListe().filter((s) => s.id === "terrain:eskalation_gf").map((s) => [s.id, s.bereich, s.titel]))
+      .toEqual([["terrain:eskalation_gf", "terrain", "Eskalation an die GF"]]);
+    // la page d'AUTO la trouve par sa convention
+    expect(Object.keys(import.meta.glob("../../*/autopilot*/selbst.js")).filter((k) => k.endsWith("autopilotTerrain/selbst.js"))).toHaveLength(1);
     const b = terrainSchalterBeschreibung({ lesen: async () => false, setzen: async () => { throw new Error("42501"); } });
     expect(await b.lesen()).toBe(false);
     expect(await b.setzen(true)).toEqual({ fehler: "Nur die Geschäftsführung kann das einstellen." });

@@ -79,7 +79,7 @@ export async function terrainMeldungGfLesen(client = null) {
 
 // ── l'accroche sur la page Selbstständigkeit d'AUTO (INTERFACE-1214.md) : UN interrupteur, éteint par défaut, posé par
 //    la Geschäftsführung seule (le serveur juge : autopilot_terrain_1214_meldung_gf_setzen). Stockage, droit et trace
-//    restent ici. Le module d'AUTO est cherché sans import fixe : absent (branche seule), rien n'est enregistré.
+//    restent ici ; l'inscription elle-même est dans ./autopilotTerrain/selbst.js (chargé par la page d'AUTO).
 export const TERRAIN_SCHALTER = Object.freeze({
   id: "terrain:eskalation_gf",
   bereich: "terrain",
@@ -97,15 +97,3 @@ export function terrainSchalterBeschreibung({ lesen = terrainMeldungGfLesen, set
     },
   };
 }
-
-export async function terrainSchalterAnmelden(module = import.meta.glob("../zwillingRegler/selbst/selbst.js")) {
-  const laden = Object.values(module || {})[0];
-  if (typeof laden !== "function") return false;
-  try {
-    const m = await laden();
-    if (!m || typeof m.selbstSchalterRegistrieren !== "function") return false;
-    m.selbstSchalterRegistrieren(terrainSchalterBeschreibung());
-    return true;
-  } catch { return false; }
-}
-terrainSchalterAnmelden();
