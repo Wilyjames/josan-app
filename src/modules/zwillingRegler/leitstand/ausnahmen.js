@@ -9,8 +9,7 @@
 //   · Le CURSEUR : Vorwoche (rejouée), diese Woche (jours échus), nächste Woche (prévision : plan, Bestätigung).
 // ============================================================
 import { BEDINGUNGEN, GLIEDER } from "../stundenKette.js";
-import { hotfixAnzeigeAn } from "../../../lib/hotfixAnzeige1214.js";   // HOTFIX 14.12 ③
-import { stundenVoll } from "./ziele.js"; import { freieWoche, freiesFenster } from "../q2/wocheNachspielen.js";   // Z1 Q2 ligne 80
+import { hotfixAnzeigeAn } from "../../../lib/hotfixAnzeige1214.js"; import { stundenVoll } from "./ziele.js"; import { freieWoche, freiesFenster } from "../q2/wocheNachspielen.js";   // Z1 Q2 ligne 80   // HOTFIX 14.12 ③
 import { q1KonzeptAn, nachEngpass } from "../q1Konzept/q1Konzept.js";   // Q1 #47 (zwilling:q1_konzept_1213) : le goulot d'abord ; AUS : rien
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
@@ -156,8 +155,7 @@ export function montagVon(iso) { const d = new Date(`${String(iso).slice(0, 10)}
 export function zeitraumFenster(key, heute) {
   const mo = montagVon(heute); const frei = freieWoche(key, heute); if (frei) return freiesFenster(frei);   // Z1 Q2 ligne 80 : une semaine close quelconque, rejouée entière (AUS : null, la suite d'hier)
   if (key === "vorwoche") return { montag: plus(mo, -7), bis: plus(mo, -1), vorschau: false };
-  if (key === "naechste") return { montag: plus(mo, 7), bis: null, vorschau: true };
-  if (hotfixAnzeigeAn()) return { montag: mo, bis: plus(heute, -1), vorschau: false };   // HOTFIX 14.12 ③ : seuls les jours clos ; le lundi, rien n'est encore « perdu »
+  if (key === "naechste") return { montag: plus(mo, 7), bis: null, vorschau: true }; if (hotfixAnzeigeAn()) return { montag: mo, bis: plus(heute, -1), vorschau: false };   // HOTFIX 14.12 ③ : seuls les jours clos ; le lundi, rien n'est encore « perdu »
   return { montag: mo, bis: heute, vorschau: false };
 }
 

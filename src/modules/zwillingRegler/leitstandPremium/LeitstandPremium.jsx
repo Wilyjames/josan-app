@@ -22,8 +22,7 @@ import { leitstandPorten, refusText } from "../leitstand/laden.js";
 import { PremiumStil, Held, Kennzahl, Teil, Balken, Marke, Filter, Leer, Skelett } from "../premium/leitstandBausteine.jsx";
 import { Zp, ZpStatus, ZpAktion } from "../premium/Teile.jsx";
 import { NF, std, anteil } from "../premium/zahlen.js";
-import { hotfixAnzeigeAn, satzEnde, zrHotfix } from "../../../lib/hotfixAnzeige1214.js";   // HOTFIX 14.12 ④
-import { LEITSTAND_CSS } from "./stil.js";
+import { hotfixAnzeigeAn, satzEnde, zrHotfix } from "../../../lib/hotfixAnzeige1214.js"; import { LEITSTAND_CSS } from "./stil.js";   // HOTFIX 14.12 ④
 import { leitstandRechnen, heldSatz } from "./modell.js";
 import { q6An } from "../q6/schalter.js";
 import { faktenPrognose } from "../q6/prognose.js";

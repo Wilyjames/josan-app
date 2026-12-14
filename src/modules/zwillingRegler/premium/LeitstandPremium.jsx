@@ -7,8 +7,7 @@
 //     poids des profils, conditions (celles « in Ordnung » repliées).
 //  Un maillon non mesuré dit « nicht gemessen », jamais 0. Aucun <select>, aucun champ date.
 // ============================================================
-import { zrHotfix } from "../../../lib/hotfixAnzeige1214.js";   // HOTFIX 14.12 ③
-import { tt } from "../../../i18n.js";
+import { zrHotfix } from "../../../lib/hotfixAnzeige1214.js"; import { tt } from "../../../i18n.js";   // HOTFIX 14.12 ③
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { SOLL_QUELLEN, sollJeGlied, frische, frischeText } from "../stundenKette.js";
 import { REGEL_ANKER } from "../anker.js";
