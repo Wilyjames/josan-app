@@ -4,7 +4,7 @@
 -- seul l'Arbeitsunfall avait un canal direct vers la GF).
 -- =============================================================================
 -- CE QUE POSE CETTE MIGRATION (additive ; une des deux clés absente = AUS = l'app d'hier, bit pour bit) :
---  ① public.autopilot_verwaltung_an() — vrai seulement si read_from["autopilot:verwaltung_1214"] = "an" ET la clé
+--  ① public.autopilot_verwaltung_an() — vrai seulement si read_from["autopilot:verw_1214"] = "an" ET la clé
 --    maîtresse read_from["zwilling:autopilot_1214"] = "an". Exécutable par personne d'autre que service_role.
 --  ② zwilling_ereignis_profile / _titel NE SONT PAS redéfinies : le banc concept-reste-1213 garde que 20261213170000 est la
 --    dernière à les poser (garde-fou, non contourné). La sorte « sicherheitsrisiko » a donc sa porte à elle (③), qui écrit
@@ -22,14 +22,14 @@
 --  un compte du bureau, clé ein_zustand) ; REVOKE public, anon. Aucune table neuve. Aucun DELETE. Aucune table de paie lue.
 -- INVERSE : supabase/rollback/20261214180000_autopilot_verwaltung_sicherheitsrisiko_inverse.sql
 -- BANC : src/modules/verwaltung/__tests__/autopilot-verw-1214-pglite.test.js
--- Fiche : docs/schalter/autopilot-verwaltung-1214.md
+-- Fiche : docs/schalter/autopilot-verw-1214.md
 -- =============================================================================
 
 -- ① la garde du domaine -------------------------------------------------------------------------------------------------
 create or replace function public.autopilot_verwaltung_an()
 returns boolean language sql stable security definer set search_path = '' as $$
-  select coalesce((select c.value ->> 'autopilot:verwaltung_1214' from public.app_config c where c.key = 'read_from'), '') = 'an'
-     and coalesce((select c.value ->> 'zwilling:autopilot_1214' from public.app_config c where c.key = 'read_from'), '') = 'an';
+  select public.autopilot_darf('verw', 1)   -- le lecteur unique d'AUTO (20261214120400) : maîtresse ∧ clé du domaine ; niveau ≥ 1 = toujours (l'alarme §12 est hors niveaux)
+     and coalesce((select c.value ->> 'autopilot:verw_1214' from public.app_config c where c.key = 'read_from'), '') = 'an';   -- même lecture, écrite en clair (T12 / ETAT-CIBLE)
 $$;
 revoke all on function public.autopilot_verwaltung_an() from public, anon, authenticated;
 grant execute on function public.autopilot_verwaltung_an() to service_role;
@@ -82,6 +82,6 @@ begin
 end;
 $$;
 comment on function public.verw_sicherheitsrisiko_melden(text, text) is
-  'Z1 AUTO-VERW (14.12.2026) : alarme « Sicherheitsrisiko » directe à la GF (fait rouge + cloche kritisch, plafond 3/jour/destinataire, trace automatisch), sous autopilot:verwaltung_1214 + zwilling:autopilot_1214. AUS = 55000.';
+  'Z1 AUTO-VERW (14.12.2026) : alarme « Sicherheitsrisiko » directe à la GF (fait rouge + cloche kritisch, plafond 3/jour/destinataire, trace automatisch), sous autopilot:verw_1214 + zwilling:autopilot_1214. AUS = 55000.';
 revoke all on function public.verw_sicherheitsrisiko_melden(text, text) from public, anon;
 grant execute on function public.verw_sicherheitsrisiko_melden(text, text) to authenticated, service_role;

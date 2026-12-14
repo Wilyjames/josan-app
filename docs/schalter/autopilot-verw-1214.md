@@ -1,8 +1,8 @@
-# autopilot:verwaltung_1214 — Autopilot « Verwaltung & Konformität » (Z1 AUTO-VERW, 14.12.2026)
+# autopilot:verw_1214 — Autopilot « Verwaltung & Konformität » (Z1 AUTO-VERW, 14.12.2026)
 
 Ordre de la propriétaire : tout le système tourne seul, von allein, sauf la paie.
 
-- **Clé** : `read_from["autopilot:verwaltung_1214"] = "an"`, et seulement avec la clé maîtresse
+- **Clé** : `read_from["autopilot:verw_1214"] = "an"`, et seulement avec la clé maîtresse
   `read_from["zwilling:autopilot_1214"] = "an"` (posée par AUTO). Les deux AUS = l'app d'aujourd'hui, bit pour bit.
 - **Lue côté serveur** par `public.autopilot_verwaltung_an()` (20261214180000) ; côté client par
   `src/modules/verwaltung/autopilot/schalter.js` (`autopilotVerwAn`).

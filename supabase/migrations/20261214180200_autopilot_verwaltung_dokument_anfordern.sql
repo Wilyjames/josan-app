@@ -11,7 +11,7 @@
 --  publiée. Cette migration ne pose donc QUE le calcul, sans écriture, sans pg_cron, appelé par personne.
 -- CE QUE POSE CETTE MIGRATION (additive) :
 --  public.verw_dokument_anfordern_soll(p_jetzt) — LECTURE SEULE (stable) :
---    · garde du domaine (autopilot:verwaltung_1214 + zwilling:autopilot_1214) fausse → {lauf:"aus"} AVANT toute lecture ;
+--    · garde du domaine (autopilot:verw_1214 + zwilling:autopilot_1214) fausse → {lauf:"aus"} AVANT toute lecture ;
 --      source illisible → {lauf:"quelle_unlesbar"} ;
 --    · la règle est CELLE du serveur d'aujourd'hui : chaque ligne de dok_ablauf_ma_soll (document maßgeblich, palier franchi
 --      ou expiré, MA existant) — aucune seconde règle ;
@@ -58,5 +58,5 @@ begin
   return jsonb_build_object('lauf', 'gerechnet', 'soll', v_soll);
 end $$;
 comment on function public.verw_dokument_anfordern_soll(timestamptz) is
-  'Z1 AUTO-VERW (14.12.2026) : documents de MA à réclamer (règle dok_ablauf_ma_soll), une ligne par (document, échéance) avec la Frist proposée. Lecture seule, appelée par personne ; pour l''étape nachweis_ablauf#1 exécutée par la main du Netz, via l''interface d''AUTO (décision DOK 14.12). Sous autopilot:verwaltung_1214 + zwilling:autopilot_1214 ; AUS = rien lu.';
+  'Z1 AUTO-VERW (14.12.2026) : documents de MA à réclamer (règle dok_ablauf_ma_soll), une ligne par (document, échéance) avec la Frist proposée. Lecture seule, appelée par personne ; pour l''étape nachweis_ablauf#1 exécutée par la main du Netz, via l''interface d''AUTO (décision DOK 14.12). Sous autopilot:verw_1214 + zwilling:autopilot_1214 ; AUS = rien lu.';
 revoke all on function public.verw_dokument_anfordern_soll(timestamptz) from public, anon, authenticated, service_role;

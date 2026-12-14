@@ -1,6 +1,6 @@
 // ============================================================
 //  Z1 · AUTO-VERW (14.12.2026) — « Sicherheitsrisiko » : le panneau de la Geschäftsführung (modèle : UnfallAlarm).
-//  Composant EXTERNE : teste les clés (autopilot:verwaltung_1214 + zwilling:autopilot_1214) et le profil destinataire,
+//  Composant EXTERNE : teste les clés (autopilot:verw_1214 + zwilling:autopilot_1214) et le profil destinataire,
 //  rend null sinon ; INTERNE : lit la file unique déjà tenue par l'app (aucune lecture neuve, une relecture au montage).
 // ============================================================
 import { useEffect, useMemo, useSyncExternalStore } from "react";

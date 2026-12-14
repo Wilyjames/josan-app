@@ -67,7 +67,7 @@ export function useTitulare(an = true) {
 export const STOERUNGEN = Object.freeze({
   sperrpause: { titel: "Sperrpause entfällt", objektArt: "schicht", hinweis: "Einsatzleitung, Projektleitung, Fahrgemeinschaft, Unterkunft und LN werden benachrichtigt." },
   panne: { titel: "Panne am Fahrzeug", objektArt: "fahrzeug", hinweis: "Fuhrpark, Einsatzleitung und Fahrgemeinschaft werden benachrichtigt." },
-  // Z1 AUTO-VERW (14.12) concept §12 : l'alarme directe à la GF ; seulement clés autopilot:verwaltung_1214 + zwilling:autopilot_1214 AN
+  // Z1 AUTO-VERW (14.12) concept §12 : l'alarme directe à la GF ; seulement clés autopilot:verw_1214 + zwilling:autopilot_1214 AN
   sicherheitsrisiko: { titel: "Sicherheitsrisiko", objektArt: "schicht", hinweis: "Geht sofort direkt an die Geschäftsführung, mit Glocke.", autopilot: true },
 });
 const REF_OK = /^[A-Za-z0-9_:.#|-]{1,120}$/;

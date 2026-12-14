@@ -20,7 +20,7 @@ const MIGRATION = "20261214180200_autopilot_verwaltung_dokument_anfordern.sql";
 const lies = (f) => fs.readFileSync(path.join(process.cwd(), f), "utf8");
 const MIG = lies(`supabase/migrations/${MIGRATION}`);
 const INV = `supabase/rollback/${MIGRATION.replace(".sql", "_inverse.sql")}`;
-const AN = { "autopilot:verwaltung_1214": "an", "zwilling:autopilot_1214": "an" };
+const AN = { "autopilot:verw_1214": "an", "zwilling:autopilot_1214": "an" };
 const MA = KONTEN.ma.maId;
 const TYPEN = [{ id: "t1", name: "Bahnarzt", warnungTage: [60, 30, 7] }];
 const DOK = (ablaufAm, id = "dv1") => ({ id, mitarbeiterId: MA, typId: "t1", ablaufAm, createdAt: "2026-10-01", pruefung: { status: "geprueft" } });
@@ -56,7 +56,7 @@ describe("① le fichier", () => {
 describe("② AUS", () => {
   it("une clé manque : aus", async () => {
     await verwaltung([DOK("2026-12-20")]);
-    for (const o of [{}, { "autopilot:verwaltung_1214": "an" }, { "zwilling:autopilot_1214": "an" }]) {
+    for (const o of [{}, { "autopilot:verw_1214": "an" }, { "zwilling:autopilot_1214": "an" }]) {
       await schalter(o); expect((await rechne("2026-12-14T08:00:00Z")).lauf, J(o)).toBe("aus");
     }
   });

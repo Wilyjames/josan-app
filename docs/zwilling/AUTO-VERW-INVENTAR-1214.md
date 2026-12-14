@@ -1,7 +1,7 @@
 # AUTO-VERW · Inventaire « Verwaltung & Konformität » (Z1, 14.12.2026)
 
 Ordre de la propriétaire : tout le système tourne seul, von allein, sauf la paie.
-Clé du domaine : `autopilot:verwaltung_1214` (et la clé maîtresse `zwilling:autopilot_1214`). Fiche : `docs/schalter/autopilot-verwaltung-1214.md`.
+Clé du domaine : `autopilot:verw_1214` (et la clé maîtresse `zwilling:autopilot_1214`). Fiche : `docs/schalter/autopilot-verw-1214.md`.
 
 Remarque de lecture : dans ce domaine, tout ce qui tourne côté serveur aujourd'hui se limite à **sonner une cloche**, sous une clé `read_from` et l'horloge `waechter_uhr.aktiv`. Plusieurs modules écrivent qu'ils le font exprès (« il propose, il n'ordonne pas », QM, Wortlaut 287 ; « Rien ne démarre sans oui », chaîne Erneuerung). Les automatiser revient donc à revenir sur un choix assumé de la propriétaire : c'est son ordre du 14.12 qui le décide. Aucune ligne `eig=true` du catalogue n'appartient à ce domaine.
 

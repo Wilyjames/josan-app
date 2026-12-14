@@ -504,7 +504,7 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
     { jetzt: new Date().toISOString(), aufschuebe: ko ? ko.entscheidungAufschuebe : null }), effektPlan);
 
   return (
-    <div className="kf-lt ko-schirm ko-gfcockpit"><UnfallAlarm drole={akteur} /><SicherheitsAlarm drole={akteur} />{/* Z1 AUTO-VERW (14.12) : Alarm Sicherheitsrisiko direkt an die GF, Schalter autopilot:verwaltung_1214 + zwilling:autopilot_1214 (AUS : rien) */}{/* Z1 F5b (13.12) : Alarm Arbeitsunfall an die GF (eine Kette nur, GfKette HF3), Schalter zwilling:modul_verhalten_1213 (AUS : rien) */}
+    <div className="kf-lt ko-schirm ko-gfcockpit"><UnfallAlarm drole={akteur} /><SicherheitsAlarm drole={akteur} />{/* Z1 AUTO-VERW (14.12) : Alarm Sicherheitsrisiko direkt an die GF, Schalter autopilot:verw_1214 + zwilling:autopilot_1214 (AUS : rien) */}{/* Z1 F5b (13.12) : Alarm Arbeitsunfall an die GF (eine Kette nur, GfKette HF3), Schalter zwilling:modul_verhalten_1213 (AUS : rien) */}
       <GfKette kompass={kompass} akteur={akteur} oeffne={oeffne} /><section className="sec" data-anker="kompass-gfcockpit">
         <div className="sec-b">
           <Kompass kompass={kompass} titel="Kompass"

@@ -20,7 +20,7 @@ const MIGRATION = "20261214180100_autopilot_verwaltung_nk_fristen.sql";
 const lies = (f) => fs.readFileSync(path.join(process.cwd(), f), "utf8");
 const MIG = lies(`supabase/migrations/${MIGRATION}`);
 const INV = `supabase/rollback/${MIGRATION.replace(".sql", "_inverse.sql")}`;
-const AN = { "autopilot:verwaltung_1214": "an", "zwilling:autopilot_1214": "an" };
+const AN = { "autopilot:verw_1214": "an", "zwilling:autopilot_1214": "an" };
 let W;
 const q = async (sql, p) => (await W.query(sql, p)).rows;
 const schalter = (o) => q(`insert into public.app_config (key, value) values ('read_from', $1::jsonb) on conflict (key) do update set value = excluded.value`, [J(o)]);
@@ -72,7 +72,7 @@ describe("① le fichier", () => {
 describe("② AUS et source", () => {
   it("une clé manque : aus ; registre illisible : quelle_unlesbar", async () => {
     await register(NK());
-    for (const o of [{}, { "autopilot:verwaltung_1214": "an" }, { "zwilling:autopilot_1214": "an" }]) {
+    for (const o of [{}, { "autopilot:verw_1214": "an" }, { "zwilling:autopilot_1214": "an" }]) {
       await schalter(o); expect((await rechne("2026-12-14T08:00:00Z")).lauf, J(o)).toBe("aus");
     }
     await schalter(AN);

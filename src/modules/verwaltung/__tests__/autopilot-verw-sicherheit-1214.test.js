@@ -6,11 +6,11 @@ import { sicherheitsrisikoMelden, sicherheitBefund } from "../autopilot/sicherhe
 import { STOERUNGEN, stoerungMelden } from "../../zwillingRegler/conceptReste/reglerReste.js";
 
 afterEach(() => F._readFromFuerBank({}));
-const AN = { "autopilot:verwaltung_1214": "an", "zwilling:autopilot_1214": "an" };
+const AN = { "autopilot:verw_1214": "an", "zwilling:autopilot_1214": "an" };
 
 describe("AUTO-VERW · clés", () => {
   it("les DEUX clés, sinon AUS", () => {
-    for (const o of [{}, { "autopilot:verwaltung_1214": "an" }, { "zwilling:autopilot_1214": "an" }, { ...AN, "zwilling:autopilot_1214": "aus" }]) {
+    for (const o of [{}, { "autopilot:verw_1214": "an" }, { "zwilling:autopilot_1214": "an" }, { ...AN, "zwilling:autopilot_1214": "aus" }]) {
       F._readFromFuerBank(o); expect(autopilotVerwAn(), JSON.stringify(o)).toBe(false);
     }
     F._readFromFuerBank(AN); expect(autopilotVerwAn()).toBe(true);

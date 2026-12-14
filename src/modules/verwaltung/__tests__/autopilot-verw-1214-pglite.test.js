@@ -18,7 +18,7 @@ const MIGRATION = "20261214180000_autopilot_verwaltung_sicherheitsrisiko.sql";
 const lies = (f) => fs.readFileSync(path.join(process.cwd(), f), "utf8");
 const MIG = lies(`supabase/migrations/${MIGRATION}`);
 const INV = `supabase/rollback/${MIGRATION.replace(".sql", "_inverse.sql")}`;
-const VW = "autopilot:verwaltung_1214";
+const VW = "autopilot:verw_1214";
 const MASTER = "zwilling:autopilot_1214";
 const ZU = "zwilling:ein_zustand_1213";
 let W;

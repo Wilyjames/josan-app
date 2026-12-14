@@ -1,6 +1,6 @@
 // ============================================================
 //  Z1 · AUTO-VERW (14.12.2026) — LE CANAL D'ALARME « Sicherheitsrisiko » vers la Geschäftsführung (concept §12).
-//  Clé autopilot:verwaltung_1214 + clé maîtresse zwilling:autopilot_1214 ; AUS : rien n'est lu, rien n'est écrit.
+//  Clé autopilot:verw_1214 + clé maîtresse zwilling:autopilot_1214 ; AUS : rien n'est lu, rien n'est écrit.
 //   · sicherheitsrisikoMelden : la porte serveur verw_sicherheitsrisiko_melden (fait rouge dans la file unique, adressé
 //     à la GF seule ; cloche « kritisch » à dispo:chefin, plafonnée ; trace « automatisch » au Verlauf) ;
 //   · sicherheitBefund        : règle PURE du panneau de la GF (modèle : unfallBefund) — chaque Sicherheitsrisiko ouvert

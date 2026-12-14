@@ -10,7 +10,7 @@
 --  publiée. Cette migration ne pose donc QUE le calcul, sans écriture, sans pg_cron, appelé par personne.
 -- CE QUE POSE CETTE MIGRATION (additive) :
 --  public.verw_nk_offene_schritte(p_jetzt) — LECTURE SEULE (stable), même règle que nkOffeneSchritte :
---    · garde du domaine (autopilot:verwaltung_1214 + zwilling:autopilot_1214) fausse → {lauf:"aus"} AVANT toute lecture ;
+--    · garde du domaine (autopilot:verw_1214 + zwilling:autopilot_1214) fausse → {lauf:"aus"} AVANT toute lecture ;
 --    · registre illisible → {lauf:"quelle_unlesbar"} ;
 --    · dossier ouvert (sans abschluss) ; mesure vivante (sans zurueckgezogenAm), non déclarée faite (gemeldetAm vide),
 --      Frist (jour) < aujourd'hui (jour de Berlin) → « frist_ueberschritten » {nk, massnahme, frist} ;
@@ -64,5 +64,5 @@ begin
   return jsonb_build_object('lauf', 'gerechnet', 'frist_ueberschritten', v_fristen, 'wirksamkeit_offen', v_wirksam);
 end $$;
 comment on function public.verw_nk_offene_schritte(timestamptz) is
-  'Z1 AUTO-VERW (14.12.2026) : NK — mesures en retard et efficacité à vérifier, calculées au serveur (jumeau de nkOffeneSchritte / règles nk_frist_ueberschritten, nk_wirksamkeit_offen). Lecture seule, sans nom, appelée par personne ; le Netz la lira par l''interface d''AUTO (décision DOK 14.12). Sous autopilot:verwaltung_1214 + zwilling:autopilot_1214 ; AUS = rien lu.';
+  'Z1 AUTO-VERW (14.12.2026) : NK — mesures en retard et efficacité à vérifier, calculées au serveur (jumeau de nkOffeneSchritte / règles nk_frist_ueberschritten, nk_wirksamkeit_offen). Lecture seule, sans nom, appelée par personne ; le Netz la lira par l''interface d''AUTO (décision DOK 14.12). Sous autopilot:verw_1214 + zwilling:autopilot_1214 ; AUS = rien lu.';
 revoke all on function public.verw_nk_offene_schritte(timestamptz) from public, anon, authenticated, service_role;
