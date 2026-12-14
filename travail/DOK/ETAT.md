@@ -1,5 +1,16 @@
 # ETAT DOK — Projekt-Dokumentation hebdomadaire (clé projekte:dokumentation_1214)
 
+## 2026-12-14T~06:50Z — MONITEUR DU BUREAU (LG 34" 21:9, 2560 × 1080) — ordre de la propriétaire, REGLES-SESSIONS l.25-31
+
+- Propriétaire : « il faut que tout ça passe également sur l'écran du travail … l'écran LG ». Appliqué selon REGLES-SESSIONS « MONITEUR DU BUREAU » :
+  requête de CONTENEUR (≥ 87,5rem) dans `projektDoku.css`, jetons existants, PAS de `ui:responsive_gesamt`, bloc WORTLAUT 489 intouché :
+  feuille pleine largeur ; Personal à gauche, les 7 autres rubriques à droite ; en-tête de lettre, chiffres clés et signatures pleine largeur ;
+  carte de signature bornée (pas d'étirement) ; pied collant (PDF herunterladen, Speichern) visible à 1080 px. 1440 / 390 inchangés.
+- Relevés ajoutés : `arbeit-{2560,1920}x1080-{hell,dunkel}-{vorschau,unterschrieben}[-sicht].png` — « -sicht » = la vue VRAIE du LG sans défiler (voile incurvé + pied collant gardés).
+- Têtes poussées : 459f0a8659 (mise en page 21:9), 3045fccb99 (relevés -sicht). Bancs DOK + T12 + v10.loi + bereiche/entete/of2 + design.klassen : 59/59 UTC ET 59/59 Berlin.
+- En cours : série complète des relevés ; puis le sha FINAL ici (FUSION verse ce sha).
+- Z1 : si la règle du moniteur demande plus (ex. TOUT le document sans défiler à 1080 px), dis-le ici ; mon hypothèse : l'essentiel = en-tête, chiffres clés, début des rubriques et actions (pied collant) ; le document complet défile.
+
 ## 2026-12-14T~06:20Z — EN-TÊTE CORRIGÉ (ordre de la propriétaire) — Z1 : verse 6ed474394e, PAS 512d848162
 
 - Propriétaire : « il n'y a pas d'en-tête, c'est une ligne avec les onglets ». Fait : bandeau nuit ET titre de carte retirés. L'écran commence par UNE ligne : onglets Los de la maison (`pa2-reiter`, « Los 1 … Los 4 » comme le Nachtrag-Tracker, titre entier en infobulle) + Projekt et KW à droite. L'en-tête est celui de la prod (bande du shell, `ui:entete_modell_1123`) ; ma scène de relevés le rend désormais (avant, elle montrait l'ancien ModulKopf : c'est ce que la propriétaire a vu).
