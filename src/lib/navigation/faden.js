@@ -13,7 +13,7 @@
 //  groupe.
 // ============================================================
 import { isoWeek, revDate } from "../dates.js";
-import { ohneKlammer } from "../menue.js";
+import { ohneKlammer } from "../menue.js"; import { eintragWort } from "../navOrdnungPremium1214.js";
 
 /** « KW 41 » pour un lundi (le mot « KW » traduit par l'appelant) ; "" quand la date ne se lit pas. */
 export function kwText(montag, wort = "KW") {
@@ -38,7 +38,7 @@ export function fadenBauen({ navg = [], view = "", woche = "", sache = null } = 
       teile.push({ art: "gruppe", text: String(g[0]), wert: String(g[0]) });
       // Le nom tel que le menu l'affiche : sans la parenthèse, qui vit dans
       // l'infobulle de l'entrée (règle ⑥ du menu).
-      teile.push({ art: "schirm", text: ohneKlammer(it[1]).name, wert: view });
+      teile.push({ art: "schirm", text: ohneKlammer(eintragWort(view, it[1])).name, wert: view });   // hotfix 14.12 : nav:ordnung_premium_1214 (AUS : le libellé de NAVG)
       break;
     }
   }

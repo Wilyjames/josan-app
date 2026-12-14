@@ -1,0 +1,114 @@
+[
+ {
+  "an": false,
+  "breite": 1440,
+  "sombre": false,
+  "datei": "aus-mitarbeiter-1440-hell.png",
+  "menue": [
+   "Heute",
+   "Plan",
+   "Stunden",
+   "Team",
+   "Tank",
+   "Material"
+  ]
+ },
+ {
+  "an": false,
+  "breite": 1440,
+  "sombre": true,
+  "datei": "aus-mitarbeiter-1440-dunkel.png",
+  "menue": [
+   "Heute",
+   "Plan",
+   "Stunden",
+   "Team",
+   "Tank",
+   "Material"
+  ]
+ },
+ {
+  "an": false,
+  "breite": 390,
+  "sombre": false,
+  "datei": "aus-mitarbeiter-390-hell.png",
+  "menue": [
+   "Heute",
+   "Plan",
+   "Stunden",
+   "Team",
+   "Tank",
+   "Material"
+  ]
+ },
+ {
+  "an": false,
+  "breite": 390,
+  "sombre": true,
+  "datei": "aus-mitarbeiter-390-dunkel.png",
+  "menue": [
+   "Heute",
+   "Plan",
+   "Stunden",
+   "Team",
+   "Tank",
+   "Material"
+  ]
+ },
+ {
+  "an": true,
+  "breite": 1440,
+  "sombre": false,
+  "datei": "an-mitarbeiter-1440-hell.png",
+  "menue": [
+   "Heute",
+   "Plan",
+   "Stunden",
+   "Team",
+   "Tank",
+   "Material"
+  ]
+ },
+ {
+  "an": true,
+  "breite": 1440,
+  "sombre": true,
+  "datei": "an-mitarbeiter-1440-dunkel.png",
+  "menue": [
+   "Heute",
+   "Plan",
+   "Stunden",
+   "Team",
+   "Tank",
+   "Material"
+  ]
+ },
+ {
+  "an": true,
+  "breite": 390,
+  "sombre": false,
+  "datei": "an-mitarbeiter-390-hell.png",
+  "menue": [
+   "Heute",
+   "Plan",
+   "Stunden",
+   "Team",
+   "Tank",
+   "Material"
+  ]
+ },
+ {
+  "an": true,
+  "breite": 390,
+  "sombre": true,
+  "datei": "an-mitarbeiter-390-dunkel.png",
+  "menue": [
+   "Heute",
+   "Plan",
+   "Stunden",
+   "Team",
+   "Tank",
+   "Material"
+  ]
+ }
+]

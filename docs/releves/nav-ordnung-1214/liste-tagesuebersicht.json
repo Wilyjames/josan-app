@@ -1,0 +1,70 @@
+[
+ {
+  "an": false,
+  "p": "chefin",
+  "ok": true,
+  "datei": "aus-chefin-1440-tagesuebersicht.png",
+  "oben": "Cockpit",
+  "faden": [
+   "Disposition",
+   "›Cockpit"
+  ],
+  "titel": [
+   "Disposition"
+  ],
+  "bande": [
+   "CockpitDer Tag auf einen Blick: Einsätze, Warnungen, Bestäti"
+  ]
+ },
+ {
+  "an": false,
+  "p": "master",
+  "ok": true,
+  "datei": "aus-master-1440-tagesuebersicht.png",
+  "oben": "Cockpit",
+  "faden": [
+   "Disposition",
+   "›Cockpit"
+  ],
+  "titel": [
+   "Disposition"
+  ],
+  "bande": [
+   "CockpitDer Tag auf einen Blick: Einsätze, Warnungen, Bestäti"
+  ]
+ },
+ {
+  "an": true,
+  "p": "chefin",
+  "ok": true,
+  "datei": "an-chefin-1440-tagesuebersicht.png",
+  "oben": "Tagesübersicht",
+  "faden": [
+   "Disposition",
+   "›Tagesübersicht"
+  ],
+  "titel": [
+   "Disposition"
+  ],
+  "bande": [
+   "TagesübersichtDer Tag auf einen Blick: Einsätze, Warnungen, "
+  ]
+ },
+ {
+  "an": true,
+  "p": "master",
+  "ok": true,
+  "datei": "an-master-1440-tagesuebersicht.png",
+  "oben": "Tagesübersicht",
+  "faden": [
+   "Disposition",
+   "›Tagesübersicht"
+  ],
+  "titel": [
+   "Disposition"
+  ],
+  "bande": [
+   "TagesübersichtDer Tag auf einen Blick: Einsätze, Warnungen, "
+  ]
+ }
+]
