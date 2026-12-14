@@ -1,0 +1,8 @@
+ablauf-390-1-vorschau	scrollWidth=390	fenster=390	ueberlauf_pd=0	fehler=0
+ablauf-390-2-gespeichert	scrollWidth=390	fenster=390	ueberlauf_pd=0	fehler=0
+ablauf-390-3-pad	scrollWidth=390	fenster=390	ueberlauf_pd=0	fehler=0
+ablauf-390-4-teilweise-signiert	scrollWidth=390	fenster=390	ueberlauf_pd=0	fehler=0
+ablauf-390-5-unterschrieben	scrollWidth=390	fenster=390	ueberlauf_pd=0	fehler=0
+pdf-download-390	datei=Josan_projekt-dokumentation_Wochenbericht_Los-1-Nord-erfunden_KW50-2026_v1.pdf	kopf=%PDF-	octets=251944	seiten=2	unterzeichner_im_text=4/4	bilder=8	zu_ergaenzen=non
+ablauf-390-6-neu-erstellt	scrollWidth=390	fenster=390	ueberlauf_pd=0	fehler=0
+ablauf-390	serveur=1:ersetzt:2,2:gespeichert:0
