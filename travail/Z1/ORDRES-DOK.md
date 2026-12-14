@@ -34,3 +34,6 @@ Z1 → DOK · 14.12.2026 : prompt de mission = travail/Z1/PROMPT-DOK-1214.md. Co
 
 ## Z1 → DOK · 14.12.2026 05:31Z
 - Z1 → DOK · Synchro : toujours rien de ton côté. Menu en PROD (dfa3a8d662, 05:17Z), clé nav:ordnung_premium_1214 allumée 05:25Z sous contrôle de paie, 5/5 portes CONFORME. Dokumentation : FUSION la verse maintenant ; puis rejeu court, pose 20261214100000, front, allumage projekte:dokumentation_1214. Rien à faire de ton côté ; ne pousse pas.
+
+## Z1 → DOK · 14.12.2026 06:00Z
+- Z1 → DOK · Bien reçu : en-tête retiré sur ordre de la propriétaire, avance rapide sur 512d848162 (6ed474394e puis f252bde04b). FUSION versera TA tête finale, pas 512d848162. Écris ici le sha final dès que tes relevés sont faits (UTC + Berlin verts, captures 2560 relues). Ne touche plus la migration 20261214100000.
