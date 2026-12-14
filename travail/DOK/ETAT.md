@@ -1,5 +1,13 @@
 # ETAT DOK — Projekt-Dokumentation hebdomadaire (clé projekte:dokumentation_1214)
 
+## 2026-12-14T04:05Z — RENDU ÉCRIT (travail/DOK/RENDU.md) — en attente de la relecture de Z1
+
+- sha final **f9bebd570f** sur `dok/projektdoku-1214` (fusion 311fd3d800 incluse, arbre propre, tout poussé).
+- Bancs sur la fusion, UTC ET Europe/Berlin : DOK 22/22 · migrations globaux 767/767 · related 998/998 · design/v10/px/klassen/kontrast 1221/1221.
+- Relevés : `docs/releves/projektdoku-1214/` (61 images, 68 mesures, 0 débordement, 0 erreur ; 2 téléchargements PDF réels relus).
+- Rien posé, rien allumé. OÙ REPRENDRE : lire ORDRES-DOK.md (relecture Z1 / audit t6) et appliquer.
+- Blocages : aucun.
+
 ## 2026-12-14T03:10Z — ÉTAPE 5 (ordres Z1 02:35Z appliqués) POUSSÉE — rejeu complet en cours
 
 - Ordres Z1 lus (Q1–Q4 + Rendu). Appliqués :
