@@ -9,11 +9,16 @@
 //  session ; un refus ne sonne rien (le bouton et son motif restent à l'écran, comme hier).
 //  Trace : une ligne « automatisch » dans autopilot_planung_spur (RPC autopilot_planung_melden, 20261214130100).
 //  AUS : aucun effet, aucun appel — l'écran d'hier.
+//  ÉTEINT EN PLUS (décision DOK 14.12) : `TAUSCH_AUTO_FREIGEGEBEN = false` — la propriétaire a choisi « Vorschlag puis
+//  confirmation » le 11.08 ; tant qu'elle n'a pas dit autre chose, même l'autopilote allumé laisse le bouton d'hier.
 // ============================================================
 import { useEffect } from "react";
 import { heuteIso } from "../../lib/dates.js";
 import { tt } from "../../i18n.js";
 import { autopilotPlanungAn } from "./schalter.js";
+
+/** Décision de la propriétaire attendue : false = jamais automatique, même sous l'autopilote. */
+export const TAUSCH_AUTO_FREIGEGEBEN = false;
 
 const VERSUCHT = new Set();
 const sb = async () => (await import("../../supabase.js")).supabase;
@@ -49,7 +54,7 @@ export async function tauschAutoUmsetzen({ a, sa, drole, tauschAnwenden, toast =
 }
 
 export function useTauschAutoUmsetzen({ a, sa, drole, tauschAnwenden, darf, fehler, toast, an = undefined, heute = undefined }) {
-  const ein = an === undefined ? autopilotPlanungAn() : !!an;
+  const ein = an === undefined ? TAUSCH_AUTO_FREIGEGEBEN && autopilotPlanungAn() : !!an;
   const bereit = ein && tauschAutoBereit({ a, darf, anwenden: tauschAnwenden, fehler, heute: heute === undefined ? heuteIso() : heute });
   const id = a && a.id;
   useEffect(() => {

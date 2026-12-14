@@ -78,6 +78,16 @@ describe("AUTO-PLAN lot 2 · règle et geste (client)", () => {
       ruf({ an: true, darf: false });
       ruf({ an: true, a: { ...A, status: "pruefung" } });
       expect(sa.tauschUmsetzen).not.toHaveBeenCalled();
+      const F = await import("../../data/backendFlag.js");
+      F._readFromFuerBank({ "autopilot:planung_1214": "an", "zwilling:autopilot_1214": "an" });
+      const S = await import("../../lib/schalterKarte.js");
+      S.schalterLeserSetzen(() => ({ "autopilot:planung_1214": "an", "zwilling:autopilot_1214": "an" }));
+      const { autopilotPlanungAn } = await import("../../modules/autopilotPlanung/schalter.js");
+      expect(autopilotPlanungAn(), "les deux clés sont bien lues").toBe(true);
+      ruf({ an: undefined });
+      expect(sa.tauschUmsetzen, "décision DOK 14.12 : éteint même sous l'autopilote").not.toHaveBeenCalled();
+      const { TAUSCH_AUTO_FREIGEGEBEN } = await import("../../modules/autopilotPlanung/tauschAuto.js");
+      expect(TAUSCH_AUTO_FREIGEGEBEN).toBe(false);
       ruf({ an: true });
       await Promise.resolve();
       expect(sa.tauschUmsetzen).toHaveBeenCalledTimes(1);

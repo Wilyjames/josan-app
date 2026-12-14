@@ -7,8 +7,8 @@
 //      avec raison et profil ; la carte compte « heute automatisch erledigt »
 //   ③ clé propre « an » : la cloche d'hier, sans trace (ce n'est pas l'autopilote qui agit)
 //   ④ droits : carte 42501 pour anon et Mitarbeiter ; table fermée ; SECURITY DEFINER, search_path vide ; aucun DELETE
-//   ⑥ L1 (refus sans Ersatz) : AUS → {lauf:"aus"} ; autopilote seul → le tick passe sa garde (le comportement entier reste
-//      celui du banc l1-plan-1130, rejoué avec cette migration dans le monde) ; search_path vide ; droits d'hier
+//   ⑥ L1 (refus sans Ersatz) : NON touché (décision DOK 14.12, classe paie de l'Ablauf Netz abwesenheit_ersatz) — corps,
+//      réglages et droits d'hier ; autopilote allumé → {lauf:"aus"} tant que la clé propre est éteinte
 //   ⑤ inverse : corps d'hier à l'octet, trace gardée ; rejouable ; re-aller
 // ============================================================
 import fs from "node:fs";
@@ -112,17 +112,18 @@ describe("AUTO-PLAN · autopilote de la Planung (premier lot)", () => {
     expect(t, "jamais la paie").not.toMatch(/\b(lohn|stundenzettel|zeitbefund)\w*/i);
   });
 
-  it("⑥ L1 : la garde suit l'autopilote ; search_path vide ; droits d'hier", async () => {
-    await schalter(DOM, null); await schalter(MEI, null);
-    expect(await l1(TAG)).toEqual({ lauf: "aus" });
+  it("⑥ L1 (décision DOK 14.12 : passer par l'existant, classe paie) : NON touché — corps d'hier, clé propre seule", async () => {
+    expect(await l1Koerper(), "L1 d'hier, à l'octet").toBe(l1Vorher);
     await schalter(DOM, "an"); await schalter(MEI, "an");
     await q("do $$ begin if to_regclass('public.waechter_uhr') is not null then update public.waechter_uhr set aktiv = true where id = 1; end if; end $$");
-    expect((await l1(TAG)).lauf, "la garde est passée").not.toBe("aus");
+    expect(await l1(TAG), "autopilote allumé : L1 reste à sa clé propre").toEqual({ lauf: "aus" });
     const f = (await q("select p.prosecdef, p.proconfig from pg_proc p where p.oid = 'public.l1_abgelehnt_ohne_ersatz_ticken(timestamptz)'::regprocedure"))[0];
-    expect([f.prosecdef, f.proconfig]).toEqual([true, ["search_path=\"\""]]);
+    expect([f.prosecdef, f.proconfig]).toEqual([true, ["search_path=public, pg_temp"]]);
     const r = (await q(`select has_function_privilege('anon', 'public.l1_abgelehnt_ohne_ersatz_ticken(timestamptz)', 'execute') a,
       has_function_privilege('authenticated', 'public.l1_abgelehnt_ohne_ersatz_ticken(timestamptz)', 'execute') b`))[0];
     expect(r).toEqual({ a: false, b: false });
+    const t = fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", MIG), "utf8");
+    expect(t, "aucune ligne L1 dans la migration").not.toMatch(/l1_abgelehnt/);
   });
 
   it("⑤ inverse : corps d'hier à l'octet, trace gardée ; rejouable ; re-aller", async () => {

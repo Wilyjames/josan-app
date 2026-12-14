@@ -28,16 +28,17 @@ Abwesenheiten côté paie), ArbZG, choix eig=true du catalogue.
   demandeur, Schicht abgerechnet, doublon). Seulement une Schicht datée et pas passée (jour de Berlin) ; sinon le bouton
   d'hier. Une tentative par Antrag ; un refus ne sonne rien. Trace : `autopilot_planung_melden('tausch_umgesetzt', id)`
   (Disposition active seulement, une ligne par Antrag). Module : `src/modules/autopilotPlanung/tauschAuto.js`.
-  Remplace, sous la clé, le choix « Vorschlag puis confirmation » (11.08) : décision à confirmer par la propriétaire.
+  ÉTEINT : `TAUSCH_AUTO_FREIGEGEBEN = false` (décision DOK 14.12) — le choix « Vorschlag puis confirmation » (11.08) de la
+  propriétaire tient ; seule elle peut le changer (une ligne à passer à true).
 
 ## Inventaire du domaine (14.12)
 
 | Endroit | Ce qui attendait un humain | Sous l'autopilote |
 |---|---|---|
 | Planungsfall offen (cloche quotidienne) | clé `bestaetigung:planungsfall_erinnerung_1130` à allumer | automatique (lot 1), trace |
-| Refus sans Ersatz (L1) : suivi + escalade J-1 | clé `bestaetigung:abgelehnt_ohne_ersatz_1130` | automatique (lot 1), trace |
+| Refus sans Ersatz (L1) : suivi + escalade J-1 | clé `bestaetigung:abgelehnt_ohne_ersatz_1130` | RESTE à sa clé propre (décision DOK 14.12 : passer par l'existant, Ablauf Netz `abwesenheit_ersatz` classé paie) — retiré de 130000 |
 | Vorschau de la cellule du Wochenplan | clé `zwilling:raccord_7_1213` | automatique (lot 1) |
-| Tausch genehmigt → « im Plan eintragen » | second clic de l'Einsatzleitung | automatique (lot 2), trace |
+| Tausch genehmigt → « im Plan eintragen » | second clic de l'Einsatzleitung | codé (lot 2) mais ÉTEINT (`TAUSCH_AUTO_FREIGEGEBEN = false`, décision DOK 14.12 : choix de la propriétaire du 11.08 à reconfirmer) |
 | Unbestätigt : « Alle erinnern » / MA erinnern | bouton | déjà serveur : `bestaetigung_erinnern` et `bestaetigung_einsatzplanung_erinnern` tournent par défaut (clés `…_server` absentes = an) |
 | Plan senden (an alle, die ihn noch nicht haben) | bouton | RESTE HUMAIN pour l'instant : l'envoi part chez les MA (WhatsApp / In-App) depuis le navigateur ; un envoi serveur après Einspruch est une décision (voir rendu) |
 | Ersatz bei Ausfall : choisir le remplaçant | choix parmi 3 options (Q6) | RESTE HUMAIN : le serveur n'écrit jamais le plan (règle 11.08) ; décision demandée |
