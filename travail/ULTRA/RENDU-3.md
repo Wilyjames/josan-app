@@ -43,3 +43,18 @@ Statut : **commencé**.
   - Versicherung du Fahrzeug-Postfach : montants (Kfz-Kosten), domaine Geld.
   - Werkstatt-Rechnung d'une Panne : coûts de réparation, validation Leitung ; le cycle de la Panne est déjà suivi par le Netz (S60 → fahrzeug_schaden).
 - Delta ciblé en **UTC** (mesuré à d559f8c926) : **296 fichiers verts, 3710 tests réussis + 1 échec attendu**, 26 min. Europe/Berlin : en cours.
+
+## Photo du signalement d'écart MA (« Fait le » de la propriétaire) — `ultra/uploads-zwilling-1214` @ **78efefd8f3**
+- Constat : `MaAbweichungMelden` portait un champ photo qui ne paraissait JAMAIS (aucun hôte ne passe `onFoto` : App.jsx, MaHeute.jsx).
+- Clé `zwilling:uploads_verbunden_1214` AN (avec l'état unique) :
+  - le champ « Foto (freiwillig) » paraît ; la photo est rangée par le magasin existant (`prepFile` + `saveFile`, images seulement), id `nkf-…`, portée par `herkunftRef` (la référence que la porte avait déjà) ;
+  - deux MA, deux photos, le même fait = **UN dossier** (R3.3) : la seconde photo va dans l'Ergänzung (champ `ref` existant) ;
+  - le registre QM montre « Foto ansehen » (lecteur existant `useDateiAnsicht` → `DateiVorschau`).
+- AUS : formulaire, registre et règle de doublon à l'identique (banc ①③ ; `aus-md5` inchangé). App.jsx et AssistentFrage.jsx : aucune ligne.
+- Hôtes au même nombre de lignes (NkRegister 942, MaAbweichungMelden 259, nichtkonformitaeten 1262 ; garde f5b-qm). Ajouts collés à des lignes d'hier.
+- Banc `abweichung-foto.test.jsx` : rouge (module absent) → vert 5/5, UTC + Berlin.
+- Captures 390 et 1440, AUS et AN : `travail/ULTRA/captures-1214/` (aucun débordement horizontal, aucune erreur console ; AN : champ présent, 2 liens « Foto ansehen » ; AUS : 0). Scène et script : `src/__tests__/ultra-uploads-1214/browser/`.
+- **Acte de registre** (trouvé par le banc voisin, pas par mon premier delta) : `hygiene-base/c-eventlog-stand-ohne-transition-pglite` ⑤ compte les déclencheurs d'app_state : **131 → 132**, `trg_98_zwilling_uploads` vérifié par son nom ; aucune assertion retirée. **Collision au train** : AUTO-GELD (trg_97_*) devra faire le même +1 sur la même ligne — garder les deux noms, additionner.
+- Build vert (8,9 s).
+- Run final en cours : 687 fichiers en UTC (delta comportement + 299 bancs PGlite qui rejouent toutes les migrations avec un contrôle de structure), puis 396 en Europe/Berlin. Résultat ici ensuite.
+- Ensuite, sur ordre DOK (SYNC 10:25Z) : contre-vérification D3 d'AUTO-GELD @ ed51a09b3b → RENDU-2.md.
