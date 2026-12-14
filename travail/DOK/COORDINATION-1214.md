@@ -35,3 +35,6 @@ En attente de la propriétaire : poses de hotfix-anzeige 8d41935037, josan-katal
   GELD 1 Freigabe Lexoffice automatique après 24 Std. AVEC avertissement préalable au profil (Einspruch possible) → AUTO-GELD ;
   AUTO (a) kunde (et unumkehrbar) automatique avec Einspruch 24 Std. ET avertissement préalable → AUTO ;
   AUTO (c) netz:motor_1201 AN + pg_cron : oui sur le principe, posé par DOK avec le lot AUTO. Restent ouverts : AUTO (b) geld > 1, (d) 14 j ; RES tickers ; VERW garde.
+- ~07:25Z · CORRECTIONS de la propriétaire :
+  · Lexoffice : « droit d'opposition 3 jours » → Freigabe automatique seulement après 72 Std. sans Einspruch, avertissement dès l'entrée dans le délai, préavis 24 Std. avant → AUTO-GELD.
+  · « Tout ce qui est Projekte ne doit pas laufen automatiquement » → module Projekte (Projekte, Nachträge, LV/Tracker/Alarm, Abrufe, Baustellen-Register, Projekt-Dokumentation, LN-Versand de l'onglet Projekte) = HUMAIN partout ; au plus proposition/cloche à un profil. Transmis à AUTO (exclusion par domaine dans 120100/120200), AUTO-LN (lot 2 repassé en « mensch »), et vérification demandée à PLAN, TERRAIN, RES, VERW, KOMM. Question en suspens : LN anfordern / Erneut erinnern (module LN) restent s'ils ne touchent aucun objet Projekte.
