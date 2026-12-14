@@ -5,7 +5,8 @@
 //   ② AN, Soll 2 × 100 SI et une seule personne : « es fehlen 1 → 0 (100 SI) » et « +9,0 h geplant in dieser Woche » ;
 //   ③ AN, sans Soll : la fonction la plus planifiée, les heures seulement ; ArbZG jamais devinée ;
 //   ④ pur : la semaine d'origine n'est pas touchée ; jour ou Kasten absents → rien ;
-//   ⑤ App.jsx : deux lignes existantes COMPLÉTÉES (l'import l.266, le montage l.10947), aucune ligne ajoutée (22520).
+//   ⑤ App.jsx : deux lignes existantes COMPLÉTÉES (l'import l.265, le volet en tête de l.10948, juste sous « + Mitarbeiter ») ;
+//      couche VORSPEICHERN déclarée dans tagesbericht/__tests__/_patchStand.js ; aucune ligne ajoutée (22520).
 //  DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, vi, afterEach } from "vitest";
@@ -82,8 +83,9 @@ describe("concept:impakt_vor_speichern_1214 — la Wirkung avant le clic « + Mi
     const { readFileSync } = await import("node:fs");
     const app = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8").split("\n");
     expect(app.length).toBe(22521);   // 22520 lignes + le saut de ligne final : aucune ligne ajoutée
-    expect(app[265]).toContain('import MaZwilling from "../modules/zwillingRegler/raccord7/MaZwilling.jsx"; import WirkungVorab from "../modules/zwillingRegler/vorSpeichern/WirkungVorab.jsx";   /* Z1 raccordement 7');
+    expect(app[264].endsWith('BilanzWoche.jsx" ; import WirkungVorab from "../modules/zwillingRegler/vorSpeichern/WirkungVorab.jsx";')).toBe(true);   // une ligne qu'aucune autre couche ne touche
     expect(app[10946]).toContain('<ImpaktVorschau geste="schicht_besetzung"');
-    expect(app[10946]).toContain(".length}}/><WirkungVorab week={week} bi={bi} d={d}/></>}");
+    expect(app[10946]).toContain('+ {tt("Mitarbeiter")}</button><ImpaktVorschau geste="schicht_besetzung"');   // la ligne de Z1R7, intacte
+    expect(app[10947].startsWith("            {!nurLesen&&<WirkungVorab week={week} bi={bi} d={d}/>}{/* U1.3 / DEFAUT n153")).toBe(true);   // couche VORSPEICHERN (_patchStand.js)
   });
 });

@@ -10,7 +10,7 @@ modification du Wochenplan n'était montré qu'après l'enregistrement (bandeau 
 risque de perte). La Wirkung est calculée sur la semaine « comme si » et montrée AVANT le clic qui écrit. Le bandeau d'après reste.
 
 **Ce que fait la clé** : sous le bouton « + Mitarbeiter » d'un Kasten (le point de montage de l'ImpaktVorschau
-`schicht_besetzung`, App.jsx l.10947 — ligne COMPLÉTÉE), un volet « Vor dem Speichern · mit einer Person mehr (100) » :
+`schicht_besetzung`, volet en tête de la ligne suivante, App.jsx l.10948 — ligne COMPLÉTÉE, couche VORSPEICHERN de _patchStand.js), un volet « Vor dem Speichern · mit einer Person mehr (100) » :
 la semaine « comme si » = une personne de plus ce jour-là, à la fonction qui manque d'abord au Soll (sinon la plus planifiée).
 - Besetzung : `sollAbgleich` avant / après (« es fehlen 1 → 0 ») ;
 - Stunden : `weekAuslastung` (« +9,0 h geplant in dieser Woche ») ;
@@ -18,7 +18,7 @@ la semaine « comme si » = une personne de plus ce jour-là, à la fonction qui
 Calculs d'hier : `einsatzsteuerung/planWirkung/wirkungRechnen.js` (stundenWirkung, abdeckungWirkung, stundenText).
 
 **Couverture des éditeurs** :
-- couvert : « + Mitarbeiter » (App.jsx l.10947, ligne complétée ; import complété l.266) ;
+- couvert : « + Mitarbeiter » (volet App.jsx l.10948, import l.265 : deux lignes complétées, couche VORSPEICHERN, docs/tagesbericht/VORSPEICHERN-APP-PATCH.md ; les lignes de Z1R7 restent intactes) ;
 - déjà couvert avant le « oui » par une autre clé : l'Ersatz (ErsatzKetteHost → ErsatzSimulation, `smart.zwilling_woche`) ;
 - SchichtDetail : ses gestes (Hinweise, Kontakt, Bemerkung, Einweisung, A-Nummer, Kunde) ne changent ni heures, ni ArbZG,
   ni Besetzung, ni LV — rien à prévisualiser ;
