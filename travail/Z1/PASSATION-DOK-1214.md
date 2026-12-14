@@ -72,3 +72,19 @@ gf:profil_v2, kvs:lohnsaetze, …). FARBE-R refusé par la propriétaire.
   dans le Leitstand. 8/8, build vert. Décision 1 : la Freigabe Lexoffice était un choix humain de la propriétaire (20261201005100)
   → la propriétaire confirme ou bloque. 2 : zwilling_autonomie_grenze limite geld à 3 (redéfinition chez AUTO seulement).
 - AUTO-TERRAIN 8d6281d354 (migration 140000, A1/A2, 7/7). À la fusion : garder l'entrée ETAT-CIBLE de la clé maîtresse d'AUTO.
+
+## TOUTES LES FENÊTRES SONT ARCHIVÉES (06:45Z) — branches poussées, vérifiées sur le dépôt
+| Fenêtre | Branche | sha | Reste à faire chez DOK |
+|---|---|---|---|
+| AUTO | z1/autopilot-1214 | cebf5628b4 | m02, suite complète, 2 manques Mein Zwilling (migrations 120000/120100/120200) |
+| AUTO-PLAN | z1/auto-plan-1214 | d4e0de96bd | suite, build, m02 (130000) |
+| AUTO-TERRAIN | z1/auto-terrain-1214 | 8d6281d354 | suite, build, lot 2, carte (140000) |
+| AUTO-LN | z1/auto-ln-1214 | fde63d4f90 | banc ln complet, build (150000) |
+| AUTO-GELD | z1/auto-geld-1214 | dd64153cd9 | suite ; décision Freigabe Lexoffice = propriétaire (160000) |
+| AUTO-RES | z1/auto-res-1214 | 68b24a13d3 | mains, carte, tickers (accord), suite (170000) |
+| AUTO-VERW | z1/auto-verw-1214 | 3b7a018cd6 | lot 2 (brouillon sur le bus), carte (180000/180100) |
+| AUTO-KOMM | z1/auto-komm-1214 | 4e34b2f7ee | m02, dispoteam Berlin, build, carte, lot 3 (190000) |
+| HF-TEXTE | z1/hf-texte-1214 | 2a454d88e5 | suite UTC + Berlin, build ; clé hotfix:texte_1214 AUS |
+| FUSION | z1/zwilling-fusion-1213 | a9210cc06a | état + patch DOKFIX ; code = prod |
+| Z1 | z1/hotfix-anzeige-1214 | 8d41935037 | banc complet, build, pose, clé hotfix:anzeige_1214 |
+| Z1 | z1/josan-katalog-1214 | 0ab7d1d462 | bancs Josan, build, pose ; Aufträge, onglet Heute |
