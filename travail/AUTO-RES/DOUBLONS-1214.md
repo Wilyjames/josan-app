@@ -14,7 +14,9 @@ Demande DOK 08:05Z : « une seule main » (concept §7), pas de deuxième moteur
 Principe : une migration neuve 2026121417xxxx redéfinit CHAQUE fonction depuis son corps prod le plus récent, À L'OCTET,
 avec un seul changement : la garde de SA clé devient `(<garde d'aujourd'hui>) OR public.ressourcen_autopilot_1214_an()`.
 Rien d'autre : mêmes cloches, mêmes ids, mêmes plafonds, même horaire (p_morgens), même condition `waechter_uhr.aktiv`
-(la cadence reste celle de waechter_uhr_ticken, qui n'est PAS redéfini). Inverse = recopie du corps prod à l'octet.
+(la cadence reste celle des jobs pg_cron EXISTANTS : fuhrpark_tuev60 20261204200100:181, fs60 20261204200110:173,
+material_miete_ende 20261204200130:188, psa_ausgabe 20261130170210:21 ; uk_bedarf_fuehren appelé par les tours existants
+20261130131000:194 et 20261130194100:612). AUCUN nouveau ticker, aucun nouveau job, waechter_uhr_ticken PAS redéfini. Inverse = recopie du corps prod à l'octet.
 Banc : diff octet du corps hors la ligne de garde (comme pose-generalprobe), pglite AUS = résultat identique.
 | fonction (définition prod la plus récente) | garde d'aujourd'hui | après |
 |---|---|---|
