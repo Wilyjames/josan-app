@@ -35,3 +35,27 @@ En attente de la propriétaire : poses de hotfix-anzeige 8d41935037, josan-katal
   GELD 1 Freigabe Lexoffice automatique après 24 Std. AVEC avertissement préalable au profil (Einspruch possible) → AUTO-GELD ;
   AUTO (a) kunde (et unumkehrbar) automatique avec Einspruch 24 Std. ET avertissement préalable → AUTO ;
   AUTO (c) netz:motor_1201 AN + pg_cron : oui sur le principe, posé par DOK avec le lot AUTO. Restent ouverts : AUTO (b) geld > 1, (d) 14 j ; RES tickers ; VERW garde.
+- ~07:25Z · CORRECTIONS de la propriétaire :
+  · Lexoffice : « droit d'opposition 3 jours » → Freigabe automatique seulement après 72 Std. sans Einspruch, avertissement dès l'entrée dans le délai, préavis 24 Std. avant → AUTO-GELD.
+  · « Tout ce qui est Projekte ne doit pas laufen automatiquement » → module Projekte (Projekte, Nachträge, LV/Tracker/Alarm, Abrufe, Baustellen-Register, Projekt-Dokumentation, LN-Versand de l'onglet Projekte) = HUMAIN partout ; au plus proposition/cloche à un profil. Transmis à AUTO (exclusion par domaine dans 120100/120200), AUTO-LN (lot 2 repassé en « mensch »), et vérification demandée à PLAN, TERRAIN, RES, VERW, KOMM. Question en suspens : LN anfordern / Erneut erinnern (module LN) restent s'ils ne touchent aucun objet Projekte.
+
+## ~07:35Z · ORDRE DE LA PROPRIÉTAIRE — phase suivante : LA CONSOLE
+« Continue d'abord et finis ce qui est en train d'être fait. Ensuite, tu fais la console avec tous les niveaux. Le but, c'était que tous les
+uploads et tout soit interconnecté. Je veux voir le jumeau numérique actif dans son plein potentiel dans l'application. »
+1. D'abord : finir les lots en cours (AUTO-*, HF-TEXTE), FUSION, pose prod (POSE-1214.md).
+2. Ensuite : UNE console d'autonomie (Digitaler Zwilling) — niveau 1 Vorschlag / 2 Warnung + Einspruchsfrist réglable / 3 automatisch,
+   par domaine ET par classe ; la propriétaire règle dans l'app, sans programmation. Serveur : paie figée à 1. Départs : Projekte 1,
+   Lexoffice 2 (3 Tage), Weitergabe 2 (3 Tage), reste 3. Le verrou serveur netz_motor_stufen_schutz (classé ⇒ ≤ 1) devient « ≤ niveau
+   de la console pour cette classe ». Tous les automatismes des domaines lisent leur niveau et leur délai dans cette console.
+3. Interconnexion : chaque upload / document / fait de chaque module alimente le jumeau (file unique de faits, Verlauf, Abläufe).
+- ~07:40Z · DÉCISION DE LA PROPRIÉTAIRE : OPTION B — la condition « gemessener Verlauf » (§14 : 10 / 30 exécutions en 28 j) est levée : niveau 4 tout de suite
+  pour les actions du catalogue, SAUF paie (lohn 1, ancres paie 2) et Projekte (reste 2 = proposer). Lignes de la propriétaire (eig) intouchées.
+  Réalisé par AUTO 20261214120200 (zwilling_autopilot_frei, sous zwilling:autopilot_1214), corrigé pour exclure Projekte. Constat DOK en prod (lecture
+  seule, 07:35Z) : zwilling_autonomie vide, zwilling_autonomie_messung vide (0 exécution mesurée), erlaubt = 2 pour les 765 actions.
+- ~07:45Z · ORDRE DE LA PROPRIÉTAIRE : « On doit pouvoir choisir 1, 2, 3, 4, 5 dans le panel de contrôle. Tout flexible. Pas 100 ou 150 paramètres. Tout
+  interconnecté : on appuie sur un Ja, point. Le plus simple possible ; pas besoin d'être expert. » → AUTO : UN réglage global 1–5 (+ au plus 9 domaines),
+  un aperçu chiffré, un bouton « Ja, so einstellen », dans Regler › Selbstständigkeit et EineSeite ; UNE échelle lue par Netz (eine_hand), assistants,
+  Josan et autopilot_an(domaine) des autres fenêtres ; paie figée (lohn 1, ancres 2) ; départ global 4, Projekte 2 ; délais d'opposition décidés
+  attachés à leurs gestes, pas à la page. Les autres fenêtres AUTO se brancheront sur ce lecteur commun (consigne quand AUTO l'aura livré).
+- ~07:45Z · ULTRA (contre-audit 160000) : NON CONFORME — D2 bloquant (délai d'Einspruch contourné par re-Prüfung / changement de montant), D1 faible, R3, R4 → transmis à AUTO-GELD, correction en place avant toute pose.
+- ~07:50Z · ORDRE DE LA PROPRIÉTAIRE, capture de l'écran PROD Abläufe · Netz (Wartet auf dich 100, Probleme 29, heute erledigt 0, 30 laufende) : « Tout cet ancien système doit être updaté. » → AUTO (lot 1b écran + 120100 + réglage 1–5) : avec clé AN et niveau 4, ces propositions s'exécutent seules et comptent dans « Heute automatisch erledigt » ; « Wartet » = vrai humain seulement ; captures avant/après ; requête SELECT pour mesurer en prod.
