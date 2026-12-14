@@ -1,5 +1,15 @@
 # ETAT DOK — Projekt-Dokumentation hebdomadaire (clé projekte:dokumentation_1214)
 
+## 2026-12-14T02:45Z — ÉTAPE 4 (relevés complets) POUSSÉE
+
+- Branche : `dok/projektdoku-1214` = **467b70cfcc** (poussée, arbre propre).
+- Relevés `docs/releves/projektdoku-1214/` : 45 écrans (AN/AUS × chefin/teamleiter/lohn × 390/768/1440/2560 × clair/sombre + parcours complet 1440 et 390 : erzeugen → Speichern → signature dans l'app → signé → Neu erstellen) — tous `scrollWidth = fenêtre`, débordement 0, erreur 0 ; 2 téléchargements PDF RÉELS relus (`%PDF`, 2 pages, 4/4 signataires, images, aucun « zu ergänzen ») + pages rendues ; PDF vide et signé rendus. Chaque image relue.
+- Correctif trouvé par le parcours 390 : le « lift » 1px de survol de la coque faisait trembler « Unterschreiben » sous le pointeur → survol sans déplacement dans `.sec.pd` (890aa1645d).
+- Bancs : DOK 21/21 UTC + Berlin ; bancs migrations globaux 758/758 UTC ET 758/758 Europe/Berlin.
+- En cours : related + design/v10/px/klassen/kontrast (UTC puis Berlin), puis RENDU.md.
+- OÙ REPRENDRE si coupé : `baenke.sh UTC` puis `Europe/Berlin` (vitest related sur projektDoku1214.js, projektDokuRepository.js, ProjektDokumentation.jsx, ProjekteBereich.jsx, migration + bancs src/__tests__ design|v10|px|klassen|kontrast, SEUL) → RENDU.md.
+- Ordres Z1 relus 02:45Z : rien de neuf. Blocages : aucun.
+
 ## 2026-12-14T02:25Z — ÉTAPE 3c (signer + télécharger dans l'app) POUSSÉE
 
 - Ordre propriétaire : « on doit pouvoir signer dans l'app et télécharger le PDF ». Fait : signature dans la page (bouton doré « Unterschreiben » par zone → pad, nom, fonction → « Unterschrift speichern ») ; une fois signé, « PDF herunterladen » = bouton principal doré (état « PDF wird erstellt … ») ; nom de fichier lisible `Josan_projekt-dokumentation_Wochenbericht_<Baustelle>_KW<n>-<année>_v<fassung>.pdf`.
