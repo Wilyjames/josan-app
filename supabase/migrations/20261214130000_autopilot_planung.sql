@@ -26,8 +26,8 @@
 --    profil, une carte, un aperçu — rien n'est écrit à la place d'un humain). AUS (maîtresse ou autopilot:plan_1214 ≠ « an »)
 --    → faux, l'app d'hier. Un geste qui agit seul exige 4 : public.autopilot_darf('plan', 4) (voir 20261214130100).
 create or replace function public.autopilot_planung_an()
-returns boolean language sql stable security definer set search_path = '' as $$
-  select public.autopilot_darf('plan', 2);
+returns boolean language plpgsql stable security definer set search_path = '' as $$
+begin if pg_catalog.to_regprocedure('public.autopilot_darf(text,integer)') is null then return false; end if; return public.autopilot_darf('plan', 2); end;   -- POSE 3 C1 (14.12) : lecteur d'AUTO absent = AUS (hier : language sql, validée à la création)
 $$;
 revoke all on function public.autopilot_planung_an() from public, anon, authenticated;
 grant execute on function public.autopilot_planung_an() to service_role;
