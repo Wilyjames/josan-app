@@ -50,6 +50,14 @@ async function aufnahme(page, name, fehler, { nurDoku = false } = {}) {
   if (nurDoku) { const el = page.locator('[data-testid="projekt-dokumentation"]'); await el.scrollIntoViewIfNeeded(); await el.screenshot({ path: ziel }); }
   else await page.screenshot({ path: ziel, fullPage: true });
 }
+// « -sicht » = ce que montre VRAIMENT le moniteur LG sans défiler : le voile « écran incurvé » du WORTLAUT 489 (bandes
+// latérales sombres ≥ 1900/2400 px) ET le pied collant (PDF, Speichern) restent tels que dans l'app.
+async function echteSicht(page, ziel) {
+  await page.evaluate(() => { for (const s of document.querySelectorAll("style")) if (s.textContent.includes(".app-bg::after{display:none")) s.dataset.aus = s.textContent, s.textContent = ""; });
+  await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(300);
+  await page.screenshot({ path: ziel });
+  await page.evaluate(() => { for (const s of document.querySelectorAll("style[data-aus]")) s.textContent = s.dataset.aus; });
+}
 const signieren = async (page) => {
   const c = page.locator(".pd-pad canvas"); await c.scrollIntoViewIfNeeded();
   const b = await c.boundingBox();
@@ -105,7 +113,7 @@ for (const [breite, hoehe] of [[2560, 1080], [1920, 1080]]) for (const dunkel of
   await page.click('[data-testid="pd-erzeugen"]'); await page.waitForSelector('[data-testid="pd-blatt"]');
   await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(300);
   await messen(page, `${name}-vorschau`, fehler);
-  await page.screenshot({ path: path.join(AUS, `${name}-vorschau-sicht.png` ) });
+  await echteSicht(page, path.join(AUS, `${name}-vorschau-sicht.png`));
   await page.screenshot({ path: path.join(AUS, `${name}-vorschau.png`), fullPage: true });
   const spalten = await page.evaluate(() => { const r = document.querySelector(".pd-rubriken"); return r ? getComputedStyle(r).gridTemplateColumns.split(" ").length : 0; });
   mesures.push(`${name}\tspalten_rubriken=${spalten}`);
@@ -115,7 +123,7 @@ for (const [breite, hoehe] of [[2560, 1080], [1920, 1080]]) for (const dunkel of
   await signieren(page); await page.click('[data-testid="pd-pad-speichern"]'); await page.waitForSelector('[data-testid="pd-eingefroren"]');
   await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(300);
   await messen(page, `${name}-unterschrieben`, fehler);
-  await page.screenshot({ path: path.join(AUS, `${name}-unterschrieben-sicht.png`) });
+  await echteSicht(page, path.join(AUS, `${name}-unterschrieben-sicht.png`));
   await page.screenshot({ path: path.join(AUS, `${name}-unterschrieben.png`), fullPage: true });
   await ctx.close();
 });
