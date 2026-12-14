@@ -7,9 +7,11 @@
 //  netz:regel_server_1204 ET les clés autopilot:verw_1214 + zwilling:autopilot_1214 (sinon : rien), objet = l'id du dossier NK :
 //   · regel:nk_frist_ueberschritten  une mesure vivante, non déclarée faite, dont la Frist est passée ;
 //   · regel:nk_wirksamkeit_offen     toutes les mesures faites, l'efficacité pas encore vérifiée.
-//  LES LIENS (même forme que drahtVorschlaege.js) : S110 et S111 démarrent l'Ablauf « nichtkonformitaet » pour CE dossier — un
-//  Ablauf par objet : le moteur ne redémarre jamais un Ablauf qui tourne déjà pour lui (netzLauf `laeuft`). Ils restent des
-//  liens comme les autres : le niveau (Leitung / Selbstständigkeit) décide ; décider, déclarer, vérifier, clore restent humains.
+//  LES LIENS (DOK 14.12 : « le but est une RELANCE ») : R40 / R41 « meldet » l'étape #2 (Maßnahme umsetzen) / #3 (Wirksamkeit
+//  prüfen) de l'Ablauf « nichtkonformitaet » QUI TOURNE pour ce dossier (netzLauf : un « melden » de règle seulement si l'Ablauf
+//  tourne) ; S110 / S111 « startet » SEULEMENT quand aucun ne tourne (netzLauf `laeuft`), et jamais deux : les deux faits
+//  s'excluent pour un même dossier (Frist dépassée = une mesure non faite ; Wirksamkeit = toutes faites). Des liens comme les
+//  autres : le niveau (Leitung / Selbstständigkeit) décide ; décider, déclarer, vérifier, clore restent humains.
 //  CLÉS : seul « an » allume (zwilling:autopilot_1214 ET autopilot:verw_1214) ; AUS : le catalogue d'hier, le MÊME objet.
 //  PUR : ni React, ni I/O, ni horloge ; aucun nom ; aucune paie.
 // ============================================================
@@ -17,6 +19,10 @@ export const NK_VERW_SCHALTER = Object.freeze(["zwilling:autopilot_1214", "autop
 export const NK_REGELN = Object.freeze(["nk_frist_ueberschritten", "nk_wirksamkeit_offen"]);
 
 export const DRAHT_NK_VERW_1214 = Object.freeze([
+  Object.freeze({ id: "R40", von: "regel:nk_frist_ueberschritten", nach: "nichtkonformitaet#2", wirkung: "meldet",
+    wenn: "Relance : die Maßnahme ist überfällig — Schritt « Maßnahme umsetzen und melden » des laufenden Ablaufs (Schalter autopilot:verw_1214)" }),
+  Object.freeze({ id: "R41", von: "regel:nk_wirksamkeit_offen", nach: "nichtkonformitaet#3", wirkung: "meldet",
+    wenn: "Relance : Maßnahmen gemeldet, Wirksamkeit offen — Schritt « Wirksamkeit prüfen » des laufenden Ablaufs (Schalter autopilot:verw_1214)" }),
   Object.freeze({ id: "S110", von: "regel:nk_frist_ueberschritten", nach: "nichtkonformitaet", wirkung: "startet",
     wenn: "Eine Maßnahme zu einem Mangel ist überfällig und nicht als erledigt gemeldet (Schalter autopilot:verw_1214)" }),
   Object.freeze({ id: "S111", von: "regel:nk_wirksamkeit_offen", nach: "nichtkonformitaet", wirkung: "startet",

@@ -9,7 +9,8 @@
 --     tausch illisible n'éteint plus ces faits. Même clé de groupe qu'hier : netz:regel_server_1204 (AUS : []).
 --  ② netz_motor_fakt_da(text, text, jsonb) = corps de 20261204201990 + les deux sortes dans la liste des règles du serveur
 --     (une proposition née d'un fait NK se ferme quand le fait n'est plus là, comme regel:tausch_offen).
--- Côté client : T2_REGELN (+2), liens S110 / S111 → Ablauf nichtkonformitaet (src/lib/zwilling/drahtNkVerw1214.js), sous
+-- Côté client : T2_REGELN (+2), relances R40 / R41 (meldet #2 / #3 de l'Ablauf qui tourne) et départs S110 / S111 (si aucun ne
+-- tourne) → nichtkonformitaet (src/lib/zwilling/drahtNkVerw1214.js), sous
 -- zwilling:autopilot_1214 + autopilot:verw_1214. Les deux signaux ne sont PAS classés ici (netz_schutz_klassen) : non classés,
 -- ils restent « neu » (un humain) tant que la Leitung ne les a pas classés à l'écran.
 -- Aucune table, aucun DELETE, aucun droit nouveau. INVERSE : supabase/rollback/20261214120700_autopilot_nk_netz_inverse.sql.

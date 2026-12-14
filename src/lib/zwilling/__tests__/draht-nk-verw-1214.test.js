@@ -15,13 +15,13 @@ import KERN from "../netzKern.gen.json";
 
 const AN = { "zwilling:autopilot_1214": "an", "autopilot:verw_1214": "an" };
 const T2 = t2Schalter({ [T2_SCHALTER.regelServer]: "an" });
-const ABL = MODELLE.modelle.map((m) => ({ id: m.id, name: m.id, schritte: [{ nr: 1, funktion_id: "f", titel: `${m.id} 1`, frist_werktage: 1 }] }));
+const ABL = MODELLE.modelle.map((m) => ({ id: m.id, name: m.id, schritte: [1, 2, 3, 4, 5].map((nr) => ({ nr, funktion_id: "f", titel: `${m.id} ${nr}`, frist_werktage: 1 })) }));
 const lage = (over = {}) => ({ heute: "2026-12-14", feiertage: [], funktionen: [{ id: "f", name: "f" }], aufgaben: [], ablaeufe: ABL,
-  entscheidungen: [{ draht_id: "S110", entscheidung: "ja", stufe: 1 }, { draht_id: "S111", entscheidung: "ja", stufe: 1 }], glocken: [], dossiers: [], ...over });
+  entscheidungen: ["S110", "S111", "R40", "R41"].map((draht_id) => ({ draht_id, entscheidung: "ja", stufe: 1 })), glocken: [], dossiers: [], ...over });
 const lauf = (l, an) => netzLauf({ lage: l, register: KERN.register, vorschlaege: drahtKatalogNkVerw(drahtKatalog(false, T2), an), t2: T2 });
-const kurz = (r) => r.zeilen.filter((z) => !z.quelle.startsWith("kalender:")).map((z) => `${z.tun}:${z.draht_id}:${z.ablauf_id}:${z.anlass}`).sort();
+const kurz = (r) => r.zeilen.filter((z) => !z.quelle.startsWith("kalender:")).map((z) => `${z.tun}:${z.draht_id}:${z.ablauf_id}:${z.nr}:${z.anlass}`).sort();
 
-describe("S110 / S111 — NK d'AUTO-VERW → nichtkonformitaet", () => {
+describe("R40 / R41 / S110 / S111 — NK d'AUTO-VERW → nichtkonformitaet", () => {
   it("① clés : les deux « an » ; sinon AUS et le même objet", () => {
     expect(nkVerwSchalter(AN)).toBe(true);
     for (const k of [null, {}, [], { "autopilot:verw_1214": "an" }, { "zwilling:autopilot_1214": "an" }, { ...AN, "autopilot:verw_1214": true }]) expect(nkVerwSchalter(k)).toBe(false);
@@ -29,7 +29,8 @@ describe("S110 / S111 — NK d'AUTO-VERW → nichtkonformitaet", () => {
     expect(nkVerwSchalter(() => { throw new Error("x"); })).toBe(false);
     expect(drahtKatalogNkVerw(DRAHT_VORSCHLAEGE, false)).toBe(DRAHT_VORSCHLAEGE);
     const k = drahtKatalogNkVerw(DRAHT_VORSCHLAEGE, true);
-    expect(k.slice(-2)).toEqual([...DRAHT_NK_VERW_1214]);
+    expect(k.slice(-4)).toEqual([...DRAHT_NK_VERW_1214]);
+    expect(DRAHT_NK_VERW_1214.map((d) => `${d.id}:${d.wirkung}:${d.nach}`)).toEqual(["R40:meldet:nichtkonformitaet#2", "R41:meldet:nichtkonformitaet#3", "S110:startet:nichtkonformitaet", "S111:startet:nichtkonformitaet"]);
     expect(drahtKatalogNkVerw(k, true)).toBe(k);
     expect(nkVerwDraht("S110", false)).toBeUndefined();
     expect(nkVerwDraht("S111", true).nach).toBe("nichtkonformitaet");
@@ -39,22 +40,25 @@ describe("S110 / S111 — NK d'AUTO-VERW → nichtkonformitaet", () => {
     const ids = new Set(MODELLE.modelle.map((m) => m.id));
     for (const d of DRAHT_NK_VERW_1214) {
       expect(typen.has(d.von.split(":")[1]), d.id).toBe(true);
-      expect(ids.has(d.nach), d.id).toBe(true);
+      expect(ids.has(d.nach.split("#")[0]), d.id).toBe(true);
       expect(DRAHT_VORSCHLAEGE.some((x) => x.id === d.id), d.id).toBe(false);
     }
     expect(NK_REGELN.every((r) => T2_REGELN.includes(r))).toBe(true);
   });
-  it("③ netzLauf : fait NK → starten nichtkonformitaet ; Ablauf déjà en cours → rien ; clé AUS → rien", () => {
+  it("③ netzLauf : aucun Ablauf ne tourne → UN départ ; il tourne → la relance de son étape (#2 / #3), aucun départ ; clé AUS → rien", () => {
+    const nk = (z) => z.filter((x) => x.includes("nichtkonformitaet")).map((x) => x.split(":").slice(0, 4).join(":") + ":" + (x.includes("nk-2") ? "nk-2" : x.includes("nk-7") ? "nk-7" : "?"));
     const regeln = [{ typ: "nk_frist_ueberschritten", objekt: "nk-2" }, { typ: "nk_wirksamkeit_offen", objekt: "nk-7" }];
-    const an = kurz(lauf(lage({ regeln }), true));
-    expect(an.filter((z) => z.includes("nichtkonformitaet")).map((z) => z.split(":").slice(0, 3).join(":")).sort())
-      .toEqual(["starten:S110:nichtkonformitaet", "starten:S111:nichtkonformitaet"]);
-    expect(an.some((z) => z.includes("nk-2")) && an.some((z) => z.includes("nk-7"))).toBe(true);
-    expect(kurz(lauf(lage({ regeln }), false)).filter((z) => z.includes("nichtkonformitaet"))).toEqual([]);
-    const dossiers = [{ modell: "nichtkonformitaet", anlass: "nk-2", abgebrochen: false, schritte: [{ nr: 1, stand: "offen" }] }];
-    const laeuft = kurz(lauf(lage({ regeln, dossiers }), true)).filter((z) => z.includes("nichtkonformitaet") && z.startsWith("starten"));
-    expect(laeuft.some((z) => z.includes("nk-2"))).toBe(false);
-    expect(laeuft.some((z) => z.includes("nk-7"))).toBe(true);
+    expect(nk(kurz(lauf(lage({ regeln }), true)))).toEqual(["starten:S110:nichtkonformitaet:null:nk-2", "starten:S111:nichtkonformitaet:null:nk-7"]);
+    const dossiers = [{ modell: "nichtkonformitaet", anlass: "nk-2", abgebrochen: false, schritte: [{ nr: 1, stand: "erledigt" }, { nr: 2, stand: "offen" }, { nr: 3, stand: "offen" }] },
+      { modell: "nichtkonformitaet", anlass: "nk-7", abgebrochen: false, schritte: [{ nr: 1, stand: "erledigt" }, { nr: 2, stand: "erledigt" }, { nr: 3, stand: "offen" }] }];
+    expect(nk(kurz(lauf(lage({ regeln, dossiers }), true)))).toEqual(["melden:R40:nichtkonformitaet:2:nk-2", "melden:R41:nichtkonformitaet:3:nk-7"]);
+    expect(nk(kurz(lauf(lage({ regeln, dossiers: dossiers.slice(0, 1) }), true)))).toEqual(["melden:R40:nichtkonformitaet:2:nk-2", "starten:S111:nichtkonformitaet:null:nk-7"]);
+    expect(nk(kurz(lauf(lage({ regeln }), false)))).toEqual([]);
+    expect(nk(kurz(lauf(lage({ regeln, dossiers }), false)))).toEqual([]);
+  });
+  it("③b la règle tausch_offen d'hier n'est pas touchée (aucun lien « meldet » ; le départ S02 comme hier)", () => {
+    const r = kurz(lauf(lage({ regeln: [{ typ: "tausch_offen", objekt: "t1" }] }), true));
+    expect(r.every((z) => !z.startsWith("melden"))).toBe(true);
   });
   it("④ branché : bord netz-vorschlaege, écran des liens, textes des propositions (lignes complétées)", () => {
     const bord = fs.readFileSync("supabase/functions/netz-vorschlaege/index.ts", "utf8");
