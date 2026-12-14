@@ -336,3 +336,121 @@ describe("⑥ l'autonomie du Zwilling, action par action (§14)", () => {
     expect(n.hand.stufe).toBe(nAus.hand.stufe);
   });
 });
+
+describe("⑦ la Selbstständigkeit : un seul réglage 1–5 (global, domaine, Projekte), une seule échelle", () => {
+  const FREI = `select k.id from public.zwilling_katalog k where public.zwilling_autopilot_frei(k.id) and not public.zwilling_autopilot_projekte(k.id)
+    and k.domaene = $1 and not exists (select 1 from public.zwilling_autonomie a where a.katalog_id = k.id)
+    and public.zwilling_stufe5_schwelle(k.id) is null order by k.id limit 1`;
+  const stufe = async (id) => (await eins("select public.zwilling_autonomie_stufe($1) r", [id])).r;
+  const setzen = (k, st, d = null) => als(k, "select public.zwilling_selbststaendigkeit_setzen($1, $2, 'Banc')::text r", [st, d]);
+  const lesen = async (k) => { const r = await als(k, "select public.zwilling_selbststaendigkeit_lesen()::text r"); return r && r[0] === "{" ? JSON.parse(r) : r; };
+  it("départs : global 4, projekte 2 ; la table versionnée : RLS, tabellen_klassen, aucun accès direct", async () => {
+    expect(await q("select bereich, stufe, version from public.zwilling_selbststaendigkeit order by id")).toEqual([
+      { bereich: "global", stufe: 4, version: 1 }, { bereich: "projekte", stufe: 2, version: 1 }]);
+    expect((await eins("select klasse r from public.tabellen_klassen where tabelle = 'zwilling_selbststaendigkeit'")).r).toBe("system");
+    for (const k of ["master", "anon"]) expect(await als(k, "select count(*)::int r from public.zwilling_selbststaendigkeit")).toBe("42501");
+  });
+  it("clé AUS : les deux portes répondent 55000 ; le lecteur des fenêtres reste faux", async () => {
+    await schalter({ "zwilling:regler_1213": "an" });
+    expect(String(await setzen("chefin", 3))).toMatch(/^55000/);
+    expect(String(await lesen("chefin"))).toMatch(/^55000/);
+    expect((await eins("select public.autopilot_an('plan') r")).r).toBe(false);
+  });
+  it("droits : seule la Geschäftsführung règle (42501 sinon) ; anon sans porte ; Lohn n'est pas réglable (22023)", async () => {
+    await schalter({ "zwilling:regler_1213": "an", [MEISTER]: "an" });
+    expect(String(await setzen("master", 3))).toMatch(/^42501/);
+    expect(String(await setzen("ma", 3))).toMatch(/^42501/);
+    expect(String(await setzen("anon", 3))).toMatch(/^42501/);
+    expect(String(await setzen("chefin", 1, "lohn"))).toMatch(/^22023/);
+    expect(String(await setzen("chefin", 6))).toMatch(/^22023/);
+    expect(String(await setzen("chefin", null))).toMatch(/^22023/);
+    await ohne(MEISTER);
+  });
+  it("global 1→5 : le niveau effectif suit ; Projekte reste 2 ; lohn 1 et ancres de paie ≤ 2 ; lignes de la propriétaire intouchées", async () => {
+    await schalter({ "zwilling:regler_1213": "an", [MEISTER]: "an" });
+    const frei = (await eins(FREI, ["planung"])).id;
+    const proj = (await eins("select k.id from public.zwilling_katalog k where k.modul = 'projekte' and k.art = 'aktion' and k.herkunft <> 'inhaberin' order by k.id limit 1")).id;
+    const lohn = (await eins("select k.id from public.zwilling_katalog k where k.modul = 'lohn' order by k.id limit 1")).id;
+    const eig = await q("select k.id from public.zwilling_katalog k where k.herkunft = 'inhaberin' order by k.id");
+    await ohne(MEISTER);
+    const eigAus = []; for (const z of eig) eigAus.push(await stufe(z.id));
+    await schalter({ [MEISTER]: "an" });
+    const gesehen = [];
+    for (const g of [1, 2, 3, 4, 5]) {
+      expect(String(await setzen("chefin", g))).toMatch(/^\{/);
+      gesehen.push(await stufe(frei));
+      expect(await stufe(proj), `projekte @${g}`).toBe(2);
+      expect(await stufe(lohn), `lohn @${g}`).toBe(1);
+      for (const [i, z] of eig.entries()) expect(await stufe(z.id), `eig ${z.id} @${g}`).toBe(eigAus[i]);
+      const paie = await q(`select public.zwilling_autonomie_stufe(a.katalog_id) s from public.zwilling_anker a where a.art = 'regel'
+        and a.element in ('lohn_ist_abweichung', 'monat_nicht_abschliessbar', 'lohn_abrechnung_ungesehen', 'abwesenheit_offen')`);
+      for (const p of paie) expect(p.s).toBeLessThanOrEqual(2);
+    }
+    expect(gesehen).toEqual([1, 2, 3, 4, 4]);   // 5 seulement pour une ligne à seuil (zwilling_stufe5)
+    await setzen("chefin", 4);
+    await ohne(MEISTER); await ohne("zwilling:regler_1213");
+  });
+  it("un domaine remplace le global ; vide = il suit de nouveau ; le lecteur des fenêtres lit le même niveau (≥ 4)", async () => {
+    await schalter({ "zwilling:regler_1213": "an", [MEISTER]: "an", "autopilot:plan_1214": "an" });
+    const frei = (await eins(FREI, ["planung"])).id;
+    expect((await eins("select public.autopilot_an('plan') a, public.autopilot_tx('plan') t, public.autopilot_stufe('plan') s"))).toEqual({ a: true, t: true, s: 4 });
+    await setzen("chefin", 3, "planung");
+    expect(await stufe(frei)).toBe(3);
+    expect((await eins("select public.autopilot_an('plan') a, public.autopilot_tx('plan') t, public.autopilot_stufe('plan') s"))).toEqual({ a: false, t: false, s: 3 });
+    await setzen("chefin", null, "planung");
+    expect(await stufe(frei)).toBe(4);
+    expect((await eins("select public.autopilot_an('plan') r")).r).toBe(true);
+    expect(await q("select stufe, version from public.zwilling_selbststaendigkeit where bereich = 'planung' order by version")).toEqual([
+      { stufe: 3, version: 1 }, { stufe: null, version: 2 }]);
+    expect((await eins("select count(*)::int r from public.zwilling_regler_verlauf where ziel like 'bereich:%'")).r).toBeGreaterThanOrEqual(8);
+    await ohne("autopilot:plan_1214"); await ohne(MEISTER); await ohne("zwilling:regler_1213");
+  });
+  it("eine_hand : darf vrai au niveau 4, faux au niveau 2 (une seule échelle)", async () => {
+    await schalter({ "zwilling:regler_1213": "an", [MEISTER]: "an" });
+    const libre = (await eins(`select a.element m from public.zwilling_anker a join public.zwilling_katalog k on k.id = a.katalog_id
+      where a.art = 'modell' and public.zwilling_autopilot_frei(k.id) and not public.zwilling_autopilot_projekte(k.id)
+        and not exists (select 1 from public.zwilling_autonomie x where x.katalog_id = k.id) order by a.element limit 1`)).m;
+    const hand = async () => (await eins("select public.zwilling_eine_hand_netz($1) r", [libre])).r.hand.darf;
+    expect(await hand()).toBe(true);
+    await setzen("chefin", 2);
+    expect(await hand()).toBe(false);
+    await setzen("chefin", 4);
+    expect(await hand()).toBe(true);
+    await ohne(MEISTER); await ohne("zwilling:regler_1213");
+  });
+  it("l'aperçu : juste pour chaque niveau ; les raisons font le compte ; Lohn affiché 1", async () => {
+    await schalter({ "zwilling:regler_1213": "an", [MEISTER]: "an" });
+    const r = await lesen("master");
+    expect(r.global).toBe(4); expect(r.lohn).toBe(1); expect(r.darf).toBe(false);
+    expect((await lesen("chefin")).darf).toBe(true);
+    expect(r.vorschau.map((v) => v.stufe)).toEqual([1, 2, 3, 4, 5]);
+    const echt = (await eins(`select count(*) filter (where public.zwilling_autonomie_stufe(k.id) >= 4)::int a, count(*)::int n
+      from public.zwilling_katalog k where k.art = 'aktion'`));
+    expect(r.jetzt.allein).toBe(echt.a);
+    expect(r.jetzt.aktionen).toBe(echt.n);
+    for (const v of r.vorschau) {
+      expect(v.allein + v.bleiben).toBe(v.aktionen);
+      expect(Object.values(v.warum).reduce((a, b) => a + b, 0)).toBe(v.bleiben);
+      expect(v.allein + v.nach_ja + v.vorschlag).toBe(v.aktionen);
+    }
+    expect(r.vorschau[0].allein).toBe(0);
+    expect(r.vorschau[3]).toEqual(r.jetzt);
+    expect(r.jetzt.warum.projekte).toBeGreaterThan(40);
+    expect(r.jetzt.warum.lohn).toBeGreaterThanOrEqual(14);
+    expect(r.bereiche.find((b) => b.bereich === "projekte")).toMatchObject({ stufe: 2, wirksam: 2 });
+    expect(r.bereiche.find((b) => b.bereich === "planung")).toMatchObject({ wirksam: 4 });
+    await ohne(MEISTER); await ohne("zwilling:regler_1213");
+  });
+  it("le réglage ligne par ligne : plus de 23P01 sous la clé ; AUS : 23P01 comme hier", async () => {
+    await schalter({ "zwilling:regler_1213": "an" });
+    const id = (await eins(FREI, ["ressourcen"])).id;
+    const z = (st) => als("chefin", "select public.zwilling_autonomie_setzen($1, $2, 'Banc')::text r", [id, st]);
+    expect(String(await z(4))).toMatch(/^23P01/);
+    await schalter({ [MEISTER]: "an" });
+    expect(String(await z(4))).toMatch(/^\{/);
+    expect(await stufe(id)).toBe(4);
+    expect(String(await z(2))).toMatch(/^\{/);
+    expect(await stufe(id)).toBe(2);      // la ligne garde SON réglage, même sous un global 4
+    await ohne(MEISTER); await ohne("zwilling:regler_1213");
+  });
+});
