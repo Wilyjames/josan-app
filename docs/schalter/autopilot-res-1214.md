@@ -1,6 +1,7 @@
-# autopilot:ressourcen_1214 — die Ressourcen laufen von allein (außer Lohn)
+# autopilot:res_1214 — die Ressourcen laufen von allein (außer Lohn)
 
-- Schlüssel: read_from["autopilot:ressourcen_1214"] = "an" UND read_from["zwilling:autopilot_1214"] = "an" (Hauptschlüssel, AUTO). Einer AUS = die App von heute, Bit für Bit.
+- Schlüssel: read_from["autopilot:res_1214"] = "an" UND read_from["zwilling:autopilot_1214"] = "an" (Hauptschlüssel, AUTO) UND Stufe des Bereichs „res“ ≥ 4 („Selbstständigkeit“, gelesen über den gemeinsamen Leser von AUTO: autopilotDarf('res', 4) / autopilot_darf('res', n), docs/autopilot/INTERFACE-1214.md). Einer AUS, Stufe nicht gelesen oder < 4 = die App von heute, Bit für Bit. (Bis 14.12 hieß der Schlüssel autopilot:ressourcen_1214 — umbenannt nach der Regel autopilot:<code>_1214.)
+- Rückweg: autopilot:res_1214 (oder zwilling:autopilot_1214) auf AUS, oder die Stufe des Bereichs „res“ unter 4 — sofort die App von heute; keine Migration, nichts zurückzuspielen. Kein Eintrag in ETAT-CIBLE.json: keine Migration liest den Schlüssel wörtlich (der gemeinsame Leser von AUTO setzt ihn zusammen).
 - Keine Migration (14.12: das eigene Journal 20261214170000 wurde zurückgenommen — kein zweiter Motor). Der Schlüssel wird nur im Browser gelesen; Spur im bestehenden Verlauf („automatisch“).
 - Ausgelöst beim Öffnen von Verwaltung › PSA und Fahrgemeinschaft › Vorschläge (Profil des Moduls); Idempotenz über die bestehende Tür (clientRequestId).
 - Logik: src/modules/autopilotRessourcen/ (schalter.js, inventar.js, planer.js, haende.js, ausfuehren.js, RessourcenAutopilot.jsx). Bänke: __tests__/ (UTC und Europe/Berlin).
