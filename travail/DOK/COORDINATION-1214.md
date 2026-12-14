@@ -31,3 +31,7 @@ En attente de la propriétaire : poses de hotfix-anzeige 8d41935037, josan-katal
 ## Décisions de la propriétaire (dans la fenêtre DOK)
 - ~07:15Z · KOMM A3 (Weitergabe sans réponse) : « Le délai c'est 3 jours avec plusieurs cloches. » → acceptation automatique à 72 Std. ; rappels au destinataire à +24 / +48 Std. et préavis « in 24 Std. » ; cloche au destinataire et à l'expéditeur à l'acceptation ; réponse = chaîne arrêtée ; plafonds gardés. Transmis à AUTO-KOMM.
 - ~07:10Z · Poses en prod : « Oui fais les poses en prod avec le contrôle de paie. » → travail/DOK/POSE-1214.md.
+- ~07:20Z · « Avec avertissement » (réponse aux 3 décisions restantes, lue par DOK comme un OUI conditionnel) :
+  GELD 1 Freigabe Lexoffice automatique après 24 Std. AVEC avertissement préalable au profil (Einspruch possible) → AUTO-GELD ;
+  AUTO (a) kunde (et unumkehrbar) automatique avec Einspruch 24 Std. ET avertissement préalable → AUTO ;
+  AUTO (c) netz:motor_1201 AN + pg_cron : oui sur le principe, posé par DOK avec le lot AUTO. Restent ouverts : AUTO (b) geld > 1, (d) 14 j ; RES tickers ; VERW garde.
