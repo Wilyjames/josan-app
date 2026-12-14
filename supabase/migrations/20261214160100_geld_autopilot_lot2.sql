@@ -1,13 +1,14 @@
 -- =============================================================================
--- 20261214160100 · AUTO-GELD (14.12.2026) — AUTOPILOT GELD, LOT 2 : LES VORSCHLÄGE SE PRENNENT SEULS, LE ABGLEICH LEXOFFICE TOURNE CHAQUE JOUR.
+-- 20261214160100 · AUTO-GELD (14.12.2026) — AUTOPILOT GELD, LOT 2 : ZUORDNUNG ET ARCHIVAGE SE FONT SEULS, LE ABGLEICH LEXOFFICE TOURNE CHAQUE JOUR.
 -- =============================================================================
 -- ORDRE : travail/Z1/AUTO-SYSTEME-1214.md, domaine AUTO-GELD (inventaire docs/ZWILLING-1213/AUTO-GELD-INVENTAR-1214.md,
---  lignes 4, 11, 15 et 17). Même clé que le lot 1 : geld_autopilot_an() (autopilot:geld_1214 ET zwilling:autopilot_1214).
+--  lignes 4, 11 et 15). Même clé que le lot 1 : geld_autopilot_an() (autopilot:geld_1214 ET zwilling:autopilot_1214).
 -- LE CONSTAT :
---  · Zuordnung Tankbeleg → Baustelle (« Vorschlag übernehmen »), Leistungszeitraum d'une Rechnung (« Übernehmen »),
---    Kosten-Zuordnung (« Vorschlag annehmen ») et « Abgelaufene Wochen archivieren » sont des écritures du MAGASIN de
---    l'app (state:tankbelegzuordnung, state:finanzen.regZeit, state:statistik.zuordnungen, state:fuelreq.wochenArchiv)
---    dont le Vorschlag est CALCULÉ DANS L'ÉCRAN. Les refaire en SQL serait un deuxième moteur : ils passent donc par la
+--  · Zuordnung Tankbeleg → Baustelle (« Vorschlag übernehmen ») et « Abgelaufene Wochen archivieren » sont des
+--    écritures du MAGASIN de l'app (state:tankbelegzuordnung, state:fuelreq.wochenArchiv) dont le Vorschlag est
+--    CALCULÉ DANS L'ÉCRAN.
+--    (Leistungszeitraum et Kosten-Zuordnung : RETIRÉS sur décision de DOK, 14.12 — contrôle des doublons
+--    travail/AUTO-GELD/DOUBLONS-1214.md : le Vorschlag compte déjà dans les montants ; Kosten figerait la Baustelle.) Les refaire en SQL serait un deuxième moteur : ils passent donc par la
 --    porte existante de l'écran (même droit, même mois clos, même Verlauf), exécutée seule à l'ouverture de l'écran par
 --    un profil qui a le droit (src/modules/kraftstoff/geldAutopilotLauf1214.js). Ce fichier leur donne la RÉSERVATION
 --    serveur : une unité n'est prise qu'UNE fois par le pilote, jamais deux navigateurs à la fois, et JAMAIS reprise
@@ -17,12 +18,11 @@
 --    attendrait toujours le clic. Le Abgleich est une LECTURE chez Lexware (la fonction Edge ne POSTe rien).
 -- CE QUE POSE CETTE MIGRATION (objets NEUFS ; aucune fonction existante redéfinie, aucun droit existant touché) :
 --  ① geld_autopilot_verlauf.art accepte cinq gestes de plus (contrainte élargie, rien retiré) :
---     lexoffice_abgleich, zuordnung_tankbeleg, leistungszeitraum, kosten_vorschlag, woche_archiviert.
+--     lexoffice_abgleich, zuordnung_tankbeleg, woche_archiviert.
 --  ② public.geld_autopilot_vormerkung (art, ref) : la réservation du pilote, une ligne par unité, jamais effacée.
 --     RLS ; AUCUN droit client (les deux fonctions ci-dessous seulement) ; classe betrieb.
 --  ③ public.geld_autopilot_vormerken(art, refs[]) — authenticated : clé AUS → '{}' (rien, en silence) ; non connecté
---     → 42501 ; droit du geste (Kraftstoff : kraftstoff.bearbeiten ; Statistik : kosten.zuordnen ; ou
---     sonder.vollzugriff) sinon 42501 ; au plus 25 refs par appel ; rend les refs RÉSERVÉES : neuves, ou réservées
+--     → 42501 ; droit du geste (kraftstoff.bearbeiten ou sonder.vollzugriff) sinon 42501 ; au plus 25 refs par appel ; rend les refs RÉSERVÉES : neuves, ou réservées
 --     sans succès depuis plus d'une heure (une panne passagère se rejoue). Une ref déjà menée à bien n'est JAMAIS rendue.
 --  ④ public.geld_autopilot_erledigt(art, ref) — authenticated, mêmes gardes : marque la réservation de l'appelant
 --     comme faite et écrit la trace « automatisch » au Verlauf, avec la raison fixée PAR LE SERVEUR (aucun texte client).
@@ -31,8 +31,8 @@
 --     kraftstoff_lexoffice_abgleichen SANS l'exigence d'un humain connecté (même verrou de 2 min sur
 --     kraftstoff_lexoffice_uhr, même URL, même secret du Vault, même appel à la fonction Edge). Une trace par jour.
 --  ⑥ job pg_cron « geld-lexoffice-auto-abgleich », une fois par jour (04:52 UTC, avant le service).
--- RESTE HUMAIN : choisir une Baustelle à la main, aufheben, Kosten ablehnen/manuell, un Leistungszeitraum CHANGÉ ou
---  défait (motif obligatoire) ; tout coût de catégorie Lohn (exclu par l'exécuteur) ; la paie (rien lu, rien changé).
+-- RESTE HUMAIN : choisir une Baustelle à la main, aufheben, toutes les Kosten-Entscheidungen, tout Leistungszeitraum
+--  (inchangés : le Vorschlag compte déjà) ; la paie (rien lu, rien changé).
 -- Aucun DELETE. Aucune clé allumée.
 -- INVERSE : supabase/rollback/20261214160100_geld_autopilot_lot2_inverse.sql, à jouer AVANT celui du lot 1 (retire job et fonctions ; table et lignes
 --  restent ; la contrainte élargie reste, des lignes du Verlauf portant déjà les gestes neufs).
@@ -43,11 +43,11 @@
 alter table public.geld_autopilot_verlauf drop constraint if exists geld_autopilot_verlauf_art_check;
 alter table public.geld_autopilot_verlauf add constraint geld_autopilot_verlauf_art_check check (art in (
   'lexoffice_freigabe', 'einspruch', 'einspruch_aufgehoben',
-  'lexoffice_abgleich', 'zuordnung_tankbeleg', 'leistungszeitraum', 'kosten_vorschlag', 'woche_archiviert'));
+  'lexoffice_abgleich', 'zuordnung_tankbeleg', 'woche_archiviert'));
 
 -- ② -------------------------------------------------------------------------------------------------------------
 create table if not exists public.geld_autopilot_vormerkung (
-  art         text not null check (art in ('zuordnung_tankbeleg', 'leistungszeitraum', 'kosten_vorschlag', 'woche_archiviert')),
+  art         text not null check (art in ('zuordnung_tankbeleg', 'woche_archiviert')),
   ref         text not null check (char_length(ref) between 1 and 420),
   von         uuid not null,
   am          timestamptz not null default now(),
@@ -82,9 +82,6 @@ begin
   if p_art in ('zuordnung_tankbeleg', 'woche_archiviert') then
     return public.authorize('kraftstoff.bearbeiten');
   end if;
-  if p_art in ('leistungszeitraum', 'kosten_vorschlag') then
-    return public.authorize('kosten.zuordnen');
-  end if;
   return false;
 end;
 $$;
@@ -102,7 +99,7 @@ begin
   if not public.geld_autopilot_an() then
     return '{}';
   end if;
-  if p_art is null or p_art not in ('zuordnung_tankbeleg', 'leistungszeitraum', 'kosten_vorschlag', 'woche_archiviert') then
+  if p_art is null or p_art not in ('zuordnung_tankbeleg', 'woche_archiviert') then
     raise exception using errcode = '22023', message = 'Unbekannter Autopilot-Schritt';
   end if;
   if not public.geld_autopilot_darf(p_art) then
@@ -146,8 +143,6 @@ begin
   insert into public.geld_autopilot_verlauf (art, ref, automatisch, grund, von)
   values (p_art, p_ref, true, case p_art
     when 'zuordnung_tankbeleg' then 'Automatisch übernommen: Vorschlag der Schicht-Baustelle für diesen Tankbeleg.'
-    when 'leistungszeitraum' then 'Automatisch übernommen: Leistungszeitraum aus der Rechnung.'
-    when 'kosten_vorschlag' then 'Automatisch übernommen: Vorschlag der Kosten-Zuordnung.'
     else 'Automatisch archiviert: abgelaufene Kraftstoff-Woche.' end, auth.uid());
   return true;
 end;

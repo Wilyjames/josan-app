@@ -21,7 +21,7 @@ Légende : **A** = devient automatique (lot indiqué) · **D** = automatique apr
 | 14 | Doppelter Tankbeleg (c4c6b2532b) | choix | H (kraftstoff) | risque de double paiement |
 | 15 | Verbrauch : Begründung der Woche, Auszahlung ohne Fahrt zuordnen | écriture | H ; « Abgelaufene Wochen archivieren » (83b5d9f4a8) **A — lot 2 (fait)**, réservé au serveur | archivage = figer, réversible côté dossier |
 | 16 | LN-Management « RE setzen », « Rechnung zuordnen », « Zahlungseingang » | clic | domaine AUTO-LN (Rechnungen ↔ LN) — rien ici, sauf Zahlungseingang depuis l'import Rechnungsausgang (A — lot 3, à voir avec AUTO-LN) | partage avec AUTO-LN |
-| 17 | Statistik › Rechnungen « Leistungszeitraum übernehmen » (9d24602c08), Kosten-Zuordnung Vorschlag (5ded9fb1ae) | clic | **A — lot 2 (fait)** : « Übernehmen » et « Vorschlag annehmen » seuls (jamais un coût Lohn) ; ändern / ablehnen / manuell restent H | réversible (zurücksetzen) ; jamais repris après |
+| 17 | Statistik › Rechnungen « Leistungszeitraum übernehmen » (9d24602c08), Kosten-Zuordnung Vorschlag (5ded9fb1ae) | clic | **H — retiré (DOK, 14.12)** : le Vorschlag compte déjà dans les montants (geld.js:342-349, statistik/logic.js:444-447) ; confirmer seul figerait la Baustelle | voir travail/AUTO-GELD/DOUBLONS-1214.md |
 | 18 | Ablauf « Offene Ausgangsrechnung : Verfolgung und Mahnung » (6aefe17cc1) | Leitung startet | D — via le moteur du Netz (AUTO) : rappel interne A ; Mahnung au client D 24 Std. | part chez un client ; pas de deuxième moteur |
 | 19 | Fuhrpark « Rechnung anhängen und an die Leitung senden » | clic | domaine AUTO-RES | — |
 | 20 | Lohn › Büro « Rechnungsausgang importieren » | import mensuel | H | fichier externe, écran Lohn (intouché) |

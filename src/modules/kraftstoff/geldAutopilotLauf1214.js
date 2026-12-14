@@ -1,6 +1,6 @@
 // ============================================================
 //  AUTO-GELD (14.12.2026) · lot 2 — l'exécuteur des Vorschläge du domaine Geld.
-//  Zuordnung Tankbeleg → Baustelle, Leistungszeitraum d'une Rechnung, Kosten-Zuordnung, archivage des semaines :
+//  Zuordnung Tankbeleg → Baustelle et archivage des semaines (Leistungszeitraum, Kosten-Zuordnung : retirés, DOK 14.12) :
 //  le Vorschlag est calculé dans l'écran et s'écrit par la porte de l'écran (même droit, même mois clos, même Verlauf).
 //  Sous les deux clés (autopilot:geld_1214 + zwilling:autopilot_1214) et pour un profil qui a le droit, l'écran le
 //  fait seul à l'ouverture, au lieu d'attendre le clic. Le serveur RÉSERVE chaque unité (20261214160100) :
@@ -10,7 +10,7 @@
 import { useEffect, useRef } from "react";
 import { geldAutopilotAn } from "./geldAutopilot1214.js";
 
-export const GELD_AUTOPILOT_ARTEN = ["zuordnung_tankbeleg", "leistungszeitraum", "kosten_vorschlag", "woche_archiviert"];
+export const GELD_AUTOPILOT_ARTEN = ["zuordnung_tankbeleg", "woche_archiviert"];
 const MAX = 25;
 
 async function standardRpc(name, args) {

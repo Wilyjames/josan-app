@@ -3,7 +3,7 @@
 //  et le Abgleich Lexoffice quotidien sans clic. Monde = toutes les migrations + seed, la nôtre jouée à part. DONNÉES INVENTÉES.
 //   ① posée, rejouable ; definer + search_path '' ; rien d'existant redéfini ; aucun DELETE ; rien de paie ; droits
 //   ② clés AUS : réserver = '{}', erledigt = false, Abgleich {lauf:"aus"} — rien ne bouge
-//   ③ droits par geste : Kraftstoff (kraftstoff.bearbeiten), Statistik (kosten.zuordnen) ; MA, Lohn, anon → 42501
+//   ③ droits : kraftstoff.bearbeiten ou sonder.vollzugriff ; Statistik, MA, Lohn, anon → 42501 ; Leistungszeitraum / Kosten retirés → 22023
 //   ④ une unité réservée une fois ; jamais deux navigateurs ; faite → plus jamais rendue (même après une heure) ;
 //     échouée → rendue après une heure ; trace « automatisch » à la raison serveur ; plafond 25 ; carte compte
 //   ⑤ Abgleich : clé AUS, Abgleich AUS, rien à comparer, pas de pg_net → aucune requête, aucune trace
@@ -109,14 +109,13 @@ describe("AUTO-GELD · 20261214160100 · lot 2", () => {
     it("③ droits par geste", async () => {
       expect(await vormerken("kraftstoff", "zuordnung_tankbeleg", ["r-1"])).toEqual(["r-1"]);
       expect(await vormerken("kraftstoff", "woche_archiviert", ["2026-11-30"])).toEqual(["2026-11-30"]);
-      expect(await vormerken("statistiker", "kosten_vorschlag", ["k-1"])).toEqual(["k-1"]);
-      expect(await vormerken("statistiker", "leistungszeitraum", ["RE-1"])).toEqual(["RE-1"]);
-      expect(await vormerken("chefin", "leistungszeitraum", ["RE-2"])).toEqual(["RE-2"]);
+      expect(await vormerken("chefin", "woche_archiviert", ["2026-12-07"])).toEqual(["2026-12-07"]);
       expect(await vormerken("statistiker", "zuordnung_tankbeleg", ["r-2"])).toBe("42501");
       for (const k of ["ma", "lohn", "anon", "ohne", "inaktiv"]) {
-        expect(await vormerken(k, "kosten_vorschlag", ["k-2"]), k).toBe("42501");
+        expect(await vormerken(k, "woche_archiviert", ["w-2"]), k).toBe("42501");
         expect(await vormerken(k, "zuordnung_tankbeleg", ["r-3"]), k).toBe("42501");
       }
+      for (const art of ["leistungszeitraum", "kosten_vorschlag"]) expect(await vormerken("chefin", art, ["x"]), art).toBe("22023");
       expect(await vormerken("kraftstoff", "lexoffice_freigabe", ["x"])).toBe("22023");
       expect(await erledigt("ma", "zuordnung_tankbeleg", "r-1")).toBe("42501");
     });
@@ -133,8 +132,8 @@ describe("AUTO-GELD · 20261214160100 · lot 2", () => {
       await q("update public.geld_autopilot_vormerkung set am = now() - interval '2 hours' where ref in ('b-1', 'b-2')");
       expect(await vormerken("chefin", "zuordnung_tankbeleg", ["b-1", "b-2"]), "faite : jamais ; échouée : rendue").toEqual(["b-2"]);
       const viele = Array.from({ length: 30 }, (_, i) => `p-${i}`);
-      expect((await vormerken("statistiker", "kosten_vorschlag", viele)).length).toBe(25);
-      expect(await vormerken("statistiker", "kosten_vorschlag", ["", null, "x".repeat(421)])).toEqual([]);
+      expect((await vormerken("kraftstoff", "woche_archiviert", viele)).length).toBe(25);
+      expect(await vormerken("kraftstoff", "woche_archiviert", ["", null, "x".repeat(421)])).toEqual([]);
       await schalter({ [LEX]: "an" });
       const k = await als("kraftstoff", "select public.geld_autopilot_heute() r");
       expect(k.heute_automatisch).toBeGreaterThanOrEqual(1);
