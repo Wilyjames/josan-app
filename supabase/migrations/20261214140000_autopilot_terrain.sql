@@ -31,8 +31,8 @@
 -- ① les deux clés -------------------------------------------------------------------------------------------------
 create or replace function public.autopilot_terrain_1214_an()
 returns boolean language sql stable security definer set search_path = '' as $$
-  select coalesce((select (c.value ->> 'zwilling:autopilot_1214') = 'an' and (c.value ->> 'autopilot:terrain_1214') = 'an'
-                     from public.app_config c where c.key = 'read_from'), false);
+  select coalesce((select (c.value ->> 'zwilling:autopilot_1214') = 'an' from public.app_config c where c.key = 'read_from'), false)
+     and coalesce((select (c.value ->> 'autopilot:terrain_1214') = 'an' from public.app_config c where c.key = 'read_from'), false);
 $$;
 revoke all on function public.autopilot_terrain_1214_an() from public, anon, authenticated;
 grant execute on function public.autopilot_terrain_1214_an() to service_role;

@@ -102,7 +102,7 @@ create or replace function public.autopilot_terrain_1214_ist_gf(p_uid uuid)
 returns boolean language sql stable security definer set search_path = '' as $$
   select exists (select 1 from public.profiles p
                   where p.id = p_uid and coalesce(p.aktiv, false) and p.role = 'disposition'
-                    and (p.drole = 'chefin' or 'chefin' = any (coalesce(p.droles, '{}'::text[]))));
+                    and p_uid = any (coalesce(public.zwilling_verteil_konten('chefin'), '{}'::uuid[])));
 $$;
 revoke all on function public.autopilot_terrain_1214_ist_gf(uuid) from public, anon, authenticated;
 grant execute on function public.autopilot_terrain_1214_ist_gf(uuid) to service_role;
