@@ -69,3 +69,21 @@ export function selbstPorten(rpc = echtesRpc) {
     setzen: ({ stufe, bereich = null }) => tor("zwilling_selbststaendigkeit_setzen", { p_stufe: stufe, p_domaene: bereich, p_grund: null }),
   };
 }
+
+// ============================================================
+//  L'ACCROCHE POUR UN INTERRUPTEUR DE FENÊTRE (interface AUTO-1214, pour les fenêtres de domaine) — ex. AUTO-TERRAIN
+//  « Eskalation an die GF », éteint par défaut. Une fenêtre enregistre UN interrupteur ; la page « Selbstständigkeit » le
+//  montre sous les cinq choix (Geschäftsführung seule, un clic = un geste, la porte de la fenêtre écrit et journalise).
+//  { id: "terrain:eskalation_gf", bereich: "terrain", titel, satz, lesen: async () => boolean, setzen: async (an) => ({ fehler? }) }
+//  Clé maîtresse AUS : rien n'est montré (selbstAn). Aucune valeur par défaut « an » : lesen() rend false tant que la fenêtre
+//  n'a rien posé.
+// ============================================================
+const zusatz = new Map();
+export function selbstSchalterRegistrieren(s) {
+  if (!s || typeof s !== "object" || !/^[a-z]+:[a-z0-9_]{2,60}$/.test(String(s.id || "")) || typeof s.lesen !== "function" || typeof s.setzen !== "function") return false;
+  zusatz.set(s.id, Object.freeze({ id: s.id, bereich: String(s.bereich || ""), titel: String(s.titel || ""), satz: String(s.satz || ""), lesen: s.lesen, setzen: s.setzen }));
+  return true;
+}
+export const selbstSchalterListe = () => [...zusatz.values()];
+/** Bancs seulement. */
+export function selbstSchalterLeeren() { zusatz.clear(); }

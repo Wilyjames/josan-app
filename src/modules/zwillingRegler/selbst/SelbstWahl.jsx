@@ -7,7 +7,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { ZpStil } from "../premium/Teile.jsx";
-import { selbstAn, selbstPorten, SELBST_STUFEN, SELBST_BEREICHE, SELBST_TEXT as T, vorschauSatz } from "./selbst.js";
+import { selbstAn, selbstPorten, SELBST_STUFEN, SELBST_BEREICHE, SELBST_TEXT as T, vorschauSatz, selbstSchalterListe } from "./selbst.js";
 
 const CSS = `
 .zsw{display:flex;flex-direction:column;gap:1rem;padding:1.25rem 1.4rem;border:1px solid var(--linie-weich);border-radius:1.1rem;background:linear-gradient(135deg,color-mix(in oklab,var(--akzent) 10%,var(--flaeche)) 0%,var(--flaeche) 60%);color:var(--tinte)}
@@ -50,6 +50,27 @@ function Wahl({ wert, setzen, darf, laeuft, klein = false, folgt = null }) {
         </li>
       ))}
     </ul>
+  );
+}
+
+/** Un interrupteur de fenêtre (accroche de l'interface) : lu par sa porte, basculé d'un clic par la Geschäftsführung. */
+function Zusatz({ s, darf, sagen }) {
+  const [an, setAn] = useState(null);
+  const [laeuft, setLaeuft] = useState(false);
+  useEffect(() => { let lebt = true; Promise.resolve().then(s.lesen).then((v) => { if (lebt) setAn(v === true); }, () => { if (lebt) setAn(null); }); return () => { lebt = false; }; }, [s]);
+  if (an === null) return null;
+  const kippen = async () => {
+    setLaeuft(true);
+    try { const r = await s.setzen(!an); sagen(r || {}, `${s.titel}: ${!an ? "an" : "aus"}`); if (!(r && r.fehler)) setAn(!an); } finally { setLaeuft(false); }
+  };
+  return (
+    <li className="zsw-bereich" data-zusatz={s.id}>
+      <h4>{tt(s.titel)}</h4>
+      {s.satz ? <span className="zsw-leise">{tt(s.satz)}</span> : null}
+      <ul className="zsw-klein">
+        <li><button type="button" className="zsw-stufe" aria-pressed={an} disabled={!darf || laeuft} onClick={kippen}><b>{an ? "✓" : "–"}</b><span>{tt(an ? "Eingeschaltet" : "Ausgeschaltet")}</span></button></li>
+      </ul>
+    </li>
   );
 }
 
@@ -113,6 +134,11 @@ export default function SelbstWahl({ porten = null, start = null, nurLesen = fal
         {bereiche.length ? <button type="button" className="zsw-link" aria-expanded={offen} onClick={() => setOffen(!offen)}>{tt(offen ? T.bereichZu : T.bereich)}</button> : null}
       </div>
       {meldung ? <p className="zsw-meldung" role={meldung.fehler ? "alert" : "status"}>{meldung.text}</p> : null}
+      {selbstSchalterListe().length ? (
+        <ul className="zsw-bereiche" data-anker="zwilling.selbststaendigkeit.zusatz">
+          {selbstSchalterListe().map((z) => <Zusatz key={z.id} s={z} darf={darf} sagen={sagen} />)}
+        </ul>
+      ) : null}
       {offen ? (
         <ul className="zsw-bereiche" data-anker="zwilling.selbststaendigkeit.bereiche">
           {bereiche.map((b) => {

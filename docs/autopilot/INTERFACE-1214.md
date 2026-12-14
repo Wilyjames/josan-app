@@ -52,3 +52,23 @@ Usage dans une fonction de domaine : `if public.autopilot_darf('plan', 4) then �
 | `AUTOPILOT_REGEL` | `{ VORSCHLAG: 2, NACH_JA: 3, ALLEIN: 4 }` |
 
 Null / faux = le comportement d'aujourd'hui. Un exécuteur navigateur n'agit seul que si `autopilotDarf(d, AUTOPILOT_REGEL.ALLEIN)`.
+
+## Accroche : UN interrupteur de fenêtre sur la page de réglage
+
+Pour un réglage propre à une fenêtre (ex. AUTO-TERRAIN « Eskalation an die GF », éteint par défaut, décision de la propriétaire).
+La fenêtre l'enregistre une fois au chargement de son module :
+
+```js
+import { selbstSchalterRegistrieren } from "../zwillingRegler/selbst/selbst.js";
+selbstSchalterRegistrieren({
+  id: "terrain:eskalation_gf",          // <code fenêtre>:<nom>, unique
+  bereich: "terrain",
+  titel: "Eskalation an die GF",
+  satz: "Wenn niemand reagiert, geht es an die Geschäftsführung.",
+  lesen: async () => false,             // la valeur posée (la fenêtre la lit chez elle ; false tant que rien n'est posé)
+  setzen: async (an) => ({}),           // sa porte d'écriture (RPC de la fenêtre : garde GF, verlauf, versions) ; { fehler } en cas de refus
+});
+```
+
+La page « Wie selbstständig arbeitet dein Zwilling? » le montre sous les cinq choix (clé maîtresse AN seulement), un clic de la
+Geschäftsführung = un `setzen(!an)`. Le stockage, le droit et la trace restent chez la fenêtre (sa migration, sa clé de domaine).

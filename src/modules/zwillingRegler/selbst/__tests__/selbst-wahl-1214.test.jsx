@@ -64,3 +64,19 @@ describe("AUTO-1214 · Selbstständigkeit 1–5", () => {
     }
   });
 });
+
+describe("AUTO-1214 · l'accroche d'un interrupteur de fenêtre", () => {
+  it("enregistrement : forme stricte ; montré seulement clé AN ; éteint tant que la fenêtre ne dit rien", async () => {
+    const { selbstSchalterRegistrieren, selbstSchalterListe, selbstSchalterLeeren } = await import("../selbst.js");
+    selbstSchalterLeeren();
+    expect(selbstSchalterRegistrieren({ id: "x", lesen: () => false, setzen: () => ({}) })).toBe(false);
+    expect(selbstSchalterRegistrieren({ id: "terrain:eskalation_gf", bereich: "terrain", titel: "Eskalation an die GF", lesen: async () => false, setzen: async () => ({}) })).toBe(true);
+    expect(selbstSchalterListe().map((s) => s.id)).toEqual(["terrain:eskalation_gf"]);
+    an(undefined);
+    expect(renderToStaticMarkup(<SelbstWahl start={D()} porten={{ lesen: vi.fn(), setzen: vi.fn() }} />)).toBe("");
+    an("an");
+    expect(renderToStaticMarkup(<SelbstWahl start={D()} porten={{ lesen: vi.fn(), setzen: vi.fn() }} />)).toContain('data-anker="zwilling.selbststaendigkeit.zusatz"');
+    selbstSchalterLeeren();
+    expect(renderToStaticMarkup(<SelbstWahl start={D()} porten={{ lesen: vi.fn(), setzen: vi.fn() }} />)).not.toContain("zusatz");
+  });
+});
