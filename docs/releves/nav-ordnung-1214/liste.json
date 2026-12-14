@@ -2470,6 +2470,27 @@
     "aussen": false
    },
    {
+    "view": "mein_zwilling",
+    "text": "Mein digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "tagesbericht",
+    "text": "Mein Tagesbericht",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "showroom",
+    "text": "Kommunikation",
+    "badge": "2",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
     "view": "plan",
     "text": "Disposition",
     "badge": "4",
@@ -2508,27 +2529,6 @@
     "view": "unterkunft",
     "text": "Unterkunft",
     "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "mein_zwilling",
-    "text": "Mein digitaler Zwilling",
-    "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "tagesbericht",
-    "text": "Mein Tagesbericht",
-    "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "showroom",
-    "text": "Kommunikation",
-    "badge": "2",
     "abgeschnitten": false,
     "aussen": false
    },
@@ -2570,6 +2570,27 @@
     "aussen": false
    },
    {
+    "view": "mein_zwilling",
+    "text": "Mein digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "tagesbericht",
+    "text": "Mein Tagesbericht",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "showroom",
+    "text": "Kommunikation",
+    "badge": "2",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
     "view": "plan",
     "text": "Disposition",
     "badge": "4",
@@ -2608,27 +2629,6 @@
     "view": "unterkunft",
     "text": "Unterkunft",
     "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "mein_zwilling",
-    "text": "Mein digitaler Zwilling",
-    "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "tagesbericht",
-    "text": "Mein Tagesbericht",
-    "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "showroom",
-    "text": "Kommunikation",
-    "badge": "2",
     "abgeschnitten": false,
     "aussen": false
    },
@@ -2670,6 +2670,27 @@
     "aussen": false
    },
    {
+    "view": "mein_zwilling",
+    "text": "Mein digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "tagesbericht",
+    "text": "Mein Tagesbericht",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "showroom",
+    "text": "Kommunikation",
+    "badge": "2",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
     "view": "plan",
     "text": "Disposition",
     "badge": "4",
@@ -2708,27 +2729,6 @@
     "view": "unterkunft",
     "text": "Unterkunft",
     "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "mein_zwilling",
-    "text": "Mein digitaler Zwilling",
-    "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "tagesbericht",
-    "text": "Mein Tagesbericht",
-    "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "showroom",
-    "text": "Kommunikation",
-    "badge": "2",
     "abgeschnitten": false,
     "aussen": false
    },
@@ -2770,6 +2770,27 @@
     "aussen": false
    },
    {
+    "view": "mein_zwilling",
+    "text": "Mein digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "tagesbericht",
+    "text": "Mein Tagesbericht",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "showroom",
+    "text": "Kommunikation",
+    "badge": "2",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
     "view": "plan",
     "text": "Disposition",
     "badge": "4",
@@ -2808,27 +2829,6 @@
     "view": "unterkunft",
     "text": "Unterkunft",
     "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "mein_zwilling",
-    "text": "Mein digitaler Zwilling",
-    "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "tagesbericht",
-    "text": "Mein Tagesbericht",
-    "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "showroom",
-    "text": "Kommunikation",
-    "badge": "2",
     "abgeschnitten": false,
     "aussen": false
    },
@@ -2873,6 +2873,48 @@
     "view": "koord",
     "text": "Koordination",
     "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "tagesberichte_team",
+    "text": "Digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "mein_zwilling",
+    "text": "Mein digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "zwilling_regler",
+    "text": "Zwilling-Steuerung",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "tagesbericht",
+    "text": "Mein Tagesbericht",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "showroom",
+    "text": "Kommunikation",
+    "badge": "8",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "lohnauto",
+    "text": "Lohn & Gehalt",
+    "badge": "1",
     "abgeschnitten": false,
     "aussen": false
    },
@@ -2954,51 +2996,9 @@
     "aussen": false
    },
    {
-    "view": "tagesberichte_team",
-    "text": "Digitaler Zwilling",
-    "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "mein_zwilling",
-    "text": "Mein digitaler Zwilling",
-    "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "zwilling_regler",
-    "text": "Zwilling-Steuerung",
-    "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "tagesbericht",
-    "text": "Mein Tagesbericht",
-    "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "showroom",
-    "text": "Kommunikation",
-    "badge": "8",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
     "view": "dokumentation",
     "text": "Protokoll & Archiv",
     "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "lohnauto",
-    "text": "Lohn & Gehalt",
-    "badge": "1",
     "abgeschnitten": false,
     "aussen": false
    },
@@ -3070,6 +3070,48 @@
     "aussen": false
    },
    {
+    "view": "tagesberichte_team",
+    "text": "Digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "mein_zwilling",
+    "text": "Mein digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "zwilling_regler",
+    "text": "Zwilling-Steuerung",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "tagesbericht",
+    "text": "Mein Tagesbericht",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "showroom",
+    "text": "Kommunikation",
+    "badge": "8",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "lohnauto",
+    "text": "Lohn & Gehalt",
+    "badge": "1",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
     "view": "plan",
     "text": "Disposition",
     "badge": "4",
@@ -3147,51 +3189,9 @@
     "aussen": false
    },
    {
-    "view": "tagesberichte_team",
-    "text": "Digitaler Zwilling",
-    "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "mein_zwilling",
-    "text": "Mein digitaler Zwilling",
-    "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "zwilling_regler",
-    "text": "Zwilling-Steuerung",
-    "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "tagesbericht",
-    "text": "Mein Tagesbericht",
-    "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "showroom",
-    "text": "Kommunikation",
-    "badge": "8",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
     "view": "dokumentation",
     "text": "Protokoll & Archiv",
     "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "lohnauto",
-    "text": "Lohn & Gehalt",
-    "badge": "1",
     "abgeschnitten": false,
     "aussen": false
    },
@@ -3263,6 +3263,48 @@
     "aussen": false
    },
    {
+    "view": "tagesberichte_team",
+    "text": "Digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "mein_zwilling",
+    "text": "Mein digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "zwilling_regler",
+    "text": "Zwilling-Steuerung",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "tagesbericht",
+    "text": "Mein Tagesbericht",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "showroom",
+    "text": "Kommunikation",
+    "badge": "8",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "lohnauto",
+    "text": "Lohn & Gehalt",
+    "badge": "1",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
     "view": "plan",
     "text": "Disposition",
     "badge": "4",
@@ -3340,51 +3382,9 @@
     "aussen": false
    },
    {
-    "view": "tagesberichte_team",
-    "text": "Digitaler Zwilling",
-    "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "mein_zwilling",
-    "text": "Mein digitaler Zwilling",
-    "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "zwilling_regler",
-    "text": "Zwilling-Steuerung",
-    "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "tagesbericht",
-    "text": "Mein Tagesbericht",
-    "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "showroom",
-    "text": "Kommunikation",
-    "badge": "8",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
     "view": "dokumentation",
     "text": "Protokoll & Archiv",
     "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "lohnauto",
-    "text": "Lohn & Gehalt",
-    "badge": "1",
     "abgeschnitten": false,
     "aussen": false
    },
@@ -3456,6 +3456,48 @@
     "aussen": false
    },
    {
+    "view": "tagesberichte_team",
+    "text": "Digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "mein_zwilling",
+    "text": "Mein digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "zwilling_regler",
+    "text": "Zwilling-Steuerung",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "tagesbericht",
+    "text": "Mein Tagesbericht",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "showroom",
+    "text": "Kommunikation",
+    "badge": "8",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "lohnauto",
+    "text": "Lohn & Gehalt",
+    "badge": "1",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
     "view": "plan",
     "text": "Disposition",
     "badge": "4",
@@ -3533,51 +3575,9 @@
     "aussen": false
    },
    {
-    "view": "tagesberichte_team",
-    "text": "Digitaler Zwilling",
-    "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "mein_zwilling",
-    "text": "Mein digitaler Zwilling",
-    "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "zwilling_regler",
-    "text": "Zwilling-Steuerung",
-    "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "tagesbericht",
-    "text": "Mein Tagesbericht",
-    "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "showroom",
-    "text": "Kommunikation",
-    "badge": "8",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
     "view": "dokumentation",
     "text": "Protokoll & Archiv",
     "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "lohnauto",
-    "text": "Lohn & Gehalt",
-    "badge": "1",
     "abgeschnitten": false,
     "aussen": false
    },
@@ -3649,6 +3649,48 @@
     "aussen": false
    },
    {
+    "view": "tagesberichte_team",
+    "text": "Digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "mein_zwilling",
+    "text": "Mein digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "zwilling_regler",
+    "text": "Zwilling-Steuerung",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "tagesbericht",
+    "text": "Mein Tagesbericht",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "showroom",
+    "text": "Kommunikation",
+    "badge": "8",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "lohnauto",
+    "text": "Lohn & Gehalt",
+    "badge": "1",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
     "view": "plan",
     "text": "Disposition",
     "badge": "4",
@@ -3726,51 +3768,9 @@
     "aussen": false
    },
    {
-    "view": "tagesberichte_team",
-    "text": "Digitaler Zwilling",
-    "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "mein_zwilling",
-    "text": "Mein digitaler Zwilling",
-    "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "zwilling_regler",
-    "text": "Zwilling-Steuerung",
-    "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "tagesbericht",
-    "text": "Mein Tagesbericht",
-    "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "showroom",
-    "text": "Kommunikation",
-    "badge": "8",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
     "view": "dokumentation",
     "text": "Protokoll & Archiv",
     "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "lohnauto",
-    "text": "Lohn & Gehalt",
-    "badge": "1",
     "abgeschnitten": false,
     "aussen": false
    },
@@ -3842,6 +3842,48 @@
     "aussen": false
    },
    {
+    "view": "tagesberichte_team",
+    "text": "Digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "mein_zwilling",
+    "text": "Mein digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "zwilling_regler",
+    "text": "Zwilling-Steuerung",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "tagesbericht",
+    "text": "Mein Tagesbericht",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "showroom",
+    "text": "Kommunikation",
+    "badge": "8",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "lohnauto",
+    "text": "Lohn & Gehalt",
+    "badge": "1",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
     "view": "plan",
     "text": "Disposition",
     "badge": "4",
@@ -3919,51 +3961,9 @@
     "aussen": false
    },
    {
-    "view": "tagesberichte_team",
-    "text": "Digitaler Zwilling",
-    "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "mein_zwilling",
-    "text": "Mein digitaler Zwilling",
-    "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "zwilling_regler",
-    "text": "Zwilling-Steuerung",
-    "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "tagesbericht",
-    "text": "Mein Tagesbericht",
-    "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "showroom",
-    "text": "Kommunikation",
-    "badge": "8",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
     "view": "dokumentation",
     "text": "Protokoll & Archiv",
     "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "lohnauto",
-    "text": "Lohn & Gehalt",
-    "badge": "1",
     "abgeschnitten": false,
     "aussen": false
    },
@@ -4035,6 +4035,48 @@
     "aussen": false
    },
    {
+    "view": "tagesberichte_team",
+    "text": "Digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "mein_zwilling",
+    "text": "Mein digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "zwilling_regler",
+    "text": "Zwilling-Steuerung",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "tagesbericht",
+    "text": "Mein Tagesbericht",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "showroom",
+    "text": "Kommunikation",
+    "badge": "8",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "lohnauto",
+    "text": "Lohn & Gehalt",
+    "badge": "1",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
     "view": "plan",
     "text": "Disposition",
     "badge": "4",
@@ -4112,51 +4154,9 @@
     "aussen": false
    },
    {
-    "view": "tagesberichte_team",
-    "text": "Digitaler Zwilling",
-    "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "mein_zwilling",
-    "text": "Mein digitaler Zwilling",
-    "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "zwilling_regler",
-    "text": "Zwilling-Steuerung",
-    "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "tagesbericht",
-    "text": "Mein Tagesbericht",
-    "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "showroom",
-    "text": "Kommunikation",
-    "badge": "8",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
     "view": "dokumentation",
     "text": "Protokoll & Archiv",
     "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "lohnauto",
-    "text": "Lohn & Gehalt",
-    "badge": "1",
     "abgeschnitten": false,
     "aussen": false
    },
@@ -4228,6 +4228,48 @@
     "aussen": false
    },
    {
+    "view": "tagesberichte_team",
+    "text": "Digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "mein_zwilling",
+    "text": "Mein digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "zwilling_regler",
+    "text": "Zwilling-Steuerung",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "tagesbericht",
+    "text": "Mein Tagesbericht",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "showroom",
+    "text": "Kommunikation",
+    "badge": "8",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "lohnauto",
+    "text": "Lohn & Gehalt",
+    "badge": "1",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
     "view": "plan",
     "text": "Disposition",
     "badge": "4",
@@ -4305,51 +4347,9 @@
     "aussen": false
    },
    {
-    "view": "tagesberichte_team",
-    "text": "Digitaler Zwilling",
-    "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "mein_zwilling",
-    "text": "Mein digitaler Zwilling",
-    "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "zwilling_regler",
-    "text": "Zwilling-Steuerung",
-    "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "tagesbericht",
-    "text": "Mein Tagesbericht",
-    "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "showroom",
-    "text": "Kommunikation",
-    "badge": "8",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
     "view": "dokumentation",
     "text": "Protokoll & Archiv",
     "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "lohnauto",
-    "text": "Lohn & Gehalt",
-    "badge": "1",
     "abgeschnitten": false,
     "aussen": false
    },
@@ -4421,6 +4421,27 @@
     "aussen": false
    },
    {
+    "view": "mein_zwilling",
+    "text": "Mein digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "tagesbericht",
+    "text": "Mein Tagesbericht",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "showroom",
+    "text": "Kommunikation",
+    "badge": "7",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
     "view": "plan",
     "text": "Disposition",
     "badge": "25",
@@ -4480,27 +4501,6 @@
     "view": "fuel",
     "text": "Kraftstoff",
     "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "mein_zwilling",
-    "text": "Mein digitaler Zwilling",
-    "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "tagesbericht",
-    "text": "Mein Tagesbericht",
-    "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "showroom",
-    "text": "Kommunikation",
-    "badge": "7",
     "abgeschnitten": false,
     "aussen": false
    },
@@ -4549,6 +4549,27 @@
     "aussen": false
    },
    {
+    "view": "mein_zwilling",
+    "text": "Mein digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "tagesbericht",
+    "text": "Mein Tagesbericht",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "showroom",
+    "text": "Kommunikation",
+    "badge": "7",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
     "view": "plan",
     "text": "Disposition",
     "badge": "25",
@@ -4608,27 +4629,6 @@
     "view": "fuel",
     "text": "Kraftstoff",
     "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "mein_zwilling",
-    "text": "Mein digitaler Zwilling",
-    "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "tagesbericht",
-    "text": "Mein Tagesbericht",
-    "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "showroom",
-    "text": "Kommunikation",
-    "badge": "7",
     "abgeschnitten": false,
     "aussen": false
    },
@@ -4677,6 +4677,27 @@
     "aussen": false
    },
    {
+    "view": "mein_zwilling",
+    "text": "Mein digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "tagesbericht",
+    "text": "Mein Tagesbericht",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "showroom",
+    "text": "Kommunikation",
+    "badge": "7",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
     "view": "plan",
     "text": "Disposition",
     "badge": "25",
@@ -4736,27 +4757,6 @@
     "view": "fuel",
     "text": "Kraftstoff",
     "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "mein_zwilling",
-    "text": "Mein digitaler Zwilling",
-    "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "tagesbericht",
-    "text": "Mein Tagesbericht",
-    "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "showroom",
-    "text": "Kommunikation",
-    "badge": "7",
     "abgeschnitten": false,
     "aussen": false
    },
@@ -4805,6 +4805,27 @@
     "aussen": false
    },
    {
+    "view": "mein_zwilling",
+    "text": "Mein digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "tagesbericht",
+    "text": "Mein Tagesbericht",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "showroom",
+    "text": "Kommunikation",
+    "badge": "7",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
     "view": "plan",
     "text": "Disposition",
     "badge": "25",
@@ -4864,27 +4885,6 @@
     "view": "fuel",
     "text": "Kraftstoff",
     "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "mein_zwilling",
-    "text": "Mein digitaler Zwilling",
-    "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "tagesbericht",
-    "text": "Mein Tagesbericht",
-    "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "showroom",
-    "text": "Kommunikation",
-    "badge": "7",
     "abgeschnitten": false,
     "aussen": false
    },
