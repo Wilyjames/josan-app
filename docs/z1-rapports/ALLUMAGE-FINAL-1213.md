@@ -86,7 +86,7 @@ Plus, en pose 2 : les migrations 640100 à 640700 du 3e tour de `zwilling:q6_kon
 
 ## Pose 2 — état exact sur la fusion
 
-Contrôle sur `z1/zwilling-fusion-1213` @de93525e50 (même méthode). Une clé « pas encore fusionnée » attend l'entrée de sa branche ; sa pose 2 ne peut pas partir sans elle.
+Contrôle sur `z1/zwilling-fusion-1213` @ff39579eb3 (même méthode). Une clé « pas encore fusionnée » attend l'entrée de sa branche ; sa pose 2 ne peut pas partir sans elle.
 
 | rang | clé | code sur la fusion | fiche sur la fusion | migrations de la fusion qui nomment la clé | remarque |
 |---|---|---|---|---|---|
@@ -218,7 +218,7 @@ Toutes additives, à poser avant d'allumer les clés de la pose 2, dans l'ordre 
 | Clé | Contenu | Suppose | Migrations | État |
 |---|---|---|---|---|
 | `josan:assistent_premium_1213` | écrans de l'Assistent premium (AP-A, AP-B, AP-C ; 0c48ca4dee, f858218fd1) | pose prod de 76df04f499 | aucune | **AN depuis 23:19Z** (cmp IDENTIQUE, carte 1528 égale à la cible, cloches 0) |
-| `projekte:nachtrag_premium_1213` | fenêtre NM, écrans Nachtrag-Modell (onglet Los, formulaire LN à en-têtes, Cockpit/Alarm/NT-Antrag/LV harmonisés ; mise en page seule, clé AUS = rendu d'hier) | **rendue** : NM 88e6a910a9 sur `z1/nm-premium-1213` (base 2e7314f193), pas encore dans la candidate | aucune | à verser dans la candidate, puis pose prod et allumage ; fiche docs/schalter/projekte-nachtrag-premium-1213.md |
+| `projekte:nachtrag_premium_1213` | fenêtre NM, écrans Nachtrag-Modell (onglet Los, formulaire LN à en-têtes, Cockpit/Alarm/NT-Antrag/LV harmonisés ; mise en page seule, clé AUS = rendu d'hier) | **rendue** : NM 88e6a910a9, tête 52079cb91b (retour Z1 : tableaux Stand · Prognose, Alarm entière dès 1440) sur `z1/nm-premium-1213` (base 2e7314f193), pas encore dans la candidate | aucune | à verser dans la candidate, puis pose prod et allumage ; fiche docs/schalter/projekte-nachtrag-premium-1213.md |
 
 ## Pose 3 — après la pose 2 (décision Z1, 13.12 22:16)
 
@@ -230,7 +230,7 @@ Préparée par FUSION, auditée par t6. Rien n'est posé ni allumé par cette se
 - R214 a39b43b67a : retrait du code de la carte « Verteilung übernehmen » — **déjà versé dans la candidate** par Z1 (2923e27a47), donc avec le prochain déploiement, pas en pose 3 ;
 - écrans de l'Assistent : `josan:assistent_premium_1213` (AP-A, AP-B, AP-C assemblés) — **déjà dans la candidate** (0c48ca4dee, f858218fd1 ; tête 76df04f499), avec le prochain déploiement.
 
-### Séquence prête — pose 2 depuis la fusion @de93525e50
+### Séquence prête — pose 2 depuis la fusion @ff39579eb3
 
 Préparation seulement : rien n'est posé ni allumé par cette session.
 
