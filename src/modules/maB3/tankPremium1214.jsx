@@ -25,6 +25,10 @@ export function tankPremiumAttr(an = tankPremiumAn()) {
  *  boutons de la feuille de l'Anfrage (TankMaAktionen), là où le geste se fait. */
 export const tankHilfe = () => "Neueste zuerst · Fragen im Chat ";
 
+/** La phrase sous un solde POSITIF (AN) : hier « Kein offener Betrag. », faux dès que le solde dépasse zéro. Le signe seul
+ *  décide (aucun calcul) ; le solde négatif et le zéro gardent leurs phrases d'hier. */
+export const TANK_GUTHABEN_SATZ = "Guthaben zu deinen Gunsten. Fragen dazu im Chat Kraftstoff.";
+
 /** Une carte vide repliée en une ligne discrète : le titre et le même texte qu'hier. */
 export function TankLeerZeile({ titel, zusatz = null, text, anker = undefined }) {
   return (

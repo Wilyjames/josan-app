@@ -90,6 +90,19 @@ describe("hotfix:tank_ma_premium_1214", () => {
     expect(v).toMatch(/<section class="mx-card"><div class="mx-sec-h"><h3>Meine Woche · Kraftstoff<\/h3>/);
   });
 
+  it("⑤ solde > 0 (H2) : AN une phrase juste ; < 0 et 0 : les phrases d'hier ; AUS : la phrase d'hier même > 0", () => {
+    const satz = (h) => /<button class="mx-tkk" data-a="tkKonto"><b[^>]*>[^<]*<\/b><span>([^<]*)<\/span>/.exec(h)[1];
+    expect(satz(html("saldo", AN))).toBe("Guthaben zu deinen Gunsten. Fragen dazu im Chat Kraftstoff.");
+    expect(satz(html("saldo", {})), "AUS : hier").toBe("Kein offener Betrag.");
+    expect(satz(html("leer", AN)), "0 : hier").toBe("Kein offener Betrag.");
+    FAELLE.minus = { anfragen: [], saldo: -3.2, bewegungen: [{ id: "bw", maId: MA, betrag: -3.2 }] };
+    try {
+      for (const k of [AN, {}]) expect(satz(html("minus", k))).toBe("Offene Differenz — wird mit der nächsten Freigabe verrechnet, sobald freigeschaltet.");
+      expect(html("minus", AN)).toContain("\u22123,20");
+    } finally { delete FAELLE.minus; }
+    expect(html("saldo", AN)).toContain("12,40");
+  });
+
   it("③ les quatre cas : montants, statuts et motifs identiques AUS / AN (affichage seul)", () => {
     const zahlen = (h) => (text(h).match(/[−-]?\d+,\d{2} €|abgelehnt|eingereicht|abgeschlossen|Ablehnungsgrund: Test|≈ [\d,]+ km/g) || []).sort();
     for (const fall of Object.keys(FAELLE)) expect(zahlen(html(fall, AN)), fall).toEqual(zahlen(html(fall, {})));
