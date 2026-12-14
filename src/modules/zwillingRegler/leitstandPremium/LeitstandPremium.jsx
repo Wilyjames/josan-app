@@ -22,6 +22,7 @@ import { leitstandPorten, refusText } from "../leitstand/laden.js";
 import { PremiumStil, Held, Kennzahl, Teil, Balken, Marke, Filter, Leer, Skelett } from "../premium/leitstandBausteine.jsx";
 import { Zp, ZpStatus, ZpAktion } from "../premium/Teile.jsx";
 import { NF, std, anteil } from "../premium/zahlen.js";
+import { hotfixAnzeigeAn, satzEnde, zrHotfix } from "../../../lib/hotfixAnzeige1214.js";   // HOTFIX 14.12 ④
 import { LEITSTAND_CSS } from "./stil.js";
 import { leitstandRechnen, heldSatz } from "./modell.js";
 import { q6An } from "../q6/schalter.js";
@@ -113,7 +114,7 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
   const h = heldSatz(r);
   const basis = h.basis;
   const f = frische(daten.stand, jetzt);
-  const ZR = q6An() ? { satz: zeitraumSatz(zeitraum, ZEITRAEUME) } : (ZEITRAEUME.find((z) => z.key === zeitraum) || freiZeitraum(zeitraum, heute) || ZEITRAEUME[1]);
+  const ZR = q6An() ? { satz: zeitraumSatz(zeitraum, ZEITRAEUME) } : zrHotfix(ZEITRAEUME.find((z) => z.key === zeitraum) || freiZeitraum(zeitraum, heute) || ZEITRAEUME[1]);
   const option = (a, o, i) => {
     const anker = REGEL_ANKER[a.regel];
     if (anker && a.erste && a.erste.id != null) { try { P.autonomieMelden(anker.id, String(a.erste.id), i === 0 ? "ausgefuehrt" : "korrigiert"); } catch { /* la mesure n'empêche jamais le geste */ } }
@@ -126,8 +127,8 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
   return (
     <Huelle>
       <Held auge={`${tt("Leitstand")} · ${tt("Gesamter Regelkreis")}`} anker="zwilling.leitstand.held"
-        satz={h.art === "engpass" && h.unterSoll != null ? <>„{tt(h.eng.label)}“ {tt("liegt am weitesten unter seinem Soll")}: {"\u2212\u00a0"}{std(h.unterSoll)}.</>
-          : h.art === "engpass" ? <>„{tt(h.eng.label)}“ {tt("verliert die meisten Stunden")}: − {std(h.eng.verlust)}.</>
+        satz={h.art === "engpass" && h.unterSoll != null ? <>„{tt(h.eng.label)}“ {tt("liegt am weitesten unter seinem Soll")}: {"\u2212\u00a0"}{hotfixAnzeigeAn() ? satzEnde(std(h.unterSoll)) : <>{std(h.unterSoll)}.</>}</>
+          : h.art === "engpass" ? <>„{tt(h.eng.label)}“ {tt("verliert die meisten Stunden")}: − {hotfixAnzeigeAn() ? satzEnde(std(h.eng.verlust)) : <>{std(h.eng.verlust)}.</>}</>
           : h.art === "ok" && h.nachSoll ? tt("Kein Glied liegt unter seinem Soll.")
           : h.art === "ok" ? tt("Die Kette hält: keine Stunde geht verloren.")
             : h.art === "offen" ? tt("Bisher kein Verlust festgestellt — ein Teil ist noch nicht erfasst.") : tt("Noch keine beauftragte Stunde gemessen.")}

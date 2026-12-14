@@ -6,6 +6,7 @@
 //  Les trois clés d'hier (vorwoche / woche / naechste) restent valables.
 // ============================================================
 import { zeitraumFenster, montagVon } from "../leitstand/ausnahmen.js";
+import { hotfixAnzeigeAn, WOCHE_SATZ_1214 } from "../../../lib/hotfixAnzeige1214.js";   // HOTFIX 14.12 ③
 
 export const ZURUECK = 12;
 export const VOR = 4;
@@ -54,6 +55,6 @@ export function wochenText(key, heute) {
 export function zeitraumSatz(key, ZEITRAEUME = []) {
   const n = versatz(key);
   const alt = ZEITRAEUME.find((z) => z.key === (n === -1 ? "vorwoche" : n === 1 ? "naechste" : n === 0 ? "woche" : key));
-  if (alt) return alt.satz;
+  if (alt) return alt.key === "woche" && hotfixAnzeigeAn() ? WOCHE_SATZ_1214 : alt.satz;   // HOTFIX 14.12 ③
   return n != null && n < 0 ? "Eine vergangene Woche, nachgespielt." : "Vorschau: geplant und bestätigt — noch nichts ist fällig.";
 }
