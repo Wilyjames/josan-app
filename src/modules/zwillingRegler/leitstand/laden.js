@@ -10,7 +10,7 @@
 //  Une lecture tombée : null (« nicht gemessen »), jamais un zéro. Les portes rendent { … } ou { fehler, code }.
 // ============================================================
 import { useEffect, useState } from "react";
-import { leitstandAn, fristenWirkenAn } from "./schalter.js";
+import { leitstandAn, fristenWirkenAn } from "./schalter.js"; import { kontoOhneAkteAn, kontoOhneAkteLesen, KONTO_OHNE_AKTE_PROFILE } from "../../verwaltung/kontoOhneAkte1214.js";
 import { q1KonzeptAn } from "../q1Konzept/q1Konzept.js";   // Q1 #42
 import { messungAn } from "../messung/schalter.js";   // MESURE (13.12) : clé zwilling:messung_alles_1213
 import { montagVon, montageZwischen, tagFuerMontag, sollLesen } from "../stundenKetteLaden.js";
@@ -123,7 +123,7 @@ export const ohneBetrag = (antraege) => (Array.isArray(antraege) ? antraege.map(
  * Diagnose et les fiches). Chaque lecture tombée : null (« nicht gemessen »). Les montants (Unterkunft : contrats) ne
  * sortent jamais de la mesure ; les Ereignisse du Fuhrpark sont réduits à typ, statut et date ; rien de la santé.
  */
-export async function f2bQuellenLesen(profil, { weeks = null, lv = null, sGet, rpc = echtesRpc } = {}) {
+export async function f2bQuellenLesen(profil, { weeks = null, lv = null, sGet, rpc = echtesRpc, kontenListe } = {}) {
   const sicher = (p) => Promise.resolve().then(() => p()).catch(() => null);
   const leitung = profil == null || profil === "chefin" || profil === "master";
   const q = {};
@@ -135,7 +135,7 @@ export async function f2bQuellenLesen(profil, { weeks = null, lv = null, sGet, r
       return { readFrom: readFromKarte(), index };
     });
   }
-  if (profil === "projektmanager" && lv && Array.isArray(lv.projekte)) q.ausser_lv = { projekte: lv.projekte, nachtraege: lv.nachtraege || [] };
+  if (KONTO_OHNE_AKTE_PROFILE.includes(profil) && kontoOhneAkteAn()) q.konto_akte = await sicher(() => kontoOhneAkteLesen({ sGet, liste: kontenListe })); if (profil === "projektmanager" && lv && Array.isArray(lv.projekte)) q.ausser_lv = { projekte: lv.projekte, nachtraege: lv.nachtraege || [] };   /* concept #253 (début de ligne) : clé AN seulement ; AUS : rien lu, la forme d'hier */
   if (profil === "statistiker") q.wirtschaft = lv && Array.isArray(lv.projekte) ? { projekte: lv.projekte } : null;
   if (profil === "fuhrpark") {
     q.schaden = await sicher(async () => {
