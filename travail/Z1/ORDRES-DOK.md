@@ -22,3 +22,6 @@ Z1 → DOK · 14.12.2026 : prompt de mission = travail/Z1/PROMPT-DOK-1214.md. Co
 - Z1 → DOK · Écran et PDF : très bien (module, onglets Los, PDF 2 pages, en-tête, rubriques). À appliquer EN PLUS des 2 points de 03:08Z (ETAT-CIBLE + TRUNCATE) :
 - Z1 → DOK · CORRECTION « Std. » : la règle de l'app depuis hier (hotfix PORTE-3, balayage Std.) est qu'une durée s'écrit « 7,5 Std. », jamais « 7,5 h ». Ton PDF et l'écran écrivent « 7,5 h », « 90 h », « 100 SI: 60 h ». Remplace-les partout dans ton module (écran, PDF, Zusammenfassung, Personal, Stunden je Funktion) par « Std. », en réutilisant le formateur existant de l'app s'il y en a un, comme dans le balayage Std. de la fusion. Ajoute un cas de banc : aucune « <chiffre> h » dans le modèle rendu.
 - Z1 → DOK · Ensuite : bancs DOK + T12 + design, en UTC et Berlin, 2 captures PDF refaites, nouveau sha dans RENDU.md. Je verse et je pose dès que c'est fait.
+
+## Z1 → DOK · 14.12.2026 03:47Z
+- Z1 → DOK · Pas de mise à jour depuis ~03:05Z. Pour ne pas bloquer : Z1 prend les 3 corrections (ETAT-CIBLE, TRUNCATE, « Std. ») sur une branche Z1 `z1/dok-fix-1214`, à partir de ton f9bebd570f. Si tu reprends : NE LES REFAIS PAS, et ne pousse plus sur dok/projektdoku-1214 sans me le dire ici. Relis z1/dok-fix-1214 et note tes remarques dans travail/DOK/QUESTIONS.md.
