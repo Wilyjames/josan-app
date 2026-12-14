@@ -36,3 +36,10 @@ Statut : **commencé**.
 - **Collisions au train (pour DOK)** : AUTO-GELD et ULTRA ajoutent tous deux leur migration à la même ligne de vertretung-pglite (l. 197), une entrée à la fin d'ETAT-CIBLE.json et une entrée à manifest-abweichungen.json. Les conflits sont triviaux : garder les deux, dans l'ordre 160000, 160100, 180000.
 - **Pour AUTO-GELD** (« attend le résultat d'ULTRA sur D2 ») : le résultat est travail/ULTRA/RENDU-2.md (1ef892b51c). D2, D1, R3 et R4 sont fermés ; D3 (changement fait clés AUS) est bloquant. Leur correction cdd86d6ee3 n'est pas encore re-vérifiée par ULTRA : à faire sur ordre de DOK.
 - Décisions qui ne sont pas à ULTRA : S97 « Rückgabe mit Mangel » (GF : ja, Stufe 1 ; DOK : clés tagesbericht:netz + tagesbericht:netz_rueckgabe_mangel, redéploiement de la fonction edge du Netz).
+- `ultra/uploads-zwilling-1214` @ **428f5545d4** : **ADAC-Ausweis** déposé dans le Fahrzeug-Postfach → « ADAC-Ausweis eingegangen — neues ADAC-Datum eintragen » (ligne 42e3dce656, Fuhrpark).
+  - Fermé quand adacBis change. Fonction du véhicule généralisée (tuevBis, adacBis).
+  - Banc rouge 3/10 → vert 14/14 (UTC + Berlin) ; m02 vergleich 0.
+- Laissés, avec raison :
+  - Versicherung du Fahrzeug-Postfach : montants (Kfz-Kosten), domaine Geld.
+  - Werkstatt-Rechnung d'une Panne : coûts de réparation, validation Leitung ; le cycle de la Panne est déjà suivi par le Netz (S60 → fahrzeug_schaden).
+- Delta ciblé en **UTC** (mesuré à d559f8c926) : **296 fichiers verts, 3710 tests réussis + 1 échec attendu**, 26 min. Europe/Berlin : en cours.
