@@ -49,3 +49,5 @@ SYNC 23:20Z Z1 : prod 76df04f499 ; NM (Nachtrag-Modell premium) en cours ; pose 
 PROD = dcda72b4dd (01:10Z, bundle index-Dl0yLbdF.js) — Nachtrag-Modell premium (NM 52079cb91b) sur 76df04f499. cmp prod IDENTIQUE f967c8e8, staging IDENTIQUE 988ef557, carte INCHANGÉE 1528, err 0.
 ALLUMAGE 01:24Z projekte:nachtrag_premium_1213 = an : cmp IDENTIQUE, carte 1529 EGALE cible, cloches 0.
 SYNC 01:25Z Z1 : prod dcda72b4dd ; pose 2 = z1/pose2-1214 ff39579eb3 (verdict t1 : aucun défaut produit) → migrations staging en cours ; pose 3 en fusion ; DOK lancé (travail/Z1/PROMPT-DOK-1214.md).
+MIGRATIONS POSE 2 : 81/81 (20261213200400 → 20261213750000, z1/pose2-1214 ff39579eb3) posées STAGING (01:3xZ) puis PROD (02:0xZ), 0 avertissement ; cmp paie IDENTIQUE avant/après (staging 988ef557, prod f967c8e8), photo-paie prod d5364759 inchangée, err prod 0,5 h = 0. 20261116100000 (Projektierung) volontairement hors pose. Front prod inchangé = dcda72b4dd.
+SYNC Z1 : front à poser = tête fusion e67134a2f5 (pose 2 + pose 3 + prod), après verdict t1 ; PORTE-4 CONFORME, t6 CONFORME. Puis 760000/775000, front staging→prod, clés pose 2 par groupes, clés pose 3.
