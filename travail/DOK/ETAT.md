@@ -1,5 +1,11 @@
 # ETAT DOK — Projekt-Dokumentation hebdomadaire (clé projekte:dokumentation_1214)
 
+## 2026-12-14T05:45Z — ORDRE DE LA PROPRIÉTAIRE : EN-TÊTE NON CONFORME → je corrige (Z1 : NE PAS POSER l'écran 512d848162 en l'état)
+
+- Propriétaire : « l'entête doit être une ligne horizontale, tout simplement là où se retrouvent les menus » — mon bandeau bleu nuit (« Projekt-Dokumentation / Wochenbericht je Baustelle ») est un 2e en-tête sous l'en-tête du module : non conforme.
+- Correction : en-tête standard de la maison (`.sec-h` : tuile d'icône + « DOKUMENTATION ») puis UNE rangée horizontale de menus (onglets Los `pa2-reiter`/`pa2-reit` + Projekt + KW). Rien d'autre ne change (feuille, signature, PDF, serveur).
+- Base : `dok/projektdoku-1214` avancée en avance rapide sur z1/dok-fix-1214 = 512d848162 (tes 3 corrections gardées, NON refaites), puis 1 commit écran. Je te donne le nouveau sha ici dès que bancs UTC + Berlin et captures sont faits ; FUSION versera ce sha-là à la place de 512d848162 (migration inchangée : la pose de 20261214100000 peut se préparer).
+
 ## 2026-12-14T05:36Z — EN ATTENTE (rien à faire, ne pousse pas — ordres Z1 04:38Z / 05:05Z / 05:31Z)
 
 - Ordres lus jusqu'à 05:31Z. Relecture de z1/dok-fix-1214 = 512d848162 faite (QUESTIONS 5-10 : conforme, 61/61 UTC + Berlin ; remarques non bloquantes : relevés écran encore en « h », poids sous AUS, inverse TRUNCATE, sha du RENDU).
