@@ -16,12 +16,12 @@ sauf la paie » — domaine Kommunikation & Smart (Glocken, Chat, Tagesbericht :
     → refusée tout de suite ; sinon Erinnerung à +24 Std., dernière cloche à +48 Std. (« in 24 Std. automatisch
     übernommen »), acceptée à 72 Std. ; toute réponse arrête la chaîne ; plafond 3 cloches de rappel / destinataire / jour ;
     déjà la tâche → refusée. À la décision, cloches à l'offrant et à la personne.
-  - **Quittung** (A4) et **Rückgabe** (A5) : PAS de cloche à part (décision DOK 14.12, une seule main) — elles passent
-    par le rappel automatique existant du Tagesbericht (`tagesbericht_auto_glocke_1128`, 20261128430000 : même cloche
-    « Tagesbericht ausfüllen », même job 08:30 / 16:00, une cloche par personne). Sous les deux clés (et
-    `tagesbericht:uebergabe_quittung` / `tagesbericht:rueckgabe`), la cloche nomme aussi « Übergabe von <Funktion> lesen
-    und bestätigen » et « Rückgabe-Notiz für <Funktion> schreiben (bis TT.MM.) ». Corps repris à l'octet + lignes
-    « AUTO-KOMM » sans effet clés AUS ; l'inverse rend le corps de 20261128430000 à l'octet. L'accusé et le texte restent humains.
+  - **Quittung** (A4) et **Rückgabe** (A5) : une cloche à soi, « Übergabe offen » (`komm_autopilot_1214_uebergabe_glocke`,
+    quelle `komm:uebergabe-erinnerung`), posée par le tic les jours ouvrés entre 07 et 19 h, une par personne, relancée au plus
+    une fois par jour, aux mêmes destinataires que le rappel du Tagesbericht. `tagesbericht_auto_glocke_1128` n'est PAS touchée
+    (relevé m02 des écarts anciens, décision DOK 14.12 soir). Sous les deux clés (et `tagesbericht:uebergabe_quittung` /
+    `tagesbericht:rueckgabe`), elle nomme « Übergabe von <Funktion> lesen und bestätigen » et « Rückgabe-Notiz für <Funktion>
+    schreiben (bis TT.MM.) » ; plus rien d'ouvert → elle se retire. L'accusé et le texte restent humains.
 - trace `komm_autopilot_1214_spur` (classe `system`, jamais effacée, jamais un nom) ;
 - écran `komm_autopilot_1214_heute()` (compte bureau actif) : `automatisch_heute`, par sorte, et `wartet` (les offres
   de Weitergabe encore dans le délai, pour la personne qui lit).
