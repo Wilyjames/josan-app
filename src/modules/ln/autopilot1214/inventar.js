@@ -1,7 +1,7 @@
 // ============================================================
 //  Z1 / AUTO-LN (14.12.2026) — L'INVENTAIRE DU DOMAINE « LN & Projekte » : chaque endroit où le système attend un
 //  humain (catalogue docs/ZWILLING-1213/KATALOG-1213.json, domaine leistung, modules ln et projekte, art aktion /
-//  entscheidung), et ce qu'il devient (classement ; rien ne tourne d'ici — voir regeln.js) :
+//  entscheidung), et ce qu'il devient (classement seul ; rien ne tourne d'ici) :
 //    automatisch — part déjà seul par un mécanisme EXISTANT (la bande « Handeln » du Zwilling), dit dans « warum » ;
 //    geplant     — automatisable hors paie, lot suivant (raison et voie dites) ; JAMAIS dans Projekte (décision 14.12) ;
 //    mensch      — reste humain, avec la raison, à UN profil (jamais tout le monde).
@@ -175,8 +175,8 @@ export const LN_AUTOPILOT_INVENTAR = Object.freeze([
   "ort": "LN-Management · Nach Tag / Zeitraum",
   "was": "Fehlende anmahnen",
   "wartet": "LN fehlen in der Woche",
-  "wird": "geplant",
-  "warum": "als 2. Aktion der Zwilling-Bande vorgesehen (Entscheidung DOK 14.12.); wartet auf die Entscheidung zum Rückweg: eine Mahnung lässt sich nicht zurücknehmen (BAND_HANDELN_NUR_KLICK) — Regel fertig in regeln.js, nichts läuft",
+  "wird": "mensch",
+  "warum": "bleibt ein Klick (Entscheidung DOK 14.12., Option b): eine Mahnung lässt sich nicht zurücknehmen; die Zwilling-Bande führt sie bewusst nicht aus (BAND_HANDELN_NUR_KLICK)",
   "profil": "dispo:lnb"
  },
  {
