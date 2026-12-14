@@ -4,6 +4,7 @@
 //  Lecture : public.geld_autopilot_heute() (20261214160000) — des nombres seulement.
 // ============================================================
 import { schalterAn } from "../../data/backendFlag.js";
+import { autopilotDarf } from "../../lib/autopilot/autopilot.js";
 
 export const GELD_AUTOPILOT_SCHALTER = "autopilot:geld_1214";
 export const AUTOPILOT_MEISTER_SCHALTER = "zwilling:autopilot_1214";
@@ -12,12 +13,12 @@ export function geldAutopilotAn() {
   try { return schalterAn(AUTOPILOT_MEISTER_SCHALTER) === true && schalterAn(GELD_AUTOPILOT_SCHALTER) === true; } catch { return false; }
 }
 
-// Le lecteur unique d'AUTO (src/lib/autopilot/autopilot.js, travail/AUTO/INTERFACE-1214.md). Absent de cette branche
-// tant que la fusion n'est pas faite : le glob rend alors {} et le niveau est « non lu » (= le comportement d'aujourd'hui).
-const AUTO_LESER = import.meta.glob("../../lib/autopilot/autopilot.js", { eager: true });
+// Le lecteur unique d'AUTO (src/lib/autopilot/autopilot.js, travail/AUTO/INTERFACE-1214.md, fusionné depuis
+// z1/autopilot-1214 @ 397eb216fa). Niveau non lu (autopilotStufe null) = faux = le comportement d'aujourd'hui.
+const AUTO_LESER = { autopilotDarf };
 
 /** Niveau du domaine geld ≥ noetig (4 = agit seul) — clés du domaine AN ET lecteur d'AUTO d'accord. Sinon faux. */
-export function geldAutopilotDarf(noetig = 4, leser = AUTO_LESER["../../lib/autopilot/autopilot.js"]) {
+export function geldAutopilotDarf(noetig = 4, leser = AUTO_LESER) {
   try { return geldAutopilotAn() && !!leser && typeof leser.autopilotDarf === "function" && leser.autopilotDarf("geld", noetig) === true; }
   catch { return false; }
 }
