@@ -46,4 +46,13 @@ avec (9 sur 9) ; cas ADAC ajouté ensuite : rouge 3 échecs sur 10, vert 14 sur 
 **Retour** : clé ≠ "an". Inverse serveur : `supabase/rollback/20261214180000_zwilling_uploads_verbunden_inverse.sql`. Il retire
 le déclencheur et les fonctions ; les faits restent, et ceux encore ouverts sont fermés (`zu = inverse`). Rien n'est effacé.
 
+**Photo du signalement d'écart (client seulement, pas de serveur)** : `MaAbweichungMelden` portait un champ photo qui ne
+s'affichait jamais (aucun hôte ne passe `onFoto`). Clé AN : le champ « Foto (freiwillig) » paraît ; la photo est rangée par le
+magasin existant (`prepFile` + `saveFile`, images seulement, 1600), identifiant `nkf-…`, portée par `herkunftRef` (la référence que
+la porte avait déjà). Deux MA qui signalent le même fait avec deux photos restent UN dossier (R3.3) : la seconde photo va dans
+l'Ergänzung (son champ `ref` existait). Le registre QM montre « Foto ansehen » (lecteur existant `useDateiAnsicht` →
+`DateiVorschau`). AUS : formulaire, registre et règle de doublon à l'identique (banc `abweichung-foto.test.jsx` ①③,
+`aus-md5` inchangé). Les hôtes gardent leur nombre de lignes. Captures 390 et 1440, AUS et AN :
+`src/__tests__/ultra-uploads-1214/browser/captures-foto-1214.mjs`.
+
 **Laissés, avec leur raison** : voir `travail/ULTRA/RENDU-3.md`.

@@ -47,3 +47,23 @@ export async function lnPlanVerbinden({ keys, meta, vorher = null, an = uploadsV
     return { glocke: key, anforderungZu: zu || null };
   } catch { return null; }
 }
+
+// ------------------------------------------------------------
+//  LA PHOTO DU SIGNALEMENT D'ÉCART (MaAbweichungMelden). Le champ existait et ne s'affichait jamais : aucun hôte ne
+//  passait `onFoto`. Clé AN, le composant prend cette fonction : le magasin EXISTANT range l'image (prepFile + saveFile,
+//  images seulement), et l'identifiant « nkf-… » voyage dans herkunftRef — la référence que la porte du registre porte
+//  déjà. Le préfixe dit au registre que c'est une photo : elle ne compte pas dans « le même fait » (R3.3).
+// ------------------------------------------------------------
+export const NK_FOTO_PRAEFIX = "nkf-";
+export const istNkFoto = (ref) => typeof ref === "string" && ref.startsWith(NK_FOTO_PRAEFIX) && ref.length > NK_FOTO_PRAEFIX.length;
+
+/** Range la photo et rend son identifiant. `prep` / `save` : les portes du magasin (injectables pour les bancs). */
+export async function abweichungFotoAblegen(file, { prep = null, save = null } = {}) {
+  const files = prep && save ? null : await import("../../lib/files.js");
+  const p = prep || files.prepFile;
+  const s = save || files.saveFile;
+  const fertig = await p(file, 1600, { erlaubt: ["image/"] });
+  const id = NK_FOTO_PRAEFIX + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  await s(id, fertig);
+  return id;
+}
