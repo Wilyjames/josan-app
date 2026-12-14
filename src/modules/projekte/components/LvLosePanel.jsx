@@ -48,10 +48,50 @@ function Balken({ label, wert, soll, stufe, testid, an = false }) {
   );
 }
 
-export function LnErfassen({ los, onSpeichern }) {   // M11 : réutilisé tel quel par l'onglet Los du Nachtrag-Modell
+export function LnErfassen({ los, onSpeichern, premium = false }) {   // M11 : réutilisé tel quel par l'onglet Los du Nachtrag-Modell · NM 14.12 : premium = projekte:nachtrag_premium_1213
   const [ln, setLn] = useState(""), [nr, setNr] = useState(""), [datum, setDatum] = useState("");
   const [mengen, setMengen] = useState({});
   const gelesen = lnMengenAusEingabe(mengen), summe = Object.keys(gelesen.mengen).length; const [laeuft, setLaeuft] = useState(false);   // audit 11.11 : « 5,5 » est une quantité (`+"5,5"` valait NaN : bouton gris)
+  const sperre = !clean(ln) || !summe || gelesen.ungueltig.length > 0 || laeuft;
+  const grund = !clean(ln) ? tt("LN-Nummer fehlt") : gelesen.ungueltig.length ? `${tt("Menge ist keine Zahl")}: ${gelesen.ungueltig.join(", ")}` : !summe ? tt("Keine Menge erfasst") : laeuft ? tt("Wird gespeichert …") : "";
+  const speichern = async () => {
+    setLaeuft(true);   // audit 11.11 : un seul envoi à la fois, et la saisie RESTE si l'écriture échoue (elle était vidée avant la réponse)
+    const ok = await onSpeichern({ ln: clean(ln), rechnungNr: clean(nr), datum: datum || null, mengen: gelesen.mengen });
+    setLaeuft(false); if (ok === false) return;
+    setLn(""); setNr(""); setDatum(""); setMengen({});
+  };
+  // NM 14.12 (clé AN) : même état, même enregistrement ; un en-tête de carte, trois champs alignés, un tableau à en-têtes
+  // (Position · Kurztext · Menge · Einheit), l'unité collée à la quantité, le bouton en pied de carte.
+  if (premium) return (
+    <details className="lnp13" data-testid="lv-ln-erfassen">
+      <summary className="lnp13-k">{tt("Leistungsnachweis erfassen")}</summary>
+      <div className="lnp13-b no-print">
+        <div className="lnp13-felder">
+          <label className="lnp13-feld"><span className="lbl">{tt("LN")}</span><input className="inp" value={ln} onChange={(e) => setLn(e.target.value)} placeholder="LN 5" /></label>
+          <label className="lnp13-feld"><span className="lbl">{tt("Rechnungs-Nr.")}</span><input className="inp" value={nr} onChange={(e) => setNr(e.target.value)} /></label>
+          <label className="lnp13-feld"><span className="lbl">{tt("Datum")}</span><DatumFeld className="inp" value={datum} onChange={(e) => setDatum(e.target.value)} /></label>
+        </div>
+        <div className="lnp13-scroll">
+          <table className="tbl lnp13-tbl">
+            <thead><tr><th scope="col">{tt("Position")}</th><th scope="col">{tt("Kurztext")}</th><th scope="col" className="r">{tt("Menge")}</th></tr></thead>
+            <tbody>
+              {los.positionen.map((p) => (
+                <tr key={p.nr}>
+                  <td className="tnum lnp13-nr">{p.nr}</td><td className="lnp13-text">{p.kurztext}</td>
+                  <td className="lnp13-menge"><span className="lnp13-mf"><input className="inp" inputMode="decimal" aria-label={`${tt("Menge")} ${p.nr}`}
+                    value={mengen[p.nr] ?? ""} onChange={(e) => setMengen({ ...mengen, [p.nr]: e.target.value })} /><span className="lnp13-eh">{p.einheit}</span></span></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="lnp13-fuss">
+          {grund && !laeuft && <span className="fns">{grund}</span>}
+          <button type="button" className="btn-dark" disabled={sperre} title={grund} onClick={speichern}>{tt("LN speichern")}</button>
+        </div>
+      </div>
+    </details>
+  );
   return (
     <details data-testid="lv-ln-erfassen">
       <summary className="linkbtn" style={{ minHeight: 44, display: "flex", alignItems: "center" }}>{tt("Leistungsnachweis erfassen")}</summary>

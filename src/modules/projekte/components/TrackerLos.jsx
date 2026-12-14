@@ -26,6 +26,12 @@ const KPI = [
   ["ntVorschlagEur", "NT-Vorschlag", (k) => euro(k.ntVorschlagEur)], ["letzterBezahlterLN", "Letzter bez. LN", (k) => (k.letzterBezahlterLN ? tagDe(k.letzterBezahlterLN) : "0")],
   ["monateAbStart", "Monate ab Start", (k) => mengeDe(k.monateAbStart, 1)], ["reOffenAnzahl", "RE offen (Anz.)", (k) => String(k.reOffenAnzahl)],
 ];
+// NM 14.12 (projekte:nachtrag_premium_1213) : en-têtes COURTS du tableau des positions (le libellé entier reste en title et pour
+// le lecteur d'écran) — sur deux lignes au plus (PositionenPremium, plus bas).
+const KOPF_KURZ = { "Menge gesamt": "Menge ges.", "Betrag gesamt netto": "Betrag ges.", "Menge bezahlt": "Menge bez.", "Betrag bezahlt netto": "Betrag bez.",
+  "Rest Betrag netto": "Rest Betrag", "Menge in offenen RE": "in off. RE", "Rest nach offenen RE": "Rest n. RE", "Ø Menge je bez. LN": "Ø je LN",
+  "NT-Vorschlag Menge": "NT-Vor\u00adschlag", "NT beantragt (offen)": "NT be\u00adantragt", "Ø Verbrauch / Monat": "Ø / Monat", "Reichweite (Monate)": "Reich\u00adweite",
+  "Erschöpft voraussichtl.": "Erschöpft am", "NT-Bedarf bis Projektende": "NT-Bedarf" };
 // 04.12 (M11, M3 tour 2, point 9) : six tuiles clés en tête ; le reste en une ligne de méta discrète (mêmes chiffres)
 const KPI_KERN = ["budget", "bezahltNetto", "restNetto", "restAnteil", "reOffenNetto", "ntVorschlagEur"];
 
@@ -58,7 +64,59 @@ function geschuetzt(losId, index, vorher, patches) {
   };
 }
 
-export default function TrackerLos({ los = {}, t, rang = 0, param = {}, darf = false, onSpeichern = null }) {
+/** NM 14.12 (projekte:nachtrag_premium_1213, AN seulement) : les 22 colonnes du tableau des positions en DEUX tableaux de lecture —
+ *  « Stand je Position » (colonnes F…P du tableur, avec la SUMME) et « Offene Rechnungen & Prognose » (Q…W). Mêmes valeurs, mêmes
+ *  formats, mêmes classes d'alerte que le tableau d'hier ; rien n'est recalculé. En-têtes courts (le libellé entier en title et
+ *  pour le lecteur d'écran) : dès 1280 de large tout est visible sans défilement ; en dessous, chaque tableau défile dans son cadre. */
+const KOPF_STAND = ["Position", "Kurztext", "Preis €", "Menge LV", "Menge NT", "Menge gesamt", "Betrag gesamt netto", "Menge bezahlt", "Betrag bezahlt netto", "Rest Menge", "Rest Betrag netto", "% Rest", "Status"];
+const KOPF_PROGNOSE = ["Position", "Kurztext", "Menge in offenen RE", "Rest nach offenen RE", "Ø Menge je bez. LN", "NT-Vorschlag Menge", "NT beantragt (offen)", "Ø Verbrauch / Monat", "Reichweite (Monate)", "Erschöpft voraussichtl.", "NT-Bedarf bis Projektende"];
+const Kopf = ({ h, r }) => (KOPF_KURZ[h]
+  ? <th className={r ? "r" : undefined} title={tt(h)}><span aria-hidden="true">{tt(KOPF_KURZ[h])}</span><span className="trl-p13-sr">{tt(h)}</span></th>
+  : <th className={r ? "r" : undefined}>{tt(h)}</th>);
+function PositionenPremium({ t, param, anzeigeNr }) {
+  const pcOf = (p) => (p.gesamt > 0 && p.restAnteil <= param.alarm + 1e-12 ? "trk-rot" : p.gesamt > 0 && p.restAnteil <= param.warn + 1e-12 ? "trk-ocker" : undefined);
+  return (<>
+    <div className="trl-p13-titel">{tt("Stand je Position")}</div>
+    <div className="table-scroll">
+      <table className="tbl trk-tbl trl-p13-tbl" data-testid="trl-positionen">
+        <thead><tr>{KOPF_STAND.map((h, i) => <Kopf key={h} h={h} r={i > 1 && i !== 12} />)}</tr></thead>
+        <tbody>
+          {t.positionen.map((p) => { const pc = pcOf(p); return (
+            <tr key={p.nr} data-testid={`trl-pos-${p.nr}`}>
+              <td className="fns tnum">{anzeigeNr(p.nr)}</td><td>{p.kurztext}</td>
+              <td className="r tnum">{euro(p.preis)}</td><td className="r tnum">{mengeDe(p.mengeLV)}</td><td className="r tnum">{mengeDe(p.mengeNT)}</td><td className="r tnum">{mengeDe(p.gesamt)}</td>
+              <td className="r tnum">{euro(p.betragGesamt)}</td><td className="r tnum">{mengeDe(p.mengeBezahlt)}</td><td className="r tnum">{euro(p.betragBezahlt)}</td>
+              <td className="r tnum">{mengeDe(p.rest)}</td><td className="r tnum">{euro(p.betragRest)}</td>
+              <td className={`r tnum ${pc || ""}`} data-testid="trl-rest-anteil">{p.gesamt > 0 ? pct1(p.restAnteil) : "–"}</td><td data-testid="trl-status"><St s={p.status} /></td>
+            </tr>); })}
+          <tr className="trk-summe" data-testid="trl-summe">
+            <td>{tt("SUMME")}</td><td colSpan={5} /><td className="r tnum">{euro(t.summe.betragGesamt)}</td><td /><td className="r tnum">{euro(t.summe.betragBezahlt)}</td><td />
+            <td className="r tnum">{euro(t.summe.betragRest)}</td><td className="r tnum">{pct1(t.summe.restAnteil)}</td><td><St s={t.summe.status} /></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div className="trl-p13-titel">{tt("Offene Rechnungen & Prognose")}</div>
+    <div className="table-scroll">
+      <table className="tbl trk-tbl trl-p13-tbl" data-testid="trl-prognose">
+        <thead><tr>{KOPF_PROGNOSE.map((h, i) => <Kopf key={h} h={h} r={i > 1} />)}</tr></thead>
+        <tbody>
+          {t.positionen.map((p) => (
+            <tr key={p.nr} data-testid={`trl-prog-${p.nr}`}>
+              <td className="fns tnum">{anzeigeNr(p.nr)}</td><td>{p.kurztext}</td>
+              <td className="r tnum">{mengeDe(p.inOffenenRE)}</td><td className="r tnum">{mengeDe(p.restNachOffenenRE)}</td><td className="r tnum">{mengeDe(p.jeBezahltemLN, 2)}</td>
+              <td className={`r tnum ${p.ntVorschlag > 0 ? "trk-rot" : ""}`} data-testid="trl-nt-vorschlag">{mengeDe(p.ntVorschlag)}</td><td className="r tnum">{mengeDe(p.ntBeantragt)}</td>
+              <td className="r tnum">{mengeDe(p.verbrauch, 4)}</td><td className="r tnum">{p.reichweite == null ? "–" : mengeDe(p.reichweite, 4)}</td>
+              <td className={`r tnum ${p.erschoepftVorEnde ? "trk-rot" : ""}`} data-testid="trl-erschoepft">{p.erschoepftAm ? tagDe(p.erschoepftAm) : "–"}</td>
+              <td className={`r tnum ${p.ntBedarf > 0 ? "trk-rot" : ""}`} data-testid="trl-nt-bedarf">{mengeDe(p.ntBedarf)}</td>
+            </tr>))}
+        </tbody>
+      </table>
+    </div>
+  </>);
+}
+
+export default function TrackerLos({ los = {}, t, rang = 0, param = {}, darf = false, onSpeichern = null, premium = false }) {   // NM 14.12 : premium = projekte:nachtrag_premium_1213 (lu par NachtragModellPanel), mise en page seule
   const [fehler, setFehler] = useState("");
   const [korr, setKorr] = useState(null);   // C4-D6a : { index, form, loeschen } — la ligne ouverte
   if (!t) return <div className="hint" data-testid="tracker-los-leer">{tt("Los ohne Tracker-Daten.")}</div>;
@@ -99,13 +157,14 @@ export default function TrackerLos({ los = {}, t, rang = 0, param = {}, darf = f
   const korrLn = korr ? (abrufe[korr.index] || {}).ln || `LN ${korr.index + 1}` : "";
   const anzeigeNr = (nr) => { const p = (los.positionen || []).find((x) => clean(x.nr).replace(/\.+$/, "") === nr); return p ? p.nr : nr; };
   return (
-    <div data-testid={`tracker-los-${los.projektNr}`} style={{ borderLeft: `4px solid ${losFarbe(los, rang)}`, paddingLeft: 8 }}>
-      <div className="fns"><b>{los.kurz || los.projektNr}</b> · {t.titel} · <span data-testid="trl-c8">{k.text}</span></div>
+    <div data-testid={`tracker-los-${los.projektNr}`} className={premium ? "trl-p13" : undefined} style={premium ? undefined : { borderLeft: `4px solid ${losFarbe(los, rang)}`, paddingLeft: 8 }}>
+      <div className={premium ? "fns trl-p13-kopf" : "fns"}>{premium && <span className="trl-p13-punkt" aria-hidden="true" style={{ background: losFarbe(los, rang) }} />}<b>{los.kurz || los.projektNr}</b> · {t.titel} · <span data-testid="trl-c8">{k.text}</span></div>
       <div className="trk-kacheln" data-testid="trl-kpi">
         {KPI.filter(([id]) => KPI_KERN.includes(id)).map(([id, label, f]) => <div key={id} className="trk-kachel" data-testid={`trl-kpi-${id}`}><div className="trk-k-label">{tt(label)}</div><div className="trk-k-wert">{f(k)}</div>{id === "restAnteil" && <div className="trk-k-unter" data-testid="trl-kpi-status"><St s={k.status} /></div>}</div>)}
       </div>
       <div className="fns trl-meta" data-testid="trl-kpi-meta">{KPI.filter(([id]) => !KPI_KERN.includes(id) && id !== "status").map(([id, label, f]) => <span key={id} data-testid={`trl-kpi-${id}`}>{tt(label)} <b className="tnum">{f(k)}</b></span>)}</div>
 
+      {premium ? <PositionenPremium t={t} param={param} anzeigeNr={anzeigeNr} /> : (
       <div className="table-scroll">
         <table className="tbl trk-tbl" data-testid="trl-positionen">
           <thead><tr>
@@ -138,6 +197,7 @@ export default function TrackerLos({ los = {}, t, rang = 0, param = {}, darf = f
           </tbody>
         </table>
       </div>
+      )}
 
       <div className="sec-t" style={{ marginTop: 12 }}>{tt("Erfassung (Leistungsnachweise)")}</div>
       <div className="table-scroll">

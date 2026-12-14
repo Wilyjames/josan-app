@@ -34,6 +34,7 @@ import TrackerAntrag from "./TrackerAntrag.jsx";
 import TrackerLv from "./TrackerLv.jsx";
 import TrackerParameter from "./TrackerParameter.jsx";
 import TrackerMengeGenehmigt from "./TrackerMengeGenehmigt.jsx";
+import { nachtragPremiumAn } from "../nachtragPremium1213.js";   // NM 14.12 : projekte:nachtrag_premium_1213 (AUS : rendu d'hier)
 import LnStandKarte from "./LnStandKarte.jsx"; import { useLnStandDaten, lnStandFuer } from "../useLnStand.js"; import { lnStandProjekt, modellStandLn } from "../lnStandMassgeblich.js";   // projekte:ln_stand_massgeblich_1211 (AUS : requête fermée, modellStand d'hier)
 
 const LV_QK = ["projekte", "lv-rechnungen"];
@@ -234,12 +235,12 @@ export default function NachtragModellPanel({ projekt = {}, darf = false, darfNa
     ...lose.map((t) => [`los:${t.losId}`, kurz(t)]), ["lv", tt("LV")], ["parameter", tt("Parameter")]];
   const stornoAn = nachtragNaechste("genehmigt").includes("storniert");
   const eintraege = ok ? modellNachtraege(projekt, alle) : [];
-  const v = projekt.vertrag || {};
+  const v = projekt.vertrag || {}; const prem = nachtragPremiumAn();   // NM 14.12 : projekte:nachtrag_premium_1213
   const c = ok ? stand.cockpit : {};
   const dbAbw = lose.filter((t) => t.kpi.budgetDbAbweichungCt != null && t.kpi.budgetDbAbweichungCt !== 0);
 
   return (
-    <section className="sec nm" data-testid="nachtrag-modell">
+    <section className={prem ? "sec nm nm-p13" : "sec nm"} data-testid="nachtrag-modell">
       <div className="sec-h"><span className="sec-t">{tt("Nachtrag-Modell")}</span>
         {ok && <span className="fns">{tt("Stand")} {tag(heute)} · {tt("Beträge netto")}</span>}</div>
       <div className="sec-b" style={{ minWidth: 0 }}>
@@ -329,7 +330,7 @@ export default function NachtragModellPanel({ projekt = {}, darf = false, darfNa
         {ok && lose.map((t, i) => ansicht === `los:${t.losId}` && (
           <div key={t.losId} data-testid={`nm-los-${t.losId}`}>
             {(t.bestellNr || (t.zeitraum && t.zeitraum.von)) && <div className="fns">{t.bestellNr ? `${tt("Bestell-Nr.")} ${t.bestellNr}` : ""}{t.bestellNr && t.zeitraum && t.zeitraum.von ? " · " : ""}{t.zeitraum && t.zeitraum.von ? `${tt("Zeitraum")} ${tag(t.zeitraum.von)} – ${tag(t.zeitraum.bis)}` : ""}</div>}
-            <TrackerLos los={(projekt.lose || []).find((l) => l && l.id === t.losId) || {}} t={t} rang={i} param={stand.param} darf={darf} onSpeichern={speichern} />
+            <TrackerLos los={(projekt.lose || []).find((l) => l && l.id === t.losId) || {}} t={t} rang={i} param={stand.param} darf={darf} onSpeichern={speichern} premium={prem} />
             {stand.lnStand && <LnStandKarte lnStand={stand.lnStand} losId={t.losId} positionen={((projekt.lose || []).find((l) => l && l.id === t.losId) || {}).positionen} soll={Object.fromEntries(t.positionen.map((x) => [x.nr, x.gesamt]))} versandGelesen={!lnDaten || lnDaten.versandGelesen !== false} />}
             {t.ln.some((x) => x.bezahltZukunft) && <div className="hint" data-testid="nm-zahlung-zukunft">⚠ {tt("Zahlungsdatum in der Zukunft")}: {t.ln.filter((x) => x.bezahltZukunft).map((x) => `${x.ln || x.rechnungNr} (${tag(x.bezahltAm)})`).join(", ")} — {tt("zählt als bezahlt, wie im Modell")}</div>}
             {darf && (() => { const appLos = (projekt.lose || []).find((l) => l && l.id === t.losId) || {}; const ohneRe = (appLos.abrufe || []).map((a, j) => [a, j]).filter(([a]) => a && !a.rechnungNr); return (
@@ -338,12 +339,12 @@ export default function NachtragModellPanel({ projekt = {}, darf = false, darfNa
                   <li key={j} className="kf-item-z" style={{ display: "flex", flexWrap: "wrap", gap: 6, alignItems: "center", minHeight: 44 }}><b>{a.ln || `LN ${j + 1}`}</b><span className="fns">{tt("ohne Rechnung")}</span><LnRechnungNrFeld a={a} i={j} onLos={onLos(t.losId)} /></li>))}</ul>}
                 <RechnungsSchluesselFeld losId={t.losId} schluessel={appLos.rechnungsSchluessel} onLos={onLos(t.losId)} />
                 {lnAbrufVorschlagAn() && <AbrufVorschlaege projekt={projekt} losId={t.losId} positionen={(appLos.positionen || []).filter(Boolean)} onLos={onLos(t.losId)} />}
-                <LnErfassen los={{ positionen: (appLos.positionen || []).filter(Boolean) }} onSpeichern={(abruf) => onLos(t.losId)((l) => ({ ...l, abrufe: [...(l.abrufe || []), abruf] }))} />
+                <LnErfassen premium={prem} los={{ positionen: (appLos.positionen || []).filter(Boolean) }} onSpeichern={(abruf) => onLos(t.losId)((l) => ({ ...l, abrufe: [...(l.abrufe || []), abruf] }))} />
               </div>); })()}
           </div>))}
 
         {ok && ansicht === "lv" && <>
-          <TrackerLv projekt={projekt} darf={darf} onSpeichern={speichern} modell />
+          <TrackerLv projekt={projekt} darf={darf} onSpeichern={speichern} modell premium={prem} />
           {darf && <LvImportFeld onDatei={(f) => lvImportieren(f, { speichern, melde, an: true })} />}
         </>}
 
