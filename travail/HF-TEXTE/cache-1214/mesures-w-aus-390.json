@@ -1,0 +1,63 @@
+{
+ "konto": "p-rolle-chefin@bank.test",
+ "breite": 390,
+ "wege": {
+  "cockpit-werkzeuge": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "schirme": [
+  {
+   "name": "cockpit-werkzeuge-chefin-390-hell",
+   "scrollWidth": 390,
+   "technisch": [],
+   "breit": [
+    "button.zentrale-glied r=473",
+    "span.zentrale-glied-text r=458",
+    "b.zentrale-glied-t r=458",
+    "button.zentrale-glied r=543",
+    "span.zentrale-glied-text r=528"
+   ],
+   "kits": [],
+   "texte": [
+    "« Mehr » × « ⚠ STAGING · TEST »"
+   ],
+   "select": 0,
+   "dateInput": 0,
+   "laenge": 4399,
+   "ueberlauf": false,
+   "fehlerBisher": 3
+  },
+  {
+   "name": "cockpit-werkzeuge-chefin-390-dunkel",
+   "scrollWidth": 390,
+   "technisch": [],
+   "breit": [
+    "button.zentrale-glied r=473",
+    "span.zentrale-glied-text r=458",
+    "b.zentrale-glied-t r=458",
+    "button.zentrale-glied r=543",
+    "span.zentrale-glied-text r=528"
+   ],
+   "kits": [],
+   "texte": [
+    "« Mehr » × « ⚠ STAGING · TEST »"
+   ],
+   "select": 0,
+   "dateInput": 0,
+   "laenge": 4399,
+   "ueberlauf": false,
+   "fehlerBisher": 3
+  }
+ ],
+ "fehler": 3,
+ "antwortFehler": [
+  "400 /rest/v1/notifications"
+ ]
+}

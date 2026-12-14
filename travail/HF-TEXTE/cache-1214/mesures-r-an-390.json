@@ -1,0 +1,180 @@
+{
+ "konto": "p-rolle-chefin@bank.test",
+ "breite": 390,
+ "wege": {
+  "cockpit": [
+   true,
+   true,
+   true
+  ],
+  "cockpit-experten": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "regler-uebersicht": [
+   true,
+   true,
+   true
+  ],
+  "regler-erweitert-offen": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "schirme": [
+  {
+   "name": "cockpit-chefin-390-hell",
+   "scrollWidth": 390,
+   "technisch": [],
+   "breit": [
+    "button.zentrale-glied r=473",
+    "span.zentrale-glied-text r=458",
+    "b.zentrale-glied-t r=458",
+    "button.zentrale-glied r=543",
+    "span.zentrale-glied-text r=528"
+   ],
+   "kits": [],
+   "texte": [
+    "« Mehr » × « ⚠ STAGING · TEST »"
+   ],
+   "select": 0,
+   "dateInput": 0,
+   "laenge": 2513,
+   "ueberlauf": false,
+   "fehlerBisher": 5
+  },
+  {
+   "name": "cockpit-chefin-390-dunkel",
+   "scrollWidth": 390,
+   "technisch": [],
+   "breit": [
+    "button.zentrale-glied r=473",
+    "span.zentrale-glied-text r=458",
+    "b.zentrale-glied-t r=458",
+    "button.zentrale-glied r=543",
+    "span.zentrale-glied-text r=528"
+   ],
+   "kits": [],
+   "texte": [
+    "« Mehr » × « ⚠ STAGING · TEST »"
+   ],
+   "select": 0,
+   "dateInput": 0,
+   "laenge": 2513,
+   "ueberlauf": false,
+   "fehlerBisher": 5
+  },
+  {
+   "name": "cockpit-experten-chefin-390-hell",
+   "scrollWidth": 390,
+   "technisch": [],
+   "breit": [
+    "button.zentrale-glied r=473",
+    "span.zentrale-glied-text r=458",
+    "b.zentrale-glied-t r=458",
+    "button.zentrale-glied r=543",
+    "span.zentrale-glied-text r=528"
+   ],
+   "kits": [],
+   "texte": [
+    "« Mehr » × « ⚠ STAGING · TEST »"
+   ],
+   "select": 0,
+   "dateInput": 0,
+   "laenge": 3223,
+   "ueberlauf": false,
+   "fehlerBisher": 8
+  },
+  {
+   "name": "cockpit-experten-chefin-390-dunkel",
+   "scrollWidth": 390,
+   "technisch": [],
+   "breit": [
+    "button.zentrale-glied r=473",
+    "span.zentrale-glied-text r=458",
+    "b.zentrale-glied-t r=458",
+    "button.zentrale-glied r=543",
+    "span.zentrale-glied-text r=528"
+   ],
+   "kits": [],
+   "texte": [
+    "« Mehr » × « ⚠ STAGING · TEST »"
+   ],
+   "select": 0,
+   "dateInput": 0,
+   "laenge": 3223,
+   "ueberlauf": false,
+   "fehlerBisher": 8
+  },
+  {
+   "name": "regler-uebersicht-chefin-390-hell",
+   "scrollWidth": 390,
+   "technisch": [],
+   "breit": [],
+   "kits": [],
+   "texte": [
+    "« Mehr » × « ⚠ STAGING · TEST »"
+   ],
+   "select": 0,
+   "dateInput": 0,
+   "laenge": 11034,
+   "ueberlauf": false,
+   "fehlerBisher": 11
+  },
+  {
+   "name": "regler-uebersicht-chefin-390-dunkel",
+   "scrollWidth": 390,
+   "technisch": [],
+   "breit": [],
+   "kits": [],
+   "texte": [
+    "« Mehr » × « ⚠ STAGING · TEST »"
+   ],
+   "select": 0,
+   "dateInput": 0,
+   "laenge": 11034,
+   "ueberlauf": false,
+   "fehlerBisher": 11
+  },
+  {
+   "name": "regler-erweitert-offen-chefin-390-hell",
+   "scrollWidth": 390,
+   "technisch": [],
+   "breit": [],
+   "kits": [],
+   "texte": [
+    "« Mehr » × « ⚠ STAGING · TEST »"
+   ],
+   "select": 0,
+   "dateInput": 0,
+   "laenge": 11334,
+   "ueberlauf": false,
+   "fehlerBisher": 14
+  },
+  {
+   "name": "regler-erweitert-offen-chefin-390-dunkel",
+   "scrollWidth": 390,
+   "technisch": [],
+   "breit": [],
+   "kits": [],
+   "texte": [
+    "« Mehr » × « ⚠ STAGING · TEST »"
+   ],
+   "select": 0,
+   "dateInput": 0,
+   "laenge": 11334,
+   "ueberlauf": false,
+   "fehlerBisher": 14
+  }
+ ],
+ "fehler": 14,
+ "antwortFehler": [
+  "400 /rest/v1/notifications"
+ ]
+}

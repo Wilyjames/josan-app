@@ -1,0 +1,140 @@
+{
+ "konto": "p-rolle-chefin@bank.test",
+ "breite": 1440,
+ "wege": {
+  "cockpit": [
+   true,
+   true,
+   true
+  ],
+  "cockpit-experten": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "regler-uebersicht": [
+   true,
+   true,
+   true
+  ],
+  "regler-erweitert-offen": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "schirme": [
+  {
+   "name": "cockpit-chefin-1440-hell",
+   "scrollWidth": 1440,
+   "technisch": [],
+   "breit": [],
+   "kits": [],
+   "texte": [],
+   "select": 0,
+   "dateInput": 0,
+   "laenge": 2904,
+   "ueberlauf": false,
+   "fehlerBisher": 6
+  },
+  {
+   "name": "cockpit-chefin-1440-dunkel",
+   "scrollWidth": 1440,
+   "technisch": [],
+   "breit": [],
+   "kits": [],
+   "texte": [],
+   "select": 0,
+   "dateInput": 0,
+   "laenge": 2904,
+   "ueberlauf": false,
+   "fehlerBisher": 6
+  },
+  {
+   "name": "cockpit-experten-chefin-1440-hell",
+   "scrollWidth": 1440,
+   "technisch": [],
+   "breit": [],
+   "kits": [],
+   "texte": [],
+   "select": 0,
+   "dateInput": 0,
+   "laenge": 3616,
+   "ueberlauf": false,
+   "fehlerBisher": 9
+  },
+  {
+   "name": "cockpit-experten-chefin-1440-dunkel",
+   "scrollWidth": 1440,
+   "technisch": [],
+   "breit": [],
+   "kits": [],
+   "texte": [],
+   "select": 0,
+   "dateInput": 0,
+   "laenge": 3616,
+   "ueberlauf": false,
+   "fehlerBisher": 9
+  },
+  {
+   "name": "regler-uebersicht-chefin-1440-hell",
+   "scrollWidth": 1440,
+   "technisch": [],
+   "breit": [],
+   "kits": [],
+   "texte": [],
+   "select": 0,
+   "dateInput": 0,
+   "laenge": 10554,
+   "ueberlauf": false,
+   "fehlerBisher": 12
+  },
+  {
+   "name": "regler-uebersicht-chefin-1440-dunkel",
+   "scrollWidth": 1440,
+   "technisch": [],
+   "breit": [],
+   "kits": [],
+   "texte": [],
+   "select": 0,
+   "dateInput": 0,
+   "laenge": 10554,
+   "ueberlauf": false,
+   "fehlerBisher": 12
+  },
+  {
+   "name": "regler-erweitert-offen-chefin-1440-hell",
+   "scrollWidth": 1440,
+   "technisch": [],
+   "breit": [],
+   "kits": [],
+   "texte": [],
+   "select": 0,
+   "dateInput": 0,
+   "laenge": 10854,
+   "ueberlauf": false,
+   "fehlerBisher": 15
+  },
+  {
+   "name": "regler-erweitert-offen-chefin-1440-dunkel",
+   "scrollWidth": 1440,
+   "technisch": [],
+   "breit": [],
+   "kits": [],
+   "texte": [],
+   "select": 0,
+   "dateInput": 0,
+   "laenge": 10854,
+   "ueberlauf": false,
+   "fehlerBisher": 15
+  }
+ ],
+ "fehler": 15,
+ "antwortFehler": [
+  "400 /rest/v1/notifications"
+ ]
+}

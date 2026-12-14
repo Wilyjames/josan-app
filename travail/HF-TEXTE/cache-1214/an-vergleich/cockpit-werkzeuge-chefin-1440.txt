@@ -1,0 +1,162 @@
+Quelle fehlt
+Mitteilungen — die Daten konnten nicht gelesen werden. Angezeigtes kann unvollständig sein.
+JOSAN
+COCKPIT
+Suchen …
+Ctrl K
+Tutorial
+Cockpit
+Koordination
+Digitaler Zwilling
+Mein digitaler Zwilling
+Zwilling-Steuerung
+Mein Tagesbericht
+Disposition
+Kraftstoff
+Kommunikation
+8
+Lohn & Gehalt
+1
+Projekte
+Projektierung
+Leistungsnachweise
+3
+Controlling
+Qualitätsmanagement
+Personal
+Material
+Fuhrpark
+Unterkunft
+Fahrgemeinschaften
+Protokoll & Archiv
+Verwaltung & System
+4
+Mein Konto
+☑
+Nach Nutzung ordnen
+nicht gemessen
+MITARBEITER-ANSICHT
+›
+AB
+Arvid Brachfeld
+ES
+Enno Sandmark
+JF
+Joris Fernbach
+LT
+Linus Tannreich
+SM
+Sverre Morgental
+100 %
+Standard
+▾
+Abmelden
+RESSORT · 10 MODULE
+Digitaler Zwilling
+Der Betrieb als lebendes Modell: Abläufe, Ziele, Vertretung, Lernen.
+Übersicht
+Quoten, Stunden und offene Tage des Teams.
+Kalender
+Eine Zeile je Person, ein Feld je Tag.
+Berichte
+Den Tagesbericht einer Person lesen.
+Offene Berichte
+Wer ist mit dem Tagesbericht nicht auf dem Laufenden?
+Abläufe
+Ketten von Funktionen: Vorlagen und laufende Abläufe.
+Aufträge
+Aufträge an Funktionen: senden und verfolgen.
+Vertretung
+Wer welche Funktion an welchem Tag trägt.
+Ziele
+Funktionsziele, Entwicklungsziele.
+Lernen
+Wiederkehrende Texte als feste Aufgaben übernehmen.
+Einstellungen
+Funktionen, Aufgaben und Zuordnungen.
+ABLÄUFE · NETZ
+Das Netz arbeitet automatisch
+Ketten von Funktionen: jede Stufe geht an die Person, die die Funktion heute trägt.
+Neuer Ablauf
+Ruhig
+wartet auf dich
+0
+Probleme
+0
+heute erledigt
+0
+laufende Abläufe
+0
+Was ist das hier?
+Zuklappen
+Hier siehst du alle Abläufe im Betrieb – zum Beispiel Urlaubsantrag, Krankmeldung, Tankbeleg. Gerade ist Testbetrieb: Das Netz schlägt nur vor und macht nichts von allein. Was es tun möchte, steht unter „Wartet auf dich“.
+Wie funktioniert das?
+Im Netz wartet nichts auf dich — in deiner Liste stehen noch 3 Punkte.
+Läuft gerade (0) · Gerade läuft kein Ablauf.
+Probleme (0) · Nichts hängt.
+Steuern
+Automatik fortsetzen
+Stellt die Automatik so wieder her, wie die Chefin sie eingestellt hat; Lohn bleibt bei dir.
+Alles prüfen
+Zeigt, welche Abläufe automatisch laufen dürfen.
+Expertenansicht schließen
+Zeigt alle Einstellungen und Listen wie bisher.
+So entscheidet das Netz
+Automatisch
+z. B. Erinnerung an offenen Urlaubsantrag
+Fragt dich vorher
+z. B. Krankmeldung weitergeben
+Lohn entscheidest immer du.
+So läuft es
+Letzte 30 Tage: noch keine erledigten Schritte gemessen.
+Gemessen an den Schritten, die das Netz verfolgt hat.
+Das Netz lernt
+Vorschläge aus der Messung — nichts wird geändert, du entscheidest in der Steuerung.
+Kein Engpass gemessen.
+Noch zu wenig gemessen: ein Vorschlag braucht mindestens 5 erledigte Schritte.
+Lohn: nie angefasst. Geld: höchstens eine Erinnerung, nie verschoben — darüber entscheidest immer du.
+Was wäre, wenn?
+Spielt eine Lage durch, ohne etwas zu ändern. Nichts wird gespeichert oder gestartet.
+Jemand fällt aus
+Eine Funktion ist für ein paar Tage nicht da.
+Ein Ereignis passiert
+Zum Beispiel ein Unfall oder ein Termin, der fällig wird.
+Ereignis und Ausfall
+Ein Ereignis passiert, während eine Funktion fehlt.
+Mehr Arbeit
+Mehrere Abläufe kommen dazu.
+Entlastung Einsatzleitung
+Welche Schritte der Einsatzleitung könnten Sicherung oder Fuhrpark übernehmen? Nur durchgespielt — nichts wird geändert.
+Durchspielen
+Einstellung testen
+Ablauf und Kette: eine Zeile
+Der Ablauf beschreibt, die Kette der App führt aus. Hier siehst du jede Zeile einmal — mit einem Start und einer Glocke je Schritt. Nichts wird geändert.
+Zeilen zeigen
+Die Einstellungen des Netzes (Steuerung, Verbindungen, Höchstlast je Funktion, Kanal und Ruhezeiten, Pause) stehen jetzt im Regler: Übersicht, Abschnitt „Erweitert“.
+Expertenansicht
+Vorschläge des Netzes
+Das Netz schlägt nur vor. Nichts startet von allein: ein Ablauf beginnt erst mit Ihrem „Annehmen“.
+Netz-Stand: letzter Lauf noch keiner · offen 0
+Entscheidungen des Motors
+Die Einstellungen des Netzes (Steuerung, Verbindungen, Höchstlast je Funktion, Kanal und Ruhezeiten, Pause) stehen jetzt im Regler: Übersicht, Abschnitt „Erweitert“.
+Keine offenen Vorschläge.
+Leitstand des Netzes
+Neu laden
+Sie sehen das ganze Netz. Stand: 14.12.2026.
+Netz: 0 läuft · 0 verspätet · 0 blockiert
+Gründe: verspätet: 0 · heute ohne Träger: 0 · wartet auf einen Menschen: 0 · wartet auf ein Ereignis: 0
+Betrieb: 0 laufend
+Kein Ablauf läuft in Ihrem Teil des Netzes.
+Kennzahlen (90 Tage)
+In der Frist erledigt: – · Vorschläge des Netzes: offen 0 · angenommen 0 · verworfen 0 · automatisch geschlossen 0
+Ablaufvorlagen
+Neuer Ablauf
+Noch kein Ablauf.
+Laufende Abläufe
+Kein Ablauf läuft.
+Ich werde Gespräche führen, bis wir gemeinsam unsere Ziele erreichen.
+JOSAN DENKT MIT
+Hier ist nichts zu entscheiden; in deiner Lage wartet etwas.
+3
+Lage öffnen
+⚠ STAGING · TEST
