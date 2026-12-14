@@ -5291,6 +5291,21 @@
     "20261214110000": [
       "funktion:zwilling_stufe5_tx()",
       "koerper:zwilling_stufe5_tx()"
+    ],
+    "20261214180000": [
+      "funktion:zwilling_uploads_an()",
+      "funktion:zwilling_uploads_fakt(p_herkunft text, p_regel text, p_katalog text, p_objekt_art text, p_objekt_ref text, p_stueck text, p_titel text, p_inhaber text[], p_daten jsonb)",
+      "funktion:zwilling_uploads_folgen()",
+      "funktion:zwilling_uploads_kurz(p text)",
+      "funktion:zwilling_uploads_nachweis(p_alt jsonb, p_neu jsonb, p_oeffnen boolean, p_qualis jsonb, p_verwaltung jsonb)",
+      "funktion:zwilling_uploads_tuev(p_alt jsonb, p_neu jsonb, p_oeffnen boolean)",
+      "koerper:zwilling_uploads_an()",
+      "koerper:zwilling_uploads_fakt(p_herkunft text, p_regel text, p_katalog text, p_objekt_art text, p_objekt_ref text, p_stueck text, p_titel text, p_inhaber text[], p_daten jsonb)",
+      "koerper:zwilling_uploads_folgen()",
+      "koerper:zwilling_uploads_kurz(p text)",
+      "koerper:zwilling_uploads_nachweis(p_alt jsonb, p_neu jsonb, p_oeffnen boolean, p_qualis jsonb, p_verwaltung jsonb)",
+      "koerper:zwilling_uploads_tuev(p_alt jsonb, p_neu jsonb, p_oeffnen boolean)",
+      "trigger:app_state.trg_98_zwilling_uploads"
     ]
   },
   "jamais": {
