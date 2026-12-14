@@ -54,9 +54,13 @@ export function AutopilotPlanKarteAnsicht({ d }) {
   );
 }
 
+function Gelesen() {
+  const { data } = useQuery({ queryKey: ["autopilot-planung-heute"], queryFn: () => autopilotHeuteLesen(), staleTime: 60_000, refetchInterval: 300_000 });
+  return <AutopilotPlanKarteAnsicht d={data} />;
+}
+
+/** AUS : aucun hook, aucun rendu (l'hôte d'hier, à l'octet, même sans QueryClient). */
 export default function AutopilotPlanKarte({ an = undefined } = {}) {
   const ein = an === undefined ? autopilotPlanungAn() : !!an;
-  const { data } = useQuery({ queryKey: ["autopilot-planung-heute"], queryFn: () => autopilotHeuteLesen(), enabled: ein, staleTime: 60_000, refetchInterval: ein ? 300_000 : false });
-  if (!ein) return null;
-  return <AutopilotPlanKarteAnsicht d={data} />;
+  return ein ? <Gelesen /> : null;
 }
