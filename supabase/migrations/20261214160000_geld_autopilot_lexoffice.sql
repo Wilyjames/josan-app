@@ -32,8 +32,12 @@
 --     pruefen_grund ou de nom divergent. L'Abgleich (abgleich_am, aktualisiert_am) ne relance rien. Le déclencheur
 --     n'écrit que dans geld_lexoffice_frist, seulement clés AN (AUS : rien), et n'arrête jamais l'écriture qui l'a
 --     déclenché. Une annonce faite AVANT cette modification ne compte plus : l'unité est annoncée de nouveau.
---     La Freigabe exige 72 Std. depuis une annonce VALABLE (faite après frist_ab et après l'entrée) : même une
---     modification faite clés AUS ne peut pas raccourcir l'opposition, l'allumage annonçant tout de nouveau.
+--     L'EMPREINTE (contre-audit ULTRA D3, R5, R6) : à l'annonce, geld_lexoffice_hinweis garde
+--     geld_lexoffice_abdruck(b) = md5 du statut et des colonnes matérielles (mêmes clés que le déclencheur, lues par
+--     to_jsonb). Une annonce n'est VALABLE que si l'empreinte actuelle est identique ET qu'elle est postérieure à
+--     frist_ab : une modification faite clés AUS (déclencheur muet), ou dont le repère n'a pas pu s'écrire, invalide
+--     l'annonce. La Freigabe exige 72 Std. depuis une annonce valable, et l'UPDATE revérifie l'empreinte sur la ligne
+--     qu'il modifie. Rien n'est écrit clés AUS.
 --  ④ public.geld_lexoffice_auto_freigeben(p_jetzt) — le passage serveur (job pg_cron, propriétaire seul) :
 --     clé AUS → {lauf:"aus"} AVANT toute autre lecture ; Lexoffice AUS (kraftstoff:lexoffice_1201) → {lauf:"lexoffice_aus"}.
 --     (a) AVERTISSEMENT : chaque unité qui entre dans le délai est annoncée ; (b) DERNIER PRÉAVIS : chaque unité à moins
@@ -127,7 +131,8 @@ comment on table public.geld_lexoffice_einspruch is
 create table if not exists public.geld_lexoffice_hinweis (
   lexoffice_id      bigint primary key,
   gewarnt_am        timestamptz not null,
-  letzter_hinweis_am timestamptz
+  letzter_hinweis_am timestamptz,
+  abdruck           text not null check (char_length(abdruck) = 32)
 );
 alter table public.geld_lexoffice_hinweis enable row level security;
 revoke all on table public.geld_lexoffice_hinweis from public, anon, authenticated;
@@ -211,11 +216,21 @@ returns timestamptz language sql stable security definer set search_path = '' as
 $$;
 revoke all on function public.geld_lexoffice_frist_ab(public.kraftstoff_lexoffice_belege) from public, anon, authenticated, service_role;
 
--- l'annonce valable d'une unité : faite APRÈS le début du délai (sinon null) -------------------------------------
+-- l'empreinte matérielle d'une unité (statut + colonnes matérielles, lues par to_jsonb : aucune dépendance de colonne)
+create or replace function public.geld_lexoffice_abdruck(b public.kraftstoff_lexoffice_belege)
+returns text language sql stable security definer set search_path = '' as $$
+  select md5(coalesce((select jsonb_object_agg(k, to_jsonb(b) -> k)
+                         from unnest(array['status', 'betrag_aktuell', 'betrag_manuell', 'beleg_datum', 'datei_ids', 'bezeichnung',
+                                           'zurueckgezogen_am', 'pruefen_grund', 'name_abweichend']) k), '{}'::jsonb)::text)
+$$;
+revoke all on function public.geld_lexoffice_abdruck(public.kraftstoff_lexoffice_belege) from public, anon, authenticated, service_role;
+
+-- l'annonce valable d'une unité : même empreinte qu'aujourd'hui, et faite APRÈS le début du délai (sinon null) ----
 create or replace function public.geld_lexoffice_gewarnt_am(b public.kraftstoff_lexoffice_belege)
 returns timestamptz language sql stable security definer set search_path = '' as $$
   select h.gewarnt_am from public.geld_lexoffice_hinweis h
-   where h.lexoffice_id = b.id and h.gewarnt_am >= public.geld_lexoffice_frist_ab(b)
+   where h.lexoffice_id = b.id and h.abdruck = public.geld_lexoffice_abdruck(b)
+     and h.gewarnt_am >= public.geld_lexoffice_frist_ab(b)
 $$;
 revoke all on function public.geld_lexoffice_gewarnt_am(public.kraftstoff_lexoffice_belege) from public, anon, authenticated, service_role;
 
@@ -341,8 +356,9 @@ begin
                      'Tankbelege: automatische Freigabe an Lexoffice', v_text, p_jetzt);
       -- annoncées seulement si la cloche est partie (ou s'il n'y a personne à prévenir)
       if v_hinweis > 0 or not exists (select 1 from public.glocke_empfaenger(public.geld_autopilot_empfaenger())) then
-        insert into public.geld_lexoffice_hinweis (lexoffice_id, gewarnt_am) select unnest(v_neu), p_jetzt
-        on conflict (lexoffice_id) do update set gewarnt_am = excluded.gewarnt_am, letzter_hinweis_am = null;
+        insert into public.geld_lexoffice_hinweis (lexoffice_id, gewarnt_am, abdruck)
+        select b.id, p_jetzt, public.geld_lexoffice_abdruck(b) from public.kraftstoff_lexoffice_belege b where b.id = any (v_neu)
+        on conflict (lexoffice_id) do update set gewarnt_am = excluded.gewarnt_am, abdruck = excluded.abdruck, letzter_hinweis_am = null;
         update public.geld_lexoffice_hinweis set letzter_hinweis_am = p_jetzt where lexoffice_id = any (v_letzt);
       end if;
     end if;
@@ -352,16 +368,17 @@ begin
   for r in select b.* from public.kraftstoff_lexoffice_belege b
              join public.geld_lexoffice_hinweis h on h.lexoffice_id = b.id
             where b.status = 'wartet_freigabe'
-              and h.gewarnt_am >= public.geld_lexoffice_frist_ab(b) and h.gewarnt_am <= p_jetzt - make_interval(hours => v_h)
+              and public.geld_lexoffice_gewarnt_am(b) <= p_jetzt - make_interval(hours => v_h)
               and public.geld_lexoffice_auto_reif(b)
             order by b.eingereiht_am, b.id
             limit 25
             for update of b skip locked loop
-    update public.kraftstoff_lexoffice_belege
+    update public.kraftstoff_lexoffice_belege as x
        set status = 'wartet', betrag_gesendet = betrag_aktuell, freigegeben_von = null, freigegeben_am = now(),
            naechster_versuch = now(), aktualisiert_am = now()
-     where id = r.id and status = 'wartet_freigabe'
-       and not exists (select 1 from public.geld_lexoffice_einspruch e where e.lexoffice_id = r.id and e.aufgehoben_am is null);
+     where x.id = r.id and x.status = 'wartet_freigabe'
+       and not exists (select 1 from public.geld_lexoffice_einspruch e where e.lexoffice_id = r.id and e.aufgehoben_am is null)
+       and exists (select 1 from public.geld_lexoffice_hinweis h where h.lexoffice_id = r.id and h.abdruck = public.geld_lexoffice_abdruck(x));
     if found then
       v_n := v_n + 1;
       insert into public.geld_autopilot_verlauf (art, ref, automatisch, grund, von)

@@ -31,6 +31,7 @@ drop function if exists public.geld_autopilot_empfaenger();
 drop function if exists public.geld_lexoffice_freigabe_um(public.kraftstoff_lexoffice_belege, timestamptz);
 drop function if exists public.geld_lexoffice_auto_reif(public.kraftstoff_lexoffice_belege);
 drop function if exists public.geld_lexoffice_gewarnt_am(public.kraftstoff_lexoffice_belege);
+drop function if exists public.geld_lexoffice_abdruck(public.kraftstoff_lexoffice_belege);
 drop function if exists public.geld_lexoffice_frist_ab(public.kraftstoff_lexoffice_belege);
 drop function if exists public.geld_lexoffice_frist_stunden();
 drop function if exists public.geld_autopilot_darf(int);

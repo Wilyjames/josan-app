@@ -16,7 +16,9 @@
 //   ⑫ niveau du domaine geld (lecteur unique d'AUTO) : < 4 ou lecteur absent → proposer seulement (une cloche par jour,
 //     rien ne part, aucune annonce) ; ≥ 4 → agit seul ; plafond des cloches lu au moteur
 //   ⑪ contre-audit ULTRA D2 : re-Prüfung (verworfen → wartet_freigabe) et montant changé relancent délai ET annonce ;
-//     l'Abgleich ne relance rien ; name_abweichend et montant nul restent humains (R3)
+//     l'Abgleich ne relance rien ; name_abweichend et montant nul restent humains (R3) ;
+//     D3 (RENDU-2) : annoncée clés AN, changée clés AUS (betrag_folgen ; zurueckziehen + autre ticket), clés rallumées →
+//     l'empreinte invalide l'annonce : rien ne part au premier passage, nouvelle annonce, 72 Std. de nouveau
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
@@ -55,7 +57,7 @@ const ohne = (...k) => q("update public.app_config set value = value - $1::text[
 const lauf = async (tage = 0) => (await eins("select public.geld_lexoffice_auto_freigeben(now() + make_interval(days => $1::int)) r", [tage])).r;
 const NEU = ["geld_autopilot_an", "geld_lexoffice_frist_stunden", "geld_lexoffice_auto_reif", "geld_lexoffice_freigabe_um", "geld_autopilot_empfaenger",
   "geld_autopilot_glocke", "geld_lexoffice_auto_freigeben", "geld_lexoffice_einspruch_setzen", "geld_autopilot_heute",
-  "geld_lexoffice_frist_folgen", "geld_lexoffice_frist_ab", "geld_lexoffice_gewarnt_am"];
+  "geld_lexoffice_frist_folgen", "geld_lexoffice_frist_ab", "geld_lexoffice_gewarnt_am", "geld_lexoffice_abdruck"];
 const TABELLEN = ["geld_autopilot_verlauf", "geld_lexoffice_einspruch", "geld_lexoffice_hinweis", "geld_lexoffice_frist"];
 const fnMd5 = async () => Object.fromEntries((await q(`select p.oid::regprocedure::text f, md5(p.prosrc) m from pg_proc p
   join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname like 'kraftstoff\\_lexoffice\\_%' order by 1`)).map((r) => [r.f, r.m]));
@@ -72,9 +74,9 @@ async function zeile(x = {}) {
   return id;
 }
 /** l'annonce faite il y a `h` heures (comme si la cloche était partie à l'entrée) */
-const gewarnt = (id, h) => q(`insert into public.geld_lexoffice_hinweis (lexoffice_id, gewarnt_am)
-  select b.id, now() - make_interval(hours => $2::int) from public.kraftstoff_lexoffice_belege b where b.beleg_id = $1
-  on conflict (lexoffice_id) do update set gewarnt_am = excluded.gewarnt_am`, [id, h]);
+const gewarnt = (id, h) => q(`insert into public.geld_lexoffice_hinweis (lexoffice_id, gewarnt_am, abdruck)
+  select b.id, now() - make_interval(hours => $2::int), public.geld_lexoffice_abdruck(b) from public.kraftstoff_lexoffice_belege b where b.beleg_id = $1
+  on conflict (lexoffice_id) do update set gewarnt_am = excluded.gewarnt_am, abdruck = excluded.abdruck`, [id, h]);
 /** le début du délai posé il y a `h` heures (comme si la dernière modification datait de là) */
 const fristAb = (id, h) => q(`update public.geld_lexoffice_frist f set frist_ab = now() - make_interval(hours => $2::int)
   from public.kraftstoff_lexoffice_belege b where b.id = f.lexoffice_id and b.beleg_id = $1`, [id, h]);
@@ -349,6 +351,39 @@ describe("AUTO-GELD · 20261214160000 · Lexoffice-Freigabe automatisch, mit Ank
       await q("update public.kraftstoff_lexoffice_belege set abgleich_am = now(), abgleich_treffer = false, aktualisiert_am = now() where beleg_id = $1", [a]);
       expect((await eins("select count(*)::int n from public.geld_lexoffice_frist f join public.kraftstoff_lexoffice_belege b on b.id = f.lexoffice_id where b.beleg_id = $1", [a])).n).toBe(0);
       expect((await lauf()).freigegeben).toBe(1);
+    });
+
+    it("D3a : annoncée clés AN, montant changé clés AUS (déclencheur muet), clés rallumées → rien ne part, nouvelle annonce", async () => {
+      await leer();
+      const a = await zeile({ alter: 100 }); await gewarnt(a, 100);
+      await ohne(GELD, MEISTER);
+      await q("update public.kraftstoff_lexoffice_belege set betrag_aktuell = 77.70, aktualisiert_am = now() where beleg_id = $1", [a]);
+      expect((await eins("select count(*)::int n from public.geld_lexoffice_frist f join public.kraftstoff_lexoffice_belege b on b.id = f.lexoffice_id where b.beleg_id = $1", [a])).n, "clés AUS : rien écrit").toBe(0);
+      await schalter({ [GELD]: "an", [MEISTER]: "an" });
+      expect((await lauf()).freigegeben, "l'ancienne annonce ne vaut plus").toBe(0);
+      expect((await st(a)).status).toBe("wartet_freigabe");
+      expect((await eins("select public.geld_lexoffice_gewarnt_am(b) g from public.kraftstoff_lexoffice_belege b where beleg_id = $1", [a])).g).toBe(null);
+      const r = await lauf(4);
+      expect(r.angekuendigt, "annoncée de nouveau").toBeGreaterThanOrEqual(1);
+      expect(r.freigegeben).toBe(0);
+      await gewarnt(a, 72);
+      expect((await lauf()).freigegeben, "72 Std. après la nouvelle annonce").toBe(1);
+      expect((await st(a)).b).toBe("77.70");
+    });
+
+    it("D3b : annoncée clés AN, retirée puis autre ticket clés AUS, clés rallumées → rien ne part", async () => {
+      await leer();
+      const a = await zeile({ alter: 100 }); await gewarnt(a, 100);
+      await ohne(GELD, MEISTER);
+      await q("update public.kraftstoff_lexoffice_belege set status = 'verworfen', zurueckgezogen_am = now() where beleg_id = $1", [a]);
+      await q("update public.kraftstoff_lexoffice_belege set status = 'wartet_freigabe', zurueckgezogen_am = null, datei_ids = array['f-neu-' || $1], beleg_datum = '2026-12-12' where beleg_id = $1", [a]);
+      await schalter({ [GELD]: "an", [MEISTER]: "an" });
+      expect((await lauf()).freigegeben).toBe(0);
+      expect((await st(a)).status).toBe("wartet_freigabe");
+    });
+
+    it("R6 : l'UPDATE revérifie l'empreinte sur la ligne qu'il modifie", async () => {
+      expect(MIG.replace(/--[^\n]*/g, "")).toMatch(/where x\.id = r\.id and x\.status = 'wartet_freigabe'[^;]*h\.abdruck = public\.geld_lexoffice_abdruck\(x\)/);
     });
 
     it("name_abweichend et montant nul : jamais seuls (R3)", async () => {
