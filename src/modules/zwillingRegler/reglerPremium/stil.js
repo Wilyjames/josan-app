@@ -163,7 +163,7 @@ export const REGLER_CSS = `
 
 /* — ÜBERSICHT — */
 .zr-ue-kopf,.zr-ue-zeile{display:grid;grid-template-columns:minmax(0,1.1fr) 70px minmax(0,1fr) 70px minmax(0,2.2fr);align-items:center;gap:var(--tbd-s3);padding:var(--tbd-s3) var(--tbd-s5)}
-.zr-ue-kopf>span:nth-child(2),.zr-ue-kopf>span:nth-child(4),.zr-ue-zeile>span:nth-child(2),.zr-ue-zeile>span:nth-child(4){text-align:right} .zpl-tabelle:has(.zrr-tit)>:is(.zr-ue-kopf,.zr-ue-zeile){grid-template-columns:minmax(0,1.2fr) minmax(0,1.5fr) minmax(0,1fr) 70px minmax(0,1.5fr)}.zpl-tabelle:has(.zrr-tit)>:is(.zr-ue-kopf,.zr-ue-zeile)>span:nth-child(2){text-align:left}.zpl-tabelle .zr-ue-zeile .zrr-tit{justify-content:flex-start}
+.zr-ue-kopf>span:nth-child(2),.zr-ue-kopf>span:nth-child(4),.zr-ue-zeile>span:nth-child(2),.zr-ue-zeile>span:nth-child(4){text-align:right} @container zpl (min-width:761px){.zpl-tabelle:has(.zrr-tit)>:is(.zr-ue-kopf,.zr-ue-zeile){grid-template-columns:minmax(0,1.2fr) minmax(0,1.5fr) minmax(0,1fr) 70px minmax(0,1.5fr)}.zpl-tabelle:has(.zrr-tit)>:is(.zr-ue-kopf,.zr-ue-zeile)>span:nth-child(2){text-align:left}}@container zpl (max-width:760px){.zpl-tabelle:has(.zrr-tit)>.zr-ue-zeile{grid-template-areas:"profil profil" "konten konten" "vertretung fristen" "zeilen zeilen"}.zpl-tabelle:has(.zrr-tit)>.zr-ue-zeile>span:nth-child(2){text-align:left}}/* ULTRA HOTFIX 14.12 : la grille à 5 colonnes des lignes à Titulare, posée sans condition, écrasait la grille du téléphone ; au téléphone, les noms ont leur propre ligne */.zpl-tabelle .zr-ue-zeile .zrr-tit{justify-content:flex-start}
 .zr-ue-zeile{font-size:var(--tbd-t-sm)}
 .zr-ue-zeile[data-abwesend]{background:color-mix(in oklab,var(--tbd-warn-fl) 55%,var(--tbd-card))}
 .zr-ue-profil{display:flex;flex-direction:column;gap:2px;min-width:0}

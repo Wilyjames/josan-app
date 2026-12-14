@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
 import { ketteBauen } from "../kette.js";
 import { ZwillingMaDarstellung } from "../ZwillingMaAnsicht.jsx";
-import { maKetteOhneLohnwort, ohneLohnwort } from "../ohneLohnwort.js";
+import { maKetteOhneLohnwort, ohneLohnwort } from "../maWortfilter.js";
 import { MA_ZWILLING_SICHTBAR_SCHALTER } from "../schalter.js";
 
 afterEach(() => { schalterLeserSetzen(null); });

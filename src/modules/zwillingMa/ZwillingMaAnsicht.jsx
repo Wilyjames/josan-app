@@ -14,7 +14,7 @@ import { heuteIso } from "../../lib/dates.js";
 import { adresseBauen, maAdresseBauen } from "../../lib/navigation/adresse.js";
 import { kontenAusCache, kontenMerken } from "../../lib/kontenCache.js";
 import { ketteBauen } from "./kette.js";
-import { useZwillingQuellen, maAusStamm } from "./quellen.js"; import { maKetteOhneLohnwort } from "./ohneLohnwort.js"; import { maZwillingSichtbarAn } from "./schalter.js";
+import { useZwillingQuellen, maAusStamm } from "./quellen.js"; import { maKetteOhneLohnwort } from "./maWortfilter.js"; import { maZwillingSichtbarAn } from "./schalter.js";
 
 export const ZWMA_CSS = `
 .zwma{color:var(--tinte);min-width:0;max-width:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:12px;overflow-wrap:anywhere}

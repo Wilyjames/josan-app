@@ -41,7 +41,7 @@ export const PROFIL_REGELKREISE = Object.freeze({
   master: { rolle: "Hält das System: Rechte, Konten, Daten, Einstellungen.", glied: null, bedingung: "system", ziele: [
     z("konto_akte", "Kein Konto ohne Personalakte, keine Dublette", ["dokument_auffaelligkeit"]),
     z("diagnose", "Keine wiederholten Fehler im Diagnose"),
-    z("schalter_fiche", "Jeder Schalter mit Fiche und Rückweg") ] },
+    z("schalter_fiche", "Jeder Schalter mit Beschreibung und Rückweg") ] },
   einsatzleiter: { rolle: "Besetzt jede Schicht mit der richtigen Person am richtigen Ort.", glied: "geplant", glieder: ["geplant", "bestaetigt", "durchgefuehrt"], ziele: [
     z("unbesetzt", "0 unbesetzte Schichten", ["schicht_problem", "ma_nicht_planbar"]),
     z("plan_bestaetigt", "Plan zwei Tage vor Wochenbeginn bestätigt", ["schicht_unbestaetigt"]),
