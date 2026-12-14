@@ -20,3 +20,35 @@ Clé maîtresse `zwilling:autopilot_1214` (AUS = l'app d'aujourd'hui). Sources :
 | « Das Netz lernt » (brouillons de réglage) | « übernehmen » après rejeu | **reste humain dans ce lot** : il change le réglage lui-même (Stufe 5 n'existe que pour 3 seuils) — à décider par Z1 | — |
 | « Was wäre, wenn? », « Einstellung testen » | clic | simulations à la demande : rien à automatiser | — |
 | Mein digitaler Zwilling : Signale par Funktion ; étapes paie/geld absentes | — | **lot suivant** (manques signalés par Z1) | — |
+
+## Point 5 · les autres assistants qui attendaient un clic (catalogue KATALOG-1213, 1 535 lignes ; lot 2, 14.12)
+
+SMART-INVENTAR-1213 n'existe pas dans le dépôt ni sur le bus : l'inventaire part du catalogue (champ art) et du code.
+
+| Domaine (d) | Fenêtre | aktion | entscheidung | meldung | eig (propriétaire) | module lohn |
+|---|---|---|---|---|---|---|
+| ablaeufe | AUTO (ici) | 125 | 60 | 14 | 16 | 0 |
+| geld | AUTO-GELD | 27 | 43 | 14 | 0 | 48 |
+| kommunikation | AUTO-KOMM | 162 | 47 | 22 | 0 | 0 |
+| konformitaet | AUTO-VERW | 94 | 57 | 27 | 0 | 0 |
+| leistung | AUTO-LN | 83 | 49 | 31 | 0 | 0 |
+| planung | AUTO-PLAN | 42 | 45 | 32 | 61 | 0 |
+| ressourcen | AUTO-RES | 72 | 43 | 47 | 0 | 0 |
+| terrain | AUTO-TERRAIN | 59 | 29 | 59 | 14 | 0 |
+| zentral | — (aucune fenêtre) | 49 | 56 | 8 | 0 | 0 |
+
+Lecture, pour le domaine d'AUTO (Abläufe & Netz, Zwilling, Cockpit) :
+- **aktion** (hors lohn, hors eig) : niveau 4 sous la clé (120200) — le Zwilling les exécute seul dans ses limites, le Netz les porte (zwilling_eine_hand_netz).
+- **meldung** : déjà automatiques (le système les émet seul) ; rien à faire.
+- **entscheidung** : réglages de la Leitung (signal → Funktion, seuils, canaux, « Das Netz lernt », Stufe 5) — ils CHANGENT les règles du moteur ; les rendre automatiques ferait régler le moteur par lui-même. **Restent humains** dans ce lot, à la Leitung (un profil), décision Z1/DOK si l'on veut aller plus loin.
+- **eig** : choix de la propriétaire, inchangés.
+- Les autres domaines sont automatisés par leur fenêtre (tableau ci-dessus), sous `autopilot:<domaine>_1214` + la clé maîtresse.
+
+## Mein digitaler Zwilling · les deux manques (lot 2, 120300)
+
+| Endroit | Avant | Sous la clé | Migration / fichier |
+|---|---|---|---|
+| Meine Signale | découpées par Funktion seulement | + les signaux dont la Funktion a pour profil (Abteilung) un de mes profils ou un profil que je couvre ; jamais paie/geld | 120300 ① |
+| Étapes paie/geld servies à mon profil | tues | **titre seul** (Ablauf, n°, titre, classe Lohn/Geld) : ni geste, ni Frist, ni id ; l'étape reste humaine | 120300 ①, AutopilotNurTitel.jsx |
+| Exige | | zwilling:q2_konzept_1213 + zwilling:ein_zustand_1213 AN (lecture servie par profil) | 731000 |
+Note : 120200 vaut pour TOUT le catalogue (art = aktion, hors module lohn, hors ancres de paie, hors eig) — y compris le domaine « zentral », qui n'a pas de fenêtre : ses 49 actions passent au niveau 4 sous la clé maîtresse ; ses 56 entscheidungen restent humaines (même raison que ci-dessus).
