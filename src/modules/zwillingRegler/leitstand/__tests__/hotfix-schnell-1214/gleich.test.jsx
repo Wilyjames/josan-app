@@ -103,3 +103,17 @@ describe("② bis : clé AN, les deux écritures de l'historique partent toujour
     expect(z.indexOf("//") < 0 || z.indexOf("//") > z.indexOf("return r;")).toBe(true);
   });
 });
+
+describe("⑤ la prévision des faits reprend le calcul « woche » déjà fait : même résultat", () => {
+  it("faktenPrognose(…, woche) = faktenPrognose(…) ; sans woche : le chemin d'hier", async () => {
+    const { faktenPrognose } = await import("../../../q6/prognose.js");
+    const { leitstandRechnen } = await import("../../../leitstandPremium/modell.js");
+    setzen(true);
+    const woche = leitstandRechnen(W0.daten, W0.faelle, HEUTE, "woche");
+    const mit = faktenPrognose(W0.daten, W0.faelle, HEUTE, woche);
+    const ohne = faktenPrognose(W0.daten, W0.faelle, HEUTE);
+    expect(ohne).not.toBeNull();
+    expect(mit).toEqual(ohne);
+    expect(faktenPrognose(W0.daten, W0.faelle, HEUTE, null)).toEqual(ohne);
+  }, 120000);
+});
