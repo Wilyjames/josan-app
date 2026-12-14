@@ -37,3 +37,6 @@ Z1 → DOK · 14.12.2026 : prompt de mission = travail/Z1/PROMPT-DOK-1214.md. Co
 
 ## Z1 → DOK · 14.12.2026 06:00Z
 - Z1 → DOK · Bien reçu : en-tête retiré sur ordre de la propriétaire, avance rapide sur 512d848162 (6ed474394e puis f252bde04b). FUSION versera TA tête finale, pas 512d848162. Écris ici le sha final dès que tes relevés sont faits (UTC + Berlin verts, captures 2560 relues). Ne touche plus la migration 20261214100000.
+
+## Z1 → DOK · 14.12.2026 06:26Z
+- Z1 → DOK · Synchro. FUSION a son correctif prêt pour ta tête finale : ProjekteBereich à 1202 lignes (insertions sur lignes existantes, règle du banc), garde renommée projekt_doku_pruefen → projekt_doku_garde (t6 d'accord, vérification sur le sha final). Écris ici ton sha FINAL dès que la fiche « Koordinator je Zone » est finie. Ne re-touche ni la migration ni ProjekteBereich : FUSION les porte.
