@@ -22,7 +22,7 @@ import { leitstandPorten, refusText } from "../leitstand/laden.js";
 import { PremiumStil, Held, Kennzahl, Teil, Balken, Marke, Filter, Leer, Skelett } from "../premium/leitstandBausteine.jsx";
 import { Zp, ZpStatus, ZpAktion } from "../premium/Teile.jsx";
 import { NF, std, anteil } from "../premium/zahlen.js";
-import { hotfixAnzeigeAn, satzEnde, zrHotfix, wocheOhneTag, zeitraumHotfix, vorwocheSatz } from "../../../lib/hotfixAnzeige1214.js"; import { LEITSTAND_CSS } from "./stil.js";   // HOTFIX 14.12 ④
+import { hotfixAnzeigeAn, satzEnde, zrHotfix, zeitraumHotfix, vorwocheZu, vorwocheSatz } from "../../../lib/hotfixAnzeige1214.js"; import { LEITSTAND_CSS } from "./stil.js";   // HOTFIX 14.12 ④
 import { leitstandRechnen, heldSatz } from "./modell.js";
 import { q6An } from "../q6/schalter.js";
 import { faktenPrognose } from "../q6/prognose.js"; import { leitstandSchnellAn } from "../leitstand/schnell.js"; /* HOTFIX 14.12 hotfix:leitstand_schnell_1214 (AUS : rien) */
@@ -103,9 +103,9 @@ function GliedDetail({ g, s, basis, verl, darf, P, neu, hist = [] }) {
 /** La vue pure (bancs, scène) — mêmes props que LeitstandAnsicht. */
 export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new Date(), darf = false, porten = null, neu = () => {}, onGehZu = null, zeitraumStart = "woche", offenStart = null }) {
   const P = useMemo(() => porten || leitstandPorten(), [porten]);
-  const [zeitraum, setZeitraum] = useState(zeitraumStart);
+  const [zeitraum, setZeitraum] = useState(() => zeitraumHotfix(zeitraumStart, heute));
   const [offen, setOffen] = useState(offenStart);
-  const r = useMemo(() => leitstandRechnen(daten, faelle, heute, zeitraumHotfix(zeitraum, heute)), [daten, faelle, heute, zeitraum]); const schnell = leitstandSchnellAn(); const rWoche = zeitraum === "woche" && !wocheOhneTag(zeitraum, heute) ? r : null; const fpMemo = useMemo(() => (schnell && daten && q6An() ? faktenPrognose(daten, faelle, heute, rWoche) : null), [schnell, daten, faelle, heute, rWoche]);
+  const r = useMemo(() => leitstandRechnen(daten, faelle, heute, zeitraum), [daten, faelle, heute, zeitraum]); const schnell = leitstandSchnellAn(); const rWoche = zeitraum === "woche" ? r : null; const fpMemo = useMemo(() => (schnell && daten && q6An() ? faktenPrognose(daten, faelle, heute, rWoche) : null), [schnell, daten, faelle, heute, rWoche]);
   if (!daten) return <Huelle><Skelett zeilen={5} /></Huelle>;
   if (!r) return <Huelle><Leer ton="fehler" ikon="fehler" role="alert" titel={tt("Der Wochenplan ist nicht gelesen")} text={tt("Keine Zahl wird geschätzt, solange der Plan fehlt.")} aktion={<button type="button" className="zpl-knopf" onClick={neu}>{tt("Erneut lesen")}</button>} /></Huelle>;
 
@@ -113,7 +113,7 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
   const h = heldSatz(r);
   const basis = h.basis;
   const f = frische(daten.stand, jetzt);
-  const ZR = wocheOhneTag(zeitraum, heute) ? { satz: vorwocheSatz(heute) } : q6An() ? { satz: zeitraumSatz(zeitraum, ZEITRAEUME) } : zrHotfix(ZEITRAEUME.find((z) => z.key === zeitraum) || freiZeitraum(zeitraum, heute) || ZEITRAEUME[1]);
+  const ZR = vorwocheZu(zeitraum, heute) ? { satz: vorwocheSatz(heute) } : q6An() ? { satz: zeitraumSatz(zeitraum, ZEITRAEUME) } : zrHotfix(ZEITRAEUME.find((z) => z.key === zeitraum) || freiZeitraum(zeitraum, heute) || ZEITRAEUME[1]);
   const option = (a, o, i) => {
     const anker = REGEL_ANKER[a.regel];
     if (anker && a.erste && a.erste.id != null) { try { P.autonomieMelden(anker.id, String(a.erste.id), i === 0 ? "ausgefuehrt" : "korrigiert"); } catch { /* la mesure n'empêche jamais le geste */ } }
@@ -134,8 +134,8 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
         text={<>{tt(ZR.satz)} {basis != null ? <>{tt("Von")} <b>{std(basis)}</b> {tt("beauftragt")} {h.luecke > 0 ? <>{tt("erreichen")} <b>{std(h.luecke)}</b> {tt("das Ende der Kette nicht")}{h.offen > 0 ? <>; <b>{std(h.offen)}</b> {tt("sind noch nicht erfasst")}</> : null}.</> : h.offen > 0 ? <>{tt("sind")} <b>{std(h.offen)}</b> {tt("noch nicht erfasst — sie zählen weder als Verlust noch als angekommen.")}</> : tt("erreichen alle das Ende der Kette.")}</> : null}</>}
         zahl={h.anteil == null ? null : anteil(h.anteil)} zahlText={h.offen > 0 ? tt("nachgewiesen am Ende der Kette") : tt("bis zum Ende der Kette")}
         zahlFuss={`${tt("Stand")} ${tt(frischeText(f))}`} fussTon={f.stufe === "veraltet" ? "gefahr" : null}
-        chips={q6An() ? <Zeitregler wert={zeitraum} heute={heute} setzen={(k) => { setZeitraum(k); setOffen(null); }} />   /* Q6 15.6 : le curseur libre */
-          : <Filter label="Zeitraum" wert={zeitraum} setzen={(k) => { setZeitraum(k); setOffen(null); }} optionen={ZEITRAEUME.map((z) => [z.key, z.label])} />} /><WocheNachspielen zeitraum={zeitraum} heute={heute} daten={daten} kette={kette} waehlen={(k) => { setZeitraum(k); setOffen(null); }} />
+        chips={q6An() ? <Zeitregler wert={zeitraum} heute={heute} zu={vorwocheZu(zeitraum, heute)} setzen={(k) => { setZeitraum(k); setOffen(null); }} />   /* Q6 15.6 : le curseur libre */
+          : <Filter label="Zeitraum" wert={zeitraum} setzen={(k) => { setZeitraum(k); setOffen(null); }} optionen={ZEITRAEUME.map((z) => [z.key, z.label])} />} /><WocheNachspielen zeitraum={zeitraum} heute={heute} daten={daten} kette={kette} zu={vorwocheZu(zeitraum, heute)} waehlen={(k) => { setZeitraum(k); setOffen(null); }} />
 
       <ul className="zpl-zahlen zls-kacheln" aria-label={tt("Zustand")}>
         {kacheln.map((k) => <Kennzahl key={k.key} anker={k.key} label={k.titel} ton={k.wert == null && hotfixAnzeigeAn() ? null : k.ton === "gefahr" ? "gefahr" : k.ton === "ok" ? "ok" : null}
