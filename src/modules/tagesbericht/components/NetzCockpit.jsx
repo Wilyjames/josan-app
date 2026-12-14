@@ -367,13 +367,15 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
           <p style={{ ...S.satz, fontSize: "var(--t-kopf)" }} data-cockpit-satz="">{laedt && !start ? tt(T.laedt) : tt(sicht.satz)}</p>
         </div>
         <div style={{ display: "grid", gap: "var(--sp-2)", gridTemplateColumns: "repeat(auto-fit, minmax(72px, 1fr))", minWidth: 0 }} data-cockpit="zahlen" aria-hidden="true">
-          {zahl(sicht.zahlen.erledigt, "Heute erledigt")}
+          {zahl(sicht.zahlen.erledigt, sicht.autopilot ? AUTOPILOT_TEXT.erledigt : "Heute erledigt")}
           {zahl(sicht.gelesen && sicht.gelesen.warten === false && !sicht.warten.length ? "–" : sicht.zahlen.warten, "Wartet auf dich")}
           {zahl(sicht.zahlen.probleme, "Probleme")}
         </div>
         <p data-cockpit-zeile="" style={S.nurVorlesen}>
-          {tt("Heute erledigt")}: {sicht.zahlen.erledigt} · {tt("Wartet auf dich")}: {sicht.gelesen && sicht.gelesen.warten === false && !sicht.warten.length ? "–" : sicht.zahlen.warten} · {tt("Probleme")}: {sicht.zahlen.probleme}</p>
+          {tt(sicht.autopilot ? AUTOPILOT_TEXT.erledigt : "Heute erledigt")}: {sicht.zahlen.erledigt} · {tt("Wartet auf dich")}: {sicht.gelesen && sicht.gelesen.warten === false && !sicht.warten.length ? "–" : sicht.zahlen.warten} · {tt("Probleme")}: {sicht.zahlen.probleme}</p>
       </div>)}
+
+      {sicht.autopilot ? <AutopilotKarte autopilot={sicht.autopilot} /> : null}{/* Z1 AUTO-1214 : clé maîtresse (AUS : absent) */}
 
       <div aria-live="polite" aria-atomic="true">
         {meldung ? <p className={meldung.fehler ? "tb-fehler" : "tb-hinweis"} style={meldung.fehler ? undefined : { ...S.text, fontWeight: 700 }} data-cockpit-meldung="">{meldung.text}</p> : null}
@@ -398,6 +400,7 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
                 <li key={k.key} style={{ ...S.karte, ...S.spalte }} data-cockpit-karte="warten" data-quelle={k.quelle}>
                   <div style={S.zeile}><span aria-hidden="true" style={S.ic}>{netzIc(k.ic, li, { solo: true })}</span><p style={S.satz}>{k.satz}</p></div>
                   {k.anlass ? <p style={S.text}>{tt("Anlass")}: {k.anlass}</p> : null}
+                  {k.autopilotText ? <p style={S.text} data-cockpit-autopilot={k.autopilotGrund}>{tt(k.autopilotText)}</p> : null}
                   {k.kontext ? <p style={{ ...S.text, fontWeight: 700 }} data-cockpit-kontext="">{k.kontext}</p> : null}{/* M3 (08.12) : clé AN seulement (AUS : jamais de kontext) */}
                   {stufeChip(k.stufe)}
                   <p style={S.text}>{netzIc("✅ ", li)}{tt(k.jaFolge)}<br />{netzIc("✋ ", li)}{tt(k.neinFolge)}</p>
@@ -714,3 +717,4 @@ function ExpertenFalte({ onAuf }) {
     </Zp>
   );
 }
+import AutopilotKarte from "./AutopilotKarte.jsx"; import { AUTOPILOT_TEXT } from "../netzCockpit.js";   // Z1 AUTO-1214 (14.12) : la carte de l'autopilote (montée sous la clé seulement) — import en bas
