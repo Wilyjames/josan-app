@@ -16,7 +16,7 @@ import FunktionReglerKarte from "../../tagesbericht/components/FunktionReglerKar
 import SignalKanalKarte from "../../tagesbericht/components/SignalKanalKarte.jsx";
 import NetzPauseFragtKarte from "../../tagesbericht/components/NetzPauseFragtKarte.jsx";
 import { QUELLEN } from "../eineSeiteRueckbau/Erweitert.jsx";
-import { cockpitFuenfKarten, COCKPIT_FUENF_TEXT as T } from "./schalter.js";
+import { cockpitFuenfKarten, COCKPIT_FUENF_TEXT as T } from "./schalter.js"; import { VB_CSS } from "./VerbindungZeile.jsx";
 
 const CSS = `
 .zcf{display:flex;flex-direction:column;gap:var(--tbd-s4,1rem);padding:var(--tbd-s5,1.25rem);border:1px solid var(--tbd-line-weich,var(--linie));border-radius:var(--tbd-r-l,1rem);background:var(--tbd-card,var(--flaeche));min-width:0}
@@ -31,7 +31,7 @@ const CSS = `
 .zcf-breit{grid-column:1/-1}
 .zcf-rahmen{display:flex;flex-direction:column;gap:var(--tbd-s2,0.5rem);padding:var(--tbd-s4,1rem) var(--tbd-s5,1.25rem);border:1px solid var(--tbd-line-weich,var(--linie));border-radius:var(--tbd-r-l,1rem);background:var(--tbd-card,var(--flaeche));box-sizing:border-box}
 .zcf-rahmen>*{min-width:0;max-width:100%}
-`;
+${VB_CSS}`;
 
 /** Props : `ich` ({ drole }), `onFertig` (le rechargement du Cockpit après Pause, comme hier), `quellen` / `start` (bancs). */
 export default function CockpitFuenf({ ich = null, onFertig = undefined, quellen = QUELLEN, start = null } = {}) {
@@ -71,7 +71,7 @@ export default function CockpitFuenf({ ich = null, onFertig = undefined, quellen
       <div className="zcf-karten" data-cockpit-fuenf="">
         {karten.pause ? <div className="zcf-breit"><NetzPauseFragtKarte onFertig={onFertig} /></div> : null}
         {karten.steuerung && bereit ? <div className="zcf-breit zcf-rahmen"><NetzSteuerung modelle={daten.modelle} funktionen={daten.funktionen} startOffen /></div> : null}
-        {karten.verbindungen && bereit ? <div className="zcf-rahmen"><NetzVerbindungen modelle={daten.modelle} startOffen /></div> : null}
+        {karten.verbindungen && bereit ? <div className="zcf-rahmen"><NetzVerbindungen modelle={daten.modelle} startOffen premium /></div> : null}
         {karten.kanal ? <SignalKanalKarte startOffen /> : null}
         {karten.funktion && bereit ? <div className="zcf-breit"><FunktionReglerKarte modelle={daten.modelle} funktionen={daten.funktionen} laufend={daten.laufend} zuordnungen={daten.zuordnungen} heute={berlinTag(new Date())} steuerungRepo={steuerungRepository} startOffen /></div> : null}
       </div>

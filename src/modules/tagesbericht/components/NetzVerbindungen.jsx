@@ -17,10 +17,10 @@ import { istFehler } from "../repository.js";
 import { verbindungenRepository as VREPO } from "../netzVorschlaege.js";
 import { verbindungenSicht, verbindungArgs, verbindungFehler, verbindungErfolg, VERBINDUNG_TEXT } from "../netzVerbindungen.js";
 
-const GELESEN_NICHT = "Verbindungen konnten nicht geladen werden.";
+import { VB_PREMIUM, VbZeile } from "../../zwillingRegler/cockpitFuenf/VerbindungZeile.jsx"; const GELESEN_NICHT = "Verbindungen konnten nicht geladen werden.";   // HF-TEXTE premium (14.12) : la ligne d'une Verbindung au Cockpit (prop `premium` seulement)
 
 /** @param {{ modelle?: object[], repo?: object, start?: object[] | null, startOffen?: boolean, startGruppen?: string[] }} props */
-export default function NetzVerbindungen({ modelle = [], repo = VREPO, start = null, startOffen = false, startGruppen = [] } = {}) {
+export default function NetzVerbindungen({ modelle = [], repo = VREPO, start = null, startOffen = false, startGruppen = [], premium = false } = {}) {   // HF-TEXTE premium (14.12) : `premium` (Cockpit, zwilling:cockpit_fuenf_offen_1214) — « du », une ligne par Verbindung (défaut : l'écran d'hier)
   const basisId = useId();
   const [offen, setOffen] = useState(() => startOffen === true);
   const [gruppenOffen, setGruppenOffen] = useState(() => new Set(Array.isArray(startGruppen) ? startGruppen : []));
@@ -135,7 +135,7 @@ export default function NetzVerbindungen({ modelle = [], repo = VREPO, start = n
         {knoepfeDa && e.kannJa && frage === e.id ? (
           <div className="tb-ablauf-aktion" id={fragId} role="group" aria-label={`${tt("Bestätigen")}: ${e.id}`}
             onKeyDown={(ev) => { if (ev && ev.key === "Escape") abbrechen(e.id); }}>
-            <p className="tb-hinweis">{tt("Diese Verbindung darf dann Vorschläge machen. Nichts startet von allein: jeder Vorschlag wartet auf Ihr „Annehmen“.")}</p>
+            <p className="tb-hinweis">{tt(premium ? VB_PREMIUM.frage : "Diese Verbindung darf dann Vorschläge machen. Nichts startet von allein: jeder Vorschlag wartet auf Ihr „Annehmen“.")}</p>
             <button type="button" className="tb-knopf" data-verbindung-geste="bestaetigen" disabled={laeuft !== null} title={warten}
               onClick={() => entscheiden(e, "ja")}>{tt("Ja, Vorschlagen erlauben")}</button>{" "}
             <button type="button" className="tb-knopf" data-verbindung-geste="abbrechen" onClick={() => abbrechen(e.id)}>{tt("Abbrechen")}</button>
@@ -153,7 +153,7 @@ export default function NetzVerbindungen({ modelle = [], repo = VREPO, start = n
       </div>
       {offen ? (
         <div id={listeId}>
-          <p className="tb-hinweis">{tt("Hier entscheiden Sie, welche Verbindung des Netzes Vorschläge machen darf. Höchstens „Vorschlagen“: nichts startet von allein.")}</p>
+          <p className="tb-hinweis">{tt(premium ? VB_PREMIUM.satz : "Hier entscheiden Sie, welche Verbindung des Netzes Vorschläge machen darf. Höchstens „Vorschlagen“: nichts startet von allein.")}</p>
           <div aria-live="polite" aria-atomic="true">
             {gesperrt ? <p className="tb-fehler">{tt(VERBINDUNG_TEXT.kein_recht)}</p> : null}
             {meldung && !(gesperrt && meldung.text === tt(VERBINDUNG_TEXT.kein_recht))
@@ -171,8 +171,8 @@ export default function NetzVerbindungen({ modelle = [], repo = VREPO, start = n
             return (
               <div key={g.key} data-verbindung-gruppe={g.key}>
                 <div className="tb-ablauf-aktion">
-                  <button type="button" className="tb-knopf" aria-expanded={auf} aria-controls={gid} onClick={() => gruppeUmschalten(g.key)}>
-                    {tt(g.titel)} ({g.zahlen.alle} · {tt("erlaubt")} {g.zahlen.an} · {tt("offen")} {g.zahlen.offen} · {tt("aus")} {g.zahlen.aus})
+                  <button type="button" className={premium ? "zcf-vb-zeile" : "tb-knopf"} aria-expanded={auf} aria-controls={gid} onClick={() => gruppeUmschalten(g.key)}>
+                    {premium ? <VbZeile g={g} auf={auf} /> : <>{tt(g.titel)} ({g.zahlen.alle} · {tt("erlaubt")} {g.zahlen.an} · {tt("offen")} {g.zahlen.offen} · {tt("aus")} {g.zahlen.aus})</>}
                   </button>
                 </div>
                 {auf ? <ul className="tb-ablauf-schritte" id={gid}>{g.eintraege.map(eintrag)}</ul> : null}
