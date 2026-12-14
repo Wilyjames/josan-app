@@ -33,7 +33,9 @@ Module Projekte › un projet ouvert : section **« Dokumentation »** (après l
   (onglet du module) et KW à droite ; mobile : onglets sur une ligne, choix dessous. Puis la feuille (le document :
   en-tête de LETTRE logo / statut / Zeitraum…, chiffres clés, rubriques, signatures) et le pied (PDF, Drucken,
   Speichern). Feuille de style locale `components/projektDoku.css` (tout sous `.sec.pd`, `--fs-*`, aucun px hors 1px).
-- Avant « Speichern » : ajouts libres (Anmerkungen, Anweisungen) et zones de signature (fonction, 1 à 6).
+- Avant « Speichern » : ajouts libres (Anmerkungen, Anweisungen) et zones de signature (fonction, 1 à 6, et
+  **« Name des Koordinators »** facultatif : le coordinateur prévu, imprimé sur la ligne du PDF, montré en italique
+  sur la carte, PRÉ-REMPLI dans le pad et toujours modifiable par celui qui signe).
 - **Une seule version vivante** : tant qu'aucune signature n'est posée, l'écran montre le plan ACTUEL ; « Speichern »
   réécrit la même ligne (si le plan a bougé depuis, l'écran le dit et la signature attend un nouvel enregistrement).
 - **Signature** : pad (doigt ou souris, `SignaturPad`), nom en clair, fonction ; date et heure du SERVEUR. L'app ne
@@ -67,7 +69,8 @@ Module Projekte › un projet ouvert : section **« Dokumentation »** (après l
 **Signataires attendus** (ordre Z1, Q2) : les **coordinateurs de Baustelle** — Teamleiter / Einsatzleitung — une zone
 par coordinateur (fonction réglable, 1 à 6 zones). Le **nom saisi est libre** (en clair, 2 à 120 signes) : l'app ne le
 rapproche d'aucun compte ; le serveur garde en plus qui était connecté (`von`) et l'heure du serveur. Aucun droit neuf,
-aucune ligne W4.
+aucune ligne W4. Le nom PRÉVU par zone (`zonen[].name`, 0 à 120 signes) est une simple aide : le serveur
+ne valide que `zone`/`funktion` dans `zonen`, aucun changement de migration ; seul le nom saisi au pad fait foi.
 
 Serveur : lire = `projekte.select` ; écrire / signer = `projekte.select` ET (`schreiben.projekte` | `schreiben.nachtrag` |
 `schreiben.plan` | `baustellen.write`). Écran : `dokuRechte` (même règle, `rechteDienst.darf` + `rechtOderStandard`).
