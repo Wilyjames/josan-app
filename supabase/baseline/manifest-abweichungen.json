@@ -5383,6 +5383,12 @@
     "20261214120500": [
       "funktion:netz_autopilot_glocken_erloeschen()",
       "koerper:netz_autopilot_glocken_erloeschen()"
+    ],
+    "20261214120600": [
+      "funktion:netz_autopilot_bereich(p_ablauf text)",
+      "funktion:netz_autopilot_je_bereich(p_von timestamp with time zone, p_bis timestamp with time zone)",
+      "koerper:netz_autopilot_bereich(p_ablauf text)",
+      "koerper:netz_autopilot_je_bereich(p_von timestamp with time zone, p_bis timestamp with time zone)"
     ]
   },
   "jamais": {
