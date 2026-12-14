@@ -27,3 +27,7 @@ RES tickers serveur sous clé ; VERW garde-fou zwilling_ereignis_profile.
 ## PROD
 Rien posé ni allumé par DOK. Groupe 3 TERMINÉ par Z1 à 06:50:47Z (cmp IDENTIQUE f967c8e8…, carte 1580, 0 cloche à +5 min) : les 13 clés oubliées sont toutes an ; confirmé par Z1 (bus 4bda0fbd55), aucune vérification DOK requise. Plus aucun allumage en cours nulle part.
 En attente de la propriétaire : poses de hotfix-anzeige 8d41935037, josan-katalog 0ab7d1d462, Dokumentation (après FUSION) ; contrôle du 20.12 (contenu inconnu chez DOK).
+
+## Décisions de la propriétaire (dans la fenêtre DOK)
+- ~07:15Z · KOMM A3 (Weitergabe sans réponse) : « Le délai c'est 3 jours avec plusieurs cloches. » → acceptation automatique à 72 Std. ; rappels au destinataire à +24 / +48 Std. et préavis « in 24 Std. » ; cloche au destinataire et à l'expéditeur à l'acceptation ; réponse = chaîne arrêtée ; plafonds gardés. Transmis à AUTO-KOMM.
+- ~07:10Z · Poses en prod : « Oui fais les poses en prod avec le contrôle de paie. » → travail/DOK/POSE-1214.md.
