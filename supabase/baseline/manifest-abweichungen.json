@@ -5551,6 +5551,10 @@
       "spalte:geld_autopilot_vormerkung.ref",
       "spalte:geld_autopilot_vormerkung.von",
       "tabelle:geld_autopilot_vormerkung"
+    ],
+    "20261214170100": [
+      "funktion:tagesbericht_netz_ereignisse_psa()",
+      "koerper:tagesbericht_netz_ereignisse_psa()"
     ]
   },
   "jamais": {
