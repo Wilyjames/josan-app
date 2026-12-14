@@ -107,7 +107,7 @@ revoke all on table public.geld_autopilot_verlauf from public, anon, authenticat
 grant select on table public.geld_autopilot_verlauf to authenticated;
 drop policy if exists geld_autopilot_verlauf_lesen on public.geld_autopilot_verlauf;
 create policy geld_autopilot_verlauf_lesen on public.geld_autopilot_verlauf for select to authenticated
-  using (public.authorize('kraftstoff.bearbeiten') or public.authorize('sonder.vollzugriff'));
+  using ((select public.authorize('kraftstoff.bearbeiten') as w) or (select public.authorize('sonder.vollzugriff') as w));
 comment on table public.geld_autopilot_verlauf is
   'AUTO-GELD (14.12.2026) : Spur jeder automatischen Geste des Geld-Autopiloten (und jedes Einspruchs), nie gelöscht.';
 
@@ -124,7 +124,7 @@ revoke all on table public.geld_lexoffice_einspruch from public, anon, authentic
 grant select on table public.geld_lexoffice_einspruch to authenticated;
 drop policy if exists geld_lexoffice_einspruch_lesen on public.geld_lexoffice_einspruch;
 create policy geld_lexoffice_einspruch_lesen on public.geld_lexoffice_einspruch for select to authenticated
-  using (public.authorize('kraftstoff.bearbeiten') or public.authorize('sonder.vollzugriff'));
+  using ((select public.authorize('kraftstoff.bearbeiten') as w) or (select public.authorize('sonder.vollzugriff') as w));
 comment on table public.geld_lexoffice_einspruch is
   'AUTO-GELD (14.12.2026) : Einspruch gegen die automatische Lexoffice-Freigabe einer Einheit (aufgehoben_am statt Löschen).';
 
@@ -139,7 +139,7 @@ revoke all on table public.geld_lexoffice_hinweis from public, anon, authenticat
 grant select on table public.geld_lexoffice_hinweis to authenticated;
 drop policy if exists geld_lexoffice_hinweis_lesen on public.geld_lexoffice_hinweis;
 create policy geld_lexoffice_hinweis_lesen on public.geld_lexoffice_hinweis for select to authenticated
-  using (public.authorize('kraftstoff.bearbeiten') or public.authorize('sonder.vollzugriff'));
+  using ((select public.authorize('kraftstoff.bearbeiten') as w) or (select public.authorize('sonder.vollzugriff') as w));
 create table if not exists public.geld_lexoffice_frist (
   lexoffice_id bigint primary key,
   frist_ab     timestamptz not null
@@ -149,7 +149,7 @@ revoke all on table public.geld_lexoffice_frist from public, anon, authenticated
 grant select on table public.geld_lexoffice_frist to authenticated;
 drop policy if exists geld_lexoffice_frist_lesen on public.geld_lexoffice_frist;
 create policy geld_lexoffice_frist_lesen on public.geld_lexoffice_frist for select to authenticated
-  using (public.authorize('kraftstoff.bearbeiten') or public.authorize('sonder.vollzugriff'));
+  using ((select public.authorize('kraftstoff.bearbeiten') as w) or (select public.authorize('sonder.vollzugriff') as w));
 comment on table public.geld_lexoffice_frist is
   'AUTO-GELD (14.12.2026) : letzte sachliche Änderung einer Lexoffice-Einheit (erneute Prüfung, Betrag, Belege, Datum …) — ab hier läuft die Einspruchsfrist neu.';
 
