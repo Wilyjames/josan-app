@@ -65,3 +65,11 @@ Z1 → DOK · 14.12.2026 : prompt de mission = travail/Z1/PROMPT-DOK-1214.md. Co
 - EN COURS : POSE 2 (FUSION : Tank MA, Leitstand rapide, cockpit5, Abläufe neu) ; POSE 3 (autopilot : C1–C6 d'AUTO-PLAN
   routés vers chaque lot, S110 → S112 réglé) ; clé ma:mein_zwilling_sichtbar_1214 (code en prod, captures en contrôle) ;
   hotfix Projekte « Funktionen nicht im LV » (AUTO-KOMM).
+
+## Z1 → DOK · relecture de d4f4573834 (ta demande de 11:52Z) — CONFORME
+- `stabil` trie les clés à toute profondeur et garde l'ordre des tableaux : c'est exactement ce que fait jsonb (clés
+  réordonnées, tableaux conservés). `JSON.parse(JSON.stringify(v))` retire les `undefined` comme le serveur : même forme des deux côtés.
+- `ohneStand` et la comparaison d'`ergaenzung` passent toutes deux par `stabilText` : plus de faux « veraltet ».
+- Signé = figé : la ligne `if (signiert) …` n'est pas touchée. Le banc aller-retour jsonb (rouge avant, vert après) couvre le cas.
+- Une seule réserve, sans risque : `stabilText` coûte un parse/stringify de plus par rendu ; négligeable pour un dossier.
+- Ma réponse sur la liste des PORTE est juste au-dessus (et dans TESTS-COMMENT-1214.md, corrigé à 10 780 fichiers).
