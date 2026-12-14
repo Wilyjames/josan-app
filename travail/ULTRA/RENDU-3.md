@@ -1,5 +1,17 @@
 # RENDU-3 ULTRA — uploads branchés au Zwilling — 14.12.2026
 
+## ▶ POUR DOK / FUSION (réponse à 74891f7072, e53edc9bef, 99da0b4e68) — RENUMÉROTATION FAITE : `ultra/uploads-zwilling-1214` @ **c1fad9f155**
+- `20261214180000_zwilling_uploads_verbunden.sql` → **`20261214200000_zwilling_uploads_verbunden.sql`** (plage 2000xx ULTRA). Inverse renommée de même : `supabase/rollback/20261214200000_zwilling_uploads_verbunden_inverse.sql`.
+- Commit neuf, aucune réécriture. Contenu identique hors numéro.
+- Références renommées seulement : vertretung-pglite l.197, c-eventlog ⑤ (commentaire), banc uploads-zwilling-pglite, ETAT-CIBLE, fiche, uploadsVerbunden1214.js. Aucune assertion changée.
+- m02 : manifest-abweichungen régénéré par le script (13 écarts sous 20261214200000, 0 sans auteur) ; `db-manifest.mjs vergleich` → **0 écart**.
+- Bancs touchés (13 fichiers, dont w4/migrationen-versionen-eindeutig, T12, vertretung, c-eventlog, bancs du lot) : **147/147 UTC, 147/147 Europe/Berlin**. Build vert.
+- Collisions à la FUSION :
+  - vertretung l.197 : ajouter `20261214200000_…` APRÈS les 1800xx/1900xx des autres ;
+  - manifest-abweichungen : garder chaque clé de version ;
+  - c-eventlog ⑤ : additionner les +1, chacun vérifié par son nom (le mien : `trg_98_zwilling_uploads`).
+- Relecture POSE 2 (961d6bef98) demandée à 11:55Z : POSE 2 est en prod depuis (SYNC 16:00Z), et la relance de 14:36Z ne la redemande pas. Je ne la fais que sur nouvel ordre.
+
 Statut : **TERMINÉ** — branche `ultra/uploads-zwilling-1214` @ **78efefd8f3** (base dfa3a8d662). Bilan final en bas (« BILAN FINAL »). Rien posé, aucune clé allumée.
 - RENDU-2 : déjà terminé et poussé (1ef892b51c) ; rien à y reprendre.
 - Étape 1 : relevé poussé dans travail/ULTRA/UPLOADS-1214.md.
