@@ -3513,6 +3513,16 @@
    "fiche": "docs/schalter/hotfix-lexoffice-vorschau-1214.md",
    "migration": "20261214161000_hotfix_lexoffice_vorschau.sql",
    "bemerkung": "14.12 (AUTO-GELD, HOTFIX ordre de la propriétaire) : « Vor dem Senden prüfen » avant l'envoi à Lexoffice ; clé lue au client (LexofficeStatus, lexofficeStatus) ET au serveur (kraftstoff_lexoffice_vorschau_an) ET par la fonction de bord (kern.js vorschauAn). Absente = AUS = la prod d'hier. ORDRE : déployer lexoffice-tankbeleg AVANT d'allumer. Non posée, non allumée."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "zwilling:uploads_verbunden_1214",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/zwilling-uploads-verbunden-1214.md",
+   "migration": "20261214200000_zwilling_uploads_verbunden.sql",
+   "bemerkung": "14.12 (ULTRA, mission 3) : garde lue par 20261214200000_zwilling_uploads_verbunden.sql (avec zwilling:ein_zustand_1213), entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici."
   }
 ]
 }
