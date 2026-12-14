@@ -257,8 +257,11 @@ revoke all on function public.geld_lexoffice_freigabe_um(public.kraftstoff_lexof
 -- le destinataire : le profil Kraftstoff, la GF s'il n'a aucun titulaire ----------------------------------------
 create or replace function public.geld_autopilot_empfaenger()
 returns text language sql stable security definer set search_path = '' as $$
+  -- un titulaire Kraftstoff = un destinataire de la cloche « dispo:kraftstoff » que la règle de la maison retient pour ce
+  -- profil (zwilling_hp_konten : Träger choisi → profil principal → secondaire) ; jamais `.drole =` lu en direct (garde
+  -- hotfix-profil-1213-transversal ①). Sans titulaire : la GF.
   select case when exists (select 1 from public.glocke_empfaenger('dispo:kraftstoff') g
-                             join public.profiles p on p.id = g where p.drole = 'kraftstoff')
+                             where g = any (public.zwilling_hp_konten('kraftstoff')))
               then 'dispo:kraftstoff' else 'dispo:chefin' end
 $$;
 revoke all on function public.geld_autopilot_empfaenger() from public, anon, authenticated, service_role;
