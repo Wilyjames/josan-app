@@ -1,42 +1,47 @@
-# ULTRA · mission 3 (14.12.2026) — VRAI TRAVAIL : contre-épreuve + correctifs du pilote automatique d'AUTO
+# ULTRA · mission 3 (14.12.2026, remplacée 08:45Z) — TRAVAIL DE CONSTRUCTION PROFOND : tous les uploads branchés au Zwilling
 
-Ordre de la propriétaire : « donne-lui du travail, pas seulement de la lecture ». Durée visée : 1 heure.
-Si ta mission 2 (RENDU-2.md) n'est pas encore écrite : fais-la d'abord, court (15 min max), puis celle-ci.
+Ordre de la propriétaire : « un travail profond, pas seulement de la lecture ». Objectif de la propriétaire :
+« tous les uploads et tout soit interconnecté… voir le jumeau numérique actif dans son plein potentiel ».
+Durée : tout ce que ton usage permet. Pousse souvent, pour qu'aucun travail ne se perde.
+(RENDU-2, déjà commencé : termine-le en 10 min au plus, puis passe ici.)
 
-## Ce qui est à éprouver
-Branche `z1/autopilot-1214` @ 23e075283e (base prod dfa3a8d662) — fenêtre AUTO :
-- 20261214120000 clé maîtresse + lecteur (autopilot_an / autopilot_tx), client src/lib/autopilot/autopilot.js
-- 20261214120100 Netz (toutes classes sauf paie au niveau du réglage)
-- 20261214120200 Selbstständigkeit 1–5 : UN seul réglage versionné (global 4, projekte 2), une seule échelle (autonomie_stufe, eine_hand, autopilot_an/tx lisent le même niveau), plus de 23P01 sous la clé
-- 20261214120300 Mein Zwilling (Signale par profil, étapes paie/geld en titre seul)
-- lot 3b écran « Wie selbstständig arbeitet dein Zwilling? » (cinq choix, un seul Ja)
-Inverses dans supabase/rollback/. Inventaire : docs/autopilot/AUTO-1214-INVENTAR.md.
+## ATTENTION — ne rien reprogrammer qui existe déjà
+Beaucoup de choses sont déjà branchées en prod (dfa3a8d662). La propriétaire refuse qu'on refasse ce qui marche.
+Tu branches seulement ce qui MANQUE, et tu passes par les mécanismes existants : zwilling_fakten / état unique
+(zwilling:ein_zustand_1213), signaux du Netz (src/lib/zwilling/drahtVorschlaege.js, netzKern.gen.json), lignes de
+zwilling_katalog. Pas de deuxième moteur, pas de nouveau ticker. Concept : docs/ZWILLING-1213/KONZEPT-ZWILLING-1213.md
+(branche m3/zwilling-konzept-1213), ch. 7 (« une seule main »), ch. 13 (propagation).
 
-## Décisions de la propriétaire (font loi)
-- Option B : plus d'exigence de « gemessener Verlauf » ; niveau 4 tout de suite, SAUF paie et Projekte.
-- Paie : toujours niveau 1, jamais promue, rien d'automatique. Projekte : rien d'automatique (52 lignes).
-- Un seul réglage 1–5, un seul « Ja », aucun paramètre d'expert.
-- Lexoffice : Freigabe automatique après 24 h, avec droit d'opposition de 3 jours.
-- Actions client et irréversibles : avec avertissement.
+## Étape 1 — relevé (30 min max), sur dfa3a8d662
+Chaque endroit où l'on charge un fichier (input file, caméra, glisser-déposer, Storage upload, Edge Function) :
+Tankbeleg, Rechnung, Lieferschein, LV/GAEB, Aufmaß, Bautagebuch-Foto, Nachweis/Zertifikat, Führerschein, TÜV,
+Einweisung, Dokumente MA, Checkliste/Kontrolle QM, Mietvertrag, etc.
+Pour chacun : fichier:ligne, ce qu'il crée en base, et s'il atteint déjà le Zwilling (quel fait, quel signal,
+quelle ligne du catalogue), avec la preuve (fichier:ligne). Écris le tableau dans travail/ULTRA/UPLOADS-1214.md
+sur coord/bus-1111 et pousse-le AVANT de coder.
 
-## Ton travail (code, sur TA branche)
-1. Crée `ultra/autopilot-epreuve-1214` à partir de 23e075283e. Pousse seulement cette branche (et ton RENDU sur le bus).
-2. Écris des bancs PGlite/vitest qui PROUVENT, sous la clé maîtresse AN :
-   a. aucune ligne modul lohn ni ancre de paie (lohn_ist_abweichung, monat_nicht_abschliessbar, lohn_abrechnung_ungesehen, abwesenheit_offen) ne dépasse zwilling_autonomie_grenze, quel que soit le choix 1–5, Ja compris ;
-   b. aucune des 52 lignes Projekte ne s'exécute seule, même au choix 5 ;
-   c. geld ne dépasse jamais la grenze 3 ;
-   d. un seul Ja met autonomie_stufe, zwilling_eine_hand_netz et autopilot_an/tx au MÊME niveau, dans les deux sens (monter puis redescendre à 1) ;
-   e. clé AUS ⇒ résultat identique à l'octet à la prod dfa3a8d662 (grille Netz + catalogue) ; inverse appliquée ⇒ identique ;
-   f. un non-GF ne peut rien régler ;
-   g. aucune des clés interdites n'est lue comme allumée ni allumée.
-3. Pour chaque banc ROUGE : garde le banc, écris le correctif minimal sur ta branche (migration corrigée = NOUVELLE migration 2026121412xxxx au-dessus, jamais réécrire celles d'AUTO), banc VERT.
-4. Tous tes bancs + les bancs autopilot existants : TZ=UTC ET TZ=Europe/Berlin. Build vert.
-5. Écris `travail/ULTRA/RENDU-3.md` sur `coord/bus-1111` : pour a–g VERT/ROUGE→corrigé, sha, nombres de tests, fichiers touchés. Même partiel si ton usage s'épuise : pousse ce qui est fait, et écris ce qui reste.
+## Étape 2 — construire, pour chaque upload NON branché
+Branche `ultra/uploads-zwilling-1214` depuis dfa3a8d662, tout sous UNE clé neuve `zwilling:uploads_verbunden_1214`
+(AUS par défaut ; AUS = comportement identique à la prod, prouvé par banc).
+- l'upload produit son fait dans l'état unique (qui, quoi, quel objet : Baustelle / Schicht / MA / Fahrzeug / Projekt) ;
+- le fait se propage par le chemin existant (ch. 13) : signal Netz → Ablauf / étape suivante / ligne du catalogue,
+  au profil de métier (ch. 10), et déclenche ce qui attendait ce document (ex. Nachweis reçu → l'étape « Nachweis
+  fehlt » se ferme ; Tankbeleg reçu → le rappel « Fehlender Tankbeleg » s'arrête) ;
+- migration neuve 20261214180xxx + inverse dans supabase/rollback/, additive seulement ;
+- bancs : pour chaque upload branché, un banc rouge avant / vert après ; PGlite pour le serveur ;
+  TZ=UTC ET TZ=Europe/Berlin ; build vert ; captures 390 et 1440 si un écran change.
+Exclus : tout ce qui touche la paie (Lohn, Abrechnung, Stundenzettel pour la paie) ; tout contenu de santé
+(AU-Bescheinigung, Krankmeldung : rien, la clé santé reste éteinte) ; Projekte reste humain (le fait peut être
+montré, aucune action automatique).
+
+## Étape 3 — rendu
+travail/ULTRA/RENDU-3.md sur coord/bus-1111 : uploads trouvés / déjà branchés / branchés par toi / laissés (raison),
+sha, bancs (nombres UTC et Berlin), fichiers touchés. Même partiel si ton usage s'épuise.
 
 ## Règles DURES
 - paie intouchable : lohn.js, lohnsaetze.js, src/lib/lohn*, src/modules/lohn/**, AbwesenheitenView.jsx — aucune ligne.
 - App.jsx et AssistentFrage.jsx : aucune ligne ajoutée. Ne touche pas au bloc WORTLAUT 489.
-- Pas de <select>, pas de type date/time, pas de px sauf 1px ; textes à l'écran en allemand.
+- Pas de <select>, pas de type date/time, pas de px sauf 1px ; textes à l'écran en allemand, jamais de message technique brut.
 - Aucun nom réel, aucun secret ; données inventées marquées « (erfunden) ».
 - Jamais git add -A ni git add . ; pas de stash, pas de --no-verify, pas de force-push, pas de PR, pas de merge.
 - Rien en staging ni en prod, aucune clé allumée : seule DOK pose.
