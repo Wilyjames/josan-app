@@ -14,3 +14,9 @@ Statut : **commencé**.
 - `ultra/uploads-zwilling-1214` @ 4ff83cce13 : ETAT-CIBLE (clé zwilling:uploads_verbunden_1214), fiche docs/schalter/zwilling-uploads-verbunden-1214.md, vertretung-pglite connaît la migration (24/24 UTC + Berlin).
 - `ultra/uploads-zwilling-1214` @ c1bd908079 : LN déposé depuis le Plan du MA (MaPlan.jsx upLn) → Glocke `ln_eingereicht` (Draht R03 → ln_anforderung#3) + fermeture de l'Anforderung, par les portes EXISTANTES (`meldeEingereicht` exportée telle quelle, `lnAnforderungSchliessen`). Banc client rouge (module absent) → vert 4/4.
 - En cours : bancs voisins (143 fichiers qui citent MaPlan / ln/repository / zwillingZustand), puis build.
+- Correction (précision de la propriétaire) : le Führerschein n'est PAS déposé en fichier, et ce n'est pas un manque.
+  - L'app garde sa date d'expiration `gueltigBis` (fuhrpark/repository.js:1110-1131, `fuehrerscheinSetzen`).
+  - Cette date alimente déjà `fuehrerscheinLaeuftAb` (fuhrpark/hooks.js:150-155, lib/vorschau/fuhrpark.js), donc la règle Kompass **fuehrerschein_laeuft_ab**.
+  - Elle propose aussi la Kette **erneuerung_fuehrerschein** (lib/ketten/erneuerung.js:117).
+  - Une nouvelle date saisie ferme le fait à la mesure suivante.
+  - → classé **déjà branché (par la date)**. Rien à construire.
