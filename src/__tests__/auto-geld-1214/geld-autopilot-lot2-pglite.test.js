@@ -50,8 +50,8 @@ const NEU = ["geld_autopilot_darf", "geld_autopilot_vormerken", "geld_autopilot_
 const fnMd5 = async () => Object.fromEntries((await q(`select p.oid::regprocedure::text f, md5(p.prosrc) m from pg_proc p
   join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public'
    and (p.proname like 'kraftstoff\\_lexoffice\\_%' or p.proname like 'kosten\\_zuordnung\\_%' or p.proname = any($1)) order by 1`,
-[["geld_autopilot_an", "geld_autopilot_einspruch_stunden", "geld_lexoffice_auto_reif", "geld_lexoffice_auto_freigeben",
-  "geld_lexoffice_einspruch_setzen", "geld_autopilot_heute"]])).map((r) => [r.f, r.m]));
+[["geld_autopilot_an", "geld_lexoffice_frist_stunden", "geld_lexoffice_auto_reif", "geld_lexoffice_freigabe_um", "geld_autopilot_empfaenger",
+  "geld_autopilot_glocke", "geld_lexoffice_auto_freigeben", "geld_lexoffice_einspruch_setzen", "geld_autopilot_heute"]])).map((r) => [r.f, r.m]));
 
 let HIER;
 beforeAll(async () => {

@@ -1,15 +1,18 @@
 // ============================================================
-//  AUTO-GELD (Z1, 14.12.2026) · 20261214160000 — la Freigabe Lexoffice des Tankbelege part seule après le délai d'Einspruch.
+//  AUTO-GELD (Z1, 14.12.2026) · 20261214160000 — la Freigabe Lexoffice des Tankbelege part seule, AVEC AVERTISSEMENT,
+//  après 3 jours d'opposition (décision de la propriétaire, 14.12, relayée par DOK).
 //  Monde = toutes les migrations + seed (droits de prod) ; la nôtre jouée à part pour mesurer avant / après. DONNÉES INVENTÉES.
 //   ① posée : rejouable, definer + search_path '', aucune fonction kraftstoff_lexoffice_* redéfinie, aucun DELETE, rien de paie
 //   ② clés AUS (aucune, une seule des deux) : passage {lauf:"aus"}, carte {an:false}, Einspruch 55000, rien ne bouge
 //   ③ clés AN, Lexoffice AUS → {lauf:"lexoffice_aus"}
-//   ④ clés AN : seule l'unité dont le délai (24 Std.) est passé, sans Einspruch, sans pruefen_grund, non retirée, part ;
-//     trace « automatisch » ; UNE cloche par jour au profil Kraftstoff seulement ; rejeu = rien
-//   ⑤ Einspruch : droits (MA, Lohn → 42501), pendant le délai, levée → part au passage suivant ; trop tard → 55000
-//   ⑥ délai lu au Netz (einspruch_stunden = 48) ; vérification d'avance allumée : jamais avant un Abgleich sans trouvaille
-//   ⑦ plafond 25 par passage ; carte = nombres seulement
-//   ⑧ inverse : fonctions retirées, tables et lignes gardées ; re-aller
+//   ④ l'avertissement part AVANT : une unité qui entre est annoncée (« Wird in 3 Tagen … — Einspruch möglich ») au profil
+//     Kraftstoff ; plusieurs unités = UNE cloche par jour ; arrivée après la cloche du jour = annoncée le lendemain
+//   ⑤ 71 Std. rien, 72 Std. Freigabe (trace « automatisch », cloche « freigegeben » une fois par jour) ; jamais sans annonce
+//   ⑥ Einspruch à 50 Std. bloque ; droits (MA, Lohn, anon → 42501) ; levée → part ; trop tard → 55000 ; la carte le liste
+//   ⑦ dernier préavis 24 Std. avant, dans la cloche du jour ; plafond 3 cloches par destinataire et par jour ; GF sans titulaire
+//   ⑧ délai propre (72 Std.), pas celui du Netz ; vérification d'avance allumée : jamais avant un Abgleich sans trouvaille
+//   ⑨ plafond 25 par passage ; carte = nombres + liste (heure de Freigabe), aucun nom, aucun montant
+//   ⑩ inverse : fonctions retirées, tables et lignes gardées ; re-aller
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
@@ -45,9 +48,10 @@ async function als(k, sql, p) {
 const schalter = (o) => q(`insert into public.app_config (key, value) values ('read_from', $1::jsonb)
   on conflict (key) do update set value = public.app_config.value || excluded.value`, [JSON.stringify(o)]);
 const ohne = (...k) => q("update public.app_config set value = value - $1::text[] where key = 'read_from'", [k]);
-const lauf = async () => (await eins("select public.geld_lexoffice_auto_freigeben(now()) r")).r;
-const NEU = ["geld_autopilot_an", "geld_autopilot_einspruch_stunden", "geld_lexoffice_auto_reif", "geld_lexoffice_auto_freigeben",
-  "geld_lexoffice_einspruch_setzen", "geld_autopilot_heute"];
+const lauf = async (tage = 0) => (await eins("select public.geld_lexoffice_auto_freigeben(now() + make_interval(days => $1::int)) r", [tage])).r;
+const NEU = ["geld_autopilot_an", "geld_lexoffice_frist_stunden", "geld_lexoffice_auto_reif", "geld_lexoffice_freigabe_um", "geld_autopilot_empfaenger",
+  "geld_autopilot_glocke", "geld_lexoffice_auto_freigeben", "geld_lexoffice_einspruch_setzen", "geld_autopilot_heute"];
+const TABELLEN = ["geld_autopilot_verlauf", "geld_lexoffice_einspruch", "geld_lexoffice_hinweis"];
 const fnMd5 = async () => Object.fromEntries((await q(`select p.oid::regprocedure::text f, md5(p.prosrc) m from pg_proc p
   join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname like 'kraftstoff\\_lexoffice\\_%' order by 1`)).map((r) => [r.f, r.m]));
 
@@ -62,6 +66,10 @@ async function zeile(x = {}) {
   [id, x.status || "wartet_freigabe", x.alter ?? 25, x.zurueckgezogen_am || null, x.pruefen_grund || null, x.abgleich_am || null, x.treffer ?? null]);
   return id;
 }
+/** l'annonce faite il y a `h` heures (comme si la cloche était partie à l'entrée) */
+const gewarnt = (id, h) => q(`insert into public.geld_lexoffice_hinweis (lexoffice_id, gewarnt_am)
+  select b.id, now() - make_interval(hours => $2::int) from public.kraftstoff_lexoffice_belege b where b.beleg_id = $1
+  on conflict (lexoffice_id) do update set gewarnt_am = excluded.gewarnt_am`, [id, h]);
 const st = async (id) => eins("select status, betrag_gesendet::text b, freigegeben_von v, freigegeben_am is not null f from public.kraftstoff_lexoffice_belege where beleg_id = $1", [id]);
 const leer = async () => {
   if ((await eins("select to_regclass('public.geld_lexoffice_einspruch') r")).r) {
@@ -69,7 +77,8 @@ const leer = async () => {
   }
   await q("update public.kraftstoff_lexoffice_belege set status = 'verworfen' where beleg_id like 'ag-%' and status = 'wartet_freigabe'");
 };
-const glocken = () => q("select an, count(*)::int n from public.notifications where typ = 'geld_autopilot_lexoffice' group by an order by an");
+const glocken = (typ = "geld_autopilot_lexoffice") => q("select an, count(*)::int n from public.notifications where typ = $1 group by an order by an", [typ]);
+const HINWEIS = "geld_autopilot_lexoffice_hinweis";
 
 let HIER;
 beforeAll(async () => {
@@ -78,7 +87,7 @@ beforeAll(async () => {
 }, 900_000);
 afterAll(async () => { await db?.close(); });
 
-describe("AUTO-GELD · 20261214160000 · Lexoffice-Freigabe automatisch", () => {
+describe("AUTO-GELD · 20261214160000 · Lexoffice-Freigabe automatisch, mit Ankündigung, 3 Tage Einspruch", () => {
   let pose = "absente";
   beforeAll(async () => { if (MIG) pose = await ex(MIG); });
 
@@ -88,12 +97,13 @@ describe("AUTO-GELD · 20261214160000 · Lexoffice-Freigabe automatisch", () => 
     expect(await fnMd5()).toEqual(HIER);
     const p = await q(`select p.proname, p.prosecdef d, p.proconfig c from pg_proc p join pg_namespace n on n.oid = p.pronamespace
       where n.nspname = 'public' and p.proname = any($1)`, [NEU]);
-    expect(p.length).toBe(6);
+    expect(p.length).toBe(NEU.length);
     for (const r of p) expect([r.proname, r.d, r.c]).toEqual([r.proname, true, ['search_path=""']]);
     const sauber = MIG.replace(/--[^\n]*/g, "");
     expect(sauber).not.toMatch(/\bdelete\s+from\b/i);
     expect(sauber).not.toMatch(/\blohn/i);
-    for (const t of ["geld_autopilot_verlauf", "geld_lexoffice_einspruch"]) {
+    expect(sauber).not.toMatch(/netz_motor/i);
+    for (const t of TABELLEN) {
       const r = await eins(`select c.relrowsecurity rls, has_table_privilege('anon', 'public.${t}', 'select') anon,
         has_table_privilege('authenticated', 'public.${t}', 'insert') ins, has_table_privilege('authenticated', 'public.${t}', 'update') upd,
         (select count(*)::int from public.tabellen_klassen k where k.tabelle = $1) kl
@@ -101,6 +111,7 @@ describe("AUTO-GELD · 20261214160000 · Lexoffice-Freigabe automatisch", () => 
       expect(r, t).toEqual({ rls: true, anon: false, ins: false, upd: false, kl: 1 });
     }
     for (const [f, auth] of [["geld_lexoffice_auto_freigeben(timestamptz)", false], ["geld_autopilot_an()", false],
+      ["geld_autopilot_glocke(text,text,text,text,timestamptz)", false], ["geld_lexoffice_frist_stunden()", false],
       ["geld_lexoffice_einspruch_setzen(text,text,boolean)", true], ["geld_autopilot_heute()", true]]) {
       expect(await eins(`select has_function_privilege('anon', 'public.${f}', 'execute') a, has_function_privilege('authenticated', 'public.${f}', 'execute') u,
         has_function_privilege('service_role', 'public.${f}', 'execute') s`), f).toEqual({ a: false, u: auth, s: false });
@@ -111,7 +122,7 @@ describe("AUTO-GELD · 20261214160000 · Lexoffice-Freigabe automatisch", () => 
     expect(pose, MIG_F).toBe("ok");
     await schalter({ [LEX]: "an" });
     await leer();
-    const a = await zeile({ alter: 30 });
+    const a = await zeile({ alter: 80 });
     for (const k of [{}, { [GELD]: "an" }, { [MEISTER]: "an" }, { [GELD]: "an", [MEISTER]: "aus" }]) {
       await ohne(GELD, MEISTER);
       if (Object.keys(k).length) await schalter(k);
@@ -121,58 +132,92 @@ describe("AUTO-GELD · 20261214160000 · Lexoffice-Freigabe automatisch", () => 
     }
     expect((await st(a)).status).toBe("wartet_freigabe");
     expect(await glocken()).toEqual([]);
+    expect(await glocken(HINWEIS)).toEqual([]);
+    expect((await eins("select count(*)::int n from public.geld_lexoffice_hinweis")).n).toBe(0);
     await ohne(GELD, MEISTER);
   });
 
   it("③ clés AN, Lexoffice AUS → lexoffice_aus, rien ne bouge", async () => {
     await schalter({ [GELD]: "an", [MEISTER]: "an", [LEX]: "aus" });
     await leer();
-    const a = await zeile({ alter: 30 });
+    const a = await zeile({ alter: 80 });
     expect(await lauf()).toEqual({ lauf: "lexoffice_aus" });
     expect((await st(a)).status).toBe("wartet_freigabe");
+    expect(await glocken(HINWEIS)).toEqual([]);
     await schalter({ [LEX]: "an" });
   });
 
   describe("clés AN", () => {
     beforeAll(async () => { await schalter({ [GELD]: "an", [MEISTER]: "an", [LEX]: "an" }); });
 
-    it("④ seule l'unité mûre part ; trace automatisch ; une cloche au profil Kraftstoff ; rejeu = rien", async () => {
+    it("④ l'avertissement part avant ; plusieurs unités = une cloche ; arrivée après la cloche du jour = le lendemain", async () => {
       await leer();
-      const reif = await zeile({ alter: 25 });
-      const jung = await zeile({ alter: 1 });
-      const pruefen = await zeile({ alter: 30, pruefen_grund: "betrag_geaendert" });
-      const weg = await zeile({ alter: 30, zurueckgezogen_am: new Date().toISOString() });
-      const ein = await zeile({ alter: 30 });
-      expect(await als("kraftstoff", "select (public.geld_lexoffice_einspruch_setzen($1) ->> 'einspruch') r", [ein])).toBe("true");
+      const a = await zeile({ alter: 1 });
+      const b = await zeile({ alter: 2 });
+      const pruefen = await zeile({ alter: 1, pruefen_grund: "betrag_geaendert" });
       const r = await lauf();
-      expect(r).toEqual({ lauf: "gelaufen", einspruch_stunden: 24, freigegeben: 1, glocken: r.glocken });
-      expect(r.glocken).toBeGreaterThan(0);
-      expect(await st(reif)).toEqual({ status: "wartet", b: "41.70", v: null, f: true });
-      for (const x of [jung, pruefen, weg, ein]) expect((await st(x)).status, x).toBe("wartet_freigabe");
-      const v = await q("select art, automatisch, grund, von from public.geld_autopilot_verlauf where ref = $1", [reif]);
+      expect(r).toMatchObject({ lauf: "gelaufen", frist_stunden: 72, angekuendigt: 2, erinnert: 0, freigegeben: 0 });
+      expect(r.hinweis_glocken).toBeGreaterThan(0);
+      const g = await q("select an, titel, text from public.notifications where typ = $1", [HINWEIS]);
+      expect([...new Set(g.map((x) => x.an))]).toEqual(["dispo:kraftstoff"]);
+      expect(g.length, "une cloche par destinataire").toBe(r.hinweis_glocken);
+      expect(g[0].titel).toBe("Tankbelege: automatische Freigabe an Lexoffice");
+      expect(g[0].text).toContain("Neu in der Frist: 2 Tankbeleg(e). Wird in 3 Tagen automatisch an Lexoffice freigegeben — Einspruch möglich.");
+      expect(g[0].text).not.toMatch(/€|\d+,\d\d|ag-/);
+      const h = await q("select b.beleg_id from public.geld_lexoffice_hinweis h join public.kraftstoff_lexoffice_belege b on b.id = h.lexoffice_id where b.beleg_id = any($1) order by 1", [[a, b, pruefen]]);
+      expect(h.map((x) => x.beleg_id)).toEqual([a, b].sort());
+      const spaet = await zeile({ alter: 0 });
+      const r2 = await lauf();
+      expect(r2).toMatchObject({ angekuendigt: 1, hinweis_glocken: 0, freigegeben: 0 });
+      expect((await glocken(HINWEIS))[0].n, "toujours une seule cloche aujourd'hui").toBe(r.hinweis_glocken);
+      expect((await q("select 1 from public.geld_lexoffice_hinweis h join public.kraftstoff_lexoffice_belege b on b.id = h.lexoffice_id where b.beleg_id = $1", [spaet])).length).toBe(0);
+      const r3 = await lauf(1);
+      expect(r3).toMatchObject({ angekuendigt: 1, freigegeben: 0 });
+      expect(r3.hinweis_glocken).toBeGreaterThan(0);
+      expect((await q("select 1 from public.geld_lexoffice_hinweis h join public.kraftstoff_lexoffice_belege b on b.id = h.lexoffice_id where b.beleg_id = $1", [spaet])).length).toBe(1);
+    });
+
+    it("⑤ 71 Std. rien, 72 Std. Freigabe ; trace ; cloche « freigegeben » une fois par jour ; jamais sans annonce", async () => {
+      await leer();
+      const a71 = await zeile({ alter: 71 }); await gewarnt(a71, 71);
+      const a72 = await zeile({ alter: 72 }); await gewarnt(a72, 72);
+      const stumm = await zeile({ alter: 90 });
+      const r = await lauf();
+      expect(r).toMatchObject({ frist_stunden: 72, freigegeben: 1 });
+      expect(await st(a72)).toEqual({ status: "wartet", b: "41.70", v: null, f: true });
+      expect((await st(a71)).status).toBe("wartet_freigabe");
+      expect((await st(stumm)).status, "jamais sans annonce").toBe("wartet_freigabe");
+      const v = await q("select art, automatisch, grund, von from public.geld_autopilot_verlauf where ref = $1", [a72]);
       expect(v).toEqual([{ art: "lexoffice_freigabe", automatisch: true, von: null,
-        grund: "Automatisch an Lexoffice freigegeben: Einspruchsfrist von 24 Std. ohne Einspruch abgelaufen." }]);
+        grund: "Automatisch an Lexoffice freigegeben: Einspruchsfrist von 3 Tagen (72 Std.) nach Ankündigung ohne Einspruch abgelaufen." }]);
       const g = await glocken();
       expect(g.map((x) => x.an)).toEqual(["dispo:kraftstoff"]);
       const vorher = g[0].n;
-      const z = await zeile({ alter: 26 });
+      await q("update public.kraftstoff_lexoffice_belege set eingereiht_am = now() - interval '72 hours' where beleg_id = $1", [a71]);
+      await gewarnt(a71, 72);
       expect((await lauf()).freigegeben).toBe(1);
-      expect((await st(z)).status).toBe("wartet");
       expect(await glocken(), "une cloche par jour").toEqual([{ an: "dispo:kraftstoff", n: vorher }]);
-      expect(await lauf()).toEqual({ lauf: "gelaufen", einspruch_stunden: 24, freigegeben: 0, glocken: 0 });
+      // annoncée il y a moins de 24 Std. : jamais libérée, même après 72 Std. d'attente
+      await gewarnt(stumm, 23);
+      expect((await lauf()).freigegeben).toBe(0);
+      await gewarnt(stumm, 24);
+      expect((await lauf()).freigegeben).toBe(1);
     });
 
-    it("⑤ Einspruch : droits, levée, trop tard", async () => {
+    it("⑥ Einspruch à 50 Std. bloque ; droits ; levée ; trop tard ; la carte le liste", async () => {
       await leer();
-      const a = await zeile({ alter: 2 });
+      const a = await zeile({ alter: 50 }); await gewarnt(a, 50);
       expect(await als("ma", "select public.geld_lexoffice_einspruch_setzen($1) r", [a])).toBe("42501");
       expect(await als("lohn", "select public.geld_lexoffice_einspruch_setzen($1) r", [a])).toBe("42501");
       expect(await als("anon", "select public.geld_lexoffice_einspruch_setzen($1) r", [a])).toBe("42501");
       expect(await als("kraftstoff", "select public.geld_lexoffice_einspruch_setzen($1) r", [a])).toEqual({ beleg_id: a, teil_id: null, einspruch: true, schon: false });
       expect(await als("chefin", "select public.geld_lexoffice_einspruch_setzen($1) r", [a])).toEqual({ beleg_id: a, teil_id: null, einspruch: true, schon: true });
-      await q("update public.kraftstoff_lexoffice_belege set eingereiht_am = now() - interval '40 hours' where beleg_id = $1", [a]);
+      await q("update public.kraftstoff_lexoffice_belege set eingereiht_am = now() - interval '100 hours' where beleg_id = $1", [a]);
+      await gewarnt(a, 100);
       expect((await lauf()).freigegeben).toBe(0);
-      expect(await als("kraftstoff", "select public.geld_autopilot_heute() r ")).toMatchObject({ an: true, wartet_auf_dich: 1 });
+      const k = await als("kraftstoff", "select public.geld_autopilot_heute() r ");
+      expect(k).toMatchObject({ an: true, wartet_auf_dich: 1 });
+      expect(k.liste.find((x) => x.beleg_id === a)).toMatchObject({ beleg_id: a, teil_id: null, freigabe_um: null, einspruch: true });
       expect(await als("kraftstoff", "select public.geld_lexoffice_einspruch_setzen($1, null, true) r", [a])).toEqual({ beleg_id: a, teil_id: null, einspruch: false, schon: false });
       expect((await lauf()).freigegeben).toBe(1);
       expect(await als("kraftstoff", "select public.geld_lexoffice_einspruch_setzen($1) r", [a])).toBe("55000");
@@ -180,19 +225,45 @@ describe("AUTO-GELD · 20261214160000 · Lexoffice-Freigabe automatisch", () => 
       expect(spur).toEqual([{ art: "einspruch", automatisch: false }, { art: "einspruch_aufgehoben", automatisch: false }, { art: "lexoffice_freigabe", automatisch: true }]);
     });
 
-    it("⑥ délai lu au Netz ; vérification d'avance allumée : jamais avant un Abgleich sans trouvaille", async () => {
+    it("⑦ dernier préavis 24 Std. avant ; plafond 3 par destinataire et par jour ; GF sans titulaire Kraftstoff", async () => {
+      await leer();
+      // vue depuis après-demain (cloche du jour encore libre) : entrée et annonce 50 Std. avant ce moment-là
+      const a = await zeile({ alter: 2 }); await gewarnt(a, 2);
+      const r = await lauf(2);
+      expect(r).toMatchObject({ angekuendigt: 0, erinnert: 1, freigegeben: 0 });
+      expect(r.hinweis_glocken).toBeGreaterThan(0);
+      const t = await eins("select text from public.notifications where typ = $1 and quelle_id like '%' || $2 limit 1", [HINWEIS,
+        (await eins("select ((now() + interval '2 days') at time zone 'Europe/Berlin')::date::text d")).d]);
+      expect(t.text).toContain("Letzte Erinnerung: 1 Tankbeleg(e) werden in 24 Std. automatisch an Lexoffice freigegeben — Einspruch möglich.");
+      expect((await eins("select h.letzter_hinweis_am is not null x from public.geld_lexoffice_hinweis h join public.kraftstoff_lexoffice_belege b on b.id = h.lexoffice_id where b.beleg_id = $1", [a])).x).toBe(true);
+      expect((await lauf(3)).erinnert, "rappelée une seule fois").toBe(0);
+      // plafond : un destinataire qui a déjà 3 cloches geld_autopilot aujourd'hui n'en reçoit pas une 4e
+      const kid = KONTEN.kraftstoff.sub;
+      for (let i = 0; i < 3; i++) {
+        await q(`insert into public.notifications (empfaenger_id, an, typ, prioritaet, titel, text, quelle_id)
+          values ($1, 'dispo:kraftstoff', 'geld_autopilot_banc', 'info', 'x', 'x', 'banc-plafond-' || $2)`, [kid, i]);
+      }
+      await q("select public.geld_autopilot_glocke('geld_autopilot_banc', 'banc-plafond-4', 't', 't', now())");
+      expect((await eins("select count(*)::int n from public.notifications where empfaenger_id = $1 and typ = 'geld_autopilot_banc'", [kid])).n).toBe(3);
+      // GF quand le profil Kraftstoff n'a aucun titulaire
+      expect((await eins("select public.geld_autopilot_empfaenger() r")).r).toBe("dispo:kraftstoff");
+      await q("update public.profiles set drole = 'qm_banc_weg' where drole = 'kraftstoff'");
+      expect((await eins("select public.geld_autopilot_empfaenger() r")).r).toBe("dispo:chefin");
+      await q("update public.profiles set drole = 'kraftstoff' where drole = 'qm_banc_weg'");
+    });
+
+    it("⑧ délai propre de 72 Std. (pas celui du Netz) ; vérification d'avance : jamais avant un Abgleich sans trouvaille", async () => {
       await leer();
       const alt = await eins("select werte from public.netz_motor_einstellungen where id = 1");
-      await q("update public.netz_motor_einstellungen set werte = werte || '{\"einspruch_stunden\": 48}'::jsonb where id = 1");
-      const a = await zeile({ alter: 30 });
-      expect(await lauf()).toMatchObject({ einspruch_stunden: 48, freigegeben: 0 });
-      await q("update public.kraftstoff_lexoffice_belege set eingereiht_am = now() - interval '49 hours' where beleg_id = $1", [a]);
-      expect(await lauf()).toMatchObject({ einspruch_stunden: 48, freigegeben: 1 });
+      await q("update public.netz_motor_einstellungen set werte = werte || '{\"einspruch_stunden\": 24}'::jsonb where id = 1");
+      const a = await zeile({ alter: 30 }); await gewarnt(a, 30);
+      expect(await lauf()).toMatchObject({ frist_stunden: 72, freigegeben: 0 });
       await q("update public.netz_motor_einstellungen set werte = $1::jsonb where id = 1", [JSON.stringify(alt.werte)]);
+      await leer();
       await schalter({ [SCHON]: "an" });
-      const ohneAbgleich = await zeile({ alter: 30 });
-      const treffer = await zeile({ alter: 30, abgleich_am: new Date().toISOString(), treffer: true });
-      const sauber = await zeile({ alter: 30, abgleich_am: new Date().toISOString(), treffer: false });
+      const ohneAbgleich = await zeile({ alter: 80 }); await gewarnt(ohneAbgleich, 80);
+      const treffer = await zeile({ alter: 80, abgleich_am: new Date().toISOString(), treffer: true }); await gewarnt(treffer, 80);
+      const sauber = await zeile({ alter: 80, abgleich_am: new Date().toISOString(), treffer: false }); await gewarnt(sauber, 80);
       expect((await lauf()).freigegeben).toBe(1);
       expect((await st(sauber)).status).toBe("wartet");
       expect((await st(ohneAbgleich)).status).toBe("wartet_freigabe");
@@ -200,26 +271,35 @@ describe("AUTO-GELD · 20261214160000 · Lexoffice-Freigabe automatisch", () => 
       await ohne(SCHON);
     });
 
-    it("⑦ plafond 25 par passage ; carte = des nombres", async () => {
+    it("⑨ plafond 25 par passage ; carte = nombres + liste avec l'heure de Freigabe", async () => {
       await leer();
-      for (let i = 0; i < 27; i++) await zeile({ alter: 30 });
+      for (let i = 0; i < 27; i++) { const id = await zeile({ alter: 80 }); await gewarnt(id, 80); }
+      const jung = await zeile({ alter: 1 }); await gewarnt(jung, 1);
       expect((await lauf()).freigegeben).toBe(25);
       const k = await als("kraftstoff", "select public.geld_autopilot_heute() r");
-      expect(Object.keys(k).sort()).toEqual(["an", "demnaechst", "einspruch_stunden", "heute_automatisch", "wartet_auf_dich"]);
-      expect(k.demnaechst).toBe(2);
+      expect(Object.keys(k).sort()).toEqual(["an", "demnaechst", "frist_stunden", "heute_automatisch", "liste", "wartet_auf_dich"]);
+      expect(k.demnaechst).toBe(3);
       expect(k.heute_automatisch).toBeGreaterThanOrEqual(25);
+      expect(k.liste.length).toBe(3);
+      for (const x of k.liste) expect(Object.keys(x).sort()).toEqual(["beleg_datum", "beleg_id", "einspruch", "freigabe_um", "teil_id", "voucher_nummer"]);
+      const j = k.liste.find((x) => x.beleg_id === jung);
+      const soll = (await eins("select (eingereiht_am + interval '72 hours') t from public.kraftstoff_lexoffice_belege where beleg_id = $1", [jung])).t;
+      expect(new Date(j.freigabe_um).getTime()).toBe(new Date(soll).getTime());
+      expect(k.liste[k.liste.length - 1].beleg_id, "triée par heure").toBe(jung);
       expect(await als("ma", "select public.geld_autopilot_heute() r")).toBe("42501");
       expect((await lauf()).freigegeben).toBe(2);
     });
   });
 
-  it("⑧ inverse : fonctions retirées, tables et lignes gardées ; re-aller", async () => {
+  it("⑩ inverse : fonctions retirées, tables et lignes gardées ; re-aller", async () => {
     expect(INV).not.toBe("");
-    const zeilen = await eins("select (select count(*)::int from public.geld_autopilot_verlauf) v, (select count(*)::int from public.geld_lexoffice_einspruch) e");
+    const zaehlen = () => eins(`select (select count(*)::int from public.geld_autopilot_verlauf) v, (select count(*)::int from public.geld_lexoffice_einspruch) e,
+      (select count(*)::int from public.geld_lexoffice_hinweis) h`);
+    const zeilen = await zaehlen();
     expect(await ex(INV)).toBe("ok");
     expect(await ex(INV)).toBe("ok");
     expect((await q("select proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = any($1)", [NEU])).length).toBe(0);
-    expect(await eins("select (select count(*)::int from public.geld_autopilot_verlauf) v, (select count(*)::int from public.geld_lexoffice_einspruch) e")).toEqual(zeilen);
+    expect(await zaehlen()).toEqual(zeilen);
     expect(INV.replace(/--[^\n]*/g, "")).not.toMatch(/\bdelete\s+from\b|\bdrop\s+table\b/i);
     expect(await fnMd5()).toEqual(HIER);
     expect(await ex(MIG)).toBe("ok");

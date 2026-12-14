@@ -5,7 +5,7 @@ Légende : **A** = devient automatique (lot indiqué) · **D** = automatique apr
 
 | # | Endroit | Ce qui attend | Décision | Pourquoi |
 |---|---|---|---|---|
-| 1 | Kraftstoff › Lexoffice « An Lexoffice freigeben » (8045d199e3) | clic par unité | **D — lot 1 (fait)** | part chez un tiers ; libéré seul après 24 Std. sans Einspruch ; jamais avant la vérification d'avance si elle est allumée |
+| 1 | Kraftstoff › Lexoffice « An Lexoffice freigeben » (8045d199e3) | clic par unité | **D — lot 1 (fait)** | part chez un tiers ; annoncé à l'entrée, rappelé 24 Std. avant, libéré seul après 72 Std. (3 Tage, décision de la propriétaire) sans Einspruch ; jamais avant la vérification d'avance si elle est allumée |
 | 2 | Lexoffice « Erneut freigeben (nach Fehler) » (40c6b3ec01) | clic après « aufgegeben » | A — lot 2 (une relance par jour, plafonnée, seulement erreurs passagères 5xx/réseau ; 4xx reste H) | réessayer = même envoi (voucher_nummer unique) |
 | 3 | Lexoffice « Bereits in Lexoffice : erledigt / doch senden » (0f46565212) | choix | « erledigt » A si montant + date + nom identiques ; sinon H (kraftstoff) | « doch senden » crée un doublon possible |
 | 4 | Lexoffice « Mit Lexoffice abgleichen » (66067d9a10) | clic | **A — lot 2 (fait)** : job serveur quotidien `geld-lexoffice-auto-abgleich` (20261214160100) | lecture seule chez Lexware |

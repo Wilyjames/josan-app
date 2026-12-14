@@ -17,22 +17,38 @@ describe("Geld-Autopilot · Karte", () => {
   it("la réponse du serveur → nombres ; AUS du serveur → null", () => {
     expect(geldAutopilotKarte({ an: false })).toBeNull();
     expect(geldAutopilotKarte(null)).toBeNull();
-    expect(geldAutopilotKarte({ an: true, einspruch_stunden: 24, heute_automatisch: 3, wartet_auf_dich: 1, demnaechst: 2 })).toEqual({
-      erledigt: 3, wartet: 1, demnaechst: 2,
-      satz: "Tankbelege gehen 24 Std. nach der Prüfung automatisch an Lexoffice, wenn niemand Einspruch erhebt.",
+    expect(geldAutopilotKarte({ an: true, frist_stunden: 72, heute_automatisch: 3, wartet_auf_dich: 1, demnaechst: 2 })).toEqual({
+      erledigt: 3, wartet: 1, demnaechst: 2, liste: [],
+      satz: "Tankbelege gehen nach Ankündigung in 3 Tagen automatisch an Lexoffice, wenn niemand Einspruch erhebt.",
     });
     expect(geldAutopilotKarte({ an: true, heute_automatisch: -4, wartet_auf_dich: "x" })).toMatchObject({ erledigt: 0, wartet: 0 });
   });
 
   it("AN : « Heute automatisch erledigt » et « Wartet auf dich »", async () => {
-    const k = geldAutopilotKarte({ an: true, einspruch_stunden: 24, heute_automatisch: 7, wartet_auf_dich: 0, demnaechst: 2 });
+    const k = geldAutopilotKarte({ an: true, frist_stunden: 72, heute_automatisch: 7, wartet_auf_dich: 0, demnaechst: 2 });
     const html = renderToStaticMarkup(<GeldAutopilotAnsicht k={k} />);
     expect(html).toContain("Heute automatisch erledigt");
     expect(html).toContain('<span class="geld-auto-wert">7</span>');
     expect(html).toContain("Wartet auf dich");
-    expect(html).toContain("24 Std.");
+    expect(html).toContain("in 3 Tagen");
     expect(html).toContain('data-geld-auto="1214"');
     expect(renderToStaticMarkup(<GeldAutopilotAnsicht k={null} />)).toBe("");
+  });
+
+  it("AN : la liste « Läuft bald automatisch » — chaque Beleg avec son heure de Freigabe (Berlin) et le bouton d'Einspruch", () => {
+    const k = geldAutopilotKarte({ an: true, frist_stunden: 72, heute_automatisch: 0, wartet_auf_dich: 1, demnaechst: 1, liste: [
+      { beleg_id: "b1", teil_id: null, voucher_nummer: "TB-1a2b3c", beleg_datum: "2026-12-10", freigabe_um: "2026-12-17T09:30:00+00:00", einspruch: false },
+      { beleg_id: "b2", teil_id: "t1", voucher_nummer: "TB-4d5e6f", beleg_datum: "2026-12-11", freigabe_um: null, einspruch: true },
+      { beleg_id: "", einspruch: false }] });
+    expect(k.liste.map((z) => [z.belegId, z.teilId, z.einspruch])).toEqual([["b1", null, false], ["b2", "t1", true]]);
+    const html = renderToStaticMarkup(<GeldAutopilotAnsicht k={k} onEinspruch={() => {}} />);
+    expect(html).toContain("TB-1a2b3c · 10.12.2026");
+    expect(html).toContain("Automatische Freigabe: 17.12.2026, 10:30");
+    expect(html).toContain("Einspruch erhoben — Freigabe von Hand");
+    expect(html).toContain(">Einspruch</button>");
+    expect(html).toContain(">Einspruch aufheben</button>");
+    expect(html).not.toMatch(/€|\d+,\d\d €/);
+    expect(renderToStaticMarkup(<GeldAutopilotAnsicht k={k} />)).not.toContain("<button");
   });
 
   it("règles d'écran : pas de px sauf 1px, pas de #000, pas de <select>, d'input date ou time", () => {

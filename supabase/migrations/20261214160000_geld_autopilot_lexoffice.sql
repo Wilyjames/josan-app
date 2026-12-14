@@ -1,7 +1,12 @@
 -- =============================================================================
--- 20261214160000 · AUTO-GELD (Z1, 14.12.2026) — AUTOPILOT GELD, LOT 1 : LA FREIGABE LEXOFFICE DES TANKBELEGE PART SEULE.
+-- 20261214160000 · AUTO-GELD (Z1, 14.12.2026) — AUTOPILOT GELD, LOT 1 : LA FREIGABE LEXOFFICE DES TANKBELEGE PART SEULE,
+--  AVEC AVERTISSEMENT ET 3 JOURS D'OPPOSITION.
 -- =============================================================================
 -- ORDRE : travail/Z1/AUTO-SYSTEME-1214.md (« tout le système tourne seul, sauf la paie »), domaine AUTO-GELD.
+-- DÉCISION DE LA PROPRIÉTAIRE (14.12, relayée par DOK, corrigée en place — fichier non posé) : oui « avec
+--  avertissement » ; droit d'opposition de 3 JOURS (72 Std. propres à cette porte, et non plus le délai du Netz) ;
+--  avertissement au profil dès l'entrée dans le délai, rappels regroupés (une cloche par jour au plus), dernier
+--  préavis 24 Std. avant ; la carte liste chaque Beleg avec son heure de Freigabe.
 -- LE CONSTAT : un Tankbeleg geprüft entre dans kraftstoff_lexoffice_belege en « wartet_freigabe » (20261201005100) et
 --  N'EN SORT QUE par un clic (kraftstoff_lexoffice_freigeben : « An Lexoffice freigeben »). Personne au poste → la file
 --  attend. La pièce part chez un tiers (Lexware Office) : c'est irréversible côté Lexware.
@@ -12,30 +17,35 @@
 --     RLS ; LECTURE pour kraftstoff.bearbeiten / sonder.vollzugriff ; aucune écriture client ; rien pour anon.
 --  ③ public.geld_lexoffice_einspruch : une ligne par unité Lexoffice arrêtée par un humain pendant le délai
 --     (aufgehoben_am = l'Einspruch levé ; jamais de DELETE). RLS ; même lecture ; aucune écriture client.
+--     public.geld_lexoffice_hinweis : quand l'unité a été annoncée (gewarnt_am) et rappelée (letzter_hinweis_am).
+--     lexoffice_id = kraftstoff_lexoffice_belege.id SANS clé étrangère : le retrait complet du lot 20261201005100
+--     (banc lexoffice-tankbeleg-1201 ⑦) joue nos inverses d'abord, puis retire sa table ; nos lignes restent, inertes.
+--  LE DÉLAI : public.geld_lexoffice_frist_stunden() = 72 — LA seule ligne qui le porte.
 --  ④ public.geld_lexoffice_auto_freigeben(p_jetzt) — le passage serveur (job pg_cron, propriétaire seul) :
 --     clé AUS → {lauf:"aus"} AVANT toute autre lecture ; Lexoffice AUS (kraftstoff:lexoffice_1201) → {lauf:"lexoffice_aus"}.
---     Une unité « wartet_freigabe » part en « wartet » (exactement ce que fait la Freigabe humaine : betrag_gesendet =
---     betrag_aktuell, freigegeben_am, naechster_versuch ; freigegeben_von reste NULL = « automatisch ») quand :
---       · elle attend depuis le délai d'Einspruch du Netz (netz_motor_werte().einspruch_stunden, 24 Std. par défaut,
---         borné 1…168) — délai d'opposition, comme l'ordre le veut pour ce qui part chez un tiers ;
---       · aucun Einspruch ouvert ; pas retirée (zurueckgezogen_am) ; aucun « pruefen_grund », nom non divergent ;
---       · si la vérification d'avance est allumée (kraftstoff:lexoffice_schon_da_1208), elle a été faite depuis la
---         dernière modification et n'a rien trouvé (abgleich_am ≥ aktualisiert_am, abgleich_treffer non vrai) :
---         jamais un doublon chez Lexware.
---     Plafond : 25 unités par passage (le plafond d'actions du Netz). Une trace « automatisch » au Verlauf par unité,
---     avec la raison. UNE cloche par jour (Berlin) au profil dispo:kraftstoff seulement (quelle_id unique, rien en masse,
---     aucun nom, aucun montant) : « Tankbelege automatisch an Lexoffice freigegeben ».
+--     (a) AVERTISSEMENT : chaque unité qui entre dans le délai est annoncée ; (b) DERNIER PRÉAVIS : chaque unité à moins
+--     de 24 Std. de sa Freigabe est rappelée ; (a)+(b) tiennent dans UNE cloche par jour (Berlin) et par destinataire
+--     (« Wird in 3 Tagen automatisch an Lexoffice freigegeben — Einspruch möglich »), au profil dispo:kraftstoff — à la
+--     GF (dispo:chefin) s'il n'a aucun titulaire ; plafond 3 cloches geld_autopilot par destinataire et par jour ; une
+--     unité arrivée après la cloche du jour est annoncée le lendemain. Aucun nom, aucun montant.
+--     (c) FREIGABE : une unité « wartet_freigabe » part en « wartet » (exactement ce que fait la Freigabe humaine :
+--     betrag_gesendet = betrag_aktuell, freigegeben_am, naechster_versuch ; freigegeben_von reste NULL = « automatisch »)
+--     quand : elle attend depuis 72 Std. ; elle a été ANNONCÉE depuis au moins 24 Std. (jamais de Freigabe sans
+--     avertissement) ; aucun Einspruch ouvert ; pas retirée ; aucun « pruefen_grund », nom non divergent ; si la
+--     vérification d'avance est allumée (kraftstoff:lexoffice_schon_da_1208), elle a été faite depuis la dernière
+--     modification sans trouvaille. Plafond 25 par passage. Une trace « automatisch » au Verlauf par unité, avec la
+--     raison. UNE cloche par jour « freigegeben » au même profil.
 --  ⑤ public.geld_lexoffice_einspruch_setzen(beleg, teil, aufheben) — l'Einspruch humain pendant le délai
 --     (Kraftstoff-Manager, GF, Admin : la porte kraftstoff_lexoffice_tor, 42501 sinon) ; clé AUS → 55000 ; seulement
 --     une unité encore « wartet_freigabe » (sinon 55000 « schon freigegeben ») ; idempotent ; trace au Verlauf.
 --     L'Einspruch rend la main : la Freigabe redevient le clic d'hier.
---  ⑥ public.geld_autopilot_heute() — la carte du domaine : clé AUS → {an:false} ; sinon des NOMBRES seulement
---     (heute automatisch erledigt, wartet auf dich = Einspruch ouvert ou à vérifier, demnaechst = en délai).
+--  ⑥ public.geld_autopilot_heute() — la carte du domaine : clé AUS → {an:false} ; sinon des nombres et la liste
+--     « Läuft bald automatisch » (beleg_id, teil_id, numéro de pièce, date, heure de Freigabe, Einspruch ouvert) — aucun nom, aucun montant.
 --  ⑦ job pg_cron « geld-lexoffice-auto-freigabe », toutes les 15 min.
--- PAIE : rien lu, rien changé (aucune table ni fonction lohn ; Lohnabzug, Aufrechnung, Rückzahlung restent humains).
+-- PAIE : rien lu, rien changé (aucune table ni fonction de paie ; Lohnabzug, Aufrechnung, Rückzahlung restent humains).
 -- Aucun DELETE. Aucune clé allumée.
 -- INVERSE : supabase/rollback/20261214160000_geld_autopilot_lexoffice_inverse.sql (retire le job et les fonctions ;
---  les deux tables et leurs lignes restent — aucun effacement).
+--  les trois tables et leurs lignes restent — aucun effacement).
 -- BANC : src/__tests__/auto-geld-1214/geld-autopilot-lexoffice-pglite.test.js
 -- =============================================================================
 
@@ -69,7 +79,7 @@ comment on table public.geld_autopilot_verlauf is
 
 -- ③ -------------------------------------------------------------------------------------------------------------
 create table if not exists public.geld_lexoffice_einspruch (
-  lexoffice_id  bigint primary key references public.kraftstoff_lexoffice_belege (id),
+  lexoffice_id  bigint primary key,
   von           uuid not null,
   am            timestamptz not null default now(),
   aufgehoben_am timestamptz,
@@ -84,33 +94,40 @@ create policy geld_lexoffice_einspruch_lesen on public.geld_lexoffice_einspruch 
 comment on table public.geld_lexoffice_einspruch is
   'AUTO-GELD (14.12.2026) : Einspruch gegen die automatische Lexoffice-Freigabe einer Einheit (aufgehoben_am statt Löschen).';
 
+create table if not exists public.geld_lexoffice_hinweis (
+  lexoffice_id      bigint primary key,
+  gewarnt_am        timestamptz not null,
+  letzter_hinweis_am timestamptz
+);
+alter table public.geld_lexoffice_hinweis enable row level security;
+revoke all on table public.geld_lexoffice_hinweis from public, anon, authenticated;
+grant select on table public.geld_lexoffice_hinweis to authenticated;
+drop policy if exists geld_lexoffice_hinweis_lesen on public.geld_lexoffice_hinweis;
+create policy geld_lexoffice_hinweis_lesen on public.geld_lexoffice_hinweis for select to authenticated
+  using (public.authorize('kraftstoff.bearbeiten') or public.authorize('sonder.vollzugriff'));
+comment on table public.geld_lexoffice_hinweis is
+  'AUTO-GELD (14.12.2026) : wann eine Einheit vor der automatischen Lexoffice-Freigabe angekündigt (gewarnt_am) und zuletzt erinnert wurde.';
+
 do $kl$
 begin
   if to_regclass('public.tabellen_klassen') is not null then
     insert into public.tabellen_klassen (tabelle, klasse, begruendung, quelle_key, ordnung) values
       ('geld_autopilot_verlauf', 'betrieb', 'AUTO-GELD (14.12) : Spur jeder automatischen Geste des Geld-Autopiloten und jedes Einspruchs, nie gelöscht.', null, 0),
-      ('geld_lexoffice_einspruch', 'betrieb', 'AUTO-GELD (14.12) : Einspruch gegen die automatische Lexoffice-Freigabe, folgt kraftstoff_lexoffice_belege.', null, 0)
+      ('geld_lexoffice_einspruch', 'betrieb', 'AUTO-GELD (14.12) : Einspruch gegen die automatische Lexoffice-Freigabe, folgt kraftstoff_lexoffice_belege.', null, 0),
+      ('geld_lexoffice_hinweis', 'betrieb', 'AUTO-GELD (14.12) : Ankündigung und letzte Erinnerung vor der automatischen Lexoffice-Freigabe, folgt kraftstoff_lexoffice_belege.', null, 0)
     on conflict (tabelle) do nothing;
   end if;
 end
 $kl$;
 
--- le délai d'Einspruch du Netz (une seule source : netz_motor_werte), borné comme le moteur ------------------------
-create or replace function public.geld_autopilot_einspruch_stunden()
-returns int language plpgsql stable security definer set search_path = '' as $$
-declare
-  w jsonb := '{}'::jsonb;
-begin
-  if to_regprocedure('public.netz_motor_werte()') is not null then
-    w := coalesce(public.netz_motor_werte(), '{}'::jsonb);
-  end if;
-  return case when jsonb_typeof(w -> 'einspruch_stunden') = 'number'
-              then greatest(1, least(168, (w ->> 'einspruch_stunden')::numeric::int)) else 24 end;
-end;
+-- LE DÉLAI D'OPPOSITION DE CETTE PORTE : 3 jours (décision de la propriétaire, 14.12). La seule ligne qui le porte. --
+create or replace function public.geld_lexoffice_frist_stunden()
+returns int language sql immutable security definer set search_path = '' as $$
+  select 72
 $$;
-revoke all on function public.geld_autopilot_einspruch_stunden() from public, anon, authenticated, service_role;
+revoke all on function public.geld_lexoffice_frist_stunden() from public, anon, authenticated, service_role;
 
--- les unités que le passage peut libérer (une seule règle pour le passage et pour la carte) ----------------------
+-- les unités que rien n'arrête (une seule règle pour le passage et pour la carte) ---------------------------------
 create or replace function public.geld_lexoffice_auto_reif(b public.kraftstoff_lexoffice_belege)
 returns boolean language sql stable security definer set search_path = '' as $$
   select b.status = 'wartet_freigabe' and b.zurueckgezogen_am is null and b.lexoffice_voucher_id is null
@@ -121,17 +138,65 @@ returns boolean language sql stable security definer set search_path = '' as $$
 $$;
 revoke all on function public.geld_lexoffice_auto_reif(public.kraftstoff_lexoffice_belege) from public, anon, authenticated, service_role;
 
+-- l'heure de Freigabe d'une unité : 72 Std. après l'entrée, et jamais moins de 24 Std. après l'avertissement --------
+create or replace function public.geld_lexoffice_freigabe_um(b public.kraftstoff_lexoffice_belege, p_jetzt timestamptz default now())
+returns timestamptz language sql stable security definer set search_path = '' as $$
+  select greatest(b.eingereiht_am + make_interval(hours => public.geld_lexoffice_frist_stunden()),
+                  coalesce((select h.gewarnt_am from public.geld_lexoffice_hinweis h where h.lexoffice_id = b.id), p_jetzt) + interval '24 hours')
+$$;
+revoke all on function public.geld_lexoffice_freigabe_um(public.kraftstoff_lexoffice_belege, timestamptz) from public, anon, authenticated, service_role;
+
+-- le destinataire : le profil Kraftstoff, la GF s'il n'a aucun titulaire ----------------------------------------
+create or replace function public.geld_autopilot_empfaenger()
+returns text language sql stable security definer set search_path = '' as $$
+  select case when exists (select 1 from public.glocke_empfaenger('dispo:kraftstoff') g
+                             join public.profiles p on p.id = g where p.drole = 'kraftstoff')
+              then 'dispo:kraftstoff' else 'dispo:chefin' end
+$$;
+revoke all on function public.geld_autopilot_empfaenger() from public, anon, authenticated, service_role;
+
+-- une cloche geld_autopilot du jour, plafonnée (3 par destinataire et par jour) ; rend le nombre posé ---------------
+create or replace function public.geld_autopilot_glocke(p_typ text, p_quelle text, p_titel text, p_text text, p_jetzt timestamptz)
+returns int language plpgsql volatile security definer set search_path = '' as $$
+declare
+  v_an text := public.geld_autopilot_empfaenger();
+  v_ab timestamptz := ((p_jetzt at time zone 'Europe/Berlin')::date)::timestamp at time zone 'Europe/Berlin';
+  e uuid;
+  v_id uuid;
+  v_n int := 0;
+begin
+  perform set_config('josan.intern', 'on', true);
+  foreach e in array array(select g from public.glocke_empfaenger(v_an) g) loop
+    continue when (select count(*) from public.notifications n
+                    where n.empfaenger_id = e and n.typ like 'geld\_autopilot%' and n.created_at >= v_ab) >= 3;
+    v_id := null;
+    insert into public.notifications as n (empfaenger_id, an, typ, prioritaet, titel, text, ziel, quelle_id, absender_id)
+    values (e, v_an, p_typ, 'info'::public.notification_prioritaet, p_titel, p_text, '{"view": "kraftstoff"}'::jsonb, p_quelle, null)
+    on conflict (empfaenger_id, quelle_id) where quelle_id is not null do nothing
+    returning n.id into v_id;
+    if v_id is not null then v_n := v_n + 1; end if;
+  end loop;
+  perform set_config('josan.intern', '', true);
+  return v_n;
+end;
+$$;
+revoke all on function public.geld_autopilot_glocke(text, text, text, text, timestamptz) from public, anon, authenticated, service_role;
+
 -- ④ -------------------------------------------------------------------------------------------------------------
 create or replace function public.geld_lexoffice_auto_freigeben(p_jetzt timestamptz default now())
 returns jsonb language plpgsql volatile security definer set search_path = '' as $$
 declare
   v_h int;
+  v_tage int;
   v_tag date := (p_jetzt at time zone 'Europe/Berlin')::date;
   r public.kraftstoff_lexoffice_belege;
+  v_neu bigint[];
+  v_letzt bigint[];
   v_n int := 0;
   v_glocken int := 0;
-  e uuid;
-  v_id uuid;
+  v_hinweis int := 0;
+  v_schon boolean;
+  v_text text;
 begin
   if not public.geld_autopilot_an() then
     return jsonb_build_object('lauf', 'aus');
@@ -139,13 +204,47 @@ begin
   if not public.kraftstoff_lexoffice_an() then
     return jsonb_build_object('lauf', 'lexoffice_aus');
   end if;
-  v_h := public.geld_autopilot_einspruch_stunden();
+  v_h := public.geld_lexoffice_frist_stunden();
+  v_tage := greatest(1, v_h / 24);
+
+  -- (a) + (b) : l'avertissement et le dernier préavis, dans UNE cloche du jour ---------------------------------------
+  select coalesce(array_agg(b.id order by b.id), '{}') into v_neu from public.kraftstoff_lexoffice_belege b
+   where b.status = 'wartet_freigabe' and public.geld_lexoffice_auto_reif(b)
+     and not exists (select 1 from public.geld_lexoffice_hinweis h where h.lexoffice_id = b.id);
+  select coalesce(array_agg(b.id order by b.id), '{}') into v_letzt from public.kraftstoff_lexoffice_belege b
+    join public.geld_lexoffice_hinweis h on h.lexoffice_id = b.id
+   where b.status = 'wartet_freigabe' and public.geld_lexoffice_auto_reif(b) and h.letzter_hinweis_am is null
+     and public.geld_lexoffice_freigabe_um(b, p_jetzt) <= p_jetzt + interval '24 hours';
+  if cardinality(v_neu) + cardinality(v_letzt) > 0 then
+    v_schon := exists (select 1 from public.notifications n where n.quelle_id = 'geld-auto-lexoffice-hinweis:' || v_tag::text);
+    if not v_schon then
+      v_text := case when cardinality(v_neu) > 0 then
+                  'Neu in der Frist: ' || cardinality(v_neu) || ' Tankbeleg(e). Wird in ' || v_tage
+                  || ' Tagen automatisch an Lexoffice freigegeben — Einspruch möglich.' else '' end
+             || case when cardinality(v_letzt) > 0 then
+                  case when cardinality(v_neu) > 0 then ' ' else '' end || 'Letzte Erinnerung: ' || cardinality(v_letzt)
+                  || ' Tankbeleg(e) werden in 24 Std. automatisch an Lexoffice freigegeben — Einspruch möglich.' else '' end
+             || ' Einspruch im Kraftstoff-Leitstand (Lexoffice).';
+      v_hinweis := public.geld_autopilot_glocke('geld_autopilot_lexoffice_hinweis', 'geld-auto-lexoffice-hinweis:' || v_tag::text,
+                     'Tankbelege: automatische Freigabe an Lexoffice', v_text, p_jetzt);
+      -- annoncées seulement si la cloche est partie (ou s'il n'y a personne à prévenir)
+      if v_hinweis > 0 or not exists (select 1 from public.glocke_empfaenger(public.geld_autopilot_empfaenger())) then
+        insert into public.geld_lexoffice_hinweis (lexoffice_id, gewarnt_am) select unnest(v_neu), p_jetzt
+        on conflict (lexoffice_id) do nothing;
+        update public.geld_lexoffice_hinweis set letzter_hinweis_am = p_jetzt where lexoffice_id = any (v_letzt);
+      end if;
+    end if;
+  end if;
+
+  -- (c) la Freigabe ---------------------------------------------------------------------------------------------
   for r in select b.* from public.kraftstoff_lexoffice_belege b
+             join public.geld_lexoffice_hinweis h on h.lexoffice_id = b.id
             where b.status = 'wartet_freigabe' and b.eingereiht_am <= p_jetzt - make_interval(hours => v_h)
+              and h.gewarnt_am <= p_jetzt - interval '24 hours'
               and public.geld_lexoffice_auto_reif(b)
             order by b.eingereiht_am, b.id
             limit 25
-            for update skip locked loop
+            for update of b skip locked loop
     update public.kraftstoff_lexoffice_belege
        set status = 'wartet', betrag_gesendet = betrag_aktuell, freigegeben_von = null, freigegeben_am = now(),
            naechster_versuch = now(), aktualisiert_am = now()
@@ -154,29 +253,22 @@ begin
       v_n := v_n + 1;
       insert into public.geld_autopilot_verlauf (art, ref, automatisch, grund, von)
       values ('lexoffice_freigabe', r.beleg_id || coalesce(':' || r.teil_id, ''), true,
-              'Automatisch an Lexoffice freigegeben: Einspruchsfrist von ' || v_h || ' Std. ohne Einspruch abgelaufen.', null);
+              'Automatisch an Lexoffice freigegeben: Einspruchsfrist von ' || v_tage || ' Tagen (' || v_h
+              || ' Std.) nach Ankündigung ohne Einspruch abgelaufen.', null);
     end if;
   end loop;
   if v_n > 0 then
-    perform set_config('josan.intern', 'on', true);
-    foreach e in array array(select g from public.glocke_empfaenger('dispo:kraftstoff') g) loop
-      v_id := null;
-      insert into public.notifications as n (empfaenger_id, an, typ, prioritaet, titel, text, ziel, quelle_id, absender_id)
-      values (e, 'dispo:kraftstoff', 'geld_autopilot_lexoffice', 'info'::public.notification_prioritaet,
-              'Tankbelege automatisch an Lexoffice freigegeben',
-              'Heute wurden Tankbelege nach Ablauf der Einspruchsfrist automatisch an Lexoffice freigegeben. Übersicht im Kraftstoff-Leitstand.',
-              '{"view": "kraftstoff"}'::jsonb, 'geld-auto-lexoffice:' || v_tag::text, null)
-      on conflict (empfaenger_id, quelle_id) where quelle_id is not null do nothing
-      returning n.id into v_id;
-      if v_id is not null then v_glocken := v_glocken + 1; end if;
-    end loop;
-    perform set_config('josan.intern', '', true);
+    v_glocken := public.geld_autopilot_glocke('geld_autopilot_lexoffice', 'geld-auto-lexoffice:' || v_tag::text,
+                   'Tankbelege automatisch an Lexoffice freigegeben',
+                   'Heute wurden Tankbelege nach Ablauf der Einspruchsfrist automatisch an Lexoffice freigegeben. Übersicht im Kraftstoff-Leitstand.',
+                   p_jetzt);
   end if;
-  return jsonb_build_object('lauf', 'gelaufen', 'einspruch_stunden', v_h, 'freigegeben', v_n, 'glocken', v_glocken);
+  return jsonb_build_object('lauf', 'gelaufen', 'frist_stunden', v_h, 'angekuendigt', cardinality(v_neu),
+    'erinnert', cardinality(v_letzt), 'hinweis_glocken', v_hinweis, 'freigegeben', v_n, 'glocken', v_glocken);
 end;
 $$;
 comment on function public.geld_lexoffice_auto_freigeben(timestamptz) is
-  'AUTO-GELD (14.12.2026) : libère seule vers Lexoffice les Tankbelege en wartet_freigabe dont le délai d''Einspruch du Netz est passé sans Einspruch (clés autopilot:geld_1214 + zwilling:autopilot_1214). Job pg_cron geld-lexoffice-auto-freigabe.';
+  'AUTO-GELD (14.12.2026) : annonce (une cloche par jour), puis libère seule vers Lexoffice les Tankbelege en wartet_freigabe après 72 Std. sans Einspruch et au moins 24 Std. après l''annonce (clés autopilot:geld_1214 + zwilling:autopilot_1214). Job pg_cron geld-lexoffice-auto-freigabe.';
 revoke all on function public.geld_lexoffice_auto_freigeben(timestamptz) from public, anon, authenticated, service_role;
 
 -- ⑤ -------------------------------------------------------------------------------------------------------------
@@ -235,14 +327,24 @@ begin
   end if;
   return jsonb_build_object(
     'an', true,
-    'einspruch_stunden', public.geld_autopilot_einspruch_stunden(),
+    'frist_stunden', public.geld_lexoffice_frist_stunden(),
     'heute_automatisch', (select count(*)::int from public.geld_autopilot_verlauf v where v.automatisch and v.am >= v_ab),
     'wartet_auf_dich', (select count(*)::int from public.kraftstoff_lexoffice_belege b
                          where b.status = 'wartet_freigabe' and b.zurueckgezogen_am is null
                            and (b.pruefen_grund is not null or coalesce(b.name_abweichend, false) or coalesce(b.abgleich_treffer, false)
                                 or exists (select 1 from public.geld_lexoffice_einspruch e where e.lexoffice_id = b.id and e.aufgehoben_am is null))),
     'demnaechst', (select count(*)::int from public.kraftstoff_lexoffice_belege b
-                    where b.status = 'wartet_freigabe' and public.geld_lexoffice_auto_reif(b)));
+                    where b.status = 'wartet_freigabe' and public.geld_lexoffice_auto_reif(b)),
+    'liste', coalesce((select jsonb_agg(x.j order by x.um nulls last, x.id) from (
+        select b.id, case when e.lexoffice_id is null then public.geld_lexoffice_freigabe_um(b) end um,
+               jsonb_build_object('beleg_id', b.beleg_id, 'teil_id', b.teil_id, 'voucher_nummer', b.voucher_nummer, 'beleg_datum', b.beleg_datum,
+                 'freigabe_um', case when e.lexoffice_id is null then public.geld_lexoffice_freigabe_um(b) end,
+                 'einspruch', e.lexoffice_id is not null) j
+          from public.kraftstoff_lexoffice_belege b
+          left join public.geld_lexoffice_einspruch e on e.lexoffice_id = b.id and e.aufgehoben_am is null
+         where b.status = 'wartet_freigabe' and (public.geld_lexoffice_auto_reif(b) or e.lexoffice_id is not null)
+         order by 2 nulls last, b.id
+         limit 50) x), '[]'::jsonb));
 end;
 $$;
 revoke all on function public.geld_autopilot_heute() from public, anon, service_role;

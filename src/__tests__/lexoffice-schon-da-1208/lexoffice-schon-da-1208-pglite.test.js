@@ -68,7 +68,7 @@ const belegVon = async (id) => (await lesen(id)).beleg_id;
 
 let HIER;
 beforeAll(async () => {
-  db = await weltAufbauen({ ohne: [MIG_F, "20261208033000_kraftstoff_lexoffice_streng.sql"] });   // M3 08.12 streng : 033000 se pose APRÈS 032000
+  db = await weltAufbauen({ ohne: [MIG_F, "20261208033000_kraftstoff_lexoffice_streng.sql", "20261214160000_geld_autopilot_lexoffice.sql", "20261214160100_geld_autopilot_lot2.sql"] });   // M3 08.12 streng : 033000 se pose APRÈS 032000 ; AUTO-GELD 14.12 : 160000 et 160100 lisent les colonnes de 032000, hors du monde
   await db.exec(`create schema if not exists net;
     create table net.sd_aufrufe (n serial primary key, url text, body jsonb);
     create or replace function net.http_post(url text, body jsonb default '{}'::jsonb, params jsonb default '{}'::jsonb,
