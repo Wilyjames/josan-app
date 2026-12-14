@@ -25,7 +25,7 @@ import { NF, std, anteil } from "../premium/zahlen.js";
 import { hotfixAnzeigeAn, satzEnde, zrHotfix } from "../../../lib/hotfixAnzeige1214.js"; import { LEITSTAND_CSS } from "./stil.js";   // HOTFIX 14.12 ④
 import { leitstandRechnen, heldSatz } from "./modell.js";
 import { q6An } from "../q6/schalter.js";
-import { faktenPrognose } from "../q6/prognose.js";
+import { faktenPrognose } from "../q6/prognose.js"; import { leitstandSchnellAn } from "../leitstand/schnell.js"; /* HOTFIX 14.12 hotfix:leitstand_schnell_1214 (AUS : rien) */
 import { FaktenPrognoseKarte } from "../q6/FaktenPrognose.jsx";
 import { BilanzSchluss } from "../q1Konzept/BilanzSchluss.jsx";   // Q1 #33
 import { Zeitregler } from "../q6/Zeitregler.jsx";
@@ -105,7 +105,7 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
   const P = useMemo(() => porten || leitstandPorten(), [porten]);
   const [zeitraum, setZeitraum] = useState(zeitraumStart);
   const [offen, setOffen] = useState(offenStart);
-  const r = useMemo(() => leitstandRechnen(daten, faelle, heute, zeitraum), [daten, faelle, heute, zeitraum]);
+  const r = useMemo(() => leitstandRechnen(daten, faelle, heute, zeitraum), [daten, faelle, heute, zeitraum]); const schnell = leitstandSchnellAn(); const rWoche = zeitraum === "woche" ? r : null; const fpMemo = useMemo(() => (schnell && daten && q6An() ? faktenPrognose(daten, faelle, heute, rWoche) : null), [schnell, daten, faelle, heute, rWoche]);
   if (!daten) return <Huelle><Skelett zeilen={5} /></Huelle>;
   if (!r) return <Huelle><Leer ton="fehler" ikon="fehler" role="alert" titel={tt("Der Wochenplan ist nicht gelesen")} text={tt("Keine Zahl wird geschätzt, solange der Plan fehlt.")} aktion={<button type="button" className="zpl-knopf" onClick={neu}>{tt("Erneut lesen")}</button>} /></Huelle>;
 
@@ -143,7 +143,7 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
       </ul>
 
       {r.bilanz ? <BilanzSchluss bilanz={r.bilanz} /> : null}{/* Q1 #33 (zwilling:q1_konzept_1213) — AUS : rien */}{r.bilanz ? <RegelSchleife kette={kette} aus={aus} onGehZu={onGehZu} jetzt={jetzt} /> : null}{/* Q1 #3 : la boucle agit jusqu'à écart 0 — AUS : rien */}
-      {q6An() ? <FaktenPrognoseKarte fp={faktenPrognose(daten, faelle, heute)} option={option} onGehZu={onGehZu} /> : null}{/* Q6 (16.4 / 16.6) : du fait à la prévision — AUS : rien */}
+      {q6An() ? <FaktenPrognoseKarte fp={schnell ? fpMemo : faktenPrognose(daten, faelle, heute)} option={option} onGehZu={onGehZu} /> : null}{/* Q6 (16.4 / 16.6) : du fait à la prévision — AUS : rien */}
       {q6An() ? <ErsatzOptionenKarte ersatz={daten.ersatz} onGehZu={onGehZu} /> : null}{/* Q6 16.3 : trois remplaçants calculés par le serveur — AUS : rien */}
       {q6An() ? <FaktenVorausblickKarte vb={daten.vorausblick} /> : null}{/* Q6 16.6 : la prévision tirée des faits — AUS : rien */}
 
