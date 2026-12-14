@@ -37,6 +37,7 @@ import { lauf, modus, schluesselAufloesen } from "./kern.js";
 import { mitZuschnitt, zuschnittAn, ZUSCHNITT_SUFFIX } from "./kern.js";   // M3 08.12 HOTFIX kraftstoff:beleg_zuschneiden_1208
 import { abgleichLauf, schonDaAn } from "./kern.js";   // M3 08.12 kraftstoff:lexoffice_schon_da_1208
 import { strengAn, bearerToken, pruefenAnfrage, vorabLauf, neuerTakt } from "./kern.js";   // M3 08.12 kraftstoff:lexoffice_streng_1208
+import { vorschauAn, mitVorschau, kategorienLauf } from "./kern.js";   // AUTO-GELD 14.12 HOTFIX hotfix:lexoffice_vorschau_1214
 
 /** Comparaison en temps constant (comme netz-vorschlaege). */
 function gleich(a: string, b: string): boolean {
@@ -143,12 +144,14 @@ Deno.serve(async (req: Request) => {
     let zAn = false;
     let sAn = false;   // M3 08.12 kraftstoff:lexoffice_schon_da_1208 — lue dans la MÊME lecture de read_from ; illisible = AUS
     let stAn = false;   // M3 08.12 kraftstoff:lexoffice_streng_1208 — même lecture ; illisible = AUS
+    let vAn = false;   // AUTO-GELD 14.12 HOTFIX hotfix:lexoffice_vorschau_1214 — même lecture ; illisible = AUS
     try {
       const { data: rf } = await sb.from("app_config").select("value").eq("key", "read_from").maybeSingle();
       zAn = zuschnittAn(rf ? rf.value : null);
       sAn = schonDaAn(rf ? rf.value : null);
       stAn = strengAn(rf ? rf.value : null);
-    } catch { zAn = false; sAn = false; stAn = false; }
+      vAn = vorschauAn(rf ? rf.value : null);
+    } catch { zAn = false; sAn = false; stAn = false; vAn = false; }
     // M3 08.12 schon-da : le Abgleich À BLANC (RPC kraftstoff_lexoffice_abgleichen → pg_net → ici). Jamais un POST
     // chez Lexware, jamais holen : il marque seulement (kraftstoff_lexoffice_schon_da_melden, quelle « abgleich »).
     if (aktion === "abgleichen" && sAn) {   // AUS : le corps est ignoré, le passage d'hier
@@ -198,6 +201,18 @@ Deno.serve(async (req: Request) => {
         }
       } catch { vorab = { aktion: "vorab", fehler: 1 }; }   // l'envoi suit : il cherche de toute façon avant chaque POST
     }
+    // AUTO-GELD 14.12 HOTFIX (AUS : rien) : les catégories d'achat LUES chez Lexoffice, une fois par jour (GET seul), pour
+    // la feuille « Vor dem Senden prüfen » ; un échec n'arrête pas l'envoi (la catégorie d'hier reste proposée).
+    let kat: Record<string, unknown> | null = null;
+    if (vAn) {
+      try {
+        const { data: alter } = await sb.rpc("kraftstoff_lexoffice_kategorien_alter");
+        kat = await kategorienLauf({ env, fetch, alter: alter ?? null, melden: async (liste: unknown[]) => {
+          const { error } = await sb.rpc("kraftstoff_lexoffice_kategorien_melden", { p_liste: liste });
+          if (error) throw error;
+        } });
+      } catch { kat = { kategorien: "fehler" }; }
+    }
     const r = await lauf({
       ...(stAn ? { takt } : {}),
       menge, env, fetch,
@@ -206,7 +221,14 @@ Deno.serve(async (req: Request) => {
         // re-freigegeben (elle attend la clé) et ne pose pas le drapeau « POST tenté ».
         const { data, error } = await sb.rpc("kraftstoff_lexoffice_holen", { p_menge: n, p_modus: modus(env) });
         if (error) throw error;
-        const zeilen = Array.isArray(data) ? data : [];
+        let zeilen = Array.isArray(data) ? data : [];
+        // AUTO-GELD 14.12 HOTFIX (AUS : rien) : ce qui a été réglé avant l'envoi part tel quel — illisible = la ligne revient plus tard
+        if (vAn && zeilen.length) {
+          const { data: werte, error: fehlerWerte } = await sb.rpc("kraftstoff_lexoffice_vorschau_werte",
+            { p_ids: zeilen.map((z: { id?: unknown }) => z.id) });
+          if (fehlerWerte) throw fehlerWerte;
+          zeilen = mitVorschau(zeilen, werte);
+        }
         // M3 08.12 schon-da (AUS : rien) : le drapeau « Doch senden » des lignes réclamées (holen ne le rend pas)
         if (sAn && zeilen.length) {
           const { data: doch, error: fehlerDoch } = await sb.rpc("kraftstoff_lexoffice_schon_da_flags",
@@ -235,7 +257,7 @@ Deno.serve(async (req: Request) => {
       protokoll: (eintrag: Record<string, unknown>) => console.log(JSON.stringify(eintrag)),
       schonDaPruefen: sAn,   // M3 08.12 schon-da (AUS : false, le passage d'hier)
     });
-    return Response.json(vorab ? { ...r, vorab } : r);
+    return Response.json({ ...r, ...(vorab ? { vorab } : {}), ...(kat ? kat : {}) });
   } catch (e) {
     const status = e && typeof e === "object" && "code" in e ? String((e as { code?: unknown }).code).replace(/[^A-Za-z0-9]/g, "").slice(0, 10) : "";
     console.log(JSON.stringify({ fn: "lexoffice-tankbeleg", fehler: "lauf", code: status }));
