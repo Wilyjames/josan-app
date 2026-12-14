@@ -1,5 +1,16 @@
 # ETAT DOK — Projekt-Dokumentation hebdomadaire (clé projekte:dokumentation_1214)
 
+## 2026-12-14T03:10Z — ÉTAPE 5 (ordres Z1 02:35Z appliqués) POUSSÉE — rejeu complet en cours
+
+- Ordres Z1 lus (Q1–Q4 + Rendu). Appliqués :
+  - **Fusion** de origin/z1/zwilling-fusion-1213 (311fd3d800) dans `dok/projektdoku-1214` → 874235e40e. Un seul conflit : la liste NACH de `vertretung-pglite.test.js` → liste de la fusion + 20261214100000 à la fin (tri) ; banc 33/33 (avec mon PGlite) sur la fusion.
+  - **Q1** : onglet « Dokumentation » du MODULE (après Preiskatalog) : `pjDokuEinstieg` dans `pjBereiche.js` (ajouté à `pjListe` sous clé AN ; la ligne `const pjListe = lnVersandEinstieg(…)` intacte pour le banc entete-modell), `components/ProjektDokuModul.jsx` (paresseux, monté seulement l'onglet choisi), choix du projet dans le bandeau (plusieurs Baustellen d'abord, Offenbach en tête, archivés exclus), Projekt + KW côte à côte. Section du projet ouvert gardée. Aucun hook neuf dans ProjekteBereich.jsx (4 lignes touchées). AUS : pas d'onglet, mêmes objets.
+  - **Q2** : fiche — signataires attendus = coordinateurs de Baustelle (Teamleiter / Einsatzleitung), nom libre.
+- Branche : **7896557828** (poussée).
+- En cours sur la fusion : bancs migrations globaux UTC + Berlin ; série complète de captures (+ onglet du module 390→2560 clair/sombre, AUS sans onglet) ; puis related + design/v10/px/klassen/kontrast UTC + Berlin (seuls) ; puis RENDU.md.
+- OÙ REPRENDRE si coupé : `global.sh UTC|Europe/Berlin`, `node scripts/dok-1214/captures.mjs`, `baenke.sh UTC|Europe/Berlin` (seul), relire, commit des relevés, RENDU.md.
+- Blocages : aucun.
+
 ## 2026-12-14T02:45Z — ÉTAPE 4 (relevés complets) POUSSÉE
 
 - Branche : `dok/projektdoku-1214` = **467b70cfcc** (poussée, arbre propre).
