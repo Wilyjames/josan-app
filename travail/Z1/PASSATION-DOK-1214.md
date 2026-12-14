@@ -127,3 +127,14 @@ la propriétaire ne voit pas de Zwilling du tout. À faire (clé neuve, AUS = au
 1) jamais « Alles erledigt » si la liste Für dich a un élément ouvert : montrer cet élément ;
 2) sans Schicht dans la semaine : une ligne utile (« Keine Schicht bis So 20.12. » + ce qui manque, ex. Verfügbarkeit) ;
 3) un titre reconnaissable sans mot de bureau (« Dein Stand », marque Josan) ; capture 390 relue avant pose.
+
+## PRIORITÉ 1 TERRAIN — « Mein Zwilling » du MA est caché (propriétaire, 07:25 Berlin : « comment tu peux programmer et tu caches ? »)
+Constat Z1 : ma:zwilling_einfach_1213 (an) DÉMONTE chez le MA la bande raccord7/MaZwilling (+ tiroir Meine Schicht / Meine
+Aufgaben / Was mich betrifft) et la carte MeinZwillingPlatz ; il ne reste que DeinStand, sans le nom Zwilling, qui se tait
+quand l'en-tête ou la liste « le disent déjà » → sur un vrai téléphone : une ligne « Alles erledigt », fausse.
+La propriétaire avait demandé de SIMPLIFIER LES MOTS, pas de retirer l'écran. Correction attendue (clé neuve, AUS = aujourd'hui) :
+- sur Heute, sous l'en-tête, une carte TOUJOURS visible titrée « Mein Zwilling » (marque Josan), mots de chantier seulement ;
+- contenu : Schicht (ou « Keine Schicht bis <dimanche> »), Fahrt, Unterkunft, Material, Papiere, puis LA chose à faire
+  (même source que « Für dich ») ; jamais « Alles erledigt » si Für dich a un ouvert ;
+- un clic ouvre le tiroir existant de raccord7 (Meine Schicht, Meine Aufgaben, Was mich betrifft), sans mots de bureau ;
+- captures 390 relues sur 3 cas : MA sans Schicht, MA avec Schicht demain, MA avec papier qui expire.
