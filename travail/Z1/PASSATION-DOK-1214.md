@@ -118,3 +118,12 @@ NIVEAU : LECTURE SEULE — aucun bouton n'écrit, rien ne part seul côté terra
 À FAIRE : (1) capture du Heute MA en prod à 390 (non contrôlé par Z1 le 14.12 : l'inventaire écrans a couvert GF,
 Teamleiter, Einsatzleitung) ; (2) poser AUTO-TERRAIN lot 1 (z1/auto-terrain-1214 8d6281d354, Anforderungen sans réponse) ;
 (3) lot 2 : Absage/Problem → un profil, check-in manquant, Ist-Zeit non saisie, Anträge non-paie, carte « automatisch ».
+
+## DÉFAUT VU PAR LA PROPRIÉTAIRE SUR LE TÉLÉPHONE D'UN MA (07:18 Berlin) — à corriger en premier côté terrain
+Heute MA, aucune Schicht en KW 51 : sous la clé ma:zwilling_einfach_1213, le Zwilling du MA = la carte « Dein Stand »
+(src/modules/maHeute/components/DeinStand.jsx, montée par MaHeute ; la bande raccord7 est volontairement retirée, HOTFIX 5).
+Sur l'écran : « Alles erledigt » ALORS QUE « Für dich · 1 offen » (Verfügbarkeit pflegen) juste dessous → contradiction ;
+la propriétaire ne voit pas de Zwilling du tout. À faire (clé neuve, AUS = aujourd'hui) :
+1) jamais « Alles erledigt » si la liste Für dich a un élément ouvert : montrer cet élément ;
+2) sans Schicht dans la semaine : une ligne utile (« Keine Schicht bis So 20.12. » + ce qui manque, ex. Verfügbarkeit) ;
+3) un titre reconnaissable sans mot de bureau (« Dein Stand », marque Josan) ; capture 390 relue avant pose.
