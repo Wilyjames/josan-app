@@ -19,7 +19,7 @@ import { funktionsSchluessel } from "../../../lib/funktionen.js";
 import { zusatzZusammenfassen, weekEinsaetze } from "../../../lib/woche.js";
 import { gleicherName } from "../../../lib/format.js";
 import { berlinTag, berlinUhr, antragWartetAufEntscheidung, antragEntscheider, kannBearbeiten } from "../../antraege/logic.js";
-import { DROLE_LABEL } from "../../../lib/roles.js";
+import { DROLE_LABEL } from "../../../lib/roles.js"; import { hfAbdeckungAn } from "../../../lib/hotfixAbdeckung1214.js"; import { abdeckungBefund1214 } from "./abdeckungBefund1214.js";
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 const kurz = (t) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(t || "")); return m ? `${m[3]}.${m[2]}.` : ""; };
@@ -35,7 +35,7 @@ const plural = (n, eins, viele) => `${n} ${n === 1 ? eins : viele}`;
 export const QUELLE_WORT = Object.freeze({ weeks: "Plan", maDokumente: "Nachweise", qualis: "Qualifikationen", antraege: "Anträge", schulungen: "Schulungen", verf: "Verfügbarkeit", stammdaten: "Stammdaten" });
 
 /** `abdeckung` = abdeckung4Wochen(bedarfsprognose(...)) ; `oeffnen(w)` ouvre la semaine dans le plan (facultatif). */
-export function abdeckungBefund({ abdeckung = null, oeffnen = null } = {}) {
+export function abdeckungBefund({ abdeckung = null, oeffnen = null } = {}) { if (hfAbdeckungAn()) return abdeckungBefund1214({ abdeckung, oeffnen }, { QUELLE_WORT, ORDNUNG });   // hotfix:abdeckung_1214
   if (!abdeckung || abdeckung.stand === "nicht_gemessen" || !Array.isArray(abdeckung.wochen)) {
     return { titel: "Abdeckung der nächsten Wochen: nicht gemessen", ruhig: true, ruhigText: "Abdeckung der nächsten Wochen: nicht gemessen", ruhigSub: "Der Plan der kommenden Wochen ist nicht gelesen — nichts wird angenommen.", zahlen: [], zeilen: [] };
   }
