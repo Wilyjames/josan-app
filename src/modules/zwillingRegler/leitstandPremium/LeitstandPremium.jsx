@@ -16,7 +16,7 @@ import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { SOLL_QUELLEN, sollJeGlied, frische, frischeText } from "../stundenKette.js";
 import { REGEL_ANKER } from "../anker.js";
-import { verlusteJeGlied } from "../leitstand/kette.js";
+import { verlusteJeGlied } from "../leitstand/kette.js"; import { ProjektFaden, fadenPremiumAn } from "../conceptReste/FadenPremium.jsx";
 import { ZEITRAEUME } from "../leitstand/ausnahmen.js"; import WocheNachspielen from "../q2/WocheNachspielen.jsx"; import { freiZeitraum } from "../q2/wocheNachspielen.js"; import { q2An } from "../q2/schalter.js"; import { hauptursache, hauptursacheText } from "../q2/hauptursache.js"; import { sollDatum, sollDatumText } from "../q2/sollDatum.js";   // Z1 Q2 ligne 80 (AUS : rien) · Z1 Q2 ligne 63 (AUS : rien)
 import { leitstandPorten, refusText } from "../leitstand/laden.js";
 import { PremiumStil, Held, Kennzahl, Teil, Balken, Marke, Filter, Leer, Skelett } from "../premium/leitstandBausteine.jsx";
@@ -44,7 +44,7 @@ function Huelle({ children }) {
   );
 }
 
-function GliedDetail({ g, s, basis, verl, darf, P, neu, hist = [] }) {
+function GliedDetail({ g, s, basis, verl, darf, P, neu, hist = [], faelle = null, heute = "", onGehZu = null }) {
   const [entwurf, setEntwurf] = useState("");
   const [laeuft, setLaeuft] = useState(false);
   const [meldung, setMeldung] = useState(null);
@@ -60,7 +60,7 @@ function GliedDetail({ g, s, basis, verl, darf, P, neu, hist = [] }) {
   const spalte = (titel, liste, leer) => (
     <div className="zls-spalte">
       <b>{tt(titel)}</b>
-      {liste && liste.length ? <ul>{liste.map((x) => <li key={x.k}><span>{x.t}</span><b>− {std(x.h)}</b></li>)}</ul> : <p className="zpl-leise">{tt(leer)}</p>}
+      {liste && liste.length ? <ul>{liste.map((x) => [<li key={x.k}><span>{x.t}</span><b>− {std(x.h)}</b></li>, x.mehr ? <li key={`${x.k}:faden`}>{x.mehr}</li> : null])}</ul> : <p className="zpl-leise">{tt(leer)}</p>}
     </div>
   );
   return (
@@ -68,7 +68,7 @@ function GliedDetail({ g, s, basis, verl, darf, P, neu, hist = [] }) {
       {!g.gemessen ? <p className="zpl-leise">{tt("Dieses Glied wird in diesem Zeitraum nicht gemessen — es zählt weder als Verlust noch als erfüllt.")}</p> : null}
       {g.gemessen && g.nr > 1 ? (
         <div className="zls-drei">
-          {spalte("Verlust je Projekt", (g.jeProjekt || []).slice(0, 5).map((p) => ({ k: p.projekt, t: p.projekt, h: p.verlust })), "Kein Verlust an diesem Glied.")}
+          {spalte("Verlust je Projekt", (g.jeProjekt || []).slice(0, 5).map((p) => ({ k: p.projekt, t: p.projekt, h: p.verlust, ...(fadenPremiumAn() ? { mehr: <ProjektFaden projekt={p.projekt} faelle={faelle} heute={heute} onGehZu={onGehZu} /> } : {}) })), "Kein Verlust an diesem Glied.")}
           {spalte("Verlust je Profil", verl ? verl.jeProfil.slice(0, 5).map((p) => ({ k: p.profil, t: profilName(p.profil), h: p.stunden })) : null, verl ? "Kein Verlust an diesem Glied." : "Keine Zuordnung je Schicht.")}
           {spalte("Verlust je Ursache", verl ? verl.jeRegel.slice(0, 5).map((x) => ({ k: x.regel, t: tt(x.text), h: x.stunden })) : null, verl ? "Kein Verlust an diesem Glied." : "Keine Zuordnung je Schicht.")}
         </div>
@@ -168,7 +168,7 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
                     <span className="zls-zahl"><b>{g.gemessen ? std(g.offen > 0 ? g.ist : g.wirksam) : "—"}</b>
                       <small>{!g.gemessen ? tt("nicht gemessen") : g.geschaetzt ? tt("geschätzt") : s && g.nr > 1 ? `${tt("Soll")} ${anteil(s.wert)}` : basis ? anteil(g.wirksam / basis) : ""}</small></span>
                   </button>
-                  {auf ? <GliedDetail g={g} s={s} basis={basis} verl={verlusteJeGlied(g.nr, einsaetze, faelle, gemessen)} darf={darf} P={P} neu={neu} hist={daten && daten.historie ? daten.historie.zeilen : []} /> : null}{auf && leitstandResteAn() ? <PremiumDrill g={g} daten={daten} faelle={faelle} heute={heute} von={r.fenster ? r.fenster.montag : ""} wahr={!!daten.wahr} jetzt={jetzt} onGehZu={onGehZu} /> : null}
+                  {auf ? <GliedDetail g={g} s={s} basis={basis} verl={verlusteJeGlied(g.nr, einsaetze, faelle, gemessen)} darf={darf} P={P} neu={neu} hist={daten && daten.historie ? daten.historie.zeilen : []} faelle={faelle} heute={heute} onGehZu={onGehZu} /> : null}{auf && leitstandResteAn() ? <PremiumDrill g={g} daten={daten} faelle={faelle} heute={heute} von={r.fenster ? r.fenster.montag : ""} wahr={!!daten.wahr} jetzt={jetzt} onGehZu={onGehZu} /> : null}
                 </li>
               );
             })}
