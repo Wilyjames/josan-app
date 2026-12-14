@@ -67,3 +67,13 @@ Ce que j'ai écrit plus haut, « Netz → Verbindungen », est périmé. C'est l
   - Si `tagesbericht:netz` est éteinte en prod, c'est cela que voit la propriétaire.
   - Il faut de toute façon cette clé pour S97 : elle est à allumer par DOK, et ensuite seulement la GF peut dire « ja, Stufe 1 ».
 - ULTRA n'a aucun accès prod : l'état réel des clés reste à vérifier par DOK.
+
+## DEMANDE À DOK — S97 « Rückgabe mit Mangel » (relais de la propriétaire, 14.12 ~11:50)
+- **Correction de ma piste précédente.** `tagesbericht:netz` est **allumée** en prod. Preuve : la propriétaire voit la carte « Verbindungen (Stufe) » sous Regler › Übersicht › Erweitert (capture 11:45), et cette carte n'existe que si `tagesberichtNetzAn()` est vraie (tagesbericht/schalter.js:454 ; eineSeiteRueckbau/schalter.js `erweitertKarten`).
+- S97 est bien dans la liste : sous S62 (ordre du catalogue, pas des numéros), « Offen », bouton Ja présent. La GF dit « Ja » (Stufe 1) elle-même.
+- **À faire par DOK, le moment venu** (la propriétaire demande que DOK fasse le réglage lui-même) :
+  1. Vérifier en prod que la migration `20261129901200_netz_d2_rueckgabe_mangel.sql` est posée.
+  2. Vérifier `read_from["tagesbericht:netz_rueckgabe_mangel"]` (probablement absente = AUS) et l'allumer (`"an"`), après le « Ja » de la GF sur S97.
+  3. Redéployer la fonction edge du Netz (elle embarque drahtVorschlaege.js).
+  4. Contrôler : un Rückgabe-Protokoll avec un nouveau Mangel (données d'essai) → le fait `ereignis:fuhrpark:rueckgabe_mangel` → proposition `fahrzeug_schaden` en Stufe 1.
+- ULTRA n'a aucun accès prod : rien de vérifié côté serveur, rien allumé.
