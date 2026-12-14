@@ -49,6 +49,10 @@
 .sec.pd .pd-gold-knopf{background:var(--gold);color:#16213A;border:0;font-weight:700;display:inline-flex;align-items:center;gap:var(--sp-2);
   min-height:var(--tap,2.75rem);padding:0 var(--sp-4);border-radius:var(--r-knopf,.75rem);box-shadow:0 .5rem 1.25rem -.75rem rgba(140,108,43,.9)}
 .sec.pd .pd-gold-knopf:disabled{opacity:.5;box-shadow:none}
+/* survol SANS déplacement : le « lift » 1px de la coque fait trembler le bouton sous un pointeur posé sur son bord
+   (survol → monte → plus survolé → redescend …). Ici le survol éclaire, rien ne bouge. */
+.shell .sec.pd button:hover,.shell .sec.pd button:active,.sec.pd button:hover,.sec.pd button:active{transform:none;translate:none}
+.sec.pd .pd-gold-knopf:hover:not(:disabled){filter:brightness(1.06);box-shadow:0 .625rem 1.5rem -.625rem rgba(140,108,43,.95)}
 
 /* ---------- la feuille crème ---------- */
 .sec.pd .pd-blatt{background:var(--pd-creme);border:1px solid var(--pd-papier-rand);border-radius:var(--r-l,1rem);box-shadow:var(--pd-schatten);
