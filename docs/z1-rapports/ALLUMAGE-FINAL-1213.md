@@ -1,6 +1,6 @@
 # Liste d'allumage finale — prochaine pose (13.12.2026)
 
-Tenue par C. Présence vérifiée sur `z1/pose-candidate-1213` @76df04f499, par `git grep` et `git ls-tree`. La liste est régénérée à chaque nouvelle tête de la candidate.
+Tenue par C. Présence vérifiée sur `z1/pose-candidate-1213` @dcda72b4dd, par `git grep` et `git ls-tree`. La liste est régénérée à chaque nouvelle tête de la candidate.
 
 Chaque clé s'allume par `read_from["<clé>"] = "an"`. Elle s'éteint par « aus » ou en retirant la ligne, ce qui rend l'écran d'hier.
 **Aucune clé interdite** (contrôle par script contre la liste des règles). Aucune clé de santé. La paie n'est pas touchée.
@@ -86,7 +86,7 @@ Plus, en pose 2 : les migrations 640100 à 640700 du 3e tour de `zwilling:q6_kon
 
 ## Pose 2 — état exact sur la fusion
 
-Contrôle sur `z1/zwilling-fusion-1213` @ff39579eb3 (même méthode). Une clé « pas encore fusionnée » attend l'entrée de sa branche ; sa pose 2 ne peut pas partir sans elle.
+Contrôle sur la pose 2 figée @ff39579eb3 (même méthode ; la tête de `z1/zwilling-fusion-1213` porte en plus la pose 3, section suivante). Une clé « pas encore fusionnée » attend l'entrée de sa branche ; sa pose 2 ne peut pas partir sans elle.
 
 | rang | clé | code sur la fusion | fiche sur la fusion | migrations de la fusion qui nomment la clé | remarque |
 |---|---|---|---|---|---|
@@ -218,15 +218,15 @@ Toutes additives, à poser avant d'allumer les clés de la pose 2, dans l'ordre 
 | Clé | Contenu | Suppose | Migrations | État |
 |---|---|---|---|---|
 | `josan:assistent_premium_1213` | écrans de l'Assistent premium (AP-A, AP-B, AP-C ; 0c48ca4dee, f858218fd1) | pose prod de 76df04f499 | aucune | **AN depuis 23:19Z** (cmp IDENTIQUE, carte 1528 égale à la cible, cloches 0) |
-| `projekte:nachtrag_premium_1213` | fenêtre NM, écrans Nachtrag-Modell (onglet Los, formulaire LN à en-têtes, Cockpit/Alarm/NT-Antrag/LV harmonisés ; mise en page seule, clé AUS = rendu d'hier) | **rendue** : NM 88e6a910a9, tête 52079cb91b (retour Z1 : tableaux Stand · Prognose, Alarm entière dès 1440) sur `z1/nm-premium-1213` (base 2e7314f193), pas encore dans la candidate | aucune | à verser dans la candidate, puis pose prod et allumage ; fiche docs/schalter/projekte-nachtrag-premium-1213.md |
+| `projekte:nachtrag_premium_1213` | fenêtre NM, écrans Nachtrag-Modell (onglet Los, formulaire LN à en-têtes, Cockpit/Alarm/NT-Antrag/LV harmonisés ; mise en page seule, clé AUS = rendu d'hier) | **versée dans la candidate** (dcda72b4dd, tête 52079cb91b ; pas encore en prod) : NM 88e6a910a9, tête 52079cb91b (retour Z1 : tableaux Stand · Prognose, Alarm entière dès 1440) sur `z1/nm-premium-1213` (base 2e7314f193) | aucune | pose prod de dcda72b4dd, puis allumage ; fiche docs/schalter/projekte-nachtrag-premium-1213.md |
 
 ## Pose 3 — après la pose 2 (décision Z1, 13.12 22:16)
 
-Préparée par FUSION, auditée par t6. Rien n'est posé ni allumé par cette session. Contenu connu :
+**Versée dans `z1/zwilling-fusion-1213` le 14.12 (tête 1b1282759e)** : pose 2 = ff39579eb3 (c7ebcb23cf), candidate PROD 76df04f499 (1df4d28e5e), puis L7, E8, A5. Rien n'est posé ni allumé par cette session.. Migrations de la pose 3 (en plus des migrations de la pose 2), à poser dans l'ordre des noms, inverse de chacune présente dans `supabase/rollback/` : `20261213760000_l7_frist_rejeu.sql`, `20261213775000_zwilling_stufe5.sql`. Contenu :
 
-- `zwilling:grenzen_l7_1213` (nouvelle clé, allumée par ordre de la propriétaire) — L7 98fad4ec74, branche `z1/l7-grenzen-1213` : lignes 68, 85, 201. La correction de 731200 faite EN PLACE par L7 devient une **migration neuve** de la pose 3, puisque 731200 part telle quelle avec la pose 2 ;
-- `zwilling:eine_seite_rueckbau_1213` (nouvelle clé, avec `zwilling:regler_eine_seite_1213`) — E8 defc51dab7, branche `z1/e8-eine-seite-1213` : lignes 372, 385 ; 5 cartes de réglage passent au Regler (Übersicht › Erweitert), cachées au Cockpit pour chefin et master ; aucun code supprimé ;
-- `zwilling:stufe5_1213` (nouvelle clé) — A5 d6b7e35398, branche `z1/a5-stufe5-1213` : ligne 351, niveau 5 « Beobachter » ; migration additive `20261213775000_zwilling_stufe5.sql` (+ inverse) à poser avant la clé, à auditer par t6 ;
+- `zwilling:grenzen_l7_1213` (nouvelle clé, allumée par ordre de la propriétaire) — L7 98fad4ec74, branche `z1/l7-grenzen-1213` : lignes 68, 85, 201. versé (56108a897e). 731200 remise à l'octet de de93525e50 ; la correction de L7 devient la **migration neuve `20261213760000_l7_frist_rejeu`** (b0f00a2fcd : CREATE OR REPLACE des deux fonctions, mêmes signatures, SECURITY DEFINER) ;
+- `zwilling:eine_seite_rueckbau_1213` (nouvelle clé, avec `zwilling:regler_eine_seite_1213`) — E8 defc51dab7, branche `z1/e8-eine-seite-1213` : lignes 372, 385 ; 5 cartes de réglage passent au Regler (Übersicht › Erweitert), cachées au Cockpit pour chefin et master ; aucun code supprimé ; versé (7dab3869cf) ;
+- `zwilling:stufe5_1213` (nouvelle clé) — A5 tête 979b431843 (légende « Verteilung » en plus), branche `z1/a5-stufe5-1213`, versé (40c396f806 ; garde ETAT-CIBLE 107ff5e248) : ligne 351, niveau 5 « Beobachter » ; migration additive `20261213775000_zwilling_stufe5.sql` (+ inverse) à poser avant la clé ; **audit t6 de 775000 attendu** (aucun rapport t6 après e57fd73ed3) ;
 - R214 a39b43b67a : retrait du code de la carte « Verteilung übernehmen » — **déjà versé dans la candidate** par Z1 (2923e27a47), donc avec le prochain déploiement, pas en pose 3 ;
 - écrans de l'Assistent : `josan:assistent_premium_1213` (AP-A, AP-B, AP-C assemblés) — **déjà dans la candidate** (0c48ca4dee, f858218fd1 ; tête 76df04f499), avec le prochain déploiement.
 
