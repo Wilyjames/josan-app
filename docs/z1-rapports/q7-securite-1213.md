@@ -1045,3 +1045,30 @@ Réécritures **voulues** (relues, en exception) :
 - **Bancs** sur e67134a2f5 : q7c (mon fichier, 76/77xxxx), Q7t-2 et generalprobe n5, **32/32 en UTC et en Berlin**. Le catalogue serveur est inchangé depuis 1b1282759e (Q7al).
 - **Remarque de forme** (pas de sécurité ; règle d'interface de Z1) : `tracker.css` ajoute **19 `1px`**. Ce sont des filets de bordure et le motif standard « lecteur d'écran seul » (`width:1px;height:1px;clip`). À trancher par Z1 : jetons de ligne (`var(--linie…)` en épaisseur), ou exception admise pour les filets et le motif sr-only.
 - **Tranché par Z1 (14.12)** : la règle de la propriétaire est « pas de px sauf 1px ». Les 19 filets `1px` et le motif sr-only de `tracker.css` sont **conformes**, rien à changer. Delta Nachtrag-Modell : **CONFORME sans réserve**.
+
+## Q7an — DOK 20261214100000_projekt_dokumentation (dok/projektdoku-1214 @7896557828, base 311fd3d800) : CONFORME sur le fond ; UN écart (ETAT-CIBLE)
+
+- **Table** `projekt_dokumentation` : RLS, tout retiré à public, anon et authenticated, aucune policy : **RPC seulement**. Classe `betrieb` dans `tabellen_klassen`. Additif.
+- **Fonctions** : toutes SECURITY DEFINER avec search_path vide.
+  - Les aides (`_waechter`, `_an`, `_json`, `_pruefen`) sont retirées aux clients.
+  - Les 3 RPC (`lesen`, `speichern`, `unterschreiben`) sont accordées à authenticated, toutes derrière `projekt_doku_pruefen` : `auth.uid()`, clé `projekte:dokumentation_1214`, `hat_recht('projekte.select')`. Pour écrire et signer, en plus : `schreiben.projekte`, `schreiben.nachtrag`, `schreiben.plan` ou `baustellen.write`. Il n'y a pas de RPC « erzeugen » à part : la première `speichern` crée.
+- **Sonde 18 comptes** (q7Welt, clé AN) :
+  - lire et enregistrer : master, chefin, teamleiter, einsatzleiter, statistiker, projektmanager ;
+  - lire seulement : lohn, lnb, qm ;
+  - **42501 pour les 9 autres**, dont ma1, ma2 et le compte sans profil ;
+  - accès direct à la table : 42501 pour tous.
+- **Figé après signature, sans contournement** (déclencheur `projekt_doku_waechter`, BEFORE UPDATE OR DELETE). Sonde : une fois signé, la RPC refuse la réécriture (55006). Même le **superutilisateur** reçoit :
+  - `UPDATE inhalt` → 55006 ;
+  - `UPDATE unterschriften = '[]'` → 55006 ;
+  - `UPDATE zustand = 'gespeichert'` → 55006 ;
+  - `DELETE` → 42501.
+  - Les signatures ne font que s'ajouter (préfixe inchangé). Une version `unterschrieben` ne peut que passer à `ersetzt`, et une version `ersetzt` est immuable.
+  - Une correction crée une **nouvelle fassung** (`vorgaenger`) et l'ancienne reste.
+- **Une seule version vivante** par (projet, Baustelle, KW) : index unique partiel `where zustand <> 'ersetzt'`, plus un verrou `pg_advisory_xact_lock` et le CAS `p_id` (PT409). C'est la Baustelle, pas le Los, qui fait la clé, selon la fiche.
+- **Signatures jamais fabriquées par le serveur** : l'image PNG (data-URL contrôlée, 200 à 400000 caractères), le nom et la fonction viennent du client. Le serveur n'ajoute que l'heure et `von = auth.uid()`. Une zone ne se signe qu'une fois (PT409).
+- **Paie** : aucune table ni clé de paie lue. Le compte lohn ne fait que lire des documentations de projet.
+- **Inverse** : il ne fait que retirer les 3 RPC à authenticated. Aucune table, ligne, signature, garde ni classe n'est effacée.
+- **Bancs** (7896557828) : `projektdoku-1214-pglite`, vertretung et generalprobe n5, 44/44 en UTC et en Berlin.
+- **ÉCART** : `t12-etat-cible-pglite` est **rouge** (« ETAT-CIBLE.json couvre exactement chaque garde lue par une migration ») : il manque `read_from|projekte:dokumentation_1214`.
+  - **Prescription** (titulaire DOK) : ajouter l'entrée à `docs/schalter/ETAT-CIBLE.json` sur le modèle de 107ff5e248 (`prod: null`, `staging: null`, `valeur_ein: "an"`, fiche `docs/schalter/projekte-dokumentation-1214.md`, migration 20261214100000). Puis rejouer T12 en UTC et en Berlin.
+- **Durcissement facultatif** (pas un écart) : un `TRUNCATE` par service_role contournerait le déclencheur par ligne. Un déclencheur `before truncate … for each statement` qui lève fermerait aussi cette porte de serveur.
