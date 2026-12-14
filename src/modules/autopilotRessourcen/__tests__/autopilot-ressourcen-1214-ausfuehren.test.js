@@ -1,52 +1,39 @@
-// Z1 / AUTO-RES (14.12.2026) — l'exécuteur, avec un faux journal (même règles que la migration). Données inventées.
+// Z1 / AUTO-RES (14.12.2026) — l'exécuteur sans journal propre (retiré : 2e moteur). Données inventées.
 import { describe, it, expect, vi } from "vitest";
 import { ressourcenAusfuehren, MAX_GESTEN_PRO_LAUF } from "../ausfuehren.js";
 
-function journal() {
-  const z = new Map();
-  const rpc = vi.fn(async (name, a) => {
-    if (name === "ressourcen_autopilot_1214_beanspruchen") {
-      if (!z.has(a.p_schluessel)) z.set(a.p_schluessel, { id: a.p_schluessel, zustand: "wartet", faellig: a.p_stunden === 0, faellig_ab: "x" });
-      return { data: z.get(a.p_schluessel) };
-    }
-    const r = z.get(a.p_id);
-    if (r.zustand !== "wartet") return { data: { geaendert: false } };
-    r.zustand = name.endsWith("ausgefuehrt") ? "ausgefuehrt" : "hinfaellig";
-    return { data: { geaendert: true } };
-  });
-  return { rpc, z };
-}
-const g = (s, art = "aufgabe_anlegen", stunden = 0) => ({ schluessel: s, modul: "fuhrpark", katalog: "9c7259e6e5", stunden, profil: "fuhrpark", grund: "Automatisch: Banc", bezug: s, geste: { art } });
+const g = (s, art = "psa_bestellentwurf", stunden = 0) => ({ schluessel: s, modul: "psa", katalog: "psa-mindest", stunden, profil: "verwaltung", grund: "Automatisch: Banc", bezug: s, geste: { art } });
 
 describe("exécuteur", () => {
   it("clé AUS : rien appelé", async () => {
-    const { rpc } = journal();
-    expect(await ressourcenAusfuehren([g("a")], { rpc, haende: {}, an: false })).toEqual({ lauf: "aus", ergebnisse: [] });
-    expect(rpc).not.toHaveBeenCalled();
+    const hand = vi.fn();
+    expect(await ressourcenAusfuehren([g("a")], { haende: { psa_bestellentwurf: hand }, an: false })).toEqual({ lauf: "aus", ergebnisse: [] });
+    expect(hand).not.toHaveBeenCalled();
   });
-  it("réserve, exécute une fois, trace « automatisch » ; rejeu = rien de plus", async () => {
-    const { rpc } = journal();
+  it("exécute par la main avec la clé du geste, trace « automatisch » une seule fois par onglet", async () => {
     const hand = vi.fn(async () => "ok");
     const verlauf = vi.fn();
-    const r1 = await ressourcenAusfuehren([g("a")], { rpc, haende: { aufgabe_anlegen: hand }, verlauf, an: true });
+    const erledigt = new Set();
+    const r1 = await ressourcenAusfuehren([g("a")], { haende: { psa_bestellentwurf: hand }, verlauf, an: true, erledigt });
     expect(r1.ausgefuehrt).toBe(1);
+    expect(hand).toHaveBeenCalledWith(expect.objectContaining({ art: "psa_bestellentwurf", schluessel: "a" }));
     expect(verlauf).toHaveBeenCalledWith(expect.objectContaining({ akteur: "automatisch", aktion: "autopilot_ressourcen", grund: "Automatisch: Banc" }));
-    const r2 = await ressourcenAusfuehren([g("a")], { rpc, haende: { aufgabe_anlegen: hand }, verlauf, an: true });
-    expect(r2.ergebnisse[0].stand).toBe("ausgefuehrt");
+    const r2 = await ressourcenAusfuehren([g("a")], { haende: { psa_bestellentwurf: hand }, verlauf, an: true, erledigt });
+    expect(r2.ergebnisse[0].stand).toBe("schon_erledigt");
     expect(hand).toHaveBeenCalledTimes(1);
     expect(verlauf).toHaveBeenCalledTimes(1);
   });
-  it("Einspruch en cours : pas exécuté ; hinfällig ; sans main ; erreur isolée", async () => {
-    const { rpc } = journal();
+  it("délai d'opposition : jamais exécuté ici ; hinfällig sans trace ; sans main ; erreur isolée", async () => {
+    const verlauf = vi.fn();
     const kaputt = vi.fn(async () => { throw new Error("x"); });
-    const r = await ressourcenAusfuehren([g("w", "aufgabe_anlegen", 24), g("h", "hin"), g("o", "unbekannt"), g("k", "kaputt"), g("b")],
-      { rpc, haende: { aufgabe_anlegen: async () => "ok", hin: async () => "hinfaellig", kaputt }, an: true });
-    expect(r.ergebnisse.map((e) => e.stand)).toEqual(["einspruch_laeuft", "hinfaellig", "ohne_hand", "fehler", "ausgefuehrt"]);
+    const r = await ressourcenAusfuehren([g("w", "psa_bestellentwurf", 24), g("h", "hin"), g("o", "unbekannt"), g("k", "kaputt"), g("b")],
+      { haende: { psa_bestellentwurf: async () => "ok", hin: async () => "hinfaellig", kaputt }, verlauf, an: true });
+    expect(r.ergebnisse.map((e) => e.stand)).toEqual(["nicht_sofort", "hinfaellig", "ohne_hand", "fehler", "ausgefuehrt"]);
+    expect(verlauf).toHaveBeenCalledTimes(1);
   });
   it("plafond par passage", async () => {
-    const { rpc } = journal();
     const viele = Array.from({ length: 40 }, (_, i) => g(`n${i}`));
-    const r = await ressourcenAusfuehren(viele, { rpc, haende: { aufgabe_anlegen: async () => "ok" }, an: true, max: 99 });
+    const r = await ressourcenAusfuehren(viele, { haende: { psa_bestellentwurf: async () => "ok" }, an: true, max: 99 });
     expect(r.ergebnisse).toHaveLength(MAX_GESTEN_PRO_LAUF);
   });
 });

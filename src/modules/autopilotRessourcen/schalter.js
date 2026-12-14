@@ -3,7 +3,7 @@
 //  Le domaine (Fuhrpark, Material, Unterkunft, Fahrgemeinschaft, PSA) agit seul seulement si
 //  read_from["autopilot:ressourcen_1214"] = "an" ET read_from["zwilling:autopilot_1214"] = "an" (clé maîtresse, AUTO).
 //  Une seule AUS (ou illisible) = faux, sans autre lecture : l'app d'aujourd'hui, bit pour bit.
-//  Le serveur fait la même conjonction (20261214170000, ressourcen_autopilot_1214_an).
+//  Côté serveur : rien ne lit cette clé (le journal 20261214170000 est retiré, décision DOK 14.12).
 // ============================================================
 import { schalterAn } from "../../lib/schalterKarte.js";
 

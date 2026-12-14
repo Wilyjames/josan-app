@@ -1,15 +1,16 @@
 # autopilot:ressourcen_1214 — die Ressourcen laufen von allein (außer Lohn)
 
 - Schlüssel: read_from["autopilot:ressourcen_1214"] = "an" UND read_from["zwilling:autopilot_1214"] = "an" (Hauptschlüssel, AUTO). Einer AUS = die App von heute, Bit für Bit.
-- Migration: supabase/migrations/20261214170000_autopilot_ressourcen_1214.sql (Journal + Einspruch-Warteschlange, RPC), Inverse: supabase/rollback/20261214170000_autopilot_ressourcen_1214_inverse.sql.
-- Logik: src/modules/autopilotRessourcen/ (schalter.js, inventar.js, planer.js). Bänke: __tests__/ (UTC und Europe/Berlin).
+- Keine Migration (14.12: das eigene Journal 20261214170000 wurde zurückgenommen — kein zweiter Motor). Der Schlüssel wird nur im Browser gelesen; Spur im bestehenden Verlauf („automatisch“).
+- Ausgelöst beim Öffnen von Verwaltung › PSA und Fahrgemeinschaft › Vorschläge (Profil des Moduls); Idempotenz über die bestehende Tür (clientRequestId).
+- Logik: src/modules/autopilotRessourcen/ (schalter.js, inventar.js, planer.js, haende.js, ausfuehren.js, RessourcenAutopilot.jsx). Bänke: __tests__/ (UTC und Europe/Berlin).
 - Nichts wird hier gesetzt, eingeschaltet oder ausgerollt: Z1 entscheidet unter Lohnkontrolle.
 
 ## Inventar (28 Stellen)
 | Modul | Stelle | wartet auf | wird | Profil | warum |
 |---|---|---|---|---|---|
-| fuhrpark | Entscheidungs-File › Übernehmen (TÜV läuft ab, Führerschein läuft ab, Fahrzeug-Bedarf) | Klick „Übernehmen“, damit aus dem Fakt eine Aufgabe wird | automatisch, sofort | fuhrpark | Idempotent (clientRequestId = Fakt-ID), Aufgabe an die Rolle, rücknehmbar |
-| material | Entscheidungs-File › Übernehmen (Rückgabe überfällig, Bestand niedrig) | Klick „Übernehmen“ | automatisch, sofort | material | Idempotent, Aufgabe an die Rolle, rücknehmbar |
+| fuhrpark | Entscheidungs-File › Übernehmen (TÜV läuft ab, Führerschein läuft ab, Fahrzeug-Bedarf) | Klick „Übernehmen“, damit aus dem Fakt eine Aufgabe wird | über den Netz (S50/S54/S57) | fuhrpark | Der Netz trägt diese Fakten bereits — eine einzige Hand |
+| material | Entscheidungs-File › Übernehmen (Rückgabe überfällig, Bestand niedrig) | Klick „Übernehmen“ | über den Netz (S84) | material | Der Netz trägt diese Fakten bereits — eine einzige Hand |
 | psa | Verwaltung › PSA › „PSA unter Mindestbestand“ | Jemand muss die Liste sehen und „＋ Bestellung“ klicken | automatisch, sofort | verwaltung | Bestellentwurf „offen“, intern; nichts geht an den Lieferanten, bevor ein Mensch „geliefert“ bucht |
 | fahrgemeinschaft | Fahrgemeinschaft › Vorschläge › „Analyse aktualisieren“ | Manueller Lauf je Baustelle und Tag | automatisch, sofort | fahrgemeinschaft | Rechnet nur Vorschläge; nichts wird bestätigt |
 | material | Material › Mietmaterial: Rückgabe fällig / Kaution offen | Glocken nur bei geöffnetem Browser (Server-Ticker hinter AUS-Schlüssel) | Server-Familie unter dem Schlüssel (Lot 2) | material | material_miete_ende_ticken existiert |
@@ -20,7 +21,7 @@
 | fuhrpark | Panne gemeldet → Fahrzeug bleibt „verfügbar“ | Schlüssel AUS | automatisch, sofort | fuhrpark | Fahrzeug auf „Werkstatt“, rücknehmbar |
 | unterkunft | Unterkunft › „auszieht heute“ (offener Aufenthalt nach Planende) | Manueller Klick | automatisch nach 24 Std. Einspruch | unterkunft | Bett frei nach Planende; Daten bleiben änderbar |
 | unterkunft | Unterkunft › „Noch aktuell?“ nach 168 Std. | Bestätigung | automatisch, sofort | unterkunft | Der Plan sagt, ob der Bedarf noch besteht |
-| material | Material › Miete bei Baustellenende abschließen | Schlüssel AUS | automatisch nach 24 Std. Einspruch | material | Geht an den Vermieter |
+| material | Material › Miete bei Baustellenende abschließen | Schlüssel AUS | bleibt beim Menschen | material | Hängt am Projekt (Baustellenende): Projekte laufen nie automatisch (Inhaberin 14.12) — höchstens Vorschlag |
 | fuhrpark | Fuhrpark › Anfrage: Zuordnen & beantworten | Mensch wählt das Fahrzeug | automatisch, sofort | fuhrpark | Nur wenn genau EIN passendes freies Fahrzeug und gültiger Führerschein; Zuordnung beendbar |
 | fuhrpark | Fuhrpark › Fahrzeug-Bedarf: Zuordnen | Mensch wählt unter bis zu 3 Fahrzeugen | automatisch, sofort | fuhrpark | Nur bei eindeutigem Vorschlag und gültigem Führerschein |
 | fahrgemeinschaft | Fahrgemeinschaft › Vorschlag bestätigen | Einsatzleitung bestätigt, MA werden benachrichtigt | automatisch nach 24 Std. Einspruch | fahrgemeinschaft | Geht an die MA; „Bestätigung zurücknehmen“ existiert |
@@ -37,4 +38,4 @@
 | material | Material › Kaution erstattet | Zahlungseingang beim Vermieter | bleibt beim Menschen | material | Geld von außen, nur ein Mensch sieht den Eingang |
 | psa | PSA › „geliefert“ (Bestand, Kosten) | Ware kommt an | bleibt beim Menschen | verwaltung | Physischer Wareneingang |
 
-Zählung: 9 sofort, 3 nach Einspruch, 5 Server-Familien, 11 menschlich (davon 3 Lohn).
+Zählung: 7 sofort (davon heute verdrahtet: PSA-Bestellentwurf, Fahrgemeinschaft-Analyse), 2 nach Einspruch (nicht verdrahtet), 5 Server-Familien (laufen bereits über ihre eigenen Schlüssel), 2 über den Netz, 12 menschlich (davon 3 Lohn).

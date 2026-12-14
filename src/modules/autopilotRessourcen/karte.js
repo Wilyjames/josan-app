@@ -1,6 +1,7 @@
 // ============================================================
 //  Z1 / AUTO-RES (14.12.2026) — LA CARTE DU DOMAINE, EN LOGIQUE PURE.
-//  Entrée : la réponse de ressourcen_autopilot_1214_heute() (20261214170000) — compteurs, aucun nom, aucun montant.
+//  Entrée : compteurs du jour (erledigt, je_modul, einspruch_laeuft) — aucun nom, aucun montant. Source prévue :
+//  netz_automatik_heute filtré sur le domaine ressourcen, quand AUTO l'expose (le journal 20261214170000 est retiré).
 //  Sortie : « Heute automatisch erledigt: n » (et par module), « Wartet auf dich » = seulement les gestes dont le délai
 //  d'opposition court (annulables), avec les heures restantes en « Std. ». Le reste humain est dit en une phrase.
 // ============================================================

@@ -60,7 +60,7 @@ import {
 } from "../../../lib/entscheidungen.js";
 
 // R3.3 — la clef d'un Vorgang et la tâche OUVERTE d'un fait : voir sichten.js.
-import { offeneAufgabeZurEntscheidung, vorgangsSchluessel } from "../sichten.js"; import RessourcenAutopilot from "../../autopilotRessourcen/RessourcenAutopilot.jsx"; import { aufgabeHand } from "../../autopilotRessourcen/haende.js";   // AUTO-RES 14.12 : autopilot:ressourcen_1214 + zwilling:autopilot_1214 (AUS : rien de monté)
+import { offeneAufgabeZurEntscheidung, vorgangsSchluessel } from "../sichten.js";
 // M3.css-cibles-2 (12.11.2026, wagon W5c) : la zone de 44 px du « ⓘ » du titre, posée
 // dans <head> (aucun fichier de plus dans dist/assets). Ligne posée EN FIN de bloc, loin
 // de la ligne de M3.css-divers (entscheidungsfeldLesbar) : les deux branches ne se croisent pas.
@@ -671,7 +671,7 @@ export default function Entscheidungsfeld({
   }, [onEntscheidungSchliessen, akteur, melden]);
 
   return (
-    <div className="ef"><SucheKopf modulId="entscheidungen" quellen={suchQuellen} views={["entscheidungen"]} view="entscheidungen" beimZiel={(z) => setFilter(z && z.extra && z.extra.stumm ? "stumm" : "alle")} label={tt("Entscheidungen durchsuchen")} platzhalter={tt("Fakt, Baustelle, Name oder Abteilung suchen")} kurz={tt("Entscheidungen durchsuchen")} /><RessourcenAutopilot lage={{ fakten: liste }} haende={{ aufgabe_anlegen: aufgabeHand({ onAufgabe, todos }) }} />
+    <div className="ef"><SucheKopf modulId="entscheidungen" quellen={suchQuellen} views={["entscheidungen"]} view="entscheidungen" beimZiel={(z) => setFilter(z && z.extra && z.extra.stumm ? "stumm" : "alle")} label={tt("Entscheidungen durchsuchen")} platzhalter={tt("Fakt, Baustelle, Name oder Abteilung suchen")} kurz={tt("Entscheidungen durchsuchen")} />
       <header className="ef-kopf">
         {/* 01.10.2026 · clause 311 — CE QUI EXPLIQUE SORT DE LA VUE (étalon §1.2).
             Mesuré : cette phrase valait 32 px sur les 180 px de l'en-tête

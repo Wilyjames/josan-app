@@ -1,29 +1,14 @@
 // ============================================================
 //  Z1 / AUTO-RES (14.12.2026) — LES « MAINS » DU PILOTE DES RESSOURCES : chaque geste passe par la PORTE qui existe déjà.
-//    ① aufgabe_anlegen    → onAufgabe de l'Entscheidungsfeld (todoSpeichern ; clientRequestId = id du fait, la porte
-//                           refuse une deuxième naissance) ; une tâche ouverte existe déjà → « hinfaellig ».
-//    ② psa_bestellentwurf → vw.psaBestellungSpeichern (status « offen », rien commandé ; clientRequestId = clé du journal,
+//    (① aufgabe_anlegen retiré le 14.12 : le Netz porte déjà ces faits — une seule main.)
+//    ② psa_bestellentwurf → vw.psaBestellungSpeichern (status « offen », rien commandé ; clientRequestId = clé du geste,
 //                           la porte rend la même commande au rejeu) ; l'article n'est plus sous le minimum → « hinfaellig ».
 //    ③ fg_analyse         → la fonction du bouton « Analyse aktualisieren » (FgVorschlaege.analysieren), seulement pour
-//                           la Baustelle et le jour affichés ; elle rend true quand l'analyse est enregistrée, sinon le geste
-//                           reste « wartet » au journal (rejoué au passage suivant).
+//                           la Baustelle et le jour affichés ; elle rend true quand l'analyse est enregistrée, sinon erreur
+//                           (rien n'est tracé ; rejoué au passage suivant).
 //  Une main ne lit ni n'écrit rien d'autre que sa porte. Jamais la paie.
 // ============================================================
 import { psaUnterMindest } from "../verwaltung/logic.js";
-import { offeneAufgabeZurEntscheidung, vorgangsSchluessel } from "../koordination/sichten.js";
-
-/** ① La main « Aufgabe » : la porte onAufgabe(entwurf, fakt) de l'Entscheidungsfeld. */
-export function aufgabeHand({ onAufgabe, todos }) {
-  if (typeof onAufgabe !== "function") return null;
-  return async (geste) => {
-    const a = geste && geste.aufgabe;
-    if (!a || !a.refId) return "hinfaellig";
-    if (offeneAufgabeZurEntscheidung(todos, a.refId)) return "hinfaellig";
-    const entwurf = { ...a, clientRequestId: vorgangsSchluessel(todos, a.refId) };
-    await onAufgabe(entwurf, { id: a.refId, automatisch: true });
-    return "ok";
-  };
-}
 
 /** ② La main « PSA-Bestellentwurf » : la porte vw.psaBestellungSpeichern. */
 export function psaHand({ speichern, artikel }) {
