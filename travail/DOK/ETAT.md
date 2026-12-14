@@ -1,5 +1,13 @@
 # ETAT DOK — Projekt-Dokumentation hebdomadaire (clé projekte:dokumentation_1214)
 
+## 2026-12-14T02:04Z — ÉTAPE 3 (bancs transverses + captures) EN COURS
+
+- Branche : `dok/projektdoku-1214` = **c2a71a6574** (poussée).
+- Fait depuis l'étape 2 : écran sûr monté sans projet (banc `audit-schirm-rendu` : 602/602 UTC après correctif) ; scène navigateur `src/modules/projekte/__tests__/browser/projektdoku-1214.{html,jsx}` + fixtures inventées ; script `scripts/dok-1214/captures.mjs` ; QUESTIONS 1-4 posées (hypothèses tenues).
+- En cours : captures complètes → `docs/releves/projektdoku-1214/` ; bancs related + design/v10/px/klassen/kontrast UTC (related : 965/967 avant correctif, les 2 rouges = audit-schirm-rendu, corrigés).
+- OÙ REPRENDRE si coupé : relancer `node scripts/dok-1214/captures.mjs` (TMPDIR hors dépôt), relire les PNG, puis `baenke.sh` en UTC et Europe/Berlin (vitest related sur les 4 fichiers + bancs design/v10/px/klassen/kontrast de src/__tests__), puis bancs migrations globaux (vertretung-pglite, sim5-o4, w4 versions, n5 sicherheit…), puis RENDU.md.
+- Blocages : aucun.
+
 ## 2026-12-14T01:59Z — ÉTAPE 2 (logique + écran) POUSSÉE
 
 - Branche : `dok/projektdoku-1214` = **54eeef8ee2**.
