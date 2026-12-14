@@ -1,0 +1,191 @@
+// ============================================================
+//  AUTO-KOMM (14.12.2026) — 20261214190000_komm_autopilot_1214, sur l'arbre ENTIER des migrations (PGlite).
+//   ① le fichier : additif, RLS, classe, aucun DELETE, aucune paie, inverse sans effacement
+//   ② clés AUS (l'une ou l'autre) : le tic ne touche à rien, la lecture rend {an:false} ; anon, Mitarbeiter → refus
+//   ③ A3 Weitergabe : absent → refusée tout de suite ; jeune offre → reste (délai d'opposition) ; 25 h → acceptée ;
+//      le jour même → acceptée ; déjà la tâche → refusée ; cloches à l'offrant et à la personne ; trace « automatisch »
+//   ④ A2 Glocke erlischt : cloche netz:motor d'une étape close / d'un geste hinfällig retirée ; étape ouverte : gardée ;
+//      cloche d'une offre décidée retirée ; jamais une ligne effacée
+//   ⑤ A1 Vertretung : le tic appelle tagesbericht_uebergabe_glocken (sous les clés du module), sans erreur
+//   ⑥ rejeu : un second tic ne refait rien ; écran : automatisch_heute, wartet
+//   ⑦ inverse : tic neutre, trace gardée
+//  DONNÉES INVENTÉES (comptes de banc _welt.js) ; aucune personne réelle, aucune donnée de paie.
+// ============================================================
+import fs from "node:fs";
+import path from "node:path";
+import process from "node:process";
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { weltAufbauen, KONTEN } from "../../../__tests__/m2-s-droits/_welt.js";
+
+const J = (x) => JSON.stringify(x);
+const MIGRATION = "20261214190000_komm_autopilot_1214.sql";
+const lies = (f) => fs.readFileSync(path.join(process.cwd(), f), "utf8");
+const MIG = lies(`supabase/migrations/${MIGRATION}`);
+const INV = lies(`supabase/rollback/${MIGRATION.replace(".sql", "_inverse.sql")}`);
+const sub = (k) => KONTEN[k].sub;
+let W;
+let H;
+
+const helfer = (db) => {
+  const q = async (sql, p) => (await db.query(sql, p)).rows;
+  const als = async (k, sql, p) => {
+    await db.exec("begin");
+    try {
+      if (k === "service") await db.exec("set local role service_role");
+      else {
+        await q("select set_config('request.jwt.claims', $1, true)", [J(k === "anon" ? { role: "anon" } : { sub: sub(k), role: "authenticated" })]);
+        await db.exec(`set local role ${k === "anon" ? "anon" : "authenticated"}`);
+      }
+      const r = (await q(sql, p))[0].r;
+      await db.exec("commit");
+      return r;
+    } catch (e) { await db.exec("rollback"); return `${e.code}`; }
+  };
+  const schalter = (o) => q(`insert into public.app_config (key, value) values ('read_from', $1::jsonb)
+    on conflict (key) do update set value = public.app_config.value || excluded.value`, [J(o)]);
+  const ohne = (k) => q("update public.app_config set value = value - $1 where key = 'read_from'", [k]);
+  const tick = () => als("service", "select public.komm_autopilot_1214_ticken() r");
+  const heute = (k) => als(k, "select public.komm_autopilot_1214_heute() r");
+  const status = async (id) => (await q("select status from public.tagesbericht_weitergaben where id = $1", [id]))[0].status;
+  const spur = async () => Number((await q("select count(*) n from public.komm_autopilot_1214_spur"))[0].n);
+  const glocke = async (empf, quelle) => (await q("select zurueckgezogen_am from public.notifications where empfaenger_id = $1 and quelle_id = $2", [empf, quelle]))[0];
+  return { q, als, schalter, ohne, tick, heute, status, spur, glocke };
+};
+
+const VON = "teamleiter";
+const AN = "einsatzleiter";
+const ABWESEND = "unterkunft";
+const T = "00000000-0000-4000-8000-00000000c0";   // + 2 chiffres
+const tagBerlin = async (plus) => (await H.q("select (((now() at time zone 'Europe/Berlin')::date) + $1::int)::text d", [plus]))[0].d;
+
+async function angebot(nr, an, datumPlus, alterStunden) {
+  const id = `${T}${String(nr).padStart(2, "0")}`;
+  const thema = `${T}${String(50 + nr).padStart(2, "0")}`;
+  await H.q(`insert into public.tagesbericht_themen (id, funktion_id, titel, gueltig_ab) values ($1, 'banc_komm', $2, date '2026-01-01')`, [thema, `Banc Aufgabe ${nr}`]);
+  await H.q(`insert into public.tagesbericht_weitergaben (id, thema_id, datum, von, an, client_id, erstellt_am)
+             values ($1, $2, ((now() at time zone 'Europe/Berlin')::date) + $3::int, $4, $5, $6, now() - make_interval(hours => $7::int))`,
+    [id, thema, datumPlus, sub(VON), sub(an), `banc-komm-${nr}-xx`, alterStunden]);
+  await H.q(`select public.notification_upsert($1, 'tagesbericht_weitergabe', 'wichtig'::public.notification_prioritaet, 'Banc', 'Banc',
+             '{"view":"tagesbericht"}'::jsonb, $2, null, true)`, [sub(an), `tb:wg:${id}:konto:${sub(an)}`]);
+  return id;
+}
+
+async function netzGlocke(nr, geschlossen, zustand = "ausgefuehrt") {
+  const v = (await H.q(`insert into public.netz_motor_vorgaenge (ablauf_id, nr, anlass, herkunft, stand, geschlossen_am, geschlossen_von, grund)
+    values ('banc_komm', 1, $1, 'motor', $2, $3, $4, $5) returning id`,
+    [`banc:komm:${nr}`, geschlossen ? "geschlossen" : "offen", geschlossen ? new Date().toISOString() : null, geschlossen ? "motor" : null, geschlossen ? "erledigt" : null]))[0].id;
+  const a = (await H.q(`insert into public.netz_motor_aktionen (schluessel, aktion, vorgang_id, ablauf_id, nr, anlass, stufe, zustand)
+    values ($1, 'erinnern', $2, 'banc_komm', 1, $3, 3, $4) returning id`, [`banc:komm:akt:${nr}`, v, `banc:komm:${nr}`, zustand]))[0].id;
+  await H.q(`select public.notification_upsert($1, 'netz_motor', 'wichtig'::public.notification_prioritaet, 'Banc', 'Banc',
+             '{"view":"tagesbericht"}'::jsonb, $2, null, true)`, [sub(AN), `netz:motor:${a}`]);
+  return `netz:motor:${a}`;
+}
+
+let O = {};
+beforeAll(async () => {
+  W = await weltAufbauen();
+  H = helfer(W.db || W);
+  await H.q("insert into public.tagesbericht_funktionen (id, name) values ('banc_komm', 'Banc Kommunikation') on conflict do nothing");
+  await H.q(`insert into public.tagesbericht_fenster (id, profil_id, von, bis, quelle) values ('${T}99', $1, ((now() at time zone 'Europe/Berlin')::date) - 1, ((now() at time zone 'Europe/Berlin')::date) + 5, 'leitung')`, [sub(ABWESEND)]);
+  O.abwesend = await angebot(1, ABWESEND, 1, 1);
+  O.jung = await angebot(2, AN, 2, 1);
+  O.alt = await angebot(3, AN, 3, 25);
+  O.heute = await angebot(4, AN, 0, 1);
+  O.netzZu = await netzGlocke(1, true);
+  O.netzOffen = await netzGlocke(2, false);
+  O.netzHin = await netzGlocke(3, false, "hinfaellig");
+}, 600000);
+afterAll(async () => { if (W && W.close) await W.close(); });
+
+describe("① le fichier", () => {
+  it("additif, RLS, classe, aucun DELETE, aucune paie, inverse sans effacement", async () => {
+    const code = MIG.split("\n").filter((l) => !l.trim().startsWith("--")).join("\n");
+    expect(code).not.toMatch(/\bdelete\s+from\b/i);
+    expect(code).not.toMatch(/\b(drop|truncate)\s+(table|function|policy|column)/i);
+    expect(code).toContain("alter table public.komm_autopilot_1214_spur enable row level security");
+    expect(code).not.toMatch(/public\.lohn|lohnsaetze|kvs:|abwesenheiten\b/i);
+    for (const k of ["notifications:kv", "verlauf:kv", "tagesbericht:datenschutz", "planung:arbzg_streng", "gf:profil_v2"]) expect(code).not.toContain(k);
+    expect([...code.matchAll(/security definer set search_path = ''/g)].length).toBe([...code.matchAll(/create or replace function/g)].length);
+    expect(INV).not.toMatch(/\b(delete|drop|truncate)\b/i);
+    const kl = await H.q("select klasse from public.tabellen_klassen where tabelle = 'komm_autopilot_1214_spur'");
+    expect(kl.map((r) => r.klasse)).toEqual(["system"]);
+    expect(await H.als("teamleiter", "select count(*) r from public.komm_autopilot_1214_spur")).toBe("42501");
+    expect(await H.als("teamleiter", "select public.komm_autopilot_1214_ticken() r")).toBe("42501");
+  });
+});
+
+describe("② clés AUS : l'app d'aujourd'hui", () => {
+  it("aucune clé, ou la maîtresse seule, ou la clé du domaine seule : rien ne bouge", async () => {
+    await H.schalter({ "tagesbericht:modul": "an", "tagesbericht:dialog": "an", "tagesbericht:vertretung": "an", "tagesbericht:uebergabe": "an" });
+    for (const o of [{}, { "zwilling:autopilot_1214": "an" }, { "autopilot:kommunikation_1214": "an", "zwilling:autopilot_1214": "aus" }]) {
+      await H.ohne("zwilling:autopilot_1214"); await H.ohne("autopilot:kommunikation_1214");
+      if (Object.keys(o).length) await H.schalter(o);
+      expect(await H.tick()).toEqual({ an: false });
+      expect(await H.heute(AN)).toEqual({ an: false });
+    }
+    expect(await H.spur()).toBe(0);
+    for (const id of Object.values(O).filter((x) => !String(x).startsWith("netz:"))) expect(await H.status(id)).toBe("angeboten");
+    expect((await H.glocke(sub(AN), O.netzZu)).zurueckgezogen_am).toBeNull();
+  });
+  it("refus : anon, Mitarbeiter, sans profil", async () => {
+    expect(await H.heute("anon")).toMatch(/^(42501|28000)$/);
+    expect(await H.heute("ma")).toBe("42501");
+    expect(await H.heute("ohne")).toBe("42501");
+  });
+});
+
+describe("③ ④ ⑤ clés AN", () => {
+  let r;
+  it("le tic passe", async () => {
+    await H.schalter({ "autopilot:kommunikation_1214": "an", "zwilling:autopilot_1214": "an" });
+    r = await H.tick();
+    expect(r.an).toBe(true);
+    expect(r.weitergaben).toMatchObject({ gelaufen: true, angenommen: 2, abgelehnt: 1 });
+    expect(r.vertretung.gelaufen).toBe(true);
+  });
+  it("A3 : absent refusée, jeune gardée, 25 h et jour même acceptées", async () => {
+    expect(await H.status(O.abwesend)).toBe("abgelehnt");
+    expect(await H.status(O.jung)).toBe("angeboten");
+    expect(await H.status(O.alt)).toBe("angenommen");
+    expect(await H.status(O.heute)).toBe("angenommen");
+    expect(await H.glocke(sub(VON), `tb:wgd:${O.alt}:konto:${sub(VON)}`)).toBeTruthy();
+    expect(await H.glocke(sub(AN), `tb:wga:${O.alt}:konto:${sub(AN)}`)).toBeTruthy();
+    expect(await H.glocke(sub(VON), `tb:wgd:${O.abwesend}:konto:${sub(VON)}`)).toBeTruthy();
+    expect(await H.glocke(sub(ABWESEND), `tb:wga:${O.abwesend}:konto:${sub(ABWESEND)}`)).toBeUndefined();
+  });
+  it("A2 : cloches éteintes quand le fait a disparu, jamais effacées", async () => {
+    expect((await H.glocke(sub(AN), O.netzZu)).zurueckgezogen_am).not.toBeNull();
+    expect((await H.glocke(sub(AN), O.netzHin)).zurueckgezogen_am).not.toBeNull();
+    expect((await H.glocke(sub(AN), O.netzOffen)).zurueckgezogen_am).toBeNull();
+    expect((await H.glocke(sub(AN), `tb:wg:${O.alt}:konto:${sub(AN)}`)).zurueckgezogen_am).not.toBeNull();
+    expect((await H.glocke(sub(AN), `tb:wg:${O.jung}:konto:${sub(AN)}`)).zurueckgezogen_am).toBeNull();
+  });
+  it("trace « automatisch » : raison, jamais un nom", async () => {
+    const s = await H.q("select art, grund, anzahl, bezug from public.komm_autopilot_1214_spur order by id");
+    expect(s.map((x) => x.art)).toEqual(expect.arrayContaining(["weitergabe_angenommen", "weitergabe_abgelehnt", "glocke_erloschen"]));
+    const txt = J(s);
+    for (const k of Object.values(KONTEN)) if (k.name) expect(txt).not.toContain(k.name);
+    expect(txt).not.toMatch(/0000111100/);
+  });
+  it("⑥ rejeu : rien de plus ; écran", async () => {
+    const n = await H.spur();
+    const r2 = await H.tick();
+    expect(r2.weitergaben).toMatchObject({ angenommen: 0, abgelehnt: 0 });
+    expect(await H.spur()).toBe(n);
+    const h = await H.heute(AN);
+    expect(h.an).toBe(true);
+    expect(h.automatisch_heute).toBeGreaterThanOrEqual(5);
+    expect(h.wartet).toEqual({ weitergaben: 1 });
+    expect(h.einspruch_stunden).toBeGreaterThanOrEqual(1);
+  });
+});
+
+describe("⑦ inverse", () => {
+  it("tic neutre, trace gardée", async () => {
+    const n = await H.spur();
+    await (W.db || W).exec(INV);
+    expect(await H.tick()).toEqual({ an: false });
+    expect(await H.heute(AN)).toEqual({ an: false });
+    expect(await H.spur()).toBe(n);
+  });
+});

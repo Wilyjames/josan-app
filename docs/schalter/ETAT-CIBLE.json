@@ -3433,6 +3433,16 @@
    "fiche": "docs/schalter/zwilling-q1-konzept-1213.md",
    "migration": "20261213740200_zwilling_q1_soll_garde.sql",
    "bemerkung": "13.12 (Z1, couverture T12) : garde lue par 20261213740200_zwilling_q1_soll_garde.sql, entrée ajoutée à l'état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). Non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "autopilot:kommunikation_1214",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/autopilot-kommunikation-1214.md",
+   "migration": "20261214190000_komm_autopilot_1214.sql",
+   "bemerkung": "14.12 (AUTO-KOMM pour Z1) : garde lue par 20261214190000_komm_autopilot_1214.sql, EN PLUS de la clé maîtresse zwilling:autopilot_1214 (entrée posée par AUTO). Entrée ajoutée à l'état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). Non vérifié en prod (aucun accès) ; une bascule par Z1 = une ligne changée ici."
   }
 ]
 }
