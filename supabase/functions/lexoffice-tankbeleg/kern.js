@@ -94,27 +94,67 @@ const zwei = (ct) => (ct / 100).toFixed(2);
 
 /** Le payload JSON de POST /v1/vouchers (doc #vouchers-endpoint-create-a-voucher). Les montants sont des NOMBRES
  *  JSON à 2 décimales au plus ; le texte JSON est produit par voucherJson (2 décimales écrites). */
-export function voucherDaten({ voucherNummer, datum, betrag, kontaktName, kategorieId }) {
+export function voucherDaten({ voucherNummer, datum, betrag, kontaktName, kategorieId, vorschau = null }) {
   const ct = inCent(betrag);
   if (ct == null) throw new Error("betrag_ungueltig");
-  if (!DATUM_RE.test(String(datum || ""))) throw new Error("datum_ungueltig");
+  // AUTO-GELD 14.12 HOTFIX hotfix:lexoffice_vorschau_1214 : ce qui a été réglé dans « Vor dem Senden prüfen » part TEL QUEL
+  // (colonne vorschau, 20261214161000). Sans surcharge (AUS, ou rien réglé) : le payload d'hier, à l'octet.
+  const v = vorschauLesen(vorschau);
+  const tag = v.datum || datum;
+  if (!DATUM_RE.test(String(tag || ""))) throw new Error("datum_ungueltig");
   if (!/^TB-[0-9A-Za-z]{4,24}$/.test(String(voucherNummer || ""))) throw new Error("nummer_ungueltig");
   const name = String(kontaktName || "").trim();
   if (!name) throw new Error("name_fehlt");
-  const st = steuerCent(ct);
+  const satz = v.mwst_satz == null ? MWST_SATZ : v.mwst_satz;
+  const st = v.steuer != null ? v.steuer : satz === MWST_SATZ ? steuerCent(ct) : Math.round((ct * satz) / (100 + satz));
+  if (st < 0 || st >= ct || (satz === 0 && st !== 0)) throw new Error("steuer_ungueltig");
   return {
     type: "purchaseinvoice",
     voucherStatus: "open",
     voucherNumber: voucherNummer,
-    voucherDate: datum,
+    voucherDate: tag,
+    ...(v.leistung_datum ? { shippingDate: v.leistung_datum } : {}),
+    ...(v.faellig ? { dueDate: v.faellig } : {}),
     totalGrossAmount: zwei(ct),
     totalTaxAmount: zwei(st),
     taxType: "gross",
     useCollectiveContact: true,
     contactName: name,
-    remark: "Tankbeleg " + voucherNummer,
-    voucherItems: [{ amount: zwei(ct), taxAmount: zwei(st), taxRatePercent: MWST_SATZ, categoryId: kategorieId }],
+    remark: v.bemerkung || "Tankbeleg " + voucherNummer,
+    voucherItems: [{ amount: zwei(ct), taxAmount: zwei(st), taxRatePercent: satz, categoryId: v.kategorie_id || kategorieId }],
   };
+}
+
+/** AUTO-GELD 14.12 HOTFIX : la surcharge lue (colonne vorschau) — seules les clés valides, montants en centimes ; une
+ *  valeur illisible LÈVE (rien ne part autrement que réglé). null / {} → {} (le payload d'hier). */
+export function vorschauLesen(vorschau) {
+  if (vorschau == null) return {};
+  if (typeof vorschau !== "object" || Array.isArray(vorschau)) throw new Error("vorschau_ungueltig");
+  const aus = {};
+  for (const k of ["datum", "leistung_datum", "faellig"]) {
+    if (vorschau[k] == null) continue;
+    if (!DATUM_RE.test(String(vorschau[k]))) throw new Error("vorschau_ungueltig");
+    aus[k] = String(vorschau[k]);
+  }
+  if (vorschau.mwst_satz != null) {
+    if (![0, 7, 19].includes(Number(vorschau.mwst_satz))) throw new Error("vorschau_ungueltig");
+    aus.mwst_satz = Number(vorschau.mwst_satz);
+  }
+  if (vorschau.steuer != null) {
+    const c = inCent(vorschau.steuer);
+    if (c == null && Number(vorschau.steuer) !== 0) throw new Error("vorschau_ungueltig");
+    aus.steuer = c == null ? 0 : c;
+  }
+  if (vorschau.kategorie_id != null) {
+    if (!UUID_RE.test(String(vorschau.kategorie_id))) throw new Error("vorschau_ungueltig");
+    aus.kategorie_id = String(vorschau.kategorie_id);
+  }
+  if (vorschau.bemerkung != null) {
+    const b = String(vorschau.bemerkung).trim();
+    if (!b || b.length > 250 || /[\r\n\t]/.test(b)) throw new Error("vorschau_ungueltig");
+    aus.bemerkung = b;
+  }
+  return aus;
 }
 
 /** Le texte JSON envoyé : les montants (chaînes « 12.34 » dans voucherDaten) deviennent des nombres JSON écrits
@@ -241,7 +281,7 @@ export async function verarbeiten({ auftrag, env, fetch: f, laden = async () => 
   let daten;
   try {
     daten = voucherDaten({ voucherNummer: auftrag.voucher_nummer, datum: auftrag.beleg_datum, betrag: auftrag.betrag,
-      kontaktName: auftrag.kontakt_name, kategorieId: kategorie(env) });
+      kontaktName: auftrag.kontakt_name, kategorieId: kategorie(env), vorschau: auftrag.vorschau || null });
   } catch (e) {
     return aus({ ergebnis: "fehler", klasse: "dauerhaft", fehler: "daten:" + String(e && e.message).replace(/[^a-z_]/g, "") });
   }
@@ -702,4 +742,44 @@ export async function pruefenAnfrage({ token, body, env, fetch: f, nutzer, auftr
 export async function vorabLauf({ auftraege, env, fetch: f, melden, protokoll = () => {}, takt }) {
   const r = await abgleichLauf({ auftraege, env, fetch: f, melden, protokoll, takt });
   return { ...r, aktion: "vorab" };
+}
+
+// ============================================================
+//  AUTO-GELD 14.12 HOTFIX — clé hotfix:lexoffice_vorschau_1214 (AUS = le passage d'hier, à l'octet).
+//  AN : la fonction de bord lit, pour les lignes réclamées, les surcharges réglées avant l'envoi
+//  (kraftstoff_lexoffice_vorschau_werte, 20261214161000) et les joint à chaque auftrag (`vorschau`) ; voucherDaten les applique.
+// ============================================================
+export const VORSCHAU_SCHALTER = "hotfix:lexoffice_vorschau_1214";
+export function vorschauAn(readFrom) {
+  let k = readFrom;
+  if (typeof k === "string") { try { k = JSON.parse(k); } catch { k = null; } }
+  return !!k && typeof k === "object" && k[VORSCHAU_SCHALTER] === "an";
+}
+/** Joint à chaque ligne sa surcharge ({ "<id>": vorschau }) ; une ligne sans surcharge reste telle quelle. Pure. */
+export function mitVorschau(zeilen, werte) {
+  const w = werte && typeof werte === "object" ? werte : {};
+  return (Array.isArray(zeilen) ? zeilen : []).map((z) => (z && w[String(z.id)] ? { ...z, vorschau: w[String(z.id)] } : z));
+}
+
+/** La réponse de GET /v1/posting-categories → les catégories d'ACHAT (type « outgo ») : [{ id, name, gruppe }]. Pure ;
+ *  une entrée illisible est ignorée ; jamais un id inventé. */
+export function kategorienLesen(antwort) {
+  return (Array.isArray(antwort) ? antwort : [])
+    .filter((c) => c && c.type === "outgo" && typeof c.id === "string" && UUID_RE.test(c.id) && typeof c.name === "string" && c.name.trim())
+    .map((c) => ({ id: c.id, name: c.name.trim().slice(0, 120), gruppe: typeof c.groupName === "string" ? c.groupName.trim().slice(0, 120) : null }));
+}
+/** Une fois par jour (alter en heures, null = jamais), mode réel seulement : GET /v1/posting-categories (LECTURE seule) puis
+ *  `melden(liste)`. Rend { kategorien: n } ou { kategorien: "frisch" | "trocken" | "fehler" }. Jamais de POST. */
+export async function kategorienLauf({ env, fetch: f, alter, melden }) {
+  if (modus(env) === "trocken") return { kategorien: "trocken" };
+  if (alter != null && Number(alter) < 24) return { kategorien: "frisch" };
+  try {
+    const res = await f(LEXWARE_BASIS + "/v1/posting-categories", { method: "GET",
+      headers: { Authorization: "Bearer " + env.LEXOFFICE_API_KEY, Accept: "application/json" } });
+    if (!res || !res.ok) return { kategorien: "fehler" };
+    const liste = kategorienLesen(await res.json());
+    if (!liste.length) return { kategorien: "fehler" };
+    await melden(liste);
+    return { kategorien: liste.length };
+  } catch { return { kategorien: "fehler" }; }
 }
