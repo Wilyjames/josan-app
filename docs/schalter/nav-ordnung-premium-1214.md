@@ -24,12 +24,14 @@ suivent ce nom sous la clé.
 ## L'ordre (toutes les sections, chaque profil ne voit que les siennes)
 
 1. **Cockpit** (Lage, Josan-Assistent, Entscheidungen)
-2. Koordination · Disposition
-3. **Kommunikation · Lohn & Gehalt** — dans les 5 premiers (2e demande de la propriétaire, 14.12)
-4. Pilotage : Projekte · Projektierung (Sicherungsplanung) · Leistungsnachweise · Controlling · Qualitätsmanagement
-5. Ressources : Personal · Material · Fuhrpark (avec « Fahrzeuge meines Teams ») · Unterkunft · Fahrgemeinschaften · Kraftstoff
-6. Digitaler Zwilling · Mein digitaler Zwilling · Zwilling-Steuerung (groupés, à la suite)
-7. Entrées personnelles : Mein Tagesbericht · Tagesbericht · Stand ; puis Protokoll & Archiv
+2. Koordination
+3. **Digitaler Zwilling · Mein digitaler Zwilling · Zwilling-Steuerung · Mein Tagesbericht · Tagesbericht · Stand** — groupés,
+   juste après Koordination (3e et 4e demandes de la propriétaire, 14.12)
+4. **Kommunikation · Lohn & Gehalt** — dans les 10 premiers (2e demande : « dans les 10 ou 5 premiers » ; avec le Zwilling et le
+   Tagesbericht devant, les 5 premières places de chefin/master sont prises : 7e et 8e, plus tôt pour les autres profils)
+5. Pilotage : Disposition · Projekte · Projektierung (Sicherungsplanung) · Leistungsnachweise · Controlling · Qualitätsmanagement
+6. Ressources : Personal · Material · Fuhrpark (avec « Fahrzeuge meines Teams ») · Unterkunft · Fahrgemeinschaften · Kraftstoff
+7. Protokoll & Archiv
 8. (une entrée qu'aucune section ne nomme : ici, jamais perdue)
 9. Verwaltung & System · **Mein Konto** (dernier)
 

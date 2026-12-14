@@ -110,8 +110,10 @@ describe("AN : Cockpit en tête, sections, aucun accès changé", () => {
       expect(v).not.toContain("Assistenz");
       expect(v).not.toContain("Regler");
       if (v.includes("Mein Konto")) expect(v[v.length - 1]).toBe("Mein Konto");
-      // la propriétaire : Kommunikation et Lohn & Gehalt dans les 5 premiers
-      for (const w of ["Kommunikation", "Lohn & Gehalt"]) if (v.includes(w)) expect(v.indexOf(w), `${p} : ${w}`).toBeLessThan(5);
+      // la propriétaire : Kommunikation et Lohn & Gehalt dans les 10 premiers ; le Zwilling juste après Koordination
+      for (const w of ["Kommunikation", "Lohn & Gehalt"]) if (v.includes(w)) expect(v.indexOf(w), `${p} : ${w}`).toBeLessThan(10);
+      const zw = v.findIndex((x) => ["Digitaler Zwilling", "Mein digitaler Zwilling", "Zwilling-Steuerung", "Mein Tagesbericht"].includes(x));
+      if (zw !== -1) expect(v[zw - 1], `${p} : avant le Zwilling`).toBe(v.includes("Koordination") ? "Koordination" : "Cockpit");
       // les têtes de Zentrale : les mêmes écrans repliés qu'aujourd'hui
       for (const it of flach(n)) {
         karte(PROD); const m0 = menueZentrale(it[0], heute);
@@ -123,9 +125,8 @@ describe("AN : Cockpit en tête, sections, aucun accès changé", () => {
   }
   it("chefin : l'ordre exact de la barre", () => {
     karte({ ...PROD, [K]: "an" });
-    expect(sichtbar(menu("chefin").nav)).toEqual(["Cockpit", "Koordination", "Disposition", "Kommunikation", "Lohn & Gehalt", "Projekte", "Leistungsnachweise", "Controlling", "Qualitätsmanagement",
+    expect(sichtbar(menu("chefin").nav)).toEqual(["Cockpit", "Koordination", "Digitaler Zwilling", "Mein digitaler Zwilling", "Zwilling-Steuerung", "Mein Tagesbericht", "Kommunikation", "Lohn & Gehalt", "Disposition", "Projekte", "Leistungsnachweise", "Controlling", "Qualitätsmanagement",
       "Personal", "Material", "Fuhrpark", "Unterkunft", "Fahrgemeinschaften", "Kraftstoff",
-      "Digitaler Zwilling", "Mein digitaler Zwilling", "Zwilling-Steuerung", "Mein Tagesbericht",
       "Protokoll & Archiv", "Verwaltung & System", "Mein Konto"]);
     const v = sichtbar(menu("chefin").nav);
     expect(v[0]).toBe("Cockpit");
