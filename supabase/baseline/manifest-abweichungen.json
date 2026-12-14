@@ -5299,12 +5299,12 @@
       "koerper:verw_sicherheitsrisiko_melden(p_objekt_art text, p_objekt_ref text)"
     ],
     "20261214180100": [
-      "funktion:verw_nk_fristen_ticken(p_jetzt timestamp with time zone)",
-      "koerper:verw_nk_fristen_ticken(p_jetzt timestamp with time zone)"
+      "funktion:verw_nk_offene_schritte(p_jetzt timestamp with time zone)",
+      "koerper:verw_nk_offene_schritte(p_jetzt timestamp with time zone)"
     ],
     "20261214180200": [
-      "funktion:verw_dokument_anfordern_ticken(p_jetzt timestamp with time zone)",
-      "koerper:verw_dokument_anfordern_ticken(p_jetzt timestamp with time zone)"
+      "funktion:verw_dokument_anfordern_soll(p_jetzt timestamp with time zone)",
+      "koerper:verw_dokument_anfordern_soll(p_jetzt timestamp with time zone)"
     ]
   },
   "jamais": {
