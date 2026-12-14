@@ -98,7 +98,7 @@ export default function ProjektDokumentation({ projekt, weeks = [], nachtraege =
     if (!I || laeuft) return;
     setLaeuft(true);
     try {
-      await projektDokuRepository.speichern({ projektId: pid, baustelle: bst.id, kw: K.kw, inhalt: I, zonen: zonenNorm(zonen),
+      await projektDokuRepository.speichern({ projektId: pid, baustelle: bst.id, kw: K.kw, inhalt: { ...I, stand: new Date().toISOString() }, zonen: zonenNorm(zonen),
         id: imNeu ? null : (stand.lebend && stand.lebend.id) || null, ersetzt: imNeu ? stand.lebend && stand.lebend.id : null, grund: imNeu ? neu[schluessel].grund : null });
       setEntwurf((alt) => { const n = { ...alt }; delete n[schluessel]; return n; });
       setNeu((alt) => { const n = { ...alt }; delete n[schluessel]; return n; });
