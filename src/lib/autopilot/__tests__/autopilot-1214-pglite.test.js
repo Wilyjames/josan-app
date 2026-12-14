@@ -1,0 +1,253 @@
+// ============================================================
+//  Z1 · AUTO-1214 (14.12.2026) — 20261214120000 (clé maîtresse, lecteur commun) et 20261214120100 (le Netz seul, sauf la paie),
+//  sur l'arbre ENTIER des migrations (PGlite). Modèles d'Abläufe : l'instantané prod du 28.11 (déjà au banc 000900).
+//   ① les fichiers : additifs, aucun DELETE, search_path '', REVOKE public/anon, RLS + tabellen_klassen, inverses sans effacement
+//   ② autopilot_an / autopilot_tx : maîtresse ET domaine ; netz = maîtresse seule ; lohn / paie / inconnu → faux ; droits
+//   ③ clé AUS : netz_motor_stufe, netz_vorschlaege_folgen_an, netz_automatik_heute À L'OCTET des corps d'hier (inverse joué)
+//   ④ clé AN : paie jamais au-dessus d'hier ; « neu » jamais promu ; hors paie = le niveau du réglage ; unumkehrbar / kunde ≤ 2 ;
+//      la clé des niveaux du Netz AUS → rien n'est promu
+//   ⑤ les gestes « vorgeschlagen » repris (wartet ; niveau 2 = Einspruch) ; paie reste ; les propositions suivent ; Cockpit
+//  DONNÉES INVENTÉES (comptes de banc _welt.js) ; aucune personne réelle, aucune donnée de paie lue.
+// ============================================================
+import fs from "node:fs";
+import path from "node:path";
+import process from "node:process";
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { weltAufbauen, KONTEN } from "../../../__tests__/m2-s-droits/_welt.js";
+
+const J = (x) => JSON.stringify(x);
+const lies = (f) => fs.readFileSync(path.join(process.cwd(), f), "utf8");
+const M0 = "20261214120000_autopilot_meister.sql";
+const M1 = "20261214120100_autopilot_netz.sql";
+const PROD = JSON.parse(lies("src/lib/zwilling/__tests__/fixtures/ablaeufe-prod-20261128-schutz.json")).ablaeufe;
+const MEISTER = "zwilling:autopilot_1214";
+const KEYS = { "tagesbericht:modul": "an", "tagesbericht:ablauf": "an", "tagesbericht:netz": "an", "netz:motor_1201": "an",
+  "netz:stufen_1201": "an", "netz:zwilling_verlauf_1201": "an", "netz:echtbetrieb_freigabe": "an", "netz:steuerung_1201": "an",
+  "netz:schutz_erweitert_1202": "an", "netz:echt_anwenden_1202": "an" };
+const ALT = "2026-11-29T08:00:00Z";
+
+let db;
+const q = async (sql, p) => (await db.query(sql, p)).rows;
+const eins = async (sql, p) => (await q(sql, p))[0];
+const als = async (k, sql, p) => {
+  await db.exec("begin");
+  try {
+    if (k === "anon") await db.exec("set local role anon");
+    else {
+      await q("select set_config('request.jwt.claims', $1, true)", [J({ sub: KONTEN[k].sub, role: "authenticated" })]);
+      await db.exec("set local role authenticated");
+    }
+    const r = (await q(sql, p))[0].r;
+    await db.exec("commit");
+    return r;
+  } catch (e) { await db.exec("rollback"); return `${e.code}`; }
+};
+const schalter = (o) => q(`insert into public.app_config (key, value) values ('read_from', $1::jsonb)
+  on conflict (key) do update set value = public.app_config.value || excluded.value`, [J(o)]);
+const ohne = (k) => q("update public.app_config set value = value - $1 where key = 'read_from'", [k]);
+const vorschlag = async (tun, ablauf, nr, anlass, quelle, erstellt = ALT) => (await eins(
+  `insert into public.tagesbericht_netz_vorschlaege (tun, ablauf_id, nr, anlass, quelle, stufe, erstellt_am) values ($1, $2, $3, $4, $5, 1, $6) returning id`,
+  [tun, ablauf, nr, anlass, quelle, erstellt])).id;
+
+/** Le juge sur toute la grille : chaque Ablauf × étape × geste (signal nul), et les départs. */
+const GRILLE = `select a.id ablauf, g.aktion, s.nr, public.netz_motor_stufe(g.aktion, a.id, s.nr, null, false) r
+  from public.tagesbericht_ablaeufe a
+  cross join lateral (select (e ->> 'nr')::int nr from jsonb_array_elements(a.schritte) e) s
+  cross join (values ('starten'), ('erinnern'), ('weitergeben'), ('schliessen')) g(aktion)
+  order by 1, 2, 3`;
+const grille = async () => q(GRILLE);
+
+beforeAll(async () => {
+  db = await weltAufbauen();
+  await q(`create or replace function public.tagesbericht_heute() returns date language sql stable set search_path = ''
+    as $$ select coalesce(nullif(current_setting('tb.heute', true), ''), ((now() at time zone 'Europe/Berlin')::date)::text)::date $$`);
+  await q("select set_config('tb.heute', '2026-12-14', false)");
+  await schalter(KEYS);
+  const funktionen = [...new Set(PROD.flatMap((a) => a.schritte.map((x) => x.funktion_id ?? x[0])))];
+  for (const [i, f] of funktionen.entries()) {
+    await q("insert into public.tagesbericht_funktionen (id, name, position) values ($1, $1, $2) on conflict do nothing", [f, i + 1]);
+    await q(`insert into public.tagesbericht_zuordnungen (id, profil_id, funktion_id, art, gueltig_ab, rang) values
+      (gen_random_uuid(), $1, $2, 'haupt', '2026-01-01', null)`, [KONTEN.teamleiter.sub, f]);
+  }
+  for (const a of PROD) {
+    await q("insert into public.tagesbericht_ablaeufe (id, name, version, schritte) values ($1, $2, 1, $3::jsonb) on conflict do nothing",
+      [a.id, a.name, J(a.schritte.map((s, i) => ({ nr: s.nr ?? i + 1, funktion_id: s.funktion_id ?? s[0], titel: s.titel ?? s[1], frist_werktage: 1 })))]);
+  }
+  await eins("select public.netz_echt_anwenden() r");   // la décision du 02.12 (niveau 3 par défaut), SANS « tous les Abläufe » : les classes brident
+  await q(`insert into public.tagesbericht_ablaeufe (id, name, version, schritte) values ('banc_neu', 'Banc neu', 1,
+    '[{"nr":1,"funktion_id":"verwaltung","titel":"Vorgang bearbeiten","frist_werktage":1}]') on conflict do nothing`);
+  await eins("select public.netz_motor_ticken() r");
+}, 1_800_000);
+afterAll(async () => { await db?.close(); });
+
+describe("① les fichiers", () => {
+  for (const f of [M0, M1]) {
+    it(`${f} : additif, aucun DELETE, search_path '', REVOKE ; inverse sans effacement de ligne`, () => {
+      const code = lies(`supabase/migrations/${f}`).split("\n").filter((l) => !l.trim().startsWith("--")).join("\n");
+      expect(code).not.toMatch(/\bdelete\s+from\b/i);
+      expect(code).not.toMatch(/\b(drop|truncate)\s+(table|function|policy|column)/i);
+      expect(code).not.toMatch(/public\.lohn|lohnsaetze|kvs:|abwesenheit|stundenzettel|zeitbefund/i);
+      const defs = [...code.matchAll(/create or replace function public\.(\w+)\(/g)].map((m) => m[1]);
+      expect(defs.length).toBeGreaterThan(0);
+      const securityDefiner = (code.match(/security definer/g) || []).length;
+      expect((code.match(/set search_path = ''/g) || []).length).toBe(securityDefiner);
+      for (const d of new Set(defs)) expect(code, d).toMatch(new RegExp(`revoke all on function public\\.%s|revoke all on function public\\.${d}\\(`));
+      const inv = lies(`supabase/rollback/${f.replace(".sql", "_inverse.sql")}`);
+      expect(inv).not.toMatch(/\bdelete\s+from\b|\btruncate\b|drop\s+table/i);
+    });
+  }
+  it("la table neuve : RLS, aucun accès direct pour le client, tabellen_klassen", async () => {
+    expect((await eins("select relrowsecurity r from pg_class where oid = 'public.zwilling_autopilot_uhr'::regclass")).r).toBe(true);
+    expect((await eins("select klasse r from public.tabellen_klassen where tabelle = 'zwilling_autopilot_uhr'")).r).toBe("system");
+    expect(await als("master", "select count(*)::int r from public.zwilling_autopilot_uhr")).toBe("42501");
+    expect(await als("anon", "select count(*)::int r from public.zwilling_autopilot_uhr")).toBe("42501");
+  });
+});
+
+describe("② le lecteur commun", () => {
+  const an = async (d) => (await eins("select public.autopilot_an($1) a, public.autopilot_tx($1) t", [d]));
+  it("AUS : tout faux ; maîtresse seule : netz vrai, domaines faux ; maîtresse + domaine : vrai ; lohn / paie / inconnu : faux", async () => {
+    for (const d of ["netz", "plan", "geld", "lohn", "paie", "x", null]) expect(await an(d)).toEqual({ a: false, t: false });
+    expect((await eins("select public.zwilling_autopilot_an() a, public.zwilling_autopilot_tx() t"))).toEqual({ a: false, t: false });
+    await schalter({ [MEISTER]: "an" });
+    expect(await an("netz")).toEqual({ a: true, t: true });
+    for (const d of ["plan", "terrain", "ln", "geld", "res", "verw", "komm"]) expect(await an(d)).toEqual({ a: false, t: false });
+    await schalter({ "autopilot:plan_1214": "an", "autopilot:lohn_1214": "an", "autopilot:paie_1214": "an" });
+    expect(await an("plan")).toEqual({ a: true, t: true });
+    expect(await an("geld")).toEqual({ a: false, t: false });
+    for (const d of ["lohn", "paie"]) expect(await an(d)).toEqual({ a: false, t: false });
+    await schalter({ [MEISTER]: "ein" });
+    expect(await an("plan")).toEqual({ a: false, t: false });
+    await ohne(MEISTER); for (const k of ["autopilot:plan_1214", "autopilot:lohn_1214", "autopilot:paie_1214"]) await ohne(k);
+  });
+  it("une bascule dans la transaction est vue tout de suite (cache de l'instruction)", async () => {
+    await db.exec("begin");
+    const a = (await eins("select public.zwilling_autopilot_tx() r")).r;
+    await schalter({ [MEISTER]: "an" });
+    const b = (await eins("select public.zwilling_autopilot_tx() r")).r;
+    await db.exec("rollback");
+    expect([a, b]).toEqual([false, true]);
+  });
+  it("refus · anon et authenticated : 42501 sur chaque lecteur", async () => {
+    for (const k of ["anon", "master", "ma"]) {
+      for (const f of ["public.zwilling_autopilot_an()", "public.autopilot_an('netz')", "public.autopilot_tx('netz')", "public.zwilling_autopilot_tx()",
+        "public.netz_autopilot_nachziehen()", "public.zwilling_autopilot_seit()"]) expect(await als(k, `select ${f}::text r`), `${k} ${f}`).toBe("42501");
+    }
+  });
+});
+
+describe("③ clé AUS : les corps d'hier, à l'octet", () => {
+  it("netz_motor_stufe sur toute la grille, netz_vorschlaege_folgen_an : identiques avec l'inverse joué", async () => {
+    const jetzt = J(await grille());
+    const folgenAn = (await eins("select public.netz_vorschlaege_folgen_an() r")).r;
+    await db.exec("begin");
+    await db.exec(lies(`supabase/rollback/${M1.replace(".sql", "_inverse.sql")}`));
+    const hier = J(await grille());
+    const folgenHier = (await eins("select public.netz_vorschlaege_folgen_an() r")).r;
+    await db.exec("rollback");
+    expect(jetzt).toBe(hier);
+    expect(folgenAn).toBe(folgenHier);
+    expect(jetzt).not.toContain("autopilot");
+  });
+});
+
+describe("④ clé AN : le Netz seul, sauf la paie", () => {
+  let aus; let an;
+  beforeAll(async () => {
+    aus = await grille();
+    await schalter({ [MEISTER]: "an" });
+    an = await grille();
+    await ohne(MEISTER);
+  });
+  it("la grille a de la paie, des classes bridées et du libre (sinon le banc ne prouve rien)", () => {
+    const sch = new Set(aus.map((z) => z.r.schutz));
+    expect(sch.has("paie")).toBe(true);
+    expect(aus.some((z) => z.r.schutz && z.r.schutz !== "paie" && z.r.stufe === 1 && z.r.gewollt === 3)).toBe(true);
+  });
+  it("paie : exactement le niveau d'hier (≤ 1), jamais promue ; « neu » : identique", () => {
+    aus.forEach((z, i) => {
+      if (z.r.schutz === "paie" || z.r.schutz === "neu") {
+        expect(an[i].r.stufe, `${z.ablauf} ${z.aktion} ${z.nr}`).toBe(z.r.stufe);
+        expect(an[i].r.stufe).toBeLessThanOrEqual(1);
+        expect(an[i].r.autopilot).toBeUndefined();
+      }
+    });
+  });
+  it("hors paie : le niveau du réglage (gewollt) ; unumkehrbar / kunde au plus 2 (Einspruch) ; jamais en dessous d'hier", () => {
+    let promu = 0;
+    aus.forEach((z, i) => {
+      const r = an[i].r;
+      expect(r.stufe).toBeGreaterThanOrEqual(z.r.stufe);
+      if (z.r.schutz === "paie" || z.r.schutz === "neu") return;
+      const ziel = Math.min(z.r.gewollt, ["unumkehrbar", "kunde"].includes(z.r.schutz) ? 2 : 3);
+      expect(r.stufe, `${z.ablauf} ${z.aktion} ${z.nr} ${z.r.schutz}`).toBe(Math.max(z.r.stufe, ziel));
+      expect(r.autopilot).toBe(true);
+      expect(r.darf_3).toBe(r.stufe >= 3);
+      if (r.stufe > z.r.stufe) promu += 1;
+    });
+    expect(promu).toBeGreaterThan(0);
+  });
+  it("garde-fou : la clé des niveaux du Netz AUS → rien n'est promu", async () => {
+    await schalter({ [MEISTER]: "an", "netz:stufen_1201": "aus" });
+    const g = await grille();
+    await schalter({ "netz:stufen_1201": "an" }); await ohne(MEISTER);
+    expect(g.every((z) => z.r.stufe <= 1)).toBe(true);
+  });
+});
+
+describe("⑤ gestes repris, propositions, Cockpit", () => {
+  let lohnGeste; let freiGeste; let einspruchGeste; let V;
+  beforeAll(async () => {
+    const zeile = (aus) => aus;
+    void zeile;
+    const g = await grille();
+    const pick = (f) => g.find((z) => f(z.r) && z.aktion === "erinnern");
+    const lohn = pick((r) => r.schutz === "paie");
+    const frei = pick((r) => r.schutz && !["paie", "neu", "unumkehrbar", "kunde"].includes(r.schutz) && r.stufe === 1 && r.gewollt === 3);
+    const unum = pick((r) => ["unumkehrbar", "kunde"].includes(r.schutz) && r.stufe === 1 && r.gewollt === 3);
+    const ins = async (key, z) => (await eins(`insert into public.netz_motor_aktionen (schluessel, aktion, ablauf_id, nr, anlass, stufe, gewollt, schutz, simuliert, zustand, erstellt_am)
+      values ($1, 'erinnern', $2, $3, 'banc:auto', 1, 3, $4, false, 'vorgeschlagen', now() - interval '3 days') returning id`, [key, z.ablauf, z.nr, z.r.schutz])).id;
+    lohnGeste = await ins("banc:auto:lohn", lohn);
+    freiGeste = await ins("banc:auto:frei", frei);
+    einspruchGeste = unum ? await ins("banc:auto:unum", unum) : null;
+    V = {
+      lohn: await vorschlag("starten", "monatsabschluss_lohn", 1, "monatlich:2026-12", "kalender:monatlich"),
+      neu: await vorschlag("melden", "banc_neu", 1, "banc:n-1", "glocke:banc_signal"),
+    };
+  });
+  const zustand = async (id) => eins("select zustand, stufe, faellig_ab is not null f, faellig_ab > now() + interval '1 hour' spaet from public.netz_motor_aktionen where id = $1", [id]);
+  it("clé AUS : rien n'est repris ; netz_autopilot_nachziehen ne fait rien", async () => {
+    expect((await eins("select public.netz_autopilot_nachziehen() r")).r).toMatchObject({ nachgezogen: 0, lauf: "aus" });
+    expect((await zustand(freiGeste)).zustand).toBe("vorgeschlagen");
+  });
+  it("clé AN : libre → wartet dû tout de suite ; irréversible / client → wartet après le délai d'Einspruch ; paie → reste", async () => {
+    await schalter({ [MEISTER]: "an" });
+    const r = (await eins("select public.netz_vorschlaege_folgen() r")).r;
+    expect(r.lauf).toBe("gelaufen");
+    expect(r.nachgezogen).toBeGreaterThanOrEqual(1);
+    expect(await zustand(lohnGeste)).toMatchObject({ zustand: "vorgeschlagen", stufe: 1 });
+    expect(await zustand(freiGeste)).toMatchObject({ zustand: "wartet", stufe: 3, f: true, spaet: false });
+    if (einspruchGeste) expect(await zustand(einspruchGeste)).toMatchObject({ zustand: "wartet", stufe: 2, spaet: true });
+    expect((await eins("select an_seit is not null r from public.zwilling_autopilot_uhr")).r).toBe(true);
+  });
+  it("propositions : paie et non classé restent « offen » ; le Cockpit les dit humaines (lohn / neu)", async () => {
+    for (const id of [V.lohn, V.neu]) expect((await eins("select stand r from public.tagesbericht_netz_vorschlaege where id = $1", [id])).r).toBe("offen");
+    const h = await als("master", "select public.netz_automatik_heute() r");
+    expect(h).toMatchObject({ autopilot: true });
+    expect(Number.isInteger(h.automatisch_heute) && Number.isInteger(h.einspruch)).toBe(true);
+    const m = Object.fromEntries(h.mensch.map((x) => [x.id, x.grund]));
+    expect(m[V.lohn]).toBe("lohn");
+    expect(m[V.neu]).toBe("neu");
+    expect(J(h)).not.toMatch(/name|titel|profil/i);
+  });
+  it("clé remise AUS : netz_automatik_heute rend les nombres d'hier seulement (sous la clé d'hier) ; l'horloge s'efface", async () => {
+    await ohne(MEISTER);
+    expect(await als("master", "select public.netz_automatik_heute() r")).toBe("55000");
+    await schalter({ "netz:vorschlaege_folgen_1202": "an" });
+    const h = await als("master", "select public.netz_automatik_heute() r");
+    expect(Object.keys(h).sort()).toEqual(["laeuft", "motor_heute", "vorschlaege_heute"]);
+    await eins("select public.zwilling_autopilot_seit() r");
+    expect((await eins("select an_seit r from public.zwilling_autopilot_uhr")).r).toBeNull();
+    await ohne("netz:vorschlaege_folgen_1202");
+  });
+});
