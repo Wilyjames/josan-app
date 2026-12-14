@@ -921,7 +921,7 @@ export function tankbelegMahnungen(anfragen = [], jetzt = new Date()) {
     if (tage == null) continue;
     // L'étage le plus haut atteint — pas tous les étages franchis, sinon le
     // Mitarbeiter recevrait trois messages le quatorzième jour.
-    const stufe = [...MAHN_STUFEN].reverse().find((s) => tage >= s.tage);
+    const stufe0 = [...MAHN_STUFEN].reverse().find((s) => tage >= s.tage); const stufe = stufe0 && stufe0.prioritaet === "normal" && ksBadgeAn() ? { ...stufe0, prioritaet: "wichtig" } : stufe0;   // Z1 N3 (13.12) : fix:ks_glocken_badge_1213 — le 1er rappel (J+3) compte (AUS : l'étage d'hier)
     if (!stufe) continue;
     const beleg = a.beleg;
     const belegId = (beleg && beleg.id) || a.id;
@@ -2336,3 +2336,9 @@ export function fahrtenFreigabeAbweichung(a) {
   const t = fahrtenText(frei, { immer: true });
   return t && t !== fahrtenText(fahrtenDerAnfrage(a), { immer: true }) ? t : null;
 }
+
+/** Z1 N3 (13.12) : read_from["fix:ks_glocken_badge_1213"] = "an" — les deux cloches d'action du Kraftstoff comptent au badge
+ *  (1er rappel Tankbeleg J+3 au MA ; « Tankbeleg eingereicht — bitte prüfen » au Kraftstoff-Manager). AUS : hier. */
+export const KS_BADGE_SCHALTER = "fix:ks_glocken_badge_1213";
+export function ksBadgeAn() { try { return (readFromKarteLeser() || {})[KS_BADGE_SCHALTER] === "an"; } catch { return false; } }
+import { readFromKarte as readFromKarteLeser } from "../../lib/schalterKarte.js";   // Z1 N3 : import en bas (aucune ligne citée ne bouge)

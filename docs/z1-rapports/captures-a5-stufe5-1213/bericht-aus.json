@@ -1,0 +1,38 @@
+{
+ "keys": 1007,
+ "bericht": [
+  {
+   "w": 390,
+   "legende": "5 · Lernt selbst Noch nicht verfügbar.",
+   "hscroll": false,
+   "selects": 0,
+   "dates": 0,
+   "bloecke": 0,
+   "marke": false,
+   "roh": false,
+   "fehler": []
+  },
+  {
+   "w": 1440,
+   "legende": "5 · Lernt selbst Noch nicht verfügbar.",
+   "hscroll": false,
+   "selects": 0,
+   "dates": 0,
+   "bloecke": 0,
+   "marke": false,
+   "roh": false,
+   "fehler": []
+  },
+  {
+   "w": 2560,
+   "legende": "5 · Lernt selbst Noch nicht verfügbar.",
+   "hscroll": false,
+   "selects": 0,
+   "dates": 0,
+   "bloecke": 0,
+   "marke": false,
+   "roh": false,
+   "fehler": []
+  }
+ ]
+}

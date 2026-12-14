@@ -19,6 +19,9 @@ import { migrationsListe, spielen } from "../bugs947/l15/_pglite-dekor.js";
 import { unfallStand } from "../../modules/arbeitsunfall/logic.js";
 
 const MIG = "20261130160200_arbeitsunfall_bearbeitung.sql";
+// t7 (13.12.2026) : 20261213200200_n3_bg_frist (lot N3, cloche BG à échéance) exige les colonnes de MIG et s'arrête sans
+// elles ; le monde « sans MIG » la laisse donc de côté, puis la rejoue après MIG (hier : absente du dépôt).
+const N3 = migrationsListe().includes("20261213200200_n3_bg_frist.sql") ? ["20261213200200_n3_bg_frist.sql"] : [];
 let db, rot;
 const q = async (sql, p) => (await db.query(sql, p)).rows;
 const schalter = (o) => q(`insert into public.app_config (key, value) values ('read_from', $1::jsonb)
@@ -34,8 +37,7 @@ const heute = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/B
 
 beforeAll(async () => {
   expect(migrationsListe()).toContain(MIG);
-  //  20261213200200 (N3, BG-Frist) exige 20261130160200 (sa garde) : hors de ce monde, comme 202220 ailleurs (Z1 13.12, PORTE-3).
-  db = await weltAufbauen({ ohne: [MIG, "20261213200200_n3_bg_frist.sql"] });
+  db = await weltAufbauen({ ohne: [MIG, ...N3] });
   await q("update public.profiles set aktiv = true where id = $1", [KONTEN.alt.sub]);   // une Verwaltung active
   await schalter({ "ma:arbeitsunfall": "an", "arbeitsunfall:bearbeitung_1130": "an" });
   await melden(ID(1), true);
@@ -45,6 +47,7 @@ beforeAll(async () => {
     porte: await code(bearbeiten("alt", ID(1), "erstattet")),
   };
   await spielen(db, MIG); await spielen(db, MIG);   // rejouable
+  for (const f of N3) await spielen(db, f);   // t7 : la migration dépendante, après MIG
 }, 600_000);
 afterAll(async () => { await db?.close(); });
 

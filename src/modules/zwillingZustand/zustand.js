@@ -76,6 +76,27 @@ export function zustandMischen(profil, liste, erreichbar, stand = STAND) {
   return plus.length ? [...liste, ...plus] : liste;
 }
 
+/** Z1 · Q2 ligne 140 (13.12.2026, clé zwilling:q2_konzept_1213, avec zwilling:ein_zustand_1213) — UNE SEULE FILE : celle du
+ *  serveur. Le navigateur continue de MESURER et de publier (zustandBeobachten), mais n'affiche plus sa file locale ni ne la
+ *  fusionne : chaque écran lit les faits que zwilling_fakten_lesen a servis à ce profil (mêmes identifiants, même filtre
+ *  d'atteignabilité que zustandMischen). Serveur pas encore lu (ou profil hors du compte) → `null` : l'appelant garde la file
+ *  d'hier le temps de la première lecture (aucun mélange). */
+export function zustandNurServer(profil, erreichbar, stand = STAND) {
+  if (!stand || !stand.ich.includes(profil)) return null;
+  const raus = [];
+  const gesehen = new Set();
+  for (const f of stand.fakten) {
+    if (!f || !f.id) continue;
+    const lokal = f.quelle === "kompass" ? String(f.id).replace(/^kompass:/, "") : null;
+    const id = String(lokal || f.id).toLowerCase();
+    if (gesehen.has(id)) continue;
+    if (f.quelle === "kompass" && !erreichbar.has("lage") && !(f.daten && erreichbar.has(f.daten.ziel))) continue;
+    gesehen.add(id);
+    raus.push(faktAlsEintrag(lokal ? { ...f, id: lokal } : f, erreichbar));
+  }
+  return raus;
+}
+
 /** Ce que ce navigateur a mesuré, prêt à publier : les règles dont une source a répondu, et leurs faits ouverts. */
 export function messungAus(alle, welt, regeln, quelleLesen, inhaberVon) {
   const w = welt && typeof welt === "object" ? welt : {};

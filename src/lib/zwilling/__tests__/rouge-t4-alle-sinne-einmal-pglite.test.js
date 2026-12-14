@@ -19,7 +19,7 @@ import { weltAufbauen } from "../../../__tests__/m2-s-droits/_welt.js";
 
 const CLE = "zwilling:alle_sinne_1213";
 const lies = (p) => fs.readFileSync(path.join(process.cwd(), p), "utf8");
-const M700 = lies("supabase/migrations/20261213122000_rouge_t4_alle_sinne_einmal.sql");
+const M122 = lies("supabase/migrations/20261213122000_rouge_t4_alle_sinne_einmal.sql");
 const M120 = lies("supabase/migrations/20261213120000_zwilling_alle_sinne.sql");
 const M480 = lies("supabase/migrations/20261202000480_netz_schutz_erweitert.sql");
 const INV = lies("supabase/rollback/20261213122000_rouge_t4_alle_sinne_einmal_inverse.sql");
@@ -40,7 +40,7 @@ afterAll(async () => { await db?.close(); });
 
 describe("① les corps", () => {
   it("netz_motor_stufe = 120000 à une ligne près : zwilling_alle_sinne_an() → zwilling_alle_sinne_tx()", () => {
-    const alt = korpus(M120, "netz_motor_stufe"); const neu = korpus(M700, "netz_motor_stufe");
+    const alt = korpus(M120, "netz_motor_stufe"); const neu = korpus(M122, "netz_motor_stufe");
     expect(neu.split("\n")).toHaveLength(alt.split("\n").length);
     const weg = nur(alt, neu); const dazu = nur(neu, alt);
     expect(weg).toHaveLength(1); expect(dazu).toHaveLength(1);
@@ -48,7 +48,7 @@ describe("① les corps", () => {
     expect(neu.split("\n").map((l) => l.split("--")[0]).join("\n")).not.toContain("zwilling_alle_sinne_an()");   // hors commentaires « hier : »
   });
   it("netz_schutz_cache = 000480 + la colonne de la clé dans la même requête (aucune requête de plus)", () => {
-    const alt = korpus(M480, "netz_schutz_cache"); const neu = korpus(M700, "netz_schutz_cache");
+    const alt = korpus(M480, "netz_schutz_cache"); const neu = korpus(M122, "netz_schutz_cache");
     expect(nur(alt, neu).map((l) => l.trim())).toEqual([
       "select coalesce(value->>'netz:schutz_erweitert_1202', '') = 'an', coalesce(value->>'netz:stufen_1201' = 'an', false)",
       "into v_an, v_st from public.app_config where key='read_from';",
@@ -63,9 +63,9 @@ describe("① les corps", () => {
     expect((neu.match(/from public\.app_config/g) || []).length).toBe((alt.match(/from public\.app_config/g) || []).length);
   });
   it("le monde porte les corps de 122000", async () => {
-    expect(await quelle("public.netz_motor_stufe(text,text,int,text,boolean)")).toBe(korpus(M700, "netz_motor_stufe"));
-    expect(await quelle("public.netz_schutz_cache(boolean)")).toBe(korpus(M700, "netz_schutz_cache"));
-    expect(await quelle("public.zwilling_alle_sinne_tx()")).toBe(korpus(M700, "zwilling_alle_sinne_tx"));
+    expect(await quelle("public.netz_motor_stufe(text,text,int,text,boolean)")).toBe(korpus(M122, "netz_motor_stufe"));
+    expect(await quelle("public.netz_schutz_cache(boolean)")).toBe(korpus(M122, "netz_schutz_cache"));
+    expect(await quelle("public.zwilling_alle_sinne_tx()")).toBe(korpus(M122, "zwilling_alle_sinne_tx"));
   });
 });
 
@@ -130,6 +130,6 @@ describe("⑤ inverse", () => {
       const r = await eins("select public.zwilling_alle_sinne_tx() tx, public.zwilling_alle_sinne_an() an");
       expect(r).toEqual({ tx: true, an: true });
     } finally { await db.exec("rollback"); }
-    expect(await quelle("public.netz_motor_stufe(text,text,int,text,boolean)")).toBe(korpus(M700, "netz_motor_stufe"));
+    expect(await quelle("public.netz_motor_stufe(text,text,int,text,boolean)")).toBe(korpus(M122, "netz_motor_stufe"));
   });
 });

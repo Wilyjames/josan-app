@@ -431,8 +431,6 @@ export function NeuInTeamKarte({ eintraege = [], ungelesen = 0, onTeam = null, o
 // ---------- La page ----------
 /** `q` : les mêmes sources que LageMitarbeiter (heuteQuellen, App.jsx) ; `basis` : les lignes déjà lues
  *  (Schicht bestätigen, unterschreiben, LN, Kompass, Nachweise), calculées par l'hôte. */
-/** HOTFIX 5 : la liste de Heute est-elle entièrement lue ? (la même règle que `bereit`, plus bas) */
-const bereitListe = (gelesen, leser, V, aushaengeOffen) => !!gelesen && (!leser || !!V.aushaenge || aushaengeOffen !== null);
 export default function MaHeute({ q, name = "", jetzt = null, basis = [], basisGelesen = false, naechste = null, zurUnterschrift = null,
   onPlan = null, onDokument = null, onNichtErhalten = null, onAushaenge = null, onAbweichung = null, onJosan = null, josanHinweis = null, neuInTeam = null, kw = "", vorgabe = null, unterwegs = null, lageKarte = null, lage = null }) {
   // `vorgabe` : réservé au seed de DEV (vorschau/heuteSeed.js, jamais en prod) — Schicht du jour, semaine,
@@ -485,7 +483,9 @@ const zuWartetN = zurUnterschrift && zurUnterschrift.gemessen ? zurUnterschrift.
   // HOTFIX 5 (13.12, ma:zwilling_einfach_1213) : « Dein Stand » collé sous l'en-tête — la seule chose à faire maintenant
   // (la première ligne de la liste la plus pressante) ; l'en-tête montre déjà la Schicht et la liste dit déjà « Nichts
   // offen » : ni l'une ni l'autre n'est répétée. AUS : null, l'emplacement et l'ordre de Heute ne changent pas.
-  const jetztZeile = maEinfachAn() && !nurLesen && bereitListe(gelesen, leser, V, aushaengeOffen) && Array.isArray(liste) && liste.length ? ((aufgabenGruppieren(liste)[0] || {}).liste || [])[0] || null : null;
+  // Arbitrage Z1 (13.12, revue d'intégration) : cette ligne est AUSSI dans « Für dich » juste dessous — doublon. On garde la
+  // plus complète, la ligne de la liste (son bouton, sa Frist, ses compteurs) : « Als Nächstes » ne montre plus que le maillon de SA chaîne.
+  const jetztZeile = null;
   const stand = maEinfachAn() && !nurLesen ? <DeinStandKette q={q} name={name} zeit={zeit} lage={lage} zurUnterschrift={zurUnterschrift} aushaenge={aushaengeListe} fgListe={fgQ.isSuccess ? fgQ.data || [] : undefined} jetzt={jetztZeile} nurLesen={nurLesen} /> : null;   // HF5 bis (13.12) : sa chaîne (concept ch. 6) + la seule prochaine action
   const heldKern = s0
     ? <HeldSchicht schicht={s0} jetzt={zeit} me={q.me} nurLesen={nurLesen} toast={q.toast} zuUnterschrift={zurUnterschrift && zurUnterschrift.gemessen ? zuListe.length : null} zuWartet={zuWartetN}

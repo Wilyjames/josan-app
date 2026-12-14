@@ -9,6 +9,7 @@ import { conceptResteAn } from "./schalter.js";
 import { useConceptPlan, useServerFakten } from "./laden.js";
 import { mitStunden, nachEffektSortieren, summeImSpiel } from "./effekt.js";
 import { berlinTag } from "../../../lib/dates.js";
+import { useStundenAbgleich } from "../messung/stundenAbgleich.js";   // MESURE 76 : heures déposées au serveur (zwilling:messung_alles_1213 ; AUS : rien)
 
 /** L'état de la bande, ses faits annotés et triés par heures en jeu. `plan` null : la bande telle quelle. */
 export function bandMitStunden(s, plan, { heute = berlinTag(new Date()) } = {}) {
@@ -26,6 +27,7 @@ export function useBandReste(ein, s) {
   const an = !!(ein && conceptResteAn());
   const plan = useConceptPlan(an);
   const fakten = useServerFakten(an);
+  useStundenAbgleich(an, plan, fakten, berlinTag(new Date()));
   const s2 = useMemo(() => (an ? bandMitStunden(s, plan) : s), [an, s, plan]);
   return { s: s2, reste: { an, plan, fakten } };
 }

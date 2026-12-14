@@ -16,13 +16,13 @@ import { ANFORDERUNG_FILTER, anforderungenAnsicht, anforderungEntwurf, empfaenge
 
 const STATUS_WORT = { offen: "offen", ueberfaellig: "überfällig", erledigt: "erledigt", abgelehnt: "abgelehnt" };
 
-function Zeile({ z, offen, onAuf, onErinnern, onZurueck, nurLesen, laeuft }) {
+function Zeile({ z, vor = null, offen, onAuf, onErinnern, onZurueck, nurLesen, laeuft }) {
   return (
-    <li className={"dt-anf" + (z.status === "ueberfaellig" ? " u" : "")} data-anker={"team.anforderung." + z.id}>
+    <li className={"dt-anf" + (z.status === "ueberfaellig" || (vor && vor.some((x) => x.rot)) ? " u" : "")} data-anker={"team.anforderung." + z.id}>
       <button type="button" className="dt-anf-kopf" aria-expanded={offen} onClick={onAuf} data-anker={"team.anforderung.auf." + z.id}>
         <span className="dt-anf-text"><b>{tt(z.titel)}</b>
           <small>{z.stand}{z.erinnert ? " · " + tt("erinnert") + " " + z.erinnert + "×" : ""}{z.vonName ? " · " + tt("von") + " " + (z.meine ? tt("dir") : z.vonName) : ""}</small>
-          {z.quelle && <small data-anker={"team.anforderung.quelle." + z.id}>{tt("aus")} {z.quelle}</small>}</span>
+          {z.quelle && <small data-anker={"team.anforderung.quelle." + z.id}>{tt("aus")} {z.quelle}</small>}{checklisteVorSchichtText(vor) && <small data-anker={"team.anforderung.vor-schicht." + z.id} data-ton={vor.some((x) => x.rot) ? "rot" : "orange"}>{checklisteVorSchichtText(vor)}</small>}</span>
         <span className={"dt-anf-frist" + (z.status === "ueberfaellig" ? " u" : "")}>{tt(z.etikett)}</span>
       </button>
       {offen && <div className="dt-anf-detail">
@@ -88,7 +88,7 @@ function Neu({ mitarbeiter, onFertig, onAbbruch, repo, toast, bezug = null }) {
     </form>);
 }
 
-export default function DispoAnforderungen({ toast, nurLesen = false, mitarbeiter = [], repo = anforderungenRepository, bezug = null, startNeu = false }) {   // E8 : ouverte depuis un fil (＋ → Anforderung) = formulaire ouvert, source posée
+export default function DispoAnforderungen({ toast, nurLesen = false, mitarbeiter = [], repo = anforderungenRepository, bezug = null, startNeu = false, data = null }) {   // E8 : ouverte depuis un fil (＋ → Anforderung) = formulaire ouvert, source posée
   const [lesungS, setLesung] = useState(null);   // Lot 1061-b : `lesung` / `fehler` se lisent plus bas (AUS : ces deux états, comme hier)
   const [fehlerS, setFehler] = useState("");
   const [filter, setFilter] = useState("alle");
@@ -105,6 +105,7 @@ export default function DispoAnforderungen({ toast, nurLesen = false, mitarbeite
   }, [repo, nachlauf, frisch]); const lesung = frisch ? (fq.data !== undefined ? (fq.data || { anforderungen: [] }) : null) : lesungS; const fehler = frisch ? (fq.data === undefined && fq.error ? (fehlerKlartext(fq.error) || "Nicht geladen") : "") : fehlerS;
 
   const ansicht = useMemo(() => anforderungenAnsicht(lesung, filter), [lesung, filter]);
+  const vorSchicht = useMemo(() => (modulVerhaltenAn() && data ? Object.fromEntries(((lesung && lesung.anforderungen) || []).map((a) => [a && a.id, checklisteVorSchicht(a, data)])) : {}), [lesung, data]);   // J2 13.12 (tableau C l. 104) : la Checkliste ouverte avant la Schicht — zwilling:modul_verhalten_1213 (AUS : {})
   const tun = useCallback(async (fn, ok) => {
     if (sperre.current) return; sperre.current = true; setLaeuft(true);
     try { const r = await fn(); if (toast) toast(ok(r)); setNachlauf((n) => n + 1); }
@@ -130,7 +131,7 @@ export default function DispoAnforderungen({ toast, nurLesen = false, mitarbeite
         {!nurLesen && ansicht.ueberfaelligIds.length > 0 && <button type="button" className="btn sm" disabled={laeuft} onClick={() => erinnern(ansicht.ueberfaelligIds)} data-anker="team.anforderungen.alle-erinnern">
           {tt("Alle Überfälligen erinnern")} · {ansicht.ueberfaelligIds.length}</button>}
         {!ansicht.offen.length && !ansicht.erledigt.length && <p className="dt-keine" data-anker="team.anforderungen.leer">{tt("Keine offene Anforderung.")}</p>}
-        <ul className="dt-anf-liste">{ansicht.offen.map((z) => <Zeile key={z.id} z={z} offen={auf === z.id} laeuft={laeuft} nurLesen={nurLesen}
+        <ul className="dt-anf-liste">{ansicht.offen.map((z) => <Zeile key={z.id} z={z} vor={vorSchicht[z.id]} offen={auf === z.id} laeuft={laeuft} nurLesen={nurLesen}
           onAuf={() => setAuf(auf === z.id ? null : z.id)} onErinnern={() => erinnern([z.id])} onZurueck={() => zurueck(z.id)} />)}</ul>
         {ansicht.erledigt.length > 0 && <details className="dt-anf-erledigt"><summary>{tt("Erledigt")} · {ansicht.erledigt.length}</summary>
           <ul className="dt-anf-liste">{ansicht.erledigt.map((z) => <Zeile key={z.id} z={z} offen={auf === z.id} laeuft={laeuft} nurLesen={nurLesen}
@@ -138,3 +139,4 @@ export default function DispoAnforderungen({ toast, nurLesen = false, mitarbeite
       </>}
     </section>);
 }
+import { checklisteVorSchicht, checklisteVorSchichtText } from "../checklisteVorSchicht.js"; import { modulVerhaltenAn } from "../../zwillingRegler/verhalten/schalter.js";   // J2 13.12 (tableau C l. 104)

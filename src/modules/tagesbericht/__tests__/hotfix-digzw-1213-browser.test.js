@@ -5,7 +5,8 @@
 //   ① clé AUS : aucun nœud premium sur les 10 onglets ;
 //   ② clé AN : chaque onglet porte UNE Lage, à 2560×1080 (moniteur du bureau, WORTLAUT 489), 1920×1080, 1440 et 390,
 //      clair et sombre : aucun débordement, aucune erreur de page, 4 chiffres clés au plus, aucune tuile « 0 » non mesurée ;
-//      ≥ 1800 px : la largeur est prise (panneau ≥ 90 % de la fenêtre), la Lage en colonne latérale à gauche, entière
+//      ≥ 1800 px : la largeur est prise (panneau ≥ 90 % de la fenêtre), la Lage en colonne latérale à gauche (Übersicht :
+//      bandeau pleine largeur en tête, le contenu dessous — Z1 13.12, capture HF3), entière
 //      dans les 1080 px de haut, et le contenu à sa droite ;
 //   ③ chaque action principale fait ce qu'elle dit (exécutée) ; le repli « ohne Befund » s'ouvre ; le contenu expert des
 //      Abläufe est replié et s'ouvre d'un geste ;
@@ -81,7 +82,9 @@ describe("HF4 digzw · ② clé AN : 390 et 1440, clair et sombre", () => {
             zahlen: lage.querySelectorAll(".zp-zahl").length, titel: lage.querySelector(".zp-titel").textContent,
             ungemessenNull: [...lage.querySelectorAll('.zp-zahl[data-ton="ungemessen"] b')].some((b) => b.textContent === "0"),
             breit: panel.width / window.innerWidth, lageRechts: r.right, lageUnten: r.bottom,
-            daneben: zweite ? zweite.getBoundingClientRect().left >= r.right - 1 : true };
+            daneben: zweite ? zweite.getBoundingClientRect().left >= r.right - 1 : true,
+            bandBreit: r.width / panel.width, darunter: zweite ? zweite.getBoundingClientRect().top >= r.bottom - 1 : true,
+            zweiteOben: zweite ? zweite.getBoundingClientRect().top : 0 };
         });
         expect(m.ueber, `${r} ${breite} ${dark}`).toBeLessThanOrEqual(0);
         expect(m.zu, `${r} ${breite} ${dark} : un élément sort de la Lage`).toBe(false);
@@ -90,8 +93,14 @@ describe("HF4 digzw · ② clé AN : 390 et 1440, clair et sombre", () => {
         expect(m.ungemessenNull).toBe(false);
         if (breite >= 1920) {
           expect(m.breit, `${r} ${breite} : la largeur`).toBeGreaterThan(0.9);
-          expect(m.lageRechts, `${r} ${breite} : Lage en colonne`).toBeLessThan(700);
-          expect(m.daneben, `${r} ${breite} : contenu à droite de la Lage`).toBe(true);
+          if (r === "cockpit") {   // Übersicht : la Lage n'a que le héros — bandeau pleine largeur, le contenu dessous et visible dans 1080 (Z1, capture HF3)
+            expect(m.bandBreit, `${r} ${breite} : bandeau pleine largeur`).toBeGreaterThan(0.98);
+            expect(m.darunter, `${r} ${breite} : contenu sous le bandeau`).toBe(true);
+            expect(m.zweiteOben, `${r} ${breite} : le contenu commence dans 1080`).toBeLessThan(1080);
+          } else {
+            expect(m.lageRechts, `${r} ${breite} : Lage en colonne`).toBeLessThan(700);
+            expect(m.daneben, `${r} ${breite} : contenu à droite de la Lage`).toBe(true);
+          }
           expect(m.lageUnten, `${r} ${breite} : la Lage tient dans 1080`).toBeLessThanOrEqual(1080);
         }
         expect(fehler, `${r} ${breite} ${dark}`).toEqual([]);

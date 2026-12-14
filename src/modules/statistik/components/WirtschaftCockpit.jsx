@@ -419,7 +419,7 @@ export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurze
                   <td data-lbl={tt("Ergebnis")} className={"r tnum " + (r.gewinn < 0 ? "st-rot" : "")}>{euro(r.gewinn)}</td>
                   <td className="r tnum" data-lbl={tt("Marge")}>{prozent(r.marge)}{r.zuKassieren > 0 ? <small className="muted"> · {euro(r.zuKassieren)} {tt("zu kassieren")}</small> : null}</td>
                   <td className="r tnum" data-lbl={tt("Prognose")} title={r.prognose ? tt("geschätzt — Lauf der Kosten + offene Posten") : ""}>
-                    {r.prognose ? euro(r.prognose.ergebnis) : "—"}</td>{/* M9 (01.12) : puce Status ci-dessous, mausDurch sous ui:fuenf_maengel_1201, commentaire hors de la balise (réserve M3 (2)) (hier : la puce arrêtait tout clic) */}
+                    {r.prognose ? euro(r.prognose.ergebnis) : r.prognoseVerlauf ? <small className="muted" data-verlauf-ehrlich="zu_wenig">{tt(r.prognoseVerlauf.text)}</small> : "—"}</td>{/* M9 (01.12) : puce Status ci-dessous, mausDurch sous ui:fuenf_maengel_1201, commentaire hors de la balise (réserve M3 (2)) (hier : la puce arrêtait tout clic) */}
                   <td data-lbl={tt("Status")}><Hinweis mausDurch={fuenfMaengelAn()} className={"wchip " + (STATUS_CHIP[r.status.stufe] || "slate")}
                     title={r.status.gruende.join(" · ")}>
                     {tt(STATUS_WORT[r.status.stufe])}{r.status.provisorisch ? " · " + tt("vorläufig") : ""}</Hinweis></td>
@@ -698,7 +698,7 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
             <span>✅ {tt("Erlöse eingegangen")}: <b>{betragWort(stufen.eingegangen)}</b></span>
             <span>⏳ {tt("offene Forderungen (alle, Stichtag)")}: <b>{betragWort(stufen.forderung, forderungenGelesen)}</b></span>
             <span>💰 {tt("Erlöse fakturiert (in der Periode)")}: <b>{betragWort(stufen.fakturiert, forderungenGelesen)}</b></span>
-            {row.prognose && <span>🔮 {tt("Prognose")}: <b>{euro(row.prognose.ergebnis)}</b> <span className="fns">({tt("geschätzt")})</span></span>}
+            {row.prognose && <span>🔮 {tt("Prognose")}: <b>{euro(row.prognose.ergebnis)}</b> <span className="fns">({tt("geschätzt")})</span></span>}{!row.prognose && row.prognoseVerlauf ? <span data-verlauf-ehrlich="zu_wenig">🔮 {tt("Prognose")}: {tt(row.prognoseVerlauf.text)}</span> : null}{/* Z1 V394 (13.12) : clé zwilling:verlauf_ehrlich_1213 (AUS : rien) */}
           </div>
         </div>
       </section>

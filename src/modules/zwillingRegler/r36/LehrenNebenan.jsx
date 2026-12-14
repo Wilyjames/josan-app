@@ -7,7 +7,7 @@
 //  client du chantier et la fonction de la Schicht. Une leçon qui vaut ici s'affiche ; celles qui pourraient valoir
 //  sont comptées. Rien n'est écrit : une leçon ne décide rien.
 // ============================================================
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { lehrenRepository, LEHREN_QK } from "../../../lib/erfahrung/repository.js";
@@ -51,6 +51,19 @@ export function LehrenKarte({ r, ort = "" }) {
   );
 }
 
+/** N4 · 13.12.2026 — 203 suite : les leçons pour le classement du brouillon de la semaine (même dépôt que la carte,
+ *  `lehrenRepository.liste`). `an` faux : aucune lecture, `undefined` rendu (rien ne pèse). Pas encore lu : `undefined` ;
+ *  magasin muet : `null`. Seulement useState/useEffect : l'hôte (PlanungsPanel) se rend aussi sans fournisseur de requêtes. */
+export function useLehrenFuerRang(an) {
+  const [daten, setDaten] = useState(undefined);
+  useEffect(() => {
+    if (!an) return undefined;
+    let lebt = true;
+    Promise.resolve().then(() => lehrenRepository.liste()).then((d) => { if (lebt) setDaten(d === undefined ? null : d); }, () => { if (lebt) setDaten(null); });
+    return () => { lebt = false; };
+  }, [an]);
+  return an ? daten : undefined;
+}
 function MitLesen({ baustelle, kunde, funktion, wochen, ort }) {
   const q = useQuery({ queryKey: [...LEHREN_QK, "lage"], queryFn: () => lehrenRepository.liste(), staleTime: 30000 });
   const daten = q.isError ? null : q.data;

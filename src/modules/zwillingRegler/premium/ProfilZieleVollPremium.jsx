@@ -11,6 +11,7 @@ import { DROLE_LABEL } from "../../../lib/roles.js";
 import { gliedText, GLIEDER } from "../etape4/profilRegelkreis.js";
 import { Zp, ZpKarte, ZpKopf, ZpKette, ZpStatus, ZpErst, ZpAktion, ZpListe, ZpZeile, ZpAbschnitt, ZpLeer, ZpFuss, ZpChips, ZpChip } from "./Teile.jsx";
 import { zpStunden } from "./zahl.js"; import { STD } from "./zahlen.js";
+import { ruheText } from "../messung/ziele.js";   // MESURE (13.12) : seulement quand r.messung (clé zwilling:messung_alles_1213)
 
 const ZIEL = { erreicht: "ok", abweichung: "gefahr", nicht_gemessen: "ungemessen", nicht_messbar: "offen" };
 const ZIEL_WORT = { erreicht: "erreicht", nicht_gemessen: "nicht gemessen", nicht_messbar: "noch nicht messbar" };
@@ -19,7 +20,7 @@ const menge = (x) => (x.stunden != null ? `${ungefaehr(x.stundenArt)}${zpStunden
 const OHNE_ZIEL = "Für diesen Schritt gibt es kein Ziel-Fenster in deinem Menü.";
 
 /** r : profilZieleVoll(...) ; meta(x) : la ligne « Frist … » d'hier ; geh(a, i) : le geste (ou undefined). */
-export default function ProfilZieleVollPremium({ drole, r, meta, geh }) {
+export default function ProfilZieleVollPremium({ drole, r, meta, geh, gesten = null }) {
   const offen = r.ziele.filter((x) => x.stand === "abweichung").length;
   const held = !r.gelesen ? { wert: null }
     : r.stunden == null && !offen ? { wert: "0", einheit: "h", label: tt("nichts überfällig"), ton: "ok" }
@@ -39,7 +40,7 @@ export default function ProfilZieleVollPremium({ drole, r, meta, geh }) {
         {kette ? <ZpKette glieder={kette} label={tt("Kette der Stunde — dein Glied")} legende={`${tt("Dein Glied")}: ${tt(gliedText(r))}`} /> : null}
         <ZpChips label={tt("Dein Platz im Regelkreis")}>
           {!kette ? <ZpChip ton="akzent">{tt(gliedText(r))}</ZpChip> : null}
-          {gew ? <ZpChip ton="akzent" data-anker="zwilling.regelkreis.gewicht">{tt("Gewicht im Gesamtziel")}: {Math.round(gew.gewicht * 100)} %</ZpChip> : null}
+          {gew ? <ZpChip ton="akzent" data-anker="zwilling.regelkreis.gewicht">{tt("Gewicht im Gesamtziel")}: {Math.round(gew.gewicht * 100)} %{gew.geschaetzt ? ` (${tt("geschätzt")})` : ""}</ZpChip> : null}
           {gew && gew.soll_h > 0 ? <ZpChip>{tt("Soll aus dem Gesamtziel")}: {zpStunden(gew.soll_h)} {STD}</ZpChip> : null}
         </ZpChips>
         {erst ? (
@@ -47,13 +48,13 @@ export default function ProfilZieleVollPremium({ drole, r, meta, geh }) {
             grund={erst.stunden != null ? `${ungefaehr(erst.stundenArt)}${zpStunden(erst.stunden)} ${STD} ${tt("werden frei")}` : `${erst.anzahl} ${tt(erst.anzahl === 1 ? "Fall" : "Fälle")}`}
             knopf={<ZpAktion data-geste="regelkreis-aktion" data-regel={erst.regel} onClick={geh(erst, 0)} disabled={!geh(erst, 0)} title={ohne(erst, 0)}>{tt("Jetzt öffnen")}</ZpAktion>} />
         ) : r.alleWahr ? <ZpLeer titel={tt("Alles erledigt — dein Glied hält.")} anker="zwilling.regelkreis.ruhe" />
-          : <ZpLeer neutral titel={tt(r.gelesen ? "Keine Aktion offen." : "Deine Liste wird gelesen …")} text={r.gelesen ? tt("Einige Ziele sind noch nicht gemessen.") : ""} />}
+          : <ZpLeer neutral titel={tt(r.gelesen ? "Keine Aktion offen." : "Deine Liste wird gelesen …")} text={r.gelesen ? tt(r.messung ? ruheText(r) : "Einige Ziele sind noch nicht gemessen.") : ""} />}
         <div className="zp-raster" data-drei="">
           <ZpAbschnitt titel={tt("Meine Ziele")} zahl={offen ? `${offen} ${tt(offen === 1 ? "Abweichung" : "Abweichungen")}` : null}>
             <ZpListe label={tt("Meine Ziele")}>
               {r.ziele.map((x) => (
                 <ZpZeile key={x.id} titel={tt(x.text)} meta={meta(x)} data-ziel={x.id} data-stand={x.stand}
-                  rechts={<ZpStatus stand={ZIEL[x.stand]}>{x.stand === "abweichung" ? menge(x) : tt(ZIEL_WORT[x.stand])}</ZpStatus>} />
+                  rechts={<ZpStatus stand={ZIEL[x.stand]}>{x.stand === "abweichung" ? menge(x) : tt(ZIEL_WORT[x.stand])}</ZpStatus>} mehr={gesten ? gesten(x) : null} />
               ))}
             </ZpListe>
           </ZpAbschnitt>

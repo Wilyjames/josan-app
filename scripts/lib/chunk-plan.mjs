@@ -59,6 +59,25 @@ export const MA_DAZU = ["/src/modules/smart/components/LageMitarbeiter.jsx", "/s
 /** PR-ma-l-04 : écran MA à la demande (onglet « antr ») fondu DANS geteilt-ma, pour rester sous MAX_ASSETS
  *  (public/sw.js) — le morceau de plus est payé par le morceau de moins. */
 export const MA_EIGEN = ["/src/modules/notation/components/MaStellungnahme.jsx"];
+/** Q11 (13.12.2026, borne MAX_ASSETS 140 atteinte, marge nulle) — petits morceaux à la demande réunis en UN fichier.
+ *  Chacun pesait 0,6 à 8,6 Ko et formait son propre fichier sous assets/. Critères (mesurés sur le build, banc
+ *  src/__tests__/q11-perf-1213/faul-klein.test.js) :
+ *    · le module n'est chargé que par import() (jamais par le boot) ;
+ *    · son niveau supérieur est PUR (imports nommés, déclarations, constantes littérales — aucun appel, aucun CSS) :
+ *      le charger plus tôt, en même temps qu'un voisin, n'exécute rien ;
+ *    · ses imports sont TOUS déjà chargés quand on l'ouvre (index, rolldown-runtime, vendor-start, geteilt) :
+ *      le fichier commun ne tire aucun morceau de plus. Rien sous lohn, rien de l'entrée MA allégée (MaSchlank, qui
+ *      ne charge pas geteilt), rien de HUELLE_DAZU.
+ *  Ni faulVorladen.js (AuthGate le charge juste après la connexion) ni dokument/maKatalog.js (l'app MA le charge au
+ *  démarrage, mesuré q11 laden.mjs) : ils tireraient le groupe à chaque démarrage.
+ *  Le coût : ouvrir l'un charge les 14 (≈ 16 Ko gz en tout), une fois, puis le cache. */
+export const FAUL_KLEIN = [
+  "/src/modules/zeitbefund/zf06Leser.js", "/src/lib/kundenmodus-gastgeber.js", "/src/modules/abwesenheit/ausDurchfuehrung.js",
+  "/src/modules/bestaetigung/zurueckGlocke.js", "/src/modules/notifications/notfallSakra.js",
+  "/src/modules/ketten/components/ErsatzSimulation.jsx", "/src/modules/material/components/MaterialVerbrauchsart.jsx",
+  "/src/modules/audit/components/MaNkErklaerungen.jsx", "/src/modules/einsatzsteuerung/components/WochePruefen.jsx",
+  "/src/modules/assistent/components/AssistentFrageSpaet.jsx", "/src/modules/kennzahlenSchirm/KennzahlenSchirm.jsx",
+  "/src/modules/phasec/PlanVeraltetLeiste.jsx", "/src/modules/einsatzsteuerung/components/SaatPanel.jsx", "/src/modules/einsatzsteuerung/components/ImportVorschau.jsx"];
 /** Stil-Tokens : von `main.jsx` UND `styles.js` gebraucht — im stabilen Chunk, damit `stil` nicht `index` importiert. */
 export const STIL_TOKENS = /\/src\/styles\/tokens\.js$/;
 export const STIL = /\/src\/(styles\.js|styles\/tablet\.js)$/;
@@ -134,6 +153,7 @@ export function chunkPlan({ startDazu = START_DAZU, huelleDazu = HUELLE_DAZU, ma
     // passe AVANT geteilt-spaet, sinon geteilt-spaet la prendrait avec lui.
     { name: "geteilt-ma", test: (id) => plan.maGeteilt.has(id), priority: 12 },
     { name: "geteilt-spaet", test: (id) => SRC.test(norm(id)) && !NM.test(id), priority: 10, minShareCount: 2 },   { name: "demodata", test: (id) => /\/src\/lib\/demo\/[^/]+\.demodata\.js$/.test(norm(id)), priority: 5 },   // CHUNK-PLAN 39 (M2.chef-serveur-2, jeton M4 …rgkb) : les semis de démo en UN fichier (14 → 1), APRÈS geteilt-spaet : il ne prend que les restes
+    { name: "faul-klein", test: (id) => FAUL_KLEIN.some((k) => norm(id).endsWith(k)), priority: 4 },   // Q11 (13.12) : 14 petits morceaux à la demande en un fichier (14 → 1), APRÈS demodata : il ne prend que les restes
   ];
   return { plugin, gruppen, plan: () => plan };
 }

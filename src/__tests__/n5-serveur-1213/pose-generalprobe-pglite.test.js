@@ -46,6 +46,16 @@ const VERBOTEN = ["notifications:kv", "verlauf:kv", "tagesbericht:datenschutz", 
   "rechte:gesundheit_lesen_katalog_1122", "kvs:lohnsaetze"];
 
 const lies = (dir, f) => fs.readFileSync(path.join(dir, f), "utf8");
+/** 620200 : la clé netz:testmodus_1201 n'est que LUE (déjà lue par le corps du 01.12), la fonction reste au service_role seul,
+ *  rien n'écrit app_config. */
+function ausnahme620200(src, src0112) {
+  const code = src.split("\n").filter((l) => !/^\s*--/.test(l)).join("\n");
+  return src0112.includes("netz:testmodus_1201")
+    && /revoke all on function public\.netz_motor_schalter\(text\) from public, anon, authenticated;/.test(code)
+    && /grant execute on function public\.netz_motor_schalter\(text\) to service_role;/.test(code)
+    && !/grant[^;]*netz_motor_schalter[^;]*(anon|authenticated|public)/i.test(code.replace(/revoke[^;]*;/gi, ""))
+    && !/(insert\s+into|update)\s+public\.app_config/i.test(code) && !/jsonb_set/i.test(code);
+}
 const inverseVon = (f) => {
   const b = f.replace(/\.sql$/, "");
   return fs.readdirSync(RB).find((r) => r.startsWith(b + "_inverse") || r === b + ".sql") || null;
@@ -112,6 +122,7 @@ const unterschiede = (a, b) => {
 };
 
 let VOR, NACH, VOLL, NACH_INV, B_NACH;
+const ANON_F2B = {};   // Z1 (13.12, décision 20:53) : appel par anon après la pose → code d'erreur
 const PROTOKOLL = [], PROTOKOLL_INV = [], PROTOKOLL_B = [];
 const SCHRITTE = {};   // migration → fonctions dont le corps change à cette étape
 
@@ -134,6 +145,12 @@ beforeAll(async () => {
     davor = jetzt;
   }
   NACH = await foto(db);
+  for (const fn of ["zwilling_f2b_anwenden", "zwilling_f2b_zurueck"]) {
+    await db.exec("begin");
+    try { await db.exec("set local role anon"); await db.query(`select public.${fn}()`); ANON_F2B[fn] = "passé"; }
+    catch (e) { ANON_F2B[fn] = e.code || String(e.message); }
+    finally { await db.exec("rollback"); }
+  }
   for (const f of [...NEU].reverse()) {
     const inv = inverseVon(f);
     PROTOKOLL_INV.push(inv ? await spiele(db, lies(RB, inv), inv) : { name: f, fehler: "AUCUN INVERSE", hinweise: [] });
@@ -219,7 +236,7 @@ describe("répétition générale de la pose serveur du 13.12 (PGlite)", () => {
   it("(c) chaque fonction neuve SECURITY DEFINER exécutable par un client contrôle l'appelant ; chaque table neuve a la RLS", () => {
     const neu = Object.keys(NACH.fn).filter((s) => !(s in VOR.fn) && NACH.fn[s].sd);
     const offen = (acl) => acl === "" || /(^|[{,])=[^,}]*X/.test(acl) || /(anon|authenticated)=[^,}]*X/.test(acl);
-    const kontrolle = /auth\.uid\(\)|auth\.role\(\)|auth\.jwt\(\)|current_user|session_user|_darf\b|_darf\(|recht|rolle|role|ist_buero|buero_ist|profil|josan_stufe|leitung/i;
+    const kontrolle = /auth\.uid\(\)|auth\.role\(\)|auth\.jwt\(\)|current_user|session_user|_darf\b|_darf\(|recht|rolle|role|ist_buero|buero_ist|profil|josan_stufe|leitung|netz_frist_mindest_gf\(/i;   // Z1 (13.12, prescription t6) : netz_frist_mindest_gf() est une garde réelle (exécutée par t6 : 17 comptes sur 18 → 42501)
     // le corps de la DERNIÈRE définition d'une fonction dans le dépôt (ordre des migrations)
     const alleQuellen = alle.map((f) => lies(MIG, f)).join("\n");
     const koerper = (name) => {
@@ -247,6 +264,16 @@ describe("répétition générale de la pose serveur du 13.12 (PGlite)", () => {
     expect(tabNeu.filter((t) => t.startsWith("public.") || !t.includes(".")).filter((t) => !NACH.tab[t])).toEqual([]);
   });
 
+  it("(c bis) zwilling_f2b_anwenden / zwilling_f2b_zurueck : anon reçoit un refus de droit (REVOKE … FROM PUBLIC, anon ; authenticated garde EXECUTE derrière netz_frist_mindest_gf)", () => {
+    // Z1 (13.12, décision 20:53, témoin t6) : EXECUTE pour authenticated, protégé par la garde serveur ; ni PUBLIC ni anon.
+    expect(ANON_F2B).toEqual({ zwilling_f2b_anwenden: "42501", zwilling_f2b_zurueck: "42501" });
+    for (const fn of ["zwilling_f2b_anwenden()", "zwilling_f2b_zurueck()"]) {
+      const acl = NACH.fn[fn]?.acl || NACH.fn["public." + fn]?.acl;
+      expect(acl, fn).toMatch(/authenticated=X/);
+      expect(acl, fn).not.toMatch(/(^|[{,])=X|anon=X/);
+    }
+  });
+
   it("(d) aucune clé interdite dans les migrations posées", () => {
     const treffer = [];
     for (const f of [...REGISTER, E4, ...NEU]) {
@@ -257,7 +284,15 @@ describe("répétition générale de la pose serveur du 13.12 (PGlite)", () => {
     // p_an = true → 55000 « von der Inhaberin gesperrt », rien n'est lu ni écrit sous la clé : ce n'est pas une dépendance.
     const AUSNAHME = "20261213110700_audit_fix_arbzg_gesperrt.sql : planung:arbzg_streng";
     expect(lies(MIG, "20261213110700_audit_fix_arbzg_gesperrt.sql")).toMatch(/errcode = '55000', hint = 'von_der_inhaberin_gesperrt'/);
-    expect(treffer.filter((t) => t !== AUSNAHME)).toEqual([]);
+    // Z1 (13.12, prescription t6) : seconde exception, étroite, sur le modèle de 110700 — 620200 LIT netz:testmodus_1201 comme le
+    // corps du 01.12 (20261201001000) la lisait, la fonction reste au service_role seul, et aucune écriture sous la clé.
+    const AUSNAHME_620200 = "20261213620200_n1_motor_schalter_einmal.sql : netz:testmodus_1201";
+    expect(ausnahme620200(lies(MIG, "20261213620200_n1_motor_schalter_einmal.sql"), lies(MIG, "20261201001000_netz_motor_grund.sql"))).toBe(true);
+    // témoin : la même migration ouverte à authenticated, ou écrivant la clé, ne passe plus
+    const src620200 = lies(MIG, "20261213620200_n1_motor_schalter_einmal.sql");
+    expect(ausnahme620200(src620200.replace("to service_role;", "to service_role, authenticated;"), lies(MIG, "20261201001000_netz_motor_grund.sql"))).toBe(false);
+    expect(ausnahme620200(src620200 + "\nupdate public.app_config set value = jsonb_set(value, '{netz:testmodus_1201}', '\"an\"') where key = 'read_from';\n", lies(MIG, "20261201001000_netz_motor_grund.sql"))).toBe(false);
+    expect(treffer.filter((t) => t !== AUSNAHME && t !== AUSNAHME_620200)).toEqual([]);
   });
 
   it("variante B (aucune migration du 13.12 en prod) : aucune erreur, même état final", () => {

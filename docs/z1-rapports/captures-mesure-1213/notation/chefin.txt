@@ -1,0 +1,42 @@
+MEIN REGELKREIS · GESCHÄFTSFÜHRUNG
+
+Regelt das Gesamtziel und entscheidet, was das Unternehmen bindet.
+1
+Ziel mit Abweichung
+Regler des Gesamtziels
+Keine Aktion offen.
+Die Abweichungen stehen unter „Meine Ziele“.
+Meine Ziele
+1 Abweichung
+
+Keine Entscheidung länger als 2 Werktage offen (Urlaub, Vorschuss, Sonderfälle)
+
+Frist: nach 2 Werktage · 1 im Takt · Quelle: Entscheidungsliste und Anträge (Vorschuss: Status und Datum)
+
+erreicht
+
+LV-Hüllen im Takt des Baufortschritts verbraucht
+
+erreicht
+
+Alle Regelkreise grün oder mit laufender Aktion
+
+erreicht
+
+Jeder Notenpunkt aus Fakten binnen 2 Werktagen entschieden
+
+Frist: nach 2 Werktage · 1 im Takt · Quelle: Kraftstoff-Anfragen ohne Tankbeleg (ab 7 Tagen) und Pünktlichkeits-Vorschläge × Notation
+
+1 Fall
+Person A (erfunden): Tankbeleg fehlt seit 9 Tagen → -2 Punkte
+Annehmen (−2 Punkte)
+Ablehnen
+Danach
+nach freigegebenen Stunden
+Nichts weiter offen.
+Deine Hebel
+Urlaubsantrag genehmigen / ablehnen
+Vorschuss genehmigen / ablehnen
+Wochenkontingent freigeben
+Planungs-Strategie wählen
+Abweichende Abrechnung „Gesehen“

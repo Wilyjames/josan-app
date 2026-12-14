@@ -25,7 +25,7 @@
 //  l'écran dit « Wird geladen … », et si elle échoue, « nicht gelesen ».
 // ============================================================
 import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useMemo, useRef, useState } from "react";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { MappeUrsachePanel } from "../../zwillingRegler/verhalten/QmZwilling.jsx";   /* Z1 F5b (13.12) : clé zwilling:modul_verhalten_1213 (AUS : rien) */
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
@@ -436,7 +436,7 @@ function AuditMappeKlassisch({ drole = "", schreibRechte = null, onGehZu = null,
           </section>
 
           <section className="amp-teil" data-anker="auditmappe.kette">
-            <h4 className="amp-h4"><span className="amp-n" aria-hidden="true">2</span>{tt("Nachweiskette")}</h4>
+            <h4 className="amp-h4"><span className="amp-n" aria-hidden="true">2</span>{tt("Nachweiskette")}</h4><MappeUrsachePanel ketten={ketten} nks={quellen ? quellen.nks : null} />{/* Z1 F5b (13.12) : Abweichung mit ihrer Ursache in der Kette (AUS : rien) */}
             {!ketten.length ? <p className="amp-leer">{tt("Noch kein Umfang festgelegt.")}</p> : null}
             {/* R3.3 : la liste porte la MAPPE comme clef. Sans elle, changer
                 de mappe gardait le formulaire Gleissicherung d une A-Nummer

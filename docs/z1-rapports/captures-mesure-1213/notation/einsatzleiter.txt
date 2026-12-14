@@ -1,0 +1,61 @@
+MEIN REGELKREIS · EINSATZLEITUNG
+
+Besetzt jede Schicht mit der richtigen Person am richtigen Ort.
+1
+Ziel mit Abweichung
+1
+Bestellt
+2
+Geplant
+3
+Bestätigt
+4
+Durchgeführt
+5
+Nachgewiesen
+6
+Freigegeben
+7
+Bilanz
+Keine Aktion offen.
+Die Abweichungen stehen unter „Meine Ziele“.
+Meine Ziele
+1 Abweichung
+
+0 unbesetzte Schichten
+
+erreicht
+
+Plan zwei Tage vor Wochenbeginn bestätigt
+
+Frist: 2 Tage vor Wochenbeginn
+
+erreicht
+
+Jede Abwesenheit am selben Tag qualifiziert
+
+Frist: nach 1 Tag
+
+erreicht
+
+Keine Schicht ohne Einweisung oder gültigen Nachweis
+
+erreicht
+
+Jeder Notenpunkt aus Fakten binnen 2 Werktagen entschieden
+
+Frist: nach 2 Werktage · 1 im Takt · Quelle: Kraftstoff-Anfragen ohne Tankbeleg (ab 7 Tagen) und Pünktlichkeits-Vorschläge × Notation
+
+1 Fall
+Person A (erfunden): Tankbeleg fehlt seit 9 Tagen → -2 Punkte
+Annehmen (−2 Punkte)
+Ablehnen
+Danach
+nach freigegebenen Stunden
+Nichts weiter offen.
+Deine Hebel
+Ersatz vorschlagen / Ersetzen
+Plan senden
+Krankmeldung bestätigen / ablehnen
+Anwesenheit qualifizieren
+Kasten durchgeführt

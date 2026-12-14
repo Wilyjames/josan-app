@@ -7,7 +7,7 @@
 //  l'Anfrage part sans km (« Berechnung folgt »).
 // ============================================================
 import { klartextBreit } from "../../../lib/klartextBreit.js"; import { bezug } from "../../gemeinsam/barrierefrei.js"; import { useEffect, useMemo, useRef, useState } from "react"; import FahrtenWahl from "./FahrtenWahl.jsx"; // cs4n
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { KraftstoffPlanHinweis } from "../../zwillingRegler/verhalten/KraftstoffZwilling.jsx";   /* Z1 F5b (13.12) : le montant du trajet planifié, sur SA demande — clé zwilling:modul_verhalten_1213 (AUS : rien) */
 import { euro, clean, uid } from "../../../lib/format.js";
 import { DAYS, dateLabel, isoDay } from "../../../lib/dates.js";
 import { dateienVorbereiten, ablehnungText, dateienAnhaengen, auswahlLauf, dateienAblegen, VORBEREITUNG_TEXT, ANFRAGE_BELEG_HINWEIS, ANFRAGE_DOK_OHNE_NETZ_TEXT, BELEG_WARTET_TEXT } from "../belegAuswahl.js";   // HOTFIX TANKBELEG 07.12 (H1/H2/H4)
@@ -1100,7 +1100,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
           <div className="kf-vorschlag">
             <div className="kf-vt">{tt("Geschätzter Betrag")}</div>
             <div className="kf-vv">{vorschlag != null ? euro(vorschlag) : "—"}</div>
-            <div className="kf-vh"><KfIc n="info" />{tt("Vorschlag — wird von der Disposition geprüft")}</div>{mehrfach && <div className="kf-vh" data-testid="kf-vorschlag-fahrten">{wegeSumme(fahrten)} {tt("Fahrten")}{betragJeFahrt != null ? ` × ${euro(betragJeFahrt)}` : ""} · {fahrten.map((f) => f.datumIso ? dateLabel(new Date(f.datumIso + "T12:00:00")) : "").join(", ")}</div>}
+            <div className="kf-vh"><KfIc n="info" />{tt("Vorschlag — wird von der Disposition geprüft")}</div>{!entwurf.besonderheit && <KraftstoffPlanHinweis me={me} name={name} sd={sd} schichtId={entwurf.schichtId} vorschlag={betragJeFahrt} />}{mehrfach && <div className="kf-vh" data-testid="kf-vorschlag-fahrten">{wegeSumme(fahrten)} {tt("Fahrten")}{betragJeFahrt != null ? ` × ${euro(betragJeFahrt)}` : ""} · {fahrten.map((f) => f.datumIso ? dateLabel(new Date(f.datumIso + "T12:00:00")) : "").join(", ")}</div>}
             {/* L'écran DIT la tolérance que son chiffre contient (ordre du 24.10). */}
             {vorschlag != null && wegToleranz > 0 &&
               <div className="kf-vh">{wegToleranzHinweis(wegToleranz, tt)}</div>}

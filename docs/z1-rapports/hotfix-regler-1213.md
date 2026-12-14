@@ -116,3 +116,46 @@ Périmètre : `src/modules/zwillingRegler` (tout, dont mes 16 cas), `src/__tests
 - Szenarien « effet en heures » : le simulateur serveur (`zwilling_szenario_vorschau`) ne compte que des lignes et des
   étapes ; une conversion en heures demanderait une mesure serveur neuve (hors hotfix).
 - Pose : clé AUS ; à allumer après la PORTE, avec `fix:stundenkette_wahrheit_1213` de HF1.
+
+## Suite — le Leitstand en ULTRA PREMIUM (clé `zwilling:leitstand_premium_1213`, AUS par défaut)
+- Demande : « Fais aussi le Leitstand en ultra premium avec le kit Zp ». Fiche : `docs/schalter/zwilling-leitstand-premium-1213.md`.
+- Même lecture, mêmes calculs, mêmes ports que la vue d'hier ; une ligne `Wahl` dans `leitstand/Leitstand.jsx`. Kit Zp de D1
+  (cadre `<Zp>`, ZpStatus, ZpAktion) + pièces `zpl-` + feuille propre `zls-` ; les jetons `--tbd-*` via `section.tb-modul[data-design]`.
+- Écran : héros (maillon qui perd le plus, part jusqu'au bout, fraîcheur, Zeitraum en puces), 4 tuiles, chaîne en flux
+  (pertes entre maillons, Soll sur chaque barre, maillon ouvert avec pertes et gestes Soll), exceptions par heures avec l'âge
+  (Q6), poids des profils, conditions. 2560 et 1920 : trois colonnes, l'essentiel sous 1080 px ; 1440 : deux ; 390 : une.
+- Défauts vus en captures et corrigés : rendu sans jetons (cadre `tb-modul` manquant), colonne de droite rétrécie,
+  1920 en deux colonnes (exceptions sous 1080 → seuil trois colonnes à 1500 px), Zeitraum coupé sur deux lignes à 390.
+- Captures avant/après 2560/1920/1440/390 × clair/sombre + maillon ouvert : `captures-leitstand-premium-1213/` (aucun débordement).
+- Banc `leitstand-premium-1213` 5/5 (modèle = chiffres d'hier ; AN monté ; maillon ouvert ; AUS au caractère près ; Leitstand
+  éteint = rien). `design.klassen-existieren` lit la nouvelle feuille. zwillingRegler + design : 438/438 UTC et Berlin ;
+  smart + design : 487/487 UTC et Berlin.
+
+## Suite — demande Z1 après la fusion (13.12)
+- Fusion `z1/zwilling-fusion-1213` mergée deux fois (b41169beb9, 57eaf2e554) ; conflits : `design.klassen-existieren`
+  (les deux feuilles gardées), scène leitstand (`?premium=1` et `?prem=1`), `premium/Teile.jsx` (ZpUmschalter de D1 + mon ZpAktion).
+- Deux Leitstand premium coexistent : D1 sous `zwilling:premium_ueberall_1213` (dans `LeitstandAnsicht`), le mien sous
+  `zwilling:leitstand_premium_1213` (export par défaut, prioritaire si les deux clés sont AN). À trancher par Z1.
+- D1 vérifié en capture : « Qualitätsmanagement » entier (1440/390) ; trou à 1440 sous « Gewicht der Profile » corrigé
+  (colonne de droite empilée, `data-stapel`, entre 860 et 1499 px) — ea22c9a38e.
+- `audit-gesten-und-gardes` : ③ `je_profil` est écrit par le serveur (`zwilling_vertretung_last`, migration
+  20261213090000 l. 571, rendu par `zwilling_szenario_vorschau`) → nommé dans `SERVEUR_SQL` avec sa preuve relue ;
+  ① `ZpAktion` nomme son `onClick` (le bouton porte son geste en clair). Banc 6/6.
+- Q6 côté client sous `zwilling:q6_konzept_1213` : carte « vom Fakt zur Prognose » + onglet « Einstellen » (≤ 3 par profil) ;
+  banc `q6-einstellen-prognose-1213` 6/6 ; tableau Q6 mis à jour (15.14, 15.15, 16.4, 16.6).
+- Bancs zwillingRegler + smart + design + audit : 896/897 UTC et Berlin. Le rouge : `katalog-ueberall-1213-schirm` ①,
+  **hérité de la fusion** (rouge aussi sur `origin/z1/zwilling-fusion-1213`, vérifié en worktree) : règles CSS
+  `.zvr-ueber[data-hf2]` ajoutées sans clé dans la feuille de `VerteilungRegler` (HF2) — pas touché ici.
+- Capture DigZw (demande Z1) : `captures-digzw-1213/` — onglet « Übersicht » du Digitaler Zwilling, avant (`p=0`) / après
+  (`zwilling:digzw_premium_1213`), 2560/1920/1440/390, clair/sombre, scène pilotée comme son banc (horloge fixée,
+  `__magasin` puis `__start`). Aucun débordement. Défaut vu, à HF4 (non touché) : à 2560 le héros « Übersicht » reste seul
+  dans une colonne gauche étroite (~330 px de haut) — tout le reste est à droite, la colonne gauche est vide dessous.
+- Fusion `0b059e45f8`+ remergée sans conflit ; la colonne de tête du Regler à 2560 est laissée à HF2.
+- Décision Z1 : mon Leitstand premium est LE Leitstand. Vérifié : clés `leitstand_premium` + `premium_ueberall` AN → un seul
+  Leitstand monté (le mien), celui de D1 absent — banc `leitstand-premium-1213` (6/6) et capture par l'export par défaut
+  (`?montiert=1`, comme `Lage`) : `captures-leitstand-premium-1213/beide-schluessel-an-*`.
+- Q6 16.2 réalisé côté client (LN incomplet dans l'impact d'absence) ; 16.3 relu et précisé.
+- Q6 serveur (demande Z1 « le reste serveur ») : 15.6 curseur libre (640100, fe9886804a) ; 15.11 rejeu par levier (640200,
+  a0f9b785dd) ; 16.3 moteur de remplacement serveur (640300) et 16.6 + annexe 6 (640400) — voir le tableau Q6 et la fiche.
+  Bancs zwillingRegler + zwillingZustand + smart + design + audit + vertretung-pglite : 1053/1054 UTC et Berlin (le rouge
+  hérité `design.schrift-einheitlich` = `diagnose/components/ClientFehlerTafel.jsx` fontSize:12, signalé à Z1).

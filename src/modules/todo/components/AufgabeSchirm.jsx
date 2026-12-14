@@ -19,7 +19,7 @@
 // ============================================================
 import AufgabePanel from "./AufgabePanel.jsx";
 import ErinnerungenSenden from "./ErinnerungenSenden.jsx";
-import { useKoordination } from "../../koordination/hooks.js";
+import { useKoordination } from "../../koordination/hooks.js"; import MeineAufgabenZwilling from "../../zwillingRegler/verhalten/AufgabenZwilling.jsx";
 
 export default function AufgabeSchirm({
   drole = "", kontoId = "", akteur = "", schreibRechte = null,
@@ -28,7 +28,7 @@ export default function AufgabeSchirm({
   // `drole` est le PROFIL — la porte en a besoin pour juger le droit ; `akteur`
   // est la PERSONNE, celle qui sera nommée dans l'historique de la tâche.
   const ko = useKoordination({ drole, akteur, schreibRechte });
-  return (<>
+  return (<><MeineAufgabenZwilling ko={ko} drole={drole} kontoId={kontoId} />{/* Z1 F5b (13.12) : Aufgaben nach Wirkung, Schalter zwilling:modul_verhalten_1213 (AUS : rien) */}
     <ErinnerungenSenden todos={ko.gelesen ? ko.todos : null} drole={drole}
       akteur={akteur} schreibRechte={schreibRechte} toast={toast} />
     <AufgabePanel

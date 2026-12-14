@@ -1,7 +1,7 @@
 // AUTO — scripts/maquette/extraire.mjs scripts/maquette/ecrans/ma-c2-einreichen.json (conversion brute)
 // Source : maquettes/team.html#ma, 8 vues, conteneur #wsheet.
 import DatumFeld from "../../components/DatumFeld.jsx"; import { useState } from "react"; import { useC2Escape, dateiName, dateiLeeren } from "./c2Tasten.js";
-import { tippe, NUR_ANSICHT_EINREICHEN } from "./ma-c2-verdrahtung.js"; import { einreichenAbteilungLabel } from "../chat/einreichenZiel.js"; import { antragEntscheiderWort } from "../antraege/logic.js";   // Proprietaire 09.11.2026 : le menu dit le routage (une seule table)
+import { tippe, NUR_ANSICHT_EINREICHEN } from "./ma-c2-verdrahtung.js"; import { einreichenAbteilungLabel } from "../chat/einreichenZiel.js"; import { antragEntscheiderWort } from "../antraege/logic.js"; import { krankEmpfaengerText } from "./krankEmpfaenger.js";   // J2 13.12 (Z1 f) : la Krankmeldung dit ses vrais destinataires · Proprietaire 09.11.2026 : le menu dit le routage (une seule table)
 
 export function C2Menu({ onAktion, nurLesen = false }) { useC2Escape(onAktion);
   return (
@@ -52,8 +52,8 @@ export function C2Menu({ onAktion, nurLesen = false }) { useC2Escape(onAktion);
                 </svg>
               </span>
               <span>
-                <b>Krankmeldung</b>
-                <small>{"an " + einreichenAbteilungLabel("krank")}</small>
+                <b>Krank&shy;meldung</b>
+                <small>{"an " + krankEmpfaengerText()}</small>
               </span>
             </button>
             <button className="mx-c2-ok" onClick={(e) => tippe(e, onAktion)} data-a="w-form" data-v="urlaub">
@@ -187,7 +187,7 @@ export function C2Krank({ onAktion, onSenden, fehler = "", fehlerFeld = [], onFe
             </span>
             <span>
               <b className="mx-xs">Krankmeldung (AU)</b>
-              <small>{"an " + einreichenAbteilungLabel("krank")}</small>
+              <small>{"an " + krankEmpfaengerText()}</small>
             </span>
             <button className="mx-x" onClick={(e) => tippe(e, onAktion)} data-a="w-sheetx" aria-label="Schließen">
               <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
@@ -200,7 +200,7 @@ export function C2Krank({ onAktion, onSenden, fehler = "", fehlerFeld = [], onFe
             <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M11 7h2v2h-2V7Zm0 4h2v6h-2v-6Zm1-9a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16Z" />
             </svg>
-            <span>{"Geht sofort an " + einreichenAbteilungLabel("krank") + ". Die Einsatzleitung bekommt sie auch, bestätigt sie und plant deine Schichten um."}</span>
+            <span>{"Geht sofort an " + krankEmpfaengerText() + ". Die Einsatzleitung bestätigt sie und plant deine Schichten um."}</span>
           </div>
           {" "}
           <form className="mx-sh-b" id="wform" noValidate onInput={(e) => onFeld && onFeld(e.target.id)} onSubmit={(e) => { e.preventDefault(); if (onSenden) onSenden(e.currentTarget); }}>

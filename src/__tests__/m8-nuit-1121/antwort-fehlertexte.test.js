@@ -56,9 +56,14 @@ describe("n°98 · les textes d'erreur de la réponse, au travailleur (carte, se
   it("« Ganze Woche bestätigen » — les mêmes phrases", () => {
     for (const [err, , nachher] of FAELLE) expect(wocheFehlerMeldung(err)).toEqual([nachher, "err"]);
   });
-  it("TÉMOINS — toute autre erreur garde son texte : [err.message, \"err\"]", () => {
+  // J2 · 13.12 (Z1 d) : la dernière branche d'antwortFehlerText passe par fehlerKlartext — exactement la phrase que le
+  // toast montrait déjà (toastText → fehlerKlartext, idempotent) ; l'allemand inconnu reste mot pour mot.
+  it("TÉMOINS — toute autre erreur : [fehlerKlartext(err.message), \"err\"] (la phrase que le toast montrait déjà)", () => {
     for (const t of UNVERAENDERT) { const e = mit(t);
-      expect(antwortFehlerMeldung(e, WEEK, E, "abgelehnt")).toEqual([t, "err"]);
-      expect(wocheFehlerMeldung(e)).toEqual([t, "err"]); }
+      expect(antwortFehlerMeldung(e, WEEK, E, "abgelehnt")).toEqual([fehlerKlartext(t), "err"]);
+      expect(wocheFehlerMeldung(e)).toEqual([fehlerKlartext(t), "err"]);
+      expect(fehlerKlartext(fehlerKlartext(t))).toBe(fehlerKlartext(t)); }
+    for (const t of UNVERAENDERT.slice(0, 3)) expect(antwortFehlerMeldung(mit(t), WEEK, E, "abgelehnt")).toEqual([t, "err"]);
+    expect(wocheFehlerMeldung(mit("Failed to fetch"))[0]).not.toMatch(/fetch|Failed/);
   });
 });

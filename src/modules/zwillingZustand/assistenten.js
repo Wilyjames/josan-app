@@ -10,17 +10,11 @@ import { useEffect } from "react";
 import { zustandAn } from "./zustand.js";
 import { assistentMelden, ereignisMelden } from "./laden.js";
 import { schalterAn } from "../../data/backendFlag.js";
+import { messungAn } from "../zwillingRegler/messung/schalter.js";   // MESURE · ligne 145 : l'unité propre des constats (clé zwilling:messung_alles_1213)
+import { materialObjektAn } from "./materialObjekt.js";   // N4 ligne 189
 
-/** Empreinte courte, stable, [0-9a-f]{16} (FNV-1a 32 bits, deux passes) : un identifiant sûr pour le serveur. */
-export function kurzHash(s) {
-  const t = String(s == null ? "" : s);
-  const fnv = (seed) => {
-    let h = seed >>> 0;
-    for (let i = 0; i < t.length; i += 1) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
-    return h.toString(16).padStart(8, "0");
-  };
-  return fnv(2166136261) + fnv(374761393);
-}
+import { kurzHash } from "./kurzHash.js";   // Z1-HF4 (13.12) : sortie à l'identique (conceptReste/objekte.js la lit sans tirer ce module : plus de cycle zwillingRegler ↔ zwillingZustand)
+export { kurzHash };
 
 const letzte = new Map();
 const gemeldet = new Set();
@@ -228,6 +222,35 @@ export function unterkunftKonstate(befunde) {
   });
 }
 
+// ---- Unterkunft · Leerstand (Z1-HF4 13.12, audit A l. 189, clé zwilling:objekt_unterkunft_1213) ------------------
+/** `funde` = leerstandGlocken(...).funde (UnterkunftWaechter) : un constat par maison louée vide ou sous-occupée, relié à
+ *  l'OBJET logement (objekt_art « unterkunft », référence hachée de l'id de la maison — jamais un nom de personne).
+ *  Aucun montant ne part (le coût reste dans le module) ; pas d'heures (une maison vide ne porte aucune Schicht).
+ *  Clé AUS : null — rien ne part, l'assistant reste celui d'hier. */
+export const OBJEKT_UNTERKUNFT_SCHALTER = "zwilling:objekt_unterkunft_1213";
+export function objektUnterkunftAn() {
+  try { return schalterAn(OBJEKT_UNTERKUNFT_SCHALTER) === true; } catch { return false; }
+}
+export function leerstandKonstate(funde, heute = null) {
+  if (!objektUnterkunftAn() || !Array.isArray(funde)) return null;
+  return funde.filter((f) => f && f.unterkunftId && (f.typ === "leer" || f.typ === "unterbelegt")).map((f) => {
+    const ref = kurzHash(`unterkunft:${f.unterkunftId}`);
+    const leer = f.typ === "leer";
+    return {
+      id: `unterkunft:${ref}`, regel: "unterkunft_leerstand", objekt_art: "unterkunft", objekt_ref: ref, katalog_id: "1e559adf53",
+      titel: `Leerstand · ${kurz(f.name || "Haus")} · ${leer ? "ohne Belegung" : "kaum belegt"}`,
+      frist: heute ? plusTage(heute, SINN_FRIST_TAGE) : null, schwere: leer ? "orange" : "info", inhaber: ["verwaltung", "unterkunft"],
+      daten: { text: "Haus gemietet, Belegung leer oder gering", stand: leer ? "leer" : "unterbelegt",
+        ...(leer ? {} : { anzahl: Number(f.leerePlaetze) || 0 }), stunden: 0 },
+    };
+  });
+}
+// MESURE · ligne 145 (13.12, clé zwilling:messung_alles_1213) : ce qui ne se traduit pas en heures garde SON unité
+// (concept ch. 3, ligne 50) — Material : pièces sous le Mindestbestand ; Statistik : jours de retard (ou jusqu'à la Frist) ;
+// Notation : cas. AN : `daten.einheit` + `daten.menge`, et plus de « stunden: 0 » (un zéro inventé). AUS : à l'octet.
+const MESS_EINHEIT = () => { try { return messungAn(); } catch { return false; } };
+const tageZwischen = (a, b) => { const x = tagIso(a), y = tagIso(b); return x && y ? Math.round((Date.parse(`${y}T12:00:00Z`) - Date.parse(`${x}T12:00:00Z`)) / 86400000) : null; };
+
 // ---- Material (Nachbestell-Radar) -----------------------------------------------------------------------------------
 /** `liste` = [{ id, name, mindest, verfuegbar }] : les articles que le radar voit sous le Mindestbestand.
  *  Les heures ne sont pas comptées (le radar ne relie pas un article aux Schichten) : absentes, jamais inventées. */
@@ -236,10 +259,11 @@ export function materialKonstate(liste, heute = null) {
   return liste.filter((a) => a && a.id && a.mindest != null && a.verfuegbar != null && Number(a.verfuegbar) < Number(a.mindest)).map((a) => {
     const ref = kurzHash(a.id);
     return {
-      id: `artikel:${ref}`, regel: "bestand_niedrig", objekt_art: null, objekt_ref: ref, katalog_id: "5bef0563d6",
+      id: `artikel:${ref}`, regel: "bestand_niedrig", objekt_art: materialObjektAn() ? "material" : null, objekt_ref: ref, katalog_id: "5bef0563d6",   // N4 ligne 189 (AUS : null, comme hier)
       titel: `Nachbestellen · ${kurz(a.name || "Artikel")}`, frist: heute ? plusTage(heute, SINN_FRIST_TAGE) : null,
       schwere: Number(a.verfuegbar) <= 0 ? "orange" : "info", inhaber: ["material"],
-      daten: { text: "Unter dem Mindestbestand", stand: Number(a.verfuegbar) <= 0 ? "leer" : "niedrig" },
+      daten: { text: "Unter dem Mindestbestand", stand: Number(a.verfuegbar) <= 0 ? "leer" : "niedrig",
+        ...(MESS_EINHEIT() ? { einheit: "Stück unter Mindestbestand", menge: rund1(Number(a.mindest) - Number(a.verfuegbar)) } : {}) },
     };
   });
 }
@@ -259,7 +283,10 @@ export function statistikKonstate(entscheidungen, heute) {
       id: `entscheidung:${ref}`, regel: "statistik_massnahme", objekt_art: "baustelle", objekt_ref: kurzHash(e.baustelle || e.id), katalog_id: "954c411b44",
       titel: `Maßnahme ${ueber ? "überfällig" : "fällig"} · ${kurz(e.baustelle || "Baustelle")} · ${kurz(e.status, 40)}`,
       frist: tagIso(e.frist), schwere: ueber ? "orange" : "info", inhaber: [...new Set([STAT_DROLE[e.bereich] || "statistiker", "statistiker"])],
-      daten: { text: "Entscheidungscenter", stand: kurz(e.status, 40), stunden: 0 },
+      daten: MESS_EINHEIT()
+        ? { text: "Entscheidungscenter", stand: kurz(e.status, 40), einheit: ueber ? "Tage überfällig" : "Tage bis zur Frist",
+          menge: Math.abs(tageZwischen(heute, e.frist) || 0) }
+        : { text: "Entscheidungscenter", stand: kurz(e.status, 40), stunden: 0 },
     };
   });
 }
@@ -274,7 +301,7 @@ export function notationKonstate(quelle) {
     const l = Array.isArray(liste) ? liste.filter(Boolean) : [];
     if (!l.length) return;
     out.push({ id, regel, katalog_id: kat, titel: `${titel} · ${l.length}`, frist: plusTage(fruehester(l.map((x) => tagIso(x.createdAt))), SINN_FRIST_TAGE),
-      schwere: "info", inhaber, daten: { text: titel, anzahl: l.length, stunden: 0 } });
+      schwere: "info", inhaber, daten: MESS_EINHEIT() ? { text: titel, anzahl: l.length, einheit: "Fälle", menge: l.length } : { text: titel, anzahl: l.length, stunden: 0 } });
   };
   add(quelle.vorschlaege, "notenvorschlaege", "notenvorschlag_offen", "4ce18e1d5b", "Notenvorschläge offen", ["einsatzleiter"]);
   add(quelle.stellungnahmen, "stellungnahmen", "stellungnahme_offen", "a4591e374e", "Stellungnahmen offen", ["einsatzleiter"]);
@@ -287,7 +314,7 @@ export function notationKonstate(quelle) {
 export function projektierungKonstate(gesamt) {
   if (!gesamt || !Array.isArray(gesamt.schichten)) return null;
   return gesamt.schichten.filter((s) => s && s.schluessel && (s.stand === "abweichung" || s.stand === "nicht_besetzt")).map((s) => {
-    const ref = kurzHash(s.schluessel);
+    const ref = kurzHash((objektSchluesselAn() && schichtKetteAusSchluessel(s.schluessel)) || s.schluessel);   // Z1 N3 339 (2) : AN → « schicht:semaine|bloc|jour » (t7)
     const fehlt = (Array.isArray(s.rollen) ? s.rollen : []).reduce((n, r) => n + (Number(r && r.fehlt) || 0), 0);
     return {
       id: `schicht:${ref}`, regel: "besetzung_abweichung", objekt_art: "schicht", objekt_ref: ref, katalog_id: "c9b1068d9e",
@@ -296,6 +323,62 @@ export function projektierungKonstate(gesamt) {
       daten: { text: "Abgleich mit dem Sicherungsplan", stand: String(s.stand), anzahl: fehlt, ...stundenDaten(fehlt, schichtStunden(s.uhrzeit)) },
     };
   });
+}
+
+// ---- Planungsassistent (q1-kapitel-1 > #8, 13.12) ------------------------------------------------------------------
+/** `quelle` = { vorschlaege, datum, baustelle, kunde, nurLesen } : les propositions que le panneau reçoit DÉJÀ
+ *  (planungsVorschlaege.js, calculées par App.jsx pour UN jour et UN Kasten). Seuls les MANQUES partent : une fonction
+ *  ouverte (avec ou sans personne habituelle) et le Sakra absent. Les propositions de confort (Stammteam, personne
+ *  habituelle) et « Kein Stil erkennbar » ne sont pas des constats. Aucun nom ne part (ni la personne proposée, ni
+ *  `daten.namen`) ; heures : aucune (le panneau ne lit pas l'heure de la Schicht — rien n'est inventé).
+ *  Un lecteur seul (`nurLesen`) ne publie rien : le constat est celui de qui planifie. */
+const PLANUNG_FUNKTION = { luecke_funktion: true };
+export function planungIso(datum) {
+  if (datum instanceof Date && !Number.isNaN(datum.getTime())) {
+    const z = (n) => String(n).padStart(2, "0");
+    return `${datum.getFullYear()}-${z(datum.getMonth() + 1)}-${z(datum.getDate())}`;
+  }
+  return tagIso(datum);
+}
+/** Le groupe publié : UN jour × UN Kasten (le serveur ferme les faits du groupe absents du passage, jamais ceux
+ *  d'un autre jour). L'identité est hachée : ni chantier, ni client ne partent dans le nom. */
+export function planungHerkunft(quelle) {
+  const iso = quelle && planungIso(quelle.datum);
+  if (!iso) return null;
+  return `planung_${kurzHash(`${iso}|${kurz(quelle.baustelle, 200)}|${kurz(quelle.kunde, 200)}`)}`;
+}
+export function planungKonstate(quelle) {
+  if (!quelle || quelle.nurLesen === true || !Array.isArray(quelle.vorschlaege)) return null;
+  const iso = planungIso(quelle.datum);
+  if (!iso) return null;
+  if (quelle.vorschlaege.some((v) => v && v.art === "warnung" && v.titelSchluessel === "Kein Stil erkennbar")) return null;   // rien mesuré : rien ne part, rien ne se ferme
+  const ort = `${iso}|${kurz(quelle.baustelle, 200)}|${kurz(quelle.kunde, 200)}`;
+  const zaehler = new Map();
+  const out = [];
+  for (const v of quelle.vorschlaege) {
+    if (!v || !v.art) continue;
+    const t = v.titelSchluessel;
+    const d = v.daten || {};
+    const sakra = v.art === "sakra_wie_sonst" || (v.art === "warnung" && t === "Kein Sakra im Team");
+    const funktion = PLANUNG_FUNKTION[v.art] || (v.art === "warnung" && t === "Funktion ohne Namen");
+    if (!sakra && !funktion) continue;
+    const art = sakra ? "sakra" : `fn_${String(d.funktionKurz || d.funktion || "").toLowerCase()}`;
+    const n = (zaehler.get(art) || 0) + 1;
+    zaehler.set(art, n);
+    if (sakra && n > 1) continue;
+    const ref = kurzHash(`${ort}|${art}|${n}`);
+    const ohneName = !sakra && v.art === "warnung";
+    out.push({
+      id: `${sakra ? "sakra" : "funktion"}:${ref}`, regel: sakra ? "planung_sakra_fehlt" : "planung_funktion_offen",
+      objekt_art: "schicht", objekt_ref: ref, katalog_id: "b26e24a5c3",
+      titel: sakra ? `Kein Sakra im Team${d.baustelle || quelle.baustelle ? " · " + kurz(d.baustelle || quelle.baustelle) : ""}`
+        : `Offene Funktion${d.funktionKurz ? " " + kurz(d.funktionKurz, 20) : ""}${d.baustelle || quelle.baustelle ? " · " + kurz(d.baustelle || quelle.baustelle) : ""}`,
+      frist: iso, schwere: sakra ? "rot" : "orange", inhaber: ["einsatzleiter"],
+      daten: { text: sakra ? "Planungsassistent: dem Team fehlt ein Sakra" : ohneName
+        ? "Planungsassistent: keine übliche Besetzung bekannt" : "Planungsassistent: offene Funktion, übliche Besetzung bekannt", anzahl: 1 },
+    });
+  }
+  return out;
 }
 
 // ---- Lohn-Prüfassistent ---------------------------------------------------------------------------------------------
@@ -338,3 +421,4 @@ export function sinnAbgleichen(name, bauen, quelle) {
   if (!Array.isArray(konstate)) return null;
   return assistentAbgleichen(name, konstate, { an: sinneAn });
 }
+import { objektSchluesselAn, schichtKetteAusSchluessel } from "./objektSchluessel1213.js";   // Z1 N3 (13.12) ligne 339 (2) — AUS : la clé d'hier

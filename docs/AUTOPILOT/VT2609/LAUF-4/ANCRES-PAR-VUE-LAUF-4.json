@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-12-11T01:43:31.080Z",
+ "erzeugtAm": "2026-12-13T16:55:23.963Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,13 +13,13 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 5288,
-  "vues": 78,
-  "ancresIntrouvables": 216,
-  "avecCandidate": 47,
-  "sansCandidate": 169,
-  "lecturesConcernees": 507,
-  "lecturesTotales": 14187
+  "ancresDansLeCode": 5541,
+  "vues": 77,
+  "ancresIntrouvables": 217,
+  "avecCandidate": 49,
+  "sansCandidate": 168,
+  "lecturesConcernees": 511,
+  "lecturesTotales": 14196
  },
  "parVue": {
   "*dispo": [
@@ -372,6 +372,16 @@
     "anker": "assistent.block",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
     "zeile": 124
+   },
+   {
+    "anker": "assistent.breit-antwort",
+    "datei": "src/modules/assistent/antwortPremium/AntwortBreit.jsx",
+    "zeile": 83
+   },
+   {
+    "anker": "assistent.breit-seite",
+    "datei": "src/modules/assistent/antwortPremium/AntwortBreit.jsx",
+    "zeile": 84
    },
    {
     "anker": "assistent.briefing",
@@ -744,6 +754,26 @@
     "zeile": 270
    },
    {
+    "anker": "assistent.zahl",
+    "datei": "src/modules/assistent/antwortPremium/AntwortPremium.jsx",
+    "zeile": 49
+   },
+   {
+    "anker": "assistent.zahlen",
+    "datei": "src/modules/assistent/antwortPremium/AntwortPremium.jsx",
+    "zeile": 46
+   },
+   {
+    "anker": "assistent.zahlen-rest",
+    "datei": "src/modules/assistent/antwortPremium/AntwortPremium.jsx",
+    "zeile": 57
+   },
+   {
+    "anker": "assistent.zahlen-titel",
+    "datei": "src/modules/assistent/antwortPremium/AntwortPremium.jsx",
+    "zeile": 45
+   },
+   {
     "anker": "assistent.zustimmung",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
     "zeile": 880
@@ -752,6 +782,16 @@
     "anker": "assistent.zustimmung-ja",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
     "zeile": 883
+   },
+   {
+    "anker": "aushang.schichten.gefahr",
+    "datei": "src/modules/anschlaege/components/SchwarzesBrett.jsx",
+    "zeile": 511
+   },
+   {
+    "anker": "aushang.schichten.liste",
+    "datei": "src/modules/anschlaege/components/SchwarzesBrett.jsx",
+    "zeile": 521
    },
    {
     "anker": "baustellen-adressen.bundesland",
@@ -989,6 +1029,16 @@
     "zeile": 3642
    },
    {
+    "anker": "chefin-note-korrektur",
+    "datei": "src/modules/notation/components/StellungnahmeBereich.jsx",
+    "zeile": 475
+   },
+   {
+    "anker": "chefin-schuldfrage",
+    "datei": "src/modules/notation/components/StellungnahmeBereich.jsx",
+    "zeile": 355
+   },
+   {
     "anker": "datei-ausgabe.leiste",
     "datei": "src/components/DateiAusgabeHost.jsx",
     "zeile": 59
@@ -1017,6 +1067,26 @@
     "anker": "datei-vorschau-teilen",
     "datei": "src/components/DateiVorschau.jsx",
     "zeile": 121
+   },
+   {
+    "anker": "dein-stand",
+    "datei": "src/modules/maHeute/components/DeinStand.jsx",
+    "zeile": 88
+   },
+   {
+    "anker": "dein-stand.bereit",
+    "datei": "src/modules/maHeute/components/DeinStand.jsx",
+    "zeile": 166
+   },
+   {
+    "anker": "dein-stand.jetzt",
+    "datei": "src/modules/maHeute/components/DeinStand.jsx",
+    "zeile": 79
+   },
+   {
+    "anker": "dein-stand.karte",
+    "datei": "src/modules/maHeute/components/DeinStand.jsx",
+    "zeile": 164
    },
    {
     "anker": "dispo.falte",
@@ -1956,7 +2026,7 @@
    {
     "anker": "glocke.infos-mehr",
     "datei": "src/modules/notifications/components/NotificationCenter.jsx",
-    "zeile": 545
+    "zeile": 546
    },
    {
     "anker": "glocke.korrektur-grund",
@@ -2031,12 +2101,12 @@
    {
     "anker": "heute.abweichung",
     "datei": "src/modules/ma-design/MaHeute.jsx",
-    "zeile": 513
+    "zeile": 521
    },
    {
     "anker": "heute.abweichung.blatt",
     "datei": "src/modules/ma-design/MaHeute.jsx",
-    "zeile": 510
+    "zeile": 518
    },
    {
     "anker": "heute.alles-zur-schicht",
@@ -2116,12 +2186,12 @@
    {
     "anker": "heute.josan",
     "datei": "src/modules/ma-design/MaHeute.jsx",
-    "zeile": 514
+    "zeile": 522
    },
    {
     "anker": "heute.josan-denkt-mit",
     "datei": "src/modules/ma-design/MaHeute.jsx",
-    "zeile": 515
+    "zeile": 523
    },
    {
     "anker": "heute.lage",
@@ -2569,6 +2639,26 @@
     "zeile": 56
    },
    {
+    "anker": "josan-tiroir-zwilling",
+    "datei": "src/modules/zwillingRegler/etape5/ZwillingStimme.jsx",
+    "zeile": 38
+   },
+   {
+    "anker": "josan-tiroir-zwilling-anteil",
+    "datei": "src/modules/zwillingRegler/raccord7/StimmeGesamt.jsx",
+    "zeile": 49
+   },
+   {
+    "anker": "josan-tiroir-zwilling-gesamt",
+    "datei": "src/modules/zwillingRegler/raccord7/StimmeGesamt.jsx",
+    "zeile": 42
+   },
+   {
+    "anker": "josan-tiroir-zwilling.zuerst",
+    "datei": "src/modules/zwillingRegler/premium/StimmePremium.jsx",
+    "zeile": 32
+   },
+   {
     "anker": "josan-tiroir.tor",
     "datei": "src/legacy/App.jsx",
     "zeile": 6154
@@ -2906,7 +2996,7 @@
    {
     "anker": "kraftstoff",
     "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
-    "zeile": 106
+    "zeile": 111
    },
    {
     "anker": "kraftstoff-abweichungen",
@@ -2916,7 +3006,7 @@
    {
     "anker": "kraftstoff-aufrechnung",
     "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
-    "zeile": 602
+    "zeile": 603
    },
    {
     "anker": "kraftstoff-ausnahme-zuruecknehmen",
@@ -2926,17 +3016,17 @@
    {
     "anker": "kraftstoff-belegverlust",
     "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
-    "zeile": 375
+    "zeile": 376
    },
    {
     "anker": "kraftstoff-belegverlust-zuruecknehmen",
     "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
-    "zeile": 344
+    "zeile": 345
    },
    {
     "anker": "kraftstoff-buchung-zuruecknehmen",
     "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
-    "zeile": 361
+    "zeile": 362
    },
    {
     "anker": "kraftstoff-freigabe-korrigieren",
@@ -2946,7 +3036,7 @@
    {
     "anker": "kraftstoff-lohnabzug-vorschlagen",
     "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
-    "zeile": 632
+    "zeile": 633
    },
    {
     "anker": "kraftstoff-nicht-zurueckgezahlt",
@@ -2956,7 +3046,7 @@
    {
     "anker": "kraftstoff-pruefung-wieder-oeffnen",
     "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
-    "zeile": 414
+    "zeile": 415
    },
    {
     "anker": "kraftstoff-rueckzahlung-anfordern",
@@ -2976,12 +3066,12 @@
    {
     "anker": "kraftstoff-tankbeleg-papierkorb",
     "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
-    "zeile": 531
+    "zeile": 532
    },
    {
     "anker": "kraftstoff-tankbeleg-pruefen",
     "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
-    "zeile": 216
+    "zeile": 217
    },
    {
     "anker": "kraftstoff-wieder-oeffnen",
@@ -3166,12 +3256,12 @@
    {
     "anker": "kraftstoff.auszahlung-ohne-beleg-ruhend",
     "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
-    "zeile": 124
+    "zeile": 129
    },
    {
     "anker": "kraftstoff.beleg",
     "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
-    "zeile": 296
+    "zeile": 297
    },
    {
     "anker": "kraftstoff.beleg-abgelehnt",
@@ -3211,12 +3301,12 @@
    {
     "anker": "kraftstoff.beleg-erinnern",
     "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
-    "zeile": 371
+    "zeile": 372
    },
    {
     "anker": "kraftstoff.beleg-pruefung",
     "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
-    "zeile": 121
+    "zeile": 122
    },
    {
     "anker": "kraftstoff.beleg-stellvertretend-abweichung",
@@ -3261,12 +3351,12 @@
    {
     "anker": "kraftstoff.beleg-uebernehmen",
     "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
-    "zeile": 212
+    "zeile": 213
    },
    {
     "anker": "kraftstoff.belege-phase",
     "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
-    "zeile": 486
+    "zeile": 487
    },
    {
     "anker": "kraftstoff.buchhaltung",
@@ -3301,7 +3391,7 @@
    {
     "anker": "kraftstoff.doppelbeleg-signal",
     "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
-    "zeile": 72
+    "zeile": 73
    },
    {
     "anker": "kraftstoff.doppelbelege",
@@ -3344,6 +3434,11 @@
     "zeile": 82
    },
    {
+    "anker": "kraftstoff.durchfuehrung-ungelesen",
+    "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
+    "zeile": 170
+   },
+   {
     "anker": "kraftstoff.einstellungen-toleranz",
     "datei": "src/modules/kraftstoff/components/KraftstoffEinstellungen.jsx",
     "zeile": 54
@@ -3371,7 +3466,7 @@
    {
     "anker": "kraftstoff.lexoffice-abgleich",
     "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx",
-    "zeile": 191
+    "zeile": 194
    },
    {
     "anker": "kraftstoff.lexoffice-abgleich-block",
@@ -3396,47 +3491,47 @@
    {
     "anker": "kraftstoff.lexoffice-bereits-warnung",
     "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx",
-    "zeile": 202
+    "zeile": 205
    },
    {
     "anker": "kraftstoff.lexoffice-betrag-abweichung",
     "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx",
-    "zeile": 183
+    "zeile": 186
    },
    {
     "anker": "kraftstoff.lexoffice-betrag-geaendert",
     "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx",
-    "zeile": 182
+    "zeile": 185
    },
    {
     "anker": "kraftstoff.lexoffice-doch-gesendet",
     "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx",
-    "zeile": 190
+    "zeile": 193
    },
    {
     "anker": "kraftstoff.lexoffice-erledigt",
     "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx",
-    "zeile": 195
+    "zeile": 198
    },
    {
     "anker": "kraftstoff.lexoffice-fehler",
     "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx",
-    "zeile": 186
+    "zeile": 189
    },
    {
     "anker": "kraftstoff.lexoffice-freigabe-frage",
     "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx",
-    "zeile": 200
+    "zeile": 203
    },
    {
     "anker": "kraftstoff.lexoffice-freigeben",
     "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx",
-    "zeile": 211
+    "zeile": 214
    },
    {
     "anker": "kraftstoff.lexoffice-im-lexoffice",
     "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx",
-    "zeile": 188
+    "zeile": 191
    },
    {
     "anker": "kraftstoff.lexoffice-schluessel",
@@ -3476,32 +3571,107 @@
    {
     "anker": "kraftstoff.lexoffice-schon-da-mehrere",
     "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx",
-    "zeile": 189
+    "zeile": 192
    },
    {
     "anker": "kraftstoff.lexoffice-status",
     "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx",
-    "zeile": 181
+    "zeile": 184
    },
    {
     "anker": "kraftstoff.lexoffice-streng-abgelehnt",
     "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx",
-    "zeile": 194
+    "zeile": 197
+   },
+   {
+    "anker": "kraftstoff.lexoffice-tab",
+    "datei": "src/modules/kraftstoff/components/LeitstandLexoffice.jsx",
+    "zeile": 106
+   },
+   {
+    "anker": "kraftstoff.lexoffice-tab-",
+    "datei": "src/modules/kraftstoff/components/LeitstandLexoffice.jsx",
+    "zeile": 46
+   },
+   {
+    "anker": "kraftstoff.lexoffice-tab-betrag",
+    "datei": "src/modules/kraftstoff/components/LeitstandLexoffice.jsx",
+    "zeile": 42
+   },
+   {
+    "anker": "kraftstoff.lexoffice-tab-fach-",
+    "datei": "src/modules/kraftstoff/components/LeitstandLexoffice.jsx",
+    "zeile": 71
+   },
+   {
+    "anker": "kraftstoff.lexoffice-tab-laedt",
+    "datei": "src/modules/kraftstoff/components/LeitstandLexoffice.jsx",
+    "zeile": 129
+   },
+   {
+    "anker": "kraftstoff.lexoffice-tab-leer",
+    "datei": "src/modules/kraftstoff/components/LeitstandLexoffice.jsx",
+    "zeile": 134
+   },
+   {
+    "anker": "kraftstoff.lexoffice-tab-leer-fach",
+    "datei": "src/modules/kraftstoff/components/LeitstandLexoffice.jsx",
+    "zeile": 143
+   },
+   {
+    "anker": "kraftstoff.lexoffice-tab-neu",
+    "datei": "src/modules/kraftstoff/components/LeitstandLexoffice.jsx",
+    "zeile": 115
+   },
+   {
+    "anker": "kraftstoff.lexoffice-tab-stand",
+    "datei": "src/modules/kraftstoff/components/LeitstandLexoffice.jsx",
+    "zeile": 114
+   },
+   {
+    "anker": "kraftstoff.lexoffice-tab-status",
+    "datei": "src/modules/kraftstoff/components/LeitstandLexoffice.jsx",
+    "zeile": 41
+   },
+   {
+    "anker": "kraftstoff.lexoffice-tab-werkzeuge",
+    "datei": "src/modules/kraftstoff/components/LeitstandLexoffice.jsx",
+    "zeile": 146
+   },
+   {
+    "anker": "kraftstoff.lexoffice-tab-zahl-",
+    "datei": "src/modules/kraftstoff/components/LeitstandLexoffice.jsx",
+    "zeile": 124
+   },
+   {
+    "anker": "kraftstoff.lexoffice-tab-zahlen",
+    "datei": "src/modules/kraftstoff/components/LeitstandLexoffice.jsx",
+    "zeile": 120
+   },
+   {
+    "anker": "kraftstoff.lexoffice-tab-zeile",
+    "datei": "src/modules/kraftstoff/components/LeitstandLexoffice.jsx",
+    "zeile": 35
+   },
+   {
+    "anker": "kraftstoff.lexoffice-verweis",
+    "datei": "src/modules/kraftstoff/components/LexofficeVerweis.jsx",
+    "zeile": 16
    },
    {
     "anker": "kraftstoff.lexoffice-vorgefunden",
     "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx",
-    "zeile": 185
+    "zeile": 188
    },
    {
     "anker": "kraftstoff.lexoffice-zeile",
     "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx",
-    "zeile": 222
+    "zeile": 225
    },
    {
     "anker": "kraftstoff.lexoffice-zurueckgezogen",
     "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx",
-    "zeile": 184
+    "zeile": 187
    },
    {
     "anker": "kraftstoff.ma-eingang",
@@ -3596,57 +3766,67 @@
    {
     "anker": "kraftstoff.reiter-anfragen",
     "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
-    "zeile": 142
+    "zeile": 147
    },
    {
     "anker": "kraftstoff.reiter-ausgabe-rueckgabe",
     "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
-    "zeile": 141
+    "zeile": 146
    },
    {
     "anker": "kraftstoff.reiter-belege",
     "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
-    "zeile": 144
+    "zeile": 149
    },
    {
     "anker": "kraftstoff.reiter-einstellungen",
     "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
-    "zeile": 156
+    "zeile": 161
+   },
+   {
+    "anker": "kraftstoff.reiter-lexoffice",
+    "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
+    "zeile": 155
    },
    {
     "anker": "kraftstoff.reiter-navigation",
     "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
-    "zeile": 153
+    "zeile": 158
    },
    {
     "anker": "kraftstoff.reiter-postfach",
     "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
-    "zeile": 141
+    "zeile": 146
    },
    {
     "anker": "kraftstoff.reiter-rueck",
     "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
-    "zeile": 149
+    "zeile": 154
    },
    {
     "anker": "kraftstoff.reiter-verbrauch",
     "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
-    "zeile": 151
+    "zeile": 156
+   },
+   {
+    "anker": "kraftstoff.rueck-ungelesen",
+    "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
+    "zeile": 155
    },
    {
     "anker": "kraftstoff.salden",
     "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
-    "zeile": 590
+    "zeile": 591
    },
    {
     "anker": "kraftstoff.saldo",
     "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
-    "zeile": 595
+    "zeile": 596
    },
    {
     "anker": "kraftstoff.saldo.verwaist",
     "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
-    "zeile": 596
+    "zeile": 597
    },
    {
     "anker": "kraftstoff.schicht-schon-freigegeben",
@@ -4266,7 +4446,7 @@
    {
     "anker": "ma-heute",
     "datei": "src/modules/ma-design/MaHeute.jsx",
-    "zeile": 520
+    "zeile": 528
    },
    {
     "anker": "ma-heute.saat",
@@ -4586,12 +4766,12 @@
    {
     "anker": "mein-zwilling-ma",
     "datei": "src/modules/maHeute/components/MeinZwillingPlatz.jsx",
-    "zeile": 60
+    "zeile": 62
    },
    {
     "anker": "mein-zwilling-ma.leer",
     "datei": "src/modules/maHeute/components/MeinZwillingPlatz.jsx",
-    "zeile": 62
+    "zeile": 64
    },
    {
     "anker": "menue-eintrag-",
@@ -4744,6 +4924,46 @@
     "zeile": 29
    },
    {
+    "anker": "notation",
+    "datei": "src/modules/notation/components/StellungnahmeBereich.jsx",
+    "zeile": 775
+   },
+   {
+    "anker": "notation.notation.bewertung-hinzufuegen",
+    "datei": "src/modules/notation/components/StellungnahmeBereich.jsx",
+    "zeile": 951
+   },
+   {
+    "anker": "notation.notation.bewertung-loeschen",
+    "datei": "src/modules/notation/components/StellungnahmeBereich.jsx",
+    "zeile": 490
+   },
+   {
+    "anker": "notation.notation.ereignis-entscheiden",
+    "datei": "src/modules/notation/components/StellungnahmeBereich.jsx",
+    "zeile": 586
+   },
+   {
+    "anker": "notation.notation.schuld-entscheiden",
+    "datei": "src/modules/notation/components/StellungnahmeBereich.jsx",
+    "zeile": 391
+   },
+   {
+    "anker": "notation.notation.stellungnahme-antworten",
+    "datei": "src/modules/notation/components/StellungnahmeBereich.jsx",
+    "zeile": 419
+   },
+   {
+    "anker": "notation.notation.stellungnahme-loeschen",
+    "datei": "src/modules/notation/components/StellungnahmeBereich.jsx",
+    "zeile": 825
+   },
+   {
+    "anker": "notation.notation.stellungnahme-status",
+    "datei": "src/modules/notation/components/StellungnahmeBereich.jsx",
+    "zeile": 824
+   },
+   {
     "anker": "pdf-seiten",
     "datei": "src/components/PdfSeiten.jsx",
     "zeile": 47
@@ -4811,17 +5031,17 @@
    {
     "anker": "pm-aushang-anforderung",
     "datei": "src/modules/anschlaege/components/SchwarzesBrett.jsx",
-    "zeile": 384
+    "zeile": 389
    },
    {
     "anker": "pm-aushang-suivi",
     "datei": "src/modules/anschlaege/components/SchwarzesBrett.jsx",
-    "zeile": 386
+    "zeile": 391
    },
    {
     "anker": "pm-aushang-veroeffentlichen",
     "datei": "src/modules/anschlaege/components/SchwarzesBrett.jsx",
-    "zeile": 295
+    "zeile": 299
    },
    {
     "anker": "pw-eigene-akte",
@@ -6511,7 +6731,7 @@
    {
     "anker": "teamleiter-schwarzes-brett",
     "datei": "src/modules/anschlaege/components/SchwarzesBrett.jsx",
-    "zeile": 378
+    "zeile": 383
    },
    {
     "anker": "tutorial.alle-gesehen",
@@ -6894,6 +7114,81 @@
     "zeile": 80
    },
    {
+    "anker": "zwilling.befund",
+    "datei": "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx",
+    "zeile": 123
+   },
+   {
+    "anker": "zwilling.befund-zeile",
+    "datei": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "zwilling.faden",
+    "datei": "src/modules/zwillingRegler/conceptReste/BandReste.jsx",
+    "zeile": 108
+   },
+   {
+    "anker": "zwilling.faden.zahlen",
+    "datei": "src/modules/zwillingRegler/conceptReste/BandReste.jsx",
+    "zeile": 120
+   },
+   {
+    "anker": "zwilling.kraftstoff",
+    "datei": "src/modules/zwillingRegler/verhalten/KraftstoffZwilling.jsx",
+    "zeile": 29
+   },
+   {
+    "anker": "zwilling.lehre",
+    "datei": "src/modules/zwillingRegler/premium/R36Premium.jsx",
+    "zeile": 35
+   },
+   {
+    "anker": "zwilling.lehren",
+    "datei": "src/modules/zwillingRegler/premium/R36Premium.jsx",
+    "zeile": 24
+   },
+   {
+    "anker": "zwilling.lehren-leer",
+    "datei": "src/modules/zwillingRegler/premium/R36Premium.jsx",
+    "zeile": 31
+   },
+   {
+    "anker": "zwilling.lehren-ohne",
+    "datei": "src/modules/zwillingRegler/premium/R36Premium.jsx",
+    "zeile": 30
+   },
+   {
+    "anker": "zwilling.lehren-stumm",
+    "datei": "src/modules/zwillingRegler/premium/R36Premium.jsx",
+    "zeile": 29
+   },
+   {
+    "anker": "zwilling.modul-band",
+    "datei": "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx",
+    "zeile": 148
+   },
+   {
+    "anker": "zwilling.modul-band.anzahl",
+    "datei": "src/modules/zwillingRegler/premium/BandPremium.jsx",
+    "zeile": 55
+   },
+   {
+    "anker": "zwilling.modul-band.stunden",
+    "datei": "src/modules/zwillingRegler/premium/BandPremium.jsx",
+    "zeile": 56
+   },
+   {
+    "anker": "zwilling.was-waere",
+    "datei": "src/modules/zwillingRegler/etape5/WasWaerePanel.jsx",
+    "zeile": 191
+   },
+   {
+    "anker": "zwilling.was-waere.ergebnis",
+    "datei": "src/modules/zwillingRegler/etape5/WasWaerePanel.jsx",
+    "zeile": 230
+   },
+   {
     "anker": "zwilling.woche",
     "datei": "src/modules/einsatzsteuerung/components/WochePruefen.jsx",
     "zeile": 73
@@ -7124,6 +7419,16 @@
     "anker": "assistent.block",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
     "zeile": 124
+   },
+   {
+    "anker": "assistent.breit-antwort",
+    "datei": "src/modules/assistent/antwortPremium/AntwortBreit.jsx",
+    "zeile": 83
+   },
+   {
+    "anker": "assistent.breit-seite",
+    "datei": "src/modules/assistent/antwortPremium/AntwortBreit.jsx",
+    "zeile": 84
    },
    {
     "anker": "assistent.briefing",
@@ -7496,6 +7801,26 @@
     "zeile": 270
    },
    {
+    "anker": "assistent.zahl",
+    "datei": "src/modules/assistent/antwortPremium/AntwortPremium.jsx",
+    "zeile": 49
+   },
+   {
+    "anker": "assistent.zahlen",
+    "datei": "src/modules/assistent/antwortPremium/AntwortPremium.jsx",
+    "zeile": 46
+   },
+   {
+    "anker": "assistent.zahlen-rest",
+    "datei": "src/modules/assistent/antwortPremium/AntwortPremium.jsx",
+    "zeile": 57
+   },
+   {
+    "anker": "assistent.zahlen-titel",
+    "datei": "src/modules/assistent/antwortPremium/AntwortPremium.jsx",
+    "zeile": 45
+   },
+   {
     "anker": "assistent.zustimmung",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
     "zeile": 880
@@ -7504,6 +7829,16 @@
     "anker": "assistent.zustimmung-ja",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
     "zeile": 883
+   },
+   {
+    "anker": "aushang.schichten.gefahr",
+    "datei": "src/modules/anschlaege/components/SchwarzesBrett.jsx",
+    "zeile": 511
+   },
+   {
+    "anker": "aushang.schichten.liste",
+    "datei": "src/modules/anschlaege/components/SchwarzesBrett.jsx",
+    "zeile": 521
    },
    {
     "anker": "bautagebuch.lesefehler",
@@ -7579,6 +7914,26 @@
     "anker": "datei-vorschau-teilen",
     "datei": "src/components/DateiVorschau.jsx",
     "zeile": 121
+   },
+   {
+    "anker": "dein-stand",
+    "datei": "src/modules/maHeute/components/DeinStand.jsx",
+    "zeile": 88
+   },
+   {
+    "anker": "dein-stand.bereit",
+    "datei": "src/modules/maHeute/components/DeinStand.jsx",
+    "zeile": 166
+   },
+   {
+    "anker": "dein-stand.jetzt",
+    "datei": "src/modules/maHeute/components/DeinStand.jsx",
+    "zeile": 79
+   },
+   {
+    "anker": "dein-stand.karte",
+    "datei": "src/modules/maHeute/components/DeinStand.jsx",
+    "zeile": 164
    },
    {
     "anker": "dokument.leser",
@@ -7778,7 +8133,7 @@
    {
     "anker": "glocke.infos-mehr",
     "datei": "src/modules/notifications/components/NotificationCenter.jsx",
-    "zeile": 545
+    "zeile": 546
    },
    {
     "anker": "glocke.korrektur-grund",
@@ -7853,12 +8208,12 @@
    {
     "anker": "heute.abweichung",
     "datei": "src/modules/ma-design/MaHeute.jsx",
-    "zeile": 513
+    "zeile": 521
    },
    {
     "anker": "heute.abweichung.blatt",
     "datei": "src/modules/ma-design/MaHeute.jsx",
-    "zeile": 510
+    "zeile": 518
    },
    {
     "anker": "heute.alles-zur-schicht",
@@ -7938,12 +8293,12 @@
    {
     "anker": "heute.josan",
     "datei": "src/modules/ma-design/MaHeute.jsx",
-    "zeile": 514
+    "zeile": 522
    },
    {
     "anker": "heute.josan-denkt-mit",
     "datei": "src/modules/ma-design/MaHeute.jsx",
-    "zeile": 515
+    "zeile": 523
    },
    {
     "anker": "heute.lage",
@@ -9178,7 +9533,7 @@
    {
     "anker": "ma-heute",
     "datei": "src/modules/ma-design/MaHeute.jsx",
-    "zeile": 520
+    "zeile": 528
    },
    {
     "anker": "ma-heute.saat",
@@ -9488,12 +9843,12 @@
    {
     "anker": "mein-zwilling-ma",
     "datei": "src/modules/maHeute/components/MeinZwillingPlatz.jsx",
-    "zeile": 60
+    "zeile": 62
    },
    {
     "anker": "mein-zwilling-ma.leer",
     "datei": "src/modules/maHeute/components/MeinZwillingPlatz.jsx",
-    "zeile": 62
+    "zeile": 64
    },
    {
     "anker": "mitarbeiter-checkin",
@@ -9593,17 +9948,17 @@
    {
     "anker": "pm-aushang-anforderung",
     "datei": "src/modules/anschlaege/components/SchwarzesBrett.jsx",
-    "zeile": 384
+    "zeile": 389
    },
    {
     "anker": "pm-aushang-suivi",
     "datei": "src/modules/anschlaege/components/SchwarzesBrett.jsx",
-    "zeile": 386
+    "zeile": 391
    },
    {
     "anker": "pm-aushang-veroeffentlichen",
     "datei": "src/modules/anschlaege/components/SchwarzesBrett.jsx",
-    "zeile": 295
+    "zeile": 299
    },
    {
     "anker": "profil.gruppen-nachweise",
@@ -11313,7 +11668,7 @@
    {
     "anker": "teamleiter-schwarzes-brett",
     "datei": "src/modules/anschlaege/components/SchwarzesBrett.jsx",
-    "zeile": 378
+    "zeile": 383
    },
    {
     "anker": "tutorial.alle-gesehen",
@@ -11669,6 +12024,11 @@
     "anker": "verbunden-zeile",
     "datei": "src/modules/smart/components/VerbundenPanel.jsx",
     "zeile": 42
+   },
+   {
+    "anker": "zwilling.kf-plan-vorschlag",
+    "datei": "src/modules/zwillingRegler/verhalten/KraftstoffZwilling.jsx",
+    "zeile": 55
    },
    {
     "anker": "zwilling.woche",
@@ -12126,6 +12486,21 @@
     "anker": "nk.wirksamkeit-wartet",
     "datei": "src/modules/audit/components/NkRegister.jsx",
     "zeile": 510
+   },
+   {
+    "anker": "zwilling.befund",
+    "datei": "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx",
+    "zeile": 123
+   },
+   {
+    "anker": "zwilling.befund-zeile",
+    "datei": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "zwilling.nk-wirksamkeit",
+    "datei": "src/modules/zwillingRegler/verhalten/QmZwilling.jsx",
+    "zeile": 21
    }
   ],
   "abwesenheiten": [
@@ -12718,6 +13093,21 @@
     "anker": "ze-zusatz-fehlt",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
     "zeile": 933
+   },
+   {
+    "anker": "zwilling.gesammelt-freigeben",
+    "datei": "src/modules/zwillingRegler/verhalten/PlanIstAbgleich.jsx",
+    "zeile": 149
+   },
+   {
+    "anker": "zwilling.widerspruch",
+    "datei": "src/modules/zwillingRegler/verhalten/PlanIstAbgleich.jsx",
+    "zeile": 38
+   },
+   {
+    "anker": "zwilling.zeitbefund-abgleich",
+    "datei": "src/modules/zwillingRegler/verhalten/PlanIstAbgleich.jsx",
+    "zeile": 141
    }
   ],
   "antr": [
@@ -12785,6 +13175,36 @@
     "anker": "datei-vorschau-teilen",
     "datei": "src/components/DateiVorschau.jsx",
     "zeile": 121
+   },
+   {
+    "anker": "digzw.experten",
+    "datei": "src/modules/tagesbericht/components/NetzCockpit.jsx",
+    "zeile": 708
+   },
+   {
+    "anker": "digzw.experten.auf",
+    "datei": "src/modules/tagesbericht/components/NetzCockpit.jsx",
+    "zeile": 710
+   },
+   {
+    "anker": "digzw.lage.fehler",
+    "datei": "src/modules/tagesbericht/components/DigZwLage.jsx",
+    "zeile": 25
+   },
+   {
+    "anker": "digzw.ruhig",
+    "datei": "src/modules/tagesbericht/components/TagesberichteTeam.jsx",
+    "zeile": 569
+   },
+   {
+    "anker": "digzw.signale",
+    "datei": "src/modules/tagesbericht/components/TagesberichteTeam.jsx",
+    "zeile": 462
+   },
+   {
+    "anker": "digzw.stil",
+    "datei": "src/modules/tagesbericht/components/TagesberichteTeam.jsx",
+    "zeile": 470
    },
    {
     "anker": "einsatzleiter-antr-krank-decider",
@@ -12914,17 +13334,17 @@
    {
     "anker": "tagesbericht.ablauf",
     "datei": "src/modules/tagesbericht/components/AblaufVerwaltung.jsx",
-    "zeile": 345
+    "zeile": 347
    },
    {
     "anker": "tagesbericht.ablauf.form",
     "datei": "src/modules/tagesbericht/components/AblaufVerwaltung.jsx",
-    "zeile": 212
+    "zeile": 214
    },
    {
     "anker": "tagesbericht.ablauf.liste-fehler",
     "datei": "src/modules/tagesbericht/components/AblaufVerwaltung.jsx",
-    "zeile": 293
+    "zeile": 295
    },
    {
     "anker": "tagesbericht.ablauf.meine",
@@ -12949,7 +13369,7 @@
    {
     "anker": "tagesbericht.ablauf.teile",
     "datei": "src/modules/tagesbericht/components/AblaufVerwaltung.jsx",
-    "zeile": 243
+    "zeile": 245
    },
    {
     "anker": "tagesbericht.angaben",
@@ -13040,6 +13460,11 @@
     "anker": "tagesbericht.auftraege",
     "datei": "src/modules/tagesbericht/components/AuftraegeBlock.jsx",
     "zeile": 59
+   },
+   {
+    "anker": "tagesbericht.auftraege.aufgaben-nicht-gelesen",
+    "datei": "src/modules/tagesbericht/components/AuftraegeBlock.jsx",
+    "zeile": 64
    },
    {
     "anker": "tagesbericht.datenschutz",
@@ -13364,12 +13789,12 @@
    {
     "anker": "tagesbericht.netz.cockpit",
     "datei": "src/modules/tagesbericht/components/NetzCockpit.jsx",
-    "zeile": 344
+    "zeile": 349
    },
    {
     "anker": "tagesbericht.netz.cockpit.experten",
     "datei": "src/modules/tagesbericht/components/AblaufVerwaltung.jsx",
-    "zeile": 355
+    "zeile": 357
    },
    {
     "anker": "tagesbericht.netz.cockpit_alle",
@@ -13379,17 +13804,17 @@
    {
     "anker": "tagesbericht.netz.leitstand",
     "datei": "src/modules/tagesbericht/components/NetzLeitstand.jsx",
-    "zeile": 45
+    "zeile": 54
    },
    {
     "anker": "tagesbericht.netz.leitstand.gruende",
     "datei": "src/modules/tagesbericht/components/NetzLeitstand.jsx",
-    "zeile": 51
+    "zeile": 70
    },
    {
     "anker": "tagesbericht.netz.leitstand.netz",
     "datei": "src/modules/tagesbericht/components/NetzLeitstand.jsx",
-    "zeile": 50
+    "zeile": 69
    },
    {
     "anker": "tagesbericht.netz.leitung",
@@ -13609,12 +14034,12 @@
    {
     "anker": "tagesbericht.team",
     "datei": "src/modules/tagesbericht/components/TagesberichteTeam.jsx",
-    "zeile": 399
+    "zeile": 475
    },
    {
     "anker": "tagesbericht.team.auftraege",
     "datei": "src/modules/tagesbericht/components/AuftraegeLeitung.jsx",
-    "zeile": 134
+    "zeile": 135
    },
    {
     "anker": "tagesbericht.team.nurlesen",
@@ -13624,7 +14049,7 @@
    {
     "anker": "tagesbericht.team.titel",
     "datei": "src/modules/tagesbericht/components/TagesberichteTeam.jsx",
-    "zeile": 401
+    "zeile": 477
    },
    {
     "anker": "tagesbericht.teamkalender",
@@ -13714,7 +14139,7 @@
    {
     "anker": "tagesbericht.vertretungsplan.grund",
     "datei": "src/modules/tagesbericht/components/Vertretungsplan.jsx",
-    "zeile": 162
+    "zeile": 163
    },
    {
     "anker": "tagesbericht.voraus",
@@ -13789,7 +14214,7 @@
    {
     "anker": "tagesbericht.ziele.team",
     "datei": "src/modules/tagesbericht/components/ZieleTeam.jsx",
-    "zeile": 257
+    "zeile": 258
    },
    {
     "anker": "tagesbericht.zielgespraech.grund",
@@ -13815,6 +14240,26 @@
     "anker": "verwaltung-abwesenheit-telefonisch",
     "datei": "src/legacy/App.jsx",
     "zeile": 13504
+   },
+   {
+    "anker": "zwilling.antr",
+    "datei": "src/modules/zwillingRegler/verhalten/AppZwilling.jsx",
+    "zeile": 141
+   },
+   {
+    "anker": "zwilling.befund",
+    "datei": "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx",
+    "zeile": 123
+   },
+   {
+    "anker": "zwilling.befund-zeile",
+    "datei": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "zwilling.impakt",
+    "datei": "src/modules/zwillingRegler/etape5/ImpaktVorschau.jsx",
+    "zeile": 88
    }
   ],
   "assistent": [
@@ -13967,6 +14412,16 @@
     "anker": "assistent.block",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
     "zeile": 124
+   },
+   {
+    "anker": "assistent.breit-antwort",
+    "datei": "src/modules/assistent/antwortPremium/AntwortBreit.jsx",
+    "zeile": 83
+   },
+   {
+    "anker": "assistent.breit-seite",
+    "datei": "src/modules/assistent/antwortPremium/AntwortBreit.jsx",
+    "zeile": 84
    },
    {
     "anker": "assistent.briefing",
@@ -14342,6 +14797,26 @@
     "anker": "assistent.woher-quelle",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
     "zeile": 270
+   },
+   {
+    "anker": "assistent.zahl",
+    "datei": "src/modules/assistent/antwortPremium/AntwortPremium.jsx",
+    "zeile": 49
+   },
+   {
+    "anker": "assistent.zahlen",
+    "datei": "src/modules/assistent/antwortPremium/AntwortPremium.jsx",
+    "zeile": 46
+   },
+   {
+    "anker": "assistent.zahlen-rest",
+    "datei": "src/modules/assistent/antwortPremium/AntwortPremium.jsx",
+    "zeile": 57
+   },
+   {
+    "anker": "assistent.zahlen-titel",
+    "datei": "src/modules/assistent/antwortPremium/AntwortPremium.jsx",
+    "zeile": 45
    },
    {
     "anker": "assistent.zustimmung",
@@ -15159,6 +15634,21 @@
     "anker": "parcours.zurueck-zum-parcours",
     "datei": "src/modules/audit/components/AuditParcours.jsx",
     "zeile": 258
+   },
+   {
+    "anker": "zwilling.befund",
+    "datei": "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx",
+    "zeile": 123
+   },
+   {
+    "anker": "zwilling.befund-zeile",
+    "datei": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "zwilling.mappe-ursache",
+    "datei": "src/modules/zwillingRegler/verhalten/QmZwilling.jsx",
+    "zeile": 29
    }
   ],
   "berichte": [
@@ -15480,77 +15970,77 @@
    {
     "anker": "kompass",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 137
+    "zeile": 139
    },
    {
     "anker": "kompass-anzahl",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 153
+    "zeile": 155
    },
    {
     "anker": "kompass-aufgabe",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 48
+    "zeile": 49
    },
    {
     "anker": "kompass-aufgabe-abgelehnt",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 98
+    "zeile": 99
    },
    {
     "anker": "kompass-aufgabe-ablehnen",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 119
+    "zeile": 120
    },
    {
     "anker": "kompass-aufgabe-ablehnungen",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 102
+    "zeile": 103
    },
    {
     "anker": "kompass-aufgabe-abschluss",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 83
+    "zeile": 84
    },
    {
     "anker": "kompass-aufgabe-anzahl",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 54
+    "zeile": 55
    },
    {
     "anker": "kompass-aufgabe-frist",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 77
+    "zeile": 78
    },
    {
     "anker": "kompass-aufgabe-namen",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 65
+    "zeile": 66
    },
    {
     "anker": "kompass-aufgabe-oeffnen",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 108
+    "zeile": 109
    },
    {
     "anker": "kompass-aufgabe-verantwortlich",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 71
+    "zeile": 72
    },
    {
     "anker": "kompass-aufgabe-vertagen",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 114
+    "zeile": 115
    },
    {
     "anker": "kompass-aufgabe-vertagt",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 92
+    "zeile": 93
    },
    {
     "anker": "kompass-aufschuebe-stumm",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 212
+    "zeile": 214
    },
    {
     "anker": "kompass-gfcockpit",
@@ -15560,62 +16050,62 @@
    {
     "anker": "kompass-leer",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 180
+    "zeile": 182
    },
    {
     "anker": "kompass-liste",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 175
+    "zeile": 177
    },
    {
     "anker": "kompass-luecken",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 160
+    "zeile": 162
    },
    {
     "anker": "kompass-luecken-frist",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 167
+    "zeile": 169
    },
    {
     "anker": "kompass-luecken-verantwortlich",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 162
+    "zeile": 164
    },
    {
     "anker": "kompass-ohne-abschluss",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 85
+    "zeile": 86
    },
    {
     "anker": "kompass-ohne-frist",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 79
+    "zeile": 80
    },
    {
     "anker": "kompass-ohne-verantwortlichen",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 73
+    "zeile": 74
    },
    {
     "anker": "kompass-stumm",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 201
+    "zeile": 203
    },
    {
     "anker": "kompass-stumm-punkt",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 204
+    "zeile": 206
    },
    {
     "anker": "kompass-ungelesen",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 139
+    "zeile": 141
    },
    {
     "anker": "kompass-vertagt-box",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 186
+    "zeile": 188
    },
    {
     "anker": "koordination.gf.geld-nicht-gemessen",
@@ -15676,6 +16166,26 @@
     "anker": "statistiker-periode",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
     "zeile": 234
+   },
+   {
+    "anker": "zwilling.befund",
+    "datei": "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx",
+    "zeile": 123
+   },
+   {
+    "anker": "zwilling.befund-zeile",
+    "datei": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "zwilling.berichte",
+    "datei": "src/modules/zwillingRegler/verhalten/LeitungZwilling.jsx",
+    "zeile": 18
+   },
+   {
+    "anker": "zwilling.unfall",
+    "datei": "src/modules/zwillingRegler/verhalten/AlarmZwilling.jsx",
+    "zeile": 100
    }
   ],
   "bestaetigungen": [
@@ -16438,6 +16948,46 @@
     "anker": "vorschau.verwaltung.ungelesen",
     "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
     "zeile": 424
+   },
+   {
+    "anker": "zwilling.befund",
+    "datei": "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx",
+    "zeile": 123
+   },
+   {
+    "anker": "zwilling.befund-zeile",
+    "datei": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "zwilling.geld-verwaltung-kosten",
+    "datei": "src/modules/zwillingRegler/verhalten/GeldZwilling.jsx",
+    "zeile": 64
+   },
+   {
+    "anker": "zwilling.lehre",
+    "datei": "src/modules/zwillingRegler/premium/R36Premium.jsx",
+    "zeile": 35
+   },
+   {
+    "anker": "zwilling.lehren",
+    "datei": "src/modules/zwillingRegler/premium/R36Premium.jsx",
+    "zeile": 24
+   },
+   {
+    "anker": "zwilling.lehren-leer",
+    "datei": "src/modules/zwillingRegler/premium/R36Premium.jsx",
+    "zeile": 31
+   },
+   {
+    "anker": "zwilling.lehren-ohne",
+    "datei": "src/modules/zwillingRegler/premium/R36Premium.jsx",
+    "zeile": 30
+   },
+   {
+    "anker": "zwilling.lehren-stumm",
+    "datei": "src/modules/zwillingRegler/premium/R36Premium.jsx",
+    "zeile": 29
    }
   ],
   "bilanz": [
@@ -16450,6 +17000,21 @@
     "anker": "einsatzleiter-plan-semaine-naviguer",
     "datei": "src/legacy/App.jsx",
     "zeile": 3409
+   },
+   {
+    "anker": "zwilling.befund",
+    "datei": "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx",
+    "zeile": 123
+   },
+   {
+    "anker": "zwilling.befund-zeile",
+    "datei": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "zwilling.bilanz-verhindert",
+    "datei": "src/modules/zwillingRegler/verhalten/AppZwilling.jsx",
+    "zeile": 182
    }
   ],
   "cockpit": [
@@ -16472,6 +17037,31 @@
     "anker": "einsatzleiter-cockpit-ist-zeiten",
     "datei": "src/legacy/App.jsx",
     "zeile": 6436
+   },
+   {
+    "anker": "zwilling.ausfall-ersatz",
+    "datei": "src/modules/zwillingRegler/verhalten/AppZwilling.jsx",
+    "zeile": 73
+   },
+   {
+    "anker": "zwilling.befund",
+    "datei": "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx",
+    "zeile": 123
+   },
+   {
+    "anker": "zwilling.befund-zeile",
+    "datei": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "zwilling.ersatz-nach-wirkung",
+    "datei": "src/modules/zwillingRegler/verhalten/ErsatzNachWirkung.jsx",
+    "zeile": 26
+   },
+   {
+    "anker": "zwilling.kette",
+    "datei": "src/modules/zwillingRegler/verhalten/LeitungZwilling.jsx",
+    "zeile": 32
    }
   ],
   "datencenter": [
@@ -16703,12 +17293,12 @@
    {
     "anker": "datencenter.postfach",
     "datei": "src/modules/postfachDomaenen/DomaenenPostfach.jsx",
-    "zeile": 53
+    "zeile": 61
    },
    {
     "anker": "datencenter.postfach.rahmen",
     "datei": "src/modules/postfachDomaenen/DomaenenPostfach.jsx",
-    "zeile": 120
+    "zeile": 128
    },
    {
     "anker": "datencenter.situationen",
@@ -16844,6 +17434,21 @@
     "anker": "verwaltung-datencenter-anfordern",
     "datei": "src/modules/datencenter/components/DokumentPruefDialog.jsx",
     "zeile": 170
+   },
+   {
+    "anker": "zwilling.befund",
+    "datei": "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx",
+    "zeile": 123
+   },
+   {
+    "anker": "zwilling.befund-zeile",
+    "datei": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "zwilling.datencenter",
+    "datei": "src/modules/zwillingRegler/verhalten/AlarmZwilling.jsx",
+    "zeile": 63
    }
   ],
   "defizit": [
@@ -17471,6 +18076,16 @@
     "anker": "wirtschaft.zu-kassieren",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
     "zeile": 436
+   },
+   {
+    "anker": "zwilling.befund",
+    "datei": "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx",
+    "zeile": 123
+   },
+   {
+    "anker": "zwilling.befund-zeile",
+    "datei": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx",
+    "zeile": 95
    }
   ],
   "diagnose": [
@@ -17482,47 +18097,47 @@
    {
     "anker": "dg.master-schalter",
     "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-    "zeile": 1104
+    "zeile": 1105
    },
    {
     "anker": "dg.pruefungen",
     "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-    "zeile": 234
+    "zeile": 235
    },
    {
     "anker": "dg.reparieren",
     "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-    "zeile": 281
+    "zeile": 282
    },
    {
     "anker": "dg.system-health",
     "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-    "zeile": 1153
+    "zeile": 1154
    },
    {
     "anker": "diagnose.dispo-praesenz",
     "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-    "zeile": 1253
+    "zeile": 1254
    },
    {
     "anker": "diagnose.echtzeit.kanal",
     "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-    "zeile": 1247
+    "zeile": 1248
    },
    {
     "anker": "diagnose.fehler.liste",
     "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-    "zeile": 1187
+    "zeile": 1188
    },
    {
     "anker": "diagnose.fehler.zahl",
     "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-    "zeile": 1186
+    "zeile": 1187
    },
    {
     "anker": "diagnose.werksreset.nicht-gelesen",
     "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-    "zeile": 1148
+    "zeile": 1149
    },
    {
     "anker": "gate-sweep",
@@ -17537,37 +18152,37 @@
    {
     "anker": "master-backup-herunterladen",
     "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-    "zeile": 1394
+    "zeile": 1395
    },
    {
     "anker": "master-backup-mois-reouvert",
     "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-    "zeile": 1407
+    "zeile": 1408
    },
    {
     "anker": "master-backup-restaurer",
     "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-    "zeile": 1396
+    "zeile": 1397
    },
    {
     "anker": "master-backup-rueckgaengig",
     "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-    "zeile": 1400
+    "zeile": 1401
    },
    {
     "anker": "master-baustellen-waisen",
     "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-    "zeile": 1517
+    "zeile": 1518
    },
    {
     "anker": "master-dashboards-zuruecksetzen",
     "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-    "zeile": 1516
+    "zeile": 1517
    },
    {
     "anker": "master-lese-umschalter",
     "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-    "zeile": 1266
+    "zeile": 1267
    },
    {
     "anker": "master-lupe-datei",
@@ -17587,17 +18202,37 @@
    {
     "anker": "master-protokolle-leeren",
     "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-    "zeile": 1518
+    "zeile": 1519
    },
    {
     "anker": "master-v2-rollen",
     "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-    "zeile": 1273
+    "zeile": 1274
    },
    {
     "anker": "master-warnungen-bereiche",
     "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-    "zeile": 1202
+    "zeile": 1203
+   },
+   {
+    "anker": "zwilling.befund",
+    "datei": "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx",
+    "zeile": 123
+   },
+   {
+    "anker": "zwilling.befund-zeile",
+    "datei": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "zwilling.diagnose",
+    "datei": "src/modules/zwillingRegler/verhalten/DiagnoseZwilling.jsx",
+    "zeile": 75
+   },
+   {
+    "anker": "zwilling.diagnose-vorhersage",
+    "datei": "src/modules/zwillingRegler/verhalten/DiagnoseZwilling.jsx",
+    "zeile": 63
    }
   ],
   "dokumentation": [
@@ -17705,6 +18340,21 @@
     "anker": "pdf-seiten-laedt",
     "datei": "src/components/PdfSeiten.jsx",
     "zeile": 44
+   },
+   {
+    "anker": "zwilling.befund",
+    "datei": "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx",
+    "zeile": 123
+   },
+   {
+    "anker": "zwilling.befund-zeile",
+    "datei": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "zwilling.dokumentation",
+    "datei": "src/modules/zwillingRegler/verhalten/AlarmZwilling.jsx",
+    "zeile": 40
    }
   ],
   "dokumente": [
@@ -18467,6 +19117,46 @@
     "anker": "vorschau.verwaltung.ungelesen",
     "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
     "zeile": 424
+   },
+   {
+    "anker": "zwilling.befund",
+    "datei": "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx",
+    "zeile": 123
+   },
+   {
+    "anker": "zwilling.befund-zeile",
+    "datei": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "zwilling.geld-verwaltung-kosten",
+    "datei": "src/modules/zwillingRegler/verhalten/GeldZwilling.jsx",
+    "zeile": 64
+   },
+   {
+    "anker": "zwilling.lehre",
+    "datei": "src/modules/zwillingRegler/premium/R36Premium.jsx",
+    "zeile": 35
+   },
+   {
+    "anker": "zwilling.lehren",
+    "datei": "src/modules/zwillingRegler/premium/R36Premium.jsx",
+    "zeile": 24
+   },
+   {
+    "anker": "zwilling.lehren-leer",
+    "datei": "src/modules/zwillingRegler/premium/R36Premium.jsx",
+    "zeile": 31
+   },
+   {
+    "anker": "zwilling.lehren-ohne",
+    "datei": "src/modules/zwillingRegler/premium/R36Premium.jsx",
+    "zeile": 30
+   },
+   {
+    "anker": "zwilling.lehren-stumm",
+    "datei": "src/modules/zwillingRegler/premium/R36Premium.jsx",
+    "zeile": 29
    }
   ],
   "durchfuehrung": [
@@ -19114,6 +19804,31 @@
     "anker": "ze-zusatz-fehlt",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
     "zeile": 933
+   },
+   {
+    "anker": "zwilling.durchfuehrung-abgleich",
+    "datei": "src/modules/zwillingRegler/verhalten/PlanIstAbgleich.jsx",
+    "zeile": 79
+   },
+   {
+    "anker": "zwilling.gesammelt-feststellen",
+    "datei": "src/modules/zwillingRegler/verhalten/PlanIstAbgleich.jsx",
+    "zeile": 88
+   },
+   {
+    "anker": "zwilling.gesammelt-freigeben",
+    "datei": "src/modules/zwillingRegler/verhalten/PlanIstAbgleich.jsx",
+    "zeile": 149
+   },
+   {
+    "anker": "zwilling.widerspruch",
+    "datei": "src/modules/zwillingRegler/verhalten/PlanIstAbgleich.jsx",
+    "zeile": 38
+   },
+   {
+    "anker": "zwilling.zeitbefund-abgleich",
+    "datei": "src/modules/zwillingRegler/verhalten/PlanIstAbgleich.jsx",
+    "zeile": 141
    }
   ],
   "entscheidungen": [
@@ -19435,77 +20150,77 @@
    {
     "anker": "kompass",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 137
+    "zeile": 139
    },
    {
     "anker": "kompass-anzahl",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 153
+    "zeile": 155
    },
    {
     "anker": "kompass-aufgabe",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 48
+    "zeile": 49
    },
    {
     "anker": "kompass-aufgabe-abgelehnt",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 98
+    "zeile": 99
    },
    {
     "anker": "kompass-aufgabe-ablehnen",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 119
+    "zeile": 120
    },
    {
     "anker": "kompass-aufgabe-ablehnungen",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 102
+    "zeile": 103
    },
    {
     "anker": "kompass-aufgabe-abschluss",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 83
+    "zeile": 84
    },
    {
     "anker": "kompass-aufgabe-anzahl",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 54
+    "zeile": 55
    },
    {
     "anker": "kompass-aufgabe-frist",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 77
+    "zeile": 78
    },
    {
     "anker": "kompass-aufgabe-namen",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 65
+    "zeile": 66
    },
    {
     "anker": "kompass-aufgabe-oeffnen",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 108
+    "zeile": 109
    },
    {
     "anker": "kompass-aufgabe-verantwortlich",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 71
+    "zeile": 72
    },
    {
     "anker": "kompass-aufgabe-vertagen",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 114
+    "zeile": 115
    },
    {
     "anker": "kompass-aufgabe-vertagt",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 92
+    "zeile": 93
    },
    {
     "anker": "kompass-aufschuebe-stumm",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 212
+    "zeile": 214
    },
    {
     "anker": "kompass-gfcockpit",
@@ -19515,62 +20230,62 @@
    {
     "anker": "kompass-leer",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 180
+    "zeile": 182
    },
    {
     "anker": "kompass-liste",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 175
+    "zeile": 177
    },
    {
     "anker": "kompass-luecken",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 160
+    "zeile": 162
    },
    {
     "anker": "kompass-luecken-frist",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 167
+    "zeile": 169
    },
    {
     "anker": "kompass-luecken-verantwortlich",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 162
+    "zeile": 164
    },
    {
     "anker": "kompass-ohne-abschluss",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 85
+    "zeile": 86
    },
    {
     "anker": "kompass-ohne-frist",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 79
+    "zeile": 80
    },
    {
     "anker": "kompass-ohne-verantwortlichen",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 73
+    "zeile": 74
    },
    {
     "anker": "kompass-stumm",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 201
+    "zeile": 203
    },
    {
     "anker": "kompass-stumm-punkt",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 204
+    "zeile": 206
    },
    {
     "anker": "kompass-ungelesen",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 139
+    "zeile": 141
    },
    {
     "anker": "kompass-vertagt-box",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 186
+    "zeile": 188
    },
    {
     "anker": "koordination.gf.geld-nicht-gemessen",
@@ -19631,6 +20346,26 @@
     "anker": "statistiker-periode",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
     "zeile": 234
+   },
+   {
+    "anker": "zwilling.befund",
+    "datei": "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx",
+    "zeile": 123
+   },
+   {
+    "anker": "zwilling.befund-zeile",
+    "datei": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "zwilling.berichte",
+    "datei": "src/modules/zwillingRegler/verhalten/LeitungZwilling.jsx",
+    "zeile": 18
+   },
+   {
+    "anker": "zwilling.unfall",
+    "datei": "src/modules/zwillingRegler/verhalten/AlarmZwilling.jsx",
+    "zeile": 100
    }
   ],
   "fahrgemeinschaft": [
@@ -19828,6 +20563,21 @@
     "anker": "modul",
     "datei": "src/modules/gemeinsam/ModulBereiche.jsx",
     "zeile": 31
+   },
+   {
+    "anker": "zwilling.befund",
+    "datei": "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx",
+    "zeile": 123
+   },
+   {
+    "anker": "zwilling.befund-zeile",
+    "datei": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "zwilling.fahrgemeinschaft",
+    "datei": "src/modules/zwillingRegler/verhalten/FahrgemeinschaftZwilling.jsx",
+    "zeile": 15
    }
   ],
   "finanzen": [
@@ -19837,9 +20587,29 @@
     "zeile": 17267
    },
    {
+    "anker": "lade.wache",
+    "datei": "src/components/LadeWache.jsx",
+    "zeile": 19
+   },
+   {
     "anker": "statistiker-finanzen-rechnung",
     "datei": "src/legacy/App.jsx",
     "zeile": 17445
+   },
+   {
+    "anker": "zwilling.befund",
+    "datei": "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx",
+    "zeile": 123
+   },
+   {
+    "anker": "zwilling.befund-zeile",
+    "datei": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "zwilling.finanzen",
+    "datei": "src/modules/zwillingRegler/verhalten/AppZwilling.jsx",
+    "zeile": 156
    }
   ],
   "fuel": [
@@ -19931,7 +20701,7 @@
    {
     "anker": "kraftstoff",
     "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
-    "zeile": 106
+    "zeile": 111
    },
    {
     "anker": "kraftstoff-abweichungen",
@@ -19951,7 +20721,7 @@
    {
     "anker": "kraftstoff-aufrechnung",
     "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
-    "zeile": 602
+    "zeile": 603
    },
    {
     "anker": "kraftstoff-ausnahme-zuruecknehmen",
@@ -19966,17 +20736,17 @@
    {
     "anker": "kraftstoff-belegverlust",
     "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
-    "zeile": 375
+    "zeile": 376
    },
    {
     "anker": "kraftstoff-belegverlust-zuruecknehmen",
     "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
-    "zeile": 344
+    "zeile": 345
    },
    {
     "anker": "kraftstoff-buchung-zuruecknehmen",
     "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
-    "zeile": 361
+    "zeile": 362
    },
    {
     "anker": "kraftstoff-freigabe-korrigieren",
@@ -19986,7 +20756,7 @@
    {
     "anker": "kraftstoff-lohnabzug-vorschlagen",
     "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
-    "zeile": 632
+    "zeile": 633
    },
    {
     "anker": "kraftstoff-nicht-zurueckgezahlt",
@@ -20001,7 +20771,7 @@
    {
     "anker": "kraftstoff-pruefung-wieder-oeffnen",
     "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
-    "zeile": 414
+    "zeile": 415
    },
    {
     "anker": "kraftstoff-rueckzahlung-anfordern",
@@ -20021,12 +20791,12 @@
    {
     "anker": "kraftstoff-tankbeleg-papierkorb",
     "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
-    "zeile": 531
+    "zeile": 532
    },
    {
     "anker": "kraftstoff-tankbeleg-pruefen",
     "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
-    "zeile": 216
+    "zeile": 217
    },
    {
     "anker": "kraftstoff-whatsapp-bericht",
@@ -20216,12 +20986,12 @@
    {
     "anker": "kraftstoff.auszahlung-ohne-beleg-ruhend",
     "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
-    "zeile": 124
+    "zeile": 129
    },
    {
     "anker": "kraftstoff.beleg",
     "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
-    "zeile": 296
+    "zeile": 297
    },
    {
     "anker": "kraftstoff.beleg-abgelehnt",
@@ -20261,12 +21031,12 @@
    {
     "anker": "kraftstoff.beleg-erinnern",
     "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
-    "zeile": 371
+    "zeile": 372
    },
    {
     "anker": "kraftstoff.beleg-pruefung",
     "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
-    "zeile": 121
+    "zeile": 122
    },
    {
     "anker": "kraftstoff.beleg-stellvertretend-abweichung",
@@ -20311,12 +21081,12 @@
    {
     "anker": "kraftstoff.beleg-uebernehmen",
     "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
-    "zeile": 212
+    "zeile": 213
    },
    {
     "anker": "kraftstoff.belege-phase",
     "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
-    "zeile": 486
+    "zeile": 487
    },
    {
     "anker": "kraftstoff.buchhaltung",
@@ -20351,7 +21121,7 @@
    {
     "anker": "kraftstoff.doppelbeleg-signal",
     "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
-    "zeile": 72
+    "zeile": 73
    },
    {
     "anker": "kraftstoff.doppelbelege",
@@ -20394,6 +21164,11 @@
     "zeile": 82
    },
    {
+    "anker": "kraftstoff.durchfuehrung-ungelesen",
+    "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
+    "zeile": 170
+   },
+   {
     "anker": "kraftstoff.einstellungen-toleranz",
     "datei": "src/modules/kraftstoff/components/KraftstoffEinstellungen.jsx",
     "zeile": 54
@@ -20426,7 +21201,7 @@
    {
     "anker": "kraftstoff.lexoffice-abgleich",
     "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx",
-    "zeile": 191
+    "zeile": 194
    },
    {
     "anker": "kraftstoff.lexoffice-abgleich-block",
@@ -20451,47 +21226,47 @@
    {
     "anker": "kraftstoff.lexoffice-bereits-warnung",
     "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx",
-    "zeile": 202
+    "zeile": 205
    },
    {
     "anker": "kraftstoff.lexoffice-betrag-abweichung",
     "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx",
-    "zeile": 183
+    "zeile": 186
    },
    {
     "anker": "kraftstoff.lexoffice-betrag-geaendert",
     "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx",
-    "zeile": 182
+    "zeile": 185
    },
    {
     "anker": "kraftstoff.lexoffice-doch-gesendet",
     "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx",
-    "zeile": 190
+    "zeile": 193
    },
    {
     "anker": "kraftstoff.lexoffice-erledigt",
     "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx",
-    "zeile": 195
+    "zeile": 198
    },
    {
     "anker": "kraftstoff.lexoffice-fehler",
     "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx",
-    "zeile": 186
+    "zeile": 189
    },
    {
     "anker": "kraftstoff.lexoffice-freigabe-frage",
     "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx",
-    "zeile": 200
+    "zeile": 203
    },
    {
     "anker": "kraftstoff.lexoffice-freigeben",
     "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx",
-    "zeile": 211
+    "zeile": 214
    },
    {
     "anker": "kraftstoff.lexoffice-im-lexoffice",
     "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx",
-    "zeile": 188
+    "zeile": 191
    },
    {
     "anker": "kraftstoff.lexoffice-schluessel",
@@ -20531,32 +21306,107 @@
    {
     "anker": "kraftstoff.lexoffice-schon-da-mehrere",
     "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx",
-    "zeile": 189
+    "zeile": 192
    },
    {
     "anker": "kraftstoff.lexoffice-status",
     "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx",
-    "zeile": 181
+    "zeile": 184
    },
    {
     "anker": "kraftstoff.lexoffice-streng-abgelehnt",
     "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx",
-    "zeile": 194
+    "zeile": 197
+   },
+   {
+    "anker": "kraftstoff.lexoffice-tab",
+    "datei": "src/modules/kraftstoff/components/LeitstandLexoffice.jsx",
+    "zeile": 106
+   },
+   {
+    "anker": "kraftstoff.lexoffice-tab-",
+    "datei": "src/modules/kraftstoff/components/LeitstandLexoffice.jsx",
+    "zeile": 46
+   },
+   {
+    "anker": "kraftstoff.lexoffice-tab-betrag",
+    "datei": "src/modules/kraftstoff/components/LeitstandLexoffice.jsx",
+    "zeile": 42
+   },
+   {
+    "anker": "kraftstoff.lexoffice-tab-fach-",
+    "datei": "src/modules/kraftstoff/components/LeitstandLexoffice.jsx",
+    "zeile": 71
+   },
+   {
+    "anker": "kraftstoff.lexoffice-tab-laedt",
+    "datei": "src/modules/kraftstoff/components/LeitstandLexoffice.jsx",
+    "zeile": 129
+   },
+   {
+    "anker": "kraftstoff.lexoffice-tab-leer",
+    "datei": "src/modules/kraftstoff/components/LeitstandLexoffice.jsx",
+    "zeile": 134
+   },
+   {
+    "anker": "kraftstoff.lexoffice-tab-leer-fach",
+    "datei": "src/modules/kraftstoff/components/LeitstandLexoffice.jsx",
+    "zeile": 143
+   },
+   {
+    "anker": "kraftstoff.lexoffice-tab-neu",
+    "datei": "src/modules/kraftstoff/components/LeitstandLexoffice.jsx",
+    "zeile": 115
+   },
+   {
+    "anker": "kraftstoff.lexoffice-tab-stand",
+    "datei": "src/modules/kraftstoff/components/LeitstandLexoffice.jsx",
+    "zeile": 114
+   },
+   {
+    "anker": "kraftstoff.lexoffice-tab-status",
+    "datei": "src/modules/kraftstoff/components/LeitstandLexoffice.jsx",
+    "zeile": 41
+   },
+   {
+    "anker": "kraftstoff.lexoffice-tab-werkzeuge",
+    "datei": "src/modules/kraftstoff/components/LeitstandLexoffice.jsx",
+    "zeile": 146
+   },
+   {
+    "anker": "kraftstoff.lexoffice-tab-zahl-",
+    "datei": "src/modules/kraftstoff/components/LeitstandLexoffice.jsx",
+    "zeile": 124
+   },
+   {
+    "anker": "kraftstoff.lexoffice-tab-zahlen",
+    "datei": "src/modules/kraftstoff/components/LeitstandLexoffice.jsx",
+    "zeile": 120
+   },
+   {
+    "anker": "kraftstoff.lexoffice-tab-zeile",
+    "datei": "src/modules/kraftstoff/components/LeitstandLexoffice.jsx",
+    "zeile": 35
+   },
+   {
+    "anker": "kraftstoff.lexoffice-verweis",
+    "datei": "src/modules/kraftstoff/components/LexofficeVerweis.jsx",
+    "zeile": 16
    },
    {
     "anker": "kraftstoff.lexoffice-vorgefunden",
     "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx",
-    "zeile": 185
+    "zeile": 188
    },
    {
     "anker": "kraftstoff.lexoffice-zeile",
     "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx",
-    "zeile": 222
+    "zeile": 225
    },
    {
     "anker": "kraftstoff.lexoffice-zurueckgezogen",
     "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx",
-    "zeile": 184
+    "zeile": 187
    },
    {
     "anker": "kraftstoff.ma-eingang",
@@ -20651,57 +21501,67 @@
    {
     "anker": "kraftstoff.reiter-anfragen",
     "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
-    "zeile": 142
+    "zeile": 147
    },
    {
     "anker": "kraftstoff.reiter-ausgabe-rueckgabe",
     "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
-    "zeile": 141
+    "zeile": 146
    },
    {
     "anker": "kraftstoff.reiter-belege",
     "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
-    "zeile": 144
+    "zeile": 149
    },
    {
     "anker": "kraftstoff.reiter-einstellungen",
     "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
-    "zeile": 156
+    "zeile": 161
+   },
+   {
+    "anker": "kraftstoff.reiter-lexoffice",
+    "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
+    "zeile": 155
    },
    {
     "anker": "kraftstoff.reiter-navigation",
     "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
-    "zeile": 153
+    "zeile": 158
    },
    {
     "anker": "kraftstoff.reiter-postfach",
     "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
-    "zeile": 141
+    "zeile": 146
    },
    {
     "anker": "kraftstoff.reiter-rueck",
     "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
-    "zeile": 149
+    "zeile": 154
    },
    {
     "anker": "kraftstoff.reiter-verbrauch",
     "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
-    "zeile": 151
+    "zeile": 156
+   },
+   {
+    "anker": "kraftstoff.rueck-ungelesen",
+    "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
+    "zeile": 155
    },
    {
     "anker": "kraftstoff.salden",
     "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
-    "zeile": 590
+    "zeile": 591
    },
    {
     "anker": "kraftstoff.saldo",
     "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
-    "zeile": 595
+    "zeile": 596
    },
    {
     "anker": "kraftstoff.saldo.verwaist",
     "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
-    "zeile": 596
+    "zeile": 597
    },
    {
     "anker": "kraftstoff.schicht-schon-freigegeben",
@@ -20922,6 +21782,21 @@
     "anker": "rueckgaengig",
     "datei": "src/modules/rueckgaengig/RueckgaengigLeiste.jsx",
     "zeile": 42
+   },
+   {
+    "anker": "zwilling.befund",
+    "datei": "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx",
+    "zeile": 123
+   },
+   {
+    "anker": "zwilling.befund-zeile",
+    "datei": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "zwilling.kraftstoff",
+    "datei": "src/modules/zwillingRegler/verhalten/KraftstoffZwilling.jsx",
+    "zeile": 29
    }
   ],
   "fzadac": [
@@ -21573,12 +22448,17 @@
    {
     "anker": "team-fahrzeuge-fehler",
     "datei": "src/modules/fuhrpark/components/TeamFahrzeugeAnsicht.jsx",
-    "zeile": 21
+    "zeile": 27
    },
    {
     "anker": "team-fahrzeuge-hilfe",
     "datei": "src/modules/fuhrpark/components/TeamFahrzeuge.jsx",
     "zeile": 24
+   },
+   {
+    "anker": "team-fahrzeuge-laedt",
+    "datei": "src/modules/fuhrpark/components/TeamFahrzeugeAnsicht.jsx",
+    "zeile": 34
    },
    {
     "anker": "team-fahrzeuge-leer",
@@ -21649,6 +22529,36 @@
     "anker": "verbunden-zeile",
     "datei": "src/modules/smart/components/VerbundenPanel.jsx",
     "zeile": 42
+   },
+   {
+    "anker": "zwilling.befund",
+    "datei": "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx",
+    "zeile": 123
+   },
+   {
+    "anker": "zwilling.befund-zeile",
+    "datei": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "zwilling.fuhrpark",
+    "datei": "src/modules/zwillingRegler/verhalten/FuhrparkZwilling.jsx",
+    "zeile": 42
+   },
+   {
+    "anker": "zwilling.fz-fahrten",
+    "datei": "src/modules/zwillingRegler/verhalten/FuhrparkGeldZwilling.jsx",
+    "zeile": 58
+   },
+   {
+    "anker": "zwilling.fz-kosten",
+    "datei": "src/modules/zwillingRegler/verhalten/FuhrparkGeldZwilling.jsx",
+    "zeile": 43
+   },
+   {
+    "anker": "zwilling.fz-postfach",
+    "datei": "src/modules/zwillingRegler/verhalten/FuhrparkGeldZwilling.jsx",
+    "zeile": 50
    }
   ],
   "fzereignis": [
@@ -22300,12 +23210,17 @@
    {
     "anker": "team-fahrzeuge-fehler",
     "datei": "src/modules/fuhrpark/components/TeamFahrzeugeAnsicht.jsx",
-    "zeile": 21
+    "zeile": 27
    },
    {
     "anker": "team-fahrzeuge-hilfe",
     "datei": "src/modules/fuhrpark/components/TeamFahrzeuge.jsx",
     "zeile": 24
+   },
+   {
+    "anker": "team-fahrzeuge-laedt",
+    "datei": "src/modules/fuhrpark/components/TeamFahrzeugeAnsicht.jsx",
+    "zeile": 34
    },
    {
     "anker": "team-fahrzeuge-leer",
@@ -22376,6 +23291,36 @@
     "anker": "verbunden-zeile",
     "datei": "src/modules/smart/components/VerbundenPanel.jsx",
     "zeile": 42
+   },
+   {
+    "anker": "zwilling.befund",
+    "datei": "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx",
+    "zeile": 123
+   },
+   {
+    "anker": "zwilling.befund-zeile",
+    "datei": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "zwilling.fuhrpark",
+    "datei": "src/modules/zwillingRegler/verhalten/FuhrparkZwilling.jsx",
+    "zeile": 42
+   },
+   {
+    "anker": "zwilling.fz-fahrten",
+    "datei": "src/modules/zwillingRegler/verhalten/FuhrparkGeldZwilling.jsx",
+    "zeile": 58
+   },
+   {
+    "anker": "zwilling.fz-kosten",
+    "datei": "src/modules/zwillingRegler/verhalten/FuhrparkGeldZwilling.jsx",
+    "zeile": 43
+   },
+   {
+    "anker": "zwilling.fz-postfach",
+    "datei": "src/modules/zwillingRegler/verhalten/FuhrparkGeldZwilling.jsx",
+    "zeile": 50
    }
   ],
   "fzfahrten": [
@@ -23027,12 +23972,17 @@
    {
     "anker": "team-fahrzeuge-fehler",
     "datei": "src/modules/fuhrpark/components/TeamFahrzeugeAnsicht.jsx",
-    "zeile": 21
+    "zeile": 27
    },
    {
     "anker": "team-fahrzeuge-hilfe",
     "datei": "src/modules/fuhrpark/components/TeamFahrzeuge.jsx",
     "zeile": 24
+   },
+   {
+    "anker": "team-fahrzeuge-laedt",
+    "datei": "src/modules/fuhrpark/components/TeamFahrzeugeAnsicht.jsx",
+    "zeile": 34
    },
    {
     "anker": "team-fahrzeuge-leer",
@@ -23103,6 +24053,36 @@
     "anker": "verbunden-zeile",
     "datei": "src/modules/smart/components/VerbundenPanel.jsx",
     "zeile": 42
+   },
+   {
+    "anker": "zwilling.befund",
+    "datei": "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx",
+    "zeile": 123
+   },
+   {
+    "anker": "zwilling.befund-zeile",
+    "datei": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "zwilling.fuhrpark",
+    "datei": "src/modules/zwillingRegler/verhalten/FuhrparkZwilling.jsx",
+    "zeile": 42
+   },
+   {
+    "anker": "zwilling.fz-fahrten",
+    "datei": "src/modules/zwillingRegler/verhalten/FuhrparkGeldZwilling.jsx",
+    "zeile": 58
+   },
+   {
+    "anker": "zwilling.fz-kosten",
+    "datei": "src/modules/zwillingRegler/verhalten/FuhrparkGeldZwilling.jsx",
+    "zeile": 43
+   },
+   {
+    "anker": "zwilling.fz-postfach",
+    "datei": "src/modules/zwillingRegler/verhalten/FuhrparkGeldZwilling.jsx",
+    "zeile": 50
    }
   ],
   "fzfuehrerschein": [
@@ -23754,12 +24734,17 @@
    {
     "anker": "team-fahrzeuge-fehler",
     "datei": "src/modules/fuhrpark/components/TeamFahrzeugeAnsicht.jsx",
-    "zeile": 21
+    "zeile": 27
    },
    {
     "anker": "team-fahrzeuge-hilfe",
     "datei": "src/modules/fuhrpark/components/TeamFahrzeuge.jsx",
     "zeile": 24
+   },
+   {
+    "anker": "team-fahrzeuge-laedt",
+    "datei": "src/modules/fuhrpark/components/TeamFahrzeugeAnsicht.jsx",
+    "zeile": 34
    },
    {
     "anker": "team-fahrzeuge-leer",
@@ -23830,6 +24815,36 @@
     "anker": "verbunden-zeile",
     "datei": "src/modules/smart/components/VerbundenPanel.jsx",
     "zeile": 42
+   },
+   {
+    "anker": "zwilling.befund",
+    "datei": "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx",
+    "zeile": 123
+   },
+   {
+    "anker": "zwilling.befund-zeile",
+    "datei": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "zwilling.fuhrpark",
+    "datei": "src/modules/zwillingRegler/verhalten/FuhrparkZwilling.jsx",
+    "zeile": 42
+   },
+   {
+    "anker": "zwilling.fz-fahrten",
+    "datei": "src/modules/zwillingRegler/verhalten/FuhrparkGeldZwilling.jsx",
+    "zeile": 58
+   },
+   {
+    "anker": "zwilling.fz-kosten",
+    "datei": "src/modules/zwillingRegler/verhalten/FuhrparkGeldZwilling.jsx",
+    "zeile": 43
+   },
+   {
+    "anker": "zwilling.fz-postfach",
+    "datei": "src/modules/zwillingRegler/verhalten/FuhrparkGeldZwilling.jsx",
+    "zeile": 50
    }
   ],
   "fzkosten": [
@@ -24481,12 +25496,17 @@
    {
     "anker": "team-fahrzeuge-fehler",
     "datei": "src/modules/fuhrpark/components/TeamFahrzeugeAnsicht.jsx",
-    "zeile": 21
+    "zeile": 27
    },
    {
     "anker": "team-fahrzeuge-hilfe",
     "datei": "src/modules/fuhrpark/components/TeamFahrzeuge.jsx",
     "zeile": 24
+   },
+   {
+    "anker": "team-fahrzeuge-laedt",
+    "datei": "src/modules/fuhrpark/components/TeamFahrzeugeAnsicht.jsx",
+    "zeile": 34
    },
    {
     "anker": "team-fahrzeuge-leer",
@@ -24557,6 +25577,36 @@
     "anker": "verbunden-zeile",
     "datei": "src/modules/smart/components/VerbundenPanel.jsx",
     "zeile": 42
+   },
+   {
+    "anker": "zwilling.befund",
+    "datei": "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx",
+    "zeile": 123
+   },
+   {
+    "anker": "zwilling.befund-zeile",
+    "datei": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "zwilling.fuhrpark",
+    "datei": "src/modules/zwillingRegler/verhalten/FuhrparkZwilling.jsx",
+    "zeile": 42
+   },
+   {
+    "anker": "zwilling.fz-fahrten",
+    "datei": "src/modules/zwillingRegler/verhalten/FuhrparkGeldZwilling.jsx",
+    "zeile": 58
+   },
+   {
+    "anker": "zwilling.fz-kosten",
+    "datei": "src/modules/zwillingRegler/verhalten/FuhrparkGeldZwilling.jsx",
+    "zeile": 43
+   },
+   {
+    "anker": "zwilling.fz-postfach",
+    "datei": "src/modules/zwillingRegler/verhalten/FuhrparkGeldZwilling.jsx",
+    "zeile": 50
    }
   ],
   "fzliste": [
@@ -25208,12 +26258,17 @@
    {
     "anker": "team-fahrzeuge-fehler",
     "datei": "src/modules/fuhrpark/components/TeamFahrzeugeAnsicht.jsx",
-    "zeile": 21
+    "zeile": 27
    },
    {
     "anker": "team-fahrzeuge-hilfe",
     "datei": "src/modules/fuhrpark/components/TeamFahrzeuge.jsx",
     "zeile": 24
+   },
+   {
+    "anker": "team-fahrzeuge-laedt",
+    "datei": "src/modules/fuhrpark/components/TeamFahrzeugeAnsicht.jsx",
+    "zeile": 34
    },
    {
     "anker": "team-fahrzeuge-leer",
@@ -25284,6 +26339,36 @@
     "anker": "verbunden-zeile",
     "datei": "src/modules/smart/components/VerbundenPanel.jsx",
     "zeile": 42
+   },
+   {
+    "anker": "zwilling.befund",
+    "datei": "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx",
+    "zeile": 123
+   },
+   {
+    "anker": "zwilling.befund-zeile",
+    "datei": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "zwilling.fuhrpark",
+    "datei": "src/modules/zwillingRegler/verhalten/FuhrparkZwilling.jsx",
+    "zeile": 42
+   },
+   {
+    "anker": "zwilling.fz-fahrten",
+    "datei": "src/modules/zwillingRegler/verhalten/FuhrparkGeldZwilling.jsx",
+    "zeile": 58
+   },
+   {
+    "anker": "zwilling.fz-kosten",
+    "datei": "src/modules/zwillingRegler/verhalten/FuhrparkGeldZwilling.jsx",
+    "zeile": 43
+   },
+   {
+    "anker": "zwilling.fz-postfach",
+    "datei": "src/modules/zwillingRegler/verhalten/FuhrparkGeldZwilling.jsx",
+    "zeile": 50
    }
   ],
   "fzpostfach": [
@@ -25935,12 +27020,17 @@
    {
     "anker": "team-fahrzeuge-fehler",
     "datei": "src/modules/fuhrpark/components/TeamFahrzeugeAnsicht.jsx",
-    "zeile": 21
+    "zeile": 27
    },
    {
     "anker": "team-fahrzeuge-hilfe",
     "datei": "src/modules/fuhrpark/components/TeamFahrzeuge.jsx",
     "zeile": 24
+   },
+   {
+    "anker": "team-fahrzeuge-laedt",
+    "datei": "src/modules/fuhrpark/components/TeamFahrzeugeAnsicht.jsx",
+    "zeile": 34
    },
    {
     "anker": "team-fahrzeuge-leer",
@@ -26011,6 +27101,36 @@
     "anker": "verbunden-zeile",
     "datei": "src/modules/smart/components/VerbundenPanel.jsx",
     "zeile": 42
+   },
+   {
+    "anker": "zwilling.befund",
+    "datei": "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx",
+    "zeile": 123
+   },
+   {
+    "anker": "zwilling.befund-zeile",
+    "datei": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "zwilling.fuhrpark",
+    "datei": "src/modules/zwillingRegler/verhalten/FuhrparkZwilling.jsx",
+    "zeile": 42
+   },
+   {
+    "anker": "zwilling.fz-fahrten",
+    "datei": "src/modules/zwillingRegler/verhalten/FuhrparkGeldZwilling.jsx",
+    "zeile": 58
+   },
+   {
+    "anker": "zwilling.fz-kosten",
+    "datei": "src/modules/zwillingRegler/verhalten/FuhrparkGeldZwilling.jsx",
+    "zeile": 43
+   },
+   {
+    "anker": "zwilling.fz-postfach",
+    "datei": "src/modules/zwillingRegler/verhalten/FuhrparkGeldZwilling.jsx",
+    "zeile": 50
    }
   ],
   "fzprotokoll": [
@@ -26662,12 +27782,17 @@
    {
     "anker": "team-fahrzeuge-fehler",
     "datei": "src/modules/fuhrpark/components/TeamFahrzeugeAnsicht.jsx",
-    "zeile": 21
+    "zeile": 27
    },
    {
     "anker": "team-fahrzeuge-hilfe",
     "datei": "src/modules/fuhrpark/components/TeamFahrzeuge.jsx",
     "zeile": 24
+   },
+   {
+    "anker": "team-fahrzeuge-laedt",
+    "datei": "src/modules/fuhrpark/components/TeamFahrzeugeAnsicht.jsx",
+    "zeile": 34
    },
    {
     "anker": "team-fahrzeuge-leer",
@@ -26738,6 +27863,36 @@
     "anker": "verbunden-zeile",
     "datei": "src/modules/smart/components/VerbundenPanel.jsx",
     "zeile": 42
+   },
+   {
+    "anker": "zwilling.befund",
+    "datei": "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx",
+    "zeile": 123
+   },
+   {
+    "anker": "zwilling.befund-zeile",
+    "datei": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "zwilling.fuhrpark",
+    "datei": "src/modules/zwillingRegler/verhalten/FuhrparkZwilling.jsx",
+    "zeile": 42
+   },
+   {
+    "anker": "zwilling.fz-fahrten",
+    "datei": "src/modules/zwillingRegler/verhalten/FuhrparkGeldZwilling.jsx",
+    "zeile": 58
+   },
+   {
+    "anker": "zwilling.fz-kosten",
+    "datei": "src/modules/zwillingRegler/verhalten/FuhrparkGeldZwilling.jsx",
+    "zeile": 43
+   },
+   {
+    "anker": "zwilling.fz-postfach",
+    "datei": "src/modules/zwillingRegler/verhalten/FuhrparkGeldZwilling.jsx",
+    "zeile": 50
    }
   ],
   "fzteam": [
@@ -27389,12 +28544,17 @@
    {
     "anker": "team-fahrzeuge-fehler",
     "datei": "src/modules/fuhrpark/components/TeamFahrzeugeAnsicht.jsx",
-    "zeile": 21
+    "zeile": 27
    },
    {
     "anker": "team-fahrzeuge-hilfe",
     "datei": "src/modules/fuhrpark/components/TeamFahrzeuge.jsx",
     "zeile": 24
+   },
+   {
+    "anker": "team-fahrzeuge-laedt",
+    "datei": "src/modules/fuhrpark/components/TeamFahrzeugeAnsicht.jsx",
+    "zeile": 34
    },
    {
     "anker": "team-fahrzeuge-leer",
@@ -27465,6 +28625,36 @@
     "anker": "verbunden-zeile",
     "datei": "src/modules/smart/components/VerbundenPanel.jsx",
     "zeile": 42
+   },
+   {
+    "anker": "zwilling.befund",
+    "datei": "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx",
+    "zeile": 123
+   },
+   {
+    "anker": "zwilling.befund-zeile",
+    "datei": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "zwilling.fuhrpark",
+    "datei": "src/modules/zwillingRegler/verhalten/FuhrparkZwilling.jsx",
+    "zeile": 42
+   },
+   {
+    "anker": "zwilling.fz-fahrten",
+    "datei": "src/modules/zwillingRegler/verhalten/FuhrparkGeldZwilling.jsx",
+    "zeile": 58
+   },
+   {
+    "anker": "zwilling.fz-kosten",
+    "datei": "src/modules/zwillingRegler/verhalten/FuhrparkGeldZwilling.jsx",
+    "zeile": 43
+   },
+   {
+    "anker": "zwilling.fz-postfach",
+    "datei": "src/modules/zwillingRegler/verhalten/FuhrparkGeldZwilling.jsx",
+    "zeile": 50
    }
   ],
   "fzversicherung": [
@@ -28116,12 +29306,17 @@
    {
     "anker": "team-fahrzeuge-fehler",
     "datei": "src/modules/fuhrpark/components/TeamFahrzeugeAnsicht.jsx",
-    "zeile": 21
+    "zeile": 27
    },
    {
     "anker": "team-fahrzeuge-hilfe",
     "datei": "src/modules/fuhrpark/components/TeamFahrzeuge.jsx",
     "zeile": 24
+   },
+   {
+    "anker": "team-fahrzeuge-laedt",
+    "datei": "src/modules/fuhrpark/components/TeamFahrzeugeAnsicht.jsx",
+    "zeile": 34
    },
    {
     "anker": "team-fahrzeuge-leer",
@@ -28192,6 +29387,36 @@
     "anker": "verbunden-zeile",
     "datei": "src/modules/smart/components/VerbundenPanel.jsx",
     "zeile": 42
+   },
+   {
+    "anker": "zwilling.befund",
+    "datei": "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx",
+    "zeile": 123
+   },
+   {
+    "anker": "zwilling.befund-zeile",
+    "datei": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "zwilling.fuhrpark",
+    "datei": "src/modules/zwillingRegler/verhalten/FuhrparkZwilling.jsx",
+    "zeile": 42
+   },
+   {
+    "anker": "zwilling.fz-fahrten",
+    "datei": "src/modules/zwillingRegler/verhalten/FuhrparkGeldZwilling.jsx",
+    "zeile": 58
+   },
+   {
+    "anker": "zwilling.fz-kosten",
+    "datei": "src/modules/zwillingRegler/verhalten/FuhrparkGeldZwilling.jsx",
+    "zeile": 43
+   },
+   {
+    "anker": "zwilling.fz-postfach",
+    "datei": "src/modules/zwillingRegler/verhalten/FuhrparkGeldZwilling.jsx",
+    "zeile": 50
    }
   ],
   "fzwartung": [
@@ -28843,12 +30068,17 @@
    {
     "anker": "team-fahrzeuge-fehler",
     "datei": "src/modules/fuhrpark/components/TeamFahrzeugeAnsicht.jsx",
-    "zeile": 21
+    "zeile": 27
    },
    {
     "anker": "team-fahrzeuge-hilfe",
     "datei": "src/modules/fuhrpark/components/TeamFahrzeuge.jsx",
     "zeile": 24
+   },
+   {
+    "anker": "team-fahrzeuge-laedt",
+    "datei": "src/modules/fuhrpark/components/TeamFahrzeugeAnsicht.jsx",
+    "zeile": 34
    },
    {
     "anker": "team-fahrzeuge-leer",
@@ -28919,6 +30149,36 @@
     "anker": "verbunden-zeile",
     "datei": "src/modules/smart/components/VerbundenPanel.jsx",
     "zeile": 42
+   },
+   {
+    "anker": "zwilling.befund",
+    "datei": "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx",
+    "zeile": 123
+   },
+   {
+    "anker": "zwilling.befund-zeile",
+    "datei": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "zwilling.fuhrpark",
+    "datei": "src/modules/zwillingRegler/verhalten/FuhrparkZwilling.jsx",
+    "zeile": 42
+   },
+   {
+    "anker": "zwilling.fz-fahrten",
+    "datei": "src/modules/zwillingRegler/verhalten/FuhrparkGeldZwilling.jsx",
+    "zeile": 58
+   },
+   {
+    "anker": "zwilling.fz-kosten",
+    "datei": "src/modules/zwillingRegler/verhalten/FuhrparkGeldZwilling.jsx",
+    "zeile": 43
+   },
+   {
+    "anker": "zwilling.fz-postfach",
+    "datei": "src/modules/zwillingRegler/verhalten/FuhrparkGeldZwilling.jsx",
+    "zeile": 50
    }
   ],
   "fzzuord": [
@@ -29570,12 +30830,17 @@
    {
     "anker": "team-fahrzeuge-fehler",
     "datei": "src/modules/fuhrpark/components/TeamFahrzeugeAnsicht.jsx",
-    "zeile": 21
+    "zeile": 27
    },
    {
     "anker": "team-fahrzeuge-hilfe",
     "datei": "src/modules/fuhrpark/components/TeamFahrzeuge.jsx",
     "zeile": 24
+   },
+   {
+    "anker": "team-fahrzeuge-laedt",
+    "datei": "src/modules/fuhrpark/components/TeamFahrzeugeAnsicht.jsx",
+    "zeile": 34
    },
    {
     "anker": "team-fahrzeuge-leer",
@@ -29646,6 +30911,36 @@
     "anker": "verbunden-zeile",
     "datei": "src/modules/smart/components/VerbundenPanel.jsx",
     "zeile": 42
+   },
+   {
+    "anker": "zwilling.befund",
+    "datei": "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx",
+    "zeile": 123
+   },
+   {
+    "anker": "zwilling.befund-zeile",
+    "datei": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "zwilling.fuhrpark",
+    "datei": "src/modules/zwillingRegler/verhalten/FuhrparkZwilling.jsx",
+    "zeile": 42
+   },
+   {
+    "anker": "zwilling.fz-fahrten",
+    "datei": "src/modules/zwillingRegler/verhalten/FuhrparkGeldZwilling.jsx",
+    "zeile": 58
+   },
+   {
+    "anker": "zwilling.fz-kosten",
+    "datei": "src/modules/zwillingRegler/verhalten/FuhrparkGeldZwilling.jsx",
+    "zeile": 43
+   },
+   {
+    "anker": "zwilling.fz-postfach",
+    "datei": "src/modules/zwillingRegler/verhalten/FuhrparkGeldZwilling.jsx",
+    "zeile": 50
    }
   ],
   "gfcockpit": [
@@ -29967,77 +31262,77 @@
    {
     "anker": "kompass",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 137
+    "zeile": 139
    },
    {
     "anker": "kompass-anzahl",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 153
+    "zeile": 155
    },
    {
     "anker": "kompass-aufgabe",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 48
+    "zeile": 49
    },
    {
     "anker": "kompass-aufgabe-abgelehnt",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 98
+    "zeile": 99
    },
    {
     "anker": "kompass-aufgabe-ablehnen",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 119
+    "zeile": 120
    },
    {
     "anker": "kompass-aufgabe-ablehnungen",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 102
+    "zeile": 103
    },
    {
     "anker": "kompass-aufgabe-abschluss",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 83
+    "zeile": 84
    },
    {
     "anker": "kompass-aufgabe-anzahl",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 54
+    "zeile": 55
    },
    {
     "anker": "kompass-aufgabe-frist",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 77
+    "zeile": 78
    },
    {
     "anker": "kompass-aufgabe-namen",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 65
+    "zeile": 66
    },
    {
     "anker": "kompass-aufgabe-oeffnen",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 108
+    "zeile": 109
    },
    {
     "anker": "kompass-aufgabe-verantwortlich",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 71
+    "zeile": 72
    },
    {
     "anker": "kompass-aufgabe-vertagen",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 114
+    "zeile": 115
    },
    {
     "anker": "kompass-aufgabe-vertagt",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 92
+    "zeile": 93
    },
    {
     "anker": "kompass-aufschuebe-stumm",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 212
+    "zeile": 214
    },
    {
     "anker": "kompass-gfcockpit",
@@ -30047,62 +31342,62 @@
    {
     "anker": "kompass-leer",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 180
+    "zeile": 182
    },
    {
     "anker": "kompass-liste",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 175
+    "zeile": 177
    },
    {
     "anker": "kompass-luecken",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 160
+    "zeile": 162
    },
    {
     "anker": "kompass-luecken-frist",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 167
+    "zeile": 169
    },
    {
     "anker": "kompass-luecken-verantwortlich",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 162
+    "zeile": 164
    },
    {
     "anker": "kompass-ohne-abschluss",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 85
+    "zeile": 86
    },
    {
     "anker": "kompass-ohne-frist",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 79
+    "zeile": 80
    },
    {
     "anker": "kompass-ohne-verantwortlichen",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 73
+    "zeile": 74
    },
    {
     "anker": "kompass-stumm",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 201
+    "zeile": 203
    },
    {
     "anker": "kompass-stumm-punkt",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 204
+    "zeile": 206
    },
    {
     "anker": "kompass-ungelesen",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 139
+    "zeile": 141
    },
    {
     "anker": "kompass-vertagt-box",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 186
+    "zeile": 188
    },
    {
     "anker": "koordination.gf.geld-nicht-gemessen",
@@ -30163,6 +31458,26 @@
     "anker": "statistiker-periode",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
     "zeile": 234
+   },
+   {
+    "anker": "zwilling.befund",
+    "datei": "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx",
+    "zeile": 123
+   },
+   {
+    "anker": "zwilling.befund-zeile",
+    "datei": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "zwilling.berichte",
+    "datei": "src/modules/zwillingRegler/verhalten/LeitungZwilling.jsx",
+    "zeile": 18
+   },
+   {
+    "anker": "zwilling.unfall",
+    "datei": "src/modules/zwillingRegler/verhalten/AlarmZwilling.jsx",
+    "zeile": 100
    }
   ],
   "konto": [
@@ -30459,6 +31774,11 @@
     "zeile": 450
    },
    {
+    "anker": "koordination.aufgaben-nicht-gelesen",
+    "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+    "zeile": 1029
+   },
+   {
     "anker": "koordination.koordination.bericht-als-gelesen",
     "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
     "zeile": 333
@@ -30592,6 +31912,36 @@
     "anker": "ziele",
     "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
     "zeile": 1370
+   },
+   {
+    "anker": "zwilling.aufgaben-reihe",
+    "datei": "src/modules/zwillingRegler/verhalten/QmZwilling.jsx",
+    "zeile": 66
+   },
+   {
+    "anker": "zwilling.befund",
+    "datei": "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx",
+    "zeile": 123
+   },
+   {
+    "anker": "zwilling.befund-zeile",
+    "datei": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "zwilling.koord-aufgaben",
+    "datei": "src/modules/zwillingRegler/verhalten/QmZwilling.jsx",
+    "zeile": 68
+   },
+   {
+    "anker": "zwilling.ueberwachung-risiko",
+    "datei": "src/modules/zwillingRegler/verhalten/QmZwilling.jsx",
+    "zeile": 67
+   },
+   {
+    "anker": "zwilling.ziele",
+    "datei": "src/modules/zwillingRegler/verhalten/ZieleZwilling.jsx",
+    "zeile": 15
    }
   ],
   "kosten": [
@@ -31354,6 +32704,46 @@
     "anker": "vorschau.verwaltung.ungelesen",
     "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
     "zeile": 424
+   },
+   {
+    "anker": "zwilling.befund",
+    "datei": "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx",
+    "zeile": 123
+   },
+   {
+    "anker": "zwilling.befund-zeile",
+    "datei": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "zwilling.geld-verwaltung-kosten",
+    "datei": "src/modules/zwillingRegler/verhalten/GeldZwilling.jsx",
+    "zeile": 64
+   },
+   {
+    "anker": "zwilling.lehre",
+    "datei": "src/modules/zwillingRegler/premium/R36Premium.jsx",
+    "zeile": 35
+   },
+   {
+    "anker": "zwilling.lehren",
+    "datei": "src/modules/zwillingRegler/premium/R36Premium.jsx",
+    "zeile": 24
+   },
+   {
+    "anker": "zwilling.lehren-leer",
+    "datei": "src/modules/zwillingRegler/premium/R36Premium.jsx",
+    "zeile": 31
+   },
+   {
+    "anker": "zwilling.lehren-ohne",
+    "datei": "src/modules/zwillingRegler/premium/R36Premium.jsx",
+    "zeile": 30
+   },
+   {
+    "anker": "zwilling.lehren-stumm",
+    "datei": "src/modules/zwillingRegler/premium/R36Premium.jsx",
+    "zeile": 29
    }
   ],
   "lage": [
@@ -31425,32 +32815,37 @@
    {
     "anker": "bilanz",
     "datei": "src/modules/smart/components/BilanzSchirm.jsx",
-    "zeile": 39
+    "zeile": 41
    },
    {
     "anker": "bilanz-eintrag",
     "datei": "src/modules/smart/components/BilanzSchirm.jsx",
-    "zeile": 26
+    "zeile": 27
    },
    {
     "anker": "bilanz-liste",
     "datei": "src/modules/smart/components/BilanzSchirm.jsx",
-    "zeile": 54
+    "zeile": 56
    },
    {
     "anker": "bilanz-stumm",
     "datei": "src/modules/smart/components/BilanzSchirm.jsx",
-    "zeile": 61
+    "zeile": 63
    },
    {
     "anker": "bilanz-ungelesen",
     "datei": "src/modules/smart/components/BilanzSchirm.jsx",
-    "zeile": 41
+    "zeile": 43
    },
    {
     "anker": "bilanz-zahl",
     "datei": "src/modules/smart/components/BilanzSchirm.jsx",
-    "zeile": 57
+    "zeile": 59
+   },
+   {
+    "anker": "bilanz.gerettet",
+    "datei": "src/modules/zwillingRegler/premium/R36Premium.jsx",
+    "zeile": 85
    },
    {
     "anker": "bilanz.luecke",
@@ -31481,6 +32876,16 @@
     "anker": "bilanz.wochen-ungelesen",
     "datei": "src/modules/smart/components/BilanzWoche.jsx",
     "zeile": 41
+   },
+   {
+    "anker": "buero-breite",
+    "datei": "src/modules/tagesbericht/bueroBreite.jsx",
+    "zeile": 30
+   },
+   {
+    "anker": "erreichbar",
+    "datei": "src/modules/zwillingRegler/reglerPremium/ZielDetailPremium.jsx",
+    "zeile": 89
    },
    {
     "anker": "herkunft.blatt",
@@ -31755,162 +33160,167 @@
    {
     "anker": "kompass",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 137
+    "zeile": 139
    },
    {
     "anker": "kompass-anzahl",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 153
+    "zeile": 155
    },
    {
     "anker": "kompass-aufgabe",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 48
+    "zeile": 49
    },
    {
     "anker": "kompass-aufgabe-abgelehnt",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 98
+    "zeile": 99
    },
    {
     "anker": "kompass-aufgabe-ablehnen",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 119
+    "zeile": 120
    },
    {
     "anker": "kompass-aufgabe-ablehnungen",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 102
+    "zeile": 103
    },
    {
     "anker": "kompass-aufgabe-abschluss",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 83
+    "zeile": 84
    },
    {
     "anker": "kompass-aufgabe-anzahl",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 54
+    "zeile": 55
    },
    {
     "anker": "kompass-aufgabe-frist",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 77
+    "zeile": 78
    },
    {
     "anker": "kompass-aufgabe-namen",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 65
+    "zeile": 66
    },
    {
     "anker": "kompass-aufgabe-oeffnen",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 108
+    "zeile": 109
    },
    {
     "anker": "kompass-aufgabe-verantwortlich",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 71
+    "zeile": 72
    },
    {
     "anker": "kompass-aufgabe-vertagen",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 114
+    "zeile": 115
    },
    {
     "anker": "kompass-aufgabe-vertagt",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 92
+    "zeile": 93
    },
    {
     "anker": "kompass-aufschuebe-stumm",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 212
+    "zeile": 214
    },
    {
     "anker": "kompass-leer",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 180
+    "zeile": 182
    },
    {
     "anker": "kompass-liste",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 175
+    "zeile": 177
    },
    {
     "anker": "kompass-luecken",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 160
+    "zeile": 162
    },
    {
     "anker": "kompass-luecken-frist",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 167
+    "zeile": 169
    },
    {
     "anker": "kompass-luecken-verantwortlich",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 162
+    "zeile": 164
    },
    {
     "anker": "kompass-ohne-abschluss",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 85
+    "zeile": 86
    },
    {
     "anker": "kompass-ohne-frist",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 79
+    "zeile": 80
    },
    {
     "anker": "kompass-ohne-verantwortlichen",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 73
+    "zeile": 74
    },
    {
     "anker": "kompass-stumm",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 201
+    "zeile": 203
    },
    {
     "anker": "kompass-stumm-punkt",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 204
+    "zeile": 206
    },
    {
     "anker": "kompass-ungelesen",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 139
+    "zeile": 141
    },
    {
     "anker": "kompass-vertagt-box",
     "datei": "src/components/Kompass.jsx",
-    "zeile": 186
+    "zeile": 188
+   },
+   {
+    "anker": "lade.wache",
+    "datei": "src/components/LadeWache.jsx",
+    "zeile": 19
    },
    {
     "anker": "lage.abend",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 316
+    "zeile": 321
    },
    {
     "anker": "lage.abend.satz",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 320
+    "zeile": 325
    },
    {
     "anker": "lage.auftraege",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 551
+    "zeile": 569
    },
    {
     "anker": "lage.beruf",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 553
+    "zeile": 571
    },
    {
     "anker": "lage.bilanz",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 549
+    "zeile": 567
    },
    {
     "anker": "lage.bilanz-tor",
@@ -31930,37 +33340,37 @@
    {
     "anker": "lage.dimension",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 77
+    "zeile": 82
    },
    {
     "anker": "lage.dimension.oeffnen",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 91
+    "zeile": 96
    },
    {
     "anker": "lage.dimension.stumm",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 84
+    "zeile": 89
    },
    {
     "anker": "lage.dimension.zahl",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 83
+    "zeile": 88
    },
    {
     "anker": "lage.dimensionen",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 542
+    "zeile": 560
    },
    {
     "anker": "lage.dossiers",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 524
+    "zeile": 542
    },
    {
     "anker": "lage.dossiers.oeffnen",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 529
+    "zeile": 547
    },
    {
     "anker": "lage.fristkette",
@@ -32020,47 +33430,47 @@
    {
     "anker": "lage.heute-zuerst",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 303
+    "zeile": 308
    },
    {
     "anker": "lage.heute-zuerst.nicht-gelesen",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 307
+    "zeile": 312
    },
    {
     "anker": "lage.heute-zuerst.nichts",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 308
+    "zeile": 313
    },
    {
     "anker": "lage.heute-zuerst.oeffnen",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 310
+    "zeile": 315
    },
    {
     "anker": "lage.heute-zuerst.warnung",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 344
+    "zeile": 349
    },
    {
     "anker": "lage.heute-zuerst.zeile",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 309
+    "zeile": 314
    },
    {
     "anker": "lage.horizont",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 505
+    "zeile": 523
    },
    {
     "anker": "lage.horizont.leer",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 518
+    "zeile": 536
    },
    {
     "anker": "lage.horizonte",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 500
+    "zeile": 518
    },
    {
     "anker": "lage.josan-vorwarnung.oeffnen",
@@ -32120,87 +33530,97 @@
    {
     "anker": "lage.kompass",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 478
+    "zeile": 493
    },
    {
     "anker": "lage.kopf",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 403
+    "zeile": 415
    },
    {
     "anker": "lage.nicht-gelesen",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 436
+    "zeile": 451
    },
    {
     "anker": "lage.radar",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 104
+    "zeile": 109
+   },
+   {
+    "anker": "lage.radar-kurz",
+    "datei": "src/modules/zwillingRegler/premium/R36Premium.jsx",
+    "zeile": 99
+   },
+   {
+    "anker": "lage.radar-kurz.oeffnen",
+    "datei": "src/modules/zwillingRegler/premium/R36Premium.jsx",
+    "zeile": 108
    },
    {
     "anker": "lage.radar.leer",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 109
+    "zeile": 114
    },
    {
     "anker": "lage.radar.oeffnen",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 119
+    "zeile": 124
    },
    {
     "anker": "lage.radar.score",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 111
+    "zeile": 116
    },
    {
     "anker": "lage.radar.stumm",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 107
+    "zeile": 112
    },
    {
     "anker": "lage.radar.ziel",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 117
+    "zeile": 122
    },
    {
     "anker": "lage.relais",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 159
+    "zeile": 164
    },
    {
     "anker": "lage.relais.antwort",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 178
+    "zeile": 183
    },
    {
     "anker": "lage.relais.antworten",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 168
+    "zeile": 173
    },
    {
     "anker": "lage.relais.leer",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 171
+    "zeile": 176
    },
    {
     "anker": "lage.relais.meine",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 176
+    "zeile": 181
    },
    {
     "anker": "lage.relais.stumm",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 161
+    "zeile": 166
    },
    {
     "anker": "lage.relais.wartet",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 166
+    "zeile": 171
    },
    {
     "anker": "lage.schirm",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 402
+    "zeile": 414
    },
    {
     "anker": "lage.tor",
@@ -32223,164 +33643,744 @@
     "zeile": 37
    },
    {
+    "anker": "mein-zwilling",
+    "datei": "src/modules/tagesbericht/components/MeinZwilling.jsx",
+    "zeile": 163
+   },
+   {
+    "anker": "mein-zwilling.auftraege",
+    "datei": "src/modules/tagesbericht/components/MeinZwilling.jsx",
+    "zeile": 207
+   },
+   {
+    "anker": "mein-zwilling.kopf",
+    "datei": "src/modules/tagesbericht/components/MeinZwilling.jsx",
+    "zeile": 128
+   },
+   {
+    "anker": "mein-zwilling.leer",
+    "datei": "src/modules/tagesbericht/components/MeinZwilling.jsx",
+    "zeile": 175
+   },
+   {
+    "anker": "mein-zwilling.nicht-gelesen",
+    "datei": "src/modules/tagesbericht/components/MeinZwilling.jsx",
+    "zeile": 146
+   },
+   {
+    "anker": "mein-zwilling.premium",
+    "datei": "src/modules/tagesbericht/components/FokusPremium.jsx",
+    "zeile": 120
+   },
+   {
+    "anker": "mein-zwilling.ruhe",
+    "datei": "src/modules/tagesbericht/components/FokusPremium.jsx",
+    "zeile": 139
+   },
+   {
+    "anker": "mein-zwilling.ruhig",
+    "datei": "src/modules/tagesbericht/components/MeinZwillingPremium.jsx",
+    "zeile": 233
+   },
+   {
+    "anker": "mein-zwilling.schritte",
+    "datei": "src/modules/tagesbericht/components/MeinZwilling.jsx",
+    "zeile": 184
+   },
+   {
+    "anker": "mein-zwilling.signale",
+    "datei": "src/modules/tagesbericht/components/MeinZwilling.jsx",
+    "zeile": 226
+   },
+   {
+    "anker": "mein-zwilling.vertretung",
+    "datei": "src/modules/tagesbericht/components/MeinZwilling.jsx",
+    "zeile": 237
+   },
+   {
+    "anker": "mein-zwilling.zahl.schritte",
+    "datei": "src/modules/zwillingRegler/premium/MeinZwillingD1.jsx",
+    "zeile": 77
+   },
+   {
+    "anker": "mein-zwilling.zahlen",
+    "datei": "src/modules/tagesbericht/components/MeinZwillingFokus.jsx",
+    "zeile": 198
+   },
+   {
+    "anker": "schritte",
+    "datei": "src/modules/zwillingRegler/reglerPremium/ZielDetailPremium.jsx",
+    "zeile": 91
+   },
+   {
+    "anker": "soll",
+    "datei": "src/modules/zwillingRegler/reglerPremium/ZielDetailPremium.jsx",
+    "zeile": 88
+   },
+   {
     "anker": "start.alle",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 472
+    "zeile": 487
    },
    {
     "anker": "start.alle.oeffnen",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 474
+    "zeile": 489
    },
    {
     "anker": "start.aufgaben",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 431
+    "zeile": 446
    },
    {
     "anker": "start.aufgaben.stumm",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 466
+    "zeile": 481
    },
    {
     "anker": "start.aufgaben.zahl",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 434
+    "zeile": 449
    },
    {
     "anker": "start.datum",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 405
+    "zeile": 417
    },
    {
     "anker": "start.dringend.oeffnen",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 455
+    "zeile": 470
    },
    {
     "anker": "start.entwuerfe",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 133
+    "zeile": 138
    },
    {
     "anker": "start.entwurf",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 144
+    "zeile": 149
    },
    {
     "anker": "start.entwurf.oeffnen",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 145
+    "zeile": 150
    },
    {
     "anker": "start.erledigen",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 250
+    "zeile": 255
    },
    {
     "anker": "start.erledigen.meter",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 266
+    "zeile": 271
    },
    {
     "anker": "start.erledigen.zeile",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 276
+    "zeile": 281
    },
    {
     "anker": "start.gruss",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 410
+    "zeile": 422
    },
    {
     "anker": "start.heute",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 204
+    "zeile": 209
    },
    {
     "anker": "start.heute.baustelle",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 233
+    "zeile": 238
    },
    {
     "anker": "start.heute.baustellen",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 217
+    "zeile": 222
    },
    {
     "anker": "start.heute.beginn",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 219
+    "zeile": 224
    },
    {
     "anker": "start.heute.leer",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 213
+    "zeile": 218
    },
    {
     "anker": "start.heute.leute",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 216
+    "zeile": 221
    },
    {
     "anker": "start.heute.nacht",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 226
+    "zeile": 231
    },
    {
     "anker": "start.heute.ohne-plan",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 211
+    "zeile": 216
    },
    {
     "anker": "start.heute.plan",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 207
+    "zeile": 212
    },
    {
     "anker": "start.heute.schichten",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 218
+    "zeile": 223
    },
    {
     "anker": "start.heute.unbestaetigt",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 229
+    "zeile": 234
    },
    {
     "anker": "start.heute.zahlen",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 215
+    "zeile": 220
    },
    {
     "anker": "start.kachel",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 454
+    "zeile": 469
    },
    {
     "anker": "start.kacheln",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 438
+    "zeile": 453
    },
    {
     "anker": "start.kw",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 408
+    "zeile": 420
    },
    {
     "anker": "start.mehr",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 497
+    "zeile": 515
    },
    {
     "anker": "start.satz",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 412
+    "zeile": 424
    },
    {
     "anker": "start.stand",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 418
+    "zeile": 430
+   },
+   {
+    "anker": "tagesbericht.netz.schritt_ende",
+    "datei": "src/modules/tagesbericht/components/NetzSchrittErledigt.jsx",
+    "zeile": 67
+   },
+   {
+    "anker": "trend",
+    "datei": "src/modules/zwillingRegler/reglerPremium/ZielDetailPremium.jsx",
+    "zeile": 90
+   },
+   {
+    "anker": "zwilling.ablauf-kontrolle",
+    "datei": "src/modules/zwillingRegler/etape6/components/AblaufKontrolle.jsx",
+    "zeile": 98
+   },
+   {
+    "anker": "zwilling.ablauf-kontrolle.ruhe",
+    "datei": "src/modules/zwillingRegler/etape6/components/AblaufKontrolle.jsx",
+    "zeile": 118
+   },
+   {
+    "anker": "zwilling.accueil",
+    "datei": "src/modules/zwillingRegler/raccord7/ZwillingAccueil.jsx",
+    "zeile": 101
+   },
+   {
+    "anker": "zwilling.accueil.anteil",
+    "datei": "src/modules/zwillingRegler/raccord7/ZwillingAccueil.jsx",
+    "zeile": 77
+   },
+   {
+    "anker": "zwilling.accueil.gesamt",
+    "datei": "src/modules/zwillingRegler/raccord7/ZwillingAccueil.jsx",
+    "zeile": 76
+   },
+   {
+    "anker": "zwilling.accueil.gewicht",
+    "datei": "src/modules/zwillingRegler/premium/GewichtPremium.jsx",
+    "zeile": 17
+   },
+   {
+    "anker": "zwilling.accueil.mein",
+    "datei": "src/modules/zwillingRegler/raccord7/ZwillingAccueil.jsx",
+    "zeile": 75
+   },
+   {
+    "anker": "zwilling.accueil.mein-zwilling",
+    "datei": "src/modules/zwillingRegler/raccord7/ZwillingAccueil.jsx",
+    "zeile": 106
+   },
+   {
+    "anker": "zwilling.faden",
+    "datei": "src/modules/zwillingRegler/conceptReste/BandReste.jsx",
+    "zeile": 108
+   },
+   {
+    "anker": "zwilling.faden.zahlen",
+    "datei": "src/modules/zwillingRegler/conceptReste/BandReste.jsx",
+    "zeile": 120
+   },
+   {
+    "anker": "zwilling.gemeinsame-liste",
+    "datei": "src/modules/zwillingRegler/conceptReste/EinZustand.jsx",
+    "zeile": 62
+   },
+   {
+    "anker": "zwilling.katalog.nicht-gelesen",
+    "datei": "src/modules/tagesbericht/components/MeinZwilling.jsx",
+    "zeile": 103
+   },
+   {
+    "anker": "zwilling.kette.ampel",
+    "datei": "src/modules/zwillingRegler/conceptReste/KetteReste.jsx",
+    "zeile": 129
+   },
+   {
+    "anker": "zwilling.kette.bedingungen-ok",
+    "datei": "src/modules/zwillingRegler/conceptReste/KetteReste.jsx",
+    "zeile": 92
+   },
+   {
+    "anker": "zwilling.kette.drill",
+    "datei": "src/modules/zwillingRegler/conceptReste/KetteReste.jsx",
+    "zeile": 149
+   },
+   {
+    "anker": "zwilling.kette.drill.zahl",
+    "datei": "src/modules/zwillingRegler/conceptReste/PremiumReste.jsx",
+    "zeile": 153
+   },
+   {
+    "anker": "zwilling.kette.prognose",
+    "datei": "src/modules/zwillingRegler/conceptReste/KetteReste.jsx",
+    "zeile": 138
+   },
+   {
+    "anker": "zwilling.kette.reste",
+    "datei": "src/modules/zwillingRegler/conceptReste/KetteReste.jsx",
+    "zeile": 127
+   },
+   {
+    "anker": "zwilling.kette.totzeit",
+    "datei": "src/modules/zwillingRegler/conceptReste/KetteReste.jsx",
+    "zeile": 178
+   },
+   {
+    "anker": "zwilling.kette.trend",
+    "datei": "src/modules/zwillingRegler/conceptReste/KetteReste.jsx",
+    "zeile": 135
+   },
+   {
+    "anker": "zwilling.kette.veraltet",
+    "datei": "src/modules/zwillingRegler/conceptReste/KetteReste.jsx",
+    "zeile": 140
+   },
+   {
+    "anker": "zwilling.lehre",
+    "datei": "src/modules/zwillingRegler/premium/R36Premium.jsx",
+    "zeile": 35
+   },
+   {
+    "anker": "zwilling.lehren",
+    "datei": "src/modules/zwillingRegler/premium/R36Premium.jsx",
+    "zeile": 24
+   },
+   {
+    "anker": "zwilling.lehren-leer",
+    "datei": "src/modules/zwillingRegler/premium/R36Premium.jsx",
+    "zeile": 31
+   },
+   {
+    "anker": "zwilling.lehren-ohne",
+    "datei": "src/modules/zwillingRegler/premium/R36Premium.jsx",
+    "zeile": 30
+   },
+   {
+    "anker": "zwilling.lehren-stumm",
+    "datei": "src/modules/zwillingRegler/premium/R36Premium.jsx",
+    "zeile": 29
+   },
+   {
+    "anker": "zwilling.leitstand",
+    "datei": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+    "zeile": 144
+   },
+   {
+    "anker": "zwilling.leitstand.ausnahmen",
+    "datei": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+    "zeile": 273
+   },
+   {
+    "anker": "zwilling.leitstand.bedingungen",
+    "datei": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+    "zeile": 203
+   },
+   {
+    "anker": "zwilling.leitstand.detail",
+    "datei": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+    "zeile": 220
+   },
+   {
+    "anker": "zwilling.leitstand.fakt-prognose",
+    "datei": "src/modules/zwillingRegler/q6/FaktenPrognose.jsx",
+    "zeile": 18
+   },
+   {
+    "anker": "zwilling.leitstand.gewichte",
+    "datei": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+    "zeile": 295
+   },
+   {
+    "anker": "zwilling.leitstand.held",
+    "datei": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+    "zeile": 123
+   },
+   {
+    "anker": "zwilling.leitstand.kette",
+    "datei": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+    "zeile": 139
+   },
+   {
+    "anker": "zwilling.leitstand.premium",
+    "datei": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+    "zeile": 37
+   },
+   {
+    "anker": "zwilling.regelkreis",
+    "datei": "src/modules/zwillingRegler/etape4/ProfilRegelkreis.jsx",
+    "zeile": 71
+   },
+   {
+    "anker": "zwilling.regelkreis.frische",
+    "datei": "src/modules/zwillingRegler/conceptReste/RegelkreisFrische.jsx",
+    "zeile": 52
+   },
+   {
+    "anker": "zwilling.regelkreis.gewicht",
+    "datei": "src/modules/zwillingRegler/leitstand/ProfilZieleVoll.jsx",
+    "zeile": 108
+   },
+   {
+    "anker": "zwilling.regelkreis.glied",
+    "datei": "src/modules/zwillingRegler/etape4/ProfilRegelkreis.jsx",
+    "zeile": 78
+   },
+   {
+    "anker": "zwilling.regelkreis.hebel",
+    "datei": "src/modules/zwillingRegler/leitstand/ProfilZieleVoll.jsx",
+    "zeile": 161
+   },
+   {
+    "anker": "zwilling.regelkreis.last",
+    "datei": "src/modules/zwillingRegler/etape4/ProfilRegelkreis.jsx",
+    "zeile": 80
+   },
+   {
+    "anker": "zwilling.regelkreis.ruhe",
+    "datei": "src/modules/zwillingRegler/etape4/ProfilRegelkreis.jsx",
+    "zeile": 116
+   },
+   {
+    "anker": "zwilling.regelkreis.zuerst",
+    "datei": "src/modules/zwillingRegler/premium/ProfilZieleVollPremium.jsx",
+    "zeile": 46
+   },
+   {
+    "anker": "zwilling.regler",
+    "datei": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+    "zeile": 179
+   },
+   {
+    "anker": "zwilling.regler.ablaeufe",
+    "datei": "src/modules/zwillingRegler/reglerPremium/ZielePremium.jsx",
+    "zeile": 124
+   },
+   {
+    "anker": "zwilling.regler.ablaeufe.ruhig",
+    "datei": "src/modules/zwillingRegler/reglerPremium/ZielePremium.jsx",
+    "zeile": 131
+   },
+   {
+    "anker": "zwilling.regler.dossier",
+    "datei": "src/modules/zwillingRegler/conceptReste/ReglerReste.jsx",
+    "zeile": 113
+   },
+   {
+    "anker": "zwilling.regler.ersatz",
+    "datei": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+    "zeile": 351
+   },
+   {
+    "anker": "zwilling.regler.ersatz.ergebnis",
+    "datei": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+    "zeile": 372
+   },
+   {
+    "anker": "zwilling.regler.frist.form",
+    "datei": "src/modules/zwillingRegler/leitstand/ReglerVoll.jsx",
+    "zeile": 97
+   },
+   {
+    "anker": "zwilling.regler.fristen",
+    "datei": "src/modules/zwillingRegler/leitstand/ReglerVoll.jsx",
+    "zeile": 77
+   },
+   {
+    "anker": "zwilling.regler.fristen.held",
+    "datei": "src/modules/zwillingRegler/reglerPremium/FristenPremium.jsx",
+    "zeile": 84
+   },
+   {
+    "anker": "zwilling.regler.gesamtziel",
+    "datei": "src/modules/zwillingRegler/reglerPremium/ZielePremium.jsx",
+    "zeile": 93
+   },
+   {
+    "anker": "zwilling.regler.glieder",
+    "datei": "src/modules/zwillingRegler/leitstand/ReglerVoll.jsx",
+    "zeile": 131
+   },
+   {
+    "anker": "zwilling.regler.glieder.erst",
+    "datei": "src/modules/zwillingRegler/reglerPremium/GliederPremium.jsx",
+    "zeile": 150
+   },
+   {
+    "anker": "zwilling.regler.glieder.gesamt",
+    "datei": "src/modules/zwillingRegler/reglerPremium/GliederPremium.jsx",
+    "zeile": 101
+   },
+   {
+    "anker": "zwilling.regler.glieder.held",
+    "datei": "src/modules/zwillingRegler/reglerPremium/GliederPremium.jsx",
+    "zeile": 136
+   },
+   {
+    "anker": "zwilling.regler.glieder.quer",
+    "datei": "src/modules/zwillingRegler/reglerPremium/GliederPremium.jsx",
+    "zeile": 59
+   },
+   {
+    "anker": "zwilling.regler.karte",
+    "datei": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+    "zeile": 146
+   },
+   {
+    "anker": "zwilling.regler.kette",
+    "datei": "src/modules/zwillingRegler/etape7/KettenZiele.jsx",
+    "zeile": 51
+   },
+   {
+    "anker": "zwilling.regler.kette.ziel",
+    "datei": "src/modules/zwillingRegler/etape7/KettenZiele.jsx",
+    "zeile": 82
+   },
+   {
+    "anker": "zwilling.regler.premium.autonomie",
+    "datei": "src/modules/zwillingRegler/reglerPremium/AutonomiePremium.jsx",
+    "zeile": 63
+   },
+   {
+    "anker": "zwilling.regler.premium.einstellen",
+    "datei": "src/modules/zwillingRegler/q6/Einstellen.jsx",
+    "zeile": 99
+   },
+   {
+    "anker": "zwilling.regler.premium.einstellen.held",
+    "datei": "src/modules/zwillingRegler/q6/Einstellen.jsx",
+    "zeile": 104
+   },
+   {
+    "anker": "zwilling.regler.premium.fristen",
+    "datei": "src/modules/zwillingRegler/reglerPremium/FristenPremium.jsx",
+    "zeile": 82
+   },
+   {
+    "anker": "zwilling.regler.premium.glieder",
+    "datei": "src/modules/zwillingRegler/reglerPremium/GliederPremium.jsx",
+    "zeile": 130
+   },
+   {
+    "anker": "zwilling.regler.premium.szenarien",
+    "datei": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx",
+    "zeile": 97
+   },
+   {
+    "anker": "zwilling.regler.premium.uebersicht",
+    "datei": "src/modules/zwillingRegler/reglerPremium/UebersichtVerlaufPremium.jsx",
+    "zeile": 23
+   },
+   {
+    "anker": "zwilling.regler.premium.vergleich",
+    "datei": "src/modules/zwillingRegler/reglerPremium/VergleichPremium.jsx",
+    "zeile": 132
+   },
+   {
+    "anker": "zwilling.regler.premium.verlauf",
+    "datei": "src/modules/zwillingRegler/reglerPremium/UebersichtVerlaufPremium.jsx",
+    "zeile": 74
+   },
+   {
+    "anker": "zwilling.regler.premium.ziel",
+    "datei": "src/modules/zwillingRegler/reglerPremium/ZielePremium.jsx",
+    "zeile": 74
+   },
+   {
+    "anker": "zwilling.regler.premium.ziele",
+    "datei": "src/modules/zwillingRegler/reglerPremium/ZielePremium.jsx",
+    "zeile": 91
+   },
+   {
+    "anker": "zwilling.regler.simulation",
+    "datei": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+    "zeile": 313
+   },
+   {
+    "anker": "zwilling.regler.szenarien.ab",
+    "datei": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx",
+    "zeile": 138
+   },
+   {
+    "anker": "zwilling.regler.szenarien.liste",
+    "datei": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx",
+    "zeile": 131
+   },
+   {
+    "anker": "zwilling.regler.titulare",
+    "datei": "src/modules/zwillingRegler/conceptReste/ReglerReste.jsx",
+    "zeile": 79
+   },
+   {
+    "anker": "zwilling.regler.vergleich",
+    "datei": "src/modules/zwillingRegler/leitstand/ReglerVoll.jsx",
+    "zeile": 227
+   },
+   {
+    "anker": "zwilling.regler.vergleich.ergebnis",
+    "datei": "src/modules/zwillingRegler/leitstand/ReglerVoll.jsx",
+    "zeile": 233
+   },
+   {
+    "anker": "zwilling.regler.vergleich.held",
+    "datei": "src/modules/zwillingRegler/reglerPremium/VergleichPremium.jsx",
+    "zeile": 136
+   },
+   {
+    "anker": "zwilling.regler.ziele",
+    "datei": "src/modules/zwillingRegler/conceptReste/ReglerMatrixZiele.jsx",
+    "zeile": 33
+   },
+   {
+    "anker": "zwilling.regler.ziele-je-profil",
+    "datei": "src/modules/zwillingRegler/conceptReste/ReglerReste.jsx",
+    "zeile": 150
+   },
+   {
+    "anker": "zwilling.stundenkette",
+    "datei": "src/modules/zwillingRegler/components/StundenKette.jsx",
+    "zeile": 117
+   },
+   {
+    "anker": "zwilling.stundenkette.detail",
+    "datei": "src/modules/zwillingRegler/components/StundenKette.jsx",
+    "zeile": 178
+   },
+   {
+    "anker": "zwilling.traeger",
+    "datei": "src/modules/zwillingRegler/components/VerteilungRegler.jsx",
+    "zeile": 528
+   },
+   {
+    "anker": "zwilling.traeger.ohne",
+    "datei": "src/modules/zwillingRegler/components/VerteilungRegler.jsx",
+    "zeile": 515
+   },
+   {
+    "anker": "zwilling.verteilung",
+    "datei": "src/modules/zwillingRegler/components/VerteilungRegler.jsx",
+    "zeile": 193
+   },
+   {
+    "anker": "zwilling.verteilung.karte",
+    "datei": "src/modules/zwillingRegler/components/VerteilungRegler.jsx",
+    "zeile": 152
+   },
+   {
+    "anker": "zwilling.verteilung.karte.zp",
+    "datei": "src/modules/zwillingRegler/premium/VerteilungPremium.jsx",
+    "zeile": 16
+   },
+   {
+    "anker": "zwilling.verteilung.kennzahlen",
+    "datei": "src/modules/zwillingRegler/components/VerteilungRegler.jsx",
+    "zeile": 391
+   },
+   {
+    "anker": "zwilling.verteilung.vertretung",
+    "datei": "src/modules/zwillingRegler/premium/VerteilungPremium.jsx",
+    "zeile": 52
+   },
+   {
+    "anker": "zwilling.verteilung.vertretung.ruhig",
+    "datei": "src/modules/zwillingRegler/premium/VerteilungPremium.jsx",
+    "zeile": 55
+   },
+   {
+    "anker": "zwilling.verteilung.vorschlag",
+    "datei": "src/modules/zwillingRegler/components/VerteilungRegler.jsx",
+    "zeile": 399
+   },
+   {
+    "anker": "zwilling.verteilung.zahlen",
+    "datei": "src/modules/zwillingRegler/premium/VerteilungPremium.jsx",
+    "zeile": 32
+   },
+   {
+    "anker": "zwilling.vorausblick",
+    "datei": "src/modules/zwillingRegler/etape6/components/Vorausblick.jsx",
+    "zeile": 128
+   },
+   {
+    "anker": "zwilling.vorausblick.abdeckung",
+    "datei": "src/modules/zwillingRegler/premium/VorausblickPremium.jsx",
+    "zeile": 43
+   },
+   {
+    "anker": "zwilling.vorausblick.ablauf",
+    "datei": "src/modules/zwillingRegler/premium/VorausblickPremium.jsx",
+    "zeile": 71
+   },
+   {
+    "anker": "zwilling.vorausblick.abwesenheit",
+    "datei": "src/modules/zwillingRegler/premium/VorausblickPremium.jsx",
+    "zeile": 58
+   },
+   {
+    "anker": "zwilling.vorausblick.lv",
+    "datei": "src/modules/zwillingRegler/premium/VorausblickPremium.jsx",
+    "zeile": 88
+   },
+   {
+    "anker": "zwilling.vorausblick.ungewoehnlich",
+    "datei": "src/modules/zwillingRegler/premium/VorausblickPremium.jsx",
+    "zeile": 102
    }
   ],
   "ln": [
@@ -33812,7 +35812,7 @@
    {
     "anker": "ln.womit-anfangen",
     "datei": "src/modules/ln/components/LnPruefPanel.jsx",
-    "zeile": 116
+    "zeile": 120
    },
    {
     "anker": "ln.zentrale",
@@ -35023,6 +37023,36 @@
     "anker": "ze-zusatz-fehlt",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
     "zeile": 933
+   },
+   {
+    "anker": "zwilling.befund",
+    "datei": "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx",
+    "zeile": 123
+   },
+   {
+    "anker": "zwilling.befund-zeile",
+    "datei": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "zwilling.gesammelt-freigeben",
+    "datei": "src/modules/zwillingRegler/verhalten/PlanIstAbgleich.jsx",
+    "zeile": 149
+   },
+   {
+    "anker": "zwilling.ln",
+    "datei": "src/modules/zwillingRegler/verhalten/LnZwilling.jsx",
+    "zeile": 20
+   },
+   {
+    "anker": "zwilling.widerspruch",
+    "datei": "src/modules/zwillingRegler/verhalten/PlanIstAbgleich.jsx",
+    "zeile": 38
+   },
+   {
+    "anker": "zwilling.zeitbefund-abgleich",
+    "datei": "src/modules/zwillingRegler/verhalten/PlanIstAbgleich.jsx",
+    "zeile": 141
    }
   ],
   "loehne": [
@@ -36721,6 +38751,21 @@
     "anker": "ze-zusatz-fehlt",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
     "zeile": 933
+   },
+   {
+    "anker": "zwilling.gesammelt-freigeben",
+    "datei": "src/modules/zwillingRegler/verhalten/PlanIstAbgleich.jsx",
+    "zeile": 149
+   },
+   {
+    "anker": "zwilling.widerspruch",
+    "datei": "src/modules/zwillingRegler/verhalten/PlanIstAbgleich.jsx",
+    "zeile": 38
+   },
+   {
+    "anker": "zwilling.zeitbefund-abgleich",
+    "datei": "src/modules/zwillingRegler/verhalten/PlanIstAbgleich.jsx",
+    "zeile": 141
    }
   ],
   "ma:antr": [
@@ -38165,6 +40210,11 @@
     "anker": "team.ma.todo.knopf",
     "datei": "src/modules/chat/maKanaele/MaTodoKarten.jsx",
     "zeile": 102
+   },
+   {
+    "anker": "zwilling.kf-plan-vorschlag",
+    "datei": "src/modules/zwillingRegler/verhalten/KraftstoffZwilling.jsx",
+    "zeile": 55
    }
   ],
   "ma:heute": [
@@ -38317,6 +40367,16 @@
     "anker": "assistent.block",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
     "zeile": 124
+   },
+   {
+    "anker": "assistent.breit-antwort",
+    "datei": "src/modules/assistent/antwortPremium/AntwortBreit.jsx",
+    "zeile": 83
+   },
+   {
+    "anker": "assistent.breit-seite",
+    "datei": "src/modules/assistent/antwortPremium/AntwortBreit.jsx",
+    "zeile": 84
    },
    {
     "anker": "assistent.briefing",
@@ -38689,6 +40749,26 @@
     "zeile": 270
    },
    {
+    "anker": "assistent.zahl",
+    "datei": "src/modules/assistent/antwortPremium/AntwortPremium.jsx",
+    "zeile": 49
+   },
+   {
+    "anker": "assistent.zahlen",
+    "datei": "src/modules/assistent/antwortPremium/AntwortPremium.jsx",
+    "zeile": 46
+   },
+   {
+    "anker": "assistent.zahlen-rest",
+    "datei": "src/modules/assistent/antwortPremium/AntwortPremium.jsx",
+    "zeile": 57
+   },
+   {
+    "anker": "assistent.zahlen-titel",
+    "datei": "src/modules/assistent/antwortPremium/AntwortPremium.jsx",
+    "zeile": 45
+   },
+   {
     "anker": "assistent.zustimmung",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
     "zeile": 880
@@ -38717,6 +40797,26 @@
     "anker": "datei-vorschau-teilen",
     "datei": "src/components/DateiVorschau.jsx",
     "zeile": 121
+   },
+   {
+    "anker": "dein-stand",
+    "datei": "src/modules/maHeute/components/DeinStand.jsx",
+    "zeile": 88
+   },
+   {
+    "anker": "dein-stand.bereit",
+    "datei": "src/modules/maHeute/components/DeinStand.jsx",
+    "zeile": 166
+   },
+   {
+    "anker": "dein-stand.jetzt",
+    "datei": "src/modules/maHeute/components/DeinStand.jsx",
+    "zeile": 79
+   },
+   {
+    "anker": "dein-stand.karte",
+    "datei": "src/modules/maHeute/components/DeinStand.jsx",
+    "zeile": 164
    },
    {
     "anker": "dokument.abgelehnt",
@@ -39181,12 +41281,12 @@
    {
     "anker": "heute.abweichung",
     "datei": "src/modules/ma-design/MaHeute.jsx",
-    "zeile": 513
+    "zeile": 521
    },
    {
     "anker": "heute.abweichung.blatt",
     "datei": "src/modules/ma-design/MaHeute.jsx",
-    "zeile": 510
+    "zeile": 518
    },
    {
     "anker": "heute.abweichung.tor",
@@ -39266,12 +41366,12 @@
    {
     "anker": "heute.josan",
     "datei": "src/modules/ma-design/MaHeute.jsx",
-    "zeile": 514
+    "zeile": 522
    },
    {
     "anker": "heute.josan-denkt-mit",
     "datei": "src/modules/ma-design/MaHeute.jsx",
-    "zeile": 515
+    "zeile": 523
    },
    {
     "anker": "heute.lage",
@@ -39906,7 +42006,7 @@
    {
     "anker": "ma-heute",
     "datei": "src/modules/ma-design/MaHeute.jsx",
-    "zeile": 520
+    "zeile": 528
    },
    {
     "anker": "ma-heute.saat",
@@ -40051,12 +42151,12 @@
    {
     "anker": "mein-zwilling-ma",
     "datei": "src/modules/maHeute/components/MeinZwillingPlatz.jsx",
-    "zeile": 60
+    "zeile": 62
    },
    {
     "anker": "mein-zwilling-ma.leer",
     "datei": "src/modules/maHeute/components/MeinZwillingPlatz.jsx",
-    "zeile": 62
+    "zeile": 64
    },
    {
     "anker": "mitarbeiter-schwarzes-brett",
@@ -40597,6 +42697,61 @@
     "anker": "vorlage-unterschrift-flaeche",
     "datei": "src/components/VorlageUnterschrift.jsx",
     "zeile": 80
+   },
+   {
+    "anker": "zwilling.ma-band",
+    "datei": "src/modules/zwillingRegler/premium/MaZwillingPremium.jsx",
+    "zeile": 81
+   },
+   {
+    "anker": "zwilling.ma-tiroir",
+    "datei": "src/modules/zwillingRegler/premium/MaZwillingPremium.jsx",
+    "zeile": 48
+   },
+   {
+    "anker": "zwilling.ma-tiroir.aufgaben",
+    "datei": "src/modules/zwillingRegler/premium/MaZwillingPremium.jsx",
+    "zeile": 59
+   },
+   {
+    "anker": "zwilling.ma-tiroir.betrifft",
+    "datei": "src/modules/zwillingRegler/premium/MaZwillingPremium.jsx",
+    "zeile": 62
+   },
+   {
+    "anker": "zwilling.ma-tiroir.nicht-lesbar",
+    "datei": "src/modules/zwillingRegler/premium/MaZwillingPremium.jsx",
+    "zeile": 67
+   },
+   {
+    "anker": "zwilling.ma-tiroir.schicht",
+    "datei": "src/modules/zwillingRegler/premium/MaZwillingPremium.jsx",
+    "zeile": 53
+   },
+   {
+    "anker": "zwilling.ma-tiroir.zu",
+    "datei": "src/modules/zwillingRegler/premium/MaZwillingPremium.jsx",
+    "zeile": 51
+   },
+   {
+    "anker": "zwilling.ma.bei-dir",
+    "datei": "src/modules/zwillingRegler/premium/MaZwillingPremium.jsx",
+    "zeile": 87
+   },
+   {
+    "anker": "zwilling.ma.beim-buero",
+    "datei": "src/modules/zwillingRegler/premium/MaZwillingPremium.jsx",
+    "zeile": 88
+   },
+   {
+    "anker": "zwilling.ma.schicht",
+    "datei": "src/modules/zwillingRegler/premium/MaZwillingPremium.jsx",
+    "zeile": 32
+   },
+   {
+    "anker": "zwilling.ma.zuerst",
+    "datei": "src/modules/zwillingRegler/premium/MaZwillingPremium.jsx",
+    "zeile": 92
    }
   ],
   "ma:material": [
@@ -42607,6 +44762,21 @@
     "anker": "wochenplan.material.lager",
     "datei": "src/modules/material/components/LagerWarnung.jsx",
     "zeile": 7
+   },
+   {
+    "anker": "zwilling.befund",
+    "datei": "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx",
+    "zeile": 123
+   },
+   {
+    "anker": "zwilling.befund-zeile",
+    "datei": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "zwilling.material",
+    "datei": "src/modules/zwillingRegler/verhalten/MaterialZwilling.jsx",
+    "zeile": 26
    }
   ],
   "matverfolgung": [
@@ -43424,6 +45594,21 @@
     "anker": "pdf-seiten-laedt",
     "datei": "src/components/PdfSeiten.jsx",
     "zeile": 44
+   },
+   {
+    "anker": "zwilling.befund",
+    "datei": "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx",
+    "zeile": 123
+   },
+   {
+    "anker": "zwilling.befund-zeile",
+    "datei": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "zwilling.material",
+    "datei": "src/modules/zwillingRegler/verhalten/MaterialZwilling.jsx",
+    "zeile": 26
    }
   ],
   "medizinisch": [
@@ -44186,6 +46371,46 @@
     "anker": "vorschau.verwaltung.ungelesen",
     "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
     "zeile": 424
+   },
+   {
+    "anker": "zwilling.befund",
+    "datei": "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx",
+    "zeile": 123
+   },
+   {
+    "anker": "zwilling.befund-zeile",
+    "datei": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "zwilling.geld-verwaltung-kosten",
+    "datei": "src/modules/zwillingRegler/verhalten/GeldZwilling.jsx",
+    "zeile": 64
+   },
+   {
+    "anker": "zwilling.lehre",
+    "datei": "src/modules/zwillingRegler/premium/R36Premium.jsx",
+    "zeile": 35
+   },
+   {
+    "anker": "zwilling.lehren",
+    "datei": "src/modules/zwillingRegler/premium/R36Premium.jsx",
+    "zeile": 24
+   },
+   {
+    "anker": "zwilling.lehren-leer",
+    "datei": "src/modules/zwillingRegler/premium/R36Premium.jsx",
+    "zeile": 31
+   },
+   {
+    "anker": "zwilling.lehren-ohne",
+    "datei": "src/modules/zwillingRegler/premium/R36Premium.jsx",
+    "zeile": 30
+   },
+   {
+    "anker": "zwilling.lehren-stumm",
+    "datei": "src/modules/zwillingRegler/premium/R36Premium.jsx",
+    "zeile": 29
    }
   ],
   "monat": [
@@ -44248,6 +46473,16 @@
     "anker": "monat.ist-h",
     "datei": "src/legacy/App.jsx",
     "zeile": 12631
+   },
+   {
+    "anker": "zwilling.befund",
+    "datei": "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx",
+    "zeile": 123
+   },
+   {
+    "anker": "zwilling.befund-zeile",
+    "datei": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx",
+    "zeile": 95
    }
   ],
   "msgs": [
@@ -44255,68 +46490,6 @@
     "anker": "einsatzleiter-plan-semaine-naviguer",
     "datei": "src/legacy/App.jsx",
     "zeile": 3409
-   }
-  ],
-  "notation": [
-   {
-    "anker": "chefin-note-korrektur",
-    "datei": "src/modules/notation/components/StellungnahmeBereich.jsx",
-    "zeile": 475
-   },
-   {
-    "anker": "chefin-schuldfrage",
-    "datei": "src/modules/notation/components/StellungnahmeBereich.jsx",
-    "zeile": 355
-   },
-   {
-    "anker": "hinweis.blase",
-    "datei": "src/components/Hinweis.jsx",
-    "zeile": 36
-   },
-   {
-    "anker": "lade.wache",
-    "datei": "src/components/LadeWache.jsx",
-    "zeile": 19
-   },
-   {
-    "anker": "notation",
-    "datei": "src/modules/notation/components/StellungnahmeBereich.jsx",
-    "zeile": 775
-   },
-   {
-    "anker": "notation.notation.bewertung-hinzufuegen",
-    "datei": "src/modules/notation/components/StellungnahmeBereich.jsx",
-    "zeile": 951
-   },
-   {
-    "anker": "notation.notation.bewertung-loeschen",
-    "datei": "src/modules/notation/components/StellungnahmeBereich.jsx",
-    "zeile": 490
-   },
-   {
-    "anker": "notation.notation.ereignis-entscheiden",
-    "datei": "src/modules/notation/components/StellungnahmeBereich.jsx",
-    "zeile": 586
-   },
-   {
-    "anker": "notation.notation.schuld-entscheiden",
-    "datei": "src/modules/notation/components/StellungnahmeBereich.jsx",
-    "zeile": 391
-   },
-   {
-    "anker": "notation.notation.stellungnahme-antworten",
-    "datei": "src/modules/notation/components/StellungnahmeBereich.jsx",
-    "zeile": 419
-   },
-   {
-    "anker": "notation.notation.stellungnahme-loeschen",
-    "datei": "src/modules/notation/components/StellungnahmeBereich.jsx",
-    "zeile": 825
-   },
-   {
-    "anker": "notation.notation.stellungnahme-status",
-    "datei": "src/modules/notation/components/StellungnahmeBereich.jsx",
-    "zeile": 824
    }
   ],
   "plan": [
@@ -46068,7 +48241,7 @@
    {
     "anker": "plan.vertrag-kontingent.panel",
     "datei": "src/modules/einsatzsteuerung/components/KontingentPanel.jsx",
-    "zeile": 64
+    "zeile": 65
    },
    {
     "anker": "plan.zeitumstellung",
@@ -46441,6 +48614,11 @@
     "zeile": 11860
    },
    {
+    "anker": "planung.zwilling-luecke",
+    "datei": "src/modules/zwillingRegler/premium/R36Premium.jsx",
+    "zeile": 52
+   },
+   {
     "anker": "planung.zwilling-starten",
     "datei": "src/legacy/App.jsx",
     "zeile": 11843
@@ -46449,6 +48627,11 @@
     "anker": "planung.zwilling-verbote",
     "datei": "src/legacy/App.jsx",
     "zeile": 11863
+   },
+   {
+    "anker": "planung.zwilling-wirkung",
+    "datei": "src/modules/zwillingRegler/premium/R36Premium.jsx",
+    "zeile": 64
    },
    {
     "anker": "postfach",
@@ -46956,6 +49139,36 @@
     "zeile": 494
    },
    {
+    "anker": "w4-wirkung",
+    "datei": "src/modules/zwillingRegler/premium/WirkungPremium.jsx",
+    "zeile": 15
+   },
+   {
+    "anker": "w4-wirkung-einplanen",
+    "datei": "src/modules/zwillingRegler/premium/WirkungPremium.jsx",
+    "zeile": 36
+   },
+   {
+    "anker": "w4-wirkung-kandidat",
+    "datei": "src/modules/zwillingRegler/premium/WirkungPremium.jsx",
+    "zeile": 35
+   },
+   {
+    "anker": "w4-wirkung-leer",
+    "datei": "src/modules/zwillingRegler/premium/WirkungPremium.jsx",
+    "zeile": 15
+   },
+   {
+    "anker": "w4-wirkung-ort",
+    "datei": "src/modules/zwillingRegler/premium/WirkungPremium.jsx",
+    "zeile": 22
+   },
+   {
+    "anker": "w4-wirkung-ungemessen",
+    "datei": "src/modules/zwillingRegler/r36/WirkungsRang.jsx",
+    "zeile": 66
+   },
+   {
     "anker": "wochenplan.ansicht",
     "datei": "src/legacy/App.jsx",
     "zeile": 6749
@@ -47224,6 +49437,76 @@
     "anker": "wochenplan.zwilling-tag",
     "datei": "src/legacy/App.jsx",
     "zeile": 6708
+   },
+   {
+    "anker": "zwilling.ausfall-ersatz",
+    "datei": "src/modules/zwillingRegler/verhalten/AppZwilling.jsx",
+    "zeile": 73
+   },
+   {
+    "anker": "zwilling.befund",
+    "datei": "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx",
+    "zeile": 123
+   },
+   {
+    "anker": "zwilling.befund-zeile",
+    "datei": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "zwilling.ersatz-nach-wirkung",
+    "datei": "src/modules/zwillingRegler/verhalten/ErsatzNachWirkung.jsx",
+    "zeile": 26
+   },
+   {
+    "anker": "zwilling.impakt",
+    "datei": "src/modules/zwillingRegler/etape5/ImpaktVorschau.jsx",
+    "zeile": 88
+   },
+   {
+    "anker": "zwilling.lehre",
+    "datei": "src/modules/zwillingRegler/premium/R36Premium.jsx",
+    "zeile": 35
+   },
+   {
+    "anker": "zwilling.lehren",
+    "datei": "src/modules/zwillingRegler/premium/R36Premium.jsx",
+    "zeile": 24
+   },
+   {
+    "anker": "zwilling.lehren-leer",
+    "datei": "src/modules/zwillingRegler/premium/R36Premium.jsx",
+    "zeile": 31
+   },
+   {
+    "anker": "zwilling.lehren-ohne",
+    "datei": "src/modules/zwillingRegler/premium/R36Premium.jsx",
+    "zeile": 30
+   },
+   {
+    "anker": "zwilling.lehren-stumm",
+    "datei": "src/modules/zwillingRegler/premium/R36Premium.jsx",
+    "zeile": 29
+   },
+   {
+    "anker": "zwilling.ln-postfach",
+    "datei": "src/modules/zwillingRegler/verhalten/LnZwilling.jsx",
+    "zeile": 38
+   },
+   {
+    "anker": "zwilling.plan-abdeckung",
+    "datei": "src/modules/zwillingRegler/verhalten/AppZwilling.jsx",
+    "zeile": 61
+   },
+   {
+    "anker": "zwilling.plan-ablauf",
+    "datei": "src/modules/zwillingRegler/verhalten/AppZwilling.jsx",
+    "zeile": 107
+   },
+   {
+    "anker": "zwilling.plan-auffaellig",
+    "datei": "src/modules/zwillingRegler/verhalten/AppZwilling.jsx",
+    "zeile": 116
    }
   ],
   "postfach": [
@@ -47921,6 +50204,21 @@
     "anker": "postfach.namensgleich",
     "datei": "src/modules/dateien/components/BaustellenPostfach.jsx",
     "zeile": 1279
+   },
+   {
+    "anker": "zwilling.befund",
+    "datei": "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx",
+    "zeile": 123
+   },
+   {
+    "anker": "zwilling.befund-zeile",
+    "datei": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "zwilling.ln-postfach",
+    "datei": "src/modules/zwillingRegler/verhalten/LnZwilling.jsx",
+    "zeile": 38
    }
   ],
   "projekte": [
@@ -47960,6 +50258,26 @@
     "zeile": 1083
    },
    {
+    "anker": "datei-vorschau-ersatz",
+    "datei": "src/components/DateiVorschau.jsx",
+    "zeile": 149
+   },
+   {
+    "anker": "datei-vorschau-laden",
+    "datei": "src/components/DateiVorschau.jsx",
+    "zeile": 130
+   },
+   {
+    "anker": "datei-vorschau-neuer-tab",
+    "datei": "src/components/DateiVorschau.jsx",
+    "zeile": 126
+   },
+   {
+    "anker": "datei-vorschau-teilen",
+    "datei": "src/components/DateiVorschau.jsx",
+    "zeile": 121
+   },
+   {
     "anker": "lade.wache",
     "datei": "src/components/LadeWache.jsx",
     "zeile": 19
@@ -47987,57 +50305,122 @@
    {
     "anker": "ln-versand",
     "datei": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx",
-    "zeile": 120
+    "zeile": 121
    },
    {
     "anker": "ln-versand.absender",
     "datei": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx",
-    "zeile": 161
+    "zeile": 162
    },
    {
     "anker": "ln-versand.einladung-absender",
     "datei": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx",
-    "zeile": 190
+    "zeile": 191
    },
    {
     "anker": "ln-versand.nachholen",
     "datei": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx",
-    "zeile": 340
+    "zeile": 343
    },
    {
     "anker": "ln-versand.ruecklauf",
     "datei": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx",
-    "zeile": 378
+    "zeile": 381
    },
    {
     "anker": "ln-versand.spur",
     "datei": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx",
-    "zeile": 360
+    "zeile": 363
    },
    {
     "anker": "ln-versand.stand",
     "datei": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx",
-    "zeile": 402
+    "zeile": 405
    },
    {
     "anker": "ln-versand.stand-kw",
     "datei": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx",
-    "zeile": 403
+    "zeile": 406
    },
    {
     "anker": "ln-versand.text-dieser-versand",
     "datei": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx",
-    "zeile": 335
+    "zeile": 338
    },
    {
     "anker": "ln-versand.verlauf",
     "datei": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx",
-    "zeile": 356
+    "zeile": 359
    },
    {
     "anker": "ln-versand.vorschau",
     "datei": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx",
-    "zeile": 249
+    "zeile": 251
+   },
+   {
+    "anker": "ln-versand.vorschau-an",
+    "datei": "src/modules/projekte/lnVersand/LnVersandVorschauVoll.jsx",
+    "zeile": 132
+   },
+   {
+    "anker": "ln-versand.vorschau-anhaenge",
+    "datei": "src/modules/projekte/lnVersand/LnVersandVorschauVoll.jsx",
+    "zeile": 139
+   },
+   {
+    "anker": "ln-versand.vorschau-anhang",
+    "datei": "src/modules/projekte/lnVersand/LnVersandVorschauVoll.jsx",
+    "zeile": 148
+   },
+   {
+    "anker": "ln-versand.vorschau-bcc",
+    "datei": "src/modules/projekte/lnVersand/LnVersandVorschauVoll.jsx",
+    "zeile": 134
+   },
+   {
+    "anker": "ln-versand.vorschau-betreff",
+    "datei": "src/modules/projekte/lnVersand/LnVersandVorschauVoll.jsx",
+    "zeile": 128
+   },
+   {
+    "anker": "ln-versand.vorschau-cc",
+    "datei": "src/modules/projekte/lnVersand/LnVersandVorschauVoll.jsx",
+    "zeile": 133
+   },
+   {
+    "anker": "ln-versand.vorschau-meldung",
+    "datei": "src/modules/projekte/lnVersand/LnVersandVorschauVoll.jsx",
+    "zeile": 123
+   },
+   {
+    "anker": "ln-versand.vorschau-nicht",
+    "datei": "src/modules/projekte/lnVersand/LnVersandVorschauVoll.jsx",
+    "zeile": 161
+   },
+   {
+    "anker": "ln-versand.vorschau-nicht-ln",
+    "datei": "src/modules/projekte/lnVersand/LnVersandVorschauVoll.jsx",
+    "zeile": 167
+   },
+   {
+    "anker": "ln-versand.vorschau-status",
+    "datei": "src/modules/projekte/lnVersand/LnVersandVorschauVoll.jsx",
+    "zeile": 114
+   },
+   {
+    "anker": "ln-versand.vorschau-text",
+    "datei": "src/modules/projekte/lnVersand/LnVersandVorschauVoll.jsx",
+    "zeile": 138
+   },
+   {
+    "anker": "ln-versand.vorschau-voll",
+    "datei": "src/modules/projekte/lnVersand/LnVersandVorschauVoll.jsx",
+    "zeile": 106
+   },
+   {
+    "anker": "ln-versand.vorschau-von",
+    "datei": "src/modules/projekte/lnVersand/LnVersandVorschauVoll.jsx",
+    "zeile": 131
    },
    {
     "anker": "machbarkeit.anfrage",
@@ -48128,6 +50511,21 @@
     "anker": "msuche-oeffnen-fehler",
     "datei": "src/modules/gemeinsam/ModulSuche.jsx",
     "zeile": 116
+   },
+   {
+    "anker": "pdf-seiten",
+    "datei": "src/components/PdfSeiten.jsx",
+    "zeile": 47
+   },
+   {
+    "anker": "pdf-seiten-fehler",
+    "datei": "src/components/PdfSeiten.jsx",
+    "zeile": 45
+   },
+   {
+    "anker": "pdf-seiten-laedt",
+    "datei": "src/components/PdfSeiten.jsx",
+    "zeile": 44
    },
    {
     "anker": "pm-baustellen-uebernehmen",
@@ -50973,6 +53371,51 @@
     "anker": "tracker-alarm-zentrale",
     "datei": "src/modules/projekte/components/TrackerAlarm.jsx",
     "zeile": 34
+   },
+   {
+    "anker": "zwilling.befund",
+    "datei": "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx",
+    "zeile": 123
+   },
+   {
+    "anker": "zwilling.befund-zeile",
+    "datei": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "zwilling.lehre",
+    "datei": "src/modules/zwillingRegler/premium/R36Premium.jsx",
+    "zeile": 35
+   },
+   {
+    "anker": "zwilling.lehren",
+    "datei": "src/modules/zwillingRegler/premium/R36Premium.jsx",
+    "zeile": 24
+   },
+   {
+    "anker": "zwilling.lehren-leer",
+    "datei": "src/modules/zwillingRegler/premium/R36Premium.jsx",
+    "zeile": 31
+   },
+   {
+    "anker": "zwilling.lehren-ohne",
+    "datei": "src/modules/zwillingRegler/premium/R36Premium.jsx",
+    "zeile": 30
+   },
+   {
+    "anker": "zwilling.lehren-stumm",
+    "datei": "src/modules/zwillingRegler/premium/R36Premium.jsx",
+    "zeile": 29
+   },
+   {
+    "anker": "zwilling.projekte",
+    "datei": "src/modules/zwillingRegler/verhalten/ProjekteZwilling.jsx",
+    "zeile": 15
+   },
+   {
+    "anker": "zwilling.projektierung",
+    "datei": "src/modules/zwillingRegler/verhalten/ProjekteZwilling.jsx",
+    "zeile": 22
    }
   ],
   "psakleidung": [
@@ -51735,6 +54178,46 @@
     "anker": "vorschau.verwaltung.ungelesen",
     "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
     "zeile": 424
+   },
+   {
+    "anker": "zwilling.befund",
+    "datei": "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx",
+    "zeile": 123
+   },
+   {
+    "anker": "zwilling.befund-zeile",
+    "datei": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "zwilling.geld-verwaltung-kosten",
+    "datei": "src/modules/zwillingRegler/verhalten/GeldZwilling.jsx",
+    "zeile": 64
+   },
+   {
+    "anker": "zwilling.lehre",
+    "datei": "src/modules/zwillingRegler/premium/R36Premium.jsx",
+    "zeile": 35
+   },
+   {
+    "anker": "zwilling.lehren",
+    "datei": "src/modules/zwillingRegler/premium/R36Premium.jsx",
+    "zeile": 24
+   },
+   {
+    "anker": "zwilling.lehren-leer",
+    "datei": "src/modules/zwillingRegler/premium/R36Premium.jsx",
+    "zeile": 31
+   },
+   {
+    "anker": "zwilling.lehren-ohne",
+    "datei": "src/modules/zwillingRegler/premium/R36Premium.jsx",
+    "zeile": 30
+   },
+   {
+    "anker": "zwilling.lehren-stumm",
+    "datei": "src/modules/zwillingRegler/premium/R36Premium.jsx",
+    "zeile": 29
    }
   ],
   "qmcockpit": [
@@ -52032,6 +54515,21 @@
     "anker": "qmcockpit.tor",
     "datei": "src/legacy/App.jsx",
     "zeile": 5709
+   },
+   {
+    "anker": "zwilling.befund",
+    "datei": "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx",
+    "zeile": 123
+   },
+   {
+    "anker": "zwilling.befund-zeile",
+    "datei": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "zwilling.qm-risiko",
+    "datei": "src/modules/zwillingRegler/verhalten/QmZwilling.jsx",
+    "zeile": 41
    }
   ],
   "quartal": [
@@ -52044,6 +54542,16 @@
     "anker": "quartal.zur-quartalsbilanz",
     "datei": "src/legacy/App.jsx",
     "zeile": 12727
+   },
+   {
+    "anker": "zwilling.befund",
+    "datei": "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx",
+    "zeile": 123
+   },
+   {
+    "anker": "zwilling.befund-zeile",
+    "datei": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx",
+    "zeile": 95
    }
   ],
   "rentab": [
@@ -52671,6 +55179,16 @@
     "anker": "wirtschaft.zu-kassieren",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
     "zeile": 436
+   },
+   {
+    "anker": "zwilling.befund",
+    "datei": "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx",
+    "zeile": 123
+   },
+   {
+    "anker": "zwilling.befund-zeile",
+    "datei": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx",
+    "zeile": 95
    }
   ],
   "schulungen": [
@@ -53433,9 +55951,59 @@
     "anker": "vorschau.verwaltung.ungelesen",
     "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
     "zeile": 424
+   },
+   {
+    "anker": "zwilling.befund",
+    "datei": "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx",
+    "zeile": 123
+   },
+   {
+    "anker": "zwilling.befund-zeile",
+    "datei": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "zwilling.geld-verwaltung-kosten",
+    "datei": "src/modules/zwillingRegler/verhalten/GeldZwilling.jsx",
+    "zeile": 64
+   },
+   {
+    "anker": "zwilling.lehre",
+    "datei": "src/modules/zwillingRegler/premium/R36Premium.jsx",
+    "zeile": 35
+   },
+   {
+    "anker": "zwilling.lehren",
+    "datei": "src/modules/zwillingRegler/premium/R36Premium.jsx",
+    "zeile": 24
+   },
+   {
+    "anker": "zwilling.lehren-leer",
+    "datei": "src/modules/zwillingRegler/premium/R36Premium.jsx",
+    "zeile": 31
+   },
+   {
+    "anker": "zwilling.lehren-ohne",
+    "datei": "src/modules/zwillingRegler/premium/R36Premium.jsx",
+    "zeile": 30
+   },
+   {
+    "anker": "zwilling.lehren-stumm",
+    "datei": "src/modules/zwillingRegler/premium/R36Premium.jsx",
+    "zeile": 29
    }
   ],
   "showroom": [
+   {
+    "anker": "aushang.schichten.gefahr",
+    "datei": "src/modules/anschlaege/components/SchwarzesBrett.jsx",
+    "zeile": 511
+   },
+   {
+    "anker": "aushang.schichten.liste",
+    "datei": "src/modules/anschlaege/components/SchwarzesBrett.jsx",
+    "zeile": 521
+   },
    {
     "anker": "buero-breite",
     "datei": "src/modules/tagesbericht/bueroBreite.jsx",
@@ -53487,6 +56055,11 @@
     "zeile": 3409
    },
    {
+    "anker": "erreichbar",
+    "datei": "src/modules/zwillingRegler/reglerPremium/ZielDetailPremium.jsx",
+    "zeile": 89
+   },
+   {
     "anker": "lade.wache",
     "datei": "src/components/LadeWache.jsx",
     "zeile": 19
@@ -53494,32 +56067,37 @@
    {
     "anker": "mein-zwilling",
     "datei": "src/modules/tagesbericht/components/MeinZwilling.jsx",
-    "zeile": 132
+    "zeile": 163
    },
    {
     "anker": "mein-zwilling.auftraege",
     "datei": "src/modules/tagesbericht/components/MeinZwilling.jsx",
-    "zeile": 176
+    "zeile": 207
    },
    {
     "anker": "mein-zwilling.kopf",
     "datei": "src/modules/tagesbericht/components/MeinZwilling.jsx",
-    "zeile": 98
+    "zeile": 128
    },
    {
     "anker": "mein-zwilling.leer",
     "datei": "src/modules/tagesbericht/components/MeinZwilling.jsx",
-    "zeile": 144
+    "zeile": 175
    },
    {
     "anker": "mein-zwilling.nicht-gelesen",
     "datei": "src/modules/tagesbericht/components/MeinZwilling.jsx",
-    "zeile": 116
+    "zeile": 146
+   },
+   {
+    "anker": "mein-zwilling.premium",
+    "datei": "src/modules/tagesbericht/components/FokusPremium.jsx",
+    "zeile": 120
    },
    {
     "anker": "mein-zwilling.ruhe",
-    "datei": "src/modules/tagesbericht/components/MeinZwillingPremium.jsx",
-    "zeile": 145
+    "datei": "src/modules/tagesbericht/components/FokusPremium.jsx",
+    "zeile": 139
    },
    {
     "anker": "mein-zwilling.ruhig",
@@ -53529,22 +56107,27 @@
    {
     "anker": "mein-zwilling.schritte",
     "datei": "src/modules/tagesbericht/components/MeinZwilling.jsx",
-    "zeile": 153
+    "zeile": 184
    },
    {
     "anker": "mein-zwilling.signale",
     "datei": "src/modules/tagesbericht/components/MeinZwilling.jsx",
-    "zeile": 195
+    "zeile": 226
    },
    {
     "anker": "mein-zwilling.vertretung",
     "datei": "src/modules/tagesbericht/components/MeinZwilling.jsx",
-    "zeile": 206
+    "zeile": 237
+   },
+   {
+    "anker": "mein-zwilling.zahl.schritte",
+    "datei": "src/modules/zwillingRegler/premium/MeinZwillingD1.jsx",
+    "zeile": 77
    },
    {
     "anker": "mein-zwilling.zahlen",
     "datei": "src/modules/tagesbericht/components/MeinZwillingFokus.jsx",
-    "zeile": 188
+    "zeile": 198
    },
    {
     "anker": "mitteilungen",
@@ -53574,17 +56157,17 @@
    {
     "anker": "pm-aushang-anforderung",
     "datei": "src/modules/anschlaege/components/SchwarzesBrett.jsx",
-    "zeile": 384
+    "zeile": 389
    },
    {
     "anker": "pm-aushang-suivi",
     "datei": "src/modules/anschlaege/components/SchwarzesBrett.jsx",
-    "zeile": 386
+    "zeile": 391
    },
    {
     "anker": "pm-aushang-veroeffentlichen",
     "datei": "src/modules/anschlaege/components/SchwarzesBrett.jsx",
-    "zeile": 295
+    "zeile": 299
    },
    {
     "anker": "postfach.fil-archivieren.",
@@ -53617,6 +56200,16 @@
     "zeile": 142
    },
    {
+    "anker": "schritte",
+    "datei": "src/modules/zwillingRegler/reglerPremium/ZielDetailPremium.jsx",
+    "zeile": 91
+   },
+   {
+    "anker": "soll",
+    "datei": "src/modules/zwillingRegler/reglerPremium/ZielDetailPremium.jsx",
+    "zeile": 88
+   },
+   {
     "anker": "statistiker-mitteilungen",
     "datei": "src/modules/mitteilungen/MsgsView.jsx",
     "zeile": 163
@@ -53629,12 +56222,292 @@
    {
     "anker": "teamleiter-schwarzes-brett",
     "datei": "src/modules/anschlaege/components/SchwarzesBrett.jsx",
-    "zeile": 378
+    "zeile": 383
+   },
+   {
+    "anker": "trend",
+    "datei": "src/modules/zwillingRegler/reglerPremium/ZielDetailPremium.jsx",
+    "zeile": 90
    },
    {
     "anker": "unterkunft-msgs",
     "datei": "src/modules/mitteilungen/MsgsView.jsx",
     "zeile": 197
+   },
+   {
+    "anker": "zwilling.anfrage-als-aufgabe",
+    "datei": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx",
+    "zeile": 72
+   },
+   {
+    "anker": "zwilling.anfrage-aufgaben",
+    "datei": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx",
+    "zeile": 76
+   },
+   {
+    "anker": "zwilling.befund",
+    "datei": "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx",
+    "zeile": 123
+   },
+   {
+    "anker": "zwilling.befund-zeile",
+    "datei": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "zwilling.gemeinsame-liste",
+    "datei": "src/modules/zwillingRegler/conceptReste/EinZustand.jsx",
+    "zeile": 62
+   },
+   {
+    "anker": "zwilling.katalog.nicht-gelesen",
+    "datei": "src/modules/tagesbericht/components/MeinZwilling.jsx",
+    "zeile": 103
+   },
+   {
+    "anker": "zwilling.msgs",
+    "datei": "src/modules/zwillingRegler/verhalten/MsgsZwilling.jsx",
+    "zeile": 17
+   },
+   {
+    "anker": "zwilling.regler",
+    "datei": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+    "zeile": 179
+   },
+   {
+    "anker": "zwilling.regler.ablaeufe",
+    "datei": "src/modules/zwillingRegler/reglerPremium/ZielePremium.jsx",
+    "zeile": 124
+   },
+   {
+    "anker": "zwilling.regler.ablaeufe.ruhig",
+    "datei": "src/modules/zwillingRegler/reglerPremium/ZielePremium.jsx",
+    "zeile": 131
+   },
+   {
+    "anker": "zwilling.regler.dossier",
+    "datei": "src/modules/zwillingRegler/conceptReste/ReglerReste.jsx",
+    "zeile": 113
+   },
+   {
+    "anker": "zwilling.regler.ersatz",
+    "datei": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+    "zeile": 351
+   },
+   {
+    "anker": "zwilling.regler.ersatz.ergebnis",
+    "datei": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+    "zeile": 372
+   },
+   {
+    "anker": "zwilling.regler.frist.form",
+    "datei": "src/modules/zwillingRegler/leitstand/ReglerVoll.jsx",
+    "zeile": 97
+   },
+   {
+    "anker": "zwilling.regler.fristen",
+    "datei": "src/modules/zwillingRegler/leitstand/ReglerVoll.jsx",
+    "zeile": 77
+   },
+   {
+    "anker": "zwilling.regler.fristen.held",
+    "datei": "src/modules/zwillingRegler/reglerPremium/FristenPremium.jsx",
+    "zeile": 84
+   },
+   {
+    "anker": "zwilling.regler.gesamtziel",
+    "datei": "src/modules/zwillingRegler/reglerPremium/ZielePremium.jsx",
+    "zeile": 93
+   },
+   {
+    "anker": "zwilling.regler.glieder",
+    "datei": "src/modules/zwillingRegler/leitstand/ReglerVoll.jsx",
+    "zeile": 131
+   },
+   {
+    "anker": "zwilling.regler.glieder.erst",
+    "datei": "src/modules/zwillingRegler/reglerPremium/GliederPremium.jsx",
+    "zeile": 150
+   },
+   {
+    "anker": "zwilling.regler.glieder.gesamt",
+    "datei": "src/modules/zwillingRegler/reglerPremium/GliederPremium.jsx",
+    "zeile": 101
+   },
+   {
+    "anker": "zwilling.regler.glieder.held",
+    "datei": "src/modules/zwillingRegler/reglerPremium/GliederPremium.jsx",
+    "zeile": 136
+   },
+   {
+    "anker": "zwilling.regler.glieder.quer",
+    "datei": "src/modules/zwillingRegler/reglerPremium/GliederPremium.jsx",
+    "zeile": 59
+   },
+   {
+    "anker": "zwilling.regler.karte",
+    "datei": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+    "zeile": 146
+   },
+   {
+    "anker": "zwilling.regler.kette",
+    "datei": "src/modules/zwillingRegler/etape7/KettenZiele.jsx",
+    "zeile": 51
+   },
+   {
+    "anker": "zwilling.regler.kette.ziel",
+    "datei": "src/modules/zwillingRegler/etape7/KettenZiele.jsx",
+    "zeile": 82
+   },
+   {
+    "anker": "zwilling.regler.premium.autonomie",
+    "datei": "src/modules/zwillingRegler/reglerPremium/AutonomiePremium.jsx",
+    "zeile": 63
+   },
+   {
+    "anker": "zwilling.regler.premium.einstellen",
+    "datei": "src/modules/zwillingRegler/q6/Einstellen.jsx",
+    "zeile": 99
+   },
+   {
+    "anker": "zwilling.regler.premium.einstellen.held",
+    "datei": "src/modules/zwillingRegler/q6/Einstellen.jsx",
+    "zeile": 104
+   },
+   {
+    "anker": "zwilling.regler.premium.fristen",
+    "datei": "src/modules/zwillingRegler/reglerPremium/FristenPremium.jsx",
+    "zeile": 82
+   },
+   {
+    "anker": "zwilling.regler.premium.glieder",
+    "datei": "src/modules/zwillingRegler/reglerPremium/GliederPremium.jsx",
+    "zeile": 130
+   },
+   {
+    "anker": "zwilling.regler.premium.szenarien",
+    "datei": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx",
+    "zeile": 97
+   },
+   {
+    "anker": "zwilling.regler.premium.uebersicht",
+    "datei": "src/modules/zwillingRegler/reglerPremium/UebersichtVerlaufPremium.jsx",
+    "zeile": 23
+   },
+   {
+    "anker": "zwilling.regler.premium.vergleich",
+    "datei": "src/modules/zwillingRegler/reglerPremium/VergleichPremium.jsx",
+    "zeile": 132
+   },
+   {
+    "anker": "zwilling.regler.premium.verlauf",
+    "datei": "src/modules/zwillingRegler/reglerPremium/UebersichtVerlaufPremium.jsx",
+    "zeile": 74
+   },
+   {
+    "anker": "zwilling.regler.premium.ziel",
+    "datei": "src/modules/zwillingRegler/reglerPremium/ZielePremium.jsx",
+    "zeile": 74
+   },
+   {
+    "anker": "zwilling.regler.premium.ziele",
+    "datei": "src/modules/zwillingRegler/reglerPremium/ZielePremium.jsx",
+    "zeile": 91
+   },
+   {
+    "anker": "zwilling.regler.simulation",
+    "datei": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+    "zeile": 313
+   },
+   {
+    "anker": "zwilling.regler.szenarien.ab",
+    "datei": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx",
+    "zeile": 138
+   },
+   {
+    "anker": "zwilling.regler.szenarien.liste",
+    "datei": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx",
+    "zeile": 131
+   },
+   {
+    "anker": "zwilling.regler.titulare",
+    "datei": "src/modules/zwillingRegler/conceptReste/ReglerReste.jsx",
+    "zeile": 79
+   },
+   {
+    "anker": "zwilling.regler.vergleich",
+    "datei": "src/modules/zwillingRegler/leitstand/ReglerVoll.jsx",
+    "zeile": 227
+   },
+   {
+    "anker": "zwilling.regler.vergleich.ergebnis",
+    "datei": "src/modules/zwillingRegler/leitstand/ReglerVoll.jsx",
+    "zeile": 233
+   },
+   {
+    "anker": "zwilling.regler.vergleich.held",
+    "datei": "src/modules/zwillingRegler/reglerPremium/VergleichPremium.jsx",
+    "zeile": 136
+   },
+   {
+    "anker": "zwilling.regler.ziele",
+    "datei": "src/modules/zwillingRegler/conceptReste/ReglerMatrixZiele.jsx",
+    "zeile": 33
+   },
+   {
+    "anker": "zwilling.regler.ziele-je-profil",
+    "datei": "src/modules/zwillingRegler/conceptReste/ReglerReste.jsx",
+    "zeile": 150
+   },
+   {
+    "anker": "zwilling.traeger",
+    "datei": "src/modules/zwillingRegler/components/VerteilungRegler.jsx",
+    "zeile": 528
+   },
+   {
+    "anker": "zwilling.traeger.ohne",
+    "datei": "src/modules/zwillingRegler/components/VerteilungRegler.jsx",
+    "zeile": 515
+   },
+   {
+    "anker": "zwilling.verteilung",
+    "datei": "src/modules/zwillingRegler/components/VerteilungRegler.jsx",
+    "zeile": 193
+   },
+   {
+    "anker": "zwilling.verteilung.karte",
+    "datei": "src/modules/zwillingRegler/components/VerteilungRegler.jsx",
+    "zeile": 152
+   },
+   {
+    "anker": "zwilling.verteilung.karte.zp",
+    "datei": "src/modules/zwillingRegler/premium/VerteilungPremium.jsx",
+    "zeile": 16
+   },
+   {
+    "anker": "zwilling.verteilung.kennzahlen",
+    "datei": "src/modules/zwillingRegler/components/VerteilungRegler.jsx",
+    "zeile": 391
+   },
+   {
+    "anker": "zwilling.verteilung.vertretung",
+    "datei": "src/modules/zwillingRegler/premium/VerteilungPremium.jsx",
+    "zeile": 52
+   },
+   {
+    "anker": "zwilling.verteilung.vertretung.ruhig",
+    "datei": "src/modules/zwillingRegler/premium/VerteilungPremium.jsx",
+    "zeile": 55
+   },
+   {
+    "anker": "zwilling.verteilung.vorschlag",
+    "datei": "src/modules/zwillingRegler/components/VerteilungRegler.jsx",
+    "zeile": 399
+   },
+   {
+    "anker": "zwilling.verteilung.zahlen",
+    "datei": "src/modules/zwillingRegler/premium/VerteilungPremium.jsx",
+    "zeile": 32
    }
   ],
   "speicher": [
@@ -53642,6 +56515,21 @@
     "anker": "speicher",
     "datei": "src/modules/dateien/SpeicherView.jsx",
     "zeile": 118
+   },
+   {
+    "anker": "zwilling.befund",
+    "datei": "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx",
+    "zeile": 123
+   },
+   {
+    "anker": "zwilling.befund-zeile",
+    "datei": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "zwilling.speicher",
+    "datei": "src/modules/zwillingRegler/verhalten/GedaechtnisZwilling.jsx",
+    "zeile": 173
    }
   ],
   "stamm": [
@@ -53828,7 +56716,7 @@
    {
     "anker": "stammdaten.arbzg_regelung.schalter",
     "datei": "src/modules/stammdaten/ArbzgRegelungSchalter.jsx",
-    "zeile": 68
+    "zeile": 70
    },
    {
     "anker": "stammdaten.fiche-luecken",
@@ -54134,6 +57022,41 @@
     "anker": "zwilling-ma.knopf",
     "datei": "src/modules/zwillingMa/Einstieg.jsx",
     "zeile": 37
+   },
+   {
+    "anker": "zwilling.befund",
+    "datei": "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx",
+    "zeile": 123
+   },
+   {
+    "anker": "zwilling.befund-zeile",
+    "datei": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "zwilling.rueckweg-los",
+    "datei": "src/modules/zwillingRegler/verhalten/GedaechtnisZwilling.jsx",
+    "zeile": 144
+   },
+   {
+    "anker": "zwilling.rueckweg-zeile",
+    "datei": "src/modules/zwillingRegler/verhalten/GedaechtnisZwilling.jsx",
+    "zeile": 138
+   },
+   {
+    "anker": "zwilling.stamm",
+    "datei": "src/modules/zwillingRegler/verhalten/PersonalZwilling.jsx",
+    "zeile": 109
+   },
+   {
+    "anker": "zwilling.verlauf",
+    "datei": "src/modules/zwillingRegler/verhalten/GedaechtnisZwilling.jsx",
+    "zeile": 163
+   },
+   {
+    "anker": "zwilling.verlauf-rueckweg",
+    "datei": "src/modules/zwillingRegler/verhalten/GedaechtnisZwilling.jsx",
+    "zeile": 123
    }
   ],
   "statkosten": [
@@ -54761,6 +57684,16 @@
     "anker": "wirtschaft.zu-kassieren",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
     "zeile": 436
+   },
+   {
+    "anker": "zwilling.befund",
+    "datei": "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx",
+    "zeile": 123
+   },
+   {
+    "anker": "zwilling.befund-zeile",
+    "datei": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx",
+    "zeile": 95
    }
   ],
   "statzuord": [
@@ -55388,6 +58321,16 @@
     "anker": "wirtschaft.zu-kassieren",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
     "zeile": 436
+   },
+   {
+    "anker": "zwilling.befund",
+    "datei": "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx",
+    "zeile": 123
+   },
+   {
+    "anker": "zwilling.befund-zeile",
+    "datei": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx",
+    "zeile": 95
    }
   ],
   "todos": [
@@ -55625,6 +58568,21 @@
     "anker": "todos",
     "datei": "src/modules/todo/components/TodoEcke.jsx",
     "zeile": 820
+   },
+   {
+    "anker": "zwilling.befund",
+    "datei": "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx",
+    "zeile": 123
+   },
+   {
+    "anker": "zwilling.befund-zeile",
+    "datei": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "zwilling.meine-aufgaben",
+    "datei": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx",
+    "zeile": 57
    }
   ],
   "todosall": [
@@ -55849,6 +58807,11 @@
     "zeile": 450
    },
    {
+    "anker": "koordination.aufgaben-nicht-gelesen",
+    "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+    "zeile": 1029
+   },
+   {
     "anker": "koordination.koordination.bericht-als-gelesen",
     "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
     "zeile": 333
@@ -55982,6 +58945,36 @@
     "anker": "ziele",
     "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
     "zeile": 1370
+   },
+   {
+    "anker": "zwilling.aufgaben-reihe",
+    "datei": "src/modules/zwillingRegler/verhalten/QmZwilling.jsx",
+    "zeile": 66
+   },
+   {
+    "anker": "zwilling.befund",
+    "datei": "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx",
+    "zeile": 123
+   },
+   {
+    "anker": "zwilling.befund-zeile",
+    "datei": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "zwilling.koord-aufgaben",
+    "datei": "src/modules/zwillingRegler/verhalten/QmZwilling.jsx",
+    "zeile": 68
+   },
+   {
+    "anker": "zwilling.ueberwachung-risiko",
+    "datei": "src/modules/zwillingRegler/verhalten/QmZwilling.jsx",
+    "zeile": 67
+   },
+   {
+    "anker": "zwilling.ziele",
+    "datei": "src/modules/zwillingRegler/verhalten/ZieleZwilling.jsx",
+    "zeile": 15
    }
   ],
   "ueberwachung": [
@@ -56206,6 +59199,11 @@
     "zeile": 450
    },
    {
+    "anker": "koordination.aufgaben-nicht-gelesen",
+    "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+    "zeile": 1029
+   },
+   {
     "anker": "koordination.koordination.bericht-als-gelesen",
     "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
     "zeile": 333
@@ -56339,6 +59337,36 @@
     "anker": "ziele",
     "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
     "zeile": 1370
+   },
+   {
+    "anker": "zwilling.aufgaben-reihe",
+    "datei": "src/modules/zwillingRegler/verhalten/QmZwilling.jsx",
+    "zeile": 66
+   },
+   {
+    "anker": "zwilling.befund",
+    "datei": "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx",
+    "zeile": 123
+   },
+   {
+    "anker": "zwilling.befund-zeile",
+    "datei": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "zwilling.koord-aufgaben",
+    "datei": "src/modules/zwillingRegler/verhalten/QmZwilling.jsx",
+    "zeile": 68
+   },
+   {
+    "anker": "zwilling.ueberwachung-risiko",
+    "datei": "src/modules/zwillingRegler/verhalten/QmZwilling.jsx",
+    "zeile": 67
+   },
+   {
+    "anker": "zwilling.ziele",
+    "datei": "src/modules/zwillingRegler/verhalten/ZieleZwilling.jsx",
+    "zeile": 15
    }
   ],
   "unbest": [
@@ -56441,6 +59469,51 @@
     "anker": "msuche-oeffnen-fehler",
     "datei": "src/modules/gemeinsam/ModulSuche.jsx",
     "zeile": 116
+   },
+   {
+    "anker": "zwilling.aushang-vor-schicht",
+    "datei": "src/modules/zwillingRegler/verhalten/AushangVorSchicht.jsx",
+    "zeile": 37
+   },
+   {
+    "anker": "zwilling.aushang-vor-schicht.satz",
+    "datei": "src/modules/zwillingRegler/verhalten/AushangVorSchicht.jsx",
+    "zeile": 40
+   },
+   {
+    "anker": "zwilling.aushang-vor-schicht.unterweisung",
+    "datei": "src/modules/zwillingRegler/verhalten/AushangVorSchicht.jsx",
+    "zeile": 41
+   },
+   {
+    "anker": "zwilling.befund",
+    "datei": "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx",
+    "zeile": 123
+   },
+   {
+    "anker": "zwilling.befund-zeile",
+    "datei": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "zwilling.bestaetigung-risiko",
+    "datei": "src/modules/zwillingRegler/verhalten/BestaetigungRisiko.jsx",
+    "zeile": 26
+   },
+   {
+    "anker": "zwilling.ersatz",
+    "datei": "src/modules/zwillingRegler/verhalten/AlarmZwilling.jsx",
+    "zeile": 87
+   },
+   {
+    "anker": "zwilling.impakt",
+    "datei": "src/modules/zwillingRegler/etape5/ImpaktVorschau.jsx",
+    "zeile": 88
+   },
+   {
+    "anker": "zwilling.vor-montag",
+    "datei": "src/modules/zwillingRegler/verhalten/BestaetigungRisiko.jsx",
+    "zeile": 49
    }
   ],
   "unterkunft": [
@@ -57723,6 +60796,21 @@
     "anker": "verwaltung-unterkunft-vertrag-uebernehmen",
     "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx",
     "zeile": 278
+   },
+   {
+    "anker": "zwilling.befund",
+    "datei": "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx",
+    "zeile": 123
+   },
+   {
+    "anker": "zwilling.befund-zeile",
+    "datei": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "zwilling.unterkunft",
+    "datei": "src/modules/zwillingRegler/verhalten/UnterkunftZwilling.jsx",
+    "zeile": 28
    }
   ],
   "urlaubverw": [
@@ -58485,6 +61573,46 @@
     "anker": "vorschau.verwaltung.ungelesen",
     "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
     "zeile": 424
+   },
+   {
+    "anker": "zwilling.befund",
+    "datei": "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx",
+    "zeile": 123
+   },
+   {
+    "anker": "zwilling.befund-zeile",
+    "datei": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "zwilling.geld-verwaltung-kosten",
+    "datei": "src/modules/zwillingRegler/verhalten/GeldZwilling.jsx",
+    "zeile": 64
+   },
+   {
+    "anker": "zwilling.lehre",
+    "datei": "src/modules/zwillingRegler/premium/R36Premium.jsx",
+    "zeile": 35
+   },
+   {
+    "anker": "zwilling.lehren",
+    "datei": "src/modules/zwillingRegler/premium/R36Premium.jsx",
+    "zeile": 24
+   },
+   {
+    "anker": "zwilling.lehren-leer",
+    "datei": "src/modules/zwillingRegler/premium/R36Premium.jsx",
+    "zeile": 31
+   },
+   {
+    "anker": "zwilling.lehren-ohne",
+    "datei": "src/modules/zwillingRegler/premium/R36Premium.jsx",
+    "zeile": 30
+   },
+   {
+    "anker": "zwilling.lehren-stumm",
+    "datei": "src/modules/zwillingRegler/premium/R36Premium.jsx",
+    "zeile": 29
    }
   ],
   "verlauf": [
@@ -58552,6 +61680,36 @@
     "anker": "verlauf.suche",
     "datei": "src/modules/verlauf/components/VerlaufView.jsx",
     "zeile": 484
+   },
+   {
+    "anker": "zwilling.befund",
+    "datei": "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx",
+    "zeile": 123
+   },
+   {
+    "anker": "zwilling.befund-zeile",
+    "datei": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "zwilling.rueckweg-los",
+    "datei": "src/modules/zwillingRegler/verhalten/GedaechtnisZwilling.jsx",
+    "zeile": 144
+   },
+   {
+    "anker": "zwilling.rueckweg-zeile",
+    "datei": "src/modules/zwillingRegler/verhalten/GedaechtnisZwilling.jsx",
+    "zeile": 138
+   },
+   {
+    "anker": "zwilling.verlauf",
+    "datei": "src/modules/zwillingRegler/verhalten/GedaechtnisZwilling.jsx",
+    "zeile": 163
+   },
+   {
+    "anker": "zwilling.verlauf-rueckweg",
+    "datei": "src/modules/zwillingRegler/verhalten/GedaechtnisZwilling.jsx",
+    "zeile": 123
    }
   ],
   "wa": [
@@ -58569,6 +61727,11 @@
     "anker": "wa",
     "datei": "src/legacy/App.jsx",
     "zeile": 13065
+   },
+   {
+    "anker": "zwilling.wa-erinnern",
+    "datei": "src/modules/zwillingRegler/verhalten/WaErinnerung.jsx",
+    "zeile": 41
    }
   ],
   "ziele": [
@@ -58793,6 +61956,11 @@
     "zeile": 450
    },
    {
+    "anker": "koordination.aufgaben-nicht-gelesen",
+    "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+    "zeile": 1029
+   },
+   {
     "anker": "koordination.koordination.bericht-als-gelesen",
     "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
     "zeile": 333
@@ -58926,6 +62094,36 @@
     "anker": "ziele",
     "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
     "zeile": 1370
+   },
+   {
+    "anker": "zwilling.aufgaben-reihe",
+    "datei": "src/modules/zwillingRegler/verhalten/QmZwilling.jsx",
+    "zeile": 66
+   },
+   {
+    "anker": "zwilling.befund",
+    "datei": "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx",
+    "zeile": 123
+   },
+   {
+    "anker": "zwilling.befund-zeile",
+    "datei": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "zwilling.koord-aufgaben",
+    "datei": "src/modules/zwillingRegler/verhalten/QmZwilling.jsx",
+    "zeile": 68
+   },
+   {
+    "anker": "zwilling.ueberwachung-risiko",
+    "datei": "src/modules/zwillingRegler/verhalten/QmZwilling.jsx",
+    "zeile": 67
+   },
+   {
+    "anker": "zwilling.ziele",
+    "datei": "src/modules/zwillingRegler/verhalten/ZieleZwilling.jsx",
+    "zeile": 15
    }
   ]
  },
@@ -60093,7 +63291,7 @@
      "2026-11-28|gf|passage|koordinationRepository.faktenGesehen#kontrolle",
      "2026-11-28|mitarbeiter|falscher-akteur|koordinationRepository.faktenGesehen#kontrolle"
     ],
-    "ancresDeLaVue": 103,
+    "ancresDeLaVue": 107,
     "candidates": [
      {
       "anker": "chefin-bericht-archivieren",
@@ -60119,7 +63317,7 @@
      "2026-11-28|gf|funktion|chefin-kacheln#v3",
      "2026-12-10|gf|digest-lesen|woche3#woche3"
     ],
-    "ancresDeLaVue": 103,
+    "ancresDeLaVue": 107,
     "candidates": [
      {
       "anker": "chefin-bericht-archivieren",
@@ -60144,7 +63342,7 @@
     "gestes": [
      "2026-12-09|lohn|t11-6-dokumentation-chronique|2026-11#v3"
     ],
-    "ancresDeLaVue": 21
+    "ancresDeLaVue": 24
    },
    "lohnauto": {
     "gestes": [
@@ -60202,7 +63400,7 @@
      "2026-11-29|gf|funktion|chefin-lohn-export#v3",
      "2027-01-06|lohn|datev-dezember|export#regression"
     ],
-    "ancresDeLaVue": 109,
+    "ancresDeLaVue": 112,
     "candidates": [
      {
       "anker": "lohn-monat-sonderfall",
@@ -60240,7 +63438,7 @@
      "2026-11-29|lohn|funktion|lohn-klaerung-anlegen#v3",
      "2026-11-29|lohn|funktion|lohn-klaerung-freigeben#v3"
     ],
-    "ancresDeLaVue": 12,
+    "ancresDeLaVue": 14,
     "candidates": [
      {
       "anker": "lohn-abschluss-monatsende",
@@ -60279,7 +63477,7 @@
     "gestes": [
      "2026-12-12|master|datensicherung|vollbackup#woche3"
     ],
-    "ancresDeLaVue": 25
+    "ancresDeLaVue": 29
    }
   },
   "dokumenttyp-warnstufen": {
@@ -60290,7 +63488,7 @@
      "2026-11-26|gf|veraltet|verwaltungRepository.dokumentTypSpeichern#kontrolle",
      "2026-11-26|gf|veraltet|verwaltungRepository.dokumentTypSpeichern#kontrolle"
     ],
-    "ancresDeLaVue": 152,
+    "ancresDeLaVue": 160,
     "candidates": [
      {
       "anker": "verwaltung-dokument-entfernen-retour",
@@ -60420,7 +63618,7 @@
      "2026-11-28|gf|veraltet|chatRepository.bloeckeVerschieben#kontrolle",
      "2026-11-28|gf|veraltet|chatRepository.bloeckeVerschieben#kontrolle"
     ],
-    "ancresDeLaVue": 581,
+    "ancresDeLaVue": 603,
     "candidates": [
      {
       "anker": "einsatzleiter-plan-kasten-nommer",
@@ -60473,7 +63671,7 @@
      "2026-11-28|gf|veraltet|fuhrparkRepository.protokollWiderrufen#kontrolle",
      "2026-11-28|gf|veraltet|fuhrparkRepository.protokollWiderrufen#kontrolle"
     ],
-    "ancresDeLaVue": 145,
+    "ancresDeLaVue": 152,
     "candidates": [
      {
       "anker": "fuhrpark.fuhrpark.protokoll-widerrufen",
@@ -60523,7 +63721,7 @@
     "gestes": [
      "2026-11-29|verwaltung|pruefungsschein-lesen|M10#v3"
     ],
-    "ancresDeLaVue": 152,
+    "ancresDeLaVue": 160,
     "candidates": [
      {
       "anker": "kette.fehlgeschlagen",
@@ -60574,7 +63772,7 @@
      "2026-12-07|gf|erfahrung-140|gf#v3",
      "2026-12-08|teamleiter|erfahrung-375|teamleiter#v3"
     ],
-    "ancresDeLaVue": 103,
+    "ancresDeLaVue": 107,
     "candidates": [
      {
       "anker": "bericht-anlage-entfernen",
@@ -60660,32 +63858,42 @@
      "2026-12-06|master|erfahrung-dunkel|master#v3",
      "2026-12-06|master|erfahrung-140|master#v3"
     ],
-    "ancresDeLaVue": 25,
+    "ancresDeLaVue": 29,
     "candidates": [
      {
       "anker": "diagnose.dispo-praesenz",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-      "zeile": 1253
+      "zeile": 1254
      },
      {
       "anker": "diagnose.echtzeit.kanal",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-      "zeile": 1247
+      "zeile": 1248
      },
      {
       "anker": "diagnose.fehler.liste",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-      "zeile": 1187
+      "zeile": 1188
      },
      {
       "anker": "diagnose.fehler.zahl",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-      "zeile": 1186
+      "zeile": 1187
      },
      {
       "anker": "diagnose.werksreset.nicht-gelesen",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-      "zeile": 1148
+      "zeile": 1149
+     },
+     {
+      "anker": "zwilling.diagnose",
+      "datei": "src/modules/zwillingRegler/verhalten/DiagnoseZwilling.jsx",
+      "zeile": 75
+     },
+     {
+      "anker": "zwilling.diagnose-vorhersage",
+      "datei": "src/modules/zwillingRegler/verhalten/DiagnoseZwilling.jsx",
+      "zeile": 63
      }
     ]
    },
@@ -60713,7 +63921,7 @@
      "2026-12-09|einsatzleiter|erfahrung-dunkel|einsatzleiter#v3",
      "2026-12-09|einsatzleiter|erfahrung-140|einsatzleiter#v3"
     ],
-    "ancresDeLaVue": 129,
+    "ancresDeLaVue": 134,
     "candidates": [
      {
       "anker": "durchfuehrung.krank-df-zuruecknehmen",
@@ -60772,7 +63980,7 @@
      "2026-12-07|gf|erfahrung-dunkel|gf#v3",
      "2026-12-07|gf|erfahrung-140|gf#v3"
     ],
-    "ancresDeLaVue": 103,
+    "ancresDeLaVue": 107,
     "candidates": [
      {
       "anker": "entscheidungen.dossier",
@@ -60796,12 +64004,17 @@
      "2026-12-08|fahrgemeinschaft|erfahrung-dunkel|fahrgemeinschaft#v3",
      "2026-12-08|fahrgemeinschaft|erfahrung-140|fahrgemeinschaft#v3"
     ],
-    "ancresDeLaVue": 39,
+    "ancresDeLaVue": 42,
     "candidates": [
      {
       "anker": "fahrgemeinschaft",
       "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx",
       "zeile": 288
+     },
+     {
+      "anker": "zwilling.fahrgemeinschaft",
+      "datei": "src/modules/zwillingRegler/verhalten/FahrgemeinschaftZwilling.jsx",
+      "zeile": 15
      }
     ]
    },
@@ -60883,7 +64096,7 @@
      "2026-12-07|gf|erfahrung-dunkel|gf#v3",
      "2026-12-07|gf|erfahrung-140|gf#v3"
     ],
-    "ancresDeLaVue": 103,
+    "ancresDeLaVue": 107,
     "candidates": [
      {
       "anker": "kompass-gfcockpit",
@@ -60907,7 +64120,7 @@
      "2026-12-08|teamleiter|erfahrung-dunkel|teamleiter#v3",
      "2026-12-08|teamleiter|erfahrung-140|teamleiter#v3"
     ],
-    "ancresDeLaVue": 71,
+    "ancresDeLaVue": 78,
     "candidates": [
      {
       "anker": "koord",
@@ -60918,6 +64131,11 @@
       "anker": "koord-anfragen-ungelesen",
       "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
       "zeile": 450
+     },
+     {
+      "anker": "koordination.aufgaben-nicht-gelesen",
+      "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+      "zeile": 1029
      },
      {
       "anker": "koordination.koordination.bericht-als-gelesen",
@@ -60938,6 +64156,11 @@
       "anker": "koordination.koordination.todo-pruefung-aufheben",
       "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
       "zeile": 870
+     },
+     {
+      "anker": "zwilling.koord-aufgaben",
+      "datei": "src/modules/zwillingRegler/verhalten/QmZwilling.jsx",
+      "zeile": 68
      }
     ]
    },
@@ -61088,7 +64311,7 @@
      "2026-12-07|projektmanager|erfahrung-dunkel|projektmanager#v3",
      "2026-12-07|projektmanager|erfahrung-140|projektmanager#v3"
     ],
-    "ancresDeLaVue": 610,
+    "ancresDeLaVue": 639,
     "candidates": [
      {
       "anker": "machbarkeit.projekt-ungelesen",
@@ -61166,7 +64389,7 @@
      "2026-12-07|gf|erfahrung-dunkel|gf#v3",
      "2026-12-07|projektmanager|erfahrung-dunkel|projektmanager#v3"
     ],
-    "ancresDeLaVue": 125,
+    "ancresDeLaVue": 127,
     "candidates": [
      {
       "anker": "chefin-rentab-defizit",
@@ -61220,7 +64443,7 @@
      "2026-12-07|verwaltung|erfahrung-dunkel|verwaltung#v3",
      "2026-12-07|verwaltung|erfahrung-140|verwaltung#v3"
     ],
-    "ancresDeLaVue": 152,
+    "ancresDeLaVue": 160,
     "candidates": [
      {
       "anker": "schulungen",
@@ -61296,7 +64519,7 @@
      "2026-12-09|statistiker|erfahrung-dunkel|statistiker#v3",
      "2026-12-09|statistiker|erfahrung-140|statistiker#v3"
     ],
-    "ancresDeLaVue": 125,
+    "ancresDeLaVue": 127,
     "candidates": [
      {
       "anker": "statzuord",
@@ -61336,7 +64559,7 @@
      "2026-12-08|teamleiter|erfahrung-dunkel|teamleiter#v3",
      "2026-12-08|teamleiter|erfahrung-140|teamleiter#v3"
     ],
-    "ancresDeLaVue": 71,
+    "ancresDeLaVue": 78,
     "candidates": [
      {
       "anker": "koordination.koordination.todo-nachricht",
@@ -61379,7 +64602,7 @@
      "2026-12-09|einsatzleiter|erfahrung-dunkel|einsatzleiter#v3",
      "2026-12-09|einsatzleiter|erfahrung-140|einsatzleiter#v3"
     ],
-    "ancresDeLaVue": 20,
+    "ancresDeLaVue": 29,
     "candidates": [
      {
       "anker": "best-stand",
@@ -61418,7 +64641,7 @@
      "2026-12-07|unterkunft|erfahrung-dunkel|unterkunft#v3",
      "2026-12-07|unterkunft|erfahrung-140|unterkunft#v3"
     ],
-    "ancresDeLaVue": 256,
+    "ancresDeLaVue": 259,
     "candidates": [
      {
       "anker": "unterkunft",
@@ -61495,7 +64718,7 @@
      "2026-12-08|teamleiter|erfahrung-dunkel|teamleiter#v3",
      "2026-12-08|teamleiter|erfahrung-140|teamleiter#v3"
     ],
-    "ancresDeLaVue": 71,
+    "ancresDeLaVue": 78,
     "candidates": [
      {
       "anker": "chefin-ziel-pruefen",
@@ -61521,6 +64744,11 @@
       "anker": "ziele",
       "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
       "zeile": 1370
+     },
+     {
+      "anker": "zwilling.ziele",
+      "datei": "src/modules/zwillingRegler/verhalten/ZieleZwilling.jsx",
+      "zeile": 15
      }
     ]
    }
@@ -61542,7 +64770,7 @@
      "2026-12-02|gf|veraltet|kettenRepository.vorbereiten#kontrolle",
      "2026-12-02|gf|veraltet|kettenRepository.vorbereiten#kontrolle"
     ],
-    "ancresDeLaVue": 581,
+    "ancresDeLaVue": 603,
     "candidates": [
      {
       "anker": "kette.kandidaten",
@@ -61791,7 +65019,7 @@
      "2026-11-28|projektmanager|falscher-akteur|projekteRepository.varianteAnnehmen#kontrolle",
      "2026-11-28|gf|veraltet|projekteRepository.varianteAnnehmen#kontrolle"
     ],
-    "ancresDeLaVue": 610,
+    "ancresDeLaVue": 639,
     "candidates": [
      {
       "anker": "machbarkeit.anfrage",
@@ -61844,7 +65072,7 @@
      "2026-11-28|projektmanager|passage|projekteRepository.varianteVerwerfen#kontrolle",
      "2026-11-28|qm|falscher-akteur|projekteRepository.varianteVerwerfen#kontrolle"
     ],
-    "ancresDeLaVue": 610,
+    "ancresDeLaVue": 639,
     "candidates": [
      {
       "anker": "machbarkeit.anfrage",
@@ -61897,47 +65125,47 @@
      "2026-11-26|master|veraltet|global.globalDemoDeaktivieren#kontrolle",
      "2026-11-26|master|veraltet|global.globalDemoDeaktivieren#kontrolle"
     ],
-    "ancresDeLaVue": 25,
+    "ancresDeLaVue": 29,
     "candidates": [
      {
       "anker": "dg.master-schalter",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-      "zeile": 1104
+      "zeile": 1105
      },
      {
       "anker": "master-backup-herunterladen",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-      "zeile": 1394
+      "zeile": 1395
      },
      {
       "anker": "master-backup-mois-reouvert",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-      "zeile": 1407
+      "zeile": 1408
      },
      {
       "anker": "master-backup-restaurer",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-      "zeile": 1396
+      "zeile": 1397
      },
      {
       "anker": "master-backup-rueckgaengig",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-      "zeile": 1400
+      "zeile": 1401
      },
      {
       "anker": "master-baustellen-waisen",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-      "zeile": 1517
+      "zeile": 1518
      },
      {
       "anker": "master-dashboards-zuruecksetzen",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-      "zeile": 1516
+      "zeile": 1517
      },
      {
       "anker": "master-lese-umschalter",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-      "zeile": 1266
+      "zeile": 1267
      }
     ]
    }
@@ -61950,47 +65178,47 @@
      "2026-11-26|master|veraltet|global.globalDemoAktivieren#kontrolle",
      "2026-11-26|master|veraltet|global.globalDemoAktivieren#kontrolle"
     ],
-    "ancresDeLaVue": 25,
+    "ancresDeLaVue": 29,
     "candidates": [
      {
       "anker": "dg.master-schalter",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-      "zeile": 1104
+      "zeile": 1105
      },
      {
       "anker": "master-backup-herunterladen",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-      "zeile": 1394
+      "zeile": 1395
      },
      {
       "anker": "master-backup-mois-reouvert",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-      "zeile": 1407
+      "zeile": 1408
      },
      {
       "anker": "master-backup-restaurer",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-      "zeile": 1396
+      "zeile": 1397
      },
      {
       "anker": "master-backup-rueckgaengig",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-      "zeile": 1400
+      "zeile": 1401
      },
      {
       "anker": "master-baustellen-waisen",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-      "zeile": 1517
+      "zeile": 1518
      },
      {
       "anker": "master-dashboards-zuruecksetzen",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-      "zeile": 1516
+      "zeile": 1517
      },
      {
       "anker": "master-lese-umschalter",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-      "zeile": 1266
+      "zeile": 1267
      }
     ]
    }
@@ -62002,7 +65230,7 @@
      "2026-12-10|gf|ziel-dezember|B08#woche3",
      "2026-12-10|gf|ziel-dezember|M16#woche3"
     ],
-    "ancresDeLaVue": 47,
+    "ancresDeLaVue": 50,
     "candidates": [
      {
       "anker": "tagesbericht.ablauf.meine",
@@ -62013,6 +65241,11 @@
       "anker": "tagesbericht.ablauf.meine-fehler",
       "datei": "src/modules/tagesbericht/components/MeineAblaufSchritte.jsx",
       "zeile": 92
+     },
+     {
+      "anker": "zwilling.meine-aufgaben",
+      "datei": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx",
+      "zeile": 57
      }
     ]
    }
@@ -62061,7 +65294,7 @@
      "2026-12-11|mitarbeiter|chat-lesen|material-B08-M06#woche3",
      "2026-12-13|einsatzleiter|unbest-erinnern|KW01-2027-M10#woche3"
     ],
-    "ancresDeLaVue": 287,
+    "ancresDeLaVue": 288,
     "candidates": [
      {
       "anker": "alle-mitarbeiter",
@@ -62132,7 +65365,7 @@
      "2026-11-26|mitarbeiter|veraltet|chatRepository.alsGelesen#kontrolle",
      "2026-11-26|mitarbeiter|veraltet|chatRepository.alsGelesen#kontrolle"
     ],
-    "ancresDeLaVue": 287,
+    "ancresDeLaVue": 288,
     "candidates": [
      {
       "anker": "alle-mitarbeiter",
@@ -62329,7 +65562,7 @@
      "2026-11-26|qm|falscher-akteur|projekteRepository.nachtragStatus#kontrolle",
      "2026-11-26|gf|veraltet|projekteRepository.nachtragStatus#kontrolle"
     ],
-    "ancresDeLaVue": 610,
+    "ancresDeLaVue": 639,
     "candidates": [
      {
       "anker": "chefin-nachtrag",
@@ -62382,7 +65615,7 @@
      "2026-11-29|gf|veraltet|dateienRepository.statusSetzen#kontrolle",
      "2026-11-29|gf|veraltet|dateienRepository.statusSetzen#kontrolle"
     ],
-    "ancresDeLaVue": 74
+    "ancresDeLaVue": 77
    }
   },
   "teamleiter-eskalation-aufgabe-fallige": {
@@ -62390,7 +65623,7 @@
     "gestes": [
      "2026-11-29|teamleiter|funktion|teamleiter-ueberwachung-zugewiesen#v3"
     ],
-    "ancresDeLaVue": 71,
+    "ancresDeLaVue": 78,
     "candidates": [
      {
       "anker": "teamleiter-aufgabe-kommentare",
@@ -62443,7 +65676,7 @@
      "2026-11-29|lnb|funktion|lnb-als-erhalten#v3",
      "2026-11-29|teamleiter|funktion|teamleiter-koord-cockpit#v3"
     ],
-    "ancresDeLaVue": 71,
+    "ancresDeLaVue": 78,
     "candidates": [
      {
       "anker": "koord",
@@ -62454,6 +65687,11 @@
       "anker": "koord-anfragen-ungelesen",
       "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
       "zeile": 450
+     },
+     {
+      "anker": "koordination.aufgaben-nicht-gelesen",
+      "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+      "zeile": 1029
      },
      {
       "anker": "koordination.koordination.bericht-als-gelesen",
@@ -62479,11 +65717,6 @@
       "anker": "teamleiter-aufgabe-kommentare",
       "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
       "zeile": 881
-     },
-     {
-      "anker": "teamleiter-aufgabe-loeschen",
-      "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
-      "zeile": 900
      }
     ]
    }
@@ -62496,7 +65729,7 @@
      "2026-11-26|gf|veraltet|kanalRepository.alsGelesen#kontrolle",
      "2026-11-26|gf|veraltet|kanalRepository.alsGelesen#kontrolle"
     ],
-    "ancresDeLaVue": 528,
+    "ancresDeLaVue": 534,
     "candidates": [
      {
       "anker": "ln.sakra-kanal.team",
@@ -62545,7 +65778,7 @@
      "2026-12-14|lnb|sakra-kanal|B08-KW01-2027#woche3",
      "2026-12-15|lnb|sakra-kanal|B08#woche3"
     ],
-    "ancresDeLaVue": 3
+    "ancresDeLaVue": 4
    }
   },
   "teamleiter-ueberwachung-abteilungen": {
@@ -62556,7 +65789,7 @@
      "2026-11-27|teamleiter|funktion|teamleiter-ziel-verdict-manuel#v3",
      "2026-11-27|teamleiter|funktion|teamleiter-ziel-loeschen#v3"
     ],
-    "ancresDeLaVue": 71,
+    "ancresDeLaVue": 78,
     "candidates": [
      {
       "anker": "kostenblick-abteilung",
@@ -62606,7 +65839,7 @@
     "gestes": [
      "2026-12-15|teamleiter|cockpit|M16-onboarding#woche3"
     ],
-    "ancresDeLaVue": 71,
+    "ancresDeLaVue": 78,
     "candidates": [
      {
       "anker": "teamleiter-aufgabe-kommentare",
@@ -62657,7 +65890,7 @@
      "2026-11-26|teamleiter|aufgaben-lesen|16-konten#v3",
      "2026-11-27|teamleiter|funktion|teamleiter-eskalation-aufgabe-fallige#v3"
     ],
-    "ancresDeLaVue": 71,
+    "ancresDeLaVue": 78,
     "candidates": [
      {
       "anker": "teamleiter-aufgabe-kommentare",
@@ -62720,7 +65953,14 @@
      "2026-11-29|k10-teamleiter-ueberwachung#deckung",
      "2026-12-04|k10-gf-ueberwachung#deckung"
     ],
-    "ancresDeLaVue": 71
+    "ancresDeLaVue": 78,
+    "candidates": [
+     {
+      "anker": "zwilling.ueberwachung-risiko",
+      "datei": "src/modules/zwillingRegler/verhalten/QmZwilling.jsx",
+      "zeile": 67
+     }
+    ]
    }
   },
   "unbest": {
@@ -62731,7 +65971,7 @@
      "2026-11-29|einsatzleiter|passage|rueckRepository.zuruecknehmen#kontrolle",
      "2026-11-29|lohn|falscher-akteur|rueckRepository.zuruecknehmen#kontrolle"
     ],
-    "ancresDeLaVue": 20,
+    "ancresDeLaVue": 29,
     "candidates": [
      {
       "anker": "best-stand",
@@ -62764,7 +66004,7 @@
      "2026-11-27|qm|falscher-akteur|verwaltungRepository.dokumentEndgueltigLoeschen#kontrolle",
      "2026-11-27|gf|veraltet|verwaltungRepository.dokumentEndgueltigLoeschen#kontrolle"
     ],
-    "ancresDeLaVue": 152,
+    "ancresDeLaVue": 160,
     "candidates": [
      {
       "anker": "verwaltung-dokument-entfernen-retour",
@@ -62815,7 +66055,7 @@
      "2026-12-10|mitarbeiter|vorschuss-antrag|M09#woche3",
      "2026-12-14|mitarbeiter|vorschuss-lesen|M09#woche3"
     ],
-    "ancresDeLaVue": 219,
+    "ancresDeLaVue": 230,
     "candidates": [
      {
       "anker": "antraege-alt-tausch-vorschuss",
@@ -62880,6 +66120,39 @@
       "anker": "lohn.buero.offen-nach-abschluss-summe",
       "datei": "src/modules/lohn/components/BueroTab.jsx",
       "zeile": 883
+     }
+    ]
+   }
+  },
+  "zwilling.vorhersage-festhalten": {
+   "diagnose": {
+    "gestes": [
+     "2026-11-30|gf|passage|vorhersageRepository.festhalten#kontrolle",
+     "2026-11-30|teamleiter|falscher-akteur|vorhersageRepository.festhalten#kontrolle",
+     "2026-11-30|gf|veraltet|vorhersageRepository.festhalten#kontrolle",
+     "2026-11-30|gf|veraltet|vorhersageRepository.festhalten#kontrolle"
+    ],
+    "ancresDeLaVue": 29,
+    "candidates": [
+     {
+      "anker": "zwilling.diagnose-vorhersage",
+      "datei": "src/modules/zwillingRegler/verhalten/DiagnoseZwilling.jsx",
+      "zeile": 63
+     },
+     {
+      "anker": "zwilling.befund",
+      "datei": "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx",
+      "zeile": 123
+     },
+     {
+      "anker": "zwilling.befund-zeile",
+      "datei": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx",
+      "zeile": 95
+     },
+     {
+      "anker": "zwilling.diagnose",
+      "datei": "src/modules/zwillingRegler/verhalten/DiagnoseZwilling.jsx",
+      "zeile": 75
      }
     ]
    }

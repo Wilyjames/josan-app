@@ -9,7 +9,7 @@
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { ART, befundZeile, traegerText, ursacheText, sortieren } from "../etape6/kontrolle.js";
-import { nachSchritt } from "./zahl.js";
+import { nachSchritt } from "./zahl.js"; import { befundeNachEngpass } from "../q2rest/engpassFuehrt.js";   // Z1 N3 ligne 24
 import { Zp, ZpKarte, ZpKopf, ZpZahlen, ZpZahl, ZpListe, ZpZeile, ZpStatus, ZpAktion, ZpLeer, ZpFehler } from "./Teile.jsx";
 
 const ZEIGEN = 4;
@@ -22,7 +22,7 @@ function Schritt({ s, erst }) {
       meta={`${s.name} · ${tt("Schritt")} ${s.nr}/${s.anzahl} · ${tt("Träger")}: ${tt(traegerText(s.traeger))}`}
       mehr={(
         <>
-          <div className="zp-chips">{s.arten.map((b) => <ZpStatus key={b.art} stand={(ART[b.art] || ART.uebersprungen).ton}>{tt(befundZeile(b))}</ZpStatus>)}
+          <div className="zp-chips">{s.arten.map((b) => <ZpStatus key={b.art} stand={(ART[b.art] || ART.uebersprungen).ton}>{tt(befundZeile(b))}</ZpStatus>)}{s.engpass ? <ZpStatus stand="warn">{tt("Engpass zuerst")}</ZpStatus> : null}
             {s.ursachen.length ? <ZpAktion art="leise" aria-expanded={auf} aria-controls={id} data-geste="warum" onClick={() => setAuf(!auf)}>{tt(auf ? "Weniger" : "Warum?")}</ZpAktion> : null}</div>
           {auf ? <ol className="zp-ursachen" id={id} aria-label={tt("Ursachenkette")}>{s.ursachen.map((u, i) => <li key={i} data-ursache={u.art}>{tt(ursacheText(u))}</li>)}</ol> : null}
         </>
@@ -31,10 +31,10 @@ function Schritt({ s, erst }) {
 }
 
 /** `d` : la réponse lue (null = en cours) ; `laden` : relire. */
-export default function KontrollePremium({ d, laden }) {
+export default function KontrollePremium({ d, laden, glied = null }) {   // glied : Z1 N3 ligne 24 (goulot du Leitstand ; null = l'ordre d'hier)
   const [alle, setAlle] = useState(false);
   const befunde = d && !d.fehler ? sortieren(d.befunde) : [];
-  const schritte = nachSchritt(befunde);
+  const schritte = befundeNachEngpass(nachSchritt(befunde), glied);   // N3 ligne 24 : AUS / sans goulot → nachSchritt d'hier
   const n = (art) => befunde.filter((b) => b.art === art).length;
   const sicht = alle ? schritte : schritte.slice(0, ZEIGEN);
   return (

@@ -75,3 +75,7 @@ export function useServerFakten(an = true) {
   const s = zustandStand();
   return s && Array.isArray(s.fakten) ? s : null;
 }
+
+/** Z1 · Zeile 201 (13.12) : la même lecture partagée (même cache) pour « Was wäre wenn? » de la bande — lue au clic seulement. */
+export const conceptPlanHolen = (heute = berlinTag(new Date())) => holen(heute);
+export const conceptPlanCache = () => CACHE.daten;

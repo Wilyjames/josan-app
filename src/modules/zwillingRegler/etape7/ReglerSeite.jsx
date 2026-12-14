@@ -155,8 +155,8 @@ export function ReglerKarte({ porten = null, offenStart = false } = {}) {
 
 /** Le panneau plein écran. `start` / `tabStart` : bancs et captures. */
 export function ReglerPanel({ porten = null, schliessen = () => {}, start = null, tabStart = "ziele", zielStart = null, autonomieStart = null, seite = false, kette = null } = {}) {
-  const P = useMemo(() => porten || reglerPorten(), [porten]);
-  const [daten, setDaten] = useState(start);
+  const P = useMemo(() => uebungsPorten(porten || reglerPorten()), [porten]);   // Q10 : dans l'Übungswelt du tutoriel, rien n'est annehmbar (leitstand/uebungswelt.js ; clé éteinte : P lui-même)
+  const [daten, setDaten] = useState(() => (P.uebung ? ohneRechte(start) : start));
   const [tab, setTab] = useState(tabStart);
   const [meldung, setMeldung] = useState(null);
   const [fristStart, setFristStart] = useState(null);   // Z1 (13.12) : « Frist einstellen » depuis l'onglet Glieder
@@ -174,11 +174,11 @@ export function ReglerPanel({ porten = null, schliessen = () => {}, start = null
   }, [schliessen, seite]);
   const ok = daten && !daten.fehler;
   const melden = (r, gutText) => setMeldung(r && r.fehler ? { fehler: true, text: tt(refusText(r)) } : { fehler: false, text: tt(gutText) });
-  const TABS = [["ziele", "Ziele"], ...(leitstandAn() ? [["glieder", "Glieder"]] : []), ...(fristenWirkenAn() ? [["fristen", "Fristen"]] : []), ["szenarien", "Szenarien"], ...(leitstandAn() ? [["vergleich", "Vergleich"]] : []), ["autonomie", "Selbstständigkeit"], ["uebersicht", "Übersicht"], ["verlauf", conceptResteAn() ? "Dossier" : "Verlauf"]];   // Z1 (13.12) : Glieder et Vergleich sous zwilling:leitstand_voll_1213, Fristen sous zwilling:fristen_wirken_1213 (AUS : les cinq onglets d'hier)
+  const TABS = [["ziele", "Ziele"], ...(leitstandAn() ? [["glieder", "Glieder"]] : []), ...(fristenWirkenAn() ? [["fristen", "Fristen"]] : []), ["szenarien", "Szenarien"], ...(leitstandAn() ? [["vergleich", "Vergleich"]] : []), ["autonomie", "Selbstständigkeit"], ["uebersicht", "Übersicht"], ["verlauf", conceptResteAn() ? "Dossier" : "Verlauf"], ...(q6An() ? [["einstellen", "Einstellen"]] : []), ...(schwellenAn() ? [["schwellen", "Schwellen"]] : [])];   // Q6 (13.12) : « Einstellen » sous zwilling:q6_konzept_1213   // Z1 (13.12) : Glieder et Vergleich sous zwilling:leitstand_voll_1213, Fristen sous zwilling:fristen_wirken_1213 (AUS : les cinq onglets d'hier)
   return (
     <div className="tb-modul zrg-ueber" data-design="ja" data-anker="zwilling.regler" {...(seite ? { "data-seite": "" } : {})} onMouseDown={(e) => { if (!seite && e.target === e.currentTarget) schliessen(); }}>{conceptResteAn() ? <ReglerBreit /> : null}
       <style>{CSS}</style>
-      <div className="zrg-panel" {...(seite ? { role: "region" } : { role: "dialog", "aria-modal": "true" })} aria-labelledby="zrg-titel" tabIndex={-1} ref={ref}>
+      <div className="zrg-panel" {...(seite && (tab === "glieder" || tab === "vergleich") && leitstandAn() ? { "data-breit": "", style: { maxWidth: "none" } } : {})} {...(seite ? { role: "region" } : { role: "dialog", "aria-modal": "true" })} aria-labelledby="zrg-titel" tabIndex={-1} ref={ref}>
         <header className="zrg-kopf">
           <div className="zrg-kopf-zeile">
             <div><h2 id="zrg-titel">{tt(RG_TITEL)}</h2><p>{tt(RG_SATZ)}</p></div>
@@ -196,10 +196,12 @@ export function ReglerPanel({ porten = null, schliessen = () => {}, start = null
           {daten && daten.fehler ? <Wahl p={FehlerPremium} a={FehlerHeute} daten={daten} laden={laden} /> : null}
           {ok && tab === "ziele" ? <Wahl p={ZielePremium} a={Ziele} daten={daten} P={P} melden={melden} neu={laden} zielStart={zielStart} kette={kette} /> : null}
           {ok && tab === "szenarien" ? <Wahl p={SzenarienPremium} a={Szenarien} daten={daten} P={P} melden={melden} neu={laden} /> : null}
-          {ok && tab === "autonomie" ? <Wahl p={AutonomiePremium} a={Autonomie} P={P} melden={melden} start={autonomieStart} /> : null}
-          {ok && tab === "uebersicht" ? <Wahl p={UebersichtPremium} a={Uebersicht} daten={daten} /> : null}
+          {ok && tab === "autonomie" ? <Wahl p={AutonomiePremium} a={Autonomie} P={P} melden={melden} start={P.uebung ? ohneRechte(autonomieStart) : autonomieStart} /> : null}
+          {ok && tab === "uebersicht" ? <Wahl p={UebersichtPremium} a={Uebersicht} daten={daten} /> : null}{ok && tab === "uebersicht" && eineSeiteAn() ? <EineSeite daten={daten} P={P} melden={melden} neu={laden} zuTab={(k) => { setTab(k); setMeldung(null); }} /> : null}{ok && tab === "uebersicht" && eineSeiteAn() ? <SollZiele daten={daten} melden={melden} /> : null}{ok && tab === "uebersicht" && erweitertAn() ? <NetzErweitert /> : null}{/* Z1 E8 (13.12) : « Erweitert », les réglages du Netz (zwilling:eine_seite_rueckbau_1213 ; AUS : rien) */}
+          {ok && tab === "schwellen" && schwellenAn() ? <SchwellenVorschlaege daten={daten} P={P} melden={melden} neu={laden} /> : null}{/* N3 · Q2 reste (13.12), point 3 : n3:q2_reste_1213 — AUS : ni onglet ni lecture */}
+          {ok && tab === "einstellen" && q6An() ? <EinstellenPremium daten={daten} P={P} melden={melden} neu={laden} zuTab={(k) => { setTab(k); setMeldung(null); }} /> : null}
           {ok && tab === "verlauf" ? (conceptResteAn() ? <DossierWahl ersatz={daten.verlauf || []} ziele={daten.ziele || []} heute={daten.tag || null} /> : <Wahl p={VerlaufPremium} a={Verlauf} liste={daten.verlauf || []} ziele={daten.ziele || []} heute={daten.tag || null} />) : null}
-          {ok && tab === "glieder" && leitstandAn() ? <Wahl p={GliederPremium} a={GliederTab} daten={daten} zuFrist={(f) => { setFristStart(f); setTab(fristenWirkenAn() ? "fristen" : "glieder"); }} /> : null}{ok && tab === "fristen" && fristenWirkenAn() ? <Wahl p={FristenPremium} a={FristenTab} key={fristStart ? `${fristStart.art}:${fristStart.element}` : "f"} daten={daten} P={P} melden={melden} neu={laden} start={fristStart} /> : null}{ok && tab === "vergleich" && leitstandAn() ? <Wahl p={VergleichPremium} a={VergleichTab} daten={daten} P={P} /> : null}
+          {ok && tab === "glieder" && leitstandAn() ? <Wahl p={GliederPremium} a={GliederTab} daten={daten} zuFrist={(f) => { setFristStart(f); setTab(fristenWirkenAn() ? "fristen" : "glieder"); }} /> : null}{ok && tab === "fristen" && fristenWirkenAn() ? <Wahl p={FristenPremium} a={FristenTab} key={fristStart ? `${fristStart.art}:${fristStart.element}` : "f"} daten={daten} P={P} melden={melden} neu={laden} start={fristStart} /> : null}{ok && tab === "vergleich" && leitstandAn() ? <Wahl p={VergleichPremium} a={VergleichTab} daten={daten} P={P} neu={laden} /> : null}
         </div>
       </div>
     </div>
@@ -395,7 +397,7 @@ function Szenarien({ daten, P, melden, neu }) {
                 {!s.angenommen_am && !s.verworfen_am ? (
                   <div className="zrg-reihe">
                     {(s.meins || darf) ? <button type="button" className="zrg-knopf" disabled={laeuft} onClick={async () => { const r = await P.verwerfen(s.id); melden(r, "Verworfen."); if (!r.fehler) await neu(); }}>{tt("Verwerfen")}</button> : null}
-                    {darf && s.modus === "entwurf" ? <button type="button" className="zrg-knopf" data-haupt="" disabled={laeuft} onClick={async () => { const r = await P.annehmen(s.id); melden(r, "Übernommen — genau wie durchgespielt."); if (!r.fehler) await neu(); }}>{tt("Übernehmen")}</button> : null}
+                    {darf && s.modus === "entwurf" && !q6UebernehmenArt(s.art) ? <button type="button" className="zrg-knopf" data-haupt="" disabled={laeuft} onClick={async () => { const r = await P.annehmen(s.id); melden(r, "Übernommen — genau wie durchgespielt."); if (!r.fehler) await neu(); }}>{tt("Übernehmen")}</button> : null}
                   </div>
                 ) : null}
               </li>
@@ -415,6 +417,7 @@ function Autonomie({ P, melden, start }) {
   const [laeuft, setLaeuft] = useState(null);
   const holen = useCallback(async () => setD(await P.autonomieLesen()), [P]);
   const netz = useNetzStufen();   // Z1 (13.12) : zwilling:leitstand_voll_1213 — l'échelle du Netz reprise (AUS : null, rien ne change)
+  const s5 = useStufe5();   // Z1 A5 (13.12) : zwilling:stufe5_1213 — les lignes à seuil (AUS : null, rien n'est lu)
   useEffect(() => { if (!start) holen(); }, [holen, start]);
   const zeilen = useMemo(() => (d && !d.fehler ? d.zeilen : []), [d]);
   const gefiltert = useMemo(() => { const q = norm(suche).trim(); return zeilen.filter((z) => (!stufe || z.stufe === stufe) && (!q || norm(`${z.e} ${z.b} ${z.m}`).includes(q))); }, [zeilen, suche, stufe]);
@@ -434,24 +437,25 @@ function Autonomie({ P, melden, start }) {
       </ul>
       <input className="zrg-eingabe" type="text" inputMode="search" value={suche} onChange={(e) => setSuche(e.target.value)} placeholder={tt("Suchen: Eintrag, Bildschirm, Modul …")} aria-label={tt("Suchen")} />
       <ul className="zrg-chips" aria-label={tt("Filter")}>
-        {[0, 1, 2, 3, 4].map((n) => <li key={n}><button type="button" className="zrg-chip" aria-pressed={stufe === n} onClick={() => setStufe(n)}>{n ? `${tt("Stufe")} ${n}` : tt("Alle")}<small>{n ? zeilen.filter((z) => z.stufe === n).length : zeilen.length}</small></button></li>)}
+        {[0, 1, 2, 3, 4, ...(s5 ? [5] : [])].map((n) => <li key={n}><button type="button" className="zrg-chip" aria-pressed={stufe === n} onClick={() => setStufe(n)}>{n ? `${tt("Stufe")} ${n}` : tt("Alle")}<small>{n ? zeilen.filter((z) => z.stufe === n).length : zeilen.length}</small></button></li>)}
       </ul>
       <ul className="zrg-liste">
         {gefiltert.slice(0, anzahl).map((z) => (
           <li key={z.id} className="zrg-zeile" data-autonomie={z.id}>
             <div className="zrg-oben">
-              <span className="zrg-marke" data-ton="info">{tt("Stufe")} {z.stufe} · {tt(STUFEN[z.stufe - 1].name)}</span>
+              <span className="zrg-marke" data-ton="info">{s5 && z.stufe === 5 ? tt(STUFE5_MARKE) : <>{tt("Stufe")} {z.stufe} · {tt(STUFEN[z.stufe - 1].name)}</>}</span>
               {z.grenze < 4 ? <span className="zrg-marke" data-ton="warn">{tt("Grenze")} {z.grenze}</span> : null}
               <span className="zrg-meta">{z.m}{z.b ? ` · ${z.b}` : ""}</span>
             </div>
             <h4>{z.e}</h4>
             <span className="zrg-meta">{tt("Verlauf 4 Wochen")}: {z.verlauf.ausgefuehrt} {tt("ausgeführt")} · {z.verlauf.korrigiert} {tt("korrigiert")} · {z.verlauf.fehler} {tt("Fehler")}</span>
             {netz && netz[z.id] ? <NetzStufe e={netz[z.id]} /> : null}
+            <Stufe5Zeile z={z} s5={s5} melden={melden} nachher={holen} nurLesen={!!P.uebung} />
             {darf ? (
               <ul className="zrg-chips zrg-stufen" aria-label={tt("Stufe wählen")}>
                 {[1, 2, 3, 4, 5].map((n) => (
-                  <li key={n}><button type="button" className="zrg-chip" aria-pressed={z.stufe === n} disabled={laeuft === z.id || n === 5 || n > z.grenze || (n > 2 && n > z.stufe && n > z.verlauf.erlaubt)} title={laeuft === z.id ? undefined : n === 5 ? tt("Stufe 5 kommt später.") : n > z.grenze ? tt("Für diese Zeile ist die Obergrenze erreicht.") : (n > 2 && n > z.stufe && n > z.verlauf.erlaubt) ? tt("Erst nach ausreichend Verlauf auf der Stufe darunter.") : undefined}
-                    onClick={() => setze(z, n)}>{n}{n === 5 ? <small>{tt("bald")}</small> : null}</button></li>
+                  <li key={n}><button type="button" className="zrg-chip" aria-pressed={z.stufe === n} disabled={laeuft === z.id || (n === 5 ? !stufe5Frei(s5, z) : n > z.grenze || (n > 2 && n > z.stufe && n > z.verlauf.erlaubt))} title={laeuft === z.id ? undefined : n === 5 ? tt(stufe5Frei(s5, z) || (s5 && z.stufe === 5) ? STUFE5_MARKE : s5 && s5.je[z.id] ? "Erst Stufe 4 mit ausreichend Verlauf, dann die Grenzen festlegen." : "Stufe 5 kommt später.") : n > z.grenze ? tt("Für diese Zeile ist die Obergrenze erreicht.") : (n > 2 && n > z.stufe && n > z.verlauf.erlaubt) ? tt("Erst nach ausreichend Verlauf auf der Stufe darunter.") : undefined}
+                    onClick={() => setze(z, n)}>{n}{n === 5 && !(s5 && s5.je[z.id]) ? <small>{tt("bald")}</small> : null}</button></li>
                 ))}
               </ul>
             ) : null}
@@ -507,6 +511,9 @@ export default ReglerKarte;
  *  Clé zwilling:regler_1213 éteinte : null. Le serveur garde ses propres portes (zwilling_regler_garde). */
 export function ReglerAnsicht(props = {}) {
   if (!reglerAn()) return null;
-  return <ReglerPanel {...props} seite />;
+  return <ReglerPanel {...simAbsichtNehmen()} {...props} seite />;   /* Q6 l.87 : « Et si ? » depuis un écran ouvre « Szenarien » (AUS : {}) */
 }
-import { leitstandAn, fristenWirkenAn } from "../leitstand/schalter.js"; import { FristenTab, GliederTab, VergleichTab } from "../leitstand/ReglerVoll.jsx"; import { useNetzStufen, NetzStufe } from "../leitstand/NetzStufe.jsx";   // Z1 corrections après l'audit (13.12) — import en bas
+import { leitstandAn, fristenWirkenAn } from "../leitstand/schalter.js"; import { uebungsPorten, ohneRechte } from "../leitstand/uebungswelt.js"; import { FristenTab, GliederTab, VergleichTab } from "../leitstand/ReglerVoll.jsx"; import { useNetzStufen, NetzStufe } from "../leitstand/NetzStufe.jsx";   // Z1 corrections après l'audit (13.12) — import en bas
+import { q6An } from "../q6/schalter.js"; import EinstellenPremium from "../q6/Einstellen.jsx"; import { simAbsichtNehmen } from "../q6/simAbsicht.js"; import { q6UebernehmenArt } from "../q6/weitere.js"; import { eineSeiteAn } from "../eineSeite/eineSeite.js"; import EineSeite from "../eineSeite/EineSeite.jsx"; import SollZiele from "../eineSeite/SollZiele.jsx"; import { erweitertAn } from "../eineSeiteRueckbau/schalter.js"; import NetzErweitert from "../eineSeiteRueckbau/Erweitert.jsx";   // HF1 ligne 13 (13.12) : Soll des objectifs de profil et des conditions, même clé   // Z1 · Q6 (13.12) : l'onglet « Einstellen » (≤ 3 réglages par profil)
+import { schwellenAn } from "../q2rest/schwellenVorschlag.js"; import SchwellenVorschlaege from "../q2rest/SchwellenVorschlaege.jsx";   // N3 · Q2 reste (13.12), point 3 : « Vorgeschlagene Schwellen » (clé n3:q2_reste_1213)
+import { Stufe5Zeile } from "../stufe5/Stufe5Zeile.jsx"; import { useStufe5, stufe5Frei } from "../stufe5/useStufe5.js"; import { STUFE5_MARKE } from "../stufe5/stand.js";   // Z1 A5 (13.12) : Stufe 5 sous zwilling:stufe5_1213 (AUS : rien de lu, la marche 5 « bald » comme hier) — import en bas

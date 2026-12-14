@@ -30,6 +30,7 @@ import { endbedingungZeile } from "../zwillingSchrittEnde.js";   // lot T1 (M10 
 import { zwillingRejeuGlobalAn, rejeuGlobalSchritte, globalEinheiten, globalZeilen, grenzenZeilen, rollenZeilen, ablaufZeile, GLOBAL_TEXT } from "../rejeuGlobal.js";
 import { globalRechnenNetz, globalRechnerSchliessen, globalRunde } from "../../zwillingRechner/rejeuGlobalRechner.js";   // G1-bis : dans son Worker (hier : globalRechnen, sur le fil)
 import { prozent } from "../steuerungTempo.js";
+import VerlaufAbdeckung, { nachgespieltSatz } from "./VerlaufAbdeckung.jsx";   // Z1 V394 (13.12) : clé zwilling:verlauf_ehrlich_1213 (AUS : rien, la phrase d'hier)
 import LinienIcon from "../../gemeinsam/LinienIcon.jsx";   // M10-V5 (décision 66) : en-tête premium sous G2 AN
 import { netzLinienAn, netzIc } from "../netzLinien.jsx";   // M9 (05.12) lot E : les emoji → icônes au trait sous netz:audit_bild_1205 (AUS : l'octet d'hier)
 
@@ -179,7 +180,7 @@ export default function NetzRegelTest({ modelle = [], funktionen = [], verlaufRe
     const r = rejeuErgebnis(plan, ra, rn, hv);
     lauf.current = null; setRechnet(null);
     setSim({ schluessel, a, r });
-    setGrund((g) => g || grundVorschlag(a)); setMeldung({ fehler: false, text: tt(R.simuliert) });
+    setGrund((g) => g || grundVorschlag(a)); setMeldung({ fehler: false, text: tt(nachgespieltSatz(verlauf, R.simuliert)) });
   };
   // M10 (04.12) lot G1 « rejeu global » : TOUT le réseau rejoué avec le réglage (jumeau rapide, rejeuGlobal.js) — G1-bis : dans le
   // Web Worker du rejeu global (globalRechnenNetz ; sans Worker : par tranches sur le fil) ; la barre seule se redessine ; « Abbrechen » : rien n'est gardé.
@@ -216,7 +217,7 @@ export default function NetzRegelTest({ modelle = [], funktionen = [], verlaufRe
     startTransition(() => {
       setRechnet(null);
       setSim({ schluessel, a, r: x.wert, ms: x.ms, worker: !!x.worker });
-      if (x.wert && !x.wert.fehler) { setGrund((g) => g || grundVorschlag(a)); setMeldung({ fehler: false, text: tt(R.simuliert) }); }
+      if (x.wert && !x.wert.fehler) { setGrund((g) => g || grundVorschlag(a)); setMeldung({ fehler: false, text: tt(nachgespieltSatz(verlauf, R.simuliert)) }); }
     });
   };
   const abbrechenGlobal = () => {
@@ -334,6 +335,7 @@ export default function NetzRegelTest({ modelle = [], funktionen = [], verlaufRe
         {gesperrt ? <p className="tb-fehler" data-regel-gesperrt="">{tt(gesperrt)}</p> : null}
         {verlauf === undefined ? <p className="tb-hinweis" data-regel-laedt="">{tt("Bitte warten …")}</p> : null}
         {verlauf === null ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-regel-nicht-gelesen="verlauf">{tt(R.nicht_gelesen)}</p> : null}
+        {verlauf ? <VerlaufAbdeckung verlauf={verlauf} /> : null}{/* Z1 V394 (13.12) : « Verlauf: n von 4 Wochen » — clé zwilling:verlauf_ehrlich_1213 (AUS : null) */}
         {form.quelle !== "hand" ? <p style={P.text} data-regel-quelle={form.quelle}>
           {ketteTeil || glob ? <span style={V5_KOPF.stark}>{tt(form.quelle === "lernen" ? "Vorschlag aus der Messung" : "Vorschlag: Entlastung Einsatzleitung")}</span>
             : <b>{tt(form.quelle === "lernen" ? "Vorschlag aus der Messung" : "Vorschlag: Entlastung Einsatzleitung")}</b>}{beleg ? ` — ${tt(beleg)}` : ""}</p> : null}

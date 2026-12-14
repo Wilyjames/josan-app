@@ -163,6 +163,7 @@ export default function TrackerLos({ los = {}, t, rang = 0, param = {}, darf = f
         {KPI.filter(([id]) => KPI_KERN.includes(id)).map(([id, label, f]) => <div key={id} className="trk-kachel" data-testid={`trl-kpi-${id}`}><div className="trk-k-label">{tt(label)}</div><div className="trk-k-wert">{f(k)}</div>{id === "restAnteil" && <div className="trk-k-unter" data-testid="trl-kpi-status"><St s={k.status} /></div>}</div>)}
       </div>
       <div className="fns trl-meta" data-testid="trl-kpi-meta">{KPI.filter(([id]) => !KPI_KERN.includes(id) && id !== "status").map(([id, label, f]) => <span key={id} data-testid={`trl-kpi-${id}`}>{tt(label)} <b className="tnum">{f(k)}</b></span>)}</div>
+      {k.prognoseVerlauf ? <div className="fns" role="note" data-verlauf-ehrlich={k.prognoseVerlauf.ln ? "zu_wenig" : "kein"} data-testid="trl-verlauf">{tt(k.prognoseVerlauf.text)}</div> : null}{/* Z1 V394 (13.12) : clé zwilling:verlauf_ehrlich_1213 (AUS : rien) */}
 
       {premium ? <PositionenPremium t={t} param={param} anzeigeNr={anzeigeNr} /> : (
       <div className="table-scroll">

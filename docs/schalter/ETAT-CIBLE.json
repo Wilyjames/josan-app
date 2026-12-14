@@ -3116,83 +3116,13 @@
   },
   {
    "quelle": "read_from",
-   "cle": "fix:nur_hauptprofil_1213",
-   "prod": null,
-   "staging": null,
-   "valeur_ein": "an",
-   "fiche": "docs/schalter/fix-nur-hauptprofil-1213.md",
-   "migration": "20261213121300_zwilling_nur_hauptprofil.sql",
-   "bemerkung": "13.12 (rouge-t1, couverture T12) : garde lue par 20261213121300_zwilling_nur_hauptprofil.sql, entrée ajoutée à l’état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). La migration ne s’ouvre que sur « an » ; non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici."
-  },
-  {
-   "quelle": "read_from",
-   "cle": "zwilling:ablauf_kontrolle_1213",
-   "prod": null,
-   "staging": null,
-   "valeur_ein": "an",
-   "fiche": "docs/schalter/zwilling-ablauf-kontrolle-1213.md",
-   "migration": "20261213080000_zwilling_ablauf_kontrolle.sql",
-   "bemerkung": "13.12 (rouge-t1, couverture T12) : garde lue par 20261213080000_zwilling_ablauf_kontrolle.sql, entrée ajoutée à l’état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). État annoncé par la fiche : « AUS par défaut » — non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici."
-  },
-  {
-   "quelle": "read_from",
-   "cle": "zwilling:ein_zustand_1213",
-   "prod": null,
-   "staging": null,
-   "valeur_ein": "an",
-   "fiche": "docs/schalter/zwilling-ein-zustand-1213.md",
-   "migration": "20261213050000_zwilling_ein_zustand.sql",
-   "bemerkung": "13.12 (rouge-t1, couverture T12) : garde lue par 20261213050000_zwilling_ein_zustand.sql, entrée ajoutée à l’état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). État annoncé par la fiche : « AUS par défaut » — non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici."
-  },
-  {
-   "quelle": "read_from",
-   "cle": "zwilling:katalog_verteilung_1213",
-   "prod": null,
-   "staging": null,
-   "valeur_ein": "an",
-   "fiche": "docs/schalter/zwilling-katalog-verteilung-1213.md",
-   "migration": "20261213030000_zwilling_katalog_verteilung.sql",
-   "bemerkung": "13.12 (rouge-t1, couverture T12) : garde lue par 20261213030000_zwilling_katalog_verteilung.sql, entrée ajoutée à l’état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). État annoncé par la fiche : « AUS par défaut » — non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici."
-  },
-  {
-   "quelle": "read_from",
-   "cle": "zwilling:regler_1213",
-   "prod": null,
-   "staging": null,
-   "valeur_ein": "an",
-   "fiche": "docs/schalter/zwilling-regler-1213.md",
-   "migration": "20261213090000_zwilling_regler.sql",
-   "bemerkung": "13.12 (rouge-t1, couverture T12) : garde lue par 20261213090000_zwilling_regler.sql, entrée ajoutée à l’état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). État annoncé par la fiche : « AUS par défaut » — non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici."
-  },
-  {
-   "quelle": "read_from",
-   "cle": "zwilling:schliessen_katalog_1213",
-   "prod": null,
-   "staging": null,
-   "valeur_ein": "an",
-   "fiche": "docs/schalter/zwilling-schliessen-katalog-1213.md",
-   "migration": "20261213100000_zwilling_schliessen.sql",
-   "bemerkung": "13.12 (rouge-t1, couverture T12) : garde lue par 20261213100000_zwilling_schliessen.sql, entrée ajoutée à l’état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). État annoncé par la fiche : « AUS par défaut » — non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici."
-  },
-  {
-   "quelle": "read_from",
-   "cle": "zwilling:stundenkette_1213",
-   "prod": null,
-   "staging": null,
-   "valeur_ein": "an",
-   "fiche": "docs/schalter/zwilling-stundenkette-1213.md",
-   "migration": "20261213060000_zwilling_soll.sql",
-   "bemerkung": "13.12 (rouge-t1, couverture T12) : garde lue par 20261213060000_zwilling_soll.sql, entrée ajoutée à l’état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). État annoncé par la fiche : « AUS par défaut » — non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici."
-  },
-  {
-   "quelle": "read_from",
    "cle": "business:bg_unfallanzeige_frist_1213",
    "prod": null,
    "staging": null,
    "valeur_ein": "an",
    "fiche": "docs/schalter/business-bg-unfallanzeige-frist-1213.md",
    "migration": "20261213200200_n3_bg_frist.sql",
-   "bemerkung": "13.12 (rouge-t1, couverture T12) : garde lue par 20261213200200_n3_bg_frist.sql, entrée ajoutée à l’état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). État annoncé par la fiche : « AUS » par défaut — non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici."
+   "bemerkung": "13.12 (rouge-t4, couverture T12) : garde lue par 20261213200200_n3_bg_frist.sql, entrée ajoutée à l'état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). Non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici."
   },
   {
    "quelle": "read_from",
@@ -3202,7 +3132,7 @@
    "valeur_ein": "an",
    "fiche": "docs/schalter/business-lv-alarm-server-1213.md",
    "migration": "20261213200000_n3_lv_verbrauch_server.sql",
-   "bemerkung": "13.12 (rouge-t1, couverture T12) : garde lue par 20261213200000_n3_lv_verbrauch_server.sql, entrée ajoutée à l’état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). État annoncé par la fiche : « AUS » par défaut — non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici."
+   "bemerkung": "13.12 (rouge-t4, couverture T12) : garde lue par 20261213200000_n3_lv_verbrauch_server.sql, entrée ajoutée à l'état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). Non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici."
   },
   {
    "quelle": "read_from",
@@ -3212,57 +3142,17 @@
    "valeur_ein": "an",
    "fiche": "docs/schalter/fix-glocke-prioritaet-zusage-au-1213.md",
    "migration": "20261213200300_n3_au_prioritaet.sql",
-   "bemerkung": "13.12 (rouge-t1, couverture T12) : garde lue par 20261213200300_n3_au_prioritaet.sql, entrée ajoutée à l’état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). État annoncé par la fiche : « AUS » par défaut — non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici."
+   "bemerkung": "13.12 (rouge-t4, couverture T12) : garde lue par 20261213200300_n3_au_prioritaet.sql, entrée ajoutée à l'état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). Non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici."
   },
   {
    "quelle": "read_from",
-   "cle": "zwilling:alle_sinne_1213",
+   "cle": "fix:nur_hauptprofil_1213",
    "prod": null,
    "staging": null,
    "valeur_ein": "an",
-   "fiche": "docs/schalter/zwilling-alle-sinne-1213.md",
-   "migration": "20261213120000_zwilling_alle_sinne.sql",
-   "bemerkung": "13.12 (rouge-t1, couverture T12) : garde lue par 20261213120000_zwilling_alle_sinne.sql, entrée ajoutée à l’état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). État annoncé par la fiche : « AUS » par défaut — non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici."
-  },
-  {
-   "quelle": "read_from",
-   "cle": "zwilling:alt_rueckbau_1213",
-   "prod": null,
-   "staging": null,
-   "valeur_ein": "an",
-   "fiche": "docs/schalter/zwilling-alt-rueckbau-1213.md",
-   "migration": "20261213110000_zwilling_katalog_ueberall.sql",
-   "bemerkung": "13.12 (rouge-t1, couverture T12) : garde lue par 20261213110000_zwilling_katalog_ueberall.sql (et 20261213110500_zwilling_ausfall.sql), entrée ajoutée à l’état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). État annoncé par la fiche : « AUS » par défaut — non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici."
-  },
-  {
-   "quelle": "read_from",
-   "cle": "zwilling:fristen_wirken_1213",
-   "prod": null,
-   "staging": null,
-   "valeur_ein": "an",
-   "fiche": "docs/schalter/zwilling-fristen-wirken-1213.md",
-   "migration": "20261213140000_zwilling_leitstand_voll.sql",
-   "bemerkung": "13.12 (rouge-t1, couverture T12) : garde lue par 20261213140000_zwilling_leitstand_voll.sql, entrée ajoutée à l’état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). État annoncé par la fiche : « AUS » par défaut — non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici."
-  },
-  {
-   "quelle": "read_from",
-   "cle": "zwilling:katalog_ueberall_1213",
-   "prod": null,
-   "staging": null,
-   "valeur_ein": "an",
-   "fiche": "docs/schalter/zwilling-katalog-ueberall-1213.md",
-   "migration": "20261213110000_zwilling_katalog_ueberall.sql",
-   "bemerkung": "13.12 (rouge-t1, couverture T12) : garde lue par 20261213110000_zwilling_katalog_ueberall.sql, entrée ajoutée à l’état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). État annoncé par la fiche : « AUS » par défaut — non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici."
-  },
-  {
-   "quelle": "read_from",
-   "cle": "zwilling:leitstand_voll_1213",
-   "prod": null,
-   "staging": null,
-   "valeur_ein": "an",
-   "fiche": "docs/schalter/zwilling-leitstand-voll-1213.md",
-   "migration": "20261213140000_zwilling_leitstand_voll.sql",
-   "bemerkung": "13.12 (rouge-t1, couverture T12) : garde lue par 20261213140000_zwilling_leitstand_voll.sql, entrée ajoutée à l’état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). État annoncé par la fiche : « AUS » par défaut — non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici."
+   "fiche": "docs/schalter/fix-nur-hauptprofil-1213.md",
+   "migration": "20261213121300_zwilling_nur_hauptprofil.sql",
+   "bemerkung": "13.12 (rouge-t4, couverture T12) : garde lue par 20261213121300_zwilling_nur_hauptprofil.sql, entrée ajoutée à l'état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). Non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici."
   },
   {
    "quelle": "read_from",
@@ -3272,7 +3162,37 @@
    "valeur_ein": "an",
    "fiche": "docs/schalter/josan-voll-handeln-1213.md",
    "migration": "20261213153000_josan_voll_messung_baustelle.sql",
-   "bemerkung": "13.12 (rouge-t1, couverture T12) : garde lue par 20261213153000_josan_voll_messung_baustelle.sql, entrée ajoutée à l’état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). La migration ne s’ouvre que sur « an » ; non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici."
+   "bemerkung": "13.12 (rouge-t4, couverture T12) : garde lue par 20261213153000_josan_voll_messung_baustelle.sql, entrée ajoutée à l'état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). Non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "zwilling:ablauf_kontrolle_1213",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/zwilling-ablauf-kontrolle-1213.md",
+   "migration": "20261213080000_zwilling_ablauf_kontrolle.sql",
+   "bemerkung": "13.12 (rouge-t4, couverture T12) : garde lue par 20261213080000_zwilling_ablauf_kontrolle.sql, entrée ajoutée à l'état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). Non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "zwilling:alle_sinne_1213",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/zwilling-alle-sinne-1213.md",
+   "migration": "20261213120000_zwilling_alle_sinne.sql",
+   "bemerkung": "13.12 (rouge-t4, couverture T12) : garde lue par 20261213120000_zwilling_alle_sinne.sql, entrée ajoutée à l'état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). Non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "zwilling:alt_rueckbau_1213",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/zwilling-alt-rueckbau-1213.md",
+   "migration": "20261213110000_zwilling_katalog_ueberall.sql",
+   "bemerkung": "13.12 (rouge-t4, couverture T12) : garde lue par 20261213110000_zwilling_katalog_ueberall.sql, entrée ajoutée à l'état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). Non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici."
   },
   {
    "quelle": "read_from",
@@ -3282,7 +3202,237 @@
    "valeur_ein": "an",
    "fiche": "docs/schalter/zwilling-concept-reste-1213.md",
    "migration": "20261213170000_zwilling_concept_reste.sql",
-   "bemerkung": "13.12 (rouge-t1, couverture T12) : garde lue par 20261213170000_zwilling_concept_reste.sql, entrée ajoutée à l’état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). La migration ne s’ouvre que sur « an » ; non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici."
+   "bemerkung": "13.12 (rouge-t4, couverture T12) : garde lue par 20261213170000_zwilling_concept_reste.sql, entrée ajoutée à l'état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). Non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "zwilling:ein_zustand_1213",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/zwilling-ein-zustand-1213.md",
+   "migration": "20261213050000_zwilling_ein_zustand.sql",
+   "bemerkung": "13.12 (rouge-t4, couverture T12) : garde lue par 20261213050000_zwilling_ein_zustand.sql, entrée ajoutée à l'état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). Non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "zwilling:fristen_wirken_1213",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/zwilling-fristen-wirken-1213.md",
+   "migration": "20261213140000_zwilling_leitstand_voll.sql",
+   "bemerkung": "13.12 (rouge-t4, couverture T12) : garde lue par 20261213140000_zwilling_leitstand_voll.sql, entrée ajoutée à l'état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). Non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "zwilling:katalog_ueberall_1213",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/zwilling-katalog-ueberall-1213.md",
+   "migration": "20261213110000_zwilling_katalog_ueberall.sql",
+   "bemerkung": "13.12 (rouge-t4, couverture T12) : garde lue par 20261213110000_zwilling_katalog_ueberall.sql, entrée ajoutée à l'état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). Non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "zwilling:katalog_verteilung_1213",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/zwilling-katalog-verteilung-1213.md",
+   "migration": "20261213030000_zwilling_katalog_verteilung.sql",
+   "bemerkung": "13.12 (rouge-t4, couverture T12) : garde lue par 20261213030000_zwilling_katalog_verteilung.sql, entrée ajoutée à l'état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). Non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "zwilling:leitstand_voll_1213",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/zwilling-leitstand-voll-1213.md",
+   "migration": "20261213140000_zwilling_leitstand_voll.sql",
+   "bemerkung": "13.12 (rouge-t4, couverture T12) : garde lue par 20261213140000_zwilling_leitstand_voll.sql, entrée ajoutée à l'état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). Non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "zwilling:regler_1213",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/zwilling-regler-1213.md",
+   "migration": "20261213090000_zwilling_regler.sql",
+   "bemerkung": "13.12 (rouge-t4, couverture T12) : garde lue par 20261213090000_zwilling_regler.sql, entrée ajoutée à l'état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). Non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "zwilling:schliessen_katalog_1213",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/zwilling-schliessen-katalog-1213.md",
+   "migration": "20261213100000_zwilling_schliessen.sql",
+   "bemerkung": "13.12 (rouge-t4, couverture T12) : garde lue par 20261213100000_zwilling_schliessen.sql, entrée ajoutée à l'état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). Non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "zwilling:stufe5_1213",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/zwilling-stufe5-1213.md",
+   "migration": "20261213775000_zwilling_stufe5.sql",
+   "bemerkung": "13.12 (Z1 pose 3, couverture T12) : garde lue par 20261213775000_zwilling_stufe5.sql (A5), entrée ajoutée à l'état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). Non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "zwilling:stundenkette_1213",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/zwilling-stundenkette-1213.md",
+   "migration": "20261213060000_zwilling_soll.sql",
+   "bemerkung": "13.12 (rouge-t4, couverture T12) : garde lue par 20261213060000_zwilling_soll.sql, entrée ajoutée à l'état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). Non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "business:fz_tuev_sortie_1213",
+   "prod": null,
+   "staging": null,
+   "fiche": "docs/schalter/business-fz-tuev-sortie-1213.md",
+   "migration": "20261213200400_n3_fz_tuev_sortie.sql",
+   "valeur_ein": "an",
+   "bemerkung": "13.12 (Z1 fusion, couverture T12) : garde lue par 20261213200400_n3_fz_tuev_sortie.sql, entrée ajoutée à l'état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). Non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "business:ln_kw_fehlt_alle_modi_1213",
+   "prod": null,
+   "staging": null,
+   "fiche": "docs/schalter/business-ln-kw-fehlt-alle-modi-1213.md",
+   "migration": "20261213200600_n3_ln_kw_fehlt_alle.sql",
+   "valeur_ein": "an",
+   "bemerkung": "13.12 (Z1 fusion, couverture T12) : garde lue par 20261213200600_n3_ln_kw_fehlt_alle.sql, entrée ajoutée à l'état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). Non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "fix:ks_glocken_badge_1213",
+   "prod": null,
+   "staging": null,
+   "fiche": "docs/schalter/fix-ks-glocken-badge-1213.md",
+   "migration": "20261213200500_n3_ks_badge.sql",
+   "valeur_ein": "an",
+   "bemerkung": "13.12 (Z1 fusion, couverture T12) : garde lue par 20261213200500_n3_ks_badge.sql, entrée ajoutée à l'état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). Non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "n3:q2_reste_1213",
+   "prod": null,
+   "staging": null,
+   "fiche": "docs/schalter/n3-q2-reste-1213.md",
+   "migration": "20261213660000_n3_prognose_ist.sql",
+   "valeur_ein": "an",
+   "bemerkung": "13.12 (Z1 fusion, couverture T12) : garde lue par 20261213660000_n3_prognose_ist.sql, entrée ajoutée à l'état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). Non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "zwilling:eine_verteilung_1213",
+   "prod": null,
+   "staging": null,
+   "fiche": "docs/schalter/zwilling-eine-verteilung-1213.md",
+   "migration": "20261213690000_zwilling_eine_verteilung.sql",
+   "valeur_ein": "an",
+   "bemerkung": "13.12 (Z1 fusion, couverture T12) : garde lue par 20261213690000_zwilling_eine_verteilung.sql, entrée ajoutée à l'état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). Non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "zwilling:material_objekt_1213",
+   "prod": null,
+   "staging": null,
+   "fiche": "docs/schalter/zwilling-material-objekt-1213.md",
+   "migration": "20261213730000_n4_zwilling_objekt_material.sql",
+   "valeur_ein": "an",
+   "bemerkung": "13.12 (Z1 fusion, couverture T12) : garde lue par 20261213730000_n4_zwilling_objekt_material.sql, entrée ajoutée à l'état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). Non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "zwilling:messung_alles_1213",
+   "prod": null,
+   "staging": null,
+   "fiche": "docs/schalter/zwilling-messung-alles-1213.md",
+   "migration": "20261213630000_zwilling_messung_alles.sql",
+   "valeur_ein": "an",
+   "bemerkung": "13.12 (Z1 fusion, couverture T12) : garde lue par 20261213630000_zwilling_messung_alles.sql, entrée ajoutée à l'état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). Non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "zwilling:q2_konzept_1213",
+   "prod": null,
+   "staging": null,
+   "fiche": "docs/schalter/zwilling-q2-konzept-1213.md",
+   "migration": "20261213731200_q2_frist_rejeu.sql",
+   "bemerkung": "13.12 (Z1 fusion, couverture T12) : garde lue par 20261213731200_q2_frist_rejeu.sql, entrée ajoutée à l'état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). Non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici.",
+   "valeur_ein": "an"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "zwilling:grenzen_l7_1213",
+   "prod": null,
+   "staging": null,
+   "fiche": "docs/schalter/zwilling-grenzen-l7-1213.md",
+   "migration": "20261213760000_l7_frist_rejeu.sql",
+   "bemerkung": "13.12 (Z1 L7) : garde lue par 20261213760000_l7_frist_rejeu.sql (migration neuve : 731200 est posée avec la pose 2, corps d'avant L7) ; null = clé absente = AUS. Non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici.",
+   "valeur_ein": "an"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "zwilling:q3_konzept_1213",
+   "prod": null,
+   "staging": null,
+   "fiche": "docs/schalter/zwilling-q3-konzept-1213.md",
+   "migration": "20261213730600_q3_netz_wirkung.sql",
+   "valeur_ein": "an",
+   "bemerkung": "13.12 (Z1 fusion, couverture T12) : garde lue par 20261213730600_q3_netz_wirkung.sql, entrée ajoutée à l'état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). Non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "zwilling:q5_t7_1213",
+   "prod": null,
+   "staging": null,
+   "fiche": "docs/schalter/zwilling-q5-t7-1213.md",
+   "migration": "20261213627100_q5_t7_szenario_genau.sql",
+   "valeur_ein": "an",
+   "bemerkung": "13.12 (Z1 fusion, couverture T12) : garde lue par 20261213627100_q5_t7_szenario_genau.sql, entrée ajoutée à l'état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). Non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "zwilling:q6_konzept_1213",
+   "prod": null,
+   "staging": null,
+   "fiche": "docs/schalter/zwilling-q6-konzept-1213.md",
+   "migration": "20261213640100_q6_leitstand_spanne.sql",
+   "valeur_ein": "an",
+   "bemerkung": "13.12 (Z1 fusion, couverture T12) : garde lue par 20261213640100_q6_leitstand_spanne.sql, entrée ajoutée à l'état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). Non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "zwilling:verteilung_sofort_1213",
+   "prod": null,
+   "staging": null,
+   "fiche": "docs/schalter/zwilling-verteilung-sofort-1213.md",
+   "migration": "20261213691000_zwilling_verteilung_sofort.sql",
+   "valeur_ein": "an",
+   "bemerkung": "13.12 (Z1 fusion, couverture T12) : garde lue par 20261213691000_zwilling_verteilung_sofort.sql, entrée ajoutée à l'état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). Non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "zwilling:q1_konzept_1213",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/zwilling-q1-konzept-1213.md",
+   "migration": "20261213740200_zwilling_q1_soll_garde.sql",
+   "bemerkung": "13.12 (Z1, couverture T12) : garde lue par 20261213740200_zwilling_q1_soll_garde.sql, entrée ajoutée à l'état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). Non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici."
   }
- ]
+]
 }

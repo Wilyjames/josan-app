@@ -58,8 +58,8 @@ const KASKADE_CSS = fs.readFileSync(path.resolve(process.cwd(), "src/components/
 import { BOARD_CSS } from "../modules/bestaetigung/boardStil.js";
 // 10.12 (M3 HOTFIX 08.12 projekte:premium_1208) : la feuille `pjp-*` des cartes Projekte, posée en <style> par ProjekteBereich.jsx
 // (`{prem && <style>{PROJEKT_PREMIUM_CSS}</style>}`, racine `.pjp`) — absente de `css`, lue ici comme BOARD_CSS. Une classe qu'elle ne définit pas reste rouge.
-import { PROJEKT_PREMIUM_CSS } from "../modules/projekte/projektPremium.js";
-const STYLE = ZVH_CSS + PROJEKT_PREMIUM_CSS + BOARD_CSS + css + PW_STIL + SUIVI_STIL + LN_DREH_STIL + MA_CABLAGE_CSS + PROJEKT_DETAIL_CSS + AUDIO_CSS + MQ2_CSS + MODUL_SUCHE_CSS + TEAM_CSS + KOMM_RAHMEN_CSS + KOMM_RUBRIKEN_CSS + B3_CSS + GEB_CSS + KME_CSS + POSTFACH_TELEFON_CSS + LNP_CSS + KASKADE_CSS + FAHRZEUG_AKTE_CSS + JOSAN_CSS + fs.readFileSync(path.resolve(process.cwd(), "index.html"), "utf8");
+import { PROJEKT_PREMIUM_CSS } from "../modules/projekte/projektPremium.js"; import { KONTEN_PRUEFUNG_CSS } from "../modules/stammdaten/kontenPruefungStil.js";   // Z1 HOTFIX 5 (13.12) : la feuille `khf-*` de <KontenPruefung>, posée en <style> par le composant (clé verwaltung:konten_hotfix_1213)
+const STYLE = KONTEN_PRUEFUNG_CSS + ZVH_CSS + PROJEKT_PREMIUM_CSS + BOARD_CSS + css + PW_STIL + SUIVI_STIL + LN_DREH_STIL + MA_CABLAGE_CSS + PROJEKT_DETAIL_CSS + AUDIO_CSS + MQ2_CSS + MODUL_SUCHE_CSS + TEAM_CSS + KOMM_RAHMEN_CSS + KOMM_RUBRIKEN_CSS + B3_CSS + GEB_CSS + KME_CSS + POSTFACH_TELEFON_CSS + LNP_CSS + KASKADE_CSS + FAHRZEUG_AKTE_CSS + JOSAN_CSS + fs.readFileSync(path.resolve(process.cwd(), "index.html"), "utf8");
 
 // UNION des feuilles MA-C1/MA-C2 (C.rel-cets, 08.11) : le Profil (ma-profil/profilStil.js) et l'hôte Einreichen (ma-einreichen/ma-c2-host.css)
 // sont lus en texte ; un fichier absent de la branche compte pour vide. Posé APRÈS la ligne STYLE (qu'on ne touche pas : B1/B2/B3 la changent aussi).
@@ -86,9 +86,10 @@ const STYLE_MA = lesen("src/modules/ma-profil/profilStil.js") + lesen("src/modul
   // chacun de ses cinq écrans (BilanzStunden, LehrenNebenan, RadarKurzKarte, VorschlagWirkung, WirkungsRang : `<style>{Z36_CSS}</style>`)
   // — absente de `css`, lue ici comme ReglerSeite.jsx. Une classe qu'elle ne définit pas reste rouge.
   // HOTFIX 3 (13.12) : les feuilles premium `zpl-*` / `zr-*` du Regler, posées en <style> par PremiumStil et ReglerHuelle.
-  + lesen("src/modules/zwillingRegler/r36/stil.js") + lesen("src/modules/zwillingRegler/premium/leitstandStil.js") + lesen("src/modules/zwillingRegler/reglerPremium/stil.js") + lesen("src/modules/zwillingRegler/premium/stil.js")
-  + lesen("src/modules/zwillingRegler/conceptReste/reglerResteStil.js")   // Z1 candidate (13.12) : HF4 a sorti la feuille `zrr-*` de ReglerReste.jsx (ZRR_CSS, posée en <style> par ReglerReste / StoerungMelden) — lue ici, comme sur la fusion 6107ec9d1b
-  + lesen("src/modules/zwillingRegler/leitstand/Leitstand.jsx");   // Q6 (13.12) : la feuille <style> du Leitstand (zlv-*), seul parent de q6/Frische.jsx   // B1+B5 (29.11) : importée par BelegAblehnen/BelegTeilannahme · M9 (29.11) : erfahrungWahl.css, importée par ErfahrungAbschnitt.jsx
+  // Z1 D1 (13.12) : premium/stil.js (ZP_CSS, posée dans <head> par <ZpStil/>) — absente de `css`. Une classe qu'elle ne définit pas reste rouge.
+  + lesen("src/modules/zwillingRegler/r36/stil.js") + lesen("src/modules/zwillingRegler/premium/leitstandStil.js") + lesen("src/modules/zwillingRegler/reglerPremium/stil.js") + lesen("src/modules/zwillingRegler/premium/stil.js") + lesen("src/modules/zwillingRegler/leitstandPremium/stil.js") + lesen("src/modules/zwillingRegler/q6/stil.js")
+  + lesen("src/modules/zwillingRegler/conceptReste/reglerResteStil.js")   // Z1 fusion (13.12) : HF4 a sorti la feuille `zrr-*` de ReglerReste.jsx (ZRR_CSS, posée en <style> par ReglerReste / StoerungMelden / TitulareZiele) — lue ici
+  + lesen("src/modules/zwillingRegler/leitstand/Leitstand.jsx") + lesen("src/modules/notifications/components/glockeBuendel1213.css");   // Z1 N3 (13.12) : glockeBuendel1213.css, importée par son composant (glockeBuendel1213.jsx `import "./glockeBuendel1213.css"`) — absente de `css`, lue ici comme les feuilles Team ; une classe `nc-bd-*` qu'elle ne définit pas reste rouge   // Q6 (13.12) : la feuille <style> du Leitstand (zlv-*), seul parent de q6/Frische.jsx   // B1+B5 (29.11) : importée par BelegAblehnen/BelegTeilannahme · M9 (29.11) : erfahrungWahl.css, importée par ErfahrungAbschnitt.jsx
 
 
 function jsx(dir) {

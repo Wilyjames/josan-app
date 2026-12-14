@@ -130,7 +130,7 @@ export function TeilUpload({ anfrage, onTeilHinzufuegen, toast, startOffen = fal
       <div className="kf-beleg-row">
         {fotos.map((f, i) => (
           <span key={i} className="kfs-upok">📷 {f.name}
-            <button className="linkbtn del" onClick={() => { const rest = fotosRef.current.filter((_, j) => j !== i); fotosRef.current = rest; idsRef.current = null; setFotos(rest); lesen(rest); }}>✕</button></span>))}
+            <button className="linkbtn del" aria-label={tt("Entfernen")} onClick={() => { const rest = fotosRef.current.filter((_, j) => j !== i); fotosRef.current = rest; idsRef.current = null; setFotos(rest); lesen(rest); }}>✕</button></span>))}
         <button className="btn-ghost sm" onClick={() => ref.current && ref.current.click()}>📷 {fotos.length ? tt("weiteren Beleg hinzufügen") : tt("Beleg oder PDF hinzufügen")}</button>
         <input ref={ref} type="file" accept="image/*,application/pdf" multiple style={{ display: "none" }} onChange={waehlen} />
       </div>

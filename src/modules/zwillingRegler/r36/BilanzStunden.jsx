@@ -7,14 +7,18 @@ import { tt } from "../../../i18n.js";
 import { r36An } from "./schalter.js";
 import { gerettet, gerettetText } from "./gedaechtnis.js";
 import { Z36_CSS } from "./stil.js";
+import { q3An } from "../q3/schalter.js"; import { gerettetMitPlan } from "../q3/bilanzPlan.js"; import { usePlanSchichten, BilanzPlanZeile } from "../q3/BilanzPlan.jsx";   // Q3 · 138 : heures mesurées sur le plan (AUS : rien)
 import { premiumUeberallAn } from "../premium/schalter.js"; import { GerettetPremium } from "../premium/R36Premium.jsx";   // Z1 D1 (13.12)
+import { bilanzGemessenAn } from "./bilanzGemessen.js"; import BilanzGemessen from "./BilanzGemessen.jsx";   // Z1 ligne 150 (13.12) : les heures mesurées, clé zwilling:bilanz_gemessen_1213 (AUS : la carte d'hier)
 
 /** @param {{ bilanz?: object, vorher?: Array, an?: boolean }} p — `bilanz` : `bilanzDerWoche(...)` ; `vorher` : la photo. */
 export default function BilanzStunden({ bilanz = null, vorher = null, an = undefined }) {
   const ein = an === undefined ? r36An() : !!an;
+  const q3 = ein && q3An(); const plan = usePlanSchichten(q3);   // Q3 · 138 : AUS → undefined, aucune lecture
   if (!ein) return null;
-  const g = gerettet(bilanz, vorher);
-  if (premiumUeberallAn()) return <GerettetPremium g={g} />;   // Z1 D1 : AUS → la suite, d'hier
+  if (bilanzGemessenAn()) return <BilanzGemessen bilanz={bilanz} />;   // ligne 150 : des heures mesurées, ligne par ligne
+  const g = q3 && plan !== undefined ? gerettetMitPlan(bilanz, vorher, plan) : gerettet(bilanz, vorher);
+  if (premiumUeberallAn()) return q3 ? <GerettetPremium g={g} zusatz={<BilanzPlanZeile g={g} />} /> : <GerettetPremium g={g} />;   // Z1 D1 : AUS → la suite, d'hier
   const ton = !g.gemessen ? "grau" : g.stunden != null ? "ok" : "info";
   return (
     <section className="z36 z36-karte" data-anker="bilanz.gerettet" aria-label={tt("Gerettete Stunden")}>
@@ -27,6 +31,7 @@ export default function BilanzStunden({ bilanz = null, vorher = null, an = undef
         </span>
       </div>
       <p className="z36-satz">{tt(gerettetText(g))}</p>
+      {q3 ? <BilanzPlanZeile g={g} /> : null}
     </section>
   );
 }

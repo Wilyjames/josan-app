@@ -116,6 +116,10 @@ ${R} .datum-feld .datum-anzeige{right:28px}
 .rf-personal-kosten .kf-liste>.kf-item:not(.blau){background:var(--flaeche);border:var(--bd);border-radius:16px;padding:14px 16px;box-shadow:var(--sh-1)}
 .rf-personal-kosten .kf-item-h .kf-item-t{font-size:14px;font-weight:650}
 .rf-personal-kosten .kos-vpf-z{border-bottom:var(--bd-soft)}
+/* Q10 (13.12) : moniteur 2560 — la liste parente passe en colonnes et laissait « Verpflegung je Baustelle » dans une colonne de 360 px, le reste vide. Le bloc prend toute la ligne et range ses chantiers en colonnes (une seule sous 340 px). */
+.rf-personal-kosten .kf-liste>.kf-item:has(>.kos-vpf-liste){grid-column:1/-1}
+.rf-personal-kosten .kos-vpf-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));column-gap:var(--sp-6);max-height:none}
+.rf-personal-kosten .kos-vpf-liste>.kos-vpf-z{grid-column:auto}
 .rf-personal-kosten .tbl td.r.b{font-weight:650}
 @media (min-width:621px){.rf-personal-kosten .table-scroll .tbl tfoot tr.kos-sum td{background:var(--grund);border-top:var(--bd);font-weight:700;color:var(--tinte)}}
 .rf-personal-kosten .kos-tab-akt .linkbtn{border-radius:8px}

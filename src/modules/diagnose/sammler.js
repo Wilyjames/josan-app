@@ -156,6 +156,12 @@ export const ERLAUBTE_PREFIXE = [
   //  Diagnose le dénonçait « außerhalb des Schemas » et proposait de le renommer, c'est-à-dire de le perdre.
   "pj:fa1:telefon:",
   "team:entwurf:", // sessionStorage : le brouillon d'un fil de Team (modules/maTeamB1/teamEntwurf.js ENTWURF_PRAEFIX), vit le temps de l'onglet, effacé à l'envoi, rien en Nur-Ansicht — même nature que « josan:entwurf: »
+  // 13.12.2026 (Z1 fusion, banc praefixliste) — clés de CET appareil écrites par les lots du jour, lues avant d'être admises (aucune donnée de personne) :
+  "zwilling:q1_regelschleife",   // localStorage : le levier lancé et l'écart au départ de la boucle Q1 (q1Konzept/regelschleife.js) ; la mesure vient du serveur
+  "n3pi:gemerkt",                // localStorage : le jour où la prévision « Prognose / Ist » a été notée (q2rest/prognoseIstLaden.js), une date seule
+  "zwilling.schwellen.verworfen.1213",   // localStorage : les seuils proposés que l'on a écartés (q2rest/schwellenVorschlag.js)
+  "zwilling:sim_absicht",        // sessionStorage : l'onglet du Regler à ouvrir, lu une fois (q6/simAbsicht.js)
+  "zwilling:projekt_vorlage", "zwilling:netz_reiter",   // sessionStorage, lus une fois puis ôtés (q6/weitere.js setzen/nehmen)
 ];
 /** Anciennes clés d'avant la bascule KV — leur présence appelle une migration. */
 export const LEGACY_PREFIXE = ["josan_", "jw_", "v15_", "plan_"];

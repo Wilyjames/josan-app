@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-12-13T11:46:19.218Z",
+ "erzeugtAm": "2026-12-13T17:12:39.162Z",
  "quelle": "scripts/v10/gardes/flex-zeilen-sweep.mjs",
  "vokabular": {
   "reihen": 692,
@@ -11,9 +11,9 @@
   "feldOhneBoden": 0,
   "ohneBelang": 0,
   "festeBreite": 0,
-  "nichtGelesen": 27,
+  "nichtGelesen": 33,
   "dateien": 3,
-  "gelesene": 889
+  "gelesene": 968
  },
  "proDatei": {
   "src/modules/assistent/components/VorbereitungenServer.jsx": 1,

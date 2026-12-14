@@ -34,6 +34,22 @@
 - **Autonomie mesurée** : choisir l'option du Zwilling (« Jetzt lösen », action n° 1) écrit « ausgefuehrt », une autre
   option « korrigiert », une pièce par fait (`zwilling_autonomie_melden`) → `zwilling_autonomie_verlauf` permet 3 puis 4.
 
+**Lot F2B (13.12, même clé)**
+- **Simulateur commun côté serveur** : `zwilling_szenario_rechnen` connaît `ausfall_personal`, `plan`, `ablauf_ausfall`
+  (compté par le serveur sur les étapes ouvertes du Netz), `fahrgemeinschaft` (l'appareil envoie ses nombres, le serveur les
+  borne et nomme les profils touchés) ; toujours des Übungen (`0A000` pour un Entwurf). `baustelle_stopp` reste à J3. Posé
+  par le geste `zwilling_f2b_anwenden()` (voir la fiche des Fristen). « Machbarkeit der Woche » (`wochePruefen`) et
+  « Einstellung testen » (`rejeuVergleich`) entrent dans le même simulateur (onglet Vergleich).
+- **Objectifs mesurés** (`leitstand/quellenF2b.js`) : diagnose (compteur de refus, 2 jours), schalter_fiche (read_from ×
+  `fichenIndex.json`, généré par `scripts/zwilling-fichen-index.mjs`), ausser_lv (fonction sans position LV, sans Nachtrag),
+  schaden (Pannen non traitées ; Arbeitsunfälle non lus : santé), Unterkunft (🏠 du plan ; maison payée vide, sans montant),
+  wirtschaft (Baustelle active sans projet), miete (retour en retard), fahrt_person (7 jours, ni FG confirmée ni « mit Auto »).
+  L'AU reste non lue.
+- **Cinquième boucle** (`leitstand/lernen.js`) : la prévision de la semaine suivante est écrite une fois
+  (`zwilling_prognose_schreiben`), comparée à l'Ist (`zwilling_lernen_lesen`) : biais, erreur, facteur, Soll général proposé
+  (bouton « Als Gesamt-Soll übernehmen », Leitung). **Effets croisés** mesurés (taux de transmission de l'historique).
+- Onglets « Glieder » et « Vergleich » en premium (kit `zwillingRegler/premium/` de D1), pleine largeur à 2560.
+
 **AUS** : la Lage, le Regler et la file d'hier au caractère près (banc `leitstand-voll-1213-schirm`).
 
 **Migration** : `supabase/migrations/20261213140000_zwilling_leitstand_voll.sql` (additive : 2 tables RLS, fonctions neuves,

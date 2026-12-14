@@ -6,7 +6,7 @@
 //  Lecture tombée : `null` (« nicht gemessen ») — jamais un zéro inventé. AUS : rien n'est lu.
 // ============================================================
 import { useEffect, useState } from "react";
-import { stundenKetteAn } from "./stundenKette.js"; import { wahrheitAn } from "./kettePremium/wahrheit.js";
+import { stundenKetteAn } from "./stundenKette.js"; import { messungAn } from "./messung/schalter.js"; import { wahrheitAn, nurAbschlussStatus, zeitraum } from "./kettePremium/wahrheit.js"; import { bedingungVorlauf } from "./leitstand/fristenWirken.js";   // ligne 12
 import { isoDay, weekTagFor } from "../../lib/dates.js";
 
 export const REFUS = Object.freeze({
@@ -65,7 +65,7 @@ export function tagFuerMontag(iso) {
 }
 
 /** Les semaines du plan dont le lundi est dans [von, bis] (ISO), à partir de l'index. */
-async function wochenImFenster(vonMontag, bisMontag) {
+export async function wochenImFenster(vonMontag, bisMontag) {   // ligne 150 (13.12) : exportée pour la Bilanz mesurée (même lecture)
   const { planungRepository, wochenLesen } = await import("../../data/repositories/planung.js");
   const { dayDate } = await import("../../lib/dates.js");
   const idx = await planungRepository.listWeeks();
@@ -83,15 +83,33 @@ async function wochenImFenster(vonMontag, bisMontag) {
  * tombée vaut `null`, « nicht gemessen », jamais un `{}` qui se lirait « rien constaté ») et le plan des 4 semaines à venir.
  * `lnState` est relu de la même façon : un repli muet ne doit pas faire « 0 h nachgewiesen ».
  */
-export async function wahrLesen(montag, heute, { stand = null } = {}) {
+/** MESURE · ligne 30 — public.zwilling_messung_ln_stufen : { sids: { sid: stufe }, dokumente, stand } ou null (refus, panne). */
+export async function lnStufenLesen(von, bis, { rpc = null } = {}) {
+  try {
+    const aufruf = rpc || (async (n, a) => { const { supabase } = await import("../../supabase.js"); return supabase.rpc(n, a); });
+    const { data, error } = await aufruf("zwilling_messung_ln_stufen", { p_von: von, p_bis: bis });
+    return !error && data && typeof data === "object" && data.sids && typeof data.sids === "object" ? data : null;
+  } catch { return null; }
+}
+
+export async function wahrLesen(montag, heute, { stand = null, rpc = null } = {}) {
   const lies = stand || (await import("../../lib/storage.js")).sGetStand;
   const eins = async (k) => { try { const r = await lies(k, null); return r && !r.gefallen && r.wert && typeof r.wert === "object" ? r.wert : null; } catch { return null; } };
-  const bis = new Date(`${montag}T12:00:00Z`); bis.setUTCDate(bis.getUTCDate() + 7 * 4);
-  const [durch, ist, anwesen, lnState, zukunft] = await Promise.all([
+  const bis = new Date(`${montag}T12:00:00Z`); bis.setUTCDate(bis.getUTCDate() + Math.max(7 * 4, bedingungVorlauf() + 7));   // ligne 12 : le plan lu couvre le Vorlauf réglé
+  const [durch, ist, anwesen, lnState, zukunft, projekte, abschluss] = await Promise.all([
     eins("state:durchfuehrung"), eins("state:ist"), eins("state:anwesen"), eins("state:ln"),
     wochenImFenster(montag, bis.toISOString().slice(0, 10)).catch(() => null),
+    eins("state:projekte"),   // ligne 26 : le Soll du contrat au maillon 1 (lecture tombée : null → le plan, comme avant)
+    eins("state:monatsabschluss"),   // ligne 31 : la clôture du mois, réduite au statut aussitôt (aucun chiffre de la paie gardé)
   ]);
-  return { durch, ist, anwesen, lnState, zukunft, heute };
+  const r = { durch, ist, anwesen, lnState, zukunft, heute, projekte: Array.isArray(projekte) ? projekte : null, abschluss: nurAbschlussStatus(abschluss) };
+  // MESURE · ligne 30 (clé zwilling:messung_alles_1213) : l'étape du LN par Schicht (serveur, étapes seules) ; tombée : pas
+  //   de champ (« nicht gemessen »). Les projets (ligne 32, maillon 7) sont déjà lus ci-dessus (ligne 26).
+  if (messungAn()) {
+    const z = zeitraum(heute);
+    if (z) { const s = await lnStufenLesen(z.von, z.bis, { rpc }); if (s) r.lnStufen = s; }
+  }
+  return r;
 }
 
 /**
@@ -113,7 +131,7 @@ export function useStundenKetteDaten(heute, { lesen = null } = {}) {
         const vor = new Date(`${mo}T12:00:00Z`); vor.setUTCDate(vor.getUTCDate() - 7);
         const { sGet } = await import("../../lib/storage.js");
         const [weeks, lnState, soll] = await Promise.all([
-          wochenImFenster(vor.toISOString().slice(0, 10), (() => { const n = new Date(`${mo}T12:00:00Z`); n.setUTCDate(n.getUTCDate() + 28); return n.toISOString().slice(0, 10); })()).catch(() => null),   // correctif 13.12 : + les 4 semaines à venir (conditions)
+          wochenImFenster(vor.toISOString().slice(0, 10), (() => { const n = new Date(`${mo}T12:00:00Z`); n.setUTCDate(n.getUTCDate() + Math.max(28, bedingungVorlauf() + 7)); return n.toISOString().slice(0, 10); })()).catch(() => null),   // correctif 13.12 : + les 4 semaines à venir (conditions)
           sGet("state:ln", null).catch(() => null),
           sollLesen(),
         ]);

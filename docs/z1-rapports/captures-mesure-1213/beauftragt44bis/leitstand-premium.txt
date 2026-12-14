@@ -1,0 +1,131 @@
+LEITSTAND · GESAMTER REGELKREIS
+
+Bisher kein Verlust festgestellt — ein Teil ist noch nicht erfasst.
+
+Diese Woche, nur die Tage bis heute. Von 200 h beauftragt sind 152 h noch nicht erfasst — sie zählen weder als Verlust noch als angekommen.
+
+Vorwoche
+Diese Woche
+Nächste Woche
+24 %
+nachgewiesen am Ende der Kette
+Stand vor 12 Min.
+Lücke der Woche
+0 h
+beauftragt, aber nicht bis zum Ende der Kette
+Engpass
+nicht gemessen
+kein Glied verliert
+Bedingungen
+5 Fälle
+3 offen · ohne Stundenbezug
+Ausnahmen
+56 h
+5 mit Handlung
+
+KETTE DER STUNDE
+
+Jede beauftragte Stunde bis in die Bilanz
+
+Ist
+Soll
+
+1
+Beauftragt
+Projektmanager
+200 h
+100 %
+ohne Verlust
+2
+Geplant
+Einsatzleitung
+200 h
+Soll 98,7 %
+ohne Verlust
+3
+Bestätigt
+Einsatzleitung
+200 h
+Soll 96,2 %
+ohne Verlust · 80 h noch nicht erfasst
+4
+Durchgeführt
+Einsatzleitung
+120 h
+Soll 94 %
+ohne Verlust · 112 h noch nicht erfasst
+5
+Nachgewiesen
+LN-Management
+88 h
+Soll 90 %
+ohne Verlust · 168 h noch nicht erfasst
+6
+Freigegeben
+Lohnbuchhaltung
+32 h
+Soll 76,7 %
+ohne Verlust · 152 h noch nicht erfasst
+7
+Bilanz
+Projektmanager
+48 h
+Soll 95 %
+
+AUSNAHMEN
+
+Was Stunden kostet — und eine Handlung hat
+5 offen
+Einweisung fehlt
+Qualitätsmanagement
+seit 4 Tagen
+32 h
+in Gefahr
+Jetzt lösen
+Person tauschen
+Schicht nicht bestätigt
+Einsatzleitung
+seit gestern
+24 h
+in Gefahr
+Jetzt lösen
+Ersatz vorschlagen
+Kraftstoff-Anfrage offen · 3 Fälle
+Kraftstoff
+3
+Fälle
+Jetzt lösen
+In die Aufgabenliste
+Unterkunft fehlt
+Unterkunft
+1
+Fall
+Jetzt lösen
+In die Aufgabenliste
+LV-Hülle fast erschöpft
+1
+Fall
+Jetzt lösen
+In die Aufgabenliste
+
+GEWICHT DER PROFILE
+
+Wer trägt wie viel der Lücke
+
+Noch kein Verlust zu verteilen.
+
+BEDINGUNGEN
+
+3 offen
+Person eingewiesen
+1 Fall
+Unterkunft
+1 Fall
+Kraftstoff
+3 Fälle
+
+Person in Regel
+Fahrzeug und Fahrer
+Fahrt
+Material
+System

@@ -6,7 +6,8 @@
 //   · la borne de 1200 px du module (--tbd-breite) tombe quand le panneau premium est monté : toute la largeur ;
 //   · ≥ 1800 px : la Lage devient une colonne latérale COLLANTE (le fait, les chiffres, l'action restent à l'écran à 1080 px
 //     de haut), le contenu de l'onglet occupe le reste ;
-//   · ≥ 2200 px, Übersicht : « Heute » et « Offene Punkte » côte à côte, le Team-Cockpit sur toute la largeur restante ;
+//   · Übersicht (≥ 1800 px) : la Lage n'a que le héros — elle passe en BANDEAU pleine largeur en tête (pas de colonne étroite
+//     vide sur 1 080 px) ; ≥ 2200 px : sous le bandeau, « Heute » et « Offene Punkte » côte à côte, le Team-Cockpit pleine largeur ;
 //   · la Lage couvre 40 rangées implicites : écart de rangée 0, l'espace est une marge sous chaque enfant (sinon 40 écarts).
 //   · spécificité : la feuille du module pose display:flex sur le panneau (0,4,0) — ici (0,5,0), rendue après.
 //   · ≥ 2200 px, Einstellungen : l'éditeur du Stamm (3 parts) et, à côté, Signale et Hinweis-Angaben (2 parts) — pas de
@@ -21,13 +22,15 @@ export const DIGZW_CSS = `
   .tb-modul>[role=tabpanel][data-digzw=premium][data-panel]{display:grid;grid-template-columns:clamp(400px,21vw,540px) minmax(0,1fr);column-gap:var(--sp-6,24px);row-gap:0;align-items:start}
   .tb-modul>[role=tabpanel][data-digzw=premium][data-panel]>*{grid-column:2;min-width:0;margin-block:0 var(--sp-4,16px)}
   .tb-modul>[role=tabpanel][data-digzw=premium][data-panel]>[data-zw-lage]{grid-column:1;grid-row:1/span 40;position:sticky;top:var(--sp-4,16px);align-self:start}
+  .tb-modul>[role=tabpanel][data-digzw=premium][data-panel=cockpit]{grid-template-columns:minmax(0,1fr)}
+  .tb-modul>[role=tabpanel][data-digzw=premium][data-panel=cockpit]>*,.tb-modul>[role=tabpanel][data-digzw=premium][data-panel=cockpit]>[data-zw-lage]{grid-column:1;grid-row:auto;position:static}
 }
 @media(min-width:2200px){
-  .tb-modul>[role=tabpanel][data-digzw=premium][data-panel=cockpit]{grid-template-columns:clamp(420px,19vw,540px) minmax(0,1fr) minmax(0,1fr)}
-  .tb-modul>[role=tabpanel][data-digzw=premium][data-panel=cockpit]>*{grid-column:2/4}
-  .tb-modul>[role=tabpanel][data-digzw=premium][data-panel=cockpit]>[data-zw-lage]{grid-column:1}
-  .tb-modul>[role=tabpanel][data-digzw=premium][data-panel=cockpit]>[data-anker="tagesbericht.heute"]{grid-column:2;align-self:stretch}
-  .tb-modul>[role=tabpanel][data-digzw=premium][data-panel=cockpit]>[data-anker="tagesbericht.dialog.offen"]{grid-column:3;align-self:stretch}
+  .tb-modul>[role=tabpanel][data-digzw=premium][data-panel=cockpit]{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .tb-modul>[role=tabpanel][data-digzw=premium][data-panel=cockpit]>*{grid-column:1/3}
+  .tb-modul>[role=tabpanel][data-digzw=premium][data-panel=cockpit]>[data-zw-lage]{grid-column:1/3}
+  .tb-modul>[role=tabpanel][data-digzw=premium][data-panel=cockpit]>[data-anker="tagesbericht.heute"]{grid-column:1;align-self:stretch}
+  .tb-modul>[role=tabpanel][data-digzw=premium][data-panel=cockpit]>[data-anker="tagesbericht.dialog.offen"]{grid-column:2;align-self:stretch}
   .tb-modul>[role=tabpanel][data-digzw=premium][data-panel=stamm]{grid-template-columns:clamp(420px,19vw,540px) minmax(0,3fr) minmax(0,2fr)}
   .tb-modul>[role=tabpanel][data-digzw=premium][data-panel=stamm]>*{grid-column:3}
   .tb-modul>[role=tabpanel][data-digzw=premium][data-panel=stamm]>[data-zw-lage]{grid-column:1}

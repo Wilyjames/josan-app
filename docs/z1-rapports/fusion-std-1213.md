@@ -1,0 +1,371 @@
+# Fusion 13.12 — balayage « Std. » (règle de la prod PORTE-3 0680c280b0, décision Z1 20:32)
+
+Règle : dans les écrans du Zwilling, une durée s'écrit « Std. », jamais « h » (demande de la propriétaire). Paie exclue
+(src/modules/lohn/**, lohn*, AbwesenheitenView) ; « Uhr » inchangé ; bancs AUS « à l'octet » inchangés.
+
+## Substitution (vérifiable)
+
+Sources : les lignes que le banc `src/__tests__/porte3-1213/zwilling-dauer-std.test.jsx` signale (motifs `\} h(?=[\s`"<)])`,
+`\d h(?![a-zA-Zäöüß0-9])`), partie code seulement : `(\}) h` → `\1 Std.` et `(\d) h` → `\1 Std.`.
+Bancs : dans les seuls fichiers de banc rouges après le balayage, la même unité dans les attendus (`Std\.` dans un littéral regex).
+Contrôle : pour chaque ligne, remettre « h » à la place de « Std. » rend la ligne d'avant à l'octet (54 + 62 lignes, 0 autre changement).
+
+## Sources (54 lignes, 31 fichiers)
+
+- `src/modules/zwillingRegler/kettePremium/VertragListe.jsx:8`
+  - avant : `const h = (x) => (x == null ? "—" : ˋ${NF.format(x)} hˋ);`
+  - après : `const h = (x) => (x == null ? "—" : ˋ${NF.format(x)} Std.ˋ);`
+- `src/modules/zwillingRegler/kettePremium/lvBeobachter.js:143`
+  - avant : `const stdText = (x) => (x == null ? "—" : ˋ${NF.format(x)} hˋ);`
+  - après : `const stdText = (x) => (x == null ? "—" : ˋ${NF.format(x)} Std.ˋ);`
+- `src/modules/zwillingRegler/leitstand/ReglerF2b.jsx:169`
+  - avant : `{Object.entries(qw).slice(0, 3).map(([j, t]) => <li key={j}><ZpStatus stand="info">+1 h → {tt(GLIEDER[Number(j) - 1].label)} +{zahl(t, 2)} h</ZpStatus></li>)}`
+  - après : `{Object.entries(qw).slice(0, 3).map(([j, t]) => <li key={j}><ZpStatus stand="info">+1 Std. → {tt(GLIEDER[Number(j) - 1].label)} +{zahl(t, 2)} Std.</ZpStatus></li>)}`
+- `src/modules/zwillingRegler/leitstand/ausnahmen.js:120`
+  - avant : `unter: engpass ? (kette.engpassLuecke != null ? ˋ${R1(kette.engpassLuecke).toLocaleString("de-DE")} h unter Sollˋ : ˋ${R1((kette.glieder[engpass.nr - 1] || {}).verlust || 0).toLocaleString("de-DE")} Std. verlorenˋ) : (kette && "engpassLueck`
+  - après : `unter: engpass ? (kette.engpassLuecke != null ? ˋ${R1(kette.engpassLuecke).toLocaleString("de-DE")} Std. unter Sollˋ : ˋ${R1((kette.glieder[engpass.nr - 1] || {}).verlust || 0).toLocaleString("de-DE")} Std. verlorenˋ) : (kette && "engpassLu`
+- `src/modules/zwillingRegler/messung/laden.js:56`
+  - avant : `faelle.push({ id: ˋohne-lv:${p.id}:${code}ˋ, text: ˋ${titel} · Funktion ${code}: ${zahl(k.menge)} h ohne LV-Positionˋ, stunden: Math.round(k.menge * 10) / 10 });`
+  - après : `faelle.push({ id: ˋohne-lv:${p.id}:${code}ˋ, text: ˋ${titel} · Funktion ${code}: ${zahl(k.menge)} Std. ohne LV-Positionˋ, stunden: Math.round(k.menge * 10) / 10 });`
+- `src/modules/zwillingRegler/messung/ziele.js:21`
+  - avant : `"master:lexoffice": { quelle: "lexoffice", text: "Quelle: Lexoffice-Übertragung der Tankbelege · Einheit: Belege (fehlgeschlagen, aufgegeben, über 24 h wartend)" },`
+  - après : `"master:lexoffice": { quelle: "lexoffice", text: "Quelle: Lexoffice-Übertragung der Tankbelege · Einheit: Belege (fehlgeschlagen, aufgegeben, über 24 Std. wartend)" },`
+- `src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:31`
+  - avant : `const h = (x) => (x == null ? "—" : ˋ${Number(x).toLocaleString("de-DE")} hˋ);`
+  - après : `const h = (x) => (x == null ? "—" : ˋ${Number(x).toLocaleString("de-DE")} Std.ˋ);`
+- `src/modules/zwillingRegler/q1Konzept/FristDurchspielen.jsx:36`
+  - avant : `const hz = (x) => ˋ${Number(x).toLocaleString("de-DE", { maximumFractionDigits: 1 })} hˋ;`
+  - après : `const hz = (x) => ˋ${Number(x).toLocaleString("de-DE", { maximumFractionDigits: 1 })} Std.ˋ;`
+- `src/modules/zwillingRegler/q1Konzept/q1Konzept.js:327`
+  - avant : `? ˋNachtrag nötig: im bisherigen Tempo ${prognose.toLocaleString("de-DE")} h statt ${soll.stunden.toLocaleString("de-DE")} h.ˋ`
+  - après : `? ˋNachtrag nötig: im bisherigen Tempo ${prognose.toLocaleString("de-DE")} Std. statt ${soll.stunden.toLocaleString("de-DE")} h.ˋ`
+- `src/modules/zwillingRegler/q1Konzept/q1Konzept.js:328`
+  - avant : `+ (plafond != null ? ˋ Ohne Nachtrag höchstens ${plafond.toLocaleString("de-DE")} h je Woche einplanen.ˋ : "")`
+  - après : `+ (plafond != null ? ˋ Ohne Nachtrag höchstens ${plafond.toLocaleString("de-DE")} Std. je Woche einplanen.ˋ : "")`
+- `src/modules/zwillingRegler/q1Konzept/q1Konzept.js:329`
+  - avant : `: ˋHält: ${verbraucht.toLocaleString("de-DE")} h von ${soll.stunden.toLocaleString("de-DE")} h abgerufen.ˋ`
+  - après : `: ˋHält: ${verbraucht.toLocaleString("de-DE")} Std. von ${soll.stunden.toLocaleString("de-DE")} Std. abgerufen.ˋ`
+- `src/modules/zwillingRegler/q1Konzept/q1Konzept.js:330`
+  - avant : `+ (plafond != null ? ˋ Bis zum Ende ${plafond.toLocaleString("de-DE")} h je Woche einplanbar.ˋ : "") });`
+  - après : `+ (plafond != null ? ˋ Bis zum Ende ${plafond.toLocaleString("de-DE")} Std. je Woche einplanbar.ˋ : "") });`
+- `src/modules/zwillingRegler/q2/WocheNachspielen.jsx:14`
+  - avant : `const h = (x) => (x === undefined ? "—" : x == null ? tt("nicht gemessen") : ˋ${nf(x)} hˋ);`
+  - après : `const h = (x) => (x === undefined ? "—" : x == null ? tt("nicht gemessen") : ˋ${nf(x)} Std.ˋ);`
+- `src/modules/zwillingRegler/q2/ZieleDesTages.jsx:12`
+  - avant : `return ˋ${geschaetzt ? "≈ " : ""}${n} hˋ;`
+  - après : `return ˋ${geschaetzt ? "≈ " : ""}${n} Std.ˋ;`
+- `src/modules/zwillingRegler/q2/hauptursache.js:22`
+  - avant : `export function hauptursacheText(h, { fmt = (x) => ˋ${x} hˋ, tt = (s) => s } = {}) {`
+  - après : `export function hauptursacheText(h, { fmt = (x) => ˋ${x} Std.ˋ, tt = (s) => s } = {}) {`
+- `src/modules/zwillingRegler/q2rest/engpassTraeger.js:56`
+  - avant : `return h < 48 ? ˋ${nf(h)} hˋ : zahlWort(Math.round(h / 24), "Tag", "Tage");`
+  - après : `return h < 48 ? ˋ${nf(h)} Std.ˋ : zahlWort(Math.round(h / 24), "Tag", "Tage");`
+- `src/modules/zwillingRegler/q5t7/TempoKarte.jsx:21`
+  - avant : `const std = (h) => (h == null ? "—" : ˋ${NF.format(h)} hˋ);`
+  - après : `const std = (h) => (h == null ? "—" : ˋ${NF.format(h)} Std.ˋ);`
+- `src/modules/zwillingRegler/q5t7/planLv.js:28`
+  - avant : `const deH = (h) => ˋ${R1(h).toFixed(1).replace(".", ",").replace(/,0$/, "")} hˋ;`
+  - après : `const deH = (h) => ˋ${R1(h).toFixed(1).replace(".", ",").replace(/,0$/, "")} Std.ˋ;`
+- `src/modules/zwillingRegler/q5t7/tempo.js:185`
+  - avant : `grund: ˋZwei Monate nicht erreicht${engpass ? ˋ — am meisten verliert „${engpass.label}“ (${String(engpass.verlust_h).replace(".", ",")} h)ˋ : ""}: auf das Erreichbare zurücknehmen oder die Ursache beheben.ˋ };`
+  - après : `grund: ˋZwei Monate nicht erreicht${engpass ? ˋ — am meisten verliert „${engpass.label}“ (${String(engpass.verlust_h).replace(".", ",")} Std.)ˋ : ""}: auf das Erreichbare zurücknehmen oder die Ursache beheben.ˋ };`
+- `src/modules/zwillingRegler/q6/Einstellen.jsx:39`
+  - avant : `<span className="zqe-el-wert">{g.soll && g.soll.wert != null ? ˋ${tt("Soll")} ${anteil(g.soll.wert)}ˋ : tt("Soll noch nicht abgeleitet")}{g.verlust ? <small>{ˋ · − ${String(g.verlust).replace(".", ",")} h ${tt("diese Woche")}ˋ}</small> : nu`
+  - après : `<span className="zqe-el-wert">{g.soll && g.soll.wert != null ? ˋ${tt("Soll")} ${anteil(g.soll.wert)}ˋ : tt("Soll noch nicht abgeleitet")}{g.verlust ? <small>{ˋ · − ${String(g.verlust).replace(".", ",")} Std. ${tt("diese Woche")}ˋ}</small> :`
+- `src/modules/zwillingRegler/q6/FaktenPrognose.jsx:32`
+  - avant : `<span className="zls-fp-zahl" data-ton={p.gleich ? "gefahr" : "ok"}>{p.gleich ? ˋ${ca(p.gleich)}${std(p.gleich.stunden)}ˋ : "0 h"}</span>`
+  - après : `<span className="zls-fp-zahl" data-ton={p.gleich ? "gefahr" : "ok"}>{p.gleich ? ˋ${ca(p.gleich)}${std(p.gleich.stunden)}ˋ : "0 Std."}</span>`
+- `src/modules/zwillingRegler/uebung/vorwocheUebung.js:33`
+  - avant : `const h = (x) => ˋ${R1(x).toLocaleString("de-DE")} hˋ;`
+  - après : `const h = (x) => ˋ${R1(x).toLocaleString("de-DE")} Std.ˋ;`
+- `src/modules/zwillingRegler/verhalten/WaErinnerung.jsx:22`
+  - avant : `langsam: "antwortet meist erst nach mehr als 24 h",`
+  - après : `langsam: "antwortet meist erst nach mehr als 24 Std.",`
+- `src/modules/zwillingRegler/verhalten/WaErinnerung.jsx:23`
+  - avant : `vorlauf: ˋantwortet meist rasch — ${VORLAUF_H} h vor der ersten offenen Schichtˋ,`
+  - après : `vorlauf: ˋantwortet meist rasch — ${VORLAUF_H} Std. vor der ersten offenen Schichtˋ,`
+- `src/modules/zwillingRegler/verhalten/WaErinnerung.jsx:24`
+  - avant : `standard: ˋkeine Antwortgewohnheit bekannt — Standard: ${VORLAUF_H} h vor der ersten offenen Schichtˋ,`
+  - après : `standard: ˋkeine Antwortgewohnheit bekannt — Standard: ${VORLAUF_H} Std. vor der ersten offenen Schichtˋ,`
+- `src/modules/zwillingRegler/verhalten/appZwilling.js:219`
+  - avant : `warum.push(ˋWirkung: ${imp.stunden != null ? ˋ${fmtH(imp.stunden)} h wechseln den Trägerˋ : "Stunden nicht im Plan"}${imp.schliesst && imp.schliesst.length ? ˋ · schließt ${plural(imp.schliesst.length, "Fall", "Fälle")}ˋ : ""}${imp.oeffnet `
+  - après : `warum.push(ˋWirkung: ${imp.stunden != null ? ˋ${fmtH(imp.stunden)} Std. wechseln den Trägerˋ : "Stunden nicht im Plan"}${imp.schliesst && imp.schliesst.length ? ˋ · schließt ${plural(imp.schliesst.length, "Fall", "Fälle")}ˋ : ""}${imp.oeffn`
+- `src/modules/zwillingRegler/verhalten/appZwilling.js:301`
+  - avant : `zeilen.push({ ...basis, ...kopf, grund: neu ? ˋ${fmtH(s.stunden)} h gehalten — vor der Schicht gelöstˋ : "vor der Schicht gelöst (Stunden schon gezählt)", ton: "ok", _h: neu ? s.stunden : 0,`
+  - après : `zeilen.push({ ...basis, ...kopf, grund: neu ? ˋ${fmtH(s.stunden)} Std. gehalten — vor der Schicht gelöstˋ : "vor der Schicht gelöst (Stunden schon gezählt)", ton: "ok", _h: neu ? s.stunden : 0,`
+- `src/modules/zwillingRegler/verhalten/appZwilling.js:302`
+  - avant : `warum: [...basis.warum, ˋSchicht am ${kurz(s.iso)}${s.e && s.e.von ? ˋ ab ${s.e.von}ˋ : ""}: ${fmtH(s.stunden)} h laut Plan.ˋ] });`
+  - après : `warum: [...basis.warum, ˋSchicht am ${kurz(s.iso)}${s.e && s.e.von ? ˋ ab ${s.e.von}ˋ : ""}: ${fmtH(s.stunden)} Std. laut Plan.ˋ] });`
+- `src/modules/zwillingRegler/verhalten/appZwilling.js:319`
+  - avant : `{ n: ˋ${fmtH(stunden)} hˋ, text: "verhindert", ton: stunden ? "ok" : "info" },`
+  - après : `{ n: ˋ${fmtH(stunden)} Std.ˋ, text: "verhindert", ton: stunden ? "ok" : "info" },`
+- `src/modules/zwillingRegler/verhalten/aufgabenZwilling.js:184`
+  - avant : `const stunden = (min) => ˋ${String(Math.round((min / 60) * 10) / 10).replace(".", ",")} hˋ;`
+  - après : `const stunden = (min) => ˋ${String(Math.round((min / 60) * 10) / 10).replace(".", ",")} Std.ˋ;`
+- `src/modules/zwillingRegler/verhalten/diagnoseZwilling.js:59`
+  - avant : `{ n: frisch.length, text: "Fehler 24 h", ton: frisch.length ? "rot" : "ok" },`
+  - après : `{ n: frisch.length, text: "Fehler 24 Std.", ton: frisch.length ? "rot" : "ok" },`
+- `src/modules/zwillingRegler/verhalten/leitungZwilling.js:97`
+  - avant : `zeilen.push({ key: ˋg${g.nr}|${p.projekt}ˋ, tag: g.label, klein: ˋGlied ${g.nr}/7ˋ, wer: p.projekt, grund: ˋ−${fmtH(p.verlust)} h zwischen ${vor ? vor.label : "Start"} und ${g.label}ˋ,`
+  - après : `zeilen.push({ key: ˋg${g.nr}|${p.projekt}ˋ, tag: g.label, klein: ˋGlied ${g.nr}/7ˋ, wer: p.projekt, grund: ˋ−${fmtH(p.verlust)} Std. zwischen ${vor ? vor.label : "Start"} und ${g.label}ˋ,`
+- `src/modules/zwillingRegler/verhalten/leitungZwilling.js:104`
+  - avant : `zeilen.push({ key: ˋb|${b.key}ˋ, tag: b.label, klein: "Bedingung", wer: ˋ${b.faelle} Fall${b.faelle === 1 ? "" : "e"}ˋ, grund: b.stunden ? ˋ${fmtH(b.stunden)} h im Plan blockiertˋ : "ohne Bezug zu einer Schicht — in Fällen gezählt",`
+  - après : `zeilen.push({ key: ˋb|${b.key}ˋ, tag: b.label, klein: "Bedingung", wer: ˋ${b.faelle} Fall${b.faelle === 1 ? "" : "e"}ˋ, grund: b.stunden ? ˋ${fmtH(b.stunden)} Std. im Plan blockiertˋ : "ohne Bezug zu einer Schicht — in Fällen gezählt",`
+- `src/modules/zwillingRegler/verhalten/leitungZwilling.js:112`
+  - avant : `titel: k.luecke ? ˋ${fmtH(k.luecke)} h fehlen in der Kette dieser Woche${engpass ? ˋ — Engpass: ${engpass.label}ˋ : ""}ˋ : basis ? "Die Kette dieser Woche hält bis zum letzten gemessenen Glied" : "Kette der Stunde: noch nichts fällig",`
+  - après : `titel: k.luecke ? ˋ${fmtH(k.luecke)} Std. fehlen in der Kette dieser Woche${engpass ? ˋ — Engpass: ${engpass.label}ˋ : ""}ˋ : basis ? "Die Kette dieser Woche hält bis zum letzten gemessenen Glied" : "Kette der Stunde: noch nichts fällig",`
+- `src/modules/zwillingRegler/verhalten/leitungZwilling.js:113`
+  - avant : `sub: ˋ${GLIEDER.map((g) => g.label).join(" → ")}. ${basis ? ˋ${fmtH(basis.wirksam)} h beauftragt auf den vergangenen Tagen.ˋ : ""}${ungemessen.length ? ˋ Nicht gemessen: ${ungemessen.join(", ")}.ˋ : ""}ˋ,`
+  - après : `sub: ˋ${GLIEDER.map((g) => g.label).join(" → ")}. ${basis ? ˋ${fmtH(basis.wirksam)} Std. beauftragt auf den vergangenen Tagen.ˋ : ""}${ungemessen.length ? ˋ Nicht gemessen: ${ungemessen.join(", ")}.ˋ : ""}ˋ,`
+- `src/modules/zwillingRegler/verhalten/leitungZwilling.js:118`
+  - avant : `{ n: ˋ${fmtH(k.luecke || 0)} hˋ, text: "Lücke", ton: k.luecke ? "rot" : "ok" },`
+  - après : `{ n: ˋ${fmtH(k.luecke || 0)} Std.ˋ, text: "Lücke", ton: k.luecke ? "rot" : "ok" },`
+- `src/modules/zwillingRegler/verhalten/leitungZwilling.js:119`
+  - avant : `{ n: engpass ? ˋ${fmtH(engpass.verlust)} hˋ : "0 h", text: engpass ? "am Engpass" : "kein Engpass", ton: engpass ? "orange" : "ok" },`
+  - après : `{ n: engpass ? ˋ${fmtH(engpass.verlust)} Std.ˋ : "0 Std.", text: engpass ? "am Engpass" : "kein Engpass", ton: engpass ? "orange" : "ok" },`
+- `src/modules/zwillingRegler/verhalten/msgsZwilling.js:24`
+  - avant : `const warteText = (h) => (h < 1 ? "seit < 1 h" : h < 48 ? ˋseit ${Math.floor(h)} hˋ : ˋseit ${Math.floor(h / 24)} Tagenˋ);`
+  - après : `const warteText = (h) => (h < 1 ? "seit < 1 Std." : h < 48 ? ˋseit ${Math.floor(h)} Std.ˋ : ˋseit ${Math.floor(h / 24)} Tagenˋ);`
+- `src/modules/zwillingRegler/verhalten/periodeZwilling.js:69`
+  - avant : `grund: ˋ${zahl(h1(ohneMin))} h vergangener Schichten ohne Status — weder als geleistet noch als ausgefallen gezähltˋ,`
+  - après : `grund: ˋ${zahl(h1(ohneMin))} Std. vergangener Schichten ohne Status — weder als geleistet noch als ausgefallen gezähltˋ,`
+- `src/modules/zwillingRegler/verhalten/periodeZwilling.js:73`
+  - avant : `zeilen.push({ key: ˋb|${b.baustelle}ˋ, tag: ˋ${zahl(h1(b.gemessen + b.offen))} hˋ, klein: "Prognose", wer: b.baustelle, was: "",`
+  - après : `zeilen.push({ key: ˋb|${b.baustelle}ˋ, tag: ˋ${zahl(h1(b.gemessen + b.offen))} Std.ˋ, klein: "Prognose", wer: b.baustelle, was: "",`
+- `src/modules/zwillingRegler/verhalten/periodeZwilling.js:74`
+  - avant : `grund: ˋ${zahl(h1(b.gemessen))}\u00a0h geleistet, ${zahl(h1(b.offen))} h noch geplant${b.ohne ? ˋ, ${b.ohne} ohne Statusˋ : ""}ˋ, ton: "info" });`
+  - après : `grund: ˋ${zahl(h1(b.gemessen))}\u00a0h geleistet, ${zahl(h1(b.offen))} Std. noch geplant${b.ohne ? ˋ, ${b.ohne} ohne Statusˋ : ""}ˋ, ton: "info" });`
+- `src/modules/zwillingRegler/verhalten/periodeZwilling.js:78`
+  - avant : `titel: leer ? ˋ${g.name}: keine Schicht im Planˋ : ˋ${g.name}: ${zahl(h1(prognoseMin))} h vorhergesagt${pz != null ? ˋ (${pz > 0 ? "+" : pz < 0 ? "−" : ""}${Math.abs(pz)}\u00a0% zum Vor${art === "quartal" ? "quartal" : "monat"})ˋ : ""}ˋ,`
+  - après : `titel: leer ? ˋ${g.name}: keine Schicht im Planˋ : ˋ${g.name}: ${zahl(h1(prognoseMin))} Std. vorhergesagt${pz != null ? ˋ (${pz > 0 ? "+" : pz < 0 ? "−" : ""}${Math.abs(pz)}\u00a0% zum Vor${art === "quartal" ? "quartal" : "monat"})ˋ : ""}ˋ,`
+- `src/modules/zwillingRegler/verhalten/periodeZwilling.js:82`
+  - avant : `{ n: ˋ${zahl(h1(gemessenMin))} hˋ, text: "geleistet", ton: "ok" },`
+  - après : `{ n: ˋ${zahl(h1(gemessenMin))} Std.ˋ, text: "geleistet", ton: "ok" },`
+- `src/modules/zwillingRegler/verhalten/periodeZwilling.js:83`
+  - avant : `{ n: ˋ${zahl(h1(offenMin))} hˋ, text: "noch geplant", ton: "info" },`
+  - après : `{ n: ˋ${zahl(h1(offenMin))} Std.ˋ, text: "noch geplant", ton: "info" },`
+- `src/modules/zwillingRegler/verhalten/personalZwilling.js:322`
+  - avant : `zeilen.push({ key: ˋul|${a.id || a.erstellt || zeitraum}|${m.id || m.name}ˋ, tag: zeitraum, klein: eigene.length ? ˋ${n1(eigene.length, "Schicht", "Schichten")} · ${bekannt ? ˋ${zahlDe(summe)} hˋ : "Stunden nicht gemessen"}ˋ : "keine Schich`
+  - après : `zeilen.push({ key: ˋul|${a.id || a.erstellt || zeitraum}|${m.id || m.name}ˋ, tag: zeitraum, klein: eigene.length ? ˋ${n1(eigene.length, "Schicht", "Schichten")} · ${bekannt ? ˋ${zahlDe(summe)} Std.ˋ : "Stunden nicht gemessen"}ˋ : "keine Sch`
+- `src/modules/zwillingRegler/verhalten/projekteZwilling.js:24`
+  - avant : `const h = (n) => ˋ${(Math.round((+n || 0) * 10) / 10).toLocaleString("de-DE")} hˋ;`
+  - après : `const h = (n) => ˋ${(Math.round((+n || 0) * 10) / 10).toLocaleString("de-DE")} Std.ˋ;`
+- `src/modules/zwillingRegler/verhalten/register.js:36`
+  - avant : `plan_ablauf: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/planZwilling.js", montiert: ["src/modules/zwillingRegler/f5bAppHosts.js"], text: "Ablauf der nächsten Woche gegen sein Modell: angelegt, jede Schicht m`
+  - après : `plan_ablauf: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/planZwilling.js", montiert: ["src/modules/zwillingRegler/f5bAppHosts.js"], text: "Ablauf der nächsten Woche gegen sein Modell: angelegt, jede Schicht m`
+- `src/modules/zwillingRegler/verhalten/register.js:37`
+  - avant : `plan_auffaellig: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/planZwilling.js", montiert: ["src/modules/zwillingRegler/f5bAppHosts.js"], text: "Auffälliges gegenüber der Gewohnheit: geplante Stunden je Baustel`
+  - après : `plan_auffaellig: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/planZwilling.js", montiert: ["src/modules/zwillingRegler/f5bAppHosts.js"], text: "Auffälliges gegenüber der Gewohnheit: geplante Stunden je Baustel`
+- `src/modules/zwillingRegler/verhalten/vorhersageRepository.js:45`
+  - avant : `ref: r.neu.map((x) => x.montag).join(","), nachher: r.neu.map((x) => ˋ${x.montag}: ${x.stunden} hˋ).join(" · "),`
+  - après : `ref: r.neu.map((x) => x.montag).join(","), nachher: r.neu.map((x) => ˋ${x.montag}: ${x.stunden} Std.ˋ).join(" · "),`
+- `src/modules/zwillingRegler/verhalten/vorhersageZwilling.js:88`
+  - avant : `zeilen.push({ key: ˋl|${v.montag}ˋ, tag: ˋab ${kurz(v.montag)}ˋ, klein: "läuft", wer: ˋ${zahl(v.stunden)} h vorhergesagtˋ, was: ˋ${v.schichten} Schichtenˋ, grund: "Festgehalten — der Vergleich folgt nach dem Sonntag", warum: [ˋFestgehalten `
+  - après : `zeilen.push({ key: ˋl|${v.montag}ˋ, tag: ˋab ${kurz(v.montag)}ˋ, klein: "läuft", wer: ˋ${zahl(v.stunden)} Std. vorhergesagtˋ, was: ˋ${v.schichten} Schichtenˋ, grund: "Festgehalten — der Vergleich folgt nach dem Sonntag", warum: [ˋFestgehalt`
+- `src/modules/zwillingRegler/verhalten/vorhersageZwilling.js:93`
+  - avant : `zeilen.push({ key: ˋn|${v.montag}ˋ, tag: ˋab ${kurz(v.montag)}ˋ, klein: "nicht gemessen", wer: ˋ${zahl(v.stunden)} h vorhergesagtˋ, was: "", grund: "Die Woche liegt nicht mehr im gelesenen Plan — kein Ist", ton: "info" });`
+  - après : `zeilen.push({ key: ˋn|${v.montag}ˋ, tag: ˋab ${kurz(v.montag)}ˋ, klein: "nicht gemessen", wer: ˋ${zahl(v.stunden)} Std. vorhergesagtˋ, was: "", grund: "Die Woche liegt nicht mehr im gelesenen Plan — kein Ist", ton: "info" });`
+- `src/modules/zwillingRegler/verhalten/vorhersageZwilling.js:98`
+  - avant : `zeilen.push({ key: ˋu|${v.montag}ˋ, tag: ˋab ${kurz(v.montag)}ˋ, klein: "Ist unvollständig", wer: ˋ${zahl(v.stunden)} h vorhergesagt · ${zahl(ist.stunden)} h Istˋ, was: "", grund: ˋ${ist.ohne} ${ist.ohne === 1 ? "Schicht" : "Schichten"} ohn`
+  - après : `zeilen.push({ key: ˋu|${v.montag}ˋ, tag: ˋab ${kurz(v.montag)}ˋ, klein: "Ist unvollständig", wer: ˋ${zahl(v.stunden)} Std. vorhergesagt · ${zahl(ist.stunden)} Std. Istˋ, was: "", grund: ˋ${ist.ohne} ${ist.ohne === 1 ? "Schicht" : "Schichten`
+- `src/modules/zwillingRegler/verhalten/vorhersageZwilling.js:104`
+  - avant : `zeilen.push({ key: ˋv|${v.montag}ˋ, tag: ˋab ${kurz(v.montag)}ˋ, klein: pz == null ? "—" : ˋ${pz > 0 ? "+" : pz < 0 ? "−" : "±"}${Math.abs(pz)}\u00a0%ˋ, wer: ˋ${zahl(v.stunden)} h vorhergesagt · ${zahl(ist.stunden)} h Istˋ, was: "",`
+  - après : `zeilen.push({ key: ˋv|${v.montag}ˋ, tag: ˋab ${kurz(v.montag)}ˋ, klein: pz == null ? "—" : ˋ${pz > 0 ? "+" : pz < 0 ? "−" : "±"}${Math.abs(pz)}\u00a0%ˋ, wer: ˋ${zahl(v.stunden)} Std. vorhergesagt · ${zahl(ist.stunden)} Std. Istˋ, was: "",`
+- `src/modules/zwillingRegler/verhalten/vorhersageZwilling.js:109`
+  - avant : `for (const v of offen) zeilen.push({ key: ˋf|${v.montag}ˋ, tag: ˋab ${kurz(v.montag)}ˋ, klein: "nicht festgehalten", wer: ˋ${zahl(v.stunden)} h vorhergesagtˋ, was: ˋ${v.schichten} Schichtenˋ, grund: "Noch nicht gespeichert — ohne Festhalten`
+  - après : `for (const v of offen) zeilen.push({ key: ˋf|${v.montag}ˋ, tag: ˋab ${kurz(v.montag)}ˋ, klein: "nicht festgehalten", wer: ˋ${zahl(v.stunden)} Std. vorhergesagtˋ, was: ˋ${v.schichten} Schichtenˋ, grund: "Noch nicht gespeichert — ohne Festhal`
+
+## Bancs (62 lignes, 17 fichiers)
+
+- `src/__tests__/n3-q2-1213/5-engpass-traeger.test.jsx:72`
+  - avant : `expect(wartenText(30)).toBe("30 h");`
+  - après : `expect(wartenText(30)).toBe("30 Std.");`
+- `src/__tests__/q5-t7-1213/l341-plan-lv-signal.test.js:58`
+  - avant : `// 4 jours × 4 personnes × 8 h = 128 h planifiées ; Rest des positions en heures : (200−150) + (120−100) = 70 h (le « St » ignoré)`
+  - après : `// 4 jours × 4 personnes × 8 Std. = 128 Std. planifiées ; Rest des positions en heures : (200−150) + (120−100) = 70 Std. (le « St » ignoré)`
+- `src/__tests__/q5-t7-1213/l341-plan-lv-signal.test.js:60`
+  - avant : `expect(nord.text).toBe("Baustelle Nord · Gleis 3 · KW51-erfunden · geplant 128 h · LV-Rest 70 h (Positionen in Stunden)");`
+  - après : `expect(nord.text).toBe("Baustelle Nord · Gleis 3 · KW51-erfunden · geplant 128 Std. · LV-Rest 70 Std. (Positionen in Stunden)");`
+- `src/__tests__/q5-t7-1213/l341-plan-lv-signal.test.js:71`
+  - avant : `"Baustelle Nord · Gleis 3 · KW51-erfunden · geplant 128 h · LV-Rest 70 h (Positionen in Stunden)",`
+  - après : `"Baustelle Nord · Gleis 3 · KW51-erfunden · geplant 128 Std. · LV-Rest 70 Std. (Positionen in Stunden)",`
+- `src/__tests__/q5-t7-1213/l341-plan-lv-signal.test.js:72`
+  - avant : `"Baustelle Ost (ohne Projekt) · KW51-erfunden · geplant 8 h · kein Projekt mit dieser Baustelle",`
+  - après : `"Baustelle Ost (ohne Projekt) · KW51-erfunden · geplant 8 Std. · kein Projekt mit dieser Baustelle",`
+- `src/__tests__/q5-t7-1213/l341-plan-lv-signal.test.js:73`
+  - avant : `"Baustelle Süd · Weiche 12 · KW51-erfunden · geplant 32 h · keine LV-Position in Stunden",`
+  - après : `"Baustelle Süd · Weiche 12 · KW51-erfunden · geplant 32 Std. · keine LV-Position in Stunden",`
+- `src/__tests__/q5-t7-1213/l341-plan-lv-signal.test.js:89`
+  - avant : `// Nord : 1 Sakra (150 → 01.01) + 2 Sipo (100 → 01.02) + 1 « 200 » (sans position dans ce LV), 4 jours × 8 h`
+  - après : `// Nord : 1 Sakra (150 → 01.01) + 2 Sipo (100 → 01.02) + 1 « 200 » (sans position dans ce LV), 4 jours × 8 Std.`
+- `src/__tests__/q5-t7-1213/l341-plan-lv-signal.test.js:94`
+  - avant : `expect(n.text).toBe("Baustelle Nord · Gleis 3 · KW51-erfunden · geplant 128 h · "`
+  - après : `expect(n.text).toBe("Baustelle Nord · Gleis 3 · KW51-erfunden · geplant 128 Std. · "`
+- `src/__tests__/q5-t7-1213/l341-plan-lv-signal.test.js:95`
+  - avant : `+ "01.01.0010 Sicherungsaufsicht: Rest 50 h, geplant 32 h → nach Plan 18 h · "`
+  - après : `+ "01.01.0010 Sicherungsaufsicht: Rest 50 Std., geplant 32 Std. → nach Plan 18 Std. · "`
+- `src/__tests__/q5-t7-1213/l341-plan-lv-signal.test.js:96`
+  - avant : `+ "01.02.0010 Sicherungsposten: Rest 20 h, geplant 64 h → nach Plan −44 h · ohne LV-Position 32 h");`
+  - après : `+ "01.02.0010 Sicherungsposten: Rest 20 Std., geplant 64 Std. → nach Plan −44 Std. · ohne LV-Position 32 Std.");`
+- `src/modules/zwillingRegler/__tests__/annexe5-wa-gf-1213.test.jsx:3`
+  - avant : `//   ① WhatsApp « Wann erinnern? » : le moment de la relance d'après l'habitude (lent : maintenant ; sinon 48 h avant la`
+  - après : `//   ① WhatsApp « Wann erinnern? » : le moment de la relance d'après l'habitude (lent : maintenant ; sinon 48 Std. avant la`
+- `src/modules/zwillingRegler/__tests__/annexe5-wa-gf-1213.test.jsx:36`
+  - avant : `// l'habitude : deux semaines passées, envoi le lundi 8 h ; « lent » répond 30 h après, « rapide » 2 h après`
+  - après : `// l'habitude : deux semaines passées, envoi le lundi 8 Std. ; « lent » répond 30 Std. après, « rapide » 2 Std. après`
+- `src/modules/zwillingRegler/__tests__/annexe5-wa-gf-1213.test.jsx:50`
+  - avant : `it("lent : maintenant ; rapide : 48 h avant ; sans habitude : le Standard ; confirmé : absent", async () => {`
+  - après : `it("lent : maintenant ; rapide : 48 Std. avant ; sans habitude : le Standard ; confirmé : absent", async () => {`
+- `src/modules/zwillingRegler/__tests__/annexe5-wa-gf-1213.test.jsx:68`
+  - avant : `expect(x).toContain("antwortet meist erst nach mehr als 24 h");`
+  - après : `expect(x).toContain("antwortet meist erst nach mehr als 24 Std.");`
+- `src/modules/zwillingRegler/__tests__/annexe5-wa-gf-1213.test.jsx:69`
+  - avant : `expect(x).toContain("keine Antwortgewohnheit bekannt — Standard: 48 h vor der ersten offenen Schicht");`
+  - après : `expect(x).toContain("keine Antwortgewohnheit bekannt — Standard: 48 Std. vor der ersten offenen Schicht");`
+- `src/modules/zwillingRegler/__tests__/hf1-zeile161-ln-fakten-1213.test.jsx:82`
+  - avant : `expect(html).toContain("24 h · 1 Fall");`
+  - après : `expect(html).toContain("24 Std. · 1 Fall");`
+- `src/modules/zwillingRegler/__tests__/hf1-zeile161-ln-fakten-1213.test.jsx:86`
+  - avant : `// file lue sans fait LN : pas de lignes à 0 h, seulement les heures sans message`
+  - après : `// file lue sans fait LN : pas de lignes à 0 Std., seulement les heures sans message`
+- `src/modules/zwillingRegler/__tests__/hf1-zeile26-soll-vertrag-1213.test.jsx:23`
+  - avant : `// Projet A : Zeitraum = la période → part 1 ; Soll 150 = 400 h, 200 = 20 h → 420 h, plan 356 h → 64 h « nicht geplant ».`
+  - après : `// Projet A : Zeitraum = la période → part 1 ; Soll 150 = 400 Std., 200 = 20 Std. → 420 Std., plan 356 Std. → 64 Std. « nicht geplant ».`
+- `src/modules/zwillingRegler/__tests__/hf1-zeile26-soll-vertrag-1213.test.jsx:25`
+  - avant : `// Projet B : Soll 100 h, plan 240 h → 140 h « über dem Soll geplant », jamais une perte négative.`
+  - après : `// Projet B : Soll 100 Std., plan 240 Std. → 140 Std. « über dem Soll geplant », jamais une perte négative.`
+- `src/modules/zwillingRegler/__tests__/hf1-zeile26-soll-vertrag-1213.test.jsx:125`
+  - avant : `expect(html).toContain("Soll 420 h");`
+  - après : `expect(html).toContain("Soll 420 Std.");`
+- `src/modules/zwillingRegler/__tests__/hf1-zeile29-sakra-1213.test.jsx:3`
+  - avant : `//  Écart Q1 (q1-kapitel-3 › #29) : « pas de titulaire Sakra (drill vers einsatzleiter seul) » ; 16 h « offen », « nicht gemessen ».`
+  - après : `//  Écart Q1 (q1-kapitel-3 › #29) : « pas de titulaire Sakra (drill vers einsatzleiter seul) » ; 16 Std. « offen », « nicht gemessen ».`
+- `src/modules/zwillingRegler/__tests__/hf1-zeile29-sakra-1213.test.jsx:77`
+  - avant : `expect(html).toMatch(/data-offen="">[^<]*h offen/);`
+  - après : `expect(html).toMatch(/data-offen="">[^<]* Std\. offen/);`
+- `src/modules/zwillingRegler/__tests__/integration-leitstand-wahr-1213.test.jsx:5`
+  - avant : `//   global de Durchführung, posé à {} au démarrage : « Durchgeführt 0 h − 23 h », « Nachgewiesen 0 h ohne Verlust »,`
+  - après : `//   global de Durchführung, posé à {} au démarrage : « Durchgeführt 0 Std. − 23 Std. », « Nachgewiesen 0 Std. ohne Verlust »,`
+- `src/modules/zwillingRegler/__tests__/integration-leitstand-wahr-1213.test.jsx:6`
+  - avant : `//   « Freigegeben 0 h ohne Verlust », Engpass faux ; la file non lue y passait pour « in Ordnung ».`
+  - après : `//   « Freigegeben 0 Std. ohne Verlust », Engpass faux ; la file non lue y passait pour « in Ordnung ».`
+- `src/modules/zwillingRegler/__tests__/integration-leitstand-wahr-1213.test.jsx:9`
+  - avant : `//   ② AN, rien encore constaté : Durchgeführt / Nachgewiesen / Freigegeben « nicht gemessen », jamais 0 h, jamais Engpass ;`
+  - après : `//   ② AN, rien encore constaté : Durchgeführt / Nachgewiesen / Freigegeben « nicht gemessen », jamais 0 Std., jamais Engpass ;`
+- `src/modules/zwillingRegler/__tests__/integration-leitstand-wahr-1213.test.jsx:47`
+  - avant : `it("Durchgeführt 0 h avec tout perdu, Engpass Durchgeführt", async () => {`
+  - après : `it("Durchgeführt 0 Std. avec tout perdu, Engpass Durchgeführt", async () => {`
+- `src/modules/zwillingRegler/__tests__/integration-leitstand-wahr-1213.test.jsx:54`
+  - avant : `expect(glied(html, "durchgefuehrt")).toMatch(/(^|\s)0 h/);`
+  - après : `expect(glied(html, "durchgefuehrt")).toMatch(/(^|\s)0 Std\./);`
+- `src/modules/zwillingRegler/__tests__/integration-leitstand-wahr-1213.test.jsx:58`
+  - avant : `describe("② AN, rien encore constaté : « nicht gemessen », jamais 0 h", () => {`
+  - après : `describe("② AN, rien encore constaté : « nicht gemessen », jamais 0 Std.", () => {`
+- `src/modules/zwillingRegler/__tests__/integration-leitstand-wahr-1213.test.jsx:65`
+  - avant : `expect(k.glieder[5].gemessen).toBe(false);   // Freigegeben : aucun statut « ok » ⇒ pas mesuré (hier : 0 h ohne Verlust)`
+  - après : `expect(k.glieder[5].gemessen).toBe(false);   // Freigegeben : aucun statut « ok » ⇒ pas mesuré (hier : 0 Std. ohne Verlust)`
+- `src/modules/zwillingRegler/__tests__/integration-leitstand-wahr-1213.test.jsx:68`
+  - avant : `it(ˋle rendu (${titel}) : ni « 0 h », ni « 0 h ohne Verlust »ˋ, async () => {`
+  - après : `it(ˋle rendu (${titel}) : ni « 0 Std. », ni « 0 Std. ohne Verlust »ˋ, async () => {`
+- `src/modules/zwillingRegler/__tests__/integration-leitstand-wahr-1213.test.jsx:74`
+  - avant : `expect(t, key).not.toMatch(/(^|\s)0 h/);`
+  - après : `expect(t, key).not.toMatch(/(^|\s)0 Std\./);`
+- `src/modules/zwillingRegler/__tests__/integration-leitstand-wahr-1213.test.jsx:76`
+  - avant : `expect(text(html)).not.toMatch(/(^|\s)0 h ohne Verlust/);`
+  - après : `expect(text(html)).not.toMatch(/(^|\s)0 Std\. ohne Verlust/);`
+- `src/modules/zwillingRegler/__tests__/integration-leitstand-wahr-1213.test.jsx:102`
+  - avant : `expect(t).toMatch(/kein Verlust · [\d.,]+ h offen/);`
+  - après : `expect(t).toMatch(/kein Verlust · [\d.,]+ Std\. offen/);`
+- `src/modules/zwillingRegler/__tests__/integration-leitstand-wahr-1213.test.jsx:110`
+  - avant : `expect(k.glieder[3].verlust).toBe(16);   // 2 × 8 h`
+  - après : `expect(k.glieder[3].verlust).toBe(16);   // 2 × 8 Std.`
+- `src/modules/zwillingRegler/__tests__/modul-verhalten-f5b-1213.test.jsx:89`
+  - avant : `// sinon 48 h avant la première Schicht sans réponse. Les cas ci-dessous la mesurent ; données inventées.`
+  - après : `// sinon 48 Std. avant la première Schicht sans réponse. Les cas ci-dessous la mesurent ; données inventées.`
+- `src/modules/zwillingRegler/__tests__/modul-verhalten-f5b-1213.test.jsx:101`
+  - avant : `it("lent : maintenant ; rapide : 48 h avant ; sans habitude : le Standard, aucune habitude inventée ; confirmé : absent", () => {`
+  - après : `it("lent : maintenant ; rapide : 48 Std. avant ; sans habitude : le Standard, aucune habitude inventée ; confirmé : absent", () => {`
+- `src/modules/zwillingRegler/__tests__/modul-verhalten-f5b-1213.test.jsx:430`
+  - avant : `expect(b.zahlen.map((z) => z.n)).toEqual(["7,5 h", "15 h", 1]);   // 8 h de plan moins la pause légale (netMinutes)`
+  - après : `expect(b.zahlen.map((z) => z.n)).toEqual(["7,5 Std.", "15 Std.", 1]);   // 8 Std. de plan moins la pause légale (netMinutes)`
+- `src/modules/zwillingRegler/__tests__/modul-verhalten-f5b-1213.test.jsx:431`
+  - avant : `expect(b.titel).toBe("Dezember 2026: 22,5 h vorhergesagt (+50\u00a0% zum Vormonat)");`
+  - après : `expect(b.titel).toBe("Dezember 2026: 22,5 Std. vorhergesagt (+50\u00a0% zum Vormonat)");`
+- `src/modules/zwillingRegler/__tests__/modul-verhalten-f5b-app-1213.test.jsx:110`
+  - avant : `expect(z.ok.warum.join(" ")).toMatch(/1 Schicht auf dieser Baustelle/); expect(z.ok.warum.join(" ")).toMatch(/Wirkung: 8 h wechseln den Träger/);`
+  - après : `expect(z.ok.warum.join(" ")).toMatch(/1 Schicht auf dieser Baustelle/); expect(z.ok.warum.join(" ")).toMatch(/Wirkung: 8 Std\. wechseln den Träger/);`
+- `src/modules/zwillingRegler/__tests__/modul-verhalten-f5b-app-1213.test.jsx:156`
+  - avant : `expect(b.zahlen.map((z) => z.n)).toEqual(["18,5 h", 3, 2]);`
+  - après : `expect(b.zahlen.map((z) => z.n)).toEqual(["18,5 Std.", 3, 2]);`
+- `src/modules/zwillingRegler/__tests__/modul-verhalten-f5b-app-1213.test.jsx:158`
+  - avant : `expect(b.zeilen[0].grund).toBe("10,5 h gehalten — vor der Schicht gelöst");`
+  - après : `expect(b.zeilen[0].grund).toBe("10,5 Std. gehalten — vor der Schicht gelöst");`
+- `src/modules/zwillingRegler/__tests__/modul-verhalten-f5b-aufgaben-1213.test.jsx:164`
+  - avant : `expect(t).toContain("· Ist-Zeiten: 1 von 2 Schichten erfasst, 8 h");`
+  - après : `expect(t).toContain("· Ist-Zeiten: 1 von 2 Schichten erfasst, 8 Std.");`
+- `src/modules/zwillingRegler/__tests__/modul-verhalten-f5b-aufgaben-1213.test.jsx:170`
+  - avant : `expect(tagesberichtText(u)).toContain("Ist-Zeiten: 1 von 2 Schichten erfasst, 7,3 h");`
+  - après : `expect(tagesberichtText(u)).toContain("Ist-Zeiten: 1 von 2 Schichten erfasst, 7,3 Std.");`
+- `src/modules/zwillingRegler/__tests__/modul-verhalten-f5b-aufgaben-1213.test.jsx:173`
+  - avant : `expect(tagesberichtText(tagesFakten({ week: AUFG_WOCHE, datum: "2026-12-10", ist: { anwesen: null, ist: null, durchfuehrung: null }, checkin: [] }))).toMatch(/Ist-Zeiten: 0 von 2 Schichten erfasst, 0 h[\s\S]*Check-in: 0 vor Ort, 2 ohne Chec`
+  - après : `expect(tagesberichtText(tagesFakten({ week: AUFG_WOCHE, datum: "2026-12-10", ist: { anwesen: null, ist: null, durchfuehrung: null }, checkin: [] }))).toMatch(/Ist-Zeiten: 0 von 2 Schichten erfasst, 0 Std\.[\s\S]*Check-in: 0 vor Ort, 2 ohne `
+- `src/modules/zwillingRegler/__tests__/modul-verhalten-f5b-aufgaben-1213.test.jsx:182`
+  - avant : `expect(b.zeilen.slice(0, 2).map((z) => [z.wer, z.grund, z.ton])).toEqual([["Ist-Zeiten", "1 von 2 erfasst, 8 h", "orange"], ["Check-in", "1 vor Ort, 1 ohne Check-in", "orange"]]);`
+  - après : `expect(b.zeilen.slice(0, 2).map((z) => [z.wer, z.grund, z.ton])).toEqual([["Ist-Zeiten", "1 von 2 erfasst, 8 Std.", "orange"], ["Check-in", "1 vor Ort, 1 ohne Check-in", "orange"]]);`
+- `src/modules/zwillingRegler/__tests__/modul-verhalten-f5b-aufgaben-1213.test.jsx:192`
+  - avant : `expect(r(h(TagesberichtVorschlag, { f: f0, patch: () => {}, week: AUFG_WOCHE, lnState: LN_STATE, ist: AUFG_IST, checkin: AUFG_CHECKIN }))).toMatch(/1 von 2 erfasst, 8 h[\s\S]*1 vor Ort, 1 ohne Check-in/);`
+  - après : `expect(r(h(TagesberichtVorschlag, { f: f0, patch: () => {}, week: AUFG_WOCHE, lnState: LN_STATE, ist: AUFG_IST, checkin: AUFG_CHECKIN }))).toMatch(/1 von 2 erfasst, 8 Std\.[\s\S]*1 vor Ort, 1 ohne Check-in/);`
+- `src/modules/zwillingRegler/__tests__/modul-verhalten-f5b-gedaechtnis-1213.test.jsx:95`
+  - avant : `it("erreurs 24 h regroupées → rouge ; contrôle non lu, canal interrompu → « nicht gemessen » ; Vorhersage jamais inventée", () => {`
+  - après : `it("erreurs 24 Std. regroupées → rouge ; contrôle non lu, canal interrompu → « nicht gemessen » ; Vorhersage jamais inventée", () => {`
+- `src/modules/zwillingRegler/__tests__/modul-verhalten-f5b-gedaechtnis-1213.test.jsx:146`
+  - avant : `expect(b.titel).toMatch(/^22,5 h fehlen in der Kette dieser Woche — Engpass: Nachgewiesen/);`
+  - après : `expect(b.titel).toMatch(/^22,5 Std\. fehlen in der Kette dieser Woche — Engpass: Nachgewiesen/);`
+- `src/modules/zwillingRegler/__tests__/modul-verhalten-f5b-gedaechtnis-1213.test.jsx:148`
+  - avant : `expect(b.zeilen.find((z) => z.key === "b|material").grund).toBe("15 h im Plan blockiert");`
+  - après : `expect(b.zeilen.find((z) => z.key === "b|material").grund).toBe("15 Std. im Plan blockiert");`
+- `src/modules/zwillingRegler/__tests__/modul-verhalten-f5b-personal-1213.test.jsx:131`
+  - avant : `expect(b.zeilen[0]).toMatchObject({ wer: "‹nom inventé du banc›", klein: "2 Schichten · 16 h", ton: "rot" });`
+  - après : `expect(b.zeilen[0]).toMatchObject({ wer: "‹nom inventé du banc›", klein: "2 Schichten · 16 Std.", ton: "rot" });`
+- `src/modules/zwillingRegler/__tests__/q2-hauptursache-1213.test.jsx:42`
+  - avant : `expect(hauptursacheText(hauptursache(NIE, v))).toBe("Hauptursache im gewählten Zeitraum: Einweisung fehlt (− 12 h · 60 % des Verlusts)");`
+  - après : `expect(hauptursacheText(hauptursache(NIE, v))).toBe("Hauptursache im gewählten Zeitraum: Einweisung fehlt (− 12 Std. · 60 % des Verlusts)");`
+- `src/modules/zwillingRegler/__tests__/q2-hauptursache-1213.test.jsx:46`
+  - avant : `.toBe("Hauptursache im gewählten Zeitraum: Verlust ohne Fall in der Liste (− 5 h · 100 % des Verlusts)");`
+  - après : `.toBe("Hauptursache im gewählten Zeitraum: Verlust ohne Fall in der Liste (− 5 Std. · 100 % des Verlusts)");`
+- `src/modules/zwillingRegler/__tests__/q2-woche-nachspielen-1213.test.jsx:113`
+  - avant : `expect(x).toContain("320 h");   // ce qui avait été gesichert (historique inventé : 320 h beauftragt)`
+  - après : `expect(x).toContain("320 Std.");   // ce qui avait été gesichert (historique inventé : 320 Std. beauftragt)`
+- `src/modules/zwillingRegler/__tests__/vorwoche-uebung-1213.test.jsx:36`
+  - avant : `expect(e.erklaerung).toBe("Bestätigt: 12 h verloren — Geplant 4 h, Durchgeführt 2 h.");`
+  - après : `expect(e.erklaerung).toBe("Bestätigt: 12 Std. verloren — Geplant 4 Std., Durchgeführt 2 Std..");`
+- `src/modules/zwillingRegler/__tests__/vorwoche-uebung-1213.test.jsx:40`
+  - avant : `expect(z.erklaerung).toBe("30 h von 80 h beauftragt (38 %).");`
+  - après : `expect(z.erklaerung).toBe("30 Std. von 80 Std. beauftragt (38 %).");`
+- `src/modules/zwillingRegler/__tests__/vorwoche-uebung-1213.test.jsx:69`
+  - avant : `expect(text(finden(baum, "data-anker", "zwilling.vorwoche-uebung.engpass")[0])).toContain("✗ Gemessen war: Bestätigt: 12 h verloren");`
+  - après : `expect(text(finden(baum, "data-anker", "zwilling.vorwoche-uebung.engpass")[0])).toContain("✗ Gemessen war: Bestätigt: 12 Std. verloren");`
+- `src/modules/zwillingRegler/messung/__tests__/messung-alles-1213.test.jsx:118`
+  - avant : `it("287 PM : 12 h hors LV, mesurées (pas « geschätzt »)", async () => {`
+  - après : `it("287 PM : 12 Std. hors LV, mesurées (pas « geschätzt »)", async () => {`
+- `src/modules/zwillingRegler/messung/__tests__/messung-alles-1213.test.jsx:203`
+  - avant : `expect(m).toEqual({ basis: 2, faelle: [{ id: "ohne-lv:p1:150", text: "A7 Nord · Funktion 150: 12,3 h ohne LV-Position", stunden: 12.3 }] });`
+  - après : `expect(m).toEqual({ basis: 2, faelle: [{ id: "ohne-lv:p1:150", text: "A7 Nord · Funktion 150: 12,3 Std. ohne LV-Position", stunden: 12.3 }] });`
+- `src/modules/zwillingRegler/messung/__tests__/messung-lv-beobachter-20.test.jsx:96`
+  - avant : `...Array.from({ length: 8 }, () => s(200, { ln: true })),   // mûres, LN reçu après 10 h`
+  - après : `...Array.from({ length: 8 }, () => s(200, { ln: true })),   // mûres, LN reçu après 10 Std.`
+- `src/modules/zwillingRegler/messung/__tests__/messung-lv-beobachter-20.test.jsx:157`
+  - avant : `expect(t).toMatch(/abgerufen \(gemessen\) 50 h bis 01\.12\./);`
+  - après : `expect(t).toMatch(/abgerufen \(gemessen\) 50 Std\. bis 01\.12\./);`
+- `src/modules/zwillingRegler/messung/__tests__/messung-lv-beobachter-20.test.jsx:158`
+  - avant : `expect(t).toMatch(/davon erwartet 78,2 h \(Beobachter\)/);`
+  - après : `expect(t).toMatch(/davon erwartet 78,2 Std\. \(Beobachter\)/);`
+- `src/modules/zwillingRegler/messung/__tests__/messung-lv-beobachter-20.test.jsx:160`
+  - avant : `expect(t).toMatch(/Rest ≈ 63,8 h/);`
+  - après : `expect(t).toMatch(/Rest ≈ 63,8 Std\./);`
+
+## Compteurs (Quelle fehlt)
+
+`src/lib/quellenText.js` : chaque nom une fois via `anzeigeText`, au plus 4 noms, puis « Weitere Daten » sans nombre.
+`src/__tests__/n2-ecrans-1213/quelle-fehlt-lesbar.test.js` : 4 attendus, seul le compteur disparaît (« weitere Daten (3) » → « Weitere Daten »,
+« Chat (60) » → « Chat », « Daten (2) » → « Weitere Daten »). Le banc PORTE-3 lit `lib/quellenText.js`.

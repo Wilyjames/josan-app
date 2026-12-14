@@ -11,7 +11,9 @@ const S = readFileSync(new URL("../../ma-einreichen/MaC2Einreichen.jsx", import.
 describe("Urlaub m4 · le texte dit les mêmes destinataires que le titre", () => {
   it("① Krankmeldung : le texte nomme les destinataires du routage, plus « an die Einsatzleitung » seul", () => {
     expect(S).not.toContain("Geht sofort als dringend an die Einsatzleitung");
-    expect(S).toContain('"Geht sofort an " + einreichenAbteilungLabel("krank")');
+    // J2 · 13.12 (Z1 f) : la feuille nomme désormais TOUS les profils que la cloche atteint (krankEmpfaengerText :
+    // antragGlockenEmpfaenger("krank") + ANTRAG_ZIELE.krank) — plus large que le fil, jamais « an die Einsatzleitung » seul.
+    expect(S).toContain('"Geht sofort an " + krankEmpfaengerText()');
   });
   it("② Gespräch et Sonstiges : « Kommt bei » + le libellé du routage", () => {
     expect(S).not.toContain("Kommt bei der Geschäftsführung unter");

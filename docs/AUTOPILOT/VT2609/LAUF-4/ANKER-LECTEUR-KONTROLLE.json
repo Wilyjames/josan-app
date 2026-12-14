@@ -2412,6 +2412,16 @@
     "durchfuehrung.krank-df-zuruecknehmen"
    ],
    "vocabulaire": "nom-du-code"
+  },
+  "zwilling.vorhersage-festhalten": {
+   "proposition": "resolu",
+   "anker": [
+    "zwilling.vorhersage-festhalten"
+   ],
+   "preuve": "src/modules/zwillingRegler/verhalten/vorhersageZwilling.js:126",
+   "preuveRendu": "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx:85",
+   "motif": "[F5b, 2026-12-13, Gate Sweep de vorhersageRepository.festhalten] L'APP PORTE CE NOM EN TOUTES LETTRES : le Befund « Vorhersage gegen Ist » le pose sur son action (`anker: \"zwilling.vorhersage-festhalten\"`, vorhersageZwilling.js:126), et le panneau commun le rend sur le bouton (`data-anker={a.anker || \"zwilling.befund-aktion\"}`, ZwillingBefund.jsx:85). Le relevé ne le voit pas parce que le nom traverse une FONCTION (rechne → befund.aktion) avant la balise : preuve signée en deux moitiés. L'écran est la Diagnose (DiagnoseZwilling.jsx), sous zwilling:modul_verhalten_1213.",
+   "vocabulaire": "nom-du-code"
   }
  },
  "ce_qui_reste": {

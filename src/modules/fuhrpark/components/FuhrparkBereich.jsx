@@ -28,7 +28,7 @@ function useFormularSichtbar(offen) {
   }, [offen]);
   return ref;
 }
-import { tt, ttSatz } from "../../../i18n.js";
+import { tt, ttSatz } from "../../../i18n.js"; import FuhrparkZwillingPanel from "../../zwillingRegler/verhalten/FuhrparkZwilling.jsx";   /* Z1 F5b (13.12) : Fahrzeug aus dem Plan, TÜV/Führerschein/Versicherung vor der Schicht, Schaden, clé zwilling:modul_verhalten_1213 (AUS : rien) */
 import { frage } from "../../../lib/frage.js"; import BearbeitetGerade from "../../dispoteam/components/BearbeitetGerade.jsx"; import AnfrageZuordnen from "./AnfrageZuordnen.jsx"; import ReparaturFreigabe from "./ReparaturFreigabe.jsx"; import { gf11ReparaturFreigabeAn } from "../reparaturFreigabe.js"; import { fz02An } from "../fz02Schalter.js";   /* FZ-02 */   // 11.11 · Lot E
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
@@ -2316,7 +2316,7 @@ export default function FuhrparkBereich(p) { return p.view === "fzteam" ? <TeamF
   //  `App.jsx:6174` : aucune boîte produite, aucun pixel déplacé, et aucun style
   //  en ligne — la maison nomme ses graphies en CSS, pas dans le JSX.
   // ============================================================
-  const inhalt = (() => {
+  const inhalt = <><FuhrparkZwillingPanel view={view} fp={fp} data={data} mitarbeiter={ma} akteur={akteur} toast={toast} nurLesen={nurLesen} />{(() => {   /* Z1 F5b (13.12) : le Zwilling en tête de chaque écran du Fuhrpark, clé zwilling:modul_verhalten_1213 (AUS : rien) */
     switch (view) {
     case "fzzuord":    return <div className="jt-tor rf-fuhrpark rf-fuhrpark-zuord" data-anker="fzzuord"><FahrzeugBedarf fp={fp} data={data} mitarbeiter={ma} akteur={akteur} toast={toast} nurLesen={nurLesen} drole={drole} /><ZuordnungTab fp={fp} mitarbeiter={ma} toast={toast} akteur={akteur} drole={drole} schreibRechte={schreibRechte} /></div>;
     // Wortlaut 23.07 (9) : le paquet Fuhrpark en MENUS PRINCIPAUX.
@@ -2332,7 +2332,7 @@ export default function FuhrparkBereich(p) { return p.view === "fzteam" ? <TeamF
     case "fzliste":
     default:           return <FahrzeuglisteTab fp={fp} mitarbeiter={ma} toast={toast} akteur={akteur} />;
     }
-  })();
+  })()}</>;
 
   const kopf = <FuhrparkSuche fp={fp} mitarbeiter={ma} view={view} dokArtLabel={dokArtLabel} />; if (!nurLesen || view === "fzfahrten") return <>{kopf}{inhalt}</>;   // audit 10.11 (écrans M3) : « Fahrten je Fahrzeug » n'écrit rien — ses filtres (période, date, recherche) restent vivants
   return (

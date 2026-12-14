@@ -32,7 +32,7 @@
 //  côté du mot ; les phrases restent nues et traduisibles.
 // ============================================================
 import { useCallback, useInsertionEffect, useMemo, useRef, useState } from "react";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { NkWirksamkeitPanel } from "../../zwillingRegler/verhalten/QmZwilling.jsx";   /* Z1 F5b (13.12) : clé zwilling:modul_verhalten_1213 (AUS : rien) */
 import { useQuery, useQueryClient } from "@tanstack/react-query"; import { nkListeNachGeste, nkGesteWort, nkSchreibFehler } from "../nkGeste.js";   // R3.4 Q1 ; G20 (24 #7) : le refus du serveur en mots allemands
 import { tt } from "../../../i18n.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
@@ -254,7 +254,7 @@ export default function NkRegister({
             onClick={() => { setRefus(null); setPanel({ geste: "erfassen" }); }}
           />
         </div>
-      </header>
+      </header><NkWirksamkeitPanel nks={gelesen ? alle : null} />{/* Z1 F5b (13.12) : Wirksamkeit gemessen — ist die Abweichung wiedergekommen? (AUS : rien) */}
 
       {/* LE REFUS, AVEC SON MOTIF. Il vit en tête, sous les filtres, parce
           qu'un refus qu'il faut chercher est un refus qu'on ne lit pas. */}

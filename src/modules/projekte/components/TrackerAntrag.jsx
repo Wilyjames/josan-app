@@ -77,7 +77,7 @@ export default function TrackerAntrag({ projekt: pP = null, lose: lP = null, los
   return (
     <section className="sec" data-testid="nt-antrag">
       <div className="sec-h"><span className="sec-t">{tt("Nachtrags-Antrag")}</span>
-        {onSchliessen && <button type="button" className="btn-ghost sm no-print" style={{ minHeight: 44, minWidth: 44 }} data-testid="nt-antrag-zu" onClick={onSchliessen}>✕</button>}
+        {onSchliessen && <button type="button" className="btn-ghost sm no-print" style={{ minHeight: 44, minWidth: 44 }} data-testid="nt-antrag-zu" aria-label={tt("Schließen")} onClick={onSchliessen}>✕</button>}
       </div>
       <div className="sec-b">
         {!eintrag && <div className="hint">{tt("Noch kein LV. Mengenermittlung (xlsx) importieren: ein Blatt je Los.")}</div>}

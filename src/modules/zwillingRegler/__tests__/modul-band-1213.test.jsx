@@ -173,13 +173,15 @@ describe("⑧ « geplant » : la bande ne présente plus une promesse comme un f
     expect(MODUL_KARTE.durchfuehrung.modul).toContain("Zeitbefund");
   });
   it("la liste docs/zwilling/MODULE-ETAPE5-1213.md ne marque « fait » aucune phrase non codée", async () => {
-    const { satzStand } = await import("../verhalten/register.js");
+    const { satzStand, VERHALTEN, VERHALTEN_JE_VIEW } = await import("../verhalten/register.js");
     const doc = fs.readFileSync(path.join(process.cwd(), "docs/zwilling/MODULE-ETAPE5-1213.md"), "utf8");
     for (const [v, m] of Object.entries(MODUL_KARTE)) {
       if (m.ohneBand) continue;
       const zeile = doc.split("\n").find((l) => l.startsWith(`| ${v} |`));
       expect(zeile, v).toBeTruthy();
-      const soll = satzStand(v, { an: true }) === "fait" ? (satzStand(v, { an: false }) === "fait" ? "fait (bande)" : "fait sous zwilling:modul_verhalten_1213") : "geplant";
+      // Z1 fusion (13.12, décision Z1) : un comportement « mitLeitstand » (HF3 gf_kette) exige aussi la clé du Leitstand — « AN » l'allume et la nomme, comme scripts/zwilling/module-liste.mjs
+      const mitLeitstand = (VERHALTEN_JE_VIEW[v] || []).some((i) => VERHALTEN[i] && VERHALTEN[i].mitLeitstand);
+      const soll = satzStand(v, { an: true, leitstand: true }) === "fait" ? (satzStand(v, { an: false, leitstand: true }) === "fait" ? "fait (bande)" : `fait sous zwilling:modul_verhalten_1213${mitLeitstand ? " et la clé du Leitstand" : ""}`) : "geplant";
       expect(zeile, v).toContain(`| ${soll} |`);
     }
   });

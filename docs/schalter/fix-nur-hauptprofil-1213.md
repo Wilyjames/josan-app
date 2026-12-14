@@ -31,7 +31,29 @@ reçoit « aus dem Katalog » des étapes Fuhrpark (Panne/Schaden, Fahrzeug nehm
   `zwilling_verteilung` (+ `quelle`, `ohne_haupttraeger`), `zwilling_meine_ablaeufe` (+ `traeger_quelle`, `durch`),
   `zwilling_fakten_lesen` (cloches, bande), `zwilling_darf_schliessen`.
 - **Inchangées** (gardes de droit) : `zwilling_buero_garde`, `zwilling_darf_regeln`, `zwilling_konto_profile`,
-  `zwilling_profil_konten`, les gardes du Zustand, du Soll et du Regler.
+  `zwilling_profil_konten` (jusqu'à la suite ci-dessous), les gardes du Zustand, du Soll et du Regler.
+
+**Suite « partout »** (`20261213610000_zwilling_nur_hauptprofil_ueberall.sql`, inverse rendant les corps d'hier) :
+`zwilling_profil_konten` suit la clé (AN : les comptes résolus ; AUS : drole ou droles, à l'octet) — elle n'est jamais une
+garde de droit ; la **matrice du Regler** (`zwilling_regler_lesen`, corps 090000 ou N1 600300, non réécrite) compte donc
+chaque compte une seule fois : à son profil principal, comme titulaire choisi, ou comme Träger de repli d'un profil sans
+titulaire principal. `zwilling_ablauf_kontrolle` : ce que je vois = mon profil principal ; le Träger personne = son
+profil principal ; « la Leitung voit tout » inchangé. Restent sur drole + droles, volontairement (gardes de droit) :
+`zwilling_konto_profile` dans les gardes, `zwilling_darf_regeln`, `zwilling_regler_leitung`, gestes Leitung de 110500,
+traces `von_profil`, `zwilling_katalog_lesen.ich`.
+
+**Cloches** (`20261213670000_zwilling_nur_hauptprofil_glocke.sql`, inverse = corps d'hier) : `glocke_empfaenger` — depuis Q7
+le seul endroit qui décide quel compte reçoit sa copie d'une cloche « dispo:<profil> » — rend, clé AN et pour un profil du
+bureau, les comptes résolus (`zwilling_hp_konten`) ; hier : drole, droles, et tout compte master (le compte maître recevait
+les cloches des 15 profils). Profil résolu à personne : les destinataires d'hier (aucune cloche perdue). Autres adresses
+(`konto:`, `ma:`, `dispo`) inchangées. `zwilling_hauptprofil_konten` (cloches rattachées au catalogue) suit aussi le Träger
+choisi (hier : drole seul — un profil sans titulaire principal ne sonnait chez personne).
+**Canaux** (`20261213670100_zwilling_nur_hauptprofil_kanaele.sql`, décision Z1, inverse = corps d'hier) :
+`eigene_meldungs_kanaele()` (lecture des lignes de cloche SANS destinataire, policy de Q7) — clé AN, « dispo:<profil du
+bureau> » seulement pour les profils dont le compte est le Träger résolu ; profil résolu à personne ou hors bureau : comme
+hier ; `konto:`, `ma:`, `global` inchangés.
+Garde transversale : `hotfix-profil-1213-transversal-pglite.test.js` rougit sur toute distribution neuve par drole + droles
+(serveur ≥ 121300, client hors instantané revu).
 
 **Client, AN** : l'écran de Verteilung (`VerteilungRegler`) montre pour chaque profil ses Träger, la marque « von der
 Inhaberin gewählt », l'alerte « ohne Hauptträger » et (Leitung) le choix des comptes. « Was bei dir liegt » dit pourquoi

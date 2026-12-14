@@ -352,6 +352,16 @@ export const tagesberichtRepository = Object.freeze({
     if (demoAktiv()) return Promise.resolve({ fehler: "In der Demo nicht verfügbar.", code: null });
     return aufruf("Mein digitaler Zwilling konnte nicht geladen werden.", (supabase) => supabase.rpc("tagesbericht_mein_zwilling_lesen", {}));
   },
+  /** Z1 · t7 lignes 144/188 (clé zwilling:q2_konzept_1213 + ein_zustand) : la même part, servie par la file PAR PROFIL. */
+  meinZwillingProfilLesen() {
+    if (demoAktiv()) return Promise.resolve({ fehler: "In der Demo nicht verfügbar.", code: null });
+    // INV (13.12, décision Z1) : le miroir de la file d'abord (écrit, même garde), puis la lecture PURE. Un refus du miroir
+    // ne se dit pas ici : la lecture rend le même refus (mêmes gardes), et le client retombe sur la lecture d'hier.
+    return aufruf("Mein digitaler Zwilling konnte nicht geladen werden.", async (supabase) => {
+      try { await supabase.rpc("zwilling_mein_zwilling_spiegeln", {}); } catch { /* la lecture dit le refus */ }
+      return supabase.rpc("zwilling_mein_zwilling_profil_lesen", {});
+    });
+  },
   /** G1 · « Übernehmen » : la quittance (une seule par Auftrag). → Auftrag */
   auftragUebernehmen({ id } = {}) {
     const args = { p_id: id == null ? null : String(id) };

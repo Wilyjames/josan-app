@@ -31,6 +31,7 @@ import { beantragtAmVon, verlaufTs, mengeGenehmigtVon } from "./trackerStatus.js
 import { HANDLUNG, handlungsbedarf } from "./alarmZentrale.js";
 import { trackerProjekt, trackerParam } from "./trackerDaten.js"; import { rechnungMehrereLnAn, budgetBestelltAn } from "./trackerSchalter1204.js";   // M10-C5 pt 33 / pt 34 (AUS)
 import { trackerParameter as w6Parameter } from "./trackerEinstellungen.js";
+import { verlaufEhrlichAn, PROJEKT_MINDEST_LN, projektVerlaufText } from "../../lib/zwilling/verlaufEhrlich.js";   // Z1 V394 (13.12) : clé zwilling:verlauf_ehrlich_1213 (AUS : hier)
 
 export const NACHTRAG_MODELL_SCHALTER = "projekte:nachtrag_modell_1203";
 /** D5 : un Nachtrag « Beantragt » sans décision depuis plus de N jours → nachfassen. */
@@ -75,7 +76,7 @@ export const ntNummer = (code, i) => `NT-${code}-${String(i).padStart(3, "0")}`;
 /** Les paramètres du modèle (défauts du classeur, Parameter D5–D10). Un seuil absent ou invalide prend le défaut. */
 export function modellParameter(p = {}) {
   const z = (k) => (istZahl(p && p[k]) && num(p[k]) >= 0 ? num(p[k]) : MODELL_STANDARD[k]);
-  return { alarm: z("alarm"), warn: z("warn"), ziel: z("ziel"), mwst: z("mwst"), toleranzEur: z("toleranzEur"), nachfassenTage: z("nachfassenTage"),
+  return { alarm: z("alarm"), warn: z("warn"), ziel: z("ziel"), mwst: z("mwst"), toleranzEur: z("toleranzEur"), nachfassenTage: istZahl(p && p.nachfassenTage) && num(p.nachfassenTage) >= 0 ? num(p.nachfassenTage) : q1FristWirkt("relance", "nachtrag", NACHFASSEN_TAGE, { einheit: "tage", ...((p && p.fristPortee) || {}) }),   // Q1 #66 (zwilling:q1_konzept_1213) : projet, puis Frist du Regler, puis 14 ; AUS : z()
     beginn: tagNr(txt(p && p.beginn)) !== null ? txt(p.beginn) : "", ende: tagNr(txt(p && p.ende)) !== null ? txt(p.ende) : "" };
 }
 
@@ -213,6 +214,7 @@ export function modellLos(los, { rang = 0, register = [], param = {}, heute = ""
   if (lnTag !== null) daten.push(lnTag);
   const letzterTag = daten.length ? Math.max(...daten) : null;
   const monateAbStart = letzterTag === null ? 0 : Math.max(1, beginn === null ? 1 : (letzterTag - beginn) / MOIS);
+  const zuKurz = daten.length < PROJEKT_MINDEST_LN && verlaufEhrlichAn();   // Z1 V394 (13.12) : sous la clé, pas de projection sans rythme (voir tracker.js)
   const restMonate = ende === null || heuteTag === null ? 0 : Math.max(0, (ende - heuteTag) / MOIS);   // D8 : depuis heute
   const summe = (gruppe, nr) => gruppe.reduce((s, x) => s + (x.mengen[nr] || 0), 0);
   const lnSchon = lnV ? new Set((lnV.lnNummern || []).map(schluessel)) : null;   // ln_stand_massgeblich_1211 : une LN-Nr. envoyée ne compte qu'une fois, par son LN
@@ -233,10 +235,10 @@ export function modellLos(los, { rang = 0, register = [], param = {}, heute = ""
     const status = statusVon(restAnteil, gesamt, P);                                     // D9 : gesamt 0 → « – »
     const inOffenenRE = summe(ohneLn(offen), nr);
     const verbrauch = monateAbStart > 0 ? mengeVerbraucht / monateAbStart : 0;
-    const reichweite = verbrauch > 0 ? rest / verbrauch : null;
-    const erschoepftAm = verbrauch > 0 && heuteTag !== null ? isoVonTag(heuteTag + Math.floor(reichweite * MOIS + 1e-9)) : null;   // D8
+    const reichweite = verbrauch > 0 && !zuKurz ? rest / verbrauch : null;
+    const erschoepftAm = verbrauch > 0 && !zuKurz && heuteTag !== null ? isoVonTag(heuteTag + Math.floor(reichweite * MOIS + 1e-9)) : null;   // D8
     const ntSchwelle = istAlarm(status) ? Math.max(0, aufrunden(gesamt * P.ziel - rest)) : 0;            // R
-    const ntBedarf = verbrauch > 0 ? Math.max(0, aufrunden(verbrauch * restMonate - rest)) : 0;          // W (D8)
+    const ntBedarf = verbrauch > 0 && !zuKurz ? Math.max(0, aufrunden(verbrauch * restMonate - rest)) : 0;          // W (D8)
     const ntVorschlag = Math.max(ntSchwelle, ntBedarf);                                                  // D7
     const z = { zeile, nr, nrAnzeige: txt(p.nrAnzeige) || txt(p.nr), kurztext: txt(p.kurztext), einheit: txt(p.einheit), preisCt, preis: preisRoh, lvBetragCt, mengeLV, mengeNT, gesamt,
       betragGesamtCt, betragGesamt: eur(betragGesamtCt), mengeBezahlt, betragBezahltCt, betragBezahlt: eur(betragBezahltCt),
@@ -282,6 +284,7 @@ export function modellLos(los, { rang = 0, register = [], param = {}, heute = ""
     balken: balken(restAnteil, 86) };
   kpi.genehmigtBruttoCt = brutto(kpi.genehmigtCt, P.mwst);
   kpi.ohnePosition = new Set(reg.filter((r) => r.ohnePosition).map((r) => r.nachtragId)).size;   // revue M3 (7)
+  if (zuKurz) kpi.prognoseVerlauf = { ln: daten.length, mindest: PROJEKT_MINDEST_LN, text: projektVerlaufText(daten.length) };   // Z1 V394 (AN seulement)
   // La ligne SUMME du tableau des positions (§1.3 H28/J28/L28) : en quantités × prix, comme le classeur.
   const sRestCt = budgetCt - lnWertBezahltCt, sAnteil = budgetCt === 0 ? 0 : sRestCt / budgetCt;
   const summeZeile = { betragGesamt: kpi.budget, betragBezahlt: eur(lnWertBezahltCt), betragRest: eur(sRestCt), restAnteil: sAnteil, status: statusVon(sAnteil, budgetCt, P) };
@@ -293,6 +296,7 @@ export function modellLos(los, { rang = 0, register = [], param = {}, heute = ""
   const block = { id: L.id, projektNr: txt(L.projektNr), titel, parameter: { ...P, firma: txt(param.auftraggeber) || "Auftraggeber" }, letzterBezahlt: kpi.letzterBezahlterLN,
     monateAbStart, budget: { soll: kpi.budget, restQuote: restAnteil, status: kpi.status }, zeilen, ohneMenge: positionen.filter((p) => p.ohneMenge).map((p) => p.nr),
     ln, abrufe: L.abrufe || [], posAlarm: kpi.posAlarm, posAchtung: kpi.posAchtung };
+  if (kpi.prognoseVerlauf) block.prognoseVerlauf = kpi.prognoseVerlauf;   // Z1 V394 (AN seulement)
   block.handlungsbedarf = handlungsbedarf(block);
   return { losId: L.id, rang, code: losCode(L, rang), titel, projektNr: txt(L.projektNr), bestellNr: txt(L.bestellNr), zeitraum: L.zeitraum || null,
     ln, positionen, summe: summeZeile, kpi, kachel: kachelText(kpi), register: reg, alarm: block };
@@ -357,7 +361,8 @@ export function nachtragModell(projekt, { nachtraege = [], param = {}, heute = "
 export function modellStand(projekt, daten = {}, { heute = "", lnVerbrauch = null } = {}) {   // lnVerbrauch : ln_stand_massgeblich_1211 (AUS absent)
   const tp = trackerParam(projekt); const w = w6Parameter(projekt || {});
   const t = (projekt && projekt.tracker) || {};
-  const param = { ...tp, auftraggeber: w.auftraggeber, nachfassenTage: t.nachfassenTage };
+  const fp = q1Portee({ projekt: [projekt && projekt.id, projekt && projekt.titel] });   // Q1 #67 (zwilling:q1_konzept_1213) : la Frist du projet ; AUS : {} (aucun champ ajouté)
+  const param = { ...tp, auftraggeber: w.auftraggeber, nachfassenTage: t.nachfassenTage, ...(Object.keys(fp).length ? { fristPortee: fp } : {}) };
   const stand = nachtragModell(trackerProjekt(projekt, { reg: daten.reg || [], zuordnung: daten.zuordnung || {} }, tp), { nachtraege: daten.nachtraege || [], param, heute, ...(lnVerbrauch ? { lnVerbrauch } : {}) });
   return { ...stand, vertrag: { auftraggeber: w.auftraggeber, vergabeNr: w.vergabeNr, massnahme: w.massnahme } };
 }
@@ -395,3 +400,4 @@ export function ntAntragZuNachtrag({ projektId, los, rang = 0, antrag, nachtraeg
     positionen: pos, begruendung: txt(begruendung) || ntNr, ntNr };
 }
 export { STATUS, LN_STATUS };
+import { q1FristWirkt, q1Portee } from "../zwillingRegler/leitstand/fristenWirken.js";   // Z1 HF2 Q1 ② (zwilling:q1_konzept_1213) — import en bas (aucune ligne décalée)

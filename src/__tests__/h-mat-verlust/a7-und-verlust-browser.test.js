@@ -40,9 +40,18 @@ const material = async () => JSON.parse((await admin("select value from public.a
 const schalter = (k, v) => admin(v ? `update public.app_config set value = coalesce(value, '{}'::jsonb) || jsonb_build_object($1::text, $2::text) where key = 'read_from'`
   : `update public.app_config set value = value - $1::text where key = 'read_from'`, v ? [k, v] : [k]);
 
+// Monde daté, un seul « maintenant » pour tout le banc. La Schicht écrite va de 05:00 à 23:30 ; le geste « Nicht erhalten » se
+// joue sur la Schicht du moment. Avant : le jour venait du fuseau du processus de test (UTC chez une porte), « Heute » de
+// Berlin, et l'heure réelle tombait parfois hors de la Schicht (rouge de 23:30 à 05:00 à Berlin). Maintenant : le jour du
+// calendrier de Berlin, à 11:00Z (12:00 ou 13:00 à Berlin, dans la Schicht), pour la Schicht écrite ET pour l'horloge du
+// navigateur, posée avant le chargement de la page.
+const berlinTag = (x) => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(x));
+const JETZT = new Date(berlinTag(Date.now()) + "T11:00:00.000Z");
+const tageZwischen = (von, bis) => Math.round((Date.parse(bis + "T00:00:00Z") - Date.parse(von + "T00:00:00Z")) / 86400000);
+
 /** Une Schicht aujourd'hui pour le compte MA, avec un matériel planifié ; écrite comme la Dispo (plan_woche_schreiben). */
 async function schichtHeute(tags) {
-  const jetzt = new Date();
+  const heute = berlinTag(JETZT);
   const master = KONTEN.find((k) => k.drole === "master");
   const alsMaster = async (text, p) => {
     await db.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ sub: master.id, role: "authenticated" })]);
@@ -51,7 +60,7 @@ async function schichtHeute(tags) {
   };
   for (const tag of tags) {
     const kv = JSON.parse((await admin("select value from public.app_state where key = $1", ["plan:week:" + tag]))[0].value);
-    const d = Math.floor((jetzt - new Date(kv.monday)) / 86400000);
+    const d = tageZwischen(berlinTag(kv.monday), heute);
     if (d < 0 || d > 6) continue;
     // la Dispo lit d'abord (CAS des tables : « erst_lesen »), puis écrit sur ce qu'elle a lu
     const lese = (await alsMaster("select public.plan_woche_schreiben($1, $2::jsonb, null) as r", [tag, JSON.stringify(kv)]))[0].r;
@@ -99,6 +108,7 @@ afterAll(async () => { if (browser) await browser.close(); if (server) server.cl
 
 async function angemeldet(drole, viewport) {
   const ctx = await browser.newContext({ viewport, isMobile: viewport.width < 600, hasTouch: viewport.width < 600, serviceWorkers: "block", locale: "de-DE", timezoneId: "Europe/Berlin" });
+  await ctx.clock.install({ time: JETZT });   // le même « maintenant » que la Schicht écrite (voir JETZT)
   await ctx.routeWebSocket(/.*/, (ws) => ws.onMessage((roh) => {
     let m; try { m = JSON.parse(String(roh)); } catch { return; }
     const arr = Array.isArray(m); const [jr, ref, topic, event, payload] = arr ? m : [m.join_ref, m.ref, m.topic, m.event, m.payload];

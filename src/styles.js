@@ -12654,12 +12654,12 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
  min-height:var(--tap);width:100%;
  background:none;border:none;cursor:pointer;font-family:inherit;text-align:left;
  font-size:var(--t-mikro);font-weight:var(--fw-stark);letter-spacing:.6px;
- color:var(--tx-muted);border-radius:var(--r-s);padding:0 var(--sp-2);
+ color:var(--coque-tinte-2);border-radius:var(--r-s);padding:0 var(--sp-2);
  transition:color var(--tr-fix),background var(--tr-fix)}
 .side-ordnung-b:hover{color:var(--akzent)}
 .side-ordnung-b:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
 .side-ordnung-b[aria-pressed=true]{color:var(--akzent)}
-.side-ordnung-h{font-style:normal;font-size:var(--t-mikro);color:var(--tx-muted);
+.side-ordnung-h{font-style:normal;font-size:var(--t-mikro);color:var(--coque-tinte-2);
  padding-left:var(--sp-2)}
 /* -- 5 · LA BARRE MOBILE EST REMPLIE, PAS REFAITE. .mobbar vient de P0 :
       elle est display:none sur ordinateur et collee en bas sous 430 px,
@@ -13026,7 +13026,7 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
  .kp-a>*{grid-column:1}
  .kp-a>.kp-akt{grid-column:2;grid-row:1/span 3;margin:0;padding:0;align-self:center}
  .kp-akt>.btn-prim{min-height:36px}
-}
+} @media(min-width:1920px){ /* N2 2560 : plus de carte etiree, colonnes */ .kp-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,720px),1fr));align-items:start} }
 
 /* ============================================================
    02.10.2026 - LA COLONNE DES ACTIONS MANGEAIT LE TEXTE DE LA CARTE.
@@ -14417,7 +14417,7 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
  padding-bottom:var(--sp-3);border-bottom:1px solid var(--linie-weich)}
 .w4a-filter{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center;min-width:0}
 .w4a-filter .chip-pick{min-height:var(--tap)}
-.w4a-seg{margin-bottom:0}
+.w4a-seg{margin-bottom:0}[data-theme="dark"] .w4a-seg .chip-pick.on{color:var(--nacht-elfenbein)}/* Q10 : onglet actif du Planungs-Assistent en sombre, fond --navy (.seg button.on) + encre sombre de .chip-pick.on = 1,1:1 */
 
 .w4a-liste{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
 

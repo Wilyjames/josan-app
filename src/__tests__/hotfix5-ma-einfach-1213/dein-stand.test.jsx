@@ -65,8 +65,11 @@ describe("② AN : « Dein Stand », en mots de chantier", () => {
   it("sa chaîne, puis la seule chose à faire avec son bouton ; sous l'en-tête", () => {
     const h = heute("vor");
     const k = karteVon(h);
-    expect(text(k)).toMatch(/^Dein Stand Schicht noch nicht bekannt .*Dokumente .*Als Nächstes 2 Dokumente zur Unterschrift Leistungsnachweis BS-021 · Checkliste BS-014 Öffnen$/);
-    expect(k).toMatch(/<button type="button" class="zp-aktion" data-art="prim" data-geste="dein-stand.jetzt"/);
+    // Arbitrage Z1 (13.12, revue d'intégration) : la tâche de « Für dich » n'est plus répétée sous « Als Nächstes » (doublon) ;
+    // la carte garde SA chaîne, la ligne reste UNE fois, dans la liste (son bouton, sa Frist). Voir « un seul exemplaire » plus bas.
+    expect(text(k)).toMatch(/^Dein Stand Schicht noch nicht bekannt .*Dokumente zu tun 2 zum Unterschreiben/);
+    expect(text(k)).not.toContain("Als Nächstes");
+    expect(k).not.toContain('data-geste="dein-stand.jetzt"');
     expect(text(k)).not.toMatch(/✓|bereit/);   // rien de lu : aucun faux ✓
     // collée à l'en-tête : avant « Alles zur Schicht »
     expect(h.indexOf('data-anker="dein-stand"')).toBeLessThan(h.indexOf("Alles zur Schicht"));
@@ -78,7 +81,14 @@ describe("② AN : « Dein Stand », en mots de chantier", () => {
       for (const w of BUERO_WOERTER) expect(t, `${m}: ${w}`).not.toContain(w);
       expect(t, m).not.toMatch(/€|EUR/);
     }
-    expect(text(karteVon(heute("frei")))).toMatch(/Als Nächstes Tankbeleg seit einer Woche offen KA-118 · \+1 weiterer Öffnen$/);
+    expect(text(karteVon(heute("frei")))).not.toContain("Als Nächstes");   // arbitrage Z1 13.12 : plus de doublon de « Für dich »
+  });
+  it("un seul exemplaire : chaque tâche de « Für dich » n'apparaît qu'une fois sur Heute (arbitrage Z1 13.12)", () => {
+    for (const [m, verb] of [["vor", "Dokumente zur Unterschrift"], ["frei", "Tankbeleg"]]) {
+      const h = heute(m);
+      expect(text(h).split(verb).length - 1, `${m}: ${verb}`).toBe(1);
+      expect(h, m).not.toContain('data-geste="dein-stand.jetzt"');
+    }
   });
   it("rien à faire : la chaîne seule, sans « Als Nächstes » ; vue empruntée : rien", () => {
     const leer = karteVon(heute("vor", { leer: true }));

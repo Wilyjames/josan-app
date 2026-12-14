@@ -32,7 +32,7 @@ const BEREICH = Object.freeze({ kommunikation: "Kommunikation", ablaeufe: "Ablä
   leistung: "Leistung", ressourcen: "Ressourcen", terrain: "Terrain", geld: "Geld", zentral: "Zentral" });
 const HERKUNFT = Object.freeze({ inhaberin: "Entscheidung der Inhaberin", administrator: "Vom Administrator geändert", vorschlag: "Vorschlag" });   // correctif 13.12 (audit A) : la marque se lit sur chaque ligne
 const NUR_INHABERIN = "Entscheidung der Inhaberin: nur die Geschäftsführung kann diese Zeile ändern.";
-const EXTRA = Object.freeze({ mitarbeiter: "Mitarbeitende", sakra: "SAKRA", cockpit: "Ganzes Cockpit" });
+const EXTRA = Object.freeze({ mitarbeiter: "Mitarbeitende", sakra: "SAKRA", cockpit: "Ganzes Cockpit", zwilling: "Zwilling (Stufe 5)" });   // Z1 A5 (13.12) : l'auteur des ajustements de Stufe 5 au Verlauf (zwilling:stufe5_1213 ; sans la clé, aucune ligne ne porte ce profil)
 export const profilName = (p) => DROLE_LABEL[p] || EXTRA[p] || p;
 const SEITE = 40;
 
@@ -124,7 +124,7 @@ const CSS = `
 .zvr-ueber .zvr-panel:focus,.zvr-ueber .zvr-panel:focus-visible{outline:none !important;box-shadow:var(--tbd-schatten-hoch)}
 `;
 
-// HF2 (Träger, clé fix:nur_hauptprofil_1213) : largeur 2560 de l'écran, émise SEULEMENT clé AN (rendu AUS identique).
+// Z1 HF2 (13.12) : l'écran large (2560 × 1080) — feuille posée seulement clé fix:nur_hauptprofil_1213 AN (AUS : l'écran d'hier au caractère près)
 const CSS_HF2 = `
 .zvr-ueber[data-hf2] .zvr-panel{width:min(2400px,100%);container-type:inline-size;container-name:zvrp}
 @media(min-width:900px){.zvr-ueber[data-hf2] .zvr-panel{width:min(2400px,calc(100% - 48px))}}
@@ -191,8 +191,7 @@ export function VerteilungPanel({ lesen = katalogLesen, setzen = zeileSetzen, vS
 
   return (
     <div className="tb-modul zvr-ueber" data-design="ja" data-anker="zwilling.verteilung" {...(traegerAn ? { "data-hf2": "ja" } : {})} onMouseDown={(e) => { if (e.target === e.currentTarget) schliessen(); }}>
-      <style>{CSS}</style>
-      {traegerAn ? <style>{CSS_HF2}</style> : null}
+      <style>{CSS}</style>{traegerAn ? <style>{CSS_HF2}</style> : null}
       <div className="zvr-panel" role="dialog" aria-modal="true" aria-labelledby="zvr-titel" tabIndex={-1} ref={zu}>
         <header className="zvr-kopf">
           <div className="zvr-kopf-zeile">

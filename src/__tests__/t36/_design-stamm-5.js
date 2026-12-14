@@ -40,6 +40,8 @@ export const DESIGN_STAMM_5_TEXT = [
   // F4 vague 3 (30.11.2026, C50) : verwaltung:onboarding_checkliste_1130 (AUS) — la checklist d'onboarding (stammdaten/OnboardingCheckliste.jsx,
   // rendue à côté de FicheLueckenHinweis ; AUS : null, même DOM — E2 le juge) ; l'élément ajouté, et seulement lui, retiré ici.
   { neu: '<OnboardingCheckliste sd={sd} maFunktionen={vwFn.laedt?null:vwFn.maFunktionen} laedt={!!vwFn.laedt} heute={heuteIso()} kontoStand={(isAdmin||darfEinladen)?einladeStand:null}/>{/* F4 vague 3 (30.11, C50) : la checklist d\'onboarding, sous verwaltung:onboarding_checkliste_1130 (AUS : rien) */}', alt: "", anzahl: 1 },
+  // Z1 F5b (13.12.2026) : zwilling:modul_verhalten_1213 (AUS) — le panneau des Stammdaten (zwillingRegler/verhalten/PersonalZwilling.jsx, AUS : null, même DOM — E2 le juge) ; l'élément ajouté, et seulement lui, retiré ici.
+  { neu: '<StammZwilling sd={sd} weeks={data.weeks} vw={vwFn} qualis={qualis}/>', alt: '', anzahl: 1 },
 ];
 
 /** E2 : le DOM. Les trois champs Kraftstoff, dans leur ordre d'écran ; `alt(wert)` = la balise d'avant pour la

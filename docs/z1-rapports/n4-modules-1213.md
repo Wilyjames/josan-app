@@ -101,3 +101,76 @@ Chaque rouge est corrigé à sa cause. Aucun banc n'est sauté ni assoupli.
 Bancs lauf4 et design (265 fichiers) :
 - **UTC** : 2 360 verts, 0 rouge réel. Les 4 fichiers banc-befunde, banc-doublon, banc-last et banc-spielen refusent de tourner hors Berlin : c'est leur garde de fuseau, voulue.
 - **Europe/Berlin** : 265 fichiers verts sur 265, 2 539 tests verts, 5 sautés, 0 rouge.
+
+## 8. Faux zéros : Material-QR et Kraftstoff Leitstand (rapport N2)
+
+Règle appliquée : un chiffre n'est jamais inventé. Si la donnée n'est pas lue, ou pas encore chargée, l'écran le dit ; si elle est lue, il montre le vrai chiffre.
+
+La correction est sous la clé `fix:kein_falscher_null_1213` (AUS par défaut ; AUS = l'écran d'hier à l'octet). Doc : `docs/schalter/fix-kein-falscher-null-1213.md`.
+
+- **Material-QR** : sur une lecture tombée ou en cours, l'écran affichait « 0 Artikelarten draußen · 0 Stück · 0 Baustellen », un anneau à 0, quatre tuiles à 0, « Rückgaben offen (0) » et « Alles zurück im Lager — nichts offen ». Avec la clé AN :
+  - l'en-tête dit « Inventar nicht gelesen » (ou « Wird geladen … ») et l'anneau « — » ;
+  - le corps est remplacé par un seul état de la maison, « Material-Inventar nicht gelesen » avec « Erneut laden ».
+- **Kraftstoff Leitstand** : sur une lecture tombée, l'écran affichait encore « Neu von Mitarbeitern (0) », « Anfragen — Freigabe (0 offen) » et « Keine Kraftstoff-Anfragen ». Avec la clé AN :
+  - l'en-tête dit « Kraftstoff-Anfragen nicht gelesen » (ou « Wird geladen … ») ;
+  - les onglets qui comptent des anfragen sont remplacés par un seul état avec « Erneut laden » ;
+  - l'onglet Einstellungen reste ouvrable.
+  La tête « — / 0 offen » avait déjà été corrigée par un audit-fix d'un autre lot ; ses phrases sont gardées à la lettre.
+- **Nouveaux fichiers** : `src/lib/keinFalscherNull.js` (lecteur de la clé) et `src/components/NichtGelesenZustand.jsx` (l'état). Le nombre de lignes de `KraftstoffLeitstand.jsx` et de `MaterialVerfolgung.jsx` ne change pas. Les paires du banc lexoffice-tab sont déclarées et le md5 attendu reste le même.
+- **Banc** `c-kein-falscher-null.test.jsx` (9 tests) : rouge sur le code d'avant (les 5 cas AN), vert après.
+- **Registres lauf4 régénérés** (kontrollen, liens, ancres) : les lignes de DiagnoseView ont bougé avec la fusion, et le code de ce lot a changé.
+- **Captures** : 390, 1440, 1920 et 2560, en clair et en sombre, lecture tombée et chargement, plus AUS pour comparer. Aucun débordement, aucun chiffre.
+
+## 9. Lignes « en partie » du tableau final, sans propriétaire (attribuées par C)
+
+Chaque ligne est sous sa clé, AUS par défaut ; AUS, l'écran et le calcul sont ceux d'hier. La doc est dans `docs/schalter/<clé>.md` et le banc dans `src/__tests__/n4-modules-1213/d-konzept-zeilen.test.jsx`.
+
+| ligne | clé | ce qui est fait | reste |
+|---|---|---|---|
+| 134 | — | **Retirée** (commit neuf) : doublon de la Wochenprognose Kraftstoff de t3 (`q3_konzept_1213`), que Z1 garde. | — |
+| 130 | `zwilling:material_lehren_1213` | Les leçons d'Erfahrung reviennent au moment de l'Ausgabe vers un chantier : la carte « Aus der Erfahrung » de r36 (même juge, même lecture), pour le client lu dans le plan. | Kraftstoff et Fuhrpark n'ont pas de domaine de leçon. |
+| 135 | `zwilling:material_klassement_1213` | Les Vorschläge du radar Material sont rangés par effet : heures des Schichten planifiées des 14 prochains jours, même tri que le Zwilling. Chaque carte porte la phrase « Betrifft … ». | Le mélange avec les propositions de personnel du Planungsassistent est fait par t3 sur `vorschlagEffekt.js`, sous `q3_konzept_1213` (une seule clé). |
+| 189 | `zwilling:material_objekt_1213` | Migration additive 20261213730000 : le journal admet « material » comme objet. Le radar et la règle `bestand_niedrig` nomment l'article par une référence hachée. L'inverse n'efface rien. | La part logement est faite par HF4 (480a85dfb8, `zwilling:objekt_unterkunft_1213`). |
+| 203 | `zwilling:ort_im_rang_1213` | Dans le brouillon de la semaine, un logement manquant ou du matériel pas prêt au lieu pèse dans le rang, et la raison le dit. Suite (raccordements 3 et 7) : une leçon d'Erfahrung qui vaut pour le chantier pèse aussi (2 par leçon, au plus 2), et la raison la cite. | — |
+| 135 | `zwilling:material_klassement_1213` → **`zwilling:q3_konzept_1213`** (13.12, t3 : une seule clé ; l'ancienne retirée de la pose) | Les Vorschläge du radar Material sont rangés par effet : heures des Schichten planifiées des 14 prochains jours, même tri que le Zwilling. Chaque carte porte la phrase « Betrifft … ». | Le classement commun avec les propositions de personnel du Planungsassistent : ce panneau ne lit pas le Material. |
+| 189 | `zwilling:material_objekt_1213` | Migration additive 20261213730000 : le journal admet « material » comme objet. Le radar et la règle `bestand_niedrig` nomment l'article par une référence hachée. L'inverse n'efface rien. | La part logement attend F5b (ligne 120, « lit payé vide »). |
+| 203 | `zwilling:ort_im_rang_1213` | Dans le brouillon de la semaine, un logement manquant ou du matériel pas prêt au lieu pèse dans le rang, et la raison le dit. | — |
+| 208 | `zwilling:material_warum_1213` | Chaque Vorschlag Material a son « Warum? » vivant : mouvements réels datés, premier événement marqué, rien d'inventé. | — |
+| 208 (suite) | `zwilling:warum_erstes_1213` | Bande Josan : « Warum? » remonte au premier événement de la file du serveur (même juge que le Zwilling). Herkunft : section « Seit wann », heures des sources et plus ancienne tâche de la file, marquée. Rien de daté : on le dit. | — |
+
+| 141 | — | **Limite paie**, rien codé : le seul assistant non relié est le Lohn-Prüfassistent (`src/modules/lohn/**`, intouchable). | — |
+
+Captures 390, 1440, 1920 et 2560, clair et sombre, relues pour le radar Material (effet et Warum ouvert). J'ai corrigé deux défauts vus sur les captures :
+- la chaîne Warum répétait le motif du radar, déjà écrit sur la carte ;
+- à 390 px, ses deux colonnes étaient serrées.
+
+Rouge préexistant de la fusion, corrigé : `lauf4/kontrollen` ⑦. Deux citations de `bestaetigung/repository.js` étaient périmées (:576 → :601, :444 → :463) après 9b74cff4ba.
+
+## 10. Les commits, ligne par ligne
+
+| ligne | sha | ce que c'est |
+|---|---|---|
+| 135, 203, 208 (Material) | 60dcdf114d | classement par effet, poids du lieu dans le rang, « Warum? » vivant du radar |
+| 189 (matériel) | 905198087a | migration additive 20261213730000 (et son inverse), clé `zwilling:material_objekt_1213` |
+| 189 (correctif t6) | 40bf46ebee | migration neuve 20261213730700 : le corps de N3 661000 (démarrage d'Ablauf) + la clause « material » ; 730000 l'aurait effacé |
+| 134 | 8c61ee1567 | retirée : doublon de t3 |
+| 208 (JosanBand, Herkunft) | b297ee15db | clé `zwilling:warum_erstes_1213` ; retirée par 34580a6642, puis rendue par 7182bf373f (décision finale de Z1) |
+| 130 | f67951657e | leçons rappelées à l'Ausgabe d'un chantier, clé `zwilling:material_lehren_1213` |
+| — | 11fd520429 | registres lauf4 régénérés après la 130 |
+| 208, 135 | 0e77a283c6 | `.mv-warum` et `.mv-wirkung` définies dans la feuille Material (design.klassen-existieren) |
+| 203 (suite : raccordements 3 et 7) | 48fb7ee436 | Erfahrung dans le brouillon de la semaine, clé existante `zwilling:ort_im_rang_1213` |
+
+Rouges que je n'ai pas corrigés parce qu'ils ne viennent pas de mes commits ; tous deux sont déjà corrigés sur
+`z1/zwilling-fusion-1213` :
+- `s6-kette-erfahrung` ⑥ : r36/gedaechtnis.js et LehrenNebenan.jsx, corrigé par rouge-t4 dfde10f1d9 ;
+- `audit-knopf-ohne-grund` : 12 boutons de zwillingRegler, corrigé par `fix:zwilling_knopf_grund_1213`.
+
+**Verdict final (tête 48fb7ee436, UTC et Europe/Berlin).**
+- Bancs N4, lauf4, raccord-36 : 158/158 dans les deux fuseaux.
+- Les 8 bancs PlanungsPanel et raccord-36 : verts dans les deux fuseaux.
+- Bancs voisins de la 208 et de la 130 (79 fichiers) : verts, sauf `s6-kette-erfahrung` (rouge de fusion ci-dessus ; sa
+  version de fusion passe sur cet arbre, 26/26).
+- Gardes de migration (46 fichiers) : 677/680. Les 3 rouges (`ausfall-1213` ③ ×2, `ein-zustand-1213` ⑥) viennent de
+  730700, qui appelle `n3_ereignis_start` de N3 661000, absente de cette branche. Avec 661000 dans l'arbre : 31/31.
+  Décision de Z1 : (a), la fusion verse N3 avant ou avec N4 ; rien n'est changé ici.
+

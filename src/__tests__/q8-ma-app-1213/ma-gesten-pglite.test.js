@@ -19,6 +19,9 @@
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { welt, schliessen, KONTEN, MA_UUID } from "./_ma-app-welt.js";
+import fs from "node:fs";
+import path from "node:path";
+import process from "node:process";
 
 vi.mock("@supabase/supabase-js", async () => {
   const m = globalThis.__k4Rest || (globalThis.__k4Rest = await import("../w4/_pglite-rest.js"));
@@ -453,6 +456,23 @@ describe("(d) réseau coupé : le Mitarbeiter lit une phrase allemande claire", 
     expect(F.offline()).toBe(false);
     expect(satz).toBe("Gespeichert (Allgemein) — wird gesendet, sobald wieder Netz da ist");
     klar(satz);
+  }, 120000);
+  it("⑤ter Ancien MaChat (App.jsx:21407/21419, couche Z1MACHAT) : réseau mort, téléphone « en ligne » → rueckmeldung(zusage, state:msgs) rend wartet → « Gespeichert … »", async () => {
+    const D = await vorbereitet(["state:msgs"]);
+    const E = await W.im(D, () => import("../../lib/ehrlicheRueckmeldung.js"));
+    const { themenSatz, GESENDET_AN_STELLE, GESPEICHERT_OHNE_NETZ } = await import("../../modules/schale/mitteilung-themen.js");
+    const neuM = { id: "alt-1", maId: ANNA.id, name: ANNA.name, from: "ma", topic: "allgemein", text: "Altes Chatfenster, Netz weg", ts: new Date().toISOString(), rd: false, rm: true };
+    const gesagt = [];
+    await netzWeg(() => W.im(D, async () => {
+      // l'écriture de setMsgs (sSet de state:msgs), puis l'instruction de la ligne 21419, telle quelle
+      const zusage = (async () => { await D.S.sSet("state:msgs", [...((await D.S.sGet("state:msgs", [])) || []), neuM]); return true; })();
+      await E.rueckmeldung(zusage, "state:msgs").then((r) => { if (r.ok) gesagt.push(r.wartet || (typeof navigator !== "undefined" && navigator.onLine === false) ? themenSatz(GESPEICHERT_OHNE_NETZ, "Allgemein") : themenSatz(GESENDET_AN_STELLE, "Allgemein")); });
+    }));
+    expect(gesagt).toEqual(["Gespeichert (Allgemein) — wird gesendet, sobald wieder Netz da ist"]);
+    klar(gesagt[0]);
+    // et la source porte bien cette instruction
+    const app = fs.readFileSync(path.join(process.cwd(), "src/legacy/App.jsx"), "utf8");
+    expect(app).toContain('setTxt("");rueckmeldung(zusage,"state:msgs").then(r=>{if(r.ok)toast(r.wartet||typeof navigator!=="undefined"&&navigator.onLine===false?themenSatz(GESPEICHERT_OHNE_NETZ,TOPICS[dtopic]):themenSatz(GESENDET_AN_STELLE,TOPICS[dtopic]));});};');
   }, 120000);
   it("⑥ Dokumente : sans réseau, « geöffnet » (un constat muet, sans toast) ne lève rien ; il attend dans la file (wartetInSchlange) — aucune erreur technique ne remonte", async () => {
     const D = await vorbereitet(["state:dokumente"]);

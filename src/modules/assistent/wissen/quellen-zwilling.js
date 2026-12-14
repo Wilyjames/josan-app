@@ -10,6 +10,9 @@
 import { ansichtenVon } from "../../../lib/roles.js";
 
 const darf = (ctx, view) => { try { return (ansichtenVon(ctx && ctx.drole) || []).includes(view); } catch { return false; } };
+// N2 13.12 (passe ÉCRANS pose 2) : les portes zwilling_* ci-dessous sont celles du BUREAU (le serveur répond 403 au
+// Mitarbeiter, que l'hôte passe avec drole null) — le résultat était déjà null ; on ne frappe plus à la porte.
+const buero = (ctx) => !!(ctx && ctx.drole);
 const ok = (r) => (r && typeof r === "object" && !r.fehler ? r : null);
 const sicher = (f) => async (ctx) => { try { const r = await f(ctx || {}); return r === undefined ? null : r; } catch { return null; } };
 
@@ -32,31 +35,46 @@ export const QUELLEN = {
     return r ? { ...r, stand: new Date().toISOString() } : null;
   }),
   /** Étape 2 : la file unique du serveur (zwilling_fakten_lesen) ; la même lecture que la coque, toutes les deux minutes. */
-  zwillingZustand: sicher(async () => {
+  zwillingZustand: sicher(async (ctx) => {
+    if (!buero(ctx)) return null;
     const { zustandLesen } = await import("../../zwillingZustand/laden.js");
     return ok(await zustandLesen());
   }),
   /** Étape 1 : l'état du catalogue (zwilling_katalog_stand) — les Vertretungen du jour comprises. */
-  zwillingKatalog: sicher(async () => {
+  zwillingKatalog: sicher(async (ctx) => {
+    if (!buero(ctx)) return null;
     const { verteilungLesen } = await import("../../zwillingRegler/laden.js");
     return ok(await verteilungLesen());
   }),
   /** Étape 1 : les étapes que le catalogue m'adresse (zwilling_meine_ablaeufe, titres seulement). */
-  zwillingMeineAblaeufe: sicher(async () => {
+  zwillingMeineAblaeufe: sicher(async (ctx) => {
+    if (!buero(ctx)) return null;
     const { meineAblaeufeLesen } = await import("../../zwillingRegler/laden.js");
     return ok(await meineAblaeufeLesen());
   }),
   /** Étape 7 : objectifs, scénarios enregistrés, matrice (zwilling_regler_lesen). */
-  zwillingRegler: sicher(async () => {
+  zwillingRegler: sicher(async (ctx) => {
+    if (!buero(ctx)) return null;
     const { reglerAn, reglerPorten } = await import("../../zwillingRegler/etape7/stand.js");
     if (!reglerAn()) return null;
     return ok(await reglerPorten().lesen());
   }),
   /** Étape 7 : le niveau d'autonomie de chaque ligne du catalogue (zwilling_autonomie_lesen). */
-  zwillingAutonomie: sicher(async () => {
+  zwillingAutonomie: sicher(async (ctx) => {
+    if (!buero(ctx)) return null;
     const { reglerAn, reglerPorten } = await import("../../zwillingRegler/etape7/stand.js");
     if (!reglerAn()) return null;
     const r = ok(await reglerPorten().autonomieLesen());
+    return r && Array.isArray(r.zeilen) ? r : null;
+  }),
+  /** J2 13.12 (tableau C l. 350) : l'échelle UNIQUE (zwilling_autonomie_einheitlich : Leitung, sinon Netz 0-3, sinon départ).
+   *  Clé josan:eine_skala_1213 éteinte, refus du serveur (clé du Leitstand éteinte : 55000) : null — Josan lit comme hier. */
+  zwillingEineSkala: sicher(async (ctx) => {
+    if (!buero(ctx)) return null;
+    const { eineSkalaAn } = await import("../../../lib/assistent/wissen/vollHandeln.js");
+    if (!eineSkalaAn()) return null;
+    const { leitstandPorten } = await import("../../zwillingRegler/leitstand/laden.js");
+    const r = ok(await leitstandPorten().autonomieEinheitlich());
     return r && Array.isArray(r.zeilen) ? r : null;
   }),
   /** Le Netz pour ma personne : étapes, Aufträge, Signale, Vertretung (tagesbericht_mein_zwilling_lesen, filtré au serveur). */

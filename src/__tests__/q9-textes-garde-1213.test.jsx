@@ -74,10 +74,11 @@ export function schriftFehler(src, { druck = false } = {}) {
   return aus;
 }
 const DRUCK = (x) => /druck|Druck|print|Print|pdf|Pdf/.test(x);
-// Exceptions nommées.
-const SCHRIFT_ERLAUBT = {
-  "index.css": "feuille morte du gabarit Vite : chargée nulle part (le banc le vérifie ci-dessous)",
-};
+// Exceptions nommées : un fichier entier (`stelle` absente) ou une ligne (fichier + extrait), chacune avec sa raison.
+const SCHRIFT_ERLAUBT = [
+  { datei: "index.css", grund: "feuille morte du gabarit Vite : chargée nulle part (le banc le vérifie ci-dessous)" },
+];
+const schriftErlaubt = (datei, stelle) => SCHRIFT_ERLAUBT.some((x) => x.datei === datei && (!x.stelle || stelle.includes(x.stelle)));
 
 // ------------------------------------------------------------
 //  ③ L'ANGLAIS
@@ -139,10 +140,15 @@ describe("② aucune taille de police hors de l'échelle --fs-* (rem, pt, raccou
     const fautes = [];
     for (const f of dateien(SRC, /\.(js|jsx|css)$/)) {
       const x = rel(f);
-      if (SCHRIFT_ERLAUBT[x]) continue;
-      for (const z of schriftFehler(fs.readFileSync(f, "utf8"), { druck: DRUCK(x) })) fautes.push(`${x}:${z.zeile} ${z.stelle}`);
+      for (const z of schriftFehler(fs.readFileSync(f, "utf8"), { druck: DRUCK(x) })) if (!schriftErlaubt(x, z.stelle)) fautes.push(`${x}:${z.zeile} ${z.stelle}`);
     }
     expect(fautes, "une taille hors de l'échelle : prendre le palier var(--fs-*) le plus proche").toEqual([]);
+  });
+  it("chaque exception à la ligne excuse encore exactement une faute", () => {
+    for (const x of SCHRIFT_ERLAUBT.filter((e) => e.stelle)) {
+      const treffer = schriftFehler(fs.readFileSync(path.join(SRC, x.datei), "utf8")).filter((z) => z.stelle.includes(x.stelle));
+      expect(treffer.length, `${x.datei} « ${x.stelle} » : plus rien à excuser — retirer l'exception`).toBe(1);
+    }
   });
   it("index.css est bien une feuille morte (chargée nulle part) — sinon son exception tombe", () => {
     const lecteurs = dateien(SRC, /\.(js|jsx|html)$/).filter((f) => /import\s+["'][^"']*index\.css["']|href=["'][^"']*index\.css/.test(fs.readFileSync(f, "utf8")));

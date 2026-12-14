@@ -153,5 +153,20 @@
    "md5": "d41d8cd98f00b204e9800998ecf8427e",
    "laenge": 0
   }
+ },
+ "nachtrag_1213": {
+  "grund": "Nachtrag rouge-t4 13.12 : seules les empreintes des rendus du Cockpit (NetzCockpit) sont reprises ; la seule difference avec la base, verifiee caractere par caractere, est le lot Q9 2c14212052 (textes visibles, sans cle) : font-size 1.5rem -> var(--fs-3xl). Toutes les autres empreintes restent celles de la base.",
+  "szenen": [
+   "k2811_rendu_lernen_cockpit",
+   "k2811_rendu_lernen_cockpitNichtGelesen",
+   "k2811_rendu_lernen_cockpitOhneMessungKey",
+   "k2811_rendu_lernen_tab",
+   "k2811_rendu_qv2_leitung_cockpit",
+   "k1204_rendu_lernen_cockpit",
+   "k1204_rendu_lernen_cockpitNichtGelesen",
+   "k1204_rendu_lernen_cockpitOhneMessungKey",
+   "k1204_rendu_lernen_tab",
+   "k1204_rendu_qv2_leitung_cockpit"
+  ]
  }
 }

@@ -1,0 +1,132 @@
+// ============================================================
+//  Z1 · F5b (13.12.2026) — RESSOURCEN · FUHRPARK (concept ch. 6 : « Véhicule proposé d'après le plan. TÜV et
+//  Führerschein comparés aux Schichten futures. Un Schaden rend le véhicule indisponible et recompose les trajets. »).
+//  Clé zwilling:modul_verhalten_1213. Logique PURE, aucune écriture.
+//
+//  UNE AUTORITÉ : le besoin véhicule du plan (fuhrpark/planBedarf.js#fahrzeugBedarf — les lignes « Auto » du plan, le
+//  véhicule de chaque conducteur jour par jour, ses motifs, les véhicules LIBRES proposés). Le Zwilling n'en refait
+//  aucune règle ; il y ajoute :
+//   · l'horizon : les 8 semaines qui viennent (l'écran Fahrzeugbedarf regarde la semaine et la suivante) — un TÜV ou un
+//     Führerschein qui tombe avant une Schicht future se voit avant la semaine ;
+//   · le Schaden : une Panne/un Unfall encore ouvert (panneStatus ≠ « erledigt ») rend le véhicule indisponible dès son
+//     jour — il entre dans la règle comme un véhicule « werkstatt » : ses trajets ressortent ouverts, avec un véhicule
+//     libre proposé (recomposition) ;
+//   · l'assurance : un véhicule dont l'assurance finit avant une Schicht planifiée.
+//  Les vues du Fuhrpark choisissent ce qu'elles montrent (Führerschein, TÜV, Schaden, Versicherung, tout).
+// ============================================================
+import { fahrzeugBedarf, BEDARF_MOTIVE } from "../../fuhrpark/planBedarf.js";
+
+const WOCHEN = 8;
+const RANG = ["schaden", "fahrzeug_gesperrt", "tuev", "fuehrerschein", "versicherung", "kein_fahrzeug", "plaetze", "unbekannt"];
+const SCHADEN_TYPEN = new Set(["panne", "unfall"]);
+export const FZ_MOTIVE = Object.freeze({ ...BEDARF_MOTIVE, schaden: "Schaden offen — Fahrzeug nicht verfügbar", versicherung: "Versicherung endet vor der Schicht" });
+
+const plusTage = (tag, n) => { const d = new Date(`${tag}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+export function montageAb(heute, n = WOCHEN) {
+  const d = new Date(`${heute}T12:00:00Z`);
+  if (Number.isNaN(d.getTime())) return [];
+  d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
+  const m = d.toISOString().slice(0, 10);
+  return Array.from({ length: n }, (_, i) => plusTage(m, 7 * i));
+}
+const WT = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
+const kurz = (t) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(t || "")); return m ? `${m[3]}.${m[2]}.` : ""; };
+
+/** Les Schäden ouverts par véhicule : { fahrzeugId → { seit, art } }. */
+export function offeneSchaeden(ereignisse = []) {
+  const m = new Map();
+  for (const e of Array.isArray(ereignisse) ? ereignisse : []) {
+    if (!e || !e.fahrzeugId || !SCHADEN_TYPEN.has(e.typ) || e.panneStatus === "erledigt" || e.geloescht) continue;
+    const seit = String(e.datum || e.zeitpunkt || "").slice(0, 10);
+    const alt = m.get(e.fahrzeugId);
+    if (!alt || (seit && seit < alt.seit)) m.set(e.fahrzeugId, { seit, art: e.typ === "unfall" ? "Unfall" : "Panne" });
+  }
+  return m;
+}
+
+/** La fin d'assurance active d'un véhicule (ISO) ou "" (inconnue : rien n'est supposé). */
+function versicherungBis(versicherungen, fahrzeugId) {
+  const v = (Array.isArray(versicherungen) ? versicherungen : []).filter((x) => x && x.fahrzeugId === fahrzeugId && x.status !== "gekuendigt" && x.status !== "beendet" && x.bis);
+  return v.length ? v.map((x) => String(x.bis).slice(0, 10)).sort().pop() : "";
+}
+
+/**
+ * Les besoins véhicule des 8 semaines qui viennent, Schaden et assurance compris.
+ * → [{ ...besoin planBedarf, motive (avec schaden / versicherung), schaden?, vorschlaege }]
+ */
+export function fuhrparkLage({ data, mitarbeiter = [], fp = {}, heute = "" } = {}) {
+  const schaden = offeneSchaeden(fp.ereignisse);
+  // un Schaden ouvert : le véhicule entre dans la règle comme « werkstatt » (indisponible, proposé à personne)
+  const fahrzeuge = (fp.fahrzeuge || []).map((f) => (f && schaden.has(f.id) && f.status !== "stillgelegt" ? { ...f, status: "werkstatt", _schaden: schaden.get(f.id) } : f));
+  const bedarf = fahrzeugBedarf({ data, montage: montageAb(heute), mitarbeiter, fahrzeuge, zuordnungen: fp.zuordnungen || [], fuehrerscheine: fp.fuehrerscheine || {}, vorschlagMax: 4 });
+  const out = [];
+  for (const b of bedarf) {
+    const tage = (b.tage || []).filter((t) => t.datum >= heute);
+    if (!tage.length) continue;
+    const motive = new Set(b.motive);
+    let sch = null;
+    for (const t of tage) {
+      const f = t.fahrzeugId && fahrzeuge.find((x) => x && x.id === t.fahrzeugId);
+      if (f && f._schaden && (!f._schaden.seit || f._schaden.seit <= t.datum)) { sch = { ...f._schaden, kennzeichen: f.kennzeichen || "" }; motive.add("schaden"); motive.delete("fahrzeug_gesperrt"); }
+      const vb = f ? versicherungBis(fp.versicherungen, f.id) : "";
+      if (vb && vb < t.datum) motive.add("versicherung");
+    }
+    if (!motive.size) continue;
+    out.push({ ...b, tage, von: tage[0].datum, motive: [...motive].sort((x, y) => RANG.indexOf(x) - RANG.indexOf(y)), schaden: sch });
+  }
+  // un même véhicule n'est jamais proposé deux fois le même jour : chaque besoin prend le premier véhicule encore libre
+  const vergeben = new Map();
+  for (const b of out) {
+    const frei = (b.vorschlaege || []).filter((v) => !b.tage.some((t) => (vergeben.get(t.datum) || new Set()).has(v.fahrzeugId)));
+    b.vorschlaege = frei;
+    if (frei[0]) for (const t of b.tage) { if (!vergeben.has(t.datum)) vergeben.set(t.datum, new Set()); vergeben.get(t.datum).add(frei[0].fahrzeugId); }
+  }
+  return out;
+}
+
+const SICHT = Object.freeze({
+  fzfuehrerschein: ["fuehrerschein"],
+  fzwartung: ["tuev"],
+  fzversicherung: ["versicherung"],
+  fzadac: ["schaden", "fahrzeug_gesperrt"], fzereignis: ["schaden", "fahrzeug_gesperrt"], fzprotokoll: ["schaden", "fahrzeug_gesperrt"],
+});
+const TON = { schaden: "rot", tuev: "rot", fuehrerschein: "rot", fahrzeug_gesperrt: "rot", versicherung: "orange", kein_fahrzeug: "orange", plaetze: "orange", unbekannt: "info" };
+
+/** Le Befund d'une vue du Fuhrpark. `uebernehmen(b, v)` : le geste existant (zuordnenPeriode), ou null. */
+export function fuhrparkBefund({ lage = [], view = "fzliste", uebernehmen = null, darf = true } = {}) {
+  const nur = SICHT[view] || null;
+  const liste = lage.filter((b) => !nur || b.motive.some((m) => nur.includes(m)));
+  const zahl = (ms) => liste.filter((b) => b.motive.some((m) => ms.includes(m))).length;
+  const vorschlagbar = liste.filter((b) => (b.vorschlaege || []).length);
+  const erst = vorschlagbar[0] || null;
+  const zeilen = liste.map((b) => {
+    const m = (nur ? b.motive.filter((x) => nur.includes(x)) : b.motive)[0] || b.motive[0];
+    const v = (b.vorschlaege || [])[0];
+    const grund = m === "schaden" && b.schaden ? `${b.schaden.art} an ${b.schaden.kennzeichen || "dem Fahrzeug"} offen — ${b.tage.length} Fahrt${b.tage.length === 1 ? "" : "en"} neu ordnen` : FZ_MOTIVE[m] || m;
+    return {
+      key: b.schluessel || `${b.name}|${b.von}`,
+      tag: kurz(b.von), klein: b.tage.length > 1 ? `${b.tage.length} Tage bis ${kurz(b.tage[b.tage.length - 1].datum)}` : WT[new Date(`${b.von}T12:00:00Z`).getUTCDay()] || "",
+      wer: b.name, was: [b.kennzeichen, (b.baustellen || [])[0]].filter(Boolean).join(" · "),
+      grund: v ? `${grund} → Vorschlag: ${v.kennzeichen || v.name || "Fahrzeug"}` : grund,
+      warum: [...b.motive.filter((x) => x !== m).map((x) => FZ_MOTIVE[x] || x), ...(v ? (v.gruende || []).map((g) => `${v.kennzeichen || "Vorschlag"}: ${g}`) : ["Kein freies Fahrzeug im Zeitraum."])],
+      ton: TON[m] || "orange",
+    };
+  });
+  const sicht = { fzfuehrerschein: "Führerscheine gegen die künftigen Schichten", fzwartung: "TÜV gegen die künftigen Schichten", fzversicherung: "Versicherungen gegen die künftigen Schichten" }[view];
+  return {
+    titel: liste.length ? `${liste.length} ${liste.length === 1 ? "Fahrt braucht" : "Fahrten brauchen"} eine Entscheidung vor der Schicht` : "Alle geplanten Fahrten der nächsten 8 Wochen sind gedeckt",
+    ruhig: !liste.length,
+    ruhigText: sicht ? `${sicht}: nichts läuft vor einer geplanten Schicht ab` : "Alle geplanten Fahrten der nächsten 8 Wochen haben ein fahrbereites Fahrzeug",
+    sub: "Aus dem Plan der nächsten 8 Wochen: Fahrzeug je Fahrer, TÜV, Führerschein und Versicherung am Fahrtag, offene Schäden. Ein freies Fahrzeug wird vorgeschlagen.",
+    zahlen: [
+      { n: zahl(["schaden", "fahrzeug_gesperrt"]), text: "Schaden: Fahrten neu", ton: zahl(["schaden", "fahrzeug_gesperrt"]) ? "rot" : "ok" },
+      { n: zahl(["tuev", "fuehrerschein", "versicherung"]), text: "TÜV · Führerschein · Versicherung", ton: zahl(["tuev", "fuehrerschein", "versicherung"]) ? "rot" : "ok" },
+      { n: vorschlagbar.length, text: "mit Vorschlag", ton: "info" },
+    ],
+    zeilen,
+    listeLabel: "Fahrten nach Dringlichkeit",
+    aktion: erst && typeof uebernehmen === "function"
+      ? { text: `Vorschlag übernehmen: ${erst.vorschlaege[0].kennzeichen || "Fahrzeug"} → ${erst.name}`, anker: "zwilling.fz-vorschlag", grund: darf ? "" : "Nur-Lese-Zugriff auf den Fuhrpark.", los: () => uebernehmen(erst, erst.vorschlaege[0]) }
+      : null,
+  };
+}

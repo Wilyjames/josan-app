@@ -42,6 +42,26 @@ export function einweisungFehltZahl(week, jetzt = null) {
   return n;
 }
 
+/** HF1 (13.12, ligne C #36 — l'appelant ne la lit que sous fix:stundenkette_wahrheit_1213) : les MÊMES jours que
+ *  einweisungFehltZahl (même règle, même ordre), NOMMÉS — { title, baustelle, tag } — pour que la condition « Person
+ *  eingewiesen » compte les heures des Schichten de ce chantier ce jour-là. `length` = le compte d'hier. */
+export function einweisungFehltListe(week, jetzt = null) {
+  if (!week || !Array.isArray(week.blocks)) return undefined;
+  const h = heute(jetzt);
+  const out = [];
+  week.blocks.forEach((b) => {
+    (b && Array.isArray(b.days) ? b.days : []).forEach((D, d) => {
+      if (!D || !D.z || !tagGeplant(D)) return;
+      const dd = dayDate(week.monday, d);
+      if (!dd || isoDay(dd) < h) return;
+      if (!zusatzZusammenfassen(D.z).einweisungOffen) return;
+      const baustelle = String((b.titles && (b.titles[d] || b.titles.find(Boolean))) || "").trim();
+      out.push({ title: baustelle || "Einweisung", baustelle, tag: isoDay(dd) });
+    });
+  });
+  return out;
+}
+
 /** Baustellenkontrollen encore en Entwurf après leur période. `koepfe` = têtes des documents. */
 export function kontrolleOffenZahl(koepfe, jetzt = null) {
   if (!Array.isArray(koepfe)) return undefined;

@@ -149,6 +149,7 @@ export const LN_MODUL_CSS = `
 .shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .ln-card:not(.mod-bereich) .ln-card-h{gap:var(--sp-2);row-gap:var(--sp-1)}
 .shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .ln-card:not(.mod-bereich) .ln-card-tag{display:inline-flex;align-items:center;gap:var(--sp-1);font-size:var(--t-klein);font-weight:400;letter-spacing:0;color:var(--tx-muted)}
 .shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .ln-card:not(.mod-bereich) .ln-card-t{display:inline-flex;align-items:center;gap:var(--sp-1);font-size:var(--t-text);font-weight:var(--fw-text);letter-spacing:-.005em;color:var(--tinte)}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .ln-card.ln-bereich.an:not(.mod-bereich) .ln-card-t{color:var(--nacht-elfenbein)}
 .shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] :is(.sec,.ln-done) .ln-card-g{font-style:normal;font-size:var(--t-klein);color:var(--tx-muted)}
 .shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] :is(.sec,.ln-done) .ln-card-z{gap:var(--sp-2);font-size:var(--t-klein);line-height:1.5}
 .shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .ln-card:not(.mod-bereich) .ln-sakra,.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .ln-card:not(.mod-bereich) .ln-ap>b{display:inline-flex;align-items:center;gap:var(--sp-1);font-weight:var(--fw-text)}

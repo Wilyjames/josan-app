@@ -98,7 +98,7 @@ import {
   postfachRechte, archivVorschlag, uebergangsTabelle, PRIO_STUFEN,
   KEINE_FRIST, KEINE_PERSON, ARCHIV_OHNE_ZUORDNUNG_TEXT,
 } from "../postfachFile.js";
-import { archivRecht, archivGeste, lnAuditFixAn } from "../auditFix1208.js"; import { nummerZiehenMoeglich, lnNummerZiehen, NUMMER_ZIEHEN_TEXT } from "../lnNummerZiehen.js";   /* M3 AUDIT 08.12 : C5/C6 (clé ln:audit_fix_1208), C1 (« Nummer ziehen ») */ import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import LnPruefDialog from "./LnPruefDialog.jsx"; import { lnOrdreZutunAn, lnOrdreUnterschriftAn, ZUR_UNTERSCHRIFT_SENDEN } from "../lnOrdre.js";   /* LN-ORDRE W3 (12.11) : « Prüfen » depuis la lecture Eingang */ import { lnKorrekturGrundListe, grundListeSetzen, grundListeTor } from "../korrekturGrund.js"; import { unterschriftAnfordern, anforderungMeldung } from "../unterschriftAnfordern.js"; import { zurUnterschriftMelden } from "../zurUnterschrift.js"; import LnEingangTafel from "./LnEingangTafel.jsx"; import { lnPostfachDesign1212An, lnNummerVon } from "../lnPostfachDesign1212.js"; import { projektTeilen } from "../lnProjektPostfach.js"; import LnProjektTafel from "./LnProjektTafel.jsx";   /* M3 12.12 (clé ln:postfach_design_1212, AUS : rien ne change) */ import { ohneDateien } from "../lnStruktur.js"; /* M9 (03.12) LN-STRUKTUR C */   // K3-LN-MITTEL (Audit 13-M1, 13-M2, 13-K1) · K3-LN-NAVI (#43 6534206218) : la vue de l'EINGANG
+import { archivRecht, archivGeste, lnAuditFixAn } from "../auditFix1208.js"; import { lnNachStunden } from "../../zwillingRegler/verhalten/listenNachStunden.js"; import { nummerZiehenMoeglich, lnNummerZiehen, NUMMER_ZIEHEN_TEXT } from "../lnNummerZiehen.js";   /* M3 AUDIT 08.12 : C5/C6 (clé ln:audit_fix_1208), C1 (« Nummer ziehen ») */ import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import LnPruefDialog from "./LnPruefDialog.jsx"; import { lnOrdreZutunAn, lnOrdreUnterschriftAn, ZUR_UNTERSCHRIFT_SENDEN } from "../lnOrdre.js";   /* LN-ORDRE W3 (12.11) : « Prüfen » depuis la lecture Eingang */ import { lnKorrekturGrundListe, grundListeSetzen, grundListeTor } from "../korrekturGrund.js"; import { unterschriftAnfordern, anforderungMeldung } from "../unterschriftAnfordern.js"; import { bandKontextSetzen } from "../../zwillingRegler/verhalten/bandKontext.js"; /* Z1 F5b Fähigkeit 9 (13.12) */ import { zurUnterschriftMelden } from "../zurUnterschrift.js"; import LnEingangTafel from "./LnEingangTafel.jsx"; import { lnPostfachDesign1212An, lnNummerVon } from "../lnPostfachDesign1212.js"; import { projektTeilen } from "../lnProjektPostfach.js"; import LnProjektTafel from "./LnProjektTafel.jsx";   /* M3 12.12 (clé ln:postfach_design_1212, AUS : rien ne change) */ import { ohneDateien } from "../lnStruktur.js"; /* M9 (03.12) LN-STRUKTUR C */   // K3-LN-MITTEL (Audit 13-M1, 13-M2, 13-K1) · K3-LN-NAVI (#43 6534206218) : la vue de l'EINGANG
 
 const SICHT_ZUTUN = "zutun";
 const SICHT_ZEITRAUM = "zeitraum";
@@ -513,7 +513,7 @@ export default function LnPostfach({
     return [`${tt("Leistungsnachweis")}: ${kopf}`,
       ...a.manko.map((m) => `${tt(m.text)}${m.details && m.details.length ? `: ${m.details.join(", ")}` : ""}`),
       tt("Bitte genau diesen Punkt ergänzen.")].join("\n");
-  };
+  }; useEffect(() => bandKontextSetzen("ln", "ln_unterschrift_fehlt", (fakt) => { const id = String((fakt && fakt.id) || ""); const pre = "ln_unterschrift_fehlt:"; if (!id.startsWith(pre) || !rechte || !rechte.korrektur || !rechte.korrektur.darf) return null; const d = ((lesung && lesung.dossiers) || []).find((x) => x && x.id === id.slice(pre.length) && x.aktion && x.aktion.code === AKTION.UNTERSCHRIFT_ANFORDERN); if (!d || !d.dokumentId) return null; const dokument = (dokQ.data || []).find((x) => x && x.id === d.dokumentId) || null; return dokument ? { dossier: d, dokument, data, text: anfrageVon(d) } : null; }), [lesung, dokQ.data, data, rechte]);   /* Z1 F5b Fähigkeit 9 (13.12) : les entrées du bouton « An die Empfänger senden » pour la bande (verhalten/bandKontext.js) ; clé zwilling:band_handeln_1213 AUS : rien ne les lit */
   const kopieren = (text) => {
     try {
       if (typeof navigator !== "undefined" && navigator.clipboard) {
@@ -951,7 +951,7 @@ export default function LnPostfach({
               <span className="empty-grund">{tt("Eine Quelle dieses Postfachs hat nicht geantwortet — es wird keine Null geschrieben.")}</span>
             </div>
             : zuTun.length
-              ? zuTun.map((d) => Zeile(d, null))
+              ? lnNachStunden(zuTun, data && data.weeks).map((d) => Zeile(d, null))
               : <LeerOderFehlerSchalter quelle={LN_POSTFACH_KEY}><div className="empty">{tt("Nichts zu tun in diesem Bereich.")}
                 <span className="empty-grund">{tt("Jeder Leistungsnachweis dieser Auswahl hat seine nächste Handlung hinter sich.")}</span>
               </div></LeerOderFehlerSchalter>}

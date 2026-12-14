@@ -162,7 +162,7 @@ export const REGLER_CSS = `
 .zr-fehlt[data-zustand=grenze],.zr-fehlt[data-zustand=spaeter]{color:var(--tbd-muted)}
 
 /* — ÜBERSICHT — */
-.zr-ue-kopf,.zr-ue-zeile{display:grid;grid-template-columns:minmax(0,1.4fr) 70px minmax(0,1.2fr) 70px minmax(0,1.6fr);align-items:center;gap:var(--tbd-s3);padding:var(--tbd-s3) var(--tbd-s5)}
+.zr-ue-kopf,.zr-ue-zeile{display:grid;grid-template-columns:minmax(0,1.1fr) 70px minmax(0,1fr) 70px minmax(0,2.2fr);align-items:center;gap:var(--tbd-s3);padding:var(--tbd-s3) var(--tbd-s5)}
 .zr-ue-kopf>span:nth-child(2),.zr-ue-kopf>span:nth-child(4),.zr-ue-zeile>span:nth-child(2),.zr-ue-zeile>span:nth-child(4){text-align:right} .zpl-tabelle:has(.zrr-tit)>:is(.zr-ue-kopf,.zr-ue-zeile){grid-template-columns:minmax(0,1.2fr) minmax(0,1.5fr) minmax(0,1fr) 70px minmax(0,1.5fr)}.zpl-tabelle:has(.zrr-tit)>:is(.zr-ue-kopf,.zr-ue-zeile)>span:nth-child(2){text-align:left}.zpl-tabelle .zr-ue-zeile .zrr-tit{justify-content:flex-start}
 .zr-ue-zeile{font-size:var(--tbd-t-sm)}
 .zr-ue-zeile[data-abwesend]{background:color-mix(in oklab,var(--tbd-warn-fl) 55%,var(--tbd-card))}
@@ -171,7 +171,9 @@ export const REGLER_CSS = `
 .zr-ue-profil small{font-size:var(--tbd-t-xs);color:var(--tbd-muted)}
 .zr-ue-zeilen{display:flex;flex-direction:column;gap:4px;min-width:0}
 .zr-ue-zeilen>span{display:flex;justify-content:space-between;gap:var(--tbd-s2);font-size:var(--tbd-t-xs);color:var(--tbd-muted)}
-.zr-ue-zeilen>span b{color:var(--tbd-ink);font-weight:750}
+.zr-ue-zeilen>span b{color:var(--tbd-ink);font-weight:750;white-space:nowrap}
+/* Z1 HF2 (13.12) : « Zeilen und Stufen » a la plus grande part de la ligne (les niveaux tiennent sur une ligne à 1920 en page) ; le total ne se coupe jamais */
+.zr-ue-zeilen>span>span{min-width:0}
 .zr-ue-vertretung{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @container zpl (max-width:760px){
   .zr-ue-kopf{display:none}
@@ -206,12 +208,6 @@ export const REGLER_CSS = `
   .zpl:is([data-anker="zwilling.regler.premium.ziele"],[data-anker="zwilling.regler.premium.szenarien"],[data-anker="zwilling.regler.premium.ziel"]){display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start;column-gap:var(--tbd-s5)}
   .zpl:is([data-anker="zwilling.regler.premium.ziele"],[data-anker="zwilling.regler.premium.szenarien"],[data-anker="zwilling.regler.premium.ziel"])>:is(style,.zpl-held,.zpl-zahlen,.zpl-knopf,.zpl-leer,.zpl-skelett){grid-column:1/-1}
   .zpl[data-anker="zwilling.regler.premium.ziel"]{grid-auto-flow:row dense}
-  .zpl:is([data-anker="zwilling.regler.premium.autonomie"],[data-anker="zwilling.regler.premium.uebersicht"]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);grid-template-rows:auto 1fr;align-items:start;column-gap:var(--tbd-s5)}
-  .zpl:is([data-anker="zwilling.regler.premium.autonomie"],[data-anker="zwilling.regler.premium.uebersicht"])>.zpl-karte:last-of-type{grid-column:2;grid-row:1/span 2}
-  .zpl:is([data-anker="zwilling.regler.premium.autonomie"],[data-anker="zwilling.regler.premium.uebersicht"])>:is(.zpl-held,.zpl-zahlen,.zpl-karte:not(:last-of-type)){grid-column:1}
-  .zpl[data-anker="zwilling.regler.premium.uebersicht"]>.zpl-zahlen{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .zpl[data-anker="zwilling.regler.premium.uebersicht"]{grid-template-rows:auto auto 1fr}
-  .zpl[data-anker="zwilling.regler.premium.uebersicht"]>.zpl-karte:last-of-type{grid-row:1/span 3}
   .zpl[data-anker="zwilling.regler.premium.autonomie"] .zr-stufen-leg{grid-template-columns:repeat(2,minmax(0,1fr))}
   .zpl[data-anker="zwilling.regler.premium.autonomie"] .zr-auto{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
   .zpl[data-anker="zwilling.regler.premium.autonomie"] .zr-auto>li{grid-template-columns:minmax(0,1fr)}
@@ -220,6 +216,20 @@ export const REGLER_CSS = `
   .zpl .zpl-held h2{max-width:none}
   .zpl .zr-glied{padding-block:10px}
   .zpl[data-anker="zwilling.regler.premium.verlauf"] .zr-tage{display:grid;grid-template-columns:repeat(auto-fill,minmax(560px,1fr));align-items:start;gap:var(--tbd-s5)}
+}
+
+/* — Z1 HF2 (13.12) : Übersicht et Selbstständigkeit passent en deux colonnes selon la LARGEUR RÉELLE du Regler (conteneur zp, le cadre premium autour de .zpl — un conteneur ne se règle pas lui-même),
+     plus selon l'écran : le Regler en fenêtre garde 1180 px même sur le 2560 × 1080, sa colonne de tête tombait à ~370 px (titre
+     coupé mot à mot). En deux colonnes, la tête s'empile (titre, phrase, puis le chiffre) dans sa colonne. — */
+@container zp (min-width:1500px){
+  .zpl:is([data-anker="zwilling.regler.premium.autonomie"],[data-anker="zwilling.regler.premium.uebersicht"]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);grid-template-rows:auto 1fr;align-items:start;column-gap:var(--tbd-s5)}
+  .zpl:is([data-anker="zwilling.regler.premium.autonomie"],[data-anker="zwilling.regler.premium.uebersicht"])>.zpl-karte:last-of-type{grid-column:2;grid-row:1/span 2}
+  .zpl:is([data-anker="zwilling.regler.premium.autonomie"],[data-anker="zwilling.regler.premium.uebersicht"])>:is(.zpl-held,.zpl-zahlen,.zpl-karte:not(:last-of-type)){grid-column:1}
+  .zpl[data-anker="zwilling.regler.premium.uebersicht"]>.zpl-zahlen{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .zpl[data-anker="zwilling.regler.premium.uebersicht"]{grid-template-rows:auto auto 1fr}
+  .zpl[data-anker="zwilling.regler.premium.uebersicht"]>.zpl-karte:last-of-type{grid-row:1/span 3}
+  .zpl:is([data-anker="zwilling.regler.premium.autonomie"],[data-anker="zwilling.regler.premium.uebersicht"])>.zpl-held{grid-template-columns:minmax(0,1fr);align-items:start;gap:var(--tbd-s4)}
+  .zpl:is([data-anker="zwilling.regler.premium.autonomie"],[data-anker="zwilling.regler.premium.uebersicht"])>.zpl-held .zpl-held-zahl{align-items:flex-start;text-align:left;min-width:0;padding-top:var(--tbd-s4);border-top:1px solid var(--tbd-line-weich)}
 }
 
 /* — GLIEDER (Regler complet) : la chaîne d'un coup d'œil puis chaque maillon, dépliable — */
@@ -263,7 +273,10 @@ export const REGLER_CSS = `
 
 /* — FRISTEN — */
 .zrv-fristen-raster{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--tbd-s5);align-items:start;min-width:0} .zrv-fristen-raster>.zpl-held{grid-template-columns:minmax(0,1fr)}.zrv-fristen-raster>.zpl-held .zpl-held-zahl{align-items:flex-start;text-align:left;min-width:0}
-@container zpl (min-width:1000px){.zrv-fristen-raster{grid-template-columns:minmax(0,1.7fr) minmax(380px,1fr);grid-template-rows:auto 1fr}.zrv-fristen-raster>.zpl-held{grid-column:2;grid-row:1}.zrv-fristen-raster>.zrv-form{grid-column:2;grid-row:2}.zrv-fristen-raster>[data-anker="zwilling.regler.fristen"]{grid-column:1;grid-row:1/span 2}}
+@container zpl (min-width:1000px){.zrv-fristen-raster{grid-template-columns:minmax(0,1.7fr) minmax(380px,1fr);grid-template-rows:auto 1fr}.zrv-fristen-raster>.zpl-held{grid-column:2;grid-row:1}.zrv-fristen-raster>.zrv-form{grid-column:2;grid-row:2}.zrv-fristen-raster>[data-anker="zwilling.regler.fristen"]{grid-column:1;grid-row:1/span 2}}@container zpl (min-width:1000px){.zrv-fristen-raster>.zpl-held{grid-template-columns:minmax(0,1fr);align-items:start;gap:var(--tbd-s4)}.zrv-fristen-raster>.zpl-held .zpl-held-zahl{align-items:flex-start;text-align:left;min-width:0}}/* Q10 : la colonne de droite (380-725 px) gardait 12rem au chiffre et 90 px au titre à 1440 (« eingesteIlt » coupé) — empilé comme Autonomie/Übersicht */
+/* Revue d'intégration 13.12 : dans la colonne de droite (380–400 px), le Held suivait la largeur de TOUTE la page (container zpl ≥ 760 px) :
+   texte et chiffre côte à côte, le chiffre à 12rem, le titre à ~90 px (« Standa-rd. »). Dans cette colonne, il s'empile toujours. */
+@container zpl (min-width:1000px){.zrv-fristen-raster>.zpl-held{grid-template-columns:minmax(0,1fr);gap:var(--tbd-s3)}.zrv-fristen-raster>.zpl-held>.zpl-held-zahl{align-items:flex-start;text-align:left;min-width:0}}
 .zrv-fristen{display:flex;flex-direction:column;gap:var(--tbd-s2);margin:0;padding:0;list-style:none}
 .zrv-frist{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:var(--tbd-s2) var(--tbd-s4);padding:var(--tbd-s3) var(--tbd-s4);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-l);background:var(--tbd-card);min-width:0}
 .zrv-frist[data-eigen]{border-left:4px solid var(--tbd-gold)}
@@ -339,5 +352,5 @@ export const REGLER_CSS = `
 }
 
 /* — les règles étroites, en dernier (elles l'emportent sur les règles de base) — */
-@container zpl (max-width:520px){.zrv-modul{display:none}.zrv-hebel>li{grid-template-columns:minmax(0,1fr) auto}.zrv-hebel>li>.zpl-knopf{grid-column:1/-1;justify-self:start}.zrv-frist{grid-template-columns:minmax(0,1fr) auto}.zrv-frist-text{grid-column:1/-1}.zrv-frist-wert{flex-direction:row;align-items:center;justify-content:flex-start;gap:var(--tbd-s2);text-align:left}.zrv-drei{grid-template-columns:minmax(0,1fr)}.zrv-drei .zpl-zahl{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;column-gap:var(--tbd-s3)}.zrv-drei .zpl-zahl small{grid-column:1/-1}.zrv-vzeile{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:6px}.zrv-vzeile>.zrv-v-name{grid-column:1/-1}.zrv-vkopf>span:first-child{display:none}.zrv-grund{text-align:left}.zr-sz{grid-template-columns:minmax(0,1fr)}.zr-zeilen>li{grid-template-columns:minmax(0,1fr) auto;row-gap:4px}.zr-zeilen .zr-doppel{grid-column:1/-1;grid-row:2}}
+@container zpl (max-width:520px){.zrv-modul{display:none}.zrv-hebel>li{grid-template-columns:minmax(0,1fr) auto}.zrv-hebel>li>.zpl-knopf{grid-column:1/-1;justify-self:start}.zrv-frist{grid-template-columns:minmax(0,1fr) auto}.zrv-frist-text{grid-column:1/-1}.zrv-frist-wert{flex-direction:row;align-items:center;justify-content:flex-start;gap:var(--tbd-s2);text-align:left}.zrv-drei{grid-template-columns:minmax(0,1fr)}.zrv-drei .zpl-zahl{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;column-gap:var(--tbd-s3)}.zrv-drei .zpl-zahl small{grid-column:1/-1}.zrv-vzeile{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:6px}.zrv-vzeile>.zrv-v-name{grid-column:1/-1}.zrv-v-wert small{flex-wrap:wrap;justify-content:flex-end;row-gap:2px}.zrv-vkopf>span:first-child{display:none}.zrv-grund{text-align:left}.zr-sz{grid-template-columns:minmax(0,1fr)}.zr-zeilen>li{grid-template-columns:minmax(0,1fr) auto;row-gap:4px}.zr-zeilen .zr-doppel{grid-column:1/-1;grid-row:2}}
 `;

@@ -382,10 +382,10 @@ describe("S6-K ⑥ la leçon propose, la porte décide — prouvé dans la sourc
       // synchrone d'affichage, aucune écriture, aucune porte de plan, de paie ou de droits ; condition vérifiée
       // juste dessous comme pour la coque et l'Akte.
       "lib/assistent/wissen/gruppe-zwilling.js",
-      // 13.12.2026 (Z1 · raccordement 6, zwilling:raccord_36_1213 ; signalé par PORTE-3) : concept ch. 7 « les leçons
-      // d'Erfahrung sont lues par la Machbarkeit, les Ketten et le Planungsassistent ». `r36/gedaechtnis.js` n'appelle que
-      // le juge PUR `lehrenFuer` ; `r36/LehrenNebenan.jsx` ne lit que `lehrenRepository.liste()` et AFFICHE (clé AUS : aucun
-      // appel). Aucune écriture, aucune porte de plan, de paie ou de droits ; le cas suivant (VERBOTEN) garde l'autre sens.
+      // 13.12.2026 (rouge-t4, après fusion) · RACCORDEMENT 6 « une seule mémoire » (clé zwilling:raccord_36_1213) :
+      // `r36/gedaechtnis.js` n'a que des fonctions PURES (juge unique `lehrenFuer`, `baustellenDerWoche`) ;
+      // `r36/LehrenNebenan.jsx` affiche les leçons lues par la même requête que la Lage (`lehrenRepository.liste()`).
+      // Aucune écriture, aucune porte de plan, de paie ou de droits ; conditions vérifiées juste dessous.
       "modules/zwillingRegler/r36/gedaechtnis.js",
       "modules/zwillingRegler/r36/LehrenNebenan.jsx",
     ]);
@@ -416,6 +416,21 @@ describe("S6-K ⑥ la leçon propose, la porte décide — prouvé dans la sourc
       .toEqual(["lektionenFuerLage", "baustellenDerWoche"]);
     expect(josan, "et rien d'autre de la mémoire : ni le dépôt des leçons, ni un import en bloc ou dynamique")
       .not.toMatch(/lehrenRepository|import\s+(\*\s+as\s+\w+|\w+)\s+from\s*["'][^"']*erfahrung|import\(\s*["'][^"']*erfahrung/);
+    const r36 = (n) => readFileSync(join(SRC, "modules", "zwillingRegler", "r36", n), "utf8");
+    const r36Importe = (q) => [...q.matchAll(/import\s*\{([^}]*)\}\s*from\s*["']([^"']*erfahrung[^"']*)["']/g)]
+      .map((m) => `${m[2].split("/").slice(-2).join("/")}:${m[1].split(",").map((x) => x.trim()).filter(Boolean).join(",")}`);
+    const gedaechtnis = r36("gedaechtnis.js");
+    expect(r36Importe(gedaechtnis), "la mémoire du raccordement 6 n'importe que le juge pur et la semaine pure")
+      .toEqual(["erfahrung/lehren.js:lehrenFuer,LEHRE_BEREICHE", "erfahrung/lageQuellen.js:baustellenDerWoche"]);
+    expect(gedaechtnis, "et ni le dépôt des leçons, ni un import en bloc ou dynamique")
+      .not.toMatch(/lehrenRepository|import\s+(\*\s+as\s+\w+|\w+)\s+from\s*["'][^"']*erfahrung|import\(\s*["'][^"']*erfahrung/);
+    const nebenan = r36("LehrenNebenan.jsx");
+    expect(r36Importe(nebenan), "le volet des leçons n'importe que le dépôt (lecture), son QK et le résumé d'affichage")
+      .toEqual(["erfahrung/repository.js:lehrenRepository,LEHREN_QK", "smart/erfahrungSaetze.js:lektionKurz"]);
+    expect([...new Set([...nebenan.matchAll(/lehrenRepository\s*\.\s*(\w+)/g)].map((m) => m[1]))], "et n'en appelle que la lecture")
+      .toEqual(["liste"]);
+    expect(nebenan, "ni import en bloc ou dynamique de la mémoire")
+      .not.toMatch(/import\s+(\*\s+as\s+\w+|\w+)\s+from\s*["'][^"']*erfahrung|import\(\s*["'][^"']*erfahrung/);
   });
   it("l'Erfahrungsgedächtnis n'importe aucune porte qui écrive le plan, la paie, les qualifications ou les droits", () => {
     const VERBOTEN = /planungRepository|lohnRepository|lohnabschluss|zeitbefundRepository|setSchreibRechte|rechteDienst|qualifikation|darfEingeplantWerden|planungsAssistent|abschlussRepository|verwaltungRepository/;

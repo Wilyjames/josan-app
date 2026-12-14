@@ -17,7 +17,7 @@ import DokumentWaehler from "../../datencenter/components/DokumentWaehler.jsx";
 import { tt, activeLocale } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js"; import { lnPapierMehrfachGilt, lnPapierMehrfachAblegen, lnPapierMehrfachText, lnPapierStandardZeitraum } from "../../../lib/lnPapierMehrfach.js"; import { zielBefund as zielBefundP3 } from "../logic.js";   // HOTFIX LN-PAPIER phase 3 (13.11, AN) : plusieurs LN papier par Baustelle, chacun avec sa période
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
-import { DAYS_S, dateLabel, dayDate, isoDay, heuteIso } from "../../../lib/dates.js";
+import { DAYS_S, dateLabel, dayDate, isoDay, heuteIso } from "../../../lib/dates.js"; import { LnPostfachPanel } from "../../zwillingRegler/verhalten/LnZwilling.jsx";   /* Z1 F5b (13.12) : LN erwartet, Zeitpunkt zum Nachfassen, clé zwilling:modul_verhalten_1213 (AUS : rien) */
 import { clean, uid, euro } from "../../../lib/format.js"; import { betragFormat, postfachBetraegeSichtbar } from "../postfachGeld.js"; import { fixGros2An } from "../../../lib/fixGros2.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";   // M3 fix-gros2 (08.12)   // décision Proprietaire 10.11 (écrans M6) : les montants aux profils argent seulement
 import { weekEinsaetze } from "../../../lib/woche.js";
 import { maByName } from "../../../lib/lohn.js";
@@ -1247,7 +1247,7 @@ export default function BaustellenPostfach(props) {
     : "";
 
   const body = (
-    <div className="ln-mgmt rf-dispo-postfach" data-anker="postfach">
+    <div className="ln-mgmt rf-dispo-postfach" data-anker="postfach">{!embedded && <LnPostfachPanel data={data} lnState={lnState} />}
       {refusZeile}
       {/* Sélecteur de Baustelle (masqué quand ouvert pour une Baustelle précise) */}
       {!props.baustelleKey &&

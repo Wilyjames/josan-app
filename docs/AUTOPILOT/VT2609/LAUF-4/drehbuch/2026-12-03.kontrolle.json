@@ -9105,9 +9105,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.validieren (src/modules/bestaetigung/repository.js:818)",
+   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.validieren (src/modules/bestaetigung/repository.js:834)",
    "tor": "rueckRepository.validieren",
-   "torOrt": "src/modules/bestaetigung/repository.js:818",
+   "torOrt": "src/modules/bestaetigung/repository.js:834",
    "eingabe": {
     "id": "wr-vt2609-k4-erfassen-5",
     "week": {
@@ -9137,7 +9137,7 @@
      "porte": "rueckRepository.validieren",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:845",
+     "zeile": "src/modules/bestaetigung/repository.js:861",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat abgeschlossen: keine Änderung mehr möglich.",
@@ -14157,9 +14157,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.bewertungEinmalig (src/modules/notation/repository.js:1105)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.bewertungEinmalig (src/modules/notation/repository.js:1133)",
    "tor": "durchfuehrungRepository.setzen",
-   "torOrt": "src/modules/notation/repository.js:1105",
+   "torOrt": "src/modules/notation/repository.js:1133",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "name": "Mitarbeiter 13",
@@ -14222,9 +14222,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.ereignisEntscheiden (src/modules/notation/repository.js:1122)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.ereignisEntscheiden (src/modules/notation/repository.js:1150)",
    "tor": "notationRepository.ereignisEntscheiden",
-   "torOrt": "src/modules/notation/repository.js:1122",
+   "torOrt": "src/modules/notation/repository.js:1150",
    "eingabe": {
     "id": "<id d'un notenVorschlag en statut angenommen, dont le point a été posé le 27.11>",
     "entscheidung": "abgelehnt",
@@ -14252,7 +14252,7 @@
      "porte": "notationRepository.ereignisEntscheiden",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/notation/repository.js:546",
+     "zeile": "src/modules/notation/repository.js:574",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — {was} nicht möglich",
@@ -14284,9 +14284,9 @@
     "konto": "p-vt2609-m09"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.puenktlichkeitBuchen (src/modules/notation/repository.js:1109)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.puenktlichkeitBuchen (src/modules/notation/repository.js:1137)",
    "tor": "sonstigeAntraegeRepository.checkinKorrigieren",
-   "torOrt": "src/modules/notation/repository.js:1109",
+   "torOrt": "src/modules/notation/repository.js:1137",
    "eingabe": {
     "checkinId": "{id du check-in de m09}",
     "amNeu": "2026-11-26T05:00:00.000Z",
@@ -14355,9 +14355,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.schuldEntscheiden (src/modules/notation/repository.js:1135)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.schuldEntscheiden (src/modules/notation/repository.js:1164)",
    "tor": "notationRepository.schuldEntscheiden",
-   "torOrt": "src/modules/notation/repository.js:1135",
+   "torOrt": "src/modules/notation/repository.js:1164",
    "eingabe": {
     "id": "<id d'une Stellungnahme dont le malus a été posé le 27.11>",
     "mitarbeiterId": "<id du verursacher>",
@@ -14386,7 +14386,7 @@
      "porte": "notationRepository.schuldEntscheiden",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/notation/repository.js:917",
+     "zeile": "src/modules/notation/repository.js:945",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — {was} nicht möglich",
@@ -14424,9 +14424,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.stellungnahmeSpeichern (src/modules/notation/repository.js:1123)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.stellungnahmeSpeichern (src/modules/notation/repository.js:1152)",
    "tor": "notationRepository.stellungnahmeSpeichern",
-   "torOrt": "src/modules/notation/repository.js:1123",
+   "torOrt": "src/modules/notation/repository.js:1152",
    "eingabe": {
     "id": "<id d'une Stellungnahme dont un nommé a reçu son malus le 27.11, renvoyée sans ce nommé>",
     "verursacher": [
@@ -14455,7 +14455,7 @@
      "porte": "notationRepository.stellungnahmeSpeichern",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/notation/repository.js:635",
+     "zeile": "src/modules/notation/repository.js:663",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — {was} nicht möglich",
@@ -14487,9 +14487,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#nachtragTerrainRepository.mehrleistungBestaetigen (src/modules/projekte/nachtragTerrainRepository.js:110)",
+   "herkunft": "src/diagnose/gate-sweep.json#nachtragTerrainRepository.mehrleistungBestaetigen (src/modules/projekte/nachtragTerrainRepository.js:115)",
    "tor": "nachtragTerrainRepository.mehrleistungBestaetigen",
-   "torOrt": "src/modules/projekte/nachtragTerrainRepository.js:110",
+   "torOrt": "src/modules/projekte/nachtragTerrainRepository.js:115",
    "eingabe": {
     "id": "<id du Nachtrag N-002 du projet VT2609-B03 LAUF 4 Nachträge, rendu par le second onglet de projekteRepository.nachtragErfassen>",
     "akteur": "Einsatzleitung",
@@ -14516,7 +14516,7 @@
      "porte": "nachtragTerrainRepository.mehrleistungBestaetigen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/nachtragTerrainRepository.js:111",
+     "zeile": "src/modules/projekte/nachtragTerrainRepository.js:116",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "ok"
     }
@@ -14625,9 +14625,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#nachtragTerrainRepository.nachtragNachweisErgaenzen (src/modules/projekte/nachtragTerrainRepository.js:88)",
+   "herkunft": "src/diagnose/gate-sweep.json#nachtragTerrainRepository.nachtragNachweisErgaenzen (src/modules/projekte/nachtragTerrainRepository.js:90)",
    "tor": "nachtragTerrainRepository.nachtragNachweisErgaenzen",
-   "torOrt": "src/modules/projekte/nachtragTerrainRepository.js:88",
+   "torOrt": "src/modules/projekte/nachtragTerrainRepository.js:90",
    "eingabe": {
     "id": "<id du Nachtrag N-001 du projet VT2609-B03 LAUF 4 Nachträge, rendu par projekteRepository.nachtragErfassen>",
     "dateien": [
@@ -14662,7 +14662,7 @@
      "porte": "nachtragTerrainRepository.nachtragNachweisErgaenzen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/nachtragTerrainRepository.js:89",
+     "zeile": "src/modules/projekte/nachtragTerrainRepository.js:91",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "ok"
     }
@@ -17667,9 +17667,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.zuruecknehmen (src/modules/bestaetigung/repository.js:782)",
+   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.zuruecknehmen (src/modules/bestaetigung/repository.js:798)",
    "tor": "rueckRepository.zuruecknehmen",
-   "torOrt": "src/modules/bestaetigung/repository.js:782",
+   "torOrt": "src/modules/bestaetigung/repository.js:798",
    "eingabe": {
     "id": "wr-vt2609-k4-erfassen-1",
     "week": {
@@ -17700,7 +17700,7 @@
      "porte": "rueckRepository.zuruecknehmen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:794",
+     "zeile": "src/modules/bestaetigung/repository.js:810",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat abgeschlossen: keine Änderung mehr möglich.",
@@ -21379,9 +21379,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.bewertungLoeschen (src/modules/notation/repository.js:1136)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.bewertungLoeschen (src/modules/notation/repository.js:1165)",
    "tor": "notationRepository.bewertungLoeschen",
-   "torOrt": "src/modules/notation/repository.js:1136",
+   "torOrt": "src/modules/notation/repository.js:1165",
    "eingabe": {
     "bewertungId": "bw-vt2609-m05-ln-verspaetung-2026-11-28",
     "grund": "Verspätung nachträglich entschuldigt, Punkt zurückgenommen",
@@ -21391,7 +21391,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Monat ist abgeschlossen — Korrektur nicht möglich",
-    "quelle": "src/modules/notation/repository.js:1020"
+    "quelle": "src/modules/notation/repository.js:1048"
    },
    "lesen": [
     {
@@ -21409,11 +21409,11 @@
      "porte": "notationRepository.bewertungLoeschen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/notation/repository.js:1019",
+     "zeile": "src/modules/notation/repository.js:1047",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat ist abgeschlossen — Korrektur nicht möglich",
-     "quelle": "src/modules/notation/repository.js:1020"
+     "quelle": "src/modules/notation/repository.js:1048"
     }
    ],
    "deckt": [
@@ -21447,9 +21447,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.bewertungZuruecknehmen (src/modules/notation/repository.js:1106)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.bewertungZuruecknehmen (src/modules/notation/repository.js:1134)",
    "tor": "notationRepository.bewertungZuruecknehmen",
-   "torOrt": "src/modules/notation/repository.js:1106",
+   "torOrt": "src/modules/notation/repository.js:1134",
    "eingabe": {
     "mitarbeiterId": "<id du Mitarbeiter porteur du point>",
     "quelle": "einsatz",
@@ -21500,9 +21500,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.puenktlichkeitStornieren (src/modules/notation/repository.js:1113)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.puenktlichkeitStornieren (src/modules/notation/repository.js:1141)",
    "tor": "sonstigeAntraegeRepository.checkinKorrigieren",
-   "torOrt": "src/modules/notation/repository.js:1113",
+   "torOrt": "src/modules/notation/repository.js:1141",
    "eingabe": {
     "checkinId": "{id du check-in de m09}",
     "amNeu": "2026-11-26T05:00:00.000Z",
@@ -21555,9 +21555,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.stellungnahmeLoeschen (src/modules/notation/repository.js:1137)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.stellungnahmeLoeschen (src/modules/notation/repository.js:1166)",
    "tor": "notationRepository.stellungnahmeLoeschen",
-   "torOrt": "src/modules/notation/repository.js:1137",
+   "torOrt": "src/modules/notation/repository.js:1166",
    "eingabe": {
     "id": "<id d'une Stellungnahme dont les points de note ont été posés le 27.11>",
     "grund": "LAUF 4, essai : affaire effacée après la clôture de novembre"
@@ -21583,7 +21583,7 @@
      "porte": "notationRepository.stellungnahmeLoeschen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/notation/repository.js:1060",
+     "zeile": "src/modules/notation/repository.js:1088",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — {was} nicht möglich",

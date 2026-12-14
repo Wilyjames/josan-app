@@ -3,12 +3,12 @@
  "basis": "de20c45fb",
  "auftrag": "#36 6494173344",
  "zaehler": {
-  "tor": 58,
-  "admin_fest": 51,
-  "empfaenger": 66,
-  "kein_recht": 47,
+  "tor": 59,
+  "admin_fest": 65,
+  "empfaenger": 73,
+  "kein_recht": 55,
   "standardliste": 33,
-  "zuordnung": 34
+  "zuordnung": 36
  },
  "stellen": [
   {
@@ -3343,6 +3343,361 @@
    ],
    "einordnung": "admin_fest",
    "notiz": "HF2 121300 : même porte, la Leitung portée en profil secondaire"
+  },
+  {
+   "sig": "src/lib/n3TraegerOhneRecht1213.js#konstante#TOR_PROFILE = [\"master\", \"chefin\"]#1",
+   "art": "konstante",
+   "ort": "src/lib/n3TraegerOhneRecht1213.js:15",
+   "rollen": [
+    "master",
+    "chefin"
+   ],
+   "einordnung": "admin_fest",
+   "recht": "—",
+   "notiz": "13.12.2026 · INV (base z1/zwilling-fusion-1213, pose 2) : N3 · TOR_PROFILE (Administrator, Geschäftsführung, profil principal) : seuls ceux qui règlent droits et Zuordnungen LISENT la liste « Träger sans le droit » (lecture seule, clé n3:q2_reste_1213 AUS par défaut) ; le juge est le serveur n3_traeger_ohne_recht (même porte, 42501). `fuer` borne la file aux deux mêmes profils. Passage à role_permissions : lot à part, avec l'accord de la propriétaire. Aucun droit changé, rien d'élargi."
+  },
+  {
+   "sig": "src/modules/einsatzsteuerung/nachweisSperre1213.js#konstante#GF_PROFILE = [\"chefin\", \"master\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/einsatzsteuerung/nachweisSperre1213.js:26",
+   "rollen": [
+    "chefin",
+    "master"
+   ],
+   "einordnung": "admin_fest",
+   "recht": "—",
+   "notiz": "13.12.2026 · INV (base z1/zwilling-fusion-1213, pose 2) : HF2/N3 · GF_PROFILE (Geschäftsführung, Administrator, profil principal) : clé business:nachweis_abgelaufen_sperre_1213 AN, une Schicht après l'échéance d'un Nachweis ne part plus ; seule la GF peut l'envoyer quand même, avec un motif obligatoire écrit au Verlauf. La garde RESTREINT l'envoi d'hier (AUS : tout part, comme avant) ; l'exception GF n'ouvre rien de plus qu'hier. Passage à role_permissions : lot à part, avec l'accord de la propriétaire. Aucun droit changé, rien d'élargi."
+  },
+  {
+   "sig": "src/modules/ma-einreichen/krankEmpfaenger.js#konstante#KRANK_ZIEL_FEST = [\"einsatzleiter\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/ma-einreichen/krankEmpfaenger.js:14",
+   "rollen": [
+    "einsatzleiter"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "13.12.2026 · INV (base z1/zwilling-fusion-1213, pose 2) : J2 · KRANK_ZIEL_FEST = copie d'ANTRAG_ZIELE.krank (`dispo:einsatzleiter`), épinglée par le banc q8-ma-app-1213 : sert seulement à NOMMER à l'écran qui reçoit la cloche d'une Krankmeldung ; le routage réel reste dans legacy/App.jsx et antraege/logic.js. Libellé d'affichage, ne décide d'aucun accès ni d'aucun envoi. Aucun droit changé, rien d'élargi."
+  },
+  {
+   "sig": "src/modules/ma-einreichen/krankEmpfaenger.js#konstante#ZUERST = [\"verwaltung\", \"lohn\", \"einsatzleiter\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/ma-einreichen/krankEmpfaenger.js:16",
+   "rollen": [
+    "verwaltung",
+    "lohn",
+    "einsatzleiter"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "13.12.2026 · INV (base z1/zwilling-fusion-1213, pose 2) : J2 · ZUERST : ordre de LECTURE des noms de profils dans la phrase « Kommt an » (Verwaltung, Lohn, Einsatzleitung d'abord). Tri d'affichage, ne décide d'aucun accès. Aucun droit changé, rien d'élargi."
+  },
+  {
+   "sig": "src/modules/zwillingRegler/q2/abschlussHindernisse.js#einzelkonstante#OHNE_VIEW = \"lohn\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/zwillingRegler/q2/abschlussHindernisse.js:18",
+   "rollen": [
+    "lohn"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "13.12.2026 · INV (base z1/zwilling-fusion-1213, pose 2) : Q2 6.L4 · OHNE_VIEW = \"lohn\" est l'identifiant de la VUE Lohn (Prüfassistent, Klärungen) passée à profileMitAnsicht(view) ; les titulaires viennent de la matrice des droits live. Nom de vue, pas un rôle qui décide. Aucun droit changé, rien d'élargi."
+  },
+  {
+   "sig": "src/modules/zwillingRegler/q2/abschlussHindernisse.js#konstante#OBEN = [\"chefin\", \"master\", \"qm\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/zwillingRegler/q2/abschlussHindernisse.js:16",
+   "rollen": [
+    "chefin",
+    "master",
+    "qm"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "13.12.2026 · INV (base z1/zwilling-fusion-1213, pose 2) : Q2 6.L4 · OBEN (Geschäftsführung, Administrator, QM) : ces profils, qui ouvrent toutes les vues, ne sont NOMMÉS comme titulaires d'un point que si personne d'autre ne tient la vue. Tri d'affichage sur la liste rendue par la matrice des droits (profileMitAnsicht) ; ne donne ni ne retire aucun accès. Aucun droit changé, rien d'élargi."
+  },
+  {
+   "sig": "src/modules/zwillingRegler/q2rest/engpassTraeger.js#konstante#EP_LEITUNG = [\"chefin\", \"master\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/zwillingRegler/q2rest/engpassTraeger.js:14",
+   "rollen": [
+    "chefin",
+    "master"
+   ],
+   "einordnung": "admin_fest",
+   "recht": "—",
+   "notiz": "13.12.2026 · INV (base z1/zwilling-fusion-1213, pose 2) : N3 · EP_LEITUNG (Geschäftsführung, Administrator, profil principal) : la carte « Engpass je Träger » du Leitstand (lecture seule, clé n3:q2_reste_1213 AUS par défaut) ; sans ce profil aucun appel. Le juge est le serveur n3_engpass_traeger (même porte, 42501). « Vertretung vorschlagen » n'est qu'un indice, rien n'est réattribué. Passage à role_permissions : lot à part, avec l'accord de la propriétaire. Aucun droit changé, rien d'élargi."
+  },
+  {
+   "sig": "src/modules/zwillingRegler/q2rest/ereignisStart.js#konstante#ES_LESER = [\"chefin\", \"master\", \"einsatzleiter\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/zwillingRegler/q2rest/ereignisStart.js:14",
+   "rollen": [
+    "chefin",
+    "master",
+    "einsatzleiter"
+   ],
+   "einordnung": "admin_fest",
+   "recht": "—",
+   "notiz": "13.12.2026 · INV (base z1/zwilling-fusion-1213, pose 2) : N3 A5 · ES_LESER (Geschäftsführung, Administrator, Einsatzleitung, profil principal) : lecture seule de ce que les événements ont démarré (nom d'Ablauf, étape, stand ; ni nom de personne, ni motif), clé n3:q2_reste_1213 AUS par défaut. Le juge est le serveur n3_ereignis_starts_lesen (même porte, 42501). Les propositions du Netz sont déjà lisibles par le bureau (tagesbericht_netz_vorschlaege_lesen). Passage à role_permissions : lot à part, avec l'accord de la propriétaire. Aucun droit changé, rien d'élargi."
+  },
+  {
+   "sig": "src/modules/zwillingRegler/verhalten/AlarmZwilling.jsx#konstante#ERSATZ_EMPFAENGER = [\"einsatzleiter\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/zwillingRegler/verhalten/AlarmZwilling.jsx:28",
+   "rollen": [
+    "einsatzleiter"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "neu: zwilling.ersatz_hinweis (noch nicht in role_permissions ; Anzeige hinter Schalter AUS zwilling:modul_verhalten_1213)",
+   "notiz": "13.12.2026 · INV (base z1/zwilling-fusion-1213, pose 2) : F5b · ERSATZ_EMPFAENGER (Einsatzleitung, profil principal) : à qui le panneau « Zwilling · Ersatz » s'AFFICHE dans la Bestätigung. Les lectures passent par les dépôts existants (RLS du serveur) : la liste ne donne aucune lecture de plus, elle réduit l'affichage. Aucun droit changé, rien d'élargi."
+  },
+  {
+   "sig": "src/modules/zwillingRegler/verhalten/AlarmZwilling.jsx#konstante#UNFALL_EMPFAENGER = [\"chefin\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/zwillingRegler/verhalten/AlarmZwilling.jsx:29",
+   "rollen": [
+    "chefin"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "neu: zwilling.unfall_hinweis (noch nicht in role_permissions ; Anzeige hinter Schalter AUS zwilling:modul_verhalten_1213)",
+   "notiz": "13.12.2026 · INV (base z1/zwilling-fusion-1213, pose 2) : F5b · UNFALL_EMPFAENGER (Geschäftsführung, profil principal) : à qui l'alerte « Arbeitsunfall » s'AFFICHE dans le GF-Cockpit ; la lecture du Verlauf (verlaufListeGezielt) reste jugée par le serveur. Réduit l'affichage, n'ouvre aucune lecture. Aucun droit changé, rien d'élargi."
+  },
+  {
+   "sig": "src/modules/zwillingRegler/verhalten/GfKette.jsx#konstante#LEITUNG = [\"chefin\", \"master\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/zwillingRegler/verhalten/GfKette.jsx:12",
+   "rollen": [
+    "chefin",
+    "master"
+   ],
+   "einordnung": "admin_fest",
+   "recht": "—",
+   "notiz": "13.12.2026 · INV (base z1/zwilling-fusion-1213, pose 2) : HF3 annexe 5 · LEITUNG (Geschäftsführung, Administrator) : le Leitstand (chaîne de l'heure) monté en tête du Zahlen-Cockpit de la GF, deux clés AUS par défaut ; aucun calcul neuf, aucune écriture, les faits sont ceux du Kompass déjà lu par l'écran. Passage à role_permissions : lot à part, avec l'accord de la propriétaire. Aucun droit changé, rien d'élargi."
+  },
+  {
+   "sig": "src/modules/zwillingRegler/verhalten/KraftstoffZwilling.jsx#einzelkonstante#KRAFTSTOFF_PROFIL = \"kraftstoff\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/zwillingRegler/verhalten/KraftstoffZwilling.jsx:19",
+   "rollen": [
+    "kraftstoff"
+   ],
+   "einordnung": "tor",
+   "recht": "neu: kraftstoff.zwilling_vorschlag_sehen (noch nicht in role_permissions ; Tor hinter Schalter AUS zwilling:modul_verhalten_1213)",
+   "notiz": "13.12.2026 · INV (base z1/zwilling-fusion-1213, pose 2) : F5b · KRAFTSTOFF_PROFIL : le montant proposé d'après le trajet planifié ne s'affiche dans le Leitstand Kraftstoff QUE pour le profil principal « kraftstoff » (décision Z1 du 13.12) ; lecture seule, aucune file, aucune cloche, aucun lien avec la paie. Restreint l'affichage. Schuld : vor EIN in ein Recht aus role_permissions überführen. Aucun droit changé, rien d'élargi."
+  },
+  {
+   "sig": "src/modules/zwillingRegler/verhalten/aushangVorSchicht.js#konstante#AUSHANG_EMPFAENGER = [\"einsatzleiter\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/zwillingRegler/verhalten/aushangVorSchicht.js:27",
+   "rollen": [
+    "einsatzleiter"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "neu: zwilling.aushang_vor_schicht (noch nicht in role_permissions ; Anzeige hinter Schalter AUS zwilling:modul_verhalten_1213)",
+   "notiz": "13.12.2026 · INV (base z1/zwilling-fusion-1213, pose 2) : F5b · AUSHANG_EMPFAENGER (Einsatzleitung, profil principal) : à qui la ligne « Aushang / Unterweisung pas lu avant la Schicht » s'AFFICHE dans la Bestätigung. Les lectures restent jugées par le serveur (anschlaege, lesungen ; team_unterweisung_offen_buero exige schreiben.plan). Réduit l'affichage, n'ouvre aucune lecture. Aucun droit changé, rien d'élargi."
+  },
+  {
+   "sig": "src/lib/n3TraegerOhneRecht1213.js#verwendung#TOR_PROFILE.includes(String(drole || \"\")#1",
+   "art": "verwendung",
+   "ort": "src/lib/n3TraegerOhneRecht1213.js:25",
+   "rollen": [],
+   "einordnung": "admin_fest",
+   "recht": "—",
+   "notiz": "13.12.2026 · INV (base z1/zwilling-fusion-1213, pose 2) : N3 · TOR_PROFILE (Administrator, Geschäftsführung, profil principal) : seuls ceux qui règlent droits et Zuordnungen LISENT la liste « Träger sans le droit » (lecture seule, clé n3:q2_reste_1213 AUS par défaut) ; le juge est le serveur n3_traeger_ohne_recht (même porte, 42501). `fuer` borne la file aux deux mêmes profils. Passage à role_permissions : lot à part, avec l'accord de la propriétaire. Aucun droit changé, rien d'élargi."
+  },
+  {
+   "sig": "src/modules/einsatzsteuerung/nachweisSperre1213.js#verwendung#GF_PROFILE.includes(a.drole)#1",
+   "art": "verwendung",
+   "ort": "src/modules/einsatzsteuerung/nachweisSperre1213.js:61",
+   "rollen": [],
+   "einordnung": "admin_fest",
+   "recht": "—",
+   "notiz": "13.12.2026 · INV (base z1/zwilling-fusion-1213, pose 2) : HF2/N3 · GF_PROFILE (Geschäftsführung, Administrator, profil principal) : clé business:nachweis_abgelaufen_sperre_1213 AN, une Schicht après l'échéance d'un Nachweis ne part plus ; seule la GF peut l'envoyer quand même, avec un motif obligatoire écrit au Verlauf. La garde RESTREINT l'envoi d'hier (AUS : tout part, comme avant) ; l'exception GF n'ouvre rien de plus qu'hier. Passage à role_permissions : lot à part, avec l'accord de la propriétaire. Aucun droit changé, rien d'élargi."
+  },
+  {
+   "sig": "src/modules/ma-einreichen/krankEmpfaenger.js#verwendung#ZUERST.indexOf(d)#1",
+   "art": "verwendung",
+   "ort": "src/modules/ma-einreichen/krankEmpfaenger.js:17",
+   "rollen": [],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "13.12.2026 · INV (base z1/zwilling-fusion-1213, pose 2) : J2 · ZUERST : ordre de LECTURE des noms de profils dans la phrase « Kommt an » (Verwaltung, Lohn, Einsatzleitung d'abord). Tri d'affichage, ne décide d'aucun accès. Aucun droit changé, rien d'élargi."
+  },
+  {
+   "sig": "src/modules/zwillingRegler/q2/abschlussHindernisse.js#verwendung#OBEN.has(r)#1",
+   "art": "verwendung",
+   "ort": "src/modules/zwillingRegler/q2/abschlussHindernisse.js:24",
+   "rollen": [],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "13.12.2026 · INV (base z1/zwilling-fusion-1213, pose 2) : Q2 6.L4 · OBEN (Geschäftsführung, Administrator, QM) : ces profils, qui ouvrent toutes les vues, ne sont NOMMÉS comme titulaires d'un point que si personne d'autre ne tient la vue. Tri d'affichage sur la liste rendue par la matrice des droits (profileMitAnsicht) ; ne donne ni ne retire aucun accès. Aucun droit changé, rien d'élargi."
+  },
+  {
+   "sig": "src/modules/zwillingRegler/q2rest/engpassTraeger.js#verwendung#EP_LEITUNG.includes(String(drole || \"\")#1",
+   "art": "verwendung",
+   "ort": "src/modules/zwillingRegler/q2rest/engpassTraeger.js:15",
+   "rollen": [],
+   "einordnung": "admin_fest",
+   "recht": "—",
+   "notiz": "13.12.2026 · INV (base z1/zwilling-fusion-1213, pose 2) : N3 · EP_LEITUNG (Geschäftsführung, Administrator, profil principal) : la carte « Engpass je Träger » du Leitstand (lecture seule, clé n3:q2_reste_1213 AUS par défaut) ; sans ce profil aucun appel. Le juge est le serveur n3_engpass_traeger (même porte, 42501). « Vertretung vorschlagen » n'est qu'un indice, rien n'est réattribué. Passage à role_permissions : lot à part, avec l'accord de la propriétaire. Aucun droit changé, rien d'élargi."
+  },
+  {
+   "sig": "src/modules/zwillingRegler/q2rest/ereignisStart.js#verwendung#ES_LESER.includes(String(drole || \"\")#1",
+   "art": "verwendung",
+   "ort": "src/modules/zwillingRegler/q2rest/ereignisStart.js:15",
+   "rollen": [],
+   "einordnung": "admin_fest",
+   "recht": "—",
+   "notiz": "13.12.2026 · INV (base z1/zwilling-fusion-1213, pose 2) : N3 A5 · ES_LESER (Geschäftsführung, Administrator, Einsatzleitung, profil principal) : lecture seule de ce que les événements ont démarré (nom d'Ablauf, étape, stand ; ni nom de personne, ni motif), clé n3:q2_reste_1213 AUS par défaut. Le juge est le serveur n3_ereignis_starts_lesen (même porte, 42501). Les propositions du Netz sont déjà lisibles par le bureau (tagesbericht_netz_vorschlaege_lesen). Passage à role_permissions : lot à part, avec l'accord de la propriétaire. Aucun droit changé, rien d'élargi."
+  },
+  {
+   "sig": "src/modules/zwillingRegler/verhalten/AlarmZwilling.jsx#verwendung#ERSATZ_EMPFAENGER.includes(String(drole || \"\")#1",
+   "art": "verwendung",
+   "ort": "src/modules/zwillingRegler/verhalten/AlarmZwilling.jsx:91",
+   "rollen": [],
+   "einordnung": "empfaenger",
+   "recht": "neu: zwilling.ersatz_hinweis (noch nicht in role_permissions ; Anzeige hinter Schalter AUS zwilling:modul_verhalten_1213)",
+   "notiz": "13.12.2026 · INV (base z1/zwilling-fusion-1213, pose 2) : F5b · ERSATZ_EMPFAENGER (Einsatzleitung, profil principal) : à qui le panneau « Zwilling · Ersatz » s'AFFICHE dans la Bestätigung. Les lectures passent par les dépôts existants (RLS du serveur) : la liste ne donne aucune lecture de plus, elle réduit l'affichage. Aucun droit changé, rien d'élargi."
+  },
+  {
+   "sig": "src/modules/zwillingRegler/verhalten/AlarmZwilling.jsx#verwendung#UNFALL_EMPFAENGER.includes(String(drole || \"\")#1",
+   "art": "verwendung",
+   "ort": "src/modules/zwillingRegler/verhalten/AlarmZwilling.jsx:104",
+   "rollen": [],
+   "einordnung": "empfaenger",
+   "recht": "neu: zwilling.unfall_hinweis (noch nicht in role_permissions ; Anzeige hinter Schalter AUS zwilling:modul_verhalten_1213)",
+   "notiz": "13.12.2026 · INV (base z1/zwilling-fusion-1213, pose 2) : F5b · UNFALL_EMPFAENGER (Geschäftsführung, profil principal) : à qui l'alerte « Arbeitsunfall » s'AFFICHE dans le GF-Cockpit ; la lecture du Verlauf (verlaufListeGezielt) reste jugée par le serveur. Réduit l'affichage, n'ouvre aucune lecture. Aucun droit changé, rien d'élargi."
+  },
+  {
+   "sig": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx#verwendung#KOORD_ROLLEN.includes(drole)#1",
+   "art": "verwendung",
+   "ort": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx:114",
+   "rollen": [],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "13.12.2026 · INV (base z1/zwilling-fusion-1213, pose 2) : F5b · KOORD_ROLLEN.includes(drole) → rolleOk : « ce profil peut porter une tâche » (Werteliste der Abteilungen, comme les autres usages de KOORD_ROLLEN) ; le DROIT d'écrire reste darfSchreiben(\"koordination\") à côté. Validité d'une valeur, pas une autorisation. Aucun droit changé, rien d'élargi."
+  },
+  {
+   "sig": "src/modules/zwillingRegler/verhalten/AushangVorSchicht.jsx#verwendung#AUSHANG_EMPFAENGER.includes(String(drole || \"\")#1",
+   "art": "verwendung",
+   "ort": "src/modules/zwillingRegler/verhalten/AushangVorSchicht.jsx:57",
+   "rollen": [],
+   "einordnung": "empfaenger",
+   "recht": "neu: zwilling.aushang_vor_schicht (noch nicht in role_permissions ; Anzeige hinter Schalter AUS zwilling:modul_verhalten_1213)",
+   "notiz": "13.12.2026 · INV (base z1/zwilling-fusion-1213, pose 2) : F5b · AUSHANG_EMPFAENGER (Einsatzleitung, profil principal) : à qui la ligne « Aushang / Unterweisung pas lu avant la Schicht » s'AFFICHE dans la Bestätigung. Les lectures restent jugées par le serveur (anschlaege, lesungen ; team_unterweisung_offen_buero exige schreiben.plan). Réduit l'affichage, n'ouvre aucune lecture. Aucun droit changé, rien d'élargi."
+  },
+  {
+   "sig": "src/modules/zwillingRegler/verhalten/GfKette.jsx#verwendung#LEITUNG.has(akteur)#1",
+   "art": "verwendung",
+   "ort": "src/modules/zwillingRegler/verhalten/GfKette.jsx:15",
+   "rollen": [],
+   "einordnung": "admin_fest",
+   "recht": "—",
+   "notiz": "13.12.2026 · INV (base z1/zwilling-fusion-1213, pose 2) : HF3 annexe 5 · LEITUNG (Geschäftsführung, Administrator) : le Leitstand (chaîne de l'heure) monté en tête du Zahlen-Cockpit de la GF, deux clés AUS par défaut ; aucun calcul neuf, aucune écriture, les faits sont ceux du Kompass déjà lu par l'écran. Passage à role_permissions : lot à part, avec l'accord de la propriétaire. Aucun droit changé, rien d'élargi."
+  },
+  {
+   "sig": "sql:funktion:n3_engpass_traeger#and p.drole in ('chefin', 'master')) then#1",
+   "art": "sql",
+   "ort": "sql:funktion:n3_engpass_traeger():14",
+   "rollen": [
+    "chefin",
+    "master"
+   ],
+   "einordnung": "admin_fest",
+   "recht": "—",
+   "notiz": "13.12.2026 · INV (base z1/zwilling-fusion-1213, pose 2) : N3 20261213660900 · n3_engpass_traeger : lecture seule, Geschäftsführung / Administrator par le profil PRINCIPAL (jamais droles), sinon 42501 ; clé AUS → 55000. Même porte que le client (EP_LEITUNG). Passage à role_permissions : lot à part, avec l'accord de la propriétaire. Aucun droit changé, rien d'élargi."
+  },
+  {
+   "sig": "sql:funktion:n3_ereignis_starts_lesen#and p.drole in ('chefin', 'master', 'einsatzleiter')) then#1",
+   "art": "sql",
+   "ort": "sql:funktion:n3_ereignis_starts_lesen():11",
+   "rollen": [
+    "chefin",
+    "master",
+    "einsatzleiter"
+   ],
+   "einordnung": "admin_fest",
+   "recht": "—",
+   "notiz": "13.12.2026 · INV (ordre Z1, 20261213661000 corrigée en place, non posée) : n3_ereignis_starts_lesen : la même porte d'entrée qu'avant (Geschäftsführung / Administrator / Einsatzleitung par le profil PRINCIPAL d'un compte du bureau actif, sinon 42501 ; clé n3 AUS → 55000), lecture seule ; même porte que le client (ES_LESER). Passage à role_permissions : lot à part, avec l'accord de la propriétaire. Aucun droit changé, rien d'élargi."
+  },
+  {
+   "sig": "sql:funktion:n3_prognose_ist_darf#and p.drole = any (array['master', 'chefin', 'teamleiter', 'einsatzleiter', 'statistiker', 'kraftstoff', 'fuhrpark',#1",
+   "art": "sql",
+   "ort": "sql:funktion:n3_prognose_ist_darf():4",
+   "rollen": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark"
+   ],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "13.12.2026 · INV (base z1/zwilling-fusion-1213, pose 2) : N3 20261213660000 · n3_prognose_ist_darf : la liste = les 15 profils de l'app (comme BUERO_PROFILE de roles.js), derrière p.role = 'disposition' : « un compte du bureau actif », ne distingue aucun profil d'un autre ; le Mitarbeiter ne lit rien. Lecture/écriture des photos de prévision (aucune paie, aucune santé). Aucun droit changé, rien d'élargi."
+  },
+  {
+   "sig": "sql:funktion:n3_prognose_ist_darf#'verwaltung', 'lohn', 'material', 'lnb', 'projektmanager', 'unterkunft', 'fahrgemeinschaft', 'qm']::text[]));#1",
+   "art": "sql",
+   "ort": "sql:funktion:n3_prognose_ist_darf():5",
+   "rollen": [
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "13.12.2026 · INV (base z1/zwilling-fusion-1213, pose 2) : N3 20261213660000 · n3_prognose_ist_darf : la liste = les 15 profils de l'app (comme BUERO_PROFILE de roles.js), derrière p.role = 'disposition' : « un compte du bureau actif », ne distingue aucun profil d'un autre ; le Mitarbeiter ne lit rien. Lecture/écriture des photos de prévision (aucune paie, aucune santé). Aucun droit changé, rien d'élargi."
+  },
+  {
+   "sig": "sql:funktion:n3_traeger_ohne_recht#where p.id = auth.uid() and p.role = 'disposition' and coalesce(p.aktiv, true) and p.drole in ('master', 'chefin')) then#1",
+   "art": "sql",
+   "ort": "sql:funktion:n3_traeger_ohne_recht():9",
+   "rollen": [
+    "master",
+    "chefin"
+   ],
+   "einordnung": "admin_fest",
+   "recht": "—",
+   "notiz": "13.12.2026 · INV (base z1/zwilling-fusion-1213, pose 2) : N3 20261213660700 · n3_traeger_ohne_recht : lecture seule, Administrator / Geschäftsführung par le profil PRINCIPAL d'un compte du bureau actif, sinon 42501 ; clé AUS → 55000. Même porte que le client (TOR_PROFILE). Passage à role_permissions : lot à part, avec l'accord de la propriétaire. Aucun droit changé, rien d'élargi."
+  },
+  {
+   "sig": "sql:funktion:tankbeleg_einreichen#'kraftstoff', 'tankbeleg_eingereicht', case when coalesce((select c.value ->> 'fix:ks_glocken_badge_1213' = 'an' from public.app_config c where c.key = 'read_from'), false) then 'wichtig'::public.notification_prioritaet else 'info'::public.notification_prioritaet end,#1",
+   "art": "sql",
+   "ort": "sql:funktion:tankbeleg_einreichen(p_transaktion_id uuid, p_datei_id uuid, p_beleg_betrag numeric, p_ocr_betrag numeric, p_request_id text):89",
+   "rollen": [
+    "kraftstoff"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "neu: glocke.tankbeleg_eingereicht",
+   "notiz": "13.12.2026 · INV (base z1/zwilling-fusion-1213, pose 2) : N3 20261213200500 (fix:ks_glocken_badge_1213) : la même cloche « Tankbeleg eingereicht » au profil kraftstoff que la ligne d'avant ('info') ; seule la PRIORITÉ lit la clé (AN : 'wichtig'). Destinataire inchangé. Aucun droit changé, rien d'élargi."
+  },
+  {
+   "sig": "sql:funktion:n3_ereignis_starts_lesen#select coalesce(array_agg(fa.funktion_id) filter (where public.rolle_aus_drole('disposition', fa.rolle)::text = 'einsatzleiter'), '{}'),#1",
+   "art": "sql",
+   "ort": "sql:funktion:n3_ereignis_starts_lesen():20",
+   "rollen": [
+    "einsatzleiter"
+   ],
+   "einordnung": "admin_fest",
+   "recht": "—",
+   "notiz": "13.12.2026 · INV (ordre Z1, 20261213661000 corrigée en place, non posée) : n3_ereignis_starts_lesen, clé netz:qv_vorschlaege_1203 AN : les fonctions de l'Einsatzleitung (et de ses Abteilungen) qui bornent les départs qu'elle voit — la même ligne et la même règle que tagesbericht_netz_vorschlaege_lesen (admin_fest, décision M3 du 04.12). RESTREINT la lecture (avant : les 50 derniers départs de tous les Abläufe) ; la Leitung garde tout. Aucun droit élargi."
+  },
+  {
+   "sig": "src/modules/zwillingRegler/etape5/wasWaereJeAnsicht.js#verwendung#BUERO_PROFILE.includes(drole)#1",
+   "art": "verwendung",
+   "ort": "src/modules/zwillingRegler/etape5/wasWaereJeAnsicht.js:186",
+   "rollen": [],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "13.12.2026 · Z1 fusion (F5b ligne 201, « Was wäre wenn? ») : dans la simulation d'une absence (Vertretung), le profil supposé absent est celui de l'écran s'il est un profil de bureau, sinon celui de l'entrée ou le premier de BUERO_PROFILE — un choix de scénario simulé, ne décide d'aucun accès. Aucun droit changé, rien d'élargi."
   }
  ],
  "nachtraege": [
@@ -3513,6 +3868,24 @@
    "basis": "z1/pose-candidate-1213 @ 85fcd804ec",
    "stellen": 3,
    "grund": "Z1 PORTE-3 : migration 20261213121300 (HF2 nur_hauptprofil, 81fa803ce5) — Träger des profils posés par la Leitung seule ; la Leitung jamais Träger neben"
+  },
+  {
+   "am": "2026-12-13",
+   "basis": "z1/zwilling-fusion-1213 @ 6ad0172098 (pose 2)",
+   "stellen": 30,
+   "grund": "INV (ordre Z1) : Stellen neuves de la pose 2 (N3, F5b, J2, HF2, HF3, Q2) lues dans le code et inscrites selon ce qu'elles font ; toutes restreignent ou nomment, aucune n'ouvre un droit ; rien d'élargi"
+  },
+  {
+   "am": "2026-12-13",
+   "basis": "z1/inv-gardes-1213",
+   "stellen": 1,
+   "grund": "INV (ordre Z1) : n3_ereignis_starts_lesen resserrée sous la clé qv (Einsatzleitung = Abläufe de ses fonctions) ; la porte d'entrée réécrite (même règle), la ligne de filtre inscrite comme son modèle du Netz ; rien d'élargi"
+  },
+  {
+   "am": "2026-12-13",
+   "basis": "z1/zwilling-fusion-1213 @ 4ae32e55bd",
+   "stellen": 1,
+   "grund": "Z1 fusion : F5b ligne 201 (wasWaereJeAnsicht.js, BUERO_PROFILE.includes(drole)) — profil supposé absent dans la simulation « Was wäre wenn? », ne décide d'aucun accès ; kein_recht 54 → 55 ; rien d'élargi"
   }
  ]
 }

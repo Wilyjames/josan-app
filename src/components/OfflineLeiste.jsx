@@ -17,6 +17,7 @@ import { rejeuRecul } from "../lib/rejeuRecul.js";   // LENTEUR 06.11 : le rejeu
 import { C } from "../styles.js";
 import { ausstehendeSchreibungen, ausstandSenden, ausstandBeimStart, ausstandBestaetigen, ausstandVerwerfen, ausstehendeFremdeKonten, aufSchreiben, modus, teilAbgelehnteSchreibungen, teilErneutSenden, beiseiteGelegteSchreibungen, beiseiteGesehen, ausstandServerBehalten } from "../lib/storage.js";
 import { MA_ANSICHT_SPERRWORT } from "../lib/roles.js"; import { OfflineSensibel } from "./OfflineSensibel.jsx"; import { istSensibelGeparkt } from "../lib/offlineSensibel.js"; import { dateiSichernUndBehalten, kollegenVersionBehalten, gestenMeldung, DATEI_FEHLER } from "../lib/ausstandDatei.js"; import { haltGrundSatz, haltZeile, haltGesten, schluesselText, anzeigeText, kopierText } from "../lib/kollisionsText.js"; // 14.10.2026 : le bandeau dit POURQUOI une saisie attend (collision, refus) ; la session morte ne retient plus   // H2-bis tour 8 · MA-1 : ausstandDatei statique (un seul mode) — hors ligne, le module doit être là
+import { quellenText } from "../lib/quellenText.js";   // N2 13.12 : les sources sans nom allemand se comptent, plus de clé brute au bandeau
 // 05.09.2026 · S33 bord (2) — la MÊME leçon que le n°166, un cran plus haut :
 // ce que la session précédente a laissé à moitié ne se rattrape que si
 // quelqu'un le rouvre. La file d'écritures a ce bandeau depuis le n°166 ; la
@@ -36,11 +37,10 @@ import { quelleFehltListe, aufQuelleFehlt } from "../lib/kvEigen.js"; import { o
 // `maAnsichtSchreibrecht`, même mot que l'écran emprunté).
 // 09.11.2026 · KOMM-12 (prod, téléphone) : 60 clefs chat:* tombées affichaient
 // « Chat, Chat, Chat … » ×60. Les libellés égaux se regroupent : « Chat (60) ».
-function quellenText(keys) {   // PORTE-3 13.12 (prod 19:05) : chaque nom UNE fois, sans compteur (« Chat (999) ») ; une clé sans nom de la maison → « Weitere Daten », jamais la clé brute
-  const n = new Set();
-  for (const k of keys) n.add(anzeigeText(k));
-  return [...n].join(", ");
-}
+// N2 écrans (13.12.2026) : `quellenText` vit dans lib/quellenText.js (un fichier de composant n'exporte que des
+// composants). Les clés sans nom allemand (« state:notifstatus », « geo:… ») ne s'affichent plus brutes : elles se
+// comptent (« weitere Daten (n) ») ; quatre noms au plus. Mesuré au banc navigateur n2 : en panne de lecture, le
+// bandeau couvrait tout l'écran à 390 px de jetons techniques.
 
 const HALT_ONLINE_SCHALTER = "offline_leiste:halt_online";   // PR-off-c-01 : Standard AUS
 const haltOnlineAn = () => { try { return schalterAn(HALT_ONLINE_SCHALTER); } catch { return false; } };

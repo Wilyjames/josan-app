@@ -86,6 +86,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
             </svg>
             {"Neue Anfrage"}
           </button>}
+          {!nurLesen && maEinfachAn() && <TankPlanVorschlag vorschlag={naechsteFahrtVorschlag(mw.z, { heute: heuteIso(), anfragen })} onAnfrage={() => setAnsicht("neu")} />}{/* J2 13.12 (Z1, concept ch. 6) : le montant proposé d'après le trajet planifié — ma:zwilling_einfach_1213 (AUS : rien) */}
           {t04 && <button className="mx-btn line mx-hcta" data-a="tkNotfall" onClick={() => setAnsicht("notfall")}>
             {"Ohne Anfrage getankt?"}
           </button>}
@@ -383,3 +384,4 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
   );
 }
 import { hatTeile } from "../kraftstoff/mehrereBelege.js";   // M9 (01.12) kraftstoff-mehrere-belege (hier : la somme des Teilbelege et leur nombre ; sans Teile, l'écran d'aujourd'hui)
+import TankPlanVorschlag from "./TankPlanVorschlag.jsx"; import { naechsteFahrtVorschlag } from "../kraftstoff/naechsteFahrt.js"; import { maEinfachAn } from "../maHeute/components/DeinStand.jsx"; import { heuteIso } from "../../lib/dates.js";   // J2 13.12 (Z1) : « Nach deinem Plan »

@@ -8,6 +8,7 @@
 import { tt } from "../../../i18n.js";
 import { lektionKurz } from "../../../lib/smart/erfahrungSaetze.js";
 import { ZpStil, ZpListe, ZpZeile, ZpStatus, ZpAbschnitt, ZpFuss, ZpChips, ZpChip, ZwillingZeichen } from "./Teile.jsx"; import { STD } from "./zahlen.js";
+import ImpaktFolgen from "../q2rest/ImpaktFolgen.jsx"; import { folgenPruefen } from "../q2rest/impaktFolgen.js";   // N3 Q2 6.P1 (13.12) : `i.folgen` n'existe que sous n3:q2_reste_1213
 
 const ART = { rot: "gefahr", ok: "ok", info: "info" };
 const SCHWERE = { rot: "gefahr", orange: "warn", info: "info" };
@@ -27,6 +28,7 @@ export default function ImpaktPremium({ i, lektionen }) {
           {i.schichten ? <ZpStatus stand="info">{zahl(i.schichten, "Schicht", "Schichten")}</ZpStatus> : null}
           {i.stunden != null ? <ZpStatus stand="info">{std(i.stunden)} {STD} {tt("laut Plan")}</ZpStatus> : i.schichten ? <ZpStatus stand="ungemessen">{tt("Stunden nicht im Plan")}</ZpStatus> : null}
           {profile.size ? <ZpStatus stand="warn">{zahl(profile.size, "Profil betroffen", "Profile betroffen")}</ZpStatus> : null}
+          {i.folgen && folgenPruefen(i.folgen) ? <ZpStatus stand="warn">{zahl(folgenPruefen(i.folgen), "Folge prüfen", "Folgen prüfen")}</ZpStatus> : null}
           {i.rot ? <ZpStatus stand="gefahr">{zahl(i.rot, "Punkt wird rot", "Punkte werden rot")}</ZpStatus> : null}
           {i.schliesst.length ? <ZpStatus stand="ok">{zahl(i.schliesst.length, "Punkt schließt sich", "Punkte schließen sich")}</ZpStatus> : null}
           {!i.schichten && !profile.size && !i.rot && !i.schliesst.length && !i.oeffnet.length ? <ZpStatus stand="ok">{tt("Keine Wirkung auf den Plan")}</ZpStatus> : null}
@@ -63,6 +65,7 @@ export default function ImpaktPremium({ i, lektionen }) {
             <ZpListe>{i.beruehrt.map((e) => <ZpZeile key={"b" + e.id} titel={tt(e.text)} rechts={<ZpStatus stand={SCHWERE[e.schwere] || "info"}>{tt(e.schwere === "rot" ? "dringend" : e.schwere === "orange" ? "wichtig" : "Hinweis")}</ZpStatus>} />)}</ZpListe>
           </ZpAbschnitt>
         ) : null}
+        {i.folgen ? <ImpaktFolgen f={i.folgen} /> : null}
         {lehren.length ? (
           <ZpAbschnitt titel={tt("Aus der Erfahrung")}>
             <ZpListe>{lehren.map((l) => <ZpZeile key={"l" + l.id} titel={lektionKurz(l.text, 140)} meta={l.baustelle || ""} rechts={<ZpStatus stand={l.stand === "treffen" ? "info" : "warn"}>{tt(l.stand === "treffen" ? "gilt hier" : "vielleicht einschlägig")}</ZpStatus>} />)}</ZpListe>

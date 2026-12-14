@@ -13,6 +13,7 @@
 //      rattachée : rien
 //   ⑦ les événements : en plus (sans l'étape 8), seuls (avec) ; Krankmeldung et Arbeitsunfall : d'hier
 //   ⑧ inverse : porte fermée, corps d'hier, rattachements gardés
+//   HF2 Q1 #9 (Z1 15:22) : ② et ⑧ comptent 140 + exactement les 37 rattachements nommés de 20261213740100 ; témoin : une 38e ⇒ rouge
 //  DONNÉES INVENTÉES (comptes de banc _welt.js) ; aucune personne réelle, aucune donnée de paie.
 // ============================================================
 import fs from "node:fs";
@@ -32,6 +33,57 @@ const RUECK = "zwilling:alt_rueckbau_1213";
 const sub = (k) => KONTEN[k].sub;
 const GEHEIM = "GRUND-ERFUNDEN-7Q";
 let W;
+
+// HF2 Q1 #9, cloches sûres, Z1 15:22 — la SEULE exception à « 140 rattachements » : les 37 lignes « glocke » de
+// 20261213740100_zwilling_q1_glocke_anker, nommées une par une (sicher, notiz « HF2 Q1 #9 »). Toute autre ligne en plus ⇒ rouge.
+const HF2_Q1_9 = Object.freeze([
+  "bericht_anlage_nachgereicht",
+  "bericht_gelesen",
+  "dokument_unterschrieben_zurueck",
+  "einsatz_freigabe_abgelehnt",
+  "einsatz_freigabe_angefordert",
+  "einsatz_freigabe_freigegeben",
+  "fahrgemeinschaft_bestaetigt",
+  "fahrgemeinschaft_bestaetigung_aufgehoben",
+  "fahrgemeinschaft_empfang",
+  "fahrgemeinschaft_fahrer_ausgefallen",
+  "fahrgemeinschaft_geaendert",
+  "fahrgemeinschaft_passagier_offen",
+  "fahrgemeinschaft_sonstiges",
+  "fahrgemeinschaft_vorschlag",
+  "fz_ohne_uebergabe",
+  "fz_protokoll",
+  "ln_erwartung_bestaetigt",
+  "ln_erwartung_zurueckgenommen",
+  "ln_kw_geoeffnet",
+  "ln_kw_geschlossen",
+  "material_geplant",
+  "material_mitgenommen",
+  "material_offen_nach_austritt",
+  "material_uebergabe_abgelehnt",
+  "material_uebergabe_teilweise",
+  "material_verbrauch_zurueckgenommen",
+  "material_verlust_verschuldet",
+  "qm_nachfass",
+  "recht_geaendert",
+  "statistik_daten_unvollstaendig",
+  "statistik_erloes_offen",
+  "statistik_prognose_rot",
+  "statistik_rot_ohne_entscheidung",
+  "statistik_stunden_ohne_ln",
+  "stellungnahme_beantwortet",
+  "unterkunft_belegung_beendet",
+  "unterkunft_pruefung_kandidat",
+]);
+// les rattachements glocke / ereignis hors de la liste : exactement 140 (ceux de 110000) ; ceux de la liste : exactement les 37
+const rattachements = async (H) => {
+  const r = (await H.q(`select count(*) filter (where not (art = 'glocke' and element = any($1)))::int alt,
+    coalesce(array_agg(element order by element) filter (where art = 'glocke' and element = any($1) and sicher and notiz = 'HF2 Q1 #9'), '{}') hf2,
+    count(*) filter (where notiz = 'HF2 Q1 #9')::int notiz
+    from public.zwilling_anker where art in ('glocke', 'ereignis')`, [HF2_Q1_9]))[0];
+  return { alt: r.alt, hf2: r.hf2, notiz: r.notiz };
+};
+const ERWARTET = { alt: 140, hf2: [...HF2_Q1_9].sort(), notiz: 37 };
 
 const helfer = (db) => {
   const q = async (sql, p) => (await db.query(sql, p)).rows;
@@ -68,14 +120,37 @@ describe("① ② le fichier, les rattachements, le catalogue intact", () => {
   it("140 rattachements neufs ; ceux d'hier intacts ; le catalogue intact ; rejouable", async () => {
     const H = helfer(W);
     const arten = async () => Object.fromEntries((await H.q("select art, count(*)::int n from public.zwilling_anker group by 1")).map((r) => [r.art, r.n]));
-    expect(await arten()).toMatchObject({ regel: 46, modell: 53, kette: 36, glocke: 133, ereignis: 7 });
+    expect(await arten()).toMatchObject({ regel: 46, modell: 53, kette: 36, glocke: 133 + HF2_Q1_9.length, ereignis: 7 });
+    expect(await rattachements(H)).toEqual(ERWARTET);
     expect((await H.q("select count(*)::int n from public.zwilling_anker where art = 'glocke' and not sicher"))[0].n).toBe(1);
     const kat = async () => (await H.q(`select count(*)::int n, count(*) filter (where herkunft = 'inhaberin')::int i,
       count(*) filter (where profile <> profile_vorschlag or geaendert_am is not null)::int g from public.zwilling_katalog`))[0];
     expect(await kat()).toEqual({ n: 1535, i: 91, g: 0 });
+    // Z1 F5b (13.12, migration 20261213740400 accordée par Z1) : l'arbre porte désormais une ligne art='band', que le contrôle
+    // de 110000 ne connaît pas. Rejouer 110000 SEULE sur l'arbre entier n'est donc plus un état atteignable ; on rejoue
+    // l'arbre DANS L'ORDRE à partir de 110000 : la ligne de bande est mise de côté (banc seulement), 110000 rejouée,
+    // puis 740400 rejouée la rend. Les comptes d'hier restent exigés à l'identique, et la ligne de bande revient.
+    const band = await H.q("select art, element, katalog_id, sicher, notiz from public.zwilling_anker where art = 'band' order by element");
+    expect(band).toHaveLength(2);   // 740400 (ln_unterschrift_fehlt) et 740500 (ln_fehlt)
+    await H.q("delete from public.zwilling_anker where art = 'band'");
     await W.exec(MIG);
-    expect(await arten()).toMatchObject({ regel: 46, modell: 53, kette: 36, glocke: 133, ereignis: 7 });
+    expect(await arten()).toMatchObject({ regel: 46, modell: 53, kette: 36, glocke: 133 + HF2_Q1_9.length, ereignis: 7 });
+    expect(await rattachements(H)).toEqual(ERWARTET);
+    for (const f of ["20261213740400_zwilling_band_eine_hand.sql", "20261213740500_zwilling_band_ln_anfordern.sql"]) await W.exec(fs.readFileSync(path.join(process.cwd(), "supabase/migrations", f), "utf8"));
+    expect(await H.q("select art, element, katalog_id, sicher, notiz from public.zwilling_anker where art = 'band' order by element")).toEqual(band);
     expect(await kat()).toEqual({ n: 1535, i: 91, g: 0 });
+  });
+  it("TÉMOIN (HF2 Q1 #9) : une 38e ligne — nommée « HF2 Q1 #9 » ou non — casse le compte ; les 37 seules le tiennent", async () => {
+    const H = helfer(W);
+    const id = (await H.q("select katalog_id from public.zwilling_anker where art = 'glocke' and element = $1", [HF2_Q1_9[0]]))[0].katalog_id;
+    for (const [element, notiz] of [["zeuge_38_hf2", "HF2 Q1 #9"], ["zeuge_38_ohne", ""]]) {
+      await W.exec("begin");
+      try {
+        await H.q("insert into public.zwilling_anker (art, element, katalog_id, sicher, notiz) values ('glocke', $1, $2, true, $3)", [element, id, notiz]);
+        expect(await rattachements(H), element).not.toEqual(ERWARTET);
+      } finally { await W.exec("rollback"); }
+    }
+    expect(await rattachements(H)).toEqual(ERWARTET);
   });
 });
 
@@ -164,6 +239,39 @@ describe("⑥ les destinataires d'une cloche", () => {
   });
 });
 
+describe("⑥ bis · HF2 Q1 #9 : les 37 lignes neuves suivent la même règle (profils + Vertretung du jour)", () => {
+  it("chaque ligne rattachée par 20261213740100 rend les destinataires de zwilling_verteilung ; une Vertretung posée s'y ajoute", async () => {
+    const H = helfer(W);
+    await H.schalter({ [KAT]: "an", [CLE]: "an" });
+    const ids = [...new Set((await H.q("select katalog_id from public.zwilling_anker where art = 'glocke' and element = any($1)", [HF2_Q1_9])).map((r) => r.katalog_id))];
+    expect(ids.length).toBeGreaterThan(0);
+    const r = await H.als("chefin", "select public.zwilling_glocke_ziele($1::text[]) r", [ids]);
+    expect(Object.keys(r).sort()).toEqual([...ids].sort());
+    for (const id of ids) {
+      const v = await H.als("chefin", "select public.zwilling_verteilung($1) r", [id]);
+      const ausV = new Set(v.empfang.flatMap((e) => [e.profil, ...(e.vertretung ? [e.vertretung.profil] : [])]));
+      expect([...r[id].profile].sort(), id).toEqual([...ausV].sort());
+      expect(r[id].profile, id).not.toContain("lohn");
+    }
+    // ln_kw_geschlossen (fe89b54d25) : au LNB ; LNB absent et vertreten par einsatzleiter → einsatzleiter s'y ajoute
+    expect(r.fe89b54d25.profile).toContain("lnb");
+    await H.q("update public.profiles set mitarbeiter_id = 'lnb-bank' where id = $1", [sub("lnb")]);
+    const alt = (await H.q("select value from public.app_state where key = 'state:antraege'"))[0]?.value ?? [];
+    const plus = [...alt, { id: "hf2-9", typ: "urlaub", status: "genehmigt", maId: "lnb-bank", von: heute(-1), bis: heute(2) }];
+    await H.q("insert into public.app_state (key, value) values ('state:antraege', $1) on conflict (key) do update set value = excluded.value", [J(plus)]);
+    expect(await H.als("chefin", "select public.zwilling_vertretung_setzen('lnb', 'einsatzleiter') r")).toMatchObject({ vertretung: "einsatzleiter" });
+    const r2 = await H.als("chefin", "select public.zwilling_glocke_ziele(array['fe89b54d25']) r");
+    expect(r2.fe89b54d25.profile).toEqual(expect.arrayContaining(["lnb", "einsatzleiter"]));
+    expect(r2.fe89b54d25.konten).toEqual(expect.arrayContaining([sub("einsatzleiter")]));
+    // retour à l'état d'avant pour la suite du banc
+    await H.q("update public.app_state set value = $1 where key = 'state:antraege'", [J(alt)]);
+    await H.q("update public.profiles set mitarbeiter_id = null where id = $1", [sub("lnb")]);
+    // clé AUS : la porte répond 55000, rien de ces lignes ne sort
+    await H.ohne(CLE);
+    expect(await H.als("chefin", "select public.zwilling_glocke_ziele(array['fe89b54d25']) r")).toBe("55000");
+  });
+});
+
 describe("⑦ les événements", () => {
   it("sans l'étape 8 : en plus ; avec : la ligne seule ; Krankmeldung et Arbeitsunfall : d'hier", async () => {
     const H = helfer(W);
@@ -189,7 +297,7 @@ describe("⑧ inverse", () => {
     expect(await H.als("lohn", "select public.zwilling_glocke_ziele(array['9daa4470ca']) r")).toBe("42501");
     expect((await H.q("select public.zwilling_konto_abwesend($1, (now() at time zone 'Europe/Berlin')::date) r", [sub("lohn")]))[0].r).toBe(false);
     expect((await H.q("select public.zwilling_ereignis_profile('neuer_auftrag') r"))[0].r).toEqual(["projektmanager", "einsatzleiter", "material", "unterkunft"]);
-    expect((await H.q("select count(*)::int n from public.zwilling_anker where art in ('glocke', 'ereignis')"))[0].n).toBe(140);
+    expect(await rattachements(H)).toEqual(ERWARTET);   // 140 + les 37 nommées de HF2 Q1 #9
     expect((await H.q("select count(*)::int n from public.zwilling_katalog"))[0].n).toBe(1535);
   });
 });

@@ -24,6 +24,14 @@ const RUECKBAU = [
   ['    if(msgs.some(m=>m.maId===sel&&m.from==="ma"&&!m.rd&&vis(m))){const gelesen=m=>(m.maId===sel&&m.from==="ma"&&vis(m)?{...m,rd:true}:m);   /* G4.8 : sous komm:quittung_einmal_1130, une quittance refusée (hors ligne) ne se rejoue pas en boucle ; AUS = comme avant */\n      quittungAuto(quittRef,"msgs:"+sel,msgs,msgs.map(gelesen),()=>setMsgs(p=>(p||[]).map(gelesen)));}',
    '    if(msgs.some(m=>m.maId===sel&&m.from==="ma"&&!m.rd&&vis(m)))\n      setMsgs(p=>(p||[]).map(m=>m.maId===sel&&m.from==="ma"&&vis(m)?{...m,rd:true}:m));', "quittungAuto"],
   ['  const quittRef=useRef(null);useEffect(()=>{if(!sel)return;', '  useEffect(()=>{if(!sel)return;', null],
+  // Z1 F5b (13.12, clé zwilling:modul_verhalten_1213) : le panneau du Zwilling posé dans la racine (AUS : rien rendu) — retiré avant l'empreinte.
+  ['<MsgsZwillingPanel msgs={msgs} mitarbeiter={mas} weeks={data.weeks} sichtbar={vis} oeffnen={(id)=>{setSel(id);setMobV("thread");}}/>', '', "MsgsZwillingPanel"],
+  // Z1 F5b groupe « aufgaben » (13.12, même clé) : « Als Aufgabe anlegen » par anfrage ouverte, posé juste après — retiré avant l'empreinte.
+  ['<AnfrageAufgabenZwilling msgs={msgs} mitarbeiter={mas} weeks={data.weeks} sichtbar={vis} drole={drole} schreibRechte={brettRechte} toast={toast}/>', '', "AnfrageAufgabenZwilling"],
+  // Q10 (13.12, ordre Z1) : un NOM ACCESSIBLE sur deux boutons à icône seule (attributs seuls, aucun comportement) —
+  // défaits ici mot pour mot : le reste du corps doit rester l'empreinte de la base.
+  ['<button className="linkbtn" aria-label={tt("Abbrechen")} onClick={()=>setEditId(null)}>✕</button>', '<button className="linkbtn" onClick={()=>setEditId(null)}>✕</button>', null],
+  ['<button className="btn-prim sendbtn" aria-label={tt("Senden")} title={tt("Senden")} onClick={send}>{I.send}</button>', '<button className="btn-prim sendbtn" onClick={send}>{I.send}</button>', null],
 ];
 const roh = analyse("MsgsView", MODUL);
 const a = (() => {

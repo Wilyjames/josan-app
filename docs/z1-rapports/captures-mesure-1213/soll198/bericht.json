@@ -1,0 +1,178 @@
+[
+ {
+  "p": "material",
+  "w": 2560,
+  "dark": 0,
+  "hscroll": false,
+  "selects": 0,
+  "dates": 0,
+  "roh": false,
+  "fehler": [],
+  "textLen": 798
+ },
+ {
+  "p": "material",
+  "w": 2560,
+  "dark": 1,
+  "hscroll": false,
+  "selects": 0,
+  "dates": 0,
+  "roh": false,
+  "fehler": [],
+  "textLen": 798
+ },
+ {
+  "p": "material",
+  "w": 1920,
+  "dark": 0,
+  "hscroll": false,
+  "selects": 0,
+  "dates": 0,
+  "roh": false,
+  "fehler": [],
+  "textLen": 798
+ },
+ {
+  "p": "material",
+  "w": 1920,
+  "dark": 1,
+  "hscroll": false,
+  "selects": 0,
+  "dates": 0,
+  "roh": false,
+  "fehler": [],
+  "textLen": 798
+ },
+ {
+  "p": "material",
+  "w": 1440,
+  "dark": 0,
+  "hscroll": false,
+  "selects": 0,
+  "dates": 0,
+  "roh": false,
+  "fehler": [],
+  "textLen": 798
+ },
+ {
+  "p": "material",
+  "w": 1440,
+  "dark": 1,
+  "hscroll": false,
+  "selects": 0,
+  "dates": 0,
+  "roh": false,
+  "fehler": [],
+  "textLen": 798
+ },
+ {
+  "p": "material",
+  "w": 390,
+  "dark": 0,
+  "hscroll": false,
+  "selects": 0,
+  "dates": 0,
+  "roh": false,
+  "fehler": [],
+  "textLen": 798
+ },
+ {
+  "p": "material",
+  "w": 390,
+  "dark": 1,
+  "hscroll": false,
+  "selects": 0,
+  "dates": 0,
+  "roh": false,
+  "fehler": [],
+  "textLen": 798
+ },
+ {
+  "p": "fuhrpark",
+  "w": 2560,
+  "dark": 0,
+  "hscroll": false,
+  "selects": 0,
+  "dates": 0,
+  "roh": false,
+  "fehler": [],
+  "textLen": 670
+ },
+ {
+  "p": "fuhrpark",
+  "w": 2560,
+  "dark": 1,
+  "hscroll": false,
+  "selects": 0,
+  "dates": 0,
+  "roh": false,
+  "fehler": [],
+  "textLen": 670
+ },
+ {
+  "p": "fuhrpark",
+  "w": 1920,
+  "dark": 0,
+  "hscroll": false,
+  "selects": 0,
+  "dates": 0,
+  "roh": false,
+  "fehler": [],
+  "textLen": 670
+ },
+ {
+  "p": "fuhrpark",
+  "w": 1920,
+  "dark": 1,
+  "hscroll": false,
+  "selects": 0,
+  "dates": 0,
+  "roh": false,
+  "fehler": [],
+  "textLen": 670
+ },
+ {
+  "p": "fuhrpark",
+  "w": 1440,
+  "dark": 0,
+  "hscroll": false,
+  "selects": 0,
+  "dates": 0,
+  "roh": false,
+  "fehler": [],
+  "textLen": 670
+ },
+ {
+  "p": "fuhrpark",
+  "w": 1440,
+  "dark": 1,
+  "hscroll": false,
+  "selects": 0,
+  "dates": 0,
+  "roh": false,
+  "fehler": [],
+  "textLen": 670
+ },
+ {
+  "p": "fuhrpark",
+  "w": 390,
+  "dark": 0,
+  "hscroll": false,
+  "selects": 0,
+  "dates": 0,
+  "roh": false,
+  "fehler": [],
+  "textLen": 670
+ },
+ {
+  "p": "fuhrpark",
+  "w": 390,
+  "dark": 1,
+  "hscroll": false,
+  "selects": 0,
+  "dates": 0,
+  "roh": false,
+  "fehler": [],
+  "textLen": 670
+ }
+]

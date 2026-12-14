@@ -7,7 +7,7 @@
 //  et l'ORDRE DES CATÉGORIES sont réglables et persistés.
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
-import PdfSeiten from "../../../components/PdfSeiten.jsx";
+import PdfSeiten from "../../../components/PdfSeiten.jsx"; import { DatencenterZwilling } from "../../zwillingRegler/verhalten/AlarmZwilling.jsx";
 import { stilEinsetzen as datencenterZieleStil } from "../datencenterZieleStil.js"; datencenterZieleStil();   // M3.css-fuhrpark-kw 12.11 : cibles 44 px (🗑, Suche) à 768/820, posées une fois dans <head> au chargement du module (aucun fichier de plus dans dist/assets ; pas de hook : les bancs appellent la vue comme une fonction)
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import FilterSuche from "../../suche/FilterSuche.jsx"; import { ueberlauf } from "../../gemeinsam/ueberlauf.js";   // 13.11 hotfix : à 390 la ligne « Mein Bereich · Ganzes Haus · Nur uner… » défilait sans le dire
 import { DROLE_LABEL, darfSchreiben, schreibRechteAktuell } from "../../../lib/roles.js";
@@ -457,7 +457,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
      forme K16), comme `BilanzSchirm.jsx:39`. `datencenter` (14 cit., KONTROLLE)
      et `hoch474-datencenter` (4 cit., V3) demandent la MÊME valeur : une pose. */
   return (
-    <div className="kf-lt rf-dispo-datencenter" data-anker="datencenter">
+    <div className="kf-lt rf-dispo-datencenter" data-anker="datencenter"><DatencenterZwilling dz={dz} mitarbeiter={(data && data.stammdaten && data.stammdaten.mitarbeiter) || []} akteur={akteur} drole={drole} />
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("🗄")}</span>
           {/* CORRECTION 25.07 (démo) : le titre comptait TOUT le centre alors que
@@ -774,7 +774,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
                           {" "}
                           <button className="linkbtn" onClick={() => { setFondFehler(""); setBearbeiten({ id: d.id, name: d.name, kategorie: d.kategorie, urspruenglich: { name: d.name, kategorie: d.kategorie } }); }}>✎ {tt("Bearbeiten")}</button>
                           {" "}
-                          <button className="linkbtn del" onClick={() => entfernen(d)}>🗑</button>
+                          <button className="linkbtn del" aria-label={tt("Löschen")} onClick={() => entfernen(d)}>🗑</button>
                           {(d.bearbStatus === "archiviert" || d.bearbStatus === "geloescht") && <>
                             {" "}
                             <button className="linkbtn" onClick={() => suiviWiederherstellen(d)}>

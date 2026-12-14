@@ -54,22 +54,27 @@ export function maKette({ schicht, fahrt, fahrzeug, fuehrerschein, unterkunft, m
       const fs = fuehrerschein;
       if (fs && fs.status === "abgelaufen") {
         glieder.push({ id: "fahrt", wort: "Fahrt", wert: `Du fährst${kz} — Führerschein abgelaufen`, stand: "gefahr",
-          hinweis: `Ohne gültigen Führerschein fällt deine Fahrt am ${tag} weg.` });
+          hinweis: `Ohne gültigen Führerschein fällt deine Fahrt am ${tag} weg.`,
+          aktion: { verb: "Neuen Führerschein vorzeigen", sub: `Sonst fällt deine Fahrt am ${tag} weg`, ziel: "chat", knopf: "Im Team melden" } });
       } else if (fs && fs.status === "fehlt") {
         // « fehlt » = aucun permis enregistré (pas : il n'en a pas) — on lui demande de le montrer.
         glieder.push({ id: "fahrt", wort: "Fahrt", wert: `Du fährst${kz} — Führerschein nicht hinterlegt`, stand: "gefahr",
-          hinweis: `Bitte vorzeigen, sonst fällt deine Fahrt am ${tag} weg.` });
+          hinweis: `Bitte vorzeigen, sonst fällt deine Fahrt am ${tag} weg.`,
+          aktion: { verb: "Führerschein vorzeigen", sub: `Sonst fällt deine Fahrt am ${tag} weg`, ziel: "chat", knopf: "Im Team melden" } });
       } else if (fahrzeug === null) {
-        glieder.push({ id: "fahrt", wort: "Fahrt", wert: "Du fährst — noch kein Fahrzeug", stand: "warn" });
+        glieder.push({ id: "fahrt", wort: "Fahrt", wert: "Du fährst — noch kein Fahrzeug", stand: "warn",
+          aktion: { verb: "Fahrzeug klären", sub: `Du fährst am ${tag} — noch kein Fahrzeug`, ziel: "chat", knopf: "Im Team fragen" } });
       } else if (fs === undefined || fahrzeug === undefined) {
         glieder.push({ id: "fahrt", wort: "Fahrt", wert: `Du fährst${kz} · Führerschein ${NICHT_BEKANNT}`, stand: "ungemessen" });
       } else if (fs.status === "laeuft_ab") {
-        glieder.push({ id: "fahrt", wort: "Fahrt", wert: `Du fährst${kz} · Führerschein läuft ${fs.tage === 1 ? "morgen" : `in ${fs.tage} Tagen`} ab`, stand: "warn" });
+        glieder.push({ id: "fahrt", wort: "Fahrt", wert: `Du fährst${kz} · Führerschein läuft ${fs.tage === 1 ? "morgen" : `in ${fs.tage} Tagen`} ab`, stand: "warn",
+          aktion: { verb: "Führerschein verlängern", sub: `Läuft ${fs.tage === 1 ? "morgen" : `in ${fs.tage} Tagen`} ab — dann neu vorzeigen`, ziel: "chat", knopf: "Im Team melden" } });
       } else {
         glieder.push({ id: "fahrt", wort: "Fahrt", wert: `Du fährst${kz}`, stand: "ok" });
       }
     } else if (fahrt && fahrt.abgesagt) {
-      glieder.push({ id: "fahrt", wort: "Fahrt", wert: "Mitfahrt abgesagt", stand: "warn" });
+      glieder.push({ id: "fahrt", wort: "Fahrt", wert: "Mitfahrt abgesagt", stand: "warn",
+        aktion: { verb: "Mitfahrt klären", sub: `Deine Mitfahrt am ${tag} ist abgesagt`, ziel: "chat", knopf: "Im Team fragen" } });
     } else if (fahrt) {
       glieder.push({ id: "fahrt", wort: "Fahrt", wert: `Mit ${fahrt.fahrer || "Kollege"}`, stand: "ok" });
     } else if (schicht.mit) {
@@ -96,6 +101,7 @@ export function maKette({ schicht, fahrt, fahrzeug, fuehrerschein, unterkunft, m
   const d = dokumente || {};
   const teile = [];
   let dStand = "ok";
+  let dAktion = null;
   const ablauf = Array.isArray(d.ablauf) ? d.ablauf.filter((a) => a && a.name) : d.ablauf;
   if (Array.isArray(ablauf) && ablauf.length) {
     const a = ablauf.slice().sort((x, y) => String(x.bis || "9").localeCompare(String(y.bis || "9")))[0];
@@ -105,13 +111,15 @@ export function maKette({ schicht, fahrt, fahrzeug, fuehrerschein, unterkunft, m
     const folge = !tage.length ? "" : vorbei ? ` — deine Schicht am ${tagKurz(tage[0])} fällt weg${weitere}` : ` — sonst fällt deine Schicht am ${tagKurz(tage[0])} weg${weitere}`;
     teile.push(`${a.name} ${vorbei ? `ist am ${datumKurz(a.bis)} abgelaufen` : `läuft am ${datumKurz(a.bis)} ab`}${folge}`);
     dStand = tage.length || vorbei ? "gefahr" : "warn";
+    const rest = teile[0].slice(a.name.length + 1);
+    dAktion = { verb: `${a.name} erneuern`, sub: rest.charAt(0).toUpperCase() + rest.slice(1), ziel: "mitarbeiter-nachweise", knopf: "Nachweise öffnen" };
     if (ablauf.length > 1) teile.push(`+${ablauf.length - 1} weitere`);
   }
   if (d.unterschreiben > 0) { teile.push(`${d.unterschreiben} zum Unterschreiben`); if (dStand === "ok") dStand = "offen"; }
   if (d.aushaenge > 0) { teile.push(plural(d.aushaenge, "Aushang zu lesen", "Aushänge zu lesen")); if (dStand === "ok") dStand = "offen"; }
   const unbekannt = ablauf === undefined || d.unterschreiben === undefined || d.aushaenge === undefined;
   if (!teile.length && unbekannt) glieder.push({ id: "dokumente", wort: "Dokumente", wert: NICHT_BEKANNT, stand: "ungemessen" });
-  else glieder.push({ id: "dokumente", wort: "Dokumente", wert: teile.length ? teile.join(" · ") : "Alles erledigt", stand: dStand });
+  else glieder.push({ id: "dokumente", wort: "Dokumente", wert: teile.length ? teile.join(" · ") : "Alles erledigt", stand: dStand, ...(dAktion ? { aktion: dAktion } : {}) });
 
   const bereit = glieder.every((g) => GUT.has(g.stand));
   const titel = bereit ? (schicht ? `Alles bereit für ${tag}` : "Alles erledigt") : (schicht ? `Dein Stand für ${tag}` : "Dein Stand");
@@ -120,3 +128,28 @@ export function maKette({ schicht, fahrt, fahrzeug, fuehrerschein, unterkunft, m
 
 /** Le mot de l'état, pour l'œil qui ne voit pas la couleur et pour la voix. */
 export const STAND_WORT = Object.freeze({ ok: "bereit", info: "", offen: "zu tun", warn: "bitte prüfen", gefahr: "dringend", ungemessen: NICHT_BEKANNT });
+
+// ============================================================
+//  Z1 (13.12.2026, suite HF5 bis) — « ALS NÄCHSTES » = LE MAILLON LE PLUS GRAVE, même clé.
+//  Un maillon « dringend » (gefahr : permis non hinterlegt qui fait tomber une Fahrt, pièce qui fait tomber une
+//  Schicht) passe avant tout ; puis « bitte prüfen » (warn) ; puis la tâche de « Für dich » (signature, Aushang…) ;
+//  rien d'autre. Dans un même rang, l'ordre de la chaîne (Schicht → Fahrt → … → Dokumente). Pur.
+// ============================================================
+const RANG = { gefahr: 2, warn: 1 };
+/**
+ * @param kette   le résultat de maKette
+ * @param jetzt   la première tâche de « Für dich » (forme { verb, sub, tuer, … }) ou null
+ * @param tueren  { chat?: () => void, profil?: (anker) => void } — les portes de l'app ; sans porte, pas de bouton
+ * @returns { verb, sub, knopf?, tuer?, quelle: "kette"|"fuerdich", glied? } | null
+ */
+export function naechsterSchritt(kette, jetzt = null, tueren = {}) {
+  const kandidaten = ((kette && kette.glieder) || []).filter((g) => g.aktion && RANG[g.stand]);
+  let best = null;
+  for (const g of kandidaten) if (!best || RANG[g.stand] > RANG[best.stand]) best = g;
+  if (best) {
+    const a = best.aktion;
+    const tuer = a.ziel === "chat" ? tueren.chat || null : tueren.profil ? () => tueren.profil(a.ziel) : null;
+    return { verb: a.verb, sub: a.sub, knopf: a.knopf, ...(tuer ? { tuer } : {}), quelle: "kette", glied: best.id, stand: best.stand };
+  }
+  return jetzt && jetzt.verb ? { ...jetzt, quelle: "fuerdich" } : null;
+}

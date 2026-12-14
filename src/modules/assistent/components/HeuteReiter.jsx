@@ -18,7 +18,7 @@ import { tt, activeLocale } from "../../../i18n.js";
 import { DAUER_STAND } from "../../../lib/assistent/dauerauftraege.js";
 import { rhythmusWorte, WOCHENTAGE } from "../../../lib/assistent/heute.js";
 // Clause 459 : la liste de choix de la maison, jamais un select natif.
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import VorbereitungenServer from "./VorbereitungenServer.jsx"; import { dauerauftragServerAn } from "../dauerauftragServer.js"; import { assistentPremiumAn } from "../premium/Stil.jsx";   // Z1 · AP-A (13.12) : josan:assistent_premium_1213 — AN : deux attributs pour la feuille (zéro, état) ; AUS : rien
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import VorbereitungenServer from "./VorbereitungenServer.jsx"; import { dauerauftragServerAn } from "../dauerauftragServer.js"; import ZeitFeld from "../../../components/ZeitFeld.jsx"; import { assistentPremiumAn } from "../premium/Stil.jsx";   // N2 13.12 : champ de la maison, plus de champ natif   // Z1 · AP-A (13.12) : josan:assistent_premium_1213 — AN : deux attributs pour la feuille (zéro, état) ; AUS : rien
 
 const datum = (iso) => {
   const d = new Date(String(iso || ""));
@@ -133,7 +133,7 @@ export default function HeuteReiter({ lage, dauerListe = null, onVorbereiten = n
               {WOCHENTAGE.map((w, i) => <option key={w} value={String(i)}>{tt(w)}</option>)}
               <option value="t">{tt("Täglich")}</option>
             </JosanWahl>
-            <input className="inp" type="time" value={uhrzeit} aria-label={tt("Uhrzeit")} onChange={(e) => setUhrzeit(e.target.value)} />
+            <ZeitFeld className="inp" value={uhrzeit} aria-label={tt("Uhrzeit")} onChange={(e) => setUhrzeit(e.target.value)} />
             <button type="button" className="ja-btn ja-btn-stark" data-anker="assistent.dauer.anlegen" disabled={!satz.trim()} onClick={anlegen}>{tt("Anlegen")}</button>
             {fehler ? <p className="ja-hinweis" role="alert">{tt(fehler.text || "")}</p> : null}
           </div>

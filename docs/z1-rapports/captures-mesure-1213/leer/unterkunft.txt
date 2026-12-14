@@ -1,0 +1,33 @@
+MEIN REGELKREIS · UNTERKUNFT
+
+Bringt jede entsandte Person unter, ohne leere Betten zu bezahlen.
+0 h
+nichts überfällig
+Bedingung: Unterkunft
+Keine Aktion offen.
+Einige Ziele sind noch nicht gemessen.
+Meine Ziele
+
+Keine entfernte Schicht ohne Entscheidung Unterkunft oder Tankgeld
+
+erreicht
+
+Buchungen nach jeder Planänderung angepasst
+
+Frist: nach 2 Werktage · Noch keine Messung seit 01.12.2026 · Quelle: Planänderungen × „Belegung angepasst“
+
+nicht gemessen
+
+Keine bezahlte Unterkunft ohne Belegung
+
+Noch keine Messung seit 01.12.2026 · Quelle: Verträge × Belegungen (letzte 28 Nächte)
+
+nicht gemessen
+Danach
+nach freigegebenen Stunden
+Nichts weiter offen.
+Deine Hebel
+Entscheidung festhalten (Unterkunft oder Tankgeld)
+Belegung ändern
+Vertrag beenden / stornieren
+Parameter bearbeiten

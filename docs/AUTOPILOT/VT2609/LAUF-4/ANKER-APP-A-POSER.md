@@ -7,7 +7,7 @@ vérifiées par `node scripts/v10/lauf4/leser-anker-poser.mjs`. Il remplace
 | table | tête de la mesure | noms | citations |
 |---|---|---|---|
 | `ANKER-LECTEUR-K7` (woche3 + stoerung) | `30855b13d` | 5 | 9 |
-| `ANKER-LECTEUR-KONTROLLE` (kontrolle) | `30855b13d` | 55 | 535 |
+| `ANKER-LECTEUR-KONTROLLE` (kontrolle) | `30855b13d` | 56 | 542 |
 | `ANKER-LECTEUR-V3` (v3) | `30855b13d` | 123 | 541 |
 
 Verdict : `node scripts/v10/lauf4/leser-anker.mjs --pruefen` (puis `--lots kontrolle`, `--lots v3`),
@@ -33,10 +33,10 @@ l’ancre (`[data-anker="antrag"][data-id="…"]`), ce que `selektorVon` accepte
 
 | forme | lignes |
 |---|---|
-| `data-anker="…"` littéral | 5 990 |
+| `data-anker="…"` littéral | 6 167 |
 | dont au schéma K16 (`data-id` à côté) | 239 |
-| `data-anker={… + …}` **cuite** | 512 |
-| `data-testid={… + …}` **cuite** | 124 |
+| `data-anker={… + …}` **cuite** | 514 |
+| `data-testid={… + …}` **cuite** | 126 |
 
 La forme cuite existe donc déjà — `SonstigeAntraegeBereich.jsx:164` en est l’exemple cité par la
 coordination. Elle n’est pas à défaire dans cette fenêtre ; elle n’est pas non plus à recopier
@@ -46,8 +46,8 @@ dans une pose neuve.
 
 | | |
 |---|---|
-| lignes dans les trois tables | 183 |
-| noms distincts | 160 |
+| lignes dans les trois tables | 184 |
+| noms distincts | 161 |
 | dont cités dans plus d’un lot | 23 |
 | **ancres d’app à poser** | **42 noms, 229 citations** |
 | dont sur un écran que le Drehbuch ne déclare pas sans écran | **228** |
@@ -71,7 +71,7 @@ Il n’en reste aucun. Les dix que `ENTSCHEIDUNG_ANKER` (`src/lib/entscheidungen
 `REF_TABELLEN` (`src/modules/todo/aufgabe.js:102-120`) nommaient sans qu’aucun composant les
 rende sont posés dans `src/` par la fenêtre « Ancres d’app ».
 
-## ① D’abord : les 4 composants **partagés** — 4 poses pour 5 noms
+## ① D’abord : les 5 composants **partagés** — 5 poses pour 6 noms
 
 Un composant qui a son propre fichier et qui est rendu depuis plusieurs endroits : **la pose y est
 une seule ligne**, et c’est précisément là que l’identité doit voyager à côté de l’ancre, sinon la
@@ -79,10 +79,25 @@ même prise désigne tous ses appels à la fois. Les appels sont comptés dans `
 
 | composant | appels | dont **identité cuite** dans la prise | noms couverts | citations |
 |---|---|---|---|---|
+| `src/modules/bestaetigung/components/UnbestaetigtBoard.jsx` | 3 | 0 | 1 | 4 |
 | `src/modules/todo/components/AufgabeSchirm.jsx` | 2 | 0 | 1 | 1 |
 | `src/modules/dateien/components/BaustellenPostfach.jsx` | 2 | 0 | 1 | 43 |
 | `src/modules/diagnose/components/DiagnoseView.jsx` | 2 | 0 | 1 | 4 |
 | `src/modules/fuhrpark/components/FuhrparkBereich.jsx` | 2 | 0 | 2 | 2 |
+
+### `UnbestaetigtBoard` — 3 appel(s), 1 nom(s), 4 citation(s)
+
+| nom cité | cit. | lots |
+|---|---|---|
+| `hoch474-unbest` | 4 | V3 |
+
+Appels :
+
+- `src/legacy/App.jsx:5744`
+- `src/modules/zwillingRegler/verhalten/faehigkeiten.js:121`
+- `src/modules/zwillingRegler/verhalten/faehigkeiten.js:145`
+
+Ce qu’il faut pouvoir lire : l'ELEMENT RACINE de l'ecran « unbest », avec le nom de la vue lui-meme (`data-anker="unbest"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja
 
 ### `AufgabeSchirm` — 2 appel(s), 1 nom(s), 1 citation(s)
 
@@ -256,7 +271,7 @@ fichier ouvert une fois le soit pour tout ce qu’il porte.
 
 | nom cité | cit. | lots | composant / endroit | ce qu’il faut pouvoir lire |
 |---|---|---|---|---|
-| `hoch474-unbest` ② | 4 | V3 | UnbestaetigtBoard (443+) | l'ELEMENT RACINE de l'ecran « unbest », avec le nom de la vue lui-meme (`data-anker="unbest"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja |
+| `hoch474-unbest` ① ② | 4 | V3 | UnbestaetigtBoard (443+) | l'ELEMENT RACINE de l'ecran « unbest », avec le nom de la vue lui-meme (`data-anker="unbest"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja |
 
 ### `src/modules/diagnose/components/DiagnoseView.jsx` — 1 ancre(s), 4 citation(s)
 

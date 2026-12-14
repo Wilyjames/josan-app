@@ -12,7 +12,7 @@ import { useMemo } from "react";
 import { tt } from "../../../i18n.js";
 import { AUSNAHME_TEXT } from "../../../lib/zwilling/machbarkeit.js";
 import { useVerwaltung } from "../../verwaltung/hooks.js";
-import { ersatzSimulieren, simulationsKontext, WOCHE_PRUEFEN_TEXT } from "../../einsatzsteuerung/wochePruefen.js";
+import { ersatzSimulieren, simulationsKontext, WOCHE_PRUEFEN_TEXT } from "../../einsatzsteuerung/wochePruefen.js";   import { simulierenQ6, simKopie } from "../../zwillingRegler/leitstand/simulator.js"; import { q6An } from "../../zwillingRegler/q6/schalter.js";   // Z1 Q6 l.136 : le simulateur commun
 
 const GRUND_WORT = Object.freeze({ ...AUSNAHME_TEXT, [WOCHE_PRUEFEN_TEXT.PERSON_UNBEKANNT]: "nicht in den Stammdaten" });
 
@@ -40,7 +40,7 @@ export function ErsatzSimulationErgebnis({ sim }) {
 export default function ErsatzSimulation({ kontext, woche, zwilling }) {
   const vw = useVerwaltung();
   const z = zwilling || {};
-  const sim = useMemo(() => ersatzSimulieren({
+  const sim = useMemo(() => (q6An() ? (q) => simulierenQ6("ersatz", q.kontext, simKopie(q)).roh : ersatzSimulieren)({
     weeks: z.weeks, sd: z.sd, verf: z.verf, antraege: z.antraege,
     dokumente: {
       maDokumente: vw.laedt ? null : vw.maDokumente, dokumentTypen: vw.laedt ? null : vw.dokumentTypen,

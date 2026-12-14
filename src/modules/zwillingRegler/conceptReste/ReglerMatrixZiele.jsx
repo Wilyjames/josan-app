@@ -8,6 +8,7 @@ import { tt } from "../../../i18n.js";
 import { reglerZielZeile } from "./reglerZiele.js";
 import { totzeitMessen, dauerText } from "./totzeit.js";
 import { useConceptPlan } from "./laden.js";
+import { useProfilSoll, eineSeiteSollAn } from "../eineSeite/sollZiele.js";   // HF1 ligne 13
 
 const CSS = `
 .zrz{display:flex;flex-direction:column;gap:6px;padding-top:var(--tbd-s2);border-top:1px solid var(--tbd-line-weich);min-width:0}
@@ -27,7 +28,8 @@ export default function ReglerMatrixZiele({ profil = "", plan = undefined, jetzt
   const p = plan !== undefined ? plan : gelesen;
   const tz = useMemo(() => (p && Array.isArray(p.schichten)
     ? totzeitMessen(p.schichten, { jetzt: jetzt ? new Date(jetzt) : new Date(), gelesen: { durch: !!p.durchState, ln: !!p.lnState } }) : null), [p, jetzt]);
-  const z = reglerZielZeile(profil, { totzeit: tz });
+  const sollKarte = useProfilSoll(eineSeiteSollAn());   // HF1 ligne 13 : le Soll de la Leitung (clé AUS : null, d'hier)
+  const z = reglerZielZeile(profil, { totzeit: tz, soll: sollKarte });
   if (!z) return null;
   return (
     <div className="zrz" data-anker="zwilling.regler.ziele" data-profil={profil}>
@@ -39,6 +41,7 @@ export default function ReglerMatrixZiele({ profil = "", plan = undefined, jetzt
           <li key={x.id} data-ziel={x.id} data-messbar={x.messbar ? "ja" : "nein"}>
             <span>{tt(x.text)}</span>
             <small>{x.messbar ? `${tt("Quelle")}: ${x.quellen.map((q) => tt(q)).join(", ")}` : tt("noch nicht messbar")}</small>
+            {x.soll != null ? <small data-soll-herkunft={x.herkunft === "Leitung" ? "leitung" : "start"}>{tt("Soll")}: {x.soll > 0 ? `${tt("höchstens")} ${x.soll} ${tt(x.soll === 1 ? "offener Fall" : "offene Fälle")}` : tt("kein offener Fall")} · {tt(x.herkunft === "Leitung" ? "von der Leitung" : "Startwert Kap. 11")}</small> : null}
           </li>
         ))}
       </ul>

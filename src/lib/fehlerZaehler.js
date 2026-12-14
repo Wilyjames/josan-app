@@ -80,11 +80,40 @@ let fehlschlaege = 0;
 let sender = null;
 let zeitgeber = null;
 const offen = new Map();        // "ziel|sqlstate" → n
+const meldungen = new Map();    // N1 (13.12) : "ziel|sqlstate" → le dernier message, nettoyé (meldungSaeubern)
+
+// N1 (13.12.2026, lot réseau) — LE MESSAGE DU REFUS VOYAGE AVEC SON CODE. Le 23514 du 07.12 n'avait que son code :
+// impossible de savoir quel garde l'avait levé. MIROIR EXACT de client_fehler_meldung_saeubern (20261213600400) —
+// banc d'égalité ; le serveur nettoie de nouveau (lui seul fait foi). AUCUNE DONNÉE PERSONNELLE : seuls restent les
+// mots ÉCRITS PAR LE CODE dans les messages de refus (FEHLER_WORTSCHATZ, généré depuis les migrations) ; tout autre
+// mot (un nom, une valeur) devient « … ». Avant cela : première ligne ; e-mail, uuid, texte entre guillemets, nombre
+// et montant retirés. 120 signes au plus. Le module reste SANS import (banc interaktion.backup-portee) : la liste est
+// POSÉE par src/supabase.js (fehlerWortschatzSetzen) ; sans liste, aucun message ne part (le comportement du 30.11).
+export const MELDUNG_MAX = 120;
+let WORT_MENGE = null;
+export function fehlerWortschatzSetzen(liste) { WORT_MENGE = Array.isArray(liste) && liste.length ? new Set(liste) : null; }
+const LEER_RE = /[ \t\f\v\r\u00a0]+/g;
+const BUCHSTABEN_RE = /[A-Za-zÄÖÜäöüß]+/g;
+export function meldungSaeubern(text) {
+  try {
+    if (typeof text !== "string" || !WORT_MENGE) return null;
+    const roh = text.split("\n")[0]
+      .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+/g, "…")
+      .replace(/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}/g, "#")
+      .replace(/„[^“”"]*[“”"]|"[^"]*"|«[^»]*»|'[^']*'/g, "„…“")
+      .replace(/[0-9]+([.,][0-9]+)*/g, "#")
+      .replace(/[ \t\f\v\r\u00a0]*€/g, "");
+    const teile = roh.split(LEER_RE).filter((t) => t !== "")
+      .map((t) => ((t.match(BUCHSTABEN_RE) || []).every((w) => WORT_MENGE.has(w)) ? t : "…"));
+    const t = Array.from(teile.join(" ").replace(/…( …)+/g, "…").trim()).slice(0, MELDUNG_MAX).join("").trim();
+    return t && t !== "…" ? t : null;
+  } catch { return null; }
+}
 
 /** Pose l'interrupteur (backendFlag.js, à chaque carte lue). Éteint : la mémoire est vidée. */
 export function fehlerZaehlerSetzen(wert) {
   an = wert === "an";
-  if (!an) { offen.clear(); if (zeitgeber) { clearTimeout(zeitgeber); zeitgeber = null; } }
+  if (!an) { offen.clear(); meldungen.clear(); if (zeitgeber) { clearTimeout(zeitgeber); zeitgeber = null; } }
 }
 export const fehlerZaehlerAn = () => an && !gesperrt;
 
@@ -149,7 +178,7 @@ export function zielAusAnfrage(u, o) {
 }
 
 /** Retient UN refus. Éteint, cible ou état hors forme : rien. Ne jette jamais. */
-export function fehlerMerken(ziel, sqlstate) {
+export function fehlerMerken(ziel, sqlstate, meldung = null) {   // N1 (13.12) : `meldung` = le message du refus (seulement pour un vrai SQLSTATE)
   try {
     if (!an || gesperrt || typeof ziel !== "string" || !ziel) return;
     if (!(SQLSTATE_RE.test(sqlstate) || sqlstate === "netz" || sqlstate === "timeout_client")) return;
@@ -157,6 +186,7 @@ export function fehlerMerken(ziel, sqlstate) {
     if (offen.has(k)) offen.set(k, Math.min(offen.get(k) + 1, MAX_N));
     else if (offen.size < MAX_OFFEN) offen.set(k, 1);
     else return;
+    if (SQLSTATE_RE.test(sqlstate)) { const m = meldungSaeubern(meldung); if (m) meldungen.set(k, m); }
     if (!zeitgeber) zeitgeber = setTimeout(fehlerZaehlerSenden, FEHLER_TAKT_MS);
   } catch { /* le compteur ne gêne jamais une requête */ }
 }
@@ -168,15 +198,16 @@ const porteAbsente = (e) => !!e && (e.code === "PGRST202" || e.code === "42883" 
 export function fehlerZaehlerSenden() {
   zeitgeber = null;
   try {
-    if (!an || gesperrt || !offen.size || !sender) { offen.clear(); return; }
+    if (!an || gesperrt || !offen.size || !sender) { offen.clear(); meldungen.clear(); return; }
     if (offline()) { zeitgeber = setTimeout(fehlerZaehlerSenden, FEHLER_TAKT_MS); return; }   // hors ligne : on garde, on réessaie dans une minute
     const los = [];
     for (const [k, n] of offen) {
       if (los.length >= FEHLER_MAX_JE_AUFRUF) break;
       const i = k.lastIndexOf("|");
       const teil = Math.min(n, FEHLER_MAX_K);
-      los.push({ ziel: k.slice(0, i), sqlstate: k.slice(i + 1), k: teil });
-      if (n > teil) offen.set(k, n - teil); else offen.delete(k);
+      const m = meldungen.get(k);
+      los.push(m ? { ziel: k.slice(0, i), sqlstate: k.slice(i + 1), k: teil, m } : { ziel: k.slice(0, i), sqlstate: k.slice(i + 1), k: teil });
+      if (n > teil) offen.set(k, n - teil); else { offen.delete(k); meldungen.delete(k); }
     }
     if (offen.size) zeitgeber = setTimeout(fehlerZaehlerSenden, FEHLER_TAKT_MS);
     const s = sender;
@@ -188,7 +219,7 @@ export function fehlerZaehlerSenden() {
 }
 
 function fehlerZaehlerVerstummen() {
-  gesperrt = true; offen.clear();
+  gesperrt = true; offen.clear(); meldungen.clear();
   if (zeitgeber) { clearTimeout(zeitgeber); zeitgeber = null; }
 }
 
@@ -206,7 +237,7 @@ function antwortPruefen(r, ziel) {
     if (!r || r.ok !== false || r.status === 401 || typeof r.clone !== "function") return;
     Promise.resolve().then(() => r.clone().json()).then((b) => {
       const c = b && typeof b === "object" ? b.code : null;
-      if (typeof c === "string" && SQLSTATE_RE.test(c)) fehlerMerken(ziel, c);
+      if (typeof c === "string" && SQLSTATE_RE.test(c)) fehlerMerken(ziel, c, typeof b.message === "string" ? b.message : null);
     }).catch(() => { /* corps illisible : pas compté */ });
   } catch { /* idem */ }
 }
@@ -232,7 +263,7 @@ export function fehlerZaehlerFetch(f) {
 
 /** Pour les bancs uniquement. */
 export function fehlerZaehlerZuruecksetzen() {
-  an = false; gesperrt = false; fehlschlaege = 0; sender = null; offen.clear();
+  an = false; gesperrt = false; fehlschlaege = 0; sender = null; offen.clear(); meldungen.clear();
   if (zeitgeber) { clearTimeout(zeitgeber); zeitgeber = null; }
 }
 export const fehlerZaehlerOffen = () => [...offen].map(([k, n]) => { const i = k.lastIndexOf("|"); return { ziel: k.slice(0, i), sqlstate: k.slice(i + 1), n }; });
