@@ -77,3 +77,4 @@ Ce que j'ai écrit plus haut, « Netz → Verbindungen », est périmé. C'est l
   3. Redéployer la fonction edge du Netz (elle embarque drahtVorschlaege.js).
   4. Contrôler : un Rückgabe-Protokoll avec un nouveau Mangel (données d'essai) → le fait `ereignis:fuhrpark:rueckgabe_mangel` → proposition `fahrzeug_schaden` en Stufe 1.
 - ULTRA n'a aucun accès prod : rien de vérifié côté serveur, rien allumé.
+- **11:48 — décision GF FAITE** : la propriétaire a dit « Ja » sur S97, qui est maintenant à « Stand: Vorschlagen erlaubt » (capture 11:48). DOK peut faire les points 1 à 4 ci-dessus le moment venu (migration posée ? clé `tagesbericht:netz_rueckgabe_mangel`, redéploiement edge, contrôle).
