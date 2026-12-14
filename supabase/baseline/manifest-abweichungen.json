@@ -5287,6 +5287,10 @@
       "spalte:zwilling_stufe5_anpassung.vorher",
       "tabelle:zwilling_stufe5",
       "tabelle:zwilling_stufe5_anpassung"
+    ],
+    "20261214110000": [
+      "funktion:zwilling_stufe5_tx()",
+      "koerper:zwilling_stufe5_tx()"
     ]
   },
   "jamais": {

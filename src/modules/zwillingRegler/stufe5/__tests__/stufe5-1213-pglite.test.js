@@ -82,7 +82,7 @@ describe("① le fichier", () => {
     expect((await H.q("select count(*)::int n from public.tabellen_klassen where tabelle in ('zwilling_stufe5', 'zwilling_stufe5_anpassung')"))[0].n).toBe(2);
     const f = await H.q(`select p.proname, p.prosecdef, p.proconfig::text cfg, has_function_privilege('anon', p.oid, 'execute') anon
       from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname like 'zwilling_stufe5%'`);
-    expect(f.length).toBe(8);
+    expect(f.length).toBe(9);   // Z1 (14.12) : + zwilling_stufe5_tx de 20261214110000 (la clé une fois par instruction) — vérifiée elle aussi ci-dessous
     for (const x of f) expect([x.proname, x.prosecdef, x.cfg, x.anon]).toEqual([x.proname, true, '{"search_path=\\"\\""}', false]);
     for (const t of ["zwilling_stufe5", "zwilling_stufe5_anpassung"]) {
       expect(await H.als("chefin", `select count(*) r from public.${t}`)).toBe("42501");
