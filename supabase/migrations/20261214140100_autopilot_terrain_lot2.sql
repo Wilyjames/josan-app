@@ -4,8 +4,8 @@
 -- AUS (l'une ou l'autre) = l'app d'aujourd'hui : le lauf B rend { "aus": true } sans rien lire d'autre ni écrire.
 --
 -- CE QUI DEVIENT AUTOMATIQUE — chaque geste laisse une ligne « automatisch » au journal du lot 1, avec sa raison :
---  A3 · « Kann nicht (Absage) » et « Problem melden » : sous les clés, le client ne sonne plus que UN profil
---       (l'Einsatzleiter, src/modules/maHeute/autopilotTerrain.js). Si la Meldung reste ungelesen (Regel nach_std, 2 Std.)
+--  A3 · « Kann nicht (Absage) » et « Problem melden » : les destinataires restent ceux du droit schreiben.plan (Q-141,
+--       maMeldung.js ; rien en dur ici). Si la Meldung reste ungelesen (Regel nach_std, 2 Std.)
 --       chez TOUS ceux qui l'ont reçue, elle va (concept §10 règle 11) à la VERTRETUNG de l'Einsatzleiter s'il est
 --       absent ce jour (zwilling_vertretung + zwilling_profil_abwesend). Au profil Geschäftsführung (chefin) SEULEMENT si
 --       la GF a allumé l'interrupteur « Ungelesene Meldungen nach 2 Std. an die Geschäftsführung » (ÉTEINT par défaut,
@@ -23,7 +23,9 @@
 --       Absage vaut pour la Schicht si elle porte sa date (TT.MM.JJ ou TT/MM/JJ), ou, sans date, sa Baustelle dans la
 --       semaine précédente. Ce statut INFORME (ma_checkin_status ne compte aucune heure) : rien de la Zeiterfassung
 --       ni de la paie n'est lu ou écrit (pas state:anwesen, pas zeitbefund, pas state:ist).
---  Tous les délais et niveaux : autopilot_terrain_1214_regel (20261214140000), une ligne par geste.
+--  Délais : autopilot_terrain_1214_regel (20261214140000), une ligne par geste ; NIVEAU : le réglage unique d'AUTO
+--  (autopilot_terrain_1214_darf → autopilot_darf('terrain', noetig)). L'interrupteur GF (⓪b) s'affiche sur la page
+--  Selbstständigkeit d'AUTO (src/modules/maHeute/autopilotTerrain.js, selbstSchalterRegistrieren).
 --  A5 · Feierabend : Schicht finie depuis nach_std (1 Std., fenêtre bis_std 12 Std.), « vor Ort » annoncé, pas de
 --       « Feierabend » (ma_checkin_status) → UN rappel au Mitarbeiter (Feierabend melden, Zeit eintragen). C'est le
 --       « Ist-Zeit non saisie » de la liste, SANS lire state:ist ni zeitbefund (donnée de la paie) : rappel seul.
@@ -133,6 +135,22 @@ $$;
 revoke all on function public.autopilot_terrain_1214_meldung_gf_setzen(boolean) from public, anon;
 grant execute on function public.autopilot_terrain_1214_meldung_gf_setzen(boolean) to authenticated;
 
+-- la lecture pour la page Selbstständigkeit d'AUTO (lesen de selbstSchalterRegistrieren) : profil actif connecté
+create or replace function public.autopilot_terrain_1214_meldung_gf_lesen()
+returns boolean language plpgsql stable security definer set search_path = '' as $$
+begin
+  if not public.autopilot_terrain_1214_an() then
+    raise exception 'Diese Funktion ist noch nicht freigeschaltet' using errcode = '55000';
+  end if;
+  if auth.uid() is null or not exists (select 1 from public.profiles p where p.id = auth.uid() and coalesce(p.aktiv, false)) then
+    raise exception 'Keine Berechtigung' using errcode = '42501';
+  end if;
+  return public.autopilot_terrain_1214_meldung_gf_an();
+end;
+$$;
+revoke all on function public.autopilot_terrain_1214_meldung_gf_lesen() from public, anon;
+grant execute on function public.autopilot_terrain_1214_meldung_gf_lesen() to authenticated;
+
 -- ① le lauf B (service_role, Takt 15 min) -------------------------------------------------------------------------
 create or replace function public.autopilot_terrain_1214_lauf_b(p_jetzt timestamptz default now())
 returns jsonb
@@ -181,7 +199,7 @@ begin
      where m.msg is not null
      group by m.msg
     having bool_and(m.gelesen_am is null)
-       and coalesce((v_r3 ->> 'stufe')::int, 1) >= 2
+       and public.autopilot_terrain_1214_darf((v_r3 ->> 'noetig')::int)
        and min(m.created_at) <= p_jetzt - make_interval(hours => (v_r3 ->> 'nach_std')::int)
        and min(m.created_at) > p_jetzt - make_interval(hours => (v_r3 ->> 'bis_std')::int)
        and not exists (select 1 from public.notifications x   -- weitergeleitet und dort gelesen : erledigt
@@ -262,7 +280,7 @@ begin
                             and nullif(btrim(p.mitarbeiter_id), '') is not null
                             and (p.mitarbeiter_uuid = sz.gemeldet_mitarbeiter_id or p.mitarbeiter_id = sz.gemeldet_kv_id)
       left join public.baustellen b on b.id = s.baustelle_id
-     where coalesce((v_r4 ->> 'stufe')::int, 1) >= 2
+     where public.autopilot_terrain_1214_darf((v_r4 ->> 'noetig')::int)
        and w.deleted_at is null
        and s.von is not null
        and s.datum between (p_jetzt at time zone 'Europe/Berlin')::date - 1 and (p_jetzt at time zone 'Europe/Berlin')::date
@@ -302,7 +320,7 @@ begin
       continue;
     end if;
     -- ② 45 min : le Sakra de la même Schicht (un compte actif, pas lui-même) ; sinon l'Einsatzleitung
-    if coalesce((v_r5 ->> 'stufe')::int, 1) < 2 or r.beginn > p_jetzt - make_interval(mins => (v_r5 ->> 'nach_min')::int) then
+    if not public.autopilot_terrain_1214_darf((v_r5 ->> 'noetig')::int) or r.beginn > p_jetzt - make_interval(mins => (v_r5 ->> 'nach_min')::int) then
       continue;
     end if;
     select coalesce(array_agg(distinct sp.id), '{}') into v_empf
@@ -358,7 +376,7 @@ begin
       join public.profiles p on p.id = t.profile_id and p.role = 'mitarbeiter' and coalesce(p.aktiv, false)
                             and t.zuweisung_ref = w.tag || ':' || s.block_index || ':' || s.wochentag || ':' || p.mitarbeiter_id
       left join public.baustellen b on b.id = s.baustelle_id
-     where coalesce((v_r6 ->> 'stufe')::int, 1) >= 2
+     where public.autopilot_terrain_1214_darf((v_r6 ->> 'noetig')::int)
        and w.deleted_at is null and s.von is not null and s.bis is not null
        and s.datum between (p_jetzt at time zone 'Europe/Berlin')::date - 1 and (p_jetzt at time zone 'Europe/Berlin')::date
        and s.status::text not in ('storniert', 'ausfall_bezahlt', 'ausfall_unbezahlt')
@@ -415,9 +433,6 @@ begin
   end if;
   v_alle := public.hat_recht('schreiben.plan');
   return jsonb_build_object(
-    'meldung_gf', jsonb_build_object('an', public.autopilot_terrain_1214_meldung_gf_an(),
-                                     'darf', public.autopilot_terrain_1214_ist_gf(ich),
-                                     'std', (public.autopilot_terrain_1214_regel('terrain:meldung_eskalation') ->> 'nach_std')::int),
     'heute_automatisch', (select count(*) from public.autopilot_terrain_1214_journal j
                            where (j.empfaenger = ich or v_alle) and j.stand = 'erledigt' and j.erledigt_am >= v_von),
     'wartet', coalesce((select jsonb_agg(jsonb_build_object('id', j.id, 'art', j.art, 'ref', j.ref, 'grund', j.grund,

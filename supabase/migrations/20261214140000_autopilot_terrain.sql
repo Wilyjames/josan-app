@@ -76,23 +76,44 @@ $$;
 revoke all on function public.autopilot_terrain_1214_grenze(text, int) from public, anon, authenticated;
 grant execute on function public.autopilot_terrain_1214_grenze(text, int) to service_role;
 
--- ③b LES RÈGLES : UNE ligne par automatisme (identifiant stable « terrain:<geste> », classe, niveau, délais).
---  Niveau (console d'autonomie à venir) : 1 Vorschlag = le geste ne se fait pas seul ; 2 Warnung = il se fait, annoncé, avec
---  Einspruch (einspruch_std) quand il retire quelque chose ; 3 automatisch = il se fait. Aucun autre délai dans le code.
---  Le geste client « terrain:meldung_ein_profil » a sa ligne dans src/modules/maHeute/autopilotTerrain.js (TERRAIN_REGELN).
+-- ③b LES RÈGLES : UNE ligne par automatisme (identifiant stable « terrain:<geste> », classe, niveau requis, délais).
+--  Le NIVEAU n'est pas réglé ici : c'est le réglage unique « Selbstständigkeit » 1–5 d'AUTO (INTERFACE-1214.md),
+--  lu par autopilot_darf('terrain', noetig). Règle d'AUTO : 1–2 proposer (une cloche au bon profil), 3 préparer et
+--  attendre un Ja, 4–5 agir seul avec le délai d'opposition attaché au geste. D'où noetig : 1 pour une cloche, 4 pour
+--  un retrait (A2, avec son Einspruch de 24 Std., qui n'est pas un réglage). Les délais restent ici, une ligne chacun.
 create or replace function public.autopilot_terrain_1214_regel(p_geste text)
 returns jsonb language sql immutable security definer set search_path = '' as $$
   select v.r from (values
-    ('terrain:anforderung_absender',   '{"klasse": "person", "stufe": 3, "nach_std": 24, "bis_tage": 7}'::jsonb),
-    ('terrain:anforderung_schliessen', '{"klasse": "unumkehrbar", "stufe": 2, "still_tage": 7, "einspruch_std": 24}'::jsonb),
-    ('terrain:meldung_eskalation',     '{"klasse": "plan", "stufe": 3, "nach_std": 2, "gf_nach_std": 2, "bis_std": 24}'::jsonb),
-    ('terrain:checkin_ma',             '{"klasse": "person", "stufe": 3, "nach_min": 15, "bis_std": 4}'::jsonb),
-    ('terrain:checkin_sakra',          '{"klasse": "person", "stufe": 3, "nach_min": 45}'::jsonb),
-    ('terrain:feierabend_ma',          '{"klasse": "person", "stufe": 3, "nach_std": 1, "bis_std": 12}'::jsonb)
+    ('terrain:anforderung_absender',   '{"klasse": "person", "noetig": 1, "nach_std": 24, "bis_tage": 7}'::jsonb),
+    ('terrain:anforderung_schliessen', '{"klasse": "unumkehrbar", "noetig": 4, "still_tage": 7, "einspruch_std": 24}'::jsonb),
+    ('terrain:meldung_eskalation',     '{"klasse": "plan", "noetig": 1, "nach_std": 2, "gf_nach_std": 2, "bis_std": 24}'::jsonb),
+    ('terrain:checkin_ma',             '{"klasse": "person", "noetig": 1, "nach_min": 15, "bis_std": 4}'::jsonb),
+    ('terrain:checkin_sakra',          '{"klasse": "person", "noetig": 1, "nach_min": 45}'::jsonb),
+    ('terrain:feierabend_ma',          '{"klasse": "person", "noetig": 1, "nach_std": 1, "bis_std": 12}'::jsonb)
   ) v(g, r) where v.g = p_geste;
 $$;
 revoke all on function public.autopilot_terrain_1214_regel(text) from public, anon, authenticated;
 grant execute on function public.autopilot_terrain_1214_regel(text) to service_role;
+
+-- Le niveau du domaine par le lecteur unique d'AUTO (autopilot_darf, 20261214120400). Tant qu'il n'est pas posé
+--  (cette branche seule), la garde des deux clés, comme au lot 1 : pas de second réglage ici.
+create or replace function public.autopilot_terrain_1214_darf(p_noetig int)
+returns boolean language plpgsql stable security definer set search_path = '' as $$
+declare
+  v boolean;
+begin
+  if not public.autopilot_terrain_1214_an() then
+    return false;
+  end if;
+  if to_regprocedure('public.autopilot_darf(text,integer)') is null then
+    return true;
+  end if;
+  execute 'select public.autopilot_darf($1, $2)' into v using 'terrain', coalesce(p_noetig, 5);
+  return coalesce(v, false);
+end;
+$$;
+revoke all on function public.autopilot_terrain_1214_darf(int) from public, anon, authenticated;
+grant execute on function public.autopilot_terrain_1214_darf(int) to service_role;
 
 -- ④ le lauf (service_role, Takt 15 min) ---------------------------------------------------------------------------
 create or replace function public.autopilot_terrain_1214_lauf(p_jetzt timestamptz default now())
@@ -152,7 +173,7 @@ begin
     select a.id, a.typ, a.von, count(*)::int as offen
       from public.team_anforderung a
       join public.team_anforderung_empfaenger e on e.anforderung_id = a.id and e.status = 'offen'
-     where coalesce((v_r1 ->> 'stufe')::int, 1) >= 2
+     where public.autopilot_terrain_1214_darf((v_r1 ->> 'noetig')::int)
        and a.zurueckgezogen_am is null and a.frist <= p_jetzt - make_interval(hours => (v_r1 ->> 'nach_std')::int)
        and a.frist > p_jetzt - make_interval(days => (v_r1 ->> 'bis_tage')::int)   -- plus vieille : A2 l'annonce, un seul message
        and a.typ in ('aushang_lesebestaetigung', 'checkliste', 'verfuegbarkeit_abfragen')
@@ -184,7 +205,7 @@ begin
   for r in
     select a.id, a.typ, a.von
       from public.team_anforderung a
-     where coalesce((v_r2 ->> 'stufe')::int, 1) >= 2
+     where public.autopilot_terrain_1214_darf((v_r2 ->> 'noetig')::int)
        and a.zurueckgezogen_am is null and a.frist <= p_jetzt - make_interval(days => (v_r2 ->> 'still_tage')::int)
        and a.typ in ('aushang_lesebestaetigung', 'checkliste', 'verfuegbarkeit_abfragen')
        and public.team_dispo_konto(a.von)
@@ -205,8 +226,7 @@ begin
     values ('anforderung_schliessen', r.id, r.von,
             'Frist seit ' || (v_r2 ->> 'still_tage') || ' Tagen vorbei, seit ' || (v_r2 ->> 'still_tage') || ' Tagen keine Antwort — wird nicht mehr verfolgt (Einspruch '
               || (v_r2 ->> 'einspruch_std') || ' Std.)',
-            'einspruch', p_jetzt + case when (v_r2 ->> 'stufe')::int >= 3 then interval '0'
-                                        else make_interval(hours => (v_r2 ->> 'einspruch_std')::int) end, p_jetzt)
+            'einspruch', p_jetzt + make_interval(hours => (v_r2 ->> 'einspruch_std')::int), p_jetzt)
     returning id into v_id;
     perform public.notification_upsert(r.von, 'team_anforderung', 'info'::public.notification_prioritaet,
       'Automatisch: wird in ' || (v_r2 ->> 'einspruch_std') || ' Std. geschlossen',

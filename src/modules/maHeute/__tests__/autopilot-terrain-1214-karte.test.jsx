@@ -2,7 +2,7 @@
 import { describe, it, expect } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import fs from "node:fs";
-import { terrainKarteSicht, terrainHeuteLesen } from "../autopilotTerrain.js";
+import { terrainKarteSicht, terrainHeuteLesen, terrainSchalterAnmelden, terrainSchalterBeschreibung } from "../autopilotTerrain.js";
 import { AutopilotTerrainKarteAnsicht } from "../components/AutopilotTerrainKarte.jsx";
 
 const JETZT = Date.parse("2026-12-14T10:00:00Z");
@@ -30,15 +30,21 @@ describe("terrainKarteSicht", () => {
     const leer = renderToStaticMarkup(<AutopilotTerrainKarteAnsicht sicht={terrainKarteSicht({ heute_automatisch: 0, wartet: [] }, JETZT)} />);
     expect(leer).toContain("Nichts wartet auf dich.");
   });
-  it("l'interrupteur GF : montré à la Geschäftsführung seule, éteint par défaut", () => {
-    const aus = { heute_automatisch: 0, wartet: [], meldung_gf: { an: false, darf: false, std: 2 } };
-    expect(terrainKarteSicht(aus, JETZT).schalter).toBeNull();
-    const gf = terrainKarteSicht({ ...aus, meldung_gf: { an: false, darf: true, std: 2 } }, JETZT);
-    expect(gf.schalter).toEqual({ an: false, text: "Ungelesene Meldungen nach 2 Std. an die Geschäftsführung" });
-    const html = renderToStaticMarkup(<AutopilotTerrainKarteAnsicht sicht={gf} onSchalter={() => {}} />);
-    expect(html).toContain("Ungelesene Meldungen nach 2 Std. an die Geschäftsführung");
-    expect(html).toContain('role="switch"');
-    expect(html).toContain('aria-checked="false"');
+  it("l'interrupteur GF n'est plus dans la carte (une seule page de réglage, celle d'AUTO)", () => {
+    const s = terrainKarteSicht({ heute_automatisch: 0, wartet: [], meldung_gf: { an: true, darf: true, std: 2 } }, JETZT);
+    expect(s.schalter).toBeUndefined();
+    expect(renderToStaticMarkup(<AutopilotTerrainKarteAnsicht sicht={s} />)).not.toContain('role="switch"');
+  });
+  it("accroche Selbstständigkeit : enregistrée si le module d'AUTO est là, rien sinon ; setzen refusé → { fehler }", async () => {
+    expect(await terrainSchalterAnmelden({})).toBe(false);
+    const reg = [];
+    expect(await terrainSchalterAnmelden({ x: async () => ({ selbstSchalterRegistrieren: (s) => reg.push(s) }) })).toBe(true);
+    expect(reg.map((s) => [s.id, s.bereich, s.titel])).toEqual([["terrain:eskalation_gf", "terrain", "Eskalation an die GF"]]);
+    const b = terrainSchalterBeschreibung({ lesen: async () => false, setzen: async () => { throw new Error("42501"); } });
+    expect(await b.lesen()).toBe(false);
+    expect(await b.setzen(true)).toEqual({ fehler: "Nur die Geschäftsführung kann das einstellen." });
+    const ok = terrainSchalterBeschreibung({ lesen: async () => true, setzen: async () => true });
+    expect(await ok.setzen(true)).toEqual({});
   });
   it("la maison : pas de <select>, pas d'input date/time, pas de px hors 1px, pas de #000", () => {
     const src = fs.readFileSync("src/modules/maHeute/components/AutopilotTerrainKarte.jsx", "utf8");

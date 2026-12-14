@@ -130,13 +130,15 @@ describe("③ A3 — Absage / Problem ungelesen 2 Std.", () => {
     expect(await journal("meldung_eskalation")).toEqual([]);
     for (const k of ["einsatzleiter", "master", "teamleiter", "ma"]) expect(await als(k, "select public.autopilot_terrain_1214_meldung_gf_setzen(true) r")).toBe("42501");
     expect(await als("anon", "select public.autopilot_terrain_1214_meldung_gf_setzen(true) r")).toBe("42501");
-    expect((await als("chefin", "select public.autopilot_terrain_1214_heute() r")).meldung_gf).toEqual({ an: false, darf: true, std: 2 });
-    expect((await als("einsatzleiter", "select public.autopilot_terrain_1214_heute() r")).meldung_gf).toEqual({ an: false, darf: false, std: 2 });
+    expect(await als("chefin", "select public.autopilot_terrain_1214_meldung_gf_lesen() r")).toBe(false);
+    expect(await als("einsatzleiter", "select public.autopilot_terrain_1214_meldung_gf_lesen() r")).toBe(false);
+    expect(await als("anon", "select public.autopilot_terrain_1214_meldung_gf_lesen() r")).toBe("42501");
     expect(await laufB(um(0))).toMatchObject({ glocken: 0 });
     await q("update public.notifications set gelesen_am = now() where quelle_id like 'ma-meldung:banc-aus-gf:%'");
   });
   it("allumé : monte au profil Geschäftsführung seul, une fois ; lue, jeune, vieille ou Notfall : rien", async () => {
     expect(await als("chefin", "select public.autopilot_terrain_1214_meldung_gf_setzen(true) r")).toBe(true);
+    expect(await als("einsatzleiter", "select public.autopilot_terrain_1214_meldung_gf_lesen() r")).toBe(true);
     await meldung("banc-alt2h", "ma_absage", "dispo:einsatzleiter", 150);
     await meldung("banc-prob", "ma_problem", "dispo:einsatzleiter", 130);
     await meldung("banc-jung", "ma_absage", "dispo:einsatzleiter", 60);
@@ -280,7 +282,7 @@ describe("④d le Takt : la relance existante, pas de deuxième moteur", () => {
 describe("⑤ écran", () => {
   it("le Mitarbeiter voit ses gestes ; qui écrit le plan voit le domaine", async () => {
     const ma = await als("ma", "select public.autopilot_terrain_1214_heute() r");
-    expect(ma).toEqual({ heute_automatisch: 2, wartet: [], meldung_gf: { an: true, darf: false, std: 2 } });   // check-in + Feierabend
+    expect(ma).toEqual({ heute_automatisch: 2, wartet: [] });   // check-in + Feierabend
     const alle = (await q("select count(*)::int n from public.autopilot_terrain_1214_journal where stand = 'erledigt'"))[0].n;
     expect((await als("einsatzleiter", "select public.autopilot_terrain_1214_heute() r")).heute_automatisch).toBe(alle);
   });
@@ -294,19 +296,30 @@ describe("⑥ droits", () => {
   });
 });
 
-describe("⑥b la ligne de réglage", () => {
-  it("un identifiant stable par geste ; niveau 1 (Vorschlag) : le geste ne se fait pas seul", async () => {
+describe("⑥b la ligne de réglage et le niveau d'AUTO", () => {
+  it("un identifiant stable par geste, son niveau requis ; le niveau vient d'autopilot_darf('terrain', n) quand AUTO est posé", async () => {
     const ids = ["terrain:anforderung_absender", "terrain:anforderung_schliessen", "terrain:meldung_eskalation", "terrain:checkin_ma", "terrain:checkin_sakra", "terrain:feierabend_ma"];
-    const r = await q("select g, public.autopilot_terrain_1214_regel(g) ->> 'stufe' s, public.autopilot_terrain_1214_regel(g) ->> 'klasse' k from unnest($1::text[]) g", [ids]);
-    expect(r.map((x) => [x.g, x.s, x.k])).toEqual([[ids[0], "3", "person"], [ids[1], "2", "unumkehrbar"], [ids[2], "3", "plan"], [ids[3], "3", "person"], [ids[4], "3", "person"], [ids[5], "3", "person"]]);
-    const vorher = (await q("select pg_get_functiondef('public.autopilot_terrain_1214_regel(text)'::regprocedure) d"))[0].d;
-    await W.exec(vorher.replace(`'{"klasse": "person", "stufe": 3, "nach_min": 15, "bis_std": 4}'`, `'{"klasse": "person", "stufe": 1, "nach_min": 15, "bis_std": 4}'`));
+    const r = await q("select g, public.autopilot_terrain_1214_regel(g) ->> 'noetig' n, public.autopilot_terrain_1214_regel(g) ->> 'klasse' k from unnest($1::text[]) g", [ids]);
+    expect(r.map((x) => [x.g, x.n, x.k])).toEqual([[ids[0], "1", "person"], [ids[1], "4", "unumkehrbar"], [ids[2], "1", "plan"], [ids[3], "1", "person"], [ids[4], "1", "person"], [ids[5], "1", "person"]]);
+    // AUTO posé, réglage terrain sous 1 (banc : la fonction d'AUTO simulée) → aucune cloche
+    await W.exec("create function public.autopilot_darf(p_domaene text, p_noetig int) returns boolean language sql as $$ select p_domaene = 'terrain' and p_noetig <= 0 $$");
     await schicht(7, 20, [["anna-a", "SAS"]]);
     await laufB(um(50));
     expect(await glocken(`auto-terrain:checkin-ma:${ref(7, "anna-a")}`)).toEqual([]);
-    await W.exec(vorher);
+    // réglage 3 (préparer, attendre un Ja) : les cloches partent, le retrait A2 (niveau 4) n'est pas annoncé
+    await W.exec("create or replace function public.autopilot_darf(p_domaene text, p_noetig int) returns boolean language sql as $$ select p_domaene = 'terrain' and p_noetig <= 3 $$");
     await laufB(um(50));
     expect((await glocken(`auto-terrain:checkin-ma:${ref(7, "anna-a")}`)).length).toBe(1);
+    await q(`insert into public.team_anforderung (id, typ, von, erstellt_am, frist) values ('banc-niveau3', 'checkliste', $1, now() - interval '10 days', now() - interval '9 days')`, [sub("einsatzleiter")]);
+    await q("insert into public.team_anforderung_empfaenger (anforderung_id, profil) values ('banc-niveau3', $1)", [sub("ma2")]);
+    await als("service", "select public.autopilot_terrain_1214_lauf($1::timestamptz) r", [um(50)]);
+    expect(await q("select count(*)::int n from public.autopilot_terrain_1214_journal where ref = 'banc-niveau3'")).toEqual([{ n: 0 }]);
+    // réglage 4 : le retrait est annoncé (Einspruch 24 Std.)
+    await W.exec("create or replace function public.autopilot_darf(p_domaene text, p_noetig int) returns boolean language sql as $$ select p_domaene = 'terrain' and p_noetig <= 4 $$");
+    await als("service", "select public.autopilot_terrain_1214_lauf($1::timestamptz) r", [um(50)]);
+    expect(await q("select art, stand from public.autopilot_terrain_1214_journal where ref = 'banc-niveau3'")).toEqual([{ art: "anforderung_schliessen", stand: "einspruch" }]);
+    await W.exec("drop function public.autopilot_darf(text, int)");
+    await q("update public.schichten set status = 'storniert' where block_index = 7");
   });
 });
 

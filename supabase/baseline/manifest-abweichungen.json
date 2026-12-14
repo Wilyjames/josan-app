@@ -5305,6 +5305,7 @@
       "funktion:autopilot_terrain_1214_grenze(p_name text, p_standard integer)",
       "funktion:autopilot_terrain_1214_heute()",
       "funktion:autopilot_terrain_1214_lauf(p_jetzt timestamp with time zone)",
+      "funktion:autopilot_terrain_1214_darf(p_noetig integer)",
       "funktion:autopilot_terrain_1214_regel(p_geste text)",
       "funktion:autopilot_terrain_1214_takt()",
       "index:autopilot_terrain_1214_journal_art_ref_key",
@@ -5316,6 +5317,7 @@
       "koerper:autopilot_terrain_1214_grenze(p_name text, p_standard integer)",
       "koerper:autopilot_terrain_1214_heute()",
       "koerper:autopilot_terrain_1214_lauf(p_jetzt timestamp with time zone)",
+      "koerper:autopilot_terrain_1214_darf(p_noetig integer)",
       "koerper:autopilot_terrain_1214_regel(p_geste text)",
       "koerper:autopilot_terrain_1214_takt()",
       "koerper:team_anforderung_auto_erinnern()",
@@ -5344,7 +5346,9 @@
       "funktion:autopilot_terrain_1214_ist_gf(p_uid uuid)",
       "koerper:autopilot_terrain_1214_ist_gf(p_uid uuid)",
       "funktion:autopilot_terrain_1214_meldung_gf_an()",
+      "funktion:autopilot_terrain_1214_meldung_gf_lesen()",
       "koerper:autopilot_terrain_1214_meldung_gf_an()",
+      "koerper:autopilot_terrain_1214_meldung_gf_lesen()",
       "funktion:autopilot_terrain_1214_meldung_gf_setzen(p_an boolean)",
       "koerper:autopilot_terrain_1214_meldung_gf_setzen(p_an boolean)"
     ]
