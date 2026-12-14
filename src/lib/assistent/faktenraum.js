@@ -1277,7 +1277,7 @@ export function grammatikErkennen(text, welt = null) {
 export function frageStellen(text, kontext = null, welt = null) {
   const leer = { erkannt: false, frage: null, spracheDerFrage: null, parameter: null,
     fehlend: [], praezisierung: null, refus: null, antwort: null };
-  if (!txt(text)) return { ...leer, refus: REFUS.leer }; { const kz = zielFuerText(text, SMART_KATALOG); const kw = kz ? wissenStellenFuerDomain(kz.domain, text, kontext, welt) : null; if (kw) return { ...leer, ...kw, verstanden: [] }; }   // Z1 14.12 josan:katalog_ziel_1214 : une question du catalogue va à SON lecteur (AUS : rien) const szenario = szenarioStellen(text, kontext, welt); if (szenario) return { ...leer, ...szenario };   // Z1 josan:voll_handeln_1213 : « Was wäre wenn <Profil> ausfällt / <Baustelle> stoppt » (une personne nommée reste à FACH.SIMULATION) ; AUS : null, rien ne change
+  if (!txt(text)) return { ...leer, refus: REFUS.leer }; { const kz = zielFuerText(text, SMART_KATALOG); const kw = kz ? wissenStellenFuerDomain(kz.domain, text, kontext, welt) : null; if (kw) return { ...leer, ...kw, verstanden: [] }; }   /* Z1 14.12 josan:katalog_ziel_1214 : une question du catalogue va à SON lecteur (AUS : rien) */ const szenario = szenarioStellen(text, kontext, welt); if (szenario) return { ...leer, ...szenario };   // Z1 josan:voll_handeln_1213 : « Was wäre wenn <Profil> ausfällt / <Baustelle> stoppt » (une personne nommée reste à FACH.SIMULATION) ; AUS : null, rien ne change
   //  K3/fn-assistent — COMPARER, SIMULER, AUFFÄLLIGKEITEN, SCHRITT FÜR SCHRITT.
   //  Des verbes étroits, jugés AVANT les motifs larges (une date dans
   //  « Vergleiche Oktober mit September » ne fait pas la journée). Lecture
