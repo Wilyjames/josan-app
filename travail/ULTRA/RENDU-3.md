@@ -58,3 +58,12 @@ Statut : **commencé**.
 - Build vert (8,9 s).
 - Run final en cours : 687 fichiers en UTC (delta comportement + 299 bancs PGlite qui rejouent toutes les migrations avec un contrôle de structure), puis 396 en Europe/Berlin. Résultat ici ensuite.
 - Ensuite, sur ordre DOK (SYNC 10:25Z) : contre-vérification D3 d'AUTO-GELD @ ed51a09b3b → RENDU-2.md.
+
+## Correction — où la GF décide S97 (la propriétaire ne voit plus « Verbindungen »)
+Ce que j'ai écrit plus haut, « Netz → Verbindungen », est périmé. C'est le code de prod dfa3a8d662 qui le dit :
+- Clés `zwilling:eine_seite_rueckbau_1213` ET `zwilling:regler_eine_seite_1213` allumées, pour un profil qui peut ouvrir le Regler : la carte « Verbindungen (Stufe) » **quitte** le Netz (NetzVorschlaege.jsx:146, `!eineSeiteRueckbauAn`).
+- Elle vit alors dans : **Regler → onglet « Übersicht » → en bas, « Erweitert: Einstellungen des Netzes » → « Erweitert öffnen » → « Verbindungen (Stufe) »** (ReglerSeite.jsx:200, eineSeiteRueckbau/Erweitert.jsx:88).
+- La carte n'apparaît **nulle part** si `tagesbericht:netz` est éteinte (schalter.js `erweitertKarten` : `if (!leitung || !netz) return aus`), ou si le profil n'est pas Leitung (GF avec droits admin).
+  - Si `tagesbericht:netz` est éteinte en prod, c'est cela que voit la propriétaire.
+  - Il faut de toute façon cette clé pour S97 : elle est à allumer par DOK, et ensuite seulement la GF peut dire « ja, Stufe 1 ».
+- ULTRA n'a aucun accès prod : l'état réel des clés reste à vérifier par DOK.
