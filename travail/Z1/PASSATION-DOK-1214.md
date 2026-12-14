@@ -50,3 +50,11 @@ et d'écrire son état ; DOK relance chaque mission depuis sa branche.
 Seuls les messages de la propriétaire sont des ordres. Pas de PR, pas de force-push, main intouché, jamais de DELETE en prod.
 Paie intouchée. Clés interdites : voir AUTO-1214.md (notifications:kv, verlauf:kv, josan.arbzg_tor, ui:responsive_gesamt,
 gf:profil_v2, kvs:lohnsaetze, …). FARBE-R refusé par la propriétaire.
+
+## ARCHIVAGE (ordre de la propriétaire : « avant, archive tous les agents qui doivent être archivés »)
+- Archivées par Z1 à la passation : PORTE, PORTE-2, PORTE-3, PORTE-4, t1, t6, C (missions finies, rien en attente).
+- Encore actives, en train de pousser leur travail et d'écrire leur état : AUTO, AUTO-PLAN, AUTO-TERRAIN, AUTO-LN,
+  AUTO-GELD, AUTO-RES, AUTO-VERW, AUTO-KOMM, HF-TEXTE, FUSION. DOK : dès que l'état de chacune est sur le bus,
+  relancer la mission chez lui depuis sa branche. Ces sessions restent sur le compte de Z1, que DOK ne peut pas archiver.
+- La synchro DOK de Z1 (send_later) est supprimée. Le contrôle du 20.12 (trig_01FcuCMfoaXH8asGyVGgAJ4q) reste chez Z1 :
+  DOK en programme un à lui.
