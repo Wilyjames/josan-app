@@ -110,3 +110,11 @@ Branche `z1/c-reste-1213` (tête 7da7a0a6fd), dossier `docs/z1-rapports/` :
 Textes de référence : `docs/ZWILLING-1213/KONZEPT-ZWILLING-1213.md`, `AUFTRAG-Z1-1213.md`, `KATALOG-1213.json` (branche
 `m3/zwilling-konzept-1213`) ; audits `docs/z1-audits/konzept-A-1213.md` et `konzept-B-1213.md`.
 Réponse aux 4 questions de DOK, liste RESTE/partiel élément par élément et constat zwilling_autonomie : `travail/Z1/REPONSE-DOK-1214.md`.
+
+## ZWILLING DU MITARBEITER (question de la propriétaire, 07:10Z)
+En prod, clés an : zwilling:raccord_7_1213 (bande + tiroir sur Heute MA, src/modules/zwillingRegler/raccord7/MaZwilling.jsx),
+ma:zwilling_einfach_1213 (version simple), zwilling:modul_verhalten_1213 (Fahrgemeinschaft recompose, une prochaine action).
+NIVEAU : LECTURE SEULE — aucun bouton n'écrit, rien ne part seul côté terrain.
+À FAIRE : (1) capture du Heute MA en prod à 390 (non contrôlé par Z1 le 14.12 : l'inventaire écrans a couvert GF,
+Teamleiter, Einsatzleitung) ; (2) poser AUTO-TERRAIN lot 1 (z1/auto-terrain-1214 8d6281d354, Anforderungen sans réponse) ;
+(3) lot 2 : Absage/Problem → un profil, check-in manquant, Ist-Zeit non saisie, Anträge non-paie, carte « automatisch ».
