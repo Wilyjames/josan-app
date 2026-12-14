@@ -72,7 +72,8 @@ export default function ProjektDokumentation({ projekt, weeks = [], nachtraege =
   const K = kwAusSchluessel(kw);
   const schluessel = bst && K ? `${bst.id}|${K.kw}` : "";
 
-  const dq = useQuery({ queryKey: [...PROJEKT_DOKU_QK, projekt.id], queryFn: () => projektDokuRepository.lesen(projekt.id), retry: false });
+  const pid = (projekt && projekt.id) || "";   // sans projet (montage nu) : rien lu, rien ne tombe
+  const dq = useQuery({ queryKey: [...PROJEKT_DOKU_QK, pid], queryFn: () => projektDokuRepository.lesen(pid), enabled: !!pid, retry: false });
   const hq = useQuery({ queryKey: ["projekte", "doku-1214-hinweise"], queryFn: () => sicher(() => sGet("state:hinweise", {}), {}), staleTime: 30000 });
   const lq = useQuery({ queryKey: ["projekte", "doku-1214-ln"], queryFn: () => sicher(() => sGet("state:ln", {}), null), staleTime: 30000 });
   const bq = useQuery({ queryKey: ["projekte", "doku-1214-btb", K && K.kw], enabled: !!K,
@@ -92,12 +93,12 @@ export default function ProjektDokumentation({ projekt, weeks = [], nachtraege =
   const bearbeitbar = rechte.erzeugen && !ansicht.eingefroren && !!I;
   const setE = (patch) => setEntwurf((alt) => ({ ...alt, [schluessel]: { anmerkungen: (I && I.ergaenzung.anmerkungen) || "", anweisungen: (I && I.ergaenzung.anweisungen) || "", zonen, ...(alt[schluessel] || {}), ...patch } }));
 
-  const neuLaden = () => qc.invalidateQueries({ queryKey: [...PROJEKT_DOKU_QK, projekt.id] });
+  const neuLaden = () => qc.invalidateQueries({ queryKey: [...PROJEKT_DOKU_QK, pid] });
   async function speichern() {
     if (!I || laeuft) return;
     setLaeuft(true);
     try {
-      await projektDokuRepository.speichern({ projektId: projekt.id, baustelle: bst.id, kw: K.kw, inhalt: I, zonen: zonenNorm(zonen),
+      await projektDokuRepository.speichern({ projektId: pid, baustelle: bst.id, kw: K.kw, inhalt: I, zonen: zonenNorm(zonen),
         id: imNeu ? null : (stand.lebend && stand.lebend.id) || null, ersetzt: imNeu ? stand.lebend && stand.lebend.id : null, grund: imNeu ? neu[schluessel].grund : null });
       setEntwurf((alt) => { const n = { ...alt }; delete n[schluessel]; return n; });
       setNeu((alt) => { const n = { ...alt }; delete n[schluessel]; return n; });
