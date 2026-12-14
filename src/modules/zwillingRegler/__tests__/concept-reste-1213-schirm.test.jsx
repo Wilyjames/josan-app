@@ -152,7 +152,8 @@ describe("⑤ la matrice du Regler", () => {
     expect(html.match(/data-anker="zwilling.regler.ziele"/g)).toHaveLength(2);
     const t = text(html);
     expect(t).toContain("LN der Woche spätestens 3 Werktage danach versendet");
-    expect(t.match(/Startwerte Kap. 11/g)).toHaveLength(2);   // une fois par carte, pas par objectif
+    expect(t.match(/Startwerte, solange die Leitung nichts festgelegt hat/g)).toHaveLength(2);   // une fois par carte, pas par objectif — ULTRA HOTFIX 14.12 : texte sans « Kap. 11 » (jargon du concept)
+    expect(t).not.toMatch(/Kap\. ?11|Kapitel 11|Fiche/);
     expect(t).toContain("Keine fehlende AU nach 3 Tagen");
     expect(t).toContain("noch nicht messbar");
     expect(t).toContain("Totzeit · Schicht → Leistungsnachweis eingegangen: 43 Std.");
