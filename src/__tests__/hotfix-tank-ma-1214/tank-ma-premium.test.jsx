@@ -31,7 +31,8 @@ vi.mock("../../lib/schalterKarte.js", async (orig) => ({ ...(await orig()), scha
 vi.mock("../../data/backendFlag.js", async (orig) => ({ ...(await orig()), readFromKarte: () => KARTE }));
 
 import TankMa from "../../modules/maB3/TankMa.jsx";
-import { tankPremiumAn, tankPremiumAttr, TANK_PREMIUM_SCHALTER } from "../../modules/maB3/tankPremium1214.jsx";
+import TankBlattKonto from "../../modules/maB3/TankBlattKonto.jsx";
+import { tankPremiumAn, tankPremiumAttr, TANK_PREMIUM_SCHALTER, TANK_GUTHABEN_SATZ } from "../../modules/maB3/tankPremium1214.jsx";
 
 const MA = "ma-99";
 const A = (extra) => ({ id: "ka-1", nummer: "KA-201", maId: MA, name: "Testperson", hinRueck: true, besonderheit: false, createdAt: "2026-10-17T16:00:00Z", schichtInfo: { baustelle: "Baustelle Nord", datum: "17.10.2026", uhrzeit: "18:00-06:00" }, kmBerechnet: 25.8, ...extra });
@@ -101,6 +102,29 @@ describe("hotfix:tank_ma_premium_1214", () => {
       expect(html("minus", AN)).toContain("\u22123,20");
     } finally { delete FAELLE.minus; }
     expect(html("saldo", AN)).toContain("12,40");
+  });
+
+  it("⑥ la feuille « Mein Konto » (H3) : AUS/AN × solde < 0, 0, > 0 — la phrase vient du parent, sinon celle d'hier", () => {
+    const satz = (saldo, an) => {
+      const prop = an && saldo > 0 ? TANK_GUTHABEN_SATZ : null;   // l'expression que TankMa passe (vérifiée dans sa source ci-dessous)
+      const h = renderToStaticMarkup(<TankBlattKonto saldo={saldo} bewegungen={[]} lohnabzuege={[]} {...(an ? { saldoSatz: prop } : {})} />);
+      return /<div class="mx-tkk big"><b[^>]*>[^<]*<\/b><span>([^<]*)<\/span>/.exec(h)[1];
+    };
+    const ALT_MINUS = "Offene Differenz — wird mit der nächsten Freigabe verrechnet, sobald freigeschaltet.";
+    expect(satz(-3.2, false)).toBe(ALT_MINUS);
+    expect(satz(0, false)).toBe("Kein offener Betrag.");
+    expect(satz(12.4, false), "AUS : la phrase d'hier même > 0").toBe("Kein offener Betrag.");
+    expect(satz(-3.2, true)).toBe(ALT_MINUS);
+    expect(satz(0, true)).toBe("Kein offener Betrag.");
+    expect(satz(12.4, true)).toBe(TANK_GUTHABEN_SATZ);
+    // AUS à l'octet : sans prop, le même balisage qu'avec saldoSatz absent d'hier
+    expect(renderToStaticMarkup(<TankBlattKonto saldo={12.4} bewegungen={[]} lohnabzuege={[]} />))
+      .toBe(renderToStaticMarkup(<TankBlattKonto saldo={12.4} bewegungen={[]} lohnabzuege={[]} saldoSatz={null} />));
+    const src = fs.readFileSync(path.join(process.cwd(), "src/modules/maB3/TankMa.jsx"), "utf8");
+    expect(src).toContain("saldoSatz={P && u.saldo > 0 ? TANK_GUTHABEN_SATZ : null}");
+    const k = fs.readFileSync(path.join(process.cwd(), "src/modules/maB3/TankBlattKonto.jsx"), "utf8");
+    expect(k.split("\n").length - 1, "aucune ligne ajoutée").toBe(96);
+    expect(k.split("\n")[2]).toContain("converti à la main depuis c009632a0d ; ne pas régénérer");
   });
 
   it("③ les quatre cas : montants, statuts et motifs identiques AUS / AN (affichage seul)", () => {
