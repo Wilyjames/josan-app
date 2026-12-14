@@ -168,7 +168,7 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
                     <span className="zls-zahl"><b>{g.gemessen ? std(g.offen > 0 ? g.ist : g.wirksam) : "—"}</b>
                       <small>{!g.gemessen ? tt("nicht gemessen") : g.geschaetzt ? tt("geschätzt") : s && g.nr > 1 ? `${tt("Soll")} ${anteil(s.wert)}` : basis ? anteil(g.wirksam / basis) : ""}</small></span>
                   </button>
-                  {auf ? <GliedDetail g={g} s={s} basis={basis} verl={verlusteJeGlied(g.nr, einsaetze, faelle, gemessen)} darf={darf} P={P} neu={neu} hist={daten && daten.historie ? daten.historie.zeilen : []} /> : null}
+                  {auf ? <GliedDetail g={g} s={s} basis={basis} verl={verlusteJeGlied(g.nr, einsaetze, faelle, gemessen)} darf={darf} P={P} neu={neu} hist={daten && daten.historie ? daten.historie.zeilen : []} /> : null}{auf && leitstandResteAn() ? <PremiumDrill g={g} daten={daten} faelle={faelle} heute={heute} von={r.fenster ? r.fenster.montag : ""} wahr={!!daten.wahr} jetzt={jetzt} onGehZu={onGehZu} /> : null}
                 </li>
               );
             })}
@@ -229,7 +229,8 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
           </section>
         </div>
       </div>
-    </Huelle>
+    {leitstandResteAn() ? <PremiumSeite daten={daten} heute={heute} von={r.fenster ? r.fenster.montag : ""} wahr={!!daten.wahr} jetzt={jetzt} /> : null}</Huelle>
   );
 }
 import { RegelSchleife } from "../q1Konzept/RegelSchleife.jsx";   // Q1 #3 (zwilling:q1_konzept_1213)
+import { leitstandResteAn } from "./resteSchalter.js"; import { PremiumDrill, PremiumSeite } from "../conceptReste/PremiumReste.jsx";
