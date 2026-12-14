@@ -72,6 +72,8 @@ const STYLE_MA = lesen("src/modules/ma-profil/profilStil.js") + lesen("src/modul
   // T51 (12.11, M1.ba-14) : les feuilles du Nachtrag-Tracker, importées par leurs composants (TrackerCockpit.jsx & co. `import "./tracker.css"`,
   // TrackerLoseVergleich.jsx `import "./trackerLoseVergleich.css"`) — Vite les pose au chargement du module, donc absentes de `css`.
   + lesen("src/modules/projekte/components/tracker.css") + lesen("src/modules/projekte/components/trackerLoseVergleich.css")
+  // DOK (14.12, projekte:dokumentation_1214) : la feuille de l'onglet « Dokumentation », importée par ProjektDokumentation.jsx (`import "./projektDoku.css"`) — absente de `css`.
+  + lesen("src/modules/projekte/components/projektDoku.css")
   + lesen("src/modules/projektierung/projektierung.css") + lesen("src/modules/material/components/verlustHint.css")   // M9 (29.11) : verlustHint.css, importée par VerlustMelden (complément du libellé Baustelle)
   // HF 20.11 (planung:vertrag_kontingent_durchgehend_1120) : la feuille de l'écran « Planung nach Vertrag » et du panneau de la pastille,
   // posée en <style> par stilEinsetzen() (modules/stammdaten/planungNachVertragStil.js, appelée par PlanungNachVertrag.jsx) — absente de `css`.

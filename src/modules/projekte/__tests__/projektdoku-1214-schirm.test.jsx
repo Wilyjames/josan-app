@@ -66,7 +66,7 @@ describe("DOK 1214 · l'écran Dokumentation", () => {
     expect(html).toContain("Gespeichert Erfunden");
     expect(html).toContain("7,5 h");
     expect(html).toContain("Unterschrieben · eingefroren seit 14.12.2026, 09:00");
-    expect(html).toContain("Kai Erfunden · Teamleiter");
+    expect(html).toContain("Kai Erfunden"); expect(html).toContain("Teamleiter · 14.12.2026, 09:00");
     expect(html).toContain("Neu erstellen");
     expect(html).toContain("Frühere Fassungen");
     expect(html).toContain("Plan korrigiert (erfunden)");

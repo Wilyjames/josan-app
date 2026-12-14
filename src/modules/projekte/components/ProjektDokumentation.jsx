@@ -17,7 +17,7 @@ import { rechtOderStandard } from "../../../lib/rechteSpeicher.js";
 import SignaturPad from "../../../components/SignaturPad.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
-import { LOGO_GOLD } from "../../../lib/export/brand.js";
+import { LOGO, LOGO_GOLD } from "../../../lib/export/brand.js";
 import {
   baustellenDesProjekts, dokuInhalt, dokuAnsicht, dokuStand, dokuGabarit, dokuDokument, zonenNorm, zustandWort,
   kwVon, kwVorwoche, kwAusSchluessel, deDatum, deZeit, dokuRechte, LEER_TEXT, MAX_ZONEN, ZONEN_STANDARD,
@@ -28,25 +28,30 @@ import "./projektDoku.css";
 const sicher = async (f, ersatz) => { try { return await f(); } catch { return ersatz; } };
 const stundenDe = (h) => `${String(Math.round((+h || 0) * 100) / 100).replace(".", ",")} h`;
 
-function Rubrik({ titel, anzahl, children, id }) {
+function Rubrik({ nr, titel, anzahl, children, id }) {
   return (
     <section className="pd-rubrik" data-pd-rubrik={id} aria-label={tt(titel)}>
-      <h4 className="pd-rubrik-t"><span>{tt(titel)}</span>{anzahl != null && <span className="pd-zahl">{anzahl}</span>}</h4>
+      <h4 className="pd-rubrik-t">{nr && <span className="pd-nr">{nr}</span>}<span>{tt(titel)}</span>{anzahl != null && <span className="pd-zahl">{anzahl}</span>}</h4>
       {children}
     </section>
   );
 }
 const Leer = () => <p className="pd-leer">{tt(LEER_TEXT)}</p>;
 
-/** Une table de lecture : en colonnes dès qu'il y a la place, en fiches au téléphone (aucun débordement). */
+/** Une table de lecture : en colonnes dès qu'il y a la place ; au téléphone, une fiche compacte (le texte principal
+ *  en tête, le reste en une ligne) — aucun débordement horizontal. */
 function Liste({ spalten, zeilen, id }) {
   if (!zeilen.length) return <Leer />;
   return (
     <div className="pd-liste" role="table" data-pd-liste={id} style={{ "--pd-spalten": spalten.map((s) => `minmax(0,${s.gewicht || 1}fr)`).join(" ") }}>
-      <div className="pd-kopf" role="row">{spalten.map((s) => <span key={s.feld} role="columnheader">{tt(s.label)}</span>)}</div>
+      <div className="pd-kopf" role="row">{spalten.map((s) => <span key={s.feld} role="columnheader" className={s.rechts ? "pd-r" : ""}>{tt(s.label)}</span>)}</div>
       {zeilen.map((z, i) => (
-        <div className="pd-zeile" role="row" key={i}>
-          {spalten.map((s) => <span key={s.feld} role="cell" data-label={tt(s.label)} className={s.rechts ? "pd-r" : ""}>{z[s.feld] == null || z[s.feld] === "" ? "—" : z[s.feld]}</span>)}
+        <div className={`pd-zeile${z.kritisch ? " pd-kritisch" : ""}`} role="row" key={i}>
+          {spalten.map((s) => {
+            const v = z[s.feld] == null || z[s.feld] === "" ? "—" : z[s.feld];
+            const kl = [s.haupt ? "pd-h" : "", s.rechts ? "pd-r" : "", s.marke ? `pd-marke${z.gut ? " pd-marke-gut" : ""}` : ""].filter(Boolean).join(" ");
+            return <span key={s.feld} role="cell" className={kl || undefined}>{s.marke ? <i>{v}</i> : v}</span>;
+          })}
         </div>
       ))}
     </div>
@@ -125,140 +130,189 @@ export default function ProjektDokumentation({ projekt, weeks = [], nachtraege =
     } catch { melde(tt("Das PDF konnte nicht erstellt werden."), "err"); }
   }
 
-  if (!baustellen.length) {
-    return (
-      <section className="sec pd" data-testid="projekt-dokumentation" data-anker="projekte.dokumentation">
-        <div className="sec-h"><span className="sec-t">{tt("Dokumentation")}</span></div>
-        <div className="sec-b"><p className="hint">{tt("Für dieses Projekt ist noch keine Baustelle im Plan zugeordnet.")}</p></div>
-      </section>
-    );
-  }
-  const signiertZonen = new Map(((lebend && lebend.unterschriften) || []).map((s) => [s.zone, s]));
   const kwListe = kwWahl.some((x) => x.kw === (K && K.kw)) || !K ? kwWahl : [K, ...kwWahl];
-
-  return (
-    <section className="sec pd" data-testid="projekt-dokumentation" data-anker="projekte.dokumentation">
-      <div className="sec-h"><span className="sec-t">{tt("Dokumentation")}</span><span className="fns">{tt("Wöchentlich je Baustelle · aus dem aktuellen Plan")}</span></div>
-      <div className="sec-b pd-b">
-        <div className="pd-reiter" role="tablist" aria-label={tt("Baustellen")} data-testid="pd-baustellen">
-          {baustellen.map((b) => (
-            <button key={b.id} type="button" role="tab" aria-selected={bst && bst.id === b.id} className={bst && bst.id === b.id ? "on" : ""}
-              data-testid={`pd-bst-${b.id}`} onClick={() => { setBstId(b.id); setSigniert(null); }}>{b.titel}</button>
-          ))}
+  const kopf = (
+    <header className="pd-hero" data-testid="pd-hero">
+      <div className="pd-hero-zeile">
+        <div className="pd-hero-t">
+          <span className="pd-eyebrow">{tt("Projekt-Dokumentation")}</span>
+          <h3 className="pd-hero-titel">{tt("Wochenbericht je Baustelle")}</h3>
+          <span className="pd-hero-unter">{tt("Aus dem aktuellen Stand der Planung · unterschrieben von der Baustellenkoordination")}</span>
         </div>
-        <div className="pd-werkzeug">
-          <label className="pd-feld pd-kw"><span>{tt("Kalenderwoche")}</span>
+        {baustellen.length > 0 && (
+          <label className="pd-kw"><span>{tt("Kalenderwoche")}</span>
             <JosanWahl className="inp" aria-label={tt("Kalenderwoche")} value={K ? K.kw : ""} lesen onChange={(ev) => { setKw(ev.target.value); setSigniert(null); }} data-testid="pd-kw">
               {kwListe.map((x) => <option key={x.kw} value={x.kw}>{`${x.label} · ${x.zeitraum}${vorwoche && x.kw === vorwoche.kw ? ` · ${tt("letzte Woche")}` : ""}`}</option>)}
             </JosanWahl>
           </label>
-          {rechte.erzeugen && !lebend && !erzeugt[schluessel] && (
-            <button type="button" className="btn-dark" data-testid="pd-erzeugen" onClick={() => setErzeugt((a) => ({ ...a, [schluessel]: new Date().toISOString() }))}>
-              <LinienIcon name="doc" size={16} />{tt("Dokumentation erzeugen")}
-            </button>
-          )}
+        )}
+      </div>
+      {baustellen.length > 0 && (
+        <div className="pd-reiter" role="tablist" aria-label={tt("Baustellen")} data-testid="pd-baustellen">
+          {baustellen.map((b) => {
+            const st = dokuStand(dq.data, { baustelle: b.id, kw: K && K.kw }).lebend;
+            return (
+              <button key={b.id} type="button" role="tab" aria-selected={bst && bst.id === b.id} className={bst && bst.id === b.id ? "on" : ""}
+                data-testid={`pd-bst-${b.id}`} onClick={() => { setBstId(b.id); setSigniert(null); }}>
+                <span className="pd-reiter-t">{b.titel}</span>
+                <span className={`pd-punkt pd-punkt-${st ? st.zustand : "offen"}`} aria-hidden="true" />
+                <span className="pd-reiter-s">{st ? tt(st.zustand === "unterschrieben" ? "unterschrieben" : (st.unterschriften || []).length ? "teilweise unterschrieben" : "gespeichert") : tt("offen")}</span>
+              </button>
+            );
+          })}
         </div>
+      )}
+    </header>
+  );
 
-        {dq.isError && <p className="hint pd-warn" role="alert">{tt(fehlerFuerSchirm(dq.error))}</p>}
+  if (!baustellen.length) {
+    return (
+      <section className="sec pd" data-testid="projekt-dokumentation" data-anker="projekte.dokumentation">
+        {kopf}
+        <div className="sec-b pd-b"><div className="pd-leerkarte"><LinienIcon name="baustelle" size={28} /><p>{tt("Für dieses Projekt ist noch keine Baustelle im Plan zugeordnet.")}</p></div></div>
+      </section>
+    );
+  }
+  const signiertZonen = new Map(((lebend && lebend.unterschriften) || []).map((s) => [s.zone, s]));
+  const zustand = lebend ? lebend.zustand : "vorschau";
+  const tageGruppen = [];
+  for (const p of I ? I.personal : []) {
+    let g = tageGruppen[tageGruppen.length - 1];
+    if (!g || g.datum !== p.datum) { g = { datum: p.datum, tag: p.tag, zeilen: [], stunden: 0, namen: new Set() }; tageGruppen.push(g); }
+    g.zeilen.push(p); g.stunden += p.stunden; g.namen.add(p.name);
+  }
+  let nr = 0; const n = () => String(++nr).padStart(2, "0");
+
+  return (
+    <section className="sec pd" data-testid="projekt-dokumentation" data-anker="projekte.dokumentation">
+      {kopf}
+      <div className="sec-b pd-b">
+        {dq.isError && <p className="pd-hinweis pd-warn" role="alert">{tt(fehlerFuerSchirm(dq.error))}</p>}
         {!I && !dq.isLoading && (
-          <p className="hint" data-testid="pd-noch-nichts">{rechte.erzeugen
-            ? tt("Noch keine Dokumentation für diese Woche. „Dokumentation erzeugen“ erstellt sie aus dem aktuellen Stand der Planung — z. B. montags nach dem Versand des Leistungsnachweises.")
-            : tt("Noch keine Dokumentation für diese Woche.")}</p>
+          <div className="pd-leerkarte" data-testid="pd-noch-nichts">
+            <LinienIcon name="doc" size={28} />
+            <p className="pd-leer-titel">{bst ? bst.titel : ""} · {K ? `${K.label} · ${K.zeitraum}` : ""}</p>
+            <p>{rechte.erzeugen
+              ? tt("Noch keine Dokumentation für diese Woche. „Dokumentation erzeugen“ erstellt sie aus dem aktuellen Stand der Planung — z. B. montags nach dem Versand des Leistungsnachweises.")
+              : tt("Noch keine Dokumentation für diese Woche.")}</p>
+            {rechte.erzeugen && (
+              <button type="button" className="btn-dark pd-gold-knopf" data-testid="pd-erzeugen" onClick={() => setErzeugt((a) => ({ ...a, [schluessel]: new Date().toISOString() }))}>
+                <LinienIcon name="doc" size={16} />{tt("Dokumentation erzeugen")}
+              </button>
+            )}
+          </div>
         )}
 
         {I && (
-          <article className="pd-blatt" data-testid="pd-blatt" data-zustand={lebend ? lebend.zustand : "vorschau"}>
-            <header className="pd-band">
-              <img className="pd-logo" src={LOGO_GOLD} alt="Josan GmbH" />
-              <div className="pd-band-t">
-                <span className="pd-ueber">{tt("Projekt-Dokumentation")} · {I.kw.label}</span>
-                <span className="pd-titel">{I.baustelle.titel}</span>
-                <span className="pd-unter">{I.projekt.titel}{I.projekt.kunde ? ` · ${I.projekt.kunde}` : ""} · {I.kw.zeitraum}</span>
+          <article className="pd-blatt" data-testid="pd-blatt" data-zustand={zustand}>
+            <header className="pd-brief">
+              <img className="pd-logo pd-logo-hell" src={LOGO} alt="Josan GmbH" />
+              <img className="pd-logo pd-logo-dunkel" src={LOGO_GOLD} alt="" aria-hidden="true" />
+              <div className="pd-brief-t">
+                <span className="pd-eyebrow">{tt("Wochenbericht")} · {I.kw.label}</span>
+                <h4 className="pd-brief-titel">{I.baustelle.titel}</h4>
+                <span className="pd-brief-unter">{I.projekt.titel}{I.projekt.kunde ? ` · ${I.projekt.kunde}` : ""}</span>
               </div>
-              <span className={`pd-status pd-status-${lebend ? lebend.zustand : "vorschau"}`} data-testid="pd-status">{tt(zustandWort(lebend))}</span>
+              <span className={`pd-status pd-status-${zustand}`} data-testid="pd-status"><span className="pd-punkt" aria-hidden="true" />{tt(zustandWort(lebend))}</span>
             </header>
-            <div className="pd-meta">
-              <span><b>{tt("Projekt-Nr.")}</b> {I.baustelle.projektNr || I.projekt.pnr || "—"}</span>
-              <span><b>{tt("Ort")}</b> {I.baustelle.ort || "—"}</span>
-              <span><b>{tt("Stand der Planung")}</b> {I.stand ? deZeit(I.stand) : "—"}</span>
-              {lebend && lebend.fassung > 1 && <span><b>{tt("Fassung")}</b> {lebend.fassung}</span>}
-            </div>
+            <dl className="pd-meta">
+              <div><dt>{tt("Zeitraum")}</dt><dd>{I.kw.zeitraum}</dd></div>
+              <div><dt>{tt("Projekt-Nr.")}</dt><dd>{I.baustelle.projektNr || I.projekt.pnr || "—"}</dd></div>
+              <div><dt>{tt("Ort")}</dt><dd>{I.baustelle.ort || "—"}</dd></div>
+              <div><dt>{tt("Stand der Planung")}</dt><dd>{I.stand ? deZeit(I.stand) : "—"}{lebend && lebend.fassung > 1 ? ` · ${tt("Fassung")} ${lebend.fassung}` : ""}</dd></div>
+            </dl>
             {ansicht.veraltet && <p className="pd-hinweis pd-warn" role="status" data-testid="pd-veraltet">{tt("Der Plan hat sich seit dem Speichern geändert. Die Vorschau zeigt den aktuellen Stand — bitte erneut speichern, bevor unterschrieben wird.")}</p>}
-            {ansicht.eingefroren && <p className="pd-hinweis" role="status" data-testid="pd-eingefroren">{tt("Unterschrieben — der Inhalt ist eingefroren und folgt dem Plan nicht mehr.")}</p>}
+            {ansicht.eingefroren && <p className="pd-hinweis" role="status" data-testid="pd-eingefroren"><LinienIcon name="info" size={14} />{tt("Unterschrieben — der Inhalt ist eingefroren und folgt dem Plan nicht mehr.")}</p>}
 
             <div className="pd-kacheln" data-testid="pd-summe">
               <div><span>{tt("Personen")}</span><b>{I.summe.personen}</b></div>
               <div><span>{tt("Schichten")}</span><b>{I.summe.schichten}</b></div>
-              <div><span>{tt("Stunden (Plan, netto)")}</span><b>{stundenDe(I.summe.stunden)}</b></div>
+              <div><span>{tt("Stunden · Plan, netto")}</span><b>{stundenDe(I.summe.stunden)}</b></div>
+              <div><span>{tt("Abweichungen")}</span><b>{I.abweichungen.length}</b></div>
             </div>
-            {I.summe.jeFunktion.length > 0 && <p className="pd-funktionen">{I.summe.jeFunktion.map((f) => `${f.funktion}: ${stundenDe(f.stunden)}`).join(" · ")}</p>}
+            {I.summe.jeFunktion.length > 0 && <div className="pd-chips" aria-label={tt("Stunden je Funktion")}>{I.summe.jeFunktion.map((f) => <span key={f.funktion} className="pd-chip"><b>{f.funktion}</b>{stundenDe(f.stunden)}</span>)}</div>}
 
-            <Rubrik titel="Personal" anzahl={I.personal.length} id="personal">
-              <Liste id="personal" spalten={[{ feld: "datum", label: "Datum", gewicht: 1.3 }, { feld: "name", label: "Name", gewicht: 2.2 }, { feld: "funktion", label: "Funktion", gewicht: 1.6 },
-                { feld: "zeit", label: "Zeit", gewicht: 1.4 }, { feld: "std", label: "Std.", gewicht: 0.8, rechts: true }, { feld: "stand", label: "Stand", gewicht: 1.2 }]}
-              zeilen={I.personal.map((p) => ({ datum: `${p.tag} ${deDatum(p.datum)}`, name: p.name, funktion: p.funktion, zeit: p.von && p.bis ? `${p.von}–${p.bis}` : "", std: stundenDe(p.stunden), stand: tt(p.stand) }))} />
+            <Rubrik nr={n()} titel="Personal" anzahl={I.personal.length} id="personal">
+              {!tageGruppen.length ? <Leer /> : (
+                <div className="pd-tage" data-pd-liste="personal">
+                  {tageGruppen.map((g) => (
+                    <div className="pd-tag" key={g.datum}>
+                      <div className="pd-tag-kopf"><b>{TAG_LANG[g.tag] || g.tag}</b><span>{deDatum(g.datum)}</span><span className="pd-tag-summe">{g.namen.size} {tt(g.namen.size === 1 ? "Person" : "Personen")} · {stundenDe(g.stunden)}</span></div>
+                      {g.zeilen.map((p, i) => (
+                        <div className="pd-person" key={i}>
+                          <span className="pd-person-name">{p.name}</span>
+                          <span className="pd-chip pd-chip-klein">{p.funktion || "—"}</span>
+                          <span className="pd-person-zeit">{p.von && p.bis ? `${p.von}–${p.bis}` : "—"}</span>
+                          <span className="pd-person-std">{stundenDe(p.stunden)}</span>
+                          <span className={`pd-person-stand pd-stand-${p.stand.replace(/[^a-zäöü]/g, "")}`}>{tt(p.stand)}</span>
+                        </div>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              )}
             </Rubrik>
-            <Rubrik titel="Anmerkungen" anzahl={I.anmerkungen.length} id="anmerkungen">
-              <Liste id="anmerkungen" spalten={[{ feld: "datum", label: "Datum", gewicht: 1 }, { feld: "text", label: "Anmerkung", gewicht: 4 }, { feld: "von", label: "Von", gewicht: 1.4 }]}
+            <Rubrik nr={n()} titel="Anmerkungen" anzahl={I.anmerkungen.length} id="anmerkungen">
+              <Liste id="anmerkungen" spalten={[{ feld: "datum", label: "Datum", gewicht: 1 }, { feld: "text", label: "Anmerkung", gewicht: 4, haupt: true }, { feld: "von", label: "Von", gewicht: 1.4 }]}
                 zeilen={I.anmerkungen.map((x) => ({ datum: deDatum(x.datum), text: x.text, von: x.von }))} />
-              {bearbeitbar ? <label className="pd-feld"><span>{tt("Ergänzung (Anmerkungen)")}</span>
-                <textarea className="inp" rows={3} maxLength={4000} value={(e && e.anmerkungen) ?? I.ergaenzung.anmerkungen} data-testid="pd-erg-anmerkungen" onChange={(ev) => setE({ anmerkungen: ev.target.value })} /></label>
-                : I.ergaenzung.anmerkungen && <p className="pd-ergaenzung"><b>{tt("Ergänzung")}:</b> {I.ergaenzung.anmerkungen}</p>}
+              {bearbeitbar ? <label className="pd-feld pd-ergaenzen"><span>{tt("Ergänzung (Anmerkungen)")}</span>
+                <textarea className="inp" rows={3} maxLength={4000} placeholder={tt("Was der Plan nicht weiß — z. B. Abnahmen, Besuche, Besonderheiten")} value={(e && e.anmerkungen) ?? I.ergaenzung.anmerkungen} data-testid="pd-erg-anmerkungen" onChange={(ev) => setE({ anmerkungen: ev.target.value })} /></label>
+                : I.ergaenzung.anmerkungen && <p className="pd-ergaenzung"><b>{tt("Ergänzung")}</b>{I.ergaenzung.anmerkungen}</p>}
             </Rubrik>
-            <Rubrik titel="Anweisungen" anzahl={I.anweisungen.length} id="anweisungen">
-              <Liste id="anweisungen" spalten={[{ feld: "datum", label: "Datum", gewicht: 1 }, { feld: "art", label: "Art", gewicht: 1.5 }, { feld: "text", label: "Anweisung", gewicht: 4 }]}
-                zeilen={I.anweisungen.map((x) => ({ datum: deDatum(x.datum), art: tt(x.art), text: x.text }))} />
-              {bearbeitbar ? <label className="pd-feld"><span>{tt("Ergänzung (Anweisungen)")}</span>
-                <textarea className="inp" rows={3} maxLength={4000} value={(e && e.anweisungen) ?? I.ergaenzung.anweisungen} data-testid="pd-erg-anweisungen" onChange={(ev) => setE({ anweisungen: ev.target.value })} /></label>
-                : I.ergaenzung.anweisungen && <p className="pd-ergaenzung"><b>{tt("Ergänzung")}:</b> {I.ergaenzung.anweisungen}</p>}
+            <Rubrik nr={n()} titel="Anweisungen" anzahl={I.anweisungen.length} id="anweisungen">
+              <Liste id="anweisungen" spalten={[{ feld: "datum", label: "Datum", gewicht: 1 }, { feld: "art", label: "Art", gewicht: 1.5, marke: true }, { feld: "text", label: "Anweisung", gewicht: 4, haupt: true }]}
+                zeilen={I.anweisungen.map((x) => ({ datum: deDatum(x.datum), art: tt(x.art), text: x.text, kritisch: /kritisch/.test(x.art) }))} />
+              {bearbeitbar ? <label className="pd-feld pd-ergaenzen"><span>{tt("Ergänzung (Anweisungen)")}</span>
+                <textarea className="inp" rows={3} maxLength={4000} placeholder={tt("Anweisungen für die Baustelle, die nicht im Plan stehen")} value={(e && e.anweisungen) ?? I.ergaenzung.anweisungen} data-testid="pd-erg-anweisungen" onChange={(ev) => setE({ anweisungen: ev.target.value })} /></label>
+                : I.ergaenzung.anweisungen && <p className="pd-ergaenzung"><b>{tt("Ergänzung")}</b>{I.ergaenzung.anweisungen}</p>}
             </Rubrik>
-            <Rubrik titel="Material" anzahl={I.material.length} id="material">
-              <Liste id="material" spalten={[{ feld: "name", label: "Material", gewicht: 2 }, { feld: "menge", label: "Menge", gewicht: 0.8, rechts: true }, { feld: "einheit", label: "Einheit", gewicht: 0.8 }, { feld: "tage", label: "Tage", gewicht: 2 }]}
-                zeilen={I.material.map((m) => ({ ...m, menge: String(m.menge).replace(".", ",") }))} />
+            <Rubrik nr={n()} titel="Material" anzahl={I.material.length} id="material">
+              <Liste id="material" spalten={[{ feld: "name", label: "Material", gewicht: 2, haupt: true }, { feld: "menge", label: "Menge", gewicht: 1, rechts: true }, { feld: "tage", label: "Tage", gewicht: 2 }]}
+                zeilen={I.material.map((m) => ({ name: m.name, menge: `${String(m.menge).replace(".", ",")} ${m.einheit || ""}`.trim(), tage: m.tage }))} />
             </Rubrik>
-            <Rubrik titel="Bautagebuch" anzahl={I.bautagebuch.length} id="bautagebuch">
-              <Liste id="bautagebuch" spalten={[{ feld: "datum", label: "Datum", gewicht: 1 }, { feld: "text", label: "Eintrag", gewicht: 5 }]} zeilen={I.bautagebuch.map((x) => ({ datum: deDatum(x.datum), text: x.text }))} />
+            <Rubrik nr={n()} titel="Bautagebuch" anzahl={I.bautagebuch.length} id="bautagebuch">
+              <Liste id="bautagebuch" spalten={[{ feld: "datum", label: "Datum", gewicht: 1 }, { feld: "text", label: "Eintrag", gewicht: 5, haupt: true }]} zeilen={I.bautagebuch.map((x) => ({ datum: deDatum(x.datum), text: x.text }))} />
             </Rubrik>
-            <Rubrik titel="Leistungsnachweise" anzahl={I.leistungsnachweise.length} id="ln">
-              <Liste id="ln" spalten={[{ feld: "datum", label: "Datum", gewicht: 1 }, { feld: "schicht", label: "Schicht", gewicht: 3 }, { feld: "stand", label: "Stand", gewicht: 1.4 }]}
-                zeilen={I.leistungsnachweise.map((x) => ({ datum: `${x.tag} ${deDatum(x.datum)}`, schicht: x.schicht, stand: tt(x.stand) }))} />
+            <Rubrik nr={n()} titel="Leistungsnachweise" anzahl={I.leistungsnachweise.length} id="ln">
+              <Liste id="ln" spalten={[{ feld: "datum", label: "Datum", gewicht: 1.2, haupt: true }, { feld: "schicht", label: "Schicht", gewicht: 3 }, { feld: "stand", label: "Stand", gewicht: 1.4, marke: true }]}
+                zeilen={I.leistungsnachweise.map((x) => ({ datum: `${x.tag} ${deDatum(x.datum)}`, schicht: x.schicht, stand: tt(x.stand), gut: x.stand === "hochgeladen" || x.stand === "geprüft" || x.stand === "bestätigt" }))} />
             </Rubrik>
-            <Rubrik titel="Nachträge" anzahl={I.nachtraege.length} id="nachtraege">
-              <Liste id="nachtraege" spalten={[{ feld: "nr", label: "Nr.", gewicht: 0.8 }, { feld: "betreff", label: "Betreff", gewicht: 4 }, { feld: "status", label: "Status", gewicht: 1.2 }]} zeilen={I.nachtraege} />
+            <Rubrik nr={n()} titel="Nachträge" anzahl={I.nachtraege.length} id="nachtraege">
+              <Liste id="nachtraege" spalten={[{ feld: "nr", label: "Nr.", gewicht: 0.8 }, { feld: "betreff", label: "Betreff", gewicht: 4, haupt: true }, { feld: "status", label: "Status", gewicht: 1.2, marke: true }]} zeilen={I.nachtraege} />
             </Rubrik>
-            <Rubrik titel="Abweichungen (Storno, Ausfall)" anzahl={I.abweichungen.length} id="abweichungen">
-              <Liste id="abweichungen" spalten={[{ feld: "datum", label: "Datum", gewicht: 1 }, { feld: "name", label: "Name", gewicht: 2 }, { feld: "grund", label: "Grund", gewicht: 2 }]}
+            <Rubrik nr={n()} titel="Abweichungen (Storno, Ausfall)" anzahl={I.abweichungen.length} id="abweichungen">
+              <Liste id="abweichungen" spalten={[{ feld: "datum", label: "Datum", gewicht: 1 }, { feld: "name", label: "Name", gewicht: 2, haupt: true }, { feld: "grund", label: "Grund", gewicht: 2, marke: true }]}
                 zeilen={I.abweichungen.map((x) => ({ datum: `${x.tag} ${deDatum(x.datum)}`, name: x.name, grund: tt(x.grund) }))} />
             </Rubrik>
 
-            <section className="pd-unterschriften" aria-label={tt("Unterschriften")} data-testid="pd-unterschriften">
-              <h4 className="pd-rubrik-t"><span>{tt("Unterschriften der Baustellenkoordination")}</span></h4>
+            <section className="pd-rubrik pd-unterschriften" aria-label={tt("Unterschriften")} data-testid="pd-unterschriften">
+              <h4 className="pd-rubrik-t"><span className="pd-nr">{n()}</span><span>{tt("Unterschriften der Baustellenkoordination")}</span></h4>
               {bearbeitbar && (
                 <div className="pd-zonen-edit" data-testid="pd-zonen">
                   {zonen.map((z, i) => (
                     <div className="pd-zone-edit" key={z.zone}>
-                      <label className="pd-feld"><span>{tt("Funktion")} {i + 1}</span>
+                      <label className="pd-feld"><span>{tt("Unterschrift")} {i + 1} · {tt("Funktion")}</span>
                         <input className="inp" type="text" maxLength={120} value={z.funktion} data-testid={`pd-zone-${i}`}
                           onChange={(ev) => setE({ zonen: zonen.map((y, j) => (j === i ? { ...y, funktion: ev.target.value } : y)) })} /></label>
-                      {zonen.length > 1 && <button type="button" className="btn-ghost sm" aria-label={tt("Zone entfernen")} onClick={() => setE({ zonen: zonen.filter((_, j) => j !== i) })}><LinienIcon name="kreuz" size={14} /></button>}
+                      {zonen.length > 1 && <button type="button" className="btn-ghost sm pd-rund" aria-label={tt("Unterschrift entfernen")} onClick={() => setE({ zonen: zonen.filter((_, j) => j !== i) })}><LinienIcon name="kreuz" size={14} /></button>}
                     </div>
                   ))}
-                  {zonen.length < MAX_ZONEN && <button type="button" className="btn-ghost sm" data-testid="pd-zone-plus" onClick={() => setE({ zonen: [...zonen, { zone: `k${zonen.length + 1}`, funktion: tt("Baustellenkoordination") }] })}><LinienIcon name="plus" size={14} />{tt("Weitere Unterschrift")}</button>}
+                  {zonen.length < MAX_ZONEN && <button type="button" className="btn-ghost sm pd-plus" data-testid="pd-zone-plus" onClick={() => setE({ zonen: [...zonen, { zone: `k${zonen.length + 1}`, funktion: tt("Baustellenkoordination") }] })}><LinienIcon name="plus" size={14} />{tt("Weitere Unterschrift")}</button>}
                 </div>
               )}
               <div className="pd-zonen">
-                {zonen.map((z) => {
+                {zonen.map((z, i) => {
                   const s = signiertZonen.get(z.zone);
                   const offen = !s && lebend && ansicht.unterschreibbar && rechte.unterschreiben;
                   return (
-                    <div className="pd-zone" key={z.zone} data-testid={`pd-zone-${z.zone}`} data-signiert={s ? "ja" : "nein"}>
-                      <div className="pd-zone-bild">{s ? <img src={s.bild} alt={`${tt("Unterschrift")} ${s.name}`} /> : null}</div>
-                      <div className="pd-zone-linie" />
+                    <div className={`pd-zone${s ? " pd-zone-ok" : ""}`} key={z.zone} data-testid={`pd-zone-${z.zone}`} data-signiert={s ? "ja" : "nein"}>
+                      <div className="pd-zone-kopf"><span>{tt("Unterschrift")} {i + 1}</span><b>{z.funktion}</b></div>
+                      <div className="pd-zone-bild">{s ? <img src={s.bild} alt={`${tt("Unterschrift")} ${s.name}`} /> : <span>{tt(lebend ? "ausstehend" : "nach dem Speichern")}</span>}</div>
                       <div className="pd-zone-text">
-                        <b>{s ? `${s.name} · ${s.funktion}` : z.funktion}</b>
-                        <span>{s ? deZeit(s.zeit) : tt("Name, Datum, Unterschrift")}</span>
+                        <b>{s ? s.name : tt("Name in Klarschrift")}</b>
+                        <span>{s ? `${s.funktion} · ${deZeit(s.zeit)}` : tt("Funktion · Datum, Uhrzeit")}</span>
                       </div>
-                      {offen && (!signiert || signiert.zone !== z.zone) && <button type="button" className="btn-ghost sm" data-testid={`pd-signieren-${z.zone}`}
+                      {offen && (!signiert || signiert.zone !== z.zone) && <button type="button" className="btn-dark pd-gold-knopf" data-testid={`pd-signieren-${z.zone}`}
                         onClick={() => setSigniert({ zone: z.zone, name: "", funktion: z.funktion, bild: null })}><LinienIcon name="stift" size={14} />{tt("Unterschreiben")}</button>}
                     </div>
                   );
@@ -266,14 +320,17 @@ export default function ProjektDokumentation({ projekt, weeks = [], nachtraege =
               </div>
               {signiert && lebend && (
                 <div className="pd-pad" data-testid="pd-pad">
-                  <label className="pd-feld"><span>{tt("Name (in Klarschrift)")}</span>
-                    <input className="inp" type="text" maxLength={120} autoComplete="name" value={signiert.name} data-testid="pd-pad-name" onChange={(ev) => setSigniert({ ...signiert, name: ev.target.value })} /></label>
-                  <label className="pd-feld"><span>{tt("Funktion")}</span>
-                    <input className="inp" type="text" maxLength={120} value={signiert.funktion} data-testid="pd-pad-funktion" onChange={(ev) => setSigniert({ ...signiert, funktion: ev.target.value })} /></label>
-                  <SignaturPad onChange={(bild) => setSigniert((alt) => (alt ? { ...alt, bild } : alt))} />
+                  <div className="pd-pad-kopf"><span className="pd-eyebrow">{tt("Unterschrift")}</span><b>{(zonen.find((z) => z.zone === signiert.zone) || {}).funktion}</b></div>
+                  <div className="pd-pad-felder">
+                    <label className="pd-feld"><span>{tt("Name (in Klarschrift)")}</span>
+                      <input className="inp" type="text" maxLength={120} autoComplete="name" value={signiert.name} data-testid="pd-pad-name" onChange={(ev) => setSigniert({ ...signiert, name: ev.target.value })} /></label>
+                    <label className="pd-feld"><span>{tt("Funktion")}</span>
+                      <input className="inp" type="text" maxLength={120} value={signiert.funktion} data-testid="pd-pad-funktion" onChange={(ev) => setSigniert({ ...signiert, funktion: ev.target.value })} /></label>
+                  </div>
+                  <div className="pd-pad-flaeche"><SignaturPad onChange={(bild) => setSigniert((alt) => (alt ? { ...alt, bild } : alt))} /></div>
                   <p className="pd-klein">{tt("Mit der Unterschrift wird diese Fassung eingefroren. Datum und Uhrzeit setzt der Server.")}</p>
                   <div className="pd-aktionen">
-                    <button type="button" className="btn-dark" data-testid="pd-pad-speichern" disabled={laeuft || !signiert.bild || signiert.name.trim().length < 2 || signiert.funktion.trim().length < 2}
+                    <button type="button" className="btn-dark pd-gold-knopf" data-testid="pd-pad-speichern" disabled={laeuft || !signiert.bild || signiert.name.trim().length < 2 || signiert.funktion.trim().length < 2}
                       title={!signiert.bild ? tt("Bitte zuerst unterschreiben") : signiert.name.trim().length < 2 ? tt("Bitte den Namen eintragen") : undefined} onClick={unterschreiben}>{tt("Unterschrift speichern")}</button>
                     <button type="button" className="btn-ghost sm" onClick={() => setSigniert(null)}>{tt("Abbrechen")}</button>
                   </div>
@@ -281,21 +338,24 @@ export default function ProjektDokumentation({ projekt, weeks = [], nachtraege =
               )}
             </section>
 
-            <footer className="pd-aktionen pd-fuss">
-              {bearbeitbar && <button type="button" className="btn-dark" data-testid="pd-speichern" disabled={laeuft} onClick={speichern}>
-                {imNeu ? tt("Neue Fassung speichern") : lebend ? tt("Erneut speichern") : tt("Speichern")}</button>}
-              {bearbeitbar && !lebend && !imNeu && <button type="button" className="btn-ghost sm" onClick={() => setErzeugt((a) => ({ ...a, [schluessel]: new Date().toISOString() }))}>{tt("Neu berechnen")}</button>}
-              {imNeu && <button type="button" className="btn-ghost sm" onClick={() => setNeu((a) => { const n = { ...a }; delete n[schluessel]; return n; })}>{tt("Abbrechen")}</button>}
-              <button type="button" className="btn-ghost sm" data-testid="pd-pdf" onClick={() => pdf(null)}><LinienIcon name="doc" size={16} />{tt("PDF")}</button>
-              <button type="button" className="btn-ghost sm" onClick={() => pdf(null, true)}>{tt("Drucken")}</button>
-              {ansicht.eingefroren && rechte.erzeugen && (
-                <button type="button" className="btn-ghost sm" data-testid="pd-neu-erstellen" onClick={() => {
-                  setNeu((a) => ({ ...a, [schluessel]: { grund: "" } })); setErzeugt((a) => ({ ...a, [schluessel]: new Date().toISOString() })); setSigniert(null);
-                }}>{tt("Neu erstellen")}</button>
-              )}
-            </footer>
             {imNeu && <label className="pd-feld pd-grund"><span>{tt("Grund der Korrektur")}</span>
               <input className="inp" type="text" maxLength={500} value={neu[schluessel].grund} data-testid="pd-neu-grund" onChange={(ev) => setNeu((a) => ({ ...a, [schluessel]: { grund: ev.target.value } }))} /></label>}
+            <footer className="pd-fuss">
+              <span className="pd-fuss-info">{ansicht.eingefroren ? tt("Eingefroren · Korrektur nur als neue Fassung") : lebend ? tt("Gespeichert · noch änderbar bis zur ersten Unterschrift") : tt("Vorschau · folgt dem aktuellen Plan")}</span>
+              <div className="pd-aktionen">
+                {bearbeitbar && !lebend && !imNeu && <button type="button" className="btn-ghost sm" onClick={() => setErzeugt((a) => ({ ...a, [schluessel]: new Date().toISOString() }))}>{tt("Neu berechnen")}</button>}
+                {imNeu && <button type="button" className="btn-ghost sm" onClick={() => setNeu((a) => { const x = { ...a }; delete x[schluessel]; return x; })}>{tt("Abbrechen")}</button>}
+                <button type="button" className="btn-ghost sm" data-testid="pd-pdf" onClick={() => pdf(null)}><LinienIcon name="doc" size={16} />{tt("PDF")}</button>
+                <button type="button" className="btn-ghost sm" onClick={() => pdf(null, true)}>{tt("Drucken")}</button>
+                {ansicht.eingefroren && rechte.erzeugen && (
+                  <button type="button" className="btn-ghost sm" data-testid="pd-neu-erstellen" onClick={() => {
+                    setNeu((a) => ({ ...a, [schluessel]: { grund: "" } })); setErzeugt((a) => ({ ...a, [schluessel]: new Date().toISOString() })); setSigniert(null);
+                  }}>{tt("Neu erstellen")}</button>
+                )}
+                {bearbeitbar && <button type="button" className="btn-dark pd-gold-knopf" data-testid="pd-speichern" disabled={laeuft} onClick={speichern}>
+                  {imNeu ? tt("Neue Fassung speichern") : lebend ? tt("Erneut speichern") : tt("Speichern")}</button>}
+              </div>
+            </footer>
           </article>
         )}
 
@@ -304,7 +364,7 @@ export default function ProjektDokumentation({ projekt, weeks = [], nachtraege =
             <summary>{tt("Frühere Fassungen")} ({stand.historie.length})</summary>
             <ul>
               {stand.historie.map((f) => (
-                <li key={f.id}><span>{tt("Fassung")} {f.fassung} · {tt(zustandWort(f))}{f.ersetztGrund ? ` · ${f.ersetztGrund}` : ""}</span>
+                <li key={f.id}><span><b>{tt("Fassung")} {f.fassung}</b> · {tt(zustandWort(f))}{f.ersetztGrund ? ` · ${f.ersetztGrund}` : ""}</span>
                   <button type="button" className="btn-ghost sm" onClick={() => pdf(f)}><LinienIcon name="doc" size={14} />{tt("PDF")}</button></li>
               ))}
             </ul>
@@ -315,5 +375,6 @@ export default function ProjektDokumentation({ projekt, weeks = [], nachtraege =
   );
 }
 
+const TAG_LANG = { Mo: "Montag", Di: "Dienstag", Mi: "Mittwoch", Do: "Donnerstag", Fr: "Freitag", Sa: "Samstag", So: "Sonntag" };
 /** Le lundi d'avant (jour ISO). */
 function deVor(montag) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(montag || ""); if (!m) return ""; const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3] - 7)); return d.toISOString().slice(0, 10); }

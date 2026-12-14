@@ -30,7 +30,7 @@ async function seite({ breite, dunkel = false, an = true, rolle = "chefin", pdf 
   await page.route("**/*", (r) => { const u = new URL(r.request().url()); return u.hostname === "127.0.0.1" || u.protocol === "data:" || u.protocol === "blob:" ? r.continue() : r.abort(); });
   await page.goto(`${basis}${SEITE}?an=${an ? 1 : 0}&dark=${dunkel ? 1 : 0}&rolle=${rolle}${pdf ? "&pdf=1" : ""}`);
   // la couche fixe « écran incurvé » de la coque (.app-bg::after, WORTLAUT 489) : hors des captures pleine page (comme NM 1213)
-  await page.addStyleTag({ content: ".app-bg::after{display:none!important}" });
+  await page.addStyleTag({ content: ".app-bg::after{display:none!important} .sec.pd .pd-fuss{position:static!important}" }); // pied collant : à sa place dans une capture recousue
   return { page, ctx, fehler };
 }
 async function projektOeffnen(page) {
