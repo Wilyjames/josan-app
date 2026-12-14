@@ -3433,6 +3433,26 @@
    "fiche": "docs/schalter/zwilling-q1-konzept-1213.md",
    "migration": "20261213740200_zwilling_q1_soll_garde.sql",
    "bemerkung": "13.12 (Z1, couverture T12) : garde lue par 20261213740200_zwilling_q1_soll_garde.sql, entrée ajoutée à l'état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). Non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "autopilot:geld_1214",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/autopilot-geld-1214.md",
+   "migration": "20261214160000_geld_autopilot_lexoffice.sql",
+   "bemerkung": "14.12 (AUTO-GELD) : clé du domaine Geld hors paie (Lexoffice-Freigabe automatique après le délai d'Einspruch). Lue par 20261214160000 ; n'agit que si zwilling:autopilot_1214 est aussi « an ». null = absente = AUS."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "zwilling:autopilot_1214",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/autopilot-geld-1214.md",
+   "migration": "20261214160000_geld_autopilot_lexoffice.sql",
+   "bemerkung": "14.12 (AUTO-GELD) : clé maîtresse posée par AUTO (z1/autopilot-1214) ; lue aussi par 20261214160000. À la fusion, une seule entrée : garder celle d'AUTO."
   }
 ]
 }

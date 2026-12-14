@@ -1,0 +1,17 @@
+/* AUTO-GELD (14.12.2026) — carte Geld-Autopilot, bornée sous [data-geld-auto="1214"]. Bleu nuit, doré, crème. */
+[data-geld-auto="1214"].geld-auto {
+  background: var(--nacht, #14213d);
+  color: var(--creme, #f6f1e7);
+  border: 1px solid var(--gold, #c9a227);
+  border-radius: var(--r-l, 1rem);
+  padding: var(--sp-4, 1rem) var(--sp-5, 1.25rem);
+  margin: 0 0 var(--sp-4, 1rem);
+  display: grid;
+  gap: var(--sp-3, 0.75rem);
+}
+[data-geld-auto="1214"] .geld-auto-zahlen { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: var(--sp-3, 0.75rem); }
+[data-geld-auto="1214"] .geld-auto-zahl { display: grid; gap: 0.15rem; }
+[data-geld-auto="1214"] .geld-auto-wert { font-size: var(--fs-2xl, 1.75rem); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--gold, #c9a227); }
+[data-geld-auto="1214"] .geld-auto-zahl[data-art="wartet"]:not([data-leer]) .geld-auto-wert { color: var(--creme, #f6f1e7); }
+[data-geld-auto="1214"] .geld-auto-label { font-size: var(--fs-sm, 0.875rem); opacity: 0.85; }
+[data-geld-auto="1214"] .geld-auto-satz { margin: 0; font-size: var(--fs-sm, 0.875rem); opacity: 0.8; }

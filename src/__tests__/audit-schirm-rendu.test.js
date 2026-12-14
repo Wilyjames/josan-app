@@ -534,6 +534,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
     //  devient blanc, il tombe dans cette liste et ce banc rougit : c'est la
     //  seule façon qu'a un rendu hors ligne de voir un écran s'éteindre.
     const VIDE_PAR_DESSEIN = [
+      "kraftstoff/GeldAutopilotKarte", /* AUTO-GELD (14.12) : rien sous AUS autopilot:geld_1214 / zwilling:autopilot_1214 ; la vue PEINT dans src/__tests__/auto-geld-1214/geld-autopilot-karte.test.jsx */
       "notifications/glockeBuendel1213", "antraege/EinreichenImpakt1213", /* Z1 N3 (13.12) : rendus nus, rien à peindre — BuendelZeile sans paquet ni ligne `return null` (peint : src/__tests__/n3-q2-1213/1-glocken-buendel.test.jsx), EinreichenImpakt sans Antrag ni impact (peint : src/__tests__/n3-q2-1213/6-einreichen-impakt.test.jsx) */
       "kraftstoff/LexofficeVerweis", "projekte/LnStandKarte", "projekte/SollLvMatrix", /* M3 (13.12) : rendus nus, rien à peindre — LexofficeVerweis `if (!v) return null` (peint : kraftstoff/__tests__/lexoffice-tab-1212), LnStandKarte `if (!lnStand) return null` (peint : projekte/__tests__/ln-stand-massgeblich-1211), SollLvMatrix sans projet ni LV (peint : projekte/__tests__/soll-lv-gruppen-1212). */
       "abwesenheit/AbwesenheitWaechter", "abwesenheit/MaAuNachreichen", "abwesenheit/MaAntragAktionen", "zeitMeldung/FolgeWaechter" /* M3 L2 vague 2 (C09) : sentinelle, rend null */,   // rien à signaler → pas de bandeau · K3-FIX-MA-AU (30.10) : MaAuNachreichen ne rend rien sans Krankmeldung sans AU, MaAntragAktionen rien sans motif ni Rückfrage (02-M2)
