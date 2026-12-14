@@ -10,8 +10,8 @@
 //  Un fait par Baustelle et par semaine (cinq jours sur un chantier = UN LN à retenir, pas cinq).
 //
 //  RIEN DE LA PAIE : de `state:ist`, la lecture ne garde QUE « erfasst » et « ok » par Schicht (zeitbefundStatusAus),
-//  aucune heure, aucun montant. Une lecture refusée ou tombée se tait (`undefined`) : la règle n'entre pas dans la file
-//  d'un profil qui ne lit pas le Zeitbefund (le précédent du Verbandbuch, Z1 N3).
+//  aucune heure, aucun montant. Pas encore lue : `undefined` (la règle se tait). Lecture refusée ou tombée : `null` — la
+//  règle dit « nicht gemessen », jamais un silence (DOK, 14.12 : un profil LN qui ne lit pas le Zeitbefund doit le voir).
 // ============================================================
 import { weekEinsaetze, geplanteSchicht } from "../../lib/woche.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
@@ -48,10 +48,11 @@ function plusTage(iso, n) {
  * @param status  zeitbefundStatusAus(state:ist) ; undefined = pas lu ; null = refusé/tombé
  * @param ln      state:ln ; undefined = pas lu ; null = refusé/tombé
  * @param heute   jour de Berlin (ISO)
- * @returns undefined (se tait) | Array<{ id, baustelle, tag, grund }>
+ * @returns undefined (pas lu : se tait) | null (refusé / tombé : « nicht gemessen ») | Array<{ id, baustelle, tag, grund }>
  */
 export function lnZeitbefundOffenQuelle({ weeks = null, status, ln, heute = "", wochen = 4 } = {}) {
-  if (status === undefined || ln === undefined || status === null || ln === null || !Array.isArray(weeks) || !/^\d{4}-\d{2}-\d{2}$/.test(heute)) return undefined;
+  if (status === undefined || ln === undefined || !Array.isArray(weeks) || !/^\d{4}-\d{2}-\d{2}$/.test(heute)) return undefined;
+  if (status === null || ln === null) return null;   // refusé ou tombé : « nicht gemessen » (DOK 14.12), jamais un silence
   const lnObj = objekt(ln) ? ln : {};
   const frueheste = plusTage(heute, -7 * Math.max(1, wochen) - 6);
   const je = new Map();

@@ -30,7 +30,12 @@ function PlanUnterkunftInnen({ data = null, week = null }) {
     <span className="wchip slate" data-testid="plan-senden-unterkunft" data-stand="fehler"
       title={tt("Die Unterkünfte konnten nicht gelesen werden — Senden ist trotzdem möglich.")}>? {tt("Unterkunft nicht geprüft")}</span>);
   if (!liste || !liste.length) return null;
+  //  DOK (14.12, revue des captures) : casse normale, une ligne courte ; le reste en sous-texte. La puce garde la classe de la
+  //  ligne (wchip amber) — seule la casse est rendue, en ligne, sans feuille ni ligne de plus dans les fichiers partagés.
   return (
-    <span className="wchip amber" data-testid="plan-senden-unterkunft" data-stand="offen" role="note"
-      title={ohneUnterkunftTitel(liste)}>⚠ {liste.length} {liste.length === 1 ? tt("Person weit weg eingeplant ohne Unterkunft") : tt("Personen weit weg eingeplant ohne Unterkunft")} — {tt("Senden ist trotzdem möglich")}</span>);
+    <span className="plan-uk-hinweis" data-testid="plan-senden-unterkunft" data-stand="offen" role="note" title={ohneUnterkunftTitel(liste)}
+      style={{ display: "inline-flex", flexDirection: "column", alignItems: "flex-start", gap: ".15rem", maxWidth: "100%" }}>
+      <span className="wchip amber" style={{ textTransform: "none", letterSpacing: "normal", whiteSpace: "nowrap", marginLeft: 0 }}>⚠ {liste.length} {liste.length === 1 ? tt("Person weit weg ohne Unterkunft") : tt("Personen weit weg ohne Unterkunft")}</span>
+      <small className="fns" style={{ marginLeft: 0 }}>{tt("Senden ist trotzdem möglich.")}</small>
+    </span>);
 }

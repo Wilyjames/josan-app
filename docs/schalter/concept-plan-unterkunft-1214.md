@@ -7,8 +7,8 @@
 **AUS** : `PlanUnterkunftHinweis` rend `null` avant tout hook — aucune lecture, aucun observer, la ligne « Plan senden »
 de la prod à l'octet.
 
-**AN** : dans la ligne « Plan senden » du Planungsassistent, une puce ambre « ⚠ n Personen weit weg eingeplant ohne
-Unterkunft — Senden ist trotzdem möglich » (survol : « Name (Baustelle) », une personne par ligne). Un AVERTISSEMENT,
+**AN** : dans la ligne « Plan senden » du Planungsassistent, une puce ambre en casse normale « ⚠ n Personen weit weg ohne
+Unterkunft », et dessous le sous-texte « Senden ist trotzdem möglich. » (survol : « Name (Baustelle) », une par ligne). Un AVERTISSEMENT,
 jamais un blocage : le bouton, le compteur et l'envoi sont ceux d'hier.
 - Aucune seconde règle : le besoin est celui de l'écran « 🧭 Bedarf » (UnterkunftBedarf.jsx), par le même moteur pur
   `ukBedarf` (maHausStatus). Seul le statut « offen » (au moins un jour loin, sans lit) déclenche ; « prüfen »
