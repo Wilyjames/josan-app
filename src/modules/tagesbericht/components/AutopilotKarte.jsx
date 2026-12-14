@@ -17,7 +17,7 @@ export default function AutopilotKarte({ autopilot }) {
         <ZpKopf marke={tt(A.marke)} titel={tt(A.titel)} satz={tt(A.satz)} klein
           zahl={{ wert: automatisch, label: tt(A.erledigt), ton: "ok" }} />
         <ZpZahlen label={tt(A.titel)}>
-          <ZpZahl label={tt(A.erledigt)} wert={automatisch} ton="ok" anker="autopilot-erledigt" />
+          {/* « Heute automatisch erledigt » : le gros chiffre de ZpKopf seul, plus de tuile en double (DOK 14.12) */}
           <ZpZahl label={tt(A.warten)} wert={warten} ton={warten ? "warn" : "ok"} anker="autopilot-warten" />
           <ZpZahl label={tt(A.einspruch)} wert={einspruch} ton={einspruch ? "akzent" : undefined} fuss={tt(A.einspruchFuss(stunden))} anker="autopilot-einspruch" />
         </ZpZahlen>

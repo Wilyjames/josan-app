@@ -7,7 +7,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { ZpStil } from "../premium/Teile.jsx";
-import { selbstAn, selbstPorten, SELBST_STUFEN, SELBST_BEREICHE, SELBST_TEXT as T, vorschauSatz, selbstSchalterListe } from "./selbst.js";
+import { selbstAn, selbstPorten, SELBST_STUFEN, SELBST_BEREICHE, SELBST_TEXT as T, vorschauSatz, selbstSchalterListe } from "./selbst.js"; import { stufe5An } from "../stufe5/stand.js";
 // Les inscriptions des fenêtres (convention de l'interface AUTO-1214) : chaque fenêtre pose src/modules/<module>/autopilot*/selbst.js,
 // qui appelle selbstSchalterRegistrieren(...) à son chargement. Chargées ici une fois, avec la page (aucune autre lecture).
 import.meta.glob("../../*/autopilot*/selbst.js", { eager: true });
@@ -47,7 +47,7 @@ function Wahl({ wert, setzen, darf, laeuft, klein = false, folgt = null }) {
       ) : null}
       {SELBST_STUFEN.map((s) => (
         <li key={s.n}>
-          <button type="button" className="zsw-stufe" data-stufe={s.n} aria-pressed={wert === s.n} disabled={!darf || laeuft} title={!darf ? tt(T.nurGf) : ""} onClick={() => setzen(s.n)}>
+          <button type="button" className="zsw-stufe" data-stufe={s.n} aria-pressed={wert === s.n} disabled={!darf || laeuft || (s.n === 5 && !stufe5An())} title={!darf ? tt(T.nurGf) : s.n === 5 && !stufe5An() ? tt("Stufe 5 ist noch nicht freigegeben.") : ""} onClick={() => setzen(s.n)}>
             <b>{s.n}</b><span>{tt(s.satz)}</span>
           </button>
         </li>
