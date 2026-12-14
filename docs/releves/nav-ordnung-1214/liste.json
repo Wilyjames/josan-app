@@ -2484,16 +2484,16 @@
     "aussen": false
    },
    {
-    "view": "showroom",
-    "text": "Kommunikation",
-    "badge": "2",
+    "view": "plan",
+    "text": "Disposition",
+    "badge": "4",
     "abgeschnitten": false,
     "aussen": false
    },
    {
-    "view": "plan",
-    "text": "Disposition",
-    "badge": "4",
+    "view": "showroom",
+    "text": "Kommunikation",
+    "badge": "2",
     "abgeschnitten": false,
     "aussen": false
    },
@@ -2584,16 +2584,16 @@
     "aussen": false
    },
    {
-    "view": "showroom",
-    "text": "Kommunikation",
-    "badge": "2",
+    "view": "plan",
+    "text": "Disposition",
+    "badge": "4",
     "abgeschnitten": false,
     "aussen": false
    },
    {
-    "view": "plan",
-    "text": "Disposition",
-    "badge": "4",
+    "view": "showroom",
+    "text": "Kommunikation",
+    "badge": "2",
     "abgeschnitten": false,
     "aussen": false
    },
@@ -2684,16 +2684,16 @@
     "aussen": false
    },
    {
-    "view": "showroom",
-    "text": "Kommunikation",
-    "badge": "2",
+    "view": "plan",
+    "text": "Disposition",
+    "badge": "4",
     "abgeschnitten": false,
     "aussen": false
    },
    {
-    "view": "plan",
-    "text": "Disposition",
-    "badge": "4",
+    "view": "showroom",
+    "text": "Kommunikation",
+    "badge": "2",
     "abgeschnitten": false,
     "aussen": false
    },
@@ -2784,16 +2784,16 @@
     "aussen": false
    },
    {
-    "view": "showroom",
-    "text": "Kommunikation",
-    "badge": "2",
+    "view": "plan",
+    "text": "Disposition",
+    "badge": "4",
     "abgeschnitten": false,
     "aussen": false
    },
    {
-    "view": "plan",
-    "text": "Disposition",
-    "badge": "4",
+    "view": "showroom",
+    "text": "Kommunikation",
+    "badge": "2",
     "abgeschnitten": false,
     "aussen": false
    },
@@ -2905,6 +2905,20 @@
     "aussen": false
    },
    {
+    "view": "plan",
+    "text": "Disposition",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fuel",
+    "text": "Kraftstoff",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
     "view": "showroom",
     "text": "Kommunikation",
     "badge": "8",
@@ -2915,13 +2929,6 @@
     "view": "lohnauto",
     "text": "Lohn & Gehalt",
     "badge": "1",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "plan",
-    "text": "Disposition",
-    "badge": "4",
     "abgeschnitten": false,
     "aussen": false
    },
@@ -2984,13 +2991,6 @@
    {
     "view": "fahrgemeinschaft",
     "text": "Fahrgemeinschaften",
-    "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "fuel",
-    "text": "Kraftstoff",
     "badge": "",
     "abgeschnitten": false,
     "aussen": false
@@ -3098,6 +3098,20 @@
     "aussen": false
    },
    {
+    "view": "plan",
+    "text": "Disposition",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fuel",
+    "text": "Kraftstoff",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
     "view": "showroom",
     "text": "Kommunikation",
     "badge": "8",
@@ -3108,13 +3122,6 @@
     "view": "lohnauto",
     "text": "Lohn & Gehalt",
     "badge": "1",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "plan",
-    "text": "Disposition",
-    "badge": "4",
     "abgeschnitten": false,
     "aussen": false
    },
@@ -3177,13 +3184,6 @@
    {
     "view": "fahrgemeinschaft",
     "text": "Fahrgemeinschaften",
-    "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "fuel",
-    "text": "Kraftstoff",
     "badge": "",
     "abgeschnitten": false,
     "aussen": false
@@ -3291,6 +3291,20 @@
     "aussen": false
    },
    {
+    "view": "plan",
+    "text": "Disposition",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fuel",
+    "text": "Kraftstoff",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
     "view": "showroom",
     "text": "Kommunikation",
     "badge": "8",
@@ -3301,13 +3315,6 @@
     "view": "lohnauto",
     "text": "Lohn & Gehalt",
     "badge": "1",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "plan",
-    "text": "Disposition",
-    "badge": "4",
     "abgeschnitten": false,
     "aussen": false
    },
@@ -3370,13 +3377,6 @@
    {
     "view": "fahrgemeinschaft",
     "text": "Fahrgemeinschaften",
-    "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "fuel",
-    "text": "Kraftstoff",
     "badge": "",
     "abgeschnitten": false,
     "aussen": false
@@ -3484,6 +3484,20 @@
     "aussen": false
    },
    {
+    "view": "plan",
+    "text": "Disposition",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fuel",
+    "text": "Kraftstoff",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
     "view": "showroom",
     "text": "Kommunikation",
     "badge": "8",
@@ -3494,13 +3508,6 @@
     "view": "lohnauto",
     "text": "Lohn & Gehalt",
     "badge": "1",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "plan",
-    "text": "Disposition",
-    "badge": "4",
     "abgeschnitten": false,
     "aussen": false
    },
@@ -3563,13 +3570,6 @@
    {
     "view": "fahrgemeinschaft",
     "text": "Fahrgemeinschaften",
-    "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "fuel",
-    "text": "Kraftstoff",
     "badge": "",
     "abgeschnitten": false,
     "aussen": false
@@ -3677,6 +3677,20 @@
     "aussen": false
    },
    {
+    "view": "plan",
+    "text": "Disposition",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fuel",
+    "text": "Kraftstoff",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
     "view": "showroom",
     "text": "Kommunikation",
     "badge": "8",
@@ -3687,13 +3701,6 @@
     "view": "lohnauto",
     "text": "Lohn & Gehalt",
     "badge": "1",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "plan",
-    "text": "Disposition",
-    "badge": "4",
     "abgeschnitten": false,
     "aussen": false
    },
@@ -3756,13 +3763,6 @@
    {
     "view": "fahrgemeinschaft",
     "text": "Fahrgemeinschaften",
-    "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "fuel",
-    "text": "Kraftstoff",
     "badge": "",
     "abgeschnitten": false,
     "aussen": false
@@ -3870,6 +3870,20 @@
     "aussen": false
    },
    {
+    "view": "plan",
+    "text": "Disposition",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fuel",
+    "text": "Kraftstoff",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
     "view": "showroom",
     "text": "Kommunikation",
     "badge": "8",
@@ -3880,13 +3894,6 @@
     "view": "lohnauto",
     "text": "Lohn & Gehalt",
     "badge": "1",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "plan",
-    "text": "Disposition",
-    "badge": "4",
     "abgeschnitten": false,
     "aussen": false
    },
@@ -3949,13 +3956,6 @@
    {
     "view": "fahrgemeinschaft",
     "text": "Fahrgemeinschaften",
-    "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "fuel",
-    "text": "Kraftstoff",
     "badge": "",
     "abgeschnitten": false,
     "aussen": false
@@ -4063,6 +4063,20 @@
     "aussen": false
    },
    {
+    "view": "plan",
+    "text": "Disposition",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fuel",
+    "text": "Kraftstoff",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
     "view": "showroom",
     "text": "Kommunikation",
     "badge": "8",
@@ -4073,13 +4087,6 @@
     "view": "lohnauto",
     "text": "Lohn & Gehalt",
     "badge": "1",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "plan",
-    "text": "Disposition",
-    "badge": "4",
     "abgeschnitten": false,
     "aussen": false
    },
@@ -4142,13 +4149,6 @@
    {
     "view": "fahrgemeinschaft",
     "text": "Fahrgemeinschaften",
-    "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "fuel",
-    "text": "Kraftstoff",
     "badge": "",
     "abgeschnitten": false,
     "aussen": false
@@ -4256,6 +4256,20 @@
     "aussen": false
    },
    {
+    "view": "plan",
+    "text": "Disposition",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fuel",
+    "text": "Kraftstoff",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
     "view": "showroom",
     "text": "Kommunikation",
     "badge": "8",
@@ -4266,13 +4280,6 @@
     "view": "lohnauto",
     "text": "Lohn & Gehalt",
     "badge": "1",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "plan",
-    "text": "Disposition",
-    "badge": "4",
     "abgeschnitten": false,
     "aussen": false
    },
@@ -4335,13 +4342,6 @@
    {
     "view": "fahrgemeinschaft",
     "text": "Fahrgemeinschaften",
-    "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "fuel",
-    "text": "Kraftstoff",
     "badge": "",
     "abgeschnitten": false,
     "aussen": false
@@ -4435,16 +4435,23 @@
     "aussen": false
    },
    {
-    "view": "showroom",
-    "text": "Kommunikation",
-    "badge": "7",
+    "view": "plan",
+    "text": "Disposition",
+    "badge": "25",
     "abgeschnitten": false,
     "aussen": false
    },
    {
-    "view": "plan",
-    "text": "Disposition",
-    "badge": "25",
+    "view": "fuel",
+    "text": "Kraftstoff",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "showroom",
+    "text": "Kommunikation",
+    "badge": "7",
     "abgeschnitten": false,
     "aussen": false
    },
@@ -4493,13 +4500,6 @@
    {
     "view": "fahrgemeinschaft",
     "text": "Fahrgemeinschaften",
-    "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "fuel",
-    "text": "Kraftstoff",
     "badge": "",
     "abgeschnitten": false,
     "aussen": false
@@ -4563,16 +4563,23 @@
     "aussen": false
    },
    {
-    "view": "showroom",
-    "text": "Kommunikation",
-    "badge": "7",
+    "view": "plan",
+    "text": "Disposition",
+    "badge": "25",
     "abgeschnitten": false,
     "aussen": false
    },
    {
-    "view": "plan",
-    "text": "Disposition",
-    "badge": "25",
+    "view": "fuel",
+    "text": "Kraftstoff",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "showroom",
+    "text": "Kommunikation",
+    "badge": "7",
     "abgeschnitten": false,
     "aussen": false
    },
@@ -4621,13 +4628,6 @@
    {
     "view": "fahrgemeinschaft",
     "text": "Fahrgemeinschaften",
-    "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "fuel",
-    "text": "Kraftstoff",
     "badge": "",
     "abgeschnitten": false,
     "aussen": false
@@ -4691,16 +4691,23 @@
     "aussen": false
    },
    {
-    "view": "showroom",
-    "text": "Kommunikation",
-    "badge": "7",
+    "view": "plan",
+    "text": "Disposition",
+    "badge": "25",
     "abgeschnitten": false,
     "aussen": false
    },
    {
-    "view": "plan",
-    "text": "Disposition",
-    "badge": "25",
+    "view": "fuel",
+    "text": "Kraftstoff",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "showroom",
+    "text": "Kommunikation",
+    "badge": "7",
     "abgeschnitten": false,
     "aussen": false
    },
@@ -4749,13 +4756,6 @@
    {
     "view": "fahrgemeinschaft",
     "text": "Fahrgemeinschaften",
-    "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "fuel",
-    "text": "Kraftstoff",
     "badge": "",
     "abgeschnitten": false,
     "aussen": false
@@ -4819,16 +4819,23 @@
     "aussen": false
    },
    {
-    "view": "showroom",
-    "text": "Kommunikation",
-    "badge": "7",
+    "view": "plan",
+    "text": "Disposition",
+    "badge": "25",
     "abgeschnitten": false,
     "aussen": false
    },
    {
-    "view": "plan",
-    "text": "Disposition",
-    "badge": "25",
+    "view": "fuel",
+    "text": "Kraftstoff",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "showroom",
+    "text": "Kommunikation",
+    "badge": "7",
     "abgeschnitten": false,
     "aussen": false
    },
@@ -4877,13 +4884,6 @@
    {
     "view": "fahrgemeinschaft",
     "text": "Fahrgemeinschaften",
-    "badge": "",
-    "abgeschnitten": false,
-    "aussen": false
-   },
-   {
-    "view": "fuel",
-    "text": "Kraftstoff",
     "badge": "",
     "abgeschnitten": false,
     "aussen": false
