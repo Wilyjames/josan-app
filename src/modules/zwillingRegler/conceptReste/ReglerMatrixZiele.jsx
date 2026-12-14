@@ -35,13 +35,13 @@ export default function ReglerMatrixZiele({ profil = "", plan = undefined, jetzt
     <div className="zrz" data-anker="zwilling.regler.ziele" data-profil={profil}>
       <style>{CSS}</style>
       <span className="zrz-glied">{tt(z.glied)}</span>
-      <span className="zrz-herkunft">{tt("Ziele")} · {tt("Startwerte Kap. 11, solange nichts festgelegt ist")}</span>
+      <span className="zrz-herkunft">{tt("Ziele")} · {tt("Startwerte, solange die Leitung nichts festgelegt hat")}</span>
       <ul className="zrz-liste" aria-label={tt("Ziele")}>
         {z.ziele.map((x) => (
           <li key={x.id} data-ziel={x.id} data-messbar={x.messbar ? "ja" : "nein"}>
             <span>{tt(x.text)}</span>
             <small>{x.messbar ? `${tt("Quelle")}: ${x.quellen.map((q) => tt(q)).join(", ")}` : tt("noch nicht messbar")}</small>
-            {x.soll != null ? <small data-soll-herkunft={x.herkunft === "Leitung" ? "leitung" : "start"}>{tt("Soll")}: {x.soll > 0 ? `${tt("höchstens")} ${x.soll} ${tt(x.soll === 1 ? "offener Fall" : "offene Fälle")}` : tt("kein offener Fall")} · {tt(x.herkunft === "Leitung" ? "von der Leitung" : "Startwert Kap. 11")}</small> : null}
+            {x.soll != null ? <small data-soll-herkunft={x.herkunft === "Leitung" ? "leitung" : "start"}>{tt("Soll")}: {x.soll > 0 ? `${tt("höchstens")} ${x.soll} ${tt(x.soll === 1 ? "offener Fall" : "offene Fälle")}` : tt("kein offener Fall")} · {tt(x.herkunft === "Leitung" ? "von der Leitung" : "Startwert")}</small> : null}
           </li>
         ))}
       </ul>
