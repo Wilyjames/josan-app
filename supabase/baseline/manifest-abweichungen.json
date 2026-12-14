@@ -5754,6 +5754,11 @@
     "20261215121500": [
       "funktion:hotfix_chiffres_regler_1215_an()",
       "koerper:hotfix_chiffres_regler_1215_an()"
+    ],
+    "20261214120800": [
+      "funktion:zwilling_autonomie_stufen()",
+      "index:zwilling_anker_katalog_idx",
+      "koerper:zwilling_autonomie_stufen()"
     ]
   },
   "jamais": {
