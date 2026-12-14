@@ -38,7 +38,7 @@ describe("DOK 1214 · l'écran Dokumentation", () => {
     _readFromFuerBank({ [PROJEKT_DOKU_SCHALTER]: "ein" });
     expect(projektDokuAn(), "seul « an » allume").toBe(false);
     const pb = quelle("../components/ProjekteBereich.jsx");
-    expect(pb).toMatch(/const ProjektDokumentation = lazy\(\(\) => import\("\.\/ProjektDokumentation\.jsx"\)\)/);
+    expect(pb).toMatch(/const ProjektDokumentation = faul\(\(\) => import\("\.\/ProjektDokumentation\.jsx"\), \{ still: true \}\)/);
     expect(pb).toMatch(/\{projektDokuAn\(\) && <Suspense fallback=\{null\}><ProjektDokumentation /);
     expect(pb).not.toMatch(/^import ProjektDokumentation/m);
     expect(quelle("../../../legacy/App.jsx")).not.toMatch(/ProjektDokumentation|dokumentation_1214/);
@@ -128,7 +128,7 @@ describe("DOK 1214 · l'écran Dokumentation", () => {
     // câblage : 3 lignes dans ProjekteBereich, aucun hook neuf, montage seulement l'onglet choisi, import paresseux
     const pb = quelle("../components/ProjekteBereich.jsx");
     expect(pb).toContain("const pjListe = lnVersandEinstieg(PJ_BEREICHE, PJ_REITER_LABEL, drole); pjDokuEinstieg(pjListe);");
-    expect(pb).toMatch(/const ProjektDokuModul = lazy\(\(\) => import\("\.\/ProjektDokuModul\.jsx"\)\)/);
+    expect(pb).toMatch(/const ProjektDokuModul = faul\(\(\) => import\("\.\/ProjektDokuModul\.jsx"\), \{ still: true \}\)/);
     expect(pb).toContain('{pjGruppe === "dokumentation" && <Suspense fallback={null}><ProjektDokuModul ');
     expect(pb).not.toMatch(/^import ProjektDokuModul/m);
   });
