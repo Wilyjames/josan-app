@@ -1,8 +1,8 @@
 // ============================================================
 //  Z1 / AUTO-LN (14.12.2026) — L'INVENTAIRE DU DOMAINE « LN & Projekte » : chaque endroit où le système attend un
 //  humain (catalogue docs/ZWILLING-1213/KATALOG-1213.json, domaine leistung, modules ln et projekte, art aktion /
-//  entscheidung), et ce qu'il devient sous autopilot:ln_1214 :
-//    automatisch — codé, part seul (réversible : tout de suite ; irréversible / client : après 24 Std. d'Einspruch) ;
+//  entscheidung), et ce qu'il devient (classement ; rien ne tourne d'ici — voir regeln.js) :
+//    automatisch — part déjà seul par un mécanisme EXISTANT (la bande « Handeln » du Zwilling), dit dans « warum » ;
 //    geplant     — automatisable hors paie, lot suivant (raison et voie dites) ; JAMAIS dans Projekte (décision 14.12) ;
 //    mensch      — reste humain, avec la raison, à UN profil (jamais tout le monde).
 //  Généré du catalogue (classement à la main), vérifié par le banc ln-autopilot-1214.test.js. Aucun champ de paie.
@@ -68,7 +68,7 @@ export const LN_AUTOPILOT_INVENTAR = Object.freeze([
   "was": "Sakra anschreiben / Team anschreiben",
   "wartet": "LN fehlt oder ist unklar",
   "wird": "automatisch",
-  "warum": "läuft automatisch über ba5bb34441 (LN anfordern: Sakras, sonst Team) und 790a060994 (Erinnerung nach 24 Std. Einspruch)",
+  "warum": "dieselbe Porte wie ba5bb34441 (LN anfordern: Sakras, sonst Team) — läuft über die Zwilling-Bande „Handeln“",
   "profil": "dispo:lnb"
  },
  {
@@ -131,7 +131,7 @@ export const LN_AUTOPILOT_INVENTAR = Object.freeze([
   "was": "LN anfordern / Erneut erinnern",
   "wartet": "Baustelle ohne LN",
   "wird": "automatisch",
-  "warum": "Erste Anforderung sofort (umkehrbar: erledigen) — Erinnerung siehe 790a060994",
+  "warum": "läuft bereits über die Zwilling-Bande „Handeln“ (Regel ln_fehlt, bandHandlungLn.js, Migration 20261213740500): erste Anforderung von allein, mit Rückgängig, Stufe am Regler — kein zweiter Motor (Entscheidung DOK 14.12.)",
   "profil": "dispo:lnb"
  },
  {
@@ -175,8 +175,8 @@ export const LN_AUTOPILOT_INVENTAR = Object.freeze([
   "ort": "LN-Management · Nach Tag / Zeitraum",
   "was": "Fehlende anmahnen",
   "wartet": "LN fehlen in der Woche",
-  "wird": "automatisch",
-  "warum": "Erinnerung nach 3 Tagen ohne LN, nach 24 Std. Einspruchsfrist (Mahnungszähler nicht umkehrbar), höchstens 3",
+  "wird": "geplant",
+  "warum": "als 2. Aktion der Zwilling-Bande vorgesehen (Entscheidung DOK 14.12.); wartet auf die Entscheidung zum Rückweg: eine Mahnung lässt sich nicht zurücknehmen (BAND_HANDELN_NUR_KLICK) — Regel fertig in regeln.js, nichts läuft",
   "profil": "dispo:lnb"
  },
  {
