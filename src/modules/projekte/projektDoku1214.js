@@ -89,6 +89,16 @@ export function einsatzTag(week, tag) {
 // ------------------------------------------------------------
 /** Les Baustellen documentables : les Lose du projet (un document par Los) ; sans Lose, les Baustellen du plan
  *  rattachées au projet (n° de projet, A-Nr, sinon nom). `{ id, titel, projektNr, los }` */
+/** L'onglet « Dokumentation » du MODULE (ordre Z1 14.12, Q1) : les projets à choisir — d'abord ceux à PLUSIEURS
+ *  Baustellen (Offenbach en tête), puis les autres ; les archivés jamais. Pur : { projekt, anzahl } triés. */
+export function dokuProjektListe(projekte = [], weeks = []) {
+  const ofb = (p) => /offenbach/i.test(`${p.titel || ""} ${p.kunde || ""}`);
+  return (Array.isArray(projekte) ? projekte : []).filter((p) => p && p.id && !p.archiviert)
+    .map((p) => ({ projekt: p, anzahl: baustellenDesProjekts(p, weeks).length }))
+    .sort((a, b) => (b.anzahl > 1) - (a.anzahl > 1) || ofb(b.projekt) - ofb(a.projekt) || b.anzahl - a.anzahl
+      || String(a.projekt.titel || "").localeCompare(String(b.projekt.titel || ""), "de"));
+}
+
 export function baustellenDesProjekts(projekt, weeks = []) {
   if (!projekt) return [];
   const lose = (Array.isArray(projekt.lose) ? projekt.lose : []).filter(Boolean);

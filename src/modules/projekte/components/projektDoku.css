@@ -215,3 +215,9 @@
 /* souris + grand écran : les champs à l'échelle de la feuille (au doigt, la taille de l'app reste : pas de zoom iOS) */
 @media (min-width:64rem) and (hover:hover){.shell .sec.pd .pd-feld .inp,.sec.pd .pd-feld .inp{font-size:var(--fs-sm)}}
 @media (prefers-reduced-motion:reduce){.sec.pd .pd-reiter>button{transition:none}}
+
+/* ---- l'onglet « Dokumentation » du MODULE (ordre Z1, Q1) : seul l'écran, comme l'onglet LN-Versand ---- */
+.kf-lt[data-pj-gruppe="dokumentation"] [data-pj-teil]:not([data-pj-teil="dokumentation"]),
+.kf-lt[data-pj-gruppe="dokumentation"] [data-pj-haupt]{display:none}
+.pd-modul{min-width:0}
+.sec.pd .pd-projektwahl{flex:0 1 26rem}

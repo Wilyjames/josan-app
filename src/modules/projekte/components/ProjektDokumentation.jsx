@@ -58,7 +58,7 @@ function Liste({ spalten, zeilen, id }) {
   );
 }
 
-export default function ProjektDokumentation({ projekt, weeks = [], nachtraege = [], drole, toast = null }) {
+export default function ProjektDokumentation({ projekt, weeks = [], nachtraege = [], drole, toast = null, projektWahl = null }) {
   const qc = useQueryClient();
   const melde = (t, art) => { if (toast) toast(t, art); };
   const rechte = useMemo(() => dokuRechte({ darf: rechteDienst.darf, recht: rechtOderStandard, drole }), [drole]);
@@ -142,6 +142,14 @@ export default function ProjektDokumentation({ projekt, weeks = [], nachtraege =
           <h3 className="pd-hero-titel">{tt("Wochenbericht je Baustelle")}</h3>
           <span className="pd-hero-unter">{tt("Aus dem aktuellen Stand der Planung · unterschrieben von der Baustellenkoordination")}</span>
         </div>
+        {projektWahl && projektWahl.liste.length > 0 && (
+          /* onglet « Dokumentation » du module (ordre Z1, Q1) : le projet se choisit ici — plusieurs Baustellen d'abord */
+          <label className="pd-kw pd-projektwahl"><span>{tt("Projekt")}</span>
+            <JosanWahl className="inp" aria-label={tt("Projekt")} value={projekt ? projekt.id : ""} lesen onChange={(ev) => projektWahl.onWahl(ev.target.value)} data-testid="pd-projekt">
+              {projektWahl.liste.map((x) => <option key={x.projekt.id} value={x.projekt.id}>{`${x.projekt.titel || x.projekt.id}${x.anzahl > 1 ? ` · ${x.anzahl} ${tt("Baustellen")}` : ""}`}</option>)}
+            </JosanWahl>
+          </label>
+        )}
         {baustellen.length > 0 && (
           <label className="pd-kw"><span>{tt("Kalenderwoche")}</span>
             <JosanWahl className="inp" aria-label={tt("Kalenderwoche")} value={K ? K.kw : ""} lesen onChange={(ev) => { setKw(ev.target.value); setSigniert(null); }} data-testid="pd-kw">
