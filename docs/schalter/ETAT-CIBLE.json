@@ -3466,6 +3466,16 @@
   },
   {
    "quelle": "read_from",
+   "cle": "autopilot:terrain_1214",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "supabase/migrations/20261214140000_autopilot_terrain.sql",
+   "migration": "20261214140000_autopilot_terrain.sql",
+   "bemerkung": "14.12 (AUTO-TERRAIN) : garde lue par 20261214140000_autopilot_terrain.sql (autopilot_terrain_1214_an), avec la clé maîtresse ; null = AUS. Non posée, non allumée."
+  },
+  {
+   "quelle": "read_from",
    "cle": "zwilling:autopilot_1214",
    "prod": null,
    "staging": null,
