@@ -19,7 +19,7 @@ export const MESSUNG_ZIELE = Object.freeze({
   // Ligne 50 : la condition « System » dans sa propre unité (jamais en heures) — qualité des données et Lexoffice.
   "master:datenqualitaet": { quelle: "datenqualitaet", text: "Quelle: Wochenplan, nächste 28 Tage · Einheit: Planzeilen mit Namen ohne Personen-ID" },
   "master:lexoffice": { quelle: "lexoffice", text: "Quelle: Lexoffice-Übertragung der Tankbelege · Einheit: Belege (fehlgeschlagen, aufgegeben, über 24 Std. wartend)" },
-  "master:schalter_fiche": { quelle: "schalter_fiche", lokal: true, text: "Quelle: Schalter-Verzeichnis der App (Fiche und Rückweg je Schalter)" },
+  "master:schalter_fiche": { quelle: "schalter_fiche", lokal: true, text: "Quelle: Schalter-Verzeichnis der App (Beschreibung und Rückweg je Schalter)" },
   "lohn:au_3t": { quelle: "au_3t", text: "Quelle: Abwesenheiten (Krankmeldung ohne AU, ab 3 Tagen)" },
   "lohn:vorschuss_2t": { quelle: "vorschuss", text: "Quelle: Anträge (Vorschuss: Status und Datum)" },
   "chefin:entscheidung_2t": { quelle: "vorschuss", text: "Quelle: Entscheidungsliste und Anträge (Vorschuss: Status und Datum)" },

@@ -22,7 +22,7 @@ import { leitstandPorten, refusText } from "../leitstand/laden.js";
 import { PremiumStil, Held, Kennzahl, Teil, Balken, Marke, Filter, Leer, Skelett } from "../premium/leitstandBausteine.jsx";
 import { Zp, ZpStatus, ZpAktion } from "../premium/Teile.jsx";
 import { NF, std, anteil } from "../premium/zahlen.js";
-import { LEITSTAND_CSS } from "./stil.js";
+import { hotfixAnzeigeAn, satzEnde, zrHotfix } from "../../../lib/hotfixAnzeige1214.js"; import { LEITSTAND_CSS } from "./stil.js";   // HOTFIX 14.12 ④
 import { leitstandRechnen, heldSatz } from "./modell.js";
 import { q6An } from "../q6/schalter.js";
 import { faktenPrognose } from "../q6/prognose.js"; import { leitstandSchnellAn } from "../leitstand/schnell.js"; /* HOTFIX 14.12 hotfix:leitstand_schnell_1214 (AUS : rien) */
@@ -113,7 +113,7 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
   const h = heldSatz(r);
   const basis = h.basis;
   const f = frische(daten.stand, jetzt);
-  const ZR = q6An() ? { satz: zeitraumSatz(zeitraum, ZEITRAEUME) } : (ZEITRAEUME.find((z) => z.key === zeitraum) || freiZeitraum(zeitraum, heute) || ZEITRAEUME[1]);
+  const ZR = q6An() ? { satz: zeitraumSatz(zeitraum, ZEITRAEUME) } : zrHotfix(ZEITRAEUME.find((z) => z.key === zeitraum) || freiZeitraum(zeitraum, heute) || ZEITRAEUME[1]);
   const option = (a, o, i) => {
     const anker = REGEL_ANKER[a.regel];
     if (anker && a.erste && a.erste.id != null) { try { P.autonomieMelden(anker.id, String(a.erste.id), i === 0 ? "ausgefuehrt" : "korrigiert"); } catch { /* la mesure n'empêche jamais le geste */ } }
@@ -126,8 +126,8 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
   return (
     <Huelle>
       <Held auge={`${tt("Leitstand")} · ${tt("Gesamter Regelkreis")}`} anker="zwilling.leitstand.held"
-        satz={h.art === "engpass" && h.unterSoll != null ? <>„{tt(h.eng.label)}“ {tt("liegt am weitesten unter seinem Soll")}: {"\u2212\u00a0"}{std(h.unterSoll)}.</>
-          : h.art === "engpass" ? <>„{tt(h.eng.label)}“ {tt("verliert die meisten Stunden")}: − {std(h.eng.verlust)}.</>
+        satz={h.art === "engpass" && h.unterSoll != null ? <>„{tt(h.eng.label)}“ {tt("liegt am weitesten unter seinem Soll")}: {"\u2212\u00a0"}{hotfixAnzeigeAn() ? satzEnde(std(h.unterSoll)) : <>{std(h.unterSoll)}.</>}</>
+          : h.art === "engpass" ? <>„{tt(h.eng.label)}“ {tt("verliert die meisten Stunden")}: − {hotfixAnzeigeAn() ? satzEnde(std(h.eng.verlust)) : <>{std(h.eng.verlust)}.</>}</>
           : h.art === "ok" && h.nachSoll ? tt("Kein Glied liegt unter seinem Soll.")
           : h.art === "ok" ? tt("Die Kette hält: keine Stunde geht verloren.")
             : h.art === "offen" ? tt("Bisher kein Verlust festgestellt — ein Teil ist noch nicht erfasst.") : tt("Noch keine beauftragte Stunde gemessen.")}
@@ -168,7 +168,7 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
                     <span className="zls-zahl"><b>{g.gemessen ? std(g.offen > 0 ? g.ist : g.wirksam) : "—"}</b>
                       <small>{!g.gemessen ? tt("nicht gemessen") : g.geschaetzt ? tt("geschätzt") : s && g.nr > 1 ? `${tt("Soll")} ${anteil(s.wert)}` : basis ? anteil(g.wirksam / basis) : ""}</small></span>
                   </button>
-                  {auf ? <GliedDetail g={g} s={s} basis={basis} verl={verlusteJeGlied(g.nr, einsaetze, faelle, gemessen)} darf={darf} P={P} neu={neu} hist={daten && daten.historie ? daten.historie.zeilen : []} /> : null}
+                  {auf ? <GliedDetail g={g} s={s} basis={basis} verl={verlusteJeGlied(g.nr, einsaetze, faelle, gemessen)} darf={darf} P={P} neu={neu} hist={daten && daten.historie ? daten.historie.zeilen : []} /> : null}{auf && leitstandResteAn() ? <PremiumDrill g={g} daten={daten} faelle={faelle} heute={heute} von={r.fenster ? r.fenster.montag : ""} wahr={!!daten.wahr} jetzt={jetzt} onGehZu={onGehZu} /> : null}{auf && ketteImLeitstandAn() ? <KetteImLeitstand g={g} daten={daten} faelle={faelle} heute={heute} einsaetze={einsaetze} gemessen={gemessen} /> : null}
                 </li>
               );
             })}
@@ -229,7 +229,8 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
           </section>
         </div>
       </div>
-    </Huelle>
+    {leitstandResteAn() ? <PremiumSeite daten={daten} heute={heute} von={r.fenster ? r.fenster.montag : ""} wahr={!!daten.wahr} jetzt={jetzt} /> : null}</Huelle>
   );
 }
 import { RegelSchleife } from "../q1Konzept/RegelSchleife.jsx";   // Q1 #3 (zwilling:q1_konzept_1213)
+import { leitstandResteAn } from "./resteSchalter.js"; import { PremiumDrill, PremiumSeite } from "../conceptReste/PremiumReste.jsx"; import { ketteImLeitstandAn } from "./ketteImLeitstand.js"; import { KetteImLeitstand } from "./KetteImLeitstand.jsx";

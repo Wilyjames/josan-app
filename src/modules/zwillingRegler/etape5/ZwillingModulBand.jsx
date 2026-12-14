@@ -15,7 +15,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { bandStand, warumKette, fadenObjekt } from "./gesten.js";
-import { modulBandAn, wasWaereUeberallAn } from "./schalter.js"; import { simAbsichtSetzen } from "../q6/simAbsicht.js";   // Z1 · Q6 l.87 (13.12) : sans renvoi commun, sans effet
+import { modulBandAn, wasWaereUeberallAn } from "./schalter.js"; import { simAbsichtSetzen } from "../q6/simAbsicht.js"; import { ablaufSimSetzen } from "../ablaeufeNeu/schalter.js";   // Z1 · Q6 l.87 (13.12) : sans renvoi commun, sans effet
 import WasWaerePanel from "./WasWaerePanel.jsx"; import { wasWaereFuer } from "./wasWaereJeAnsicht.js"; import { grenzenL7An } from "../grenzenL7/schalter.js"; import { ohneStundenwert } from "../grenzenL7/ohneStundenwert.js";   // Z1 Zeile 201 (13.12) : zwilling:was_waere_ueberall_1213 — « Was wäre wenn? » inline ; AUS : rien
 import { zwillingMelden } from "./zwillingStand.js";
 import { raccord7An } from "../raccord7/schalter.js";
@@ -158,7 +158,7 @@ export default function ZwillingModulBand({ view = "", drole = "", welt = null, 
           {s.beste ? <button type="button" className="zmb-k" data-haupt="" data-geste="beste-aktion" onClick={() => gehe(s.beste)}>{tt("Zuerst")}: {tt(s.beste.text)}</button> : null}
           {handeln ? <BandGehandelt h={handeln} /> : null}
           {s.faelle.length ? <button type="button" className="zmb-k" aria-expanded={liste} data-geste="liste" onClick={() => setListe(!liste)}>{tt(liste ? "Weniger" : "Was hier ansteht")} {liste ? "" : <span className="zmb-pille" data-ton="info">{s.faelle.length}</span>}</button> : null}
-          {wwAn ? wwKnopf : s.simulator ? <button type="button" className="zmb-k" data-geste="was-waere-wenn" onClick={() => { simAbsichtSetzen(s.simulator); if (typeof go === "function") go(s.simulator.view); }}>{tt(s.simulator.text)}</button> : null}
+          {wwAn ? wwKnopf : s.simulator ? <button type="button" className="zmb-k" data-geste="was-waere-wenn" onClick={() => { simAbsichtSetzen(s.simulator); ablaufSimSetzen(s.simulator); if (typeof go === "function") go(s.simulator.view); }}>{tt(s.simulator.text)}</button> : null}
         </div>
       </div>
       {wwPanel}

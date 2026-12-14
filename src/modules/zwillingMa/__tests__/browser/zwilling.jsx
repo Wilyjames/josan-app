@@ -18,7 +18,7 @@ import { QUELLEN_SZENE } from "./szene-daten.js";
 const q = new URLSearchParams(location.search);
 if (q.get("dark") === "1") document.documentElement.dataset.theme = "dark";
 const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
-schalterLeserSetzen(() => ({ "zwilling:ma_erweitert_1208": "an" }));
+schalterLeserSetzen(() => ({ "zwilling:ma_erweitert_1208": "an", ...(q.get("sichtbar") === "1" ? { "ma:mein_zwilling_sichtbar_1214": "an" } : {}) }));   // ?sichtbar=1 : ma:mein_zwilling_sichtbar_1214 (AUTO-LN pour DOK, 14.12)
 const MA = { id: "ma-1", name: "MA Eins", email: "ma1@example.test" };
 const v = q.get("v") || "ma";
 const nichts = () => {};

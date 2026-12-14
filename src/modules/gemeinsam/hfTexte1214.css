@@ -1,0 +1,27 @@
+/* HOTFIX 14.12 — clé client hotfix:texte_1214 (attribut html[data-hf-texte-1214], posé par hfTexte1214.js ; AUS : absent).
+   Défaut 3 : div.side-foot faisait 250 pour 248 de large, button.fs-btn et button.ui-ic 38 pour 32. La cause : la zone
+   de touche invisible (::after de navigation/zielZonen.css, cible 44 au tactile) dépasse la boîte à droite et en bas.
+   À la souris (pointer:fine : bureau 1440, 2560) cette zone n'a pas d'objet — la cible visible fait déjà 32, au-dessus
+   du minimum de 24 (WCAG 2.5.8) — et le pied du menu ne déborde plus. Au tactile (iPad, téléphone) elle reste entière. */
+@media (pointer: fine) {
+  html[data-hf-texte-1214] .side-foot .ui-tgl .ui-ic::after,
+  html[data-hf-texte-1214] .side-foot .fs-grp .fs-btn::after,
+  html[data-hf-texte-1214] .side-foot .side-out::after,
+  html[data-hf-texte-1214] .side-foot .jw .jw-knopf::after { content: none }
+}
+
+/* Débordements internes relevés au banc scripts/hf-texte-1214/ueberlauf.mjs (prod dfa3a8d662, 390 de large) :
+   · Lage → « Deine Dossiers » : « AUFGESCHOBEN » (majuscules espacées) sortait de sa carte (105 pour 120) ;
+     le mot se coupe à la césure allemande (html lang="de"), l'espacement des lettres se resserre, rien n'est rogné.
+   · Tagesbericht (Team, onglet Kalender) au téléphone : la barre de période devient une grille de 4 colonnes
+     (styles/tagesbericht.js l. 619, faite pour « ‹ Dez 2026 › Heute ») mais porte ici 7 boutons (Jahr · Monat · KW
+     en plus) : « Dez 2026 » et « Heute » tombaient dans des colonnes de 44 et en sortaient (« Heute » 42 pour 51).
+     Sous la clé, cette barre-là (celle qui a des boutons [data-periode]) se range sur deux lignes : Jahr · Monat · KW
+     à parts égales, puis ‹ Dez 2026 › Heute. 40em = la borne de 640 de la même règle. La barre à 4 enfants ne bouge pas. */
+html[data-hf-texte-1214] .lage-dossier-wort { letter-spacing: .02em; hyphens: auto; overflow-wrap: anywhere; min-width: 0; max-width: 100% }
+@media (max-width: 40em) {
+  html[data-hf-texte-1214] .tb-navi:has(> [data-periode]) { display: flex; flex-wrap: wrap }
+  html[data-hf-texte-1214] .tb-navi:has(> [data-periode]) > [data-periode] { flex: 1 1 calc((100% - 2 * var(--sp-1)) / 3); min-width: 0 }
+  html[data-hf-texte-1214] .tb-navi:has(> [data-periode]) > strong { flex: 1 1 0; min-width: 0; text-align: center }
+  html[data-hf-texte-1214] .tb-navi:has(> [data-periode]) > .tb-navi-heute { flex: 0 0 auto; white-space: nowrap }
+}

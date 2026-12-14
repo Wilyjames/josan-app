@@ -130,7 +130,8 @@ describe("④ l'écran", () => {
     expect(html).toContain("Soll je Regelkreis");
     expect((html.match(/data-sz-profil=/g) || []).length).toBe(15);
     expect((html.match(/data-sz-bedingung=/g) || []).length).toBe(8);
-    expect(html).toContain("Startwert Kap. 11");
+    expect(html).toContain("Startwert");   // ULTRA HOTFIX 14.12 : « Startwert » à l'écran, sans le jargon « Kap. 11 » (la valeur interne herkunft reste)
+    expect(html).not.toMatch(/Kap\. ?11|Kapitel 11/);
     expect(html).toContain("kein offener Fall");
     expect(html).toContain("keine blockierte Stunde");
     expect((html.match(/data-geste="soll-ziel-speichern"/g) || []).length).toBeGreaterThanOrEqual(11);
