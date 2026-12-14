@@ -5,16 +5,14 @@
 //  ou zwilling:autopilot_1214 AUS, ou niveau < 4 : rien de monté, rien lu, rien écrit — l'écran d'aujourd'hui, bit pour bit.
 //  Clés AN : un passage quand la situation change (plafond 25 gestes, une seule fois par geste et par onglet),
 //  trace au Verlauf existant. Ne rend rien à l'écran.
-//  La carte (« Heute automatisch erledigt » / « Wartet auf dich ») : vue prête (RessourcenAutopilotAnsicht, karte.js),
-//  NON montée — elle lira netz_automatik_heute quand AUTO l'expose (décision DOK 14.12 : pas de 2e compteur).
+//  La carte (« Heute automatisch erledigt » / « Wartet auf dich ») n'est PAS ici : elle lira je_bereich de netz_automatik_heute
+//  (AUTO, 120600 ; Leitung seule) dans un lot à part, sur décision de DOK — pas de 2e compteur, pas de vue morte.
 // ============================================================
 import { useEffect, useMemo, useRef } from "react";
-import { tt } from "../../i18n.js";
 import { berlinTag, berlinTagPlus } from "../../lib/dates.js";
 import { autopilotRessourcenAn } from "./schalter.js";
 import { ressourcenPlanen } from "./planer.js";
-import { ressourcenAusfuehren, VERLAUF_AKTION } from "./ausfuehren.js";
-import "./ressourcen-autopilot-1214.css";
+import { ressourcenAusfuehren } from "./ausfuehren.js";
 
 async function verlaufStandard(e) {
   const { logEreignis } = await import("../../lib/verlauf.js");
@@ -51,39 +49,3 @@ export default function RessourcenAutopilot({ lage, haende, bereit = true, an = 
   return null;
 }
 
-/** La vue de la carte (chiffres déjà prêts par karte.js) — sans lecture ; montée quand AUTO expose netz_automatik_heute. */
-export function RessourcenAutopilotAnsicht({ k, onEinspruch = null }) {
-  if (!k) return null;
-  return (
-    <section className="res-auto" data-res-auto="1214" data-anker="ressourcen.autopilot" data-verlauf-aktion={VERLAUF_AKTION} aria-label={tt("Ressourcen-Autopilot")}>
-      <div className="res-auto-zahlen">
-        <div className="res-auto-zahl" data-art="erledigt">
-          <span className="res-auto-wert">{k.erledigt}</span>
-          <span className="res-auto-label">{tt("Heute automatisch erledigt")}</span>
-        </div>
-        <div className="res-auto-zahl" data-art="wartet" data-leer={k.wartet.length === 0 ? "ja" : undefined}>
-          <span className="res-auto-wert">{k.wartet.length}</span>
-          <span className="res-auto-label">{tt("Wartet auf dich")}</span>
-        </div>
-      </div>
-      {k.jeModul.length > 0 && (
-        <p className="res-auto-module">{k.jeModul.map((m) => `${tt(m.name)}: ${m.n}`).join(" · ")}</p>
-      )}
-      <p className="res-auto-satz">{tt(k.satz)}</p>
-      {k.wartet.length > 0 && (
-        <ul className="res-auto-liste">
-          {k.wartet.map((w) => (
-            <li key={w.id} className="res-auto-zeile">
-              <span className="res-auto-grund">{w.name ? `${tt(w.name)} · ` : ""}{w.grund}</span>
-              <span className="res-auto-frist">{tt("noch")} {w.std} {tt("Std.")}</span>
-              {onEinspruch && (
-                <button type="button" className="res-auto-einspruch" onClick={() => onEinspruch(w.id)}>{tt("Einspruch")}</button>
-              )}
-            </li>
-          ))}
-        </ul>
-      )}
-      <p className="res-auto-bleibt">{tt(k.bleibt)}</p>
-    </section>
-  );
-}

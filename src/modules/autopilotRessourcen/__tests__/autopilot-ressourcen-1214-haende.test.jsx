@@ -4,8 +4,7 @@ import path from "node:path";
 import { describe, it, expect, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { fgAnalyseHand, fgLage, fgAdressenGeladen } from "../haende.js";
-import { ressourcenKarte, restStunden } from "../karte.js";
-import RessourcenAutopilot, { RessourcenAutopilotAnsicht, ressourcenLauf } from "../RessourcenAutopilot.jsx";
+import RessourcenAutopilot, { ressourcenLauf } from "../RessourcenAutopilot.jsx";
 import { autopilotRessourcenAn } from "../schalter.js";
 
 const HIER = path.dirname(new URL(import.meta.url).pathname);
@@ -68,19 +67,7 @@ describe("le passage (planifier → mains de l'écran → Verlauf)", () => {
   });
 });
 
-describe("la carte", () => {
-  it("logique : erledigt, par module, wartet = Einspruch en cours, heures en « Std. »", () => {
-    const jetzt = Date.parse("2026-12-14T10:00:00Z");
-    expect(restStunden("2026-12-15T09:30:00Z", jetzt)).toBe(24);
-    expect(ressourcenKarte(null)).toBeNull();
-    const k = ressourcenKarte({ erledigt: 3, je_modul: { psa: 2, fuhrpark: 1 },
-      einspruch_laeuft: [{ id: "x", modul: "unterkunft", grund: "Automatisch: Auszug", faellig_ab: "2026-12-14T15:00:00Z" }] }, jetzt);
-    expect(k.erledigt).toBe(3);
-    expect(k.jeModul.map((m) => m.name)).toEqual(["Fuhrpark", "PSA"]);
-    expect(k.wartet).toHaveLength(1);
-    expect(k.satz).toContain("5 Std.");
-    expect(ressourcenKarte({ erledigt: 0 }).satz).toBe("Nichts wartet auf dich — alles Weitere läuft von allein.");
-  });
+describe("le déclencheur (la carte viendra de je_bereich, lot à part)", () => {
   it("clés AUS (défaut) : rien de monté, rien écrit ; le déclencheur ne rend jamais rien à l'écran", () => {
     expect(autopilotRessourcenAn()).toBe(false);
     const verlauf = vi.fn();
@@ -90,16 +77,8 @@ describe("la carte", () => {
     expect(hand).not.toHaveBeenCalled();
     expect(verlauf).not.toHaveBeenCalled();
   });
-  it("vue : textes allemands, Einspruch, « Std. »", () => {
-    const k = ressourcenKarte({ erledigt: 2, je_modul: { material: 2 }, einspruch_laeuft: [{ id: "x", modul: "material", grund: "Miete beenden", faellig_ab: new Date(Date.now() + 3 * 3600000).toISOString() }] });
-    const html = renderToStaticMarkup(<RessourcenAutopilotAnsicht k={k} onEinspruch={() => {}} />);
-    for (const w of ["Heute automatisch erledigt", "Wartet auf dich", "Material: 2", "Std.", "Einspruch", "Lohnbuchhaltung"]) expect(html).toContain(w);
-    expect(html).toContain('data-res-auto="1214"');
-  });
-  it("feuille : pas de px sauf 1px, pas de #000 ; vue sans <select> ni input date/time", () => {
-    const css = fs.readFileSync(path.join(HIER, "..", "ressourcen-autopilot-1214.css"), "utf8");
-    expect(css.match(/\b(?!1px)\d+(\.\d+)?px\b/g)).toBeNull();
-    expect(/#000\b|#000000\b/i.test(css)).toBe(false);
+  it("pas de feuille ni de vue ici ; sans <select> ni input date/time", () => {
+    expect(fs.existsSync(path.join(HIER, "..", "ressourcen-autopilot-1214.css"))).toBe(false);
     const jsx = fs.readFileSync(path.join(HIER, "..", "RessourcenAutopilot.jsx"), "utf8");
     expect(/<select|type="(date|time)"/.test(jsx)).toBe(false);
   });
