@@ -5,8 +5,8 @@
 //  ou zwilling:autopilot_1214 AUS, ou niveau < 4 : rien de monté, rien lu, rien écrit — l'écran d'aujourd'hui, bit pour bit.
 //  Clés AN : un passage quand la situation change (plafond 25 gestes, une seule fois par geste et par onglet),
 //  trace au Verlauf existant. Ne rend rien à l'écran.
-//  La carte (« Heute automatisch erledigt » / « Wartet auf dich ») n'est PAS ici : elle lira je_bereich de netz_automatik_heute
-//  (AUTO, 120600 ; Leitung seule) dans un lot à part, sur décision de DOK — pas de 2e compteur, pas de vue morte.
+//  La carte (« Heute automatisch erledigt » / « Wartet auf dich ») n'est PAS ici : RessourcenKarte.jsx, chez la GF, lit
+//  je_bereich de netz_automatik_heute (AUTO, 120600 ; Leitung seule) — pas de 2e compteur.
 // ============================================================
 import { useEffect, useMemo, useRef } from "react";
 import { berlinTag, berlinTagPlus } from "../../lib/dates.js";
