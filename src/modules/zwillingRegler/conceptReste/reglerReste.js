@@ -67,6 +67,8 @@ export function useTitulare(an = true) {
 export const STOERUNGEN = Object.freeze({
   sperrpause: { titel: "Sperrpause entfällt", objektArt: "schicht", hinweis: "Einsatzleitung, Projektleitung, Fahrgemeinschaft, Unterkunft und LN werden benachrichtigt." },
   panne: { titel: "Panne am Fahrzeug", objektArt: "fahrzeug", hinweis: "Fuhrpark, Einsatzleitung und Fahrgemeinschaft werden benachrichtigt." },
+  // Z1 AUTO-VERW (14.12) concept §12 : l'alarme directe à la GF ; seulement clés autopilot:verwaltung_1214 + zwilling:autopilot_1214 AN
+  sicherheitsrisiko: { titel: "Sicherheitsrisiko", objektArt: "schicht", hinweis: "Geht sofort direkt an die Geschäftsführung, mit Glocke.", autopilot: true },
 });
 const REF_OK = /^[A-Za-z0-9_:.#|-]{1,120}$/;
 /** La référence d'un objet, au format que le serveur accepte (lettres, chiffres, « _:.#|- »). */
@@ -75,6 +77,7 @@ export const objektRef = (s) => String(s || "").trim().replace(/\s+/g, "-").repl
 export async function stoerungMelden(art, ref, { melden = ereignisMelden, an = conceptResteAn } = {}) {
   const s = STOERUNGEN[art];
   if (!an() || !s) return null;
+  if (s.autopilot) return autopilotVerwAn() ? sicherheitsrisikoMelden(s.objektArt, objektRef(ref)) : null;   // Z1 AUTO-VERW (14.12) : sa porte à lui (AUS : rien)
   const fz = art === "panne" && objektSchluesselAn() ? fahrzeugKette(ref) : "";   // Z1 N3 339 (2) : AN → la Panne porte la clé t7 du véhicule
   const r = fz ? kurzHash(fz) : objektRef(ref);
   if (!REF_OK.test(r)) return { fehler: true, code: "22023" };
@@ -82,3 +85,4 @@ export async function stoerungMelden(art, ref, { melden = ereignisMelden, an = c
   return out == null ? { fehler: true, code: "55000" } : out;
 }
 import { objektSchluesselAn, fahrzeugKette } from "../../zwillingZustand/objektSchluessel1213.js"; import { kurzHash } from "../../zwillingZustand/assistenten.js";   // Z1 N3 (13.12) ligne 339 (2) — AUS : la référence d'hier
+import { autopilotVerwAn } from "../../verwaltung/autopilot/schalter.js"; import { sicherheitsrisikoMelden } from "../../verwaltung/autopilot/sicherheit.js";   // Z1 AUTO-VERW (14.12) — AUS : rien

@@ -136,7 +136,7 @@ describe("Audit A · Chapitre 2 — Le Regelkreis", () => {
   });
 
   it("#18 · § 2 — Perturbations : Sperrpause et Panne se signalent au Zwilling (porte d'événement), objet référencé", async () => {
-    expect(Object.keys(STOERUNGEN).sort()).toEqual(["panne", "sperrpause"]);
+    expect(Object.keys(STOERUNGEN).sort()).toEqual(["panne", "sicherheitsrisiko", "sperrpause"]);   // Z1 AUTO-VERW (14.12) : + Sicherheitsrisiko (concept §12), seulement clés autopilot AN
     const gesendet = [];
     const melden = async (e) => { gesendet.push(e); return { ok: true }; };
     expect(await stoerungMelden("sperrpause", "KW50 b0 d1", { melden, an: () => true })).toEqual({ ok: true });
