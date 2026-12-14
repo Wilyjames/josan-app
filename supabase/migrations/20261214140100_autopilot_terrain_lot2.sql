@@ -43,9 +43,9 @@
 -- La Vertretung d'un profil CE JOUR : le profil n'a aucun compte présent (zwilling_profil_abwesend) et une Vertretung est
 -- posée (zwilling_vertretung) → ce profil ; sinon null.
 create or replace function public.autopilot_terrain_1214_vertretung(p_profil text, p_tag date)
-returns text language sql stable security definer set search_path = '' as $$
-  select v.vertretung from public.zwilling_vertretung v
-   where v.profil = p_profil and v.vertretung is not null and public.zwilling_profil_abwesend(p_profil, p_tag);
+returns text language plpgsql stable security definer set search_path = '' as $$ begin   -- plpgsql : corps lu à l'appel (monde sans Zwilling : création sans erreur)
+  return (select v.vertretung from public.zwilling_vertretung v
+   where v.profil = p_profil and v.vertretung is not null and public.zwilling_profil_abwesend(p_profil, p_tag) limit 1); end
 $$;
 revoke all on function public.autopilot_terrain_1214_vertretung(text, date) from public, anon, authenticated;
 grant execute on function public.autopilot_terrain_1214_vertretung(text, date) to service_role;
@@ -99,10 +99,10 @@ grant execute on function public.autopilot_terrain_1214_meldung_gf_an() to servi
 
 -- la Geschäftsführung (profil chefin, compte actif) et elle seule
 create or replace function public.autopilot_terrain_1214_ist_gf(p_uid uuid)
-returns boolean language sql stable security definer set search_path = '' as $$
-  select exists (select 1 from public.profiles p
+returns boolean language plpgsql stable security definer set search_path = '' as $$ begin   -- plpgsql : idem
+  return exists (select 1 from public.profiles p
                   where p.id = p_uid and coalesce(p.aktiv, false) and p.role = 'disposition'
-                    and p_uid = any (coalesce(public.zwilling_verteil_konten('chefin'), '{}'::uuid[])));
+                    and p_uid = any (coalesce(public.zwilling_verteil_konten('chefin'), '{}'::uuid[]))); end
 $$;
 revoke all on function public.autopilot_terrain_1214_ist_gf(uuid) from public, anon, authenticated;
 grant execute on function public.autopilot_terrain_1214_ist_gf(uuid) to service_role;
