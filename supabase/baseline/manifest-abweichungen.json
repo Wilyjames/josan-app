@@ -5291,6 +5291,44 @@
     "20261214110000": [
       "funktion:zwilling_stufe5_tx()",
       "koerper:zwilling_stufe5_tx()"
+    ],
+    "20261214120000": [
+      "funktion:autopilot_an(p_domaene text)",
+      "funktion:autopilot_karte_tx()",
+      "funktion:autopilot_tx(p_domaene text)",
+      "funktion:zwilling_autopilot_an()",
+      "funktion:zwilling_autopilot_tx()",
+      "koerper:autopilot_an(p_domaene text)",
+      "koerper:autopilot_karte_tx()",
+      "koerper:autopilot_tx(p_domaene text)",
+      "koerper:zwilling_autopilot_an()",
+      "koerper:zwilling_autopilot_tx()"
+    ],
+    "20261214120100": [
+      "constraint:zwilling_autopilot_uhr.zwilling_autopilot_uhr_id_check",
+      "constraint:zwilling_autopilot_uhr.zwilling_autopilot_uhr_letzte_zaehler_check",
+      "constraint:zwilling_autopilot_uhr.zwilling_autopilot_uhr_pkey",
+      "funktion:netz_autopilot_aufraeumen()",
+      "funktion:netz_autopilot_heute(p_von timestamp with time zone, p_bis timestamp with time zone)",
+      "funktion:netz_autopilot_nachziehen()",
+      "funktion:zwilling_autopilot_seit()",
+      "index:zwilling_autopilot_uhr_pkey",
+      "koerper:netz_autopilot_aufraeumen()",
+      "koerper:netz_autopilot_heute(p_von timestamp with time zone, p_bis timestamp with time zone)",
+      "koerper:netz_autopilot_nachziehen()",
+      "koerper:zwilling_autopilot_seit()",
+      "recht:zwilling_autopilot_uhr anon",
+      "recht:zwilling_autopilot_uhr authenticated",
+      "recht:zwilling_autopilot_uhr service_role",
+      "spalte:zwilling_autopilot_uhr.an_seit",
+      "spalte:zwilling_autopilot_uhr.id",
+      "spalte:zwilling_autopilot_uhr.letzte_zaehler",
+      "spalte:zwilling_autopilot_uhr.letzter_lauf",
+      "tabelle:zwilling_autopilot_uhr"
+    ],
+    "20261214120200": [
+      "funktion:zwilling_autopilot_frei(p_id text)",
+      "koerper:zwilling_autopilot_frei(p_id text)"
     ]
   },
   "jamais": {
