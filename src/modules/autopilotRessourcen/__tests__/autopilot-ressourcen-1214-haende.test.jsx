@@ -3,24 +3,12 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, it, expect, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import { psaHand, fgAnalyseHand, fgLage, fgAdressenGeladen } from "../haende.js";
+import { fgAnalyseHand, fgLage, fgAdressenGeladen } from "../haende.js";
 import { ressourcenKarte, restStunden } from "../karte.js";
 import RessourcenAutopilot, { RessourcenAutopilotAnsicht, ressourcenLauf } from "../RessourcenAutopilot.jsx";
 import { autopilotRessourcenAn } from "../schalter.js";
 
 const HIER = path.dirname(new URL(import.meta.url).pathname);
-
-describe("② main PSA (porte psaBestellungSpeichern)", () => {
-  it("brouillon « offen », clientRequestId = clé du geste ; plus sous le minimum → hinfällig", async () => {
-    const speichern = vi.fn(async (b) => ({ id: "b1", ...b }));
-    const artikel = [{ id: "a1", name: "Handschuhe", bestand: 1, mindest: 5 }, { id: "a2", name: "Helm", bestand: 9, mindest: 2 }];
-    const hand = psaHand({ speichern, artikel });
-    expect(await hand({ artikelId: "a1", menge: 4, schluessel: "res:psa:mindest:a1:2026-12-14" })).toBe("ok");
-    expect(speichern).toHaveBeenCalledWith(expect.objectContaining({ artikelId: "a1", menge: 4, status: "offen", clientRequestId: "res:psa:mindest:a1:2026-12-14" }));
-    expect(await hand({ artikelId: "a2", menge: 1, schluessel: "k" })).toBe("hinfaellig");
-    expect(speichern).toHaveBeenCalledTimes(1);
-  });
-});
 
 describe("③ main Fahrgemeinschaft (fonction du bouton « Analyse aktualisieren »)", () => {
   it("seulement la Baustelle et le jour affichés ; non enregistrée → erreur (le geste reste « wartet »)", async () => {
@@ -46,27 +34,26 @@ describe("③ main Fahrgemeinschaft (fonction du bouton « Analyse aktualisieren
 
 describe("le passage (planifier → mains de l'écran → Verlauf)", () => {
   const jetzt = new Date("2026-12-14T10:00:00Z");
+  const fg = (datum, analysieren) => ({ lage: fgLage({ datum, baustelle: "B1", eintraege: [{ name: "A" }, { name: "B" }], vorschlaege: [] }),
+    haende: { fg_analyse: fgAnalyseHand({ analysieren, baustelle: "B1", datum }) } });
   it("clé AUS : rien appelé", async () => {
-    const hand = vi.fn();
-    expect(await ressourcenLauf({ lage: { psaArtikel: [{ id: "a1", bestand: 0, mindest: 3 }] }, haende: { psa_bestellentwurf: hand }, an: false, jetzt, erledigt: new Set() })).toEqual({ lauf: "aus", ergebnisse: [] });
-    expect(hand).not.toHaveBeenCalled();
+    const analysieren = vi.fn(async () => true);
+    expect(await ressourcenLauf({ ...fg("2026-12-15", analysieren), an: false, jetzt, erledigt: new Set() })).toEqual({ lauf: "aus", ergebnisse: [] });
+    expect(analysieren).not.toHaveBeenCalled();
   });
-  it("PSA : un brouillon par la porte, une seule fois (rejeu = rien), trace « automatisch »", async () => {
+  it("une seule fois par onglet (rejeu = rien), trace « automatisch » au profil du module", async () => {
     const erledigt = new Set();
-    const speichern = vi.fn(async (b) => b);
+    const analysieren = vi.fn(async () => true);
     const verlauf = vi.fn();
-    const artikel = [{ id: "a1", name: "Handschuhe", bestand: 0, mindest: 3 }];
-    const lage = { psaArtikel: artikel, psaBestellungen: [] };
-    const haende = { psa_bestellentwurf: psaHand({ speichern, artikel }) };
-    const r1 = await ressourcenLauf({ lage, haende, an: true, verlauf, jetzt, erledigt });
+    const r1 = await ressourcenLauf({ ...fg("2026-12-15", analysieren), an: true, verlauf, jetzt, erledigt });
     expect(r1.ausgefuehrt).toBe(1);
-    await ressourcenLauf({ lage, haende, an: true, verlauf, jetzt, erledigt });
-    expect(speichern).toHaveBeenCalledTimes(1);
+    await ressourcenLauf({ ...fg("2026-12-15", analysieren), an: true, verlauf, jetzt, erledigt });
+    expect(analysieren).toHaveBeenCalledTimes(1);
     expect(verlauf).toHaveBeenCalledTimes(1);
-    expect(verlauf).toHaveBeenCalledWith(expect.objectContaining({ akteur: "automatisch", rolle: "verwaltung" }));
+    expect(verlauf).toHaveBeenCalledWith(expect.objectContaining({ akteur: "automatisch", rolle: "fahrgemeinschaft" }));
   });
-  it("un geste sans main sur cet écran n'est pas tenté", async () => {
-    const r = await ressourcenLauf({ lage: { psaArtikel: [{ id: "a1", bestand: 0, mindest: 3 }], psaBestellungen: [] }, haende: {}, an: true, jetzt, erledigt: new Set() });
+  it("un geste sans main sur cet écran n'est pas tenté ; PSA n'est plus un geste du navigateur", async () => {
+    const r = await ressourcenLauf({ lage: { psaArtikel: [{ id: "a1", bestand: 0, mindest: 3 }], psaBestellungen: [] }, haende: { psa_bestellentwurf: vi.fn() }, an: true, jetzt, erledigt: new Set() });
     expect(r.ergebnisse).toEqual([]);
   });
   it("Fahrgemeinschaft : seulement le lendemain (Berlin)", async () => {
@@ -98,7 +85,7 @@ describe("la carte", () => {
     expect(autopilotRessourcenAn()).toBe(false);
     const verlauf = vi.fn();
     const hand = vi.fn();
-    expect(renderToStaticMarkup(<RessourcenAutopilot lage={{ psaArtikel: [{ id: "a1", bestand: 0, mindest: 3 }] }} haende={{ psa_bestellentwurf: hand }} verlauf={verlauf} />)).toBe("");
+    expect(renderToStaticMarkup(<RessourcenAutopilot lage={fgLage({ datum: "2026-12-15", baustelle: "B1", eintraege: [{ name: "A" }, { name: "B" }] })} haende={{ fg_analyse: hand }} verlauf={verlauf} />)).toBe("");
     expect(renderToStaticMarkup(<RessourcenAutopilot an lage={{}} haende={{}} verlauf={verlauf} />)).toBe("");
     expect(hand).not.toHaveBeenCalled();
     expect(verlauf).not.toHaveBeenCalled();

@@ -5379,6 +5379,10 @@
       "funktion:autopilot_stufen_lesen()",
       "koerper:autopilot_darf(p_domaene text, p_noetig integer)",
       "koerper:autopilot_stufen_lesen()"
+    ],
+    "20261214170100": [
+      "funktion:tagesbericht_netz_ereignisse_psa()",
+      "koerper:tagesbericht_netz_ereignisse_psa()"
     ]
   },
   "jamais": {

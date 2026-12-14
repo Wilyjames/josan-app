@@ -3,7 +3,7 @@ import { describe, it, expect, afterEach } from "vitest";
 import { autopilotLeserSetzen, autopilotStufenSetzen } from "../../../lib/autopilot/autopilot.js";
 import { autopilotRessourcenAn, AUTOPILOT_RESSOURCEN_SCHALTER, AUTOPILOT_MASTER_SCHALTER } from "../schalter.js";
 import { INVENTAR, automatisierbar, inventarZaehlen } from "../inventar.js";
-import { psaBestellentwuerfe, fgAnalysenFaellig, ressourcenPlanen } from "../planer.js";
+import { fgAnalysenFaellig, ressourcenPlanen } from "../planer.js";
 
 const karte = (o) => (k) => o[k] === "an";
 
@@ -41,7 +41,7 @@ describe("inventaire", () => {
     const z = inventarZaehlen();
     expect(z.paie).toBe(3);
     expect(z.auto + z.auto_24h + z.server + z.netz + z.mensch).toBe(INVENTAR.length);
-    expect(z.netz).toBe(2);
+    expect(z.netz).toBe(3);
   });
   it("ids uniques", () => { expect(new Set(INVENTAR.map((e) => e.id)).size).toBe(INVENTAR.length); });
 });
@@ -62,14 +62,12 @@ describe("① retiré (le Netz porte ces faits) ; Projekte jamais automatique", 
   });
 });
 
-describe("② PSA unter Mindest → Bestellentwurf", () => {
-  const art = [{ id: "helm", bestand: 2, mindest: 5 }, { id: "weste", bestand: 9, mindest: 5 }, { id: "brille", bestand: 0, mindest: 3 }];
-  it("un brouillon par article sous le minimum, sauf commande ouverte ; jamais « bestellt »", () => {
-    const g = psaBestellentwuerfe(art, [{ artikelId: "brille", status: "offen" }], { heute: "2026-12-14" });
-    expect(g.map((x) => x.geste.artikelId)).toEqual(["helm"]);
-    expect(g[0].geste).toEqual({ art: "psa_bestellentwurf", artikelId: "helm", menge: 3, status: "offen" });
-    expect(g[0].profil).toBe("verwaltung");
-    expect(psaBestellentwuerfe(art, [{ artikelId: "brille", status: "geliefert" }], { heute: "x" })).toHaveLength(2);
+describe("② PSA : porté par le Netz (S110), plus par le navigateur", () => {
+  it("l'entrée PSA est « netz », non exécutable ; aucun geste PSA planifié", () => {
+    const e = INVENTAR.find((x) => x.id === "res-psa-mindest");
+    expect(e.entscheid).toBe("netz");
+    expect(automatisierbar(e)).toBe(false);
+    expect(ressourcenPlanen({ psaArtikel: [{ id: "helm", bestand: 0, mindest: 5 }], psaBestellungen: [] }, { heute: "2026-12-14", morgen: "2026-12-15" })).toEqual([]);
   });
 });
 
@@ -91,7 +89,7 @@ describe("passage complet", () => {
     const b = ressourcenPlanen(lage, { heute: "2026-12-14", morgen: "2026-12-15" });
     expect(a).toEqual(b);
     expect(a.map((x) => x.schluessel)).toEqual([...a.map((x) => x.schluessel)].sort());
-    expect(a.map((x) => x.geste.art)).toEqual(["fg_analyse", "psa_bestellentwurf"]);
+    expect(a.map((x) => x.geste.art)).toEqual(["fg_analyse"]);
     expect(ressourcenPlanen(lage, { an: false })).toEqual([]);
   });
 });

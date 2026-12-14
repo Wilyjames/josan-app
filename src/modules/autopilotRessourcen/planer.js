@@ -7,7 +7,6 @@
 //  grund est le texte allemand écrit au Verlauf avec la marque « automatisch ».
 //  Clé AUS : rien (liste vide), sans calcul.
 // ============================================================
-import { psaUnterMindest } from "../verwaltung/logic.js";
 import { INVENTAR, automatisierbar } from "./inventar.js";
 
 const SCHLUESSEL_ZEICHEN = /[^A-Za-z0-9_:#./-]/g;
@@ -24,25 +23,8 @@ function geste(inventarId, rest) {
   return { modul: e.modul, katalog: e.katalog, inventar: e.id, stunden: e.stunden || 0, profil: e.profil, ...rest };
 }
 
-/** ② PSA unter Mindestbestand → Bestellentwurf „offen“ an die Verwaltung (statt Liste ansehen und „＋ Bestellung“). */
-export function psaBestellentwuerfe(psaArtikel, bestellungen, { an = true, heute } = {}) {
-  if (!an) return [];
-  const offen = new Set((bestellungen || []).filter((b) => b && b.status !== "geliefert" && b.status !== "storniert")
-    .map((b) => String(b.artikelId)));
-  const aus = [];
-  for (const a of psaUnterMindest(psaArtikel)) {
-    if (!a || a.id == null || offen.has(String(a.id))) continue;
-    const fehlt = Math.max(1, Math.ceil((+a.mindest || 0) - (+a.bestand || 0)));
-    const g = geste("res-psa-mindest", {
-      schluessel: `res:psa:mindest:${sicher(a.id)}:${sicher(heute || "")}`,
-      grund: `Automatisch: PSA unter Mindestbestand (${+a.bestand || 0} von ${+a.mindest}) — Bestellentwurf über ${fehlt} angelegt, noch nicht bestellt`,
-      bezug: String(a.id).slice(0, 200),
-      geste: { art: "psa_bestellentwurf", artikelId: a.id, menge: fehlt, status: "offen" },
-    });
-    if (g) aus.push(g);
-  }
-  return aus;
-}
+// ② (PSA unter Mindest → Bestellentwurf) RETIRÉ du navigateur le 14.12 (décision DOK) : porté par le Netz — fait D2
+//    psa:unter_mindest (20261214170100) et lien S110 → materialbestellung (src/lib/zwilling/drahtResPsa1214.js).
 
 /** ③ Fahrgemeinschaft: Analyse für morgen fällig (statt „Analyse aktualisieren“ je Baustelle).
  *  einsaetze: [{ baustelle, tag, maIds: [] }] ; letzteAnalyse: { "<baustelle>|<tag>": iso } ; ab 2 MA. */
@@ -73,7 +55,6 @@ export function ressourcenPlanen(lage, { an = true, heute, morgen } = {}) {
   if (!an) return [];
   const l = lage || {};
   return [
-    ...psaBestellentwuerfe(l.psaArtikel, l.psaBestellungen, { heute }),
     ...fgAnalysenFaellig(l.einsaetze, l.fgLetzteAnalyse, { tag: morgen }),
   ].sort((a, b) => (a.schluessel < b.schluessel ? -1 : a.schluessel > b.schluessel ? 1 : 0));
 }
