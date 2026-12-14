@@ -7,10 +7,10 @@
 drop trigger if exists trg_98_zwilling_uploads on public.app_state;
 update public.zwilling_fakten
    set offen = false, geschlossen_am = now(), daten = daten || jsonb_build_object('zu', 'inverse')
- where offen and quelle = 'ereignis' and herkunft in ('upload_tuev', 'upload_nachweis');
+ where offen and quelle = 'ereignis' and herkunft in ('upload_tuev', 'upload_adac', 'upload_nachweis');
 drop function if exists public.zwilling_uploads_folgen();
 drop function if exists public.zwilling_uploads_nachweis(jsonb, jsonb, boolean, jsonb, jsonb);
-drop function if exists public.zwilling_uploads_tuev(jsonb, jsonb, boolean);
+drop function if exists public.zwilling_uploads_fahrzeug(jsonb, jsonb, boolean, text, text, text, text, text, text);
 drop function if exists public.zwilling_uploads_fakt(text, text, text, text, text, text, text, text[], jsonb);
 drop function if exists public.zwilling_uploads_kurz(text);
 drop function if exists public.zwilling_uploads_an();

@@ -17,10 +17,14 @@
 --     (« fahrzeug-id:<id> », « person|<maId> »), sans nom ni plaque.
 --  ③ public.zwilling_uploads_fakt(...) : UN fait dans public.zwilling_fakten (quelle « ereignis », identifiant déterministe :
 --     la même pièce = la même ligne, jamais rouverte), avec sa ligne du catalogue (zwilling_katalog) et son profil de métier.
---  ④ public.zwilling_uploads_tuev(alt, neu, oeffnen) : une pièce « tuev » NEUVE → « TÜV-Bericht eingegangen — neues TÜV-Datum
+--  ④ public.zwilling_uploads_fahrzeug(alt, neu, oeffnen, art, feld, …) : une pièce datée NEUVE du Fahrzeug-Postfach.
+--     · « tuev » NEUVE → « TÜV-Bericht eingegangen — neues TÜV-Datum
 --     eintragen » (ligne 5419ac8929 « Neues TÜV-Datum eintragen », profil fuhrpark, objet fahrzeug). Le fait se ferme quand
 --     tuevBis de ce véhicule change (la règle existante fahrzeug_tuev_laeuft_ab suit d'elle-même), ou quand la pièce ou le
 --     véhicule disparaît.
+--     · « adac » (ADAC-Ausweis) NEUVE → « ADAC-Ausweis eingegangen — neues ADAC-Datum eintragen » (ligne 42e3dce656
+--     « ADAC-Daten speichern / ADAC-Ausweis hochladen », profil fuhrpark) ; fermé quand adacBis change. La Versicherung
+--     (montants, Kfz-Kosten) et la Werkstatt-Rechnung (coûts de réparation) ne sont PAS touchées.
 --  ⑤ public.zwilling_uploads_nachweis(alt, neu, oeffnen, qualis, verwaltung) : une entrée de state:qualis qui reçoit son
 --     fichier (neuve, ou Datei nachgereicht) → « Nachweis eingereicht — prüfen und übernehmen » (ligne 79d494a15d, profil
 --     verwaltung, objet person). Le fait se ferme à l'Übernahme (maDokumente « dok-q-<id> » : ma_nicht_planbar suit), ou quand
@@ -91,8 +95,9 @@ end;
 $$;
 revoke all on function public.zwilling_uploads_fakt(text, text, text, text, text, text, text, text[], jsonb) from public, anon, authenticated, service_role;
 
--- ④ TÜV-/HU-Bericht ----------------------------------------------------------------------------------------------
-create or replace function public.zwilling_uploads_tuev(p_alt jsonb, p_neu jsonb, p_oeffnen boolean)
+-- ④ une pièce datée du véhicule (TÜV-/HU-Bericht → tuevBis ; ADAC-Ausweis → adacBis) ------------------------------
+create or replace function public.zwilling_uploads_fahrzeug(p_alt jsonb, p_neu jsonb, p_oeffnen boolean, p_art text, p_feld text,
+  p_herkunft text, p_regel text, p_katalog text, p_titel text)
 returns void language plpgsql volatile security definer set search_path = '' as $$
 declare
   v_alt text[];
@@ -111,26 +116,25 @@ begin
                case when jsonb_typeof(p_alt -> 'dokumente') = 'array' then p_alt -> 'dokumente' else '[]'::jsonb end) x
               where jsonb_typeof(x) = 'object'), '{}'::text[]);
     for d in select x from jsonb_array_elements(p_neu -> 'dokumente') x
-              where jsonb_typeof(x) = 'object' and x ->> 'art' = 'tuev' and coalesce(x ->> 'id', '') <> ''
+              where jsonb_typeof(x) = 'object' and x ->> 'art' = p_art and coalesce(x ->> 'id', '') <> ''
                 and coalesce(x ->> 'fahrzeugId', '') <> '' and coalesce(x ->> 'geloescht', 'false') in ('false', '')
                 and not ((x ->> 'id') = any (v_alt)) loop
       fz := (select x from jsonb_array_elements(p_neu -> 'fahrzeuge') x
               where jsonb_typeof(x) = 'object' and x ->> 'id' = d ->> 'fahrzeugId' limit 1);
       continue when fz is null;
-      perform public.zwilling_uploads_fakt('upload_tuev', 'upload_tuev_eingegangen', '5419ac8929', 'fahrzeug',
+      perform public.zwilling_uploads_fakt(p_herkunft, p_regel, p_katalog, 'fahrzeug',
         public.zwilling_uploads_kurz('fahrzeug-id:' || (fz ->> 'id')), public.zwilling_uploads_kurz(d ->> 'id'),
-        'TÜV-Bericht eingegangen — neues TÜV-Datum eintragen', array['fuhrpark'],
-        jsonb_build_object('tuev_vorher', coalesce(fz ->> 'tuevBis', '')));
+        p_titel, array['fuhrpark'], jsonb_build_object('feld', p_feld, 'vorher', coalesce(fz ->> p_feld, '')));
     end loop;
   end if;
-  -- fermer : le nouveau TÜV-Datum est saisi, ou la pièce / le véhicule n'est plus là
-  for z in select f.id, f.objekt_ref, f.daten from public.zwilling_fakten f where f.herkunft = 'upload_tuev' and f.offen loop
+  -- fermer : la nouvelle date est saisie, ou la pièce / le véhicule n'est plus là
+  for z in select f.id, f.objekt_ref, f.daten from public.zwilling_fakten f where f.herkunft = p_herkunft and f.offen loop
     fz := (select x from jsonb_array_elements(p_neu -> 'fahrzeuge') x
             where jsonb_typeof(x) = 'object' and public.zwilling_uploads_kurz('fahrzeug-id:' || coalesce(x ->> 'id', '')) = z.objekt_ref limit 1);
     v_da := exists (select 1 from jsonb_array_elements(p_neu -> 'dokumente') x
-                     where jsonb_typeof(x) = 'object' and x ->> 'art' = 'tuev' and coalesce(x ->> 'geloescht', 'false') in ('false', '')
+                     where jsonb_typeof(x) = 'object' and x ->> 'art' = p_art and coalesce(x ->> 'geloescht', 'false') in ('false', '')
                        and public.zwilling_uploads_kurz(coalesce(x ->> 'id', '')) = z.daten ->> 'stueck');
-    if fz is null or not v_da or coalesce(fz ->> 'tuevBis', '') is distinct from coalesce(z.daten ->> 'tuev_vorher', '') then
+    if fz is null or not v_da or coalesce(fz ->> p_feld, '') is distinct from coalesce(z.daten ->> 'vorher', '') then
       update public.zwilling_fakten
          set offen = false, geschlossen_am = now(), letzte_am = now(),
              daten = daten || jsonb_build_object('zu', case when fz is not null and v_da then 'erledigt' else 'entfallen' end)
@@ -139,7 +143,7 @@ begin
   end loop;
 end;
 $$;
-revoke all on function public.zwilling_uploads_tuev(jsonb, jsonb, boolean) from public, anon, authenticated, service_role;
+revoke all on function public.zwilling_uploads_fahrzeug(jsonb, jsonb, boolean, text, text, text, text, text, text) from public, anon, authenticated, service_role;
 
 -- ⑤ Nachweis du Mitarbeiter -----------------------------------------------------------------------------------------
 create or replace function public.zwilling_uploads_nachweis(p_alt jsonb, p_neu jsonb, p_oeffnen boolean, p_qualis jsonb, p_verwaltung jsonb)
@@ -200,7 +204,7 @@ begin
     v_an := public.zwilling_uploads_an();
     -- AUS et rien d'ouvert : la base d'aujourd'hui, à l'octet
     if not v_an and not exists (select 1 from public.zwilling_fakten f
-                                 where f.offen and f.quelle = 'ereignis' and f.herkunft in ('upload_tuev', 'upload_nachweis')) then
+                                 where f.offen and f.quelle = 'ereignis' and f.herkunft in ('upload_tuev', 'upload_adac', 'upload_nachweis')) then
       return null;
     end if;
     begin
@@ -216,7 +220,10 @@ begin
       end;
     end if;
     if new.key = 'state:fuhrpark' then
-      perform public.zwilling_uploads_tuev(v_alt, v_neu, v_an);
+      perform public.zwilling_uploads_fahrzeug(v_alt, v_neu, v_an, 'tuev', 'tuevBis', 'upload_tuev', 'upload_tuev_eingegangen',
+        '5419ac8929', 'TÜV-Bericht eingegangen — neues TÜV-Datum eintragen');
+      perform public.zwilling_uploads_fahrzeug(v_alt, v_neu, v_an, 'adac', 'adacBis', 'upload_adac', 'upload_adac_eingegangen',
+        '42e3dce656', 'ADAC-Ausweis eingegangen — neues ADAC-Datum eintragen');
     elsif new.key = 'state:qualis' then
       select a.value into v_kv from public.app_state a where a.key = 'state:verwaltung';
       begin v_anderes := nullif(btrim(coalesce(v_kv, '')), '')::jsonb; exception when others then v_anderes := null; end;

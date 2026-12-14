@@ -6,6 +6,7 @@
 //   ② l'empreinte du serveur = kurzHash du poste (mêmes objets que le Verbunden du client)
 //   ③ TÜV-Bericht déposé (Fahrzeug-Postfach, art « tuev ») → fait « Neues TÜV-Datum eintragen » (ligne 5419ac8929), au
 //     Fuhrpark ; une autre pièce → rien ; réécriture → pas de doublon ; tuevBis changé → le fait se ferme ; pièce retirée → fermé
+//   ③b ADAC-Ausweis déposé (art « adac ») → « Neues ADAC-Datum eintragen » (ligne 42e3dce656) ; adacBis changé → fermé
 //   ④ Nachweis déposé par le MA (state:qualis, avec fichier) → fait « Nachweis eingereicht — prüfen und übernehmen »
 //     (ligne 79d494a15d), à la Verwaltung ; sans fichier → rien ; Datei nachgereicht → fait ; Übernahme (dok-q-<id>) → fermé
 //   ⑤ la file du poste (zwilling_fakten_lesen) : le Fuhrpark voit le fait TÜV, la Lohnbuchhaltung ne voit rien
@@ -51,11 +52,11 @@ const alleUpload = () => q("select id, offen from public.zwilling_fakten where h
 const fnMd5 = async () => Object.fromEntries((await q(`select p.oid::regprocedure::text f, md5(p.prosrc) m from pg_proc p
   join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public'
    and (p.proname like 'zwilling\\_%' or p.proname like 'kv\\_%' or p.proname like 'app\\_state%') order by 1`)).map((r) => [r.f, r.m]));
-const NEU = ["zwilling_uploads_an", "zwilling_uploads_kurz", "zwilling_uploads_fakt", "zwilling_uploads_tuev", "zwilling_uploads_nachweis",
+const NEU = ["zwilling_uploads_an", "zwilling_uploads_kurz", "zwilling_uploads_fakt", "zwilling_uploads_fahrzeug", "zwilling_uploads_nachweis",
   "zwilling_uploads_folgen"];
 
 // des données INVENTÉES (erfunden) — aucun nom réel, aucune plaque réelle
-const FZ = { id: "fz-erfunden-1", kennzeichen: "XX-ER 1 (erfunden)", tuevBis: "2026-12-20", status: "verfuegbar" };
+const FZ = { id: "fz-erfunden-1", kennzeichen: "XX-ER 1 (erfunden)", tuevBis: "2026-12-20", adac: true, adacBis: "2026-12-31", status: "verfuegbar" };
 const FZ2 = { id: "fz-erfunden-2", kennzeichen: "XX-ER 2 (erfunden)", tuevBis: "2027-05-01", status: "verfuegbar" };
 const dok = (id, art, fahrzeugId = FZ.id) => ({ id, fahrzeugId, art, titel: `Bericht ${id} (erfunden)`, dateiId: `file-${id}`, dateiName: `${id}.pdf`, wer: "Disponent (erfunden)", ts: "2026-12-14T09:00:00.000Z" });
 const fuhrpark = (dokumente, fahrzeuge = [FZ, FZ2]) => ({ fahrzeuge, dokumente, ereignisse: [], protokolle: [] });
@@ -163,6 +164,24 @@ describe("ULTRA · 20261214180000 · uploads → Zwilling", () => {
       expect((await fakten("upload_tuev")).map((x) => x.offen)).toEqual([false, false]);
       // la règle existante suit d'elle-même : le TÜV du premier n'est plus « läuft ab » (tuevBis est ce qu'elle lit)
       expect(JSON.parse(await kvLesen("state:fuhrpark")).fahrzeuge[0].tuevBis).toBe("2028-12-20");
+    });
+
+    it("③b ADAC-Ausweis déposé → « Neues ADAC-Datum eintragen » au Fuhrpark ; adacBis changé → fermé ; TÜV intouché", async () => {
+      const tuevVorher = (await fakten("upload_tuev")).length;
+      await kvSetzen("state:fuhrpark", fuhrpark([dok("t-1", "tuev"), dok("v-1", "versicherung"), dok("a-1", "adac")], [{ ...FZ, tuevBis: "2028-12-20" }, FZ2]));
+      let f = await fakten("upload_adac");
+      expect(f.length).toBe(1);
+      expect(f[0]).toMatchObject({ quelle: "ereignis", regel: "upload_adac_eingegangen", katalog_id: "42e3dce656", objekt_art: "fahrzeug",
+        objekt_ref: kurzHash("fahrzeug-id:" + FZ.id), schwere: "orange", inhaber: ["fuhrpark"], offen: true });
+      expect(f[0].titel).toBe("ADAC-Ausweis eingegangen — neues ADAC-Datum eintragen");
+      expect((await fakten("upload_tuev")).length, "une pièce ADAC n'ouvre pas de fait TÜV").toBe(tuevVorher);
+      // le TÜV-Datum bouge : le fait ADAC reste ouvert ; l'ADAC-Datum bouge : il se ferme
+      await kvSetzen("state:fuhrpark", fuhrpark([dok("t-1", "tuev"), dok("v-1", "versicherung"), dok("a-1", "adac")], [{ ...FZ, tuevBis: "2029-01-01" }, FZ2]));
+      expect((await fakten("upload_adac")).map((x) => x.offen)).toEqual([true]);
+      await kvSetzen("state:fuhrpark", fuhrpark([dok("t-1", "tuev"), dok("v-1", "versicherung"), dok("a-1", "adac")], [{ ...FZ, tuevBis: "2028-12-20", adacBis: "2027-12-31" }, FZ2]));
+      f = await fakten("upload_adac");
+      expect(f.map((x) => x.offen)).toEqual([false]);
+      expect(f[0].daten.zu).toBe("erledigt");
     });
 
     it("④ Nachweis déposé par le MA → « prüfen und übernehmen » à la Verwaltung ; Übernahme → fermé", async () => {

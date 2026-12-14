@@ -18,6 +18,12 @@ ni modifiée, aucune fonction existante redéfinie, aucune table de paie lue, au
     eintragen »), profil `fuhrpark`, objet `fahrzeug` (empreinte de `fahrzeug-id:<id>`, sans plaque).
   - Il se ferme quand le `tuevBis` du véhicule change. La règle existante `fahrzeug_tuev_laeuft_ab` suit alors d'elle-même.
   - Il se ferme aussi quand la pièce ou le véhicule disparaît.
+- **ADAC-Ausweis** déposé dans le Fahrzeug-Postfach (pièce neuve d'art `adac`), sur le même modèle que le TÜV :
+  - Fait ouvert : « ADAC-Ausweis eingegangen — neues ADAC-Datum eintragen ». Ligne du catalogue `42e3dce656` (« ADAC-Daten
+    speichern / ADAC-Ausweis hochladen »), profil `fuhrpark`, objet `fahrzeug`.
+  - Il se ferme quand le `adacBis` du véhicule change, ou quand la pièce ou le véhicule disparaît.
+  - Non touchés : la Versicherung (montants, Kfz-Kosten) et la Werkstatt-Rechnung d'une Panne (coûts de réparation, déjà
+    suivie par le Netz : S60 → `fahrzeug_schaden`).
 - **Nachweis** déposé par le Mitarbeiter (entrée de `state:qualis` qui reçoit son fichier, à la création ou par
   « Datei nachreichen ») :
   - Fait ouvert : « Nachweis eingereicht — prüfen und übernehmen ». Ligne du catalogue `79d494a15d`, profil `verwaltung`,
@@ -35,7 +41,7 @@ avait ouvert.
 (ancien et nouveau). Clé éteinte et rien d'ouvert : une lecture d'index sur `zwilling_fakten`, rien d'autre.
 
 **Banc** : `src/__tests__/ultra-uploads-1214/uploads-zwilling-pglite.test.js`. Rouge sans la migration (7 échecs sur 9), vert
-avec (9 sur 9), en UTC et en Europe/Berlin. `vertretung-pglite` connaît la migration.
+avec (9 sur 9) ; cas ADAC ajouté ensuite : rouge 3 échecs sur 10, vert 14 sur 14 (avec le banc client), en UTC et en Europe/Berlin. `vertretung-pglite` connaît la migration.
 
 **Retour** : clé ≠ "an". Inverse serveur : `supabase/rollback/20261214180000_zwilling_uploads_verbunden_inverse.sql`. Il retire
 le déclencheur et les fonctions ; les faits restent, et ceux encore ouverts sont fermés (`zu = inverse`). Rien n'est effacé.
