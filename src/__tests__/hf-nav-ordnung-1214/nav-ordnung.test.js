@@ -17,6 +17,7 @@ import { NAV_ORDNUNG_SCHALTER, SEKTIONEN, COCKPIT_GRUPPE, navOrdnen, navVorOrdnu
 import { DISPO_ALLOW } from "../../lib/roles.js";
 import { sucheAlles as suche } from "../../lib/globalSuche.js";
 import { fadenBauen } from "../../lib/navigation/faden.js";
+import { pjBereichKopf, pjSchirmTeil } from "../../modules/projekte/pjKopf.js";
 
 afterEach(() => { schalterLeserSetzen(null); });
 const K = NAV_ORDNUNG_SCHALTER;
@@ -70,6 +71,16 @@ describe("AUS : la nav d'aujourd'hui (paires)", () => {
     expect(navOrdnen(n, () => "assistenz")).toBe(n);
     expect(navVorOrdnung(n)).toBe(null);
   });
+  it("l'écran « Cockpit » de la Disposition garde son nom (barre, bande, fil, loupe)", () => {
+    karte(PROD);
+    const { nav, allow } = menu("chefin");
+    expect(flach(nav).find((it) => it[0] === "cockpit")[1]).toBe("Cockpit");
+    expect(zentraleSicht("cockpit", nav).glieder.find((g) => g.view === "cockpit").label).toBe("Cockpit");
+    expect(fadenBauen({ navg: NAVG, view: "cockpit" })[1].text).toBe("Cockpit");
+    expect(pjBereichKopf("cockpit", null)).toBe(null);   // la barre du haut : le libellé de NAVG, « Cockpit »
+    const schirme = nav.flatMap(([grp, items]) => items.map(([id, lbl]) => ({ view: id, label: lbl, gruppe: grp })));
+    expect(suche("tagesübersicht", { schirme, nav, allow }).some((x) => x.view === "cockpit")).toBe(false);
+  });
   it("les noms d'aujourd'hui : Assistenz, Regler", () => {
     karte(PROD);
     expect(zentraleVon("lage").titel).toBe("Assistenz");
@@ -96,7 +107,7 @@ describe("AN : Cockpit en tête, sections, aucun accès changé", () => {
       const h = parId(heute);
       for (const it of flach(n)) {
         expect(it[2]).toBe(h[it[0]][2]);
-        expect(it[1]).toBe(it[0] === "zwilling_regler" ? "Zwilling-Steuerung" : h[it[0]][1]);
+        expect(it[1]).toBe(it[0] === "zwilling_regler" ? "Zwilling-Steuerung" : it[0] === "cockpit" ? "Tagesübersicht" : h[it[0]][1]);
       }
       // les groupes suivent l'ordre des sections, sans doublon
       const g = n.map((x) => x[0]);
@@ -165,6 +176,14 @@ describe("AN : Cockpit en tête, sections, aucun accès changé", () => {
     const r = suche("cockpit", { schirme, nav, allow });
     expect(Array.isArray(r)).toBe(true);
     expect(r.some((x) => x.view === "lage")).toBe(true);
+    // l'écran « Cockpit » de la Disposition : « Tagesübersicht » dans la bande, le fil d'Ariane et la loupe
+    expect(zentraleSicht("cockpit", nav).glieder.find((g) => g.view === "cockpit").label).toBe("Tagesübersicht");
+    expect(fadenBauen({ navg: NAVG, view: "cockpit" })[1].text).toBe("Tagesübersicht");
+    expect(pjBereichKopf("cockpit", null)).toBe("Tagesübersicht");   // la barre du haut (App.jsx : pjKopfTitel||label)
+    expect(fadenBauen({ navg: NAVG, view: "cockpit" }).map(pjSchirmTeil(pjBereichKopf("cockpit", null)))[1].text).toBe("Tagesübersicht");
+    expect(pjBereichKopf("plan", null)).toBe(null);
+    expect(suche("tagesübersicht", { schirme, nav, allow }).some((x) => x.view === "cockpit")).toBe(true);
+    expect(suche("cockpit", { schirme, nav, allow }).filter((x) => x.view === "cockpit").every((x) => x.titel !== "Cockpit")).toBe(true);
     const s = suche("zwilling-steuerung", { schirme, nav, allow });
     expect(s.some((x) => x.view === "zwilling_regler")).toBe(true);
   });

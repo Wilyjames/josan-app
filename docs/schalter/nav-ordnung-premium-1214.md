@@ -14,6 +14,8 @@ Demande : propriétaire, 14.12 (capture de la barre verticale, ordinateur) → Z
 | `gruppenOrdnen` (`src/lib/menue.js`) | l'ordre de la maison tient : « Nach Nutzung ordnen » (coché par défaut) ne déplace plus les sections, Cockpit reste premier ; la barre du bas du téléphone garde son choix d'hier (menu d'avant le rangement, usage compris) | la suite d'hier |
 | `ReglerAnsicht` (`zwillingRegler/etape7/ReglerSeite.jsx`) | le titre de la page du menu = « Zwilling-Steuerung » | « Regler & Simulation » |
 | `tagesberichtSchalterStand` | + 128 (la coque repeint quand la clé bascule) | la valeur d'hier |
+| `fadenBauen` (`src/lib/navigation/faden.js`, l. 16 et 41) | le fil d'Ariane nomme l'écran `cockpit` « Tagesübersicht » (`eintragWort`) | le libellé de NAVG |
+| `pjBereichKopf` (`src/modules/projekte/pjKopf.js`), déjà appelé par App.jsx pour le titre de la barre du haut (`pjKopfTitel||label`) | vue `cockpit` → « Tagesübersicht » | null : le titre d'aujourd'hui |
 
 Ce qui ne change pas : id des vues, vues, droits (`DISPO_ALLOW`, `allow`), ancres d'entrée `menue-eintrag-<vue>`,
 icônes, compteurs, écrans repliés sous leur Zentrale (même tête, mêmes membres), onglets internes des modules, la paie.
@@ -41,6 +43,7 @@ suivent ce nom sous la clé.
 |---|---|---|---|
 | Entrée (Zentrale `assistenz`) | Assistenz | **Cockpit** | choix de la propriétaire ; c'est le poste de pilotage (Lage, Assistent, Entscheidungen), mot courant en allemand |
 | Entrée (vue `zwilling_regler`) + titre de sa page | Regler / Regler & Simulation | **Zwilling-Steuerung** | « Regler » n'est pas un nom professionnel ; l'écran pilote les objectifs du Digitaler Zwilling — décision Z1 |
+| Écran de la Disposition (vue `cockpit`, « Der Tag auf einen Blick ») : bande, barre du haut, fil d'Ariane, loupe | Cockpit | **Tagesübersicht** | homonyme du nouveau « Cockpit » ; dit ce que l'écran montre (la journée en un coup d'œil) — décision Z1 |
 | Entrée | Digitaler Zwilling | Digitaler Zwilling (gardé) | allemand correct, la propriétaire tient au nom |
 | Entrée | Mein digitaler Zwilling | gardé | idem |
 | Entrée | Controlling | gardé | terme de gestion établi en allemand (fonction « Controlling » des entreprises) ; « Kennzahlen » serait plus étroit (Rentabilität, Kostenmodell, Zuordnung) |
@@ -61,10 +64,10 @@ suivent ce nom sous la clé.
 | Groupe (caché) | VERWALTUNG, SYSTEM | VERWALTUNG & SYSTEM | une Zentrale, une section |
 | Groupe (caché) | TEAM | MEIN KONTO | idem |
 
-Points vus, laissés tels quels (ce ne sont pas des entrées de la barre, mais des onglets/cartes de bande — à décider
-par la propriétaire si voulu) : « System-Health » (Verwaltung & System), « Datencenter » et « Cockpit » (écran
-« Der Tag auf einen Blick » de la Disposition, homonyme du nouveau Cockpit), « Zahlen-Cockpit ». « WhatsApp » et
-« ADAC » sont des marques.
+Points vus, laissés tels quels (décision Z1) : « System-Health » (Verwaltung & System), « Datencenter », « Zahlen-Cockpit ».
+« WhatsApp » et « ADAC » sont des marques. Sous la clé, « Nach Nutzung ordnen » ne déplace plus les sections (décision
+acceptée par Z1) ; les ancres de groupe `menue-gruppe-<GRP>` suivent le nom de section (acceptée) ; le fil d'Ariane de la
+Zwilling-Steuerung n'existe ni avant ni après (fadenBauen lit NAVG, sans les vues du Zwilling ; acceptée).
 
 **Allumer** (avec l'accord de la propriétaire).
 `update public.app_config set value = value || '{"nav:ordnung_premium_1214":"an"}'::jsonb where key = 'read_from';`
@@ -74,4 +77,4 @@ dernière, les trois lignes du Digitaler Zwilling se suivent ; « Nach Nutzung o
 
 **Banc.** `src/__tests__/hf-nav-ordnung-1214/nav-ordnung.test.js` (paires AUS pour les 16 profils et six cartes ; AN :
 Cockpit en tête, ordre des sections, mêmes entrées / icônes / têtes de Zentrale, ordre tenu avec Nach Nutzung, barre du bas inchangée,
-bande / fil d'Ariane / loupe). Captures : `docs/releves/nav-ordnung-1214/`.
+bande / fil d'Ariane / loupe / barre du haut, « Tagesübersicht » AN et AUS). Captures : `docs/releves/nav-ordnung-1214/`.

@@ -5,7 +5,7 @@
 //  « ce menu doit s'appeler Cockpit, et ça doit être le premier des menus … bien classer les menus … des noms plus
 //  premium et professionnels ». Sous la clé (« an ») :
 //   · la Zentrale « Assistenz » (Lage, Josan-Assistent, Entscheidungen) s'appelle « Cockpit » et vient EN PREMIER ;
-//   · l'entrée « Regler » s'appelle « Zwilling-Steuerung » ;
+//   · l'entrée « Regler » s'appelle « Zwilling-Steuerung » ; l'écran « Cockpit » de la Disposition, « Tagesübersicht » ;
 //   · le menu se range par sections de pilotage : Cockpit, Koordination, le Digitaler Zwilling et le Tagesbericht, Disposition,
 //     Kraftstoff, Kommunikation, Lohn & Gehalt, le reste du pilotage, les ressources, Archiv, puis Verwaltung & System et Mein Konto ;
 //   · chaque section est UN groupe au nom allemand (les en-têtes de groupe sont cachés dans la barre plate).
@@ -27,7 +27,15 @@ export function navOrdnungAn() {
 export const ZENTRALE_TITEL_NEU = Object.freeze({ assistenz: "Cockpit" });
 
 /** Les libellés d'entrée de menu renommés sous la clé (vue → nouveau libellé). */
-export const EINTRAG_NEU = Object.freeze({ zwilling_regler: "Zwilling-Steuerung" });
+export const EINTRAG_NEU = Object.freeze({
+  zwilling_regler: "Zwilling-Steuerung",
+  cockpit: "Tagesübersicht",   // l'écran « Der Tag auf einen Blick » de la Disposition : plus de doublon avec le nouveau Cockpit (Z1, 14.12)
+});
+
+/** Le libellé d'une entrée tel que la clé le veut (fil d'Ariane, titres) : AUS, le libellé reçu. */
+export function eintragWort(view, wort) {
+  return EINTRAG_NEU[view] && navOrdnungAn() ? EINTRAG_NEU[view] : wort;
+}
 
 /** Le groupe de tête : il reste premier, même quand « Nach Nutzung ordnen » est coché. */
 export const COCKPIT_GRUPPE = "COCKPIT";
