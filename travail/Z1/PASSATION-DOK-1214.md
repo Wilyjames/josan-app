@@ -95,3 +95,8 @@ allumer.sh (allumage par groupes : cmp avant/après, carte = cible, cloches +5 m
 Le déploiement passe par travail/M8/outils-pose/dg-m8.sh (déjà sur le bus).
 Groupe 3, 1re ligne allumée 06:42:55Z (IDENTIQUE, carte 1576) ; la 2e ligne (bg_unfallanzeige, fz_tuev_sortie, ln_kw_fehlt,
 netz:eskalation_katalog) était en cours : à vérifier sur la carte prod.
+
+## 06:50Z — groupe 3 terminé
+2e ligne allumée 06:50:47Z : business:bg_unfallanzeige_frist_1213, business:fz_tuev_sortie_1213, business:ln_kw_fehlt_alle_modi_1213,
+netz:eskalation_katalog_1213. cmp IDENTIQUE avant/après (f967c8e8…), carte = cible, 1580 ; cloches +5 min : 0.
+Plus aucun allumage en cours chez Z1. Les 13 clés oubliées trouvées par l'inventaire sont toutes allumées.
