@@ -8,6 +8,7 @@
 //   · « 7,5 h », « 24 h », « 312,5 h », « 5h », « 7:30 h » → « 7,5 Std. », « 24 Std. », « 312,5 Std. », « 5 Std. », « 7:30 Std. » ;
 //     une heure d'horloge (« 7:30 », « 07:30 Uhr ») ne bouge pas : elle n'a pas de « h » ;
 //   · « 7 Std.. » → « 7 Std. » (jamais deux points) ;
+//   · trois libellés du menu (MENU_WORT : « Bestätigungen » de Personal, « Kosten », « Medizin. Unterlagen ») ;
 //   · « im Regler » → « in der Zwilling-Steuerung » (le nom du menu depuis nav:ordnung_premium_1214) ; identifiants intacts.
 //  La PAIE reste sur l'ancien chemin : les vues de paie (PAIE_VIEWS) et tout ce qui est dans une zone de paie ne sont
 //  jamais réécrits ; les exports (DATEV, Stundenzettel, PDF, CSV, impression) ne passent pas par le DOM de l'app et
@@ -51,6 +52,25 @@ export function stdEinheit(text, vorher = "") {
 /** « im Regler » → « in der Zwilling-Steuerung » (le mot affiché ; jamais un identifiant). */
 export function reglerWort(text) {
   return typeof text === "string" && text.includes("m Regler") ? text.replace(REGLER, (_, i) => `${i === "I" ? "In" : "in"} der Zwilling-Steuerung`) : text;
+}
+
+// Libellés du menu (et des pastilles qui portent la même vue) : trois entrées ambiguës ou abrégées, relevées au banc
+// (ueberlauf.mjs, menu chefin). Seul le libellé EXACT d'aujourd'hui, sous un élément [data-view=<vue>], change ;
+// les identifiants de vue, les droits (rechteKatalog) et la recherche ne bougent pas.
+//   · « Bestätigungen » existe deux fois (Kommunikation = Einsatz-Bestätigungen ; Personal = l'historique d'une personne) ;
+//   · « Kosten » seul, sous Personal, à côté de « Kfz-Kosten » et « Kosten & Erlöse » ;
+//   · « Medizin. Unterlagen » : la seule abréviation du menu (tient en 248 de large, vérifié au banc).
+export const MENU_WORT = Object.freeze({
+  bestaetigungen: Object.freeze(["Bestätigungen", "Bestätigungen je Person"]),
+  kosten: Object.freeze(["Kosten", "Personalkosten"]),
+  medizinisch: Object.freeze(["Medizin. Unterlagen", "Medizinische Unterlagen"]),
+});
+
+/** Le libellé de menu de la vue `view` : seul le texte exact d'aujourd'hui (espaces autour gardés) est remplacé. */
+export function menuWort(view, text) {
+  const w = typeof view === "string" && Object.prototype.hasOwnProperty.call(MENU_WORT, view) ? MENU_WORT[view] : null;
+  if (!w || typeof text !== "string" || text.trim() !== w[0]) return text;
+  return text.replace(w[0], w[1]);
 }
 
 /** Les deux réécritures, dans l'ordre. */

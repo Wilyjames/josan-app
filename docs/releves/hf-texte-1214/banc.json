@@ -110,16 +110,9 @@
   "v": "unterkunft",
   "ok": true,
   "h": [
-   "0 h",
-   "11 h",
-   "0 h",
-   "11 h",
-   "0 h",
-   "11 h",
-   "0 h",
-   "11 h"
+   "8 h"
   ],
-  "hN": 9,
+  "hN": 1,
   "stdN": 0,
   "ueber": [
    "div.side-foot 248/250x130/135",
@@ -363,16 +356,9 @@
   "v": "unterkunft",
   "ok": true,
   "h": [
-   "0 h",
-   "11 h",
-   "0 h",
-   "11 h",
-   "0 h",
-   "11 h",
-   "0 h",
-   "11 h"
+   "8 h"
   ],
-  "hN": 9,
+  "hN": 1,
   "stdN": 0,
   "ueber": [
    "div.side-foot 248/250x130/135",
@@ -587,7 +573,7 @@
   "ok": true,
   "h": [],
   "hN": 0,
-  "stdN": 9,
+  "stdN": 1,
   "ueber": [],
   "titel": [],
   "regler": [],
@@ -756,7 +742,7 @@
   "ok": true,
   "h": [],
   "hN": 0,
-  "stdN": 9,
+  "stdN": 1,
   "ueber": [],
   "titel": [],
   "regler": [],

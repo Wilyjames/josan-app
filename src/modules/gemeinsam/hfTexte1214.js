@@ -7,8 +7,7 @@
 //  Jamais réécrits : les vues de paie, une zone de paie (classe ou ancre « lohn »), les champs de saisie, script/style.
 //  AUS : l'effet ne fait rien — pas d'observateur, pas d'attribut, le DOM d'aujourd'hui.
 // ============================================================
-import { useEffect } from "react";
-import { hfTexteAn, istPaieView, texteNeu } from "../../lib/hotfixTexte1214.js";
+import { hfTexteAn, istPaieView, texteNeu, menuWort } from "../../lib/hotfixTexte1214.js";
 import "./hfTexte1214.css";
 
 const ATTR = "data-hf-texte-1214";
@@ -31,9 +30,12 @@ function vorherText(node) {
 
 /** Réécrit un nœud texte (jamais dans la paie). Exportée pour le banc. */
 export function knotenNeu(node) {
-  if (!node || node.nodeType !== 3 || istPaieView(aktuelleView) || nieAnfassen(node)) return;
+  if (!node || node.nodeType !== 3 || nieAnfassen(node)) return;
+  const dv = node.parentElement.closest("[data-view]");
+  const imMenue = !!node.parentElement.closest("nav.side-nav");
+  if (istPaieView(aktuelleView) && !imMenue) return;   // sur une vue de paie : seul le menu (ses libellés) est réécrit, jamais le contenu
   const alt = node.nodeValue;
-  const neu = texteNeu(alt, vorherText(node));
+  const neu = menuWort(dv ? dv.getAttribute("data-view") : null, imMenue && istPaieView(aktuelleView) ? alt : texteNeu(alt, vorherText(node)));
   if (neu !== alt) node.nodeValue = neu;
 }
 
@@ -49,7 +51,6 @@ function starten() {
   if (beobachter || typeof document === "undefined" || typeof MutationObserver === "undefined") return;
   document.documentElement.setAttribute(ATTR, "");
   beobachter = new MutationObserver((liste) => {
-    if (istPaieView(aktuelleView)) return;
     for (const m of liste) {
       if (m.type === "characterData") knotenNeu(m.target);
       else for (const n of m.addedNodes) baumNeu(n);
@@ -65,13 +66,18 @@ function stoppen() {
   document.documentElement.removeAttribute(ATTR);
 }
 
-/** Le crochet : `view` = la vue de la coque (undefined pour la bande de « Mein Konto », qui ne la change pas). */
-export function useHfTexte1214(view) {
-  const an = hfTexteAn();
-  if (an && view !== undefined) aktuelleView = view;
-  useEffect(() => {
-    if (!an) { stoppen(); return; }
-    starten();
-    if (!istPaieView(aktuelleView)) baumNeu(document.body);
-  }, [an, view]);
+/**
+ * L'appel de la coque (ZentraleBand, à chaque rendu) : `view` = la vue (undefined pour la bande de « Mein Konto »).
+ * PAS un crochet React : ZentraleBand est aussi appelée comme simple fonction (bancs komm-team-ersetzt, ZentraleBandModell),
+ * un useEffect y casserait. AUS : `stoppen()` sans observateur ne fait rien — aucun effet, aucun état.
+ * AN : l'observateur démarre une fois (idempotent) ; au changement de vue, un passage complet après le rendu.
+ */
+export function hfTexteMelden(view) {
+  if (!hfTexteAn()) { stoppen(); return; }
+  if (typeof document === "undefined" || !document.body) return;
+  const neueView = view !== undefined && view !== aktuelleView;
+  if (view !== undefined) aktuelleView = view;
+  const lief = !!beobachter;
+  starten();
+  if (lief && neueView) setTimeout(() => { if (beobachter) baumNeu(document.body); }, 0);   // knotenNeu écarte le contenu d'une vue de paie
 }

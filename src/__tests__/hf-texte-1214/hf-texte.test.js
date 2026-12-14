@@ -9,7 +9,7 @@ import { describe, it, expect, afterEach } from "vitest";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
-import { HF_TEXTE_SCHALTER, hfTexteAn, stdEinheit, reglerWort, texteNeu, istPaieView, PAIE_VIEWS } from "../../lib/hotfixTexte1214.js";
+import { HF_TEXTE_SCHALTER, hfTexteAn, stdEinheit, reglerWort, texteNeu, istPaieView, PAIE_VIEWS, menuWort, MENU_WORT } from "../../lib/hotfixTexte1214.js";
 import { wasText, COCKPIT_TEXT, WAS_TEXT_UNBEKANNT } from "../../modules/tagesbericht/netzCockpit.js";
 import { netzIc } from "../../modules/tagesbericht/netzLinien.jsx";
 
@@ -74,6 +74,27 @@ describe("reglerWort — le nom du menu", () => {
     expect(reglerWort("zwilling_regler")).toBe("zwilling_regler");
     expect(reglerWort("Funktionsregler im Reglerfeld")).toBe("Funktionsregler im Reglerfeld");
     expect(texteNeu("Übung im Regler, 7,5 h")).toBe("Übung in der Zwilling-Steuerung, 7,5 Std.");
+  });
+});
+
+describe("menuWort — trois libellés du menu", () => {
+  it("seul le libellé exact d'aujourd'hui, sous sa vue, change", () => {
+    expect(menuWort("bestaetigungen", "Bestätigungen")).toBe("Bestätigungen je Person");
+    expect(menuWort("kosten", "Kosten")).toBe("Personalkosten");
+    expect(menuWort("medizinisch", "Medizin. Unterlagen")).toBe("Medizinische Unterlagen");
+    expect(menuWort("kosten", " Kosten ")).toBe(" Personalkosten ");
+  });
+  it("la même chaîne sous une autre vue, ou un autre texte sous la vue : intacts", () => {
+    expect(menuWort("unbest", "Bestätigungen")).toBe("Bestätigungen");          // Kommunikation garde son mot
+    expect(menuWort(null, "Kosten")).toBe("Kosten");
+    expect(menuWort("kosten", "Kosten der Woche")).toBe("Kosten der Woche");
+    expect(menuWort("kosten", "4")).toBe("4");                                  // la pastille de compte
+    expect(menuWort("toString", "Kosten")).toBe("Kosten");
+    expect(menuWort("lohnauto", "Lohnabrechnungen")).toBe("Lohnabrechnungen");  // aucune entrée de paie
+  });
+  it("aucune vue de paie dans la table ; idempotent", () => {
+    for (const v of Object.keys(MENU_WORT)) expect(istPaieView(v)).toBe(false);
+    for (const [v, [, neu]] of Object.entries(MENU_WORT)) expect(menuWort(v, neu)).toBe(neu);
   });
 });
 

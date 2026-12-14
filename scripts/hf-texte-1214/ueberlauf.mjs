@@ -2,7 +2,7 @@
 //  HOTFIX 14.12 · HF-TEXTE — banc des débordements internes et des libellés (clé hotfix:texte_1214 AUS puis AN).
 //  Profil chefin, largeurs 2560 / 1920 / 1440 / 390 (écran de bureau LG 34" 21:9 = 2560×1080), TOUTES les vues du menu.
 //  Par vue : les éléments dont le texte sort de sa boîte (bouton, lien, carte, titre : scrollWidth > clientWidth sans
-//  défilement voulu), les libellés tronqués « … » du menu, les durées encore en « h », les « Std.. », le défilement
+//  défilement voulu ; les volets <details> ouverts), les libellés tronqués « … » du menu, les durées encore en « h », les « Std.. », le défilement
 //  horizontal de la page. DONNÉES INVENTÉES (scripts/zero-pr-1111/gf-l-lib.mjs).
 //  Usage : node scripts/hf-texte-1214/ueberlauf.mjs [--neu-bauen] [--nur aus|an] [--breiten 2560,390]
 //  Sortie : docs/releves/hf-texte-1214/ueberlauf-<aus|an>.json
@@ -26,7 +26,7 @@ function sonde([hs]) {
   const name = (e) => `${e.tagName.toLowerCase()}${e.className && typeof e.className === "string" ? "." + e.className.trim().split(/\s+/).slice(0, 2).join(".") : ""}`;
   const raus = []; const gekuerzt = [];
   for (const e of document.querySelectorAll(sel)) {
-    if (!sichtbar(e) || !e.textContent.trim() || e.closest("[data-hf-roh], svg")) continue;
+    if (!sichtbar(e) || !e.textContent.trim() || e.closest("[data-hf-roh], svg") || e.clientWidth <= 1) continue;   // clientWidth ≤ 1 : titre réservé au lecteur d'écran
     const cs = getComputedStyle(e);
     const scrollt = /(auto|scroll)/.test(cs.overflowX);
     const dx = e.scrollWidth - e.clientWidth; const dy = e.scrollHeight - e.clientHeight;
@@ -62,8 +62,13 @@ try {
       const views = await s.page.evaluate(() => [...new Set([...document.querySelectorAll("nav.side-nav [data-view]")].map((b) => b.dataset.view))]);
       for (const v of views) {
         const ok = await s.oeffnen(v); await s.ruhe(4000); await warten(300);
+        // les volets repliés (<details>) sont ouverts : leur contenu est mesuré tel que l'utilisateur le verra
+        await s.page.evaluate(() => { for (const d of document.querySelectorAll("main details:not([open])")) d.open = true; }); await warten(500);
         const r = await s.page.evaluate(sonde, [H.source]);
         if (v !== views[0]) delete r.menu;
+        // capture relue : les Dossiers de la Lage à 390
+        const tag = an ? "an" : "aus";
+        if (v === "lage" && breite === 390) { const d = s.page.locator(".lage-dossiers").first(); await d.scrollIntoViewIfNeeded().catch(() => {}); await d.screenshot({ path: path.join(AUS_DIR, `${tag}-390-dossiers.png`) }).catch(() => {}); }
         ergebnis[an].push({ breite, v, ok, ...r });
         if (r.rausN || r.gekuerzt.length || r.hscroll > 0 || r.stdpp.length) console.error(an ? "AN " : "AUS", breite, v, JSON.stringify({ raus: r.raus.slice(0, 4), g: r.gekuerzt.slice(0, 3), hs: r.hscroll, s: r.stdpp }));
       }

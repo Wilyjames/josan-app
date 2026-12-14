@@ -1,6 +1,6 @@
 # hotfix:texte_1214 — durées en « Std. », Abläufe, pied du menu (hotfix de la propriétaire, 14.12)
 
-Clé client seule (pas dans ETAT-CIBLE, pas de migration). Lue par `src/lib/hotfixTexte1214.js` (`hfTexteAn()`, même carte
+Clé client seule (pas dans ETAT-CIBLE, pas de migration). Branchement : `hfTexteMelden(view)` appelé par ZentraleBand à chaque rendu — PAS un crochet React (ZentraleBand est aussi appelée comme simple fonction). Lue par `src/lib/hotfixTexte1214.js` (`hfTexteAn()`, même carte
 que `backendFlag.schalterAn`). Livrée **AUS** : rien n'est appelé, l'app d'aujourd'hui bit pour bit (vérifié au banc).
 
 ## Ce qui change sous la clé (`"an"`)
@@ -11,6 +11,10 @@ que `backendFlag.schalterAn`). Livrée **AUS** : rien n'est appelé, l'app d'auj
 | « im Regler » (le menu dit « Zwilling-Steuerung ») | même passage (`reglerWort`) : textes affichés seulement | « in der Zwilling-Steuerung » ; identifiants (`zwilling_regler` …) intacts |
 | « ■ » devant les titres d'Abläufe | les emoji 💡 🎛️ ⚡ 🙋 💶 📏 … du Cockpit du Netz (`netzIc`, `tagesbericht/netzLinien.jsx`) : sans police emoji, un carré | l'icône au trait de la maison (`LinienIcon`, même table que netz:audit_bild_1205), sans les graisses de cette clé-là |
 | « Gerade ist Testbetrieb » | `wasText` (`tagesbericht/netzCockpit.js`) : un stand **illisible** (`unbekannt`) retombait sur le texte du Testbetrieb. Ce n'est pas une donnée de banc : en prod (testmodus=false) une lecture en panne l'affichait aussi | `unbekannt` → `WAS_TEXT_UNBEKANNT` (aucun mode affirmé) ; un vrai Testbetrieb / pausiert le dit toujours |
+| « Std.. » (deux points) | même passage (`stdEinheit`) : aussi quand React rend « {x} Std. » puis « . » | « Std. » |
+| « Digitaler Zwilling · ▏Leitsatz » : deux séparateurs de suite | `tagesbericht/components/TagesberichteTeam.jsx` l. 479 (l. 94 : import, lignes complétées) | une espace ; AUS : le balisage d'aujourd'hui à l'octet (banc kopf-trenner) |
+| Menu : « Bestätigungen » deux fois (Kommunikation, Personal), « Kosten » seul, « Medizin. Unterlagen » abrégé | même passage (`menuWort`, table `MENU_WORT`) : seul le libellé exact sous `[data-view=<vue>]` ; ids, droits, recherche intacts. Sur une vue de paie : seul le menu est réécrit, jamais le contenu | « Bestätigungen je Person », « Personalkosten », « Medizinische Unterlagen » (Kommunikation garde « Bestätigungen ») |
+| Lage → Dossiers à 390 : « AUFGESCHOBEN » sort de sa carte (105/120) ; Tagesbericht « Heute » 42/51 | `gemeinsam/hfTexte1214.css` | césure allemande + espacement resserré ; le bouton « Heute » ne rétrécit plus |
 | `div.side-foot` 250/248, `button.fs-btn` et `button.ui-ic` 38/32 | la zone de touche invisible `::after` (navigation/zielZonen.css, cible 44) dépasse la boîte à droite et en bas | `gemeinsam/hfTexte1214.css` : à la souris (`pointer: fine`) pas de zone sur ces quatre boutons du pied (la cible visible fait 32, ≥ 24 WCAG 2.5.8) ; au tactile elle reste. Attribut `html[data-hf-texte-1214]`, absent AUS |
 
 ## La paie reste sur l'ancien chemin
@@ -23,4 +27,6 @@ que `backendFlag.schalterAn`). Livrée **AUS** : rien n'est appelé, l'app d'auj
 ## Bancs
 
 - `src/__tests__/hf-texte-1214/hf-texte.test.js` (vitest, UTC et Europe/Berlin).
+- `src/__tests__/hf-texte-1214/kopf-trenner.test.jsx` (rendu AUS = aujourd'hui à l'octet, AN sans « · »).
+- `scripts/hf-texte-1214/ueberlauf.mjs` : toutes les vues du menu, 2560/1920/1440/390, volets <details> ouverts, AUS puis AN → `ueberlauf-<aus|an>.json`.
 - `scripts/hf-texte-1214/banc.mjs` : chefin, 1440 et 2560, AUS puis AN, 11 vues, sonde injectée → `docs/releves/hf-texte-1214/banc.json`.
