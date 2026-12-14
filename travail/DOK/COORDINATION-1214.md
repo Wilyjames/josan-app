@@ -64,3 +64,9 @@ uploads et tout soit interconnecté. Je veux voir le jumeau numérique actif dan
 - Escalade d'une Meldung non lue vers la GF après 2 h : NON pour l'instant, mais RÉGLABLE (« on doit pouvoir einstellen ») → éteinte par défaut, un seul interrupteur, GF seule (→ AUTO-TERRAIN).
 - 3 libellés du menu HF-TEXTE (« Bestätigungen je Person », « Personalkosten », « Medizinische Unterlagen ») : OUI → lot 2 64a6775a23 accepté, prochaine fusion.
 - ULTRA : travail profond, pas de lecture seule → mission 3 = construire le branchement des uploads au Zwilling (PROMPT-ULTRA-3-1214.md, 90f82a1f5b).
+
+## Passation Z1 b2b0bbc6ef (Zwilling du Mitarbeiter) — suite DOK ~08:55Z
+- (1) Écran téléphone : FAIT par DOK. Code prod dfa3a8d662, 1580 clés de la carte prod (07:40Z), banc PGlite (données inventées), 390×844, Berlin : Heute clair et sombre, profil, Anträge, 5 vues hors ligne. 0 débordement, 0 message technique, 0 <select>, 0 champ date. « Dein Stand » monté (Schicht, Fahrt « dringend », Material, « Als Nächstes »). Les 403/400 de la console = sources absentes du banc (Mitteilungen), pas la prod.
+  Précision : avec ma:zwilling_einfach_1213 « an », la bande et le tiroir de raccord_7 ne sont PLUS montés pour le MA (fiche docs/schalter/ma-zwilling-einfach-1213.md) ; c'est « Dein Stand » qu'il voit.
+- (2) Lot 1 AUTO-TERRAIN (8d6281d354, 140000) : avant la pose, question des doublons posée (son propre pg_cron + journal = 2e moteur ?) ; il s'active seulement avec la clé maîtresse d'AUTO → pose dans le train qui suit la Dokumentation, avec AUTO.
+- (3) Lot 2 : 3f2d7ee98a + d529ef6f6c déjà codés ; restent à confirmer « Ist-Zeit non saisie » (rappel seul) et « Anträge non-paie » ; escalade GF éteinte par défaut + un interrupteur.
