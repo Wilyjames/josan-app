@@ -57,9 +57,10 @@ describe("ULTRA · LN déposé depuis le Plan → Glocke + Anforderung", () => {
 
   it("④ MaPlan.jsx : branché après un dépôt réussi (pas en file), App.jsx intouché", () => {
     const src = fs.readFileSync(path.join(process.cwd(), "src/modules/ma/MaPlan.jsx"), "utf8");
-    expect(src).toMatch(/import \{ lnPlanVerbinden \} from "\.\.\/zwillingZustand\/uploadsVerbunden1214\.js";/);
+    expect(src).toMatch(/ import \{ lnPlanVerbinden \} from "\.\.\/zwillingZustand\/uploadsVerbunden1214\.js";/);
+    expect(src.split("\n").length, "MaPlan garde ses 790 lignes (banc j1)").toBe(790);
     const upLn = src.slice(src.indexOf("const upLn="), src.indexOf("const upLn=") + 4000);
-    expect(upLn).toMatch(/if\(lnR\.ok&&!lnR\.wartet\)lnPlanVerbinden\(\{keys:tage\.map\(dd2=>lnKey\(week\.tag,lnForm\.block,dd2\)\),meta,vorher:\(lnState\|\|\{\}\)\[lnKey\(week\.tag,lnForm\.block,tage\[0\]\)\]\|\|null\}\);/);
+    expect(upLn).toMatch(/if\(lnR\.ok&&!lnR\.wartet\)lnPlanVerbinden\(\{keys:tage\.map\(dd2=>lnKey\(week\.tag,lnForm\.block,dd2\)\),meta,vorher:\(lnState\|\|\{\}\)\[lnKey\(week\.tag,lnForm\.block,tage\[0\]\)\]\|\|null\}\);\/\*[^*]*\*\/if\(lnR\.ok&&lnR\.wartet\)/);
     const app = fs.readFileSync(path.join(process.cwd(), "src/legacy/App.jsx"), "utf8");
     expect(app).not.toMatch(/uploadsVerbunden1214/);
   });
