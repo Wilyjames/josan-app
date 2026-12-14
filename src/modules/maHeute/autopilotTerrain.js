@@ -11,6 +11,11 @@ import { schalterAn } from "../../lib/schalterKarte.js";
 export const AUTOPILOT_TERRAIN = "autopilot:terrain_1214";
 export const AUTOPILOT_MAITRE = "zwilling:autopilot_1214";
 export const MELDUNG_REIHENFOLGE = Object.freeze(["einsatzleiter", "chefin", "master"]);
+/** LA ligne de réglage des gestes du client (même forme que autopilot_terrain_1214_regel au serveur). Niveau : 1 Vorschlag
+ *  (le geste ne se fait pas seul) · 2 Warnung · 3 automatisch. La console d'autonomie la remplacera, au même endroit. */
+export const TERRAIN_REGELN = Object.freeze({
+  "terrain:meldung_ein_profil": Object.freeze({ klasse: "plan", stufe: 3 }),
+});
 
 /** Les deux clés « an » (le serveur pose la même garde : autopilot_terrain_1214_an). */
 export function autopilotTerrainAn(an = schalterAn) {
@@ -18,9 +23,9 @@ export function autopilotTerrainAn(an = schalterAn) {
 }
 
 /** Les profils qu'une Meldung sonne : sous les clés, un seul pour absage/problem ; sinon `rollen` tel quel. */
-export function meldungRollen(art, rollen, an = schalterAn) {
+export function meldungRollen(art, rollen, an = schalterAn, regel = TERRAIN_REGELN["terrain:meldung_ein_profil"]) {
   const liste = Array.isArray(rollen) ? rollen : [];
-  if ((art !== "absage" && art !== "problem") || liste.length < 2 || !autopilotTerrainAn(an)) return liste;
+  if ((art !== "absage" && art !== "problem") || liste.length < 2 || !autopilotTerrainAn(an) || !(regel && regel.stufe >= 2)) return liste;
   const erster = MELDUNG_REIHENFOLGE.find((r) => liste.includes(r)) || liste[0];
   return [erster];
 }

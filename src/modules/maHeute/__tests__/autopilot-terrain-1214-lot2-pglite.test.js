@@ -187,6 +187,22 @@ describe("⑥ droits", () => {
   });
 });
 
+describe("⑥b la ligne de réglage", () => {
+  it("un identifiant stable par geste ; niveau 1 (Vorschlag) : le geste ne se fait pas seul", async () => {
+    const ids = ["terrain:anforderung_absender", "terrain:anforderung_schliessen", "terrain:meldung_eskalation", "terrain:checkin_ma", "terrain:checkin_sakra"];
+    const r = await q("select g, public.autopilot_terrain_1214_regel(g) ->> 'stufe' s, public.autopilot_terrain_1214_regel(g) ->> 'klasse' k from unnest($1::text[]) g", [ids]);
+    expect(r.map((x) => [x.g, x.s, x.k])).toEqual([[ids[0], "3", "person"], [ids[1], "2", "unumkehrbar"], [ids[2], "3", "plan"], [ids[3], "3", "person"], [ids[4], "3", "person"]]);
+    const vorher = (await q("select pg_get_functiondef('public.autopilot_terrain_1214_regel(text)'::regprocedure) d"))[0].d;
+    await W.exec(vorher.replace(`'{"klasse": "person", "stufe": 3, "nach_min": 15, "bis_std": 4}'`, `'{"klasse": "person", "stufe": 1, "nach_min": 15, "bis_std": 4}'`));
+    await schicht(7, 20, [["anna-a", "SAS"]]);
+    await laufB(um(50));
+    expect(await glocken(`auto-terrain:checkin-ma:${ref(7, "anna-a")}`)).toEqual([]);
+    await W.exec(vorher);
+    await laufB(um(50));
+    expect((await glocken(`auto-terrain:checkin-ma:${ref(7, "anna-a")}`)).length).toBe(1);
+  });
+});
+
 describe("⑦ inverse", () => {
   it("clés AN, inverse posé : lauf B { aus: true }, journal intact", async () => {
     const vor = (await q("select count(*)::int n from public.autopilot_terrain_1214_journal"))[0].n;

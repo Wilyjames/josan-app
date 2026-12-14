@@ -76,6 +76,23 @@ $$;
 revoke all on function public.autopilot_terrain_1214_grenze(text, int) from public, anon, authenticated;
 grant execute on function public.autopilot_terrain_1214_grenze(text, int) to service_role;
 
+-- ③b LES RÈGLES : UNE ligne par automatisme (identifiant stable « terrain:<geste> », classe, niveau, délais).
+--  Niveau (console d'autonomie à venir) : 1 Vorschlag = le geste ne se fait pas seul ; 2 Warnung = il se fait, annoncé, avec
+--  Einspruch (einspruch_std) quand il retire quelque chose ; 3 automatisch = il se fait. Aucun autre délai dans le code.
+--  Le geste client « terrain:meldung_ein_profil » a sa ligne dans src/modules/maHeute/autopilotTerrain.js (TERRAIN_REGELN).
+create or replace function public.autopilot_terrain_1214_regel(p_geste text)
+returns jsonb language sql immutable security definer set search_path = '' as $$
+  select v.r from (values
+    ('terrain:anforderung_absender',   '{"klasse": "person", "stufe": 3, "nach_std": 24, "bis_tage": 7}'::jsonb),
+    ('terrain:anforderung_schliessen', '{"klasse": "unumkehrbar", "stufe": 2, "still_tage": 7, "einspruch_std": 24}'::jsonb),
+    ('terrain:meldung_eskalation',     '{"klasse": "plan", "stufe": 3, "nach_std": 2, "bis_std": 24}'::jsonb),
+    ('terrain:checkin_ma',             '{"klasse": "person", "stufe": 3, "nach_min": 15, "bis_std": 4}'::jsonb),
+    ('terrain:checkin_sakra',          '{"klasse": "person", "stufe": 3, "nach_min": 45}'::jsonb)
+  ) v(g, r) where v.g = p_geste;
+$$;
+revoke all on function public.autopilot_terrain_1214_regel(text) from public, anon, authenticated;
+grant execute on function public.autopilot_terrain_1214_regel(text) to service_role;
+
 -- ④ le lauf (service_role, Takt 15 min) ---------------------------------------------------------------------------
 create or replace function public.autopilot_terrain_1214_lauf(p_jetzt timestamptz default now())
 returns jsonb
@@ -95,6 +112,8 @@ declare
   r record;
   n int;
   v_id bigint;
+  v_r1 jsonb := public.autopilot_terrain_1214_regel('terrain:anforderung_absender');
+  v_r2 jsonb := public.autopilot_terrain_1214_regel('terrain:anforderung_schliessen');
 begin
   if not public.autopilot_terrain_1214_an() then
     return jsonb_build_object('aus', true);
@@ -132,8 +151,9 @@ begin
     select a.id, a.typ, a.von, count(*)::int as offen
       from public.team_anforderung a
       join public.team_anforderung_empfaenger e on e.anforderung_id = a.id and e.status = 'offen'
-     where a.zurueckgezogen_am is null and a.frist <= p_jetzt - interval '24 hours'
-       and a.frist > p_jetzt - interval '7 days'   -- plus vieille : A2 l'annonce, un seul message
+     where coalesce((v_r1 ->> 'stufe')::int, 1) >= 2
+       and a.zurueckgezogen_am is null and a.frist <= p_jetzt - make_interval(hours => (v_r1 ->> 'nach_std')::int)
+       and a.frist > p_jetzt - make_interval(days => (v_r1 ->> 'bis_tage')::int)   -- plus vieille : A2 l'annonce, un seul message
        and a.typ in ('aushang_lesebestaetigung', 'checkliste', 'verfuegbarkeit_abfragen')
        and public.team_dispo_konto(a.von)
        and not exists (select 1 from public.autopilot_terrain_1214_journal j where j.art = 'anforderung_absender' and j.ref = a.id)
@@ -149,11 +169,11 @@ begin
     perform public.notification_upsert(r.von, 'team_anforderung', 'info'::public.notification_prioritaet,
       'Automatisch: Anforderung noch offen',
       public.team_anforderung_titel(r.typ) || ' · ' || r.offen || case when r.offen = 1 then ' Antwort fehlt' else ' Antworten fehlen' end
-        || ' · Frist seit über 24 Std. vorbei',
+        || ' · Frist seit über ' || (v_r1 ->> 'nach_std') || ' Std. vorbei',
       jsonb_build_object('team', 'anforderungen', 'anforderung', r.id), 'auto-terrain:anf-absender:' || r.id, null);
     insert into public.autopilot_terrain_1214_journal (art, ref, empfaenger, grund, stand, am, erledigt_am)
     values ('anforderung_absender', r.id, r.von,
-            'Frist seit über 24 Std. vorbei, ' || r.offen || ' Empfänger offen — die Disposition, die angefordert hat, wurde informiert',
+            'Frist seit über ' || (v_r1 ->> 'nach_std') || ' Std. vorbei, ' || r.offen || ' Empfänger offen — die Disposition, die angefordert hat, wurde informiert',
             'erledigt', p_jetzt, p_jetzt);
     v_glocken := v_glocken + 1;
     v_schritte := v_schritte + 1;
@@ -163,12 +183,14 @@ begin
   for r in
     select a.id, a.typ, a.von
       from public.team_anforderung a
-     where a.zurueckgezogen_am is null and a.frist <= p_jetzt - interval '7 days'
+     where coalesce((v_r2 ->> 'stufe')::int, 1) >= 2
+       and a.zurueckgezogen_am is null and a.frist <= p_jetzt - make_interval(days => (v_r2 ->> 'still_tage')::int)
        and a.typ in ('aushang_lesebestaetigung', 'checkliste', 'verfuegbarkeit_abfragen')
        and public.team_dispo_konto(a.von)
        and exists (select 1 from public.team_anforderung_empfaenger e where e.anforderung_id = a.id and e.status = 'offen')
        and not exists (select 1 from public.team_anforderung_empfaenger e where e.anforderung_id = a.id
-                        and (e.beantwortet_am > p_jetzt - interval '7 days' or e.zuletzt_erinnert_am > p_jetzt - interval '7 days'))
+                        and (e.beantwortet_am > p_jetzt - make_interval(days => (v_r2 ->> 'still_tage')::int)
+                             or e.zuletzt_erinnert_am > p_jetzt - make_interval(days => (v_r2 ->> 'still_tage')::int)))
        and not exists (select 1 from public.autopilot_terrain_1214_journal j where j.art = 'anforderung_schliessen' and j.ref = a.id)
      order by a.frist, a.id
   loop
@@ -180,12 +202,15 @@ begin
     end if;
     insert into public.autopilot_terrain_1214_journal (art, ref, empfaenger, grund, stand, faellig_am, am)
     values ('anforderung_schliessen', r.id, r.von,
-            'Frist seit 7 Tagen vorbei, seit 7 Tagen keine Antwort — wird nicht mehr verfolgt (Einspruch 24 Std.)',
-            'einspruch', p_jetzt + interval '24 hours', p_jetzt)
+            'Frist seit ' || (v_r2 ->> 'still_tage') || ' Tagen vorbei, seit ' || (v_r2 ->> 'still_tage') || ' Tagen keine Antwort — wird nicht mehr verfolgt (Einspruch '
+              || (v_r2 ->> 'einspruch_std') || ' Std.)',
+            'einspruch', p_jetzt + case when (v_r2 ->> 'stufe')::int >= 3 then interval '0'
+                                        else make_interval(hours => (v_r2 ->> 'einspruch_std')::int) end, p_jetzt)
     returning id into v_id;
     perform public.notification_upsert(r.von, 'team_anforderung', 'info'::public.notification_prioritaet,
-      'Automatisch: wird morgen geschlossen',
-      public.team_anforderung_titel(r.typ) || ' · seit 7 Tagen keine Antwort · Einspruch bis morgen möglich',
+      'Automatisch: wird in ' || (v_r2 ->> 'einspruch_std') || ' Std. geschlossen',
+      public.team_anforderung_titel(r.typ) || ' · seit ' || (v_r2 ->> 'still_tage') || ' Tagen keine Antwort · Einspruch '
+        || (v_r2 ->> 'einspruch_std') || ' Std. möglich',
       jsonb_build_object('team', 'anforderungen', 'anforderung', r.id, 'autopilot_terrain', v_id), 'auto-terrain:anf-schliessen:' || r.id, null);
     v_glocken := v_glocken + 1;
     v_schritte := v_schritte + 1;

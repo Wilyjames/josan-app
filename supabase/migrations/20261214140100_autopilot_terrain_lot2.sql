@@ -47,6 +47,9 @@ declare
   v_emp uuid;
   v_empf uuid[];
   v_ziel text;
+  v_r3 jsonb := public.autopilot_terrain_1214_regel('terrain:meldung_eskalation');
+  v_r4 jsonb := public.autopilot_terrain_1214_regel('terrain:checkin_ma');
+  v_r5 jsonb := public.autopilot_terrain_1214_regel('terrain:checkin_sakra');
 begin
   if not public.autopilot_terrain_1214_an() then
     return jsonb_build_object('aus', true);
@@ -66,8 +69,9 @@ begin
      where m.msg is not null
      group by m.msg
     having bool_and(m.gelesen_am is null)
-       and min(m.created_at) <= p_jetzt - interval '2 hours'
-       and min(m.created_at) > p_jetzt - interval '24 hours'
+       and coalesce((v_r3 ->> 'stufe')::int, 1) >= 2
+       and min(m.created_at) <= p_jetzt - make_interval(hours => (v_r3 ->> 'nach_std')::int)
+       and min(m.created_at) > p_jetzt - make_interval(hours => (v_r3 ->> 'bis_std')::int)
      order by min(m.created_at), m.msg
   loop
     exit when v_schritte >= v_aktionen;
@@ -92,12 +96,12 @@ begin
       perform public.notification_upsert(v_emp, r.typ, 'wichtig'::public.notification_prioritaet,
         case when r.typ = 'ma_absage' then 'Automatisch weitergeleitet: Absage einer Schicht'
              else 'Automatisch weitergeleitet: Problem auf der Baustelle' end,
-        left('Seit über 2 Std. ungelesen bei der Einsatzleitung · ' || coalesce(r.text, ''), 500),
+        left('Seit über ' || (v_r3 ->> 'nach_std') || ' Std. ungelesen bei der Einsatzleitung · ' || coalesce(r.text, ''), 500),
         jsonb_build_object('view', 'msgs'), 'auto-terrain:meldung:' || r.msg, null);
       insert into public.autopilot_terrain_1214_journal (art, ref, empfaenger, grund, stand, am, erledigt_am)
       values ('meldung_eskalation', left(r.msg || '@' || v_emp::text, 200), v_emp,
               case when r.typ = 'ma_absage' then 'Absage' else 'Problem-Meldung' end
-                || ' seit über 2 Std. ungelesen bei der Einsatzleitung — an die Geschäftsführung weitergeleitet',
+                || ' seit über ' || (v_r3 ->> 'nach_std') || ' Std. ungelesen bei der Einsatzleitung — an die Geschäftsführung weitergeleitet',
               'erledigt', p_jetzt, p_jetzt);
       v_glocken := v_glocken + 1;
     end loop;
@@ -117,12 +121,13 @@ begin
                             and nullif(btrim(p.mitarbeiter_id), '') is not null
                             and (p.mitarbeiter_uuid = sz.gemeldet_mitarbeiter_id or p.mitarbeiter_id = sz.gemeldet_kv_id)
       left join public.baustellen b on b.id = s.baustelle_id
-     where w.deleted_at is null
+     where coalesce((v_r4 ->> 'stufe')::int, 1) >= 2
+       and w.deleted_at is null
        and s.von is not null
        and s.datum between (p_jetzt at time zone 'Europe/Berlin')::date - 1 and (p_jetzt at time zone 'Europe/Berlin')::date
        and s.status::text not in ('storniert', 'ausfall_bezahlt', 'ausfall_unbezahlt')
-       and (s.datum + s.von) at time zone 'Europe/Berlin' <= p_jetzt - interval '15 minutes'
-       and (s.datum + s.von) at time zone 'Europe/Berlin' > p_jetzt - interval '4 hours'
+       and (s.datum + s.von) at time zone 'Europe/Berlin' <= p_jetzt - make_interval(mins => (v_r4 ->> 'nach_min')::int)
+       and (s.datum + s.von) at time zone 'Europe/Berlin' > p_jetzt - make_interval(hours => (v_r4 ->> 'bis_std')::int)
        and not exists (select 1 from public.ma_checkin_status t
                         where t.profile_id = p.id
                           and t.zuweisung_ref = w.tag || ':' || s.block_index || ':' || s.wochentag || ':' || p.mitarbeiter_id
@@ -143,13 +148,13 @@ begin
         jsonb_build_object('view', 'heute'), 'auto-terrain:checkin-ma:' || r.zref, null);
       insert into public.autopilot_terrain_1214_journal (art, ref, empfaenger, grund, stand, am, erledigt_am)
       values ('checkin_ma', left(r.zref, 200), r.ma_profil,
-              'Schicht seit 15 Min. begonnen, kein „vor Ort“ gemeldet — der Mitarbeiter wurde erinnert', 'erledigt', p_jetzt, p_jetzt);
+              'Schicht seit ' || (v_r4 ->> 'nach_min') || ' Min. begonnen, kein „vor Ort“ gemeldet — der Mitarbeiter wurde erinnert', 'erledigt', p_jetzt, p_jetzt);
       v_glocken := v_glocken + 1;
       v_schritte := v_schritte + 1;
       continue;
     end if;
     -- ② 45 min : le Sakra de la même Schicht (un compte actif, pas lui-même) ; sinon l'Einsatzleitung
-    if r.beginn > p_jetzt - interval '45 minutes' then
+    if coalesce((v_r5 ->> 'stufe')::int, 1) < 2 or r.beginn > p_jetzt - make_interval(mins => (v_r5 ->> 'nach_min')::int) then
       continue;
     end if;
     select coalesce(array_agg(distinct sp.id), '{}') into v_empf
@@ -184,7 +189,7 @@ begin
         jsonb_build_object('view', case when v_ziel = 'sakra' then 'heute' else 'dispo' end), 'auto-terrain:checkin-' || v_ziel || ':' || r.zref, null);
       insert into public.autopilot_terrain_1214_journal (art, ref, empfaenger, grund, stand, am, erledigt_am)
       values ('checkin_sakra', left(r.zref, 160) || '@' || v_emp::text, v_emp,
-              'Schicht seit 45 Min. begonnen, kein „vor Ort“ gemeldet — '
+              'Schicht seit ' || (v_r5 ->> 'nach_min') || ' Min. begonnen, kein „vor Ort“ gemeldet — '
                 || case when v_ziel = 'sakra' then 'der Sakra der Schicht wurde informiert' else 'die Einsatzleitung wurde informiert (kein Sakra mit App-Konto)' end,
               'erledigt', p_jetzt, p_jetzt);
       v_glocken := v_glocken + 1;

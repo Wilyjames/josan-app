@@ -1,6 +1,6 @@
 // AUTO-TERRAIN lot 2 (14.12.2026) — Absage / Problem à UN profil sous les deux clés ; AUS = la liste d'hier.
 import { describe, it, expect } from "vitest";
-import { meldungRollen, autopilotTerrainAn } from "../autopilotTerrain.js";
+import { meldungRollen, autopilotTerrainAn, TERRAIN_REGELN } from "../autopilotTerrain.js";
 import { maMeldungNotifs } from "../../notifications/maMeldung.js";
 
 const karte = (o) => (k) => o[k] === "an";
@@ -20,6 +20,10 @@ describe("meldungRollen", () => {
     expect(meldungRollen("absage", ["master", "chefin"], AN)).toEqual(["chefin"]);
     expect(meldungRollen("absage", ["master"], AN)).toEqual(["master"]);
     expect(meldungRollen("absage", [], AN)).toEqual([]);
+  });
+  it("niveau 1 (Vorschlag) dans la ligne de réglage : la liste d'hier", () => {
+    expect(meldungRollen("absage", ALLE, AN, { klasse: "plan", stufe: 1 })).toBe(ALLE);
+    expect(TERRAIN_REGELN["terrain:meldung_ein_profil"]).toEqual({ klasse: "plan", stufe: 3 });
   });
   it("AN : le Notfall n'est jamais réduit", () => {
     expect(meldungRollen("notfall", ALLE, AN)).toBe(ALLE);
