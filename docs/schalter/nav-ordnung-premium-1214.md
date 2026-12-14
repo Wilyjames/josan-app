@@ -27,11 +27,11 @@ suivent ce nom sous la clé.
 2. Koordination
 3. **Digitaler Zwilling · Mein digitaler Zwilling · Zwilling-Steuerung · Mein Tagesbericht · Tagesbericht · Stand** — groupés,
    juste après Koordination (3e et 4e demandes de la propriétaire, 14.12)
-4. **Kommunikation · Lohn & Gehalt** — dans les 10 premiers (2e demande : « dans les 10 ou 5 premiers » ; avec le Zwilling et le
-   Tagesbericht devant, les 5 premières places de chefin/master sont prises : 7e et 8e, plus tôt pour les autres profils)
-5. Pilotage : Disposition · Projekte · Projektierung (Sicherungsplanung) · Leistungsnachweise · Controlling · Qualitätsmanagement
-6. Ressources : Personal · Material · Fuhrpark (avec « Fahrzeuge meines Teams ») · Unterkunft · Fahrgemeinschaften · Kraftstoff
-7. Protokoll & Archiv
+4. **Disposition · Kraftstoff** — juste après le Tagesbericht (5e demande de la propriétaire, 14.12)
+5. **Kommunikation · Lohn & Gehalt** — dans les 10 premiers (2e demande : « dans les 10 ou 5 premiers » ; chefin/master :
+   9e et 10e, plus tôt pour les autres profils)
+6. Pilotage : Projekte · Projektierung (Sicherungsplanung) · Leistungsnachweise · Controlling · Qualitätsmanagement
+7. Ressources : Personal · Material · Fuhrpark (avec « Fahrzeuge meines Teams ») · Unterkunft · Fahrgemeinschaften ; puis Protokoll & Archiv
 8. (une entrée qu'aucune section ne nomme : ici, jamais perdue)
 9. Verwaltung & System · **Mein Konto** (dernier)
 

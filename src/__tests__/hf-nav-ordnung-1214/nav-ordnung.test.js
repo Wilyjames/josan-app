@@ -125,8 +125,8 @@ describe("AN : Cockpit en tête, sections, aucun accès changé", () => {
   }
   it("chefin : l'ordre exact de la barre", () => {
     karte({ ...PROD, [K]: "an" });
-    expect(sichtbar(menu("chefin").nav)).toEqual(["Cockpit", "Koordination", "Digitaler Zwilling", "Mein digitaler Zwilling", "Zwilling-Steuerung", "Mein Tagesbericht", "Kommunikation", "Lohn & Gehalt", "Disposition", "Projekte", "Leistungsnachweise", "Controlling", "Qualitätsmanagement",
-      "Personal", "Material", "Fuhrpark", "Unterkunft", "Fahrgemeinschaften", "Kraftstoff",
+    expect(sichtbar(menu("chefin").nav)).toEqual(["Cockpit", "Koordination", "Digitaler Zwilling", "Mein digitaler Zwilling", "Zwilling-Steuerung", "Mein Tagesbericht", "Disposition", "Kraftstoff", "Kommunikation", "Lohn & Gehalt", "Projekte", "Leistungsnachweise", "Controlling", "Qualitätsmanagement",
+      "Personal", "Material", "Fuhrpark", "Unterkunft", "Fahrgemeinschaften",
       "Protokoll & Archiv", "Verwaltung & System", "Mein Konto"]);
     const v = sichtbar(menu("chefin").nav);
     expect(v[0]).toBe("Cockpit");

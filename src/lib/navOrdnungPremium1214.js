@@ -6,8 +6,8 @@
 //  premium et professionnels ». Sous la clé (« an ») :
 //   · la Zentrale « Assistenz » (Lage, Josan-Assistent, Entscheidungen) s'appelle « Cockpit » et vient EN PREMIER ;
 //   · l'entrée « Regler » s'appelle « Zwilling-Steuerung » ;
-//   · le menu se range par sections de pilotage : Cockpit, Koordination, le Digitaler Zwilling et le Tagesbericht, Kommunikation, Lohn & Gehalt,
-//     Disposition et le reste du pilotage, les ressources, Archiv, puis Verwaltung & System et Mein Konto ;
+//   · le menu se range par sections de pilotage : Cockpit, Koordination, le Digitaler Zwilling et le Tagesbericht, Disposition,
+//     Kraftstoff, Kommunikation, Lohn & Gehalt, le reste du pilotage, les ressources, Archiv, puis Verwaltung & System et Mein Konto ;
 //   · chaque section est UN groupe au nom allemand (les en-têtes de groupe sont cachés dans la barre plate).
 //  Rien d'autre ne change : mêmes entrées (les mêmes tableaux [id, libellé, icône], sauf le libellé renommé), mêmes
 //  vues, mêmes droits (le menu reçu est déjà filtré), mêmes ancres d'entrée (`menue-eintrag-<vue>`), mêmes compteurs.
@@ -43,10 +43,12 @@ export const SEKTIONEN = Object.freeze([
   // la propriétaire (14.12, 3e message) : « tout le Zwilling et la Zwilling-Steuerung viennent après Koordination »
   ["zwilling", "DIGITALER ZWILLING"],
   ["tagesbericht", "TAGESBERICHT"],   // 4e message : « ainsi que Tagesbericht » — à la suite du Zwilling
-  // la propriétaire (14.12, 2e message) : « Kommunikation et Lohn dans les 10 ou 5 premiers » — juste après le Zwilling
+  // 5e message : « Disposition vient après Tagesbericht, et après Dispo vient Kraftstoff »
+  ["planung", "DISPOSITION"],
+  ["kraftstoff", "KRAFTSTOFF"],
+  // 2e message : « Kommunikation et Lohn dans les 10 ou 5 premiers »
   ["kommunikation", "KOMMUNIKATION"],
   ["lohn", "LOHN & GEHALT"],
-  ["planung", "DISPOSITION"],
   ["projekt", "PROJEKTE"],
   ["projektierung", "SICHERUNGSPLANUNG"],
   ["leistungsnachweise", "LEISTUNGSNACHWEISE"],
@@ -58,7 +60,6 @@ export const SEKTIONEN = Object.freeze([
   ["fuhrpark", "FUHRPARK"],
   ["unterkunft", "UNTERKUNFT"],
   ["fahrgemeinschaft", "FAHRGEMEINSCHAFTEN"],
-  ["kraftstoff", "KRAFTSTOFF"],
   // les traces
   ["protokoll", "PROTOKOLL & ARCHIV"],
   // une entrée qu'aucune section ne nomme : ici, jamais perdue
