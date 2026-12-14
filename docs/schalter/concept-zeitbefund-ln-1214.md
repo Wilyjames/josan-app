@@ -16,8 +16,9 @@ gelé vide, aucune requête), l'objectif « LN der Woche spätestens 3 Werktage 
   marque ≠ « ok » (la marque du maillon 6). Un fait par Baustelle et par semaine ;
 - la boucle LN (profil lnb, Lage › Mein Regelkreis) : l'objectif `ln_3t` lit aussi cette règle ;
 - de `state:ist`, la lecture ne garde QUE « erfasst » et « ok » par Schicht — aucune heure, aucun montant (paie
-  intouchée). Lue seulement pour un profil qui ouvre l'écran LN ; une lecture refusée ou tombée se tait (le précédent du
-  Verbandbuch) : à vérifier sur le staging que le profil LN-Management lit bien `state:ist`, sinon la règle reste muette.
+  intouchée). Lue seulement pour un profil qui ouvre l'écran LN ; pas encore lue : la règle se tait ; lecture refusée ou tombée :
+  « nicht gemessen » (jamais un silence). À vérifier sur le staging que le profil LN-Management lit bien `state:ist` :
+  sinon son objectif `ln_3t` dira « nicht gemessen ».
 
 **Retour** : clé absente ou ≠ « an » → la file et la boucle d'hier ; rien n'est écrit, rien à défaire.
 
