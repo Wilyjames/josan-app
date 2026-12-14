@@ -59,3 +59,8 @@ uploads et tout soit interconnecté. Je veux voir le jumeau numérique actif dan
   attachés à leurs gestes, pas à la page. Les autres fenêtres AUTO se brancheront sur ce lecteur commun (consigne quand AUTO l'aura livré).
 - ~07:45Z · ULTRA (contre-audit 160000) : NON CONFORME — D2 bloquant (délai d'Einspruch contourné par re-Prüfung / changement de montant), D1 faible, R3, R4 → transmis à AUTO-GELD, correction en place avant toute pose.
 - ~07:50Z · ORDRE DE LA PROPRIÉTAIRE, capture de l'écran PROD Abläufe · Netz (Wartet auf dich 100, Probleme 29, heute erledigt 0, 30 laufende) : « Tout cet ancien système doit être updaté. » → AUTO (lot 1b écran + 120100 + réglage 1–5) : avec clé AN et niveau 4, ces propositions s'exécutent seules et comptent dans « Heute automatisch erledigt » ; « Wartet » = vrai humain seulement ; captures avant/après ; requête SELECT pour mesurer en prod.
+
+## Décisions de la propriétaire ~08:45Z
+- Escalade d'une Meldung non lue vers la GF après 2 h : NON pour l'instant, mais RÉGLABLE (« on doit pouvoir einstellen ») → éteinte par défaut, un seul interrupteur, GF seule (→ AUTO-TERRAIN).
+- 3 libellés du menu HF-TEXTE (« Bestätigungen je Person », « Personalkosten », « Medizinische Unterlagen ») : OUI → lot 2 64a6775a23 accepté, prochaine fusion.
+- ULTRA : travail profond, pas de lecture seule → mission 3 = construire le branchement des uploads au Zwilling (PROMPT-ULTRA-3-1214.md, 90f82a1f5b).
