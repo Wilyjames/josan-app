@@ -14,8 +14,8 @@ DOK = coordination. Rendus : send_message vers session_01XpNVG498HdkQGJ7YzCpC6T.
 | AUTO-RES | session_01XpNVG735ybD5uUtNGkXUVL | z1/auto-res-1214 @ 68b24a13d3 |
 | AUTO-VERW | session_01XpNVG6QXo56T73KDnj66Wg | z1/auto-verw-1214 @ 3b7a018cd6 |
 | AUTO-KOMM | session_01XpNVG34MkjMrwnmvgogCr7 | z1/auto-komm-1214 @ 4e34b2f7ee |
-| HF-TEXTE | session_01XpNVG5YevADYHzyWfd2Ytu | z1/hf-texte-1214 (neuve depuis dfa3a8d662 : rien de poussé chez Z1) |
-| FUSION | à lancer au sha final DOK | — |
+| HF-TEXTE | session_01XpNVG5YevADYHzyWfd2Ytu | z1/hf-texte-1214 @ 2a454d88e5 (corrigé par message) |
+| FUSION | session_01XpNVG4UYL6U8YoKBtnvyRj | z1/zwilling-fusion-1213 @ a9210cc06a → verse DOK 0b8693e6a6 (sans le hunk ProjekteBereich du patch) |
 
 Archivées chez Z1 (rien à relancer) : PORTE ×4, t1, t6, C. Les sessions de Z1 restent sur son compte.
 
@@ -25,4 +25,5 @@ GELD (1) Freigabe Lexoffice automatique (choix humain de la propriétaire 202612
 RES tickers serveur sous clé ; VERW garde-fou zwilling_ereignis_profile.
 
 ## PROD
-Rien posé ni allumé par DOK. Groupe 3 (8 clés business:/netz: en cours d'allumage chez Z1) : vérification de la carte prod en attente d'accès lecture.
+Rien posé ni allumé par DOK. Groupe 3 TERMINÉ par Z1 à 06:50:47Z (cmp IDENTIQUE f967c8e8…, carte 1580, 0 cloche) : plus aucun allumage en cours.
+En attente de la propriétaire : poses de hotfix-anzeige 8d41935037, josan-katalog 0ab7d1d462, Dokumentation (après FUSION) ; contrôle du 20.12 (contenu inconnu chez DOK).
