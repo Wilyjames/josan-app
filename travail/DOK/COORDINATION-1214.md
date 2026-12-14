@@ -52,3 +52,8 @@ uploads et tout soit interconnecté. Je veux voir le jumeau numérique actif dan
   pour les actions du catalogue, SAUF paie (lohn 1, ancres paie 2) et Projekte (reste 2 = proposer). Lignes de la propriétaire (eig) intouchées.
   Réalisé par AUTO 20261214120200 (zwilling_autopilot_frei, sous zwilling:autopilot_1214), corrigé pour exclure Projekte. Constat DOK en prod (lecture
   seule, 07:35Z) : zwilling_autonomie vide, zwilling_autonomie_messung vide (0 exécution mesurée), erlaubt = 2 pour les 765 actions.
+- ~07:45Z · ORDRE DE LA PROPRIÉTAIRE : « On doit pouvoir choisir 1, 2, 3, 4, 5 dans le panel de contrôle. Tout flexible. Pas 100 ou 150 paramètres. Tout
+  interconnecté : on appuie sur un Ja, point. Le plus simple possible ; pas besoin d'être expert. » → AUTO : UN réglage global 1–5 (+ au plus 9 domaines),
+  un aperçu chiffré, un bouton « Ja, so einstellen », dans Regler › Selbstständigkeit et EineSeite ; UNE échelle lue par Netz (eine_hand), assistants,
+  Josan et autopilot_an(domaine) des autres fenêtres ; paie figée (lohn 1, ancres 2) ; départ global 4, Projekte 2 ; délais d'opposition décidés
+  attachés à leurs gestes, pas à la page. Les autres fenêtres AUTO se brancheront sur ce lecteur commun (consigne quand AUTO l'aura livré).
