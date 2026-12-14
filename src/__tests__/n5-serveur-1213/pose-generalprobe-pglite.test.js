@@ -35,8 +35,9 @@ const NIE_IN_PROD = ["20261105030100_audit_e4_verlauf_am_begrenzt.sql", "2026111
 const SCHON_IN_PROD_1213 = ["20261213030000", "20261213050000", "20261213060000", "20261213080000", "20261213090000", "20261213100000"];
 const alle = migrationsListe();
 /** Les migrations du 13.12 que la prod n'a pas, dans l'ordre du dépôt. */
-export const NEU = alle.filter((f) => f.startsWith("20261213") && !SCHON_IN_PROD_1213.some((v) => f.startsWith(v)));
-const NEU_B = alle.filter((f) => f.startsWith("20261213"));
+// 14.12 (t6, Q7ao) : + les fichiers du 14.12 (20261214110000 dépend de 775000) — le monde A les rejouait sans 775000.
+export const NEU = alle.filter((f) => (f.startsWith("20261213") || f.startsWith("20261214")) && !SCHON_IN_PROD_1213.some((v) => f.startsWith(v)));
+const NEU_B = alle.filter((f) => f.startsWith("20261213") || f.startsWith("20261214"));
 const REGISTER = ["20261113433820_sicherung_tabellen_in_teilen.sql", "20261113433830_sicherung_aufbewahrung_7_12.sql"];
 const E4 = "20261105030100_audit_e4_verlauf_am_begrenzt.sql";
 
