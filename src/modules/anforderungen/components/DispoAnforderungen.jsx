@@ -9,7 +9,7 @@
 //  échoue et le panneau le DIT — rien n'est inventé. Aucun droit ajouté :
 //  team_dispo_konto décide au serveur.
 // ============================================================
-import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useCallback, useEffect, useMemo, useRef, useState } from "react"; import { fehlerKlartext } from "../../../lib/fehlerKlartext.js";
+import AutopilotTerrainKarte from "../../maHeute/components/AutopilotTerrainKarte.jsx"; import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useCallback, useEffect, useMemo, useRef, useState } from "react"; import { fehlerKlartext } from "../../../lib/fehlerKlartext.js";
 import { tt } from "../../../i18n.js"; import { frage } from "../../../lib/frage.js"; import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import DatumFeld from "../../../components/DatumFeld.jsx";   // n°124 · Wortlaut 459 · charte 15:05Z (Frist : champ de date de la maison + heure, plus de datetime-local natif)
 import { anforderungenRepository, ANFORDERUNG_TYPEN, neueAnforderungId } from "../index.js"; import { glockeFrischAn, useFrischeLesung } from "../../../lib/glockeFrisch.js";   // Lot 1061-b
 import { ANFORDERUNG_FILTER, anforderungenAnsicht, anforderungEntwurf, empfaengerWahl, FRIST_ZEITEN, fristStandardZeit, fristBeiDatumWechsel, AUSTRITT_FILTER_SCHALTER } from "../dispoAnsicht.js"; import { schalterAn } from "../../../data/backendFlag.js"; import { heuteIso } from "../../../lib/dates.js";   // FAUTE-A2-partiels-30
@@ -120,7 +120,7 @@ export default function DispoAnforderungen({ toast, nurLesen = false, mitarbeite
         <h2>{tt("Anforderungen")}</h2>
         {!nurLesen && !neu && <button type="button" className="btn sm pri" onClick={() => setNeu(true)} data-anker="team.anforderung.neu.auf">{tt("Neue Anforderung")}</button>}
       </div>
-      {neu && <Neu mitarbeiter={mitarbeiter} repo={repo} toast={toast} bezug={bezug} onAbbruch={() => setNeu(false)} onFertig={() => { setNeu(false); setNachlauf((n) => n + 1); }} />}
+      <AutopilotTerrainKarte toast={toast} />{neu && <Neu mitarbeiter={mitarbeiter} repo={repo} toast={toast} bezug={bezug} onAbbruch={() => setNeu(false)} onFertig={() => { setNeu(false); setNachlauf((n) => n + 1); }} />}
       {fehler && <p className="dt-keine" role="status" data-anker="team.anforderungen.fehler">{tt("Anforderungen gerade nicht lesbar")} — {tt(fehler)} <button type="button" className="btn sm" onClick={() => setNachlauf((n) => n + 1)} data-anker="team.anforderungen.nochmal">{tt("Erneut versuchen")}</button></p>}
       {!fehler && lesung === null && <p className="dt-keine" aria-busy="true">{tt("Wird geladen …")}</p>}
       {!fehler && lesung !== null && <>

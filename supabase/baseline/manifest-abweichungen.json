@@ -5328,6 +5328,10 @@
       "spalte:autopilot_terrain_1214_journal.stand",
       "spalte:autopilot_terrain_1214_journal.von",
       "tabelle:autopilot_terrain_1214_journal"
+    ],
+    "20261214140100": [
+      "funktion:autopilot_terrain_1214_lauf_b(p_jetzt timestamp with time zone)",
+      "koerper:autopilot_terrain_1214_lauf_b(p_jetzt timestamp with time zone)"
     ]
   },
   "jamais": {

@@ -40,7 +40,7 @@ grant execute on function public.autopilot_terrain_1214_an() to service_role;
 -- ② le journal du domaine (la trace « automatisch ») ---------------------------------------------------------------
 create table if not exists public.autopilot_terrain_1214_journal (
   id          bigserial primary key,
-  art         text not null check (art in ('anforderung_absender', 'anforderung_schliessen')),
+  art         text not null check (art in ('anforderung_absender', 'anforderung_schliessen', 'meldung_eskalation', 'checkin_ma', 'checkin_sakra')),
   ref         text not null check (length(ref) between 1 and 200),
   empfaenger  uuid null references public.profiles (id),
   grund       text not null check (length(grund) between 1 and 300),

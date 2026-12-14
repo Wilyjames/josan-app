@@ -1,0 +1,240 @@
+-- =============================================================================
+-- 20261214140100 · AUTO-TERRAIN lot 2 (14.12.2026) — Meldungen des Mitarbeiters und Check-in, von allein.
+-- CLÉS : les mêmes que le lot 1 (autopilot_terrain_1214_an : zwilling:autopilot_1214 ET autopilot:terrain_1214 = « an »).
+-- AUS (l'une ou l'autre) = l'app d'aujourd'hui : le lauf B rend { "aus": true } sans rien lire d'autre ni écrire.
+--
+-- CE QUI DEVIENT AUTOMATIQUE — chaque geste laisse une ligne « automatisch » au journal du lot 1, avec sa raison :
+--  A3 · « Kann nicht (Absage) » et « Problem melden » : sous les clés, le client ne sonne plus que UN profil
+--       (l'Einsatzleiter, src/modules/maHeute/autopilotTerrain.js). Si la Meldung reste ungelesen 2 Std. chez TOUS ceux
+--       qui l'ont reçue, elle monte d'un cran, au profil Geschäftsführung (chefin) seulement — chaque compte de ce profil
+--       qui ne l'avait pas encore, une fois. Réversible (une cloche) → tout de suite. Meldungen de plus de 24 h ignorées
+--       (aucune vague sur l'historique à l'allumage). Le Notfall n'est pas touché (il sonne déjà tout le monde + Sakra).
+--  A4 · Check-in « vor Ort » manquant : Schicht du plan (tables plan_wochen / schichten / schicht_zeilen, PAS une clé
+--       KV), commencée depuis 15 min, ni stornée ni Ausfall, le Mitarbeiter a un compte et n'a pas annoncé « vor Ort »
+--       (ma_checkin_status, même référence « <semaine>:<bloc>:<jour>:<maId> » que ma_status_melden) → une cloche au
+--       Mitarbeiter lui-même, une fois. Après 45 min toujours rien → une cloche au Sakra de la même Schicht
+--       (ist_sakra_funktion, compte actif, pas lui-même) ; sans Sakra joignable, à l'Einsatzleiter. Schichten de plus de
+--       4 h : laissées (le Feierabend approche, l'Einsatzleitung voit la liste de statuts).
+--       Ce statut INFORME (ma_checkin_status ne compte aucune heure) : rien de la Zeiterfassung ni de la paie n'est lu
+--       ou écrit (pas state:anwesen, pas zeitbefund, pas state:ist).
+-- RESTE HUMAIN : remplacer la personne qui a dit « kann nicht » (Tausch / Ersatz → AUTO-PLAN), répondre au Problem.
+-- PLAFONDS : ceux du Netz, comme le lot 1 (glocken_pro_lauf, glocken_pro_empfaenger_tag, aktionen_pro_lauf).
+-- ÉCRAN : autopilot_terrain_1214_heute redéfinie : « heute_automatisch » = les gestes du jour qui ME concernent ; pour
+--  un profil qui écrit le plan (schreiben.plan), tous les gestes du domaine du jour. « wartet » inchangé.
+-- SÉCURITÉ : SECURITY DEFINER, search_path '' ; lauf B = service_role seulement ; REVOKE public/anon. Aucun DELETE,
+--  aucune table neuve (le journal du lot 1 porte les traces : ses valeurs d'art sont déjà prévues par 140000).
+-- Takt : pg_cron « autopilot-terrain-1214-b » toutes les 15 min (sans effet tant que les clés sont AUS).
+-- INVERSE : supabase/rollback/20261214140100_autopilot_terrain_lot2_inverse.sql (Takt désarmé, lauf B inerte, journal gardé).
+-- =============================================================================
+
+-- ① le lauf B (service_role, Takt 15 min) -------------------------------------------------------------------------
+create or replace function public.autopilot_terrain_1214_lauf_b(p_jetzt timestamptz default now())
+returns jsonb
+language plpgsql
+volatile
+security definer
+set search_path = ''
+as $$
+declare
+  v_glocken_lauf int;
+  v_glocken_tag int;
+  v_aktionen int;
+  v_glocken int := 0;
+  v_schritte int := 0;
+  v_gekappt int := 0;
+  v_tag_von timestamptz;
+  r record;
+  v_emp uuid;
+  v_empf uuid[];
+  v_ziel text;
+begin
+  if not public.autopilot_terrain_1214_an() then
+    return jsonb_build_object('aus', true);
+  end if;
+  v_glocken_lauf := public.autopilot_terrain_1214_grenze('glocken_pro_lauf', 10);
+  v_glocken_tag := public.autopilot_terrain_1214_grenze('glocken_pro_empfaenger_tag', 3);
+  v_aktionen := public.autopilot_terrain_1214_grenze('aktionen_pro_lauf', 25);
+  v_tag_von := ((p_jetzt at time zone 'Europe/Berlin')::date)::timestamp at time zone 'Europe/Berlin';
+
+  -- A3 · Absage / Problem seit 2 Std. bei allen ungelesen → eine Stufe höher (Geschäftsführung), einmal ---------------
+  for r in
+    select m.msg, min(m.created_at) as am, min(m.typ) as typ, min(m.text) as text
+      from (select substring(n.quelle_id from '^ma-meldung:(.+):dispo:[a-z_]+$') as msg, n.created_at, n.typ, n.text, n.gelesen_am
+              from public.notifications n
+             where n.typ in ('ma_absage', 'ma_problem') and n.quelle_id like 'ma-meldung:%'
+               and n.zurueckgezogen_am is null) m
+     where m.msg is not null
+     group by m.msg
+    having bool_and(m.gelesen_am is null)
+       and min(m.created_at) <= p_jetzt - interval '2 hours'
+       and min(m.created_at) > p_jetzt - interval '24 hours'
+     order by min(m.created_at), m.msg
+  loop
+    exit when v_schritte >= v_aktionen;
+    select coalesce(array_agg(e.id order by e.id), '{}') into v_empf
+      from (select distinct g as id from public.glocke_empfaenger('dispo:chefin') g) e
+     where not exists (select 1 from public.notifications x
+                        where x.empfaenger_id = e.id and x.quelle_id like 'ma-meldung:' || r.msg || ':%')
+       and not exists (select 1 from public.autopilot_terrain_1214_journal j
+                        where j.art = 'meldung_eskalation' and j.ref = left(r.msg || '@' || e.id::text, 200));
+    if cardinality(v_empf) = 0 then
+      continue;   -- tout le profil l'a déjà (ou l'a reçue de nous) : rien à monter
+    end if;
+    if v_glocken + cardinality(v_empf) > v_glocken_lauf then
+      v_gekappt := v_gekappt + 1;
+      continue;
+    end if;
+    foreach v_emp in array v_empf loop
+      if (select count(*) from public.autopilot_terrain_1214_journal j where j.empfaenger = v_emp and j.am >= v_tag_von) >= v_glocken_tag then
+        v_gekappt := v_gekappt + 1;
+        continue;
+      end if;
+      perform public.notification_upsert(v_emp, r.typ, 'wichtig'::public.notification_prioritaet,
+        case when r.typ = 'ma_absage' then 'Automatisch weitergeleitet: Absage einer Schicht'
+             else 'Automatisch weitergeleitet: Problem auf der Baustelle' end,
+        left('Seit über 2 Std. ungelesen bei der Einsatzleitung · ' || coalesce(r.text, ''), 500),
+        jsonb_build_object('view', 'msgs'), 'auto-terrain:meldung:' || r.msg, null);
+      insert into public.autopilot_terrain_1214_journal (art, ref, empfaenger, grund, stand, am, erledigt_am)
+      values ('meldung_eskalation', left(r.msg || '@' || v_emp::text, 200), v_emp,
+              case when r.typ = 'ma_absage' then 'Absage' else 'Problem-Meldung' end
+                || ' seit über 2 Std. ungelesen bei der Einsatzleitung — an die Geschäftsführung weitergeleitet',
+              'erledigt', p_jetzt, p_jetzt);
+      v_glocken := v_glocken + 1;
+    end loop;
+    v_schritte := v_schritte + 1;
+  end loop;
+
+  -- A4 · Check-in « vor Ort » fehlt : 15 min → der Mitarbeiter ; 45 min → der Sakra der Schicht (sonst Einsatzleitung)
+  for r in
+    select w.tag || ':' || s.block_index || ':' || s.wochentag || ':' || p.mitarbeiter_id as zref,
+           p.id as ma_profil, s.id as schicht, coalesce(nullif(btrim(sz.gemeldet_name), ''), 'Mitarbeiter') as name,
+           left(coalesce(b.name, 'Baustelle'), 120) as baustelle,
+           (s.datum + s.von) at time zone 'Europe/Berlin' as beginn
+      from public.plan_wochen w
+      join public.schichten s on s.woche_id = w.id
+      join public.schicht_zeilen sz on sz.schicht_id = s.id
+      join public.profiles p on p.role = 'mitarbeiter' and coalesce(p.aktiv, false)
+                            and nullif(btrim(p.mitarbeiter_id), '') is not null
+                            and (p.mitarbeiter_uuid = sz.gemeldet_mitarbeiter_id or p.mitarbeiter_id = sz.gemeldet_kv_id)
+      left join public.baustellen b on b.id = s.baustelle_id
+     where w.deleted_at is null
+       and s.von is not null
+       and s.datum between (p_jetzt at time zone 'Europe/Berlin')::date - 1 and (p_jetzt at time zone 'Europe/Berlin')::date
+       and s.status::text not in ('storniert', 'ausfall_bezahlt', 'ausfall_unbezahlt')
+       and (s.datum + s.von) at time zone 'Europe/Berlin' <= p_jetzt - interval '15 minutes'
+       and (s.datum + s.von) at time zone 'Europe/Berlin' > p_jetzt - interval '4 hours'
+       and not exists (select 1 from public.ma_checkin_status t
+                        where t.profile_id = p.id
+                          and t.zuweisung_ref = w.tag || ':' || s.block_index || ':' || s.wochentag || ':' || p.mitarbeiter_id
+                          and t.vor_ort_am is not null)
+     order by 6, 1
+  loop
+    exit when v_schritte >= v_aktionen;
+    -- ① le Mitarbeiter lui-même, une fois
+    if not exists (select 1 from public.autopilot_terrain_1214_journal j where j.art = 'checkin_ma' and j.ref = left(r.zref, 200)) then
+      if v_glocken >= v_glocken_lauf
+         or (select count(*) from public.autopilot_terrain_1214_journal j where j.empfaenger = r.ma_profil and j.am >= v_tag_von) >= v_glocken_tag then
+        v_gekappt := v_gekappt + 1;
+        continue;
+      end if;
+      perform public.notification_upsert(r.ma_profil, 'ma_checkin_erinnerung', 'wichtig'::public.notification_prioritaet,
+        'Automatisch: Bist du vor Ort?',
+        r.baustelle || ' · Schichtbeginn ' || to_char(r.beginn at time zone 'Europe/Berlin', 'HH24:MI') || ' Uhr · bitte „vor Ort“ melden',
+        jsonb_build_object('view', 'heute'), 'auto-terrain:checkin-ma:' || r.zref, null);
+      insert into public.autopilot_terrain_1214_journal (art, ref, empfaenger, grund, stand, am, erledigt_am)
+      values ('checkin_ma', left(r.zref, 200), r.ma_profil,
+              'Schicht seit 15 Min. begonnen, kein „vor Ort“ gemeldet — der Mitarbeiter wurde erinnert', 'erledigt', p_jetzt, p_jetzt);
+      v_glocken := v_glocken + 1;
+      v_schritte := v_schritte + 1;
+      continue;
+    end if;
+    -- ② 45 min : le Sakra de la même Schicht (un compte actif, pas lui-même) ; sinon l'Einsatzleitung
+    if r.beginn > p_jetzt - interval '45 minutes' then
+      continue;
+    end if;
+    select coalesce(array_agg(distinct sp.id), '{}') into v_empf
+      from public.schicht_zeilen z
+      join public.profiles sp on sp.role = 'mitarbeiter' and coalesce(sp.aktiv, false)
+                             and (sp.mitarbeiter_uuid = z.gemeldet_mitarbeiter_id or sp.mitarbeiter_id = z.gemeldet_kv_id)
+     where z.schicht_id = r.schicht and public.ist_sakra_funktion(z.funktion) and sp.id <> r.ma_profil;
+    v_ziel := 'sakra';
+    if cardinality(v_empf) = 0 then
+      select coalesce(array_agg(distinct g), '{}') into v_empf from public.glocke_empfaenger('dispo:einsatzleiter') g;
+      v_ziel := 'einsatzleitung';
+    end if;
+    select coalesce(array_agg(x), '{}') into v_empf from unnest(v_empf) x
+     where not exists (select 1 from public.autopilot_terrain_1214_journal j
+                        where j.art = 'checkin_sakra' and j.ref = left(r.zref, 160) || '@' || x::text);
+    if cardinality(v_empf) = 0 then
+      continue;   -- schon informiert
+    end if;
+    if v_glocken + cardinality(v_empf) > v_glocken_lauf then
+      v_gekappt := v_gekappt + 1;
+      continue;
+    end if;
+    foreach v_emp in array v_empf loop
+      if (select count(*) from public.autopilot_terrain_1214_journal j where j.empfaenger = v_emp and j.am >= v_tag_von) >= v_glocken_tag then
+        v_gekappt := v_gekappt + 1;
+        continue;
+      end if;
+      perform public.notification_upsert(v_emp, 'ma_checkin_fehlt', 'wichtig'::public.notification_prioritaet,
+        'Automatisch: Check-in fehlt',
+        left(r.name || ' · ' || r.baustelle || ' · Beginn ' || to_char(r.beginn at time zone 'Europe/Berlin', 'HH24:MI')
+             || ' Uhr · noch nicht „vor Ort“ gemeldet', 500),
+        jsonb_build_object('view', case when v_ziel = 'sakra' then 'heute' else 'dispo' end), 'auto-terrain:checkin-' || v_ziel || ':' || r.zref, null);
+      insert into public.autopilot_terrain_1214_journal (art, ref, empfaenger, grund, stand, am, erledigt_am)
+      values ('checkin_sakra', left(r.zref, 160) || '@' || v_emp::text, v_emp,
+              'Schicht seit 45 Min. begonnen, kein „vor Ort“ gemeldet — '
+                || case when v_ziel = 'sakra' then 'der Sakra der Schicht wurde informiert' else 'die Einsatzleitung wurde informiert (kein Sakra mit App-Konto)' end,
+              'erledigt', p_jetzt, p_jetzt);
+      v_glocken := v_glocken + 1;
+    end loop;
+    v_schritte := v_schritte + 1;
+  end loop;
+
+  return jsonb_build_object('aus', false, 'schritte', v_schritte, 'glocken', v_glocken, 'gekappt', v_gekappt);
+end;
+$$;
+revoke all on function public.autopilot_terrain_1214_lauf_b(timestamptz) from public, anon, authenticated;
+grant execute on function public.autopilot_terrain_1214_lauf_b(timestamptz) to service_role;
+
+-- ② l'écran : « Heute automatisch erledigt » — mes gestes ; pour qui écrit le plan, ceux du domaine ---------------------
+create or replace function public.autopilot_terrain_1214_heute()
+returns jsonb
+language plpgsql
+stable
+security definer
+set search_path = ''
+as $$
+declare
+  ich uuid := auth.uid();
+  v_von timestamptz := ((now() at time zone 'Europe/Berlin')::date)::timestamp at time zone 'Europe/Berlin';
+  v_alle boolean;
+begin
+  if not public.autopilot_terrain_1214_an() then
+    raise exception 'Diese Funktion ist noch nicht freigeschaltet' using errcode = '55000';
+  end if;
+  if ich is null or not exists (select 1 from public.profiles p where p.id = ich and coalesce(p.aktiv, false)) then
+    raise exception 'Keine Berechtigung' using errcode = '42501';
+  end if;
+  v_alle := public.hat_recht('schreiben.plan');
+  return jsonb_build_object(
+    'heute_automatisch', (select count(*) from public.autopilot_terrain_1214_journal j
+                           where (j.empfaenger = ich or v_alle) and j.stand = 'erledigt' and j.erledigt_am >= v_von),
+    'wartet', coalesce((select jsonb_agg(jsonb_build_object('id', j.id, 'art', j.art, 'ref', j.ref, 'grund', j.grund,
+                                                            'faellig_am', j.faellig_am) order by j.faellig_am, j.id)
+                          from public.autopilot_terrain_1214_journal j
+                         where j.empfaenger = ich and j.stand = 'einspruch' and j.faellig_am > now()), '[]'::jsonb));
+end;
+$$;
+revoke all on function public.autopilot_terrain_1214_heute() from public, anon;
+grant execute on function public.autopilot_terrain_1214_heute() to authenticated;
+
+-- ③ le Takt B (sans effet tant que les clés sont AUS) ---------------------------------------------------------------
+do $t$
+begin
+  if to_regprocedure('cron.schedule(text,text,text)') is not null then
+    perform cron.schedule('autopilot-terrain-1214-b', '11,26,41,56 * * * *', $job$ select public.autopilot_terrain_1214_lauf_b() $job$);
+  end if;
+end
+$t$;

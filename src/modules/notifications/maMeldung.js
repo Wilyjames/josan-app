@@ -30,7 +30,7 @@
 //  die Glocke angekommen ist; sonst steht die Meldung nur im Chat.
 // ============================================================
 import { schreibRollen, schreibRechteAktuell, istProfil } from "../../lib/roles.js";
-import { clean } from "../../lib/format.js";
+import { clean } from "../../lib/format.js"; import { meldungRollen } from "../maHeute/autopilotTerrain.js";
 
 export const MA_MELDUNG_PRAEFIX = "ma-meldung:";
 /** Eine Glocke einer Meldung (Notfall, Problem, Absage) — an ihrer Id erkannt.
@@ -191,7 +191,7 @@ export async function maMeldungSenden(repo, art, { msgId, text, rechte, sakra, f
   const a = MA_MELDUNG_ARTEN[art];
   if (!repo || typeof repo.sendeAlle !== "function") return false;
   let rollen;
-  try { rollen = maMeldungEmpfaenger(rechte); }
+  try { rollen = meldungRollen(art, maMeldungEmpfaenger(rechte)); }
   catch (e) { console.warn("[ma] Meldung", e); return false; }
   const suchen = !!(a && a.anSakra) && sakra === undefined;
   // Die Suche beginnt sofort — und niemand wartet auf sie.

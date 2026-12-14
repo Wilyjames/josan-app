@@ -1,0 +1,198 @@
+// ============================================================
+//  AUTO-TERRAIN lot 2 (14.12.2026) — 20261214140100_autopilot_terrain_lot2, sur l'arbre ENTIER des migrations (PGlite).
+//   ① le fichier : additif, aucune table neuve, aucune paie ni Zeiterfassung lue, inverse sans effacement
+//   ② clés AUS (aucune, une seule) : lauf B { aus: true }, rien écrit
+//   ③ A3 : Absage ungelesen 2 Std. → le profil Geschäftsführung seul (les comptes qui ne l'avaient pas), une fois ;
+//          lue, trop jeune ou trop vieille (> 24 h) → rien ; le Notfall jamais
+//   ④ A4 : check-in « vor Ort » manquant : 15 min → le Mitarbeiter ; 45 min → le Sakra de la Schicht ; sans Sakra,
+//          l'Einsatzleitung ; « vor Ort » annoncé ou Schicht stornée → rien
+//   ⑤ écran : heute_automatisch = mes gestes ; tout le domaine pour qui écrit le plan
+//   ⑥ droits : lauf B service_role seulement
+//   ⑦ inverse : lauf B { aus: true } même clés AN, journal intact
+//  DONNÉES INVENTÉES (comptes de banc _welt.js) ; aucune personne réelle, aucune donnée de paie.
+// ============================================================
+import fs from "node:fs";
+import path from "node:path";
+import process from "node:process";
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { weltAufbauen, KONTEN } from "../../../__tests__/m2-s-droits/_welt.js";
+
+const J = (x) => JSON.stringify(x);
+const MIGRATION = "20261214140100_autopilot_terrain_lot2.sql";
+const lies = (f) => fs.readFileSync(path.join(process.cwd(), f), "utf8");
+const MIG = lies(`supabase/migrations/${MIGRATION}`);
+const INV = lies(`supabase/rollback/${MIGRATION.replace(".sql", "_inverse.sql")}`);
+const sub = (k) => KONTEN[k].sub;
+let W;
+let q;
+const T0 = Date.now();
+const um = (min) => new Date(T0 + min * 60e3).toISOString();
+
+async function als(k, sql, p) {
+  await W.exec("begin");
+  try {
+    if (k === "service") await W.exec("set local role service_role");
+    else {
+      await q("select set_config('request.jwt.claims', $1, true)", [J(k === "anon" ? { role: "anon" } : { sub: sub(k), role: "authenticated" })]);
+      await W.exec(`set local role ${k === "anon" ? "anon" : "authenticated"}`);
+    }
+    const r = (await q(sql, p))[0].r;
+    await W.exec("commit");
+    return r;
+  } catch (e) { await W.exec("rollback"); return `${e.code}`; }
+}
+const schalter = (o) => q(`insert into public.app_config (key, value) values ('read_from', $1::jsonb)
+  on conflict (key) do update set value = public.app_config.value || excluded.value`, [J(o)]);
+const ohne = (k) => q("update public.app_config set value = value - $1 where key = 'read_from'", [k]);
+const laufB = (jetzt) => als("service", "select public.autopilot_terrain_1214_lauf_b($1::timestamptz) r", [jetzt]);
+const BEIDE = { "zwilling:autopilot_1214": "an", "autopilot:terrain_1214": "an" };
+const glocken = (prefix) => q("select empfaenger_id::text e, typ, titel from public.notifications where quelle_id like $1 order by empfaenger_id", [`${prefix}%`]);
+const journal = (art) => q("select ref, empfaenger::text e, stand, grund from public.autopilot_terrain_1214_journal where art = $1 order by ref", [art]);
+
+/** Une Meldung du Mitarbeiter, comme glocke_senden la pose : une ligne par compte de l'adresse, il y a `vorMin` minutes. */
+async function meldung(msg, typ, an, vorMin) {
+  for (const k of ["einsatzleiter", "master"]) {
+    await q(`insert into public.notifications (empfaenger_id, typ, prioritaet, titel, text, quelle_id, created_at)
+             values ($1, $2, 'wichtig', 'Meldung', 'Text der Meldung', $3, now() - make_interval(mins => $4))`,
+      [sub(k), typ, `ma-meldung:${msg}:${an}`, vorMin]);
+  }
+}
+
+let WOCHE;
+let BS;
+/** Une Schicht du plan commencée il y a `vorMin` minutes ; zeilen = [[kvId, funktion]]. */
+async function schicht(bi, vorMin, zeilen, status = "geplant") {
+  const s = (await q(`insert into public.schichten (baustelle_id, datum, von, bis, typ, status, woche_id, block_index, wochentag)
+      values ($1, ((now() - make_interval(mins => $2)) at time zone 'Europe/Berlin')::date,
+              ((now() - make_interval(mins => $2)) at time zone 'Europe/Berlin')::time(0), null, 'Tag', $3::public.schicht_status, $4, $5, 2) returning id`,
+    [BS, vorMin, status, WOCHE, bi]))[0].id;
+  let i = 0;
+  for (const [kv, fn] of zeilen) {
+    await q("insert into public.schicht_zeilen (schicht_id, zeilen_index, funktion, gemeldet_name, gemeldet_kv_id) values ($1, $2, $3, $4, $5)",
+      [s, i, fn, `Probe ${kv}`, kv]);
+    i += 1;
+  }
+  return s;
+}
+const ref = (bi, kv) => `14.12-20.12.26:${bi}:2:${kv}`;
+
+beforeAll(async () => {
+  W = await weltAufbauen();
+  q = async (sql, p) => (await W.query(sql, p)).rows;
+  WOCHE = (await q("insert into public.plan_wochen (tag, monday) values ('14.12-20.12.26', date '2026-12-14') returning id"))[0].id;
+  BS = (await q("insert into public.baustellen (name) values ('BS Banc Terrain') returning id"))[0].id;
+}, 600000);
+afterAll(async () => { if (W) await W.close(); });
+
+describe("① le fichier", () => {
+  it("additif, aucune table neuve, aucune paie ni Zeiterfassung lue, inverse sans effacement", async () => {
+    const code = MIG.split("\n").filter((l) => !l.trim().startsWith("--")).join("\n");
+    expect(code).not.toMatch(/\bdelete\s+from\b/i);
+    expect(code).not.toMatch(/\b(drop|truncate)\b/i);
+    expect(code).not.toMatch(/create\s+table/i);
+    expect(code).not.toMatch(/lohn|lohnsaetze|kvs:|state:ist|state:anwesen|zeitbefund|abwesenheit|vorschuss|app_state/i);
+    expect(INV).not.toMatch(/\b(delete|drop|truncate)\b/i);
+    const sd = await q(`select prosecdef, proconfig from pg_proc where proname = 'autopilot_terrain_1214_lauf_b'`);
+    expect(sd).toEqual([{ prosecdef: true, proconfig: ['search_path=""'] }]);
+  });
+});
+
+describe("② clés AUS", () => {
+  it("aucune clé, ou une seule : lauf B { aus: true }, rien écrit", async () => {
+    await meldung("banc-aus", "ma_absage", "dispo:einsatzleiter", 180);
+    await schicht(9, 30, [["anna-a", "SAS"]]);
+    for (const o of [{}, { "autopilot:terrain_1214": "an" }, { "zwilling:autopilot_1214": "an" }]) {
+      await ohne("autopilot:terrain_1214"); await ohne("zwilling:autopilot_1214");
+      if (Object.keys(o).length) await schalter(o);
+      expect(await laufB(um(0))).toEqual({ aus: true });
+    }
+    expect(await q("select count(*)::int n from public.autopilot_terrain_1214_journal")).toEqual([{ n: 0 }]);
+    expect(await glocken("auto-terrain:")).toEqual([]);
+    // ménage du banc : la Schicht 9 ne doit pas peser sur la suite
+    await q("update public.schichten set status = 'storniert' where block_index = 9");
+    await q("update public.notifications set gelesen_am = now() where quelle_id like 'ma-meldung:banc-aus:%'");
+  });
+});
+
+describe("③ A3 — Absage / Problem ungelesen 2 Std.", () => {
+  it("monte au profil Geschäftsführung seul, une fois ; lue, jeune, vieille ou Notfall : rien", async () => {
+    await schalter(BEIDE);
+    await meldung("banc-alt2h", "ma_absage", "dispo:einsatzleiter", 150);
+    await meldung("banc-prob", "ma_problem", "dispo:einsatzleiter", 130);
+    await meldung("banc-jung", "ma_absage", "dispo:einsatzleiter", 60);
+    await meldung("banc-uralt", "ma_absage", "dispo:einsatzleiter", 30 * 60);
+    await meldung("banc-gelesen", "ma_absage", "dispo:einsatzleiter", 150);
+    await q("update public.notifications set gelesen_am = now() where quelle_id = $1 and empfaenger_id = $2", ["ma-meldung:banc-gelesen:dispo:einsatzleiter", sub("master")]);
+    await meldung("banc-notfall", "ma_notfall", "dispo:einsatzleiter", 150);
+    const r = await laufB(um(0));
+    expect(r.aus).toBe(false);
+    expect(await glocken("auto-terrain:meldung:banc-alt2h")).toEqual([
+      { e: sub("chefin"), typ: "ma_absage", titel: "Automatisch weitergeleitet: Absage einer Schicht" }]);
+    expect(await glocken("auto-terrain:meldung:banc-prob")).toEqual([
+      { e: sub("chefin"), typ: "ma_problem", titel: "Automatisch weitergeleitet: Problem auf der Baustelle" }]);
+    for (const m of ["banc-jung", "banc-uralt", "banc-gelesen", "banc-notfall"]) expect(await glocken(`auto-terrain:meldung:${m}`)).toEqual([]);
+    expect((await journal("meldung_eskalation")).map((j) => [j.ref, j.e, j.stand])).toEqual([
+      [`banc-alt2h@${sub("chefin")}`, sub("chefin"), "erledigt"], [`banc-prob@${sub("chefin")}`, sub("chefin"), "erledigt"]]);
+    await laufB(um(20));
+    expect((await glocken("auto-terrain:meldung:")).length).toBe(2);
+    expect((await journal("meldung_eskalation")).length).toBe(2);
+  });
+});
+
+describe("④ A4 — check-in « vor Ort » manquant", () => {
+  it("15 min → le Mitarbeiter ; 45 min → le Sakra ; sans Sakra → l'Einsatzleitung ; vor Ort ou stornée → rien", async () => {
+    await schicht(1, 20, [["anna-a", "SAS"], ["bernd-b", "SA-UV"]]);   // anna sans check-in, bernd Sakra
+    await schicht(2, 20, [["bernd-b", "SAS"]]);                         // bernd seul : pas de Sakra
+    await schicht(3, 20, [["anna-a", "SAS"]], "storniert");
+    await schicht(4, 5, [["anna-a", "SAS"]]);                          // 5 min : trop tôt
+    // bernd a annoncé « vor Ort » sur la Schicht 1
+    await q(`insert into public.ma_checkin_status (profile_id, zuweisung_ref, mitarbeiter_id, vor_ort_am) values ($1, $2, 'bernd-b', now())`,
+      [sub("ma2"), ref(1, "bernd-b")]);
+    await laufB(um(0));
+    expect((await journal("checkin_ma")).map((j) => [j.ref, j.e])).toEqual([[ref(1, "anna-a"), sub("ma")], [ref(2, "bernd-b"), sub("ma2")]]);
+    expect(await glocken(`auto-terrain:checkin-ma:${ref(1, "anna-a")}`)).toEqual([
+      { e: sub("ma"), typ: "ma_checkin_erinnerung", titel: "Automatisch: Bist du vor Ort?" }]);
+    expect(await journal("checkin_sakra")).toEqual([]);
+    // anna annonce « vor Ort » sur la Schicht 4 avant ses 15 min : rien ne sonne pour elle
+    await q(`insert into public.ma_checkin_status (profile_id, zuweisung_ref, mitarbeiter_id, vor_ort_am) values ($1, $2, 'anna-a', now())`,
+      [sub("ma"), ref(4, "anna-a")]);
+    // 30 min plus tard (50 min après le début) : le Sakra de la Schicht 1, l'Einsatzleitung pour la Schicht 2
+    await laufB(um(30));
+    expect(await glocken(`auto-terrain:checkin-sakra:${ref(1, "anna-a")}`)).toEqual([
+      { e: sub("ma2"), typ: "ma_checkin_fehlt", titel: "Automatisch: Check-in fehlt" }]);
+    const el = (await glocken(`auto-terrain:checkin-einsatzleitung:${ref(2, "bernd-b")}`)).map((g) => g.e).sort();
+    expect(el).toEqual([sub("einsatzleiter"), sub("master")].sort());
+    expect((await journal("checkin_ma")).length).toBe(2);   // pas de seconde cloche au Mitarbeiter
+    await laufB(um(45));
+    expect(await glocken(`auto-terrain:checkin-ma:${ref(4, "anna-a")}`)).toEqual([]);
+    expect(await glocken(`auto-terrain:checkin-ma:${ref(3, "anna-a")}`)).toEqual([]);
+    expect((await glocken(`auto-terrain:checkin-sakra:${ref(1, "anna-a")}`)).length).toBe(1);
+  });
+});
+
+describe("⑤ écran", () => {
+  it("le Mitarbeiter voit ses gestes ; qui écrit le plan voit le domaine", async () => {
+    const ma = await als("ma", "select public.autopilot_terrain_1214_heute() r");
+    expect(ma).toEqual({ heute_automatisch: 1, wartet: [] });
+    const alle = (await q("select count(*)::int n from public.autopilot_terrain_1214_journal where stand = 'erledigt'"))[0].n;
+    expect((await als("einsatzleiter", "select public.autopilot_terrain_1214_heute() r")).heute_automatisch).toBe(alle);
+  });
+});
+
+describe("⑥ droits", () => {
+  it("lauf B : service_role seulement", async () => {
+    expect(await als("master", "select public.autopilot_terrain_1214_lauf_b() r")).toBe("42501");
+    expect(await als("ma", "select public.autopilot_terrain_1214_lauf_b() r")).toBe("42501");
+    expect(await als("anon", "select public.autopilot_terrain_1214_lauf_b() r")).toBe("42501");
+  });
+});
+
+describe("⑦ inverse", () => {
+  it("clés AN, inverse posé : lauf B { aus: true }, journal intact", async () => {
+    const vor = (await q("select count(*)::int n from public.autopilot_terrain_1214_journal"))[0].n;
+    await W.exec(INV);
+    await meldung("banc-inv", "ma_absage", "dispo:einsatzleiter", 150);
+    expect(await laufB(um(60))).toEqual({ aus: true });
+    expect((await q("select count(*)::int n from public.autopilot_terrain_1214_journal"))[0].n).toBe(vor);
+  });
+});
