@@ -129,3 +129,10 @@
 
 ### Blocages
 - aucun.
+
+## 14.12.2026 ~07:20Z — SHA FINAL DOK = 0b8693e6a620e4bc16c3e50eb86445994370181b (dok/projektdoku-1214)
+- Depuis 512d848162 : en-tête retiré (ligne d'onglets seule), module « Dokumentation », écran LG 21:9 (2 colonnes ≥ 87,5rem), nom du coordinateur prévu par zone (pré-rempli au pad, imprimé au PDF ; serveur inchangé), fiche.
+- ProjekteBereich = 1202 lignes (import replié sur la l.13, montage replié sur la l.786) : lv-lose, audit-1011 m1/m3, nachtrag-terrain ⑤, t51 verts → FUSION : NE PAS appliquer le hunk ProjekteBereich de dokfix-sur-512d848162.patch ; appliquer seulement le renommage projekt_doku_pruefen → projekt_doku_garde (migration, banc ⑦, manifest).
+- Migration 20261214100000 : intouchée depuis 512d848162.
+- Bancs : src/modules/projekte + v10 + design.klassen + vertretung-pglite : 2500/2500 UTC et 2500/2500 Europe/Berlin. Plan/schirm/klassen 21/21.
+- Captures (docs/releves/projektdoku-1214/, 82 mesures) : 0 débordement, 0 erreur à 390/768/1440/1920/2560 ; arbeit-2560x1080 et 1920x1080 hell/dunkel relues (2 colonnes) ; name_vorbelegt vérifié au pad ; PDF avec nom + fonction + heure serveur.
