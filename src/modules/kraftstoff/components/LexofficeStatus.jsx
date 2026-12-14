@@ -20,7 +20,7 @@ import { lexofficeSchonDaAn, lexofficeSchonDaAnzeige, schonDaOffen, imLexoffice,
   lexofficeErledigt } from "../lexofficeStatus.js";   // M3 08.12 kraftstoff:lexoffice_schon_da_1208 (AUS : rien de ceci n'est appelé)
 import { lexofficeStrengAn, strengPruefungNoetig, lexofficeVorabPruefen, lexofficeVorabPlanen, strengGesperrt } from "../lexofficeStatus.js";   // M3 08.12 kraftstoff:lexoffice_streng_1208 (AUS : rien)
 import { belegZuschnittAn, zuschnittFehlend } from "../belegZuschnitt.js";   // M3 08.12 HOTFIX kraftstoff:beleg_zuschneiden_1208
-import { BelegZuschnittDialog } from "./BelegZuschnitt.jsx"; import LexofficeVorschauBlatt from "./LexofficeVorschauBlatt.jsx"; import { lexofficeVorschauAn, lexofficeVorschauSenden, vorschauAuftrag } from "../lexofficeVorschau1214.js";   // AUTO-GELD 14.12 HOTFIX hotfix:lexoffice_vorschau_1214 (AUS : rien)
+import { BelegZuschnittDialog } from "./BelegZuschnitt.jsx"; import LexofficeVorschauBlatt from "./LexofficeVorschauBlatt.jsx"; import { lexofficeVorschauAn, lexofficeVorschauSenden, vorschauAuftrag, lexofficePruefenHoeren } from "../lexofficeVorschau1214.js";   // AUTO-GELD 14.12 HOTFIX hotfix:lexoffice_vorschau_1214 (AUS : rien)
 
 //  M9 (02.12) css-hotfix P2b : quand il y a PLUSIEURS unités (Teile), chacune est UN groupe inline-flex — sa pastille,
 //  ses pastilles secondaires (préfixées « Teil n: ») et son bouton (aria-label « Teil n: … », libellé visible d'hier) — qui ne se mêle jamais à la ligne du Teil voisin ;
@@ -83,7 +83,7 @@ export default function LexofficeStatus({ belegId, name = "", drole = null, schr
     let lebt = true;
     lexofficeVorabPlanen(zeilen, () => { if (lebt) setKarte(lexofficeKarte()); lexofficeVeraltet().catch(() => {}); });
     return () => { lebt = false; };
-  }, [streng, darfRolle, zeilen]);
+  }, [streng, darfRolle, zeilen]); useEffect(() => lexofficePruefenHoeren(belegId, zeilen, (i) => oeffnenRoh(i)), [belegId, zeilen]);   /* AUTO-GELD 14.12 (20261214160200) : la carte du Geld-Autopilot demande « Vor dem Senden prüfen » ; sans demande : rien */
   const oeffnenRoh = (i) => { if (lexofficeVorschauAn() && zeilen[i] && zeilen[i].status === "wartet_freigabe" && bearbeitbar(zeilen[i])) { setBlatt({ i }); return; } setFelder(vorgaben(zeilen[i], name)); setFrage(i); };   /* AUTO-GELD 14.12 HOTFIX : AN, « An Lexoffice freigeben » ouvre « Vor dem Senden prüfen » (AUS : le formulaire d'hier) */
   //  M3 08.12 HOTFIX kraftstoff:beleg_zuschneiden_1208 — AN : une Freigabe (ou une reprise) d'une unité dont une pièce n'est
   //  pas encore rognée ouvre d'abord le rognage, pièce après pièce ; le formulaire vient ensuite. AUS : le geste d'hier.

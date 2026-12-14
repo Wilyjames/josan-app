@@ -35,14 +35,18 @@ export function geldAutopilotKarte(r) {
     .filter((x) => x && text(x.beleg_id))
     .map((x) => ({ belegId: x.beleg_id, teilId: text(x.teil_id) || null, nummer: text(x.voucher_nummer),
       datum: text(x.beleg_datum), freigabeUm: text(x.freigabe_um) || null, einspruch: x.einspruch === true }));
-  const allein = r.allein === true;
+  const nie = r.lexoffice_nie_automatisch === true;   // 20261214160200 (incident 14.12 21:49Z) : l'envoi à Lexoffice n'est jamais automatique
+  const allein = !nie && r.allein === true;
   return {
     allein,
+    nieAutomatisch: nie,
     erledigt: zahl(r.heute_automatisch),
     wartet: zahl(r.wartet_auf_dich),
     demnaechst: zahl(r.demnaechst),
     liste,
-    satz: allein
+    satz: nie
+      ? "Tankbelege gehen nie automatisch an Lexoffice: jeden Beleg vor dem Senden prüfen und selbst senden."
+      : allein
       ? `Tankbelege gehen nach Ankündigung in ${frist} automatisch an Lexoffice, wenn niemand Einspruch erhebt.`
       : "Tankbelege warten auf deine Freigabe an Lexoffice — automatisch erst ab Selbstständigkeit 4.",
   };
