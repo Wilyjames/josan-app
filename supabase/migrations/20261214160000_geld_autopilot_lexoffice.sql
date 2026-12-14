@@ -192,7 +192,7 @@ begin
     n := to_jsonb(new);
     if not ((n ->> 'status' = 'wartet_freigabe' and (o -> 'status') is distinct from (n -> 'status'))
             or exists (select 1 from unnest(array['betrag_aktuell', 'betrag_manuell', 'beleg_datum', 'datei_ids', 'bezeichnung',
-                                                   'zurueckgezogen_am', 'pruefen_grund', 'name_abweichend']) k
+                                                   'zurueckgezogen_am', 'pruefen_grund', 'name_abweichend', 'vorschau']) k
                         where (o -> k) is distinct from (n -> k))) then
       return null;
     end if;
@@ -216,12 +216,13 @@ returns timestamptz language sql stable security definer set search_path = '' as
 $$;
 revoke all on function public.geld_lexoffice_frist_ab(public.kraftstoff_lexoffice_belege) from public, anon, authenticated, service_role;
 
--- l'empreinte matérielle d'une unité (statut + colonnes matérielles, lues par to_jsonb : aucune dépendance de colonne)
+-- l'empreinte matérielle d'une unité (statut + colonnes matérielles, lues par to_jsonb : aucune dépendance de colonne) ;
+-- `vorschau` (HOTFIX 20261214161000, réglages « Vor dem Senden prüfen ») en fait partie : une surcharge posée = nouvelle annonce
 create or replace function public.geld_lexoffice_abdruck(b public.kraftstoff_lexoffice_belege)
 returns text language sql stable security definer set search_path = '' as $$
   select md5(coalesce((select jsonb_object_agg(k, to_jsonb(b) -> k)
                          from unnest(array['status', 'betrag_aktuell', 'betrag_manuell', 'beleg_datum', 'datei_ids', 'bezeichnung',
-                                           'zurueckgezogen_am', 'pruefen_grund', 'name_abweichend']) k), '{}'::jsonb)::text)
+                                           'zurueckgezogen_am', 'pruefen_grund', 'name_abweichend', 'vorschau']) k), '{}'::jsonb)::text)
 $$;
 revoke all on function public.geld_lexoffice_abdruck(public.kraftstoff_lexoffice_belege) from public, anon, authenticated, service_role;
 
