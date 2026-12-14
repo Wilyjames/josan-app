@@ -5,6 +5,7 @@
 --  · la lecture komm_autopilot_1214_heute() rend {"an": false} à tout compte bureau actif ;
 --  · la trace public.komm_autopilot_1214_spur est GARDÉE (jamais effacée), les décisions déjà prises restent
 --    (une Weitergabe acceptée reste acceptée ; une cloche retirée reste retirée).
+--  · les règles (komm_autopilot_1214_regel / _regel_an, A3 à 72 Std.) restent en place, sans effet : seul le tic les lit.
 -- Le plus simple pour revenir à l'app d'hier sans ce fichier : clé autopilot:kommunikation_1214 ≠ "an".
 -- =============================================================================
 do $$

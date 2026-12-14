@@ -7,7 +7,7 @@ export const KOMM_ARTEN = Object.freeze({
   vertretung_glocke: "Vertretung benachrichtigt",
   glocke_erloschen: "Glocken des Netzes ausgeschaltet",
   weitergabe_angenommen: "Weitergaben übernommen",
-  weitergabe_abgelehnt: "Weitergaben abgelehnt",
+  weitergabe_abgelehnt: "Weitergaben abgelehnt", weitergabe_erinnerung: "An offene Weitergaben erinnert",
   weitergabe_glocke_erloschen: "Glocken von Weitergaben ausgeschaltet",
   quittung_erinnerung: "An Übergabe-Notiz erinnert",
   rueckgabe_erinnerung: "An Rückgabe-Notiz erinnert",

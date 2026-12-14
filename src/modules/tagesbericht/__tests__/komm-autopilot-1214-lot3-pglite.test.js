@@ -6,6 +6,8 @@
 //      fait revu récemment → reste ; tâche confiée par une personne → reste ; témoin muet → rien ; rejeu : rien de plus
 //   ④ K2 Chat : « Problem melden » non lu → UN fait (einsatzleiter, sans texte ni nom) ; lu → fait fermé, jamais effacé ;
 //      sous zwilling:q2_konzept_1213 (le navigateur publie déjà) → rien
+//   ③b Projekte (LN, LV, Abrufe, Nachträge, Baustellen) et paie : une Aufgabe sur un tel fait n'est jamais close seule
+//   ⑥ règles : un identifiant stable par automatisme, niveau et délai lus à un seul endroit
 //   ⑤ inverse : tic neutre, trace et faits gardés
 //  DONNÉES INVENTÉES (comptes de banc _welt.js) ; aucune personne réelle, aucune donnée de paie.
 // ============================================================
@@ -61,11 +63,14 @@ const KOORD = (zeugeTag) => ({
       status: "in_arbeit", besitzerRolle: "teamleiter", createdAt: vor(20), updatedAt: vor(5) },
     { id: "banc-k1-jung", titel: "Banc wiederkehr jung", quelle: "auto_vorschlag", refTabelle: "koordination_wiederkehr", refId: "banc:fakt:jung",
       status: "offen", besitzerRolle: "teamleiter", createdAt: vor(3), updatedAt: vor(3) },
+    { id: "banc-k1-ln", titel: "Banc wiederkehr LN", quelle: "auto_vorschlag", refTabelle: "koordination_wiederkehr", refId: "banc:fakt:ln",
+      status: "offen", besitzerRolle: "teamleiter", createdAt: vor(20), updatedAt: vor(20) },
     { id: "banc-k1-mensch", titel: "Banc confiée", quelle: "zugewiesen", refTabelle: "koordination_wiederkehr", refId: "banc:fakt:alt",
       status: "offen", besitzerRolle: "teamleiter", createdAt: vor(30), updatedAt: vor(30) },
   ],
   faktenVerlauf: [
     { faktId: "banc:fakt:alt", text: "Banc", tage: [tag(18)], gemeldet: [vor(20)] },
+    { faktId: "banc:fakt:ln", text: "Banc", ziel: "ln", tage: [tag(18)], gemeldet: [vor(20)] },
     { faktId: "banc:fakt:frisch", text: "Banc", tage: [tag(3)], gemeldet: [vor(20)] },
     { faktId: "banc:fakt:jung", text: "Banc", tage: [], gemeldet: [vor(3)] },
     { faktId: "banc:fakt:zeuge", text: "Banc", tage: [zeugeTag] },
@@ -135,6 +140,7 @@ describe("③ K1 Koordination", () => {
     expect(await status("banc-k1-frisch")).toBe("in_arbeit");
     expect(await status("banc-k1-jung")).toBe("offen");
     expect(await status("banc-k1-mensch")).toBe("offen");
+    expect(await status("banc-k1-ln")).toBe("offen");   // Projekte / LN : jamais seul (propriétaire, 14.12)
     expect(Number((await q("select version from public.app_state where key = 'state:koordination'"))[0].version)).toBe(v0 + 1);
     expect(await spur("aufgabe_geschlossen")).toBe(1);
     expect((await tick()).aufgaben).toEqual({ gelaufen: true, geschlossen: 0 });
@@ -169,6 +175,22 @@ describe("④ K2 Chat", () => {
     expect(f.length).toBe(1);
     expect(f[0].offen).toBe(false);
     expect(await spur("chat_problem_fakt_geschlossen")).toBe(1);
+  });
+});
+
+describe("⑥ règles", () => {
+  it("identifiant, classe, niveau, délai : une seule source", async () => {
+    await db.exec("begin"); await db.exec("set local role service_role");
+    const r = (await q(`select public.komm_autopilot_1214_regel('komm:weitergabe_uebernehmen') a, public.komm_autopilot_1214_regel('komm:aufgabe_schliessen') b,
+      public.komm_autopilot_1214_regel('komm:unbekannt') c, public.komm_autopilot_1214_regel_an('komm:unbekannt') d`))[0];
+    await db.exec("commit");
+    expect(r.a).toMatchObject({ id: "komm:weitergabe_uebernehmen", klasse: "plan", stufe: 2, stunden: 72, takt_stunden: 24, glocken_pro_tag: 3 });
+    expect(r.b).toMatchObject({ stufe: 3, stunden: 336 });
+    expect(r.c).toMatchObject({ stufe: 1 });
+    expect(r.d).toBe(false);
+    const sql = lies("supabase/migrations/20261214190000_komm_autopilot_1214.sql") + MIG;
+    const code = sql.split("\n").filter((l) => !l.trim().startsWith("--")).join("\n");
+    expect(code).not.toMatch(/interval '(24|48|72) hours'|make_interval\(hours => (24|48|72)\)/);
   });
 });
 

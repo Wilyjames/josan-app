@@ -11,7 +11,7 @@ chat, notifications, koordination}, KONZEPT §6 et §7, SMART-INVENTAR-1213.
 |---|---|---|---|---|
 | 1 | `tagesbericht_uebergabe_glocken` (Vertretung) | Les cloches « Funktion … heute zu vertreten » (porteur du jour) et « … ungedeckt » (Leitung) : aucun job ne les appelle | **automatique** (A1), tout de suite : rien d'irréversible | 1 ✅ |
 | 2 | Cloches du moteur du Netz `netz:motor:<aktion>` | Restent allumées après la clôture de l'étape ; personne ne les éteint (concept §6 : « elle s'éteint seule ») | **automatique** (A2), tout de suite | 1 ✅ |
-| 3 | Tagesbericht › Weitergabe (`tagesbericht_weitergabe_entscheiden`) | L'offre attend « Annehmen / Ablehnen » jusqu'au jour J, puis pourrit | **automatique** (A3) : absente → refusée tout de suite ; sinon acceptée après 24 h (einspruch_stunden du Netz) ou le jour même. Pendant le délai, la personne garde ses boutons (Einspruch) | 1 ✅ |
+| 3 | Tagesbericht › Weitergabe (`tagesbericht_weitergabe_entscheiden`) | L'offre attend « Annehmen / Ablehnen » jusqu'au jour J, puis pourrit | **automatique** (A3, délai de la propriétaire 14.12) : absente → refusée tout de suite ; sinon Erinnerung +24 Std., dernière cloche +48 Std., acceptée à 72 Std. ; toute réponse arrête la chaîne ; plafond 3 / jour. Pendant le délai, la personne garde ses boutons (Einspruch) | 1 ✅ |
 | 4 | Cloches d'une Weitergabe décidée ou passée | Restent dans la cloche | **automatique** (A2) | 1 ✅ |
 | 5 | Tagesbericht › rappel « Tagesbericht ausfüllen » (`tagesbericht_auto_erinnerung_1128`) | Rien : déjà automatique (cron 06:30/07:30 et 14:00/15:00), se retire seule, jamais la GF | déjà automatique (clé `tagesbericht:auto_erinnerung_1128` an en prod) | — |
 | 6 | Übergabe-Notiz « Gelesen und übernommen » (`tagesbericht_uebergabe_quittieren`) | L'accusé de lecture de la Vertretung | **reste humain** : un accusé de lecture ne se signe pas à la place de la personne. Automatique (A4) : relance de la Vertretung qui n'a pas quittiert, une par note et par jour, dès 10:00, jours ouvrés, UN profil ; s'éteint une fois quittiert | 2 ✅ |
@@ -25,6 +25,9 @@ chat, notifications, koordination}, KONZEPT §6 et §7, SMART-INVENTAR-1213.
 | 14 | Chat › problème déclaré | Ne devient pas un événement de la boucle (concept §6 Chat) | **automatique** (K2, lot 3) : fait `zwilling_fakten` (`ereignis`/`chat_problem`), titulaire `einsatzleiter`, sans texte ni nom ; fermé dès que le message est lu. Seulement hors `zwilling:q2_konzept_1213` (sous Q2 le navigateur publie déjà) | 3 ✅ |
 | 15 | Verfügbarkeit fragen, Veille, Dauerauftrag « wartet auf Ja » | Josan prépare, attend « Ja » | hors paie : passe au niveau autonome via le moteur existant (AUTO, §14) ; je ne crée pas de second moteur | AUTO |
 | 16 | Cloches de paie (Lohn, Stundenzettel, Abwesenheiten côté paie) | — | **restent humaines**, intouchées | — |
+
+## Projekte (ordre de la propriétaire, 14.12)
+Rien dans ces lots n'agit seul sur Projekte, LN, LV, Abrufe, Nachträge, Baustellen ou la Projekt-Doku. K1 exclut toute Aufgabe dont le fait vise ces écrans (ou la paie) : elle reste au Teamleiter.
 
 ## Reste humain (et à qui)
 - tout ce qui touche la paie (aucune cloche de paie lue ni retirée par ce lot) ;

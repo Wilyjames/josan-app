@@ -10,8 +10,10 @@ sauf la paie » — domaine Kommunikation & Smart (Glocken, Chat, Tagesbericht :
     module (`tagesbericht:modul`, `:vertretung`, `:uebergabe`) — cloche au porteur du jour, « ungedeckt » à la Leitung ;
   - **Glocke erlischt** : cloche `netz:motor:<aktion>` retirée quand l'étape est close ou le geste hinfällig / abgelehnt /
     eingespruch / sans destinataire ; cloche d'une Weitergabe décidée ou passée retirée (jamais un DELETE) ;
-  - **Weitergabe** : personne absente ce jour-là → refusée tout de suite ; sinon acceptée après `einspruch_stunden`
-    du moteur du Netz (24 h) ou le jour même ; déjà la tâche → refusée. Cloches à l'offrant et à la personne.
+  - **Weitergabe** (délai de la propriétaire, 14.12 : « 3 jours, avec plusieurs cloches ») : personne absente ce jour-là
+    → refusée tout de suite ; sinon Erinnerung à +24 Std., dernière cloche à +48 Std. (« in 24 Std. automatisch
+    übernommen »), acceptée à 72 Std. ; toute réponse arrête la chaîne ; plafond 3 cloches de rappel / destinataire / jour ;
+    déjà la tâche → refusée. À la décision, cloches à l'offrant et à la personne.
   - **Quittung** (A4) : la Vertretung qui n'a pas confirmé « Gelesen und übernommen » → une relance par note et par
     jour, dès 10:00, jours ouvrés (sous `tagesbericht:uebergabe_quittung`) ; **Rückgabe** (A5) : une relance unique aux
     personnes qui ont remplacé, dans les 7 jours après la fenêtre (sous `tagesbericht:rueckgabe`). L'accusé et le texte
@@ -31,6 +33,20 @@ job pg_cron `komm-autopilot-1214-lot3`, xx:26 et xx:56), mêmes deux clés, plus
     (`ereignis`/`chat_problem`, règle `problem_gemeldet`, titulaire `einsatzleiter`), sans texte libre ni nom ; fermé
     seul dès que le message est lu. Inverse : `supabase/rollback/20261214190100_komm_autopilot_1214_lot3_inverse.sql`.
   Banc : `src/modules/tagesbericht/__tests__/komm-autopilot-1214-lot3-pglite.test.js`.
+
+**Règles** (un identifiant stable par automatisme ; niveau, délai et nombres lus dans `komm_autopilot_1214_regel()`
+seulement — la console d'autonomie n'aura qu'à remplacer ce corps ; niveau 1 = Vorschlag, rien ne part seul) :
+
+| identifiant | classe | niveau | délai | autres nombres |
+|---|---|---|---|---|
+| `komm:vertretung_glocke` | person | 3 | — | |
+| `komm:glocke_erloeschen` | person | 3 | — | |
+| `komm:weitergabe_abwesend` | plan | 3 | — | |
+| `komm:weitergabe_uebernehmen` | plan | 2 | 72 Std. | cloche toutes les 24 Std., 3 / destinataire / jour |
+| `komm:quittung_erinnern` | person | 3 | — | dès 10 h, jours ouvrés |
+| `komm:rueckgabe_erinnern` | person | 3 | 168 Std. (fenêtre) | |
+| `komm:aufgabe_schliessen` | extra | 3 | 336 Std. | témoin vivant 48 Std. ; jamais Projekte / LN / LV / paie |
+| `komm:chat_problem_fakt` | extra | 3 | — | fenêtre 336 Std. |
 
 **AUS** (l'une des deux clés ≠ "an") : le tic rend `{"an": false}` sans rien lire ni écrire ; l'écran `{"an": false}`.
 **Paie** : rien lu, rien changé. **Inverse** : `supabase/rollback/20261214190000_komm_autopilot_1214_inverse.sql`.

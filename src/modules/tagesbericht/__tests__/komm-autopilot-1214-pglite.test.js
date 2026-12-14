@@ -2,8 +2,9 @@
 //  AUTO-KOMM (14.12.2026) — 20261214190000_komm_autopilot_1214, sur l'arbre ENTIER des migrations (PGlite).
 //   ① le fichier : additif, RLS, classe, aucun DELETE, aucune paie, inverse sans effacement
 //   ② clés AUS (l'une ou l'autre) : le tic ne touche à rien, la lecture rend {an:false} ; anon, Mitarbeiter → refus
-//   ③ A3 Weitergabe : absent → refusée tout de suite ; jeune offre → reste (délai d'opposition) ; 25 h → acceptée ;
-//      le jour même → acceptée ; déjà la tâche → refusée ; cloches à l'offrant et à la personne ; trace « automatisch »
+//   ③ A3 Weitergabe (72 Std.) : absent → refusée tout de suite ; 23/47/71 Std. et jour même → restent ; 72 Std. → acceptée ;
+//      cloches à +24 et +48 (dernière), réponse = chaîne arrêtée, plafond 3 cloches de rappel par destinataire et par jour ;
+//      déjà la tâche → refusée ; cloches à l'offrant et à la personne ; trace « automatisch »
 //   ④ A2 Glocke erlischt : cloche netz:motor d'une étape close / d'un geste hinfällig retirée ; étape ouverte : gardée ;
 //      cloche d'une offre décidée retirée ; jamais une ligne effacée
 //   ⑤ A1 Vertretung : le tic appelle tagesbericht_uebergabe_glocken (sous les clés du module), sans erreur
@@ -89,9 +90,15 @@ beforeAll(async () => {
   await H.q("insert into public.tagesbericht_funktionen (id, name) values ('banc_komm', 'Banc Kommunikation') on conflict do nothing");
   await H.q(`insert into public.tagesbericht_fenster (id, profil_id, von, bis, quelle) values ('${T}99', $1, ((now() at time zone 'Europe/Berlin')::date) - 1, ((now() at time zone 'Europe/Berlin')::date) + 5, 'leitung')`, [sub(ABWESEND)]);
   O.abwesend = await angebot(1, ABWESEND, 1, 1);
-  O.jung = await angebot(2, AN, 2, 1);
-  O.alt = await angebot(3, AN, 3, 25);
-  O.heute = await angebot(4, AN, 0, 1);
+  O.jung = await angebot(2, AN, 2, 23);   // A3 (propriétaire, 14.12) : 72 Std., cloches à +24 et +48
+  O.h47 = await angebot(5, AN, 4, 47);
+  O.h71 = await angebot(6, AN, 5, 71);
+  O.alt = await angebot(3, AN, 6, 72);
+  O.heute = await angebot(4, AN, 0, 1);   // le jour même : plus d'acceptation, seul le délai décide
+  O.antwort = await angebot(7, AN, 6, 50);   // répondue à 50 Std. : la chaîne s'arrête
+  await H.q("update public.tagesbericht_weitergaben set status = 'abgelehnt', entschieden_am = now() where id = $1", [O.antwort]);
+  O.plafond = [];
+  for (const nr of [8, 9, 10, 11]) O.plafond.push(await angebot(nr, "qm", 1, 30));
   O.netzZu = await netzGlocke(1, true);
   O.netzOffen = await netzGlocke(2, false);
   O.netzHin = await netzGlocke(3, false, "hinfaellig");
@@ -141,7 +148,7 @@ describe("② clés AUS : l'app d'aujourd'hui", () => {
       expect(await H.heute(AN)).toEqual({ an: false });
     }
     expect(await H.spur()).toBe(0);
-    for (const id of [O.abwesend, O.jung, O.alt, O.heute]) expect(await H.status(id)).toBe("angeboten");
+    for (const id of [O.abwesend, O.jung, O.h47, O.h71, O.alt, O.heute, ...O.plafond]) expect(await H.status(id)).toBe("angeboten");
     expect((await H.glocke(sub(AN), O.netzZu)).zurueckgezogen_am).toBeNull();
   });
   it("refus : anon, Mitarbeiter, sans profil", async () => {
@@ -157,18 +164,33 @@ describe("③ ④ ⑤ clés AN", () => {
     await H.schalter({ "autopilot:kommunikation_1214": "an", "zwilling:autopilot_1214": "an" });
     r = await H.tick();
     expect(r.an).toBe(true);
-    expect(r.weitergaben).toMatchObject({ gelaufen: true, angenommen: 2, abgelehnt: 1 });
+    expect(r.weitergaben).toMatchObject({ gelaufen: true, angenommen: 1, abgelehnt: 1, erinnert: 5 });
     expect(r.vertretung.gelaufen).toBe(true);
   });
-  it("A3 : absent refusée, jeune gardée, 25 h et jour même acceptées", async () => {
+  it("A3 : absent refusée ; 23 / 47 / 71 Std. et jour même gardées ; 72 Std. acceptée", async () => {
     expect(await H.status(O.abwesend)).toBe("abgelehnt");
-    expect(await H.status(O.jung)).toBe("angeboten");
+    for (const id of [O.jung, O.h47, O.h71, O.heute]) expect(await H.status(id)).toBe("angeboten");
     expect(await H.status(O.alt)).toBe("angenommen");
-    expect(await H.status(O.heute)).toBe("angenommen");
+    expect(await H.status(O.antwort)).toBe("abgelehnt");
     expect(await H.glocke(sub(VON), `tb:wgd:${O.alt}:konto:${sub(VON)}`)).toBeTruthy();
     expect(await H.glocke(sub(AN), `tb:wga:${O.alt}:konto:${sub(AN)}`)).toBeTruthy();
     expect(await H.glocke(sub(VON), `tb:wgd:${O.abwesend}:konto:${sub(VON)}`)).toBeTruthy();
     expect(await H.glocke(sub(ABWESEND), `tb:wga:${O.abwesend}:konto:${sub(ABWESEND)}`)).toBeUndefined();
+  });
+  it("A3 : la chaîne de cloches — +24 Erinnerung, +48 dernière, réponse = arrêt, plafond 3 par jour", async () => {
+    const e = async (id, k) => H.glocke(sub(AN), `tb:wg:${id}:konto:${sub(AN)}:e${k}`);
+    expect(await e(O.jung, 1)).toBeUndefined();
+    expect(await e(O.h47, 1)).toBeTruthy();
+    expect(await e(O.h71, 2)).toBeTruthy();
+    expect(await e(O.h71, 1)).toBeUndefined();   // un palier manqué n'est pas rattrapé
+    const t71 = (await H.q("select titel, text from public.notifications where quelle_id = $1", [`tb:wg:${O.h71}:konto:${sub(AN)}:e2`]))[0];
+    expect(t71.titel).toMatch(/^Letzte Erinnerung/);
+    expect(t71.text).toMatch(/in 1 Std\. automatisch übernommen/);
+    expect(await e(O.antwort, 2)).toBeUndefined();
+    expect(Number((await H.q("select count(*) n from public.notifications where quelle_id like 'tb:wg:%:e%' and quelle_id like $1", [`tb:wg:${O.antwort}:%`]))[0].n)).toBe(0);
+    const qm = await H.q("select count(*)::int n from public.notifications where empfaenger_id = $1 and quelle_id ~ '^tb:wg:.+:e[0-9]+$'", [sub("qm")]);
+    expect(qm[0].n).toBe(3);
+    expect(await H.glocke(sub(AN), `tb:wga:${O.h71}:konto:${sub(AN)}`)).toBeUndefined();
   });
   it("A2 : cloches éteintes quand le fait a disparu, jamais effacées", async () => {
     expect((await H.glocke(sub(AN), O.netzZu)).zurueckgezogen_am).not.toBeNull();
@@ -204,13 +226,13 @@ describe("③ ④ ⑤ clés AN", () => {
   it("⑥ rejeu : rien de plus ; écran", async () => {
     const n = await H.spur();
     const r2 = await H.tick();
-    expect(r2.weitergaben).toMatchObject({ angenommen: 0, abgelehnt: 0 });
+    expect(r2.weitergaben).toMatchObject({ angenommen: 0, abgelehnt: 0, erinnert: 0 });
     expect(await H.spur()).toBe(n);
     const h = await H.heute(AN);
     expect(h.an).toBe(true);
     expect(h.automatisch_heute).toBeGreaterThanOrEqual(5);
-    expect(h.wartet).toEqual({ weitergaben: 1 });
-    expect(h.einspruch_stunden).toBeGreaterThanOrEqual(1);
+    expect(h.wartet).toEqual({ weitergaben: 4 });
+    expect(h.einspruch_stunden).toBe(72);
   });
 });
 

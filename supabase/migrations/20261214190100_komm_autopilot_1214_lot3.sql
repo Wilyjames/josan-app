@@ -31,6 +31,9 @@
 --     valeur d'app_state state:msgs.
 --  ③ public.komm_autopilot_1214_lot3_ticken() (service_role seulement) et le job pg_cron « komm-autopilot-1214-lot3 »
 --     (toutes les 30 min, décalé du tic du lot 1). Clés AUS : le job tourne et ne fait rien.
+-- RÈGLES : komm:aufgabe_schliessen (niveau 3, 336 Std., témoin 48 Std.), komm:chat_problem_fakt (niveau 3, fenêtre 336 Std.),
+-- lues dans komm_autopilot_1214_regel() (20261214190000) seulement. PROJEKTE (ordre de la propriétaire, 14.12) : une Aufgabe
+-- dont le fait vise Projekte, LN, LV, Abrufe, Nachträge, Baustellen (ou la paie) n'est jamais close seule.
 -- PAIE : rien lu, rien changé. Clés interdites : aucune lue ni présumée. Aucun DELETE. search_path '' ; REVOKE public/anon.
 -- INVERSE : supabase/rollback/20261214190100_komm_autopilot_1214_lot3_inverse.sql (retire le job, neutralise le tic ;
 -- n'efface rien, une tâche close reste close, un fait fermé reste fermé).
@@ -40,7 +43,7 @@
 alter table public.komm_autopilot_1214_spur drop constraint if exists komm_autopilot_1214_spur_art_check;
 alter table public.komm_autopilot_1214_spur add constraint komm_autopilot_1214_spur_art_check
   check (art in ('vertretung_glocke', 'glocke_erloschen', 'weitergabe_angenommen', 'weitergabe_abgelehnt',
-                 'weitergabe_glocke_erloschen', 'quittung_erinnerung', 'rueckgabe_erinnerung', 'erinnerung_erloschen',
+                 'weitergabe_glocke_erloschen', 'quittung_erinnerung', 'rueckgabe_erinnerung', 'erinnerung_erloschen', 'weitergabe_erinnerung',
                  'aufgabe_geschlossen', 'chat_problem_fakt', 'chat_problem_fakt_geschlossen'));
 
 create or replace function public.komm_autopilot_1214_schalter(p_key text)
@@ -54,7 +57,9 @@ grant execute on function public.komm_autopilot_1214_schalter(text) to service_r
 create or replace function public.komm_autopilot_1214_aufgaben_schliessen()
 returns jsonb language plpgsql volatile security definer set search_path = '' as $$
 declare
-  c_tage   constant int := 14;
+  c_tage   int := greatest(1, (public.komm_autopilot_1214_regel('komm:aufgabe_schliessen') ->> 'stunden')::int / 24);
+  c_zeuge  int := greatest(1, (public.komm_autopilot_1214_regel('komm:aufgabe_schliessen') ->> 'zeuge_stunden')::int / 24);
+  v_ziel   text;
   v_ver    bigint;
   v_roh    text;
   v_k      jsonb;
@@ -70,7 +75,7 @@ declare
   v_zuletzt text;
   v_ids    text[] := '{}';
 begin
-  if not public.komm_autopilot_1214_schalter('koordination:befund_wiederkehr') then
+  if not public.komm_autopilot_1214_schalter('koordination:befund_wiederkehr') or not public.komm_autopilot_1214_regel_an('komm:aufgabe_schliessen') then
     return jsonb_build_object('gelaufen', false);
   end if;
   v_ab := to_char(v_heute - c_tage, 'YYYY-MM-DD');
@@ -90,7 +95,7 @@ begin
   select max(d #>> '{}') into v_lebt
     from jsonb_array_elements(v_verl) e, jsonb_array_elements(case when jsonb_typeof(e -> 'tage') = 'array' then e -> 'tage' else '[]'::jsonb end) d
    where jsonb_typeof(e) = 'object';
-  if v_lebt is null or v_lebt < to_char(v_heute - 2, 'YYYY-MM-DD') then
+  if v_lebt is null or v_lebt < to_char(v_heute - c_zeuge, 'YYYY-MM-DD') then
     return jsonb_build_object('gelaufen', true, 'geschlossen', 0, 'grund', 'zeuge_still');
   end if;
   for t in select e from jsonb_array_elements(v_todos) e loop
@@ -106,6 +111,14 @@ begin
         end if;
       exception when others then v_geb := null;
       end;
+      -- Projekte (Projekte, LN, LV, Abrufe, Nachträge, Baustellen, Projekt-Doku) et paie : jamais seul (propriétaire, 14.12)
+      select max(e ->> 'ziel') into v_ziel from jsonb_array_elements(v_verl) e
+       where jsonb_typeof(e) = 'object' and e ->> 'faktId' = t ->> 'refId';
+      if coalesce(v_ziel, '') ~* '^(projekt|ln|lv|abruf|nachtr|baustell|lohn|abwesenheit)'
+         or coalesce(t ->> 'refId', '') ~* '(projekt|^ln[_:]|^lv[_:]|abruf|nachtrag|baustell|lohn|abwesenheit)' then
+        v_neu := v_neu || jsonb_build_array(t);
+        continue;
+      end if;
       select max(d #>> '{}') into v_zuletzt
         from jsonb_array_elements(v_verl) e, jsonb_array_elements(case when jsonb_typeof(e -> 'tage') = 'array' then e -> 'tage' else '[]'::jsonb end) d
        where jsonb_typeof(e) = 'object' and e ->> 'faktId' = t ->> 'refId';
@@ -113,7 +126,7 @@ begin
          and (v_zuletzt is null or v_zuletzt < v_ab) then
         t := t || jsonb_build_object(
           'status', 'erledigt', 'updatedAt', v_jetzt, 'erledigtAm', v_jetzt,
-          'nachweis', 'Automatisch: seit 14 Tagen nicht mehr aufgetreten.',
+          'nachweis', 'Automatisch: seit ' || c_tage || ' Tagen nicht mehr aufgetreten.',
           'blockGrund', null, 'blockiertAm', null,
           'statusVerlauf', (case when jsonb_typeof(t -> 'statusVerlauf') = 'array' then t -> 'statusVerlauf' else '[]'::jsonb end)
             || jsonb_build_array(jsonb_build_object('von', coalesce(t ->> 'status', 'offen'), 'nach', 'erledigt',
@@ -129,7 +142,7 @@ begin
    where key = 'state:koordination' and version is not distinct from v_ver;
   if not found then return jsonb_build_object('gelaufen', true, 'geschlossen', 0, 'grund', 'version'); end if;
   perform public.komm_autopilot_1214_spur_schreiben('aufgabe_geschlossen',
-    'Koordination: Aufgabe aus einer Messung automatisch erledigt — der Punkt ist seit 14 Tagen nicht mehr aufgetreten.',
+    'Koordination: Aufgabe aus einer Messung automatisch erledigt — der Punkt ist seit ' || c_tage || ' Tagen nicht mehr aufgetreten.',
     cardinality(v_ids), null);
   return jsonb_build_object('gelaufen', true, 'geschlossen', cardinality(v_ids));
 end;
@@ -141,7 +154,7 @@ grant execute on function public.komm_autopilot_1214_aufgaben_schliessen() to se
 create or replace function public.komm_autopilot_1214_chat_probleme()
 returns jsonb language plpgsql volatile security definer set search_path = '' as $$
 declare
-  c_tage constant int := 14;
+  c_tage int := greatest(1, (public.komm_autopilot_1214_regel('komm:chat_problem_fakt') ->> 'fenster_stunden')::int / 24);
   v_msgs jsonb := '[]'::jsonb;
   v_roh  text;
   m      jsonb;
@@ -154,7 +167,8 @@ declare
   v_neu  int := 0;
   v_zu   int := 0;
 begin
-  if to_regclass('public.zwilling_fakten') is null or not public.komm_autopilot_1214_schalter('zwilling:ein_zustand_1213')
+  if to_regclass('public.zwilling_fakten') is null or not public.komm_autopilot_1214_regel_an('komm:chat_problem_fakt')
+     or not public.komm_autopilot_1214_schalter('zwilling:ein_zustand_1213')
      or public.komm_autopilot_1214_schalter('zwilling:q2_konzept_1213') then
     return jsonb_build_object('gelaufen', false);
   end if;
