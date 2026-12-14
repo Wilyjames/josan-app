@@ -141,8 +141,8 @@ describe("② clés AUS : l'app d'aujourd'hui", () => {
   it("aucune clé, ou la maîtresse seule, ou la clé du domaine seule : rien ne bouge", async () => {
     await H.schalter({ "tagesbericht:modul": "an", "tagesbericht:dialog": "an", "tagesbericht:vertretung": "an", "tagesbericht:uebergabe": "an",
       "tagesbericht:uebergabe_quittung": "an", "tagesbericht:rueckgabe": "an" });
-    for (const o of [{}, { "zwilling:autopilot_1214": "an" }, { "autopilot:kommunikation_1214": "an", "zwilling:autopilot_1214": "aus" }]) {
-      await H.ohne("zwilling:autopilot_1214"); await H.ohne("autopilot:kommunikation_1214");
+    for (const o of [{}, { "zwilling:autopilot_1214": "an" }, { "autopilot:komm_1214": "an", "zwilling:autopilot_1214": "aus" }]) {
+      await H.ohne("zwilling:autopilot_1214"); await H.ohne("autopilot:komm_1214");
       if (Object.keys(o).length) await H.schalter(o);
       expect(await H.tick()).toEqual({ an: false });
       expect(await H.heute(AN)).toEqual({ an: false });
@@ -162,7 +162,7 @@ describe("② clés AUS : l'app d'aujourd'hui", () => {
 describe("③ ④ ⑤ clés AN", () => {
   let r;
   it("le tic passe", async () => {
-    await H.schalter({ "autopilot:kommunikation_1214": "an", "zwilling:autopilot_1214": "an" });
+    await H.schalter({ "autopilot:komm_1214": "an", "zwilling:autopilot_1214": "an" });
     r = await H.tick();
     expect(r.an).toBe(true);
     expect(r.weitergaben).toMatchObject({ gelaufen: true, angenommen: 1, abgelehnt: 1, erinnert: 5 });
@@ -193,9 +193,9 @@ describe("③ ④ ⑤ clés AN", () => {
     expect(qm[0].n).toBe(3);
     expect(await H.glocke(sub(AN), `tb:wga:${O.h71}:konto:${sub(AN)}`)).toBeUndefined();
   });
-  it("A2 : cloches éteintes quand le fait a disparu, jamais effacées", async () => {
-    expect((await H.glocke(sub(AN), O.netzZu)).zurueckgezogen_am).not.toBeNull();
-    expect((await H.glocke(sub(AN), O.netzHin)).zurueckgezogen_am).not.toBeNull();
+  it("A2 : cloches d'une offre décidée éteintes, jamais effacées ; netz:motor laissé au moteur du Netz (AUTO)", async () => {
+    expect((await H.glocke(sub(AN), O.netzZu)).zurueckgezogen_am).toBeNull();   // une seule main : le retrait est chez AUTO
+    expect((await H.glocke(sub(AN), O.netzHin)).zurueckgezogen_am).toBeNull();
     expect((await H.glocke(sub(AN), O.netzOffen)).zurueckgezogen_am).toBeNull();
     expect((await H.glocke(sub(AN), `tb:wg:${O.alt}:konto:${sub(AN)}`)).zurueckgezogen_am).not.toBeNull();
     expect((await H.glocke(sub(AN), `tb:wg:${O.jung}:konto:${sub(AN)}`)).zurueckgezogen_am).toBeNull();
@@ -222,7 +222,7 @@ describe("③ ④ ⑤ clés AN", () => {
   });
   it("trace « automatisch » : raison, jamais un nom", async () => {
     const s = await H.q("select art, grund, anzahl, bezug from public.komm_autopilot_1214_spur order by id");
-    expect(s.map((x) => x.art)).toEqual(expect.arrayContaining(["weitergabe_angenommen", "weitergabe_abgelehnt", "glocke_erloschen"]));
+    expect(s.map((x) => x.art)).toEqual(expect.arrayContaining(["weitergabe_angenommen", "weitergabe_abgelehnt", "weitergabe_glocke_erloschen", "weitergabe_erinnerung"]));
     const txt = J(s);
     for (const k of Object.values(KONTEN)) if (k.name) expect(txt).not.toContain(k.name);
     expect(txt).not.toMatch(/0000111100/);
@@ -237,6 +237,39 @@ describe("③ ④ ⑤ clés AN", () => {
     expect(h.automatisch_heute).toBeGreaterThanOrEqual(5);
     expect(h.wartet).toEqual({ weitergaben: 4 });
     expect(h.einspruch_stunden).toBe(72);
+  });
+});
+
+describe("⑥b le lecteur unique d'AUTO (autopilot_darf('komm', niveau requis))", () => {
+  it("règles : identifiant, niveau requis, délai ; inconnu → jamais", async () => {
+    const r = await H.als("service", `select jsonb_build_object('u', public.komm_autopilot_1214_regel('komm:weitergabe_uebernehmen'),
+      'e', public.komm_autopilot_1214_regel('komm:weitergabe_erinnern'), 'x', public.komm_autopilot_1214_regel_an('komm:unbekannt')) r`);
+    expect(r.u).toMatchObject({ id: "komm:weitergabe_uebernehmen", klasse: "plan", noetig: 4, stunden: 72 });
+    expect(r.e).toMatchObject({ noetig: 3, takt_stunden: 24, glocken_pro_tag: 3 });
+    expect(r.x).toBe(false);
+  });
+  it("niveau réglé 2 : rien ne part ; 3 : rappels, pas d'acceptation ; 4 : acceptée à 72 Std.", async () => {
+    // le lecteur d'AUTO, simulé (sa migration n'est pas sur cette branche) : niveau réglé lu dans read_from.banc_stufe
+    await H.q(`create or replace function public.autopilot_darf(p_domaene text, p_noetig int) returns boolean language sql stable
+      set search_path = '' as $f$ select p_domaene = 'komm' and coalesce((select (value ->> 'banc_stufe')::int from public.app_config where key = 'read_from'), 0) >= p_noetig $f$`);
+    const alt = await angebot(12, AN, 6, 73);
+    const mitte = await angebot(13, "material", 2, 30);
+    const e1 = async () => H.q("select 1 from public.notifications where quelle_id like $1", [`tb:wg:${mitte}:%:e1`]);
+    await H.schalter({ banc_stufe: 2 });
+    await H.tick();
+    expect(await H.status(alt)).toBe("angeboten");
+    expect((await e1()).length).toBe(0);
+    await H.schalter({ banc_stufe: 3 });
+    await H.tick();
+    expect(await H.status(alt)).toBe("angeboten");   // le « Ja » reste à la personne
+    expect((await e1()).length).toBe(1);
+    const t = (await H.q("select text from public.notifications where quelle_id like $1", [`tb:wg:${mitte}:%:e1`]))[0].text;
+    expect(t).toBe("Bitte annehmen oder ablehnen.");   // jamais « automatisch übernommen » sous le niveau 4
+    await H.schalter({ banc_stufe: 4 });
+    await H.tick();
+    expect(await H.status(alt)).toBe("angenommen");
+    await H.q("drop function public.autopilot_darf(text, integer)");
+    await H.ohne("banc_stufe");
   });
 });
 

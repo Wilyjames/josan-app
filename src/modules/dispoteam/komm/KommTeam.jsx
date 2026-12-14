@@ -515,7 +515,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
     const l = (bsLetzte[i] && Array.isArray(bsLetzte[i].data) ? bsLetzte[i].data : []).slice(-1)[0] || null;
     return { faden: f, u: bsUnread[f.id] || 0, letzte: l ? { ...l, wer: vonNameAnzeige(l.vonName, dispoProfiles) } : null };
   })), [bsKomm, bsFaeden, bsStand, bsUnread, dispoProfiles]);   // eslint-disable-line react-hooks/exhaustive-deps -- useQueries rend un tableau neuf à chaque rendu : bsStand (instants de lecture) dit s'il a changé
-  const bsStunden = useMemo(() => (bsKomm ? null : bsStundenFn(week, baustellen)), [bsKomm, week, baustellen]);   // AUTO-KOMM (14.12) : clé autopilot:kommunikation_1214 ; AUS : null
+  const bsStunden = useMemo(() => (bsKomm ? null : bsStundenFn(week, baustellen)), [bsKomm, week, baustellen]);   // AUTO-KOMM (14.12) : clé autopilot:komm_1214 ; AUS : null
   const todosEcht = useMeineTodos(useMemo(() => ({ rolle: ich.drole || "", id: (aufgabenIch && aufgabenIch.kontoId) || "" }), [ich.drole, aufgabenIch]));
   // 08.11 KOMM-DESIGN-6 : dans le monde komm (DEV, ?welt=komm), les Aufgaben des images, en mémoire (kommWelt.js kommTodos) ; ailleurs, le module.
   const [kommAufg, setKommAufg] = useState(null);

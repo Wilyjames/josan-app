@@ -1,4 +1,4 @@
-// AUTO-KOMM (14.12.2026) — fils de chantier de KommTeam par heures en jeu (clé autopilot:kommunikation_1214 + maîtresse).
+// AUTO-KOMM (14.12.2026) — fils de chantier de KommTeam par heures en jeu (clé autopilot:komm_1214 + maîtresse).
 // Clé AUS : chatZeilen rend l'ordre d'hier à l'octet. Données inventées.
 import { describe, it, expect } from "vitest";
 import { fadenStunden, bsStundenFn, bsNachStunden, kommAutopilotAn } from "../komm/kommNachStunden.js";

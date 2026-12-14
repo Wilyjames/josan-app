@@ -3436,13 +3436,13 @@
   },
   {
    "quelle": "read_from",
-   "cle": "autopilot:kommunikation_1214",
+   "cle": "autopilot:komm_1214",
    "prod": null,
    "staging": null,
    "valeur_ein": "an",
-   "fiche": "docs/schalter/autopilot-kommunikation-1214.md",
+   "fiche": "docs/schalter/autopilot-komm-1214.md",
    "migration": "20261214190000_komm_autopilot_1214.sql",
-   "bemerkung": "14.12 (AUTO-KOMM pour Z1) : garde lue par 20261214190000_komm_autopilot_1214.sql, EN PLUS de la clé maîtresse zwilling:autopilot_1214 (entrée posée par AUTO). Entrée ajoutée à l'état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). Non vérifié en prod (aucun accès) ; une bascule par Z1 = une ligne changée ici."
+   "bemerkung": "14.12 (AUTO-KOMM pour Z1 ; renommée depuis autopilot:kommunikation_1214, jamais posée sous cet ancien nom, pour le lecteur unique d'AUTO, code komm) : garde lue par 20261214190000_komm_autopilot_1214.sql, EN PLUS de la clé maîtresse zwilling:autopilot_1214 (entrée posée par AUTO). Entrée ajoutée à l'état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). Non vérifié en prod (aucun accès) ; une bascule par Z1 = une ligne changée ici."
   }
 ]
 }

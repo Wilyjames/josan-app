@@ -1,7 +1,7 @@
 # AUTO-KOMM 1214 · Inventaire Kommunikation & Smart
 
 Ordre de la propriétaire (14.12.2026) : « tout le système tourne seul, von allein, sauf la paie ».
-Clé : `autopilot:kommunikation_1214`, avec la clé maîtresse `zwilling:autopilot_1214`. Les deux AUS = l'app d'aujourd'hui.
+Clé : `autopilot:komm_1214`, avec la clé maîtresse `zwilling:autopilot_1214`. Les deux AUS = l'app d'aujourd'hui.
 Sources lues : migrations `tagesbericht_*`, `netz_motor_*`, `glocke_*`, les modules src/modules/{tagesbericht, dispoteam,
 chat, notifications, koordination}, KONZEPT §6 et §7, SMART-INVENTAR-1213.
 
@@ -10,7 +10,7 @@ chat, notifications, koordination}, KONZEPT §6 et §7, SMART-INVENTAR-1213.
 | # | Endroit | Ce qui attend | Décision | Lot |
 |---|---|---|---|---|
 | 1 | `tagesbericht_uebergabe_glocken` (Vertretung) | Les cloches « Funktion … heute zu vertreten » (porteur du jour) et « … ungedeckt » (Leitung) : aucun job ne les appelle | **automatique** (A1), tout de suite : rien d'irréversible | 1 ✅ |
-| 2 | Cloches du moteur du Netz `netz:motor:<aktion>` | Restent allumées après la clôture de l'étape ; personne ne les éteint (concept §6 : « elle s'éteint seule ») | **automatique** (A2), tout de suite | 1 ✅ |
+| 2 | Cloches du moteur du Netz `netz:motor:<aktion>` | Restent allumées après la clôture de l'étape ; personne ne les éteint (concept §6 : « elle s'éteint seule ») | **automatique** chez AUTO (moteur du Netz, une seule main ; demandé par message le 14.12) | AUTO |
 | 3 | Tagesbericht › Weitergabe (`tagesbericht_weitergabe_entscheiden`) | L'offre attend « Annehmen / Ablehnen » jusqu'au jour J, puis pourrit | **automatique** (A3, délai de la propriétaire 14.12) : absente → refusée tout de suite ; sinon Erinnerung +24 Std., dernière cloche +48 Std., acceptée à 72 Std. ; toute réponse arrête la chaîne ; plafond 3 / jour. Pendant le délai, la personne garde ses boutons (Einspruch) | 1 ✅ |
 | 4 | Cloches d'une Weitergabe décidée ou passée | Restent dans la cloche | **automatique** (A2) | 1 ✅ |
 | 5 | Tagesbericht › rappel « Tagesbericht ausfüllen » (`tagesbericht_auto_erinnerung_1128`) | Rien : déjà automatique (cron 06:30/07:30 et 14:00/15:00), se retire seule, jamais la GF | déjà automatique (clé `tagesbericht:auto_erinnerung_1128` an en prod) | — |

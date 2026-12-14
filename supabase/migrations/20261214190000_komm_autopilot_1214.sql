@@ -3,7 +3,7 @@
 -- Ordre de la propriétaire (14.12, 07:04 / 07:10) transmis par Z1 : « tout le système tourne seul, von allein, sauf la paie ».
 -- Domaine : Glocken, Chat, Tagesbericht (rappels, Übergabe, Vertretung), Koordination.
 -- =============================================================================
--- CLÉS : read_from["autopilot:kommunikation_1214"] = "an" ET read_from["zwilling:autopilot_1214"] = "an" (clé maîtresse,
+-- CLÉS : read_from["autopilot:komm_1214"] = "an" ET read_from["zwilling:autopilot_1214"] = "an" (clé maîtresse,
 -- posée par AUTO). L'une absente ou autre valeur = AUS : le tic rend {"an": false} sans rien lire ni écrire, la lecture
 -- rend {"an": false} — l'app d'aujourd'hui, bit pour bit. Les fonctions d'hier sont APPELÉES (tagesbericht_uebergabe_glocken,
 -- tagesbericht_dialog_glocke, tagesbericht_dialog_glocke_weg, tagesbericht_abwesend_am, tagesbericht_themen_am) ; UN seul
@@ -20,10 +20,9 @@
 --     appel). Le tic l'appelle, sous les clés d'hier du module (modul, vertretung, uebergabe) EN PLUS des deux clés.
 --     Destinataires : le porteur Vertretung (UN profil par fonction) ; ungedeckt : sonder.vollzugriff (la Leitung).
 --     Plafond : une cloche par (fonction, jour, personne), par construction (quelle_id du jour).
---  ④ A2 « Glocke erlischt von allein » (concept §6 : « elle s'éteint seule quand l'écart est réglé ») : la cloche
---     `netz:motor:<aktion>` du moteur du Netz est retirée (zurueckgezogen_am, jamais un DELETE) quand son geste n'a plus
---     d'objet : étape close (netz_motor_vorgaenge.stand = 'geschlossen'), geste hinfällig, abgelehnt, eingespruch ou
---     sans destinataire. Une offre de Weitergabe passée (jour révolu) retire aussi sa cloche.
+--  ④ A2 « Glocke erlischt von allein » : la cloche d'une offre de Weitergabe décidée ou dont le jour est passé est retirée
+--     (zurueckgezogen_am, jamais un DELETE). Les cloches netz:motor:<aktion> : leur retrait revient au moteur du Netz d'AUTO
+--     (décision DOK 14.12, une seule main), plus rien ici.
 --  ⑤ A3 « Weitergabe entschieden von allein » (délai décidé par la propriétaire le 14.12 : « 3 jours, avec plusieurs
 --     cloches ») : une offre « angeboten » (Tagesbericht, Aufgabe abgeben) ne reste plus sans réponse. Si la personne qui
 --     la reçoit est absente ce jour-là (tagesbericht_abwesend_am : fenêtre de Vertretung, jour Urlaub/Krank/Frei du
@@ -80,7 +79,7 @@ $kl$;
 -- ② les deux clés ----------------------------------------------------------------------------------------------------------
 create or replace function public.komm_autopilot_1214_an()
 returns boolean language sql stable security definer set search_path = '' as $$
-  select coalesce((select (value ->> 'autopilot:kommunikation_1214') = 'an' and (value ->> 'zwilling:autopilot_1214') = 'an'
+  select coalesce((select (value ->> 'autopilot:komm_1214') = 'an' and (value ->> 'zwilling:autopilot_1214') = 'an'
                      from public.app_config where key = 'read_from'), false);
 $$;
 revoke all on function public.komm_autopilot_1214_an() from public, anon, authenticated;
@@ -94,31 +93,41 @@ $$;
 revoke all on function public.komm_autopilot_1214_spur_schreiben(text, text, int, text) from public, anon, authenticated;
 grant execute on function public.komm_autopilot_1214_spur_schreiben(text, text, int, text) to service_role;
 
--- ②b LES RÈGLES : chaque automatisme a UN identifiant stable (domaine:geste), sa classe, son niveau et son délai, lus ICI
---     seulement (DOK, 14.12 : la future console d'autonomie remplacera ce corps, et lui seul). Niveau 1 = Vorschlag (rien ne
---     part seul : l'app d'hier) ; 2 = Warnung + Einspruchsfrist (`stunden`) ; 3 = automatisch. Les autres nombres de la règle
---     (heure de départ, cadence des cloches, plafond…) sont ici aussi, jamais recopiés ailleurs.
+-- ②b LES RÈGLES : chaque automatisme a UN identifiant stable (komm:<geste>), sa classe, le NIVEAU REQUIS sur l'échelle unique
+--     « Selbstständigkeit » 1–5 (AUTO, travail/AUTO/INTERFACE-1214.md : 1–2 proposer, 3 préparer et attendre un « Ja »,
+--     4–5 agir seul avec le délai du geste) et son délai. Le NIVEAU RÉGLÉ se lit chez AUTO, par son lecteur unique
+--     public.autopilot_darf('komm', niveau requis) — jamais ici. Les délais (72 Std., cadence 24 Std., 3 par jour, 168 Std.)
+--     restent attachés aux gestes : ce ne sont pas des réglages de la page.
 create or replace function public.komm_autopilot_1214_regel(p_id text)
 returns jsonb language sql stable security definer set search_path = '' as $$
-  select coalesce((select jsonb_build_object('id', r.id, 'klasse', r.klasse, 'stufe', r.stufe, 'stunden', r.stunden) || r.extra
+  select (select jsonb_build_object('id', r.id, 'klasse', r.klasse, 'noetig', r.noetig, 'stunden', r.stunden) || r.extra
     from (values
-      ('komm:vertretung_glocke',      'person', 3,   0, '{}'::jsonb),
-      ('komm:glocke_erloeschen',      'person', 3,   0, '{}'::jsonb),
-      ('komm:weitergabe_abwesend',    'plan',   3,   0, '{}'::jsonb),
-      ('komm:weitergabe_uebernehmen', 'plan',   2,  72, '{"takt_stunden": 24, "glocken_pro_tag": 3}'::jsonb),
-      ('komm:quittung_erinnern',      'person', 3,   0, '{}'::jsonb),
-      ('komm:rueckgabe_erinnern',     'person', 3, 168, '{}'::jsonb),
-      ('komm:aufgabe_schliessen',     'extra',  3, 336, '{"zeuge_stunden": 48}'::jsonb),
-      ('komm:chat_problem_fakt',      'extra',  3,   0, '{"fenster_stunden": 336}'::jsonb)
-    ) r(id, klasse, stufe, stunden, extra) where r.id = p_id), jsonb_build_object('id', p_id, 'stufe', 1, 'stunden', 0));
+      ('komm:vertretung_glocke',      'person', 2,   0, '{}'::jsonb),
+      ('komm:glocke_erloeschen',      'person', 2,   0, '{}'::jsonb),
+      ('komm:weitergabe_abwesend',    'plan',   4,   0, '{}'::jsonb),
+      ('komm:weitergabe_erinnern',    'plan',   3,   0, '{"takt_stunden": 24, "glocken_pro_tag": 3}'::jsonb),
+      ('komm:weitergabe_uebernehmen', 'plan',   4,  72, '{}'::jsonb),
+      ('komm:quittung_erinnern',      'person', 2,   0, '{}'::jsonb),
+      ('komm:rueckgabe_erinnern',     'person', 2, 168, '{}'::jsonb)
+    ) r(id, klasse, noetig, stunden, extra) where r.id = p_id);
 $$;
 revoke all on function public.komm_autopilot_1214_regel(text) from public, anon, authenticated;
 grant execute on function public.komm_autopilot_1214_regel(text) to service_role;
 
--- une règle part seule à partir du niveau 2 (au niveau 1, elle se tait : rien n'est fait à la place d'un humain)
+-- le geste peut-il partir ? Le lecteur unique d'AUTO décide (maîtresse ∧ autopilot:komm_1214 ∧ niveau réglé ≥ requis).
+-- Sans le lecteur (base sans les migrations d'AUTO) : les deux clés seules (komm_autopilot_1214_an), comme hier soir.
+-- Identifiant inconnu : jamais.
 create or replace function public.komm_autopilot_1214_regel_an(p_id text)
-returns boolean language sql stable security definer set search_path = '' as $$
-  select coalesce((public.komm_autopilot_1214_regel(p_id) ->> 'stufe')::int, 1) >= 2;
+returns boolean language plpgsql stable security definer set search_path = '' as $$
+declare
+  v_noetig int := (public.komm_autopilot_1214_regel(p_id) ->> 'noetig')::int;
+begin
+  if v_noetig is null then return false; end if;
+  if to_regprocedure('public.autopilot_darf(text,integer)') is not null then
+    return coalesce(public.autopilot_darf('komm', v_noetig), false);
+  end if;
+  return public.komm_autopilot_1214_an();
+end;
 $$;
 revoke all on function public.komm_autopilot_1214_regel_an(text) from public, anon, authenticated;
 grant execute on function public.komm_autopilot_1214_regel_an(text) to service_role;
@@ -147,8 +156,10 @@ grant execute on function public.komm_autopilot_1214_vertretung() to service_rol
 -- ④ A2 : la cloche s'éteint quand son fait a disparu ------------------------------------------------------------------------
 create or replace function public.komm_autopilot_1214_glocken_erloeschen()
 returns jsonb language plpgsql volatile security definer set search_path = '' as $$
+-- Les cloches netz:motor:<aktion> NE SONT PLUS retirées ici (décision DOK 14.12, une seule main) : leur retrait revient au
+-- moteur du Netz d'AUTO (netz_motor_ticken), demandé à AUTO par message. Ici : seulement les cloches d'une offre de
+-- Weitergabe décidée ou dont le jour est passé (liées à A3). La clé « netz » de la réponse reste, à 0, pour l'écran.
 declare
-  n_netz int := 0;
   n_wg int := 0;
   v_heute date := (now() at time zone 'Europe/Berlin')::date;
 begin
@@ -156,18 +167,6 @@ begin
     return jsonb_build_object('netz', 0, 'weitergabe', 0);
   end if;
   perform set_config('josan.intern', 'on', true);
-  if to_regclass('public.netz_motor_aktionen') is not null and to_regclass('public.netz_motor_vorgaenge') is not null then
-    with zu as (
-      update public.notifications n set zurueckgezogen_am = now()
-       where n.zurueckgezogen_am is null
-         and n.quelle_id like 'netz:motor:%'
-         and exists (select 1 from public.netz_motor_aktionen a
-                       left join public.netz_motor_vorgaenge v on v.id = a.vorgang_id
-                      where a.id::text = substr(n.quelle_id, 12)
-                        and (a.zustand in ('hinfaellig', 'abgelehnt', 'eingespruch', 'kein_empfaenger') or v.stand = 'geschlossen'))
-      returning 1)
-    select count(*) into n_netz from zu;
-  end if;
   if to_regclass('public.tagesbericht_weitergaben') is not null then
     with zu as (
       update public.notifications n set zurueckgezogen_am = now()
@@ -180,11 +179,9 @@ begin
     select count(*) into n_wg from zu;
   end if;
   perform set_config('josan.intern', '', true);
-  perform public.komm_autopilot_1214_spur_schreiben('glocke_erloschen',
-    'Glocke des Netzes ausgeschaltet: der Schritt ist erledigt oder hinfällig.', n_netz, null);
   perform public.komm_autopilot_1214_spur_schreiben('weitergabe_glocke_erloschen',
     'Glocke einer Weitergabe ausgeschaltet: das Angebot ist entschieden oder der Tag ist vorbei.', n_wg, null);
-  return jsonb_build_object('netz', n_netz, 'weitergabe', n_wg);
+  return jsonb_build_object('netz', 0, 'weitergabe', n_wg);
 end;
 $$;
 revoke all on function public.komm_autopilot_1214_glocken_erloeschen() from public, anon, authenticated;
@@ -211,7 +208,9 @@ create or replace function public.komm_autopilot_1214_weitergaben()
 returns jsonb language plpgsql volatile security definer set search_path = '' as $$
 declare
   v_heute date := public.tagesbericht_heute();
-  v_regel jsonb := public.komm_autopilot_1214_regel('komm:weitergabe_uebernehmen');
+  v_regel jsonb := public.komm_autopilot_1214_regel('komm:weitergabe_erinnern');
+  v_allein boolean := public.komm_autopilot_1214_regel_an('komm:weitergabe_uebernehmen');   -- niveau 4–5 : acceptée seule
+  v_erinnern boolean := public.komm_autopilot_1214_regel_an('komm:weitergabe_erinnern');    -- niveau 3 : rappels, le « Ja » reste à la personne
   v_h int := public.komm_autopilot_1214_einspruch_stunden();
   v_takt int := greatest(1, coalesce((v_regel ->> 'takt_stunden')::int, 24));
   v_max int := greatest(0, coalesce((v_regel ->> 'glocken_pro_tag')::int, 3));
@@ -243,9 +242,7 @@ begin
         v_ziel := 'abgelehnt';
         v_grund := 'abwesend';
       end if;
-    elsif not public.komm_autopilot_1214_regel_an('komm:weitergabe_uebernehmen') then
-      null;
-    elsif v_alter >= v_h then
+    elsif v_alter >= v_h and v_allein then
       if exists (select 1 from public.tagesbericht_themen_am(w.an, w.datum) a where a.thema_id = w.thema_id) then
         v_ziel := 'abgelehnt';
         v_grund := 'schon_da';
@@ -253,7 +250,7 @@ begin
         v_ziel := 'angenommen';
         v_grund := 'frist_abgelaufen';
       end if;
-    else
+    elsif v_alter < v_h and v_erinnern then
       -- la chaîne de cloches : le palier en cours, s'il n'a pas encore sonné, dans le plafond du jour
       v_stufe := least(floor(v_alter / v_takt)::int, v_letzte);
       v_quelle := 'tb:wg:' || w.id::text || ':konto:' || w.an::text || ':e' || v_stufe;
@@ -264,9 +261,10 @@ begin
                  and (n.created_at at time zone 'Europe/Berlin')::date = (now() at time zone 'Europe/Berlin')::date) < v_max then
         select t.titel into v_titel from public.tagesbericht_themen t where t.id = w.thema_id;
         perform public.tagesbericht_dialog_glocke(w.an, 'tagesbericht_weitergabe', 'wichtig',
-          case when v_stufe >= v_letzte then 'Letzte Erinnerung: ' else 'Erinnerung: ' end
+          case when v_stufe >= v_letzte and v_allein then 'Letzte Erinnerung: ' else 'Erinnerung: ' end
             || 'Aufgabe für dich · ' || left(coalesce(v_titel, ''), 80) || ' · ' || to_char(w.datum, 'DD.MM.'),
-          case when v_stufe >= v_letzte
+          case when not v_allein then 'Bitte annehmen oder ablehnen.'
+               when v_stufe >= v_letzte
                then 'Ohne Antwort wird sie in ' || greatest(1, ceil(v_h - v_alter))::int || ' Std. automatisch übernommen. Annehmen oder ablehnen?'
                else 'Bitte annehmen oder ablehnen — ohne Antwort wird sie nach ' || v_h || ' Std. automatisch übernommen.' end,
           jsonb_build_object('view', 'tagesbericht', 'datum', w.datum),

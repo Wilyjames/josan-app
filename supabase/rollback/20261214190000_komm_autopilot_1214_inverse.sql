@@ -7,7 +7,7 @@
 --    (une Weitergabe acceptée reste acceptée ; une cloche retirée reste retirée).
 --  · les règles (komm_autopilot_1214_regel / _regel_an, A3 à 72 Std.) restent en place, sans effet : seul le tic les lit.
 --  · tagesbericht_auto_glocke_1128 reprend son corps de 20261128430000, À L'OCTET (copie ci-dessous).
--- Le plus simple pour revenir à l'app d'hier sans ce fichier : clé autopilot:kommunikation_1214 ≠ "an".
+-- Le plus simple pour revenir à l'app d'hier sans ce fichier : clé autopilot:komm_1214 ≠ "an".
 -- =============================================================================
 do $$
 begin

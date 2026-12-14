@@ -4,14 +4,14 @@
 //  (weekEinsaetze, `net` en minutes, des blocs que le fil porte : `faden.blocks`, homonymes compris).
 //  Tri : nachEffektSortieren (conceptReste/effekt.js, celui du Kompass, d'UnbestaetigtBoard et du LN-Postfach) —
 //  heures décroissantes ; heures inconnues en dernier (« ohne Stundenwert », sans heure inventée) ; ordre d'avant gardé
-//  à heures égales. Clé autopilot:kommunikation_1214 + zwilling:autopilot_1214 ; AUS : null, l'ordre d'hier à l'octet.
+//  à heures égales. Clé autopilot:komm_1214 + zwilling:autopilot_1214 ; AUS : null, l'ordre d'hier à l'octet.
 //  Pur ; aucune lecture réseau.
 // ============================================================
 import { schalterAn } from "../../../data/backendFlag.js";
 import { weekEinsaetze } from "../../../lib/woche.js";
 import { nachEffektSortieren } from "../../zwillingRegler/conceptReste/effekt.js";
 
-export const KOMM_AUTOPILOT_SCHALTER = "autopilot:kommunikation_1214";
+export const KOMM_AUTOPILOT_SCHALTER = "autopilot:komm_1214";
 export const AUTOPILOT_SCHALTER = "zwilling:autopilot_1214";
 
 export function kommAutopilotAn(o = {}) {
