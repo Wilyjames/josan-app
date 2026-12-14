@@ -5,6 +5,7 @@
 //   ③ AN, fassung signée : contenu ENREGISTRÉ montré (pas le plan), figé, aucun champ d'édition, signature avec nom et
 //      fonction, « Neu erstellen » ; historique des fassungen ersetzt
 //   ④ un profil sans droit d'écriture (Lohn) : ni « erzeugen », ni « Neu erstellen », ni « Unterschreiben »
+//      + « PDF herunterladen » en bouton doré une fois signé (téléchargement réel : scripts/dok-1214/captures.mjs, ⑤b)
 //   ⑤ garde de l'écran : pas de <select>, pas de type date/time, pas de px hors 1px, aucun message technique brut
 // ============================================================
 import { describe, it, expect, afterEach } from "vitest";
@@ -74,6 +75,9 @@ describe("DOK 1214 · l'écran Dokumentation", () => {
     expect(html).not.toContain("pd-signieren-");
     expect(html).not.toContain("Dokumentation erzeugen");
     expect(html).toContain("Keine Einträge in dieser Woche");
+    // signé : « PDF herunterladen » est le bouton principal (doré) ; l'image de la signature est à l'écran
+    expect(html).toMatch(/class="btn-dark pd-gold-knopf"[^>]*data-testid="pd-pdf"[^>]*>.*?PDF herunterladen/);
+    expect(html).toContain(bild);
   });
 
   it("④ Lohn : lecture seule", () => {

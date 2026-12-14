@@ -6,6 +6,7 @@
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
+import { execFileSync } from "node:child_process";
 import { createServer } from "vite";
 import { chromium } from "playwright";
 
@@ -96,6 +97,18 @@ for (const breite of [1440, 390]) await lauf(`ablauf-${breite}`, async () => {
   await signieren(page); await page.click('[data-testid="pd-pad-speichern"]');
   await page.waitForFunction(() => !document.querySelector('[data-testid="pd-pad"]'));
   await aufnahme(page, `ablauf-${breite}-5-unterschrieben`, fehler, { nurDoku: true });
+  // ⑤b « PDF » dans l'app : le VRAI téléchargement (événement download du navigateur), relu et rendu en image
+  {
+    const [dl] = await Promise.all([page.waitForEvent("download", { timeout: 60_000 }), page.click('[data-testid="pd-pdf"]')]);
+    const datei = path.join(process.env.TMPDIR || "/tmp", `dok-1214-${breite}.pdf`); await dl.saveAs(datei);
+    const roh = fs.readFileSync(datei);
+    const seiten = Number((execFileSync("pdfinfo", [datei]).toString().match(/Pages:\s+(\d+)/) || [])[1] || 0);
+    const text = execFileSync("pdftotext", ["-layout", datei, "-"]).toString();
+    const namen = ["Kai Erfunden", "Lea Erfunden", "Teamleiter", "Bauüberwachung"].filter((n) => text.includes(n));
+    const bilder = (execFileSync("pdfimages", ["-list", datei]).toString().trim().split("\n").length) - 2;
+    mesures.push(`pdf-download-${breite}\tdatei=${dl.suggestedFilename()}\tkopf=${roh.subarray(0, 5).toString()}\toctets=${roh.length}\tseiten=${seiten}\tunterzeichner_im_text=${namen.length}/4\tbilder=${bilder}\tzu_ergaenzen=${text.includes("zu ergänzen") ? "OUI" : "non"}`);
+    for (let n = 1; n <= seiten; n++) execFileSync("pdftoppm", ["-png", "-r", "110", "-f", String(n), "-l", String(n), "-singlefile", datei, path.join(AUS, `ablauf-${breite}-7-pdf-heruntergeladen-seite-${n}`)]);
+  }
   await page.click('[data-testid="pd-neu-erstellen"]'); await page.fill('[data-testid="pd-neu-grund"]', "Plan nachträglich korrigiert (erfunden)");
   await page.click('[data-testid="pd-speichern"]'); await page.waitForSelector('[data-testid="pd-historie"]');
   await page.evaluate(() => { const d = document.querySelector('[data-testid="pd-historie"]'); if (d) d.open = true; });

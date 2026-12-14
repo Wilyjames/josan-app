@@ -73,6 +73,7 @@ export default function ProjektDokumentation({ projekt, weeks = [], nachtraege =
   const [neu, setNeu] = useState({});                   // `${bst}|${kw}` → { grund } : « Neu erstellen » en cours
   const [signiert, setSigniert] = useState(null);       // { zone, name, funktion, bild } : la zone en cours de signature
   const [laeuft, setLaeuft] = useState(false);
+  const [pdfLaeuft, setPdfLaeuft] = useState(false);    // le PDF se fabrique (quelques secondes au téléphone)
   const bst = baustellen.find((b) => b.id === bstId) || baustellen[0] || null;
   const K = kwAusSchluessel(kw);
   const schluessel = bst && K ? `${bst.id}|${K.kw}` : "";
@@ -120,14 +121,15 @@ export default function ProjektDokumentation({ projekt, weeks = [], nachtraege =
     } catch (err) { melde(tt(fehlerFuerSchirm(err, "Nicht gespeichert — bitte erneut versuchen.")), "err"); await neuLaden(); } finally { setLaeuft(false); }
   }
   async function pdf(fassung, drucken = false) {
-    const inhalt = fassung ? fassung.inhalt : I; if (!inhalt) return;
+    const inhalt = fassung ? fassung.inhalt : I; if (!inhalt || pdfLaeuft) return;
+    setPdfLaeuft(true);
     try {
       const m = await import("../../../lib/dokument/pdf.js");
       const G = dokuGabarit(inhalt, fassung ? fassung.zonen : zonen);
       const D = dokuDokument(inhalt, { id: fassung ? fassung.id : null, unterschriften: fassung ? fassung.unterschriften : (lebend && ansicht.eingefroren ? lebend.unterschriften : []) });
       if (drucken) { const ok = await m.dokumentPdfDrucken(G, D); if (!ok) melde(tt("Drucken wurde blockiert — bitte „PDF“ verwenden."), "err"); }
       else await m.dokumentPdfHerunterladen(G, D);
-    } catch { melde(tt("Das PDF konnte nicht erstellt werden."), "err"); }
+    } catch { melde(tt("Das PDF konnte nicht erstellt werden."), "err"); } finally { setPdfLaeuft(false); }
   }
 
   const kwListe = kwWahl.some((x) => x.kw === (K && K.kw)) || !K ? kwWahl : [K, ...kwWahl];
@@ -345,8 +347,10 @@ export default function ProjektDokumentation({ projekt, weeks = [], nachtraege =
               <div className="pd-aktionen">
                 {bearbeitbar && !lebend && !imNeu && <button type="button" className="btn-ghost sm" onClick={() => setErzeugt((a) => ({ ...a, [schluessel]: new Date().toISOString() }))}>{tt("Neu berechnen")}</button>}
                 {imNeu && <button type="button" className="btn-ghost sm" onClick={() => setNeu((a) => { const x = { ...a }; delete x[schluessel]; return x; })}>{tt("Abbrechen")}</button>}
-                <button type="button" className="btn-ghost sm" data-testid="pd-pdf" onClick={() => pdf(null)}><LinienIcon name="doc" size={16} />{tt("PDF")}</button>
-                <button type="button" className="btn-ghost sm" onClick={() => pdf(null, true)}>{tt("Drucken")}</button>
+                {/* signé : le PDF est LE geste — bouton doré ; avant : secondaire */}
+                <button type="button" className={ansicht.eingefroren && !imNeu ? "btn-dark pd-gold-knopf" : "btn-ghost sm"} data-testid="pd-pdf" disabled={pdfLaeuft} aria-busy={pdfLaeuft || undefined} onClick={() => pdf(null)}>
+                  <LinienIcon name="doc" size={16} />{pdfLaeuft ? tt("PDF wird erstellt …") : tt("PDF herunterladen")}</button>
+                <button type="button" className="btn-ghost sm" data-testid="pd-drucken" disabled={pdfLaeuft} onClick={() => pdf(null, true)}>{tt("Drucken")}</button>
                 {ansicht.eingefroren && rechte.erzeugen && (
                   <button type="button" className="btn-ghost sm" data-testid="pd-neu-erstellen" onClick={() => {
                     setNeu((a) => ({ ...a, [schluessel]: { grund: "" } })); setErzeugt((a) => ({ ...a, [schluessel]: new Date().toISOString() })); setSigniert(null);
@@ -365,7 +369,7 @@ export default function ProjektDokumentation({ projekt, weeks = [], nachtraege =
             <ul>
               {stand.historie.map((f) => (
                 <li key={f.id}><span><b>{tt("Fassung")} {f.fassung}</b> · {tt(zustandWort(f))}{f.ersetztGrund ? ` · ${f.ersetztGrund}` : ""}</span>
-                  <button type="button" className="btn-ghost sm" onClick={() => pdf(f)}><LinienIcon name="doc" size={14} />{tt("PDF")}</button></li>
+                  <button type="button" className="btn-ghost sm" disabled={pdfLaeuft} onClick={() => pdf(f)}><LinienIcon name="doc" size={14} />{tt("PDF herunterladen")}</button></li>
               ))}
             </ul>
           </details>
