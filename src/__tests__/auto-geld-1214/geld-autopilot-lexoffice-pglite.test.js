@@ -73,7 +73,7 @@ const glocken = () => q("select an, count(*)::int n from public.notifications wh
 
 let HIER;
 beforeAll(async () => {
-  db = await weltAufbauen({ ohne: [MIG_F] });
+  db = await weltAufbauen({ ohne: [MIG_F, "20261214160100_geld_autopilot_lot2.sql"] });   // lot 2 (160100) dépend du lot 1 : hors du monde, joué par son banc
   HIER = await fnMd5();
 }, 900_000);
 afterAll(async () => { await db?.close(); });

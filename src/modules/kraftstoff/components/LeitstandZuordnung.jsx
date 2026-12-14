@@ -16,7 +16,7 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { tankbelegeLeitstand } from "../logic.js";
-import DateiLink from "./DateiLink.jsx";
+import DateiLink from "./DateiLink.jsx"; import { useGeldAutopilot } from "../geldAutopilotLauf1214.js";
 import { auditFix1208An } from "../../fuhrpark/auditFix1208.js";   // AUDIT 08.12 (C5, clé fuhrpark:audit_fix_1208)
 import { zuordnungVorwahl, ZUORDNUNG_WAEHLEN } from "../zuordnungVorwahl.js";   // BA-05 F-01
 
@@ -53,7 +53,7 @@ export default function LeitstandZuordnung({ lt, kaesten = [], zuordnung = {}, o
       proBaustelle: n > 0 ? Math.round(ct / n) / 100 : 0 };
   }, [gruppen.pauschal, kaesten.length]);
 
-  const kastenTitel = (key) => (kaesten.find((k) => k.key === key) || {}).title || "";
+  const kastenTitel = (key) => (kaesten.find((k) => k.key === key) || {}).title || ""; useGeldAutopilot({ art: "zuordnung_tankbeleg", bereit: !!onZuordnen && !busy, kandidaten: gruppen.auto.filter((t) => t.autoKey).map((t) => ({ ref: String(t.belegId), t })), ausfuehren: ({ t }) => onZuordnen(t.belegId, t.autoKey, t.autoBaustelle, tt("Automatisch übernommen (Schicht-Baustelle)")), fertig: (n) => toast && toast(`✓ ${n} ${tt("Tankbelege automatisch zugeordnet")}`) });   /* AUTO-GELD lot 2 (14.12) : sous autopilot:geld_1214 + zwilling:autopilot_1214, le Vorschlag de la Schicht est pris seul (réservé au serveur, 20261214160100) ; AUS : rien */
 
   const start = (t) => {
     setPickFor(t.belegId);

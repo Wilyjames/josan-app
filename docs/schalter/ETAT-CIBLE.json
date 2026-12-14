@@ -3442,7 +3442,7 @@
    "valeur_ein": "an",
    "fiche": "docs/schalter/autopilot-geld-1214.md",
    "migration": "20261214160000_geld_autopilot_lexoffice.sql",
-   "bemerkung": "14.12 (AUTO-GELD) : clé du domaine Geld hors paie (Lexoffice-Freigabe automatique après le délai d'Einspruch). Lue par 20261214160000 ; n'agit que si zwilling:autopilot_1214 est aussi « an ». null = absente = AUS."
+   "bemerkung": "14.12 (AUTO-GELD) : clé du domaine Geld hors paie (lot 1 : Lexoffice-Freigabe automatique après le délai d'Einspruch ; lot 2, 20261214160100 : Abgleich Lexoffice quotidien et réservation des Vorschläge pris par l'écran). Lue par 20261214160000 et 20261214160100 ; n'agit que si zwilling:autopilot_1214 est aussi « an ». null = absente = AUS."
   },
   {
    "quelle": "read_from",

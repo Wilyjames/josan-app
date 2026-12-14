@@ -5336,6 +5336,29 @@
       "spalte:geld_lexoffice_einspruch.von",
       "tabelle:geld_autopilot_verlauf",
       "tabelle:geld_lexoffice_einspruch"
+    ],
+    "20261214160100": [
+      "constraint:geld_autopilot_vormerkung.geld_autopilot_vormerkung_art_check",
+      "constraint:geld_autopilot_vormerkung.geld_autopilot_vormerkung_pkey",
+      "constraint:geld_autopilot_vormerkung.geld_autopilot_vormerkung_ref_check",
+      "funktion:geld_autopilot_darf(p_art text)",
+      "funktion:geld_autopilot_erledigt(p_art text, p_ref text)",
+      "funktion:geld_autopilot_vormerken(p_art text, p_refs text[])",
+      "funktion:geld_lexoffice_auto_abgleichen(p_jetzt timestamp with time zone)",
+      "index:geld_autopilot_vormerkung_pkey",
+      "koerper:geld_autopilot_darf(p_art text)",
+      "koerper:geld_autopilot_erledigt(p_art text, p_ref text)",
+      "koerper:geld_autopilot_vormerken(p_art text, p_refs text[])",
+      "koerper:geld_lexoffice_auto_abgleichen(p_jetzt timestamp with time zone)",
+      "recht:geld_autopilot_vormerkung anon",
+      "recht:geld_autopilot_vormerkung authenticated",
+      "recht:geld_autopilot_vormerkung service_role",
+      "spalte:geld_autopilot_vormerkung.am",
+      "spalte:geld_autopilot_vormerkung.art",
+      "spalte:geld_autopilot_vormerkung.erledigt_am",
+      "spalte:geld_autopilot_vormerkung.ref",
+      "spalte:geld_autopilot_vormerkung.von",
+      "tabelle:geld_autopilot_vormerkung"
     ]
   },
   "jamais": {

@@ -23,7 +23,7 @@ import { buildGeld } from "../../../lib/geld.js"; import { useLohnPforte } from 
 import { projekteRepository, PROJEKTE_QK } from "../../projekte/repository.js";
 import { clean, euro, prozent, zahlAusDe } from "../../../lib/format.js";
 import { nachtraegeFuerStreifen, nachtragPeriodeAn } from "../nachtragPeriode.js";   // T44 · 42 PN-18 : le bandeau suit la période, ÉTEINT
-import { kostenZuordnen } from "../../../lib/befehle.metier.js";
+import { kostenZuordnen } from "../../../lib/befehle.metier.js"; import { useGeldAutopilot } from "../../kraftstoff/geldAutopilotLauf1214.js";
 import { isoDay, dateLabel, berlinZeit, anzeigeTag } from "../../../lib/dates.js";
 import { allEinsaetze } from "../../../lib/woche.js"; import { unterkunftBelegungenAufloesen } from "../sammler.js";
 import { useLeitstand } from "../../kraftstoff/hooks.js";
@@ -421,7 +421,7 @@ export function ZuordnungTab({ st, data, toast, drole, schreibRechte = null }) {
   const offen = liste.filter((x) => x.status === "vorschlag");
   const erledigt = liste.filter((x) => x.status !== "vorschlag"); const rueckbar = zuruecksetzbar(erledigt);   // mod-statistik 20
 
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState(false); useGeldAutopilot({ art: "kosten_vorschlag", bereit: darf && !busy, kandidaten: offen.filter((kp) => kp.vorschlag && kp.vorschlag.baustelle && !/lohn/i.test(String(kp.kategorie || ""))).map((kp) => ({ ref: String(kp.id), kp })), ausfuehren: async ({ kp }) => { await monatsWache(kp.datum, kp.kategorie || null); await kostenZuordnen({ kostenId: kp.id, status: "bestaetigt", akteur: akteurName(drole), drole, datum: kp.datum, kategorie: kp.kategorie || null, vorschlagBaustelle: kp.vorschlag.baustelle }); }, fertig: (n) => toast && toast(tt("Alle Vorschläge übernommen") + ` (${n})`) });   /* AUTO-GELD lot 2 (14.12) : sous autopilot:geld_1214 + zwilling:autopilot_1214, un Vorschlag de Kosten-Zuordnung est pris seul par la même porte (mois clos, droit, Verlauf), réservé au serveur (20261214160100) ; jamais un coût de paie ; AUS : rien */
   /* 04.09.2026, ronde ABC — LA SÉLECTION PARTIELLE (liste B, bloc « Argent »).
      Les deux gestes de masse étaient des gestes du TOUT : « tous les
      Vorschläge » ou rien. Sur une file de cinquante lignes dont douze sont
@@ -776,7 +776,7 @@ export function RechnungZeitraumVorschlag({ fin, setFin, rechnreg, toast, drole 
   // (`lib/geld.js:216`) : c'est le domaine « kosten », comme la Zuordnung.
   // Le tableau restait éditable pour tous les profils qui voyaient l'écran.
   // 04.09.2026, ronde ABC : …et la matrice RÉGLÉE voyage avec (voir ZuordnungTab).
-  const darf = darfSchreiben("kosten", drole, schreibRechte);
+  const darf = darfSchreiben("kosten", drole, schreibRechte); useGeldAutopilot({ art: "leistungszeitraum", bereit: darf && !!setFin, kandidaten: rows.filter((r) => r.von && r.bis && !(F.regZeit || {})[r.nr] && !zeitraumVerkehrt(isoTag(r.von), isoTag(r.bis))).map((r) => ({ ref: String(r.nr), r })), ausfuehren: async ({ r }) => { const neu = await statistikRepository.rechnungZeitraumSetzen({ nr: r.nr, von: isoTag(r.von), bis: isoTag(r.bis), akteur: akteurName(drole), drole, vorher: null }); regZeitSchreiben(finRef, setFin, r.nr, neu); }, fertig: () => toast && toast(tt("Leistungszeitraum übernommen")) });   /* AUTO-GELD lot 2 (14.12) : sous autopilot:geld_1214 + zwilling:autopilot_1214, le Leistungszeitraum lu sur la Rechnung est pris seul par la même porte, réservé au serveur (20261214160100) ; changer ou défaire reste humain (motif) ; AUS : rien */
   if (!setFin || !rows.length) return null;
   const regZeit = F.regZeit || {};
   const setZ = (nr, patch) => regZeitSchreiben(finRef, setFin, nr, patch);

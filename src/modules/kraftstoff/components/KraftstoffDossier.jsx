@@ -25,7 +25,7 @@ import { heuteIso } from "../../../lib/dates.js";
 import { darfSchreiben } from "../../../lib/roles.js";
 import { readFromKarte } from "../../../data/backendFlag.js";
 import { queryClient } from "../../../data/queryClient.js";
-import { kraftstoffRepository } from "../repository.js";
+import { kraftstoffRepository } from "../repository.js"; import { useGeldAutopilot } from "../geldAutopilotLauf1214.js";
 import { useVerbrauchsWochen } from "../hooks.js";
 import { FAHRT_MOTIVE, wochenTage } from "../verbrauchSchaetzung.js";
 import { kwLabel } from "../meineWoche.js"; import { instantTag } from "../belegStellvertretend.js";   // M3 c3ox (29.11) : le jour de Berlin de eingefrorenAm (l.46)
@@ -125,7 +125,7 @@ function DossierInnen({ lt, weeks, mitarbeiter, preisEurL, drole, schreibRechte,
     weeks: alle, live: wochen, archiv, heuteIso: heute }) : []), [person, wochen, alle, archiv, heute]);
   const offen = useMemo(() => (archivQ.isSuccess ? zuArchivieren(alle, archiv, heute) : []), [archivQ.isSuccess, alle, archiv, heute]);
   const darf = darfSchreiben("kraftstoff", drole, schreibRechte);
-  const [laeuft, setLaeuft] = useState(false);
+  const [laeuft, setLaeuft] = useState(false); useGeldAutopilot({ art: "woche_archiviert", bereit: darf && !!wochen && !laedt && !fehler && archivQ.isSuccess && !laeuft, kandidaten: offen.map((week) => ({ ref: String(week.tag), week, woche: (wochen || []).find((w) => w && w.weekTag === week.tag) })).filter((k) => k.woche), ausfuehren: ({ week, woche }) => kraftstoffRepository.wocheArchivieren({ week, woche, heuteIso: heute, akteur: wer, rolle: drole, schreibRechte }), fertig: (n) => { queryClient.invalidateQueries({ queryKey: WOCHEN_ARCHIV_QK }); if (toast) toast(`${n} ${tt(n === 1 ? "Woche archiviert" : "Wochen archiviert")}`); } });   /* AUTO-GELD lot 2 (14.12) : sous autopilot:geld_1214 + zwilling:autopilot_1214, les semaines closes s'archivent seules (réservées au serveur, 20261214160100) ; AUS : rien */
 
   const archivieren = async () => {
     if (!wochen || laeuft) return;
