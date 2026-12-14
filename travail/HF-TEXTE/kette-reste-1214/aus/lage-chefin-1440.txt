@@ -1,0 +1,445 @@
+Quelle fehlt
+Mitteilungen — die Daten konnten nicht gelesen werden. Angezeigtes kann unvollständig sein.
+JOSAN
+COCKPIT
+Suchen …
+Ctrl K
+Tutorial
+Cockpit
+Koordination
+Digitaler Zwilling
+Mein digitaler Zwilling
+Zwilling-Steuerung
+Mein Tagesbericht
+Disposition
+Kraftstoff
+Kommunikation
+8
+Lohn & Gehalt
+1
+Projekte
+Projektierung
+Leistungsnachweise
+3
+Controlling
+Qualitätsmanagement
+Personal
+Material
+Fuhrpark
+Unterkunft
+Fahrgemeinschaften
+Protokoll & Archiv
+Verwaltung & System
+4
+Mein Konto
+☑
+Nach Nutzung ordnen
+nicht gemessen
+MITARBEITER-ANSICHT
+›
+AB
+Arvid Brachfeld
+ES
+Enno Sandmark
+JF
+Joris Fernbach
+LT
+Linus Tannreich
+SM
+Sverre Morgental
+100 %
+Standard
+▾
+Abmelden
+Lage
+0 / 1
+Cockpit
+›
+☆
+🔗
+Link kopieren
+Cockpit
+Lage
+Was jetzt zählt — der Tag in einem Blick.
+Josan-Assistent
+Fragen an die App, in ganzen Sätzen.
+Entscheidungen
+Was auf eine Entscheidung wartet.
+LEITSTAND · GESAMTER REGELKREIS
+„Bestätigt“ liegt am weitesten unter seinem Soll: − 7,5 Std.
+Diese Woche, nur die Tage bis heute. Von 15 Std. beauftragt erreichen 7,5 Std. das Ende der Kette nicht.
+‹
+KW 51 · 14.12.–20.12.
+diese Woche
+›
+50 %
+bis zum Ende der Kette
+Stand gerade eben
+‹ Frühere Woche
+Spätere Woche ›
+Lücke der Woche
+7,5 Std.
+beauftragt, aber nicht bis zum Ende der Kette
+Engpass
+Bestätigt
+7,5 Std. unter Soll
+Bedingungen
+0 Std.
+alle in Ordnung
+Ausnahmen
+7,5 Std.
+3 mit Handlung
+Bilanz schließt den Kreis
+Abgerufene Stunden gegen den Auftrag — und was das für die nächsten Wochen heißt.
+Kein Projekt mit Auftrag und Zeitraum — die Bilanz hat noch nichts zu prüfen.
+Regelkreis schließt die Lücke
+Vorschlag
+„Bestätigt“ liegt 7,5 Std. unter seinem Soll.
+Hebel: Ersatz vorschlagen / Ersetzen
+Hebel starten
+Der Zwilling öffnet den Hebel und misst danach neu — ausführen tut ihn die zuständige Person.
+FAKT · DIESE WOCHE
+Mehr Ist-Stunden als geplant
+7,5 Std.
+in Gefahr · Lohnbuchhaltung · seit heute
+→
+PROGNOSE · NÄCHSTE WOCHE
+Dieselbe Ursache trifft wieder geplante Schichten.
+7,5 Std.
+Beauftragt 68 Std. · Engpass: Geplant (− 15 Std.)
+Jetzt lösen
+In die Aufgabenliste
+KETTE DER STUNDE
+Jede beauftragte Stunde bis in die Bilanz
+Ist
+Soll
+1
+Beauftragt
+Projektmanager
+15 Std.
+100 %
+ohne Verlust
+2
+Geplant
+Einsatzleitung
+15 Std.
+Soll 100 %
+− 7,5 Std. · Engpass
+3
+Bestätigt
+Einsatzleitung
+7,5 Std.
+Soll 100 %
+ohne Verlust
+4
+Durchgeführt
+Einsatzleitung
+7,5 Std.
+Soll 100 %
+ohne Verlust
+5
+Nachgewiesen
+LN-Management
+7,5 Std.
+Soll 0 %
+ohne Verlust
+6
+Freigegeben
+Lohnbuchhaltung
+7,5 Std.
+Soll 0 %
+7
+Bilanz
+Projektmanager
+—
+nicht gemessen
+AUSNAHMEN
+Was Stunden kostet — und eine Handlung hat
+3 offen
+Mehr Ist-Stunden als geplant
+Lohnbuchhaltung
+seit heute
+7,5 Std.
+in Gefahr
+Jetzt lösen
+In die Aufgabenliste
+LN fehlt · 2 Fälle
+LN-Management
+2
+Fälle
+Jetzt lösen
+In die Aufgabenliste
+LN abgelehnt — Eskalation (Sakra nachfassen)
+LN-Management
+1
+Fall
+Jetzt lösen
+Projekt informieren
+GEWICHT DER PROFILE
+Wer trägt wie viel der Lücke
+Einsatzleitung
+100 %
+Soll 15 Std. · Verlust 7,5 Std.
+BEDINGUNGEN
+Alle in Ordnung
+Person in Regel
+Person eingewiesen
+Fahrzeug und Fahrer
+Fahrt
+Unterkunft
+Material
+Kraftstoff
+System
+ÜBUNG
+Übung mit der Vorwoche
+Die vergangene Woche, nachgespielt: antworten, dann die gemessene Zahl sehen. Eine Übung ändert nichts.
+1
+Wo hat die Kette in der Vorwoche die meisten Stunden verloren?
+Geplant
+Bestätigt
+Durchgeführt
+0 von 1 beantwortet
+DIE LANGSAMEN TAKTE
+Monat · Soll-Kaskade · Monatsschleife
+Wie viel der beauftragten Stunden im Monat ankommt, wie das Gesamt-Soll bis zur Schicht heruntergeht, und was der Monat gelehrt hat.
+Tempo des Unternehmens
+Noch keine abgeschlossene Woche gespeichert — keine Zahl wird geschätzt.
+Das Soll geht herunter
+Gesamt-Soll
+95 %
+Startwert · bis „Bilanz“
+Monat
+—
+Ist bisher — von —
+Woche · Karlsruhe Gbf
+14,3 Std.
+von 15 Std. beauftragt
+Heute · Geplant
+15 Std.
+Einsatzleitung · 100 % von 15 Std.
+Heute · Bestätigt
+14,6 Std.
+Einsatzleitung · 97 % von 15 Std.
+Heute · Durchgeführt
+14,6 Std.
+Einsatzleitung · 97 % von 15 Std.
+Heute · Nachgewiesen
+14,3 Std.
+LN-Management · 95 % von 15 Std.
+Heute · Freigegeben
+14,3 Std.
+Lohnbuchhaltung · 95 % von 15 Std.
+Heute · Bilanz
+14,3 Std.
+Projektmanager · 95 % von 15 Std.
+Schichten bestätigen
+1 / 2
+Es fehlen 1 Bestätigung für heute
+Was der Monat gelehrt hat
+Noch kein abgeschlossener Monat gemessen — die Monatsschleife wartet.
+MEIN REGELKREIS · GESCHÄFTSFÜHRUNG
+Regelt das Gesamtziel und entscheidet, was das Unternehmen bindet.
+1
+Ziel mit Abweichung
+Regler des Gesamtziels
+JETZT ZUERST
+Mehr Ist-Stunden als geplant
+112,5 Std. werden frei
+Jetzt öffnen
+Meine Ziele
+1 Abweichung
+Keine Entscheidung länger als 2 Werktage offen (Urlaub, Vorschuss, Sonderfälle)
+Frist: nach 2 Werktage · 1 im Takt · 1 ohne Datum · Quelle: Entscheidungsliste und Anträge (Vorschuss: Status und Datum) · Stand 14.12.2026, 18:06 · Hebel: Urlaubsantrag genehmigen / ablehnen · Vorschuss genehmigen / ablehnen
+1 Fall
+LV-Hüllen im Takt des Baufortschritts verbraucht
+Hebel: Wochenkontingent freigeben · Nachtrag erfassen
+erreicht
+Alle Regelkreise grün oder mit laufender Aktion
+Der Fall liegt bei einem anderen Profil und ist gerade nicht gelesen. · Hebel: Planungs-Strategie wählen · Aufgabe übernehmen
+nicht gemessen
+Jeder Notenpunkt aus Fakten binnen 2 Werktagen entschieden
+Frist: nach 2 Werktage · Noch keine Messung seit 14.12.2026 · Quelle: Kraftstoff-Anfragen ohne Tankbeleg (ab 7 Tagen) und offene Notenvorschläge der Notation · Kein Hebel im Katalog — dieses Ziel wird nicht geregelt.
+nicht gemessen
+Danach
+nach freigegebenen Stunden
+2
+LN abgelehnt — Eskalation (Sakra nachfassen)
+1 Fall
+Öffnen
+3
+LN fehlt (2)
+2 Fälle
+Öffnen
+Deine Hebel
+Urlaubsantrag genehmigen / ablehnen
+Vorschuss genehmigen / ablehnen
+Wochenkontingent freigeben
+Planungs-Strategie wählen
+Abweichende Abrechnung „Gesehen“
+MEIN ZWILLING · GESCHÄFTSFÜHRUNG
+Dein Gewicht in der Gesamtschleife
+Bei dir 2 Fälle von 36 Fälle — 2 von 36 offenen Punkten.
+6 %
+der offenen Punkte
+Was bei dir liegt
+Deine Schritte, Aufträge, Signale und Vertretungen — dieselben wie in „Mein digitaler Zwilling“.
+Montag, 14. Dezember 2026
+Heute nichts für dich
+Dir ist heute keine Funktion zugeordnet. Sobald du eine Funktion hältst oder vertrittst, erscheint hier, was bei dir liegt.
+Vertretung: in den nächsten 14 Tagen nichts eingetragen.
+Heute zuerst
+LN abgelehnt — Eskalation (Sakra nachfassen)
+Was zu entscheiden ist
+1
+Was heute erledigt ist, was offen bleibt
+Heute erledigt
+0
+Bleibt offen
+0
+Wartet auf morgen
+0
+Heute ist nichts offen geblieben.
+Heute im Einsatz
+Tagesplan öffnen
+2
+Leute
+1
+Baustelle
+2
+Schichten
+07:00
+erster Beginn
+07:00–15:00
+Karlsruhe Gbf
+InfraGo
+2
+1 unbestätigt
+Jetzt erledigen
+Bestätigungen nachfassen
+4 Leute
+KW 51
+2/7 Schichten bestätigt
+5
+Leistungsnachweise einholen
+2
+Anträge entscheiden
+2
+Alle Mitarbeiter-Nachrichten gelesen
+Deine Aufgaben
+3
+LN fehlt
+2
+LN abgelehnt — Eskalation (Sakra nachfassen)
+1
+Mehr Ist-Stunden als geplant
+Karlsruhe Gbf · 14.12.2026 · Enno Sandmark
+1
+Alle Aufgaben
+3
+ZWILLING · ABLÄUFE
+Ablauf-Kontrolle
+Jeder laufende Ablauf gegen seinen Plan: Frist, Reihenfolge, Träger.
+0
+Schritte außer Plan
+Alle laufenden Abläufe sind im Plan.
+Kein Schritt in Verzug, keiner übersprungen, jeder Träger da oder vertreten.
+ZWILLING · ABLÄUFE
+Engpass je Träger
+Kein offener Ablauf-Schritt — niemand hält etwas auf.
+0
+offene Schritte
+Kein Engpass.
+Kein offener Ablauf-Schritt wartet auf jemanden.
+Träger = die Person der Aufgabe, sonst die Hauptperson der Funktion des Schritts, sonst das Profil. „Vertretung vorschlagen“ öffnet nur die Seite der Vertretungen — es wird nichts umverteilt.
+ZWILLING · ABLÄUFE
+Vom Ereignis gestartet
+Noch kein Ereignis hat einen Ablauf angestoßen.
+0
+Ereignisse
+Noch nichts angestoßen.
+Sobald ein Ereignis eintrifft, erscheint sein Ablauf hier.
+Jedes Ereignis stößt seinen Ablauf genau einmal an. Ohne Ja startet nur, was die Stufen des Netzes erlauben — Lohn und Abwesenheit nie.
+Zu den Vorschlägen
+ZWILLING · DIE NÄCHSTEN 4 WOCHEN
+Vorausblick
+Deckung je Kalenderwoche und Nachweise, die vor einem geplanten Einsatz ablaufen.
+−7
+größte Lücke · KW 51
+Deckung je KW
+KW 51
+−7
+fehlen · SI, SA
+KW 52
+−7
+fehlen · SI, SA
+KW 53
+−7
+fehlen · SI, SA
+Abwesenheiten je KW
+KW 52
+1
+1 Tag · 0 Schichten betroffen · +1 beantragt
+KW 53
+0
+0 Tage · 0 Schichten betroffen
+KW 1
+0
+0 Tage · 0 Schichten betroffen
+KW 2
+0
+0 Tage · 0 Schichten betroffen
+Nur bekannte Abwesenheiten: genehmigt oder beantragt. Krankheit wird nicht vorhergesagt.
+Nachweise, die vor einem Einsatz ablaufen
+Kein Nachweis läuft vor einem geplanten Einsatz ab.
+LV-Budget bis Projektende
+Kein LV-Budget läuft vor Projektende aus.
+Ungewöhnlich im Wochenplan
+Die geplanten Schichten liegen im üblichen Rahmen.
+Machbarkeit und Kraftstoff
+Die kommenden Wochen im Plan
+Machbarkeit je KW
+KW 51
+✓
+nichts offen
+KW 52
+✓
+nichts offen
+KW 53
+✓
+nichts offen
+Derselbe Zwilling wie „Diese Woche prüfen“: offene Posten und Lücken, ohne etwas zu schreiben.
+Kraftstoff-Prognose je KW
+KW 51
+0,00 €
+0 km · 0 l · 3 ohne Betrag
+KW 52
+0,00 €
+0 km · 0 l · 3 ohne Betrag
+KW 53
+0,00 €
+0 km · 0 l · 3 ohne Betrag
+Dieselbe Rechnung wie die Wochenprognose des Kraftstoff-Managers, nur aus dem Plan; Treffpunkt-Links hier nicht aufgelöst — dann geschätzt.
+ZWILLING · DIAGNOSE
+Prognose gegen Ist
+Was der Zwilling 1 bis 4 Wochen vorher vorhergesagt hat — und was in der Woche tatsächlich geplant und abwesend war.
+Noch keine gespeicherte Prognose für eine abgeschlossene Woche.
+Der Zwilling merkt sich ab jetzt jeden Tag seine Prognose. Der erste Vergleich erscheint, sobald eine vorhergesagte Woche vorbei ist.
+Prognose = die zuletzt gespeicherte Vorhersage, 1 bis 4 Wochen vor dem Montag. Ist = derselbe Rechenweg auf dem heutigen Plan. Krankheit wird nicht vorhergesagt.
+Ketten
+0 läuft
+Keine Kette wartet auf dich.
+Ketten öffnen
+Fristen, die eine Kette brauchen
+0
+Keine Frist verlangt eine Kette.
+Wartet auf dich
+Keine Frage wartet auf dich.
+ZWILLING · RADAR
+Compliance-Radar
+Radar: noch keine Audit-Probe
+Noch keine Audit-Probe
+Sobald eine Baustelle geprüft ist, steht hier ihr Wert.
+Mehr
+Vorschau, Dossiers, Josan
+3
+⚠ STAGING · TEST
