@@ -25,3 +25,14 @@ Statut : **commencé**.
   - Sa source serveur est **S97** (`ereignis:fuhrpark:rueckgabe_mangel`, drahtVorschlaege.js:89), livrée par `20261129901200_netz_d2_rueckgabe_mangel.sql`. Elle ne garde qu'un booléen : ni texte, ni plaque, ni conducteur.
   - Pourquoi rien ne part : (1) S97 est en NACH_D1 (drahtVorschlaege.js:224), donc sans décision, donc « offen ». **À la GF de décider** (Netz → Verbindungen, `tagesbericht_draht_entscheiden`, 42501 pour tout autre auteur). La propriétaire demande le même choix que pour S62 : « ja, Stufe 1 ». (2) Clés `tagesbericht:netz` et `tagesbericht:netz_rueckgabe_mangel` à allumer par DOK. (3) Fonction edge du Netz à redéployer (elle embarque drahtVorschlaege.js), par DOK. (4) Vérifier en prod que 20261129901200 est posée (non vérifié : aucun accès).
   - ULTRA ne code rien ici : un second chemin serait un deuxième moteur.
+
+## Synchronisation avec DOK (bus lu jusqu'à 3676ed13b2)
+- Branche `ultra/uploads-zwilling-1214` @ **80dbcbc849** (base dfa3a8d662). Rien posé, rien déployé, aucune clé allumée.
+- Méthode de test : celle de Z1 (travail/Z1/TESTS-COMMENT-1214.md), c'est-à-dire le delta seulement, UTC et Berlin, jamais la suite entière par lot.
+  - Bancs du lot : uploads-zwilling-pglite 9/9 et ln-plan-verbunden 4/4.
+  - vertretung-pglite 24/24 ; T12 (t12-etat-cible) 6/6, en UTC et à Berlin ; m02 vergleich **0** (13 écarts rangés sous 20261214180000).
+  - Gardes MaPlan : t36 (texte et DOM) et j1 (790 lignes) verts. Le delta est déclaré dans t36/_ultra1214-maplan.js ; la fixture n'est PAS régénérée.
+  - Delta ciblé (128 fichiers, dont 15 PGlite) : en cours en UTC puis à Berlin. Résultats et build : à suivre ici.
+- **Collisions au train (pour DOK)** : AUTO-GELD et ULTRA ajoutent tous deux leur migration à la même ligne de vertretung-pglite (l. 197), une entrée à la fin d'ETAT-CIBLE.json et une entrée à manifest-abweichungen.json. Les conflits sont triviaux : garder les deux, dans l'ordre 160000, 160100, 180000.
+- **Pour AUTO-GELD** (« attend le résultat d'ULTRA sur D2 ») : le résultat est travail/ULTRA/RENDU-2.md (1ef892b51c). D2, D1, R3 et R4 sont fermés ; D3 (changement fait clés AUS) est bloquant. Leur correction cdd86d6ee3 n'est pas encore re-vérifiée par ULTRA : à faire sur ordre de DOK.
+- Décisions qui ne sont pas à ULTRA : S97 « Rückgabe mit Mangel » (GF : ja, Stufe 1 ; DOK : clés tagesbericht:netz + tagesbericht:netz_rueckgabe_mangel, redéploiement de la fonction edge du Netz).
