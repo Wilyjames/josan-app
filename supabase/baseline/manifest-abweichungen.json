@@ -5337,7 +5337,13 @@
       "funktion:autopilot_terrain_1214_absagen(p_seit timestamp with time zone)",
       "koerper:autopilot_terrain_1214_absagen(p_seit timestamp with time zone)",
       "funktion:autopilot_terrain_1214_vertretung(p_profil text, p_tag date)",
-      "koerper:autopilot_terrain_1214_vertretung(p_profil text, p_tag date)"
+      "koerper:autopilot_terrain_1214_vertretung(p_profil text, p_tag date)",
+      "funktion:autopilot_terrain_1214_ist_gf(p_uid uuid)",
+      "koerper:autopilot_terrain_1214_ist_gf(p_uid uuid)",
+      "funktion:autopilot_terrain_1214_meldung_gf_an()",
+      "koerper:autopilot_terrain_1214_meldung_gf_an()",
+      "funktion:autopilot_terrain_1214_meldung_gf_setzen(p_an boolean)",
+      "koerper:autopilot_terrain_1214_meldung_gf_setzen(p_an boolean)"
     ]
   },
   "jamais": {

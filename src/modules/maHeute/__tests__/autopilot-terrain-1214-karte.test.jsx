@@ -30,6 +30,16 @@ describe("terrainKarteSicht", () => {
     const leer = renderToStaticMarkup(<AutopilotTerrainKarteAnsicht sicht={terrainKarteSicht({ heute_automatisch: 0, wartet: [] }, JETZT)} />);
     expect(leer).toContain("Nichts wartet auf dich.");
   });
+  it("l'interrupteur GF : montré à la Geschäftsführung seule, éteint par défaut", () => {
+    const aus = { heute_automatisch: 0, wartet: [], meldung_gf: { an: false, darf: false, std: 2 } };
+    expect(terrainKarteSicht(aus, JETZT).schalter).toBeNull();
+    const gf = terrainKarteSicht({ ...aus, meldung_gf: { an: false, darf: true, std: 2 } }, JETZT);
+    expect(gf.schalter).toEqual({ an: false, text: "Ungelesene Meldungen nach 2 Std. an die Geschäftsführung" });
+    const html = renderToStaticMarkup(<AutopilotTerrainKarteAnsicht sicht={gf} onSchalter={() => {}} />);
+    expect(html).toContain("Ungelesene Meldungen nach 2 Std. an die Geschäftsführung");
+    expect(html).toContain('role="switch"');
+    expect(html).toContain('aria-checked="false"');
+  });
   it("la maison : pas de <select>, pas d'input date/time, pas de px hors 1px, pas de #000", () => {
     const src = fs.readFileSync("src/modules/maHeute/components/AutopilotTerrainKarte.jsx", "utf8");
     expect(src).not.toMatch(/<select|type=["'](date|time)["']|#000\b/);

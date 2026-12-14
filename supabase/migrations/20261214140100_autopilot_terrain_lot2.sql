@@ -6,9 +6,10 @@
 -- CE QUI DEVIENT AUTOMATIQUE — chaque geste laisse une ligne « automatisch » au journal du lot 1, avec sa raison :
 --  A3 · « Kann nicht (Absage) » et « Problem melden » : sous les clés, le client ne sonne plus que UN profil
 --       (l'Einsatzleiter, src/modules/maHeute/autopilotTerrain.js). Si la Meldung reste ungelesen (Regel nach_std, 2 Std.)
---       chez TOUS ceux qui l'ont reçue, elle monte (concept §10 règle 11) : d'abord à la VERTRETUNG de l'Einsatzleiter
---       s'il est absent ce jour (zwilling_vertretung + zwilling_profil_abwesend), puis gf_nach_std (2 Std.) plus tard,
---       ou d'emblée sans Vertretung, au profil Geschäftsführung (chefin). Comptes du PROFIL seulement
+--       chez TOUS ceux qui l'ont reçue, elle va (concept §10 règle 11) à la VERTRETUNG de l'Einsatzleiter s'il est
+--       absent ce jour (zwilling_vertretung + zwilling_profil_abwesend). Au profil Geschäftsführung (chefin) SEULEMENT si
+--       la GF a allumé l'interrupteur « Ungelesene Meldungen nach 2 Std. an die Geschäftsführung » (ÉTEINT par défaut,
+--       ⓪b) : alors gf_nach_std (2 Std.) après la Vertretung, ou d'emblée sans Vertretung. Comptes du PROFIL seulement
 --       (zwilling_verteil_konten) : jamais un master hors profil. Lue là où elle est montée : elle s'arrête. Meldungen
 --       de plus de bis_std (24 h) ignorées (aucune vague sur l'historique). Le Notfall n'est pas touché.
 --  A4 · Check-in « vor Ort » manquant : Schicht du plan (tables plan_wochen / schichten / schicht_zeilen),
@@ -79,6 +80,56 @@ $$;
 revoke all on function public.autopilot_terrain_1214_absagen(timestamptz) from public, anon, authenticated;
 grant execute on function public.autopilot_terrain_1214_absagen(timestamptz) to service_role;
 
+-- ⓪b L'INTERRUPTEUR « Ungelesene Meldungen nach 2 Std. an die Geschäftsführung » (décision de la propriétaire,
+--  14.12 via DOK : « Non pour l'instant. Mais on doit pouvoir einstellen. ») : ÉTEINT par défaut. Une seule valeur,
+--  app_config « autopilot_terrain_1214:meldung_gf » = { "an": true|false }, posée par la Geschäftsführung seule
+--  (autopilot_terrain_1214_meldung_gf_setzen), lue par le serveur. Absente ou illisible = éteint.
+create or replace function public.autopilot_terrain_1214_meldung_gf_an()
+returns boolean language sql stable security definer set search_path = '' as $$
+  select coalesce((select (c.value ->> 'an') = 'true' from public.app_config c
+                    where c.key = 'autopilot_terrain_1214:meldung_gf' and jsonb_typeof(c.value) = 'object'), false);
+$$;
+revoke all on function public.autopilot_terrain_1214_meldung_gf_an() from public, anon, authenticated;
+grant execute on function public.autopilot_terrain_1214_meldung_gf_an() to service_role;
+
+-- la Geschäftsführung (profil chefin, compte actif) et elle seule
+create or replace function public.autopilot_terrain_1214_ist_gf(p_uid uuid)
+returns boolean language sql stable security definer set search_path = '' as $$
+  select exists (select 1 from public.profiles p
+                  where p.id = p_uid and coalesce(p.aktiv, false) and p.role = 'disposition'
+                    and (p.drole = 'chefin' or 'chefin' = any (coalesce(p.droles, '{}'::text[]))));
+$$;
+revoke all on function public.autopilot_terrain_1214_ist_gf(uuid) from public, anon, authenticated;
+grant execute on function public.autopilot_terrain_1214_ist_gf(uuid) to service_role;
+
+create or replace function public.autopilot_terrain_1214_meldung_gf_setzen(p_an boolean)
+returns boolean
+language plpgsql
+volatile
+security definer
+set search_path = ''
+as $$
+declare
+  ich uuid := auth.uid();
+begin
+  if not public.autopilot_terrain_1214_an() then
+    raise exception 'Diese Funktion ist noch nicht freigeschaltet' using errcode = '55000';
+  end if;
+  if ich is null or not public.autopilot_terrain_1214_ist_gf(ich) then
+    raise exception 'Nur die Geschäftsführung kann das einstellen' using errcode = '42501';
+  end if;
+  if p_an is null then
+    raise exception 'Ein oder aus?' using errcode = '22023';
+  end if;
+  insert into public.app_config (key, value, geaendert_von, geaendert_am)
+  values ('autopilot_terrain_1214:meldung_gf', jsonb_build_object('an', p_an), ich, now())
+  on conflict (key) do update set value = excluded.value, geaendert_von = excluded.geaendert_von, geaendert_am = excluded.geaendert_am;
+  return p_an;
+end;
+$$;
+revoke all on function public.autopilot_terrain_1214_meldung_gf_setzen(boolean) from public, anon;
+grant execute on function public.autopilot_terrain_1214_meldung_gf_setzen(boolean) to authenticated;
+
 -- ① le lauf B (service_role, Takt 15 min) -------------------------------------------------------------------------
 create or replace function public.autopilot_terrain_1214_lauf_b(p_jetzt timestamptz default now())
 returns jsonb
@@ -142,13 +193,14 @@ begin
                           and (j.ref like left(r.msg, 120) || '@vertretung@%' or j.ref like left(r.msg, 120) || '@gf@%')) then
       v_stufe := 'vertretung';
       v_empf := public.zwilling_verteil_konten(v_vertretung);
-    elsif v_vertretung is null
-       or r.am <= p_jetzt - make_interval(hours => (v_r3 ->> 'nach_std')::int + (v_r3 ->> 'gf_nach_std')::int) then
+    elsif public.autopilot_terrain_1214_meldung_gf_an()   -- l'interrupteur de la GF, éteint par défaut
+      and (v_vertretung is null
+           or r.am <= p_jetzt - make_interval(hours => (v_r3 ->> 'nach_std')::int + (v_r3 ->> 'gf_nach_std')::int)) then
       v_stufe := 'gf';
       v_empf := public.zwilling_verteil_konten('chefin');
     end if;
     if v_stufe is null then
-      continue;   -- die Vertretung hat sie, die Frist bis zur Geschäftsführung läuft noch
+      continue;   -- personne à prévenir : Einsatzleiter présent et interrupteur GF éteint, ou délai GF pas encore échu
     end if;
     select coalesce(array_agg(e.id order by e.id), '{}') into v_empf
       from (select distinct x as id from unnest(coalesce(v_empf, '{}'::uuid[])) x) e
@@ -317,6 +369,9 @@ begin
   end if;
   v_alle := public.hat_recht('schreiben.plan');
   return jsonb_build_object(
+    'meldung_gf', jsonb_build_object('an', public.autopilot_terrain_1214_meldung_gf_an(),
+                                     'darf', public.autopilot_terrain_1214_ist_gf(ich),
+                                     'std', (public.autopilot_terrain_1214_regel('terrain:meldung_eskalation') ->> 'nach_std')::int),
     'heute_automatisch', (select count(*) from public.autopilot_terrain_1214_journal j
                            where (j.empfaenger = ich or v_alle) and j.stand = 'erledigt' and j.erledigt_am >= v_von),
     'wartet', coalesce((select jsonb_agg(jsonb_build_object('id', j.id, 'art', j.art, 'ref', j.ref, 'grund', j.grund,

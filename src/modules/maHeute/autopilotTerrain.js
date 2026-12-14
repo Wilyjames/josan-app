@@ -49,11 +49,16 @@ export function terrainKarteSicht(d, jetzt = Date.now()) {
       frist: std ? `Wird in ${std} Std. automatisch ausgeführt` : "Wird automatisch ausgeführt",
     };
   });
+  const gf = d.meldung_gf && typeof d.meldung_gf === "object" ? d.meldung_gf : null;
   return {
     titel: "Mitarbeiter-App",
     erledigt: `Heute automatisch erledigt: ${zahl(d.heute_automatisch)}`,
     wartet,
     leer: "Nichts wartet auf dich.",
+    // l'interrupteur de la Geschäftsführung (éteint par défaut) : montré à elle seule
+    schalter: gf && gf.darf === true
+      ? { an: gf.an === true, text: `Ungelesene Meldungen nach ${zahl(gf.std) || 2} Std. an die Geschäftsführung` }
+      : null,
   };
 }
 
@@ -70,6 +75,14 @@ export async function terrainHeuteLesen(client = null) {
 export async function terrainEinspruch(id, client = null) {
   const supabase = client || (await import("../../supabase.js")).supabase;
   const { data, error } = await supabase.rpc("autopilot_terrain_1214_einspruch", { p_id: id });
+  if (error) throw error;
+  return data === true;
+}
+
+/** L'interrupteur « Ungelesene Meldungen … an die Geschäftsführung » (la Geschäftsführung seule ; le serveur juge). */
+export async function terrainMeldungGfSetzen(an, client = null) {
+  const supabase = client || (await import("../../supabase.js")).supabase;
+  const { data, error } = await supabase.rpc("autopilot_terrain_1214_meldung_gf_setzen", { p_an: an === true });
   if (error) throw error;
   return data === true;
 }

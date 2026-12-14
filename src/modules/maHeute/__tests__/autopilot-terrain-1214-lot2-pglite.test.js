@@ -120,8 +120,21 @@ describe("② clés AUS", () => {
 });
 
 describe("③ A3 — Absage / Problem ungelesen 2 Std.", () => {
-  it("monte au profil Geschäftsführung seul, une fois ; lue, jeune, vieille ou Notfall : rien", async () => {
+  it("interrupteur GF éteint (défaut) : aucune montée ; la Geschäftsführung seule l'allume", async () => {
     await schalter(BEIDE);
+    await meldung("banc-aus-gf", "ma_absage", "dispo:einsatzleiter", 150);
+    expect((await laufB(um(0))).aus).toBe(false);
+    expect(await glocken("auto-terrain:meldung:")).toEqual([]);
+    expect(await journal("meldung_eskalation")).toEqual([]);
+    for (const k of ["einsatzleiter", "master", "teamleiter", "ma"]) expect(await als(k, "select public.autopilot_terrain_1214_meldung_gf_setzen(true) r")).toBe("42501");
+    expect(await als("anon", "select public.autopilot_terrain_1214_meldung_gf_setzen(true) r")).toBe("42501");
+    expect((await als("chefin", "select public.autopilot_terrain_1214_heute() r")).meldung_gf).toEqual({ an: false, darf: true, std: 2 });
+    expect((await als("einsatzleiter", "select public.autopilot_terrain_1214_heute() r")).meldung_gf).toEqual({ an: false, darf: false, std: 2 });
+    expect(await laufB(um(0))).toMatchObject({ glocken: 0 });
+    await q("update public.notifications set gelesen_am = now() where quelle_id like 'ma-meldung:banc-aus-gf:%'");
+  });
+  it("allumé : monte au profil Geschäftsführung seul, une fois ; lue, jeune, vieille ou Notfall : rien", async () => {
+    expect(await als("chefin", "select public.autopilot_terrain_1214_meldung_gf_setzen(true) r")).toBe(true);
     await meldung("banc-alt2h", "ma_absage", "dispo:einsatzleiter", 150);
     await meldung("banc-prob", "ma_problem", "dispo:einsatzleiter", 130);
     await meldung("banc-jung", "ma_absage", "dispo:einsatzleiter", 60);
@@ -230,7 +243,7 @@ describe("④b A4 — « kann nicht » : aucun rappel", () => {
 describe("⑤ écran", () => {
   it("le Mitarbeiter voit ses gestes ; qui écrit le plan voit le domaine", async () => {
     const ma = await als("ma", "select public.autopilot_terrain_1214_heute() r");
-    expect(ma).toEqual({ heute_automatisch: 1, wartet: [] });
+    expect(ma).toEqual({ heute_automatisch: 1, wartet: [], meldung_gf: { an: true, darf: false, std: 2 } });
     const alle = (await q("select count(*)::int n from public.autopilot_terrain_1214_journal where stand = 'erledigt'"))[0].n;
     expect((await als("einsatzleiter", "select public.autopilot_terrain_1214_heute() r")).heute_automatisch).toBe(alle);
   });

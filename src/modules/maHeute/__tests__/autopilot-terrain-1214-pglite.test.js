@@ -73,7 +73,7 @@ describe("① le fichier", () => {
     const k = await q("select klasse from public.tabellen_klassen where tabelle = 'autopilot_terrain_1214_journal'");
     expect(k).toEqual([{ klasse: "system" }]);
     const sd = await q(`select proname, prosecdef, proconfig from pg_proc where proname like 'autopilot_terrain_1214_%' order by 1`);
-    expect(sd.length).toBe(9);
+    expect(sd.length).toBe(12);
     for (const f of sd) { expect(f.prosecdef).toBe(true); expect(f.proconfig).toEqual(['search_path=""']); }
   });
 });
@@ -107,7 +107,7 @@ describe("③ A1 — l'Absender prévenu une fois", () => {
     await lauf(new Date().toISOString());
     expect((await glocken("auto-terrain:anf-absender:banc-a1-aus")).length).toBe(1);
     expect(await als("einsatzleiter", "select public.autopilot_terrain_1214_heute() r")).toMatchObject({ heute_automatisch: 1, wartet: [] });
-    expect(await als("ma", "select public.autopilot_terrain_1214_heute() r")).toEqual({ heute_automatisch: 0, wartet: [] });
+    expect(await als("ma", "select public.autopilot_terrain_1214_heute() r")).toEqual({ heute_automatisch: 0, wartet: [], meldung_gf: { an: false, darf: false, std: 2 } });
   });
 });
 
