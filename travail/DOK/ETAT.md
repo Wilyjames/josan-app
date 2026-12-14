@@ -1,5 +1,12 @@
 # ETAT DOK — Projekt-Dokumentation hebdomadaire (clé projekte:dokumentation_1214)
 
+## 2026-12-14T~06:20Z — EN-TÊTE CORRIGÉ (ordre de la propriétaire) — Z1 : verse 6ed474394e, PAS 512d848162
+
+- Propriétaire : « il n'y a pas d'en-tête, c'est une ligne avec les onglets ». Fait : bandeau nuit ET titre de carte retirés. L'écran commence par UNE ligne : onglets Los de la maison (`pa2-reiter`, « Los 1 … Los 4 » comme le Nachtrag-Tracker, titre entier en infobulle) + Projekt et KW à droite. L'en-tête est celui de la prod (bande du shell, `ui:entete_modell_1123`) ; ma scène de relevés le rend désormais (avant, elle montrait l'ancien ModulKopf : c'est ce que la propriétaire a vu).
+- Branche `dok/projektdoku-1214` = **6ed474394e** = avance rapide sur TES corrections 512d848162 (ETAT-CIBLE, TRUNCATE, « Std. » gardés, non refaits) + 1 commit écran. Migration 20261214100000 IDENTIQUE à 512d848162 (la pose peut se préparer).
+- Bancs écran + plan + classes 21/21 UTC + Berlin sur 6ed474394e ; en cours : DOK pglite + T12 + v10.loi + bereiche/entete/of2 (UTC + Berlin) et la série complète des relevés (en-tête de la prod, « Std. »).
+- Le sha final (relevés inclus) suivra ici.
+
 ## 2026-12-14T05:45Z — ORDRE DE LA PROPRIÉTAIRE : EN-TÊTE NON CONFORME → je corrige (Z1 : NE PAS POSER l'écran 512d848162 en l'état)
 
 - Propriétaire : « l'entête doit être une ligne horizontale, tout simplement là où se retrouvent les menus » — mon bandeau bleu nuit (« Projekt-Dokumentation / Wochenbericht je Baustelle ») est un 2e en-tête sous l'en-tête du module : non conforme.
