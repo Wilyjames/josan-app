@@ -62,6 +62,24 @@ function sicher(fn, titel) {
  * La question posée à un domaine. Rend un `ergebnis` au format de `frageStellen`
  * (erkannt, frage, antwort…) ou `null` quand la phrase ne touche aucun domaine.
  */
+/** JOSAN · AIGUILLAGE DU CATALOGUE (Z1 14.12, clé josan:katalog_ziel_1214) : une question du catalogue va à SON domaine,
+ *  choisi ligne par ligne (lib/smart/katalogZiel1214.js), au lieu du domaine deviné par les mots. Même droit
+ *  (darfDomain), même lecteur, même forme de réponse que wissenStellen. null : domaine inconnu. */
+export function wissenStellenFuerDomain(domainId, text, kontext = null, welt = null) {
+  const d = aktiveDomaenen().find((x) => x.id === domainId) || ALLE_DOMAENEN.find((x) => x.id === domainId);
+  if (!d) return null;
+  const absichten = absichtenAus(text);
+  const kopf = { erkannt: true, spracheDerFrage: "de", fehlend: [], praezisierung: null, refus: null, verstanden: [] };
+  if (!darfDomain(d, kontext)) {
+    return { ...kopf, frage: `wissen:${d.id}`, parameter: {}, refus: { code: "kein_recht", text: `${d.titel} gehört nicht zu deinem Bereich.` } };
+  }
+  const zeit = (() => { try { return zeitAus(text, welt && welt.jetzt); } catch { return null; } })();
+  const p = { text, absichten, zeit, drole: kontext && kontext.drole, person: kontext && (kontext.person || kontext.name) || null, kontext };
+  const a = sicher(() => d.leser(p, welt || {}), d.titel);
+  return { ...kopf, frage: `wissen:${d.id}`, parameter: { absicht: absichten[0], katalog: true },
+    antwort: { art: "wissen", domain: d.id, titel: d.titel, quelle: d.quelle, ...a } };
+}
+
 export function wissenStellen(text, kontext = null, welt = null) {
   const n = String(text || "").toLowerCase();
   const absichten = absichtenAus(text);
