@@ -47,20 +47,34 @@ modul-chefin-2560-hell	projekt=Offenbach Gleiserneuerung (erfunden) · 4 Baustel
 modul-chefin-2560-dunkel	scrollWidth=2560	fenster=2560	ueberlauf_pd=0	fehler=0
 modul-chefin-2560-dunkel	projekt=Offenbach Gleiserneuerung (erfunden) · 4 Baustellen▾	liste_sichtbar=0
 modul-aus	onglet_dokumentation=0
+arbeit-2560x1080-hell-vorschau	scrollWidth=2560	fenster=2560	ueberlauf_pd=0	fehler=0
+arbeit-2560x1080-hell	spalten_rubriken=2
+arbeit-2560x1080-hell-unterschrieben	scrollWidth=2560	fenster=2560	ueberlauf_pd=0	fehler=0
+arbeit-2560x1080-dunkel-vorschau	scrollWidth=2560	fenster=2560	ueberlauf_pd=0	fehler=0
+arbeit-2560x1080-dunkel	spalten_rubriken=2
+arbeit-2560x1080-dunkel-unterschrieben	scrollWidth=2560	fenster=2560	ueberlauf_pd=0	fehler=0
+arbeit-1920x1080-hell-vorschau	scrollWidth=1920	fenster=1920	ueberlauf_pd=0	fehler=0
+arbeit-1920x1080-hell	spalten_rubriken=2
+arbeit-1920x1080-hell-unterschrieben	scrollWidth=1920	fenster=1920	ueberlauf_pd=0	fehler=0
+arbeit-1920x1080-dunkel-vorschau	scrollWidth=1920	fenster=1920	ueberlauf_pd=0	fehler=0
+arbeit-1920x1080-dunkel	spalten_rubriken=2
+arbeit-1920x1080-dunkel-unterschrieben	scrollWidth=1920	fenster=1920	ueberlauf_pd=0	fehler=0
 ablauf-1440-1-vorschau	scrollWidth=1440	fenster=1440	ueberlauf_pd=0	fehler=0
 ablauf-1440-2-gespeichert	scrollWidth=1440	fenster=1440	ueberlauf_pd=0	fehler=0
+ablauf-1440-pad	name_vorbelegt=Kai Erfunden
 ablauf-1440-3-pad	scrollWidth=1440	fenster=1440	ueberlauf_pd=0	fehler=0
 ablauf-1440-4-teilweise-signiert	scrollWidth=1440	fenster=1440	ueberlauf_pd=0	fehler=0
 ablauf-1440-5-unterschrieben	scrollWidth=1440	fenster=1440	ueberlauf_pd=0	fehler=0
-pdf-download-1440	datei=Josan_projekt-dokumentation_Wochenbericht_Los-1-Nord-erfunden_KW50-2026_v1.pdf	kopf=%PDF-	octets=673147	seiten=2	unterzeichner_im_text=4/4	bilder=8	zu_ergaenzen=non
+pdf-download-1440	datei=Josan_projekt-dokumentation_Wochenbericht_Los-1-Nord-erfunden_KW50-2026_v1.pdf	kopf=%PDF-	octets=673225	seiten=2	unterzeichner_im_text=4/4	bilder=8	zu_ergaenzen=non
 ablauf-1440-6-neu-erstellt	scrollWidth=1440	fenster=1440	ueberlauf_pd=0	fehler=0
 ablauf-1440	serveur=1:ersetzt:2,2:gespeichert:0
 ablauf-390-1-vorschau	scrollWidth=390	fenster=390	ueberlauf_pd=0	fehler=0
 ablauf-390-2-gespeichert	scrollWidth=390	fenster=390	ueberlauf_pd=0	fehler=0
+ablauf-390-pad	name_vorbelegt=Kai Erfunden
 ablauf-390-3-pad	scrollWidth=390	fenster=390	ueberlauf_pd=0	fehler=0
 ablauf-390-4-teilweise-signiert	scrollWidth=390	fenster=390	ueberlauf_pd=0	fehler=0
 ablauf-390-5-unterschrieben	scrollWidth=390	fenster=390	ueberlauf_pd=0	fehler=0
-pdf-download-390	datei=Josan_projekt-dokumentation_Wochenbericht_Los-1-Nord-erfunden_KW50-2026_v1.pdf	kopf=%PDF-	octets=251944	seiten=2	unterzeichner_im_text=4/4	bilder=8	zu_ergaenzen=non
+pdf-download-390	datei=Josan_projekt-dokumentation_Wochenbericht_Los-1-Nord-erfunden_KW50-2026_v1.pdf	kopf=%PDF-	octets=252022	seiten=2	unterzeichner_im_text=4/4	bilder=8	zu_ergaenzen=non
 ablauf-390-6-neu-erstellt	scrollWidth=390	fenster=390	ueberlauf_pd=0	fehler=0
 ablauf-390	serveur=1:ersetzt:2,2:gespeichert:0
 ablauf-1440-dunkel-unterschrieben	scrollWidth=1440	fenster=1440	ueberlauf_pd=0	fehler=0
