@@ -23,9 +23,15 @@ Antworten nicht neu gerechnet. Dominanter Ausschluss: `nachweis` (alle Personent
 - Nachweise nicht gelesen (Verwaltung lädt oder Lesefehler; `maDokumente`/`dokumentTypen` null) → unsicher, nicht mehr „gelesen und leer“.
 - Belegschaft leer, obwohl der Plan Bedarf hat → Stammdaten „nicht gelesen“, Karte „nicht gemessen“.
 - Die Karte rechnet neu, sobald der Server antwortet (`medizinAbonnieren`).
-- Beschriftung mit Einheit: „Bedarf 192 Personentage · einsetzbar 0 Personentage“; „Personentage fehlen“ zählt nur das
-  SICHERE Defizit (Bedarf − einsetzbar − unsicher); „Warum?“ nennt die Ausschlüsse je Grund (dominanter zuerst) und die
-  unsicheren je Grund.
+- Wörter der Eigentümerin (14.12): Titel „KW 51: 192 Schichttage noch nicht besetzt“; Untertitel „Was der Plan braucht,
+  verglichen mit den Personen, die in der Woche arbeiten können.“; Zeile „Gebraucht: 192 Schichttage · Verfügbar: 0 Personen-Tage“,
+  dann „Es fehlen: 121 × Sicherungsposten (SI), 55 × Sakra (SA) …“ (Name aus dem Funktionskatalog zuerst, Kürzel in Klammern).
+  Gezählt wird nur die SICHERE Lücke (Bedarf − verfügbar − offen); „Warum?“ nennt die Ausschlüsse je Grund (häufigster zuerst).
+- Kacheln sind Knöpfe (`verhalten/befundKnoepfe1214.jsx`, ganzer <button>, Fokus sichtbar, title sagt das Ziel, ≥ --tap):
+  „Schichttage ohne Person“ und „Wochen mit Lücken“ öffnen die Woche im Plan (`oeffnen(w)`); „Personen ohne Rückmeldung
+  zur Verfügbarkeit“ klappt die Liste der Personen auf (bei 0 gesperrt, title „Alle haben sich gemeldet“). Jede fehlende
+  Funktion ist ein Knopf, der die Woche öffnet — einen Funktionsfilter des Plans kann die Karte nicht ansteuern.
+  ZwillingBefund rendert diese Knöpfe nur, wenn ein Befund sie trägt (nur unter diesem Schlüssel): AUS aufs Byte gleich.
 - Gleiche Wörter in den anderen Lesern der Prognose (AssistentPanel, Machbarkeit): „Nachweis noch nicht geprüft“.
 
 ## Was AN NICHT ändert
@@ -35,4 +41,4 @@ Antworten nicht neu gerechnet. Dominanter Ausschluss: `nachweis` (alle Personent
 
 ## Bänke
 
-src/__tests__/hf-abdeckung-1214/abdeckung.test.jsx (13 Tests; vor dem Fix 7 rot), UTC und Europe/Berlin.
+src/__tests__/hf-abdeckung-1214/abdeckung.test.jsx (16 Tests; auf ccb6a8debb 10/16 rot), UTC und Europe/Berlin.

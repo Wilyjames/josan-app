@@ -83,26 +83,28 @@ describe("AN — une source non lue ou incomplète ne compte JAMAIS « 0 einsetz
     expect(zeile(p)).toEqual({ bedarf: 2, k: 0, u: 4, nach: {} });
     expect(p.zeilen[0].detail.unsicher.map((x) => x.grund)).toEqual([UNSICHER.NACHWEIS_OFFEN, UNSICHER.NACHWEIS_OFFEN]);
     const b = ablauf(welt());
-    expect(b.titel).toBe("Abdeckung nicht sicher — 4 Personentage unsicher");
-    expect(b.zeilen[0]).toMatchObject({ ton: "orange", wer: "Bedarf 2 Personentage", was: "einsetzbar 0 Personentage · 4 unsicher" });
-    expect(b.zeilen[0].grund).toBe("nicht sicher gedeckt: 4 Personentage unsicher (Nachweis noch nicht geprüft 4)");
-    expect(b.zahlen.map((z) => [z.n, z.text])).toEqual([[0, "Pers.-Tage fehlen"], ["0/1", "Wochen offen"], [4, "Pers.-Tage unsicher"]]);
+    expect(b.titel).toMatch(/^KW \d\d: noch nicht sicher besetzt — 4 Personen-Tage offen$/);
+    expect(b.zeilen[0]).toMatchObject({ ton: "orange", wer: "Gebraucht: 2 Schichttage", was: "Verfügbar: 0 Personen-Tage" });
+    expect(b.zeilen[0].grund).toBe("nicht sicher besetzt: 4 Personen-Tage noch offen (Nachweis noch nicht geprüft 4)");
+    expect(b.zahlen.map((z) => [z.n, z.text])).toEqual([[0, "Schichttage ohne Person"], ["0 von 1", "Wochen mit Lücken"], [0, "Personen ohne Rückmeldung zur Verfügbarkeit"]]);
   });
   it("le serveur répond « planbar » → la même prévision compte les 4 Personentage einsetzbar", async () => {
     karte(true); medizinRpcSetzen(async (fr) => fr.map(() => ({ planbar: true, gruende: [] }))); medizinProfilSetzen("dispo");
     expect(zeile(bedarfsprognose(welt())).u).toBe(4);   // première passe : les questions partent
     await ruhe();
     expect(zeile(bedarfsprognose(welt()))).toEqual({ bedarf: 2, k: 4, u: 0, nach: {} });
-    expect(ablauf(welt()).titel).toBe("Die nächste Woche ist gedeckt");
+    expect(ablauf(welt()).titel).toBe("Die nächste Woche ist besetzbar");
   });
   it("le serveur répond « fehlt » → vraie exclusion : le déficit est SÛR et le motif dominant est nommé", async () => {
     karte(true); medizinRpcSetzen(async (fr) => fr.map(() => ({ planbar: false, gruende: [{ motiv: "fehlt", funktionen: [] }] }))); medizinProfilSetzen("dispo");
     bedarfsprognose(welt()); await ruhe();
     expect(zeile(bedarfsprognose(welt()))).toEqual({ bedarf: 2, k: 0, u: 0, nach: { nachweis: 4 } });
     const b = ablauf(welt());
-    expect(b.titel).toBe("1 Woche nicht gedeckt — 2 Personentage fehlen");
-    expect(b.zeilen[0]).toMatchObject({ ton: "rot", wer: "Bedarf 2 Personentage", was: "einsetzbar 0 Personentage", grund: "2 Personentage fehlen: SA 2" });
-    expect(b.zeilen[0].warum).toContain("Nicht einsetzbar (Personentage): Nachweis fehlt oder abgelaufen 4.");
+    expect(b.titel).toMatch(/^KW \d\d: 2 Schichttage noch nicht besetzt$/);
+    expect(b.zeilen[0]).toMatchObject({ ton: "rot", wer: "Gebraucht: 2 Schichttage", was: "Verfügbar: 0 Personen-Tage", grund: "" });
+    expect(b.zeilen[0].knoepfe.vor).toBe("Es fehlen:");
+    expect(b.zeilen[0].knoepfe.liste.map((k) => k.text)).toEqual(["2 × Sakra (SA)"]);
+    expect(b.zeilen[0].warum).toContain("Nicht verfügbar (Personen-Tage): Nachweis fehlt oder abgelaufen 4.");
   });
   it("le serveur tombe (Prüfung nicht möglich) → unsicher, jamais exclu", async () => {
     karte(true); medizinRpcSetzen(async () => { throw new Error("hors ligne"); }); medizinProfilSetzen("dispo");
@@ -130,19 +132,60 @@ describe("AN — une source non lue ou incomplète ne compte JAMAIS « 0 einsetz
   });
 });
 
-describe("le libellé — « Bedarf 192 Personentage · einsetzbar 0 Personentage »", () => {
-  const w = { kw: 51, isoJahr: 2026, bedarf: 192, kapazitaet: 0, defizit: 192, defizitSicher: 192, funktionen: [], funktionenSicher: [], unsicher: 0, nachGrund: {}, unsicherGrund: {} };
-  it("AN : la carte rendue porte les unités", () => {
+describe("les mots de la propriétaire et les tuiles cliquables (14.12)", () => {
+  const w = { kw: 51, isoJahr: 2026, bedarf: 192, kapazitaet: 0, defizit: 192, defizitSicher: 192, funktionen: [],
+    funktionenSicher: [{ funktion: "SI", code: "100", defizit: 121 }, { funktion: "SA", code: "150", defizit: 55 }, { funktion: "MO LF", code: "275", defizit: 12 }, { funktion: "XY", code: "999", defizit: 4 }],
+    unsicher: 0, nachGrund: { nachweis: 600 }, unsicherGrund: {} };
+  const ab = { stand: "gemessen", fehlend: [], wochen: [w] };
+  it("titre, sous-titre, tuiles, ligne : le texte demandé", () => {
     karte(true);
-    const html = renderToStaticMarkup(h(QueryClientProvider, { client: new QueryClient() }, h(PlanZwilling, { an: true, weeks: [], abdeckung: { stand: "gemessen", fehlend: [], wochen: [w] } })));
-    expect(html).toContain("Bedarf 192 Personentage");
-    expect(html).toContain(" · einsetzbar 0 Personentage");
-    expect(html).toContain("1 Woche nicht gedeckt — 192 Personentage fehlen");
+    const b = abdeckungBefund({ abdeckung: ab, oeffnen: () => {} });
+    expect(b.titel).toBe("KW 51: 192 Schichttage noch nicht besetzt");
+    expect(b.sub).toBe("Was der Plan braucht, verglichen mit den Personen, die in der Woche arbeiten können.");
+    expect(b.zahlen.map((z) => [z.n, z.text])).toEqual([[192, "Schichttage ohne Person"], ["1 von 1", "Wochen mit Lücken"], [0, "Personen ohne Rückmeldung zur Verfügbarkeit"]]);
+    expect(b.zeilen[0]).toMatchObject({ wer: "Gebraucht: 192 Schichttage", was: "Verfügbar: 0 Personen-Tage" });
+    expect(b.zeilen[0].knoepfe.liste.map((k) => k.text)).toEqual(["121 × Sicherungsposten (SI)", "55 × Sakra (SA)", "12 × Monteur / Lokführer (MO LF)", "4 × XY"]);
   });
-  it("AUS : le libellé d'aujourd'hui, à l'octet", () => {
+  it("chaque tuile et chaque fonction mène quelque part, et le dit", () => {
+    karte(true);
+    const geoeffnet = [];
+    const b = abdeckungBefund({ abdeckung: ab, oeffnen: (x) => geoeffnet.push(x.kw) });
+    b.zahlen[0].los(); b.zahlen[1].los(); b.zeilen[0].knoepfe.liste[1].los();
+    expect(geoeffnet).toEqual([51, 51, 51]);
+    expect(b.zahlen[0].title).toBe("Öffnet KW 51 im Plan");
+    expect(b.zeilen[0].knoepfe.liste[0].title).toBe("Öffnet KW 51 im Plan");
+    expect(b.zahlen[2]).toMatchObject({ liste: [], title: "Alle haben sich gemeldet" });
+    const ohne = abdeckungBefund({ abdeckung: ab });
+    expect(ohne.zahlen[0].los).toBeUndefined();
+    expect(ohne.zahlen[0].title).toBe("Auf diesem Schirm nicht verfügbar.");
+  });
+  it("« Personen ohne Rückmeldung » : les personnes, une fois chacune, avec leurs jours", () => {
+    karte(true);
+    const w0 = welt();
+    const tage = Object.keys(w0.verf["m-b"]);
+    const p = bedarfsprognose({ ...w0, verf: { ...w0.verf, "m-b": { [tage[0]]: "", [tage[1]]: "" } } });
+    const b = abdeckungBefund({ abdeckung: abdeckung4Wochen(p) });
+    expect(b.zahlen[2]).toMatchObject({ n: 1, title: "Zeigt die Personen ohne Rückmeldung" });
+    expect(b.zahlen[2].liste).toEqual([{ key: "m-b", text: "B. Beispiel", klein: "2 Tage ohne Rückmeldung" }]);
+  });
+  it("rendu : des <button> entiers, avec title ; la tuile à 0 refuse en le disant", () => {
+    karte(true);
+    const html = renderToStaticMarkup(h(QueryClientProvider, { client: new QueryClient() }, h(PlanZwilling, { an: true, weeks: [], waehlen: () => {}, abdeckung: ab })));
+    expect(html).toContain("Gebraucht: 192 Schichttage");
+    expect(html).toContain(" · Verfügbar: 0 Personen-Tage");
+    expect(html).toContain("KW 51: 192 Schichttage noch nicht besetzt");
+    expect(html).toMatch(/<button type="button" class="zvh-zahl-k" data-anker="zwilling\.plan-abdeckung-luecken" title="Öffnet KW 51 im Plan"><b>192<\/b><span>Schichttage ohne Person<\/span><\/button>/);
+    expect(html).toMatch(/<button type="button" class="zvh-zahl-k" data-anker="zwilling\.plan-abdeckung-rueckmeldung" disabled="" title="Alle haben sich gemeldet"/);
+    expect(html).toMatch(/<button type="button" class="zvh-fn-k"[^>]*title="Öffnet KW 51 im Plan">121 × Sicherungsposten \(SI\)<\/button>/);
+  });
+  it("AUS : le libellé d'aujourd'hui, à l'octet, et aucune tuile-bouton", () => {
     karte(false);
-    const b = abdeckungBefund({ abdeckung: { stand: "gemessen", fehlend: [], wochen: [w] } });
-    expect(b.zeilen[0]).toMatchObject({ wer: "Bedarf 192", was: "einsetzbar 0", grund: "192 Personentage fehlen" });
+    const b = abdeckungBefund({ abdeckung: ab });
+    expect(b.zeilen[0]).toMatchObject({ wer: "Bedarf 192", was: "einsetzbar 0" });
     expect(b.zahlen[0].text).toBe("Tage fehlen");
+    expect(b.zahlen.some((z) => z.los || z.liste || z.title)).toBe(false);
+    const html = renderToStaticMarkup(h(QueryClientProvider, { client: new QueryClient() }, h(PlanZwilling, { an: true, weeks: [], abdeckung: ab })));
+    expect(html).not.toContain("zvh-zahl-k");
+    expect(html).not.toContain("zvh-fn-k");
   });
 });

@@ -37,7 +37,7 @@ export function wocheSicherZaehlen(w, z) {
   w.defizitSicher = (w.defizitSicher || 0) + s;
   if (!w.funktionenSicher) w.funktionenSicher = [];
   if (s > 0) {
-    w.funktionenSicher.push({ funktion: z.funktionKurz || z.funktion, defizit: s });
+    w.funktionenSicher.push({ funktion: z.funktionKurz || z.funktion, code: z.funktion || null, defizit: s });
     w.funktionenSicher.sort((a, b) => b.defizit - a.defizit);
   }
   const d = (z && z.detail) || {};
@@ -46,6 +46,14 @@ export function wocheSicherZaehlen(w, z) {
   w.unsicherGrund = { ...(w.unsicherGrund || {}) };
   for (const x of Array.isArray(d.unsicher) ? d.unsicher : []) {
     if (x && x.grund) w.unsicherGrund[x.grund] = (w.unsicherGrund[x.grund] || 0) + (Array.isArray(x.tage) ? x.tage.length : 1);
+    // les personnes sans réponse sur leur disponibilité (« nicht erklärt ») : une entrée par personne, les jours cumulés
+    if (x && x.grund === "verfuegbarkeit_nicht_erklaert") {
+      if (!w.ohneRueckmeldung) w.ohneRueckmeldung = [];
+      const k = x.maId || `name:${x.name}`;
+      const da = w.ohneRueckmeldung.find((p) => p.k === k);
+      const tage = Array.isArray(x.tage) ? x.tage : [];
+      if (da) da.tage = [...new Set([...da.tage, ...tage])].sort(); else w.ohneRueckmeldung.push({ k, name: x.name || "", maId: x.maId || null, tage: [...new Set(tage)].sort() });
+    }
   }
   return w;
 }
