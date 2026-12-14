@@ -100,3 +100,13 @@ netz:eskalation_katalog) était en cours : à vérifier sur la carte prod.
 2e ligne allumée 06:50:47Z : business:bg_unfallanzeige_frist_1213, business:fz_tuev_sortie_1213, business:ln_kw_fehlt_alle_modi_1213,
 netz:eskalation_katalog_1213. cmp IDENTIQUE avant/après (f967c8e8…), carte = cible, 1580 ; cloches +5 min : 0.
 Plus aucun allumage en cours chez Z1. Les 13 clés oubliées trouvées par l'inventaire sont toutes allumées.
+
+## RAPPORTS DU CONCEPT (oubliés dans la 1re passation — ajoutés 07:05Z)
+Branche `z1/c-reste-1213` (tête 7da7a0a6fd), dossier `docs/z1-rapports/` :
+- `TABLEAU-FINAL-CONCEPT-1213.md` : les 397 exigences, ligne par ligne (compte final FAIT 87 · sous clé 310 · 0 · 0) ;
+- `ALLUMAGE-FINAL-1213.md` (34 rangs, ordre des clés) et `ALLUMAGE-LIGNE-PAR-LIGNE-1213.md` ;
+- `AUDITS-CORRECTIONS-1213.md` (chaque audit, chaque correction : prod / fusion / abandonnée) ;
+- `CONCEPT-11-POINTS-1213.md`, `c-reste-1213.md`, contre-audits `q1…q6-contre-audit-1213.md`, `n3-circuits-1213.md`, `mesure-1213.md`.
+Textes de référence : `docs/ZWILLING-1213/KONZEPT-ZWILLING-1213.md`, `AUFTRAG-Z1-1213.md`, `KATALOG-1213.json` (branche
+`m3/zwilling-konzept-1213`) ; audits `docs/z1-audits/konzept-A-1213.md` et `konzept-B-1213.md`.
+Réponse aux 4 questions de DOK, liste RESTE/partiel élément par élément et constat zwilling_autonomie : `travail/Z1/REPONSE-DOK-1214.md`.
