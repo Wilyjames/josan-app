@@ -12,7 +12,7 @@
 //     Zwilling ou une autre écrit l'historique d'autonomie de la ligne du catalogue.
 //  Aucun <select>, aucun champ date ; textes allemands ; refus sans mot technique. Enveloppe tb-modul[data-design].
 // ============================================================
-import { useMemo, useState } from "react";
+import { zrHotfix } from "../../../lib/hotfixAnzeige1214.js"; import { useMemo, useState } from "react";   // HOTFIX 14.12 ③
 import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { dayDate, isoDay } from "../../../lib/dates.js";
@@ -179,7 +179,7 @@ export function LeitstandAnsicht({ daten, faelle = [], heute, jetzt = new Date()
     if (onGehZu) onGehZu({ view: o.view, anker: o.anker || null });
   };
   const gewListe = Object.entries(gewichte).map(([p, g]) => ({ p, ...g })).filter((g) => g.gewicht > 0).sort((a, b) => b.gewicht - a.gewicht);
-  const ZR = ZEITRAEUME.find((z) => z.key === zeitraum) || freiZeitraum(zeitraum, heute) || ZEITRAEUME[1];
+  const ZR = zrHotfix(ZEITRAEUME.find((z) => z.key === zeitraum) || freiZeitraum(zeitraum, heute) || ZEITRAEUME[1]);   // HOTFIX 14.12 ③
 
   return (
     <section className="tb-modul zlv" data-design="ja" data-anker="zwilling.leitstand" data-zeitraum={zeitraum} aria-label={tt(LS_TITEL)}>
