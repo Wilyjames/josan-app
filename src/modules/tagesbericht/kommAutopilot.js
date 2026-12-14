@@ -11,8 +11,7 @@ export const KOMM_ARTEN = Object.freeze({
   weitergabe_glocke_erloschen: "Glocken von Weitergaben ausgeschaltet",
   quittung_erinnerung: "An Übergabe-Notiz erinnert",
   rueckgabe_erinnerung: "An Rückgabe-Notiz erinnert",
-  erinnerung_erloschen: "Erinnerungen ausgeschaltet", aufgabe_geschlossen: "Aufgaben erledigt (Punkt nicht mehr aufgetreten)",
-  chat_problem_fakt: "Problem-Meldungen an die Einsatzleitung gegeben", chat_problem_fakt_geschlossen: "Problem-Meldungen erledigt",
+  erinnerung_erloschen: "Erinnerungen ausgeschaltet",
 });
 
 const zahl = (x) => (Number.isFinite(+x) && +x > 0 ? Math.round(+x) : 0);

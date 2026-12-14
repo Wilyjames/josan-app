@@ -14,25 +14,19 @@ sauf la paie » — domaine Kommunikation & Smart (Glocken, Chat, Tagesbericht :
     → refusée tout de suite ; sinon Erinnerung à +24 Std., dernière cloche à +48 Std. (« in 24 Std. automatisch
     übernommen »), acceptée à 72 Std. ; toute réponse arrête la chaîne ; plafond 3 cloches de rappel / destinataire / jour ;
     déjà la tâche → refusée. À la décision, cloches à l'offrant et à la personne.
-  - **Quittung** (A4) : la Vertretung qui n'a pas confirmé « Gelesen und übernommen » → une relance par note et par
-    jour, dès 10:00, jours ouvrés (sous `tagesbericht:uebergabe_quittung`) ; **Rückgabe** (A5) : une relance unique aux
-    personnes qui ont remplacé, dans les 7 jours après la fenêtre (sous `tagesbericht:rueckgabe`). L'accusé et le texte
-    restent humains ; les relances s'éteignent seules.
+  - **Quittung** (A4) et **Rückgabe** (A5) : PAS de cloche à part (décision DOK 14.12, une seule main) — elles passent
+    par le rappel automatique existant du Tagesbericht (`tagesbericht_auto_glocke_1128`, 20261128430000 : même cloche
+    « Tagesbericht ausfüllen », même job 08:30 / 16:00, une cloche par personne). Sous les deux clés (et
+    `tagesbericht:uebergabe_quittung` / `tagesbericht:rueckgabe`), la cloche nomme aussi « Übergabe von <Funktion> lesen
+    und bestätigen » et « Rückgabe-Notiz für <Funktion> schreiben (bis TT.MM.) ». Corps repris à l'octet + lignes
+    « AUTO-KOMM » sans effet clés AUS ; l'inverse rend le corps de 20261128430000 à l'octet. L'accusé et le texte restent humains.
 - trace `komm_autopilot_1214_spur` (classe `system`, jamais effacée, jamais un nom) ;
 - écran `komm_autopilot_1214_heute()` (compte bureau actif) : `automatisch_heute`, par sorte, et `wartet` (les offres
   de Weitergabe encore dans le délai, pour la personne qui lit).
 
-**Lot 3** (`20261214190100_komm_autopilot_1214_lot3.sql`, additif) — `komm_autopilot_1214_lot3_ticken()` (service_role,
-job pg_cron `komm-autopilot-1214-lot3`, xx:26 et xx:56), mêmes deux clés, plus la clé d'hier de chaque source :
-  - **Koordination** (sous `koordination:befund_wiederkehr`) : une Aufgabe née d'une mesure (`auto_vorschlag`,
-    `koordination_wiederkehr`), ouverte, posée depuis 14 jours, dont le fait n'est plus revu depuis 14 jours → `erledigt`
-    (« automatisch », nachweis écrit). Réversible (Wiederöffnen). Témoin muet (aucun fait vu depuis 2 jours) → rien.
-    Les tâches confiées par une personne ne sont jamais closes. Écriture sous version (un autre appareil plus rapide → rien).
-  - **Chat** (sous `zwilling:ein_zustand_1213`, et seulement si `zwilling:q2_konzept_1213` ≠ "an" — sinon le navigateur
-    publie déjà la même règle) : « Problem melden » non lu (14 derniers jours) → un fait `zwilling_fakten`
-    (`ereignis`/`chat_problem`, règle `problem_gemeldet`, titulaire `einsatzleiter`), sans texte libre ni nom ; fermé
-    seul dès que le message est lu. Inverse : `supabase/rollback/20261214190100_komm_autopilot_1214_lot3_inverse.sql`.
-  Banc : `src/modules/tagesbericht/__tests__/komm-autopilot-1214-lot3-pglite.test.js`.
+**Lot 3 retiré** (décision DOK 14.12, après le contrôle des doublons) : la clôture automatique des Aufgaben (K1 — « Erledigt »
+est un choix de la propriétaire, eig=true) et le fait « Problem melden » côté serveur (K2 — doublon de la règle
+problem_gemeldet du navigateur) n'existent plus ; la migration 20261214190100 est supprimée (jamais posée).
 
 **Règles** (un identifiant stable par automatisme ; niveau, délai et nombres lus dans `komm_autopilot_1214_regel()`
 seulement — la console d'autonomie n'aura qu'à remplacer ce corps ; niveau 1 = Vorschlag, rien ne part seul) :
@@ -43,10 +37,8 @@ seulement — la console d'autonomie n'aura qu'à remplacer ce corps ; niveau 1 
 | `komm:glocke_erloeschen` | person | 3 | — | |
 | `komm:weitergabe_abwesend` | plan | 3 | — | |
 | `komm:weitergabe_uebernehmen` | plan | 2 | 72 Std. | cloche toutes les 24 Std., 3 / destinataire / jour |
-| `komm:quittung_erinnern` | person | 3 | — | dès 10 h, jours ouvrés |
-| `komm:rueckgabe_erinnern` | person | 3 | 168 Std. (fenêtre) | |
-| `komm:aufgabe_schliessen` | extra | 3 | 336 Std. | témoin vivant 48 Std. ; jamais Projekte / LN / LV / paie |
-| `komm:chat_problem_fakt` | extra | 3 | — | fenêtre 336 Std. |
+| `komm:quittung_erinnern` | person | 3 | — | dans le rappel du Tagesbericht (08:30 / 16:00) |
+| `komm:rueckgabe_erinnern` | person | 3 | 168 Std. (fenêtre) | dans le rappel du Tagesbericht |
 
 **AUS** (l'une des deux clés ≠ "an") : le tic rend `{"an": false}` sans rien lire ni écrire ; l'écran `{"an": false}`.
 **Paie** : rien lu, rien changé. **Inverse** : `supabase/rollback/20261214190000_komm_autopilot_1214_inverse.sql`.

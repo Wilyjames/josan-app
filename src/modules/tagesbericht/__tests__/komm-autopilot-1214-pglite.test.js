@@ -8,7 +8,8 @@
 //   ④ A2 Glocke erlischt : cloche netz:motor d'une étape close / d'un geste hinfällig retirée ; étape ouverte : gardée ;
 //      cloche d'une offre décidée retirée ; jamais une ligne effacée
 //   ⑤ A1 Vertretung : le tic appelle tagesbericht_uebergabe_glocken (sous les clés du module), sans erreur
-//   ⑤b A4 relance de la Quittung (dès 10:00, jour ouvré), A5 rappel Rückgabe ; éteintes une fois faites
+//   ⑤b A4 / A5 par le rappel automatique du Tagesbericht (même cloche « Tagesbericht ausfüllen ») : ce qui reste de
+//      l'Übergabe y est nommé, clés AN seulement ; fait → la ligne disparaît
 //   ⑥ rejeu : un second tic ne refait rien ; écran : automatisch_heute, wartet
 //   ⑦ inverse : tic neutre, trace gardée
 //  DONNÉES INVENTÉES (comptes de banc _welt.js) ; aucune personne réelle, aucune donnée de paie.
@@ -113,9 +114,8 @@ beforeAll(async () => {
     ('${T}85', $1, ((now() at time zone 'Europe/Berlin')::date) - 1, ((now() at time zone 'Europe/Berlin')::date) + 3, 'leitung'),
     ('${T}86', $2, ((now() at time zone 'Europe/Berlin')::date) - 6, ((now() at time zone 'Europe/Berlin')::date) - 2, 'leitung')`, [sub(VON), sub("qm")]);
   O.notiz = (await H.q(`insert into public.tagesbericht_uebergaben (fenster_id, funktion_id, profil_id, text) values ('${T}85', 'banc_komm2', $1, 'Banc Notiz') returning id`, [sub(VON)]))[0].id;
-  await H.q("create or replace function public.komm_autopilot_1214_stunde() returns int language sql stable set search_path = '' as $$ select 11 $$");   // banc : 11:00
-  const a4 = (await H.q(`select extract(isodow from (now() at time zone 'Europe/Berlin')::date) < 6
-    and public.tagesbericht_traeger_am('banc_komm2', (now() at time zone 'Europe/Berlin')::date) ->> 'art' = 'vertretung' r`))[0].r;
+  const a4 = (await H.q(`select public.tagesbericht_traeger_am('banc_komm2', public.tagesbericht_heute()) ->> 'art' = 'vertretung'
+    and public.tagesbericht_heute() = any (public.tagesbericht_uebergabe_tage($1, $2)) r`, [O.notiz, sub(AN)]))[0].r;
   O.a4Erwartet = !!a4;
 }, 600000);
 afterAll(async () => { if (W && W.close) await W.close(); });
@@ -128,7 +128,7 @@ describe("① le fichier", () => {
     expect(code).toContain("alter table public.komm_autopilot_1214_spur enable row level security");
     expect(code).not.toMatch(/public\.lohn|lohnsaetze|kvs:|abwesenheiten\b/i);
     for (const k of ["notifications:kv", "verlauf:kv", "tagesbericht:datenschutz", "planung:arbzg_streng", "gf:profil_v2"]) expect(code).not.toContain(k);
-    expect([...code.matchAll(/security definer set search_path = ''/g)].length).toBe([...code.matchAll(/create or replace function/g)].length);
+    expect([...code.matchAll(/security definer\s+set search_path = ''/g)].length).toBe([...code.matchAll(/create or replace function/g)].length);
     expect(INV).not.toMatch(/\b(delete|drop|truncate)\b/i);
     const kl = await H.q("select klasse from public.tabellen_klassen where tabelle = 'komm_autopilot_1214_spur'");
     expect(kl.map((r) => r.klasse)).toEqual(["system"]);
@@ -148,6 +148,7 @@ describe("② clés AUS : l'app d'aujourd'hui", () => {
       expect(await H.heute(AN)).toEqual({ an: false });
     }
     expect(await H.spur()).toBe(0);
+    expect(await H.als("service", `select public.komm_autopilot_1214_tb_zusatz('${sub("material")}', public.tagesbericht_heute()) r`)).toEqual([]);
     for (const id of [O.abwesend, O.jung, O.h47, O.h71, O.alt, O.heute, ...O.plafond]) expect(await H.status(id)).toBe("angeboten");
     expect((await H.glocke(sub(AN), O.netzZu)).zurueckgezogen_am).toBeNull();
   });
@@ -199,22 +200,25 @@ describe("③ ④ ⑤ clés AN", () => {
     expect((await H.glocke(sub(AN), `tb:wg:${O.alt}:konto:${sub(AN)}`)).zurueckgezogen_am).not.toBeNull();
     expect((await H.glocke(sub(AN), `tb:wg:${O.jung}:konto:${sub(AN)}`)).zurueckgezogen_am).toBeNull();
   });
-  it("A4 / A5 : relances, une seule fois ; l'accusé et le texte restent humains", async () => {
-    const q4 = await H.q("select count(*)::int n from public.notifications where quelle_id like 'komm:quittung:%' and empfaenger_id = $1 and zurueckgezogen_am is null", [sub(AN)]);
-    const werktag = (await H.q("select extract(isodow from (now() at time zone 'Europe/Berlin')::date) < 6 r"))[0].r;
-    expect(O.a4Erwartet).toBe(werktag);   // un jour ouvré, la fonction est bien portée par la Vertretung : la relance est due
-    expect(q4[0].n).toBe(O.a4Erwartet ? 1 : 0);
-    expect(r.erinnerungen.gelaufen).toBe(true);
-    const r5 = await H.q("select empfaenger_id from public.notifications where quelle_id like 'komm:rueckgabe:%' and zurueckgezogen_am is null");
-    expect(r5.map((x) => x.empfaenger_id)).toEqual([sub("material")]);
+  it("A4 / A5 : dans la cloche du rappel automatique ; l'accusé et le texte restent humains", async () => {
+    const glocke = (k) => H.als("service", `select public.tagesbericht_auto_glocke_1128('${sub(k)}', public.tagesbericht_heute(), false, true) r`);
+    const text = async (k) => ((await H.q("select text from public.notifications where empfaenger_id = $1 and quelle_id = 'tagesbericht:auto-erinnerung' and zurueckgezogen_am is null", [sub(k)]))[0] || {}).text || "";
+    expect(O.a4Erwartet).toBe(true);   // la fonction est portée aujourd'hui par la Vertretung et la note lui est lisible
+    expect(await glocke(AN)).toBe("gesendet");
+    expect(await text(AN)).toMatch(/Übergabe: .*Übergabe von Banc Zwei lesen und „Gelesen und übernommen“ bestätigen/);
+    expect(await glocke("material")).toBe("gesendet");
+    expect(await text("material")).toMatch(/Rückgabe-Notiz für Banc Drei schreiben \(bis \d\d\.\d\d\.\)/);
+    expect(Number((await H.q("select count(*) n from public.notifications where quelle_id like 'komm:%'"))[0].n)).toBe(0);   // aucune cloche à part
     expect(Number((await H.q("select count(*) n from public.tagesbericht_uebergabe_quittungen"))[0].n)).toBe(0);
     expect(Number((await H.q("select count(*) n from public.tagesbericht_rueckgaben"))[0].n)).toBe(0);
   });
-  it("A5 : Rückgabe écrite → la relance s'éteint", async () => {
+  it("A5 : Rückgabe écrite → la ligne disparaît (et la cloche se retire si plus rien n'est ouvert)", async () => {
     await H.q(`insert into public.tagesbericht_rueckgaben (fenster_id, funktion_id, profil_id, text) values ('${T}86', 'banc_komm3', $1, 'Banc')`, [sub("material")]);
-    const r2 = await H.als("service", "select public.komm_autopilot_1214_erinnerungen() r");
-    expect(r2.zurueckgezogen).toBeGreaterThanOrEqual(1);
-    expect(Number((await H.q("select count(*) n from public.notifications where quelle_id like 'komm:rueckgabe:%' and zurueckgezogen_am is null"))[0].n)).toBe(0);
+    expect(await H.als("service", `select public.komm_autopilot_1214_tb_zusatz('${sub("material")}', public.tagesbericht_heute()) r`)).toEqual([]);
+    const r2 = await H.als("service", `select public.tagesbericht_auto_glocke_1128('${sub("material")}', public.tagesbericht_heute(), false, true) r`);
+    expect(["zurueckgezogen", "gesendet"]).toContain(r2);
+    const t = ((await H.q("select text from public.notifications where empfaenger_id = $1 and quelle_id = 'tagesbericht:auto-erinnerung' and zurueckgezogen_am is null", [sub("material")]))[0] || {}).text || "";
+    expect(t).not.toMatch(/Rückgabe-Notiz/);
   });
   it("trace « automatisch » : raison, jamais un nom", async () => {
     const s = await H.q("select art, grund, anzahl, bezug from public.komm_autopilot_1214_spur order by id");
