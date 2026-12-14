@@ -1,3 +1,44 @@
+> RÉSUMÉ (14.12, ~10:40Z) — candidate POSE 1 = **3f1f64620a** (z1/zwilling-fusion-1213, poussée), suite entière en 4 quarts chez DOK sur adf47bcb08.
+> Contient : DOK 0b8693e6a6 (squash) + _garde + 55 m02 ; josan-katalog 0ab7d1d462 + correctif cee33ecd8e ; MA e404b39bb1 + e7bf6b4977 + correctif 3f1f64620a.
+> Hotfix-anzeige 8d41935037 versé puis RETIRÉ (revert 157b6ff399, décision DOK) : deux bancs se contredisent. Migration neuve : 20261214100000 seule (+ inverse).
+> Bancs ciblés 420 fichiers UTC ∥ Berlin verts après rejeu seul ; build vert (adresses factices, index-D44WoDXe.js) ; chaîne LAUF 4 « Rien à relancer ».
+> Prochain : POSE 2 (hotfix + F e9f152ea4f, HF-TEXTE 64a6775a23 + e30c14c4ec, cockpit5 632df8b9c5, AUTO-KOMM 6ec78bfbd3) sur le sha de la POSE 1.
+
+# FUSION — état au 14.12.2026 ~10:40Z (coordination DOK)
+
+## Candidate POSE 1 = 3f1f64620a (sur dfa3a8d662, = prod)
+| commit | contenu |
+|---|---|
+| 4f8773cc18 | squash DOK 0b8693e6a6 (projekte:dokumentation_1214, AUS) ; conflit unique vertretung-pglite (NACH : 100000 avant 110000) ; dokfix SANS le hunk ProjekteBereich (déjà 1202 lignes chez DOK) : projekt_doku_pruefen → projekt_doku_garde (corps identique au renommage près), banc ⑦ ; 55 écarts m02 « 20261214100000 » par `db-manifest-ausstehend.mjs --schreiben` (0 sans auteur) ; `db-manifest vergleich` : 0 écart |
+| 43750dcf56 | merge hotfix-anzeige 8d41935037 — **retiré** par 157b6ff399 |
+| ebb2007ab2 | merge josan-katalog 0ab7d1d462 (josan:katalog_ziel_1214, AUS) |
+| 0b0745264c | chaîne LAUF 4 + fichenIndex + WORTLAUT |
+| 3d73e905a0 / e96ae57f2e | merge MA e404b39bb1 (ma:mein_zwilling_sichtbar_1214, AUS) + chaîne + fichenIndex |
+| b640b5c4ee | merge MA e7bf6b4977 seul (pas l'inventaire ad5c59ec00) + chaîne |
+| cee33ecd8e | correctif katalog : faktenraum.js l.1280, `// …` avalait szenarioStellen → `/* … */` (j3-josan-voll, voll-handeln-1213) |
+| 157b6ff399 | revert du merge hotfix : dark-inline-styles ① exige `style={{ background: "var(--flaeche-tief)" }}` au sicht-hinweis, le banc du hotfix l.65 l'interdit ; kaskade-leiste ⑦ 482 ≠ 475 |
+| adf47bcb08 | chaîne + leser-anker-poser (ANKER-APP-A-POSER, ⑬) + WORTLAUT |
+| 3f1f64620a | correctif MA : zwillingMa/ohneLohnwort.js → maWortfilter.js (porte3 zwilling-dauer-std : aucune source Zwilling nommée « lohn ») + chaîne |
+
+## t6 (a)–(e)
+(a) aucune projekt_doku_pruefen (migration, inverse, manifeste) ; (b) corps identique au renommage près (diff vide après sed) ;
+(c) 55 m02, vergleich 0 ; (d) revoke public/anon/authenticated : table + aides fermées (an, json, garde, waechter, kein_truncate), public/anon sur les 3 RPC ;
+(e) generalprobe, projektdoku ⑦, T12 etat-cible, vertretung-pglite, b-abwesenheit-vertretung : verts UTC et Berlin (bancs ciblés).
+
+## Bancs ciblés (méthode Z1, TESTS-COMMENT-1214)
+420 fichiers (importent/nomment un fichier changé, bancs 100000, gardes de migrations, m02/vergleich, T12, generalprobe, vertretung, chaîne lauf4, MA),
+UTC ∥ Berlin, --maxWorkers=2, sur adf47bcb08 : UTC 6233 tests / 19 rouges, Berlin 6233 / 24 rouges ; rejoués SEULS (UTC et Berlin) :
+liens, p007 navigateur, t18 ×2, projekt-format-t17, ln-versand navigateur = verts seuls (charge) ; zwilling-dauer-std = vrai rouge (MA) → corrigé 3f1f64620a ;
+après correctif : 7 fichiers MA/zwilling 92/92 UTC et Berlin. Rouges sur dfa3a8d662 : aucun de ceux-ci.
+Note : parcours-015 tl-*-schirm (vus dans la tranche 1 du banc complet arrêté) = garde d'environnement (ne tournent que sous scripts/profils-1111/lanceur-sur.sh).
+Build : vert (adresses factices), dist/assets/index-D44WoDXe.js (le bundle de prod, construit avec les vraies adresses, peut porter un autre nom).
+
+## Rappels
+- Ne JAMAIS verser z1/farbe-*. Le squash 6b1059853b n'a jamais été poussé.
+- Commits sans réécriture : DOK fait rejouer seulement les fichiers changés depuis adf47bcb08.
+
+---- (état précédent, 14.12 06:40Z) ----
+
 > RÉSUMÉ (5 lignes) — sha de la branche : celui de ce commit (code = dfa3a8d662, inchangé).
 > Vérifié : dfa3a8d662 = HF-NAV versé, 2684/2684 UTC+Berlin, build vert, PORTE CONFORME.
 > DOK non versé (tête finale non déclarée) ; correctif prêt : travail/FUSION/dokfix-sur-512d848162.patch (1618/1618 ciblés).
