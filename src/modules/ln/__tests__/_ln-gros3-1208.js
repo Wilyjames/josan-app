@@ -67,10 +67,11 @@ export const PAARE_GROS3 = Object.freeze([
 ]);
 
 /** Le texte de la vue LN sans les correctifs gros-3 du 08.12 (la vue seule, ou une concaténation qui la contient). */
-export function vorGros3(s) {
+export function vorGros3(s) { s = vorAutopilot1214(s);   // Z1 AUTO-LN (14.12) : les trois fragments du LN-Autopilot d'abord
   const anzahl = PAARE_GROS3.map(([jetzt]) => s.split(jetzt).length - 1);
   if (anzahl.every((n) => n === 0)) return s;
   anzahl.forEach((n, i) => { if (n !== 1) throw new Error(`M3 gros-3 (LnManagementView.jsx) : paire ${i} trouvée ${n} fois : ${PAARE_GROS3[i][0].slice(0, 80)}`); });
   for (const [jetzt, vorher] of PAARE_GROS3) s = s.replace(jetzt, () => vorher);
   return s;
 }
+import { vorAutopilot1214 } from "./_ln-autopilot-1214.js";   // Z1 AUTO-LN (14.12) — import en bas (aucune ligne décalée)
