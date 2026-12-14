@@ -98,7 +98,7 @@ import { clean, namensSchluessel } from "./format.js";
 import { funktionsCode, funktionsKuerzel, normFunktion } from "./funktionen.js";
 import { FUNKTION_SCHEIN, qualifikationFuer } from "./planungsAssistent.js";
 import { vorschauHorizont } from "./vorschauAblauf.js";
-import { maPlanbar } from "../modules/verwaltung/logic.js";
+import { maPlanbar } from "../modules/verwaltung/logic.js"; import { hfAbdeckungAn, nurNichtGeprueft } from "./hotfixAbdeckung1214.js";
 import { abwesenheitAm, schulungAm } from "../modules/einsatzsteuerung/logic.js";
 import { gehoertZuProjekt } from "../modules/projekte/logic.js";
 
@@ -119,7 +119,7 @@ export const AUSNAHME = Object.freeze({
 /** Le motif qui n'EXCLUT pas mais qui ne compte pas non plus : le §8. */
 export const UNSICHER = Object.freeze({
   VERFUEGBARKEIT_NICHT_ERKLAERT: "verfuegbarkeit_nicht_erklaert",
-  VERFUEGBARKEIT_NICHT_GELESEN: "verfuegbarkeit_nicht_gelesen",
+  VERFUEGBARKEIT_NICHT_GELESEN: "verfuegbarkeit_nicht_gelesen", NACHWEIS_OFFEN: "nachweis_offen",
 });
 
 export const BEDARF_SPALTEN = Object.freeze([
@@ -273,7 +273,7 @@ export function bedarfsprognose({
   if (!Array.isArray(antraege)) fehlendeQuellen.push("antraege");
   if (!Array.isArray(schulungen)) fehlendeQuellen.push("schulungen");
   if (!verf || typeof verf !== "object") fehlendeQuellen.push("verf");
-  if (!sd || !Array.isArray(sd.mitarbeiter)) fehlendeQuellen.push("stammdaten");
+  if (!sd || !Array.isArray(sd.mitarbeiter) || (hfAbdeckungAn() && !sd.mitarbeiter.some(Boolean))) fehlendeQuellen.push("stammdaten"); const hfAb = hfAbdeckungAn();   // hotfix:abdeckung_1214 : un effectif vide n'est pas « lu »
 
   const stand = {
     quelle: "bedarfsprognose",
@@ -328,7 +328,7 @@ export function bedarfsprognose({
   const planbarAm = (maId, code, datum, iso) => {
     const k = `${maId}|${code}|${iso}`;
     if (planbarCache.has(k)) return planbarCache.get(k);
-    const v = maPlanbar(docsJePerson.get(maId) || [], dokumentTypen, [code], datum, sd, { maId }).planbar;   // DROITS-FUITES B2 : la personne, pour le oui / non du serveur
+    const r = maPlanbar(docsJePerson.get(maId) || [], dokumentTypen, [code], datum, sd, { maId }); const v = r.planbar || (hfAb && nurNichtGeprueft(r) ? UNSICHER.NACHWEIS_OFFEN : false);   // DROITS-FUITES B2 : la personne, pour le oui / non du serveur
     planbarCache.set(k, v);
     return v;
   };
@@ -403,7 +403,7 @@ export function bedarfsprognose({
               unsicher++; merken(unsicherListe, UNSICHER.VERFUEGBARKEIT_NICHT_ERKLAERT); continue;
             }
           }
-          kapazitaet++;
+          if (hfAb && (!Array.isArray(maDokumente) || !Array.isArray(dokumentTypen) || planbarAm(maId, code, t.datum, t.iso) === UNSICHER.NACHWEIS_OFFEN)) { unsicher++; merken(unsicherListe, UNSICHER.NACHWEIS_OFFEN); continue; } kapazitaet++;   // hotfix:abdeckung_1214 : pièce non vérifiée ou dossier non lu → unsicher, jamais 0 ni einsetzbar
           const k = maId || `name:${nk}`;
           const m = mobil.get(k) || { name: clean(ma.name), maId: maId || null, tage: [] };
           m.tage.push(t.iso);
