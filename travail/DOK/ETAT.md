@@ -1,5 +1,13 @@
 # ETAT DOK — Projekt-Dokumentation hebdomadaire (clé projekte:dokumentation_1214)
 
+## 2026-12-14T02:13Z — ÉTAPE 3b (écran « ultra premium ») POUSSÉE
+
+- Ordre propriétaire reçu : « tous tes écrans doivent être ultra premium ». Fait : bandeau bleu nuit (onglets Baustelle en pastilles dorées avec état, KW), feuille crème à en-tête (logo, statut, Zeitraum / Projekt-Nr. / Ort / Stand der Planung), 4 chiffres clés, rubriques numérotées 01–09, Personal groupé par jour, listes en cartes sur mobile, cartes de signature, pad soigné, pied collant doré, historique.
+- Branche : `dok/projektdoku-1214` = **cd7d525eaf** (poussée). Bancs écran + klassen-existieren 12/12 UTC et Berlin.
+- En cours : série complète de captures (pied collant neutralisé dans les captures recousues).
+- OÙ REPRENDRE si coupé : `node scripts/dok-1214/captures.mjs` (TMPDIR hors dépôt) → relire les PNG → commit `docs/releves/projektdoku-1214/` ; puis bancs related + design/v10/px/klassen/kontrast en UTC ET Berlin, bancs migrations globaux, RENDU.md.
+- Ordres Z1 relus 02:12Z : rien de neuf. Blocages : aucun.
+
 ## 2026-12-14T02:04Z — ÉTAPE 3 (bancs transverses + captures) EN COURS
 
 - Branche : `dok/projektdoku-1214` = **c2a71a6574** (poussée).
