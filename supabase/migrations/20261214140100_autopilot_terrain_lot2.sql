@@ -24,13 +24,16 @@
 --       semaine précédente. Ce statut INFORME (ma_checkin_status ne compte aucune heure) : rien de la Zeiterfassung
 --       ni de la paie n'est lu ou écrit (pas state:anwesen, pas zeitbefund, pas state:ist).
 --  Tous les délais et niveaux : autopilot_terrain_1214_regel (20261214140000), une ligne par geste.
+--  A5 · Feierabend : Schicht finie depuis nach_std (1 Std., fenêtre bis_std 12 Std.), « vor Ort » annoncé, pas de
+--       « Feierabend » (ma_checkin_status) → UN rappel au Mitarbeiter (Feierabend melden, Zeit eintragen). C'est le
+--       « Ist-Zeit non saisie » de la liste, SANS lire state:ist ni zeitbefund (donnée de la paie) : rappel seul.
 -- RESTE HUMAIN : remplacer la personne qui a dit « kann nicht » (Tausch / Ersatz → AUTO-PLAN), répondre au Problem.
 -- PLAFONDS : ceux du Netz, comme le lot 1 (glocken_pro_lauf, glocken_pro_empfaenger_tag, aktionen_pro_lauf).
 -- ÉCRAN : autopilot_terrain_1214_heute redéfinie : « heute_automatisch » = les gestes du jour qui ME concernent ; pour
 --  un profil qui écrit le plan (schreiben.plan), tous les gestes du domaine du jour. « wartet » inchangé.
 -- SÉCURITÉ : SECURITY DEFINER, search_path '' ; lauf B, vertretung, absagen = service_role seulement ; REVOKE public/anon. Aucun DELETE,
 --  aucune table neuve (le journal du lot 1 porte les traces : ses valeurs d'art sont déjà prévues par 140000).
--- Takt : pg_cron « autopilot-terrain-1214-b » toutes les 15 min (sans effet tant que les clés sont AUS).
+-- Takt : aucun Takt propre ; autopilot_terrain_1214_takt() (lot 1), appelé par la relance existante team_anforderung_auto_erinnern().
 -- INVERSE : supabase/rollback/20261214140100_autopilot_terrain_lot2_inverse.sql (Takt désarmé, lauf B inerte, journal gardé).
 -- =============================================================================
 
@@ -156,6 +159,7 @@ declare
   v_r3 jsonb := public.autopilot_terrain_1214_regel('terrain:meldung_eskalation');
   v_r4 jsonb := public.autopilot_terrain_1214_regel('terrain:checkin_ma');
   v_r5 jsonb := public.autopilot_terrain_1214_regel('terrain:checkin_sakra');
+  v_r6 jsonb := public.autopilot_terrain_1214_regel('terrain:feierabend_ma');
 begin
   if not public.autopilot_terrain_1214_an() then
     return jsonb_build_object('aus', true);
@@ -342,6 +346,48 @@ begin
     v_schritte := v_schritte + 1;
   end loop;
 
+  -- A5 · Schicht vorbei, « vor Ort » gemeldet, kein « Feierabend » → EIN Rappel an den Mitarbeiter (Feierabend melden,
+  --      Zeit eintragen). Liest KEINE Stunden (nicht state:ist, nicht zeitbefund), schreibt keine : nur ma_checkin_status.
+  for r in
+    select w.tag || ':' || s.block_index || ':' || s.wochentag || ':' || p.mitarbeiter_id as zref,
+           p.id as ma_profil, left(coalesce(b.name, 'Baustelle'), 120) as baustelle,
+           (s.datum + s.bis + case when s.bis <= s.von then interval '1 day' else interval '0' end) at time zone 'Europe/Berlin' as ende
+      from public.plan_wochen w
+      join public.schichten s on s.woche_id = w.id
+      join public.ma_checkin_status t on t.vor_ort_am is not null and t.feierabend_am is null
+      join public.profiles p on p.id = t.profile_id and p.role = 'mitarbeiter' and coalesce(p.aktiv, false)
+                            and t.zuweisung_ref = w.tag || ':' || s.block_index || ':' || s.wochentag || ':' || p.mitarbeiter_id
+      left join public.baustellen b on b.id = s.baustelle_id
+     where coalesce((v_r6 ->> 'stufe')::int, 1) >= 2
+       and w.deleted_at is null and s.von is not null and s.bis is not null
+       and s.datum between (p_jetzt at time zone 'Europe/Berlin')::date - 1 and (p_jetzt at time zone 'Europe/Berlin')::date
+       and s.status::text not in ('storniert', 'ausfall_bezahlt', 'ausfall_unbezahlt')
+       and (s.datum + s.bis + case when s.bis <= s.von then interval '1 day' else interval '0' end) at time zone 'Europe/Berlin'
+           <= p_jetzt - make_interval(hours => (v_r6 ->> 'nach_std')::int)
+       and (s.datum + s.bis + case when s.bis <= s.von then interval '1 day' else interval '0' end) at time zone 'Europe/Berlin'
+           > p_jetzt - make_interval(hours => (v_r6 ->> 'bis_std')::int)
+       and not exists (select 1 from public.autopilot_terrain_1214_journal j
+                        where j.art = 'feierabend_ma' and j.ref = left(w.tag || ':' || s.block_index || ':' || s.wochentag || ':' || p.mitarbeiter_id, 200))
+     order by 4, 1
+  loop
+    exit when v_schritte >= v_aktionen;
+    if v_glocken >= v_glocken_lauf
+       or (select count(*) from public.autopilot_terrain_1214_journal j where j.empfaenger = r.ma_profil and j.am >= v_tag_von) >= v_glocken_tag then
+      v_gekappt := v_gekappt + 1;
+      continue;
+    end if;
+    perform public.notification_upsert(r.ma_profil, 'ma_feierabend_erinnerung', 'info'::public.notification_prioritaet,
+      'Automatisch: Feierabend melden',
+      r.baustelle || ' · Schichtende ' || to_char(r.ende at time zone 'Europe/Berlin', 'HH24:MI') || ' Uhr · bitte „Feierabend“ melden und deine Zeit eintragen',
+      jsonb_build_object('view', 'heute'), 'auto-terrain:feierabend-ma:' || r.zref, null);
+    insert into public.autopilot_terrain_1214_journal (art, ref, empfaenger, grund, stand, am, erledigt_am)
+    values ('feierabend_ma', left(r.zref, 200), r.ma_profil,
+            'Schicht seit ' || (v_r6 ->> 'nach_std') || ' Std. vorbei, „vor Ort“ gemeldet, kein „Feierabend“ — der Mitarbeiter wurde erinnert',
+            'erledigt', p_jetzt, p_jetzt);
+    v_glocken := v_glocken + 1;
+    v_schritte := v_schritte + 1;
+  end loop;
+
   return jsonb_build_object('aus', false, 'schritte', v_schritte, 'glocken', v_glocken, 'gekappt', v_gekappt);
 end;
 $$;
@@ -383,11 +429,4 @@ $$;
 revoke all on function public.autopilot_terrain_1214_heute() from public, anon;
 grant execute on function public.autopilot_terrain_1214_heute() to authenticated;
 
--- ③ le Takt B (sans effet tant que les clés sont AUS) ---------------------------------------------------------------
-do $t$
-begin
-  if to_regprocedure('cron.schedule(text,text,text)') is not null then
-    perform cron.schedule('autopilot-terrain-1214-b', '11,26,41,56 * * * *', $job$ select public.autopilot_terrain_1214_lauf_b() $job$);
-  end if;
-end
-$t$;
+-- ③ pas de Takt propre : autopilot_terrain_1214_takt() (20261214140000 ⑦), appelé par le job existant, lance aussi ce lauf B.

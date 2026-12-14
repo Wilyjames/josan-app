@@ -22,7 +22,7 @@
 -- loi réserve à une personne, les lignes eig = true du catalogue. Aucune table de paie lue.
 -- PLAFONDS anti-spam : ceux du Netz (netz_motor_einstellungen.werte : glocken_pro_lauf, glocken_pro_empfaenger_tag,
 -- aktionen_pro_lauf), défauts 10 / 3 / 25 s'ils manquent. Destinataires : des PROFILS de l'app, une personne à la fois.
--- Takt : pg_cron « autopilot-terrain-1214 » toutes les 15 min (sans effet tant que les clés sont AUS).
+-- Takt : AUCUN Takt propre ; la relance existante team_anforderung_auto_erinnern() appelle autopilot_terrain_1214_takt() (⑦).
 -- SÉCURITÉ : SECURITY DEFINER, search_path '' ; lauf = service_role seulement ; lectures = profil actif connecté, ses lignes
 -- seulement ; REVOKE public/anon ; RLS sans politique (aucun accès direct) ; tabellen_klassen. Aucun DELETE.
 -- INVERSE : supabase/rollback/20261214140000_autopilot_terrain_inverse.sql (désarme le Takt et les fonctions, garde le journal).
@@ -40,7 +40,7 @@ grant execute on function public.autopilot_terrain_1214_an() to service_role;
 -- ② le journal du domaine (la trace « automatisch ») ---------------------------------------------------------------
 create table if not exists public.autopilot_terrain_1214_journal (
   id          bigserial primary key,
-  art         text not null check (art in ('anforderung_absender', 'anforderung_schliessen', 'meldung_eskalation', 'checkin_ma', 'checkin_sakra')),
+  art         text not null check (art in ('anforderung_absender', 'anforderung_schliessen', 'meldung_eskalation', 'checkin_ma', 'checkin_sakra', 'feierabend_ma')),
   ref         text not null check (length(ref) between 1 and 200),
   empfaenger  uuid null references public.profiles (id),
   grund       text not null check (length(grund) between 1 and 300),
@@ -87,7 +87,8 @@ returns jsonb language sql immutable security definer set search_path = '' as $$
     ('terrain:anforderung_schliessen', '{"klasse": "unumkehrbar", "stufe": 2, "still_tage": 7, "einspruch_std": 24}'::jsonb),
     ('terrain:meldung_eskalation',     '{"klasse": "plan", "stufe": 3, "nach_std": 2, "gf_nach_std": 2, "bis_std": 24}'::jsonb),
     ('terrain:checkin_ma',             '{"klasse": "person", "stufe": 3, "nach_min": 15, "bis_std": 4}'::jsonb),
-    ('terrain:checkin_sakra',          '{"klasse": "person", "stufe": 3, "nach_min": 45}'::jsonb)
+    ('terrain:checkin_sakra',          '{"klasse": "person", "stufe": 3, "nach_min": 45}'::jsonb),
+    ('terrain:feierabend_ma',          '{"klasse": "person", "stufe": 3, "nach_std": 1, "bis_std": 12}'::jsonb)
   ) v(g, r) where v.g = p_geste;
 $$;
 revoke all on function public.autopilot_terrain_1214_regel(text) from public, anon, authenticated;
@@ -280,14 +281,87 @@ $$;
 revoke all on function public.autopilot_terrain_1214_heute() from public, anon;
 grant execute on function public.autopilot_terrain_1214_heute() to authenticated;
 
--- ⑦ le Takt (sans effet tant que les clés sont AUS) -----------------------------------------------------------------
-do $t$
+-- ⑦ le Takt : PAS de Takt propre (pas de deuxième moteur, DOK 14.12). La relance qui tourne déjà toutes les 15 min
+--  (team_anforderung_auto_erinnern, le job de relance des Anforderungen, 20261108203050) appelle à sa fin
+--  autopilot_terrain_1214_takt() : les laufs du domaine, chacun dans son bloc d'exception (une erreur ici n'annule
+--  jamais les relances d'origine), { "aus": true } tant que les clés sont AUS.
+create or replace function public.autopilot_terrain_1214_takt()
+returns jsonb
+language plpgsql
+volatile
+security definer
+set search_path = ''
+as $$
+declare
+  v_out jsonb := '{}'::jsonb;
+  j jsonb;
 begin
-  if to_regprocedure('cron.schedule(text,text,text)') is not null then
-    perform cron.schedule('autopilot-terrain-1214', '4,19,34,49 * * * *', $job$ select public.autopilot_terrain_1214_lauf() $job$);
+  begin
+    j := public.autopilot_terrain_1214_lauf(now());
+    v_out := v_out || jsonb_build_object('lauf', j);
+  exception when others then
+    v_out := v_out || jsonb_build_object('lauf', 'fehler: ' || sqlerrm);
+  end;
+  if to_regprocedure('public.autopilot_terrain_1214_lauf_b(timestamp with time zone)') is not null then
+    begin
+      execute 'select public.autopilot_terrain_1214_lauf_b(now())' into j;
+      v_out := v_out || jsonb_build_object('lauf_b', j);
+    exception when others then
+      v_out := v_out || jsonb_build_object('lauf_b', 'fehler: ' || sqlerrm);
+    end;
   end if;
-end
-$t$;
+  return v_out;
+end;
+$$;
+revoke all on function public.autopilot_terrain_1214_takt() from public, anon, authenticated;
+grant execute on function public.autopilot_terrain_1214_takt() to service_role;
+
+-- La fonction du job : team_anforderung_auto_erinnern() (20261108203000, l.493-533), redéfinie À L'OCTET, avec UNE
+--  ligne de plus avant son « return » : « perform public.autopilot_terrain_1214_takt(); ». Même signature, même
+--  valeur rendue, mêmes droits ; le job et sa commande ne sont pas touchés (banc team-t2k/auto-erinnern-takt).
+--  Inverse : le corps d'origine, à l'octet (rollback).
+create or replace function public.team_anforderung_auto_erinnern()
+returns integer
+language plpgsql
+volatile
+security definer
+set search_path = ''
+as $$
+declare
+  r record;
+  v_zahl integer := 0;
+begin
+  for r in
+    update public.team_anforderung_empfaenger e set auto_vor_am = now()
+      from public.team_anforderung a
+     where a.id = e.anforderung_id and a.zurueckgezogen_am is null and e.status = 'offen' and e.auto_vor_am is null
+       and a.frist > now() and a.frist <= now() + interval '2 hours' and public.team_ma_konto(e.profil)
+    returning a.id, a.typ, a.frist, e.profil
+  loop
+    perform public.notification_upsert(r.profil, 'team_anforderung', 'wichtig'::public.notification_prioritaet,
+      'Frist läuft bald ab', public.team_anforderung_titel(r.typ) || ' · Frist ' || public.team_frist_text(r.frist),
+      jsonb_build_object('team', 'fuer_dich', 'anforderung', r.id), 'anf:' || r.id || ':vor:' || r.profil::text, null);
+    insert into public.team_anforderung_verlauf (anforderung_id, profil, aktion) values (r.id, null, 'auto_vor_frist');
+    v_zahl := v_zahl + 1;
+  end loop;
+  for r in
+    update public.team_anforderung_empfaenger e set auto_nach_am = now()
+      from public.team_anforderung a
+     where a.id = e.anforderung_id and a.zurueckgezogen_am is null and e.status = 'offen' and e.auto_nach_am is null
+       and a.frist <= now() and public.team_ma_konto(e.profil)
+    returning a.id, a.typ, a.frist, e.profil
+  loop
+    perform public.notification_upsert(r.profil, 'team_anforderung', 'wichtig'::public.notification_prioritaet,
+      'Frist abgelaufen', public.team_anforderung_titel(r.typ) || ' · Frist ' || public.team_frist_text(r.frist),
+      jsonb_build_object('team', 'fuer_dich', 'anforderung', r.id), 'anf:' || r.id || ':nach:' || r.profil::text, null);
+    insert into public.team_anforderung_verlauf (anforderung_id, profil, aktion) values (r.id, null, 'auto_nach_frist');
+    v_zahl := v_zahl + 1;
+  end loop;
+  perform public.autopilot_terrain_1214_takt();
+  return v_zahl;
+end $$;
+revoke execute on function public.team_anforderung_auto_erinnern() from public, anon, authenticated;
+grant execute on function public.team_anforderung_auto_erinnern() to service_role;
 
 comment on table public.autopilot_terrain_1214_journal is
   'AUTO-TERRAIN 14.12.2026 : Spur jedes automatischen Schritts der Mitarbeiter-App (Schlüssel autopilot:terrain_1214 + zwilling:autopilot_1214). Nur über autopilot_terrain_1214_* (SECURITY DEFINER). Kein DELETE.';

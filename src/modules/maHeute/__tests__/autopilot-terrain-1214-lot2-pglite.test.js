@@ -8,6 +8,8 @@
 //   ④ A4 : check-in « vor Ort » manquant : 15 min → le Mitarbeiter ; 45 min → le Sakra de la Schicht ; sans Sakra,
 //          l'Einsatzleitung (son profil seul) ; « vor Ort » annoncé ou Schicht stornée → rien
 //   ④b A4 : le Mitarbeiter a dit « kann nicht » pour cette Schicht (KV state:msgs ou mitteilungen) → aucun rappel
+//   ④c A5 : Schicht finie, vor Ort sans Feierabend → un rappel au Mitarbeiter (aucune heure lue)
+//   ④d le Takt : le job existant appelle autopilot_terrain_1214_takt ; aucun pg_cron propre
 //   ⑤ écran : heute_automatisch = mes gestes ; tout le domaine pour qui écrit le plan
 //   ⑥ droits : lauf B service_role seulement
 //   ⑦ inverse : lauf B { aus: true } même clés AN, journal intact
@@ -240,10 +242,45 @@ describe("④b A4 — « kann nicht » : aucun rappel", () => {
   });
 });
 
+describe("④c A5 — Feierabend nicht gemeldet", () => {
+  it("Schicht finie depuis 1 Std., vor Ort sans Feierabend → un rappel au Mitarbeiter ; Feierabend gemeldet → rien ; aucune heure lue", async () => {
+    const S8 = (await q(`insert into public.schichten (baustelle_id, datum, von, bis, typ, status, woche_id, block_index, wochentag)
+        values ($1, ((now() - interval '6 hours') at time zone 'Europe/Berlin')::date,
+                ((now() - interval '6 hours') at time zone 'Europe/Berlin')::time(0),
+                ((now() - interval '2 hours') at time zone 'Europe/Berlin')::time(0), 'Tag', 'geplant', $2, 8, 2) returning id`, [BS, WOCHE]))[0].id;
+    await q("insert into public.schicht_zeilen (schicht_id, zeilen_index, funktion, gemeldet_name, gemeldet_kv_id) values ($1, 0, 'SAS', 'Probe a', 'anna-a'), ($1, 1, 'SAS', 'Probe b', 'bernd-b')", [S8]);
+    await q(`insert into public.ma_checkin_status (profile_id, zuweisung_ref, mitarbeiter_id, vor_ort_am) values ($1, $2, 'anna-a', now() - interval '6 hours')`, [sub("ma"), ref(8, "anna-a")]);
+    await q(`insert into public.ma_checkin_status (profile_id, zuweisung_ref, mitarbeiter_id, vor_ort_am, feierabend_am) values ($1, $2, 'bernd-b', now() - interval '6 hours', now() - interval '2 hours')`, [sub("ma2"), ref(8, "bernd-b")]);
+    await laufB(um(0));
+    expect(await glocken(`auto-terrain:feierabend-ma:${ref(8, "anna-a")}`)).toEqual([{ e: sub("ma"), typ: "ma_feierabend_erinnerung", titel: "Automatisch: Feierabend melden" }]);
+    expect(await glocken(`auto-terrain:feierabend-ma:${ref(8, "bernd-b")}`)).toEqual([]);
+    await laufB(um(10));
+    expect((await glocken("auto-terrain:feierabend-ma:")).length).toBe(1);
+    await q("update public.schichten set status = 'storniert' where id = $1", [S8]);
+  });
+});
+
+describe("④d le Takt : la relance existante, pas de deuxième moteur", () => {
+  it("team_anforderung_auto_erinnern = l'original à l'octet + une ligne ; takt lance les deux laufs ; aucun pg_cron propre", async () => {
+    const t = await als("service", "select public.autopilot_terrain_1214_takt() r");
+    expect(t.lauf).toMatchObject({ aus: false });
+    expect(t.lauf_b).toMatchObject({ aus: false });
+    expect(await als("master", "select public.autopilot_terrain_1214_takt() r")).toBe("42501");
+    const ORIG = lies("supabase/migrations/20261108203000_team_anforderungen.sql").split("\n").slice(492, 533).join("\n");
+    const M140 = lies("supabase/migrations/20261214140000_autopilot_terrain.sql");
+    const ZEILE = "  perform public.autopilot_terrain_1214_takt();\n";
+    expect(M140).toContain(ORIG.replace("  return v_zahl;\n", ZEILE + "  return v_zahl;\n"));
+    expect(lies("supabase/rollback/20261214140000_autopilot_terrain_inverse.sql")).toContain(ORIG);
+    expect(M140 + MIG).not.toMatch(/cron\.schedule/);
+    // la relance d'origine marche comme avant (valeur rendue = ses propres relances)
+    expect(await als("service", "select public.team_anforderung_auto_erinnern() r")).toEqual(expect.any(Number));
+  });
+});
+
 describe("⑤ écran", () => {
   it("le Mitarbeiter voit ses gestes ; qui écrit le plan voit le domaine", async () => {
     const ma = await als("ma", "select public.autopilot_terrain_1214_heute() r");
-    expect(ma).toEqual({ heute_automatisch: 1, wartet: [], meldung_gf: { an: true, darf: false, std: 2 } });
+    expect(ma).toEqual({ heute_automatisch: 2, wartet: [], meldung_gf: { an: true, darf: false, std: 2 } });   // check-in + Feierabend
     const alle = (await q("select count(*)::int n from public.autopilot_terrain_1214_journal where stand = 'erledigt'"))[0].n;
     expect((await als("einsatzleiter", "select public.autopilot_terrain_1214_heute() r")).heute_automatisch).toBe(alle);
   });
@@ -259,9 +296,9 @@ describe("⑥ droits", () => {
 
 describe("⑥b la ligne de réglage", () => {
   it("un identifiant stable par geste ; niveau 1 (Vorschlag) : le geste ne se fait pas seul", async () => {
-    const ids = ["terrain:anforderung_absender", "terrain:anforderung_schliessen", "terrain:meldung_eskalation", "terrain:checkin_ma", "terrain:checkin_sakra"];
+    const ids = ["terrain:anforderung_absender", "terrain:anforderung_schliessen", "terrain:meldung_eskalation", "terrain:checkin_ma", "terrain:checkin_sakra", "terrain:feierabend_ma"];
     const r = await q("select g, public.autopilot_terrain_1214_regel(g) ->> 'stufe' s, public.autopilot_terrain_1214_regel(g) ->> 'klasse' k from unnest($1::text[]) g", [ids]);
-    expect(r.map((x) => [x.g, x.s, x.k])).toEqual([[ids[0], "3", "person"], [ids[1], "2", "unumkehrbar"], [ids[2], "3", "plan"], [ids[3], "3", "person"], [ids[4], "3", "person"]]);
+    expect(r.map((x) => [x.g, x.s, x.k])).toEqual([[ids[0], "3", "person"], [ids[1], "2", "unumkehrbar"], [ids[2], "3", "plan"], [ids[3], "3", "person"], [ids[4], "3", "person"], [ids[5], "3", "person"]]);
     const vorher = (await q("select pg_get_functiondef('public.autopilot_terrain_1214_regel(text)'::regprocedure) d"))[0].d;
     await W.exec(vorher.replace(`'{"klasse": "person", "stufe": 3, "nach_min": 15, "bis_std": 4}'`, `'{"klasse": "person", "stufe": 1, "nach_min": 15, "bis_std": 4}'`));
     await schicht(7, 20, [["anna-a", "SAS"]]);
