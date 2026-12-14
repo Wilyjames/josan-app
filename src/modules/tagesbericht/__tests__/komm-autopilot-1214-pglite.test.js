@@ -8,8 +8,8 @@
 //   ④ A2 Glocke erlischt : cloche netz:motor d'une étape close / d'un geste hinfällig retirée ; étape ouverte : gardée ;
 //      cloche d'une offre décidée retirée ; jamais une ligne effacée
 //   ⑤ A1 Vertretung : le tic appelle tagesbericht_uebergabe_glocken (sous les clés du module), sans erreur
-//   ⑤b A4 / A5 par le rappel automatique du Tagesbericht (même cloche « Tagesbericht ausfüllen ») : ce qui reste de
-//      l'Übergabe y est nommé, clés AN seulement ; fait → la ligne disparaît
+//   ⑤b A4 / A5 par la cloche « Übergabe offen » (komm:uebergabe-erinnerung ; tagesbericht_auto_glocke_1128 intacte) : ce
+//      qui reste de l'Übergabe y est nommé, clés AN seulement ; fait → la ligne disparaît, la cloche se retire
 //   ⑥ rejeu : un second tic ne refait rien ; écran : automatisch_heute, wartet
 //   ⑦ inverse : tic neutre, trace gardée
 //  DONNÉES INVENTÉES (comptes de banc _welt.js) ; aucune personne réelle, aucune donnée de paie.
@@ -200,25 +200,30 @@ describe("③ ④ ⑤ clés AN", () => {
     expect((await H.glocke(sub(AN), `tb:wg:${O.alt}:konto:${sub(AN)}`)).zurueckgezogen_am).not.toBeNull();
     expect((await H.glocke(sub(AN), `tb:wg:${O.jung}:konto:${sub(AN)}`)).zurueckgezogen_am).toBeNull();
   });
-  it("A4 / A5 : dans la cloche du rappel automatique ; l'accusé et le texte restent humains", async () => {
-    const glocke = (k) => H.als("service", `select public.tagesbericht_auto_glocke_1128('${sub(k)}', public.tagesbericht_heute(), false, true) r`);
-    const text = async (k) => ((await H.q("select text from public.notifications where empfaenger_id = $1 and quelle_id = 'tagesbericht:auto-erinnerung' and zurueckgezogen_am is null", [sub(k)]))[0] || {}).text || "";
+  it("A4 / A5 : la cloche « Übergabe offen » (komm:uebergabe-erinnerung) ; le rappel du Tagesbericht intact ; l'accusé et le texte restent humains", async () => {
+    const glocke = (k, senden = true) => H.als("service", `select public.komm_autopilot_1214_uebergabe_glocke('${sub(k)}', public.tagesbericht_heute(), ${senden}) r`);
+    const text = async (k, q = "komm:uebergabe-erinnerung") => ((await H.q("select text from public.notifications where empfaenger_id = $1 and quelle_id = $2 and zurueckgezogen_am is null", [sub(k), q]))[0] || {}).text || "";
     expect(O.a4Erwartet).toBe(true);   // la fonction est portée aujourd'hui par la Vertretung et la note lui est lisible
-    expect(await glocke(AN)).toBe("gesendet");
-    expect(await text(AN)).toMatch(/Übergabe: .*Übergabe von Banc Zwei lesen und „Gelesen und übernommen“ bestätigen/);
-    expect(await glocke("material")).toBe("gesendet");
+    expect(["gesendet", "unveraendert"]).toContain(await glocke(AN));   // le tic de ③ a pu la poser déjà (jour ouvré, 07–19 h)
+    expect(await text(AN)).toMatch(/^Übergabe: .*Übergabe von Banc Zwei lesen und „Gelesen und übernommen“ bestätigen/);
+    expect(await glocke(AN)).toBe("unveraendert");   // une seule cloche vivante, pas de relance tant qu'elle n'est pas lue
+    expect(["gesendet", "unveraendert"]).toContain(await glocke("material"));
     expect(await text("material")).toMatch(/Rückgabe-Notiz für Banc Drei schreiben \(bis \d\d\.\d\d\.\)/);
-    expect(Number((await H.q("select count(*) n from public.notifications where quelle_id like 'komm:%'"))[0].n)).toBe(0);   // aucune cloche à part
+    expect(Number((await H.q("select count(*) n from public.notifications where quelle_id = 'komm:uebergabe-erinnerung' and zurueckgezogen_am is null"))[0].n)).toBe(2);
+    await H.als("service", `select public.tagesbericht_auto_glocke_1128('${sub(AN)}', public.tagesbericht_heute(), false, true) r`);
+    expect(await text(AN, "tagesbericht:auto-erinnerung")).not.toMatch(/Übergabe/);   // tagesbericht_auto_glocke_1128 : le corps d'hier, rien ajouté
+    expect(MIG).not.toMatch(/function public\.tagesbericht_auto_glocke_1128/);
     expect(Number((await H.q("select count(*) n from public.tagesbericht_uebergabe_quittungen"))[0].n)).toBe(0);
     expect(Number((await H.q("select count(*) n from public.tagesbericht_rueckgaben"))[0].n)).toBe(0);
   });
-  it("A5 : Rückgabe écrite → la ligne disparaît (et la cloche se retire si plus rien n'est ouvert)", async () => {
+  it("A5 : Rückgabe écrite → la ligne disparaît et la cloche se retire (plus rien d'ouvert) ; hors heures d'envoi : rien de posé", async () => {
     await H.q(`insert into public.tagesbericht_rueckgaben (fenster_id, funktion_id, profil_id, text) values ('${T}86', 'banc_komm3', $1, 'Banc')`, [sub("material")]);
     expect(await H.als("service", `select public.komm_autopilot_1214_tb_zusatz('${sub("material")}', public.tagesbericht_heute()) r`)).toEqual([]);
-    const r2 = await H.als("service", `select public.tagesbericht_auto_glocke_1128('${sub("material")}', public.tagesbericht_heute(), false, true) r`);
-    expect(["zurueckgezogen", "gesendet"]).toContain(r2);
-    const t = ((await H.q("select text from public.notifications where empfaenger_id = $1 and quelle_id = 'tagesbericht:auto-erinnerung' and zurueckgezogen_am is null", [sub("material")]))[0] || {}).text || "";
-    expect(t).not.toMatch(/Rückgabe-Notiz/);
+    expect(await H.als("service", `select public.komm_autopilot_1214_uebergabe_glocke('${sub("material")}', public.tagesbericht_heute(), false) r`)).toBe("zurueckgezogen");
+    expect(await H.q("select 1 from public.notifications where empfaenger_id = $1 and quelle_id = 'komm:uebergabe-erinnerung' and zurueckgezogen_am is null", [sub("material")])).toEqual([]);
+    await H.q("update public.notifications set zurueckgezogen_am = now() where empfaenger_id = $1 and quelle_id = 'komm:uebergabe-erinnerung'", [sub(AN)]);
+    expect(await H.als("service", `select public.komm_autopilot_1214_uebergabe_glocke('${sub(AN)}', public.tagesbericht_heute(), false) r`)).toBe("nichts");   // la nuit : ni posée ni rallumée
+    expect(await H.als("service", `select public.komm_autopilot_1214_uebergabe_glocke('${sub(AN)}', public.tagesbericht_heute(), true) r`)).toBe("gesendet");
   });
   it("trace « automatisch » : raison, jamais un nom", async () => {
     const s = await H.q("select art, grund, anzahl, bezug from public.komm_autopilot_1214_spur order by id");

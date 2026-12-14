@@ -17,10 +17,9 @@
 //     team_anforderung_*), Anträge / Mitteilungen / Postfach → leurs écrans (`go`).
 //  Ce qui n'existe pas au serveur reste visible, vide (« gerade nicht lesbar »).
 // ============================================================
-import { bsStundenFn } from "./kommNachStunden.js";   // AUTO-KOMM (14.12) : fils de chantier par heures en jeu
 import { createElement, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"; import { faul } from "../../../components/FaulerBildschirm.jsx"; const SchwarzesBrettFaul = faul(() => import("../../anschlaege/components/SchwarzesBrett.jsx"), { still: true });   // 11.11 (P027-6) : dasselbe Modul wie App.jsx:719 — kein neuer Chunk
 import "./kommRahmen.css"; import "./teamPremium.css"; import { teamPremiumAttribute } from "./teamPremium.js"; import "./avatarProportion.css"; import { chatAvatarProportionAttribute } from "./avatarProportion.js"; import { createPortal } from "react-dom";   // la fenêtre « Gruppe umbenennen » hors du cadre (container-type : fixed y serait pris)
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { bsStundenFn } from "./kommNachStunden.js";
 import { DROLE_LABEL, DROLE_ORDER, darfSchreiben, nameSauber } from "../../../lib/roles.js"; import { rechtOderStandard } from "../../../lib/rechteSpeicher.js"; import { dispoLeser } from "../../anschlaege/logic.js"; import { schalterAn, readFromKarte } from "../../../data/backendFlag.js"; import { isSakraFn } from "../../../lib/lohn.js"; import { useTeamFotos } from "./teamFotos.js";
 import { Ic, Ro, Av, PersonAv, Tick, AbtAv, TeamFadenKopf, Ruecknahme, LeitungEntfernen, VerweisKnopf } from "./kommTeile.jsx";
 import { darfAlleEntfernen, entfernenGrund, entfernenFehlerText, entfernenErgebnisText } from "../../chat/alleEntfernen.js";   /* P3 P101 part 1 : le retrait par la direction, derrière chat:alle_entfernen_leitung */ import { KommAudioAufnahme, KommAudioBlase } from "./KommAudio.jsx"; import KommAnhang from "./KommAnhang.jsx"; import { kommAudioSender } from "./kommAudio.js"; import ZeitFeld from "../../../components/ZeitFeld.jsx";   // 09.11 APRÈS-A : Sprachnachricht + Anhang (montage seul)
@@ -515,8 +514,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
     const l = (bsLetzte[i] && Array.isArray(bsLetzte[i].data) ? bsLetzte[i].data : []).slice(-1)[0] || null;
     return { faden: f, u: bsUnread[f.id] || 0, letzte: l ? { ...l, wer: vonNameAnzeige(l.vonName, dispoProfiles) } : null };
   })), [bsKomm, bsFaeden, bsStand, bsUnread, dispoProfiles]);   // eslint-disable-line react-hooks/exhaustive-deps -- useQueries rend un tableau neuf à chaque rendu : bsStand (instants de lecture) dit s'il a changé
-  const bsStunden = useMemo(() => (bsKomm ? null : bsStundenFn(week, baustellen)), [bsKomm, week, baustellen]);   // AUTO-KOMM (14.12) : clé autopilot:komm_1214 ; AUS : null
-  const todosEcht = useMeineTodos(useMemo(() => ({ rolle: ich.drole || "", id: (aufgabenIch && aufgabenIch.kontoId) || "" }), [ich.drole, aufgabenIch]));
+  const todosEcht = useMeineTodos(useMemo(() => ({ rolle: ich.drole || "", id: (aufgabenIch && aufgabenIch.kontoId) || "" }), [ich.drole, aufgabenIch])); const bsStunden = useMemo(() => (bsKomm ? null : bsStundenFn(week, baustellen)), [bsKomm, week, baustellen]);
   // 08.11 KOMM-DESIGN-6 : dans le monde komm (DEV, ?welt=komm), les Aufgaben des images, en mémoire (kommWelt.js kommTodos) ; ailleurs, le module.
   const [kommAufg, setKommAufg] = useState(null);
   const todos = useMemo(() => kommTodos(todosEcht, bsKomm, kommAufg, setKommAufg), [todosEcht, bsKomm, kommAufg]);

@@ -6,9 +6,9 @@
 -- CLÉS : read_from["autopilot:komm_1214"] = "an" ET read_from["zwilling:autopilot_1214"] = "an" (clé maîtresse,
 -- posée par AUTO). L'une absente ou autre valeur = AUS : le tic rend {"an": false} sans rien lire ni écrire, la lecture
 -- rend {"an": false} — l'app d'aujourd'hui, bit pour bit. Les fonctions d'hier sont APPELÉES (tagesbericht_uebergabe_glocken,
--- tagesbericht_dialog_glocke, tagesbericht_dialog_glocke_weg, tagesbericht_abwesend_am, tagesbericht_themen_am) ; UN seul
--- corps existant est repris, à l'octet plus des lignes « AUTO-KOMM » sans effet clés AUS : tagesbericht_auto_glocke_1128
--- (20261128430000), pour qu'A4/A5 passent par le rappel automatique d'hier (décision DOK 14.12). Aucun deuxième moteur : le Netz reste le moteur des
+-- tagesbericht_dialog_glocke, tagesbericht_dialog_glocke_weg, tagesbericht_abwesend_am, tagesbericht_themen_am) ; AUCUN
+-- corps existant n'est redéfini (tagesbericht_auto_glocke_1128 reste intacte : relevé m02, décision DOK 14.12 soir) ; A4/A5
+-- ont leur propre cloche « Übergabe offen ». Aucun deuxième moteur : le Netz reste le moteur des
 -- Abläufe ; ce fichier ne fait que ranger les cloches qu'il laisse et lancer ce qui attendait un clic.
 -- -----------------------------------------------------------------------------
 -- CE QUE CE FICHIER POSE (additif, rejouable) :
@@ -33,10 +33,10 @@
 --     trace « automatisch » avec la raison. Plafond : 3 cloches de rappel par destinataire et par jour.
 --  ②b Les règles : chaque automatisme porte un identifiant stable (komm:<geste>) ; niveau, délai et nombres lus dans
 --     komm_autopilot_1214_regel() seulement (la future console d'autonomie n'aura qu'à remplacer ce corps).
---  ⑤b A4 (Übergabe « Gelesen und übernommen ») et A5 (Rückgabe-Notiz) PASSENT PAR le rappel automatique existant du
---     Tagesbericht (tagesbericht_auto_glocke_1128, 20261128430000 : même cloche, même job, même plafond) — décision DOK
---     14.12, une seule main. Son corps est repris à l'octet, plus des lignes marquées « AUTO-KOMM » qui ne font rien clés
---     AUS. L'accusé et le texte restent humains.
+--  ⑤b A4 (Übergabe « Gelesen und übernommen ») et A5 (Rückgabe-Notiz) : une cloche à soi, « Übergabe offen »
+--     (komm_autopilot_1214_uebergabe_glocke, quelle komm:uebergabe-erinnerung), mêmes destinataires que le rappel du
+--     Tagesbericht ; tagesbericht_auto_glocke_1128 n'est PAS touchée (décision DOK 14.12 soir). Une cloche vivante par
+--     personne, relancée au plus une fois par jour, envoyée les jours ouvrés entre 07 et 19 h. L'accusé et le texte restent humains.
 --  ⑥ public.komm_autopilot_1214_ticken() — le tic (service_role seulement), et le job pg_cron « komm-autopilot-1214 »
 --     (toutes les 30 min). Clés AUS : le job tourne et ne fait rien.
 --  ⑦ public.komm_autopilot_1214_heute() — l'écran : « Heute automatisch erledigt: n » (par sorte) et ce qui attend
@@ -310,10 +310,10 @@ $$;
 revoke all on function public.komm_autopilot_1214_weitergaben() from public, anon, authenticated;
 grant execute on function public.komm_autopilot_1214_weitergaben() to service_role;
 
--- ⑤b A4 / A5 PAR LE RAPPEL AUTOMATIQUE DU TAGESBERICHT (décision DOK 14.12, « une seule main ») -------------------------------
---  Pas de cloche à part : la cloche unique « Tagesbericht ausfüllen » (tagesbericht:auto-erinnerung, 20261128430000), son job
---  (08:30 et 16:00 les jours ouvrés, sous tagesbericht:auto_erinnerung_1128) et son plafond (UNE cloche par personne) portent
---  aussi, sous les deux clés de ce fichier, ce qui reste à faire de l'Übergabe :
+-- ⑤b A4 / A5 : LA CLOCHE « ÜBERGABE OFFEN » (décision DOK 14.12 soir : tagesbericht_auto_glocke_1128 reste intacte) ---------
+--  Une cloche à soi (komm:uebergabe-erinnerung), posée par le tic les jours ouvrés entre 07 et 19 h, UNE par personne, aux
+--  mêmes destinataires que le rappel du Tagesbericht ; elle porte, sous les deux clés de ce fichier, ce qui reste à faire de
+--  l'Übergabe :
 --  A4 komm:quittung_erinnern — la personne qui PORTE aujourd'hui une fonction par remplacement (tagesbericht_traeger_am, art
 --     vertretung), note lisible aujourd'hui (tagesbericht_uebergabe_tage), pas quittiert dans sa version en cours → une ligne
 --     « Übergabe von <Funktion> lesen und bestätigen » (sous tagesbericht:uebergabe_quittung).
@@ -321,8 +321,7 @@ grant execute on function public.komm_autopilot_1214_weitergaben() to service_ro
 --     titulaire par remplacement pendant la fenêtre (28 derniers jours au plus) et n'a pas écrit sa Rückgabe → une ligne
 --     « Rückgabe-Notiz für <Funktion> schreiben (bis TT.MM.) » (sous tagesbericht:rueckgabe).
 --  L'accusé et le texte restent humains. Fait → la ligne disparaît au passage suivant ; plus rien d'ouvert → la cloche se retire
---  (la voie d'hier). Clés AUS : komm_autopilot_1214_tb_zusatz rend '{}' et tagesbericht_auto_glocke_1128 fait exactement ce
---  qu'elle faisait (corps de 20261128430000 à l'octet, plus les lignes marquées « AUTO-KOMM »).
+--  (la voie d'hier). Clés AUS : komm_autopilot_1214_tb_zusatz rend '{}' et la cloche « Übergabe offen » ne se pose pas.
 create or replace function public.komm_autopilot_1214_tb_zusatz(p_profil uuid, p_heute date)
 returns text[] language plpgsql stable security definer set search_path = '' as $$
 declare
@@ -371,32 +370,28 @@ $$;
 revoke all on function public.komm_autopilot_1214_tb_zusatz(uuid, date) from public, anon, authenticated;
 grant execute on function public.komm_autopilot_1214_tb_zusatz(uuid, date) to service_role;
 
--- tagesbericht_auto_glocke_1128 : corps de 20261128430000 à l'octet, plus les lignes « AUTO-KOMM » (le complément ci-dessus).
-create or replace function public.tagesbericht_auto_glocke_1128(p_profil uuid, p_heute date, p_mit_heute boolean, p_senden boolean)
-returns text
-language plpgsql
-volatile
-security definer
-set search_path = ''
-as $$
+-- komm_autopilot_1214_uebergabe_glocke : UNE cloche à soi (quelle « komm:uebergabe-erinnerung »), distincte du rappel du
+-- Tagesbericht. tagesbericht_auto_glocke_1128 (20261128430000) reste INTACTE (relevé m02 des écarts anciens, décision DOK
+-- 14.12 soir : « laisse-la intacte ; passe par une fonction neuve »). Mêmes destinataires que le rappel d'hier (compte bureau
+-- ACTIF qui écrit le Tagesbericht), mêmes lignes (le complément ci-dessus). Plus rien d'ouvert → la cloche se retire.
+-- Plafond : une cloche vivante par personne ; relancée au plus une fois par jour, envoyée les jours ouvrés entre 07 et 19 h (Berlin).
+create or replace function public.komm_autopilot_1214_uebergabe_glocke(p_profil uuid, p_heute date, p_senden boolean)
+returns text language plpgsql volatile security definer set search_path = '' as $$
 declare
-  v_quelle constant text := 'tagesbericht:auto-erinnerung';
-  v_titel constant text := 'Tagesbericht ausfüllen';
+  v_quelle constant text := 'komm:uebergabe-erinnerung';
+  v_titel constant text := 'Übergabe offen';
   v_ziel constant jsonb := '{"view": "tagesbericht"}'::jsonb;
-  v_tage date[] := '{}'::date[];
+  v_zusatz text[] := '{}'::text[];
   v_text text;
   alt public.notifications;
-  v_zusatz text[] := '{}'::text[];   -- AUTO-KOMM
 begin
-  if p_profil is null then return 'nichts'; end if;
+  if p_profil is null or p_heute is null then return 'nichts'; end if;
   select * into alt from public.notifications n where n.empfaenger_id = p_profil and n.quelle_id = v_quelle;
-  -- seulement un compte bureau ACTIF qui écrit (jamais la GF, jamais un compte inactif)
   if exists (select 1 from public.profiles p where p.id = p_profil and p.role = 'disposition' and coalesce(p.aktiv, true))
      and public.tagesbericht_schreibt(p_profil) then
-    v_tage := public.tagesbericht_auto_offen_1128(p_profil, p_heute, p_mit_heute);
-    v_zusatz := public.komm_autopilot_1214_tb_zusatz(p_profil, p_heute);   -- AUTO-KOMM
+    v_zusatz := public.komm_autopilot_1214_tb_zusatz(p_profil, p_heute);
   end if;
-  if cardinality(v_tage) = 0 and cardinality(v_zusatz) = 0 then   -- AUTO-KOMM : « and cardinality(v_zusatz) = 0 »
+  if cardinality(v_zusatz) = 0 then
     if alt.id is not null and alt.zurueckgezogen_am is null then
       perform set_config('josan.intern', 'on', true);
       update public.notifications n set zurueckgezogen_am = now() where n.id = alt.id and n.zurueckgezogen_am is null;
@@ -405,16 +400,18 @@ begin
     end if;
     return 'nichts';
   end if;
-  -- les DATES seulement : jamais un texte du rapport, jamais un statut
-  if cardinality(v_tage) > 0 then   -- AUTO-KOMM
-  v_text := 'Noch offen: ' || (select string_agg(to_char(d, 'DD.MM.'), ', ' order by d) from unnest(v_tage) d)
-         || ' — bitte in „Mein Tagesbericht“ ausfüllen. Ein Status allein gilt nicht als abgegeben.';
-  end if;   -- AUTO-KOMM
-  if cardinality(v_zusatz) > 0 then   -- AUTO-KOMM : ce qui reste de l'Übergabe, dans la même cloche
-    v_text := left(coalesce(v_text || ' ', '') || 'Übergabe: ' || array_to_string(v_zusatz, '; ') || '.', 360);   -- AUTO-KOMM
-  end if;   -- AUTO-KOMM
+  v_text := left('Übergabe: ' || array_to_string(v_zusatz, '; ') || '.', 360);
+  if alt.id is not null and (alt.text = v_text or starts_with(coalesce(alt.text, ''), v_text || ' · erneut ')) and alt.titel = v_titel then
+    if alt.zurueckgezogen_am is null and alt.gelesen_am is null then
+      return 'unveraendert';   -- vivante, non lue, identique : rien
+    end if;
+    if alt.zurueckgezogen_am is null and (alt.gelesen_am at time zone 'Europe/Berlin')::date >= p_heute then
+      return 'nichts';   -- déjà lue aujourd'hui : demain, au plus tôt
+    end if;
+    v_text := v_text || ' · erneut ' || to_char(now() at time zone 'Europe/Berlin', 'DD.MM. HH24:MI');
+  end if;
   if not coalesce(p_senden, false) then
-    -- le déclencheur : ni posée ni rallumée ; une cloche vivante suit les jours encore ouverts, sans pousser
+    -- hors des heures d'envoi : ni posée ni rallumée ; une cloche vivante suit seulement ce qui reste ouvert
     if alt.id is not null and alt.zurueckgezogen_am is null and alt.text is distinct from v_text
        and not starts_with(coalesce(alt.text, ''), v_text || ' · erneut ') then
       perform set_config('josan.intern', 'on', true);
@@ -424,30 +421,46 @@ begin
     end if;
     return 'nichts';
   end if;
-  if alt.id is not null and (alt.text = v_text or starts_with(coalesce(alt.text, ''), v_text || ' · erneut ')) and alt.titel = v_titel then
-    if alt.zurueckgezogen_am is null and alt.gelesen_am is null then
-      return 'unveraendert';   -- vivante, non lue, identique : rien
-    end if;
-    v_text := v_text || ' · erneut ' || to_char(now() at time zone 'Europe/Berlin', 'DD.MM. HH24:MI');
-  end if;
   if to_regprocedure('public.notification_upsert(uuid,text,public.notification_prioritaet,text,text,jsonb,text,uuid,boolean)') is null then
     return 'fehlt';
   end if;
   perform public.notification_upsert(p_profil, 'tagesbericht_erinnerung', 'wichtig'::public.notification_prioritaet,
                                      v_titel, v_text, v_ziel, v_quelle, null, false);
-  if cardinality(v_zusatz) > 0 then   -- AUTO-KOMM : la trace « automatisch »
-    perform public.komm_autopilot_1214_spur_schreiben('quittung_erinnerung',
-      'Tagesbericht-Erinnerung: Übergabe-Notiz noch nicht bestätigt — in der täglichen Erinnerung genannt.',
-      (select count(*)::int from unnest(v_zusatz) z where z like 'Übergabe von %'), null);   -- AUTO-KOMM
-    perform public.komm_autopilot_1214_spur_schreiben('rueckgabe_erinnerung',
-      'Tagesbericht-Erinnerung: Rückgabe-Notiz fehlt — in der täglichen Erinnerung genannt.',
-      (select count(*)::int from unnest(v_zusatz) z where z like 'Rückgabe-Notiz %'), null);   -- AUTO-KOMM
-  end if;   -- AUTO-KOMM
+  perform public.komm_autopilot_1214_spur_schreiben('quittung_erinnerung',
+    'Übergabe-Notiz noch nicht bestätigt — eigene Erinnerung „Übergabe offen“.',
+    (select count(*)::int from unnest(v_zusatz) z where z like 'Übergabe von %'), null);
+  perform public.komm_autopilot_1214_spur_schreiben('rueckgabe_erinnerung',
+    'Rückgabe-Notiz fehlt — eigene Erinnerung „Übergabe offen“.',
+    (select count(*)::int from unnest(v_zusatz) z where z like 'Rückgabe-Notiz %'), null);
   return 'gesendet';
 end;
 $$;
-revoke all on function public.tagesbericht_auto_glocke_1128(uuid, date, boolean, boolean) from public, anon, authenticated;
-grant execute on function public.tagesbericht_auto_glocke_1128(uuid, date, boolean, boolean) to service_role;
+revoke all on function public.komm_autopilot_1214_uebergabe_glocke(uuid, date, boolean) from public, anon, authenticated;
+grant execute on function public.komm_autopilot_1214_uebergabe_glocke(uuid, date, boolean) to service_role;
+
+-- komm_autopilot_1214_uebergabe_glocken : le passage du tic sur les comptes bureau actifs (et ceux qui ont encore une cloche).
+create or replace function public.komm_autopilot_1214_uebergabe_glocken()
+returns jsonb language plpgsql volatile security definer set search_path = '' as $$
+declare
+  v_heute date := public.tagesbericht_heute();
+  v_senden boolean := extract(hour from now() at time zone 'Europe/Berlin') between 7 and 18
+                      and extract(isodow from now() at time zone 'Europe/Berlin') < 6;
+  v_r text;
+  v jsonb := '{}'::jsonb;
+  p record;
+begin
+  if not public.komm_autopilot_1214_an() then return '{}'::jsonb; end if;
+  for p in select x.id from public.profiles x where x.role = 'disposition' and coalesce(x.aktiv, true)
+           union
+           select n.empfaenger_id from public.notifications n where n.quelle_id = 'komm:uebergabe-erinnerung' and n.zurueckgezogen_am is null loop
+    v_r := public.komm_autopilot_1214_uebergabe_glocke(p.id, v_heute, v_senden);   -- jamais une cloche la nuit ni le week-end
+    v := v || jsonb_build_object(v_r, coalesce((v ->> v_r)::int, 0) + 1);
+  end loop;
+  return v;
+end;
+$$;
+revoke all on function public.komm_autopilot_1214_uebergabe_glocken() from public, anon, authenticated;
+grant execute on function public.komm_autopilot_1214_uebergabe_glocken() to service_role;
 
 -- ⑥ le tic -----------------------------------------------------------------------------------------------------------------
 create or replace function public.komm_autopilot_1214_ticken()
@@ -456,6 +469,7 @@ declare
   a jsonb;
   b jsonb;
   c jsonb;
+  d jsonb;
 begin
   if not public.komm_autopilot_1214_an() then
     return jsonb_build_object('an', false);
@@ -464,7 +478,8 @@ begin
   a := public.komm_autopilot_1214_weitergaben();
   b := public.komm_autopilot_1214_glocken_erloeschen();
   c := public.komm_autopilot_1214_vertretung();
-  return jsonb_build_object('an', true, 'weitergaben', a, 'glocken', b, 'vertretung', c);
+  d := public.komm_autopilot_1214_uebergabe_glocken();   -- A4/A5 : la cloche « Übergabe offen »
+  return jsonb_build_object('an', true, 'weitergaben', a, 'glocken', b, 'vertretung', c, 'uebergabe', d);
 end;
 $$;
 revoke all on function public.komm_autopilot_1214_ticken() from public, anon, authenticated;
