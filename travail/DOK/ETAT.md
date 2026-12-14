@@ -1,5 +1,15 @@
 # ETAT DOK — Projekt-Dokumentation hebdomadaire (clé projekte:dokumentation_1214)
 
+## 2026-12-14T02:25Z — ÉTAPE 3c (signer + télécharger dans l'app) POUSSÉE
+
+- Ordre propriétaire : « on doit pouvoir signer dans l'app et télécharger le PDF ». Fait : signature dans la page (bouton doré « Unterschreiben » par zone → pad, nom, fonction → « Unterschrift speichern ») ; une fois signé, « PDF herunterladen » = bouton principal doré (état « PDF wird erstellt … ») ; nom de fichier lisible `Josan_projekt-dokumentation_Wochenbericht_<Baustelle>_KW<n>-<année>_v<fassung>.pdf`.
+- Preuve navigateur (vrai événement download, fichier relu) : `%PDF`, 2 pages, 4/4 signataires (nom + fonction) dans le texte, images de signature présentes, aucun « zu ergänzen ».
+- Aussi : premium sur tous formats (page centrée 80rem sur 2560, Baustellen et méta 2 × 2 sur tablette, pad sans double cadre).
+- Branche : `dok/projektdoku-1214` = **de92bf0a1d** (poussée). Bancs DOK 21/21 UTC + 21/21 Berlin ; bancs migrations globaux UTC 758/758.
+- En cours : série complète de captures ; bancs migrations globaux en Europe/Berlin.
+- OÙ REPRENDRE si coupé : `node scripts/dok-1214/captures.mjs` (TMPDIR hors dépôt) → relire → commit `docs/releves/projektdoku-1214/` ; `global.sh Europe/Berlin` ; `baenke.sh` UTC + Berlin (related + design/v10/px/klassen/kontrast, SEUL — les bancs v10 à port se gênent avec vite) ; RENDU.md.
+- Ordres Z1 relus 02:25Z : rien de neuf. Blocages : aucun.
+
 ## 2026-12-14T02:13Z — ÉTAPE 3b (écran « ultra premium ») POUSSÉE
 
 - Ordre propriétaire reçu : « tous tes écrans doivent être ultra premium ». Fait : bandeau bleu nuit (onglets Baustelle en pastilles dorées avec état, KW), feuille crème à en-tête (logo, statut, Zeitraum / Projekt-Nr. / Ort / Stand der Planung), 4 chiffres clés, rubriques numérotées 01–09, Personal groupé par jour, listes en cartes sur mobile, cartes de signature, pad soigné, pied collant doré, historique.
