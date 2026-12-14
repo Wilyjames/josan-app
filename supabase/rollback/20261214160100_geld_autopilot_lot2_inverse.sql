@@ -4,6 +4,7 @@
 -- RESTE avec ses lignes ; la contrainte élargie de geld_autopilot_verlauf.art reste (des lignes du Verlauf portent déjà
 -- les gestes neufs : la resserrer exigerait un effacement). Les Vorschläge déjà pris restent pris (comme un clic d'hier) ;
 -- les autres reviennent au clic. Aucun DELETE.
+-- ORDRE : celui-ci AVANT l'inverse du lot 1 (20261214160000_geld_autopilot_lexoffice_inverse.sql).
 -- =============================================================================
 do $job$
 begin

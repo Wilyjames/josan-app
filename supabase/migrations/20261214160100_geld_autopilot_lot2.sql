@@ -34,7 +34,7 @@
 -- RESTE HUMAIN : choisir une Baustelle à la main, aufheben, Kosten ablehnen/manuell, un Leistungszeitraum CHANGÉ ou
 --  défait (motif obligatoire) ; tout coût de catégorie Lohn (exclu par l'exécuteur) ; la paie (rien lu, rien changé).
 -- Aucun DELETE. Aucune clé allumée.
--- INVERSE : supabase/rollback/20261214160100_geld_autopilot_lot2_inverse.sql (retire job et fonctions ; table et lignes
+-- INVERSE : supabase/rollback/20261214160100_geld_autopilot_lot2_inverse.sql, à jouer AVANT celui du lot 1 (retire job et fonctions ; table et lignes
 --  restent ; la contrainte élargie reste, des lignes du Verlauf portant déjà les gestes neufs).
 -- BANC : src/__tests__/auto-geld-1214/geld-autopilot-lot2-pglite.test.js
 -- =============================================================================
