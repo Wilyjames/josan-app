@@ -20,6 +20,7 @@
 // ============================================================
 import { useEffect, useMemo, useState } from "react"; import { entferntWiederAn, entferntGlockenLesen } from "../entferntWieder.js";   // CONF2-3 (21.11) : einsatzsteuerung:entfernt_wieder_senden_1121 (AUS : rien n'est lu)
 import { tt } from "../../../i18n.js";
+import AutopilotPlanKarte from "../../autopilotPlanung/AutopilotPlanKarte.jsx";   // AUTO-PLAN (14.12) : la carte de l'autopilote (AUS : rien)
 import { DispoFalte } from "./DispoFalten.jsx"; import ImpaktVorschau from "../../zwillingRegler/etape5/ImpaktVorschau.jsx"; import { planGesendetMelden } from "../../zwillingZustand/planAenderung.js"; import Mitgezogen from "../../zwillingRegler/q3/Mitgezogen.jsx"; import { sendungMelden } from "../../zwillingRegler/q3/mitgezogenStand.js";   // Z1 5b (13.12) : aperçu d'impact, clé zwilling:modul_band_1213 ; correctif 13.12 : la Planänderung part avec le plan (zwilling:ein_zustand_1213, AUS : rien) · Q3 G5 (13.12) : « Mit dem Plan mitgezogen » après l'envoi (clé zwilling:q3_konzept_1213, AUS : rien)
 import { planAnAlleSenden, planSendenLage, versandUnvollstaendig, waSicht, letzterVersand, versandWort } from "../planSenden.js";
 import { useWaOhne } from "../useWaOhne.js"; import { maeClientAn } from "../../bestaetigung/maeClient.js";
@@ -152,6 +153,6 @@ export default function PlanSendenZeile({ data, week, wi, hinweise, drole, toast
             freigabenStand: pruefung })   // tour 6 (M1') : le clic suit l'état de lecture de la ligne
             .then((ok) => { if (ok === true) sendungMelden(week, lage.einsaetze); return ok; }).then((ok) => { if (ok === true) planGesendetMelden(week, lage.zuSenden); return ok; }).catch((e) => toast(e && e.message ? e.message : String(e), "err")); }}>
           {schonGesendet ? tt("Nicht gesendete Schichten senden") : tt("Plan an alle senden")} ({n}){sendenHinweisAn() && <> <span className="plansend-h">{tt("Planen ist still — senden ist dein Klick")}</span></>}</button>}
-      </div>{n > 0 && <ImpaktVorschau geste="plan_senden" lage={lage} />}<Mitgezogen weekTag={week.tag} />{/* Z1 5b (13.12) : aperçu d'impact avant l'envoi — clé zwilling:modul_band_1213 (AUS : rien) */}
+      </div>{n > 0 && <ImpaktVorschau geste="plan_senden" lage={lage} />}<Mitgezogen weekTag={week.tag} /><AutopilotPlanKarte />{/* AUTO-PLAN (14.12) : « Heute automatisch erledigt » — autopilot:planung_1214 + zwilling:autopilot_1214 (AUS : rien rendu, rien lu) */}{/* Z1 5b (13.12) : aperçu d'impact avant l'envoi — clé zwilling:modul_band_1213 (AUS : rien) */}
     </DispoFalte>);
 }
