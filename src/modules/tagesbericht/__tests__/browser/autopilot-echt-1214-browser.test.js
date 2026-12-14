@@ -42,7 +42,7 @@ const lesen = (page) => page.evaluate(() => {
   const n = (s) => document.querySelectorAll(s).length;
   const t = document.querySelector(".app-bg");
   return { schrift: document.getElementById("root").dataset.schrift, familie: getComputedStyle(document.querySelector(".content") || document.body).fontFamily,
-    karte: n("[data-cockpit='autopilot']"), selbst: n("[data-anker='zwilling.selbststaendigkeit']"), bereiche: n(".zsw-bereich"),
+    karte: n("[data-cockpit='autopilot']"), selbst: n("[data-anker='zwilling.selbststaendigkeit']"), bereiche: n(".zsw-bereich[data-bereich]"), zusatz: n(".zsw-bereich[data-zusatz]"),
     titel: n("[data-anker='mein-zwilling.nur-titel']"), text: t ? t.innerText : "", scroll: document.documentElement.scrollWidth - document.documentElement.clientWidth };
 });
 
