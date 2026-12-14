@@ -5,27 +5,79 @@
 --
 -- CE QUI DEVIENT AUTOMATIQUE — chaque geste laisse une ligne « automatisch » au journal du lot 1, avec sa raison :
 --  A3 · « Kann nicht (Absage) » et « Problem melden » : sous les clés, le client ne sonne plus que UN profil
---       (l'Einsatzleiter, src/modules/maHeute/autopilotTerrain.js). Si la Meldung reste ungelesen 2 Std. chez TOUS ceux
---       qui l'ont reçue, elle monte d'un cran, au profil Geschäftsführung (chefin) seulement — chaque compte de ce profil
---       qui ne l'avait pas encore, une fois. Réversible (une cloche) → tout de suite. Meldungen de plus de 24 h ignorées
---       (aucune vague sur l'historique à l'allumage). Le Notfall n'est pas touché (il sonne déjà tout le monde + Sakra).
---  A4 · Check-in « vor Ort » manquant : Schicht du plan (tables plan_wochen / schichten / schicht_zeilen, PAS une clé
---       KV), commencée depuis 15 min, ni stornée ni Ausfall, le Mitarbeiter a un compte et n'a pas annoncé « vor Ort »
---       (ma_checkin_status, même référence « <semaine>:<bloc>:<jour>:<maId> » que ma_status_melden) → une cloche au
---       Mitarbeiter lui-même, une fois. Après 45 min toujours rien → une cloche au Sakra de la même Schicht
---       (ist_sakra_funktion, compte actif, pas lui-même) ; sans Sakra joignable, à l'Einsatzleiter. Schichten de plus de
---       4 h : laissées (le Feierabend approche, l'Einsatzleitung voit la liste de statuts).
---       Ce statut INFORME (ma_checkin_status ne compte aucune heure) : rien de la Zeiterfassung ni de la paie n'est lu
---       ou écrit (pas state:anwesen, pas zeitbefund, pas state:ist).
+--       (l'Einsatzleiter, src/modules/maHeute/autopilotTerrain.js). Si la Meldung reste ungelesen (Regel nach_std, 2 Std.)
+--       chez TOUS ceux qui l'ont reçue, elle monte (concept §10 règle 11) : d'abord à la VERTRETUNG de l'Einsatzleiter
+--       s'il est absent ce jour (zwilling_vertretung + zwilling_profil_abwesend), puis gf_nach_std (2 Std.) plus tard,
+--       ou d'emblée sans Vertretung, au profil Geschäftsführung (chefin). Comptes du PROFIL seulement
+--       (zwilling_verteil_konten) : jamais un master hors profil. Lue là où elle est montée : elle s'arrête. Meldungen
+--       de plus de bis_std (24 h) ignorées (aucune vague sur l'historique). Le Notfall n'est pas touché.
+--  A4 · Check-in « vor Ort » manquant : Schicht du plan (tables plan_wochen / schichten / schicht_zeilen),
+--       commencée depuis nach_min (15 min), ni stornée ni Ausfall, le Mitarbeiter a un compte et n'a pas annoncé
+--       « vor Ort » (ma_checkin_status, même référence « <semaine>:<bloc>:<jour>:<maId> » que ma_status_melden) → une
+--       cloche au Mitarbeiter lui-même, une fois. Après 45 min toujours rien → une cloche au Sakra de la même Schicht
+--       (ist_sakra_funktion, compte actif, pas lui-même) ; sans Sakra joignable, au profil Einsatzleiter (ou à sa
+--       Vertretung s'il est absent). Schichten de plus de bis_std (4 h) : laissées.
+--       QUI A DIT « KANN NICHT » POUR CETTE SCHICHT ne reçoit rien et ne fait sonner personne : les Absagen sont lues
+--       par la voie où planGesten.kannNicht les écrit (KV state:msgs, en LECTURE seule) et dans mitteilungen ; une
+--       Absage vaut pour la Schicht si elle porte sa date (TT.MM.JJ ou TT/MM/JJ), ou, sans date, sa Baustelle dans la
+--       semaine précédente. Ce statut INFORME (ma_checkin_status ne compte aucune heure) : rien de la Zeiterfassung
+--       ni de la paie n'est lu ou écrit (pas state:anwesen, pas zeitbefund, pas state:ist).
+--  Tous les délais et niveaux : autopilot_terrain_1214_regel (20261214140000), une ligne par geste.
 -- RESTE HUMAIN : remplacer la personne qui a dit « kann nicht » (Tausch / Ersatz → AUTO-PLAN), répondre au Problem.
 -- PLAFONDS : ceux du Netz, comme le lot 1 (glocken_pro_lauf, glocken_pro_empfaenger_tag, aktionen_pro_lauf).
 -- ÉCRAN : autopilot_terrain_1214_heute redéfinie : « heute_automatisch » = les gestes du jour qui ME concernent ; pour
 --  un profil qui écrit le plan (schreiben.plan), tous les gestes du domaine du jour. « wartet » inchangé.
--- SÉCURITÉ : SECURITY DEFINER, search_path '' ; lauf B = service_role seulement ; REVOKE public/anon. Aucun DELETE,
+-- SÉCURITÉ : SECURITY DEFINER, search_path '' ; lauf B, vertretung, absagen = service_role seulement ; REVOKE public/anon. Aucun DELETE,
 --  aucune table neuve (le journal du lot 1 porte les traces : ses valeurs d'art sont déjà prévues par 140000).
 -- Takt : pg_cron « autopilot-terrain-1214-b » toutes les 15 min (sans effet tant que les clés sont AUS).
 -- INVERSE : supabase/rollback/20261214140100_autopilot_terrain_lot2_inverse.sql (Takt désarmé, lauf B inerte, journal gardé).
 -- =============================================================================
+
+-- ⓪ deux lectures d'aide (service_role) ---------------------------------------------------------------------------
+-- La Vertretung d'un profil CE JOUR : le profil n'a aucun compte présent (zwilling_profil_abwesend) et une Vertretung est
+-- posée (zwilling_vertretung) → ce profil ; sinon null.
+create or replace function public.autopilot_terrain_1214_vertretung(p_profil text, p_tag date)
+returns text language sql stable security definer set search_path = '' as $$
+  select v.vertretung from public.zwilling_vertretung v
+   where v.profil = p_profil and v.vertretung is not null and public.zwilling_profil_abwesend(p_profil, p_tag);
+$$;
+revoke all on function public.autopilot_terrain_1214_vertretung(text, date) from public, anon, authenticated;
+grant execute on function public.autopilot_terrain_1214_vertretung(text, date) to service_role;
+
+-- Les Absagen des Mitarbeiter depuis p_seit, par la voie même où « Kann nicht » les écrit (planGesten.kannNicht →
+-- setMsgs → KV state:msgs : { maId, from: "ma", text: "✋ ABSAGE · <Baustelle> · <Tag> <TT.MM.JJ>: …", ts }) et leur
+-- copie éventuelle dans mitteilungen. Rend [{ ma, ts, text }]. Une valeur KV illisible : ignorée (jamais d'erreur).
+create or replace function public.autopilot_terrain_1214_absagen(p_seit timestamptz)
+returns jsonb language plpgsql stable security definer set search_path = '' as $$
+declare
+  v jsonb;
+  v_out jsonb := '[]'::jsonb;
+begin
+  begin
+    select s.value::jsonb into v from public.app_state s where s.key = 'state:msgs';
+  exception when others then
+    v := null;
+  end;
+  if jsonb_typeof(v) = 'array' then
+    select coalesce(jsonb_agg(jsonb_build_object('ma', e ->> 'maId', 'ts', e ->> 'ts', 'text', e ->> 'text')), '[]'::jsonb) into v_out
+      from jsonb_array_elements(v) e
+     where jsonb_typeof(e) = 'object' and e ->> 'from' = 'ma' and nullif(e ->> 'maId', '') is not null
+       and (e ->> 'text') like '✋ ABSAGE%'
+       and (e ->> 'ts') ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}T'
+       and (e ->> 'ts')::timestamptz >= p_seit;
+  end if;
+  if to_regclass('public.mitteilungen') is not null then
+    select v_out || coalesce(jsonb_agg(jsonb_build_object('ma', m.mitarbeiter_source_id, 'ts', m.gesendet_am, 'text', m.text)), '[]'::jsonb)
+      into v_out
+      from public.mitteilungen m
+     where m.richtung::text = 'ma' and m.text like '✋ ABSAGE%' and m.gesendet_am >= p_seit
+       and nullif(m.mitarbeiter_source_id, '') is not null;
+  end if;
+  return v_out;
+end;
+$$;
+revoke all on function public.autopilot_terrain_1214_absagen(timestamptz) from public, anon, authenticated;
+grant execute on function public.autopilot_terrain_1214_absagen(timestamptz) to service_role;
 
 -- ① le lauf B (service_role, Takt 15 min) -------------------------------------------------------------------------
 create or replace function public.autopilot_terrain_1214_lauf_b(p_jetzt timestamptz default now())
@@ -47,6 +99,9 @@ declare
   v_emp uuid;
   v_empf uuid[];
   v_ziel text;
+  v_stufe text;
+  v_vertretung text;
+  v_absagen jsonb;
   v_r3 jsonb := public.autopilot_terrain_1214_regel('terrain:meldung_eskalation');
   v_r4 jsonb := public.autopilot_terrain_1214_regel('terrain:checkin_ma');
   v_r5 jsonb := public.autopilot_terrain_1214_regel('terrain:checkin_sakra');
@@ -59,7 +114,9 @@ begin
   v_aktionen := public.autopilot_terrain_1214_grenze('aktionen_pro_lauf', 25);
   v_tag_von := ((p_jetzt at time zone 'Europe/Berlin')::date)::timestamp at time zone 'Europe/Berlin';
 
-  -- A3 · Absage / Problem seit 2 Std. bei allen ungelesen → eine Stufe höher (Geschäftsführung), einmal ---------------
+  -- A3 · Absage / Problem ungelesen (Regel nach_std) → d'abord la VERTRETUNG de l'Einsatzleiter s'il est absent
+  --      aujourd'hui (zwilling_vertretung) ; puis, après gf_nach_std de plus (ou d'emblée sans Vertretung),
+  --      la Geschäftsführung. Comptes du PROFIL seulement (zwilling_verteil_konten : jamais un master hors profil).
   for r in
     select m.msg, min(m.created_at) as am, min(m.typ) as typ, min(m.text) as text
       from (select substring(n.quelle_id from '^ma-meldung:(.+):dispo:[a-z_]+$') as msg, n.created_at, n.typ, n.text, n.gelesen_am
@@ -72,17 +129,42 @@ begin
        and coalesce((v_r3 ->> 'stufe')::int, 1) >= 2
        and min(m.created_at) <= p_jetzt - make_interval(hours => (v_r3 ->> 'nach_std')::int)
        and min(m.created_at) > p_jetzt - make_interval(hours => (v_r3 ->> 'bis_std')::int)
+       and not exists (select 1 from public.notifications x   -- weitergeleitet und dort gelesen : erledigt
+                        where x.quelle_id = 'auto-terrain:meldung:' || m.msg and x.gelesen_am is not null)
      order by min(m.created_at), m.msg
   loop
     exit when v_schritte >= v_aktionen;
+    v_vertretung := public.autopilot_terrain_1214_vertretung('einsatzleiter', (p_jetzt at time zone 'Europe/Berlin')::date);
+    v_stufe := null;
+    if v_vertretung is not null
+       and not exists (select 1 from public.autopilot_terrain_1214_journal j   -- une étape franchie ne se rejoue pas,
+                        where j.art = 'meldung_eskalation'                       -- et jamais la Vertretung après la GF
+                          and (j.ref like left(r.msg, 120) || '@vertretung@%' or j.ref like left(r.msg, 120) || '@gf@%')) then
+      v_stufe := 'vertretung';
+      v_empf := public.zwilling_verteil_konten(v_vertretung);
+    elsif v_vertretung is null
+       or r.am <= p_jetzt - make_interval(hours => (v_r3 ->> 'nach_std')::int + (v_r3 ->> 'gf_nach_std')::int) then
+      v_stufe := 'gf';
+      v_empf := public.zwilling_verteil_konten('chefin');
+    end if;
+    if v_stufe is null then
+      continue;   -- die Vertretung hat sie, die Frist bis zur Geschäftsführung läuft noch
+    end if;
     select coalesce(array_agg(e.id order by e.id), '{}') into v_empf
-      from (select distinct g as id from public.glocke_empfaenger('dispo:chefin') g) e
+      from (select distinct x as id from unnest(coalesce(v_empf, '{}'::uuid[])) x) e
      where not exists (select 1 from public.notifications x
-                        where x.empfaenger_id = e.id and x.quelle_id like 'ma-meldung:' || r.msg || ':%')
+                        where x.empfaenger_id = e.id
+                          and (x.quelle_id like 'ma-meldung:' || r.msg || ':%' or x.quelle_id = 'auto-terrain:meldung:' || r.msg))
        and not exists (select 1 from public.autopilot_terrain_1214_journal j
-                        where j.art = 'meldung_eskalation' and j.ref = left(r.msg || '@' || e.id::text, 200));
+                        where j.art = 'meldung_eskalation' and j.ref = left(r.msg, 120) || '@' || v_stufe || '@' || e.id::text);
     if cardinality(v_empf) = 0 then
-      continue;   -- tout le profil l'a déjà (ou l'a reçue de nous) : rien à monter
+      if v_stufe = 'vertretung' then   -- die Vertretung hat sie schon : die Stufe gilt als getan
+        insert into public.autopilot_terrain_1214_journal (art, ref, empfaenger, grund, stand, am, erledigt_am)
+        values ('meldung_eskalation', left(r.msg, 120) || '@vertretung@-', null,
+                'Die Vertretung der Einsatzleitung hatte die Meldung schon', 'hinfaellig', p_jetzt, p_jetzt)
+        on conflict (art, ref) do nothing;
+      end if;
+      continue;
     end if;
     if v_glocken + cardinality(v_empf) > v_glocken_lauf then
       v_gekappt := v_gekappt + 1;
@@ -99,9 +181,10 @@ begin
         left('Seit über ' || (v_r3 ->> 'nach_std') || ' Std. ungelesen bei der Einsatzleitung · ' || coalesce(r.text, ''), 500),
         jsonb_build_object('view', 'msgs'), 'auto-terrain:meldung:' || r.msg, null);
       insert into public.autopilot_terrain_1214_journal (art, ref, empfaenger, grund, stand, am, erledigt_am)
-      values ('meldung_eskalation', left(r.msg || '@' || v_emp::text, 200), v_emp,
+      values ('meldung_eskalation', left(r.msg, 120) || '@' || v_stufe || '@' || v_emp::text, v_emp,
               case when r.typ = 'ma_absage' then 'Absage' else 'Problem-Meldung' end
-                || ' seit über ' || (v_r3 ->> 'nach_std') || ' Std. ungelesen bei der Einsatzleitung — an die Geschäftsführung weitergeleitet',
+                || ' ungelesen bei der Einsatzleitung — '
+                || case when v_stufe = 'vertretung' then 'an ihre Vertretung weitergeleitet' else 'an die Geschäftsführung weitergeleitet' end,
               'erledigt', p_jetzt, p_jetzt);
       v_glocken := v_glocken + 1;
     end loop;
@@ -109,6 +192,8 @@ begin
   end loop;
 
   -- A4 · Check-in « vor Ort » fehlt : 15 min → der Mitarbeiter ; 45 min → der Sakra der Schicht (sonst Einsatzleitung)
+  --      Wer für diese Schicht « kann nicht » gesagt hat (Absage, KV state:msgs oder mitteilungen), bekommt NICHTS.
+  v_absagen := public.autopilot_terrain_1214_absagen(p_jetzt - interval '14 days');
   for r in
     select w.tag || ':' || s.block_index || ':' || s.wochentag || ':' || p.mitarbeiter_id as zref,
            p.id as ma_profil, s.id as schicht, coalesce(nullif(btrim(sz.gemeldet_name), ''), 'Mitarbeiter') as name,
@@ -132,6 +217,13 @@ begin
                         where t.profile_id = p.id
                           and t.zuweisung_ref = w.tag || ':' || s.block_index || ':' || s.wochentag || ':' || p.mitarbeiter_id
                           and t.vor_ort_am is not null)
+       and not exists (select 1 from jsonb_array_elements(v_absagen) a
+                        where a ->> 'ma' = p.mitarbeiter_id
+                          and (position(to_char(s.datum, 'DD.MM.YY') in a ->> 'text') > 0
+                               or position(to_char(s.datum, 'DD/MM/YY') in a ->> 'text') > 0
+                               or ((a ->> 'text') !~ '[0-9]{2}[./][0-9]{2}[./][0-9]{2}'   -- Absage ohne Datum : Baustelle + Woche
+                                   and b.name is not null and position(b.name in a ->> 'text') > 0
+                                   and (a ->> 'ts')::timestamptz >= (s.datum - 7)::timestamp at time zone 'Europe/Berlin')))
      order by 6, 1
   loop
     exit when v_schritte >= v_aktionen;
@@ -164,7 +256,8 @@ begin
      where z.schicht_id = r.schicht and public.ist_sakra_funktion(z.funktion) and sp.id <> r.ma_profil;
     v_ziel := 'sakra';
     if cardinality(v_empf) = 0 then
-      select coalesce(array_agg(distinct g), '{}') into v_empf from public.glocke_empfaenger('dispo:einsatzleiter') g;
+      v_empf := public.zwilling_verteil_konten(coalesce(
+                  public.autopilot_terrain_1214_vertretung('einsatzleiter', (p_jetzt at time zone 'Europe/Berlin')::date), 'einsatzleiter'));
       v_ziel := 'einsatzleitung';
     end if;
     select coalesce(array_agg(x), '{}') into v_empf from unnest(v_empf) x

@@ -73,7 +73,7 @@ describe("① le fichier", () => {
     const k = await q("select klasse from public.tabellen_klassen where tabelle = 'autopilot_terrain_1214_journal'");
     expect(k).toEqual([{ klasse: "system" }]);
     const sd = await q(`select proname, prosecdef, proconfig from pg_proc where proname like 'autopilot_terrain_1214_%' order by 1`);
-    expect(sd.length).toBe(7);
+    expect(sd.length).toBe(9);
     for (const f of sd) { expect(f.prosecdef).toBe(true); expect(f.proconfig).toEqual(['search_path=""']); }
   });
 });

@@ -85,7 +85,7 @@ returns jsonb language sql immutable security definer set search_path = '' as $$
   select v.r from (values
     ('terrain:anforderung_absender',   '{"klasse": "person", "stufe": 3, "nach_std": 24, "bis_tage": 7}'::jsonb),
     ('terrain:anforderung_schliessen', '{"klasse": "unumkehrbar", "stufe": 2, "still_tage": 7, "einspruch_std": 24}'::jsonb),
-    ('terrain:meldung_eskalation',     '{"klasse": "plan", "stufe": 3, "nach_std": 2, "bis_std": 24}'::jsonb),
+    ('terrain:meldung_eskalation',     '{"klasse": "plan", "stufe": 3, "nach_std": 2, "gf_nach_std": 2, "bis_std": 24}'::jsonb),
     ('terrain:checkin_ma',             '{"klasse": "person", "stufe": 3, "nach_min": 15, "bis_std": 4}'::jsonb),
     ('terrain:checkin_sakra',          '{"klasse": "person", "stufe": 3, "nach_min": 45}'::jsonb)
   ) v(g, r) where v.g = p_geste;

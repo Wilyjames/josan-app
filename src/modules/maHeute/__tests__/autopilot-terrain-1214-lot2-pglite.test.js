@@ -2,10 +2,12 @@
 //  AUTO-TERRAIN lot 2 (14.12.2026) — 20261214140100_autopilot_terrain_lot2, sur l'arbre ENTIER des migrations (PGlite).
 //   ① le fichier : additif, aucune table neuve, aucune paie ni Zeiterfassung lue, inverse sans effacement
 //   ② clés AUS (aucune, une seule) : lauf B { aus: true }, rien écrit
-//   ③ A3 : Absage ungelesen 2 Std. → le profil Geschäftsführung seul (les comptes qui ne l'avaient pas), une fois ;
+//   ③ A3 : Absage ungelesen 2 Std. → le profil Geschäftsführung seul (ses comptes, jamais un master hors profil), une fois ;
 //          lue, trop jeune ou trop vieille (> 24 h) → rien ; le Notfall jamais
+//   ③b A3 : Einsatzleiter absent avec Vertretung → d'abord la Vertretung, la Geschäftsführung 2 Std. plus tard
 //   ④ A4 : check-in « vor Ort » manquant : 15 min → le Mitarbeiter ; 45 min → le Sakra de la Schicht ; sans Sakra,
-//          l'Einsatzleitung ; « vor Ort » annoncé ou Schicht stornée → rien
+//          l'Einsatzleitung (son profil seul) ; « vor Ort » annoncé ou Schicht stornée → rien
+//   ④b A4 : le Mitarbeiter a dit « kann nicht » pour cette Schicht (KV state:msgs ou mitteilungen) → aucun rappel
 //   ⑤ écran : heute_automatisch = mes gestes ; tout le domaine pour qui écrit le plan
 //   ⑥ droits : lauf B service_role seulement
 //   ⑦ inverse : lauf B { aus: true } même clés AN, journal intact
@@ -90,7 +92,10 @@ describe("① le fichier", () => {
     expect(code).not.toMatch(/\bdelete\s+from\b/i);
     expect(code).not.toMatch(/\b(drop|truncate)\b/i);
     expect(code).not.toMatch(/create\s+table/i);
-    expect(code).not.toMatch(/lohn|lohnsaetze|kvs:|state:ist|state:anwesen|zeitbefund|abwesenheit|vorschuss|app_state/i);
+    expect(code).not.toMatch(/lohn|lohnsaetze|kvs:|state:ist|state:anwesen|zeitbefund|abwesenheit\b|vorschuss/i);
+    // la seule clé KV lue : state:msgs (les Absagen), en lecture
+    expect(code.match(/app_state[^;]*/g)).toEqual(["app_state s where s.key = 'state:msgs'"]);
+    expect(code).not.toMatch(/(update|insert into)\s+public\.(app_state|mitteilungen)/i);
     expect(INV).not.toMatch(/\b(delete|drop|truncate)\b/i);
     const sd = await q(`select prosecdef, proconfig from pg_proc where proname = 'autopilot_terrain_1214_lauf_b'`);
     expect(sd).toEqual([{ prosecdef: true, proconfig: ['search_path=""'] }]);
@@ -132,10 +137,35 @@ describe("③ A3 — Absage / Problem ungelesen 2 Std.", () => {
       { e: sub("chefin"), typ: "ma_problem", titel: "Automatisch weitergeleitet: Problem auf der Baustelle" }]);
     for (const m of ["banc-jung", "banc-uralt", "banc-gelesen", "banc-notfall"]) expect(await glocken(`auto-terrain:meldung:${m}`)).toEqual([]);
     expect((await journal("meldung_eskalation")).map((j) => [j.ref, j.e, j.stand])).toEqual([
-      [`banc-alt2h@${sub("chefin")}`, sub("chefin"), "erledigt"], [`banc-prob@${sub("chefin")}`, sub("chefin"), "erledigt"]]);
+      [`banc-alt2h@gf@${sub("chefin")}`, sub("chefin"), "erledigt"], [`banc-prob@gf@${sub("chefin")}`, sub("chefin"), "erledigt"]]);
     await laufB(um(20));
     expect((await glocken("auto-terrain:meldung:")).length).toBe(2);
     expect((await journal("meldung_eskalation")).length).toBe(2);
+    await q("update public.notifications set gelesen_am = now() where quelle_id like 'ma-meldung:banc-%'");   // ménage du banc
+  });
+});
+
+describe("③b A3 — d'abord la Vertretung de l'Einsatzleiter absent", () => {
+  it("Vertretung à 2 Std., Geschäftsführung 2 Std. plus tard ; jamais le master", async () => {
+    await q("insert into public.zwilling_vertretung (profil, vertretung) values ('einsatzleiter', 'teamleiter') on conflict (profil) do update set vertretung = excluded.vertretung");
+    await q("insert into public.tagesbericht_fenster (id, profil_id, von, bis, quelle) values (gen_random_uuid(), $1, current_date - 1, current_date + 1, 'selbst')", [sub("einsatzleiter")]);
+    await meldung("banc-vertr", "ma_absage", "dispo:einsatzleiter", 130);
+    await laufB(um(0));
+    expect((await glocken("auto-terrain:meldung:banc-vertr")).map((g) => g.e)).toEqual([sub("teamleiter")]);
+    await laufB(um(60));   // 3 Std. 10 : la Vertretung l'a, la Geschäftsführung pas encore
+    expect((await glocken("auto-terrain:meldung:banc-vertr")).map((g) => g.e)).toEqual([sub("teamleiter")]);
+    await laufB(um(120));  // 4 Std. 10 : la Geschäftsführung
+    expect((await glocken("auto-terrain:meldung:banc-vertr")).map((g) => g.e).sort()).toEqual([sub("chefin"), sub("teamleiter")].sort());
+    expect((await journal("meldung_eskalation")).filter((j) => j.ref.startsWith("banc-vertr@")).map((j) => j.ref.split("@")[1]).sort()).toEqual(["gf", "vertretung"]);
+    // lue chez la Vertretung avant la Geschäftsführung : rien ne monte
+    await meldung("banc-vertr-gelesen", "ma_problem", "dispo:einsatzleiter", 130);
+    await laufB(um(0));
+    await q("update public.notifications set gelesen_am = now() where quelle_id = 'auto-terrain:meldung:banc-vertr-gelesen'");
+    await laufB(um(130));
+    expect((await glocken("auto-terrain:meldung:banc-vertr-gelesen")).map((g) => g.e)).toEqual([sub("teamleiter")]);
+    // ménage : l'Einsatzleiter est de retour
+    await q("update public.tagesbericht_fenster set archiviert_am = now() where profil_id = $1", [sub("einsatzleiter")]);
+    await q("update public.notifications set gelesen_am = now() where quelle_id like 'ma-meldung:banc-vertr%'");
   });
 });
 
@@ -161,12 +191,39 @@ describe("④ A4 — check-in « vor Ort » manquant", () => {
     expect(await glocken(`auto-terrain:checkin-sakra:${ref(1, "anna-a")}`)).toEqual([
       { e: sub("ma2"), typ: "ma_checkin_fehlt", titel: "Automatisch: Check-in fehlt" }]);
     const el = (await glocken(`auto-terrain:checkin-einsatzleitung:${ref(2, "bernd-b")}`)).map((g) => g.e).sort();
-    expect(el).toEqual([sub("einsatzleiter"), sub("master")].sort());
+    expect(el).toEqual([sub("einsatzleiter")]);
     expect((await journal("checkin_ma")).length).toBe(2);   // pas de seconde cloche au Mitarbeiter
     await laufB(um(45));
     expect(await glocken(`auto-terrain:checkin-ma:${ref(4, "anna-a")}`)).toEqual([]);
     expect(await glocken(`auto-terrain:checkin-ma:${ref(3, "anna-a")}`)).toEqual([]);
     expect((await glocken(`auto-terrain:checkin-sakra:${ref(1, "anna-a")}`)).length).toBe(1);
+  });
+});
+
+describe("④b A4 — « kann nicht » : aucun rappel", () => {
+  it("Absage dans state:msgs (date de la Schicht) ou dans mitteilungen → ni Mitarbeiter ni Sakra", async () => {
+    const S5 = await schicht(5, 20, [["anna-a", "SAS"], ["bernd-b", "SA-UV"]]);
+    const datum = (await q("select to_char(datum, 'DD.MM.YY') d from public.schichten where id = $1", [S5]))[0].d;
+    const vorher = (await q("select value from public.app_state where key = 'state:msgs'"))[0];
+    await q(`insert into public.app_state (key, value) values ('state:msgs', $1)
+             on conflict (key) do update set value = excluded.value`,
+      [J([{ id: "m-banc-abs", maId: "anna-a", name: "Probe", from: "ma", topic: "allgemein",
+            text: `✋ ABSAGE · BS Banc Terrain · Mo ${datum}: krank`, ts: new Date().toISOString(), rd: false, rm: true },
+          { id: "m-banc-anders", maId: "anna-a", from: "ma", text: "Guten Morgen", ts: new Date().toISOString() }])]);
+    const S6 = await schicht(6, 20, [["bernd-b", "SAS"]]);
+    await q(`insert into public.mitteilungen (source_id, mitarbeiter_source_id, richtung, text, gesendet_am)
+             values ('m-banc-abs-2', 'bernd-b', 'ma', $1, now())`, [`✋ ABSAGE · BS Banc Terrain · Mo ${datum}: Auto kaputt`]);
+    await laufB(um(0));
+    await laufB(um(40));
+    expect(await glocken(`auto-terrain:checkin-ma:${ref(5, "anna-a")}`)).toEqual([]);
+    expect(await glocken(`auto-terrain:checkin-sakra:${ref(5, "anna-a")}`)).toEqual([]);
+    expect(await glocken(`auto-terrain:checkin-ma:${ref(6, "bernd-b")}`)).toEqual([]);
+    expect(await glocken(`auto-terrain:checkin-einsatzleitung:${ref(6, "bernd-b")}`)).toEqual([]);
+    await q("update public.schichten set status = 'storniert' where id in ($1, $2)", [S5, S6]);
+    // une valeur KV illisible ne casse rien
+    await q("update public.app_state set value = '{kaputt' where key = 'state:msgs'");
+    expect((await laufB(um(41))).aus).toBe(false);
+    if (vorher) await q("update public.app_state set value = $1 where key = 'state:msgs'", [vorher.value]);
   });
 });
 
