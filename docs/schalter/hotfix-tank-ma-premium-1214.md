@@ -14,6 +14,11 @@ abgelehnt, offen, solde > 0, avec et sans Fahrt dans la semaine).
 - l'aide de « Meine Anfragen » tient en une ligne (« Neueste zuerst · Fragen im Chat Kraftstoff ») ; corriger ou retirer
   une Anfrage reste dit par les boutons de sa feuille ;
 - le compteur des Anfragen est un badge ; « Verlauf » sans écriture n'est plus un lien (« Verlauf: noch keine Buchung ») ;
+- solde POSITIF (H2) : « Guthaben zu deinen Gunsten. Fragen dazu im Chat Kraftstoff. » au lieu de « Kein offener Betrag. »
+  (faux dès que le solde dépasse zéro) ; le signe seul décide, aucun calcul ; solde négatif et zéro : les phrases d'hier.
+  H3 : la feuille « Mein Konto » (TankBlattKonto.jsx) reçoit la même phrase du parent (prop `saldoSatz`, AN et solde > 0
+  seulement ; absente = la phrase d'hier). Son bandeau « ne pas éditer à la main » était périmé : converti à la main depuis
+  c009632a0d, à ne pas régénérer ;
 - espacements resserrés ; sous l'en-tête collant du téléphone, le contenu passe en fondu (plus d'ombre coupée net).
 Feuille : `src/modules/maB3/tank-premium-1214.css`, bornée sous `[data-tank-premium="1214"]`.
 

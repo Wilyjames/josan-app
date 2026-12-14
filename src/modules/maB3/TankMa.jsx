@@ -14,7 +14,7 @@ import { statusInfo, anfrageZeitpunkt, belegFehlt, fahrtenDerAnfrage, fahrtenFre
 import { useMeineWoche } from "../kraftstoff/components/VerbrauchMeineWoche.jsx"; import { MeineKraftstoffWochen } from "../kraftstoff/components/KraftstoffDossier.jsx"; // M2.reste-non-fait : Wortlaut 523 ① (collé)
 import { meineWocheKacheln, kwLabel } from "../kraftstoff/meineWoche.js";
 import { tankUebersicht, anfrageTitel, anfrageBetrag, zurAnfrageScrollen } from "../kraftstoff/tankHeld.js";
-import Blatt from "./Blatt.jsx"; import { tankPremiumAn, tankPremiumAttr, tankHilfe, TankLeerZeile } from "./tankPremium1214.jsx";   // HOTFIX 14.12 hotfix:tank_ma_premium_1214 (AUS : rien)
+import Blatt from "./Blatt.jsx"; import { tankPremiumAn, tankPremiumAttr, tankHilfe, TankLeerZeile, TANK_GUTHABEN_SATZ } from "./tankPremium1214.jsx";   // HOTFIX 14.12 hotfix:tank_ma_premium_1214 (AUS : rien)
 import TankBlattKonto from "./TankBlattKonto.jsx";
 import TankBlattDetail from "./TankBlattDetail.jsx";
 import TankBlattBeleg from "./TankBlattBeleg.jsx";
@@ -293,7 +293,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
               {minus(euro(u.saldo))}
             </b>
             <span>
-              {u.saldo < 0 ? "Offene Differenz — wird mit der nächsten Freigabe verrechnet, sobald freigeschaltet." : "Kein offener Betrag."}
+              {u.saldo < 0 ? "Offene Differenz — wird mit der nächsten Freigabe verrechnet, sobald freigeschaltet." : P && u.saldo > 0 ? TANK_GUTHABEN_SATZ : "Kein offener Betrag."}
             </span>
           </button>
           {P && !(kf.bewegungen || []).length ? <span className="mx-tkv tkp-still" aria-disabled="true">{"Verlauf: noch keine Buchung"}</span> : <button className="mx-tkv" data-a="tkKonto" onClick={() => setBlatt({ art: "konto" })}>
@@ -355,7 +355,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
       </div>
       {blatt && (
         <Blatt onClose={() => setBlatt(null)}>
-          {blatt.art === "konto" && <TankBlattKonto saldo={u.saldo} bewegungen={kf.bewegungen || []} lohnabzuege={kf.lohnabzuege || []}
+          {blatt.art === "konto" && <TankBlattKonto saldo={u.saldo} bewegungen={kf.bewegungen || []} lohnabzuege={kf.lohnabzuege || []} saldoSatz={P && u.saldo > 0 ? TANK_GUTHABEN_SATZ : null}
             onClose={() => setBlatt(null)} onTeam={() => { setBlatt(null); onTeam && onTeam("kraftstoff"); }} />}
           {blatt.art === "det" && anfragen.find((x) => x.id === blatt.id) && <TankBlattDetail anfrage={anfragen.find((x) => x.id === blatt.id)} fahrzeug={((fz && fz.fahrzeuge) || []).find((f) => f.id === (anfragen.find((x) => x.id === blatt.id) || {}).fahrzeugId) || null}
             onClose={() => setBlatt(null)} onTeam={() => fadenOeffnen(blatt.id)}
