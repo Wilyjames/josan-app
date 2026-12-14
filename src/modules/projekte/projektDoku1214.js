@@ -25,6 +25,7 @@ import { dayDate, berlinTag, berlinTagPlus } from "../../lib/dates.js";
 import { clean, zahlAusDe } from "../../lib/format.js";
 import { gehoertZuProjekt } from "./logic.js";
 import { losCode } from "./nachtragModell.js";
+import { stundenText } from "../tagesbericht/logic.js";   // DOKFIX (14.12) : le formateur de la maison, « 7,5 Std. » (jamais « h »)
 
 export const PROJEKT_DOKU_SCHALTER = "projekte:dokumentation_1214";
 export const projektDokuAn = () => { try { return schalterAn(PROJEKT_DOKU_SCHALTER) === true; } catch { return false; } };
@@ -46,7 +47,6 @@ export function deZeit(ts) {
   if (isNaN(d)) return "";
   return d.toLocaleString("de-DE", { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
 }
-const stundenText = (h) => `${String(R2(h).toFixed(2)).replace(/\.?0+$/, "").replace(".", ",") || "0"} h`;
 
 // ------------------------------------------------------------
 //  LA KW — lundi → dimanche, arithmétique de DATES (UTC), jamais d'heure locale.

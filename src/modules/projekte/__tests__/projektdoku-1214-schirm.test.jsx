@@ -70,7 +70,8 @@ describe("DOK 1214 · l'écran Dokumentation", () => {
     ]);
     const html = rendre("teamleiter");
     expect(html).toContain("Gespeichert Erfunden");
-    expect(html).toContain("7,5 h");
+    expect(html).toContain("7,5 Std.");
+    expect(html.replace(/<[^>]*>/g, " ")).not.toMatch(/\d\s*h(?![a-zA-Zäöüß0-9])/);   // DOKFIX (texte visible, hors balises/base64) : une durée s'écrit « Std. », jamais « h »
     expect(html).toContain("Unterschrieben · eingefroren seit 14.12.2026, 09:00");
     expect(html).toContain("Kai Erfunden"); expect(html).toContain("Teamleiter · 14.12.2026, 09:00");
     expect(html).toContain("Neu erstellen");

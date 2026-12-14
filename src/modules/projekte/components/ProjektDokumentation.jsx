@@ -22,11 +22,12 @@ import {
   baustellenDesProjekts, dokuInhalt, dokuAnsicht, dokuStand, dokuGabarit, dokuDokument, zonenNorm, zustandWort,
   kwVon, kwVorwoche, kwAusSchluessel, deDatum, deZeit, dokuRechte, LEER_TEXT, MAX_ZONEN, ZONEN_STANDARD,
 } from "../projektDoku1214.js";
+import { stundenText } from "../../tagesbericht/logic.js";
 import { projektDokuRepository, PROJEKT_DOKU_QK, fehlerFuerSchirm } from "../projektDokuRepository.js";
 import "./projektDoku.css";
 
 const sicher = async (f, ersatz) => { try { return await f(); } catch { return ersatz; } };
-const stundenDe = (h) => `${String(Math.round((+h || 0) * 100) / 100).replace(".", ",")} h`;
+const stundenDe = (h) => stundenText(+h || 0);   // DOKFIX (14.12) : « 7,5 Std. », formateur de la maison
 
 function Rubrik({ nr, titel, anzahl, children, id }) {
   return (

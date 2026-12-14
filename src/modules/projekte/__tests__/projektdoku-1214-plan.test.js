@@ -159,6 +159,32 @@ describe("DOK 1214 · Projekt-Dokumentation — le document suit le plan", () =>
     expect(plan2.unterschriften[1].unterschrift).toBe(null);
   });
 
+  it("⑥b durées en « Std. », jamais « <chiffre> h » : modèle rendu (écran/PDF) et texte du PDF tiré", async () => {
+    const I = rechne([woche()]);
+    I.personal = [
+      { datum: "2026-12-07", tag: "Mo", name: "Test Erfunden", funktion: "100 SI", von: "07:00", bis: "15:00", stunden: 7.5, stand: "geplant" },
+      { datum: "2026-12-08", tag: "Di", name: "Probe Erfunden", funktion: "SAKRA", von: "06:00", bis: "18:00", stunden: 82.5, stand: "geplant" },
+    ];
+    I.summe = { ...I.summe, personen: 2, schichten: 2, stunden: 90, jeFunktion: [{ funktion: "100 SI", stunden: 60 }, { funktion: "SAKRA", stunden: 30 }] };
+    const STUNDE_H = /\d\s*h(?![a-zA-Zäöüß0-9])/;
+    const dok = dokuDokument(I);
+    const modell = JSON.stringify([dokuAnsicht(I), dok]);
+    expect(modell).not.toMatch(STUNDE_H);
+    expect(modell).toContain("7,5 Std."); expect(modell).toContain("90 Std."); expect(modell).toContain("100 SI: 60 Std.");
+    const G = dokuGabarit(I, ZONEN_STANDARD);
+    const plan = await messeDokumentPdf(G, dok);
+    const bloecke = JSON.stringify(plan.bloecke);
+    expect(bloecke).not.toMatch(STUNDE_H);
+    expect(bloecke).toContain("7,5 Std.");
+    const { baueDokumentPdf } = await import("../../../lib/dokument/pdf.js");
+    const { doc } = await baueDokumentPdf(G, dok, { plan, erstelltAm: JETZT });
+    const roh = doc.output();
+    const pdfText = [...roh.matchAll(/\(((?:\\.|[^\\)])*)\)\s*Tj/g)].map((m) => m[1]).join("\n");
+    expect(pdfText.length).toBeGreaterThan(0);
+    expect(pdfText).toContain("7,5 Std."); expect(pdfText).toContain("90 Std.");
+    expect(pdfText).not.toMatch(STUNDE_H);
+  });
+
   it("⑦ droits : miroir du serveur", () => {
     const darf = (b, d) => ({ projekte: ["master", "chefin", "statistiker", "projektmanager"], nachtrag: ["master", "chefin", "projektmanager"], plan: ["master", "chefin", "einsatzleiter"] }[b] || []).includes(d);
     const recht = (n, d, std) => std.includes(d);

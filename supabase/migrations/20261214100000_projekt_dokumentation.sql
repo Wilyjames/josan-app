@@ -100,6 +100,17 @@ drop trigger if exists projekt_doku_waechter on public.projekt_dokumentation;
 create trigger projekt_doku_waechter before update or delete on public.projekt_dokumentation
   for each row execute function public.projekt_doku_waechter();
 
+-- TRUNCATE contourne les triggers de ligne : une garde d'instruction le refuse (même pour le propriétaire de la table).
+create or replace function public.projekt_doku_kein_truncate()
+returns trigger language plpgsql security definer set search_path = '' as $$
+begin
+  raise exception 'Projekt-Dokumentation wird nie gelöscht (TRUNCATE verboten)' using errcode = '42501';
+end;
+$$;
+drop trigger if exists projekt_doku_kein_truncate on public.projekt_dokumentation;
+create trigger projekt_doku_kein_truncate before truncate on public.projekt_dokumentation
+  for each statement execute function public.projekt_doku_kein_truncate();
+
 create or replace function public.projekt_doku_an()
 returns boolean language sql stable security definer set search_path = '' as $$
   select coalesce((select value ->> 'projekte:dokumentation_1214' from public.app_config where key = 'read_from'), '') = 'an';
@@ -259,6 +270,7 @@ $$;
 do $dok$
 begin
   revoke all on function public.projekt_doku_waechter() from public, anon, authenticated;
+  revoke all on function public.projekt_doku_kein_truncate() from public, anon, authenticated;
   revoke all on function public.projekt_doku_an() from public, anon, authenticated;
   revoke all on function public.projekt_doku_json(public.projekt_dokumentation) from public, anon, authenticated;
   revoke all on function public.projekt_doku_pruefen(text) from public, anon, authenticated;

@@ -7,13 +7,13 @@
 //      lire : Lohn / Statistiker oui ; écrire et signer : GF, Projektmanager, Teamleiter, Einsatzleitung ; Lohn non
 //   ③ AUCUNE VERSION DOUBLE : deux « Speichern » sans signature = la même ligne réécrite ; une 2e naissance → PT409 ;
 //      l'index unique partiel refuse une 2e ligne vivante même en direct
-//   ④ FIGÉ : après la 1re signature, Speichern → 55006, UPDATE direct du contenu → 55006 (trigger), DELETE → 42501 ;
+//   ④ FIGÉ : après la 1re signature, Speichern → 55006, UPDATE direct du contenu → 55006 (trigger), DELETE → 42501, TRUNCATE → 42501 (garde d'instruction) ;
 //      une zone ne se signe qu'une fois (PT409) ; la dernière zone → « unterschrieben » ; puis plus aucune signature
 //   ⑤ « Neu erstellen » : l'ancienne passe « ersetzt » (gardée, horodatée, motif), la nouvelle fassung 2, vorgaenger ;
 //      refus · remplacer une non signée (22023), une autre que la vivante (PT409) ; une ersetzt est immuable
 //   ⑥ formes refusées (22023) : KW, zonen, bild, nom vide
 //   ⑦ fonctions : SECURITY DEFINER + search_path '' ; aides fermées à authenticated ; aucune table de paie nommée
-//   ⑧ inverse : les RPC se ferment, la table et les lignes restent
+//   ⑧ inverse : les RPC se ferment, la table et les lignes restent ; la garde TRUNCATE est retirée puis revient au re-aller
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
@@ -133,6 +133,10 @@ describe("DOK 20261214100000 · Projekt-Dokumentation", () => {
     expect(await code(q("update public.projekt_dokumentation set inhalt = '{\"x\":1}'::jsonb where id = $1", [d.id]))).toBe("55006");
     expect(await code(q("update public.projekt_dokumentation set unterschriften = '[]'::jsonb where id = $1", [d.id]))).toBe("55006");
     expect(await code(q("delete from public.projekt_dokumentation where id = $1", [d.id]))).toBe("42501");
+    const avantTruncate = (await zeilen()).length;
+    expect(avantTruncate).toBeGreaterThan(0);
+    expect(await code(q("truncate public.projekt_dokumentation"))).toBe("42501");   // garde d'instruction, même pour le propriétaire
+    expect((await zeilen()).length).toBe(avantTruncate);
     const s2 = await unterschreiben("eva", d.id, "k2", "Lea Erfunden", "Einsatzleitung");
     expect(s2.zustand).toBe("unterschrieben"); expect(s2.unterschriebenAm).toBeTruthy();
     expect(s2.inhalt.personal[0].stunden).toBe(10);
@@ -172,16 +176,23 @@ describe("DOK 20261214100000 · Projekt-Dokumentation", () => {
   it("⑦ fonctions : SECURITY DEFINER, search_path vide, aides fermées, aucune table de paie", async () => {
     const f = await q(`select p.proname, p.prosecdef, p.proconfig, pg_get_function_identity_arguments(p.oid) a
       from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname like 'projekt_doku%'`);
-    expect(f.length).toBe(7);
+    expect(f.length).toBe(8);
     for (const x of f) { expect(x.prosecdef, x.proname).toBe(true); expect(x.proconfig, x.proname).toContain("search_path=\"\""); }
-    for (const h of ["projekt_doku_an()", "projekt_doku_pruefen(text)", "projekt_doku_waechter()", "projekt_doku_json(projekt_dokumentation)"]) {
+    for (const h of ["projekt_doku_an()", "projekt_doku_pruefen(text)", "projekt_doku_waechter()", "projekt_doku_kein_truncate()", "projekt_doku_json(projekt_dokumentation)"]) {
       expect((await eins(`select has_function_privilege('authenticated', 'public.${h}', 'execute') h`)).h, h).toBe(false);
       expect((await eins(`select has_function_privilege('anon', 'public.${h}', 'execute') h`)).h, h).toBe(false);
     }
     for (const r of ["projekt_doku_lesen(text)", "projekt_doku_unterschreiben(uuid,text,text,text,text)"])
       expect((await eins(`select has_function_privilege('anon', 'public.${r}', 'execute') h`)).h, r).toBe(false);
     const text = fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", MIG), "utf8").toLowerCase();
-    for (const w of ["lohn_", "lohnsaetze", "zeitkonto", "abwesenheit", "delete from", "drop table", "truncate"]) expect(text, w).not.toContain(w);
+    for (const w of ["lohn_", "lohnsaetze", "zeitkonto", "abwesenheit", "delete from", "drop table", "truncate table"]) expect(text, w).not.toContain(w);
+    // « truncate » n'apparaît QUE dans la garde qui le refuse (before truncate / nom de la garde / son message) : aucune instruction TRUNCATE
+    const sansGarde = text.replace(/--[^\n]*/g, "").replace(/before truncate/g, "").replace(/projekt_doku_kein_truncate/g, "").replace(/\(truncate verboten\)/g, "");
+    expect(sansGarde).not.toContain("truncate");
+    const tg = await q(`select tgname, tgtype from pg_trigger where tgrelid = 'public.projekt_dokumentation'::regclass and not tgisinternal order by tgname`);
+    expect(tg.map((t) => t.tgname)).toEqual(["projekt_doku_kein_truncate", "projekt_doku_waechter"]);
+    expect(tg[0].tgtype & 32).toBe(32);   // TRIGGER_TYPE_TRUNCATE
+    expect(tg[0].tgtype & 2).toBe(2);     // BEFORE
   });
 
   it("⑧ inverse : les portes se ferment, la table et les lignes restent ; re-aller", async () => {
@@ -189,7 +200,11 @@ describe("DOK 20261214100000 · Projekt-Dokumentation", () => {
     await db.exec(fs.readFileSync(INVERSE, "utf8"));
     expect(await code(lesen("gf"))).toBe("42501");
     expect((await zeilen()).length).toBe(vorher);
+    expect((await eins("select count(*)::int n from pg_trigger where tgname = 'projekt_doku_kein_truncate'")).n).toBe(0);   // garde retirée, données gardées
+    expect((await eins("select count(*)::int n from pg_trigger where tgname = 'projekt_doku_waechter'")).n).toBe(1);
     await spielen(db, MIG);
     expect((await lesen("gf")).length).toBe(vorher);
+    expect(await code(q("truncate public.projekt_dokumentation"))).toBe("42501");   // re-aller : la garde revient
+    expect((await zeilen()).length).toBe(vorher);
   });
 });
