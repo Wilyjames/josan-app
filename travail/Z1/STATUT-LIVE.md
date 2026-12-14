@@ -65,3 +65,8 @@ MIGRATION 20261214110000_stufe5_cle_une_fois (fusion 1c91c885fe, audit t6 Q7ao C
 - ALLUMAGE 05:25Z nav:ordnung_premium_1214 : cmp IDENTIQUE avant/après, carte EGAL 1566. err prod 0,5 h : 3 lignes « info » (hook API), pas d'erreur.
 - +5 min : 59 cloches, PAS dues à la clé : envoi du plan de la semaine par un planificateur à 05:22Z (52 plan_lv en un instant, clé zwilling:q5_t7_1213 allumée le 13.12 ; + 1 schicht_zuweisung, 6 zuweisung_status). Sans paie.
 SYNC 05:28Z : prod dfa3a8d662, 39 clés de la nuit an, aucune interdite an. Reste : Dokumentation (FUSION verse 512d848162 + m02), pose 20261214100000, allumage projekte:dokumentation_1214.
+
+## ALLUMAGE 05:43Z · n3:q2_reste_1213 (oubli de Z1 dans les groupes de la pose 2, trouvé au recoupement de ALLUMAGE-FINAL-1213 avec la carte prod)
+- code en prod depuis 311fd3d800, migrations 660000/660700/660900/661000/730700/731400 posées ; cmp IDENTIQUE avant/après, carte EGAL 1567, cloches +5 : 0.
+- Recoupement : les 65 clés de ALLUMAGE-FINAL-1213 sont toutes an en prod.
+SYNC 05:45Z : prod dfa3a8d662 ; reste Dokumentation.
