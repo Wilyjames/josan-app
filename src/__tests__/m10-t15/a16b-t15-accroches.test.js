@@ -72,7 +72,7 @@ describe("③ l'edge netz-vorschlaege", () => {
     // exigence sur la composition T15, ligne entière toujours exigée (banc des accroches T15-bis : t15bis-accroches.test.js)
     // M3-LN (08.12, 954f8f57ca) : la composition T15/T15-bis est à son tour ENVELOPPÉE par drahtKatalogLnOffenbach (R39 + S109,
     // même objet AUS) ; la composition T15 reste exigée telle quelle, ligne entière.
-    expect(src).toMatch(/vorschlaege: drahtKatalogResPsa\(drahtKatalogNkVerw\(drahtKatalogLnOffenbach\(drahtKatalogT15bis\(drahtKatalogT15\(drahtKatalog\(qeAn, t2, t45\), t15\), t15bis\), lnOffenbach\), nkVerwSchalter\(karte\)\), resPsa\), t2 \}\);/);   // AUTO-RES (14.12) : + l'enveloppe S110 drahtKatalogResPsa (même objet AUS) (hier : vorschlaege: drahtKatalogLnOffenbach(…), t2 })   // FUSION POSE 3 (14.12) : la composition réelle du bord — NkVerw (AUTO, 120700) à l'intérieur, ResPsa (AUTO-RES) à l'extérieur ; ligne entière toujours exigée
+    expect(src).toMatch(/vorschlaege: drahtKatalogResPsa\(drahtKatalogNkVerw\(drahtKatalogLnOffenbach\(drahtKatalogT15bis\(drahtKatalogT15\(drahtKatalog\(qeAn, t2, t45\), t15\), t15bis\), lnOffenbach\), nkVerwSchalter\(karte\)\), resPsa\), t2 \}\);/);   // AUTO-RES (14.12) : + l'enveloppe S112 drahtKatalogResPsa autour de drahtKatalogNkVerw (S110, S111 d'AUTO) (même objet AUS) (hier : vorschlaege: drahtKatalogNkVerw(drahtKatalogLnOffenbach(…), nkVerwSchalter(karte)), t2 })
     expect(src.match(/karteLesen\(sb\)/g)).toHaveLength(1);
   });
   it("AUS : mêmes groupes (même objet), même catalogue ; AN : « fuehrerschein » après ceux d'hier", () => {

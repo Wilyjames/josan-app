@@ -1,7 +1,7 @@
 // ============================================================
 //  Z1 / AUTO-RES (14.12.2026) — LES « MAINS » DU PILOTE DES RESSOURCES : chaque geste passe par la PORTE qui existe déjà.
 //    (① aufgabe_anlegen retiré le 14.12 : le Netz porte déjà ces faits — une seule main.)
-//    (② psa_bestellentwurf retiré le 14.12 : porté par le Netz, S110 → materialbestellung.)
+//    (② psa_bestellentwurf retiré le 14.12 : porté par le Netz, S112 → materialbestellung.)
 //    ③ fg_analyse         → la fonction du bouton « Analyse aktualisieren » (FgVorschlaege.analysieren), seulement pour
 //                           la Baustelle et le jour affichés ; elle rend true quand l'analyse est enregistrée, sinon erreur
 //                           (rien n'est tracé ; rejoué au passage suivant).

@@ -62,8 +62,8 @@ describe("R40 / R41 / S110 / S111 — NK d'AUTO-VERW → nichtkonformitaet", () 
   });
   it("④ branché : bord netz-vorschlaege, écran des liens, textes des propositions (lignes complétées)", () => {
     const bord = fs.readFileSync("supabase/functions/netz-vorschlaege/index.ts", "utf8");
-    expect(bord).toMatch(/vorschlaege: drahtKatalogResPsa\(drahtKatalogNkVerw\(drahtKatalogLnOffenbach\(.*, lnOffenbach\), nkVerwSchalter\(karte\)\), resPsa\), t2 \}\);/);   // FUSION POSE 3 (14.12) : la composition réelle du bord — NkVerw (AUTO, 120700) à l'intérieur, ResPsa (AUTO-RES) à l'extérieur ; ligne entière toujours exigée
-    expect(fs.readFileSync("src/modules/tagesbericht/netzVerbindungen.js", "utf8")).toContain("katalog = drahtKatalogResPsa(drahtKatalogNkVerw(drahtKatalogLnOffenbach(");   // FUSION POSE 3 : ResPsa (AUTO-RES) enveloppe NkVerw
-    expect(fs.readFileSync("src/modules/tagesbericht/netzVorschlaege.js", "utf8")).toContain("|| nkVerwDraht(txt(v && v.draht_id), nkVerwSchalter((k) => schalterAn(k) === true)) || resPsaDraht(txt(v && v.draht_id), netzResPsaSchalter());");   // FUSION POSE 3 : le texte S110 d'AUTO-RES après celui d'AUTO
+    expect(bord).toMatch(/vorschlaege: drahtKatalogResPsa\(drahtKatalogNkVerw\(drahtKatalogLnOffenbach\(.*, lnOffenbach\), nkVerwSchalter\(karte\)\), resPsa\), t2 \}\);/);   // AUTO-RES (14.12, décision DOK) : + l'enveloppe S112 drahtKatalogResPsa / resPsaDraht AUTOUR de NkVerw (même objet AUS) (hier : vorschlaege: drahtKatalogNkVerw(…), t2 }))
+    expect(fs.readFileSync("src/modules/tagesbericht/netzVerbindungen.js", "utf8")).toContain("katalog = drahtKatalogResPsa(drahtKatalogNkVerw(drahtKatalogLnOffenbach(");   // AUTO-RES (14.12, décision DOK) : + l'enveloppe S112 drahtKatalogResPsa / resPsaDraht AUTOUR de NkVerw (même objet AUS) (hier : katalog = drahtKatalogNkVerw(…))
+    expect(fs.readFileSync("src/modules/tagesbericht/netzVorschlaege.js", "utf8")).toContain("|| nkVerwDraht(txt(v && v.draht_id), nkVerwSchalter((k) => schalterAn(k) === true)) || resPsaDraht(txt(v && v.draht_id), netzResPsaSchalter());");   // AUTO-RES (14.12, décision DOK) : + l'enveloppe S112 drahtKatalogResPsa / resPsaDraht AUTOUR de NkVerw (même objet AUS) (hier : … === true));)
   });
 });

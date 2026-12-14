@@ -62,7 +62,7 @@ describe("① retiré (le Netz porte ces faits) ; Projekte jamais automatique", 
   });
 });
 
-describe("② PSA : porté par le Netz (S110), plus par le navigateur", () => {
+describe("② PSA : porté par le Netz (S112), plus par le navigateur", () => {
   it("l'entrée PSA est « netz », non exécutable ; aucun geste PSA planifié", () => {
     const e = INVENTAR.find((x) => x.id === "res-psa-mindest");
     expect(e.entscheid).toBe("netz");
