@@ -19,7 +19,7 @@
 import { NACH_D1, FEHLENDE_SIGNALE, DRAHT_QE_1202, DRAHT_T45_1204, drahtKatalog } from "../../lib/zwilling/drahtVorschlaege.js";
 import { DRAHT_T15_1204, drahtKatalogT15 } from "../../lib/zwilling/drahtT15.js";   // M10-A16b (04.12) intégration 6, lot T15 : le lien S103 sous sa clé (hier : —)   // M9 (02.12) : drahtKatalog selon netz:draht_qe_1202 (hier : DRAHT_VORSCHLAEGE)
 import { DRAHT_T15BIS_1204, drahtKatalogT15bis } from "../../lib/zwilling/drahtT15bis.js";
-import { drahtKatalogLnOffenbach } from "../../lib/zwilling/drahtLnOffenbach1208.js"; import { drahtKatalogResPsa } from "../../lib/zwilling/drahtResPsa1214.js"; /* AUTO-RES (14.12) : S112 sous zwilling:autopilot_1214 + autopilot:res_1214 (hier : —) */   // M3-LN (08.12) : R39 + S109 sous ln:offenbach_signal_1208 (hier : —)   // M40-P8 (06.12) lot T15-bis : les liens S104–S108 sous netz:signale_server_plan_1204 (hier : —)
+import { drahtKatalogLnOffenbach } from "../../lib/zwilling/drahtLnOffenbach1208.js"; import { drahtKatalogNkVerw, nkVerwSchalter } from "../../lib/zwilling/drahtNkVerw1214.js"; import { schalterAn as nkKarteAn } from "../../lib/schalterKarte.js"; import { drahtKatalogResPsa } from "../../lib/zwilling/drahtResPsa1214.js"; /* AUTO-RES (14.12) : S112 sous zwilling:autopilot_1214 + autopilot:res_1214 (hier : —) */   // M3-LN (08.12) : R39 + S109 sous ln:offenbach_signal_1208 (hier : —)   // M40-P8 (06.12) lot T15-bis : les liens S104–S108 sous netz:signale_server_plan_1204 (hier : —)
 import { SCHUTZ, STUFE, STUFE_FREIGEGEBEN } from "../../lib/zwilling/verdrahtungKern.js";
 import { istLohnRegel } from "./vorrat.js";
 import { KONFLIKT_CODE, OHNE_NETZ_TEXT } from "./repository.js";
@@ -131,7 +131,7 @@ export function verbindungEintrag(draht, zeile = null, { modelle = [] } = {}) {
  * Le catalogue fusionné avec les lignes du serveur. `zeilen` : le rendu de tagesbericht_draehte_lesen (un tableau).
  * → { gruppen: [{ key, titel, eintraege, zahlen: { alle, an, offen, aus } }], eintraege, verwaist: string[] }
  */
-export function verbindungenSicht(zeilen, { modelle = [], katalog = drahtKatalogResPsa(drahtKatalogLnOffenbach(drahtKatalogT15bis(drahtKatalogT15(drahtKatalog(netzDrahtQeAn(), netzT45Schalter()), netzT15Schalter()), netzT15bisSchalter()), netzLnOffenbachSchalter()), netzResPsaSchalter()) } = {}) {   // M3-LN (08.12) : + R39, S109 à la fin, clé ln:offenbach_signal_1208 AN seulement ; AUS : le même objet   // M40-P8 (06.12) lot T15-bis : + S104–S108 à la fin, clé AN seulement ; AUS : le même objet
+export function verbindungenSicht(zeilen, { modelle = [], katalog = drahtKatalogResPsa(drahtKatalogNkVerw(drahtKatalogLnOffenbach(drahtKatalogT15bis(drahtKatalogT15(drahtKatalog(netzDrahtQeAn(), netzT45Schalter()), netzT15Schalter()), netzT15bisSchalter()), netzLnOffenbachSchalter()), nkVerwSchalter((k) => nkKarteAn(k) === true)), netzResPsaSchalter()) } = {}) {   // M3-LN (08.12) : + R39, S109 à la fin, clé ln:offenbach_signal_1208 AN seulement ; AUS : le même objet   // M40-P8 (06.12) lot T15-bis : + S104–S108 à la fin, clé AN seulement ; AUS : le même objet
     // M10-A16b lot T15 : + S103 à la fin, clé AN seulement ; AUS : le même objet (hier : drahtKatalog(…) seul)   // M9 (02.12) : + liens QE clé AN (hier : katalog = DRAHT_VORSCHLAEGE) ; M10 (04.12) : + S100–S102, chacun sous sa clé
   const nachId = new Map((Array.isArray(zeilen) ? zeilen : []).filter(zeileGueltig).map((z) => [txt(z.draht_id), z]));
   const eintraege = (Array.isArray(katalog) ? katalog : []).filter((d) => d && txt(d.id))

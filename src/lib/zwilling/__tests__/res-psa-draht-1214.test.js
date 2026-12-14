@@ -47,16 +47,47 @@ describe("S112 · accroches", () => {
     expect(e).toContain("const resPsa = resPsaSchalter(karte);");
     expect(e).toMatch(/const gruppen = resPsaGruppen\(t15Gruppen\(.*, t15\), resPsa\);/);
     expect(e).toContain("|| g === NETZ_EREIGNIS_GRUPPE_RES_PSA)");
-    expect(e).toContain("vorschlaege: drahtKatalogResPsa(drahtKatalogLnOffenbach(");
+    expect(e).toContain("vorschlaege: drahtKatalogResPsa(drahtKatalogNkVerw(drahtKatalogLnOffenbach(");
     for (const l of e.split("\n").filter((x) => !x.trim().startsWith("//") && (x.includes("resPsa") || x.includes("ResPsa")))) {
       const vorKommentar = l.split("//")[0];
       expect(vorKommentar.includes("resPsa") || vorKommentar.includes("ResPsa"), l.slice(0, 120)).toBe(true);
     }
   });
   it("les écrans du Netz (Verbindungen, propositions) connaissent S112 sous sa clé", () => {
-    expect(datei("src/modules/tagesbericht/netzVerbindungen.js")).toContain("katalog = drahtKatalogResPsa(drahtKatalogLnOffenbach(");
+    expect(datei("src/modules/tagesbericht/netzVerbindungen.js")).toContain("katalog = drahtKatalogResPsa(drahtKatalogNkVerw(drahtKatalogLnOffenbach(");
     const v = datei("src/modules/tagesbericht/netzVorschlaege.js");
     expect(v).toContain("|| resPsaDraht(txt(v && v.draht_id), netzResPsaSchalter())");
     expect(v).toContain("export function netzResPsaSchalter()");
+  });
+});
+
+describe("S112 · composé avec les liens NK d'AUTO (S110, S111) — collision POSE 3 levée (décision DOK 14.12)", () => {
+  it("ResPsa(NkVerw(…)) : S110, S111, S112 tous présents, distincts, chacun avec SON Ablauf ; ids uniques dans tout le catalogue", async () => {
+    const { drahtKatalogNkVerw, DRAHT_NK_VERW_1214 } = await import("../drahtNkVerw1214.js");
+    const basis = DV.drahtKatalog(false);
+    const kat = drahtKatalogResPsa(drahtKatalogNkVerw(basis, true), true);
+    const ids = kat.map((d) => d.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const id of ["S110", "S111", "S112"]) expect(ids.filter((x) => x === id)).toHaveLength(1);
+    expect(kat.find((d) => d.id === "S112")).toBe(DRAHT_RES_PSA_1214[0]);
+    expect(kat.find((d) => d.id === "S112").nach).toBe("materialbestellung");
+    for (const d of DRAHT_NK_VERW_1214) expect(kat.find((x) => x.id === d.id)).toBe(d);
+    expect(kat.find((d) => d.id === "S110").nach).toBe("nichtkonformitaet");
+    expect(ids.slice(-3)).toEqual(["S110", "S111", "S112"]);
+    // et dans l'autre sens, rien ne se perd non plus
+    const umgekehrt = drahtKatalogNkVerw(drahtKatalogResPsa(basis, true), true).map((d) => d.id);
+    for (const id of ["S110", "S111", "S112"]) expect(umgekehrt.filter((x) => x === id)).toHaveLength(1);
+    // AUS des deux côtés : le même objet qu'hier
+    expect(drahtKatalogResPsa(drahtKatalogNkVerw(basis, false), false)).toBe(basis);
+    // aucun lien NK ne porte l'id du lien PSA
+    expect(DRAHT_NK_VERW_1214.some((d) => d.id === DRAHT_RES_PSA_1214[0].id)).toBe(false);
+  });
+  it("l'edge, les Verbindungen et les textes composent ResPsa AUTOUR de NkVerw", () => {
+    const edge = fs.readFileSync(path.join(process.cwd(), "supabase/functions/netz-vorschlaege/index.ts"), "utf8");
+    expect(edge).toMatch(/vorschlaege: drahtKatalogResPsa\(drahtKatalogNkVerw\(drahtKatalogLnOffenbach\(.*\), nkVerwSchalter\(karte\)\), resPsa\), t2 \}\);/);
+    const vb = fs.readFileSync(path.join(process.cwd(), "src/modules/tagesbericht/netzVerbindungen.js"), "utf8");
+    expect(vb).toMatch(/katalog = drahtKatalogResPsa\(drahtKatalogNkVerw\(/);
+    const vs = fs.readFileSync(path.join(process.cwd(), "src/modules/tagesbericht/netzVorschlaege.js"), "utf8");
+    expect(vs).toMatch(/nkVerwDraht\(txt\(v && v\.draht_id\), nkVerwSchalter\(\(k\) => schalterAn\(k\) === true\)\) \|\| resPsaDraht\(/);
   });
 });

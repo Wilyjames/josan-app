@@ -77,3 +77,25 @@ selbstSchalterRegistrieren({
 
 La page « Wie selbstständig arbeitet dein Zwilling? » le montre sous les cinq choix (clé maîtresse AN seulement), un clic de la
 Geschäftsführung = un `setzen(!an)`. Le stockage, le droit et la trace restent chez la fenêtre (sa migration, sa clé de domaine).
+
+## NK d'AUTO-VERW → Netz (20261214120700, DOK 14.12)
+
+- Faits serveur, groupe « regel » (`tagesbericht_netz_ereignisse_regel`, clé de groupe `netz:regel_server_1204`) : `regel:nk_frist_ueberschritten`
+  et `regel:nk_wirksamkeit_offen`, objet = l'id du dossier NK (forme `[A-Za-z0-9_.-]{1,80}` ; un id hors forme est écarté). Source :
+  `verw_nk_offene_schritte` (AUTO-VERW 20261214180100), lue À L'APPEL seulement si elle existe ; hors de ses clés
+  (`autopilot:verw_1214` + `zwilling:autopilot_1214`) elle rend `{lauf:"aus"}` → aucun fait. `netz_motor_fakt_da` juge les deux sortes
+  (une proposition se ferme quand le fait disparaît).
+- Liens (client et bord `netz-vorschlaege`, `src/lib/zwilling/drahtNkVerw1214.js`), sous les deux clés — une RELANCE (DOK 14.12) :
+  R40 / R41 **meldet** l'étape #2 « Maßnahme umsetzen » / #3 « Wirksamkeit prüfen » de l'Ablauf `nichtkonformitaet` qui TOURNE pour ce
+  dossier (netzLauf : un « melden » de règle seulement sur un Ablauf en cours) ; S110 / S111 **startet** seulement si aucun ne tourne,
+  et jamais deux (les deux faits s'excluent pour un dossier). `T2_REGELN` porte les deux sortes.
+- Non classés dans `netz_schutz_klassen` : ils restent « neu » (un humain) tant que la Leitung ne les classe pas. Le bord n'est pas
+  redéployé (rien posé en staging ni en prod).
+
+## Avertissement préalable : client et irréversible (DOK 14.12, délégation de la propriétaire)
+
+Obligatoire avant toute action qui touche un client (`kunde`) ou qu'on ne peut pas défaire (`unumkehrbar`) : jamais « seul » d'emblée.
+Netz : sous la clé, ces gestes sont plafonnés au niveau 2 (`netz_motor_stufe`, 120100) — l'annonce part, le délai d'opposition
+(`einspruch_stunden`, 24 Std. par défaut) court, puis seulement le geste. Une fenêtre de domaine fait de même : `autopilot_darf(d, 4)`
+ne suffit pas pour un tel geste ; elle annonce d'abord et attend le délai sans « Nein ». Argent hors paie : suit le niveau réglé ;
+paie : toujours 1 (proposer). Étape morte : 14 jours.
