@@ -17,7 +17,7 @@
 //   · LE POIDS du profil dans la boucle générale (profilSollAusGesamt de kette.js).
 //  Pur. Aucune donnée de paie, aucune donnée de santé.
 // ============================================================
-import { PROFIL_REGELKREISE, STUNDEN_JE_FALL } from "../etape4/profilRegelkreis.js";
+import { PROFIL_REGELKREISE, STUNDEN_JE_FALL, zielMitZeitbefund } from "../etape4/profilRegelkreis.js";   /* MANQUE n°282 (14.12) : + zielMitZeitbefund, concept:zeitbefund_ln_1214 (AUS : les règles d'hier) */
 import { faktTrifft } from "../stundenKette.js"; import { wahrheitAn } from "../kettePremium/wahrheit.js";   // ligne 44 (HF1)
 import { messungAn } from "../messung/schalter.js";   // MESURE · ligne 49
 import { q1KonzeptAn, nachEngpass } from "../q1Konzept/q1Konzept.js";   // Q1 #47 (zwilling:q1_konzept_1213) : le goulot d'abord ; AUS : rien
@@ -235,7 +235,7 @@ export function zieleDefinition(profil) {
   const out = [];
   for (const z of def.ziele) {
     const g = GETRENNT[`${profil}:${z.id}`];
-    if (g) out.push(...g); else out.push({ id: z.id, text: z.text, regeln: [...z.regeln] });
+    if (g) out.push(...g); else out.push({ id: z.id, text: z.text, regeln: [...zielMitZeitbefund(txt(profil), z).regeln] });
   }
   return { def, ziele: out };
 }
