@@ -140,6 +140,10 @@ describe("DOK 1214 · Projekt-Dokumentation — le document suit le plan", () =>
     const zonen = zonenNorm([{ zone: "k1", funktion: "Baustellenkoordination" }, { funktion: "Bauüberwachung" }, { funktion: "" }]);
     expect(zonen).toEqual([{ zone: "k1", funktion: "Baustellenkoordination" }, { zone: "k2", funktion: "Bauüberwachung" }]);
     expect(zonenNorm([])).toEqual(ZONEN_STANDARD);
+    // le nom du coordinateur prévu (facultatif) : gardé, borné, jamais inventé ; sur la ligne de signature du PDF
+    const mitName = zonenNorm([{ zone: "k1", funktion: "Baustellenkoordination", name: "  Kai Erfunden  " }, { funktion: "Bauüberwachung", name: "" }]);
+    expect(mitName).toEqual([{ zone: "k1", funktion: "Baustellenkoordination", name: "Kai Erfunden" }, { zone: "k2", funktion: "Bauüberwachung" }]);
+    expect(dokuGabarit(I, mitName).unterschriften.map((u) => u.label)).toEqual(["Baustellenkoordination · Kai Erfunden — Name, Datum, Unterschrift", "Bauüberwachung — Name, Datum, Unterschrift"]);
     const G = dokuGabarit(I, zonen);
     const ohne = dokuDokument(I);
     expect(ohne.unterschriften).toEqual([]);

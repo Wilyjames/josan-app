@@ -139,7 +139,8 @@
 
 /* ---------- signatures ---------- */
 .sec.pd .pd-zonen-edit{display:flex;flex-direction:column;gap:var(--sp-2)}
-.sec.pd .pd-zone-edit{display:flex;gap:var(--sp-2);align-items:flex-end}
+.sec.pd .pd-zone-edit{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:flex-end}
+.sec.pd .pd-zone-edit>.pd-feld{flex:1 1 14rem;min-width:0}   /* Funktion | Name des Koordinators ; mobile : l'un sous l'autre */
 .sec.pd .pd-zone-edit>.pd-feld{flex:1 1 auto}
 .sec.pd .pd-rund{min-width:var(--tap,2.75rem);justify-content:center}
 .sec.pd .pd-plus{align-self:flex-start}
@@ -156,6 +157,7 @@
 .sec.pd .pd-zone-bild span{font-size:var(--fs-xs);font-style:italic;color:var(--pd-leise);padding-bottom:var(--sp-2)}
 .sec.pd .pd-zone-text{display:flex;flex-direction:column;gap:.125rem;font-size:var(--fs-xs);color:var(--pd-leise);overflow-wrap:anywhere}
 .sec.pd .pd-zone-text b{color:var(--pd-tinte);font-size:var(--fs-sm)}
+.sec.pd .pd-zone-text b.pd-zone-erwartet{font-style:italic;font-weight:600}   /* le nom PRÉVU, pas encore signé */
 .sec.pd .pd-zone>.pd-gold-knopf{align-self:stretch;justify-content:center}
 .sec.pd .pd-pad{display:flex;flex-direction:column;gap:var(--sp-3);border:1px solid var(--pd-gold);border-radius:var(--r-l,1rem);padding:var(--sp-4);background:var(--flaeche);box-shadow:var(--pd-schatten)}
 .sec.pd .pd-pad-kopf{display:flex;flex-direction:column;gap:.125rem}

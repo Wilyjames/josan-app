@@ -307,6 +307,9 @@ export default function ProjektDokumentation({ projekt, weeks = [], nachtraege =
                       <label className="pd-feld"><span>{tt("Unterschrift")} {i + 1} · {tt("Funktion")}</span>
                         <input className="inp" type="text" maxLength={120} value={z.funktion} data-testid={`pd-zone-${i}`}
                           onChange={(ev) => setE({ zonen: zonen.map((y, j) => (j === i ? { ...y, funktion: ev.target.value } : y)) })} /></label>
+                      <label className="pd-feld"><span>{tt("Name des Koordinators")}</span>
+                        <input className="inp" type="text" maxLength={120} autoComplete="name" value={z.name || ""} placeholder={tt("Vor- und Nachname (optional)")} data-testid={`pd-zone-name-${i}`}
+                          onChange={(ev) => setE({ zonen: zonen.map((y, j) => (j === i ? { ...y, name: ev.target.value } : y)) })} /></label>
                       {zonen.length > 1 && <button type="button" className="btn-ghost sm pd-rund" aria-label={tt("Unterschrift entfernen")} onClick={() => setE({ zonen: zonen.filter((_, j) => j !== i) })}><LinienIcon name="kreuz" size={14} /></button>}
                     </div>
                   ))}
@@ -322,11 +325,11 @@ export default function ProjektDokumentation({ projekt, weeks = [], nachtraege =
                       <div className="pd-zone-kopf"><span>{tt("Unterschrift")} {i + 1}</span><b>{z.funktion}</b></div>
                       <div className="pd-zone-bild">{s ? <img src={s.bild} alt={`${tt("Unterschrift")} ${s.name}`} /> : <span>{tt(lebend ? "ausstehend" : "nach dem Speichern")}</span>}</div>
                       <div className="pd-zone-text">
-                        <b>{s ? s.name : tt("Name in Klarschrift")}</b>
+                        <b className={!s && z.name ? "pd-zone-erwartet" : undefined}>{s ? s.name : z.name || tt("Name in Klarschrift")}</b>
                         <span>{s ? `${s.funktion} · ${deZeit(s.zeit)}` : tt("Funktion · Datum, Uhrzeit")}</span>
                       </div>
                       {offen && (!signiert || signiert.zone !== z.zone) && <button type="button" className="btn-dark pd-gold-knopf" data-testid={`pd-signieren-${z.zone}`}
-                        onClick={() => setSigniert({ zone: z.zone, name: "", funktion: z.funktion, bild: null })}><LinienIcon name="stift" size={14} />{tt("Unterschreiben")}</button>}
+                        onClick={() => setSigniert({ zone: z.zone, name: z.name || "", funktion: z.funktion, bild: null })}><LinienIcon name="stift" size={14} />{tt("Unterschreiben")}</button>}
                     </div>
                   );
                 })}

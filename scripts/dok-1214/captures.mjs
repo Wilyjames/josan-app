@@ -134,17 +134,20 @@ for (const breite of [1440, 390]) await lauf(`ablauf-${breite}`, async () => {
   await page.fill('[data-testid="pd-erg-anmerkungen"]', "Abnahme der Weiche 12 durch den Auftraggeber am Freitag (erfunden)");
   await page.click('[data-testid="pd-zone-plus"]');
   await page.fill('[data-testid="pd-zone-1"]', "Bauüberwachung");
+  // le nom du coordinateur PRÉVU, saisi avant « Speichern » (ordre de la propriétaire 14.12)
+  await page.fill('[data-testid="pd-zone-name-0"]', "Kai Erfunden"); await page.fill('[data-testid="pd-zone-name-1"]', "Lea Erfunden");
   await aufnahme(page, `ablauf-${breite}-1-vorschau`, fehler, { nurDoku: true });
   await page.click('[data-testid="pd-speichern"]'); await page.waitForSelector('[data-testid="pd-signieren-k1"]');
   await aufnahme(page, `ablauf-${breite}-2-gespeichert`, fehler, { nurDoku: true });
   await page.click('[data-testid="pd-signieren-k1"]'); await page.waitForSelector('[data-testid="pd-pad"]');
-  await page.fill('[data-testid="pd-pad-name"]', "Kai Erfunden"); await page.fill('[data-testid="pd-pad-funktion"]', "Teamleiter");
+  mesures.push(`ablauf-${breite}-pad\tname_vorbelegt=${await page.inputValue('[data-testid="pd-pad-name"]')}`);   // pré-rempli, modifiable
+  await page.fill('[data-testid="pd-pad-funktion"]', "Teamleiter");
   await signieren(page);
   await aufnahme(page, `ablauf-${breite}-3-pad`, fehler, { nurDoku: true });
   await page.click('[data-testid="pd-pad-speichern"]'); await page.waitForSelector('[data-testid="pd-eingefroren"]');
   await aufnahme(page, `ablauf-${breite}-4-teilweise-signiert`, fehler, { nurDoku: true });
   await page.click('[data-testid="pd-signieren-k2"]'); await page.waitForSelector('[data-testid="pd-pad"]');
-  await page.fill('[data-testid="pd-pad-name"]', "Lea Erfunden"); await page.fill('[data-testid="pd-pad-funktion"]', "Bauüberwachung");
+  await page.fill('[data-testid="pd-pad-funktion"]', "Bauüberwachung");
   await signieren(page); await page.click('[data-testid="pd-pad-speichern"]');
   await page.waitForFunction(() => !document.querySelector('[data-testid="pd-pad"]'));
   await aufnahme(page, `ablauf-${breite}-5-unterschrieben`, fehler, { nurDoku: true });

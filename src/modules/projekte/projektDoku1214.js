@@ -274,7 +274,9 @@ export function zonenNorm(zonen) {
     const f = clean(z && z.funktion).slice(0, 120); if (!f) continue;
     let id = typeof (z && z.zone) === "string" && /^[a-z0-9_-]{1,24}$/.test(z.zone) ? z.zone : `k${out.length + 1}`;
     let i = out.length + 1; while (ids.has(id)) id = `k${++i}`;
-    ids.add(id); out.push({ zone: id, funktion: f });
+    // le nom du coordinateur prévu (facultatif, ordre de la propriétaire 14.12) : affiché sur la carte, pré-rempli dans le pad
+    const nm = clean(z && z.name).slice(0, 120);
+    ids.add(id); out.push(nm ? { zone: id, funktion: f, name: nm } : { zone: id, funktion: f });
     if (out.length >= MAX_ZONEN) break;
   }
   return out.length ? out : ZONEN_STANDARD.map((z) => ({ ...z }));
@@ -324,7 +326,7 @@ export function dokuGabarit(inhalt, zonen = ZONEN_STANDARD) {
       tab("Abweichungen (Storno, Ausfall)", "abweichungen", [{ feld: "datum", label: "Datum", gewicht: 2 }, { feld: "name", label: "Name", gewicht: 5 }, { feld: "grund", label: "Grund", gewicht: 6 }]),
       { art: "hinweis", text: "Erstellt aus dem aktuellen Stand der Planung der Josan-App. Stunden = Plan-Stunden netto (Pause des Plans abgezogen); keine Lohnabrechnung." },
     ],
-    unterschriften: zonenNorm(zonen).map((z) => ({ id: z.zone, label: `${z.funktion} — Name, Datum, Unterschrift`, art: "zone" })),
+    unterschriften: zonenNorm(zonen).map((z) => ({ id: z.zone, label: `${z.funktion}${z.name ? ` · ${z.name}` : ""} — Name, Datum, Unterschrift`, art: "zone" })),
   };
 }
 
