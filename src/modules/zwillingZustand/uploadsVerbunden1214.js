@@ -1,6 +1,6 @@
 // ============================================================
 //  ULTRA (14.12.2026) — LES UPLOADS BRANCHÉS AU ZWILLING, PART CLIENT (clé zwilling:uploads_verbunden_1214, avec
-//  zwilling:ein_zustand_1213). Relevé : travail/ULTRA/UPLOADS-1214.md (bus). Part serveur : 20261214180000.
+//  zwilling:ein_zustand_1213). Relevé : travail/ULTRA/UPLOADS-1214.md (bus). Part serveur : 20261214200000.
 //
 //  LE LN DÉPOSÉ DEPUIS LE PLAN DU MITARBEITER (MaPlan.jsx `upLn`, servi aussi par maDesign2/plan/Plan.jsx) écrit state:ln
 //  directement : ln_fehlt se ferme déjà (Kompass), mais la Glocke « ln_eingereicht » (Draht R03 → ln_anforderung#3) et la

@@ -1,5 +1,5 @@
 -- =============================================================================
--- INVERSE de 20261214180000_zwilling_uploads_verbunden.sql (ULTRA, 14.12.2026) — n'efface aucune donnée.
+-- INVERSE de 20261214200000_zwilling_uploads_verbunden.sql (ULTRA, 14.12.2026) — n'efface aucune donnée.
 -- Retire le déclencheur trg_98_zwilling_uploads et les fonctions neuves. Les faits d'upload RESTENT dans zwilling_fakten
 -- (trace) ; ceux encore ouverts sont FERMÉS (offen = false, daten.zu = « inverse ») pour que plus rien n'attende dans la
 -- file : la file redevient celle d'avant. Aucun DELETE, aucune table touchée d'autre.

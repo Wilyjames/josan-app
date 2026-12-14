@@ -1,5 +1,5 @@
 // ============================================================
-//  ULTRA (14.12.2026) · 20261214180000 — LES UPLOADS ENTRENT DANS L'ÉTAT UNIQUE DU ZWILLING (clé zwilling:uploads_verbunden_1214).
+//  ULTRA (14.12.2026) · 20261214200000 — LES UPLOADS ENTRENT DANS L'ÉTAT UNIQUE DU ZWILLING (clé zwilling:uploads_verbunden_1214).
 //  Monde = toutes les migrations + seed (droits de prod) ; la nôtre jouée à part pour mesurer avant / après. DONNÉES INVENTÉES
 //  « (erfunden) ».
 //   ① AUS (aucune clé, ou une seule des deux) : app_state s'écrit comme en prod, aucun fait, aucune fonction existante touchée
@@ -19,7 +19,7 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, KONTEN } from "../m2-s-droits/_welt.js";
 import { kurzHash } from "../../modules/zwillingZustand/kurzHash.js";
 
-const MIG_F = "20261214180000_zwilling_uploads_verbunden.sql";
+const MIG_F = "20261214200000_zwilling_uploads_verbunden.sql";
 const lies = (d, f) => { const p = path.join(process.cwd(), "supabase", d, f); return fs.existsSync(p) ? fs.readFileSync(p, "utf8") : ""; };
 const MIG = lies("migrations", MIG_F);
 const INV = lies("rollback", MIG_F.replace(".sql", "_inverse.sql"));
@@ -78,10 +78,10 @@ beforeAll(async () => {
 }, 900_000);
 afterAll(async () => { await db?.close(); });
 
-describe("ULTRA · 20261214180000 · uploads → Zwilling", () => {
+describe("ULTRA · 20261214200000 · uploads → Zwilling", () => {
   it("⓪ la migration existe et la prod d'aujourd'hui n'ouvre aucun fait d'upload", async () => {
     expect(OHNE_MIG.fakten, "prod d'aujourd'hui : aucun fait d'upload").toBe(0);
-    expect(MIG, "migration 20261214180000 présente").not.toBe("");
+    expect(MIG, "migration 20261214200000 présente").not.toBe("");
     expect(INV, "inverse présent").not.toBe("");
     expect(await ex(MIG)).toBe("ok");
     expect(await ex(MIG), "rejouable").toBe("ok");
