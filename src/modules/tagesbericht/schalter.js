@@ -53,6 +53,7 @@
 //  « Aus dem Cockpit » dans la saisie de SON jour et la marque « aus Vorschlag ». Aucun droit neuf, aucune vue, aucun
 //  menu : tant que `tagesberichtVorschlagAn()` est faux, l'éditeur est celui d'hier et rien n'est demandé au serveur.
 // ============================================================
+import { hotfixAnzeigeAn } from "../../lib/hotfixAnzeige1214.js";   // HOTFIX 14.12 ⑤
 import { useZwillingVerteilung } from "../zwillingRegler/laden.js";   // Z1 (13.12)
 import { useZwillingZustand } from "../zwillingZustand/laden.js";   // Z1 (13.12) étape 2
 import { useSyncExternalStore } from "react";
@@ -331,7 +332,7 @@ export function istHauptprofil(account, drole) {
 export function tagesberichtMenue(menu, drole, { istHauptprofil: haupt = false, istLeitung = false, darfStand = false } = {}) {
   if (!Array.isArray(menu) || !tagesberichtAn() || !istProfil(drole)) return menu;
   const neu = [];
-  if (haupt === true && !menu.includes(TAGESBERICHT_ANSICHT)) neu.push(TAGESBERICHT_ANSICHT);
+  if (haupt === true && !(drole === "chefin" && hotfixAnzeigeAn()) && !menu.includes(TAGESBERICHT_ANSICHT)) neu.push(TAGESBERICHT_ANSICHT);   // HOTFIX 14.12 ⑤ (hotfix:anzeige_1214) : la Geschäftsführung n'écrit pas de Tagesbericht (serveur : 20261127110000) — plus de « Mein Tagesbericht » à son menu ; « Tagesberichte Team » (lecture, Leitung) reste
   if (istLeitung === true && !menu.includes(TEAM_ANSICHT)) neu.push(TEAM_ANSICHT);
   // lot 5 : le stand, sous la clé propre en plus (darfStand = darfTagesberichtStand(drole), jugé par l'appelant)
   if (darfStand === true && tagesberichtErinnerungAn() && !menu.includes(STAND_ANSICHT)) neu.push(STAND_ANSICHT);
