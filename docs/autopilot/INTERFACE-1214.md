@@ -56,7 +56,11 @@ Null / faux = le comportement d'aujourd'hui. Un exécuteur navigateur n'agit seu
 ## Accroche : UN interrupteur de fenêtre sur la page de réglage
 
 Pour un réglage propre à une fenêtre (ex. AUTO-TERRAIN « Eskalation an die GF », éteint par défaut, décision de la propriétaire).
-La fenêtre l'enregistre une fois au chargement de son module :
+**Convention de fichier (obligatoire)** : l'inscription vit dans `src/modules/<module>/autopilot*/selbst.js` (un dossier dont le nom
+commence par `autopilot`, directement sous le module, et un fichier `selbst.js`), par exemple
+`src/modules/terrain/autopilotTerrain/selbst.js`. La page la charge d'elle-même (`import.meta.glob("../../*/autopilot*/selbst.js",
+{ eager: true })` dans SelbstWahl.jsx) : rien d'autre à brancher. Le fichier ne fait que s'inscrire (aucun effet de bord d'écran).
+Contenu :
 
 ```js
 import { selbstSchalterRegistrieren } from "../zwillingRegler/selbst/selbst.js";

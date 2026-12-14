@@ -5380,6 +5380,10 @@
       "koerper:autopilot_darf(p_domaene text, p_noetig integer)",
       "koerper:autopilot_stufen_lesen()"
     ],
+    "20261214120500": [
+      "funktion:netz_autopilot_glocken_erloeschen()",
+      "koerper:netz_autopilot_glocken_erloeschen()"
+    ],
     "20261214140000": [
       "constraint:autopilot_terrain_1214_journal.autopilot_terrain_1214_journal_art_check",
       "constraint:autopilot_terrain_1214_journal.autopilot_terrain_1214_journal_art_ref_key",
