@@ -6,8 +6,8 @@
 //  premium et professionnels ». Sous la clé (« an ») :
 //   · la Zentrale « Assistenz » (Lage, Josan-Assistent, Entscheidungen) s'appelle « Cockpit » et vient EN PREMIER ;
 //   · l'entrée « Regler » s'appelle « Zwilling-Steuerung » ;
-//   · le menu se range par sections de pilotage : Cockpit, le pilotage, les ressources, le Digitaler Zwilling,
-//     les entrées personnelles, Kommunikation / Archiv / Lohn, puis Verwaltung & System et Mein Konto ;
+//   · le menu se range par sections de pilotage : Cockpit, Koordination, Disposition, Kommunikation, Lohn & Gehalt, le reste
+//     du pilotage, les ressources, le Digitaler Zwilling, les entrées personnelles, Archiv, puis Verwaltung & System et Mein Konto ;
 //   · chaque section est UN groupe au nom allemand (les en-têtes de groupe sont cachés dans la barre plate).
 //  Rien d'autre ne change : mêmes entrées (les mêmes tableaux [id, libellé, icône], sauf le libellé renommé), mêmes
 //  vues, mêmes droits (le menu reçu est déjà filtré), mêmes ancres d'entrée (`menue-eintrag-<vue>`), mêmes compteurs.
@@ -41,6 +41,9 @@ export const SEKTIONEN = Object.freeze([
   // le pilotage
   ["koordination", "KOORDINATION"],
   ["planung", "DISPOSITION"],
+  // la propriétaire (14.12, 2e message) : « Kommunikation et Lohn doivent être dans les 5 premiers »
+  ["kommunikation", "KOMMUNIKATION"],
+  ["lohn", "LOHN & GEHALT"],
   ["projekt", "PROJEKTE"],
   ["projektierung", "SICHERUNGSPLANUNG"],
   ["leistungsnachweise", "LEISTUNGSNACHWEISE"],
@@ -57,10 +60,8 @@ export const SEKTIONEN = Object.freeze([
   ["zwilling", "DIGITALER ZWILLING"],
   // les entrées personnelles
   ["tagesbericht", "TAGESBERICHT"],
-  // échanges, traces, paie
-  ["kommunikation", "KOMMUNIKATION"],
+  // les traces
   ["protokoll", "PROTOKOLL & ARCHIV"],
-  ["lohn", "LOHN & GEHALT"],
   // une entrée qu'aucune section ne nomme : ici, jamais perdue
   ["weitere", "WEITERE"],
   // en dernier
