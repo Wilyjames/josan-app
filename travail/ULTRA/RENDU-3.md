@@ -11,3 +11,6 @@ Statut : **commencé**.
   - Branchés : Nachweis déposé par le MA → fait « Nachweis eingereicht — prüfen und übernehmen » (ligne 79d494a15d, Verwaltung), fermé à l'Übernahme.
   - Banc : rouge 7/9 sans migration, vert 9/9 avec, en UTC et en Europe/Berlin.
 - En cours : obligations de la migration (vertretung-pglite, ETAT-CIBLE, fiche), bancs-gardes, build.
+- `ultra/uploads-zwilling-1214` @ 4ff83cce13 : ETAT-CIBLE (clé zwilling:uploads_verbunden_1214), fiche docs/schalter/zwilling-uploads-verbunden-1214.md, vertretung-pglite connaît la migration (24/24 UTC + Berlin).
+- `ultra/uploads-zwilling-1214` @ c1bd908079 : LN déposé depuis le Plan du MA (MaPlan.jsx upLn) → Glocke `ln_eingereicht` (Draht R03 → ln_anforderung#3) + fermeture de l'Anforderung, par les portes EXISTANTES (`meldeEingereicht` exportée telle quelle, `lnAnforderungSchliessen`). Banc client rouge (module absent) → vert 4/4.
+- En cours : bancs voisins (143 fichiers qui citent MaPlan / ln/repository / zwillingZustand), puis build.
