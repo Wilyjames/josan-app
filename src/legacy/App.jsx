@@ -262,7 +262,7 @@ import { useWoerterbuch, useBilanzWochen, useDossiers } from "../modules/smart/h
 // tiroir de Josan sur l'écran courant, et le retour d'un ordre de plan
 // (Wortlaut 456 ④).
 import { BILANZ_PROFILE } from "../modules/smart/bilanzRepository.js";
-import BilanzWoche from "../modules/smart/components/BilanzWoche.jsx";
+import BilanzWoche from "../modules/smart/components/BilanzWoche.jsx" ; import WirkungVorab from "../modules/zwillingRegler/vorSpeichern/WirkungVorab.jsx";
 import JosanTiroir from "../modules/smart/components/JosanTiroir.jsx" ; import ImpaktVorschau from "../modules/zwillingRegler/etape5/ImpaktVorschau.jsx"; import MaZwilling from "../modules/zwillingRegler/raccord7/MaZwilling.jsx";   /* Z1 raccordement 7 (13.12) : aperçu d'impact (Einsatztabelle, Urlaub) et bande du MA, clé zwilling:raccord_7_1213 (AUS : rien rendu, rien lu) */
 import { wochenbildFaellig, wocheVon } from "../lib/smart/bilanzWoche.js";
 import { josanZahlHier, tiroirKontext } from "../lib/smart/tiroir.js";
@@ -10945,7 +10945,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
                 <td className="c">{!nurLesen&&<button className="edp-del" onClick={()=>delP(bi,pi,d)}>{tt("×")}</button>}</td></tr>);})}
             </tbody></table>
             {!nurLesen&&<><button className="btn-addp" data-anker="kasten.mitarbeiter-plus" data-datum={isoDay(dd)} onClick={()=>addP(bi,d)}>+ {tt("Mitarbeiter")}</button><ImpaktVorschau geste="schicht_besetzung" schicht={{baustelle:clean(b.titles&&b.titles[d])||"",datum:isoDay(dd),uhrzeit:D&&D.uhrzeit,sid:(D&&D.sid)||"",personen:(b.pers||[]).filter(p=>p&&p.perDay&&p.perDay[d]&&(clean(p.perDay[d].gemeldet)||clean(p.perDay[d].abgerechnet))).length}}/></>}{/* Z1 R7 (13.12) : « Person einsetzen / herausnehmen », zwilling:raccord_7_1213 */}
-            {/* U1.3 / DEFAUT n153 — LE TIROIR, VISIBLE AVEC LE PLAN.
+            {!nurLesen&&<WirkungVorab week={week} bi={bi} d={d}/>}{/* U1.3 / DEFAUT n153 — LE TIROIR, VISIBLE AVEC LE PLAN.
                 Il etait d'abord dans le panneau « Assistent », qui est REPLIE
                 par defaut : le planificateur ne voyait « cette Schicht a 2
                 avertissements » qu'en cherchant quelqu'un d'autre. L'assistant
