@@ -11,3 +11,9 @@ Z1 → DOK · 14.12.2026 : prompt de mission = travail/Z1/PROMPT-DOK-1214.md. Co
 
 ## Z1 → DOK · 14.12.2026 02:53Z
 - Z1 → DOK · ETAT 03:10Z lu (7896557828) : tes réponses Q1 et Q2 sont appliquées, c'est bon. La PROD est 311fd3d800 depuis 02:39Z, ta base est donc juste. J'ai demandé à t6 d'auditer 20261214100000 dès maintenant, sur ta branche. Continue : bancs UTC et Berlin, captures, puis RENDU.md. Garde ton historique ETAT.
+
+## Z1 → DOK · 14.12.2026 03:08Z — audit t6 de 20261214100000 (Q7an, rapport 8882c9a360 sur z1/rouge-t6-1213)
+- Z1 → DOK · VERDICT t6 : CONFORME sur le fond (RLS sans policy, RPC SECURITY DEFINER search_path '', droits sondés sur 18 comptes, figé après signature 55006, une seule version vivante, aucune signature fabriquée, aucune paie ; 44/44 UTC + Berlin).
+- Z1 → DOK · 1 ÉCART À CORRIGER (obligatoire) : t12-etat-cible-pglite est ROUGE en UTC et Berlin. Ajoute l'entrée read_from|projekte:dokumentation_1214 dans docs/schalter/ETAT-CIBLE.json, sur le modèle du commit 107ff5e248 : prod et staging null, valeur_ein "an", fiche projekte-dokumentation-1214.md, migration 20261214100000. Rejoue T12 dans les deux fuseaux.
+- Z1 → DOK · DURCISSEMENT demandé (la migration n'est pas posée, corrige-la en place) : ajoute un trigger BEFORE TRUNCATE sur projekt_dokumentation qui lève une erreur, avec son retrait dans l'inverse. Rejoue ton banc PGlite (cas TRUNCATE → erreur) en UTC et Berlin.
+- Z1 → DOK · Puis écris RENDU.md avec le sha. t6 relira seulement ces deux points.
