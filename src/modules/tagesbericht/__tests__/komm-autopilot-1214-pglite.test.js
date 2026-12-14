@@ -7,6 +7,7 @@
 //   ④ A2 Glocke erlischt : cloche netz:motor d'une étape close / d'un geste hinfällig retirée ; étape ouverte : gardée ;
 //      cloche d'une offre décidée retirée ; jamais une ligne effacée
 //   ⑤ A1 Vertretung : le tic appelle tagesbericht_uebergabe_glocken (sous les clés du module), sans erreur
+//   ⑤b A4 relance de la Quittung (dès 10:00, jour ouvré), A5 rappel Rückgabe ; éteintes une fois faites
 //   ⑥ rejeu : un second tic ne refait rien ; écran : automatisch_heute, wartet
 //   ⑦ inverse : tic neutre, trace gardée
 //  DONNÉES INVENTÉES (comptes de banc _welt.js) ; aucune personne réelle, aucune donnée de paie.
@@ -94,6 +95,21 @@ beforeAll(async () => {
   O.netzZu = await netzGlocke(1, true);
   O.netzOffen = await netzGlocke(2, false);
   O.netzHin = await netzGlocke(3, false, "hinfaellig");
+  // A4 : banc_komm2, titulaire VON absent (fenêtre), Vertretung AN ; une Übergabe-Notiz non quittiert
+  // A5 : banc_komm3, titulaire qm, fenêtre finie avant-hier, Vertretung material ; aucune Rückgabe
+  await H.q("insert into public.tagesbericht_funktionen (id, name) values ('banc_komm2', 'Banc Zwei'), ('banc_komm3', 'Banc Drei') on conflict do nothing");
+  await H.q(`insert into public.tagesbericht_zuordnungen (id, profil_id, funktion_id, art, gueltig_ab, rang) values
+    ('${T}81', $1, 'banc_komm2', 'haupt', date '2026-01-01', null), ('${T}82', $2, 'banc_komm2', 'vertretung', date '2026-01-01', 1),
+    ('${T}83', $3, 'banc_komm3', 'haupt', date '2026-01-01', null), ('${T}84', $4, 'banc_komm3', 'vertretung', date '2026-01-01', 1)`,
+    [sub(VON), sub(AN), sub("qm"), sub("material")]);
+  await H.q(`insert into public.tagesbericht_fenster (id, profil_id, von, bis, quelle) values
+    ('${T}85', $1, ((now() at time zone 'Europe/Berlin')::date) - 1, ((now() at time zone 'Europe/Berlin')::date) + 3, 'leitung'),
+    ('${T}86', $2, ((now() at time zone 'Europe/Berlin')::date) - 6, ((now() at time zone 'Europe/Berlin')::date) - 2, 'leitung')`, [sub(VON), sub("qm")]);
+  O.notiz = (await H.q(`insert into public.tagesbericht_uebergaben (fenster_id, funktion_id, profil_id, text) values ('${T}85', 'banc_komm2', $1, 'Banc Notiz') returning id`, [sub(VON)]))[0].id;
+  await H.q("create or replace function public.komm_autopilot_1214_stunde() returns int language sql stable set search_path = '' as $$ select 11 $$");   // banc : 11:00
+  const a4 = (await H.q(`select extract(isodow from (now() at time zone 'Europe/Berlin')::date) < 6
+    and public.tagesbericht_traeger_am('banc_komm2', (now() at time zone 'Europe/Berlin')::date) ->> 'art' = 'vertretung' r`))[0].r;
+  O.a4Erwartet = !!a4;
 }, 600000);
 afterAll(async () => { if (W && W.close) await W.close(); });
 
@@ -116,7 +132,8 @@ describe("① le fichier", () => {
 
 describe("② clés AUS : l'app d'aujourd'hui", () => {
   it("aucune clé, ou la maîtresse seule, ou la clé du domaine seule : rien ne bouge", async () => {
-    await H.schalter({ "tagesbericht:modul": "an", "tagesbericht:dialog": "an", "tagesbericht:vertretung": "an", "tagesbericht:uebergabe": "an" });
+    await H.schalter({ "tagesbericht:modul": "an", "tagesbericht:dialog": "an", "tagesbericht:vertretung": "an", "tagesbericht:uebergabe": "an",
+      "tagesbericht:uebergabe_quittung": "an", "tagesbericht:rueckgabe": "an" });
     for (const o of [{}, { "zwilling:autopilot_1214": "an" }, { "autopilot:kommunikation_1214": "an", "zwilling:autopilot_1214": "aus" }]) {
       await H.ohne("zwilling:autopilot_1214"); await H.ohne("autopilot:kommunikation_1214");
       if (Object.keys(o).length) await H.schalter(o);
@@ -124,7 +141,7 @@ describe("② clés AUS : l'app d'aujourd'hui", () => {
       expect(await H.heute(AN)).toEqual({ an: false });
     }
     expect(await H.spur()).toBe(0);
-    for (const id of Object.values(O).filter((x) => !String(x).startsWith("netz:"))) expect(await H.status(id)).toBe("angeboten");
+    for (const id of [O.abwesend, O.jung, O.alt, O.heute]) expect(await H.status(id)).toBe("angeboten");
     expect((await H.glocke(sub(AN), O.netzZu)).zurueckgezogen_am).toBeNull();
   });
   it("refus : anon, Mitarbeiter, sans profil", async () => {
@@ -159,6 +176,23 @@ describe("③ ④ ⑤ clés AN", () => {
     expect((await H.glocke(sub(AN), O.netzOffen)).zurueckgezogen_am).toBeNull();
     expect((await H.glocke(sub(AN), `tb:wg:${O.alt}:konto:${sub(AN)}`)).zurueckgezogen_am).not.toBeNull();
     expect((await H.glocke(sub(AN), `tb:wg:${O.jung}:konto:${sub(AN)}`)).zurueckgezogen_am).toBeNull();
+  });
+  it("A4 / A5 : relances, une seule fois ; l'accusé et le texte restent humains", async () => {
+    const q4 = await H.q("select count(*)::int n from public.notifications where quelle_id like 'komm:quittung:%' and empfaenger_id = $1 and zurueckgezogen_am is null", [sub(AN)]);
+    const werktag = (await H.q("select extract(isodow from (now() at time zone 'Europe/Berlin')::date) < 6 r"))[0].r;
+    expect(O.a4Erwartet).toBe(werktag);   // un jour ouvré, la fonction est bien portée par la Vertretung : la relance est due
+    expect(q4[0].n).toBe(O.a4Erwartet ? 1 : 0);
+    expect(r.erinnerungen.gelaufen).toBe(true);
+    const r5 = await H.q("select empfaenger_id from public.notifications where quelle_id like 'komm:rueckgabe:%' and zurueckgezogen_am is null");
+    expect(r5.map((x) => x.empfaenger_id)).toEqual([sub("material")]);
+    expect(Number((await H.q("select count(*) n from public.tagesbericht_uebergabe_quittungen"))[0].n)).toBe(0);
+    expect(Number((await H.q("select count(*) n from public.tagesbericht_rueckgaben"))[0].n)).toBe(0);
+  });
+  it("A5 : Rückgabe écrite → la relance s'éteint", async () => {
+    await H.q(`insert into public.tagesbericht_rueckgaben (fenster_id, funktion_id, profil_id, text) values ('${T}86', 'banc_komm3', $1, 'Banc')`, [sub("material")]);
+    const r2 = await H.als("service", "select public.komm_autopilot_1214_erinnerungen() r");
+    expect(r2.zurueckgezogen).toBeGreaterThanOrEqual(1);
+    expect(Number((await H.q("select count(*) n from public.notifications where quelle_id like 'komm:rueckgabe:%' and zurueckgezogen_am is null"))[0].n)).toBe(0);
   });
   it("trace « automatisch » : raison, jamais un nom", async () => {
     const s = await H.q("select art, grund, anzahl, bezug from public.komm_autopilot_1214_spur order by id");

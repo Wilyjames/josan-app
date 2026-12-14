@@ -17,6 +17,7 @@
 //     team_anforderung_*), Anträge / Mitteilungen / Postfach → leurs écrans (`go`).
 //  Ce qui n'existe pas au serveur reste visible, vide (« gerade nicht lesbar »).
 // ============================================================
+import { bsStundenFn } from "./kommNachStunden.js";   // AUTO-KOMM (14.12) : fils de chantier par heures en jeu
 import { createElement, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"; import { faul } from "../../../components/FaulerBildschirm.jsx"; const SchwarzesBrettFaul = faul(() => import("../../anschlaege/components/SchwarzesBrett.jsx"), { still: true });   // 11.11 (P027-6) : dasselbe Modul wie App.jsx:719 — kein neuer Chunk
 import "./kommRahmen.css"; import "./teamPremium.css"; import { teamPremiumAttribute } from "./teamPremium.js"; import "./avatarProportion.css"; import { chatAvatarProportionAttribute } from "./avatarProportion.js"; import { createPortal } from "react-dom";   // la fenêtre « Gruppe umbenennen » hors du cadre (container-type : fixed y serait pris)
 import { tt } from "../../../i18n.js";
@@ -514,6 +515,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
     const l = (bsLetzte[i] && Array.isArray(bsLetzte[i].data) ? bsLetzte[i].data : []).slice(-1)[0] || null;
     return { faden: f, u: bsUnread[f.id] || 0, letzte: l ? { ...l, wer: vonNameAnzeige(l.vonName, dispoProfiles) } : null };
   })), [bsKomm, bsFaeden, bsStand, bsUnread, dispoProfiles]);   // eslint-disable-line react-hooks/exhaustive-deps -- useQueries rend un tableau neuf à chaque rendu : bsStand (instants de lecture) dit s'il a changé
+  const bsStunden = useMemo(() => (bsKomm ? null : bsStundenFn(week, baustellen)), [bsKomm, week, baustellen]);   // AUTO-KOMM (14.12) : clé autopilot:kommunikation_1214 ; AUS : null
   const todosEcht = useMeineTodos(useMemo(() => ({ rolle: ich.drole || "", id: (aufgabenIch && aufgabenIch.kontoId) || "" }), [ich.drole, aufgabenIch]));
   // 08.11 KOMM-DESIGN-6 : dans le monde komm (DEV, ?welt=komm), les Aufgaben des images, en mémoire (kommWelt.js kommTodos) ; ailleurs, le module.
   const [kommAufg, setKommAufg] = useState(null);
@@ -627,10 +629,10 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
   const [stummDm, setStummDm] = useState(null);   // KOMM-12 ③ : mes sourdines de conversations privées (uuid des partenaires)
   const stummLaden = useCallback(() => dmStumm.lesen().then(setStummDm), []);
   useEffect(() => { stummLaden(); }, [stummLaden]);
-  const zeilenAlle = useMemo(() => chatZeilen({ alle: alleInfo, gruppe, gruppeU, ich, jetzt, showroom, teamGruppen: tGruppen, brett: brett.liste, sakra, eingaenge, baustellen, abteilungName, maFaeden, alleProfil: alleProf, meinArchiv, meineMerker,
-    gespraeche: alleK.gespraeche.map((k) => ({ ...k, anzeige: wer(k), aufgabe: offeneAufgabeMit(dispoMsgs, ich, k) })) }), [alleInfo.nachrichten.length, alleAntwort, gruppe, gruppeU, ich, jetzt, showroom, alleK, gStand, gGelesen, brett.liste, sakra, eingaenge, baustellen, maFaeden, alleProf, meinArchiv, meineMerker]);   // eslint-disable-line react-hooks/exhaustive-deps
-  const zeilen = useMemo(() => chatZeilen({ alle: alleInfo, gruppe, gruppeU, ich, jetzt, showroom, teamGruppen: tGruppen, brett: brett.liste, sakra, eingaenge, baustellen, abteilungName, maFaeden, alleProfil: alleProf, filter, suche: q, archiv: q ? null : false, meinArchiv, meineMerker,
-    gespraeche: alleK.gespraeche.map((k) => ({ ...k, anzeige: wer(k), aufgabe: offeneAufgabeMit(dispoMsgs, ich, k) })) }), [alleInfo.nachrichten.length, alleAntwort, gruppe, gruppeU, ich, jetzt, showroom, alleK, gStand, gGelesen, brett.liste, sakra, eingaenge, baustellen, maFaeden, alleProf, filter, q, meinArchiv, meineMerker]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const zeilenAlle = useMemo(() => chatZeilen({ alle: alleInfo, gruppe, gruppeU, ich, jetzt, showroom, teamGruppen: tGruppen, brett: brett.liste, sakra, eingaenge, baustellen, bsStunden, abteilungName, maFaeden, alleProfil: alleProf, meinArchiv, meineMerker,
+    gespraeche: alleK.gespraeche.map((k) => ({ ...k, anzeige: wer(k), aufgabe: offeneAufgabeMit(dispoMsgs, ich, k) })) }), [alleInfo.nachrichten.length, alleAntwort, gruppe, gruppeU, ich, jetzt, showroom, alleK, gStand, gGelesen, brett.liste, sakra, eingaenge, baustellen, bsStunden, maFaeden, alleProf, meinArchiv, meineMerker]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const zeilen = useMemo(() => chatZeilen({ alle: alleInfo, gruppe, gruppeU, ich, jetzt, showroom, teamGruppen: tGruppen, brett: brett.liste, sakra, eingaenge, baustellen, bsStunden, abteilungName, maFaeden, alleProfil: alleProf, filter, suche: q, archiv: q ? null : false, meinArchiv, meineMerker,
+    gespraeche: alleK.gespraeche.map((k) => ({ ...k, anzeige: wer(k), aufgabe: offeneAufgabeMit(dispoMsgs, ich, k) })) }), [alleInfo.nachrichten.length, alleAntwort, gruppe, gruppeU, ich, jetzt, showroom, alleK, gStand, gGelesen, brett.liste, sakra, eingaenge, baustellen, bsStunden, maFaeden, alleProf, filter, q, meinArchiv, meineMerker]);   // eslint-disable-line react-hooks/exhaustive-deps
   const zeilenArchiv = zeilenAlle.filter((z) => z.archiviert);
   const chatsU = zeilenAlle.filter((z) => z.u > 0 && !z.archiviert).length;
   const kopf = kopfZahlen({ zahl, chatsU, archivU: zeilenAlle.filter((z) => z.u > 0 && z.archiviert).length, dringend: zeilenAlle.some((z) => z.u > 0 && z.urg) });   // HOTFIX 11.11 rubriques : plus de `railFest` — le bouton masque le rail à TOUTES les largeurs (§46), la pastille porte donc la somme de CE QUI EST CACHÉ : aucune information perdue au bureau

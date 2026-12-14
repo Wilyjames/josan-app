@@ -31,6 +31,9 @@
 --     personne avait dit oui. Pendant le délai, la personne garde ses boutons (Annehmen / Ablehnen) : c'est l'Einspruch.
 --     Qui a déjà la tâche ce jour-là → refusée. Chaque décision : cloche à l'offrant (et à la personne si acceptée),
 --     trace « automatisch » avec la raison.
+--  ⑤b A4 relance « Gelesen und übernommen » (une par note et par jour, dès 10:00, à la personne qui porte la fonction) ;
+--     A5 rappel de la Rückgabe-Notiz (une fois, aux personnes qui ont remplacé, 7 jours après la fenêtre). L'accusé et
+--     le texte restent humains ; seule la relance est automatique. Chacune s'éteint seule quand elle n'est plus due.
 --  ⑥ public.komm_autopilot_1214_ticken() — le tic (service_role seulement), et le job pg_cron « komm-autopilot-1214 »
 --     (toutes les 30 min). Clés AUS : le job tourne et ne fait rien.
 --  ⑦ public.komm_autopilot_1214_heute() — l'écran : « Heute automatisch erledigt: n » (par sorte) et ce qui attend
@@ -47,7 +50,8 @@ create table if not exists public.komm_autopilot_1214_spur (
   am     timestamptz not null default now(),
   tag    date not null default ((now() at time zone 'Europe/Berlin')::date),
   art    text not null check (art in ('vertretung_glocke', 'glocke_erloschen', 'weitergabe_angenommen',
-                                      'weitergabe_abgelehnt', 'weitergabe_glocke_erloschen')),
+                                      'weitergabe_abgelehnt', 'weitergabe_glocke_erloschen',
+                                      'quittung_erinnerung', 'rueckgabe_erinnerung', 'erinnerung_erloschen')),
   grund  text not null check (length(grund) between 1 and 300),
   anzahl int  not null default 1 check (anzahl between 0 and 100000),
   bezug  text check (bezug is null or bezug ~ '^[A-Za-z0-9_:#./-]{1,200}$')
@@ -237,6 +241,109 @@ $$;
 revoke all on function public.komm_autopilot_1214_weitergaben() from public, anon, authenticated;
 grant execute on function public.komm_autopilot_1214_weitergaben() to service_role;
 
+-- ⑤b A4 / A5 : relancer ce qu'un humain doit faire lui-même (jamais le faire à sa place) -----------------------------------
+--  A4 « Gelesen und übernommen » : la personne qui PORTE aujourd'hui la fonction par remplacement (tagesbericht_traeger_am,
+--     art vertretung) et pour qui la note est lisible aujourd'hui (tagesbericht_uebergabe_tage) sans l'avoir quittiert dans
+--     sa version en cours → UNE cloche par (note, jour), à partir de 10:00 (Berlin), jours ouvrés seulement (la cloche de
+--     Vertretung du matin a déjà tout dit). L'accusé reste le sien. Quittiert, ou plus porteuse → la cloche s'éteint.
+--  A5 Rückgabe-Notiz : une fenêtre finie hier ou dans les 7 derniers jours ; chaque personne qui a PORTÉ une fonction
+--     du/de la titulaire par remplacement pendant la fenêtre (28 derniers jours au plus) et n'a pas écrit sa Rückgabe →
+--     UNE cloche (pour toute la période). Le texte reste le sien. Écrite, ou délai de 7 jours passé → la cloche s'éteint.
+-- l'heure de Berlin, à part (le banc la fixe, comme tagesbericht_heute)
+create or replace function public.komm_autopilot_1214_stunde()
+returns int language sql stable security definer set search_path = '' as $$
+  select extract(hour from now() at time zone 'Europe/Berlin')::int;
+$$;
+revoke all on function public.komm_autopilot_1214_stunde() from public, anon, authenticated;
+grant execute on function public.komm_autopilot_1214_stunde() to service_role;
+
+create or replace function public.komm_autopilot_1214_erinnerungen()
+returns jsonb language plpgsql volatile security definer set search_path = '' as $$
+declare
+  v_heute date := public.tagesbericht_heute();
+  v_soll jsonb := '[]'::jsonb;
+  s record;
+  alt public.notifications;
+  n_q int := 0;
+  n_r int := 0;
+  n_zu int := 0;
+begin
+  if to_regprocedure('public.notification_upsert(uuid,text,public.notification_prioritaet,text,text,jsonb,text,uuid,boolean)') is null
+     or not (public.tagesbericht_an() and public.tagesbericht_vertretung_an() and public.tagesbericht_uebergabe_an()) then
+    return jsonb_build_object('gelaufen', false);
+  end if;
+  -- A4
+  if to_regprocedure('public.tagesbericht_uebergabe_quittung_an()') is not null and public.tagesbericht_uebergabe_quittung_an()
+     and public.komm_autopilot_1214_stunde() >= 10 and extract(isodow from v_heute) < 6 then
+    select v_soll || coalesce(jsonb_agg(jsonb_build_object('empfaenger', x.traeger, 'art', 'quittung_erinnerung',
+             'quelle_id', 'komm:quittung:' || x.id || ':' || to_char(v_heute, 'YYYY-MM-DD'),
+             'typ', 'tagesbericht_vertretung',
+             'titel', 'Übergabe von ' || x.name || ' noch nicht gelesen',
+             'text', 'Bitte die Übergabe-Notiz lesen und „Gelesen und übernommen“ bestätigen.')), '[]'::jsonb)
+      into v_soll
+      from (select n.id, f.name, (public.tagesbericht_traeger_am(n.funktion_id, v_heute) ->> 'traeger')::uuid traeger, n.version
+              from public.tagesbericht_uebergaben n
+              join public.tagesbericht_funktionen f on f.id = n.funktion_id
+             where n.archiviert_am is null and n.text is not null
+               and public.tagesbericht_traeger_am(n.funktion_id, v_heute) ->> 'art' = 'vertretung') x
+     where x.traeger is not null
+       and v_heute = any (public.tagesbericht_uebergabe_tage(x.id, x.traeger))
+       and not exists (select 1 from public.tagesbericht_uebergabe_quittungen q
+                        where q.uebergabe_id = x.id and q.profil_id = x.traeger and q.notiz_version = x.version);
+  end if;
+  -- A5
+  if to_regprocedure('public.tagesbericht_rueckgabe_an()') is not null and public.tagesbericht_rueckgabe_an() then
+    select v_soll || coalesce(jsonb_agg(distinct jsonb_build_object('empfaenger', y.traeger, 'art', 'rueckgabe_erinnerung',
+             'quelle_id', 'komm:rueckgabe:' || y.fenster_id || ':' || y.funktion_id,
+             'typ', 'tagesbericht_vertretung',
+             'titel', 'Rückgabe-Notiz für ' || y.name || ' schreiben',
+             'text', 'Die Vertretung ist vorbei — bitte kurz notieren, was offen ist (bis ' || to_char(y.bis + 7, 'DD.MM.') || ').')), '[]'::jsonb)
+      into v_soll
+      from (select w.id fenster_id, w.bis, f.id funktion_id, f.name, (t.t ->> 'traeger')::uuid traeger
+              from public.tagesbericht_fenster w
+              join public.tagesbericht_zuordnungen h on h.profil_id = w.profil_id and h.art = 'haupt' and h.archiviert_am is null
+              join public.tagesbericht_funktionen f on f.id = h.funktion_id and f.archiviert_am is null
+              cross join lateral generate_series(greatest(w.von, w.bis - 27), w.bis, interval '1 day') d
+              cross join lateral (select public.tagesbericht_traeger_am(f.id, d::date) t) t
+             where w.archiviert_am is null and w.bis is not null and w.bis between v_heute - 7 and v_heute - 1
+               and h.gueltig_ab <= d::date and (h.gueltig_bis is null or h.gueltig_bis >= d::date)
+               and t.t ->> 'art' = 'vertretung') y
+     where y.traeger is not null
+       and not exists (select 1 from public.tagesbericht_rueckgaben r
+                        where r.fenster_id = y.fenster_id and r.funktion_id = y.funktion_id and r.profil_id = y.traeger
+                          and r.archiviert_am is null and r.text is not null);
+  end if;
+  -- éteindre ce qui n'est plus dû (jamais un DELETE)
+  perform set_config('josan.intern', 'on', true);
+  with zu as (
+    update public.notifications nn set zurueckgezogen_am = now()
+     where nn.zurueckgezogen_am is null
+       and (nn.quelle_id like 'komm:quittung:%' or nn.quelle_id like 'komm:rueckgabe:%')
+       and not exists (select 1 from jsonb_array_elements(v_soll) e
+                        where e.value ->> 'empfaenger' = nn.empfaenger_id::text and e.value ->> 'quelle_id' = nn.quelle_id)
+    returning 1)
+  select count(*) into n_zu from zu;
+  perform set_config('josan.intern', '', true);
+  -- envoyer : une cloche déjà là (vivante ou éteinte) n'est jamais réémise
+  for s in select * from jsonb_to_recordset(v_soll) as r(empfaenger uuid, art text, quelle_id text, typ text, titel text, text text) loop
+    select * into alt from public.notifications nn where nn.empfaenger_id = s.empfaenger and nn.quelle_id = s.quelle_id;
+    continue when alt.id is not null;
+    perform public.notification_upsert(s.empfaenger, s.typ, 'wichtig'::public.notification_prioritaet, left(s.titel, 160),
+                                       left(s.text, 400), '{"view": "tagesbericht"}'::jsonb, s.quelle_id, null, false);
+    if s.art = 'quittung_erinnerung' then n_q := n_q + 1; else n_r := n_r + 1; end if;
+  end loop;
+  perform public.komm_autopilot_1214_spur_schreiben('quittung_erinnerung',
+    'Vertretung hat die Übergabe-Notiz noch nicht bestätigt: automatisch erinnert (einmal am Tag).', n_q, null);
+  perform public.komm_autopilot_1214_spur_schreiben('rueckgabe_erinnerung',
+    'Vertretung vorbei, Rückgabe-Notiz fehlt: automatisch erinnert (einmal).', n_r, null);
+  perform public.komm_autopilot_1214_spur_schreiben('erinnerung_erloschen',
+    'Erinnerung ausgeschaltet: bestätigt, geschrieben oder nicht mehr fällig.', n_zu, null);
+  return jsonb_build_object('gelaufen', true, 'quittung', n_q, 'rueckgabe', n_r, 'zurueckgezogen', n_zu);
+end;
+$$;
+revoke all on function public.komm_autopilot_1214_erinnerungen() from public, anon, authenticated;
+grant execute on function public.komm_autopilot_1214_erinnerungen() to service_role;
+
 -- ⑥ le tic -----------------------------------------------------------------------------------------------------------------
 create or replace function public.komm_autopilot_1214_ticken()
 returns jsonb language plpgsql volatile security definer set search_path = '' as $$
@@ -244,6 +351,7 @@ declare
   a jsonb;
   b jsonb;
   c jsonb;
+  d jsonb;
 begin
   if not public.komm_autopilot_1214_an() then
     return jsonb_build_object('an', false);
@@ -252,7 +360,8 @@ begin
   a := public.komm_autopilot_1214_weitergaben();
   b := public.komm_autopilot_1214_glocken_erloeschen();
   c := public.komm_autopilot_1214_vertretung();
-  return jsonb_build_object('an', true, 'weitergaben', a, 'glocken', b, 'vertretung', c);
+  d := public.komm_autopilot_1214_erinnerungen();
+  return jsonb_build_object('an', true, 'weitergaben', a, 'glocken', b, 'vertretung', c, 'erinnerungen', d);
 end;
 $$;
 revoke all on function public.komm_autopilot_1214_ticken() from public, anon, authenticated;
