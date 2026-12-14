@@ -8,7 +8,7 @@ Cockpit doit sortir chaque semaine un rapport de projet par Baustelle, signé pa
 
 **AN** :
 - Module Projekte › **onglet « Dokumentation »** du module (à côté de Projekte & Nachträge / Baustellen-Register /
-  Preiskatalog ; ordre Z1, Q1) : choix du **projet** dans le bandeau — d'abord les projets à plusieurs Baustellen
+  Preiskatalog ; ordre Z1, Q1) : choix du **projet** dans la ligne des onglets (à droite) — d'abord les projets à plusieurs Baustellen
   (Offenbach en tête), puis les autres, archivés exclus (`dokuProjektListe`) — puis le même écran (Baustellen, KW,
   erzeugen, signer, PDF). Câblage : `pjDokuEinstieg` (`pjBereiche.js`) ajoute l'onglet à `pjListe` sous clé AN ;
   `components/ProjektDokuModul.jsx` (import paresseux, monté seulement l'onglet choisi) ; aucun hook neuf dans
@@ -27,11 +27,12 @@ Module Projekte › un projet ouvert : section **« Dokumentation »** (après l
     **Leistungsnachweise** (`state:ln` par Schicht-Tag), **Nachträge** du Los touchés dans la semaine,
     **Abweichungen** (Storniert, Ausfall) ;
   - une rubrique sans source dit « Keine Einträge in dieser Woche ».
-- Mise en page (premium, bleu nuit / doré / crème) : bandeau nuit (KW, Baustellen en pastilles avec leur état
-  offen / gespeichert / unterschrieben), feuille crème à en-tête (logo, statut, Zeitraum, Projekt-Nr., Ort, Stand der
-  Planung), 4 chiffres clés (Personen, Schichten, Stunden netto, Abweichungen), rubriques numérotées 01–09, Personal
-  groupé par jour, cartes de signature, pied collant (PDF, Drucken, Speichern). Feuille de style locale
-  `components/projektDoku.css` (tout sous `.sec.pd`, échelle `--fs-*`, aucun px hors 1px).
+- **Pas d'en-tête** (ordre de la propriétaire, 14.12) : l'en-tête est celui de la prod — la ligne d'onglets du module
+  dans la bande du shell (`ui:entete_modell_1123`). L'écran commence par UNE ligne : onglets Baustelle de la maison
+  (`pa2-reiter`, « Los 1 … Los 4 », titre entier en infobulle, point d'état offen / gespeichert / unterschrieben), Projekt
+  (onglet du module) et KW à droite ; mobile : onglets sur une ligne, choix dessous. Puis la feuille (le document :
+  en-tête de LETTRE logo / statut / Zeitraum…, chiffres clés, rubriques, signatures) et le pied (PDF, Drucken,
+  Speichern). Feuille de style locale `components/projektDoku.css` (tout sous `.sec.pd`, `--fs-*`, aucun px hors 1px).
 - Avant « Speichern » : ajouts libres (Anmerkungen, Anweisungen) et zones de signature (fonction, 1 à 6).
 - **Une seule version vivante** : tant qu'aucune signature n'est posée, l'écran montre le plan ACTUEL ; « Speichern »
   réécrit la même ligne (si le plan a bougé depuis, l'écran le dit et la signature attend un nouvel enregistrement).

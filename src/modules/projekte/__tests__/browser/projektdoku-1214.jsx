@@ -15,13 +15,17 @@ import { _readFromFuerBank } from "../../../../data/backendFlag.js";
 import { queryClient } from "../../../../data/queryClient.js";
 import { heuteIso } from "../../../../lib/dates.js";
 import ProjekteBereich from "../../components/ProjekteBereich.jsx";
+import ZentraleBand from "../../../gemeinsam/ZentraleBand.jsx";
 import { _bancDokuClientSetzen } from "../../projektDokuRepository.js";
 import { PROJEKT, PROJEKT_EINZELN, wochen, nachtraege, hinweise, ln, speicherServer } from "../fixtures/projektdoku-1214.js";
 import { baustellenDesProjekts, dokuInhalt, dokuGabarit, dokuDokument, kwVorwoche, mitErgaenzung } from "../../projektDoku1214.js";
 
 const q = new URLSearchParams(location.search);
 const an = q.get("an") !== "0";
-const karte = an ? { "projekte:dokumentation_1214": "an" } : {};
+// L'en-tête de la PROD (ordre de la propriétaire 14.12) : `ui:entete_modell_1123` = an → pas de ModulKopf, les onglets du
+// module sont UNE ligne dans la bande du shell (ZentraleBand, rendue ci-dessous comme dans App.jsx). ?kopfalt=1 : l'ancien.
+const prodKopf = q.get("kopfalt") !== "1" ? { "ui:entete_modell_1123": "an" } : {};
+const karte = an ? { ...prodKopf, "projekte:dokumentation_1214": "an" } : { ...prodKopf };
 const rolle = ["chefin", "teamleiter", "lohn", "projektmanager", "master"].includes(q.get("rolle")) ? q.get("rolle") : "chefin";
 setDemo(true);
 schalterLeserSetzen(() => karte);
@@ -66,6 +70,7 @@ async function pdfZeigen() {
   createRoot(document.getElementById("root")).render(
     <div className="app-bg"><div className="shell"><div aria-hidden="true" /><main className="content" style={{ width: "100%", boxSizing: "border-box" }}>
       <QueryClientProvider client={queryClient}>
+        <ZentraleBand view="projekte" nav={[["Projekte", [["projekte", "Projekte", "📁"]]]]} go={() => {}} />
         <ProjekteBereich data={{ weeks }} drole={rolle} akteur="Bank (erfunden)" toast={(t, art) => { const el = document.createElement("div"); el.dataset.toast = art || "ok"; el.textContent = t; el.style.display = "none"; document.body.appendChild(el); }} />
       </QueryClientProvider>
     </main></div></div>);

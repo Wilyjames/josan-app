@@ -12,32 +12,9 @@
   --pd-gold-text:#D9B36A;--pd-tinte:#EEE7D6;--pd-leise:#A6AEBB;--pd-ok:#7CC4A0;--pd-warn:#E0A65A;--pd-rot:#E58A8A;--pd-schatten:0 .75rem 2rem -1rem rgba(0,0,0,.6)}
 
 /* ---------- l'en-tête bleu nuit ---------- */
-.sec.pd .pd-hero{background:var(--navy);color:var(--pd-band-tx);padding:var(--sp-4) var(--sp-5) 0;display:flex;flex-direction:column;gap:var(--sp-4);
-  box-shadow:inset 0 -1px 0 rgba(201,165,92,.55);position:relative}
-.sec.pd .pd-hero::before{content:"";position:absolute;inset:0 0 auto 0;height:.1875rem;background:var(--gold)}
-.sec.pd .pd-hero-zeile{display:flex;flex-wrap:wrap;gap:var(--sp-3) var(--sp-5);align-items:flex-end;justify-content:space-between}
-.sec.pd .pd-hero-t{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0;flex:1 1 18rem}
-.sec.pd .pd-eyebrow{font-size:var(--fs-3xs);font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--pd-gold-text)}
-.sec.pd .pd-hero .pd-eyebrow{color:#D9B36A}
-.sec.pd .pd-hero-titel{margin:0;font-size:var(--fs-2xl);font-weight:700;letter-spacing:-.01em;color:#FFFFFF;line-height:1.15}
-.sec.pd .pd-hero-unter{font-size:var(--fs-sm);color:rgba(244,236,218,.82)}
-.sec.pd .pd-kw{display:flex;flex-direction:column;gap:var(--sp-1);flex:0 1 24rem;min-width:min(100%,16rem)}
-.sec.pd .pd-kw>span{font-size:var(--fs-3xs);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#D9B36A}
-.sec.pd .pd-kw .inp{width:100%;border-color:rgba(201,165,92,.65);font-weight:600}
-.sec.pd .pd-reiter{display:grid;grid-template-columns:repeat(auto-fill,minmax(12.5rem,1fr));gap:var(--sp-2);padding-bottom:var(--sp-4)}
-.sec.pd .pd-reiter>button{display:grid;grid-template-columns:1fr auto;grid-template-areas:"t p" "s s";align-items:center;gap:.125rem var(--sp-2);text-align:left;
-  background:rgba(255,255,255,.05);border:1px solid rgba(201,165,92,.35);border-radius:var(--r-m);padding:var(--sp-2) var(--sp-3);
-  min-height:var(--tap,2.75rem);cursor:pointer;color:var(--pd-band-tx);transition:background .15s,border-color .15s;min-width:0}
-.sec.pd .pd-reiter>button:hover{background:rgba(201,165,92,.14);border-color:rgba(201,165,92,.7)}
-.sec.pd .pd-reiter>button:focus-visible{outline:.125rem solid #D9B36A;outline-offset:.125rem}
-.sec.pd .pd-reiter>button.on{background:var(--gold);border-color:transparent;color:#16213A;box-shadow:0 .5rem 1.25rem -.625rem rgba(201,165,92,.9)}
-.sec.pd .pd-reiter-t{grid-area:t;font-size:var(--fs-sm);font-weight:700;overflow-wrap:anywhere}
-.sec.pd .pd-reiter-s{grid-area:s;font-size:var(--fs-3xs);letter-spacing:.06em;text-transform:uppercase;opacity:.85}
-.sec.pd .pd-reiter>button .pd-punkt{grid-area:p}
-.sec.pd .pd-punkt{display:inline-block;width:.5rem;height:.5rem;border-radius:50%;background:rgba(244,236,218,.4);flex:0 0 auto}
-.sec.pd .pd-punkt-gespeichert{background:#E0B860}
-.sec.pd .pd-punkt-unterschrieben{background:#7CC4A0}
-.sec.pd .pd-reiter>button.on .pd-punkt{box-shadow:0 0 0 .125rem rgba(22,33,58,.35)}
+.sec.pd .pd-punkt{display:inline-block;width:.5rem;height:.5rem;border-radius:50%;background:var(--linie);flex:0 0 auto}
+.sec.pd .pd-punkt-gespeichert{background:var(--pd-warn)}
+.sec.pd .pd-punkt-unterschrieben{background:var(--pd-ok)}
 
 /* ---------- le corps ---------- */
 .sec.pd .pd-b{display:flex;flex-direction:column;gap:var(--sp-4);min-width:0;background:var(--pd-creme-2)}
@@ -199,27 +176,37 @@
 .sec.pd .pd-historie ul{list-style:none;margin:var(--sp-2) 0 0;padding:0;display:flex;flex-direction:column;gap:var(--sp-1)}
 .sec.pd .pd-historie li{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center;justify-content:space-between;overflow-wrap:anywhere;padding:var(--sp-1) 0;border-top:1px solid var(--pd-creme-2)}
 @media (max-width:30rem){
-  .sec.pd .pd-hero{padding:var(--sp-3) var(--sp-3) 0}
-  .sec.pd .pd-hero-titel{font-size:var(--fs-xl)}
-  .sec.pd .pd-reiter{grid-template-columns:repeat(2,minmax(0,1fr))}
   .sec.pd .pd-brief,.sec.pd .pd-meta,.sec.pd .pd-kacheln,.sec.pd .pd-chips,.sec.pd .pd-rubrik,.sec.pd .pd-fuss,.sec.pd .pd-grund{padding-left:var(--sp-3);padding-right:var(--sp-3)}
   .sec.pd .pd-hinweis{margin-left:var(--sp-3);margin-right:var(--sp-3)}
   .sec.pd .pd-fuss .pd-aktionen{width:100%}
   .sec.pd .pd-fuss .pd-gold-knopf{flex:1 1 100%;justify-content:center}
 }
-/* très grand écran : une page, pas une banderole — feuille et bandeau alignés sur 80rem, centrés */
-.sec.pd .pd-hero>*,.sec.pd .pd-b>:not(.pd-hinweis){box-sizing:border-box;width:100%;max-width:80rem;margin-inline:auto}
-/* tablette : les Baustellen par paires (4 Lose = 2 × 2, jamais 3 + 1) ; bureau : en ligne */
-@media (min-width:30.01rem) and (max-width:63.99rem){.sec.pd .pd-reiter{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* très grand écran : la feuille ne s'étire pas au-delà de 80rem (alignée à gauche, sous la rangée des menus) */
+.sec.pd .pd-b>:not(.pd-hinweis){box-sizing:border-box;width:100%;max-width:80rem}
+/* tablette : méta en 2 × 2 */
 @media (max-width:63.99rem){.sec.pd .pd-meta{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* souris + grand écran : les champs à l'échelle de la feuille (au doigt, la taille de l'app reste : pas de zoom iOS) */
 @media (min-width:64rem) and (hover:hover){.shell .sec.pd .pd-feld .inp,.sec.pd .pd-feld .inp{font-size:var(--fs-sm)}}
-@media (prefers-reduced-motion:reduce){.sec.pd .pd-reiter>button{transition:none}}
 
 /* ---- l'onglet « Dokumentation » du MODULE (ordre Z1, Q1) : seul l'écran, comme l'onglet LN-Versand ---- */
 .kf-lt[data-pj-gruppe="dokumentation"] [data-pj-teil]:not([data-pj-teil="dokumentation"]),
 .kf-lt[data-pj-gruppe="dokumentation"] [data-pj-haupt]{display:none}
 .pd-modul{min-width:0}
-.sec.pd .pd-wahlen{display:flex;flex-wrap:wrap;gap:var(--sp-3);align-items:flex-end;flex:0 1 auto;min-width:0}
-.sec.pd .pd-wahlen-zwei{flex:1 1 100%}  /* projet + KW : leur rangée, côte à côte (un conteneur flex qui passe à la ligne se mesure à son plus large enfant) */
-.sec.pd .pd-projektwahl{flex:0 1 26rem}
+
+.sec.pd .pd-eyebrow{font-size:var(--fs-3xs);font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--pd-gold-text)}   /* le petit titre de la FEUILLE (document), pas un en-tête d'écran */
+/* ---- PAS D'EN-TÊTE (ordre de la propriétaire 14.12) : UNE ligne — onglets Baustelle de la maison (`pa2-reiter`) à
+   gauche, Projekt et KW à droite ; s'il n'y a pas la place, les deux choix passent dessous (à droite) ; mobile : les
+   onglets défilent sur une ligne, les choix pleine largeur dessous. ---- */
+.sec.pd>.pd-zeile{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--sp-4);padding:0 var(--sp-4);border-bottom:var(--bd)}
+.sec.pd .pd-zeile>.pa2-reiter{display:flex;flex:0 1 auto;max-width:100%;min-width:0;border-bottom:0;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+.sec.pd .pd-zeile>.pa2-reiter::-webkit-scrollbar{display:none}
+.sec.pd .pd-zeile .pa2-reit{flex:0 0 auto;white-space:nowrap}
+.sec.pd .pa2-reit .pd-punkt{margin-left:var(--sp-1)}
+.sec.pd .pd-wahlen{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center;justify-content:flex-end;margin-left:auto;min-width:0;padding:var(--sp-2) 0}
+.sec.pd .pd-wahlen .jw{width:auto;flex:0 1 auto;min-width:0;max-width:24rem}
+.sec.pd .pd-wahlen .pd-wahl-projekt{max-width:18rem}
+@media (max-width:40rem){
+  .sec.pd>.pd-zeile{padding:0 var(--sp-3)}
+  .sec.pd .pd-wahlen{flex:1 1 100%;margin-left:0;justify-content:stretch}
+  .sec.pd .pd-wahlen .jw{flex:1 1 100%;width:100%;max-width:none}
+}

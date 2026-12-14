@@ -106,6 +106,7 @@ export function baustellenDesProjekts(projekt, weeks = []) {
     return lose.map((los, i) => ({
       id: `los:${clean(los.id) || i + 1}`, los,
       titel: `Los ${losCode(los, i)}${clean(los.titel) ? ` · ${clean(los.titel)}` : ""}`,
+      kurz: `Los ${losCode(los, i)}`,   // l'onglet (comme les onglets Los du Nachtrag-Tracker) ; le titre entier en infobulle et sur la feuille
       projektNr: clean(los.projektNr),
       schluessel: [los.projektNr, ...(Array.isArray(los.rechnungsSchluessel) ? los.rechnungsSchluessel : [])].map(norm).filter(Boolean),
     }));
@@ -116,7 +117,7 @@ export function baustellenDesProjekts(projekt, weeks = []) {
     for (const e of weekEinsaetze(w)) {
       if (!gehoertZuProjekt(projekt, e)) continue;
       const k = baustellenSchluessel(e);
-      if (!map.has(k)) map.set(k, { id: `bst:${k}`, titel: clean(e.baustelle) || "—", projektNr: clean(e.pnr), schluessel: [], los: null });
+      if (!map.has(k)) map.set(k, { id: `bst:${k}`, titel: clean(e.baustelle) || "—", kurz: clean(e.baustelle) || "—", projektNr: clean(e.pnr), schluessel: [], los: null });
     }
   }
   return [...map.values()].sort((a, b) => a.titel.localeCompare(b.titel, "de"));

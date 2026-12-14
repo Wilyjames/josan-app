@@ -26,6 +26,8 @@ import { stundenText } from "../../tagesbericht/logic.js";
 import { projektDokuRepository, PROJEKT_DOKU_QK, fehlerFuerSchirm } from "../projektDokuRepository.js";
 import "./projektDoku.css";
 
+/** « 07.12.–13.12. » : la KW tient dans la ligne des onglets (la feuille dit le Zeitraum en entier). */
+const kurzZeitraum = (k) => (k && k.montag && k.sonntag ? `${k.montag.slice(8, 10)}.${k.montag.slice(5, 7)}.–${k.sonntag.slice(8, 10)}.${k.sonntag.slice(5, 7)}.` : (k && k.zeitraum) || "");
 const sicher = async (f, ersatz) => { try { return await f(); } catch { return ersatz; } };
 const stundenDe = (h) => stundenText(+h || 0);   // DOKFIX (14.12) : « 7,5 Std. », formateur de la maison
 
@@ -135,48 +137,40 @@ export default function ProjektDokumentation({ projekt, weeks = [], nachtraege =
   }
 
   const kwListe = kwWahl.some((x) => x.kw === (K && K.kw)) || !K ? kwWahl : [K, ...kwWahl];
+  // PAS D'EN-TÊTE (ordre de la propriétaire, 14.12) : l'en-tête du module est la ligne d'onglets de la bande du shell ;
+  // ici, UNE ligne : les Baustellen en onglets de la maison (`pa2-reiter` / `pa2-reit`), le Projekt (onglet du module) et
+  // la KW à droite. Ni bandeau, ni titre de carte.
   const kopf = (
-    <header className="pd-hero" data-testid="pd-hero">
-      <div className="pd-hero-zeile">
-        <div className="pd-hero-t">
-          <span className="pd-eyebrow">{tt("Projekt-Dokumentation")}</span>
-          <h3 className="pd-hero-titel">{tt("Wochenbericht je Baustelle")}</h3>
-          <span className="pd-hero-unter">{tt("Aus dem aktuellen Stand der Planung · unterschrieben von der Baustellenkoordination")}</span>
-        </div>
-        <div className={"pd-wahlen" + (projektWahl ? " pd-wahlen-zwei" : "")}>
-        {projektWahl && projektWahl.liste.length > 0 && (
-          /* onglet « Dokumentation » du module (ordre Z1, Q1) : le projet se choisit ici — plusieurs Baustellen d'abord */
-          <label className="pd-kw pd-projektwahl"><span>{tt("Projekt")}</span>
-            <JosanWahl className="inp" aria-label={tt("Projekt")} value={projekt ? projekt.id : ""} lesen onChange={(ev) => projektWahl.onWahl(ev.target.value)} data-testid="pd-projekt">
-              {projektWahl.liste.map((x) => <option key={x.projekt.id} value={x.projekt.id}>{`${x.projekt.titel || x.projekt.id}${x.anzahl > 1 ? ` · ${x.anzahl} ${tt("Baustellen")}` : ""}`}</option>)}
-            </JosanWahl>
-          </label>
-        )}
-        {baustellen.length > 0 && (
-          <label className="pd-kw"><span>{tt("Kalenderwoche")}</span>
-            <JosanWahl className="inp" aria-label={tt("Kalenderwoche")} value={K ? K.kw : ""} lesen onChange={(ev) => { setKw(ev.target.value); setSigniert(null); }} data-testid="pd-kw">
-              {kwListe.map((x) => <option key={x.kw} value={x.kw}>{`${x.label} · ${x.zeitraum}${vorwoche && x.kw === vorwoche.kw ? ` · ${tt("letzte Woche")}` : ""}`}</option>)}
-            </JosanWahl>
-          </label>
-        )}
-        </div>
-      </div>
+    <div className="pd-zeile no-print" data-testid="pd-kopf">
       {baustellen.length > 0 && (
-        <div className="pd-reiter" role="tablist" aria-label={tt("Baustellen")} data-testid="pd-baustellen">
+        <nav className="pa2-reiter pd-reiter" role="tablist" aria-label={tt("Baustellen")} data-testid="pd-baustellen">
           {baustellen.map((b) => {
             const st = dokuStand(dq.data, { baustelle: b.id, kw: K && K.kw }).lebend;
+            const wort = st ? tt(st.zustand === "unterschrieben" ? "unterschrieben" : (st.unterschriften || []).length ? "teilweise unterschrieben" : "gespeichert") : tt("offen");
+            const an = !!(bst && bst.id === b.id);
             return (
-              <button key={b.id} type="button" role="tab" aria-selected={bst && bst.id === b.id} className={bst && bst.id === b.id ? "on" : ""}
-                data-testid={`pd-bst-${b.id}`} onClick={() => { setBstId(b.id); setSigniert(null); }}>
-                <span className="pd-reiter-t">{b.titel}</span>
-                <span className={`pd-punkt pd-punkt-${st ? st.zustand : "offen"}`} aria-hidden="true" />
-                <span className="pd-reiter-s">{st ? tt(st.zustand === "unterschrieben" ? "unterschrieben" : (st.unterschriften || []).length ? "teilweise unterschrieben" : "gespeichert") : tt("offen")}</span>
+              <button key={b.id} type="button" role="tab" aria-selected={an} className={"pa2-reit" + (an ? " pa2-reit-an" : "")}
+                title={`${b.titel} · ${wort}`} aria-label={`${b.titel} (${wort})`} data-testid={`pd-bst-${b.id}`} onClick={() => { setBstId(b.id); setSigniert(null); }}>
+                {b.kurz || b.titel}<span className={`pd-punkt pd-punkt-${st ? st.zustand : "offen"}`} aria-hidden="true" />
               </button>
             );
           })}
-        </div>
+        </nav>
       )}
-    </header>
+      <div className="pd-wahlen">
+        {projektWahl && projektWahl.liste.length > 0 && (
+          /* onglet « Dokumentation » du module (ordre Z1, Q1) : le projet se choisit ici — plusieurs Baustellen d'abord */
+          <JosanWahl className="inp pd-wahl-projekt" aria-label={tt("Projekt")} value={projekt ? projekt.id : ""} lesen onChange={(ev) => projektWahl.onWahl(ev.target.value)} data-testid="pd-projekt">
+            {projektWahl.liste.map((x) => <option key={x.projekt.id} value={x.projekt.id}>{`${x.projekt.titel || x.projekt.id}${x.anzahl > 1 ? ` · ${x.anzahl} ${tt("Baustellen")}` : ""}`}</option>)}
+          </JosanWahl>
+        )}
+        {baustellen.length > 0 && (
+          <JosanWahl className="inp pd-wahl-kw" aria-label={tt("Kalenderwoche")} value={K ? K.kw : ""} lesen onChange={(ev) => { setKw(ev.target.value); setSigniert(null); }} data-testid="pd-kw">
+            {kwListe.map((x) => <option key={x.kw} value={x.kw}>{`${x.label} · ${kurzZeitraum(x)}${vorwoche && x.kw === vorwoche.kw ? ` · ${tt("letzte Woche")}` : ""}`}</option>)}
+          </JosanWahl>
+        )}
+      </div>
+    </div>
   );
 
   if (!baustellen.length) {
