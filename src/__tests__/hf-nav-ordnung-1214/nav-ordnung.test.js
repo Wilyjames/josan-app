@@ -130,7 +130,7 @@ describe("AN : Cockpit en tête, sections, aucun accès changé", () => {
     expect(v.indexOf("Mein digitaler Zwilling")).toBe(v.indexOf("Digitaler Zwilling") + 1);
     expect(v.indexOf("Zwilling-Steuerung")).toBe(v.indexOf("Mein digitaler Zwilling") + 1);
   });
-  it("Nach Nutzung ordnen : COCKPIT reste premier ; la barre du bas du téléphone ne bouge pas", () => {
+  it("Nach Nutzung ordnen : l'ordre de la maison tient (COCKPIT premier) ; la barre du bas du téléphone ne bouge pas", () => {
     for (const p of ["chefin", "master", "teamleiter", "verwaltung", "einsatzleiter"]) {
       karte(PROD);
       const heute = menu(p).nav;
@@ -141,6 +141,8 @@ describe("AN : Cockpit en tête, sections, aucun accès changé", () => {
       const n = menu(p).nav;
       const o = gruppenOrdnen(n, nutz, { an: true });
       expect(o[0][0]).toBe(COCKPIT_GRUPPE);
+      expect(o.map((g) => g[0])).toEqual(n.map((g) => g[0]));   // l'ordre de la maison tient, usage ou non
+      expect(gruppenOrdnen(n, nutz, { an: false }).map((g) => g[0])).toEqual(n.map((g) => g[0]));
       const mob1 = (nu) => JSON.stringify(mobbarAnsichten(gruppenOrdnen(n, nu, { an: true }), nu, { aktuell: "plan" }).map((it) => it[0]));
       expect([mob1(nutz), mob1({ gemessen: false, jeAnsicht: {} })]).toEqual(m0);
     }

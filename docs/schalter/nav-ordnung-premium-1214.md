@@ -11,7 +11,7 @@ Demande : propriétaire, 14.12 (capture de la barre verticale, ordinateur) → Z
 |---|---|---|
 | `tagesberichtNav` (`src/modules/tagesbericht/schalter.js`), dernier module appelé par App.jsx sur le menu (l. 4041) | rend le menu rangé par `navPremium` (`gemeinsam/zentralen.js` → `navOrdnen`) | le tableau d'hier, le même |
 | `zentraleVon` (`gemeinsam/zentralen.js`) | la Zentrale `assistenz` porte le titre « Cockpit » → barre, bande de Zentrale, fil d'Ariane (NavFaden), loupe (globalSuche) | l'objet de `ZENTRALEN`, le même |
-| `gruppenOrdnen` (`src/lib/menue.js`) | COCKPIT reste premier avec « Nach Nutzung ordnen » ; la barre du bas du téléphone lit le menu d'avant le rangement (inchangée) | la suite d'hier |
+| `gruppenOrdnen` (`src/lib/menue.js`) | l'ordre de la maison tient : « Nach Nutzung ordnen » (coché par défaut) ne déplace plus les sections, Cockpit reste premier ; la barre du bas du téléphone garde son choix d'hier (menu d'avant le rangement, usage compris) | la suite d'hier |
 | `ReglerAnsicht` (`zwillingRegler/etape7/ReglerSeite.jsx`) | le titre de la page du menu = « Zwilling-Steuerung » | « Regler & Simulation » |
 | `tagesberichtSchalterStand` | + 128 (la coque repeint quand la clé bascule) | la valeur d'hier |
 
@@ -66,9 +66,9 @@ par la propriétaire si voulu) : « System-Health » (Verwaltung & System), « D
 **Allumer** (avec l'accord de la propriétaire).
 `update public.app_config set value = value || '{"nav:ordnung_premium_1214":"an"}'::jsonb where key = 'read_from';`
 **Contrôle.** Barre latérale (1440) et tiroir du téléphone (390) : « Cockpit » est la première ligne, « Mein Konto » la
-dernière, les trois lignes du Digitaler Zwilling se suivent ; « Nach Nutzung ordnen » coché : Cockpit reste premier.
+dernière, les trois lignes du Digitaler Zwilling se suivent ; « Nach Nutzung ordnen » coché ou non : même ordre.
 **Zurück.** `update public.app_config set value = value - 'nav:ordnung_premium_1214' where key = 'read_from';`
 
 **Banc.** `src/__tests__/hf-nav-ordnung-1214/nav-ordnung.test.js` (paires AUS pour les 16 profils et six cartes ; AN :
-Cockpit en tête, ordre des sections, mêmes entrées / icônes / têtes de Zentrale, Nach Nutzung, barre du bas inchangée,
+Cockpit en tête, ordre des sections, mêmes entrées / icônes / têtes de Zentrale, ordre tenu avec Nach Nutzung, barre du bas inchangée,
 bande / fil d'Ariane / loupe). Captures : `docs/releves/nav-ordnung-1214/`.

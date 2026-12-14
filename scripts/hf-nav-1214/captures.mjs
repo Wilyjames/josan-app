@@ -1,7 +1,7 @@
 // ============================================================
 //  HOTFIX 14.12 · HF-NAV — captures de la barre verticale, clé nav:ordnung_premium_1214 AN et AUS.
 //  Banc local : scripts/zero-pr-1111/gf-l-lib.mjs (build local, PGlite, DONNÉES INVENTÉES).
-//  Profils : verwaltung (Büro), chefin, master, teamleiter, mitarbeiter · 1440 (barre) et 390 (tiroir) · clair et sombre.
+//  Profils : verwaltung (Büro), chefin, master, teamleiter (mitarbeiter : captures-ma.mjs) · 1440 (barre) et 390 (tiroir) · clair et sombre.
 //  Sortie : docs/releves/nav-ordnung-1214/<clé>-<profil>-<largeur>-<thème>.png + liste.json (lignes lues dans la barre).
 //  Usage : node scripts/hf-nav-1214/captures.mjs [--dist DIR] [--neu-bauen]
 // ============================================================
@@ -13,7 +13,7 @@ const AUS_DIR = path.join(process.cwd(), "docs", "releves", "nav-ordnung-1214");
 fs.mkdirSync(AUS_DIR, { recursive: true });
 // L'état des clés de la prod pour le Zwilling (capture de la propriétaire), plus la clé du hotfix.
 const PROD = { "tagesbericht:modul": "an", "zwilling:mein_zwilling_1205": "an", "ui:ressort_zwilling_1205": "an", "zwilling:regler_1213": "an", "ui:zwilling_menue_oben_1206": "an" };
-const PROFILE = ["verwaltung", "chefin", "master", "teamleiter", "mitarbeiter"];
+const PROFILE = ["verwaltung", "chefin", "master", "teamleiter"];   // mitarbeiter : captures-ma.mjs (app Mitarbeiter, sans barre Dispo)
 const B = await banc();
 const liste = [];
 async function karte(an) {

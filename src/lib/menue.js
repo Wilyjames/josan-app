@@ -327,13 +327,13 @@ export function gruppenOrdnen(nav, nutzung, opt) {
     .map((x) => x.g);
   // Hotfix 06.12 (clé ui:zwilling_menue_oben_1206) : AN, le groupe du module reste en tête après le tri ; la barre du bas
   //  (mobbarAnsichten) garde le menu d'hier, porté par une propriété NON énumérable. AUS : le tri d'hier, rien d'attaché.
-  // Hotfix 14.12 (clé nav:ordnung_premium_1214) : AN, la barre rangée garde COCKPIT en tête après le tri par l'usage, et le
-  //  Zwilling n'est plus tiré en tête (il a sa section) ; la barre du bas (mobbarAnsichten) lit le menu d'avant le
-  //  rangement, par le chemin d'hier. AUS (ou menu non rangé) : la suite d'hier, à l'identique.
+  // Hotfix 14.12 (clé nav:ordnung_premium_1214) : AN, la barre garde L'ORDRE DE LA MAISON voulu par la propriétaire (Cockpit
+  //  en tête, sections de pilotage) — le tri par l'usage ne déplace plus les sections, et le Zwilling n'est plus tiré en
+  //  tête (il a sa section). La barre du bas (mobbarAnsichten) garde son choix d'hier : elle lit le menu d'avant le
+  //  rangement, par le chemin d'hier (usage compris). AUS (ou menu non rangé) : la suite d'hier, à l'identique.
   const vorOrdnung = navVorOrdnung(liste);
   if (vorOrdnung) {
-    const sortiert = ordnen(liste);
-    const aus = [...sortiert.filter((g) => g && g[0] === COCKPIT_GRUPPE), ...sortiert.filter((g) => !(g && g[0] === COCKPIT_GRUPPE))];
+    const aus = [...liste.filter((g) => g && g[0] === COCKPIT_GRUPPE), ...liste.filter((g) => !(g && g[0] === COCKPIT_GRUPPE))];
     const alt = zwillingNavGestern(vorOrdnung);
     Object.defineProperty(aus, MOBBAR_NAV, { value: alt ? ordnen(alt) : ordnen(vorOrdnung), enumerable: false });
     return aus;
