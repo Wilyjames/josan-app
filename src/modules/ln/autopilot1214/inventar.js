@@ -67,8 +67,8 @@ export const LN_AUTOPILOT_INVENTAR = Object.freeze([
   "ort": "LN-Management · Nach Tag",
   "was": "Sakra anschreiben / Team anschreiben",
   "wartet": "LN fehlt oder ist unklar",
-  "wird": "geplant",
-  "warum": "gleiche Porte wie LN anfordern (Sakras, sonst Team) — läuft über ba5bb34441",
+  "wird": "automatisch",
+  "warum": "läuft automatisch über ba5bb34441 (LN anfordern: Sakras, sonst Team) und 790a060994 (Erinnerung nach 24 Std. Einspruch)",
   "profil": "dispo:lnb"
  },
  {
@@ -562,8 +562,8 @@ export const LN_AUTOPILOT_INVENTAR = Object.freeze([
   "ort": "Projekte · LN-Versand",
   "was": "Verpasste Termine — Versand nachholen?",
   "wartet": "automatischer Termin verpasst",
-  "wird": "geplant",
-  "warum": "Kunde: nach 24 Std. Einspruch automatisch nachholen — Register und Einspruch serverseitig fertig (art versand_nachholen), Anschluss im Edge ln-mail im nächsten Lot",
+  "wird": "automatisch",
+  "warum": "automatisch (Lot 2): Edge ln-mail merkt den verpassten Termin vor (Glocke an dispo:lnb), nach 24 Std. Einspruch wie „Jetzt senden“ nachgeholt; Einspruch → Glocke „Versand nachholen?“ wie heute",
   "profil": "dispo:projektmanager"
  },
  {
@@ -769,8 +769,8 @@ export const LN_AUTOPILOT_INVENTAR = Object.freeze([
   "ort": "Projekt-Detail · Mehrleistungen",
   "was": "Als Nachtrag erfassen (gemeldete Mehrleistung übernehmen)",
   "wartet": "Glocke mehrleistung_gemeldet",
-  "wird": "geplant",
-  "warum": "umkehrbar — Nachtrag als Entwurf aus gemeldeter Mehrleistung anlegen, sofort",
+  "wird": "automatisch",
+  "warum": "automatisch (Lot 2): gemeldete Mehrleistung eines eindeutigen Projekts → Nachtrag „erfasst“ ohne Betrag, sofort, über die Porte des Knopfs (clientRequestId ml:<id>: nie doppelt); Betrag bleibt beim Projektmanager",
   "profil": "dispo:projektmanager"
  },
  {

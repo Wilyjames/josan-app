@@ -210,7 +210,7 @@ async function idsNachholen(sb: SB, token: string) {
 /** Le passage du tic : chaque projet Büro actif. Période 0 (dernier Termin, manqué depuis MOINS d'une période) :
  *  traitée une fois, rattrapée toute seule. Périodes plus anciennes : compléments seulement si leur Termin a eu lieu ;
  *  un Termin manqué au-delà → « Versand nachholen? » (cloche), rien ne part. Reprises d'échecs, cloches, rappels. */
-async function faellig(sb: SB, env: Obj, r1204: Obj = {}) {
+async function faellig(sb: SB, env: Obj, r1204: Obj = {}, lnAp = false) {   // lnAp : Z1 AUTO-LN lot 2 (autopilot:ln_1214 + zwilling:autopilot_1214 ; false = hier)
   const { buero, global: g, proEinst, abs } = await kontext(sb);
   const global = globalSicht(g);
   const jetzt = new Date();
@@ -258,7 +258,7 @@ async function faellig(sb: SB, env: Obj, r1204: Obj = {}) {
       if (e.markieren) await sb.rpc("ln_mail_termin_markieren", { p_projekt_key: projekt.key, p_periode: periode.schluessel, p_art: e.markieren });
       if (e.terminLauf) terminLauf = true;
       const glSchluessel = `${projekt.key}:${periode.schluessel}`.replace(/[^A-Za-z0-9_.:|-]/g, "_").slice(0, 200);
-      if (e.nachholenGlocke) {
+      if (e.nachholenGlocke) { const ap = lnAp ? await nachholenAutopilot(sb, env, { projekt, global, abs, periode, offen, glSchluessel, r1204 }) : null; if (ap) { out.push({ projekt: projekt.key, periode: periode.schluessel, ...ap }); continue; }   // Z1 AUTO-LN lot 2 : sous la clé, nachgeholt seul après l'Einspruch (null = la cloche d'hier)
         await sb.rpc("ln_mail_glocke", { p_art: "nachholen", p_schluessel: glSchluessel, p_titel: "LN-Versand nachholen?",
           p_text: `${projekt.name} · ${periode.zeitraum} (KW ${periode.kw}): ${offen.length} freigegebene LN wurden nicht versendet, der Termin ist verpasst. Im LN-Versand « Jetzt senden » oder warten.`,
           p_daten: { projekt: projekt.key, periode: periode.schluessel, von: periode.von } });
@@ -415,11 +415,11 @@ Deno.serve(async (req: Request) => {
     if (b.text != null && (typeof b.text !== "string" || b.text.length > K.TEXT_MAX)) return antworten({ ok: false, grund: "text_zu_lang", meldung: MELDUNG.text_zu_lang }, 400);
     const sw = await schalterLesen(sb);
     if (sw[K.SCHALTER] !== "an") return antworten({ ok: false, grund: "aus", meldung: MELDUNG.aus });
-    const r1204 = K.regeln1204(sw);   // M10-C5 : D-C3-5/6/10, chacune sous sa clé (AUS = hier) ; M40-CB : D-C3-1/2/3/4/7 sous ln:mail_regeln_1204
+    const r1204 = K.regeln1204(sw); const lnAp = sw["autopilot:ln_1214"] === "an" && sw["zwilling:autopilot_1214"] === "an";   /* Z1 AUTO-LN lot 2 */   // M10-C5 : D-C3-5/6/10, chacune sous sa clé (AUS = hier) ; M40-CB : D-C3-1/2/3/4/7 sous ln:mail_regeln_1204
     const bereit = K.graphBereit(env);
     if (aktion === "faellig") {
       if (!bereit) return antworten({ ok: false, grund: "nicht_eingerichtet", meldung: MELDUNG.nicht_eingerichtet });
-      const versand = await faellig(sb, env, r1204);
+      const versand = await faellig(sb, env, r1204, lnAp);
       const tk = await K.graphToken(env, fetch);
       if (tk.ok) await idsNachholen(sb, tk.token);
       const eingang = await eingangLesen(sb, env);
@@ -476,7 +476,7 @@ Deno.serve(async (req: Request) => {
       if (aktion === "erneut" && String(b.grund || "").trim().length < 3) return antworten({ ok: false, grund: "grund_fehlt" }, 400);
       const glSchluessel = `${projekt.key}:${periode.schluessel}`.replace(/[^A-Za-z0-9_.:|-]/g, "_").slice(0, 200);
       const alt = await sb.rpc("ln_mail_termin_markieren", { p_projekt_key: projekt.key, p_periode: periode.schluessel, p_art: "nachgeholt" });
-      if (alt.data === "verpasst") await sb.rpc("ln_mail_glocke_zurueck", { p_art: "nachholen", p_schluessel: glSchluessel });
+      if (alt.data === "verpasst") await sb.rpc("ln_mail_glocke_zurueck", { p_art: "nachholen", p_schluessel: glSchluessel }); if (lnAp && alt.data === "verpasst") await sb.rpc("ln_autopilot_entfallen_schluessel", { p_art: "versand_nachholen", p_schluessel: glSchluessel, p_grund: "Von Hand nachgeholt (Jetzt senden)" });   // Z1 AUTO-LN lot 2
       const auswahl = aktion === "erneut" ? lns.filter((l: Obj) => l.freigegeben) : lns.filter((l: Obj) => l.freigegeben && !l.versand);
       const r = await versenden(sb, env, { projekt, global, abs, periode, lns: auswahl, art: aktion === "erneut" ? "erneut" : "manuell",
         grund: aktion === "erneut" ? String(b.grund).trim().slice(0, 500) : null, ich, von: uid, text: b.text ?? null, r1204 });
@@ -489,3 +489,26 @@ Deno.serve(async (req: Request) => {
     return antworten({ ok: false, grund: "lauf", code }, 500);
   }
 });
+
+// ============================================================
+//  Z1 / AUTO-LN lot 2 (14.12.2026) — « Verpasste Termine — Versand nachholen? » (katalog 7fa320b8b6) SANS CLIC, sous
+//  autopilot:ln_1214 + zwilling:autopilot_1214. Le LN part chez le client : irréversible → vormerkt au registre
+//  (ln_autopilot_vormerken, une cloche au LN-Management qui dit quand), puis, après le délai d'Einspruch du moteur (24 Std.),
+//  le MÊME geste que « Jetzt senden » : période marquée « nachgeholt », cloche « nachholen? » retirée, envoi des LN
+//  freigegeben pas encore partis (art « manuell », comme le bouton), trace « automatisch » au Verlauf (ln_autopilot_ausgefuehrt).
+//  → null : la voie d'hier (cloche « Versand nachholen? ») — registre absent ou en refus, action stoppée (Einspruch).
+// ============================================================
+async function nachholenAutopilot(sb: SB, env: Obj, c: Obj): Promise<Obj | null> {
+  const { projekt, periode, offen, glSchluessel } = c;
+  const { data: v, error } = await sb.rpc("ln_autopilot_vormerken", { p_art: "versand_nachholen", p_schluessel: glSchluessel,
+    p_titel: `LN-Versand nachholen · ${projekt.name} · KW ${periode.kw}`.slice(0, 200),
+    p_grund: `Termin verpasst: ${offen.length} freigegebene LN (${periode.zeitraum}) nicht versendet — werden nach der Einspruchsfrist automatisch nachgeholt`.slice(0, 500),
+    p_daten: { projekt: projekt.key, periode: periode.schluessel, anzahl: offen.length } });
+  if (error || !v || v.stand !== "vorgemerkt") return null;
+  if (!v.faellig) return { autopilot: "einspruch", faellig_ab: v.faellig_ab };
+  await sb.rpc("ln_mail_termin_markieren", { p_projekt_key: projekt.key, p_periode: periode.schluessel, p_art: "nachgeholt" });
+  await sb.rpc("ln_mail_glocke_zurueck", { p_art: "nachholen", p_schluessel: glSchluessel });
+  const r = await versenden(sb, env, { projekt, global: c.global, abs: c.abs, periode, lns: offen, art: "manuell", r1204: c.r1204 });
+  await sb.rpc("ln_autopilot_ausgefuehrt", { p_id: v.id, p_ergebnis: { ok: !!r.ok, versand_id: (r as Obj).versand_id ?? null, anzahl: offen.length } });
+  return { autopilot: "nachgeholt", ...r };
+}

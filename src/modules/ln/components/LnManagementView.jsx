@@ -171,7 +171,7 @@ export default function LnManagementView(props) {
   const fehltGesamt = lnFehltGesamt({ weeks: (data && data.weeks) || [] });
   const fehltAndereWochen = fehltGesamt.filter((x) => x.weekTag !== (week && week.tag));
 
-  const mgmt = useLnManagement(data, week, wi, { lnState, setLnState, updateWeek, msgs, setMsgs, akteur, toast, rechnreg });   const lnAutopilot = useLnAutopilot(mgmt, lnState);   /* Z1 AUTO-LN (14.12) : le LN-Autopilot (autopilot:ln_1214 + zwilling:autopilot_1214) ; AUS : null, rien lu */
+  const mgmt = useLnManagement(data, week, wi, { lnState, setLnState, updateWeek, msgs, setMsgs, akteur, toast, rechnreg });   const lnAutopilot = useLnAutopilot(mgmt, lnState, { akteur, drole });   /* Z1 AUTO-LN (14.12) : le LN-Autopilot (autopilot:ln_1214 + zwilling:autopilot_1214) ; AUS : null, rien lu */
   const { bilanz, arbeit, qualitaet, tankbelege, verlauf, boxen = [], boxArbeit = [], boxBilanz = {} } = mgmt; /* K1-AUSGABE-RUECKGABE (31.10.2026) — « Il n'y a pas un coin où … on voit */ /* les Rückgabe de Leistungsnachweis. Et ça doit être par Kalenderwoche. » */ /* Ein NEUER Reiter ; kein bestehender wird entfernt, umbenannt oder zum */ /* Standard gemacht. Die KW folgt der Kopfleiste (useOrdnung). */ const ar = mgmt.ausgabeRueckgabe || { ausgabe: [], rueckgabe: [], maAnfragen: [] }; const arZp = rueckgabeZuPruefen(ar.rueckgabe, week && week.monday);   /* REV-LN 1111 · P062-7 : la semaine affichée, les autres à part */ const { nav: arNav, onKw: arOnKw } = useOrdnung("ln-ausgabe-rueckgabe", { weeks: data && data.weeks, week, setWi: props.setWi });
   const rgBilanz = (mgmt.rechnung && mgmt.rechnung.bilanz) || {};
   // R3.5.1 · L-B1 — le mois clos d'une box, lu une fois (même autorité que la
