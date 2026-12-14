@@ -6,6 +6,7 @@
 //   ③ droits : kraftstoff.bearbeiten ou sonder.vollzugriff ; Statistik, MA, Lohn, anon → 42501 ; Leistungszeitraum / Kosten retirés → 22023
 //   ④ une unité réservée une fois ; jamais deux navigateurs ; faite → plus jamais rendue (même après une heure) ;
 //     échouée → rendue après une heure ; trace « automatisch » à la raison serveur ; plafond 25 ; carte compte
+//   ④b (DOK, risque C) Zuordnungen : UNE cloche par profil et par jour, au nombre tenu à jour ; sous le plafond G
 //   ⑤ Abgleich : clé AUS, Abgleich AUS, rien à comparer, pas de pg_net → aucune requête, aucune trace
 //   ⑥ inverse : fonctions retirées, table et lignes gardées ; re-aller
 // ============================================================
@@ -46,7 +47,7 @@ const ohne = (...k) => q("update public.app_config set value = value - $1::text[
 const vormerken = (k, art, refs) => als(k, "select public.geld_autopilot_vormerken($1, $2::text[]) r", [art, refs]);
 const erledigt = (k, art, ref) => als(k, "select public.geld_autopilot_erledigt($1, $2) r", [art, ref]);
 const abgleich = async () => (await eins("select public.geld_lexoffice_auto_abgleichen(now()) r")).r;
-const NEU = ["geld_autopilot_recht", "geld_autopilot_vormerken", "geld_autopilot_erledigt", "geld_lexoffice_auto_abgleichen"];
+const NEU = ["geld_autopilot_recht", "geld_autopilot_vormerken", "geld_autopilot_erledigt", "geld_lexoffice_auto_abgleichen", "geld_autopilot_zuordnung_glocke"];
 const fnMd5 = async () => Object.fromEntries((await q(`select p.oid::regprocedure::text f, md5(p.prosrc) m from pg_proc p
   join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public'
    and (p.proname like 'kraftstoff\\_lexoffice\\_%' or p.proname like 'kosten\\_zuordnung\\_%' or p.proname = any($1)) order by 1`,
@@ -77,7 +78,7 @@ describe("AUTO-GELD · 20261214160100 · lot 2", () => {
     expect(await fnMd5()).toEqual(HIER);
     const p = await q(`select p.proname, p.prosecdef d, p.proconfig c from pg_proc p join pg_namespace n on n.oid = p.pronamespace
       where n.nspname = 'public' and p.proname = any($1)`, [NEU]);
-    expect(p.length).toBe(4);
+    expect(p.length).toBe(NEU.length);
     for (const r of p) expect([r.proname, r.d, r.c]).toEqual([r.proname, true, ['search_path=""']]);
     const sauber = MIG.replace(/--[^\n]*/g, "");
     expect(sauber).not.toMatch(/\bdelete\s+from\b/i);
@@ -88,7 +89,7 @@ describe("AUTO-GELD · 20261214160100 · lot 2", () => {
       (select count(*)::int from public.tabellen_klassen k where k.tabelle = 'geld_autopilot_vormerkung') kl
       from pg_class c where c.oid = 'public.geld_autopilot_vormerkung'::regclass`);
     expect(t).toEqual({ rls: true, anon: false, sel: false, ins: false, kl: 1 });
-    for (const [f, auth] of [["geld_lexoffice_auto_abgleichen(timestamptz)", false], ["geld_autopilot_recht(text)", false],
+    for (const [f, auth] of [["geld_lexoffice_auto_abgleichen(timestamptz)", false], ["geld_autopilot_recht(text)", false], ["geld_autopilot_zuordnung_glocke(timestamptz)", false],
       ["geld_autopilot_vormerken(text,text[])", true], ["geld_autopilot_erledigt(text,text)", true]]) {
       expect(await eins(`select has_function_privilege('anon', 'public.${f}', 'execute') a, has_function_privilege('authenticated', 'public.${f}', 'execute') u,
         has_function_privilege('service_role', 'public.${f}', 'execute') s`), f).toEqual({ a: false, u: auth, s: false });
@@ -154,6 +155,43 @@ describe("AUTO-GELD · 20261214160100 · lot 2", () => {
       await schalter({ [LEX]: "an" });
       const k = await als("kraftstoff", "select public.geld_autopilot_heute() r");
       expect(k.heute_automatisch).toBeGreaterThanOrEqual(1);
+    });
+
+    it("④b Zuordnungen automatiques : UNE cloche groupée par profil et par jour (« N Tankbelege zugeordnet »), sous le plafond G", async () => {
+      const tag = (await eins("select ((now() at time zone 'Europe/Berlin')::date)::text t")).t;
+      const glocken = (quelle) => q(`select empfaenger_id::text e, titel, text from public.notifications
+        where typ = 'geld_autopilot_zuordnung' and quelle_id = $1 order by 1`, [quelle]);
+      const vorher = (await eins(`select count(*)::int n from public.geld_autopilot_vormerkung
+        where art = 'zuordnung_tankbeleg' and erledigt_am >= ((now() at time zone 'Europe/Berlin')::date)::timestamp at time zone 'Europe/Berlin'`)).n;
+      expect(vorher, "b-1 fait en ④").toBeGreaterThanOrEqual(1);
+      const eine = await glocken(`geld-auto-zuordnung:${tag}`);
+      const empf = (await q("select g::text e from public.glocke_empfaenger(public.geld_autopilot_empfaenger()) g order by 1")).map((r) => r.e);
+      expect(empf.length, "des profils destinataires dans le monde").toBeGreaterThan(0);
+      expect(eine.map((r) => r.e)).toEqual(empf);
+      expect(await vormerken("kraftstoff", "zuordnung_tankbeleg", ["z-1", "z-2"])).toEqual(["z-1", "z-2"]);
+      expect(await erledigt("kraftstoff", "zuordnung_tankbeleg", "z-1")).toBe(true);
+      expect(await erledigt("kraftstoff", "zuordnung_tankbeleg", "z-2")).toBe(true);
+      const n = vorher + 2;
+      const nach = await glocken(`geld-auto-zuordnung:${tag}`);
+      expect(nach.map((r) => r.e), "toujours UNE par profil — pas une par Tankbeleg").toEqual(empf);
+      for (const r of nach) {
+        expect(r.titel).toBe(`${n} Tankbelege zugeordnet`);
+        expect(r.text).toBe(`${n} Tankbelege heute automatisch der Schicht-Baustelle zugeordnet. Aufheben bleibt im Kraftstoff-Leitstand möglich.`);
+      }
+      expect((await q(`select count(*)::int n from public.notifications where typ = 'geld_autopilot_zuordnung' and quelle_id like 'geld-auto-zuordnung:%'`))[0].n).toBe(empf.length);
+      // plafond G : un profil déjà au plafond du jour (au plus 10) ne reçoit pas la cloche du lendemain
+      await q("update public.geld_autopilot_vormerkung set erledigt_am = now() + interval '1 day' where art = 'zuordnung_tankbeleg' and ref = 'z-2'");
+      await db.exec("select set_config('josan.intern', 'on', false)");
+      for (let i = 0; i < 10; i += 1) {
+        await q(`insert into public.notifications (empfaenger_id, an, typ, prioritaet, titel, text, ziel, quelle_id, absender_id, created_at)
+          values ($1::uuid, 'dispo:kraftstoff', 'geld_autopilot_lexoffice', 'info', 'x', 'x', '{}'::jsonb, $2, null, now() + interval '1 day')`, [empf[0], `banc-plafond-${i}`]);
+      }
+      await db.exec("select set_config('josan.intern', '', false)");
+      const morgen = (await eins("select (((now() + interval '1 day') at time zone 'Europe/Berlin')::date)::text t")).t;
+      expect((await eins("select public.geld_autopilot_zuordnung_glocke(now() + interval '1 day') r")).r).toBe(empf.length - 1);
+      const m = await glocken(`geld-auto-zuordnung:${morgen}`);
+      expect(m.map((r) => r.e), "le profil au plafond n'a rien").toEqual(empf.slice(1));
+      for (const r of m) expect(r.titel).toBe("1 Tankbeleg zugeordnet");
     });
 
     it("⑤ Abgleich quotidien : gardes ; sans pg_net ni URL aucune requête, aucune trace, la file intacte", async () => {

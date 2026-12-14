@@ -934,15 +934,15 @@ describe("lexoffice · (6) droits", () => {
     //    schon_da_flags, abgleich_holen (le moteur, service_role), doch_senden, erledigt, abgleichen (l'écran, jugés au
     //    serveur par kraftstoff_lexoffice_tor ou le droit Kraftstoff/Leitung) ;
     //  20261208033000 (kraftstoff:lexoffice_streng_1208) : streng_an (personne), vorab_holen (service_role),
-    //    streng_auftrag (l'écran, jugé par kraftstoff_lexoffice_tor).
+    //    streng_auftrag (l'écran, jugé par kraftstoff_lexoffice_tor) ; 20261214161000 (hotfix:lexoffice_vorschau_1214) : vorschau_an (personne), vorschau_senden (l'écran, jugé par tor), kategorien_melden, kategorien_alter, vorschau_werte (service_role).
     const NEU_1208 = ["kraftstoff_lexoffice_abgleich_holen(integer)", "kraftstoff_lexoffice_abgleichbar(kraftstoff_lexoffice_belege)",
       "kraftstoff_lexoffice_abgleichen()", "kraftstoff_lexoffice_doch_senden(text,text)", "kraftstoff_lexoffice_erledigt(text,text)",
       "kraftstoff_lexoffice_schon_da_an()", "kraftstoff_lexoffice_schon_da_flags(bigint[])", "kraftstoff_lexoffice_schon_da_melden(bigint,jsonb,text)",
-      "kraftstoff_lexoffice_streng_an()", "kraftstoff_lexoffice_streng_auftrag(text,text)", "kraftstoff_lexoffice_vorab_holen(integer)"];
+      "kraftstoff_lexoffice_streng_an()", "kraftstoff_lexoffice_streng_auftrag(text,text)", "kraftstoff_lexoffice_vorab_holen(integer)", "kraftstoff_lexoffice_vorschau_an()", "kraftstoff_lexoffice_vorschau_senden(text,text,text,numeric,jsonb)", "kraftstoff_lexoffice_vorschau_werte(bigint[])", "kraftstoff_lexoffice_kategorien_melden(jsonb)", "kraftstoff_lexoffice_kategorien_alter()"];
     const AUTH_1208 = ["kraftstoff_lexoffice_doch_senden(text,text)", "kraftstoff_lexoffice_erledigt(text,text)",
-      "kraftstoff_lexoffice_abgleichen()", "kraftstoff_lexoffice_streng_auftrag(text,text)"];
+      "kraftstoff_lexoffice_abgleichen()", "kraftstoff_lexoffice_streng_auftrag(text,text)", "kraftstoff_lexoffice_vorschau_senden(text,text,text,numeric,jsonb)"];
     const SRV_1208 = ["kraftstoff_lexoffice_abgleich_holen(integer)", "kraftstoff_lexoffice_schon_da_flags(bigint[])",
-      "kraftstoff_lexoffice_schon_da_melden(bigint,jsonb,text)", "kraftstoff_lexoffice_vorab_holen(integer)"];
+      "kraftstoff_lexoffice_schon_da_melden(bigint,jsonb,text)", "kraftstoff_lexoffice_vorab_holen(integer)", "kraftstoff_lexoffice_vorschau_werte(bigint[])", "kraftstoff_lexoffice_kategorien_melden(jsonb)", "kraftstoff_lexoffice_kategorien_alter()"];
     expect(fns.map((x) => x.sig).sort()).toEqual([...NEU_1208,
       "kraftstoff_lexoffice_an()", "kraftstoff_lexoffice_bearbeiten(text,text,text,numeric)", "kraftstoff_lexoffice_betrag_folgen(text,text,text)", "kraftstoff_lexoffice_dateien(jsonb)", "kraftstoff_lexoffice_datum(text,timestamp with time zone)", "kraftstoff_lexoffice_einreihen()",
       "kraftstoff_lexoffice_eintragen(text,text,text,text,text,text[])",

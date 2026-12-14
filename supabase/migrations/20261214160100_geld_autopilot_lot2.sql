@@ -27,6 +27,7 @@
 --     sans succès depuis plus d'une heure (une panne passagère se rejoue). Une ref déjà menée à bien n'est JAMAIS rendue.
 --  ④ public.geld_autopilot_erledigt(art, ref) — authenticated, mêmes gardes : marque la réservation de l'appelant
 --     comme faite et écrit la trace « automatisch » au Verlauf, avec la raison fixée PAR LE SERVEUR (aucun texte client).
+--     Pour une Zuordnung : UNE cloche groupée par profil et par jour (④b, « N Tankbelege zugeordnet », DOK risque C).
 --  ⑤ public.geld_lexoffice_auto_abgleichen(p_jetzt) — le passage serveur (job pg_cron, propriétaire seul) : clé AUS →
 --     {lauf:"aus"} avant toute autre lecture ; Lexoffice ou Abgleich AUS → {lauf:"abgleich_aus"} ; sinon le corps de
 --     kraftstoff_lexoffice_abgleichen SANS l'exigence d'un humain connecté (même verrou de 2 min sur
@@ -126,6 +127,38 @@ $$;
 revoke all on function public.geld_autopilot_vormerken(text, text[]) from public, anon, service_role;
 grant execute on function public.geld_autopilot_vormerken(text, text[]) to authenticated;
 
+-- ④b (DOK 14.12, risque C) — UNE cloche groupée par profil et par jour pour les Zuordnungen automatiques
+--  (« N Tankbelege zugeordnet »), au lieu d'une par Tankbeleg : la première du jour passe sous le plafond G
+--  (netz_motor_werte().max_glocken_pro_empfaenger_tag, via geld_autopilot_glocke) ; les suivantes METTENT À JOUR
+--  le nombre de la même cloche (même quelle_id du jour), sans en poser une autre. Interne (propriétaire seul).
+create or replace function public.geld_autopilot_zuordnung_glocke(p_jetzt timestamptz default now())
+returns int language plpgsql volatile security definer set search_path = '' as $$
+declare
+  v_ab timestamptz := (((p_jetzt at time zone 'Europe/Berlin')::date)::timestamp at time zone 'Europe/Berlin');
+  v_quelle text := 'geld-auto-zuordnung:' || ((p_jetzt at time zone 'Europe/Berlin')::date)::text;
+  v_n int;
+  v_text text;
+  v_neu int;
+begin
+  v_n := (select count(*)::int from public.geld_autopilot_vormerkung v
+           where v.art = 'zuordnung_tankbeleg' and v.erledigt_am >= v_ab);
+  if v_n < 1 then
+    return 0;
+  end if;
+  v_text := v_n || ' Tankbeleg' || case when v_n = 1 then '' else 'e' end
+            || ' heute automatisch der Schicht-Baustelle zugeordnet. Aufheben bleibt im Kraftstoff-Leitstand möglich.';
+  perform set_config('josan.intern', 'on', true);
+  update public.notifications n
+     set titel = v_n || ' Tankbeleg' || case when v_n = 1 then '' else 'e' end || ' zugeordnet', text = v_text
+   where n.quelle_id = v_quelle and n.typ = 'geld_autopilot_zuordnung';
+  perform set_config('josan.intern', '', true);
+  v_neu := public.geld_autopilot_glocke('geld_autopilot_zuordnung', v_quelle,
+             v_n || ' Tankbeleg' || case when v_n = 1 then '' else 'e' end || ' zugeordnet', v_text, p_jetzt);
+  return v_neu;
+end;
+$$;
+revoke all on function public.geld_autopilot_zuordnung_glocke(timestamptz) from public, anon, authenticated, service_role;
+
 -- ④ -------------------------------------------------------------------------------------------------------------
 create or replace function public.geld_autopilot_erledigt(p_art text, p_ref text)
 returns boolean language plpgsql volatile security definer set search_path = '' as $$
@@ -145,6 +178,9 @@ begin
   values (p_art, p_ref, true, case p_art
     when 'zuordnung_tankbeleg' then 'Automatisch übernommen: Vorschlag der Schicht-Baustelle für diesen Tankbeleg.'
     else 'Automatisch archiviert: abgelaufene Kraftstoff-Woche.' end, auth.uid());
+  if p_art = 'zuordnung_tankbeleg' then
+    perform public.geld_autopilot_zuordnung_glocke(now());
+  end if;
   return true;
 end;
 $$;

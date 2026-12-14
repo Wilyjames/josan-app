@@ -83,15 +83,15 @@ export function useGeldAutopilot({ art, kandidaten, ausfuehren, bereit, an = all
 /**
  *  C (DOK, 14.12) — à la fin de la Prüfung, belegAutoZuordnen vient d'écrire le Vorschlag de la Schicht-Baustelle
  *  (« la machine propose ») : au niveau ≥ 4, il est libéré tout de suite par la porte d'hier
- *  (lnManagementRepository.tankbelegZuordnungFreigeben : mois clos, trace, cloche), réservé au serveur. Sinon rien.
+ *  (lnManagementRepository.tankbelegZuordnungFreigeben : mois clos, trace — SANS sa cloche par Beleg), réservé au serveur ; la cloche est UNE par profil et par jour, groupée au serveur (geld_autopilot_erledigt → geld_autopilot_zuordnung_glocke). Sinon rien.
  */
 export async function geldZuordnungAutopilot({ belegId, an = allein, rpc = standardRpc, freigeben = null }) {
   if (!belegId || !an()) return false;
   const n = await geldAutopilotLauf({ art: "zuordnung_tankbeleg", kandidaten: [{ ref: String(belegId) }], an, rpc,
     ausfuehren: async () => {
-      if (freigeben) return freigeben({ belegId, akteur: "Geld-Autopilot (automatisch)" });
+      if (freigeben) return freigeben({ belegId, akteur: "Geld-Autopilot (automatisch)", ohneGlocke: true });
       const { lnManagementRepository } = await import("../ln/managementRepository.js");
-      return lnManagementRepository.tankbelegZuordnungFreigeben({ belegId, akteur: "Geld-Autopilot (automatisch)" });
+      return lnManagementRepository.tankbelegZuordnungFreigeben({ belegId, akteur: "Geld-Autopilot (automatisch)", ohneGlocke: true });
     } });
   return n > 0;
 }

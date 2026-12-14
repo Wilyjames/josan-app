@@ -107,7 +107,7 @@ revoke all on table public.geld_autopilot_verlauf from public, anon, authenticat
 grant select on table public.geld_autopilot_verlauf to authenticated;
 drop policy if exists geld_autopilot_verlauf_lesen on public.geld_autopilot_verlauf;
 create policy geld_autopilot_verlauf_lesen on public.geld_autopilot_verlauf for select to authenticated
-  using (public.authorize('kraftstoff.bearbeiten') or public.authorize('sonder.vollzugriff'));
+  using ((select public.authorize('kraftstoff.bearbeiten') as w) or (select public.authorize('sonder.vollzugriff') as w));
 comment on table public.geld_autopilot_verlauf is
   'AUTO-GELD (14.12.2026) : Spur jeder automatischen Geste des Geld-Autopiloten (und jedes Einspruchs), nie gelöscht.';
 
@@ -124,7 +124,7 @@ revoke all on table public.geld_lexoffice_einspruch from public, anon, authentic
 grant select on table public.geld_lexoffice_einspruch to authenticated;
 drop policy if exists geld_lexoffice_einspruch_lesen on public.geld_lexoffice_einspruch;
 create policy geld_lexoffice_einspruch_lesen on public.geld_lexoffice_einspruch for select to authenticated
-  using (public.authorize('kraftstoff.bearbeiten') or public.authorize('sonder.vollzugriff'));
+  using ((select public.authorize('kraftstoff.bearbeiten') as w) or (select public.authorize('sonder.vollzugriff') as w));
 comment on table public.geld_lexoffice_einspruch is
   'AUTO-GELD (14.12.2026) : Einspruch gegen die automatische Lexoffice-Freigabe einer Einheit (aufgehoben_am statt Löschen).';
 
@@ -139,7 +139,7 @@ revoke all on table public.geld_lexoffice_hinweis from public, anon, authenticat
 grant select on table public.geld_lexoffice_hinweis to authenticated;
 drop policy if exists geld_lexoffice_hinweis_lesen on public.geld_lexoffice_hinweis;
 create policy geld_lexoffice_hinweis_lesen on public.geld_lexoffice_hinweis for select to authenticated
-  using (public.authorize('kraftstoff.bearbeiten') or public.authorize('sonder.vollzugriff'));
+  using ((select public.authorize('kraftstoff.bearbeiten') as w) or (select public.authorize('sonder.vollzugriff') as w));
 create table if not exists public.geld_lexoffice_frist (
   lexoffice_id bigint primary key,
   frist_ab     timestamptz not null
@@ -149,7 +149,7 @@ revoke all on table public.geld_lexoffice_frist from public, anon, authenticated
 grant select on table public.geld_lexoffice_frist to authenticated;
 drop policy if exists geld_lexoffice_frist_lesen on public.geld_lexoffice_frist;
 create policy geld_lexoffice_frist_lesen on public.geld_lexoffice_frist for select to authenticated
-  using (public.authorize('kraftstoff.bearbeiten') or public.authorize('sonder.vollzugriff'));
+  using ((select public.authorize('kraftstoff.bearbeiten') as w) or (select public.authorize('sonder.vollzugriff') as w));
 comment on table public.geld_lexoffice_frist is
   'AUTO-GELD (14.12.2026) : letzte sachliche Änderung einer Lexoffice-Einheit (erneute Prüfung, Betrag, Belege, Datum …) — ab hier läuft die Einspruchsfrist neu.';
 
@@ -192,7 +192,7 @@ begin
     n := to_jsonb(new);
     if not ((n ->> 'status' = 'wartet_freigabe' and (o -> 'status') is distinct from (n -> 'status'))
             or exists (select 1 from unnest(array['betrag_aktuell', 'betrag_manuell', 'beleg_datum', 'datei_ids', 'bezeichnung',
-                                                   'zurueckgezogen_am', 'pruefen_grund', 'name_abweichend']) k
+                                                   'zurueckgezogen_am', 'pruefen_grund', 'name_abweichend', 'vorschau']) k
                         where (o -> k) is distinct from (n -> k))) then
       return null;
     end if;
@@ -216,12 +216,13 @@ returns timestamptz language sql stable security definer set search_path = '' as
 $$;
 revoke all on function public.geld_lexoffice_frist_ab(public.kraftstoff_lexoffice_belege) from public, anon, authenticated, service_role;
 
--- l'empreinte matérielle d'une unité (statut + colonnes matérielles, lues par to_jsonb : aucune dépendance de colonne)
+-- l'empreinte matérielle d'une unité (statut + colonnes matérielles, lues par to_jsonb : aucune dépendance de colonne) ;
+-- `vorschau` (HOTFIX 20261214161000, réglages « Vor dem Senden prüfen ») en fait partie : une surcharge posée = nouvelle annonce
 create or replace function public.geld_lexoffice_abdruck(b public.kraftstoff_lexoffice_belege)
 returns text language sql stable security definer set search_path = '' as $$
   select md5(coalesce((select jsonb_object_agg(k, to_jsonb(b) -> k)
                          from unnest(array['status', 'betrag_aktuell', 'betrag_manuell', 'beleg_datum', 'datei_ids', 'bezeichnung',
-                                           'zurueckgezogen_am', 'pruefen_grund', 'name_abweichend']) k), '{}'::jsonb)::text)
+                                           'zurueckgezogen_am', 'pruefen_grund', 'name_abweichend', 'vorschau']) k), '{}'::jsonb)::text)
 $$;
 revoke all on function public.geld_lexoffice_abdruck(public.kraftstoff_lexoffice_belege) from public, anon, authenticated, service_role;
 

@@ -330,6 +330,21 @@ describe("AUTO-GELD · 20261214160000 · Lexoffice-Freigabe automatisch, mit Ank
       expect((await st(a)).b).toBe("52.10");
     });
 
+    it("D3 × vorschau (HOTFIX 20261214161000) : une surcharge « Vor dem Senden prüfen » posée pendant l'attente → rien ne part, nouvelle annonce", async () => {
+      await leer();
+      const a = await zeile({ alter: 80 }); await gewarnt(a, 80);
+      const vor = (await eins("select public.geld_lexoffice_abdruck(b) d from public.kraftstoff_lexoffice_belege b where beleg_id = $1", [a])).d;
+      await q("update public.kraftstoff_lexoffice_belege set vorschau = '{\"mwst_satz\": 7}'::jsonb where beleg_id = $1", [a]);
+      const nach = (await eins("select public.geld_lexoffice_abdruck(b) d from public.kraftstoff_lexoffice_belege b where beleg_id = $1", [a])).d;
+      expect(nach, "la vorschau fait partie de l'empreinte").not.toBe(vor);
+      expect((await eins("select count(*)::int n from public.geld_lexoffice_frist f join public.kraftstoff_lexoffice_belege b on b.id = f.lexoffice_id where b.beleg_id = $1", [a])).n, "le délai repart").toBe(1);
+      expect((await eins("select public.geld_lexoffice_gewarnt_am(b) g from public.kraftstoff_lexoffice_belege b where beleg_id = $1", [a])).g, "l'annonce d'avant ne compte plus").toBe(null);
+      expect((await lauf()).freigegeben).toBe(0);
+      expect((await st(a)).status).toBe("wartet_freigabe");
+      await q("update public.kraftstoff_lexoffice_belege set aktualisiert_am = now() where beleg_id = $1", [a]);
+      expect((await eins("select public.geld_lexoffice_abdruck(b) d from public.kraftstoff_lexoffice_belege b where beleg_id = $1", [a])).d, "une colonne non matérielle ne change rien").toBe(nach);
+    });
+
     it("D2b : montant changé pendant l'attente → rien ne part, nouvelle annonce", async () => {
       await leer();
       const a = await zeile({ alter: 80 }); await gewarnt(a, 80);

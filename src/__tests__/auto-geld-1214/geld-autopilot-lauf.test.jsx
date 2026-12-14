@@ -75,12 +75,13 @@ describe("Geld-Autopilot · exécuteur (lot 2)", () => {
     expect(await geldZuordnungAutopilot({ belegId: "tb-1", an: () => false, rpc, freigeben })).toBe(false);
     expect(rpc).not.toHaveBeenCalled();
     expect(await geldZuordnungAutopilot({ belegId: "tb-1", an: () => true, rpc, freigeben })).toBe(true);
-    expect(freigeben).toHaveBeenCalledWith({ belegId: "tb-1", akteur: "Geld-Autopilot (automatisch)" });
+    expect(freigeben).toHaveBeenCalledWith({ belegId: "tb-1", akteur: "Geld-Autopilot (automatisch)", ohneGlocke: true });
     expect(rpc.mock.calls.map((c) => c[0])).toEqual(["geld_autopilot_vormerken", "geld_autopilot_erledigt"]);
     const nein = vi.fn(async () => { throw new Error("Monat abgeschlossen"); });
     expect(await geldZuordnungAutopilot({ belegId: "tb-2", an: () => true, rpc: rpcAus(), freigeben: nein }), "la porte refuse : reste à la main").toBe(false);
     const lies = (f) => fs.readFileSync(path.join(process.cwd(), f), "utf8");
     expect(lies("src/modules/kraftstoff/repository.js")).toMatch(/if \(!w\.geschrieben\) return null;[^\n]*\n\s*try \{ await geldZuordnungAutopilot\(\{ belegId: beleg\.id \}\); \} catch/);
+    expect(lies("src/modules/ln/managementRepository.js"), "risque C : la cloche par Beleg se tait pour le pilote").toMatch(/async tankbelegZuordnungFreigeben\(\{ belegId, akteur, ohneGlocke = false \}\) \{[^]*\n    if \(!ohneGlocke\) try \{[^\n]*\n      await notificationsRepository\.sende\(\{\n        id: `tankbeleg-frei:\$\{belegId\}`/);
     expect(lies("src/modules/kraftstoff/components/LeitstandZuordnung.jsx"), "plus de prise à l'ouverture de l'écran").not.toMatch(/useGeldAutopilot/);
   });
 
