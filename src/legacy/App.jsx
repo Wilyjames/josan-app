@@ -7,7 +7,7 @@ import { klartextBreit } from "../lib/klartextBreit.js"; import { tagGeplant, ma
 import { toastHinzu } from "../lib/toastOhneDoppel.js"; import { schichtLuecken, lueckeKurz } from "../lib/schichtVollstaendig.js"; import { persistTeile } from "../lib/planTeilSchreiben.js"; import { adresseNachUmbenennen } from "../lib/adresseUmbenennen.js"; import { indexDifferenz, indexMischen } from "../lib/indexDifferenz.js"; import { NUR_LESEN_PLAN } from "../lib/kastenTexte.js";   // W1-h 05-H1, 06-H1
 import { tagDuplizieren, tagUebertragen, zeileInWoche, kastenFortsetzen, zielBelegt, zielAnsicht, zielTage, DUP_MODUS } from "../lib/tagDuplizieren.js";
 import { aenderungUebertragen, uebertragbares, zielStand, uebZielTage, UEB_MODUS, uebPostenFuer } from "../lib/aenderungUebertragen.js"; import { planRtLesungAnwendbar } from "../lib/planRtLesung.js";   /* M10-P (06.12, mission 21 pts 1-2, oui de principe M3 06:00Z ; clés planung:rt_lesefehler_behalten_1206 et planung:uebertragen_material_index_1206, AUS = hier) */
-import { zeilenBilden, spurenAnlegen, tagesDeckung, ausDerZeile, SPUREN, SPUR_CODES, ueberMitternacht } from "../lib/schichtSpuren.js"; import { abgelehntZeile, refusGlockeMsgsAn } from "../modules/ma/abgelehntZeile.js";   /* n°234 (M8 nuit 21.11) : ma:refus_glocke_msgs_1121 (AUS) — le refus par la cloche (MA › onEntscheidung) écrit au fil la même ligne que la carte (MaPlan) */
+import { zeilenBilden, spurenAnlegen, ausDerZeile, SPUREN, SPUR_CODES, ueberMitternacht } from "../lib/schichtSpuren.js"; import { tagesDeckung, rundUmDieUhrAn, zuLinieFrei } from "../lib/hotfixRundUmDieUhr1215.js"; import RundDeckung1215 from "../modules/wochenplan/RundDeckung1215.jsx";   /* hotfix:rund_um_die_uhr_1215 : AUS, tagesDeckung d aujourd hui (schichtSpuren.js) à l octet */ import { abgelehntZeile, refusGlockeMsgsAn } from "../modules/ma/abgelehntZeile.js";   /* n°234 (M8 nuit 21.11) : ma:refus_glocke_msgs_1121 (AUS) — le refus par la cloche (MA › onEntscheidung) écrit au fil la même ligne que la carte (MaPlan) */
 // Wortlaut 455, lot E : l'ordre des lignes, l'identité d'une semaine à l'autre, Ctrl+D.
 import { zeilenOrdnen, zeileVerschieben, istTagDuplizierenTaste, reihenfolgeFuerKopie, vorwocheVon, zeilenIdsVergeben } from "../lib/wochenplanZeilen.js"; import { useMaChatGlocke } from "../modules/maTeamB1/maChatGlocke.js";
 import { sollNormalisieren, sollText } from "../lib/sollBesetzung.js"; import { dialogA11y } from "../lib/dialogFokus.js";   // T31 (13.11) : rôle dialog, nom, focus, Tab piégé
@@ -6736,7 +6736,7 @@ function WochenboardGrid({week,conf,bestVon,ngVon=null,search,filters,maxH,quali
             </div>);
   // Wortlaut 402 : le sommaire des lignes et les deux sauts, sans long défilement.
   const linieAnker=(k)=>"wp-l-"+String(k).replace(/[^A-Za-z0-9_-]/g,"_");
-  const zuLinie=(k)=>{try{const el=document.getElementById(linieAnker(k));if(el)el.scrollIntoView({block:"start",behavior:"instant"});}catch{/* sans DOM, rien */}};
+  const zuLinie=(k)=>{try{const el=document.getElementById(linieAnker(k));if(el&&rundUmDieUhrAn())zuLinieFrei(el);else if(el)el.scrollIntoView({block:"start",behavior:"instant"});}catch{/* sans DOM, rien */}};
   const zuRand=(unten)=>{try{const sc=rahmenRef.current;const ziel=unten?(sc&&sc.querySelector(".wm-linie-neu")):(sc&&sc.querySelector(".wm-kopfzeile"));
     if(ziel)ziel.scrollIntoView({block:unten?"end":"start",behavior:"instant"});}catch{/* sans DOM, rien */}};
   return(<div className={"wm wm-dichte-"+dichte}>
@@ -6796,7 +6796,7 @@ function WochenboardGrid({week,conf,bestVon,ngVon=null,search,filters,maxH,quali
           {rund&&<span className="wm-band-tag wm-zl-rund">◷ {tt("rund um die Uhr")}</span>}
           {(()=>{const st=sollText(L.kopf.b.soll);return st?<span className="wm-band-tag wm-zl-soll" title={tt("Sollbesetzung")}>{tt("Soll")}: {st}</span>:null;})()}
           {L.offen>0&&<span className="wm-band-tag wm-zl-luecken">{L.offen} {tt("unvollständig")}</span>}
-          {L.deckung.map(x=>x.befund.map((f,i)=>(
+          {rundUmDieUhrAn()?<RundDeckung1215 deckung={L.deckung} tage={DAYS_S} tt={tt}/>:L.deckung.map(x=>x.befund.map((f,i)=>(
             <span key={x.d+"-"+i} className="wm-band-tag wm-zl-deckung" title={tt("Rund um die Uhr: Abdeckung der 24 Stunden")}>
               ⚠ {tt(DAYS_S[x.d])} {f.art==="luecke"?tt("Lücke"):tt("Überlappung")} {f.von}–{f.bis}</span>)))}
           {menu===L.schluessel&&<div className="wm-blatt-schleier no-print" aria-hidden="true" onClick={e=>{e.stopPropagation();setMenu(null);}}/>}<span className={"wm-band-tun no-print"+(menu===L.schluessel?" wm-blatt-offen":"")} role={menu===L.schluessel?"dialog":undefined} aria-label={menu===L.schluessel?(L.titel||tt("Baustelle")):undefined} onClickCapture={e=>{if(menu!=null&&!e.target.closest(".wm-mehr"))setMenu(null);}}><b className="wm-blatt-titel">{L.titel||tt("(ohne Namen)")}</b>

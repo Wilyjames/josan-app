@@ -20,6 +20,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { ohneWochenplan1215 } from "../hotfix-wochenplan-1215/rueckbau.js";   // hotfix:wochenplan_1215 : App.jsx sans ses 3 compléments
 
 vi.setConfig({ testTimeout: 240000 });
 const HIER = path.dirname(fileURLToPath(import.meta.url));
@@ -179,7 +180,7 @@ describe("② AUS = la base cea39e9d30, à l'octet", () => {
   });
 
   it("useC2Quellen : la branche AUS est la ligne d'aujourd'hui ; App.jsx n'est pas touché", async () => {
-    expect(lies("src/legacy/App.jsx")).toBe(basis("src/legacy/App.jsx"));
+    expect(ohneWochenplan1215("src/legacy/App.jsx", lies("src/legacy/App.jsx"))).toBe(basis("src/legacy/App.jsx"));
     // useC2Quellen : `rfWoche` = `week` sous AUS
     const c2 = lies("src/hooks/useC2Quellen.js"), c2Alt = basis("src/hooks/useC2Quellen.js");
     expect(c2.split("\n").length).toBe(c2Alt.split("\n").length);

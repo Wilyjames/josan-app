@@ -130,7 +130,7 @@ export function ausDerZeile(b) {
 }
 
 const minuten = (hm) => { const m = /^(\d{1,2})[:.](\d{2})$/.exec(clean(hm)); return m && +m[2] <= 59 && (+m[1]) * 60 + (+m[2]) <= 1440 ? (+m[1]) * 60 + (+m[2]) : null; };   // audit 11.11 (mod-lib P091-4) : « 25:00 », « 07:60 » ne sont pas des heures
-function intervall(uhrzeit) {
+export function intervall(uhrzeit) {   // exportée (hotfix:rund_um_die_uhr_1215 : la même lecture de l heure)
   const m = /^\s*(\d{1,2}[:.]\d{2})\s*[-–]\s*(\d{1,2}[:.]\d{2})/.exec(clean(uhrzeit));
   if (!m) return null;
   const a = minuten(m[1]); let b = minuten(m[2]);
@@ -138,7 +138,7 @@ function intervall(uhrzeit) {
   if (b <= a) b += 1440; // passe minuit (Nacht)
   return [a, b];
 }
-const hm = (x) => { const m = ((x % 1440) + 1440) % 1440; return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`; };
+export const hm = (x) => { const m = ((x % 1440) + 1440) % 1440; return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`; };
 
 /**
  * « Rund um die Uhr » : la couverture des 24 heures d'un jour, sur les Spuren
