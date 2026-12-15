@@ -25,7 +25,7 @@ import Bestaetigen from "../../../components/Bestaetigen.jsx";
 import { berlinTag } from "../../../lib/dates.js";
 import { netzRepository, leitungRepository, steuerungRepository, einstufungRepository, automatikRepository, messungRepository, annehmen, verwerfen, gestartetOhneEntscheidung, NACHTRAGEN_TEXT, NACHTRAGEN_KNOPF, netzKetteStartAn } from "../netzVorschlaege.js";
 import { leitungFehler } from "../netzLeitung.js"; import { knopfGrundAn } from "../../../lib/knopfGrund.js";   // M9 (04.12) S38 : le motif des boutons refusés, sous ui:knopf_grund_1204 (AUS = le Cockpit d hier à l octet)
-import { steuerungFehler } from "../netzSteuerung.js";
+import { steuerungFehler } from "../netzSteuerung.js"; import { hfTexteAn } from "../../../lib/hotfixTexte1214.js"; import { KACHEL_CSS, CockpitZahl, cockpitZiel } from "../../zwillingRegler/premium/kachelKnopf1214.jsx";
 import { messungSicht, MESSUNG_TEXT } from "../netzMessung.js";   // M9 (03.12) zwilling-messung (clé AUS : jamais appelé)
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // M9 (03.12) zwilling-was-waere : la liste de la maison (Wortlaut 459)
 import LinienIcon from "../../gemeinsam/LinienIcon.jsx";   // M10-V5 (04.12) porte visuelle : l'icône au trait de « Durchspielen » (T9 AN seulement)
@@ -303,7 +303,7 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
   const fortsetzenAn = an.fortsetzen === true;
   const li = netzLinienAn();   // M9 (05.12) lot E
   const neuText = an.steuerung === true && an.einstufung === true && daten && daten.einstufung ? neueText(daten.einstufung.anzahl_offen) : "";
-  const zahl = (wert, text) => (
+  const zahl = (wert, text) => hfTexteAn() ? <CockpitZahl wert={laedt ? "…" : wert} text={tt(text)} S={S} ziel={cockpitZiel({ "Heute erledigt": "erledigt", "Wartet auf dich": "warten", "Probleme": "probleme" }[text], laedt ? null : wert)} /> : (
     <div style={S.zahl}><span style={S.zahlWert}>{laedt ? "…" : wert}</span><span style={{ ...S.text, fontWeight: 600 }}>{tt(text)}</span></div>);
   const steuerKnopf = (k, onClick, { prim = false, gesperrt = false, daten: d, grund = "" } = {}) => (
     <div style={{ display: "grid", gap: "var(--sp-1)", alignContent: "start", minWidth: 0 }}>
@@ -366,7 +366,7 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
           <span aria-hidden="true" style={li ? { ...S.ic, color: FARBE[sicht.farbe] || FARBE.neutral } : S.ic}>{netzIc(sicht.ic, li, { solo: true })}</span>
           <p style={{ ...S.satz, fontSize: "var(--t-kopf)" }} data-cockpit-satz="">{laedt && !start ? tt(T.laedt) : tt(sicht.satz)}</p>
         </div>
-        <div style={{ display: "grid", gap: "var(--sp-2)", gridTemplateColumns: "repeat(auto-fit, minmax(72px, 1fr))", minWidth: 0 }} data-cockpit="zahlen" aria-hidden="true">
+        <div style={{ display: "grid", gap: "var(--sp-2)", gridTemplateColumns: "repeat(auto-fit, minmax(72px, 1fr))", minWidth: 0 }} data-cockpit="zahlen" aria-hidden={hfTexteAn() ? undefined : "true"}>{hfTexteAn() ? <style>{KACHEL_CSS}</style> : null}
           {zahl(sicht.zahlen.erledigt, "Heute erledigt")}
           {zahl(sicht.gelesen && sicht.gelesen.warten === false && !sicht.warten.length ? "–" : sicht.zahlen.warten, "Wartet auf dich")}
           {zahl(sicht.zahlen.probleme, "Probleme")}

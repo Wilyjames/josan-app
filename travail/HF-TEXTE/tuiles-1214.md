@@ -98,6 +98,71 @@ Restent tels quels (déjà clairs, ou données lues et non textes d'écran) : «
 les noms des étapes (Beauftragt, Geplant, Bestätigt, Durchgeführt, Nachgewiesen, Freigegeben, Bilanz), les sources lues
 (« Wochenplan (alle Schichten, auch Ausfälle) »…), « geschätzt ».
 
-## Lot 2 — passe générale (Lage, Leitstand, Cockpit, Mein Zwilling)
+## Lot 2 — passe générale : tuiles claires et CLIQUABLES
 
-À venir dans le second sha (la carte Abdeckung est chez AUTO-PLAN).
+Consigne complémentaire (15.12) : chaque tuile chiffrée ouvre ce qu'elle compte, par un chemin qui EXISTE déjà
+(`onGehZu` + `GLIED_VIEW` de q1Konzept/regelschleife.js, ou la carte de la même page) ; la tuile entière est un `<button>`
+(focus visible, « … › » discret, `title` qui dit où elle mène) ; sans cible : désactivée, `title` « Nichts zu öffnen — … ».
+L'étape 6 (Freigegeben → `lohnmonat`, paie) n'est JAMAIS une cible. Fichier : `src/modules/zwillingRegler/premium/kachelHf1214.jsx`.
+Sans `onGehZu` (écran monté hors menu) : désactivée, « Nichts zu öffnen — dieses Modul ist nicht in deinem Menü ».
+
+### Leitstand › Lage — les quatre tuiles du haut (`zustandKacheln`, via `Kennzahl`)
+
+| Avant | Après | Klick → Ziel |
+|---|---|---|
+| Lücke der Woche · 200 Std. · beauftragt, aber nicht bis zum Ende der Kette | Fehlende Stunden diese Woche · 200 Stunden · beauftragt, aber noch nicht nachgewiesen | « Kette zeigen › » : met la carte « Kette der Stunde » en vue et ouvre le détail de l'étape qui coince (même page). 0 fehlend : désactivée « Nichts zu öffnen — es fehlen keine Stunden » |
+| Engpass · Nachgewiesen · 180 Std. unter Soll | Hier hängt es gerade · Leistungsnachweis · 180 Stunden unter dem Ziel | « Zum Modul › » : le module de l'étape (`GLIED_VIEW` : Projekte, Plan, Unbestätigt, Durchführung, LN, Bilanz) ; étape 6 ou sans menu : l'étape dans la Kette. Aucune : désactivée |
+| Bedingungen · 0 Std. · alle in Ordnung | Was die Arbeit blockiert · 0 Stunden · nichts blockiert | « Blockaden zeigen › » : la carte des blocages (même page) ; rien d'ouvert : désactivée « Nichts zu öffnen — alles erledigt » |
+| Ausnahmen · 0 Std. · keine offene Ausnahme | Sonderfälle mit Handlungsbedarf · 0 Stunden · kein offener Sonderfall | « Sonderfälle zeigen › » : la carte des cas avec action (même page) ; aucun : désactivée |
+| Keiner (Engpass) | Nirgends · kein Schritt unter dem Ziel | désactivée |
+
+### Leitstand › Lage — « Wie schnell es vorangeht » (lot 1, rendu cliquable)
+
+| Tuile | Klick → Ziel |
+|---|---|
+| Wartezeit, bis eine Schicht als erledigt bestätigt ist | « Zur Durchführung › » → `durchfuehrung` (title : « Öffnet die Durchführung: 6 warten noch ») ; non mesurée : désactivée |
+| Wartezeit, bis der Leistungsnachweis da ist | « Zu den Leistungsnachweisen › » → `ln` |
+| Wartezeit, bis der Leistungsnachweis geprüft ist | → `ln` |
+| Geleistete Stunden (geschätzt) | → `durchfuehrung` |
+| Stunden mit Leistungsnachweis (geschätzt) | → `ln` |
+
+### Leitstand › Lage — « Kette der Stunde » (lot 1, rendu cliquable)
+
+| Tuile | Klick → Ziel |
+|---|---|
+| Pastille « 3. Bestätigt 0 % (Ziel 95 %) » (une par étape mesurée) | le module de l'étape (`GLIED_VIEW`) — title « Öffnet „Bestätigung“: 0 % erreicht, Ziel 95 % » ; « 6. Freigegeben » : désactivée « Die Freigabe für den Lohn öffnest du im Lohnmodul. » (jamais un lien vers la paie) |
+| Projet « beauftragt 440 Stunden · geplant 356 Stunden » | → `projekte` |
+| « Noch ohne Leistungsnachweis · 949 Stunden » | → `ln` |
+
+« Es fehlen gleich viele Stunden wie letzte Woche » (titre de tendance) : réduit à la taille de titre de bloc du kit (t-md).
+
+### Cockpit (Abläufe · Netz)
+
+Défilement : `zuSelektor` (même règle que `digzwLage#zuAnker` : jamais la Lage elle-même), focus posé sur la section.
+
+| Tuile (texte inchangé) | Klick → Ziel |
+|---|---|
+| Lage « Abläufe · Netz » : wartet auf dich · 2 | « Zeigen › » → section « Wartet auf dich » du NetzCockpit (`[data-cockpit="warten"]`) ; 0 : désactivée « Nichts zu öffnen — keine Entscheidung offen » |
+| Lage : Probleme · 1 | → `[data-cockpit="probleme"]` ; 0 : « Nichts zu öffnen — kein Problem » |
+| Lage : laufende Abläufe · 2 | → `[data-cockpit="laufen"]` (« Läuft gerade ») ; 0 : « Nichts zu öffnen — gerade läuft nichts » |
+| Lage : heute erledigt · 5 | désactivée : « Nichts zu öffnen — erledigte Schritte haben hier keine eigene Liste » |
+| Bandeau du NetzCockpit (sans Lage) : Heute erledigt / Wartet auf dich / Probleme | les mêmes cibles, dans le NetzCockpit ; le bandeau n'est plus `aria-hidden` sous la clé (ce sont des boutons) |
+| Autopilot : Wartet wirklich auf dich · 2 | → « Wartet auf dich » |
+| Autopilot : Einspruch läuft · 1 | → la première carte « Einspruch möglich » (`[data-cockpit-autopilot="einspruch"]`) |
+
+| Avant | Après (Autopilot) |
+|---|---|
+| Alles läuft von allein – nur der Lohn, Projekte, neue noch nicht eingestufte Abläufe und laufende Einsprüche warten auf dich. | Alles läuft von allein – nur deine eigenen Entscheidungen, neue noch nicht geprüfte Abläufe und laufende Einsprüche warten auf dich. (rien sur la paie) |
+| Ohne Nein macht das Netz es nach 24 Std. selbst. | Ohne Nein macht das Netz es nach 24 Stunden selbst. |
+
+### Mein Zwilling
+
+| Avant | Après | Klick → Ziel |
+|---|---|---|
+| Bei dir · 2 · Aufgaben offen | Liegt bei dir · 2 · Aufgaben offen | ouvre le tiroir « Mein Zwilling » (geste existant) et met « Bei dir » en vue ; 0 : « Nichts zu öffnen — bei dir liegt nichts » |
+| Beim Büro · 1 · in Bearbeitung | Liegt beim Büro · 1 · in Bearbeitung | le tiroir, sur « Beim Büro, zu dir » ; 0 : « Nichts zu öffnen — beim Büro liegt nichts zu dir » |
+| Pastille d'une carte (« Meine Schritte » 3, « Meine Aufträge » 1, « Meine Signale » 2) | la même pastille, en bouton « 3 › » (≥ --tap) | met la liste de SA carte en vue (focus sur la première ligne) ; title « Zeigt die 3 offenen Schritte » |
+
+### Hors lot
+
+La carte Lexoffice du Kraftstoff (AUTO-GELD) et la carte Abdeckung (AUTO-PLAN) ne sont pas touchées.

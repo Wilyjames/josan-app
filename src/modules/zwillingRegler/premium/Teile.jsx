@@ -7,7 +7,7 @@
 // ============================================================
 import { useInsertionEffect } from "react";
 import { tt } from "../../../i18n.js";
-import { ZP_CSS } from "./stil.js"; import { einheitText } from "./zahlen.js";
+import { ZP_CSS } from "./stil.js"; import { einheitText } from "./zahlen.js"; import { hfTexteAn } from "../../../lib/hotfixTexte1214.js"; import { KACHEL_CSS, ZeilenKnopf } from "./kachelKnopf1214.jsx";
 
 const STIL_ID = "zp-stil-1213";
 /** Pose la feuille zp- une fois dans <head> (et en rendu serveur/banc : un <style> en ligne). */
@@ -75,13 +75,13 @@ export function ZpHeld({ wert = null, einheit = "", label = "", ton = undefined,
 
 export const ZpZahlen = ({ children, label = undefined }) => <ul className="zp-zahlen" aria-label={label}>{children}</ul>;
 /** Une tuile chiffrée. wert null = « nicht gemessen » en pointillés, jamais 0. */
-export function ZpZahl({ label, wert = null, einheit = "", fuss = "", ton = undefined, ungefaehr = false, anker = undefined }) {
+export function ZpZahl({ label, wert = null, einheit = "", fuss = "", ton = undefined, ungefaehr = false, anker = undefined, ziel = undefined }) {
   const gemessen = wert != null && wert !== "";
   return (
     <li className="zp-zahl" data-ton={gemessen ? ton : "ungemessen"} data-anker={anker}>
       <span>{label}</span>
       <b>{gemessen ? `${ungefaehr ? "≈ " : ""}${wert}${einheit ? ` ${einheitText(einheit)}` : ""}` : tt("nicht gemessen")}</b>
-      {fuss ? <small>{fuss}</small> : null}
+      {fuss ? <small>{fuss}</small> : null}{ziel !== undefined && hfTexteAn() ? <><style>{KACHEL_CSS}</style><ZeilenKnopf ziel={ziel} /></> : null}
     </li>
   );
 }

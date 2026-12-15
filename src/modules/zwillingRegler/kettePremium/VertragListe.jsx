@@ -2,7 +2,7 @@
 //  Z1 · HF1 · ligne 26 (13.12.2026) — le détail du maillon 1 : le Soll du contrat par projet et par fonction, en face du plan.
 //  Rendu seulement quand la mesure porte `vertrag` (clé fix:stundenkette_wahrheit_1213 et projets lus) ; sinon : rien.
 // ============================================================
-import { tt } from "../../../i18n.js"; import { hfTexteAn } from "../../../lib/hotfixTexte1214.js"; import { lw, stundenKlar, fnKlar } from "../leitstandPremium/lageHf1214.js";
+import { tt } from "../../../i18n.js"; import { hfTexteAn } from "../../../lib/hotfixTexte1214.js"; import { lw, stundenKlar, fnKlar } from "../leitstandPremium/lageHf1214.js"; import { ZeilenKnopf, projektZiel } from "../premium/kachelHf1214.jsx";
 
 const NF = new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 });
 const h = (x) => (hfTexteAn() ? stundenKlar(x) : x == null ? "—" : `${NF.format(x)} Std.`);
@@ -21,7 +21,7 @@ const CSS = `
 `;
 
 /** @param g le maillon (sortie de ketteWahrRechnen) ; @param mehr les heures planifiées au-delà du Soll (kette.mehr). */
-export default function VertragListe({ g, mehr = 0 }) {
+export default function VertragListe({ g, mehr = 0, onGehZu = undefined }) {
   if (!g || g.nr !== 1 || !Array.isArray(g.vertrag) || !g.vertrag.length) return null;
   return (
     <div className="kvl" data-anker="zwilling.stundenkette.vertrag">
@@ -29,7 +29,7 @@ export default function VertragListe({ g, mehr = 0 }) {
       <h4>{tt(lw("Soll je Projekt und Funktion"))}</h4>
       {g.vertrag.slice(0, 8).map((p) => (
         <ul key={p.projekt} className="kvl-projekt" data-projekt={p.projekt}>
-          <li className="kvl-kopf"><span title={p.projekt}>{p.projekt}</span><b>{tt(hfTexteAn() ? "beauftragt" : "Soll")} {h(p.soll)} · {tt("geplant")} {h(p.plan)}</b></li>
+          <li className="kvl-kopf"><span title={p.projekt}>{p.projekt}</span><b>{tt(hfTexteAn() ? "beauftragt" : "Soll")} {h(p.soll)} · {tt("geplant")} {h(p.plan)}</b>{onGehZu !== undefined && hfTexteAn() ? <ZeilenKnopf ziel={projektZiel(p, onGehZu)} /> : null}</li>
           <li>
             <ul className="kvl-posten">
               {p.posten.map((x) => (
