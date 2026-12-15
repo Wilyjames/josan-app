@@ -9,12 +9,44 @@
   const PL = window.PL;
   const APP = () => window.PL_APP || null;
   const NG = "nicht gelesen";
+  // ---------- les mots de la ville (O11, REPRISE 16.12.) ----------
+  // Dans l'app, la ville parle comme la maquette validée : ni « Soll », ni « Glied », ni « Regelkreis », « Engpass », « Lücke »,
+  // « Totzeit », « Quelle », « Median », « Beobachter » ; et jamais un identifiant (clé, RPC, fichier) : il disparaît, et un
+  // texte qui n'était qu'identifiant devient « nicht gelesen ». Appliqué à CHAQUE texte peint dans la ville (observateur plus bas).
+  const VOKAB = [[/\b[Dd]er Engpass\b/g, "die knappste Stelle"], [/\b[Dd]en Engpass\b/g, "die knappste Stelle"], [/\b[Dd]em Engpass\b/g, "der knappsten Stelle"], [/\b[Dd]es Engpasses\b/g, "der knappsten Stelle"],
+    [/\b[Ee]in Engpass\b/g, "eine knappe Stelle"], [/\b[Ee]inen Engpass\b/g, "eine knappe Stelle"], [/\b[Ee]inem Engpass\b/g, "einer knappen Stelle"],
+    [/\b([Dd])as Glied\b/g, "$1er Bahnhof"], [/\b([Jj])edes Glied\b/g, "$1eder Bahnhof"], [/\b([Ee])in Glied\b/g, "$1in Bahnhof"], [/\bBeobachtern?\b/g, "Zuschauer"],
+    [/Gesamt-Soll/g, "Gesamt-Ziel"], [/\bSoll-Ist\b/g, "Ziel und Ist"], [/\bSoll(?:s|es)?\b/g, "Ziel"], [/\bGliedern\b/g, "Bahnhöfen"], [/\bGlieder\b/g, "Bahnhöfe"], [/\bGlieds\b/g, "Bahnhofs"], [/\bGlied\b/g, "Bahnhof"],
+    [/\bRegelkreise[sn]?\b/g, "Kreisläufe"], [/\bRegelkreis(?:es)?\b/g, "Kreislauf"], [/\bEngpässe\b/g, "knappsten Stellen"], [/\bEngpass(?:es)?\b/g, "knappste Stelle"], [/\bLücken\b/g, "offene Stellen"], [/\bLücke\b/g, "offene Stelle"],
+    [/\bTotzeit(?:en)?\b/g, "Wartezeit"], [/\bQuellen\b/g, "Herkünfte"], [/\bQuelle\b/g, "Herkunft"], [/\bMedian\b/g, "Mittelwert"], [/\bBeobachter\b/g, "Zuschauer"]];
+  const CODE_RE = /\b[a-z]{3,}(?:\.[a-z0-9_]+)+(?::[\w#.*]+)?|\b[a-z]+[A-Z][A-Za-z0-9]*\b|[a-zäöü][a-zäöü0-9]*(?:_[a-zäöü0-9]+)+|\b[A-Z]{2,}(?:_[A-Z0-9]+)+\b|\b[a-z]{3,}:[a-z][a-z_0-9#.*]+|\b[\w./-]+\.(?:jsx?|mjs|sql|json)\b/g;
+  const wortSauber = (t) => {
+    if (typeof t !== "string" || !t.trim()) return t;
+    let s = VOKAB.reduce((x, [re, w]) => x.replace(re, w), t);
+    if (CODE_RE.test(s)) { CODE_RE.lastIndex = 0; s = s.replace(CODE_RE, "").replace(/\(\s*\)/g, "").replace(/(\s*[·,;→›]\s*)+(?=[·,;→›]|$)/g, "").replace(/^\s*[·,;→›]\s*/, "").replace(/\s{2,}/g, " "); s = s.trim(); if (!/[A-Za-zÄÖÜäöüß]{2}/.test(s)) s = NG; }
+    CODE_RE.lastIndex = 0; return s;
+  };
+  function textSauber(el) {
+    if (!el) return;
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (n.parentElement && n.parentElement.closest("style,script") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT) });
+    const l = []; while (w.nextNode()) l.push(w.currentNode);
+    l.forEach((n) => { const t = wortSauber(n.nodeValue); if (t !== n.nodeValue) n.nodeValue = t; });
+  }
+  // l'observateur : tout ce qui est peint dans la ville de l'app (fiches, questions, visites, étiquettes, O5) passe par wortSauber
+  if (window.PL_APP && window.PL_WURZEL && typeof MutationObserver === "function") {
+    const W = window.PL_WURZEL;
+    const eins = (n) => { if (n.nodeType === 3) { const p = n.parentElement; if (p && p.closest("style,script")) return; const t = wortSauber(n.nodeValue); if (t !== n.nodeValue) n.nodeValue = t; } else if (n.nodeType === 1) textSauber(n); };
+    // seulement les nœuds touchés (ajoutés, ou texte changé) : pas de parcours de toute la ville à chaque survol
+    new MutationObserver((liste) => { for (const m of liste) { if (m.type === "characterData") eins(m.target); else m.addedNodes.forEach(eins); } }).observe(W, { subtree: true, childList: true, characterData: true });
+    textSauber(W);
+  }
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const txt = (x) => (x == null || x === "" ? NG : typeof x === "object" ? (x.text != null ? String(x.text) : NG) : String(x));
   const kn = (t, data, k) => `<button class="pl-kn ${k || ""}" ${Object.entries(data).map(([a, v]) => `data-${a}="${esc(v)}"`).join(" ")}>${esc(t)}</button>`;
   const dl = (z) => (z.length ? `<dl class="pl-dl">${z.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(txt(b))}</dd>`).join("")}</dl>` : "");
   const leer = (t) => `<p class="pl-hinweis">${esc(t || "In der App: nicht gelesen.")}</p>`;
-  const quelleZeile = (r) => { const n = r && Array.isArray(r.nichtGemessen) ? r.nichtGemessen : []; if (!n.length) return ""; const w = n.map((x) => (typeof x === "string" ? x : x && (x.text || x.was || x.grund || x.id))).filter(Boolean); return w.length ? `<p class="pl-hinweis">Nicht gemessen: ${esc(w.slice(0, 6).join(" · "))}${w.length > 6 ? " …" : ""}</p>` : ""; };
+  // ce qui manque : jamais un identifiant à l'écran (O11, REPRISE) — seulement les mots lisibles, sinon « nicht gelesen »
+  const quelleZeile = (r) => { const n = r && Array.isArray(r.nichtGemessen) ? r.nichtGemessen : []; if (!n.length) return ""; const w = [...new Set(n.map((x) => (typeof x === "string" ? x : x && (x.was || x.text || ""))).map((t) => wortSauber(String(t || ""))).filter((t) => t && t !== NG && /\s/.test(t)))]; return `<p class="pl-hinweis">${w.length ? `Nicht gelesen: ${esc(w.slice(0, 4).join(" · "))}${w.length > 4 ? " …" : ""}` : "Ein Teil davon: nicht gelesen."}</p>`; };
   const zeile = (e, extra) => { const ziel = e && (e.ziel || e.element); const t = esc(txt(e && (e.text || e.titel || e.name))); const x = e && (e.extra || e.satz || e.grund); return ziel ? `<button class="pl-z" data-geh="${esc(ziel)}"><span>${t}</span>${x ? `<em>${esc(x)}</em>` : ""}</button>` : `<div class="pl-z"><span>${t}</span>${x ? `<em>${esc(x)}</em>` : extra || ""}</div>`; };
   const liste = (l) => (l && l.length ? `<div class="pl-liste">${l.map((e) => zeile(e)).join("")}</div>` : "");
   // Un texte de la MAQUETTE (relevé, visite, étiquette) : ses quantités ne sont pas lues dans l'app → « nicht gelesen ».
@@ -22,7 +54,7 @@
   const MENGE = /(?:[~≈±+−-]\s*)?\d[\d.,]*\s*(?:%|Std\.?|Stunden|h\b|Fälle|Fall|Werktage?n?|Tage?n?|Wochen?|Schichten|Schicht|Abläufe|Ablauf|Schritte|Signale|Zeilen|Einstellungen|Personen|Mitarbeiter(?:innen)?|Hebel|Ziele|offen|Uhr|€|Euro|Belege|Fahrzeuge|Baustellen|Profile|Regeln|Drähte|Mal)\b|\b\d{1,2}\.\d{1,2}\.(?:\d{2,4})?|\b\d{1,2}:\d{2}\b/g;
   // les mots de la maquette que l'app dit autrement (audit befund-profile, décision Lohn du 15.12.)
   const WORTE = [[/nie gespielt und nie einstellbar/g, "hier nie gespielt und hier nicht eingestellt"], [/\bnie einstellbar\b/g, "hier nicht eingestellt"], [/rechnet ab · bleibt außen/g, "rechnet ab"],
-    [/\bSakra vor Ort\b/g, "SAKRA der Schicht"], [/gilt nie als erreicht/g, "wird in der App gemessen"], [/holt den Auftrag, zieht Bilanz/g, "Projekte und ihr Soll"]];
+    [/\bSakra vor Ort\b/g, "SAKRA der Schicht"], [/gilt nie als erreicht/g, "wird in der App gemessen"], [/holt den Auftrag, zieht Bilanz/g, "Projekte und ihr Ziel"]];
   const worte = (s) => (typeof s === "string" ? WORTE.reduce((t, [re, w]) => t.replace(re, w), s) : s);
   // une phrase de l'Übungswelt (chiffres inventés) n'a rien à faire dans l'app
   const ohneUebung = (s) => (typeof s === "string" ? s.replace(/([.!?])\s+/g, "$1\n").split("\n").filter((x) => !/Übungswelt|\(erfunden\)/.test(x)).join(" ") : s);
@@ -70,7 +102,7 @@
     if (w.heim && w.heim.ziel) T.push(`<p class="pl-ortim">Sein Haus steht im Viertel ${kn(w.heim.text || w.heim.ziel, { geh: w.heim.ziel }, "klein")}</p>`);
     // les « fakten » du relevé de la maquette : un chiffre n'y est pas lu dans l'app → « nicht gelesen »
     T.push(dl([["Stand", w.stand], ...((w.fakten || []).map(([a, b]) => [a, /\d/.test(String(b)) ? NG : b]))]));
-    if (Array.isArray(f.technik) && f.technik.length) T.push(`<details class="pl-tech"><summary>Für die Technik</summary>${dl(f.technik.filter(Boolean))}</details>`);
+    // « Für die Technik » (fenêtres, clés, fichiers) : jamais dans l'app (O11 : aucun identifiant à l'écran)
     T.push(quelleZeile(f));
     return T.join("");
   }
@@ -143,5 +175,5 @@
     if (f === "wenn") return ["Was wäre, wenn?", "Aus der App", wennListe()];
     return null;   // « Einstellen » : les réglages (valeurs lues seulement, cf. p2-motor), via les gestes existants
   }
-  PL.app = { an: () => !!APP(), blatt, frage, fiche, chip, ohneZahl, stOhneZahl, textOhneZahl, NG };
+  PL.app = { an: () => !!APP(), blatt, frage, fiche, chip, ohneZahl, stOhneZahl, textOhneZahl, wortSauber, textSauber, NG };
 })();

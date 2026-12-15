@@ -399,7 +399,8 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
   const rangVon = (id) => (gewaehlt === id || ZWANG.has(id) || PZEILE.has(id) || ZST.has(id) || MARKEN.has(id) ? 0 : id === "prof.mitarbeiter" ? 2 : RANG[ORT[id].art] || 7);
   function entzerren() {
     entzerrNoetig = false; const vor = new Set(KNAPP); KNAPP.clear();
-    if (LOD === "a" || LOD === "0") { const L = [...CHIP.entries()].filter(([, c]) => c.wv > 0).sort((p, q) => rangVon(p[0]) - rangVon(q[0]) || ORT[p[0]].y - ORT[q[0]].y), gesetzt = [];
+    // O11 : dans l'app, la scène est plus basse que la page validée — la caméra d'ouverture tombe au niveau « b » ; l'écart y joue aussi
+    if (LOD === "a" || LOD === "0" || svg.closest(".pl-in-app")) { const L = [...CHIP.entries()].filter(([, c]) => c.wv > 0).sort((p, q) => rangVon(p[0]) - rangVon(q[0]) || ORT[p[0]].y - ORT[q[0]].y), gesetzt = [];
       const box = (c, w, h, x0, y0) => ({ l: c.ax + x0 * SKAL, r: c.ax + (x0 + w) * SKAL, o: c.ay + y0 * SKAL, u: c.ay + (y0 + h) * SKAL }), trifft = (a) => gesetzt.some((b) => Math.min(a.r, b.r) - Math.max(a.l, b.l) > 2 && Math.min(a.u, b.u) - Math.max(a.o, b.o) > 2);
       for (const [id, c] of L) { let b = box(c, c.wv, c.hv, c.x0v, c.y0v); if (rangVon(id) > 0 && c.namev && trifft(b)) { KNAPP.add(id); const lg = ORT[id].lage; b = box(c, 34, 30, lg === "l" ? -34 : lg === "r" ? 0 : -17, lg === "o" ? -30 : lg === "u" ? 0 : -15); } gesetzt.push(b); if (c.pille && !KNAPP.has(id)) gesetzt.push(box(c, c.pille.w, c.pille.h, c.pille.x, c.pille.y)); } }
     CHIP.forEach((c, id) => { if (vor.has(id) !== KNAPP.has(id)) chipMalen(id); }); entzerrNoetig = false;

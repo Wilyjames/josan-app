@@ -110,3 +110,10 @@
 .pl-in-app .pl-blatt .pl-dz>i,.pl-in-app .pl-frage .pl-dz>i{background:var(--akzent-weich)}
 /* O12 contraste : l'or en TEXTE sur fond clair = --akzent-tx (AA) ; --akzent reste pour les fonds et les traits */
 .pl-in-app .pl-start-k,.pl-in-app .pl-dran h4 em,.pl-in-app .pl-pille.wartet,.pl-in-app .pl-haupt-k,.pl-in-app .pl-fam{color:var(--akzent-tx)}
+/* O11 (REPRISE 16.12.) : au téléphone, « So geht's » devient une bande compacte en bas, fermable (×) ; elle ne couvre que sa bande,
+   jamais les maisons au-dessus — le texte long se tait, le titre et les deux boutons restent */
+@media (max-width:30rem){.pl-in-app .pl-start{left:.5rem;right:.5rem;bottom:.5rem;width:auto;max-height:38%;padding:.625rem 2.5rem .625rem .875rem;border-radius:.875rem;overflow:auto}
+.pl-in-app .pl-start p{display:none}
+.pl-in-app .pl-start b{font-size:var(--fs-lg)}
+.pl-in-app .pl-start div{flex-wrap:wrap;gap:.375rem;margin-top:.375rem}
+.pl-in-app .pl-start .pl-kn{min-height:2.75rem;padding:0 .875rem}}
