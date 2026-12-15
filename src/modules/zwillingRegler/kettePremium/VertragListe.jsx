@@ -2,10 +2,10 @@
 //  Z1 · HF1 · ligne 26 (13.12.2026) — le détail du maillon 1 : le Soll du contrat par projet et par fonction, en face du plan.
 //  Rendu seulement quand la mesure porte `vertrag` (clé fix:stundenkette_wahrheit_1213 et projets lus) ; sinon : rien.
 // ============================================================
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { hfTexteAn } from "../../../lib/hotfixTexte1214.js"; import { lw, stundenKlar, fnKlar } from "../leitstandPremium/lageHf1214.js"; import { ZeilenKnopf, projektZiel } from "../premium/kachelHf1214.jsx";
 
 const NF = new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 });
-const h = (x) => (x == null ? "—" : `${NF.format(x)} Std.`);
+const h = (x) => (hfTexteAn() ? stundenKlar(x) : x == null ? "—" : `${NF.format(x)} Std.`);
 
 const CSS = `
 .kvl{display:flex;flex-direction:column;gap:var(--tbd-s2,8px);min-width:0}
@@ -21,27 +21,27 @@ const CSS = `
 `;
 
 /** @param g le maillon (sortie de ketteWahrRechnen) ; @param mehr les heures planifiées au-delà du Soll (kette.mehr). */
-export default function VertragListe({ g, mehr = 0 }) {
+export default function VertragListe({ g, mehr = 0, onGehZu = undefined }) {
   if (!g || g.nr !== 1 || !Array.isArray(g.vertrag) || !g.vertrag.length) return null;
   return (
     <div className="kvl" data-anker="zwilling.stundenkette.vertrag">
       <style>{CSS}</style>
-      <h4>{tt("Soll je Projekt und Funktion")}</h4>
+      <h4>{tt(lw("Soll je Projekt und Funktion"))}</h4>
       {g.vertrag.slice(0, 8).map((p) => (
         <ul key={p.projekt} className="kvl-projekt" data-projekt={p.projekt}>
-          <li className="kvl-kopf"><span title={p.projekt}>{p.projekt}</span><b>{tt("Soll")} {h(p.soll)} · {tt("geplant")} {h(p.plan)}</b></li>
+          <li className="kvl-kopf"><span title={p.projekt}>{p.projekt}</span><b>{tt(hfTexteAn() ? "beauftragt" : "Soll")} {h(p.soll)} · {tt("geplant")} {h(p.plan)}</b>{onGehZu !== undefined && hfTexteAn() ? <ZeilenKnopf ziel={projektZiel(p, onGehZu)} /> : null}</li>
           <li>
             <ul className="kvl-posten">
               {p.posten.map((x) => (
-                <li key={x.key} data-posten={x.key}><span title={x.label}>{x.label}</span><b>{tt("Soll")} {h(x.soll)} · {tt("geplant")} {h(x.plan)}</b></li>
+                <li key={x.key} data-posten={x.key}><span title={fnKlar(x.label)}>{fnKlar(x.label)}</span><b>{tt(hfTexteAn() ? "beauftragt" : "Soll")} {h(x.soll)} · {tt("geplant")} {h(x.plan)}</b></li>
               ))}
-              {p.ohneSoll > 0 ? <li data-posten="ohne"><span>{tt("Funktionen ohne Soll")}</span><b>{tt("geplant")} {h(p.ohneSoll)}</b></li> : null}
+              {p.ohneSoll > 0 ? <li data-posten="ohne"><span>{tt(lw("Funktionen ohne Soll"))}</span><b>{tt(lw("geplant"))} {h(p.ohneSoll)}</b></li> : null}
             </ul>
           </li>
         </ul>
       ))}
-      <p className="kvl-hinweis">{tt("Anteilig nach Arbeitstagen des Projektzeitraums im gemessenen Zeitraum — geschätzt. Projekte ohne Soll zählen mit dem Wochenplan.")}</p>
-      {mehr > 0 ? <p className="kvl-hinweis" data-mehr="">{tt("Über dem Soll geplant")}: <b>{h(mehr)}</b> — {tt("kein Verlust, aber mehr als beauftragt.")}</p> : null}
+      <p className="kvl-hinweis">{tt(lw("Anteilig nach Arbeitstagen des Projektzeitraums im gemessenen Zeitraum — geschätzt. Projekte ohne Soll zählen mit dem Wochenplan."))}</p>
+      {mehr > 0 ? <p className="kvl-hinweis" data-mehr="">{tt(lw("Über dem Soll geplant"))}: <b>{h(mehr)}</b> — {tt(lw("kein Verlust, aber mehr als beauftragt."))}</p> : null}
     </div>
   );
 }
@@ -53,14 +53,14 @@ export function LnFaktenListe({ g }) {
   return (
     <div className="kvl" data-anker="zwilling.stundenkette.lnfakten">
       <style>{CSS}</style>
-      <h4>{tt("Noch nicht nachgewiesen — aus der LN-Prüfung")}</h4>
+      <h4>{tt(lw("Noch nicht nachgewiesen — aus der LN-Prüfung"))}</h4>
       <ul className="kvl-posten" style={{ paddingLeft: 0 }}>
         {f.arten.filter((a) => a.stunden > 0).map((a) => (
           <li key={a.key} data-lnfakt={a.key}><span title={tt(a.label)}>{tt(a.label)}</span><b>{h(a.stunden)}{a.faelle ? ` · ${a.faelle} ${tt(a.faelle === 1 ? "Fall" : "Fälle")}` : ""}</b></li>
         ))}
-        <li data-lnfakt="ohne"><span>{tt("Ohne Meldung der Assistenten")}</span><b>{h(f.ohneFakt)}</b></li>
+        <li data-lnfakt="ohne"><span>{tt(lw("Ohne Meldung der Assistenten"))}</span><b>{h(f.ohneFakt)}</b></li>
       </ul>
-      <p className="kvl-hinweis">{tt("Zuständig: LN-Management. Die Meldungen erklären die offenen Stunden — sie ändern weder Ist noch Verlust.")}</p>
+      <p className="kvl-hinweis">{tt(lw("Zuständig: LN-Management. Die Meldungen erklären die offenen Stunden — sie ändern weder Ist noch Verlust."))}</p>
     </div>
   );
 }

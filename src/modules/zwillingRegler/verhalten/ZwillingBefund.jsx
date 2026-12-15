@@ -14,7 +14,7 @@
 import { Component, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { modulVerhaltenAn } from "./schalter.js";
-import { ZVH_CSS } from "./stil.js";
+import { ZVH_CSS } from "./stil.js"; import { ZahlenKnoepfe, GrundKnoepfe } from "./befundKnoepfe1214.jsx";   // hotfix:abdeckung_1214 : tuiles et fonctions cliquables (seulement si le Befund en porte)
 
 const MAX = 6;
 export const ZVH_RUHIG_CSS = `
@@ -63,7 +63,7 @@ function Zeilen({ zeilen, label }) {
           <li key={z.key || i} className="zvh-z" data-ton={z.ton || "orange"} data-anker="zwilling.befund-zeile">
             <span className="zvh-tag">{z.tag ? tt(String(z.tag)) : ""}{z.klein ? <small>{tt(String(z.klein))}</small> : null}</span>
             <span className="zvh-was">{z.wer ? <b>{z.wer}</b> : null}{z.was ? `${z.wer ? " · " : ""}${tt(z.was)}` : ""}</span>
-            <span className="zvh-grund">{tt(z.grund || "")}{z.warum && z.warum.length ? (
+            <span className="zvh-grund">{tt(z.grund || "")}{z.knoepfe ? <GrundKnoepfe knoepfe={z.knoepfe} /> : null}{z.warum && z.warum.length ? (
               <details className="zvh-warum zvh-warum-zeile">
                 <summary><span className="zvh-warum-t">{tt("Warum?")}</span></summary>
                 <ul className="zvh-gruende" aria-label={tt("Warum?")}>{z.warum.map((g, j) => <li key={j}>{tt(g)}</li>)}</ul>
@@ -99,7 +99,7 @@ function Ansicht({ b, anker }) {
         </div>
         <Aktion a={b.aktion} />
       </div>
-      {(b.zahlen || []).length ? (
+      {(b.zahlen || []).some((z) => z && (z.los || z.liste || z.title)) ? <ZahlenKnoepfe zahlen={b.zahlen} /> : (b.zahlen || []).length ? (
         <ul className="zvh-zahlen" aria-label={tt("Kennzahlen")}>
           {b.zahlen.map((z, i) => <li key={i} className="zvh-zahl" data-ton={z.ton || (z.n ? "orange" : "ok")}><b>{z.n}</b><span>{tt(z.text)}</span></li>)}
         </ul>

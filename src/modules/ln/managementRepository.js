@@ -1114,7 +1114,7 @@ const _lnManagementRepositoryRoh = {
    *  « tout ce qui se fait automatiquement doit tjrs etre freigegeben par
    *  l'homme … je parle des zuordnung ». Tant que ce geste n'a pas eu lieu,
    *  la proposition se voit mais ne compte dans aucun chiffre. */
-  async tankbelegZuordnungFreigeben({ belegId, akteur }) {
+  async tankbelegZuordnungFreigeben({ belegId, akteur, ohneGlocke = false }) {
     const z = await sGet(TANKBELEG_ZUORDNUNG_KEY, {});
     const alt = (z || {})[belegId];
     if (!alt) throw new Error("Zuordnung nicht gefunden");
@@ -1138,7 +1138,7 @@ const _lnManagementRepositoryRoh = {
     // Beleg entre dans les coûts du chantier — et c'est le Kraftstoff, qui
     // tient ce compte, qui doit l'apprendre. L'id est déterministe : une
     // cloche par Beleg, qui se remplace au lieu de s'empiler.
-    try {
+    if (!ohneGlocke) try {   /* AUTO-GELD 14.12 (DOK, risque C) : le Geld-Autopilot passe ohneGlocke — sa cloche est groupée au serveur (geld_autopilot_zuordnung_glocke), une par profil et par jour */
       await notificationsRepository.sende({
         id: `tankbeleg-frei:${belegId}`, an: "dispo:kraftstoff",
         typ: "tankbeleg_zuordnung_freigegeben", prioritaet: "info",

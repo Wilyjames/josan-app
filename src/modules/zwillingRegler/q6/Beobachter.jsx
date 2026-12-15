@@ -4,12 +4,12 @@
 //  est dite. Clé zwilling:q6_konzept_1213 — AUS : rien (l'écran d'hier, au caractère près).
 // ============================================================
 import { useMemo } from "react";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { hfTexteAn } from "../../../lib/hotfixTexte1214.js"; import { lw, stundenKlar } from "../leitstandPremium/lageHf1214.js"; import { ZeilenKnopf, beobachterZiel } from "../premium/kachelHf1214.jsx";
 import { q6An } from "./schalter.js";
 import { beobachterSchaetzen } from "./beobachter.js";
 
 const NF = new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 });
-const h = (x) => `${NF.format(x)} ${tt("Std.")}`;
+const h = (x) => (hfTexteAn() ? stundenKlar(x) : `${NF.format(x)} ${tt("Std.")}`);
 const pz = (q) => `${Math.round(q * 100)} %`;
 
 const CSS = `
@@ -26,11 +26,11 @@ const CSS = `
 `;
 
 function Wert({ z }) {
-  if (z.methode === "totzeit") return <strong data-geschaetzt="">≈ {h(z.schaetzungH)}<span className="zbo-marke">{tt("geschätzt")}</span></strong>;
-  if (z.methode === "untergrenze") return <strong data-geschaetzt="">≥ {h(z.mindestensH)}<span className="zbo-marke">{tt("geschätzt")}</span></strong>;
-  if (z.methode === "vollstaendig" && z.geschaetzt) return <strong data-geschaetzt="">≈ {h(z.schaetzungH)}<span className="zbo-marke">{tt("geschätzt")}</span></strong>;
+  if (z.methode === "totzeit") return <strong data-geschaetzt="">{hfTexteAn() ? "ca. " : "≈ "}{h(z.schaetzungH)}<span className="zbo-marke">{tt("geschätzt")}</span></strong>;
+  if (z.methode === "untergrenze") return <strong data-geschaetzt="">{hfTexteAn() ? "mindestens " : "≥ "}{h(z.mindestensH)}<span className="zbo-marke">{tt("geschätzt")}</span></strong>;
+  if (z.methode === "vollstaendig" && z.geschaetzt) return <strong data-geschaetzt="">{hfTexteAn() ? "ca. " : "≈ "}{h(z.schaetzungH)}<span className="zbo-marke">{tt("geschätzt")}</span></strong>;
   if (z.methode === "vollstaendig") return <strong data-gemessen="">{h(z.gemessenH)}</strong>;
-  return <strong data-leer="">{tt(z.methode === "quelle_fehlt" ? "nicht gemessen" : "keine Schätzung")}</strong>;
+  return <strong data-leer="">{tt(lw(z.methode === "quelle_fehlt" ? "nicht gemessen" : "keine Schätzung"))}</strong>;
 }
 
 function Erklaerung({ z }) {
@@ -38,18 +38,18 @@ function Erklaerung({ z }) {
   const gem = z.gemessenH != null && (z.gemessenH > 0 || z.methode !== "keine") ? `${tt("gemessen")} ${h(z.gemessenH)}` : "";
   const bel = z.belegtH ? ` · ${h(z.belegtH)} ${tt("ohne Feststellung, aber mit Leistungsnachweis")}` : "";
   const ueber = z.ueberfaelligH ? ` · ${h(z.ueberfaelligH)} ${tt("überfällig: zählen als fehlend")}` : "";
-  if (z.methode === "totzeit") return <small>{gem}{bel} · {h(z.unterwegsH)} {tt("noch in der Totzeit")} ({tt("bis")} {h(z.totzeitH)}) · {tt("davon erwartet")} {pz(z.quote)} {tt("aus")} {z.n} {tt("älteren Schichten")} · {tt("Spanne")} {NF.format(z.spanne[0])}–{h(z.spanne[1])}{ueber}</small>;
-  if (z.methode === "untergrenze") return <small>{tt("Durchführung auf diesem Gerät nicht gelesen")} · {tt("untere Grenze aus eingegangenen Leistungsnachweisen")} · {tt("höchstens")} {h(z.hoechstensH)} ({tt("bestätigt")})</small>;
+  if (z.methode === "totzeit") return <small>{gem}{bel} · {h(z.unterwegsH)} {tt(lw("noch in der Totzeit"))} ({tt("bis")} {h(z.totzeitH)}) · {tt("davon erwartet")} {pz(z.quote)} {tt("aus")} {z.n} {tt("älteren Schichten")} · {tt("Spanne")} {NF.format(z.spanne[0])}–{h(z.spanne[1])}{ueber}</small>;
+  if (z.methode === "untergrenze") return <small>{tt(lw("Durchführung auf diesem Gerät nicht gelesen"))} · {tt(lw("untere Grenze aus eingegangenen Leistungsnachweisen"))} · {tt(lw("höchstens"))} {h(z.hoechstensH)} ({tt("bestätigt")})</small>;
   if (z.methode === "vollstaendig") return <small>{gem}{bel} · {tt(z.geschaetzt ? "nichts mehr in der Totzeit · Stunden mit Leistungsnachweis sind abgeleitet, nicht festgestellt" : "nichts mehr in der Totzeit — hier ist nichts zu schätzen")}{ueber}</small>;
-  if (z.methode === "quelle_fehlt") return <small>{tt("Quelle auf diesem Gerät nicht gelesen — es wird nichts angenommen.")}</small>;
+  if (z.methode === "quelle_fehlt") return <small>{tt(lw("Quelle auf diesem Gerät nicht gelesen — es wird nichts angenommen."))}</small>;
   const vorn = (x) => (gem || bel ? <>{gem}{gem ? bel : bel.replace(/^ · /, "")} · {x}</> : x);
-  if (z.grund === "zu_wenig_verlauf") return <small>{vorn(<>{tt("noch zu wenig Verlauf")} ({z.n} {tt("von")} {z.mindest} {tt("älteren Schichten")})</>)}</small>;
-  if (z.grund === "keine_totzeit") return <small>{vorn(tt("die Totzeit ist noch nicht gemessen — ohne sie keine Schätzung"))}</small>;
-  return <small>{tt("Noch keine fällige, bestätigte Schicht.")}</small>;
+  if (z.grund === "zu_wenig_verlauf") return <small>{vorn(<>{tt(lw("noch zu wenig Verlauf"))} ({z.n} {tt("von")} {z.mindest} {tt("älteren Schichten")})</>)}</small>;
+  if (z.grund === "keine_totzeit") return <small>{vorn(tt(lw("die Totzeit ist noch nicht gemessen — ohne sie keine Schätzung")))}</small>;
+  return <small>{tt(lw("Noch keine fällige, bestätigte Schicht."))}</small>;
 }
 
 /** Q6 l.168 : le bloc de l'observateur. `schichten` : planSchichten ; `totzeit` : totzeitMessen ; `gelesen` : { durch, ln }. */
-export function BeobachterBlock({ schichten, totzeit, jetzt, gelesen }) {
+export function BeobachterBlock({ schichten, totzeit, jetzt, gelesen, onGehZu = undefined }) {
   const an = q6An();
   const t = jetzt instanceof Date ? jetzt.getTime() : Date.parse(jetzt);
   const b = useMemo(() => (an ? beobachterSchaetzen(schichten, { jetzt: new Date(t), gelesen, totzeit }) : null),
@@ -58,17 +58,17 @@ export function BeobachterBlock({ schichten, totzeit, jetzt, gelesen }) {
   return (
     <div className="zbo" data-anker="zwilling.kette.beobachter">
       <style>{CSS}</style>
-      <h4>{tt("Beobachter — geschätzter Ist-Stand")}</h4>
+      <h4>{tt(lw("Beobachter — geschätzter Ist-Stand"))}</h4>
       <ul>
         {b.zeilen.map((z) => (
           <li key={z.key} data-beobachter-glied={z.glied} data-methode={z.methode}>
-            <b>{z.glied}. {tt(z.label)}</b>
+            <b>{hfTexteAn() ? tt(lw(z.label)) : <>{z.glied}. {tt(z.label)}</>}</b>
             <Wert z={z} />
-            <Erklaerung z={z} />
+            <Erklaerung z={z} />{onGehZu !== undefined && hfTexteAn() ? <ZeilenKnopf ziel={beobachterZiel(z, onGehZu)} /> : null}
           </li>
         ))}
       </ul>
-      <p className="zbo-fuss">{tt("Eine Schätzung ist keine Messung: sie zählt nicht in Lücke und Engpass und wird ersetzt, sobald die Messung eintrifft. Freigegeben (Lohn) wird nicht geschätzt.")}</p>
+      <p className="zbo-fuss">{tt(lw("Eine Schätzung ist keine Messung: sie zählt nicht in Lücke und Engpass und wird ersetzt, sobald die Messung eintrifft. Freigegeben (Lohn) wird nicht geschätzt."))}</p>
     </div>
   );
 }

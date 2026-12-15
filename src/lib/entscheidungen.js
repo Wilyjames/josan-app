@@ -1650,14 +1650,14 @@ export const SCHALTER_REGELN = Object.freeze([
 function regelnMitSchalter() {
   let karte = {};
   try { karte = readFromKarte() || {}; } catch { karte = {}; }
-  const an = [...SCHALTER_REGELN, ...C2_REGELN, ...N3_REGELN, ...Q2_REGELN].filter((r) => karte[r.schalter] === "an" || (r.auchSchalter && karte[r.auchSchalter] === "an"));   // TB C2 (26.11) : + les règles neuves, chacune sous SA clé ; Z1 N3 (13.12) : + N3_REGELN, et `auchSchalter` (une 2e clé qui allume la règle)
+  const an = [...SCHALTER_REGELN, ...C2_REGELN, ...N3_REGELN, ...Q2_REGELN, ...ZB_LN_REGELN].filter((r) => karte[r.schalter] === "an" || (r.auchSchalter && karte[r.auchSchalter] === "an"));   // TB C2 (26.11) : + les règles neuves, chacune sous SA clé ; Z1 N3 (13.12) : + N3_REGELN, et `auchSchalter` (une 2e clé qui allume la règle)
   return an.length ? [...ENTSCHEIDUNG_REGELN, ...an] : ENTSCHEIDUNG_REGELN;
 }
 
 /** Une règle à interrupteur par son code (connue même AUS : rien ne la produit alors). */
 function schalterRegelVon(code) {
   const c = String(code || "");
-  return SCHALTER_REGELN.find((r) => r.regel === c) || C2_REGELN.find((r) => r.regel === c) || N3_REGELN.find((r) => r.regel === c) || Q2_REGELN.find((r) => r.regel === c) || null;   // Z1 N3 (13.12) ; Z1 Q2 6.K2
+  return SCHALTER_REGELN.find((r) => r.regel === c) || C2_REGELN.find((r) => r.regel === c) || N3_REGELN.find((r) => r.regel === c) || Q2_REGELN.find((r) => r.regel === c) || ZB_LN_REGELN.find((r) => r.regel === c) || null;   // Z1 N3 (13.12) ; Z1 Q2 6.K2
 }
 
 /** Un interrupteur SMART lu sur la carte read_from : « an » seulement ; carte
@@ -1821,4 +1821,4 @@ export const Q2_REGELN = Object.freeze([
     text: "Problem gemeldet — klären", abschluss: "Die Meldung ist gelesen und beantwortet.",
     ursache: "Ein Mitarbeiter hat über „Problem melden“ ein Problem gemeldet; die Meldung ist noch ungelesen. Die Schicht ist die, auf der ihn der Plan an diesem Tag führt." }),
 ]);
-import { fuhrparkHorizontTage } from "./vorschau/fuhrpark.js";   // HF2 Q1 #65 (zwilling:q1_konzept_1213 + fristen_wirken_1213) — import en bas (aucune ligne décalée)
+import { fuhrparkHorizontTage } from "./vorschau/fuhrpark.js"; import { ZB_LN_REGELN } from "../modules/ln/zeitbefundLnRegel1214.js";   /* MANQUE n°282 (14.12) : concept:zeitbefund_ln_1214 — import en bas (aucune ligne décalée) */   // HF2 Q1 #65 (zwilling:q1_konzept_1213 + fristen_wirken_1213) — import en bas (aucune ligne décalée)

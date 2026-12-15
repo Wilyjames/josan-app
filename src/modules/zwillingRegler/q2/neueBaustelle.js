@@ -10,7 +10,7 @@
 //     ouvrés encore libres (même fonction si une fonction est demandée). Une estimation de capacité, jamais une affectation.
 //  Aucun nom de personne dans le résultat ; aucune paie.
 // ============================================================
-import { ketteVoll } from "../leitstand/kette.js";
+import { ketteVoll } from "../leitstand/kette.js"; import { paarAn, teamFenster } from "./neueBaustellePaar.js";
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 const R1 = (x) => Math.round(x * 10) / 10;
@@ -61,15 +61,15 @@ export function neueBaustelleSimulieren(eingaben = {}, ctx = {}) {
   const schichten = personen * tage;
   const stunden = R1(schichten * stundenJeTag);
   const mitPerson = vor.einsaetze.filter((x) => x.geplant).length;
-  const { frei } = freieTage(vor.einsaetze, funktion);
-  const deckbar = Math.min(schichten, frei);
+  const { frei } = freieTage(vor.einsaetze, funktion); const paar = paarAn() ? teamFenster(vor.einsaetze, { funktion, personen, tage, monday: ctx.week.monday }) : null;
+  const deckbar = paar ? paar.deckbar : Math.min(schichten, frei);
   const zeilen = [
     { key: "glied:1", label: "Beauftragt", einheit: "h", heute: g(1), simuliert: g(1) == null ? stunden : R1(g(1) + stunden), hoeherBesser: true },
     { key: "glied:2", label: "Geplant", einheit: "h", heute: g(2), simuliert: g(2), hoeherBesser: true },
     { key: "glied:3", label: "Bestätigt", einheit: "h", heute: g(3), simuliert: g(3), hoeherBesser: true },
     { key: "schichten", label: "Schichten mit Person", einheit: "", heute: mitPerson, simuliert: mitPerson, hoeherBesser: true },
     { key: "offen", label: "Schichten ohne Person", einheit: "", heute: 0, simuliert: schichten, hoeherBesser: false },
-    { key: "deckbar", label: "Aus freien Tagen deckbar", einheit: "", heute: 0, simuliert: deckbar, hoeherBesser: true },
+    { key: "deckbar", label: paar ? "Gemeinsam deckbar (ganzes Team am selben Tag)" : "Aus freien Tagen deckbar", einheit: "", heute: 0, simuliert: deckbar, hoeherBesser: true }, ...(paar ? [{ key: "gemeinsame_tage", label: "Tage, an denen das ganze Team frei ist", einheit: "", heute: 0, simuliert: paar.gemeinsam.length, hoeherBesser: true }, { key: "personentage", label: "Freie Personentage (einzeln, nicht gemeinsam)", einheit: "", heute: 0, simuliert: paar.personentage, hoeherBesser: null }] : []),
   ];
-  return { art, zeilen, betroffen: [], bedarf: { schichten, stunden, deckbar, rest: schichten - deckbar } };
+  return { art, zeilen, betroffen: [], bedarf: { schichten, stunden, deckbar, rest: schichten - deckbar }, ...(paar ? { paar } : {}) };
 }

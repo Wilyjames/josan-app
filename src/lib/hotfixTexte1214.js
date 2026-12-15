@@ -32,7 +32,7 @@ export const istPaieView = (view) => PAIE_VIEWS.includes(view);
 // Un nombre (entier, « 7,5 », « 1.234,5 », « 7:30 ») suivi de « h » seul : pas une lettre, pas un chiffre après
 // (« 24 h/W » oui, « 5 hPa », « 3 Hz », « 7 h30 », « B4h » non). Le point qui suit (« 11 h. ») est absorbé par « Std. ».
 // Un trait d'union après (« 24h-Service », « 8-h-Minimum ») : un mot composé, laissé tel quel.
-const ZAHL_H = /(?<![\p{L}\p{N}_.,:])(\d(?:[\d.,:]*\d)?)([ \u00a0\u202f]?)h(?![\p{L}\p{N}_-])(\.(?!\d))?/gu;
+const ZAHL_H = /(^|[^\p{L}\p{N}_.,:])(\d(?:[\d.,:]*\d)?)([ \u00a0\u202f]?)h(?![\p{L}\p{N}_-])(\.(?!\d))?/gu;   // hf-ios : sans lookbehind (Safari < 16.4) — le caractère d'avant est capturé et rendu
 // Le morceau d'après, quand React a coupé « {x} h » en deux nœuds : « h », « h · … », « h)».
 const KOPF_H = /^([ \u00a0\u202f]?)h(?![\p{L}\p{N}_-])(\.(?!\d))?/u;
 // « H:MM h » est une DURÉE dans l'app (fmtH : « 7:30 h », « 15:00 h netto », jamais de zéro devant) — sauf deux cas
@@ -48,7 +48,7 @@ const REGLER = /\b([Ii])m Regler\b/g;
 /** Le texte avec ses durées en « Std. ». `vorher` : le texte du nœud précédent (même parent), s'il y en a un. */
 export function stdEinheit(text, vorher = "") {
   if (typeof text !== "string" || (!text.includes("h") && !text.includes("."))) return text;
-  let t = text.replace(STD_PUNKT, "Std.").replace(ZAHL_H, (m, z, sp, _p, off, ganz) => (istUhrzeit(z, String(vorher || "") + ganz.slice(0, off)) ? m : `${z}${sp || " "}Std.`));
+  let t = text.replace(STD_PUNKT, "Std.").replace(ZAHL_H, (m, vor, z, sp, _p, off, ganz) => (istUhrzeit(z, String(vorher || "") + ganz.slice(0, off + vor.length)) ? m : `${vor}${z}${sp || " "}Std.`));
   const vz = typeof vorher === "string" ? /(\d(?:[\d.,:]*\d)?)[ \u00a0\u202f]?$/.exec(vorher) : null;
   if (vz && !istUhrzeit(vz[1], vorher.slice(0, vz.index)) && /(?:^|[^\p{L}\p{N}_])[\d.,:\u2212-]*\d[ \u00a0\u202f]?$/u.test(vorher)) {
     t = t.replace(KOPF_H, (_, sp) => `${/[ \u00a0\u202f]$/.test(vorher) ? "" : sp || " "}Std.`);

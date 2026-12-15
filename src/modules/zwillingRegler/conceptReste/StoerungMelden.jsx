@@ -4,6 +4,7 @@ import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { STOERUNGEN, stoerungMelden } from "./reglerReste.js";
 import { ZRR_CSS as CSS } from "./reglerResteStil.js";
+import { autopilotVerwAn } from "../../verwaltung/autopilot/schalter.js";   // Z1 AUTO-VERW (14.12) : Sicherheitsrisiko → GF, AUS : rien
 
 /** R2 : signaler une perturbation sur l'objet d'un fait (Schicht → Sperrpause ; véhicule → Panne). Deux temps. */
 export function StoerungMelden({ e, schutz = null, melden = stoerungMelden }) {
@@ -11,7 +12,8 @@ export function StoerungMelden({ e, schutz = null, melden = stoerungMelden }) {
   const [laeuft, setLaeuft] = useState(false);
   const [antwort, setAntwort] = useState(null);
   if (!e || schutz === "lohn") return null;
-  const ziele = [e.sid ? ["sperrpause", e.sid] : null, e.fahrzeug ? ["panne", e.fahrzeug] : null].filter(Boolean);
+  const ziele = [e.sid ? ["sperrpause", e.sid] : null, e.fahrzeug ? ["panne", e.fahrzeug] : null,
+    e.sid && autopilotVerwAn() ? ["sicherheitsrisiko", e.sid] : null].filter(Boolean);
   if (!ziele.length) return null;
   const ref = art ? ziele.find((z) => z[0] === art)[1] : null;
   const los = async () => {

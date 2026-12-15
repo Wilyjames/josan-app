@@ -3446,6 +3446,66 @@
   },
   {
    "quelle": "read_from",
+   "cle": "autopilot:geld_1214",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/autopilot-geld-1214.md",
+   "migration": "20261214160000_geld_autopilot_lexoffice.sql",
+   "bemerkung": "14.12 (AUTO-GELD) : clé du domaine Geld hors paie (lot 1 : Lexoffice-Freigabe automatique avec annonce, après 3 jours d'opposition ; lot 2, 20261214160100 : Abgleich Lexoffice quotidien et réservation des Vorschläge pris par l'écran). Lue par 20261214160000 et 20261214160100 ; n'agit que si zwilling:autopilot_1214 est aussi « an ». null = absente = AUS."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "autopilot:verw_1214",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/autopilot-verw-1214.md",
+   "migration": "20261214180000_autopilot_verwaltung_sicherheitsrisiko.sql",
+   "bemerkung": "14.12 (Z1 AUTO-VERW, couverture T12) : garde lue par 20261214180000_autopilot_verwaltung_sicherheitsrisiko.sql (public.autopilot_verwaltung_an), entrée ajoutée à l'état du dépôt (null = clé absente = AUS), selon la règle du fichier (statut NON TENU). Non posée, non allumée : c'est Z1 qui le fait, sous contrôle de paie."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "autopilot:terrain_1214",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "supabase/migrations/20261214140000_autopilot_terrain.sql",
+   "migration": "20261214140000_autopilot_terrain.sql",
+   "bemerkung": "14.12 (AUTO-TERRAIN) : garde lue par 20261214140000_autopilot_terrain.sql (autopilot_terrain_1214_an), avec la clé maîtresse ; null = AUS. Non posée, non allumée."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "autopilot:res_1214",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/autopilot-res-1214.md",
+   "migration": "20261214170100_res_psa_netz.sql",
+   "bemerkung": "14.12 (FUSION POSE 3, couverture T12) : garde lue côté serveur par le lecteur commun autopilot_darf('res', …) (20261214120400, read_from['autopilot:' || domaine || '_1214']), appelé par 20261214170100_res_psa_netz.sql ; null = AUS. Non posée, non allumée."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "zwilling:autopilot_1214",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/zwilling-autopilot-1214.md",
+   "migration": "20261214120000_autopilot_meister.sql",
+   "bemerkung": "14.12 (Z1 AUTO-1214) : clé maîtresse de l'autopilote (« tout laufe seul, sauf la paie »), lue par 20261214120000_autopilot_meister.sql et 20261214120100_autopilot_netz.sql (puis 120200 autonomie, 120300 Mein Zwilling : signaux par profil, étapes paie/geld en titre seul, via autopilot_an('netz')). null = clé absente = AUS = l'app d'aujourd'hui. Les clés de domaine autopilot:<domaine>_1214 sont lues par concaténation (autopilot_an / autopilot_tx) : chaque fenêtre ajoute la sienne. Non vérifié en prod ; une bascule par Z1 = une ligne changée ici."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "autopilot:plan_1214",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/autopilot-planung-1214.md",
+   "migration": "20261214130000_autopilot_planung.sql",
+   "bemerkung": "14.12 (Z1 AUTO-PLAN) : garde lue par 20261214130000_autopilot_planung.sql (avec la clé maîtresse zwilling:autopilot_1214, entrée de la fenêtre AUTO), entrée ajoutée à l'état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). Non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici."
+  },
+  {
+   "quelle": "read_from",
    "cle": "hotfix:lexoffice_vorschau_1214",
    "prod": null,
    "staging": null,
@@ -3453,6 +3513,26 @@
    "fiche": "docs/schalter/hotfix-lexoffice-vorschau-1214.md",
    "migration": "20261214161000_hotfix_lexoffice_vorschau.sql",
    "bemerkung": "14.12 (AUTO-GELD, HOTFIX ordre de la propriétaire) : « Vor dem Senden prüfen » avant l'envoi à Lexoffice ; clé lue au client (LexofficeStatus, lexofficeStatus) ET au serveur (kraftstoff_lexoffice_vorschau_an) ET par la fonction de bord (kern.js vorschauAn). Absente = AUS = la prod d'hier. ORDRE : déployer lexoffice-tankbeleg AVANT d'allumer. Non posée, non allumée."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "zwilling:uploads_verbunden_1214",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/zwilling-uploads-verbunden-1214.md",
+   "migration": "20261214200000_zwilling_uploads_verbunden.sql",
+   "bemerkung": "14.12 (ULTRA, mission 3) : garde lue par 20261214200000_zwilling_uploads_verbunden.sql (avec zwilling:ein_zustand_1213), entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "autopilot:komm_1214",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/autopilot-komm-1214.md",
+   "migration": "20261214190000_komm_autopilot_1214.sql",
+   "bemerkung": "14.12 (AUTO-KOMM pour Z1 ; renommée depuis autopilot:kommunikation_1214, jamais posée sous cet ancien nom, pour le lecteur unique d'AUTO, code komm) : garde lue par 20261214190000_komm_autopilot_1214.sql, EN PLUS de la clé maîtresse zwilling:autopilot_1214 (entrée posée par AUTO). Entrée ajoutée à l'état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). Non vérifié en prod (aucun accès) ; une bascule par Z1 = une ligne changée ici."
   }
 ]
 }

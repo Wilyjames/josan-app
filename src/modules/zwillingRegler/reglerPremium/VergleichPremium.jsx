@@ -22,7 +22,7 @@ import { NF, signiert } from "../premium/zahlen.js";
 import { ReglerHuelle } from "./ZielePremium.jsx";
 import { vergleichUrteil } from "./modellVoll.js";
 import { q2An } from "../q2/schalter.js";   // Q2 (13.12) : « Neue Baustelle » sous zwilling:q2_konzept_1213 (AUS : les trois sortes d'hier)
-import { NEUE_BAUSTELLE, neueBaustelleSimulieren } from "../q2/neueBaustelle.js";
+import { NEUE_BAUSTELLE, neueBaustelleSimulieren } from "../q2/neueBaustelle.js"; import { paarText } from "../q2/neueBaustellePaar.js";
 import { q6An } from "../q6/schalter.js";   // Q6 l.136/143 : « Einstellung testen » dans le même simulateur (AUS : rien)
 import { SIM_ARTEN_Q6, EINSTELLUNG_ELEMENTE, einstellungZeilen, simulierenGemischt, PLAN_ARTEN, planAktionen, EREIGNIS_ARTEN, EREIGNIS_START, ereignisZeilen } from "../leitstand/simulator.js";
 import { FRISTEN_KATALOG } from "../leitstand/fristenWirken.js";
@@ -224,7 +224,7 @@ export default function VergleichPremium({ daten, P, lesen = null, neu = null })
     return simulieren(w.art, w, { week: naechste });
   };
   const beide = async () => { setLaeuft(true); try { const ra = await rechnen(a), rb = await rechnen(b); setErg(vergleichen(ra, rb)); setRoh({ A: ra, B: rb }); setGespeichertText(null); setFehlt([["A", ra], ["B", rb]].filter(([, x]) => x && x.fehler && FEHLER_GRUND[x.fehler]).map(([n, x]) => `${n}: ${tt(FEHLER_GRUND[x.fehler])}`));
-      setHinweise([["A", ra], ["B", rb]].flatMap(([n, x]) => (x && Array.isArray(x.fehlt) ? x.fehlt.map(teilHinweis).filter(Boolean).map((t) => `${n}: ${tt(t)}`) : []))); } finally { setLaeuft(false); } };
+      setHinweise([["A", ra], ["B", rb]].flatMap(([n, x]) => [...(x && Array.isArray(x.fehlt) ? x.fehlt.map(teilHinweis).filter(Boolean).map((t) => `${n}: ${tt(t)}`) : []), ...(x && x.paar ? [`${n}: ${paarText(x.paar)}`] : [])])); } finally { setLaeuft(false); } };
   // Q6 l.166 : un Personal- ou Baustelle-Ausfall durchgespielt → « Entwurf » avec ses Aktionen (les cases exactes, sans nom)
   const darfPlan = q6An() && daten && daten.darf_regeln === true && P && typeof P.speichern === "function";
   const planSpeichern = async (name, w) => {

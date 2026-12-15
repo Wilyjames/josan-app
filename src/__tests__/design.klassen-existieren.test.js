@@ -83,6 +83,8 @@ const STYLE_MA = lesen("src/modules/ma-profil/profilStil.js") + lesen("src/modul
   // LexofficeVerweis.jsx:9), lnPostfachDesign1212.css (import de LnEingangTafel.jsx:45, racine `ln-p1212`), et la feuille `zrg-*` du Regler
   // (const CSS de ReglerSeite.jsx, posée en <style> ; KettenZiele.jsx n'est rendu que dans ReglerSeite.jsx:212). Une classe qu'elles ne définissent pas reste rouge.
   + lesen("src/modules/kraftstoff/kf-lexoffice-1212.css") + lesen("src/modules/ln/lnPostfachDesign1212.css") + lesen("src/modules/zwillingRegler/etape7/ReglerSeite.jsx")
+  // AUTO-GELD (14.12) : geld-autopilot-1214.css, importée par GeldAutopilotKarte.jsx (racine `geld-auto`, bornée sous [data-geld-auto="1214"]).
+  + lesen("src/modules/kraftstoff/geld-autopilot-1214.css")
   // HF design (13.12) : la feuille `z36-*` des raccordements 3 et 6 (Z36_CSS de zwillingRegler/r36/stil.js), posée en <style> par
   // chacun de ses cinq écrans (BilanzStunden, LehrenNebenan, RadarKurzKarte, VorschlagWirkung, WirkungsRang : `<style>{Z36_CSS}</style>`)
   // — absente de `css`, lue ici comme ReglerSeite.jsx. Une classe qu'elle ne définit pas reste rouge.

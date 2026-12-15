@@ -9,7 +9,7 @@ import { tt } from "../../../i18n.js";   import "./belegKommentar.css"; import "
 import { euro } from "../../../lib/format.js"; import { DROLE_LABEL } from "../../../lib/roles.js"; import { datumDe } from "../logic.js"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx";   // M40-BV1 04.12 : LinienIcon = l icône de la marque (porte visuelle B2) ; HF 30.11 : le rôle de l'acteur en libellé (journal stellvertretend)
 import { EINGANG, EINGANG_LABEL, BEGRUENDUNG_MIN, markeText, plausibilitaet, formularFehler, kontrolleFiltern,
   belegStellvertretendAn, belegStellvertretend, protokollLesen, instantTag } from "../belegStellvertretend.js";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import DatumFeld from "../../../components/DatumFeld.jsx"; import { klartextBreit } from "../../../lib/klartextBreit.js";   // Wortlaut 459 : jamais de <select> natif (M13, 03.12 : cinq listes du dialogue et du protocole étaient natives)
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import DatumFeld from "../../../components/DatumFeld.jsx"; import { klartextBreit } from "../../../lib/klartextBreit.js"; import { StellvertretendKopf, KOPF_CSS } from "../stellvertretendKopf1214.jsx"; import { hfTexteAn } from "../../../lib/hotfixTexte1214.js";   // Wortlaut 459 : jamais de <select> natif (M13, 03.12 : cinq listes du dialogue et du protocole étaient natives)
 
 /** La marque visible partout où le Beleg apparaît (Leitstand, et le Mitarbeiter sur SA transaction). */
 export function StellvertretendMarke({ beleg }) {
@@ -93,15 +93,15 @@ export function BelegStellvertretendDialog({ a, optionen = [], ersetzen = false,
         <label className="lbl">{tt("Begründung")} * <span className="hint kf-lbl-zusatz">({tt("mind.")} {BEGRUENDUNG_MIN} {tt("Zeichen")})</span>
           <textarea className="inp" rows={2} value={f.begruendung} onChange={set("begruendung")} data-feld="begruendung" /></label>
         <FeldFehler x={fehlerVon("begruendung")} />
-        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-          <label className="lbl" style={{ flex: "1 1 140px" }}>{tt("Erhalten am")}<DatumFeld className="inp" value={f.eingangAm} onChange={set("eingangAm")} data-feld="eingangAm" /></label>
-          <label className="lbl" style={{ flex: "1 1 140px" }}>{tt("Belegdatum")}<DatumFeld className="inp" value={f.belegDatum} onChange={set("belegDatum")} data-feld="belegDatum" /></label>
-          <label className="lbl" style={{ flex: "1 1 100px" }}>{tt("Betrag €")} *<input className="inp" inputMode="decimal" value={f.belegBetrag} onChange={set("belegBetrag")} data-feld="belegBetrag" required aria-required="true" /></label>
-          <label className="lbl" style={{ flex: "1 1 80px" }}>{tt("Liter")}<input className="inp" inputMode="decimal" value={f.liter} onChange={set("liter")} data-feld="liter" /></label>
+        <div style={{ display: "flex", gap: "var(--sp-2)", flexWrap: "wrap" }}>
+          <label className="lbl" style={{ flex: "1 1 8.75rem" }}>{tt("Erhalten am")}<DatumFeld className="inp" value={f.eingangAm} onChange={set("eingangAm")} data-feld="eingangAm" /></label>
+          <label className="lbl" style={{ flex: "1 1 8.75rem" }}>{tt("Belegdatum")}<DatumFeld className="inp" value={f.belegDatum} onChange={set("belegDatum")} data-feld="belegDatum" /></label>
+          <label className="lbl" style={{ flex: "1 1 6.25rem" }}>{tt("Betrag €")} *<input className="inp" inputMode="decimal" value={f.belegBetrag} onChange={set("belegBetrag")} data-feld="belegBetrag" required aria-required="true" /></label>
+          <label className="lbl" style={{ flex: "1 1 5rem" }}>{tt("Liter")}<input className="inp" inputMode="decimal" value={f.liter} onChange={set("liter")} data-feld="liter" /></label>
         </div>
         <FeldFehler x={betragFehler} />
         <FeldFehler x={fehlerVon("eingangAm")} />
-        <ul className="hint" data-anker="kraftstoff.beleg-stellvertretend-plausi" style={{ paddingLeft: 18 }}>
+        <ul className="hint" data-anker="kraftstoff.beleg-stellvertretend-plausi" style={{ paddingLeft: "1.125rem" }}>
           {plausi.pruefungen.map((p) => <li key={p.regel} data-plausi={p.regel} data-ok={String(p.ok)}>{p.ok === true ? "✓" : p.ok === false ? "✗" : "–"} {tt(p.text)}</li>)}
         </ul>
         {plausi.abweichung && <div data-anker="kraftstoff.beleg-stellvertretend-abweichung">
@@ -221,15 +221,15 @@ export function StellvertretendKontrolle({ zeilen: vorgegeben = null, namen = {}
     <section className="sec" data-anker="kraftstoff.beleg-stellvertretend-kontrolle">
       <div className="sec-h"><span className="sec-n">🛈</span><span className="sec-t">{tt("Stellvertretend hochgeladene Belege")} ({liste.length})</span></div>
       <div className="sec-b">
-        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-          <label className="lbl" style={{ flex: "1 1 150px" }}>{tt("Manager")}<JosanWahl className="inp" value={fl.akteur} onChange={set("akteur")} data-filter="akteur"><option value="">{tt("alle")}</option>{akteure.map((x) => <option key={x} value={x} title={x}>{kontoName(x) || tt("unbekanntes Konto") + " " + kurzId(x)}</option>)}</JosanWahl></label>
-          <label className="lbl" style={{ flex: "1 1 150px" }}>{tt("Mitarbeiter")}<JosanWahl className="inp" value={fl.mitarbeiter} onChange={set("mitarbeiter")} data-filter="mitarbeiter"><option value="">{tt("alle")}</option>{mas.map((x) => <option key={x} value={x} title={x}>{maName(x) || tt("unbekannt") + " " + kurzId(x)}</option>)}</JosanWahl></label>
-          <label className="lbl" style={{ flex: "1 1 120px" }}>{tt("von")}<DatumFeld className="inp" value={fl.von} onChange={set("von")} data-filter="von" /></label>
-          <label className="lbl" style={{ flex: "1 1 120px" }}>{tt("bis")}<DatumFeld className="inp" value={fl.bis} onChange={set("bis")} data-filter="bis" /></label>
-          <label className="lbl" style={{ flex: "1 1 120px" }}>{tt("Abweichung")}<JosanWahl className="inp" value={fl.abweichung} onChange={set("abweichung")} data-filter="abweichung"><option value="">{tt("alle")}</option><option value="true">{tt("ja")}</option><option value="false">{tt("nein")}</option></JosanWahl></label>
+        <div style={{ display: "flex", gap: "var(--sp-2)", flexWrap: "wrap" }}>
+          <label className="lbl" style={{ flex: "1 1 9.375rem" }}>{tt("Manager")}<JosanWahl className="inp" value={fl.akteur} onChange={set("akteur")} data-filter="akteur"><option value="">{tt("alle")}</option>{akteure.map((x) => <option key={x} value={x} title={x}>{kontoName(x) || tt("unbekanntes Konto") + " " + kurzId(x)}</option>)}</JosanWahl></label>
+          <label className="lbl" style={{ flex: "1 1 9.375rem" }}>{tt("Mitarbeiter")}<JosanWahl className="inp" value={fl.mitarbeiter} onChange={set("mitarbeiter")} data-filter="mitarbeiter"><option value="">{tt("alle")}</option>{mas.map((x) => <option key={x} value={x} title={x}>{maName(x) || tt("unbekannt") + " " + kurzId(x)}</option>)}</JosanWahl></label>
+          <label className="lbl" style={{ flex: "1 1 7.5rem" }}>{tt("von")}<DatumFeld className="inp" value={fl.von} onChange={set("von")} data-filter="von" /></label>
+          <label className="lbl" style={{ flex: "1 1 7.5rem" }}>{tt("bis")}<DatumFeld className="inp" value={fl.bis} onChange={set("bis")} data-filter="bis" /></label>
+          <label className="lbl" style={{ flex: "1 1 7.5rem" }}>{tt("Abweichung")}<JosanWahl className="inp" value={fl.abweichung} onChange={set("abweichung")} data-filter="abweichung"><option value="">{tt("alle")}</option><option value="true">{tt("ja")}</option><option value="false">{tt("nein")}</option></JosanWahl></label>
         </div>
         {fehler && <div className="hint rot">{fehler}</div>}
-        <div className="kf-liste">{liste.map((z) => {
+        {hfTexteAn() ? <style>{KOPF_CSS}</style> : null}<div className="kf-liste">{liste.map((z) => {
           const konto = kontoName(z.akteur);
           const rolle = rolleLesbar(z.akteur_rolle);
           const k = z.transaktion_id != null ? txKarte.get(String(z.transaktion_id)) : null;
@@ -239,9 +239,9 @@ export function StellvertretendKontrolle({ zeilen: vorgegeben = null, namen = {}
           const ma = maName(z.mitarbeiter_id);
           return (
           <div key={z.id} className="kf-item" data-zeile={z.id} style={{ overflowWrap: "anywhere" }}>
-            <div className="kf-item-h" data-teil="kopf"><b>{tt({ hochladen: "Hochgeladen", ersetzen: "Ersetzt", entfernen: "Entfernt" }[z.aktion] || z.aktion)}</b>
+            <div className="kf-item-h" data-teil="kopf">{hfTexteAn() ? <StellvertretendKopf z={z} konto={konto} rolle={rolle} /> : <><b>{tt({ hochladen: "Hochgeladen", ersetzen: "Ersetzt", entfernen: "Entfernt" }[z.aktion] || z.aktion)}</b>
               <span>· {new Date(z.am).toLocaleString("de-DE")}</span>
-              <span data-teil="akteur" title={z.akteur || undefined}>· {konto || tt("unbekanntes Konto")}{rolle ? " (" + rolle + ")" : ""}</span>
+              <span data-teil="akteur" title={z.akteur || undefined}>· {konto || tt("unbekanntes Konto")}{rolle ? " (" + rolle + ")" : ""}</span></>}
               {z.abweichung && <span className="kf-chip rot">{tt("Abweichung")}</span>}</div>
             <div className="kf-item-z"><span title={ma ? undefined : z.mitarbeiter_id}>{tt("Mitarbeiter")}: <b>{ma || tt("unbekannt")}</b></span>
               <span data-teil="transaktion" title={z.transaktion_id || undefined}>{tx ? tt("Transaktion") + ": " + tx : tt("Transaktion") + " " + kurzId(z.transaktion_id)}</span>
