@@ -3925,7 +3925,7 @@
    "komponente": "src/modules/kraftstoff/components/LexofficeStatus.jsx",
    "rollen": "Kraftstoff"
   },
-  "ev.simulator": {
+  "sim.ereignisse": {
    "datei": "src/modules/zwillingRegler/leitstand/simulator.js",
    "funktion": "Anschluss 4: ein Simulator für alles — noch nicht programmiert",
    "schirm": null,

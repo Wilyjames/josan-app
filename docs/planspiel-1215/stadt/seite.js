@@ -55,8 +55,9 @@
     let r = null; for (const sch of Z.SCHICHTEN) if (sch.info) { try { r = sch.info(id, ctx()); } catch (e) { console.error(sch.name, e); } if (r) break; }
     return r;
   }
+  // première couche qui répond ; une réponse [id] seule ne dit rien : la couche suivante répond
   function schichtFrage(fn, id) {
-    for (const sch of Z.SCHICHTEN) if (typeof sch[fn] === "function") { try { const r = sch[fn](id, ctx()); if (r && (!Array.isArray(r) || r.length)) return r; } catch (e) { console.error(sch.name, fn, e); } }
+    for (const sch of Z.SCHICHTEN) if (typeof sch[fn] === "function") { try { const r = sch[fn](id, ctx()); if (r && (!Array.isArray(r) || r.some((x) => x !== id))) return r; } catch (e) { console.error(sch.name, fn, e); } }
     return null;
   }
   const name = (id) => { const i = info(id); return (i && i.name) || id; };

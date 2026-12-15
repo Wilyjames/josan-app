@@ -212,3 +212,48 @@ Chaque agent écrit aussi `stadt/kapitel-<A|B|C|D|E>.md` : pour chacun de ses ch
 - Chiffres : uniquement l'adaptateur et le registre (`A.goldwert(id)`, qui renvoie `ziel` et `korr`). Le monde d'exercice est W11 : 280,5 / 280,5 / 211,5, puis nicht gemessen, « 69 Std. zu prüfen ».
 - Ne fais jamais `git add`, `commit` ni `push`. C'est la coordination qui enregistre.
 - Teste avec ta propre copie (`node scripts/planspiel-1215/bauen.mjs <outDir>`) sur un port libre entre 8810 et 8850. 0 erreur console.
+
+### Ce que l'agent E a réellement implémenté (socle `kern.js`, page `seite.js`, `stadt.css`, `adapter.js`) — 15.12
+
+**Clic en deux temps (§F).** 1er clic (souris, doigt, ou Entrée sur une étiquette focalisée) : la caméra s'approche, `schicht.innen(id, gruppe, ctx)` est appelée pour CHAQUE couche qui l'a, tout ce que `bezug(id)` renvoie s'allume, le reste s'estompe. Une carte discrète (en bas à gauche de la scène) accompagne la vue : nom, état, phrase, bande Zwilling, 4 faits au plus, « Zahlen im Register 1215 » (repliable), le bouton doré **Öffnen**, les 3 gestes, et « Alles, was dazugehört » (repliable).
+- `gruppe` est un groupe de la scène (hors `root`), vidé au retour (chaque enfant retiré, l'élément DOM des étiquettes CSS2D aussi). Ses objets reçoivent `userData.immer = true` (jamais estompés) et restent cliquables s'ils portent `userData.k` (pas besoin de `OBJ`).
+- Caméra : si `innen` a construit quelque chose, elle se place **devant** la boîte de `gruppe` (vue de face, +z) ; sinon à ≈ 20 de `ZS.wo(id)` (30 si y > 8). `info().kameraAbstand` = distance minimale (ex. la tour). Un anneau doré au sol marque l'élément ouvert.
+- **Öffnen** : `info().oeffnen` `{ label, route, komponente?, rollen? }`, sinon le registre `motor-*.json` (`schirm, route, komponente, rollen`). Il affiche l'écran, la route, le composant, les rôles et le moteur ; **rien n'est exécuté**. Pas d'écran : « Noch kein eigenes Fenster in der App. ». Paie : « Lohn bleibt außen », sans bouton.
+- **Kein Zugriff** : `A.zugriff(rollen, profil)` (adapter.js). Profil courant = celui du Blick (Leitstand, Regler : Geschäftsführung ; Mein Zwilling : Einsatzleitung, puis le profil du bâtiment cliqué) ; sans Blick : Geschäftsführung. Règle : pas de `rollen` ou « nach den Rechten der App » → ouvert ; Geschäftsführung / Administrator → tout ; « jedes Profil » → ouvert ; « jedes Büro-Profil » ou « (Büro: lesen und üben) » → ouvert sauf Mitarbeiter et Sakra vor Ort ; sinon le profil doit être nommé dans `rollen` (« Leitung » = Geschäftsführung, Administrator).
+- `info().programmiert === false` : « Kapitel n · noch nicht programmiert » (avec `info().kapitel`), aucun bouton.
+- **Retour** : Échap, clic dans le vide, ou ← dans la carte = un niveau en arrière, dans cet ordre : menu → geste → écran ouvert → pile (l'élément précédent revient, avec sa caméra). × ferme tout. Un glissé (rotation) n'est jamais un clic.
+
+**Menu (clic droit, appui long ≈ 500 ms au doigt sans bouger, Maj+F10 ou touche Menü sur l'élément focalisé, ou les 3 boutons de la carte).**
+- « Warum? » : `schicht.warum(id, ctx)` → `[effet, cause, …, cause racine]`. Le chemin se rallume pas à pas (0,75 s) avec des arcs bleus et des lumières qui remontent (effet `ZS.effekte` art **`rueck`** `{ von, nach }`), puis un `signal` vers la tour. Immobile (tout d'un coup) sous reduced-motion ou sous le garde-fou fps. Repli : `bezug`.
+- « Und wenn? » : `schicht.undWenn(id, ctx)` → `{ text, ids, simulator }`. Copie fantôme dorée transparente (`ZS.geist(ids)`, posée 1,2 au-dessus) ; « Im Simulator öffnen » montre l'écran du registre de `simulator` (défaut `uw.kopie`), avec la même règle Kein Zugriff. Repli : `bezug`.
+- « Verlauf » : `schicht.verlauf(id, ctx)` → `[{ t, text, ids }]`, en petite frise ; un point allume ses `ids`. Repli : « Noch kein Verlauf gelesen. ».
+- Une couche qui renvoie `null` ou `[]` laisse la main à la suivante, puis au repli.
+
+**Ebenen (§C).** Bouton « Ebenen » en haut à droite (avec « Blick » et « Tag / Abend »), 10 interrupteurs + « Alle » / « Die ersten 4 ». Ebene d'un id : `info(id).ebene` si la clé existe (une valeur hors des 10, ex. `null`, = toujours visible) ; sinon le premier préfixe qui correspond :
+
+| Ebene | Préfixes (vérifiés dans les couches le 15.12) |
+|---|---|
+| toujours visible (le centre) | `zw.` `rk.` (sauf `rk.lernen`) `faehig.` `regler.` `kachel.` `motor.` `soll.` `sicht.` `plan.` `ww.` (réglés par Netz/Abhängigkeiten) |
+| kette | `g1..g7` `g5.s*` `bed.` `bs.` `luecke` `lv` `beobachter.` |
+| ablaeufe | `abl.` `dossier.` `zug` `kette.` (Handlungsketten) `fn.` `weiche.` `auf.` `start.` `esk` `blk` `netz` |
+| signale | `sig.` `ev.` `blitz` `stoer` |
+| verteilung | `prof.` `ver.` `karte` `ziel.` `hebel.` `aus` |
+| autonomie | `aut.` `auto.` `hand` `kat` |
+| fristen | `frist` `glocke` `frische.` `totzeit.` |
+| organe | `org.` `as.` `br.` `anschl` `uw.` |
+| module | `ber.` `mod.` `verh.` `schalter` |
+| lernen | `rk.lernen` `zeit.` `lernen` |
+| umsetzung | `schritt.` `schutz.` `phase.` `korr.` `audit.` `boulevard` |
+
+La tour (`zw.*`) n'est PAS dans « organe » : avec les 4 Ebenen par défaut, elle disparaîtrait du centre. Masquer : l'objet le plus haut qui porte `k` passe `visible = false` (les maillages fusionnés gardent `k`), ses étiquettes (`labelK`, ou sous un parent masqué) reçoivent `.eb-aus`. Plan 2D : tous les ids placés restent dans le SVG, ceux d'une Ebene éteinte sont masqués (`.eb-aus`). API : `ZS.ebenen(fn(k) → bool)`, `ZS.ebeneAus(k)`.
+
+**Scène (§A).** `ZS.thema(tag)` : jour = fond et brouillard crème, sol et ballast éclaircis (seul le DÉCOR change : `ZS.boden` et le ballast des `gleis`), lumières plus claires ; soir = la ville sombre d'avant. Les éléments gardent leurs couleurs. Défaut : `prefers-color-scheme` ; le bouton Tag/Abend force `data-theme` sur `<html>` (page et scène ensemble). Étiquettes : jetons `--zs-*` sur `.zw-buehne[data-szene=tag|nacht]`.
+- **Blick** (ex-« Sicht ») : `ZS.blick(name)` → `{ ids, kamera: { pos, ziel }, profil, sichtId }`. Ordre : `schicht.blick(name, ctx)` d'une couche, puis `ZS.BLICKE[name]` (couche zeit : `kamera()`, `licht()`, `id`), puis les positions par défaut de kern. « Einstellung » apparaît si `ZS.BLICKE.einstellung` existe.
+- **4 vitesses** : Unternehmen · Monat, Projekt · Woche, Profil · Tag, Schicht · Stunde, avec « ↓ Soll » entre deux boutons ; `ZS.TEMPO[i].kamera()` est utilisé s'il existe, `totzeit()` va dans l'infobulle du bouton. `ZS.zoom(stufe, punkt, abstand)`, `ZS.fliegen(pos, ziel)`, `ZS.kameraJetzt()`.
+- ▶ joue le scénario d'id `"montag"` s'il existe.
+
+**Gestes du ch. 5.** Infobulle (souris, doigt, focus clavier) = bande Zwilling : état, `info().prognose`, `info().besteAktion`, 2 faits, puis « aus: `info().quelle` (sinon l'écran du registre) · Stand `info().stand` (sinon l'heure de l'Übungswelt) ». En zoom Unternehmen, sur un `prof.*` : `ZS.matrixZeile(p)`. **Aperçu d'impact** : survol (ou focus) ≈ 0,7 s d'un levier (`hebel.*`, `kat.regel*`, `auto.n`, `regler.*`, ou `info().art` contenant Hebel / Stellglied / Regler) → `bezug` s'allume, sans rien changer.
+
+**Téléphone.** Défaut : la 3D si WebGL existe et sans `prefers-reduced-motion`, aussi à 390 (un doigt tourne, deux doigts agrandissent, appui long = menu) ; sinon le plan 2D. Le plan 2D place les noms sans chevauchement (essai dessus, dessous, droite, gauche, sinon le nom reste dans l'infobulle).
+
+**Adaptateur (nouveau).** `A.zugriff(rollen, profil)`, `A.profilName(pid)`, `A.katalogZeile(zid)` (lit `katalog-1213.json`, copié par `bauen.mjs`, = `docs/ZWILLING-1213/KATALOG-1213.json` sans la colonne `fr` ; champs bruts + `domaene, modul, schirm, eintrag, ausloeser, heute, profile, art, eigen` ; null avant `A.laden()`), `A.gewicht(pid)` (lit `daten.json › gewichte[pid]` quand `zahlen.mjs` l'écrira avec `profilSollAusGesamt` ; aujourd'hui null = « nicht gelesen »).
