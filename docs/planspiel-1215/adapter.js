@@ -6,13 +6,13 @@
 //  Règle : ce module ne CALCULE aucun chiffre métier. Il ne fait que lire, trier et mettre en mots.
 // ============================================================
 window.PlanspielAdapter = (() => {
-  let D = null, R = null;
+  let D = null, R = null, ST = null;
   const zahl = (x) => (x == null ? null : Number(x).toLocaleString("de-DE", { maximumFractionDigits: 1 }));
   const std = (x) => (x == null ? "nicht gemessen" : `${zahl(x)} Std.`);
 
   async function laden() {
-    const [d, r] = await Promise.all([fetch("daten.json").then((x) => x.json()), fetch("element-motor.json").then((x) => x.json())]);
-    D = d; R = r; return true;
+    const [d, r, st] = await Promise.all([fetch("daten.json").then((x) => x.json()), fetch("element-motor.json").then((x) => x.json()), fetch("stadt.json").then((x) => x.json()).catch(() => null)]);
+    D = d; R = r; ST = st; return true;
   }
   const L = () => D.listen;
 
@@ -26,6 +26,7 @@ window.PlanspielAdapter = (() => {
   return {
     laden,
     welt: () => D.welt,
+    stadt: () => ST,
     std, zahl,
     korrektur: (n) => ({ n, stand: KORREKTUR[n], fertig: korrigiert(n), text: korrigiert(n) ? null : `wird korrigiert (Korrektur ${n})` }),
     motor: (id) => R.elemente[id] || null,

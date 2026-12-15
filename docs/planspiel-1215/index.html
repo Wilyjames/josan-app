@@ -42,13 +42,16 @@ button{font:inherit;color:inherit}
 #app:empty::before{content:"Planspiel wird geladen …";display:block;padding:3rem 1rem;color:var(--tbd-muted)}
 </style>
 <link rel="stylesheet" href="zwilling.css">
-<link rel="stylesheet" href="stadt.css">
+<link rel="stylesheet" href="stadt/stadt.css">
 </head>
 <body>
 <main class="band"><div class="innen" id="app"></div></main>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/renderers/CSS2DRenderer.js"></script>
 <script src="adapter.js"></script>
-<script src="zwilling.js"></script>
-<script src="stadt.js"></script>
-<script src="seite.js"></script>
+<script src="stadt/kern.js"></script>
+<!--SCHICHTEN-->
+<script src="stadt/seite.js"></script>
 </body>
 </html>

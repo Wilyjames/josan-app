@@ -1,0 +1,164 @@
+# Stadt 3D — le contrat des trois dessinateurs
+
+La propriétaire veut **une ville en 3D, traversée par un chemin de fer, où tout le Digitaler Zwilling se retrouve à 100 %**.
+
+- Elle veut chaque niveau, chaque dimension, chaque phase, chaque assistant, chaque interaction.
+- **Tout est affiché, rien n'est caché, mais bien structuré.**
+- **On comprend d'un regard ce qui se passe.**
+- C'est un Artifact publié depuis `docs/planspiel-1215/veroeffentlicht/`.
+
+À lire d'abord : `docs/planspiel-1215/BILDPLAN.md`, puis les inventaires `docs/planspiel-1215/inventar/*.md` (et `INVENTAR.md` / `inventar.json` s'ils sont là).
+
+## 1. Comment c'est construit
+
+- `stadt/kern.js` est le socle commun : three.js r128, OrbitControls, CSS2DRenderer. **Ne pas le modifier.** S'il manque une primitive, écris-la dans ta propre couche avec `THREE` directement.
+- Chaque dessinateur écrit **une seule couche** : `stadt/schicht-<nom>.js`. Elle appelle `ZS.schicht({...})`.
+- Chaque dessinateur écrit aussi **un fragment de registre** : `stadt/motor-<nom>.json`, au format `{ "elemente": { "<id>": { datei, funktion, schirm, route, komponente, rollen } } }`. Il donne, pour chaque id cliquable, le moteur réel et l'écran existant qui s'ouvre (route et composant). Si aucun écran n'existe : `schirm: null`.
+- `stadt/seite.js` gère la page : la phrase « d'un regard », les tuiles, le zoom à 5 crans, les vues et les plans, Netz/Abhängigkeiten, la ligne du temps, le panneau. **Ne pas le modifier.**
+- `node scripts/planspiel-1215/bauen.mjs <dossierSortie> [schicht-a.js schicht-b.js …]` assemble la page.
+- Fichiers que tu as le droit d'écrire : **ta couche, ton fragment de registre**, et tes fichiers de test dans le scratchpad. **Rien d'autre dans le dépôt.** Aucun commit, aucun push : la coordinatrice s'en charge.
+
+### API de la couche
+
+```js
+ZS.schicht({
+  name: "kette",
+  plaetze(ctx) { ZS.platz("g1", 10, 0, 22); … },   // 1er passage : déclare les points d'ancrage de TES ids (x, y, z)
+  bauen(ctx) { ctx.gruppe.add(…) },                  // 2e passage : construit les objets 3D (ctx.gruppe = ton groupe)
+  bezug(id, ctx) { return [ids reliés] },            // tout ce qui correspond à un id (même un id d'une autre couche)
+  info(id, ctx) { return { name, art, gruppe, zustand, zustandText, satz, fakten:[[k,v]], schluessel, lohn, datei, funktion } | null },
+});
+ZS.szenario({ id, titel, schritte: [{ t: "05:40", text, licht: [ids], effekte: [{ art: "blitz"|"karte"|"signal"|"hand"|"stunden", von: id, nach: id, gestrichelt }] }] });
+```
+
+- `ctx` contient `{ A, S, ZS }`.
+- `A` est l'adaptateur `window.PlanspielAdapter` :
+  - `A.kette()`, `A.glied(n)`, `A.bedingungen()` ;
+  - `A.funktionen()`, `A.ablaeufe()`, `A.signale()`, `A.starter()` ;
+  - `A.module()`, `A.ketten()`, `A.katalog()`, `A.schalter()`, `A.rattachement()`, `A.profile()` ;
+  - `A.stadt()` : profils lus dans le code avec leurs objectifs et leviers, Bereiche, listes du concept ;
+  - `A.welt()`, `A.zahl(x)`, `A.korrektur(n)`, `A.motor(id)`.
+- **Ne calcule aucun chiffre métier** : lis l'adaptateur.
+- **Primitives** :
+  - `ZS.haus(x, z, w, d, h, { farbe, dach, glas, gold, deckkraft, gestrichelt, grau, fenster })` ;
+  - `ZS.boden`, `ZS.gleis(pts, { farbe, leucht, gestrichelt, grau })` (sa courbe est `g.userData.kurve`), `ZS.polylinie(vec3[])` ;
+  - `ZS.ring(x, z, r, "ok"|"zb"|"eng"|"nm"|"gold")`, `ZS.bogen(a, b, { farbe, hoehe, gestrichelt })` ;
+  - `ZS.lichter(kurve, { anzahl, farbe, tempo })`, `ZS.zug(kurve, { farbe, zustand, tempo, start })` ;
+  - `ZS.label(html, x, y, z, { k, lod, cls })` ;
+  - `ZS.kugel`, `ZS.mast`, `ZS.baum`, `ZS.kran`, `ZS.blitz(a, b)`, `ZS.karte(a, b)`, `ZS.hand(x, y, z, { gestrichelt })` ;
+  - `ZS.kennung(obj, id, { lohn })` rend l'objet cliquable ;
+  - `ZS.ebene(obj, "abh")` : l'objet n'est visible qu'en vue « Abhängigkeiten » ;
+  - `ZS.wo(id)` donne la position d'un id de n'importe quelle couche ;
+  - `ZS.tick(fn)` pour animer. Le mouvement est coupé tout seul sous prefers-reduced-motion.
+- **Couleurs nommées** :
+  - `farbe: "<profil>"` (jetons `--abt-*` : projektmanager, chefin, einsatzleiter, verwaltung, qm, master, lnb, lohn, statistiker, fuhrpark, fahrgemeinschaft, unterkunft, material, kraftstoff, teamleiter) ;
+  - `"z-ok" | "z-zb" | "z-eng" | "z-nm" | "z-blau" | "zw-gold"`.
+- **Classes d'étiquette** (`cls`) : `t`, `gross` (nom de quartier, or, majuscules), `zahl`, `klein`, `rot`, `warn`, `ok`, `blau`, `grau`, `lohn`, `pill`.
+- **`lod`** est le rang de l'étiquette : 1 = quartier, 2 = élément, 3 = chiffre, 4-5 = détail. **Toutes les étiquettes restent affichées** : le rang règle seulement la taille.
+
+## 2. La grammaire, la même partout
+
+| Signe | Veut dire |
+|---|---|
+| lumière dorée qui circule | une heure |
+| train | un dossier |
+| lumière qui monte vers la tour (`ZS.wo("zw.tuerme")`) | un signal |
+| éclair bleu | une Störung |
+| carte qui vole | une décision envoyée à un profil |
+| main dorée | une action que le Zwilling fait lui-même, **seulement là où le code le fait vraiment** ; sinon main en pointillé |
+| gare qui pulse (`ring "eng"`) | le goulot |
+| transparence (`deckkraft` ≈ 0.35) | une valeur estimée (« geschätzt ») |
+| pointillé (`gestrichelt`) | prévu par le concept, pas encore programmé |
+| gris | « nicht gemessen », et la paie (**`ZS.kennung(obj, id, { lohn: true })`**, jamais de lien) |
+| cadenas | garde-fou, étape irréversible, échéance non réglable |
+| petit interrupteur | élément derrière une clé (le nom de la clé est dans `info().schluessel`) |
+
+## 3. Les trois quartiers (repère x 0..100 vers l'est, z 0..64 vers le spectateur, y = hauteur)
+
+### KERN (couche `kern`) — fond de la ville, z 0..16
+
+- **Le Zwilling en tours jumelles** en (50, z 7) : la tour « Kompass · im Browser » et la tour « Netz · auf dem Server ».
+  - 7 passerelles = les 7 Anschlüsse, **avec le statut vérifié dans le code**.
+  - 12 lumières = les Fähigkeiten.
+  - En haut, le Regler et ses 10 onglets ; au pied, le tableau du Leitstand et ses 4 tuiles.
+  - Une horloge qui pulse toutes les 15 minutes = le moteur serveur.
+  - L'id du groupe est `zw.tuerme`.
+- **Le Regelkreis** : `rk.ziel` (Soll, avec son escalier des 6 rangs), `rk.vergleich`, `rk.hebel`.
+  - `rk.beobachter`, `rk.vorsteuerung` et `rk.stoerung` sont en bleu pointillé.
+  - `rk.alarm` est un trait rouge vers `prof.chefin`. `rk.lernen` est l'anneau lent autour de toute la ville.
+  - Les câbles dorés du Soll descendent vers `g1`…`g7` (avec `ZS.wo`). L'écart remonte en rouge.
+- **Les 7 organes en pavillons** `org.*` autour des tours, avec **les 184 assistants** `as.<id>` en petits instruments.
+  - Les isolés en pointillé : 7 simulateurs, 7 mémoires non lues.
+  - Utilise l'instancing si plus de 200 objets.
+- **Le nuage des Störungen** (dans le ciel, au nord-est) : éclairs bleus vers les `bed.*`, `bs.*` et `g*` touchés.
+- **Le tableau des départs des Ausnahmen** `aus.<n>` (vers x 22..30) : 2 à 3 billets-options par Ausnahme, des cartes qui volent vers `prof.*`, et la boucle de suivi « vorgeschlagen → läuft → wirkt / wirkt nicht → geschlossen ».
+- **La gare de triage du Katalog** `kat` (x 72..98, z 2..14) :
+  - 1535 wagons (instancing), comptés par art et par domaine ;
+  - 11 leviers d'aiguillage `kat.regel.<n>` ;
+  - le cadran d'autonomie à 5 crans `auto.<n>`, avec les plafonds (Lohn 1, Geld 3) et l'historique.
+- **Les ids spéciaux** : réponds à `bezug` et `info` pour `sicht.leitstand`, `sicht.mein`, `sicht.regler`, `plan.stunde`, `plan.organisation`, `plan.dinge`.
+- **Le statut des 7 Anschlüsse** dans `scripts/planspiel-1215/stadt-daten.mjs` (konzept.anschluesse) vient du concept. Vérifie-le dans le code et **dis dans ton rapport** ce qui doit être corrigé. Ne modifie pas ce script.
+
+### KETTE (couche `kette`) — milieu, z 16..42
+
+- **La grande ligne Kette der Stunde**, z = 22, gares `g1`…`g7` en x = 10, 24, 38, 52, 66, 80, 94.
+  - Les heures circulent en lumières dorées.
+  - Les pertes tombent dans un ravin rouge entre deux gares (le chiffre en Std.) et se vident dans le bassin `luecke`.
+  - `g3` pulse : c'est l'Engpass, avec « 61 Std. zu prüfen (Korrektur 13) ».
+  - `g6` est un coffre gris cadenassé, `lohn: true`.
+  - `g7` est un château d'eau relié au réservoir `lv` (transparent = estimé).
+  - Sur chaque gare : le Soll en % (STARTWERTE du code), son rang, l'horloge de fraîcheur, le sablier du temps mort, et le Beobachter en lumières fantômes (g4..g7).
+  - `g5` porte 9 petits quais `g5.s<n>` : les étapes du LN.
+- **Les Baustellen** `bs.A`, `bs.B`, `bs.C` (x 0..6, Übungswelt « erfunden »), avec leurs Schichten : des heures qui partent vers `g1`.
+- **Les 8 Bedingungen** `bed.<key>` : barrières sous la voie, sur une voie « 28 Tage » (z ≈ 27), entre les gares 2 et 4 (écart 2/4 noté dans ECARTS.md). Ce sont des lignes d'alimentation qui viennent du bâtiment de leur profil.
+- **Les 10 Handlungsketten** `kette.<code>` : des trains-dossiers sur une voie parallèle (z ≈ 18.5). Ils passent des péages (les portes existantes de l'app), avec « Ja » et un cadenas sur les étapes irréversibles.
+- **Le quartier des profils** (z 31..42) : 15 postes d'aiguillage `prof.<id>`, dont la taille suit la charge en lignes (`A.stadt().profile[id].last`).
+  - Sur le toit, la boucle Soll / Ist / écart : un objectif non mesurable est grisé, un objectif sans levier est barré.
+  - Sur la façade, les leviers en boutons.
+  - La Vertretung en voies de dérivation `ver.<a>.<b>`.
+  - `prof.mitarbeiter`, `prof.sakra` et `prof.cockpit` sont là aussi. `prof.lohn` est gris, sans lien.
+- **Scénarios** : `ZS.szenario` pour « Montag 05:40 » (05:40 → 05:52, concept ch. 16) et « Montag 16:00 → 17:00 ».
+
+### NETZ (couche `netz`) — premier plan et bords, z 43..68, plus le pourtour
+
+- **Le Josan-Netz** (z 43..56) : 17 gares-Funktionen `fn.<id>`, avec le chef de gare du jour et les remplaçants en file.
+  - 53 lignes-Abläufe `abl.<id>` (environ 251 étapes), avec quelques trains-dossiers qui roulent.
+  - 46 tours de signal `sig.<typ>` : la lumière monte vers `zw.tuerme`.
+  - 183 aiguillages (startet / meldet / beendet), regroupés par Funktion.
+  - 8 starters `start.<n>`, les Aufgaben en caisses.
+  - L'échelle d'escalade `esk` (J+1 → J+5), les blocages sur 5 niveaux avec leurs 4 motifs.
+  - Les liens vers `g*` et `bed.*` (rattachement des Abläufe, **proposition à valider**).
+- **Les 9 Bereiche** `ber.<n>` (z 58..64), avec les 72 maisons de modules `mod.<view>` et la phrase du Zwilling.
+  - Les 67 comportements sont des fenêtres, pleines ou en pointillé.
+  - La couche des 1019 Schalter (Konzept 1017) : petites lumières.
+- **Le boulevard des phases** autour de toute la ville (rectangle x −6..106, z −6..70) :
+  - les bornes `phase.<id>` (Netz 28.11 → étapes → concept 13.12 → Q1–Q6 → corrections du 15.12) ;
+  - les 8 étapes `schritt.<n>`, l'audit (25 / 130 / 48), les 15 corrections `korr.<n>` ;
+  - les garde-fous `schutz.<n>` aux portes.
+- **Scénarios** : les 8 propagations du ch. 13 (`ev.<id>`) et la cascade d'un Arbeitsunfall (9 Abläufe, 39 étapes).
+
+## 4. Règles fixes
+
+- Texte de l'interface **en allemand**. « Std. », jamais « h ».
+- **Aucun nom réel**, aucun secret. Les personnes sont comptées, jamais nommées.
+- La paie est grise et sans lien. Lexoffice n'est jamais automatique.
+- **Pas de moteur de faisabilité**, pas de simulation « Auftrag annehmen? ».
+- Les chiffres viennent de l'Übungswelt (« erfunden »). Un chiffre absent s'écrit « nicht gemessen », « geschätzt », « nicht gelesen » ou « wird korrigiert (Korrektur n) », **jamais un faux 0**.
+- Chaque élément dessiné doit avoir un id cliquable, un `info()` et une entrée de registre.
+- **Rien ne manque** : compte tes éléments contre les inventaires et donne le compte dans ton rapport.
+- **D'un regard** : la ville se lit par quartiers (étiquettes `gross`). Les états se voient de loin (pulsation, rouge, éclairs). Rien ne se chevauche dans ton quartier. Reste dans ta zone.
+- **Performance** : instancing au-delà de 200 objets identiques. Le total visé est de moins de 3000 meshes.
+
+## 5. Tester
+
+```
+node scripts/planspiel-1215/bauen.mjs /tmp/claude-0/s/821304058325/scratchpad/<nom> schicht-<nom>.js
+cd /tmp/claude-0/s/821304058325/scratchpad/<nom> && python3 -m http.server <port> &
+```
+
+- Ports : kern 8771, kette 8772, netz 8773.
+- Capture avec Playwright, lancé ainsi : `NODE_PATH=$(npm root -g) node script.cjs`, avec `chromium.launch({ args: ['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'] })`. Attends 5 s.
+- Fais une capture en 1440×900 et une en 390×844.
+- **Aucune erreur dans la console.**
+- Teste aussi avec toutes les couches présentes : `bauen.mjs <dossier>` sans liste.
+- Clique un de tes éléments par son étiquette `.zs-lab[data-k="…"]` et vérifie le panneau.

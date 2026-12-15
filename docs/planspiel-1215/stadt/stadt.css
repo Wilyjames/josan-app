@@ -1,0 +1,43 @@
+/* Planspiel 1215 · Stadt 3D — scène, étiquettes, légende de la grammaire. Pas de px sauf 1px. */
+.zs-buehne{position:relative;height:clamp(30rem,74vh,54rem);border-radius:calc(var(--tbd-r-xl) - .25rem);overflow:hidden;background:#0C1118;touch-action:none}
+.zs-buehne .zs-gl{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.zs-labels{position:absolute;inset:0;cursor:grab}
+.zs-lab{font-family:var(--tbd-font);color:#EEF2F7;white-space:nowrap;text-align:center;line-height:1.15;pointer-events:auto;cursor:pointer;
+ font-size:calc(.78rem * var(--s,1));text-shadow:0 0 .25rem #0C1118,0 0 .5rem #0C1118,0 0 .75rem #0C1118;transition:opacity .2s}
+.zs-lab.t{font-weight:700}
+.zs-lab.gross{font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#E9C979;font-size:calc(.82rem * var(--s,1))}
+.zs-lab.zahl{font-weight:600;color:#AEB8C6;font-variant-numeric:tabular-nums}
+.zs-lab.klein{color:#AEB8C6;font-size:calc(.7rem * var(--s,1))}
+.zs-lab.rot{color:#FF6B60;font-weight:800}.zs-lab.warn{color:#FFB547;font-weight:700}.zs-lab.ok{color:#3DDC97}.zs-lab.blau{color:#7CC0FF;font-weight:700}
+.zs-lab.grau,.zs-lab.lohn{color:#8A94A3}.zs-lab.lohn{cursor:not-allowed}
+.zs-lab.pill{padding:.1rem .45rem;border-radius:62rem;background:rgba(14,19,26,.78);border:1px solid rgba(233,201,121,.45)}
+.zs-lab.aus{opacity:.12}
+.zs-blick{position:absolute;left:.75rem;right:.75rem;top:.75rem;z-index:3;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;pointer-events:none}
+.zs-satz{pointer-events:auto;padding:.5rem .875rem;border-radius:var(--tbd-r);background:rgba(14,19,26,.82);border:1px solid rgba(233,201,121,.4);color:#EEF2F7;font-size:var(--fs-md);font-weight:600;backdrop-filter:blur(.375rem)}
+.zs-satz b{color:#FF6B60}.zs-satz em{font-style:normal;color:#E9C979}
+.zs-zoom{position:absolute;right:.75rem;bottom:.75rem;z-index:3;display:flex;flex-direction:column;gap:.25rem}
+.zs-zoom button{min-width:2.75rem;min-height:2.75rem;border-radius:.625rem;border:1px solid rgba(233,201,121,.45);background:rgba(14,19,26,.82);color:#EEF2F7;font-weight:700;font-size:var(--fs-xs);cursor:pointer;padding:0 .625rem;text-align:left}
+.zs-zoom button[aria-pressed=true]{background:#E9C979;color:#1E1708}
+.zs-hilfe{position:absolute;left:.75rem;bottom:.75rem;z-index:3;font-size:var(--fs-xxs);color:#AEB8C6;background:rgba(14,19,26,.7);padding:.25rem .5rem;border-radius:.5rem;pointer-events:none}
+.zs-fehler{padding:2rem;color:#EEF2F7}
+/* légende de la grammaire */
+.zs-grammatik{display:grid;grid-template-columns:repeat(auto-fill,minmax(13rem,1fr));gap:.375rem .875rem;margin:0;padding:0;list-style:none;font-size:var(--fs-xs);color:var(--tbd-body)}
+.zs-grammatik li{display:flex;align-items:center;gap:.5rem}
+.zs-grammatik i{flex:none;width:1.5rem;height:.875rem;border-radius:.25rem;display:inline-block}
+.g-stunde{background:radial-gradient(circle,#FFE6A0 30%,#E9C979 60%,transparent 70%)}
+.g-zug{background:linear-gradient(90deg,#C9D2DE 0 30%,transparent 30% 35%,#C9D2DE 35% 65%,transparent 65% 70%,#C9D2DE 70%)}
+.g-signal{background:linear-gradient(0deg,transparent,#7CC0FF)}
+.g-blitz{background:linear-gradient(135deg,transparent 40%,#7CC0FF 40% 55%,transparent 55%)}
+.g-karte{background:#FFF4D6;border:1px solid #E9C979}
+.g-hand{background:#E9C979;border-radius:.5rem .5rem .25rem .25rem}
+.g-puls{background:#FF5A4E;box-shadow:0 0 .5rem #FF5A4E}
+.g-trans{background:#E9C979;opacity:.35}
+.g-punkt{border:.125rem dashed #8A94A3}
+.g-grau{background:#8A94A3}
+.g-schloss{background:conic-gradient(#C9D2DE 0 100%);border-radius:.375rem .375rem .125rem .125rem}
+.g-schalter{background:linear-gradient(90deg,#3DDC97 50%,#2A3340 50%);border-radius:62rem}
+.zs-tip{position:absolute;left:0;top:0;z-index:4;width:min(18.5rem,80vw);display:flex;flex-direction:column;gap:.25rem;padding:.625rem .75rem;border-radius:.75rem;background:rgba(14,19,26,.94);border:1px solid rgba(233,201,121,.5);color:#EEF2F7;font-size:var(--fs-xs);line-height:1.4;pointer-events:none;opacity:0;transition:opacity .12s;box-shadow:0 .75rem 2rem rgba(0,0,0,.45)}
+.zs-tip.an{opacity:1}
+.zs-tip b{font-size:var(--fs-sm)}.zs-tip p{margin:0;color:#D5DCE6}.zs-tip small{color:#AEB8C6}.zs-tip em{font-style:normal;color:#E9C979;font-size:var(--fs-xxs)}
+.zs-tip .zw-label{color:#E9C979}.zs-tip .zw-pille{align-self:flex-start}
+@media (prefers-reduced-motion:reduce){.zs-tip{transition:none}}
