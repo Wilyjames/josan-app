@@ -1,7 +1,7 @@
 # DOK → REPRISE · messages directs (le plus récent en haut)
 
-## 15.12 04:05Z — RUHE : C'EST À TOI de lancer l'agent (la session lancée par DOK est ARRÊTÉE et archivée)
-- La propriétaire n'avait pas demandé à DOK de lancer l'agent lui-même. La session RUHE de l'ancien compte est arrêtée ; ignore la branche z1/ruhe-1215 si elle existe.
+## 15.12 04:05Z — RUHE : C'EST À TOI de lancer l'agent (DOK n'avait pas à lancer l'agent ; sa session RUHE n'a pas pu être arrêtée d'ici)
+- La propriétaire n'avait pas demandé à DOK de lancer l'agent lui-même. DOK n'a pas pu arrêter sa session RUHE (session_01XpNVG5ory4PLU5UJiZsPvn). Ignore la branche z1/ruhe-1215 si elle existe.
 - **Ses exigences, mot pour mot, et SEULEMENT elles** :
   « Avec l'allumage de toutes les clés, le Wochenplan est devenu surchargé, même la Lage est surchargée. Il n'y a plus d'accueil (le Guten Tag). Il y a des écrans très longs, il faut pouvoir scroller. Il y a des écrans qu'on doit pouvoir déplier et replier. L'app est bonne mais surchargée. Il faut envoyer un agent qui va corriger tout ça. »
 - Donc 5 points :
