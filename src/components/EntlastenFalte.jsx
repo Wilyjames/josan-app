@@ -38,15 +38,18 @@ export const ENTLASTEN_CSS = `
 .ef-gruppe{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,27rem),1fr));gap:var(--sp-2,.5rem) var(--sp-3,.75rem);align-items:start;min-width:0;margin:0 0 var(--sp-3,.75rem)}
 .ef-gruppe>.ef{margin:0}
 .ef-gruppe>.ef[data-offen],.ef-gruppe>.ef[data-klein],.ef-gruppe>:not(.ef){grid-column:1/-1}
-.ef-gruss{display:flex;flex-wrap:wrap;align-items:baseline;gap:.15rem var(--sp-3,.75rem);min-width:0;margin:0 0 var(--sp-3,.75rem);padding:.1rem .15rem}
-.ef-gruss-t{margin:0;font-size:var(--fs-xl,1.5rem);font-weight:750;line-height:1.2;letter-spacing:-.01em;color:var(--tinte)}
+.ef-gruss{position:relative;box-sizing:border-box;display:flex;flex-direction:column;gap:.35rem;width:100%;min-width:0;margin:0 0 var(--sp-4,1rem);padding:clamp(1.1rem,.7rem + 1.6vw,2rem) clamp(1.1rem,.6rem + 2.2vw,2.25rem);overflow:hidden;border:1px solid color-mix(in oklab,var(--akzent) 38%,var(--linie));border-radius:var(--r-l,1.25rem);background:radial-gradient(120% 160% at 100% 0%,color-mix(in oklab,var(--akzent) 24%,transparent) 0%,transparent 58%),linear-gradient(160deg,color-mix(in oklab,var(--akzent-weich) 85%,var(--flaeche)) 0%,var(--flaeche) 100%);box-shadow:0 1px 1px color-mix(in oklab,var(--tinte) 6%,transparent)}
+.ef-gruss::before{content:"";position:absolute;inset:0 auto 0 0;width:.3rem;background:var(--gold,var(--akzent))}
+.ef-gruss-t{margin:0;font-family:Inter,var(--font,system-ui),sans-serif;font-size:clamp(2.15rem,1.4rem + 2.4vw,2.9rem);font-weight:800;line-height:1.08;letter-spacing:-.025em;color:var(--tinte);overflow-wrap:anywhere}
 .ef-gruss-name{color:var(--akzent-tx)}
-.ef-gruss-tag{font-size:var(--fs-sm);font-weight:600;color:var(--tx-muted);font-variant-numeric:tabular-nums}
+.ef-gruss-tag{font-size:clamp(1rem,.9rem + .35vw,1.2rem);font-weight:650;color:var(--tx-body,var(--tinte));font-variant-numeric:tabular-nums}
+.ef-gruss-satz{margin:0;font-size:var(--fs-md,1rem);font-weight:500;color:var(--tx-muted)}
+.ef-ma-gruss{display:flex;flex-direction:column;gap:.1rem}.ef-ma-sep{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.ef-ma-gruss-t{font-size:var(--fs-md,1rem);font-weight:750;color:var(--tinte)}.ef-ma-gruss-tag{font-weight:600}
 @media (max-width:40rem){
  .ef>.ef-kopf.ef-kopf{flex-wrap:wrap;row-gap:.2rem}
  .ef .ef-titel{max-width:calc(100% - 9rem)}
  .ef .ef-kurz{order:3;flex-basis:100%;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
- .ef-gruss-t{font-size:var(--fs-lg,1.25rem)}
+ .ef-gruss{gap:.25rem}
 }
 @media print{.ef-kopf,.ef-unten{display:none}.ef-koerper[hidden]{display:block}}
 `;
@@ -144,6 +147,7 @@ function GrussAn({ name, jetzt }) {
     <div className="ef-gruss" data-anker="entlasten.gruss">
       <h2 className="ef-gruss-t" data-anker="entlasten.gruss.text">{tt(g.wort)}{g.vorname ? <>, <span className="ef-gruss-name">{g.vorname}</span></> : null}</h2>
       {g.datum ? <span className="ef-gruss-tag" data-anker="entlasten.gruss.datum">{g.datum}</span> : null}
+      <p className="ef-gruss-satz" data-anker="entlasten.gruss.satz">{tt("Schön, dass du da bist.")}</p>
     </div>
   );
 }
@@ -152,4 +156,16 @@ export function EntlastenGruss({ name = "", jetzt = null, an = undefined }) {
   const ein = an === undefined ? grussAn() : !!an;   // hotfix:guten_tag_1215 OU hotfix:entlasten_1215 : un seul salut
   if (!ein) return null;
   return <GrussAn name={name} jetzt={jetzt} />;
+}
+
+/** Mitarbeiter : la même chose en petit, sur la petite ligne au-dessus du titre de l'onglet. AUS : rien. */
+export function EntlastenMaGruss({ name = "", jetzt = null, datum = "", an = undefined }) {
+  const ein = an === undefined ? grussAn() : !!an;
+  if (!ein) return null;
+  return <MaGrussAn name={name} jetzt={jetzt} datum={datum} />;
+}
+function MaGrussAn({ name, jetzt, datum }) {
+  useEntlastenCss();
+  const g = gruss({ jetzt: jetzt || new Date(), name });
+  return <span className="ef-ma-gruss" data-anker="entlasten.ma-gruss"><b className="ef-ma-gruss-t">{tt(g.wort)}{g.vorname ? <>, <span className="ef-gruss-name">{g.vorname}</span></> : null}</b>{datum ? <span className="ef-ma-gruss-tag"><span className="ef-ma-sep"> · </span>{datum}</span> : null}</span>;
 }

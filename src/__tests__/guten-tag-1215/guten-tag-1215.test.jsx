@@ -72,7 +72,7 @@ const RENDUS = {
     return [r(h(F.EntlastenGruss, { name: "Maren (erfunden)", jetzt: new Date(JETZT) })), r(h(F.default, { id: "x", titel: "X" }, h("p", null, "Inhalt (erfunden)"))), r(h(F.EntlastenGruppe, null, h("p", null, "a")))].join("\n");
   },
 };
-const GRUSS = /<div class="ef-gruss" data-anker="entlasten\.gruss"><h2 class="ef-gruss-t" data-anker="entlasten\.gruss\.text">Guten Tag, <span class="ef-gruss-name">Maren<\/span><\/h2><span class="ef-gruss-tag" data-anker="entlasten\.gruss\.datum">Dienstag, 15\. Dezember · KW 51<\/span><\/div>/g;
+const GRUSS = /<div class="ef-gruss" data-anker="entlasten\.gruss"><h2 class="ef-gruss-t" data-anker="entlasten\.gruss\.text">Guten Tag, <span class="ef-gruss-name">Maren<\/span><\/h2><span class="ef-gruss-tag" data-anker="entlasten\.gruss\.datum">Dienstag, 15\. Dezember · KW 51<\/span><p class="ef-gruss-satz" data-anker="entlasten\.gruss\.satz">Schön, dass du da bist\.<\/p><\/div>/g;
 
 describe("① la clé", () => {
   it("seul « an » allume guten_tag ; le salut : guten_tag OU entlasten", async () => {
@@ -115,17 +115,17 @@ describe("③ AN (entlasten AUS) : la Lage d'aujourd'hui + le seul nœud d'accue
     const aus = (await RENDUS["src/modules/ma-design/MaKopfTor.jsx"](path.join(WURZEL, "src/modules/ma-design/MaKopfTor.jsx"))).split("\n");
     await lade(karte("an"));
     const an = (await RENDUS["src/modules/ma-design/MaKopfTor.jsx"](path.join(WURZEL, "src/modules/ma-design/MaKopfTor.jsx"))).split("\n");
-    expect(an[2]).toMatch(/data-anker="ma-kopf-datum">Guten (Morgen|Tag|Abend), Linus · /);   // onglet Plan
+    expect(an[2]).toMatch(/data-anker="ma-kopf-datum"><span class="ef-ma-gruss" data-anker="entlasten\.ma-gruss"><b class="ef-ma-gruss-t">Guten (Morgen|Tag|Abend), <span class="ef-gruss-name">Linus<\/span><\/b><span class="ef-ma-gruss-tag"><span class="ef-ma-sep"> · <\/span>/);   // onglet Plan
     expect(an[3]).toBe(aus[3]);                                                                // Plan en lecture seule : rien
     expect(an[0]).toBe(aus[0]);                                                                // Heute porte déjà son salut
-    expect(an[2].replace(/>Guten (Morgen|Tag|Abend), Linus · /, ">")).toBe(aus[2]);
+    expect(an[2].replace(/<span class="ef-ma-gruss" data-anker="entlasten\.ma-gruss">.*?<span class="ef-ma-gruss-tag"><span class="ef-ma-sep"> · <\/span>([^<]*)<\/span><\/span>/, "$1")).toBe(aus[2]);
   });
 });
 
 describe("⑥ les règles du dépôt", () => {
   it("fichiers touchés : nombre de lignes de la base ; App.jsx et LeitstandPremium intouchés", () => {
     const n = (f) => lies(f).split("\n").length - 1;
-    expect(n("src/components/EntlastenFalte.jsx")).toBe(155);
+    expect(n("src/components/EntlastenFalte.jsx")).toBe(171);
     expect(n("src/modules/ma-design/MaKopfTor.jsx")).toBe(154);
     expect(n("src/legacy/App.jsx")).toBe(22520);
     expect(n("src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx")).toBe(236);

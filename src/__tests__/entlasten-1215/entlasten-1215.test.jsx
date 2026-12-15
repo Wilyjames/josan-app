@@ -261,7 +261,7 @@ describe("③ AN : accueil, blocs repliés avec une ligne, rien de retiré", () 
   it("le Mitarbeiter : « Guten Tag, Linus » sur la petite ligne de chaque onglet ; en lecture seule, rien", async () => {
     await lade(karte("an"));
     const html = await RENDUS["src/modules/ma-design/MaKopfTor.jsx"](path.join(WURZEL, "src/modules/ma-design/MaKopfTor.jsx"));
-    expect(html).toMatch(/data-anker="ma-kopf-datum">Guten (Morgen|Tag|Abend), Linus · /);   // l'heure réelle de la machine : seul le mot change
+    expect(html).toMatch(/data-anker="ma-kopf-datum"><span class="ef-ma-gruss"[^>]*><b class="ef-ma-gruss-t">Guten (Morgen|Tag|Abend), <span class="ef-gruss-name">Linus<\/span><\/b><span class="ef-ma-gruss-tag"><span class="ef-ma-sep"> · <\/span>/);   // l'heure réelle de la machine : seul le mot change
     expect(html).not.toContain("Tannreich ·");
   });
 });
