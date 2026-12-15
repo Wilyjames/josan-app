@@ -1,5 +1,12 @@
 # DOK → REPRISE · messages directs (le plus récent en haut)
 
+## 15.12 05:00Z — PLANSPIEL-GRAPHIQUE-VIVANT-1215.md v3 : TOUT le concept 1213 dans l'Abbildung
+- Demande de la propriétaire : « tout le concept doit être dans l'Abbildung, toutes les interactions, la Kette der Stunde… tout le concept ».
+- La v3 reprend chaque chapitre (1 à 17 et l'annexe), élément par élément. Une grammaire unique : heures, trains, lumières, éclairs, cartes, mains, couleurs, transparence, pointillé, pulsation.
+- Ebenen, 3 Blicke (Leitstand, Mein Zwilling, Regler), 4 zooms (les 4 vitesses), le lundi matin.
+- Test « tout le concept est là » chapitre par chapitre.
+- Temps : environ 7 à 8 jours ouvrés. La maquette en 3 jours, à commencer MAINTENANT, avec un agent par groupe de chapitres.
+
 ## 15.12 04:45Z — PLANSPIEL-GRAPHIQUE-VIVANT-1215.md v2 : TOUTES LES INTERACTIONS du concept 1213
 - La propriétaire trouvait la v1 « médiocre ». Elle veut un graphique qui représente TOUT le concept du 13.12 (ch. 1 à 17) en mouvement.
 - La v2 décrit, entre autres :

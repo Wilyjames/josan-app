@@ -1,163 +1,324 @@
-# Planspiel — le graphique vivant du Zwilling (v2, avec toutes les interactions)
+# Planspiel — l'Abbildung vivante de tout le Zwilling (v3)
 
-Concept DOK du 15.12.2026, relu ligne à ligne contre le concept du Zwilling du 13.12 (838 lignes, ch. 1 à 17).
+Concept DOK du 15.12.2026. Il a été écrit en relisant ligne à ligne le concept du Zwilling du 13.12 : les 17 chapitres et l'annexe. **Chaque élément, chaque règle et chaque interaction de ce concept a sa place dans le graphique.**
 
-**En une phrase :** un seul graphique fait vivre tout le jumeau. On y voit tout bouger et interagir, et un clic sur un élément ouvre l'écran qui existe déjà.
+**Une phrase :** un seul graphique vivant montre tout le Zwilling, en mouvement. Un clic sur un élément ouvre l'écran qui existe déjà. Sur la page, il n'y a ni liste ni tableau : seulement le graphique.
 
-Sur la page, il n'y a **aucune liste et aucun tableau** : seulement le graphique.
-
-**Ce que le graphique représente :** tout le concept du 13.12, chapitre par chapitre (§4).
-- Ce qui est programmé **bouge** avec les vraies données de l'app.
-- Ce qui n'est pas encore programmé est **dessiné en pointillé**, avec « noch nicht programmiert ». Rien n'est inventé, et rien n'est caché.
+**Vrai et complet :**
+- ce qui est programmé bouge avec les vraies données de l'app ;
+- ce que le concept prévoit mais que l'app ne fait pas encore est dessiné **en pointillé**, avec « noch nicht programmiert » ;
+- rien n'est inventé, rien n'est caché.
 
 ---
 
-## 1. Les éléments du graphique
+## A. La scène
 
-| Élément | Ce qu'il est dans le concept 1213 |
+Une ville vue d'en haut, en crème et or : clair le jour, sombre le soir.
+- **Au centre**, la tour du Zwilling, avec son anneau.
+- **Autour**, la ligne circulaire de la Kette der Stunde.
+- **Plus loin**, les bâtiments des profils, puis les quartiers des modules.
+- **Tout en bas**, la frise du temps.
+- **Dans un coin**, deux boutons discrets : **Ebenen** (les couches qu'on allume et qu'on éteint) et **Blick** (Leitstand, Mein Zwilling, Regler).
+
+### La grammaire du mouvement (la même partout)
+| Ce qu'on voit | Ce que ça veut dire |
 |---|---|
-| **La tour au centre** | Le Zwilling, régulateur de l'entreprise (ch. 1-2) |
-| **L'anneau autour de la tour** | Le Regelkreis : Soll → Σ → Regler → Stellglieder → Unternehmen → Ist, avec le retour par le Beobachter (ch. 2) |
-| **7 pavillons sur l'anneau** | Les 7 organes : les sens, la prévision, les propositions, la simulation, les mains, la mémoire, la voix et le visage (ch. 7) |
-| **La grande ligne circulaire à 7 gares** | La chaîne de l'heure : Beauftragt → Geplant → Bestätigt → Durchgeführt → Nachgewiesen → Freigegeben → Bilanz. Bilanz renvoie à Beauftragt, et la boucle se referme (ch. 3). |
-| **Les heures** | De petites lumières qui circulent de gare en gare. Le flux est épais là où il y a beaucoup d'heures. |
-| **8 signaux de voie, à l'entrée des gares** | Les 8 conditions : Person in Regel, Eingewiesen, Fahrzeug & Fahrer, Fahrt, Unterkunft, Material, Kraftstoff, System. « Une heure n'avance que si toutes ses conditions sont au vert. » (ch. 3) |
-| **Les bâtiments colorés** | Les 15 profils, plus l'employé et le Sakra sur place. Chacun a sa couleur et son quai (ch. 10-11). |
-| **Les lignes entre les bâtiments** | Les trajets des 53 Abläufe, d'étape en étape, de fonction en fonction |
-| **Les trains** | Les dossiers en cours, un train par Ablauf réel (ch. 6) |
-| **Les lumières qui montent** | Les signaux (46) et les perturbations, qui remontent vers la tour (ch. 2, 13) |
-| **Les quartiers autour** | Les 73 modules, rangés par domaine : Planung, Terrain, Abläufe, LN & Projekte, Geld, Ressourcen, Verwaltung, Kommunikation, Zentrale (ch. 6, 9) |
-| **La frise du temps, en bas** | Jetzt, la journée, la semaine passée, le lundi matin (ch. 12, 16) |
+| Une petite lumière dorée qui circule | une heure de sécurisation |
+| Un train sur une ligne | un dossier (un Ablauf en cours) |
+| Une lumière qui monte vers la tour | un fait ou un signal qui arrive au Zwilling |
+| Un éclair bleu en pointillé, venu de dehors | une perturbation |
+| Une carte qui vole de la tour vers un bâtiment | une décision distribuée à un profil |
+| Une main dorée sur un élément | une action faite par le Zwilling lui-même |
+| Une ligne qui s'allume | une propagation |
+| Vert, orange, rouge | au Soll, l'écart approche, écart |
+| Gris | nicht gemessen ou nicht gelesen |
+| Transparence | geschätzt (estimé par le Beobachter) |
+| Pointillé | prévu par le concept, noch nicht programmiert |
+| Pulsation | le goulot |
+
+**Partout :**
+- au survol : le chiffre, sa source et son heure ;
+- au clic : l'écran existant ;
+- clic droit, ou appui long sur téléphone : « Warum? », « Und wenn? » et « Verlauf » (le fil de l'objet).
 
 ---
 
-## 2. Les interactions
+## B. Tout le concept, chapitre par chapitre
 
-### 2.1 Quand un Ablauf est chez un profil
-- Le train **s'arrête au quai du bâtiment** de la fonction qui tient l'étape. Le quai montre combien de trains attendent ici.
-- **Une horloge entoure le train.** Elle se remplit jusqu'à la Frist de l'étape (ch. 4 : « Ersatz bestätigen : 2 heures »).
-  - Vert : dans le délai.
-  - Orange : la Frist approche.
-  - Rouge : la Frist est dépassée. Le train s'arrête et affiche son motif : « wartet auf Person », « wartet auf Fakt », « kein Träger heute ».
-- **Qui tient l'étape :**
-  - la fenêtre du bâtiment est allumée si le titulaire est là ;
-  - s'il est absent, un arc en pointillé envoie le train au bâtiment de sa Vertretung, puis le train revient (ch. 10, règle 11) ;
-  - un titulaire absent sans Vertretung : le quai clignote (ch. 6, « titulaire absent sans Vertretung »).
-- **L'étape est faite** quand le fait qui la ferme arrive. Le train part alors vers le bâtiment de l'étape suivante, sur sa ligne.
-- **La fin d'un Ablauf** émet une lumière (*meldet*). Cette lumière peut faire partir un autre train (*startet*), sur une autre ligne (liens du Netz).
-- **Clic sur le train** → le dossier, dans l'écran Abläufe existant. **Clic sur le quai** → ce que le profil a à faire (Mein Zwilling).
+### Ch. 1 — L'idée
+- **La tour est le Zwilling-régulateur.** Elle respire au rythme du moteur : chaque passage du moteur est une onde.
+- Ce que le ch. 1 annonce est visible d'un coup d'œil :
+  - une seule boucle générale (la ligne circulaire) ;
+  - chaque profil tient un maillon (les bâtiments reliés aux gares) ;
+  - Soll et Ist sans saisie (§ ch. 4) ;
+  - le Zwilling dans chaque module (les quartiers) ;
+  - les briques smart devenues des organes (les pavillons) ;
+  - chaque décision au bon profil (les cartes) ;
+  - un changement qui se propage partout (les lignes qui s'allument) ;
+  - le réglage sur une page (le Blick Regler).
 
-### 2.2 Quand il y a un problème
-Le graphique montre la boucle de régulation du ch. 2, en mouvement :
-1. **La perturbation arrive** : un éclair bleu en pointillé, venu de l'extérieur de l'anneau (Krankmeldung, panne, Nachweis qui expire…).
-2. **Le fait remonte** : une lumière part de l'objet touché (chantier, personne, véhicule) et monte vers la tour, par l'organe des sens.
-3. **La chaîne de l'heure réagit** :
-   - les heures de la Schicht touchée **s'arrêtent** devant le signal de voie de la condition rouge ;
-   - le tronçon devient rouge, avec les heures bloquées ou perdues écrites dessus ;
-   - si c'est la gare la plus faible, **elle pulse** : c'est le goulot, qui commande la priorité de tous (ch. 2-3).
-4. **Σ s'allume sur l'anneau** : l'écart entre Soll et Ist, en vert, orange ou rouge.
-5. **Le régulateur répond** :
-   - le pavillon des propositions s'allume ;
-   - une carte part de la tour vers le bâtiment du profil compétent, selon les règles de distribution du ch. 10 ;
-   - sur ce bâtiment apparaît **« Wartet auf dich »**.
-6. **L'autonomie décide de la suite** (ch. 14) :
-   - niveaux 1 et 2 : la carte attend au bâtiment ;
-   - niveau 3 : la carte attend un « Ja » ;
-   - niveau 4 : le pavillon des mains s'allume, et l'action part toute seule, marquée « Zwilling hat … ».
-7. **La propagation** : au même instant, les lignes vers tous les bâtiments touchés s'allument (ch. 13). Pour une Krankmeldung, ce sont l'Einsatzleitung, la Lohnbuchhaltung, la Fahrgemeinschaft, l'Unterkunft et le LN-Management.
-8. **Le retour au vert** : le fait qui règle le problème remonte, les heures repartent, le rouge s'éteint. L'événement entre dans le pavillon de la mémoire.
-9. **« Warum? »** : un clic sur un point rouge rallume **à rebours** le chemin des causes, jusqu'au premier événement (ch. 5). Exemple : LN en retard ← signature manquante ← Sakra changé ← Krankmeldung de vendredi. Ce chemin est montré là où l'app connaît la cause ; sinon, il est en pointillé.
+### Ch. 2 — Le Regelkreis
+- **L'anneau tourne autour de la tour**, avec 6 stations : Soll → Σ → Regler → Stellglieder → Unternehmen → Ist. Le retour passe par le Beobachter.
+  - **Soll** : le chiffre de l'objectif, avec son origine.
+  - **Σ** : l'écart, en couleur, avec une petite flèche de tendance et sa prévision en pointillé.
+  - **Regler** : la tour.
+  - **Stellglieder** : les 1535 actions, représentées par les mains qui partent vers les bâtiments.
+  - **Unternehmen** : la ville.
+  - **Ist** : ce qui remonte.
+- **Les perturbations** sont des éclairs bleus en pointillé, venus de l'extérieur : Krankmeldung, changement de Sperrpause, panne, Nachweis qui expire.
+- **L'anticipation** est un trait bleu en pointillé, de la perturbation vers le Regler. Exemple : le train Ersatz part **avant** que la Schicht soit à découvert.
+- **Le Beobachter** est un pavillon sur le retour. Les heures qu'il estime sont transparentes jusqu'à la mesure. Exemple : l'enveloppe LV estimée dès le plan confirmé.
+- **Les 4 règles de régulation :**
+  1. *Pas d'objectif sans mesure fraîche* : un Soll dont la mesure est trop vieille a un cadran grisé, avec « Messung zu alt ».
+  2. *Pas d'objectif sans levier* : chaque Soll est relié par un fil à au moins une action. Un Soll sans fil est barré.
+  3. *Le temps mort est mesuré* : sur chaque boucle, un petit sablier donne le délai entre l'événement et sa mesure. Plus il est long, plus le Beobachter est allumé.
+  4. *Le goulot commande* : la gare et la ressource rare (par exemple les Sakra qualifiés) pulsent. Leurs trains passent en premier.
 
-**Le canal d'alarme direct** (ch. 12) : un Arbeitsunfall est un trait rouge qui va droit du chantier au bâtiment de la Geschäftsführung, sans passer par l'anneau.
+### Ch. 3 — La boucle générale
+- **Le Soll général** est écrit en une phrase autour de la ligne circulaire : « Chaque heure commandée est planifiée, confirmée, effectuée, prouvée et validée, dans l'enveloppe du contrat et avec toutes ses conditions en règle. »
+- **Les 7 gares** de la Kette der Stunde. Chaque gare porte :
+  - son nom ;
+  - le profil qui la tient (un fil vers son bâtiment) ;
+  - son module (un fil vers son quartier) ;
+  - son Soll et son Ist.
+  Bilanz renvoie un fil vers Beauftragt : le bilan referme la boucle et corrige la planification suivante (Nachtrag).
+- **Les heures** circulent comme des lumières dorées, de gare en gare. Sur chaque tronçon : la perte, écrite en heures.
+- **Les 8 conditions** sont des signaux de voie, chacun relié au bâtiment de son profil : Person in Regel (Verwaltung), Eingewiesen (QM), Fahrzeug & Fahrer (Fuhrpark), Fahrt (Fahrgemeinschaft), Unterkunft, Material (Materialwirtschaft), Kraftstoff, System (Administrator).
+  - Un signal rouge **arrête les heures** concernées devant lui, avec « n Std. blockiert ».
+  - Exemple : un Nachweis qui expire lundi bloque les heures de cette personne à partir de lundi.
+- **Le Soll descend** : au survol de la tour, des fils fins portent la part du Soll à chaque gare, à chaque signal et à chaque bâtiment.
+- **L'écart remonte** par les mêmes fils, en heures.
+- **Les écarts s'additionnent** : un clic sur l'écart général descend à la gare, puis au projet, au profil et à l'action.
+- **Les effets croisés** : sur une action, des fils fins vers les autres gares (exemple : un remplaçant venu de loin → Unterkunft, enveloppe LV).
+- **Une seule liste de priorités** : sur chaque bâtiment, 3 cartes au plus, rangées par heures débloquées pour toute la chaîne.
+- **Ce qui ne se traduit pas en heures** (Tankbelege vers Lexoffice, droits, qualité des données) garde son unité, dans un petit cadran à part.
 
-### 2.3 Les autres mouvements
-- **Le Soll descend et l'écart remonte** (ch. 3). Au survol de la tour, des fils fins descendent vers chaque gare et chaque bâtiment (leur part du Soll). Les écarts remontent par les mêmes fils.
-- **Le Beobachter** (ch. 2, 4) : une heure seulement estimée est dessinée en transparence, « geschätzt ». Elle devient pleine quand la mesure arrive.
-- **L'anticipation** (ch. 2) : dès la perturbation, le train « Ersatz » part avant que la Schicht soit à découvert.
-- **Un objet relie tout** (ch. 8, Celonis). Un clic sur une Schicht allume en même temps :
-  - sa personne ;
-  - son chantier et sa position LV ;
-  - son véhicule et son logement ;
-  - son LN ;
-  - ses gares et ses signaux de voie.
-- **Les quatre vitesses** (ch. 12) : quatre niveaux de zoom.
-  - Unternehmen : tout le graphique.
-  - Projekt : la ligne d'un chantier.
-  - Profil : un bâtiment, et c'est Mein Zwilling.
-  - Schicht : un convoi d'heures.
-- **Le Regler** (ch. 4, 15) : un clic sur une gare, un signal de voie ou un quai montre au survol son Soll, son origine et sa Frist. Le clic ouvre le Regler existant sur cet élément.
-- **La simulation** (ch. 5, 13) : le pavillon de la simulation ouvre les écrans existants (Szenarien, Vergleich, Durchspielen, Übungswelt).
-- **Au survol de n'importe quel élément** : son chiffre, sa source et son heure. Ce qui n'est pas mesuré est gris, « nicht gemessen ».
+### Ch. 4 — Soll et Ist sans saisie, les Fristen
+- **L'Ist n'est jamais saisi** : chaque Ist porte une pastille de fraîcheur. Une valeur trop vieille est hachurée, jamais affichée comme sûre.
+- **D'où vient le Soll** : au survol, une petite échelle à 6 marches montre son rang :
+  1. Leitung ;
+  2. contrat ;
+  3. échéance ;
+  4. Soll général descendu ;
+  5. historique ;
+  6. valeur de départ.
+  On voit aussi la date et la valeur atteignable.
+- **« Bestätigen / Ersetzen »** ouvre le Regler sur ce Soll.
+- **Le Zwilling propose de resserrer** un Soll tenu 4 semaines : une flèche dorée vers le haut. Un **Soll jamais atteint** porte sa cause principale.
+- **Les Fristen sont des horloges :**
+  - sur l'objectif ;
+  - sur chaque étape d'Ablauf (autour des trains) ;
+  - sur les relances (des petites cloches à 3, 7 et 14 jours) ;
+  - sur l'avance des alertes (une ombre portée devant l'échéance) ;
+  - sur le seuil « veraltet » (un train couvert de poussière).
+- **Les 3 portées** : un anneau de couleur indique quelle Frist s'applique (entreprise, projet ou profil). La plus précise l'emporte.
+- **Les échéances de document** (Nachweis, TÜV) sont des cadenas : on ne peut pas les régler, seulement l'avance de l'alerte.
 
-### 2.4 Le lundi matin, sur la frise du temps (ch. 16)
-Un bouton ▶ sur la frise joue le cas, dans le monde d'exercice qui existe (l'Übungswelt) :
+### Ch. 5 — Les 12 capacités et les 6 gestes
+- **Chaque capacité est une lumière sur la tour**, qui s'allume quand elle travaille :
+  1. Voir ;
+  2. Comprendre ;
+  3. Contrôler le déroulé ;
+  4. Prévoir ;
+  5. Détecter l'anormal ;
+  6. Recommander ;
+  7. Simuler ;
+  8. Optimiser ;
+  9. Agir ;
+  10. Rejouer ;
+  11. Apprendre ;
+  12. Répondre et former.
+  Celles qui sont à construire sont en pointillé (Optimiser, et ce qui reste de Prévoir et de Détecter).
+- **Les 6 gestes**, sur chaque élément :
+  - la **bande Zwilling** : une étiquette au-dessus de l'élément, avec son état, sa prévision et la meilleure action ;
+  - l'**aperçu d'impact** : avant un changement, les éléments touchés s'éclairent ;
+  - le **tri par effet** : les trains d'un quai sont rangés par heures en jeu ;
+  - **« Warum? »** : le chemin des causes se rallume à rebours ;
+  - **« Und wenn? »** : une copie fantôme de la ville se superpose, et le clic ouvre le simulateur existant ;
+  - le **fil de l'objet** : la trace de toute la vie de l'objet, à travers tous les modules.
 
-| Heure | Ce qu'on voit sur le graphique |
+### Ch. 6 — Le Zwilling dans chaque module
+- **Les 9 quartiers** (Planung, Terrain, Abläufe & Koordination, LN & Projekte, Geld, Ressourcen, Verwaltung & Konformität, Kommunikation & Smart, Wochenplan & Zentrale) contiennent les modules.
+- **Chaque module a une petite lumière** qui montre ce que le Zwilling y fait en ce moment, en une phrase reprise du ch. 6. Exemples :
+  - Bestätigung : « 4 Bestätigungen gefährdet » ;
+  - Kraftstoff : « Beleg passt nicht zur Fahrt » ;
+  - Unterkunft : « Bett bezahlt und leer ».
+- **Le terrain (Mitarbeiter-App)** est un quartier à part. Chaque employé y est un point, compté et jamais nommé en démonstration, qui voit sa propre chaîne.
+- Exemple : « Kann nicht mitfahren » fait monter une lumière, et le groupe Fahrgemeinschaft se recompose.
+
+### Ch. 7 — Les organes et les raccordements
+- **Les 7 pavillons sur l'anneau** : les sens, la prévision, les propositions, la simulation, les mains, la mémoire, la voix et le visage.
+- **Chaque pavillon montre ses briques réelles** comme de petites fenêtres. Exemples :
+  - les sens : Kompass, Radar, Sentinelle, Lohn-Prüfassistent, LN-Prüfscore, Plausibilität Kraftstoff, LV-Wächter… ;
+  - les mains : les 18 Aufträge de Josan, les Ketten, les Daueraufträge, les niveaux 0 à 3 du Netz.
+  Une fenêtre s'allume quand sa brique travaille.
+- **Ce qui n'est pas relié est visible :**
+  - les **deux mondes** : la file du navigateur et le Netz du serveur sont deux tours jumelles reliées en pointillé (raccordement 1) ;
+  - les **assistants isolés** sont des pavillons sans fil ;
+  - les **mémoires non lues** sont des fils coupés ;
+  - les **simulateurs** et les **échelles d'autonomie** sont multiples.
+- **Les 7 raccordements** sont 7 ponts entre les pavillons. Un pont est en plein s'il est fait, en pointillé sinon.
+- **Les assistants avant et après** : au survol d'un pavillon, « heute » et « verbunden » côte à côte.
+- **La place de l'IA** : une petite plume près de la voix. Elle ne fait que reformuler, et tout le reste vient des règles.
+
+### Ch. 8 — Ce que Josan reprend des grands groupes
+- **Palantir** : simuler et exécuter passent par le même chemin. La copie fantôme et la vraie ville utilisent les mêmes mains.
+- **Celonis** : un clic sur une Schicht allume tous ses objets (personne, chantier, position LV, LN, heures).
+- **Siemens** : le Beobachter.
+- **Kinaxis** : un changement de plan fait bouger ensemble Unterkunft, Material, Fahrgemeinschaft, Fuhrpark et le projet.
+- **Les centres de contrôle** : 2 ou 3 trains-options, et les Schichten confirmées ne bougent pas. Elles portent un petit cadenas.
+- **o9** : la voix répond avec le graphe.
+- **L'autonomie par type d'action** : le ch. 14.
+
+### Ch. 9 — L'app telle qu'elle est
+- Chaque quartier montre son nombre de lignes : décisions, actions, alertes. Exemples : Planung 180, Terrain 161, Abläufe 215…
+- Les 1535 lignes sont les mains disponibles. Un clic sur un quartier ouvre son catalogue existant.
+- **Ce que l'app ne fait pas** est absent, et c'est voulu. Le seul lien avec Lexoffice est un petit pont en pointillé gardé, « nie automatisch ».
+
+### Ch. 10 — Qui reçoit quoi
+- **Chaque carte qui vole** suit l'une des 11 règles. Au survol, la carte dit sa règle (Fachprofil, betroffen, Lohnbuchhaltung, Geschäftsführung, Teamleiter, Administrator, QM, Arbeitsunfall, Kommunikation, Terrain, Vertretung).
+- **La charge de chaque profil** est la taille de son bâtiment, proportionnelle à ses lignes. Exemples : GF 275, Einsatzleitung 264, Statistiker 22.
+- **Les 76 lignes pour tous les profils du Cockpit** : un anneau commun autour des bâtiments du bureau.
+- **La Vertretung** : quand un titulaire est absent, ses cartes partent en arc vers le bâtiment de sa Vertretung, puis reviennent.
+- **Les 4 mécanismes de distribution** (Kompass, « Josan denkt mit », « Meine Schritte », moteur des Abläufe) sont 4 aiguillages côte à côte. Le moteur unique est en pointillé.
+- Les étapes d'argent sont visibles, protégées par un cadenas de droits.
+
+### Ch. 11 — Les 15 boucles de profil
+- **Chaque bâtiment porte sa boucle** : un petit anneau sur son toit, avec Soll → Ist → écart. Ce sont les valeurs de départ du ch. 11, ou celles que la Leitung a réglées. Exemples :
+  - Einsatzleitung : « 0 Schicht offen », « Plan 2 Tage vorher bestätigt » ;
+  - LN-Management : « LN ≤ 3 Werktage » ;
+  - Kraftstoff : « Beleg ≤ 48 h ».
+- **Ses leviers** sont des boutons sur sa façade (exemple : « Ersatz vorschlagen », « LN versenden »). Un clic ouvre l'action existante.
+- **Où son Ist est mesuré** : un fil vers le module.
+- **Son poids** : l'épaisseur du fil qui relie le bâtiment à sa gare ou à son signal de voie.
+- **Le quai** : les trains de ses Abläufe, rangés par heures en jeu, avec 3 cartes « Wartet auf dich » au plus. « Alles erledigt » brille seulement si c'est vrai.
+- **Les 2 profils du terrain** (Mitarbeiter, Sakra vor Ort) sont deux petits bâtiments dans le quartier Terrain.
+
+### Ch. 12 — Les quatre vitesses, l'apprentissage, l'alarme
+- **4 vitesses = 4 zooms** :
+  - Unternehmen : le mois, toute la ville ;
+  - Projekt : la semaine, la ligne d'un chantier ;
+  - Profil : le jour, un bâtiment ;
+  - Schicht : l'heure, un convoi.
+  Chaque zoom affiche son rythme et son temps mort.
+- **Chaque vitesse fixe le Soll de la vitesse en dessous** : une flèche qui descend d'un zoom à l'autre.
+- **La 5e boucle, lente, qui apprend** : un anneau extérieur très lent. Une fois par mois, il compare les prévisions au réel, corrige les seuils et propose un nouveau Soll général. Ce qui n'est pas programmé est en pointillé.
+- **Le canal d'alarme direct** : un Arbeitsunfall ou un risque de sécurité est un trait rouge qui va droit au bâtiment de la Geschäftsführung, sans passer par l'anneau.
+
+### Ch. 13 — La propagation, simuler avant d'agir
+- **Les 8 événements du ch. 13** allument chacun leurs lignes, au même instant :
+
+| Événement | Bâtiments qui s'allument |
 |---|---|
-| 05:40 | Une lumière part du chantier Ledermuseum : un Sipo se déclare malade dans son app. Elle monte vers la tour. |
-| 05:40 | L'impact s'allume : le convoi de la Schicht devient rouge devant la gare Bestätigt, le wagon LN devient orange à Nachgewiesen, la ligne Fahrgemeinschaft clignote, un lit se libère dans le bâtiment Unterkunft. |
-| 05:41 | Trois trains fantômes apparaissent au quai de l'Einsatzleitung : les trois remplacements. Les Schichten déjà confirmées restent fixes. |
-| 05:43 | Une seule carte arrive à l'Einsatzleitung : l'impact, les options et un bouton. L'option A est choisie. |
-| 05:44 | Toutes les lignes touchées bougent ensemble : le plan, la notification du remplaçant, la Fahrgemeinschaft, l'Unterkunft, le LN, la Lohnbuchhaltung. |
-| 05:52 | La confirmation du remplaçant remonte. Bestätigt redevient verte, et l'événement entre dans la mémoire. |
+| Krankmeldung | Einsatzleitung, Lohnbuchhaltung, Fahrgemeinschaft, Unterkunft, LN-Management |
+| Changement de planning | Unterkunft, Material, Fahrgemeinschaft, Fuhrpark ; le projet recalcule son enveloppe |
+| Neuer Auftrag | Projektmanager, Einsatzleitung, Material, Unterkunft |
+| Baustellenende | Material, Unterkunft, LN-Management, Projektmanager |
+| Aufnahme | Verwaltung, Material (PSA), QM (Einweisung), Lohnbuchhaltung |
+| Nachweis, TÜV ou Führerschein qui expire | Verwaltung ou Fuhrpark ; Einsatzleitung (plus planifiable) |
+| LN refusé au Rücklauf | LN-Management, Sakra, QM, Projektmanager |
+| Arbeitsunfall | GF (alarme directe), Fuhrpark, Verwaltung, Einsatzleitung, QM |
 
-Chaque étape que l'app fait vraiment est jouée. Une étape qu'elle ne fait pas encore est dite, jamais simulée en faisant semblant.
+- **Ce sont les 10 chaînes existantes qui bougent.** Ce qu'elles ne couvrent pas encore est en pointillé.
+- **Simuler avant d'agir** : « Und wenn? » pose une ville fantôme transparente sur la vraie. Deux fantômes peuvent être côte à côte. Le clic « übernehmen » ouvre l'écran existant qui exécute. Le simulateur commun unique est en pointillé.
+
+### Ch. 14 — L'autonomie, action par action
+- **Chaque main porte son niveau**, comme une petite jauge à 5 crans :
+  1. informe ;
+  2. propose ;
+  3. exécute après « Ja » ;
+  4. exécute seule, dans des limites ;
+  5. ajuste ses seuils (en pointillé, n'existe pas encore).
+- **La correspondance avec le Netz** est montrée au survol : 0 Aus, 1 Vorschlagen, 2 Auto mit Einspruch, 3 Auto, et le « Ja » de Josan.
+- **L'historique** qui permet de monter d'un niveau : au survol, les exécutions, les corrections humaines et les erreurs.
+- **Chaque action du Zwilling laisse une trace** dans la mémoire, comme celle d'un collaborateur.
+
+### Ch. 15 — Les trois écrans, la page de réglage
+- **Blick Leitstand** : la caméra se place sur la ligne circulaire.
+  - On voit la chaîne de la semaine et son goulot, les 4 tuiles d'état, et peu d'exceptions, rangées par heures.
+  - Chaque exception a ses profils touchés, ses 2 ou 3 options et son bouton.
+  - Une alerte sans action n'est pas montrée.
+  - Le curseur du temps rejoue une semaine ou montre la prévision.
+- **Blick Mein Zwilling** : la caméra se pose sur un bâtiment. On voit ses objectifs, leur poids et 3 actions au plus.
+- **Blick Regler** : on touche un objectif, et tous les paramètres qui agissent dessus s'allument, avec leur effet rejoué sur 4 semaines (le Durchspielen existant). Les effets croisés sont en pointillé.
+- **La page de réglage** : en zoom Unternehmen, chaque bâtiment montre au survol son titulaire, sa Vertretung, ses objectifs et son niveau d'autonomie. C'est la matrice du ch. 15, dessinée.
+
+### Ch. 16 — Le lundi matin, de bout en bout
+Le bouton ▶ sur la frise le joue dans le monde d'exercice existant (Übungswelt). Rien n'est touché en vrai.
+
+| Heure | Sur le graphique |
+|---|---|
+| 05:40 | Un point du quartier Terrain s'allume : le Sipo se déclare malade pour Ledermuseum. Un éclair de perturbation, puis une lumière qui monte vers la tour. |
+| 05:40 | L'impact : le convoi de la Schicht rougit devant Bestätigt, le wagon LN devient orange à Nachgewiesen, la ligne Fahrgemeinschaft clignote, un lit se libère à l'Unterkunft, la Lohnbuchhaltung reçoit l'absence. |
+| 05:41 | Trois trains fantômes arrivent au quai de l'Einsatzleitung : les remplacements. Les Schichten confirmées gardent leur cadenas. |
+| 05:43 | Une seule carte vole vers l'Einsatzleitung : impact, options, bouton. L'option A est choisie. |
+| 05:44 | Tout bouge ensemble : plan, notification du remplaçant, Fahrgemeinschaft, Unterkunft, LN, Lohnbuchhaltung. |
+| 05:52 | La confirmation du remplaçant monte. Bestätigt redevient verte, l'événement entre dans la mémoire, et la 5e boucle le garde pour les prochaines prévisions. |
+
+### Ch. 17 — Mise en œuvre, base, garde-fous, limites
+- **Les 8 étapes** du ch. 17 sont un chemin autour de la ville. Chaque étape est en plein si elle est faite, en pointillé sinon. Exemples : catalogue = table unique, un seul état, boucle générale mesurée…
+- **La base existante** est solide : les 53 modèles, les 90 briques, la mesure des délais, le rejeu de 4 semaines, les 10 chaînes, le Soll LV Offenbach.
+- **Les garde-fous sont visibles :**
+  - un cadenas sur la paie (visible, jamais simulée) ;
+  - toute action laisse une trace ;
+  - seul ce qui existe dans l'app est mesuré ;
+  - chaque clé a sa fiche.
+- **Les limites** sont des pointillés honnêtes : la traduction en heures, les effets croisés, la prévision, les anomalies et l'optimisation sont « à construire ».
+
+### Annexe — Le catalogue (1535 lignes)
+Au survol d'une main, on voit sa ligne du catalogue :
+- domaine ;
+- module ;
+- écran ;
+- décision ou action ;
+- déclencheur ;
+- qui la reçoit aujourd'hui ;
+- profils cibles ;
+- choix de la propriétaire ou proposition.
 
 ---
 
-## 3. Les règles
-1. **Tout vient de l'existant.** Le graphique ne calcule rien ; il dessine ce que l'app calcule déjà.
-2. **Tout le concept est représenté.** Ce qui est programmé bouge, le reste est en pointillé. Un test vérifie que rien ne manque :
-   - les 7 gares, les 8 conditions, les 7 organes ;
-   - les 17 bâtiments ;
-   - les 53 Abläufe, les 46 signaux, les 10 chaînes, les 73 modules ;
-   - chaque dossier en cours.
-3. **Les chiffres sont justes.** Chaque chiffre est le même que sur son écran d'origine (vérifié par un test). Les 15 corrections passent avant ; un chiffre encore en correction est marqué « wird korrigiert ».
+## C. Les Ebenen (couches qu'on allume et qu'on éteint)
+
+On peut tout montrer, ou alléger l'image. Une couche n'est pas une liste : c'est le même graphique, plus ou moins riche.
+- Kette & Bedingungen
+- Abläufe (trains)
+- Signale & Störungen
+- Verteilung (cartes, Vertretung)
+- Autonomie (mains et jauges)
+- Fristen (horloges)
+- Organe & Raccordements
+- Module (quartiers)
+- Lernen (5e boucle)
+- Umsetzung (ch. 17)
+
+Par défaut, les 4 premières sont allumées.
+
+---
+
+## D. Les règles
+1. **Tout vient de l'existant.** Le graphique dessine ce que l'app calcule déjà. Il ne calcule rien.
+2. **Tout le concept est là.** Un test vérifie, chapitre par chapitre, que chaque élément du concept a sa place : les 7 gares, les 8 conditions, l'anneau et ses 6 stations, les 7 organes et leurs briques, les 7 raccordements, les 12 capacités, les 6 gestes, les 17 bâtiments et leurs boucles, les 11 règles de distribution, les 53 Abläufe, les 46 signaux, les 10 chaînes et les 8 événements, les 9 quartiers et les 73 modules, les 5 niveaux d'autonomie, les 4 vitesses et la 5e boucle, les 3 Blicke, les 8 étapes, les garde-fous et les 1535 lignes.
+3. **Les chiffres sont justes.** Chaque chiffre est égal à son écran d'origine (vérifié par un test). Les 15 corrections passent avant ; ce qui est encore en correction est marqué « wird korrigiert ».
 4. **Un clic, un écran existant.** Rien ne s'exécute dans le graphique.
 5. **La paie est visible, jamais simulée.** Lexoffice n'est jamais automatique.
 6. **Règles de la maison :**
-   - crème et or, Inter, clair et sombre ;
+   - allemand simple, crème et or, Inter, clair et sombre ;
    - pas de px sauf 1px, pas de #000 ;
    - sur téléphone, le même graphique, qu'on agrandit du doigt ;
-   - immobile si l'appareil demande moins de mouvement.
+   - immobile si l'appareil le demande.
 7. **Sans risque :**
-   - onglet « Planspiel » dans Zwilling-Steuerung, clé `concept:planspiel_1215` ; clé éteinte = l'app d'aujourd'hui ;
+   - un onglet « Planspiel », clé `concept:planspiel_1215` ; éteinte = l'app d'aujourd'hui ;
    - aucune migration ;
    - App.jsx et AssistentFrage.jsx ne gagnent aucune ligne.
 
 ---
 
-## 4. Tout le concept du 13.12, dans le graphique
-
-| Chapitre du concept | Où il est dans le graphique |
-|---|---|
-| 1. L'idée | La tour et toute la scène |
-| 2. Le Regelkreis, les 4 règles | L'anneau, Σ, les perturbations, l'anticipation, le Beobachter, le goulot qui pulse |
-| 3. La boucle générale, la chaîne, les conditions | La ligne circulaire à 7 gares, les heures, les 8 signaux de voie, le Soll qui descend, l'écart qui remonte |
-| 4. Soll, Ist, Fristen | Le survol (origine du Soll, fraîcheur de l'Ist), les horloges des trains |
-| 5. 12 capacités, 6 gestes | Les organes, « Warum? », le survol, les clics |
-| 6. Le Zwilling dans chaque module | Les quartiers des 73 modules |
-| 7. Les organes, les raccordements | Les 7 pavillons ; les raccordements en plein ou en pointillé |
-| 8. Les grands groupes | Le clic qui relie tous les objets |
-| 9. 1535 lignes, 73 modules | Les actions derrière chaque clic, les quartiers |
-| 10. Qui reçoit quoi | Les cartes qui volent vers les bâtiments, la Vertretung en arc |
-| 11. Les 15 boucles | Les bâtiments, leurs quais, « Wartet auf dich » |
-| 12. Les 4 vitesses, l'alarme | Les 4 zooms, le trait rouge direct |
-| 13. La propagation | Les lignes qui s'allument ensemble |
-| 14. L'autonomie | La carte qui attend, ou les mains qui agissent |
-| 15. Leitstand, Mein Zwilling, Regler | Le zoom Unternehmen, le zoom Profil, les clics vers le Regler |
-| 16. Le lundi matin | La frise ▶ |
-| 17. Garde-fous, limites | Les règles du §3 ; le pointillé là où c'est « à construire » |
-
----
-
-## 5. Le temps (agents en parallèle)
+## E. Le temps (agents en parallèle, un agent par groupe de chapitres)
 
 | Étape | Ce qui est fait | Temps |
 |---|---|---|
-| Maquette | Le graphique animé avec toutes les interactions du §2 et le lundi matin. Elle utilise les vraies listes de l'app et des chiffres d'exemple. La propriétaire la voit et la corrige. | **2 jours** |
-| Dans l'app | Branché sur ce que l'app calcule déjà : la Kette, les dossiers (trains), les signaux (lumières), les profils et Vertretungen (bâtiments), les organes, l'autonomie. Chaque clic ouvre son écran. | 2 à 3 jours |
-| Vérification et prod | Les tests « tout est là » et « chiffres égaux à leur écran », les captures en clair et en sombre, puis staging, prod et clé, avec le contrôle de paie. | 1 jour |
-| **Total** | | **environ une semaine** |
-
-Le total est plus long que les 3 jours annoncés avant : le graphique montre maintenant **toutes les interactions** du concept, pas seulement les éléments.
+| Maquette | Toute la scène, les 17 chapitres, les Ebenen, les 3 Blicke et le lundi matin, animés, avec les vraies listes et des chiffres d'exemple. La propriétaire la voit et la corrige. | **3 jours** |
+| Dans l'app | Branchée sur l'existant : la Kette, les dossiers, les signaux, les profils et Vertretungen, les organes, l'autonomie, les Fristen, le catalogue, les chaînes, les clés. | 3 à 4 jours |
+| Vérification et prod | Les tests « tout le concept est là » et « chiffres égaux à leur écran », les captures, puis staging, prod et clé, avec le contrôle de paie. | 1 jour |
+| **Total** | | **environ 7 à 8 jours ouvrés** |
