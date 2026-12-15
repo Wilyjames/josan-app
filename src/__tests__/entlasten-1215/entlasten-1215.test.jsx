@@ -28,6 +28,9 @@ const BASIS_SHA = "2cfbe7e8a3";
 // R52 de la correction 8. Sa base devient 429a83a5f6 = 2cfbe7e8a3 + les seules lignes K8/9/12 de ce fichier (git diff
 // 2cfbe7e8a3 429a83a5f6 -- ce fichier : l'import lageRahmen, le cadre du héros, le clic sans écriture).
 const BASIS_FUER = { "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx": "429a83a5f6" };
+// REPRISE K8c (registre Z · E8, 15.12) : la ligne de KetteResteKarte passe en plus la KW du curseur (kw=…), lue seulement
+// sous hotfix:lesbar_1215. Ce complément de ligne est posé sur la copie de base — remplacement exact, présent une seule fois.
+const BASIS_ZUSATZ = { "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx": [["kette={kette} soll={soll} /> : null}{/* AUTO-LN", "kette={kette} soll={soll} kw={kwText(r.fenster ? r.fenster.montag : null, r.fenster ? r.fenster.bis : null)} /> : null}{/* AUTO-LN"]] };
 const PROD = JSON.parse(fs.readFileSync(path.join(HIER, "fixtures/carte-prod-zpkey-plus5.json"), "utf8"));
 for (const k of ["hotfix:machbarkeit_paar_1215", "hotfix:lesbar_1215", "hotfix:regler_messung_1215"]) PROD[k] = "an";
 const AUS_WERTE = [undefined, "aus", "AN", ""];
@@ -48,7 +51,8 @@ const KOPIEN = [];
 let gitOk = true;
 try { for (const x of [BASIS_SHA, ...Object.values(BASIS_FUER)]) execFileSync("git", ["cat-file", "-e", x + "^{commit}"], { cwd: WURZEL, stdio: "ignore" }); } catch { gitOk = false; }
 function basisKopie(rel) {
-  const alt = execFileSync("git", ["show", `${BASIS_FUER[rel] || BASIS_SHA}:${rel}`], { cwd: WURZEL, maxBuffer: 64 * 1024 * 1024 }).toString("utf8");
+  let alt = execFileSync("git", ["show", `${BASIS_FUER[rel] || BASIS_SHA}:${rel}`], { cwd: WURZEL, maxBuffer: 64 * 1024 * 1024 }).toString("utf8");
+  for (const [vor, nach] of BASIS_ZUSATZ[rel] || []) { if (alt.split(vor).length !== 2) throw new Error(`${rel} : complément K8c introuvable ou multiple`); alt = alt.replace(vor, nach); }
   const ext = path.extname(rel);
   const ziel = path.join(WURZEL, path.dirname(rel), `.basis-entlasten-${process.pid}-${path.basename(rel, ext)}${ext}`);
   fs.writeFileSync(ziel, alt);

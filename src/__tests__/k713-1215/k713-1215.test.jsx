@@ -99,8 +99,13 @@ const LAGE_VARIANTEN = { prod: {}, kopfAus: { [KOPF]: "aus" }, lesbar: { [LESBAR
 // REPRISE K8/9/12 (fusion reprise/pose-1215c, 15.12) : sous hotfix:lesbar_1215 (AN en prod), la Lage (fermée, maillons 3 / 4) porte en plus le
 // cadre R52 « Zeitraum … · Basis … · gemessen bis … (Schritt n von 7) » (<small data-lesbar="rahmen">, correction 8). La base
 // devient « 2cfbe7e8a3 + K8/9/12 » : l'empreinte nouvelle ET, cadre retiré, l'empreinte de 2cfbe7e8a3 — seul le cadre diffère.
-const BASIS_LAGE_K8912 = { "lesbar|null": "7e1915c8c42a5619", "lesbar|3": "b716f57bd18f8400", "lesbar|4": "5de10486a302f523" };
+const BASIS_LAGE_K8912 = { "lesbar|null": "7e1915c8c42a5619", "lesbar|3": "b716f57bd18f8400", "lesbar|4": "5de10486a302f523" };   // k8912b @a7490a2172
+const BASIS_LAGE_K8C = { "lesbar|null": "70954c365174d6e5", "lesbar|3": "75f913727f7dd4e3", "lesbar|4": "96c65247d86a1a4d" };   // + E8 (K8c)
 const OHNE_RAHMEN = (s) => s.replace(/<small data-lesbar="rahmen"[^>]*>[^<]*<\/small>/g, "");
+// REPRISE K8c (registre Z · E8, 15.12) : sous lesbar, « Jeder Schritt im Vergleich zum Ziel » compte comme la Kette (g.ist,
+// offen dit à part, KW ; sa feuille PILLE_CSS). Seul ce bloc change en plus du cadre : cadre, bloc et feuille retirés, l'empreinte de k8912b @a7490a2172.
+const OHNE_K8 = (s) => OHNE_RAHMEN(s).replace(/<style>\nhtml \.zkr4-feuer>\.zkr4-feu:has[^<]*<\/style>/g, "").replace(/<div class="zkr4-block zkr4-breit" data-anker="zwilling\.leitstand\.ampel">[\s\S]*?<\/div>/g, "<div data-k8c=\"ampel\"></div>");
+const BASIS_LAGE_K8C_OHNE = { "lesbar|null": "7a191d9bf1a07e78", "lesbar|3": "10aff87f2fa45043", "lesbar|4": "c078eaef374b48ba" };
 
 describe("① R39 · clé AN : la Machbarkeit compte comme la Deckung", () => {
   it("un Kasten 3 × SI contre trois Kästen 1 × SI, une personne SI sûre : −2 des deux côtés, 1 bloc contre 2 ; couverture AN et AUS", async () => {
@@ -263,9 +268,10 @@ describe("④ R51 · AUS : la Lage d'aujourd'hui, à l'octet", () => {
     for (const [nom, extra] of Object.entries(LAGE_VARIANTEN)) for (const offen of [null, 3, 4]) for (const v of AUS_WERTE) {
       const html = await lage(mit({ ...W.PROD, ...extra }, PRUEFEN, v), offen), k = `${nom}|${offen}`;
       if (k in BASIS_LAGE_K8912) {
-        expect(sha(html), `${k} · ${v} (base + K8/9/12)`).toBe(BASIS_LAGE_K8912[k]);
         expect(html).toContain('data-lesbar="rahmen"');
-        expect(sha(OHNE_RAHMEN(html)), `${k} · ${v} (cadre retiré = 2cfbe7e8a3)`).toBe(BASIS_LAGE[k]);
+        expect(sha(html), `${k} · ${v} (base + K8/9/12 + E8)`).toBe(BASIS_LAGE_K8C[k]);
+        expect(html).toContain('data-anker="zwilling.leitstand.ampel"');
+        expect(sha(OHNE_K8(html)), `${k} · ${v} (cadre et bloc E8 retirés = k8912b, empreinte ${BASIS_LAGE_K8912[k]} avant E8)`).toBe(BASIS_LAGE_K8C_OHNE[k]);
       } else expect(sha(html), `${k} · ${v}`).toBe(BASIS_LAGE[k]);
     }
   });

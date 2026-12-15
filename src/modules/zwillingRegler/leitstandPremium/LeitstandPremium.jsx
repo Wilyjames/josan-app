@@ -228,7 +228,7 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
             ) : null}
           </section>
         </div>
-      </div>{ketteResteAn() ? <KetteResteKarte onGehZu={hfTexteAn() ? onGehZu : undefined} daten={daten} faelle={faelle} heute={heute} jetzt={jetzt} kette={kette} soll={soll} /> : null}{/* AUTO-LN #15 #26 #30 #54 #24 : AUS → rien */}
+      </div>{ketteResteAn() ? <KetteResteKarte onGehZu={hfTexteAn() ? onGehZu : undefined} daten={daten} faelle={faelle} heute={heute} jetzt={jetzt} kette={kette} soll={soll} kw={kwText(r.fenster ? r.fenster.montag : null, r.fenster ? r.fenster.bis : null)} /> : null}{/* AUTO-LN #15 #26 #30 #54 #24 : AUS → rien */}
     {leitstandResteAn() ? <PremiumSeite onGehZu={hfTexteAn() ? onGehZu : undefined} daten={daten} heute={heute} von={r.fenster ? r.fenster.montag : ""} wahr={!!daten.wahr} jetzt={jetzt} /> : null}</EntlastenFalte></Huelle>
   );
 }

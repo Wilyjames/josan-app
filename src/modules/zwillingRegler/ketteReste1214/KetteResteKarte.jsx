@@ -11,7 +11,7 @@
 //  (lundi dernier → aujourd'hui), dite en clair au-dessus : jamais présentée comme celle du curseur.
 //  Kit du Leitstand premium (zpl-karte, Teil, Marke), jetons --tbd-*, clair et sombre, 390 à 2560. Aucune donnée de paie.
 // ============================================================
-import { useMemo } from "react"; import { lesbarAn, basisText } from "../../../lib/hotfixLesbar1215.js"; import { hfTexteAn } from "../../../lib/hotfixTexte1214.js"; import { KETTE_CSS, lw, stundenKlar } from "../leitstandPremium/lageHf1214.js"; import { ZeilenKnopf, schrittZiel, lnZiel } from "../premium/kachelHf1214.jsx"; import { rahmenText, letztesGlied } from "../../../lib/lesbarZahlen1215.js";
+import { useMemo } from "react"; import { lesbarAn, basisText } from "../../../lib/hotfixLesbar1215.js"; import { hfTexteAn } from "../../../lib/hotfixTexte1214.js"; import { KETTE_CSS, lw, stundenKlar } from "../leitstandPremium/lageHf1214.js"; import { ZeilenKnopf, schrittZiel, lnZiel } from "../premium/kachelHf1214.jsx"; import { rahmenText, letztesGlied, schrittWieKette, offenText, PILLE_CSS } from "../../../lib/lesbarZahlen1215.js";
 import { tt } from "../../../i18n.js";
 import { GLIEDER, frische, frischeText } from "../stundenKette.js";
 import { ketteAmpel } from "../conceptReste/ampel.js";
@@ -91,7 +91,7 @@ export function WirkungZeilen({ optionen = [] }) {
  * @param p.daten  la lecture du Leitstand ; p.kette / p.soll : sa chaîne et son Soll (période du curseur)
  * @param p.sk     bancs : la lecture de la StundenKette déjà faite (sinon useStundenKetteDaten la fait, comme la StundenKette)
  */
-export default function KetteResteKarte({ daten = null, faelle = [], heute = "", jetzt = new Date(), kette = null, soll = {}, sk = undefined, onGehZu = undefined }) {
+export default function KetteResteKarte({ daten = null, faelle = [], heute = "", jetzt = new Date(), kette = null, soll = {}, sk = undefined, onGehZu = undefined, kw = "" }) {
   useEngpassMelden(kette);   // #24 : le goulot du Soll commande aussi les listes des Abläufe (clé n3:q2_reste_1213 : sinon rien)
   const gelesen = useStundenKetteDaten(heute);
   const skDaten = useMitLnFakten(sk !== undefined ? sk : gelesen.daten);
@@ -106,7 +106,7 @@ export default function KetteResteKarte({ daten = null, faelle = [], heute = "",
   const st = g5 && g5.stufen ? g5.stufen : null;
   return (
     <section className="zpl-karte zkr4" aria-label={tt("Kette der Stunde im Detail")} data-anker="zwilling.leitstand.kette-reste">
-      <style>{KR_CSS}</style>{hfTexteAn() ? <style>{KETTE_CSS}</style> : null}
+      <style>{KR_CSS}</style>{hfTexteAn() ? <style>{KETTE_CSS}</style> : null}{lesbarAn() ? <style>{PILLE_CSS}</style> : null}
       <Teil auge="Kette der Stunde" titel={tt(lw("Ampel, Vertrag, LN-Schritte und Quellen"))}
         rechts={fr.stufe === "veraltet" ? <Marke ton="gefahr-leise" data-anker="zwilling.leitstand.kette-reste.veraltet">{tt("veraltet")}</Marke> : null} />
       <div className="zkr4-raster">
@@ -114,11 +114,11 @@ export default function KetteResteKarte({ daten = null, faelle = [], heute = "",
           <h4>{tt(lw("Glieder gegen Soll"))}</h4>
           {f.gemessen.length ? (
             <ul className="zkr4-feuer" aria-label={tt(lw("Glieder gegen Soll"))}>
-              {f.gemessen.map(({ g, a }) => (
+              {f.gemessen.map(({ g, a: a0 }) => { const a = schrittWieKette(g.nr, a0, kette, soll); return (
                 <li key={g.nr} className="zkr4-feu" data-feu={a.feu} data-glied={g.key} title={tt(FEU_WORT[a.feu])}>
-                  {g.nr}. {tt(g.label)} <b>{pz(a.anteil)}</b>{hfTexteAn() ? <> ({tt(lw("Soll"))} {pz(a.soll)})</> : <> / {tt("Soll")} {pz(a.soll)}</>}{lesbarAn() ? <small data-lesbar="basis"> · {basisText(g.wirksam != null ? g.wirksam : (kette.glieder.find((x) => x.nr === g.nr) || {}).wirksam, kette.glieder[0] ? kette.glieder[0].wirksam : null)}</small> : null}{onGehZu !== undefined && hfTexteAn() ? <ZeilenKnopf ziel={schrittZiel(g, a, onGehZu)} /> : null}
+                  {g.nr}. {tt(g.label)} <b>{pz(a.anteil)}</b>{hfTexteAn() ? <> ({tt(lw("Soll"))} {pz(a.soll)}{a.sollWort ? ` · ${tt(a.sollWort)}` : null})</> : <> / {tt("Soll")} {pz(a.soll)}</>}{lesbarAn() ? <small data-lesbar="basis"> · {basisText(a.ist != null ? a.ist : g.wirksam != null ? g.wirksam : (kette.glieder.find((x) => x.nr === g.nr) || {}).wirksam, kette.glieder[0] ? kette.glieder[0].wirksam : null, kw)}{a.offen ? ` · ${tt(offenText(a))}` : null}</small> : null}{onGehZu !== undefined && hfTexteAn() ? <ZeilenKnopf ziel={schrittZiel(g, a, onGehZu)} /> : null}
                 </li>
-              ))}
+              ); })}
             </ul>
           ) : <p className="zkr4-leise">{tt(lw("Noch kein Glied gegen ein Soll gemessen."))}</p>}
           {f.ungemessen.length ? <p className="zkr4-leise">{tt(lw("Nicht gemessen"))}: {f.ungemessen.map((g) => `${g.nr}. ${tt(g.label)}`).join(", ")}</p> : null}

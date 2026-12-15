@@ -14,6 +14,7 @@
 // ============================================================
 import { lesbarAn, teilweiseText } from "./hotfixLesbar1215.js";
 import { euro } from "./format.js";
+import { feu as feuWie } from "../modules/zwillingRegler/conceptReste/ampel.js";
 
 export { lesbarAn };
 
@@ -112,3 +113,39 @@ export function katalogSatz(v, a) {
   const n = heuteAusgefuehrt(a);
   return n == null ? `${kat}, heute: nicht gelesen` : `${kat}, heute ${n} ausgeführt (laut Protokoll)`;
 }
+
+/**
+ * 8 (R52, registre Z · E8) — « Jeder Schritt im Vergleich zum Ziel » compte comme la Kette der Stunde. La pastille d'un
+ * maillon (ketteAmpel : wirksam / Beauftragt) comptait aussi les heures encore « offen » (pas encore saisies : 280 + 176 =
+ * 456 pour Durchgeführt) quand la Kette, sur la même Lage, ne montre que le prouvé (g.ist : 280, 72, 0). Sous la clé : la
+ * part, le feu et la base suivent g.ist ; les heures offen sont dites à part (« 176 Std. noch nicht erfasst ») ; un Ziel de
+ * 0 % dit d'où il vient (le libellé du Soll : « aus bekannten Fristen », « Startwert des Konzepts »). Sans heure offen et
+ * sans Ziel 0 % : `a` tel quel. AUS (clé éteinte) : `a` tel quel, toujours.
+ * @param nr     le numéro du maillon ; `a` : { anteil, soll, feu } (ketteAmpel) ; `kette` : la chaîne du Leitstand ;
+ * @param soll   { [nr]: { wert, label } } (sollJeGliederVoll)
+ * @returns      { ...a, ist?, offen?, sollWort? }
+ */
+export function schrittWieKette(nr, a, kette, soll) {
+  if (!lesbarAn() || !a) return a;
+  const gl = kette && Array.isArray(kette.glieder) ? kette.glieder : [];
+  const g = gl.find((x) => x && x.nr === nr);
+  const basis = gl[0] && gl[0].gemessen ? gl[0].wirksam : null;
+  const s = soll && soll[nr];
+  const out = { ...a };
+  if (g && g.gemessen && g.offen > 0 && Number.isFinite(g.ist) && basis > 0) {
+    out.anteil = Math.round((g.ist / basis) * 10000) / 10000;
+    out.feu = feuWie(out.anteil, a.soll);
+    out.ist = g.ist; out.offen = g.offen;
+  }
+  if (a.soll === 0 && s && typeof s.label === "string" && s.label) out.sollWort = s.label.startsWith("Aus ") ? `a${s.label.slice(1)}` : s.label;
+  return out.ist == null && !out.sollWort ? a : out;
+}
+/** « 176 Std. noch nicht erfasst » ; rien d'offen : "". */
+export const offenText = (a) => (a && a.offen > 0 ? `${std(a.offen)} noch nicht erfasst` : "");
+/** E8 — la pastille porte sous la clé sa base, sa KW et ses heures offen : elle passe en texte courant (sur plusieurs lignes
+ *  à 390), au lieu d'une rangée flex où chaque mot devenait un élément serré (« Geplan / t »). Rendue seulement sous la clé. */
+export const PILLE_CSS = `
+html .zkr4-feuer>.zkr4-feu:has(>small[data-lesbar="basis"]){display:block;position:relative;padding:var(--tbd-s2) calc(var(--tbd-s3) + 1rem) var(--tbd-s2) var(--tbd-s3);border-radius:var(--tbd-r-l);line-height:1.45;overflow-wrap:normal}
+html .zkr4-feuer>.zkr4-feu:has(>small[data-lesbar="basis"])::before{display:inline-block;margin-right:var(--tbd-s1);vertical-align:.1em}
+html .zkr4-feuer>.zkr4-feu>small[data-lesbar="basis"]{font-size:inherit}
+`;
