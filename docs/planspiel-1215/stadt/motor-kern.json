@@ -2744,6 +2744,286 @@
 "schirm": "Projekte",
 "route": "/projekte",
 "komponente": "src/legacy/App.jsx"
+},
+"ring": {
+"datei": "src/modules/zwillingRegler/q1Konzept/regelschleife.js",
+"funktion": "schleifeSchritt · sollLuecken",
+"schirm": "Lage › Leitstand",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+"rollen": "Geschäftsführung, Administrator (Büro: lesen und üben)"
+},
+"ring.soll": {
+"datei": "src/modules/zwillingRegler/stundenKette.js",
+"funktion": "sollAbleiten · STARTWERTE",
+"schirm": "Zwilling-Steuerung › Ziele",
+"route": "/zwilling_regler",
+"komponente": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+"rollen": "Geschäftsführung, Administrator (Büro: lesen und üben)"
+},
+"ring.sigma": {
+"datei": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js",
+"funktion": "sollLuecken · engpassNachSoll",
+"schirm": "Lage › Leitstand",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+"rollen": "Geschäftsführung, Administrator (Büro: lesen und üben)"
+},
+"ring.regler": {
+"datei": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+"funktion": "ReglerSeite · TABS",
+"schirm": "Zwilling-Steuerung",
+"route": "/zwilling_regler",
+"komponente": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+"rollen": "Geschäftsführung, Administrator (Büro: lesen und üben)"
+},
+"ring.stell": {
+"datei": "src/lib/ketten/eineHand.js",
+"funktion": "HAND_NOETIG_SAMMEL / HAND_NOETIG_ALLEIN",
+"schirm": "Zwilling-Steuerung › Selbstständigkeit",
+"route": "/zwilling_regler",
+"komponente": "src/modules/zwillingRegler/selbst/SelbstWahl.jsx",
+"rollen": "Geschäftsführung, Administrator (Büro: lesen und üben)"
+},
+"ring.unternehmen": {
+"datei": "src/modules/zwillingRegler/leitstand/uebungswelt.js",
+"funktion": "Übungswelt (die Stadt als Regelstrecke)",
+"schirm": "Lage › Leitstand",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+"rollen": "Geschäftsführung, Administrator (Büro: lesen und üben)"
+},
+"ring.ist": {
+"datei": "src/modules/zwillingRegler/stundenKette.js",
+"funktion": "ketteSumme (Messung aus den Modulen)",
+"schirm": "Zwilling-Steuerung › Glieder",
+"route": "/zwilling_regler",
+"komponente": "src/modules/zwillingRegler/components/StundenKette.jsx",
+"rollen": "Geschäftsführung, Administrator (Büro: lesen und üben)"
+},
+"ring.beobachter": {
+"datei": "src/modules/zwillingRegler/q6/beobachter.js",
+"funktion": "beobachterSchaetzen",
+"schirm": "Lage › Leitstand",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/q6/Beobachter.jsx",
+"rollen": "Geschäftsführung, Administrator (Büro: lesen und üben)"
+},
+"hand": {
+"datei": "src/lib/assistent/wissen/vollHandeln.js",
+"funktion": "AUFTRAG_ZEILEN · autonomieVon",
+"schirm": "Zwilling-Steuerung › Selbstständigkeit",
+"route": "/zwilling_regler",
+"komponente": "src/modules/zwillingRegler/selbst/SelbstWahl.jsx",
+"rollen": "Geschäftsführung, Administrator (Büro: lesen und üben)"
+},
+"hand.spur": {
+"datei": "supabase/migrations/20261213120000_zwilling_alle_sinne.sql",
+"funktion": "zwilling_eine_hand_spur",
+"schirm": null,
+"route": null,
+"komponente": null
+},
+"ki.feder": {
+"datei": "src/modules/assistent/ki.js",
+"funktion": "kiAnfrage (nur Umformulierung)",
+"schirm": "Josan-Assistent",
+"route": "/assistent",
+"komponente": "src/modules/assistent/components/AssistentFrage.jsx",
+"rollen": "jedes Profil (Schlüssel smart.ki_knopf)"
+},
+"hand.9c0a071882": {
+"datei": "src/lib/assistent/wissen/vollHandeln.js",
+"funktion": "Katalogzeile 9c0a071882 · Tankbeleg einreichen",
+"schirm": "Josan-Assistent · Auftrag",
+"route": "/assistent",
+"komponente": "src/modules/assistent/components/AuftragKarte.jsx",
+"rollen": "mitarbeiter"
+},
+"hand.9b376beb9c": {
+"datei": "src/lib/assistent/wissen/vollHandeln.js",
+"funktion": "Katalogzeile 9b376beb9c · Antrag vorbereiten: Urlaub / Krankmeldung / Material — abges",
+"schirm": "Josan-Assistent · Auftrag",
+"route": "/assistent",
+"komponente": "src/modules/assistent/components/AuftragKarte.jsx",
+"rollen": "mitarbeiter"
+},
+"hand.599fa6d9fc": {
+"datei": "src/lib/assistent/wissen/vollHandeln.js",
+"funktion": "Katalogzeile 599fa6d9fc · Ersatz suchen (Ersatz-Kette öffnen)",
+"schirm": "Josan-Assistent · Auftrag",
+"route": "/assistent",
+"komponente": "src/modules/assistent/components/AuftragKarte.jsx",
+"rollen": "einsatzleiter"
+},
+"hand.756b7f7980": {
+"datei": "src/lib/assistent/wissen/vollHandeln.js",
+"funktion": "Katalogzeile 756b7f7980 · Wache notieren („sag mir, wenn …“)",
+"schirm": "Josan-Assistent · Auftrag",
+"route": "/assistent",
+"komponente": "src/modules/assistent/components/AuftragKarte.jsx",
+"rollen": "teamleiter"
+},
+"hand.8636d4653c": {
+"datei": "src/lib/assistent/wissen/vollHandeln.js",
+"funktion": "Katalogzeile 8636d4653c · Erinnern / Nachricht senden",
+"schirm": "Josan-Assistent · Auftrag",
+"route": "/assistent",
+"komponente": "src/modules/assistent/components/AuftragKarte.jsx",
+"rollen": "teamleiter"
+},
+"hand.5cea2bb215": {
+"datei": "src/lib/assistent/wissen/vollHandeln.js",
+"funktion": "Katalogzeile 5cea2bb215 · Nach der Verfügbarkeit fragen — „Ja, fragen“",
+"schirm": "Josan-Assistent · Auftrag",
+"route": "/assistent",
+"komponente": "src/modules/assistent/components/AuftragKarte.jsx",
+"rollen": "einsatzleiter"
+},
+"hand.eeff4c629a": {
+"datei": "src/lib/assistent/wissen/vollHandeln.js",
+"funktion": "Katalogzeile eeff4c629a · Vorbereitung anlegen",
+"schirm": "Josan-Assistent · Auftrag",
+"route": "/assistent",
+"komponente": "src/modules/assistent/components/AuftragKarte.jsx",
+"rollen": "lnb"
+},
+"hand.0b90588354": {
+"datei": "src/lib/assistent/wissen/vollHandeln.js",
+"funktion": "AUFTRAG_ZEILEN · monat-pruefen",
+"schirm": null,
+"route": null,
+"komponente": null,
+"lohn": true,
+"hinweis": "Lohn bleibt außen: grau, kein Link."
+},
+"hand.7b889101aa": {
+"datei": "src/lib/assistent/wissen/vollHandeln.js",
+"funktion": "Katalogzeile 7b889101aa · Im Plan schreiben (Person in freie Zeile der Schicht)",
+"schirm": "Josan-Assistent · Auftrag",
+"route": "/assistent",
+"komponente": "src/modules/assistent/components/AuftragKarte.jsx",
+"rollen": "master, einsatzleiter"
+},
+"hand.b1feaac1e1": {
+"datei": "src/lib/assistent/wissen/vollHandeln.js",
+"funktion": "Katalogzeile b1feaac1e1 · Unterkunft entscheiden (vorbereiten)",
+"schirm": "Josan-Assistent · Auftrag",
+"route": "/assistent",
+"komponente": "src/modules/assistent/components/AuftragKarte.jsx",
+"rollen": "unterkunft"
+},
+"hand.95d0a1f080": {
+"datei": "src/lib/assistent/wissen/vollHandeln.js",
+"funktion": "Katalogzeile 95d0a1f080 · Auftrag: „Ja, ausführen“ / „Nein“",
+"schirm": "Josan-Assistent · Auftrag",
+"route": "/assistent",
+"komponente": "src/modules/assistent/components/AuftragKarte.jsx",
+"rollen": "teamleiter"
+},
+"hand.e73f5c47b3": {
+"datei": "src/lib/assistent/wissen/vollHandeln.js",
+"funktion": "Katalogzeile e73f5c47b3 · Neues Projekt anlegen (auch aus Plan-Nummern ohne Projekt üb",
+"schirm": "Josan-Assistent · Auftrag",
+"route": "/assistent",
+"komponente": "src/modules/assistent/components/AuftragKarte.jsx",
+"rollen": "projektmanager"
+},
+"hand.9963932999": {
+"datei": "src/lib/assistent/wissen/vollHandeln.js",
+"funktion": "Katalogzeile 9963932999 · Aufgabe zuweisen (Abteilung, Titel, Priorität, Frist)",
+"schirm": "Josan-Assistent · Auftrag",
+"route": "/assistent",
+"komponente": "src/modules/assistent/components/AuftragKarte.jsx",
+"rollen": "master, teamleiter"
+},
+"hand.0cbe5a38d1": {
+"datei": "src/lib/assistent/wissen/vollHandeln.js",
+"funktion": "Katalogzeile 0cbe5a38d1 · Fahrzeug einem Mitarbeiter zuordnen / entziehen (sofort)",
+"schirm": "Josan-Assistent · Auftrag",
+"route": "/assistent",
+"komponente": "src/modules/assistent/components/AuftragKarte.jsx",
+"rollen": "fuhrpark, material, qm"
+},
+"hand.bdca9bbecc": {
+"datei": "src/lib/assistent/wissen/vollHandeln.js",
+"funktion": "Katalogzeile bdca9bbecc · Fahrt anlegen aus erkanntem Vorschlag",
+"schirm": "Josan-Assistent · Auftrag",
+"route": "/assistent",
+"komponente": "src/modules/assistent/components/AuftragKarte.jsx",
+"rollen": "fahrgemeinschaft"
+},
+"hand.eb9e8e1432": {
+"datei": "src/lib/assistent/dauerauftraege.js",
+"funktion": "Katalogzeile eb9e8e1432 · Vom Server vorbereitet — „Ja, vorbereiten“ / „Nein“",
+"schirm": "Josan-Assistent · Auftrag",
+"route": "/assistent",
+"komponente": "src/modules/assistent/components/VorbereitungenServer.jsx",
+"rollen": "teamleiter"
+},
+"ap.netz": {
+"datei": "src/lib/autopilot/autopilot.js",
+"funktion": "autopilotDarf('netz') · autopilot:netz_1214",
+"schirm": "Zwilling-Steuerung › Selbstständigkeit",
+"route": "/zwilling_regler",
+"komponente": "src/modules/zwillingRegler/selbst/SelbstWahl.jsx",
+"rollen": "Geschäftsführung, Administrator (Büro: lesen und üben)"
+},
+"ap.plan": {
+"datei": "src/lib/autopilot/autopilot.js",
+"funktion": "autopilotDarf('plan') · autopilot:plan_1214",
+"schirm": "Zwilling-Steuerung › Selbstständigkeit",
+"route": "/zwilling_regler",
+"komponente": "src/modules/zwillingRegler/selbst/SelbstWahl.jsx",
+"rollen": "Geschäftsführung, Administrator (Büro: lesen und üben)"
+},
+"ap.terrain": {
+"datei": "src/lib/autopilot/autopilot.js",
+"funktion": "autopilotDarf('terrain') · autopilot:terrain_1214",
+"schirm": "Zwilling-Steuerung › Selbstständigkeit",
+"route": "/zwilling_regler",
+"komponente": "src/modules/zwillingRegler/selbst/SelbstWahl.jsx",
+"rollen": "Geschäftsführung, Administrator (Büro: lesen und üben)"
+},
+"ap.ln": {
+"datei": "src/lib/autopilot/autopilot.js",
+"funktion": "autopilotDarf('ln') · autopilot:ln_1214",
+"schirm": "Zwilling-Steuerung › Selbstständigkeit",
+"route": "/zwilling_regler",
+"komponente": "src/modules/zwillingRegler/selbst/SelbstWahl.jsx",
+"rollen": "Geschäftsführung, Administrator (Büro: lesen und üben)"
+},
+"ap.geld": {
+"datei": "src/lib/autopilot/autopilot.js",
+"funktion": "autopilotDarf('geld') · autopilot:geld_1214",
+"schirm": "Zwilling-Steuerung › Selbstständigkeit",
+"route": "/zwilling_regler",
+"komponente": "src/modules/zwillingRegler/selbst/SelbstWahl.jsx",
+"rollen": "Geschäftsführung, Administrator (Büro: lesen und üben)"
+},
+"ap.res": {
+"datei": "src/lib/autopilot/autopilot.js",
+"funktion": "autopilotDarf('res') · autopilot:res_1214",
+"schirm": "Zwilling-Steuerung › Selbstständigkeit",
+"route": "/zwilling_regler",
+"komponente": "src/modules/zwillingRegler/selbst/SelbstWahl.jsx",
+"rollen": "Geschäftsführung, Administrator (Büro: lesen und üben)"
+},
+"ap.verw": {
+"datei": "src/lib/autopilot/autopilot.js",
+"funktion": "autopilotDarf('verw') · autopilot:verw_1214",
+"schirm": "Zwilling-Steuerung › Selbstständigkeit",
+"route": "/zwilling_regler",
+"komponente": "src/modules/zwillingRegler/selbst/SelbstWahl.jsx",
+"rollen": "Geschäftsführung, Administrator (Büro: lesen und üben)"
+},
+"ap.komm": {
+"datei": "src/lib/autopilot/autopilot.js",
+"funktion": "autopilotDarf('komm') · autopilot:komm_1214",
+"schirm": "Zwilling-Steuerung › Selbstständigkeit",
+"route": "/zwilling_regler",
+"komponente": "src/modules/zwillingRegler/selbst/SelbstWahl.jsx",
+"rollen": "Geschäftsführung, Administrator (Büro: lesen und üben)"
 }
 }
 }
