@@ -23,7 +23,7 @@ import { useSonstigeAntraege } from "../../antraege/hooks.js";
 import { antraegeFuer } from "../../antraege/logic.js";
 import { maPlanbar, funktionenWirksam } from "../../verwaltung/logic.js";
 import { abdeckung4Wochen, kwVon } from "../etape6/vorausblick.js"; import { hfAbdeckungAn } from "../../../lib/hotfixAbdeckung1214.js"; import { medizinAbonnieren, medizinStand } from "../../verwaltung/medizinUrteil.js"; const keinAbo = () => () => {}; const nullTakt = () => 0;
-import { wochenMessen } from "../stundenKette.js";
+import { wochenMessen } from "../stundenKette.js"; import { uhrzeitLesenAn } from "../../../lib/hotfixUhrzeitLesen1215.js"; import UhrzeitOffen from "./UhrzeitOffen1215.jsx";
 import { modulVerhaltenAn } from "./schalter.js";
 import { abdeckungBefund, antrBefund, verhindertBefund, ausfallZellen, ausfallBefund } from "./appZwilling.js";
 import { abwesenheitAm } from "../../einsatzsteuerung/logic.js";
@@ -120,7 +120,7 @@ function PlanAuffaelligInnen({ weeks, week }) {
  *  `heute`, `jetzt`, `waState`, `statusMap`, `fristen` : bancs et scènes du Ablauf (sinon lus). */
 export function PlanZwilling({ an = undefined, week = null, ersatzStart = undefined, heute = undefined, jetzt = undefined, waState = undefined, statusMap = undefined, fristen = undefined, ...p }) {
   if (!ein(an)) return null;
-  return <><PlanInnen {...p} /><AusfallErsatz week={week} antraege={p.antraege} start={ersatzStart} heute={heute} /><PlanAblaufInnen weeks={p.weeks} waehlen={p.waehlen} heute={heute} jetzt={jetzt} waState={waState} statusMap={statusMap} fristen={fristen} /><PlanAuffaelligInnen weeks={p.weeks} week={week} /></>;
+  return <><PlanInnen {...p} />{uhrzeitLesenAn() ? <UhrzeitOffen weeks={p.weeks} waehlen={p.waehlen} heute={heute} /> : null}<AusfallErsatz week={week} antraege={p.antraege} start={ersatzStart} heute={heute} /><PlanAblaufInnen weeks={p.weeks} waehlen={p.waehlen} heute={heute} jetzt={jetzt} waState={waState} statusMap={statusMap} fristen={fristen} /><PlanAuffaelligInnen weeks={p.weeks} week={week} /></>;
 }
 
 // ------------------------------------------------------------------------------------------------
