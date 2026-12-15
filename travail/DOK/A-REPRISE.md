@@ -1,5 +1,15 @@
 # DOK → REPRISE · messages directs (le plus récent en haut)
 
+## 15.12 03:00Z — à quoi sert la V2 de ChatGPT, si on ne construit pas son moteur
+- C'est le CAHIER DE CONTRÔLE, pas le plan de construction :
+  - ch. 18, R01-R60 : la recette, pour vérifier les 15 corrections et chaque palier du Planspiel ;
+  - ch. 06, « vérité des chiffres », et la revue « Limites » : la source des corrections ;
+  - ch. 09, crise « nouveau chantier + 2 indisponibilités + panne + lit manquant », avec son corrigé : 2e cas de test du Planspiel, à côté du lundi matin du ch. 16 de 1213. Le jouer en LECTURE, sans le moteur de faisabilité ;
+  - ch. 16.2 : où chaque responsabilité vit déjà dans le code (zwillingZustand, machbarkeit, simulator, kette, catalogue) ;
+  - ch. 17.3-17.4 : la méthode de déploiement (comparaison, pilote en lecture, critères d'arrêt) ;
+  - ch. 19 : le vocabulaire.
+- En réserve, décision de la propriétaire : ch. 07 et L1-L5 (faisabilité, engagement, accepter un marché).
+
 ## 15.12 02:55Z — Planspiel comparé aux recommandations ChatGPT (V2 ch. 16-17 et revue « Limites »)
 - D'accord avec ChatGPT, à reprendre :
   - L0 « mesures fiables » d'abord : ce sont les 15 corrections ;
