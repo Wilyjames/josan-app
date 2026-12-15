@@ -196,37 +196,8 @@
     line-height: var(--tp-lh-titel);
   }
 
-  /* ---- 3 · KENNZAHLEN-SCHIRM, COCKPIT MÉTIER : tuiles chiffre + libellé alignés ---------- */
-  html[data-tel-premium] body:not(:has(.maapp)) :is([data-anker="lage.cockpit-metier"], [data-anker="auditmappe.kennzahlen"]) .kpis {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr));
-    gap: var(--tp-s3);
-  }
-  html[data-tel-premium] body:not(:has(.maapp)) :is([data-anker="lage.cockpit-metier"], [data-anker="auditmappe.kennzahlen"]) .kpi {
-    display: flex;
-    flex-direction: column;
-    gap: var(--tp-s1);
-    min-width: 0;
-    padding: var(--tp-s3) var(--tp-s4);
-    border: 1px solid var(--tp-linie);
-    border-radius: var(--tp-r);
-    background: var(--tp-flaeche);
-    box-shadow: var(--tp-schatten);
-  }
-  html[data-tel-premium] body:not(:has(.maapp)) :is([data-anker="lage.cockpit-metier"], [data-anker="auditmappe.kennzahlen"]) :is(.kl, .kpi-sub) {
-    font-size: var(--tp-fs-notiz);
-    line-height: var(--tp-lh-notiz);
-    color: var(--tp-leise);
-    font-weight: var(--tp-fw-text);
-    overflow-wrap: anywhere;
-  }
-  html[data-tel-premium] body:not(:has(.maapp)) :is([data-anker="lage.cockpit-metier"], [data-anker="auditmappe.kennzahlen"]) .kv {
-    font-size: var(--tp-fs-zahl);
-    font-weight: var(--tp-fw-titel);
-    line-height: var(--tp-lh-titel);
-    font-variant-numeric: tabular-nums;
-    color: var(--tp-tinte);
-  }
+  /* ---- 3 · KENNZAHLEN-SCHIRM, COCKPIT MÉTIER : les tuiles .kpi/.kpis sont de T1 (tuile en ligne) ; T3 ne garde
+     que le tableau, qui défile dans sa carte au lieu de pousser la page en largeur. */
   html[data-tel-premium] body:not(:has(.maapp)) [data-anker="auditmappe.kennzahlen"] .tbl {
     display: block;
     max-width: 100%;
