@@ -44,6 +44,9 @@
     --tp-kopf-hoehe: 3rem;       /* bandeau du haut compact */
     --tp-fuss-hoehe: 3.5rem;     /* barre du bas compacte (hors zone sûre) */
     --tp-sticky-abstand: calc(var(--tp-kopf-hoehe) + var(--tp-s2)); /* scroll-margin-top des titres */
+    /* place à réserver au-dessus de la barre du bas (.mx-tabbar, .mobbar) : sa hauteur sous la couche (≤ --tp-fuss-hoehe,
+       mesurée au banc t1-chromium) + la zone sûre de l'appareil. Pour poser ce qui flotte (pastille) ou le pied de page. */
+    --tp-fuss-raum: calc(var(--tp-fuss-hoehe) + env(safe-area-inset-bottom, 0rem));
 
     /* — Surfaces : crème clair — */
     --tp-grund: #F6F4EE;         /* fond d'écran */
