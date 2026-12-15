@@ -18,7 +18,7 @@ describe("Geld-Autopilot · Karte", () => {
     expect(geldAutopilotKarte({ an: false })).toBeNull();
     expect(geldAutopilotKarte(null)).toBeNull();
     expect(geldAutopilotKarte({ an: true, allein: true, frist_stunden: 72, heute_automatisch: 3, wartet_auf_dich: 1, demnaechst: 2 })).toEqual({
-      allein: true, erledigt: 3, wartet: 1, demnaechst: 2, liste: [],
+      allein: true, nieAutomatisch: false, erledigt: 3, wartet: 1, demnaechst: 2, liste: [],
       satz: "Tankbelege gehen nach Ankündigung in 3 Tagen automatisch an Lexoffice, wenn niemand Einspruch erhebt.",
     });
     expect(geldAutopilotKarte({ an: true, heute_automatisch: -4, wartet_auf_dich: "x" })).toMatchObject({ erledigt: 0, wartet: 0 });

@@ -1,12 +1,15 @@
 // ============================================================
 //  AUTO-GELD (Z1, 14.12.2026) — « Heute automatisch erledigt » / « Wartet auf dich » pour le domaine Geld,
 //  et la liste « Läuft bald automatisch » : chaque Tankbeleg avec son heure de Freigabe et le bouton d'Einspruch.
+//  20261214160200 (incident 14.12 21:49Z) : serveur « lexoffice_nie_automatisch » → UNE ligne discrète (icône info + la règle),
+//  au style des en-têtes de groupe de l'onglet ; ni compteurs, ni seconde liste (la liste « Bereit zum Senden » de l'onglet suffit).
 //  Monté seulement sous les deux clés (geldAutopilotAn) ; sinon rien. Feuille bornée sous [data-geld-auto="1214"].
 // ============================================================
 import { useCallback, useEffect, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { anzeigeTag, berlinZeit } from "../../../lib/dates.js";
 import { geldAutopilotAn, geldAutopilotLaden, geldLexofficeEinspruch } from "../geldAutopilot1214.js";
+import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
 import "../geld-autopilot-1214.css";
 
 export default function GeldAutopilotKarte({ laden = geldAutopilotLaden, einspruch = geldLexofficeEinspruch, an = geldAutopilotAn() }) {
@@ -33,6 +36,11 @@ export default function GeldAutopilotKarte({ laden = geldAutopilotLaden, einspru
 /** La vue seule (données déjà prêtes, geldAutopilotKarte) — sans lecture. */
 export function GeldAutopilotAnsicht({ k, busy = "", fehler = false, onEinspruch = null }) {
   if (!k) return null;
+  if (k.nieAutomatisch) return (
+    <p className="geld-auto geld-auto-regel" data-geld-auto="1214" data-anker="kraftstoff.geld-autopilot" role="note">
+      <LinienIcon name="info" size={15} /><span>{tt(k.satz)}</span>
+    </p>
+  );
   const liste = k.liste || [];
   return (
     <section className="geld-auto" data-geld-auto="1214" data-anker="kraftstoff.geld-autopilot" aria-label={tt("Geld-Autopilot")}>
