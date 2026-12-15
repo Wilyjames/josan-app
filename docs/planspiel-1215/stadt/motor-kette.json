@@ -1,6 +1,6 @@
 {
  "_was": "Registre de la couche KETTE (Stadt 3D) : id dessiné → moteur réel → écran existant (route + composant). Écrit par la dessinatrice KETTE ; schirm null = noch kein eigenes Fenster.",
- "_stand": "2026-12-15",
+ "_stand": "2026-12-15 · V9",
  "elemente": {
   "g1": {
    "datei": "src/modules/zwillingRegler/kettePremium/wahrheit.js",
@@ -1808,6 +1808,410 @@
    "komponente": "src/modules/zwillingRegler/components/VerteilungRegler.jsx",
    "rollen": "Geschäftsführung, Administrator",
    "schluessel": "zwilling:katalog_ueberall_1213"
+  },
+  "soll.g6": {
+   "datei": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js",
+   "funktion": "REGEL_GLIED · STARTWERTE",
+   "schirm": null,
+   "route": null,
+   "komponente": null,
+   "rollen": "Geschäftsführung, Administrator",
+   "lohn": true,
+   "hinweis": "Lohn bleibt außen: grau, kein Link."
+  },
+  "kette.sollfaden": {
+   "datei": "src/modules/zwillingRegler/leitstand/kette.js",
+   "funktion": "profilSollAusGesamt · q1Konzept.js#verlustBudget",
+   "schirm": "Zwilling-Steuerung › Ziele",
+   "route": "/zwilling_regler",
+   "komponente": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+   "rollen": "Geschäftsführung, Administrator"
+  },
+  "kette.abweichung": {
+   "datei": "src/modules/zwillingRegler/leitstand/kette.js",
+   "funktion": "profilSollAusGesamt (verlust_h)",
+   "schirm": "Zwilling-Steuerung › Ziele",
+   "route": "/zwilling_regler",
+   "komponente": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+   "rollen": "Geschäftsführung, Administrator"
+  },
+  "kreuz.ersatz": {
+   "datei": "—",
+   "funktion": "Konzept Kap. 3 (Querwirkung je Aktion) · noch nicht programmiert",
+   "schirm": null,
+   "route": null,
+   "komponente": null,
+   "rollen": "Geschäftsführung, Administrator"
+  },
+  "kreuz.glieder": {
+   "datei": "src/modules/zwillingRegler/leitstand/lernen.js",
+   "funktion": "querwirkung",
+   "schirm": "Zwilling-Steuerung › Vergleich",
+   "route": "/zwilling_regler",
+   "komponente": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+   "rollen": "Geschäftsführung, Administrator"
+  },
+  "verteilung.geldschritte": {
+   "datei": "src/modules/tagesbericht/components/MeineAblaufSchritte.jsx",
+   "funktion": "Meine Schritte (ohne Lohn- und Geldschritte) · Konzept Kap. 10",
+   "schirm": null,
+   "route": null,
+   "komponente": null,
+   "rollen": "Geschäftsführung, Administrator"
+  },
+  "frist.portee": {
+   "datei": "src/modules/zwillingRegler/leitstand/fristenWirken.js",
+   "funktion": "fristWirkt (portee) · etape7/stand.js#fristSetzen",
+   "schirm": "Zwilling-Steuerung › Fristen",
+   "route": "/zwilling_regler",
+   "komponente": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+   "rollen": "Geschäftsführung, Administrator"
+  },
+  "frist.vorlauf.person_regel": {
+   "datei": "src/modules/zwillingRegler/leitstand/fristenWirken.js",
+   "funktion": "Q1_FRISTEN · vorwarnung nachweis",
+   "schirm": "Zwilling-Steuerung › Fristen",
+   "route": "/zwilling_regler",
+   "komponente": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+   "rollen": "Geschäftsführung, Administrator"
+  },
+  "frist.vorlauf.fahrzeug": {
+   "datei": "src/modules/zwillingRegler/leitstand/fristenWirken.js",
+   "funktion": "F2B_FRISTEN · TÜV / Führerschein",
+   "schirm": "Zwilling-Steuerung › Fristen",
+   "route": "/zwilling_regler",
+   "komponente": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+   "rollen": "Geschäftsführung, Administrator"
+  },
+  "frist.schritt": {
+   "datei": "src/modules/zwillingRegler/leitstand/fristenWirken.js",
+   "funktion": "FRISTEN_KATALOG · schritt",
+   "schirm": "Zwilling-Steuerung › Fristen",
+   "route": "/zwilling_regler",
+   "komponente": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+   "rollen": "Geschäftsführung, Administrator"
+  },
+  "frist.relance": {
+   "datei": "src/modules/zwillingRegler/leitstand/fristenWirken.js",
+   "funktion": "F2B_FRISTEN · relance",
+   "schirm": "Zwilling-Steuerung › Fristen",
+   "route": "/zwilling_regler",
+   "komponente": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+   "rollen": "Geschäftsführung, Administrator"
+  },
+  "kette.veraltet": {
+   "datei": "src/lib/ketten/veraltet.js",
+   "funktion": "veraltete Ketten (nur lesen)",
+   "schirm": "LN-Postfach",
+   "route": "/postfach",
+   "komponente": null,
+   "rollen": "LN-Management"
+  },
+  "kette.konzept": {
+   "datei": "—",
+   "funktion": "Konzept Kap. 13 · ohne ketteDefinition",
+   "schirm": null,
+   "route": null,
+   "komponente": null,
+   "rollen": "Geschäftsführung, Administrator"
+  },
+  "kette.sammelja": {
+   "datei": "src/lib/ketten/kette.js",
+   "funktion": "SAMMEL_JA_ERLAUBT = false",
+   "schirm": null,
+   "route": null,
+   "komponente": null,
+   "rollen": "Geschäftsführung, Administrator"
+  },
+  "kette.mauer": {
+   "datei": "src/lib/ketten/abwesenheit.js",
+   "funktion": "lohnFolgeDerAbwesenheit",
+   "schirm": "Wochenplan › Ersatz vorbereiten",
+   "route": "/plan",
+   "komponente": "src/modules/ketten/components/ErsatzKetteHost.jsx",
+   "rollen": "Einsatzleitung"
+  },
+  "kette.weiche": {
+   "datei": "src/lib/ketten/ersatzAbgelehnt.js",
+   "funktion": "nächster Kandidat",
+   "schirm": "Wochenplan › Ersatz vorbereiten",
+   "route": "/plan",
+   "komponente": "src/modules/ketten/components/ErsatzAbgelehnt.jsx",
+   "rollen": "Einsatzleitung"
+  },
+  "schicht": {
+   "datei": "src/modules/zwillingRegler/stundenKette.js",
+   "funktion": "wocheMessen",
+   "schirm": "Wochenplan",
+   "route": "/plan",
+   "komponente": "src/App.jsx",
+   "rollen": "Einsatzleitung"
+  },
+  "fakt.trifft": {
+   "datei": "src/modules/zwillingRegler/stundenKette.js",
+   "funktion": "faktTrifft",
+   "schirm": "Lage › Leitstand › Bedingungen",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "Geschäftsführung, Administrator"
+  },
+  "wochenplan.zwilling": {
+   "datei": "src/App.jsx",
+   "funktion": "zwillingFertig · schichtAenderungNotif",
+   "schirm": "Wochenplan",
+   "route": "/plan",
+   "komponente": "src/App.jsx",
+   "rollen": "Einsatzleitung"
+  },
+  "g5.lnfakten": {
+   "datei": "src/modules/zwillingRegler/kettePremium/lnFakten.js",
+   "funktion": "lnFakten",
+   "schirm": "LN-Postfach",
+   "route": "/postfach",
+   "komponente": null,
+   "rollen": "LN-Management"
+  },
+  "bilanz.schluss": {
+   "datei": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js",
+   "funktion": "bilanzSchluss",
+   "schirm": "Zwilling-Steuerung › Glieder",
+   "route": "/zwilling_regler",
+   "komponente": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+   "rollen": "Geschäftsführung, Administrator"
+  },
+  "bilanz.korrektur": {
+   "datei": "—",
+   "funktion": "Konzept (nur angezeigt) · noch nicht programmiert",
+   "schirm": null,
+   "route": null,
+   "komponente": null,
+   "rollen": "Geschäftsführung, Administrator"
+  },
+  "ma.band": {
+   "datei": "src/modules/zwillingRegler/raccord7/MaZwilling.jsx",
+   "funktion": "MaZwilling (Band „Heute“)",
+   "schirm": "Mitarbeiter-App › Heute",
+   "route": null,
+   "komponente": "src/modules/zwillingRegler/raccord7/MaZwilling.jsx",
+   "rollen": "Mitarbeiter (selbst)"
+  },
+  "karte.chefin": {
+   "datei": "src/modules/zwillingRegler/etape4/profilRegelkreis.js",
+   "funktion": "aktionen.slice(0, 3) · alleWahr",
+   "schirm": "Mein Zwilling",
+   "route": "/mein_zwilling",
+   "komponente": "src/modules/tagesbericht/components/MeinZwilling.jsx",
+   "rollen": "jedes Profil"
+  },
+  "karte.teamleiter": {
+   "datei": "src/modules/zwillingRegler/etape4/profilRegelkreis.js",
+   "funktion": "aktionen.slice(0, 3) · alleWahr",
+   "schirm": "Mein Zwilling",
+   "route": "/mein_zwilling",
+   "komponente": "src/modules/tagesbericht/components/MeinZwilling.jsx",
+   "rollen": "jedes Profil"
+  },
+  "karte.master": {
+   "datei": "src/modules/zwillingRegler/etape4/profilRegelkreis.js",
+   "funktion": "aktionen.slice(0, 3) · alleWahr",
+   "schirm": "Mein Zwilling",
+   "route": "/mein_zwilling",
+   "komponente": "src/modules/tagesbericht/components/MeinZwilling.jsx",
+   "rollen": "jedes Profil"
+  },
+  "karte.einsatzleiter": {
+   "datei": "src/modules/zwillingRegler/etape4/profilRegelkreis.js",
+   "funktion": "aktionen.slice(0, 3) · alleWahr",
+   "schirm": "Mein Zwilling",
+   "route": "/mein_zwilling",
+   "komponente": "src/modules/tagesbericht/components/MeinZwilling.jsx",
+   "rollen": "jedes Profil"
+  },
+  "karte.verwaltung": {
+   "datei": "src/modules/zwillingRegler/etape4/profilRegelkreis.js",
+   "funktion": "aktionen.slice(0, 3) · alleWahr",
+   "schirm": "Mein Zwilling",
+   "route": "/mein_zwilling",
+   "komponente": "src/modules/tagesbericht/components/MeinZwilling.jsx",
+   "rollen": "jedes Profil"
+  },
+  "karte.lnb": {
+   "datei": "src/modules/zwillingRegler/etape4/profilRegelkreis.js",
+   "funktion": "aktionen.slice(0, 3) · alleWahr",
+   "schirm": "Mein Zwilling",
+   "route": "/mein_zwilling",
+   "komponente": "src/modules/tagesbericht/components/MeinZwilling.jsx",
+   "rollen": "jedes Profil"
+  },
+  "karte.projektmanager": {
+   "datei": "src/modules/zwillingRegler/etape4/profilRegelkreis.js",
+   "funktion": "aktionen.slice(0, 3) · alleWahr",
+   "schirm": "Mein Zwilling",
+   "route": "/mein_zwilling",
+   "komponente": "src/modules/tagesbericht/components/MeinZwilling.jsx",
+   "rollen": "jedes Profil"
+  },
+  "karte.kraftstoff": {
+   "datei": "src/modules/zwillingRegler/etape4/profilRegelkreis.js",
+   "funktion": "aktionen.slice(0, 3) · alleWahr",
+   "schirm": "Mein Zwilling",
+   "route": "/mein_zwilling",
+   "komponente": "src/modules/tagesbericht/components/MeinZwilling.jsx",
+   "rollen": "jedes Profil"
+  },
+  "karte.fuhrpark": {
+   "datei": "src/modules/zwillingRegler/etape4/profilRegelkreis.js",
+   "funktion": "aktionen.slice(0, 3) · alleWahr",
+   "schirm": "Mein Zwilling",
+   "route": "/mein_zwilling",
+   "komponente": "src/modules/tagesbericht/components/MeinZwilling.jsx",
+   "rollen": "jedes Profil"
+  },
+  "karte.material": {
+   "datei": "src/modules/zwillingRegler/etape4/profilRegelkreis.js",
+   "funktion": "aktionen.slice(0, 3) · alleWahr",
+   "schirm": "Mein Zwilling",
+   "route": "/mein_zwilling",
+   "komponente": "src/modules/tagesbericht/components/MeinZwilling.jsx",
+   "rollen": "jedes Profil"
+  },
+  "karte.unterkunft": {
+   "datei": "src/modules/zwillingRegler/etape4/profilRegelkreis.js",
+   "funktion": "aktionen.slice(0, 3) · alleWahr",
+   "schirm": "Mein Zwilling",
+   "route": "/mein_zwilling",
+   "komponente": "src/modules/tagesbericht/components/MeinZwilling.jsx",
+   "rollen": "jedes Profil"
+  },
+  "karte.fahrgemeinschaft": {
+   "datei": "src/modules/zwillingRegler/etape4/profilRegelkreis.js",
+   "funktion": "aktionen.slice(0, 3) · alleWahr",
+   "schirm": "Mein Zwilling",
+   "route": "/mein_zwilling",
+   "komponente": "src/modules/tagesbericht/components/MeinZwilling.jsx",
+   "rollen": "jedes Profil"
+  },
+  "karte.qm": {
+   "datei": "src/modules/zwillingRegler/etape4/profilRegelkreis.js",
+   "funktion": "aktionen.slice(0, 3) · alleWahr",
+   "schirm": "Mein Zwilling",
+   "route": "/mein_zwilling",
+   "komponente": "src/modules/tagesbericht/components/MeinZwilling.jsx",
+   "rollen": "jedes Profil"
+  },
+  "karte.statistiker": {
+   "datei": "src/modules/zwillingRegler/etape4/profilRegelkreis.js",
+   "funktion": "aktionen.slice(0, 3) · alleWahr",
+   "schirm": "Mein Zwilling",
+   "route": "/mein_zwilling",
+   "komponente": "src/modules/tagesbericht/components/MeinZwilling.jsx",
+   "rollen": "jedes Profil"
+  },
+  "gewicht.kraftstoff": {
+   "datei": "src/modules/zwillingRegler/leitstand/kette.js",
+   "funktion": "profilSollAusGesamt · gewicht",
+   "schirm": "Mein Zwilling",
+   "route": "/mein_zwilling",
+   "komponente": "src/modules/zwillingRegler/raccord7/ZwillingAccueil.jsx",
+   "rollen": "jedes Profil"
+  },
+  "gewicht.fuhrpark": {
+   "datei": "src/modules/zwillingRegler/leitstand/kette.js",
+   "funktion": "profilSollAusGesamt · gewicht",
+   "schirm": "Mein Zwilling",
+   "route": "/mein_zwilling",
+   "komponente": "src/modules/zwillingRegler/raccord7/ZwillingAccueil.jsx",
+   "rollen": "jedes Profil"
+  },
+  "gewicht.verwaltung": {
+   "datei": "src/modules/zwillingRegler/leitstand/kette.js",
+   "funktion": "profilSollAusGesamt · gewicht",
+   "schirm": "Mein Zwilling",
+   "route": "/mein_zwilling",
+   "komponente": "src/modules/zwillingRegler/raccord7/ZwillingAccueil.jsx",
+   "rollen": "jedes Profil"
+  },
+  "gewicht.qm": {
+   "datei": "src/modules/zwillingRegler/leitstand/kette.js",
+   "funktion": "profilSollAusGesamt · gewicht",
+   "schirm": "Mein Zwilling",
+   "route": "/mein_zwilling",
+   "komponente": "src/modules/zwillingRegler/raccord7/ZwillingAccueil.jsx",
+   "rollen": "jedes Profil"
+  },
+  "gewicht.master": {
+   "datei": "src/modules/zwillingRegler/leitstand/kette.js",
+   "funktion": "profilSollAusGesamt · gewicht",
+   "schirm": "Mein Zwilling",
+   "route": "/mein_zwilling",
+   "komponente": "src/modules/zwillingRegler/raccord7/ZwillingAccueil.jsx",
+   "rollen": "jedes Profil"
+  },
+  "gewicht.projektmanager": {
+   "datei": "src/modules/zwillingRegler/leitstand/kette.js",
+   "funktion": "profilSollAusGesamt · gewicht",
+   "schirm": "Mein Zwilling",
+   "route": "/mein_zwilling",
+   "komponente": "src/modules/zwillingRegler/raccord7/ZwillingAccueil.jsx",
+   "rollen": "jedes Profil"
+  },
+  "gewicht.fahrgemeinschaft": {
+   "datei": "src/modules/zwillingRegler/leitstand/kette.js",
+   "funktion": "profilSollAusGesamt · gewicht",
+   "schirm": "Mein Zwilling",
+   "route": "/mein_zwilling",
+   "komponente": "src/modules/zwillingRegler/raccord7/ZwillingAccueil.jsx",
+   "rollen": "jedes Profil"
+  },
+  "gewicht.statistiker": {
+   "datei": "src/modules/zwillingRegler/leitstand/kette.js",
+   "funktion": "profilSollAusGesamt · gewicht",
+   "schirm": "Mein Zwilling",
+   "route": "/mein_zwilling",
+   "komponente": "src/modules/zwillingRegler/raccord7/ZwillingAccueil.jsx",
+   "rollen": "jedes Profil"
+  },
+  "gewicht.lnb": {
+   "datei": "src/modules/zwillingRegler/leitstand/kette.js",
+   "funktion": "profilSollAusGesamt · gewicht",
+   "schirm": "Mein Zwilling",
+   "route": "/mein_zwilling",
+   "komponente": "src/modules/zwillingRegler/raccord7/ZwillingAccueil.jsx",
+   "rollen": "jedes Profil"
+  },
+  "gewicht.material": {
+   "datei": "src/modules/zwillingRegler/leitstand/kette.js",
+   "funktion": "profilSollAusGesamt · gewicht",
+   "schirm": "Mein Zwilling",
+   "route": "/mein_zwilling",
+   "komponente": "src/modules/zwillingRegler/raccord7/ZwillingAccueil.jsx",
+   "rollen": "jedes Profil"
+  },
+  "gewicht.unterkunft": {
+   "datei": "src/modules/zwillingRegler/leitstand/kette.js",
+   "funktion": "profilSollAusGesamt · gewicht",
+   "schirm": "Mein Zwilling",
+   "route": "/mein_zwilling",
+   "komponente": "src/modules/zwillingRegler/raccord7/ZwillingAccueil.jsx",
+   "rollen": "jedes Profil"
+  },
+  "gewicht.einsatzleiter": {
+   "datei": "src/modules/zwillingRegler/leitstand/kette.js",
+   "funktion": "profilSollAusGesamt · gewicht",
+   "schirm": "Mein Zwilling",
+   "route": "/mein_zwilling",
+   "komponente": "src/modules/zwillingRegler/raccord7/ZwillingAccueil.jsx",
+   "rollen": "jedes Profil"
+  },
+  "gewicht.lohn": {
+   "datei": "src/modules/zwillingRegler/leitstand/kette.js",
+   "funktion": "profilSollAusGesamt · gewicht",
+   "schirm": null,
+   "route": null,
+   "komponente": null,
+   "rollen": "Geschäftsführung, Administrator",
+   "lohn": true,
+   "hinweis": "Lohn bleibt außen: grau, kein Link."
   }
  }
 }
