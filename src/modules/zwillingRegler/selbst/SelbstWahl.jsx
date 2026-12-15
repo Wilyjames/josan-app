@@ -7,7 +7,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { ZpStil } from "../premium/Teile.jsx";
-import { selbstAn, selbstPorten, SELBST_STUFEN, SELBST_BEREICHE, SELBST_TEXT as T, vorschauSatz, selbstSchalterListe } from "./selbst.js"; import { stufe5An } from "../stufe5/stand.js"; import { lesbarAn, AUTONOMIE_WORT } from "../../../lib/hotfixLesbar1215.js";
+import { selbstAn, selbstPorten, SELBST_STUFEN, SELBST_BEREICHE, SELBST_TEXT as T, vorschauSatz, selbstSchalterListe } from "./selbst.js"; import { stufe5An } from "../stufe5/stand.js"; import { lesbarAn, AUTONOMIE_WORT } from "../../../lib/hotfixLesbar1215.js"; import { katalogSatz } from "../../../lib/lesbarZahlen1215.js";
 // Les inscriptions des fenêtres (convention de l'interface AUTO-1214) : chaque fenêtre pose src/modules/<module>/autopilot*/selbst.js,
 // qui appelle selbstSchalterRegistrieren(...) à son chargement. Chargées ici une fois, avec la page (aucune autre lecture).
 import.meta.glob("../../*/autopilot*/selbst.js", { eager: true });
@@ -78,7 +78,7 @@ function Zusatz({ s, darf, sagen }) {
 }
 
 /** @param {{ porten?: object, start?: object, nurLesen?: boolean, melden?: Function }} props */
-export default function SelbstWahl({ porten = null, start = null, nurLesen = false, melden = null } = {}) {
+export default function SelbstWahl({ porten = null, start = null, nurLesen = false, melden = null, heuteStart = undefined } = {}) {
   const an = selbstAn();
   const [P] = useState(() => porten || selbstPorten());
   const [d, setD] = useState(start);
@@ -86,14 +86,14 @@ export default function SelbstWahl({ porten = null, start = null, nurLesen = fal
   const [offen, setOffen] = useState(false);
   const [bWahl, setBWahl] = useState({});
   const [laeuft, setLaeuft] = useState(false);
-  const [meldung, setMeldung] = useState(null);
+  const [meldung, setMeldung] = useState(null); const [heuteA, setHeuteA] = useState(heuteStart);   // hotfix:lesbar_1215 (K12) : la trace du jour ; undefined = pas encore lue
   const holen = useCallback(async () => { const r = await P.lesen(); setD(r); return r; }, [P]);
   useEffect(() => {
     if (!an || start) return undefined;
     let lebt = true;
     Promise.resolve(P.lesen()).then((r) => { if (lebt) setD(r); }, () => { if (lebt) setD({ fehler: true, code: "" }); });
     return () => { lebt = false; };
-  }, [an, start, P]);
+  }, [an, start, P]); useEffect(() => { if (!an || !lesbarAn() || heuteStart !== undefined || typeof P.heute !== "function") return undefined; let lebt = true; Promise.resolve(P.heute()).then((r) => { if (lebt) setHeuteA(r); }, () => { if (lebt) setHeuteA(null); }); return () => { lebt = false; }; }, [an, heuteStart, P]);
   if (!an || !d || d.fehler) return null;   // AUS, pas encore lu, ou refus (55000) : rien — la page d'hier
   const darf = d.darf === true && !nurLesen;
   const gewaehlt = wahl == null ? d.global : wahl;
@@ -129,7 +129,7 @@ export default function SelbstWahl({ porten = null, start = null, nurLesen = fal
         <p className="zsw-satz">{tt(T.satz)}</p>
       </div>
       <Wahl wert={gewaehlt} setzen={(n) => setWahl(n)} darf={darf} laeuft={laeuft} />
-      {vorschau ? <p className="zsw-vorschau" data-anker="zwilling.selbststaendigkeit.vorschau">{tt(vorschauSatz(vorschau))}{lesbarAn() ? <><br /><small data-lesbar="eingestellt">{tt(AUTONOMIE_WORT.hinweis)}</small></> : null}</p> : null}
+      {vorschau ? <p className="zsw-vorschau" data-anker="zwilling.selbststaendigkeit.vorschau">{tt(vorschauSatz(vorschau))}{lesbarAn() && katalogSatz(vorschau, heuteA) ? <><br /><small data-lesbar="katalog">{katalogSatz(vorschau, heuteA)}</small></> : null}{lesbarAn() ? <><br /><small data-lesbar="eingestellt">{tt(AUTONOMIE_WORT.hinweis)}</small></> : null}</p> : null}
       <div className="zsw-reihe">
         {darf ? <button type="button" className="zsw-ja" disabled={laeuft || gewaehlt === d.global} title={gewaehlt === d.global ? tt("Diese Stufe gilt schon.") : ""} onClick={ja}>{tt(T.ja)}</button>
           : <span className="zsw-leise">{tt(T.nurGf)}</span>}

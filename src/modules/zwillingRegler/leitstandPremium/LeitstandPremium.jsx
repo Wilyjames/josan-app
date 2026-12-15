@@ -24,7 +24,7 @@ import { Zp, ZpStatus, ZpAktion } from "../premium/Teile.jsx";
 import { NF, std, anteil } from "../premium/zahlen.js";
 import { hotfixAnzeigeAn, satzEnde, zrHotfix, zeitraumHotfix, vorwocheZu, vorwocheSatz } from "../../../lib/hotfixAnzeige1214.js"; import { LEITSTAND_CSS } from "./stil.js";   // HOTFIX 14.12 ④
 import { leitstandRechnen, heldSatz } from "./modell.js";
-import { q6An } from "../q6/schalter.js"; import { lesbarAn, basisText, kwText, beauftragtQuelle } from "../../../lib/hotfixLesbar1215.js"; import { gewichtBasis } from "./lesbarHf1215.js";   // HOTFIX 15.12 hotfix:lesbar_1215 (AUS : rien)
+import { q6An } from "../q6/schalter.js"; import { lesbarAn, basisText, kwText, beauftragtQuelle } from "../../../lib/hotfixLesbar1215.js"; import { gewichtBasis } from "./lesbarHf1215.js"; import { lageRahmen } from "../../../lib/lesbarZahlen1215.js";   // HOTFIX 15.12 hotfix:lesbar_1215 (AUS : rien)
 import { faktenPrognose } from "../q6/prognose.js"; import { leitstandSchnellAn } from "../leitstand/schnell.js"; /* HOTFIX 14.12 hotfix:leitstand_schnell_1214 (AUS : rien) */
 import { FaktenPrognoseKarte } from "../q6/FaktenPrognose.jsx";
 import { BilanzSchluss } from "../q1Konzept/BilanzSchluss.jsx";   // Q1 #33
@@ -133,7 +133,7 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
             : h.art === "offen" ? tt("Bisher kein Verlust festgestellt — ein Teil ist noch nicht erfasst.") : tt("Noch keine beauftragte Stunde gemessen.")}
         text={<>{tt(ZR.satz)} {basis != null ? <>{tt("Von")} <b>{std(basis)}</b> {tt("beauftragt")} {h.luecke > 0 ? <>{tt("erreichen")} <b>{std(h.luecke)}</b> {tt("das Ende der Kette nicht")}{h.offen > 0 ? <>; <b>{std(h.offen)}</b> {tt("sind noch nicht erfasst")}</> : null}.</> : h.offen > 0 ? <>{tt("sind")} <b>{std(h.offen)}</b> {tt("noch nicht erfasst — sie zählen weder als Verlust noch als angekommen.")}</> : tt("erreichen alle das Ende der Kette.")}</> : null}</>}
         zahl={h.anteil == null ? null : anteil(h.anteil)} zahlText={h.offen > 0 ? tt("nachgewiesen am Ende der Kette") : tt("bis zum Ende der Kette")}
-        zahlFuss={lesbarAn() && h.anteil != null ? [basisText(h.anteil * basis, basis, kwText(r.fenster ? r.fenster.montag : null)), `${tt("Stand")} ${tt(frischeText(f))}`].filter(Boolean).join(" · ") : `${tt("Stand")} ${tt(frischeText(f))}`} fussTon={f.stufe === "veraltet" ? "gefahr" : null}
+        zahlFuss={lesbarAn() && h.anteil != null ? <>{[basisText(h.anteil * basis, basis, kwText(r.fenster ? r.fenster.montag : null)), `${tt("Stand")} ${tt(frischeText(f))}`].filter(Boolean).join(" · ")}{lageRahmen(r, basis) ? <><br /><small data-lesbar="rahmen">{lageRahmen(r, basis)}</small></> : null}</> : `${tt("Stand")} ${tt(frischeText(f))}`} fussTon={f.stufe === "veraltet" ? "gefahr" : null}
         chips={q6An() ? <Zeitregler wert={zeitraum} heute={heute} zu={vorwocheZu(zeitraum, heute)} setzen={(k) => { setZeitraum(k); setOffen(null); }} />   /* Q6 15.6 : le curseur libre */
           : <Filter label="Zeitraum" wert={zeitraum} setzen={(k) => { setZeitraum(k); setOffen(null); }} optionen={ZEITRAEUME.map((z) => [z.key, z.label])} />} /><WocheNachspielen zeitraum={zeitraum} heute={heute} daten={daten} kette={kette} zu={vorwocheZu(zeitraum, heute)} waehlen={(k) => { setZeitraum(k); setOffen(null); }} />{kopf ? <KetteKopf kette={kette} soll={soll} basis={basis} offen={offen} setOffen={setOffen} detail={gliedAuf} /> : null}
 

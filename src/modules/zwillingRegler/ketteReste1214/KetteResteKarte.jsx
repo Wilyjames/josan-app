@@ -11,7 +11,7 @@
 //  (lundi dernier → aujourd'hui), dite en clair au-dessus : jamais présentée comme celle du curseur.
 //  Kit du Leitstand premium (zpl-karte, Teil, Marke), jetons --tbd-*, clair et sombre, 390 à 2560. Aucune donnée de paie.
 // ============================================================
-import { useMemo } from "react"; import { lesbarAn, basisText } from "../../../lib/hotfixLesbar1215.js"; import { hfTexteAn } from "../../../lib/hotfixTexte1214.js"; import { KETTE_CSS, lw, stundenKlar } from "../leitstandPremium/lageHf1214.js"; import { ZeilenKnopf, schrittZiel, lnZiel } from "../premium/kachelHf1214.jsx";
+import { useMemo } from "react"; import { lesbarAn, basisText } from "../../../lib/hotfixLesbar1215.js"; import { hfTexteAn } from "../../../lib/hotfixTexte1214.js"; import { KETTE_CSS, lw, stundenKlar } from "../leitstandPremium/lageHf1214.js"; import { ZeilenKnopf, schrittZiel, lnZiel } from "../premium/kachelHf1214.jsx"; import { rahmenText, letztesGlied } from "../../../lib/lesbarZahlen1215.js";
 import { tt } from "../../../i18n.js";
 import { GLIEDER, frische, frischeText } from "../stundenKette.js";
 import { ketteAmpel } from "../conceptReste/ampel.js";
@@ -128,7 +128,7 @@ export default function KetteResteKarte({ daten = null, faelle = [], heute = "",
           <div className="zkr4-block zkr4-breit"><p className="zkr4-leise" role="status">{tt(lw("Der Wochenplan ist nicht gelesen — Vertrag, LN-Schritte und Quellen erscheinen, sobald er da ist."))}</p></div>
         ) : (
           <>
-            <p className="zkr4-leise zkr4-breit" data-anker="zwilling.leitstand.kette-reste.zeitraum">{tt(lw("Gemessen wie die Kette der Stunde"))}: {z ? tt(z.text) : "—"} · {tt(wahrheitAn() ? standText(stand, jetzt) : frischeText(fr))}</p>
+            <p className="zkr4-leise zkr4-breit" data-anker="zwilling.leitstand.kette-reste.zeitraum">{tt(lw("Gemessen wie die Kette der Stunde"))}: {z ? tt(z.text) : "—"} · {tt(wahrheitAn() ? standText(stand, jetzt) : frischeText(fr))}{lesbarAn() && w.kette ? <span data-lesbar="rahmen"> · {rahmenText({ basis: g1 && g1.gemessen ? g1.wirksam : null, letzte: letztesGlied(w.kette.glieder) })}</span> : null}</p>
             <div className="zkr4-block" data-anker="zwilling.leitstand.vertrag">
               {vz
                 ? <VertragListe onGehZu={onGehZu} g={{ nr: 1, vertrag: vz.zeilen }} mehr={vz.mehr != null ? vz.mehr : w.kette.mehr || 0} />

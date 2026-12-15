@@ -66,7 +66,7 @@ export function selbstPorten(rpc = echtesRpc) {
   };
   return {
     lesen: () => tor("zwilling_selbststaendigkeit_lesen", {}),
-    setzen: ({ stufe, bereich = null }) => tor("zwilling_selbststaendigkeit_setzen", { p_stufe: stufe, p_domaene: bereich, p_grund: null }),
+    setzen: ({ stufe, bereich = null }) => tor("zwilling_selbststaendigkeit_setzen", { p_stufe: stufe, p_domaene: bereich, p_grund: null }), ...(lesbarAn() ? { heute: () => tor("netz_automatik_heute", {}) } : {}),   // hotfix:lesbar_1215 (K12, R56) : la trace du jour, le compteur de la carte Autopilot (AUS : aucune porte)
   };
 }
 
