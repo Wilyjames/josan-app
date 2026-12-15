@@ -1,13 +1,32 @@
-# Stadt 3D — banc « rien ne manque » (PRUEFUNG)
+# Planspiel-Maquette — banc « rien ne manque » (PRUEFUNG)
 
-Généré par `scripts/planspiel-1215/stadt-pruefen.cjs` le 2026-12-15 11:33 UTC. Base : `inventar/inventar.json` (914 éléments, 706 interactions dont 183 Drähte, 21 scénarios, 11 hiérarchies, 70 phases, 61 mots).
+Généré par `scripts/planspiel-1215/stadt-pruefen.cjs` le 2026-12-15 11:46 UTC. Base : `inventar/inventar.json` (914 éléments, 706 interactions dont 183 Drähte, 21 scénarios, 11 hiérarchies, 70 phases, 61 mots).
 Couches présentes : essenz, kern, kette, netz, verbindung, wechsel, zeit (fichiers : schicht-essenz.js, schicht-kern.js, schicht-kette.js, schicht-netz.js, schicht-verbindung.js, schicht-wechsel.js, schicht-zeit.js). Ids dans la ville : 1320 (cliquables : 1316).
 
 ## Résumé
 
-**Éléments 914/914 · interactions 706/706 · scénarios 21/21 · hiérarchies 11/11 · phases 70/70 · mots obligatoires 30/30 · comptes 27/27 · erreurs console 0 · débordement aucun · plan 2D complet · FPS 1440 4.8.**
+**Éléments 914/914 · interactions 706/706 · scénarios 21/21 · hiérarchies 11/11 · phases 70/70 · mots obligatoires 30/30 · comptes 27/27 · erreurs console 0 · débordement aucun · plan 2D complet · FPS 1440 0.0.**
 
 Comment un élément est « trouvé » : (id) l'id d'inventaire est cité dans un info() ; (table) table de correspondance du banc ; (code) un code du nom (snake_case, Glied n, Korrektur n, code d'assistant) est le dernier segment d'un id ; (texte) les mots du nom se lisent dans un même info() ou une même étiquette. Une interaction est trouvée si ses deux bouts sont trouvés et reliés (bezug d'une couche, ou un même pas de scénario), ou si son id / son texte est dans une Wechselwirkung. « texte » est une preuve faible : à confirmer à l'œil.
+
+## 0. La preuve par la vue 2D (celle que la Chefin voit)
+
+**Passage de la preuve de la 3D à la 2D (15.12., décision REPRISE).** Jusqu'à la V15, l'inventaire était prouvé sur la ville 3D. La Chefin a écarté la 3D ; elle n'est plus montrée. Le banc a mesuré les deux vues côte à côte une dernière fois (3D : 914/914 · 706/706 ; 2D : 914/914 · 706/706 en 390 et en 1440), puis la 3D a été retirée du banc. Son code reste dans le dépôt, sans bouton ; `--3d` la mesure encore si besoin.
+
+Depuis la V16, la preuve d'inventaire porte sur le dessin 2D (décision REPRISE) : un élément compte s'il est listé dans « Alles » (domaine → famille) et que son schéma s'ouvre par un clic ; une interaction compte si le dessin 2D la montre (id cité dans un élément ouvrable, lien dans « Alle Verbindungen » d'un schéma, étape d'un Szenario joué, code du Draht, ou texte). Les éléments de paie sont listés, grisés, sans lien (règle).
+
+| Mesure | 390 | 1440 | Attendu |
+|---|---|---|---|
+| Éléments de l'inventaire atteints et ouvrables | 914 | 914 | 914 |
+| Interactions de l'inventaire montrées | 706 | 706 | 706 |
+| … dont par :  | schéma 326 · szenario 14 · texte 35 · id 331 | schéma 326 · szenario 14 · texte 35 · id 331 | — |
+| Scénarios jouables (Blickwinkel « Szenarien ») | 21 (16 listés) | 21 (16 listés) | 21 |
+| Ids listés dans « Alles » | 1320 (8 domaines, 65 familles) | 1320 (8 domaines, 65 familles) | 1320 |
+| Schémas ouverts par clic, puis refermés | 1290 · refermés 1290 | 1290 · refermés 1290 | tous sauf paie |
+| Paie : listée, grisée, sans lien | 30 | 30 | — |
+| Recherche « ersatz » : résultats | 32 | 32 | > 0 |
+| Erreurs de console | 0 | 0 | 0 |
+| Débordement horizontal | 0 | 0 | 0 |
 
 ## 1. Contrôles techniques
 
@@ -16,16 +35,11 @@ Comment un élément est « trouvé » : (id) l'id d'inventaire est cité dans u
 | Erreurs de console (5 pages) | 0 | 0 | OK |
 | Ids cliquables avec info().satz | 1316 | 1316 | OK |
 | Ids cliquables dans le registre (element-motor.json construit, 1373 entrées) | 1316 | 1316 | OK |
-| Plan 2D : tous les ids placés | 1320 | 1320 (dont 30 paie sans lien) | OK |
 | Débordement horizontal 1440 dunkel | 0 | 0 | OK |
-| Débordement horizontal 1440 hell | 0 | 0 | OK |
-| Débordement horizontal 390 hell | 0 | 0 | OK |
-| Débordement horizontal 390 dunkel | 0 | 0 | OK |
-| FPS moyen 1440 (après 6 s, sur 3 s, swiftshader logiciel) | ≥ 30 visé | 4.8 | LENT (rendu logiciel) |
+| Débordement horizontal 2D 390 | 0 | 0 | OK |
+| Débordement horizontal 2D 1440 | 0 | 0 | OK |
 | fps à mesurer sur machine réelle (GPU) — vérifié à l'intégration (décision REPRISE) ; ici, une animation fautive s'arrête seule, sans erreur | ≥ 30 à 1440 | à mesurer | OUVERT |
-| Meshes et lignes dans la scène | < 3000 visé | 2982 (? 1 · kern 745 · kette 935 · netz 972 · verbindung 1 · wechsel 90 · zeit 238) | OK |
-| ZS.STAT (fusion des maillages immobiles par kern.js) | — | {"vorher":2599,"meshes":2382,"zeichnungen":2983} | info |
-| Clic sur une Wechselwirkung → panneau | ouvert | ww.1014 ouvert | OK |
+| Ville 3D | — | plus montrée ni mesurée (code conservé ; option --3d pour la mesurer) | info |
 
 ## 2. Comptes
 
@@ -425,12 +439,7 @@ Candidats : 166 · dessinés ici : 121 · déjà reliés par une autre couche (n
 ## 8. Captures
 
 - `/tmp/stadt-pruefen/stadt-1440-dunkel.png`
-- `/tmp/stadt-pruefen/stadt-1440-abhaengigkeiten.png`
-- `/tmp/stadt-pruefen/stadt-1440-wechsel-panel.png`
-- `/tmp/stadt-pruefen/stadt-1440-plan.png`
-- `/tmp/stadt-pruefen/stadt-1440-hell.png`
-- `/tmp/stadt-pruefen/stadt-390-hell.png`
-- `/tmp/stadt-pruefen/stadt-390-dunkel.png`
+- `/tmp/stadt-pruefen/zweid-1440.png`
 
 
 ## 9. Couverture par chapitre du concept v3
@@ -916,3 +925,11 @@ Huit Blickwinkel, un seul à la fois : Stunden, Störungen, Abläufe, Zwilling h
 
 Les 1320 éléments sont ceux de `ZS.PLATZ` (tous les ids placés dans la ville) ; chacun a une fiche `info()`.
 Non mesuré : fluidité sur machine réelle (rendu logiciel ici) — OUVERT. Le banc de la ville 3D a été relancé sur la V14 : vert.
+
+### V16 (15.12.) — la preuve passe à la vue 2D
+
+- Nouveau Blickwinkel « Szenarien » : les 16 scénarios de `ZS.SZENARIEN` (qui couvrent les 21 de l'inventaire) se jouent pas à pas dans le dessin 2D ; chaque étape liste les éléments qui participent, chacun s'ouvre en schéma.
+- Les commandes de la ville 3D au-dessus du dessin (Plan, « 3D-Stadt / Stadtplan », « Netz / Abhängigkeiten ») ne sont plus montrées ; le texte d'en-tête décrit la vue 2D. Le code 3D reste dans le dépôt.
+- Banc : voir §0. 2D 390 et 1440 : éléments 914/914 · interactions 706/706 (schéma 326 · id 331 · texte 35 · Szenario 14) · scénarios 21/21 · 1320 ids listés, 1290 schémas ouverts et refermés par clic, 30 éléments de paie grisés sans lien · console 0 · débordement 0.
+- `essenz-pruefen.cjs` : 130 déroulés, 695 étapes, 61 « Ja », 0 erreur, aux deux tailles.
+- OUVERT : fluidité sur une machine réelle, jamais mesurée ici (rendu logiciel).

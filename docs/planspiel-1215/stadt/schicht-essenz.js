@@ -387,7 +387,7 @@ ${knoten("rk.alarm", Al.x, Al.y, { farbe: "#FF5A4E", name: "Alarm an die Geschä
   // un Szenario du concept (ZS.SZENARIEN) joué en 2D : chaque étape éclaire ce qui est sur le dessin et liste tout ce qui y participe
   function szenSchritte(sz) {
     return (sz.schritte || []).map((x) => { let alle = []; try { alle = [...new Set([...(x.licht || []), ...(x.effekte || []).flatMap((f) => (f ? [f.von, f.nach] : []))].filter((y) => y && schichtInfo(y)))]; } catch (e) { alle = []; } const eff = x.effekte || [];
-      return { titel: x.t || sz.titel, text: x.text || "", licht: alle.filter((id) => P.has(id)), alle, fx: () => eff.forEach((f) => { if (f && P.has(f.von) && P.has(f.nach)) fxSignal(f.von, f.nach); else if (f && P.has(f.von)) fxSignal(f.von); }) }; });
+      return { titel: x.t && !/^[—–-]$/.test(String(x.t).trim()) ? x.t : sz.titel, text: x.text || "", licht: alle.filter((id) => P.has(id)), alle, fx: () => eff.forEach((f) => { if (f && P.has(f.von) && P.has(f.nach)) fxSignal(f.von, f.nach); else if (f && P.has(f.von)) fxSignal(f.von); }) }; });
   }
   // le Regelkreis joué pas à pas (textes réels des éléments rk.* du concept)
   function regelSchritte() {

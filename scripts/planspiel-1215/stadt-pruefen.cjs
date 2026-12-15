@@ -165,25 +165,27 @@ async function sammeln(page) {
   const cap = async (page, name) => { const p = path.join(AUS, name); await page.screenshot({ path: p, timeout: 180000 }); captures.push(p); };
 
   // --- 1440 sombre : données, FPS, vue Abhängigkeiten
-  const H = await seiteOeffnen(browser, { width: 1440, height: 900, dunkel: true });
-  await H.page.waitForTimeout(6000);
-  const fps = await H.page.evaluate(() => new Promise((res) => { let n = 0; const t0 = performance.now(); const f = () => { n += 1; if (performance.now() - t0 < 3000) requestAnimationFrame(f); else res(n / ((performance.now() - t0) / 1000)); }; requestAnimationFrame(f); }));
-  const gedrosselt = await H.page.evaluate(() => window.ZS.gedrosselt());
-  const meshes = await H.page.evaluate(() => { let m = 0; const e = [...window.ZS.OBJ.values()][0]; let s = e && e[0]; while (s && s.parent) s = s.parent; const je = {}; if (s) s.traverse((o) => { if (o.isMesh || o.isLine || o.isInstancedMesh) { m += 1; let g = o; while (g.parent && g.parent.parent && g.parent.parent.parent) g = g.parent; const n = g.name || "?"; je[n] = (je[n] || 0) + 1; } }); return { m, je, stat: window.ZS.STAT ? JSON.stringify({ vorher: window.ZS.STAT.vorher, meshes: window.ZS.STAT.nachher, zeichnungen: window.ZS.STAT.zeichnungen }) : null }; });
+  // V16 : la preuve porte sur la vue 2D ; la ville 3D n'est plus mesurée que sur demande (--3d). Son code reste dans le dépôt.
+  const DREI = process.argv.includes("--3d");
+  const H = await seiteOeffnen(browser, { width: 1440, height: 900, dunkel: true, zweiD: !DREI });
+  await H.page.waitForTimeout(DREI ? 6000 : 2500);
+  const fps = !DREI ? 0 : await H.page.evaluate(() => new Promise((res) => { let n = 0; const t0 = performance.now(); const f = () => { n += 1; if (performance.now() - t0 < 3000) requestAnimationFrame(f); else res(n / ((performance.now() - t0) / 1000)); }; requestAnimationFrame(f); }));
+  const gedrosselt = !DREI ? null : await H.page.evaluate(() => window.ZS.gedrosselt());
+  const meshes = !DREI ? { m: 0, je: {}, stat: null } : await H.page.evaluate(() => { let m = 0; const e = [...window.ZS.OBJ.values()][0]; let s = e && e[0]; while (s && s.parent) s = s.parent; const je = {}; if (s) s.traverse((o) => { if (o.isMesh || o.isLine || o.isInstancedMesh) { m += 1; let g = o; while (g.parent && g.parent.parent && g.parent.parent.parent) g = g.parent; const n = g.name || "?"; je[n] = (je[n] || 0) + 1; } }); return { m, je, stat: window.ZS.STAT ? JSON.stringify({ vorher: window.ZS.STAT.vorher, meshes: window.ZS.STAT.nachher, zeichnungen: window.ZS.STAT.zeichnungen }) : null }; });
   await cap(H.page, "stadt-1440-dunkel.png");
   const daten = await sammeln(H.page);
-  await H.page.evaluate(() => document.querySelector('[data-ansicht="abh"]').click()); await H.page.waitForTimeout(1500); await cap(H.page, "stadt-1440-abhaengigkeiten.png");
+  if (DREI) { await H.page.evaluate(() => document.querySelector('[data-ansicht="abh"]').click()); await H.page.waitForTimeout(1500); await cap(H.page, "stadt-1440-abhaengigkeiten.png"); }
   // un clic sur une Wechselwirkung (si dessinée) : le panneau s'ouvre
-  const wwKlick = await H.page.evaluate(() => { const l = document.querySelector('.zs-lab[data-k^="ww."]'); if (!l) return null; l.click(); return l.dataset.k; });
+  const wwKlick = !DREI ? null : await H.page.evaluate(() => { const l = document.querySelector('.zs-lab[data-k^="ww."]'); if (!l) return null; l.click(); return l.dataset.k; });
   let wwPanel = null; if (wwKlick) { await H.page.waitForTimeout(800); wwPanel = await H.page.evaluate(() => (document.querySelector("#zs-karte:not([hidden])") || document.querySelector("#zs-panel.offen") || {}).innerText || null); await cap(H.page, "stadt-1440-wechsel-panel.png"); }
   // plan 2D
-  await H.page.keyboard.press("Escape"); await H.page.evaluate(() => document.querySelector('[data-modus="plan"]').click()); await H.page.waitForTimeout(800);
-  const plan = await H.page.evaluate(() => ({ k: [...document.querySelectorAll(".pp[data-k]")].map((x) => x.dataset.k), lohn: document.querySelectorAll(".pp[aria-disabled]").length, platz: [...window.ZS.PLATZ.keys()].filter((x) => !x.startsWith("_")).length }));
-  await cap(H.page, "stadt-1440-plan.png");
+  if (DREI) { await H.page.keyboard.press("Escape"); await H.page.evaluate(() => document.querySelector('[data-modus="plan"]').click()); await H.page.waitForTimeout(800); }
+  const plan = !DREI ? { k: [], lohn: 0, platz: 0 } : await H.page.evaluate(() => ({ k: [...document.querySelectorAll(".pp[data-k]")].map((x) => x.dataset.k), lohn: document.querySelectorAll(".pp[aria-disabled]").length, platz: [...window.ZS.PLATZ.keys()].filter((x) => !x.startsWith("_")).length }));
+  if (DREI) await cap(H.page, "stadt-1440-plan.png");
   fehler.push(...H.fehler.map((f) => "1440 dunkel: " + f));
   const ueb = {}; ueb["1440 dunkel"] = await ueberlauf(H.page); await H.ctx.close();
 
-  for (const [w, h, dunkel] of [[1440, 900, false], [390, 844, false], [390, 844, true]]) {
+  for (const [w, h, dunkel] of DREI ? [[1440, 900, false], [390, 844, false], [390, 844, true]] : []) {
     const S = await seiteOeffnen(browser, { width: w, height: h, dunkel }); await S.page.waitForTimeout(3500);
     const key = `${w} ${dunkel ? "dunkel" : "hell"}`; ueb[key] = await ueberlauf(S.page);
     await cap(S.page, `stadt-${w}-${dunkel ? "dunkel" : "hell"}.png`); fehler.push(...S.fehler.map((f) => key + ": " + f)); await S.ctx.close();
@@ -280,6 +282,7 @@ async function sammeln(page) {
     zweiD[w] = { el: [...el2.values()].filter((l) => l.length).length, elFehlt: [...EL.values()].filter((x) => !(el2.get(x.e.id) || []).length).map((x) => `${x.e.id} (${x.wie}: ${x.ids.slice(0, 3).join(", ")})`), ww: ww2.filter(Boolean).length, wwFehlt: WW.filter((x, i) => !ww2[i]).map((x) => `${x.w.id} (${x.wie})`), wie: ww2.reduce((o, k) => { if (k) o[k] = (o[k] || 0) + 1; return o; }, {}),
       sz: sz2.filter(Boolean).length, gelistet: Object.keys(z.wo).length, lohn: z.lohn.length, geoeffnet: Object.values(z.offen).filter(Boolean).length, nichtAuf, zu: z.zu, fehltIds, familien: z.familien, bereiche: z.bereiche, suche: z.suche, szen: z.szen.length, fehler: z.fehler, ueb: z.ueb, tabs: z.tabs };
   }
+  for (const [w, z] of Object.entries(ZD)) { fehler.push(...z.fehler.map((f) => `2D ${w}: ${f}`)); ueb[`2D ${w}`] = z.ueb; }
   fs.writeFileSync(path.join(AUS, "zweid.json"), JSON.stringify(zweiD, null, 1));
 
   // comptes
@@ -298,7 +301,7 @@ async function sammeln(page) {
   // clic : satz + registre
   const klick = IDS.filter((id) => R[id].klick);
   const ohneSatz = klick.filter((id) => !R[id].satz), ohneReg = klick.filter((id) => !REG[id]);
-  const planFehlt = IDS.filter((id) => daten.R[id] && !plan.k.includes(id) && !R[id].lohn).filter((id) => id && !id.startsWith("_"));
+  const planFehlt = !DREI ? [] : IDS.filter((id) => daten.R[id] && !plan.k.includes(id) && !R[id].lohn).filter((id) => id && !id.startsWith("_"));
   const proSchicht = (liste) => { const o = {}; liste.forEach((id) => { const s = schichtVon(id); (o[s] = o[s] || []).push(id); }); return o; };
 
   // ---------------------------------------------------------------- PRUEFUNG.md
@@ -314,7 +317,7 @@ async function sammeln(page) {
   const ubOK = Object.values(ueb).every((u) => u.n === 0 && u.scroll <= u.vw);
   const gez = daten.wechsel.filter((w) => w.status === "gezeichnet");
 
-  zeilen.push(`# Stadt 3D — banc « rien ne manque » (PRUEFUNG)`, ``,
+  zeilen.push(`# Planspiel-Maquette — banc « rien ne manque » (PRUEFUNG)`, ``,
     `Généré par \`scripts/planspiel-1215/stadt-pruefen.cjs\` le ${new Date().toISOString().slice(0, 16).replace("T", " ")} UTC. Base : \`inventar/inventar.json\` (${INV.elemente.length} éléments, ${INV.wechselwirkungen.length} interactions dont ${INV.draehte.length} Drähte, ${INV.szenarien.length} scénarios, ${INV.ebenen.length} hiérarchies, ${INV.phasen.length} phases, ${INV.woerter.length} mots).`,
     `Couches présentes : ${daten.schichten.join(", ")} (fichiers : ${SCHICHT_DATEIEN.join(", ")}). Ids dans la ville : ${IDS.length} (cliquables : ${klick.length}).`, ``,
     `## Résumé`, ``,
@@ -322,6 +325,7 @@ async function sammeln(page) {
     `Comment un élément est « trouvé » : (id) l'id d'inventaire est cité dans un info() ; (table) table de correspondance du banc ; (code) un code du nom (snake_case, Glied n, Korrektur n, code d'assistant) est le dernier segment d'un id ; (texte) les mots du nom se lisent dans un même info() ou une même étiquette. Une interaction est trouvée si ses deux bouts sont trouvés et reliés (bezug d'une couche, ou un même pas de scénario), ou si son id / son texte est dans une Wechselwirkung. « texte » est une preuve faible : à confirmer à l'œil.`, ``);
 
   zeilen.push(`## 0. La preuve par la vue 2D (celle que la Chefin voit)`, ``,
+    `**Passage de la preuve de la 3D à la 2D (15.12., décision REPRISE).** Jusqu'à la V15, l'inventaire était prouvé sur la ville 3D. La Chefin a écarté la 3D ; elle n'est plus montrée. Le banc a mesuré les deux vues côte à côte une dernière fois (3D : 914/914 · 706/706 ; 2D : 914/914 · 706/706 en 390 et en 1440), puis la 3D a été retirée du banc. Son code reste dans le dépôt, sans bouton ; \`--3d\` la mesure encore si besoin.`, ``,
     `Depuis la V16, la preuve d'inventaire porte sur le dessin 2D (décision REPRISE) : un élément compte s'il est listé dans « Alles » (domaine → famille) et que son schéma s'ouvre par un clic ; une interaction compte si le dessin 2D la montre (id cité dans un élément ouvrable, lien dans « Alle Verbindungen » d'un schéma, étape d'un Szenario joué, code du Draht, ou texte). Les éléments de paie sont listés, grisés, sans lien (règle).`, ``,
     `| Mesure | ${Object.keys(zweiD).join(" | ")} | Attendu |`, `|---|${Object.keys(zweiD).map(() => "---|").join("")}---|`,
     ...[["Éléments de l'inventaire atteints et ouvrables", (z) => z.el, INV.elemente.length], ["Interactions de l'inventaire montrées", (z) => z.ww, INV.wechselwirkungen.length], ["… dont par : " , (z) => Object.entries(z.wie).map(([k, v]) => `${k} ${v}`).join(" · "), "—"], ["Scénarios jouables (Blickwinkel « Szenarien »)", (z) => `${z.sz} (${z.szen} listés)`, SZ.length],
@@ -333,13 +337,13 @@ async function sammeln(page) {
     `| Erreurs de console (5 pages) | 0 | ${fehler.length} | ${ok(!fehler.length)} |`,
     `| Ids cliquables avec info().satz | ${klick.length} | ${klick.length - ohneSatz.length} | ${ok(!ohneSatz.length)} |`,
     `| Ids cliquables dans le registre (element-motor.json construit, ${Object.keys(REG).length} entrées) | ${klick.length} | ${klick.length - ohneReg.length} | ${ok(!ohneReg.length)} |`,
-    `| Plan 2D : tous les ids placés | ${plan.platz} | ${plan.k.length + plan.lohn} (dont ${plan.lohn} paie sans lien) | ${ok(plan.k.length + plan.lohn >= plan.platz)} |`,
+    ...(DREI ? [`| Plan 2D : tous les ids placés | ${plan.platz} | ${plan.k.length + plan.lohn} (dont ${plan.lohn} paie sans lien) | ${ok(plan.k.length + plan.lohn >= plan.platz)} |`] : []),
     ...Object.entries(ueb).map(([k, u]) => `| Débordement horizontal ${k} | 0 | ${u.n}${u.raus.length ? " : " + u.raus.slice(0, 3).join(" ; ").replace(/\|/g, "/") : ""} | ${ok(u.n === 0 && u.scroll <= u.vw)} |`),
-    `| FPS moyen 1440 (après 6 s, sur 3 s, swiftshader logiciel) | ≥ 30 visé | ${fps.toFixed(1)} | ${fps >= 30 ? "OK" : "LENT (rendu logiciel)"} |`,
+    ...(DREI ? [`| FPS moyen 1440 (après 6 s, sur 3 s, swiftshader logiciel) | ≥ 30 visé | ${fps.toFixed(1)} | ${fps >= 30 ? "OK" : "LENT (rendu logiciel)"} |`] : []),
     `| fps à mesurer sur machine réelle (GPU) — vérifié à l'intégration (décision REPRISE) ; ici, une animation fautive s'arrête seule, sans erreur | ≥ 30 à 1440 | à mesurer | OUVERT |`,
-    `| Meshes et lignes dans la scène | < 3000 visé | ${meshes.m} (${Object.entries(meshes.je).map(([k, v]) => k + " " + v).join(" · ")}) | ${meshes.m < 3000 ? "OK" : "LOURD"} |`,
-    `| ZS.STAT (fusion des maillages immobiles par kern.js) | — | ${meshes.stat || "—"} | info |`,
-    `| Clic sur une Wechselwirkung → panneau | ouvert | ${wwKlick ? (wwPanel ? wwKlick + " ouvert" : wwKlick + " fermé") : "aucune ww dessinée"} | ${ok(!!wwPanel)} |`, ``);
+    ...(DREI ? [`| Meshes et lignes dans la scène | < 3000 visé | ${meshes.m} (${Object.entries(meshes.je).map(([k, v]) => k + " " + v).join(" · ")}) | ${meshes.m < 3000 ? "OK" : "LOURD"} |`] : []),
+    ...(DREI ? [`| ZS.STAT (fusion des maillages immobiles par kern.js) | — | ${meshes.stat || "—"} | info |`] : []),
+    ...(DREI ? [`| Clic sur une Wechselwirkung → panneau | ouvert | ${wwKlick ? (wwPanel ? wwKlick + " ouvert" : wwKlick + " fermé") : "aucune ww dessinée"} | ${ok(!!wwPanel)} |`] : [`| Ville 3D | — | plus montrée ni mesurée (code conservé ; option --3d pour la mesurer) | info |`]), ``);
   if (fehler.length) zeilen.push("Erreurs :", "", ...[...new Set(fehler)].slice(0, 15).map((f) => "- `" + f.slice(0, 220).replace(/`/g, "'") + "`"), "");
 
   zeilen.push(`## 2. Comptes`, ``, `| Élément | Attendu | Trouvé | État |`, `|---|---|---|---|`, ...COUNTS.map(([n, s, f]) => `| ${n} | ${s == null ? "—" : s} | ${f} | ${s == null ? "info" : ok(f === s)} |`), ``);
@@ -401,7 +405,8 @@ async function sammeln(page) {
   { const ziel = path.join(D, "stadt/PRUEFUNG.md"); let p11 = ""; try { const alt = fs.readFileSync(ziel, "utf8"), i = alt.indexOf("\n## 11. "); if (i >= 0) p11 = alt.slice(i).replace(/\s+$/, ""); } catch (e) { /* premier passage */ }
     fs.writeFileSync(ziel, zeilen.join("\n").replace(/\s+$/, "") + (p11 ? "\n" + p11 : "") + "\n"); }
   fs.writeFileSync(path.join(AUS, "pruefung.json"), JSON.stringify({ fps, fehler, ueb, COUNTS, elemente: [...EL.values()].map((x) => ({ id: x.e.id, wie: x.wie, ids: x.ids.slice(0, 5) })), ww: WW.map((x) => ({ id: x.w.id, wie: x.wie })), manq }, null, 1));
-  console.log(`éléments ${eOK}/${INV.elemente.length} · interactions ${wOK}/${INV.wechselwirkungen.length} · scénarios ${sOK}/${SZ.length} · comptes ${cOK}/${COUNTS.length} · console ${fehler.length} · débordement ${ubOK ? "non" : "OUI"} · FPS ${fps.toFixed(1)} · ww dessinées ${gez.length}/${daten.wechsel.length}`);
+  console.log(`éléments ${eOK}/${INV.elemente.length} · interactions ${wOK}/${INV.wechselwirkungen.length} · scénarios ${sOK}/${SZ.length} · comptes ${cOK}/${COUNTS.length} · console ${fehler.length} · débordement ${ubOK ? "non" : "OUI"} · ${DREI ? "FPS " + fps.toFixed(1) : "3D non mesurée"} · ww ${gez.length}/${daten.wechsel.length}`);
   for (const [w, z] of Object.entries(zweiD)) console.log(`2D ${w} : éléments ${z.el}/${INV.elemente.length} · interactions ${z.ww}/${INV.wechselwirkungen.length} (${JSON.stringify(z.wie)}) · scénarios ${z.sz}/${SZ.length} · listés ${z.gelistet}/${IDS.length} · ouverts ${z.geoeffnet} · paie ${z.lohn} · console ${z.fehler.length} · débordement ${z.ueb.n}`);
   console.log("PRUEFUNG.md écrit ; captures :", AUS);
+  if (Object.values(zweiD).some((z) => z.el < INV.elemente.length || z.ww < INV.wechselwirkungen.length || z.sz < SZ.length || z.fehler.length || z.ueb.n)) process.exitCode = 2;
 })().catch((e) => { console.error(e); server.close(); process.exit(1); });

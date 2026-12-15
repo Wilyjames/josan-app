@@ -367,6 +367,8 @@ button{font:inherit;color:inherit}
 .zw-buehne[data-essenz] .zs-buehne{height:clamp(40rem,88vh,62rem)}
 .zw-buehne[data-essenz="1"] .zs-gl,.zw-buehne[data-essenz="1"] .zs-labels{visibility:hidden}
 .zw-buehne[data-essenz="0"] .e2-rahmen{display:none}
+/* vue 2D : les commandes de la ville 3D (Plan, 3D-Stadt / Stadtplan, Netz / Abhängigkeiten) ne sont plus montrées */
+body:has(.zw-buehne[data-essenz="1"]) .zw-steuer{display:none}
 .e2-rahmen{position:absolute;inset:0;z-index:2;overflow:hidden;background:#081823;touch-action:pan-x pan-y;font-family:var(--tbd-font)}
 .e2-bild{position:absolute;left:0;top:0;bottom:0;right:20.5rem;overflow:hidden}
 .e2-bild{container-type:size}.e2-blatt{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max(100cqw,min(calc(100cqh * 1.6),112cqw));aspect-ratio:1600/1000}
@@ -1439,7 +1441,7 @@ ${knoten("rk.alarm", Al.x, Al.y, { farbe: "#FF5A4E", name: "Alarm an die Geschä
   // un Szenario du concept (ZS.SZENARIEN) joué en 2D : chaque étape éclaire ce qui est sur le dessin et liste tout ce qui y participe
   function szenSchritte(sz) {
     return (sz.schritte || []).map((x) => { let alle = []; try { alle = [...new Set([...(x.licht || []), ...(x.effekte || []).flatMap((f) => (f ? [f.von, f.nach] : []))].filter((y) => y && schichtInfo(y)))]; } catch (e) { alle = []; } const eff = x.effekte || [];
-      return { titel: x.t || sz.titel, text: x.text || "", licht: alle.filter((id) => P.has(id)), alle, fx: () => eff.forEach((f) => { if (f && P.has(f.von) && P.has(f.nach)) fxSignal(f.von, f.nach); else if (f && P.has(f.von)) fxSignal(f.von); }) }; });
+      return { titel: x.t && !/^[—–-]$/.test(String(x.t).trim()) ? x.t : sz.titel, text: x.text || "", licht: alle.filter((id) => P.has(id)), alle, fx: () => eff.forEach((f) => { if (f && P.has(f.von) && P.has(f.nach)) fxSignal(f.von, f.nach); else if (f && P.has(f.von)) fxSignal(f.von); }) }; });
   }
   // le Regelkreis joué pas à pas (textes réels des éléments rk.* du concept)
   function regelSchritte() {
@@ -6629,7 +6631,7 @@ ${!punkt && kapitel(i) ? `<p class="zs-klein">${esc(kapitel(i))}</p>` : ""}`;
   function kopf() {
     const k = A.kette(), g = A.glied(k.engpass), bed = A.bedingungen().reduce((a, b) => a + (b.key === "kraftstoff" ? 0 : b.offen), 0);
     return `<header class="zw-kopf"><div><span class="zw-label">Digitaler Zwilling · Planspiel</span><h1>Die Stadt des Zwillings</h1>
-<p>Der ganze Zwilling, so wie er programmiert ist, als eine Stadt mit Bahn. Ein Klick öffnet ein Element in der Stadt, „Öffnen“ zeigt das Fenster der App. Rechtsklick oder lange drücken: Warum? · Und wenn? · Verlauf.</p></div>
+<p>Der ganze Zwilling, so wie er programmiert ist, als eine Stadt mit Bahn. Wähle einen Blickwinkel. Ein Klick auf ein Gebäude zeigt sein Schema mit allen Verbindungen, „Fenster der App“ zeigt das Fenster der App.</p></div>
 <div class="zw-kz"><div><span>Stunden zu prüfen</span><b>${A.zahl(k.luecke)} Std.</b></div><div><span>Hier hakt es</span><b>${k.engpass} · ${esc(g.label)}</b></div><div><span>Offene Fälle</span><b>${bed}</b></div><div><span>Heute selbst erledigt</span><b class="zps-muted">nicht gemessen</b></div></div></header>`;
   }
   function steuer() {

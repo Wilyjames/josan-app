@@ -297,7 +297,7 @@ ${!punkt && kapitel(i) ? `<p class="zs-klein">${esc(kapitel(i))}</p>` : ""}`;
   function kopf() {
     const k = A.kette(), g = A.glied(k.engpass), bed = A.bedingungen().reduce((a, b) => a + (b.key === "kraftstoff" ? 0 : b.offen), 0);
     return `<header class="zw-kopf"><div><span class="zw-label">Digitaler Zwilling · Planspiel</span><h1>Die Stadt des Zwillings</h1>
-<p>Der ganze Zwilling, so wie er programmiert ist, als eine Stadt mit Bahn. Ein Klick öffnet ein Element in der Stadt, „Öffnen“ zeigt das Fenster der App. Rechtsklick oder lange drücken: Warum? · Und wenn? · Verlauf.</p></div>
+<p>Der ganze Zwilling, so wie er programmiert ist, als eine Stadt mit Bahn. Wähle einen Blickwinkel. Ein Klick auf ein Gebäude zeigt sein Schema mit allen Verbindungen, „Fenster der App“ zeigt das Fenster der App.</p></div>
 <div class="zw-kz"><div><span>Stunden zu prüfen</span><b>${A.zahl(k.luecke)} Std.</b></div><div><span>Hier hakt es</span><b>${k.engpass} · ${esc(g.label)}</b></div><div><span>Offene Fälle</span><b>${bed}</b></div><div><span>Heute selbst erledigt</span><b class="zps-muted">nicht gemessen</b></div></div></header>`;
   }
   function steuer() {

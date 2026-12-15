@@ -146,6 +146,8 @@
 .zw-buehne[data-essenz] .zs-buehne{height:clamp(40rem,88vh,62rem)}
 .zw-buehne[data-essenz="1"] .zs-gl,.zw-buehne[data-essenz="1"] .zs-labels{visibility:hidden}
 .zw-buehne[data-essenz="0"] .e2-rahmen{display:none}
+/* vue 2D : les commandes de la ville 3D (Plan, 3D-Stadt / Stadtplan, Netz / Abhängigkeiten) ne sont plus montrées */
+body:has(.zw-buehne[data-essenz="1"]) .zw-steuer{display:none}
 .e2-rahmen{position:absolute;inset:0;z-index:2;overflow:hidden;background:#081823;touch-action:pan-x pan-y;font-family:var(--tbd-font)}
 .e2-bild{position:absolute;left:0;top:0;bottom:0;right:20.5rem;overflow:hidden}
 .e2-bild{container-type:size}.e2-blatt{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max(100cqw,min(calc(100cqh * 1.6),112cqw));aspect-ratio:1600/1000}
