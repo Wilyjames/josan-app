@@ -32,7 +32,7 @@
 //  la forme que la KW 43 porte déjà en production.
 // ============================================================
 import { clean } from "../../lib/format.js";
-import { dayDate, isoDay } from "../../lib/dates.js";
+import { dayDate, isoDay } from "../../lib/dates.js"; import { lagerZuordnenAn, zuordnungFinden } from "../../lib/hotfixLagerZuordnen1215.js";   // hotfix:lager_zuordnen_1215 (AUS) : la Zuordnung de la Leitung, lue après le nom exact
 
 const UMLAUT = { ä: "ae", ö: "oe", ü: "ue", ß: "ss" };
 
@@ -112,7 +112,7 @@ export function artikelZuName(name, inventar = [], artikelId = "") {
   const roh = exakt(name);
   if (!roh) return { artikel: null, weg: null, kandidaten: [] };
   const genau = liste.filter((a) => exakt(a.name) === roh);
-  if (genau.length === 1) return { artikel: genau[0], weg: "name", kandidaten: [] };
+  if (genau.length === 1) return { artikel: genau[0], weg: "name", kandidaten: [] }; if (lagerZuordnenAn()) { const z = zuordnungFinden(name, liste, (n) => materialSchluessel(materialBasis(n).basis)); if (z) return { artikel: z, weg: "zuordnung", kandidaten: [] }; }   // hotfix:lager_zuordnen_1215 : AUS, rien n'est lu
   if (genau.length > 1) return { artikel: null, weg: null, kandidaten: genau };
   const schluessel = liste.map((a) => ({ a, k: materialSchluessel(a.name) }));
   const { basis } = materialBasis(name);
