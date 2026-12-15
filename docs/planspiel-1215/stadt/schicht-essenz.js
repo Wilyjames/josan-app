@@ -1,240 +1,236 @@
 // ============================================================
-//  Planspiel 1215 · STADT 3D — couche « essenz » : la ville ESSENTIELLE, celle qui s'ouvre par défaut.
-//  Peu de bâtiments, très soignés (tours de verre, coucher de soleil, sol mouillé), et UNE interaction à la fois, choisie par
-//  la personne, jouée avec la grammaire de la propriétaire :
+//  Planspiel 1215 · couche « essenz » : la vue qui s'ouvre par défaut — un DESSIN 2D isométrique.
+//  Une ville de nuit, sobre, en arrière-plan (canvas, dessinée une fois) ; par-dessus, SEULEMENT les branchements du système (SVG) :
+//    la ligne de la Kette der Stunde et ses 7 haltes · la Betriebslinie qui relie les 12 Abteilungen · le Zwilling · la Baustelle B.
+//  UNE interaction à la fois, choisie par la personne, jouée avec la grammaire de la propriétaire :
 //    lumière dorée = une heure · train = un dossier (Ablauf) · lumière qui monte vers la tour = un signal · éclair bleu = une Störung ·
-//    carte qui vole = une décision envoyée à un profil · main dorée = le Zwilling agit lui-même (après « Ja ») · gare qui pulse = le goulot ·
+//    carte qui vole = une décision envoyée à un profil · main dorée = le Zwilling agit lui-même (après « Ja ») · halte qui pulse = le goulot ·
 //    gris = nicht gemessen · pointillé = noch nicht programmiert.
 //  RIEN n'est inventé : les 8 Störungen viennent de stadt.json (konzept.ereignisse), les 53 Abläufe et leurs étapes de daten.json
 //  (listen.ablaeufe, funktionen → abteilung), les 10 Handlungsketten de listen.ketten, leurs textes de info() des couches netz et kette.
-//  Les ids cliquables sont les VRAIS ids (g1…g7, prof.<profil>, zw.tuerme, bs.B) : la carte, « Öffnen » et le registre marchent tels quels.
+//  Les ids cliquables sont les VRAIS ids (g1…g7, prof.<profil>, zw.tuerme, bs.B, luecke) : la carte, « Öffnen » et le registre marchent tels quels.
 // ============================================================
 (function () {
   const Z = window.ZS; if (!Z) return;
-  const T = () => window.THREE;
-  const CX = 50, CZ = 30, R_GLEIS = 20, R_HAUS = 37;
-  const rad = (g) => (g * Math.PI) / 180;
-  const auf = (r, grad) => [CX + r * Math.cos(rad(grad)), CZ + r * Math.sin(rad(grad))];
-  // 12 Abteilungen (profils du code) — angle en degrés, 90 = devant
-  const HAEUSER = [["einsatzleiter", 105], ["unterkunft", 135], ["fahrgemeinschaft", 165], ["projektmanager", 195], ["chefin", 225], ["master", 255], ["lohn", 285], ["lnb", 315], ["qm", 345], ["verwaltung", 15], ["material", 45], ["fuhrpark", 75]];
-  const G_WINKEL = [160, 108.6, 57.1, 5.7, -45.7, -97.1, -148.6];
-  let A = null, G = null, CTX = null;
-  const HOEHE = {};   // hauteur de chaque bâtiment
+  const NS = "http://www.w3.org/2000/svg", W = 1600, H = 740, AB = 125;
+  // la ligne principale : trois tronçons dans les directions isométriques (pente ± 1/2)
+  const haupt = (x) => (x <= 370 ? 445 - (x + 30) / 2 : x <= 1010 ? 245 + (x - 370) / 2 : 565 - (x - 1010) / 2);
+  const GX = [130, 290, 530, 690, 850, 1170, 1370];
+  const NORD = [["chefin", 205], ["projektmanager", 450], ["verwaltung", 610], ["qm", 770], ["lnb", 1175], ["lohn", 1335]];
+  const SUED = [["einsatzleiter", 210], ["unterkunft", 450], ["fahrgemeinschaft", 610], ["material", 770], ["fuhrpark", 1090], ["master", 1250]];
+  const X_W = 50, X_O = 1560, TURM = { x: 1010, y: 318, h: 172 }, BAU = { x: 1452, y: 588 };
+  const HAUPT_P = [[-40, haupt(-40)], [370, 245], [1010, 565], [1640, haupt(1640)]];
+  const RING_P = [[X_W, haupt(X_W) - AB], [370, 245 - AB], [1010, 565 - AB], [X_O, haupt(X_O) - AB], [X_O, haupt(X_O) + AB], [1010, 565 + AB], [370, 245 + AB], [X_W, haupt(X_W) + AB]];
+  const STICH = [[[1010, 565 - AB], [TURM.x, TURM.y]], [[1340, haupt(1340) + AB], [BAU.x, BAU.y]]];
+  const P = new Map();   // id → { x, y } : le point du nœud sur le dessin
+  let A = null, CTX = null, SVG = null, RAHMEN = null, FXG = null, RING = null, RING_L = 0;
+  const HALT = {};
+  const RUHE = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const pname = (p) => (A.profilName && A.profilName(p)) || (A.profile && (A.profile()[p] || p)) || p;
   const std = (x) => (x == null ? "nicht gemessen" : `${A.zahl(x)} Std.`);
+  const el = (tag, attr, eltern) => { const e = document.createElementNS(NS, tag); for (const k in attr) e.setAttribute(k, attr[k]); if (eltern) eltern.appendChild(e); return e; };
+  // un tracé aux coins arrondis
+  function weg(pts, r, zu) {
+    const n = pts.length, d = []; const hin = (a, b, l) => { const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1; return [a[0] + (dx / L) * l, a[1] + (dy / L) * l]; };
+    for (let i = 0; i < n; i += 1) { const p = pts[i], v = pts[(i - 1 + n) % n], w = pts[(i + 1) % n]; if (!zu && (i === 0 || i === n - 1)) { d.push(`${i ? "L" : "M"}${p[0]} ${p[1]}`); continue; }
+      const a = hin(p, v, r), b = hin(p, w, r); d.push(`${i ? "L" : "M"}${a[0].toFixed(1)} ${a[1].toFixed(1)}Q${p[0]} ${p[1]} ${b[0].toFixed(1)} ${b[1].toFixed(1)}`); }
+    return d.join("") + (zu ? "Z" : "");
+  }
 
-  // ---------- matériaux ----------
-  const M = (c, o = {}) => { const m = new (T().MeshStandardMaterial)({ color: new (T().Color)(c), roughness: o.rau ?? 0.6, metalness: o.metall ?? 0.1, emissive: new (T().Color)(o.leucht || 0x000000), emissiveIntensity: o.staerke ?? 1, transparent: o.deckkraft != null, opacity: o.deckkraft ?? 1 }); m.userData.basis = m.opacity; return m; };
-  const box = (w, h, d, m) => { const b = new (T().Mesh)(new (T().BoxGeometry)(w, h, d), m); b.castShadow = true; b.receiveShadow = true; return b; };
-  let zufall = 7; const rnd = () => { zufall = (zufall * 16807) % 2147483647; return zufall / 2147483647; };
-  // façade vitrée : une grille de fenêtres, certaines allumées (chaud / froid)
-  function fenster(spalten, reihen, anteil) {
-    const c = document.createElement("canvas"); c.width = spalten * 16; c.height = reihen * 16; const g = c.getContext("2d");
-    g.fillStyle = "#0E1420"; g.fillRect(0, 0, c.width, c.height);
-    for (let y = 0; y < reihen; y += 1) for (let x = 0; x < spalten; x += 1) {
-      const an = rnd() < anteil; const r = rnd();
-      g.fillStyle = an ? (r < 0.5 ? "#E9B26B" : r < 0.78 ? "#C98F52" : r < 0.92 ? "#FFE2B4" : "#86BEE8") : (rnd() < 0.5 ? "#141B27" : "#1B2431");
-      g.fillRect(x * 16 + 1, y * 16 + 3, 14, 9);
+  // ---------- la ville en arrière-plan (canvas, une seule fois) ----------
+  const hash = (i, j, s = 0) => { let h = (i * 374761393 + j * 668265263 + s * 2147483647) | 0; h = (h ^ (h >>> 13)) * 1274126177; h ^= h >>> 16; return ((h >>> 0) % 100000) / 100000; };
+  function abstand(x, y) {
+    let m = 1e9; const seg = (a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1]; const t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy || 1))); m = Math.min(m, Math.hypot(x - a[0] - t * dx, y - a[1] - t * dy)); };
+    for (let i = 0; i < HAUPT_P.length - 1; i += 1) seg(HAUPT_P[i], HAUPT_P[i + 1]);
+    for (let i = 0; i < RING_P.length; i += 1) seg(RING_P[i], RING_P[(i + 1) % RING_P.length]);
+    STICH.forEach(([a, b]) => seg(a, b)); return m;
+  }
+  function stadtMalen(cv) {
+    const dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = W * dpr; cv.height = H * dpr; const g = cv.getContext("2d"); g.scale(dpr, dpr);
+    const bg = g.createRadialGradient(820, 360, 80, 820, 360, 980); bg.addColorStop(0, "#143042"); bg.addColorStop(0.55, "#0E2433"); bg.addColorStop(1, "#081823"); g.fillStyle = bg; g.fillRect(0, 0, W, H);
+    const a = 30, b = 15, mitte = [[560, 250, 150], [1240, 300, 170], [820, 560, 150], [300, 520, 120], [1440, 520, 110], [980, 120, 130]];
+    const poly = (pts, f) => { g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); g.fillStyle = f; g.fill(); };
+    const Z_ = []; for (let i = -34; i <= 34; i += 1) for (let j = -34; j <= 34; j += 1) { const cx = 800 + (i - j) * a, cy = 372 + (i + j) * b; if (cx < -50 || cx > W + 50 || cy < -30 || cy > H + 100) continue; Z_.push([i, j, cx, cy]); }
+    Z_.sort((p, q) => (p[0] + p[1]) - (q[0] + q[1]));
+    for (const [i, j, cx, cy] of Z_) {
+      const fluss = i === 5 || i === 6, d = abstand(cx, cy), r1 = hash(i, j), r2 = hash(i, j, 1), r3 = hash(i, j, 2);
+      if (fluss) { poly([[cx - a, cy], [cx, cy - b], [cx + a, cy], [cx, cy + b]], "#0A2A3D"); if (r1 < 0.5) { g.strokeStyle = "rgba(120,190,215,.10)"; g.lineWidth = 1; g.beginPath(); g.moveTo(cx - 12 + r2 * 10, cy - 2 + r3 * 6); g.lineTo(cx + 2 + r2 * 10, cy - 9 + r3 * 6); g.stroke(); } continue; }
+      if (d < 21) { poly([[cx - a, cy], [cx, cy - b], [cx + a, cy], [cx, cy + b]], "rgba(6,18,27,.55)"); continue; }
+      if (i === 4 || i === 7 || r1 < 0.07) {   // quai du fleuve et petits parcs : des arbres
+        poly([[cx - a * 0.8, cy], [cx, cy - b * 0.8], [cx + a * 0.8, cy], [cx, cy + b * 0.8]], "#10303A");
+        for (let t = 0; t < 4; t += 1) { const tx = cx + (hash(i, j, 5 + t) - 0.5) * 30, ty = cy + (hash(i, j, 9 + t) - 0.5) * 12; g.fillStyle = "#0F2F33"; g.beginPath(); g.ellipse(tx, ty, 5, 2.5, 0, 0, 7); g.fill(); g.fillStyle = t % 2 ? "#1F5A55" : "#27695F"; g.beginPath(); g.arc(tx, ty - 5, 4.6, 0, 7); g.fill(); g.fillStyle = "rgba(150,230,205,.18)"; g.beginPath(); g.arc(tx - 1.4, ty - 6.4, 2, 0, 7); g.fill(); }
+        continue; }
+      let dicht = 0; mitte.forEach(([mx, my, s]) => { dicht = Math.max(dicht, Math.exp(-((cx - mx) ** 2 + ((cy - my) * 1.6) ** 2) / (2 * s * s))); });
+      let h = 7 + r1 * 16 + dicht * (18 + r2 * 62); if (d < 62) h = Math.min(h, 10 + r2 * 9); if (Math.hypot(cx - TURM.x, cy - TURM.y) < 96 || Math.hypot(cx - BAU.x, cy - BAU.y - 26) < 70) h = Math.min(h, 9);
+      const fa = a * (0.66 + r3 * 0.16), fb = fa / 2, hell = 0.86 + r2 * 0.3; const ton = (r, gg, bb) => `rgb(${Math.round(r * hell)},${Math.round(gg * hell)},${Math.round(bb * hell)})`;
+      g.fillStyle = "rgba(4,12,19,.5)"; g.beginPath(); g.ellipse(cx + 5, cy + 3, fa * 1.05, fb * 1.05, 0, 0, 7); g.fill();
+      const kasten = (x, y, wa, wb, hh) => { poly([[x - wa, y], [x, y + wb], [x, y + wb - hh], [x - wa, y - hh]], ton(30, 52, 69)); poly([[x, y + wb], [x + wa, y], [x + wa, y - hh], [x, y + wb - hh]], ton(20, 37, 51)); poly([[x - wa, y - hh], [x, y - wb - hh], [x + wa, y - hh], [x, y + wb - hh]], ton(48, 78, 98));
+        g.strokeStyle = "rgba(160,215,235,.16)"; g.lineWidth = 1; g.beginPath(); g.moveTo(x - wa, y - hh); g.lineTo(x, y + wb - hh); g.lineTo(x + wa, y - hh); g.stroke(); };
+      kasten(cx, cy, fa, fb, h);
+      // fenêtres : quelques-unes allumées
+      const anteil = 0.1 + dicht * 0.24;
+      for (let k = 6; k < h - 3; k += 6.5) for (let u = 0; u < 4; u += 1) { const t = 0.16 + u * 0.23;
+        [[cx - fa + t * fa, cy + t * fb - k, 0.5], [cx + t * fa, cy + fb - t * fb - k, -0.5]].forEach(([x, y, s], seite) => { const z = hash(i * 7 + u, j * 5 + Math.round(k), seite + 3);
+          if (z < anteil) g.fillStyle = z < anteil * 0.14 ? "rgba(150,225,255,.85)" : `rgba(255,${205 + Math.round(z * 300) % 30},150,${0.55 + (z / anteil) * 0.4})`; else if (h > 26) g.fillStyle = "rgba(120,170,195,.10)"; else return;
+          g.beginPath(); g.moveTo(x, y); g.lineTo(x + 3.4, y + 3.4 * s); g.lineTo(x + 3.4, y + 3.4 * s - 3.2); g.lineTo(x, y - 3.2); g.closePath(); g.fill(); }); }
+      if (h > 44) kasten(cx - 3, cy - h - 1, fa * 0.36, fb * 0.36, 5 + r3 * 5); else if (h > 22 && r3 < 0.5) kasten(cx + 4, cy - h, fa * 0.26, fb * 0.26, 3);
+      if (r2 < 0.1 && h < 30) { g.fillStyle = "rgba(255,196,120,.9)"; g.beginPath(); g.arc(cx - fa - 3, cy + 6, 1.3, 0, 7); g.fill(); g.fillStyle = "rgba(255,196,120,.14)"; g.beginPath(); g.arc(cx - fa - 3, cy + 6, 5, 0, 7); g.fill(); }
     }
-    const t = new (T().CanvasTexture)(c); t.anisotropy = 4; return t;
-  }
-  function glasMat(w, h, anteil) {
-    const tex = fenster(Math.max(5, Math.round(w / 0.42)), Math.max(6, Math.round(h / 0.62)), anteil * 0.62);
-    const m = new (T().MeshStandardMaterial)({ map: tex, emissiveMap: tex, emissive: new (T().Color)("#FFFFFF"), emissiveIntensity: 0.62, metalness: 0.82, roughness: 0.14, envMapIntensity: 1.6 }); m.userData.basis = 1; return m;
-  }
-  // une tour : socle de pierre, corps de verre, retrait, couronne lumineuse à la couleur de l'Abteilung
-  function turm(x, z, w, d, h, akzent, o = {}) {
-    const g = new (T().Group)(); const ak = new (T().Color)(akzent);
-    const sockel = box(w + 1.2, 0.9, d + 1.2, M("#2A2F3A", { rau: 0.5, metall: 0.3 })); sockel.position.y = 0.45; g.add(sockel);
-    const eingang = box(w * 0.5, 0.5, 0.08, M("#FFE2B0", { leucht: "#FFD08A", staerke: 2.2 })); eingang.position.set(0, 0.45, (d + 1.2) / 2 + 0.03); g.add(eingang);
-    const h1 = o.stufen === false ? h : h * 0.72;
-    const k1 = box(w, h1, d, o.grau ? M("#5B626E", { rau: 0.6, metall: 0.3 }) : glasMat(w, h1, o.anteil ?? 0.55)); k1.position.y = 0.9 + h1 / 2; g.add(k1);
-    if (o.stufen !== false) { const h2 = h - h1; const k2 = box(w * 0.72, h2, d * 0.72, o.grau ? M("#5B626E", { rau: 0.6, metall: 0.3 }) : glasMat(w * 0.72, h2, o.anteil ?? 0.55)); k2.position.y = 0.9 + h1 + h2 / 2; g.add(k2); }
-    const top = 0.9 + h;
-    const kr = box(w * (o.stufen === false ? 1.04 : 0.76), 0.22, d * (o.stufen === false ? 1.04 : 0.76), M(akzent, { leucht: akzent, staerke: o.grau ? 0.25 : 2.4 })); kr.position.y = top + 0.11; g.add(kr);
-    const band = box(w + 0.06, 0.16, d + 0.06, M(akzent, { leucht: akzent, staerke: o.grau ? 0.2 : 1.8 })); band.position.y = 0.9 + h1 + 0.08; g.add(band);
-    [[-1, 1], [1, 1]].forEach(([sx, sz]) => { const f = box(0.14, h1, 0.14, M(akzent, { leucht: ak, staerke: o.grau ? 0.15 : 1.3 })); f.position.set(sx * (w / 2 + 0.02), 0.9 + h1 / 2, sz * (d / 2 + 0.02)); g.add(f); });
-    const dach = box(w * 0.3, 0.5, d * 0.3, M("#30363F", { rau: 0.7 })); dach.position.y = top + 0.45; g.add(dach);
-    const mastH = Math.max(1.2, h * 0.14); const ms = new (T().Mesh)(new (T().CylinderGeometry)(0.05, 0.07, mastH, 6), M("#AEB8C6", { metall: 0.8, rau: 0.3 })); ms.position.y = top + 0.7 + mastH / 2; g.add(ms);
-    const bl = new (T().Mesh)(new (T().SphereGeometry)(0.14, 10, 8), M("#FF4A3D", { leucht: "#FF4A3D", staerke: 3 })); bl.position.y = top + 0.7 + mastH; g.add(bl);
-    g.position.set(x, 0, z); g.userData.top = top; return g;
-  }
-  function palme(x, z, h) {
-    const g = new (T().Group)(); const st = new (T().Mesh)(new (T().CylinderGeometry)(0.1, 0.18, h, 7), M("#6B4E3A", { rau: 0.9 })); st.position.y = h / 2; st.rotation.z = 0.06; st.castShadow = true; g.add(st);
-    for (let i = 0; i < 7; i += 1) { const b = new (T().Mesh)(new (T().ConeGeometry)(0.28, 2.2, 5), M("#2F9C72", { rau: 0.7, leucht: "#0E3A2A", staerke: 0.6 })); b.position.y = h; b.rotation.z = 1.15; const p = new (T().Group)(); p.add(b); b.position.x = 0.95; p.position.y = 0; p.rotation.y = (i / 7) * Math.PI * 2; b.castShadow = true; g.add(p); }
-    g.position.set(x, 0, z); return g;
-  }
-  const dekor = (o) => { o.traverse((c) => { c.userData.dekor = true; }); return o; };
-
-  // ---------- positions ----------
-  function plaetze(ctx) {
-    A = ctx.A;
-    Z.essenzPlatz("zw.tuerme", CX, 20, CZ);
-    G_WINKEL.forEach((w, i) => { const [x, z] = auf(R_GLEIS, w); Z.essenzPlatz(`g${i + 1}`, x, 1.2, z); });
-    HAEUSER.forEach(([p, w]) => { const [x, z] = auf(R_HAUS, w); const s = Math.sin(rad(w)); const last = ((A.stadt().profile[p] || {}).last) || 80;
-      HOEHE[p] = Math.round((6.5 + 9 * (1 - s) / 2 + Math.min(5, last / 60)) * 10) / 10; Z.essenzPlatz(`prof.${p}`, x, 0.9 + HOEHE[p], z); });
-    const [bx, bz] = auf(29.5, 90); Z.essenzPlatz("bs.B", bx, 1.2, bz);
+    const v = g.createRadialGradient(800, 370, 380, 800, 370, 1000); v.addColorStop(0, "rgba(5,14,21,0)"); v.addColorStop(1, "rgba(5,14,21,.62)"); g.fillStyle = v; g.fillRect(0, 0, W, H);
   }
 
-  // ---------- construction ----------
-  let RING_KURVE = null; const PULS = [];
-  function bauen(ctx) {
-    A = ctx.A; CTX = ctx; G = ctx.gruppe; G.userData.essenz = true; G.name = "essenz";
-    const k = A.kette();
-    // sol : asphalte mouillé (reflète le ciel), place de la tour, chaussée
-    const boden = new (T().Mesh)(new (T().CircleGeometry)(64, 96), M("#17161D", { rau: 0.22, metall: 0.55 })); boden.rotation.x = -Math.PI / 2; boden.receiveShadow = true; G.add(dekor(boden));
-    const platz = new (T().Mesh)(new (T().CircleGeometry)(11, 64), M("#2B2A33", { rau: 0.35, metall: 0.4 })); platz.rotation.x = -Math.PI / 2; platz.position.set(CX, 0.02, CZ); platz.receiveShadow = true; G.add(dekor(platz));
-    boden.position.set(CX, 0, CZ);
-    [[11.2, "#FFD9A3", 0.9], [R_HAUS - 6.2, "#FFFFFF", 0.35], [R_HAUS + 6.5, "#FFFFFF", 0.2]].forEach(([r, c, s]) => { const m = new (T().Mesh)(new (T().RingGeometry)(r, r + 0.14, 128), M(c, { leucht: c, staerke: s })); m.rotation.x = -Math.PI / 2; m.position.set(CX, 0.03, CZ); G.add(dekor(m)); });
-
-    // la tour du Zwilling : deux tours de verre jumelles, une passerelle, l'anneau du Regelkreis qui tourne
-    const turmG = new (T().Group)();
-    [[-2.9, 30], [2.9, 27]].forEach(([dx, h]) => { const t = turm(CX + dx, CZ, 4.2, 4.2, h, "#FFD27A", { anteil: 0.72 }); turmG.add(t); });
-    const steg = box(2.4, 0.7, 1.6, M("#DCE8FF", { leucht: "#BFD8FF", staerke: 1.4, metall: 0.6, rau: 0.2 })); steg.position.set(CX, 16, CZ); turmG.add(steg);
-    const ring = new (T().Mesh)(new (T().TorusGeometry)(6.2, 0.16, 12, 96), M("#FFD27A", { leucht: "#FFC14D", staerke: 2.6 })); ring.rotation.x = Math.PI / 2; ring.position.set(CX, 22, CZ); turmG.add(ring);
-    const laeufer = new (T().Mesh)(new (T().SphereGeometry)(0.34, 14, 10), M("#FFFFFF", { leucht: "#FFE6A8", staerke: 4 })); turmG.add(laeufer);
-    Z.tick((dt, t) => { laeufer.position.set(CX + 6.2 * Math.cos(t * 0.6), 22, CZ + 6.2 * Math.sin(t * 0.6)); });
-    Z.kennung(turmG, "zw.tuerme"); G.add(turmG);
-    G.add(Z.label("Der Zwilling", CX, 33.5, CZ, { k: "zw.tuerme", lod: 1, cls: "gross" }));
-
-    // la ligne circulaire de la Kette der Stunde : ballast, rails, traverses
-    const schotter = new (T().Mesh)(new (T().RingGeometry)(R_GLEIS - 1.2, R_GLEIS + 1.2, 128), M("#3A3840", { rau: 0.9 })); schotter.rotation.x = -Math.PI / 2; schotter.position.set(CX, 0.05, CZ); schotter.receiveShadow = true; G.add(dekor(schotter));
-    [R_GLEIS - 0.45, R_GLEIS + 0.45].forEach((r) => { const s = new (T().Mesh)(new (T().TorusGeometry)(r, 0.07, 6, 180), M("#C9D2DE", { metall: 0.95, rau: 0.18 })); s.rotation.x = Math.PI / 2; s.position.set(CX, 0.2, CZ); G.add(dekor(s)); });
-    { const n = 150, im = new (T().InstancedMesh)(new (T().BoxGeometry)(1.5, 0.08, 0.22), M("#4A3F38", { rau: 0.9 }), n), o = new (T().Object3D)();
-      for (let i = 0; i < n; i += 1) { const a = (i / n) * Math.PI * 2; o.position.set(CX + R_GLEIS * Math.cos(a), 0.1, CZ + R_GLEIS * Math.sin(a)); o.rotation.y = -a; o.updateMatrix(); im.setMatrixAt(i, o.matrix); } G.add(dekor(im)); }
-    { const pts = []; for (let i = 0; i <= 160; i += 1) { const a = rad(G_WINKEL[0]) - (i / 160) * Math.PI * 2; pts.push(Z.V(CX + R_GLEIS * Math.cos(a), 0.25, CZ + R_GLEIS * Math.sin(a))); } RING_KURVE = Z.polylinie(pts); }
-    // les heures : lumières dorées qui roulent de gare en gare
-    const stunden = Z.lichter(RING_KURVE, { anzahl: 44, farbe: "zw-gold", tempo: 0.014, groesse: 0.2, hebung: 0.55 }); stunden.traverse((c) => { c.userData.immer = true; }); G.add(stunden);
-    const zug = Z.zug(RING_KURVE, { farbe: "#E6ECF5", tempo: 0.02, wagen: 4 }); zug.scale.set(1, 1, 1); zug.traverse((c) => { if (c.isMesh) { c.scale.set(2.2, 2.2, 2.2); c.userData.dekor = true; } }); G.add(zug);
-
-    // les 7 gares
-    for (let n = 1; n <= 7; n += 1) {
-      const g = A.glied(n), w = G_WINKEL[n - 1], [x, z] = auf(R_GLEIS, w), [hx, hz] = auf(R_GLEIS + 2.6, w);
-      const eng = n === k.engpass, farbe = !g.gemessen ? "#8A94A3" : eng ? "#FF5A4E" : g.verlust > 0 ? "#FFB547" : "#3DDC97";
-      const st = new (T().Group)();
-      const bahnsteig = box(6.4, 0.5, 2.4, M("#C4C8D2", { rau: 0.55, metall: 0.15 })); bahnsteig.position.y = 0.25; st.add(bahnsteig);
-      const kante = box(6.4, 0.08, 0.16, M(farbe, { leucht: farbe, staerke: 2.2 })); kante.position.set(0, 0.52, -1.14); st.add(kante);
-      const dach = new (T().Mesh)(new (T().CylinderGeometry)(1.5, 1.5, 6, 24, 1, true, 0, Math.PI), M("#BFE3FF", { deckkraft: g.gemessen ? 0.38 : 0.16, metall: 0.4, rau: 0.08 })); dach.material.side = T().DoubleSide; dach.rotation.z = Math.PI / 2; dach.position.y = 1.5; st.add(dach);
-      [-2.6, 0, 2.6].forEach((dx) => { const b = new (T().Mesh)(new (T().TorusGeometry)(1.5, 0.06, 6, 20, Math.PI), M("#E6ECF5", { metall: 0.9, rau: 0.25 })); b.rotation.y = Math.PI / 2; b.position.set(dx, 1.5, 0); st.add(b); });
-      [[-2.8, 1.0], [2.8, 1.0], [-2.8, -1.0], [2.8, -1.0]].forEach(([dx, dz]) => { const p = new (T().Mesh)(new (T().CylinderGeometry)(0.07, 0.07, 1.0, 8), M("#E6ECF5", { metall: 0.9, rau: 0.25 })); p.position.set(dx, 1.0, dz); st.add(p); });
-      const schild = box(2.2, 0.7, 0.12, M("#11161D", { rau: 0.4 })); schild.position.set(0, 3.5, 0); st.add(schild);
-      const licht = box(2.0, 0.12, 0.14, M(farbe, { leucht: farbe, staerke: 3 })); licht.position.set(0, 3.1, 0); st.add(licht);
-      if (eng) { const pr = new (T().Mesh)(new (T().RingGeometry)(3.6, 3.9, 48), M("#FF5A4E", { leucht: "#FF5A4E", staerke: 3, deckkraft: 0.9 })); pr.rotation.x = -Math.PI / 2; pr.position.y = 0.08; pr.material.side = T().DoubleSide; st.add(pr); PULS.push([pr, licht, kante]); }
-      st.position.set(hx, 0, hz); st.rotation.y = -rad(w) + Math.PI / 2; Z.kennung(st, `g${n}`, { lohn: n === 6 }); G.add(st);
-      const [lx, lz] = auf(R_GLEIS + 3.2, w);
-      G.add(Z.label(`${eng ? "<span class=\"rot\">Hier hakt es</span><br>" : ""}<b>${n} · ${esc(g.label)}</b><br><span class="zahl">${esc(std(g.stunden))}</span>`, lx, 5.4, lz, { k: `g${n}`, lod: 1, cls: eng ? "t pill" : n === 6 ? "t lohn" : "t" }));
-    }
-    Z.tick((dt, t) => { const s = 1 + 0.16 * Math.sin(t * 3.2); PULS.forEach(([pr, a, b]) => { pr.scale.set(s, s, 1); pr.material.opacity = 0.55 + 0.4 * Math.sin(t * 3.2); a.material.emissiveIntensity = 2.2 + 1.6 * Math.sin(t * 3.2); b.material.emissiveIntensity = 2.2 + 1.6 * Math.sin(t * 3.2); }); });
-    // les heures arrêtées devant le goulot
-    { const n = k.engpass, w = G_WINKEL[n - 1] + 11, [x, z] = auf(R_GLEIS, w); const stau = new (T().Group)();
-      for (let i = 0; i < 9; i += 1) { const s = new (T().Mesh)(new (T().SphereGeometry)(0.24, 12, 10), M("#FFD27A", { leucht: "#FF8A3D", staerke: 2.6 })); s.position.set((i % 3 - 1) * 0.55, 0.5 + Math.floor(i / 3) * 0.5, 0); stau.add(s); }
-      stau.position.set(x, 0, z); stau.rotation.y = -rad(w); Z.kennung(stau, "luecke"); G.add(stau);
-      const lg = A.goldwert ? A.goldwert("Z-MON-04") : null;
-      G.add(Z.label(`<span class="rot">${esc(lg ? lg.ziel : `${A.zahl(k.luecke)} Std. zu prüfen`)}</span>`, x, 2.9, z, { k: "luecke", lod: 1, cls: "t" })); Z.essenzPlatz("luecke", x, 1.2, z); }
-
-    // les 12 Abteilungen : des tours de verre à leur couleur
-    HAEUSER.forEach(([p, w]) => {
-      const [x, z] = auf(R_HAUS, w), h = HOEHE[p], lohn = p === "lohn"; const col = `#${Z.farbe(p).getHexString()}`;
-      const t = turm(x, z, 4.6, 4.6, h, lohn ? "#8A94A3" : col, { grau: lohn, stufen: h > 9, anteil: 0.45 + rnd() * 0.25 }); t.rotation.y = -rad(w) + Math.PI / 2;
-      Z.kennung(t, `prof.${p}`, { lohn }); G.add(t);
-      const [lx, lz] = auf(R_HAUS + 1.2, w);
-      G.add(Z.label(lohn ? `${esc(pname(p))}<br><span class="klein">ohne Link</span>` : `<b>${esc(pname(p))}</b>`, lx, 0.9 + h + 2.6, lz, { k: `prof.${p}`, lod: 1, cls: lohn ? "t lohn" : "t" }));
-    });
-    // la Baustelle B (erfunden) : c'est ici que les Störungen frappent
-    { const [x, z] = auf(29.5, 90); const bs = new (T().Group)();
-      const fl = box(6.5, 0.12, 4.2, M("#3A3328", { rau: 0.9 })); fl.position.y = 0.06; bs.add(fl);
-      [[-2, 0.6, "#E0B03A"], [-0.4, 0.6, "#4F8FD6"], [-1.2, 1.5, "#D65A4F"]].forEach(([dx, y, c]) => { const ct = box(1.5, 0.85, 0.8, M(c, { rau: 0.6, metall: 0.3 })); ct.position.set(dx, y, -0.9); bs.add(ct); });
-      const kr = Z.kran(1.8, 0.6, 6.5); kr.traverse((c) => { if (c.material && c.material.emissive) { c.material.emissive.set("#5A4208"); } }); bs.add(kr);
-      for (let i = 0; i < 8; i += 1) { const p = box(0.1, 0.7, 0.1, M(i % 2 ? "#FFFFFF" : "#FF7A2E", { leucht: i % 2 ? "#444444" : "#FF7A2E", staerke: 0.8 })); p.position.set(-3 + i * 0.86, 0.35, 2.0); bs.add(p); }
-      const fl2 = new (T().Mesh)(new (T().SphereGeometry)(0.2, 10, 8), M("#FFF4D6", { leucht: "#FFE9B0", staerke: 4 })); fl2.position.set(-2.8, 3.2, 1.2); bs.add(fl2); const fm = new (T().Mesh)(new (T().CylinderGeometry)(0.05, 0.05, 3.2, 6), M("#AEB8C6", { metall: 0.8 })); fm.position.set(-2.8, 1.6, 1.2); bs.add(fm);
-      bs.position.set(x, 0, z); Z.kennung(bs, "bs.B"); G.add(bs);
-      G.add(Z.label("Baustelle B <span class=\"klein\">(erfunden)</span>", x, 4.4, z + 2.4, { k: "bs.B", lod: 1, cls: "t" })); }
-
-    // décor : palmiers, lampadaires (un seul maillage instancié pour les ampoules)
-    for (let i = 0; i < 18; i += 1) { const w = i * 20 + 10, [x, z] = auf(46.5 + (i % 2) * 2.5, w); G.add(dekor(palme(x, z, 4.2 + (i % 3) * 0.7))); }
-    { const n = 30, mast = new (T().InstancedMesh)(new (T().CylinderGeometry)(0.045, 0.06, 2.6, 6), M("#8D97A6", { metall: 0.8, rau: 0.35 }), n), birne = new (T().InstancedMesh)(new (T().SphereGeometry)(0.17, 10, 8), M("#FFE9C2", { leucht: "#FFD08A", staerke: 3.2 }), n), o = new (T().Object3D)();
-      for (let i = 0; i < n; i += 1) { const [x, z] = auf(27.2, i * 12 + 6); o.position.set(x, 1.3, z); o.rotation.set(0, 0, 0); o.updateMatrix(); mast.setMatrixAt(i, o.matrix); o.position.set(x, 2.7, z); o.updateMatrix(); birne.setMatrixAt(i, o.matrix); } G.add(dekor(mast)); G.add(dekor(birne)); }
-
-    fxGruppe = new (T().Group)(); G.add(fxGruppe);
-    Z.tick((dt, t) => fxTick(dt, t));
-    setTimeout(oberflaeche, 0);
+  // ---------- les branchements du système (SVG) ----------
+  const breite = (t, fs = 14) => Math.round(String(t).length * fs * 0.56);
+  // un nœud : anneaux au sol, tige, étiquette (comme une halte sur un plan de réseau)
+  function knoten(id, x, y, o) {
+    P.set(id, { x, y });
+    const f = o.farbe, w = Math.max(o.min || 0, 44 + Math.max(breite(o.name), o.wert ? breite(o.wert, 12) : 0)), h = o.wert ? 44 : 30, st = o.stiel ?? 30, ky = y - st - h, kx = x - w / 2;
+    const tot = o.lohn; const attr = tot ? `class="e2n lohn" aria-disabled="true"` : `class="zs-lab e2n${o.cls ? ` ${o.cls}` : ""}" data-k="${esc(id)}" tabindex="0" role="button" aria-label="${esc(o.name)}${o.wert ? ` · ${esc(o.wert)}` : ""}"`;
+    return `<g ${attr} data-e="${esc(id)}">${tot ? `<title>Lohn bleibt außen: nur sichtbar, ohne Link</title>` : ""}
+<ellipse class="e2-r3" cx="${x}" cy="${y}" rx="${o.gross ? 34 : 26}" ry="${o.gross ? 17 : 13}" fill="none" stroke="${f}" stroke-opacity=".22" stroke-width="1.5"/>
+<ellipse class="e2-r2" cx="${x}" cy="${y}" rx="${o.gross ? 22 : 17}" ry="${o.gross ? 11 : 8.5}" fill="${f}" fill-opacity=".10" stroke="${f}" stroke-opacity=".5" stroke-width="1.5"/>
+<line x1="${x}" y1="${y - 7}" x2="${x}" y2="${ky + h}" stroke="${f}" stroke-opacity=".75" stroke-width="1.5"/>
+<circle cx="${x}" cy="${y}" r="${o.gross ? 8.5 : 7}" fill="#0A1B27" stroke="${f}" stroke-width="3.2"${o.glut ? ` filter="url(#e2-glut)"` : ""}/>
+<rect class="e2-karte" x="${kx}" y="${ky}" width="${w}" height="${h}" rx="9" fill="#0D1D2A" fill-opacity=".94" stroke="${f}" stroke-opacity=".6" stroke-width="1.2"/>
+<rect x="${kx + 6}" y="${ky + (h - 20) / 2}" width="20" height="20" rx="5.5" fill="${f}"${tot ? ` fill-opacity=".55"` : ""}/>
+<text x="${kx + 16}" y="${ky + h / 2 + 4.5}" text-anchor="middle" font-size="12" font-weight="800" fill="#06141D">${esc(o.marke || "")}</text>
+<text x="${kx + 34}" y="${ky + (o.wert ? 18.5 : 20)}" font-size="14" font-weight="700" fill="${tot ? "#8FA0AE" : "#F2F7FA"}">${esc(o.name)}</text>
+${o.wert ? `<text x="${kx + 34}" y="${ky + 35}" font-size="12" font-weight="600" fill="${o.wertFarbe || "#9FB6C6"}">${esc(o.wert)}</text>` : ""}</g>`;
   }
+  function zeichnen() {
+    const k = A.kette(), eng = k.engpass, MINT = "#3FE0B0", GRAU = "#8FA6BC", ROT = "#FF5A4E", GELB = "#FFB547";
+    const hauptD = weg(HAUPT_P, 46, false), ringD = weg(RING_P, 42, true), xe = GX[eng - 1];
+    const teil = []; teil.push(`<defs>
+<filter id="e2-glut" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="e2-weich" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="7"/></filter>
+<linearGradient id="e2-haupt" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${W}" y2="0"><stop offset="0" stop-color="${MINT}"/><stop offset="${((xe - 8) / W).toFixed(3)}" stop-color="${MINT}"/><stop offset="${((xe + 26) / W).toFixed(3)}" stop-color="${GRAU}"/><stop offset="1" stop-color="${GRAU}"/></linearGradient>
+<linearGradient id="e2-glasL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFF1FF"/><stop offset="1" stop-color="#2E7C9E"/></linearGradient>
+<linearGradient id="e2-glasR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6FC6E6"/><stop offset="1" stop-color="#1B526E"/></linearGradient>
+<clipPath id="e2-gemessen"><rect x="-50" y="0" width="${xe + 50 + 10}" height="${H}"/></clipPath></defs>`);
+    // lignes : lit sombre, lueur, deux rails, traverses
+    const gleis = (d, o) => `<path d="${d}" fill="none" stroke="#071620" stroke-opacity=".88" stroke-width="${o.b + 12}" stroke-linecap="round" stroke-linejoin="round"/>
+${o.glut ? `<path d="${d}" fill="none" stroke="${o.glut}" stroke-opacity=".5" stroke-width="${o.b + 4}" filter="url(#e2-weich)" clip-path="url(#e2-gemessen)"/>` : ""}
+<path d="${d}" fill="none" stroke="${o.farbe}" stroke-opacity="${o.deck ?? 1}" stroke-width="${o.b}" stroke-linejoin="round"/>
+<path d="${d}" fill="none" stroke="#0A1C28" stroke-width="${o.b - 3.4}" stroke-linejoin="round"/>
+<path d="${d}" fill="none" stroke="${o.farbe}" stroke-opacity="${(o.deck ?? 1) * 0.45}" stroke-width="${o.b - 3.4}" stroke-dasharray="1.6 7" stroke-linejoin="round"/>`;
+    teil.push(`<g class="e2-netz">`);
+    teil.push(gleis(ringD, { b: 8, farbe: "#7FA0B8", deck: 0.7 }));
+    STICH.forEach(([a, b]) => teil.push(gleis(`M${a[0]} ${a[1]}L${b[0]} ${b[1]}`, { b: 7, farbe: "#7FA0B8", deck: 0.6 })));
+    teil.push(gleis(hauptD, { b: 11, farbe: "url(#e2-haupt)", glut: MINT }));
+    teil.push(`<path id="e2-ring" d="${ringD}" fill="none" stroke="none"/><path id="e2-hauptweg" d="${hauptD}" fill="none" stroke="none"/></g>`);
+    teil.push(`<g id="e2-stunden"></g>`);
+
+    // la Baustelle B (erfunden) : là où les Störungen frappent
+    { const x = BAU.x, y = BAU.y; teil.push(`<g class="e2-bau" data-e="bs.B" aria-hidden="true"><path d="M${x + 22} ${y + 26}l58 -29 56 28 -58 29z" fill="#27323A" stroke="#F2A33A" stroke-opacity=".7" stroke-dasharray="7 5" stroke-width="1.5"/>
+<path d="M${x + 74} ${y + 30}v-58M${x + 74} ${y - 28}l44 22M${x + 74} ${y - 28}l-16 -8M${x + 74} ${y - 40}l44 34M${x + 74} ${y - 40}v12" stroke="#F2B632" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M${x + 110} ${y - 10}v14" stroke="#C9D4DC" stroke-width="1"/><rect x="${x + 105}" y="${y + 4}" width="10" height="7" fill="#C9D4DC"/>
+<path d="M${x + 44} ${y + 20}l18 9 0 -9 -18 -9z" fill="#3B82B8"/><path d="M${x + 62} ${y + 29}l12 -6 0 -9 -12 6z" fill="#27608C"/><path d="M${x + 44} ${y + 11}l12 -6 18 9 -12 6z" fill="#5BA3D6"/>
+<path d="M${x + 88} ${y + 32}l8 -12 8 12z" fill="#8C979F"/><circle cx="${x + 74}" cy="${y - 42}" r="2.6" fill="#FFB547" filter="url(#e2-glut)"/></g>`); }
+    // le Zwilling : une tour de verre, seule de son espèce
+    { const x = TURM.x, y = TURM.y, h = TURM.h, a = 23, b = 11.5; let fen = "";
+      for (let r = 0; r < 13; r += 1) for (let c = 0; c < 3; c += 1) { const ky = y - 14 - r * 11.6, t = 0.16 + c * 0.28; if (hash(r, c, 77) < 0.62) fen += `<path d="M${(x - a + t * a).toFixed(1)} ${(ky + t * b).toFixed(1)}l5 2.5v-6l-5 -2.5z" fill="#FFF1CC" fill-opacity="${(0.55 + hash(r, c, 78) * 0.45).toFixed(2)}"/>`; if (hash(r, c, 79) < 0.5) fen += `<path d="M${(x + t * a).toFixed(1)} ${(ky + b - t * b).toFixed(1)}l5 -2.5v-6l-5 2.5z" fill="#E9FBFF" fill-opacity="${(0.35 + hash(r, c, 80) * 0.4).toFixed(2)}"/>`; }
+      teil.push(`<g class="e2-turm" data-e="zw.tuerme" aria-hidden="true"><ellipse cx="${x}" cy="${y + 2}" rx="64" ry="32" fill="#7FE3FF" fill-opacity=".10"/><ellipse cx="${x}" cy="${y + 2}" rx="40" ry="20" fill="none" stroke="#9FEAFF" stroke-opacity=".35"/>
+<path d="M${x - a} ${y}L${x} ${y + b}V${y + b - h}L${x - a} ${y - h}z" fill="url(#e2-glasL)" fill-opacity=".9"/><path d="M${x} ${y + b}L${x + a} ${y}V${y - h}L${x} ${y + b - h}z" fill="url(#e2-glasR)" fill-opacity=".92"/>
+<path d="M${x - a} ${y - h}L${x} ${y - b - h}L${x + a} ${y - h}L${x} ${y + b - h}z" fill="#E6FBFF"/>${fen}
+<path d="M${x - a} ${y - h}L${x} ${y + b - h}L${x + a} ${y - h}" fill="none" stroke="#FFFFFF" stroke-width="1.6" filter="url(#e2-glut)"/>
+<path d="M${x} ${y - h - 2}v-26" stroke="#DDF6FF" stroke-width="1.6"/><circle class="e2-bake" cx="${x}" cy="${y - h - 30}" r="3.2" fill="#FFFFFF" filter="url(#e2-glut)"/></g>`); }
+
+    // nœuds : 7 haltes de la Kette, 12 Abteilungen, le Zwilling, la Baustelle
+    teil.push(`<g id="e2-knoten">`);
+    for (let n = 1; n <= 7; n += 1) { const g = A.glied(n), x = GX[n - 1], y = haupt(x), e = n === eng, f = n === 6 ? "#7D8590" : !g.gemessen ? GRAU : e ? ROT : g.verlust > 0 ? GELB : MINT;
+      if (e) teil.push(`<ellipse class="e2-puls" cx="${x}" cy="${y}" rx="30" ry="15" fill="none" stroke="${ROT}" stroke-width="2.5" filter="url(#e2-glut)" data-e="g${n}"/>`);
+      if (n === 6) { teil.push(knoten(`g${n}`, x, y, { farbe: f, name: g.label, wert: `${std(g.stunden)} · Lohn außen`, marke: n, cls: "grau" })); continue; }
+      teil.push(knoten(`g${n}`, x, y, { farbe: f, name: g.label, wert: e ? `${std(g.stunden)} · hier hakt es` : std(g.stunden), wertFarbe: e ? "#FF9A91" : null, marke: n, glut: g.gemessen, gross: true, cls: g.gemessen ? "" : "grau" })); }
+    const abt = (liste, vz) => liste.forEach(([p, x]) => { const y = haupt(x) + vz * AB, lohn = p === "lohn"; HALT[`prof.${p}`] = [x, y];
+      teil.push(knoten(`prof.${p}`, x, y, { farbe: lohn ? "#7D8590" : `var(--abt-${p},#9AA7BC)`, name: pname(p), wert: lohn ? "ohne Link" : null, lohn, stiel: 24 })); });
+    abt(NORD, -1); abt(SUED, 1);
+    teil.push(knoten("bs.B", BAU.x, BAU.y, { farbe: "#F2A33A", name: "Baustelle B (erfunden)", marke: "B", stiel: 64 }));
+    teil.push(knoten("zw.tuerme", TURM.x, TURM.y, { farbe: "#9FEAFF", name: "Der Zwilling", marke: "Z", stiel: TURM.h + 46, glut: true, min: 150 }));
+    // les heures arrêtées avant le goulot
+    { const lg = A.goldwert ? A.goldwert("Z-MON-04") : null, x = xe - 62, y = haupt(x), t = lg ? lg.ziel : `${A.zahl(k.luecke)} Std. zu prüfen`, w = 26 + breite(t, 13); P.set("luecke", { x, y });
+      teil.push(`<g class="zs-lab e2n e2-luecke" data-k="luecke" data-e="luecke" tabindex="0" role="button" aria-label="${esc(t)}"><g id="e2-stau"></g><rect x="${x - w / 2}" y="${y + 20}" width="${w}" height="26" rx="13" fill="#2A1216" fill-opacity=".95" stroke="${ROT}" stroke-opacity=".7"/><text x="${x}" y="${y + 37.5}" text-anchor="middle" font-size="13" font-weight="700" fill="#FFB0A8">${esc(t)}</text></g>`); }
+    teil.push(`</g><g id="e2-fx"></g>`);
+    SVG.innerHTML = teil.join("\n");
+    FXG = SVG.querySelector("#e2-fx"); RING = SVG.querySelector("#e2-ring"); RING_L = RING.getTotalLength();
+    // les heures : lumières dorées qui roulent jusqu'au goulot ; au-delà, rares et pâles (nicht gemessen)
+    const hw = SVG.querySelector("#e2-hauptweg"), HL = hw.getTotalLength(), sg = SVG.querySelector("#e2-stunden"), stau = SVG.querySelector("#e2-stau");
+    let sEng = 0; for (let s = 0; s < HL; s += 4) { if (hw.getPointAtLength(s).x >= xe - 46) { sEng = s; break; } }
+    const L1 = [], L2 = []; for (let i = 0; i < 16; i += 1) L1.push(el("circle", { r: 4, fill: "#FFD27A", filter: "url(#e2-glut)" }, sg)); for (let i = 0; i < 6; i += 1) L2.push(el("circle", { r: 3.2, fill: "#FFD27A", "fill-opacity": 0.28 }, sg));
+    for (let i = 0; i < 8; i += 1) { const p = hw.getPointAtLength(sEng - 6 - i * 8.5); el("circle", { cx: p.x, cy: p.y - (i % 2) * 7, r: 3.6, fill: "#FFB547", filter: "url(#e2-glut)" }, stau); }
+    const sEnd = sEng - 78, s2 = sEng + 80;
+    STUNDEN = (t) => { L1.forEach((c, i) => { const u = ((i / L1.length + t * 0.045) % 1), p = hw.getPointAtLength(u * sEnd); c.setAttribute("cx", p.x); c.setAttribute("cy", p.y); c.setAttribute("opacity", u > 0.93 ? (1 - u) / 0.07 : u < 0.04 ? u / 0.04 : 1); });
+      L2.forEach((c, i) => { const u = ((i / L2.length + t * 0.02) % 1), p = hw.getPointAtLength(s2 + u * (HL - s2)); c.setAttribute("cx", p.x); c.setAttribute("cy", p.y); }); };
+    STUNDEN(0);
+    // survol = même bulle que le clavier ; la tour et la Baustelle (dessins) renvoient à leur nœud
+    SVG.querySelectorAll(".zs-lab.e2n").forEach((n) => { n.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") n.focus({ preventScroll: true }); }); n.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") n.blur(); }); n.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); n.dispatchEvent(new MouseEvent("click", { bubbles: true })); } }); });
+  }
+  let STUNDEN = () => {};
 
   // ---------- les symboles de la grammaire, en mouvement ----------
-  let fxGruppe = null; const FX = [];
-  const oben = (id, plus = 0) => { const p = Z.ESS.get(id); return p ? Z.V(p.x, p.y + plus, p.z) : null; };
-  const fuss = (id) => { const p = Z.ESS.get(id); if (!p) return null; const d = Z.V(CX - p.x, 0, CZ - p.z).normalize(); return Z.V(p.x + d.x * 4.2, 0.55, p.z + d.z * 4.2); };
-  function fxLeeren() { FX.length = 0; if (!fxGruppe) return; while (fxGruppe.children.length) fxGruppe.remove(fxGruppe.children[0]); }
-  const immer = (o) => { o.traverse((c) => { c.userData.immer = true; }); return o; };
-  function bogenKurve(a, b, hoch) { const m = a.clone().add(b).multiplyScalar(0.5); m.y = Math.max(a.y, b.y) + hoch; return new (T().QuadraticBezierCurve3)(a, m, b); }
+  const FX = [];
+  const ort = (id) => P.get(id) || null;
+  const spitze = () => ({ x: TURM.x, y: TURM.y - TURM.h - 6 });
+  function fxLeeren() { FX.length = 0; if (FXG) FXG.textContent = ""; }
+  const bogen = (a, b, hoch) => { const mx = (a.x + b.x) / 2 + (Math.abs(a.x - b.x) < 60 ? 70 : 0); return `M${a.x} ${a.y}Q${mx} ${Math.min(a.y, b.y) - hoch} ${b.x} ${b.y}`; };
   // éclair bleu = une Störung
   function fxBlitz(id) {
-    const z = oben(id, 0.4); if (!z) return; const pts = [Z.V(z.x + 5, z.y + 30, z.z - 6)];
-    for (let i = 1; i < 7; i += 1) { const u = i / 7; pts.push(Z.V(z.x + 5 * (1 - u) + (rnd() - 0.5) * 2.6, z.y + 30 * (1 - u), z.z - 6 * (1 - u) + (rnd() - 0.5) * 2.6)); } pts.push(z);
-    const m = M("#9AD4FF", { leucht: "#5FB8FF", staerke: 5, deckkraft: 1 }); const tube = new (T().Mesh)(new (T().TubeGeometry)(new (T().CatmullRomCurve3)(pts, false, "catmullrom", 0.05), 40, 0.16, 6), m);
-    const kern = new (T().Mesh)(new (T().SphereGeometry)(0.9, 16, 12), M("#DDF0FF", { leucht: "#7CC0FF", staerke: 5, deckkraft: 0.85 })); kern.position.copy(z);
-    const l = new (T().PointLight)("#7CC0FF", 3, 30); l.position.copy(z).setY(z.y + 3);
-    fxGruppe.add(immer(tube), immer(kern), l); let alt = 0;
-    FX.push((dt) => { alt += dt; const f = alt < 1.6 ? (Math.sin(alt * 38) > -0.2 ? 1 : 0.15) : 0.55 + 0.25 * Math.sin(alt * 5); m.opacity = f; l.intensity = 3 * f; kern.scale.setScalar(0.8 + 0.25 * Math.sin(alt * 7)); });
+    const z = ort(id); if (!z) return; let d = `M${z.x + 74} -10`; for (let i = 1; i < 8; i += 1) { const u = i / 8; d += `L${(z.x + 74 * (1 - u) + (hash(i, 3, 41) - 0.5) * 46).toFixed(1)} ${(-10 + (z.y + 10) * u).toFixed(1)}`; } d += `L${z.x} ${z.y}`;
+    const hof = el("circle", { cx: z.x, cy: z.y, r: 46, fill: "#5FB8FF", "fill-opacity": 0.35, filter: "url(#e2-weich)" }, FXG);
+    const breit = el("path", { d, fill: "none", stroke: "#5FB8FF", "stroke-width": 9, "stroke-opacity": 0.5, filter: "url(#e2-weich)" }, FXG), fein = el("path", { d, fill: "none", stroke: "#E4F4FF", "stroke-width": 3, "stroke-linejoin": "round", filter: "url(#e2-glut)" }, FXG);
+    const ring = el("ellipse", { cx: z.x, cy: z.y, rx: 20, ry: 10, fill: "none", stroke: "#9AD4FF", "stroke-width": 2.5 }, FXG); let alt = 0;
+    FX.push((dt) => { alt += dt; const f = alt < 1.5 ? (Math.sin(alt * 38) > -0.2 ? 1 : 0.12) : 0.6 + 0.25 * Math.sin(alt * 5); fein.setAttribute("opacity", f); breit.setAttribute("opacity", f); hof.setAttribute("opacity", f); const u = (alt * 0.8) % 1; ring.setAttribute("rx", 20 + u * 44); ring.setAttribute("ry", 10 + u * 22); ring.setAttribute("opacity", 1 - u); });
   }
   // lumière qui monte vers la tour = un signal
   function fxSignal(von) {
-    const a = oben(von, 1), b = oben("zw.tuerme", 2); if (!a || !b) return; const kv = bogenKurve(a, b, 9), kug = [];
-    for (let i = 0; i < 7; i += 1) { const s = new (T().Mesh)(new (T().SphereGeometry)(0.3 - i * 0.025, 12, 10), M("#CFEAFF", { leucht: "#7CC0FF", staerke: 4, deckkraft: 1 })); fxGruppe.add(immer(s)); kug.push(s); }
-    let alt = 0; FX.push((dt) => { alt += dt; kug.forEach((s, i) => { const u = ((alt * 0.42 - i * 0.045) % 1 + 1) % 1; s.position.copy(kv.getPoint(u)); s.material.opacity = u < 0.08 ? u / 0.08 : u > 0.92 ? (1 - u) / 0.08 : 1; }); });
+    const a = ort(von), b = spitze(); if (!a) return; const pf = el("path", { d: bogen(a, b, 70), fill: "none", stroke: "#7CC0FF", "stroke-opacity": 0.35, "stroke-width": 1.5, "stroke-dasharray": "3 6" }, FXG), L = pf.getTotalLength(), ku = [];
+    for (let i = 0; i < 7; i += 1) ku.push(el("circle", { r: 5.2 - i * 0.5, fill: "#CFEAFF", filter: "url(#e2-glut)" }, FXG));
+    let alt = 0; FX.push((dt) => { alt += dt; ku.forEach((c, i) => { const u = RUHE ? 0.2 + i * 0.1 : ((alt * 0.42 - i * 0.045) % 1 + 1) % 1, p = pf.getPointAtLength(u * L); c.setAttribute("cx", p.x); c.setAttribute("cy", p.y); c.setAttribute("opacity", u < 0.08 ? u / 0.08 : u > 0.92 ? (1 - u) / 0.08 : 1); }); });
   }
   // carte qui vole = une décision envoyée à un profil
-  let KARTE_TEX = null;
-  function karteTex() { if (KARTE_TEX) return KARTE_TEX; const c = document.createElement("canvas"); c.width = 128; c.height = 88; const g = c.getContext("2d"); g.fillStyle = "#FFFFFF"; g.fillRect(0, 0, 128, 88); g.fillStyle = "#11161D"; g.fillRect(0, 0, 128, 20); g.fillStyle = "#C9D2DE"; [32, 46, 60].forEach((y, i) => g.fillRect(10, y, 108 - i * 22, 6)); g.fillStyle = "#3DDC97"; g.fillRect(78, 70, 40, 10); KARTE_TEX = new (T().CanvasTexture)(c); return KARTE_TEX; }
   function fxKarte(nach, o = {}) {
-    const a = oben("zw.tuerme", -2), b = oben(nach, 1.8); if (!a || !b) return; const kv = bogenKurve(a, b, 7);
-    const m = new (T().SpriteMaterial)({ map: karteTex(), transparent: true, opacity: 1, color: o.rot ? 0xff8f86 : 0xffffff }); const sp = new (T().Sprite)(m); sp.scale.set(4.6, 3.2, 1); sp.userData.immer = true; fxGruppe.add(sp);
-    const spur = new (T().Line)(new (T().BufferGeometry)().setFromPoints(kv.getPoints(40)), new (T().LineBasicMaterial)({ color: o.rot ? 0xff5a4e : 0xffe6a8, transparent: true, opacity: 0.55 })); spur.userData.immer = true; fxGruppe.add(spur);
-    let alt = -(o.spaeter || 0); FX.push((dt) => { alt += dt; const u = Math.max(0, Math.min(1, alt / 1.7)); const e = u * u * (3 - 2 * u); sp.position.copy(kv.getPoint(e)); if (u >= 1) sp.position.y += 0.25 * Math.sin(alt * 2.4); sp.visible = alt >= 0; });
+    const b0 = ort(nach); if (!b0) return; const a = { x: TURM.x, y: TURM.y - TURM.h * 0.6 }, b = { x: b0.x + 30, y: b0.y - 16 }, f = o.rot ? "#FF8F86" : "#FFE6A8";
+    const pf = el("path", { d: bogen(a, b, 60), fill: "none", stroke: f, "stroke-opacity": 0.55, "stroke-width": 1.5 }, FXG), L = pf.getTotalLength();
+    const g = el("g", {}, FXG); el("rect", { x: -17, y: -12, width: 34, height: 24, rx: 4, fill: o.rot ? "#FFE1DE" : "#FFFFFF", filter: "url(#e2-glut)" }, g); el("rect", { x: -17, y: -12, width: 34, height: 7, rx: 3, fill: "#16242F" }, g);
+    [[-1, 24], [3.5, 18]].forEach(([y, w]) => el("rect", { x: -13, y, width: w, height: 2.4, rx: 1.2, fill: "#B7C4CE" }, g)); el("rect", { x: 3, y: 6.5, width: 11, height: 3.6, rx: 1.8, fill: o.rot ? "#FF5A4E" : "#3DDC97" }, g);
+    let alt = -(o.spaeter || 0); FX.push((dt) => { alt += dt; const u = Math.max(0, Math.min(1, alt / 1.7)), e = u * u * (3 - 2 * u), p = pf.getPointAtLength(e * L); g.setAttribute("transform", `translate(${p.x.toFixed(1)} ${(p.y + (u >= 1 ? 2.5 * Math.sin(alt * 2.4) : 0)).toFixed(1)})`); g.setAttribute("opacity", alt >= 0 ? 1 : 0); pf.setAttribute("stroke-dasharray", `${(e * L).toFixed(1)} ${L.toFixed(1)}`); });
   }
   // main dorée = le Zwilling agit lui-même (après « Ja ») ; contour pointillé = noch nicht programmiert
-  const HAND_TEX = {};
-  function handTex(gestrichelt) {
-    const key = gestrichelt ? "g" : "v"; if (HAND_TEX[key]) return HAND_TEX[key]; const c = document.createElement("canvas"); c.width = 128; c.height = 128; const g = c.getContext("2d");
-    const rr = (x, y, w, h, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
-    const teile = [[40, 58, 52, 50, 14], [40, 22, 11, 46, 5], [53, 14, 11, 52, 5], [66, 18, 11, 50, 5], [79, 28, 11, 42, 5], [24, 62, 22, 12, 6]];
-    g.lineWidth = 5; g.strokeStyle = "#FFD27A"; g.fillStyle = "#FFD27A"; if (gestrichelt) g.setLineDash([7, 6]);
-    teile.forEach(([x, y, w, h, r]) => { rr(x, y, w, h, r); if (gestrichelt) g.stroke(); else g.fill(); });
-    HAND_TEX[key] = new (T().CanvasTexture)(c); return HAND_TEX[key];
-  }
   function fxHand(id, o = {}) {
-    const p = oben(id, 2.4); if (!p) return; const m = new (T().SpriteMaterial)({ map: handTex(!!o.gestrichelt), transparent: true, opacity: 1 }); const sp = new (T().Sprite)(m); sp.scale.set(3, 3, 1); sp.position.copy(p); sp.userData.immer = true; fxGruppe.add(sp);
-    const l = new (T().PointLight)("#FFC14D", o.gestrichelt ? 0.6 : 2.2, 16); l.position.copy(p); fxGruppe.add(l);
-    let alt = 0; FX.push((dt) => { alt += dt; const s = 3 + 0.35 * Math.sin(alt * 3); sp.scale.set(s, s, 1); sp.position.y = p.y + 0.3 * Math.sin(alt * 2); });
+    const p = ort(id); if (!p) return; const g = el("g", {}, FXG), s = el("g", {}, g); el("circle", { r: 30, fill: "#FFC14D", "fill-opacity": o.gestrichelt ? 0.12 : 0.3, filter: "url(#e2-weich)" }, s);
+    [[-9, 2, 22, 20, 6], [-9, -15, 4.8, 20, 2.4], [-3.4, -19, 4.8, 23, 2.4], [2.2, -17, 4.8, 21, 2.4], [7.8, -12.5, 4.8, 17, 2.4], [-16, 4, 10, 5.4, 2.7]].forEach(([x, y, w, h, r]) => el("rect", o.gestrichelt ? { x, y, width: w, height: h, rx: r, fill: "none", stroke: "#FFD27A", "stroke-width": 1.6, "stroke-dasharray": "3 2.6" } : { x, y, width: w, height: h, rx: r, fill: "#FFD27A" }, s));
+    if (!o.gestrichelt) s.setAttribute("filter", "url(#e2-glut)"); let alt = 0; const hx = p.x - 34, hy = p.y - 2;
+    FX.push((dt) => { alt += dt; g.setAttribute("transform", `translate(${hx} ${(hy + 3 * Math.sin(alt * 2)).toFixed(1)}) scale(${(1.25 + 0.12 * Math.sin(alt * 3)).toFixed(3)})`); });
   }
-  // train = un dossier (Ablauf) : il va d'Abteilung en Abteilung
-  let ZUG = null, zugPos = null;
-  function zugBauen() {
-    const g = new (T().Group)();
-    for (let i = 0; i < 3; i += 1) { const w = box(2.1, 1.0, 1.0, M("#F2F5FA", { metall: 0.7, rau: 0.2 })); w.position.set(-i * 2.3, 0.5, 0); const f = box(1.8, 0.3, 1.02, M("#FFE2A8", { leucht: "#FFD08A", staerke: 2.6 })); f.position.set(-i * 2.3, 0.68, 0); const s = box(2.12, 0.1, 1.02, M("#FFD27A", { leucht: "#FFC14D", staerke: 1.6 })); s.position.set(-i * 2.3, 0.15, 0); g.add(w, f, s); }
-    const kopf = new (T().Mesh)(new (T().SphereGeometry)(0.2, 10, 8), M("#FFFFFF", { leucht: "#FFFFFF", staerke: 5 })); kopf.position.set(1.1, 0.45, 0); g.add(kopf);
-    return immer(g);
-  }
+  // train = un dossier (Ablauf) : il roule sur la Betriebslinie, d'Abteilung en Abteilung
+  let zugPos = null;
+  const ringS = (id) => { if (typeof HALT[id] === "number") return HALT[id]; const p = Array.isArray(HALT[id]) ? { x: HALT[id][0], y: HALT[id][1] } : ort(id); if (!p || !RING) return null; let best = 0, bd = 1e9; for (let s = 0; s < RING_L; s += 3) { const q = RING.getPointAtLength(s), d = (q.x - p.x) ** 2 + (q.y - p.y) ** 2; if (d < bd) { bd = d; best = s; } } HALT[id] = best; return best; };
   function fxZug(von, nach) {
-    const a = zugPos || fuss(von) || fuss(nach), b = fuss(nach); if (!a || !b) return; if (!ZUG) ZUG = zugBauen(); fxGruppe.add(ZUG);
-    const m = a.clone().add(b).multiplyScalar(0.5); const d = Z.V(m.x - CX, 0, m.z - CZ); const len = d.length() || 1; d.multiplyScalar(1 / len); const r = Math.max(29.5, len); const c = Z.V(CX + d.x * (r + (a.distanceTo(b) > 40 ? 12 : 3)), 0.55, CZ + d.z * (r + (a.distanceTo(b) > 40 ? 12 : 3)));
-    const kv = new (T().QuadraticBezierCurve3)(a, c, b); const spur = new (T().Line)(new (T().BufferGeometry)().setFromPoints(kv.getPoints(40).map((p) => p.clone().setY(0.12))), new (T().LineBasicMaterial)({ color: 0xffd27a, transparent: true, opacity: 0.8 })); spur.userData.immer = true; fxGruppe.add(spur);
-    const dauer = Math.max(1.4, a.distanceTo(b) / 16); let alt = 0; zugPos = b.clone();
-    const setz = (u) => { const p = kv.getPoint(u), q = kv.getPoint(Math.min(1, u + 0.02)); ZUG.position.copy(p); if (q.distanceTo(p) > 0.001) ZUG.rotation.y = Math.atan2(-(q.z - p.z), q.x - p.x); };
-    setz(a.distanceTo(b) < 0.01 ? 1 : 0); FX.push((dt) => { alt += dt; const u = Math.min(1, alt / dauer); setz(u * u * (3 - 2 * u)); });
+    const sb = ringS(nach); if (sb == null) return; let sa = zugPos != null ? zugPos : ringS(von); if (sa == null) sa = sb;
+    let lauf = (((sb - sa) % RING_L) + RING_L) % RING_L; if (lauf > RING_L / 2) lauf -= RING_L;   // le plus court chemin
+    const von0 = lauf >= 0 ? sa : sb, len = Math.abs(lauf), mod = (s) => ((s % RING_L) + RING_L) % RING_L;
+    el("path", { d: RING.getAttribute("d"), fill: "none", stroke: "#FFC14D", "stroke-width": 3, "stroke-opacity": 0.9, "stroke-dasharray": `${len.toFixed(1)} ${(RING_L - len).toFixed(1)}`, "stroke-dashoffset": (-mod(von0)).toFixed(1), filter: "url(#e2-glut)" }, FXG);
+    const wagen = [0, 1, 2].map((i) => { const g = el("g", {}, FXG); el("rect", { x: -11, y: -5, width: 22, height: 10, rx: 3, fill: "#FFFFFF", filter: "url(#e2-glut)" }, g); el("rect", { x: -11, y: 1.4, width: 22, height: 2.6, fill: "#FFC14D" }, g); if (!i) el("rect", { x: 4, y: -3.4, width: 5, height: 4, rx: 1, fill: "#1B3243" }, g); else [-6, 0, 6].forEach((x) => el("rect", { x: x - 2, y: -3.2, width: 4, height: 3, rx: 0.8, fill: "#1B3243" }, g)); return g; });
+    const r = lauf < 0 ? -1 : 1, dauer = Math.max(1.2, Math.min(3.8, len / 220)); let alt = 0; zugPos = sb;
+    const setz = (u) => { const s = sa + lauf * u; wagen.forEach((g, i) => { const si = mod(s - r * i * 25), p = RING.getPointAtLength(si), q = RING.getPointAtLength(mod(si + r * 3)); g.setAttribute("transform", `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${(Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI).toFixed(1)})`); }); };
+    setz(len < 0.5 || RUHE ? 1 : 0); FX.push((dt) => { alt += dt; const u = Math.min(1, alt / dauer); setz(u * u * (3 - 2 * u)); });
   }
-  // Frist : une petite horloge au-dessus de l'Abteilung
-  function fxFrist(id, text) { const p = oben(id, 5.2); if (!p) return; const l = Z.label(`<span class="klein">Frist</span> <b>${esc(text)}</b>`, p.x, p.y, p.z, { lod: 1, cls: "t" }); l.userData.immer = true; fxGruppe.add(l); }
-  // alarme directe : trait rouge de la Baustelle à la Geschäftsführung, sans passer par l'anneau
-  function fxAlarm(von, nach) { const a = oben(von, 2), b = oben(nach, 1); if (!a || !b) return; const kv = bogenKurve(a, b, 16); const t = new (T().Mesh)(new (T().TubeGeometry)(kv, 48, 0.12, 6), M("#FF5A4E", { leucht: "#FF5A4E", staerke: 4, deckkraft: 0.95 })); fxGruppe.add(immer(t)); let alt = 0; FX.push((dt) => { alt += dt; t.material.opacity = 0.6 + 0.35 * Math.sin(alt * 6); }); }
-  function fxTick(dt) { if (!Z.istEssenz()) return; for (const f of FX) { try { f(dt); } catch (e) { /* un effet ne casse jamais la ville */ } } }
+  // Frist : une petite étiquette près de l'Abteilung
+  function fxFrist(id, text) { const p = ort(id); if (!p) return; const t = `Frist · ${text}`, w = 22 + breite(t, 12), g = el("g", {}, FXG); el("rect", { x: p.x + 22, y: p.y + 8, width: w, height: 22, rx: 11, fill: "#0D1D2A", stroke: "#FFD27A", "stroke-opacity": 0.8 }, g); const tx = el("text", { x: p.x + 22 + w / 2, y: p.y + 23, "text-anchor": "middle", "font-size": 12, "font-weight": 700, fill: "#FFE6A8" }, g); tx.textContent = t; }
+  // alarme directe : trait rouge de la Baustelle à la Geschäftsführung, sans détour
+  function fxAlarm(von, nach) { const a = ort(von), b = ort(nach); if (!a || !b) return; const d = bogen(a, b, 150); el("path", { d, fill: "none", stroke: "#FF5A4E", "stroke-width": 10, "stroke-opacity": 0.4, filter: "url(#e2-weich)" }, FXG); const t = el("path", { d, fill: "none", stroke: "#FF8A80", "stroke-width": 3, "stroke-dasharray": "10 7", filter: "url(#e2-glut)" }, FXG); let alt = 0; FX.push((dt) => { alt += dt; t.setAttribute("stroke-dashoffset", (-alt * 60).toFixed(1)); t.setAttribute("opacity", 0.7 + 0.3 * Math.sin(alt * 6)); }); }
+  // l'horloge du dessin : les heures roulent, le goulot pulse, les symboles bougent
+  let zeit = 0, letzte = 0;
+  function schleife(t) { requestAnimationFrame(schleife); const dt = Math.min(0.1, (t - letzte) / 1000 || 0); letzte = t; if (!SVG || !RAHMEN || RAHMEN.offsetParent === null || document.hidden) return; if (RUHE) return; zeit += dt; STUNDEN(zeit);
+    const w = Math.sin(zeit * 3.2); SVG.querySelectorAll(".e2-puls").forEach((p) => { p.setAttribute("rx", 34 + 8 * w); p.setAttribute("ry", 17 + 4 * w); p.setAttribute("opacity", 0.55 + 0.4 * w); }); const bk = SVG.querySelector(".e2-bake"); if (bk) bk.setAttribute("opacity", Math.sin(zeit * 2.2) > 0 ? 1 : 0.25);
+    for (const f of FX) { try { f(dt); } catch (e) { /* un symbole ne casse jamais le dessin */ } } }
+  // mise en lumière : seuls les éléments de l'étape restent pleins
+  function fokus(ids) { if (!SVG) return; const an = ids && ids.length ? new Set(ids) : null; SVG.querySelectorAll("[data-e]").forEach((n) => n.classList.toggle("aus", !!an && !an.has(n.dataset.e))); SVG.classList.toggle("fokus", !!an); }
 
-  // ---------- les interactions réelles, en étapes ----------
+  // ---------- le récit : chaque interaction devient une suite d'étapes, tirée des données réelles ----------
   const schichtInfo = (id) => { for (const s of Z.SCHICHTEN) if (s.info && s.name !== "essenz") { try { const r = s.info(id, CTX); if (r) return r; } catch (e) { /* */ } } return null; };
   const fakt = (i, name) => { const f = i && (i.fakten || []).find((x) => x[0] === name); return f ? String(f[1]) : null; };
   const abtVon = (f) => { const x = A.funktionen().find((y) => y.id === f); return x ? x.abteilung : null; };
-  const hat = (p) => !!Z.ESS.get(`prof.${p}`);
+  const hat = (p) => P.has(`prof.${p}`);
   const KETTE_VON = { abwesenheit: "abwesenheit", neuerAuftrag: "neuer_auftrag", baustellenende: "baustellenende", aufnahme: "aufnahme", erneuerung: "erneuerung_nachweis" };
   const STARTER_VON = { krank: (s) => s.art === "krank", aufnahme: (s) => s.quelle === "kette:aufnahme", ablauf: (s) => s.quelle === "kette:erneuerung_nachweis" };
   const TRAEGER = { Einsatzleitung: "einsatzleiter", Unterkunft: "unterkunft", Teamleiter: "teamleiter", Verwaltung: "verwaltung", Materialwirtschaft: "material", "LN-Management": "lnb", Projektmanager: "projektmanager", Qualitätsmanagement: "qm", Fuhrpark: "fuhrpark", Lohnbuchhaltung: "lohn", Geschäftsführung: "chefin", Administrator: "master", Fahrgemeinschaft: "fahrgemeinschaft" };
@@ -292,22 +288,18 @@
   let LAUF = null, lz = 0, timer = null, auto = true, UI = null;
   function schrittZeigen() {
     if (!LAUF) return; const st = LAUF.schritte[lz]; fxLeeren(); try { st.fx(); } catch (e) { console.warn("essenz", e && e.message); }
-    Z.fokusFest(st.licht && st.licht.length ? st.licht : null);
-    kamera(st.ziel ? [st.ziel] : st.licht);
+    if (RUHE) FX.forEach((f) => { try { f(9); } catch (e) { /* */ } });
+    fokus(st.licht && st.licht.length ? st.licht : null); kamera(st.ziel ? [st.ziel] : st.licht);
     zeichneSpiel(); clearTimeout(timer); if (auto && lz < LAUF.schritte.length - 1) timer = setTimeout(() => { lz += 1; schrittZeigen(); }, 5200);
   }
-  function kamera(ids) {
-    const pk = (ids || []).map((i) => Z.ESS.get(i)).filter(Boolean); const jetzt = Z.kameraJetzt(); if (!jetzt) return;
-    if (!pk.length || pk.length > 3) return Z.fliegen(Z.V(CX - 10, 66, CZ + 92), Z.V(CX - 10, 2, CZ + 2));
-    const m = pk.reduce((a, p) => a.add(p), Z.V(0, 0, 0)).multiplyScalar(1 / pk.length); const d = Z.V(m.x - CX, 0, m.z - CZ); const l = d.length(); if (l > 0.5) d.multiplyScalar(1 / l); else d.set(0, 0, 1);
-    Z.fliegen(Z.V(m.x * 0.5 + CX * 0.5 - 8, 44, CZ + 70), Z.V(m.x * 0.5 + CX * 0.5 - 8, 4, m.z * 0.4 + CZ * 0.6));
-  }
+  // petit écran : le dessin défile jusqu'à l'élément de l'étape
+  function kamera(ids) { if (!RAHMEN || RAHMEN.scrollWidth <= RAHMEN.clientWidth + 2) return; const pk = (ids || []).map((i) => P.get(i)).filter(Boolean); if (!pk.length) return; const x = pk.reduce((a, p) => a + p.x, 0) / pk.length; RAHMEN.scrollTo({ left: (x / W) * RAHMEN.scrollWidth - RAHMEN.clientWidth / 2, behavior: RUHE ? "auto" : "smooth" }); }
   function starten(titel, schritte) { LAUF = { titel, schritte }; lz = 0; auto = true; zugPos = null; UI.dataset.spielt = "1"; schrittZeigen(); }
-  function beenden() { LAUF = null; clearTimeout(timer); fxLeeren(); Z.fokusFest(null); delete UI.dataset.spielt; kamera(null); zeichneWahl(); }
+  function beenden() { LAUF = null; clearTimeout(timer); fxLeeren(); fokus(null); delete UI.dataset.spielt; zeichneWahl(); }
 
   // ---------- surface : « Was willst du sehen? » ----------
   let tab = "stoerung";
-  const LEGENDE = [["g-stunde", "Stunde"], ["g-zug", "Ablauf"], ["g-signal", "Signal"], ["g-blitz", "Störung"], ["g-karte", "Entscheidung"], ["g-hand", "Zwilling handelt"], ["g-puls", "Hier hakt es"], ["g-grau", "nicht gemessen"], ["g-punkt", "noch nicht programmiert"]];
+  const LEGENDE = [["g-stunde", "Stunde"], ["g-zug", "Ablauf"], ["g-signal", "Signal"], ["g-blitz", "Störung"], ["g-karte", "Entscheidung"], ["g-hand", "Zwilling handelt"], ["g-puls", "Hier hakt es"], ["g-mint", "gemessen"], ["g-grau", "nicht gemessen"], ["g-punkt", "noch nicht programmiert"]];
   function oberflaeche() {
     const b = document.querySelector("#zs-buehne"); if (!b || b.querySelector(".es-ui")) return;
     UI = document.createElement("div"); UI.className = "es-ui"; b.appendChild(UI);
@@ -324,7 +316,7 @@
       if (d.sp === "auto") { auto = !auto; return schrittZeigen(); }
       if (d.stadt !== undefined) return ganzeStadt(true);
     });
-    zeichneWahl(); ganzeStadt(false);
+    ganzeStadt(false);
   }
   function zeichneWahl() {
     if (!UI) return; const ev = A.stadt().konzept.ereignisse, K = A.ketten();
@@ -334,8 +326,7 @@
       : tab === "zwilling" ? K.map((x) => `<button data-kette="${esc(x.code)}">${esc(name(`kette.${x.code}`).replace(/^Kette · /, ""))}</button>`).join("")
       : `<button data-stunden>Wie die Stunden fahren und wo es hakt</button>`;
     const TABS = [["stoerung", "Eine Störung", `${ev.length}`], ["ablauf", "Ein Ablauf", `${A.ablaeufe().length}`], ["zwilling", "Der Zwilling handelt", `${K.length}`], ["stunden", "Die Stunden", ""]];
-    UI.innerHTML = `<div class="es-wahl" role="group" aria-label="Was willst du sehen?"><div class="es-kopf"><b>Was willst du sehen?</b><button class="es-stadt" data-stadt>Ganze Stadt</button></div>
-<div class="es-tabs">${TABS.map(([k, t, n]) => `<button data-tab="${k}" aria-pressed="${tab === k}">${t}${n ? `<small>${n}</small>` : ""}</button>`).join("")}</div>
+    UI.innerHTML = `<div class="es-wahl" role="group" aria-label="Was willst du sehen?"><div class="es-kopf"><b>Was willst du sehen?</b><div class="es-tabs">${TABS.map(([k, t, n]) => `<button data-tab="${k}" aria-pressed="${tab === k}">${t}${n ? `<small>${n}</small>` : ""}</button>`).join("")}</div><button class="es-stadt" data-stadt>Ganze Stadt in 3D</button></div>
 <div class="es-liste">${liste}</div>
 <div class="es-leg">${LEGENDE.map(([c, t]) => `<span><i class="${c}"></i>${t}</span>`).join("")}</div></div>`;
   }
@@ -346,17 +337,26 @@
 <div class="es-fort"><i style="width:${((lz + 1) / n) * 100}%"></i></div>
 <div class="es-knoepfe"><button data-sp="zurueck" ${lz === 0 ? "disabled" : ""}>Zurück</button><button data-sp="auto" aria-pressed="${auto}">${auto ? "Pause" : "Abspielen"}</button><button data-sp="weiter" class="haupt" ${lz === n - 1 ? "disabled" : ""}>Weiter</button></div></div>`;
   }
-  // bascule : la ville essentielle (défaut) ↔ la ville entière
+  // bascule : le dessin 2D (défaut) ↔ la ville entière en 3D
   function ganzeStadt(ganz) {
-    const rahmen = document.querySelector(".zw-buehne"); if (ganz) { if (LAUF) { LAUF = null; clearTimeout(timer); fxLeeren(); } Z.fokusFest(null); if (UI) delete UI.dataset.spielt; }
+    const rahmen = document.querySelector(".zw-buehne"); if (ganz) { if (LAUF) { LAUF = null; clearTimeout(timer); fxLeeren(); } fokus(null); if (UI) delete UI.dataset.spielt; }
     if (!ganz && Z.rundgangAus) Z.rundgangAus();
-    Z.essenz(!ganz); if (rahmen) rahmen.dataset.essenz = ganz ? "0" : "1";
-    if (ganz) { Z.zoom(1); if (Z.rundgang) Z.rundgang(); if (UI) UI.innerHTML = `<button class="es-zurueck" data-essenzAn>Zurück zur einfachen Stadt</button>`; const b = UI && UI.querySelector("button"); if (b) b.addEventListener("click", (e) => { e.stopPropagation(); ganzeStadt(false); }); }
-    else { zeichneWahl(); Z.fliegen(Z.V(CX - 10, 66, CZ + 92), Z.V(CX - 10, 2, CZ + 2)); }
+    if (Z.gebaut()) Z.essenz(!ganz); if (rahmen) rahmen.dataset.essenz = ganz ? "0" : "1";
+    if (ganz) { Z.zoom(1); if (Z.rundgang) Z.rundgang(); if (UI) UI.innerHTML = `<button class="es-zurueck" data-essenzAn>Zurück zum einfachen Bild</button>`; const b = UI && UI.querySelector("button"); if (b) b.addEventListener("click", (e) => { e.stopPropagation(); ganzeStadt(false); }); }
+    else zeichneWahl();
+  }
+  // le dessin s'installe dans la scène dès que les données sont là (avec ou sans WebGL)
+  function einrichten(ctx) {
+    A = ctx.A; CTX = ctx; const b = document.querySelector("#zs-buehne"); if (!b) return void setTimeout(() => einrichten(ctx), 60); if (b.querySelector(".e2-rahmen")) return;
+    RAHMEN = document.createElement("div"); RAHMEN.className = "e2-rahmen"; RAHMEN.innerHTML = `<div class="e2-bild"><canvas class="e2-stadt" aria-hidden="true"></canvas></div>`;
+    SVG = el("svg", { class: "e2-svg", viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: "xMidYMid meet", role: "group", "aria-label": "Der Zwilling als Stadt: die Kette der Stunde mit 7 Halten, 12 Abteilungen, der Zwilling und Baustelle B" }, RAHMEN.firstChild);
+    b.appendChild(RAHMEN); stadtMalen(RAHMEN.querySelector("canvas")); zeichnen(); oberflaeche(); requestAnimationFrame(schleife);
   }
 
   Z.schicht({
-    name: "essenz", plaetze, bauen,
-    info(id) { return null; },   // les vrais ids : les couches kern / kette répondent
+    name: "essenz",
+    plaetze(ctx) { A = ctx.A; setTimeout(() => einrichten(ctx), 0); },
+    bauen(ctx) { ctx.gruppe.userData.essenz = true; ctx.gruppe.name = "essenz"; setTimeout(() => einrichten(ctx), 0); },
+    info() { return null; },   // les vrais ids : les couches kern / kette répondent
   });
 })();

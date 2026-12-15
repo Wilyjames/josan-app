@@ -280,10 +280,10 @@ window.ZS = (() => {
     if (fpsZeit >= 2) { const fps = fpsN / fpsSumme; fpsSumme = 0; fpsN = 0; fpsZeit = 0; if (!gedrosselt && fps < 30 && uhr > 4) { gedrosselt = true; if (onFps) onFps(fps); } }
   }
   // halo (bloom) des lumières : r128 examples/js/postprocessing, s'il est chargé
-  let composer = null;
+  let composer = null, bloom = null;
   function halo(W, H) {
     const t = T(); if (!t.EffectComposer || !t.RenderPass || !t.UnrealBloomPass) return;
-    try { composer = new t.EffectComposer(renderer); composer.addPass(new t.RenderPass(scene, camera)); composer.addPass(new t.UnrealBloomPass(new t.Vector2(W, H), 0.42, 0.5, 0.86)); } catch (e) { composer = null; }
+    try { composer = new t.EffectComposer(renderer); composer.addPass(new t.RenderPass(scene, camera)); bloom = new t.UnrealBloomPass(new t.Vector2(W, H), 0.42, 0.5, 0.86); composer.addPass(bloom); } catch (e) { composer = null; }
   }
   // de loin, les fils et lignes s'effacent (ils s'allument au clic) : l'image reste lisible
   let linienStufe = -1; const LINIEN = new Set();
@@ -301,7 +301,7 @@ window.ZS = (() => {
   function lod() {
     const d = camera.position.distanceTo(controls.target); lodStufe = d > 95 ? 1 : d > 60 ? 2 : d > 34 ? 3 : d > 18 ? 4 : 5;
     const nah = Math.max(0.42, Math.min(1.7, 70 / d));
-    scene.traverse((o) => { if (o.isCSS2DObject) { const r = RANG[o.userData.lod || 2] || 1; o.element.style.setProperty("--s", (r * (r >= 1.5 ? Math.max(0.8, nah) : nah)).toFixed(3));
+    scene.traverse((o) => { if (o.isCSS2DObject) { const r = RANG[o.userData.lod || 2] || 1; o.element.style.setProperty("--s", (essenzAn ? Math.max(0.8, Math.min(1, 84 / d)) : r * (r >= 1.5 ? Math.max(0.8, nah) : nah)).toFixed(3));
       const rang = SCHLUESSEL.test(o.userData.labelK || "") ? 1 : (o.userData.lod || 1), maxRang = lodStufe <= 1 ? 1 : lodStufe === 2 ? 2 : lodStufe === 3 ? 3 : 5;
       const weg = !sichtbar(o) || (!!o.userData.labelK && ebeneAus(o.userData.labelK)) || (rang > maxRang && !(fokusSet && o.userData.labelK && fokusSet.has(o.userData.labelK))); if (weg !== !!o.userData.weg) { o.userData.weg = weg; o.element.classList.toggle("eb-aus", weg); } } });
   }
@@ -438,13 +438,20 @@ window.ZS = (() => {
     if (root) root.visible = !essenzAn; if (essenzGruppe) essenzGruppe.visible = essenzAn;
     fokusHalt = null; fokusAus(); effekte(null); linienStufe = -1;
     if (essenzAn) {
+      // lumière de jour, naturelle : ciel bleu pâle, brume à l'horizon, soleil haut (site ferroviaire réaliste, pas de néon)
       if (!abendHimmel) { const c = document.createElement("canvas"); c.width = 16; c.height = 512; const g = c.getContext("2d"); const v = g.createLinearGradient(0, 0, 0, 512);
-        v.addColorStop(0, "#1C1631"); v.addColorStop(0.38, "#4A2A55"); v.addColorStop(0.62, "#C9566E"); v.addColorStop(0.8, "#F39A5B"); v.addColorStop(1, "#2A1E2C"); g.fillStyle = v; g.fillRect(0, 0, 16, 512); abendHimmel = new (T().CanvasTexture)(c); }
+        v.addColorStop(0, "#4F83BD"); v.addColorStop(0.42, "#8FB5D8"); v.addColorStop(0.6, "#D3E2EC"); v.addColorStop(0.66, "#C2CBC0"); v.addColorStop(1, "#7E8A6C"); g.fillStyle = v; g.fillRect(0, 0, 16, 512); abendHimmel = new (T().CanvasTexture)(c); }
       if (!umgebung) { try { const pm = new (T().PMREMGenerator)(renderer); const eq = abendHimmel.clone(); eq.mapping = T().EquirectangularReflectionMapping; eq.needsUpdate = true; umgebung = pm.fromEquirectangular(eq).texture; pm.dispose(); } catch (e) { umgebung = null; } }
       scene.environment = umgebung;
-      scene.background = abendHimmel; scene.fog.color = new (T().Color)("#3B2638"); scene.fog.near = 70; scene.fog.far = 170;
-      if (licht) { licht.himmel.color.set("#FFD9C2"); licht.himmel.groundColor.set("#2B1C2A"); licht.himmel.intensity = 0.75; licht.sonne.color.set("#FFB37A"); licht.sonne.intensity = 1.35; licht.sonne.position.set(-40, 34, 70); }
-    } else { scene.environment = null; thema(false); scene.fog.near = 90; scene.fog.far = 190; if (licht) { licht.sonne.color.set("#FFE9C4"); licht.sonne.position.set(30, 80, 40); } }
+      scene.background = abendHimmel; scene.fog.color = new (T().Color)("#C9D8E3"); scene.fog.near = 230; scene.fog.far = 620;
+      renderer.toneMapping = T().ACESFilmicToneMapping; renderer.toneMappingExposure = 0.8;
+      if (bloom) { bloom.strength = 0.22; bloom.radius = 0.35; bloom.threshold = 0.97; }
+      if (licht) { licht.himmel.color.set("#E4EEF8"); licht.himmel.groundColor.set("#6F7658"); licht.himmel.intensity = 0.3; licht.sonne.color.set("#FFF1DC"); licht.sonne.intensity = 1.9; licht.sonne.position.set(-45, 70, 85); }
+    } else {
+      scene.environment = null; renderer.toneMapping = T().NoToneMapping; renderer.toneMappingExposure = 1;
+      if (bloom) { bloom.strength = 0.42; bloom.radius = 0.5; bloom.threshold = 0.86; }
+      thema(false); scene.fog.near = 90; scene.fog.far = 190; if (licht) { licht.sonne.color.set("#FFE9C4"); licht.sonne.position.set(30, 80, 40); }
+    }
     return essenzAn;
   }
   function thema(tag) {
