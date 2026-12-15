@@ -31,7 +31,9 @@
     [/^(schritt\.|schutz\.|phase\.|korr\.|audit\.|boulevard)/, "umsetzung"],
   ];
   const ZOOM = [[1, "Unternehmen", "Monat"], [2, "Projekt", "Woche"], [3, "Profil", "Tag"], [4, "Schicht", "Stunde"]];
-  const BLICKE = [["leitstand", "Leitstand"], ["mein", "Mein Zwilling"], ["regler", "Regler"]];
+  const BLICKE_STD = [["leitstand", "Leitstand"], ["mein", "Mein Zwilling"], ["regler", "Regler"]];
+  // la couche zeit (agent D) peut ajouter « einstellung » (la page de réglage, ch. 15) dans ZS.BLICKE
+  const blicke = () => (Z.BLICKE && Z.BLICKE.einstellung ? [...BLICKE_STD, ["einstellung", "Einstellung"]] : BLICKE_STD);
   const PLAN = [["plan.stunde", "Die Stunde"], ["plan.organisation", "Die Organisation"], ["plan.dinge", "Die Dinge"]];
   const GRAMMATIK = [["g-stunde", "goldenes Licht = eine Stunde"], ["g-zug", "Zug = ein Vorgang"], ["g-signal", "Licht steigt zum Turm = ein Signal"], ["g-blitz", "blauer Blitz = eine Störung"],
     ["g-karte", "fliegende Karte = Entscheidung an ein Profil"], ["g-hand", "goldene Hand = der Zwilling handelt selbst"], ["g-puls", "pulsierender Bahnhof = hier hakt es"],
@@ -255,17 +257,19 @@ ${!punkt && kapitel(i) ? `<p class="zs-klein">${esc(kapitel(i))}</p>` : ""}`;
 <div class="zw-seg" role="group" aria-label="Darstellung"><button data-modus="3d" aria-pressed="${S.modus === "3d"}">3D-Stadt</button><button data-modus="plan" aria-pressed="${S.modus === "plan"}">Stadtplan</button></div>
 <div class="zw-seg" role="group" aria-label="Ansicht"><button data-ansicht="netz" aria-pressed="${S.ansicht === "netz"}">Netz</button><button data-ansicht="abh" aria-pressed="${S.ansicht === "abh"}">Abhängigkeiten</button></div></div>`;
   }
+  const tempo = (n) => (Z.TEMPO && Z.TEMPO[n - 1]) || null;   // couche zeit (agent D) : { kamera(), titel(), totzeit() }
   function zoomKnoepfe() {
-    return ZOOM.map(([n, t, u], i) => `${i ? `<span class="zs-soll" aria-hidden="true" title="gibt den Soll nach unten weiter">↓ Soll</span>` : ""}<button data-zoom="${n}" aria-pressed="${S.stufe === n}" aria-label="${t}, Takt: ${u}"><b>${t}</b><small>${u}</small></button>`).join("");
+    const warte = (n) => { try { const w = tempo(n) && tempo(n).totzeit && tempo(n).totzeit(); return w ? ` · bis zur Messung: ${w}` : ""; } catch (e) { return ""; } };
+    return ZOOM.map(([n, t, u], i) => `${i ? `<span class="zs-soll" aria-hidden="true" title="gibt den Soll nach unten weiter">↓ Soll</span>` : ""}<button data-zoom="${n}" aria-pressed="${S.stufe === n}" aria-label="${t}, Takt: ${u}" title="${esc(`Takt: ${u}${warte(n)}`)}"><b>${t}</b><small>${u}</small></button>`).join("");
   }
   const tagJetzt = () => (S.tag != null ? S.tag : !(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches));
   function ecke() {
     const offen = S.pop;
-    return `<div class="zs-ecke-k"><button class="zs-eck" data-pop="blick" aria-expanded="${offen === "blick"}" aria-controls="zs-pop">Blick${S.blick ? `: <b>${esc(BLICKE.find((b) => b[0] === S.blick)[1])}</b>` : ""}</button>
+    return `<div class="zs-ecke-k"><button class="zs-eck" data-pop="blick" aria-expanded="${offen === "blick"}" aria-controls="zs-pop">Blick${S.blick ? `: <b>${esc((blicke().find((b) => b[0] === S.blick) || [0, S.blick])[1])}</b>` : ""}</button>
 <button class="zs-eck" data-pop="ebenen" aria-expanded="${offen === "ebenen"}" aria-controls="zs-pop">Ebenen <b>${S.ebenen.size}/10</b></button>
 <button class="zs-eck" data-tagnacht aria-label="${tagJetzt() ? "Abend: dunkle Stadt" : "Tag: helle Stadt"}" title="Tag / Abend">${tagJetzt() ? "Abend" : "Tag"}</button></div>
 ${offen ? `<div class="zs-pop" id="zs-pop" role="group" aria-label="${offen === "blick" ? "Blick" : "Ebenen"}">${offen === "blick"
-      ? `${BLICKE.map(([k, t]) => `<button data-blick="${k}" aria-pressed="${S.blick === k}">${t}</button>`).join("")}<small>Du siehst als: <b>${esc(S.profil)}</b></small>`
+      ? `${blicke().map(([k, t]) => `<button data-blick="${k}" aria-pressed="${S.blick === k}">${t}</button>`).join("")}<small>Du siehst als: <b>${esc(S.profil)}</b></small>`
       : `${EBENEN.map(([k, t]) => `<button data-ebene="${k}" aria-pressed="${S.ebenen.has(k)}">${t}</button>`).join("")}<div class="zs-pop-fuss"><button data-ebene="*alle">Alle</button><button data-ebene="*standard">Die ersten 4</button></div>`}</div>` : ""}`;
   }
 
@@ -274,16 +278,16 @@ ${offen ? `<div class="zs-pop" id="zs-pop" role="group" aria-label="${offen === 
   const WICHTIG = /^(g\d$|zw\.tuerme|rk\.|kat$|prof\.|fn\.|bed\.|bs\.|ber\.)/;
   function planSvg() {
     const an = S.sel ? bezug(S.sel) : S.licht ? new Set(S.licht) : null;
-    const pts = [...Z.PLATZ.entries()].filter(([id]) => !id.startsWith("_") && sichtbar(id));
+    const pts = [...Z.PLATZ.entries()].filter(([id]) => !id.startsWith("_"));   // tous les ids placés restent dans le plan ; Ebene éteinte = masqué (classe eb-aus)
     const W = 112 * PX, H = 80 * PX, X = (x) => (x + 6) * PX, Y = (z) => (z + 6) * PX;
     let s = `<svg class="zs-plan-svg" viewBox="0 0 ${W} ${H}" role="group" aria-label="Stadtplan des Zwillings, von oben: ${pts.length} Elemente">`;
     QUARTIER.forEach(([k, t, x, z, w, d]) => { s += `<rect class="pq pq-${k}" x="${X(x)}" y="${Y(z)}" width="${w * PX}" height="${d * PX}" rx="14"/><text class="pq-t" x="${X(x) + 12}" y="${Y(z) + 24}">${esc(t)}</text>`; });
     const boxen = QUARTIER.map(([, t, x, z]) => [X(x) + 8, Y(z) + 6, X(x) + 16 + t.length * 10, Y(z) + 30]);
     const frei = (b) => !boxen.some((c) => b[0] < c[2] && b[2] > c[0] && b[1] < c[3] && b[3] > c[1]);
-    const punkte = pts.map(([id, p]) => ({ id, p, i: info(id) || {}, r: WICHTIG.test(id) ? 7 : 3.6 }));
-    punkte.forEach(({ p, r }) => boxen.push([X(p.x) - r, Y(p.z) - r, X(p.x) + r, Y(p.z) + r]));
+    const punkte = pts.map(([id, p]) => ({ id, p, i: info(id) || {}, r: WICHTIG.test(id) ? 7 : 3.6, an: sichtbar(id) }));
+    punkte.filter((q) => q.an).forEach(({ p, r }) => boxen.push([X(p.x) - r, Y(p.z) - r, X(p.x) + r, Y(p.z) + r]));
     const texte = new Map();
-    punkte.filter((q) => q.r > 5).sort((a, b) => (/^g\d/.test(a.id) ? 0 : 1) - (/^g\d/.test(b.id) ? 0 : 1)).forEach((q) => {
+    punkte.filter((q) => q.r > 5 && q.an).sort((a, b) => (/^g\d/.test(a.id) ? 0 : 1) - (/^g\d/.test(b.id) ? 0 : 1)).forEach((q) => {
       const t = String(q.i.name || q.id), w = Math.min(t.length, 26) * 7.6, cx = X(q.p.x), cy = Y(q.p.z);
       for (const [dx, dy, anker] of [[0, -q.r - 6, "middle"], [0, q.r + 15, "middle"], [q.r + 4, 4, "start"], [-q.r - 4, 4, "end"]]) {
         const x0 = anker === "middle" ? cx + dx - w / 2 : anker === "start" ? cx + dx : cx + dx - w, b = [x0, cy + dy - 12, x0 + w, cy + dy + 3];
@@ -291,9 +295,9 @@ ${offen ? `<div class="zs-pop" id="zs-pop" role="group" aria-label="${offen === 
         boxen.push(b); texte.set(q.id, `<text x="${(cx + dx).toFixed(1)}" y="${(cy + dy).toFixed(1)}" text-anchor="${anker}">${esc(t.length > 26 ? t.slice(0, 25) + "…" : t)}</text>`); break;
       }
     });
-    punkte.forEach(({ id, p, i, r }) => {
-      const aus = an && !an.has(id) ? " aus" : "", lohn = i.lohn ? " lohn" : "", punkt = i.programmiert === false ? " punkt" : "";
-      s += `<g class="pp${aus}${lohn}${punkt} z-${esc(i.zustand || "x")}" ${i.lohn ? 'aria-disabled="true"' : `data-k="${esc(id)}"`} tabindex="0" role="button" aria-label="${esc(i.name || id)}${i.satz ? ": " + esc(i.satz) : ""}"><circle cx="${X(p.x).toFixed(1)}" cy="${Y(p.z).toFixed(1)}" r="${r}"/>${texte.get(id) || ""}</g>`;
+    punkte.forEach(({ id, p, i, r, an: da }) => {
+      const aus = (an && !an.has(id) ? " aus" : "") + (da ? "" : " eb-aus"), lohn = i.lohn ? " lohn" : "", punkt = i.programmiert === false ? " punkt" : "";
+      s += `<g class="pp${aus}${lohn}${punkt} z-${esc(i.zustand || "x")}" ${i.lohn ? 'aria-disabled="true"' : `data-k="${esc(id)}"`} tabindex="${da ? 0 : -1}" ${da ? "" : 'aria-hidden="true" '}role="button" aria-label="${esc(i.name || id)}${i.satz ? ": " + esc(i.satz) : ""}"><circle cx="${X(p.x).toFixed(1)}" cy="${Y(p.z).toFixed(1)}" r="${r}"/>${texte.get(id) || ""}</g>`;
     });
     return s + `</svg>`;
   }
@@ -314,11 +318,17 @@ ${offen ? `<div class="zs-pop" id="zs-pop" role="group" aria-label="${offen === 
       const f = (i.fakten || []).slice(0, 2);
       tip.innerHTML = `<span class="zw-label">${esc(i.art || "")}</span><b>${esc(i.name || id)}</b>${i.zustand ? `<span class="zw-pille z-${esc(i.zustand)}">${esc(i.zustandText || i.zustand)}</span>` : ""}<p>${esc(i.satz || "")}</p>
 ${i.prognose ? `<small class="zs-t-band"><i>Prognose</i> ${esc(i.prognose)}</small>` : ""}${i.besteAktion ? `<small class="zs-t-band"><i>Beste Aktion</i> ${esc(i.besteAktion)}</small>` : ""}
-${f.map(([a, b]) => `<small>${esc(a)}: <b>${esc(b)}</b></small>`).join("")}${f.length || i.zustand ? `<small class="zs-t-quelle">${quelle ? `aus: ${esc(quelle)} · ` : ""}Stand ${esc(stand)}</small>` : ""}
+${matrix(id)}${f.map(([a, b]) => `<small>${esc(a)}: <b>${esc(b)}</b></small>`).join("")}${f.length || i.zustand ? `<small class="zs-t-quelle">${quelle ? `aus: ${esc(quelle)} · ` : ""}Stand ${esc(stand)}</small>` : ""}
 <em>${lohn || i.lohn ? "Lohn bleibt außen: ohne Link" : i.programmiert === false ? "gestrichelt · noch nicht programmiert" : hebelArtig(id) ? "Kurz warten: was er bewegt, leuchtet · Klick: öffnen" : "Klick: öffnen · Rechtsklick / lange drücken: Warum? · Und wenn? · Verlauf"}</em>`;
     }
     const r = host.getBoundingClientRect(); const lx = Math.min(x - r.left + 16, r.width - 300), ly = Math.min(y - r.top + 16, r.height - 190);
     tip.style.transform = `translate(${Math.max(8, lx)}px, ${Math.max(8, ly)}px)`; tip.classList.add("an");
+  }
+  // zoom Unternehmen, sur un bâtiment : la ligne de la matrice du ch. 15 (titulaire compté, Vertretung, objectifs, niveau)
+  function matrix(id) {
+    if (S.stufe !== 1 || !/^prof\./.test(id) || !Z.matrixZeile) return "";
+    let z = null; try { z = Z.matrixZeile(id.slice(5)); } catch (e) { z = null; } if (!z) return "";
+    return `<small class="zs-t-band"><i>Träger</i> ${esc(z.traeger)}</small><small class="zs-t-band"><i>Vertretung</i> ${esc(z.vertretung)}</small><small class="zs-t-band"><i>Ziele</i> ${esc(z.ziele)} · messbar ${esc(z.messbar)} · ${esc(z.stufe)}</small>`;
   }
   // aperçu d'impact : survol prolongé (≈ 0,7 s) d'un levier → ce qu'il touche s'éclaire, sans rien changer
   function vorschau(id) {
@@ -363,9 +373,10 @@ ${f.map(([a, b]) => `<small>${esc(a)}: <b>${esc(b)}</b></small>`).join("")}${f.l
     const d = Z.blick(S.blick) || {};
     S.profil = d.profil || STANDARD_PROFIL;
     if (d.kamera && S.modus === "3d") Z.fliegen(d.kamera.pos, d.kamera.ziel);
-    S.stapel.push({ id: "sicht." + S.blick, kam: null });
+    const sid = d.sichtId || "sicht." + S.blick;
+    S.stapel.push({ id: sid, kam: null });
     anwenden(false);
-    if (d.ids && d.ids.length) Z.fokus(["sicht." + S.blick, ...d.ids]);
+    if (d.ids && d.ids.length) Z.fokus([sid, ...d.ids]);
   }
 
   function klick(e) {
@@ -388,7 +399,8 @@ ${f.map(([a, b]) => `<small>${esc(a)}: <b>${esc(b)}</b></small>`).join("")}${f.l
     if (d.ebene) { if (d.ebene === "*alle") EBENEN.forEach(([k]) => S.ebenen.add(k)); else if (d.ebene === "*standard") S.ebenen = new Set(EBENEN.slice(0, 4).map((x) => x[0])); else S.ebenen.has(d.ebene) ? S.ebenen.delete(d.ebene) : S.ebenen.add(d.ebene); ebenenAnwenden(); return teilNeu(); }
     if (d.tagnacht !== undefined) { S.tag = !tagJetzt(); document.documentElement.dataset.theme = S.tag ? "light" : "dark"; return themaAnwenden(); }
     if (d.blick) { S.pop = null; return blickSetzen(d.blick); }
-    if (d.zoom) { S.stufe = +d.zoom; Z.zoom(S.stufe, S.sel ? Z.wo(S.sel) : null); return teilNeu(); }
+    if (d.zoom) { S.stufe = +d.zoom; const tp = tempo(S.stufe); let k = null; if (!S.sel && tp && tp.kamera) { try { k = tp.kamera(); } catch (er) { k = null; } }
+      if (k) Z.fliegen(k.pos, k.ziel); else Z.zoom(S.stufe, S.sel ? Z.wo(S.sel) : null); return teilNeu(); }
     if (d.plan) { const neu = S.plan === d.plan ? null : d.plan; allesZu(); S.plan = neu; if (neu) oeffne(neu, { kamera: false }); return teilNeu(); }
     if (d.ansicht) { S.ansicht = d.ansicht; Z.ansicht(S.ansicht); return teilNeu(); }
     if (d.szen) { allesZu(); S.szen = +d.szen; S.schritt = 0; zeitAnwenden(); return teilNeu(); }
@@ -418,6 +430,7 @@ ${f.map(([a, b]) => `<small>${esc(a)}: <b>${esc(b)}</b></small>`).join("")}${f.l
       Z.menu((id, x, y) => menuAuf(id, x, y));
       // défaut : la 3D dès que WebGL existe et que l'appareil ne demande pas l'immobilité (aussi au téléphone, au doigt) ;
       // sinon le plan 2D. Le bouton « 3D-Stadt / Stadtplan » change à tout moment.
+      { const m = Z.SZENARIEN.findIndex((x) => x.id === "montag"); if (m >= 0) S.szen = m; }   // ▶ = le lundi matin (ch. 16), pris par son id
       S.webgl = Z.webgl(); S.modus = !S.webgl || Z.ruhig() ? "plan" : "3d";
       Z.thema(tagJetzt());
       if (S.modus === "3d") { Z.aufbauen(app.querySelector("#zs-buehne"), ctx()); Z.ansicht(S.ansicht); ebenenAnwenden(); }

@@ -125,7 +125,7 @@
 .pp{cursor:pointer}.pp circle{fill:#9AA7BC;stroke:var(--zs-bg);stroke-width:1.5}.pp text{fill:var(--zs-tx);font-size:.8125rem;font-weight:600;paint-order:stroke;stroke:var(--zs-halo);stroke-width:.25rem}
 .pp.z-ok circle{fill:#3DDC97}.pp.z-zb circle{fill:#FFB547}.pp.z-eng circle{fill:#FF5A4E}.pp.z-nm circle,.pp.lohn circle{fill:#8A94A3}
 .pp.punkt circle{fill:transparent;stroke:#8A94A3;stroke-dasharray:3 2}
-.pp.lohn{cursor:not-allowed;opacity:.6}.pp.aus{opacity:.15}
+.pp.lohn{cursor:not-allowed;opacity:.6}.pp.aus{opacity:.15}.pp.eb-aus{display:none}
 .pp:focus{outline:none}.pp:focus-visible circle,.pp:hover circle{stroke:var(--zs-gold);stroke-width:3}
 .zs-plan-hinweis{margin:0;padding:.5rem .75rem;color:var(--zs-tx2);font-size:var(--fs-xs)}
 @media (max-width:48rem){.zs-plan-svg{min-width:68rem}.zs-plan{padding-top:3.75rem}}

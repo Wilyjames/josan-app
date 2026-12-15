@@ -935,7 +935,7 @@
       // die Sätze als Tafel über dem Viertel : eine Zeile je Modul, zwei Spalten ab 8 Modulen (nichts überlappt)
       const xs = liste.map((m) => m.x), xm = (Math.min(...xs) + Math.max(...xs)) / 2, zm = liste.reduce((a, m) => a + m.z, 0) / Math.max(1, liste.length), zwei = liste.length > 7, proSp = zwei ? Math.ceil(liste.length / 2) : liste.length;
       liste.forEach((m, i) => { const sp = zwei ? Math.floor(i / proSp) : 0, row = zwei ? i % proSp : i;
-        L(`<b><span style="color:${istHex(m.farbe)}">●</span> ${esc(m.t)}</b> <span style="font-size:.74em;opacity:.8">(${esc(m.n)})</span><br><span style="font-weight:500;font-size:.8em">${umbruch(m.satz, 52)}</span>`, xm + (zwei ? (sp ? 1 : -1) * 11 : 0), 4 + (proSp - row) * 2.3, zm - 2.5, { k: m.k, lod: 4, cls: "t pill" }); });
+        L(`<b><span style="color:${istHex(m.farbe)}">●</span> ${esc(m.t)}</b> <span style="font-size:.74em;opacity:.8">(${esc(m.n)})</span><br><span style="font-weight:500;font-size:.8em">${umbruch(m.satz, 52)}</span>`, xm + (zwei ? (sp ? 1 : -1) * 11 : 0), 4 + (proSp - row) * 3.0, zm - 2.5, { k: m.k, lod: 4, cls: "t pill" }); });
       return true; }
     if (p === "ev") { const i = N.ev.findIndex((x) => x.id === rest); if (i < 0) return false; const e = N.ev[i], a = evOrt(i);
       evZiele(e).forEach((z) => { const q = Z.wo(`prof.${z.p}`); if (!q) return; const b = q.clone().setY((q.y || 0) + 2.2);

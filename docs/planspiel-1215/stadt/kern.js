@@ -350,7 +350,10 @@ window.ZS = (() => {
   };
   function blick(name) {
     for (const s of SCHICHTEN) if (s.blick) { try { const r = s.blick(name, CTX); if (r) return r; } catch (e) { console.error("blick", s.name, e); } }
-    return BLICK[name] ? BLICK[name]() : null;
+    const std = BLICK[name] ? BLICK[name]() : {};
+    const d = window.ZS && window.ZS.BLICKE && window.ZS.BLICKE[name];   // couche zeit (agent D) : { id, titel, satz, kamera(), licht(), oeffnen }
+    if (d) { try { return { ...std, ids: d.licht ? d.licht() : null, kamera: d.kamera ? d.kamera() : std.kamera, sichtId: d.id, titel: d.titel, satz: d.satz, oeffnen: d.oeffnen }; } catch (e) { console.error("BLICKE", name, e); } }
+    return BLICK[name] ? std : null;
   }
   // effets de scénario (grammaire) posés temporairement
   let effektGruppe = null;
