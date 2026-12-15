@@ -6,7 +6,7 @@
 // ============================================================
 import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
-import { GLIEDER } from "../stundenKette.js";
+import { GLIEDER } from "../stundenKette.js"; import { chiffresLageAn } from "../../../lib/hotfixChiffresLage1215.js";   /* REPRISE 15.12 (L12) */
 import { schleifeSchritt, schleifeStarten, schleifeLesen, schleifeSchreiben } from "./regelschleife.js"; import { hebelBelegAn, hebelTexte } from "../../../lib/hotfixHebelBeleg1215.js"; import { useHebelBeleg } from "./hebelBelegLesen1215.js";   /* HOTFIX 15.12 hotfix:hebel_beleg_1215 (R21) : AUS, rien */
 
 export const SCHLEIFE_CSS = `
@@ -29,7 +29,7 @@ const STAND = Object.freeze({
   vorschlag: "Vorschlag", laeuft: "Läuft — wird neu gemessen", wirkt: "Wirkt", wirkt_nicht: "Wirkt nicht — nächster Hebel",
   geschlossen: "Lücke geschlossen", ohne_hebel: "Kein Hebel",
 });
-const h = (x) => `${(Math.round(x * 10) / 10).toLocaleString("de-DE")} h`;
+const h = (x) => `${(Math.round(x * 10) / 10).toLocaleString("de-DE")} ${chiffresLageAn() ? "Std." : "h"}`;   /* L12 hotfix:chiffres_lage_1215 : « Std. », jamais « h » */
 const tag = (iso) => { try { return new Date(iso).toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", timeZone: "Europe/Berlin" }); } catch { return ""; } };
 
 /** Le texte de la boucle (pur, pour les bancs). */

@@ -45,7 +45,7 @@ export default function ProfilZieleVollPremium({ drole, r, meta, geh, gesten = n
         </ZpChips>
         {erst ? (
           <ZpErst titel={`${tt(erst.text)}${erst.anzahl > 1 ? ` (${erst.anzahl})` : ""}`} anker="zwilling.regelkreis.zuerst"
-            grund={erst.stunden != null ? `${ungefaehr(erst.stundenArt)}${zpStunden(erst.stunden)} ${STD} ${tt("werden frei")}` : `${erst.anzahl} ${tt(erst.anzahl === 1 ? "Fall" : "Fälle")}`}
+            grund={erst.stunden != null ? `${ungefaehr(erst.stundenArt)}${zpStunden(erst.stunden)} ${STD} ${tt("werden frei")}${chiffresLageAn() ? tt(ZIEL_FENSTER) : ""}` : `${erst.anzahl} ${tt(erst.anzahl === 1 ? "Fall" : "Fälle")}`}
             knopf={<ZpAktion data-geste="regelkreis-aktion" data-regel={erst.regel} onClick={geh(erst, 0)} disabled={!geh(erst, 0)} title={ohne(erst, 0)}>{tt("Jetzt öffnen")}</ZpAktion>} />
         ) : r.alleWahr ? <ZpLeer titel={tt("Alles erledigt — dein Glied hält.")} anker="zwilling.regelkreis.ruhe" />
           : <ZpLeer neutral titel={tt(r.gelesen ? "Keine Aktion offen." : "Deine Liste wird gelesen …")} text={r.gelesen ? tt(r.messung ? ruheText(r) : "Einige Ziele sind noch nicht gemessen.") : ""} />}
@@ -63,7 +63,7 @@ export default function ProfilZieleVollPremium({ drole, r, meta, geh, gesten = n
               <ZpListe als="ol" label={tt("Danach")}>
                 {weiter.map((a, i) => (
                   <ZpZeile key={a.id} rang={i + 2} titel={`${tt(a.text)}${a.anzahl > 1 ? ` (${a.anzahl})` : ""}`}
-                    meta={a.stunden != null ? `${ungefaehr(a.stundenArt)}${zpStunden(a.stunden)} ${STD} ${tt("frei")}` : `${a.anzahl} ${tt(a.anzahl === 1 ? "Fall" : "Fälle")}`}
+                    meta={a.stunden != null ? `${ungefaehr(a.stundenArt)}${zpStunden(a.stunden)} ${STD} ${tt("frei")}${chiffresLageAn() ? tt(ZIEL_FENSTER) : ""}` : `${a.anzahl} ${tt(a.anzahl === 1 ? "Fall" : "Fälle")}`}
                     rechts={<ZpAktion art="leise" data-geste="regelkreis-aktion" data-regel={a.regel} onClick={geh(a, i + 1)} disabled={!geh(a, i + 1)} title={ohne(a, i + 1)}>{tt("Öffnen")}</ZpAktion>} />
                 ))}
               </ZpListe>
@@ -80,3 +80,4 @@ export default function ProfilZieleVollPremium({ drole, r, meta, geh, gesten = n
     </Zp>
   );
 }
+import { chiffresLageAn, ZIEL_FENSTER } from "../../../lib/hotfixChiffresLage1215.js";   // REPRISE 15.12 hotfix:chiffres_lage_1215 (L10) — la base des heures libérées

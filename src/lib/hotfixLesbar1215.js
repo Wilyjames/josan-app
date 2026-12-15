@@ -55,7 +55,7 @@ export const wenigDaten = (basis) => ok(basis) && Number(basis) < WENIG_DATEN_ST
  */
 export function basisText(ist, basis, zeitraum = "") {
   if (!ok(basis) || !ok(ist)) return "";
-  return [`${zahl(ist)} von ${zahl(basis)} Std`, zeitraum || "", wenigDaten(basis) ? WENIG_DATEN : ""].filter(Boolean).join(" · ");
+  return [`${zahl(ist)} von ${zahl(basis)} ${stdWort()}`, zeitraum || "", wenigDaten(basis) ? WENIG_DATEN : ""].filter(Boolean).join(" · ");   /* L2 hotfix:chiffres_lage_1215 : « Std. » (AUS : « Std ») */
 }
 
 /** La source de « Beauftragt » : sous 44-bis, le plan de la semaine ; une enveloppe de contrat (sans 44-bis) : le LV. */
@@ -77,3 +77,4 @@ export const AUTONOMIE_WORT = Object.freeze({
   ausgefuehrt: "ausgeführt",
   hinweis: "Eingestellt heißt: erlaubt. Ausgeführt ist nur, was eine Spur im Protokoll hat.",
 });
+import { stdWort } from "./hotfixChiffresLage1215.js";   // REPRISE 15.12 (L2)

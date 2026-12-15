@@ -12,7 +12,7 @@
 // ============================================================
 import { tt } from "../../../i18n.js";
 import { gliedAnzeige } from "../leitstand/kette.js";
-import { Teil } from "../premium/leitstandBausteine.jsx";
+import { Teil } from "../premium/leitstandBausteine.jsx"; import { chiffresLageAn, ketteGemessen } from "../../../lib/hotfixChiffresLage1215.js";   /* REPRISE 15.12 hotfix:chiffres_lage_1215 (L8) */
 import { Zp, ZpKette } from "../premium/Teile.jsx";
 import { std } from "../premium/zahlen.js"; import { pruefenAn, pw, mitPruefen, passageText, verlustText, unterSollText } from "../../../lib/hotfixPruefenStattVerlust1215.js";
 
@@ -69,7 +69,7 @@ export function KetteKopf({ kette, soll = {}, offen = null, setOffen = () => {},
   const gl = dGlieder(kette, soll, offen, setOffen);
   const pastillen = gl.map((g) => (g.nr > 1 ? { ...g, fuss: "" } : g));   // la perte du passage passe sur la flèche
   const engpass = kette.engpass ? kette.glieder[kette.engpass - 1] : null;
-  const legende = engpass ? `${tt("Engpass")}: ${engpass.nr}. ${tt(engpass.label)} · ${pruefenAn() ? (kette.engpassLuecke != null ? unterSollText(kette.engpassLuecke, tt(engpass.label), fmt) : verlustText(engpass, fmt, kette.glieder[engpass.nr - 2])) : `− ${fmt(kette.engpassLuecke != null ? kette.engpassLuecke : engpass.verlust)}${kette.engpassLuecke != null ? ` ${tt("unter Soll")}` : ""}`}` : tt("engpassLuecke" in kette ? "Kein Glied liegt unter seinem Soll." : pw("Kein Glied verliert Stunden."));
+  const legende = engpass ? `${tt("Engpass")}: ${engpass.nr}. ${tt(engpass.label)} · ${pruefenAn() ? (kette.engpassLuecke != null ? unterSollText(kette.engpassLuecke, tt(engpass.label), fmt) : verlustText(engpass, fmt, kette.glieder[engpass.nr - 2])) : `− ${fmt(kette.engpassLuecke != null ? kette.engpassLuecke : engpass.verlust)}${kette.engpassLuecke != null ? ` ${tt("unter Soll")}` : ""}`}` : chiffresLageAn() && !ketteGemessen(kette) ? tt("Noch keine Stunde gemessen.") : tt("engpassLuecke" in kette ? "Kein Glied liegt unter seinem Soll." : pw("Kein Glied verliert Stunden."));
   const og2 = og ? gl[og.nr - 1] : null;
   return (
     <section className="zpl-karte zkk" aria-label={tt("Die sieben Glieder")} data-anker="zwilling.leitstand.kette" data-kopf="">

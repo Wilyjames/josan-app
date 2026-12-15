@@ -10,10 +10,12 @@ const traegt = (o) => (o.blockiert_soll_quelle === "leitung" ? Math.max(0, (o.bl
 const last = (o) => (Number(o.verlust_h) || 0) + traegt(o);
 
 /** « 120 von 200 Std Lücke · KW 50 » pour la ligne `g` parmi `alle` (les profils affichés et ceux qui ne pèsent rien). */
-export function gewichtBasis(g, alle = [], montag = null) {
+export function gewichtBasis(g, alle = [], montag = null, chiffres = undefined) {
   const summe = (alle || []).reduce((s, o) => s + last(o), 0);
   if (!(summe > 0)) return "";
   const t = basisText(last(g), summe, "");   // « 120 von 200 Std » (+ « · wenig Daten »)
   const [kern, ...rest] = t.split(" · ");
+  if (chiffres) return [`${kern} Lücke${gewichtBasisZusatz({ verlust: (alle || []).reduce((s, o) => s + (Number(o.verlust_h) || 0), 0), blockiert: (alle || []).reduce((s, o) => s + traegt(o), 0), kw: [kwText(montag), chiffres.bisGestern ? "bis gestern" : ""].filter(Boolean).join(", "), ab: chiffres.ab || "" })}`, ...rest].filter(Boolean).join(" · ");   // L5 hotfix:chiffres_lage_1215 : la Lücke dit de quoi elle est faite
   return [`${kern} Lücke`, kwText(montag), ...rest].filter(Boolean).join(" · ");
 }
+import { gewichtBasisZusatz } from "../../../lib/hotfixChiffresLage1215.js";   // REPRISE 15.12 (L5)
