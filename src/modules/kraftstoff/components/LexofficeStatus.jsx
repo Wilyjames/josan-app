@@ -20,7 +20,7 @@ import { lexofficeSchonDaAn, lexofficeSchonDaAnzeige, schonDaOffen, imLexoffice,
   lexofficeErledigt } from "../lexofficeStatus.js";   // M3 08.12 kraftstoff:lexoffice_schon_da_1208 (AUS : rien de ceci n'est appelé)
 import { lexofficeStrengAn, strengPruefungNoetig, lexofficeVorabPruefen, lexofficeVorabPlanen, strengGesperrt } from "../lexofficeStatus.js";   // M3 08.12 kraftstoff:lexoffice_streng_1208 (AUS : rien)
 import { belegZuschnittAn, zuschnittFehlend } from "../belegZuschnitt.js";   // M3 08.12 HOTFIX kraftstoff:beleg_zuschneiden_1208
-import { BelegZuschnittDialog } from "./BelegZuschnitt.jsx";
+import { BelegZuschnittDialog } from "./BelegZuschnitt.jsx"; import LexofficeVorschauBlatt from "./LexofficeVorschauBlatt.jsx"; import { lexofficeVorschauAn, lexofficeVorschauSenden, vorschauAuftrag } from "../lexofficeVorschau1214.js";   // AUTO-GELD 14.12 HOTFIX hotfix:lexoffice_vorschau_1214 (AUS : rien)
 
 //  M9 (02.12) css-hotfix P2b : quand il y a PLUSIEURS unités (Teile), chacune est UN groupe inline-flex — sa pastille,
 //  ses pastilles secondaires (préfixées « Teil n: ») et son bouton (aria-label « Teil n: … », libellé visible d'hier) — qui ne se mêle jamais à la ligne du Teil voisin ;
@@ -34,7 +34,7 @@ export default function LexofficeStatus({ belegId, name = "", drole = null, schr
   const [frage, setFrage] = useState(startFrage ? 0 : -1);
   const [felder, setFelder] = useState(null);
   const [busy, setBusy] = useState(false);
-  const [zuschnitt, setZuschnitt] = useState(null);   // M3 08.12 : { i, ids, n } — les pièces de l'unité i à rogner avant la Freigabe (AUS : toujours null)
+  const [zuschnitt, setZuschnitt] = useState(null); const [blatt, setBlatt] = useState(null);   // M3 08.12 : { i, ids, n } — les pièces de l'unité i à rogner avant la Freigabe (AUS : toujours null)
   const versand = lexofficeVersandAn();   // M3 08.12 (2e passage) — AUS : false, les effets ci-dessous ne font rien de neuf
   const schonDa = lexofficeSchonDaAn();   // M3 08.12 schon-da — AUS : false, l'écran d'hier
   const streng = lexofficeStrengAn();   // M3 08.12 streng — AUS : false (vérification avant la Freigabe, plus de « Doch senden »)
@@ -84,7 +84,7 @@ export default function LexofficeStatus({ belegId, name = "", drole = null, schr
     lexofficeVorabPlanen(zeilen, () => { if (lebt) setKarte(lexofficeKarte()); lexofficeVeraltet().catch(() => {}); });
     return () => { lebt = false; };
   }, [streng, darfRolle, zeilen]);
-  const oeffnenRoh = (i) => { setFelder(vorgaben(zeilen[i], name)); setFrage(i); };
+  const oeffnenRoh = (i) => { if (lexofficeVorschauAn() && zeilen[i] && zeilen[i].status === "wartet_freigabe" && bearbeitbar(zeilen[i])) { setBlatt({ i }); return; } setFelder(vorgaben(zeilen[i], name)); setFrage(i); };   /* AUTO-GELD 14.12 HOTFIX : AN, « An Lexoffice freigeben » ouvre « Vor dem Senden prüfen » (AUS : le formulaire d'hier) */
   //  M3 08.12 HOTFIX kraftstoff:beleg_zuschneiden_1208 — AN : une Freigabe (ou une reprise) d'une unité dont une pièce n'est
   //  pas encore rognée ouvre d'abord le rognage, pièce après pièce ; le formulaire vient ensuite. AUS : le geste d'hier.
   const sendet = (z) => !!z && (z.status === "wartet_freigabe" || erneutFreigebbar(z) || (schonDa && !streng && schonDaOffen(z)));   // schonDa : « Doch senden » rogne aussi d'abord
@@ -112,8 +112,8 @@ export default function LexofficeStatus({ belegId, name = "", drole = null, schr
     }
     if (frage !== z.i) oeffnenRoh(z.i);         // sinon le formulaire, ou celui qui était ouvert, tel quel
   };
-  const tun = async (z) => {
-    const w = felder || vorgaben(z, name);
+  const tun = async (z, vs = null) => {
+    const w = vs ? vs.felder : felder || vorgaben(z, name);
     const mitFeldern = bearbeitbar(z);   // N4 : un voucher existe (ou cause passagère) → ni Bezeichnung ni Betrag
     const fehler = mitFeldern ? (bezeichnungFehler(w.bezeichnung) || betragFehler(w.betrag)) : null;
     if (fehler) { if (toast) toast(tt(fehler)); return; }
@@ -125,7 +125,7 @@ export default function LexofficeStatus({ belegId, name = "", drole = null, schr
     setBusy(true);
     const doch = schonDa && !streng && schonDaOffen(z);   // M3 08.12 schon-da : « Doch senden » (AUS : false ; streng : jamais)
     try {
-      const aend = mitFeldern ? aenderungFuer(z, name, w) : { bezeichnung: null, betrag: null };
+      const aend = vs ? vs.aend : mitFeldern ? aenderungFuer(z, name, w) : { bezeichnung: null, betrag: null };
       // M3 08.12 streng (AUS : rien) : AVANT la Freigabe, Lexoffice est interrogé ; trouvé ou injoignable → REFUS, rien ne part
       if (streng && !doch && strengPruefungNoetig(z)) {
         setAblehnung(null);
@@ -138,13 +138,13 @@ export default function LexofficeStatus({ belegId, name = "", drole = null, schr
         }
       }
       if (doch) await lexofficeDochSenden(belegId, z.teil_id || null);
-      else if (z.status === "wartet_freigabe") await lexofficeFreigeben(belegId, z.teil_id || null, aend);
+      else if (z.status === "wartet_freigabe") await (vs ? lexofficeVorschauSenden(belegId, z.teil_id || null, aend, vs.werte) : lexofficeFreigeben(belegId, z.teil_id || null, aend));
       else if (erneutFreigebbar(z)) await lexofficeErneutFreigeben(belegId, z.teil_id || null, aend);
       else await lexofficeBearbeiten(belegId, z.teil_id || null, aend);
       setKarte(lexofficeKarte());
       if (frisch) lexofficeVeraltet().catch(() => {});   // M10-L 06.12 (B2 T2) : la ligne entière (Betrag / Bezeichnung saisis, statut)
       else if (versand) lexofficeVeraltet().catch(() => {});   // M3 08.12 (2e passage) : « wartet auf Versand », puis la suite
-      setFrage(-1); setFelder(null);
+      setFrage(-1); setFelder(null); setBlatt(null);
       if (nachher) nachher();   // M3 12.12 kraftstoff:lexoffice_tab_1212 : l'onglet Lexoffice relit (hier : jamais passé)
       if (toast) toast("✓ " + tt(doch ? "Wird doch an Lexoffice gesendet" : z.status === "wartet_freigabe" || erneutFreigebbar(z) ? "An Lexoffice freigegeben" : "Angaben für Lexoffice korrigiert"));
     } catch (e) {
@@ -219,7 +219,7 @@ export default function LexofficeStatus({ belegId, name = "", drole = null, schr
   });
   const dialog = zuschnitt ? <BelegZuschnittDialog key={zuschnitt.ids[0]} dateiId={zuschnitt.ids[0]} toast={toast}
     schritt={zuschnitt.n > 1 ? `${zuschnitt.n - zuschnitt.ids.length + 1} / ${zuschnitt.n}` : ""}
-    onFertig={zuschnittWeiter} onAbbrechen={() => setZuschnitt(null)} /> : null;   // M3 08.12 HOTFIX (AUS : jamais monté)
+    onFertig={zuschnittWeiter} onAbbrechen={() => setZuschnitt(null)} /> : blatt && zeilen[blatt.i] ? <LexofficeVorschauBlatt key={blatt.i} zeile={zeilen[blatt.i]} name={name} person={name} busy={busy} onAbbrechen={() => setBlatt(null)} onSenden={(f, o) => { const a = vorschauAuftrag(f, o, name); tun(zeilen[blatt.i], { felder: { bezeichnung: f.lieferant, betrag: f.brutto }, aend: a.aend, werte: a.werte }); }} /> : null;   // M3 08.12 HOTFIX (AUS : jamais monté)
   if (!huelle) return dialog ? <>{teile}{dialog}</> : teile;
   if (!teile.some(Boolean)) return null;
   return <div className="hint" data-anker="kraftstoff.lexoffice-zeile">Lexoffice:{teile}{dialog}</div>;

@@ -380,7 +380,7 @@ const _lnRepositoryRoh = {
 //
 //  Best-effort : une cloche muette n'annule pas un dépôt (Wortlaut 2018).
 // ============================================================
-async function meldeEingereicht(args, vorher, rec = null) {
+export async function meldeEingereicht(args, vorher, rec = null) {   // ULTRA 14.12 : exportée telle quelle (zwilling:uploads_verbunden_1214, LN du Plan)
   try {
     const key = String((args && args.key) || "");
     const teile = key.split("|");

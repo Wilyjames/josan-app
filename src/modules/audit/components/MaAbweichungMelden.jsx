@@ -37,7 +37,7 @@ import { schalterAn } from "../../../data/backendFlag.js";
 /** P104 (ORDRES-LOT-16 l.241-242) : en Nur-Ansicht, la porte d'écriture disparaît au lieu d'être grisée.
  *  read_from["ma:nur_ansicht_ohne_tuer"] = "an" (data/backendFlag.js#schalterAn). Absent = AUS = l'écran d'aujourd'hui. */
 export const NUR_ANSICHT_OHNE_TUER = "ma:nur_ansicht_ohne_tuer";
-import DatumFeld from "../../../components/DatumFeld.jsx";
+import DatumFeld from "../../../components/DatumFeld.jsx"; import { uploadsVerbundenAn, abweichungFotoAblegen } from "../../zwillingZustand/uploadsVerbunden1214.js";   // ULTRA 14.12
 import { isoDay, berlinTag } from "../../../lib/dates.js";
 import { baustelleDesTages, baustellenListe } from "../maMeldung.js";
 import {
@@ -78,7 +78,7 @@ export default function MaAbweichungMelden({
   const [ort, setOrt] = useState(null);
   const [wann, setWann] = useState(heute);
   const [beschreibung, setBeschreibung] = useState("");
-  const [foto, setFoto] = useState(null);
+  const [foto, setFoto] = useState(null); const fotoAblage = typeof onFoto === "function" ? onFoto : (uploadsVerbundenAn() ? abweichungFotoAblegen : null);   // ULTRA 14.12 · zwilling:uploads_verbunden_1214 (AUS : null, comme hier)
   const [busy, setBusy] = useState(false);
 
   const frage = useQuery({ queryKey: NK_QK, queryFn: () => REGISTER.liste() });
@@ -120,8 +120,8 @@ export default function MaAbweichungMelden({
       // ne peut pas la ranger, l'écart se signale quand même et le texte le
       // dit : un écart perdu est pire qu'une photo perdue.
       let ref = null;
-      if (foto && typeof onFoto === "function") {
-        try { ref = txt(await onFoto(foto)) || null; }
+      if (foto && typeof fotoAblage === "function") {
+        try { ref = txt(await fotoAblage(foto)) || null; }
         catch { if (toast) toast(tt("Das Foto konnte nicht abgelegt werden; die Meldung geht trotzdem."), "warn"); }
       }
       const r = await REGISTER.erfassen({
@@ -159,7 +159,7 @@ export default function MaAbweichungMelden({
       console.warn("[ma.abweichung] erfassen", e);
       if (toast) toast(tt("Die Nachricht konnte nicht gesendet werden."), "err");
     } finally { setBusy(false); }
-  }, [kannSenden, busy, foto, onFoto, toast, ortWert, titel, beschreibung, wann, name, qc, schliessen]);
+  }, [kannSenden, busy, foto, fotoAblage, toast, ortWert, titel, beschreibung, wann, name, qc, schliessen]);
 
   return (
     <div className="mam" data-anker="ma.abweichung">
@@ -215,7 +215,7 @@ export default function MaAbweichungMelden({
                 onChange={(e) => setBeschreibung(e.target.value)} />
             </label>
 
-            {typeof onFoto === "function"
+            {typeof fotoAblage === "function"
               ? (
                 <label className="mam-feld" data-anker="ma.abweichung.foto">
                   <span className="mam-feld-l">{tt("Foto (freiwillig)")}</span>

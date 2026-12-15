@@ -217,24 +217,24 @@ export function PremiumSeite({ daten, heute = "", von = "", wahr = false, jetzt 
   const w = trend.werte.slice(-2);
   return (
     <div className="zcp-seite" data-anker="zwilling.kette.reste">
-      <style>{CSS}</style>
-      <h3>{tt("Tempo des Regelkreises")}</h3>
+      <style>{CSS}</style>{hfTexteAn() ? <style>{TEMPO_CSS}</style> : null}
+      <h3>{tt(lw("Tempo des Regelkreises"))}</h3>
       <div className="zcp-trend" data-anker="zwilling.kette.trend" data-ton={trend.tendenz === "steigt" ? "gefahr" : trend.tendenz === "faellt" ? "ok" : undefined}>
-        <span>{tt("Tendenz der Lücke")}</span>
-        <strong {...(trend.tendenz ? {} : { "data-leer": "" })}>{trend.tendenz ? tt(TREND[trend.tendenz]) : tt("Noch keine Tendenz")}</strong>
+        <span>{tt(lw("Tendenz der Lücke"))}</span>
+        <strong {...(trend.tendenz ? {} : { "data-leer": "" })}>{trend.tendenz ? tt(lw(TREND[trend.tendenz])) : tt(lw("Noch keine Tendenz"))}</strong>
         {w.length === 2 && w[0].montag ? (
-          <ul className="zcp-wochen" aria-label={tt("Lücke je Woche")}>
+          <ul className="zcp-wochen" aria-label={tt(lw("Lücke je Woche"))}>
             {w.map((x) => <li key={x.montag}>KW {kwVon(x.montag)}: <b>{pz(x.anteil)}</b></li>)}
           </ul>
         ) : null}
         <small>{trend.prognose != null
-          ? <span data-anker="zwilling.kette.prognose">{tt("Prognose nächste Woche")}: <b>{pz(trend.prognose)}</b> · {tt("geschätzt")}.</span>
-          : tt("Erst ab zwei gemessenen Wochen.")}{wahr ? ` ${tt("Festgestellte Lücke; was noch nicht erfasst ist, zählt nicht.")}` : ""}</small>
+          ? <span data-anker="zwilling.kette.prognose">{tt(lw("Prognose nächste Woche"))}: <b>{pz(trend.prognose)}</b> · {tt("geschätzt")}.</span>
+          : tt(lw("Erst ab zwei gemessenen Wochen."))}{wahr ? ` ${tt(lw("Festgestellte Lücke; was noch nicht erfasst ist, zählt nicht."))}` : ""}</small>
       </div>
       <div data-anker="zwilling.kette.totzeit">
         {tzGemessen ? (
-          <ul className="zcp-tz" aria-label={tt("Totzeit je Regelkreis")}>
-            {totzeit.map((t) => (
+          <ul className="zcp-tz" aria-label={tt(lw("Totzeit je Regelkreis"))}>
+            {totzeit.map((t) => leitstandResteAn() ? <TotzeitKlar key={t.key} t={t} /> : (
               <li key={t.key} data-totzeit={t.key} {...(t.beobachter ? { "data-beobachter": "" } : {})}>
                 <b>{tt("Totzeit")} · {tt(t.label)}</b>
                 {t.gemessen ? <strong>{dauerText(t.medianH)}</strong> : t.wartend ? <strong data-wartet="">{dauerText(t.aeltesteWartendH)}</strong> : <strong data-leer="">{tt("nicht gemessen")}</strong>}
@@ -246,10 +246,10 @@ export function PremiumSeite({ daten, heute = "", von = "", wahr = false, jetzt 
               </li>
             ))}
           </ul>
-        ) : <p className="zcp-leer">{tt("Totzeit noch nicht messbar: Durchführung und Leistungsnachweise sind nicht gelesen. Es wird nichts angenommen.")}</p>}
+        ) : <p className="zcp-leer">{tt(lw("Totzeit noch nicht messbar: Durchführung und Leistungsnachweise sind nicht gelesen. Es wird nichts angenommen."))}</p>}
       </div>
       <BeobachterBlock schichten={schichten} totzeit={totzeit} jetzt={j} gelesen={{ durch: !!durch, ln: !!(daten.lnState && typeof daten.lnState === "object") }} />
-      {tzBeobachter ? <p className="zcp-fuss">{tt("Über der Grenze trägt die Schätzung die Schleife, bis die Messung eintrifft.")}</p> : null}
+      {tzBeobachter ? <p className="zcp-fuss">{tt(lw("Über der Grenze trägt die Schätzung die Schleife, bis die Messung eintrifft."))}</p> : null}
     </div>
   );
-}
+} import { leitstandResteAn } from "../leitstandPremium/resteSchalter.js"; import { TotzeitKlar } from "../leitstandPremium/TotzeitKlar.jsx"; import { hfTexteAn } from "../../../lib/hotfixTexte1214.js"; import { TEMPO_CSS, lw } from "../leitstandPremium/lageHf1214.js";

@@ -20,3 +20,21 @@ export const satzEnde = (s) => { const t = String(s == null ? "" : s); return /[
 export const WOCHE_SATZ_1214 = "Diese Woche, nur abgeschlossene Tage (bis gestern).";
 /** ③ Le réglage choisi, avec sa phrase juste. */
 export const zrHotfix = (zr) => (zr && zr.key === "woche" && hotfixAnzeigeAn() ? { ...zr, satz: WOCHE_SATZ_1214 } : zr);
+//  ③ bis (14.12, HF-TEXTE, capture DOK pose2b) : un LUNDI, « Diese Woche » n'a encore aucun jour clos — le Leitstand montrait
+//     une semaine vide (« nicht gemessen » en grands chiffres verts). Sous la clé : la dernière semaine close, dite en clair.
+const wochentag = (iso) => { const d = new Date(`${String(iso || "").slice(0, 10)}T12:00:00Z`); return Number.isNaN(d.getTime()) ? null : d.getUTCDay(); };
+/** La semaine en cours n'a aucun jour clos (on est lundi) : « woche » (ou « w:0 » du curseur Q6) devient la semaine d'avant. */
+export const wocheOhneTag = (zeitraum, heute) => hotfixAnzeigeAn() && (zeitraum === "woche" || zeitraum === "w:0") && wochentag(heute) === 1;
+/** Le réglage de DÉPART : « vorwoche » le lundi (le curseur s'y place, « › » / « Spätere Woche » mènent à la semaine en cours), sinon tel quel. */
+export const zeitraumHotfix = (zeitraum, heute) => (wocheOhneTag(zeitraum, heute) ? "vorwoche" : zeitraum); /** Le lundi, « vorwoche » EST la dernière semaine close : le curseur le dit, la phrase aussi (une fois). */ export const vorwocheZu = (zeitraum, heute) => hotfixAnzeigeAn() && zeitraum === "vorwoche" && wochentag(heute) === 1;
+/** La semaine ISO (KW) du jour `iso`. */
+export const kalenderwoche = (iso) => {
+  const d = new Date(`${String(iso).slice(0, 10)}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + 3 - ((d.getUTCDay() + 6) % 7));
+  const j4 = new Date(Date.UTC(d.getUTCFullYear(), 0, 4));
+  return 1 + Math.round(((d - j4) / 86400000 - 3 + ((j4.getUTCDay() + 6) % 7)) / 7);
+};
+/** La ligne du lundi : « Letzte abgeschlossene Woche (KW 50) — diese Woche hat noch keinen fertigen Tag. » */
+export const vorwocheSatz = (heute) => {
+  const d = new Date(`${String(heute).slice(0, 10)}T12:00:00Z`); d.setUTCDate(d.getUTCDate() - 7);
+  return `Letzte abgeschlossene Woche (KW ${kalenderwoche(d.toISOString().slice(0, 10))}) — diese Woche hat noch keinen fertigen Tag.`;
+};

@@ -14,3 +14,9 @@ allumée, la Lage montre le Leitstand à la place de cette chaîne (Lage.jsx:432
 Fichiers : `src/modules/zwillingRegler/leitstandPremium/resteSchalter.js` (la clé) ; `LeitstandPremium.jsx` (deux lignes
 complétées et un import ajouté en fin de fichier : aucun numéro de ligne existant ne bouge).
 Banc : `src/modules/zwillingRegler/__tests__/leitstand-reste-1214.test.jsx` (UTC et Europe/Berlin). Aucune donnée de paie.
+
+**Ligne Totzeit claire (14.12, relecture DOK)** : sous la clé, chaque ligne « Totzeit » montre en gras la valeur jugée
+(le maximum du médian et de la plus ancienne en attente), nomme la cause (« älteste wartet 79,5 Tage — über Grenze (3 Tage) »)
+et garde une seule unité, celle de sa limite (Tage dès 48 h, sinon Std.). Fichier : `leitstandPremium/TotzeitKlar.jsx` ;
+`conceptReste/PremiumReste.jsx` : une ligne complétée (l.237) et les imports en fin de la dernière ligne (255 lignes inchangé).
+Banc : `__tests__/leitstand-reste-totzeit-1214.test.jsx`. AUS : la ligne d'hier, au caractère près.

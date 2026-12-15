@@ -10,7 +10,7 @@ import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { gliedText, GLIEDER } from "../etape4/profilRegelkreis.js";
 import { Zp, ZpKarte, ZpKopf, ZpKette, ZpStatus, ZpErst, ZpAktion, ZpListe, ZpZeile, ZpAbschnitt, ZpLeer, ZpFuss, ZpChips, ZpChip } from "./Teile.jsx";
-import { zpStunden } from "./zahl.js"; import { STD } from "./zahlen.js";
+import { zpStunden } from "./zahl.js"; import { STD } from "./zahlen.js"; import { hebelKlickAn, hebelZiel, hebelGeh, HEBEL_OHNE_MENUE } from "./hebelKlick.js";
 import { ruheText } from "../messung/ziele.js";   // MESURE (13.12) : seulement quand r.messung (clé zwilling:messung_alles_1213)
 
 const ZIEL = { erreicht: "ok", abweichung: "gefahr", nicht_gemessen: "ungemessen", nicht_messbar: "offen" };
@@ -71,7 +71,7 @@ export default function ProfilZieleVollPremium({ drole, r, meta, geh, gesten = n
           </ZpAbschnitt>
           <ZpAbschnitt titel={tt("Deine Hebel")} anker="zwilling.regelkreis.hebel">
             <ZpChips label={tt("Deine Hebel")}>
-              {r.hebel.map((x) => <ZpChip key={x.text} data-katalog={x.katalog || ""} {...(x.katalog ? {} : { "data-ohne": "" })} title={x.katalog ? `${tt("Katalog")} ${x.katalog}` : tt("Im Katalog ohne eigene Zeile")}>{tt(x.text)}</ZpChip>)}
+              {r.hebel.map((x) => { const z = hebelKlickAn() ? hebelZiel(x.katalog, drole) : null; return z ? <ZpAktion key={x.text} art="leise" data-geste="hebel-oeffnen" data-view={z.view} data-katalog={x.katalog} onClick={hebelGeh(x, drole, geh)} disabled={!z.darf} title={z.darf ? `${tt("Öffnen")}: ${tt(x.text)}` : tt(HEBEL_OHNE_MENUE)}>{tt(x.text)}</ZpAktion> : <ZpChip key={x.text} data-katalog={x.katalog || ""} {...(x.katalog ? {} : { "data-ohne": "" })} title={x.katalog ? `${tt("Katalog")} ${x.katalog}` : tt("Im Katalog ohne eigene Zeile")}>{tt(x.text)}</ZpChip>; })}
             </ZpChips>
           </ZpAbschnitt>
         </div>

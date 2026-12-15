@@ -7,7 +7,7 @@
 //  cas (« Fälle », condition de gestion), et trois actions au plus, triées par heures débloquées.
 //  Pur : ni React, ni réseau. Aucune donnée de paie n'est lue : seuls le code de règle et le compte d'un fait comptent.
 // ============================================================
-import { schalterAn } from "../../../data/backendFlag.js";
+import { schalterAn } from "../../../data/backendFlag.js"; import { zielMitZeitbefund } from "../../ln/zeitbefundLnRegel1214.js"; export { zielMitZeitbefund };   /* MANQUE n°282 (14.12) : concept:zeitbefund_ln_1214 (AUS : l'objectif d'hier, le même objet) */
 const wahrheitSchalterAn = () => { try { return schalterAn("fix:stundenkette_wahrheit_1213") === true; } catch { return false; } };   // ligne 44
 
 export const REGELKREIS_SCHALTER = "zwilling:profil_regelkreis_1213";
@@ -133,7 +133,7 @@ export function profilRegelkreis(profil, kompass, lesen = null) {
   const gelesen = !!(k && k.gelesen === true);
   const aufgaben = gelesen && Array.isArray(k.aufgaben) ? k.aufgaben : [];
   const stumm = new Set(gelesen && Array.isArray(k.stumm) ? k.stumm.map((s) => s && s.regel).filter(Boolean) : []);
-  const ziele = def.ziele.map((zl) => {
+  const ziele = def.ziele.map((zl0) => { const zl = zielMitZeitbefund(profil, zl0);
     if (!zl.regeln.length) return { id: zl.id, text: zl.text, stand: "nicht_messbar", faelle: null, stunden: null, geschaetzt: false };
     if (!gelesen || zl.regeln.some((r) => stumm.has(r))) return { id: zl.id, text: zl.text, stand: "nicht_gemessen", faelle: null, stunden: null, geschaetzt: false };
     const l = lesen && typeof lesen === "object" ? lesen : null;
@@ -172,7 +172,7 @@ export function gliedText(r) {
 /** Les règles qui mesurent les objectifs d'un profil (correctif 13.12 : ce que l'hôte lit sur la file entière). */
 export function regelnDesProfils(profil) {
   const def = PROFIL_REGELKREISE[String(profil || "")];
-  return def ? [...new Set(def.ziele.flatMap((zl) => zl.regeln))] : [];
+  return def ? [...new Set(def.ziele.flatMap((zl) => zielMitZeitbefund(String(profil || ""), zl).regeln))] : [];
 }
 
 /** La Lage dit « Alles erledigt » / « Alles im grünen Bereich » seulement si la boucle du profil est vraie (tous ses
