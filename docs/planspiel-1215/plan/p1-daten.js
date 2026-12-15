@@ -10,12 +10,15 @@ window.PL = (() => {
   const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const zahl = (x) => (x == null || Number.isNaN(+x) ? null : Number(x).toLocaleString("de-DE", { maximumFractionDigits: 1 }));
   const std = (x) => (x == null ? "nicht gemessen" : `${zahl(x)} Std.`);
+  const EINZAHL = { "offene Fälle": "offener Fall", "Belege ohne Betrag": "Beleg ohne Betrag", "Störungen": "Störung" };
+  const anzahl = (n, einheit) => `${n} ${+n === 1 && EINZAHL[einheit] ? EINZAHL[einheit] : einheit}`;
   const ruhig = () => !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   let CTX = null, KAT = [], BEREIT = false;
   const BUS = {}; const auf = (name, fn) => { (BUS[name] = BUS[name] || []).push(fn); }; const ruf = (name, ...a) => { (BUS[name] || []).forEach((f) => { try { f(...a); } catch (e) { console.error(e); } }); };
 
   // ---------- les mots simples : le relevé parle parfois comme l'ancienne ville 3D ou comme le code ----------
   const KLAR = [
+    [/ · Viertel [a-zäöü_]+/g, ""],
     [/Er geht nur durch die bestehende Tür .+? und nur nach einem Ja\./g, "Er geht durch ein bestehendes Fenster der App und nur nach einem Ja."], [/Schranke (\d+) von/g, "Schritt $1 von"], [/Dossier-Zug/g, "Dossier"],
     [/ Der Pfad ist blau gestrichelt; die Störungswolke über dem Katalog zeigt jede einzeln\./g, ""], [/ Die rote Linie läuft am Turm vorbei\./g, ""], [/ und läuft als goldenes Kabel vom Regler zu jedem Bahnhof/g, " und gilt für jeden Bahnhof"],
     [/: der Blitz trifft /g, ": trifft "], [/ \((grün|blau|rot)\)/g, ""], [/Lohn bleibt immer auf Stufe 1 \(Schloss\)/g, "Lohn bleibt immer auf Stufe 1"], [/ \(Schloss\)/g, ""], [/— noch nicht programmiert\./g, "Noch nicht gebaut."],
@@ -44,9 +47,71 @@ window.PL = (() => {
     [/\bLücke der Woche\b/g, "was diese Woche fehlt"], [/\bLücke geschlossen\b/g, "nichts fehlt mehr"], [/\bLücke\b/g, "was fehlt"],
     [/\bBeobachter\b/g, "Schätzer"], [/\bQuelle\b/g, "Herkunft"], [/\bMedian\b/g, "üblicher Wert"],
     [/\bSoll(?=[-\/,:)]|$| ·| je\b| aus\b| festlegen| der Abdeckung)/g, "Ziel"], [/([-\/]|→ )Soll\b/g, "$1Ziel"], [/(\d)\s?h\b/g, "$1 Std."],
+    [/(^|[^A-Za-zÄÖÜäöüß])(ein|kein|solches|dem|das|des|zum|vom|unter|über|neben dem) Soll\b/g, "$1$2 Ziel"], [/([a-zäöü]+es) Soll\b/g, "$1 Ziel"], [/\bSoll(?= (mit|des|der|setzen|Rang|LV|×|→|in Stunden|\(Startwert\)|\/))/g, "Ziel"], [/([:(„·] ?)Soll\b(?! (ich|er|sie|es|man|der Zwilling)\b)/g, "$1Ziel"],
+    [/\bStellglieder\b/g, "Hebel"], [/\bRegelkreis: /g, "Kreislauf: "], [/\s*Auch hier hakt es bei Bahnhof null\./g, " Hier hakt es an keinem Bahnhof."], [/\bbei Bahnhof null\b/g, "an keinem Bahnhof"], [/\bBahnhof null\b/g, "kein Bahnhof"], [/\s*\([A-Z]{1,3}-\d{2,4}[^)]*\)/g, ""], [/\b([Dd])er Soll\b/g, "$1as Ziel"], [/\bRegelkreis-/g, "Kreislauf-"], [/\s*\((?:rk|zeit|g\d|bed|prof|org|netz|kat|as|ww|sig|abl|fn)\.[a-z0-9_.]+\)/g, ""],
+    [/ \(Draht [A-Z]\d+\)/g, ""], [/\bDrähten?\b/g, "Auslöser"], [/\bDraht\b/g, "Auslöser"], [/ \(Familie [a-z_]+\)/g, ""],
+    [/\s*\((?:Bank )?[A-Za-z0-9_\/.-]+\.(?:test\.)?(?:jsx?|mjs|cjs|sql|ts)(?:\s*[,·]\s*[A-Za-z0-9_\/.-]+\.(?:jsx?|mjs|cjs|sql|ts))*\)/g, ""], [/\s*\b[A-Za-z0-9_\/-]+\.(?:test\.)?(?:jsx?|mjs|cjs|sql)\b/g, ""],
+    [/ \(≈ 50 pg_cron-Aufgaben: [^)]*\)/g, " (rund 50 Aufgaben der Server-Uhr)"], [/zwilling_vertretung in Prod leer/g, "die Tabelle der Vertretungen ist in der Produktion leer"], [/\bin Prod\b/g, "in der Produktion"],
+    [/\b([Hh])inter einem Schlüssel\b/g, "$1inter einem Schalter der App"], [/\s*\([a-z]+:[a-z_]+\)/g, ""],
     [/ {2,}/g, " "],
   ];
-  const klar = (t) => { let s = String(t == null ? "" : t); for (const [re, neu] of KLAR) s = s.replace(re, neu); return s.trim(); };
+  const klarRoh = (t) => { let s = String(t == null ? "" : t); for (const [re, neu] of KLAR) s = s.replace(re, neu); return s.trim(); };
+
+  // ---------- les codes deviennent des mots ----------
+  // Le relevé nomme parfois une chose par son code (signal « schicht_problem », Ablauf « abwesenheit_ersatz », clé « zwilling:… »).
+  // Sur le dessin, chaque code porte le nom que l'app lui donne déjà : textes des signaux (src/lib/entscheidungen.js), noms des Abläufe,
+  // des Funktionen, des fenêtres, des Handlungsketten, des lignes du catalogue. Un code sans nom dans l'app est écrit en mots
+  // (« tankbeleg_fehlt » → « Tankbeleg fehlt »). Les noms exacts des clés et des tables restent lisibles sous « Für die Technik ».
+  const WORT = new Map(), GANZ = new Map(), MERK = new Map();
+  const ABK = { ln: "LN", lv: "LV", tuev: "TÜV", qm: "QM", gf: "GF", au: "AU", psa: "PSA", arbzg: "ArbZG", ki: "KI", nk: "Abweichung", ma: "Mitarbeiter", fz: "Fahrzeug", wa: "WhatsApp", id: "ID", sakra: "Sakra" };
+  const KLEIN = new Set(("bearbeiten schreiben sehen fehlt offen neu doppelt niedrig faellig ueberfaellig senden pruefen entscheiden umsetzen bestaetigen anfordern abrechnen setzen vorbereiten melden freigeben eroeffnen einladen archivieren abzeichnen nach vor mit ohne nur im in an zu je gegen ist und bei von auf unter nicht fast kein keine alle laeuft ab wartet blockiert kritisch gemeldet eingereicht geprueft genehmigt abgelehnt angefordert freigegeben verloren ergaenzt abgerechnet gesehen bestreiten entfallen abweichend erhalten fehlgeschlagen zugewiesen eskaliert unzureichend wiedergeoeffnet weitergegeben eingetreten geoeffnet vertagt geschlossen zurueckgenommen richtiggestellt braucht beantwortet angenommen storniert abgewaehlt unklar ungueltig eingegangen unterschrieben geaendert aktualisieren abrechenbar abschliessbar planbar ungesehen noetig taeglich nachtraeglich verschoben ueber aus dem der die das den zum zur fuer am es dich du wird sind hat war bis ob wenn dann oder statt pro zwischen seit erwartet vorbereitet verhindert vorbelegt zuerst lesen voll wirken handeln gedeckt").split(" "));
+  const UML_AUS = /aktuell|manuell|virtuell|individuell|eventuell|visuell|duell|statue|revue|queue|issue|value|true|blue/;
+  const uml = (w) => { let s = /aero|rael|chael|maestro/.test(w) ? w : w.replace(/ae/g, "ä"); if (!/poe|koe|soeben/.test(w)) s = s.replace(/oe/g, "ö"); if (!UML_AUS.test(w)) s = s.replace(/(^|[^aeäq])ue/g, "$1ü");
+    return s.replace(/massnahme/, "maßnahme").replace(/schliess/, "schließ").replace(/gross/, "groß").replace(/strasse/, "straße").replace(/ausser/, "außer").replace(/gemäss/, "gemäß").replace(/regelmässig/, "regelmäßig"); };
+  function menschlich(tok) {
+    const w = String(tok).toLowerCase().replace(/_\d{3,4}$/, "").split(/[_.]/).filter(Boolean);
+    const s = w.map((x, n) => { if (ABK[x]) return ABK[x]; const u = uml(x); return n > 0 && KLEIN.has(x) ? u : u.charAt(0).toUpperCase() + u.slice(1); }).join(" ");
+    return s || String(tok);
+  }
+  const TAKT_WORT = { woechentlich: "jede Woche", monatlich: "jeden Monat", jaehrlich: "jedes Jahr", halbjaehrlich: "jedes halbe Jahr", taeglich: "jeden Tag" };
+  const ANTRAG_WORT = { krank: "Krankmeldung", urlaub: "Urlaubsantrag", vorschuss: "Antrag auf Vorschuss", gespraech: "Gespräch oder sonstiger Antrag", tausch: "Schichttausch", sonstiges: "Sonstiger Antrag" };
+  const wortVon = (tok) => WORT.get(tok) || menschlich(tok);
+  const SCHUTZ_WORT = { paie: "Lohn", geld: "Geld", person: "Entscheidung über eine Person", kunde: "geht zum Kunden", unumkehrbar: "nicht umkehrbar", signatur: "Unterschrift" };
+  function quelleWort(q, typ, art, innen) {   // innen : le code est déjà entre guillemets → pas de guillemets dans les guillemets
+    const zit = (n) => (innen ? `: ${n}` : /\s/.test(n) ? ` „${n}“` : ` ${n}`);
+    if (q === "glocke") return typ === "antrag_neu" ? ANTRAG_WORT[art] || "Neuer Antrag" : `Meldung${zit(wortVon(typ))}`;
+    if (q === "regel") return `Signal${zit(wortVon(typ))}`;
+    if (q === "kette") return `Handlungskette${zit(WORT.get(`kette:${typ}`) || wortVon(typ))}`;
+    if (q === "ende") return `Ende von${zit(wortVon(typ)).replace(/^:/, "")}`;
+    if (q === "schritt") { const [a, n] = typ.split("#"); return `Schritt ${n || ""} von${zit(wortVon(a)).replace(/^:/, "")}`.replace("  ", " "); }
+    if (q === "kalender") return TAKT_WORT[typ] || menschlich(typ);
+    return menschlich(typ);
+  }
+  // le nom lisible d'une clé (Schalter) : sa famille, son nom en mots, sa date — le nom exact reste sous « Für die Technik »
+  const FAMILIE = { zwilling: "Zwilling", autopilot: "Autopilot", netz: "Netz", concept: "Konzept", josan: "Josan", kompass: "Kompass", smart: "Smart", zeit: "Zeit", antraege: "Anträge", plan: "Plan", ln: "LN", lohn: "Lohn" };
+  function schluesselName(k) { const m = /^([a-z]+)[:.]([a-z0-9_*.]+?)(?:_(\d{2})(\d{2}))?$/.exec(String(k)); if (!m) return String(k); return `${FAMILIE[m[1]] || menschlich(m[1])} · ${menschlich(m[2].replace(/[*.]+$/, ""))}${m[3] ? ` (${m[4]}.${m[3]}.)` : ""}`; }
+  const TOK = /[a-zäöü][a-zäöü0-9]*(?:_[a-zäöü0-9]+)+/g;
+  const FEST = { REGEL_GLIED: "Regel je Bahnhof", STUFE_FREIGEGEBEN: "Freigegebene Stufe", pg_cron: "Server-Uhr" };
+  function woerter(roh0) {
+    let s = roh0; if (GANZ.has(s)) return GANZ.get(s);
+    if (!/[_:.]|Recht |[a-z][A-Z]/.test(s)) return s;
+    if (/^[a-z]+:[a-z0-9_*.]+$/.test(s) && !/^(glocke|regel|kette|ende|schritt|kalender|ereignis|dispo):/.test(s)) return schluesselName(s);
+    s = s.replace(/Starter [A-Z]\d+\s*[:·]\s*/g, "Von allein erkannt: ").replace(/\bSchutz: (paie|geld|person|kunde|unumkehrbar|signatur)\b/g, (m, w) => `Geschützt: ${SCHUTZ_WORT[w]}`)
+      .replace(/\b[a-z]+[A-Z][A-Za-z]*\((?:"[^"]*"|typ)?\)\s*(?:—|:)\s*/g, "").replace(/\bkannBearbeiten\(([^)]*)\)/g, "Recht zum Bearbeiten ($1)").replace(/\bdarfSenden\b/g, "Recht zum Senden")
+      .replace(/pg_cron-Aufgaben/g, "Aufgaben der Server-Uhr").replace(/\b(pg_cron|REGEL_GLIED|STUFE_FREIGEGEBEN)\b/g, (m) => FEST[m])
+      .replace(/antragGlockenEmpfaenger\(typ\):\s*/g, "").replace(/\s*\(master liest alle dispo:-Boxen mit\)/g, " (Master liest mit)").replace(/dispo:-Boxen/g, "Postfächer").replace(/\s*\(dispo:[a-z_]+\)/g, "").replace(/\bdispo:([a-z_]+)/g, (m, p) => `Postfach ${pname(p)}`)
+      .replace(/\b(glocke|regel|kette|ende|schritt|kalender|ereignis):([a-zäöü_0-9#]+)(?:\s*(?:\(|· )\s*(krank|urlaub|vorschuss|gespraech|tausch|sonstiges)\)?)?/g, (m, q, typ, art, pos, alles) => quelleWort(q, typ, art, /[„"‚«]/.test(alles[pos - 1] || "")))
+      .replace(/Meldung typ („[^“]+“)/g, "Meldung $1").replace(/\((?:Haupt)?(?:Schalter|Schlüssel) [a-z]+[.:][a-z0-9_.*:]+\)/g, "(hinter einem Schalter der App)")
+      .replace(/\b([Hh])inter (?:dem|den|einem) (?:Schlüssel|Schalter)n? [a-z]+[.:][a-z0-9_.*:]+?(?=[:.,;)]|\s|$)/g, "$1inter einem Schalter der App").replace(/\b(?:Haupt)?(?:Schalter|Schlüssel) [a-z]+[.:][a-z0-9_.*:]+?(?=[:.,;)]|\s|$)/g, "Schalter der App")
+      .replace(/(?:Sonderrecht|Recht) [«„]?(?:sonder\.)?([a-z]+(?:_[a-z0-9]+)*)[»“]?/g, (m, r) => `Recht „${menschlich(r)}“`).replace(/\(sonder\.([a-z_0-9]+)\)/g, (m, r) => `(Recht „${menschlich(r)}“)`).replace(/\bsonder\.([a-z_0-9]+)/g, (m, r) => `Recht „${menschlich(r)}“`)
+      .replace(/\b([Hh])inter [a-z]{3,}:[a-z0-9_*.]*[a-z0-9*]\.?(?=\s|$)/g, "$1inter einem Schalter der App.").replace(/\b(?:zwilling|autopilot|netz|concept|josan|kompass|smart|zeit|antraege|plan|chat|ki|tagesbericht|lage|team|doku):[a-z0-9_*.]*[a-z0-9*]/g, "ein Schalter der App").replace(/\bsmart\.[a-z0-9_]+/g, "ein Schalter der App")
+      .replace(/\b([a-zäöü_]+) \((\d+) Werktage?\)/g, (m, f, n) => `${GANZ.get(f) || wortVon(f)} (${n} ${+n === 1 ? "Werktag" : "Werktage"})`)
+      .replace(/\s*\((?:[a-z0-9]+(?:_[a-z0-9]+)+)(?:\s*,\s*[a-z0-9]+(?:_[a-z0-9]+)+)*\)/g, "")
+      .replace(/\b[A-Z]{2,}(?:_[A-Z0-9]+)+\b/g, (m) => menschlich(m)).replace(/\b([a-z]{3,})\.([a-z]{3,})\b/g, (m, a, b) => `${menschlich(a)} ${b}`);
+    const ganz = s.trim(); if (WORT.has(ganz)) return WORT.get(ganz);
+    return s.replace(TOK, (m, pos, alles) => { const n = wortVon(m), vor = alles[pos - 1] || "", nach = alles[pos + m.length] || ""; return /[„"‚«]/.test(vor) || /[“"‘»]/.test(nach) || !/\s/.test(n) || alles.trim() === m ? n : `„${n}“`; }).replace(/ {2,}/g, " ").trim();
+  }
+  const klar = (t) => { const r0 = String(t == null ? "" : t); const g = MERK.get(r0); if (g !== undefined) return g; let s = klarRoh(r0); if (!WORT.size) return s; s = woerter(s); if (MERK.size < 30000) MERK.set(r0, s); return s; };
   const FAKT_NAME = { Soll: "Ziel", "Verlust an diesem Glied": "Fehlt hier", Quelle: "Gemessen in", Stand: "Stand der Messung", Profil: "Hält den Bahnhof", "Zeilen im Katalog": "Zeilen im Katalog", Hält: "Hält" };
   const kurz = (t, n) => { const s = String(t || ""); return s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s; };
 
@@ -97,12 +162,27 @@ window.PL = (() => {
   const gibt = (id) => ORT.has(id) || !!roh(id);
   const fakt = (r, name) => { const f = r && (r.fakten || []).find((x) => x[0] === name); return f ? String(f[1]) : null; };
   const ZUSTAND_WORT = { ok: "läuft", zb: "braucht Aufmerksamkeit", eng: "hier hakt es", nm: "nicht gemessen", blau: "Störung" };
+  // un fait « pour la technique » : il nomme une clé, une table, un fichier ou une fonction du code — il reste lisible, mais à part
+  const TECH_NAME = /^(Schalter|Schlüssel|Hauptschlüssel|Spur|File|Schreibt|Rechner|Wache|Weiter|Migration|Montiert in|Auf den Ansichten|Tabelle|Funktion im Code|Edge|Lampe)$/;
+  const TECH_WERT = /\.(jsx?|mjs|cjs|sql|ts)\b|\btrue \/ false\b|\bmigr\.|[a-z]+:[a-z_0-9]+_\d{4}|\b[a-z]+[A-Z][a-zA-Z]+\(|VERHALTEN\.|\bpg_cron\b|\b[EI]-\d{4}\b/;
+  const istTechnik = (f) => TECH_NAME.test(f[0]) || TECH_WERT.test(String(f[1]));
+  // le nom d'un élément, en mots : un signal porte le texte de l'app, un Verhalten le début de sa phrase
+  const satzAnfang = (t, n) => { const a = klar(String(t || "")).split(/[;.]| – | — | \(/)[0].trim(); if (a.length <= n) return a; const k = a.lastIndexOf(",", n); return k >= 22 ? a.slice(0, k) : `${a.slice(0, n - 1).replace(/\s+\S*$/, "").replace(/[,:]$/, "")}…`; };
+  function nameVon(id, r) {
+    let m; if ((m = /^sig\.(.+)$/.exec(id))) return signalName(m[1]);
+    if (/^verh\./.test(id) && r && r.satz) return satzAnfang(r.satz, 52) || klar(r.name);
+    return klar((r && r.name) || id);
+  }
+  const INFO = new Map();
   function info(id) {
+    if (INFO.has(id)) return INFO.get(id);
     const o = ORT.get(id), r = roh(id); if (!o && !r) return null;
     const lohn = !!((r && r.lohn) || (o && o.lohn) || id === "prof.lohn");
-    return { id, ort: !!o, typ: o ? o.typ : null, name: (o && o.name) || klar((r && r.name) || id), kurz: (o && o.kurz) || "", satz: (o && o.satz) || klar((r && r.satz) || ""), gruppe: (r && r.gruppe) || (o && o.gruppe) || "Weitere",
-      zustand: lohn ? "nm" : (r && r.zustand) || null, zustandText: r && r.zustandText ? klar(r.zustandText) : "", fakten: ((r && r.fakten) || []).filter((f) => !/^Inventar|^Im Code$|^Tür$|^Drähte hinein \(Inventar\)/.test(f[0])).map((f) => [FAKT_NAME[f[0]] || klar(f[0]), klar(f[1])]),
+    const fa = ((r && r.fakten) || []).filter((f) => !/^Inventar|^Im Code$|^Tür$|^Drähte hinein \(Inventar\)/.test(f[0]));
+    const i = { id, ort: !!o, typ: o ? o.typ : null, name: (o && o.name) || nameVon(id, r), kurz: (o && o.kurz) || "", satz: (o && o.satz) || klar((r && r.satz) || ""), gruppe: (r && r.gruppe) || (o && o.gruppe) || "Weitere",
+      zustand: lohn ? "nm" : (r && r.zustand) || null, zustandText: r && r.zustandText ? klar(r.zustandText) : "", fakten: fa.filter((f) => !istTechnik(f)).map((f) => [FAKT_NAME[f[0]] || klar(f[0]), klar(f[1])]), technik: fa.filter(istTechnik).map((f) => [klarRoh(f[0]), klarRoh(f[1])]),
       programmiert: r ? r.programmiert : true, lohn, oeffnen: lohn ? null : (r && r.oeffnen) || null, schluessel: (r && r.schluessel) || null, wer: (o && o.wer) || null, roh: r };
+    if (BEREIT) INFO.set(id, i); return i;
   }
   const name = (id) => { const i = info(id); return i ? i.name : id; };
 
@@ -178,15 +258,30 @@ window.PL = (() => {
     const schritte = []; A.ablaeufe().forEach((a) => a.schritte.forEach((s) => { if (fn.includes(s.f)) schritte.push({ ablauf: a.id, nr: s.nr, f: s.f, frist: s.frist }); }));
     const signale = A.signale().filter((s) => s.funktion_id && fn.includes(s.funktion_id));
     const bed = A.bedingungen().filter((b) => b.profil === p);
-    return { p, name: pname(p), rolle: st ? st.rolle : "", ziele: st ? st.ziele || [] : [], hebel: st ? st.hebel || [] : [], last: st ? st.last : (A.stadt().extra || {})[p] || 0,
+    return { p, name: pname(p), rolle: st ? klar(st.rolle) : "", ziele: st ? st.ziele || [] : [], hebel: st ? st.hebel || [] : [], last: st ? st.last : (A.stadt().extra || {})[p] || 0,
       bahnhoefe: st && st.glieder ? st.glieder.map(gliedNr).filter(Boolean) : [], funktionen: fn, schritte, ablaeufe: [...new Set(schritte.map((s) => s.ablauf))], signale, bedingungen: bed, vertretung: VERTRETUNG[p] || null };
   }
   // où passe un Ablauf : la suite des profils (une fonction sans Abteilung = pas de lieu)
   function ablaufWeg(a) { return a.schritte.map((s) => { const p = abtVon(s.f); return { nr: s.nr, f: s.f, p, ort: p && ORT.has(`prof.${p}`) ? `prof.${p}` : null, frist: s.frist, lohn: p === "lohn" }; }); }
-  const ablaufName = (id) => { const r = roh(`abl.${id}`); return (r && r.name) || id; };
-  const ablaufTexte = (id) => (fakt(roh(`abl.${id}`), "Schritte") || "").split(" · ").map((x) => x.trim().replace(/^\d+\.\s*/, ""));
-  const funktionName = (id) => { const r = roh(`fn.${id}`); return ((r && r.name) || id).replace(/^Funktion\s+/, ""); };
-  const signalName = (typ) => (GEN.namen && GEN.namen.signale && GEN.namen.signale[typ]) || ((roh(`sig.${typ}`) || {}).name) || typ;
+  const ablaufName = (id) => { const r = roh(`abl.${id}`); return r && r.name ? klarRoh(r.name) : menschlich(id); };
+  const ablaufKurz = (id) => ablaufName(id).replace(/ \((?:Ergänzung zur Kette|Ergänzung)\)$/, "");
+  const ablaufTexte = (id) => klarRoh(fakt(roh(`abl.${id}`), "Schritte") || "").split(" · ").map((x) => x.trim().replace(/^\d+\.\s*/, ""));
+  const funktionName = (id) => { const r = roh(`fn.${id}`); return r && r.name ? r.name.replace(/^Funktion\s+/, "") : menschlich(id); };
+  const signalName = (typ) => (GEN.namen && GEN.namen.signale && GEN.namen.signale[typ]) || WORT.get(typ) || menschlich(typ);
+  // le dictionnaire : chaque code → le nom que l'app lui donne (rien n'est inventé ; sans nom dans l'app, le code est écrit en mots)
+  function wortBauen() {
+    const setz = (k, v) => { if (k && v && !WORT.has(k)) WORT.set(k, klarRoh(String(v))); };
+    Object.entries((GEN.namen && GEN.namen.signale) || {}).forEach(([k, v]) => setz(k, v));
+    A.ablaeufe().forEach((a) => { setz(a.id, ablaufKurz(a.id)); GANZ.set(a.id, ablaufKurz(a.id)); });
+    A.funktionen().forEach((f) => { const n = funktionName(f.id); setz(f.id, n); GANZ.set(f.id, n); });
+    A.module().forEach((m) => { if (m.view && m.modul) setz(m.view, String(m.modul).split(" · ").pop()); });
+    IDS.forEach((id) => { let m; if ((m = /^kette\.([a-z_]+)$/.exec(id))) { const r = roh(id); if (r && /^Kette · /.test(r.name || "")) { WORT.set(`kette:${m[1]}`, r.name.replace(/^Kette · /, "")); setz(m[1], r.name.replace(/^Kette · /, "")); } } });
+    // les types de la Glocke : le nom de la ligne du catalogue qui les porte
+    const sauber = (e) => String(e || "").replace(/^[^\p{L}\p{N}„(]+/u, "").replace(/:?\s*<[^>]+>/g, "").replace(/\s*\([^)]*\)\s*$/, "").trim();
+    KAT.forEach((z) => { const a = String(z.a || ""), m = /Meldung typ „([^“]+)“/.exec(a) || /Glocke „?([a-z_0-9]+)“?/.exec(a); if (!m) return; const n = sauber(z.e); if (!n || /</.test(n)) return; m[1].split(/\s*\/\s*/).forEach((t) => { if (/^[a-z_0-9]+$/.test(t) && /_/.test(t)) setz(t, n); }); });
+    IDS.forEach((id) => { const m = /^verh\.(.+)$/.exec(id); if (m) { const r = roh(id); if (r && r.satz) setz(m[1], satzAnfang(r.satz, 52)); } });
+    setz("antrag_neu", "Neuer Antrag"); GANZ.set("Regelkreis", "Der Regelkreis"); MERK.clear(); INFO.clear();
+  }
   // les Abläufe rattachés à une halte (table « rattachement » : proposition, à confirmer par la propriétaire)
   function ablaeufeAm(n) { const t = (A.rattachement() || {}).tabelle || {}; const out = []; Object.entries(t).forEach(([k, l]) => { const nrs = (k.match(/\d/g) || []).map(Number); const von = nrs[0], bis = nrs[nrs.length - 1]; if (n >= von && n <= bis) out.push(...l); }); return [...new Set(out)]; }
 
@@ -210,12 +305,13 @@ window.PL = (() => {
     for (const o of ORT.values()) if (o.typ === "profil" && !o.satz) { const st = A.stadt().profile[o.p]; o.satz = klar(`${st ? st.rolle : ""}${o.lohn ? " Lohn bleibt außen: sichtbar, aber nie gespielt und nie einstellbar." : ""}`); o.wer = "mensch"; }
     IDS = [...new Set([...Z.PLATZ.keys(), ...ORT.keys()])].filter((id) => gibt(id));
     IDS.forEach((id) => { const m = /^ver\.([a-z_]+)\.([a-z_]+)$/.exec(id); if (m) VERTRETUNG[m[1]] = m[2]; });
+    wortBauen(); BEW = null; HEIM.clear();
     BEREIT = true; return true;
   }
 
-  return { A, Z, GEN, esc, zahl, std, ruhig, klar, kurz, auf, ruf, start, bereit: () => BEREIT, ORT, ORTE: () => [...ORT.values()], PROFILE, BED_PROFIL,
+  return { A, Z, GEN, esc, zahl, std, anzahl, ruhig, klar, klarRoh, menschlich, wort: wortVon, quelleWort, schluesselName, istTechnik, kurz, auf, ruf, start, bereit: () => BEREIT, ORT, ORTE: () => [...ORT.values()], PROFILE, BED_PROFIL,
     roh, info, name, geste, bezug, gibt, fakt, heim, bewohner, ids: () => IDS, ZUSTAND_WORT,
     kat: () => KAT, KANAELE, kanalVon, KOMM, zeilenAn, zeilenVon, austausch, hatH,
-    pname, profil, abtVon, gliedNr, ablaufWeg, ablaufName, ablaufTexte, funktionName, signalName, ablaeufeAm, VERTRETUNG,
+    pname, profil, abtVon, gliedNr, ablaufWeg, ablaufName, ablaufKurz, ablaufTexte, funktionName, signalName, ablaeufeAm, VERTRETUNG,
     schluessel, schluesselWort, schluesselStand, ctx: () => CTX };
 })();

@@ -136,3 +136,24 @@ Chiffres : ceux du monde d'exercice « (erfunden) » calculés par le vrai moteu
 
 Le branchement sur l'app réelle (après validation, par REPRISE, avec le contrôle de paie). La fluidité sur une vraie machine.
 Les 4 semaines rejouées (« Einstellung testen ») ont besoin de l'historique de la base : la maquette renvoie à la fenêtre de l'app.
+
+## 12. État au 15.12. (soir) : le dessin est validé, le moteur est branché
+
+La Chefin a validé le dessin de la ville le 15.12. (« c'est parfait … branche le moteur et tout »). L'aspect de la ville n'a plus changé.
+Ce qui est branché dessus depuis (artifact, version 21) :
+
+- **Un clic sur un bâtiment** : la ville trace ses liens réels (qui tient quelle gare, qui livre quelle Bedingung, à qui il passe ses
+  dossiers, ce que le Mitarbeiter lui envoie) et sa fiche s'ouvre à côté, toujours avec les mêmes quatre onglets :
+  « Was ist das? » · « Was passiert hier? » · « Einstellen » · « Was wäre, wenn? ».
+- **Un clic sur une maison** : la fiche de l'élément réel ou de la ligne du catalogue qu'elle représente (2 808 maisons).
+- **Régler sur place** : d'abord un essai (« Probe », violet, rien n'est gardé), puis « Ja, so einstellen ». L'effet d'un Ziel est
+  recalculé par les fonctions de l'app et se lit sur les gares. Chaque réglage gardé se reprend (« zurück »).
+- **Cinq questions en bas** : Überblick · Was läuft? (les 5 crans d'autonomie, « Zusehen » : la ville travaille seule) · Mein Platz ·
+  Was wäre, wenn? · Einstellen. En haut : « Ich bin … » (le profil choisi règle avec ses droits) et « Alles finden ».
+- **Des mots simples** : les noms techniques du relevé (codes de signaux, d'Abläufe, de clés) sont remplacés par les noms que l'app
+  leur donne ; les noms exacts restent lisibles dans un tiroir fermé « Für die Technik ».
+- **Deux gardes de plus** : tout choix qui nomme la paie ou la Machbarkeit est gris et non cliquable ; les gestes de Machbarkeit
+  sont visibles, fermés, jamais joués.
+
+Preuve : `plan/PRUEFUNG.md` (banc complet, vert). Rien n'est écrit en production ; le branchement sur les gestes réels de l'app
+reste à faire après la validation de cette maquette.

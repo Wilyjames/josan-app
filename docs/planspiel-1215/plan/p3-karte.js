@@ -49,6 +49,10 @@
     kran: '<path d="M7 21V4M7 4l13 3.2M7 4 3.5 7.5M17 6.5v6M15.4 12.5h3.2M3.5 21h8M7 9l4 4M7 13l4-4"/>',
     hand: '<path d="M8 13V6.5a1.5 1.5 0 0 1 3 0V11m0-5.5a1.5 1.5 0 0 1 3 0V11m0-4a1.5 1.5 0 0 1 3 0v8a6 6 0 0 1-6 6h-.5a6 6 0 0 1-4.9-2.6L4.6 15a1.5 1.5 0 0 1 2.4-1.8L8 14.5"/>',
     karte: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 10h10M7 14h6"/>',
+    lupe: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
+    spiel: '<path d="M8 5.5v13l10.5-6.5z"/>',
+    regler: '<path d="M4 7h8M17 7h3M4 17h3M12 17h8"/><circle cx="14.5" cy="7" r="2.4"/><circle cx="9.5" cy="17" r="2.4"/>',
+    stadt: '<path d="M2.5 20.5h19M4.5 20.5V11l4.5-2.5v12M9 20.5V4.5l6 2.5v13.5M15 20.5V11.5l4.5 2v7"/>',
   };
   const bild = (parent, name, x, y, gr, cls) => { const g = el("g", { class: `ic ${cls || ""}`, transform: `translate(${x - gr / 2} ${y - gr / 2}) scale(${gr / 24})` }, parent); g.innerHTML = BILD[name] || ""; return g; };
 
@@ -129,11 +133,11 @@
       for (let i = Math.floor(o.i - r - 2); i <= Math.ceil(o.i + r + 2); i += 1) for (let j = Math.floor(o.j - r - 2); j <= Math.ceil(o.j + r + 2); j += 1) { const di = Math.abs(i + 0.5 - o.i), dj = Math.abs(j + 0.5 - o.j); if (o.art === "boden" ? (di + dj < 3.3 && Math.abs(di - dj) < 1.7) : rund ? Math.hypot(di, dj) < r : Math.max(di, dj) < r) sperren(i, j, "platz"); } }
   }
   // chaque élément réel reçoit une maison, dans le quartier de son lieu ; chaque ligne du catalogue, dans le quartier du profil qui la reçoit en premier
-  let ZELLEN = [], ZMAP = new Map(), HAUS = new Map(), VIERTEL = new Map(), FREI = 0, FREI_Z = {};
+  let ZELLEN = [], ZMAP = new Map(), HAUS = new Map(), ZHAUS = new Map(), VIERTEL = new Map(), FREI = 0, FREI_Z = {};
   function viertelBauen() {
     const B = new Map(), add = (ort, it) => { if (!ORT[ort]) ort = "kat"; if (!B.has(ort)) B.set(ort, []); B.get(ort).push(it); };
     for (const id of PL.ids()) { if (PL.ORT.has(id)) continue; const i = PL.info(id); if (!i) continue; const h = PL.heim(id); if (!h) continue; add(h, { id, n: PL.bezug(id).length, geist: i.programmiert === false, lohn: !!i.lohn, lf: 0 }); }
-    PL.kat().forEach((z, n) => { const v = z.v || [], v0 = v[0]; add(v0 === "cockpit" ? "prof.chefin" : `prof.${v0}`, { zeile: n, n: v.length, lohn: v0 === "lohn", lf: z.art === "entscheidung" ? 1 : z.art === "meldung" ? 2 : 0, kat: true }); });
+    PL.kat().forEach((z, n) => { const v = z.v || [], v0 = v[0]; add(v0 === "cockpit" ? "prof.chefin" : `prof.${v0}`, { zeile: n, n: v.length, lohn: v0 === "lohn" || /lohn/i.test(z.m || ""), lf: z.art === "entscheidung" ? 1 : z.art === "meldung" ? 2 : 0, kat: true }); });
     const frei = [];
     for (let i = -34; i <= 86; i += 1) for (let j = -34; j <= 86; j += 1) { const [x, y] = pt(i + 0.5, j + 0.5); if (x < 30 || x > W - 30 || y < 96 || y > H - 20) continue; if (sorte(i, j)) continue; frei.push({ i, j, x, y, z: zone(i, j), frei: true }); }
     const seeds = [...B.entries()].map(([ort, items]) => { const o = ORT[ort], mitte = o.art === "turm" || o.art === "organ" || o.art === "sammel" || o.art === "bedingung";
@@ -144,12 +148,12 @@
     paare.sort((p, q) => p[0] - q[0]);
     for (const [, n, m] of paare) { const s = seeds[n], c = frei[m]; if (!c.frei || s.need <= 0) continue; c.frei = false; s.cells.push(c); s.need -= 1; }
     [true, false].forEach((streng) => seeds.filter((s) => s.need > 0).forEach((s) => { const kand = frei.filter((c) => c.frei && (!streng || s.zonen.includes(c.z))).map((c) => [Math.hypot(c.i + 0.5 - s.o.i, c.j + 0.5 - s.o.j), c]).sort((p, q) => p[0] - q[0]); for (const [, c] of kand) { if (s.need <= 0) break; c.frei = false; s.cells.push(c); s.need -= 1; } }));
-    ZELLEN = []; ZMAP.clear(); HAUS.clear(); VIERTEL.clear();
+    ZELLEN = []; ZMAP.clear(); HAUS.clear(); ZHAUS.clear(); VIERTEL.clear();
     seeds.forEach((s) => { const f = rgb(s.o.farbe || GRAU), dach = [Math.round(52 + (f[0] - 52) * 0.3), Math.round(84 + (f[1] - 84) * 0.3), Math.round(105 + (f[2] - 105) * 0.3)];
       VIERTEL.set(s.ort, { n: s.cells.length, fehlt: s.need });
       s.cells.forEach((c, n) => { const it = s.items[n], z = { i: c.i, j: c.j, x: c.x, y: c.y, ort: s.ort, id: it.id || null, zeile: it.zeile == null ? null : it.zeile, h: Math.round(it.h + hash(c.i, c.j, 7) * 3), geist: !!it.geist, lohn: !!it.lohn || s.ort === "prof.lohn", lf: it.lf,
         ton: it.lohn || s.ort === "prof.lohn" ? [[52, 56, 62], [36, 40, 46], [72, 77, 84]] : [[34, 58, 76], [19, 36, 50], dach], an: 0.2 + hash(c.i, c.j, 11) * 0.3 };
-        ZELLEN.push(z); ZMAP.set(zkey(c.i, c.j), z); if (z.id) HAUS.set(z.id, z); }); });
+        ZELLEN.push(z); ZMAP.set(zkey(c.i, c.j), z); if (z.id) HAUS.set(z.id, z); else if (z.zeile != null) ZHAUS.set(z.zeile, z); }); });
     ZELLEN.sort((p, q) => (p.i + p.j) - (q.i + q.j)); FREI = frei.filter((c) => c.frei).length; FREI_Z = {}; frei.forEach((c) => { if (c.frei) FREI_Z[c.z] = (FREI_Z[c.z] || 0) + 1; });
   }
   const zeileVon = (z) => (z && z.zeile != null ? PL.kat()[z.zeile] : null);
@@ -197,8 +201,9 @@
   }
 
   // ---------- les branchements du système (SVG, par-dessus la ville) ----------
+  const KNAPP = new Set(); let entzerrNoetig = false;
   let host, cv, cache = null, S0 = 1, svg, welt, gLinie, gWeg, gLicht, gKreis, gOrt, gHaus, gChip, gFx, cam = { x: W / 2, y: H / 2, k: 0.5 }, ziel = null, einsatz = { l: 0, r: 0, o: 0, u: 0 }, HOERER = {}, gewaehlt = null, fokusSet = null, LOD = "", SKAL = 0, PROBE = null, schmutz = true, scharfNoetig = false, ruhe = 0;
-  const bereitOrt = new Map(), CHIP = new Map(), ZST = new Map(), MARKEN = new Map(); let LINIEN = [];
+  const bereitOrt = new Map(), CHIP = new Map(), ZST = new Map(), MARKEN = new Map(), PZEILE = new Map(); let LINIEN = [], gBezug = null, BEZUG = [];
   const an = (name, fn) => { (HOERER[name] = HOERER[name] || []).push(fn); };
   const ruf = (name, ...arg) => (HOERER[name] || []).forEach((f) => { try { f(...arg); } catch (e) { console.error(e); } });
   const rund = (pts, r = 14) => { let d = `M${pts[0][0]} ${pts[0][1]}`; for (let i = 1; i < pts.length - 1; i += 1) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], [x2, y2] = pts[i + 1]; const a = Math.min(r, Math.hypot(x1 - x0, y1 - y0) / 2), b = Math.min(r, Math.hypot(x2 - x1, y2 - y1) / 2); const ux = (x1 - x0) / (Math.hypot(x1 - x0, y1 - y0) || 1), uy = (y1 - y0) / (Math.hypot(x1 - x0, y1 - y0) || 1), vx = (x2 - x1) / (Math.hypot(x2 - x1, y2 - y1) || 1), vy = (y2 - y1) / (Math.hypot(x2 - x1, y2 - y1) || 1); d += ` L${(x1 - ux * a).toFixed(1)} ${(y1 - uy * a).toFixed(1)} Q${x1} ${y1} ${(x1 + vx * b).toFixed(1)} ${(y1 + vy * b).toFixed(1)}`; } const l = pts[pts.length - 1]; return `${d} L${l[0]} ${l[1]}`; };
@@ -346,35 +351,39 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
   // ---------- les étiquettes : toujours lisibles (elles gardent leur taille à l'écran), leur contenu grandit avec le zoom ----------
   const ZWANG = new Set();
   function chipInhalt(id) {
-    const o = ORT[id], i = PL.info(id) || { name: id }, fern = LOD === "0", weit = LOD !== "a" && !fern, zw = ZWANG.has(id) || gewaehlt === id, Z = []; let marke = { b: "person" }, name = i.name, farbe = o.farbe;
+    const o = ORT[id], i = PL.info(id) || { name: id }, fern = LOD === "0", weit = LOD !== "a" && !fern, zwN = ZWANG.has(id), zw = gewaehlt === id || PZEILE.has(id), Z = []; let marke = { b: "person" }, name = i.name, farbe = o.farbe;
     if (o.art === "bahnhof") { const n = o.n, k = PROBE || (PL.kette ? PL.kette() : null), G = k ? k.glieder[n - 1] : null, g = A.glied(n); marke = { t: String(n) }; name = g.label; farbe = o.zf;
       Z.push([g.gemessen ? `${PL.std(g.stunden)}${o.eng ? " · hier hakt es" : ""}` : "nicht gemessen", o.eng ? "z-rot" : g.gemessen ? "z-wert" : "z-leer"]);
       if (o.eng) { const gw = A.goldwert ? A.goldwert("Z-MON-04") : null; Z.push([`fehlt noch: ${gw ? gw.ziel : `${PL.zahl(A.kette().luecke)} Std.`}`, "z-rot"]); }
-      if ((weit || PROBE || zw) && G && G.zielAnteil != null) Z.push([`Ziel ${PL.zahl(Math.round(G.zielAnteil * 1000) / 10)} %${G.zielStd != null ? ` · ${PL.std(G.zielStd)}` : ""}`, PROBE ? "z-probe" : "z-leise"]);
+      if ((weit || PROBE || zw) && G && G.zielAnteil != null) Z.push([`Ziel ${PL.zahl(Math.round(G.zielAnteil * 1000) / 10)} %${G.zielStd != null ? ` · ${PL.std(G.zielStd)}` : ""}${PROBE && G.gemessen && G.unterZiel != null ? (G.unterZiel > 0 ? ` · ${PL.zahl(G.unterZiel)} Std. darunter` : " · im Ziel") : ""}`, PROBE ? "z-probe" : "z-leise"]);
       if (n === 6 && weit) Z.push(["Lohn bleibt außen", "z-leer"]); }
     else if (o.art === "profil") { if (o.lohn) { marke = { b: "schloss" }; Z.push(["bleibt außen · ohne Link", "z-leer"]); } else if ((weit || zw) && i.kurz) Z.push([i.kurz, "z-leise"]); }
-    else if (o.art === "organ") { marke = { b: id }; if ((weit || zw) && i.kurz) Z.push([i.kurz, "z-leise"]); }
+    else if (o.art === "organ") { marke = { b: id }; if ((weit || zw) && i.kurz) Z.push([i.kurz, "z-leise"]); if (id === "org.haende" && PL.motor && (weit || zw)) Z.push([`Stufe ${PL.motor.selbstGlobal()} von 5`, "z-wert"]); }
     else if (o.art === "turm") { marke = { t: "Z" }; name = "Der Zwilling"; Z.push(["Regler · vergleicht mit dem Ziel", "z-leise"]); }
     else if (o.art === "mensch") { marke = { b: id === "prof.sakra" ? "schild" : "person" }; if (id === "prof.mitarbeiter" || weit || zw) Z.push([id === "prof.sakra" ? "meldet das Team" : i.kurz, "z-leise"]); }
     else if (o.art === "kanal") { marke = { b: "glocke" }; if (weit || zw) Z.push([i.kurz, "z-leise"]); }
-    else if (o.art === "baustelle") { const bst = id.slice(3); marke = { t: bst }; if (!weit && !zw) { if (bst !== "B") return null; name = "Baustellen A · B · C"; } Z.push(["(erfunden)", "z-leise"]); }
-    else if (o.art === "bedingung") { marke = o.offen > 0 ? { t: String(o.offen) } : { b: "schranke" }; if (!weit && !zw) name = ""; else if (LOD !== "b" || zw) Z.push(o.offen > 0 ? [`${o.offen} offen`, "z-gelb"] : ["in Ordnung", "z-leise"]); }
+    else if (o.art === "baustelle") { const bst = id.slice(3); marke = { t: bst }; if (!weit && !zw && !zwN) { if (bst !== "B") return null; name = "Baustellen A · B · C"; } Z.push(["(erfunden)", "z-leise"]); }
+    else if (o.art === "bedingung") { marke = o.offen > 0 ? { t: String(o.offen) } : { b: "schranke" }; if (!weit && !zw && !zwN) name = ""; else if ((weit && LOD !== "b") || zw) Z.push(o.offen > 0 ? [`${o.offen} offen`, "z-gelb"] : ["in Ordnung", "z-leise"]); }
     else if (o.art === "aussen") { marke = { b: "blitz" }; if (weit || zw) Z.push([i.kurz, "z-leise"]); }
     else if (o.art === "boden") { marke = { b: BILD[id] ? id : "kat" }; if (weit || zw) Z.push([PL.kurz(i.kurz, 34), "z-leise"]); }
-    else if (o.art === "sammel") { if (!zw) return null; marke = { t: "8" }; name = "Die 8 Bedingungen"; Z.push(["geprüft für die nächsten 28 Tage", "z-leise"]); }
-    if (fern && !zw) { Z.length = 0; if (o.art !== "turm" && id !== "prof.mitarbeiter") name = ""; }   // de très loin : les signes seuls, deux noms
-    if (MARKEN.has(id)) Z.push([MARKEN.get(id), "z-probe"]);
+    else if (o.art === "sammel") { if (!zw && !zwN) return null; marke = { t: "8" }; name = "Die 8 Bedingungen"; Z.push(["geprüft für die nächsten 28 Tage", "z-leise"]); }
+    if (fern && !zw) { Z.length = 0; if (!zwN && o.art !== "turm" && id !== "prof.mitarbeiter") name = ""; }   // de très loin : les signes seuls, deux noms
+    if (MARKEN.has(id)) Z.push([MARKEN.get(id), "z-marke"]);
+    if (PZEILE.has(id)) Z.push([PZEILE.get(id), "z-probe"]);
     return { marke, name, zeilen: Z, farbe };
   }
   const Z_ART = { ok: "z-ok", jetzt: "z-jetzt", kommt: "z-kommt", rot: "z-rot", gold: "z-gold", blau: "z-blau", probe: "z-probe" };
   function chipMalen(id) {
-    const c = CHIP.get(id), o = ORT[id]; if (!c) return; const I = chipInhalt(id); c.g.textContent = ""; c.stiel.style.display = I ? "" : "none"; c.g.style.display = I ? "" : "none"; if (!I) { c.w = 0; return; }
-    const gn = 14.5, gz = 12.2, w = I.name ? Math.ceil(Math.max(44 + breite(I.name, gn), ...I.zeilen.map((z) => 44 + breite(z[0], gz)))) : 34, h = 30 + I.zeilen.length * 15.5, lg = o.lage, x0 = lg === "l" ? -w : lg === "r" ? 0 : -w / 2, y0 = lg === "o" ? -h : lg === "u" ? 0 : -h / 2;
+    const c = CHIP.get(id), o = ORT[id]; if (!c) return; const I = chipInhalt(id); c.g.textContent = ""; c.stiel.style.display = I ? "" : "none"; c.g.style.display = I ? "" : "none"; entzerrNoetig = true; if (!I) { c.w = 0; c.wv = 0; return; }
+    const gn = 14.5, gz = 12.2, lg = o.lage, mass = (name, zeilen) => { const w = name ? Math.ceil(Math.max(44 + breite(name, gn), ...zeilen.map((z) => 44 + breite(z[0], gz)))) : 34, h = 30 + zeilen.length * 15.5; return { w, h, x0: lg === "l" ? -w : lg === "r" ? 0 : -w / 2, y0: lg === "o" ? -h : lg === "u" ? 0 : -h / 2 }; };
+    const voll = mass(I.name, I.zeilen); Object.assign(c, { wv: voll.w, hv: voll.h, x0v: voll.x0, y0v: voll.y0, namev: !!I.name });
+    if (KNAPP.has(id)) { I.name = ""; I.zeilen = []; }
+    const { w, h, x0, y0 } = mass(I.name, I.zeilen);
     el("rect", { x: x0, y: y0, width: w, height: h, rx: 10, class: "chip-r", stroke: I.farbe }, c.g); el("rect", { x: x0 + 7, y: y0 + 5, width: 20, height: 20, rx: 5.5, fill: I.farbe, class: "chip-m" }, c.g);
     if (I.marke.t) tx(c.g, x0 + 17, y0 + 19.6, I.marke.t, "chip-mt", 12.5, { "text-anchor": "middle" }); else bild(c.g, I.marke.b, x0 + 17, y0 + 15, 15, "ic-dunkel");
     if (I.name) tx(c.g, x0 + 34, y0 + 20, I.name, "chip-n", gn); I.zeilen.forEach((z, n) => tx(c.g, x0 + 34, y0 + 35.5 + n * 15.5, z[0], `chip-z ${z[1]}`, gz));
     Object.assign(c, { w, h, x0, y0 });
-    const z = ZST.get(id); if (z) { const s = PL.kurz(z[0], 34), zw = breite(s, 13) + 32, y = lg === "u" ? y0 + h + 17 : y0 - 17, x = x0 + (lg === "l" ? w - zw : lg === "r" ? 0 : (w - zw) / 2), zg = el("g", { class: `zst ${Z_ART[z[1]] || "z-kommt"}` }, c.g); el("rect", { x, y: y - 12, width: zw, height: 24, rx: 12 }, zg); el("circle", { cx: x + 12, cy: y, r: 4 }, zg); tx(zg, x + 22, y + 4.6, s, "t-zst", 13); }
+    c.pille = null; const z = ZST.get(id); if (z) { const s = PL.kurz(z[0], 34), zw = breite(s, 13) + 32, seit = o.art === "turm", y = seit ? y0 + h / 2 : lg === "u" ? y0 + h + 17 : y0 - 17, x = seit ? x0 + w + 8 : x0 + (lg === "l" ? w - zw : lg === "r" ? 0 : (w - zw) / 2), zg = el("g", { class: `zst ${Z_ART[z[1]] || "z-kommt"}` }, c.g); c.pille = { x, y: y - 12, w: zw, h: 24 }; el("rect", { x, y: y - 12, width: zw, height: 24, rx: 12 }, zg); el("circle", { cx: x + 12, cy: y, r: 4 }, zg); tx(zg, x + 22, y + 4.6, s, "t-zst", 13); }
   }
   function chipBauen(id) {
     const o = ORT[id], lg = o.lage, stiel = o.art === "turm" ? 34 : o.art === "kanal" ? 36 : o.art === "bahnhof" ? 30 : 20;
@@ -383,7 +392,18 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     const stielN = el("line", { x1: f1(sx), y1: f1(sy), x2: f1(ax), y2: f1(ay), class: "stiel", stroke: o.farbe }, gChip), g = el("g", { class: `o chip chip-${o.art}${o.lohn ? " o-lohn" : ""}` }, gChip); g.dataset.o = id;
     CHIP.set(id, { g, stiel: stielN, ax: f1(ax), ay: f1(ay), w: 0, h: 0 }); bereitOrt.get(id).push(g, stielN);
   }
-  const chipsMalen = () => CHIP.forEach((c, id) => chipMalen(id));
+  const chipsMalen = () => { KNAPP.clear(); CHIP.forEach((c, id) => chipMalen(id)); entzerren(); };
+  // À la vue d'ensemble, deux étiquettes ne se recouvrent jamais : la moins importante ne garde que son signe.
+  // Son nom revient dès qu'on approche, qu'on la choisit, ou qu'elle porte un état.
+  const RANG = { turm: 1, bahnhof: 3, organ: 4, mensch: 5, kanal: 5, baustelle: 5, profil: 6 };
+  const rangVon = (id) => (gewaehlt === id || ZWANG.has(id) || PZEILE.has(id) || ZST.has(id) || MARKEN.has(id) ? 0 : id === "prof.mitarbeiter" ? 2 : RANG[ORT[id].art] || 7);
+  function entzerren() {
+    entzerrNoetig = false; const vor = new Set(KNAPP); KNAPP.clear();
+    if (LOD === "a" || LOD === "0") { const L = [...CHIP.entries()].filter(([, c]) => c.wv > 0).sort((p, q) => rangVon(p[0]) - rangVon(q[0]) || ORT[p[0]].y - ORT[q[0]].y), gesetzt = [];
+      const box = (c, w, h, x0, y0) => ({ l: c.ax + x0 * SKAL, r: c.ax + (x0 + w) * SKAL, o: c.ay + y0 * SKAL, u: c.ay + (y0 + h) * SKAL }), trifft = (a) => gesetzt.some((b) => Math.min(a.r, b.r) - Math.max(a.l, b.l) > 2 && Math.min(a.u, b.u) - Math.max(a.o, b.o) > 2);
+      for (const [id, c] of L) { let b = box(c, c.wv, c.hv, c.x0v, c.y0v); if (rangVon(id) > 0 && c.namev && trifft(b)) { KNAPP.add(id); const lg = ORT[id].lage; b = box(c, 34, 30, lg === "l" ? -34 : lg === "r" ? 0 : -17, lg === "o" ? -30 : lg === "u" ? 0 : -15); } gesetzt.push(b); if (c.pille && !KNAPP.has(id)) gesetzt.push(box(c, c.pille.w, c.pille.h, c.pille.x, c.pille.y)); } }
+    CHIP.forEach((c, id) => { if (vor.has(id) !== KNAPP.has(id)) chipMalen(id); }); entzerrNoetig = false;
+  }
   const chipsStellen = () => CHIP.forEach((c) => c.g.setAttribute("transform", `translate(${c.ax} ${c.ay}) scale(${SKAL.toFixed(3)})`));
 
   function malen() {
@@ -402,23 +422,28 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     const f = frei(), txx = einsatz.l + f.w / 2 - cam.x * cam.k, tyy = einsatz.o + f.h / 2 - cam.y * cam.k;
     welt.setAttribute("transform", `translate(${txx.toFixed(2)} ${tyy.toFixed(2)}) scale(${cam.k.toFixed(4)})`);
     const lod = cam.k < 0.3 ? "0" : cam.k < 0.62 ? "a" : cam.k < 1.05 ? "b" : cam.k < 1.9 ? "c" : "d", neu = LOD !== lod; if (neu) { LOD = lod; svg.dataset.lod = lod; chipsMalen(); ruf("lod", lod); }
-    const s = Math.max(1, Math.min(cam.k < 0.3 ? 4.4 : 2.4, 0.8 / cam.k)); if (neu || Math.abs(s - SKAL) > 0.004) { SKAL = s; chipsStellen(); }
+    const s = Math.max(1, Math.min(cam.k < 0.3 ? 4.4 : 2.4, 0.8 / cam.k)); if (neu || Math.abs(s - SKAL) > 0.004) { SKAL = s; chipsStellen(); entzerren(); bezuegeStellen(); }
     schmutz = true; ruf("kamera", cam);
   }
   function grenzen(c) { const f = frei(), k = Math.max(kMin(), Math.min(4.2, c.k)), hw = f.w / 2 / k, hh = f.h / 2 / k; const x = W <= hw * 2 ? W / 2 : Math.max(hw - 60, Math.min(W - hw + 60, c.x)), y = H <= hh * 2 ? H / 2 : Math.max(hh - 60, Math.min(H - hh + 60, c.y)); return { x, y, k }; }
-  function fliegen(c, ms) { const z = grenzen(Object.assign({}, cam, c)); if (PL.ruhig() || ms === 0) { cam = z; ziel = null; setzen(); return; } ziel = { von: Object.assign({}, cam), nach: z, t: 0, dauer: (ms || 620) / 1000 }; }
-  const ganz = (ms) => { const f = frei(); fliegen({ x: W / 2, y: H / 2, k: Math.min(f.w / W, f.h / H) * 0.985 }, ms); };
+  // « rahmenArt » : la caméra montre la ville entière ("ganz"), ou le cadrage d'ouverture ("anfang") ; dès qu'on bouge, zoome ou vole vers un lieu : null.
+  // Tant qu'il est posé, la ville se recadre toute seule quand la place libre change (une fiche s'ouvre, le lecteur apparaît, la fenêtre change).
+  let rahmenArt = "anfang";
+  function fliegen(c, ms) { rahmenArt = null; const z = grenzen(Object.assign({}, cam, c)); if (PL.ruhig() || ms === 0) { cam = z; ziel = null; setzen(); return; } ziel = { von: Object.assign({}, cam), nach: z, t: 0, dauer: (ms || 620) / 1000 }; }
+  const ganz = (ms) => { const f = frei(); fliegen({ x: W / 2, y: H / 2, k: Math.min(f.w / W, f.h / H) * 0.985 }, ms); rahmenArt = "ganz"; };
+  const istGanz = () => !!rahmenArt;
   // l'ouverture : sur un écran étroit on règle la ville sur la hauteur (le centre : Zwilling, île, gare 4), sinon on montre tout
-  function anfang() { const f = frei(); if (f.w / f.h < (W / H) * 0.72) cam = grenzen({ x: W / 2, y: H / 2, k: (f.h / H) * 0.985 }); else cam = grenzen({ x: W / 2, y: H / 2, k: Math.min(f.w / W, f.h / H) * 0.985 }); ziel = null; setzen(); }
+  function anfang(ms) { const f = frei(), k = f.w / f.h < (W / H) * 0.72 ? (f.h / H) * 0.985 : Math.min(f.w / W, f.h / H) * 0.985; if (ms == null) { cam = grenzen({ x: W / 2, y: H / 2, k }); ziel = null; setzen(); } else fliegen({ x: W / 2, y: H / 2, k }, ms); rahmenArt = "anfang"; }
+  const rahmen = (ms) => { if (rahmenArt === "ganz") ganz(ms); else if (rahmenArt === "anfang") anfang(ms == null ? 620 : ms); };
   function sichtbar(B, k) { const f = frei(), hw = f.w / 2 / cam.k, hh = f.h / 2 / cam.k; return cam.k >= Math.min(k, 0.62) * 0.9 && B.every((p) => p.x - p.w / 2 > cam.x - hw && p.x + p.w / 2 < cam.x + hw && p.y - p.h / 2 > cam.y - hh && p.y + p.h / 2 < cam.y + hh); }
   function zeigen(ids, o) {
     const B = (ids || []).map(wo).filter(Boolean); if (!B.length) return; const pad = (o && o.rand) || 110;
     const x0 = Math.min(...B.map((p) => p.x - p.w / 2)) - pad, x1 = Math.max(...B.map((p) => p.x + p.w / 2)) + pad, y0 = Math.min(...B.map((p) => p.y - p.h / 2)) - pad - 60, y1 = Math.max(...B.map((p) => p.y + p.h / 2)) + pad, f = frei();
-    const k = Math.max(kMin(), Math.min((o && o.kMax) || 1.35, f.w / (x1 - x0), f.h / (y1 - y0))), bleib = o && o.nurWennNoetig && sichtbar(B, k); fliegen(bleib ? { x: cam.x, y: cam.y, k: cam.k } : { x: (x0 + x1) / 2, y: (y0 + y1) / 2, k }, o && o.ms);
+    const k = Math.max(kMin(), Math.min((o && o.kMax) || 1.35, f.w / (x1 - x0), f.h / (y1 - y0))), bleib = o && o.nurWennNoetig && !ziel && sichtbar(B, k); if (bleib) return; fliegen({ x: (x0 + x1) / 2, y: (y0 + y1) / 2, k }, o && o.ms);
   }
   const zuWelt = (cx, cy) => { const r = host.getBoundingClientRect(), f = frei(); return { x: (cx - r.left - einsatz.l - f.w / 2) / cam.k + cam.x, y: (cy - r.top - einsatz.o - f.h / 2) / cam.k + cam.y }; };
   const zuSchirm = (x, y) => { const f = frei(); return { x: einsatz.l + f.w / 2 + (x - cam.x) * cam.k, y: einsatz.o + f.h / 2 + (y - cam.y) * cam.k }; };
-  function zoomAn(cx, cy, faktor) { const vor = zuWelt(cx, cy), k = Math.max(kMin(), Math.min(4.2, cam.k * faktor)); cam.k = k; const nach = zuWelt(cx, cy); cam.x += vor.x - nach.x; cam.y += vor.y - nach.y; cam = grenzen(cam); ziel = null; setzen(); }
+  function zoomAn(cx, cy, faktor) { rahmenArt = null; const vor = zuWelt(cx, cy), k = Math.max(kMin(), Math.min(4.2, cam.k * faktor)); cam.k = k; const nach = zuWelt(cx, cy); cam.x += vor.x - nach.x; cam.y += vor.y - nach.y; cam = grenzen(cam); ziel = null; setzen(); }
   // la ville peinte : une image de toute la ville (faite une fois) suit la caméra ; dès qu'on s'arrête de près, la partie visible est repeinte nette
   function cacheBauen() { S0 = host.clientWidth < 700 ? 0.85 : 1.25; cache = document.createElement("canvas"); cache.width = Math.round(W * S0); cache.height = Math.round(H * S0); const g = cache.getContext("2d"); g.setTransform(S0, 0, 0, S0, 0, 0); stadtMalen(g, null); }
   function leinwand(scharf) {
@@ -443,7 +468,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     svg.addEventListener("pointerdown", (e) => { Z.set(e.pointerId, { x: e.clientX, y: e.clientY }); try { svg.setPointerCapture(e.pointerId); } catch (er) { /* */ } if (Z.size === 1) { start = { x: e.clientX, y: e.clientY, cx: cam.x, cy: cam.y, ziel: e.target }; weit = false; } else if (Z.size === 2) { const [p, q] = [...Z.values()]; pinch = { d: Math.hypot(p.x - q.x, p.y - q.y), k: cam.k }; weit = true; } ziel = null; });
     svg.addEventListener("pointermove", (e) => { if (!Z.has(e.pointerId)) { const o = e.target.closest && e.target.closest(".o"), z = o || e.pointerType !== "mouse" ? null : zelleBei(e.clientX, e.clientY); hausUeber(z); svg.classList.toggle("auf-haus", !!z); ruf("ueber", o ? o.dataset.o : null, e, z); return; } Z.set(e.pointerId, { x: e.clientX, y: e.clientY });
       if (Z.size === 2 && pinch) { const [p, q] = [...Z.values()], d = Math.hypot(p.x - q.x, p.y - q.y); zoomAn((p.x + q.x) / 2, (p.y + q.y) / 2, (pinch.k * (d / pinch.d)) / cam.k); return; }
-      if (start && Z.size === 1) { const dx = e.clientX - start.x, dy = e.clientY - start.y; if (!weit && Math.hypot(dx, dy) > 6) { weit = true; svg.classList.add("zieht"); hausUeber(null); } if (weit) { cam = grenzen({ x: start.cx - dx / cam.k, y: start.cy - dy / cam.k, k: cam.k }); setzen(); } } });
+      if (start && Z.size === 1) { const dx = e.clientX - start.x, dy = e.clientY - start.y; if (!weit && Math.hypot(dx, dy) > 6) { weit = true; rahmenArt = null; svg.classList.add("zieht"); hausUeber(null); } if (weit) { cam = grenzen({ x: start.cx - dx / cam.k, y: start.cy - dy / cam.k, k: cam.k }); setzen(); } } });
     const ende = (e) => { const war = Z.has(e.pointerId); Z.delete(e.pointerId); if (Z.size < 2) pinch = null; svg.classList.remove("zieht");
       if (war && start && !weit && Z.size === 0) { const o = start.ziel.closest && start.ziel.closest(".o"); if (o) ruf("klick", o.dataset.o, e); else { const z = zelleBei(e.clientX, e.clientY); if (z) ruf("haus", z, e); else ruf("leer", e); } }
       if (Z.size === 0) start = null; else { const r = [...Z.values()][0]; start = { x: r.x, y: r.y, cx: cam.x, cy: cam.y, ziel: svg }; weit = true; } };
@@ -458,11 +483,12 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     fokusSet = ids && ids.length ? new Set(ids.map(ortVon).filter(Boolean)) : null; svg.classList.toggle("fokus", !!fokusSet); cv.classList.toggle("fokus", !!fokusSet);
     bereitOrt.forEach((teile, id) => teile.forEach((g) => g.classList.toggle("aus", !!fokusSet && !fokusSet.has(id))));
     LINIEN.forEach((l) => { const p = l.dataset.von, q = l.dataset.nach; l.classList.toggle("aus", !!fokusSet && !((fokusSet.has(p) || p === "bus") && (fokusSet.has(q) || q === "bus") && (fokusSet.has(p) || fokusSet.has(q)))); });
+    bezuegeStellen();
   }
-  function waehlen(id) {
+  function waehlen(id, zelle) {
     const alt = gewaehlt; if (alt && bereitOrt.get(alt)) bereitOrt.get(alt).forEach((g) => g.classList.remove("gewaehlt")); gHaus.querySelectorAll(".gewaehlt").forEach((n) => n.remove());
-    gewaehlt = id ? ortVon(id) : null; if (gewaehlt && bereitOrt.get(gewaehlt)) bereitOrt.get(gewaehlt).forEach((g) => g.classList.add("gewaehlt"));
-    const z = id && HAUS.get(id); if (z) hausUmriss(z, "gewaehlt");
+    gewaehlt = zelle ? zelle.ort : id ? ortVon(id) : null; if (gewaehlt && bereitOrt.get(gewaehlt)) bereitOrt.get(gewaehlt).forEach((g) => g.classList.add("gewaehlt"));
+    const z = zelle || (id && HAUS.get(id)); if (z) hausUmriss(z, "gewaehlt");
     if (alt !== gewaehlt) { if (alt && CHIP.has(alt)) chipMalen(alt); if (gewaehlt && CHIP.has(gewaehlt)) chipMalen(gewaehlt); }
   }
   function zustand(karte) { const alt = [...ZST.keys()]; ZST.clear(); ZWANG.clear(); Object.entries(karte || {}).forEach(([id, v]) => { const o = ortVon(id); if (o && CHIP.has(o)) { ZST.set(o, v); ZWANG.add(o); } }); new Set([...alt, ...ZST.keys()]).forEach((id) => chipMalen(id)); }
@@ -470,6 +496,29 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
   function marke(id, text) { const o = ortVon(id); if (!o || !CHIP.has(o)) return; if (text) MARKEN.set(o, PL.kurz(text, 40)); else MARKEN.delete(o); chipMalen(o); }
   // un essai (Probe) : les gares montrent le Ziel essayé, rien n'est écrit
   function karteProbe(k) { PROBE = k || null; for (let n = 1; n <= 7; n += 1) chipMalen(`g${n}`); }
+  // un essai sur un autre réglage : une ligne violette sur les lieux où il vit
+  function probeZeilen(karte) { const alt = [...PZEILE.keys()]; PZEILE.clear(); Object.entries(karte || {}).forEach(([id, t]) => { const o = ortVon(id); if (o && CHIP.has(o) && t) PZEILE.set(o, PL.kurz(t, 46)); }); new Set([...alt, ...PZEILE.keys()]).forEach((id) => chipMalen(id)); }
+  // un bâtiment choisi devient un schéma : ses liens réels sont tracés sur la ville (qui tient, qui livre, à qui il passe, d'où ça vient)
+  const BZ_FARBE = { haelt: MINT, liefert: GELB, dossier: GOLD, meldung: "#BFE3F5", karte: "#F4F8FB", ziel: "#F4F8FB", misst: GLAS, vertritt: "#C9B8FF", stoerung: BLAU, kreis: GLAS, handelt: GOLD, fehlt: ROT, bezug: "#9FB6C6" };
+  function bezuege(liste) {
+    if (!gBezug) return; gBezug.textContent = ""; BEZUG = [];
+    (liste || []).forEach((z, n) => { const p = wo(z.von), q = wo(z.nach); if (!p || !q || (p.x === q.x && p.y === q.y)) return;
+      const P0 = { x: p.x, y: p.y - p.h * 0.2 }, Q0 = { x: q.x, y: q.y - q.h * 0.2 }, d = Math.hypot(Q0.x - P0.x, Q0.y - P0.y), hub = Math.min(130, d * 0.24) * (n % 2 ? 1 : 0.72), mx = (P0.x + Q0.x) / 2, my = (P0.y + Q0.y) / 2 - hub, f = BZ_FARBE[z.art] || BZ_FARBE.bezug;
+      const tl = Math.hypot(Q0.x - mx, Q0.y - my) || 1, ux = (Q0.x - mx) / tl, uy = (Q0.y - my) / tl, ex = Q0.x - ux * 3, ey = Q0.y - uy * 3, weg = `M${f1(P0.x)} ${f1(P0.y)}Q${f1(mx)} ${f1(my)} ${f1(ex - ux * 8)} ${f1(ey - uy * 8)}`;
+      const g = el("g", { class: `bz bz-${z.art}${z.leise ? " leise" : ""}` }, gBezug);
+      el("path", { d: weg, class: "bz-schatten", fill: "none" }, g); el("path", { d: weg, class: "bz-linie", fill: "none", stroke: f }, g);
+      el("path", { d: `M${f1(ex)} ${f1(ey)}L${f1(ex - ux * 12 - uy * 5.4)} ${f1(ey - uy * 12 + ux * 5.4)}L${f1(ex - ux * 12 + uy * 5.4)} ${f1(ey - uy * 12 - ux * 5.4)}z`, fill: f, class: "bz-pfeil" }, g);
+      if (z.text) { const t = PL.kurz(z.text, 30), w = Math.ceil(breite(t, 12.5) + 20), gl = el("g", { class: "bz-schild" }, g);
+        el("rect", { x: -w / 2, y: -11, width: w, height: 22, rx: 11, stroke: f }, gl); tx(gl, 0, 4.4, t, "bz-t", 12.5, { "text-anchor": "middle" }); BEZUG.push({ g: gl, w, P0, C: { x: mx, y: my }, Q0, d }); } });
+    bezuegeStellen();
+  }
+  function bezuegeStellen() {
+    if (!BEZUG.length) return; const belegt = [], trifft = (r) => belegt.some((o) => r[0] < o[0] + o[2] && r[0] + r[2] > o[0] && r[1] < o[1] + o[3] && r[1] + r[3] > o[1]);
+    CHIP.forEach((c, id) => { if (c.w && (!fokusSet || fokusSet.has(id))) belegt.push([c.ax + c.x0 * SKAL, c.ay + c.y0 * SKAL, c.w * SKAL, c.h * SKAL]); });
+    BEZUG.slice().sort((p, q) => q.d - p.d).forEach((z) => { const w = z.w * SKAL, h = 22 * SKAL; let ok = null;
+      for (const t of [0.5, 0.38, 0.62, 0.27, 0.73, 0.18, 0.82]) { const u = 1 - t, x = u * u * z.P0.x + 2 * u * t * z.C.x + t * t * z.Q0.x, y = u * u * z.P0.y + 2 * u * t * z.C.y + t * t * z.Q0.y, r = [x - w / 2 - 3, y - h / 2 - 3, w + 6, h + 6]; if (!trifft(r)) { ok = [x, y, r]; break; } }
+      if (!ok) { z.g.style.display = "none"; return; } belegt.push(ok[2]); z.g.style.display = ""; z.g.setAttribute("transform", `translate(${f1(ok[0])} ${f1(ok[1])}) scale(${SKAL.toFixed(3)})`); });
+  }
   // les dossiers en route : un petit train posé devant le bâtiment où le dossier attend
   let gZuege = null;
   function zuege(liste) {
@@ -505,7 +554,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     gKreis.textContent = ""; kreisP = el("path", { d, fill: "none", stroke: "none" }, gKreis); kreisL = kreisP.getTotalLength(); kreisG = el("g", { class: "kreis-licht" }, gKreis); el("circle", { r: 17, class: "fx-hof" }, kreisG); el("circle", { r: 5.5, class: "kreis-p" }, kreisG);
   }
   function takt(t) {
-    requestAnimationFrame(takt); const dt = Math.min(0.1, (t - letzt) / 1000 || 0); letzt = t; if (!host || host.offsetParent === null || document.hidden) return;
+    requestAnimationFrame(takt); const dt = Math.min(0.1, (t - letzt) / 1000 || 0); letzt = t; if (entzerrNoetig) entzerren(); if (!host || host.offsetParent === null || document.hidden) return;
     if (ziel) { ziel.t += dt; const q = Math.min(1, ziel.t / ziel.dauer), e = 1 - Math.pow(1 - q, 3), lk = Math.log(ziel.von.k) + (Math.log(ziel.nach.k) - Math.log(ziel.von.k)) * e; cam = { x: ziel.von.x + (ziel.nach.x - ziel.von.x) * e, y: ziel.von.y + (ziel.nach.y - ziel.von.y) * e, k: Math.exp(lk) }; if (q >= 1) { cam = ziel.nach; ziel = null; } setzen(); }
     if (schmutz) { leinwand(false); schmutz = false; } else if (scharfNoetig) { ruhe += dt; if (ruhe > 0.18) leinwand(true); }
     FX = FX.filter((f) => { try { return f(dt) !== false; } catch (er) { return false; } });
@@ -520,15 +569,18 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     cv = document.createElement("canvas"); cv.className = "pl-stadt"; cv.setAttribute("aria-hidden", "true"); host.appendChild(cv);
     svg = el("svg", { class: "pl-svg", role: "group", "aria-label": "Der Zwilling als Stadt bei Nacht: oben der Zwilling, am Fluss das Büro, auf der Insel der Mitarbeiter und die Baustellen, in V-Form der Weg der Stunde mit 7 Bahnhöfen", tabindex: -1 }, null); host.appendChild(svg);
     const defs = el("defs", null, svg); defs.innerHTML = '<filter id="k-glut" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><linearGradient id="k-strahl" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#BFF1FF" stop-opacity=".34"/><stop offset="1" stop-color="#BFF1FF" stop-opacity="0"/></linearGradient><linearGradient id="k-glasL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFF1FF"/><stop offset="1" stop-color="#2E7C9E"/></linearGradient><linearGradient id="k-glasR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6FC6E6"/><stop offset="1" stop-color="#1B526E"/></linearGradient>';
-    welt = el("g", { class: "welt" }, svg); gLinie = el("g", { class: "linien" }, welt); gWeg = el("g", { class: "weg" }, welt); gLicht = el("g", { class: "lichter" }, welt); gKreis = el("g", { class: "kreis-ebene" }, welt); gHaus = el("g", { class: "haeuser" }, welt); gOrt = el("g", { class: "orte" }, welt); gZuege = el("g", { class: "zuege" }, welt); gChip = el("g", { class: "chips" }, welt); gFx = el("g", { class: "fx" }, welt);
+    welt = el("g", { class: "welt" }, svg); gLinie = el("g", { class: "linien" }, welt); gWeg = el("g", { class: "weg" }, welt); gLicht = el("g", { class: "lichter" }, welt); gKreis = el("g", { class: "kreis-ebene" }, welt); gHaus = el("g", { class: "haeuser" }, welt); gOrt = el("g", { class: "orte" }, welt); gZuege = el("g", { class: "zuege" }, welt); gBezug = el("g", { class: "bezuege" }, welt); gChip = el("g", { class: "chips" }, welt); gFx = el("g", { class: "fx" }, welt);
     planen(); wegeAnlegen(); viertelBauen(); cacheBauen(); malen(); gesten(); anfang();
-    new ResizeObserver(() => { cam = grenzen(cam); setzen(); }).observe(host); requestAnimationFrame(takt);
+    new ResizeObserver(() => { if (rahmenArt) rahmen(0); else { cam = grenzen(cam); setzen(); } }).observe(host); requestAnimationFrame(takt);
   }
 
-  PL.karte = { W, H, BAND, POS, ORT, BILD, FARBE, bauen, malen, neuZeichnen, an, pos, wo, ortVon, fliegen, ganz, anfang, zeigen, zoom: (f) => fliegen({ k: cam.k * f }, 220), kamera: () => cam, zuSchirm, zuWelt,
-    einsatz: (e) => { einsatz = Object.assign({ l: 0, r: 0, o: 0, u: 0 }, e); cam = grenzen(cam); setzen(); }, fokus, waehlen, zustand, marke, karteProbe, zuege, gewaehlt: () => gewaehlt,
+  PL.karte = { W, H, BAND, POS, ORT, BILD, FARBE, bauen, malen, neuZeichnen, an, pos, wo, ortVon, fliegen, ganz, istGanz, anfang, rahmen, zeigen, zoom: (f) => fliegen({ k: cam.k * f }, 220), kamera: () => cam, zuSchirm, zuWelt,
+    einsatz: (e) => { const f0 = frei(), x0 = einsatz.l + f0.w / 2, y0 = einsatz.o + f0.h / 2; einsatz = Object.assign({ l: 0, r: 0, o: 0, u: 0 }, e); const fn = frei(), x1 = einsatz.l + fn.w / 2, y1 = einsatz.o + fn.h / 2; if (x0 === x1 && y0 === y1) return;
+      const dx = (x1 - x0) / cam.k, dy = (y1 - y0) / cam.k; cam = { x: cam.x + dx, y: cam.y + dy, k: cam.k }; if (ziel) { ziel.von = { x: ziel.von.x + dx, y: ziel.von.y + dy, k: ziel.von.k }; ziel.nach = grenzen(ziel.nach); } setzen(); },
+    fokus, waehlen, zustand, marke, karteProbe, probeZeilen, bezuege, zuege, gewaehlt: () => gewaehlt,
     fxLeeren, fxSignal, fxKarte, fxHand, fxBlitz, fxZug, fxAlarm, fxFrist, gleisWeg, lauf, zugBau, ebeneFx: () => gFx, pause: (p) => { pausiert = !!p; },
     haus: (id) => HAUS.get(id) || null, hausName, zeileVon, viertel: (ort) => VIERTEL.get(ort) || { n: 0, fehlt: 0 }, haeuser: () => ZELLEN, frei: () => FREI, freiJe: () => FREI_Z,
-    hausZeigen: (id) => { const z = HAUS.get(id); if (!z) return false; fliegen({ x: z.x, y: z.y - z.h / 2, k: Math.max(cam.k, 2.2) }); return true; },
+    hausZeile: (n) => ZHAUS.get(n) || null,
+    hausZeigen: (id) => { const z = typeof id === "object" ? id : HAUS.get(id); if (!z) return false; fliegen({ x: z.x, y: z.y - z.h / 2, k: Math.max(cam.k, 2.2) }); return true; },
     bild: (name, gr) => `<svg class="pl-ic" viewBox="0 0 24 24" style="width:${(gr || 20) / 16}rem;height:${(gr || 20) / 16}rem" aria-hidden="true">${BILD[name] || ""}</svg>`, svg: () => svg };
 })();

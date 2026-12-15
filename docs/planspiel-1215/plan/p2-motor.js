@@ -28,6 +28,11 @@
   // l'état lu en production remplace la valeur de départ du relevé pour les clés de l'autopilote (Stand 15.12., 10:47 UTC)
   const PROD_SCHLUESSEL = { "autopilot.meister": "zwilling:autopilot_1214", "autopilot.domaene.netz": "zwilling:autopilot_1214", "autopilot.domaene.plan": "autopilot:plan_1214", "autopilot.domaene.terrain": "autopilot:terrain_1214", "autopilot.domaene.ln": "autopilot:ln_1214",
     "autopilot.domaene.geld": "autopilot:geld_1214", "autopilot.domaene.res": "autopilot:res_1214", "autopilot.domaene.verw": "autopilot:verw_1214", "autopilot.domaene.komm": "autopilot:komm_1214" };
+  // deux choses ne se règlent ni ne se jouent jamais sur le dessin : la paie, et la faisabilité d'un Auftrag
+  const LOHN_SATZ = "Lohn bleibt außen: hier wird nichts eingestellt und nichts durchgespielt.", MACHBAR_SATZ = "Die Machbarkeit prüft und entscheidet ein Mensch in der App. Hier wird sie nicht durchgespielt.";
+  const optSperre = (x) => { if (!x) return ""; const w = String(x.w == null ? "" : x.w), n = String(x.n == null ? "" : x.n);
+    if (/^(lohn|personal_lohn|paie)$/i.test(w) || /^(Lohnbuchhaltung|Personal & Lohn|Lohn|Lohn \(Stufe 0\))$/i.test(n)) return LOHN_SATZ;
+    if (/machbar/i.test(`${w} ${n}`) && !/ohne Machbarkeits-Motor/.test(n)) return MACHBAR_SATZ; return ""; };
   let STELL = null, NACH_ORT = null, NACH_K = null;
   function katalog() {
     if (STELL) return STELL;
@@ -37,6 +42,8 @@
       const haupt = NACH_GRUPPE[e.g] || NACH_THEMA[e.t] || "zw.tuerme"; if (!O.size || e.t === "Netz und Abläufe" || e.t === "Selbstständigkeit") O.add(haupt);
       e.fn.forEach((f) => { const p = PL.abtVon(f); if (p && PL.ORT.has(`prof.${p}`) && e.fn.length <= 3) O.add(`prof.${p}`); });
       e.orte = [...O]; e.wirkt = e.wg.map((n) => `g${n}`).filter((x) => !O.has(x));
+      // jamais de faisabilité jouée ici : ces réglages restent visibles, mais fermés (un humain décide dans l'app)
+      if (/machbar/i.test(`${e.k} ${e.n}`) && e.art !== "sperre") { e.zu = true; e.reg = [MACHBAR_SATZ, ...(e.reg || [])]; }
       const pk = PROD_SCHLUESSEL[e.k]; if (pk) { const z = (PL.schluessel(pk) || [])[0]; e.s = z && z.z ? z.z === "an" || z.z === "ein" : null; e.prod = pk; }
       return e; });
     NACH_ORT = new Map(); NACH_K = new Map(); STELL.forEach((e) => { NACH_K.set(e.k, e); e.orte.forEach((o) => { if (!NACH_ORT.has(o)) NACH_ORT.set(o, []); NACH_ORT.get(o).push(e); }); });
@@ -52,6 +59,7 @@
   function text(s, v) {
     if (s.art === "sperre") return v == null ? "fest" : `${typeof v === "number" ? PL.zahl(v) : v === true ? "an" : v === false ? "aus" : v}${s.e ? ` ${s.e}` : ""}`;
     if (s.art === "geste") return "Geste";
+    if (v == null && /^selbst\.bereich\./.test(s.k)) return "Wie überall";   // un Bereich sans cran propre suit le cran général
     if (v == null) return "nicht gelesen";
     if (s.art === "schalter") return v === true || v === "an" ? "an" : v === false || v === "aus" ? "aus" : String(v);
     if (s.art === "wahl" || s.art === "stufe") { const o = s.opt.find((x) => String(x.w) === String(v)); return o ? PL.klar(o.n) : s.art === "stufe" ? `Stufe ${v}` : String(v); }
@@ -63,6 +71,7 @@
   function pruefen(s, v) {
     if (s.art === "sperre" || s.zu) return PL.klar(s.reg[0] || "Dieser Wert wird hier nicht gestellt.");
     if (s.prog === false) return "Noch nicht programmiert: im Konzept vorgesehen, die App kennt diese Einstellung noch nicht.";
+    if ((s.art === "wahl" || s.art === "stufe") && v != null) { const o = (s.opt || []).find((x) => String(x.w) === String(v)), nein = optSperre(o || { w: v, n: v }); if (nein) return nein; }
     if (s.wer.length && !s.wer.includes(rolle)) return PL.klar(ablText(s, /^Nur |nur die |nur der |darf/i, `Das stellt nur ein: ${s.wer.map(PL.pname).join(", ")}.`));
     if (s.art === "zahl" && typeof v === "number") { const unter = s.min != null && (s.mx ? v <= s.min : v < s.min), ueber = s.max != null && v > s.max; if (unter || ueber) return PL.klar(ablText(s, /gültig|zwischen|höchstens|mindestens|über 0/i, `Erlaubt ist ${s.mx ? "über " : ""}${s.min != null ? PL.zahl(s.min) : "…"} bis ${s.max != null ? PL.zahl(s.max) : "…"}${s.e ? ` ${s.e}` : ""}.`)); }
     if (s.art === "stufe" && +v === 5 && /^selbst\.|^regler\.autonomie/.test(s.k) && !stufe5An()) return "Stufe 5 ist noch nicht freigeschaltet.";
@@ -146,7 +155,7 @@
   }
   const gliedHebel = (n) => { if (!E) return null; try { return E.regelschleife.gliedHebel(n); } catch (e) { return null; } };
 
-  PL.motor = { MOTOR, echt: !!E, an: (fn) => HOERER.push(fn), katalog, fuer, eins, key, hat, wert, schritt, text, pruefen, speichern, zurueck, allesZurueck,
+  PL.motor = { MOTOR, echt: !!E, an: (fn) => HOERER.push(fn), katalog, fuer, eins, key, hat, wert, schritt, text, pruefen, optSperre, LOHN_SATZ, MACHBAR_SATZ, speichern, zurueck, allesZurueck,
     rolle: (r) => { if (r) rolle = r; return rolle; }, ebene: (e) => { if (e !== undefined) ebene = e; return ebene; },
     start: () => { const ok = echtStarten(); KETTE = null; return ok; }, kette, ketteJetzt, neu: () => { KETTE = null; }, gewichte, sollZeilen, erkennen, ausloeser, ausfall, netz, draht, netzStufe,
     STUFEN, DU, BEREICHE, DOMAENEN, DOM_BEREICH, domStand, schleife, gliedHebel, selbstGlobal, selbstStufe, autopilotAn, stufe5An, version: () => (E ? E.version : null) };

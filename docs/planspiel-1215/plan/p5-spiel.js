@@ -23,10 +23,10 @@
   const SCHUTZ_WORT = { paie: "Lohn", person: "Entscheidung über eine Person", geld: "Geld", kunde: "geht zum Kunden", unumkehrbar: "nicht umkehrbar", signatur: "Unterschrift" };
   const emojiWeg = (s) => String(s || "").replace(/^[^A-Za-zÄÖÜäöüß0-9„(]+/, "").trim();
   const wennKlar = (w) => PL.klar(String(w || "").replace(/^Relance : /, "").split(/ \(| ; | — | : die /)[0].trim());
-  const menschlich = (typ) => { const s = String(typ).replace(/^[a-z]+:/, "").replace(/[_:]/g, " "); return s.charAt(0).toUpperCase() + s.slice(1); };
+  const menschlich = (typ) => PL.wort(String(typ).replace(/^[a-z]+:/, "").replace(/:/g, "_"));
   const GLOCKE = new Map();
   function glockeName(typ) { if (GLOCKE.has(typ)) return GLOCKE.get(typ); const re = new RegExp(`(^|[^a-z_])${typ}([^a-z_]|$)`), kat = PL.kat(), z = kat.find((x) => (x.a || "").includes(`„${typ}“`)) || kat.find((x) => re.test(x.a || "")); const n = z ? emojiWeg(z.e) : null; GLOCKE.set(typ, n); return n; }
-  const sigName = (typ) => { const n = (PL.GEN.namen && PL.GEN.namen.signale && PL.GEN.namen.signale[typ]) || glockeName(typ); return n || menschlich(typ); };
+  const sigName = (typ) => (PL.GEN.namen && PL.GEN.namen.signale && PL.GEN.namen.signale[typ]) || glockeName(typ) || menschlich(typ);
   function faktName(d) {
     if (d.quelle === "glocke" && d.typ === "antrag_neu" && ANTRAG[d.art]) return ANTRAG[d.art];
     if (d.quelle === "regel") return sigName(d.typ);
@@ -197,7 +197,7 @@
     out.push({ titel: "6 · Ohne Start", wennNein: idx, text: "Ohne Start bleibt der Abstand offen. Er steht weiter in der Liste, und der Bahnhof bleibt rot.", licht: [gid, "zw.tuerme"], zustand: { [gid]: [unter, "rot"] }, fx: () => {} });
     out.push({ titel: "Vorwarnen", text: PL.klar(st("rk.vorsteuerung")), licht: ["org.voraus", "bed.gleis", "rk.stoerung", "zw.tuerme"], fx: () => { sig("rk.stoerung", "org.voraus"); sig("bed.gleis", "org.voraus", { spaeter: 0.4 }); } });
     out.push({ titel: "Lernen", text: PL.klar(st("rk.lernen")), licht: ["g7", "org.gedaechtnis", "zw.tuerme", "prof.chefin"], fx: () => { sig("g7", "org.gedaechtnis"); sig("org.gedaechtnis", "zw.tuerme", { spaeter: 0.8 }); } });
-    out.push({ titel: "Du stellst den Kreis ein", text: "Das Ziel, die Fristen und die Selbstständigkeit stellst du selbst ein: tippe den Regler, einen Bahnhof oder die Hände an und wähle „Stellen“. Erst als Probe, dann mit „Ja“.", licht: ["zw.tuerme", "org.haende", gid], fx: () => {}, folge: [{ geh: "zw.tuerme", reiter: "stellen", name: "Gesamt-Ziel einstellen" }, { geh: gid, reiter: "stellen", name: `Ziel von „${g.label}“ einstellen` }, { geh: "org.haende", reiter: "stellen", name: "Selbstständigkeit einstellen" }] });
+    out.push({ titel: "Du stellst den Kreis ein", text: "Das Ziel, die Fristen und die Selbstständigkeit stellst du selbst ein: tippe den Turm, einen Bahnhof oder die Hände an und wähle „Einstellen“. Erst als Probe, dann mit „Ja“.", licht: ["zw.tuerme", "org.haende", gid], fx: () => {}, folge: [{ geh: "zw.tuerme", reiter: "stellen", name: "Gesamt-Ziel einstellen" }, { geh: gid, reiter: "stellen", name: `Ziel von „${g.label}“ einstellen` }, { geh: "org.haende", reiter: "stellen", name: "Selbstständigkeit einstellen" }] });
     return { titel: "Der Regelkreis", art: "Regelkreis", schritte: out };
   }
 
@@ -205,7 +205,7 @@
   function stundeGeschichte() {
     const k = M.ketteJetzt(), eng = k.engpass, e = A.glied(eng), gw = A.goldwert ? A.goldwert("Z-MON-04") : null, alle = [1, 2, 3, 4, 5, 6, 7].map((n) => `g${n}`), offen = A.bedingungen().filter((b) => b.offen > 0);
     return { titel: "Der Weg der Stunde", art: "Die Stunde", schritte: [
-      { titel: "Jede Stunde fährt durch 7 Bahnhöfe", text: "Ein goldenes Licht ist eine Stunde. Sie fährt von links nach rechts: beauftragt, geplant, bestätigt, durchgeführt, nachgewiesen, freigegeben, Bilanz. Nur was am Ende ankommt, ist verdient.", licht: alle, fx: () => {} },
+      { titel: "Jede Stunde fährt durch 7 Bahnhöfe", text: "Ein goldenes Licht ist eine Stunde. Sie fährt die Bahn entlang, in einem großen V um die Insel: beauftragt, geplant, bestätigt, durchgeführt, nachgewiesen, freigegeben, Bilanz. Nur was am Ende ankommt, ist verdient.", licht: alle, fx: () => {} },
       { titel: "Was gemessen ist", text: `${k.glieder.filter((g) => g.gemessen).map((g) => `${g.label}: ${std(g.ist)}`).join(" · ")}. Graue Bahnhöfe sind nicht gemessen: keine falsche 0.`, licht: k.glieder.filter((g) => g.gemessen).map((g) => `g${g.nr}`), zustand: Object.fromEntries(k.glieder.map((g) => [`g${g.nr}`, g.gemessen ? [std(g.ist), "blau"] : ["nicht gemessen", "kommt"]])), fx: () => {} },
       { titel: `Hier hakt es: ${e.label}`, text: `Vor diesem Bahnhof warten die meisten Stunden: ${gw ? gw.ziel : `${zahl(k.luecke)} Std.`}. Sie sind noch nicht verloren.`, licht: [`g${eng}`, `prof.${e.profil}`], ziel: `g${eng}`, fx: () => sig(`g${eng}`, "org.sinne") },
       { titel: "Der Mitarbeiter macht die Stunde", text: "Er bestätigt seine Schicht, arbeitet auf der Baustelle, und der Sakra vor Ort meldet das Team und reicht den Leistungsnachweis ein. Ohne ihn fährt keine Stunde weiter.", licht: ["prof.mitarbeiter", "prof.sakra", "g3", "g4", "g5", "bs.A", "bs.B", "bs.C"], fx: () => { sig("prof.mitarbeiter", "g3"); sig("prof.mitarbeiter", "g4", { spaeter: 0.3 }); sig("prof.sakra", "g5", { spaeter: 0.6 }); } },
@@ -232,9 +232,9 @@
     if (p === "lohn") return { titel: pr.name, art: "Mein Platz", schritte: [{ titel: pr.name, text: "Die Lohnbuchhaltung bleibt außen. Der Zwilling zeigt ihren Bahnhof grau, spielt dort nichts durch und stellt dort nichts ein.", licht: [id, "g6"], grau: true, fx: () => {} }] };
     const hl = pr.bahnhoefe.map((n) => `g${n}`), bd = pr.bedingungen.map((b) => `bed.${b.key}`), k = M.ketteJetzt(), out = [], aus = PL.austausch(p);
     out.push({ titel: `Ich bin: ${pr.name}`, text: `${pr.rolle}${hl.length ? ` Du hältst ${hl.length === 1 ? "den Bahnhof" : "die Bahnhöfe"} ${pr.bahnhoefe.map((n) => `„${A.glied(n).label}“`).join(" und ")}.` : ""}${bd.length ? ` Du lieferst die Bedingung ${bd.map((x) => `„${nm(x)}“`).join(", ")}.` : ""}`, licht: [id, ...hl, ...bd], zustand: Object.fromEntries([...hl, ...bd].map((x) => [x, ["dein Teil", "blau"]])), fx: () => [...hl, ...bd].forEach((x, n) => sig(id, x, { spaeter: n * 0.2 })) });
-    const zuerst = [...pr.bedingungen.filter((b) => b.offen > 0).map((b) => [`bed.${b.key}`, `${b.label}: ${b.offen} ${b.einheit}`]), ...pr.bahnhoefe.filter((n) => k.glieder[n - 1].gemessen && k.glieder[n - 1].unterZiel > 0).map((n) => [`g${n}`, `„${A.glied(n).label}“: ${zahl(k.glieder[n - 1].unterZiel)} Std. unter dem Ziel`])];
+    const zuerst = [...pr.bedingungen.filter((b) => b.offen > 0).map((b) => [`bed.${b.key}`, `${b.label}: ${PL.anzahl(b.offen, b.einheit)}`]), ...pr.bahnhoefe.filter((n) => k.glieder[n - 1].gemessen && k.glieder[n - 1].unterZiel > 0).map((n) => [`g${n}`, `„${A.glied(n).label}“: ${zahl(k.glieder[n - 1].unterZiel)} Std. unter dem Ziel`])];
     out.push({ titel: "Was du jetzt zuerst ansiehst", text: zuerst.length ? `${zuerst.map((x) => x[1]).join(" · ")}.` : "In der Übungswelt wartet bei dir gerade nichts.", licht: [id, ...zuerst.map((x) => x[0])], zustand: Object.fromEntries(zuerst.map((x) => [x[0], ["braucht dich", "rot"]])), fx: () => zuerst.forEach((x, n) => sig(x[0], id, { spaeter: n * 0.25 })) });
-    if (pr.ziele.length) out.push({ titel: `Deine ${pr.ziele.length} Ziele`, text: `${pr.ziele.filter((z) => z.messbar).length} davon misst die App schon. ${liste(pr.ziele.map((z) => z.text), 3)}. Jedes Ziel hat ein Fenster am Haus: leuchtet es, wird es gemessen.`, licht: [id, "zw.tuerme"], fx: () => sig("zw.tuerme", id) });
+    if (pr.ziele.length) out.push({ titel: `Deine ${pr.ziele.length} Ziele`, text: `${pr.ziele.filter((z) => z.messbar).length} davon misst die App schon. ${liste(pr.ziele.map((z) => z.text), 3)}. Jedes Ziel ist ein Haus in deinem Viertel.`, licht: [id, "zw.tuerme"], fx: () => sig("zw.tuerme", id) });
     const nach = {}; A.ablaeufe().forEach((a) => { const w = PL.ablaufWeg(a); for (let n = 1; n < w.length; n += 1) if (w[n - 1].p === p && w[n].p && w[n].p !== p && w[n].p !== "lohn" && hat(w[n].p)) nach[w[n].p] = (nach[w[n].p] || 0) + 1; }); const nl = Object.entries(nach).sort((a, b) => b[1] - a[1]);
     out.push({ titel: "Deine Abläufe", text: pr.ablaeufe.length ? `Du trägst ${pr.schritte.length} Schritte in ${pr.ablaeufe.length} Abläufen.${nl.length ? ` Deine Dossiers gehen weiter an: ${liste(nl.map(([q, n]) => `${pn(q)} (${n})`), 5)}.` : ""}` : "Du trägst keinen Schritt eines Ablaufs.", licht: [id, "netz", ...nl.slice(0, 5).map(([q]) => `prof.${q}`)], fx: () => nl.slice(0, 4).forEach(([q], n) => K.fxZug(id, `prof.${q}`, { spaeter: n * 0.4 })), folge: pr.ablaeufe.slice(0, 3).map((a) => ({ spiel: `abl:${a}`, name: PL.ablaufName(a) })) });
     out.push({ titel: "Du und der Mitarbeiter", text: aus.vomMa.length ? `${aus.vomMa.length} Zeilen des Katalogs löst der Mitarbeiter aus, und sie kommen bei dir an. Zum Beispiel: ${liste(aus.vomMa.slice(0, 3).map((z) => emojiWeg(PL.klar(z.e))), 3)}.` : "Im Katalog steht keine Meldung des Mitarbeiters, die direkt bei dir ankommt.", licht: [id, "prof.mitarbeiter", "ort.kanal"], fx: () => { sig("prof.mitarbeiter", "ort.kanal"); K.fxKarte(id, { von: "ort.kanal", spaeter: 0.6 }); } });
@@ -255,14 +255,17 @@
 
   // ---------- le tour guidé : comment lire le dessin ----------
   function tourGeschichte() {
-    return { titel: "So liest du das Bild", art: "Rundgang", schritte: [
-      { titel: "Unten fährt die Stunde", text: "Die Bahnlinie ist der Weg jeder Stunde: vom Auftrag bis zur Bilanz, durch 7 Bahnhöfe. Ein goldenes Licht ist eine Stunde. Wo Lichter warten, hakt es.", licht: ["g1", "g2", "g3", "g4", "g5", "g6", "g7"], fx: () => {} },
-      { titel: "In der Mitte: der Mitarbeiter", text: "Er macht die Stunde. Über die Kommunikation spricht er mit dem Büro und mit dem Zwilling: Glocke, Chat, Josan, Entscheidungen.", licht: ["prof.mitarbeiter", "prof.sakra", "ort.kanal", "bs.A", "bs.B", "bs.C"], fx: () => sig("prof.mitarbeiter", "ort.kanal") },
-      { titel: "Die Häuser sind die Profile", text: "Jedes Profil hat ein Haus. Die Fenster sind seine Ziele: leuchtet ein Fenster, wird das Ziel gemessen. Oben stehen die Profile, die einen Bahnhof halten; unten die, die eine Bedingung liefern.", licht: PL.ORTE().filter((o) => o.typ === "profil").map((o) => o.id), fx: () => {} },
-      { titel: "Oben denkt der Zwilling", text: "Sinne messen, die Vorausschau warnt, der Regler vergleicht mit dem Ziel, Vorschläge und Hände handeln, die Stimme spricht, das Gedächtnis lernt. Der Turm in der Mitte ist der Regler.", licht: ["org.sinne", "org.voraus", "zw.tuerme", "org.vorschlag", "org.sim", "org.haende", "org.stimme", "org.gedaechtnis"], fx: () => {} },
-      { titel: "Ein Kreis verbindet alles", text: "Links steigt die Messung auf, oben wird verglichen, über die Dienstgleise fährt die Handlung zu den Häusern, rechts merkt sich der Zwilling das Ergebnis. Die Züge auf den Gleisen sind Dossiers: Abläufe, die gerade unterwegs sind.", licht: ["g1", "org.sinne", "zw.tuerme", "org.haende", "g7", "org.gedaechtnis"], fx: () => { K.fxZug("org.haende", "prof.einsatzleiter"); sig("g1", "org.sinne"); }, folge: [{ spiel: "kreis", name: "Den Regelkreis Schritt für Schritt" }] },
-      { titel: "Tippe etwas an", text: "Jedes Ding im Bild öffnet dieselbe Karte mit vier Fragen: Was ist das? Was passiert hier? Stellen. Was wäre, wenn? Mit zwei Fingern oder dem Mausrad gehst du näher heran; dann zeigt das Bild mehr.", licht: ["g3", "prof.einsatzleiter", "zw.tuerme"], fx: () => {} },
-      { titel: "Stellen: erst Probe, dann Ja", text: "Alles, was der Zwilling einstellen kann, stellst du am Ort im Bild ein. Du siehst zuerst die Wirkung als Probe: nichts wird gespeichert. Erst „Ja, so einstellen“ übernimmt. Lohn bleibt immer außen.", licht: ["zw.tuerme", "g3", "org.haende", "prof.lohn"], fx: () => K.fxHand("zw.tuerme", { gestrichelt: true }), folge: [{ geh: "g3", reiter: "stellen", name: "Ausprobieren: Ziel von „Bestätigt“" }] },
+    const k = M.ketteJetzt(), eng = k.engpass, e = A.glied(eng), n = K.haeuser ? K.haeuser().length : 0;
+    return { titel: "So liest du die Stadt", art: "Rundgang", schritte: [
+      { titel: "Die Bahn ist der Weg der Stunde", text: "Jede beauftragte Stunde fährt diese Bahn entlang, in einem großen V um die Insel: durch 7 Bahnhöfe, vom Auftrag bis zur Bilanz. Ein goldenes Licht ist eine Stunde. Wo Lichter warten, hakt es.", licht: ["g1", "g2", "g3", "g4", "g5", "g6", "g7"], fx: () => {} },
+      { titel: `Hier hakt es: ${e.label}`, text: `Der rote Bahnhof pulsiert: vor „${e.label}“ warten gerade die meisten Stunden. Graue Bahnhöfe sind noch nicht gemessen: sie zeigen keine falsche 0.`, licht: [`g${eng}`, `prof.${e.profil}`], ziel: `g${eng}`, fx: () => sig(`g${eng}`, "org.sinne") },
+      { titel: "Auf der Insel: der Mitarbeiter", text: "Er macht die Stunde: er bestätigt seine Schicht und arbeitet auf der Baustelle. Über die Kommunikation spricht er mit dem Büro und mit dem Zwilling: Glocke, Chat, Josan, Entscheidungen.", licht: ["prof.mitarbeiter", "prof.sakra", "prof.teamleiter", "ort.kanal", "bs.A", "bs.B", "bs.C"], fx: () => sig("prof.mitarbeiter", "ort.kanal") },
+      { titel: "Die 8 Brücken sind die 8 Bedingungen", text: "Damit der Mitarbeiter arbeiten kann, müssen 8 Dinge stimmen: Papiere, Einweisung, Fahrzeug, Fahrt, Unterkunft, Material, Kraftstoff, System. Jede ist eine Brücke zur Insel. Grüne Lampe: in Ordnung. Gelbe Lampe und Schranke zu: etwas ist offen.", licht: ["bed.gleis", ...A.bedingungen().map((b) => `bed.${b.key}`), "prof.mitarbeiter"], fx: () => {} },
+      { titel: "Am Fluss arbeitet das Büro", text: "Jedes Profil hat ein Gebäude mit seiner Farbe. Es steht neben dem Bahnhof, den es hält, oder vor der Brücke, die es liefert. Die Gleise dazwischen tragen die Dossiers: ein kleiner Zug ist ein Ablauf, der gerade unterwegs ist.", licht: PL.ORTE().filter((o) => o.typ === "profil").map((o) => o.id), fx: () => K.fxZug("org.stimme", "prof.einsatzleiter") },
+      { titel: "Oben denkt der Zwilling", text: "Um den Turm liegt ein Ring: das ist der Regelkreis. Sinne messen, die Vorausschau warnt, der Turm vergleicht mit dem Ziel, Vorschläge und Hände handeln, die Stimme spricht mit dir, das Gedächtnis lernt.", licht: ["org.sinne", "org.voraus", "zw.tuerme", "org.vorschlag", "org.sim", "org.haende", "org.stimme", "org.gedaechtnis"], fx: () => { sig("org.sinne", "zw.tuerme"); }, folge: [{ spiel: "kreis", name: "Den Regelkreis Schritt für Schritt" }] },
+      { titel: "Jedes Haus ist etwas Echtes", text: `Die ${zahl(n)} kleinen Häuser sind keine Kulisse: jedes ist ein Baustein des Zwillings oder eine Zeile des Katalogs der App. Es steht im Viertel des Gebäudes, zu dem es gehört. Gestrichelt heißt geplant, grau heißt Lohn: bleibt außen.`, licht: ["kat", "netz", "ort.fenster", "ort.zeit", "ort.umsetzung"], fx: () => {} },
+      { titel: "Tippe ein Gebäude an", text: "Dann zeigt die Stadt seine Verbindungen: wer welchen Bahnhof hält, wohin die Dossiers gehen, was der Mitarbeiter meldet. Daneben öffnet sich seine Karte mit vier Fragen: Was ist das? Was passiert hier? Einstellen. Was wäre, wenn?", licht: ["g3", "prof.einsatzleiter", "zw.tuerme"], fx: () => {} },
+      { titel: "Einstellen: erst Probe, dann Ja", text: "Alles, was der Zwilling einstellen kann, stellst du am Ort in der Stadt ein. Du siehst zuerst die Wirkung als Probe: nichts wird gespeichert. Erst „Ja, so einstellen“ übernimmt. Lohn bleibt immer außen.", licht: ["zw.tuerme", "g3", "org.haende", "prof.lohn"], fx: () => K.fxHand("zw.tuerme", { gestrichelt: true }), folge: [{ geh: "g3", reiter: "stellen", name: "Ausprobieren: Ziel von „Bestätigt“" }] },
     ] };
   }
 
@@ -292,14 +295,17 @@
   }
   function planen() {
     clearTimeout(timer); timer = null; if (!auto || !LAUF) return; const st = LAUF.schritte[LAUF.i], wartet = !!st.ent && LAUF.ja[LAUF.i] == null;
-    if (wartet && st.ent.art !== "allein") return; if (naechster(LAUF.i, 1) < 0 && !wartet) { auto = false; malen(); return; }
-    timer = setTimeout(() => { if (!LAUF) return; if (wartet) LAUF.ja[LAUF.i] = true; const j = naechster(LAUF.i, 1); if (j < 0) { auto = false; zeigen(LAUF.i, true); } else zeigen(j); }, Math.max(4200, Math.min(11000, 2600 + st.text.length * 42)));
+    if (wartet && st.ent.art !== "allein") return;
+    const fertig = () => { if (LAUF && LAUF.dauer) { PL.ruf("spielfertig", LAUF); return; } auto = false; malen(); };
+    if (naechster(LAUF.i, 1) < 0 && !wartet) { if (LAUF.dauer) timer = setTimeout(fertig, 3200); else fertig(); return; }
+    timer = setTimeout(() => { if (!LAUF) return; if (wartet) LAUF.ja[LAUF.i] = true; const j = naechster(LAUF.i, 1); if (j < 0) { zeigen(LAUF.i, true); } else zeigen(j); }, Math.max(4200, Math.min(11000, 2600 + st.text.length * 42)) * (LAUF.tempo || 1));
   }
   function zeigen(i, ohneFx) {
     LAUF.i = i; const st = LAUF.schritte[i], licht = [...new Set(da(st.licht).map((x) => K.ortVon(x)).filter(Boolean))];
+    malen(); PL.ruf("schritt", LAUF, i);
     K.fxLeeren(); K.fokus(licht.length ? licht : null); K.zustand(zustaende()); if (licht.length) K.zeigen(licht, { nurWennNoetig: true, kMax: 1.1, rand: 120 });
     if (!ohneFx && st.fx) { try { st.fx(); } catch (e) { console.error(e); } }
-    malen(); planen(); PL.ruf("schritt", LAUF, i);
+    planen();
   }
   function malen() {
     if (!wurzel) return; if (!LAUF) { wurzel.hidden = true; wurzel.innerHTML = ""; return; }
@@ -309,16 +315,16 @@
       : `<p class="pl-sp-erg ${ja ? "gut" : "hakt"}">${ja ? (st.ent.art === "allein" ? "Der Zwilling hat es selbst gemacht." : st.ent.art === "ja" ? "Dein Ja: der Zwilling führt es aus." : "Du hast es selbst gemacht.") : st.ent.art === "allein" ? "Du hast widersprochen: es geschieht nicht." : "Es bleibt offen."} <button class="pl-kn leise klein" data-sp="neu">ändern</button></p>`;
     const alle = da(st.alle || []).filter((x) => !PL.ORT.has(x)).slice(0, 8), folge = st.folge || [];
     wurzel.hidden = false;
-    wurzel.innerHTML = `<div class="pl-sp-k"><span class="pl-fam">${esc(LAUF.art)}</span><b>${esc(PL.kurz(LAUF.titel, 64))}</b><span class="pl-sp-nr">Schritt ${nr} von ${sb.length}</span><button class="pl-zu" data-sp="zu" aria-label="Schließen">×</button></div>
+    wurzel.innerHTML = `<div class="pl-sp-k"><span class="pl-fam">${esc(LAUF.dauer ? "Zusehen · der Zwilling arbeitet" : LAUF.art)}</span><b>${esc(PL.kurz(LAUF.titel, 64))}</b><span class="pl-sp-nr">Schritt ${nr} von ${sb.length}</span><button class="pl-zu" data-sp="zu" aria-label="Schließen">×</button></div>
 <div class="pl-sp-leiste" aria-hidden="true">${sb.map((n) => `<i class="${n < i ? "war" : n === i ? "ist" : ""}"></i>`).join("")}</div>
 <div class="pl-sp-i"><h3 class="${st.gestrichelt ? "leer" : st.grau ? "grau" : ""}">${esc(st.titel)}</h3><p>${esc(st.text)}</p>${st.gestrichelt ? `<p class="pl-hinweis">Gestrichelt: im Konzept vorgesehen, noch nicht gebaut.</p>` : ""}${ent}
 ${alle.length ? `<div class="pl-sp-chips">${alle.map((x) => `<button class="pl-chip" data-geh="${esc(x)}">${esc(PL.kurz(nm(x), 34))}</button>`).join("")}</div>` : ""}
 ${folge.length ? `<div class="pl-sp-chips">${folge.map((f) => `<button class="pl-chip weiter" ${f.spiel ? `data-spiel="${esc(f.spiel)}"` : `data-geh="${esc(f.geh)}" data-reiter="${esc(f.reiter || "")}"`}>${esc(PL.kurz(f.name, 44))} →</button>`).join("")}</div>` : ""}</div>
 <div class="pl-sp-f"><button class="pl-kn" data-sp="zurueck" ${naechster(i, -1) < 0 ? "disabled" : ""}>Zurück</button><button class="pl-kn leise" data-sp="auto" aria-pressed="${auto}">${auto ? "Anhalten" : "Von allein abspielen"}</button><button class="pl-kn haupt" data-sp="${letzter ? "zu" : "weiter"}">${letzter ? "Fertig" : "Weiter"}</button></div>`;
   }
-  function start(kennung, von) {
+  function start(kennung, von, o) {
     const g = bauen(kennung); if (!g || !g.schritte || !g.schritte.length) { PL.ruf("sagen", "Dafür gibt es hier nichts abzuspielen.", "nein"); return false; }
-    clearTimeout(timer); LAUF = { kennung, titel: g.titel, art: g.art, schritte: g.schritte, i: 0, ja: {}, von: von || null }; auto = false;
+    clearTimeout(timer); LAUF = { kennung, titel: g.titel, art: g.art, schritte: g.schritte, i: 0, ja: {}, von: von || null, dauer: !!(o && o.dauer), tempo: (o && o.tempo) || 1 }; auto = !!(o && o.auto);
     PL.ruf("spielstart", LAUF); zeigen(0); return true;
   }
   function ende() { if (!LAUF) return; const von = LAUF.von; clearTimeout(timer); timer = null; LAUF = null; auto = false; K.fxLeeren(); K.fokus(null); K.zustand({}); malen(); PL.ruf("spielende", von); }
@@ -396,5 +402,5 @@ ${B.fach("za", "Was danach von allein starten kann", raus.length, raus.length ? 
     return T.join("");
   }
 
-  PL.spiel = { bauen: spielBauen, start, ende, taste, laeuft, zusatz, stufeWirkung, dossiers, faktName, ausloeser, aktiv: () => !!LAUF, lauf: () => LAUF, geschichte: bauen, startArt, drahtVon, ART_SATZ };
+  PL.spiel = { bauen: spielBauen, start, ende, taste, laeuft, zusatz, stufeWirkung, dossiers, faktName, faktOrt, ausloeser, aktiv: () => !!LAUF, lauf: () => LAUF, auto: () => auto, geschichte: bauen, startArt, drahtVon, ART_SATZ };
 })();
