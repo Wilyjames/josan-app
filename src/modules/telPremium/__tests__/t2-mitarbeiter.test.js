@@ -49,22 +49,18 @@ describe("TEL-PREMIUM 1215 · T2 · t2-mitarbeiter.css", () => {
     expect(sels).not.toMatch(/lohn|stundenzettel|abrechnung|abwesenheit|gehalt|netto|brutto/i);
   });
 
-  it("④ les petites cibles MA (sm, sm2, mini, ib0, croix de feuille) reçoivent 2.75rem", () => {
-    const ziel = (re) => REGELN.some((r) => re.test(r.prelude) && /min-height:\s*var\(--t2-ziel\)|height:\s*var\(--t2-ziel\)/.test(r.inhalt));
-    expect(ziel(/\.mx-btn:is\(\.sm, \.sm2\)/)).toBe(true);
-    expect(ziel(/\.mx-mini/)).toBe(true);
-    expect(ziel(/\.mx-ib0/)).toBe(true);
-    expect(ziel(/\.mx-sh-h \.mx-x/)).toBe(true);
-    expect(OHNE_KOMMENTAR).toMatch(/--t2-ziel:\s*var\(--tp-ziel,\s*2\.75rem\)/);
+  it("④ les petites cibles MA (sm, sm2, mini, ib0, croix de feuille, lien) reçoivent --tp-ziel (2.75rem)", () => {
+    const ziel = (re) => REGELN.some((r) => re.test(r.prelude) && /(min-)?height:\s*var\(--tp-ziel\)/.test(r.inhalt));
+    for (const re of [/\.mx-btn:is\(\.sm, \.sm2\)/, /\.mx-mini/, /\.mx-ib0/, /\.mx-sh-h \.mx-x/, /\.mx-lnk/, /\.mahead/, /\.mx-sec-h \.mx-r/]) expect(ziel(re), String(re)).toBe(true);
   });
 
-  it("⑤ l'or du texte (clair) passe AA sur la crème de l'app", () => {
-    const hex = OHNE_KOMMENTAR.match(/--t2-gold-text:\s*var\(--tp-gold-text,\s*(#[0-9a-f]{6})\)/i)[1];
-    const lum = (h) => { const c = [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
-    const kontrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
-    expect(kontrast(hex, "#FAF8F4")).toBeGreaterThanOrEqual(4.5);
-    expect(kontrast(hex, "#FFFFFF")).toBeGreaterThanOrEqual(4.5);
-    const dunkel = OHNE_KOMMENTAR.match(/data-theme="dark"\][^{]*\{[^}]*--t2-gold-text:\s*var\(--tp-gold-text,\s*(#[0-9a-f]{6})\)/i)[1];
-    expect(kontrast(dunkel, "#161D27")).toBeGreaterThanOrEqual(4.5);
+  it("⑤ jetons de T1 seulement ; l'or des liens est l'or du TEXTE ; graisse jamais au-delà du titre", () => {
+    const vars = [...new Set(OHNE_KOMMENTAR.match(/var\(--[a-z0-9-]+/g).map((v) => v.slice(4)))];
+    expect(vars.filter((v) => !v.startsWith("--tp-"))).toEqual([]);
+    const basis = fs.readFileSync(new URL("../basis.css", import.meta.url), "utf8");
+    for (const v of vars) expect(basis, v).toContain(v + ":");
+    expect(OHNE_KOMMENTAR).not.toMatch(/var\(--tp-gold\)/);
+    expect(OHNE_KOMMENTAR).not.toMatch(/font-weight:\s*[7-9]00|font-weight:\s*650/);
+    expect(OHNE_KOMMENTAR).not.toMatch(/#[0-9a-f]{3,8}\b/i);
   });
 });
