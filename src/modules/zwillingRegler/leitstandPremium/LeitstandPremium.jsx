@@ -24,7 +24,7 @@ import { Zp, ZpStatus, ZpAktion } from "../premium/Teile.jsx";
 import { NF, std, anteil } from "../premium/zahlen.js";
 import { hotfixAnzeigeAn, satzEnde, zrHotfix, zeitraumHotfix, vorwocheZu, vorwocheSatz } from "../../../lib/hotfixAnzeige1214.js"; import { LEITSTAND_CSS } from "./stil.js";   // HOTFIX 14.12 ④
 import { leitstandRechnen, heldSatz } from "./modell.js";
-import { q6An } from "../q6/schalter.js"; import { lesbarAn, basisText, kwText, beauftragtQuelle } from "../../../lib/hotfixLesbar1215.js"; import { gewichtBasis } from "./lesbarHf1215.js";   // HOTFIX 15.12 hotfix:lesbar_1215 (AUS : rien)
+import { q6An } from "../q6/schalter.js"; import { lesbarAn, basisText, kwText, beauftragtQuelle } from "../../../lib/hotfixLesbar1215.js"; import { gewichtBasis } from "./lesbarHf1215.js"; import EntlastenFalte from "../../../components/EntlastenFalte.jsx"; import { leitstandDetailKurz } from "../../../lib/hotfixEntlasten1215.js";   // HOTFIX 15.12 hotfix:lesbar_1215 (AUS : rien)
 import { faktenPrognose } from "../q6/prognose.js"; import { leitstandSchnellAn } from "../leitstand/schnell.js"; /* HOTFIX 14.12 hotfix:leitstand_schnell_1214 (AUS : rien) */
 import { FaktenPrognoseKarte } from "../q6/FaktenPrognose.jsx";
 import { BilanzSchluss } from "../q1Konzept/BilanzSchluss.jsx";   // Q1 #33
@@ -140,7 +140,7 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
       <ul className="zpl-zahlen zls-kacheln" aria-label={tt("Zustand")}>
         {kacheln.map((k) => hfTexteAn() ? <Kennzahl key={k.key} anker={k.key} {...kachelWorte(k)} ton={k.wert == null && hotfixAnzeigeAn() ? null : k.ton === "gefahr" ? "gefahr" : k.ton === "ok" ? "ok" : null} ziel={kachelZiel(k, { kette, aus, bedOffen, onGehZu, oeffnen: setOffen })} /> : <Kennzahl key={k.key} anker={k.key} label={k.titel} ton={k.wert == null && hotfixAnzeigeAn() ? null : k.ton === "gefahr" ? "gefahr" : k.ton === "ok" ? "ok" : null}
           wert={k.wert == null ? (hotfixAnzeigeAn() ? "—" : tt("nicht gemessen")) : k.einheit ? std(k.wert) : tt(k.wert)} fuss={tt(k.wert == null && hotfixAnzeigeAn() ? "nicht gemessen" : k.unter)} />)}
-      </ul>
+      </ul><EntlastenFalte id="leitstand.detail" titel={tt("Leitstand im Detail")} kurz={leitstandDetailKurz({ ausnahmen: aus.length, blockaden: bedOffen.length, woche: kwText(r.fenster ? r.fenster.montag : null) })}>{/* hotfix:entlasten_1215 : sous la Kette et les tuiles, le reste replié sur une ligne (AUS : rien) */}
 
       {r.bilanz ? <BilanzSchluss bilanz={r.bilanz} /> : null}{/* Q1 #33 (zwilling:q1_konzept_1213) — AUS : rien */}{r.bilanz ? <RegelSchleife kette={kette} aus={aus} onGehZu={onGehZu} jetzt={jetzt} /> : null}{/* Q1 #3 : la boucle agit jusqu'à écart 0 — AUS : rien */}
       {q6An() ? <FaktenPrognoseKarte fp={schnell ? fpMemo : faktenPrognose(daten, faelle, heute)} option={option} onGehZu={onGehZu} /> : null}{/* Q6 (16.4 / 16.6) : du fait à la prévision — AUS : rien */}
@@ -229,7 +229,7 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
           </section>
         </div>
       </div>{ketteResteAn() ? <KetteResteKarte onGehZu={hfTexteAn() ? onGehZu : undefined} daten={daten} faelle={faelle} heute={heute} jetzt={jetzt} kette={kette} soll={soll} /> : null}{/* AUTO-LN #15 #26 #30 #54 #24 : AUS → rien */}
-    {leitstandResteAn() ? <PremiumSeite onGehZu={hfTexteAn() ? onGehZu : undefined} daten={daten} heute={heute} von={r.fenster ? r.fenster.montag : ""} wahr={!!daten.wahr} jetzt={jetzt} /> : null}</Huelle>
+    {leitstandResteAn() ? <PremiumSeite onGehZu={hfTexteAn() ? onGehZu : undefined} daten={daten} heute={heute} von={r.fenster ? r.fenster.montag : ""} wahr={!!daten.wahr} jetzt={jetzt} /> : null}</EntlastenFalte></Huelle>
   );
 }
 import { RegelSchleife } from "../q1Konzept/RegelSchleife.jsx"; import { ketteResteAn } from "../ketteReste1214/schalter.js"; import KetteResteKarte, { WirkungZeilen } from "../ketteReste1214/KetteResteKarte.jsx";   // Q1 #3 (zwilling:q1_konzept_1213) · AUTO-LN groupe 2 (14.12, concept:leitstand_kette_reste_1214)

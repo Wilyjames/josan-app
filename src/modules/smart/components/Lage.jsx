@@ -412,7 +412,7 @@ export default function Lage({
   const ma = lageMorgenAbend(drole, l, { jetzt: jetzt ? String(jetzt) : zeit.toISOString() });   // SMART CH11 : null quand smart.morgen_abend est AUS
   return (
     <section className="lage start-seite sx" data-anker="lage.schirm">
-      {enteteVueAn("lage") ? null : <><header className="lage-kopf sx-kopf" data-anker="lage.kopf">
+      {enteteVueAn("lage") ? <EntlastenGruss name={vn} jetzt={zeit} /> : <><header className="lage-kopf sx-kopf" data-anker="lage.kopf">
         <div className="sx-kopf-text">
           <p className="sx-wo" data-anker="start.datum">
             <StartIcon name={nachts ? "mond" : "sonne"} groesse={16} />
@@ -432,8 +432,8 @@ export default function Lage({
       {(drole === "chefin" || drole === "master") && leitstandAn() ? <Leitstand faelle={k && k.gelesen ? k.aufgaben : null} heute={berlinTag(zeit)} darf drole={drole} onGehZu={onGehZu} /> : stundenKetteAn() && (drole === "chefin" || drole === "master") ? <StundenKette faelle={k && k.gelesen ? k.aufgaben : null} heute={berlinTag(zeit)} darf onGehZu={onGehZu} /> : null}{/* Z1 étape 3 (13.12) : clé zwilling:stundenkette_1213 — la chaîne de l'heure en tête du Leitstand (AUS : rien) ; zwilling:leitstand_voll_1213 AN : le Leitstand complet à sa place */}
       {/* 06.11.2026, hotfix Proprietaire : pas de rappel des notifications sur l'accueil de la Dispo (ni invitation, ni QR « aufs Handy ») */}
       {null}
-      {leitstandAn() ? <ProfilZieleVoll drole={drole} kompass={k} onGehZu={onGehZu} heute={berlinTag(zeit)} regelkreisLesen={l.regelkreisLesen || null} /> : regelkreisAn() ? <ProfilRegelkreis drole={drole} kompass={k} lesen={l.regelkreisLesen || null} onGehZu={onGehZu} /> : null}{/* Z1 étape 4 (13.12) : zwilling:profil_regelkreis_1213 — AUS : rien ; zwilling:leitstand_voll_1213 AN : les objectifs du ch. 11 complets */}
-      {raccord7An() ? <ZwillingAccueil drole={drole} kompass={k} onGehZu={onGehZu} /> : null}{/* Z1 raccordement 7 (13.12) : zwilling:raccord_7_1213 — Lage et Mein Zwilling, un seul accueil — AUS : rien */}
+      <EntlastenGruppe><EntlastenFalte id="lage.regelkreis" titel={tt("Mein Regelkreis")}>{leitstandAn() ? <ProfilZieleVoll drole={drole} kompass={k} onGehZu={onGehZu} heute={berlinTag(zeit)} regelkreisLesen={l.regelkreisLesen || null} /> : regelkreisAn() ? <ProfilRegelkreis drole={drole} kompass={k} lesen={l.regelkreisLesen || null} onGehZu={onGehZu} /> : null}</EntlastenFalte>{/* Z1 étape 4 (13.12) : zwilling:profil_regelkreis_1213 — AUS : rien ; zwilling:leitstand_voll_1213 AN : les objectifs du ch. 11 complets */}
+      <EntlastenFalte id="lage.mein-zwilling" titel={tt("Mein Zwilling")}>{raccord7An() ? <ZwillingAccueil drole={drole} kompass={k} onGehZu={onGehZu} /> : null}</EntlastenFalte></EntlastenGruppe>{/* Z1 raccordement 7 (13.12) : zwilling:raccord_7_1213 — Lage et Mein Zwilling, un seul accueil — AUS : rien */}
       {ma || (Array.isArray(warnungen) && warnungen.length) ? <MorgenAbend ma={ma} onGehZu={onGehZu} warnungen={Array.isArray(warnungen) ? warnungen : []} /> : null}
 
       {(heute || zeilen.length) ? (
@@ -497,18 +497,18 @@ export default function Lage({
         </details>
       </section>
 
-      <AblaufKontrolle />{/* Z1 étape 6 : zwilling:ablauf_kontrolle_1213 — AUS : null */}
-      <Vorausblick quellen={vorausblick} />{/* Z1 étape 6 : Vorausblick, même clé — AUS ou sans sources : null */}
+      <EntlastenGruppe><EntlastenFalte id="lage.ablauf-kontrolle" titel={tt("Ablauf-Kontrolle")}><AblaufKontrolle /></EntlastenFalte>{/* Z1 étape 6 : zwilling:ablauf_kontrolle_1213 — AUS : null */}
+      <EntlastenFalte id="lage.vorausblick" titel={tt("Die nächsten 4 Wochen")}><Vorausblick quellen={vorausblick} /></EntlastenFalte>{/* Z1 étape 6 : Vorausblick, même clé — AUS ou sans sources : null */}
 
-      {l.ketten ? <LageKetten ketten={l.ketten} onGehZu={onGehZu}
-        ziel={((l.dimensionen || []).find((d) => d.id === "kette") || {}).ziel || null} /> : null}
-      {"fristKetten" in l ? <ErneuerungVorschlaege vorschlaege={l.fristKetten} drole={drole} von={name || null} /> : null}
+      <EntlastenFalte id="lage.ketten" titel={tt("Ketten")}>{l.ketten ? <LageKetten ketten={l.ketten} onGehZu={onGehZu}
+        ziel={((l.dimensionen || []).find((d) => d.id === "kette") || {}).ziel || null} /> : null}</EntlastenFalte>
+      <EntlastenFalte id="lage.fristketten" titel={tt("Fristen, die eine Kette brauchen")}>{"fristKetten" in l ? <ErneuerungVorschlaege vorschlaege={l.fristKetten} drole={drole} von={name || null} /> : null}</EntlastenFalte>
 
-      <LageZiele drole={drole} onGehZu={onGehZu} />
+      <EntlastenFalte id="lage.ziele" titel={tt("Ziele")}><LageZiele drole={drole} onGehZu={onGehZu} /></EntlastenFalte>
 
-      <RelaisKarte r={relais} />
+      <EntlastenFalte id="lage.relais" titel={tt("Wartet auf dich")}><RelaisKarte r={relais} /></EntlastenFalte>
 
-      {r36An() ? <RadarKurzKarte r={radar} recht={radarRecht(drole)} onGehZu={radarOeffnenErlaubt(drole) ? onGehZu : null} /> : <RadarKarte r={radar} onGehZu={radarOeffnenErlaubt(drole) ? onGehZu : null} />}
+      <EntlastenFalte id="lage.radar" titel={tt("Compliance-Radar")}>{r36An() ? <RadarKurzKarte r={radar} recht={radarRecht(drole)} onGehZu={radarOeffnenErlaubt(drole) ? onGehZu : null} /> : <RadarKarte r={radar} onGehZu={radarOeffnenErlaubt(drole) ? onGehZu : null} />}</EntlastenFalte></EntlastenGruppe>
 
       {/* MEHR : Vorschau, Dossiers, Dimensionen, Bilanz und Aufträge an Josan —
           unverändert, nur nicht mehr die erste Wand der Seite. */}
@@ -596,5 +596,5 @@ export function radarOeffnenErlaubt(drole, karte = null) {
 // M3 c3ox (29.11) : un instant SANS fuseau se lit en UTC (on ajoute « Z »), comme `instantTag` (kraftstoff/belegStellvertretend.js) ; un jour seul, une Date et un illisible passent tels quels.
 function c3oxUtc(x) { if (x instanceof Date) return x; const s = String(x == null ? "" : x).trim(); return /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?$/.test(s) ? s + "Z" : s; }
 import { lageSichtErlaubt } from "../lageTuer.js";   // audit modC 08.12 : import en bas (les lignes du haut sont citées par numéro)
-import ZwillingAccueil from "../../zwillingRegler/raccord7/ZwillingAccueil.jsx"; import { raccord7An } from "../../zwillingRegler/raccord7/schalter.js";   // Z1 raccordement 7 (13.12) : import en bas (les lignes du haut sont citées par numéro)
+import ZwillingAccueil from "../../zwillingRegler/raccord7/ZwillingAccueil.jsx"; import { raccord7An } from "../../zwillingRegler/raccord7/schalter.js"; import EntlastenFalte, { EntlastenGruppe, EntlastenGruss } from "../../../components/EntlastenFalte.jsx";   // Z1 raccordement 7 (13.12) : import en bas (les lignes du haut sont citées par numéro)
 import Leitstand from "../../zwillingRegler/leitstand/Leitstand.jsx"; import ProfilZieleVoll from "../../zwillingRegler/leitstand/ProfilZieleVoll.jsx"; import { leitstandAn } from "../../zwillingRegler/leitstand/schalter.js";   // Z1 corrections après l'audit (13.12) : clé zwilling:leitstand_voll_1213 (AUS : la Lage d'hier) — import en bas

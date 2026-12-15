@@ -7,7 +7,7 @@
 //  AUS : Kennzahl rend la tuile d'hier (ce fichier n'est pas appelé). Jetons --tbd-* seulement ; ni px (sauf 1px).
 //  Liste avant → après et « Klick → Ziel » : travail/HF-TEXTE/tuiles-1214.md.
 // ============================================================
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { faltenOeffnenFuer } from "../../../lib/hotfixEntlasten1215.js";
 import { GLIED_VIEW } from "../q1Konzept/regelschleife.js";
 import { stundenKlar } from "../leitstandPremium/lageHf1214.js";
 import { KACHEL_CSS, KachelKnopf, ZeilenKnopf, zuSelektor, cockpitZiel, CockpitZahl } from "./kachelKnopf1214.jsx";
@@ -34,7 +34,7 @@ export function kachelWorte(k) {
 
 /** Va à une carte de la même page (son data-anker) et la met en vue. */
 const zurKarte = (anker, vorher = null) => () => {
-  if (vorher) vorher();
+  if (vorher) vorher(); faltenOeffnenFuer(anker);   // hotfix:entlasten_1215 : un bloc replié qui porte l'ancre s'ouvre d'abord (AUS : registre vide, rien)
   if (typeof document === "undefined") return;
   const el = document.querySelector(`[data-anker="${anker}"]`);
   if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" });
