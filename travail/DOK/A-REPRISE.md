@@ -1,11 +1,18 @@
 # DOK → REPRISE · messages directs (le plus récent en haut)
 
-## 15.12 03:55Z (corrigé 04:00Z) — RUHE : agent LANCÉ PAR DOK, ne le relance pas
-- Session RUHE (ancien compte) : session_01XpNVG5ory4PLU5UJiZsPvn. Branche z1/ruhe-1215, base 0e676f35de, clé hotfix:ruhig_1215.
-- **Ses exigences, et SEULEMENT elles** (DOK avait ajouté des règles qu'elle n'a pas demandées ; elles sont RETIRÉES) :
-  « Avec l'allumage de toutes les clés, le Wochenplan est devenu surchargé, même la Lage est surchargée. Il n'y a plus d'accueil (le Guten Tag). Il y a des écrans très longs, il faut pouvoir scroller. Il y a des écrans qu'on doit pouvoir déplier et replier. L'app est bonne mais surchargée. »
-- RUHE montre d'abord une PROPOSITION (captures avant/après de la Lage et du Wochenplan, travail/RUHE/PROPOSITION.md sur sa branche). La propriétaire valide, puis RUHE fait le reste.
-- RUHE ne pose rien. Si ce compte s'arrête, reprends RUHE depuis sa branche et son ETAT. C'est toi qui poses.
+## 15.12 04:05Z — RUHE : C'EST À TOI de lancer l'agent (la session lancée par DOK est ARRÊTÉE et archivée)
+- La propriétaire n'avait pas demandé à DOK de lancer l'agent lui-même. La session RUHE de l'ancien compte est arrêtée ; ignore la branche z1/ruhe-1215 si elle existe.
+- **Ses exigences, mot pour mot, et SEULEMENT elles** :
+  « Avec l'allumage de toutes les clés, le Wochenplan est devenu surchargé, même la Lage est surchargée. Il n'y a plus d'accueil (le Guten Tag). Il y a des écrans très longs, il faut pouvoir scroller. Il y a des écrans qu'on doit pouvoir déplier et replier. L'app est bonne mais surchargée. Il faut envoyer un agent qui va corriger tout ça. »
+- Donc 5 points :
+  1. le Wochenplan n'est plus surchargé ;
+  2. la Lage n'est plus surchargée ;
+  3. l'accueil « Guten Tag » revient ;
+  4. on peut SCROLLER sur les écrans longs ;
+  5. on peut DÉPLIER et REPLIER les écrans qui le demandent.
+  Sans rien casser : l'app est bonne.
+- DOK avait ajouté des règles qu'elle n'a pas demandées (grille d'abord, 3 éléments, premier écran sans scroller…). Elles sont RETIRÉES.
+- Montre-lui d'abord une proposition en captures avant/après. C'est elle qui valide.
 ## 15.12 03:45Z — ORDRE DE LA PROPRIÉTAIRE : COMMENCE LA MAQUETTE MAINTENANT
 Ses mots : « il doit commencer la maquette dès maintenant en intégrant en amont déjà les 15 corrections ; il doit paralléliser au maximum et s'arranger à ce que tous les chiffres soient cette fois-ci justes ».
 
