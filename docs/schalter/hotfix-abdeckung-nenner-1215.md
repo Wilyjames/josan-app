@@ -34,6 +34,10 @@ dans les deux présentations ; le nombre de blocs en défaut dit à part.
   (sans déficit : « Personen verfügbar · Bedarf n Posten ») ; le chiffre fort « −2 · Posten fehlen · KW 51 » (au lieu
   de « größte Lücke »).
 
+Le verbe s'accorde au nombre (Z-VO2-01, branche reprise/k713b-1215) : « 1 · Posten fehlt », « 2 · Posten fehlen »,
+dans la Machbarkeit, la Deckung (« −1 · Posten fehlt · Bedarf 2 · SI ») et le chiffre fort (`fehlenWort`,
+VorausblickPremium l.31). Valeur d'or de Z-VO2-01 à reprendre : « 1 · Posten fehlt · 2 offen · in 1 Block ».
+
 Registre Z (/home/user/outils-reprise/zahlen, REGISTER-1215) : Z-VO2-02 et Z-VO2-03 (or « 2 Posten fehlen · 3 offen »),
 écarts E4 (Machbarkeit 1 puis 2 contre Deckung −2) et E5 (la Deckung sans unité) — passent clé AN. La carte « train »
 du banc wartet-auf-korrektur doit porter la clé une fois posée.

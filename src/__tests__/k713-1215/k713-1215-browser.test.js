@@ -2,7 +2,7 @@
 //  REPRISE K7/13 (15.12.2026) — corrections 7 et 13 dans Chromium (scène browser/k713.jsx), en Inter, sous la vraie
 //  feuille de l'app et la carte de prod. 390 et 1440, clair et sombre, AUS et AN :
 //   · la Lage (monde R51) : AUS « … erreichen 280,5 Std. das Ende der Kette nicht » ; AN « 69 Std. zu prüfen », la base,
-//     la semaine, aucun « Verlust » ;
+//     la semaine, aucun « Verlust » ; « zu prüfen » ne nomme que 69, l'écart au Soll dit sa base (E7) ;
 //   · le Vorausblick (monde R39, trois Kästen 1 × SI) : AUS « 2 · Lücken · 3 offen » ; AN « 2 · Posten fehlen · 3 offen
 //     · in 2 Blöcken », comme la Deckung (−2) ;
 //   · aucun défilement horizontal ; la police est Inter.
@@ -46,6 +46,8 @@ describe("corrections 7 et 13 · Chromium", () => {
         const t = (await page.locator(".content").innerText()).replace(/\s+/g, " ");
         if (s === "lage" && an) {
           expect(t, m).toContain("69 Std. zu prüfen.");
+          expect([...new Set([...t.matchAll(/(\d[\d.,]*) (?:Std\.|Stunden) zu prüfen|zu prüfen (\d[\d.,]*)/g)].map((x) => x[1] || x[2]))], m).toEqual(["69"]);   // E7 : un seul « zu prüfen »
+          expect(t, m).toContain("69 Std. unter dem Soll von „Bestätigt“");
           expect(t, m).toContain("211,5 von 280,5 Std. bestätigt (75,4 %) · KW 51.");
           expect(t.replace("Nichts davon gilt als endgültig verloren.", ""), m).not.toMatch(/Verlust|verloren|Verloren/);
         }

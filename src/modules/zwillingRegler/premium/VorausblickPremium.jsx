@@ -12,7 +12,7 @@ import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { NICHT_GEMESSEN, ZU_WENIG_VERLAUF } from "../etape6/vorausblick.js";
 import { abwesenheitKacheln, ABW_HINWEIS } from "../q2/abwesenheitPrognose.js";   // Z1 · Q2 (13.12) : d.abwesenheit n'existe que clé zwilling:q2_konzept_1213 AN
-import { Zp, ZpKarte, ZpKopf, ZpZahlen, ZpZahl, ZpAbschnitt, ZpListe, ZpZeile, ZpStatus, ZpLeer, ZpFehler, ZpAktion } from "./Teile.jsx"; import { nennerAn, deckungFuss, DECKUNG_HELD } from "../../../lib/hotfixAbdeckungNenner1215.js";
+import { Zp, ZpKarte, ZpKopf, ZpZahlen, ZpZahl, ZpAbschnitt, ZpListe, ZpZeile, ZpStatus, ZpLeer, ZpFehler, ZpAktion } from "./Teile.jsx"; import { nennerAn, deckungFuss, fehlenWort } from "../../../lib/hotfixAbdeckungNenner1215.js";
 
 const ZEIGEN = 4;
 const QUELLE_TEXT = Object.freeze({ weeks: "Wochenplan", maDokumente: "Dokumente", qualis: "Nachweise", antraege: "Anträge",
@@ -28,7 +28,7 @@ export default function VorausblickPremium({ d }) {
   const fehlend = ab && Array.isArray(ab.fehlend) ? ab.fehlend : [];
   const schlimmste = wochen.reduce((m, w) => (w.defizit > 0 && (!m || w.defizit > m.defizit) ? w : m), null);
   const held = !gemessen ? null
-    : schlimmste ? { wert: `−${schlimmste.defizit}`, label: `${tt(nennerAn() ? DECKUNG_HELD : "größte Lücke")} · ${tt("KW")} ${schlimmste.kw}`, ton: "gefahr" }
+    : schlimmste ? { wert: `−${schlimmste.defizit}`, label: `${tt(nennerAn() ? fehlenWort(schlimmste.defizit) : "größte Lücke")} · ${tt("KW")} ${schlimmste.kw}`, ton: "gefahr" }
     : wochen.length && !fehlend.length ? { wert: "✓", label: tt("alle Wochen gedeckt"), ton: "ok" }
     : wochen.length ? { wert: tt("keine"), label: tt("Lücke, soweit gemessen"), ton: "warn" } : null;
   const treffer = ap && ap.stand !== NICHT_GEMESSEN ? ap.treffer : [];

@@ -9,10 +9,13 @@
 //   · le héros : « 69 Std. zu prüfen » = beauftragt − le dernier maillon MESURÉ (ni estimé, ni absent) ; sa base et sa
 //     semaine : « 211,5 von 280,5 Std. bestätigt (75,4 %) · KW 51 » ; la suite dite telle qu'elle est (« geschätzt »,
 //     « nicht gemessen ») ; « Nichts davon gilt als endgültig verloren. » ;
-//   · chaque passage : « 69 Std. zu prüfen », une suite estimée « ≈ 211,5 Std. zu prüfen · geschätzt » ;
-//   · les mots « Verlust », « Verloren » de la Lage deviennent « zu prüfen » ; le signe « − » d'une perte tombe ;
+//   · « zu prüfen » ne nomme QUE cette grandeur (le héros et la tuile « Stunden zu prüfen ») — E7 du registre Z ;
+//   · chaque passage : « 69 Std. weniger », une suite estimée « ≈ 211,5 Std. weniger · geschätzt » ; le goulot sous son
+//     Soll : « 107,2 Std. unter dem Soll von „Durchgeführt“ » ; le Gewicht : « 107,2 Std. weniger von „Geplant“ bis
+//     „Durchgeführt“ » — chaque nombre dit sa base en mots ;
+//   · les mots « Verlust », « Verloren » de la Lage deviennent « weniger » ; le signe « − » d'une perte tombe ;
 //   · les tuiles du MODÈLE (leitstandRechnen › kacheln, lues aussi par le registre Z, Z-MON-04) : « Stunden zu prüfen »,
-//     « 69 Std. zu prüfen » (au lieu de « Lücke der Woche » et « 69 Std. unter Soll »).
+//     et « Hier hängt es gerade » avec sa base (au lieu de « Lücke der Woche » et « 69 Std. unter Soll »).
 //  Formes et couleurs : celles d'aujourd'hui. AUS (absente, « aus », autre valeur, carte illisible) : les mots d'aujourd'hui,
 //  à l'octet. Pur : aucun React, aucun DOM ; ne lève jamais.
 // ============================================================
@@ -35,16 +38,19 @@ const std = (x) => `${zahl(x)} Std.`;
 export const PARTIZIP = Object.freeze({ 2: "geplant", 3: "bestätigt", 4: "durchgeführt", 5: "nachgewiesen", 6: "freigegeben", 7: "in der Bilanz" });
 
 /** Les mots d'aujourd'hui → clé AN. Un mot absent de la liste reste le même. */
+//  « zu prüfen » ne nomme qu'UNE grandeur à l'écran (E7 du registre Z) : les heures pas encore arrivées au dernier maillon
+//  mesuré (héros, tuile). Ce qu'un passage perd par rapport au maillon d'avant se dit « weniger » ; l'écart au Soll
+//  « unter dem Soll von „…“ ». Chaque nombre dit sa base en mots.
 const WOERTER = Object.freeze({
-  "Verlust je Projekt": "Zu prüfen je Projekt",
-  "Verlust je Profil": "Zu prüfen je Profil",
-  "Verlust je Ursache": "Zu prüfen je Ursache",
-  "Kein Verlust an diesem Glied.": "Hier ist nichts zu prüfen.",
+  "Verlust je Projekt": "Weniger je Projekt",
+  "Verlust je Profil": "Weniger je Profil",
+  "Verlust je Ursache": "Weniger je Ursache",
+  "Kein Verlust an diesem Glied.": "Hier kommen alle Stunden an.",
   "Kein Glied verliert Stunden.": "Nichts zu prüfen.",
-  "Verlust": "zu prüfen",
-  "Verloren": "Zu prüfen",
-  "Verlorene Schichten": "Schichten zu prüfen",
-  "ohne Verlust": "nichts zu prüfen",
+  "Verlust": "weniger",
+  "Verloren": "Weniger als im Schritt davor",
+  "Verlorene Schichten": "Schichten mit weniger Stunden",
+  "ohne Verlust": "alle angekommen",
   "− ": null,
 });
 
@@ -54,15 +60,36 @@ export function pw(t) {
   return Object.prototype.hasOwnProperty.call(WOERTER, t) ? WOERTER[t] : t;
 }
 
-/** La perte d'un passage, dite à vérifier : « 69 Std. zu prüfen », estimée « ≈ 211,5 Std. zu prüfen · geschätzt ». */
-export function verlustText(g, fmt = std) {
+/**
+ * Ce qu'un passage a de moins que le maillon d'avant, jamais dit perdu : « 69 Std. weniger », estimé « ≈ 211,5 Std.
+ * weniger · geschätzt » ; `vorher` (le maillon d'avant) : la base en mots, « 69 Std. weniger als „Geplant“ ».
+ */
+export function verlustText(g, fmt = std, vorher = null) {
   try {
-    if (!g || !(g.verlust > 0)) return "nichts zu prüfen";
-    return `${g.geschaetzt ? "≈ " : ""}${fmt(g.verlust)} zu prüfen${g.geschaetzt ? " · geschätzt" : ""}`;
+    if (!g || !(g.verlust > 0)) return "alle angekommen";
+    return `${g.geschaetzt ? "≈ " : ""}${fmt(g.verlust)} weniger${vorher && vorher.label ? ` als „${vorher.label}“` : ""}${g.geschaetzt ? " · geschätzt" : ""}`;
   } catch { return ""; }
 }
 
-/** Le pied d'un passage (maillon n° 2 à 7) : la part à vérifier, puis ce qui n'est pas encore saisi. */
+/** L'écart au Soll du goulot, sa base en mots : « 107,2 Std. unter dem Soll von „Durchgeführt“ ». */
+export function unterSollText(stunden, label, fmt = std) {
+  try { return `${fmt(stunden)} unter dem Soll von „${label}“`; } catch { return ""; }
+}
+
+/**
+ * Le pied d'un profil dans « Gewicht der Profile », clé AN : ses heures en moins, de quel maillon à quel maillon
+ * (« 107,2 Std. weniger von „Geplant“ bis „Durchgeführt“ »), l'estimation dite.
+ */
+export function gewichtText(p, kette, fmt = std) {
+  try {
+    const gl = kette && Array.isArray(kette.glieder) ? kette.glieder : [];
+    const nrs = Array.isArray(p.glieder) ? p.glieder.filter((n) => n > 1) : [];
+    const von = nrs.length ? gl[Math.min(...nrs) - 2] : null, bis = nrs.length ? gl[Math.max(...nrs) - 1] : null;
+    return `${fmt(p.verlust_h)} weniger${von && bis ? ` von „${von.label}“ bis „${bis.label}“` : ""}${p.geschaetzt ? " (geschätzt)" : ""}`;
+  } catch { return ""; }
+}
+
+/** Le pied d'un passage (maillon n° 2 à 7) : ce qu'il a de moins, puis ce qui n'est pas encore saisi. */
 export function passageText(g, fmt = std) {
   try {
     if (!g || !g.gemessen) return "";
@@ -120,15 +147,24 @@ export function heldPruefen(kette, { kw = "" } = {}) {
 
 /**
  * Les tuiles du Leitstand (zustandKacheln), clé AN, avec le héros `ph` : « Lücke der Woche » (la chaîne entière, estimée
- * comprise) devient « Stunden zu prüfen » (le chiffre du héros, sa base, sa semaine) ; « Std. verloren » : « Std. zu prüfen ».
+ * comprise) devient « Stunden zu prüfen » (le chiffre du héros, sa base, sa semaine) ; « Hier hängt es gerade » dit sa
+ * base : « 107,2 Std. unter dem Soll von „Durchgeführt“ » ou « 69 Std. weniger als „Geplant“ » (E7 : un seul « zu prüfen »).
  */
-export function pruefenKacheln(kacheln, ph) {
+export function pruefenKacheln(kacheln, ph, kette = null) {
   try {
     if (!Array.isArray(kacheln) || !ph) return kacheln;
     return kacheln.map((k) => (k && k.key === "luecke" && k.wert != null
       ? { ...k, titel: "Stunden zu prüfen", wert: ph.zuPruefen, einheit: "h", ton: ph.zuPruefen > 0 ? "gefahr" : "ok", unter: ph.fuss, pruefen: true }
-      : k && k.key === "engpass" && typeof k.unter === "string" ? { ...k, unter: k.unter.replace(" Std. verloren", " Std. zu prüfen").replace(" Std. unter Soll", " Std. zu prüfen") } : k));
+      : k && k.key === "engpass" && typeof k.unter === "string" ? { ...k, unter: engpassUnter(k, kette) } : k));
   } catch { return kacheln; }
+}
+
+/** Le pied de « Hier hängt es gerade », sa base en mots : sous le Soll du goulot, ou en moins que le maillon d'avant. */
+function engpassUnter(k, kette) {
+  const gl = kette && Array.isArray(kette.glieder) ? kette.glieder : [];
+  const i = gl.findIndex((g) => g && g.label === k.wert);
+  const vorher = i > 0 ? gl[i - 1] : null;
+  return k.unter.replace(/ Std\. unter Soll$/, ` Std. unter dem Soll von „${k.wert}“`).replace(/ Std\. verloren$/, ` Std. weniger${vorher ? ` als „${vorher.label}“` : ""}`);
 }
 
 /**
@@ -138,6 +174,6 @@ export function pruefenKacheln(kacheln, ph) {
 export function pruefenKachelnModell(kacheln, kette, fenster = null) {
   try {
     if (!pruefenAn()) return kacheln;
-    return pruefenKacheln(kacheln, heldPruefen(kette, { kw: kwText(fenster && fenster.montag ? fenster.montag : null) }));
+    return pruefenKacheln(kacheln, heldPruefen(kette, { kw: kwText(fenster && fenster.montag ? fenster.montag : null) }), kette);
   } catch { return kacheln; }
 }

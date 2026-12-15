@@ -6,11 +6,13 @@
 //   · hotfix:pruefen_statt_verlust_1215 — la Lage dit « 69 Std. zu prüfen », jamais une perte définitive ; base et semaine.
 //   ① R39 AN : un Kasten 3 × SI contre trois Kästen 1 × SI, une seule personne SI : « 2 Posten fehlen » des deux côtés
 //      (Machbarkeit et Deckung −2), 1 bloc contre 2 ; correctif de couverture (hotfix:abdeckung_1214) AN et AUS ; personne
-//      à confirmer ; poste d'hier ; sans machbarkeit_paar ; les contrôles du registre Z (Z-VO2-02/03, E4, E5) ;
+//      à confirmer ; poste d'hier ; sans machbarkeit_paar ; les contrôles du registre Z (Z-VO2-02/03, E4, E5) ; le
+//      singulier « 1 · Posten fehlt » (Z-VO2-01, 1 et 2) ;
 //   ② R39 AUS (absente / « aus » / « AN » / vide) : HTML et données du Vorausblick identiques à la base 2cfbe7e8a3 ;
 //   ③ R51 AN : le héros, la frise, les tuiles, le détail — 69 Std. zu prüfen, 211,5 von 280,5 Std. bestätigt (75,4 %),
 //      KW 51 ; ni « Verlust », ni « verloren », ni « − 69 » ; la chaîne elle-même inchangée ; les tuiles du MODÈLE
-//      (leitstandRechnen) disent « 69 Std. zu prüfen » (Z-MON-04) ;
+//      (leitstandRechnen) disent « Stunden zu prüfen 69 » (Z-MON-04) ; « zu prüfen » ne nomme que 69 (E7) : l'écart au Soll,
+//      les passages et le Gewicht disent leur base en mots ; ⑦ le monde W1L du registre Z (563,2 / 107,2) ;
 //   ④ R51 AUS : la Lage identique à la base 2cfbe7e8a3, fermée et maillons 3 / 4 ouverts, frise AN et AUS, lesbar AN ;
 //   ⑤ les modules purs ne lèvent jamais ; carte illisible = AUS ;
 //   ⑥ fichiers : lignes complétées, aucune ajoutée ; imports jamais derrière un « // » ; ni px (sauf 1px), ni #000, ni
@@ -128,6 +130,27 @@ describe("① R39 · clé AN : la Machbarkeit compte comme la Deckung", () => {
     }
   });
 
+  it("Z-VO2-01 : le verbe s'accorde — « 1 · Posten fehlt » (2 postes, une personne), « 2 · Posten fehlen » ; la Deckung et le chiffre fort aussi", async () => {
+    // Or : 2 postes SI le 16.12. (un Kasten 2 × SI, ou deux Kästen 1 × SI), une seule personne SI sûre → 2 − 1 = 1 Posten.
+    const { fehlenWort } = await nenner();
+    expect([0, 1, 2, 3].map(fehlenWort)).toEqual(["Posten fehlen", "Posten fehlt", "Posten fehlen", "Posten fehlen"]);
+    const zwei = { einKasten: () => [W.r39Kasten("Baustelle Ost (erfunden)", 2, "06:00-14:00", ["100 SI", "100 SI"])],
+      zweiKaesten: () => ["Baustelle Ost (erfunden)", "Baustelle West (erfunden)"].map((t) => W.r39Kasten(t, 2, "06:00-14:00", ["100 SI"])) };
+    for (const [name, bloecke] of [["einKasten", 1], ["zweiKaesten", 1]]) {
+      const { d, html } = await voraus({ ...W.PROD, [PAAR]: "an", [NENNER]: "an" }, zwei[name]());
+      const { machbarkeitKachel } = await import("../../modules/zwillingRegler/q3/vorausO2.js");
+      expect([kw51(d).bedarf, kw51(d).defizit], name).toEqual([2, 1]);
+      expect(machbarkeitKachel(d.o2.machbarkeit.wochen[0]), name).toEqual({ wert: "1", fuss: `Posten fehlt · 2 offen · ${bloeckeText(bloecke)}`, ton: "gefahr" });
+      const t = text(html);
+      expect(t, name).toContain("−1 Posten fehlt · KW 51");
+      expect(t, name).toContain("Deckung je KW KW 51 −1 Posten fehlt · Bedarf 2 · SI");
+      expect(t, name).toContain(`Machbarkeit je KW KW 51 1 Posten fehlt · 2 offen · ${bloeckeText(bloecke)}`);
+    }
+    // et 2 : le pluriel (le monde R39, trois postes)
+    const drei = await voraus({ ...W.PROD, [PAAR]: "an", [NENNER]: "an" }, W.R39_DARSTELLUNG.einKasten());
+    expect(text(drei.html)).toContain("Machbarkeit je KW KW 51 2 Posten fehlen · 3 offen · in 1 Block");
+  });
+
   it("la personne seulement « zu bestätigen » (Verfügbarkeit sans réponse) : −3 des deux côtés, dont 1 tenu à confirmer", async () => {
     // Or : aucune personne sûre → 3 Posten sans personne sûre ; la personne à confirmer en tient 1 → 2 sans personne du tout.
     for (const [name, bloecke] of [["einKasten", 1], ["dreiKaesten", 3]]) {
@@ -198,16 +221,22 @@ describe("③ R51 · clé AN : « 69 Std. zu prüfen », jamais une perte défin
       const m = `${nom} · ${offen}`;
       expect(t, m).toContain("69 Std. zu prüfen. Diese Woche, nur abgeschlossene Tage (bis gestern). 211,5 von 280,5 Std. bestätigt (75,4 %) · KW 51. Danach: „Durchgeführt“ geschätzt; „Nachgewiesen“, „Freigegeben“, „Bilanz“ nicht gemessen. Nichts davon gilt als endgültig verloren.");
       expect(t, m).toContain("75,4 % bestätigt 211,5 von 280,5 Std. bestätigt · KW 51 · Stand");
-      expect(t, m).toContain("69 Std. zu prüfen · Engpass");
-      expect(t, m).toContain("≈ 211,5 Std. zu prüfen · geschätzt");
+      expect(t, m).toMatch(nom === "kopfAus" ? /69 Std\. weniger als „Geplant“ · Engpass/ : /69 Std\. weniger · Engpass/);   // sans frise : la colonne nomme sa base
+      expect(t, m).toMatch(nom === "kopfAus" ? /≈ 211,5 Std\. weniger als „Bestätigt“ · geschätzt/ : /≈ 211,5 Std\. weniger · geschätzt/);
+      // E7 (registre Z) : « zu prüfen » ne nomme qu'une grandeur, 69 ; l'écart au Soll et le Gewicht disent leur base en mots
+      expect([...new Set([...t.matchAll(/(\d[\d.,]*) (?:Std\.|Stunden) zu prüfen|zu prüfen (\d[\d.,]*)/g)].map((x) => x[1] || x[2]))], m).toEqual(["69"]);
+      expect(t, m).toMatch(/Stunden zu prüfen 69 Stunden/);
+      expect(t, m).toContain("Hier hängt es gerade Bestätigung 69 Std. unter dem Soll von „Bestätigt“");
+      expect(t, m).toContain("Soll 280,5 Std. · 280,5 Std. weniger von „Beauftragt“ bis „Durchgeführt“ (geschätzt)");
+      if (nom !== "kopfAus") expect(t, m).toContain("Engpass: 3. Bestätigt · 69 Std. unter dem Soll von „Bestätigt“");
       expect(t, m).toContain("Stunden zu prüfen 69 Stunden 211,5 von 280,5 Std. bestätigt · KW 51");
       expect(t.replace("Nichts davon gilt als endgültig verloren.", ""), m).not.toMatch(/Verlust|verloren|Verloren|verliert/);
       expect(t, m).not.toMatch(/− (69|211,5|45|24|8|7,5|138) Std\.(?! unter Soll)/);
       expect(t, m).not.toMatch(/das Ende der Kette nicht|Fehlende Stunden diese Woche|0 % bis zum Ende der Kette/);
       if (offen === 3) {   // les annulations retrouvables : par chantier, sans signe de perte
-        expect(t, m).toContain("Zu prüfen je Projekt Bahnübergang km 8,4 (erfunden) 45 Std.");
+        expect(t, m).toContain("Weniger je Projekt Bahnübergang km 8,4 (erfunden) 45 Std.");
         expect(t, m).toContain("Weiche 3 · Ostbahnhof (erfunden) 24 Std.");
-        if (nom !== "kopfAus") expect(t, m).toContain("3. Bestätigt · 211,5 Std. · 69 Std. zu prüfen");   // l'en-tête du maillon ouvert de la frise (sans frise : la colonne, plus haut)
+        if (nom !== "kopfAus") expect(t, m).toContain("3. Bestätigt · 211,5 Std. · 69 Std. weniger");   // l'en-tête du maillon ouvert de la frise (sans frise : la colonne, plus haut)
       }
     }
   });
@@ -221,8 +250,10 @@ describe("③ R51 · clé AN : « 69 Std. zu prüfen », jamais une perte défin
     const b = (await import("../../modules/zwillingRegler/leitstandPremium/modell.js")).leitstandRechnen(W.r51Daten(), [], W.HEUTE, "woche");
     expect(ohne(b)).toBe(ohne(a));
     expect(txt(a.kacheln)).toMatch(/69 Std\. unter Soll/);   // aujourd'hui (le constat)
-    expect(txt(b.kacheln)).toMatch(/69 Std\. zu prüfen/);     // or du registre Z (Z-MON-04)
-    expect(txt(b.kacheln)).not.toMatch(/69 Std\. unter Soll|verloren/);
+    // Z-MON-04 : la tuile « Stunden zu prüfen » 69 ; « Hier hängt es gerade » dit sa base (E7), jamais « zu prüfen » une 2ᵉ fois
+    expect(b.kacheln.find((k) => k.key === "luecke")).toMatchObject({ titel: "Stunden zu prüfen", wert: 69, unter: "211,5 von 280,5 Std. bestätigt · KW 51" });
+    expect(b.kacheln.find((k) => k.key === "engpass").unter).toBe("69 Std. unter dem Soll von „Bestätigt“");
+    expect(txt(b.kacheln)).not.toMatch(/69 Std\. unter Soll|verloren|Std\. zu prüfen/);
     expect(b.kacheln.map((k) => k.key)).toEqual(a.kacheln.map((k) => k.key));
   });
 });
@@ -264,9 +295,37 @@ describe("⑤ les modules purs ne lèvent jamais ; carte illisible = AUS", () =>
     for (const x of [null, {}, { glieder: [{}] }, { glieder: [{ nr: 1, gemessen: true, wirksam: 10 }] }, { glieder: "x" }]) expect(P.heldPruefen(x)).toBe(null);
     for (const x of [null, undefined, {}, { gemessen: true }]) { expect(() => P.passageText(x)).not.toThrow(); expect(() => P.verlustText(x)).not.toThrow(); }
     expect(P.pruefenKacheln(null, {})).toBe(null);
-    expect(P.passageText({ nr: 3, gemessen: true, verlust: 2, offen: 5 })).toBe("2 Std. zu prüfen · 5 Std. offen");
+    expect(P.passageText({ nr: 3, gemessen: true, verlust: 2, offen: 5 })).toBe("2 Std. weniger · 5 Std. offen");
+    expect(P.verlustText({ verlust: 2 }, undefined, { label: "Geplant" })).toBe("2 Std. weniger als „Geplant“");
+    expect(P.unterSollText(107.2, "Durchgeführt")).toBe("107,2 Std. unter dem Soll von „Durchgeführt“");
+    for (const x of [null, {}, { glieder: "x" }]) expect(() => P.gewichtText(x, x)).not.toThrow();
+    expect(P.gewichtText({ verlust_h: 107.2, glieder: [3, 4] }, { glieder: [{ label: "Beauftragt" }, { label: "Geplant" }, { label: "Bestätigt" }, { label: "Durchgeführt" }] })).toBe("107,2 Std. weniger von „Geplant“ bis „Durchgeführt“");
     expect(P.passageText({ nr: 3, gemessen: true, verlust: 0, offen: 5 })).toBe("5 Std. offen");
-    expect(P.passageText({ nr: 3, gemessen: true, verlust: 0 })).toBe("nichts zu prüfen");
+    expect(P.passageText({ nr: 3, gemessen: true, verlust: 0 })).toBe("alle angekommen");
+  });
+});
+
+describe("⑦ E7 · le monde W1L du registre Z (KW 50, carte « train ») : « zu prüfen » = 563,2 seulement ; 107,2 dit sa base", () => {
+  it("héros et tuile 563,2 zu prüfen ; Engpass, « Hier hängt es gerade », Gewicht : 107,2 unter dem Soll / weniger, base en mots", async () => {
+    vi.resetModules();
+    const Z = await import("../zahlen-1215/welt.js");
+    vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date(Z.JETZT));
+    const ls = new Map();
+    vi.stubGlobal("localStorage", { getItem: (k) => (ls.has(k) ? ls.get(k) : null), setItem: (k, v) => ls.set(k, String(v)), removeItem: (k) => ls.delete(k), key: (i) => [...ls.keys()][i] ?? null, get length() { return ls.size; }, clear: () => ls.clear() });
+    try {
+      const M = await import("../zahlen-1215/_messen.js");
+      await M.karteSetzen("train");
+      const t = await M.lageText();
+      expect([...new Set([...t.matchAll(/(\d[\d.,]*) (?:Std\.|Stunden) zu prüfen|zu prüfen (\d[\d.,]*)/g)].map((x) => x[1] || x[2]))]).toEqual(["563,2"]);
+      expect(t).toContain("563,2 Std. zu prüfen.");
+      expect(t).toContain("Stunden zu prüfen 563,2 Stunden 0 von 563,2 Std. in der Bilanz · KW 50");
+      expect(t).toContain("Hier hängt es gerade Durchführung 107,2 Std. unter dem Soll von „Durchgeführt“");
+      expect(t).toContain("Engpass: 4. Durchgeführt · 107,2 Std. unter dem Soll von „Durchgeführt“");
+      expect(t).toContain("Soll 563,2 Std. · 107,2 Std. weniger von „Beauftragt“ bis „Durchgeführt“");
+      expect(t).toContain("67,2 Std. weniger");
+      expect(t).toContain("40 Std. weniger · 176 Std. offen · Engpass");
+      expect(t).not.toMatch(/107,2 Std\. zu prüfen|zu prüfen 107,2|− 107,2/);
+    } finally { vi.useRealTimers(); }
   });
 });
 

@@ -6,7 +6,7 @@
 //  comptait des POSTES ouverts et des lignes « Lücke » (bloc × jour × fonction), toute la semaine, passé compris.
 //  Sous la clé (« an »), la Machbarkeit prend le MÊME dénominateur que la Deckung :
 //   · l'unité : le Posten d'un jour (un poste ouvert, un jour) ; à partir d'aujourd'hui, comme la prévision ;
-//   · le chiffre : les Posten ouverts SANS PERSONNE SÛRE (comme `defizit` de la Deckung) — « 2 · Posten fehlen » ;
+//   · le chiffre : les Posten ouverts SANS PERSONNE SÛRE (comme `defizit` de la Deckung) — « 2 · Posten fehlen », « 1 · Posten fehlt » (Z-VO2-01) ;
 //   · la base : « 3 offen » ; la semaine : la KW de la tuile ; les blocs (un chantier un jour) en défaut, À PART :
 //     « in 2 Blöcken » ; les places tenues seulement par une personne « zu bestätigen », à part ;
 //   · `machbarkeitKachel` (vorausO2.js) rend cette tuile, clé AN — le registre Z (Z-VO2-02/03, E4, E5) la lit là ;
@@ -66,7 +66,7 @@ export function nennerKachel(w) {
     const n = w.nenner;
     if (!n) return null;
     if (!n.offen) return { wert: "✓", fuss: n.ab ? "ab heute kein Posten offen" : "kein Posten offen", ton: "ok" };
-    const teile = [n.zuBestaetigen ? "Posten ohne sichere Person" : "Posten fehlen", `${n.offen} offen`];
+    const teile = [n.zuBestaetigen ? "Posten ohne sichere Person" : fehlenWort(n.ohneSicher), `${n.offen} offen`];
     if (n.bloecke) teile.push(`in ${n.bloecke} ${n.bloecke === 1 ? "Block" : "Blöcken"}`);
     if (n.zuBestaetigen) teile.push(`${n.zuBestaetigen} zu bestätigen`);
     if (!n.gemeinsam) teile.push("je Block einzeln geprüft");
@@ -77,13 +77,18 @@ export function nennerKachel(w) {
 /** Le pied de la tuile Deckung (VorausblickPremium), clé AN : la même unité, dite. `w` : une semaine d'abdeckung4Wochen. */
 export function deckungFuss(w) {
   try {
-    if (w.defizit > 0) return [`Posten fehlen · Bedarf ${w.bedarf}`, w.funktionen.slice(0, 2).map((f) => f.funktion).join(", ")].filter(Boolean).join(" · ");
+    if (w.defizit > 0) return [`${fehlenWort(w.defizit)} · Bedarf ${w.bedarf}`, w.funktionen.slice(0, 2).map((f) => f.funktion).join(", ")].filter(Boolean).join(" · ");
     return `Personen verfügbar · Bedarf ${w.bedarf} Posten`;
   } catch { return ""; }
 }
 
-/** L'étiquette du chiffre fort du Vorausblick, clé AN. */
+/** L'étiquette du chiffre fort du Vorausblick, clé AN (sans nombre : le pluriel). */
 export const DECKUNG_HELD = "Posten fehlen";
+
+/** Le verbe s'accorde au nombre (Z-VO2-01) : « 1 · Posten fehlt », « 2 · Posten fehlen », « 0 · Posten fehlen ». */
+export function fehlenWort(n) {
+  return Number(n) === 1 ? "Posten fehlt" : "Posten fehlen";
+}
 
 /** La phrase sous la rangée Machbarkeit, clé AN : ce qui est compté, et comment. */
 export function nennerHinweis() {

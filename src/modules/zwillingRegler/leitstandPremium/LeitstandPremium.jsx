@@ -158,7 +158,7 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
               const auf = offen === g.nr;
               return (
                 <li key={g.nr}>
-                  {g.nr > 1 && g.gemessen ? <span className="zls-drop" data-ton={eng ? "engpass" : g.verlust ? "verlust" : "null"}>{g.verlust ? `${pruefenAn() ? verlustText(g, std) : `− ${std(g.verlust)}`}${eng ? ` · ${tt("Engpass")}` : ""}` : tt(pw("ohne Verlust"))}{g.offen > 0 ? ` · ${std(g.offen)} ${tt("noch nicht erfasst")}` : ""}</span> : g.nr > 1 ? <span className="zls-drop" data-ton="leer" /> : null}
+                  {g.nr > 1 && g.gemessen ? <span className="zls-drop" data-ton={eng ? "engpass" : g.verlust ? "verlust" : "null"}>{g.verlust ? `${pruefenAn() ? verlustText(g, std, kette.glieder[g.nr - 2]) : `− ${std(g.verlust)}`}${eng ? ` · ${tt("Engpass")}` : ""}` : tt(pw("ohne Verlust"))}{g.offen > 0 ? ` · ${std(g.offen)} ${tt("noch nicht erfasst")}` : ""}</span> : g.nr > 1 ? <span className="zls-drop" data-ton="leer" /> : null}
                   <button type="button" className="zls-glied" aria-expanded={auf} data-glied={g.key} {...(eng ? { "data-engpass": "" } : {})} {...(!g.gemessen ? { "data-leer": "" } : {})}
                     onClick={() => setOffen(auf ? null : g.nr)}>
                     <span className="zls-name"><span className="zls-nr" aria-hidden="true">{g.nr}</span><span><b>{tt(g.label)}</b><small>{profilName(g.profil)}</small></span></span>
@@ -207,7 +207,7 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
                   <li key={g.p} data-profil={g.p}>
                     <span className="zls-gew-kopf"><span>{profilName(g.p)}</span><b>{anteil(g.gewicht)}</b></span>{lesbarAn() ? <small data-lesbar="basis">{gewichtBasis(g, gewListe, r.fenster ? r.fenster.montag : null)}</small> : null}
                     <span className="zls-gew-balken" aria-hidden="true"><i style={{ width: `${Math.round(g.gewicht * 100)}%` }} /></span>
-                    <small>{[g.soll_h ? `${tt("Soll")} ${std(g.soll_h)}` : "", g.verlust_h ? `${tt(pw("Verlust"))} ${std(g.verlust_h)}${g.geschaetzt ? ` (${tt("geschätzt")})` : ""}` : "", g.blockiert_h ? `${tt("blockiert")} ${std(g.blockiert_h)}${g.blockiert_soll_quelle === "leitung" ? ` (${tt("erlaubt")} ${std(g.blockiert_soll_h)})` : ""}` : ""].filter(Boolean).join(" · ")}</small>
+                    <small>{[g.soll_h ? `${tt("Soll")} ${std(g.soll_h)}` : "", g.verlust_h ? (pruefenAn() ? tt(gewichtText(g, kette, std)) : `${tt(pw("Verlust"))} ${std(g.verlust_h)}${g.geschaetzt ? ` (${tt("geschätzt")})` : ""}`) : "", g.blockiert_h ? `${tt("blockiert")} ${std(g.blockiert_h)}${g.blockiert_soll_quelle === "leitung" ? ` (${tt("erlaubt")} ${std(g.blockiert_soll_h)})` : ""}` : ""].filter(Boolean).join(" · ")}</small>
                   </li>
                 ))}
               </ul>
@@ -233,4 +233,4 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
   );
 }
 import { RegelSchleife } from "../q1Konzept/RegelSchleife.jsx"; import { ketteResteAn } from "../ketteReste1214/schalter.js"; import KetteResteKarte, { WirkungZeilen } from "../ketteReste1214/KetteResteKarte.jsx";   // Q1 #3 (zwilling:q1_konzept_1213) · AUTO-LN groupe 2 (14.12, concept:leitstand_kette_reste_1214)
-import { leitstandResteAn } from "./resteSchalter.js"; import { PremiumDrill, PremiumSeite } from "../conceptReste/PremiumReste.jsx"; import { ketteImLeitstandAn } from "./ketteImLeitstand.js"; import { KetteImLeitstand } from "./KetteImLeitstand.jsx"; import { hfTexteAn } from "../../../lib/hotfixTexte1214.js"; import { KACHEL_CSS, kachelWorte, kachelZiel } from "../premium/kachelHf1214.jsx"; import { ketteKopfAn } from "./ketteKopf.js"; import { KetteKopf } from "./KetteKopf.jsx"; import { pruefenAn, pw, heldPruefen, verlustText } from "../../../lib/hotfixPruefenStattVerlust1215.js";
+import { leitstandResteAn } from "./resteSchalter.js"; import { PremiumDrill, PremiumSeite } from "../conceptReste/PremiumReste.jsx"; import { ketteImLeitstandAn } from "./ketteImLeitstand.js"; import { KetteImLeitstand } from "./KetteImLeitstand.jsx"; import { hfTexteAn } from "../../../lib/hotfixTexte1214.js"; import { KACHEL_CSS, kachelWorte, kachelZiel } from "../premium/kachelHf1214.jsx"; import { ketteKopfAn } from "./ketteKopf.js"; import { KetteKopf } from "./KetteKopf.jsx"; import { pruefenAn, pw, heldPruefen, verlustText, gewichtText } from "../../../lib/hotfixPruefenStattVerlust1215.js";

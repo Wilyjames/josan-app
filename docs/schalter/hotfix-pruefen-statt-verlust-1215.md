@@ -20,20 +20,31 @@ Aucun calcul de la chaîne ne change (`ketteRechnen`, `heldSatz` intouchés ; `l
   la base et la semaine : « 211,5 von 280,5 Std. bestätigt (75,4 %) · KW 51. Danach: „Durchgeführt“ geschätzt;
   „Nachgewiesen“, „Freigegeben“, „Bilanz“ nicht gemessen. Nichts davon gilt als endgültig verloren. » ; le chiffre :
   « 75,4 % bestätigt », pied « 211,5 von 280,5 Std. bestätigt · KW 51 · Stand … ».
-- La frise (KetteKopf) et la colonne d'avant : « 69 Std. zu prüfen · Engpass », une suite estimée « ≈ 211,5 Std. zu
-  prüfen · geschätzt », « nichts zu prüfen » ; la légende sans Soll : « Engpass: 3. Bestätigt · 69 Std. zu prüfen ».
-  La légende avec Soll (« − 69 Std. unter Soll ») reste : c'est un écart à l'objectif, pas une perte.
-- Les tuiles, dans le MODÈLE (`leitstandRechnen().kacheln`, que lit le registre Z, Z-MON-04) : « Fehlende Stunden diese
-  Woche 281 » devient « Stunden zu prüfen · 69 Stunden · 211,5 von 280,5 Std. bestätigt · KW 51 » ; « 69 Std. unter
-  Soll » / « … Std. verloren » sous « Hier hängt es gerade » → « 69 Std. zu prüfen ». La carte « train » du banc
-  wartet-auf-korrektur doit porter la clé une fois posée.
-- Le détail d'un maillon : « Zu prüfen je Projekt / Profil / Ursache », sans signe « − » ; le drill « Zu prüfen »,
-  « Schichten zu prüfen » ; les chantiers de KetteImLeitstand et le poids des profils sans « − » ni « Verlust ».
+- **Un seul « zu prüfen » à l'écran (E7 du registre Z, 15.12, branche reprise/k713b-1215)** : « zu prüfen » ne nomme
+  que la grandeur du héros et de la tuile (Beauftragt − dernier maillon mesuré). Tout autre nombre dit sa base en mots :
+  - la frise (KetteKopf) : « 69 Std. weniger · Engpass », « ≈ 211,5 Std. weniger · geschätzt » (la flèche entre deux
+    maillons nommés), « alle angekommen » ; la colonne d'avant (sans frise) : « 69 Std. weniger als „Geplant“ » ;
+  - la légende : avec Soll « Engpass: 4. Durchgeführt · 107,2 Std. unter dem Soll von „Durchgeführt“ » (au lieu de
+    « − 107,2 Std. unter Soll ») ; sans Soll « Engpass: 3. Bestätigt · 69 Std. weniger als „Geplant“ » ;
+  - « Hier hängt es gerade » : « Durchführung · 107,2 Std. unter dem Soll von „Durchgeführt“ » ou « … Std. weniger als
+    „…“ » (au lieu de « 107,2 Std. zu prüfen ») ;
+  - « Gewicht der Profile » : « Soll 563,2 Std. · 107,2 Std. weniger von „Beauftragt“ bis „Durchgeführt“ » (les maillons
+    que le profil tient ; « (geschätzt) » si une part est estimée) ;
+  - le détail d'un maillon : « Weniger je Projekt / Profil / Ursache », « Hier kommen alle Stunden an. » ; le drill
+    « Weniger als im Schritt davor », « Schichten mit weniger Stunden » ; sans signe « − » ni « Verlust ».
+- Les tuiles, dans le MODÈLE (`leitstandRechnen().kacheln`, que lit le registre Z) : « Fehlende Stunden diese Woche 281 »
+  devient « Stunden zu prüfen · 69 Stunden · 211,5 von 280,5 Std. bestätigt · KW 51 » ; « 69 Std. unter Soll » /
+  « … Std. verloren » sous « Hier hängt es gerade » → « 69 Std. unter dem Soll von „Bestätigt“ » / « … Std. weniger als
+  „…“ ».
+- Registre Z, valeurs d'or à reprendre avec E7 (signalé au coordinateur) : Z-LEI-08 et Z-LEI-13 (« 107,2 Std. unter dem
+  Soll von „Durchgeführt“ » au lieu de « 107,2 Std. zu prüfen »), Z-MON-04 (la tuile « Stunden zu prüfen » 69, le pied
+  du goulot « 69 Std. unter dem Soll von „Bestätigt“ »), E7 (devient « gleich »).
 
 ## Bancs
 
 `src/__tests__/k713-1215/k713-1215.test.jsx` (monde factice fixe `k713.welt.js`, valeurs d'or calculées à la main),
 UTC et Europe/Berlin. Rouge sur 2cfbe7e8a3 avec les seuls fichiers neufs, vert après.
+E7 : ③ (monde R51) et ⑦ (monde W1L du registre Z, carte « train ») — rouges sur 85e9d1a9c1, verts après.
 Captures : `docs/captures/k713-1215/` (Lage, AUS / AN, 390 / 1440, clair / sombre).
 
 ## Fichiers
