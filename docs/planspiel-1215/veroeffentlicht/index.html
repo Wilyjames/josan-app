@@ -434,7 +434,7 @@ body:has(.zw-buehne[data-essenz="1"]) .zw-steuer{display:none}
 .es-zurueck{min-height:2.75rem;padding:0 1rem;border-radius:.75rem;border:1px solid rgba(255,255,255,.16);background:rgba(18,23,31,.86);color:#F4F7FB;font-weight:600;cursor:pointer}
 .zw-buehne[data-essenz="0"] .es-ui{left:auto;top:auto;right:.75rem;bottom:4.5rem;width:auto}
 .e2-innen{position:absolute;left:0;top:0;bottom:0;right:20.5rem;z-index:5;background:radial-gradient(ellipse at 50% 55%,rgba(14,40,56,.9),rgba(5,16,24,.95));backdrop-filter:blur(.375rem);animation:e2-auf .3s ease-out}
-.e2-i-kopf{position:absolute;left:.75rem;right:.75rem;top:.75rem;z-index:1;display:flex;justify-content:space-between;gap:.5rem}
+.e2-i-kopf{position:absolute;left:.75rem;right:.75rem;top:.75rem;z-index:1;display:flex;justify-content:space-between;gap:.375rem;flex-wrap:wrap}
 .e2-i-kopf button{min-height:2.75rem;padding:0 1rem;border-radius:.75rem;border:1px solid rgba(160,215,235,.2);background:rgba(9,24,35,.9);color:#F2F7FA;font-family:inherit;font-weight:600;font-size:var(--fs-sm,.875rem);cursor:pointer}
 .e2-i-svg{position:absolute;inset:3.5rem .5rem .5rem;width:calc(100% - 1rem);height:calc(100% - 4rem);font-family:var(--tbd-font)}
 .e2-i-kopf>b{align-self:center;margin-right:auto;font-size:var(--fs-lg,1.125rem);font-weight:800;color:#FFFFFF}
@@ -1453,6 +1453,19 @@ ${knoten("rk.alarm", Al.x, Al.y, { farbe: "#FF5A4E", name: "Alarm an die Geschä
     return (sz.schritte || []).map((x) => { let alle = []; try { alle = [...new Set([...(x.licht || []), ...(x.effekte || []).flatMap((f) => (f ? [f.von, f.nach] : []))].filter((y) => y && schichtInfo(y)))]; } catch (e) { alle = []; } const eff = x.effekte || [];
       return { titel: x.t && !/^[—–-]$/.test(String(x.t).trim()) ? x.t : sz.titel, text: x.text || "", licht: alle.filter((id) => P.has(id)), alle, fx: () => eff.forEach((f) => { if (f && P.has(f.von) && P.has(f.nach)) fxSignal(f.von, f.nach); else if (f && P.has(f.von)) fxSignal(f.von); }) }; });
   }
+  // les trois gestes des premières versions, lus dans les couches (warum, verlauf, undWenn) et joués sur le dessin 2D
+  const gesteLesen = (fn, id) => { for (const sch of Z.SCHICHTEN) if (sch[fn]) { try { const r = sch[fn](id, CTX); if (r && (!Array.isArray(r) || r.length)) return r; } catch (e) { /* */ } } return null; };
+  const idsDa = (l) => [...new Set((l || []).filter((x) => x && schichtInfo(x)))];
+  function gesteSchritte(art, id) {
+    const nm = (x) => (schichtInfo(x) || {}).name || x, satz = (x) => (schichtInfo(x) || {}).satz || "";
+    if (art === "warum") { const w = idsDa(gesteLesen("warum", id) || []); const voll = w.length > 1, weg = voll ? w : idsDa([id, ...bezugVon(id)]).slice(0, 6);
+      return weg.map((x, n) => ({ titel: n === 0 ? `Warum? · ${nm(x)}` : n === weg.length - 1 && voll ? `Die erste Ursache · ${nm(x)}` : `Ursache ${n} · ${nm(x)}`, text: `${satz(x)}${voll ? "" : n === 0 ? " Für dieses Element ist kein eigener Weg der Ursachen hinterlegt: hier sind seine Verbindungen." : ""}`, licht: weg.slice(0, n + 1).filter((y) => P.has(y)), alle: weg.slice(0, n + 1), fx: () => { if (P.has(x)) fxSignal(x); } })); }
+    if (art === "verlauf") { const v = gesteLesen("verlauf", id) || []; if (!v.length) return [{ titel: `Verlauf · ${nm(id)}`, text: "Noch kein Verlauf gelesen.", licht: P.has(id) ? [id] : [], alle: [id], fx: () => {} }];
+      return v.map((e) => { const l = idsDa(e.ids); return { titel: `${e.t ? `${e.t} · ` : ""}${nm(id)}`, text: e.text || "", licht: l.filter((y) => P.has(y)), alle: l, fx: () => l.filter((y) => P.has(y)).slice(0, 3).forEach((y) => fxSignal(y)) }; }); }
+    const u = gesteLesen("undWenn", id) || {}, l = idsDa([...(u.ids || []), u.simulator]);
+    return [{ titel: `Und wenn? · ${nm(id)}`, text: u.text || "Für dieses Element ist kein eigenes „Und wenn?“ hinterlegt.", licht: l.filter((y) => P.has(y)), alle: l, fx: () => l.filter((y) => P.has(y)).slice(0, 4).forEach((y) => fxHand(y, { gestrichelt: true })) },
+      ...(u.simulator && schichtInfo(u.simulator) ? [{ titel: `Der Simulator · ${nm(u.simulator)}`, text: `${satz(u.simulator)} Nur simuliert: nichts wird geändert.`, licht: [], alle: [u.simulator], fx: () => {} }] : [])];
+  }
   // le Regelkreis joué pas à pas (textes réels des éléments rk.* du concept)
   function regelSchritte() {
     const s = (id) => { const i = schichtInfo(id); return (i && i.satz) || ""; }, k = A.kette(), lg = A.goldwert ? A.goldwert("Z-MON-04") : null, wert = lg ? lg.ziel : `${A.zahl(k.luecke)} Std. zu prüfen`;
@@ -1513,6 +1526,7 @@ ${knoten("rk.alarm", Al.x, Al.y, { farbe: "#FF5A4E", name: "Alarm an die Geschä
       e.stopPropagation();
       if (d.bw) { stG = null; stK = null; stNeu = null; stOrt = null; stVerlauf = false; stNein = ""; return blickwinkel(d.bw); }
       if (d.stellort) return stOeffnen(d.stellort);
+      if (d.geste) { const nm = (schichtInfo(d.von) || {}).name || d.von; return starten(`${d.geste === "warum" ? "Warum?" : d.geste === "verlauf" ? "Verlauf" : "Und wenn?"} · ${nm}`, gesteSchritte(d.geste, d.von)); }
       if (bw === "einstellen" && stKlick(d)) return;
       if (d.ev) { const ev = A.stadt().konzept.ereignisse.find((x) => x.id === d.ev); return starten(`Störung · ${ev.t}`, stoerungSchritte(ev), "bs.B"); }
       if (d.abl) { const a = A.ablaeufe().find((x) => x.id === d.abl); return starten("Ablauf", ablaufSchritte(a, true)); }
@@ -1783,7 +1797,7 @@ ${nur ? `<text x="${x0 + (links ? 0 : 300)}" y="${y0 - 8}" text-anchor="${links 
     const zeilen = []; { const w = String(i.satz || "").split(" "); let z = ""; w.forEach((x) => { if ((z + " " + x).length > 62) { zeilen.push(z); z = x; } else z = z ? `${z} ${x}` : x; }); if (z) zeilen.push(z); }
     const fakt = (i.fakten || []).slice(0, 2).map(([k2, v]) => `${k2}: ${v}`);
     INNEN = document.createElement("div"); INNEN.className = "e2-innen"; INNEN.setAttribute("role", "dialog"); INNEN.setAttribute("aria-label", i.name || id);
-    INNEN.innerHTML = `<div class="e2-i-kopf">${nur ? `<button data-innen="${esc(id)}">← Zurück zu „${esc(kurz(i.name || id, 26))}“</button>` : `<button data-innen-zu>← Zurück zur Stadt</button>`}${rel.length ? `<button data-links="${esc(id)}">Alle ${rel.length} Verbindungen</button>` : ""}${stFuer(id).length ? `<button data-stellort="${esc(id)}">Einstellen · ${stFuer(id).length}</button>` : ""}<button class="es-haupt" data-k="${esc(id)}">Fenster der App</button></div>
+    INNEN.innerHTML = `<div class="e2-i-kopf">${nur ? `<button data-innen="${esc(id)}">← Zurück zu „${esc(kurz(i.name || id, 26))}“</button>` : `<button data-innen-zu>← Zurück zur Stadt</button>`}${rel.length ? `<button data-links="${esc(id)}">Alle ${rel.length} Verbindungen</button>` : ""}${stFuer(id).length ? `<button data-stellort="${esc(id)}">Einstellen · ${stFuer(id).length}</button>` : ""}<button data-geste="warum" data-von="${esc(id)}">Warum?</button><button data-geste="undwenn" data-von="${esc(id)}">Und wenn?</button><button data-geste="verlauf" data-von="${esc(id)}">Verlauf</button><button class="es-haupt" data-k="${esc(id)}">Fenster der App</button></div>
 <svg class="e2-i-svg" viewBox="0 0 ${VW} ${VH}" preserveAspectRatio="xMidYMid meet" role="group" aria-label="${esc(i.name || id)} und seine Verbindungen">${aussen}
 <ellipse cx="${cx}" cy="${cy + 4}" rx="150" ry="75" fill="${farbe}" fill-opacity=".08"/><ellipse cx="${cx}" cy="${cy + 4}" rx="104" ry="52" fill="none" stroke="${farbe}" stroke-opacity=".4" stroke-width="1.5"/><ellipse class="e2-i-ring" cx="${cx}" cy="${cy + 4}" rx="126" ry="63" fill="none" stroke="${farbe}" stroke-opacity=".25" stroke-width="1.5"/>
 <path d="M${cx - a} ${cy}L${cx} ${cy + b}V${cy + b - h}L${cx - a} ${cy - h}z" fill="#1E3A4E"/><path d="M${cx} ${cy + b}L${cx + a} ${cy}V${cy - h}L${cx} ${cy + b - h}z" fill="#14293A"/><path d="M${cx - a} ${cy - h}L${cx} ${cy - b - h}L${cx + a} ${cy - h}L${cx} ${cy + b - h}z" fill="#2F5870"/>${fen}
