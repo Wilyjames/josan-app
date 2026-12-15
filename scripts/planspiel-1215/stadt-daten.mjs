@@ -15,6 +15,9 @@ const ZL = await import(path.join(ROOT, "src/modules/zwillingRegler/leitstand/zi
 const { zielHebel } = await import(path.join(ROOT, "src/modules/zwillingRegler/q1Konzept/aktoren.js"));
 // la clé zwilling:messung_alles_1213 est « an » en production : chaque objectif reçoit sa source, et 6 objectifs s'ajoutent (messung/ziele.js)
 const MZ = await import(path.join(ROOT, "src/modules/zwillingRegler/messung/ziele.js"));
+// les 12 capacités : la matrice de l'app (verhalten/faehigkeiten.js) — nom de l'app, et sur combien d'écrans chacune est tenue (entière ou à moitié)
+const FH = await import(path.join(ROOT, "src/modules/zwillingRegler/verhalten/faehigkeiten.js"));
+const FHS = FH.faehigkeitenSummen();
 const KAT = JSON.parse(fs.readFileSync(path.join(ROOT, "docs/ZWILLING-1213/KATALOG-1213.json"), "utf8"));
 const L = JSON.parse(fs.readFileSync(path.join(D, "listen.json"), "utf8"));
 
@@ -37,22 +40,19 @@ const konzept = {
     { id: "frisch", t: "Kein Ziel ohne frische Messung", s: "Ein Ziel, das die App nicht rechtzeitig messen kann, wird grau.", status: "an", code: "profilRegelkreis.js · regeln leer → „noch nicht messbar“" },
     { id: "hebel", t: "Kein Ziel ohne Hebel", s: "Jedes Ziel hängt an mindestens einer Zeile des Katalogs. Ohne Hebel: durchgestrichen.", status: "an", code: "q1Konzept/aktoren.js · OPTION_ZEILE" },
     { id: "wartezeit", t: "Die Wartezeit wird gemessen", s: "Zeit zwischen Ereignis und Messung: Schicht Minuten, LN Tage. Je länger, desto mehr schätzt der Beobachter.", status: "teil", code: "messung/schaetzung.js · ketteSchaetzen" },
-    { id: "goulot", t: "Der Engpass führt", s: "Das schwächste Glied der Woche geht bei allen Profilen zuerst.", status: "an", code: "q1Konzept.js · REGEL_GLIED, engpassNachSoll" },
+    { id: "goulot", t: "Der Engpass führt", s: "Der Bahnhof mit dem größten Abstand zu seinem Ziel geht bei allen Profilen zuerst; ein nicht gemessener Bahnhof ist nie der Engpass.", status: "an", code: "q1Konzept.js · REGEL_GLIED, engpassNachSoll" },
   ],
   sollSatz: "Jede beauftragte Stunde wird geplant, bestätigt, durchgeführt, nachgewiesen und freigegeben, im Rahmen des Vertrags und mit allen Bedingungen in Ordnung.",
   sollRang: ["Leitung", "Vertrag", "Fristen", "Gesamt-Soll", "Historie", "Startwert"],
   fristen: [
-    { t: "Ziel-Frist", b: "LN binnen 3 Werktagen", wo: "Regler › Ziel" },
+    { t: "Ziel", b: "LN binnen 3 Werktagen", wo: "Regler › Ziel" },
     { t: "Schritt-Frist", b: "Ersatz bestätigen: 2 Std.", wo: "Regler › Ablauf-Schritt" },
     { t: "Erinnerung", b: "fehlende AU: nach 3, 7, 14 Tagen", wo: "Regler › Hinweis", glocke: true },
-    { t: "Vorlauf", b: "Nachweis: 30 Tage vorher melden", wo: "Regler › Hinweis", glocke: true },
-    { t: "Verspätet ab", b: "Ablauf ohne Bewegung: 30 Tage", wo: "Regler › Vorlage" },
+    { t: "Vorwarnung", b: "Nachweis: 30 Tage vorher melden", wo: "Regler › Hinweis", glocke: true },
+    { t: "Veraltet nach", b: "Messung gilt als veraltet nach 24 Std.", wo: "Regler › Fristen" },
   ],
   schloss: ["Gültigkeit eines Nachweises", "TÜV", "Führerschein", "Vertragsdaten"],
-  faehigkeiten: [
-    ["Sehen", "an"], ["Verstehen", "teil"], ["Ablauf prüfen", "an"], ["Vorhersehen", "teil"], ["Ungewöhnliches erkennen", "nein"], ["Empfehlen", "teil"],
-    ["Simulieren", "teil"], ["Optimieren", "nein"], ["Handeln", "teil"], ["Zurückspielen", "an"], ["Lernen", "teil"], ["Antworten und üben", "teil"],
-  ],
+  faehigkeiten: FH.FAEHIGKEITEN.map((f) => { const n = FHS.jeFaehigkeit[f.id] || 0, h = FHS.halbJeFaehigkeit[f.id] || 0; return [f.name, n ? "an" : h ? "teil" : "nein", { ansichten: n, halb: h, von: FHS.ansichten, text: f.text }]; }),
   gesten: [
     { t: "Zwilling-Band", wo: "etape5/ZwillingModulBand.jsx", status: "an" },
     { t: "Wirkung vor dem Speichern", wo: "vorSpeichern/WirkungVorab.jsx", status: "teil" },
@@ -102,7 +102,7 @@ const konzept = {
     { id: "regler", t: "Regler", s: "Ein Ziel, alle Stellschrauben, Wirkung auf 4 Wochen." },
   ],
   schritte: [
-    { nr: 1, t: "Katalog als einzige Verteiltabelle", status: "an" }, { nr: 2, t: "Ein Zustand für alle Module", status: "nein" },
+    { nr: 1, t: "Katalog als einzige Verteiltabelle", status: "an" }, { nr: 2, t: "Ein Zustand für alle Module", status: "an" },
     { nr: 3, t: "Die Kette der Stunde gemessen", status: "an" }, { nr: 4, t: "15 Profile als Glieder und Bedingungen", status: "teil" },
     { nr: 5, t: "Zwilling in jedem Modul", status: "teil" }, { nr: 6, t: "Vorschau, Beobachter, Auffälliges", status: "teil" },
     { nr: 7, t: "Regler, Fristen, ein Simulator, eine Autonomie", status: "teil" }, { nr: 8, t: "Alte Karten und Verteiler entfernt", status: "nein" },

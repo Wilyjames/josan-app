@@ -28,7 +28,12 @@ try {
 } catch (e) { gewichte = { _gold: false, _fehler: String(e && e.message) }; }
 // Les conditions : dans LEUR unité ; « offene Fälle » de la file (erfunden). En heures seulement si bedingungInStunden le fait.
 const FAELLE = { person_regel: 2, einweisung: 1, fahrzeug: 1, fahrt: 3, unterkunft: 0, material: 2, kraftstoff: 7, system: 0 };
-const bedingungen = BEDINGUNGEN.map((b) => ({ key: b.key, label: b.label, profil: b.profil, regeln: b.regeln, inStunden: b.stunden,
+// en production fix:stundenkette_wahrheit_1213 et zwilling:q1_konzept_1213 sont « an » : Kraftstoff compte en heures (bedingungInStunden),
+// System reçoit la règle « konto_fehlt » et compte en heures (stundenKette.js:296). On passe la clé AN explicitement aux fonctions de l'app.
+const { bedingungInStunden } = await import(path.join(WURZEL, "src/modules/zwillingRegler/stundenKette.js"));
+const { SYSTEM_REGELN } = await import(path.join(WURZEL, "src/modules/zwillingRegler/q1Konzept/q1Konzept.js"));
+const BED_PROD = BEDINGUNGEN.map((b) => (b.key === "system" ? { ...b, regeln: [...SYSTEM_REGELN], stunden: true } : { ...b, stunden: bedingungInStunden(b, true) }));
+const bedingungen = BED_PROD.map((b) => ({ key: b.key, label: b.label, profil: b.profil, regeln: b.regeln, inStunden: b.stunden,
   offen: FAELLE[b.key], einheit: b.key === "kraftstoff" ? "Belege ohne Betrag" : b.key === "system" ? "Störungen" : "offene Fälle",
   stunden: null, stundenText: b.stunden ? "nicht gemessen" : "keine Stunden (eigene Einheit)" }));
 

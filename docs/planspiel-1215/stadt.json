@@ -1615,7 +1615,7 @@
    {
     "id": "goulot",
     "t": "Der Engpass führt",
-    "s": "Das schwächste Glied der Woche geht bei allen Profilen zuerst.",
+    "s": "Der Bahnhof mit dem größten Abstand zu seinem Ziel geht bei allen Profilen zuerst; ein nicht gemessener Bahnhof ist nie der Engpass.",
     "status": "an",
     "code": "q1Konzept.js · REGEL_GLIED, engpassNachSoll"
    }
@@ -1631,7 +1631,7 @@
   ],
   "fristen": [
    {
-    "t": "Ziel-Frist",
+    "t": "Ziel",
     "b": "LN binnen 3 Werktagen",
     "wo": "Regler › Ziel"
    },
@@ -1647,15 +1647,15 @@
     "glocke": true
    },
    {
-    "t": "Vorlauf",
+    "t": "Vorwarnung",
     "b": "Nachweis: 30 Tage vorher melden",
     "wo": "Regler › Hinweis",
     "glocke": true
    },
    {
-    "t": "Verspätet ab",
-    "b": "Ablauf ohne Bewegung: 30 Tage",
-    "wo": "Regler › Vorlage"
+    "t": "Veraltet nach",
+    "b": "Messung gilt als veraltet nach 24 Std.",
+    "wo": "Regler › Fristen"
    }
   ],
   "schloss": [
@@ -1667,51 +1667,123 @@
   "faehigkeiten": [
    [
     "Sehen",
-    "an"
+    "an",
+    {
+     "ansichten": 63,
+     "halb": 0,
+     "von": 63,
+     "text": "Ein lebendiger Stand dessen, was man ansieht"
+    }
    ],
    [
     "Verstehen",
-    "teil"
+    "an",
+    {
+     "ansichten": 63,
+     "halb": 0,
+     "von": 63,
+     "text": "Die Ursachenkette einer Abweichung („Warum?“)"
+    }
    ],
    [
     "Ablauf prüfen",
-    "an"
+    "an",
+    {
+     "ansichten": 10,
+     "halb": 0,
+     "von": 63,
+     "text": "Jeder reale Ablauf gegen sein Modell: Schritt fehlt, Schritt verspätet"
+    }
    ],
    [
-    "Vorhersehen",
-    "teil"
+    "Vorhersagen",
+    "an",
+    {
+     "ansichten": 27,
+     "halb": 0,
+     "von": 63,
+     "text": "Die kommenden Wochen berechnet"
+    }
    ],
    [
-    "Ungewöhnliches erkennen",
-    "nein"
+    "Auffälliges erkennen",
+    "an",
+    {
+     "ansichten": 11,
+     "halb": 0,
+     "von": 63,
+     "text": "Was aus dem Plan oder der Gewohnheit fällt"
+    }
    ],
    [
     "Empfehlen",
-    "teil"
+    "an",
+    {
+     "ansichten": 63,
+     "halb": 0,
+     "von": 63,
+     "text": "Die beste Aktion auf dem Schirm, auf dem man ist"
+    }
    ],
    [
     "Simulieren",
-    "teil"
+    "an",
+    {
+     "ansichten": 56,
+     "halb": 0,
+     "von": 63,
+     "text": "Die Wirkung vor dem Speichern („Was wäre wenn?“)"
+    }
    ],
    [
     "Optimieren",
-    "nein"
+    "an",
+    {
+     "ansichten": 4,
+     "halb": 0,
+     "von": 63,
+     "text": "Die beste Variante unter allen"
+    }
    ],
    [
     "Handeln",
-    "teil"
+    "an",
+    {
+     "ansichten": 1,
+     "halb": 0,
+     "von": 63,
+     "text": "Führt aus, nach der gewährten Autonomiestufe"
+    }
    ],
    [
-    "Zurückspielen",
-    "an"
+    "Nachvollziehen",
+    "an",
+    {
+     "ansichten": 50,
+     "halb": 0,
+     "von": 63,
+     "text": "Nachspielen und belegen: der Faden des Objekts, wer wann was wusste"
+    }
    ],
    [
     "Lernen",
-    "teil"
+    "an",
+    {
+     "ansichten": 3,
+     "halb": 0,
+     "von": 63,
+     "text": "Korrigiert Schwellen, bewahrt Lektionen („Erfahrung“)"
+    }
    ],
    [
-    "Antworten und üben",
-    "teil"
+    "Antworten & Üben",
+    "teil",
+    {
+     "ansichten": 0,
+     "halb": 63,
+     "von": 63,
+     "text": "„Frage an Josan“ und Üben auf einer Kopie"
+    }
    ]
   ],
   "gesten": [
@@ -2034,7 +2106,7 @@
    {
     "nr": 2,
     "t": "Ein Zustand für alle Module",
-    "status": "nein"
+    "status": "an"
    },
    {
     "nr": 3,
