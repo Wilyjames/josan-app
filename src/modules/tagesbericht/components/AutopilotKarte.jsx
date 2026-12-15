@@ -5,7 +5,7 @@
 // ============================================================
 import { tt } from "../../../i18n.js";
 import { ZpStil, ZpKarte, ZpKopf, ZpZahlen, ZpZahl } from "../../zwillingRegler/premium/Teile.jsx";
-import { AUTOPILOT_TEXT as A } from "../netzCockpit.js"; import { hfTexteAn } from "../../../lib/hotfixTexte1214.js"; import { cockpitZiel } from "../../zwillingRegler/premium/kachelKnopf1214.jsx";
+import { AUTOPILOT_TEXT as A } from "../netzCockpit.js"; import { lesbarAn } from "../../../lib/hotfixLesbar1215.js"; import { AUTOPILOT_LESBAR } from "../lesbarHf1215.js"; import { hfTexteAn } from "../../../lib/hotfixTexte1214.js"; import { cockpitZiel } from "../../zwillingRegler/premium/kachelKnopf1214.jsx";
 
 export default function AutopilotKarte({ autopilot }) {
   if (!autopilot) return null;
@@ -14,8 +14,8 @@ export default function AutopilotKarte({ autopilot }) {
     <div className="zp" data-cockpit="autopilot">
       <ZpStil />
       <ZpKarte held ton="ok" label={tt(A.titel)}>
-        <ZpKopf marke={tt(A.marke)} titel={tt(A.titel)} satz={tt(hfTexteAn() ? "Alles läuft von allein – nur deine eigenen Entscheidungen, neue noch nicht geprüfte Abläufe und laufende Einsprüche warten auf dich." : A.satz)} klein
-          zahl={{ wert: automatisch, label: tt(A.erledigt), ton: "ok" }} />
+        <ZpKopf marke={tt(A.marke)} titel={tt(A.titel)} satz={tt(lesbarAn() ? AUTOPILOT_LESBAR.satz : hfTexteAn() ? "Alles läuft von allein – nur deine eigenen Entscheidungen, neue noch nicht geprüfte Abläufe und laufende Einsprüche warten auf dich." : A.satz)} klein
+          zahl={{ wert: automatisch, label: tt(lesbarAn() ? AUTOPILOT_LESBAR.erledigt : A.erledigt), ton: "ok" }} />
         <ZpZahlen label={tt(A.titel)}>
           {/* « Heute automatisch erledigt » : le gros chiffre de ZpKopf seul, plus de tuile en double (DOK 14.12) */}
           <ZpZahl label={tt(A.warten)} wert={warten} ton={warten ? "warn" : "ok"} anker="autopilot-warten" ziel={hfTexteAn() ? cockpitZiel("warten", warten) : undefined} />

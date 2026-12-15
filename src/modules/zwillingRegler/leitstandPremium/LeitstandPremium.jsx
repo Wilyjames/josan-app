@@ -24,7 +24,7 @@ import { Zp, ZpStatus, ZpAktion } from "../premium/Teile.jsx";
 import { NF, std, anteil } from "../premium/zahlen.js";
 import { hotfixAnzeigeAn, satzEnde, zrHotfix, zeitraumHotfix, vorwocheZu, vorwocheSatz } from "../../../lib/hotfixAnzeige1214.js"; import { LEITSTAND_CSS } from "./stil.js";   // HOTFIX 14.12 ④
 import { leitstandRechnen, heldSatz } from "./modell.js";
-import { q6An } from "../q6/schalter.js";
+import { q6An } from "../q6/schalter.js"; import { lesbarAn, basisText, kwText, beauftragtQuelle } from "../../../lib/hotfixLesbar1215.js"; import { gewichtBasis } from "./lesbarHf1215.js";   // HOTFIX 15.12 hotfix:lesbar_1215 (AUS : rien)
 import { faktenPrognose } from "../q6/prognose.js"; import { leitstandSchnellAn } from "../leitstand/schnell.js"; /* HOTFIX 14.12 hotfix:leitstand_schnell_1214 (AUS : rien) */
 import { FaktenPrognoseKarte } from "../q6/FaktenPrognose.jsx";
 import { BilanzSchluss } from "../q1Konzept/BilanzSchluss.jsx";   // Q1 #33
@@ -133,7 +133,7 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
             : h.art === "offen" ? tt("Bisher kein Verlust festgestellt — ein Teil ist noch nicht erfasst.") : tt("Noch keine beauftragte Stunde gemessen.")}
         text={<>{tt(ZR.satz)} {basis != null ? <>{tt("Von")} <b>{std(basis)}</b> {tt("beauftragt")} {h.luecke > 0 ? <>{tt("erreichen")} <b>{std(h.luecke)}</b> {tt("das Ende der Kette nicht")}{h.offen > 0 ? <>; <b>{std(h.offen)}</b> {tt("sind noch nicht erfasst")}</> : null}.</> : h.offen > 0 ? <>{tt("sind")} <b>{std(h.offen)}</b> {tt("noch nicht erfasst — sie zählen weder als Verlust noch als angekommen.")}</> : tt("erreichen alle das Ende der Kette.")}</> : null}</>}
         zahl={h.anteil == null ? null : anteil(h.anteil)} zahlText={h.offen > 0 ? tt("nachgewiesen am Ende der Kette") : tt("bis zum Ende der Kette")}
-        zahlFuss={`${tt("Stand")} ${tt(frischeText(f))}`} fussTon={f.stufe === "veraltet" ? "gefahr" : null}
+        zahlFuss={lesbarAn() && h.anteil != null ? [basisText(h.anteil * basis, basis, kwText(r.fenster ? r.fenster.montag : null)), `${tt("Stand")} ${tt(frischeText(f))}`].filter(Boolean).join(" · ") : `${tt("Stand")} ${tt(frischeText(f))}`} fussTon={f.stufe === "veraltet" ? "gefahr" : null}
         chips={q6An() ? <Zeitregler wert={zeitraum} heute={heute} zu={vorwocheZu(zeitraum, heute)} setzen={(k) => { setZeitraum(k); setOffen(null); }} />   /* Q6 15.6 : le curseur libre */
           : <Filter label="Zeitraum" wert={zeitraum} setzen={(k) => { setZeitraum(k); setOffen(null); }} optionen={ZEITRAEUME.map((z) => [z.key, z.label])} />} /><WocheNachspielen zeitraum={zeitraum} heute={heute} daten={daten} kette={kette} zu={vorwocheZu(zeitraum, heute)} waehlen={(k) => { setZeitraum(k); setOffen(null); }} />
 
@@ -166,7 +166,7 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
                     <Balken basis={basis || 1} ist={g.gemessen ? (g.offen > 0 ? g.ist : g.wirksam) : 0} offen={g.gemessen && g.offen > 0 ? g.offen : 0} leer={!g.gemessen} soll={s && basis != null && g.nr > 1 ? sollJeGlied(basis, s.wert) : null}
                       istTon={eng ? "gefahr" : "ist"} label={g.gemessen ? `${tt("Ist")} ${std(g.offen > 0 ? g.ist : g.wirksam)}` : tt("nicht gemessen")} />
                     <span className="zls-zahl"><b>{g.gemessen ? std(g.offen > 0 ? g.ist : g.wirksam) : "—"}</b>
-                      <small>{!g.gemessen ? tt("nicht gemessen") : g.geschaetzt ? tt("geschätzt") : s && g.nr > 1 ? `${tt("Soll")} ${anteil(s.wert)}` : basis ? anteil(g.wirksam / basis) : ""}</small></span>
+                      <small>{!g.gemessen ? tt("nicht gemessen") : g.geschaetzt ? tt("geschätzt") : s && g.nr > 1 ? `${tt("Soll")} ${anteil(s.wert)}` : lesbarAn() && g.nr === 1 ? beauftragtQuelle(g) : basis ? (lesbarAn() ? `${anteil(g.wirksam / basis)} · ${basisText(g.wirksam, basis)}` : anteil(g.wirksam / basis)) : ""}</small></span>
                   </button>
                   {auf ? <GliedDetail g={g} s={s} basis={basis} verl={verlusteJeGlied(g.nr, einsaetze, faelle, gemessen)} darf={darf} P={P} neu={neu} hist={daten && daten.historie ? daten.historie.zeilen : []} faelle={faelle} heute={heute} onGehZu={onGehZu} /> : null}{auf && leitstandResteAn() ? <PremiumDrill g={g} daten={daten} faelle={faelle} heute={heute} von={r.fenster ? r.fenster.montag : ""} wahr={!!daten.wahr} jetzt={jetzt} onGehZu={onGehZu} /> : null}{auf && ketteImLeitstandAn() ? <KetteImLeitstand g={g} daten={daten} faelle={faelle} heute={heute} einsaetze={einsaetze} gemessen={gemessen} /> : null}
                 </li>
@@ -205,7 +205,7 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
               <ul className="zls-gewichte">
                 {gewListe.slice(0, 6).map((g) => (
                   <li key={g.p} data-profil={g.p}>
-                    <span className="zls-gew-kopf"><span>{profilName(g.p)}</span><b>{anteil(g.gewicht)}</b></span>
+                    <span className="zls-gew-kopf"><span>{profilName(g.p)}</span><b>{anteil(g.gewicht)}</b></span>{lesbarAn() ? <small data-lesbar="basis">{gewichtBasis(g, gewListe, r.fenster ? r.fenster.montag : null)}</small> : null}
                     <span className="zls-gew-balken" aria-hidden="true"><i style={{ width: `${Math.round(g.gewicht * 100)}%` }} /></span>
                     <small>{[g.soll_h ? `${tt("Soll")} ${std(g.soll_h)}` : "", g.verlust_h ? `${tt("Verlust")} ${std(g.verlust_h)}${g.geschaetzt ? ` (${tt("geschätzt")})` : ""}` : "", g.blockiert_h ? `${tt("blockiert")} ${std(g.blockiert_h)}${g.blockiert_soll_quelle === "leitung" ? ` (${tt("erlaubt")} ${std(g.blockiert_soll_h)})` : ""}` : ""].filter(Boolean).join(" · ")}</small>
                   </li>

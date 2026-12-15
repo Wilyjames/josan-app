@@ -7,7 +7,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { ZpStil } from "../premium/Teile.jsx";
-import { selbstAn, selbstPorten, SELBST_STUFEN, SELBST_BEREICHE, SELBST_TEXT as T, vorschauSatz, selbstSchalterListe } from "./selbst.js"; import { stufe5An } from "../stufe5/stand.js";
+import { selbstAn, selbstPorten, SELBST_STUFEN, SELBST_BEREICHE, SELBST_TEXT as T, vorschauSatz, selbstSchalterListe } from "./selbst.js"; import { stufe5An } from "../stufe5/stand.js"; import { lesbarAn, AUTONOMIE_WORT } from "../../../lib/hotfixLesbar1215.js";
 // Les inscriptions des fenêtres (convention de l'interface AUTO-1214) : chaque fenêtre pose src/modules/<module>/autopilot*/selbst.js,
 // qui appelle selbstSchalterRegistrieren(...) à son chargement. Chargées ici une fois, avec la page (aucune autre lecture).
 import.meta.glob("../../*/autopilot*/selbst.js", { eager: true });
@@ -129,7 +129,7 @@ export default function SelbstWahl({ porten = null, start = null, nurLesen = fal
         <p className="zsw-satz">{tt(T.satz)}</p>
       </div>
       <Wahl wert={gewaehlt} setzen={(n) => setWahl(n)} darf={darf} laeuft={laeuft} />
-      {vorschau ? <p className="zsw-vorschau" data-anker="zwilling.selbststaendigkeit.vorschau">{tt(vorschauSatz(vorschau))}</p> : null}
+      {vorschau ? <p className="zsw-vorschau" data-anker="zwilling.selbststaendigkeit.vorschau">{tt(vorschauSatz(vorschau))}{lesbarAn() ? <><br /><small data-lesbar="eingestellt">{tt(AUTONOMIE_WORT.hinweis)}</small></> : null}</p> : null}
       <div className="zsw-reihe">
         {darf ? <button type="button" className="zsw-ja" disabled={laeuft || gewaehlt === d.global} title={gewaehlt === d.global ? tt("Diese Stufe gilt schon.") : ""} onClick={ja}>{tt(T.ja)}</button>
           : <span className="zsw-leise">{tt(T.nurGf)}</span>}

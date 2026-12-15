@@ -4,7 +4,7 @@
 //  maîtresse zwilling:autopilot_1214. AUS : la carte n'est jamais montée, rien n'est lu (autopilotMeisterAn).
 //  Concept §14 (niveaux 1–5), §15 (« une page, trois réglages au plus ») : un choix, un aperçu, un « Ja ».
 // ============================================================
-import { autopilotMeisterAn } from "../../../lib/autopilot/autopilot.js";
+import { autopilotMeisterAn } from "../../../lib/autopilot/autopilot.js"; import { lesbarAn, AUTONOMIE_WORT } from "../../../lib/hotfixLesbar1215.js";
 
 export const selbstAn = () => autopilotMeisterAn();
 
@@ -45,7 +45,7 @@ const GRUND = { lohn: "Lohn", projekte: "Projekte", eigene: "deine Zeilen", zeil
 export function vorschauSatz(v) {
   if (!v || typeof v !== "object" || !Number.isFinite(v.allein)) return "";
   const gruende = Object.entries(v.warum || {}).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]).map(([k]) => GRUND[k] || k);
-  const allein = `${v.allein} ${v.allein === 1 ? "Aktion läuft" : "Aktionen laufen"} von allein`;
+  const allein = lesbarAn() ? `${v.allein} ${v.allein === 1 ? "Aktion darf" : "Aktionen dürfen"} von allein laufen (${AUTONOMIE_WORT.eingestellt})` : `${v.allein} ${v.allein === 1 ? "Aktion läuft" : "Aktionen laufen"} von allein`;
   const bleiben = v.bleiben ? ` · ${v.bleiben} ${v.bleiben === 1 ? "bleibt" : "bleiben"} bei dir${gruende.length ? `: ${gruende.join(", ")}` : ""}` : "";
   const ja = v.nach_ja ? ` · ${v.nach_ja} nach deinem Ja` : "";
   return `${allein}${ja}${bleiben}`;
