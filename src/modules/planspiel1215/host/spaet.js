@@ -1,0 +1,7 @@
+// ============================================================
+//  PLANSPIEL 1215 — LE module chargé à la demande (clé AN seulement) : les données de la ville (appDaten.jsx) et les vues O6
+//  (vues/VuesInnen.jsx). UN seul point d'import() pour les deux : sinon le découpage de l'app (scripts/lib/chunk-plan.mjs)
+//  verrait les lecteurs partagés par deux morceaux et les hisserait dans « geteilt », chargé par tous, clé AUS comprise.
+// ============================================================
+export { appDatenLaden, quellenLesen, schritteAusLesen } from "./appDaten.jsx";
+export { PlanspielAusnahmen, PlanspielEinstellen } from "./vues/VuesInnen.jsx";

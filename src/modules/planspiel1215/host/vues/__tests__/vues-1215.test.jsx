@@ -6,6 +6,9 @@
 //   ④ règles de la maison : pas de <select>, pas de champ date, pas de px sauf 1px, pas de #000, « Std. » jamais « h »
 // ============================================================
 import { describe, it, expect, vi, afterEach } from "vitest";
+// 15.12 (H1) : PlanspielVues.jsx est une porte paresseuse (React.lazy → host/spaet.js) ; un rendu statique n'en montrerait que
+//  le fallback. Ici, les écrans Leitstand / Regler reçoivent l'implémentation directement ; la porte a son propre banc (fin du fichier).
+vi.mock("../PlanspielVues.jsx", async () => await import("../VuesInnen.jsx"));
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 import { readFileSync } from "node:fs";
@@ -144,7 +147,7 @@ describe("③ rendu, clé AN", () => {
     regeln(html.slice(html.indexOf('data-anker="planspiel-1215.vues.ausnahmen"'), html.indexOf("</details>", html.indexOf('data-anker="planspiel-1215.vues.ausnahmen"'))));   // l'écran hôte garde son CSS d'hier
   });
   it("Vue Ausnahmen avec lecteurs : rangée, bouton Öffnen", async () => {
-    const { PlanspielAusnahmen } = await import("../PlanspielVues.jsx");
+    const { PlanspielAusnahmen } = await import("../VuesInnen.jsx");
     const leser = { ablaeufe: () => LESEN.ablaeufe, signale: () => LESEN.signale };
     const html = r(h(PlanspielAusnahmen, { daten: {}, drole: "lohn", heute: "2026-12-15", onGehZu: () => {}, leser }));
     expect(html.indexOf("Ablauf Zwei")).toBeLessThan(html.indexOf("Signal Eins"));
@@ -160,7 +163,7 @@ describe("③ rendu, clé AN", () => {
     expect(panel).toContain('data-tab="planspiel"');
     expect(panel).toContain("Planspiel · Einstellen");
     regeln(panel.slice(panel.indexOf('data-anker="planspiel-1215.vues.einstellen"'), panel.indexOf("</section>", panel.indexOf('data-anker="planspiel-1215.vues.einstellen"'))));   // l'écran hôte garde son CSS d'hier
-    const { PlanspielEinstellen } = await import("../PlanspielVues.jsx");
+    const { PlanspielEinstellen } = await import("../VuesInnen.jsx");
     const gf = r(h(PlanspielEinstellen, { daten: REGLER(true), profil: "chefin", zuTab: () => {}, leser: LESER_FAKTISCH }));
     expect(gf).toContain("Prüfen (erfunden)"); expect(gf).toContain("2 Werktage");
     expect(gf).not.toMatch(/disabled=""[^>]*data-geste="planspiel-einstellen"/);
@@ -175,5 +178,15 @@ describe("③ rendu, clé AN", () => {
     await lade(PROD);
     const { ReglerPanel } = await import("../../../../zwillingRegler/etape7/ReglerSeite.jsx");
     expect(r(h(ReglerPanel, { porten: {}, start: REGLER(true), seite: true }))).not.toContain('data-tab="planspiel"');
+  });
+});
+
+// 15.12 (H1, intégration) : la porte importée par Leitstand.jsx / ReglerSeite.jsx ne tire que React ; le reste arrive par import().
+describe("O6 · la porte des vues est légère", () => {
+  it("PlanspielVues.jsx n'importe statiquement que react", async () => {
+    const fs = await import("node:fs");
+    const src = fs.readFileSync(new URL("../PlanspielVues.jsx", import.meta.url), "utf8");
+    expect([...src.matchAll(/^import .* from "([^"]+)";/gm)].map((m) => m[1])).toEqual(["react"]);
+    expect(src).toContain('import("../spaet.js")');
   });
 });

@@ -156,7 +156,7 @@ describe("⑧ l'hôte : lectures existantes → ville, lecteurs, droits, gestes"
     const f = alleLesen({ meinZwilling: null }, { profil: "chefin", heute: "2026-12-15" });
     expect(f.ablaeufe.nichtGemessen.map((x) => x.id || x)).toContain("dran"); for (const n of ["signale", "regelkreis", "wasWaere"]) { expect(Array.isArray(f[n].eintraege)).toBe(true); expect(f[n].stand).not.toBe("fehler"); }   // O2–O4 fusionnés : de vrais lecteurs, sans lecture → ce qu'ils savent du code, le reste « nicht gemessen »
     // O1 : « Du bist dran » d'abord des dossiers ; sinon la lecture de « Mein Zwilling » ; sinon null
-    const { schritteAusLesen } = await import("../PlanspielTor.jsx");
+    const { schritteAusLesen } = await import("../appDaten.jsx");
     expect(schritteAusLesen({ eintraege: [{ art: "dran", name: "Ablauf X", nr: 2, von: 5, schritt: "Schritt Y", frist: "2026-12-16" }, { art: "ablauf", name: "Z" }], nichtGemessen: [] })).toEqual([{ name: "Ablauf X", nr: 2, anzahl: 5, titel: "Schritt Y", frist: "2026-12-16" }]);
     expect(schritteAusLesen({ eintraege: [], nichtGemessen: [{ id: "dran" }] }, { schritte: [{ name: "A", nr: 1, anzahl: 2, titel: "T" }] })).toEqual([{ name: "A", nr: 1, anzahl: 2, titel: "T", frist: null }]);
     expect(schritteAusLesen({ eintraege: [], nichtGemessen: [{ id: "dran" }] }, null)).toBe(null);
