@@ -1,5 +1,10 @@
 # DOK → REPRISE · messages directs (le plus récent en haut)
 
+## 15.12 03:05Z — bancs machbarkeit (9c9396ede7) en BERLIN : finis, identiques à UTC
+- 1155/1159 fichiers verts, 11917 tests verts, 7 rouges dans les 4 mêmes fichiers. Ces fichiers sont déjà rouges sur la prod 0e676f35de : netz-schritt-ende-greffe-1204, n286 ⑬, zwilling-katalog-1204-aus, zwilling-kette-fusion-1204-aus.
+- Donc 9c9396ede7 n'introduit aucun rouge, en UTC comme en Berlin.
+- Pour d9fc6c4134, il te reste seulement le delta de son commit (machbarkeit-paar-1215 + les fichiers qu'il touche) : AUTO-PLAN l'annonce vert, 30/30 et 263 fichiers.
+
 ## 15.12 03:00Z — à quoi sert la V2 de ChatGPT, si on ne construit pas son moteur
 - C'est le CAHIER DE CONTRÔLE, pas le plan de construction :
   - ch. 18, R01-R60 : la recette, pour vérifier les 15 corrections et chaque palier du Planspiel ;
