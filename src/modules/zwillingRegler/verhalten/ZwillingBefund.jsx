@@ -14,7 +14,7 @@
 import { Component, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { modulVerhaltenAn } from "./schalter.js";
-import { ZVH_CSS } from "./stil.js"; import EntlastenFalte from "../../../components/EntlastenFalte.jsx"; import { ZahlenKnoepfe, GrundKnoepfe } from "./befundKnoepfe1214.jsx";   // hotfix:abdeckung_1214 : tuiles et fonctions cliquables (seulement si le Befund en porte)
+import { ZVH_CSS } from "./stil.js"; import EntlastenFalte from "../../../components/EntlastenFalte.jsx"; import { ZahlenKnoepfe, GrundKnoepfe } from "./befundKnoepfe1214.jsx"; import EinsatzRuhig from "./EinsatzRuhig1215.jsx";   // hotfix:abdeckung_1214 : tuiles et fonctions cliquables (seulement si le Befund en porte)
 
 const MAX = 6;
 export const ZVH_RUHIG_CSS = `
@@ -87,7 +87,7 @@ function Aktion({ a }) {
 
 function Ansicht({ b, anker }) {
   if (!b) return null;
-  if (b.ruhig || (!(b.zeilen || []).length && !(b.zahlen || []).some((z) => z.n))) return <Ruhig anker={anker} ueber={b.ueber} text={b.ruhigText || b.titel} sub={b.ruhigSub || ""} />;
+  if (b.kurz1215) return <EinsatzRuhig b={b} anker={anker} voll={b.ruhig ? (b.ruhigSub ? tt(b.ruhigSub) : null) : <Ansicht b={{ ...b, kurz1215: null, aktion: null }} anker={anker} />} />; if (b.ruhig || (!(b.zeilen || []).length && !(b.zahlen || []).some((z) => z.n))) return <Ruhig anker={anker} ueber={b.ueber} text={b.ruhigText || b.titel} sub={b.ruhigSub || ""} />;
   return (<EntlastenFalte id={anker} titel={tt(String(b.ueber || "Zwilling").replace(/^Zwilling\s*·\s*/, ""))} kurz={[tt(b.titel || ""), ...(b.zahlen || []).filter((z) => z && z.n).slice(0, 2).map((z) => `${z.n} ${tt(z.text || "")}`)].filter(Boolean).join(" · ")}>{/* hotfix:entlasten_1215 : replié sur son fait (AUS : la section seule) */}
     <section className="zvh no-print" data-anker={anker} aria-label={tt(b.ueber)}>
       <style>{ZVH_CSS + ZVH_RUHIG_CSS}</style>
