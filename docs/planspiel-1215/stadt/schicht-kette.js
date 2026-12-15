@@ -74,7 +74,7 @@
   const std = (x) => A.std(x);
   const datum = (iso) => { if (!iso) return null; const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(iso); return m ? `${m[3]}.${m[2]}., ${m[4]}:${m[5]} Uhr` : iso; };
   const gold = (rid) => (A.goldwert ? A.goldwert(rid) : null);
-  const k13 = () => { const g = gold("Z-MON-04"); return g && !g.richtig ? g.anzeige : (A.korrektur(13).text || "wird korrigiert (Korrektur 13)"); };
+  const k13 = () => { const g = gold("Z-MON-04"); return g && !g.richtig ? `${g.ziel} (Korrektur ${g.korr} offen)` : (A.korrektur(13).text || "wird korrigiert (Korrektur 13)"); };
   const bedObj = (key) => A.bedingungen().find((b) => b.key === key);
   const bedGlied = (b) => { if (b.key === "system") return 3; const s = [...new Set(b.regeln.map((r) => REGEL_GLIED[r]).filter(Boolean))]; return s.length ? s[0] : null; };
   const bedProfil = (key) => { const b = bedObj(key); return b ? b.profil : null; };
@@ -225,7 +225,7 @@
     const wasser = box(5.8, 0.06, 3.6, "#5A100C", { leucht: "#E0352B", leuchtStaerke: 0.8, rau: 0.2, metall: 0.4 }); wasser.position.set(86.5, 0.32, 28.2); becken.add(wasser);
     mk(becken, "luecke");
     if (!Z.ruhig()) Z.tick((dt, t) => { wasser.material.emissiveIntensity = 0.7 + 0.25 * Math.sin(t * 1.6); });
-    L(G, `<b>Lücke</b><br>${std(k.luecke)}`, 86.5, 2.2, 28.4, { k: "luecke", lod: 2, cls: "rot" });
+    L(G, `<b>Lücke</b><br>${std(k.luecke)} zu prüfen`, 86.5, 2.2, 28.4, { k: "luecke", lod: 2, cls: "rot" });
 
     // Signal : der Engpass meldet sich zum Turm des Zwillings (nur wenn die Kern-Schicht da ist)
     const turm = Z.wo("zw.tuerme"); if (turm && k.engpass) mk(Z.lichter(new (T().LineCurve3)(Z.V(GX[k.engpass - 1], 4, ZL + 2), turm.clone().setY((turm.y || 0) + 10)), { farbe: "z-blau", anzahl: 5, tempo: 0.12, hebung: 0, groesse: 0.12 }), `g${k.engpass}`);
@@ -395,10 +395,10 @@
       const verl = n === 3 ? k13() : g.gemessen ? (g.verlust > 0 ? `− ${std(g.verlust)}` : "kein Verlust") : "nicht gemessen";
       const satzN = {
         1: `Bahnhof 1 · Beauftragt: hier kommen die beauftragten Stunden der Baustellen an (100 %). Diese Woche ${std(g.stunden)}.`,
-        2: `Bahnhof 2 · Geplant: hier setzt die Einsatzleitung die Schichten in den Plan; ${std(g.stunden)} sind geplant, ${std(g.verlust)} gehen hier verloren.`,
+        2: `Bahnhof 2 · Geplant: hier setzt die Einsatzleitung die Schichten in den Plan; ${std(g.stunden)} sind geplant, ${g.verlust > 0 ? `${std(g.verlust)} gehen hier verloren` : "hier geht nichts verloren"}.`,
         3: `Bahnhof 3 · Bestätigt: hier bestätigen die Leute ihre Schichten; ${std(g.stunden)} sind bestätigt. Hier hakt es am stärksten (Engpass). Die Zahl der offenen Stunden: ${k13()}.`,
-        4: `Bahnhof 4 · Durchgeführt: hier wird festgestellt, dass die Schicht stattgefunden hat (Ist-Zeit, Präsenz, Durchführung); ${std(g.stunden)} sind belegt.`,
-        5: `Bahnhof 5 · Nachgewiesen: das LN-Postamt; ${std(g.stunden)} sind durch einen Leistungsnachweis belegt. Ein fehlender LN ist nie verloren, er kann noch kommen.`,
+        4: `Bahnhof 4 · Durchgeführt: hier wird festgestellt, dass die Schicht stattgefunden hat (Ist-Zeit, Präsenz, Durchführung); ${g.gemessen ? `${std(g.stunden)} sind belegt` : "diese Woche ist noch nichts festgestellt: nicht gemessen, keine falsche 0"}.`,
+        5: `Bahnhof 5 · Nachgewiesen: das LN-Postamt; ${g.gemessen ? `${std(g.stunden)} sind durch einen Leistungsnachweis belegt` : "diese Woche liegt noch kein Leistungsnachweis vor: nicht gemessen"}. Ein fehlender LN ist nie verloren, er kann noch kommen.`,
         7: "Bahnhof 7 · Bilanz: der Wasserturm füllt sich mit den Abrufen am LV-Tracker. In der Übungswelt nicht gemessen; die LV-Hülle daneben ist nur geschätzt.",
       }[n];
       const reg = { 1: ["Z-MON-01", "Z-KET-01", "Z-LEI-02"], 2: ["Z-MON-01", "Z-KET-02", "Z-ZIE-04"], 3: ["Z-MON-01", "Z-MON-02", "Z-MON-04", "Z-KET-03", "Z-KET-07", "Z-ZIE-02", "Z-LEI-03"], 4: ["Z-MON-03", "Z-KET-04", "Z-LEI-04", "Z-LEI-08", "Z-LEI-12", "Z-REG-04"], 5: ["Z-KET-05", "Z-ZIE-05", "Z-LEI-05", "Z-WIR-01", "Z-WIR-02"], 7: ["Z-KET-15", "Z-LEI-01", "Z-LEI-06", "Z-LEI-09", "Z-LEI-11"] }[n];

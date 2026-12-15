@@ -27,7 +27,7 @@
   function goldZahlen(id, i, mo) {
     const ids = [...new Set([...(i.register || []), ...(mo.register || [])])]; if (!ids.length) return "";
     const z = ids.map((r) => A.goldwert(r)).filter(Boolean); if (!z.length) return "";
-    return `<div class="zw-gold"><span class="zw-label">Zahlen im Register 1215</span>${z.map((g) => `<div><code>${esc(g.id)}</code> <b class="${g.richtig ? "" : "zps-muted"}">${esc(g.anzeige)}</b><small>${esc(g.schirm)} · ${esc(g.periode || "")}</small></div>`).join("")}</div>`;
+    return `<div class="zw-gold"><span class="zw-label">Zahlen im Register 1215</span>${z.map((g) => `<div><code>${esc(g.id)}</code> <b>${esc(g.ziel)}</b>${g.richtig ? "" : `<small class="zps-muted">Die App zeigt das heute noch anders · wird korrigiert (Korrektur ${esc(String(g.korr))})</small>`}<small>${esc(g.schirm)} · ${esc(g.periode || "")}</small></div>`).join("")}</div>`;
   }
   function panel(id) {
     const i = info(id) || { name: id, art: "" }, mo = A.motor(id) || i.motor || {};
@@ -67,13 +67,13 @@ ${oeffnet}
   // ---- page ----
   function satz() {
     const k = A.kette(), g = A.glied(k.engpass), bed = A.bedingungen().reduce((a, b) => a + (b.key === "kraftstoff" ? 0 : b.offen), 0);
-    return `Diese Woche fehlen <b>${A.zahl(k.luecke)} Std.</b> · es hakt bei <em>${esc(g.label)}</em> · ${bed} offene Fälle halten Stunden fest`;
+    return `Diese Woche sind <b>${A.zahl(k.luecke)} Std.</b> zu prüfen · es hakt bei <em>${esc(g.label)}</em> · ${bed} offene Fälle halten Stunden fest`;
   }
   function kopf() {
     const k = A.kette(), g = A.glied(k.engpass), bed = A.bedingungen().reduce((a, b) => a + (b.key === "kraftstoff" ? 0 : b.offen), 0);
     return `<header class="zw-kopf"><div><span class="zw-label">Digitaler Zwilling · Planspiel</span><h1>Die Stadt des Zwillings</h1>
 <p>Der ganze Zwilling, so wie er programmiert ist, als eine Stadt mit Bahn. Drehen, zoomen, anklicken: ein Klick zeigt alles, was dazugehört, und welches Fenster der App sich öffnet.</p></div>
-<div class="zw-kz"><div><span>Offene Stunden</span><b>${A.zahl(k.luecke)} Std.</b></div><div><span>Hier hakt es</span><b>${k.engpass} · ${esc(g.label)}</b></div><div><span>Offene Fälle</span><b>${bed}</b></div><div><span>Heute selbst erledigt</span><b class="zps-muted">nicht gemessen</b></div></div></header>`;
+<div class="zw-kz"><div><span>Stunden zu prüfen</span><b>${A.zahl(k.luecke)} Std.</b></div><div><span>Hier hakt es</span><b>${k.engpass} · ${esc(g.label)}</b></div><div><span>Offene Fälle</span><b>${bed}</b></div><div><span>Heute selbst erledigt</span><b class="zps-muted">nicht gemessen</b></div></div></header>`;
   }
   function steuer() {
     return `<div class="zw-steuer"><div class="zw-seg" role="group" aria-label="Sicht">${SICHT.map(([k, t]) => `<button data-sicht="${k}" aria-pressed="${S.sicht === k}">${t}</button>`).join("")}</div>

@@ -1,11 +1,11 @@
 # Stadt 3D — banc « rien ne manque » (PRUEFUNG)
 
-Généré par `scripts/planspiel-1215/stadt-pruefen.cjs` le 2026-12-15 05:33 UTC. Base : `inventar/inventar.json` (914 éléments, 706 interactions dont 183 Drähte, 21 scénarios, 11 hiérarchies, 70 phases, 61 mots).
-Couches présentes : kern, kette, netz, wechsel, zeit (fichiers : schicht-kern.js, schicht-kette.js, schicht-netz.js, schicht-wechsel.js, schicht-zeit.js). Ids dans la ville : 1065 (cliquables : 1064).
+Généré par `scripts/planspiel-1215/stadt-pruefen.cjs` le 2026-12-15 05:39 UTC. Base : `inventar/inventar.json` (914 éléments, 706 interactions dont 183 Drähte, 21 scénarios, 11 hiérarchies, 70 phases, 61 mots).
+Couches présentes : kern, kette, netz, wechsel, zeit (fichiers : schicht-kern.js, schicht-kette.js, schicht-netz.js, schicht-wechsel.js, schicht-zeit.js). Ids dans la ville : 1147 (cliquables : 1143).
 
 ## Résumé
 
-**Éléments 635/914 · interactions 316/706 · scénarios 9/21 · hiérarchies 5/11 · phases 39/70 · mots obligatoires 21/30 · comptes 26/27 · erreurs console 0 · débordement aucun · plan 2D 2 ids absents · FPS 1440 2.6.**
+**Éléments 635/914 · interactions 378/706 · scénarios 9/21 · hiérarchies 5/11 · phases 39/70 · mots obligatoires 21/30 · comptes 26/27 · erreurs console 0 · débordement aucun · plan 2D 2 ids absents · FPS 1440 1.2.**
 
 Comment un élément est « trouvé » : (id) l'id d'inventaire est cité dans un info() ; (table) table de correspondance du banc ; (code) un code du nom (snake_case, Glied n, Korrektur n, code d'assistant) est le dernier segment d'un id ; (texte) les mots du nom se lisent dans un même info() ou une même étiquette. Une interaction est trouvée si ses deux bouts sont trouvés et reliés (bezug d'une couche, ou un même pas de scénario), ou si son id / son texte est dans une Wechselwirkung. « texte » est une preuve faible : à confirmer à l'œil.
 
@@ -14,16 +14,16 @@ Comment un élément est « trouvé » : (id) l'id d'inventaire est cité dans u
 | Contrôle | Attendu | Trouvé | État |
 |---|---|---|---|
 | Erreurs de console (5 pages) | 0 | 0 | OK |
-| Ids cliquables avec info().satz | 1064 | 1064 | OK |
-| Ids cliquables dans le registre (element-motor.json construit, 1090 entrées) | 1064 | 1064 | OK |
-| Plan 2D : tous les ids placés | 1063 | 1063 (dont 26 paie sans lien) | OK |
+| Ids cliquables avec info().satz | 1143 | 1143 | OK |
+| Ids cliquables dans le registre (element-motor.json construit, 1198 entrées) | 1143 | 1143 | OK |
+| Plan 2D : tous les ids placés | 1145 | 1145 (dont 26 paie sans lien) | OK |
 | Débordement horizontal 1440 dunkel | 0 | 0 | OK |
 | Débordement horizontal 1440 hell | 0 | 0 | OK |
 | Débordement horizontal 390 hell | 0 | 0 | OK |
 | Débordement horizontal 390 dunkel | 0 | 0 | OK |
-| FPS moyen 1440 (après 6 s, sur 3 s, swiftshader logiciel) | ≥ 30 visé | 2.6 | LENT (rendu logiciel) |
-| Meshes et lignes dans la scène | < 3000 visé | 3138 | LOURD |
-| Clic sur une Wechselwirkung → panneau | ouvert | ww.1 ouvert | OK |
+| FPS moyen 1440 (après 6 s, sur 3 s, swiftshader logiciel) | ≥ 30 visé | 1.2 | LENT (rendu logiciel) |
+| Meshes et lignes dans la scène | < 3000 visé | 3050 (? 1 · kern 778 · kette 996 · netz 968 · wechsel 91 · zeit 216) | LOURD |
+| Clic sur une Wechselwirkung → panneau | ouvert | ww.1014 ouvert | OK |
 
 ## 2. Comptes
 
@@ -55,7 +55,7 @@ Comment un élément est « trouvé » : (id) l'id d'inventaire est cité dans u
 | Autonomie auto.* | 5 | 5 | OK |
 | Phasen phase.* | — | 19 | info |
 | Schutz schutz.* | — | 4 | info |
-| Wechselwirkungen ww.* | — | 40 | info |
+| Wechselwirkungen ww.* | — | 122 | info |
 
 ## 3. Éléments de l'inventaire, par famille
 
@@ -167,43 +167,43 @@ Comment un élément est « trouvé » : (id) l'id d'inventaire est cité dans u
 
 | Groupe | Attendu | Trouvé | État |
 |---|---|---|---|
-| Regelkreis: Soll-Abstieg | 15 | 7 | MANQUE 8 |
-| Regelkreis: Ist-Messung | 16 | 10 | MANQUE 6 |
+| Regelkreis: Soll-Abstieg | 15 | 9 | MANQUE 6 |
+| Regelkreis: Ist-Messung | 16 | 11 | MANQUE 5 |
 | Regelkreis: geschlossene Schleife (K ch. 2) | 7 | 3 | MANQUE 4 |
-| Störung → … → Profil (Krankmeldung) | 24 | 8 | MANQUE 16 |
-| Ereignisse (Kap. 13): wer wird gleichzeitig benachrichtigt | 17 | 10 | MANQUE 7 |
-| Vorsteuerung | 7 | 1 | MANQUE 6 |
+| Störung → … → Profil (Krankmeldung) | 24 | 9 | MANQUE 15 |
+| Ereignisse (Kap. 13): wer wird gleichzeitig benachrichtigt | 17 | 11 | MANQUE 6 |
+| Vorsteuerung | 7 | 3 | MANQUE 4 |
 | Beobachter · Totzeit · Frische | 10 | 6 | MANQUE 4 |
-| Regelung (Schleife schließen) | 5 | 2 | MANQUE 3 |
+| Regelung (Schleife schließen) | 5 | 3 | MANQUE 2 |
 | Fristen | 5 | 0 | MANQUE 5 |
 | Profil, Kacheln, Tempo, Lernen | 8 | 3 | MANQUE 5 |
-| Kette: Bedingungen, Ausnahmen, Module | 19 | 6 | MANQUE 13 |
-| Handlungsketten | 19 | 10 | MANQUE 9 |
+| Kette: Bedingungen, Ausnahmen, Module | 19 | 8 | MANQUE 11 |
+| Handlungsketten | 19 | 12 | MANQUE 7 |
 | Netz: Struktur | 17 | 1 | MANQUE 16 |
-| Netz: Starten (134 startet) | 11 | 1 | MANQUE 10 |
+| Netz: Starten (134 startet) | 11 | 4 | MANQUE 7 |
 | Netz: Melden, weitergeben, schließen | 9 | 0 | MANQUE 9 |
 | Netz: Eskalation | 8 | 3 | MANQUE 5 |
-| Netz: Steuern, sehen, messen, lernen | 29 | 3 | MANQUE 26 |
-| Katalog → Profile (Verteilung) | 28 | 11 | MANQUE 17 |
-| Abwesenheit → Vertretung / Träger | 6 | 1 | MANQUE 5 |
+| Netz: Steuern, sehen, messen, lernen | 29 | 4 | MANQUE 25 |
+| Katalog → Profile (Verteilung) | 28 | 15 | MANQUE 13 |
+| Abwesenheit → Vertretung / Träger | 6 | 2 | MANQUE 4 |
 | Profilschleife: Ziel → Regel → Fakt → Ist | 8 | 0 | MANQUE 8 |
 | Regler: Simulationen | 15 | 2 | MANQUE 13 |
-| Autonomie → wer handelt | 14 | 4 | MANQUE 10 |
-| Anschlüsse: Assistenten ↔ Schleife | 43 | 12 | MANQUE 31 |
-| Module (Kap. 6): Wechselwirkungen in den Vierteln | 24 | 17 | MANQUE 7 |
+| Autonomie → wer handelt | 14 | 5 | MANQUE 9 |
+| Anschlüsse: Assistenten ↔ Schleife | 43 | 27 | MANQUE 16 |
+| Module (Kap. 6): Wechselwirkungen in den Vierteln | 24 | 22 | MANQUE 2 |
 | Ein Klick verbindet (Planspiel) | 7 | 2 | MANQUE 5 |
-| Drähte (183) | 183 | 58 | MANQUE 125 |
-| Starter (8, Server ohne Browser) | 8 | 4 | MANQUE 4 |
+| Drähte (183) | 183 | 64 | MANQUE 119 |
+| Starter (8, Server ohne Browser) | 8 | 5 | MANQUE 3 |
 | Signal → Funktion (Register) | 38 | 38 | OK |
 | Ablauf → Funktionen (Schritte) | 53 | 53 | OK |
-| Ablauf → Glied/Bedingung (Zuordnung P §5) | 53 | 40 | MANQUE 13 |
+| Ablauf → Glied/Bedingung (Zuordnung P §5) | 53 | 53 | OK |
 
 ## 5. Scénarios, hiérarchies, phases, mots
 
 | Item | Attendu | Trouvé | État |
 |---|---|---|---|
 | S-001 Montag 05:40 — Sipo krank (Ledermuseum) — Abnahmetest in der Übungswel | 1 | « Montag 05:40 » | OK |
-| S-002 Propagation 1 — Krankmeldung | 1 | « Warum? LN zu spät » | OK |
+| S-002 Propagation 1 — Krankmeldung | 1 | « Warum? und harte Fälle · LN zu spät » | OK |
 | S-003 Propagation 2 — Planänderung | 1 | « Die 8 Ereignisse » | OK |
 | S-004 Propagation 3 — Neuer Auftrag (bereits angenommen, nie ‚können wir ihn | 1 | — | MANQUE |
 | S-005 Propagation 4 — Baustellenende | 1 | « Montag 05:40 » | OK |
@@ -211,13 +211,13 @@ Comment un élément est « trouvé » : (id) l'id d'inventaire est cité dans u
 | S-007 Propagation 6 — Nachweis / TÜV / Führerschein läuft ab | 1 | « Montag 16:00 → 17:00 » | OK |
 | S-008 Propagation 7 — LN im Rücklauf abgelehnt | 1 | — | MANQUE |
 | S-009 Propagation 8 — Arbeitsunfall (Alarm direkt oben bei der GF) | 1 | « Die 8 Ereignisse » | OK |
-| S-010 Kaskade Arbeitsunfall im Netz (Prod-Probe 28.11, schlimmster Fall) | 1 | « Arbeitsunfall-Kaskade » | OK |
+| S-010 Kaskade Arbeitsunfall im Netz (Prod-Probe 28.11, schlimmster Fall) | 1 | — | MANQUE |
 | S-011 Variante ohne Verwaltung | 1 | — | MANQUE |
 | S-012 ‚Was wäre, wenn‘ des Netzes | 1 | — | MANQUE |
 | S-013 Vertretung eines abwesenden Titulars | 1 | — | MANQUE |
 | S-014 Eskalation einer verspäteten Etappe (tank_beleg_fehlt#1, Frist 2 T) | 1 | — | MANQUE |
 | S-015 Frist im Regler ändern (Nachweis-Vorwarnung 30 → 45 T) | 1 | — | MANQUE |
-| S-016 ‚Warum?‘ und harte Fälle | 1 | — | MANQUE |
+| S-016 ‚Warum?‘ und harte Fälle | 1 | « Warum? und harte Fälle · LN zu spät » | OK |
 | S-017 2. Testfall: neue Baustelle + 2 Ausfälle + Panne + fehlendes Bett (nur | 1 | — | MANQUE |
 | S-018 LN fehlt | 1 | « Montag 16:00 → 17:00 » | OK |
 | S-019 Störung melden: Sperrpause entfällt | 1 | — | MANQUE |
@@ -247,7 +247,7 @@ Comment un élément est « trouvé » : (id) l'id d'inventaire est cité dans u
 
 ## 6. Couche wechsel — interactions entre quartiers
 
-Candidats : 57 · dessinés ici : 40 · déjà reliés par une autre couche (non redessinés) : 17 · un bout absent de la ville : 0.
+Candidats : 165 · dessinés ici : 122 · déjà reliés par une autre couche (non redessinés) : 43 · un bout absent de la ville : 0.
 
 | ww | Inventaire | Wechselwirkung | De → vers | État |
 |---|---|---|---|---|
@@ -308,10 +308,118 @@ Candidats : 57 · dessinés ici : 40 · déjà reliés par une autre couche (non
 | ww.55 | I036 · I122 | Frist durchspielen | rk.ziel → g3 | chez kern |
 | ww.56 | I099 | Regel 9 → Cockpit | kat.regel.9 → prof.cockpit | chez kern |
 | ww.57 | I100 | Regel 10 · Terrain meldet ans Büro | prof.sakra → prof.lnb | dessinée |
+| ww.1002 | I-0002 | steigt ab (gesamtAbgeleitet, Rang  … | rk.ziel → g1 | chez kern |
+| ww.1003 | I-0003 | Form des erlaubten Verlusts (Rang  … | rk.ziel → g1 | chez kern |
+| ww.1006 | I-0006 | plan_bestaetigt / ln_3t → Fristen  … | soll.rang.3 → g3 | chez kern |
+| ww.1008 | I-0008 | erster nicht leerer Rang gewinnt,  … | soll.rang.1 → g1 | chez kern |
+| ww.1014 | I-0014 | Ziel ohne frische Messung wird abg … | g3 → rk.hebel | dessinée |
+| ww.1021 | I-0021 | LV-Abrufe (Mengen), begrenzt durch … | rk.beobachter → g7 | chez kern |
+| ww.1049 | I-0049 | an das Glied gehängt, das er löst  … | sig.schicht_problem → g3 | dessinée |
+| ww.1053 | I-0053 | Karte an das Profil (v-Profile) ;  … | kat → ver.master.chefin | dessinée |
+| ww.1061 | I-0061 | Stufen 60/30/7 T, Frist nachweis 3 … | stoer → sig.pflicht_vor_einsatz | dessinée |
+| ww.1066 | I-0066 | Rückgaben · Ende Buchungen · letzt … | stoer → bed.material | dessinée |
+| ww.1067 | I-0067 | Akte + Nachweise · PSA · Einweisun … | stoer.aufnahme → prof.verwaltung | chez kern |
+| ww.1068 | I-0068 | Erneuerung · ab Datum nicht planba … | stoer → prof.verwaltung | dessinée |
+| ww.1070 | I-0070 | GF: Alarm direkt · Fuhrpark+Verwal … | rk.alarm → prof.fuhrpark | dessinée |
+| ww.1072 | I-0072 | Sperrpause entfällt | rk.stoerung → prof.projektmanager | dessinée |
+| ww.1073 | I-0073 | Panne | rk.stoerung → prof.fuhrpark | dessinée |
+| ww.1077 | I-0077 | Ablauf gestartet | stoer → fn.fuhrpark_uebergabe | dessinée |
+| ww.1078 | I-0078 | Ablauf gestartet | stoer.aufnahme → fn.personal_lohn | dessinée |
+| ww.1079 | I-0079 | Ablauf + ‚Dokument anfordern autom … | stoer → abl.nachweis_ablauf | dessinée |
+| ww.1081 | I-0081 | schließt sich mit der Quelle oder  … | rk.vorsteuerung → ev.krank | dessinée |
+| ww.1082 | I-0082 | Horizont 28 T (1–90): künftige blo … | bed.gleis → sig.pflicht_vor_einsatz | dessinée |
+| ww.1089 | I-0089 | Schätzung + Spanne (geschätzt) | rk.beobachter → g4 | chez kern |
+| ww.1091 | I-0091 | Plan bestätigt + Abrufe + Quote →  … | rk.beobachter → g7 | chez kern |
+| ww.1093 | I-0093 | geht NIE hinein (Filter ‚nicht gez … | rk.beobachter → luecke | dessinée |
+| ww.1099 | I-0099 | neue Messung: kleiner → wirkt ; 0  … | luecke → kat | dessinée |
+| ww.1116 | I-0116 | REGEL_GLIED: Bedingungsregeln löse … | sig.pflicht_vor_einsatz → g2 | dessinée |
+| ww.1117 | I-0117 | katalogWirkung: ein Bedingungs-Pro … | sig.pflicht_vor_einsatz → g4 | dessinée |
+| ww.1118 | I-0118 | verschiedene Stunden (einmal gezäh … | sig.pflicht_vor_einsatz → zw.leitstand | dessinée |
+| ww.1128 | I-0128 | beste Aktion (Zeile ≥ 3) läuft sel … | verh.band_handeln → g5 | dessinée |
+| ww.1140 | I-0140 | Aufgabe → unterkunft_geprueft | kette.abwesenheit.5 → sig.unterkunft_fehlt | dessinée |
+| ww.1145 | I-0145 | Frist in 30 T, die eine Schicht be … | stoer → kette.erneuerung_nachweis | dessinée |
+| ww.1146 | I-0146 | Etappe 2: EL sichert die Schichten | kette.erneuerung_nachweis → sig.pflicht_vor_einsatz | dessinée |
+| ww.1147 | I-0147 | Baustelle → Glied 1 ; posten_eroef … | kette.neuer_auftrag → sig.material_nicht_bereit | dessinée |
+| ww.1149 | I-0149 | konto_einladen löscht konto_fehlt  … | kette.aufnahme → aus.17 | dessinée |
+| ww.1160 | I-0160 | bleibt ein NAME, nie geroutet | sig.abwesenheit_offen → g6 | dessinée |
+| ww.1172 | I-0172 | antrag_neu + Art → Starter Server | kette.erneuerung_nachweis → auf.verwaltung.1 | dessinée |
+| ww.1179 | I-0179 | Annehmen der GF → bestehender Star … | weiche.projekt_altlasten_steuer → rk.alarm | dessinée |
+| ww.1193 | I-0193 | Stufe 4 Geschäftsführung (+5 WT) | esk → rk.alarm | dessinée |
+| ww.1205 | I-0205 | fliegende Karte ‚Wartet auf dich‘  … | weiche.projekt_altlasten_steuer → rk.alarm | dessinée |
+| ww.1207 | I-0207 | gefiltert: GF alles, EL Planung, A … | blk → rk.alarm | dessinée |
+| ww.1221 | I-0221 | Vorschlag des Netzes in Schicht-St … | verh.aushang_vor_schicht → rk.hebel | dessinée |
+| ww.1222 | I-0222 | Zuordnung Ablauf → Glied / Bedingu … | auf.verwaltung.1 → g1 | dessinée |
+| ww.1227 | I-0227 | profile[] je Berechnung | kat → prof.teamleiter | dessinée |
+| ww.1228 | I-0228 | Zeile ‚cockpit‘ entfaltet sich in  … | prof.cockpit → rk.alarm | dessinée |
+| ww.1229 | I-0229 | geht an die vom Fakt betroffene Pe … | kat → prof.mitarbeiter | dessinée |
+| ww.1233 | I-0233 | Ereignis warnt auf einen Schlag di … | stoer.krank → bed.unterkunft | chez kern |
+| ww.1238 | I-0238 | verteilungNeuLesen sofort, sonst 5 … | kat → ev.krank | dessinée |
+| ww.1241 | I-0241 | Stunden, Abwesenheit, Geld eines M … | kat.regel.3 → g6 | dessinée |
+| ww.1252 | I-0252 | Antrag (Urlaub, Vorschuss, Krank)  … | prof.mitarbeiter → rk.alarm | dessinée |
+| ww.1253 | I-0253 | Delegation: ‚Fakt: Delegieren / Üb … | prof.teamleiter → auf.einsatzleitung.2 | dessinée |
+| ww.1256 | I-0256 | Zeilen gehen für den Tag zur Vertr … | kat.regel.11 → prof.teamleiter | dessinée |
+| ww.1278 | I-0278 | ≤ 3 Einstellungen je Profil | zw.regler → ver.master.chefin | dessinée |
+| ww.1284 | I-0284 | der Zwilling meldet | lv → rk.alarm | dessinée |
+| ww.1296 | I-0296 | LN-Versand jeden Montag 08:00 (+ v … | as.LN5 → g5 | chez kern |
+| ww.1298 | I-0298 | Fakten dieses Browsers (≤ 1/Min.,  … | zw.kompass → ev.krank | dessinée |
+| ww.1299 | I-0299 | Fakt → Titular-Profil(e), Vertretu … | kat → ver.master.chefin | dessinée |
+| ww.1300 | I-0300 | lesen die File | as.VW8 → ev.krank | dessinée |
+| ww.1301 | I-0301 | ln_pruefscore → File (lnb, qm), ni … | as.LN1 → ev.krank | dessinée |
+| ww.1302 | I-0302 | ln_fehlt → Verlust Glied 5 (Option … | as.LN2 → g5 | chez kern |
+| ww.1303 | I-0303 | lohn_pruefung (geschützt): Typ + R … | as.L1 → ev.krank | dessinée |
+| ww.1304 | I-0304 | kraftstoff_plausibilitaet → File ; … | as.KS1 → ev.krank | dessinée |
+| ww.1305 | I-0305 | fahrgemeinschaft_problem (Personen … | as.FG4 → ev.krank | dessinée |
+| ww.1306 | I-0306 | unterkunft_fehlt (× 8 Std. geschät … | as.U2 → sig.unterkunft_fehlt | dessinée |
+| ww.1307 | I-0307 | unterkunft_leerstand → File | as.U3 → ev.krank | dessinée |
+| ww.1308 | I-0308 | bestand_niedrig → Bedingung Materi … | as.M1 → sig.material_nicht_bereit | dessinée |
+| ww.1309 | I-0309 | statistik_massnahme → File (0 Std. … | as.ST3 → ev.krank | dessinée |
+| ww.1310 | I-0310 | Notation (Zahlen) → File (EL) | as.NO1 → ev.krank | dessinée |
+| ww.1311 | I-0311 | besetzung_abweichung → File (Rolle … | as.PR2 → ev.krank | dessinée |
+| ww.1312 | I-0312 | planung_funktion_offen / planung_s … | as.P2 → ev.krank | dessinée |
+| ww.1313 | I-0313 | lv_alarm → Glied 7 + Rang-Achse LV | rk.alarm → g7 | dessinée |
+| ww.1314 | I-0314 | Pflichten nicht gedeckt → File (ni … | as.VW4 → ev.krank | dessinée |
+| ww.1317 | I-0317 | Soll der Abdeckung (Glied 2) | g1 → as.P2 | dessinée |
+| ww.1318 | I-0318 | Plan gesendet → sie rechnen neu (I … | as.P13 → verh.fuhrpark_plan | dessinée |
+| ww.1319 | I-0319 | Unterkunft/FG sehen den VORGESCHLA … | g2 → as.FG1 | dessinée |
+| ww.1331 | I-0331 | Antwort mit Kette, Bedingungen, En … | g1 → as.J3 | dessinée |
+| ww.1339 | I-0339 | Etappe fehlt/übersprungen/verspäte … | as.Z14 → prof.teamleiter | dessinée |
+| ww.1342 | I-0342 | Antwortgewohnheiten → riskante Bes … | verh.bestaetigung_risiko → g3 | dessinée |
+| ww.1343 | I-0343 | geplant vs festgestellt → nur Wide … | verh.durchfuehrung_abgleich → g4 | dessinée |
+| ww.1346 | I-0346 | Plan ↔ Check-in ↔ LN ↔ gemeldete S … | verh.zeitbefund_abgleich → g6 | dessinée |
+| ww.1348 | I-0348 | Einreichen (Krank/Urlaub/Unfall) → … | prof.mitarbeiter → rk.alarm | dessinée |
+| ww.1349 | I-0349 | MA-Nachweise: vor Ablauf gewarnt + … | as.VW1 → prof.mitarbeiter | dessinée |
+| ww.1352 | I-0352 | Bautagebuch Behinderung → Projekt  … | as.PJ3 → g1 | chez kern |
+| ww.1353 | I-0353 | Aufgabe aus einer Abweichung → zur … | as.T3 → sig.kette_schritt_wartet | dessinée |
+| ww.1354 | I-0354 | Plan + Durchführung → LN vorbereit … | verh.ln_vorbereitet_geprueft → g5 | dessinée |
+| ww.1355 | I-0355 | LV-Wächter 25 % → lv_alarm → (L14) … | rk.alarm → fn.ln_ausgang | dessinée |
+| ww.1356 | I-0356 | SiPla-PDF → Bedarf Personen/Funkti … | as.PR1 → g2 | dessinée |
+| ww.1361 | I-0361 | Eintritt → Aufnahme-Kette ; Austri … | verh.stamm_nachweis_ein_austritt → kette.aufnahme | dessinée |
+| ww.1364 | I-0364 | Lehre geschlossen → kehrt zurück,  … | as.Z15 → verh.material_bestand | dessinée |
+| ww.1565 | I-0565 | Signal ln_abgelehnt landet bei der … | stoer.ln_abgelehnt → fn.ln_ausgang | dessinée |
+| ww.1604 | I-0604 | Ablauf speist dieses Glied / diese … | abl.altfall_klaerung → g1 | chez kette |
+| ww.1607 | I-0607 | 1:ln_ausgang(3 WT) | kette.audit_probe → fn.ln_ausgang | dessinée |
+| ww.1612 | I-0612 | Ablauf speist dieses Glied / diese … | abl.ausschreibung_angebot → g1 | chez kette |
+| ww.1616 | I-0616 | Ablauf speist dieses Glied / diese … | fn.fuhrpark_uebergabe → g4 | dessinée |
+| ww.1618 | I-0618 | Ablauf speist dieses Glied / diese … | fn.bilanz_eingang → g7 | dessinée |
+| ww.1620 | I-0620 | Ablauf speist dieses Glied / diese … | abl.einsatz_zur_rechnung → g7 | chez kette |
+| ww.1634 | I-0634 | Ablauf speist dieses Glied / diese … | fn.material_logistik → g7 | dessinée |
+| ww.1648 | I-0648 | Ablauf speist dieses Glied / diese … | abl.monatsabschluss_lohn → g6 | chez kette |
+| ww.1650 | I-0650 | Ablauf speist dieses Glied / diese … | fn.ln_ausgang → g1 | dessinée |
+| ww.1660 | I-0660 | Ablauf speist dieses Glied / diese … | abl.problem_baustelle → g4 | chez kette |
+| ww.1662 | I-0662 | Ablauf speist dieses Glied / diese … | abl.projekt_controlling → g1 | chez kette |
+| ww.1664 | I-0664 | Ablauf speist dieses Glied / diese … | abl.projekt_wochenstatus → g1 | chez kette |
+| ww.1670 | I-0670 | Ablauf speist dieses Glied / diese … | abl.qualitaet_baustelle → g4 | chez kette |
+| ww.1672 | I-0672 | Ablauf speist dieses Glied / diese … | abl.rechnung_verfolgung → g7 | chez kette |
+| ww.1674 | I-0674 | Ablauf speist dieses Glied / diese … | abl.schicht_tausch → g2 | chez kette |
+| ww.1678 | I-0678 | Ablauf speist dieses Glied / diese … | abl.steuer_finanzamt → g7 | chez kette |
+| ww.1680 | I-0680 | Ablauf speist dieses Glied / diese … | abl.storno_ausgangsrechnung → g7 | chez kette |
+| ww.1700 | I-0700 | Ablauf speist dieses Glied / diese … | abl.urlaub_antrag → g2 | chez kette |
+| ww.1704 | I-0704 | Ablauf speist dieses Glied / diese … | fn.personal_lohn → g6 | dessinée |
+| ww.1706 | I-0706 | Ablauf speist dieses Glied / diese … | abl.wochenplan_bestaetigung → g3 | chez kette |
 
 ## 7. Manques, par couche (avec suggestion)
 
-### kern — 164 point(s)
+### kern — 150 point(s)
 
 - élément E-0003 « Soll je Bedingung (0 Std. blockiert erlaubt oder Wert der Leitung bedingung:<k>) » (Soll ; dessin prévu : Grüne Soll-Marke an jeder Schranke der Unterstation)
 - élément E-0004 « Soll je Profil (soll_h, budget_h) » (Soll ; dessin prévu : Goldener Faden vom Gleis-Soll zum Stellwerk des Profils)
@@ -417,8 +525,6 @@ Candidats : 57 · dessinés ici : 40 · déjà reliés par une autre couche (non
 - interaction I-0007 « Median der 4 besten von 12 Wochen (Rang 5) + ‚erreichbar‘ » (Regelkreis: Soll-Abstieg) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
 - interaction I-0011 « ‚alle Bedingungen in Ordnung‘ → 0 Std. blockiert erlaubt » (Regelkreis: Soll-Abstieg) — bout(s) introuvable(s) : E-0003
 - interaction I-0012 « Monat (Std.) → Projekt/Woche → Profil/Tag → Schicht/Stunde (‚wie viele Schichten » (Regelkreis: Soll-Abstieg) — bout(s) introuvable(s) : E-0005
-- interaction I-0013 « Ziel ohne Hebel wird abgelehnt (‚ohne Hebel wird kein Ziel gesetzt‘) » (Regelkreis: Soll-Abstieg) — bout(s) introuvable(s) : E-0029
-- interaction I-0014 « Ziel ohne frische Messung wird abgelehnt » (Regelkreis: Soll-Abstieg) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
 - interaction I-0034 « handeln (menschliche Geste oder Motor, je nach Stufe) » (Regelkreis: geschlossene Schleife (K ch. 2)) — bout(s) introuvable(s) : E-0011
 - interaction I-0035 « Ereignisse der Module (Plan, Bestätigung, Durchführung, LN, Ist-Zeit, Dokumente, » (Regelkreis: geschlossene Schleife (K ch. 2)) — bout(s) introuvable(s) : E-0011, E-0021
 - interaction I-0038 « Abweichung jedes Profils steigt in Std. zur Gesamtabweichung » (Regelkreis: geschlossene Schleife (K ch. 2)) — bout(s) introuvable(s) : E-0004, E-0018
@@ -429,13 +535,15 @@ Candidats : 57 · dessinés ici : 40 · déjà reliés par une autre couche (non
 - interaction I-0052 « nach Wirkung auf die Schleife sortiert (Engpass ×2, Last −½) » (Störung → … → Profil (Krankmeldung)) — bout(s) introuvable(s) : E-0153, E-0156
 - interaction I-0054 « 3 Ersatzleute sortiert, bestätigte Schichten unberührt » (Störung → … → Profil (Krankmeldung)) — bout(s) introuvable(s) : E-0039
 - interaction I-0059 « Ereignis geht in die Historie (nie gelöscht) → Vorausblick-Fakten » (Störung → … → Profil (Krankmeldung)) — bout(s) introuvable(s) : E-0054
-- interaction I-0081 « schließt sich mit der Quelle oder wenn die Frist vorbei ist » (Vorsteuerung) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
 - interaction I-0083 « macht einen Fakt ‚dringend‘ (Sortierung) » (Vorsteuerung) — bout(s) introuvable(s) : E-0074
 - interaction I-0086 « Störung → Regler → Handlung, bevor das Ist abweicht » (Vorsteuerung) — bout(s) introuvable(s) : E-0038, E-0055
 - interaction I-0092 « echte Messung ersetzt die Schätzung » (Beobachter · Totzeit · Frische) — bout(s) introuvable(s) : E-0021
-- … et 44 de plus (voir pruefung.json)
+- interaction I-0096 « ‚seit n Tagen‘ (warn ≥ 3) » (Beobachter · Totzeit · Frische) — bout(s) introuvable(s) : E-0070
+- interaction I-0101 « Spur (zwilling_regler_verlauf + logEreignis) » (Regelung (Schleife schließen)) — bout(s) introuvable(s) : E-0072, E-0006, E-0576
+- interaction I-0105 « Variante auf 4 Wochen / 28 T gespielt → ‚n von m zu spät · x % fristgerecht‘ » (Fristen) — bout(s) introuvable(s) : E-0072, E-0078
+- … et 30 de plus (voir pruefung.json)
 
-### kette — 72 point(s)
+### kette — 66 point(s)
 
 - élément E-0100 « KetteKopf (Fries mit Pfeilen oben im Leitstand, in Prod) » (Kette ; dessin prévu : Kopf der Linie im Turm)
 - élément E-0109 « LN-Fakten (Prüfscore, Postfach-Radar): warum Stunden nicht nachgewiesen sind » (Teilstufen ; dessin prévu : Zettel am Postamt)
@@ -486,23 +594,17 @@ Candidats : 57 · dessinés ici : 40 · déjà reliés par une autre couche (non
 - élément E-0504 « Ziel lohn.vorschuss_2t — ‚Vorschüsse binnen 2 Werktagen‘ (Ist: Vorschuss-Anträge) » (Ziele ; dessin prévu : Kleine Ampel am Stellwerk)
 - élément E-0536 « Zielzahl: 47 Startziele + 7 EXTRA_ZIELE + 2 Trennungen (hier 51 eindeutige ids) » (Ziele ; dessin prévu : volles Licht)
 - élément E-0537 « 15 Server-Messungen zwilling_messung_q_* (Ziele außerhalb der File: au_3t, vorschuss, scha » (Ziele ; dessin prévu : volles Licht)
-- interaction I-0016 « Stunden net/60 » (Regelkreis: Ist-Messung) — bout(s) introuvable(s) : E-0115
 - interaction I-0028 « erklärt offen/nein (Prüfscore, ln_fehlt), ohne das Ist zu ändern » (Regelkreis: Ist-Messung) — bout(s) introuvable(s) : E-0109
 - interaction I-0037 « ‚Nachtrag nötig‘ + Deckel Std./Woche für die nächsten Wochen (angezeigt, nicht g » (Regelkreis: geschlossene Schleife (K ch. 2)) — bout(s) introuvable(s) : E-0120
 - interaction I-0045 « blockiert die Schicht(en) » (Störung → … → Profil (Krankmeldung)) — bout(s) introuvable(s) : E-0139, E-0115
 - interaction I-0046 « geplante Stunden einmal gezählt → ‚blockiert n Std.‘ » (Störung → … → Profil (Krankmeldung)) — bout(s) introuvable(s) : E-0115
 - interaction I-0047 « ungedeckt in der Vergangenheit → Verlust (nicht geplant / unbestätigt / nicht du » (Störung → … → Profil (Krankmeldung)) — bout(s) introuvable(s) : E-0115
-- interaction I-0116 « REGEL_GLIED: Bedingungsregeln lösen Glied 2 (konto_fehlt → 3, einweisung_fehlt → » (Kette: Bedingungen, Ausnahmen, Module) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0117 « katalogWirkung: ein Bedingungs-Profil wirkt auf Glied 4 » (Kette: Bedingungen, Ausnahmen, Module) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
 - interaction I-0133 « Diff vorher/nachher: nur geänderte Zellen mit gesendetem Plan → Glocke ; Bestäti » (Kette: Bedingungen, Ausnahmen, Module) — bout(s) introuvable(s) : E-0128
 - interaction I-0138 « Absage → nächster Kandidat » (Handlungsketten) — bout(s) introuvable(s) : E-0171
 - interaction I-0142 « zugewiesene Etappe wird Aufgabe / Kompass-Fakt des Trägers (Art ‚antwort‘) → Mei » (Handlungsketten) — bout(s) introuvable(s) : E-0158
 - interaction I-0144 « nie eine Lohnfolge (Garde-fou ③) » (Handlungsketten) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0146 « Etappe 2: EL sichert die Schichten » (Handlungsketten) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0149 « konto_einladen löscht konto_fehlt ; planbar_pruefen → Person in Regel » (Handlungsketten) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
 - interaction I-0150 « Stichprobe, Lücken schließen (Datencenter), Nachweis-Paket ; Verwaltungsbedingun » (Handlungsketten) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
 - interaction I-0151 « Kette > 30 T ohne Bewegung gelistet, nur lesen » (Handlungsketten) — bout(s) introuvable(s) : E-0167
-- interaction I-0252 « Antrag (Urlaub, Vorschuss, Krank) → genehmigen/ablehnen → zurück an den MA » (Katalog → Profile (Verteilung)) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
 - interaction I-0258 « Nachbar des Fachs vorgeschlagen (‚Vorschlag‘) → eine Geste → zwilling_vertretung » (Abwesenheit → Vertretung / Träger) — bout(s) introuvable(s) : E-0476
 - interaction I-0265 « 15 Server-Messungen → Ziele außerhalb der File ; Minimalgeste schließt eine Mess » (Profilschleife: Ziel → Regel → Fakt → Ist) — bout(s) introuvable(s) : E-0537, E-0536
 - interaction I-0268 « alle erreicht → ‚Alles erledigt — dein Glied hält.‘ (sonst nie) » (Profilschleife: Ziel → Regel → Fakt → Ist) — bout(s) introuvable(s) : E-0472
@@ -511,7 +613,7 @@ Candidats : 57 · dessinés ici : 40 · déjà reliés par une autre couche (non
 - scénario S-020 « Wochenplan ⟳ Zwilling » absent de ZS.SZENARIEN — suggestion : ZS.szenario({ titel: … })
 
 
-### netz — 151 point(s)
+### netz — 150 point(s)
 
 - élément E-0238 « Abteilungen (rollen-tragend): master, lnb, einsatzleiter, lohn, verwaltung, material, qm,  » (Funktionen ; dessin prévu : 9 Viertel + Brachland)
 - élément E-0239 « Titular (haupt) einer Funktion » (Träger ; dessin prévu : Silhouette auf dem Bahnsteig)
@@ -625,17 +727,17 @@ Candidats : 57 · dessinés ici : 40 · déjà reliés par une autre couche (non
 - interaction I-0167 « deckelt die Stufe » (Netz: Struktur) — bout(s) introuvable(s) : E-0388, E-0384
 - interaction I-0170 « Regel → startet (23 Drähte, Vorschlag wenn die File läuft) » (Netz: Starten (134 startet)) — bout(s) introuvable(s) : E-0243
 - interaction I-0171 « Glocke (Typ + Objekt) → startet (77) » (Netz: Starten (134 startet)) — bout(s) introuvable(s) : E-0297
-- interaction I-0172 « antrag_neu + Art → Starter Server » (Netz: Starten (134 startet)) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0173 « Ereignis D2 → startet (23) » (Netz: Starten (134 startet)) — bout(s) introuvable(s) : E-0299
 - interaction I-0174 « Kalender → startet (10), 1. Werktag » (Netz: Starten (134 startet)) — bout(s) introuvable(s) : E-0298
 - interaction I-0176 « offene Etappe → Unter-Ablauf (U01–U17) ; Ende des Unter-Ablaufs → Mutter ‚erledi » (Netz: Starten (134 startet)) — bout(s) introuvable(s) : E-0361
 - interaction I-0178 « ein Ablauf je Objekt (nie zweimal derselbe) » (Netz: Starten (134 startet)) — bout(s) introuvable(s) : E-0423
 - interaction I-0180 « Stufe ≥ 2 nach Schwelle und Einspruch 24 Std. ; Stufe 3 sofort → Start durch den » (Netz: Starten (134 startet)) — bout(s) introuvable(s) : E-0369
 - interaction I-0181 « meldet R01–R41 → Etappe ablauf#n des Dossiers desselben Objekts » (Netz: Melden, weitergeben, schließen) — bout(s) introuvable(s) : E-0243, E-0361
 - interaction I-0182 « beobachteter Schluss (Stufe 3) » (Netz: Melden, weitergeben, schließen) — bout(s) introuvable(s) : E-0366, E-0371
-- … et 31 de plus (voir pruefung.json)
+- interaction I-0183 « ‚Erledigt melden und an ‹Funktion› weitergeben‘ (Relais per Geste, sonst ‚wartet » (Netz: Melden, weitergeben, schließen) — bout(s) introuvable(s) : E-0370, E-0361
+- interaction I-0184 « weitergeben: klingelt beim Träger des Tages der nächsten Funktion » (Netz: Melden, weitergeben, schließen) — bout(s) introuvable(s) : E-0411
+- … et 30 de plus (voir pruefung.json)
 
-### zeit — 76 point(s)
+### zeit — 75 point(s)
 
 - élément E-0745 « Planspiel = Reiter der Zwilling-Steuerung » (Planspiel-Rahmen ; dessin prévu : Rahmen des Bildes)
 - élément E-0747 « 3 Pläne eines Graphen: A ‚Die Stunde‘ (Kette + 8 Bedingungen + Regelkreis) · B ‚Die Organi » (Planspiel-Rahmen ; dessin prévu : 3 Ebenen übereinander)
@@ -672,7 +774,6 @@ Candidats : 57 · dessinés ici : 40 · déjà reliés par une autre couche (non
 - interaction I-0367 « Klick auf ein Element → öffnet den Schirm, wo es lebt (und zurück) » (Ein Klick verbindet (Planspiel)) — bout(s) introuvable(s) : E-0751
 - scénario S-011 « Variante ohne Verwaltung » absent de ZS.SZENARIEN — suggestion : ZS.szenario({ titel: … })
 - scénario S-015 « Frist im Regler ändern (Nachweis-Vorwarnung 30 → 45 T) » absent de ZS.SZENARIEN — suggestion : ZS.szenario({ titel: … })
-- scénario S-016 « ‚Warum?‘ und harte Fälle » absent de ZS.SZENARIEN — suggestion : ZS.szenario({ titel: … })
 - scénario S-017 « 2. Testfall: neue Baustelle + 2 Ausfälle + Panne + fehlendes Bett (nur lesen, oh » absent de ZS.SZENARIEN — suggestion : ZS.szenario({ titel: … })
 - scénario S-019 « Störung melden: Sperrpause entfällt » absent de ZS.SZENARIEN — suggestion : ZS.szenario({ titel: … })
 - scénario S-021 « Kleine tägliche Flüsse » absent de ZS.SZENARIEN — suggestion : ZS.szenario({ titel: … })
@@ -715,7 +816,7 @@ Candidats : 57 · dessinés ici : 40 · déjà reliés par une autre couche (non
 - hiérarchie EB-08 « Teilstufen eines Glieds (Beispiel LN, Glied 5) » non lisible dans la ville
 
 
-### wechsel — 128 point(s)
+### wechsel — 95 point(s)
 
 - interaction I-0001 « setzt den Anteil (bestätigen / ersetzen) » (Regelkreis: Soll-Abstieg) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
 - interaction I-0010 « Soll × Glied 1 = Stunden ; Differenz = erlaubter Verlust » (Regelkreis: Soll-Abstieg) — bout(s) introuvable(s) : E-0004
@@ -728,7 +829,6 @@ Candidats : 57 · dessinés ici : 40 · déjà reliés par une autre couche (non
 - interaction I-0044 « sid / Baustelle+Tag / betroffen / Person » (Störung → … → Profil (Krankmeldung)) — bout(s) introuvable(s) : E-0146, E-0139
 - interaction I-0056 « Ersatz vorschlagen / Ersetzen (Stufe 3 ‚nach Ja‘) → Plan → ‚Plan senden‘ » (Störung → … → Profil (Krankmeldung)) — bout(s) introuvable(s) : E-0041
 - interaction I-0057 « was sich für sie ändert ; Projekt rechnet LV-Verbrauch neu » (Störung → … → Profil (Krankmeldung)) — bout(s) introuvable(s) : E-0041
-- interaction I-0061 « Stufen 60/30/7 T, Frist nachweis 30 T → blockiert alle künftigen Schichten, die  » (Störung → … → Profil (Krankmeldung)) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
 - interaction I-0062 « Person ohne Konto → konto_fehlt je Schicht → Bedingung System in Std. → master » (Störung → … → Profil (Krankmeldung)) — bout(s) introuvable(s) : E-0791
 - interaction I-0063 « EL: Schicht + Ersatzoptionen · Lohn: Abwesenheit [G] · FG: Fahrt neu · Unterkunf » (Ereignisse (Kap. 13): wer wird gleichzeitig benachrichtigt) — bout(s) introuvable(s) : E-0038
 - interaction I-0064 « was sich ändert ; LV-Verbrauch neu » (Ereignisse (Kap. 13): wer wird gleichzeitig benachrichtigt) — bout(s) introuvable(s) : E-0041
@@ -736,8 +836,6 @@ Candidats : 57 · dessinés ici : 40 · déjà reliés par une autre couche (non
 - interaction I-0069 « Korrektur · Nachfassen · Abweichung erfasst · Wirkung auf Hülle » (Ereignisse (Kap. 13): wer wird gleichzeitig benachrichtigt) — bout(s) introuvable(s) : E-0046
 - interaction I-0071 « Schicht entdeckt » (Ereignisse (Kap. 13): wer wird gleichzeitig benachrichtigt) — bout(s) introuvable(s) : E-0039
 - interaction I-0074 « sofort direkt, mit Glocke » (Ereignisse (Kap. 13): wer wird gleichzeitig benachrichtigt) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0076 « Ablauf gestartet (Vom Ereignis gestartet) » (Ereignisse (Kap. 13): wer wird gleichzeitig benachrichtigt) — bout(s) introuvable(s) : E-0042
-- interaction I-0082 « Horizont 28 T (1–90): künftige blockierte Stunden, bevor sie verloren sind » (Vorsteuerung) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
 - interaction I-0084 « Gesten (Erinnerungen, Abläufe) laufen selbst, Stufe 2–4 mit Einspruch → Spur » (Vorsteuerung) — bout(s) introuvable(s) : E-0578, E-0410
 - interaction I-0085 « Netz-Auto auf Zeile < 4 → ‚wartet auf Ja‘ » (Vorsteuerung) — bout(s) introuvable(s) : E-0575
 - interaction I-0087 « Median, P90, Wartende » (Beobachter · Totzeit · Frische) — bout(s) introuvable(s) : E-0115
@@ -763,13 +861,11 @@ Candidats : 57 · dessinés ici : 40 · déjà reliés par une autre couche (non
 - interaction I-0168 « Katalogzeile ankert Modell/Regel/Glocke/Ereignis → Empfängerprofile » (Netz: Struktur) — bout(s) introuvable(s) : E-0543, E-0243, E-0297
 - interaction I-0169 « Recht zu schließen: Träger ODER Profil der Zeile ODER Vertretung ; nie Paie/Geld » (Netz: Struktur) — bout(s) introuvable(s) : E-0361
 - interaction I-0175 « Start einer Kette → startet ‚Ergänzung‘ (9) » (Netz: Starten (134 startet)) — bout(s) introuvable(s) : E-0158
-- interaction I-0179 « Annehmen der GF → bestehender Start → Dossier » (Netz: Starten (134 startet)) — bout(s) introuvable(s) : E-0369
 - interaction I-0189 « erlischt, wenn ihr Fakt weg ist » (Netz: Melden, weitergeben, schließen) — bout(s) introuvable(s) : E-0376
 - interaction I-0195 « Digest 7 Uhr / still / Ruhezeiten ; Eskalation ≥ 3 klingelt immer » (Netz: Eskalation) — bout(s) introuvable(s) : E-0396
 - interaction I-0197 « Aufgabe 24 Std. ohne Antwort → Absender + GF (kritisch) » (Netz: Eskalation) — bout(s) introuvable(s) : E-0381
 - interaction I-0198 « Stufe je Ablauf/Etappe/Signal/Geste → gedeckelt (Schutz, stufe_max, netz:stufen_ » (Netz: Steuern, sehen, messen, lernen) — bout(s) introuvable(s) : E-0384
 - interaction I-0203 « Domäne Abläufe ≥ 4 → Netz-Autopilot » (Netz: Steuern, sehen, messen, lernen) — bout(s) introuvable(s) : E-0576, E-0384
-- interaction I-0205 « fliegende Karte ‚Wartet auf dich‘ → Annehmen / Verwerfen » (Netz: Steuern, sehen, messen, lernen) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
 - interaction I-0206 « Stufe 1 / Einspruch Stufe 2 → Ausführen / Ablehnen / Nicht mehr verfolgen » (Netz: Steuern, sehen, messen, lernen) — bout(s) introuvable(s) : E-0372
 - interaction I-0209 « offene Etappen des Netzes in die eine File kopiert → Kompass / Lage / Band » (Netz: Steuern, sehen, messen, lernen) — bout(s) introuvable(s) : E-0371
 - interaction I-0212 « vorbereitet bei Fälligkeit (15 Min.) → ‚wartet_auf_ja‘ → Konto Ja/Nein » (Netz: Steuern, sehen, messen, lernen) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
@@ -778,7 +874,6 @@ Candidats : 57 · dessinés ici : 40 · déjà reliés par une autre couche (non
 - interaction I-0224 « echter Ablauf vs Modell, ‚Warum?‘ → Ablauf-Kontrolle » (Netz: Steuern, sehen, messen, lernen) — bout(s) introuvable(s) : E-0369
 - interaction I-0225 « ‚Schritte fristgerecht‘ (Ist 4 Wo., Soll, erreichbar) → Frist der Etappe » (Netz: Steuern, sehen, messen, lernen) — bout(s) introuvable(s) : E-0361
 - interaction I-0226 « zwilling-kette-woche-mahnen (6:23 Werktage) » (Netz: Steuern, sehen, messen, lernen) — bout(s) introuvable(s) : E-0415
-- interaction I-0229 « geht an die vom Fakt betroffene Person » (Katalog → Profile (Verteilung)) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
 - interaction I-0230 « Regel / Netz-Signal → dieselbe Zeile (anker art regel) » (Katalog → Profile (Verteilung)) — bout(s) introuvable(s) : E-0243, E-0543
 - interaction I-0231 « Modell / Kettenschritt (modell, kette#n) → Zeile → Profil der Etappe » (Katalog → Profile (Verteilung)) — bout(s) introuvable(s) : E-0158, E-0543
 - interaction I-0234 « Paie/Abwesenheit nur an Titulare » (Katalog → Profile (Verteilung)) — bout(s) introuvable(s) : E-0562
@@ -789,10 +884,8 @@ Candidats : 57 · dessinés ici : 40 · déjà reliés par une autre couche (non
 - interaction I-0244 « System (Rechte, Konten, Daten, Einstellungen) → Admin » (Katalog → Profile (Verteilung)) — bout(s) introuvable(s) : E-0552
 - interaction I-0248 « MA/Sakra behalten ihre Akte ; Gemeldetes geht ans Büro » (Katalog → Profile (Verteilung)) — bout(s) introuvable(s) : E-0556
 - interaction I-0250 « Kompass, Band, Meine Schritte, Abläufe-Motor entscheiden getrennt (parallel geze » (Katalog → Profile (Verteilung)) — bout(s) introuvable(s) : E-0558
-- interaction I-0253 « Delegation: ‚Fakt: Delegieren / Übernehmen‘ ; Aufgabe zuweisen » (Katalog → Profile (Verteilung)) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
 - interaction I-0254 « eine Benachrichtigung je Ereignis und Profil, gruppiert, erlischt allein, wenn d » (Katalog → Profile (Verteilung)) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
 - interaction I-0255 « alle Konten abwesend → Profil ‚abwesend‘ (tagesbericht_fenster) » (Abwesenheit → Vertretung / Träger) — bout(s) introuvable(s) : E-0239
-- interaction I-0257 « ohne Vertretung → ‚Ohne Vertretung‘, ‚Träger abwesend ohne Vertretung‘ (Dossier  » (Abwesenheit → Vertretung / Träger) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
 - interaction I-0259 « Konten der Inhaberin > Hauptprofil > Nebenprofile > ohne Hauptträger » (Abwesenheit → Vertretung / Träger) — bout(s) introuvable(s) : E-0477
 - interaction I-0261 « Ziel → Liste der Regeln » (Profilschleife: Ziel → Regel → Fakt → Ist) — bout(s) introuvable(s) : E-0536
 - interaction I-0262 « der Browser misst → Fakt <regel>:<key> (Titular, Frist, Schlussbedingung) » (Profilschleife: Ziel → Regel → Fakt → Ist) — bout(s) introuvable(s) : E-0115, E-0790, E-0787, E-0146
@@ -804,16 +897,10 @@ Candidats : 57 · dessinés ici : 40 · déjà reliés par une autre couche (non
 - interaction I-0277 « Stunden/Schichten entfernt, Personen frei, LV, Unterkunft, Fahrzeuge » (Regler: Simulationen) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
 - interaction I-0280 « 5 Netz-Karten wie sie sind » (Regler: Simulationen) — bout(s) introuvable(s) : E-0605, E-0396, E-0397, E-0398
 - interaction I-0282 « Zeitschieber zeichnet die Kette Woche für Woche (4 Wo.) alt vs neu » (Regler: Simulationen) — bout(s) introuvable(s) : E-0625
-- interaction I-0284 « der Zwilling meldet » (Autonomie → wer handelt) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
 - interaction I-0285 « bezifferte Optionen » (Autonomie → wer handelt) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
 - interaction I-0286 « vom gemeinsamen Ja gedeckt (Josan-Auftrag, Kette, Band handeln) » (Autonomie → wer handelt) — bout(s) introuvable(s) : E-0158
 - interaction I-0290 « übersetzt 1/2/4/4 » (Autonomie → wer handelt) — bout(s) introuvable(s) : E-0384, E-0569
 - interaction I-0291 « Wahl 1–5 global/Bereich + ‚Ja, so einstellen‘ → alle Aktionszeilen außer Paie un » (Autonomie → wer handelt) — bout(s) introuvable(s) : E-0576
-- interaction I-0306 « unterkunft_fehlt (× 8 Std. geschätzt) → Bedingung Unterkunft » (Anschlüsse: Assistenten ↔ Schleife) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0308 « bestand_niedrig → Bedingung Material (Fälle) » (Anschlüsse: Assistenten ↔ Schleife) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0313 « lv_alarm → Glied 7 + Rang-Achse LV » (Anschlüsse: Assistenten ↔ Schleife) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0318 « Plan gesendet → sie rechnen neu (Invalidierung) » (Anschlüsse: Assistenten ↔ Schleife) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0319 « Unterkunft/FG sehen den VORGESCHLAGENEN Plan, bevor er geschrieben ist » (Anschlüsse: Assistenten ↔ Schleife) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
 - interaction I-0322 « Stufe 1–5 je Domäne (Lohn = 1) → gemeinsamer Leser » (Anschlüsse: Assistenten ↔ Schleife) — bout(s) introuvable(s) : E-0576, E-0578, E-0580, E-0584, E-0586, E-0581, E-0384
 - interaction I-0323 « Zeile eb9e8e1432 ‚Vom Server vorbereitet‘ Stufe 4 → ohne Warten » (Anschlüsse: Assistenten ↔ Schleife) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
 - interaction I-0327 « Fakten ‚angenommen und erledigt‘ + bestätigtes Ist → Gerettete Stunden » (Anschlüsse: Assistenten ↔ Schleife) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
@@ -823,21 +910,10 @@ Candidats : 57 · dessinés ici : 40 · déjà reliés par une autre couche (non
 - interaction I-0335 « zwei Leitstände nebeneinander (Netz und Zwilling) » (Anschlüsse: Assistenten ↔ Schleife) — bout(s) introuvable(s) : E-0435, E-0092
 - interaction I-0337 « Josan liest/handelt auf Planungsassistent, Erfahrung, Ketten, Relais » (Anschlüsse: Assistenten ↔ Schleife) — bout(s) introuvable(s) : E-0158
 - interaction I-0338 « Entscheidungs-File nährt 10 Abnehmer » (Anschlüsse: Assistenten ↔ Schleife) — bout(s) introuvable(s) : E-0665, E-0158
-- interaction I-0339 « Etappe fehlt/übersprungen/verspätet/Träger ohne Vertretung → ablauf_frist » (Anschlüsse: Assistenten ↔ Schleife) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0342 « Antwortgewohnheiten → riskante Bestätigungen → Erinnerung zur richtigen Zeit » (Module (Kap. 6): Wechselwirkungen in den Vierteln) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0343 « geplant vs festgestellt → nur Widersprüche ; alles stimmt → Sammel-Konstat » (Module (Kap. 6): Wechselwirkungen in den Vierteln) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0349 « MA-Nachweise: vor Ablauf gewarnt + Schichten, die er verlöre » (Module (Kap. 6): Wechselwirkungen in den Vierteln) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
 - interaction I-0351 « Checkliste/Unterweisung/Aushang ungelesen → Bedingung rot vor der Schicht » (Module (Kap. 6): Wechselwirkungen in den Vierteln) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0355 « LV-Wächter 25 % → lv_alarm → (L14) Nachtrag ; LN freigegeben → LN-Abruf-Vorschla » (Module (Kap. 6): Wechselwirkungen in den Vierteln) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
 - interaction I-0363 « NK ↔ Ursache ; Wirksamkeit gemessen (kehrt die Abweichung wieder?) » (Module (Kap. 6): Wechselwirkungen in den Vierteln) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0364 « Lehre geschlossen → kehrt zurück, wenn dieselbe Lage wiederkommt » (Module (Kap. 6): Wechselwirkungen in den Vierteln) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
 - interaction I-0370 « Faden des Objekts: die ganze Geschichte einer Person, Schicht, eines Projekts » (Ein Klick verbindet (Planspiel)) — bout(s) introuvable(s) : E-0780
-- interaction I-0610 « Ablauf speist dieses Glied / diese Bedingung » (Ablauf → Glied/Bedingung (Zuordnung P §5)) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0614 « Ablauf speist dieses Glied / diese Bedingung » (Ablauf → Glied/Bedingung (Zuordnung P §5)) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0616 « Ablauf speist dieses Glied / diese Bedingung » (Ablauf → Glied/Bedingung (Zuordnung P §5)) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0618 « Ablauf speist dieses Glied / diese Bedingung » (Ablauf → Glied/Bedingung (Zuordnung P §5)) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0634 « Ablauf speist dieses Glied / diese Bedingung » (Ablauf → Glied/Bedingung (Zuordnung P §5)) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- … et 8 de plus (voir pruefung.json)
+
 
 ### toutes — 9 point(s)
 

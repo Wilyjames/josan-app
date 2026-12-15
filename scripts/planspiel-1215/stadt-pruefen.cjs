@@ -128,7 +128,7 @@ async function sammeln(page) {
   await H.page.waitForTimeout(6000);
   const fps = await H.page.evaluate(() => new Promise((res) => { let n = 0; const t0 = performance.now(); const f = () => { n += 1; if (performance.now() - t0 < 3000) requestAnimationFrame(f); else res(n / ((performance.now() - t0) / 1000)); }; requestAnimationFrame(f); }));
   const gedrosselt = await H.page.evaluate(() => window.ZS.gedrosselt());
-  const meshes = await H.page.evaluate(() => { let m = 0; const e = [...window.ZS.OBJ.values()][0]; let s = e && e[0]; while (s && s.parent) s = s.parent; if (s) s.traverse((o) => { if (o.isMesh || o.isLine || o.isInstancedMesh) m += 1; }); return m; });
+  const meshes = await H.page.evaluate(() => { let m = 0; const e = [...window.ZS.OBJ.values()][0]; let s = e && e[0]; while (s && s.parent) s = s.parent; const je = {}; if (s) s.traverse((o) => { if (o.isMesh || o.isLine || o.isInstancedMesh) { m += 1; let g = o; while (g.parent && g.parent.parent && g.parent.parent.parent) g = g.parent; const n = g.name || "?"; je[n] = (je[n] || 0) + 1; } }); return { m, je }; });
   await cap(H.page, "stadt-1440-dunkel.png");
   const daten = await sammeln(H.page);
   await H.page.evaluate(() => document.querySelector('[data-ansicht="abh"]').click()); await H.page.waitForTimeout(1500); await cap(H.page, "stadt-1440-abhaengigkeiten.png");
@@ -207,7 +207,7 @@ async function sammeln(page) {
   }
   fs.writeFileSync(path.join(AUS, "wechsel-kandidaten.json"), JSON.stringify(KAND, null, 1));
   const SZ = INV.szenarien.map((s) => { const w = woerter(s.name.replace(/^Propagation \d+ — /, "")); const st = w.map(stamm); const need = Math.max(1, Math.ceil(st.length * 0.6));
-    const t = lauf.find((x) => { const h = norm(x.titel + " " + x.schritte.map((y) => y.text).join(" ")); return st.filter((k) => h.includes(k)).length >= need; }); return { s, ok: !!t, wo: t ? t.titel : null }; });
+    const t = lauf.find((x) => st.filter((k) => norm(x.titel).includes(k)).length >= need || x.schritte.some((y) => st.length && st.every((k) => norm(y.t + " " + y.text).includes(k)))); return { s, ok: !!t, wo: t ? t.titel : null }; });
   const EB = INV.ebenen.map((x) => ({ x, ok: textTreffer(x.name).length > 0 || (x.id === "EB-01" && daten.zoom === 5) || (x.id === "EB-11" && daten.sicht === 3 && daten.plaene === 3) }));
   const PH = INV.phasen.map((p) => { const c = codes(p.name).concat(p.art === "umsetzung" ? [`schritt.${(p.name.match(/\d+/) || [])[0]}`] : []); const id = c.find((k) => R[k] || letzte.has(k)); return { p, ok: !!id || textTreffer(p.name + " " + p.text).length > 0, wo: id || null }; });
   const WO = INV.woerter.map((x) => { if (x.art !== "pflicht") return { x, ok: null }; const kern = norm(String(x.wort).split(/ ; | \(|—/)[0]).replace(/\bx von y\b|\bn\b/g, "").trim(); const st = kern.split(" ").filter((y) => y.length > 2).map(stamm); return { x, ok: st.length ? st.every((k) => ALLES.includes(k)) : null }; });
@@ -258,7 +258,7 @@ async function sammeln(page) {
     `| Plan 2D : tous les ids placés | ${plan.platz} | ${plan.k.length + plan.lohn} (dont ${plan.lohn} paie sans lien) | ${ok(plan.k.length + plan.lohn >= plan.platz)} |`,
     ...Object.entries(ueb).map(([k, u]) => `| Débordement horizontal ${k} | 0 | ${u.n}${u.raus.length ? " : " + u.raus.slice(0, 3).join(" ; ").replace(/\|/g, "/") : ""} | ${ok(u.n === 0 && u.scroll <= u.vw)} |`),
     `| FPS moyen 1440 (après 6 s, sur 3 s, swiftshader logiciel) | ≥ 30 visé | ${fps.toFixed(1)} | ${fps >= 30 ? "OK" : "LENT (rendu logiciel)"} |`,
-    `| Meshes et lignes dans la scène | < 3000 visé | ${meshes} | ${meshes < 3000 ? "OK" : "LOURD"} |`,
+    `| Meshes et lignes dans la scène | < 3000 visé | ${meshes.m} (${Object.entries(meshes.je).map(([k, v]) => k + " " + v).join(" · ")}) | ${meshes.m < 3000 ? "OK" : "LOURD"} |`,
     `| Clic sur une Wechselwirkung → panneau | ouvert | ${wwKlick ? (wwPanel ? wwKlick + " ouvert" : wwKlick + " fermé") : "aucune ww dessinée"} | ${ok(!!wwPanel)} |`, ``);
   if (fehler.length) zeilen.push("Erreurs :", "", ...[...new Set(fehler)].slice(0, 15).map((f) => "- `" + f.slice(0, 220).replace(/`/g, "'") + "`"), "");
 
@@ -296,6 +296,7 @@ async function sammeln(page) {
   for (const x of PH) if (!x.ok) push("zeit", `phase ${x.p.id} « ${x.p.name} » (${x.p.art}) — suggestion : borne phase.* / korr.* / schritt.* avec info()`);
   for (const x of EB) if (!x.ok) push("zeit", `hiérarchie ${x.x.id} « ${x.x.name} » non lisible dans la ville`);
   for (const x of woP) if (!x.ok) push("toutes", `mot obligatoire « ${x.x.wort.slice(0, 70)} » introuvable (${x.x.wann})`);
+  for (const [sch, l] of Object.entries(proSchicht(planFehlt))) push(sch, `ids sans place dans le plan 2D (ZS.platz manquant) : ${l.join(", ")}`);
   if (fehler.length) push("toutes", `${fehler.length} erreurs de console (voir §1)`);
   for (const s of ["kern", "kette", "netz", "zeit", "wechsel", "toutes", "?"]) if (manq[s]) { const l = manq[s]; zeilen.push(`### ${s} — ${l.length} point(s)${daten.schichten.includes(s) || s === "toutes" || s === "?" ? "" : " (couche absente du build)"}`, ``, ...l.slice(0, 120).map((t) => `- ${t.replace(/\|/g, "/")}`), l.length > 120 ? `- … et ${l.length - 120} de plus (voir pruefung.json)` : "", ``); }
   zeilen.push(`## 8. Captures`, ``, ...captures.map((c) => `- \`${c}\``), ``);

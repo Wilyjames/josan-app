@@ -13,9 +13,10 @@ const g = (q, h) => ({ stunden: h, quelle: q, stand: STAND });
 const Q = { 1: "Projekte · LV-Soll", 2: "Wochenplan", 3: "Bestätigung", 4: "Durchführung", 5: "Leistungsnachweise" };
 const welt = (h) => ({ glieder: Object.fromEntries(h.map((x, i) => [i + 1, x == null ? {} : g(Q[i + 1], x)])) });
 const WELT = {   // heures par maillon 1..7 (erfunden)
-  "Baustelle A (erfunden)": welt([120, 120, 96, 88, 80, null, null]),
-  "Baustelle B (erfunden)": welt([96, 88, 72, 72, 64, null, null]),
-  "Baustelle C (erfunden)": welt([64.5, 64.5, 43.5, 40, 24, null, null]),
+  // = les 3 Kästen du monde W11 du registre Z (src/__tests__/zahlen-1215/welt.js, R51) : Mo 14.12., rien encore constaté après Bestätigt.
+  "Baustelle A (erfunden)": welt([127.5, 127.5, 76.5, null, null, null, null]),   // G : 15 × 8,5 ; 6 non confirmées
+  "Baustelle B (erfunden)": welt([72, 72, 72, null, null, null, null]),            // W : 9 × 8
+  "Baustelle C (erfunden)": welt([81, 81, 63, null, null, null, null]),            // B : 9 × 9 ; 2 non confirmées
 };
 const kette = ketteSumme(WELT);
 // Les conditions : dans LEUR unité ; « offene Fälle » de la file (erfunden). En heures seulement si bedingungInStunden le fait.

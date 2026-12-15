@@ -463,7 +463,7 @@
       });
     });
     // Der 73. Platz des Konzepts (gestrichelt)
-    const ex = plan.extra; if (ex) { const g = new (T().Group)(); const k = kanten(ex.w, 1.6, 1.5, "z-nm"); k.position.set(ex.x, 0.8, 59.15); g.add(k); add(G, g, "mod.konzept73"); add(G, lab("73. Modul?", ex.x, 2.3, 59.15, { k: "mod.konzept73", lod: 4, cls: "grau" }), null); }
+    const ex = plan.extra; if (ex) { const g = new (T().Group)(); const k = kanten(ex.w, 1.6, 1.5, "z-nm"); k.position.set(ex.x, 0.8, 59.15); g.add(k); add(G, g, "mod.konzept73"); add(G, lab("73. Modul · im Konzept, noch nicht im Code", ex.x, 2.3, 59.15, { k: "mod.konzept73", lod: 4, cls: "grau" }), null); }
 
     // --- 1019 Schalter als Lichter (958 mit Fiche, 61 ohne Fiche, 2 ohne Rückweg) ---
     const sc = A.schalter(); const reihen = 4, n = sc.gesamt, proReihe = Math.ceil(n / reihen), dx = 99.4 / proReihe;
@@ -579,7 +579,7 @@
       { t: "Ende → M1", text: "Ende des Ablaufs: ist die Person arbeitsunfähig, startet „Ersatz und Folgen“; ist die Ursache organisatorisch, die Nichtkonformität.", licht: [a("arbeitsunfall"), a("abwesenheit_ersatz"), a("nichtkonformitaet"), "g2", "g3"], effekte: [{ art: "signal", von: a("arbeitsunfall") }] },
       { t: "M3 · M16", text: "Ersatz zieht Unterkunft und Fahrgemeinschaft nach; die Nichtkonformität zieht Unterweisung und Prozessverbesserung nach.", licht: [a("abwesenheit_ersatz"), a("unterkunft"), a("fahrgemeinschaft_ausfall"), a("nichtkonformitaet"), a("unterweisung_schulung"), a("prozess_verbesserung"), "bed.unterkunft", "bed.fahrt", "bed.einweisung"], effekte: [{ art: "signal", von: a("abwesenheit_ersatz") }, { art: "signal", von: a("nichtkonformitaet") }] },
       { t: "M13 · M14", text: "Die Unterkunft erzeugt eine Eingangsrechnung, diese die monatliche Umsatzsteuer.", licht: [a("unterkunft"), a("eingangsrechnung"), a("ust_bwa"), f("buchhaltung"), "g7"], effekte: [{ art: "signal", von: a("eingangsrechnung") }] },
-      { t: "09.02.2027", text: "Schlimmster Fall (Konzept, Prod 28.11.): 9 Abläufe, 39 Schritte, Ende 09.02.2027. Last: Einsatzleitung 7, QM 7, Verwaltung 5, Buchhaltung 4.", licht: [...K.map(a), f("einsatzleitung"), f("qm"), f("verwaltung"), f("buchhaltung")], effekte: [] },
+      { t: "09.02.2027", text: "Schlimmster Fall: 9 Abläufe, 40 Schritte nach den heutigen Vorlagen (Konzept: 39), Ende 09.02.2027. Last: Einsatzleitung 7, QM 7, Verwaltung 5, Buchhaltung 4.", licht: [...K.map(a), f("einsatzleitung"), f("qm"), f("verwaltung"), f("buchhaltung")], effekte: [] },
       { t: "ohne Verwaltung", text: "Dieselbe Kaskade ohne Verwaltung: alles stoppt bei Schritt 3 des Arbeitsunfalls. Das ist die Frage „was blockiert, auf welcher Ebene“.", licht: [a("arbeitsunfall"), f("verwaltung"), "blk", "blk.funktion", "blk.grund.kein_traeger"], effekte: [{ art: "blitz", nach: f("verwaltung") }] },
     ] });
   }
@@ -709,7 +709,7 @@
     if (p === "ev") { const e = N.ev.find((x) => x.id === rest); if (e) return { name: e.t, art: "Ereignis (Konzept Kap. 13)", gruppe: "Ereignisse", zustand: e.alarm ? "eng" : "blau", zustandText: e.alarm ? "Alarm direkt an die GF" : "eine Welle zugleich",
       satz: `${e.t}: der Zwilling benachrichtigt ${e.an.length} Profile zugleich (${e.an.map((x) => A.profile()[x] || x).join(", ")})${(EV_ABL[rest] || []).length ? ` und startet ${(EV_ABL[rest] || []).map(kurzAbl).join(", ")}` : ""}.`, fakten: fakt(["Glieder", e.glieder.join(", ")], e.bed.length && ["Bedingungen", e.bed.join(", ")], ["Kette", e.kette || "keine"]), datei: "src/modules/zwillingRegler/conceptReste/StoerungMelden.jsx", funktion: "ereignisMelden → zwilling_fakten" }; }
     if (p === "mod") {
-      if (rest === "konzept73") return { name: "Das 73. Modul des Konzepts", art: "Platz im Konzept", gruppe: "Module", zustand: "nm", zustandText: "zu klären", satz: "Das Konzept zählt 73 Module, der Code 72 (MODUL_KARTE). Welches fehlt, ist noch zu entscheiden; der Katalog nennt 77 Module, das Konzept 13.12 „82“.", fakten: [["Code", "72"], ["Konzept", "73"]] };
+      if (rest === "konzept73") return { name: "Das 73. Modul des Konzepts", art: "Platz im Konzept", gruppe: "Module", zustand: "nm", zustandText: "im Konzept, noch nicht im Code", satz: "Im Konzept, noch nicht im Code. Es gilt der Code: 72 Module (MODUL_KARTE); das Konzept zählt 73; der Katalog nennt 77 Module, das Konzept 13.12 „82“.", fakten: [["Code", "72"], ["Konzept", "73"]] };
       const m = N.mod.get(rest); if (!m) return null; const lohn = m.schutz === "lohn"; const st = satzStand(m);
       const codiert = m.verh.filter((v) => VH.V[v].c === true).length;
       const reg = rest === "plan" ? ["Z-ABD-01", "Z-ABD-02", "Z-ABD-03", "Z-ABD-04", "Z-VO2-01", "Z-VO2-02", "Z-VO2-03"] : rest === "fuel" ? ["Z-KRA-01", "Z-KRA-02"] : rest === "tagesberichte_team" ? ["Z-TEAM-01", "Z-TEAM-02", "Z-TEAM-03", "Z-TEAM-04"] : rest === "lage" || rest === "cockpit" ? ["Z-ROB-14"] : undefined;

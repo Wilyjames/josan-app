@@ -188,6 +188,7 @@ window.ZS = (() => {
     raycaster = new (T().Raycaster)(); maus = new (T().Vector2)();
     if (!PLATZ.size) for (const s of SCHICHTEN) if (s.plaetze) s.plaetze(ctx);
     for (const s of SCHICHTEN) { const g = new (T().Group)(); g.name = s.name; try { s.bauen({ ...ctx, gruppe: g }); } catch (e) { console.error("Schicht", s.name, e); } root.add(g); }
+    verschmelzen();
     labels.domElement.addEventListener("click", klick);
     labels.domElement.addEventListener("pointermove", hover);
     labels.domElement.addEventListener("pointerdown", hover);
@@ -203,6 +204,48 @@ window.ZS = (() => {
       requestAnimationFrame(loop);
     };
     requestAnimationFrame(loop);
+  }
+  // budget de dessin : les maillages IMMOBILES qui partagent le même matériau, le même id cliquable et la même couche sont fusionnés
+  // en un seul (même apparence, même clic, même survol). Ce qui bouge (repéré en jouant les animations à blanc), ce qui est
+  // transparent, les couches « abh » et les objets inscrits eux-mêmes dans OBJ restent séparés.
+  const STAT = { vorher: 0, nachher: 0 };
+  function verschmelzen() {
+    root.updateMatrixWorld(true);
+    const alle = []; root.traverse((o) => { if (o.isMesh && !o.isInstancedMesh) alle.push(o); });
+    STAT.vorher = alle.length;
+    const matSig = (m) => !m || Array.isArray(m) ? "x" : [m.type, m.color ? m.color.getHexString() : "", m.emissive ? m.emissive.getHexString() : "", (m.emissiveIntensity ?? 0).toFixed(3), (m.roughness ?? 0).toFixed(2), (m.metalness ?? 0).toFixed(2), m.opacity.toFixed(3), m.transparent, m.side, m.wireframe ? 1 : 0, m.flatShading ? 1 : 0].join(":");
+    const sig = (o) => { const e = o.matrixWorld.elements; return e.map((v) => v.toFixed(4)).join(",") + "|" + o.visible + "|" + (o.material && o.material.uuid) + "|" + matSig(o.material); };
+    const vor = new Map(alle.map((o) => [o, sig(o)]));
+    for (let i = 0; i < 3; i += 1) for (const f of TICKS) { try { f(0.37 + i * 0.11, 2 + i * 1.3); } catch (e) { /* animation à blanc */ } }
+    root.updateMatrixWorld(true);
+    { let c = 0; root.traverse((o) => { if (o.isMesh) c += 1; }); STAT.nachTicks = c; }
+    const OBJSET = new Set(); for (const l of OBJ.values()) for (const o of l) OBJSET.add(o);
+    const bewegt = new Set(alle.filter((o) => sig(o) !== vor.get(o)));
+    const geeignet = (o) => {
+      if (bewegt.has(o) || OBJSET.has(o) || !o.visible || Array.isArray(o.material) || o.material.transparent || o.material.map || o.userData.immer) return false;
+      const at = o.geometry.attributes; if (!at.position || !at.normal || Object.keys(at).some((k) => !["position", "normal", "uv"].includes(k))) return false;
+      for (let p = o; p; p = p.parent) { if (p.userData.ebene || bewegt.has(p) || !p.visible) return false; if (p === root) break; }
+      return true;
+    };
+    const topf = new Map();
+    for (const o of alle) { if (!geeignet(o)) continue; let lay = o; while (lay.parent && lay.parent !== root) lay = lay.parent;
+      const key = [lay.uuid, matSig(o.material), o.userData.k || "", o.userData.lohn ? 1 : 0, o.castShadow ? 1 : 0, o.receiveShadow ? 1 : 0].join("|");
+      if (!topf.has(key)) topf.set(key, { lay, liste: [] }); topf.get(key).liste.push(o); }
+    for (const { lay, liste } of topf.values()) {
+      if (liste.length < 2) continue;
+      let n = 0; const teile = liste.map((o) => { const g = (o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone()); g.applyMatrix4(o.matrixWorld); n += g.attributes.position.count; return g; });
+      const pos = new Float32Array(n * 3), nor = new Float32Array(n * 3); let off = 0;
+      for (const g of teile) { pos.set(g.attributes.position.array, off * 3); nor.set(g.attributes.normal.array, off * 3); off += g.attributes.position.count; g.dispose(); }
+      const geo = new (T().BufferGeometry)(); geo.setAttribute("position", new (T().BufferAttribute)(pos, 3)); geo.setAttribute("normal", new (T().BufferAttribute)(nor, 3)); geo.computeBoundingSphere();
+      const m = new (T().Mesh)(geo, liste[0].material); m.castShadow = liste[0].castShadow; m.receiveShadow = liste[0].receiveShadow;
+      Object.assign(m.userData, { k: liste[0].userData.k, lohn: liste[0].userData.lohn, verschmolzen: liste.length });
+      lay.updateMatrixWorld(true); m.applyMatrix4(lay.matrixWorld.clone().invert());
+      for (const o of liste) { o.updateMatrixWorld(true); o.userData.weltMatrix = o.matrixWorld.clone(); if (o.parent) o.parent.remove(o); }
+      lay.add(m);
+    }
+    let n2 = 0, zeich = 0; root.traverse((o) => { if (o.isMesh) n2 += 1; if (o.isMesh || o.isLine || o.isPoints || o.isSprite) zeich += 1; }); STAT.nachher = n2; STAT.zeichnungen = zeich;
+    STAT.bewegt = bewegt.size; STAT.obj = alle.filter((o) => OBJSET.has(o)).length; STAT.geeignet = alle.filter(geeignet).length; STAT.toepfe = [...topf.values()].filter((t) => t.liste.length > 1).length;
+    STAT.grund = {}; for (const o of alle) { const r = bewegt.has(o) ? "bewegt" : OBJSET.has(o) ? "obj" : !o.visible ? "unsichtbar" : Array.isArray(o.material) ? "matarr" : o.material.transparent ? "transparent" : o.material.map ? "map" : Object.keys(o.geometry.attributes).some((k) => !["position", "normal", "uv"].includes(k)) ? "attr" : geeignet(o) ? "ok" : "eltern"; STAT.grund[r] = (STAT.grund[r] || 0) + 1; }
   }
   // fluidité : moyenne glissante ; sous 30 images/s pendant 2 s, les animations s'arrêtent (la scène reste)
   let gedrosselt = false, fpsSumme = 0, fpsN = 0, fpsZeit = 0, onFps = null;
@@ -281,7 +324,7 @@ window.ZS = (() => {
   // positions seulement (pour le plan 2D de secours, sans WebGL)
   function plaetzeSammeln(ctx) { if (PLATZ.size) return; for (const s of SCHICHTEN) if (s.plaetze) { try { s.plaetze(ctx); } catch (e) { console.error(s.name, e); } } }
   const plaetzeFertig = { an: false };
-  return { plaetzeSammeln, polylinie, ansicht, ebene, kamera, esc, ruhig, farbe, FARBE, schicht, platz, wo, szenario, tick, SCHICHTEN, SZENARIEN, OBJ, PLATZ,
+  return { STAT, plaetzeSammeln, polylinie, ansicht, ebene, kamera, esc, ruhig, farbe, FARBE, schicht, platz, wo, szenario, tick, SCHICHTEN, SZENARIEN, OBJ, PLATZ,
     mat, linienMat, kennung, haus, boden, gleis, ring, bogen, lichter, zug, label, kugel, mast, baum, kran, blitz, karte, hand,
     aufbauen, fokus, fokusAus, zoom, effekte, pick: (fn) => { onPick = fn; }, hover: (fn) => { onHover = fn; }, fps: (fn) => { onFps = fn; }, gedrosselt: () => gedrosselt, webgl: () => { try { const c = document.createElement("canvas"); return !!(window.WebGLRenderingContext && (c.getContext("webgl") || c.getContext("experimental-webgl"))); } catch { return false; } }, stufe: () => lodStufe, V: (x, y, z) => new (T().Vector3)(x, y, z) };
 })();

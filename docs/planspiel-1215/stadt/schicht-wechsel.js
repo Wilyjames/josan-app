@@ -218,7 +218,8 @@
   // <<< AUTO
   const zeichenAus = (z) => (/Blitz/i.test(z) ? "blitz" : /Karte/i.test(z) ? "karte" : /Hand/i.test(z) ? "hand" : /Zug|Wagen/i.test(z) ? "zug" : /steigt|Signal|Turm/i.test(z) ? "signal" : /gold|Licht|Stunde/i.test(z) ? "stunde" : "linie");
   AUTO.forEach(([inv, gruppe, von, nach, was, ausl, st, z, q]) => {
-    const kurz = String(was).replace(/\s+/g, " ").slice(0, 34) + (String(was).length > 34 ? " …" : "");
+    const voll = String(was).replace(/\s+/g, " "), schnitt = voll.length > 42 ? voll.slice(0, 42).replace(/\s+\S*$/, "") : voll;
+    const kurz = schnitt + (schnitt.length < voll.length ? " …" : "");
     W.push({ id: `ww.${1000 + +inv.slice(2)}`, auto: true, inv, gruppe, name: kurz, von: [von], nach: nach.map((x) => [x]), art: zeichenAus(z || ""), code: st !== "P", grau: st === "G", was, ausl, datei: q, funktion: q });
   });
 
@@ -304,18 +305,17 @@
             return;
           }
           if (w.art === "signal" && kopf && !grau) {
-            g.add(Z.lichter(new (T().LineCurve3)(a, kopf), { farbe: "z-blau", anzahl: 5, tempo: 0.25, hebung: 0 }));
+            g.add(Z.lichter(new (T().LineCurve3)(a, kopf), { farbe: "z-blau", anzahl: 3, tempo: 0.25, hebung: 0 }));
             g.add(Z.bogen(kopf, b, { farbe: "z-blau", hoehe: 1, deckkraft: 0.55 }));
             return;
           }
           const bog = Z.bogen(a, b, { farbe: grau ? "z-nm" : w.farbe || (w.art === "stunde" || w.art === "hand" ? "zw-gold" : "#9FB3CC"), hoehe: h, gestrichelt: grau, deckkraft: grau ? 0.7 : 0.8 });
           g.add(bog);
-          if (w.art === "stunde" && !grau) g.add(Z.lichter(bog.userData.kurve, { anzahl: 6, tempo: 0.12, hebung: 0 }));
+          if (w.art === "stunde" && !grau) g.add(Z.lichter(bog.userData.kurve, { anzahl: 3, tempo: 0.12, hebung: 0 }));
           if (w.art === "hand") g.add(Z.hand(b.x, b.y + 0.4, b.z, { gestrichelt: grau }));
         });
         const pz = Z.wo(w.id);
         if (pz) {
-          g.add(Z.kugel(pz.x, pz.y, pz.z, 0.32, grau ? "z-nm" : w.art === "blitz" ? "z-blau" : w.art === "hand" || w.art === "stunde" ? "zw-gold" : "#9FB3CC", { deckkraft: grau ? 0.6 : undefined }));
           g.add(Z.label(`${Z.esc(w.name)}`, pz.x, pz.y + 0.7, pz.z, { k: w.id, lod: 4, cls: grau ? "klein grau" : "klein" }));
         }
         Z.kennung(g, w.id); Z.ebene(g, "abh"); ctx.gruppe.add(g);
@@ -345,7 +345,7 @@
   });
 
   // « Warum? » : die Kette der Ursachen bis zum ersten Ereignis (K Kap. 5, Beispiel der Checkliste S8)
-  Z.szenario({ id: "warum", titel: "Warum? LN zu spät", schritte: [
+  Z.szenario({ id: "warum", titel: "Warum? und harte Fälle · LN zu spät", schritte: [
     { t: "Fr 06:10", text: "Krankmeldung am Freitag: eine Störung trifft die Schicht (erfunden).", licht: ["rk.stoerung", "prof.mitarbeiter", "bed.person_regel", "kette.abwesenheit"], effekte: [{ art: "blitz", nach: "g3" }] },
     { t: "Fr 07:00", text: "Der Sakra vor Ort wird gewechselt: Ersatz eingesetzt.", licht: ["kette.abwesenheit", "prof.einsatzleiter", "prof.sakra", "g4"], effekte: [{ art: "karte", von: "kette.abwesenheit", nach: "prof.einsatzleiter" }] },
     { t: "Mo 08:00", text: "Die Unterschrift auf dem LN fehlt: das Glied „Nachgewiesen“ wartet.", licht: ["g5", "prof.sakra", "prof.lnb"], effekte: [{ art: "signal", von: "g5" }] },
