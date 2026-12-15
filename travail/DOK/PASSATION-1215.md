@@ -5,7 +5,7 @@ Le dossier complet est `travail/DOK/REPRISE-COORDINATION-1215.md` (règles, éta
 
 ## 1. JETON DE POSE → REPRISE, à partir de maintenant (02:20Z)
 - DOK ne lance plus aucune pose : pas de dg-m8, pas de sg-m8, pas de mig.sh.
-- La seule pose encore en vol est la clé `hotfix:kette_kopf_1215` en prod, lancée par DOK à 02:09:13Z (sg-m8, tag zpkey).
+- La clé `hotfix:kette_kopf_1215` est ALLUMÉE et CLOSE : FIN 02:19:20Z, paie IDENTIQUE, +5 à 0 erreur, carte 1617 (md5 d3346164f2cc), carte +5 dans travail/M4/controle/carte-prod-zpkey-plus5.json. Plus aucune pose en vol.
   - À 02:19Z, la clé était écrite : carte 1617 clés, md5 d3346164f2cc, « carte après = cible : EGAL ».
   - Restaient le cmp paie et le +5. Ils se terminent seuls dans le conteneur de DOK.
 - À vérifier par REPRISE avant sa première pose :
