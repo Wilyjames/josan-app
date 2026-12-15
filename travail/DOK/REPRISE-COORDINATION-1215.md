@@ -257,7 +257,7 @@ Tout est réuni sur le bus, dans **`travail/DOK/REPRISE-1215/`**. Lis-les dans c
 | 13 | `travail/<FENÊTRE>/ETAT-*.md` | L'état de chaque fenêtre, écrit par elle. |
 | 14 | `docs/schalter/<clé>.md` (dans le code) | La fiche de chaque clé : ce qu'elle fait, son retour arrière. |
 
-**À DEMANDER à la propriétaire, si AUTO-RES ne l'a pas déposé dans `travail/AUTO-RES/`** : `JOSAN-Jumeau-numerique-V2.md`, le concept V2 avec son chapitre 18 et la table des numéros R (R03 à R56) cités au §5. Elle l'avait sur son PC.
+| 15 | `concepts/JOSAN-Jumeau-numerique-V2.md` | **Le concept V2 de la propriétaire** (révision 2.1 du 15.12, 1800 lignes). Son **chapitre 18** contient la table des numéros **R01 à R60** cités dans les 15 corrections (§5). Déposé par AUTO-RES avec l'accord de la propriétaire (bus `2c0b5d2dd5`). |
 
 ---
 
