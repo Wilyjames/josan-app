@@ -17,7 +17,7 @@
 //     Soll tenu 4 semaines, signal « nie erreicht » ; le Soll des profils descend du Soll général.
 // ============================================================
 import { messungAn } from "../messung/schalter.js";   // MESURE · ligne 53
-import { ketteSchaetzen, istSchaetzung } from "../messung/schaetzung.js";
+import { ketteSchaetzen, istSchaetzung } from "../messung/schaetzung.js"; import { wirkungDatumAn, wocheMerken } from "../q6/wirkungDatum.js";
 import { weekEinsaetze, geplanteSchicht } from "../../../lib/woche.js";
 import { dayDate, isoDay } from "../../../lib/dates.js";
 import { istKeinName } from "../../../lib/dispo/wocheErsetzenPlan.js";
@@ -316,11 +316,11 @@ export function anteileAusHistorie(zeilen = []) {
     w[Number(z.glied)] = num(z.stunden);
     jeWoche.set(z.montag, w);
   }
-  const out = {};
-  for (const [, w] of [...jeWoche].sort((a, b) => (a[0] < b[0] ? -1 : 1))) {
+  const out = {}; const datum = wirkungDatumAn();
+  for (const [montag, w] of [...jeWoche].sort((a, b) => (a[0] < b[0] ? -1 : 1))) {
     const basis = w[1];
     if (!(basis > 0)) continue;
-    for (const g of GLIEDER) if (g.nr > 1 && w[g.nr] != null) (out[g.nr] ||= []).push(Math.min(1, w[g.nr] / basis));
+    for (const g of GLIEDER) if (g.nr > 1 && w[g.nr] != null) { (out[g.nr] ||= []).push(Math.min(1, w[g.nr] / basis)); if (datum) wocheMerken(out[g.nr], montag); }
   }
   return out;
 }
