@@ -16,7 +16,7 @@
 <div class="pl-titel"><b>Der Zwilling als Stadt</b><span>Oben denkt der Zwilling · am Fluss arbeitet das Büro · auf der Insel macht der Mitarbeiter die Stunde · die Bahn ist der Weg der Stunde</span></div>`}
 <div class="pl-werk">${APP ? "" : `<button class="pl-wk ich" data-auf="ich" aria-haspopup="dialog"></button>`}<button class="pl-wk finden" data-auf="finden" aria-haspopup="dialog" aria-label="Alles finden"></button>
 <span class="pl-wk-g"><button class="pl-wk rund" data-z="aus" aria-label="Kleiner">−</button><button class="pl-wk rund" data-z="ein" aria-label="Größer">+</button><button class="pl-wk breit" data-z="ganz">Ganze Stadt</button></span>${APP ? `<button class="pl-wk voll" data-z="voll" aria-pressed="false" aria-label="Vollbild" title="Vollbild"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Vollbild</span></button>` : ""}</div></header>
-<main class="pl-buehne"><div class="pl-karte" id="pl-buehne"></div>
+<main class="pl-buehne">
 <section class="pl-start" hidden></section>
 <details class="pl-zeichen"><summary>Zeichen</summary><ul></ul></details>
 <div class="pl-tipp" hidden></div>
@@ -24,6 +24,7 @@
 <section class="pl-spiel" hidden aria-live="polite"></section>
 <nav class="pl-fragen" aria-label="Fünf Fragen an die Stadt"></nav>
 <div class="pl-sagen" hidden role="status"></div>
+<div class="pl-karte" id="pl-buehne"></div>
 <div class="pl-decke" hidden></div></main></div>`;
   const $ = (q) => app.querySelector(q);
   try {
@@ -311,7 +312,7 @@
       const unter = i ? (/^dossier\./.test(id) ? "Dossier unterwegs · antippen" : PL.ORT.has(id) ? (i.lohn ? "Lohn · bleibt außen" : i.kurz || "") : `Baustein im Viertel ${PL.name(PL.heim(id))}`) : `${z.id ? "Baustein" : "Zeile des Katalogs"} · Viertel ${PL.name(z.ort)}`;
       tipp.innerHTML = `${esc(name)}${unter ? `<small>${esc(unter)}</small>` : ""}`; tipp.hidden = false; const r = buehne.getBoundingClientRect(), x = Math.min(r.width - tipp.offsetWidth - 8, Math.max(8, e.clientX - r.left + 14)), y = Math.max(8, e.clientY - r.top - tipp.offsetHeight - 12); tipp.style.left = `${x / 16}rem`; tipp.style.top = `${y / 16}rem`;
     });
-    K.an("klick", (id) => oeffne(id, null, { vonKarte: true }));
+    K.an("klick", (id, e) => { oeffne(id, null, { vonKarte: true }); if (e && e.type === "keydown") requestAnimationFrame(() => { const z = seite.hidden ? null : seite.querySelector(".pl-blatt .pl-zu"); if (z) z.focus(); }); });   // O12 : au clavier, la fiche ouverte reçoit le focus (sinon 59 bâtiments avant elle)
     K.an("haus", (z) => { if (z.id) oeffne(z.id, null, { vonKarte: true }); else oeffneZeile(z.zeile, true); });
     K.an("leer", () => { if (S.aktiv()) return; if (offenKarte()) B.schliessen(); });
     document.addEventListener("keydown", (e) => {

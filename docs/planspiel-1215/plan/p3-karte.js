@@ -421,7 +421,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
   function setzen() {
     const f = frei(), txx = einsatz.l + f.w / 2 - cam.x * cam.k, tyy = einsatz.o + f.h / 2 - cam.y * cam.k;
     welt.setAttribute("transform", `translate(${txx.toFixed(2)} ${tyy.toFixed(2)}) scale(${cam.k.toFixed(4)})`);
-    const lod = cam.k < 0.3 ? "0" : cam.k < 0.62 ? "a" : cam.k < 1.05 ? "b" : cam.k < 1.9 ? "c" : "d", neu = LOD !== lod; if (neu) { LOD = lod; svg.dataset.lod = lod; chipsMalen(); ruf("lod", lod); }
+    const lod = cam.k < (svg.closest(".pl-in-app") ? 0.25 : 0.3) /* O12 : la scène de l'app est plus basse que la page validée, les noms restent jusqu'à 0,25 */ ? "0" : cam.k < 0.62 ? "a" : cam.k < 1.05 ? "b" : cam.k < 1.9 ? "c" : "d", neu = LOD !== lod; if (neu) { LOD = lod; svg.dataset.lod = lod; chipsMalen(); ruf("lod", lod); }
     const s = Math.max(1, Math.min(cam.k < 0.3 ? 4.4 : 2.4, 0.8 / cam.k)); if (neu || Math.abs(s - SKAL) > 0.004) { SKAL = s; chipsStellen(); entzerren(); bezuegeStellen(); }
     schmutz = true; ruf("kamera", cam);
   }

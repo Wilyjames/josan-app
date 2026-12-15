@@ -7,7 +7,7 @@
 .pl-in-app .pl-titel b{font-size:1.25rem;line-height:1.2;color:var(--tinte);font-weight:800}
 .pl-in-app .pl-titel span{color:var(--tx-muted);font-size:.8125rem;white-space:normal}
 .pl-in-app .pl-eyebrow{font-size:.6875rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--akzent-tx,#6F5926)}
-.pl-in-app .pl-wk{border-radius:.75rem;border:1.5px solid var(--linie);background:var(--flaeche);color:var(--tinte);font-weight:700}
+.pl-in-app .pl-wk{border-radius:.75rem;border:.09375rem solid var(--linie);background:var(--flaeche);color:var(--tinte);font-weight:700}
 .pl-in-app .pl-wk:hover{background:var(--flaeche-hoch)}
 .pl-in-app .pl-buehne{border-radius:1rem;border:1px solid var(--linie)}
 .pl-in-app .pl-fragen button.an,.pl-in-app .pl-fragen button[aria-pressed="true"],.pl-in-app .pl-reiter button.an{background:var(--akzent);color:var(--akzent-tinte,#221A08);box-shadow:none}
@@ -34,7 +34,7 @@
 .pl-in-app .pl-dl dd{color:var(--tinte);font-weight:600}
 .pl-in-app .pl-dl>div{border-bottom-color:var(--linie);padding:.5625rem 0}
 .pl-in-app .pl-blatt-f{background:var(--flaeche-hoch);border-top:1px solid var(--linie);padding:.75rem 1.375rem}
-.pl-in-app .pl-blatt-f .pl-kn,.pl-in-app .pl-start .pl-kn:not(.haupt){background:var(--flaeche);border:1.5px solid var(--linie);color:var(--tinte);font-weight:700;border-radius:.75rem}
+.pl-in-app .pl-blatt-f .pl-kn,.pl-in-app .pl-start .pl-kn:not(.haupt){background:var(--flaeche);border:.09375rem solid var(--linie);color:var(--tinte);font-weight:700;border-radius:.75rem}
 .pl-in-app .pl-blatt-f .pl-kn:hover{border-color:var(--akzent);background:var(--akzent-weich)}
 .pl-in-app .pl-pille.gut{background:var(--st-ok-fl);border-color:transparent;color:var(--st-ok)}
 .pl-in-app .pl-pille.wartet{background:var(--st-warn-fl);border-color:transparent;color:var(--st-warn)}
@@ -53,12 +53,12 @@
 .pl-in-app .pl-start b{font-size:1.1875rem;font-weight:800;letter-spacing:-.01em;color:var(--tinte)}
 .pl-in-app .pl-start p{margin:.375rem 0 .875rem;font-size:.875rem;line-height:1.55;color:var(--tx-body,var(--tinte))}
 .pl-in-app .pl-start div{gap:.625rem}
-.pl-in-app .pl-start .pl-kn{min-height:2.75rem;padding:0 1.125rem;border-radius:999px;font-weight:700;display:inline-flex;align-items:center;gap:.5rem}
+.pl-in-app .pl-start .pl-kn{min-height:2.75rem;padding:0 1.125rem;border-radius:999rem;font-weight:700;display:inline-flex;align-items:center;gap:.5rem}
 .pl-in-app .pl-start .pl-kn.haupt{box-shadow:0 .375rem 1rem color-mix(in srgb,var(--akzent) 35%,transparent),inset 0 1px 0 rgba(255,255,255,.45)}
-.pl-in-app .pl-start .pl-kn:not(.haupt){border-radius:999px;background:var(--flaeche);border:1px solid var(--linie);box-shadow:0 .125rem .375rem rgba(20,25,34,.06)}
+.pl-in-app .pl-start .pl-kn:not(.haupt){border-radius:999rem;background:var(--flaeche);border:1px solid var(--linie);box-shadow:0 .125rem .375rem rgba(20,25,34,.06)}
 .pl-in-app .pl-start .pl-kn:not(.haupt) svg{color:var(--akzent)}
 .pl-in-app .pl-start .pl-kn:hover{transform:translateY(-1px)}
-.pl-in-app .pl-start .pl-zu{width:2rem;height:2rem;border-radius:999px;background:var(--flaeche);border:1px solid var(--linie);color:var(--tx-body,var(--tinte))}
+.pl-in-app .pl-start .pl-zu{width:2rem;height:2rem;border-radius:999rem;background:var(--flaeche);border:1px solid var(--linie);color:var(--tx-body,var(--tinte))}
 .pl-in-app .pl-reiter{gap:.875rem;justify-content:space-between}
 .pl-in-app .pl-reiter button,.pl-in-app .pl-reiter button:hover,.pl-in-app .pl-reiter button.an{font-size:.8125rem}
 /* la fiche ouverte : la barre des questions se centre dans la place qui reste */
@@ -75,24 +75,24 @@
 .pl-in-app .pl-titel b{font-size:clamp(1.375rem,2.2vw,1.875rem);letter-spacing:-.025em;line-height:1.1}
 .pl-in-app .pl-titel span{font-size:.9375rem;margin-top:.25rem;color:var(--tx-body)}
 .pl-in-app .pl-werk{gap:.625rem}
-.pl-in-app .pl-wk.finden{height:2.75rem;min-width:13rem;justify-content:flex-start;padding:0 1rem;border-radius:999px;border:1px solid var(--linie);background:var(--flaeche);color:var(--tx-muted);font-weight:500;box-shadow:inset 0 1px 2px rgba(20,25,34,.04)}
+.pl-in-app .pl-wk.finden{height:2.75rem;min-width:13rem;justify-content:flex-start;padding:0 1rem;border-radius:999rem;border:1px solid var(--linie);background:var(--flaeche);color:var(--tx-muted);font-weight:500;box-shadow:inset 0 1px .125rem rgba(20,25,34,.04)}
 .pl-in-app .pl-wk.finden:hover{border-color:var(--akzent);color:var(--tinte);background:var(--flaeche)}
-.pl-in-app .pl-wk-g{gap:0;margin-left:0;padding:0;border:1px solid var(--linie);border-radius:999px;background:var(--flaeche);overflow:hidden;box-shadow:0 1px 2px rgba(20,25,34,.05)}
+.pl-in-app .pl-wk-g{gap:0;margin-left:0;padding:0;border:1px solid var(--linie);border-radius:999rem;background:var(--flaeche);overflow:hidden;box-shadow:0 1px .125rem rgba(20,25,34,.05)}
 .pl-in-app .pl-wk-g .pl-wk{height:2.75rem;border:0;border-radius:0;background:transparent;color:var(--tinte);font-weight:700}
 .pl-in-app .pl-wk-g .pl-wk+.pl-wk{border-left:1px solid var(--linie)}
 .pl-in-app .pl-wk-g .pl-wk:hover{background:var(--akzent-weich);color:var(--akzent-tx)}
 .pl-in-app .pl-wk-g .pl-wk.rund{min-width:2.75rem}
 .pl-in-app .pl-wk-g .pl-wk.breit{padding:0 1.125rem}
-.pl-in-app .pl-fragen{padding:.4375rem;border-radius:999px;gap:.25rem;box-shadow:0 1.25rem 3rem rgba(20,25,34,.28),0 .25rem .75rem rgba(20,25,34,.1)}
-.pl-in-app .pl-fragen button{height:2.75rem;padding:0 1.125rem;border-radius:999px;font-size:.875rem}
+.pl-in-app .pl-fragen{padding:.4375rem;border-radius:999rem;gap:.25rem;box-shadow:0 1.25rem 3rem rgba(20,25,34,.28),0 .25rem .75rem rgba(20,25,34,.1)}
+.pl-in-app .pl-fragen button{height:2.75rem;padding:0 1.125rem;border-radius:999rem;font-size:.875rem}
 .pl-in-app .pl-fragen button svg{color:var(--tx-muted)}
 .pl-in-app .pl-fragen button.an{background:var(--tinte);color:var(--flaeche);box-shadow:none}
 .pl-in-app .pl-fragen button.an svg{color:var(--akzent)}
-.pl-in-app .pl-zeichen{border-radius:999px}
+.pl-in-app .pl-zeichen{border-radius:999rem}
 @media (max-width:47.5rem){.pl-in-app .pl-kopf{padding:.875rem 1rem}.pl-in-app .pl-wk.finden{min-width:0;width:2.75rem;padding:0;justify-content:center}.pl-in-app .pl-wk.finden span{display:none}
 .pl-in-app .pl-fragen{border-radius:1.25rem}.pl-in-app .pl-fragen button{border-radius:.875rem;padding:0 .5rem}}
 /* ---------- Vollbild : la ville sur tout l'écran ---------- */
-.pl-in-app .pl-wk.voll{display:flex;gap:.5rem;height:2.75rem;padding:0 1.125rem;border-radius:999px;border:0;background:var(--tinte);color:var(--flaeche);font-weight:700;white-space:nowrap}
+.pl-in-app .pl-wk.voll{display:flex;gap:.5rem;height:2.75rem;padding:0 1.125rem;border-radius:999rem;border:0;background:var(--tinte);color:var(--flaeche);font-weight:700;white-space:nowrap}
 .pl-in-app .pl-wk.voll:hover{background:var(--tinte);opacity:.9}
 .pl-in-app .pl-wk.voll svg{color:var(--akzent)}
 .pl.pl-in-app.pl-voll{position:fixed;inset:0;z-index:2147483000;height:100dvh;padding:.75rem;background:var(--grund);gap:.5rem}
@@ -101,3 +101,12 @@
 .pl.pl-in-app.pl-voll .pl-titel b{font-size:1.25rem}
 .pl.pl-in-app:fullscreen{height:100vh}
 @media (max-width:47.5rem){.pl-in-app .pl-wk.voll{width:2.75rem;padding:0;justify-content:center}.pl-in-app .pl-wk.voll span{display:none}}
+/* O12 F5 (décision REPRISE) : dans la fiche claire de l'app, les cartes de dossier suivent le thème de la fiche */
+.pl-in-app .pl-blatt .pl-dz,.pl-in-app .pl-frage .pl-dz{background:var(--flaeche);border-color:var(--linie);color:var(--tinte)}
+.pl-in-app .pl-blatt .pl-dz:hover,.pl-in-app .pl-frage .pl-dz:hover{background:var(--akzent-weich);border-color:color-mix(in srgb,var(--akzent) 45%,var(--linie))}
+.pl-in-app .pl-blatt .pl-dz b,.pl-in-app .pl-frage .pl-dz b{color:var(--tinte)}
+.pl-in-app .pl-blatt .pl-dz span span,.pl-in-app .pl-frage .pl-dz span span{color:var(--tx-body,var(--tinte))}
+.pl-in-app .pl-blatt .pl-dz em,.pl-in-app .pl-frage .pl-dz em{color:var(--st-ok)}
+.pl-in-app .pl-blatt .pl-dz>i,.pl-in-app .pl-frage .pl-dz>i{background:var(--akzent-weich)}
+/* O12 contraste : l'or en TEXTE sur fond clair = --akzent-tx (AA) ; --akzent reste pour les fonds et les traits */
+.pl-in-app .pl-start-k,.pl-in-app .pl-dran h4 em,.pl-in-app .pl-pille.wartet,.pl-in-app .pl-haupt-k,.pl-in-app .pl-fam{color:var(--akzent-tx)}
