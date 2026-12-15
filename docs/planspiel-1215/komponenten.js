@@ -454,14 +454,22 @@
         <div class="zps-pfad">${a.schritte.map((st, i) => `${i ? '<span class="zps-pfeil">→</span>' : ""}<span class="zps-schritt"><b>${st.nr}. ${esc(schoen(st.f))}</b><span>${st.frist == null ? "—" : st.frist} Werktag${st.frist === 1 ? "" : "e"}</span></span>`).join("")}</div>${woher("ablaeufe.dossier")}`; }
     return null;
   }
+  // Tout ce qui correspond à l'élément cliqué, rangé et cliquable
+  function Dazu(id) {
+    const K = window.PlanspielKarte, ids = K.bezug(A, id).filter((x) => x !== id);
+    if (!ids.length) return "";
+    const name = (x) => { if (/^g\d$/.test(x)) return `${x[1]}. ${A.glied(+x[1]).label}`; if (x.startsWith("abt.")) return (K.ABT.find((a) => "abt." + a.id === x) || {}).t;
+      if (x.startsWith("abl.")) return schoen(x.slice(4)); if (x.startsWith("zug.")) return (K.ZUEGE.find((z) => "zug." + z.id === x) || {}).text; if (x.startsWith("bs.")) return "Baustelle " + x.slice(3);
+      if (x.startsWith("rk.")) return (K.RK.find((r) => r.id === x) || {}).t; if (x.startsWith("org.")) return (K.ORGANE.find((o) => o.id === x) || {}).t; if (x.startsWith("q.")) return (K.QUARTIERE.find((q) => "q." + q.id === x) || {}).t; if (x === "zw.turm") return "Der Zwilling"; return null; };
+    const GR = [["Glieder der Kette", (x) => /^g\d$/.test(x)], ["Abteilungen", (x) => x.startsWith("abt.")], ["Baustellen", (x) => x.startsWith("bs.")], ["Abläufe", (x) => x.startsWith("abl.")], ["Züge, die gerade fahren", (x) => x.startsWith("zug.")], ["Der Zwilling", (x) => x.startsWith("rk.") || x.startsWith("org.") || x === "zw.turm"], ["Quartier", (x) => x.startsWith("q.")]];
+    return `<div class="kt-dazu"><span class="zps-plan">Alles, was dazugehört</span>${GR.map(([t, f]) => { const l = ids.filter(f).filter((x) => name(x)); return l.length ? `<div class="zps-frage"><span>${t} (${l.length})</span><div class="zps-chips">${l.map((x) => `<button class="zps-chip" data-k="${x}">${esc(name(x))}</button>`).join("")}</div></div>` : ""; }).join("")}</div>`;
+  }
   function KarteSektion() {
     const K = window.PlanspielKarte;
     const mo = S.modus === "montag" && S.montag > 0 ? MONTAG_KARTE[S.montag - 1] : null;
     const sk = S.modus === "undwenn" ? SIM_KARTE[S.sim] : null;
-    const pulse = mo ? mo.pulse : sk ? sk.pulse : [];
-    const QA = { projekte: ["projektmanager"], planung: ["einsatzleiter"], ln: ["lnb"], geld: ["lohn", "statistiker"], leitung: ["chefin", "teamleiter"], konform: ["verwaltung", "qm"], ressourcen: ["fuhrpark", "material", "unterkunft", "kraftstoff", "fahrgemeinschaft"], komm: ["master"], terrain: [], ablaeufe: [] };
-    const licht = mo ? mo.licht : sk ? sk.licht : S.sel ? (S.sel.startsWith("q.") ? [S.sel, ...QA[S.sel.slice(2)].map((x) => "abt." + x)] : [S.sel]) : [];
-    const sel = S.sel || (mo && mo.sel);
+    const licht = mo ? mo.licht : sk ? sk.licht : S.sel ? K.bezug(A, S.sel) : [];
+    const pulse = mo ? mo.licht : sk ? sk.licht : S.sel ? [S.sel] : [];
     let panel;
     if (S.modus === "undwenn") { const v = sims()[S.sim]; panel = `<span class="zps-plan">Und wenn …?</span><h3>${esc(v.t)}</h3><p class="zps-klein">Simulator: ${esc(v.sim)} · schreibt nichts</p>
         <div class="zps-scroll"><table><thead><tr><th>Was</th><th>heute</th><th>simuliert</th></tr></thead><tbody>${v.zeilen.map(([a, b, c]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td><td><b>${esc(c)}</b></td></tr>`).join("")}</tbody></table></div>
@@ -469,7 +477,7 @@
         <div class="zps-chips">${Object.entries(sims()).map(([k, x]) => `<button class="zps-chip zps-klick" data-sim="${k}" ${S.sim === k ? 'data-ton="gold"' : ""}>${esc(x.t)}</button>`).join("")}</div>
         <button class="zps-knopf" disabled>${esc(v.geste)}</button>`; }
     else if (mo && !S.sel) { const m = MONTAG[S.montag - 1]; panel = `<span class="zps-plan">Montag · Übungswelt</span><h3>${m[0]} · ${esc(m[1])}</h3><ul class="zps-mo">${m[2].map(([p, ja]) => `<li ${ja ? "data-ja" : ""}>${ja ? "" : '<span class="zps-mo-nein">noch nicht programmiert</span>'}${esc(p)}</li>`).join("")}</ul>${mo.sel ? `<div class="kt-mehr">${kartenDetail(mo.sel) || ""}</div>` : ""}`; }
-    else if (sel) panel = `<div class="kt-mehr">${kartenDetail(sel) || ""}</div>`;
+    else if (sel) panel = `<div class="kt-mehr">${kartenDetail(sel) || ""}</div>${Dazu(sel)}`;
     else if (S.zoom === "schicht") panel = `<span class="zps-plan">Zoom · Schicht</span>${SchichtZoom()}`;
     else if (S.zoom === "projekt") { const p = A.kette().projekte[S.projekt]; panel = `<span class="zps-plan">Zoom · Projekt</span><div class="zps-chips">${A.kette().projekte.map((x, i) => `<button class="zps-chip zps-klick" data-projekt="${i}" ${i === S.projekt ? 'data-ton="gold"' : ""}>${esc(x.projekt.replace(" (erfunden)", ""))}</button>`).join("")}</div>
         <h3>${esc(p.projekt)}</h3>${p.glieder.map((g) => `<div class="kt-zeile"><span>${g.nr}. ${esc(A.glied(g.nr).label)}</span><b>${g.gemessen ? `${A.zahl(g.stunden)} Std.${g.verlust > 0 ? ` <small style="color:var(--tbd-gefahr)">−${A.zahl(g.verlust)}</small>` : ""}` : "nicht gemessen"}</b></div>`).join("")}
@@ -484,8 +492,8 @@
     return `<section class="kt" id="schema">
       <div class="kt-karte">
         <div class="kt-buehne">
-          <div class="kt-oben"><div class="kt-seg" role="group" aria-label="Ebenen">${[["abt", "Abteilungen"], ["ablauf", "Abläufe"], ["signal", "Signale"]].map(([k, t]) => `<button class="zps-klick" data-schicht="${k}" aria-pressed="${!!S.schicht[k]}">${t}</button>`).join("")}</div><div class="kt-seg"><button class="zps-klick" data-modus="undwenn" aria-pressed="${S.modus === "undwenn"}">Und wenn …?</button></div><div class="kt-seg"><button class="zps-klick" data-karte="netz" aria-pressed="${S.karte !== "abh"}">Netz</button><button class="zps-klick" data-karte="abh" aria-pressed="${S.karte === "abh"}">Abhängigkeiten</button></div></div>
-          <div class="kt-scroll">${K.svg(A, { karte: S.karte, pulse, licht, ebenen: S.schicht })}</div>
+          <div class="kt-oben"><div class="kt-seg"><button class="zps-klick" data-modus="undwenn" aria-pressed="${S.modus === "undwenn"}">Und wenn …?</button></div><div class="kt-seg"><button class="zps-klick" data-karte="netz" aria-pressed="${S.karte !== "abh"}">Netz</button><button class="zps-klick" data-karte="abh" aria-pressed="${S.karte === "abh"}">Abhängigkeiten</button></div></div>
+          <div class="kt-scroll">${K.svg(A, { karte: S.karte, pulse, licht })}</div>
           <div class="kt-legende"><span><i data-ton="ok"></i>Abgedeckt</span><span><i data-ton="warn"></i>Zu bestätigen</span><span><i data-ton="gefahr"></i>Steht · bremst</span><span><i data-ton="leer"></i>Nicht gemessen</span></div>
           <div class="kt-welt">Übungswelt · erfunden</div>
         </div>
