@@ -319,7 +319,7 @@
       Z.platz("boulevard", 50, 0, 70); Z.platz("netz", 50, 0, 50); Z.platz("sig.licht", 50, 3, 43);
       Z.platz("netz.fahrplan", -4.6, 0.3, 55.2); Z.platz("netz.abh", 50, 2, 50);
       // V9 : Terrain (vorne, außerhalb des Boulevards), Lexoffice-Brücke, Zentrale (West), Basis und Grenzen (Kap. 17)
-      Z.platz("ter", TER.x0 + TER.w / 2, 0, TER.z0 + 3.5); TERRAIN.forEach((m, i) => Z.platz(m.id, terX(i), 0.8, TER.zHaus));
+      Z.platz("ter", TER.x0 + TER.w / 2, 0, TER.z0 + 5.5); TERRAIN.forEach((m, i) => Z.platz(m.id, terX(i), 0.8, TER.zHaus));
       Z.platz("ter.punkte", 77, 0.3, 75.6); Z.platz("ter.licht", 79, 1, 75.6);
       { const f = Z.wo("mod.fuel"); Z.platz("lex.bruecke", f ? f.x : 25, 0.4, 70); }
       Object.keys(ZENTRALE).forEach((id) => { const p = ZORT[id]; Z.platz(id, p[0], 0.8, p[1]); });
@@ -483,6 +483,7 @@
       let start = 0; { const ziel = xs[zg.nr - 1]; let d = 0; for (let k = 1; k < pts.length; k += 1) { if (Math.abs(pts[k - 1].x - ziel) < 0.01) break; d += pts[k].distanceTo(pts[k - 1]); } start = Math.min(0.98, (d + 2.2) / L); }
       const zug = Z.zug(kurve, { farbe: "#DDE4EE", zustand: zg.zustand, tempo: zg.steht ? 0 : 0.6 / L, start: zg.steht ? start : (i * 0.21) % 1, faehrt: !zg.steht, wagen: 3 });
       zug.scale.set(0.7, 0.7, 0.7); add(G, zug, `dossier.${zg.abl}`);
+      { const q = Z.wo(`dossier.${zg.abl}`); if (q) add(G, lab(zeile("Vorgang", esc(zg.text.split(":")[0])), q.x, 1.0, q.z - 0.3, { k: `dossier.${zg.abl}`, lod: 5, cls: zg.zustand === "ok" ? "klein" : zg.zustand === "zb" ? "warn" : "rot" }), null); }
     });
 
     // --- Eskalationstreppe (Ost) ---
@@ -833,6 +834,11 @@
       if (dom && k && p === "ber") fak.push(["Katalog (Kap. 9)", `${DOM_NAME[dom]}: ${A.zahl(k.nachDomaene[dom])} Zeilen · ${d.entscheidung} Entscheidungen · ${d.aktion} Aktionen · ${d.meldung} Meldungen${dom === "zentral" ? " (Zuordnung zu „Leitung“: Vorschlag)" : ""}`]);
       if (!dom && p === "ber") fak.push(["Katalog (Kap. 9)", "kein eigener Bereich im Katalog (Ansichten des Zwillings)"]);
       const r = dom && A.motor && A.motor(`kat.dom.${dom}`); if (r && r.route && !out.oeffnen) out.oeffnen = { label: `${r.schirm} · ${DOM_NAME[dom]}`, route: r.route }; }
+    if (p === "ev") { const e = N.ev.find((x) => x.id === id.slice(3)); if (e) { const zl = evZiele(e), nm = (z) => A.profile()[z.p] || (z.p === "sakra" ? "Sakra vor Ort" : z.p);
+      fak.push(["Kette bewegt", zl.filter((z) => z.kette || z.alarm).map((z) => nm(z) + (z.alarm ? " (Alarm)" : "")).join(", ") || "keine bestehende Kette"]);
+      const g = zl.filter((z) => !z.kette && !z.alarm); if (g.length) fak.push(["Gestrichelt", g.map((z) => nm(z) + (z.netz ? " (nur über Netz-Ablauf)" : "")).join(", ") + " — noch nicht programmiert"]);
+      fak.push(["Vorsteuerung", EV_VOR[e.id] ? "programmiert: Vorschlag 30 Tage vorher (smart.vorschau_kette)" : "noch nicht programmiert"]);
+      const sm = EV_SIM[e.id]; fak.push(["Und wenn?", `${sm.a[1]}${sm.b ? " · " + sm.b[1] : ""} → übernehmen: ${sm.ueb[0]}`]); fak.push(["Szenario", EV_INV[e.id].join(" · ")]); } }
     if (inv) fak.push(["Inventar", inv]);
     if (!prog) { fak.push(["Stand", "noch nicht programmiert"]); delete out.oeffnen; }
     out.fakten = fak; return out;
@@ -925,7 +931,11 @@
     if (p === "ber" || id === "ter") {
       const liste = id === "ter" ? TERRAIN.map((m, i) => ({ x: terX(i), z: TER.zHaus, h: 1.1, farbe: "zw-gold", t: m.t, satz: m.satz, k: m.id, n: "programmiert" })) : (() => { const b = bereichePlan().find((x) => x.id === id); if (!b) return []; return b.mods.map((q) => { const m = N.mod.get(q.view); const c = m.verh.filter((v) => verhDa(VH.V[v])).length; return { x: q.x, z: q.z, h: 0.75 + m.verh.length * 0.32, farbe: lampe(m), t: m.modul.split(" · ")[0], satz: m.satz || "Ansicht des Zwillings selbst", k: m.id, n: m.schutz === "lohn" ? "Lohn: nur der Fortschritt" : m.verh.length ? `${c} von ${m.verh.length} Verhalten programmiert` : "kein Verhalten registriert" }; }); })();
       liste.forEach((m, i) => { const ring = new (T().Mesh)(new (T().TorusGeometry)(0.34, 0.05, 6, 20), Z.mat(Z.farbe(m.farbe), { leucht: Z.farbe(m.farbe), leuchtStaerke: 2 })); ring.rotation.x = Math.PI / 2; ring.position.set(m.x, m.h + 0.35, m.z); gruppe.add(ring);
-        L(`<b><span style="color:${istHex(m.farbe)}">●</span> ${esc(m.t)}</b><br><span style="font-weight:500;font-size:.82em">${umbruch(m.satz, 30)}</span><br><span style="font-size:.78em;opacity:.8">${esc(m.n)}</span>`, m.x, m.h + 1.4 + (i % 3) * 1.5, m.z, { k: m.k, lod: 3, cls: "t" }); });
+        });
+      // die Sätze als Tafel über dem Viertel : eine Zeile je Modul, zwei Spalten ab 8 Modulen (nichts überlappt)
+      const xs = liste.map((m) => m.x), xm = (Math.min(...xs) + Math.max(...xs)) / 2, zm = liste.reduce((a, m) => a + m.z, 0) / Math.max(1, liste.length), zwei = liste.length > 7, proSp = zwei ? Math.ceil(liste.length / 2) : liste.length;
+      liste.forEach((m, i) => { const sp = zwei ? Math.floor(i / proSp) : 0, row = zwei ? i % proSp : i;
+        L(`<b><span style="color:${istHex(m.farbe)}">●</span> ${esc(m.t)}</b> <span style="font-size:.74em;opacity:.8">(${esc(m.n)})</span><br><span style="font-weight:500;font-size:.8em">${umbruch(m.satz, 52)}</span>`, xm + (zwei ? (sp ? 1 : -1) * 11 : 0), 4 + (proSp - row) * 2.3, zm - 2.5, { k: m.k, lod: 4, cls: "t pill" }); });
       return true; }
     if (p === "ev") { const i = N.ev.findIndex((x) => x.id === rest); if (i < 0) return false; const e = N.ev[i], a = evOrt(i);
       evZiele(e).forEach((z) => { const q = Z.wo(`prof.${z.p}`); if (!q) return; const b = q.clone().setY((q.y || 0) + 2.2);

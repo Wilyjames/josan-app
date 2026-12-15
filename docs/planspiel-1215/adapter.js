@@ -6,13 +6,16 @@
 //  Règle : ce module ne CALCULE aucun chiffre métier. Il ne fait que lire, trier et mettre en mots.
 // ============================================================
 window.PlanspielAdapter = (() => {
-  let D = null, R = null, ST = null, ZR = null;
+  let D = null, R = null, ST = null, ZR = null, KZ = null;
   const zahl = (x) => (x == null ? null : Number(x).toLocaleString("de-DE", { maximumFractionDigits: 1 }));
   const std = (x) => (x == null ? "nicht gemessen" : `${zahl(x)} Std.`);
 
   async function laden() {
     const [d, r, st, zr] = await Promise.all([fetch("daten.json").then((x) => x.json()), fetch("element-motor.json").then((x) => x.json()), fetch("stadt.json").then((x) => x.json()).catch(() => null), fetch("zahlen-register.json").then((x) => x.json()).catch(() => null)]);
-    D = d; R = r; ST = st; ZR = zr; return true;
+    D = d; R = r; ST = st; ZR = zr;
+    // Katalog 1213 (1535 Zeilen, Wortlaut der Seed-Datei) : facultatif, la page marche sans lui
+    try { const k = await fetch("katalog-1213.json").then((x) => (x.ok ? x.json() : null)); if (k && k.zeilen) KZ = new Map(k.zeilen.map((z) => [z.id, z])); } catch { KZ = null; }
+    return true;
   }
   const L = () => D.listen;
 
@@ -36,6 +39,10 @@ window.PlanspielAdapter = (() => {
     std, zahl,
     korrektur: (n) => ({ n, stand: KORREKTUR[n], fertig: korrigiert(n), text: korrigiert(n) ? null : `wird korrigiert (Korrektur ${n})` }),
     motor: (id) => R.elemente[id] || null,
+    // Une ligne du catalogue (annexe du concept) : champs bruts du fichier (d, m, b, e, a, h, art, v, eig) + leurs noms lisibles.
+    // null tant que le fichier n'est pas lu ou si l'id n'existe pas.
+    katalogZeile: (zid) => { const z = KZ && KZ.get(zid); if (!z) return null;
+      return { ...z, domaene: z.d, modul: z.m, schirm: z.b, eintrag: z.e, ausloeser: z.a, heute: z.h, profile: z.v || [], art: z.art, eigen: !!z.eig }; },
     // Profils lus dans le code (src/lib/roles.js · DROLE_LABEL), écrits comme le registre les écrit dans « rollen ».
     profilName: (pid) => PROFIL[pid] || null,
     // « Kein Zugriff » (§F) — règle simple, lue dans le champ « rollen » du registre (demain : les droits réels de l'app) :
