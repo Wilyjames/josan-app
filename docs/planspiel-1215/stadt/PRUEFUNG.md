@@ -1,11 +1,11 @@
 # Stadt 3D — banc « rien ne manque » (PRUEFUNG)
 
-Généré par `scripts/planspiel-1215/stadt-pruefen.cjs` le 2026-12-15 05:39 UTC. Base : `inventar/inventar.json` (914 éléments, 706 interactions dont 183 Drähte, 21 scénarios, 11 hiérarchies, 70 phases, 61 mots).
+Généré par `scripts/planspiel-1215/stadt-pruefen.cjs` le 2026-12-15 05:46 UTC. Base : `inventar/inventar.json` (914 éléments, 706 interactions dont 183 Drähte, 21 scénarios, 11 hiérarchies, 70 phases, 61 mots).
 Couches présentes : kern, kette, netz, wechsel, zeit (fichiers : schicht-kern.js, schicht-kette.js, schicht-netz.js, schicht-wechsel.js, schicht-zeit.js). Ids dans la ville : 1147 (cliquables : 1143).
 
 ## Résumé
 
-**Éléments 635/914 · interactions 378/706 · scénarios 9/21 · hiérarchies 5/11 · phases 39/70 · mots obligatoires 21/30 · comptes 26/27 · erreurs console 0 · débordement aucun · plan 2D 2 ids absents · FPS 1440 1.2.**
+**Éléments 635/914 · interactions 378/706 · scénarios 7/21 · hiérarchies 5/11 · phases 39/70 · mots obligatoires 21/30 · comptes 26/27 · erreurs console 0 · débordement aucun · plan 2D 2 ids absents · FPS 1440 1.5.**
 
 Comment un élément est « trouvé » : (id) l'id d'inventaire est cité dans un info() ; (table) table de correspondance du banc ; (code) un code du nom (snake_case, Glied n, Korrektur n, code d'assistant) est le dernier segment d'un id ; (texte) les mots du nom se lisent dans un même info() ou une même étiquette. Une interaction est trouvée si ses deux bouts sont trouvés et reliés (bezug d'une couche, ou un même pas de scénario), ou si son id / son texte est dans une Wechselwirkung. « texte » est une preuve faible : à confirmer à l'œil.
 
@@ -21,8 +21,9 @@ Comment un élément est « trouvé » : (id) l'id d'inventaire est cité dans u
 | Débordement horizontal 1440 hell | 0 | 0 | OK |
 | Débordement horizontal 390 hell | 0 | 0 | OK |
 | Débordement horizontal 390 dunkel | 0 | 0 | OK |
-| FPS moyen 1440 (après 6 s, sur 3 s, swiftshader logiciel) | ≥ 30 visé | 1.2 | LENT (rendu logiciel) |
-| Meshes et lignes dans la scène | < 3000 visé | 3050 (? 1 · kern 778 · kette 996 · netz 968 · wechsel 91 · zeit 216) | LOURD |
+| FPS moyen 1440 (après 6 s, sur 3 s, swiftshader logiciel) | ≥ 30 visé | 1.5 | LENT (rendu logiciel) |
+| Meshes et lignes dans la scène | < 3000 visé | 2721 (? 1 · kern 679 · kette 837 · netz 902 · wechsel 91 · zeit 211) | OK |
+| ZS.STAT (fusion des maillages immobiles par kern.js) | — | {"vorher":2435,"meshes":2215,"zeichnungen":2721} | info |
 | Clic sur une Wechselwirkung → panneau | ouvert | ww.1014 ouvert | OK |
 
 ## 2. Comptes
@@ -207,10 +208,10 @@ Comment un élément est « trouvé » : (id) l'id d'inventaire est cité dans u
 | S-003 Propagation 2 — Planänderung | 1 | « Die 8 Ereignisse » | OK |
 | S-004 Propagation 3 — Neuer Auftrag (bereits angenommen, nie ‚können wir ihn | 1 | — | MANQUE |
 | S-005 Propagation 4 — Baustellenende | 1 | « Montag 05:40 » | OK |
-| S-006 Propagation 5 — Aufnahme einer neuen Person | 1 | « Die 8 Ereignisse » | OK |
-| S-007 Propagation 6 — Nachweis / TÜV / Führerschein läuft ab | 1 | « Montag 16:00 → 17:00 » | OK |
+| S-006 Propagation 5 — Aufnahme einer neuen Person | 1 | — | MANQUE |
+| S-007 Propagation 6 — Nachweis / TÜV / Führerschein läuft ab | 1 | « Die 8 Ereignisse » | OK |
 | S-008 Propagation 7 — LN im Rücklauf abgelehnt | 1 | — | MANQUE |
-| S-009 Propagation 8 — Arbeitsunfall (Alarm direkt oben bei der GF) | 1 | « Die 8 Ereignisse » | OK |
+| S-009 Propagation 8 — Arbeitsunfall (Alarm direkt oben bei der GF) | 1 | — | MANQUE |
 | S-010 Kaskade Arbeitsunfall im Netz (Prod-Probe 28.11, schlimmster Fall) | 1 | — | MANQUE |
 | S-011 Variante ohne Verwaltung | 1 | — | MANQUE |
 | S-012 ‚Was wäre, wenn‘ des Netzes | 1 | — | MANQUE |
@@ -308,93 +309,93 @@ Candidats : 165 · dessinés ici : 122 · déjà reliés par une autre couche (n
 | ww.55 | I036 · I122 | Frist durchspielen | rk.ziel → g3 | chez kern |
 | ww.56 | I099 | Regel 9 → Cockpit | kat.regel.9 → prof.cockpit | chez kern |
 | ww.57 | I100 | Regel 10 · Terrain meldet ans Büro | prof.sakra → prof.lnb | dessinée |
-| ww.1002 | I-0002 | steigt ab (gesamtAbgeleitet, Rang  … | rk.ziel → g1 | chez kern |
-| ww.1003 | I-0003 | Form des erlaubten Verlusts (Rang  … | rk.ziel → g1 | chez kern |
-| ww.1006 | I-0006 | plan_bestaetigt / ln_3t → Fristen  … | soll.rang.3 → g3 | chez kern |
-| ww.1008 | I-0008 | erster nicht leerer Rang gewinnt,  … | soll.rang.1 → g1 | chez kern |
-| ww.1014 | I-0014 | Ziel ohne frische Messung wird abg … | g3 → rk.hebel | dessinée |
-| ww.1021 | I-0021 | LV-Abrufe (Mengen), begrenzt durch … | rk.beobachter → g7 | chez kern |
-| ww.1049 | I-0049 | an das Glied gehängt, das er löst  … | sig.schicht_problem → g3 | dessinée |
-| ww.1053 | I-0053 | Karte an das Profil (v-Profile) ;  … | kat → ver.master.chefin | dessinée |
-| ww.1061 | I-0061 | Stufen 60/30/7 T, Frist nachweis 3 … | stoer → sig.pflicht_vor_einsatz | dessinée |
-| ww.1066 | I-0066 | Rückgaben · Ende Buchungen · letzt … | stoer → bed.material | dessinée |
-| ww.1067 | I-0067 | Akte + Nachweise · PSA · Einweisun … | stoer.aufnahme → prof.verwaltung | chez kern |
-| ww.1068 | I-0068 | Erneuerung · ab Datum nicht planba … | stoer → prof.verwaltung | dessinée |
-| ww.1070 | I-0070 | GF: Alarm direkt · Fuhrpark+Verwal … | rk.alarm → prof.fuhrpark | dessinée |
+| ww.1002 | I-0002 | steigt ab (gesamtAbgeleitet, Rang 4) | rk.ziel → g1 | chez kern |
+| ww.1003 | I-0003 | Form des erlaubten Verlusts (Rang 6) | rk.ziel → g1 | chez kern |
+| ww.1006 | I-0006 | plan_bestaetigt / ln_3t → Fristen (Rang 3) | soll.rang.3 → g3 | chez kern |
+| ww.1008 | I-0008 | erster nicht leerer Rang gewinnt, … | soll.rang.1 → g1 | chez kern |
+| ww.1014 | I-0014 | Ziel ohne frische Messung wird abgelehnt | g3 → rk.hebel | dessinée |
+| ww.1021 | I-0021 | LV-Abrufe (Mengen), begrenzt durch Glied 5 | rk.beobachter → g7 | chez kern |
+| ww.1049 | I-0049 | an das Glied gehängt, das er löst ; = … | sig.schicht_problem → g3 | dessinée |
+| ww.1053 | I-0053 | Karte an das Profil (v-Profile) ; … | kat → ver.master.chefin | dessinée |
+| ww.1061 | I-0061 | Stufen 60/30/7 T, Frist nachweis 30 T → … | stoer → sig.pflicht_vor_einsatz | dessinée |
+| ww.1066 | I-0066 | Rückgaben · Ende Buchungen · letzte LN · … | stoer → bed.material | dessinée |
+| ww.1067 | I-0067 | Akte + Nachweise · PSA · Einweisung · … | stoer.aufnahme → prof.verwaltung | chez kern |
+| ww.1068 | I-0068 | Erneuerung · ab Datum nicht planbar | stoer → prof.verwaltung | dessinée |
+| ww.1070 | I-0070 | GF: Alarm direkt · Fuhrpark+Verwaltung: … | rk.alarm → prof.fuhrpark | dessinée |
 | ww.1072 | I-0072 | Sperrpause entfällt | rk.stoerung → prof.projektmanager | dessinée |
 | ww.1073 | I-0073 | Panne | rk.stoerung → prof.fuhrpark | dessinée |
 | ww.1077 | I-0077 | Ablauf gestartet | stoer → fn.fuhrpark_uebergabe | dessinée |
 | ww.1078 | I-0078 | Ablauf gestartet | stoer.aufnahme → fn.personal_lohn | dessinée |
-| ww.1079 | I-0079 | Ablauf + ‚Dokument anfordern autom … | stoer → abl.nachweis_ablauf | dessinée |
-| ww.1081 | I-0081 | schließt sich mit der Quelle oder  … | rk.vorsteuerung → ev.krank | dessinée |
-| ww.1082 | I-0082 | Horizont 28 T (1–90): künftige blo … | bed.gleis → sig.pflicht_vor_einsatz | dessinée |
+| ww.1079 | I-0079 | Ablauf + ‚Dokument anfordern automatisch‘ … | stoer → abl.nachweis_ablauf | dessinée |
+| ww.1081 | I-0081 | schließt sich mit der Quelle oder wenn … | rk.vorsteuerung → ev.krank | dessinée |
+| ww.1082 | I-0082 | Horizont 28 T (1–90): künftige blockierte … | bed.gleis → sig.pflicht_vor_einsatz | dessinée |
 | ww.1089 | I-0089 | Schätzung + Spanne (geschätzt) | rk.beobachter → g4 | chez kern |
-| ww.1091 | I-0091 | Plan bestätigt + Abrufe + Quote →  … | rk.beobachter → g7 | chez kern |
-| ww.1093 | I-0093 | geht NIE hinein (Filter ‚nicht gez … | rk.beobachter → luecke | dessinée |
-| ww.1099 | I-0099 | neue Messung: kleiner → wirkt ; 0  … | luecke → kat | dessinée |
-| ww.1116 | I-0116 | REGEL_GLIED: Bedingungsregeln löse … | sig.pflicht_vor_einsatz → g2 | dessinée |
-| ww.1117 | I-0117 | katalogWirkung: ein Bedingungs-Pro … | sig.pflicht_vor_einsatz → g4 | dessinée |
-| ww.1118 | I-0118 | verschiedene Stunden (einmal gezäh … | sig.pflicht_vor_einsatz → zw.leitstand | dessinée |
-| ww.1128 | I-0128 | beste Aktion (Zeile ≥ 3) läuft sel … | verh.band_handeln → g5 | dessinée |
+| ww.1091 | I-0091 | Plan bestätigt + Abrufe + Quote → … | rk.beobachter → g7 | chez kern |
+| ww.1093 | I-0093 | geht NIE hinein (Filter ‚nicht gezählt‘) | rk.beobachter → luecke | dessinée |
+| ww.1099 | I-0099 | neue Messung: kleiner → wirkt ; 0 → … | luecke → kat | dessinée |
+| ww.1116 | I-0116 | REGEL_GLIED: Bedingungsregeln lösen Glied … | sig.pflicht_vor_einsatz → g2 | dessinée |
+| ww.1117 | I-0117 | katalogWirkung: ein Bedingungs-Profil … | sig.pflicht_vor_einsatz → g4 | dessinée |
+| ww.1118 | I-0118 | verschiedene Stunden (einmal gezählt) | sig.pflicht_vor_einsatz → zw.leitstand | dessinée |
+| ww.1128 | I-0128 | beste Aktion (Zeile ≥ 3) läuft selbst: … | verh.band_handeln → g5 | dessinée |
 | ww.1140 | I-0140 | Aufgabe → unterkunft_geprueft | kette.abwesenheit.5 → sig.unterkunft_fehlt | dessinée |
-| ww.1145 | I-0145 | Frist in 30 T, die eine Schicht be … | stoer → kette.erneuerung_nachweis | dessinée |
+| ww.1145 | I-0145 | Frist in 30 T, die eine Schicht berührt → … | stoer → kette.erneuerung_nachweis | dessinée |
 | ww.1146 | I-0146 | Etappe 2: EL sichert die Schichten | kette.erneuerung_nachweis → sig.pflicht_vor_einsatz | dessinée |
-| ww.1147 | I-0147 | Baustelle → Glied 1 ; posten_eroef … | kette.neuer_auftrag → sig.material_nicht_bereit | dessinée |
-| ww.1149 | I-0149 | konto_einladen löscht konto_fehlt  … | kette.aufnahme → aus.17 | dessinée |
+| ww.1147 | I-0147 | Baustelle → Glied 1 ; posten_eroeffnen → … | kette.neuer_auftrag → sig.material_nicht_bereit | dessinée |
+| ww.1149 | I-0149 | konto_einladen löscht konto_fehlt ; … | kette.aufnahme → aus.17 | dessinée |
 | ww.1160 | I-0160 | bleibt ein NAME, nie geroutet | sig.abwesenheit_offen → g6 | dessinée |
 | ww.1172 | I-0172 | antrag_neu + Art → Starter Server | kette.erneuerung_nachweis → auf.verwaltung.1 | dessinée |
-| ww.1179 | I-0179 | Annehmen der GF → bestehender Star … | weiche.projekt_altlasten_steuer → rk.alarm | dessinée |
+| ww.1179 | I-0179 | Annehmen der GF → bestehender Start → … | weiche.projekt_altlasten_steuer → rk.alarm | dessinée |
 | ww.1193 | I-0193 | Stufe 4 Geschäftsführung (+5 WT) | esk → rk.alarm | dessinée |
-| ww.1205 | I-0205 | fliegende Karte ‚Wartet auf dich‘  … | weiche.projekt_altlasten_steuer → rk.alarm | dessinée |
-| ww.1207 | I-0207 | gefiltert: GF alles, EL Planung, A … | blk → rk.alarm | dessinée |
-| ww.1221 | I-0221 | Vorschlag des Netzes in Schicht-St … | verh.aushang_vor_schicht → rk.hebel | dessinée |
-| ww.1222 | I-0222 | Zuordnung Ablauf → Glied / Bedingu … | auf.verwaltung.1 → g1 | dessinée |
+| ww.1205 | I-0205 | fliegende Karte ‚Wartet auf dich‘ → … | weiche.projekt_altlasten_steuer → rk.alarm | dessinée |
+| ww.1207 | I-0207 | gefiltert: GF alles, EL Planung, … | blk → rk.alarm | dessinée |
+| ww.1221 | I-0221 | Vorschlag des Netzes in Schicht-Stunden … | verh.aushang_vor_schicht → rk.hebel | dessinée |
+| ww.1222 | I-0222 | Zuordnung Ablauf → Glied / Bedingung … | auf.verwaltung.1 → g1 | dessinée |
 | ww.1227 | I-0227 | profile[] je Berechnung | kat → prof.teamleiter | dessinée |
-| ww.1228 | I-0228 | Zeile ‚cockpit‘ entfaltet sich in  … | prof.cockpit → rk.alarm | dessinée |
-| ww.1229 | I-0229 | geht an die vom Fakt betroffene Pe … | kat → prof.mitarbeiter | dessinée |
-| ww.1233 | I-0233 | Ereignis warnt auf einen Schlag di … | stoer.krank → bed.unterkunft | chez kern |
-| ww.1238 | I-0238 | verteilungNeuLesen sofort, sonst 5 … | kat → ev.krank | dessinée |
-| ww.1241 | I-0241 | Stunden, Abwesenheit, Geld eines M … | kat.regel.3 → g6 | dessinée |
-| ww.1252 | I-0252 | Antrag (Urlaub, Vorschuss, Krank)  … | prof.mitarbeiter → rk.alarm | dessinée |
-| ww.1253 | I-0253 | Delegation: ‚Fakt: Delegieren / Üb … | prof.teamleiter → auf.einsatzleitung.2 | dessinée |
-| ww.1256 | I-0256 | Zeilen gehen für den Tag zur Vertr … | kat.regel.11 → prof.teamleiter | dessinée |
+| ww.1228 | I-0228 | Zeile ‚cockpit‘ entfaltet sich in 15 … | prof.cockpit → rk.alarm | dessinée |
+| ww.1229 | I-0229 | geht an die vom Fakt betroffene Person | kat → prof.mitarbeiter | dessinée |
+| ww.1233 | I-0233 | Ereignis warnt auf einen Schlag die … | stoer.krank → bed.unterkunft | chez kern |
+| ww.1238 | I-0238 | verteilungNeuLesen sofort, sonst 5 Min. | kat → ev.krank | dessinée |
+| ww.1241 | I-0241 | Stunden, Abwesenheit, Geld eines MA → … | kat.regel.3 → g6 | dessinée |
+| ww.1252 | I-0252 | Antrag (Urlaub, Vorschuss, Krank) → … | prof.mitarbeiter → rk.alarm | dessinée |
+| ww.1253 | I-0253 | Delegation: ‚Fakt: Delegieren / … | prof.teamleiter → auf.einsatzleitung.2 | dessinée |
+| ww.1256 | I-0256 | Zeilen gehen für den Tag zur Vertretung … | kat.regel.11 → prof.teamleiter | dessinée |
 | ww.1278 | I-0278 | ≤ 3 Einstellungen je Profil | zw.regler → ver.master.chefin | dessinée |
 | ww.1284 | I-0284 | der Zwilling meldet | lv → rk.alarm | dessinée |
-| ww.1296 | I-0296 | LN-Versand jeden Montag 08:00 (+ v … | as.LN5 → g5 | chez kern |
-| ww.1298 | I-0298 | Fakten dieses Browsers (≤ 1/Min.,  … | zw.kompass → ev.krank | dessinée |
-| ww.1299 | I-0299 | Fakt → Titular-Profil(e), Vertretu … | kat → ver.master.chefin | dessinée |
+| ww.1296 | I-0296 | LN-Versand jeden Montag 08:00 (+ volle … | as.LN5 → g5 | chez kern |
+| ww.1298 | I-0298 | Fakten dieses Browsers (≤ 1/Min., wenn … | zw.kompass → ev.krank | dessinée |
+| ww.1299 | I-0299 | Fakt → Titular-Profil(e), Vertretung, nur … | kat → ver.master.chefin | dessinée |
 | ww.1300 | I-0300 | lesen die File | as.VW8 → ev.krank | dessinée |
-| ww.1301 | I-0301 | ln_pruefscore → File (lnb, qm), ni … | as.LN1 → ev.krank | dessinée |
-| ww.1302 | I-0302 | ln_fehlt → Verlust Glied 5 (Option … | as.LN2 → g5 | chez kern |
-| ww.1303 | I-0303 | lohn_pruefung (geschützt): Typ + R … | as.L1 → ev.krank | dessinée |
-| ww.1304 | I-0304 | kraftstoff_plausibilitaet → File ; … | as.KS1 → ev.krank | dessinée |
-| ww.1305 | I-0305 | fahrgemeinschaft_problem (Personen … | as.FG4 → ev.krank | dessinée |
-| ww.1306 | I-0306 | unterkunft_fehlt (× 8 Std. geschät … | as.U2 → sig.unterkunft_fehlt | dessinée |
+| ww.1301 | I-0301 | ln_pruefscore → File (lnb, qm), nicht in … | as.LN1 → ev.krank | dessinée |
+| ww.1302 | I-0302 | ln_fehlt → Verlust Glied 5 (Optionen ‚LN … | as.LN2 → g5 | chez kern |
+| ww.1303 | I-0303 | lohn_pruefung (geschützt): Typ + Rolle, … | as.L1 → ev.krank | dessinée |
+| ww.1304 | I-0304 | kraftstoff_plausibilitaet → File ; NICHT … | as.KS1 → ev.krank | dessinée |
+| ww.1305 | I-0305 | fahrgemeinschaft_problem (Personen × 8 … | as.FG4 → ev.krank | dessinée |
+| ww.1306 | I-0306 | unterkunft_fehlt (× 8 Std. geschätzt) → … | as.U2 → sig.unterkunft_fehlt | dessinée |
 | ww.1307 | I-0307 | unterkunft_leerstand → File | as.U3 → ev.krank | dessinée |
-| ww.1308 | I-0308 | bestand_niedrig → Bedingung Materi … | as.M1 → sig.material_nicht_bereit | dessinée |
-| ww.1309 | I-0309 | statistik_massnahme → File (0 Std. … | as.ST3 → ev.krank | dessinée |
+| ww.1308 | I-0308 | bestand_niedrig → Bedingung Material … | as.M1 → sig.material_nicht_bereit | dessinée |
+| ww.1309 | I-0309 | statistik_massnahme → File (0 Std.) | as.ST3 → ev.krank | dessinée |
 | ww.1310 | I-0310 | Notation (Zahlen) → File (EL) | as.NO1 → ev.krank | dessinée |
-| ww.1311 | I-0311 | besetzung_abweichung → File (Rolle … | as.PR2 → ev.krank | dessinée |
-| ww.1312 | I-0312 | planung_funktion_offen / planung_s … | as.P2 → ev.krank | dessinée |
+| ww.1311 | I-0311 | besetzung_abweichung → File (Rollen × … | as.PR2 → ev.krank | dessinée |
+| ww.1312 | I-0312 | planung_funktion_offen / … | as.P2 → ev.krank | dessinée |
 | ww.1313 | I-0313 | lv_alarm → Glied 7 + Rang-Achse LV | rk.alarm → g7 | dessinée |
-| ww.1314 | I-0314 | Pflichten nicht gedeckt → File (ni … | as.VW4 → ev.krank | dessinée |
+| ww.1314 | I-0314 | Pflichten nicht gedeckt → File (nicht … | as.VW4 → ev.krank | dessinée |
 | ww.1317 | I-0317 | Soll der Abdeckung (Glied 2) | g1 → as.P2 | dessinée |
-| ww.1318 | I-0318 | Plan gesendet → sie rechnen neu (I … | as.P13 → verh.fuhrpark_plan | dessinée |
-| ww.1319 | I-0319 | Unterkunft/FG sehen den VORGESCHLA … | g2 → as.FG1 | dessinée |
-| ww.1331 | I-0331 | Antwort mit Kette, Bedingungen, En … | g1 → as.J3 | dessinée |
-| ww.1339 | I-0339 | Etappe fehlt/übersprungen/verspäte … | as.Z14 → prof.teamleiter | dessinée |
-| ww.1342 | I-0342 | Antwortgewohnheiten → riskante Bes … | verh.bestaetigung_risiko → g3 | dessinée |
-| ww.1343 | I-0343 | geplant vs festgestellt → nur Wide … | verh.durchfuehrung_abgleich → g4 | dessinée |
-| ww.1346 | I-0346 | Plan ↔ Check-in ↔ LN ↔ gemeldete S … | verh.zeitbefund_abgleich → g6 | dessinée |
-| ww.1348 | I-0348 | Einreichen (Krank/Urlaub/Unfall) → … | prof.mitarbeiter → rk.alarm | dessinée |
+| ww.1318 | I-0318 | Plan gesendet → sie rechnen neu … | as.P13 → verh.fuhrpark_plan | dessinée |
+| ww.1319 | I-0319 | Unterkunft/FG sehen den VORGESCHLAGENEN … | g2 → as.FG1 | dessinée |
+| ww.1331 | I-0331 | Antwort mit Kette, Bedingungen, Engpass | g1 → as.J3 | dessinée |
+| ww.1339 | I-0339 | Etappe … | as.Z14 → prof.teamleiter | dessinée |
+| ww.1342 | I-0342 | Antwortgewohnheiten → riskante … | verh.bestaetigung_risiko → g3 | dessinée |
+| ww.1343 | I-0343 | geplant vs festgestellt → nur … | verh.durchfuehrung_abgleich → g4 | dessinée |
+| ww.1346 | I-0346 | Plan ↔ Check-in ↔ LN ↔ gemeldete Stunden … | verh.zeitbefund_abgleich → g6 | dessinée |
+| ww.1348 | I-0348 | Einreichen (Krank/Urlaub/Unfall) → sieht, … | prof.mitarbeiter → rk.alarm | dessinée |
 | ww.1349 | I-0349 | MA-Nachweise: vor Ablauf gewarnt + … | as.VW1 → prof.mitarbeiter | dessinée |
-| ww.1352 | I-0352 | Bautagebuch Behinderung → Projekt  … | as.PJ3 → g1 | chez kern |
+| ww.1352 | I-0352 | Bautagebuch Behinderung → Projekt … | as.PJ3 → g1 | chez kern |
 | ww.1353 | I-0353 | Aufgabe aus einer Abweichung → zur … | as.T3 → sig.kette_schritt_wartet | dessinée |
-| ww.1354 | I-0354 | Plan + Durchführung → LN vorbereit … | verh.ln_vorbereitet_geprueft → g5 | dessinée |
+| ww.1354 | I-0354 | Plan + Durchführung → LN vorbereitet → … | verh.ln_vorbereitet_geprueft → g5 | dessinée |
 | ww.1355 | I-0355 | LV-Wächter 25 % → lv_alarm → (L14) … | rk.alarm → fn.ln_ausgang | dessinée |
-| ww.1356 | I-0356 | SiPla-PDF → Bedarf Personen/Funkti … | as.PR1 → g2 | dessinée |
-| ww.1361 | I-0361 | Eintritt → Aufnahme-Kette ; Austri … | verh.stamm_nachweis_ein_austritt → kette.aufnahme | dessinée |
-| ww.1364 | I-0364 | Lehre geschlossen → kehrt zurück,  … | as.Z15 → verh.material_bestand | dessinée |
+| ww.1356 | I-0356 | SiPla-PDF → Bedarf … | as.PR1 → g2 | dessinée |
+| ww.1361 | I-0361 | Eintritt → Aufnahme-Kette ; Austritt → … | verh.stamm_nachweis_ein_austritt → kette.aufnahme | dessinée |
+| ww.1364 | I-0364 | Lehre geschlossen → kehrt zurück, wenn … | as.Z15 → verh.material_bestand | dessinée |
 | ww.1565 | I-0565 | Signal ln_abgelehnt landet bei der … | stoer.ln_abgelehnt → fn.ln_ausgang | dessinée |
 | ww.1604 | I-0604 | Ablauf speist dieses Glied / diese … | abl.altfall_klaerung → g1 | chez kette |
 | ww.1607 | I-0607 | 1:ln_ausgang(3 WT) | kette.audit_probe → fn.ln_ausgang | dessinée |
@@ -613,7 +614,7 @@ Candidats : 165 · dessinés ici : 122 · déjà reliés par une autre couche (n
 - scénario S-020 « Wochenplan ⟳ Zwilling » absent de ZS.SZENARIEN — suggestion : ZS.szenario({ titel: … })
 
 
-### netz — 150 point(s)
+### netz — 153 point(s)
 
 - élément E-0238 « Abteilungen (rollen-tragend): master, lnb, einsatzleiter, lohn, verwaltung, material, qm,  » (Funktionen ; dessin prévu : 9 Viertel + Brachland)
 - élément E-0239 « Titular (haupt) einer Funktion » (Träger ; dessin prévu : Silhouette auf dem Bahnsteig)
@@ -735,7 +736,7 @@ Candidats : 165 · dessinés ici : 122 · déjà reliés par une autre couche (n
 - interaction I-0182 « beobachteter Schluss (Stufe 3) » (Netz: Melden, weitergeben, schließen) — bout(s) introuvable(s) : E-0366, E-0371
 - interaction I-0183 « ‚Erledigt melden und an ‹Funktion› weitergeben‘ (Relais per Geste, sonst ‚wartet » (Netz: Melden, weitergeben, schließen) — bout(s) introuvable(s) : E-0370, E-0361
 - interaction I-0184 « weitergeben: klingelt beim Träger des Tages der nächsten Funktion » (Netz: Melden, weitergeben, schließen) — bout(s) introuvable(s) : E-0411
-- … et 30 de plus (voir pruefung.json)
+- … et 33 de plus (voir pruefung.json)
 
 ### zeit — 75 point(s)
 

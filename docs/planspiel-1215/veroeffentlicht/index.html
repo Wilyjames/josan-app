@@ -3008,7 +3008,8 @@ window.ZS = (() => {
   // <<< AUTO
   const zeichenAus = (z) => (/Blitz/i.test(z) ? "blitz" : /Karte/i.test(z) ? "karte" : /Hand/i.test(z) ? "hand" : /Zug|Wagen/i.test(z) ? "zug" : /steigt|Signal|Turm/i.test(z) ? "signal" : /gold|Licht|Stunde/i.test(z) ? "stunde" : "linie");
   AUTO.forEach(([inv, gruppe, von, nach, was, ausl, st, z, q]) => {
-    const kurz = String(was).replace(/\s+/g, " ").slice(0, 34) + (String(was).length > 34 ? " …" : "");
+    const voll = String(was).replace(/\s+/g, " "), schnitt = voll.length > 42 ? voll.slice(0, 42).replace(/\s+\S*$/, "") : voll;
+    const kurz = schnitt + (schnitt.length < voll.length ? " …" : "");
     W.push({ id: `ww.${1000 + +inv.slice(2)}`, auto: true, inv, gruppe, name: kurz, von: [von], nach: nach.map((x) => [x]), art: zeichenAus(z || ""), code: st !== "P", grau: st === "G", was, ausl, datei: q, funktion: q });
   });
 
