@@ -128,7 +128,7 @@ async function sammeln(page) {
   await H.page.waitForTimeout(6000);
   const fps = await H.page.evaluate(() => new Promise((res) => { let n = 0; const t0 = performance.now(); const f = () => { n += 1; if (performance.now() - t0 < 3000) requestAnimationFrame(f); else res(n / ((performance.now() - t0) / 1000)); }; requestAnimationFrame(f); }));
   const gedrosselt = await H.page.evaluate(() => window.ZS.gedrosselt());
-  const meshes = await H.page.evaluate(() => { let m = 0; const e = [...window.ZS.OBJ.values()][0]; let s = e && e[0]; while (s && s.parent) s = s.parent; const je = {}; if (s) s.traverse((o) => { if (o.isMesh || o.isLine || o.isInstancedMesh) { m += 1; let g = o; while (g.parent && g.parent.parent && g.parent.parent.parent) g = g.parent; const n = g.name || "?"; je[n] = (je[n] || 0) + 1; } }); return { m, je }; });
+  const meshes = await H.page.evaluate(() => { let m = 0; const e = [...window.ZS.OBJ.values()][0]; let s = e && e[0]; while (s && s.parent) s = s.parent; const je = {}; if (s) s.traverse((o) => { if (o.isMesh || o.isLine || o.isInstancedMesh) { m += 1; let g = o; while (g.parent && g.parent.parent && g.parent.parent.parent) g = g.parent; const n = g.name || "?"; je[n] = (je[n] || 0) + 1; } }); return { m, je, stat: window.ZS.STAT ? JSON.stringify({ vorher: window.ZS.STAT.vorher, meshes: window.ZS.STAT.nachher, zeichnungen: window.ZS.STAT.zeichnungen }) : null }; });
   await cap(H.page, "stadt-1440-dunkel.png");
   const daten = await sammeln(H.page);
   await H.page.evaluate(() => document.querySelector('[data-ansicht="abh"]').click()); await H.page.waitForTimeout(1500); await cap(H.page, "stadt-1440-abhaengigkeiten.png");
@@ -259,6 +259,7 @@ async function sammeln(page) {
     ...Object.entries(ueb).map(([k, u]) => `| Débordement horizontal ${k} | 0 | ${u.n}${u.raus.length ? " : " + u.raus.slice(0, 3).join(" ; ").replace(/\|/g, "/") : ""} | ${ok(u.n === 0 && u.scroll <= u.vw)} |`),
     `| FPS moyen 1440 (après 6 s, sur 3 s, swiftshader logiciel) | ≥ 30 visé | ${fps.toFixed(1)} | ${fps >= 30 ? "OK" : "LENT (rendu logiciel)"} |`,
     `| Meshes et lignes dans la scène | < 3000 visé | ${meshes.m} (${Object.entries(meshes.je).map(([k, v]) => k + " " + v).join(" · ")}) | ${meshes.m < 3000 ? "OK" : "LOURD"} |`,
+    `| ZS.STAT (fusion des maillages immobiles par kern.js) | — | ${meshes.stat || "—"} | info |`,
     `| Clic sur une Wechselwirkung → panneau | ouvert | ${wwKlick ? (wwPanel ? wwKlick + " ouvert" : wwKlick + " fermé") : "aucune ww dessinée"} | ${ok(!!wwPanel)} |`, ``);
   if (fehler.length) zeilen.push("Erreurs :", "", ...[...new Set(fehler)].slice(0, 15).map((f) => "- `" + f.slice(0, 220).replace(/`/g, "'") + "`"), "");
 
