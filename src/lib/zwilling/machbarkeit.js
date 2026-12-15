@@ -77,7 +77,7 @@ import { clean, namensSchluessel, gleicherName, arbzgHinweise, splitUhrzeit, eur
 import { funktionsCode, funktionsKuerzel } from "../funktionen.js";
 import { netMinutes, statusWirkung } from "../lohn.js";
 import { arbzgMap, qualifikationFuer } from "../planungsAssistent.js";
-import { AUSNAHME, UNSICHER } from "../bedarfsprognose.js"; import { hfAbdeckungAn, nurNichtGeprueft, scheinLage } from "../hotfixAbdeckung1214.js"; import { paarAn, materialGruppieren, unterkunftNaechte, materialGrund1215 } from "./paar1215.js";
+import { AUSNAHME, UNSICHER } from "../bedarfsprognose.js"; import { hfAbdeckungAn, nurNichtGeprueft, scheinLage } from "../hotfixAbdeckung1214.js"; import { paarAn, materialGruppieren, unterkunftNaechte, materialGrund1215 } from "./paar1215.js"; import { ruheWochengrenzeAn, ruhePruefen, nachbarwocheFehlt, RUHE_WOCHENGRENZE_TEXT } from "../hotfixRuheWochengrenze1215.js";   // hotfix:ruhe_wochengrenze_1215 (correction 15, R04, R05)
 import { maPlanbar } from "../../modules/verwaltung/logic.js";
 import { abwesenheitAm, schulungAm } from "../../modules/einsatzsteuerung/logic.js";
 import { preisVon } from "../../modules/projekte/logic.js";
@@ -357,7 +357,7 @@ export function machbarkeit({
   const fehlendeRichter = fehlendeQuellen.filter((q) => ["weeks", "stammdaten", "antraege",
     "schulungen", "maDokumente", "qualis"].includes(q));
 
-  const grenzen = [GRENZEN_TEXT.ARBZG_WOCHE, GRENZEN_TEXT.MATERIAL_DRAUSSEN];
+  const ruheAn = ruheWochengrenzeAn(); const grenzen = ruheAn ? [GRENZEN_TEXT.MATERIAL_DRAUSSEN] : [GRENZEN_TEXT.ARBZG_WOCHE, GRENZEN_TEXT.MATERIAL_DRAUSSEN];   // hotfix:ruhe_wochengrenze_1215 : AN, le repos se juge aussi avec la semaine voisine — la limite « innerhalb der Kalenderwoche » n'est plus vraie ; AUS : la liste d'aujourd'hui
   if (!zeitLesbar) grenzen.push(GRENZEN_TEXT.KEINE_UHRZEIT); if (gekuerzt > 0) grenzen.push(zeitraumGekuerzt(gekuerzt));
 
   const stand = {
@@ -381,7 +381,7 @@ export function machbarkeit({
   // rend `zeilen: null` (« pas mesuré ») et non une liste vide.
   if (!a || !naechte.length || !funktionen.length || !Array.isArray(weeks) || !mitarbeiter) return leer;
 
-  const { proTag, proMontag } = planIndex(weeks);
+  const { proTag, proMontag } = planIndex(weeks); if (ruheAn && zeitLesbar && nachbarwocheFehlt(naechte, (m) => proMontag.has(m))) grenzen.unshift(RUHE_WOCHENGRENZE_TEXT.NACHBARWOCHE_FEHLT);   // hotfix:ruhe_wochengrenze_1215 : une semaine voisine absente du plan se dit, elle n'exclut personne
 
   // Le dossier personnel découpé par personne, une fois ; le verdict mémorisé.
   const docsJePerson = new Map();
@@ -401,9 +401,9 @@ export function machbarkeit({
       ((r) => r.planbar || (hfAbdeckungAn() && nurNichtGeprueft(r) ? UNSICHER.NACHWEIS_OFFEN : false))(maPlanbar(docsJePerson.get(maId) || [] /* dossier LU : sans pièce = lu et vide */, dokumentTypen, [code], nacht.datum, sd, { maId })));   // DROITS-FUITES B2 : maId
     return planbarCache.get(k);
   };
-  const arbzgVorher = new Map();
+  const arbzgVorher = new Map(); const ruheVerletzt1215 = (name, code, nacht) => { const nk = namensSchluessel(name); const r = ruhePruefen({ nachtIso: nacht.iso, von: vonZeit, bis: bisZeit, schichtenAm: (iso) => (proTag.get(iso) && proTag.get(iso).get(nk)) || [] }); if (!r.nachbar) return false; if (r.verletzt) return true; const w = proMontag.get(montagIso(nacht.datum)); const allein = arbzgMap({ tag: w ? w.tag : "", monday: w ? w.monday : lokal(montagIso(nacht.datum)).toISOString(), blocks: [...(w && Array.isArray(w.blocks) ? w.blocks.map(() => null) : []), simulierterBlock(name, nacht.wochentag, `${vonZeit}-${bisZeit}`, `${code} ${funktionsKuerzel(code) || ""}`.trim(), baustelle)] }); return arbzgHinweise(allein, name, nacht.wochentag).includes(">10h"); };   // hotfix:ruhe_wochengrenze_1215 (R04, R05) : le repos face aux Schichten de la personne PAR DATE (semaine voisine comprise), en instants de Berlin (même verdict en UTC et à Berlin) ; le plafond « >10h » reste jugé par arbzgMap, sur la vacation simulée à sa place dans la semaine (aucune autre Schicht de la personne ne commence ce jour-là : `pruefen` l'a déjà dite « anderweitig eingeplant »)
   const ruheVerletzt = (name, code, nacht) => {
-    if (!zeitLesbar) return null;
+    if (!zeitLesbar) return null; if (ruheAn) return ruheVerletzt1215(name, code, nacht);   // hotfix:ruhe_wochengrenze_1215
     const mi = montagIso(nacht.datum);
     const w = proMontag.get(mi);
     if (!w) return false;           // aucune autre vacation connue cette semaine-là
