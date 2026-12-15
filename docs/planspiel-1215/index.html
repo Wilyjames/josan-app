@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Planspiel Zwilling</title>
+<meta name="claude:search" content="Maquette des Planspiels im Digitalen Zwilling von Josan: die Kette der Stunde als Fries mit Pfeilen, die Bedingungen, Profile, Funktionen und 53 Abläufe, die Dinge vor Ort, „Und wenn?“ mit den vorhandenen Simulatoren und der Montagmorgen in der Übungswelt. Creme und Gold, hell und dunkel, alle Zahlen aus einer erfundenen Übungswelt.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Jetons der App (src/styles: --grund, --flaeche, --tinte, --akzent …) → --tbd-* wie in der App. Keine px außer 1px. */
+:root{color-scheme:light;
+--grund:#FAF8F4;--flaeche:#FFFFFF;--tinte:#1A2738;--tx-body:#3A4656;--tx-muted:#5F656F;--linie:#EAE5DB;--linie-weich:#F1ECE2;
+--akzent:#B0893C;--akzent-tx:#6F5926;--akzent-weich:#F4EBD6;
+--st-ok:#376E44;--st-ok-fl:#EAF2EB;--st-warn:#8A5119;--st-warn-fl:#F8EFE3;--st-gefahr:#A2332F;--st-gefahr-fl:#F7E9E7;--st-neutral:#9AA4B2;
+--sh-1:0 1px 2px rgba(26,39,56,.05);--sh-2:0 1px 2px rgba(26,39,56,.04),0 .5rem 1.5rem rgba(26,39,56,.07)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+--grund:#141922;--flaeche:#1B222D;--tinte:#E4EAF2;--tx-body:#A4AFBE;--tx-muted:#9AA4B2;--linie:#28323F;--linie-weich:#242E3B;
+--akzent:#C9A35A;--akzent-tx:#D9BD84;--akzent-weich:#26221A;
+--st-ok:#8FD19E;--st-ok-fl:#16261A;--st-warn:#D9A05B;--st-warn-fl:#2E2213;--st-gefahr:#E39A96;--st-gefahr-fl:#2A1614;
+--sh-1:0 1px 2px rgba(0,0,0,.28);--sh-2:0 1px 2px rgba(0,0,0,.30),0 .5rem 1.4rem rgba(0,0,0,.34)}}
+:root[data-theme="dark"]{color-scheme:dark;
+--grund:#141922;--flaeche:#1B222D;--tinte:#E4EAF2;--tx-body:#A4AFBE;--tx-muted:#9AA4B2;--linie:#28323F;--linie-weich:#242E3B;
+--akzent:#C9A35A;--akzent-tx:#D9BD84;--akzent-weich:#26221A;
+--st-ok:#8FD19E;--st-ok-fl:#16261A;--st-warn:#D9A05B;--st-warn-fl:#2E2213;--st-gefahr:#E39A96;--st-gefahr-fl:#2A1614;
+--sh-1:0 1px 2px rgba(0,0,0,.28);--sh-2:0 1px 2px rgba(0,0,0,.30),0 .5rem 1.4rem rgba(0,0,0,.34)}
+:root{--tbd-bg:var(--grund);--tbd-card:var(--flaeche);--tbd-ink:var(--tinte);--tbd-body:var(--tx-body);--tbd-muted:var(--tx-muted);
+--tbd-line:var(--linie);--tbd-line-weich:var(--linie-weich);--tbd-gold:var(--akzent);--tbd-gold-tief:var(--akzent-tx);--tbd-gold-blass:var(--akzent-weich);
+--tbd-ok:var(--st-ok);--tbd-ok-fl:var(--st-ok-fl);--tbd-warn:var(--st-warn);--tbd-warn-fl:var(--st-warn-fl);--tbd-gefahr:var(--st-gefahr);--tbd-gefahr-fl:var(--st-gefahr-fl);--tbd-neutral:var(--st-neutral);
+--tbd-schatten:var(--sh-1);--tbd-schatten-hoch:var(--sh-2);
+--tbd-s1:.25rem;--tbd-s2:.5rem;--tbd-s3:.75rem;--tbd-s4:1rem;--tbd-s5:1.5rem;--tbd-s6:2rem;--tbd-s7:3rem;
+--tbd-r:.75rem;--tbd-r-l:1rem;--tbd-r-xl:1.25rem;
+--fs-xxs:.75rem;--fs-xs:.8125rem;--fs-sm:.875rem;--fs-md:.9375rem;--fs-lg:1.0625rem;--fs-xl:1.25rem;--fs-2xl:1.5rem;--fs-3xl:2rem;--fs-4xl:2.5rem;
+--tbd-font:Inter,"Inter var",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:4.5rem}
+body{margin:0;background:var(--tbd-bg);color:var(--tbd-ink);font:400 var(--fs-md)/1.55 var(--tbd-font);overflow-x:clip;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+.band{padding-block:var(--tbd-s5);padding-left:max(4vw,1rem,env(safe-area-inset-left,0px));padding-right:max(4vw,1rem,env(safe-area-inset-right,0px))}
+.innen{max-width:90rem;margin:0 auto}
+#app:empty::before{content:"Planspiel wird geladen …";display:block;padding:3rem 1rem;color:var(--tbd-muted)}
+</style>
+<link rel="stylesheet" href="planspiel.css">
+</head>
+<body>
+<main class="band"><div class="innen" id="app"></div></main>
+<script src="adapter.js"></script>
+<script src="komponenten.js"></script>
+</body>
+</html>

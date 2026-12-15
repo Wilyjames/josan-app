@@ -1,0 +1,37 @@
+// Planspiel 1215 · maquette — les chiffres du monde FACTICE FIXE, calculés par les VRAIS moteurs (aucun calcul ici).
+// Usage : node scripts/planspiel-1215/zahlen.mjs  → docs/planspiel-1215/daten.json (listes + chiffres, lu par adapter.js)
+// Monde « (erfunden) » : KW 51/2026, Mo 14.12.–So 20.12., trois Baustellen A/B/C, aucune personne nommée.
+// Les maillons 6 et 7 ne sont pas mesurés pour une semaine dont le mois n'est pas clos : « nicht gemessen », jamais 0.
+import fs from "node:fs";
+import path from "node:path";
+const WURZEL = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
+const { ketteSumme, GLIEDER, BEDINGUNGEN } = await import(path.join(WURZEL, "src/modules/zwillingRegler/stundenKette.js"));
+const listen = JSON.parse(fs.readFileSync(path.join(WURZEL, "docs/planspiel-1215/listen.json"), "utf8"));
+
+const STAND = "2026-12-14T05:30:00+01:00";
+const g = (q, h) => ({ stunden: h, quelle: q, stand: STAND });
+const Q = { 1: "Projekte · LV-Soll", 2: "Wochenplan", 3: "Bestätigung", 4: "Durchführung", 5: "Leistungsnachweise" };
+const welt = (h) => ({ glieder: Object.fromEntries(h.map((x, i) => [i + 1, x == null ? {} : g(Q[i + 1], x)])) });
+const WELT = {   // heures par maillon 1..7 (erfunden)
+  "Baustelle A (erfunden)": welt([120, 120, 96, 88, 80, null, null]),
+  "Baustelle B (erfunden)": welt([96, 88, 72, 72, 64, null, null]),
+  "Baustelle C (erfunden)": welt([64.5, 64.5, 43.5, 40, 24, null, null]),
+};
+const kette = ketteSumme(WELT);
+// Les conditions : dans LEUR unité ; « offene Fälle » de la file (erfunden). En heures seulement si bedingungInStunden le fait.
+const FAELLE = { person_regel: 2, einweisung: 1, fahrzeug: 1, fahrt: 3, unterkunft: 0, material: 2, kraftstoff: 7, system: 0 };
+const bedingungen = BEDINGUNGEN.map((b) => ({ key: b.key, label: b.label, profil: b.profil, regeln: b.regeln, inStunden: b.stunden,
+  offen: FAELLE[b.key], einheit: b.key === "kraftstoff" ? "Belege ohne Betrag" : b.key === "system" ? "Störungen" : "offene Fälle",
+  stunden: null, stundenText: b.stunden ? "nicht gemessen" : "keine Stunden (eigene Einheit)" }));
+
+const daten = {
+  _quelle: "scripts/planspiel-1215/zahlen.mjs — monde factice fixe (erfunden), calculé par stundenKette.js#ketteSumme ; ne pas éditer à la main",
+  welt: { name: "Übungswelt (erfunden)", kw: "KW 51/2026", von: "Mo 14.12.", bis: "So 20.12.", stand: "Mo 14.12., 05:30", basis: "3 Baustellen (erfunden)" },
+  kette: { glieder: kette.glieder, luecke: kette.luecke, engpass: kette.engpass,
+    projekte: kette.projekte.map((p) => ({ projekt: p.projekt, luecke: p.luecke, engpass: p.engpass, basis: p.basis, ende: p.ende,
+      glieder: p.glieder.map((x) => ({ nr: x.nr, stunden: x.stunden, wirksam: x.wirksam, verlust: x.verlust, gemessen: x.gemessen })) })) },
+  glieder: GLIEDER, bedingungen,
+  listen,
+};
+fs.writeFileSync(path.join(WURZEL, "docs/planspiel-1215/daten.json"), JSON.stringify(daten) + "\n");
+console.log("Lücke", kette.luecke, "Engpass", kette.engpass, kette.glieder.map((x) => `${x.nr}:${x.stunden}/${x.verlust}`).join(" "));
