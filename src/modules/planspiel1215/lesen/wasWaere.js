@@ -131,7 +131,7 @@ function fristEintrag(i, e, quellen, ng) {
   if (w != null && !(Number.isFinite(w) && w > 0 && w <= 3650)) return nein(id, "fristen", titel, "Bitte einen Wert über 0 eingeben.", LEITUNG);
   const r = obj(quellen.regler), f = obj(quellen.fristen);
   const l0 = r && Array.isArray(r.fristen) ? r.fristen : f && Array.isArray(f.fristen) ? f.fristen : null;
-  if (!l0) ng.push({ id: `${id}:fristen`, was: "Fristen (zwilling_regler_lesen)", grund: NICHT_GELESEN });
+  if (!l0) ng.push({ id: `${id}:fristen`, was: "Fristen", grund: NICHT_GELESEN });
   const l = liste(l0);
   const gleich = (x) => x && x.art === art && x.element === element && (x.portee || "firma") === portee && String(x.portee_ref || "") === ref;
   const l1 = [...l.filter((x) => !gleich(x)), ...(w == null ? [] : [{ art, element, portee, portee_ref: ref, wert: w, einheit, aktiv: true, herkunft: "probe" }])];
@@ -273,14 +273,14 @@ export function lesenWasWaere(quellen = {}, { profil = null, heute = null } = {}
     if (art === "soll") eintraege.push(sollEintrag(i, e, q, ng));
     else if (art === "fristen") eintraege.push(fristEintrag(i, e, q, ng));
     else if (art === "vertretung") {
-      if (!matrix) ng.push({ id: `vertretung:${i}:matrix`, was: "Vertretungen (zwilling_regler_lesen)", grund: NICHT_GELESEN });
+      if (!matrix) ng.push({ id: `vertretung:${i}:matrix`, was: "Vertretungen", grund: NICHT_GELESEN });
       eintraege.push(vertretungEintrag(`vertretung:${i}`, e, matrix));
     } else if (art === "selbst") eintraege.push(selbstEintrag(i, e, q, ng));
     else if (art === "netz") eintraege.push(netzEintrag(i, e, q, heute, ng));
     else eintraege.push(nein(`unbekannt:${i}`, String(art || ""), "Einstellung", "Diese Einstellung kennt die App nicht.", LEITUNG));
   });
   if (!versuche.length) {
-    if (!matrix) ng.push({ id: "vertretung:matrix", was: "Vertretungen (zwilling_regler_lesen)", grund: NICHT_GELESEN });
+    if (!matrix) ng.push({ id: "vertretung:matrix", was: "Vertretungen", grund: NICHT_GELESEN });
     else for (const o of offeneVorschlaege(matrix)) {
       if (o.profil === "lohn" || o.vorschlag === "lohn") continue;   // Lohn bleibt außen (comme la maquette V23 et H2)
       eintraege.push(vertretungEintrag(`vertretung:vorschlag:${o.profil}`, { profil: o.profil, vertretung: o.vorschlag }, matrix, { vorschlag: true }));

@@ -85,7 +85,7 @@ export default function Einstellen({ element = {}, profil = "", rechte = {}, por
   const [laeuft, setLaeuft] = useState(false);
   const z = key ? zeilen.find((x) => x.key === key) || null : null;
   const netz = !!z && z.gesteId === "netz";
-  const aktiv = !!z && z.stand === "geste" && z.darf && !laeuft;
+  const aktiv = !!z && z.stand === "geste" && (z.darf || z.probeDarf) && !laeuft;   // Probe : Admin/GF même sans droit lu (REPRISE 16.12.)
 
   const zuruecksetzen = () => { setWertRoh(null); setProbe(null); setFrage(false); setMeldung(null); setGrund(""); };
   const setWert = (v) => { setWertRoh(v); setProbe(null); setFrage(false); setMeldung(null); };
@@ -98,7 +98,7 @@ export default function Einstellen({ element = {}, profil = "", rechte = {}, por
     setProbe(r); setLaeuft(false);
   }
   async function jaKlick() {
-    if (!aktiv) return;
+    if (!aktiv || z.darf !== true) return;   // « Ja » : seulement avec le droit serveur, lu et vrai
     setLaeuft(true);
     const r = await jaMachen(z, probe, { profil, rechte, porten, grund });
     setLaeuft(false); setFrage(false);
@@ -106,7 +106,7 @@ export default function Einstellen({ element = {}, profil = "", rechte = {}, por
     if (r.ok) { setProbe(null); setWertRoh(null); if (r.eintrag) setVerlauf((l) => [{ ...r.eintrag, nr: (l[0] ? l[0].nr : 0) + 1 }, ...l]); }
   }
   async function zurueckKlick(e) {
-    if (!aktiv) return;
+    if (!aktiv || z.darf !== true) return;
     setLaeuft(true);
     const r = await zuruecknehmen(e, { profil, rechte, porten });
     setLaeuft(false); setMeldung({ ok: r.ok, text: r.text });
@@ -129,7 +129,7 @@ export default function Einstellen({ element = {}, profil = "", rechte = {}, por
   }
 
   const kannProbe = aktiv && (netz ? String(grund).trim().length >= GRUND_MIN : wert != null);
-  const kannJa = aktiv && !!probe && probe.ok;
+  const kannJa = aktiv && z.darf === true && !!probe && probe.ok;   // « Ja » : le droit serveur, lu et vrai
   const eigene = verlauf.filter((e) => e.key === z.key);
   return (
     <section style={S.box} aria-label="Einstellen" data-einstellen data-key={z.key}>
@@ -159,6 +159,7 @@ export default function Einstellen({ element = {}, profil = "", rechte = {}, por
               <button type="button" data-ja disabled={!kannJa} style={knopf(kannJa, true)} onClick={() => { if (kannJa) setFrage(true); }}>{netz ? "Übernehmen" : "Ja, so einstellen"}</button>
             )}
           </div>
+          {!z.darf && z.probeDarf ? <p style={S.klein} data-nur-probe>Die Probe geht. „Ja“ braucht dein Recht in der App: noch nicht gelesen oder nicht erteilt.</p> : null}
           {probe ? <p style={probe.ok ? S.probe : S.nein} data-probe-satz>{probe.satz || (probe.ok ? "Probe · nichts wird gespeichert." : TEXT.nichtGespeichert)}</p> : null}
           {frage && kannJa ? (
             <div style={{ ...S.probe, display: "grid", gap: "0.5rem" }} role="alertdialog" aria-label="Bestätigen">

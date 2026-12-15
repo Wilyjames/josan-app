@@ -29,12 +29,16 @@ export const TEXT = Object.freeze({
 
 const EINHEIT = { "std.": "stunden", std: "stunden", stunden: "stunden", tage: "tage", tag: "tage", werktage: "werktage", wt: "werktage" };
 
+const TECHNISCH = /^[a-z0-9]+(?:[_.:][a-z0-9#*]+)+$/i;
+const nameLesbar = (n) => { const t = n == null ? "" : String(n).trim(); return !t || TECHNISCH.test(t) ? "nicht gelesen" : t; };
+
 /** Une ligne de la maquette, forme longue (einstellungen-*.json) ou courte (ZS_STELL), → forme unique. */
 export function normEinstellung(e = {}) {
   const opt = Array.isArray(e.optionen) ? e.optionen : Array.isArray(e.opt) ? e.opt : [];
   return {
     key: String(e.key ?? e.k ?? ""),
-    name: String(e.name ?? e.n ?? e.key ?? e.k ?? ""),
+    // jamais une clé brute à l'écran (« schicht_problem », « soll.glied.2 ») : sans nom lisible, « nicht gelesen »
+    name: nameLesbar(e.name ?? e.n),
     art: String(e.art || "zahl"),
     einheit: e.einheit ?? e.e ?? null,
     start: e.start ?? e.s ?? null,
@@ -126,7 +130,10 @@ export function zeilenFuer(element = {}, profil, rechte, { wert = null } = {}) {
     const direkt = g && e.art !== "geste" && eingabeAus(e.key, null, { einheit: e.einheit });
     if (!g || !direkt) return { ...basis, stand: "nicht", gesteId: g ? g.id : null, darf: false, warum: e.fenster ? `${TEXT.nichtHier} In der App: ${e.fenster}.` : TEXT.nichtHier, satz: "" };
     const warum = grundNurLesen(g, profil, rechte);
-    return { ...basis, stand: "geste", gesteId: g.id, darf: !warum, warum, satz: g.name };
+    // REPRISE 16.12. : une Probe n'écrit rien — Admin et GF (profils du geste) la lancent même sans droit serveur lu ;
+    //  « Ja » exige toujours le droit serveur, lu et vrai (darf).
+    const probeDarf = !warum || (LEITUNG.includes(profil) && !(g.rechte && Array.isArray(g.rechte.profile) && !g.rechte.profile.includes(profil)));
+    return { ...basis, stand: "geste", gesteId: g.id, darf: !warum, probeDarf, warum, satz: g.name };
   });
 }
 
@@ -154,7 +161,7 @@ function eingabeFuer(zeile, wert, grund, porten) {
  */
 export async function probeMachen(zeile, wert, { grund = "", porten = {} } = {}) {
   if (!zeile || zeile.stand !== "geste") return { ok: false, geschrieben: false, satz: zeile ? zeile.warum : TEXT.nichtHier };
-  if (!zeile.darf) return { ok: false, geschrieben: false, satz: zeile.warum || TEXT.nurLesen };   // lecture seule : bouton gris
+  if (!zeile.darf && !zeile.probeDarf) return { ok: false, geschrieben: false, satz: zeile.warum || TEXT.nurLesen };   // lecture seule : bouton gris
   if (wert == null && zeile.gesteId !== "netz") return { ok: false, geschrieben: false, satz: TEXT.ohneWert };
   if (zeile.gesteId === "netz" && !grundOk(grund)) return { ok: false, geschrieben: false, satz: TEXT.grund };
   const e = eingabeFuer(zeile, wert, grund, porten);

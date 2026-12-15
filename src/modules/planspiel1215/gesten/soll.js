@@ -17,8 +17,8 @@ export const ID = "soll";
 export const RECHT = "sollRegeln";
 export const GESTEN_ARTEN = Object.freeze(["ersetzen", "bestaetigen", "zuruecksetzen"]);
 const ZIEL_RE = /^(gesamt|glied:[2-7])$/;
-const GESPERRT = Object.freeze({ "glied:1": "Das Ziel von Glied 1 kommt aus dem Vertrag: hier wird es nicht eingestellt.",
-  "glied:6": "Glied 6 liest nur den Status der Freigabe. Lohn bleibt außen: hier wird nichts eingestellt." });
+const GESPERRT = Object.freeze({ "glied:1": "Das Ziel von Bahnhof 1 kommt aus dem Vertrag: hier wird es nicht eingestellt.",
+  "glied:6": "Bahnhof 6 liest nur den Status der Freigabe. Lohn bleibt außen: hier wird nichts eingestellt." });
 
 export const darf = (profil, rechte) => darfRegeln(profil, rechte, RECHT);
 
@@ -58,11 +58,12 @@ export function probe(eingabe = {}, quellen = {}) {
   const nach = sollJeGliederVoll(zeilenNach(zeilen, eingabe), anteile, opt);
   const glieder = [];
   for (let nr = 2; nr <= 7; nr += 1) {
+    if (nr === 6) continue;   // Bahnhof 6 (Freigegeben) touche la paie : jamais dans une Probe (comme werte.js et gestenBruecke.js)
     const a = vor[nr] ? vor[nr].wert : null, b = nach[nr] ? nach[nr].wert : null;
     if (a !== b) glieder.push({ nr, vorher: a, nachher: b, gedeckelt: nach[nr] && nach[nr].gedeckelt ? nach[nr].gedeckelt : null });
   }
   const satz = glieder.length
-    ? `Probe · nichts wird gespeichert: ${glieder.map((g) => `Glied ${g.nr} ${g.vorher == null ? "nicht gemessen" : pz(g.vorher)} → ${g.nachher == null ? "nicht gemessen" : pz(g.nachher)}`).join(" · ")}`
+    ? `Probe · nichts wird gespeichert: ${glieder.map((g) => `Bahnhof ${g.nr} ${g.vorher == null ? "nicht gemessen" : pz(g.vorher)} → ${g.nachher == null ? "nicht gemessen" : pz(g.nachher)}`).join(" · ")}`
     : "Probe · nichts wird gespeichert: das Ziel bleibt gleich.";
   return { ok: true, geschrieben: false, glieder, satz };
 }

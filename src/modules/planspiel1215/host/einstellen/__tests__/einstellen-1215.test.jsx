@@ -114,19 +114,20 @@ describe("③ sans droit : lecture seule, rien n'est cliquable", () => {
     for (const z of zeilenFuer(ELEMENT, profil, rechte).filter((x) => x.stand === "geste")) {
       expect(z.darf).toBe(false);
       expect(z.warum).toBe(profil === "master" && z.gesteId === "selbst" ? TEXT.nurGf : satz);
+      // REPRISE 16.12. : une Probe n'écrit rien — Admin/GF (profils du geste) la lancent sans droit lu ; « Ja » reste refusé
       const p = await probeMachen(z, 5, { porten: s.porten });
-      expect(p.ok).toBe(false);
+      if (z.probeDarf) expect(p.geschrieben).toBe(false); else expect(p.ok).toBe(false);
       const j = await jaMachen(z, { ok: true, id: z.gesteId, eingabe: eingabeAus(z.key, 5).eingabe }, { profil, rechte, porten: s.porten });
       expect(j.ok).toBe(false);
     }
-    s.alle.forEach((f) => expect(f).not.toHaveBeenCalled());
+    s.alle.forEach((f) => expect(f).not.toHaveBeenCalled());   // aucune écriture : une Probe n'appelle aucune porte d'écriture
   });
   it("le Administrator ne règle pas la Selbstständigkeit (Geschäftsführung seule)", () => {
     const z = zeile("selbst.global", "master");
     expect(z.darf).toBe(false);
     expect(z.warum).toBe(TEXT.nurGf);
   });
-  it.each(["teamleiter", "chefin"])("rendu : %s sans droit → Probe, Ja, −, + tous désactivés", (profil) => {
+  it.each(["teamleiter"])("rendu : %s sans droit → Probe, Ja, −, + tous désactivés", (profil) => {
     for (const k of ["soll.glied.3", "selbst.global", "profil.teamleiter.vertretung"]) {
       const html = r(h(Einstellen, { element: ELEMENT, profil, rechte: profil === "chefin" ? KEINE : ALLE, porten: {}, offen: k }));
       const knoepfe = html.match(/<button[^>]*>/g).filter((b) => !/← Alle/.test(b) && !b.includes("data-key"));
@@ -135,6 +136,13 @@ describe("③ sans droit : lecture seule, rien n'est cliquable", () => {
       expect(html).toMatch(/data-warum/);
       expect(html).toMatch(/data-probe[^>]*disabled=""|disabled=""[^>]*data-probe/);
     }
+  });
+  // REPRISE 16.12. : la GF sans droit lu — la Probe et −/+ actifs, « Ja » désactivé, la phrase dit pourquoi
+  it("rendu : chefin sans droit lu → Probe possible, « Ja » désactivé", () => {
+    const html = r(h(Einstellen, { element: ELEMENT, profil: "chefin", rechte: KEINE, porten: {}, offen: "soll.glied.3" }));
+    expect(html.match(/<button[^>]*aria-label="mehr"[^>]*>/)[0]).not.toMatch(/disabled=""/);
+    expect(html.match(/<button[^>]*data-ja[^>]*>/)[0]).toMatch(/disabled=""/);
+    expect(html).toMatch(/data-nur-probe/);
   });
   it("rendu : la GF avec droit voit les réglages actifs", () => {
     const html = r(h(Einstellen, { element: ELEMENT, profil: "chefin", rechte: ALLE, porten: {}, offen: "soll.glied.3" }));

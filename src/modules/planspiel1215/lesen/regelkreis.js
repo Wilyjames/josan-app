@@ -138,7 +138,7 @@ function regelkreisTeil(q, ctx, out) {
   const zeilen = Array.isArray(q.ketteWoche) ? q.ketteWoche : null;
   const kette = istObj(q.kette) && Array.isArray(q.kette.glieder) ? q.kette : null;
   const glied = (n) => (kette ? kette.glieder.find((g) => Number(g.nr) === n) || null : null);
-  const gliedName = (n) => txt(glied(n) && glied(n).label) || `Glied ${n}`;
+  const gliedName = (n) => txt(glied(n) && glied(n).label) || `Bahnhof ${n}`;   // O11 : le mot de la ville
   const quelleSoll = "RPC zwilling_soll_lesen";
   const sollEintrag = (id, ziel, titel) => {
     const row = rows.get(ziel);
@@ -155,7 +155,7 @@ function regelkreisTeil(q, ctx, out) {
     out.eintraege.push(e);
   };
   // Soll général, puis les maillons 2 à 7 (le maillon 1 est le Soll LV : jamais réglé ici, comme dans l'app)
-  sollEintrag("rk.soll.gesamt", "gesamt", "Gesamt-Soll");
+  sollEintrag("rk.soll.gesamt", "gesamt", "Gesamt-Ziel");   // O11 : jamais « Soll » à l'écran du Planspiel
   for (let n = 2; n <= 7; n += 1) sollEintrag(`rk.soll.glied.${n}`, `glied:${n}`, gliedName(n));
   // les 8 conditions : un Soll y est refusé par le serveur (sous la clé Q1)
   const bed = liste(q.bedingungen);

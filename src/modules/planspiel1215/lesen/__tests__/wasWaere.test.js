@@ -66,7 +66,7 @@ describe("O4 · module pur", () => {
     expect(r.stand.heute).toBe(HEUTE);
     expect(r.eintraege.map((e) => e.id)).toEqual(["grau:lohn", "grau:machbarkeit"]);
     expect(r.eintraege.every((e) => e.grau && e.zeilen.length === 0 && e.darfEinstellen === false)).toBe(true);
-    expect(r.nichtGemessen).toEqual([{ id: "vertretung:matrix", was: "Vertretungen (zwilling_regler_lesen)", grund: "nicht gelesen" }]);
+    expect(r.nichtGemessen).toEqual([{ id: "vertretung:matrix", was: "Vertretungen", grund: "nicht gelesen" }]);
     expect(lesenWasWaere(null).eintraege.length).toBe(2);
   });
 });
