@@ -11,7 +11,7 @@
 //  (lundi dernier → aujourd'hui), dite en clair au-dessus : jamais présentée comme celle du curseur.
 //  Kit du Leitstand premium (zpl-karte, Teil, Marke), jetons --tbd-*, clair et sombre, 390 à 2560. Aucune donnée de paie.
 // ============================================================
-import { useMemo } from "react"; import { hfTexteAn } from "../../../lib/hotfixTexte1214.js"; import { KETTE_CSS, lw, stundenKlar } from "../leitstandPremium/lageHf1214.js";
+import { useMemo } from "react"; import { hfTexteAn } from "../../../lib/hotfixTexte1214.js"; import { KETTE_CSS, lw, stundenKlar } from "../leitstandPremium/lageHf1214.js"; import { ZeilenKnopf, schrittZiel, lnZiel } from "../premium/kachelHf1214.jsx";
 import { tt } from "../../../i18n.js";
 import { GLIEDER, frische, frischeText } from "../stundenKette.js";
 import { ketteAmpel } from "../conceptReste/ampel.js";
@@ -91,7 +91,7 @@ export function WirkungZeilen({ optionen = [] }) {
  * @param p.daten  la lecture du Leitstand ; p.kette / p.soll : sa chaîne et son Soll (période du curseur)
  * @param p.sk     bancs : la lecture de la StundenKette déjà faite (sinon useStundenKetteDaten la fait, comme la StundenKette)
  */
-export default function KetteResteKarte({ daten = null, faelle = [], heute = "", jetzt = new Date(), kette = null, soll = {}, sk = undefined }) {
+export default function KetteResteKarte({ daten = null, faelle = [], heute = "", jetzt = new Date(), kette = null, soll = {}, sk = undefined, onGehZu = undefined }) {
   useEngpassMelden(kette);   // #24 : le goulot du Soll commande aussi les listes des Abläufe (clé n3:q2_reste_1213 : sinon rien)
   const gelesen = useStundenKetteDaten(heute);
   const skDaten = useMitLnFakten(sk !== undefined ? sk : gelesen.daten);
@@ -116,7 +116,7 @@ export default function KetteResteKarte({ daten = null, faelle = [], heute = "",
             <ul className="zkr4-feuer" aria-label={tt(lw("Glieder gegen Soll"))}>
               {f.gemessen.map(({ g, a }) => (
                 <li key={g.nr} className="zkr4-feu" data-feu={a.feu} data-glied={g.key} title={tt(FEU_WORT[a.feu])}>
-                  {g.nr}. {tt(g.label)} <b>{pz(a.anteil)}</b>{hfTexteAn() ? <> ({tt(lw("Soll"))} {pz(a.soll)})</> : <> / {tt("Soll")} {pz(a.soll)}</>}
+                  {g.nr}. {tt(g.label)} <b>{pz(a.anteil)}</b>{hfTexteAn() ? <> ({tt(lw("Soll"))} {pz(a.soll)})</> : <> / {tt("Soll")} {pz(a.soll)}</>}{onGehZu !== undefined && hfTexteAn() ? <ZeilenKnopf ziel={schrittZiel(g, a, onGehZu)} /> : null}
                 </li>
               ))}
             </ul>
@@ -131,14 +131,14 @@ export default function KetteResteKarte({ daten = null, faelle = [], heute = "",
             <p className="zkr4-leise zkr4-breit" data-anker="zwilling.leitstand.kette-reste.zeitraum">{tt(lw("Gemessen wie die Kette der Stunde"))}: {z ? tt(z.text) : "—"} · {tt(wahrheitAn() ? standText(stand, jetzt) : frischeText(fr))}</p>
             <div className="zkr4-block" data-anker="zwilling.leitstand.vertrag">
               {vz
-                ? <VertragListe g={{ nr: 1, vertrag: vz.zeilen }} mehr={vz.mehr != null ? vz.mehr : w.kette.mehr || 0} />
+                ? <VertragListe onGehZu={onGehZu} g={{ nr: 1, vertrag: vz.zeilen }} mehr={vz.mehr != null ? vz.mehr : w.kette.mehr || 0} />
                 : <><h4>{tt(lw("Soll je Projekt und Funktion"))}</h4><p className="zkr4-leise">{tt(lw("Kein Soll aus dem Vertrag gelesen — das erste Glied zählt mit dem Wochenplan."))}</p></>}
             </div>
             <div className="zkr4-block" data-anker="zwilling.leitstand.ln-schritte">
               <h4>{tt(lw("LN-Schritte"))}</h4>
               {st && st.stufen && st.stufen.length ? (
                 <ul className="zkr4-liste">
-                  {st.stufen.map((x) => <li key={x.key} data-stufe={x.key}><span>{tt(lw(x.label))}</span><b>{hfTexteAn() ? stundenKlar(x.stunden) : std(x.stunden)}</b></li>)}
+                  {st.stufen.map((x) => <li key={x.key} data-stufe={x.key}><span>{tt(lw(x.label))}</span><b>{hfTexteAn() ? stundenKlar(x.stunden) : std(x.stunden)}</b>{onGehZu !== undefined && hfTexteAn() ? <ZeilenKnopf ziel={lnZiel(x, onGehZu)} /> : null}</li>)}
                 </ul>
               ) : <p className="zkr4-leise">{tt(st ? "Für diesen Zeitraum ist hier noch nichts erfasst." : "Die LN-Schritte sind nicht gemessen.")}</p>}
               {st ? <p className="zkr4-leise">{tt(lw("Quelle"))}: {tt(st.quelle)}{st.stand ? ` · ${tt(standText(st.stand, jetzt))}` : ""}</p> : null}
