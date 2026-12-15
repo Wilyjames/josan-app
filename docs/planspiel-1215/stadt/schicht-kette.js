@@ -909,13 +909,6 @@
 
   // ---------- scénarios ----------
   const AW = (n) => `kette.abwesenheit.${n}`;
-  Z.szenario({ id: "kette.montag0540", titel: "Montag 05:40", schritte: [
-    { t: "05:40", text: "Eine Person meldet sich in der Mitarbeiter-App krank (Baustelle B, erfunden). Der Zwilling misst die Wirkung: Schicht offen (Glied 2–3), LN unvollständig (Glied 5), Fahrt neu, Bett frei.", licht: ["prof.mitarbeiter", "bs.B", "g2", "g3", "g5", "bed.fahrt", "bed.unterkunft", "prof.einsatzleiter", "prof.fahrgemeinschaft", "prof.unterkunft", "prof.lnb", "luecke.g3"], effekte: [{ art: "blitz", nach: "bs.B" }, { art: "signal", von: "bs.B" }, { art: "blitz", nach: "g3" }, { art: "blitz", nach: "bed.fahrt" }, { art: "blitz", nach: "bed.unterkunft" }] },
-    { t: "05:41", text: "Die Kette „Abwesenheit“ wird vorbereitet: drei Ersatzleute aus dem Planungsassistenten, bestätigte Schichten bleiben fest. Nichts läuft ohne Ja.", licht: ["kette.abwesenheit", AW(1), AW(2), AW(3), AW(4), AW(5), AW(6), "g2", "prof.einsatzleiter"], effekte: [{ art: "signal", von: "kette.abwesenheit" }] },
-    { t: "05:43", text: "Eine Karte geht an die Einsatzleitung: Wirkung, Optionen, ein Knopf. Sie wählt Option A. (Im Code: Ausnahmen mit zwei bis drei Optionen; die eine Karte ist Konzept.)", licht: ["prof.einsatzleiter", "kette.abwesenheit", AW(1), "hebel.einsatzleiter.1"], effekte: [{ art: "karte", von: "kette.abwesenheit", nach: "prof.einsatzleiter" }] },
-    { t: "05:44", text: "Ja gegeben: der Kernschritt setzt den Ersatz in den Plan, dann Bestätigung anfordern, Personen informieren (nicht umkehrbar), Unterkunft und Fahrt prüfen. LN im Impakt: noch nicht programmiert. Lohn: keine Folge.", licht: [AW(1), AW(2), AW(3), AW(5), "g2", "bed.fahrt", "bed.unterkunft", "prof.unterkunft", "prof.fahrgemeinschaft", "g5"], effekte: [{ art: "hand", nach: AW(1) }, { art: "karte", von: AW(5), nach: "prof.unterkunft" }, { art: "karte", von: AW(5), nach: "prof.fahrgemeinschaft" }, { art: "hand", nach: "g5", gestrichelt: true }] },
-    { t: "05:52", text: "Der Ersatz bestätigt. Bei der nächsten Messung zählt die Schicht in Glied 3 wieder als bestätigt; die Baustelle B ist gedeckt.", licht: ["g3", "g2", "bs.B", AW(2), "prof.mitarbeiter", "luecke"], effekte: [{ art: "stunden", von: "g2", nach: "g3" }, { art: "stunden", von: "bs.B", nach: "g1" }] },
-  ] });
   const GL = ["g1", "g2", "g3", "g4", "g5"];
   Z.szenario({ id: "kette.montag1600", titel: "Montag 16:00 → 17:00", schritte: [
     { t: "16:00", text: "Schichtende auf Baustelle A (erfunden): die Stunden warten auf die Meldung „durchgeführt“.", licht: ["bs.A", "g4", "frische.g4", "prof.einsatzleiter"], effekte: [{ art: "stunden", von: "bs.A", nach: "g4" }] },

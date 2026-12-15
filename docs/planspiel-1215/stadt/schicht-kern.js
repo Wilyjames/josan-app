@@ -358,7 +358,7 @@
       satz: "Höher als Stufe 2 nur mit gemessenem Verlauf der letzten 28 Tage: Stufe 3 braucht 10 Ausführungen mit höchstens 10 % Korrekturen, Stufe 4 braucht 30 mit höchstens 5 % und keinen Fehler.",
       fakten: [["Im Code", "zwilling_autonomie_verlauf · zwilling_autonomie_messung"], ["Refus", "„Noch zu wenig gemessener Verlauf für diese Stufe.“"]], register: ["Z-REG-01", "Z-REG-02"], datei: "supabase/migrations/20261213090000_zwilling_regler.sql", funktion: "zwilling_autonomie_verlauf" };
     if (SICHT[id]) { const s = (kz().sichten || []).find((x) => "sicht." + x.id === id) || {};
-      return { name: `Sicht · ${SICHT[id]}`, art: "Eine der drei Sichten", gruppe: "Sichten", zustand: "ok", zustandText: "programmiert", satz: `${SICHT[id]}: ${s.s || ""} In der Stadt leuchtet, was diese Sicht zeigt.`,
+      return { name: `Blick · ${SICHT[id]}`, art: "Einer der drei Blicke", gruppe: "Blicke", zustand: "ok", zustandText: "programmiert", satz: `${SICHT[id]}: ${s.s || ""} In der Stadt leuchtet, was diese Sicht zeigt.`,
         fakten: [["Fenster", id === "sicht.leitstand" ? "Lage › Leitstand" : id === "sicht.mein" ? "Mein digitaler Zwilling" : "Zwilling-Steuerung"]],
         register: id === "sicht.leitstand" ? ["Z-LEI-07", "Z-LEI-08", "Z-LEI-13"] : id === "sicht.mein" ? ["Z-MZ-01"] : ["Z-ABL-01", "Z-REG-01"] }; }
     if (PLAN[id]) { const t = { "plan.stunde": "Plan A: die Kette der Stunde mit Soll, Ist, Bedingungen, Engpass und Regelkreis.", "plan.organisation": "Plan B: Profile, Funktionen, Abläufe, Signale, Katalog und Verteilung.", "plan.dinge": "Plan C: das Gelände — Baustellen, Fahrzeuge, Unterkünfte, Material und die Sinne, die sie messen." }[id];
