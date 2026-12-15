@@ -24,7 +24,7 @@ import { wahrheitAn } from "../kettePremium/wahrheit.js";
 import { ausnahmen, zustandKacheln, ZEITRAEUME, zeitraumFenster, ausnahmenDeckel } from "./ausnahmen.js";
 import { leitstandPorten, refusText, useLeitstandDaten } from "./laden.js";
 import { leitstandAn } from "./schalter.js"; import WocheNachspielen from "../q2/WocheNachspielen.jsx"; import { freiZeitraum } from "../q2/wocheNachspielen.js"; import { q2An } from "../q2/schalter.js"; import { hauptursache, hauptursacheText } from "../q2/hauptursache.js"; import { sollDatum, sollDatumText } from "../q2/sollDatum.js";   // Z1 Q2 ligne 80 (AUS : rien) · Z1 Q2 ligne 63 (AUS : rien)
-import { premiumUeberallAn } from "../premium/schalter.js"; import LeitstandPremium from "../premium/LeitstandPremium.jsx"; import { VorwocheUebungTor } from "../uebung/VorwocheUebung.jsx";   // Z1 D1 (13.12)
+import { premiumUeberallAn } from "../premium/schalter.js"; import LeitstandPremium from "../premium/LeitstandPremium.jsx"; import { VorwocheUebungTor } from "../uebung/VorwocheUebung.jsx"; import EntlastenFalte, { EntlastenGruppe } from "../../../components/EntlastenFalte.jsx";   // Z1 D1 (13.12)
 import { wirkungText } from "../q1Konzept/wirkung.js";   // Q1 #48 (zwilling:q1_konzept_1213) : l'effet de chaque geste ; AUS : aucune option ne porte d'effet
 
 export const LS_TITEL = "Leitstand";
@@ -340,7 +340,7 @@ export default function Leitstand({ faelle = [], heute = "", darf = false, drole
   if (!an) return null;
   const Ansicht = leitstandPremiumAn() ? LeitstandPremiumAnsicht : LeitstandAnsicht;   // Z1 (13.12) : zwilling:leitstand_premium_1213 — AUS : la vue d'hier
   const darfR = darf && !!(daten && daten.soll && daten.soll.darf_regeln);
-  return <><Ansicht daten={daten} faelle={faelle} heute={heute} darf={darfR} neu={neu} onGehZu={onGehZu} /><VorwocheUebungTor daten={daten} faelle={faelle} heute={heute} /><TempoKarte daten={daten} heute={heute} darf={darfR} neu={neu} /></>;   // J2 13.12 (tableau C l. 82) : Übung mit der Vorwoche — zwilling:vorwoche_uebung_1213 (AUS : rien)   // t7 · Q5 332/336/337 : zwilling:q5_t7_1213 — AUS : null
+  return <><Ansicht daten={daten} faelle={faelle} heute={heute} darf={darfR} neu={neu} onGehZu={onGehZu} /><EntlastenGruppe><EntlastenFalte id="lage.vorwoche-uebung" titel={tt("Übung mit der Vorwoche")}><VorwocheUebungTor daten={daten} faelle={faelle} heute={heute} /></EntlastenFalte><EntlastenFalte id="lage.langsame-takte" titel={tt("Die langsamen Takte")}><TempoKarte daten={daten} heute={heute} darf={darfR} neu={neu} /></EntlastenFalte></EntlastenGruppe></>;   // J2 13.12 (tableau C l. 82) : Übung mit der Vorwoche — zwilling:vorwoche_uebung_1213 (AUS : rien)   // t7 · Q5 332/336/337 : zwilling:q5_t7_1213 — AUS : null
 }
 import { AusnahmeAlter } from "../q6/Frische.jsx"; import { std } from "../premium/zahlen.js";   // Z1 · Q6 (13.12) : l'âge de chaque exception (zwilling:q6_konzept_1213 ; AUS : rien)
 import { leitstandPremiumAn } from "../leitstandPremium/schalter.js"; import { LeitstandPremiumAnsicht } from "../leitstandPremium/LeitstandPremium.jsx";   // Z1 · Leitstand ultra premium (13.12)
