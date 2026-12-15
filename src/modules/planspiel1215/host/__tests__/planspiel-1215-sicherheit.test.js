@@ -1,0 +1,75 @@
+// ============================================================
+//  PLANSPIEL 1215 — BANC DE SÉCURITÉ (règle REPRISE du 15.12. : « la Chefin ne doit plus jamais voir un chiffre faux »).
+//  Dans l'app, la ville ne montre que ce que les lecteurs ont lu ; aucune valeur de la maquette qui diffère de la prod.
+//  Méthode : la liste fixtures/verboten-1215.json (valeurs maquette ≠ prod, tirées de l'audit befund-profile.json et de
+//  FOND-V23.md : 75 motifs, chacun vérifié absent du code de l'app) ; plus « Übungswelt » / « (erfunden) ».
+//  Rendu parcouru, pour chaque profil : l'accueil, les 5 questions, CHAQUE élément du dessin dans ses 4 onglets, les deux
+//  visites (Rundgang, Der Regelkreis) pas à pas. Aucun motif ne doit apparaître dans le texte rendu.
+// ============================================================
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { createServer } from "vite";
+import { chromium } from "playwright";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const HIER = path.dirname(fileURLToPath(import.meta.url));
+const WURZEL = path.resolve(HIER, "../../../../..");
+const SEITE = "/src/modules/planspiel1215/host/__tests__/browser/planspiel.html";
+const VERBOTEN = JSON.parse(fs.readFileSync(path.join(HIER, "fixtures/verboten-1215.json"), "utf8")).eintraege;
+const IMMER = [{ id: "uebungswelt", muster: "Übungswelt" }, { id: "erfunden", muster: "\\(erfunden\\)" }, { id: "baustelle-erfunden", muster: "Baustelle [ABC] \\(erfunden\\)" }];
+let server, browser, basis;
+beforeAll(async () => {
+  server = await createServer({ root: WURZEL, configFile: path.join(WURZEL, "vite.config.js"), logLevel: "error", server: { port: 0, host: "127.0.0.1", hmr: false } });
+  await server.listen(); basis = "http://127.0.0.1:" + server.httpServer.address().port; browser = await chromium.launch();
+}, 120000);
+afterAll(async () => { if (browser) await browser.close(); if (server) await server.close(); });
+
+async function alleTexte(p) {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  const fehler = []; page.on("pageerror", (e) => fehler.push(e.message));
+  await page.route("**/*", (r) => (new URL(r.request().url()).hostname === "127.0.0.1" ? r.continue() : r.abort()));
+  await page.goto(`${basis}${SEITE}?p=${p}&an=1`, { timeout: 120000 });
+  await page.waitForSelector('[data-anker="mein-zwilling"]', { timeout: 90000 });
+  await page.click('[data-geste="planspiel-reiter-planspiel"]');
+  await page.waitForFunction(() => window.PL_BEREIT === true && window.PL_APP && window.PL_APP.lesen, null, { timeout: 90000 });
+  await page.waitForTimeout(800);
+  const texte = await page.evaluate(() => {
+    const W = document.querySelector(".ps1215"), T = [["start", W.innerText]];
+    for (const f of ["ueberblick", "laeuft", "platz", "wenn", "stellen"]) { window.PL_SEITE.frage(f, true); T.push([`frage:${f}`, W.innerText]); }
+    window.PL_SEITE.frage(null);
+    for (const id of window.PL.ids()) for (const r of ["was", "passiert", "stellen", "wenn"]) {
+      try { window.PL.blatt.oeffnen(id, r); const b = W.querySelector(".pl-blatt"); T.push([`${id}:${r}`, b ? b.innerText : ""]); } catch (e) { T.push([`${id}:${r}`, `FEHLER ${e.message}`]); }
+    }
+    window.PL.blatt.schliessen();
+    for (const k of ["tour", "kreis"]) {
+      try {
+        window.PL.ruf("spiel", k); let n = 0;
+        while (n < 80) { const sp = W.querySelector(".pl-spiel"); T.push([`${k}#${n}`, sp ? sp.innerText : ""]); const w = W.querySelector('.pl-spiel [data-sp="weiter"]'); if (!w) break; w.click(); n += 1; }
+        window.PL.spiel.ende();
+      } catch (e) { T.push([`${k}`, `FEHLER ${e.message}`]); }
+    }
+    T.push(["ende", W.innerText]);
+    return T;
+  });
+  await page.close();
+  return { texte, fehler };
+}
+
+describe("Planspiel 1215 · Sicherheit : kein Wert der Maquette im Rendu der App", () => {
+  for (const p of ["chefin", "einsatzleiter", "lohn", "master", "projektmanager", "kraftstoff"]) {
+    it(`${p} : aucun motif interdit, aucune erreur`, async () => {
+      const { texte, fehler } = await alleTexte(p);
+      expect(texte.length).toBeGreaterThan(400);   // le parcours a bien couvert toute la ville
+      const treffer = [];
+      for (const v of [...VERBOTEN, ...IMMER]) {
+        const re = new RegExp(v.muster);
+        for (const [wo, t] of texte) { const m = re.exec(t || ""); if (m) { treffer.push(`${v.id} @ ${wo} : « ${t.slice(Math.max(0, m.index - 40), m.index + 50).replace(/\s+/g, " ")} »`); break; } }
+      }
+      expect(treffer).toEqual([]);
+      expect(texte.filter(([, t]) => /^FEHLER /.test(t))).toEqual([]);
+      expect(texte.filter(([, t]) => /undefined|NaN|\[object Object\]/.test(t)).map(([w]) => w)).toEqual([]);
+      expect(fehler).toEqual([]);
+    }, 600000);
+  }
+});

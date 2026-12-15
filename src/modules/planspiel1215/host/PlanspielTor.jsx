@@ -14,7 +14,9 @@ import { PS_CSS, planspielStarten } from "./planspiel.gen.js";
 import { werteAus } from "./werte.js";
 import { quellenLesen, rechteAus, schritteAus } from "./quellen.js";
 import { alleLesen, ficheLeser } from "./leser.js";
-import { einstellenBauen } from "./gestenBruecke.js";
+import { einstellenBauen, eingabeAus } from "./gestenBruecke.js";
+import { createRoot } from "react-dom/client";
+import Einstellen from "./einstellen/Einstellen.jsx";   // O5 : l'onglet « Einstellen » d'une fiche (étape 2)
 
 // « Du bist dran » : les entrées « dran » du lecteur des Abläufe ; null = pas lu (« nicht gelesen »), jamais une liste inventée.
 // « Du bist dran » : d'abord le lecteur O1 (dossiers en cours, { art: "dran", name, nr, von, schritt, frist }) ; s'il n'a pas pu
@@ -47,7 +49,23 @@ export async function appDatenLaden(app, profil, laden = quellenLesen) {
   let lesenFiche = null; try { ({ lesenFiche } = await import("../lesen/fiche.js")); } catch { lesenFiche = null; }   // O7 : un chunk à part (1,4 Mo)
   app.fiche = ficheLeser(lesenFiche, q, { profil, heute });
   app.rechte = rechte;
-  app.einstellen = einstellenBauen({ profil, quellen: q, rechte, nachher: () => appDatenLaden(app, profil, laden).then(neuMalen) });
+  const nachher = () => appDatenLaden(app, profil, laden).then(neuMalen);
+  app.einstellen = einstellenBauen({ profil, quellen: q, rechte, nachher });
+  // O5 : la ville pose un conteneur dans l'onglet « Einstellen » d'une fiche ; l'hôte y monte <Einstellen/> (un seul à la fois)
+  const d = q.leitstand || null;
+  const porten = {
+    quellen: { soll: { soll: q.soll && Array.isArray(q.soll.soll) ? q.soll.soll : [], historie: d && d.historie && Array.isArray(d.historie.zeilen) ? d.historie.zeilen : [], gemessen: null },
+      selbst: { lesen: q.selbst || null }, fristen: { fristen: q.regler && Array.isArray(q.regler.fristen) ? q.regler.fristen : [] },
+      vertretung: { matrix: q.regler && Array.isArray(q.regler.matrix) ? q.regler.matrix : [] }, netz: { verlauf: q.netzVerlauf || null } },
+    eingabeAus: (k, v) => eingabeAus(k, v, q),
+    wert: (k) => (app.werte && Object.prototype.hasOwnProperty.call(app.werte, k) ? app.werte[k] : undefined),
+    nachher,
+  };
+  app.einstellenMontieren = (el, element) => {
+    try { if (app._o5) { app._o5.unmount(); app._o5 = null; } } catch { app._o5 = null; }
+    if (!el) return;
+    try { app._o5 = createRoot(el); app._o5.render(<Einstellen element={element} profil={profil} rechte={rechte} porten={porten} />); } catch (e) { console.error(e); }
+  };
   return app;
 }
 
@@ -72,6 +90,8 @@ export function PlanspielBuehne({ profil, starten = planspielStarten, laden = qu
     // les lectures existantes, relues à CHAQUE ouverture de l'onglet : un réglage fait ailleurs se voit ici
     Promise.resolve().then(() => appDatenLaden(app, profil, laden)).then(() => { if (lebt) neuMalen(); }, () => {});
     try { window.dispatchEvent(new Event("resize")); } catch { /* sans fenêtre */ }
+    // O6 : la vue Leitstand ouvre la ville sur « Überblick » (signaux, Regelkreis), la vue Regler sur « Einstellen »
+    if (app.blick) setTimeout(() => { try { if (lebt && window.PL_SEITE) window.PL_SEITE.frage(app.blick === "ausnahmen" ? "ueberblick" : "stellen", true); } catch { /* ville pas prête */ } }, 0);
     return () => { lebt = false; if (HALTER && HALTER.parentNode) HALTER.parentNode.removeChild(HALTER); };
   }, [profil, starten, laden, zuMeinZwilling, blick]);
   return <div ref={ref} className="ps1215-platz" data-anker="planspiel-1215" />;
