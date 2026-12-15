@@ -22,7 +22,7 @@ export function werteAus({ soll = null, regler = null, selbst = null } = {}) {
     const v = z.einheit === "anteil" ? prozent(z.wert) : zahl(z.wert);
     if (v == null) continue;
     if (z.ziel === "gesamt") w["soll.gesamt"] = v;
-    else if (/^glied:[1-7]$/.test(z.ziel)) w[`soll.glied.${z.ziel.slice(6)}`] = v;
+    else if (/^glied:[1-57]$/.test(z.ziel)) w[`soll.glied.${z.ziel.slice(6)}`] = v;   // jamais glied:6 (statut de la Freigabe, proche de la paie)
     else if (/^bedingung:[a-z_]+$/.test(z.ziel)) w[`soll.bedingung.${z.ziel.slice(10)}`] = v;
   }
   if (regler && Array.isArray(regler.fristen)) for (const f of regler.fristen) {

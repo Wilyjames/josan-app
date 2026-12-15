@@ -117,9 +117,64 @@ describe("⑦ les valeurs de la Zwilling-Steuerung", () => {
     });
     expect(w).toEqual({ "soll.gesamt": 92, "soll.glied.3": 97, "soll.bedingung.fahrt": 6, "frist.objektiv.ln_3t": 4, "frist.relance.netz:leitung": 2, "selbst.global": 3, "selbst.bereich.planung": 4 });
     expect(werteAus({})).toEqual({});
+    // le Soll de paie (Glied 6) ne passe jamais vers la ville
+    expect(werteAus({ soll: { soll: [{ ziel: "glied:6", wert: 0.95, einheit: "anteil" }, { ziel: "glied:5", wert: 0.9, einheit: "anteil" }] } })).toEqual({ "soll.glied.5": 90 });
     expect(werteAus({ selbst: { fehler: true, global: 5 } })).toEqual({});
     const fehl = () => Promise.reject(new Error("aus"));
     expect(await werteLesen({ soll: fehl, regler: async () => ({ fehler: true }), selbst: async () => null })).toEqual({});
     expect(await werteLesen({ soll: async () => ({ soll: [{ ziel: "gesamt", wert: 0.9, einheit: "anteil" }] }), regler: fehl, selbst: fehl })).toEqual({ "soll.gesamt": 90 });
+  });
+});
+
+describe("⑧ l'hôte : lectures existantes → ville, lecteurs, droits, gestes", () => {
+  it("appDatenLaden : valeurs, « Du bist dran », droits du serveur ; lecture en échec = rien d'inventé", async () => {
+    const { appDatenLaden } = await import("../PlanspielTor.jsx");
+    const app = {};
+    await appDatenLaden(app, "chefin", async () => ({ soll: { soll: [{ ziel: "gesamt", wert: 0.9, einheit: "anteil" }], darf_regeln: true }, regler: null, selbst: { global: 2, darf: true }, meinZwilling: { schritte: [{ name: "A", nr: 1, anzahl: 3, titel: "T", frist: null }] } }));
+    expect(app.werte).toEqual({ "soll.gesamt": 90, "selbst.global": 2 });
+    expect(app.meineSchritte).toEqual([{ name: "A", nr: 1, anzahl: 3, titel: "T", frist: null }]);
+    expect(app.rechte).toEqual({ sollRegeln: true, reglerRegeln: false, selbstDarf: true, netzLeitung: true });
+    expect(Object.keys(app.lesen).sort()).toEqual(["ablaeufe", "regelkreis", "signale", "wasWaere"]);
+    const leer = {};
+    await appDatenLaden(leer, "einsatzleiter", async () => { throw new Error("aus"); });
+    expect(leer.werte).toBe(null); expect(leer.meineSchritte).toBe(null);
+    expect(leer.rechte).toEqual({ sollRegeln: false, reglerRegeln: false, selbstDarf: false, netzLeitung: false });
+  });
+  it("quellenLesen : chaque lecture échoue seule (null), jamais une valeur inventée", async () => {
+    const { quellenLesen } = await import("../quellen.js");
+    const r = await quellenLesen({ a: async () => ({ x: 1 }), b: async () => { throw new Error("nein"); }, c: async () => ({ fehler: true }) });
+    expect(r).toEqual({ a: { x: 1 }, b: null, c: null });
+  });
+  it("les lecteurs : interface { stand, eintraege, nichtGemessen } ; un lecteur qui jette = nicht gemessen", async () => {
+    const { alleLesen } = await import("../leser.js");
+    const r = alleLesen({ meinZwilling: null }, { profil: "chefin", heute: "2026-12-15" }, { ok: () => ({ stand: "x", eintraege: [1], nichtGemessen: [] }), kaputt: () => { throw new Error("x"); } });
+    expect(r.ok.eintraege).toEqual([1]); expect(r.kaputt).toEqual({ stand: "fehler", eintraege: [], nichtGemessen: ["kaputt"] });
+    const f = alleLesen({ meinZwilling: null }, { profil: "chefin", heute: "2026-12-15" });
+    expect(f.ablaeufe.nichtGemessen).toContain("dran"); expect(f.signale.eintraege).toEqual([]);
+  });
+  it("einstellen : clé → geste existant ; seuls GF/Admin avec le droit du serveur ; Lohn et Machbarkeit gris", async () => {
+    const { eingabeAus, einstellenBauen } = await import("../gestenBruecke.js");
+    expect(eingabeAus("soll.glied.3", 97)).toEqual({ id: "soll", eingabe: { ziel: "glied:3", geste: "ersetzen", wert: 0.97, abgeleitet: null } });
+    expect(eingabeAus("selbst.bereich.planung", 3)).toEqual({ id: "selbst", eingabe: { stufe: 3, bereich: "planung" } });
+    expect(eingabeAus("frist.objektiv.ln_3t", 4, { regler: { fristen: [{ art: "objektiv", element: "ln_3t", portee: "firma", einheit: "tage" }] } }).eingabe).toEqual({ art: "objektiv", element: "ln_3t", portee: "firma", wert: 4, einheit: "tage" });
+    expect(eingabeAus("profil.disponent.vertretung", "einsatzleiter").id).toBe("vertretung");
+    expect(eingabeAus("planung.irgendwas", 1)).toBe(null);
+    const rechte = { sollRegeln: true, reglerRegeln: true, selbstDarf: true, netzLeitung: true };
+    const gf = einstellenBauen({ profil: "chefin", quellen: {}, rechte });
+    expect(gf.art("soll.gesamt")).toBe("geste"); expect(gf.darf("soll.gesamt")).toBe(true); expect(gf.darf("selbst.global")).toBe(true);
+    expect(gf.art("soll.glied.6")).toBe("grau"); expect(gf.art("machbarkeit.irgendwas")).toBe("grau"); expect(gf.art("lohn.satz")).toBe("grau");
+    expect(gf.darf("soll.glied.6")).toBe(false); expect(eingabeAus("soll.glied.6", 95)).toBe(null);
+    const admin = einstellenBauen({ profil: "master", quellen: {}, rechte: { ...rechte, selbstDarf: false } });
+    expect(admin.darf("soll.gesamt")).toBe(true); expect(admin.darf("selbst.global")).toBe(false);
+    for (const p of ["einsatzleiter", "disponent", "projektmanager"]) expect(einstellenBauen({ profil: p, quellen: {}, rechte }).darf("soll.gesamt")).toBe(false);
+    expect(einstellenBauen({ profil: "chefin", quellen: {}, rechte: { ...rechte, sollRegeln: false } }).darf("soll.gesamt")).toBe(false);
+    expect(gf.probe("soll.gesamt", 90).satz).toMatch(/^Probe · nichts wird gespeichert/);
+    // Ja : le geste reçoit l'entrée et le profil ; un refus du serveur donne son texte ; après un oui, l'hôte relit
+    let relu = 0, recu = null;
+    const faux = { darf: () => true, probe: () => ({ ok: true, satz: "p" }), ja: async (e, o) => { recu = { e, p: o.profil }; return e.wert > 0.95 ? { fehler: true, code: "42501" } : { ok: true }; }, neinText: () => "Nein vom Server." };
+    const t = einstellenBauen({ profil: "chefin", quellen: {}, rechte, nachher: async () => { relu += 1; }, gesten: () => faux });
+    expect(await t.ja("soll.gesamt", 90)).toEqual({ ok: true, satz: "In der App gespeichert." });
+    expect(recu).toEqual({ e: { ziel: "gesamt", geste: "ersetzen", wert: 0.9, abgeleitet: null }, p: "chefin" }); expect(relu).toBe(1);
+    expect(await t.ja("soll.gesamt", 99)).toEqual({ ok: false, satz: "Nein vom Server." }); expect(relu).toBe(1);
   });
 });

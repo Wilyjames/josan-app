@@ -70,6 +70,7 @@ describe("Planspiel 1215 · Chromium", () => {
     const t = await page.locator(".ps1215 .pl-dran.echt").innerText();
     expect(t).toContain("Deine offenen Schritte");
     expect(t).toContain("Wochenplan senden"); expect(t).toContain("Schritt 2 von 5"); expect(t).toContain("Frist 16.12.");
+    expect(await page.evaluate(() => window.PL_APP.einstellen.darf("soll.gesamt"))).toBe(false);   // l'Einsatzleitung voit, ne règle pas
     await page.locator('.ps1215 .pl-dran.echt [data-mz]').last().click();
     await page.waitForSelector('[data-anker="mein-zwilling"]');
     expect(await page.locator(".ps1215").count()).toBe(0);
@@ -89,6 +90,8 @@ describe("Planspiel 1215 · Chromium", () => {
     await planspiel(page);
     expect(await page.evaluate(() => window.PL.motor.eins("soll.gesamt").s)).toBe(88);
     expect(await page.evaluate(() => window.PL.motor.eins("soll.gesamt").live)).toBe(true);
+    // le pont vers les gestes : la Geschäftsführung avec le droit du serveur règle le Soll ; Lohn reste gris
+    expect(await page.evaluate(() => [window.PL_APP.einstellen.art("soll.gesamt"), window.PL_APP.einstellen.darf("soll.gesamt"), window.PL_APP.einstellen.art("soll.glied.6")])).toEqual(["geste", true, "grau"]);
     await page.click(".ps1215 .pl-wk.voll"); await page.waitForTimeout(500);
     const r = await page.evaluate(() => { const b = document.querySelector(".ps1215 .pl").getBoundingClientRect(); return { voll: document.querySelector(".ps1215 .pl").classList.contains("pl-voll"), w: b.width, h: b.height, W: innerWidth, H: innerHeight }; });
     expect(r.voll).toBe(true); expect(Math.round(r.w)).toBe(r.W); expect(Math.round(r.h)).toBe(r.H);
