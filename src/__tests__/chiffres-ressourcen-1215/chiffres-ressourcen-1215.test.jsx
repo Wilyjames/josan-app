@@ -93,6 +93,8 @@ describe("hotfix:chiffres_ressourcen_1215 — clé AN, valeurs en or", () => {
   it("R7 · Projekte : la prévision pas encore possible est dite, le projet terminé ne compte pas", () => {
     const b = projekteBefund({ projekte: W.PROJEKTE, nachtraege: [], weeks: [], kataloge: {}, heute: W.HEUTE });
     expect(zahlen(b)[0]).toBe("0 Hülle reicht nicht · Prognose für 1 Projekt noch nicht gemessen");
+    expect(b.ruhig).toBe(true);
+    expect(b.ruhigText).toBe("Keine geplante Funktion außerhalb des LV — LV-Hülle bis zum Ende: Prognose für 1 Projekt noch nicht gemessen");
   });
 
   it("R8 · LN : le jour couvert par un LN de Box akzeptiert n'est plus attendu", () => {

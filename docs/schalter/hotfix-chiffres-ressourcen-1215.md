@@ -27,6 +27,8 @@ Origine : audit des chiffres du jumeau sur les données de prod du 15.12.2026 (l
 6. **R6 — Zwilling · Fuhrpark** : le titre compte des Fahrer (« N Fahrer braucht … (T Fahrtage) ») ; la vue TÜV calme
    dit les véhicules au TÜV échu sans Fahrt prévue et ceux sans date TÜV (« nicht gemessen »).
 7. **R7 — Zwilling · Projekte** : la tuile « 0 Hülle reicht nicht » ajoute « Prognose für N Projekte noch nicht gemessen ».
+   Panneau calme : « Alle Projekte bleiben bis zum Ende in ihrer LV-Hülle » devient « Keine geplante Funktion außerhalb
+   des LV — LV-Hülle bis zum Ende: Prognose für N Projekte noch nicht gemessen ».
 8. **R8 — Zwilling · LN** : une ligne dont le LN est déjà akzeptiert/unterschrieben (ou needsLn false) n'est plus comptée
    « überfällig ».
 9. **R9 — Zwilling · Wirtschaft / Defizit** (`verhalten/geldZwilling.js`) : sans aucun Erlös, « 0 € Gewinn », « 0 im

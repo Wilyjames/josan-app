@@ -165,9 +165,10 @@ export function flotteTuev1215(fahrzeuge, heute) {
 export function projekteBefund1215(b, ohnePrognose) {
   try {
     if (!b || !ressourcenAn() || !(ohnePrognose > 0) || !Array.isArray(b.zahlen) || !b.zahlen[0]) return b;
-    const zahlen = b.zahlen.slice();
-    zahlen[0] = { ...zahlen[0], text: `${zahlen[0].text} · Prognose für ${de(ohnePrognose)} ${mehr(ohnePrognose, "Projekt", "Projekte")} noch ${NICHT_GEMESSEN}` };
-    return { ...b, zahlen };
+    const zahlen = b.zahlen.slice(), prog = `Prognose für ${de(ohnePrognose)} ${mehr(ohnePrognose, "Projekt", "Projekte")} noch ${NICHT_GEMESSEN}`;
+    zahlen[0] = { ...zahlen[0], text: `${zahlen[0].text} · ${prog}` };
+    // calme : « bleiben bis zum Ende in ihrer LV-Hülle » n'est pas mesuré tant que la prévision manque
+    return b.ruhig ? { ...b, zahlen, ruhigText: `Keine geplante Funktion außerhalb des LV — LV-Hülle bis zum Ende: ${prog}` } : { ...b, zahlen };
   } catch { return b; }
 }
 
