@@ -9,7 +9,7 @@
 //     est retiré dès la lecture).
 //  Une lecture tombée : null (« nicht gemessen »), jamais un zéro. Les portes rendent { … } ou { fehler, code }.
 // ============================================================
-import { useEffect, useState } from "react";
+import { useEffect, useState } from "react"; import { periodeJetonAn, jetonKasse, periodeStand, periodeWert } from "../../../lib/hotfixPeriode1215.js";   /* HOTFIX 15.12 hotfix:periode_jeton_1215 (R28) : AUS, rien */
 import { leitstandAn, fristenWirkenAn } from "./schalter.js"; import { kontoOhneAkteAn, kontoOhneAkteLesen, KONTO_OHNE_AKTE_PROFILE } from "../../verwaltung/kontoOhneAkte1214.js";
 import { q1KonzeptAn } from "../q1Konzept/q1Konzept.js";   // Q1 #42
 import { messungAn } from "../messung/schalter.js"; import { messungProfil } from "./reglerMessung.js";   // MESURE (13.12) : clé zwilling:messung_alles_1213
@@ -291,11 +291,11 @@ export const leitstandLeserSetzen = (f) => { LESER = typeof f === "function" ? f
 export function useLeitstandDaten(heute, { lesen: eigen = null, profil = null, porten = null } = {}) {
   const an = leitstandAn();
   const lesen = eigen || LESER;
-  const [d, setD] = useState(null);
+  const [d, setD] = useState(null); const pj = periodeJetonAn(); const [kasse] = useState(jetonKasse);   /* HOTFIX 15.12 (R28) : le jeton de requête, par jour lu */
   const [n, setN] = useState(0);
   useEffect(() => {
     if (!an) return undefined;
-    let lebt = true;
+    let lebt = true; const j = pj ? kasse.ziehen(heute) : null;
     (async () => {
       const P = porten || leitstandPorten();
       const lauf = async () => {
@@ -305,10 +305,10 @@ export function useLeitstandDaten(heute, { lesen: eigen = null, profil = null, p
         return r;
       };
       const r = lesen ? await lesen() : (porten || n > 0 ? await lauf() : await geteilteLesung(`${heute}|${profil}`, lauf));
-      if (lebt) setD(r);
+      if (lebt && (!j || kasse.gilt(j, heute))) setD(j ? periodeStand(j, r) : r);   /* R28 : une réponse d'un autre jour (ou dépassée) est ignorée ; AUS : la ligne d'hier */
     })();
     return () => { lebt = false; };
-  }, [an, heute, lesen, profil, porten, n]);
-  return { daten: d, neu: () => setN((x) => x + 1) };
+  }, [an, heute, lesen, profil, porten, n, pj]);
+  return { daten: periodeWert(d, heute), neu: () => setN((x) => x + 1) };   /* R28 : la valeur d'un autre jour n'est jamais montrée sous celui-ci (AUS : d tel quel) */
 }
 import { q6An } from "../q6/schalter.js"; import { spanne, HISTORIE_WOCHEN } from "../q6/zeitraum.js"; import { leitstandSchnellAn, leitstandVorladen } from "./schnell.js"; /* HOTFIX 14.12 hotfix:leitstand_schnell_1214 (AUS : rien) */   // Z1 · Q6 15.6 (13.12) : le curseur libre

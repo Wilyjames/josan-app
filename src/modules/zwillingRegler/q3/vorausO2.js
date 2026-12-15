@@ -9,7 +9,7 @@
 //  Une source non lue est « nicht gemessen », jamais zéro.
 // ============================================================
 import { dayDate, isoDay, isoWeek } from "../../../lib/dates.js";
-import { euro } from "../../../lib/format.js"; import { lesbarAn, teilweiseText } from "../../../lib/hotfixLesbar1215.js"; import { kraftstoffUnbekannt, nullFahrten } from "../../../lib/lesbarZahlen1215.js";
+import { euro } from "../../../lib/format.js"; import { lesbarAn, teilweiseText } from "../../../lib/hotfixLesbar1215.js"; import { nennerAn, machbarkeitNenner, nennerKachel } from "../../../lib/hotfixAbdeckungNenner1215.js"; import { kraftstoffUnbekannt, nullFahrten } from "../../../lib/lesbarZahlen1215.js";
 
 export const NICHT_GEMESSEN = "nicht_gemessen";
 
@@ -37,7 +37,7 @@ export function machbarkeitJeKw({ wochen, q = {}, pruefen, jetzt = null }) {
     } catch { r = null; }
     const gelesen = !!(r && r.gelesen);
     const luecken = gelesen ? r.luecken : null, posten = gelesen ? r.posten : null;
-    return { kw: kwVon(week), weekTag: week.tag, gelesen, posten, luecken,
+    return { kw: kwVon(week), weekTag: week.tag, gelesen, posten, luecken, ...(gelesen && nennerAn() ? { nenner: machbarkeitNenner(r, jetzt) } : {}),
       ton: !gelesen ? "grau" : luecken > 0 ? "gefahr" : posten > 0 ? "warn" : "ok" };
   });
   return { stand: aus.some((w) => w.gelesen) ? "gemessen" : NICHT_GEMESSEN, wochen: aus };
@@ -64,7 +64,7 @@ const zahl = (x, st = 0) => (x == null ? "" : Number(x).toLocaleString("de-DE", 
 
 /** Les tuiles (allemand). */
 export function machbarkeitKachel(w) {
-  if (!w.gelesen) return { wert: "–", fuss: "nicht gemessen", ton: "grau" };
+  if (!w.gelesen) return { wert: "–", fuss: "nicht gemessen", ton: "grau" }; if (w.nenner && nennerAn()) { const n = nennerKachel(w); if (n) return n; }   // hotfix:abdeckung_nenner_1215 (correction 7, R39)
   if (w.luecken > 0) return { wert: `${w.luecken}`, fuss: `${w.luecken === 1 ? "Lücke" : "Lücken"} · ${w.posten} offen`, ton: "gefahr" };
   if (w.posten > 0) return { wert: `${w.posten}`, fuss: "offen · machbar", ton: "warn" };
   return { wert: "✓", fuss: "nichts offen", ton: "ok" };

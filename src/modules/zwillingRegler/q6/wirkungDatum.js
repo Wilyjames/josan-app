@@ -47,9 +47,13 @@ export function gemeinsam(a, b) {
 
 /**
  * wirkungGemessen, joint par date. `k` : { korrelation, MIN_WOCHEN, SCHWELLE } de q6/wirkung.js (pas d'import circulaire).
- * → { datiert: true, gemessen: true, wirkt: [{ nr, n? }, { nr, r, n }…], zuWenig: [{ nr, n }] }
- *   { datiert: true, gemessen: false, wirkt: [{ nr }…], grund: "zu_wenig_verlauf" | "flach", n, nArt?: "eigene" | "gemeinsam" }
+ * → { datiert: true, gemessen: true, wirkt: [{ nr, n? }, { nr, r, n }…], zuWenig: [{ nr, n }], flach?: [{ nr, n }] }
+ *   { datiert: true, gemessen: false, wirkt: [{ nr }…], grund: "zu_wenig_verlauf" | "flach", n, nArt?: "eigene" | "gemeinsam",
+ *     flach?, zuWenig? }
  *   (« eigene » : la série du maillon réglé a elle-même moins de MIN_WOCHEN semaines ; « gemeinsam » : semaines communes)
+ * REPRISE 15.12 (correction 4, R47) : une paire CONSTANTE sur ses semaines communes (Pearson indéfini) n'est pas « mesurée
+ * sans lien » : elle est non interprétable, nommée dans `flach` ; si aucune paire n'est mesurable, rien n'est mesuré
+ * (gemessen: false, grund « flach »). Un zéro mesuré reste une valeur ; une semaine sans mesure n'entre pas dans la jointure.
  */
 export function wirkungDatiert(anteile, nr, hebel = {}, k) {
   const geschrieben = (Array.isArray(hebel.wirkt) ? hebel.wirkt : [nr]).map((x) => ({ nr: x }));
@@ -57,20 +61,22 @@ export function wirkungDatiert(anteile, nr, hebel = {}, k) {
   if (q.length < k.MIN_WOCHEN) return { datiert: true, gemessen: false, wirkt: geschrieben, grund: "zu_wenig_verlauf", n: q.length, nArt: "eigene" };
   const qw = q.map((p) => p.wert);
   if (k.korrelation(qw, qw) == null) return { datiert: true, gemessen: false, wirkt: geschrieben, grund: "flach", n: q.length };
-  const aval = [], zuWenig = [];
+  const aval = [], zuWenig = [], flach = [];
   let geprueft = 0;
   for (const z of Object.keys(anteile || {}).map(Number).filter((x) => x > nr).sort((a, b) => a - b)) {
     const s = datiert(anteile, z);
     if (!s) continue;
     const j = gemeinsam(q, s);
     if (j.x.length < k.MIN_WOCHEN) { if (j.x.length) zuWenig.push({ nr: z, n: j.x.length }); continue; }
-    geprueft += 1;
     const r = k.korrelation(j.x, j.y);
-    if (r != null && r >= k.SCHWELLE) aval.push({ nr: z, r: Math.round(r * 100) / 100, n: j.x.length });
+    if (r == null) { flach.push({ nr: z, n: j.x.length }); continue; }   // R47 : constante sur ces semaines — non interprétable, nommée
+    geprueft += 1;
+    if (r >= k.SCHWELLE) aval.push({ nr: z, r: Math.round(r * 100) / 100, n: j.x.length });
   }
+  if (!geprueft && flach.length) return { datiert: true, gemessen: false, wirkt: geschrieben, grund: "flach", n: Math.max(...flach.map((x) => x.n)), nArt: "gemeinsam", flach, zuWenig };
   if (!geprueft) return { datiert: true, gemessen: false, wirkt: geschrieben, grund: "zu_wenig_verlauf", n: zuWenig.reduce((m, x) => Math.max(m, x.n), 0), nArt: "gemeinsam" };
   aval.sort((a, b) => b.r - a.r || a.nr - b.nr);
-  return { datiert: true, gemessen: true, wirkt: [{ nr }, ...aval], zuWenig, n: q.length };
+  return { datiert: true, gemessen: true, wirkt: [{ nr }, ...aval], zuWenig, n: q.length, ...(flach.length ? { flach } : {}) };
 }
 
 /** lernen.js#querwirkung, joint par date (le maillon 1 vaut 1). `k` : { median, R3 }. */

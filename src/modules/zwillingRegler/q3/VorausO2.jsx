@@ -4,7 +4,7 @@
 //  la Machbarkeit (wochePruefen) et la Wochenprognose Kraftstoff (wochenPrognose). Lecture seule.
 // ============================================================
 import { tt } from "../../../i18n.js";
-import { NICHT_GEMESSEN, machbarkeitKachel, kraftstoffKachel } from "./vorausO2.js";
+import { NICHT_GEMESSEN, machbarkeitKachel, kraftstoffKachel } from "./vorausO2.js"; import { nennerAn, nennerHinweis } from "../../../lib/hotfixAbdeckungNenner1215.js";
 
 export const Q3O_CSS = `
 .q3o{display:flex;flex-direction:column;margin-top:12px;border:1px solid var(--linie-weich);border-radius:16px;background:var(--flaeche);overflow:hidden;min-width:0}
@@ -51,7 +51,7 @@ export default function VorausO2({ o2 }) {
       <div className="q3o-teil" data-teil="machbarkeit">
         <h4>{tt("Machbarkeit je KW")}</h4>
         {m.stand === NICHT_GEMESSEN || !m.wochen.length ? <p className="q3o-hinweis">{tt("Nicht gemessen — Wochenplan oder Stammdaten nicht geladen.")}</p> : <Reihe wochen={m.wochen} kachel={machbarkeitKachel} anker="zwilling.q3.machbarkeit" />}
-        <p className="q3o-hinweis">{tt("Derselbe Zwilling wie „Diese Woche prüfen“: offene Posten und Lücken, ohne etwas zu schreiben.")}</p>
+        <p className="q3o-hinweis">{nennerAn() ? tt(nennerHinweis()) : tt("Derselbe Zwilling wie „Diese Woche prüfen“: offene Posten und Lücken, ohne etwas zu schreiben.")}</p>
       </div>
       <div className="q3o-teil" data-teil="kraftstoff">
         <h4>{tt("Kraftstoff-Prognose je KW")}</h4>

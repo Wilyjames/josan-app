@@ -21,7 +21,7 @@ import RegelkreisFrische from "../conceptReste/RegelkreisFrische.jsx";
 import { conceptResteAn } from "../conceptReste/schalter.js";
 import { PROFIL_REGELKREISE } from "../etape4/profilRegelkreis.js";
 import { q3An } from "../q3/schalter.js";
-import { std } from "../premium/zahlen.js";
+import { std } from "../premium/zahlen.js"; import { pw } from "../../../lib/hotfixPruefenStattVerlust1215.js";
 import { ketteImLeitstandRechnen, baustellenMitVerlust } from "./ketteImLeitstand.js";
 
 export const KIL_CSS = `
@@ -67,7 +67,7 @@ export function KetteImLeitstand({ g, daten, faelle = null, heute = "", einsaetz
             <ul className="zls-kil-wahl" aria-label={tt("Baustelle wählen")}>
               {baustellen.map((b) => (
                 <li key={b.baustelle}><button type="button" className="zpl-knopf" data-geste="kette-baustelle" aria-pressed={b.baustelle === baustelle}
-                  {...(b.baustelle === baustelle ? { "data-haupt": "" } : {})} onClick={() => setWahl(b.baustelle)}>{b.baustelle}<b>− {std(b.stunden)}</b></button></li>
+                  {...(b.baustelle === baustelle ? { "data-haupt": "" } : {})} onClick={() => setWahl(b.baustelle)}>{b.baustelle}<b>{pw("− ")}{std(b.stunden)}</b></button></li>
               ))}
             </ul>
           ) : null}
