@@ -49,10 +49,11 @@
 //  les noms techniques restent dans le tiroir « Für die Technik ».
 // ============================================================
 import RELEVE_ROH from "./fiche.gen.json";
-import { elementSaeubern, istUebung, LOHN_SATZ_EINSTELLEN } from "./ficheSaeubern.js";
+import { elementSaeubern, istUebung, verbotenSetzen, nameSaeubern, LOHN_SATZ_EINSTELLEN } from "./ficheSaeubern.js";
 import { REGEL_ANKER } from "../../zwillingRegler/anker.js";
 
 // garde à la lecture : le relevé passe une seconde fois par le nettoyage (aucun chiffre de la maquette, jamais)
+verbotenSetzen(RELEVE_ROH.verboten || []);   // les 75 motifs « maquette ≠ prod » de H1 (audit/verboten-1215.json)
 const RELEVE = { ...RELEVE_ROH, elemente: Object.fromEntries(Object.entries(RELEVE_ROH.elemente).map(([k, v]) => [k, v && !v.nurRegister ? elementSaeubern(v) : v])) };
 export const NICHT_GEMESSEN = "nicht gemessen";
 export const NICHT_GELESEN = "nicht gelesen";
@@ -178,6 +179,13 @@ function elementName(id, Q = {}) {
   if ((m = /^sig\.(.+)$/.exec(id)) && Q.signalTexte && Q.signalTexte[m[1]]) return Q.signalTexte[m[1]];
   if ((m = /^prof\.(.+)$/.exec(id)) && nameProfil(Q, m[1])) return nameProfil(Q, m[1]);
   if ((m = /^abl\.(.+)$/.exec(id)) && Q.modelleNach && Q.modelleNach.get(m[1])) return Q.modelleNach.get(m[1]).name;
+  // un objectif ou un Hebel : le texte exact de l'app (PROFIL_REGELKREISE, HEBEL), retrouvé par son texte nettoyé
+  if ((m = /^(ziel|hebel)\.([a-z_]+)\.\d+$/.exec(id))) {
+    const e0 = RELEVE.elemente[id], kern = e0 && e0.name ? e0.name.replace(/^(?:Ziel|Hebel)\s*·\s*/, "") : "";
+    const liste = m[1] === "ziel" ? (Q.profilRegelkreise && Q.profilRegelkreise[m[2]] && Q.profilRegelkreise[m[2]].ziele) || [] : (Q.hebel && Q.hebel[m[2]]) || [];
+    const treffer = kern && liste.find((x) => nameSaeubern(x.text) === kern);
+    if (treffer) return `${m[1] === "ziel" ? "Ziel" : "Hebel"} · ${treffer.text}`;
+  }
   const e = RELEVE.elemente[id];
   if (e && e.name) return e.name;
   if (e && e.motor && e.motor.schirm) return `Eintrag im Fenster „${fensterWort(e.motor.schirm)}“`;
@@ -332,7 +340,7 @@ function elementFiche(Q, id, nicht, viewer = null) {
   const technik = sicht([...(e.technik || []).map(([k, v]) => [k, ohneVerboten(v)]), ...(e.fakten || []).filter(([, v]) => PFAD.test(String(v))).map(([k, v]) => [k, ohneVerboten(v)]), e.schluessel ? ["Schalter", e.schluessel] : null,
     ...(e.motor ? [["Datei", e.motor.datei && e.motor.datei !== "—" ? e.motor.datei : null], ["Funktion im Code", e.motor.funktion ? ohneVerboten(e.motor.funktion) : null], ["Fenster", e.motor.schirm], ["Weg", e.motor.route], ["Komponente", e.motor.komponente]] : []), ["Element", id]]);
   const was = {
-    satz: ablaufSatz(Q, m) || e.satz || (e.motor && fensterWort(e.motor.schirm) ? `Ein Teil des Fensters „${fensterWort(e.motor.schirm)}“ der App.` : NICHT_GELESEN),
+    satz: ablaufSatz(Q, m) || e.satz || (m && m[1] === "prof" && Q.profilRegelkreise && Q.profilRegelkreise[m[2]] ? Q.profilRegelkreise[m[2]].rolle : "") || (e.motor && fensterWort(e.motor.schirm) ? `Ein Teil des Fensters „${fensterWort(e.motor.schirm)}“ der App.` : NICHT_GELESEN),
     schutz: lohn ? LOHN_SATZ : null, stand: e.nurRegister ? "Gebaut und in der App" : GEBAUT(e.programmiert),
     wer: e.wer || null, heim: e.heim && e.heim !== id ? { text: elementName(e.heim, Q), ziel: e.heim } : null,
     fakten: fakten.map(([k, v]) => [klar(k, Q), klar(v, Q)]),
@@ -358,7 +366,9 @@ function elementFiche(Q, id, nicht, viewer = null) {
   const verbunden = gruppiert(bezug).map((g) => ({ ...g, eintraege: g.eintraege.map((x) => ({ ...x, text: elementName(x.ziel, Q) })) }));
   const ort = e.ort ? id : e.heim || null;
   return {
-    id, art: e.ort ? "ort" : "element", familie: e.gruppe || "Weitere", name, kurz: e.kurz || "", pille: lohn ? "Lohn · nur sichtbar" : null, lohn,
+    id, art: e.ort ? "ort" : "element", familie: e.gruppe || "Weitere", name,
+    // le kurz d'un profil : la phrase de rôle de l'app (PROFIL_REGELKREISE), jamais celle de la maquette
+    kurz: lohn ? LOHN_SATZ_EINSTELLEN : m && m[1] === "prof" && Q.profilRegelkreise && Q.profilRegelkreise[m[2]] ? Q.profilRegelkreise[m[2]].rolle : e.kurz || "", pille: lohn ? "Lohn · nur sichtbar" : null, lohn,
     reiter: {
       was,
       passiert: { abschnitte, verbunden, hinweis: abschnitte.length || verbunden.length ? null : "Für dieses Element ist nichts weiter hinterlegt." },

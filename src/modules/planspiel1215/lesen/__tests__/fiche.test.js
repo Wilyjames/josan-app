@@ -8,6 +8,7 @@ import path from "node:path";
 import KATALOG from "../../../../../docs/ZWILLING-1213/KATALOG-1213.json";
 import MODELLE from "../../../tagesbericht/__tests__/fixtures/ablaeufe-prod-20261207-nach-v1.json";
 import MAQ from "./fixtures/maquette-v23-fiche.json";
+import VERBOTEN from "./fixtures/verboten-1215.json";
 import RELEVE from "../fiche.gen.json";
 import { hatMenge, istUebung, istMessung, satzSaeubern, faktSaeubern, nameSaeubern, NICHT_GELESEN as NG, LOHN_SATZ_EINSTELLEN } from "../ficheSaeubern.js";
 import * as E from "../../../../lib/entscheidungen.js";
@@ -124,6 +125,17 @@ describe("O7 · aucun chiffre ni aucune phrase de l'Übungswelt (demande REPRISE
     const alles = ALLE.eintraege.map((f) => sichtbar(f).join(" | ")).join("\n");
     for (const muster of ["211,5", "69 Std.", "Übungswelt", "erfunden", "rechnet ab · bleibt außen"]) expect(alles, muster).not.toContain(muster);
     for (const f of ALLE.eintraege) if (f.lohn) expect(f.reiter.einstellen.grund, f.id).toBe(LOHN_SATZ_EINSTELLEN);
+  });
+  it("les 75 motifs « maquette ≠ prod » de H1 (audit/verboten-1215.json) et « Übungswelt » / « (erfunden) » : jamais rendus", () => {
+    expect(VERBOTEN.eintraege.length).toBe(75);
+    const muster = [...VERBOTEN.eintraege.map((e) => [e.id, new RegExp(e.muster)]), ["uebungswelt", /Übungswelt/], ["erfunden", /\(erfunden\)/]];
+    const fehler = [];
+    for (const f of ALLE.eintraege) for (const t of sichtbar(f)) for (const [id, re] of muster) if (re.test(t)) fehler.push(`${id} @ ${f.id}: ${t.slice(0, 120)}`);
+    for (const [id, e] of Object.entries(RELEVE.elemente)) for (const t of [e.name, e.kurz, e.satz, ...(e.fakten || []).map((x) => `${x[0]} ${x[1]}`)]) if (t) for (const [mid, re] of muster) if (re.test(t)) fehler.push(`${mid} @ relevé ${id}: ${String(t).slice(0, 120)}`);
+    expect(fehler.slice(0, 12)).toEqual([]);
+    expect(RELEVE.verboten.length).toBe(75);
+    expect(NACH.get("prof.kraftstoff").kurz).toBe(PROFIL_REGELKREISE.kraftstoff.rolle);
+    expect(Object.fromEntries(NACH.get("g3").reiter.was.fakten)["Stand der Messung"]).toBe(NG);
   });
   it("les règles du nettoyage", () => {
     expect(satzSaeubern("Der Leitstand zeigt alles. Übungswelt: 69 Std. fehlen.")).toBe("Der Leitstand zeigt alles.");

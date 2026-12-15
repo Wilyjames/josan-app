@@ -1,6 +1,8 @@
 // Planspiel 1215 · O7 Fiches — relevé figé des éléments de la maquette validée (V23), pour lesen/fiche.js.
 // Usage : git fetch origin reprise/planspiel-maquette-1215 && mkdir -p <dossier> && git archive FETCH_HEAD docs/planspiel-1215 | tar -x -C <dossier>
-//         NODE_PATH=$(npm root -g) node scripts/planspiel-1215/fiche-auszug.cjs <dossier>/docs/planspiel-1215/veroeffentlicht
+//         NODE_PATH=$(npm root -g) node scripts/planspiel-1215/fiche-auszug.cjs <dossier>/docs/planspiel-1215/veroeffentlicht [<verboten-1215.json>]
+//         (le 2e argument : la liste des motifs « maquette ≠ prod » de H1, docs/planspiel-1215/audit/verboten-1215.json sur la branche
+//          maquette ; ses motifs sont retirés du relevé et gardés dans fiche.gen.json#verboten pour la garde à la lecture)
 // Lecture seule : ouvre la page publiée en local (Chromium), lit PL.info / PL.heim / PL.bezug de chaque élément, et le registre
 // element-motor.json. Écrit :
 //   · src/modules/planspiel1215/lesen/fiche.gen.json            (le texte de chaque élément : nom, phrase, faits, technique, liens),
@@ -34,14 +36,16 @@ srv.listen(0, "127.0.0.1", async () => {
     return { el, prof, abl, sig, kat, anzahl: { ids: PL.ids().length, orte: PL.ORT.size, zeilen: PL.kat().length } };
   });
   await b.close(); srv.close();
-  const { elementSaeubern } = await import(path.join(WURZEL, "src/modules/planspiel1215/lesen/ficheSaeubern.js"));
+  const VERB = process.argv[3] ? JSON.parse(fs.readFileSync(path.resolve(process.argv[3]), "utf8")).eintraege.map((e) => e.muster) : [];
+  const { elementSaeubern, verbotenSetzen } = await import(path.join(WURZEL, "src/modules/planspiel1215/lesen/ficheSaeubern.js"));
+  verbotenSetzen(VERB);
   const reg = JSON.parse(fs.readFileSync(path.join(D, "element-motor.json"), "utf8")).elemente;
   const elemente = {};
   for (const id of [...new Set([...Object.keys(aus.el), ...Object.keys(reg)])].sort()) {
     const e = aus.el[id] || null, r = reg[id] || null;
     elemente[id] = e ? { ...elementSaeubern(e), motor: r } : { name: null, satz: "", gruppe: null, fakten: [], technik: [], bezug: [], heim: null, lohn: false, programmiert: true, motor: r, nurRegister: true };
   }
-  fs.writeFileSync(GEN, `${JSON.stringify({ _quelle: "scripts/planspiel-1215/fiche-auszug.cjs — maquette V23 (reprise/planspiel-maquette-1215), relevé PL.info + element-motor.json ; ne pas éditer à la main", anzahl: { ...aus.anzahl, register: Object.keys(reg).length, elemente: Object.keys(elemente).length }, elemente })}\n`);
+  fs.writeFileSync(GEN, `${JSON.stringify({ _quelle: "scripts/planspiel-1215/fiche-auszug.cjs — maquette V23 (reprise/planspiel-maquette-1215), relevé PL.info + element-motor.json ; ne pas éditer à la main", anzahl: { ...aus.anzahl, register: Object.keys(reg).length, elemente: Object.keys(elemente).length }, verboten: VERB, elemente })}\n`);
   fs.writeFileSync(FIX, `${JSON.stringify({ _quelle: "scripts/planspiel-1215/fiche-auszug.cjs — ce que la maquette V23 affiche (contre-calcul)", prof: aus.prof, abl: aus.abl, sig: aus.sig, kat: aus.kat })}\n`);
   console.log("éléments", Object.keys(elemente).length, "dont lieux", aus.anzahl.orte, "· registre", Object.keys(reg).length, "· lignes", aus.anzahl.zeilen);
 });

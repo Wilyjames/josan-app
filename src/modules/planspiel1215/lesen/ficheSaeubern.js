@@ -23,7 +23,15 @@ export function hatMenge(t) {
 }
 export const istUebung = (t) => UEBUNG.test(String(t == null ? "" : t));
 export const istMessung = (t) => MESSWORT.test(String(t == null ? "" : t)) && /\d/.test(String(t == null ? "" : t));
-const gesperrt = (t) => hatMenge(t) || istUebung(t) || istMessung(t);
+// un horodatage de la maquette (« 14.12., 05:30 Uhr ») : c'est l'heure d'une mesure inventée
+const ZEITSTEMPEL = /\b\d{1,2}\.\d{1,2}\.(?:\d{2,4})?,?\s*\d{1,2}:\d{2}|\b\d{1,2}:\d{2}\s*Uhr\b/;
+let VERBOTEN = [];
+/** La liste des motifs « maquette ≠ prod » (docs/planspiel-1215/audit/verboten-1215.json, 75 motifs) : jamais affichés. */
+export function verbotenSetzen(muster) {
+  VERBOTEN = (muster || []).map((m) => { try { return m instanceof RegExp ? m : new RegExp(m); } catch { return null; } }).filter(Boolean);
+}
+export const istVerboten = (t) => { const s = String(t == null ? "" : t); return VERBOTEN.some((re) => re.test(s)); };
+const gesperrt = (t) => hatMenge(t) || istUebung(t) || istMessung(t) || istVerboten(t);
 // les abréviations ne ferment pas une phrase
 const ABK = /\b(Std|Min|Nr|Kap|ca|bzw|usw|z\.\s?B|d\.\s?h|inkl|ggf|evtl|max|min|Mio|Tsd)\./g;
 
@@ -33,12 +41,14 @@ export function satzSaeubern(t) {
   if (!s) return "";
   const geschuetzt = s.replace(ABK, (w) => w.replace(/\./g, "\u2024"));
   const teile = geschuetzt.match(/[^.!?]+(?:[.!?]+|$)/g) || [geschuetzt];
-  return teile.map((x) => x.trim().replace(/\u2024/g, ".")).filter((x) => x && !gesperrt(x)).join(" ").trim();
+  const aus = teile.map((x) => x.trim().replace(/\u2024/g, ".")).filter((x) => x && !gesperrt(x)).join(" ").trim();
+  return istVerboten(aus) ? "" : aus;   // un motif qui court sur plusieurs phrases : toute la phrase part
 }
 /** Un fait [nom, valeur] : la valeur devient « nicht gelesen » si elle compte ou parle de l'Übungswelt. */
 export function faktSaeubern([k, v]) {
   const mess = MESSWORT.test(String(k)) && /\d/.test(String(v == null ? "" : v));   // « wo es hakt : Bahnhof 3 » est une mesure
-  return [nameSaeubern(String(k)), gesperrt(v) || mess ? NICHT_GELESEN : v];
+  const stempel = ZEITSTEMPEL.test(String(v == null ? "" : v));
+  return [nameSaeubern(String(k)), gesperrt(v) || mess || stempel || istVerboten(`${k} ${v}`) ? NICHT_GELESEN : v];
 }
 /** Un fait sur un objet de l'Übungswelt (« Baustelle A (erfunden) ») n'a pas sa place : il est retiré. */
 export const faktBleibt = ([k]) => !istUebung(k);
@@ -55,6 +65,7 @@ export function nameSaeubern(n) {
     .replace(/(^|[\s(:,])[~≈]?\d+(?:[.,]\d+)?(?:\s*(?:%|Std\.))?(?=[\s),:]|$)/g, "$1")
     .replace(/[^\s(),:]*\d[^\s(),:]*/g, "")
     .replace(/[\ue000-\uefff]/g, (w) => platz[w.charCodeAt(0) - 0xe000]);
+  for (const re of VERBOTEN) t = t.replace(new RegExp(re.source, re.flags.includes("g") ? re.flags : `${re.flags}g`), "");
   return t.replace(/\s{2,}/g, " ").replace(/\s+([,:)])/g, "$1").replace(/\(\s*\)/g, "").replace(/\(\s+/g, "(").replace(/\s+:/g, ":").replace(/:\s*,\s*/g, ": ").replace(/,\s*,/g, ",").trim();
 }
 /** Un élément du relevé, nettoyé. Le Lohn garde sa phrase grise. */
@@ -63,11 +74,12 @@ export function elementSaeubern(e) {
   const lohn = !!e.lohn;
   // un nom réduit à son code (« Z23 ») : on le nomme par son fenêtre ; le code reste dans la technique
   let name = nameSaeubern(e.name);
+  if (e.name && !name) name = String(e.name).split(/\s+/)[0];   // « Sakra vor Ort » → « Sakra » : jamais un nom vide
   if (name && /^[A-Z]{1,3}\d{1,3}[a-z]?$/.test(name)) { const f = (e.fakten || []).find(([k]) => k === "Fenster"); name = f && f[1] && !istUebung(f[1]) ? `Assistent im Fenster „${f[1]}“` : "Assistent"; }
   return {
     ...e,
     name,
-    kurz: lohn ? LOHN_SATZ_EINSTELLEN : istUebung(e.kurz) || istMessung(e.kurz) ? "" : nameSaeubern(e.kurz || ""),
+    kurz: lohn ? LOHN_SATZ_EINSTELLEN : istUebung(e.kurz) || istMessung(e.kurz) || istVerboten(e.kurz) ? "" : nameSaeubern(e.kurz || ""),
     satz: satzSaeubern(e.satz),
     fakten: (e.fakten || []).filter(faktBleibt).map(faktSaeubern),
     zustandText: "",
