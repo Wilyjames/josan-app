@@ -335,7 +335,7 @@
     const krone = []; for (let i = 0; i <= 48; i += 1) { const a = (i / 48) * Math.PI * 2; krone.push(Z.V(HUB.x + Math.cos(a) * 2.3, 2.15, HUB.z + Math.sin(a) * 2.3)); }
     hub.add(linie(krone, a4 === "an" ? "zw-gold" : "#C9D2DE", { gestrichelt: a4 !== "an", deckkraft: 0.95 }));
     mk(hub, "uw.kopie");
-    L(G, `<b>Ein Simulator · Anschluss 4</b><br><span class="${a4 === "an" ? "ok" : "grau"}">${a4 === "an" ? "eine Kopie" : "gleiche Kopie: noch nicht programmiert"}</span>`, HUB.x + 2.4, 1.0, HUB.z, { k: "uw.kopie", lod: 3, cls: "t" });
+    L(G, `<b>Ein Simulator · Anschluss 4</b><br><span class="${a4 === "an" ? "ok" : "grau"}">${a4 === "an" ? "eine Kopie" : "gleiche Kopie: noch nicht programmiert"}</span>`, HUB.x - 3.4, 1.0, HUB.z - 2.4, { k: "uw.kopie", lod: 4, cls: "t" });
     // la geste « Und wenn? » sur chaque bande de module : panneau au départ de la voie
     const geste = new (T().Group)(); geste.add(Z.mast(GX - 1.0, 1.3, 1.6, "#8A94A3"));
     const tafel = box(0.9, 0.5, 0.08, "zw-gold", { leucht: farbe("zw-gold"), leuchtStaerke: 0.7 }); tafel.position.set(GX - 1.0, 1.75, 1.3); geste.add(tafel);
