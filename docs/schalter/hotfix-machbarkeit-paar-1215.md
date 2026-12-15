@@ -1,0 +1,41 @@
+# Runbook · Schalter `hotfix:machbarkeit_paar_1215` — eine Person, ein Posten je Zeitfenster; Unterkunft je Nacht; Material je Artikel
+
+15.12.2026, HOTFIX (AUTO-PLAN im Auftrag von DOK; externe Revue „Limites du jumeau“, Punkte 1, 3, 6). **Geliefert AUS** — AUS = heute, aufs Byte.
+
+- Schlüssel: read_from["hotfix:machbarkeit_paar_1215"] = "an". Nur im Browser gelesen (src/lib/zwilling/paar1215.js, `paarAn()`). Keine Migration, kein Eintrag in ETAT-CIBLE.json.
+- Rückweg: Schlüssel auf AUS — sofort das Verhalten von heute; nichts zurückzuspielen.
+
+## Was AN ändert
+
+1. **Eine Person, ein Posten je Zeitfenster.**
+   - „Diese Woche prüfen“ (`einsatzsteuerung/wochePruefen.js`): Machbarkeit prüfte jeden Kasten einzeln; dieselbe Person
+     deckte A und B zur selben Zeit („2 offen · machbar“). Jetzt werden die offenen Posten der Woche zu Zeitfenstern
+     gruppiert — Überschneidung, Nacht über Mitternacht, weniger als 11 Std. Ruhe zwischen zwei Schichten (die Fahrt
+     liegt in dieser Ruhe) — und über die Personen-IDs gemeinsam gekoppelt, über alle Funktionen und Kästen: zuerst die
+     sicheren Personen, dann die „zu bestätigen“. Jede Zeile sagt `zugeteilt` (sicher / zu bestätigen), „schon
+     eingeplant“, und bei Verlust den **Konflikt** mit den anderen Zeitfenstern (Baustelle, Tag, Uhrzeit, Funktion).
+     Kopf: „n Posten fehlen“.
+   - Bedarfsprognose / Abdeckung: eine Person zählt je Tag einmal, über alle Funktionen (gemeinsame Kopplung je Tag);
+     „Warum?“ sagt, wie viele Personen-Tage das betrifft. Der Fehlbetrag wird **Tag für Tag** gezählt
+     (Σ max(0, Bedarf je Tag − Kapazität je Tag), nicht Wochensumme gegen Wochensumme: Mo 3 SA, Di 1 SA, 2 SA frei →
+     1 fehlt, heute 0); jede Zeile trägt `jeTag: [{ iso, bedarf, kapazitaet }]`. Die Leser erben das über `defizit`:
+     Vorausblick („Alle Wochen sind gedeckt“), Abdeckungs-Karte (auch der sichere Fehlbetrag, Tag für Tag),
+     Assistent, Prognose/Ist, Simulator, O2 (über `luecken`/`fehlt` von „Diese Woche prüfen“).
+2. **Unterkunft je Nacht** (`machbarkeit.js`, Zeile Unterkunft): gebuchte Entscheidungen je Nacht (eine je Person, Tage
+   `von`–`bis`), Belegte, Betten gegen die angefragten Personen, fehlende Nächte, An- und Abreise. 1 von 5 Nächten
+   gebucht → Lücke, 4 Nächte offen (heute: „Unterkunft gebucht“). Alle Nächte, aber zu wenig Betten → zu bestätigen.
+3. **Material je Artikel und Nacht**: gleiche Artikel werden vor dem Vergleich mit dem freien Bestand zusammengezählt
+   („Funkgerät: 2, Funkgerät: 2“ bei 2 frei → fehlen 2); je Nacht „fehlen n“. Bei der Eingabe nennt die Karte doppelte
+   Zeilen und bietet „Zeilen zusammenführen“ (Mengen addiert) vor dem Prüfen an.
+
+## Was AN NICHT ändert
+
+- Keine Schreibung, kein Plan wird verändert (`schreibt: false`); die Ausschlüsse je Person (abwesend, Nachweis, Schein,
+  anderweitig eingeplant, ArbZG gegen den bestehenden Plan) bleiben dieselben.
+- Revue-Punkte 2, 4, 5 (neue Baustelle mit unteilbarem Team, Stunden je Signal, Historien-Ausrichtung) sind nicht Teil dieses Schlüssels.
+
+## Bänke
+
+- src/__tests__/machbarkeit-paar-1215/paar.test.jsx (25 Tests; auf 7596edb5c0 mit nur den neuen Dateien: 14 rot, 11 grün — rot sind alle AN-Fälle, grün die AUS-Pins und reinen Funktionen).
+- src/lib/zwilling/__tests__/creneau-commun-1215.test.js (Bank von AUTO-LN, Assertionen unverändert; hier nur der Schlüssel gesetzt): auf 7596edb5c0 3 von 3 rot, danach grün. Ohne Schlüssel bleibt sie rot — AUS ist heute.
+- UTC und Europe/Berlin. Aufnahmen: docs/captures/machbarkeit-paar-1215/ (Diese Woche prüfen, Machbarkeit, Abdeckung, Vorausblick; AUS/AN, 390/1440, hell/dunkel).
