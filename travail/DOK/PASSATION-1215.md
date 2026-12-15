@@ -21,7 +21,10 @@ Le dossier complet est `travail/DOK/REPRISE-COORDINATION-1215.md` (règles, éta
 - Paie de référence : prod md5 f967c8e801d148708ddd17603f71d7be (40 lignes) ; staging 988ef55748b3807d45e0c23e0e834bbb (14 lignes).
 
 ## 3. POINT D'ARRÊT — à reprendre dans cet ordre
-1. **Machbarkeit** (revue ChatGPT points 1, 3, 6 + erreur jour/semaine) : `dok/machbarkeit-1215` @`9c9396ede7` (POUSSÉE) = `0e676f35de` + AUTO-PLAN `4a4e74418b`, clé `hotfix:machbarkeit_paar_1215`.
+1. **Machbarkeit** (revue ChatGPT points 1, 3, 6 + erreur jour/semaine) : `dok/machbarkeit-1215` @`d9fc6c4134` (POUSSÉE, avance rapide à 02:17Z) = `9c9396ede7` (`0e676f35de` + AUTO-PLAN `4a4e74418b`) + AUTO-PLAN `d9fc6c4134`, même clé `hotfix:machbarkeit_paar_1215`.
+   - `d9fc6c4134` ajoute, sous la clé : le motif Matériel « 4 gebraucht, 2 frei — 2 fehlen (je Nacht) » et le singulier (« 1 Person ohne Rückmeldung… », « 1 Schichttag ohne Person »).
+   - Le « fond coupé » de la carte n'était pas un défaut de l'app mais de la capture.
+   - AUTO-PLAN : banc machbarkeit-paar-1215 30/30, delta 263 fichiers 4214 verts, 0 rouge, en UTC et en Berlin ; build OK ; captures docs/captures/machbarkeit-paar-1215-b/ (32). DOK n'a pas relu ces 32 captures : relis-les en clair et en sombre avant la clé.
    - Les bancs de DOK étaient en cours en UTC (pas finis). REFAIS-LES en UTC et en Berlin, en parallèle (deux processus) : `travail/DOK/outils/poses-1215/bancs-mp.sh` (adapter le chemin du worktree).
    - Pose : `travail/DOK/outils/poses-1215/pose-mp.sh`, déjà écrit. Il fait staging → prod → clé. La carte avant est la dernière `carte-prod-zpkey*plus5.json`.
    - Captures AUTO-PLAN déjà relues OK : Woche AN, Machbarkeit AN/AUS, Abdeckung 390 sombre.
