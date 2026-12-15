@@ -157,7 +157,7 @@ ${!punkt && kapitel(i) ? `<p class="zs-klein">${esc(kapitel(i))}</p>` : ""}`;
   }
   function anwenden(kamera) {
     const top = S.stapel[S.stapel.length - 1]; S.sel = top ? top.id : null;
-    if (S.sel) { if (S.modus === "3d") { Z.innen(S.sel); if (kamera && Z.wo(S.sel)) { const p = Z.wo(S.sel), ka = +((info(S.sel) || {}).kameraAbstand) || 0; Z.zoom(3, Z.V(p.x, 0, p.z), Math.max(ka, p.y > 8 ? 30 : 20)); } } }   // info().kameraAbstand = distance minimale (ex. la tour)
+    if (S.sel) { if (S.modus === "3d") { Z.innen(S.sel); const ka = +((info(S.sel) || {}).kameraAbstand) || 0; if (kamera && Z.innenRahmen(ka)) { /* caméra devant la vie intérieure */ } else if (kamera && Z.wo(S.sel)) { const p = Z.wo(S.sel), ka = +((info(S.sel) || {}).kameraAbstand) || 0; Z.zoom(3, Z.V(p.x, 0, p.z), Math.max(ka, p.y > 8 ? 30 : 20)); } } }   // info().kameraAbstand = distance minimale (ex. la tour)
     else Z.innen(null);
     fokusNeu(); karteZeigen(); teilNeu();
   }

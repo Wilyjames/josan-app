@@ -45,6 +45,9 @@ window.PlanspielAdapter = (() => {
       return { ...z, domaene: z.d, modul: z.m, schirm: z.b, eintrag: z.e, ausloeser: z.a, heute: z.h, profile: z.v || [], art: z.art, eigen: !!z.eig }; },
     // Profils lus dans le code (src/lib/roles.js · DROLE_LABEL), écrits comme le registre les écrit dans « rollen ».
     profilName: (pid) => PROFIL[pid] || null,
+    // Poids d'un profil (kette.js#profilSollAusGesamt : soll_h, ist_h, verlust_h, gewicht…) : lu dans daten.json « gewichte »
+    // quand zahlen.mjs l'écrit ; sinon null (= « nicht gelesen »). L'adaptateur ne le calcule pas.
+    gewicht: (pid) => (D && D.gewichte && D.gewichte[pid]) || null,
     // « Kein Zugriff » (§F) — règle simple, lue dans le champ « rollen » du registre (demain : les droits réels de l'app) :
     //  1. pas de rollen, ou « nach den Rechten der App » → ouvert (la maquette ne sait pas mieux) ;
     //  2. Geschäftsführung et Administrator ouvrent tout (sauf la paie, toujours sans lien, réglée avant) ;

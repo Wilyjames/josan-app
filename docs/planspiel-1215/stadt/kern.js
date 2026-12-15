@@ -325,6 +325,13 @@ window.ZS = (() => {
   // caméra : les 4 vitesses (ch. 12) = 4 crans : 1 Unternehmen · Monat (toute la ville), 2 Projekt · Woche (une ligne),
   // 3 Profil · Tag (un bâtiment), 4 Schicht · Stunde (un convoi). `abstand` force une distance (premier clic : ≈ 20).
   const ABSTAND = { 1: 128, 2: 66, 3: 34, 4: 15 };
+  // cadre la caméra DEVANT la vie intérieure (boîte de innenGruppe) : vue de face (+z), un peu en hauteur
+  function innenRahmen(minAbstand = 0) {
+    const box = innenGruppe && innenGruppe.userData.box; if (!box || !camera) return false;
+    const c = box.getCenter(new (T().Vector3)()), g = box.getSize(new (T().Vector3)());
+    const d = Math.max(minAbstand, 1.5 * Math.max(g.x, g.y * 1.3, g.z * 0.8) / (2 * Math.tan((camera.fov * Math.PI) / 360)), 12);
+    fliegen(c.clone().add(new (T().Vector3)(0, d * 0.35, d * 0.94)), c); return true;
+  }
   function zoom(stufe, punkt, abstand) {
     if (!camera) return;
     const ziel = punkt ? punkt.clone() : new (T().Vector3)(50, 0, 30); ziel.y = 0;
@@ -397,7 +404,10 @@ window.ZS = (() => {
     let gebaut = false;
     for (const s of SCHICHTEN) if (s.innen) { try { const vor = innenGruppe.children.length; s.innen(id, innenGruppe, CTX); if (innenGruppe.children.length > vor) gebaut = true; } catch (e) { console.error("innen", s.name, e); } }
     const p = wo(id);
+    let box = null;
+    if (gebaut) { innenGruppe.updateMatrixWorld(true); box = new (T().Box3)().setFromObject(innenGruppe); if (box.isEmpty()) box = null; }
     if (p) { const r = ring(p.x, p.z, 2.2, "gold"); r.position.y = 0.09; innenGruppe.add(r); }   // l'anneau doré : « ouvert »
+    innenGruppe.userData.box = box;
     innenGruppe.traverse((x) => { x.userData.immer = true; });
     return gebaut;
   }
@@ -421,5 +431,5 @@ window.ZS = (() => {
   return { STAT, plaetzeSammeln, polylinie, ansicht, ebene, kamera, esc, ruhig, farbe, FARBE, schicht, platz, wo, szenario, tick, SCHICHTEN, SZENARIEN, OBJ, PLATZ,
     mat, linienMat, kennung, haus, boden, gleis, ring, bogen, lichter, zug, label, kugel, mast, baum, kran, blitz, karte, hand,
     aufbauen, fokus, fokusAus, zoom, effekte, pick: (fn) => { onPick = fn; }, menu: (fn) => { onMenu = fn; },
-    ebenen, ebeneAus, thema, innen, geist, fliegen, kameraJetzt, blick, BLICK, gebaut: () => !!root, hover: (fn) => { onHover = fn; }, fps: (fn) => { onFps = fn; }, gedrosselt: () => gedrosselt, webgl: () => { try { const c = document.createElement("canvas"); return !!(window.WebGLRenderingContext && (c.getContext("webgl") || c.getContext("experimental-webgl"))); } catch { return false; } }, stufe: () => lodStufe, V: (x, y, z) => new (T().Vector3)(x, y, z) };
+    ebenen, ebeneAus, thema, innen, innenRahmen, geist, fliegen, kameraJetzt, blick, BLICK, gebaut: () => !!root, hover: (fn) => { onHover = fn; }, fps: (fn) => { onFps = fn; }, gedrosselt: () => gedrosselt, webgl: () => { try { const c = document.createElement("canvas"); return !!(window.WebGLRenderingContext && (c.getContext("webgl") || c.getContext("experimental-webgl"))); } catch { return false; } }, stufe: () => lodStufe, V: (x, y, z) => new (T().Vector3)(x, y, z) };
 })();
