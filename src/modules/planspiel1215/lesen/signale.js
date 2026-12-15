@@ -62,6 +62,8 @@ export const EREIGNIS_ALT = Object.freeze({
   sperrpause: Object.freeze(["einsatzleiter", "projektmanager", "fahrgemeinschaft", "unterkunft", "lnb"]),
   panne: Object.freeze(["fuhrpark", "einsatzleiter", "fahrgemeinschaft"]),
 });
+/** entscheidungen.js ZWILLING_HEIM (= roles.js LAGE_ANSICHT) : où arrive un fait du catalogue hors du menu. */
+export const LAGE = "lage";
 const NUR_MIT_CONCEPT_RESTE = new Set(["sperrpause", "panne"]);
 /** Le premier test de zwilling_ereignis_profile : ces trois-là gardent la liste d'hier, toujours. */
 const EREIGNIS_IMMER_ALT = new Set(["krankmeldung", "arbeitsunfall", "ausfall"]);
@@ -168,14 +170,24 @@ function signalEintrag(regel, q, profil) {
   let an = null;
   let weg;
   let quelle;
+  let inLage = [];
   const kat = q.verteilungEin ? standZeile(q.stand, anker && anker.id) : undefined;
   if (geschuetzt) {
     weg = "zielschirm";
     quelle = "entscheidungen.js#zustandInhaber (ZWILLING_GESCHUETZT)";
     an = zielschirmProfile(regel, q);
   } else if (kat !== undefined) {
+    // entscheidungenNachKatalog : le droit de la règle, puis l'écran — celui de la règle s'il est au menu, sinon la Lage
+    // (ZWILLING_HEIM) ; sans l'un ni l'autre, le fait ne lui arrive pas.
     const darf = (p) => regelDarf(r, p, q.nurRechtEin, q.rechtOderStandard);
-    const katDarf = kat.some((p) => darf(p) === null) ? null : kat.filter((p) => darf(p));
+    const ort = (p) => {
+      if (!q.ansichtenVon || !q.zielFuer) return null;
+      const a = q.ansichtenVon(p);
+      if (!Array.isArray(a)) return null;
+      return a.includes(q.zielFuer(regel, p)) ? "ziel" : a.includes(LAGE) ? "lage" : "";
+    };
+    const katDarf = kat.some((p) => darf(p) === null || ort(p) === null) ? null : kat.filter((p) => darf(p) && ort(p));
+    if (katDarf) inLage = katDarf.filter((p) => ort(p) === "lage");
     if (q.rueckbauEin) {
       weg = "katalog";
       quelle = `REGEL_ANKER → Katalogzeile ${anker.id} (zwilling_katalog_stand)`;
@@ -206,6 +218,7 @@ function signalEintrag(regel, q, profil) {
     weg,
     an,
     anzahl: Array.isArray(an) ? an.length : null,
+    inLage: Array.isArray(an) ? inLage.filter((p) => an.includes(p)) : null,
     fuerMich,
     satz: geschuetzt ? `${satz} Lohn und Abwesenheit: nur wer den Zielschirm öffnet.` : satz,
     quelle,

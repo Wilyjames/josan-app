@@ -10,11 +10,11 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, it, expect } from "vitest";
-import { lesenSignale, BUERO, GESCHUETZT, EREIGNIS_ALT, START_ZIEL, bueroDerZeile } from "../signale.js";
+import { lesenSignale, BUERO, GESCHUETZT, EREIGNIS_ALT, START_ZIEL, LAGE, bueroDerZeile } from "../signale.js";
 import { REGEL_ANKER, EREIGNIS_ANKER, EREIGNIS_GESCHUETZT } from "../../../zwillingRegler/anker.js";
 import { BUERO_PROFILE, profileDerZeile } from "../../../zwillingRegler/stand.js";
 import { ZWILLING_GESCHUETZT, regelVon, zielFuer } from "../../../../lib/entscheidungen.js";
-import { ansichtenVon, DROLE_LABEL, setRollenSchalter } from "../../../../lib/roles.js";
+import { ansichtenVon, DROLE_LABEL, setRollenSchalter, LAGE_ANSICHT } from "../../../../lib/roles.js";
 import { rechtOderStandard } from "../../../../lib/rechteSpeicher.js";
 import { katalogZeile } from "../../../zwillingRegler/q1Konzept/katalogAuszug.js";
 import profilVerteilung from "../../../tagesbericht/profilVerteilungV2.json";
@@ -53,6 +53,10 @@ describe("① les tables recopiées sont celles de la prod", () => {
     const sql = lies("supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql");
     const m = /zwilling_buero_profile\(\)\s*returns text\[\][^$]*\$\$\s*select array\[([^\]]+)\]/.exec(sql);
     expect(m[1].replace(/\s+/g, "").split(",").map((x) => x.replace(/'/g, ""))).toEqual([...BUERO]);
+  });
+  it("LAGE = ZWILLING_HEIM (entscheidungen.js) = LAGE_ANSICHT (roles.js)", () => {
+    expect(LAGE).toBe(LAGE_ANSICHT);
+    expect(lies("src/lib/entscheidungen.js")).toContain('const ZWILLING_HEIM = "lage";');
   });
   it("GESCHUETZT = ZWILLING_GESCHUETZT (entscheidungen.js)", () => {
     expect([...GESCHUETZT]).toEqual([...ZWILLING_GESCHUETZT]);
@@ -107,7 +111,7 @@ describe("② données inventées", () => {
     verteilungStand: { zeilen: [{ id: REGEL_ANKER.schicht_problem.id, v: ["qm", "mitarbeiter", "unbekannt"] }] },
     regelVon: (r) => regeln[r] || { regel: r, ziel: "plan", text: r },
     zielFuer: (r) => (regeln[r] || { ziel: "plan" }).ziel,
-    ansichtenVon: (p) => ({ chefin: ["plan", "durchfuehrung", "abwesenheiten"], verwaltung: ["abwesenheiten"], einsatzleiter: ["plan"] })[p] || [],
+    ansichtenVon: (p) => ({ chefin: ["plan", "durchfuehrung", "abwesenheiten"], verwaltung: ["abwesenheiten"], einsatzleiter: ["plan"], qm: [LAGE] })[p] || [],
     rechtOderStandard: (recht, p, liste) => (liste || []).includes(p),
     katalogZeile: (id) => (id === EREIGNIS_ANKER.neuer_auftrag ? { id, v: ["cockpit"] } : null),
     profilVerteilung: { ablaeufe: [{ id: "abwesenheit_ersatz", name: "Ersatz" }, { id: "neue_baustelle", name: "Neue Baustelle" }, { id: "ln_anforderung", name: "LN anfordern" }],
@@ -117,6 +121,11 @@ describe("② données inventées", () => {
   it("catalogue : la ligne décide (mitarbeiter et inconnus écartés), Etappe 8 AN", () => {
     const r = lesenSignale(erfunden(), { profil: "qm", heute: "2026-12-15" });
     expect(sig(r, "schicht_problem")).toMatchObject({ weg: "katalog", an: ["qm"], fuerMich: true, satz: "Kommt zu dir." });
+  });
+  it("catalogue : sans l'écran ni la Lage, pas de fait ; avec la Lage seule, il arrive dans la Lage", () => {
+    const ohne = lesenSignale(erfunden({ verteilungStand: { zeilen: [{ id: REGEL_ANKER.schicht_problem.id, v: ["qm", "lohn", "verwaltung"] }] },
+      ansichtenVon: (p) => ({ qm: ["plan"], lohn: [LAGE] })[p] || [] }), {});
+    expect(sig(ohne, "schicht_problem")).toMatchObject({ an: ["lohn", "qm"], inLage: ["lohn"] });
   });
   it("rueckbau AUS : Zielschirm + catalogue, dans l'ordre de la prod", () => {
     const r = lesenSignale(erfunden({ schalter: { ...ALLE_AN, "zwilling:alt_rueckbau_1213": "aus" } }), { profil: "chefin" });
@@ -186,10 +195,15 @@ describe("③ + ④ contre-calcul : vraies fonctions de la prod, puis maquette V
     expect(diff).toEqual([]);
     expect(Object.keys(V23_SIGNALE).sort()).toEqual(signale.map((s) => s.id).sort());
   });
-  it("les 42 du catalogue = la ligne REGEL_ANKER du catalogue 13.12, profils du bureau", () => {
+  it("les 42 du catalogue = la ligne REGEL_ANKER du catalogue 13.12, profils du bureau, chacun avec un écran (le sien ou la Lage)", () => {
     for (const s of signale.filter((x) => x.weg === "katalog")) {
       expect(s.an).toEqual(bueroDerZeile(ZEILE.get(REGEL_ANKER[s.id].id).v));
+      for (const p of s.an) expect(ansichtenVon(p).includes(zielFuer(s.id, p)) || ansichtenVon(p).includes(LAGE)).toBe(true);
     }
+  });
+  it("droits d'écran réels : chaque destinataire de signal ouvre son écran ou sa Lage (roles.js, carte prod)", () => {
+    const ohneSchirm = signale.flatMap((s) => s.an.filter((p) => !ansichtenVon(p).includes(zielFuer(s.id, p)) && !ansichtenVon(p).includes(LAGE)).map((p) => `${s.id}:${p}`));
+    expect(ohneSchirm).toEqual([]);
   });
   it("8 événements du concept + 2 Störungen : mêmes destinataires que la maquette V23", () => {
     expect(ereignisse.filter((e) => e.konzept)).toHaveLength(8);
@@ -210,6 +224,20 @@ describe("③ + ④ contre-calcul : vraies fonctions de la prod, puis maquette V
   });
   it("le lecteur n'écrit jamais « krank » de lui-même (seul le nom officiel de l'Ablauf de la prod le porte)", () => {
     for (const e of r.eintraege) expect(`${e.name} ${e.hinweis || ""} ${e.satz.replace(/„[^“]*“/g, "")}`).not.toMatch(/krank/i);
+  });
+  it("E3 (FOND-V23) : Teamleiter et lohnmonat suivent la clé lohn:teamleiter_lesen (roles.js#tlLohnSicht, après la matrice)", () => {
+    const k = KARTE_PROD.read_from || KARTE_PROD;
+    expect(k["lohn:teamleiter_lesen"]).toBe("an");   // carte prod du 15.12
+    const ziel = ["master", "chefin", "teamleiter", "lohn", "qm"];
+    expect(sig(r, "lohn_ist_abweichung").an).toEqual(ziel);
+    expect(sig(r, "monat_nicht_abschliessbar").an).toEqual(ziel);
+    expect(r.eintraege.filter((e) => e.art === "signal" && e.an.includes("teamleiter"))).toHaveLength(6);
+    setRollenSchalter(() => ({ ...k, "lohn:teamleiter_lesen": "aus" }));
+    try {
+      const aus = lesenSignale(prodQuellen(), { profil: "teamleiter" });
+      expect(sig(aus, "lohn_ist_abweichung").an).toEqual(["master", "chefin", "lohn", "qm"]);
+      expect(aus.stand.signale.fuerMich).toBe(4);
+    } finally { setRollenSchalter(() => k); }
   });
   it("profil einsatzleiter : son compte", () => {
     expect(r.stand.signale.fuerMich).toBe(signale.filter((s) => s.an.includes("einsatzleiter")).length);
