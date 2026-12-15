@@ -96,7 +96,10 @@ const planCss = r("plan/plan.css");
 const eigen = (c) => c.replace(/--tinte\b/g, "--pl-tinte");
 const ohneBody = (c) => c.replace(/(^|\n)\s*(html,\s*body|body)\s*\{[^}]*\}/g, "$1");
 // dans l'app, la ville prend LA police de la maison (design.schrift-einheitlich) : var(--jf) / var(--jf-mono), jamais une pile à la main
-const appSchrift = (c) => c.replace(/font-family:\s*var\(--f\)/g, "font-family:var(--jf)").replace(/font-family:\s*var\(--jf,inherit\)/g, "font-family:var(--jf)").replace(/font-family:\s*ui-monospace[^;}]*/g, "font-family:var(--jf-mono)");
+// et ses tailles sur l'échelle --fs-* (q9-textes-garde-1213 ②) : le palier le plus proche (égalité → le plus grand) ; 100vh suivi de son repli dvh (mobil-a ②)
+const FS = [[9, "3xs"], [10, "xxs"], [11, "xs"], [12, "sm"], [13, "md"], [15, "lg"], [17, "xl"], [19, "2xl"], [22, "3xl"], [26, "4xl"], [30, "5xl"]];
+const fsVar = (rem) => { const px = parseFloat(rem) * 16; let best = FS[0]; for (const f of FS) if (Math.abs(f[0] - px) <= Math.abs(best[0] - px)) best = f; return `var(--fs-${best[1]})`; };
+const appSchrift = (c) => c.replace(/(^|[^\d.])-1px\b/g, "$1-.0625rem").replace(/font-size:\s*clamp\([^;}]*\)/g, "font-size:var(--fs-4xl)").replace(/font-size:\s*(\d*\.?\d+)rem/g, (m, v) => `font-size:${fsVar(v)}`).replace(/font:\s*(\d+)\s+(\d*\.?\d+)rem\/(\S+)\s+var\(--f\)/g, (m, w, v, lh) => `font:${w} ${fsVar(v)}/${lh} var(--jf)`).replace(/height:\s*100vh(?!\s*;\s*height:\s*100dvh)/g, "height:100vh;height:100dvh").replace(/font-family:\s*var\(--f\)/g, "font-family:var(--jf)").replace(/font-family:\s*var\(--jf,inherit\)/g, "font-family:var(--jf)").replace(/font-family:\s*ui-monospace[^;}]*/g, "font-family:var(--jf-mono)");
 const css = appSchrift(praefix(eigen(ohneBody(kopfStil)) + "\n" + eigen(planCss)) + praefix(rahmen(planCss)) + praefix(r("plan/plan-app.css")));
 
 // ---------- 3. les scripts, dans l'ordre de la page ----------
@@ -104,6 +107,8 @@ const schichten = fs.readdirSync(path.join(D, "stadt")).filter((f) => /^schicht-
 const plan = fs.readdirSync(path.join(D, "plan")).filter((f) => /^p[1-9].*\.js$/.test(f)).sort();
 const skripte = ["plan/p0-drei.js", "adapter.js", "stadt/kern.js", ...schichten.map((f) => `stadt/${f}`), ...(da("stadt/motor-echt.gen.js") ? ["stadt/motor-echt.gen.js"] : []), ...plan.map((f) => `plan/${f}`)];
 const gen = {}; for (const [k, f] of [["schluessel", "stadt/schluessel.gen.json"], ["namen", "stadt/namen.gen.json"], ["mitarbeiter", "stadt/mitarbeiter-app.json"], ["signale", "stadt/signale-app.json"]]) gen[k] = da(f) ? JSON.parse(r(f)) : null;
+// la carte des clés de la maquette ne sert pas dans l'app (p1 lit PL_APP.karte) ; les clés interdites en sortent d'abord
+if (gen.schluessel && typeof gen.schluessel === "object") { const V = JSON.parse(r("audit/cles-interdites-1215.json")).schluessel; const weg = (o) => { if (o && typeof o === "object") for (const k of Object.keys(o)) { if (V.includes(k)) delete o[k]; else weg(o[k]); } }; weg(gen.schluessel); }
 const reg = JSON.parse(r("element-motor.json"));
 for (const f of fs.readdirSync(path.join(D, "stadt")).filter((f) => /^motor-.*\.json$/.test(f))) Object.assign(reg.elemente, JSON.parse(r("stadt/" + f)).elemente || {});
 const dateien = { "daten.json": JSON.parse(r("daten.json")), "element-motor.json": reg, "stadt.json": JSON.parse(r("stadt.json")), "zahlen-register.json": JSON.parse(r("zahlen-register.json")), "katalog-1213.json": JSON.parse(r("katalog-1213.json")) };
@@ -122,8 +127,19 @@ out += `  window.PL_DATEI = { ${Object.entries(dateien).map(([k, v]) => `${JSON.
 out += `  window.PL_GEN = ${js(gen)};\n`;
 // la liste des valeurs de la maquette ≠ prod (audit/verboten-1215.json) : dans l'app, toute phrase qui en porte une est retirée
 out += `  window.PL_VERBOTEN = ${js(JSON.parse(r("audit/verboten-1215.json")).eintraege.map((e) => e.muster))};\n`;
-for (const f of skripte) out += `  // ---- ${f}\n  {\n${r(f).replace(/var\(--tinte\b/g, "var(--pl-tinte")}\n  }\n`;
+// dans l'app : les tailles des scripts sur l'échelle --fs-*, et leur mémoire locale sous le préfixe admis « app: » (sammler.js ERLAUBTE_PREFIXE)
+const appSkript = (t) => appSchrift(t).replace(/"planspiel-motor-1215c"/g, '"app:planspiel-1215:motor"').replace(/"planspiel-seite-1215"/g, '"app:planspiel-1215:seite"');
+// H4 ⑤ (garde-ecran) : un « || 0 » / « ?? 0 » de ces scripts n'est jamais un affichage — relu ligne à ligne le 15.12 (géométrie du dessin,
+//  compteurs « (x || 0) + 1 », moteur de l'app recopié) ; la seule ligne d'affichage (p4-blatt, unterZiel) écrit « nicht gemessen ».
+//  Chaque ligne reçoit sa marque « // garde:null-ok <raison> » ; verifier : la marque doit rester un COMMENTAIRE (contrôlé par l'hôte).
+const NULL_OK = (f) => /motor-echt/.test(f) ? "moteur de l'app recopié tel quel : calcul, pas un affichage" : /^stadt\//.test(f) ? "géométrie ou compteur du dessin, pas un affichage" : "compteur ou géométrie du plan, pas un affichage (relu 15.12)";
+const nullOk = (t, f) => t.split("\n").map((z) => (/(\|\||\?\?)\s*0(?![.\dxX])/.test(z) && !/garde:null-ok/.test(z) ? `${z} // garde:null-ok ${NULL_OK(f)}` : z)).join("\n");
+for (const f of skripte) out += `  // ---- ${f}\n  {\n${nullOk(appSkript(r(f)), f).replace(/var\(--tinte\b/g, "var(--pl-tinte")}\n  }\n`;
 out += `}\n`;
+// H4 ② : les clés interdites (audit/cles-interdites-1215.json, copie de VERBOTENE_SCHLUESSEL) ne sont jamais nommées dans l'app
+for (const k of JSON.parse(r("audit/cles-interdites-1215.json")).schluessel) out = out.split(k).join("gesperrter Schalter");
+// « Std. », jamais « h » (H4 ⑤) : « 24 h » d'un texte devient « 24 Std. »
+out = out.replace(/(\d) h(?=[ ).,;'’»"\\])/g, "$1 Std.").replace(/(\d) Std(?=[ ·,;)"\\])/g, "$1 Std.");
 fs.mkdirSync(path.dirname(path.resolve(ziel)), { recursive: true });
 fs.writeFileSync(ziel, out);
 console.log("ok", ziel, `${(out.length / 1e6).toFixed(2)} MB`, "· CSS", `${(css.length / 1e3).toFixed(0)} kB`, "· Skripte", skripte.length);

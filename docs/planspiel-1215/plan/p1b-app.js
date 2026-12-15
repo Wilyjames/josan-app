@@ -113,7 +113,10 @@
     if (P) T.push(dl([["Profil", P.name], ["Kette der Stunde", (P.glieder || []).map((g) => (typeof g === "object" ? g.label || g.name || `Bahnhof ${g.nr}` : `Bahnhof ${g}`)).join(", ") || "keins"], ["Bedingungen", (P.bedingungen || []).map((b) => (typeof b === "object" ? b.label || b.key : b)).join(", ") || "keine"], ["Schritte", Array.isArray(P.schritte) ? P.schritte.length : P.schritte], ["Abläufe", Array.isArray(P.ablaeufe) ? P.ablaeufe.length : P.ablaeufe]]));
     else T.push(leer());
     const dran = A && A.meineSchritte;
-    T.push(`<h4 class="pl-h4">Du bist dran</h4>${dran == null ? leer("Laufende Abläufe: nicht gelesen.") : dran.length ? `<div class="pl-liste">${dran.map((s) => `<button class="pl-z" data-mz="1"><span>${esc(s.titel || s.name)}</span><em>${esc(s.name || "")}${s.nr && s.anzahl ? ` · Schritt ${s.nr} von ${s.anzahl}` : ""}</em></button>`).join("")}</div>` : leer("Im Moment wartet kein Schritt auf dich.")}`);
+    // tes pas réels, lus au serveur comme « Mein Zwilling » (PL_APP.meineSchritte) : même bloc que la maquette ; un clic ramène à Mein Zwilling
+    const datum = (iso) => (/^\d{4}-\d{2}-\d{2}/.test(String(iso || "")) ? `${iso.slice(8, 10)}.${iso.slice(5, 7)}.` : "");
+    T.push(`<section class="pl-dran echt pl-echt"><h4>Deine offenen Schritte · aus der App<em>${Array.isArray(dran) ? dran.length : "?"}</em></h4>${!Array.isArray(dran) ? `<p class="pl-hinweis">Nicht gelesen.</p>` : !dran.length ? `<p class="pl-hinweis">Im Moment wartet kein Schritt auf dich.</p>`
+      : `<div class="pl-liste">${dran.slice(0, 8).map((z) => `<button class="pl-dz" data-mz="1"><i class="zug"></i><span><b>${esc(z.titel || z.name || "Schritt")}</b><span>${esc(z.name || "")}${z.nr ? ` · Schritt ${esc(z.nr)} von ${esc(z.anzahl)}` : ""}${z.frist ? ` · Frist ${esc(datum(z.frist))}` : ""}</span></span></button>`).join("")}${dran.length > 8 ? `<p class="pl-hinweis">Weitere in Mein Zwilling.</p>` : ""}</div>`}</section>`);
     if (a) T.push(quelleZeile(a));
     return ["Mein Platz", "Aus der App", T.join("")];
   }

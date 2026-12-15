@@ -43,7 +43,7 @@
     schloss: '<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',
     netz: '<circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M6.6 7.3l3.9 3.3M17.4 7.3l-3.9 3.3M6.6 16.7l3.9-3.3M17.4 16.7l-3.9-3.3"/>',
     kat: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14.5h18M9 4v16"/>',
-    "ort.fenster": '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8.5h18M6 6.3h.01M8.5 6.3h.01"/>',
+    "ort.fenster": '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8.5H21M6 6.3H6.01M8.5 6.3H8.51"/>',
     "ort.zeit": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
     "ort.umsetzung": '<rect x="2.5" y="7" width="19" height="10" rx="5"/><circle cx="16.5" cy="12" r="3"/>',
     kran: '<path d="M7 21V4M7 4l13 3.2M7 4 3.5 7.5M17 6.5v6M15.4 12.5h3.2M3.5 21h8M7 9l4 4M7 13l4-4"/>',

@@ -151,11 +151,11 @@
     return m;
   }
   function text(c, s, x, y, size, farbe = "#EEF2F7", o = {}) {
-    c.font = `${o.gewicht || 600} ${size}px ${FONT}`; c.fillStyle = farbe; c.textAlign = o.align || "left"; c.textBaseline = o.base || "middle";
+    c.font = `${o.gewicht || 600} ${size / 16}rem ${FONT}`; c.fillStyle = farbe; c.textAlign = o.align || "left"; c.textBaseline = o.base || "middle";
     let t = String(s); if (o.max) { while (c.measureText(t).width > o.max && t.length > 3) t = t.slice(0, -2) + "…"; }
     c.fillText(t, x, y);
   }
-  function passend(c, s, max, size, gewicht = 700) { let z = size; c.font = `${gewicht} ${z}px ${FONT}`; while (c.measureText(s).width > max && z > 8) { z -= 1; c.font = `${gewicht} ${z}px ${FONT}`; } return z; }
+  function passend(c, s, max, size, gewicht = 700) { let z = size; c.font = `${gewicht} ${z / 16}rem ${FONT}`; while (c.measureText(s).width > max && z > 8) { z -= 1; c.font = `${gewicht} ${z / 16}rem ${FONT}`; } return z; }
   const mat = (farbe, o = {}) => ZS.mat(ZS.farbe(farbe), o);
   function kasten(w, h, d, farbe, o = {}) { const m = new (T().Mesh)(new (T().BoxGeometry)(w, h, d), mat(farbe, o)); m.castShadow = !!o.schatten; return m; }
   function strich(pts, farbe, o = {}) {
