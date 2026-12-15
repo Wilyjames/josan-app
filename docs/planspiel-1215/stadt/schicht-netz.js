@@ -72,13 +72,13 @@
   ];
   // Phasen (inventar/7-ebenen-phasen.md C1–C7) : Ort auf dem Boulevard, Stand an | teil | nein
   const PHASEN = [
-    { id: "n1128", d: "28.11.", t: "Netz-Konzept V1", s: "Fünf Bausteine, Register der Signale, Routing, Motor 0–3, Steuerung, Zwilling.", stand: "an", ort: ["h", 0], k: "ablaufNetz.js" },
-    { id: "q3011", d: "30.11.", t: "Entscheidungen Q-A … Q-R", s: "Stufen 2/3 geöffnet, Modelle mit Ketten verschmolzen, wer sieht was (Q-V).", stand: "an", ort: ["h", 11] },
-    { id: "n1201", d: "01.12.", t: "Netz Etappen 4–8", s: "Motor, Stufen, Leitstand, Steuerung, Testmodus, Echtbetrieb, Verlauf.", stand: "an", ort: ["h", 22], k: "netz:motor_1201 · netz:leitstand_1201 · netz:steuerung_1201" },
-    { id: "n1202", d: "02.12.", t: "Netz im Echtbetrieb", s: "Stufe 3 für alle Abläufe, Lohn auf Stufe 1, Cockpit, Schutz-Klassen.", stand: "an", ort: ["h", 33], k: "netz:echt_alles_1202 · netz:schutz_erweitert_1202" },
-    { id: "n1203", d: "03.12.", t: "Lernen, Rejeu, Messung", s: "Das Netz lernt, Rejeu eines Reglers, Messung der Schritte, Was wäre wenn.", stand: "an", ort: ["h", 66], k: "zwilling:lernen_1203 · zwilling:messung_1203 · zwilling:was_waere_1203" },
-    { id: "n1204", d: "04.12.", t: "Lose T/G/S/P", s: "Katalog 1204, Fusion mit den Ketten, Eskalation, Signale einmal, Verteilung, Starter am Server.", stand: "an", ort: ["h", 78], k: "zwilling:eskalation_1204 · netz:antrag_art_1204 · netz:regel_server_1204" },
-    { id: "n0508", d: "05.–08.12.", t: "Mein Zwilling, Profile", s: "Mein digitaler Zwilling, Empfang je Profil, Teile, Verteilung, Ende-Fakten.", stand: "an", ort: ["h", 90], k: "zwilling:mein_zwilling_1205 · netz:profil_empfang_1206 · netz:ende_fakten_1208" },
+    { id: "n1128", d: "28.11.", t: "Netz-Konzept V1", s: "Fünf Bausteine, Register der Signale, Routing, Motor 0–3, Steuerung, Zwilling.", stand: "an", ort: ["l", 38], k: "ablaufNetz.js" },
+    { id: "q3011", d: "30.11.", t: "Entscheidungen Q-A … Q-R", s: "Stufen 2/3 geöffnet, Modelle mit Ketten verschmolzen, wer sieht was (Q-V).", stand: "an", ort: ["l", 32] },
+    { id: "n1201", d: "01.12.", t: "Netz Etappen 4–8", s: "Motor, Stufen, Leitstand, Steuerung, Testmodus, Echtbetrieb, Verlauf.", stand: "an", ort: ["l", 26], k: "netz:motor_1201 · netz:leitstand_1201 · netz:steuerung_1201" },
+    { id: "n1202", d: "02.12.", t: "Netz im Echtbetrieb", s: "Stufe 3 für alle Abläufe, Lohn auf Stufe 1, Cockpit, Schutz-Klassen.", stand: "an", ort: ["l", 20], k: "netz:echt_alles_1202 · netz:schutz_erweitert_1202" },
+    { id: "n1203", d: "03.12.", t: "Lernen, Rejeu, Messung", s: "Das Netz lernt, Rejeu eines Reglers, Messung der Schritte, Was wäre wenn.", stand: "an", ort: ["l", 14], k: "zwilling:lernen_1203 · zwilling:messung_1203 · zwilling:was_waere_1203" },
+    { id: "n1204", d: "04.12.", t: "Lose T/G/S/P", s: "Katalog 1204, Fusion mit den Ketten, Eskalation, Signale einmal, Verteilung, Starter am Server.", stand: "an", ort: ["l", 8], k: "zwilling:eskalation_1204 · netz:antrag_art_1204 · netz:regel_server_1204" },
+    { id: "n0508", d: "05.–08.12.", t: "Mein Zwilling, Profile", s: "Mein digitaler Zwilling, Empfang je Profil, Teile, Verteilung, Ende-Fakten.", stand: "an", ort: ["l", 2], k: "zwilling:mein_zwilling_1205 · netz:profil_empfang_1206 · netz:ende_fakten_1208" },
     { id: "k1213", d: "13.12.", t: "Konzept Zwilling + Auftrag Z1", s: "Das Konzept in 17 Kapiteln und die acht Umsetzungsschritte.", stand: "teil", ort: ["r", 2], k: "zwilling:katalog_verteilung_1213 …" },
     { id: "audit", d: "13.12.", t: "Audits A und B", s: "Audit A: 25 gemacht, 130 teilweise, 48 fehlen (217 Punkte). Audit B: 57 / 87 / 31 (180 Punkte).", stand: "teil", ort: ["r", 65] },
     { id: "q1", d: "13.12.", t: "Q1 · Regelschleife", s: "Gegenprüfung Q1: Regelschleife, 4 fehlende Punkte nachgezogen.", stand: "an", ort: ["f", 101], k: "zwilling:q1_konzept_1213" },
@@ -89,8 +89,8 @@
     { id: "q6", d: "13.12.", t: "Q6 · Kap. 15–17", s: "Wirkung, Netz-Reiter, Simulationsabsicht.", stand: "an", ort: ["f", 76], k: "zwilling:q6_konzept_1213" },
     { id: "p1214", d: "14.12.", t: "Konzept-Reste, Autopilot", s: "Kette im Leitstand, Wirkung vor dem Speichern, LV-Wächter, Autopilot je Bereich (nie Lohn).", stand: "teil", ort: ["f", 69], k: "zwilling:autopilot_1214 · concept:impakt_vor_speichern_1214" },
     { id: "k1215", d: "15.12.", t: "15 Korrekturen", s: "Die 15 Korrekturen des 15.12.: 6 korrigiert, die anderen teilweise, in Arbeit oder offen.", stand: "teil", ort: ["f", 62], k: "hotfix:*_1215" },
-    { id: "planspiel", d: "15.12.", t: "Planspiel", s: "Diese Stadt: Planspiel 0/A/B/C/D, Schalter concept:planspiel_1215.", stand: "teil", ort: ["f", 7], k: "concept:planspiel_1215" },
-    { id: "spaeter", d: "später", t: "Noch nicht gebaut", s: "Ein Simulator für alles, eine Hand, eine Verteiltabelle, Wirkung eines Handgriffs gemessen, Optimieren: im Konzept, nicht programmiert.", stand: "nein", ort: ["l", 34] },
+    { id: "planspiel", d: "15.12.", t: "Planspiel", s: "Diese Stadt: Planspiel 0/A/B/C/D, Schalter concept:planspiel_1215.", stand: "teil", ort: ["f", 9.5], k: "concept:planspiel_1215" },
+    { id: "spaeter", d: "später", t: "Am Horizont: noch nicht gebaut", s: "Ein Simulator für alles, eine Hand, eine Verteiltabelle, Wirkung eines Handgriffs gemessen, Optimieren: im Konzept, nicht programmiert.", stand: "nein", ort: ["h", 78] },
   ];
   const SCHRITT_BEZUG = { 1: ["kat", "rk.hebel"], 2: ["zw.tuerme"], 3: ["g1", "g2", "g3", "g4", "g5", "g6", "g7"], 4: ["prof.chefin", "prof.einsatzleiter", "prof.verwaltung"], 5: [], 6: ["rk.beobachter"], 7: ["sicht.regler"], 8: [] };
   const KORR_TEXT = {
@@ -174,11 +174,18 @@
   function figur(x, y, z, farbe, o = {}) {
     const g = new (T().Group)(); const c = Z.farbe(farbe);
     if (o.gestrichelt) { const l = kanten(0.22, 0.5, 0.22, farbe); l.position.y = 0.25; g.add(l); }
-    else { const k = new (T().Mesh)(new (T().CylinderGeometry)(0.1, 0.13, 0.38, 8), Z.mat(c, { leucht: c.clone().multiplyScalar(o.leucht ?? 0.5), metall: 0.4 })); k.position.y = 0.19; g.add(k);
-      const kopf = new (T().Mesh)(new (T().SphereGeometry)(0.09, 10, 8), k.material); kopf.position.y = 0.47; g.add(kopf); }
+    else { const k = new (T().Mesh)(new (T().CylinderGeometry)(0.06, 0.13, 0.5, 8), Z.mat(c, { leucht: c.clone().multiplyScalar(o.leucht ?? 0.5), metall: 0.4 })); k.position.y = 0.25; g.add(k);
+      if (o.kopf) { const kopf = new (T().Mesh)(new (T().SphereGeometry)(0.1, 10, 8), k.material); kopf.position.y = 0.58; g.add(kopf); } }
     g.position.set(x, y, z); return g;
   }
   const lab = (html, x, y, z, o) => Z.label(html, x, y, z, o);
+  function haus2(x, z, w, d, h, farbe, o = {}) {
+    const g = new (T().Group)(); const c = Z.farbe(o.grau ? "z-nm" : farbe);
+    if (o.gestrichelt) { const k = kanten(w, h, d, o.grau ? "z-nm" : farbe); k.position.set(x, h / 2, z); g.add(k); return g; }
+    const k = new (T().Mesh)(new (T().BoxGeometry)(w, h, d), Z.mat(c.clone().multiplyScalar(o.grau ? 0.45 : 0.32).add(new (T().Color)("#10161E")), { rau: 0.6, metall: 0.25, leucht: c.clone().multiplyScalar(0.05) })); k.position.set(x, h / 2, z); g.add(k);
+    const dach = new (T().Mesh)(new (T().BoxGeometry)(w * 1.03, 0.07, d * 1.03), Z.mat(c.clone().multiplyScalar(0.7), { leucht: c.clone().multiplyScalar(o.grau ? 0.05 : 0.16), metall: 0.3, rau: 0.5 })); dach.position.set(x, h + 0.035, z); g.add(dach);
+    return g;
+  }
   // durchgezogene Linie ohne Strich-Parameter (Z.linienMat gibt dashSize auch an LineBasicMaterial weiter → Warnung)
   const linMat = (farbe, deck = 0.9) => { const m = new (T().LineBasicMaterial)({ color: Z.farbe(farbe), transparent: true, opacity: deck }); m.userData.basis = deck; return m; };
   const linie = (pts, farbe, deck) => new (T().Line)(new (T().BufferGeometry)().setFromPoints(pts), linMat(farbe, deck));
@@ -207,7 +214,7 @@
       ZUEGE.forEach((zg) => Z.platz(`dossier.${zg.abl}`, N.fnX.get(N.abl.get(zg.abl).a.schritte[zg.nr - 1].f), 0.4, N.spurZ.get(zg.abl)));
       Z.platz("esk", 99.5, 1, 46.5); ESK.forEach((e, i) => Z.platz(`esk.${e.n}`, 96.9 + i * 1.75, 0.6 + i * 0.6, 46.5));
       Z.platz("blk", 100, 1.5, 52.5); EBENEN.forEach((e, i) => Z.platz(`blk.${e[0]}`, 100, 0.4 + i * 0.85, 52.5)); GRUENDE.forEach((g, i) => Z.platz(`blk.grund.${g[0]}`, 98.2 + i * 1.2, 2, 53.7));
-      N.ev.forEach((e, i) => Z.platz(`ev.${e.id}`, 13 + i * 10.6, 9.2, 57.4));
+      N.ev.forEach((e, i) => Z.platz(`ev.${e.id}`, 13 + i * 10.6, 8.6, 57.4));
       // Bereiche und Module
       bereichePlan().forEach((b) => { Z.platz(b.id, b.x0 + b.w / 2, 0, 58); b.mods.forEach((m) => Z.platz(`mod.${m.view}`, m.x, 0.8, m.z)); });
       { const ex = bereichePlan().extra; if (ex) Z.platz("mod.konzept73", ex.x, 0.8, 59.15); }
@@ -258,8 +265,9 @@
     const zw = Z.wo("zw.tuerme"), turm = zw ? zw.clone().setY((zw.y || 0) + 14) : new (T().Vector3)(50, 14, 7);
     // Boden des Viertels
     G.add(Z.boden(-1.5, 42.9, 107, 14.6, "#141B24"));
-    add(G, lab("Josan-Netz", 50, 12.2, 49.5, { k: "netz", lod: 1, cls: "gross" }), null);
-    add(G, lab("17 Funktionen · 53 Abläufe · 251 Schritte · 46 Signale · 183 Weichen · 8 Starter", 50, 10.9, 49.5, { k: "netz", lod: 3, cls: "zahl" }), null);
+    const fpZeilen = [...N.gruppe.entries()].map(([g, ids]) => { const f = ids.every((x) => LOHN_ABL.has(x)) ? "z-nm" : farbeGruppe(A, g); return `<span style="color:${istHex(f)}">●</span> ${esc(g)} · ${ids.length}`; });
+    add(G, lab(`Josan-Netz<br><span style="font-size:.6em;letter-spacing:.03em;text-transform:none;color:#AEB8C6;font-weight:600">17 Funktionen · ${N.abl.size} Abläufe · ${[...N.abl.values()].reduce((s2, a) => s2 + a.a.schritte.length, 0)} Schritte<br>${N.sig.size} Signale · ${DR.length} Weichen · ${N.start.length} Starter<br><span style="color:#7CC0FF">● ${N.ev.length} Ereignisse (Kap. 13) schweben darüber</span></span>`, -3.6, 9.5, 44, { k: "netz", lod: 1, cls: "gross" }), null);
+    add(G, lab(`<b>Linien nach Glied / Bedingung</b><br><span style="font-weight:500;font-size:.86em;line-height:1.35;display:inline-grid;grid-template-columns:auto auto;column-gap:.9em;text-align:left">${fpZeilen.map((z) => `<span>${z}</span>`).join("")}</span><br><span style="font-size:.78em;color:#FFB547">Vorschlag, von der Inhaberin zu bestätigen</span>`, -4.2, 0.3, 52.6, { k: "netz.fahrplan", lod: 3, cls: "t" }), null);
 
     // --- Bahnhöfe (Funktionen) ---
     let li = 0;
@@ -272,14 +280,14 @@
       else { const b = box(1.1, 0.08, 12.4, "#222B36", { rau: 0.9 }); b.position.set(x, 0.04, 49.6); gr.add(b); const st = box(0.16, 0.1, 12.4, farbe, { leucht: lohn ? 0.05 : 0.55 }); st.position.set(x, 0.06, 49.6); gr.add(st); }
       // Bahnhofshaus : Höhe = getragene Schritte
       const h = 0.8 + f.schritte * 0.09;
-      const haus = Z.haus(x, 56.6, 2.3, 1.3, h, { farbe, fenster: false, grau: lohn || ohne, gestrichelt: ohne });
+      const haus = haus2(x, 56.6, 2.3, 1.3, h, farbe, { grau: lohn || ohne, gestrichelt: ohne });
       gr.add(haus);
       // Träger des Tages (gold) und Vertretung in der Reihe (grau = in Prod nicht gelesen)
-      if (!lohn) { gr.add(figur(x - 0.55, h + 0.22, 56.35, "zw-gold")); gr.add(figur(x, h + 0.22, 56.75, "z-nm", { leucht: 0.1 })); gr.add(figur(x + 0.5, h + 0.22, 57.1, "z-nm", { leucht: 0.1 })); }
+      if (!lohn) { gr.add(figur(x - 0.55, h + 0.05, 56.35, "zw-gold", { kopf: true })); gr.add(figur(x, h + 0.05, 56.75, "z-nm", { leucht: 0.1 })); gr.add(figur(x + 0.5, h + 0.05, 57.1, "z-nm", { leucht: 0.1 })); }
       else gr.add(schloss(x, h + 0.45, 56.6, 1.1));
       add(G, gr, id, { lohn });
-      const y = h + (li % 2 ? 2.45 : 1.35); li += 1;
-      add(G, lab(zeile(esc(FN_NAME[f.id]), `${f.schritte} Schritte · ${f.ablaeufe.size} Abläufe`), x, y, 57.3, { k: id, lod: 2, cls: lohn ? "lohn" : ohne ? "warn" : "t" }), null);
+      const y = h + (li % 2 ? 3.1 : 1.25); li += 1;
+      add(G, lab(zeile(esc(FN_NAME[f.id]), `${f.schritte} Schritte`), x, y, 57.3, { k: id, lod: 2, cls: lohn ? "lohn" : ohne ? "warn" : "t" }), null);
       if (ohne) add(G, lab("ohne Abteilung", x, 0.4, 58.0 - 0.6, { k: id, lod: 4, cls: "warn" }), null);
       // Weichen (Drähte) : startet grün, meldet blau, beendet rot — Gitter auf dem Bahnsteig-Kopf
       const ws = f.w.s + f.w.m + f.w.b;
@@ -295,19 +303,19 @@
     });
 
     // --- Signaltürme ---
-    const lichtStart = []; let iOhne = 0;
+    const lichtStart = [], masten = []; let iOhne = 0;
     const ohneOderLohn = [];
     N.sig.forEach((s) => {
       const lohn = s.stand === "paie", ohneF = !s.funktion_id && !lohn; const p = sigOrt(s, iOhne); if (!s.funktion_id || lohn) { iOhne += 1; ohneOderLohn.push(s); }
       const hoehe = s.familie === "c2" ? 2.1 : s.familie === "schalter" ? 1.4 : 1.75;
       const zustand = lohn ? "z-nm" : s.stand === "zugeordnet" ? "z-ok" : s.stand === "ohne_aufgabe" ? "z-zb" : "z-eng";
-      const g = new (T().Group)(); g.add(Z.mast(p[0], p[1], hoehe, lohn ? "#6B7480" : "#AEB8C6"));
-      const lamp = Z.kugel(p[0], hoehe + 0.08, p[1], 0.11, zustand, { leuchtStaerke: lohn ? 0.2 : 1.6 }); g.add(lamp);
-      add(G, g, `sig.${s.typ}`, { lohn });
+      masten.push([p[0], p[1], hoehe]);
+      const lamp = Z.kugel(p[0], hoehe + 0.08, p[1], 0.13, zustand, { leuchtStaerke: lohn ? 0.2 : 1.6 });
+      add(G, lamp, `sig.${s.typ}`, { lohn });
       if (!lohn) lichtStart.push(new (T().Vector3)(p[0], hoehe + 0.1, p[1]));
     });
-    // Signale je Funktion: Zahl über dem Turm-Grüppchen
-    N.fn.forEach((f) => { if (f.signale.length) add(G, lab(`${f.signale.length} ${f.signale.length === 1 ? "Signal" : "Signale"}`, N.fnX.get(f.id), 2.75, 43.25, { k: `sig.${f.signale[0]}`, lod: 4, cls: "klein" }), null); });
+    { const im = new (T().InstancedMesh)(new (T().CylinderGeometry)(0.05, 0.06, 1, 6), Z.mat("#AEB8C6", { metall: 0.4 }), masten.length); const m4 = new (T().Matrix4)();
+      masten.forEach(([x, z, h], i) => { m4.makeScale(1, h, 1).setPosition(x, h / 2, z); im.setMatrixAt(i, m4); }); im.instanceMatrix.needsUpdate = true; add(G, im, "sig.licht"); }
     // Licht steigt zum Turm = ein Signal (eine Lampe je Signal mit Funktion)
     if (lichtStart.length) {
       const im = new (T().InstancedMesh)(new (T().SphereGeometry)(0.12, 8, 6), Z.mat(Z.farbe("z-blau"), { leucht: Z.farbe("z-blau"), leuchtStaerke: 2.2 }), lichtStart.length);
@@ -317,7 +325,7 @@
     }
 
     // --- Stellwerk (West) : Signale ohne Funktion, Lohn-Signale, 8 Starter auf ihren Spuren ---
-    add(G, lab(zeile("Stellwerk", "8 Starter · 4 Signale ohne Funktion · 4 Lohn (nur Name)"), 2.6, 4.1, 43.4, { k: "start.1", lod: 2, cls: "t" }), null);
+    add(G, lab(zeile("Starter des Servers", "8 Hebel · 4 Signale ohne Funktion · 4 Lohn"), 3.0, 0.2, 41.9, { k: "start.1", lod: 3, cls: "t" }), null);
     N.start.forEach((s) => {
       const x = starterX(s), z = N.spurZ.get(s.ablauf) ?? 50, beendet = s.wirkung === "beendet";
       const g = new (T().Group)();
@@ -331,6 +339,7 @@
     });
 
     // --- Linien (Abläufe) ---
+    const spurPunkte = [], spurFarben = [];
     N.abl.forEach((a) => {
       const z = N.spurZ.get(a.id), id = `abl.${a.id}`, lohn = LOHN_ABL.has(a.id);
       const farbe = lohn ? "z-nm" : a.farbe; const c = Z.farbe(farbe);
@@ -338,7 +347,7 @@
       const g = new (T().Group)();
       // Spur am Boden (dünn)
       const minX = Math.min(...xs), maxX = Math.max(...xs);
-      const boden = linie([new (T().Vector3)(minX, 0.13, z), new (T().Vector3)(maxX, 0.13, z)], farbe, 0.35); g.add(boden);
+      spurPunkte.push(minX, 0.13, z, maxX, 0.13, z); const cc = c.clone().multiplyScalar(0.5); spurFarben.push(cc.r, cc.g, cc.b, cc.r, cc.g, cc.b);
       // Bögen von Halt zu Halt
       const pts = []; for (let i = 1; i < xs.length; i += 1) bogenPunkte(xs[i - 1], xs[i], z, pts);
       if (pts.length > 1) {
@@ -354,10 +363,9 @@
       if (!a.draehteRein.some((d) => DR.find((q) => q[0] === d && q[3] === "s")) && !a.starter.length) { const hd = Z.hand(xs[0] - 0.9, 0.05, z, { gestrichelt: true }); hd.scale.setScalar(0.45); g.add(hd); }
       add(G, g, id, { lohn });
     });
-    // Fahrplan-Tafel (Gruppen = Rattachement, Vorschlag)
-    const zeilen = [...N.gruppe.entries()].map(([g, ids]) => { const f = LOHN_ABL.has(ids[0]) && ids.every((x) => LOHN_ABL.has(x)) ? "z-nm" : farbeGruppe(A, g); return `<span style="color:${istHex(f)}">●</span> ${esc(g)} · ${ids.length}`; });
-    add(G, lab(`<b>Linien nach Glied / Bedingung</b><br><span style="font-weight:500;font-size:.82em;line-height:1.35;display:inline-block;text-align:left">${zeilen.join("<br>")}</span><br><span style="font-size:.75em;opacity:.8">Vorschlag, von der Inhaberin zu bestätigen</span>`, -3.2, 3.4, 50.5, { k: "netz.fahrplan", lod: 3, cls: "pill" }), null);
 
+    { const geo = new (T().BufferGeometry)(); geo.setAttribute("position", new (T().Float32BufferAttribute)(spurPunkte, 3)); geo.setAttribute("color", new (T().Float32BufferAttribute)(spurFarben, 3));
+      const m = new (T().LineBasicMaterial)({ vertexColors: true, transparent: true, opacity: 0.8 }); m.userData.basis = 0.8; add(G, new (T().LineSegments)(geo, m), "netz.fahrplan"); }
     // --- Züge = Vorgänge (Übungswelt, erfunden) ---
     ZUEGE.forEach((zg, i) => {
       const a = N.abl.get(zg.abl); if (!a) return; const z = N.spurZ.get(zg.abl);
@@ -386,19 +394,19 @@
     EBENEN.forEach((e, i) => {
       const s = box(5.2 - i * 0.35, 0.68, 2.0 - i * 0.12, i === 4 ? "zw-gold" : "#3A4554", { leucht: i === 4 ? 0.2 : 0.06 }); s.position.set(100, 0.36 + i * 0.85, 52.5); add(G, s, `blk.${e[0]}`);
       add(G, lab(e[1], 103.3 - i * 0.18, 0.4 + i * 0.85, 52.5, { k: `blk.${e[0]}`, lod: 5, cls: "klein" }), null);
-      GRUENDE.forEach((gr, k) => { const l = Z.kugel(98.25 + k * 1.15 - 0 + i * 0.0, 0.4 + i * 0.85, 53.55 - i * 0.06, 0.12, gr[2], { leuchtStaerke: 1.1 }); add(G, l, `blk.grund.${gr[0]}`); });
+      GRUENDE.forEach((gr, k) => { const l = Z.kugel(98.25 + k * 1.15 - 0 + i * 0.0, 0.4 + i * 0.85, 53.55 - i * 0.06, 0.12, `z-${gr[2]}`, { leuchtStaerke: 1.1 }); add(G, l, `blk.grund.${gr[0]}`); });
     });
     GRUENDE.forEach((gr, k) => add(G, lab(gr[1], 98.25 + k * 1.15, -0.15, 54.25, { k: `blk.grund.${gr[0]}`, lod: 5, cls: gr[2] === "zb" ? "warn" : "rot" }), null));
 
     // --- Die 8 Ereignisse (Konzept Kap. 13) über dem Netz ---
     N.ev.forEach((e, i) => {
       const x = 13 + i * 10.6, g = new (T().Group)();
-      const k = Z.kugel(x, 9.2, 57.4, 0.38, e.alarm ? "z-eng" : "z-blau", { leuchtStaerke: 1.4 }); g.add(k);
-      const ring = new (T().Mesh)(new (T().TorusGeometry)(0.62, 0.035, 6, 28), Z.mat(Z.farbe("z-blau"), { leucht: Z.farbe("z-blau"), deckkraft: 0.6 })); ring.position.set(x, 9.2, 57.4); g.add(ring);
+      const k = Z.kugel(x, 8.6, 57.4, 0.34, e.alarm ? "z-eng" : "z-blau", { leuchtStaerke: 1.4 }); g.add(k);
+      const ring = new (T().Mesh)(new (T().TorusGeometry)(0.55, 0.035, 6, 28), Z.mat(Z.farbe("z-blau"), { leucht: Z.farbe("z-blau"), deckkraft: 0.6 })); ring.position.set(x, 8.6, 57.4); g.add(ring);
       Z.tick((dt, t) => { const s = 1 + 0.15 * Math.sin(t * 2 + i); ring.scale.set(s, s, s); });
-      const faden = new (T().Line)(new (T().BufferGeometry)().setFromPoints([new (T().Vector3)(x, 8.8, 57.4), new (T().Vector3)(x, 5.6, 57.4)]), Z.linienMat(Z.farbe("z-blau"), { gestrichelt: true, deckkraft: 0.5 })); faden.computeLineDistances(); g.add(faden);
+      const faden = new (T().Line)(new (T().BufferGeometry)().setFromPoints([new (T().Vector3)(x, 8.25, 57.4), new (T().Vector3)(x, 6.2, 57.4)]), Z.linienMat(Z.farbe("z-blau"), { gestrichelt: true, deckkraft: 0.5 })); faden.computeLineDistances(); g.add(faden);
       add(G, g, `ev.${e.id}`);
-      add(G, lab(zeile(`${i + 1} · ${umbruch(e.t, 18)}`, `${e.an.length} Profile zugleich`), x, 10.5, 57.4, { k: `ev.${e.id}`, lod: 3, cls: e.alarm ? "rot" : "blau" }), null);
+      add(G, lab(zeile(`${i + 1} · ${umbruch(e.t, 18)}`, `${e.an.length} Profile zugleich`), x + 0.6, 9.85, 57.4, { k: `ev.${e.id}`, lod: 3, cls: e.alarm ? "rot" : "blau" }), null);
     });
 
     // --- Abhängigkeiten (nur in der Ansicht „Abhängigkeiten“) ---
@@ -420,7 +428,7 @@
   // ======================================================================
   function bereicheBauen(A, G) {
     const plan = bereichePlan();
-    add(G, lab("Bereiche<br>72 Module", -3.4, 1.2, 61, { k: "ber.1", lod: 1, cls: "gross" }), null);
+    add(G, lab("Bereiche<br>72 Module", -4.6, 0.4, 63.4, { k: "ber.1", lod: 1, cls: "gross" }), null);
     plan.forEach((b, bi) => {
       const farbe = BER_FARBE[b.name] || "z-nm";
       const boden = Z.boden(b.x0 - 0.3, 57.95, b.w + 0.6, 6.1, "#1A222C"); add(G, boden, b.id);
@@ -429,9 +437,9 @@
       add(G, lab(zeile(umbruch(b.name, 16), `${b.mods.length} ${b.mods.length === 1 ? "Modul" : "Module"}`), b.x0 + b.w / 2, 0.15, 64.75, { k: b.id, lod: 2, cls: "t" }), null);
       b.mods.forEach((p, k) => {
         const m = N.mod.get(p.view); const lohn = m.schutz === "lohn"; const id = m.id;
-        const nVerh = m.verh.length; const h = 1.1 + nVerh * 0.32 + (m.ohneBand ? 0.3 : 0);
+        const nVerh = m.verh.length; const h = 0.75 + nVerh * 0.32;
         const g = new (T().Group)();
-        const haus = Z.haus(p.x, p.z, p.w, 1.5, h, { farbe: lohn ? "z-nm" : farbe, grau: lohn, fenster: false, deckkraft: undefined });
+        const haus = haus2(p.x, p.z, p.w, 1.5, h, farbe, { grau: lohn });
         g.add(haus);
         // Zwilling-Band am Fuß : gold = Satz „fait“ ; gestrichelt = „geplant“ ; kein Band = Zwilling-Ansichten
         if (!m.ohneBand) {
@@ -485,7 +493,7 @@
     const lampIm = new (T().InstancedMesh)(new (T().SphereGeometry)(0.13, 8, 6), Z.mat("#FFF1D0", { leucht: "#FFE3A3", leuchtStaerke: 1.6 }), orte.length);
     const m4 = new (T().Matrix4)(); orte.forEach(([x, z], i) => { const ox = x < 0 ? -1.0 : x > 100 ? 1.0 : 0, oz = z < 0 ? -1.0 : z > 66 ? 1.0 : 0; m4.makeTranslation(x + ox, 0.8, z + oz); mastIm.setMatrixAt(i, m4); m4.makeTranslation(x + ox, 1.65, z + oz); lampIm.setMatrixAt(i, m4); });
     bg.add(mastIm, lampIm); add(G, bg, "boulevard");
-    add(G, lab("Boulevard der Phasen", -6, 3.2, 72.2, { k: "boulevard", lod: 1, cls: "gross" }), null);
+    add(G, lab("Boulevard der Phasen ↑", -13, 0.3, 44.5, { k: "boulevard", lod: 2, cls: "gross" }), null);
 
     // Phasen-Bornen
     PHASEN.forEach((p, i) => {
@@ -496,8 +504,9 @@
       else { const s = new (T().Mesh)(new (T().CylinderGeometry)(0.32, 0.42, 1.8, 10), Z.mat(Z.farbe(farbe).clone().multiplyScalar(0.7), { metall: 0.4, leucht: Z.farbe(farbe).clone().multiplyScalar(0.25) })); s.position.set(x, 0.9, z); g.add(s);
         g.add(Z.kugel(x, 1.95, z, 0.2, farbe, { leuchtStaerke: p.stand === "an" ? 1.6 : 1.0 })); }
       add(G, g, id);
-      const ly = p.ort[0] === "r" ? 2.6 : (i % 2 ? 4.4 : 2.5);
-      add(G, lab(zeile(`${esc(p.d)}<br>${umbruch(p.t, 18)}`, p.stand === "an" ? "gebaut" : p.stand === "teil" ? "teilweise" : "nicht programmiert"), x, ly, z, { k: id, lod: 2, cls: p.stand === "nein" ? "grau" : p.stand === "teil" ? "warn" : "t" }), null);
+      const ly = p.ort[0] === "r" ? 2.6 : p.ort[0] === "l" ? 1.2 : p.ort[0] === "h" ? 0.4 : (i % 2 ? 4.4 : 2.5);
+      const lx = p.ort[0] === "l" ? x - 7 : x, lz = p.ort[0] === "h" ? z - 2.6 : z;
+      add(G, lab(zeile(`${esc(p.d)} ${p.ort[0] === "l" ? umbruch(p.t, 34) : "<br>" + umbruch(p.t, 18)}`, p.stand === "an" ? "gebaut" : p.stand === "teil" ? "teilweise" : "nicht programmiert"), lx, ly, lz, { k: id, lod: 2, cls: p.stand === "nein" ? "grau" : p.stand === "teil" ? "warn" : "t" }), null);
     });
     // 8 Umsetzungsschritte (rechte Seite)
     const schritte = (A.stadt() && A.stadt().konzept.schritte) || [];
@@ -673,7 +682,7 @@
         fakten: fakt(["Schritte", weg], ["Drähte hinein", String(a.draehteRein.length)], a.folge.length && ["Danach", a.folge.map(kurzAbl).join(", ")], ["Rattachement", `${a.gruppe} → ${a.ziel.join(", ")} (Vorschlag)`]),
         register: lohn ? undefined : ABL_REG, datei: "src/lib/zwilling/katalogModelle-1204.gen.json", funktion: "Vorlage · simuliereSignal (ablaufNetz.js)" };
     }
-    if (p === "sig" && rest === "licht") return { name: "Signale steigen zum Zwilling", art: "Signal-Licht", gruppe: "Signale", satz: "Jedes Licht ist ein Signal: es steigt vom Signalturm zur Zwillingsturm-Spitze, wo der Kompass es einordnet. Lohn-Signale steigen nicht (nur Name).", fakten: [["Signale mit Licht", String([...N.sig.values()].filter((s) => s.stand !== "paie").length)]] };
+    if (p === "sig" && rest === "licht") return { name: "46 Signaltürme und ihr Licht", art: "Signal-Licht", gruppe: "Signale", satz: "46 Signaltürme stehen hinter den Bahnhöfen ihrer Funktion. Jedes Licht ist ein Signal: es steigt vom Turm zur Spitze des Zwillings, wo der Kompass es einordnet. Lohn-Signale steigen nicht (nur Name).", fakten: [["Signale mit Licht", String([...N.sig.values()].filter((s) => s.stand !== "paie").length)]] };
     if (p === "sig" && N.sig.has(rest)) {
       const s = N.sig.get(rest), lohn = s.stand === "paie"; const startet = [...N.abl.values()].filter((a) => a.regel.includes(rest)).map((a) => kurzAbl(a.id));
       const stand = { zugeordnet: "einer Funktion und Aufgabe zugeordnet", ohne_aufgabe: "Funktion ohne Aufgabe", ohne_funktion: "ohne Funktion", paie: "Lohn: nur ein Name, nie geroutet" }[s.stand];

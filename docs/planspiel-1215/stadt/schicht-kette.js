@@ -57,7 +57,7 @@
   const K_X0 = 15, K_X1 = 99;
 
   // ---------- Profilviertel : Lage der Stellwerke ----------
-  const ZA = 34.6, ZB = 39.6;
+  const ZA = 34.6, ZB = 39.0;
   const PROF_POS = { mitarbeiter: [2.2, ZA], sakra: [8, ZA], einsatzleiter: [15, ZA], verwaltung: [22, ZA], qm: [27, ZA], fuhrpark: [32, ZA], fahrgemeinschaft: [37, ZA], unterkunft: [42, ZA], material: [47, ZA], kraftstoff: [52, ZA], master: [57, ZA], lnb: [66, ZA], lohn: [76, ZA], statistiker: [86, ZA], projektmanager: [94, ZA], chefin: [22, ZB], teamleiter: [34, ZB], cockpit: [48, ZB] };
   const BED_ORDER = ["person_regel", "einweisung", "fahrzeug", "fahrt", "unterkunft", "material", "kraftstoff", "system"];
   const BED_X = (i) => 26 + i * 3.6, BED_Z = 27.9;
@@ -85,7 +85,7 @@
   const profBed = (p) => { const v = PROF()[p]; return v && v.bedingung ? `bed.${BED_KEY[v.bedingung]}` : null; };
   const RATT = { "1 Beauftragt": ["g1"], "2–3 Geplant / Bestätigt": ["g2", "g3"], "4 Durchgeführt": ["g4"], "5 Nachgewiesen": ["g5"], "6 Freigegeben": ["g6"], "7 Bilanz": ["g7"], "Person in Regel": ["bed.person_regel"], Eingewiesen: ["bed.einweisung"], "Fahrzeug & Fahrer": ["bed.fahrzeug"], Unterkunft: ["bed.unterkunft"], Material: ["bed.material"], Kraftstoff: ["bed.kraftstoff"] };
   const ablFuer = (id) => { const t = (A.rattachement() || {}).tabelle || {}; const out = []; Object.entries(t).forEach(([k, l]) => { if ((RATT[k] || []).includes(id)) l.forEach((a) => out.push(`abl.${a}`)); }); return out; };
-  const LOHN = (id) => id === "g6" || id === "prof.lohn" || id === "ver.lohn.chefin" || /^prof\.lohn\./.test(id);
+  const LOHN = (id) => id === "g6" || id === "prof.lohn" || id === "ver.lohn.chefin" || /^(ziel|hebel)\.lohn\./.test(id);
 
   function M(c, o = {}) { return Z.mat(Z.farbe(c), o); }
   function box(w, h, d, c, o = {}) { const m = new (T().Mesh)(new (T().BoxGeometry)(w, h, d), M(c, o)); m.castShadow = !!o.schatten; return m; }
@@ -108,14 +108,18 @@
 
   function plaetze(ctx) {
     A = ctx.A;
-    GX.forEach((x, i) => { const n = i + 1; P(`g${n}`, x, 1.5, ZL); P(`g${n}.soll`, x - 3.4, 1.4, ZL + 1.0); P(`g${n}.frische`, x + 1.9, 3.1, ZL + 2.6); P(`g${n}.totzeit`, x + 3.2, 0.6, ZL + 1.0); if (n >= 4) P(`g${n}.beobachter`, x, 4.0, ZL + 2.0); });
+    GX.forEach((x, i) => { const n = i + 1; P(`g${n}`, x, 1.5, ZL); if (n === 6) { P("beobachter.g6", x, 4.0, ZL + 2.0); return; } P(`soll.g${n}`, x - 3.4, 1.4, ZL + 1.0); P(`frische.g${n}`, x + 1.9, 3.1, ZL + 2.6); P(`totzeit.g${n}`, x + 3.2, 0.6, ZL + 1.0); if (n >= 4) P(`beobachter.g${n}`, x, 4.0, ZL + 2.0); });
     LN_STUFEN.forEach((s, i) => P(`g5.s${i + 1}`, 60.6 + i * 1.35, 0.3, 29.2));
     [2, 3, 4, 5].forEach((n) => P(`luecke.g${n}`, (GX[n - 2] + GX[n - 1]) / 2, -0.2, 24.4));
     P("luecke", 86.5, 0.2, 28.2); P("lv", 95.2, 1.2, 29.6);
     [["A", 16.6], ["B", 21.9], ["C", 27.0]].forEach(([b, z]) => P(`bs.${b}`, 2.6, 0.6, z));
     BED_ORDER.forEach((k, i) => P(`bed.${k}`, BED_X(i), 0.8, BED_Z)); P("bed.gleis", 38.5, 0.2, BED_Z);
     GLEIS_K.forEach((gl) => { const n = gl.codes.length, w = (K_X1 - K_X0) / n; gl.codes.forEach((code, i) => { const x0 = K_X0 + i * w + 0.6, x1 = K_X0 + (i + 1) * w - 0.6; const d = ketteDef(code); P(`kette.${code}`, x0 + 0.8, 0.6, gl.z); d.schritte.forEach((s, j) => P(`kette.${code}.${j + 1}`, x0 + 2.4 + (j + 0.5) * ((x1 - x0 - 2.6) / d.schritte.length), 0.9, gl.z)); }); });
-    Object.entries(PROF_POS).forEach(([p, [x, z]]) => P(`prof.${p}`, x, 1.6, z));
+    Object.entries(PROF_POS).forEach(([p, [x, z]]) => {
+      P(`prof.${p}`, x, 1.6, z); const v = PROF()[p]; if (!v) return; const h = HOCH(v.last);
+      v.ziele.forEach((zi, j) => { const a = (j / v.ziele.length) * Math.PI * 2; P(`ziel.${p}.${j + 1}`, x + Math.cos(a) * 0.9, h + 0.9, z + Math.sin(a) * 0.9); });
+      if (p !== "lohn") v.hebel.forEach((hb, j) => P(`hebel.${p}.${j + 1}`, x - 0.8 + (j % 5) * 0.42, 0.45 + Math.floor(j / 5) * 0.34, z + 1.35));
+    });
     Object.entries(VERTRETUNG).forEach(([a, b]) => { const pa = PROF_POS[a], pb = PROF_POS[b]; P(`ver.${a}.${b}`, (pa[0] + pb[0]) / 2, 3, (pa[1] + pb[1]) / 2); });
   }
 
@@ -129,7 +133,7 @@
     G.add(Z.boden(-1.5, 15.6, 102, 13.6, "#151C25"));
     G.add(Z.boden(-1.5, 31.4, 102, 11.0, "#141A22"));
     L(G, "Kette der Stunde", 52, 8.2, ZL + 1, { cls: "gross", lod: 1 });
-    L(G, "Profile · Stellwerke", 80, 0.3, 40.2, { cls: "gross", lod: 1 });
+    L(G, "Profile · Stellwerke", 72, 0.3, 40.6, { cls: "gross", lod: 1 });
 
     // ===== Baustellen (Übungswelt, erfunden) → Schichten nach g1 =====
     const proj = k.projekte || [];
@@ -175,15 +179,15 @@
       // Uhr der Frische
       const uhr = new (T().Group)(); const sch = new (T().Mesh)(new (T().CircleGeometry)(0.34, 24), M("#F3EEDD", { leucht: g.stand ? Z.farbe("z-ok") : Z.farbe("z-nm"), leuchtStaerke: 0.35 })); uhr.add(sch);
       const zg1 = box(0.04, 0.24, 0.02, "#1A2028"); zg1.position.set(0, 0.1, 0.02); uhr.add(zg1); const zg2 = box(0.18, 0.035, 0.02, "#1A2028"); zg2.position.set(0.08, 0, 0.02); uhr.add(zg2);
-      uhr.position.set(x + 1.9, 3.1, ZL + 3.06); mk(uhr, `${id}.frische`);
+      uhr.position.set(x + 1.9, 3.1, ZL + 3.06); mk(uhr, `frische.${id}`);
       // Soll-Tafel : 6 Felder, das Feld des Rangs leuchtet (Startwert = Rang 6)
       const tafel = new (T().Group)(); tafel.add(Z.mast(0, 0, 2.2, "#8A94A3"));
       SOLL_RANG.forEach((r, j) => { const an = j === 5; const c = box(0.46, 0.2, 0.08, an ? "zw-gold" : "#2A3340", an ? { leucht: Z.farbe("zw-gold"), leuchtStaerke: 1.2 } : {}); c.position.set(0, 2.15 - j * 0.24, 0.08); tafel.add(c); });
-      tafel.position.set(x - 3.4, 0, ZL + 1.0); mk(tafel, `${id}.soll`);
+      tafel.position.set(x - 3.4, 0, ZL + 1.0); mk(tafel, `soll.${id}`);
       // Sanduhr der Totzeit (in der Übungswelt nicht gemessen → grau)
       const su = new (T().Group)(); const c1 = new (T().Mesh)(new (T().ConeGeometry)(0.2, 0.32, 10), M("z-nm", { deckkraft: 0.8 })); c1.rotation.x = Math.PI; c1.position.y = 0.52; su.add(c1);
       const c2 = new (T().Mesh)(new (T().ConeGeometry)(0.2, 0.32, 10), M("z-nm", { deckkraft: 0.8 })); c2.position.y = 0.2; su.add(c2);
-      su.position.set(x + 3.2, 0.32, ZL + 1.0); mk(su, `${id}.totzeit`);
+      su.position.set(x + 3.2, 0.32, ZL + 1.0); mk(su, `totzeit.${id}`);
       if (n >= 4) beobachter(x, id);
       // Etiketten
       const soll = n === 1 ? "Basis 100 %" : `Soll ${Math.round(STARTWERTE[n] * 100)} %`;
@@ -278,7 +282,7 @@
         [...d.glieder, ...d.bed].forEach((t) => { const q = Z.wo(t); if (q) Z.ebene(mk(Z.bogen(Z.V((x0 + x1) / 2, 0.6, gl.z), q.clone().setY(1.2), { farbe: kernTraeger, hoehe: 2.5, deckkraft: 0.7 }), id), "abh"); });
       });
     });
-    L(G, "Handlungsketten", 10.4, 0.4, 15.3, { k: "kette.neuer_auftrag", cls: "t pill", lod: 3 });
+    L(G, "Handlungsketten", 9.2, 0.4, 15.3, { k: "kette.neuer_auftrag", cls: "t pill", lod: 3 });
 
     // ===== Profilviertel : Stellwerke =====
     const S = A.stadt() || { profile: {}, extra: {} };
@@ -304,17 +308,18 @@
           const c = lohn || !zi.messbar ? "z-nm" : zi.ohneHebel ? "z-zb" : "zw-gold";
           zg.add(Z.kugel(zx, yy + 0.12, zz, 0.15, c, { leuchtStaerke: zi.messbar && !lohn ? 1.5 : 0.4, deckkraft: zi.messbar ? undefined : 0.5 }));
           if (zi.ohneHebel) { const st = box(0.5, 0.05, 0.05, "z-eng", { leucht: Z.farbe("z-eng"), leuchtStaerke: 1 }); st.position.set(zx, yy + 0.12, zz); st.rotation.z = 0.7; st.rotation.y = -a; zg.add(st); }
-          mk(zg, `${id}.ziel.${j + 1}`);
+          mk(zg, `ziel.${p}.${j + 1}`);
         });
       }
       // Fassade : Hebel als Knöpfe
       if (v && v.hebel && v.hebel.length && !lohn) {
         const n = v.hebel.length, cols = Math.min(5, n);
-        v.hebel.forEach((hb, j) => { const b = box(0.3, 0.24, 0.08, "zw-gold", { leucht: Z.farbe("zw-gold"), leuchtStaerke: 0.9, metall: 0.5 }); b.position.set(x - (cols - 1) * 0.21 + (j % cols) * 0.42, 0.45 + Math.floor(j / cols) * 0.34, z + dd / 2 + 0.05); mk(b, `${id}.hebel.${j + 1}`); });
+        v.hebel.forEach((hb, j) => { const b = box(0.3, 0.24, 0.08, "zw-gold", { leucht: Z.farbe("zw-gold"), leuchtStaerke: 0.9, metall: 0.5 }); b.position.set(x - (cols - 1) * 0.21 + (j % cols) * 0.42, 0.45 + Math.floor(j / cols) * 0.34, z + dd / 2 + 0.05); mk(b, `hebel.${p}.${j + 1}`); });
       }
       const sub = lohn ? "ohne Link" : `${last} Zeilen`;
       const reihe = z === ZA ? Object.entries(PROF_POS).filter(([, q]) => q[1] === ZA).sort((a, b) => a[1][0] - b[1][0]).findIndex(([q]) => q === p) % 2 : 0;
-      L(G, `<b>${esc(KURZ[p] || PNAME(p))}</b><br><span class="${lohn ? "lohn" : "klein"}">${esc(sub)}</span>`, x, 0.35, z + dd / 2 + 0.55 + reihe * 1.9, { k: id, lod: 2, cls: lohn ? "lohn" : "t", lohn });
+      if (z === ZA) L(G, `<b>${esc(KURZ[p] || PNAME(p))}</b><br><span class="${lohn ? "lohn" : "klein"}">${esc(sub)}</span>`, x, 0.35, z + dd / 2 + 0.55 + reihe * 1.9, { k: id, lod: 2, cls: lohn ? "lohn" : "t", lohn });
+      else L(G, `<b>${esc(KURZ[p] || PNAME(p))}</b> <span class="klein">· ${esc(sub)}</span>`, x, 0.35, z + dd / 2 + 0.35, { k: id, lod: 2, cls: "t" });
       // Abhängigkeiten : Profil → seine Glieder
       profGlieder(p).forEach((gid) => { const q = Z.wo(gid); if (q) Z.ebene(mk(Z.bogen(Z.V(x, h, z), q.clone().setY(2.4), { farbe: lohn ? "z-nm" : farbe, hoehe: 3, deckkraft: 0.75 }), id), "abh"); });
     });
@@ -341,8 +346,9 @@
     gr.add(schloss(x, 1.35, ZL + 3.8, 1.8));
     const bs = box(7.2, 0.32, 1.1, "#2E3540"); bs.position.set(x, 0.16, ZL + 0.95); gr.add(bs);
     Z.kennung(gr, "g6", { lohn: true }); GR.add(gr);
+    beobachter(x, "g6");
     GR.add(Z.kennung(Z.ring(x, ZL + 0.6, 3.6, "nm"), "g6", { lohn: true }));
-    GR.add(Z.label(`<b>6 · Freigegeben</b><br><span class="lohn">Lohn · grau, ohne Link</span>`, x, 3.4, ZL + 3.0, { k: "g6", lod: 2, cls: "lohn", lohn: true }));
+    GR.add(Z.label(`<b>6 · Freigegeben</b><br><span class="lohn">Lohn · grau, ohne Link</span>`, x, 3.4, ZL + 3.0, { k: "g6", lod: 2, cls: "lohn pill", lohn: true }));
   }
   // g7 : Wasserturm der Bilanz, verbunden mit dem LV-Speicher (geschätzt → durchsichtig)
   function wasserturm(x, g) {
@@ -356,9 +362,9 @@
     // Soll-Tafel, Uhr, Sanduhr auch am Wasserturm
     const tafel = new (T().Group)(); tafel.add(Z.mast(0, 0, 2.2, "#8A94A3"));
     SOLL_RANG.forEach((r, j) => { const an = j === 5; const c = box(0.46, 0.2, 0.08, an ? "zw-gold" : "#2A3340", an ? { leucht: Z.farbe("zw-gold"), leuchtStaerke: 1.2 } : {}); c.position.set(0, 2.15 - j * 0.24, 0.08); tafel.add(c); });
-    tafel.position.set(x - 3.4, 0, ZL + 1.0); Z.kennung(tafel, "g7.soll"); GR.add(tafel);
-    const uhr = new (T().Mesh)(new (T().CircleGeometry)(0.34, 24), M("#F3EEDD", { leucht: Z.farbe("z-nm"), leuchtStaerke: 0.35 })); uhr.position.set(x + 1.9, 3.1, ZL + 2.6); Z.kennung(uhr, "g7.frische"); GR.add(uhr);
-    const su = new (T().Group)(); const c1 = new (T().Mesh)(new (T().ConeGeometry)(0.2, 0.32, 10), M("z-nm", { deckkraft: 0.8 })); c1.rotation.x = Math.PI; c1.position.y = 0.52; su.add(c1); const c2 = new (T().Mesh)(new (T().ConeGeometry)(0.2, 0.32, 10), M("z-nm", { deckkraft: 0.8 })); c2.position.y = 0.2; su.add(c2); su.position.set(x + 3.2, 0.32, ZL + 1.0); Z.kennung(su, "g7.totzeit"); GR.add(su);
+    tafel.position.set(x - 3.4, 0, ZL + 1.0); Z.kennung(tafel, "soll.g7"); GR.add(tafel);
+    const uhr = new (T().Mesh)(new (T().CircleGeometry)(0.34, 24), M("#F3EEDD", { leucht: Z.farbe("z-nm"), leuchtStaerke: 0.35 })); uhr.position.set(x + 1.9, 3.1, ZL + 2.6); Z.kennung(uhr, "frische.g7"); GR.add(uhr);
+    const su = new (T().Group)(); const c1 = new (T().Mesh)(new (T().ConeGeometry)(0.2, 0.32, 10), M("z-nm", { deckkraft: 0.8 })); c1.rotation.x = Math.PI; c1.position.y = 0.52; su.add(c1); const c2 = new (T().Mesh)(new (T().ConeGeometry)(0.2, 0.32, 10), M("z-nm", { deckkraft: 0.8 })); c2.position.y = 0.2; su.add(c2); su.position.set(x + 3.2, 0.32, ZL + 1.0); Z.kennung(su, "totzeit.g7"); GR.add(su);
     beobachter(x, "g7");
     // LV-Speicher (Hülle, geschätzt) + Leitung
     const lv = new (T().Group)(); const sp = box(4.6, 2.2, 1.6, "zw-gold", { deckkraft: 0.35, leucht: Z.farbe("zw-gold"), leuchtStaerke: 0.3 }); sp.position.set(95.2, 1.1, 29.6); lv.add(sp);
@@ -371,7 +377,7 @@
   function beobachter(x, gid) {
     const gr = new (T().Group)(); const kugeln = [];
     for (let i = 0; i < 3; i += 1) { const kk = Z.kugel(x - 0.9 + i * 0.9, 4.2, ZL + 2.0, 0.18, "z-blau", { deckkraft: 0.35, leuchtStaerke: 1.2 }); gr.add(kk); kugeln.push(kk); }
-    Z.kennung(gr, `${gid}.beobachter`); GR.add(gr);
+    Z.kennung(gr, `beobachter.${gid}`); GR.add(gr);
     if (!Z.ruhig()) Z.tick((dt, t) => kugeln.forEach((kk, i) => { kk.position.y = 4.2 + 0.25 * Math.sin(t * 1.3 + i * 2 + x); }));
   }
 
@@ -400,8 +406,8 @@
         fakten: [["Ist", g.gemessen ? std(g.stunden) : "nicht gemessen"], ["Verlust an diesem Glied", verl], ["Soll", soll], ["Profil", PNAME(g.profil)], ["Modul", g.modul], ["Quelle", g.quelle || "keine Quelle"], ["Stand", datum(g.stand) || "nicht gemessen"], ...((g.jeProjekt || []).map((p) => [`Verlust ${p.projekt}`, n === 3 ? "wird korrigiert (Korrektur 13)" : `− ${std(p.verlust)}`]))],
         register: reg, datei: n === 7 ? "src/modules/zwillingRegler/kettePremium/wahrheit.js" : "src/modules/zwillingRegler/kettePremium/wahrheit.js", funktion: n === 7 ? "bilanzEinrechnen" : `ketteBerechnen → Glied ${n}` };
     }
-    if ((m = /^g(\d)\.(soll|frische|totzeit|beobachter)$/.exec(id))) {
-      const n = +m[1], g = A.glied(n), was = m[2];
+    if ((m = /^(soll|frische|totzeit|beobachter)\.g(\d)$/.exec(id))) {
+      const n = +m[2], g = A.glied(n), was = m[1];
       if (was === "soll") return { name: `Soll · Bahnhof ${n}`, art: "Soll-Tafel (6 Ränge)", gruppe: "Bahnhof-Instrumente", zustand: "ok", zustandText: n === 1 ? "Basis" : "Startwert", satz: n === 1 ? "Soll-Tafel am Bahnhof 1: die beauftragten Stunden sind die Basis (100 %). Die Tafel hat sechs Felder, von Leitung bis Startwert; das leuchtende Feld sagt, woher das Soll kommt." : `Soll-Tafel am Bahnhof ${n}: ${Math.round(STARTWERTE[n] * 100)} % der beauftragten Stunden sollen hier ankommen. Es leuchtet Rang 6, der Startwert aus dem Code, weil in der Übungswelt keine Leitung, kein Vertrag und keine Historie ein Soll setzt.`, fakten: [["Soll", n === 1 ? "100 % (Basis)" : `${Math.round(STARTWERTE[n] * 100)} %`], ["Rang", "6 von 6 · Startwert"], ["Ränge", SOLL_RANG.join(" › ")]], datei: "src/modules/zwillingRegler/stundenKette.js", funktion: "sollAbleiten · STARTWERTE · SOLL_QUELLEN" };
       if (was === "frische") return { name: `Frische · Bahnhof ${n}`, art: "Uhr der Frische", gruppe: "Bahnhof-Instrumente", zustand: g.stand ? "ok" : "nm", zustandText: g.stand ? "frisch" : "nicht gemessen", satz: g.stand ? `Die Uhr am Bahnhof ${n} sagt, wann die Zahl gelesen wurde: ${datum(g.stand)}. Älter als 24 Std. würde sie gelb („veraltet“).` : `Die Uhr am Bahnhof ${n} steht: dieses Glied wird nicht gemessen, also gibt es keine Lesezeit.`, fakten: [["Stand", datum(g.stand) || "nicht gemessen"], ["Quelle", g.quelle || "keine Quelle"]], register: ["Z-KET-08", "Z-KET-09"], datei: "src/modules/zwillingRegler/stundenKette.js", funktion: "frische · standText" };
       if (was === "totzeit") return { name: `Totzeit · Bahnhof ${n}`, art: "Sanduhr der Wartezeit", gruppe: "Bahnhof-Instrumente", zustand: "nm", zustandText: "nicht gemessen", satz: `Die Sanduhr am Bahnhof ${n} zeigt die Totzeit: wie lange es dauert, bis ein Ereignis hier gemessen wird (Schicht: Minuten, LN: Tage). In der Übungswelt nicht gemessen, darum grau.`, fakten: [["Totzeit", "nicht gemessen"], ["Grenze im Code", "3 Tage (Schicht → LN)"]], schluessel: "zwilling:concept_reste_1213", datei: "src/modules/zwillingRegler/conceptReste/totzeit.js", funktion: "Totzeit (Median, P90, wartet)" };
@@ -425,11 +431,11 @@
     if (id === "bed.gleis") return { name: "Gleis „28 Tage“", art: "Horizont der Bedingungen", gruppe: "Bedingungen", zustand: "ok", zustandText: "28 Tage", satz: "Gleis „28 Tage“: hier warten die geplanten Schichten von morgen bis in 28 Tagen. Die 8 Schranken prüfen, ob Person, Einweisung, Fahrzeug, Fahrt, Bett, Material, Kraftstoff und System stimmen; sie halten Stunden fest, bevor sie verloren gehen.", fakten: [["Horizont", "heute + 1 bis heute + 28 Tage"], ["Einstellbar", "Frist „bedingung_vorlauf“, 1–90 Tage"]], register: ["Z-KET-13"], datei: "src/modules/zwillingRegler/stundenKette.js", funktion: "BEDINGUNG_TAGE · bedingungVorlauf (leitstand/fristenWirken.js)" };
     if ((m = /^bed\.(.+)$/.exec(id))) {
       const b = bedObj(m[1]); if (!b) return null; const gn = bedGlied(b), nm = b.key === "system", offen = b.offen > 0;
-      const zahl = nm ? "nicht gemessen" : b.inStunden ? (offen ? `${b.offen} offene Fälle` : "in Ordnung") : `${b.offen} ${b.einheit}`;
+      const zahl = nm ? "nicht gemessen" : b.inStunden ? (offen ? (b.offen === 1 ? "1 offener Fall" : `${b.offen} offene Fälle`) : "in Ordnung") : `${b.offen} ${b.einheit}`;
       const schl = ["person_regel", "fahrzeug"].includes(b.key) ? " Ein Schloss: Gültigkeit eines Nachweises, TÜV und Führerschein sind Fristen, die man nicht verstellt." : "";
       const reg = { einweisung: ["Z-KET-10"], fahrzeug: ["Z-KET-11"], kraftstoff: ["Z-KET-12"], unterkunft: ["Z-BED-01", "Z-BED-02", "Z-BED-03"], material: ["Z-BED-01", "Z-BED-02"] }[b.key] || [];
-      return { name: `Bedingung · ${b.label}`, art: `Schranke · ${PNAME(b.profil)}`, gruppe: "Bedingungen", zustand: nm ? "nm" : offen ? "zb" : "ok", zustandText: zahl, satz: `Schranke „${b.label}“ auf dem Gleis „28 Tage“, versorgt vom Stellwerk ${PNAME(b.profil)}: ${nm ? "keine Regel misst diese Bedingung bisher (nur „Konto fehlt“ unter einem Schlüssel)." : offen ? `${zahl} halten künftige Schichten fest; die Stunden dazu sind nicht gemessen.` : "die Schranke ist offen, alles in Ordnung."}${gn ? ` Sie gibt Glied ${gn} frei.` : ""}${schl}`,
-        fakten: [["Offen", nm ? "nicht gemessen" : `${b.offen} ${b.einheit}`], ["Stunden", b.stundenText], ["Regeln", b.regeln.join(", ") || "keine"], ["Gibt frei", gn ? `Glied ${gn}` : "—"]], register: reg, schluessel: nm ? "zwilling:q1_konzept_1213" : undefined, datei: "src/modules/zwillingRegler/kettePremium/wahrheit.js", funktion: "bedingungenWahr · stundenKette.js#BEDINGUNGEN" };
+      return { name: b.label, art: `Bedingung · Schranke von ${PNAME(b.profil)}`, gruppe: "Bedingungen", zustand: nm ? "nm" : offen ? "zb" : "ok", zustandText: zahl, satz: `Schranke „${b.label}“ auf dem Gleis „28 Tage“, versorgt vom Stellwerk ${PNAME(b.profil)}: ${nm ? "keine Regel misst diese Bedingung bisher (nur „Konto fehlt“ unter einem Schlüssel)." : offen ? `${zahl} ${b.offen === 1 ? "hält" : "halten"} künftige Schichten fest; die Stunden dazu sind nicht gemessen.` : "die Schranke ist offen, alles in Ordnung."}${gn ? ` Sie gibt Glied ${gn} frei.` : ""}${schl}`,
+        fakten: [["Offen", nm ? "nicht gemessen" : b.inStunden ? zahl : `${b.offen} ${b.einheit}`], ["Stunden", b.stundenText], ["Regeln", b.regeln.join(", ") || "keine"], ["Gibt frei", gn ? `Glied ${gn}` : "—"]], register: reg, schluessel: nm ? "zwilling:q1_konzept_1213" : undefined, datei: "src/modules/zwillingRegler/kettePremium/wahrheit.js", funktion: "bedingungenWahr · stundenKette.js#BEDINGUNGEN" };
     }
     if ((m = /^kette\.([a-z_]+)$/.exec(id))) {
       const d = ketteDef(m[1]); if (!d) return null; const irr = d.schritte.filter((s) => (s[3] || {}).u).length;
@@ -453,12 +459,12 @@
       const reg = p === "einsatzleiter" ? ["Z-LEI-10"] : [];
       return { name: PNAME(p), art: "Stellwerk eines Profils", gruppe: "Profile", zustand: "ok", zustandText: `${v.last} Zeilen`, satz: `Stellwerk ${PNAME(p)}: ${v.rolle} Es ${rolle}; seine Größe ist seine Last (${v.last} Zeilen des Katalogs). Oben ${v.ziele.length} Ziele als Lampen, vorn ${v.hebel.length} Hebel als Knöpfe; vertreten wird es von ${PNAME(VERTRETUNG[p])} (Vorschlag).`, fakten: [["Zeilen im Katalog", String(v.last)], ["Hält", halt.join(", ") || (p === "chefin" ? "Gesamtziel (Regler)" : p === "teamleiter" ? "Organisation" : "—")], ["Ziele", String(v.ziele.length)], ["Hebel", String(v.hebel.length)], ["Vertretung (Vorschlag)", PNAME(VERTRETUNG[p])]], register: reg, datei: "src/modules/zwillingRegler/etape4/profilRegelkreis.js", funktion: "PROFIL_REGELKREISE" };
     }
-    if ((m = /^prof\.([a-z]+)\.ziel\.(\d+)$/.exec(id))) {
+    if ((m = /^ziel\.([a-z]+)\.(\d+)$/.exec(id))) {
       const p = m[1], v = PROF()[p]; const zi = v && v.ziele[+m[2] - 1]; if (!zi) return null;
       const zst = !zi.messbar ? "nm" : zi.ohneHebel ? "zb" : "ok";
       return { name: `Ziel · ${zi.text}`, art: `Ziel von ${PNAME(p)}`, gruppe: "Ziele", zustand: zst, zustandText: !zi.messbar ? "noch nicht messbar" : zi.ohneHebel ? "ohne Hebel" : "messbar, mit Hebel", lohn: p === "lohn", satz: `Lampe auf dem Dach von ${PNAME(p)}: das Ziel „${zi.text}“. ${!zi.messbar ? "Keine Regel misst es, darum grau: es gilt nie als erreicht." : zi.ohneHebel ? "Es wird gemessen, aber keine Zeile des Katalogs ist sein Hebel: darum durchgestrichen." : `Gemessen mit ${zi.regeln.join(", ")}; ${zi.hebel.length} Hebel wirken darauf.`} Ist in der Übungswelt: nicht gelesen.`, fakten: [["Gemessen mit", zi.regeln.join(", ") || "keiner Regel"], ["Hebel", zi.hebel.join(", ") || "keiner"], ["Ist", "nicht gelesen"]], datei: "src/modules/zwillingRegler/etape4/profilRegelkreis.js", funktion: "PROFIL_REGELKREISE · ziele" };
     }
-    if ((m = /^prof\.([a-z]+)\.hebel\.(\d+)$/.exec(id))) {
+    if ((m = /^hebel\.([a-z]+)\.(\d+)$/.exec(id))) {
       const p = m[1], v = PROF()[p]; const hb = v && v.hebel[+m[2] - 1]; if (!hb) return null;
       const ziele = v.ziele.filter((zi) => zi.hebel.includes(hb)).map((zi) => zi.text);
       return { name: `Hebel · ${hb}`, art: `Knopf an ${PNAME(p)}`, gruppe: "Hebel", zustand: "ok", zustandText: "Hebel", satz: `Knopf „${hb}“ an der Fassade von ${PNAME(p)}: eine Handlung des Profils, die ein Ziel näher bringt${ziele.length ? ` („${ziele[0]}“${ziele.length > 1 ? ` und ${ziele.length - 1} weitere` : ""})` : ""}. Sie öffnet ein bestehendes Fenster der App, nichts läuft ohne Ja.`, fakten: [["Wirkt auf", ziele.join(" · ") || "—"], ["Profil", PNAME(p)]], datei: "src/modules/zwillingRegler/leitstand/ziele.js", funktion: "HEBEL" };
@@ -475,13 +481,13 @@
   function bezugKarte() {
     const B = new Map(); const add = (a, b) => { if (!a || !b || a === b) return; if (!B.has(a)) B.set(a, new Set()); if (!B.has(b)) B.set(b, new Set()); B.get(a).add(b); B.get(b).add(a); };
     for (let n = 1; n <= 7; n += 1) {
-      const g = `g${n}`; ["soll", "frische", "totzeit", "beobachter"].forEach((s) => { if (IDS.has(`${g}.${s}`)) add(g, `${g}.${s}`); });
+      const g = `g${n}`; ["soll", "frische", "totzeit", "beobachter"].forEach((s) => { if (IDS.has(`${s}.${g}`)) add(g, `${s}.${g}`); });
       if (IDS.has(`luecke.g${n}`)) { add(g, `luecke.g${n}`); add(`luecke.g${n}`, "luecke"); }
-      add(g, `prof.${A.glied(n).profil}`); add(g, "rk.ziel"); add(g, "rk.vergleich"); add(`${g}.soll`, "rk.ziel");
+      add(g, `prof.${A.glied(n).profil}`); add(g, "rk.ziel"); add(g, "rk.vergleich"); add(`soll.${g}`, "rk.ziel");
       ablFuer(g).forEach((x) => add(g, x));
     }
     LN_STUFEN.forEach((s, i) => add("g5", `g5.s${i + 1}`));
-    add("g7", "lv"); add("g7.beobachter", "lv"); add("luecke", `g${A.kette().engpass}`); add("luecke", "zw.tuerme");
+    add("g7", "lv"); add("beobachter.g7", "lv"); add("luecke", `g${A.kette().engpass}`); add("luecke", "zw.tuerme");
     ["A", "B", "C"].forEach((b) => { add(`bs.${b}`, "g1"); add(`bs.${b}`, "prof.mitarbeiter"); add(`bs.${b}`, "luecke"); });
     add("prof.mitarbeiter", "prof.sakra"); add("prof.sakra", "g5");
     A.bedingungen().forEach((b) => { const id = `bed.${b.key}`; add(id, `prof.${b.profil}`); add(id, "bed.gleis"); const gn = bedGlied(b); if (gn) add(id, `g${gn}`); ablFuer(id).forEach((x) => add(id, x)); add(id, "rk.stoerung"); });
@@ -490,8 +496,8 @@
     Object.keys(PROF_POS).forEach((p) => {
       const id = `prof.${p}`, v = PROF()[p]; if (!v) return;
       profGlieder(p).forEach((g) => add(id, g)); if (profBed(p)) add(id, profBed(p));
-      v.ziele.forEach((zi, j) => { add(id, `${id}.ziel.${j + 1}`); zi.hebel.forEach((hb) => { const hi = v.hebel.indexOf(hb); if (hi >= 0) add(`${id}.ziel.${j + 1}`, `${id}.hebel.${hi + 1}`); }); });
-      v.hebel.forEach((hb, j) => add(id, `${id}.hebel.${j + 1}`));
+      v.ziele.forEach((zi, j) => { add(id, `ziel.${p}.${j + 1}`); zi.hebel.forEach((hb) => { const hi = v.hebel.indexOf(hb); if (hi >= 0) add(`ziel.${p}.${j + 1}`, `hebel.${p}.${hi + 1}`); }); });
+      v.hebel.forEach((hb, j) => add(id, `hebel.${p}.${j + 1}`));
       if (p === "chefin") add(id, "rk.alarm");
     });
     Object.keys(PROF()).forEach((p) => add("prof.cockpit", `prof.${p}`));
@@ -500,10 +506,10 @@
   }
   const SICHT = {
     "sicht.leitstand": () => ["g1", "g2", "g3", "g4", "g5", "g6", "g7", "luecke", "luecke.g2", "luecke.g3", "luecke.g4", "luecke.g5", "bed.gleis", ...BED_ORDER.map((b) => `bed.${b}`), "lv"],
-    "sicht.mein": () => [...IDS].filter((i) => /^prof\./.test(i) || /^ver\./.test(i)),
-    "sicht.regler": () => [...IDS].filter((i) => /^g\d\.(soll|totzeit)$/.test(i) || /^ver\./.test(i) || /\.hebel\./.test(i) || i === "bed.gleis"),
-    "plan.stunde": () => [...IDS].filter((i) => /^g\d/.test(i) || /^bs\./.test(i) || /^luecke/.test(i) || i === "lv"),
-    "plan.organisation": () => [...IDS].filter((i) => /^prof\./.test(i) || /^ver\./.test(i) || /^kette\./.test(i)),
+    "sicht.mein": () => [...IDS].filter((i) => /^(prof|ver|ziel|hebel)\./.test(i)),
+    "sicht.regler": () => [...IDS].filter((i) => /^(soll|totzeit)\.g\d$/.test(i) || /^ver\./.test(i) || /^hebel\./.test(i) || i === "bed.gleis"),
+    "plan.stunde": () => [...IDS].filter((i) => /^g\d/.test(i) || /^(soll|frische|totzeit|beobachter)\.g/.test(i) || /^bs\./.test(i) || /^luecke/.test(i) || i === "lv"),
+    "plan.organisation": () => [...IDS].filter((i) => /^(prof|ver|kette|ziel|hebel)\./.test(i)),
     "plan.dinge": () => ["bed.fahrzeug", "bed.material", "bed.unterkunft", "bed.kraftstoff", "kette.erneuerung_tuev", "kette.erneuerung_fuehrerschein", "kette.erneuerung_material", "prof.fuhrpark", "prof.material", "prof.unterkunft", "prof.kraftstoff", "prof.fahrgemeinschaft", "lv"],
   };
   function bezug(id, ctx) {
@@ -518,20 +524,20 @@
   Z.szenario({ id: "kette.montag0540", titel: "Montag 05:40", schritte: [
     { t: "05:40", text: "Eine Person meldet sich in der Mitarbeiter-App krank (Baustelle B, erfunden). Der Zwilling misst die Wirkung: Schicht offen (Glied 2–3), LN unvollständig (Glied 5), Fahrt neu, Bett frei.", licht: ["prof.mitarbeiter", "bs.B", "g2", "g3", "g5", "bed.fahrt", "bed.unterkunft", "prof.einsatzleiter", "prof.fahrgemeinschaft", "prof.unterkunft", "prof.lnb", "luecke.g3"], effekte: [{ art: "blitz", nach: "bs.B" }, { art: "signal", von: "bs.B" }, { art: "blitz", nach: "g3" }, { art: "blitz", nach: "bed.fahrt" }, { art: "blitz", nach: "bed.unterkunft" }] },
     { t: "05:41", text: "Die Kette „Abwesenheit“ wird vorbereitet: drei Ersatzleute aus dem Planungsassistenten, bestätigte Schichten bleiben fest. Nichts läuft ohne Ja.", licht: ["kette.abwesenheit", AW(1), AW(2), AW(3), AW(4), AW(5), AW(6), "g2", "prof.einsatzleiter"], effekte: [{ art: "signal", von: "kette.abwesenheit" }] },
-    { t: "05:43", text: "Eine Karte geht an die Einsatzleitung: Wirkung, Optionen, ein Knopf. Sie wählt Option A. (Im Code: Ausnahmen mit zwei bis drei Optionen; die eine Karte ist Konzept.)", licht: ["prof.einsatzleiter", "kette.abwesenheit", AW(1), "prof.einsatzleiter.hebel.1"], effekte: [{ art: "karte", von: "kette.abwesenheit", nach: "prof.einsatzleiter" }] },
+    { t: "05:43", text: "Eine Karte geht an die Einsatzleitung: Wirkung, Optionen, ein Knopf. Sie wählt Option A. (Im Code: Ausnahmen mit zwei bis drei Optionen; die eine Karte ist Konzept.)", licht: ["prof.einsatzleiter", "kette.abwesenheit", AW(1), "hebel.einsatzleiter.1"], effekte: [{ art: "karte", von: "kette.abwesenheit", nach: "prof.einsatzleiter" }] },
     { t: "05:44", text: "Ja gegeben: der Kernschritt setzt den Ersatz in den Plan, dann Bestätigung anfordern, Personen informieren (nicht umkehrbar), Unterkunft und Fahrt prüfen. LN im Impakt: noch nicht programmiert. Lohn: keine Folge.", licht: [AW(1), AW(2), AW(3), AW(5), "g2", "bed.fahrt", "bed.unterkunft", "prof.unterkunft", "prof.fahrgemeinschaft", "g5"], effekte: [{ art: "hand", nach: AW(1) }, { art: "karte", von: AW(5), nach: "prof.unterkunft" }, { art: "karte", von: AW(5), nach: "prof.fahrgemeinschaft" }, { art: "hand", nach: "g5", gestrichelt: true }] },
     { t: "05:52", text: "Der Ersatz bestätigt. Bei der nächsten Messung zählt die Schicht in Glied 3 wieder als bestätigt; die Baustelle B ist gedeckt.", licht: ["g3", "g2", "bs.B", AW(2), "prof.mitarbeiter", "luecke"], effekte: [{ art: "stunden", von: "g2", nach: "g3" }, { art: "stunden", von: "bs.B", nach: "g1" }] },
   ] });
   const GL = ["g1", "g2", "g3", "g4", "g5"];
   Z.szenario({ id: "kette.montag1600", titel: "Montag 16:00 → 17:00", schritte: [
-    { t: "16:00", text: "Schichtende auf Baustelle A (erfunden): die Stunden warten auf die Meldung „durchgeführt“.", licht: ["bs.A", "g4", "g4.frische", "prof.einsatzleiter"], effekte: [{ art: "stunden", von: "bs.A", nach: "g4" }] },
-    { t: "16:06", text: "Die Durchführung wird erfasst (Ist-Zeit oder Präsenz). Glied 4 zählt die Stunden.", licht: ["g4", "bs.A", "g4.totzeit"], effekte: [{ art: "stunden", von: "g3", nach: "g4" }] },
-    { t: "16:14", text: "LN fehlt: die Stunden stehen im LN-Postamt am Schalter „Ohne LN-Dokument“.", licht: ["g5", "g5.s9", "prof.lnb", "g5.beobachter"], effekte: [{ art: "signal", von: "g5" }] },
+    { t: "16:00", text: "Schichtende auf Baustelle A (erfunden): die Stunden warten auf die Meldung „durchgeführt“.", licht: ["bs.A", "g4", "frische.g4", "prof.einsatzleiter"], effekte: [{ art: "stunden", von: "bs.A", nach: "g4" }] },
+    { t: "16:06", text: "Die Durchführung wird erfasst (Ist-Zeit oder Präsenz). Glied 4 zählt die Stunden.", licht: ["g4", "bs.A", "totzeit.g4"], effekte: [{ art: "stunden", von: "g3", nach: "g4" }] },
+    { t: "16:14", text: "LN fehlt: die Stunden stehen im LN-Postamt am Schalter „Ohne LN-Dokument“.", licht: ["g5", "g5.s9", "prof.lnb", "beobachter.g5"], effekte: [{ art: "signal", von: "g5" }] },
     { t: "16:22", text: "Plan für morgen geändert: eine Fahrt fehlt. Die Schranke „Fahrt“ geht herunter.", licht: ["bed.fahrt", "bed.gleis", "prof.fahrgemeinschaft", "g2"], effekte: [{ art: "blitz", nach: "bed.fahrt" }, { art: "karte", von: "bed.fahrt", nach: "prof.fahrgemeinschaft" }] },
     { t: "16:35", text: "Ein Nachweis läuft in 30 Tagen ab: der Zug „Erneuerung Nachweis“ wird vorgeschlagen (hinter einem Schalter).", licht: ["bed.person_regel", "kette.erneuerung_nachweis", "kette.erneuerung_nachweis.1", "kette.erneuerung_nachweis.2", "prof.verwaltung"], effekte: [{ art: "karte", von: "kette.erneuerung_nachweis", nach: "prof.verwaltung" }] },
-    { t: "16:41", text: "Engpass bei „Bestätigt“: die Schichten von morgen warten auf Bestätigung.", licht: ["g3", "luecke.g3", "prof.einsatzleiter", "g3.soll"], effekte: [{ art: "signal", von: "g3" }] },
+    { t: "16:41", text: "Engpass bei „Bestätigt“: die Schichten von morgen warten auf Bestätigung.", licht: ["g3", "luecke.g3", "prof.einsatzleiter", "soll.g3"], effekte: [{ art: "signal", von: "g3" }] },
     { t: "16:50", text: "Der Zwilling schlägt Ersatz vor. Nichts startet allein: es wartet auf ein Ja.", licht: ["kette.ersatz_schichten", "kette.ersatz_schichten.1", "prof.einsatzleiter"], effekte: [{ art: "hand", nach: "kette.ersatz_schichten.1", gestrichelt: true }] },
-    { t: "17:00", text: "Neue Messung: Soll gegen Ist an allen Bahnhöfen, die Uhren sind wieder frisch.", licht: [...GL, ...GL.map((g) => `${g}.frische`), ...GL.map((g) => `${g}.soll`), "luecke"], effekte: [{ art: "signal", von: "luecke" }] },
+    { t: "17:00", text: "Neue Messung: Soll gegen Ist an allen Bahnhöfen, die Uhren sind wieder frisch.", licht: [...GL, ...GL.map((g) => `frische.${g}`), ...GL.map((g) => `soll.${g}`), "luecke"], effekte: [{ art: "signal", von: "luecke" }] },
   ] });
 
   Z.schicht({ name: "kette", plaetze, bauen: bauenAlles, bezug, info });

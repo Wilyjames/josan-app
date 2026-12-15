@@ -1,0 +1,291 @@
+// Banc « rien ne manque » de la Stadt 3D (Planspiel 1215).
+// Construit la page avec toutes les couches, la sert (port 8775), l'ouvre dans Playwright (WebGL swiftshader) et vérifie :
+//  - zéro erreur de console ; chaque id cliquable a info().satz et une entrée de registre (element-motor.json construit) ;
+//  - chaque élément / interaction / scénario / niveau / phase / mot de inventar/inventar.json est retrouvé dans la ville
+//    (ids ZS.PLATZ / ZS.OBJ / étiquettes, info() et bezug() des couches, ZS.SZENARIEN) — table de correspondance ci-dessous ;
+//  - les comptes (7 Glieder, 8 Bedingungen, 17 Funktionen, 53 Abläufe, 46 Signale, 15 Profile, 72 Module, 1535 Katalog …) ;
+//  - aucun débordement horizontal à 390 et 1440, clair et sombre ; le plan 2D montre tous les ids ; FPS moyen à 1440.
+// Sortie : docs/planspiel-1215/stadt/PRUEFUNG.md (français) + captures dans $PRUEFEN_AUS (défaut : os.tmpdir()/stadt-pruefen).
+// Usage : NODE_PATH=$(npm root -g) node scripts/planspiel-1215/stadt-pruefen.cjs [dossierDeBuild]
+const { chromium } = require("playwright");
+const fs = require("fs"), path = require("path"), os = require("os"), http = require("http");
+const { execFileSync } = require("child_process");
+
+const ROOT = path.resolve(__dirname, "../..");
+const D = path.join(ROOT, "docs/planspiel-1215");
+const AUS = process.env.PRUEFEN_AUS || path.join(os.tmpdir(), "stadt-pruefen");
+const BUILD = path.resolve(process.argv[2] || path.join(AUS, "build"));
+const CDN = process.env.PRUEFEN_CDN || path.join(os.tmpdir(), "stadt-pruefen-cdn");
+const PORT = 8775;
+fs.mkdirSync(AUS, { recursive: true });
+
+// ---------------------------------------------------------------- build + serveur
+execFileSync("node", [path.join(__dirname, "bauen.mjs"), BUILD], { stdio: "inherit" });
+const SCHICHT_DATEIEN = fs.readdirSync(path.join(D, "stadt")).filter((f) => /^schicht-.*\.js$/.test(f)).sort();
+const THREE_DATEIEN = { "three.min.js": "build/three.min.js", "OrbitControls.js": "examples/js/controls/OrbitControls.js", "CSS2DRenderer.js": "examples/js/renderers/CSS2DRenderer.js" };
+fs.mkdirSync(CDN, { recursive: true });
+for (const [f, p] of Object.entries(THREE_DATEIEN)) if (!fs.existsSync(path.join(CDN, f))) execFileSync("curl", ["-sf", "-o", path.join(CDN, f), `https://cdn.jsdelivr.net/npm/three@0.128.0/${p}`]);
+const MIME = { ".html": "text/html; charset=utf-8", ".json": "application/json", ".js": "text/javascript", ".css": "text/css", ".png": "image/png" };
+const server = http.createServer((req, res) => {
+  const p = path.join(BUILD, decodeURIComponent(req.url.split("?")[0]).replace(/^\/+/, "") || "index.html");
+  if (!p.startsWith(BUILD) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); return res.end(); }
+  res.writeHead(200, { "content-type": MIME[path.extname(p)] || "application/octet-stream" }); fs.createReadStream(p).pipe(res);
+});
+
+// ---------------------------------------------------------------- inventaire
+const INV = JSON.parse(fs.readFileSync(path.join(D, "inventar/inventar.json"), "utf8"));
+const REG = JSON.parse(fs.readFileSync(path.join(BUILD, "element-motor.json"), "utf8")).elemente;
+const L = JSON.parse(fs.readFileSync(path.join(D, "daten.json"), "utf8")).listen;
+
+// famille de l'inventaire → couche responsable (pour la liste des manques)
+const FAMILIE_SCHICHT = { "Regelkreis": "kern", "Ausnahmen/Optionen": "kern", "Katalog & Verteilung": "kern", "Autonomie": "kern", "Regler": "kern", "Organe/Anschlüsse/Assistenten": "kern",
+  "Kette der Stunde": "kette", "Bedingungen": "kette", "Handlungsketten": "kette", "Profile": "kette", "Josan-Netz": "netz", "Module": "netz", "Schalter": "netz", "Ebenen/Dimensionen/Phasen": "zeit" };
+// préfixe d'id → couche attendue (contrat AGENTEN.md) ; « zeit » : ce que la couche zeit déclare
+const PRAEFIX_SCHICHT = [[/^(zw\.|rk\.|org\.|as\.|aus\.|kat|auto\.|sicht\.|plan\.|ans\.|fae\.|reg\.)/, "kern"], [/^(g\d|g5\.|bs\.|bed\.|kette\.|prof\.|ver\.|luecke|lv)/, "kette"], [/^(fn\.|abl\.|sig\.|start\.|esk|ber\.|mod\.|phase\.|schritt\.|korr\.|schutz\.|ev\.)/, "netz"], [/^ww\./, "wechsel"]];
+
+// TABLE DE CORRESPONDANCE explicite (élément de l'inventaire → ids de la ville). Le reste est retrouvé par les règles
+// automatiques : (1) l'id d'inventaire cité dans info() ; (2) un code du nom (snake_case, a.b, code d'assistant, Glied n,
+// Korrektur n) = dernier segment d'un id de la ville ; (3) les mots du nom dans un même info()/étiquette.
+const TABELLE = {
+  // Regelkreis (contrat : rk.*)
+  "Gesamt-Soll": ["rk.ziel"], "Σ": ["rk.vergleich"], "Vergleicher": ["rk.vergleich"], "Regler (": ["rk.hebel", "zw.tuerme"], "Stellglied": ["rk.hebel", "kat"],
+  "Beobachter": ["rk.beobachter"], "Vorsteuerung": ["rk.vorsteuerung"], "Störung": ["rk.stoerung"], "Alarm": ["rk.alarm"], "langsame Schleife": ["rk.lernen"], "Engpass": ["g3"],
+  "Lücke": ["luecke"], "LV-Hülle": ["lv"], "Leitstand": ["sicht.leitstand"], "Mein Zwilling": ["sicht.mein"], "Katalog": ["kat"],
+};
+
+// ---------------------------------------------------------------- outils texte
+const STOP = new Set("der die das und oder mit von für fuer ein eine einer eines einem einen nicht noch auf aus im in zu zum zur den dem des ist wird werden je als bei nach vor über ueber unter ohne sowie alle jede jeder jeden wenn dann auch nur wie was wer sich sie es er man kein keine pro bis seit durch gegen um am an so da dass hier dort wo the and les des une pour dans avec sur par aux est sont pas plus ne qui que".split(" "));
+const norm = (s) => String(s || "").toLowerCase().replace(/[‚‘’'„“"«»()\[\]{}:;,!?·…→←↔⟷/|=+*<>]/g, " ").replace(/\s+/g, " ").trim();
+const stamm = (w) => w.slice(0, Math.min(w.length, 6));
+function woerter(name) {
+  let n = String(name || "").split(/ — | – /)[0]; if (n.length < 8) n = String(name);
+  return [...new Set(norm(n).split(" ").filter((w) => w.length >= 4 && !STOP.has(w) && !/^\d+$/.test(w)))].slice(0, 5);
+}
+function codes(name) {
+  const s = String(name || ""), out = new Set();
+  (s.match(/\b[a-z][a-z0-9]*(?:_[a-z0-9]+)+\b/g) || []).forEach((x) => out.add(x));
+  (s.match(/\b[a-z]+\.[a-z_]+\b/g) || []).forEach((x) => { out.add(x); out.add(x.split(".").pop()); });
+  const g = s.match(/\bGlied (\d)\b/); if (g) out.add(`g${g[1]}`);
+  const k = s.match(/^Korrektur (\d+)\b/); if (k) out.add(`korr.${k[1]}`);
+  return [...out];
+}
+
+// ---------------------------------------------------------------- navigateur
+async function seiteOeffnen(browser, { width, height, dunkel }) {
+  const ctx = await browser.newContext({ viewport: { width, height }, colorScheme: dunkel ? "dark" : "light", deviceScaleFactor: 1 });
+  const page = await ctx.newPage(); const fehler = [];
+  page.on("console", (m) => { if (m.type() === "error") fehler.push(m.text()); });
+  page.on("pageerror", (e) => fehler.push("pageerror: " + e.message));
+  await page.route("https://cdn.jsdelivr.net/**", (r) => { const f = Object.keys(THREE_DATEIEN).find((x) => r.request().url().endsWith(x)); return f ? r.fulfill({ path: path.join(CDN, f), contentType: "text/javascript" }) : r.abort(); });
+  await page.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.fulfill({ body: "", contentType: "text/css" }));
+  await page.goto(`http://localhost:${PORT}/index.html`, { waitUntil: "load" });
+  await page.waitForFunction(() => document.querySelector(".zw-kopf") || document.querySelector(".zs-fehler"), null, { timeout: 30000 });
+  return { ctx, page, fehler };
+}
+async function ueberlauf(page) {
+  return page.evaluate(() => {
+    const vw = document.documentElement.clientWidth, raus = [];
+    const geklippt = (el) => { for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) { const o = getComputedStyle(p).overflowX; if (o !== "visible") return true; } return false; };
+    for (const el of document.body.querySelectorAll("*")) { const r = el.getBoundingClientRect(); if (r.width && r.right > vw + 1 && getComputedStyle(el).visibility !== "hidden" && !geklippt(el)) raus.push(`${el.tagName.toLowerCase()}.${String(el.className).slice(0, 40)} → ${Math.round(r.right)}`); }
+    return { vw, scroll: document.documentElement.scrollWidth, raus: raus.slice(0, 8), n: raus.length };
+  });
+}
+
+// collecte de tout ce que la ville sait d'elle-même
+async function sammeln(page) {
+  return page.evaluate(() => {
+    const Z = window.ZS, A = window.PlanspielAdapter, ctx = { A, S: {}, ZS: Z };
+    if (!Z.PLATZ.size) Z.plaetzeSammeln(ctx);
+    const ids = new Set([...Z.PLATZ.keys(), ...Z.OBJ.keys()].filter((x) => !String(x).startsWith("_")));
+    const labK = {}; document.querySelectorAll(".zs-lab").forEach((l) => { const k = l.dataset.k; if (k) { ids.add(k); labK[k] = (labK[k] || "") + " " + l.textContent; } });
+    const lohnIds = new Set(); for (const [id, objs] of Z.OBJ) if (objs.some((o) => o.userData.lohn)) lohnIds.add(id);
+    document.querySelectorAll(".zs-lab.lohn[data-k]").forEach((l) => lohnIds.add(l.dataset.k));
+    const R = {};
+    for (const id of ids) {
+      let info = null, von = null; const bez = new Set();
+      for (const s of Z.SCHICHTEN) {
+        if (!info && s.info) { try { const r = s.info(id, ctx); if (r) { info = r; von = s.name; } } catch (e) { /* */ } }
+        if (s.bezug) { try { (s.bezug(id, ctx) || []).forEach((x) => bez.add(x)); } catch (e) { /* */ } }
+      }
+      const i = info || {};
+      const text = [i.name, i.art, i.gruppe, i.satz, i.zustandText, i.schluessel, i.datei, i.funktion, ...(i.fakten || []).flat(), labK[id] || ""].filter(Boolean).join(" | ");
+      R[id] = { schicht: von, name: i.name || null, satz: i.satz || null, text, bezug: [...bez].filter((x) => x !== id), klick: Z.OBJ.has(id) || !!labK[id], lohn: lohnIds.has(id) || !!i.lohn, register: i.register || [], zustand: i.zustand || null };
+    }
+    const lauf = (Z.SZENARIEN || []).map((s) => ({ id: s.id, titel: s.titel, schritte: s.schritte.map((x) => ({ t: x.t, text: x.text, licht: x.licht || [], effekte: x.effekte || [] })) }));
+    const wechsel = (Z.WECHSEL || []).map((w) => ({ id: w.id, inv: w.inv, name: w.name, status: w.status, bei: w.bei || null, fehlt: w.fehlt || null, von: w.vonId, nach: w.nachIds }));
+    return { R, lauf, wechsel, schichten: Z.SCHICHTEN.map((s) => s.name), seitentext: document.body.innerText, zoom: document.querySelectorAll("[data-zoom]").length, sicht: document.querySelectorAll("[data-sicht]").length, plaene: document.querySelectorAll("[data-plan]").length, ansicht: document.querySelectorAll("[data-ansicht]").length };
+  });
+}
+
+(async () => {
+  await new Promise((r) => server.listen(PORT, r));
+  const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
+  const fehler = [], captures = [];
+  const cap = async (page, name) => { const p = path.join(AUS, name); await page.screenshot({ path: p }); captures.push(p); };
+
+  // --- 1440 sombre : données, FPS, vue Abhängigkeiten
+  const H = await seiteOeffnen(browser, { width: 1440, height: 900, dunkel: true });
+  await H.page.waitForTimeout(6000);
+  const fps = await H.page.evaluate(() => new Promise((res) => { let n = 0; const t0 = performance.now(); const f = () => { n += 1; if (performance.now() - t0 < 3000) requestAnimationFrame(f); else res(n / ((performance.now() - t0) / 1000)); }; requestAnimationFrame(f); }));
+  const gedrosselt = await H.page.evaluate(() => window.ZS.gedrosselt());
+  const meshes = await H.page.evaluate(() => { let m = 0; const e = [...window.ZS.OBJ.values()][0]; let s = e && e[0]; while (s && s.parent) s = s.parent; if (s) s.traverse((o) => { if (o.isMesh || o.isLine || o.isInstancedMesh) m += 1; }); return m; });
+  await cap(H.page, "stadt-1440-dunkel.png");
+  const daten = await sammeln(H.page);
+  await H.page.evaluate(() => document.querySelector('[data-ansicht="abh"]').click()); await H.page.waitForTimeout(1500); await cap(H.page, "stadt-1440-abhaengigkeiten.png");
+  // un clic sur une Wechselwirkung (si dessinée) : le panneau s'ouvre
+  const wwKlick = await H.page.evaluate(() => { const l = document.querySelector('.zs-lab[data-k^="ww."]'); if (!l) return null; l.click(); return l.dataset.k; });
+  let wwPanel = null; if (wwKlick) { await H.page.waitForTimeout(800); wwPanel = await H.page.evaluate(() => (document.querySelector("#zs-panel.offen") || {}).innerText || null); await cap(H.page, "stadt-1440-wechsel-panel.png"); }
+  // plan 2D
+  await H.page.keyboard.press("Escape"); await H.page.evaluate(() => document.querySelector('[data-modus="plan"]').click()); await H.page.waitForTimeout(800);
+  const plan = await H.page.evaluate(() => ({ k: [...document.querySelectorAll(".pp[data-k]")].map((x) => x.dataset.k), lohn: document.querySelectorAll(".pp[aria-disabled]").length, platz: [...window.ZS.PLATZ.keys()].filter((x) => !x.startsWith("_")).length }));
+  await cap(H.page, "stadt-1440-plan.png");
+  fehler.push(...H.fehler.map((f) => "1440 dunkel: " + f));
+  const ueb = {}; ueb["1440 dunkel"] = await ueberlauf(H.page); await H.ctx.close();
+
+  for (const [w, h, dunkel] of [[1440, 900, false], [390, 844, false], [390, 844, true]]) {
+    const S = await seiteOeffnen(browser, { width: w, height: h, dunkel }); await S.page.waitForTimeout(3500);
+    const key = `${w} ${dunkel ? "dunkel" : "hell"}`; ueb[key] = await ueberlauf(S.page);
+    await cap(S.page, `stadt-${w}-${dunkel ? "dunkel" : "hell"}.png`); fehler.push(...S.fehler.map((f) => key + ": " + f)); await S.ctx.close();
+  }
+  await browser.close(); server.close();
+
+  // ---------------------------------------------------------------- évaluation
+  const R = daten.R, IDS = Object.keys(R);
+  const letzte = new Map(); for (const id of IDS) { const k = id.toLowerCase().split(".").pop(); if (!letzte.has(k)) letzte.set(k, []); letzte.get(k).push(id); letzte.set(id.toLowerCase(), [id]); }
+  const TXT = IDS.map((id) => ({ id, t: norm(R[id].text), n: norm(R[id].name) }));
+  const ALLES = norm(daten.seitentext + " " + TXT.map((x) => x.t).join(" ") + " " + daten.lauf.map((s) => s.titel + " " + s.schritte.map((x) => x.text).join(" ")).join(" "));
+  const schichtVon = (id) => (R[id] && R[id].schicht) || (PRAEFIX_SCHICHT.find(([re]) => re.test(id)) || [0, "?"])[1];
+
+  function textTreffer(name) {
+    const w = woerter(name); if (!w.length) return [];
+    const st = w.map(stamm), need = w.length === 1 ? 1 : w.length === 2 ? 2 : Math.ceil(w.length * 0.67);
+    const hits = [];
+    for (const x of TXT) { const quelle = w.length === 1 ? x.n : x.t; const n = st.filter((s) => quelle.includes(s)).length; if (n >= need) hits.push([x.id, n]); }
+    return hits.sort((a, b) => b[1] - a[1]).slice(0, 12).map((h) => h[0]);
+  }
+  const EL = new Map();
+  for (const e of INV.elemente) {
+    let wie = null, ids = [];
+    const ref = TXT.filter((x) => x.t.includes(e.id.toLowerCase())).map((x) => x.id);
+    if (ref.length) { wie = "id"; ids = ref; }
+    if (!wie) { for (const [k, v] of Object.entries(TABELLE)) if (e.name.includes(k)) { const da = v.filter((x) => R[x]); if (da.length) { wie = "table"; ids = da; break; } } }
+    if (!wie) { const c = codes(e.name).flatMap((k) => letzte.get(k.toLowerCase()) || []); const asc = (e.name.match(/^([A-Z]{1,3}\d+[a-z]?) · /) || [])[1];
+      if (asc) IDS.filter((id) => id.toLowerCase() === `as.${asc.toLowerCase()}` || norm(R[id].name).startsWith(asc.toLowerCase() + " ")).forEach((id) => c.push(id));
+      if (c.length) { wie = "code"; ids = [...new Set(c)]; } }
+    if (!wie) { const t = textTreffer(e.name); if (t.length) { wie = "texte"; ids = t; } }
+    EL.set(e.id, { e, wie, ids });
+  }
+  const bez = (a, b) => (R[a] && R[a].bezug.includes(b)) || (R[b] && R[b].bezug.includes(a));
+  const lauf = daten.lauf;
+  const WW = [];
+  for (const w of INV.wechselwirkungen) {
+    const V = w.von.flatMap((x) => (EL.get(x) || {}).ids || []), N = w.nach.flatMap((x) => (EL.get(x) || {}).ids || []);
+    let wie = null;
+    if (TXT.some((x) => x.t.includes(w.id.toLowerCase()))) wie = "id";
+    if (!wie && V.length && N.length) {
+      outer: for (const a of V) for (const b of N) { if (a === b || bez(a, b)) { wie = "bezug"; break outer; } }
+      if (!wie) for (const s of lauf) for (const st of s.schritte) { const l = new Set([...st.licht, ...st.effekte.flatMap((f) => [f.von, f.nach])]); if (V.some((a) => l.has(a)) && N.some((b) => l.has(b))) { wie = "scénario"; break; } }
+    }
+    if (!wie && (w.draht ? IDS.some((id) => id.toLowerCase().endsWith("." + w.draht.toLowerCase())) : false)) wie = "code";
+    if (!wie) { const t = textTreffer(w.was); if (t.length && V.length + N.length > 0 && t.some((x) => V.includes(x) || N.includes(x) || x.startsWith("ww."))) wie = "texte"; }
+    const fam = [...new Set([...w.von, ...w.nach].map((x) => FAMILIE_SCHICHT[((EL.get(x) || {}).e || {}).familie] || "?"))];
+    WW.push({ w, wie, V, N, schicht: fam.length > 1 ? "wechsel" : fam[0], fehltEnde: [...w.von, ...w.nach].filter((x) => !(EL.get(x) || {}).wie) });
+  }
+  const SZ = INV.szenarien.map((s) => { const w = woerter(s.name.replace(/^Propagation \d+ — /, "")); const st = w.map(stamm); const need = Math.max(1, Math.ceil(st.length * 0.6));
+    const t = lauf.find((x) => { const h = norm(x.titel + " " + x.schritte.map((y) => y.text).join(" ")); return st.filter((k) => h.includes(k)).length >= need; }); return { s, ok: !!t, wo: t ? t.titel : null }; });
+  const EB = INV.ebenen.map((x) => ({ x, ok: textTreffer(x.name).length > 0 || (x.id === "EB-01" && daten.zoom === 5) || (x.id === "EB-11" && daten.sicht === 3 && daten.plaene === 3) }));
+  const PH = INV.phasen.map((p) => { const c = codes(p.name).concat(p.art === "umsetzung" ? [`schritt.${(p.name.match(/\d+/) || [])[0]}`] : []); const id = c.find((k) => R[k] || letzte.has(k)); return { p, ok: !!id || textTreffer(p.name + " " + p.text).length > 0, wo: id || null }; });
+  const WO = INV.woerter.map((x) => { if (x.art !== "pflicht") return { x, ok: null }; const kern = norm(String(x.wort).split(/ ; | \(|—/)[0]).replace(/\bx von y\b|\bn\b/g, "").trim(); const st = kern.split(" ").filter((y) => y.length > 2).map(stamm); return { x, ok: st.length ? st.every((k) => ALLES.includes(k)) : null }; });
+
+  // comptes
+  const zaehl = (re) => IDS.filter((id) => re.test(id)).length;
+  const hat = (re, s) => TXT.some((x) => re.test(x.id) && x.t.includes(s));
+  const COUNTS = [
+    ["Glieder g1…g7", 7, zaehl(/^g[1-7]$/), "kette"], ["Bedingungen bed.*", 8, zaehl(/^bed\.(?!gleis$)[a-z_]+$/), "kette"], ["Funktionen fn.*", 17, zaehl(/^fn\.[a-z_]+$/), "netz"], ["Abläufe abl.*", 53, zaehl(/^abl\.[a-z_0-9]+$/), "netz"],
+    ["Signale sig.*", 46, zaehl(/^sig\.(?!ohne$|licht$)[a-z_0-9:]+$/), "netz"], ["Starter start.*", 8, zaehl(/^start\./), "netz"], ["Profile prof.* (15)", 15, IDS.filter((id) => /^prof\./.test(id) && !/^prof\.(mitarbeiter|sakra|cockpit)$/.test(id)).length, "kette"],
+    ["Module mod.* (+ mod.konzept)", 72, zaehl(/^mod\.(?!konzept$)/), "netz"], ["Bereiche ber.*", 9, zaehl(/^ber\./), "netz"], ["Katalog 1535 (kat)", 1535, hat(/^kat/, "1535") || hat(/^kat/, "1.535") ? 1535 : 0, "kern"], ["Organe org.*", 7, zaehl(/^org\.[a-z_]+$/), "kern"],
+    ["Anschlüsse anschl.*", 7, zaehl(/^anschl\.\d+$/), "kern"], ["Fähigkeiten faehig.*", 12, zaehl(/^faehig\.[a-z0-9_]+$/), "kern"],
+    ["Assistenten as.*", 184, zaehl(/^as\./), "kern"], ["Handlungsketten kette.*", 10, zaehl(/^kette\.[a-z_]+$/), "kette"], ["Ereignisse ev.*", 8, zaehl(/^ev\./), "netz"], ["Umsetzungsschritte schritt.*", 8, zaehl(/^schritt\.\d+$/), "netz"],
+    ["Korrekturen korr.*", 15, zaehl(/^korr\.\d+$/), "netz"], ["Zoomstufen [data-zoom]", 5, daten.zoom, "seite"], ["Sichten", 3, daten.sicht, "seite"], ["Pläne", 3, daten.plaene, "seite"], ["Ausnahmen aus.<n>", null, zaehl(/^aus\.\d+$/), "kern"],
+    ["Verteilregeln kat.regel.*", 11, zaehl(/^kat\.regel\./), "kern"], ["Autonomie auto.*", 5, zaehl(/^auto\.\d$/), "kern"], ["Phasen phase.*", null, zaehl(/^phase\./), "netz"], ["Schutz schutz.*", null, zaehl(/^schutz\./), "netz"], ["Wechselwirkungen ww.*", null, zaehl(/^ww\./), "wechsel"],
+  ];
+
+  // clic : satz + registre
+  const klick = IDS.filter((id) => R[id].klick);
+  const ohneSatz = klick.filter((id) => !R[id].satz), ohneReg = klick.filter((id) => !REG[id]);
+  const planFehlt = IDS.filter((id) => daten.R[id] && !plan.k.includes(id) && !R[id].lohn).filter((id) => id && !id.startsWith("_"));
+  const proSchicht = (liste) => { const o = {}; liste.forEach((id) => { const s = schichtVon(id); (o[s] = o[s] || []).push(id); }); return o; };
+
+  // ---------------------------------------------------------------- PRUEFUNG.md
+  const ok = (b) => (b === null ? "à vérifier" : b ? "OK" : "MANQUE");
+  const zeilen = [];
+  const gruppen = (liste, key) => { const g = new Map(); liste.forEach((x) => { const k = key(x); if (!g.has(k)) g.set(k, []); g.get(k).push(x); }); return g; };
+  const elG = gruppen([...EL.values()], (x) => `${x.e.familie} · ${x.e.gruppe}`);
+  const wwG = gruppen(WW, (x) => x.w.gruppe);
+  const eOK = [...EL.values()].filter((x) => x.wie).length, wOK = WW.filter((x) => x.wie).length;
+  const sOK = SZ.filter((x) => x.ok).length, ebOK = EB.filter((x) => x.ok).length, phOK = PH.filter((x) => x.ok).length;
+  const woP = WO.filter((x) => x.ok !== null), woOK = woP.filter((x) => x.ok).length;
+  const cOK = COUNTS.filter(([, s, f]) => s == null || f === s).length;
+  const ubOK = Object.values(ueb).every((u) => u.n === 0 && u.scroll <= u.vw);
+  const gez = daten.wechsel.filter((w) => w.status === "gezeichnet");
+
+  zeilen.push(`# Stadt 3D — banc « rien ne manque » (PRUEFUNG)`, ``,
+    `Généré par \`scripts/planspiel-1215/stadt-pruefen.cjs\` le ${new Date().toISOString().slice(0, 16).replace("T", " ")} UTC. Base : \`inventar/inventar.json\` (${INV.elemente.length} éléments, ${INV.wechselwirkungen.length} interactions dont ${INV.draehte.length} Drähte, ${INV.szenarien.length} scénarios, ${INV.ebenen.length} hiérarchies, ${INV.phasen.length} phases, ${INV.woerter.length} mots).`,
+    `Couches présentes : ${daten.schichten.join(", ")} (fichiers : ${SCHICHT_DATEIEN.join(", ")}). Ids dans la ville : ${IDS.length} (cliquables : ${klick.length}).`, ``,
+    `## Résumé`, ``,
+    `**Éléments ${eOK}/${INV.elemente.length} · interactions ${wOK}/${INV.wechselwirkungen.length} · scénarios ${sOK}/${SZ.length} · hiérarchies ${ebOK}/${EB.length} · phases ${phOK}/${PH.length} · mots obligatoires ${woOK}/${woP.length} · comptes ${cOK}/${COUNTS.length} · erreurs console ${fehler.length} · débordement ${ubOK ? "aucun" : "OUI"} · plan 2D ${planFehlt.length ? planFehlt.length + " ids absents" : "complet"} · FPS 1440 ${fps.toFixed(1)}${gedrosselt ? " (animations coupées : < 30 img/s)" : ""}.**`, ``,
+    `Comment un élément est « trouvé » : (id) l'id d'inventaire est cité dans un info() ; (table) table de correspondance du banc ; (code) un code du nom (snake_case, Glied n, Korrektur n, code d'assistant) est le dernier segment d'un id ; (texte) les mots du nom se lisent dans un même info() ou une même étiquette. Une interaction est trouvée si ses deux bouts sont trouvés et reliés (bezug d'une couche, ou un même pas de scénario), ou si son id / son texte est dans une Wechselwirkung. « texte » est une preuve faible : à confirmer à l'œil.`, ``);
+
+  zeilen.push(`## 1. Contrôles techniques`, ``, `| Contrôle | Attendu | Trouvé | État |`, `|---|---|---|---|`,
+    `| Erreurs de console (5 pages) | 0 | ${fehler.length} | ${ok(!fehler.length)} |`,
+    `| Ids cliquables avec info().satz | ${klick.length} | ${klick.length - ohneSatz.length} | ${ok(!ohneSatz.length)} |`,
+    `| Ids cliquables dans le registre (element-motor.json construit, ${Object.keys(REG).length} entrées) | ${klick.length} | ${klick.length - ohneReg.length} | ${ok(!ohneReg.length)} |`,
+    `| Plan 2D : tous les ids placés | ${plan.platz} | ${plan.k.length + plan.lohn} (dont ${plan.lohn} paie sans lien) | ${ok(plan.k.length + plan.lohn >= plan.platz)} |`,
+    ...Object.entries(ueb).map(([k, u]) => `| Débordement horizontal ${k} | 0 | ${u.n}${u.raus.length ? " : " + u.raus.slice(0, 3).join(" ; ").replace(/\|/g, "/") : ""} | ${ok(u.n === 0 && u.scroll <= u.vw)} |`),
+    `| FPS moyen 1440 (après 6 s, sur 3 s, swiftshader logiciel) | ≥ 30 visé | ${fps.toFixed(1)} | ${fps >= 30 ? "OK" : "LENT (rendu logiciel)"} |`,
+    `| Meshes et lignes dans la scène | < 3000 visé | ${meshes} | ${meshes < 3000 ? "OK" : "LOURD"} |`,
+    `| Clic sur une Wechselwirkung → panneau | ouvert | ${wwKlick ? (wwPanel ? wwKlick + " ouvert" : wwKlick + " fermé") : "aucune ww dessinée"} | ${ok(!!wwPanel)} |`, ``);
+  if (fehler.length) zeilen.push("Erreurs :", "", ...[...new Set(fehler)].slice(0, 15).map((f) => "- `" + f.slice(0, 220).replace(/`/g, "'") + "`"), "");
+
+  zeilen.push(`## 2. Comptes`, ``, `| Élément | Attendu | Trouvé | État |`, `|---|---|---|---|`, ...COUNTS.map(([n, s, f]) => `| ${n} | ${s == null ? "—" : s} | ${f} | ${s == null ? "info" : ok(f === s)} |`), ``);
+
+  zeilen.push(`## 3. Éléments de l'inventaire, par famille`, ``, `| Famille · groupe | Attendu | Trouvé | id/table/code | texte | État |`, `|---|---|---|---|---|---|`);
+  for (const [k, l] of elG) { const f = l.filter((x) => x.wie).length, s = l.filter((x) => x.wie && x.wie !== "texte").length; zeilen.push(`| ${k} | ${l.length} | ${f} | ${s} | ${f - s} | ${f === l.length ? "OK" : "MANQUE " + (l.length - f)} |`); }
+  zeilen.push(``, `## 4. Interactions de l'inventaire, par groupe (Drähte regroupés)`, ``, `| Groupe | Attendu | Trouvé | État |`, `|---|---|---|---|`);
+  for (const [k, l] of wwG) { const f = l.filter((x) => x.wie).length; zeilen.push(`| ${k} | ${l.length} | ${f} | ${f === l.length ? "OK" : "MANQUE " + (l.length - f)} |`); }
+  zeilen.push(``, `## 5. Scénarios, hiérarchies, phases, mots`, ``, `| Item | Attendu | Trouvé | État |`, `|---|---|---|---|`,
+    ...SZ.map((x) => `| ${x.s.id} ${x.s.name.slice(0, 70).replace(/\|/g, "/")} | 1 | ${x.wo ? "« " + x.wo + " »" : "—"} | ${ok(x.ok)} |`),
+    ...EB.map((x) => `| ${x.x.id} ${x.x.name.replace(/\|/g, "/")} | 1 | ${x.ok ? 1 : 0} | ${ok(x.ok)} |`),
+    ...[...gruppen(PH, (x) => x.p.art)].map(([k, l]) => `| Phasen · ${k} | ${l.length} | ${l.filter((x) => x.ok).length} | ${l.every((x) => x.ok) ? "OK" : "MANQUE " + l.filter((x) => !x.ok).length} |`),
+    `| Mots obligatoires (pflicht) dans la page ou un info() | ${woP.length} | ${woOK} | ${woOK === woP.length ? "OK" : "MANQUE " + (woP.length - woOK)} |`,
+    `| Interdits / forme / règles (${WO.length - woP.length}) | — | — | à vérifier à l'œil |`, ``);
+
+  zeilen.push(`## 6. Couche wechsel — interactions entre quartiers`, ``, `${W_TXT()}`, ``);
+  function W_TXT() {
+    const bei = daten.wechsel.filter((w) => w.status === "bei"), feh = daten.wechsel.filter((w) => w.status === "fehlt");
+    return [`Candidats : ${daten.wechsel.length} · dessinés ici : ${gez.length} · déjà reliés par une autre couche (non redessinés) : ${bei.length} · un bout absent de la ville : ${feh.length}.`, ``,
+      `| ww | Inventaire | Wechselwirkung | De → vers | État |`, `|---|---|---|---|---|`,
+      ...daten.wechsel.map((w) => `| ${w.id} | ${w.inv} | ${w.name.replace(/\|/g, "/")} | ${w.von || "?"} → ${(w.nach || []).join(", ") || "?"} | ${w.status === "gezeichnet" ? "dessinée" : w.status === "bei" ? "chez " + w.bei : "bout absent : " + (w.fehlt || []).join(" ; ")} |`)].join("\n");
+  }
+
+  // manques par couche
+  zeilen.push(`## 7. Manques, par couche (avec suggestion)`, ``);
+  const manq = {}; const push = (s, t) => (manq[s] = manq[s] || []).push(t);
+  for (const x of EL.values()) if (!x.wie) push(FAMILIE_SCHICHT[x.e.familie] || "?", `élément ${x.e.id} « ${x.e.name.slice(0, 90)} » (${x.e.gruppe}${x.e.zeichnung ? " ; dessin prévu : " + String(x.e.zeichnung).slice(0, 70) : ""})`);
+  for (const x of WW) if (!x.wie && !x.w.draht) push(x.schicht, `interaction ${x.w.id} « ${String(x.w.was).slice(0, 80)} » (${x.w.gruppe}) ${x.fehltEnde.length ? "— bout(s) introuvable(s) : " + x.fehltEnde.join(", ") : "— bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()"}`);
+  const drFehlt = WW.filter((x) => x.w.draht && !x.wie); if (drFehlt.length) push("netz", `Drähte non retrouvés : ${drFehlt.length}/${INV.draehte.length} (ex. ${drFehlt.slice(0, 8).map((x) => x.w.draht).join(", ")}) — suggestion : citer l'id de l'interaction (I-xxxx) ou le code du Draht dans info() de l'aiguillage, ou relier signal ↔ Ablauf dans bezug()`);
+  for (const [s, l] of Object.entries(proSchicht(ohneSatz))) push(s, `ids cliquables sans info().satz (${l.length}) : ${l.slice(0, 20).join(", ")}${l.length > 20 ? " …" : ""}`);
+  for (const [s, l] of Object.entries(proSchicht(ohneReg))) push(s, `ids cliquables sans entrée de registre stadt/motor-${s}.json (${l.length}) : ${l.slice(0, 20).join(", ")}${l.length > 20 ? " …" : ""}`);
+  for (const [n, s, f, sch] of COUNTS) if (s != null && f !== s) push(sch, `compte « ${n} » : attendu ${s}, trouvé ${f}`);
+  for (const x of SZ) if (!x.ok) push(/Propagation|Kaskade|Netz|Eskalation|Was wäre/.test(x.s.name) ? "netz" : /Montag|Vertretung|LN fehlt|Wochenplan/.test(x.s.name) ? "kette" : "zeit", `scénario ${x.s.id} « ${x.s.name.slice(0, 80)} » absent de ZS.SZENARIEN — suggestion : ZS.szenario({ titel: … })`);
+  for (const x of PH) if (!x.ok) push("zeit", `phase ${x.p.id} « ${x.p.name} » (${x.p.art}) — suggestion : borne phase.* / korr.* / schritt.* avec info()`);
+  for (const x of EB) if (!x.ok) push("zeit", `hiérarchie ${x.x.id} « ${x.x.name} » non lisible dans la ville`);
+  for (const x of woP) if (!x.ok) push("toutes", `mot obligatoire « ${x.x.wort.slice(0, 70)} » introuvable (${x.x.wann})`);
+  if (fehler.length) push("toutes", `${fehler.length} erreurs de console (voir §1)`);
+  for (const s of ["kern", "kette", "netz", "zeit", "wechsel", "toutes", "?"]) if (manq[s]) { const l = manq[s]; zeilen.push(`### ${s} — ${l.length} point(s)${daten.schichten.includes(s) || s === "toutes" || s === "?" ? "" : " (couche absente du build)"}`, ``, ...l.slice(0, 120).map((t) => `- ${t.replace(/\|/g, "/")}`), l.length > 120 ? `- … et ${l.length - 120} de plus (voir pruefung.json)` : "", ``); }
+  zeilen.push(`## 8. Captures`, ``, ...captures.map((c) => `- \`${c}\``), ``);
+  fs.writeFileSync(path.join(D, "stadt/PRUEFUNG.md"), zeilen.join("\n"));
+  fs.writeFileSync(path.join(AUS, "pruefung.json"), JSON.stringify({ fps, fehler, ueb, COUNTS, elemente: [...EL.values()].map((x) => ({ id: x.e.id, wie: x.wie, ids: x.ids.slice(0, 5) })), ww: WW.map((x) => ({ id: x.w.id, wie: x.wie })), manq }, null, 1));
+  console.log(`éléments ${eOK}/${INV.elemente.length} · interactions ${wOK}/${INV.wechselwirkungen.length} · scénarios ${sOK}/${SZ.length} · comptes ${cOK}/${COUNTS.length} · console ${fehler.length} · débordement ${ubOK ? "non" : "OUI"} · FPS ${fps.toFixed(1)} · ww dessinées ${gez.length}/${daten.wechsel.length}`);
+  console.log("PRUEFUNG.md écrit ; captures :", AUS);
+})().catch((e) => { console.error(e); server.close(); process.exit(1); });

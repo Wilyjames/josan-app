@@ -1,0 +1,406 @@
+{
+ "_quelle": "stadt/schicht-zeit.js — Zeit-Dimension und „Und wenn?“ (Planspiel 1215). Dateien im Code geprüft (lecture seule).",
+ "elemente": {
+  "zeit.band": {
+   "datei": "src/modules/zwillingRegler/q6/zeitraum.js",
+   "funktion": "versatz · fensterFrei · spanne (ZURUECK 12, VOR 4)",
+   "schirm": "Lage › Leitstand › Zeitregler",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx → q6/Zeitregler.jsx",
+   "rollen": "Geschäftsführung, Administrator"
+  },
+  "zeit.historie": {
+   "datei": "src/modules/zwillingRegler/q2rest/schwellenVorschlag.js",
+   "funktion": "Soll Rang 5 „Historie“ (4 beste von 12 Wochen) · q6/zeitraum.js#HISTORIE_WOCHEN",
+   "schirm": "Zwilling-Steuerung › Schwellen",
+   "route": "/zwilling_regler",
+   "komponente": "src/modules/zwillingRegler/q2rest/SchwellenVorschlaege.jsx",
+   "rollen": "Geschäftsführung, Administrator"
+  },
+  "zeit.rueckblick": {
+   "datei": "src/modules/tagesbericht/rejeuReglage.js",
+   "funktion": "rejeuVergleich · rejeuPlan (+ q2/wocheNachspielen.js#wocheSchritte)",
+   "schirm": "Digitaler Zwilling › Entscheidungen & Abläufe › Cockpit › Regel testen",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/NetzCockpit.jsx → NetzRegelTest.jsx",
+   "rollen": "Leitung",
+   "register": [
+    "Z-REG-03",
+    "Z-ABL-08"
+   ]
+  },
+  "zeit.kw47": {
+   "datei": "src/modules/tagesbericht/rejeuReglage.js",
+   "funktion": "rejeuPlanSchritte (Woche für Woche)",
+   "schirm": "Zwilling-Steuerung › Glieder › Woche nachspielen",
+   "route": "/zwilling_regler",
+   "komponente": "src/modules/zwillingRegler/q2/WocheNachspielen.jsx",
+   "rollen": "Geschäftsführung, Administrator"
+  },
+  "zeit.geist.kw47": {
+   "datei": "src/modules/tagesbericht/rejeuReglage.js",
+   "funktion": "rejeuPlanSchritte · rejeuHistorieSchritte",
+   "schirm": "Digitaler Zwilling › Entscheidungen & Abläufe › Cockpit › Regel testen",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/NetzRegelTest.jsx",
+   "rollen": "Leitung"
+  },
+  "zeit.kw48": {
+   "datei": "src/modules/tagesbericht/rejeuReglage.js",
+   "funktion": "rejeuPlanSchritte (Woche für Woche)",
+   "schirm": "Zwilling-Steuerung › Glieder › Woche nachspielen",
+   "route": "/zwilling_regler",
+   "komponente": "src/modules/zwillingRegler/q2/WocheNachspielen.jsx",
+   "rollen": "Geschäftsführung, Administrator"
+  },
+  "zeit.geist.kw48": {
+   "datei": "src/modules/tagesbericht/rejeuReglage.js",
+   "funktion": "rejeuPlanSchritte · rejeuHistorieSchritte",
+   "schirm": "Digitaler Zwilling › Entscheidungen & Abläufe › Cockpit › Regel testen",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/NetzRegelTest.jsx",
+   "rollen": "Leitung"
+  },
+  "zeit.kw49": {
+   "datei": "src/modules/tagesbericht/rejeuReglage.js",
+   "funktion": "rejeuPlanSchritte (Woche für Woche)",
+   "schirm": "Zwilling-Steuerung › Glieder › Woche nachspielen",
+   "route": "/zwilling_regler",
+   "komponente": "src/modules/zwillingRegler/q2/WocheNachspielen.jsx",
+   "rollen": "Geschäftsführung, Administrator"
+  },
+  "zeit.geist.kw49": {
+   "datei": "src/modules/tagesbericht/rejeuReglage.js",
+   "funktion": "rejeuPlanSchritte · rejeuHistorieSchritte",
+   "schirm": "Digitaler Zwilling › Entscheidungen & Abläufe › Cockpit › Regel testen",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/NetzRegelTest.jsx",
+   "rollen": "Leitung"
+  },
+  "zeit.kw50": {
+   "datei": "src/modules/tagesbericht/rejeuReglage.js",
+   "funktion": "rejeuPlanSchritte (Woche für Woche)",
+   "schirm": "Zwilling-Steuerung › Glieder › Woche nachspielen",
+   "route": "/zwilling_regler",
+   "komponente": "src/modules/zwillingRegler/q2/WocheNachspielen.jsx",
+   "rollen": "Geschäftsführung, Administrator"
+  },
+  "zeit.geist.kw50": {
+   "datei": "src/modules/tagesbericht/rejeuReglage.js",
+   "funktion": "rejeuPlanSchritte · rejeuHistorieSchritte",
+   "schirm": "Digitaler Zwilling › Entscheidungen & Abläufe › Cockpit › Regel testen",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/NetzRegelTest.jsx",
+   "rollen": "Leitung"
+  },
+  "zeit.kw51": {
+   "datei": "src/modules/zwillingRegler/leitstand/ausnahmen.js",
+   "funktion": "zeitraumFenster(\"woche\") · ZEITRAEUME",
+   "schirm": "Lage › Leitstand",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "Geschäftsführung, Administrator"
+  },
+  "zeit.kw52": {
+   "datei": "src/modules/zwillingRegler/etape6/vorausblick.js",
+   "funktion": "abdeckung4Wochen (+ lib/bedarfsprognose.js#bedarfsprognose)",
+   "schirm": "Lage › Vorausblick",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/etape6/components/Vorausblick.jsx",
+   "rollen": "Geschäftsführung, Administrator, Einsatzleitung"
+  },
+  "zeit.kw53": {
+   "datei": "src/modules/zwillingRegler/etape6/vorausblick.js",
+   "funktion": "abdeckung4Wochen (+ lib/bedarfsprognose.js#bedarfsprognose)",
+   "schirm": "Lage › Vorausblick",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/etape6/components/Vorausblick.jsx",
+   "rollen": "Geschäftsführung, Administrator, Einsatzleitung"
+  },
+  "zeit.kw01": {
+   "datei": "src/modules/zwillingRegler/etape6/vorausblick.js",
+   "funktion": "abdeckung4Wochen (+ lib/bedarfsprognose.js#bedarfsprognose)",
+   "schirm": "Lage › Vorausblick",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/etape6/components/Vorausblick.jsx",
+   "rollen": "Geschäftsführung, Administrator, Einsatzleitung"
+  },
+  "zeit.kw02": {
+   "datei": "src/modules/zwillingRegler/etape6/vorausblick.js",
+   "funktion": "abdeckung4Wochen (+ lib/bedarfsprognose.js#bedarfsprognose)",
+   "schirm": "Lage › Vorausblick",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/etape6/components/Vorausblick.jsx",
+   "rollen": "Geschäftsführung, Administrator, Einsatzleitung"
+  },
+  "zeit.jetzt": {
+   "datei": "src/modules/zwillingRegler/stundenKette.js",
+   "funktion": "frische(stand, jetzt) · Stand der Messung",
+   "schirm": "Lage › Leitstand",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "Geschäftsführung, Administrator"
+  },
+  "zeit.frische": {
+   "datei": "src/modules/zwillingRegler/stundenKette.js",
+   "funktion": "frische · FRISCH_STUNDEN = 24 (Frist „veraltet · Messung“, q1FristWirkt)",
+   "schirm": "Zwilling-Steuerung › Fristen",
+   "route": "/zwilling_regler",
+   "komponente": "src/modules/zwillingRegler/leitstand/ReglerVoll.jsx#FristenTab",
+   "rollen": "Geschäftsführung, Administrator"
+  },
+  "zeit.28": {
+   "datei": "src/modules/zwillingRegler/etape6/vorausblick.js",
+   "funktion": "abdeckung4Wochen · q2rest/prognoseIst.js (VORLAUF_MIN 7 · VORLAUF_MAX 28)",
+   "schirm": "Lage › Vorausblick",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/etape6/components/Vorausblick.jsx",
+   "rollen": "Geschäftsführung, Administrator, Einsatzleitung"
+  },
+  "zeit.vorschau": {
+   "datei": "src/lib/vorschauAblauf.js",
+   "funktion": "ablaufVorschau · vorschauHorizont (VORSCHAU_HORIZONT_MAX = 365)",
+   "schirm": "Lage › Vorausblick (Horizont in Stammdaten)",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/etape6/components/Vorausblick.jsx",
+   "rollen": "Verwaltung, Fuhrpark, Material, Leitung"
+  },
+  "zeit.monat": {
+   "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
+   "funktion": "MonatsAbschluss (Lohn-Monat) · q2/abschlussHindernisse.js#abschlussHindernisse",
+   "schirm": null,
+   "route": null,
+   "komponente": null,
+   "lohn": true,
+   "hinweis": "Lohn bleibt außen: grau, kein Link."
+  },
+  "zeit.regler": {
+   "datei": "src/modules/zwillingRegler/q6/zeitraum.js",
+   "funktion": "versatz · fensterFrei (w:−12 … w:+4)",
+   "schirm": "Lage › Leitstand › Zeitregler",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/q6/Zeitregler.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "register": [
+    "Z-ROB-14"
+   ]
+  },
+  "zeit.vorwoche": {
+   "datei": "src/modules/zwillingRegler/leitstand/ausnahmen.js",
+   "funktion": "ZEITRAEUME · zeitraumFenster(\"vorwoche\")",
+   "schirm": "Lage › Leitstand › Zeitregler",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/q6/Zeitregler.jsx",
+   "rollen": "Geschäftsführung, Administrator"
+  },
+  "zeit.woche": {
+   "datei": "src/modules/zwillingRegler/leitstand/ausnahmen.js",
+   "funktion": "ZEITRAEUME · zeitraumFenster(\"woche\")",
+   "schirm": "Lage › Leitstand › Zeitregler",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/q6/Zeitregler.jsx",
+   "rollen": "Geschäftsführung, Administrator"
+  },
+  "zeit.naechste": {
+   "datei": "src/modules/zwillingRegler/leitstand/ausnahmen.js",
+   "funktion": "ZEITRAEUME · zeitraumFenster(\"naechste\")",
+   "schirm": "Lage › Leitstand › Zeitregler",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/q6/Zeitregler.jsx",
+   "rollen": "Geschäftsführung, Administrator"
+  },
+  "zeit.f.kette": {
+   "datei": "src/modules/zwillingRegler/kettePremium/wahrheit.js",
+   "funktion": "ketteBerechnen · reglerPremium/modell.js#ketteZiele",
+   "schirm": "Zwilling › Kette",
+   "route": "/lage",
+   "komponente": "src/modules/smart/components/Lage.jsx",
+   "rollen": "Geschäftsführung, Administrator"
+  },
+  "zeit.f.lage": {
+   "datei": "src/modules/zwillingRegler/leitstandPremium/modell.js",
+   "funktion": "leitstandRechnen · heldSatz",
+   "schirm": "Lage › Leitstand",
+   "route": "/lage",
+   "komponente": "src/modules/smart/components/Lage.jsx",
+   "rollen": "Geschäftsführung, Administrator"
+  },
+  "zeit.f.abl": {
+   "datei": "src/modules/zwillingRegler/reglerPremium/modell.js",
+   "funktion": "ablaufZiele · fristVergleich",
+   "schirm": "Zwilling-Steuerung › Ziele › Abläufe",
+   "route": "/zwilling_regler",
+   "komponente": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+   "rollen": "Geschäftsführung, Administrator"
+  },
+  "zeit.f.wirkung": {
+   "datei": "src/modules/zwillingRegler/q6/wirkungDatum.js",
+   "funktion": "gemeinsam · q6/wirkung.js#wirkungGemessen",
+   "schirm": "Lage › Leitstand › Kette › „hängt zusammen mit“",
+   "route": "/lage",
+   "komponente": "src/modules/smart/components/Lage.jsx",
+   "rollen": "Geschäftsführung, Administrator"
+  },
+  "zeit.f.team": {
+   "datei": "src/modules/tagesbericht/logic.js",
+   "funktion": "teamKennzahlen · digzwLage.js#kalenderLage",
+   "schirm": "Digitaler Zwilling › Kalender",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx",
+   "rollen": "Geschäftsführung, Administrator"
+  },
+  "zeit.f.montag": {
+   "datei": "src/modules/zwillingRegler/leitstandPremium/modell.js",
+   "funktion": "leitstandRechnen",
+   "schirm": "Lage › Leitstand (am Montag)",
+   "route": "/lage",
+   "komponente": "src/modules/smart/components/Lage.jsx",
+   "rollen": "Geschäftsführung, Administrator"
+  },
+  "zeit.f.voraus": {
+   "datei": "src/modules/zwillingRegler/q3/vorausO2.js",
+   "funktion": "machbarkeitJeKw · kraftstoffJeKw · etape6/vorausblick.js#abdeckung4Wochen",
+   "schirm": "Lage › Vorausblick",
+   "route": "/lage",
+   "komponente": "src/modules/smart/components/Lage.jsx",
+   "rollen": "Geschäftsführung, Administrator"
+  },
+  "zeit.f.machbarkeit": {
+   "datei": "src/lib/zwilling/machbarkeit.js",
+   "funktion": "machbarkeit · paar1215.js#unterkunftNaechte",
+   "schirm": "Zwilling › Machbarkeit je Nacht (Unterkunft, Material)",
+   "route": "/lage",
+   "komponente": "src/modules/smart/components/Lage.jsx",
+   "rollen": "Geschäftsführung, Administrator"
+  },
+  "zeit.f.ruhezeit": {
+   "datei": "src/modules/einsatzsteuerung/wochePruefen.js",
+   "funktion": "wochePruefen · lib/zwilling/paar1215.js#zeitfenster",
+   "schirm": "Einsatzsteuerung › Woche prüfen (Ruhezeit)",
+   "route": "/plan",
+   "komponente": "src/legacy/App.jsx (Wochenplan)",
+   "rollen": "Geschäftsführung, Administrator"
+  },
+  "zeit.v.schicht": {
+   "datei": "src/modules/zwillingRegler/verhalten/ersatzNachWirkung.js",
+   "funktion": "ersatzNachWirkung · ersatzFuerAusfall",
+   "schirm": "Lage › Leitstand › Ersatz nach Wirkung",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/q6/ErsatzOptionen.jsx",
+   "rollen": "Einsatzleitung, Geschäftsführung"
+  },
+  "zeit.v.profil": {
+   "datei": "src/modules/zwillingRegler/etape4/profilRegelkreis.js",
+   "funktion": "PROFIL_REGELKREISE (Mein Regelkreis)",
+   "schirm": "Lage › Mein Regelkreis",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/etape4/ProfilRegelkreis.jsx",
+   "rollen": "jedes Profil"
+  },
+  "zeit.v.projekt": {
+   "datei": "src/modules/zwillingRegler/leitstand/kette.js",
+   "funktion": "verlusteJeGlied (Kette je Baustelle) · projekte/sollLvGruppen1212.js#LV_GRUPPEN",
+   "schirm": "Wochenplan › ⟳ Zwilling je Baustelle",
+   "route": "/plan",
+   "komponente": "src/legacy/App.jsx (Wochenplan)",
+   "rollen": "Einsatzleitung, Leitung"
+  },
+  "zeit.v.unternehmen": {
+   "datei": "src/modules/zwillingRegler/stundenKette.js",
+   "funktion": "ketteSumme (Gesamt-Soll der Kette)",
+   "schirm": "Lage › Leitstand",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "Geschäftsführung, Administrator"
+  },
+  "zeit.lernen": {
+   "datei": "src/modules/zwillingRegler/leitstand/lernen.js",
+   "funktion": "lernenMonat · prognoseKorrigiert (FAKTOR_MIN 0,5 · FAKTOR_MAX 1,5 · LERNEN_WOCHEN 4)",
+   "schirm": "Zwilling-Steuerung › Glieder › Fünfte Schleife · lernt jeden Monat",
+   "route": "/zwilling_regler",
+   "komponente": "src/modules/zwillingRegler/leitstand/ReglerF2b.jsx#GliederVoll",
+   "rollen": "Geschäftsführung, Administrator"
+  },
+  "uw.kopie": {
+   "datei": "src/modules/zwillingRegler/leitstand/simulator.js",
+   "funktion": "simKopie · simulierenGemeinsam · simulierenQ6 (q6/simAbsicht.js#gemeinsamerSimulator)",
+   "schirm": "Zwilling-Steuerung › Vergleich",
+   "route": "/zwilling_regler",
+   "komponente": "src/modules/zwillingRegler/leitstand/ReglerVoll.jsx#VergleichTab",
+   "rollen": "Geschäftsführung, Administrator"
+  },
+  "uw.geste": {
+   "datei": "src/modules/zwillingRegler/etape5/WasWaerePanel.jsx",
+   "funktion": "WasWaerePanel · wasWaereRechnen · wasWaereJeAnsicht",
+   "schirm": "Zwilling-Band jedes Moduls › Was wäre wenn?",
+   "route": null,
+   "komponente": "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx",
+   "rollen": "jedes Büro-Profil"
+  },
+  "uw.1": {
+   "datei": "src/lib/planung/wochenLots.js",
+   "funktion": "wasWaereWenn · ersatzVorschlag · variantenVergleich · fairness",
+   "schirm": "Wochenplan › Planungsassistent › Vergleich",
+   "route": "/plan",
+   "komponente": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx → PlanungsVergleich.jsx",
+   "rollen": "Einsatzleitung"
+  },
+  "uw.2": {
+   "datei": "src/modules/zwillingRegler/leitstand/simulator.js",
+   "funktion": "simulieren · simulierenQ6 · simulierenGemischt · vergleichen (SIM_ARTEN)",
+   "schirm": "Zwilling-Steuerung › Vergleich",
+   "route": "/zwilling_regler",
+   "komponente": "src/modules/zwillingRegler/leitstand/ReglerVoll.jsx#VergleichTab (premium: reglerPremium/index.jsx#VergleichPremium)",
+   "rollen": "Geschäftsführung, Administrator",
+   "register": [
+    "Z-NBS-01",
+    "Z-NBS-02",
+    "Z-NBS-03"
+   ]
+  },
+  "uw.3": {
+   "datei": "src/modules/ketten/components/ErsatzSimulation.jsx",
+   "funktion": "ErsatzSimulation (Konflikte des Ersatzes) · lib/ketten/planErsatz.js",
+   "schirm": "Wochenplan › Ersatz vorbereiten",
+   "route": "/plan",
+   "komponente": "src/modules/ketten/components/ErsatzKetteHost.jsx → ErsatzSimulation.jsx",
+   "rollen": "Einsatzleitung"
+  },
+  "uw.4": {
+   "datei": "src/modules/fahrgemeinschaft/szenarien.js",
+   "funktion": "szenarienFuer · szenarioFakten",
+   "schirm": "Fahrgemeinschaft › Vorschläge › Szenarien A–D",
+   "route": "/fahrgemeinschaft",
+   "komponente": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx → FgSzenarien.jsx",
+   "rollen": "Fahrgemeinschaft, Einsatzleitung"
+  },
+  "uw.5": {
+   "datei": "src/modules/tagesbericht/rejeuReglage.js",
+   "funktion": "rejeuVergleich · rejeuPlan (+ rejeuGlobal.js, lib/zwilling/reglerSimulation.js, simulator.js#einstellungZeilen)",
+   "schirm": "Digitaler Zwilling › Entscheidungen & Abläufe › Cockpit › Regel testen",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/NetzCockpit.jsx → NetzRegelTest.jsx",
+   "rollen": "Leitung",
+   "register": [
+    "Z-REG-03",
+    "Z-ABL-08"
+   ]
+  },
+  "uw.6": {
+   "datei": "src/modules/tagesbericht/wasWaere.js",
+   "funktion": "ausfallSzenario · ereignisSzenario · mehrSzenario (+ wasWaereKomplett.js)",
+   "schirm": "Digitaler Zwilling › Entscheidungen & Abläufe › Cockpit › Was wäre, wenn?",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/AblaufVerwaltung.jsx → NetzCockpit.jsx",
+   "rollen": "Leitung"
+  },
+  "uw.7": {
+   "datei": "src/modules/zwillingRegler/leitstand/uebungswelt.js",
+   "funktion": "uebungswelt · uebungsPorten · alsUebung (Modus „training“) · lib/tutorial/welt.js#auftragLesen",
+   "schirm": "Tutorial › Übungswelt (Regler im Übungsmodus)",
+   "route": "/zwilling_regler",
+   "komponente": "src/modules/tutorial/TutorialHost.jsx → etape7/ReglerSeite.jsx",
+   "rollen": "jedes Büro-Profil"
+  }
+ }
+}
