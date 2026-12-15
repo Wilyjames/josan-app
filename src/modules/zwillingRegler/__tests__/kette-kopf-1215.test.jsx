@@ -3,12 +3,14 @@
 //   ① AUS (absente / « aus » / « AN » / vide) : le Leitstand premium d'aujourd'hui, au caractère près, fermé et un
 //      maillon ouvert (le détail complet : GliedDetail, PremiumDrill, KetteImLeitstand) ;
 //   ② AN : la Kette der Stunde EN TÊTE, avant les quatre tuiles, une seule fois ; la colonne de .zls-raster n'est plus
-//      rendue ; les 7 maillons en cartes (n°, nom, profil, barre avec repère Soll, valeur, « Soll x % » / « geschätzt » /
-//      « nicht gemessen ») ; le goulot marqué ; la perte écrite entre les maillons ;
-//   ③ mêmes chiffres que la colonne d'aujourd'hui (aucun calcul neuf) ;
+//      rendue ; c'est la frise ZpKette du Leitstand premium D1 (premium/) : 7 pastilles, la forme dit l'état ;
+//   ③ les pastilles de D1 À L'OCTET (même composant, mêmes données premium/LeitstandPremium.jsx l.74-90), seule la perte du
+//      passage quitte le pied de la pastille pour la flèche — son texte est celui de D1, au caractère près ; même légende ;
 //   ④ un maillon ouvert : le détail d'aujourd'hui, à l'octet, en pleine largeur SOUS la chaîne ;
 //   ⑤ le reste du raster (exceptions, profils, conditions) reste là et reprend la place ;
-//   ⑥ LeitstandPremium.jsx : 236 lignes, les lignes épinglées par les autres bancs intactes.
+//   ⑥ LeitstandPremium.jsx : 236 lignes, les lignes épinglées par les autres bancs intactes ;
+//   ⑦ « où sont les flèches ? » : 6 flèches (1→2 … 6→7), la perte du passage écrite sur la flèche, la pointe qui entre
+//      dans le goulot en rouge (--st-gefahr) et elle seule ; la forme de chaque pastille ; clé AUS : aucune flèche.
 //  DONNÉES INVENTÉES (kette-im-leitstand-1214.welt.js), aucun nom réel, aucun montant.
 // ============================================================
 import { describe, it, expect, vi, afterEach } from "vitest";
@@ -43,6 +45,16 @@ const ansicht = async (karte, offenStart = null) => {
   const { LeitstandPremiumAnsicht } = await import("../leitstandPremium/LeitstandPremium.jsx");
   return r(h(LeitstandPremiumAnsicht, { daten: daten(), faelle: [], heute: W.HEUTE, jetzt: new Date(W.JETZT), darf: true, onGehZu: () => {}, offenStart }));
 };
+/** Le Leitstand premium D1 d'hier (premium/LeitstandPremium.jsx, la frise ZpKette) sur les mêmes données. */
+const D1 = { ...BASIS, "zwilling:premium_ueberall_1213": "an" }; delete D1["zwilling:leitstand_premium_1213"];
+const ansichtD1 = async (offenStart = null) => {
+  await lade(D1);
+  const { LeitstandAnsicht } = await import("../leitstand/Leitstand.jsx");
+  return r(h(LeitstandAnsicht, { daten: daten(), faelle: [], heute: W.HEUTE, jetzt: new Date(W.JETZT), darf: true, onGehZu: () => {}, offenStart }));
+};
+/** Les <li class="zp-glied"> d'un HTML, par data-glied. */
+const pastillen = (html) => Object.fromEntries([...html.matchAll(/<li class="zp-glied"[^>]*data-glied="([a-z_]+)">.*?<\/li>/g)].map((m) => [m[1], m[0]]));
+const FUSS = /<span class="zp-glied-fuss"(?: data-ton="[a-z]+")?>([^<]*)<\/span>/;
 const rechnung = async (karte) => {
   await lade(karte);
   const { leitstandRechnen, heldSatz } = await import("../leitstandPremium/modell.js");
@@ -72,7 +84,7 @@ describe("① AUS : le Leitstand premium d'aujourd'hui", () => {
 });
 
 describe("② AN : la chaîne en tête, horizontale, une seule fois", () => {
-  it("avant les quatre tuiles, après le héros ; la colonne n'est plus rendue", async () => {
+  it("avant les quatre tuiles, après le héros ; la colonne n'est plus rendue ; 7 pastilles ZpKette", async () => {
     const html = await ansicht({ ...BASIS, [KOPF]: "an" });
     expect(zaehle(html, ANKER)).toBe(1);
     expect(html).not.toContain("zls-kette-karte");
@@ -80,45 +92,31 @@ describe("② AN : la chaîne en tête, horizontale, une seule fois", () => {
     const kette = html.indexOf(ANKER);
     expect(kette).toBeGreaterThan(html.indexOf('data-anker="zwilling.leitstand.held"'));
     expect(kette).toBeLessThan(html.indexOf('<ul class="zpl-zahlen zls-kacheln"'));
-    expect(zaehle(html, 'class="zkk-glied"')).toBe(7);
+    expect(zaehle(html, '<ol class="zp-kette"')).toBe(1);
+    expect(zaehle(html, '<li class="zp-glied"')).toBe(7);
+    expect(html).toContain('<div class="zp" data-anker="zwilling.leitstand.kette.frise" data-zp="1213">');
     expect(html).toContain("Kette der Stunde");
     expect(html).not.toMatch(/<select|type="date"|type="time"|undefined|NaN|\[object/);
   });
-  it("chaque maillon : n°, nom, profil, barre (repère Soll), valeur, Soll / nicht gemessen ; goulot marqué ; pertes entre maillons", async () => {
-    const { x } = await rechnung(BASIS);
-    const html = await ansicht({ ...BASIS, [KOPF]: "an" });
-    const { DROLE_LABEL } = await import("../../../lib/roles.js");
-    for (const g of x.kette.glieder) {
-      const i = html.indexOf(`<button type="button" class="zkk-glied" aria-expanded="false" data-glied="${g.key}"`);
-      expect(i, g.key).toBeGreaterThan(-1);
-      const karte = html.slice(i, html.indexOf("</button>", i));
-      expect(karte).toContain(`<span class="zkk-nr" aria-hidden="true">${g.nr}</span>`);
-      expect(karte).toContain(g.label);
-      expect(karte).toContain(DROLE_LABEL[g.profil] || g.profil);
-      expect(karte).toContain("zpl-balken");
-      if (!g.gemessen) expect(karte).toContain("nicht gemessen");
-      if (g.gemessen && g.nr > 1 && x.soll[g.nr]) { expect(karte).toMatch(/Soll \d/); expect(karte).toContain('class="zpl-soll"'); }
-      if (x.kette.engpass === g.nr) expect(karte).toContain("data-engpass");
-    }
-    expect(html.match(/class="zkk-glied" aria-expanded="false" data-glied="[a-z_]+" data-engpass=""/g)).toHaveLength(1);
-    expect(html).toContain("ohne Verlust");
-    expect(html).toMatch(/class="zkk-drop" data-ton="engpass">− [\d.,]+ Std\. · Engpass/);
-  });
 });
 
-describe("③ mêmes chiffres que la colonne d'aujourd'hui", () => {
-  it("valeur, sous-titre et pertes : le texte de chaque maillon de la colonne se retrouve dans sa carte", async () => {
-    const alt = await ansicht(BASIS);
-    const neu = await ansicht({ ...BASIS, [KOPF]: "an" });
+describe("③ la frise de D1, à l'octet", () => {
+  it("chaque pastille = celle du Leitstand premium D1, sans le pied de perte (nr > 1) ; le texte de la flèche = ce pied ; même légende", async () => {
     const { x } = await rechnung(BASIS);
-    const texte = (html, cls) => [...html.matchAll(new RegExp(`class="${cls}"[^>]*>([^<]*)<`, "g"))].map((m) => m[1]).filter(Boolean);
-    expect(texte(neu, "zkk-drop")).toEqual(texte(alt, "zls-drop"));
+    const alt = await ansichtD1();
+    const neu = await ansicht({ ...BASIS, [KOPF]: "an" });
+    const pa = pastillen(alt), pn = pastillen(neu);
+    expect(Object.keys(pa)).toHaveLength(7);
     for (const g of x.kette.glieder) {
-      const a = alt.slice(alt.indexOf(`data-glied="${g.key}"`)); const zahl = /<span class="zls-zahl"><b>([^<]*)<\/b><small>([^<]*)<\/small>/.exec(a);
-      const n = neu.slice(neu.indexOf(`class="zkk-glied" aria-expanded="false" data-glied="${g.key}"`));
-      if (g.gemessen) expect(n).toMatch(new RegExp(`<span class="zkk-ist">${zahl[1].replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}</span>`));
-      expect(n).toContain(`<span class="zkk-unter">${zahl[2]}</span>`);
+      const fuss = FUSS.exec(pa[g.key]);
+      expect(pn[g.key], g.key).toBe(g.nr > 1 && fuss ? pa[g.key].replace(fuss[0], "") : pa[g.key]);
+      if (g.nr === 1) continue;
+      const pfeil = new RegExp(`<li class="zkk-pfeil" data-von="${g.nr - 1}" data-nach="${g.nr}"[^>]*>([^<]*)</li>`).exec(neu);
+      expect(pfeil, g.key).not.toBeNull();
+      expect(pfeil[1], g.key).toBe((fuss ? fuss[1] : "") + (x.kette.engpass === g.nr ? " · Engpass" : ""));
     }
+    const leg = (html) => /<p class="zp-kette-legende" aria-hidden="true">([^<]*)<\/p>/.exec(html)[1];
+    expect(leg(neu)).toBe(leg(alt));
   });
 });
 
@@ -133,8 +131,8 @@ describe("④ un maillon ouvert : le détail d'aujourd'hui, sous la chaîne", ()
       expect(d).toContain('data-anker="zwilling.leitstand.detail"');
       expect(detailNeu(neu)).toBe(d);
       expect(neu.indexOf('class="zkk-detail"')).toBeGreaterThan(neu.indexOf("</ol>", neu.indexOf(ANKER)));
-      expect(neu).toContain(`aria-expanded="true" data-glied="${g.key}"`);
-      expect(zaehle(neu, 'aria-expanded="true"')).toBe(1);
+      expect(pastillen(neu)[g.key]).toContain('aria-pressed="true"');
+      expect(zaehle(Object.values(pastillen(neu)).join(""), 'aria-pressed="true"')).toBe(1);   // une seule pastille ouverte
     }
   });
 });
@@ -158,5 +156,31 @@ describe("⑥ LeitstandPremium.jsx : aucune ligne ajoutée", () => {
     const imp = L[235];
     expect(imp).toContain('import { ketteKopfAn } from "./ketteKopf.js"; import { KetteKopf } from "./KetteKopf.jsx";');
     expect(imp.includes("//") ? imp.indexOf("//") : Infinity).toBeGreaterThan(imp.lastIndexOf('KetteKopf.jsx";'));
+  });
+});
+
+describe("⑦ les flèches entre les pastilles", () => {
+  it("6 flèches, 1→2 … 6→7 ; la forme de chaque pastille ; la seule flèche rouge entre dans le goulot", async () => {
+    const { x } = await rechnung(BASIS);
+    const html = await ansicht({ ...BASIS, [KOPF]: "an" });
+    const pfeile = [...html.matchAll(/<li class="zkk-pfeil" data-von="(\d)" data-nach="(\d)" data-ton="([a-z]+)"( data-engpass="")? style="grid-column:(\d+) \/ (\d+)">/g)];
+    expect(pfeile.map((m) => `${m[1]}→${m[2]}`)).toEqual(["1→2", "2→3", "3→4", "4→5", "5→6", "6→7"]);
+    for (const m of pfeile) { const n = Number(m[2]); expect([Number(m[5]), Number(m[6])], m[0]).toEqual([2 * n - 2, 2 * n]); }   // de l'axe de la pastille d'avant à l'axe de la sienne
+    expect(pfeile.filter((m) => m[4]).map((m) => Number(m[2]))).toEqual([x.kette.engpass]);
+    const pn = pastillen(html);
+    for (const g of x.kette.glieder) {
+      const stand = !g.gemessen ? "ungemessen" : x.kette.engpass === g.nr ? "gefahr" : g.nr > 1 && g.verlust ? "warn" : "ok";
+      expect(pn[g.key], g.key).toMatch(new RegExp(`^<li class="zp-glied" data-stand="${stand}"`));
+    }
+    const pf = (html.match(/data-stand="([a-z]+)"/g) || []).join(" ");
+    for (const st of ["gefahr", "warn", "ok", "ungemessen"]) expect(pf, st).toContain(`data-stand="${st}"`);   // les quatre formes présentes dans ce monde
+    expect(html).toContain(".zkk .zp-glied:not(:first-child)::after{");   // la pointe au bout du trait de chaque maillon sauf le premier
+    expect(html).toContain(".zkk .zp-glied[data-stand=gefahr]::after{background:var(--st-gefahr)}");
+    expect(html).toMatch(/<li class="zkk-pfeil" data-von="\d" data-nach="\d" data-ton="gefahr" data-engpass="" [^>]*>− [\d.,]+ Std\. · Engpass<\/li>/);
+  });
+  it("clé AUS : aucune flèche, aucune frise de tête", async () => {
+    const html = await ansicht(BASIS);
+    expect(html).not.toContain("zkk-pfeil");
+    expect(html).not.toContain("zp-kette");
   });
 });

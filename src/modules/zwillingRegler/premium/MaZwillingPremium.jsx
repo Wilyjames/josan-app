@@ -7,7 +7,7 @@
 // ============================================================
 import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
-import { Zp, ZpKarte, ZpKopf, ZpZahlen, ZpZahl, ZpErst, ZpAktion, ZpListe, ZpZeile, ZpStatus, ZpLeer, ZpAbschnitt, ZpFuss } from "./Teile.jsx";
+import { Zp, ZpKarte, ZpKopf, ZpZahlen, ZpZahl, ZpErst, ZpAktion, ZpListe, ZpZeile, ZpStatus, ZpLeer, ZpAbschnitt, ZpFuss } from "./Teile.jsx"; import { hfTexteAn } from "../../../lib/hotfixTexte1214.js"; import { maZiel } from "./kachelKnopf1214.jsx";
 
 const TON = { rot: "gefahr", orange: "warn", blau: "info", gruen: "ok", grau: "offen" };
 const WT = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
@@ -84,8 +84,8 @@ export default function MaZwillingPremium({ s = null, naechste = null, offen: of
           <ZpKopf marke={tt("Mein Zwilling")} />
           <SchichtHeld naechste={naechste} />
           <ZpZahlen label={tt("Überblick")}>
-            <ZpZahl label={tt("Bei dir")} wert={n} ton={n ? "warn" : "ok"} fuss={n == null ? "" : n ? tt(n === 1 ? "Aufgabe offen" : "Aufgaben offen") : tt("nichts offen")} anker="zwilling.ma.bei-dir" />
-            <ZpZahl label={tt("Beim Büro")} wert={b} ton={b ? "akzent" : "ok"} fuss={b == null ? "" : b ? tt("in Bearbeitung") : tt("nichts offen")} anker="zwilling.ma.beim-buero" />
+            <ZpZahl label={tt(hfTexteAn() ? "Liegt bei dir" : "Bei dir")} ziel={hfTexteAn() ? maZiel("bei-dir", n, () => setOffen(true)) : undefined} wert={n} ton={n ? "warn" : "ok"} fuss={n == null ? "" : n ? tt(n === 1 ? "Aufgabe offen" : "Aufgaben offen") : tt("nichts offen")} anker="zwilling.ma.bei-dir" />
+            <ZpZahl label={tt(hfTexteAn() ? "Liegt beim Büro" : "Beim Büro")} ziel={hfTexteAn() ? maZiel("beim-buero", b, () => setOffen(true)) : undefined} wert={b} ton={b ? "akzent" : "ok"} fuss={b == null ? "" : b ? tt("in Bearbeitung") : tt("nichts offen")} anker="zwilling.ma.beim-buero" />
           </ZpZahlen>
           {s && s.naechste ? (
             <ZpErst titel={tt(s.naechste.titel)} grund={[s.naechste.detail, tt(s.naechste.zustand)].filter(Boolean).join(" · ")}

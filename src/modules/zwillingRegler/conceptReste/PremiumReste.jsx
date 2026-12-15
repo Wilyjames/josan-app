@@ -205,7 +205,7 @@ export function PremiumDrill({ g, daten, faelle = [], heute = "", von = "", wahr
 }
 
 /** Dans la colonne de la vue premium : la tendance de la Lücke et le temps mort de chaque boucle. */
-export function PremiumSeite({ daten, heute = "", von = "", wahr = false, jetzt = new Date(), durchState = undefined }) {
+export function PremiumSeite({ daten, heute = "", von = "", wahr = false, jetzt = new Date(), durchState = undefined, onGehZu = undefined }) {
   const { schichten, durch } = useSchichten(daten, wahr, durchState);
   const j = jetzt instanceof Date ? jetzt : new Date(jetzt);
   const trend = useMemo(() => premiumTrend(daten, { wahr, heute, von }), [daten, wahr, heute, von]);
@@ -234,7 +234,7 @@ export function PremiumSeite({ daten, heute = "", von = "", wahr = false, jetzt 
       <div data-anker="zwilling.kette.totzeit">
         {tzGemessen ? (
           <ul className="zcp-tz" aria-label={tt(lw("Totzeit je Regelkreis"))}>
-            {totzeit.map((t) => leitstandResteAn() ? <TotzeitKlar key={t.key} t={t} /> : (
+            {totzeit.map((t) => leitstandResteAn() ? <TotzeitKlar key={t.key} t={t} onGehZu={onGehZu} /> : (
               <li key={t.key} data-totzeit={t.key} {...(t.beobachter ? { "data-beobachter": "" } : {})}>
                 <b>{tt("Totzeit")} · {tt(t.label)}</b>
                 {t.gemessen ? <strong>{dauerText(t.medianH)}</strong> : t.wartend ? <strong data-wartet="">{dauerText(t.aeltesteWartendH)}</strong> : <strong data-leer="">{tt("nicht gemessen")}</strong>}
@@ -248,7 +248,7 @@ export function PremiumSeite({ daten, heute = "", von = "", wahr = false, jetzt 
           </ul>
         ) : <p className="zcp-leer">{tt(lw("Totzeit noch nicht messbar: Durchführung und Leistungsnachweise sind nicht gelesen. Es wird nichts angenommen."))}</p>}
       </div>
-      <BeobachterBlock schichten={schichten} totzeit={totzeit} jetzt={j} gelesen={{ durch: !!durch, ln: !!(daten.lnState && typeof daten.lnState === "object") }} />
+      <BeobachterBlock onGehZu={onGehZu} schichten={schichten} totzeit={totzeit} jetzt={j} gelesen={{ durch: !!durch, ln: !!(daten.lnState && typeof daten.lnState === "object") }} />
       {tzBeobachter ? <p className="zcp-fuss">{tt(lw("Über der Grenze trägt die Schätzung die Schleife, bis die Messung eintrifft."))}</p> : null}
     </div>
   );

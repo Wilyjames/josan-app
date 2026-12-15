@@ -39,7 +39,7 @@ const gueltig = (s) => { const n = Number(String(s || "").replace(",", ".")); re
 function Huelle({ children }) {
   return (
     <section className="tb-modul zls" data-design="ja" data-anker="zwilling.leitstand" aria-label={tt("Leitstand")}>
-      <Zp data-leitstand=""><div className="zpl" data-anker="zwilling.leitstand.premium"><PremiumStil /><style>{LEITSTAND_CSS}</style>{children}</div></Zp>
+      <Zp data-leitstand=""><div className="zpl" data-anker="zwilling.leitstand.premium"><PremiumStil /><style>{LEITSTAND_CSS}</style>{hfTexteAn() ? <style>{KACHEL_CSS}</style> : null}{children}</div></Zp>
     </section>
   );
 }
@@ -138,7 +138,7 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
           : <Filter label="Zeitraum" wert={zeitraum} setzen={(k) => { setZeitraum(k); setOffen(null); }} optionen={ZEITRAEUME.map((z) => [z.key, z.label])} />} /><WocheNachspielen zeitraum={zeitraum} heute={heute} daten={daten} kette={kette} zu={vorwocheZu(zeitraum, heute)} waehlen={(k) => { setZeitraum(k); setOffen(null); }} />{kopf ? <KetteKopf kette={kette} soll={soll} basis={basis} offen={offen} setOffen={setOffen} detail={gliedAuf} /> : null}
 
       <ul className="zpl-zahlen zls-kacheln" aria-label={tt("Zustand")}>
-        {kacheln.map((k) => <Kennzahl key={k.key} anker={k.key} label={k.titel} ton={k.wert == null && hotfixAnzeigeAn() ? null : k.ton === "gefahr" ? "gefahr" : k.ton === "ok" ? "ok" : null}
+        {kacheln.map((k) => hfTexteAn() ? <Kennzahl key={k.key} anker={k.key} {...kachelWorte(k)} ton={k.wert == null && hotfixAnzeigeAn() ? null : k.ton === "gefahr" ? "gefahr" : k.ton === "ok" ? "ok" : null} ziel={kachelZiel(k, { kette, aus, bedOffen, onGehZu, oeffnen: setOffen })} /> : <Kennzahl key={k.key} anker={k.key} label={k.titel} ton={k.wert == null && hotfixAnzeigeAn() ? null : k.ton === "gefahr" ? "gefahr" : k.ton === "ok" ? "ok" : null}
           wert={k.wert == null ? (hotfixAnzeigeAn() ? "—" : tt("nicht gemessen")) : k.einheit ? std(k.wert) : tt(k.wert)} fuss={tt(k.wert == null && hotfixAnzeigeAn() ? "nicht gemessen" : k.unter)} />)}
       </ul>
 
@@ -228,9 +228,9 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
             ) : null}
           </section>
         </div>
-      </div>{ketteResteAn() ? <KetteResteKarte daten={daten} faelle={faelle} heute={heute} jetzt={jetzt} kette={kette} soll={soll} /> : null}{/* AUTO-LN #15 #26 #30 #54 #24 : AUS → rien */}
-    {leitstandResteAn() ? <PremiumSeite daten={daten} heute={heute} von={r.fenster ? r.fenster.montag : ""} wahr={!!daten.wahr} jetzt={jetzt} /> : null}</Huelle>
+      </div>{ketteResteAn() ? <KetteResteKarte onGehZu={hfTexteAn() ? onGehZu : undefined} daten={daten} faelle={faelle} heute={heute} jetzt={jetzt} kette={kette} soll={soll} /> : null}{/* AUTO-LN #15 #26 #30 #54 #24 : AUS → rien */}
+    {leitstandResteAn() ? <PremiumSeite onGehZu={hfTexteAn() ? onGehZu : undefined} daten={daten} heute={heute} von={r.fenster ? r.fenster.montag : ""} wahr={!!daten.wahr} jetzt={jetzt} /> : null}</Huelle>
   );
 }
 import { RegelSchleife } from "../q1Konzept/RegelSchleife.jsx"; import { ketteResteAn } from "../ketteReste1214/schalter.js"; import KetteResteKarte, { WirkungZeilen } from "../ketteReste1214/KetteResteKarte.jsx";   // Q1 #3 (zwilling:q1_konzept_1213) · AUTO-LN groupe 2 (14.12, concept:leitstand_kette_reste_1214)
-import { leitstandResteAn } from "./resteSchalter.js"; import { PremiumDrill, PremiumSeite } from "../conceptReste/PremiumReste.jsx"; import { ketteImLeitstandAn } from "./ketteImLeitstand.js"; import { KetteImLeitstand } from "./KetteImLeitstand.jsx"; import { ketteKopfAn } from "./ketteKopf.js"; import { KetteKopf } from "./KetteKopf.jsx";
+import { leitstandResteAn } from "./resteSchalter.js"; import { PremiumDrill, PremiumSeite } from "../conceptReste/PremiumReste.jsx"; import { ketteImLeitstandAn } from "./ketteImLeitstand.js"; import { KetteImLeitstand } from "./KetteImLeitstand.jsx"; import { hfTexteAn } from "../../../lib/hotfixTexte1214.js"; import { KACHEL_CSS, kachelWorte, kachelZiel } from "../premium/kachelHf1214.jsx"; import { ketteKopfAn } from "./ketteKopf.js"; import { KetteKopf } from "./KetteKopf.jsx";

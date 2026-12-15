@@ -4,7 +4,7 @@
 //  est dite. Clé zwilling:q6_konzept_1213 — AUS : rien (l'écran d'hier, au caractère près).
 // ============================================================
 import { useMemo } from "react";
-import { tt } from "../../../i18n.js"; import { hfTexteAn } from "../../../lib/hotfixTexte1214.js"; import { lw, stundenKlar } from "../leitstandPremium/lageHf1214.js";
+import { tt } from "../../../i18n.js"; import { hfTexteAn } from "../../../lib/hotfixTexte1214.js"; import { lw, stundenKlar } from "../leitstandPremium/lageHf1214.js"; import { ZeilenKnopf, beobachterZiel } from "../premium/kachelHf1214.jsx";
 import { q6An } from "./schalter.js";
 import { beobachterSchaetzen } from "./beobachter.js";
 
@@ -49,7 +49,7 @@ function Erklaerung({ z }) {
 }
 
 /** Q6 l.168 : le bloc de l'observateur. `schichten` : planSchichten ; `totzeit` : totzeitMessen ; `gelesen` : { durch, ln }. */
-export function BeobachterBlock({ schichten, totzeit, jetzt, gelesen }) {
+export function BeobachterBlock({ schichten, totzeit, jetzt, gelesen, onGehZu = undefined }) {
   const an = q6An();
   const t = jetzt instanceof Date ? jetzt.getTime() : Date.parse(jetzt);
   const b = useMemo(() => (an ? beobachterSchaetzen(schichten, { jetzt: new Date(t), gelesen, totzeit }) : null),
@@ -64,7 +64,7 @@ export function BeobachterBlock({ schichten, totzeit, jetzt, gelesen }) {
           <li key={z.key} data-beobachter-glied={z.glied} data-methode={z.methode}>
             <b>{hfTexteAn() ? tt(lw(z.label)) : <>{z.glied}. {tt(z.label)}</>}</b>
             <Wert z={z} />
-            <Erklaerung z={z} />
+            <Erklaerung z={z} />{onGehZu !== undefined && hfTexteAn() ? <ZeilenKnopf ziel={beobachterZiel(z, onGehZu)} /> : null}
           </li>
         ))}
       </ul>
