@@ -2169,7 +2169,7 @@
    "wartet_auf": {
     "korrektur": 10,
     "voie": "reprise/k1014-1215",
-    "was": "distinguer proposé, exécuté et vérifié"
+    "was": "distinguer proposé, exécuté et vérifié (hotfix:hebel_beleg_1215)"
    },
    "abnahme": [
     "R21"
@@ -2244,33 +2244,33 @@
   {
    "id": "Z-ROB-14",
    "schirm": "alle Wochen-Ansichten (Kette, Lage, Vorausblick)",
-   "komponente": "die Ansichten, die eine Woche nachladen",
-   "motor": "— (Antwort einer alten Anfrage)",
-   "periode": "Wechsel der Woche während der Rechnung",
-   "welt": "—",
+   "komponente": "die Ansichten, die eine Woche nachladen (Kette : useStundenKetteDaten)",
+   "motor": "src/modules/zwillingRegler/stundenKetteLaden.js#useStundenKetteDaten (+ src/lib/hotfixPeriode1215.js, reprise/k1014-1215)",
+   "periode": "Wechsel KW 51 (Mo 14.12.2026) → KW 52 (Mo 21.12.2026) während der Rechnung",
+   "welt": "KW 51 = 312 Std., KW 52 = 287 Std. (erfunden)",
    "basis": "die angezeigte Woche",
-   "einheit": "—",
+   "einheit": "Std.",
    "korrekturen": [
     14
    ],
    "gold": {
-    "wert": null,
-    "anzeige": "keine späte Antwort einer alten Woche unter dem neuen Datum",
-    "rechnung": "—",
-    "UTC": "keine späte Antwort einer alten Woche unter dem neuen Datum",
-    "Europe/Berlin": "keine späte Antwort einer alten Woche unter dem neuen Datum"
+    "wert": 287,
+    "anzeige": "287 Std. unter „21.12.“ — nie 312 Std. ; während des Lesens „wird gelesen“",
+    "rechnung": "KW 51 (312 Std.) antwortet erst nach KW 52 (287 Std.) → unter „21.12.“ gilt nur die Antwort von KW 52 : 287 ; die späte Antwort 312 wird verworfen",
+    "UTC": "287 Std. unter „21.12.“ — nie 312 Std. ; während des Lesens „wird gelesen“",
+    "Europe/Berlin": "287 Std. unter „21.12.“ — nie 312 Std. ; während des Lesens „wird gelesen“"
    },
    "stand": "falsch",
-   "heute": "nicht geprüft",
+   "heute": "312 Std. unter „21.12.“ (späte Antwort von KW 51)",
    "wartet_auf": {
     "korrektur": 14,
     "voie": "reprise/k1014-1215",
-    "was": "ignorer toute réponse dont la période n'est plus celle affichée"
+    "was": "ignorer toute réponse dont la période n'est plus celle affichée (hotfix:periode_jeton_1215)"
    },
    "abnahme": [
     "R28"
    ],
-   "banc": "fehlt — kein Rechenwert (Reihenfolge asynchroner Antworten) ; Banc bei reprise/k1014-1215"
+   "banc": "src/modules/zwillingRegler/__tests__/z-zahlen-k1014-1215.test.jsx › Z-ROB-14 (reprise/k1014-1215 @08de2a0641)"
   }
  ],
  "kohaerenz": [
@@ -2420,7 +2420,7 @@
    "R25": "fehlt (kein Zahlenwert dieses Registers)",
    "R26": "fehlt : „Alles erledigt“ mit geteilter Liste — Korrektur 11 (AUTO-KOMM), c42684a020 deckt nur ungelesene Quellen",
    "R27": "Z-KET-04, Z-MON-03 (zahlen-1215.test.js)",
-   "R28": "fehlt : Korrektur 14 (reprise/k1014-1215), kein Rechenwert",
+   "R28": "ja mit hotfix:periode_jeton_1215 : 287 Std. unter „21.12.“, nie 312 (Z-ROB-14, Banc z-zahlen-k1014-1215.test.jsx, reprise/k1014-1215)",
    "R29": "fehlt (kein Zahlenwert dieses Registers)",
    "R30": "fehlt (kein Zahlenwert dieses Registers)",
    "R31": "fehlt (kein Zahlenwert dieses Registers)",

@@ -56,8 +56,9 @@ const S = {
     periode: "KW 51 · Mo 14.12.2026 (geschlossener Tag ; heute Di 15.12.)", welt: "W11" },
   GRZ: { schirm: "Einsatzsteuerung › Woche prüfen (Ruhezeit)", komponente: "src/modules/einsatzsteuerung (Woche prüfen)", motor: "src/modules/einsatzsteuerung/wochePruefen.js#wochePruefen + src/lib/zwilling/paar1215.js#zeitfenster",
     periode: "So 27.12. / Mo 28.12.2026 ; Nächte 24./25.10.2026 und 27./28.03.2027", welt: "W12" },
-  ROB: { schirm: "alle Wochen-Ansichten (Kette, Lage, Vorausblick)", komponente: "die Ansichten, die eine Woche nachladen", motor: "— (Antwort einer alten Anfrage)",
-    periode: "Wechsel der Woche während der Rechnung", welt: "—" },
+  ROB: { schirm: "alle Wochen-Ansichten (Kette, Lage, Vorausblick)", komponente: "die Ansichten, die eine Woche nachladen (Kette : useStundenKetteDaten)",
+    motor: "src/modules/zwillingRegler/stundenKetteLaden.js#useStundenKetteDaten (+ src/lib/hotfixPeriode1215.js, reprise/k1014-1215)",
+    periode: "Wechsel KW 51 (Mo 14.12.2026) → KW 52 (Mo 21.12.2026) während der Rechnung", welt: "KW 51 = 312 Std., KW 52 = 287 Std. (erfunden)" },
 };
 
 // ------------------------------------------------------------ les lignes
@@ -67,7 +68,7 @@ function z(id, s, basis, einheit, korrekturen, wert, anzeige, rechnung, x = {}) 
   Z.push({ id, ...S[s], basis, einheit, korrekturen, gold: { wert, anzeige, rechnung, UTC: anzeige, "Europe/Berlin": anzeige },
     stand: x.wartet ? "falsch" : "richtig", ...(x.prod !== undefined ? { prod_heute: x.prod } : {}), ...(x.heute !== undefined ? { heute: x.heute } : {}),
     ...(x.wartet ? { wartet_auf: x.wartet } : {}), ...(x.hinweis ? { hinweis: x.hinweis } : {}), ...(x.r ? { abnahme: x.r } : {}),
-    banc: x.ohneBanc ? `fehlt — ${x.ohneBanc}` : `${x.wartet ? WARTET : BANC} › ${id}` });
+    banc: x.ohneBanc ? `fehlt — ${x.ohneBanc}` : x.bancBei ? x.bancBei : `${x.wartet ? WARTET : BANC} › ${id}` });
 }
 const KB = "alle beauftragten Stunden der Fenster (aus Wochenplan)";
 
@@ -167,10 +168,10 @@ z("Z-MON-04", "MON", "Beauftragt 280,5", "Std.", [13], 69, "69 Std. zu prüfen",
 // en attente : corrections 8, 10, 12, 15 ; robustesse 14
 z("Z-LEI-11", "LEI", "Beauftragt KW 50 = 563,2, bis Bilanz", "%", [8], "Bilanz", "0 % bis „Bilanz“ · 0 von 563,2 Std · KW 50", "wie Z-LEI-01, mit dem letzten Glied beim Namen (die Ziele sagen „Nachgewiesen“, KW 49–50)", { heute: "„0 % nachgewiesen am Ende der Kette“ (letztes Glied nicht genannt ; „nachgewiesen“ ist auch der Name von Glied 5)", wartet: { korrektur: 8, voie: "reprise/k8912-1215", was: "afficher la fenêtre, la base et le dernier maillon partout" }, r: ["R52"] });
 z("Z-REG-02", "SEL", "Katalog", "Einträge und Ausführungen", [12], [765, 0], "765 Katalogeinträge, heute 0 ausgeführt", "661 + 104 = 765 ; heute keine Spur im Protokoll → 0 ausgeführt", { heute: "661 Aktionen dürfen von allein laufen (eingestellt) · 104 bleiben bei dir …", wartet: { korrektur: 12, voie: "reprise/k8912-1215", was: "« 765 Katalogeinträge, heute 0 ausgeführt »" }, r: ["R56"] });
-z("Z-REG-05", "REK", "Lücke beim Start 107,2 ; danach 50", "Std.", [10], [107.2, 50, "nicht belegt"], "Lücke 107,2 → 50 Std. · Hebel geöffnet, Ausführung nicht belegt — kein Gewinn angerechnet", "die Lücke sinkt ohne Spur einer Ausführung → kein „Wirkt“ für den Hebel", { heute: "Marke „Wirkt“ (der Hebel bekommt den Gewinn)", wartet: { korrektur: 10, voie: "reprise/k1014-1215", was: "distinguer proposé, exécuté et vérifié" }, r: ["R21"] });
+z("Z-REG-05", "REK", "Lücke beim Start 107,2 ; danach 50", "Std.", [10], [107.2, 50, "nicht belegt"], "Lücke 107,2 → 50 Std. · Hebel geöffnet, Ausführung nicht belegt — kein Gewinn angerechnet", "die Lücke sinkt ohne Spur einer Ausführung → kein „Wirkt“ für den Hebel", { heute: "Marke „Wirkt“ (der Hebel bekommt den Gewinn)", wartet: { korrektur: 10, voie: "reprise/k1014-1215", was: "distinguer proposé, exécuté et vérifié (hotfix:hebel_beleg_1215)" }, r: ["R21"] });
 z("Z-MAB-08", "GRZ", "Ruhezeit 11 Std. über die Wochengrenze", "Posten", [15], 1, "1 Posten fehlt (Ruhezeit 8 Std. < 11 Std.)", "X So 27.12. 22:00–Mo 06:00 (KW 52), dann Mo 28.12. 14:00 (KW 53) : 8 Std. Ruhe < 11 → X darf B nicht → 1 fehlt", { heute: "0 fehlen („die Ruhezeit wird innerhalb der Kalenderwoche geprüft“)", wartet: { korrektur: 15, voie: "reprise/k15-1215", was: "repos vérifié avec la semaine voisine" }, r: ["R04"] });
 z("Z-DST-01", "GRZ", "Nacht 22:00–06:00", "Std.", [15], [9, 7], "9 Std. (24./25.10.) · 7 Std. (27./28.03.)", "Rückstellung 03:00 → 02:00 : 8 + 1 = 9 ; Umstellung 02:00 → 03:00 : 8 − 1 = 7", { heute: "8 und 8 (Uhrzeit ohne Zeitzone gelesen)", wartet: { korrektur: 15, voie: "reprise/k15-1215", was: "bancs le jour du changement d'heure" }, r: ["R05"] });
-z("Z-ROB-14", "ROB", "die angezeigte Woche", "—", [14], null, "keine späte Antwort einer alten Woche unter dem neuen Datum", "—", { heute: "nicht geprüft", wartet: { korrektur: 14, voie: "reprise/k1014-1215", was: "ignorer toute réponse dont la période n'est plus celle affichée" }, ohneBanc: "kein Rechenwert (Reihenfolge asynchroner Antworten) ; Banc bei reprise/k1014-1215", r: ["R28"] });
+z("Z-ROB-14", "ROB", "die angezeigte Woche", "Std.", [14], 287, "287 Std. unter „21.12.“ — nie 312 Std. ; während des Lesens „wird gelesen“", "KW 51 (312 Std.) antwortet erst nach KW 52 (287 Std.) → unter „21.12.“ gilt nur die Antwort von KW 52 : 287 ; die späte Antwort 312 wird verworfen", { heute: "312 Std. unter „21.12.“ (späte Antwort von KW 51)", wartet: { korrektur: 14, voie: "reprise/k1014-1215", was: "ignorer toute réponse dont la période n'est plus celle affichée (hotfix:periode_jeton_1215)" }, bancBei: "src/modules/zwillingRegler/__tests__/z-zahlen-k1014-1215.test.jsx › Z-ROB-14 (reprise/k1014-1215 @08de2a0641)", r: ["R28"] });
 
 // ------------------------------------------------------------ la cohérence entre écrans (banc koharenz-1215.test.js)
 export const KOHAERENZ = [
@@ -213,7 +214,7 @@ const R_TEXT = {
   R43: "fehlt (Korrektur 2 : Doppelbett, Stornierung — reprise/v234-1215)", R47: "teilweise : src/modules/zwillingRegler/__tests__/wirkung-datum-1215.test.jsx ; Null, Lücke, konstante Reihe fehlen (Korrektur 4, reprise/v234-1215)",
   R48: "teilweise : zwei Zeilen → 2 fehlen (Z-MAB-07) ; Wiederholung mit gleicher Kennung fehlt (Korrektur 3, reprise/v234-1215)",
   R26: "fehlt : „Alles erledigt“ mit geteilter Liste — Korrektur 11 (AUTO-KOMM), c42684a020 deckt nur ungelesene Quellen",
-  R28: "fehlt : Korrektur 14 (reprise/k1014-1215), kein Rechenwert", R55: "teilweise : nicht gemessen statt 0 (Z-MON-03) ; Werte 100, 96, 90, 82 aus Kap. 13 fehlen",
+  R28: "ja mit hotfix:periode_jeton_1215 : 287 Std. unter „21.12.“, nie 312 (Z-ROB-14, Banc z-zahlen-k1014-1215.test.jsx, reprise/k1014-1215)", R55: "teilweise : nicht gemessen statt 0 (Z-MON-03) ; Werte 100, 96, 90, 82 aus Kap. 13 fehlen",
   R41: "teilweise : Montag möglich (Z-NBS-03) ; Einschränkung auf Dienstag fehlt", R01: "teilweise : 1 Posten fehlt (Z-MAB-01) ; zwei Abwägungen nicht gezeigt",
   R12: "fehlt : Kostenvarianten P0/P1/P2 — nicht in der App (kein Machbarkeitsmotor, Entscheidung der Eigentümerin)",
   R13: "fehlt : wie R12", R19: "fehlt : wie R12", R60: "fehlt : wie R12", R07: "fehlt : Unterkunftspreis über 90 Nächte nicht im Register",

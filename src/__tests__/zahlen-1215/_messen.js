@@ -15,7 +15,7 @@ import * as Z from "./welt.js";
 const KARTE_PROD = JSON.parse(fs.readFileSync(path.join(process.cwd(), "src/__tests__/zahlen-1215/karte-prod-1215.json"), "utf8")).karte;
 export const KARTEN = Object.freeze({
   prod: Object.freeze({ ...KARTE_PROD }),
-  train: Object.freeze({ ...KARTE_PROD, "hotfix:machbarkeit_paar_1215": "an", "hotfix:lesbar_1215": "an", "hotfix:regler_messung_1215": "an", "hotfix:zahlen_1215": "an" }),
+  train: Object.freeze({ ...KARTE_PROD, "hotfix:machbarkeit_paar_1215": "an", "hotfix:lesbar_1215": "an", "hotfix:regler_messung_1215": "an", "hotfix:zahlen_1215": "an", "hotfix:hebel_beleg_1215": "an", "hotfix:periode_jeton_1215": "an" }),
 });
 
 /** Pose la carte des clés (les deux lecteurs de l'app : backendFlag et schalterKarte). */

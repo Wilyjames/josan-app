@@ -95,7 +95,7 @@ Erzeugt von `scripts/zahlen-register-1215.mjs` (nicht von Hand ändern). Basis r
 | Z-REG-05 | Leitstand › Regelkreis schließt die Lücke | Lücke 107,2 → 50 Std. · Hebel geöffnet, Ausführung nicht belegt — kein Gewinn angerechnet | die Lücke sinkt ohne Spur einer Ausführung → kein „Wirkt“ für den Hebel | Lücke beim Start 107,2 ; danach 50 · Std. · KW 50 · Mo 07.12.–Sa 12.12.2026 | 10 | **falsch** — heute : Marke „Wirkt“ (der Hebel bekommt den Gewinn) → Korrektur 10 (reprise/k1014-1215) | wartet-auf-korrektur.test.js › Z-REG-05 |
 | Z-MAB-08 | Einsatzsteuerung › Woche prüfen (Ruhezeit) | 1 Posten fehlt (Ruhezeit 8 Std. < 11 Std.) | X So 27.12. 22:00–Mo 06:00 (KW 52), dann Mo 28.12. 14:00 (KW 53) : 8 Std. Ruhe < 11 → X darf B nicht → 1 fehlt | Ruhezeit 11 Std. über die Wochengrenze · Posten · So 27.12. / Mo 28.12.2026 ; Nächte 24./25.10.2026 und 27./28.03.2027 | 15 | **falsch** — heute : 0 fehlen („die Ruhezeit wird innerhalb der Kalenderwoche geprüft“) → Korrektur 15 (reprise/k15-1215) | wartet-auf-korrektur.test.js › Z-MAB-08 |
 | Z-DST-01 | Einsatzsteuerung › Woche prüfen (Ruhezeit) | 9 Std. (24./25.10.) · 7 Std. (27./28.03.) | Rückstellung 03:00 → 02:00 : 8 + 1 = 9 ; Umstellung 02:00 → 03:00 : 8 − 1 = 7 | Nacht 22:00–06:00 · Std. · So 27.12. / Mo 28.12.2026 ; Nächte 24./25.10.2026 und 27./28.03.2027 | 15 | **falsch** — heute : 8 und 8 (Uhrzeit ohne Zeitzone gelesen) → Korrektur 15 (reprise/k15-1215) | wartet-auf-korrektur.test.js › Z-DST-01 |
-| Z-ROB-14 | alle Wochen-Ansichten (Kette, Lage, Vorausblick) | keine späte Antwort einer alten Woche unter dem neuen Datum | — | die angezeigte Woche · — · Wechsel der Woche während der Rechnung | 14 | **falsch** — heute : nicht geprüft → Korrektur 14 (reprise/k1014-1215) | fehlt — kein Rechenwert (Reihenfolge asynchroner Antworten) ; Banc bei reprise/k1014-1215 |
+| Z-ROB-14 | alle Wochen-Ansichten (Kette, Lage, Vorausblick) | 287 Std. unter „21.12.“ — nie 312 Std. ; während des Lesens „wird gelesen“ | KW 51 (312 Std.) antwortet erst nach KW 52 (287 Std.) → unter „21.12.“ gilt nur die Antwort von KW 52 : 287 ; die späte Antwort 312 wird verworfen | die angezeigte Woche · Std. · Wechsel KW 51 (Mo 14.12.2026) → KW 52 (Mo 21.12.2026) während der Rechnung | 14 | **falsch** — heute : 312 Std. unter „21.12.“ (späte Antwort von KW 51) → Korrektur 14 (reprise/k1014-1215) | src/modules/zwillingRegler/__tests__/z-zahlen-k1014-1215.test.jsx › Z-ROB-14 (reprise/k1014-1215 @08de2a0641) |
 
 ## Motor je Zeile
 
@@ -184,7 +184,7 @@ Erzeugt von `scripts/zahlen-register-1215.mjs` (nicht von Hand ändern). Basis r
 | Z-REG-05 | src/modules/zwillingRegler/q1Konzept/RegelSchleife.jsx | src/modules/zwillingRegler/q1Konzept/regelschleife.js#schleifeSchritt, schleifeStarten | W1L |
 | Z-MAB-08 | src/modules/einsatzsteuerung (Woche prüfen) | src/modules/einsatzsteuerung/wochePruefen.js#wochePruefen + src/lib/zwilling/paar1215.js#zeitfenster | W12 |
 | Z-DST-01 | src/modules/einsatzsteuerung (Woche prüfen) | src/modules/einsatzsteuerung/wochePruefen.js#wochePruefen + src/lib/zwilling/paar1215.js#zeitfenster | W12 |
-| Z-ROB-14 | die Ansichten, die eine Woche nachladen | — (Antwort einer alten Anfrage) | — |
+| Z-ROB-14 | die Ansichten, die eine Woche nachladen (Kette : useStundenKetteDaten) | src/modules/zwillingRegler/stundenKetteLaden.js#useStundenKetteDaten (+ src/lib/hotfixPeriode1215.js, reprise/k1014-1215) | KW 51 = 312 Std., KW 52 = 287 Std. (erfunden) |
 
 ## Kohärenz zwischen den Schirmen
 
@@ -247,7 +247,7 @@ Erzeugt von `scripts/zahlen-register-1215.mjs` (nicht von Hand ändern). Basis r
 | R25 | fehlt (kein Zahlenwert dieses Registers) |
 | R26 | fehlt : „Alles erledigt“ mit geteilter Liste — Korrektur 11 (AUTO-KOMM), c42684a020 deckt nur ungelesene Quellen |
 | R27 | Z-KET-04, Z-MON-03 (zahlen-1215.test.js) |
-| R28 | fehlt : Korrektur 14 (reprise/k1014-1215), kein Rechenwert |
+| R28 | ja mit hotfix:periode_jeton_1215 : 287 Std. unter „21.12.“, nie 312 (Z-ROB-14, Banc z-zahlen-k1014-1215.test.jsx, reprise/k1014-1215) |
 | R29 | fehlt (kein Zahlenwert dieses Registers) |
 | R30 | fehlt (kein Zahlenwert dieses Registers) |
 | R31 | fehlt (kein Zahlenwert dieses Registers) |

@@ -34,7 +34,7 @@ describe("Z · le registre", () => {
     expect(`${JSON.stringify(reg, null, 1)}\n`).toBe(fs.readFileSync(path.join(process.cwd(), "docs/zahlen/REGISTER-1215.json"), "utf8"));
     expect(G.markdown(reg)).toBe(fs.readFileSync(path.join(process.cwd(), "docs/zahlen/REGISTER-1215.md"), "utf8"));
     const richtig = REG.zeilen.filter((z) => z.stand === "richtig").map((z) => z.id).sort();
-    const falsch = REG.zeilen.filter((z) => z.stand === "falsch" && !z.banc.startsWith("fehlt")).map((z) => z.id).sort();
+    const falsch = REG.zeilen.filter((z) => z.stand === "falsch" && z.banc.startsWith("src/__tests__/zahlen-1215/wartet-auf-korrektur.test.js")).map((z) => z.id).sort();
     expect(Object.keys(M.MESSEN).sort()).toEqual(richtig);
     expect(Object.keys(M.WARTET).sort()).toEqual(falsch);
     for (const z of REG.zeilen) {
