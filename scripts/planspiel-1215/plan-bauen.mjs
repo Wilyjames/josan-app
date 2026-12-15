@@ -11,7 +11,7 @@ const aus = path.resolve(D, process.argv[2] || "veroeffentlicht");
 const zu = (s) => s.replace(/<\/script/gi, "<\\/script");   // un « </script » dans une donnée ne ferme jamais le bloc
 const schichten = fs.readdirSync(path.join(D, "stadt")).filter((f) => /^schicht-.*\.js$/.test(f) && f !== "schicht-essenz.js").sort();
 const plan = fs.readdirSync(path.join(D, "plan")).filter((f) => /^p[1-9].*\.js$/.test(f)).sort();
-const gen = {}; for (const [k, f] of [["schluessel", "stadt/schluessel.gen.json"], ["namen", "stadt/namen.gen.json"], ["mitarbeiter", "stadt/mitarbeiter-app.json"]]) gen[k] = da(f) ? JSON.parse(r(f)) : null;
+const gen = {}; for (const [k, f] of [["schluessel", "stadt/schluessel.gen.json"], ["namen", "stadt/namen.gen.json"], ["mitarbeiter", "stadt/mitarbeiter-app.json"], ["signale", "stadt/signale-app.json"]]) gen[k] = da(f) ? JSON.parse(r(f)) : null;
 let h = r("plan.html");
 h = h.replace('<link rel="stylesheet" href="plan/plan.css">', `<style>\n${r("plan/plan.css")}</style>`)
  .replace('<script src="plan/p0-drei.js"></script>', `<script>\n${zu(r("plan/p0-drei.js"))}</script>`)

@@ -260,7 +260,9 @@ window.PL = (() => {
     const st = (A.stadt() && A.stadt().profile[p]) || null, fn = A.funktionen().filter((f) => f.abteilung === p).map((f) => f.id);
     // les pas d'un profil : la répartition pas par pas de l'app (Profil-Verteilung v2), pas la fonction
     const schritte = []; A.ablaeufe().forEach((a) => a.schritte.forEach((s) => { const ps = s.ps || (abtVon(s.f) ? [abtVon(s.f)] : []); if (ps.includes(p)) { const t = (s.teile || []).find((x) => x.p === p); schritte.push({ ablauf: a.id, nr: s.nr, f: s.f, frist: t && t.frist != null ? t.frist : s.frist, titel: t ? t.titel : s.titel || null, teil: !!t }); } }));
-    const signale = A.signale().filter((s) => s.funktion_id && fn.includes(s.funktion_id));
+    // les signaux d'un profil : ceux que l'app lui donne (catalogue → profil ; sinon l'écran visé) — stadt/signale-app.json, pas la fonction
+    const SG = (GEN.signale && GEN.signale.signale) || null;
+    const signale = SG ? A.signale().filter((s) => SG[s.typ] && SG[s.typ].an.includes(p)) : A.signale().filter((s) => s.funktion_id && fn.includes(s.funktion_id));
     const bed = A.bedingungen().filter((b) => b.profil === p);
     return { p, name: pname(p), rolle: st ? klar(st.rolle) : "", ziele: st ? st.ziele || [] : [], hebel: st ? st.hebel || [] : [], last: st ? st.last : (A.stadt().extra || {})[p] || 0,
       // les gares d'un profil : celles que l'app lui donne (stundenKette.js GLIEDER.profil), plus celles de son Regelkreis

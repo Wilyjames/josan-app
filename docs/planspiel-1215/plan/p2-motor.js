@@ -29,6 +29,8 @@
   const PROD_SCHLUESSEL = { "autopilot.meister": "zwilling:autopilot_1214", "autopilot.domaene.netz": "zwilling:autopilot_1214", "autopilot.domaene.plan": "autopilot:plan_1214", "autopilot.domaene.terrain": "autopilot:terrain_1214", "autopilot.domaene.ln": "autopilot:ln_1214",
     "autopilot.domaene.geld": "autopilot:geld_1214", "autopilot.domaene.res": "autopilot:res_1214", "autopilot.domaene.verw": "autopilot:verw_1214", "autopilot.domaene.komm": "autopilot:komm_1214" };
   // deux choses ne se règlent ni ne se jouent jamais sur le dessin : la paie, et la faisabilité d'un Auftrag
+  const BED_SOLL_SATZ = "Für eine Bedingung setzt die App kein Ziel: der Server lehnt es ab („Diese Bedingung wird nicht gemessen“). Erlaubt ist nur „Zurück zum Startwert“.";
+  const KORR_PROD = { 7: "hotfix:abdeckung_nenner_1215", 8: "hotfix:lesbar_1215", 10: "hotfix:hebel_beleg_1215", 13: "hotfix:pruefen_statt_verlust_1215", 14: "hotfix:periode_jeton_1215", 15: "hotfix:ruhe_wochengrenze_1215" };
   const LOHN_SATZ = "Lohn bleibt außen: hier wird nichts eingestellt und nichts durchgespielt.", MACHBAR_SATZ = "Die Machbarkeit prüft und entscheidet ein Mensch in der App. Hier wird sie nicht durchgespielt.";
   const optSperre = (x) => { if (!x) return ""; const w = String(x.w == null ? "" : x.w), n = String(x.n == null ? "" : x.n);
     if (/^(lohn|personal_lohn|paie)$/i.test(w) || /^(Lohnbuchhaltung|Personal & Lohn|Lohn|Lohn \(Stufe 0\))$/i.test(n)) return LOHN_SATZ;
@@ -44,6 +46,9 @@
       e.orte = [...O]; e.wirkt = e.wg.map((n) => `g${n}`).filter((x) => !O.has(x));
       // jamais de faisabilité jouée ici : ces réglages restent visibles, mais fermés (un humain décide dans l'app)
       if (/machbar/i.test(`${e.k} ${e.n}`) && e.art !== "sperre") { e.zu = true; e.reg = [MACHBAR_SATZ, ...(e.reg || [])]; }
+      // la production d'aujourd'hui (68cdb3a561, carte du 15.12.) : ce que le relevé disait autrement
+      if (/^soll\.bedingung\.(?!zurueck)/.test(e.k) && e.art !== "sperre") { e.zu = true; e.reg = [BED_SOLL_SATZ, ...(e.reg || [])]; e.quelleApp = "supabase/migrations/20261213740200_zwilling_q1_soll_garde.sql:38"; }
+      const kn = /^korr\.(\d+)$/.exec(e.k); if (kn && KORR_PROD[kn[1]]) { e.art = "sperre"; e.prog = true; e.s = true; e.reg = [`Geliefert und in der Produktion eingeschaltet (${KORR_PROD[kn[1]]}).`]; }
       const pk = PROD_SCHLUESSEL[e.k]; if (pk) { const z = (PL.schluessel(pk) || [])[0]; e.s = z && z.z ? z.z === "an" || z.z === "ein" : null; e.prod = pk; }
       return e; });
     NACH_ORT = new Map(); NACH_K = new Map(); STELL.forEach((e) => { NACH_K.set(e.k, e); e.orte.forEach((o) => { if (!NACH_ORT.has(o)) NACH_ORT.set(o, []); NACH_ORT.get(o).push(e); }); });

@@ -10,7 +10,7 @@
   "ablaeufe": {
    "ist": 53,
    "konzept": 53,
-   "quelle": "src/lib/zwilling/katalogModelle-1204.gen.json"
+   "quelle": "src/modules/tagesbericht/__tests__/fixtures/ablaeufe-prod-20261207-nach-v1.json (copie prod 07.12, après T16 et v2)"
   },
   "funktionen": {
    "ist": 17,
@@ -348,13 +348,13 @@
      "nr": 1,
      "f": "verwaltung",
      "frist": 1,
+     "titel": "Krankmeldung des Mitarbeiters erfassen und AU-Bescheinigung anfordern",
      "p": "verwaltung",
      "ps": [
       "verwaltung"
      ],
      "teile": null,
-     "titel": "Krankmeldung des Mitarbeiters erfassen und AU-Bescheinigung anfordern",
-     "quelle": "nicht_anwendbar:lohn",
+     "quelle": "funktion",
      "offen": {
       "grund": "lohn",
       "vorschlag": "TL + VW + EL",
@@ -365,37 +365,40 @@
      "nr": 2,
      "f": "verwaltung",
      "frist": 1,
+     "titel": "Nachweise des Ersatzes prüfen (Führerschein, Schulungen)",
      "p": "verwaltung",
      "ps": [
       "verwaltung"
      ],
      "teile": null,
-     "titel": "Nachweise des Ersatzes prüfen (Führerschein, Schulungen)",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 3,
      "f": "einsatzleitung",
      "frist": 1,
+     "titel": "Kunden über den Personalwechsel informieren",
      "p": "einsatzleiter",
      "ps": [
       "einsatzleiter"
      ],
      "teile": null,
-     "titel": "Kunden über den Personalwechsel informieren",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 4,
      "f": "personal_lohn",
      "frist": 3,
+     "titel": "Abwesenheit für die Stundenprüfung vermerken",
      "p": "lohn",
      "ps": [
       "lohn"
      ],
      "teile": null,
-     "titel": "Abwesenheit für die Stundenprüfung vermerken",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     }
    ]
   },
@@ -407,37 +410,40 @@
      "nr": 1,
      "f": "projekt_altlasten_steuer",
      "frist": 5,
+     "titel": "Altfälle-Liste führen und nachverfolgen: Altfall aufnehmen, Unterlagen sammeln und Ursache klären",
      "p": "projektmanager",
      "ps": [
       "projektmanager"
      ],
      "teile": null,
-     "titel": "Altfälle-Liste führen und nachverfolgen: Altfall aufnehmen, Unterlagen sammeln und Ursache klären",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 2,
      "f": "projekt_altlasten_steuer",
      "frist": 5,
+     "titel": "Erarbeitung und Umsetzung von Lösungsmaßnahmen: Lösung der Geschäftsführung zur Entscheidung vorlegen",
      "p": "projektmanager",
      "ps": [
       "projektmanager"
      ],
      "teile": null,
-     "titel": "Erarbeitung und Umsetzung von Lösungsmaßnahmen: Lösung der Geschäftsführung zur Entscheidung vorlegen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 3,
      "f": "projekt_altlasten_steuer",
      "frist": 10,
+     "titel": "Erarbeitung und Umsetzung von Lösungsmaßnahmen: beschlossene Maßnahme umsetzen und Altfall abschließen",
      "p": "projektmanager",
      "ps": [
       "projektmanager"
      ],
      "teile": null,
-     "titel": "Erarbeitung und Umsetzung von Lösungsmaßnahmen: beschlossene Maßnahme umsetzen und Altfall abschließen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     }
    ]
   },
@@ -449,6 +455,7 @@
      "nr": 1,
      "f": "einsatzleitung",
      "frist": 0,
+     "titel": "Unfallmeldung aufnehmen, Baustelle und Ersatz sichern",
      "p": "teamleiter",
      "ps": [
       "teamleiter",
@@ -466,56 +473,60 @@
        "frist": 0
       }
      ],
-     "titel": "Unfallmeldung aufnehmen, Baustelle und Ersatz sichern",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 2,
      "f": "sicherung",
      "frist": 1,
+     "titel": "Baustelle koordinieren: Unfallort prüfen und Sicherung anpassen",
      "p": "einsatzleiter",
      "ps": [
       "einsatzleiter"
      ],
      "teile": null,
-     "titel": "Baustelle koordinieren: Unfallort prüfen und Sicherung anpassen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 3,
      "f": "verwaltung",
      "frist": 3,
+     "titel": "Arbeitsunfall: Verbandbuch prüfen und Unfallanzeige an die BG senden",
      "p": "verwaltung",
      "ps": [
       "verwaltung"
      ],
      "teile": null,
-     "titel": "Arbeitsunfall: Verbandbuch prüfen und Unfallanzeige an die BG senden",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 4,
      "f": "qm",
      "frist": 3,
+     "titel": "Unfall als Nichtkonformität bewerten und Maßnahme festlegen",
      "p": "qm",
      "ps": [
       "qm"
      ],
      "teile": null,
-     "titel": "Unfall als Nichtkonformität bewerten und Maßnahme festlegen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 5,
      "f": "personal_lohn",
      "frist": 5,
+     "titel": "Ausfallzeit für die Lohnabrechnung vermerken",
      "p": "lohn",
      "ps": [
       "lohn"
      ],
      "teile": null,
-     "titel": "Ausfallzeit für die Lohnabrechnung vermerken",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     }
    ]
   },
@@ -527,6 +538,7 @@
      "nr": 1,
      "f": "ln_ausgang",
      "frist": 3,
+     "titel": "Fehlende LN zur Audit-Probe nachreichen",
      "p": "lnb",
      "ps": [
       "lnb",
@@ -544,8 +556,8 @@
        "frist": 3
       }
      ],
-     "titel": "Fehlende LN zur Audit-Probe nachreichen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     }
    ]
   },
@@ -557,61 +569,66 @@
      "nr": 1,
      "f": "verwaltung",
      "frist": 1,
+     "titel": "Antrag und Beleg des Mitarbeiters aufnehmen",
      "p": "verwaltung",
      "ps": [
       "verwaltung"
      ],
      "teile": null,
-     "titel": "Antrag und Beleg des Mitarbeiters aufnehmen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 2,
      "f": "einsatzleitung",
      "frist": 2,
+     "titel": "Auslage dem Einsatz zuordnen und bestätigen",
      "p": "einsatzleiter",
      "ps": [
       "einsatzleiter"
      ],
      "teile": null,
-     "titel": "Auslage dem Einsatz zuordnen und bestätigen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 3,
      "f": "personal_lohn",
      "frist": 3,
+     "titel": "Auslagenerstattung prüfen und mit der Lohnabrechnung erstatten",
      "p": "lohn",
      "ps": [
       "lohn"
      ],
      "teile": null,
-     "titel": "Auslagenerstattung prüfen und mit der Lohnabrechnung erstatten",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 4,
      "f": "bilanz_eingang",
      "frist": 2,
+     "titel": "Beleg in Lexoffice zuordnen",
      "p": "verwaltung",
      "ps": [
       "verwaltung"
      ],
      "teile": null,
-     "titel": "Beleg in Lexoffice zuordnen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 5,
      "f": "buchhaltung",
      "frist": 2,
+     "titel": "Zahlung erfassen",
      "p": "master",
      "ps": [
       "master"
      ],
      "teile": null,
-     "titel": "Zahlung erfassen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     }
    ]
   },
@@ -623,18 +640,20 @@
      "nr": 1,
      "f": "ausschreibung_qm",
      "frist": 2,
+     "titel": "Vergabeportale und Ausschreibungen sichten: Vergabeunterlagen anfordern, Fristen erfassen, Teilnahme vorschlagen",
      "p": "projektmanager",
      "ps": [
       "projektmanager"
      ],
      "teile": null,
-     "titel": "Vergabeportale und Ausschreibungen sichten: Vergabeunterlagen anfordern, Fristen erfassen, Teilnahme vorschlagen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 2,
      "f": "rechnungswesen",
      "frist": 3,
+     "titel": "Machbarkeit neuer Aufträge prüfen (Personal, Fahrzeuge, Zeitraum der Ausschreibung)",
      "p": "projektmanager",
      "ps": [
       "projektmanager",
@@ -658,56 +677,60 @@
        "frist": 3
       }
      ],
-     "titel": "Machbarkeit neuer Aufträge prüfen (Personal, Fahrzeuge, Zeitraum der Ausschreibung)",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 3,
      "f": "sicherung",
      "frist": 3,
+     "titel": "Sicherungspläne erstellen: Sicherungskonzept für das Angebot skizzieren",
      "p": "einsatzleiter",
      "ps": [
       "einsatzleiter"
      ],
      "teile": null,
-     "titel": "Sicherungspläne erstellen: Sicherungskonzept für das Angebot skizzieren",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 4,
      "f": "rechnungswesen",
      "frist": 3,
+     "titel": "Angebot erstellen: Leistungsverzeichnis kalkulieren und Preise festlegen",
      "p": "projektmanager",
      "ps": [
       "projektmanager"
      ],
      "teile": null,
-     "titel": "Angebot erstellen: Leistungsverzeichnis kalkulieren und Preise festlegen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 5,
      "f": "ausschreibung_qm",
      "frist": 2,
+     "titel": "Kontrolle der Einhaltung interner Vorgaben und Kundenanforderungen: Nachweise beifügen, zur Freigabe vorlegen",
      "p": "qm",
      "ps": [
       "qm"
      ],
      "teile": null,
-     "titel": "Kontrolle der Einhaltung interner Vorgaben und Kundenanforderungen: Nachweise beifügen, zur Freigabe vorlegen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 6,
      "f": "ausschreibung_qm",
      "frist": 1,
+     "titel": "Angebotsunterlagen zusammenstellen und Abgabefristen überwachen: Angebot nach Freigabe der GF fristgerecht abgeben",
      "p": "projektmanager",
      "ps": [
       "projektmanager"
      ],
      "teile": null,
-     "titel": "Angebotsunterlagen zusammenstellen und Abgabefristen überwachen: Angebot nach Freigabe der GF fristgerecht abgeben",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     }
    ]
   },
@@ -719,13 +742,13 @@
      "nr": 1,
      "f": "personal_lohn",
      "frist": 2,
+     "titel": "Personalwesen: Kündigung und Austrittsdatum erfassen",
      "p": "lohn",
      "ps": [
       "lohn"
      ],
      "teile": null,
-     "titel": "Personalwesen: Kündigung und Austrittsdatum erfassen",
-     "quelle": "nicht_anwendbar:lohn",
+     "quelle": "funktion",
      "offen": {
       "grund": "lohn",
       "vorschlag": "LB + VW",
@@ -736,73 +759,78 @@
      "nr": 2,
      "f": "einsatzleitung",
      "frist": 1,
+     "titel": "Mitarbeiter aus der Einsatzplanung nehmen und Ersatz einplanen",
      "p": "einsatzleiter",
      "ps": [
       "einsatzleiter"
      ],
      "teile": null,
-     "titel": "Mitarbeiter aus der Einsatzplanung nehmen und Ersatz einplanen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 3,
      "f": "fuhrpark_uebergabe",
      "frist": 2,
+     "titel": "Fahrzeugrückgabe prüfen (Rückgabeprotokoll)",
      "p": "fuhrpark",
      "ps": [
       "fuhrpark"
      ],
      "teile": null,
-     "titel": "Fahrzeugrückgabe prüfen (Rückgabeprotokoll)",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 4,
      "f": "material_logistik",
      "frist": 2,
+     "titel": "Material und PSA zurücknehmen",
      "p": "material",
      "ps": [
       "material"
      ],
      "teile": null,
-     "titel": "Material und PSA zurücknehmen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 5,
      "f": "rechnung_unterkunft",
      "frist": 3,
+     "titel": "Auszug aus der Unterkunft abwickeln",
      "p": "unterkunft",
      "ps": [
       "unterkunft"
      ],
      "teile": null,
-     "titel": "Auszug aus der Unterkunft abwickeln",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 6,
      "f": "tank_ln",
      "frist": 3,
+     "titel": "Offene Tankbelege und Rückzahlungen klären",
      "p": "kraftstoff",
      "ps": [
       "kraftstoff"
      ],
      "teile": null,
-     "titel": "Offene Tankbelege und Rückzahlungen klären",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 7,
      "f": "verwaltung",
      "frist": 5,
+     "titel": "Austritt: Sozialversicherung abmelden und Personalakte archivieren",
      "p": "verwaltung",
      "ps": [
       "verwaltung"
      ],
      "teile": null,
-     "titel": "Austritt: Sozialversicherung abmelden und Personalakte archivieren",
-     "quelle": "nicht_anwendbar:lohn",
+     "quelle": "funktion",
      "offen": {
       "grund": "lohn",
       "vorschlag": "VW",
@@ -813,13 +841,14 @@
      "nr": 8,
      "f": "personal_lohn",
      "frist": 5,
+     "titel": "Austritt: Endabrechnung und Arbeitspapiere",
      "p": "lohn",
      "ps": [
       "lohn"
      ],
      "teile": null,
-     "titel": "Austritt: Endabrechnung und Arbeitspapiere",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     }
    ]
   },
@@ -831,30 +860,33 @@
      "nr": 1,
      "f": "einsatzleitung",
      "frist": 1,
+     "titel": "Baustellenende in der Einsatztabelle eintragen",
      "p": "einsatzleiter",
      "ps": [
       "einsatzleiter"
      ],
      "teile": null,
-     "titel": "Baustellenende in der Einsatztabelle eintragen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 2,
      "f": "fuhrpark_uebergabe",
      "frist": 1,
+     "titel": "Fahrzeugrückgabe der Baustelle prüfen (Protokoll)",
      "p": "fuhrpark",
      "ps": [
       "fuhrpark"
      ],
      "teile": null,
-     "titel": "Fahrzeugrückgabe der Baustelle prüfen (Protokoll)",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 3,
      "f": "rechnung_unterkunft",
      "frist": 3,
+     "titel": "Schlussrechnung der Baustelle vorbereiten und schreiben",
      "p": "lnb",
      "ps": [
       "lnb",
@@ -872,20 +904,21 @@
        "frist": 3
       }
      ],
-     "titel": "Schlussrechnung der Baustelle vorbereiten und schreiben",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 4,
      "f": "qm",
      "frist": 3,
+     "titel": "Baustellendokumentation prüfen und archivieren",
      "p": "qm",
      "ps": [
       "qm"
      ],
      "teile": null,
-     "titel": "Baustellendokumentation prüfen und archivieren",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     }
    ]
   },
@@ -897,37 +930,40 @@
      "nr": 1,
      "f": "bilanz_eingang",
      "frist": 2,
+     "titel": "Rechnungsprüfung, Eingangsrechnung in Lexoffice zuordnen und Partner pflegen",
      "p": "verwaltung",
      "ps": [
       "verwaltung"
      ],
      "teile": null,
-     "titel": "Rechnungsprüfung, Eingangsrechnung in Lexoffice zuordnen und Partner pflegen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 2,
      "f": "steuer",
      "frist": 2,
+     "titel": "Rechnungsprüfung und Angaben in der Eingangsrechnungs-Übersicht",
      "p": "verwaltung",
      "ps": [
       "verwaltung"
      ],
      "teile": null,
-     "titel": "Rechnungsprüfung und Angaben in der Eingangsrechnungs-Übersicht",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 3,
      "f": "buchhaltung",
      "frist": 2,
+     "titel": "Zahlung in der Eingangs- und Ausgangsrechnungs-Tabelle erfassen",
      "p": "master",
      "ps": [
       "master"
      ],
      "teile": null,
-     "titel": "Zahlung in der Eingangs- und Ausgangsrechnungs-Tabelle erfassen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     }
    ]
   },
@@ -939,6 +975,7 @@
      "nr": 1,
      "f": "einsatzleitung",
      "frist": 1,
+     "titel": "Einsatz abgeschlossen: Einsatztabelle aktualisieren",
      "p": "einsatzleiter",
      "ps": [
       "einsatzleiter",
@@ -956,37 +993,40 @@
        "frist": 1
       }
      ],
-     "titel": "Einsatz abgeschlossen: Einsatztabelle aktualisieren",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 2,
      "f": "ln_ausgang",
      "frist": 1,
+     "titel": "Schichtverfolgung abschließen und LN pflegen",
      "p": "lnb",
      "ps": [
       "lnb"
      ],
      "teile": null,
-     "titel": "Schichtverfolgung abschließen und LN pflegen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 3,
      "f": "tank_ln",
      "frist": 2,
+     "titel": "Aktuelle Leistungsnachweise verarbeiten und Eingang in der Einsatztabelle eintragen",
      "p": "lnb",
      "ps": [
       "lnb"
      ],
      "teile": null,
-     "titel": "Aktuelle Leistungsnachweise verarbeiten und Eingang in der Einsatztabelle eintragen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 4,
      "f": "rechnungswesen",
      "frist": 2,
+     "titel": "Rechnung vorbereiten und schreiben",
      "p": "lnb",
      "ps": [
       "lnb",
@@ -1004,56 +1044,60 @@
        "frist": 2
       }
      ],
-     "titel": "Rechnung vorbereiten und schreiben",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 5,
      "f": "rechnung_unterkunft",
      "frist": 1,
+     "titel": "Ausgangsrechnungs-Tabelle pflegen",
      "p": "lnb",
      "ps": [
       "lnb"
      ],
      "teile": null,
-     "titel": "Ausgangsrechnungs-Tabelle pflegen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 6,
      "f": "ln_ausgang",
      "frist": 1,
+     "titel": "Rechnung der Baustelle im Plan bestätigen (RE-Haken)",
      "p": "lnb",
      "ps": [
       "lnb"
      ],
      "teile": null,
-     "titel": "Rechnung der Baustelle im Plan bestätigen (RE-Haken)",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 7,
      "f": "buchhaltung",
      "frist": 2,
+     "titel": "Ausgangsrechnung in Lexoffice zuordnen (DB, Raten) und Zahlung verfolgen",
      "p": "master",
      "ps": [
       "master"
      ],
      "teile": null,
-     "titel": "Ausgangsrechnung in Lexoffice zuordnen (DB, Raten) und Zahlung verfolgen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 8,
      "f": "steuer",
      "frist": 3,
+     "titel": "Steuerberater: Rechnungen übermitteln",
      "p": "verwaltung",
      "ps": [
       "verwaltung"
      ],
      "teile": null,
-     "titel": "Steuerberater: Rechnungen übermitteln",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     }
    ]
   },
@@ -1063,8 +1107,9 @@
    "schritte": [
     {
      "nr": 1,
-     "f": "einsatzleitung",
+     "f": "fuhrpark_uebergabe",
      "frist": 0,
+     "titel": "Fahrgemeinschaften und Fahrzeuge je Baustelle einteilen: neuen Fahrer bestimmen und Mitfahrer informieren",
      "p": "fahrgemeinschaft",
      "ps": [
       "fahrgemeinschaft",
@@ -1082,32 +1127,34 @@
        "frist": 0
       }
      ],
-     "titel": "Fahrgemeinschaften einteilen: neuen Fahrer bestimmen und Mitfahrer informieren",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 2,
      "f": "fuhrpark_uebergabe",
      "frist": 0,
+     "titel": "Fahrzeug an den neuen Fahrer übergeben (Übernahmeprotokoll)",
      "p": "fuhrpark",
      "ps": [
       "fuhrpark"
      ],
      "teile": null,
-     "titel": "Fahrzeug an den neuen Fahrer übergeben (Übernahmeprotokoll)",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 3,
      "f": "tank_ln",
      "frist": 1,
+     "titel": "Tankfreigabe auf den neuen Fahrer umstellen",
      "p": "kraftstoff",
      "ps": [
       "kraftstoff"
      ],
      "teile": null,
-     "titel": "Tankfreigabe auf den neuen Fahrer umstellen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     }
    ]
   },
@@ -1119,73 +1166,79 @@
      "nr": 1,
      "f": "lager_fuhrpark",
      "frist": 5,
+     "titel": "Fuhrpark: Anmeldung, TÜV oder Wartung terminieren",
      "p": "fuhrpark",
      "ps": [
       "fuhrpark"
      ],
      "teile": null,
-     "titel": "Fuhrpark: Anmeldung, TÜV oder Wartung terminieren",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 2,
-     "f": "verwaltung",
+     "f": "lager_fuhrpark",
      "frist": 3,
+     "titel": "Autoversicherung prüfen und aktualisieren",
      "p": "fuhrpark",
      "ps": [
       "fuhrpark"
      ],
      "teile": null,
-     "titel": "Autoversicherung prüfen und aktualisieren",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 3,
-     "f": "einsatzleitung",
+     "f": "lager_fuhrpark",
      "frist": 1,
+     "titel": "Fuhrpark — Anmeldung, TÜV, Wartung: Fahrten des Fahrzeugs bis zum TÜV absichern",
      "p": "fuhrpark",
      "ps": [
       "fuhrpark"
      ],
      "teile": null,
-     "titel": "Fahrten des Fahrzeugs bis zum TÜV absichern",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 4,
      "f": "fuhrpark_uebergabe",
      "frist": 2,
+     "titel": "Kfz-Kosten des Fahrzeugs erfassen",
      "p": "fuhrpark",
      "ps": [
       "fuhrpark"
      ],
      "teile": null,
-     "titel": "Kfz-Kosten des Fahrzeugs erfassen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 5,
      "f": "bilanz_eingang",
      "frist": 2,
+     "titel": "Werkstatt- oder Versicherungsrechnung in Lexoffice zuordnen",
      "p": "verwaltung",
      "ps": [
       "verwaltung"
      ],
      "teile": null,
-     "titel": "Werkstatt- oder Versicherungsrechnung in Lexoffice zuordnen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 6,
      "f": "buchhaltung",
      "frist": 2,
+     "titel": "Zahlung erfassen",
      "p": "master",
      "ps": [
       "master"
      ],
      "teile": null,
-     "titel": "Zahlung erfassen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     }
    ]
   },
@@ -1197,49 +1250,53 @@
      "nr": 1,
      "f": "fuhrpark_uebergabe",
      "frist": 0,
+     "titel": "Fahrzeuganfrage des Mitarbeiters bearbeiten und Fahrzeug zuordnen",
      "p": "fuhrpark",
      "ps": [
       "fuhrpark"
      ],
      "teile": null,
-     "titel": "Fahrzeuganfrage des Mitarbeiters bearbeiten und Fahrzeug zuordnen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 2,
      "f": "fuhrpark_uebergabe",
      "frist": 1,
+     "titel": "Fahrzeugübernahme prüfen (Protokoll, km, Tank, Fotos, Vorschäden)",
      "p": "fuhrpark",
      "ps": [
       "fuhrpark"
      ],
      "teile": null,
-     "titel": "Fahrzeugübernahme prüfen (Protokoll, km, Tank, Fotos, Vorschäden)",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 3,
-     "f": "einsatzleitung",
+     "f": "fuhrpark_uebergabe",
      "frist": 1,
+     "titel": "Fahrzeugbedarf aus dem Wochenplan decken: Fahrzeug in der Einsatzplanung vermerken (Spalte Auto)",
      "p": "fuhrpark",
      "ps": [
       "fuhrpark"
      ],
      "teile": null,
-     "titel": "Fahrzeug in der Einsatzplanung vermerken",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 4,
      "f": "tank_ln",
      "frist": 1,
+     "titel": "Tankkarte und Tankfreigabe für Fahrer und Fahrzeug einrichten",
      "p": "kraftstoff",
      "ps": [
       "kraftstoff"
      ],
      "teile": null,
-     "titel": "Tankkarte und Tankfreigabe für Fahrer und Fahrzeug einrichten",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     }
    ]
   },
@@ -1251,37 +1308,40 @@
      "nr": 1,
      "f": "fuhrpark_uebergabe",
      "frist": 1,
+     "titel": "Fahrzeugrückgabe prüfen (Protokoll, km, Schäden, Fotos)",
      "p": "fuhrpark",
      "ps": [
       "fuhrpark"
      ],
      "teile": null,
-     "titel": "Fahrzeugrückgabe prüfen (Protokoll, km, Schäden, Fotos)",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 2,
      "f": "tank_ln",
      "frist": 2,
+     "titel": "Tankstand und Tankverlauf bei der Rückgabe abgleichen",
      "p": "kraftstoff",
      "ps": [
       "kraftstoff"
      ],
      "teile": null,
-     "titel": "Tankstand und Tankverlauf bei der Rückgabe abgleichen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 3,
-     "f": "einsatzleitung",
+     "f": "fuhrpark_uebergabe",
      "frist": 1,
+     "titel": "Fahrzeugbedarf aus dem Wochenplan decken: Fahrzeug in der Einsatzplanung wieder freigeben",
      "p": "fuhrpark",
      "ps": [
       "fuhrpark"
      ],
      "teile": null,
-     "titel": "Fahrzeug in der Einsatzplanung wieder freigeben",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     }
    ]
   },
@@ -1293,85 +1353,92 @@
      "nr": 1,
      "f": "fuhrpark_uebergabe",
      "frist": 0,
+     "titel": "Panne oder Schaden aufnehmen und Ersatzfahrzeug stellen",
      "p": "fuhrpark",
      "ps": [
       "fuhrpark"
      ],
      "teile": null,
-     "titel": "Panne oder Schaden aufnehmen und Ersatzfahrzeug stellen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 2,
      "f": "einsatzleitung",
      "frist": 0,
+     "titel": "Fahrzeugausfall in der Einsatzplanung berücksichtigen",
      "p": "einsatzleiter",
      "ps": [
       "einsatzleiter"
      ],
      "teile": null,
-     "titel": "Fahrzeugausfall in der Einsatzplanung berücksichtigen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 3,
      "f": "lager_fuhrpark",
      "frist": 3,
+     "titel": "Autoversicherung: Schaden melden und Werkstatt beauftragen",
      "p": "fuhrpark",
      "ps": [
       "fuhrpark"
      ],
      "teile": null,
-     "titel": "Autoversicherung: Schaden melden und Werkstatt beauftragen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 4,
      "f": "fuhrpark_uebergabe",
      "frist": 3,
+     "titel": "Schuldfrage klären und Kfz-Kosten erfassen",
      "p": "fuhrpark",
      "ps": [
       "fuhrpark"
      ],
      "teile": null,
-     "titel": "Schuldfrage klären und Kfz-Kosten erfassen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 5,
      "f": "personal_lohn",
      "frist": 5,
+     "titel": "Lohnabzüge prüfen: Kostenbeteiligung des Mitarbeiters",
      "p": "lohn",
      "ps": [
       "lohn"
      ],
      "teile": null,
-     "titel": "Lohnabzüge prüfen: Kostenbeteiligung des Mitarbeiters",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 6,
      "f": "bilanz_eingang",
      "frist": 2,
+     "titel": "Werkstatt- oder Versicherungsrechnung in Lexoffice zuordnen",
      "p": "verwaltung",
      "ps": [
       "verwaltung"
      ],
      "teile": null,
-     "titel": "Werkstatt- oder Versicherungsrechnung in Lexoffice zuordnen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 7,
      "f": "buchhaltung",
      "frist": 2,
+     "titel": "Zahlung erfassen",
      "p": "master",
      "ps": [
       "master"
      ],
      "teile": null,
-     "titel": "Zahlung erfassen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     }
    ]
   },
@@ -1383,30 +1450,33 @@
      "nr": 1,
      "f": "fuhrpark_uebergabe",
      "frist": 2,
+     "titel": "Führerscheine der Fahrer kontrollieren (Ablauf, Klasse)",
      "p": "fuhrpark",
      "ps": [
       "fuhrpark"
      ],
      "teile": null,
-     "titel": "Führerscheine der Fahrer kontrollieren (Ablauf, Klasse)",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 2,
      "f": "verwaltung",
      "frist": 3,
+     "titel": "Führerschein & Schulung: Nachweis in der Personalakte erneuern",
      "p": "verwaltung",
      "ps": [
       "verwaltung"
      ],
      "teile": null,
-     "titel": "Führerschein & Schulung: Nachweis in der Personalakte erneuern",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 3,
-     "f": "einsatzleitung",
+     "f": "fuhrpark_uebergabe",
      "frist": 1,
+     "titel": "Führerscheine der Fahrer kontrollieren: Ersatzfahrer für die betroffenen Schichten bestimmen",
      "p": "fuhrpark",
      "ps": [
       "fuhrpark",
@@ -1424,8 +1494,8 @@
        "frist": 1
       }
      ],
-     "titel": "Fahrer für die betroffenen Schichten absichern",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     }
    ]
   },
@@ -1437,73 +1507,79 @@
      "nr": 1,
      "f": "material_logistik",
      "frist": 5,
+     "titel": "Inventur: Lagerbestand erfassen",
      "p": "material",
      "ps": [
       "material"
      ],
      "teile": null,
-     "titel": "Inventur: Lagerbestand erfassen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 2,
      "f": "lager_fuhrpark",
      "frist": 5,
+     "titel": "Inventur: Fahrzeuge und Anlagen erfassen",
      "p": "fuhrpark",
      "ps": [
       "fuhrpark"
      ],
      "teile": null,
-     "titel": "Inventur: Fahrzeuge und Anlagen erfassen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 3,
      "f": "bilanz_eingang",
      "frist": 10,
+     "titel": "Bilanz – Vorbereitung: Inventarliste und Unterlagen",
      "p": "verwaltung",
      "ps": [
       "verwaltung"
      ],
      "teile": null,
-     "titel": "Bilanz – Vorbereitung: Inventarliste und Unterlagen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 4,
      "f": "buchhaltung",
      "frist": 10,
+     "titel": "Konten abstimmen und offene Posten klären (Steuerberater)",
      "p": "master",
      "ps": [
       "master"
      ],
      "teile": null,
-     "titel": "Konten abstimmen und offene Posten klären (Steuerberater)",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 5,
      "f": "steuer",
      "frist": 15,
+     "titel": "Bilanz vorbereiten und mit dem Steuerberater abgeben (Jahresabschluss)",
      "p": "verwaltung",
      "ps": [
       "verwaltung"
      ],
      "teile": null,
-     "titel": "Bilanz vorbereiten und mit dem Steuerberater abgeben (Jahresabschluss)",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 6,
      "f": "projekt_altlasten_steuer",
      "frist": 10,
+     "titel": "Koordination der Umsatzsteuer, Körperschaftsteuer und Gewerbesteuer: Jahreserklärungen mit dem Steuerberater abstimmen",
      "p": "projektmanager",
      "ps": [
       "projektmanager"
      ],
      "teile": null,
-     "titel": "Koordination der Umsatzsteuer, Körperschaftsteuer und Gewerbesteuer: Jahreserklärungen mit dem Steuerberater abstimmen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     }
    ]
   },
@@ -1515,42 +1591,46 @@
      "nr": 1,
      "f": "ln_ausgang",
      "frist": 0,
+     "titel": "LN-Anforderungen an die Baustelle senden (Sakra, Mitarbeiter)",
      "p": "lnb",
      "ps": [
       "lnb"
      ],
      "teile": null,
-     "titel": "LN-Anforderungen an die Baustelle senden (Baustelle, Mitarbeiter)",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 2,
      "f": "ln_ausgang",
      "frist": 2,
+     "titel": "LN anmahnen und Unterschrift des Kunden einholen",
      "p": "lnb",
      "ps": [
       "lnb"
      ],
      "teile": null,
-     "titel": "LN anmahnen und Unterschrift des Kunden einholen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 3,
      "f": "tank_ln",
      "frist": 1,
+     "titel": "Eingegangenen LN verarbeiten und Einsatztabelle mit dem Eingang aktualisieren",
      "p": "lnb",
      "ps": [
       "lnb"
      ],
      "teile": null,
-     "titel": "Eingegangenen LN verarbeiten und Einsatztabelle mit dem Eingang aktualisieren",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 4,
      "f": "einsatzleitung",
      "frist": 2,
+     "titel": "Abweichungen zwischen LN und Einsatztabelle klären",
      "p": "lnb",
      "ps": [
       "lnb",
@@ -1568,20 +1648,21 @@
        "frist": 2
       }
      ],
-     "titel": "Abweichungen zwischen LN und Einsatztabelle klären",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 5,
      "f": "tank_ln",
      "frist": 5,
+     "titel": "Alte Leistungsnachweise nachsuchen und ablegen",
      "p": "lnb",
      "ps": [
       "lnb"
      ],
      "teile": null,
-     "titel": "Alte Leistungsnachweise nachsuchen und ablegen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     }
    ]
   },
@@ -1593,37 +1674,40 @@
      "nr": 1,
      "f": "material_logistik",
      "frist": 1,
+     "titel": "QR-Ausgabe des Mitarbeiters prüfen und Bestand buchen",
      "p": "material",
      "ps": [
       "material"
      ],
      "teile": null,
-     "titel": "QR-Ausgabe des Mitarbeiters prüfen und Bestand buchen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 2,
      "f": "material_logistik",
      "frist": 1,
+     "titel": "QR-Rückgabe des Mitarbeiters prüfen und entscheiden (Zustand, Menge)",
      "p": "material",
      "ps": [
       "material"
      ],
      "teile": null,
-     "titel": "QR-Rückgabe des Mitarbeiters prüfen und entscheiden (Zustand, Menge)",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 3,
      "f": "lager_fuhrpark",
      "frist": 2,
+     "titel": "Lagerbestand verfolgen und Nachbestellung melden",
      "p": "material",
      "ps": [
       "material"
      ],
      "teile": null,
-     "titel": "Lagerbestand verfolgen und Nachbestellung melden",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     }
    ]
   },
@@ -1635,18 +1719,20 @@
      "nr": 1,
      "f": "material_logistik",
      "frist": 0,
+     "titel": "Nicht erhalten, Verlust und Defekt bearbeiten: Meldung prüfen",
      "p": "material",
      "ps": [
       "material"
      ],
      "teile": null,
-     "titel": "Nicht erhalten, Verlust und Defekt bearbeiten: Meldung prüfen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 2,
      "f": "einsatzleitung",
      "frist": 1,
+     "titel": "Ersatzmaterial für die Baustelle sicherstellen",
      "p": "einsatzleiter",
      "ps": [
       "einsatzleiter",
@@ -1664,44 +1750,47 @@
        "frist": 1
       }
      ],
-     "titel": "Ersatzmaterial für die Baustelle sicherstellen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 3,
      "f": "material_logistik",
      "frist": 2,
+     "titel": "Verlust buchen oder Defekt erledigen (Reparatur, Ersatz)",
      "p": "material",
      "ps": [
       "material"
      ],
      "teile": null,
-     "titel": "Verlust buchen oder Defekt erledigen (Reparatur, Ersatz)",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 4,
      "f": "personal_lohn",
      "frist": 3,
+     "titel": "Lohnabzüge prüfen: Kostenbeteiligung des Mitarbeiters",
      "p": "lohn",
      "ps": [
       "lohn"
      ],
      "teile": null,
-     "titel": "Lohnabzüge prüfen: Kostenbeteiligung des Mitarbeiters",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 5,
      "f": "qm",
      "frist": 2,
+     "titel": "Materialbestellung für den Ersatz auslösen",
      "p": "material",
      "ps": [
       "material"
      ],
      "teile": null,
-     "titel": "Materialbestellung für den Ersatz auslösen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     }
    ]
   },
@@ -1711,20 +1800,22 @@
    "schritte": [
     {
      "nr": 1,
-     "f": "material_logistik",
+     "f": "lager_fuhrpark",
      "frist": 1,
+     "titel": "Lagerbestand verfolgen: Bestand prüfen und Bedarf melden",
      "p": "material",
      "ps": [
       "material"
      ],
      "teile": null,
-     "titel": "Lagerbestand prüfen und Bedarf melden",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 2,
-     "f": "qm",
+     "f": "lager_fuhrpark",
      "frist": 2,
+     "titel": "Lagerbestand verfolgen: Material bestellen",
      "p": "material",
      "ps": [
       "material",
@@ -1742,56 +1833,60 @@
        "frist": 2
       }
      ],
-     "titel": "Materialbestellung auslösen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 3,
      "f": "lager_fuhrpark",
      "frist": 2,
+     "titel": "Wareneingang prüfen und Lagerbestand verfolgen",
      "p": "material",
      "ps": [
       "material"
      ],
      "teile": null,
-     "titel": "Wareneingang prüfen und Lagerbestand verfolgen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 4,
      "f": "bilanz_eingang",
      "frist": 2,
+     "titel": "Lieferantenrechnung in Lexoffice zuordnen",
      "p": "verwaltung",
      "ps": [
       "verwaltung"
      ],
      "teile": null,
-     "titel": "Lieferantenrechnung in Lexoffice zuordnen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 5,
      "f": "steuer",
      "frist": 2,
+     "titel": "Rechnungsprüfung",
      "p": "verwaltung",
      "ps": [
       "verwaltung"
      ],
      "teile": null,
-     "titel": "Rechnungsprüfung",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 6,
      "f": "buchhaltung",
      "frist": 2,
+     "titel": "Zahlung erfassen",
      "p": "master",
      "ps": [
       "master"
      ],
      "teile": null,
-     "titel": "Zahlung erfassen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     }
    ]
   },
@@ -1801,68 +1896,74 @@
    "schritte": [
     {
      "nr": 1,
-     "f": "einsatzleitung",
+     "f": "sicherung",
      "frist": 1,
+     "titel": "Sicherungspläne erstellen: Bedarf an Mietmaterial melden (Baustelle, Zeitraum)",
      "p": "einsatzleiter",
      "ps": [
       "einsatzleiter"
      ],
      "teile": null,
-     "titel": "Bedarf an Mietmaterial melden (Baustelle, Zeitraum)",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 2,
      "f": "material_logistik",
      "frist": 2,
+     "titel": "Mietmaterial: anmieten, Preis und Kaution erfassen",
      "p": "material",
      "ps": [
       "material"
      ],
      "teile": null,
-     "titel": "Mietmaterial: anmieten, Preis und Kaution erfassen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 3,
-     "f": "lager_fuhrpark",
+     "f": "material_logistik",
      "frist": 5,
+     "titel": "Ausgabe & Rücknahme Baustellen: Mietmaterial zum Nutzungsende an den Vermieter zurückgeben",
      "p": "material",
      "ps": [
       "material"
      ],
      "teile": null,
-     "titel": "Ausgabe & Rücknahme Baustellen: Mietmaterial zum Nutzungsende an den Vermieter zurückgeben",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 4,
      "f": "material_logistik",
      "frist": 1,
+     "titel": "Mietmaterial: Rückgabe bestätigen und Kosten verfolgen",
      "p": "material",
      "ps": [
       "material"
      ],
      "teile": null,
-     "titel": "Mietmaterial: Rückgabe bestätigen und Kosten verfolgen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 5,
      "f": "bilanz_eingang",
      "frist": 2,
+     "titel": "Mietrechnung in Lexoffice zuordnen",
      "p": "verwaltung",
      "ps": [
       "verwaltung"
      ],
      "teile": null,
-     "titel": "Mietrechnung in Lexoffice zuordnen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 6,
      "f": "buchhaltung",
      "frist": 2,
+     "titel": "Kosten der Baustelle zuordnen und Zahlung erfassen",
      "p": "statistiker",
      "ps": [
       "statistiker",
@@ -1880,8 +1981,8 @@
        "frist": 2
       }
      ],
-     "titel": "Kosten der Baustelle zuordnen und Zahlung erfassen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     }
    ]
   },
@@ -1893,37 +1994,40 @@
      "nr": 1,
      "f": "verwaltung",
      "frist": 2,
+     "titel": "Antrag aufnehmen und Termin mit der Geschäftsführung vereinbaren",
      "p": "verwaltung",
      "ps": [
       "verwaltung"
      ],
      "teile": null,
-     "titel": "Antrag aufnehmen und Termin mit der Geschäftsführung vereinbaren",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 2,
      "f": "einsatzleitung",
      "frist": 1,
+     "titel": "Termin mit dem Einsatz abstimmen",
      "p": "einsatzleiter",
      "ps": [
       "einsatzleiter"
      ],
      "teile": null,
-     "titel": "Termin mit dem Einsatz abstimmen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 3,
      "f": "verwaltung",
      "frist": 2,
+     "titel": "Ergebnis in der Personalakte dokumentieren und dem Mitarbeiter antworten",
      "p": "verwaltung",
      "ps": [
       "verwaltung"
      ],
      "teile": null,
-     "titel": "Ergebnis in der Personalakte dokumentieren und dem Mitarbeiter antworten",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     }
    ]
   },
@@ -1935,13 +2039,13 @@
      "nr": 1,
      "f": "einsatzleitung",
      "frist": 2,
+     "titel": "Einsatztabelle des Monats abschließen",
      "p": "einsatzleiter",
      "ps": [
       "einsatzleiter"
      ],
      "teile": null,
-     "titel": "Einsatztabelle des Monats abschließen",
-     "quelle": "nicht_anwendbar:lohn",
+     "quelle": "funktion",
      "offen": {
       "grund": "lohn",
       "vorschlag": "LB + EL + LN",
@@ -1952,73 +2056,79 @@
      "nr": 2,
      "f": "ln_ausgang",
      "frist": 2,
+     "titel": "Schichtverfolgung und LN des Monats abgleichen (Einsatz-T. – Pflege)",
      "p": "lnb",
      "ps": [
       "lnb"
      ],
      "teile": null,
-     "titel": "Schichtverfolgung und LN des Monats abgleichen (Einsatz-T. – Pflege)",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 3,
      "f": "tank_ln",
      "frist": 2,
+     "titel": "Rückzahlungen und Lohnabzüge aus Tank des Monats melden",
      "p": "kraftstoff",
      "ps": [
       "kraftstoff"
      ],
      "teile": null,
-     "titel": "Rückzahlungen und Lohnabzüge aus Tank des Monats melden",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 4,
      "f": "personal_lohn",
      "frist": 3,
+     "titel": "Stundenprüfung mit den Mitarbeitern",
      "p": "lohn",
      "ps": [
       "lohn"
      ],
      "teile": null,
-     "titel": "Stundenprüfung mit den Mitarbeitern",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 5,
      "f": "personal_lohn",
      "frist": 3,
+     "titel": "Lohnabrechnung mit Niquelle erstellen und Monatsabschluss schließen",
      "p": "lohn",
      "ps": [
       "lohn"
      ],
      "teile": null,
-     "titel": "Lohnabrechnung erstellen und Monatsabschluss schließen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 6,
      "f": "buchhaltung",
      "frist": 2,
+     "titel": "Kontoführung: Lohnzahlungen anweisen und abgleichen",
      "p": "master",
      "ps": [
       "master"
      ],
      "teile": null,
-     "titel": "Kontoführung: Lohnzahlungen anweisen und abgleichen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 7,
      "f": "steuer",
      "frist": 3,
+     "titel": "Steuerberater: Lohnjournal übermitteln",
      "p": "verwaltung",
      "ps": [
       "verwaltung"
      ],
      "teile": null,
-     "titel": "Steuerberater: Lohnjournal übermitteln",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     }
    ]
   },
@@ -2030,6 +2140,7 @@
      "nr": 1,
      "f": "einsatzleitung",
      "frist": 1,
+     "titel": "Mehrleistung auf der Baustelle melden (Menge, Fotos, LN)",
      "p": "einsatzleiter",
      "ps": [
       "einsatzleiter",
@@ -2047,25 +2158,27 @@
        "frist": 1
       }
      ],
-     "titel": "Mehrleistung auf der Baustelle melden (Menge, Fotos, LN)",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 2,
      "f": "rechnungswesen",
      "frist": 2,
+     "titel": "Nachträge erfassen und prüfen",
      "p": "projektmanager",
      "ps": [
       "projektmanager"
      ],
      "teile": null,
-     "titel": "Nachträge erfassen und prüfen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 3,
      "f": "ln_ausgang",
      "frist": 2,
+     "titel": "Brücke Einsatzleitung–Rechnungswesen: LN und Nachweise der Mehrleistung beifügen",
      "p": "lnb",
      "ps": [
       "lnb",
@@ -2083,56 +2196,60 @@
        "frist": 2
       }
      ],
-     "titel": "Brücke Einsatzleitung–Rechnungswesen: LN und Nachweise der Mehrleistung beifügen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 4,
      "f": "rechnungswesen",
      "frist": 2,
+     "titel": "Nachtrag beim Kunden einreichen und der Geschäftsführung zur Entscheidung vorlegen",
      "p": "projektmanager",
      "ps": [
       "projektmanager"
      ],
      "teile": null,
-     "titel": "Nachtrag beim Kunden einreichen und der Geschäftsführung zur Entscheidung vorlegen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 5,
      "f": "rechnungswesen",
      "frist": 10,
+     "titel": "Verfolgung Nachträge: Entscheidung nachhalten und abrechnen",
      "p": "projektmanager",
      "ps": [
       "projektmanager"
      ],
      "teile": null,
-     "titel": "Verfolgung Nachträge: Entscheidung nachhalten und abrechnen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 6,
      "f": "rechnung_unterkunft",
      "frist": 10,
+     "titel": "Ausgangsrechnungs-Tabelle pflegen",
      "p": "lnb",
      "ps": [
       "lnb"
      ],
      "teile": null,
-     "titel": "Ausgangsrechnungs-Tabelle pflegen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 7,
      "f": "buchhaltung",
      "frist": 2,
+     "titel": "Nachtragsrechnung in Lexoffice zuordnen",
      "p": "master",
      "ps": [
       "master"
      ],
      "teile": null,
-     "titel": "Nachtragsrechnung in Lexoffice zuordnen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     }
    ]
   },
@@ -2144,49 +2261,53 @@
      "nr": 1,
      "f": "verwaltung",
      "frist": 2,
+     "titel": "Ablauf von Nachweisen überwachen: Dokument beim Mitarbeiter anfordern",
      "p": "verwaltung",
      "ps": [
       "verwaltung"
      ],
      "teile": null,
-     "titel": "Ablauf von Nachweisen überwachen: Dokument beim Mitarbeiter anfordern",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 2,
      "f": "einsatzleitung",
      "frist": 1,
+     "titel": "Betroffene Schichten bis zur Erneuerung absichern",
      "p": "einsatzleiter",
      "ps": [
       "einsatzleiter"
      ],
      "teile": null,
-     "titel": "Betroffene Schichten bis zur Erneuerung absichern",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 3,
      "f": "verwaltung",
      "frist": 2,
+     "titel": "Eingereichtes Dokument prüfen und freigeben",
      "p": "verwaltung",
      "ps": [
       "verwaltung"
      ],
      "teile": null,
-     "titel": "Eingereichtes Dokument prüfen und freigeben",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 4,
      "f": "qm",
      "frist": 3,
+     "titel": "Nachweis für Audit und Ecota ablegen",
      "p": "qm",
      "ps": [
       "qm"
      ],
      "teile": null,
-     "titel": "Nachweis für Audit und Ecota ablegen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     }
    ]
   },
@@ -2198,6 +2319,7 @@
      "nr": 1,
      "f": "rechnungswesen",
      "frist": 2,
+     "titel": "Angebot erstellen, Machbarkeit prüfen und Auftrag bestätigen",
      "p": "projektmanager",
      "ps": [
       "projektmanager",
@@ -2215,80 +2337,86 @@
        "frist": 2
       }
      ],
-     "titel": "Angebot erstellen, Machbarkeit prüfen und Auftrag bestätigen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 2,
      "f": "sicherung",
      "frist": 3,
+     "titel": "Sicherungspläne erstellen und Baustelle koordinieren",
      "p": "einsatzleiter",
      "ps": [
       "einsatzleiter"
      ],
      "teile": null,
-     "titel": "Sicherungspläne erstellen und Baustelle koordinieren",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 3,
      "f": "fuhrpark_uebergabe",
      "frist": 1,
+     "titel": "Fahrzeugbedarf der neuen Baustelle decken",
      "p": "fuhrpark",
      "ps": [
       "fuhrpark"
      ],
      "teile": null,
-     "titel": "Fahrzeugbedarf der neuen Baustelle decken",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 4,
      "f": "rechnung_unterkunft",
      "frist": 3,
+     "titel": "Unterkunftsbedarf der neuen Baustelle prüfen und Unterkünfte buchen",
      "p": "unterkunft",
      "ps": [
       "unterkunft"
      ],
      "teile": null,
-     "titel": "Unterkunftsbedarf der neuen Baustelle prüfen und Unterkünfte buchen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 5,
      "f": "qm",
      "frist": 1,
+     "titel": "Baustellencheckliste und Qualitätsvorgaben prüfen",
      "p": "qm",
      "ps": [
       "qm"
      ],
      "teile": null,
-     "titel": "Baustellencheckliste und Qualitätsvorgaben prüfen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 6,
      "f": "einsatzleitung",
      "frist": 1,
+     "titel": "Baustellenstart bestätigen und Baustelle verfolgen",
      "p": "einsatzleiter",
      "ps": [
       "einsatzleiter"
      ],
      "teile": null,
-     "titel": "Baustellenstart bestätigen und Baustelle verfolgen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 7,
      "f": "ausschreibung_qm",
      "frist": 5,
+     "titel": "Kontrolle der Einhaltung interner Vorgaben und Kundenanforderungen: Erstkontrolle nach dem Baustellenstart",
      "p": "qm",
      "ps": [
       "qm"
      ],
      "teile": null,
-     "titel": "Kontrolle der Einhaltung interner Vorgaben und Kundenanforderungen: Erstkontrolle nach dem Baustellenstart",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     }
    ]
   },
@@ -2300,25 +2428,26 @@
      "nr": 1,
      "f": "personal_lohn",
      "frist": 2,
+     "titel": "Personalwesen: Vertrag erstellen",
      "p": "lohn",
      "ps": [
       "lohn"
      ],
      "teile": null,
-     "titel": "Personalwesen: Vertrag erstellen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 2,
      "f": "verwaltung",
      "frist": 2,
+     "titel": "Stammdaten anlegen und Sozialversicherung anmelden",
      "p": "verwaltung",
      "ps": [
       "verwaltung"
      ],
      "teile": null,
-     "titel": "Stammdaten anlegen und Sozialversicherung anmelden",
-     "quelle": "nicht_anwendbar:lohn",
+     "quelle": "funktion",
      "offen": {
       "grund": "lohn",
       "vorschlag": "VW",
@@ -2329,37 +2458,53 @@
      "nr": 3,
      "f": "personal_lohn",
      "frist": 2,
+     "titel": "PSA & Materialbestellung: PSA bestellen",
      "p": "verwaltung",
      "ps": [
       "verwaltung"
      ],
      "teile": null,
-     "titel": "PSA & Materialbestellung: PSA bestellen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 4,
      "f": "material_logistik",
      "frist": 1,
+     "titel": "PSA und Arbeitsmaterial ausgeben",
      "p": "material",
      "ps": [
       "material"
      ],
      "teile": null,
-     "titel": "PSA und Arbeitsmaterial ausgeben",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 5,
      "f": "rechnung_unterkunft",
      "frist": 2,
+     "titel": "Unterkunft organisieren, falls nötig",
      "p": "unterkunft",
      "ps": [
       "unterkunft"
      ],
      "teile": null,
-     "titel": "Unterkunft organisieren, falls nötig",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
+    },
+    {
+     "nr": 6,
+     "f": "buchhaltung",
+     "frist": 2,
+     "titel": "Konto in der App einrichten",
+     "p": "master",
+     "ps": [
+      "master"
+     ],
+     "teile": null,
+     "quelle": "prod",
+     "offen": null
     }
    ]
   },
@@ -2371,61 +2516,66 @@
      "nr": 1,
      "f": "qm",
      "frist": 1,
+     "titel": "Nichtkonformitäten bewerten und Maßnahmen festlegen",
      "p": "qm",
      "ps": [
       "qm"
      ],
      "teile": null,
-     "titel": "Nichtkonformitäten bewerten und Maßnahmen festlegen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 2,
      "f": "einsatzleitung",
      "frist": 3,
+     "titel": "Maßnahme auf der Baustelle umsetzen und melden",
      "p": "einsatzleiter",
      "ps": [
       "einsatzleiter"
      ],
      "teile": null,
-     "titel": "Maßnahme auf der Baustelle umsetzen und melden",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 3,
      "f": "sicherung",
      "frist": 3,
+     "titel": "Baustellencheck: Wirksamkeit der Maßnahme prüfen",
      "p": "einsatzleiter",
      "ps": [
       "einsatzleiter"
      ],
      "teile": null,
-     "titel": "Baustellencheck: Wirksamkeit der Maßnahme prüfen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 4,
      "f": "qm",
      "frist": 2,
+     "titel": "Nichtkonformität zum Abschluss vorlegen und dokumentieren",
      "p": "qm",
      "ps": [
       "qm"
      ],
      "teile": null,
-     "titel": "Nichtkonformität zum Abschluss vorlegen und dokumentieren",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 5,
      "f": "ausschreibung_qm",
      "frist": 2,
+     "titel": "Kontrolle der Einhaltung interner Vorgaben und Kundenanforderungen: Kundenbezug prüfen, Meldung vorbereiten",
      "p": "qm",
      "ps": [
       "qm"
      ],
      "teile": null,
-     "titel": "Kontrolle der Einhaltung interner Vorgaben und Kundenanforderungen: Kundenbezug prüfen, Meldung vorbereiten",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     }
    ]
   },
@@ -2437,6 +2587,7 @@
      "nr": 1,
      "f": "einsatzleitung",
      "frist": 0,
+     "titel": "Problemmeldung des Mitarbeiters aufnehmen und klären",
      "p": "teamleiter",
      "ps": [
       "teamleiter",
@@ -2454,32 +2605,34 @@
        "frist": 0
       }
      ],
-     "titel": "Problemmeldung des Mitarbeiters aufnehmen und klären",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 2,
      "f": "sicherung",
      "frist": 1,
+     "titel": "Baustelle koordinieren: vor Ort klären und Sicherung anpassen",
      "p": "einsatzleiter",
      "ps": [
       "einsatzleiter"
      ],
      "teile": null,
-     "titel": "Baustelle koordinieren: vor Ort klären und Sicherung anpassen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 3,
      "f": "einsatzleitung",
      "frist": 2,
+     "titel": "Lösung umsetzen und dem Mitarbeiter antworten",
      "p": "einsatzleiter",
      "ps": [
       "einsatzleiter"
      ],
      "teile": null,
-     "titel": "Lösung umsetzen und dem Mitarbeiter antworten",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     }
    ]
   },
@@ -2491,25 +2644,26 @@
      "nr": 1,
      "f": "rechnungswesen",
      "frist": 2,
+     "titel": "Projekt-Budget und Soll/Ist pflegen",
      "p": "projektmanager",
      "ps": [
       "projektmanager"
      ],
      "teile": null,
-     "titel": "Projekt-Budget und Soll/Ist pflegen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 2,
      "f": "einsatzleitung",
      "frist": 2,
+     "titel": "Ist-Stunden und Einsätze je Projekt bestätigen",
      "p": "einsatzleiter",
      "ps": [
       "einsatzleiter"
      ],
      "teile": null,
-     "titel": "Ist-Stunden und Einsätze je Projekt bestätigen",
-     "quelle": "nicht_anwendbar:lohn",
+     "quelle": "funktion",
      "offen": {
       "grund": "lohn",
       "vorschlag": "LB + EL",
@@ -2520,37 +2674,40 @@
      "nr": 3,
      "f": "buchhaltung",
      "frist": 3,
+     "titel": "Kosten- und Erlös-Zuordnung je Baustelle prüfen",
      "p": "statistiker",
      "ps": [
       "statistiker"
      ],
      "teile": null,
-     "titel": "Kosten- und Erlös-Zuordnung je Baustelle prüfen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 4,
      "f": "rechnungswesen",
      "frist": 2,
+     "titel": "Abweichungen Soll/Ist und mögliche Nachträge erkennen",
      "p": "projektmanager",
      "ps": [
       "projektmanager"
      ],
      "teile": null,
-     "titel": "Abweichungen Soll/Ist und mögliche Nachträge erkennen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 5,
      "f": "buchhaltung",
      "frist": 2,
+     "titel": "Statistik: Rentabilität an die Geschäftsführung berichten",
      "p": "statistiker",
      "ps": [
       "statistiker"
      ],
      "teile": null,
-     "titel": "Statistik: Rentabilität an die Geschäftsführung berichten",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     }
    ]
   },
@@ -2562,6 +2719,7 @@
      "nr": 1,
      "f": "projekt_altlasten_steuer",
      "frist": 2,
+     "titel": "Koordination und Überwachung der Projektabwicklung: Wochenstand erheben (Termine, Mengen, offene Punkte)",
      "p": "projektmanager",
      "ps": [
       "projektmanager",
@@ -2579,32 +2737,34 @@
        "frist": 2
       }
      ],
-     "titel": "Koordination und Überwachung der Projektabwicklung: Wochenstand erheben (Termine, Mengen, offene Punkte)",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 2,
      "f": "rechnungswesen",
      "frist": 2,
+     "titel": "Projekt-Budget und Soll/Ist pflegen: Stand des Projekts liefern",
      "p": "projektmanager",
      "ps": [
       "projektmanager"
      ],
      "teile": null,
-     "titel": "Projekt-Budget und Soll/Ist pflegen: Stand des Projekts liefern",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 3,
      "f": "projekt_altlasten_steuer",
      "frist": 1,
+     "titel": "Projekt-Statusbericht an die Geschäftsführung: Risiken und mögliche Nachträge benennen",
      "p": "projektmanager",
      "ps": [
       "projektmanager"
      ],
      "teile": null,
-     "titel": "Projekt-Statusbericht an die Geschäftsführung: Risiken und mögliche Nachträge benennen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     }
    ]
   },
@@ -2616,37 +2776,40 @@
      "nr": 1,
      "f": "qm",
      "frist": 3,
+     "titel": "Prozessautomatisierung: Verbesserung beschreiben",
      "p": "qm",
      "ps": [
       "qm"
      ],
      "teile": null,
-     "titel": "Prozessautomatisierung: Verbesserung beschreiben",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 2,
      "f": "buchhaltung",
      "frist": 5,
+     "titel": "Optimierung der App und der Excel-Tabellen umsetzen (Verwaltungs-Cockpit)",
      "p": "master",
      "ps": [
       "master"
      ],
      "teile": null,
-     "titel": "Optimierung der App und der Excel-Tabellen umsetzen (Verwaltungs-Cockpit)",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 3,
      "f": "qm",
      "frist": 3,
+     "titel": "QM-Freigabe der Vorlagen, neuen Ablauf einführen und alle Beteiligten schulen",
      "p": "qm",
      "ps": [
       "qm"
      ],
      "teile": null,
-     "titel": "QM-Freigabe der Vorlagen, neuen Ablauf einführen und alle Beteiligten schulen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     }
    ]
   },
@@ -2658,49 +2821,53 @@
      "nr": 1,
      "f": "ausschreibung_qm",
      "frist": 10,
+     "titel": "Jährliche QM-Bewertung (Management-Review): Kennzahlen sammeln (Nichtkonformitäten, Audits, Reklamationen)",
      "p": "qm",
      "ps": [
       "qm"
      ],
      "teile": null,
-     "titel": "Jährliche QM-Bewertung (Management-Review): Kennzahlen sammeln (Nichtkonformitäten, Audits, Reklamationen)",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 2,
      "f": "qm",
      "frist": 5,
+     "titel": "Nichtkonformitäten bewerten und Maßnahmen verfolgen: Jahresauswertung und offene Maßnahmen liefern",
      "p": "qm",
      "ps": [
       "qm"
      ],
      "teile": null,
-     "titel": "Nichtkonformitäten bewerten und Maßnahmen verfolgen: Jahresauswertung und offene Maßnahmen liefern",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 3,
      "f": "ausschreibung_qm",
      "frist": 5,
+     "titel": "Umsetzung von Qualitätsverbesserungsmaßnahmen: Ziele und Maßnahmen der Geschäftsführung vorschlagen",
      "p": "qm",
      "ps": [
       "qm"
      ],
      "teile": null,
-     "titel": "Umsetzung von Qualitätsverbesserungsmaßnahmen: Ziele und Maßnahmen der Geschäftsführung vorschlagen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 4,
      "f": "qm",
      "frist": 3,
+     "titel": "QM-Freigabe der Vorlagen: beschlossene Änderungen freigeben und Beteiligte informieren",
      "p": "qm",
      "ps": [
       "qm"
      ],
      "teile": null,
-     "titel": "QM-Freigabe der Vorlagen: beschlossene Änderungen freigeben und Beteiligte informieren",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     }
    ]
   },
@@ -2712,18 +2879,20 @@
      "nr": 1,
      "f": "qm",
      "frist": 2,
+     "titel": "Baustellencheck planen (Ecota, Nachhaltigkeit)",
      "p": "qm",
      "ps": [
       "qm"
      ],
      "teile": null,
-     "titel": "Baustellencheck planen (Ecota, Nachhaltigkeit)",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 2,
      "f": "sicherung",
      "frist": 2,
+     "titel": "Baustellencheck mit der Baustellencheckliste durchführen",
      "p": "einsatzleiter",
      "ps": [
       "einsatzleiter",
@@ -2741,44 +2910,47 @@
        "frist": 2
       }
      ],
-     "titel": "Baustellencheck mit der Baustellencheckliste durchführen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 3,
      "f": "einsatzleitung",
      "frist": 3,
+     "titel": "Mängel aus dem Baustellencheck beheben",
      "p": "einsatzleiter",
      "ps": [
       "einsatzleiter"
      ],
      "teile": null,
-     "titel": "Mängel aus dem Baustellencheck beheben",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 4,
      "f": "verwaltung",
      "frist": 3,
+     "titel": "Schulungsnachweise der Mitarbeiter prüfen",
      "p": "verwaltung",
      "ps": [
       "verwaltung"
      ],
      "teile": null,
-     "titel": "Schulungsnachweise der Mitarbeiter prüfen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 5,
      "f": "qm",
      "frist": 3,
+     "titel": "Ergebnis dokumentieren und Ecota-Zertifikat pflegen",
      "p": "qm",
      "ps": [
       "qm"
      ],
      "teile": null,
-     "titel": "Ergebnis dokumentieren und Ecota-Zertifikat pflegen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     }
    ]
   },
@@ -2790,30 +2962,33 @@
      "nr": 1,
      "f": "buchhaltung",
      "frist": 1,
+     "titel": "Verfolgung Ausgangsrechnungen: offene Posten feststellen",
      "p": "master",
      "ps": [
       "master"
      ],
      "teile": null,
-     "titel": "Verfolgung Ausgangsrechnungen: offene Posten feststellen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 2,
      "f": "rechnungswesen",
      "frist": 2,
+     "titel": "Ansprechpartner: Kunden wegen der offenen Rechnung kontaktieren",
      "p": "projektmanager",
      "ps": [
       "projektmanager"
      ],
      "teile": null,
-     "titel": "Ansprechpartner: Kunden wegen der offenen Rechnung kontaktieren",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 3,
      "f": "ln_ausgang",
      "frist": 2,
+     "titel": "Brücke Einsatzleitung–Rechnungswesen: fehlende LN oder Unterschrift nachreichen",
      "p": "lnb",
      "ps": [
       "lnb",
@@ -2831,20 +3006,21 @@
        "frist": 2
       }
      ],
-     "titel": "Brücke Einsatzleitung–Rechnungswesen: fehlende LN oder Unterschrift nachreichen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 4,
      "f": "buchhaltung",
      "frist": 5,
+     "titel": "Zahlung erfassen oder Mahnung vorbereiten und berichten",
      "p": "master",
      "ps": [
       "master"
      ],
      "teile": null,
-     "titel": "Zahlung erfassen oder Mahnung vorbereiten und berichten",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     }
    ]
   },
@@ -2856,18 +3032,20 @@
      "nr": 1,
      "f": "einsatzleitung",
      "frist": 1,
+     "titel": "Tausch prüfen (Qualifikation, Fahrzeug, Unterkunft) und im Plan umsetzen",
      "p": "einsatzleiter",
      "ps": [
       "einsatzleiter"
      ],
      "teile": null,
-     "titel": "Tausch prüfen (Qualifikation, Fahrzeug, Unterkunft) und im Plan umsetzen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 2,
      "f": "fuhrpark_uebergabe",
      "frist": 1,
+     "titel": "Fahrzeugzuordnung nach dem Tausch anpassen",
      "p": "fuhrpark",
      "ps": [
       "fuhrpark",
@@ -2885,32 +3063,34 @@
        "frist": 1
       }
      ],
-     "titel": "Fahrzeugzuordnung nach dem Tausch anpassen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 3,
      "f": "rechnung_unterkunft",
      "frist": 1,
+     "titel": "Belegung der Unterkunft nach dem Tausch anpassen",
      "p": "unterkunft",
      "ps": [
       "unterkunft"
      ],
      "teile": null,
-     "titel": "Belegung der Unterkunft nach dem Tausch anpassen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 4,
      "f": "ln_ausgang",
      "frist": 1,
+     "titel": "Schichtverfolgung und LN-Zuordnung nach dem Tausch anpassen",
      "p": "lnb",
      "ps": [
       "lnb"
      ],
      "teile": null,
-     "titel": "Schichtverfolgung und LN-Zuordnung nach dem Tausch anpassen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     }
    ]
   },
@@ -2922,13 +3102,13 @@
      "nr": 1,
      "f": "sicherung",
      "frist": 3,
+     "titel": "Sicherungspläne erstellen und das Dossier zur Prüfung geben",
      "p": "einsatzleiter",
      "ps": [
       "einsatzleiter"
      ],
      "teile": null,
-     "titel": "Sicherungspläne erstellen und das Dossier zur Prüfung geben",
-     "quelle": "nicht_anwendbar:vier_augen",
+     "quelle": "funktion",
      "offen": {
       "grund": "vier_augen",
       "vorschlag": "EL",
@@ -2939,13 +3119,13 @@
      "nr": 2,
      "f": "einsatzleitung",
      "frist": 2,
+     "titel": "Planprüfung der Sicherungspläne (Vier-Augen)",
      "p": "einsatzleiter",
      "ps": [
       "einsatzleiter"
      ],
      "teile": null,
-     "titel": "Planprüfung der Sicherungspläne (Vier-Augen)",
-     "quelle": "nicht_anwendbar:vier_augen",
+     "quelle": "funktion",
      "offen": {
       "grund": "vier_augen",
       "vorschlag": "EL",
@@ -2956,37 +3136,40 @@
      "nr": 3,
      "f": "sicherung",
      "frist": 5,
+     "titel": "Betra-Antrag stellen und verfolgen",
      "p": "einsatzleiter",
      "ps": [
       "einsatzleiter"
      ],
      "teile": null,
-     "titel": "Betra-Antrag stellen und verfolgen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 4,
-     "f": "einsatzleitung",
+     "f": "sicherung",
      "frist": 1,
+     "titel": "Baustelle koordinieren: Einweisung der Mitarbeiter für die Baustelle vorbereiten",
      "p": "einsatzleiter",
      "ps": [
       "einsatzleiter"
      ],
      "teile": null,
-     "titel": "Einweisung der Mitarbeiter für die Baustelle vorbereiten",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 5,
      "f": "qm",
      "frist": 3,
+     "titel": "Geprüften Sicherungsplan im Nachweis-Paket ablegen",
      "p": "qm",
      "ps": [
       "qm"
      ],
      "teile": null,
-     "titel": "Geprüften Sicherungsplan im Nachweis-Paket ablegen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     }
    ]
   },
@@ -2998,61 +3181,66 @@
      "nr": 1,
      "f": "projekt_altlasten_steuer",
      "frist": 1,
+     "titel": "Steuerbescheide prüfen und Einspruchsfristen überwachen: Schreiben des Finanzamts aufnehmen, Frist erfassen",
      "p": "projektmanager",
      "ps": [
       "projektmanager"
      ],
      "teile": null,
-     "titel": "Steuerbescheide prüfen und Einspruchsfristen überwachen: Schreiben des Finanzamts aufnehmen, Frist erfassen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 2,
      "f": "buchhaltung",
      "frist": 3,
+     "titel": "Steuerberater — allgemeine Fragen: Buchungsunterlagen zum Bescheid bereitstellen",
      "p": "master",
      "ps": [
       "master"
      ],
      "teile": null,
-     "titel": "Steuerberater — allgemeine Fragen: Buchungsunterlagen zum Bescheid bereitstellen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 3,
      "f": "projekt_altlasten_steuer",
      "frist": 5,
+     "titel": "Steuerangelegenheiten – Kommunikation mit Finanzamt und Steuerberater: Bescheid prüfen, Vorschlag an die GF",
      "p": "projektmanager",
      "ps": [
       "projektmanager"
      ],
      "teile": null,
-     "titel": "Steuerangelegenheiten – Kommunikation mit Finanzamt und Steuerberater: Bescheid prüfen, Vorschlag an die GF",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 4,
      "f": "projekt_altlasten_steuer",
      "frist": 3,
+     "titel": "Steuerbescheide prüfen und Einspruchsfristen überwachen: Entscheidung umsetzen (Einspruch oder Zahlung)",
      "p": "projektmanager",
      "ps": [
       "projektmanager"
      ],
      "teile": null,
-     "titel": "Steuerbescheide prüfen und Einspruchsfristen überwachen: Entscheidung umsetzen (Einspruch oder Zahlung)",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 5,
      "f": "buchhaltung",
      "frist": 2,
+     "titel": "Kontoführung: Steuerzahlung erfassen und abgleichen",
      "p": "master",
      "ps": [
       "master"
      ],
      "teile": null,
-     "titel": "Kontoführung: Steuerzahlung erfassen und abgleichen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     }
    ]
   },
@@ -3064,30 +3252,33 @@
      "nr": 1,
      "f": "rechnungswesen",
      "frist": 1,
+     "titel": "Storno prüfen und erstellen",
      "p": "projektmanager",
      "ps": [
       "projektmanager"
      ],
      "teile": null,
-     "titel": "Storno prüfen und erstellen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 2,
      "f": "rechnung_unterkunft",
      "frist": 1,
+     "titel": "Bearbeitung Storno in der Ausgangsrechnungs-Tabelle",
      "p": "lnb",
      "ps": [
       "lnb"
      ],
      "teile": null,
-     "titel": "Bearbeitung Storno in der Ausgangsrechnungs-Tabelle",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 3,
      "f": "ln_ausgang",
      "frist": 1,
+     "titel": "LN und Einsatztabelle anpassen",
      "p": "lnb",
      "ps": [
       "lnb",
@@ -3105,13 +3296,14 @@
        "frist": 1
       }
      ],
-     "titel": "LN und Einsatztabelle anpassen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 4,
      "f": "rechnung_unterkunft",
      "frist": 2,
+     "titel": "Korrigierte Rechnung vorbereiten, schreiben und in der Ausgangsrechnungs-Tabelle eintragen",
      "p": "lnb",
      "ps": [
       "lnb",
@@ -3129,32 +3321,34 @@
        "frist": 2
       }
      ],
-     "titel": "Korrigierte Rechnung vorbereiten, schreiben und in der Ausgangsrechnungs-Tabelle eintragen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 5,
      "f": "buchhaltung",
      "frist": 2,
+     "titel": "Storno in Lexoffice zuordnen",
      "p": "master",
      "ps": [
       "master"
      ],
      "teile": null,
-     "titel": "Storno in Lexoffice zuordnen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 6,
      "f": "steuer",
      "frist": 3,
+     "titel": "Steuerberater informieren",
      "p": "verwaltung",
      "ps": [
       "verwaltung"
      ],
      "teile": null,
-     "titel": "Steuerberater informieren",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     }
    ]
   },
@@ -3166,73 +3360,79 @@
      "nr": 1,
      "f": "verwaltung",
      "frist": 1,
+     "titel": "Strafzettelbrief scannen und erfassen",
      "p": "verwaltung",
      "ps": [
       "verwaltung"
      ],
      "teile": null,
-     "titel": "Strafzettelbrief scannen und erfassen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 2,
      "f": "fuhrpark_uebergabe",
      "frist": 2,
+     "titel": "Fahrer zur Tatzeit aus Zuordnung und Protokollen ermitteln",
      "p": "fuhrpark",
      "ps": [
       "fuhrpark"
      ],
      "teile": null,
-     "titel": "Fahrer zur Tatzeit aus Zuordnung und Protokollen ermitteln",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 3,
      "f": "einsatzleitung",
      "frist": 1,
+     "titel": "Fahrer am Tattag in der Einsatztabelle bestätigen",
      "p": "einsatzleiter",
      "ps": [
       "einsatzleiter"
      ],
      "teile": null,
-     "titel": "Fahrer am Tattag in der Einsatztabelle bestätigen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 4,
      "f": "verwaltung",
      "frist": 3,
+     "titel": "Anhörungsbogen beantworten",
      "p": "verwaltung",
      "ps": [
       "verwaltung"
      ],
      "teile": null,
-     "titel": "Anhörungsbogen beantworten",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 5,
      "f": "personal_lohn",
      "frist": 3,
+     "titel": "Lohnabzüge prüfen: Bußgeld erstatten oder abziehen",
      "p": "lohn",
      "ps": [
       "lohn"
      ],
      "teile": null,
-     "titel": "Lohnabzüge prüfen: Bußgeld erstatten oder abziehen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 6,
      "f": "buchhaltung",
      "frist": 2,
+     "titel": "Zahlung erfassen",
      "p": "master",
      "ps": [
       "master"
      ],
      "teile": null,
-     "titel": "Zahlung erfassen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     }
    ]
   },
@@ -3244,37 +3444,39 @@
      "nr": 1,
      "f": "tank_ln",
      "frist": 2,
+     "titel": "Fehlenden Tankbeleg beim Mitarbeiter anmahnen",
      "p": "kraftstoff",
      "ps": [
       "kraftstoff"
      ],
      "teile": null,
-     "titel": "Fehlenden Tankbeleg beim Mitarbeiter anmahnen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 2,
      "f": "einsatzleitung",
      "frist": 2,
+     "titel": "Fahrten und Einsatz am Tanktag bestätigen",
      "p": "einsatzleiter",
      "ps": [
       "einsatzleiter"
      ],
      "teile": null,
-     "titel": "Fahrten und Einsatz am Tanktag bestätigen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 3,
      "f": "tank_ln",
      "frist": 3,
+     "titel": "Belegverlust erfassen oder Rückzahlung und Lohnabzug vorschlagen",
      "p": "lnb",
      "ps": [
       "lnb"
      ],
      "teile": null,
-     "titel": "Belegverlust erfassen oder Rückzahlung und Lohnabzug vorschlagen",
-     "quelle": "nicht_anwendbar:lohn",
+     "quelle": "funktion",
      "offen": {
       "grund": "lohn",
       "vorschlag": "KS",
@@ -3285,25 +3487,27 @@
      "nr": 4,
      "f": "personal_lohn",
      "frist": 3,
+     "titel": "Lohnabzüge prüfen: vorgeschlagenen Tank-Abzug entscheiden",
      "p": "lohn",
      "ps": [
       "lohn"
      ],
      "teile": null,
-     "titel": "Lohnabzüge prüfen: vorgeschlagenen Tank-Abzug entscheiden",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 5,
      "f": "buchhaltung",
      "frist": 3,
+     "titel": "Rückzahlung oder Abzug in der Kontoführung abgleichen",
      "p": "master",
      "ps": [
       "master"
      ],
      "teile": null,
-     "titel": "Rückzahlung oder Abzug in der Kontoführung abgleichen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     }
    ]
   },
@@ -3315,18 +3519,20 @@
      "nr": 1,
      "f": "tank_ln",
      "frist": 3,
+     "titel": "Tankverlauf und Verbrauch je Fahrzeug kontrollieren",
      "p": "kraftstoff",
      "ps": [
       "kraftstoff"
      ],
      "teile": null,
-     "titel": "Tankverlauf und Verbrauch je Fahrzeug kontrollieren",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 2,
-     "f": "fuhrpark_uebergabe",
+     "f": "tank_ln",
      "frist": 2,
+     "titel": "Tankverlauf prüfen und freigeben: Kilometerstände der Übergabeprotokolle abgleichen",
      "p": "kraftstoff",
      "ps": [
       "kraftstoff",
@@ -3344,13 +3550,14 @@
        "frist": 2
       }
      ],
-     "titel": "Kilometerstände der Übergabeprotokolle abgleichen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 3,
      "f": "tank_ln",
      "frist": 2,
+     "titel": "Tankgeld oder Unterkunft: Fahrtkosten mit der Einsatzleitung abwägen",
      "p": "kraftstoff",
      "ps": [
       "kraftstoff",
@@ -3374,32 +3581,34 @@
        "frist": 2
       }
      ],
-     "titel": "Tankgeld oder Unterkunft: Fahrtkosten mit der Einsatzleitung abwägen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 4,
      "f": "einsatzleitung",
      "frist": 2,
+     "titel": "Einsatzplanung nach den Fahrtkosten anpassen",
      "p": "einsatzleiter",
      "ps": [
       "einsatzleiter"
      ],
      "teile": null,
-     "titel": "Einsatzplanung nach den Fahrtkosten anpassen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 5,
      "f": "buchhaltung",
      "frist": 3,
+     "titel": "Statistik: Tankkosten je Baustelle prüfen",
      "p": "statistiker",
      "ps": [
       "statistiker"
      ],
      "teile": null,
-     "titel": "Statistik: Tankkosten je Baustelle prüfen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     }
    ]
   },
@@ -3411,49 +3620,53 @@
      "nr": 1,
      "f": "tank_ln",
      "frist": 0,
+     "titel": "Tankanfragen der Mitarbeiter prüfen und freigeben",
      "p": "kraftstoff",
      "ps": [
       "kraftstoff"
      ],
      "teile": null,
-     "titel": "Tankanfragen der Mitarbeiter prüfen und freigeben",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 2,
      "f": "tank_ln",
      "frist": 2,
+     "titel": "Tankbeleg prüfen (Betrag, OCR, Doppelbeleg) und für Lexoffice bereitstellen",
      "p": "kraftstoff",
      "ps": [
       "kraftstoff"
      ],
      "teile": null,
-     "titel": "Tankbeleg prüfen (Betrag, OCR, Doppelbeleg) und für Lexoffice bereitstellen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 3,
      "f": "bilanz_eingang",
      "frist": 2,
+     "titel": "Tankrechnung in Lexoffice zuordnen",
      "p": "verwaltung",
      "ps": [
       "verwaltung"
      ],
      "teile": null,
-     "titel": "Tankrechnung in Lexoffice zuordnen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 4,
      "f": "buchhaltung",
      "frist": 3,
+     "titel": "Kontoführung: Zahlung abgleichen",
      "p": "master",
      "ps": [
       "master"
      ],
      "teile": null,
-     "titel": "Kontoführung: Zahlung abgleichen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     }
    ]
   },
@@ -3465,18 +3678,20 @@
      "nr": 1,
      "f": "einsatzleitung",
      "frist": 1,
+     "titel": "Bedarf melden: Baustelle, Zeitraum, Anzahl Personen",
      "p": "einsatzleiter",
      "ps": [
       "einsatzleiter"
      ],
      "teile": null,
-     "titel": "Bedarf melden: Baustelle, Zeitraum, Anzahl Personen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 2,
      "f": "tank_ln",
      "frist": 1,
+     "titel": "Tankgeld oder Unterkunft: Fahrtkosten abwägen",
      "p": "kraftstoff",
      "ps": [
       "kraftstoff",
@@ -3494,80 +3709,86 @@
        "frist": 1
       }
      ],
-     "titel": "Tankgeld oder Unterkunft: Fahrtkosten abwägen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 3,
      "f": "rechnung_unterkunft",
      "frist": 3,
+     "titel": "Unterkünfte suchen und buchen",
      "p": "unterkunft",
      "ps": [
       "unterkunft"
      ],
      "teile": null,
-     "titel": "Unterkünfte suchen und buchen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 4,
      "f": "rechnung_unterkunft",
      "frist": 2,
+     "titel": "Mietverträge, Kaution und Unterlagen ablegen",
      "p": "unterkunft",
      "ps": [
       "unterkunft"
      ],
      "teile": null,
-     "titel": "Mietverträge, Kaution und Unterlagen ablegen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 5,
      "f": "rechnung_unterkunft",
      "frist": 1,
+     "titel": "Mitarbeiter einer Unterkunft zuweisen (Belegung)",
      "p": "unterkunft",
      "ps": [
       "unterkunft"
      ],
      "teile": null,
-     "titel": "Mitarbeiter einer Unterkunft zuweisen (Belegung)",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 6,
-     "f": "einsatzleitung",
+     "f": "rechnung_unterkunft",
      "frist": 1,
+     "titel": "Mitarbeiter einer Unterkunft zuweisen (Belegung): Mitarbeitern die Unterkunft mitteilen",
      "p": "unterkunft",
      "ps": [
       "unterkunft"
      ],
      "teile": null,
-     "titel": "Mitarbeitern die Unterkunft mitteilen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 7,
      "f": "bilanz_eingang",
      "frist": 2,
+     "titel": "Rechnung der Unterkunft in Lexoffice zuordnen",
      "p": "verwaltung",
      "ps": [
       "verwaltung"
      ],
      "teile": null,
-     "titel": "Rechnung der Unterkunft in Lexoffice zuordnen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 8,
      "f": "buchhaltung",
      "frist": 2,
+     "titel": "Zahlung erfassen",
      "p": "master",
      "ps": [
       "master"
      ],
      "teile": null,
-     "titel": "Zahlung erfassen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     }
    ]
   },
@@ -3579,61 +3800,66 @@
      "nr": 1,
      "f": "rechnung_unterkunft",
      "frist": 2,
+     "titel": "Belegung beenden, Auszug terminieren und Leerstand prüfen",
      "p": "unterkunft",
      "ps": [
       "unterkunft"
      ],
      "teile": null,
-     "titel": "Belegung beenden, Auszug terminieren und Leerstand prüfen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 2,
      "f": "rechnung_unterkunft",
      "frist": 2,
+     "titel": "Auszug, Schlüssel und Schäden abwickeln",
      "p": "unterkunft",
      "ps": [
       "unterkunft"
      ],
      "teile": null,
-     "titel": "Auszug, Schlüssel und Schäden abwickeln",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 3,
      "f": "rechnung_unterkunft",
      "frist": 5,
+     "titel": "Unterkunft: Kündigung des Mietvertrags und Rückzahlung der Kaution",
      "p": "unterkunft",
      "ps": [
       "unterkunft"
      ],
      "teile": null,
-     "titel": "Unterkunft: Kündigung des Mietvertrags und Rückzahlung der Kaution",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 4,
      "f": "bilanz_eingang",
      "frist": 2,
+     "titel": "Schlussrechnung der Unterkunft in Lexoffice zuordnen",
      "p": "verwaltung",
      "ps": [
       "verwaltung"
      ],
      "teile": null,
-     "titel": "Schlussrechnung der Unterkunft in Lexoffice zuordnen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 5,
      "f": "buchhaltung",
      "frist": 3,
+     "titel": "Kaution und Zahlungen in der Kontoführung abgleichen",
      "p": "master",
      "ps": [
       "master"
      ],
      "teile": null,
-     "titel": "Kaution und Zahlungen in der Kontoführung abgleichen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     }
    ]
   },
@@ -3645,30 +3871,33 @@
      "nr": 1,
      "f": "rechnung_unterkunft",
      "frist": 1,
+     "titel": "Freies Bett suchen und Mitarbeiter zuweisen (Belegung)",
      "p": "unterkunft",
      "ps": [
       "unterkunft"
      ],
      "teile": null,
-     "titel": "Freies Bett suchen und Mitarbeiter zuweisen (Belegung)",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 2,
      "f": "rechnung_unterkunft",
      "frist": 1,
+     "titel": "Adresse, Schlüssel und Hausregeln an den Mitarbeiter senden",
      "p": "unterkunft",
      "ps": [
       "unterkunft"
      ],
      "teile": null,
-     "titel": "Adresse, Schlüssel und Hausregeln an den Mitarbeiter senden",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 3,
-     "f": "einsatzleitung",
+     "f": "fuhrpark_uebergabe",
      "frist": 1,
+     "titel": "Fahrgemeinschaften und Fahrzeuge je Baustelle einteilen: Fahrgemeinschaft ab der Unterkunft einteilen",
      "p": "fahrgemeinschaft",
      "ps": [
       "fahrgemeinschaft",
@@ -3686,8 +3915,8 @@
        "frist": 1
       }
      ],
-     "titel": "Fahrgemeinschaft ab der Unterkunft einteilen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     }
    ]
   },
@@ -3699,61 +3928,66 @@
      "nr": 1,
      "f": "rechnung_unterkunft",
      "frist": 1,
+     "titel": "Probleme in der Unterkunft bearbeiten: Meldung übernehmen und mit dem Vermieter klären",
      "p": "unterkunft",
      "ps": [
       "unterkunft"
      ],
      "teile": null,
-     "titel": "Probleme in der Unterkunft bearbeiten: Meldung übernehmen und mit dem Vermieter klären",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 2,
      "f": "einsatzleitung",
      "frist": 1,
+     "titel": "Einsatz der betroffenen Mitarbeiter prüfen",
      "p": "einsatzleiter",
      "ps": [
       "einsatzleiter"
      ],
      "teile": null,
-     "titel": "Einsatz der betroffenen Mitarbeiter prüfen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 3,
      "f": "verwaltung",
      "frist": 2,
+     "titel": "Schaden oder Mangel dokumentieren",
      "p": "verwaltung",
      "ps": [
       "verwaltung"
      ],
      "teile": null,
-     "titel": "Schaden oder Mangel dokumentieren",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 4,
      "f": "rechnung_unterkunft",
      "frist": 3,
+     "titel": "Problem erledigen und dem Mitarbeiter antworten",
      "p": "unterkunft",
      "ps": [
       "unterkunft"
      ],
      "teile": null,
-     "titel": "Problem erledigen und dem Mitarbeiter antworten",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 5,
      "f": "personal_lohn",
      "frist": 5,
+     "titel": "Lohnabzüge prüfen: Kostenbeteiligung bei verursachtem Schaden",
      "p": "lohn",
      "ps": [
       "lohn"
      ],
      "teile": null,
-     "titel": "Lohnabzüge prüfen: Kostenbeteiligung bei verursachtem Schaden",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     }
    ]
   },
@@ -3765,61 +3999,66 @@
      "nr": 1,
      "f": "qm",
      "frist": 3,
+     "titel": "Schulungsbedarf feststellen (Ecota, Nachhaltigkeit)",
      "p": "qm",
      "ps": [
       "qm"
      ],
      "teile": null,
-     "titel": "Schulungsbedarf feststellen (Ecota, Nachhaltigkeit)",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 2,
      "f": "verwaltung",
      "frist": 3,
+     "titel": "Unterweisungen und Schulungen planen und ankündigen",
      "p": "verwaltung",
      "ps": [
       "verwaltung"
      ],
      "teile": null,
-     "titel": "Unterweisungen und Schulungen planen und ankündigen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 3,
      "f": "einsatzleitung",
      "frist": 2,
+     "titel": "Teilnehmer in der Einsatzplanung freistellen",
      "p": "einsatzleiter",
      "ps": [
       "einsatzleiter"
      ],
      "teile": null,
-     "titel": "Teilnehmer in der Einsatzplanung freistellen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 4,
      "f": "verwaltung",
      "frist": 3,
+     "titel": "Teilnahme und Zertifikat in der Personalakte ablegen",
      "p": "verwaltung",
      "ps": [
       "verwaltung"
      ],
      "teile": null,
-     "titel": "Teilnahme und Zertifikat in der Personalakte ablegen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 5,
      "f": "qm",
      "frist": 5,
+     "titel": "Wirksamkeit dokumentieren und Ecota-Nachweis pflegen",
      "p": "qm",
      "ps": [
       "qm"
      ],
      "teile": null,
-     "titel": "Wirksamkeit dokumentieren und Ecota-Nachweis pflegen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     }
    ]
   },
@@ -3831,6 +4070,7 @@
      "nr": 1,
      "f": "verwaltung",
      "frist": 1,
+     "titel": "Anträge der Mitarbeiter bearbeiten: Urlaubsantrag prüfen und zur Entscheidung vorlegen",
      "p": "verwaltung",
      "ps": [
       "verwaltung",
@@ -3848,25 +4088,27 @@
        "frist": 1
       }
      ],
-     "titel": "Anträge der Mitarbeiter bearbeiten: Urlaubsantrag prüfen und zur Entscheidung vorlegen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 2,
      "f": "einsatzleitung",
      "frist": 2,
+     "titel": "Urlaub mit dem Wochenplan abgleichen und Ersatz einplanen",
      "p": "einsatzleiter",
      "ps": [
       "einsatzleiter"
      ],
      "teile": null,
-     "titel": "Urlaub mit dem Wochenplan abgleichen und Ersatz einplanen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 3,
      "f": "verwaltung",
      "frist": 1,
+     "titel": "Entscheidung im Antrag eintragen und den Mitarbeiter informieren",
      "p": "verwaltung",
      "ps": [
       "verwaltung",
@@ -3884,20 +4126,21 @@
        "frist": 1
       }
      ],
-     "titel": "Entscheidung im Antrag eintragen und den Mitarbeiter informieren",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 4,
      "f": "personal_lohn",
      "frist": 3,
+     "titel": "Urlaub für die Lohnabrechnung vermerken",
      "p": "lohn",
      "ps": [
       "lohn"
      ],
      "teile": null,
-     "titel": "Urlaub für die Lohnabrechnung vermerken",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     }
    ]
   },
@@ -3909,49 +4152,53 @@
      "nr": 1,
      "f": "tank_ln",
      "frist": 2,
+     "titel": "Tankbelege des Monats für Lexoffice bereitstellen",
      "p": "kraftstoff",
      "ps": [
       "kraftstoff"
      ],
      "teile": null,
-     "titel": "Tankbelege des Monats für Lexoffice bereitstellen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 2,
      "f": "bilanz_eingang",
      "frist": 3,
+     "titel": "Eingangsrechnungen des Monats vollständig zuordnen und Umsatzsteuer-Voranmeldung vorprüfen",
      "p": "verwaltung",
      "ps": [
       "verwaltung"
      ],
      "teile": null,
-     "titel": "Eingangsrechnungen des Monats vollständig zuordnen und Umsatzsteuer-Voranmeldung vorprüfen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 3,
      "f": "buchhaltung",
      "frist": 3,
+     "titel": "Ausgangsrechnungen des Monats in Lexoffice zuordnen",
      "p": "master",
      "ps": [
       "master"
      ],
      "teile": null,
-     "titel": "Ausgangsrechnungen des Monats in Lexoffice zuordnen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 4,
      "f": "steuer",
      "frist": 3,
+     "titel": "Prüfung der Umsatzsteuer-Voranmeldung und BWA anfordern",
      "p": "verwaltung",
      "ps": [
       "verwaltung"
      ],
      "teile": null,
-     "titel": "Prüfung der Umsatzsteuer-Voranmeldung und BWA anfordern",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     }
    ]
   },
@@ -3963,37 +4210,40 @@
      "nr": 1,
      "f": "personal_lohn",
      "frist": 1,
+     "titel": "Vorschussanträge bearbeiten: prüfen und entscheiden",
      "p": "lohn",
      "ps": [
       "lohn"
      ],
      "teile": null,
-     "titel": "Vorschussanträge bearbeiten: prüfen und entscheiden",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 2,
      "f": "buchhaltung",
      "frist": 2,
+     "titel": "Kontoführung: Vorschuss auszahlen und erfassen",
      "p": "master",
      "ps": [
       "master"
      ],
      "teile": null,
-     "titel": "Kontoführung: Vorschuss auszahlen und erfassen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 3,
      "f": "personal_lohn",
      "frist": 10,
+     "titel": "Vorschuss in der Lohnabrechnung verrechnen",
      "p": "lohn",
      "ps": [
       "lohn"
      ],
      "teile": null,
-     "titel": "Vorschuss in der Lohnabrechnung verrechnen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     }
    ]
   },
@@ -4005,18 +4255,20 @@
      "nr": 1,
      "f": "einsatzleitung",
      "frist": 1,
+     "titel": "Wochenplan senden und Bestätigungen nachhalten (Absagen, offene Antworten)",
      "p": "einsatzleiter",
      "ps": [
       "einsatzleiter"
      ],
      "teile": null,
-     "titel": "Wochenplan senden und Bestätigungen nachhalten (Absagen, offene Antworten)",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 2,
      "f": "fuhrpark_uebergabe",
      "frist": 1,
+     "titel": "Fahrzeugbedarf aus dem Wochenplan decken (Spalte Auto)",
      "p": "fuhrpark",
      "ps": [
       "fuhrpark",
@@ -4034,44 +4286,47 @@
        "frist": 1
       }
      ],
-     "titel": "Fahrzeugbedarf aus dem Wochenplan decken (Spalte Auto)",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 3,
      "f": "rechnung_unterkunft",
      "frist": 1,
+     "titel": "Unterkunftsbedarf aus dem Wochenplan prüfen und Mitarbeiter zuweisen",
      "p": "unterkunft",
      "ps": [
       "unterkunft"
      ],
      "teile": null,
-     "titel": "Unterkunftsbedarf aus dem Wochenplan prüfen und Mitarbeiter zuweisen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 4,
-     "f": "lager_fuhrpark",
+     "f": "material_logistik",
      "frist": 1,
+     "titel": "Materialvorbereitung der Woche je Baustelle",
      "p": "material",
      "ps": [
       "material"
      ],
      "teile": null,
-     "titel": "Materialvorbereitung der Woche je Baustelle",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     },
     {
      "nr": 5,
      "f": "ln_ausgang",
      "frist": 0,
+     "titel": "Schichtverfolgung: jeden Morgen Anruf und Ankunft prüfen",
      "p": "lnb",
      "ps": [
       "lnb"
      ],
      "teile": null,
-     "titel": "Schichtverfolgung: jeden Morgen Anruf und Ankunft prüfen",
-     "quelle": "v2"
+     "quelle": "prod",
+     "offen": null
     }
    ]
   }

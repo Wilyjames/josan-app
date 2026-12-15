@@ -14,6 +14,7 @@ const modelle = json("src/lib/zwilling/katalogModelle-1204.gen.json");
 // La répartition PAS PAR PAS des Abläufe entre les profils (Profil-Verteilung v2 du 07.12, clé netz:profil_verteilung_1207, « an » en prod) :
 // chaque pas reçoit UN profil (`profil`) ou des PARTIES (`teile`) ; les pas refusés d'avance (Lohn, quatre yeux) restent à la fonction.
 const verteilung = json("src/modules/tagesbericht/profilVerteilungV2.json");
+const PROD = json("src/modules/tagesbericht/__tests__/fixtures/ablaeufe-prod-20261207-nach-v1.json");
 const V2 = new Map(verteilung.ablaeufe.map((a) => [a.id, new Map(a.schritte.map((s) => [s.nr, s]))]));
 const V2_NEIN = new Map((verteilung.nicht_anwendbar || []).map((x) => [`${x.ablauf_id}#${x.nr}`, x]));
 const ABT = Object.fromEntries(modelle.funktionen.map((f) => [f.id, f.abteilung]));
@@ -59,7 +60,7 @@ const listen = {
   _stand: new Date().toISOString().slice(0, 10),
   zaehler: {
     katalog: { ist: katalog.length, konzept: 1535, quelle: "docs/ZWILLING-1213/KATALOG-1213.json (seed de supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql)" },
-    ablaeufe: { ist: modelle.modelle.length, konzept: 53, quelle: "src/lib/zwilling/katalogModelle-1204.gen.json" },
+    ablaeufe: { ist: PROD.ablaeufe.length, konzept: 53, quelle: "src/modules/tagesbericht/__tests__/fixtures/ablaeufe-prod-20261207-nach-v1.json (copie prod 07.12, après T16 et v2)" },
     funktionen: { ist: modelle.funktionen.length, konzept: 17, quelle: "src/lib/zwilling/katalogModelle-1204.gen.json#funktionen" },
     signale: { ist: netz.register.length, konzept: 46, quelle: "src/lib/zwilling/netzKern.gen.json#register (signalRegister())" },
     starter: { ist: netz.starter.length, konzept: 8, quelle: "src/lib/zwilling/netzKern.gen.json#starter" },
@@ -76,7 +77,15 @@ const listen = {
     inhaberin: katalog.filter((z) => z.eig).length,
     beispiele: katalog.filter((_, i) => i % 97 === 0).map((z) => ({ id: z.id, d: z.d, m: z.m, e: z.e, art: z.art, v: z.v })),
   },
-  ablaeufe: modelle.modelle.map((m) => ({ id: m.id, ergaenzung: !!m.ergaenzung, schritte: m.schritte.map((s) => ({ nr: s.nr, f: s.funktion_id, frist: s.frist_werktage, ...schrittProfil(m.id, s) })) })),
+  // Les pas TELS QU'EN PRODUCTION (copie prod du 07.12 au soir, après la Verteilung T16 et la Profil-Verteilung v2) : titre, fonction,
+  // délai, profil OU parties. Source : src/modules/tagesbericht/__tests__/fixtures/ablaeufe-prod-20261207-nach-v1.json. Un pas sans profil
+  // (garde Lohn, quatre yeux) va au porteur de sa fonction ce jour-là (ablauf.js:327-334) : on le montre chez le profil de la fonction.
+  ablaeufe: PROD.ablaeufe.map((m) => ({ id: m.id, ergaenzung: !!(modelle.modelle.find((x) => x.id === m.id) || {}).ergaenzung, schritte: m.schritte.map((s) => {
+    const teile = Array.isArray(s.teile) && s.teile.length ? s.teile.map((t) => ({ p: t.profil, titel: t.titel, frist: t.frist_werktage })) : null, f = ABT[s.funktion_id] || null;
+    const nein = V2_NEIN.get(`${m.id}#${s.nr}`);
+    return { nr: s.nr, f: s.funktion_id, frist: s.frist_werktage, titel: s.titel || null, p: s.profil || (teile ? teile[0].p : f), ps: s.profil ? [s.profil] : teile ? [...new Set(teile.map((t) => t.p))] : f ? [f] : [], teile,
+      quelle: s.profil || teile ? "prod" : "funktion", offen: !s.profil && !teile && nein ? { grund: nein.grund, vorschlag: nein.vorschlag, text: nein.text } : null };
+  }) })),
   verteilung: { quelle: "src/modules/tagesbericht/profilVerteilungV2.json", version: verteilung.version, schluessel: "netz:profil_verteilung_1207", hinweise: verteilung.hinweise || [] },
   funktionen: modelle.funktionen,
   signale: netz.register,
