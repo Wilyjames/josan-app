@@ -3,7 +3,7 @@
 set -u
 cd /home/user/bus || exit 1
 export POSE_DIR=/home/user/pose
-SHA=9c9396ede7
+SHA=d9fc6c4134
 BR=dok/machbarkeit-1215
 BASE=0e676f35de
 AV0=$(ls -t /home/user/bus/travail/M4/controle/carte-prod-zpkey*plus5.json | head -1)
