@@ -27,7 +27,16 @@ Et un faux zéro (registre, ligne Z-TEAM-04) : la tuile « Stunden » du Kalende
   tuile « Hier hängt es gerade » et de la Kette de la page ;
 - Leitstand › Lage, tuiles (registre Z-LEI-13) : `stundenKlar` (leitstandPremium/lageHf1214.js) arrondissait à l'heure
   entière au-delà de 10 (« 107 Stunden ») alors que la même page écrit « − 107,2 Std. » ; sous la clé, une décimale
-  (« 107,2 Stunden »), les nombres entiers restent entiers.
+  (« 107,2 Stunden »), les nombres entiers restent entiers ;
+- Digitaler Zwilling › Kalender, statut (registre Z-TEAM-03, R53, correction 11 — reste) : « 133 Lücken » comptait comme
+  lacune les 16 Berichte d'aujourd'hui, qui ne sont pas encore dus. Sous la clé, `teamKennzahlen` (tagesbericht/logic.js)
+  garde le compte des jours ouverts d'aujourd'hui (`heuteOffen`) avant de vider la liste, et `kalenderLage` écrit
+  « 117 Tage überfällig · 16 heute noch offen » (W8 erfunden : 16 × 11 = 176 Soll ; 43 rendus avant aujourd'hui ;
+  16 × 10 − 43 = 117 dus ; 16 aujourd'hui). La tuile « offene Tage » reste 133. Compte du jour absent : le texte d'hier.
+
+**Avec la correction 13** (`hotfix:pruefen_statt_verlust_1215`, reprise/k8912b-1215) : le héros de la Lage dit
+« 563,2 Std. zu prüfen. » et remplace la phrase de `heldSatz` ; la clé n'y change alors que la décimale des tuiles
+(« Stunden zu prüfen 563,2 Stunden » au lieu de « 563 Stunden », à côté de « 0 von 563,2 Std. in der Bilanz »).
 
 **AUS** : `heldSatz` rend l'objet d'hier, `stundenKlar` l'arrondi d'hier ; `teamStunden` rend le formateur d'hier (`stunden(g.stunden)`, « 0 h ») ; `euroVorher` (src/lib/hotfixZahlen1215.js) rend le texte d'hier, le montant tel quel suivi de « € » (même
 conversion en texte que la concaténation d'hier) — c'est le seul endroit où cette forme reste, pour que AUS soit identique
@@ -35,6 +44,7 @@ conversion en texte que la concaténation d'hier) — c'est le seul endroit où 
 
 Fichiers : `src/lib/hotfixZahlen1215.js` (pur, ne lève jamais) ; `LexofficeVorschauBlatt.jsx` (lignes 13, 112 et 126
 complétées) ; `tagesbericht/digzwLage.js` (lignes 4 et 78 complétées) ; `leitstandPremium/lageHf1214.js` (lignes 17 et 120) ;
-`leitstandPremium/modell.js` (lignes 8 et 50). Aucune ligne ajoutée dans un fichier existant ; LeitstandPremium.jsx
+`leitstandPremium/modell.js` (lignes 8 et 50) ; `tagesbericht/logic.js` (lignes 69 et 347 complétées ; AUS : aucun champ
+`heuteOffen`, l'objet d'hier) ; `digzwLage.js` ligne 73. Aucune ligne ajoutée dans un fichier existant ; LeitstandPremium.jsx
 (236 lignes, figé) n'est pas touché. Lexoffice : rien n'est envoyé automatiquement, `autopilot:geld_1214` reste aus.
 Données inventées. Aucune donnée de paie lue.

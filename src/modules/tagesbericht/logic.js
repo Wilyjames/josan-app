@@ -66,7 +66,7 @@
 // ============================================================
 import { feiertageLand } from "../../lib/feiertageLand.js";
 import { istLeer } from "./textFormat.js";
-import { berlinTag, berlinTagPlus, isoWeek, isoJahr } from "../../lib/dates.js";
+import { berlinTag, berlinTagPlus, isoWeek, isoJahr } from "../../lib/dates.js"; import { zahlenAn, heuteOffenZahl } from "../../lib/hotfixZahlen1215.js";   /* Z 15.12 hotfix:zahlen_1215 : jours du jour séparés des jours dus (R53) */
 import {
   FEIERTAG_LAND, STANDARDZEIT, STATUS_KEYS, STATUS_OHNE_BERICHT, STATUS_ERFASST_OHNE_TEXT,
   ZEIT_VON_MIN, ZEIT_BIS_MAX, ZEIT_RASTER_MIN,
@@ -344,7 +344,7 @@ export function teamKennzahlen(team, von, bis, heute) {
     ...periodenKennzahlen(p.tage, von, bis, { heute, zuordnungen: p.funktionen || [] }),
   }));
   const gesamt = summe(personen);
-  gesamt.offeneTage = [];   // une liste de jours n'a pas de sens sur plusieurs personnes
+  if (zahlenAn()) gesamt.heuteOffen = heuteOffenZahl(gesamt.offeneTage, heute); gesamt.offeneTage = [];   // une liste de jours n'a pas de sens sur plusieurs personnes
   return { personen, gesamt, total: gesamt };
 }
 

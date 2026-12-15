@@ -55,3 +55,24 @@ export function euroVorher(x) {
     return n == null ? "—" : euro(n);
   } catch { return `${x} €`; }
 }
+
+/** R53 (Z-TEAM-03) — combien de jours ouverts sont ceux d'AUJOURD'HUI (`heute`, « AAAA-MM-JJ »), donc pas encore dus.
+ *  `offeneTage` : les jours Soll sans Bericht (une entrée par personne et par jour). Illisible : null. */
+export function heuteOffenZahl(offeneTage, heute) {
+  try {
+    const h = typeof heute === "string" && /^\d{4}-\d{2}-\d{2}/.test(heute) ? heute.slice(0, 10) : null;
+    if (!h || !Array.isArray(offeneTage)) return null;
+    return offeneTage.filter((d) => String(d).slice(0, 10) === h).length;
+  } catch { return null; }
+}
+
+/** Le statut du Kalender (Digitaler Zwilling). AN, et le compte du jour lu (`g.heuteOffen`) : les jours déjà dus séparés de
+ *  la journée en cours — « 117 Tage überfällig · 16 heute noch offen ». AUS, ou compte du jour absent : `alt`, le texte d'hier. */
+export function offenText(g, offen, alt) {
+  try {
+    if (!zahlenAn() || !g || !Number.isInteger(g.heuteOffen) || !Number.isFinite(Number(offen))) return alt;
+    const h = Math.min(g.heuteOffen, Number(offen)), ue = Number(offen) - h;
+    const teile = [ue > 0 ? `${ue.toLocaleString("de-DE")} ${ue === 1 ? "Tag" : "Tage"} überfällig` : "", h > 0 ? `${h.toLocaleString("de-DE")} heute noch offen` : ""].filter(Boolean);
+    return teile.length ? teile.join(" · ") : alt;
+  } catch { return alt; }
+}

@@ -1,22 +1,26 @@
 {
- "basis": "2cfbe7e8a3",
- "quelle": "src/__tests__/zahlen-1215/_aus-szenen.js#alle, sur les sources de la base 2cfbe7e8a3 (LexofficeVorschauBlatt.jsx, digzwLage.js, lageHf1214.js, leitstandPremium/modell.js), carte = KARTEN.train sans hotfix:zahlen_1215, 15.12.2026 10:00 Berlin, TZ=UTC et TZ=Europe/Berlin identiques",
+ "basis": "a7490a2172",
+ "quelle": "src/__tests__/zahlen-1215/_aus-szenen.js#alle, sur les sources de la base a7490a2172 (reprise/k8912b-1215 : K7/13, K8/9/12, K10/14, K15b, U, v234 ; sans hotfix:zahlen_1215), carte = KARTEN.train sans hotfix:zahlen_1215 ; UTC = Europe/Berlin. Empreinte précédente (base 2cfbe7e8a3) : historique git.",
  "szenen": {
   "blatt_gewoehnlich": {
    "md5": "6e3762c1659695fe5f5a8c03f60afe8a",
    "laenge": 5514
   },
-  "blatt_tausend": {
-   "md5": "f9d954b7f38ef4fde7eb2cf5ef28a079",
-   "laenge": 5524
-  },
   "blatt_leer": {
    "md5": "0a3733d649105057688ed14575f9ff0b",
    "laenge": 5504
   },
+  "blatt_tausend": {
+   "md5": "f9d954b7f38ef4fde7eb2cf5ef28a079",
+   "laenge": 5524
+  },
   "blatt_unlesbar": {
    "md5": "a52e4c504616754ee4c79b5392b6115b",
    "laenge": 5508
+  },
+  "kalender_leer": {
+   "md5": "2f9946a021352c1d1a63a1d7aa8835c6",
+   "laenge": 434
   },
   "kalender_ohneZeit": {
    "md5": "aad4b71378ed75ca79f35709368c30e1",
@@ -30,17 +34,13 @@
    "md5": "836b81b9b009e773f14f6cb730b4f54f",
    "laenge": 460
   },
-  "kalender_leer": {
-   "md5": "2f9946a021352c1d1a63a1d7aa8835c6",
-   "laenge": 434
-  },
   "lage_held": {
    "md5": "2b9f8071ac532785f967834d2b48d71c",
    "laenge": 478
   },
   "lage_seite": {
-   "md5": "84c32bf8f279a96710a91164e640c686",
-   "laenge": 75669
+   "md5": "3794206f8ed91578bc1115206dce12e3",
+   "laenge": 75640
   },
   "lage_stundenKlar": {
    "md5": "45020a2710ed3eb445cd337dbe150cb4",

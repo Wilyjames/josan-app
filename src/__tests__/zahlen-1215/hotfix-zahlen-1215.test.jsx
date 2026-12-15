@@ -19,6 +19,7 @@ import { describe, it, expect, vi, beforeAll, afterAll } from "vitest";
 vi.mock("../../supabase.js", () => ({ supabase: { from: () => ({ select: () => ({ order: () => ({ limit: async () => ({ data: [], error: null }) }) }) }), rpc: async () => ({ data: null, error: null }) } }));
 
 const SCHALTER = "hotfix:zahlen_1215";
+const K13 = "hotfix:pruefen_statt_verlust_1215";
 const AUS = [undefined, "aus", "AN", "true", "", "ein"];
 const BASIS = JSON.parse(fs.readFileSync(path.join(process.cwd(), "src/__tests__/zahlen-1215/fixtures/hotfix-zahlen-1215-aus.json"), "utf8"));
 let M, S, GRUND;
@@ -45,9 +46,9 @@ beforeAll(async () => {
 });
 afterAll(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
 
-describe("hotfix:zahlen_1215 ① AUS = la base 2cfbe7e8a3, à l'octet", () => {
+describe("hotfix:zahlen_1215 ① AUS = la base a7490a2172 (reprise/k8912b-1215), à l'octet", () => {
   it("l'empreinte a été prise sur la base, scène par scène", () => {
-    expect(BASIS.basis).toBe("2cfbe7e8a3");
+    expect(BASIS.basis).toBe("a7490a2172");
     expect(Object.keys(BASIS.szenen).sort()).toEqual([...Object.keys(S.FAELLE).map((n) => `blatt_${n}`), ...Object.keys(S.KZ).map((n) => `kalender_${n}`), "lage_held", "lage_seite", "lage_stundenKlar"].sort());
   }, 120000);
   for (const w of AUS) {
@@ -88,20 +89,70 @@ describe("hotfix:zahlen_1215 AN", () => {
       expect({ ...a, zahlen: a.zahlen.filter((z) => z.key !== "stunden") }, n).toEqual({ ...b, zahlen: b.zahlen.filter((z) => z.key !== "stunden") });
     }
   }, 120000);
-  it("④ Lage : « liegt am weitesten unter seinem Soll: − 107,2 Std. » ; « 107,2 Stunden » ; le reste du héros inchangé", async () => {
-    await karte({ [SCHALTER]: "an" });
+  it("④ Lage, correction 13 éteinte (la prod d'aujourd'hui) : « liegt am weitesten unter seinem Soll: − 107,2 Std. » ; « 107,2 Stunden » ; le reste du héros inchangé", async () => {
+    await karte({ [SCHALTER]: "an", [K13]: "aus" });
     const x = await S.lage();
     const t = text(x.lage_seite);
     expect(t).toContain("„Durchgeführt“ liegt am weitesten unter seinem Soll: − 107,2 Std.");
     expect(t).not.toContain("verliert die meisten Stunden");
     expect(t).toContain("Fehlende Stunden diese Woche 107,2 Stunden");
     expect(JSON.parse(x.lage_stundenKlar)).toEqual(["—", "0 Stunden", "1 Stunde", "7,3 Stunden", "10 Stunden", "10 Stunden", "107,2 Stunden", "3.016,4 Stunden"]);
-    await karte({});
+    await karte({ [K13]: "aus" });
     const aus = await S.lage();
     expect(text(aus.lage_seite)).toContain("„Durchgeführt“ verliert die meisten Stunden: − 40 Std.");
     const { unterSoll, nachSoll, ...rest } = JSON.parse(x.lage_held);
     expect([unterSoll, nachSoll]).toEqual([107.2, true]);
     expect(rest).toEqual(JSON.parse(aus.lage_held));
+  }, 120000);
+  it("④ bis Lage, correction 13 allumée (carte du train) : le héros dit « zu prüfen » ; la clé garde la décimale (« 563,2 Stunden », pas « 563 »)", async () => {
+    await karte({ [SCHALTER]: "an" });
+    const an = text((await S.lage()).lage_seite);
+    expect(an).toContain("563,2 Std. zu prüfen.");
+    expect(an).toContain("Stunden zu prüfen 563,2 Stunden");
+    await karte({});
+    const aus = text((await S.lage()).lage_seite);
+    expect(aus).toContain("Stunden zu prüfen 563 Stunden");
+  }, 120000);
+});
+
+describe("hotfix:zahlen_1215 ⑥ Kalender, R53 (Z-TEAM-03) : les jours déjà dus séparés de la journée en cours", () => {
+  // Or (à la main, W8) : 16 personnes × 11 jours ouvrés du 01.12. au 15.12. = 176 Soll ; 43 Berichte, tous avant aujourd'hui ;
+  // dus jusqu'à hier : 16 × 10 = 160 → 160 − 43 = 117 überfällig ; aujourd'hui : 16 encore ouverts ; 117 + 16 = 133.
+  const lesen = async () => {
+    const W = await import("./welt.js");
+    const L = await import("../../modules/tagesbericht/logic.js");
+    const D = await import("../../modules/tagesbericht/digzwLage.js");
+    const g = L.teamKennzahlen(W.w8Team(), "2026-12-01", "2026-12-31", W.HEUTE).gesamt;
+    return { g, lage: D.kalenderLage({ gesamt: g, personen: 16, periode: "Dezember 2026" }) };
+  };
+  it("AN : « 117 Tage überfällig · 16 heute noch offen » ; seul le statut et la tuile Stunden changent", async () => {
+    await karte({ [SCHALTER]: "an" });
+    const an = await lesen();
+    expect([an.g.soll, an.g.erfasst, an.g.offen, an.g.heuteOffen]).toEqual([176, 43, 133, 16]);
+    expect(an.lage.status.text).toBe("117 Tage überfällig · 16 heute noch offen");
+    await karte({});
+    const aus = await lesen();
+    expect("heuteOffen" in aus.g).toBe(false);
+    expect(aus.lage.status.text).toBe("133 Lücken");
+    const { heuteOffen, ...gRest } = an.g;
+    expect(gRest).toEqual(aus.g);
+    const ohne = (l) => ({ ...l, status: { ...l.status, text: "" }, zahlen: l.zahlen.filter((z) => z.key !== "stunden") });
+    expect(ohne(an.lage)).toEqual(ohne(aus.lage));
+  }, 120000);
+  it("AN : le chemin de l'écran (TeamCockpit › gesamtVon) garde le compte du jour", async () => {
+    await karte({ [SCHALTER]: "an" });
+    const { gesamtVon } = await import("../../modules/tagesbericht/components/TeamCockpit.jsx");
+    expect(gesamtVon({ gesamt: (await lesen()).g }, []).heuteOffen).toBe(16);
+  }, 120000);
+  it("AN : singulier, seulement dus, seulement aujourd'hui ; compte absent ou illisible : le texte d'hier", async () => {
+    await karte({ [SCHALTER]: "an" });
+    const Z = await import("../../lib/hotfixZahlen1215.js");
+    expect(Z.offenText({ heuteOffen: 0 }, 1, "alt")).toBe("1 Tag überfällig");
+    expect(Z.offenText({ heuteOffen: 3 }, 3, "alt")).toBe("3 heute noch offen");
+    expect(Z.offenText({ heuteOffen: 2 }, 1205, "alt")).toBe("1.203 Tage überfällig · 2 heute noch offen");
+    for (const g of [null, {}, { heuteOffen: null }, { heuteOffen: "3" }, { heuteOffen: 1.5 }]) expect(Z.offenText(g, 5, "alt")).toBe("alt");
+    expect(Z.heuteOffenZahl(["2026-12-15", "2026-12-14", "2026-12-15"], "2026-12-15")).toBe(2);
+    for (const [t, h] of [[null, "2026-12-15"], [["2026-12-15"], null], [["2026-12-15"], new Date()], [["2026-12-15"], "gestern"]]) expect(Z.heuteOffenZahl(t, h)).toBe(null);
   }, 120000);
 });
 

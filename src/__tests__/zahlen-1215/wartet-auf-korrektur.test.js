@@ -1,6 +1,6 @@
 // ============================================================
 //  Z · ZAHLEN 1215 — LES CHIFFRES « falsch » DU REGISTRE, CONTRE LEUR VALEUR D'OR CORRIGÉE.
-//  ROUGE AUJOURD'HUI, VOULU : chaque `it` attend une correction posée par un autre couloir (7, 8, 9, 10, 11-reste, 12, 13,
+//  ROUGE AUJOURD'HUI, VOULU : chaque `it` attend une correction posée par un autre couloir (7, 8, 9, 10, 12, 13,
 //  15) ; il passe au vert le jour où elle est posée — c'est sa recette. Ce fichier n'est PAS dans le delta vert de Z.
 //  Aucun `.skip` : on le joue, on lit ses rouges, on les compte (voir docs/zahlen/REGISTER-1215.md, « falsch »).
 //  E1 et E4 : les écarts entre écrans qui ne disent pas pourquoi (dernier maillon ; ce qui est compté).
@@ -50,14 +50,14 @@ describe("Korrektur 8 — fenêtre, base et dernier maillon écrits partout", ()
   const held = (t) => t.slice(t.indexOf("‹ KW 50"), t.indexOf("‹ Frühere Woche"));
   it(`Z-LEI-11 : ${gold("Z-LEI-11").anzeige}`, async () => {
     const { t } = await M.WARTET["Z-LEI-11"]();
-    expect(held(t)).toContain("0 von 563,2 Std · KW 50");
-    expect(held(t), "le dernier maillon nommé").toContain("„Bilanz“");
+    expect(held(t)).toMatch(/0 von 563,2 Std\.?( in der Bilanz)? · KW 50/);
+    expect(held(t), "le dernier maillon nommé").toMatch(/(bis „Bilanz“|in der Bilanz)/);
   }, 120000);
   it("E1 : Lage 0 % · Kette 44,9 % · Ziele 91,7 % — la Lage nomme son dernier maillon comme les deux autres", async () => {
     const { t } = await M.WARTET["Z-LEI-11"]();
     expect((await M.MESSEN["Z-ZIE-01"]()).anzeige).toMatch(/bis „Nachgewiesen“ .*KW 49–50/);
     expect((await M.MESSEN["Z-KET-05"]()).anzeige).toMatch(/bis „Nachgewiesen“/);
-    expect(held(t)).toMatch(/„(Bilanz|Nachgewiesen|Freigegeben)“/);
+    expect(held(t)).toMatch(/(bis „(Bilanz|Nachgewiesen|Freigegeben)“|in der (Bilanz|Nachweis|Freigabe))/);
   }, 120000);
 });
 
@@ -81,15 +81,6 @@ describe("Korrektur 10 — « Hebel starten » : proposé, exécuté, vérifié"
     const { t } = await M.WARTET["Z-REG-05"]();
     expect(t.marke, "aucun gain crédité sans preuve d'exécution").not.toBe("Wirkt");
     expect(txt(t)).toMatch(/(nicht|ohne) (belegt|nachgewiesen|Nachweis|geprüft)/i);
-  }, 120000);
-});
-
-describe("Korrektur 11 (reste) — les rapports dus distincts de la journée en cours", () => {
-  it(`Z-TEAM-03 : ${gold("Z-TEAM-03").anzeige}`, async () => {
-    const { lage } = await M.WARTET["Z-TEAM-03"]();
-    const t = txt(lage);
-    expect(t).toContain("117");
-    expect(t).toMatch(/16[^0-9]{0,30}heute|heute[^0-9]{0,30}16/);
   }, 120000);
 });
 

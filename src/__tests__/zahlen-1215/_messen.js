@@ -204,15 +204,19 @@ export const MESSEN = {
   "Z-ZIE-04": async () => { const { km } = await w1Ziele(); const z = km.ziele.find((x) => x.nr === 2); return { wert: [z.istH, r4(z.istAnteil)], anzeige: `${std(z.istH)} · ${pz(z.istAnteil)}` }; },
   "Z-ZIE-05": async () => { const { km } = await w1Ziele(); const z = km.ziele.find((x) => x.nr === 4); return { wert: [z.istH, r4(z.istAnteil), z.offenH, z.status], anzeige: `${std(z.istH)} · ${pz(z.istAnteil)} · + ${std(z.offenH)} noch nicht erfasst` }; },
   // ---- Leitstand / Lage (LeitstandPremium) : W1L, KW 50 jours clos
-  "Z-LEI-01": async () => { const { h } = await w1l(); const m = (await lageText()).match(/(\d+ %) nachgewiesen am Ende der Kette (?:([\d.,]+ von [\d.,]+ Std · KW \d+) · )?Stand/); return { wert: [r4(h.anteil), h.basis], anzeige: m ? `${m[1]} nachgewiesen am Ende der Kette${m[2] ? ` · ${m[2]}` : ""}` : null }; },
-  "Z-LEI-12": async () => { const m = (await lageText()).match(/„([^“]+)“ (liegt am weitesten unter seinem Soll|verliert die meisten Stunden): − ?([\d.,]+ Std)\./); return { wert: m ? [m[1], m[2]] : null, anzeige: m ? `„${m[1]}“ ${m[2]}: − ${m[3]}.` : null }; },
-  "Z-LEI-13": async () => { const t = await lageText(); const a = t.match(/Fehlende Stunden diese Woche ([\d.,]+ Stunden?)/), b = t.match(/Hier hängt es gerade \S+ ([\d.,]+ Stunden?) unter dem Ziel/); return { wert: [a && a[1], b && b[1]], anzeige: a && b ? `Fehlende Stunden diese Woche ${a[1]} · Hier hängt es gerade: ${b[1]} unter dem Ziel` : null }; },
+  "Z-LEI-01": async () => { const { h } = await w1l(); const t = await lageText(); const n = t.match(/(\d+ %) in der Bilanz ([\d.,]+ von [\d.,]+ Std\. in der Bilanz · KW \d+) · Stand/); const m = t.match(/(\d+ %) nachgewiesen am Ende der Kette (?:([\d.,]+ von [\d.,]+ Std · KW \d+) · )?Stand/);   // K8 : « in der Bilanz » ; avant : « nachgewiesen am Ende der Kette »
+    return { wert: [r4(h.anteil), h.basis], anzeige: n ? `${n[1]} in der Bilanz · ${n[2]}` : m ? `${m[1]} nachgewiesen am Ende der Kette${m[2] ? ` · ${m[2]}` : ""}` : null }; },
+  "Z-LEI-12": async () => { const t = await lageText(); const p = t.match(/Gesamter Regelkreis ([\d.,]+ Std\.) zu prüfen\./); if (p) return { wert: ["zu prüfen", p[1]], anzeige: `${p[1]} zu prüfen.` };   // K13 : le héros dit « zu prüfen »
+    const m = t.match(/„([^“]+)“ (liegt am weitesten unter seinem Soll|verliert die meisten Stunden): − ?([\d.,]+ Std)\./); return { wert: m ? [m[1], m[2]] : null, anzeige: m ? `„${m[1]}“ ${m[2]}: − ${m[3]}.` : null }; },
+  "Z-LEI-13": async () => { const t = await lageText(); const c = t.match(/Stunden zu prüfen ([\d.,]+ Stunden?)/), d = t.match(/Hier hängt es gerade (\S+) ([\d.,]+ Std\.) zu prüfen/);   // K13 : « zu prüfen »
+    if (c && d) return { wert: [c[1], d[2]], anzeige: `Stunden zu prüfen ${c[1]} · Hier hängt es gerade: ${d[1]} ${d[2]} zu prüfen` };
+    const a = t.match(/Fehlende Stunden diese Woche ([\d.,]+ Stunden?)/), b = t.match(/Hier hängt es gerade \S+ ([\d.,]+ Stunden?) unter dem Ziel/); return { wert: [a && a[1], b && b[1]], anzeige: a && b ? `Fehlende Stunden diese Woche ${a[1]} · Hier hängt es gerade: ${b[1]} unter dem Ziel` : null }; },
   "Z-LEI-02": async () => { const { x } = await w1l(); const g = gl(x.kette, "beauftragt"); return { wert: g.wirksam, anzeige: std(g.wirksam) }; },
   "Z-LEI-03": async () => { const { x } = await w1l(); const g = gl(x.kette, "bestaetigt"); return { wert: [g.wirksam, g.verlust], anzeige: `${std(g.wirksam)} − ${std(g.verlust)}` }; },
   "Z-LEI-04": async () => { const { x } = await w1l(); const g = gl(x.kette, "durchgefuehrt"); return { wert: [g.ist, g.verlust, g.offen], anzeige: `${std(g.ist)} erfasst · − ${std(g.verlust)} · ${std(g.offen)} offen` }; },
   "Z-LEI-05": async () => { const { x } = await w1l(); const g = gl(x.kette, "nachgewiesen"); return { wert: [g.ist, g.offen], anzeige: `${std(g.ist)} · ${std(g.offen)} offen` }; },
   "Z-LEI-06": async () => { const { x } = await w1l(); const g = gl(x.kette, "bilanz"); return { wert: [g.ist, g.offen], anzeige: `${std(g.ist)} · ${std(g.offen)} offen` }; },
-  "Z-LEI-07": async () => { const { k } = await w1l(); return { wert: [k.luecke.wert, k.luecke.einheit], anzeige: `Lücke der Woche ${std(k.luecke.wert)}` }; },
+  "Z-LEI-07": async () => { const { k } = await w1l(); return { wert: [k.luecke.wert, k.luecke.einheit], anzeige: `Kachel „Stunden zu prüfen“ ${std(k.luecke.wert)}` }; },
   "Z-LEI-08": async () => { const { k } = await w1l(); return { wert: [k.engpass.wert, k.engpass.unter], anzeige: `Engpass ${k.engpass.wert} · ${k.engpass.unter}` }; },
   "Z-LEI-09": async () => { const { h } = await w1l("vorwoche"); return { wert: [Math.round(h.anteil * 1000) / 1000, h.basis], anzeige: `KW 49: ${Math.round(h.anteil * 100)} %` }; },
   "Z-LEI-10": async () => { const { x } = await w1l(); const e = x.gewichte.einsatzleiter; return { wert: [r4(e.gewicht), e.verlust_h], anzeige: `Einsatzleitung ${pz(e.gewicht)} · ${std(e.verlust_h)}` }; },
@@ -260,6 +264,7 @@ export const MESSEN = {
   // ---- Berichte de l'équipe (Digitaler Zwilling › Kalender) : W8
   "Z-TEAM-01": async () => { const { k, lage } = await w8(); return { wert: [k.erfasst, k.soll, Math.round(k.quote * 100)], anzeige: `${lage.titel} · ${lage.satz}` }; },
   "Z-TEAM-02": async () => { const { k, lage } = await w8(); return { wert: k.offen, anzeige: `${lage.zahlen.find((z) => z.key === "offen").wert} offene Tage` }; },
+  "Z-TEAM-03": async () => { const { k, lage } = await w8(); return { wert: Number.isInteger(k.heuteOffen) ? [k.offen - k.heuteOffen, k.heuteOffen] : [k.offen, null], anzeige: lage.status.text }; },   // R53 : hotfix:zahlen_1215
   "Z-TEAM-04": async () => { const { lage } = await w8(); const z = lage.zahlen.find((x) => x.key === "stunden"); return { wert: z.wert, anzeige: `Stunden ${z.wert == null ? "nicht gemessen" : z.wert}` }; },
   // ---- Mein Zwilling (Fokus, compteurs) : W9
   "Z-MZ-01": async () => { const F = await import("../../modules/tagesbericht/meinZwillingFokus.js"); const n = F.fokusZahlen(F.fokusEintraege({ ...Z.W9 }, Z.W9.heute)); return { wert: [n.offen, n.ueberfaellig, n.heute, n.woche], anzeige: `${n.offen} offen · ${n.ueberfaellig} überfällig · ${n.heute} heute · ${n.woche} diese Woche` }; },
@@ -294,5 +299,4 @@ export const WARTET = {
   },
   "Z-DST-01": async () => { const { zeitfenster } = await import("../../lib/zwilling/paar1215.js"); return Z.W12_DST.map((d) => { const f = zeitfenster(d.nacht, d.uhrzeit); return (f.bis - f.von) / 60; }); },
   // correction 11 (reste) — les jours dus distincts de la journée en cours
-  "Z-TEAM-03": async () => w8(),
 };

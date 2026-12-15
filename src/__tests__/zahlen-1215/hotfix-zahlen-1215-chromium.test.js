@@ -3,8 +3,8 @@
 //  Leitstand › Lage (LeitstandPremiumAnsicht sur W1L), Digitaler Zwilling › Kalender (LageAus + kalenderLage), Kraftstoff ›
 //  « Vor dem Senden prüfen » (LexofficeVorschauBlatt) ; la feuille de la maison ; police de la maison (Inter) ; 390 et 1440,
 //  clair et sombre ; clé AN et AUS :
-//   ① AN : les mots de la clé sont visibles (« liegt am weitesten unter seinem Soll », « 107,2 Stunden », « nicht gemessen »
-//      ou « — » pour les Stunden, « 1.234,50 € ») ; AUS : les mots d'hier ;
+//   ① AN : les mots de la clé sont visibles (« 563,2 Stunden » à côté de « 0 von 563,2 Std. » (correction 13 allumée), « nicht gemessen »
+//      ou « — » pour les Stunden, « 117 Tage überfällig · 16 heute noch offen » sur W8, « 1.234,50 € ») ; AUS : les mots d'hier ;
 //   ② la page ne défile pas en largeur ; ③ aucune erreur de page.
 //  CAPTURES (facultatif) : ZAHLEN_BILDER=<dossier> écrit les captures de la livraison ; sans elle, rien n'est écrit.
 // ============================================================
@@ -35,7 +35,7 @@ async function rendern(an) {
   const b = await S.blatt(), l = await S.lage();
   return {
     lage: l.lage_seite,
-    kalender: r(h(LageAus, { lage: kalenderLage({ gesamt: S.KZ.ohneZeit, personen: 16, periode: "Dezember 2026" }) })),
+    kalender: r(h(LageAus, { lage: kalenderLage({ gesamt: (await import("../../modules/tagesbericht/logic.js")).teamKennzahlen((await import("./welt.js")).w8Team(), "2026-12-01", "2026-12-31", "2026-12-15").gesamt, personen: 16, periode: "Dezember 2026" }) })),   // W8 : 43 / 176, aucune heure
     blatt: b.blatt_tausend,
   };
 }
@@ -73,8 +73,8 @@ async function bild(page, name) {
 }
 
 const ERWARTET = {
-  an: { lage: [/liegt am weitesten unter seinem Soll: − 107,2 Std\./, /107,2 Stunden/], kalender: [/Stunden/], blatt: [/vorher: 1\.234,50 €/] },
-  aus: { lage: [/verliert die meisten Stunden: − 40 Std\./, /107 Stunden/], kalender: [/0 (h|Std\.)/], blatt: [/vorher: 1234,50 €/] },
+  an: { lage: [/563,2 Std\. zu prüfen\./, /563,2 Stunden/], kalender: [/Stunden/, /117 Tage überfällig · 16 heute noch offen/], blatt: [/vorher: 1\.234,50 €/] },
+  aus: { lage: [/563,2 Std\. zu prüfen\./, /563 Stunden/], kalender: [/0 (h|Std\.)/, /133 Lücken/], blatt: [/vorher: 1234,50 €/] },
 };
 
 describe("hotfix:zahlen_1215 · Chromium (390 / 1440, clair / sombre, AN / AUS)", () => {
