@@ -1,11 +1,11 @@
 # Stadt 3D — banc « rien ne manque » (PRUEFUNG)
 
-Généré par `scripts/planspiel-1215/stadt-pruefen.cjs` le 2026-12-15 05:46 UTC. Base : `inventar/inventar.json` (914 éléments, 706 interactions dont 183 Drähte, 21 scénarios, 11 hiérarchies, 70 phases, 61 mots).
+Généré par `scripts/planspiel-1215/stadt-pruefen.cjs` le 2026-12-15 05:49 UTC. Base : `inventar/inventar.json` (914 éléments, 706 interactions dont 183 Drähte, 21 scénarios, 11 hiérarchies, 70 phases, 61 mots).
 Couches présentes : kern, kette, netz, wechsel, zeit (fichiers : schicht-kern.js, schicht-kette.js, schicht-netz.js, schicht-wechsel.js, schicht-zeit.js). Ids dans la ville : 1147 (cliquables : 1143).
 
 ## Résumé
 
-**Éléments 635/914 · interactions 378/706 · scénarios 7/21 · hiérarchies 5/11 · phases 39/70 · mots obligatoires 21/30 · comptes 26/27 · erreurs console 0 · débordement aucun · plan 2D 2 ids absents · FPS 1440 1.5.**
+**Éléments 635/914 · interactions 378/706 · scénarios 7/21 · hiérarchies 5/11 · phases 39/70 · mots obligatoires 21/30 · comptes 26/27 · erreurs console 0 · débordement aucun · plan 2D 2 ids absents · FPS 1440 1.8.**
 
 Comment un élément est « trouvé » : (id) l'id d'inventaire est cité dans un info() ; (table) table de correspondance du banc ; (code) un code du nom (snake_case, Glied n, Korrektur n, code d'assistant) est le dernier segment d'un id ; (texte) les mots du nom se lisent dans un même info() ou une même étiquette. Une interaction est trouvée si ses deux bouts sont trouvés et reliés (bezug d'une couche, ou un même pas de scénario), ou si son id / son texte est dans une Wechselwirkung. « texte » est une preuve faible : à confirmer à l'œil.
 
@@ -21,7 +21,7 @@ Comment un élément est « trouvé » : (id) l'id d'inventaire est cité dans u
 | Débordement horizontal 1440 hell | 0 | 0 | OK |
 | Débordement horizontal 390 hell | 0 | 0 | OK |
 | Débordement horizontal 390 dunkel | 0 | 0 | OK |
-| FPS moyen 1440 (après 6 s, sur 3 s, swiftshader logiciel) | ≥ 30 visé | 1.5 | LENT (rendu logiciel) |
+| FPS moyen 1440 (après 6 s, sur 3 s, swiftshader logiciel) | ≥ 30 visé | 1.8 | LENT (rendu logiciel) |
 | Meshes et lignes dans la scène | < 3000 visé | 2721 (? 1 · kern 679 · kette 837 · netz 902 · wechsel 91 · zeit 211) | OK |
 | ZS.STAT (fusion des maillages immobiles par kern.js) | — | {"vorher":2435,"meshes":2215,"zeichnungen":2721} | info |
 | Clic sur une Wechselwirkung → panneau | ouvert | ww.1014 ouvert | OK |
@@ -546,6 +546,8 @@ Candidats : 165 · dessinés ici : 122 · déjà reliés par une autre couche (n
 
 ### kette — 66 point(s)
 
+- scénario S-013 « Vertretung eines abwesenden Titulars » absent de ZS.SZENARIEN — suggestion : ZS.szenario({ titel: … })
+- scénario S-020 « Wochenplan ⟳ Zwilling » absent de ZS.SZENARIEN — suggestion : ZS.szenario({ titel: … })
 - élément E-0100 « KetteKopf (Fries mit Pfeilen oben im Leitstand, in Prod) » (Kette ; dessin prévu : Kopf der Linie im Turm)
 - élément E-0109 « LN-Fakten (Prüfscore, Postfach-Radar): warum Stunden nicht nachgewiesen sind » (Teilstufen ; dessin prévu : Zettel am Postamt)
 - élément E-0110 « Implizite Teilstufen: Schicht geplant → versendet → bestätigt → durchgeführt ; Zeitbefund- » (Teilstufen ; dessin prévu : Feine Striche zwischen den Gares)
@@ -610,12 +612,20 @@ Candidats : 165 · dessinés ici : 122 · déjà reliés par une autre couche (n
 - interaction I-0265 « 15 Server-Messungen → Ziele außerhalb der File ; Minimalgeste schließt eine Mess » (Profilschleife: Ziel → Regel → Fakt → Ist) — bout(s) introuvable(s) : E-0537, E-0536
 - interaction I-0268 « alle erreicht → ‚Alles erledigt — dein Glied hält.‘ (sonst nie) » (Profilschleife: Ziel → Regel → Fakt → Ist) — bout(s) introuvable(s) : E-0472
 - interaction I-0333 « Kette des MA → Band + Tiroir » (Anschlüsse: Assistenten ↔ Schleife) — bout(s) introuvable(s) : E-0483
-- scénario S-013 « Vertretung eines abwesenden Titulars » absent de ZS.SZENARIEN — suggestion : ZS.szenario({ titel: … })
-- scénario S-020 « Wochenplan ⟳ Zwilling » absent de ZS.SZENARIEN — suggestion : ZS.szenario({ titel: … })
 
 
 ### netz — 153 point(s)
 
+- Drähte non retrouvés : 122/183 (ex. S01, S03, S05, S06, S07, S08, S18, S20) — suggestion : citer l'id de l'interaction (I-xxxx) ou le code du Draht dans info() de l'aiguillage, ou relier signal ↔ Ablauf dans bezug()
+- compte « Module mod.* (+ mod.konzept) » : attendu 72, trouvé 73
+- scénario S-004 « Propagation 3 — Neuer Auftrag (bereits angenommen, nie ‚können wir ihn nehmen‘) » absent de ZS.SZENARIEN — suggestion : ZS.szenario({ titel: … })
+- scénario S-006 « Propagation 5 — Aufnahme einer neuen Person » absent de ZS.SZENARIEN — suggestion : ZS.szenario({ titel: … })
+- scénario S-008 « Propagation 7 — LN im Rücklauf abgelehnt » absent de ZS.SZENARIEN — suggestion : ZS.szenario({ titel: … })
+- scénario S-009 « Propagation 8 — Arbeitsunfall (Alarm direkt oben bei der GF) » absent de ZS.SZENARIEN — suggestion : ZS.szenario({ titel: … })
+- scénario S-010 « Kaskade Arbeitsunfall im Netz (Prod-Probe 28.11, schlimmster Fall) » absent de ZS.SZENARIEN — suggestion : ZS.szenario({ titel: … })
+- scénario S-012 « ‚Was wäre, wenn‘ des Netzes » absent de ZS.SZENARIEN — suggestion : ZS.szenario({ titel: … })
+- scénario S-014 « Eskalation einer verspäteten Etappe (tank_beleg_fehlt#1, Frist 2 T) » absent de ZS.SZENARIEN — suggestion : ZS.szenario({ titel: … })
+- ids sans place dans le plan 2D (ZS.platz manquant) : netz.fahrplan, netz.abh
 - élément E-0238 « Abteilungen (rollen-tragend): master, lnb, einsatzleiter, lohn, verwaltung, material, qm,  » (Funktionen ; dessin prévu : 9 Viertel + Brachland)
 - élément E-0239 « Titular (haupt) einer Funktion » (Träger ; dessin prévu : Silhouette auf dem Bahnsteig)
 - élément E-0240 « Vertretung D1 je Funktion (Rang 1..n, ‚Kann nicht vertreten‘) + Übergabe » (Träger ; dessin prévu : Nummerierte Silhouetten hinter dem Vorsteher ; durchgestrichen = kann )
@@ -726,53 +736,10 @@ Candidats : 165 · dessinés ici : 122 · déjà reliés par une autre couche (n
 - interaction I-0165 « verdoppelt (17 Paare) → ‚Auch gemeldet‘ » (Netz: Struktur) — bout(s) introuvable(s) : E-0292, E-0243
 - interaction I-0166 « ja/nein + Stufe → geltend » (Netz: Struktur) — bout(s) introuvable(s) : E-0304, E-0303
 - interaction I-0167 « deckelt die Stufe » (Netz: Struktur) — bout(s) introuvable(s) : E-0388, E-0384
-- interaction I-0170 « Regel → startet (23 Drähte, Vorschlag wenn die File läuft) » (Netz: Starten (134 startet)) — bout(s) introuvable(s) : E-0243
-- interaction I-0171 « Glocke (Typ + Objekt) → startet (77) » (Netz: Starten (134 startet)) — bout(s) introuvable(s) : E-0297
-- interaction I-0174 « Kalender → startet (10), 1. Werktag » (Netz: Starten (134 startet)) — bout(s) introuvable(s) : E-0298
-- interaction I-0176 « offene Etappe → Unter-Ablauf (U01–U17) ; Ende des Unter-Ablaufs → Mutter ‚erledi » (Netz: Starten (134 startet)) — bout(s) introuvable(s) : E-0361
-- interaction I-0178 « ein Ablauf je Objekt (nie zweimal derselbe) » (Netz: Starten (134 startet)) — bout(s) introuvable(s) : E-0423
-- interaction I-0180 « Stufe ≥ 2 nach Schwelle und Einspruch 24 Std. ; Stufe 3 sofort → Start durch den » (Netz: Starten (134 startet)) — bout(s) introuvable(s) : E-0369
-- interaction I-0181 « meldet R01–R41 → Etappe ablauf#n des Dossiers desselben Objekts » (Netz: Melden, weitergeben, schließen) — bout(s) introuvable(s) : E-0243, E-0361
-- interaction I-0182 « beobachteter Schluss (Stufe 3) » (Netz: Melden, weitergeben, schließen) — bout(s) introuvable(s) : E-0366, E-0371
-- interaction I-0183 « ‚Erledigt melden und an ‹Funktion› weitergeben‘ (Relais per Geste, sonst ‚wartet » (Netz: Melden, weitergeben, schließen) — bout(s) introuvable(s) : E-0370, E-0361
-- interaction I-0184 « weitergeben: klingelt beim Träger des Tages der nächsten Funktion » (Netz: Melden, weitergeben, schließen) — bout(s) introuvable(s) : E-0411
 - … et 33 de plus (voir pruefung.json)
 
 ### zeit — 75 point(s)
 
-- élément E-0745 « Planspiel = Reiter der Zwilling-Steuerung » (Planspiel-Rahmen ; dessin prévu : Rahmen des Bildes)
-- élément E-0747 « 3 Pläne eines Graphen: A ‚Die Stunde‘ (Kette + 8 Bedingungen + Regelkreis) · B ‚Die Organi » (Planspiel-Rahmen ; dessin prévu : 3 Ebenen übereinander)
-- élément E-0748 « Umschalter ‚Netz / Abhängigkeiten‘ » (Planspiel-Rahmen ; dessin prévu : gepunktet (Konzept, nicht programmiert))
-- élément E-0749 « Ansicht ‚Abläufe‘ (dasselbe Bild, gefiltert) » (Planspiel-Rahmen ; dessin prévu : gepunktet (Konzept, nicht programmiert))
-- élément E-0751 « Register ‚Element → Motor‘ (jedes Element liest seinen Motor) ; Bänke ‚nichts fehlt‘ / ‚ni » (Planspiel-Rahmen ; dessin prévu : gepunktet (Konzept, nicht programmiert))
-- élément E-0753 « Geteilte Ressourcen: eine Person einmal pro Tag gezählt (Korrekturen 1–3) » (Planspiel-Rahmen ; dessin prévu : volles Licht)
-- élément E-0754 « Telefon 390 / Büro 1440, hell und dunkel, Inter » (Planspiel-Rahmen ; dessin prévu : gepunktet (Konzept, nicht programmiert))
-- élément E-0755 « 5 Fragen auf jedem Punkt: Was ist vorgesehen? Was ist gemacht? Welche Belege? Was fehlt? W » (Planspiel-Rahmen ; dessin prévu : halb gefüllt)
-- élément E-0756 « Lebendes Baustellen-Dossier: Auftrag → Planung → Konstat → LN → Freigabe → Rechnung → Zahl » (Planspiel-Rahmen ; dessin prévu : halb gefüllt)
-- élément E-0757 « LN-Zustände (V): Entwurf, zu ergänzen, gesendet, zurück erhalten, unterschrieben, abgelehn » (Planspiel-Rahmen ; dessin prévu : halb gefüllt)
-- élément E-0758 « 3 Lesarten des Postfachs: Zu bearbeiten · Nach Zeitraum · Abdeckung ; Baustellen-Postfach  » (Planspiel-Rahmen ; dessin prévu : halb gefüllt)
-- élément E-0759 « Kompass je Rolle: Sakra, LN-Manager, Einsatzleitung, Verwaltung/Fuhrpark, Geschäftsführung » (Planspiel-Rahmen ; dessin prévu : halb gefüllt)
-- élément E-0760 « Nachweis-Paket (friert Baustelle + Zeitraum ein) » (Planspiel-Rahmen ; dessin prévu : volles Licht)
-- élément E-0761 « Regeln des lebenden Unternehmens: eine Autorität je Fakt ; Unwissen sichtbar ; Plan, Konst » (Planspiel-Rahmen ; dessin prévu : volles Licht)
-- élément E-0765 « Fähigkeit 4: Vorhersehen (sofort: [P]) » (12 Fähigkeiten ; dessin prévu : Stufe einer Leiter)
-- élément E-0767 « Fähigkeit 6: Empfehlen (in freigegebenen Std.: [P]) » (12 Fähigkeiten ; dessin prévu : Stufe einer Leiter)
-- élément E-0771 « Fähigkeit 10: Nachspielen und beweisen » (12 Fähigkeiten ; dessin prévu : Stufe einer Leiter)
-- élément E-0772 « Fähigkeit 11: Lernen (‚Noch zu wenig Verlauf‘) » (12 Fähigkeiten ; dessin prévu : Stufe einer Leiter)
-- élément E-0773 « Fähigkeit 12: Antworten und ausbilden » (12 Fähigkeiten ; dessin prévu : Stufe einer Leiter)
-- élément E-0774 « Zeitfenster Jetzt (Minute: Netz-Motor, Fakten, Kette des Tages) » (Zeit ; dessin prévu : Stufe auf dem Zeitschieber unter der Karte)
-- élément E-0776 « Zeitfenster Vorschau 1–365 T (Bedarfsprognose, Wochenprognose Kraftstoff) » (Zeit ; dessin prévu : Stufe auf dem Zeitschieber unter der Karte)
-- élément E-0780 « Zeitfenster Verlauf / Faden des Objekts (‚was war bekannt, von wem, wann‘) » (Zeit ; dessin prévu : Stufe auf dem Zeitschieber unter der Karte)
-- élément E-0781 « Zeitfenster Montag 05:40 → 05:52 (Übungswelt, Schritt für Schritt) » (Zeit ; dessin prévu : Stufe auf dem Zeitschieber unter der Karte)
-- élément E-0782 « Objekt LV-Position — hängt an g1 » (Objekte (Plan C) ; dessin prévu : Kleines gezähltes Piktogramm)
-- élément E-0784 « Objekt Person (gezählt, nie benannt) — hängt an b_person » (Objekte (Plan C) ; dessin prévu : Kleines gezähltes Piktogramm)
-- élément E-0786 « Objekt Unterkunft / Bett — hängt an b_unterkunft » (Objekte (Plan C) ; dessin prévu : Kleines gezähltes Piktogramm)
-- élément E-0787 « Objekt Material / Artikel — hängt an b_material » (Objekte (Plan C) ; dessin prévu : Kleines gezähltes Piktogramm)
-- élément E-0789 « Objekt Tankbeleg / Karte — hängt an b_kraftstoff » (Objekte (Plan C) ; dessin prévu : Kleines gezähltes Piktogramm)
-- élément E-0790 « Objekt Antrag — hängt an g2 » (Objekte (Plan C) ; dessin prévu : Kleines gezähltes Piktogramm)
-- élément E-0791 « Objekt Konto / Rechte — hängt an b_system » (Objekte (Plan C) ; dessin prévu : Kleines gezähltes Piktogramm)
-- élément E-0792 « Objekt Monat — hängt an g6 » (Objekte (Plan C) ; dessin prévu : Kleines gezähltes Piktogramm)
-- élément E-0794 « Rechte: bestehende Rechte + RLS ; GF alles, EL Planung, jede Abteilung ihren Teil ; Admin  » (Rechte ; dessin prévu : volles Licht)
-- interaction I-0367 « Klick auf ein Element → öffnet den Schirm, wo es lebt (und zurück) » (Ein Klick verbindet (Planspiel)) — bout(s) introuvable(s) : E-0751
 - scénario S-011 « Variante ohne Verwaltung » absent de ZS.SZENARIEN — suggestion : ZS.szenario({ titel: … })
 - scénario S-015 « Frist im Regler ändern (Nachweis-Vorwarnung 30 → 45 T) » absent de ZS.SZENARIEN — suggestion : ZS.szenario({ titel: … })
 - scénario S-017 « 2. Testfall: neue Baustelle + 2 Ausfälle + Panne + fehlendes Bett (nur lesen, oh » absent de ZS.SZENARIEN — suggestion : ZS.szenario({ titel: … })
@@ -815,6 +782,39 @@ Candidats : 165 · dessinés ici : 122 · déjà reliés par une autre couche (n
 - hiérarchie EB-06 « Portées der Fristen/Schalter » non lisible dans la ville
 - hiérarchie EB-07 « Autonomie: zwei Skalen übereinander » non lisible dans la ville
 - hiérarchie EB-08 « Teilstufen eines Glieds (Beispiel LN, Glied 5) » non lisible dans la ville
+- élément E-0745 « Planspiel = Reiter der Zwilling-Steuerung » (Planspiel-Rahmen ; dessin prévu : Rahmen des Bildes)
+- élément E-0747 « 3 Pläne eines Graphen: A ‚Die Stunde‘ (Kette + 8 Bedingungen + Regelkreis) · B ‚Die Organi » (Planspiel-Rahmen ; dessin prévu : 3 Ebenen übereinander)
+- élément E-0748 « Umschalter ‚Netz / Abhängigkeiten‘ » (Planspiel-Rahmen ; dessin prévu : gepunktet (Konzept, nicht programmiert))
+- élément E-0749 « Ansicht ‚Abläufe‘ (dasselbe Bild, gefiltert) » (Planspiel-Rahmen ; dessin prévu : gepunktet (Konzept, nicht programmiert))
+- élément E-0751 « Register ‚Element → Motor‘ (jedes Element liest seinen Motor) ; Bänke ‚nichts fehlt‘ / ‚ni » (Planspiel-Rahmen ; dessin prévu : gepunktet (Konzept, nicht programmiert))
+- élément E-0753 « Geteilte Ressourcen: eine Person einmal pro Tag gezählt (Korrekturen 1–3) » (Planspiel-Rahmen ; dessin prévu : volles Licht)
+- élément E-0754 « Telefon 390 / Büro 1440, hell und dunkel, Inter » (Planspiel-Rahmen ; dessin prévu : gepunktet (Konzept, nicht programmiert))
+- élément E-0755 « 5 Fragen auf jedem Punkt: Was ist vorgesehen? Was ist gemacht? Welche Belege? Was fehlt? W » (Planspiel-Rahmen ; dessin prévu : halb gefüllt)
+- élément E-0756 « Lebendes Baustellen-Dossier: Auftrag → Planung → Konstat → LN → Freigabe → Rechnung → Zahl » (Planspiel-Rahmen ; dessin prévu : halb gefüllt)
+- élément E-0757 « LN-Zustände (V): Entwurf, zu ergänzen, gesendet, zurück erhalten, unterschrieben, abgelehn » (Planspiel-Rahmen ; dessin prévu : halb gefüllt)
+- élément E-0758 « 3 Lesarten des Postfachs: Zu bearbeiten · Nach Zeitraum · Abdeckung ; Baustellen-Postfach  » (Planspiel-Rahmen ; dessin prévu : halb gefüllt)
+- élément E-0759 « Kompass je Rolle: Sakra, LN-Manager, Einsatzleitung, Verwaltung/Fuhrpark, Geschäftsführung » (Planspiel-Rahmen ; dessin prévu : halb gefüllt)
+- élément E-0760 « Nachweis-Paket (friert Baustelle + Zeitraum ein) » (Planspiel-Rahmen ; dessin prévu : volles Licht)
+- élément E-0761 « Regeln des lebenden Unternehmens: eine Autorität je Fakt ; Unwissen sichtbar ; Plan, Konst » (Planspiel-Rahmen ; dessin prévu : volles Licht)
+- élément E-0765 « Fähigkeit 4: Vorhersehen (sofort: [P]) » (12 Fähigkeiten ; dessin prévu : Stufe einer Leiter)
+- élément E-0767 « Fähigkeit 6: Empfehlen (in freigegebenen Std.: [P]) » (12 Fähigkeiten ; dessin prévu : Stufe einer Leiter)
+- élément E-0771 « Fähigkeit 10: Nachspielen und beweisen » (12 Fähigkeiten ; dessin prévu : Stufe einer Leiter)
+- élément E-0772 « Fähigkeit 11: Lernen (‚Noch zu wenig Verlauf‘) » (12 Fähigkeiten ; dessin prévu : Stufe einer Leiter)
+- élément E-0773 « Fähigkeit 12: Antworten und ausbilden » (12 Fähigkeiten ; dessin prévu : Stufe einer Leiter)
+- élément E-0774 « Zeitfenster Jetzt (Minute: Netz-Motor, Fakten, Kette des Tages) » (Zeit ; dessin prévu : Stufe auf dem Zeitschieber unter der Karte)
+- élément E-0776 « Zeitfenster Vorschau 1–365 T (Bedarfsprognose, Wochenprognose Kraftstoff) » (Zeit ; dessin prévu : Stufe auf dem Zeitschieber unter der Karte)
+- élément E-0780 « Zeitfenster Verlauf / Faden des Objekts (‚was war bekannt, von wem, wann‘) » (Zeit ; dessin prévu : Stufe auf dem Zeitschieber unter der Karte)
+- élément E-0781 « Zeitfenster Montag 05:40 → 05:52 (Übungswelt, Schritt für Schritt) » (Zeit ; dessin prévu : Stufe auf dem Zeitschieber unter der Karte)
+- élément E-0782 « Objekt LV-Position — hängt an g1 » (Objekte (Plan C) ; dessin prévu : Kleines gezähltes Piktogramm)
+- élément E-0784 « Objekt Person (gezählt, nie benannt) — hängt an b_person » (Objekte (Plan C) ; dessin prévu : Kleines gezähltes Piktogramm)
+- élément E-0786 « Objekt Unterkunft / Bett — hängt an b_unterkunft » (Objekte (Plan C) ; dessin prévu : Kleines gezähltes Piktogramm)
+- élément E-0787 « Objekt Material / Artikel — hängt an b_material » (Objekte (Plan C) ; dessin prévu : Kleines gezähltes Piktogramm)
+- élément E-0789 « Objekt Tankbeleg / Karte — hängt an b_kraftstoff » (Objekte (Plan C) ; dessin prévu : Kleines gezähltes Piktogramm)
+- élément E-0790 « Objekt Antrag — hängt an g2 » (Objekte (Plan C) ; dessin prévu : Kleines gezähltes Piktogramm)
+- élément E-0791 « Objekt Konto / Rechte — hängt an b_system » (Objekte (Plan C) ; dessin prévu : Kleines gezähltes Piktogramm)
+- élément E-0792 « Objekt Monat — hängt an g6 » (Objekte (Plan C) ; dessin prévu : Kleines gezähltes Piktogramm)
+- élément E-0794 « Rechte: bestehende Rechte + RLS ; GF alles, EL Planung, jede Abteilung ihren Teil ; Admin  » (Rechte ; dessin prévu : volles Licht)
+- interaction I-0367 « Klick auf ein Element → öffnet den Schirm, wo es lebt (und zurück) » (Ein Klick verbindet (Planspiel)) — bout(s) introuvable(s) : E-0751
 
 
 ### wechsel — 95 point(s)
