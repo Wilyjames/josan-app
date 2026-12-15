@@ -163,7 +163,8 @@ describe("⑧ l'hôte : lectures existantes → ville, lecteurs, droits, gestes"
     const gf = einstellenBauen({ profil: "chefin", quellen: {}, rechte });
     expect(gf.art("soll.gesamt")).toBe("geste"); expect(gf.darf("soll.gesamt")).toBe(true); expect(gf.darf("selbst.global")).toBe(true);
     expect(gf.art("soll.glied.6")).toBe("grau"); expect(gf.art("machbarkeit.irgendwas")).toBe("grau"); expect(gf.art("lohn.satz")).toBe("grau");
-    expect(gf.darf("soll.glied.6")).toBe(false); expect(eingabeAus("soll.glied.6", 95)).toBe(null);
+    expect(gf.darf("soll.glied.6")).toBe(false);
+    for (const k of ["frist.objektiv.vorschuss_2t", "profil.lohn.vertretung", "soll.glied.6"]) { expect(gf.art(k)).toBe("grau"); expect(gf.darf(k)).toBe(false); } expect(eingabeAus("soll.glied.6", 95)).toBe(null);
     const admin = einstellenBauen({ profil: "master", quellen: {}, rechte: { ...rechte, selbstDarf: false } });
     expect(admin.darf("soll.gesamt")).toBe(true); expect(admin.darf("selbst.global")).toBe(false);
     for (const p of ["einsatzleiter", "disponent", "projektmanager"]) expect(einstellenBauen({ profil: p, quellen: {}, rechte }).darf("soll.gesamt")).toBe(false);

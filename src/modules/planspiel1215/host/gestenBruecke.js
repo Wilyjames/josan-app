@@ -35,6 +35,9 @@ function probeQuellen(id, q) {
 }
 
 const ok = (r) => !!r && !r.fehler;
+// Décision REPRISE/Chefin du 15.12. : tout ce qui touche la paie reste GRIS ici (Soll Lohn, Frist vorschuss_2t, Vertretung et
+// Träger de la paie), même si l'app permet à la Leitung de les régler ailleurs.
+const LOHN_RE = /lohn|paie|vorschuss|soll\.glied\.6$/i;
 
 /**
  * Le pont donné à la ville (window.PL_APP.einstellen).
@@ -45,9 +48,9 @@ const ok = (r) => !!r && !r.fehler;
  */
 export function einstellenBauen({ profil, quellen = {}, rechte = {}, nachher = null, gesten = gesteVon, zuordnenFn = zuordnen } = {}) {
   const q = quellen || {};
-  const fuer = (k, v) => { const z = zuordnenFn(k); if (!z || z.grau) return null; const e = eingabeAus(k, v, q); if (!e) return null; const g = gesten(e.id); return g ? { g, e } : null; };
+  const fuer = (k, v) => { if (LOHN_RE.test(String(k || ""))) return null; const z = zuordnenFn(k); if (!z || z.grau) return null; const e = eingabeAus(k, v, q); if (!e) return null; const g = gesten(e.id); return g ? { g, e } : null; };
   return {
-    art(k) { const z = zuordnenFn(k); if (z && z.grau) return "grau"; return fuer(k, null) ? "geste" : null; },
+    art(k) { if (LOHN_RE.test(String(k || ""))) return "grau"; const z = zuordnenFn(k); if (z && z.grau) return "grau"; return fuer(k, null) ? "geste" : null; },
     darf(k) { const f = fuer(k, null); return !!f && f.g.darf(profil, rechte) === true; },
     probe(k, v) {
       const f = fuer(k, v); if (!f) return { ok: false, satz: "" };
