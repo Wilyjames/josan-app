@@ -12,7 +12,7 @@
 // ============================================================
 import { berlinTag } from "../../lib/dates.js";
 import { vorschlagText } from "./netzVorschlaege.js";
-import { hfTexteAn } from "../../lib/hotfixTexte1214.js";   // hotfix 14.12
+import { hfTexteAn } from "../../lib/hotfixTexte1214.js"; import { chiffresReglerAn, wartenEinspruch } from "../../lib/hotfixChiffresRegler1215.js";   // hotfix 14.12 ; REPRISE 15.12 hotfix:chiffres_regler_1215 (AUS : rien)
 
 const txt = (v) => (v == null ? "" : String(v).trim());
 const liste = (x) => (Array.isArray(x) ? x : []);
@@ -353,6 +353,6 @@ export function cockpitSicht({ laufend = [], vorschlaege = null, leitung = null,
   const gelesen = Object.freeze({ warten: !f.includes("vorschlaege") && !f.includes("leitung"), laufen: !f.includes("laufend") });
   return Object.freeze({ status, ...STATUS[status], warten, laufen, probleme, gelesen,
     zahlen: { erledigt: heuteErledigt({ laufend, leitung, heute }) + (ap ? ap.automatisch : automatikErledigt(automatik)), warten: warten.length, probleme: probleme.length },
-    ...(ap ? { autopilot: Object.freeze({ automatisch: ap.automatisch, einspruch: ap.einspruch, stunden: ap.stunden, warten: warten.length, probleme_automatisch: alleProbleme.length - probleme.length }) } : {}),   // Z1 AUTO-1214 (AUS : absent)
+    ...(ap ? { autopilot: Object.freeze({ automatisch: ap.automatisch, einspruch: ap.einspruch, stunden: ap.stunden, warten: warten.length, probleme_automatisch: alleProbleme.length - probleme.length, ...(chiffresReglerAn() ? { warten_einspruch: wartenEinspruch(warten) } : {}) }) } : {}),   // Z1 AUTO-1214 (AUS : absent)
     pauseZiel: pauseZiel(versionen), ...(automatikZahl(automatik, "laeuft") !== null ? { netzLaeuft: automatikZahl(automatik, "laeuft") } : {}) });
 }
