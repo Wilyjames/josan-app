@@ -96,7 +96,7 @@ const ketten = async () => (await eins("select public.netz_eskalation_ketten() r
 const mitVG = (k) => [...new Set(Object.entries(k).filter(([, kette]) => kette.some((e) => e.palier === "vertretung" || e.palier === "gf")).map(([s]) => s.split("#")[0]))].sort();
 
 beforeAll(async () => {
-  db = await weltAufbauen();
+  db = await weltAufbauen({ ohne: ["20261214120900_netz_wortliste_schnell.sql"] });   // REPRISE-L (15.12) : 120900 (lenteur, en prod depuis le 15.12 01:22Z) repose netz_eskalation_ketten APRÈS 201950 (seule l'empreinte A1b change) ; ce banc juge 201900 / 201950 contre leurs fichiers — le monde est sans elle (121100 exige ses corps : sans elle, rien posé) ; ajout de liste, assertions inchangées ; 120900 a son banc (netz-wortliste-schnell-1214-pglite)
   await netzVolumen(db);
   await q(`update public.netz_motor_einstellungen set werte = werte || '{"max_aktionen_pro_lauf": 500, "max_glocken_pro_lauf": 200, "max_glocken_pro_empfaenger_tag": 50}'::jsonb where id = 1`);
   FREI = (await q("select id from public.tagesbericht_ablaeufe where archiviert_am is null and id like 'ablauf\\___' order by id collate \"C\"")).map((x) => x.id);
