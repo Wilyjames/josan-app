@@ -95,7 +95,9 @@ const planCss = r("plan/plan.css");
 // Le fond de « body » de la page autonome ne s'applique pas dans l'app (la page de l'app garde le sien).
 const eigen = (c) => c.replace(/--tinte\b/g, "--pl-tinte");
 const ohneBody = (c) => c.replace(/(^|\n)\s*(html,\s*body|body)\s*\{[^}]*\}/g, "$1");
-const css = praefix(eigen(ohneBody(kopfStil)) + "\n" + eigen(planCss)) + praefix(rahmen(planCss)) + praefix(r("plan/plan-app.css"));
+// dans l'app, la ville prend LA police de la maison (design.schrift-einheitlich) : var(--jf) / var(--jf-mono), jamais une pile à la main
+const appSchrift = (c) => c.replace(/font-family:\s*var\(--f\)/g, "font-family:var(--jf)").replace(/font-family:\s*var\(--jf,inherit\)/g, "font-family:var(--jf)").replace(/font-family:\s*ui-monospace[^;}]*/g, "font-family:var(--jf-mono)");
+const css = appSchrift(praefix(eigen(ohneBody(kopfStil)) + "\n" + eigen(planCss)) + praefix(rahmen(planCss)) + praefix(r("plan/plan-app.css")));
 
 // ---------- 3. les scripts, dans l'ordre de la page ----------
 const schichten = fs.readdirSync(path.join(D, "stadt")).filter((f) => /^schicht-.*\.js$/.test(f) && f !== "schicht-essenz.js").sort();

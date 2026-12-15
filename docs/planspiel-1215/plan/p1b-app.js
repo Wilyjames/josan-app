@@ -102,7 +102,9 @@
     const kopf = dl([["Läuft gerade", S.laeuft ?? S.laufend ?? (L.length || null)], ...(S.vorgaenge != null ? [["Vorgänge insgesamt", S.vorgaenge]] : [])]);
     const zeilen = L.map((e) => `<div class="pl-z"><span>${esc(e.name || "Ablauf")}</span><em>${esc(e.fertig != null && e.gesamt != null ? `${e.fertig} von ${e.gesamt} Schritten` : NG)}</em></div>`).join("");
     const zu = E.filter((e) => e.art === "zusehen").slice(0, 30).map((e) => `<div class="pl-z${/^Lohn/.test(e.titel || "") ? " lohn" : ""}"><span>${esc(e.name || "")} · ${esc(e.titel || "")}</span><em>${esc(e.text || e.stand || "")}</em></div>`).join("");
-    return ["Was läuft?", "Aus der App", `${kopf}${zeilen ? `<h4 class="pl-h4">Läuft gerade</h4><div class="pl-liste">${zeilen}</div>` : leer("Gerade läuft nichts, oder es wurde nicht gelesen.")}${zu ? `<h4 class="pl-h4">Zusehen</h4><div class="pl-liste">${zu}</div>` : ""}${quelleZeile(r)}`];
+    const G = A.lesen && A.lesen.geschichten, gm = G ? (G.eintraege || []).filter((g) => g.fuerMich).slice(0, 12) : [];
+    const gesch = G ? `<h4 class="pl-h4">Geschichten, die zu dir führen</h4>${gm.length ? liste(gm.map((g) => ({ text: g.titel, extra: g.ausloeser && g.ausloeser.text }))) : leer("Keine Geschichte führt heute zu dir, oder es wurde nicht gelesen.")}` : "";
+    return ["Was läuft?", "Aus der App", `${gesch}${kopf}${zeilen ? `<h4 class="pl-h4">Läuft gerade</h4><div class="pl-liste">${zeilen}</div>` : leer("Gerade läuft nichts, oder es wurde nicht gelesen.")}${zu ? `<h4 class="pl-h4">Zusehen</h4><div class="pl-liste">${zu}</div>` : ""}${quelleZeile(r)}`];
   }
   function platz() {
     const A = APP(), r = A && A.lesen && A.lesen.laeuft, a = A && A.lesen && A.lesen.ablaeufe;
