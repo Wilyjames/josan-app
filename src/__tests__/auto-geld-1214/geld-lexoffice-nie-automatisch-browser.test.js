@@ -1,9 +1,9 @@
 // ============================================================
 //  AUTO-GELD (14.12.2026, INCIDENT 21:49Z) — l'écran Kraftstoff › Lexoffice dans Chromium, après 20261214160200 :
-//  la carte du Geld-Autopilot dit « Bereit zum Senden — bitte prüfen », sans heure automatique ni Einspruch ; « Vor dem
-//  Senden prüfen » ouvre LA FEUILLE de ce Beleg (clé hotfix:lexoffice_vorschau_1214), AUCUNE rpc d'envoi au clic.
-//  Scène du banc hotfix-lexoffice-vorschau-1214 (?geld=1 ; ?geldalt=1 = la réponse d'avant, pour la capture « vorher »).
-//  BANC_BILDER=<dossier> : captures 390 / 1440, clair / sombre (vorher, carte, feuille ouverte depuis la carte). DONNÉES INVENTÉES.
+//  la carte du Geld-Autopilot n'est plus qu'UNE ligne discrète (la règle), fond clair de l'onglet (jamais bleu nuit), sans
+//  compteurs, liste ni bouton ; la liste « Bereit zum Senden » de l'onglet reste en dessous. Aucune rpc d'envoi à l'affichage.
+//  Scène du banc hotfix-lexoffice-vorschau-1214 (?geld=1). BANC_BILDER=<dossier> : captures 390 / 1440, clair / sombre
+//  (« nachher »). DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { createServer } from "vite";
@@ -52,33 +52,34 @@ const oeffnen = async ({ breite = 1440, dunkel = false, alt = false } = {}) => {
   return { page, ctx, fehler };
 };
 const karte = (page) => page.locator("[data-anker='kraftstoff.geld-autopilot']");
-const blatt = (page) => page.locator("[data-anker='kraftstoff.lexoffice-vorschau']");
-const bild = async (page, name, el = null) => { if (!BILDER) return; fs.mkdirSync(BILDER, { recursive: true });
-  if (el) { await el.scrollIntoViewIfNeeded(); } await page.screenshot({ path: path.join(BILDER, name) }); };
+// Recadré sur l'onglet Lexoffice seul (du titre au groupe « Bereit zum Senden ») : l'en-tête du module de la scène n'est pas celui de l'app.
+const bild = async (page, name) => { if (!BILDER) return; fs.mkdirSync(BILDER, { recursive: true });
+  const tab = page.locator("[data-kf-lx='1212']"); await tab.scrollIntoViewIfNeeded();
+  const b = await tab.boundingBox(); const sy = await page.evaluate(() => window.scrollY);
+  await page.screenshot({ path: path.join(BILDER, name), fullPage: true, clip: { x: b.x, y: b.y + sy, width: b.width, height: Math.min(b.height, page.viewportSize().width < 600 ? 1100 : 760) } }); };
 
+const REGEL = "Tankbelege gehen nie automatisch an Lexoffice — jeden Beleg prüfen und selbst freigeben.";
 describe("INCIDENT 14.12 · Lexoffice jamais automatique · Chromium", () => {
   for (const breite of [1440, 390]) {
     for (const dunkel of [false, true]) {
       const tag = `${breite}-${dunkel ? "dunkel" : "hell"}`;
-      it(`${tag} : « Bereit zum Senden — bitte prüfen » ; « Vor dem Senden prüfen » ouvre la feuille, aucune rpc d'envoi`, async () => {
+      it(`${tag} : une ligne discrète (la règle), fond clair de l'onglet, la liste « Bereit zum Senden » dessous, aucune rpc d'envoi`, async () => {
         if (grund) throw new Error("Chromium/Vite : " + grund);
-        const vor = await oeffnen({ breite, dunkel, alt: true });
-        await expect(karte(vor.page).innerText()).resolves.toMatch(/Läuft bald automatisch/);
-        await bild(vor.page, `vorher-${tag}-karte.png`, karte(vor.page));
-        await vor.ctx.close();
         const { page, ctx, fehler } = await oeffnen({ breite, dunkel });
-        const t = await karte(page).innerText();
-        expect(t).toMatch(/Bereit zum Senden — bitte prüfen/);
-        expect(t).not.toMatch(/Läuft bald automatisch|Automatische Freigabe|Einspruch/);
-        expect(t).toMatch(/nie automatisch an Lexoffice/);
-        await bild(page, `nachher-${tag}-karte.png`, karte(page));
-        const knopf = karte(page).locator("[data-anker='kraftstoff.geld-autopilot-pruefen']").first();
-        await knopf.click();
-        await blatt(page).waitFor({ timeout: 15000 });
-        await expect(blatt(page).innerText()).resolves.toMatch(/Vor dem Senden prüfen/);
+        expect((await karte(page).innerText()).trim()).toBe(REGEL);
+        expect(await karte(page).locator("button, ul, li").count()).toBe(0);
+        const farben = await page.evaluate(() => {
+          const k = document.querySelector("[data-anker='kraftstoff.geld-autopilot']");
+          const kopf = document.querySelector("[data-kf-lx='1212'] .kflx-fach-kopf");
+          return { k: getComputedStyle(k).backgroundColor, kopf: kopf && getComputedStyle(kopf).backgroundColor, h: k.getBoundingClientRect().height };
+        });
+        expect(farben.k).not.toBe("rgb(20, 33, 61)");
+        expect(farben.k, "le même papier que l'en-tête de groupe").toBe(farben.kopf);
+        expect(farben.h).toBeLessThan(breite < 600 ? 90 : 50);
+        await expect(page.locator("[data-kf-lx='1212']").innerText()).resolves.toMatch(/Bereit zum Senden/);
+        await bild(page, `nachher-${tag}-tab.png`);
         const rpc = await page.evaluate(() => window.__rpc.map((r) => r.name));
-        expect(rpc.filter((n) => /freigeben|senden/.test(n)), "rien n'est envoyé au clic").toEqual([]);
-        await bild(page, `nachher-${tag}-blatt.png`);
+        expect(rpc.filter((n) => /freigeben|senden/.test(n)), "rien n'est envoyé").toEqual([]);
         expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
         expect(fehler).toEqual([]);
         await ctx.close();

@@ -173,25 +173,3 @@ export async function lexofficeKategorienLaden() {
     return data.filter((k) => (Date.parse(k.gelesen_am) || 0) >= neu - 3600000).map((k) => ({ id: k.id, name: k.name, gruppe: k.gruppe || null }));
   } catch { return []; }
 }
-
-// ---- AUTO-GELD (14.12, incident 21:49Z, 20261214160200) : « Vor dem Senden prüfen » depuis la carte du Geld-Autopilot ----
-//  La carte ne libère rien : elle demande à la ligne Lexoffice du Beleg d'ouvrir SA feuille (le geste humain d'aujourd'hui).
-export const LEXOFFICE_PRUEFEN_EREIGNIS = "josan:lexoffice-pruefen";
-/** La carte : « ouvre la feuille de ce Beleg » (sans DOM : rien). */
-export function lexofficePruefenBitten({ belegId, teilId = null } = {}) {
-  if (typeof window === "undefined" || belegId == null) return false;
-  window.dispatchEvent(new CustomEvent(LEXOFFICE_PRUEFEN_EREIGNIS, { detail: { belegId: String(belegId), teilId: teilId || null } }));
-  return true;
-}
-/** La ligne Lexoffice d'un Beleg écoute ; `oeffnen(i)` = son geste « An Lexoffice freigeben » (la feuille, clé AN). */
-export function lexofficePruefenHoeren(belegId, zeilen, oeffnen) {
-  if (typeof window === "undefined" || belegId == null || !Array.isArray(zeilen)) return undefined;
-  const f = (e) => {
-    const d = (e && e.detail) || {};
-    if (String(d.belegId) !== String(belegId)) return;
-    const i = zeilen.findIndex((z) => z && z.status === "wartet_freigabe" && (d.teilId == null || (z.teil_id || null) === d.teilId));
-    if (i >= 0) oeffnen(i);
-  };
-  window.addEventListener(LEXOFFICE_PRUEFEN_EREIGNIS, f);
-  return () => window.removeEventListener(LEXOFFICE_PRUEFEN_EREIGNIS, f);
-}

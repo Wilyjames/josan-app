@@ -1,64 +1,51 @@
 // ============================================================
-//  AUTO-GELD (14.12.2026, INCIDENT 21:49Z) — l'écran Kraftstoff après 20261214160200 : plus de « Läuft bald automatisch »,
-//  plus d'« Automatische Freigabe: … », plus d'« Einspruch » pour Lexoffice ; « Bereit zum Senden — bitte prüfen » et le
-//  bouton « Vor dem Senden prüfen », qui demande à la ligne Lexoffice du Beleg d'ouvrir SA feuille (rien n'est libéré ici).
-//  Rouge avant (ni le drapeau, ni le bouton, ni l'écoute n'existent à 7d2fdad49a), vert après.
+//  AUTO-GELD (14.12.2026, INCIDENT 21:49Z) — l'écran Kraftstoff après 20261214160200 : la carte du Geld-Autopilot n'est plus
+//  qu'UNE ligne discrète (icône info + la règle), au style clair de l'onglet Lexoffice : ni compteurs, ni seconde liste, ni
+//  bouton, ni « Läuft bald automatisch », ni « Automatische Freigabe », ni « Einspruch ». Plus de bleu nuit dans la feuille.
+//  La liste « Bereit zum Senden » de l'onglet (lexofficeTab1212) reste la seule liste. Rouge avant, vert après.
 // ============================================================
-import { describe, it, expect, vi, afterEach } from "vitest";
+import { describe, it, expect } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import fs from "node:fs";
 import { geldAutopilotKarte } from "../../modules/kraftstoff/geldAutopilot1214.js";
 import { GeldAutopilotAnsicht } from "../../modules/kraftstoff/components/GeldAutopilotKarte.jsx";
-import { lexofficePruefenBitten, lexofficePruefenHoeren, LEXOFFICE_PRUEFEN_EREIGNIS } from "../../modules/kraftstoff/lexofficeVorschau1214.js";
 
-const ANTWORT = { an: true, allein: false, lexoffice_nie_automatisch: true, frist_stunden: 72, heute_automatisch: 0, wartet_auf_dich: 0, demnaechst: 2,
+const REGEL = "Tankbelege gehen nie automatisch an Lexoffice — jeden Beleg prüfen und selbst freigeben.";
+const ANTWORT = { an: true, allein: false, lexoffice_nie_automatisch: true, frist_stunden: 72, heute_automatisch: 3, wartet_auf_dich: 1, demnaechst: 2,
   liste: [{ beleg_id: "bl-1", teil_id: null, voucher_nummer: "TB-0a1b2c3d4e", beleg_datum: "2026-11-12", freigabe_um: null, einspruch: false },
     { beleg_id: "bl-2", teil_id: "t2", voucher_nummer: "TB-0f1e2d3c4b", beleg_datum: "2026-11-15", freigabe_um: null, einspruch: false }] };
-const echtesFenster = globalThis.window;
-afterEach(() => { if (echtesFenster === undefined) delete globalThis.window; else globalThis.window = echtesFenster; });
+const lesen = (rel) => fs.readFileSync(new URL(rel, import.meta.url), "utf8");
 
-describe("la carte : jamais automatique pour Lexoffice", () => {
-  it("le serveur dit lexoffice_nie_automatisch → « Bereit zum Senden — bitte prüfen », bouton de la feuille, ni heure ni Einspruch", () => {
+describe("la carte : jamais automatique pour Lexoffice, une seule ligne discrète", () => {
+  it("le serveur dit lexoffice_nie_automatisch → une ligne : icône info + la règle, rien d'autre", () => {
     const k = geldAutopilotKarte(ANTWORT);
-    expect(k).toMatchObject({ allein: false, nieAutomatisch: true, demnaechst: 2 });
-    expect(k.satz).toBe("Tankbelege gehen nie automatisch an Lexoffice: jeden Beleg vor dem Senden prüfen und selbst senden.");
-    const html = renderToStaticMarkup(<GeldAutopilotAnsicht k={k} onEinspruch={() => {}} onPruefen={() => {}} />);
-    expect(html).toContain("Bereit zum Senden — bitte prüfen");
-    expect((html.match(/>Vor dem Senden prüfen<\/button>/g) || []).length).toBe(2);
-    expect(html).toContain('data-anker="kraftstoff.geld-autopilot-pruefen"');
+    expect(k).toMatchObject({ allein: false, nieAutomatisch: true });
+    expect(k.satz).toBe(REGEL);
+    const html = renderToStaticMarkup(<GeldAutopilotAnsicht k={k} onEinspruch={() => {}} />);
+    expect(html.startsWith('<p class="geld-auto geld-auto-regel" data-geld-auto="1214" data-anker="kraftstoff.geld-autopilot" role="note">')).toBe(true);
+    expect(html).toContain(`<span>${REGEL}</span></p>`);
+    expect((html.match(/<svg/g) || []).length).toBe(1);
+    expect(html).not.toMatch(/<ul|<li|<button|geld-auto-zahl/);
+    expect(html).not.toMatch(/Heute automatisch erledigt|Wartet auf dich|Bereit zum Senden|Vor dem Senden prüfen|TB-0a1b2c3d4e/);
     expect(html).not.toMatch(/Läuft bald automatisch|Automatische Freigabe|Einspruch|automatisch an Lexoffice, wenn/);
   });
-  it("même si un vieux serveur disait encore « allein », le drapeau l'emporte : rien d'automatique à l'écran", () => {
+  it("même si un vieux serveur disait encore « allein », le drapeau l'emporte : la même ligne", () => {
     const k = geldAutopilotKarte({ ...ANTWORT, allein: true });
     expect(k.allein).toBe(false);
-    const html = renderToStaticMarkup(<GeldAutopilotAnsicht k={k} onEinspruch={() => {}} onPruefen={() => {}} />);
+    const html = renderToStaticMarkup(<GeldAutopilotAnsicht k={k} onEinspruch={() => {}} />);
+    expect(html).toContain(REGEL);
     expect(html).not.toMatch(/Automatische Freigabe|>Einspruch</);
   });
-  it("« Vor dem Senden prüfen » : la ligne Lexoffice du Beleg (et de l'unité) ouvre sa feuille ; une autre ligne ne bouge pas", () => {
-    globalThis.window = new EventTarget();
-    const z1 = [{ status: "gesendet" }, { status: "wartet_freigabe", teil_id: null }];
-    const z2 = [{ status: "wartet_freigabe", teil_id: "t1" }, { status: "wartet_freigabe", teil_id: "t2" }];
-    const a = vi.fn(), b = vi.fn();
-    const weg1 = lexofficePruefenHoeren("bl-1", z1, a), weg2 = lexofficePruefenHoeren("bl-2", z2, b);
-    expect(lexofficePruefenBitten({ belegId: "bl-2", teilId: "t2" })).toBe(true);
-    expect(b).toHaveBeenCalledWith(1); expect(a).not.toHaveBeenCalled();
-    lexofficePruefenBitten({ belegId: "bl-1" });
-    expect(a).toHaveBeenCalledWith(1);
-    weg1(); weg2();
-    lexofficePruefenBitten({ belegId: "bl-1" });
-    expect(a).toHaveBeenCalledTimes(1);
-    expect(LEXOFFICE_PRUEFEN_EREIGNIS).toBe("josan:lexoffice-pruefen");
+  it("feuille : plus aucun bleu nuit ni doré en fond ; papier crème et encre de l'onglet, filets 1px", () => {
+    const css = lesen("../../modules/kraftstoff/geld-autopilot-1214.css");
+    expect(css).not.toMatch(/--nacht|#14213d|--creme|--gold|#c9a227/i);
+    expect(css).toContain("background: var(--lx-papier, var(--grund, #faf8f3));");
+    expect(css).toContain("color: var(--lx-tinte, var(--tinte, #1c2027));");
+    expect(css.match(/\b\d+px\b/g).every((x) => x === "1px")).toBe(true);
+    expect(css).not.toMatch(/#000\b/);
   });
-  it("sans DOM (rendu serveur) : rien", () => {
-    delete globalThis.window;
-    expect(lexofficePruefenBitten({ belegId: "bl-1" })).toBe(false);
-    expect(lexofficePruefenHoeren("bl-1", [], () => {})).toBeUndefined();
-  });
-  it("branché : la ligne Lexoffice écoute avec SON geste (la feuille sous la clé, le formulaire d'hier sinon) ; la carte appelle la demande", () => {
-    const st = fs.readFileSync(new URL("../../modules/kraftstoff/components/LexofficeStatus.jsx", import.meta.url), "utf8");
-    expect(st).toContain("useEffect(() => lexofficePruefenHoeren(belegId, zeilen, (i) => oeffnenRoh(i)), [belegId, zeilen]);");
-    const ka = fs.readFileSync(new URL("../../modules/kraftstoff/components/GeldAutopilotKarte.jsx", import.meta.url), "utf8");
-    expect(ka).toContain("onPruefen={(z) => pruefen({ belegId: z.belegId, teilId: z.teilId })}");
-    expect(ka).toContain('import { lexofficePruefenBitten } from "../lexofficeVorschau1214.js";');
+  it("rien n'est rebranché ailleurs : la carte n'ouvre plus de feuille, la ligne Lexoffice est celle d'hier", () => {
+    expect(lesen("../../modules/kraftstoff/components/GeldAutopilotKarte.jsx")).not.toMatch(/lexofficePruefen|onPruefen/);
+    expect(lesen("../../modules/kraftstoff/components/LexofficeStatus.jsx")).not.toMatch(/lexofficePruefen/);
   });
 });

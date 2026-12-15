@@ -45,7 +45,7 @@ export function geldAutopilotKarte(r) {
     demnaechst: zahl(r.demnaechst),
     liste,
     satz: nie
-      ? "Tankbelege gehen nie automatisch an Lexoffice: jeden Beleg vor dem Senden prüfen und selbst senden."
+      ? "Tankbelege gehen nie automatisch an Lexoffice — jeden Beleg prüfen und selbst freigeben."
       : allein
       ? `Tankbelege gehen nach Ankündigung in ${frist} automatisch an Lexoffice, wenn niemand Einspruch erhebt.`
       : "Tankbelege warten auf deine Freigabe an Lexoffice — automatisch erst ab Selbstständigkeit 4.",
