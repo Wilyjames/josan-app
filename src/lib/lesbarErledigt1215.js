@@ -43,3 +43,46 @@ export function maLageGelesen(lage) {
   const hz = lage && Array.isArray(lage.horizonte) ? lage.horizonte : [];
   return hz.length > 0 && hz.every((h) => h && h.kompass && h.kompass.gelesen && h.nachweise && h.nachweise.gelesen);
 }
+
+// ------------------------------------------------------------
+//  Correction 11, ce qui manquait à c42684a020 (REPRISE, train 15.12) — même clé hotfix:lesbar_1215 ; AUS : rien ne change.
+//  R26 · Mein Zwilling (Fokus) : « Alles erledigt » seulement si la liste commune le permet. `gemeinsam` :
+//    null = pas de liste commune ici (clés zwilling:concept_reste_1213 / zwilling:ein_zustand_1213 éteintes) → le texte d'hier ;
+//    undefined = la liste n'est pas encore lue → on ne dit que l'état personnel ;
+//    un nombre = les points ouverts de la liste (les mêmes que « Auch in deiner Liste ») ; 0 → « Alles erledigt » reste vrai.
+//  R53 · Team-Cockpit : les « offene Tage » comptent aussi le jour en cours, pas encore dû → on dit combien sont déjà fällig ;
+//    et les Stunden ne viennent que des jours avec Bericht → on dit que les jours offen n'y sont pas.
+// ------------------------------------------------------------
+export const MZ_EIGEN_TITEL = "Heute keine eigenen Schritte oder Aufträge offen";
+const mzEigen = (gemeinsam) => lesbarAn() && gemeinsam !== null && gemeinsam !== 0;
+/** Le titre de l'état calme de Mein Zwilling (Fokus). AUS, sans liste commune, ou liste vide : `titel` tel quel. */
+export const mzRuheTitel = (titel, gemeinsam) => (mzEigen(gemeinsam) ? MZ_EIGEN_TITEL : titel);
+/** La phrase sous ce titre. AUS, sans liste commune, ou liste vide : `satz` tel quel. */
+export function mzRuheSatz(satz, gemeinsam) {
+  if (!mzEigen(gemeinsam)) return satz;
+  if (typeof gemeinsam === "number" && gemeinsam > 0) return `Für deine Funktionen ist heute nichts offen. In der gemeinsamen Liste ${gemeinsam === 1 ? "steht noch 1\u00a0Punkt" : `stehen noch ${gemeinsam.toLocaleString("de-DE")}\u00a0Punkte`}.`;
+  return "Für deine Funktionen ist heute nichts offen. Die gemeinsame Liste ist noch nicht gelesen.";
+}
+
+/** Team-Cockpit (cockpitDaten) : les offene Tage, séparés en déjà fällig (jours passés) et d'aujourd'hui (le jour court encore). */
+export function teamOffenTeile(d) {
+  const heute = d && d.heute;
+  let heuteOffen = 0;
+  for (const p of (d && Array.isArray(d.personen) ? d.personen : [])) {
+    if (p && p.k && Array.isArray(p.k.offeneTage) && p.k.offeneTage.includes(heute)) heuteOffen += 1;
+  }
+  const offen = Math.max(0, Number(d && d.gesamt && d.gesamt.offen) || 0);
+  return { offen, heute: Math.min(heuteOffen, offen), faellig: Math.max(0, offen - heuteOffen) };
+}
+const zahlDe = (n) => Number(n).toLocaleString("de-DE");
+/** Le complément d'une tuile du Team-Cockpit (« offen », « stunden ») ; "" clé AUS, autre tuile, ou rien d'ouvert. */
+export function teamLesbarZusatz(key, d) {
+  if (!lesbarAn()) return "";
+  const t = teamOffenTeile(d);
+  if (!t.offen) return "";
+  if (key === "offen") return t.heute ? ` · davon ${zahlDe(t.faellig)} fällig, ${zahlDe(t.heute)} heute noch möglich` : " · alle fällig";
+  if (key === "stunden") return ` · ohne die ${zahlDe(t.offen)}\u00a0offenen Tage`;
+  return "";
+}
+/** Abonnement vide (clé AUS : l'écran ne s'abonne à rien de plus qu'hier). */
+export const ohneAbo = () => () => {};

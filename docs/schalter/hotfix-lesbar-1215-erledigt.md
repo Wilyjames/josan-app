@@ -33,3 +33,29 @@ Fichiers : `src/lib/lesbarErledigt1215.js` (neuf : la clé, les mots, les gardes
 `maTeamB1/teamLeser.js`, `maTeamB1/heldImmer.js`. Rien dans App.jsx ni AssistentFrage.jsx.
 Bancs : `src/__tests__/hotfix-lesbar-1215/` (UTC et Europe/Berlin), rouges sur la base, verts après. Données inventées.
 Aucune donnée de paie lue, aucun montant.
+
+## Complément du train REPRISE (15.12) — correction 11 en entier (R26, R53)
+
+c42684a020 couvrait « jamais tout est fait quand une source n'est pas lue ». Il manquait deux morceaux de la correction 11,
+ajoutés sous la même clé (AUS : l'écran d'hier à l'octet) :
+- **Mein Zwilling (Fokus)**, R26 : « Alles erledigt » seulement si la liste commune le permet. Avec des points dans la liste
+  commune (les mêmes que « Auch in deiner Liste ») : « Heute keine eigenen Schritte oder Aufträge offen » et « Für deine
+  Funktionen ist heute nichts offen. In der gemeinsamen Liste stehen noch N Punkte. » ; liste pas encore lue : « … Die
+  gemeinsame Liste ist noch nicht gelesen. » ; liste lue et vide, ou pas de liste commune (clés `zwilling:concept_reste_1213`
+  / `zwilling:ein_zustand_1213` éteintes) : « Alles erledigt » comme hier.
+- **Team-Cockpit** (Tagesberichte › Cockpit, design et d'hier), R53 : les offene Tage comptent aussi le jour en cours, pas
+  encore dû → sous la tuile : « davon 6 fällig, 2 heute noch möglich » (période passée : « alle fällig ») ; sous les
+  Gesamtstunden : « ohne die 8 offenen Tage » (les heures ne viennent que des jours avec Bericht). Les chiffres d'hier
+  (quote, offen, Soll) ne bougent pas : on dit seulement ce qu'ils contiennent.
+
+- **Mein Zwilling MA** (relu sur la capture AUTO-KOMM 1a9ca27057) : clé AN, un domaine pas lu, les tuiles « Liegt bei dir » /
+  « Liegt beim Büro » montraient « 0 · noch nicht alles gelesen » — un faux 0. Désormais « nicht gemessen · noch nicht alles
+  gelesen » ; tout lu : le compte, 0 compris, comme avant.
+
+Fichiers : `src/lib/lesbarErledigt1215.js` (mzRuheTitel, mzRuheSatz, teamOffenTeile, teamLesbarZusatz, ohneAbo) ; lignes
+COMPLÉTÉES : `tagesbericht/components/MeinZwillingFokus.jsx`, `tagesbericht/components/TeamCockpit.jsx`,
+`zwillingRegler/premium/MaZwillingPremium.jsx` (l. 87-88).
+Banc : `src/__tests__/hotfix-lesbar-1215/erledigt-korrektur11.test.jsx` (rouge sur 2cfbe7e8a3, vert après, UTC et Berlin).
+Retour arrière : clé absente ou ≠ "an".
+Reste hors de ces fichiers : l'en-tête « Digitaler Zwilling » (`zwilling:digzw_premium_1213`, tagesbericht/digzwLage.js)
+dit encore « N Tage offen im Zeitraum » sans séparer les jours déjà fällig.

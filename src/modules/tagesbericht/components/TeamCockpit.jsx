@@ -21,7 +21,7 @@ import { heuteIso, MONATE } from "../../../lib/dates.js";
 import { STATUS_OHNE_BERICHT, STATUS_ERFASST_OHNE_TEXT, STATUS } from "../konstanten.js";
 import { teamKennzahlen, sollTage, stundenText } from "../logic.js";
 import { useTeam } from "../hooks.js";
-import { tagesberichtDesignAn } from "../schalter.js";
+import { tagesberichtDesignAn } from "../schalter.js"; import { teamLesbarZusatz } from "../../../lib/lesbarErledigt1215.js";
 import KachelReihe from "./KachelReihe.jsx";
 import PersonenKarten from "./PersonenKarten.jsx";
 import MonatsMatrix, { quoteText, zahlText } from "./MonatsMatrix.jsx";
@@ -289,8 +289,8 @@ const anteil = (q) => (q === null || q === undefined || !Number.isFinite(Number(
 /** La sous-ligne d'un chiffre clé : seulement des valeurs déjà calculées (aucune donnée neuve). */
 const HAUPT_UNTER = {
   quote: (d) => zahlText(d.gesamt.erfasst) + " " + tt("von") + " " + zahlText(d.gesamt.soll) + " " + tt("Soll-Tagen"),
-  offen: () => tt("fehlende Einträge bis heute"),
-  stunden: (d) => tt("an") + " " + zahlText(d.gesamt.tageMitZeit) + " " + tt("Tagen mit Zeit"),
+  offen: (d) => tt("fehlende Einträge bis heute") + teamLesbarZusatz("offen", d),
+  stunden: (d) => tt("an") + " " + zahlText(d.gesamt.tageMitZeit) + " " + tt("Tagen mit Zeit") + teamLesbarZusatz("stunden", d),
   schnitt: () => tt("je Tag mit Zeit"),
 };
 
@@ -357,7 +357,7 @@ function TeamCockpitDesign({ daten: d, filter, onFilter, onPersonOeffnen, onMona
 export function TeamCockpitAnsicht({ daten, filter = null, onFilter, onPersonOeffnen, onMonatOeffnen }) {
   if (designAn()) return <TeamCockpitDesign daten={daten} filter={filter} onFilter={onFilter} onPersonOeffnen={onPersonOeffnen} onMonatOeffnen={onMonatOeffnen} />;
   const d = daten;
-  const kacheln = KACHELN.map((k) => ({ key: k.key, label: tt(k.label), wert: k.team(d), hinweis: k.hinweis ? k.hinweis(d) : "" }));
+  const kacheln = KACHELN.map((k) => ({ key: k.key, label: tt(k.label), wert: k.team(d), hinweis: k.hinweis ? k.hinweis(d) : teamLesbarZusatz(k.key, d).replace(/^ · /, "") }));
   const bezug = d.monate[d.bezugIdx];
   const karten = d.personen.map((p) => ({
     profil_id: p.profil_id, name: p.name, farbe: p.farbe, funktionen: p.funktionen,
