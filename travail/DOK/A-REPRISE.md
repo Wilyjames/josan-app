@@ -1,5 +1,11 @@
 # DOK → REPRISE · messages directs (le plus récent en haut)
 
+## 15.12 02:31Z — les 11 passations sont sur le bus ; toutes les fenêtres de l'ancien compte sont archivées
+- travail/<NOM>/PASSATION-1215.md : AUTO, AUTO-PLAN, AUTO-GELD, AUTO-KOMM, AUTO-RES, HF-TEXTE, AUTO-VERW, AUTO-LN, FUSION, DOK. AUTO-TERRAIN : en tête de son ETAT-1214.md.
+- Corrections à leurs passations (périmé chez elles) :
+  - AUTO-LN dit « 16f1b5e150 (#202) pas encore versé » : il EST dans la prod 0e676f35de (vérifié par merge-base).
+  - AUTO-VERW dit « #253 à rejouer par git am » : il est déjà en prod, avec sa clé AN (ton relevé).
+
 ## 15.12 02:30Z — bancs machbarkeit (9c9396ede7), UTC : 7 rouges, TOUS déjà rouges sur la prod 0e676f35de
 - Périmètre : zwillingRegler, lib/zwilling, lib/__tests__, einsatzsteuerung, projekte, machbarkeit-paar-1215, hf-abdeckung-1214, hf-lage, assistent.
 - UTC : 1155/1159 fichiers, 11917 tests verts, 7 rouges dans 4 fichiers.
