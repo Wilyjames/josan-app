@@ -13,7 +13,7 @@
 //  AUCUN montant de paie : la colonne Lohn n'est jamais lue seule ni montrée ; une position de catégorie Lohn est
 //  écartée des listes de coûts.
 // ============================================================
-import { kostenPositionLabel } from "../../statistik/logic.js";
+import { kostenPositionLabel } from "../../statistik/logic.js"; import { wirtschaftBefund1215, defizitBefund1215 } from "../../../lib/hotfixChiffresRessourcen1215.js";
 
 export const PROGNOSE_TAGE = 56;
 const LOHN = /lohn|gehalt|paie/i;
@@ -202,7 +202,7 @@ export function wirtschaftBefund({ zeilen = [], einsaetze = [], heute = "", von 
     };
   });
   const relevant = rows.filter((r) => r.ton !== "ok" || Number(r.tag) > 0);
-  return {
+  return wirtschaftBefund1215({
     titel: minus ? `${minus} Baustelle${minus === 1 ? "" : "n"} laut Prognose im Minus` : `Prognose der nächsten 8 Wochen: ${eur0(progGewinn)} Gewinn`,
     ruhig: !rows.length,
     ruhigText: "Keine Baustelle mit Aktivität im gewählten Zeitraum",
@@ -214,7 +214,7 @@ export function wirtschaftBefund({ zeilen = [], einsaetze = [], heute = "", von 
     ],
     zeilen: sortiert(relevant.length ? relevant : rows),
     listeLabel: "Baustellen nach Prognose",
-  };
+  }, (Array.isArray(zeilen) ? zeilen : []).filter((z) => z && z.baustelle && z.baustelle !== "—" && zahl(z.erloes) > 0).length, rows.length);
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -261,7 +261,7 @@ export function defizitBefund({ zeilen = [] } = {}) {
       was: "Lohn nicht hinterlegt", grund: "Ursache offen: ohne Lohn lässt sich ein Defizit nicht bewerten",
       warum: ["Für diese Baustelle ist kein Lohn hinterlegt — Gewinn und Marge wären zu hoch."], ton: "info" })),
   ];
-  return {
+  return defizitBefund1215({
     titel: defizite.length ? `${defizite.length} Baustelle${defizite.length === 1 ? "" : "n"} im Minus — mit Ursache in der Kette` : ohneErloes.length ? `Kein Defizit — ${ohneErloes.length} Baustelle${ohneErloes.length === 1 ? "" : "n"} ohne Erlös` : "Keine Baustelle im Minus",
     ruhig: !zeilenRoh.length,
     ruhigText: "Keine Baustelle im Minus im gewählten Zeitraum",
@@ -274,5 +274,5 @@ export function defizitBefund({ zeilen = [] } = {}) {
     ],
     zeilen: sortiert(zeilenRoh),
     listeLabel: "Defizite mit Ursache",
-  };
+  }, alle.filter((z) => zahl(z.erloes) > 0).length, ohneErloes.length);
 }

@@ -18,7 +18,7 @@
 //  Aucun montant, aucune donnée de santé ; les destinataires d'une relance restent ceux du geste existant (anmahnen).
 // ============================================================
 
-const TAG = 86400000;
+import { lnSchonDa1215 } from "../../../lib/hotfixChiffresRessourcen1215.js"; const TAG = 86400000;   // hotfix:chiffres_ressourcen_1215 R8
 const MIN_PROBEN = 3;
 const LN_DA = new Set(["hochgeladen", "digital", "whatsapp", "excel", "geprueft"]);
 
@@ -89,7 +89,7 @@ export function lnBefund({ liste = [], alle = null, heute = "", anmahnen = null,
       zeilen.push({ key: e.key, tag: wann, klein: "abgelehnt", wer: wo, was: e.kunde || "", grund: e.motiv ? `abgelehnt — ${e.motiv}` : "abgelehnt — neu einreichen", ton: "rot", rang: 0 });
       continue;
     }
-    if (da(e)) continue;
+    if (da(e) || lnSchonDa1215(e)) continue;
     const fehlt = vorVersandPruefen(e);
     if (fehlt.length && !postfach) {
       ergaenzen++;

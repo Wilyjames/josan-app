@@ -14,7 +14,7 @@
 //  La Projektierung (besoin d'un dossier) n'est pas relue ici : son écran la compare déjà au Lager (bedarfLager.js).
 //  Aucun montant (le prix de l'article n'est jamais lu).
 // ============================================================
-const TAG = 86400000;
+import { materialBefund1215 } from "../../../lib/hotfixChiffresRessourcen1215.js"; const TAG = 86400000;   // hotfix:chiffres_ressourcen_1215 R5
 const FENSTER = 56;
 const VORLAUF = 14;
 const WARN = 21;
@@ -80,7 +80,7 @@ export function materialBefund({ inventar = [], bewegungen = [], schichten = [],
   }
   zeilen.sort((a, b) => (a.rang - b.rang) || (a.t - b.t));
   const titel = unter ? `${unter} ${unter === 1 ? "Artikel liegt" : "Artikel liegen"} unter dem Mindestbestand` : bald ? `${bald} ${bald === 1 ? "Artikel erreicht" : "Artikel erreichen"} bald den Mindestbestand` : faellig.length ? `${faellig.length} ${faellig.length === 1 ? "Rückgabe ist" : "Rückgaben sind"} fällig` : "Bestand und Rückgaben im Plan";
-  return {
+  return materialBefund1215({
     titel,
     ruhig: !zeilen.length,
     ruhigText: nurRueckgaben ? "Keine Rückgabe überfällig" : "Kein Artikel erreicht in den nächsten 3 Wochen den Mindestbestand, keine Rückgabe überfällig",
@@ -99,5 +99,5 @@ export function materialBefund({ inventar = [], bewegungen = [], schichten = [],
     aktion: typeof zuSeg !== "function" ? null
       : unter + bald ? { text: "Zu Bestand & Radar", anker: "zwilling.mat-bestand", los: () => zuSeg("bestand") }
         : faellig.length ? { text: "Zu den Rückgaben", anker: "zwilling.mat-rueckgaben", los: () => zuSeg("ar") } : null,
-  };
+  }, nurRueckgaben ? null : inventar);
 }

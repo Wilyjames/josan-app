@@ -14,7 +14,7 @@
 //     déjà sur l'écran (« Unterkunft-Entscheidung ») ; le panneau dit seulement la nuit vide qui coûte.
 // ============================================================
 import { namensSchluessel } from "../../../lib/format.js";
-import { kurzHash } from "../../zwillingZustand/assistenten.js";
+import { kurzHash } from "../../zwillingZustand/assistenten.js"; import { unterkunftBefund1215 } from "../../../lib/hotfixChiffresRessourcen1215.js";   // hotfix:chiffres_ressourcen_1215 R4
 
 const HORIZONT = 14;
 const plus = (t, n) => { const d = new Date(`${t}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
@@ -79,7 +79,7 @@ export function unterkunftBefund({ unterkuenfte = [], schichten = [], heute = ""
     }
   }
   zeilen.sort((a, b) => a.rang - b.rang);
-  return {
+  return unterkunftBefund1215({
     titel: zeilen.length ? (leereNaechte ? `${leereNaechte} bezahlte Nächte ohne Schicht in den nächsten 14 Tagen` : `${zeilen.length} Buchung${zeilen.length === 1 ? "" : "en"} folgen dem Plan nicht`) : "Jedes gebuchte Bett hat seine Schicht",
     ruhig: !zeilen.length,
     ruhigText: "Jedes gebuchte Bett der nächsten 14 Tage hat seine Schicht, keine Unterkunft ist überbelegt",
@@ -92,7 +92,7 @@ export function unterkunftBefund({ unterkuenfte = [], schichten = [], heute = ""
     zeilen,
     listeLabel: "Buchungen gegen den Plan",
     aktion: zeilen[0] && typeof oeffnen === "function" ? { text: `${zeilen[0].haus.name || "Unterkunft"} öffnen`, anker: "zwilling.uk-oeffnen", los: () => oeffnen(zeilen[0].haus.id) } : null,
-  };
+  }, { haeuser: (Array.isArray(unterkuenfte) ? unterkuenfte : []).filter(aktiv).length, buchungen: (Array.isArray(unterkuenfte) ? unterkuenfte : []).filter(aktiv).reduce((n, u) => n + (u.belegungen || []).filter((b) => b && nacht.some((t) => deckt(b, t))).length, 0) });
 }
 
 // ------------------------------------------------------------------------------------------------
