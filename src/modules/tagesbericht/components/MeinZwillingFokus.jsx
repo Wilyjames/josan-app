@@ -126,7 +126,7 @@ function Fortschritt({ nr, anzahl }) {
  *  laeuft: boolean, melden: Function, quittieren: Function, netzLesen?: Function, netzErledigen?: Function, netzStart?: Array|null }} props */
 export default function MeinZwillingFokus({ daten = null, fehlerKnoten = null, heute = "", titel = "", satz = "", leerText = "", meldung = null,
   laeuft = false, melden = () => {}, quittieren = () => {}, netzLesen = meineNetzSchritte, netzErledigen = schrittErledigt, netzStart = null,
-  katalog = null, zusatz = null, katalogSchliessen = false, premium = undefined, katalogStand = null, nurTitelAnzahl = 0 } = {}) {   // Z1 (13.12) : `katalog` (étapes adressées par le catalogue) et `zusatz` (réglage) — clé AUS : null, l'écran d'hier
+  katalog = null, zusatz = null, katalogSchliessen = false, premium = undefined, katalogStand = null, nurTitelAnzahl = 0, vorne = null } = {}) {   // Z1 (13.12) : `katalog` (étapes adressées par le catalogue) et `zusatz` (réglage) — clé AUS : null, l'écran d'hier
   const netzAn = Array.isArray(netzStart) || zwillingSchrittEndeAn();
   const premiumAn = premium === undefined ? fokusPremiumAn() : premium === true;   // Z1 HOTFIX 2 : « Was bei dir liegt » premium
   // undefined : pas encore lu ; null : illisible ; sinon la liste
@@ -207,7 +207,7 @@ export default function MeinZwillingFokus({ daten = null, fehlerKnoten = null, h
   const wurzel = (kinder, extra = {}) => (
     <div className="tb-modul tb-mz tb-mzf" data-design="ja" data-anker="mein-zwilling" data-fokus="ja" {...extra} {...breitAttr()}>
       <style>{CSS}</style>
-      {kopf}
+      {kopf}{vorne}
       {kinder}
       {zusatz}
       {breitStil()}
