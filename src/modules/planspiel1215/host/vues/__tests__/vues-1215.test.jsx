@@ -101,7 +101,9 @@ describe("② lecteurs", () => {
     const host = vi.fn(() => ({ regelkreis: { stand: "h", eintraege: [], nichtGemessen: [] } }));
     expect(vuesLesen({ regler: {} }, { profil: "chefin", heute: "2026-12-15" }, undefined, host).regelkreis.stand).toBe("h");
     expect(host).toHaveBeenCalledWith({ regler: {} }, { profil: "chefin", heute: "2026-12-15" });
-    expect(vuesLesen({}, {}, undefined, null).ablaeufe.stand).toBe("faktisch");
+    const ohne = vuesLesen({}, {}, undefined, null);   // sans hôte : les lecteurs (vrais si fusionnés, sinon factices), chacun au contrat
+    expect(Object.keys(ohne).sort()).toEqual(["ablaeufe", "regelkreis", "signale", "wasWaere"]);
+    for (const x of Object.values(ohne)) { expect(Array.isArray(x.eintraege)).toBe(true); expect(Array.isArray(x.nichtGemessen)).toBe(true); }
     expect(hostWaehlen({ "../leser.js": { alleLesen: host } })).toBe(host);
   });
   it("forme réelle O3/O1 : Stellschrauben par Bereich, valeurs en mots, Lohn gesperrt ; dran überfällig = rot", () => {
