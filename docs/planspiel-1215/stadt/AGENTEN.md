@@ -162,3 +162,53 @@ cd /tmp/claude-0/s/821304058325/scratchpad/<nom> && python3 -m http.server <port
 - **Aucune erreur dans la console.**
 - Teste aussi avec toutes les couches présentes : `bauen.mjs <dossier>` sans liste.
 - Clique un de tes éléments par son étiquette `.zs-lab[data-k="…"]` et vérifie le panneau.
+
+---
+
+## 6. Avenant V9 — concept de référence « Abbildung vivante » (v3, 15.12)
+
+Source unique, à lire EN ENTIER avant de dessiner :
+`/tmp/claude-0/s/821304058325/scratchpad/z/VIVANT-1215.md`
+(c'est `git show origin/coord/bus-1111:travail/DOK/REPRISE-1215/concepts/PLANSPIEL-GRAPHIQUE-VIVANT-1215.md`).
+Le concept du 13.12 qu'il reprend chapitre par chapitre se trouve dans `/tmp/claude-0/s/821304058325/scratchpad/z/` (KONZEPT-ZWILLING-1213.md).
+**Le code fait foi** (chiffres, listes, statuts). Ce que le concept prévoit et que le code ne fait pas : en pointillé, avec « noch nicht programmiert ».
+
+### Nouveaux champs et fonctions des couches (tous facultatifs, mais attendus pour tes ids)
+
+```js
+ZS.schicht({
+  …,
+  info(id) { return { …, kapitel: [3, 4], ebene: "kette", oeffnen: { label: "Zwilling-Steuerung · Glieder", route: "/zwilling_regler" }, programmiert: true } },
+  warum(id)   { return ["id_effet", "id_cause", "id_cause_racine"] },      // le chemin des causes, de l'effet vers la cause (geste « Warum? »)
+  verlauf(id) { return [{ t: "Mo 05:40", text: "…", ids: [...] }] },     // le fil de l'objet (geste « Verlauf »), à travers les modules
+  undWenn(id) { return { text: "…", ids: [...], simulator: "uw.2" } },  // la ville fantôme (geste « Und wenn? ») et le simulateur existant
+  innen(id, gruppe) { /* 1er clic : construit dans `gruppe` la « vie intérieure » de l'élément (ex. façade ouverte, branches de la perte) ; gruppe est vidé au retour */ },
+});
+```
+
+- `kapitel` : les chapitres du concept 1213 (1..17, "anhang") que cet id représente.
+- `ebene` : une des 10 Ebenen du §C : `kette` · `ablaeufe` · `signale` · `verteilung` · `autonomie` · `fristen` · `organe` · `module` · `lernen` · `umsetzung`. Par défaut, les 4 premières sont allumées. Un objet sans `k` (décor) reste toujours visible.
+- `programmiert: false` = pointillé « noch nicht programmiert » (§F, dernière ligne).
+- `oeffnen` : l'écran existant exact (route + libellé). Sinon le registre `motor-*.json` sert. Pour un élément en pointillé, aucun `oeffnen`.
+
+### Partage des fichiers (un agent = ses fichiers, rien d'autre)
+
+| Agent | Chapitres | Fichiers qu'il peut modifier |
+|---|---|---|
+| A · Kette & profils | 2 (règles 1–4 sur la Kette), 3, 4, 10, 11 | `schicht-kette.js`, `motor-kette.json` |
+| B · Tour, anneau, organes, mains | 1, 2 (anneau 6 stations, Beobachter, anticipation, perturbations), 5, 7, 8, 14, annexe | `schicht-kern.js`, `motor-kern.json` |
+| C · Quartiers, Netz, événements, mise en œuvre | 6, 9, 13, 17 | `schicht-netz.js`, `motor-netz.json` (et son générateur `/tmp/claude-0/s/821304058325/scratchpad/netz/vorlage.js`, `gen.py`, `gen_motor.py` : modifie la vorlage, puis régénère) |
+| D · Temps, vitesses, Blicke, lundi matin | 12, 15, 16 | `schicht-zeit.js`, `motor-zeit.json`, `schicht-wechsel.js`, `motor-wechsel.json` |
+| E · Interactions et scène | §A, §C, §F, gestes du ch. 5 côté page | `kern.js`, `seite.js`, `stadt.css`, `index.html`, `adapter.js`, `AGENTEN.md` (cette section seulement) |
+
+Un besoin dans le fichier d'un autre agent : écris-le dans ton rapport, ne le modifie pas.
+Chaque agent écrit aussi `stadt/kapitel-<A|B|C|D|E>.md` : pour chacun de ses chapitres, chaque point du concept → les ids qui le portent, avec l'un de ces statuts : bewegt (programmiert), gestrichelt (noch nicht programmiert), fehlt (et pourquoi).
+
+### Rappels
+- Aucun nom réel (le concept cite « Ledermuseum » : dessine « Baustelle B (erfunden) »). Personnes comptées, jamais nommées.
+- La paie est visible et grisée, jamais simulée, sans lien. Lexoffice n'est jamais automatique.
+- Budget : la ville entière fait aujourd'hui 2721 objets dessinés. **+150 au plus par agent** ; répète avec `InstancedMesh` ou une géométrie fusionnée. kern.js fusionne déjà les objets immobiles qui ont le même matériau ET le même `k`.
+- Sur les tuiles : pas de Glied, Totzeit, Lücke, Regelkreis, Engpass, Quelle, Soll, Median, Beobachter. « Std. », jamais « h ». « du ».
+- Chiffres : uniquement l'adaptateur et le registre (`A.goldwert(id)`, qui renvoie `ziel` et `korr`). Le monde d'exercice est W11 : 280,5 / 280,5 / 211,5, puis nicht gemessen, « 69 Std. zu prüfen ».
+- Ne fais jamais `git add`, `commit` ni `push`. C'est la coordination qui enregistre.
+- Teste avec ta propre copie (`node scripts/planspiel-1215/bauen.mjs <outDir>`) sur un port libre entre 8810 et 8850. 0 erreur console.
