@@ -99,12 +99,14 @@ Outils de pose (sur le bus) :
 - Front prod : `1134baef47` (`dok/revue-1215`). Clés allumées à 01:44Z : `hotfix:stunden_einmal_1215`, `hotfix:wirkung_datum_1215`, `hotfix:neue_baustelle_paar_1215`. Paie IDENTIQUE, +5 propre.
 - Migration `20261214120900_netz_wortliste_schnell` posée à 01:22Z, paie IDENTIQUE.
 
+**JETON DE POSE** : une seule main pose. DOK le garde jusqu'à la clé `hotfix:machbarkeit_paar_1215`, puis écrit « JETON → REPRISE » dans `travail/DOK/SYNC-1214.md`. Avant cette ligne, ne lance ni `dg-m8`, ni `sg-m8`, ni `mig.sh` en staging ou en prod.
+
 **Poses en cours ou prêtes** (vérifie d'abord dans le SYNC si elles ont abouti)
 1. `dok/kette-zp-1215` @`0e676f35de`. Contenu :
    - la frise ZpKette du Leitstand premium D1, remise EN TÊTE avec des flèches, sous `hotfix:kette_kopf_1215` (demande de la propriétaire : « remets ma Kette der Stunde », « où sont les flèches ? ») ;
    - le complément #202 d'AUTO-LN (`register.js:34`).
    Staging fait à 01:54Z, paie IDENTIQUE. Ensuite : prod, puis la clé.
-2. `dok/machbarkeit-1215` @`9c9396ede7` = `0e676f35de` + AUTO-PLAN `4a4e74418b` (`hotfix:machbarkeit_paar_1215`). Bancs en cours, puis pose et clé.
+2. `dok/machbarkeit-1215` @`9c9396ede7` = `0e676f35de` + AUTO-PLAN `4a4e74418b` (`hotfix:machbarkeit_paar_1215`). POUSSÉE à 02:11Z, ne pas la recréer. DOK fait les bancs, la pose et la clé, puis passe le jeton (voir plus bas).
 3. HF-TEXTE lot 3 `badbab92f4` (`hotfix:lesbar_1215`, enfant de `ce5534b662`), à fusionner sur la prod du moment.
    - Captures relues : OK.
    - Conflits attendus : `LeitstandPremium.jsx` l.27/136/169/208 et les fichiers générés.
