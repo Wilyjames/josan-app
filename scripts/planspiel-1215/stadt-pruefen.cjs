@@ -22,7 +22,7 @@ fs.mkdirSync(AUS, { recursive: true });
 // ---------------------------------------------------------------- build + serveur
 execFileSync("node", [path.join(__dirname, "bauen.mjs"), BUILD], { stdio: "inherit" });
 const SCHICHT_DATEIEN = fs.readdirSync(path.join(D, "stadt")).filter((f) => /^schicht-.*\.js$/.test(f)).sort();
-const THREE_DATEIEN = { "three.min.js": "build/three.min.js", "OrbitControls.js": "examples/js/controls/OrbitControls.js", "CSS2DRenderer.js": "examples/js/renderers/CSS2DRenderer.js" };
+const THREE_DATEIEN = { "three.min.js": "build/three.min.js", "OrbitControls.js": "examples/js/controls/OrbitControls.js", "CSS2DRenderer.js": "examples/js/renderers/CSS2DRenderer.js", "CopyShader.js": "examples/js/shaders/CopyShader.js", "LuminosityHighPassShader.js": "examples/js/shaders/LuminosityHighPassShader.js", "EffectComposer.js": "examples/js/postprocessing/EffectComposer.js", "RenderPass.js": "examples/js/postprocessing/RenderPass.js", "ShaderPass.js": "examples/js/postprocessing/ShaderPass.js", "UnrealBloomPass.js": "examples/js/postprocessing/UnrealBloomPass.js" };
 fs.mkdirSync(CDN, { recursive: true });
 for (const [f, p] of Object.entries(THREE_DATEIEN)) if (!fs.existsSync(path.join(CDN, f))) execFileSync("curl", ["-sf", "-o", path.join(CDN, f), `https://cdn.jsdelivr.net/npm/three@0.128.0/${p}`]);
 const MIME = { ".html": "text/html; charset=utf-8", ".json": "application/json", ".js": "text/javascript", ".css": "text/css", ".png": "image/png" };
@@ -80,6 +80,8 @@ async function seiteOeffnen(browser, { width, height, dunkel }) {
   await page.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.fulfill({ body: "", contentType: "text/css" }));
   await page.goto(`http://localhost:${PORT}/index.html`, { waitUntil: "load" });
   await page.waitForFunction(() => document.querySelector(".zw-kopf") || document.querySelector(".zs-fehler"), null, { timeout: 30000 });
+  // V11 : la vue d'ouverture est le dessin 2D ; le banc mesure la ville entière, on y bascule donc d'abord
+  try { await page.waitForSelector(".es-stadt", { timeout: 20000 }); await page.evaluate(() => document.querySelector(".es-stadt").click()); await page.waitForTimeout(800); } catch (e) { /* pas de vue 2D : rien à basculer */ }
   return { ctx, page, fehler };
 }
 async function ueberlauf(page) {
