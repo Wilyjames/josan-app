@@ -2,13 +2,13 @@
 //  AUTO-1214 · HOTFIX LENTEUR ① 20261214121000 (DOK 15.12, 01:34Z) — le verdict de garde-fou d'un sujet, une fois par instruction.
 //  Monde PGlite : TOUTES les migrations SAUF 121000 (= la prod après 120900), _netz-volumen.js, les clés netz:* / zwilling:eskalation*
 //  de la carte read_from de PROD. Puis 121000 jouée dans le MÊME monde.
-//   ① le fichier : additif ; le noyau = le corps de 20261204200300 à l'octet (renommé) ; l'enveloppe : droits, stable, definer ;
+//   ① le fichier : additif ; le noyau = le corps de 20261204200300 à l'octet (CRÉÉ, recopié ; REPRISE-L 15.12 : hier renommé) ; l'enveloppe EN PLACE : oid, droits, stable, definer ;
 //   ② enveloppe = noyau, sujet par sujet : Abläufe × étapes (nr nul compris), signaux, triples du journal, sujets absurdes ;
 //      dans UNE instruction et d'une instruction à l'autre ;
 //   ③ roh 7/14/28/30 (sans sel et salé), geld_stufe1_verlauf, eskalation_ketten : md5 IDENTIQUES avant / après ; le noyau appelé
 //      moins souvent que l'enveloppe ; temps avant / après ;
 //   ④ une écriture DANS la même instruction (classe d'un Ablauf, nom d'un Ablauf, réglage schutz_extra) est vue : enveloppe = noyau ;
-//   ⑤ garde (monde partiel, rejeu) ; inverse : le noyau rendu à son nom, corps 06f428a2…, droits d'avant.
+//   ⑤ garde (monde partiel, rejeu) ; inverse : netz_motor_schutz rendue EN PLACE au corps 06f428a2… (oid et droits d'avant), drop function du noyau.
 //  DONNÉES INVENTÉES.
 // ============================================================
 import fs from "node:fs";
@@ -64,7 +64,7 @@ beforeAll(async () => {
   await netzVolumen(db);
   await q("update public.app_config set value = value || $1::jsonb where key = 'read_from'", [J(PROD)]);
   RECHTE = (await q(`select prosecdef d, provolatile v, proconfig c, has_function_privilege('authenticated', oid, 'execute') a, has_function_privilege('anon', oid, 'execute') n,
-    has_function_privilege('service_role', oid, 'execute') s from pg_proc where oid = 'public.netz_motor_schutz(text,integer,text)'::regprocedure`))[0];
+    has_function_privilege('service_role', oid, 'execute') s, oid::text o from pg_proc where oid = 'public.netz_motor_schutz(text,integer,text)'::regprocedure`))[0];
   VOR = await lesen(); ZVOR = await zaehlen();
   MS = { vor: await zeit(RPC) };
   await db.exec(SQL);
@@ -74,17 +74,17 @@ beforeAll(async () => {
 afterAll(async () => { await db?.close(); });
 
 describe("① le fichier", () => {
-  it("additif ; le noyau = le corps de 20261204200300 à l'octet ; l'enveloppe a les droits d'avant", async () => {
+  it("additif ; le noyau = le corps de 20261204200300 à l'octet ; l'enveloppe a l'oid et les droits d'avant (remplacée en place)", async () => {
     expect(SQL.replace(/--.*$/gm, "")).not.toMatch(/\b(delete|drop|truncate|insert|update)\b/i);
     const kern = (await q("select prosrc s, md5(prosrc) m from pg_proc where oid = 'public.schutz_urteil_kern_1214(text,integer,text)'::regprocedure"))[0];
     expect(kern.s).toBe(korpus(M300, "netz_motor_schutz"));
     expect(kern.m).toBe(KERN);
     const h = (await q(`select prosecdef d, provolatile v, proconfig c, has_function_privilege('authenticated', oid, 'execute') a, has_function_privilege('anon', oid, 'execute') n,
-      has_function_privilege('service_role', oid, 'execute') s from pg_proc where oid = 'public.netz_motor_schutz(text,integer,text)'::regprocedure`))[0];
+      has_function_privilege('service_role', oid, 'execute') s, oid::text o from pg_proc where oid = 'public.netz_motor_schutz(text,integer,text)'::regprocedure`))[0];
     expect(h).toEqual(RECHTE);
     expect(h).toMatchObject({ d: true, v: "s", a: false, n: false, s: true, c: ['search_path=""'] });
-    const k = (await q(`select has_function_privilege('authenticated', oid, 'execute') a, has_function_privilege('anon', oid, 'execute') n from pg_proc where oid = 'public.schutz_urteil_kern_1214(text,integer,text)'::regprocedure`))[0];
-    expect(k).toEqual({ a: false, n: false });
+    const k = (await q(`select has_function_privilege('authenticated', oid, 'execute') a, has_function_privilege('anon', oid, 'execute') n, has_function_privilege('service_role', oid, 'execute') s, prosecdef d, provolatile v, proconfig c, pg_get_function_result(oid) r from pg_proc where oid = 'public.schutz_urteil_kern_1214(text,integer,text)'::regprocedure`))[0];
+    expect(k).toEqual({ a: false, n: false, s: true, d: true, v: "s", c: ['search_path=""'], r: "text" });
   });
 });
 
@@ -146,7 +146,7 @@ describe("④ une écriture dans la même instruction est vue", () => {
 });
 
 describe("⑤ garde, rejeu, inverse", () => {
-  it("rejouée : rien ; inverse : le noyau rendu à son nom (corps 06f428a2…, droits d'avant) ; re-aller ; monde partiel : rien", async () => {
+  it("rejouée : rien ; inverse : netz_motor_schutz rendue en place (corps 06f428a2…, oid et droits d'avant), drop function du noyau ; re-aller ; monde partiel : rien", async () => {
     const zustand = async () => (await q(`select (select md5(prosrc) from pg_proc where oid = to_regprocedure('public.netz_motor_schutz(text,integer,text)')) h,
       (select md5(prosrc) from pg_proc where oid = to_regprocedure('public.schutz_urteil_kern_1214(text,integer,text)')) k`))[0];
     const jetzt = await zustand();
@@ -158,7 +158,7 @@ describe("⑤ garde, rejeu, inverse", () => {
       await db.exec(INV);
       expect(await zustand()).toEqual({ h: KERN, k: null });
       expect((await q(`select prosecdef d, provolatile v, proconfig c, has_function_privilege('authenticated', oid, 'execute') a, has_function_privilege('anon', oid, 'execute') n,
-        has_function_privilege('service_role', oid, 'execute') s from pg_proc where oid = 'public.netz_motor_schutz(text,integer,text)'::regprocedure`))[0]).toEqual(RECHTE);
+        has_function_privilege('service_role', oid, 'execute') s, oid::text o from pg_proc where oid = 'public.netz_motor_schutz(text,integer,text)'::regprocedure`))[0]).toEqual(RECHTE);
       expect(J((await q(RPC))[0])).toBe(VOR.rpc);
       await db.exec(INV);   // rien à rendre
       expect(await zustand()).toEqual({ h: KERN, k: null });
