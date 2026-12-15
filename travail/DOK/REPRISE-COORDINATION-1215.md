@@ -137,6 +137,21 @@ Outils de pose (sur le bus) :
 
 Chacune passe sous sa clé `hotfix:*_1215` : AUS identique à l'octet, banc rouge puis vert en UTC et en Berlin.
 
+**ÉTAT À 02:25Z (le plus récent ; il prime sur le détail plus bas)**
+- EN PROD et allumées : 4, 5 et 6.
+  - Pour 4, AUTO-TERRAIN a ajouté les mots « Bisher gingen … einher » : d533fa8ec4, à poser.
+- Codées, À POSER : 1, 2 et 3, dans `dok/machbarkeit-1215` @`d9fc6c4134`.
+  - Avec, sous la même clé : le motif Matériel « 4 gebraucht, 2 frei — 2 fehlen » et le singulier.
+  - Ajoute ensuite les bancs « à vérifier » de 2 et 3.
+- En partie codées (HF-TEXTE lot 3 `badbab92f4`, `lesbar_1215`, À POSER), À COMPLÉTER : 8, 9 et 12.
+- En cours chez AUTO-KOMM (`lesbar_1215`) : 11. Voir sa PASSATION.
+- À FAIRE entièrement : 7, 10, 13, 14 et 15.
+- Ordre conseillé :
+  1. poser 1-2-3, puis le lot 3 ;
+  2. 7 et 13 (des chiffres que la propriétaire voit tous les jours) ;
+  3. compléter 8, 9, 11 et 12 ;
+  4. 10, puis 14 et 15 (robustesse, avec bancs en UTC et en Berlin, et le jour du changement d'heure).
+
 **Décisions de la propriétaire, à respecter** :
 - PAS de moteur de faisabilité ;
 - PAS d'engagement de service ;
