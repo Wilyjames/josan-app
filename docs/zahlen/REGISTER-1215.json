@@ -806,13 +806,13 @@
      4,
      107.2
     ],
-    "anzeige": "„Durchgeführt“ liegt 107,2 h unter seinem Soll.",
+    "anzeige": "„Durchgeführt“ liegt 107,2 Std. unter seinem Soll.",
     "rechnung": "wie Z-LEI-08 : 563,2 − 456 = 107,2",
-    "UTC": "„Durchgeführt“ liegt 107,2 h unter seinem Soll.",
-    "Europe/Berlin": "„Durchgeführt“ liegt 107,2 h unter seinem Soll."
+    "UTC": "„Durchgeführt“ liegt 107,2 Std. unter seinem Soll.",
+    "Europe/Berlin": "„Durchgeführt“ liegt 107,2 Std. unter seinem Soll."
    },
    "stand": "richtig",
-   "hinweis": "die Seite schreibt „107,2 Std.“ : hotfix:texte_1214 (AN in der Prod) ersetzt „h“ im DOM",
+   "hinweis": "die Seite schreibt „107,2 Std.“ : heute ersetzt hotfix:texte_1214 (AN in der Prod) das „h“ des Textes im DOM ; mit hotfix:hebel_beleg_1215 (reprise/k1014-1215) schreibt schon der Text „Std.“",
    "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-REG-04"
   },
   {
