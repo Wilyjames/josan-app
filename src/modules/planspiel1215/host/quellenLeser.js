@@ -14,12 +14,12 @@
 //   · karte       : readFromKarte()                    (lib/schalterKarte.js)
 // ============================================================
 import { leitstandLesen } from "../../zwillingRegler/leitstand/laden.js";
-import { ketteVoll } from "../../zwillingRegler/leitstand/kette.js";
+import { ketteVoll, sollJeGliederVoll, anteileAusHistorie } from "../../zwillingRegler/leitstand/kette.js";
 import { q1SollOptionen } from "../../zwillingRegler/q1Konzept/rechnen.js";
 import { fensterFrei } from "../../zwillingRegler/q6/zeitraum.js";
 import { BEDINGUNGEN } from "../../zwillingRegler/stundenKette.js";
-import { SELBST_BEREICHE } from "../../zwillingRegler/selbst/selbst.js";
-import { fristenKatalog } from "../../zwillingRegler/leitstand/fristenWirken.js";
+import { SELBST_BEREICHE, vorschauSatz } from "../../zwillingRegler/selbst/selbst.js";
+import { fristenKatalog, fristGefunden } from "../../zwillingRegler/leitstand/fristenWirken.js";
 import { verteilungLesen } from "../../zwillingRegler/laden.js";
 import { verteilungStand } from "../../zwillingRegler/stand.js";
 import { katalogZeile } from "../../zwillingRegler/q1Konzept/katalogAuszug.js";
@@ -37,13 +37,13 @@ import { katalogLesen } from "../../zwillingRegler/laden.js";
 import { profilVerteilungRepository } from "../../tagesbericht/profilVerteilung.js";
 import { GLIEDER } from "../../zwillingRegler/stundenKette.js";
 import { SELBST_STUFEN } from "../../zwillingRegler/selbst/selbst.js";
-import { autopilotAn, autopilotStufe } from "../../../lib/autopilot/autopilot.js";
+import { autopilotAn, autopilotStufe, AUTOPILOT_REGEL } from "../../../lib/autopilot/autopilot.js";
 import { ZWILLING_GESCHUETZT } from "../../../lib/entscheidungen.js";
 import { ablaufModelle } from "../lesen/ablaeufe.js";
 import { PLANSPIEL_PROFILE, PLANSPIEL_LEITUNG } from "./schalter.js";
 // O7, O8, O9 (15.12.) : les constantes du code de la prod qu'ils lisent (aucune lecture serveur de plus)
 import { PROFIL_REGELKREISE, GLIEDER as RK_GLIEDER, BEDINGUNGEN as RK_BEDINGUNGEN, regelkreisAn } from "../../zwillingRegler/etape4/profilRegelkreis.js";
-import { HEBEL } from "../../zwillingRegler/leitstand/ziele.js";
+import { HEBEL, zieleDefinition } from "../../zwillingRegler/leitstand/ziele.js";
 import { leitstandAn } from "../../zwillingRegler/leitstand/schalter.js";
 import { raccord7An } from "../../zwillingRegler/raccord7/schalter.js";
 import { cockpitAlleHier } from "../../tagesbericht/cockpitAlle.js";
@@ -114,7 +114,8 @@ export function quellenFuer(q = {}, { heute = "", karte = null, versuche = [], p
     regelkreis: { schalter: karte, soll: q.soll || (d && d.soll) || null, ketteWoche: d && d.historie ? arr(d.historie.zeilen) : null, kette: v ? v.kette : null, bedingungen: BEDINGUNGEN,
       selbst: q.selbst || null, selbstBereiche: SELBST_BEREICHE, fristenKatalog: (() => { try { return fristenKatalog(); } catch { return null; } })(), fristen: d ? arr(d.fristen) : null,
       eskalation: eskal, draehte, regeln: REGELN },
-    wasWaere: { leitstand: d, gemessen: v ? [...v.gemessen] : null, sollOptionen, regler: q.regler || null, fristen: d && arr(d.fristen) ? { fristen: d.fristen } : null, selbst: q.selbst || null,
+    // REPRISE 15.12 (H4 ④) : le lecteur O4 ne tire plus ces modules (ils tirent supabase) ; l'hôte, qui a le droit de lire, les lui donne
+    wasWaere: { code: { sollJeGliederVoll, anteileAusHistorie, GLIEDER, fristGefunden, SELBST_BEREICHE, SELBST_STUFEN, vorschauSatz, HEBEL, zieleDefinition }, leitstand: d, gemessen: v ? [...v.gemessen] : null, sollOptionen, regler: q.regler || null, fristen: d && arr(d.fristen) ? { fristen: d.fristen } : null, selbst: q.selbst || null,
       netzVerlauf: q.netzVerlauf || null, versuche: Array.isArray(versuche) ? versuche : [], messung: d && d.messung ? d.messung : null },
     fiche: { katalog: q.katalog && Array.isArray(q.katalog.zeilen) ? q.katalog.zeilen : null, signalRegeln: REGEL_LISTE(), geschuetzt: ZWILLING_GESCHUETZT, dispoAllow: ansichtenAlle(),
       profilNamen: DROLE_LABEL, ablaufModelle: modelleFuerFiche(q), soll: q.soll ? { soll: (q.soll.soll || []).filter((z) => z && z.ziel !== "glied:6") } : null, kette: null,
@@ -123,7 +124,7 @@ export function quellenFuer(q = {}, { heute = "", karte = null, versuche = [], p
       // traeger (noms de personnes) : PAS passé — aucun nom dans le Planspiel (« Getragen von » reste dans l'app)
       schalterStand: karte ? Object.fromEntries(["zwilling:profil_regelkreis_1213", "zwilling:mein_zwilling_1205", "netz:cockpit_alle_1204"].map((k) => [k, kAn(karte, k)])) : null },
     // O8 (66ca2101fb) : plus de funktionAbteilung (décision REPRISE 15.12. : les pas hors v2 = « Wer die Funktion heute trägt »)
-    laeuft: { liste: q.dossiers, modelle: Array.isArray(q.modelle) ? q.modelle : null, verteilung: V2, glieder: GLIEDER, bedingungen: BEDINGUNGEN, stufen: SELBST_STUFEN,
+    laeuft: { autopilotRegel: AUTOPILOT_REGEL, liste: q.dossiers, modelle: Array.isArray(q.modelle) ? q.modelle : null, verteilung: V2, glieder: GLIEDER, bedingungen: BEDINGUNGEN, stufen: SELBST_STUFEN,
       autopilot: (() => { try { return { an: autopilotAn("netz"), stufe: autopilotStufe("netz") }; } catch { return null; } })(),
       stufe5An: !!(karte && karte["zwilling:stufe5_1213"] === "an"), katalog: q.katalog || null,
       regelkreise: PROFIL_REGELKREISE, regelkreisNamen: { glieder: RK_GLIEDER, bedingungen: RK_BEDINGUNGEN },

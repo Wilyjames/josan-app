@@ -4,7 +4,11 @@
 //  · « Mein Platz » contre la maquette V23 (contre-calcul : vérifié / juste / différent, compté à la fin).
 import { describe, it, expect, afterAll } from "vitest";
 import { readFileSync } from "node:fs";
-import { lesenLaeuft, finden, artVonStufe, NICHT_GEMESSEN, MA_GLIEDER, UEBER_FUNKTION } from "../laeuft.js";
+import { lesenLaeuft as lesenRoh, finden, artVonStufe as artRoh, NICHT_GEMESSEN, MA_GLIEDER, UEBER_FUNKTION } from "../laeuft.js";
+import { AUTOPILOT_REGEL } from "../../../../lib/autopilot/autopilot.js";
+// 15.12 (REPRISE, H4 ④) : la règle des crans arrive par quellen.autopilotRegel, donnée par l'hôte ; le banc la donne pareil.
+const lesenLaeuft = (q, o) => lesenRoh(q && typeof q === "object" ? { autopilotRegel: AUTOPILOT_REGEL, ...q } : q, o);
+const artVonStufe = (n, o = {}) => artRoh(n, { regel: AUTOPILOT_REGEL, ...o });
 import { PROFIL_REGELKREISE, GLIEDER as RK_GLIEDER, BEDINGUNGEN as RK_BEDINGUNGEN } from "../../../zwillingRegler/etape4/profilRegelkreis.js";
 import { maKette } from "../../../maHeute/maKette.js";
 import { folgeLage, folgeAufgabeId } from "../../../tagesbericht/ablauf.js";
@@ -245,5 +249,11 @@ describe("O8 · contre-calcul « Mein Platz » contre la maquette V23 (53 Abläu
   });
   afterAll(() => {
     console.log(`O8 contre-calcul maquette V23 : vérifié ${BILANZ.geprueft} · juste ${BILANZ.richtig} · différent ${BILANZ.anders.length}${BILANZ.anders.length ? ` (${BILANZ.anders.join("; ")})` : ""}`);
+  });
+});
+
+describe("laeuft · sans la règle des crans", () => {
+  it("l'« art » d'un cran est inconnu (null), jamais deviné", () => {
+    expect(artRoh(4, { an: true })).toBe(null);
   });
 });

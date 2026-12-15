@@ -39,6 +39,14 @@ describe("H4 ④ lecteurs purs — la règle mord", () => {
 describe("H4 ④ lecteurs purs — src/modules/planspiel1215/lesen/*.js", () => {
   it("aucun import ni appel impur, directement", () => { expect(bericht(pruefeAlle(regelLeserDirekt, istLeser))).toBe(""); });
   it("ni par un module importé", () => { expect(bericht(pruefeAlle((d) => regelLeserTransitiv(d), istLeser))).toBe(""); });
+  // REPRISE 15.12 : AUCUN fichier de lesen/** (aides comprises, ex. lesen/hilfe/) n'atteint supabase, ni directement ni par transitivité.
+  it("aucun fichier de lesen/** n'atteint supabase (graphe des imports)", () => {
+    const alle = planspielDateien().filter((d) => /^src\/modules\/planspiel1215\/lesen\//.test(d) && !/(^|\/)__tests__\//.test(d) && /\.m?jsx?$/.test(d));
+    expect(alle.length).toBeGreaterThanOrEqual(8);   // 7 lecteurs + lesen/hilfe/ficheSaeubern.js
+    expect(alle.some((d) => d.includes("/hilfe/"))).toBe(true);
+    const out = alle.flatMap((d) => regelLeserTransitiv(d)).filter((b) => /supabase/.test(b.text));
+    expect(bericht(out)).toBe("");
+  });
   it("signature du contrat et banc à côté", () => {
     const out = [];
     for (const d of planspielDateien().filter(istLeser)) {

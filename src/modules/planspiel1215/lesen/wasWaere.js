@@ -35,17 +35,17 @@
 //  Sortie : { stand, eintraege: [{ id, art, titel, satz, zeilen: [{ text, vorher, nachher }], grau, stellt, quelle }],
 //             nichtGemessen: [{ id, was, grund }] }
 // ============================================================
-import { sollJeGliederVoll, anteileAusHistorie } from "../../zwillingRegler/leitstand/kette.js";
-import { GLIEDER } from "../../zwillingRegler/stundenKette.js";
-import { fristGefunden } from "../../zwillingRegler/leitstand/fristenWirken.js";
 import { vorschlagFuer, offeneVorschlaege, VERTRETUNG_VORSCHLAG } from "../../zwillingRegler/vertretungVorschlag.js";
-import { SELBST_BEREICHE, SELBST_STUFEN, vorschauSatz } from "../../zwillingRegler/selbst/selbst.js";
 import { entwurfAuswerten, ergebnisKurz } from "../../tagesbericht/netzSteuerung.js";
 import { simuliereEinstellung, elementSchutz } from "../../../lib/zwilling/reglerSimulation.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
-import { HEBEL, zieleDefinition } from "../../zwillingRegler/leitstand/ziele.js";
 import { zielHebel } from "../../zwillingRegler/q1Konzept/aktoren.js";
 import { extraZiele } from "../../zwillingRegler/messung/ziele.js";
+// 15.12 (REPRISE, garde H4 ④) : un lecteur ne tire jamais supabase, même transitivement. Les tables et fonctions de l'app que ce
+//  lecteur emploie (kette.js, stundenKette.js, fristenWirken.js, selbst.js, leitstand/ziele.js : leurs modules tirent supabase) lui
+//  sont DONNÉES par l'hôte (host/quellenLeser.js, quellen.code) ; sans elles, le lecteur rend « nicht gemessen », jamais une valeur.
+export const CODE_NOETIG = Object.freeze(["sollJeGliederVoll", "anteileAusHistorie", "GLIEDER", "fristGefunden", "SELBST_BEREICHE", "SELBST_STUFEN", "vorschauSatz", "HEBEL", "zieleDefinition"]);
+let C = {};
 
 export const NICHT_GEMESSEN = "nicht gemessen";
 export const NICHT_GELESEN = "nicht gelesen";
@@ -64,7 +64,7 @@ const istLohn = (v) => /lohn|paie/i.test(String(v == null ? "" : v));
 const liste = (v) => (Array.isArray(v) ? v : []);
 const obj = (v) => (v && typeof v === "object" && !v.fehler ? v : null);
 const name = (p) => DROLE_LABEL[p] || p;
-const gliedName = (nr) => { const g = GLIEDER.find((x) => x.nr === nr); return g ? `Glied ${nr} · ${g.label}` : `Glied ${nr}`; };
+const gliedName = (nr) => { const g = C.GLIEDER.find((x) => x.nr === nr); return g ? `Glied ${nr} · ${g.label}` : `Glied ${nr}`; };
 /** Une part 0..1 → « 97 % », « 95,5 % » ; null → « nicht gemessen ». */
 export const prozent = (x) => (x == null || !Number.isFinite(Number(x)) ? NICHT_GEMESSEN : `${String(Math.round(Number(x) * 1000) / 10).replace(".", ",")} %`);
 const zahlText = (x, einheit = "") => (x == null || !Number.isFinite(Number(x)) ? NICHT_GEMESSEN : `${String(Math.round(Number(x) * 10) / 10).replace(".", ",")}${einheit}`);
@@ -90,13 +90,13 @@ function sollEintrag(i, e, quellen, ng) {
   if (!soll) ng.push({ id: `${id}:soll`, was: "Ziele der Leitung (zwilling_soll_lesen)", grund: NICHT_GELESEN });
   if (!historie) ng.push({ id: `${id}:historie`, was: "Wochen der Kette (zwilling_kette_woche_lesen)", grund: NICHT_GELESEN });
   const zeilen0 = liste(soll && soll.soll);
-  const anteile = anteileAusHistorie(liste(historie && historie.zeilen));
+  const anteile = C.anteileAusHistorie(liste(historie && historie.zeilen));
   const gem = quellen.gemessen == null ? null : new Set(quellen.gemessen instanceof Set ? quellen.gemessen : liste(quellen.gemessen));
   const opt = { ...(obj(quellen.sollOptionen) || {}), ...(gem ? { gemessen: gem } : {}) };
   const rest = zeilen0.filter((z) => z && z.ziel !== ziel);
   const zeilen1 = e.geste === "zuruecksetzen" ? rest : [...rest, { ziel, wert: w, einheit: "anteil", art: e.geste === "bestaetigen" ? "bestaetigt" : "ersetzt", stand: "Probe" }];
-  const vor = sollJeGliederVoll(zeilen0, anteile, opt);
-  const nach = sollJeGliederVoll(zeilen1, anteile, opt);
+  const vor = C.sollJeGliederVoll(zeilen0, anteile, opt);
+  const nach = C.sollJeGliederVoll(zeilen1, anteile, opt);
   const out = [];
   for (let nr = 2; nr <= 7; nr += 1) {
     if (nr === GESPERRT_GLIED) continue;
@@ -136,7 +136,7 @@ function fristEintrag(i, e, quellen, ng) {
   const gleich = (x) => x && x.art === art && x.element === element && (x.portee || "firma") === portee && String(x.portee_ref || "") === ref;
   const l1 = [...l.filter((x) => !gleich(x)), ...(w == null ? [] : [{ art, element, portee, portee_ref: ref, wert: w, einheit, aktiv: true, herkunft: "probe" }])];
   const ort = portee === "profil" ? { profil: ref } : portee === "projekt" ? { projekt: ref } : {};
-  const vorher = fristGefunden(art, element, ort, l), nachher = fristGefunden(art, element, ort, l1);
+  const vorher = C.fristGefunden(art, element, ort, l), nachher = C.fristGefunden(art, element, ort, l1);
   const zeile = { text: `${element}${ref ? ` · ${portee === "profil" ? name(ref) : ref}` : ""}`, vorher: l0 ? fristText(vorher) : NICHT_GELESEN, nachher: fristText(nachher) };
   return { id, art: "fristen", titel, satz: `Wenn du das so einstellst: ${zeile.vorher} → ${zeile.nachher}.`, zeilen: [zeile], grau: false,
     stellt: LEITUNG, quelle: "fristGefunden (zwillingRegler/leitstand/fristenWirken.js)" };
@@ -168,17 +168,17 @@ function selbstEintrag(i, e, quellen, ng) {
   const id = `selbst:${i}`, titel = "Wie selbstständig";
   const bereich = e.bereich == null ? null : e.bereich, stufe = e.stufe == null ? null : Number(e.stufe);
   if (istLohn(bereich)) return grauEintrag({ id, art: "selbst", titel, satz: "Lohn bleibt immer bei dir: immer Stufe 1." });
-  if (bereich != null && !SELBST_BEREICHE[bereich]) return nein(id, "selbst", titel, "Diesen Bereich kennt die App nicht.", NUR_GF);
+  if (bereich != null && !C.SELBST_BEREICHE[bereich]) return nein(id, "selbst", titel, "Diesen Bereich kennt die App nicht.", NUR_GF);
   if (bereich == null && stufe == null) return nein(id, "selbst", titel, "Bitte eine Stufe wählen.", NUR_GF);
-  const st = stufe == null ? null : SELBST_STUFEN.find((s) => s.n === stufe);
+  const st = stufe == null ? null : C.SELBST_STUFEN.find((s) => s.n === stufe);
   if (stufe != null && !st) return nein(id, "selbst", titel, "Bitte eine Stufe von 1 bis 5 wählen.", NUR_GF);
   const lesen = obj(quellen.selbst);
   if (!lesen) ng.push({ id: `${id}:selbst`, was: "Selbstständigkeit (zwilling_selbststaendigkeit_lesen)", grund: NICHT_GELESEN });
   const vorher = !lesen ? null : bereich ? (liste(lesen.bereiche).find((b) => b && b.bereich === bereich) || {}).stufe ?? null : lesen.global ?? null;
   const vorschau = !bereich && lesen ? liste(lesen.vorschau).find((v) => v && v.stufe === stufe) || null : null;
-  const zahlen = vorschau ? vorschauSatz(vorschau) : "";
+  const zahlen = vorschau ? C.vorschauSatz(vorschau) : "";
   if (!bereich && !zahlen) ng.push({ id: `${id}:vorschau`, was: `Vorschau für Stufe ${stufe}`, grund: lesen ? NICHT_GEMESSEN : NICHT_GELESEN });
-  const wo = bereich ? SELBST_BEREICHE[bereich] : "überall";
+  const wo = bereich ? C.SELBST_BEREICHE[bereich] : "überall";
   const nachText = st ? `Stufe ${st.n} · ${st.satz}` : "wie überall";
   const zeile = { text: wo, vorher: vorher == null ? (lesen ? NICHT_GEMESSEN : NICHT_GELESEN) : `Stufe ${vorher}`, nachher: nachText };
   return { id, art: "selbst", titel, satz: `Wenn du das so einstellst: ${wo} → ${nachText}${zahlen ? ` · ${zahlen}` : ""}.`, zeilen: [zeile],
@@ -226,14 +226,14 @@ export const LEXOFFICE_SATZ = "Lexoffice läuft nie automatisch: ein Mensch lös
 const HEBEL_GRAU = (text) => (/lexoffice/i.test(text) ? LEXOFFICE_SATZ : /machbarkeit/i.test(text) ? GRAU[1].satz : /lohn|vorschuss|urlaub/i.test(text) ? GRAU[0].satz : null);
 
 function hebelEintraege(p, ng, mitMessung) {
-  if (!p || !Object.prototype.hasOwnProperty.call(HEBEL, p)) return [];
+  if (!p || !Object.prototype.hasOwnProperty.call(C.HEBEL, p)) return [];
   const titel = `Hebel · ${name(p)}`;
   if (p === "lohn") return [grauEintrag({ id: "hebel:lohn", art: "hebel", titel, satz: GRAU[0].satz })];
-  const d = zieleDefinition(p);
+  const d = C.zieleDefinition(p);
   if (!d) return [];
   const out = [];
   for (const z of mitMessung ? [...d.ziele, ...extraZiele(p)] : d.ziele) {   // comme profilZieleVoll (ziele.js:267)
-    const hebel = zielHebel(p, z.id, { profilHebel: HEBEL[p], regeln: [] });
+    const hebel = zielHebel(p, z.id, { profilHebel: C.HEBEL[p], regeln: [] });
     const zeilen = hebel.map((h) => { const g = HEBEL_GRAU(h.text); return { text: h.text, katalog: h.katalog, vorher: null, nachher: null, grau: !!g, ...(g ? { satz: g } : {}) }; });
     const spielbar = zeilen.filter((x) => !x.grau);
     const satz = !zeilen.length ? "Für dieses Ziel gibt es keinen Hebel im Katalog."
@@ -254,6 +254,14 @@ function hebelEintraege(p, ng, mitMessung) {
 export function lesenWasWaere(quellen = {}, { profil = null, heute = null } = {}) {
   const q = quellen && typeof quellen === "object" ? quellen : {};
   const ng = [];
+  const code = q.code && typeof q.code === "object" ? q.code : {};
+  const fehlt = CODE_NOETIG.filter((k) => code[k] == null);
+  if (fehlt.length) {   // le code de l'app n'a pas été transmis par l'hôte : rien n'est calculé, tout est « nicht gemessen »
+    C = {};
+    return { stand: { heute: heute == null ? null : String(heute), satz: PROBE, profil: profil || null }, eintraege: GRAU.map((g) => ({ ...grauEintrag(g), darfEinstellen: false })),
+      nichtGemessen: [{ id: "code", was: `Tabellen der App (${fehlt.join(", ")})`, grund: NICHT_GELESEN }] };
+  }
+  C = code;
   const eintraege = [];
   const r = obj(q.regler);
   const matrix = r && Array.isArray(r.matrix) ? r.matrix : null;

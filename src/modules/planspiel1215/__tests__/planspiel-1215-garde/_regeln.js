@@ -178,7 +178,9 @@ export function regelUi(datei, quelle) {
     }
     if (OHNE_TEXTPRUEFUNG.test(t.attr || "")) continue;
     // « Std. », jamais « h »
-    if (/\d\s?h(?=$|[\s.,;:!?)»"'/])/.test(w) || (t.nachAusdruck && /^\s?h(?=$|[\s.,;:!?)»"'/])/.test(w))) add(t.zeile, "std", `« ${w.trim().slice(0, 40)} » : l'heure s'écrit « Std. », jamais « h »`);
+    // REPRISE 15.12 : un IDENTIFIANT (snake_case, clé pointée : frist.objektiv.beleg_48h, netz.eskalation.aufgabe_24h) n'est pas une
+    //  heure écrite — le nombre collé à une lettre, « _ » ou « . » est ignoré ; tout texte (tt(), JSX, title, aria-label) reste strict.
+    if (/(?<![\w.])\d+(?:[.,]\d+)?\s?h(?=$|[\s.,;:!?)»"'/])/.test(w) || (t.nachAusdruck && /^\s?h(?=$|[\s.,;:!?)»"'/])/.test(w))) add(t.zeile, "std", `« ${w.trim().slice(0, 40)} » : l'heure s'écrit « Std. », jamais « h »`);
     if (/\bStd\b(?!\.)/.test(w)) add(t.zeile, "std", `« ${w.trim().slice(0, 40)} » : « Std. » avec son point`);
   }
   return out;

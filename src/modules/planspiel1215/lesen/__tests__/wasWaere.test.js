@@ -9,7 +9,9 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { describe, it, expect } from "vitest";
-import { lesenWasWaere, GRAU, prozent } from "../wasWaere.js";
+import { lesenWasWaere as lesenRoh, GRAU, prozent, CODE_NOETIG } from "../wasWaere.js";
+import { GLIEDER } from "../../../zwillingRegler/stundenKette.js";
+import { SELBST_BEREICHE } from "../../../zwillingRegler/selbst/selbst.js";
 import { sollJeGliederVoll, anteileAusHistorie } from "../../../zwillingRegler/leitstand/kette.js";
 import { fristGefunden } from "../../../zwillingRegler/leitstand/fristenWirken.js";
 import { SELBST_STUFEN, vorschauSatz } from "../../../zwillingRegler/selbst/selbst.js";
@@ -18,6 +20,9 @@ import { simuliereEinstellung, STANDARD } from "../../../../lib/zwilling/reglerS
 import { HEBEL, zieleDefinition } from "../../../zwillingRegler/leitstand/ziele.js";
 import { zielHebel, OPTION_ZEILE } from "../../../zwillingRegler/q1Konzept/aktoren.js";
 import { extraZiele } from "../../../zwillingRegler/messung/ziele.js";
+// 15.12 (REPRISE, H4 ④) : le code de l'app arrive par quellen.code, donné par l'hôte (host/quellenLeser.js) ; le banc le donne pareil.
+const CODE = { sollJeGliederVoll, anteileAusHistorie, GLIEDER, fristGefunden, SELBST_BEREICHE, SELBST_STUFEN, vorschauSatz, HEBEL, zieleDefinition };
+const lesenWasWaere = (q, o) => lesenRoh(q && typeof q === "object" ? { code: CODE, ...q } : q, o);
 
 const HEUTE = "2026-12-15";
 
@@ -296,5 +301,14 @@ describe("O4 · gris : jamais la paie, jamais la Machbarkeit", () => {
     console.log(`O4 maquette V23 : ${zaehler.geprueft} geprüft · ${zaehler.richtig} richtig · ${zaehler.anders} anders`);
     expect(zaehler.anders).toBe(0);
     expect(zaehler.geprueft).toBe(30);
+  });
+});
+
+describe("wasWaere · sans le code de l'app (quellen.code absent)", () => {
+  it("rien n'est calculé : « nicht gelesen », seuls les gris restent", () => {
+    const r = lesenRoh({ leitstand: { soll: { soll: [] }, historie: { zeilen: [] } }, versuche: [{ art: "soll", eingabe: { ziel: "glied:2", wert: 0.9 } }] }, { profil: "master", heute: "2026-12-15" });
+    expect(r.eintraege.every((e) => e.grau)).toBe(true);
+    expect(r.nichtGemessen[0].grund).toBe("nicht gelesen");
+    expect(Object.keys(CODE).sort()).toEqual([...CODE_NOETIG].sort());
   });
 });

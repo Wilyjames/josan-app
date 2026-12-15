@@ -33,6 +33,10 @@ describe("H4 ⑤ écran — la règle mord", () => {
       ['const t = "8 h pro Woche";', "std"],
       ['const t = "8h";', "std"],
       ['const t = "8 Std pro Woche";', "std"],
+      ['const t = tt("Beleg in 48h");', "std"],
+      ['<span title="Frist 48h" />', "std"],
+      ['<button aria-label="in 24 h fällig" />', "std"],
+      ["<p>Spätestens nach 48h</p>", "std"],
       ["<b>{wert ?? 0}</b>", "zero-invente"],
       ["const x = q.anzahl || 0;", "zero-invente"],
       ["s.summe ??= 0;", "zero-invente"],
@@ -57,6 +61,9 @@ describe("H4 ⑤ écran — la règle mord", () => {
       "const n = werte.length ?? 0; // garde:null-ok longueur d'une liste, toujours connue",
       "// 8 h, #000, 12px, <select> : dans un commentaire, sans effet",
       '<p>{wert == null ? "nicht gemessen" : `${wert} Std.`}</p>',
+      // REPRISE 15.12 : des clés réelles de l'app, pas du texte affiché
+      'const k = "frist.objektiv.beleg_48h";',
+      'const k = { id: "netz.eskalation.aufgabe_24h", ziel: "beleg_48h" };',
     ]) expect(regeln(q), q).toEqual([]);
   });
   it("une feuille CSS du Planspiel est lue aussi", () => {

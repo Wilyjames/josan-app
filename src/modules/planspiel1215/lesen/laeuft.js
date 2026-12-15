@@ -44,7 +44,7 @@
 //  Aucun nom de personne : ni porteur, ni « Anlass » (texte libre) ne sortent d'ici ; on dit la fonction et le profil.
 // ============================================================
 import VERTEILUNG_V2 from "../../tagesbericht/profilVerteilungV2.json";
-import { AUTOPILOT_REGEL } from "../../../lib/autopilot/autopilot.js";
+// AUTOPILOT_REGEL (lib/autopilot/autopilot.js) n'est PAS importé : ce module tire supabase (garde H4 ④, REPRISE 15.12) ; l'hôte le donne dans quellen.autopilotRegel.
 import { DROLE_LABEL } from "../../../lib/roles.js";
 
 const liste = (x) => (Array.isArray(x) ? x : []);
@@ -79,13 +79,14 @@ export const ART_TEXT = Object.freeze({
 });
 
 /** L'« art » d'un cran pour le domaine Abläufe, par la règle de l'app (AUTOPILOT_REGEL) ; null = inconnu. */
-export function artVonStufe(n, { an = null, stufe5An = null } = {}) {
+export function artVonStufe(n, { an = null, stufe5An = null, regel = null } = {}) {
   if (!Number.isInteger(n) || n < 1 || n > 5) return null;
   if (an === false) return "aus";
   if (an !== true) return null;
   if (n === 5 && stufe5An !== true) return null;
-  if (n >= AUTOPILOT_REGEL.ALLEIN) return "allein";
-  if (n >= AUTOPILOT_REGEL.NACH_JA) return "ja";
+  if (!regel || !Number.isInteger(regel.ALLEIN) || !Number.isInteger(regel.NACH_JA)) return null;   // règle non transmise : inconnu
+  if (n >= regel.ALLEIN) return "allein";
+  if (n >= regel.NACH_JA) return "ja";
   return "vorschlag";
 }
 
@@ -293,9 +294,9 @@ export function lesenLaeuft(quellen = {}, { profil = null, heute = "", cran = nu
   const appStufe = ap && Number.isInteger(ap.stufe) ? ap.stufe : null;
   const n = Number.isInteger(cran) && cran >= 1 && cran <= 5 ? cran : appStufe;
   if (n == null) ng("Stufe", "Keine Stufe gewählt und keine aus der App gelesen.");
-  const art = n == null ? null : artVonStufe(n, { an, stufe5An });
+  const art = n == null ? null : artVonStufe(n, { an, stufe5An, regel: istObj(q.autopilotRegel) ? q.autopilotRegel : null });
   const stufen = (stufenQ || [1, 2, 3, 4, 5].map((k) => ({ n: k, satz: null }))).map((s) => {
-    const a = artVonStufe(s.n, { an, stufe5An });
+    const a = artVonStufe(s.n, { an, stufe5An, regel: istObj(q.autopilotRegel) ? q.autopilotRegel : null });
     return { art: "stufe", n: s.n, satz: s.satz ? txt(s.satz) : NICHT_GEMESSEN, gewaehlt: s.n === n, ausDerApp: s.n === appStufe,
       wirkung: a, text: s.n === 5 && an === true && stufe5An !== true ? LAEUFT_TEXT.stufe5 : a ? ART_TEXT[a] : `Wirkung: ${NICHT_GEMESSEN}.` };
   });
