@@ -1,0 +1,128 @@
+{
+  "_zweck": "Planspiel 1215 · O10 — les droits SERVEUR des gestes du Planspiel, lus dans supabase/migrations et figés ici (fichier:ligne + fonction + texte exact de la ligne). Le banc rechte-matrix-1215.test.js relit chaque ligne dans le dépôt (fs, aucun réseau) et vérifie que la définition citée est la DERNIÈRE de la fonction. Changer une garde serveur sans changer ce fichier casse le banc.",
+  "verzeichnis": "supabase/migrations",
+  "profile": {
+    "funktion": "zwilling_buero_profile",
+    "datei": "20261213030000_zwilling_katalog_verteilung.sql", "zeile": 113,
+    "text": "create or replace function public.zwilling_buero_profile()",
+    "liste": { "zeile": 115, "text": "select array['master', 'chefin', 'teamleiter', 'einsatzleiter', 'statistiker', 'kraftstoff', 'fuhrpark', 'verwaltung', 'lohn'," },
+    "werte": ["master", "chefin", "teamleiter", "einsatzleiter", "statistiker", "kraftstoff", "fuhrpark", "verwaltung", "lohn", "material", "lnb", "projektmanager", "unterkunft", "fahrgemeinschaft", "qm"]
+  },
+  "helfer": {
+    "zwilling_darf_regeln": {
+      "datei": "20261213030000_zwilling_katalog_verteilung.sql", "zeile": 195,
+      "text": "create or replace function public.zwilling_darf_regeln(p_uid uuid)",
+      "garde": { "zeile": 197, "text": "select public.zwilling_konto_profile(p_uid) && array['chefin', 'master']::text[];" },
+      "profile": ["chefin", "master"]
+    },
+    "zwilling_regler_leitung": {
+      "datei": "20261213090000_zwilling_regler.sql", "zeile": 127,
+      "text": "create or replace function public.zwilling_regler_leitung(p_uid uuid)",
+      "garde": { "zeile": 129, "text": "select case when 'chefin' = any (public.zwilling_konto_profile(p_uid)) then 'chefin'" },
+      "garde2": { "zeile": 130, "text": "when 'master' = any (public.zwilling_konto_profile(p_uid)) then 'master' end;" },
+      "profile": ["chefin", "master"]
+    },
+    "netz_steuerung_leitung": {
+      "datei": "20261201003100_netz_steuerung.sql", "zeile": 103,
+      "text": "create or replace function public.netz_steuerung_leitung()",
+      "garde": { "zeile": 111, "text": "v_wer uuid := public.netz_motor_leitung();" },
+      "garde2": { "zeile": 113, "text": "if not public.netz_steuerung_an() then" },
+      "weiter": "netz_motor_leitung"
+    },
+    "netz_motor_leitung": {
+      "datei": "20261201001100_netz_motor_lauf.sql", "zeile": 52,
+      "text": "create or replace function public.netz_motor_leitung()",
+      "garde": { "zeile": 61, "text": "or public.tagesbericht_ablauf_konto() is distinct from 'leitung' then" },
+      "weiter": "tagesbericht_konto"
+    },
+    "tagesbericht_konto": {
+      "datei": "20261124210000_tagesbericht_basis.sql", "zeile": 264,
+      "text": "create or replace function public.tagesbericht_konto()",
+      "garde": { "zeile": 283, "text": "if coalesce(public.hat_recht_fuer(ich, 'sonder.vollzugriff'), false) then return 'leitung'; end if;" },
+      "weiter": "sonder.vollzugriff"
+    },
+    "sonder.vollzugriff": {
+      "art": "recht",
+      "datei": "20261028030000_w4_rechte_einheit.sql", "zeile": 202,
+      "text": "('sonder.vollzugriff', 'sonder', 'Rechte', 'Voller Zugriff (Administrator-Ebene)'",
+      "garde": { "zeile": 202, "text": "array['master', 'chefin']::text[], array['master']::text[])" },
+      "profile": ["master", "chefin"]
+    }
+  },
+  "gesten": [
+    {
+      "id": "soll", "name": "Ziel der Stunden", "recht": "sollRegeln", "clientProfile": ["master", "chefin"],
+      "lesen": { "funktion": "zwilling_soll_lesen", "datei": "20261213060000_zwilling_soll.sql", "zeile": 67, "text": "create or replace function public.zwilling_soll_lesen()",
+                 "garde": { "zeile": 77, "text": "'darf_regeln', public.zwilling_darf_regeln(ich)," }, "feld": "darf_regeln" },
+      "rpc": [
+        { "funktion": "zwilling_leitstand_soll_setzen", "datei": "20261213140000_zwilling_leitstand_voll.sql", "zeile": 138,
+          "text": "create or replace function public.zwilling_leitstand_soll_setzen(",
+          "garde": { "zeile": 146, "text": "if not public.zwilling_darf_regeln(ich) then raise exception 'Nur Geschäftsführung oder Administrator' using errcode = '42501'; end if;" },
+          "helfer": "zwilling_darf_regeln" },
+        { "funktion": "zwilling_soll_setzen", "intern": true, "datei": "20261213740200_zwilling_q1_soll_garde.sql", "zeile": 18,
+          "text": "create or replace function public.zwilling_soll_setzen(",
+          "garde": { "zeile": 27, "text": "if not public.zwilling_darf_regeln(ich) then raise exception 'Nur Geschäftsführung oder Administrator' using errcode = '42501'; end if;" },
+          "helfer": "zwilling_darf_regeln" }
+      ],
+      "serverProfile": ["chefin", "master"]
+    },
+    {
+      "id": "selbst", "name": "Wie selbstständig", "recht": "selbstDarf", "clientProfile": ["chefin"],
+      "lesen": { "funktion": "zwilling_selbststaendigkeit_lesen", "datei": "20261214120200_autopilot_autonomie.sql", "zeile": 255, "text": "create or replace function public.zwilling_selbststaendigkeit_lesen()",
+                 "garde": { "zeile": 282, "text": "'darf', coalesce(public.zwilling_regler_leitung(ich) = 'chefin', false));" }, "feld": "darf" },
+      "rpc": [
+        { "funktion": "zwilling_selbststaendigkeit_setzen", "datei": "20261214120200_autopilot_autonomie.sql", "zeile": 286,
+          "text": "create or replace function public.zwilling_selbststaendigkeit_setzen(",
+          "garde": { "zeile": 295, "text": "if public.zwilling_regler_leitung(ich) is distinct from 'chefin' then" },
+          "lohn": { "zeile": 301, "text": "if v_b in ('lohn', 'paie') then raise exception 'Lohn bleibt immer Stufe 1' using errcode = '22023'; end if;" },
+          "helfer": "zwilling_regler_leitung", "nur": "chefin" }
+      ],
+      "serverProfile": ["chefin"]
+    },
+    {
+      "id": "fristen", "name": "Fristen", "recht": "reglerRegeln", "clientProfile": ["master", "chefin"],
+      "lesen": { "funktion": "zwilling_regler_lesen", "datei": "20261213600300_n1_zwilling_lesen_schneller.sql", "zeile": 19, "text": "create or replace function public.zwilling_regler_lesen()",
+                 "garde": { "zeile": 49, "text": "'darf_regeln', public.zwilling_regler_leitung(ich) is not null," }, "feld": "darf_regeln" },
+      "rpc": [
+        { "funktion": "zwilling_frist_setzen", "datei": "20261213090000_zwilling_regler.sql", "zeile": 370,
+          "text": "create or replace function public.zwilling_frist_setzen(",
+          "garde": { "zeile": 379, "text": "v_wer := public.zwilling_regler_leitung(ich);" },
+          "garde2": { "zeile": 380, "text": "if v_wer is null then raise exception 'Nur Geschäftsführung oder Administrator' using errcode = '42501'; end if;" },
+          "helfer": "zwilling_regler_leitung" }
+      ],
+      "serverProfile": ["chefin", "master"]
+    },
+    {
+      "id": "vertretung", "name": "Vertretung", "recht": "reglerRegeln", "clientProfile": ["master", "chefin"],
+      "lesen": { "funktion": "zwilling_regler_lesen", "datei": "20261213600300_n1_zwilling_lesen_schneller.sql", "zeile": 19, "text": "create or replace function public.zwilling_regler_lesen()",
+                 "garde": { "zeile": 49, "text": "'darf_regeln', public.zwilling_regler_leitung(ich) is not null," }, "feld": "darf_regeln" },
+      "rpc": [
+        { "funktion": "zwilling_vertretung_setzen", "datei": "20261213600100_n1_netz_eingaben_klar.sql", "zeile": 139,
+          "text": "create or replace function public.zwilling_vertretung_setzen(",
+          "garde": { "zeile": 147, "text": "if not public.zwilling_darf_regeln(ich) then raise exception 'Nur Geschäftsführung oder Administrator' using errcode = '42501'; end if;" },
+          "helfer": "zwilling_darf_regeln" }
+      ],
+      "serverProfile": ["chefin", "master"]
+    },
+    {
+      "id": "netz", "name": "Netz steuern", "recht": "netzLeitung", "clientProfile": ["master", "chefin"],
+      "lesen": null,
+      "rpc": [
+        { "funktion": "netz_steuerung_simulation_melden", "datei": "20261201003700_netz_steuerung_5.sql", "zeile": 41,
+          "text": "create or replace function public.netz_steuerung_simulation_melden(",
+          "garde": { "zeile": 49, "text": "v_wer uuid := public.netz_steuerung_leitung();" },
+          "helfer": "netz_steuerung_leitung" },
+        { "funktion": "netz_steuerung_anwenden", "datei": "20261205100800_netz_steuerung_anwenden_zu.sql", "zeile": 28,
+          "text": "create or replace function public.netz_steuerung_anwenden(",
+          "garde": { "zeile": 36, "text": "v_wer uuid := public.netz_steuerung_leitung();" },
+          "helfer": "netz_steuerung_leitung" }
+      ],
+      "serverProfile": ["master", "chefin"]
+    }
+  ],
+  "grau": [
+    { "id": "lohn", "name": "Lohn" },
+    { "id": "machbarkeit", "name": "Machbarkeit" },
+    { "id": "lexoffice", "name": "Lexoffice" }
+  ]
+}
