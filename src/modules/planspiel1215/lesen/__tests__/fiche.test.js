@@ -9,6 +9,7 @@ import KATALOG from "../../../../../docs/ZWILLING-1213/KATALOG-1213.json";
 import MODELLE from "../../../tagesbericht/__tests__/fixtures/ablaeufe-prod-20261207-nach-v1.json";
 import MAQ from "./fixtures/maquette-v23-fiche.json";
 import RELEVE from "../fiche.gen.json";
+import { hatMenge, istUebung, istMessung, satzSaeubern, faktSaeubern, nameSaeubern, NICHT_GELESEN as NG, LOHN_SATZ_EINSTELLEN } from "../ficheSaeubern.js";
 import * as E from "../../../../lib/entscheidungen.js";
 import { REGEL_ANKER } from "../../../zwillingRegler/anker.js";
 import { DROLE_LABEL, DISPO_ALLOW, DROLE_START } from "../../../../lib/roles.js";
@@ -107,6 +108,40 @@ describe("O7 · mots", () => {
   });
 });
 
+describe("O7 · aucun chiffre ni aucune phrase de l'Übungswelt (demande REPRISE/H1)", () => {
+  it("le relevé généré ne porte aucune quantité, aucune mesure, aucun « erfunden » dans nom, kurz, satz, fakten", () => {
+    const fehler = [];
+    for (const [id, e] of Object.entries(RELEVE.elemente)) {
+      if (e.nurRegister) continue;
+      for (const t of [e.name, e.kurz]) if (istUebung(t) || hatMenge(t) || istMessung(t)) fehler.push(`${id}: ${t}`);
+      if (istUebung(e.satz) || hatMenge(e.satz) || satzSaeubern(e.satz) !== e.satz) fehler.push(`${id}: ${e.satz}`);   // chaque phrase passe la règle
+      if (e.name && /^[A-Z]{1,3}\d{1,3}[a-z]?$/.test(e.name)) fehler.push(`${id}: nom = code ${e.name}`);
+      for (const [k, v] of e.fakten) if (istUebung(k) || istUebung(v) || hatMenge(v) || istMessung(v)) fehler.push(`${id}: ${k} = ${v}`);
+    }
+    expect(fehler.slice(0, 10)).toEqual([]);
+  });
+  it("aucune fiche ne montre un chiffre de la maquette (exemples nommés par H1)", () => {
+    const alles = ALLE.eintraege.map((f) => sichtbar(f).join(" | ")).join("\n");
+    for (const muster of ["211,5", "69 Std.", "Übungswelt", "erfunden", "rechnet ab · bleibt außen"]) expect(alles, muster).not.toContain(muster);
+    for (const f of ALLE.eintraege) if (f.lohn) expect(f.reiter.einstellen.grund, f.id).toBe(LOHN_SATZ_EINSTELLEN);
+  });
+  it("les règles du nettoyage", () => {
+    expect(satzSaeubern("Der Leitstand zeigt alles. Übungswelt: 69 Std. fehlen.")).toBe("Der Leitstand zeigt alles.");
+    expect(satzSaeubern("Ist 211,5 Std. fehlen. Hier hakt es.")).toBe("Hier hakt es.");
+    expect(satzSaeubern("Ist 211,5 Std.")).toBe("");
+    expect(satzSaeubern("Lohn bleibt immer auf Stufe 1.")).toBe("Lohn bleibt immer auf Stufe 1.");
+    expect(faktSaeubern(["Ist", "211,5 Std."])).toEqual(["Ist", NG]);
+    expect(faktSaeubern(["wo es hakt", "Bahnhof 3"])).toEqual(["wo es hakt", NG]);
+    expect(faktSaeubern(["Hält", "Bahnhof 2 und 3"])).toEqual(["Hält", "Bahnhof 2 und 3"]);
+    expect(nameSaeubern("Basis: 53 Ablauf-Modelle")).toBe("Basis: Ablauf-Modelle");
+    expect(nameSaeubern("Blockaden: 5 Ebenen, 4 Gründe")).toBe("Blockaden: Ebenen, Gründe");
+    expect(nameSaeubern("F1 · Was der Fuhrpark unnötig kostet")).toBe("Was der Fuhrpark unnötig kostet");
+    expect(nameSaeubern("Baustelle A (erfunden)")).toBe("Baustelle A");
+    expect(nameSaeubern("Bahnhof 4 · Durchgeführt")).toBe("Bahnhof 4 · Durchgeführt");
+    expect(NACH.get("abl.nachtrag").reiter.was.satz).toMatch(/^Ablauf „.+“: \d+ Schritte\./);
+  });
+});
+
 describe("O7 · paie", () => {
   it("la paie est grise, jamais réglable, jamais jouée, son Soll jamais affiché", () => {
     const lohn = ALLE.eintraege.filter((f) => f.lohn);
@@ -174,7 +209,8 @@ describe("O7 · fiche du profil (audit H1 befund-profile.json, contre le code)",
   it("Lohn : réglages « in der App », jamais ici ; Mitarbeiter et Sakra", () => {
     const l = NACH.get("prof.lohn");
     expect(l.reiter.einstellen.schluessel).toBeNull();
-    expect(l.reiter.einstellen.grund).toMatch(/in der App/);
+    expect(l.reiter.einstellen.grund).toBe("Lohn stellst du im Lohnbereich ein, nicht hier.");
+    expect(l.kurz).toBe("Lohn stellst du im Lohnbereich ein, nicht hier.");
     expect(abschnitt(l, "Sichtbar, nie gespielt")).toBeTruthy();
     expect(abschnitt(NACH.get("prof.mitarbeiter"), "Mein digitaler Zwilling (Karte auf „Heute“)").eintraege.map((x) => x.text)).toEqual(["Schicht", "Fahrt", "Unterkunft", "Material", "Dokumente"]);
     expect(abschnitt(NACH.get("prof.sakra"), "Eine Rolle, kein Profil")).toBeTruthy();

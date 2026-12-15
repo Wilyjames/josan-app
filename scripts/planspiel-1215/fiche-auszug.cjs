@@ -3,7 +3,8 @@
 //         NODE_PATH=$(npm root -g) node scripts/planspiel-1215/fiche-auszug.cjs <dossier>/docs/planspiel-1215/veroeffentlicht
 // Lecture seule : ouvre la page publiée en local (Chromium), lit PL.info / PL.heim / PL.bezug de chaque élément, et le registre
 // element-motor.json. Écrit :
-//   · src/modules/planspiel1215/lesen/fiche.gen.json            (le texte de chaque élément : nom, phrase, faits, technique, liens)
+//   · src/modules/planspiel1215/lesen/fiche.gen.json            (le texte de chaque élément : nom, phrase, faits, technique, liens),
+//     NETTOYÉ par lesen/ficheSaeubern.js : aucun chiffre ni aucune phrase de l'Übungswelt (un fait qui compte → « nicht gelesen »)
 //   · src/modules/planspiel1215/lesen/__tests__/fixtures/maquette-v23-fiche.json (les chiffres que la maquette affiche, pour le contre-calcul)
 // Aucun réseau hors localhost, aucune écriture ailleurs. Ne pas éditer les fichiers produits à la main.
 const http = require("http"), fs = require("fs"), path = require("path");
@@ -33,11 +34,12 @@ srv.listen(0, "127.0.0.1", async () => {
     return { el, prof, abl, sig, kat, anzahl: { ids: PL.ids().length, orte: PL.ORT.size, zeilen: PL.kat().length } };
   });
   await b.close(); srv.close();
+  const { elementSaeubern } = await import(path.join(WURZEL, "src/modules/planspiel1215/lesen/ficheSaeubern.js"));
   const reg = JSON.parse(fs.readFileSync(path.join(D, "element-motor.json"), "utf8")).elemente;
   const elemente = {};
   for (const id of [...new Set([...Object.keys(aus.el), ...Object.keys(reg)])].sort()) {
     const e = aus.el[id] || null, r = reg[id] || null;
-    elemente[id] = e ? { ...e, motor: r } : { name: null, satz: "", gruppe: null, fakten: [], technik: [], bezug: [], heim: null, lohn: false, programmiert: true, motor: r, nurRegister: true };
+    elemente[id] = e ? { ...elementSaeubern(e), motor: r } : { name: null, satz: "", gruppe: null, fakten: [], technik: [], bezug: [], heim: null, lohn: false, programmiert: true, motor: r, nurRegister: true };
   }
   fs.writeFileSync(GEN, `${JSON.stringify({ _quelle: "scripts/planspiel-1215/fiche-auszug.cjs — maquette V23 (reprise/planspiel-maquette-1215), relevé PL.info + element-motor.json ; ne pas éditer à la main", anzahl: { ...aus.anzahl, register: Object.keys(reg).length, elemente: Object.keys(elemente).length }, elemente })}\n`);
   fs.writeFileSync(FIX, `${JSON.stringify({ _quelle: "scripts/planspiel-1215/fiche-auszug.cjs — ce que la maquette V23 affiche (contre-calcul)", prof: aus.prof, abl: aus.abl, sig: aus.sig, kat: aus.kat })}\n`);

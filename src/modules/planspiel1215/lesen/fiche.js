@@ -48,9 +48,12 @@
 //  valeur inconnue → « nicht gemessen » / « nicht gelesen », jamais 0 ; aucun nom de personne ;
 //  les noms techniques restent dans le tiroir « Für die Technik ».
 // ============================================================
-import RELEVE from "./fiche.gen.json";
+import RELEVE_ROH from "./fiche.gen.json";
+import { elementSaeubern, istUebung, LOHN_SATZ_EINSTELLEN } from "./ficheSaeubern.js";
 import { REGEL_ANKER } from "../../zwillingRegler/anker.js";
 
+// garde à la lecture : le relevé passe une seconde fois par le nettoyage (aucun chiffre de la maquette, jamais)
+const RELEVE = { ...RELEVE_ROH, elemente: Object.fromEntries(Object.entries(RELEVE_ROH.elemente).map(([k, v]) => [k, v && !v.nurRegister ? elementSaeubern(v) : v])) };
 export const NICHT_GEMESSEN = "nicht gemessen";
 export const NICHT_GELESEN = "nicht gelesen";
 export const REITER = Object.freeze([
@@ -155,7 +158,7 @@ function zeileFiche(Q, z) {
         abschnitte: [{ titel: "Wer es bekommt", eintraege: wer.map((p, n) => ({ text: nameProfil(Q, p) || NICHT_GELESEN, ziel: `prof.${p}`, extra: n === 0 ? "zuerst" : "auch" })) }],
         hinweis: `Eine von ${Q.katalog.length} Zeilen des Katalogs: die eine Verteiltabelle der App.`,
       },
-      einstellen: lohn ? { schluessel: null, grund: "Lohn: hier wird nichts eingestellt." } : { schluessel: { ort: "org.haende", zeile: z.id, bereich: z.d, art: z.art }, grund: null },
+      einstellen: lohn ? { schluessel: null, grund: LOHN_SATZ_EINSTELLEN } : { schluessel: { ort: "org.haende", zeile: z.id, bereich: z.d, art: z.art }, grund: null },
       wasWaere: lohn ? { schluessel: null, grund: "Lohn wird nie durchgespielt." } : { schluessel: { ort: "kat", zeile: z.id }, grund: null },
     },
     technik: sicht([["Zeile", z.id], ["Modul", z.m], ["Bereich", z.d], ["Ausgelöst durch", z.a], ["Zuständig", z.h], ["Empfänger", (z.v || []).join(", ")]]),
@@ -177,7 +180,7 @@ function elementName(id, Q = {}) {
   if ((m = /^abl\.(.+)$/.exec(id)) && Q.modelleNach && Q.modelleNach.get(m[1])) return Q.modelleNach.get(m[1]).name;
   const e = RELEVE.elemente[id];
   if (e && e.name) return e.name;
-  if (e && e.motor && e.motor.schirm) return `Eintrag im Fenster „${e.motor.schirm}“`;
+  if (e && e.motor && e.motor.schirm) return `Eintrag im Fenster „${fensterWort(e.motor.schirm)}“`;
   return id;
 }
 
@@ -303,6 +306,20 @@ const PFAD = /\b(?:src|docs|supabase|scripts)\/\S+/;
 // les 4 signaux protégés (src/lib/entscheidungen.js#ZWILLING_GESCHUETZT) — repli si la lecture manque : jamais par le catalogue
 export const GESCHUETZT_STANDARD = Object.freeze(["lohn_ist_abweichung", "monat_nicht_abschliessbar", "lohn_abrechnung_ungesehen", "abwesenheit_offen"]);
 const ABLAUF_MOTOR = { datei: "src/modules/tagesbericht/profilVerteilungV2.json", funktion: "netz_profil_verteilung_lesen (profilVerteilungRepository.lesen)" };
+// le nom d'un écran, lisible : sans parenthèses ni chemin ; un écran d'exercice ne garde que son premier mot
+const fensterWort = (sch) => {
+  if (!sch) return "";
+  const t = String(sch).replace(/\s*\([^)]*\)/g, "").trim();
+  return istUebung(t) || PFAD.test(t) || CODE.test(t) ? t.split("›")[0].trim() : t;
+};
+// la phrase d'un Ablauf, recalculée sur les modèles de la prod (jamais le nombre de la maquette)
+function ablaufSatz(Q, m) {
+  if (!m || m[1] !== "abl" || !Q.modelleNach) return "";
+  const a = Q.modelleNach.get(m[2]);
+  if (!a) return "";
+  const n = a.schritte.length, ohne = a.schritte.filter((s) => !schrittProfile(s).length).length;
+  return `Ablauf „${a.name}“: ${n} ${n === 1 ? "Schritt" : "Schritte"}.${ohne ? ` ${ohne === 1 ? "Ein Schritt geht" : `${ohne} Schritte gehen`} an den Träger der Funktion an diesem Tag.` : ""}`;
+}
 function elementFiche(Q, id, nicht, viewer = null) {
   const roh = RELEVE.elemente[id];
   const e = roh && roh.motor && VERBOTEN_DATEI.test(roh.motor.datei || "") ? { ...roh, motor: { ...roh.motor, ...ABLAUF_MOTOR } } : roh;
@@ -315,7 +332,7 @@ function elementFiche(Q, id, nicht, viewer = null) {
   const technik = sicht([...(e.technik || []).map(([k, v]) => [k, ohneVerboten(v)]), ...(e.fakten || []).filter(([, v]) => PFAD.test(String(v))).map(([k, v]) => [k, ohneVerboten(v)]), e.schluessel ? ["Schalter", e.schluessel] : null,
     ...(e.motor ? [["Datei", e.motor.datei && e.motor.datei !== "—" ? e.motor.datei : null], ["Funktion im Code", e.motor.funktion ? ohneVerboten(e.motor.funktion) : null], ["Fenster", e.motor.schirm], ["Weg", e.motor.route], ["Komponente", e.motor.komponente]] : []), ["Element", id]]);
   const was = {
-    satz: e.satz || (e.motor && e.motor.schirm ? `Ein Teil des Fensters „${e.motor.schirm}“ der App.` : NICHT_GELESEN),
+    satz: ablaufSatz(Q, m) || e.satz || (e.motor && fensterWort(e.motor.schirm) ? `Ein Teil des Fensters „${fensterWort(e.motor.schirm)}“ der App.` : NICHT_GELESEN),
     schutz: lohn ? LOHN_SATZ : null, stand: e.nurRegister ? "Gebaut und in der App" : GEBAUT(e.programmiert),
     wer: e.wer || null, heim: e.heim && e.heim !== id ? { text: elementName(e.heim, Q), ziel: e.heim } : null,
     fakten: fakten.map(([k, v]) => [klar(k, Q), klar(v, Q)]),
@@ -333,7 +350,7 @@ function elementFiche(Q, id, nicht, viewer = null) {
   else if (m && m[1] === "sig") abschnitte = passiertSignal(Q, m[2], nicht);   // un signal de paie : qui le reçoit, jamais un montant
   else if (id === "prof.mitarbeiter") abschnitte = passiertMitarbeiter();
   else if (id === "prof.sakra") abschnitte = passiertSakra();
-  else if (m && m[1] === "prof" && nameProfil(Q, m[2])) abschnitte = [...(lohn ? [{ titel: "Sichtbar, nie gespielt", eintraege: [{ text: "Bahnhof 6 · Freigegeben" }, { text: "Selbstständigkeit: immer Stufe 1" }, { text: "Soll, Frist, Vertretung und Träger: stellt die Leitung in der App ein, nie hier" }] }] : []), ...passiertProfil(Q, m[2], nicht), ...profilEigenes(Q, m[2], nicht, viewer)];
+  else if (m && m[1] === "prof" && nameProfil(Q, m[2])) abschnitte = [...(lohn ? [{ titel: "Sichtbar, nie gespielt", eintraege: [{ text: "Bahnhof 6 · Freigegeben" }, { text: "Selbstständigkeit: immer Stufe 1" }, { text: "Soll, Frist, Vertretung und Träger: stellt die Leitung im Lohnbereich der App ein, nie hier" }] }] : []), ...passiertProfil(Q, m[2], nicht), ...profilEigenes(Q, m[2], nicht, viewer)];
   else if (lohn) abschnitte = [{ titel: "Sichtbar, nie gespielt", eintraege: [{ text: "Bahnhof 6 · Freigegeben" }, { text: "Selbstständigkeit: immer Stufe 1" }, { text: "Autopilot: keine Domäne für den Lohn" }] }];
   else if (m && m[1] === "prof") abschnitte = passiertProfil(Q, m[2], nicht);
   else if (gn) abschnitte = [{ titel: "Wer diesen Bahnhof hält", eintraege: BAHNHOF[+gn[1]].halter.map((p) => ({ text: nameProfil(Q, p) || NICHT_GELESEN, ziel: `prof.${p}`, extra: "hält ihn" })) }];
@@ -345,7 +362,7 @@ function elementFiche(Q, id, nicht, viewer = null) {
     reiter: {
       was,
       passiert: { abschnitte, verbunden, hinweis: abschnitte.length || verbunden.length ? null : "Für dieses Element ist nichts weiter hinterlegt." },
-      einstellen: lohn ? { schluessel: null, grund: id === "prof.lohn" ? "Soll, Frist, Vertretung und Träger stellt die Leitung in der App ein, nie hier: Lohn bleibt außen." : "Hier wird nichts eingestellt: Lohn bleibt außen." } : { schluessel: { ort, element: id }, grund: e.ort ? null : "Eingestellt wird am Ort im Bild." },
+      einstellen: lohn ? { schluessel: null, grund: LOHN_SATZ_EINSTELLEN } : { schluessel: { ort, element: id }, grund: e.ort ? null : "Eingestellt wird am Ort im Bild." },
       wasWaere: lohn ? { schluessel: null, grund: "Lohn wird nie durchgespielt." } : { schluessel: { ort, element: id }, grund: null },
     },
     technik,
