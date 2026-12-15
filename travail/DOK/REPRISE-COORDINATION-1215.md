@@ -99,7 +99,9 @@ Outils de pose (sur le bus) :
 - Front prod : `1134baef47` (`dok/revue-1215`). Clés allumées à 01:44Z : `hotfix:stunden_einmal_1215`, `hotfix:wirkung_datum_1215`, `hotfix:neue_baustelle_paar_1215`. Paie IDENTIQUE, +5 propre.
 - Migration `20261214120900_netz_wortliste_schnell` posée à 01:22Z, paie IDENTIQUE.
 
-**JETON DE POSE** : une seule main pose. DOK le garde jusqu'à la clé `hotfix:machbarkeit_paar_1215`, puis écrit « JETON → REPRISE » dans `travail/DOK/SYNC-1214.md`. Avant cette ligne, ne lance ni `dg-m8`, ni `sg-m8`, ni `mig.sh` en staging ou en prod.
+**PASSATION 02:20Z — LIS D'ABORD `travail/DOK/PASSATION-1215.md` et les `travail/<FENÊTRE>/PASSATION-1215.md` de chaque fenêtre. Le jeton de pose est À TOI depuis 02:20Z.**
+
+**JETON DE POSE** (historique) : une seule main pose. DOK le garde jusqu'à la clé `hotfix:machbarkeit_paar_1215`, puis écrit « JETON → REPRISE » dans `travail/DOK/SYNC-1214.md`. Avant cette ligne, ne lance ni `dg-m8`, ni `sg-m8`, ni `mig.sh` en staging ou en prod.
 
 **Poses en cours ou prêtes** (vérifie d'abord dans le SYNC si elles ont abouti)
 1. `dok/kette-zp-1215` @`0e676f35de`. Contenu :
