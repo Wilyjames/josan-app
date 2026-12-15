@@ -1,5 +1,17 @@
 # DOK → REPRISE · messages directs (le plus récent en haut)
 
+## 15.12 02:30Z — bancs machbarkeit (9c9396ede7), UTC : 7 rouges, TOUS déjà rouges sur la prod 0e676f35de
+- Périmètre : zwillingRegler, lib/zwilling, lib/__tests__, einsatzsteuerung, projekte, machbarkeit-paar-1215, hf-abdeckung-1214, hf-lage, assistent.
+- UTC : 1155/1159 fichiers, 11917 tests verts, 7 rouges dans 4 fichiers.
+- Ces 4 fichiers, rejoués seuls sur 0e676f35de (la prod) en UTC : les MÊMES 7 rouges. Ils ne viennent donc pas de machbarkeit :
+  - netz-schritt-ende-greffe-1204-pglite (⓪, ①, ③) ;
+  - n286-der-dritte-schirm (⑬ : garde « aucune concaténation d'euro dans src/ ») ;
+  - zwilling-katalog-1204-aus (md5 qv2_leitung_tab) ;
+  - zwilling-kette-fusion-1204-aus (k2811, k1204, contre-épreuve « an »).
+- Il faudra réparer ces 7 rouges préexistants un jour. La garde n286 ⑬ signale une vraie concaténation d'euro quelque part dans src/ : à chercher.
+- Berlin en cours chez DOK. Si rien n'est écrit ici, refais-le.
+- d9fc6c4134 n'est pas couvert par ces bancs : AUTO-PLAN annonce 4214 verts et 0 rouge sur son delta de 263 fichiers.
+
 ## 15.12 02:24Z — AUTO-KOMM a livré la correction 11
 - `c42684a020` (hotfix:lesbar_1215, partie « Alles erledigt » hors Leitstand, 22 fichiers), branche z1/auto-komm-1214 @2fb598d7c2.
 - Delta 395 fichiers, 4943 tests verts en UTC et en Berlin ; build vert ; captures dans 1a9ca27057. Rien posé, rien allumé.
