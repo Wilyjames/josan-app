@@ -174,7 +174,7 @@
     // ---------- les cinq questions : le contenu du panneau ----------
     const F = (schl, titel, n, inhalt, offen) => { const o = F.offen(schl, offen); return `<section class="pl-fach${o ? " offen" : ""}"><button class="pl-fach-k" data-fach="${esc(schl)}" aria-expanded="${o}"><span>${esc(titel)}</span>${n != null ? `<em>${esc(n)}</em>` : ""}<i></i></button>${o ? `<div class="pl-fach-i">${inhalt}</div>` : ""}</section>`; };
     F.offen = (schl, std) => OFFEN.has(schl) || (!!std && !OFFEN.has(`-${schl}`));
-    const dossierZeile = (d) => `<button class="pl-z${d.zustand === "eng" ? " dringend" : ""}" data-geh="${esc(d.id)}"><span>${esc(d.name)}</span><em>Schritt ${d.nr} von ${d.von} · ${esc(PL.kurz(d.text, 34))}</em></button>`;
+    const dossierZeile = (d) => `<button class="pl-z${d.zustand === "eng" ? " dringend" : ""}" data-geh="${esc(d.id)}"><span>${esc(d.name)}</span><em>${d.startName ? `Ablauf der ${esc(d.startName)} · ` : ""}Schritt ${d.nr} von ${d.von} · ${esc(PL.kurz(d.text, 30))}</em></button>`;
     const spielZeile = (s, t, u) => `<button class="pl-z spiel" data-spiel="${esc(s)}"><span>${esc(t)}</span><em>${esc(u)}</em></button>`;
     function ueberblick() {
       const k = M.ketteJetzt(), eng = k.engpass, e = k.glieder[eng - 1], sl = M.schleife(), offen = A.bedingungen().filter((b) => b.offen > 0), D = S.dossiers(), w = A.welt(), T = [], n = K.haeuser().length, el = PL.ids().filter((id) => !PL.ORT.has(id)).length;

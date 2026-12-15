@@ -255,14 +255,15 @@ window.PL = (() => {
   const gliedNr = (key) => { for (let n = 1; n <= 7; n += 1) if (A.glied(n).key === key) return n; return 0; };
   function profil(p) {
     const st = (A.stadt() && A.stadt().profile[p]) || null, fn = A.funktionen().filter((f) => f.abteilung === p).map((f) => f.id);
-    const schritte = []; A.ablaeufe().forEach((a) => a.schritte.forEach((s) => { if (fn.includes(s.f)) schritte.push({ ablauf: a.id, nr: s.nr, f: s.f, frist: s.frist }); }));
+    // les pas d'un profil : la répartition pas par pas de l'app (Profil-Verteilung v2), pas la fonction
+    const schritte = []; A.ablaeufe().forEach((a) => a.schritte.forEach((s) => { const ps = s.ps || (abtVon(s.f) ? [abtVon(s.f)] : []); if (ps.includes(p)) { const t = (s.teile || []).find((x) => x.p === p); schritte.push({ ablauf: a.id, nr: s.nr, f: s.f, frist: t && t.frist != null ? t.frist : s.frist, titel: t ? t.titel : s.titel || null, teil: !!t }); } }));
     const signale = A.signale().filter((s) => s.funktion_id && fn.includes(s.funktion_id));
     const bed = A.bedingungen().filter((b) => b.profil === p);
     return { p, name: pname(p), rolle: st ? klar(st.rolle) : "", ziele: st ? st.ziele || [] : [], hebel: st ? st.hebel || [] : [], last: st ? st.last : (A.stadt().extra || {})[p] || 0,
       bahnhoefe: st && st.glieder ? st.glieder.map(gliedNr).filter(Boolean) : [], funktionen: fn, schritte, ablaeufe: [...new Set(schritte.map((s) => s.ablauf))], signale, bedingungen: bed, vertretung: VERTRETUNG[p] || null };
   }
   // où passe un Ablauf : la suite des profils (une fonction sans Abteilung = pas de lieu)
-  function ablaufWeg(a) { return a.schritte.map((s) => { const p = abtVon(s.f); return { nr: s.nr, f: s.f, p, ort: p && ORT.has(`prof.${p}`) ? `prof.${p}` : null, frist: s.frist, lohn: p === "lohn" }; }); }
+  function ablaufWeg(a) { return a.schritte.map((s) => { const p = s.p !== undefined ? s.p : abtVon(s.f), ps = s.ps || (p ? [p] : []); return { nr: s.nr, f: s.f, p, ps, teile: s.teile || null, titel: s.titel || null, offen: s.offen || null, ort: p && ORT.has(`prof.${p}`) ? `prof.${p}` : null, frist: s.frist, lohn: p === "lohn" }; }); }
   const ablaufName = (id) => { const r = roh(`abl.${id}`); return r && r.name ? klarRoh(r.name) : menschlich(id); };
   const ablaufKurz = (id) => ablaufName(id).replace(/ \((?:Ergänzung zur Kette|Ergänzung)\)$/, "");
   const ablaufTexte = (id) => klarRoh(fakt(roh(`abl.${id}`), "Schritte") || "").split(" · ").map((x) => x.trim().replace(/^\d+\.\s*/, ""));

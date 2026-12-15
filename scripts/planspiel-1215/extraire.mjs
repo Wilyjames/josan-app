@@ -11,6 +11,19 @@ const json = (p) => req(path.join(WURZEL, p));
 
 const katalog = json("docs/ZWILLING-1213/KATALOG-1213.json");                       // = le seed de 20261213030000_zwilling_katalog_verteilung.sql
 const modelle = json("src/lib/zwilling/katalogModelle-1204.gen.json");
+// La répartition PAS PAR PAS des Abläufe entre les profils (Profil-Verteilung v2 du 07.12, clé netz:profil_verteilung_1207, « an » en prod) :
+// chaque pas reçoit UN profil (`profil`) ou des PARTIES (`teile`) ; les pas refusés d'avance (Lohn, quatre yeux) restent à la fonction.
+const verteilung = json("src/modules/tagesbericht/profilVerteilungV2.json");
+const V2 = new Map(verteilung.ablaeufe.map((a) => [a.id, new Map(a.schritte.map((s) => [s.nr, s]))]));
+const V2_NEIN = new Map((verteilung.nicht_anwendbar || []).map((x) => [`${x.ablauf_id}#${x.nr}`, x]));
+const ABT = Object.fromEntries(modelle.funktionen.map((f) => [f.id, f.abteilung]));
+function schrittProfil(aid, s) {
+  const v = V2.get(aid) && V2.get(aid).get(s.nr), nein = V2_NEIN.get(`${aid}#${s.nr}`);
+  if (v && v.profil) return { p: v.profil, ps: [v.profil], teile: null, titel: v.titel, quelle: "v2" };
+  if (v && v.teile) return { p: v.teile[0].profil, ps: [...new Set(v.teile.map((t) => t.profil))], teile: v.teile.map((t) => ({ p: t.profil, titel: t.titel, frist: t.frist_werktage })), titel: v.titel, quelle: "v2" };
+  const f = ABT[s.funktion_id] || null;
+  return { p: f, ps: f ? [f] : [], teile: null, titel: nein ? nein.titel : null, quelle: nein ? `nicht_anwendbar:${nein.grund}` : "funktion", offen: nein ? { grund: nein.grund, vorschlag: nein.vorschlag, text: nein.text } : null };
+}
 const netz = json("src/lib/zwilling/netzKern.gen.json");
 const manifest = json("src/modules/zwillingRegler/messung/schalterManifest.json");
 const { DROLE_LABEL } = await imp("src/lib/roles.js");
@@ -63,7 +76,8 @@ const listen = {
     inhaberin: katalog.filter((z) => z.eig).length,
     beispiele: katalog.filter((_, i) => i % 97 === 0).map((z) => ({ id: z.id, d: z.d, m: z.m, e: z.e, art: z.art, v: z.v })),
   },
-  ablaeufe: modelle.modelle.map((m) => ({ id: m.id, ergaenzung: !!m.ergaenzung, schritte: m.schritte.map((s) => ({ nr: s.nr, f: s.funktion_id, frist: s.frist_werktage })) })),
+  ablaeufe: modelle.modelle.map((m) => ({ id: m.id, ergaenzung: !!m.ergaenzung, schritte: m.schritte.map((s) => ({ nr: s.nr, f: s.funktion_id, frist: s.frist_werktage, ...schrittProfil(m.id, s) })) })),
+  verteilung: { quelle: "src/modules/tagesbericht/profilVerteilungV2.json", version: verteilung.version, schluessel: "netz:profil_verteilung_1207", hinweise: verteilung.hinweise || [] },
   funktionen: modelle.funktionen,
   signale: netz.register,
   starter: netz.starter,

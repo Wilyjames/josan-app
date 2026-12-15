@@ -347,8 +347,9 @@ ${folge.length ? `<div class="pl-sp-chips">${folge.map((f) => `<button class="pl
   const schrittWort = (roh) => { const mm = /^(.*?)\s*\((\d+) WT\):\s*(.*)$/.exec(roh || ""); return PL.kurz(mm ? mm[3] || mm[1] : roh || "", 96); };
   function dossiers() {
     return PL.ids().filter((id) => /^dossier\./.test(id)).map((id) => { const aid = id.slice(8), a = ablauf(aid), r = PL.roh(id); if (!a || !r) return null; const m = /Schritt (\d+)/.exec(r.satz || ""), nr = m ? +m[1] : 1, w = PL.ablaufWeg(a), s = w[nr - 1], t = PL.ablaufTexte(aid), nx = w[nr] || null;
-      return { id, ablauf: aid, name: PL.ablaufName(aid), nr, von: w.length, ort: s && s.ort ? s.ort : "netz", p: s && !s.lohn && s.p ? s.p : null, profil: s && s.p ? pn(s.p) : PL.funktionName(a.schritte[nr - 1].f), zustand: r.zustand || "ok", text: PL.klar(r.zustandText || "läuft"),
-        schritt: schrittWort(t[nr - 1]), frist: s ? s.frist : null, weiter: nx ? { p: nx.lohn ? "lohn" : nx.p || null, nr: nr + 1, schritt: nx.lohn ? "" : schrittWort(t[nr]), frist: nx.frist } : null }; }).filter(Boolean);
+      const ps = s && !s.lohn ? s.ps || (s.p ? [s.p] : []) : [], st = w[0] && w[0].p && w[0].p !== "lohn" ? w[0].p : null;
+      return { id, ablauf: aid, name: PL.ablaufName(aid), nr, von: w.length, ort: s && s.ort ? s.ort : "netz", p: ps[0] || null, ps, start: st, startName: st ? pn(st) : "", profil: ps.length ? ps.map(pn).join(" + ") : PL.funktionName(a.schritte[nr - 1].f), zustand: r.zustand || "ok", text: PL.klar(r.zustandText || "läuft"),
+        schritt: schrittWort(s && s.titel ? s.titel : t[nr - 1]), frist: s ? s.frist : null, weiter: nx ? { p: nx.lohn ? "lohn" : nx.p || null, ps: nx.lohn ? ["lohn"] : nx.ps || (nx.p ? [nx.p] : []), nr: nr + 1, schritt: nx.lohn ? "" : schrittWort(nx.titel || t[nr]), frist: nx.frist } : null }; }).filter(Boolean);
   }
   // ---------- ce qui attend un profil : « Du bist dran » ----------
   //  dran   = les dossiers arrêtés à SON pas (le train est devant son bâtiment) ;
@@ -359,11 +360,11 @@ ${folge.length ? `<div class="pl-sp-chips">${folge.map((f) => `<button class="pl
     const D = dossiers(), karten = []; let sl = null; try { sl = M.schleife(); } catch (e) { sl = null; }
     if (sl && sl.stand === "vorschlag" && sl.hebel && sl.hebel.profil === p) karten.push({ glied: sl.glied, text: sl.hebel.text });
     const rang = (d) => (d.zustand === "eng" ? 0 : d.zustand === "zb" ? 1 : 2), ord = (l) => l.slice().sort((a, b) => rang(a) - rang(b));
-    return { dran: ord(D.filter((d) => d.p === p)), bald: ord(D.filter((d) => d.p !== p && d.weiter && d.weiter.p === p)), karten };
+    return { dran: ord(D.filter((d) => d.ps.includes(p))), bald: ord(D.filter((d) => !d.ps.includes(p) && d.weiter && d.weiter.ps.includes(p))), karten };
   }
   // tous les profils à la fois (la vue de la Leitung) : qui a quoi devant sa porte
   function werIstDran() {
-    const je = new Map(); dossiers().forEach((d) => { const k = d.p || "?"; if (!je.has(k)) je.set(k, []); je.get(k).push(d); });
+    const je = new Map(); dossiers().forEach((d) => (d.ps.length ? d.ps : ["?"]).forEach((k) => { if (!je.has(k)) je.set(k, []); je.get(k).push(d); }));
     return [...je.entries()].map(([p, l]) => ({ p: p === "?" ? null : p, name: p === "?" ? l[0].profil : pn(p), liste: l, eng: l.filter((d) => d.zustand === "eng").length })).sort((a, b) => b.eng - a.eng || b.liste.length - a.liste.length);
   }
 
