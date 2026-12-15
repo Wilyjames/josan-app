@@ -202,7 +202,7 @@ describe("③ R51 · clé AN : « 69 Std. zu prüfen », jamais une perte défin
       if (offen === 3) {   // les annulations retrouvables : par chantier, sans signe de perte
         expect(t, m).toContain("Zu prüfen je Projekt Bahnübergang km 8,4 (erfunden) 45 Std.");
         expect(t, m).toContain("Weiche 3 · Ostbahnhof (erfunden) 24 Std.");
-        expect(t, m).toContain("3. Bestätigt · 211,5 Std. · 69 Std. zu prüfen");
+        if (nom !== "kopfAus") expect(t, m).toContain("3. Bestätigt · 211,5 Std. · 69 Std. zu prüfen");   // l'en-tête du maillon ouvert de la frise (sans frise : la colonne, plus haut)
       }
     }
   });
