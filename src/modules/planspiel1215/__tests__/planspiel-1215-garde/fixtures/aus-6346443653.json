@@ -1,0 +1,158 @@
+{
+ "mz-leer-geschaeftsfuehrung": [
+  "b8b74c8a4f0f73f2263fdc3043e16df256852816e7550936ce601d134b8a0e16",
+  32217
+ ],
+ "mz-voll-geschaeftsfuehrung": [
+  "007d573ab55f77f41b4247bb9416a62c2b25c25696371f20e9bea039acb6eb93",
+  34219
+ ],
+ "mz-leer-administrator": [
+  "b8b74c8a4f0f73f2263fdc3043e16df256852816e7550936ce601d134b8a0e16",
+  32217
+ ],
+ "mz-voll-administrator": [
+  "007d573ab55f77f41b4247bb9416a62c2b25c25696371f20e9bea039acb6eb93",
+  34219
+ ],
+ "mz-leer-disposition": [
+  "b8b74c8a4f0f73f2263fdc3043e16df256852816e7550936ce601d134b8a0e16",
+  32217
+ ],
+ "mz-voll-disposition": [
+  "007d573ab55f77f41b4247bb9416a62c2b25c25696371f20e9bea039acb6eb93",
+  34219
+ ],
+ "mz-leer-lohn": [
+  "b8b74c8a4f0f73f2263fdc3043e16df256852816e7550936ce601d134b8a0e16",
+  32217
+ ],
+ "mz-voll-lohn": [
+  "007d573ab55f77f41b4247bb9416a62c2b25c25696371f20e9bea039acb6eb93",
+  34219
+ ],
+ "mz-fehler": [
+  "60dfedf65ce1ae2eb3cfe1abffc9d3ac78ee61adaceca2118af4a4f4c95fb0f2",
+  23293
+ ],
+ "mz-laedt": [
+  "437f0164697e6cbb66accac5e09c05ea2905c99670c320d5ebf19a653b665da3",
+  23095
+ ],
+ "mz-lage-voll": [
+  "db25c25d88308063a54b405c2c47bdfe972a0026bb527a2640f913bc43a6d95e",
+  21842
+ ],
+ "mz-lage-leer": [
+  "20f54d855d03983423ebbacdb4af48c56f66c94c80d0cfb60985acdde46eb0fa",
+  19840
+ ],
+ "regler-karte": [
+  "c2012883094a90b9387013f231931d0f952c3a3f151c6ec135ae75c003020007",
+  12421
+ ],
+ "regler-panel-ziele-darf": [
+  "6568a96ae8e5a1ac93252f085d42115fe6be18faea00b8d31859a761c64f9e25",
+  70755
+ ],
+ "regler-panel-glieder-darf": [
+  "59830c08ce51bbe88ffc15b8c399be968c4f1035719a8ec8a286f1daa6053a03",
+  68692
+ ],
+ "regler-panel-fristen-darf": [
+  "19a4f1884ae60fea8720b7ebac4db0f4166cc8e282b12bbddd3af6425da7166d",
+  84500
+ ],
+ "regler-panel-szenarien-darf": [
+  "24cbcacf8b2449db7326cecd9eac38cea78e4c816b2c40dbf9b1e7ad11d6df07",
+  71852
+ ],
+ "regler-panel-vergleich-darf": [
+  "2e9d5349b2ea1181079a47b4e39008f45b114b17e00e52a987dcee4a84932271",
+  68687
+ ],
+ "regler-panel-autonomie-darf": [
+  "c02f38b603eb2051b293fcf067e7c6b5a63cc53e55c0cdc08994aacdb66913af",
+  68851
+ ],
+ "regler-panel-uebersicht-darf": [
+  "794b6e7ac18b756f276e063393d361f0a22e95c299fb9dd9fd288e5a1c8fd946",
+  80109
+ ],
+ "regler-panel-verlauf-darf": [
+  "a374da143933c5f3f72242b19d998eb5a5c4d3a63aa58c8b5d4f6989f979cd9d",
+  69000
+ ],
+ "regler-panel-einstellen-darf": [
+  "577eaca5bb86f30e70c1d56d9547d5aae1921000589ea75665be13c6d1f2d5f3",
+  68957
+ ],
+ "regler-panel-schwellen-darf": [
+  "8f6204153073f3661f854397ca59b324ff9d657233fccab28066af13b7ef4c20",
+  71409
+ ],
+ "regler-ziel-darf": [
+  "fc4875591170337f5503c60237840a1ff89fd28726f4eeb9b334a3bb3b059907",
+  70833
+ ],
+ "regler-seite-darf": [
+  "93a03f9e56f58f7a0bb99c0913a9e885254b7fa3312efc085f24807abd94fd88",
+  70461
+ ],
+ "regler-panel-ziele-liest": [
+  "6568a96ae8e5a1ac93252f085d42115fe6be18faea00b8d31859a761c64f9e25",
+  70755
+ ],
+ "regler-panel-glieder-liest": [
+  "59830c08ce51bbe88ffc15b8c399be968c4f1035719a8ec8a286f1daa6053a03",
+  68692
+ ],
+ "regler-panel-fristen-liest": [
+  "c0abcc0458c28711c9c5d28e254bcf62c74cbe7160d6914341976d142c0290a7",
+  84485
+ ],
+ "regler-panel-szenarien-liest": [
+  "24cbcacf8b2449db7326cecd9eac38cea78e4c816b2c40dbf9b1e7ad11d6df07",
+  71852
+ ],
+ "regler-panel-vergleich-liest": [
+  "2e9d5349b2ea1181079a47b4e39008f45b114b17e00e52a987dcee4a84932271",
+  68687
+ ],
+ "regler-panel-autonomie-liest": [
+  "c02f38b603eb2051b293fcf067e7c6b5a63cc53e55c0cdc08994aacdb66913af",
+  68851
+ ],
+ "regler-panel-uebersicht-liest": [
+  "edbca018f9dd8d69ed30ffe2130d63887d1a2100f8105d650a78f2749c6da9c8",
+  76551
+ ],
+ "regler-panel-verlauf-liest": [
+  "a374da143933c5f3f72242b19d998eb5a5c4d3a63aa58c8b5d4f6989f979cd9d",
+  69000
+ ],
+ "regler-panel-einstellen-liest": [
+  "577eaca5bb86f30e70c1d56d9547d5aae1921000589ea75665be13c6d1f2d5f3",
+  68957
+ ],
+ "regler-panel-schwellen-liest": [
+  "80f376371fc9bc4528d51698cb3c4cf4b4ea69ec85b90f72e41a962d9237c28a",
+  71568
+ ],
+ "regler-ziel-liest": [
+  "888152e320e98b3b5548c1d531f903297775066fb42d07aefb387c807aa5903c",
+  70428
+ ],
+ "regler-seite-liest": [
+  "93a03f9e56f58f7a0bb99c0913a9e885254b7fa3312efc085f24807abd94fd88",
+  70461
+ ],
+ "regler-panel-laedt": [
+  "543d0bbd2e644c87c77dfffade2891a77e97ec70cd0ca8ebd15fa110690107a5",
+  30149
+ ],
+ "regler-panel-fehler": [
+  "79954dab404300d246b9d9b925fb4ff4cc6d5dc640afeef5580d1a29f515e37b",
+  30605
+ ]
+}
