@@ -157,7 +157,9 @@
 .e2n:focus{outline:none}.e2n:hover .e2-karte,.e2n:focus-visible .e2-karte{stroke-opacity:1;stroke-width:2;fill:#12293A}
 .e2-svg [data-e]{transition:opacity .35s}.e2-svg [data-e].aus{opacity:.16}.e2-svg.fokus .e2-netz{opacity:.5}.e2-svg.fokus #e2-stunden{opacity:.3}
 .e2-svg .e2-l-ring,.e2-svg .e2-l-haupt,.e2-svg #e2-knoten>g,.e2-svg .e2-turm,.e2-svg .e2-bau{transition:opacity .45s}
-.e2-svg .e2-rk{display:none}.e2-zst{pointer-events:none}
+.e2-svg .e2-rk,.e2-svg .e2-al{display:none}.e2-svg.bw-alles .e2-al{display:block}.e2-svg.bw-alles #e2-knoten>g,.e2-svg.bw-alles .e2-bau,.e2-svg.bw-alles #e2-stunden{display:none}.e2-svg.bw-alles .e2-netz{opacity:.12}
+.e2-zeile:hover .e2-karte,.e2-zeile:focus-visible .e2-karte{fill-opacity:1;fill:#16344A;stroke:none}
+@media (min-width:48.0625rem){.e2-alles{display:none!important}}@media (max-width:48rem){.e2-svg .e2-al{display:none!important}}.e2-zst{pointer-events:none}
 .e2-svg.bw-stunden .e2-l-ring,.e2-svg.bw-stunden .e2-k-abt,.e2-svg.bw-stunden .e2-bau{opacity:.28}
 .e2-svg.bw-ablauf .e2-l-haupt,.e2-svg.bw-ablauf .e2-k-halt,.e2-svg.bw-zwilling .e2-l-haupt,.e2-svg.bw-zwilling .e2-k-halt{opacity:.28}
 .e2-svg.bw-mein .e2-l-ring,.e2-svg.bw-signale .e2-l-ring,.e2-svg.bw-signale .e2-l-haupt,.e2-svg.bw-signale .e2-k-halt{opacity:.28}

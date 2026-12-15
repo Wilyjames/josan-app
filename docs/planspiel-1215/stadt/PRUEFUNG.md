@@ -892,11 +892,11 @@ Mesuré (couches du 15.12, 07:30) : 192 étiquettes visibles avec les 4 Ebenen p
 | ch. 8 | les grands groupes (références) | Vorbilder, nicht dargestellt — aucun nom ni logo de marque |
 | `A.gewicht` · poids d'un profil | une épaisseur de fil | lu par le même moteur (profilSollAusGesamt), mais sans valeur d'or au registre Z : affiché « nicht gelesen » |
 
-## 11. Vue d'ouverture en dessin 2D (V13)
+## 11. Vue d'ouverture en dessin 2D (V14)
 
 Contrôle séparé : `scripts/planspiel-1215/essenz-pruefen.cjs` (le présent banc bascule d'abord sur « Ganze Stadt in 3D », puis mesure la ville entière comme avant). Le banc reprend cette section telle quelle à chaque passage ; ses chiffres viennent du dernier passage de `essenz-pruefen.cjs`.
 
-Huit Blickwinkel, un seul à la fois : Stunden, Störungen, Abläufe, Zwilling handelt, Mein Zwilling, Signale, Alles, Regelkreis. Chaque étape écrit l'état des éléments sous leur nœud ; les étapes où le Zwilling agit attendent « Ja » ou « Nein ». Un clic sur un élément ouvre son schéma (ses liens réels, tirés de `bezug()` des couches), avec « Alle n Verbindungen » et « Fenster der App ». « Alles » range tous les éléments de la ville par famille (`gruppe` de `info()`), dans huit domaines.
+Huit Blickwinkel, un seul à la fois : Stunden, Störungen, Abläufe, Zwilling handelt, Mein Zwilling, Signale, Alles, Regelkreis. Chaque étape écrit l'état des éléments sous leur nœud ; les étapes où le Zwilling agit attendent « Ja » ou « Nein ». Un clic sur un élément ouvre son schéma (ses liens réels, tirés de `bezug()` des couches), avec « Alle n Verbindungen » et « Fenster der App ». « Alles » range tous les éléments de la ville par famille (`gruppe` de `info()`), dans huit domaines. Depuis la V14, « Alles » est dessiné sur la ville : huit quartiers reliés au Zwilling par une ligne centrale, chaque famille sur une ligne cliquable (sur petit écran : les mêmes familles en tableaux).
 
 | Contrôle | 390 | 1440 |
 |---|---|---|
@@ -910,4 +910,4 @@ Huit Blickwinkel, un seul à la fois : Stunden, Störungen, Abläufe, Zwilling h
 | « Fenster der App » depuis le schéma → fiche « Bahnhof 3 · Bestätigt » | oui | oui |
 
 Les 1320 éléments sont ceux de `ZS.PLATZ` (tous les ids placés dans la ville) ; chacun a une fiche `info()`.
-Non mesuré : fluidité sur machine réelle (rendu logiciel ici) — OUVERT, comme pour la ville 3D. Le banc de la ville 3D a été relancé sur la V13 : vert.
+Non mesuré : fluidité sur machine réelle (rendu logiciel ici) — OUVERT, comme pour la ville 3D. Le banc de la ville 3D a été relancé sur la V13 : vert ; pas relancé après la V14, qui ne touche que la couche essenz et ses styles.

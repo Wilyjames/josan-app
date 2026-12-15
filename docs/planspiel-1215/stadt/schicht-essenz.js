@@ -169,7 +169,7 @@ ${o.glut ? `<path d="${d}" fill="none" stroke="${o.glut}" stroke-opacity=".5" st
     // les heures arrêtées avant le goulot
     { const lg = A.goldwert ? A.goldwert("Z-MON-04") : null, x = xe - 62, y = haupt(x), t = lg ? lg.ziel : `${A.zahl(k.luecke)} Std. zu prüfen`, w = 26 + breite(t, 13); P.set("luecke", { x, y });
       teil.push(`<g class="zs-lab e2n e2-luecke" data-k="luecke" data-e="luecke" data-fam="halt" tabindex="0" role="button" aria-label="${esc(t)}"><g id="e2-stau"></g><rect x="${x - w / 2}" y="${y + 20}" width="${w}" height="26" rx="13" fill="#2A1216" fill-opacity=".95" stroke="${ROT}" stroke-opacity=".7"/><text x="${x}" y="${y + 37.5}" text-anchor="middle" font-size="13" font-weight="700" fill="#FFB0A8">${esc(t)}</text></g>`); }
-    teil.push(`</g></g>`); teil.push(regelkreisBild()); teil.push(`<g id="e2-zustand"></g><g id="e2-fx"></g>`);
+    teil.push(`</g></g>`); teil.push(regelkreisBild()); teil.push(allesBild()); teil.push(`<g id="e2-zustand"></g><g id="e2-fx"></g>`);
     SVG.innerHTML = teil.join("\n");
     FXG = SVG.querySelector("#e2-fx"); RING = SVG.querySelector("#e2-ring"); RING_L = RING.getTotalLength();
     // les heures : lumières dorées qui roulent jusqu'au goulot ; au-delà, rares et pâles (nicht gemessen)
@@ -183,7 +183,7 @@ ${o.glut ? `<path d="${d}" fill="none" stroke="${o.glut}" stroke-opacity=".5" st
     const sch = SVG.querySelector("#e2-schimmer"); sch.setAttribute("stroke-dasharray", `26 ${(HL - 26).toFixed(0)}`); SCHIMMER = (t) => sch.setAttribute("stroke-dashoffset", (-((t * 150) % HL)).toFixed(1));
     STUNDEN(0);
     // survol = même bulle que le clavier ; la tour et la Baustelle (dessins) renvoient à leur nœud
-    schweben(SVG); kreisEinrichten(); 
+    schweben(SVG); kreisEinrichten(); allesEinrichten(); 
   }
   let STUNDEN = () => {}, SCHIMMER = () => {}, KREIS = null;
   const schweben = (wurzel) => wurzel.querySelectorAll(".zs-lab.e2n").forEach((n) => { n.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") n.focus({ preventScroll: true }); }); n.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") n.blur(); }); });
@@ -271,7 +271,7 @@ ${knoten("rk.alarm", Al.x, Al.y, { farbe: "#FF5A4E", name: "Alarm an die Geschä
   function fxAlarm(von, nach) { const a = ort(von), b = ort(nach); if (!a || !b) return; const d = bogen(a, b, 150); el("path", { d, fill: "none", stroke: "#FF5A4E", "stroke-width": 10, "stroke-opacity": 0.4, filter: "url(#e2-weich)" }, FXG); const t = el("path", { d, fill: "none", stroke: "#FF8A80", "stroke-width": 3, "stroke-dasharray": "10 7", filter: "url(#e2-glut)" }, FXG); let alt = 0; FX.push((dt) => { alt += dt; t.setAttribute("stroke-dashoffset", (-alt * 60).toFixed(1)); t.setAttribute("opacity", 0.7 + 0.3 * Math.sin(alt * 6)); }); }
   // l'horloge du dessin : les heures roulent, le goulot pulse, les symboles bougent
   let zeit = 0, letzte = 0;
-  function schleife(t) { requestAnimationFrame(schleife); const dt = Math.min(0.1, (t - letzte) / 1000 || 0); letzte = t; if (!SVG || !RAHMEN || RAHMEN.offsetParent === null || document.hidden) return; if (RUHE) return; zeit += dt; STUNDEN(zeit); SCHIMMER(zeit); if (KREIS) KREIS(zeit);
+  function schleife(t) { requestAnimationFrame(schleife); const dt = Math.min(0.1, (t - letzte) / 1000 || 0); letzte = t; if (!SVG || !RAHMEN || RAHMEN.offsetParent === null || document.hidden) return; if (RUHE) return; zeit += dt; STUNDEN(zeit); SCHIMMER(zeit); if (KREIS) KREIS(zeit); if (ALLES) ALLES(zeit);
     const w = Math.sin(zeit * 3.2); SVG.querySelectorAll(".e2-puls").forEach((p) => { p.setAttribute("rx", 34 + 8 * w); p.setAttribute("ry", 17 + 4 * w); p.setAttribute("opacity", 0.55 + 0.4 * w); }); const bk = SVG.querySelector(".e2-bake"); if (bk) bk.setAttribute("opacity", Math.sin(zeit * 2.2) > 0 ? 1 : 0.25);
     for (const f of FX) { try { f(dt); } catch (e) { /* un symbole ne casse jamais le dessin */ } } }
   // mise en lumière : seuls les éléments de l'étape restent pleins
@@ -438,9 +438,11 @@ ${knoten("rk.alarm", Al.x, Al.y, { farbe: "#FF5A4E", name: "Alarm an die Geschä
     };
     UI.addEventListener("click", klick); RAHMEN.addEventListener("click", (e) => {
       const mehr = e.target.closest(".e2-mehr"); if (mehr) { e.stopPropagation(); return innen(mehr.dataset.von, mehr.dataset.gruppe); }
+      const zl = e.target.closest("g.e2-zeile"); if (zl) { e.stopPropagation(); return zeile(zl); }
       const kn = e.target.closest(".e2n[data-k], [data-innen]"); if (kn && !kn.closest("button")) { e.stopPropagation(); return innen(kn.dataset.innen || kn.dataset.k); }   // un nœud : son schéma s'ouvre
       klick(e); });
     RAHMEN.addEventListener("keydown", (e) => { const kn = e.target.closest && e.target.closest(".e2n[data-k]"); const mehr = e.target.closest && e.target.closest(".e2-mehr"); if (mehr && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); e.stopPropagation(); return innen(mehr.dataset.von, mehr.dataset.gruppe); }
+      const zl = e.target.closest && e.target.closest("g.e2-zeile"); if (zl && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); e.stopPropagation(); return zeile(zl); }
       if (kn && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); e.stopPropagation(); innen(kn.dataset.innen || kn.dataset.k); } if (e.key === "Escape" && INNEN) { e.stopPropagation(); innenZu(); } });
     ganzeStadt(false); blickwinkel("stunden");
   }
@@ -481,6 +483,22 @@ ${wartet ? `<p class="es-frage">Soll der Zwilling das ausführen?</p><div class=
     ["App und Netz", "#9FEAFF", ["Module", "Verhalten", "Katalog", "Netz", "Netz-Zentrale", "Anschlüsse", "Wechselwirkungen", "Zwilling"]],
     ["Orte und Korrekturen", "#F2A33A", ["Baustellen", "Terrain", "Korrekturen"]],
   ];
+  // « Alles » sur le dessin : huit quartiers reliés au Zwilling, chaque famille sur une ligne cliquable
+  const AL_ORT = [[106, 168], [328, 168], [1066, 168], [1288, 168], [106, 596], [328, 596], [1066, 596], [1288, 596], [586, 660]];
+  function allesBild() {
+    const F = familien(), tx = TURM.x, ty = TURM.y, BW_ = 214, BUS = ty + 66, max = Math.max(...Object.values(F).map((l) => l.length)); let wege = "", karten = "";
+    BEREICHE.forEach(([nm, f, fams], n) => { const da = fams.filter((g) => F[g]); if (!da.length || !AL_ORT[n]) return; const [x, y] = AL_ORT[n], h = 40 + da.length * 21 + 8, summe = da.reduce((a, g) => a + F[g].length, 0);
+      const oben = y < BUS, hx = x + BW_ / 2, hy = oben ? y + h + 18 : y - 18, kx = hx + (tx > hx ? 1 : -1) * 2 * Math.abs(hy - BUS), d = `M${tx} ${ty}L${tx} ${BUS}L${kx.toFixed(1)} ${BUS}L${hx} ${hy}`;
+      wege += `<path d="${d}" fill="none" stroke="#071620" stroke-opacity=".85" stroke-width="13" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${f}" stroke-opacity=".3" stroke-width="9" filter="url(#e2-weich)"/><path class="e2-al-weg" d="${d}" fill="none" stroke="${f}" stroke-width="2.4" stroke-linejoin="round"/>
+<ellipse cx="${hx}" cy="${hy}" rx="20" ry="10" fill="${f}" fill-opacity=".12" stroke="${f}" stroke-opacity=".55" stroke-width="1.5"/><circle cx="${hx}" cy="${hy}" r="6.5" fill="#0A1B27" stroke="${f}" stroke-width="3" filter="url(#e2-glut)"/><path d="M${hx} ${hy}L${hx} ${oben ? y + h : y}" stroke="${f}" stroke-opacity=".7" stroke-width="1.5"/>`;
+      karten += `<g class="e2-al-karte"><rect x="${x}" y="${y}" width="${BW_}" height="${h}" rx="12" filter="url(#e2-schatten)" fill="#0B1B27" fill-opacity=".96" stroke="${f}" stroke-opacity=".55" stroke-width="1.2"/><rect x="${x}" y="${y}" width="${BW_}" height="4" rx="2" fill="${f}"/>
+<g class="e2n e2-zeile" data-ber="${esc(nm)}" tabindex="0" role="button" aria-label="${esc(nm)}: ${summe} Elemente"><rect class="e2-karte" x="${x + 4}" y="${y + 8}" width="${BW_ - 8}" height="28" rx="7" fill="#0B1B27" fill-opacity="0" stroke="none"/><text x="${x + 12}" y="${y + 27}" font-size="14.5" font-weight="800" fill="#FFFFFF">${esc(nm)}</text><text x="${x + BW_ - 12}" y="${y + 27}" text-anchor="end" font-size="14" font-weight="800" fill="${f}">${summe}</text></g>
+${da.map((g, r) => { const ry = y + 40 + r * 21; return `<g class="e2n e2-zeile" data-fam="${esc(g)}" tabindex="0" role="button" aria-label="${esc(g)}: ${F[g].length} Elemente"><rect class="e2-karte" x="${x + 4}" y="${ry}" width="${BW_ - 8}" height="20" rx="6" fill="#0B1B27" fill-opacity="0" stroke="none"/><text x="${x + 12}" y="${ry + 14.5}" font-size="12.5" font-weight="500" fill="#DDE9F0">${esc(g)}</text><rect x="${x + BW_ - 78}" y="${ry + 8.5}" width="40" height="3" rx="1.5" fill="#A0D7EB" fill-opacity=".14"/><rect x="${x + BW_ - 78}" y="${ry + 8.5}" width="${Math.max(2, Math.round((F[g].length / max) * 40))}" height="3" rx="1.5" fill="${f}"/><text x="${x + BW_ - 12}" y="${ry + 14.5}" text-anchor="end" font-size="12" fill="#8FB0C2">${F[g].length}</text></g>`; }).join("")}</g>`; });
+    return `<g class="e2-al"><rect width="${W}" height="${H}" fill="#05131C" fill-opacity=".62"/><text x="${tx}" y="${ty - TURM.h - 44}" text-anchor="middle" font-size="15" font-weight="800" fill="#FFFFFF">Der Zwilling</text><text x="${tx}" y="${ty - TURM.h - 26}" text-anchor="middle" font-size="12" fill="#9FB6C6">${Object.values(F).reduce((a, l) => a + l.length, 0)} Elemente</text>${wege}<g id="e2-alpuls"></g>${karten}</g>`;
+  }
+  let ALLES = null;
+  function allesEinrichten() { const g = SVG.querySelector("#e2-alpuls"); if (!g) return; const W_ = [...SVG.querySelectorAll(".e2-al-weg")].map((p) => [p, p.getTotalLength(), el("circle", { r: 4, fill: "#FFFFFF", filter: "url(#e2-glut)" }, g)]);
+    ALLES = (t) => { if (!SVG.classList.contains("bw-alles")) return; W_.forEach(([p, L, c], i) => { const q = p.getPointAtLength((((t * 0.22 + i * 0.13) % 1)) * L); c.setAttribute("cx", q.x); c.setAttribute("cy", q.y); }); }; ALLES(0); }
   let FAM = null;
   function familien() { if (FAM) return FAM; FAM = {}; const ids = new Set([...(Z.PLATZ ? Z.PLATZ.keys() : [])]); ids.forEach((id) => { const i = schichtInfo(id); if (!i) return; const g = i.gruppe || "Weitere"; (FAM[g] = FAM[g] || []).push([id, i]); });
     Object.values(FAM).forEach((l) => l.sort((a, b) => String(a[1].name || a[0]).localeCompare(String(b[1].name || b[0]), "de"))); const bekannt = new Set(BEREICHE.flatMap((b) => b[2])), rest = Object.keys(FAM).filter((g) => !bekannt.has(g)); if (rest.length && !BEREICHE.some((b) => b[0] === "Weitere")) BEREICHE.push(["Weitere", "#8FA6BC", rest]); return FAM; }
@@ -498,6 +516,7 @@ ${wartet ? `<p class="es-frage">Soll der Zwilling das ausführen?</p><div class=
     INNEN.innerHTML = `<div class="e2-i-kopf">${zurueck ? `<button data-innen="${esc(zurueck)}">← Zurück</button>` : `<button data-innen-zu>← Zurück</button>`}<b>${esc(titel)} · ${n}</b></div><div class="e2-l-rolle">${gruppen.map(([g, l]) => `<h4>${esc(g)} · ${l.length}</h4><div class="e2-l-gitter">${l.map(([id, i]) => (i.lohn ? `<button disabled><i class="es-p"></i>${esc(i.name || id)}</button>` : `<button data-innen="${esc(id)}" title="${esc(String(i.satz || "").slice(0, 180))}"><i class="es-p ${i.zustand === "ok" ? "mint" : i.zustand === "eng" ? "rot" : i.zustand === "zb" ? "gold" : ""}"></i>${esc(i.name || id)}${i.programmiert === false ? `<small>Konzept</small>` : ""}</button>`)).join("")}</div>`).join("")}</div>`;
     RAHMEN.appendChild(INNEN); const b = INNEN.querySelector(".e2-i-kopf button"); if (b) b.focus({ preventScroll: true });
   }
+  const zeile = (z) => { const F = familien(); if (z.dataset.fam) return liste(z.dataset.fam, [[z.dataset.fam, F[z.dataset.fam] || []]]); const B = BEREICHE.find((x) => x[0] === z.dataset.ber); if (B) liste(B[0], B[2].filter((g) => F[g]).map((g) => [g, F[g]])); };
   const alleLinks = (id) => { const GR = {}; bezugVon(id).forEach((x) => { const ix = schichtInfo(x); if (!ix) return; const g = ix.gruppe || String(ix.art || "Weitere").split(" · ")[0]; (GR[g] = GR[g] || []).push([x, ix]); }); return Object.entries(GR).sort((a, b) => b[1].length - a[1].length); };
 
   // ---------- le schéma d'un élément : le bâtiment au centre, ses liens réels autour ----------
