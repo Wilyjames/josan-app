@@ -7,7 +7,9 @@
 //      planspielStarten ;
 //   ⑤ le module généré : aucun eval, aucune fonction construite, aucun appel réseau dans l'app (fichiers embarqués),
 //      aucun import du moteur de faisabilité ; ses styles sont tous sous .ps1215 ;
-//   ⑥ les profils : les 15 du bureau (roles.js DROLE_ORDER + master) ; régler : chefin et master seulement.
+//   ⑥ les profils : les 15 du bureau (roles.js DROLE_ORDER + master) ; régler : chefin et master seulement ;
+//   ⑦ les valeurs de la Zwilling-Steuerung (Soll, Fristen du Betrieb, Selbstständigkeit) → les clés de la ville ; une
+//      lecture en échec n'invente rien.
 //  Aucune donnée réelle, aucun nom, aucun montant.
 // ============================================================
 import { describe, it, expect, vi, afterEach } from "vitest";
@@ -102,5 +104,22 @@ describe("⑥ profils et droits", () => {
     expect([...S.PLANSPIEL_PROFILE].sort()).toEqual([...DROLE_ORDER, "master"].sort());
     expect([...S.PLANSPIEL_LEITUNG]).toEqual(["chefin", "master"]);
     expect(S.PLANSPIEL_SCHALTER).toBe(KEY);
+  });
+});
+
+describe("⑦ les valeurs de la Zwilling-Steuerung", () => {
+  it("Soll en %, Fristen du Betrieb, Selbstständigkeit ; rien d'inventé", async () => {
+    const { werteAus, werteLesen } = await import("../werte.js");
+    const w = werteAus({
+      soll: { soll: [{ ziel: "gesamt", wert: 0.92, einheit: "anteil" }, { ziel: "glied:3", wert: 0.97, einheit: "anteil" }, { ziel: "bedingung:fahrt", wert: 6, einheit: "stunden" }, { ziel: "glied:9", wert: 1 }, { ziel: "gesamt", wert: null }] },
+      regler: { fristen: [{ art: "objektiv", element: "ln_3t", portee: "firma", wert: 4, aktiv: true }, { art: "objektiv", element: "ln_3t", portee: "profil", wert: 9 }, { art: "relance", element: "netz:leitung", portee: "firma", wert: 2 }, { art: "veraltet", element: "messung", wert: "x" }] },
+      selbst: { global: 3, bereiche: [{ bereich: "planung", stufe: 4 }, { bereich: "geld", stufe: null }] },
+    });
+    expect(w).toEqual({ "soll.gesamt": 92, "soll.glied.3": 97, "soll.bedingung.fahrt": 6, "frist.objektiv.ln_3t": 4, "frist.relance.netz:leitung": 2, "selbst.global": 3, "selbst.bereich.planung": 4 });
+    expect(werteAus({})).toEqual({});
+    expect(werteAus({ selbst: { fehler: true, global: 5 } })).toEqual({});
+    const fehl = () => Promise.reject(new Error("aus"));
+    expect(await werteLesen({ soll: fehl, regler: async () => ({ fehler: true }), selbst: async () => null })).toEqual({});
+    expect(await werteLesen({ soll: async () => ({ soll: [{ ziel: "gesamt", wert: 0.9, einheit: "anteil" }] }), regler: fehl, selbst: fehl })).toEqual({ "soll.gesamt": 90 });
   });
 });

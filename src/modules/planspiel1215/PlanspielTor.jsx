@@ -11,6 +11,25 @@ import { tt } from "../../i18n.js";
 import { verlaufAkteur } from "../../lib/verlauf.js";
 import { planspielAn, PLANSPIEL_PROFILE, PLANSPIEL_LEITUNG } from "./schalter.js";
 import { PS_CSS, planspielStarten } from "./planspiel.gen.js";
+import { tagesberichtRepository, istFehler } from "../tagesbericht/repository.js";
+import { schlangeSchirmeAn } from "../zwillingRegler/q2/useSchlange.js";
+import { meinZwillingProfilLesen } from "../zwillingRegler/q2/meinZwillingProfil.js";
+import { werteLesen as steuerungLesen } from "./werte.js";
+
+// Les pas ouverts de la personne : LA MÊME lecture serveur que « Mein Zwilling » (filtrée au serveur, ses droits) ;
+// en échec : null (« nicht gelesen »), jamais une liste inventée.
+export async function meineSchritteLesen(repo = tagesberichtRepository) {
+  try {
+    const r = schlangeSchirmeAn() ? await meinZwillingProfilLesen(repo) : await repo.meinZwillingLesen();
+    if (!r || istFehler(r) || r.schritte_gelesen === false || !Array.isArray(r.schritte)) return null;
+    return r.schritte.map((z) => ({ name: z.name || "", nr: z.nr || null, anzahl: z.anzahl || null, titel: z.titel || "", frist: z.frist || null }));
+  } catch { return null; }
+}
+// La ville a démarré : on repeint ce qui est ouvert (fiche, question) avec les données lues.
+function neuMalen() {
+  try { if (window.PL && window.PL.motor) window.PL.motor.liveSetzen(window.PL_APP && window.PL_APP.werte); } catch { /* ville pas prête */ }
+  try { const st = window.PL_SEITE && window.PL_SEITE.stand(); if (st && st.frage) window.PL_SEITE.frage(st.frage, true); } catch { /* ville pas prête */ }
+}
 
 let HALTER = null;
 function stilSetzen() {
@@ -18,16 +37,22 @@ function stilSetzen() {
   const s = document.createElement("style"); s.id = "ps1215-stil"; s.textContent = PS_CSS; document.head.appendChild(s);
 }
 
-export function PlanspielBuehne({ profil, starten = planspielStarten }) {
+export function PlanspielBuehne({ profil, starten = planspielStarten, schritteLesen = meineSchritteLesen, werteLesen = steuerungLesen, zuMeinZwilling = null }) {
   const ref = useRef(null);
   useEffect(() => {
     stilSetzen();
     if (!HALTER) { HALTER = document.createElement("div"); HALTER.className = "ps1215"; }
     if (ref.current) ref.current.appendChild(HALTER);
-    try { starten(HALTER, { profil, leitung: PLANSPIEL_LEITUNG.includes(profil) }); } catch (e) { console.error(e); }
+    const app = (typeof window !== "undefined" && window.PL_APP) || { profil, leitung: PLANSPIEL_LEITUNG.includes(profil) };
+    app.zuMeinZwilling = zuMeinZwilling;
+    try { starten(HALTER, app); } catch (e) { console.error(e); }
+    let lebt = true;
+    Promise.resolve().then(() => schritteLesen()).then((l) => { if (!lebt) return; app.meineSchritte = l; neuMalen(); }, () => { if (lebt) { app.meineSchritte = null; neuMalen(); } });
+    // les valeurs de la Zwilling-Steuerung, relues à CHAQUE ouverture de l'onglet : un réglage fait là-bas se voit ici
+    Promise.resolve().then(() => werteLesen()).then((w) => { if (!lebt) return; app.werte = w && Object.keys(w).length ? w : null; neuMalen(); }, () => {});
     try { window.dispatchEvent(new Event("resize")); } catch { /* sans fenêtre */ }
-    return () => { if (HALTER && HALTER.parentNode) HALTER.parentNode.removeChild(HALTER); };
-  }, [profil, starten]);
+    return () => { lebt = false; if (HALTER && HALTER.parentNode) HALTER.parentNode.removeChild(HALTER); };
+  }, [profil, starten, schritteLesen, werteLesen, zuMeinZwilling]);
   return <div ref={ref} className="ps1215-platz" data-anker="planspiel-1215" />;
 }
 
@@ -37,8 +62,9 @@ const KNOPF = { background: "none", border: "none", borderBottomWidth: 2, border
 const AN = { ...KNOPF, color: "var(--tinte)", fontWeight: 700, borderBottomColor: "var(--akzent)" };
 const AUS = { ...KNOPF, color: "var(--tx-muted)", fontWeight: 500 };
 
-function PlanspielReiter({ Inner, props, akteur, starten }) {
+function PlanspielReiter({ Inner, props, akteur, starten, schritteLesen, werteLesen }) {
   const [reiter, setReiter] = useState("zwilling");
+  const [zurueck] = useState(() => () => setReiter("zwilling"));
   const profil = akteur && akteur.drole;
   if (!PLANSPIEL_PROFILE.includes(profil)) return <Inner {...props} />;
   return (
@@ -47,17 +73,17 @@ function PlanspielReiter({ Inner, props, akteur, starten }) {
         <button type="button" role="tab" aria-selected={reiter === "zwilling"} style={reiter === "zwilling" ? AN : AUS} data-geste="planspiel-reiter-zwilling" onClick={() => setReiter("zwilling")}>{tt("Mein Zwilling")}</button>
         <button type="button" role="tab" aria-selected={reiter === "planspiel"} style={reiter === "planspiel" ? AN : AUS} data-geste="planspiel-reiter-planspiel" onClick={() => setReiter("planspiel")}>{tt("Planspiel")}</button>
       </div>
-      {reiter === "planspiel" ? <PlanspielBuehne profil={profil} {...(starten ? { starten } : {})} /> : <Inner {...props} />}
+      {reiter === "planspiel" ? <PlanspielBuehne profil={profil} zuMeinZwilling={zurueck} {...(starten ? { starten } : {})} {...(schritteLesen ? { schritteLesen } : {})} {...(werteLesen ? { werteLesen } : {})} /> : <Inner {...props} />}
     </div>
   );
 }
 
 /** Enveloppe « Mein Zwilling ». `an`, `akteur`, `starten` : les portes des bancs. */
-export function mitPlanspiel(Inner, { an = planspielAn, akteur = verlaufAkteur, starten = null } = {}) {
+export function mitPlanspiel(Inner, { an = planspielAn, akteur = verlaufAkteur, starten = null, schritteLesen = null, werteLesen = null } = {}) {
   function MeinZwillingMitPlanspiel(props) {
     if (!an() || (props && props.eingebettet)) return <Inner {...props} />;
     let a = null; try { a = akteur(); } catch { a = null; }
-    return <PlanspielReiter Inner={Inner} props={props} akteur={a} starten={starten} />;
+    return <PlanspielReiter Inner={Inner} props={props} akteur={a} starten={starten} schritteLesen={schritteLesen} werteLesen={werteLesen} />;
   }
   return MeinZwillingMitPlanspiel;
 }
