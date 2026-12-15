@@ -31,15 +31,21 @@ export function PlanspielBuehne({ profil, starten = planspielStarten }) {
   return <div ref={ref} className="ps1215-platz" data-anker="planspiel-1215" />;
 }
 
+// Les onglets comme ceux de la Zwilling-Steuerung : du texte, l'actif souligné d'or (jetons de l'app, clair et sombre).
+const REIHE = { display: "flex", gap: "1.75rem", borderBottom: "1px solid var(--linie)", marginBottom: "1rem", overflowX: "auto" };
+const KNOPF = { background: "none", border: "none", borderBottomWidth: 2, borderBottomStyle: "solid", borderBottomColor: "transparent", marginBottom: "-1px", padding: "0 0 .625rem", font: "inherit", fontSize: "var(--fs-lg, 1.0625rem)", cursor: "pointer", whiteSpace: "nowrap" };
+const AN = { ...KNOPF, color: "var(--tinte)", fontWeight: 700, borderBottomColor: "var(--akzent)" };
+const AUS = { ...KNOPF, color: "var(--tx-muted)", fontWeight: 500 };
+
 function PlanspielReiter({ Inner, props, akteur, starten }) {
   const [reiter, setReiter] = useState("zwilling");
   const profil = akteur && akteur.drole;
   if (!PLANSPIEL_PROFILE.includes(profil)) return <Inner {...props} />;
   return (
     <div className="ps1215-tor" data-anker="planspiel-1215.tor">
-      <div className="td-seg" role="tablist" aria-label={tt("Ansicht")} style={{ marginBottom: 12 }}>
-        <button type="button" role="tab" aria-selected={reiter === "zwilling"} className={reiter === "zwilling" ? "on" : ""} data-geste="planspiel-reiter-zwilling" onClick={() => setReiter("zwilling")}>{tt("Mein Zwilling")}</button>
-        <button type="button" role="tab" aria-selected={reiter === "planspiel"} className={reiter === "planspiel" ? "on" : ""} data-geste="planspiel-reiter-planspiel" onClick={() => setReiter("planspiel")}>{tt("Planspiel")}</button>
+      <div role="tablist" aria-label={tt("Ansicht")} style={REIHE}>
+        <button type="button" role="tab" aria-selected={reiter === "zwilling"} style={reiter === "zwilling" ? AN : AUS} data-geste="planspiel-reiter-zwilling" onClick={() => setReiter("zwilling")}>{tt("Mein Zwilling")}</button>
+        <button type="button" role="tab" aria-selected={reiter === "planspiel"} style={reiter === "planspiel" ? AN : AUS} data-geste="planspiel-reiter-planspiel" onClick={() => setReiter("planspiel")}>{tt("Planspiel")}</button>
       </div>
       {reiter === "planspiel" ? <PlanspielBuehne profil={profil} {...(starten ? { starten } : {})} /> : <Inner {...props} />}
     </div>
