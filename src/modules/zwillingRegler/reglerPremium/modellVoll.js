@@ -4,7 +4,7 @@
 //  premium sous zwilling:regler_premium_1213). Les calculs restent ceux de leitstand/ (anteile, Soll, vergleichen) :
 //  ici seulement le tri, le statut, la phrase. Un maillon sans mesure n'est jamais un 0 % ni un goulot.
 // ============================================================
-import { GLIEDER } from "../stundenKette.js";
+import { GLIEDER } from "../stundenKette.js"; import { wirkungDatumAn, querWirkungDatiert } from "../q6/wirkungDatum.js";
 import { fristenKatalog } from "../leitstand/fristenWirken.js";   // Q1 ② : sous la clé, les Fristen de Q1 en plus
 
 const R1 = (x) => Math.round(x * 10) / 10;
@@ -83,7 +83,7 @@ const R2 = (x) => Math.round(x * 100) / 100;
 
 /** Effets croisés d'un point gagné sur le maillon `nr` : [{ nr, label, pkt }] (null sans 2 semaines communes mesurées). */
 export function querWirkung(anteile = {}, nr) {
-  const quelle = Array.isArray(anteile[nr]) ? anteile[nr].slice(-4) : [];
+  if (wirkungDatumAn()) return querWirkungDatiert(anteile, nr, { GLIEDER, R2 }); const quelle = Array.isArray(anteile[nr]) ? anteile[nr].slice(-4) : [];
   if (quelle.length < 2) return null;
   const out = [];
   for (const g of GLIEDER) {

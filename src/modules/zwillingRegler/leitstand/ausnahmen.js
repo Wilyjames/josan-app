@@ -10,7 +10,7 @@
 // ============================================================
 import { BEDINGUNGEN, GLIEDER } from "../stundenKette.js";
 import { hotfixAnzeigeAn } from "../../../lib/hotfixAnzeige1214.js"; import { stundenVoll } from "./ziele.js"; import { freieWoche, freiesFenster } from "../q2/wocheNachspielen.js";   // Z1 Q2 ligne 80   // HOTFIX 14.12 ③
-import { q1KonzeptAn, nachEngpass } from "../q1Konzept/q1Konzept.js";   // Q1 #47 (zwilling:q1_konzept_1213) : le goulot d'abord ; AUS : rien
+import { stundenEinmalAn, ausnahmeDazu, bedingungenEinmal, bedingungenEinmalText, ausnahmenEinmal } from "./stundenEinmal.js"; import { q1KonzeptAn, nachEngpass } from "../q1Konzept/q1Konzept.js";   // Q1 #47 (zwilling:q1_konzept_1213) : le goulot d'abord ; AUS : rien
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 const R1 = (x) => Math.round(x * 10) / 10;
@@ -64,7 +64,7 @@ export function ausnahmen(faelle = [], { einsaetze = [], katalogProfile = null, 
     // Arbitrage Z1 (13.12) : les heures d'une exception se limitent à la fenêtre affichée (celle de « beauftragt ») —
     // un fait hors fenêtre ou sans date reste compté comme Fall, sans heure. Les heures du plan viennent déjà de la fenêtre.
     if (hh && hh.art !== "plan" && imFenster && !imFenster(a)) hh = null;
-    if (hh) { g.stunden = R1((g.stunden || 0) + hh.h); g.stundenArt = g.stundenArt === "geschaetzt" || hh.art === "geschaetzt" ? "geschaetzt" : (g.stundenArt || hh.art); }
+    if (hh) { g.stunden = stundenEinmalAn() ? ausnahmeDazu(g, a, einsaetze, hh) : R1((g.stunden || 0) + hh.h); g.stundenArt = g.stundenArt === "geschaetzt" || hh.art === "geschaetzt" ? "geschaetzt" : (g.stundenArt || hh.art); }
     je.set(r, g);
   });
   // Arbitrage Z1 (13.12) : une exception ne met pas en jeu plus d'heures que la semaine n'en porte (le plafond : beauftragt
@@ -86,7 +86,7 @@ export function ausnahmen(faelle = [], { einsaetze = [], katalogProfile = null, 
         const rest = optionen.slice(1).map((o, i) => [o, i]).sort(([a, i], [b, j]) => (b.gewicht - a.gewicht) || (i - j)).map(([o]) => o);
         optionen.splice(1, rest.length, ...rest);
       }
-      return { regel: g.regel, text: g.text, ic: g.ic, stunden: g.stunden, stundenArt: g.stundenArt, faelle: g.faelle, gedeckelt: g.gedeckelt === true,
+      return { regel: g.regel, text: g.text, ic: g.ic, stunden: g.stunden, stundenArt: g.stundenArt, faelle: g.faelle, gedeckelt: g.gedeckelt === true, ...(g.schichten ? { schichten: g.schichten, ohne: g.ohne } : {}),
         profile: profileDerRegel(g.regel, { katalogProfile, verantwortlich: g.verantwortlich }), optionen, erste: g.erste };
     });
 }
@@ -100,10 +100,10 @@ export function ausnahmenDeckel(kette) {
 
 export function zustandKacheln({ kette = null, bed = [], aus = [], faelleGelesen = true } = {}) {
   const engpass = kette && kette.engpass ? GLIEDER[kette.engpass - 1] : null;
-  const bedH = (bed || []).reduce((s, b) => s + (b.stunden || 0), 0);
+  const bedH = stundenEinmalAn() ? bedingungenEinmal(bed).stunden : (bed || []).reduce((s, b) => s + (b.stunden || 0), 0);
   const bedOffen = (bed || []).filter((b) => b.faelle > 0).length;
   const ausDeckel = ausnahmenDeckel(kette);
-  const ausSumme = (aus || []).reduce((s, a) => s + (a.stunden || 0), 0);
+  const ausSumme = stundenEinmalAn() ? ausnahmenEinmal(aus) : (aus || []).reduce((s, a) => s + (a.stunden || 0), 0);
   const ausH = ausDeckel != null && ausSumme > ausDeckel ? ausDeckel : ausSumme;   // arbitrage Z1 13.12 : jamais plus que la semaine
   const ausGedeckelt = ausH < ausSumme || (aus || []).some((a) => a.gedeckelt);
   const ton = (h) => (h > 0 ? "gefahr" : "ok");
@@ -121,7 +121,7 @@ export function zustandKacheln({ kette = null, bed = [], aus = [], faelleGelesen
     bedOffen && !bedMitH
       ? { key: "bedingungen", titel: "Bedingungen", wert: faelleText(bedFaelle), einheit: "", ton: "gefahr", unter: `${bedOffen} offen · ohne Stundenbezug` }
       : { key: "bedingungen", titel: "Bedingungen", wert: R1(bedH), einheit: "h", ton: bedOffen ? ton(bedH || 1) : "ok",
-        unter: bedOffen ? `${bedOffen} offen` : "alle in Ordnung" },
+        unter: bedOffen ? `${bedOffen} offen${stundenEinmalAn() ? bedingungenEinmalText(bed) : ""}` : "alle in Ordnung" },
     aus.length && !ausMitH
       ? { key: "ausnahmen", titel: "Ausnahmen", wert: faelleText(ausFaelle), einheit: "", ton: "gefahr", unter: `${aus.length} mit Handlung · ohne Stundenbezug` }
       : { key: "ausnahmen", titel: "Ausnahmen", wert: R1(ausH), einheit: "h", ton: aus.length ? ton(ausH || 1) : "ok",
