@@ -24,10 +24,10 @@ const REFUS = Object.freeze({
 const refusText = (r) => REFUS[String((r && r.code) || "")] || "Nicht gespeichert — bitte erneut versuchen.";
 
 /** @param {{ lesen?: Function, erledigen?: Function, start?: Array | null }} props — `start` : bancs. */
-export default function NetzSchrittErledigt({ lesen = meineNetzSchritte, erledigen = schrittErledigt, start = null } = {}) {
+export default function NetzSchrittErledigt({ lesen = meineNetzSchritte, erledigen = schrittErledigt, start = null, onStand = null } = {}) {
   // undefined : pas encore lu ; null : illisible ; sinon la liste
   const [schritte, setSchritte] = useState(() => (Array.isArray(start) ? start : undefined));
-  const [meldung, setMeldung] = useState(null);
+  useEffect(() => { if (onStand) onStand(schritte); }, [schritte, onStand]); const [meldung, setMeldung] = useState(null);
   const [laeuft, setLaeuft] = useState(false);
   const verrou = useRef(false);   // M3 audit-fix 08.12 (18) : `laeuft` ne change qu'au rendu suivant — deux taps du même rendu passaient tous deux
 

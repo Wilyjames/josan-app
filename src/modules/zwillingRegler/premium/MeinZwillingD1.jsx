@@ -8,7 +8,7 @@
 // ============================================================
 import { tt } from "../../../i18n.js";
 import { ERLEDIGT_LABEL, weitergebenText } from "../../tagesbericht/ablauf.js";
-import { viaText } from "../../tagesbericht/meinZwillingTag.js";
+import { viaText } from "../../tagesbericht/meinZwillingTag.js"; import { lesbarAn } from "../../../lib/lesbarErledigt1215.js";
 import { Zp, ZpKarte, ZpKopf, ZpZahlen, ZpZahl, ZpAktion, ZpListe, ZpZeile, ZpStatus, ZpAbschnitt, ZpLeer, ZpFehler, ZpMeldung, ZpChips, ZpChip, ZpFuss } from "./Teile.jsx";
 
 const datumDe = (iso) => (/^\d{4}-\d{2}-\d{2}/.test(String(iso || "")) ? `${iso.slice(8, 10)}.${iso.slice(5, 7)}.` : "");
@@ -50,7 +50,7 @@ function ZusatzRahmen({ children }) {
   return da ? <div className="tb-modul" data-design="ja" data-anker="mein-zwilling.zusatz" style={ZUSATZ_RAHMEN}>{children}</div> : null;
 }
 
-export default function MeinZwillingD1({ daten, heute, titel, satz, leerText, meldung = null, laeuft = false, melden, quittieren, signalText = (t) => t, zusatz = null, extra = null }) {
+export default function MeinZwillingD1({ daten, heute, titel, satz, leerText, meldung = null, laeuft = false, melden, quittieren, signalText = (t) => t, zusatz = null, extra = null, netzStand = null }) {
   const funktionen = liste(daten.funktionen), schritte = liste(daten.schritte), auftraege = liste(daten.auftraege), signale = liste(daten.signale);
   const v = daten.vertretung || {};
   const ichVertrete = liste(v.ich_vertrete), michVertreten = liste(v.mich_vertreten);
@@ -94,7 +94,7 @@ export default function MeinZwillingD1({ daten, heute, titel, satz, leerText, me
           <ZpAbschnitt titel={tt("Meine Schritte")} zahl={schritte.length} anker="mein-zwilling.schritte">
             <ZpListe>{[schrittZeile(erst, true), ...weitere.map((z) => schrittZeile(z, false))]}</ZpListe>
           </ZpAbschnitt>
-        ) : schritteGelesen ? <ZpLeer titel={tt("Kein offener Schritt.")} anker="mein-zwilling.schritte" /> : null}
+        ) : schritteGelesen && !(lesbarAn() && (netzStand === "laedt" || netzStand === "fehler")) ? <ZpLeer titel={tt("Kein offener Schritt.")} anker="mein-zwilling.schritte" /> : null}
         {auftraege.length ? (
           <ZpAbschnitt titel={tt("Meine Aufträge")} zahl={auftraege.length} anker="mein-zwilling.auftraege">
             <ZpListe>

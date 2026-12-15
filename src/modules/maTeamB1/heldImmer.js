@@ -2,7 +2,7 @@
 // « c'est ce qui rendait Team beau ». Sans Einsatz aujourd'hui : « Heute kein Einsatz », le prochain Einsatz s'il y en a un,
 // et le Chat de la Disposition. Son pied dit toujours où il en est : offene Punkte, sinon Anträge en attente, sinon rien d'ouvert.
 // Pur : aucune lecture, aucune écriture.
-import { schichtFindetStatt } from "../antraege/logic.js";
+import { schichtFindetStatt } from "../antraege/logic.js"; import { lesbarAn } from "../../lib/lesbarErledigt1215.js";
 
 const tag0 = (d) => { const x = new Date(d); x.setHours(0, 0, 0, 0); return x; };
 
@@ -47,7 +47,7 @@ export function standardFaden(held, breit, zeilen = []) {
 // rev-mateam : la carte n'a plus de lecture à elle (une seule lecture team_fuer_dich_lesen, celle de Für dich) — pendant la lecture
 // ou après un échec sans rien de lu, elle le DIT (`unbekannt`) au lieu de « Keine offenen Punkte » ; un échec partiel montre ce qui est lu.
 export function heldMitFuerDich(held, daten) {
-  if (!held || !daten) return held;
+  if (!held || !daten) return held && lesbarAn() ? { ...held, offen: 0, ueberfaellig: 0, unbekannt: "fehler" } : held;
   if (daten.laedt || (daten.fehler && !(daten.n > 0))) return { ...held, offen: 0, ueberfaellig: 0, unbekannt: daten.laedt ? "laedt" : "fehler" };
   return { ...held, offen: daten.n, ueberfaellig: Math.min(Number(daten.ue) || 0, daten.n), unbekannt: null };
 }

@@ -15,7 +15,7 @@
 //  jetons --tbd-*), rendus avec lui, donc seulement sous la clé.
 // ============================================================
 import { useEffect, useRef, useState } from "react";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { lesbarAn } from "../../../lib/lesbarErledigt1215.js";
 import { ERLEDIGT_LABEL, weitergebenText } from "../ablauf.js";
 import StartIcon from "../../smart/components/StartIcon.jsx";
 import { tagLang } from "../meinZwillingTag.js";
@@ -126,7 +126,7 @@ function Fortschritt({ nr, anzahl }) {
  *  laeuft: boolean, melden: Function, quittieren: Function, netzLesen?: Function, netzErledigen?: Function, netzStart?: Array|null }} props */
 export default function MeinZwillingFokus({ daten = null, fehlerKnoten = null, heute = "", titel = "", satz = "", leerText = "", meldung = null,
   laeuft = false, melden = () => {}, quittieren = () => {}, netzLesen = meineNetzSchritte, netzErledigen = schrittErledigt, netzStart = null,
-  katalog = null, zusatz = null, katalogSchliessen = false, premium = undefined } = {}) {   // Z1 (13.12) : `katalog` (étapes adressées par le catalogue) et `zusatz` (réglage) — clé AUS : null, l'écran d'hier
+  katalog = null, zusatz = null, katalogSchliessen = false, premium = undefined, katalogStand = null } = {}) {   // Z1 (13.12) : `katalog` (étapes adressées par le catalogue) et `zusatz` (réglage) — clé AUS : null, l'écran d'hier
   const netzAn = Array.isArray(netzStart) || zwillingSchrittEndeAn();
   const premiumAn = premium === undefined ? fokusPremiumAn() : premium === true;   // Z1 HOTFIX 2 : « Was bei dir liegt » premium
   // undefined : pas encore lu ; null : illisible ; sinon la liste
@@ -290,8 +290,8 @@ export default function MeinZwillingFokus({ daten = null, fehlerKnoten = null, h
     const ohneFunktion = !funktionen.length;
     // N1 (13.12) : une lecture tombée (Abläufe, étapes du Netz) n'est jamais « Alles erledigt » — on ne sait pas ; une
     //  lecture en cours non plus (« werden gelesen … » suffit, pas de « Alles erledigt » qui clignote).
-    if (!ohneFunktion && netz === undefined && d.schritte_gelesen !== false) return wurzel(<>{hinweise}</>);
-    if (!ohneFunktion && (d.schritte_gelesen === false || netz === null)) {
+    if (!ohneFunktion && (netz === undefined || (lesbarAn() && katalogStand === "laedt")) && d.schritte_gelesen !== false) return wurzel(<>{hinweise}</>);
+    if (!ohneFunktion && (d.schritte_gelesen === false || netz === null || (lesbarAn() && katalogStand === "fehler"))) {
       return wurzel(
         <>
           {hinweise}

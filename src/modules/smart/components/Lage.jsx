@@ -38,7 +38,7 @@
 //  Block, keine Zahl. Icons am Strich (StartIcon), keine Emojis.
 // ============================================================
 import { useInsertionEffect, useState } from "react"; import { zieleStilEinsetzen } from "../zieleStil.js";   // 12.11 : cibles ≥ 44 px en tactile (smart.ziele_44, AUS : rien)
-import { startKacheln, startDatum, startStand, startKw } from "../../../lib/smart/startseite.js";
+import { startKacheln, startDatum, startStand, startKw } from "../../../lib/smart/startseite.js"; import { lesbarAn, ungelesenVon, ungelesenText, NICHT_GELESEN } from "../../../lib/lesbarErledigt1215.js";
 import StartIcon from "./StartIcon.jsx";
 import { tt } from "../../../i18n.js"; import { anzeigeTag } from "../../../lib/dates.js";   // AUD-D19-G1-015 (04.11.2026)
 import Kompass from "../../../components/Kompass.jsx";
@@ -250,12 +250,12 @@ function Heute({ h, onPlan }) {
 
 /** JETZT ERLEDIGEN — je Tür eine Zeile : Verb, Zahl, Tür. */
 function Erledigen({ zeilen, onGehZu, ruhig = null }) {
-  const offen = ruhig === null ? zeilen.filter((z) => !z.fertig).length : ruhig ? 0 : 1;   // Z1 (13.12) : clé zwilling:katalog_verteilung_1213 — « Alles erledigt » seulement si TOUT est vrai (AUS : ruhig null, hier)
+  const offen = (ruhig === null ? zeilen.filter((z) => !z.fertig).length : ruhig ? 0 : 1) + ungelesenVon(zeilen).length;   // Z1 (13.12) : clé zwilling:katalog_verteilung_1213 — « Alles erledigt » seulement si TOUT est vrai (AUS : ruhig null, hier)
   return (
     <section className="sx-karte sx-erledigen" data-anker="start.erledigen" aria-labelledby="sx-erl-t">
       <div className="sx-karte-kopf">
         <h3 className="sx-h" id="sx-erl-t"><StartIcon name="blitz" />{tt("Jetzt erledigen")}</h3>
-        {offen === 0 ? <span className="sx-pille sx-pille-ok"><StartIcon name="haken" groesse={14} />{tt("Alles erledigt")}</span> : null}
+        {offen === 0 ? <span className="sx-pille sx-pille-ok"><StartIcon name="haken" groesse={14} />{tt("Alles erledigt")}</span> : ungelesenVon(zeilen).length ? <span className="sx-pille" data-anker="start.erledigen.ungelesen" title={tt(ungelesenText(ungelesenVon(zeilen)))}>{tt(NICHT_GELESEN)}</span> : null}
       </div>
       <ul className="sx-tun">
         {zeilen.map((z) => {
@@ -423,7 +423,7 @@ export default function Lage({
           {heute && heute.plan && heute.schichten ? (
             <p className="sx-satz" data-anker="start.satz">
               {tt(heute.leute === 1 ? "Heute arbeitet" : "Heute arbeiten")} <b>{heute.leute}</b> {tt(heute.leute === 1 ? "Person" : "Leute")} {tt("auf")} <b>{heute.baustellen.length}</b> {tt(heute.baustellen.length === 1 ? "Baustelle" : "Baustellen")}.
-              {" "}{zuTun ? <><b>{nOffen}</b> {tt(nOffen === 1 ? "Punkt wartet auf dich." : "Punkte warten auf dich.")}</> : ruhig === false ? tt("Noch nicht alles gemessen.") : tt("Alles im grünen Bereich.")}
+              {" "}{zuTun ? <><b>{nOffen}</b> {tt(nOffen === 1 ? "Punkt wartet auf dich." : "Punkte warten auf dich.")}</> : ruhig === false || (lesbarAn() && (ungelesenVon(zeilen).length || !(k && k.gelesen))) ? tt("Noch nicht alles gemessen.") : tt("Alles im grünen Bereich.")}
             </p>
           ) : <p className="sx-satz">{tt("Hier siehst du, was heute ist und was jetzt zu tun ist.")}</p>}
         </div>

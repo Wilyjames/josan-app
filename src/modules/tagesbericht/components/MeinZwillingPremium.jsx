@@ -11,7 +11,7 @@
 //  Sans fonction ce jour : la carte calme dit MZ_LEER (le même texte qu'hier). Sous AUS ce fichier n'est jamais rendu.
 // ============================================================
 import { tt } from "../../../i18n.js"; import { hfTexteAn } from "../../../lib/hotfixTexte1214.js"; import { MzZahl } from "../../zwillingRegler/premium/kachelKnopf1214.jsx";
-import { ERLEDIGT_LABEL, weitergebenText } from "../ablauf.js";
+import { ERLEDIGT_LABEL, weitergebenText } from "../ablauf.js"; import { lesbarAn, MZ_OFFEN_TITEL, MZ_OFFEN_SATZ } from "../../../lib/lesbarErledigt1215.js";
 import StartIcon from "../../smart/components/StartIcon.jsx";
 import { tagLang, viaText } from "../meinZwillingTag.js";
 
@@ -106,7 +106,7 @@ export function MeinZwillingPremiumHinweis({ titel = TITEL_STD, satz = SATZ_STD,
 /** @param {{ daten: object, heute: string, titel: string, satz: string, leerText: string, meldung: object|null,
  *  laeuft: boolean, melden: Function, quittieren: Function }} props */
 export default function MeinZwillingPremium({ daten: datenProp = null, heute = "", titel = TITEL_STD, satz = SATZ_STD, leerText = LEER_STD,
-  meldung = null, laeuft = false, melden = nichts, quittieren = nichts, profilSchritte = false, extra = null } = {}) {   // M3-DF : profilSchritte / extra sous zwilling:mein_profil_schritte_1208 (AUS : false / null, le rendu d'hier)
+  meldung = null, laeuft = false, melden = nichts, quittieren = nichts, profilSchritte = false, extra = null, netzStand = null } = {}) {   // M3-DF : profilSchritte / extra sous zwilling:mein_profil_schritte_1208 (AUS : false / null, le rendu d'hier)
   const daten = datenProp && typeof datenProp === "object" ? datenProp : {};   // garde : sans réponse, l'état « sans fonction » propre
   const tag = daten.heute || heute;
   const funktionen = liste(daten.funktionen);
@@ -133,20 +133,20 @@ export default function MeinZwillingPremium({ daten: datenProp = null, heute = "
   }
 
   const schritteFehlen = daten.schritte_gelesen === false;
-  const hatSchritte = schritteFehlen || schritte.length > 0;
+  const hatSchritte = schritteFehlen || schritte.length > 0; const netzOffen = lesbarAn() && (netzStand === "laedt" || netzStand === "fehler");
   const hatVertretung = ichVertrete.length > 0 || michVertreten.length > 0;
   const offeneAuftraege = auftraege.filter((a) => !(a.empfang && a.empfang.art)).length;
 
   if (!hatSchritte && !auftraege.length && !signale.length) {
     return (
-      <div {...WURZEL} data-ruhe="ja">
+      <div {...WURZEL} data-ruhe={netzOffen ? undefined : "ja"}>
         {kopf}
         {hinweis}
-        <section className="tb-mzp-ruhe" data-anker="mein-zwilling.ruhe" aria-label={tt(MZP_RUHE_TITEL)}>
-          <span className="tb-mzp-ikon"><StartIcon name="kreishaken" groesse={28} /></span>
+        <section className="tb-mzp-ruhe" data-anker={netzOffen ? "mein-zwilling.nicht-gelesen" : "mein-zwilling.ruhe"} aria-label={tt(netzOffen ? MZ_OFFEN_TITEL : MZP_RUHE_TITEL)}>
+          <span className="tb-mzp-ikon"><StartIcon name={netzOffen ? "uhr" : "kreishaken"} groesse={28} /></span>
           <div className="tb-mzp-ruhe-text">
-            <h3>{tt(MZP_RUHE_TITEL)}</h3>
-            <p>{tt(MZP_RUHE_SATZ)}</p>
+            <h3>{tt(netzOffen ? MZ_OFFEN_TITEL : MZP_RUHE_TITEL)}</h3>
+            <p>{tt(netzOffen ? MZ_OFFEN_SATZ : MZP_RUHE_SATZ)}</p>
             {hatVertretung ? null : <p className="tb-mz-meta" data-anker="mein-zwilling.vertretung">{tt(MZP_VERTRETUNG_LEER)}</p>}
           </div>
           {hatVertretung ? (
@@ -161,7 +161,7 @@ export default function MeinZwillingPremium({ daten: datenProp = null, heute = "
   }
 
   const leer = [];
-  if (!hatSchritte) leer.push(tt("keine offenen Schritte"));
+  if (!hatSchritte && !netzOffen) leer.push(tt("keine offenen Schritte"));
   if (!auftraege.length) leer.push(tt("keine Aufträge"));
   if (!signale.length) leer.push(tt("keine Signale"));
   if (!hatVertretung) leer.push(tt("keine Vertretung in den nächsten 14 Tagen"));

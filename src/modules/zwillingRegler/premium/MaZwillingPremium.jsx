@@ -6,7 +6,7 @@
 //  Aufgaben »), ce qui n'a pas pu être lu dit en clair, sans mot technique.
 // ============================================================
 import { useEffect, useRef, useState } from "react";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { maOffen, NICHT_GELESEN, MA_OFFEN_SATZ } from "../../../lib/lesbarErledigt1215.js";
 import { Zp, ZpKarte, ZpKopf, ZpZahlen, ZpZahl, ZpErst, ZpAktion, ZpListe, ZpZeile, ZpStatus, ZpLeer, ZpAbschnitt, ZpFuss } from "./Teile.jsx"; import { hfTexteAn } from "../../../lib/hotfixTexte1214.js"; import { maZiel } from "./kachelKnopf1214.jsx";
 
 const TON = { rot: "gefahr", orange: "warn", blau: "info", gruen: "ok", grau: "offen" };
@@ -57,10 +57,10 @@ export function MaTiroirPremium({ s, naechste, onZu }) {
         {!s ? <ZpLeer neutral titel={tt("Wird geladen …")} /> : (
           <>
             <ZpAbschnitt titel={tt("Bei dir")} zahl={aufgaben.length || null} anker="zwilling.ma-tiroir.aufgaben">
-              {aufgaben.length ? <ZpListe>{aufgaben.map((f) => <Faden key={f.id} f={f} />)}</ZpListe> : <ZpLeer titel={tt("Bei dir liegt nichts weiter.")} />}
+              {aufgaben.length ? <ZpListe>{aufgaben.map((f) => <Faden key={f.id} f={f} />)}</ZpListe> : <ZpLeer {...(maOffen(s) ? { ungemessen: true } : {})} titel={tt(maOffen(s) ? NICHT_GELESEN : "Bei dir liegt nichts weiter.")} />}
             </ZpAbschnitt>
             <ZpAbschnitt titel={tt("Beim Büro, zu dir")} zahl={s.betrifft.length || null} anker="zwilling.ma-tiroir.betrifft">
-              {s.betrifft.length ? <ZpListe>{s.betrifft.map((f) => <Faden key={f.id} f={f} />)}</ZpListe> : <ZpLeer titel={tt("Beim Büro wartet nichts zu dir.")} />}
+              {s.betrifft.length ? <ZpListe>{s.betrifft.map((f) => <Faden key={f.id} f={f} />)}</ZpListe> : <ZpLeer {...(maOffen(s) ? { ungemessen: true } : {})} titel={tt(maOffen(s) ? NICHT_GELESEN : "Beim Büro wartet nichts zu dir.")} />}
             </ZpAbschnitt>
             {s.laedt ? <ZpFuss>{tt("Einige Bereiche werden noch gelesen.")}</ZpFuss> : null}
             {s.nichtLesbar.length ? (
@@ -84,13 +84,13 @@ export default function MaZwillingPremium({ s = null, naechste = null, offen: of
           <ZpKopf marke={tt("Mein Zwilling")} />
           <SchichtHeld naechste={naechste} />
           <ZpZahlen label={tt("Überblick")}>
-            <ZpZahl label={tt(hfTexteAn() ? "Liegt bei dir" : "Bei dir")} ziel={hfTexteAn() ? maZiel("bei-dir", n, () => setOffen(true)) : undefined} wert={n} ton={n ? "warn" : "ok"} fuss={n == null ? "" : n ? tt(n === 1 ? "Aufgabe offen" : "Aufgaben offen") : tt("nichts offen")} anker="zwilling.ma.bei-dir" />
-            <ZpZahl label={tt(hfTexteAn() ? "Liegt beim Büro" : "Beim Büro")} ziel={hfTexteAn() ? maZiel("beim-buero", b, () => setOffen(true)) : undefined} wert={b} ton={b ? "akzent" : "ok"} fuss={b == null ? "" : b ? tt("in Bearbeitung") : tt("nichts offen")} anker="zwilling.ma.beim-buero" />
+            <ZpZahl label={tt(hfTexteAn() ? "Liegt bei dir" : "Bei dir")} ziel={hfTexteAn() ? maZiel("bei-dir", n, () => setOffen(true)) : undefined} wert={n} ton={n ? "warn" : "ok"} fuss={n == null ? "" : n ? tt(n === 1 ? "Aufgabe offen" : "Aufgaben offen") : tt(maOffen(s) ? "noch nicht alles gelesen" : "nichts offen")} anker="zwilling.ma.bei-dir" />
+            <ZpZahl label={tt(hfTexteAn() ? "Liegt beim Büro" : "Beim Büro")} ziel={hfTexteAn() ? maZiel("beim-buero", b, () => setOffen(true)) : undefined} wert={b} ton={b ? "akzent" : "ok"} fuss={b == null ? "" : b ? tt("in Bearbeitung") : tt(maOffen(s) ? "noch nicht alles gelesen" : "nichts offen")} anker="zwilling.ma.beim-buero" />
           </ZpZahlen>
           {s && s.naechste ? (
             <ZpErst titel={tt(s.naechste.titel)} grund={[s.naechste.detail, tt(s.naechste.zustand)].filter(Boolean).join(" · ")}
               knopf={<ZpAktion data-geste="ma-naechste" onClick={() => setOffen(true)}>{tt("Ansehen")}</ZpAktion>} anker="zwilling.ma.zuerst" />
-          ) : s ? <ZpLeer titel={tt("Bei dir ist alles erledigt.")} /> : null}
+          ) : s ? (maOffen(s) ? <ZpLeer ungemessen anker="zwilling.ma.nicht-gelesen" titel={tt(NICHT_GELESEN)} text={tt(MA_OFFEN_SATZ)} /> : <ZpLeer titel={tt("Bei dir ist alles erledigt.")} />) : null}
           <ZpAktion art="sek" breit data-geste="ma-tiroir" aria-expanded={offen} onClick={() => setOffen(true)}>{tt("Mein Zwilling öffnen")}</ZpAktion>
         </ZpKarte>
       </Zp>

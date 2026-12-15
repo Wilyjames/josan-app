@@ -9,7 +9,7 @@
 // ============================================================
 import { josanFeldOeffnen } from "./josanOeffnen.js";
 import { palettePastille } from "./paletteKopf.js";
-import { tt } from "../../i18n.js";
+import { tt } from "../../i18n.js"; import { lesbarAn, maLageGelesen } from "../../lib/lesbarErledigt1215.js";
 import { startNaechste, startKw } from "../../lib/smart/startseite.js";
 import MaHeute from "./MaHeute.jsx";
 import DeineLageKarte from "./DeineLage.jsx";
@@ -75,7 +75,7 @@ export default function MaHeuteTor({ lageEl = null, sakraEl = null, alt = heuteA
   // L'ancre « lage-ma.tor » reste : le Reiter « heute » EST l'accueil (hotfix 02.11), les bancs et les portes la cherchent.
   return (<div data-anker="lage-ma.tor">
     <MaHeuteMitTeam q={q} name={L.name || S.name || ""} jetzt={jetzt} basis={basis} lage={lage}
-      basisGelesen={!!(zu && zu.gemessen && Array.isArray(L.lnFehlt))} naechste={naechste} zurUnterschrift={zu} kw={startKw(jetzt) || ""}
+      basisGelesen={!!(zu && zu.gemessen && Array.isArray(L.lnFehlt)) && (!lesbarAn() || maLageGelesen(lage))} naechste={naechste} zurUnterschrift={zu} kw={startKw(jetzt) || ""}
       onPlan={L.onPlan || null} onDokument={S.onDokument || (q && q.onDokument) || null} onNichtErhalten={S.onNichtErhalten || null}
       // V-18 (ba-01) : « Lesen » ouvre le Schwarzes Brett dans Team (q.onBrett, App.jsx — RENDU FAUTE à A) ; sans lui, Team comme avant.
       onAushaenge={q && q.onBrett ? () => q.onBrett() : S.onGehZu ? () => S.onGehZu({ tab: "chat" }) : null}
