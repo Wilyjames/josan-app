@@ -11,10 +11,11 @@ une action faite, et la baisse lui était attribuée sans preuve.
 
 ## AN
 Trois états du levier, affichés dans la boucle (le bouton « Hebel starten » ne change pas, il ouvre toujours la vue) :
-- **Vorgeschlagen** — proposé ; ouvert ou non, aucune trace d'exécution. Rien n'est attribué au levier : « Noch nicht
-  ausgeführt: im Verlauf steht seit dem Öffnen keine Aktion dazu. » et, si l'écart baisse quand même, « Dass jetzt weniger
-  Stunden fehlen, wird dem Hebel nicht zugerechnet. » Verlauf illisible : « … der Verlauf ist nicht gelesen. » (jamais un
-  faux « ausgeführt »).
+- **Vorgeschlagen** — proposé ; ouvert ou non, aucune trace d'exécution. Rien n'est attribué au levier : « Ausführung
+  nicht belegt: im Verlauf steht seit dem Öffnen keine Aktion dazu. » et, si l'écart baisse quand même, « Dass jetzt weniger
+  Stunden fehlen, wird dem Hebel nicht als Gewinn angerechnet. » Verlauf illisible ou incomplet : « Ausführung nicht
+  belegt: der Verlauf ist nicht gelesen. » (jamais un faux « ausgeführt »).
+  Hors de l'écran (lecture pure `schleifeTexte`, p. ex. le registre Z, Z-REG-05) : clé AN, mêmes mots, « nicht gelesen ».
 - **Ausgeführt** — une entrée du Verlauf de l'app, dans un module du levier, À l'ouverture ou APRÈS : jour, heure,
   action et module sont montrés. « Geprüft wird mit der nächsten Messung. »
 - **Geprüft** — ausgeführt, puis une mesure de l'écart prise APRÈS la trace : « vor der Ausführung X Std., danach Y Std. ».

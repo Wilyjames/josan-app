@@ -34,7 +34,7 @@ const tag = (iso) => { try { return new Date(iso).toLocaleDateString("de-DE", { 
 
 /** Le texte de la boucle (pur, pour les bancs). */
 export function schleifeTexte(s) {
-  if (!s || s.stand === "ruhig") return null;
+  if (!s || s.stand === "ruhig") return null; if (hebelBelegAn()) return hebelTexte(s, { art: "nicht_gelesen" }, { glied: (GLIEDER[(s.glied || 0) - 1] || {}).label || "" });   /* R21 (hotfix:hebel_beleg_1215) : lecture pure, sans Verlauf → jamais « Wirkt » */
   const glied = (GLIEDER[(s.glied || 0) - 1] || {}).label || "";
   const kopf = s.stand === "geschlossen" ? `„${glied}“ hat sein Soll wieder erreicht.` : `„${glied}“ liegt ${h(s.luecke)} unter seinem Soll.`;
   const zeilen = [];

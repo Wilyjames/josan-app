@@ -136,12 +136,12 @@ export function hebelTexte(s, lesung, { glied = "" } = {}) {
     const weniger = zu || (zahl(s.luecke) != null && zahl(s.start_luecke) != null && s.luecke < s.start_luecke);
     if (hs === "vorgeschlagen") {
       const art = lesung === undefined ? "laeuft" : lesung && lesung.art;
-      const grund = art === "laeuft" ? "Noch nicht als ausgeführt gezählt: der Verlauf wird gelesen."
-        : art === "nicht_gelesen" ? "Nicht als ausgeführt gezählt: der Verlauf ist nicht gelesen."
-          : art === "nicht_pruefbar" ? "Nicht als ausgeführt gezählt: für diesen Bereich liest der Zwilling keinen Verlauf."
-            : "Noch nicht ausgeführt: im Verlauf steht seit dem Öffnen keine Aktion dazu.";
+      const grund = art === "laeuft" ? "Ausführung noch nicht belegt: der Verlauf wird gelesen."
+        : art === "nicht_gelesen" ? "Ausführung nicht belegt: der Verlauf ist nicht gelesen."
+          : art === "nicht_pruefbar" ? "Ausführung nicht belegt: für diesen Bereich liest der Zwilling keinen Verlauf."
+            : "Ausführung nicht belegt: im Verlauf steht seit dem Öffnen keine Aktion dazu.";
       zeilen.push(grund);
-      if (weniger) zeilen.push("Dass jetzt weniger Stunden fehlen, wird dem Hebel nicht zugerechnet.");
+      if (weniger) zeilen.push("Dass jetzt weniger Stunden fehlen, wird dem Hebel nicht als Gewinn angerechnet.");
     } else {
       zeilen.push(`Ausgeführt am ${tag(b.ts)} um ${uhr(b.ts)} · im Verlauf: ${txt(b.text) ? `„${txt(b.text)}“` : "ein Eintrag"} (${MODUL[b.domaene] || "App"})`);
       if (hs === "ausgefuehrt") zeilen.push("Geprüft wird mit der nächsten Messung.");

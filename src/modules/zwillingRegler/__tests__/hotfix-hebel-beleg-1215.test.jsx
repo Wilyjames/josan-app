@@ -108,18 +108,18 @@ describe("② R21 : « Hebel starten » sans action, l'écart baisse tout seul",
     expect(html).not.toMatch(/>Wirkt</);
     expect(html).not.toContain('class="zq1s" data-stand="wirkt"');
     expect(html).toContain("Geöffnet am 14.12. bei 40 Std. · jetzt 25 Std.");
-    expect(html).toContain("Dass jetzt weniger Stunden fehlen, wird dem Hebel nicht zugerechnet.");
+    expect(html).toContain("Dass jetzt weniger Stunden fehlen, wird dem Hebel nicht als Gewinn angerechnet.");
     expect(html).toContain("„Hebel starten“ öffnet nur das Fenster. Ausgeführt zählt erst mit einer Spur im Verlauf, geprüft erst mit der Messung danach.");
     // juste après le clic : rien ne « läuft » — le levier est seulement ouvert
     const l = sz.laeuft();
     expect(l).toContain('role="status">Vorgeschlagen</span>');
     expect(l).not.toContain("Läuft");
-    expect(l).toContain("Noch nicht als ausgeführt gezählt: der Verlauf wird gelesen.");
+    expect(l).toContain("Ausführung noch nicht belegt: der Verlauf wird gelesen.");
     // l'écart fermé sans trace : le fait est dit, le levier reste « vorgeschlagen »
     const g = sz.geschlossen();
     expect(g).toContain("hat sein Soll wieder erreicht.");
     expect(g).toContain('data-hebel="vorgeschlagen"');
-    expect(g).toContain("wird dem Hebel nicht zugerechnet");
+    expect(g).toContain("wird dem Hebel nicht als Gewinn angerechnet");
   });
   it("le calcul de la boucle ne change pas : même état, mêmes mesures, même levier suivant", async () => {
     await lade({ [Q1]: "an", [HB]: "an" });
@@ -145,9 +145,9 @@ describe("③ les trois états, en mots (règle pure)", () => {
     expect(M.hebelStand(s0, { art: "keine" })).toBe("vorgeschlagen");
     expect(M.hebelStand(s0, { art: "nicht_gelesen" })).toBe("vorgeschlagen");
     expect(M.hebelStand({ ...s0, gestartet: null }, beleg)).toBe("vorgeschlagen");   // pas ouvert : une trace ne vaut rien
-    expect(M.hebelTexte(s0, { art: "keine" }, { glied: "Nachgewiesen" }).zeilen).toContain("Noch nicht ausgeführt: im Verlauf steht seit dem Öffnen keine Aktion dazu.");
-    expect(M.hebelTexte(s0, { art: "nicht_gelesen" }, { glied: "Nachgewiesen" }).zeilen).toContain("Nicht als ausgeführt gezählt: der Verlauf ist nicht gelesen.");
-    expect(M.hebelTexte(s0, { art: "nicht_pruefbar" }, { glied: "Nachgewiesen" }).zeilen).toContain("Nicht als ausgeführt gezählt: für diesen Bereich liest der Zwilling keinen Verlauf.");
+    expect(M.hebelTexte(s0, { art: "keine" }, { glied: "Nachgewiesen" }).zeilen).toContain("Ausführung nicht belegt: im Verlauf steht seit dem Öffnen keine Aktion dazu.");
+    expect(M.hebelTexte(s0, { art: "nicht_gelesen" }, { glied: "Nachgewiesen" }).zeilen).toContain("Ausführung nicht belegt: der Verlauf ist nicht gelesen.");
+    expect(M.hebelTexte(s0, { art: "nicht_pruefbar" }, { glied: "Nachgewiesen" }).zeilen).toContain("Ausführung nicht belegt: für diesen Bereich liest der Zwilling keinen Verlauf.");
   });
   it("ausgeführt : une trace après l'ouverture ; geprüft : une mesure après la trace", async () => {
     await lade({ [HB]: "an" });

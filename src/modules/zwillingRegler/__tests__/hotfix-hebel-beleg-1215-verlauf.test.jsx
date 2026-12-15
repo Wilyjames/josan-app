@@ -59,8 +59,8 @@ describe("① R21 : ouvert, rien fait, l'écart baisse tout seul", () => {
     expect(marke).toBe("Vorgeschlagen");
     expect(sek.props["data-stand"]).toBe("laeuft");
     expect(sek.props["data-hebel"]).toBe("vorgeschlagen");
-    expect(t).toContain("Noch nicht ausgeführt: im Verlauf steht seit dem Öffnen keine Aktion dazu.");
-    expect(t).toContain("Dass jetzt weniger Stunden fehlen, wird dem Hebel nicht zugerechnet.");
+    expect(t).toContain("Ausführung nicht belegt: im Verlauf steht seit dem Öffnen keine Aktion dazu.");
+    expect(t).toContain("Dass jetzt weniger Stunden fehlen, wird dem Hebel nicht als Gewinn angerechnet.");
     expect(t).not.toContain("Wirkt");
   });
 });
@@ -96,7 +96,7 @@ describe("③ jamais « ausgeführt » sans trace lisible", () => {
     ablegen(gestartet());
     const { t, marke } = await schleife({ kette: LN(25), aus, onGehZu: () => {}, jetzt: plus(24) });
     expect(marke).toBe("Vorgeschlagen");
-    expect(t).toContain("Nicht als ausgeführt gezählt: der Verlauf ist nicht gelesen.");
+    expect(t).toContain("Ausführung nicht belegt: der Verlauf ist nicht gelesen.");
   });
   it("Verlauf lu en partie (`unvollstaendig`) sans trace → « nicht gelesen », jamais « keine Aktion »", async () => {
     karte({ [Q1]: "an", [HB]: "an" });
@@ -104,7 +104,7 @@ describe("③ jamais « ausgeführt » sans trace lisible", () => {
     ablegen(gestartet());
     const { t, marke } = await schleife({ kette: LN(25), aus, onGehZu: () => {}, jetzt: plus(24) });
     expect(marke).toBe("Vorgeschlagen");
-    expect(t).toContain("Nicht als ausgeführt gezählt: der Verlauf ist nicht gelesen.");
+    expect(t).toContain("Ausführung nicht belegt: der Verlauf ist nicht gelesen.");
     expect(t).not.toContain("keine Aktion");
   });
   it("levier de paie (maillon 6, Lohnmonat) : le Verlauf n'est pas lu", async () => {
@@ -118,7 +118,7 @@ describe("③ jamais « ausgeführt » sans trace lisible", () => {
     const { t, marke } = await schleife({ kette: K6(8), aus: [], onGehZu: () => {}, jetzt: plus(24) });
     expect(spion).not.toHaveBeenCalled();
     expect(marke).toBe("Vorgeschlagen");
-    expect(t).toContain("Nicht als ausgeführt gezählt: für diesen Bereich liest der Zwilling keinen Verlauf.");
+    expect(t).toContain("Ausführung nicht belegt: für diesen Bereich liest der Zwilling keinen Verlauf.");
   });
 });
 
