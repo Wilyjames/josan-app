@@ -12,16 +12,16 @@
 // ============================================================
 (function () {
   const Z = window.ZS; if (!Z) return;
-  const NS = "http://www.w3.org/2000/svg", W = 1600, H = 740, AB = 125;
+  const NS = "http://www.w3.org/2000/svg", W = 1600, H = 1000, OY = 130, AB = 125;
   // la ligne principale : trois tronçons dans les directions isométriques (pente ± 1/2)
-  const haupt = (x) => (x <= 370 ? 445 - (x + 30) / 2 : x <= 1010 ? 245 + (x - 370) / 2 : 565 - (x - 1010) / 2);
-  const GX = [130, 290, 530, 690, 850, 1170, 1370];
-  const NORD = [["chefin", 205], ["projektmanager", 450], ["verwaltung", 610], ["qm", 770], ["lnb", 1175], ["lohn", 1335]];
-  const SUED = [["einsatzleiter", 210], ["unterkunft", 450], ["fahrgemeinschaft", 610], ["material", 770], ["fuhrpark", 1090], ["master", 1250]];
-  const X_W = 50, X_O = 1560, TURM = { x: 1010, y: 318, h: 172 }, BAU = { x: 1452, y: 588 };
-  const HAUPT_P = [[-40, haupt(-40)], [370, 245], [1010, 565], [1640, haupt(1640)]];
-  const RING_P = [[X_W, haupt(X_W) - AB], [370, 245 - AB], [1010, 565 - AB], [X_O, haupt(X_O) - AB], [X_O, haupt(X_O) + AB], [1010, 565 + AB], [370, 245 + AB], [X_W, haupt(X_W) + AB]];
-  const STICH = [[[1010, 565 - AB], [TURM.x, TURM.y]], [[1340, haupt(1340) + AB], [BAU.x, BAU.y]]];
+  const haupt = (x) => OY + (x <= 370 ? 445 - (x + 30) / 2 : x <= 1010 ? 245 + (x - 370) / 2 : 565 - (x - 1010) / 2);
+  const GX = [170, 290, 530, 690, 850, 1170, 1370];
+  const NORD = [["chefin", 240], ["projektmanager", 450], ["verwaltung", 610], ["qm", 770], ["lnb", 1175], ["lohn", 1335]];
+  const SUED = [["einsatzleiter", 250], ["unterkunft", 450], ["fahrgemeinschaft", 610], ["material", 770], ["fuhrpark", 1090], ["master", 1250]];
+  const X_W = 100, X_O = 1500, TURM = { x: 1010, y: 318 + OY, h: 172 }, BAU = { x: 1396, y: 593 + OY };
+  const HAUPT_P = [[-40, haupt(-40)], [370, 245 + OY], [1010, 565 + OY], [1640, haupt(1640)]];
+  const RING_P = [[X_W, haupt(X_W) - AB], [370, 245 + OY - AB], [1010, 565 + OY - AB], [X_O, haupt(X_O) - AB], [X_O, haupt(X_O) + AB], [1010, 565 + OY + AB], [370, 245 + OY + AB], [X_W, haupt(X_W) + AB]];
+  const STICH = [[[1010, 565 + OY - AB], [TURM.x, TURM.y]], [[1300, haupt(1300) + AB], [BAU.x, BAU.y]]];
   const P = new Map();   // id → { x, y } : le point du nœud sur le dessin
   let A = null, CTX = null, SVG = null, RAHMEN = null, FXG = null, RING = null, RING_L = 0;
   const HALT = {};
@@ -48,36 +48,55 @@
   }
   function stadtMalen(cv) {
     const dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = W * dpr; cv.height = H * dpr; const g = cv.getContext("2d"); g.scale(dpr, dpr);
-    const bg = g.createRadialGradient(820, 360, 80, 820, 360, 980); bg.addColorStop(0, "#143042"); bg.addColorStop(0.55, "#0E2433"); bg.addColorStop(1, "#081823"); g.fillStyle = bg; g.fillRect(0, 0, W, H);
-    const a = 30, b = 15, mitte = [[560, 250, 150], [1240, 300, 170], [820, 560, 150], [300, 520, 120], [1440, 520, 110], [980, 120, 130]];
+    const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, "#0B2130"); bg.addColorStop(0.5, "#0C2231"); bg.addColorStop(1, "#071824"); g.fillStyle = bg; g.fillRect(0, 0, W, H);
+    const a = 24, b = 12, MX = 800, MY = OY + 372, mitte = [[540, OY + 250, 150], [1250, OY + 300, 170], [820, OY + 580, 150], [300, OY + 540, 120], [1430, OY + 540, 110], [960, OY + 90, 140], [200, OY + 60, 120], [1500, OY + 40, 120], [600, OY + 800, 140], [1200, OY + 780, 130]];
     const poly = (pts, f) => { g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); g.fillStyle = f; g.fill(); };
-    const Z_ = []; for (let i = -34; i <= 34; i += 1) for (let j = -34; j <= 34; j += 1) { const cx = 800 + (i - j) * a, cy = 372 + (i + j) * b; if (cx < -50 || cx > W + 50 || cy < -30 || cy > H + 100) continue; Z_.push([i, j, cx, cy]); }
+    const pt = (i, j) => [MX + (i - j) * a, MY + (i + j) * b];
+    // le fleuve : une seule nappe, reflets et lumières de quai
+    { const F0 = 6.5, F1 = 9.5, p = [pt(F0, -60), pt(F1, -60), pt(F1, 60), pt(F0, 60)]; const fl = g.createLinearGradient(p[0][0], p[0][1], p[2][0], p[2][1]); fl.addColorStop(0, "#0B3046"); fl.addColorStop(0.5, "#0A3A52"); fl.addColorStop(1, "#082636"); poly(p, fl);
+      for (let k = 0; k < 420; k += 1) { const i = F0 + 0.2 + hash(k, 1, 90) * 2.6, j = -58 + hash(k, 2, 91) * 116, [x, y] = pt(i, j), l = 5 + hash(k, 3, 92) * 16; g.strokeStyle = `rgba(140,215,235,${0.05 + hash(k, 4, 93) * 0.1})`; g.lineWidth = 1; g.beginPath(); g.moveTo(x, y); g.lineTo(x + l, y - l / 2); g.stroke(); }
+      for (let j = -58; j < 58; j += 1.5) { [F0 + 0.12, F1 - 0.12].forEach((i, s) => { const [x, y] = pt(i, j + s * 0.7); g.fillStyle = "rgba(255,205,140,.85)"; g.beginPath(); g.arc(x, y, 1.1, 0, 7); g.fill(); const rf = g.createLinearGradient(x, y, x + (s ? -10 : 10), y + (s ? -5 : 5)); rf.addColorStop(0, "rgba(255,200,130,.28)"); rf.addColorStop(1, "rgba(255,200,130,0)"); g.strokeStyle = rf; g.lineWidth = 2; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (s ? -10 : 10), y + (s ? -5 : 5)); g.stroke(); }); } }
+    const Z_ = []; for (let i = -52; i <= 52; i += 1) for (let j = -52; j <= 52; j += 1) { const [cx, cy] = pt(i, j); if (cx < -40 || cx > W + 40 || cy < -20 || cy > H + 110) continue; Z_.push([i, j, cx, cy]); }
     Z_.sort((p, q) => (p[0] + p[1]) - (q[0] + q[1]));
+    const ton = (r, gg, bb, hell) => `rgb(${Math.round(r * hell)},${Math.round(gg * hell)},${Math.round(bb * hell)})`;
+    const kasten = (x, y, wa, wb, hh, hell, T_) => { const F = T_ || [[34, 58, 76], [19, 36, 50], [52, 84, 105]];
+      poly([[x - wa, y], [x, y + wb], [x, y + wb - hh], [x - wa, y - hh]], ton(...F[0], hell)); poly([[x, y + wb], [x + wa, y], [x + wa, y - hh], [x, y + wb - hh]], ton(...F[1], hell));
+      if (hh > 8) { poly([[x - wa, y], [x, y + wb], [x, y + wb - 5], [x - wa, y - 5]], "rgba(3,10,16,.28)"); poly([[x, y + wb], [x + wa, y], [x + wa, y - 5], [x, y + wb - 5]], "rgba(3,10,16,.28)"); }
+      poly([[x - wa, y - hh], [x, y - wb - hh], [x + wa, y - hh], [x, y + wb - hh]], ton(...F[2], hell));
+      g.strokeStyle = "rgba(170,225,245,.22)"; g.lineWidth = 0.8; g.beginPath(); g.moveTo(x - wa, y - hh); g.lineTo(x, y + wb - hh); g.lineTo(x + wa, y - hh); g.stroke(); g.strokeStyle = "rgba(170,225,245,.10)"; g.beginPath(); g.moveTo(x, y + wb - hh); g.lineTo(x, y + wb); g.stroke(); };
     for (const [i, j, cx, cy] of Z_) {
-      const fluss = i === 5 || i === 6, d = abstand(cx, cy), r1 = hash(i, j), r2 = hash(i, j, 1), r3 = hash(i, j, 2);
-      if (fluss) { poly([[cx - a, cy], [cx, cy - b], [cx + a, cy], [cx, cy + b]], "#0A2A3D"); if (r1 < 0.5) { g.strokeStyle = "rgba(120,190,215,.10)"; g.lineWidth = 1; g.beginPath(); g.moveTo(cx - 12 + r2 * 10, cy - 2 + r3 * 6); g.lineTo(cx + 2 + r2 * 10, cy - 9 + r3 * 6); g.stroke(); } continue; }
-      if (d < 21) { poly([[cx - a, cy], [cx, cy - b], [cx + a, cy], [cx, cy + b]], "rgba(6,18,27,.55)"); continue; }
-      if (i === 4 || i === 7 || r1 < 0.07) {   // quai du fleuve et petits parcs : des arbres
-        poly([[cx - a * 0.8, cy], [cx, cy - b * 0.8], [cx + a * 0.8, cy], [cx, cy + b * 0.8]], "#10303A");
-        for (let t = 0; t < 4; t += 1) { const tx = cx + (hash(i, j, 5 + t) - 0.5) * 30, ty = cy + (hash(i, j, 9 + t) - 0.5) * 12; g.fillStyle = "#0F2F33"; g.beginPath(); g.ellipse(tx, ty, 5, 2.5, 0, 0, 7); g.fill(); g.fillStyle = t % 2 ? "#1F5A55" : "#27695F"; g.beginPath(); g.arc(tx, ty - 5, 4.6, 0, 7); g.fill(); g.fillStyle = "rgba(150,230,205,.18)"; g.beginPath(); g.arc(tx - 1.4, ty - 6.4, 2, 0, 7); g.fill(); }
+      if (i > 6 && i < 10) continue;
+      const d = abstand(cx, cy), r1 = hash(i, j), r2 = hash(i, j, 1), r3 = hash(i, j, 2), strasse = ((i % 6) + 6) % 6 === 0 || ((j % 6) + 6) % 6 === 0;
+      if (d < 16) continue;
+      if (strasse) {   // avenues : chaussée, lampadaires, quelques phares
+        poly([[cx - a, cy], [cx, cy - b], [cx + a, cy], [cx, cy + b]], "rgba(5,16,24,.5)");
+        if ((i + j) % 2 === 0) { g.fillStyle = "rgba(255,200,130,.16)"; g.beginPath(); g.arc(cx, cy, 6, 0, 7); g.fill(); g.fillStyle = "rgba(255,214,160,.95)"; g.beginPath(); g.arc(cx, cy, 1.15, 0, 7); g.fill(); }
+        if (r1 < 0.16) { const laengs = ((i % 6) + 6) % 6 === 0 ? 1 : -1; g.strokeStyle = r2 < 0.5 ? "rgba(255,244,214,.75)" : "rgba(255,90,80,.7)"; g.lineWidth = 1.4; g.beginPath(); g.moveTo(cx - 5 + r3 * 6, cy + (laengs * (-2.5 + r3 * 3))); g.lineTo(cx + 2 + r3 * 6, cy + (laengs * (1 + r3 * 3))); g.stroke(); }
+        continue; }
+      if (i === 6 || i === 10 || r1 < 0.055) {   // quais et parcs : arbres
+        poly([[cx - a * 0.86, cy], [cx, cy - b * 0.86], [cx + a * 0.86, cy], [cx, cy + b * 0.86]], "#0E2F38");
+        for (let t = 0; t < 4; t += 1) { const tx = cx + (hash(i, j, 5 + t) - 0.5) * 26, ty = cy + (hash(i, j, 9 + t) - 0.5) * 10; g.fillStyle = "rgba(4,14,18,.5)"; g.beginPath(); g.ellipse(tx + 2, ty + 1, 4.4, 2.2, 0, 0, 7); g.fill(); g.fillStyle = t % 2 ? "#1C5450" : "#256A5E"; g.beginPath(); g.arc(tx, ty - 4, 4, 0, 7); g.fill(); g.fillStyle = "rgba(160,240,215,.22)"; g.beginPath(); g.arc(tx - 1.2, ty - 5.2, 1.7, 0, 7); g.fill(); }
         continue; }
       let dicht = 0; mitte.forEach(([mx, my, s]) => { dicht = Math.max(dicht, Math.exp(-((cx - mx) ** 2 + ((cy - my) * 1.6) ** 2) / (2 * s * s))); });
-      let h = 7 + r1 * 16 + dicht * (18 + r2 * 62); if (d < 62) h = Math.min(h, 10 + r2 * 9); if (Math.hypot(cx - TURM.x, cy - TURM.y) < 96 || Math.hypot(cx - BAU.x, cy - BAU.y - 26) < 70) h = Math.min(h, 9);
-      const fa = a * (0.66 + r3 * 0.16), fb = fa / 2, hell = 0.86 + r2 * 0.3; const ton = (r, gg, bb) => `rgb(${Math.round(r * hell)},${Math.round(gg * hell)},${Math.round(bb * hell)})`;
-      g.fillStyle = "rgba(4,12,19,.5)"; g.beginPath(); g.ellipse(cx + 5, cy + 3, fa * 1.05, fb * 1.05, 0, 0, 7); g.fill();
-      const kasten = (x, y, wa, wb, hh) => { poly([[x - wa, y], [x, y + wb], [x, y + wb - hh], [x - wa, y - hh]], ton(30, 52, 69)); poly([[x, y + wb], [x + wa, y], [x + wa, y - hh], [x, y + wb - hh]], ton(20, 37, 51)); poly([[x - wa, y - hh], [x, y - wb - hh], [x + wa, y - hh], [x, y + wb - hh]], ton(48, 78, 98));
-        g.strokeStyle = "rgba(160,215,235,.16)"; g.lineWidth = 1; g.beginPath(); g.moveTo(x - wa, y - hh); g.lineTo(x, y + wb - hh); g.lineTo(x + wa, y - hh); g.stroke(); };
-      kasten(cx, cy, fa, fb, h);
-      // fenêtres : quelques-unes allumées
-      const anteil = 0.1 + dicht * 0.24;
-      for (let k = 6; k < h - 3; k += 6.5) for (let u = 0; u < 4; u += 1) { const t = 0.16 + u * 0.23;
+      let h = 6 + r1 * 11 + dicht * (12 + r2 * 54); const wahr = r3 < 0.035 && dicht > 0.45; if (wahr) h *= 1.5;
+      if (d < 50) h = Math.min(h, 8 + r2 * 7); if (Math.hypot(cx - TURM.x, cy - TURM.y) < 92 || Math.hypot(cx - BAU.x + 10, cy - BAU.y - 34) < 78) h = Math.min(h, 7);
+      const fa = a * (0.7 + r3 * 0.14), fb = fa / 2, hell = 0.84 + r2 * 0.32;
+      g.fillStyle = "rgba(3,10,16,.5)"; g.beginPath(); g.ellipse(cx + 4, cy + 2.5, fa * 1.08, fb * 1.08, 0, 0, 7); g.fill();
+      kasten(cx, cy, fa, fb, h, hell);
+      const anteil = 0.1 + dicht * 0.26;
+      for (let k = 5; k < h - 2.5; k += 5) for (let u = 0; u < 3; u += 1) { const t = 0.17 + u * 0.3;
         [[cx - fa + t * fa, cy + t * fb - k, 0.5], [cx + t * fa, cy + fb - t * fb - k, -0.5]].forEach(([x, y, s], seite) => { const z = hash(i * 7 + u, j * 5 + Math.round(k), seite + 3);
-          if (z < anteil) g.fillStyle = z < anteil * 0.14 ? "rgba(150,225,255,.85)" : `rgba(255,${205 + Math.round(z * 300) % 30},150,${0.55 + (z / anteil) * 0.4})`; else if (h > 26) g.fillStyle = "rgba(120,170,195,.10)"; else return;
-          g.beginPath(); g.moveTo(x, y); g.lineTo(x + 3.4, y + 3.4 * s); g.lineTo(x + 3.4, y + 3.4 * s - 3.2); g.lineTo(x, y - 3.2); g.closePath(); g.fill(); }); }
-      if (h > 44) kasten(cx - 3, cy - h - 1, fa * 0.36, fb * 0.36, 5 + r3 * 5); else if (h > 22 && r3 < 0.5) kasten(cx + 4, cy - h, fa * 0.26, fb * 0.26, 3);
-      if (r2 < 0.1 && h < 30) { g.fillStyle = "rgba(255,196,120,.9)"; g.beginPath(); g.arc(cx - fa - 3, cy + 6, 1.3, 0, 7); g.fill(); g.fillStyle = "rgba(255,196,120,.14)"; g.beginPath(); g.arc(cx - fa - 3, cy + 6, 5, 0, 7); g.fill(); }
+          if (z < anteil) g.fillStyle = z < anteil * 0.13 ? "rgba(160,230,255,.9)" : `rgba(255,${206 + Math.round(z * 300) % 30},${140 + Math.round(z * 900) % 40},${(0.6 + (z / anteil) * 0.4).toFixed(2)})`; else if (h > 22) g.fillStyle = "rgba(130,180,205,.11)"; else return;
+          g.beginPath(); g.moveTo(x, y); g.lineTo(x + 3, y + 3 * s); g.lineTo(x + 3, y + 3 * s - 2.6); g.lineTo(x, y - 2.6); g.closePath(); g.fill(); }); }
+      if (wahr) { kasten(cx, cy - h, fa * 0.5, fb * 0.5, 9, hell * 1.1); g.strokeStyle = "rgba(200,235,250,.8)"; g.lineWidth = 1; g.beginPath(); g.moveTo(cx, cy - h - 9); g.lineTo(cx, cy - h - 24); g.stroke(); g.fillStyle = "rgba(255,90,80,.95)"; g.beginPath(); g.arc(cx, cy - h - 24, 1.5, 0, 7); g.fill(); g.fillStyle = "rgba(255,90,80,.2)"; g.beginPath(); g.arc(cx, cy - h - 24, 6, 0, 7); g.fill(); }
+      else if (h > 34) kasten(cx - 2, cy - h - 1, fa * 0.36, fb * 0.36, 4 + r3 * 5, hell);
+      else if (r3 > 0.9 && h > 10) poly([[cx - fa * 0.7, cy - h], [cx, cy - fb * 0.7 - h], [cx + fa * 0.7, cy - h], [cx, cy + fb * 0.7 - h]], "#1F5A50");
+      else if (h > 16 && r3 < 0.45) kasten(cx + 3, cy - h, fa * 0.24, fb * 0.24, 2.6, hell);
     }
-    const v = g.createRadialGradient(800, 370, 380, 800, 370, 1000); v.addColorStop(0, "rgba(5,14,21,0)"); v.addColorStop(1, "rgba(5,14,21,.62)"); g.fillStyle = v; g.fillRect(0, 0, W, H);
+    // lumière de la ville : halos chauds sur les centres, brume en haut, vignette
+    g.globalCompositeOperation = "lighter"; mitte.forEach(([mx, my, s]) => { const h = g.createRadialGradient(mx, my, 0, mx, my, s * 1.5); h.addColorStop(0, "rgba(255,190,120,.07)"); h.addColorStop(1, "rgba(255,190,120,0)"); g.fillStyle = h; g.fillRect(mx - s * 1.5, my - s * 1.5, s * 3, s * 3); }); g.globalCompositeOperation = "source-over";
+    const dunst = g.createLinearGradient(0, 0, 0, H * 0.42); dunst.addColorStop(0, "rgba(9,30,44,.72)"); dunst.addColorStop(1, "rgba(9,30,44,0)"); g.fillStyle = dunst; g.fillRect(0, 0, W, H * 0.42);
+    const v = g.createRadialGradient(800, OY + 380, 420, 800, OY + 380, 1080); v.addColorStop(0, "rgba(4,12,19,0)"); v.addColorStop(1, "rgba(4,12,19,.7)"); g.fillStyle = v; g.fillRect(0, 0, W, H);
   }
 
   // ---------- les branchements du système (SVG) ----------
@@ -86,13 +105,13 @@
   function knoten(id, x, y, o) {
     P.set(id, { x, y });
     const f = o.farbe, w = Math.max(o.min || 0, 44 + Math.max(breite(o.name), o.wert ? breite(o.wert, 12) : 0)), h = o.wert ? 44 : 30, st = o.stiel ?? 30, ky = y - st - h, kx = x - w / 2;
-    const tot = o.lohn; const attr = tot ? `class="e2n lohn" aria-disabled="true"` : `class="zs-lab e2n${o.cls ? ` ${o.cls}` : ""}" data-k="${esc(id)}" tabindex="0" role="button" aria-label="${esc(o.name)}${o.wert ? ` · ${esc(o.wert)}` : ""}"`;
+    const tot = o.lohn; const attr = tot ? `class="e2n lohn" aria-disabled="true"` : `class="zs-lab e2n${o.cls ? ` ${o.cls}` : ""}" data-k="${esc(o.k || id)}" tabindex="0" role="button" aria-label="${esc(o.name)}${o.wert ? ` · ${esc(o.wert)}` : ""}"`;
     return `<g ${attr} data-e="${esc(id)}">${tot ? `<title>Lohn bleibt außen: nur sichtbar, ohne Link</title>` : ""}
 <ellipse class="e2-r3" cx="${x}" cy="${y}" rx="${o.gross ? 34 : 26}" ry="${o.gross ? 17 : 13}" fill="none" stroke="${f}" stroke-opacity=".22" stroke-width="1.5"/>
 <ellipse class="e2-r2" cx="${x}" cy="${y}" rx="${o.gross ? 22 : 17}" ry="${o.gross ? 11 : 8.5}" fill="${f}" fill-opacity=".10" stroke="${f}" stroke-opacity=".5" stroke-width="1.5"/>
 <line x1="${x}" y1="${y - 7}" x2="${x}" y2="${ky + h}" stroke="${f}" stroke-opacity=".75" stroke-width="1.5"/>
 <circle cx="${x}" cy="${y}" r="${o.gross ? 8.5 : 7}" fill="#0A1B27" stroke="${f}" stroke-width="3.2"${o.glut ? ` filter="url(#e2-glut)"` : ""}/>
-<rect class="e2-karte" x="${kx}" y="${ky}" width="${w}" height="${h}" rx="9" fill="#0D1D2A" fill-opacity=".94" stroke="${f}" stroke-opacity=".6" stroke-width="1.2"/>
+<rect class="e2-karte" x="${kx}" y="${ky}" width="${w}" height="${h}" rx="10" filter="url(#e2-schatten)" fill="#0B1B27" fill-opacity=".95" stroke="${f}" stroke-opacity=".6" stroke-width="1.2"/>
 <rect x="${kx + 6}" y="${ky + (h - 20) / 2}" width="20" height="20" rx="5.5" fill="${f}"${tot ? ` fill-opacity=".55"` : ""}/>
 <text x="${kx + 16}" y="${ky + h / 2 + 4.5}" text-anchor="middle" font-size="12" font-weight="800" fill="#06141D">${esc(o.marke || "")}</text>
 <text x="${kx + 34}" y="${ky + (o.wert ? 18.5 : 20)}" font-size="14" font-weight="700" fill="${tot ? "#8FA0AE" : "#F2F7FA"}">${esc(o.name)}</text>
@@ -103,6 +122,7 @@ ${o.wert ? `<text x="${kx + 34}" y="${ky + 35}" font-size="12" font-weight="600"
     const hauptD = weg(HAUPT_P, 46, false), ringD = weg(RING_P, 42, true), xe = GX[eng - 1];
     const teil = []; teil.push(`<defs>
 <filter id="e2-glut" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="e2-schatten" x="-30%" y="-40%" width="160%" height="200%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#02080D" flood-opacity=".6"/></filter>
 <filter id="e2-weich" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="7"/></filter>
 <linearGradient id="e2-haupt" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${W}" y2="0"><stop offset="0" stop-color="${MINT}"/><stop offset="${((xe - 8) / W).toFixed(3)}" stop-color="${MINT}"/><stop offset="${((xe + 26) / W).toFixed(3)}" stop-color="${GRAU}"/><stop offset="1" stop-color="${GRAU}"/></linearGradient>
 <linearGradient id="e2-glasL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFF1FF"/><stop offset="1" stop-color="#2E7C9E"/></linearGradient>
@@ -114,15 +134,15 @@ ${o.glut ? `<path d="${d}" fill="none" stroke="${o.glut}" stroke-opacity=".5" st
 <path d="${d}" fill="none" stroke="${o.farbe}" stroke-opacity="${o.deck ?? 1}" stroke-width="${o.b}" stroke-linejoin="round"/>
 <path d="${d}" fill="none" stroke="#0A1C28" stroke-width="${o.b - 3.4}" stroke-linejoin="round"/>
 <path d="${d}" fill="none" stroke="${o.farbe}" stroke-opacity="${(o.deck ?? 1) * 0.45}" stroke-width="${o.b - 3.4}" stroke-dasharray="1.6 7" stroke-linejoin="round"/>`;
-    teil.push(`<g class="e2-netz">`);
+    teil.push(`<g class="e2-netz"><g class="e2-l-ring">`);
     teil.push(gleis(ringD, { b: 8, farbe: "#7FA0B8", deck: 0.7 }));
     STICH.forEach(([a, b]) => teil.push(gleis(`M${a[0]} ${a[1]}L${b[0]} ${b[1]}`, { b: 7, farbe: "#7FA0B8", deck: 0.6 })));
-    teil.push(gleis(hauptD, { b: 11, farbe: "url(#e2-haupt)", glut: MINT }));
+    teil.push(`</g><g class="e2-l-haupt">`); teil.push(gleis(hauptD, { b: 11, farbe: "url(#e2-haupt)", glut: MINT })); teil.push(`<path id="e2-schimmer" d="${hauptD}" fill="none" stroke="#EFFFF9" stroke-opacity=".8" stroke-width="2.2" stroke-linecap="round" clip-path="url(#e2-gemessen)"/></g>`);
     teil.push(`<path id="e2-ring" d="${ringD}" fill="none" stroke="none"/><path id="e2-hauptweg" d="${hauptD}" fill="none" stroke="none"/></g>`);
-    teil.push(`<g id="e2-stunden"></g>`);
+    teil.push(`<g id="e2-stunden" class="e2-l-haupt"></g>`);
 
     // la Baustelle B (erfunden) : là où les Störungen frappent
-    { const x = BAU.x, y = BAU.y; teil.push(`<g class="e2-bau" data-e="bs.B" aria-hidden="true"><path d="M${x + 22} ${y + 26}l58 -29 56 28 -58 29z" fill="#27323A" stroke="#F2A33A" stroke-opacity=".7" stroke-dasharray="7 5" stroke-width="1.5"/>
+    { const x = BAU.x - 96, y = BAU.y + 22; teil.push(`<g class="e2-bau" data-e="bs.B" aria-hidden="true"><path d="M${x + 22} ${y + 26}l58 -29 56 28 -58 29z" fill="#27323A" stroke="#F2A33A" stroke-opacity=".7" stroke-dasharray="7 5" stroke-width="1.5"/>
 <path d="M${x + 74} ${y + 30}v-58M${x + 74} ${y - 28}l44 22M${x + 74} ${y - 28}l-16 -8M${x + 74} ${y - 40}l44 34M${x + 74} ${y - 40}v12" stroke="#F2B632" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M${x + 110} ${y - 10}v14" stroke="#C9D4DC" stroke-width="1"/><rect x="${x + 105}" y="${y + 4}" width="10" height="7" fill="#C9D4DC"/>
 <path d="M${x + 44} ${y + 20}l18 9 0 -9 -18 -9z" fill="#3B82B8"/><path d="M${x + 62} ${y + 29}l12 -6 0 -9 -12 6z" fill="#27608C"/><path d="M${x + 44} ${y + 11}l12 -6 18 9 -12 6z" fill="#5BA3D6"/>
 <path d="M${x + 88} ${y + 32}l8 -12 8 12z" fill="#8C979F"/><circle cx="${x + 74}" cy="${y - 42}" r="2.6" fill="#FFB547" filter="url(#e2-glut)"/></g>`); }
@@ -136,20 +156,20 @@ ${o.glut ? `<path d="${d}" fill="none" stroke="${o.glut}" stroke-opacity=".5" st
 <path d="M${x} ${y - h - 2}v-26" stroke="#DDF6FF" stroke-width="1.6"/><circle class="e2-bake" cx="${x}" cy="${y - h - 30}" r="3.2" fill="#FFFFFF" filter="url(#e2-glut)"/></g>`); }
 
     // nœuds : 7 haltes de la Kette, 12 Abteilungen, le Zwilling, la Baustelle
-    teil.push(`<g id="e2-knoten">`);
+    teil.push(`<g id="e2-knoten"><g class="e2-k-halt">`);
     for (let n = 1; n <= 7; n += 1) { const g = A.glied(n), x = GX[n - 1], y = haupt(x), e = n === eng, f = n === 6 ? "#7D8590" : !g.gemessen ? GRAU : e ? ROT : g.verlust > 0 ? GELB : MINT;
       if (e) teil.push(`<ellipse class="e2-puls" cx="${x}" cy="${y}" rx="30" ry="15" fill="none" stroke="${ROT}" stroke-width="2.5" filter="url(#e2-glut)" data-e="g${n}"/>`);
       if (n === 6) { teil.push(knoten(`g${n}`, x, y, { farbe: f, name: g.label, wert: `${std(g.stunden)} · Lohn außen`, marke: n, cls: "grau" })); continue; }
       teil.push(knoten(`g${n}`, x, y, { farbe: f, name: g.label, wert: e ? `${std(g.stunden)} · hier hakt es` : std(g.stunden), wertFarbe: e ? "#FF9A91" : null, marke: n, glut: g.gemessen, gross: true, cls: g.gemessen ? "" : "grau" })); }
     const abt = (liste, vz) => liste.forEach(([p, x]) => { const y = haupt(x) + vz * AB, lohn = p === "lohn"; HALT[`prof.${p}`] = [x, y];
       teil.push(knoten(`prof.${p}`, x, y, { farbe: lohn ? "#7D8590" : `var(--abt-${p},#9AA7BC)`, name: pname(p), wert: lohn ? "ohne Link" : null, lohn, stiel: 24 })); });
-    abt(NORD, -1); abt(SUED, 1);
+    teil.push(`</g><g class="e2-k-abt">`); abt(NORD, -1); abt(SUED, 1); teil.push(`</g><g class="e2-k-fest">`);
     teil.push(knoten("bs.B", BAU.x, BAU.y, { farbe: "#F2A33A", name: "Baustelle B (erfunden)", marke: "B", stiel: 64 }));
     teil.push(knoten("zw.tuerme", TURM.x, TURM.y, { farbe: "#9FEAFF", name: "Der Zwilling", marke: "Z", stiel: TURM.h + 46, glut: true, min: 150 }));
     // les heures arrêtées avant le goulot
     { const lg = A.goldwert ? A.goldwert("Z-MON-04") : null, x = xe - 62, y = haupt(x), t = lg ? lg.ziel : `${A.zahl(k.luecke)} Std. zu prüfen`, w = 26 + breite(t, 13); P.set("luecke", { x, y });
-      teil.push(`<g class="zs-lab e2n e2-luecke" data-k="luecke" data-e="luecke" tabindex="0" role="button" aria-label="${esc(t)}"><g id="e2-stau"></g><rect x="${x - w / 2}" y="${y + 20}" width="${w}" height="26" rx="13" fill="#2A1216" fill-opacity=".95" stroke="${ROT}" stroke-opacity=".7"/><text x="${x}" y="${y + 37.5}" text-anchor="middle" font-size="13" font-weight="700" fill="#FFB0A8">${esc(t)}</text></g>`); }
-    teil.push(`</g><g id="e2-fx"></g>`);
+      teil.push(`<g class="zs-lab e2n e2-luecke" data-k="luecke" data-e="luecke" data-fam="halt" tabindex="0" role="button" aria-label="${esc(t)}"><g id="e2-stau"></g><rect x="${x - w / 2}" y="${y + 20}" width="${w}" height="26" rx="13" fill="#2A1216" fill-opacity=".95" stroke="${ROT}" stroke-opacity=".7"/><text x="${x}" y="${y + 37.5}" text-anchor="middle" font-size="13" font-weight="700" fill="#FFB0A8">${esc(t)}</text></g>`); }
+    teil.push(`</g></g>`); teil.push(regelkreisBild()); teil.push(`<g id="e2-zustand"></g><g id="e2-fx"></g>`);
     SVG.innerHTML = teil.join("\n");
     FXG = SVG.querySelector("#e2-fx"); RING = SVG.querySelector("#e2-ring"); RING_L = RING.getTotalLength();
     // les heures : lumières dorées qui roulent jusqu'au goulot ; au-delà, rares et pâles (nicht gemessen)
@@ -160,11 +180,42 @@ ${o.glut ? `<path d="${d}" fill="none" stroke="${o.glut}" stroke-opacity=".5" st
     const sEnd = sEng - 78, s2 = sEng + 80;
     STUNDEN = (t) => { L1.forEach((c, i) => { const u = ((i / L1.length + t * 0.045) % 1), p = hw.getPointAtLength(u * sEnd); c.setAttribute("cx", p.x); c.setAttribute("cy", p.y); c.setAttribute("opacity", u > 0.93 ? (1 - u) / 0.07 : u < 0.04 ? u / 0.04 : 1); });
       L2.forEach((c, i) => { const u = ((i / L2.length + t * 0.02) % 1), p = hw.getPointAtLength(s2 + u * (HL - s2)); c.setAttribute("cx", p.x); c.setAttribute("cy", p.y); }); };
+    const sch = SVG.querySelector("#e2-schimmer"); sch.setAttribute("stroke-dasharray", `26 ${(HL - 26).toFixed(0)}`); SCHIMMER = (t) => sch.setAttribute("stroke-dashoffset", (-((t * 150) % HL)).toFixed(1));
     STUNDEN(0);
     // survol = même bulle que le clavier ; la tour et la Baustelle (dessins) renvoient à leur nœud
-    SVG.querySelectorAll(".zs-lab.e2n").forEach((n) => { n.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") n.focus({ preventScroll: true }); }); n.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") n.blur(); }); n.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); n.dispatchEvent(new MouseEvent("click", { bubbles: true })); } }); });
+    schweben(SVG); kreisEinrichten(); 
   }
-  let STUNDEN = () => {};
+  let STUNDEN = () => {}, SCHIMMER = () => {}, KREIS = null;
+  const schweben = (wurzel) => wurzel.querySelectorAll(".zs-lab.e2n").forEach((n) => { n.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") n.focus({ preventScroll: true }); }); n.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") n.blur(); }); });
+
+  // ---------- le Regelkreis, dessiné par-dessus la ville (Blickwinkel « Regelkreis ») ----------
+  const RK = { x: 800, y: OY + 392, rx: 430, ry: 215 };
+  function regelkreisBild() {
+    const k = A.kette(), lg = A.goldwert ? A.goldwert("Z-MON-04") : null, { x, y, rx, ry } = RK, eng = A.glied(k.engpass);
+    const kreis = `M${x - rx} ${y}A${rx} ${ry} 0 0 1 ${x + rx} ${y}A${rx} ${ry} 0 0 1 ${x - rx} ${y}`, aussen = `M${x - rx - 190} ${y}A${rx + 190} ${ry + 95} 0 0 1 ${x + rx + 190} ${y}A${rx + 190} ${ry + 95} 0 0 1 ${x - rx - 190} ${y}`;
+    const Zl = { x: x - 500, y: y - 262 }, St = { x: x + 430, y: y + 318 }, Al = { x: x + 500, y: y - 262 }, Vs = { x: x + 548, y: y + 168 }, Le = { x: x - 560, y: y + 226 };
+    const pfeil = (a, b, f, strich) => `<path d="M${a.x} ${a.y}L${b.x} ${b.y}" stroke="${f}" stroke-width="2.4" fill="none"${strich ? ` stroke-dasharray="${strich}"` : ""} marker-end="url(#e2-pf-${f.slice(1)})"/>`;
+    const mark = (f) => `<marker id="e2-pf-${f.slice(1)}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${f}"/></marker>`;
+    return `<g class="e2-rk"><defs>${mark("#FFD27A")}${mark("#7CC0FF")}${mark("#FF5A4E")}</defs><rect width="${W}" height="${H}" fill="#05131C" fill-opacity=".74"/>
+<path d="${aussen}" fill="none" stroke="#B9A6FF" stroke-opacity=".5" stroke-width="1.6" stroke-dasharray="3 9"/><path id="e2-rkaussen" d="${aussen}" fill="none" stroke="none"/>
+<path d="${kreis}" fill="none" stroke="#071620" stroke-opacity=".9" stroke-width="26"/><path d="${kreis}" fill="none" stroke="#3FE0B0" stroke-opacity=".45" stroke-width="16" filter="url(#e2-weich)"/>
+<path d="${kreis}" fill="none" stroke="#3FE0B0" stroke-width="11"/><path d="${kreis}" fill="none" stroke="#0A1C28" stroke-width="7.6"/><path d="${kreis}" fill="none" stroke="#3FE0B0" stroke-opacity=".45" stroke-width="7.6" stroke-dasharray="1.6 7"/><path id="e2-rkweg" d="${kreis}" fill="none" stroke="none"/><g id="e2-rkpuls"></g>
+${pfeil(Zl, { x: x - 60, y: y - ry - 20 }, "#FFD27A")}${pfeil(St, { x: x + 44, y: y + ry + 6 }, "#7CC0FF", "8 6")}${pfeil({ x: St.x + 22, y: St.y - 12 }, { x: Vs.x - 8, y: Vs.y + 22 }, "#7CC0FF", "3 6")}${pfeil({ x: Vs.x - 20, y: Vs.y - 18 }, { x: x + rx + 14, y: y + 22 }, "#7CC0FF", "3 6")}<path d="M${St.x + 30} ${St.y}Q${x + 700} ${y + 40} ${Al.x + 16} ${Al.y + 22}" stroke="#FF5A4E" stroke-width="2.4" fill="none" marker-end="url(#e2-pf-FF5A4E)"/>
+${knoten("rk.ziel", Zl.x, Zl.y, { farbe: "#FFD27A", name: "Ziel", wert: "was die Leitung festlegt", marke: "1", gross: true, glut: true })}
+${knoten("rk.vergleich", x, y - ry, { farbe: "#FF5A4E", name: "Vergleich", wert: lg ? lg.ziel : `${A.zahl(k.luecke)} Std. zu prüfen`, wertFarbe: "#FF9A91", marke: "2", gross: true, glut: true })}
+${knoten("rk.hebel", x + rx, y, { farbe: "#FFD27A", name: "Hebel", wert: "der Zwilling schlägt vor · du sagst Ja", marke: "3", gross: true, glut: true })}
+${knoten("rk.kette", x, y + ry, { farbe: "#3FE0B0", name: "Kette der Stunde", wert: `es hakt bei „${eng.label}“`, marke: "4", gross: true, glut: true, k: `g${k.engpass}` })}
+${knoten("rk.messung", x - rx, y, { farbe: "#7CC0FF", name: "Messung", wert: "jede Halte meldet ihre Stunden", marke: "5", gross: true, glut: true, k: "luecke" })}
+${knoten("rk.stoerung", St.x, St.y, { farbe: "#7CC0FF", name: "Störung", wert: "kommt von außen", marke: "!" })}
+${knoten("rk.vorsteuerung", Vs.x, Vs.y, { farbe: "#7CC0FF", name: "Vorsteuerung", wert: "handeln, bevor es kippt", marke: "V" })}
+${knoten("rk.lernen", Le.x, Le.y, { farbe: "#B9A6FF", name: "Lernen", wert: "einmal im Monat", marke: "L" })}
+${knoten("rk.alarm", Al.x, Al.y, { farbe: "#FF5A4E", name: "Alarm an die Geschäftsführung", wert: "direkt, ohne Umweg", marke: "A" })}</g>`;
+  }
+  function kreisEinrichten() {
+    const w = SVG.querySelector("#e2-rkweg"), au = SVG.querySelector("#e2-rkaussen"), g = SVG.querySelector("#e2-rkpuls"); if (!w || !g) return; const L = w.getTotalLength(), LA = au.getTotalLength(), ku = [], la = [];
+    for (let i = 0; i < 12; i += 1) ku.push(el("circle", { r: 4.6, fill: "#EFFFF9", filter: "url(#e2-glut)" }, g)); for (let i = 0; i < 3; i += 1) la.push(el("circle", { r: 3.6, fill: "#D9CCFF", filter: "url(#e2-glut)" }, g));
+    KREIS = (t) => { if (!SVG.classList.contains("bw-regelkreis")) return; ku.forEach((c, i) => { const p = w.getPointAtLength(((i / ku.length + t * 0.06) % 1) * L); c.setAttribute("cx", p.x); c.setAttribute("cy", p.y); }); la.forEach((c, i) => { const p = au.getPointAtLength(((i / la.length + t * 0.012) % 1) * LA); c.setAttribute("cx", p.x); c.setAttribute("cy", p.y); }); }; KREIS(0);
+  }
 
   // ---------- les symboles de la grammaire, en mouvement ----------
   const FX = [];
@@ -181,8 +232,8 @@ ${o.glut ? `<path d="${d}" fill="none" stroke="${o.glut}" stroke-opacity=".5" st
     FX.push((dt) => { alt += dt; const f = alt < 1.5 ? (Math.sin(alt * 38) > -0.2 ? 1 : 0.12) : 0.6 + 0.25 * Math.sin(alt * 5); fein.setAttribute("opacity", f); breit.setAttribute("opacity", f); hof.setAttribute("opacity", f); const u = (alt * 0.8) % 1; ring.setAttribute("rx", 20 + u * 44); ring.setAttribute("ry", 10 + u * 22); ring.setAttribute("opacity", 1 - u); });
   }
   // lumière qui monte vers la tour = un signal
-  function fxSignal(von) {
-    const a = ort(von), b = spitze(); if (!a) return; const pf = el("path", { d: bogen(a, b, 70), fill: "none", stroke: "#7CC0FF", "stroke-opacity": 0.35, "stroke-width": 1.5, "stroke-dasharray": "3 6" }, FXG), L = pf.getTotalLength(), ku = [];
+  function fxSignal(von, nach) {
+    const a = ort(von), b = nach ? ort(nach) : spitze(); if (!a || !b) return; const pf = el("path", { d: bogen(a, b, nach ? 30 : 70), fill: "none", stroke: "#7CC0FF", "stroke-opacity": 0.35, "stroke-width": 1.5, "stroke-dasharray": "3 6" }, FXG), L = pf.getTotalLength(), ku = [];
     for (let i = 0; i < 7; i += 1) ku.push(el("circle", { r: 5.2 - i * 0.5, fill: "#CFEAFF", filter: "url(#e2-glut)" }, FXG));
     let alt = 0; FX.push((dt) => { alt += dt; ku.forEach((c, i) => { const u = RUHE ? 0.2 + i * 0.1 : ((alt * 0.42 - i * 0.045) % 1 + 1) % 1, p = pf.getPointAtLength(u * L); c.setAttribute("cx", p.x); c.setAttribute("cy", p.y); c.setAttribute("opacity", u < 0.08 ? u / 0.08 : u > 0.92 ? (1 - u) / 0.08 : 1); }); });
   }
@@ -220,10 +271,14 @@ ${o.glut ? `<path d="${d}" fill="none" stroke="${o.glut}" stroke-opacity=".5" st
   function fxAlarm(von, nach) { const a = ort(von), b = ort(nach); if (!a || !b) return; const d = bogen(a, b, 150); el("path", { d, fill: "none", stroke: "#FF5A4E", "stroke-width": 10, "stroke-opacity": 0.4, filter: "url(#e2-weich)" }, FXG); const t = el("path", { d, fill: "none", stroke: "#FF8A80", "stroke-width": 3, "stroke-dasharray": "10 7", filter: "url(#e2-glut)" }, FXG); let alt = 0; FX.push((dt) => { alt += dt; t.setAttribute("stroke-dashoffset", (-alt * 60).toFixed(1)); t.setAttribute("opacity", 0.7 + 0.3 * Math.sin(alt * 6)); }); }
   // l'horloge du dessin : les heures roulent, le goulot pulse, les symboles bougent
   let zeit = 0, letzte = 0;
-  function schleife(t) { requestAnimationFrame(schleife); const dt = Math.min(0.1, (t - letzte) / 1000 || 0); letzte = t; if (!SVG || !RAHMEN || RAHMEN.offsetParent === null || document.hidden) return; if (RUHE) return; zeit += dt; STUNDEN(zeit);
+  function schleife(t) { requestAnimationFrame(schleife); const dt = Math.min(0.1, (t - letzte) / 1000 || 0); letzte = t; if (!SVG || !RAHMEN || RAHMEN.offsetParent === null || document.hidden) return; if (RUHE) return; zeit += dt; STUNDEN(zeit); SCHIMMER(zeit); if (KREIS) KREIS(zeit);
     const w = Math.sin(zeit * 3.2); SVG.querySelectorAll(".e2-puls").forEach((p) => { p.setAttribute("rx", 34 + 8 * w); p.setAttribute("ry", 17 + 4 * w); p.setAttribute("opacity", 0.55 + 0.4 * w); }); const bk = SVG.querySelector(".e2-bake"); if (bk) bk.setAttribute("opacity", Math.sin(zeit * 2.2) > 0 ? 1 : 0.25);
     for (const f of FX) { try { f(dt); } catch (e) { /* un symbole ne casse jamais le dessin */ } } }
   // mise en lumière : seuls les éléments de l'étape restent pleins
+  // l'état de chaque élément, écrit sous son nœud : erledigt · jetzt · kommt · gestört · wartet auf Ja …
+  const Z_FARBE = { ok: "#3DDC97", jetzt: "#FFB547", kommt: "#8FA6BC", rot: "#FF5A4E", gold: "#FFD27A", blau: "#7CC0FF" };
+  function zustandZeigen(karte) { const g = SVG && SVG.querySelector("#e2-zustand"); if (!g) return; g.textContent = ""; Object.entries(karte || {}).forEach(([id, [text, art]]) => { const p = P.get(id); if (!p) return; const f = Z_FARBE[art] || Z_FARBE.kommt, w = 22 + breite(text, 11.5), gg = el("g", { class: "e2-zst" }, g);
+    if (art === "kommt") gg.setAttribute("opacity", 0.75); el("rect", { x: p.x - w / 2, y: p.y + 13, width: w, height: 20, rx: 10, fill: "#081721", stroke: f, "stroke-width": 1.3 }, gg); el("circle", { cx: p.x - w / 2 + 10, cy: p.y + 23, r: 3.4, fill: f }, gg); const t = el("text", { x: p.x - w / 2 + 17, y: p.y + 27, "font-size": 11.5, "font-weight": 700, fill: "#EAF3F8" }, gg); t.textContent = text; }); }
   function fokus(ids) { if (!SVG) return; const an = ids && ids.length ? new Set(ids) : null; SVG.querySelectorAll("[data-e]").forEach((n) => n.classList.toggle("aus", !!an && !an.has(n.dataset.e))); SVG.classList.toggle("fokus", !!an); }
 
   // ---------- le récit : chaque interaction devient une suite d'étapes, tirée des données réelles ----------
@@ -256,7 +311,7 @@ ${o.glut ? `<path d="${d}" fill="none" stroke="${o.glut}" stroke-opacity=".5" st
     def.schritte.forEach((_, n) => {
       const si = schichtInfo(`kette.${code}.${n + 1}`), tr = fakt(si, "Träger"), p = TRAEGER[tr] || null, id = p && hat(p) ? `prof.${p}` : "zw.tuerme";
       const was = si ? String(si.satz || "").replace(/^Schranke \d+ von „[^“]*“:\s*/, "").split(". Träger")[0] : "";
-      out.push({ titel: `Schritt ${n + 1} nach „Ja“${tr ? ` · ${tr}` : ""}`, text: `${was || "Schritt der Kette"}. Goldene Hand: der Zwilling setzt es um${fakt(si, "Umkehrbar") === "nein" ? "; dieser Schritt ist nicht umkehrbar" : ""}.`, licht: [id, "zw.tuerme"], fx: () => fxHand(id), ziel: id });
+      out.push({ ja: true, titel: `Schritt ${n + 1} nach „Ja“${tr ? ` · ${tr}` : ""}`, text: `${was || "Schritt der Kette"}. Goldene Hand: der Zwilling setzt es um${fakt(si, "Umkehrbar") === "nein" ? "; dieser Schritt ist nicht umkehrbar" : ""}.`, licht: [id, "zw.tuerme"], fx: () => fxHand(id), ziel: id });
     });
     return out;
   }
@@ -285,71 +340,152 @@ ${o.glut ? `<path d="${d}" fill="none" stroke="${o.glut}" stroke-opacity=".5" st
   }
 
   // ---------- lecteur ----------
-  let LAUF = null, lz = 0, timer = null, auto = true, UI = null;
+  // le Regelkreis joué pas à pas (textes réels des éléments rk.* du concept)
+  function regelSchritte() {
+    const s = (id) => { const i = schichtInfo(id); return (i && i.satz) || ""; }, k = A.kette(), lg = A.goldwert ? A.goldwert("Z-MON-04") : null, wert = lg ? lg.ziel : `${A.zahl(k.luecke)} Std. zu prüfen`;
+    return [
+      { titel: "Eine Störung trifft die Kette", text: s("rk.stoerung"), licht: ["rk.stoerung", "rk.kette"], fx: () => fxBlitz("rk.kette"), zustand: { "rk.kette": ["gestört", "rot"] } },
+      { titel: "Messen", text: "Die Kette wird gemessen: jede Halte meldet ihre Stunden an den Vergleich.", licht: ["rk.kette", "rk.messung", "rk.vergleich"], fx: () => { fxSignal("rk.kette", "rk.messung"); fxSignal("rk.messung", "rk.vergleich"); }, zustand: { "rk.kette": ["gestört", "rot"], "rk.messung": ["misst", "blau"] } },
+      { titel: "Vergleichen", text: s("rk.vergleich"), licht: ["rk.ziel", "rk.vergleich", "rk.messung"], fx: () => fxSignal("rk.ziel", "rk.vergleich"), zustand: { "rk.kette": ["gestört", "rot"], "rk.vergleich": [wert, "rot"] } },
+      { ja: true, ziel: "rk.hebel", titel: "Handeln · nur nach deinem Ja", text: s("rk.hebel"), licht: ["rk.vergleich", "rk.hebel"], fx: () => fxHand("rk.hebel"), zustand: { "rk.kette": ["gestört", "rot"], "rk.vergleich": [wert, "rot"] } },
+      { jaVon: 3, titel: "Die Wirkung läuft in die Kette", text: "Der Hebel wirkt in der Kette. Ob es gereicht hat, zeigt erst die nächste Messung; der Kreis läuft weiter.", textNein: "Ohne dein Ja geschieht nichts: die Abweichung bleibt offen und steht weiter in der Liste.", licht: ["rk.hebel", "rk.kette", "rk.messung"], fx: () => fxSignal("rk.hebel", "rk.kette"), zustand: { "rk.kette": ["wird neu gemessen", "blau"] }, zustandNein: { "rk.kette": ["gestört", "rot"], "rk.vergleich": [wert, "rot"] } },
+      { titel: "Vorsteuerung", text: s("rk.vorsteuerung"), licht: ["rk.stoerung", "rk.vorsteuerung", "rk.hebel"], fx: () => { fxSignal("rk.stoerung", "rk.vorsteuerung"); fxSignal("rk.vorsteuerung", "rk.hebel"); }, zustand: { "rk.vorsteuerung": ["vor der Abweichung", "blau"] } },
+      { titel: "Lernen", text: s("rk.lernen"), licht: ["rk.lernen", "rk.ziel", "rk.vergleich"], fx: () => fxSignal("rk.lernen", "rk.ziel"), zustand: { "rk.lernen": ["monatlich", "gold"], "rk.ziel": ["Vorschlag an die Leitung", "gold"] } },
+      { titel: "Alarm", text: s("rk.alarm"), licht: ["rk.stoerung", "rk.alarm"], fx: () => fxAlarm("rk.stoerung", "rk.alarm"), zustand: { "rk.alarm": ["sofort", "rot"] } },
+    ];
+  }
+  // ---------- le lecteur : une étape à la fois, avec l'état de chaque élément ----------
+  let LAUF = null, lz = 0, timer = null, auto = true, UI = null, bw = "stunden", INNEN = null;
+  function zustaende() {
+    const zs = {}, S_ = LAUF.schritte, st = S_[lz]; let nr = 0; const num = S_.map((s) => (s.ziel ? (nr += 1) : 0));
+    for (let i = S_.length - 1; i > lz; i -= 1) if (S_[i].ziel) zs[S_[i].ziel] = [`Schritt ${num[i]} · kommt`, "kommt"];
+    for (let i = 0; i < lz; i += 1) if (S_[i].ziel) zs[S_[i].ziel] = S_[i].ja ? (LAUF.ja[i] ? ["ausgeführt", "ok"] : ["nicht ausgeführt · offen", "rot"]) : ["erledigt", "ok"];
+    if (LAUF.ort && lz < S_.length - 1) zs[LAUF.ort] = ["Störung", "rot"];
+    const nein = st.jaVon != null && LAUF.ja[st.jaVon] === false; Object.assign(zs, (nein ? st.zustandNein : st.zustand) || {});
+    if (st.ziel) zs[st.ziel] = st.ja ? (LAUF.ja[lz] === true ? ["ausgeführt", "ok"] : LAUF.ja[lz] === false ? ["nicht ausgeführt · offen", "rot"] : ["wartet auf dein Ja", "gold"]) : ["jetzt", "jetzt"];
+    return zs;
+  }
   function schrittZeigen() {
-    if (!LAUF) return; const st = LAUF.schritte[lz]; fxLeeren(); try { st.fx(); } catch (e) { console.warn("essenz", e && e.message); }
+    if (!LAUF) return; const st = LAUF.schritte[lz], wartet = st.ja && LAUF.ja[lz] === undefined, nein = (st.ja && LAUF.ja[lz] === false) || (st.jaVon != null && LAUF.ja[st.jaVon] === false); fxLeeren();
+    try { if (wartet) fxHand(st.ziel, { gestrichelt: true }); else if (!nein) st.fx(); } catch (e) { console.warn("essenz", e && e.message); }
     if (RUHE) FX.forEach((f) => { try { f(9); } catch (e) { /* */ } });
-    fokus(st.licht && st.licht.length ? st.licht : null); kamera(st.ziel ? [st.ziel] : st.licht);
-    zeichneSpiel(); clearTimeout(timer); if (auto && lz < LAUF.schritte.length - 1) timer = setTimeout(() => { lz += 1; schrittZeigen(); }, 5200);
+    fokus(st.licht && st.licht.length ? st.licht : null); zustandZeigen(zustaende()); kamera(st.ziel ? [st.ziel] : st.licht);
+    zeichneSpiel(); clearTimeout(timer); if (auto && !wartet && lz < LAUF.schritte.length - 1) timer = setTimeout(() => { lz += 1; schrittZeigen(); }, st.ja ? 2600 : 5200);
   }
   // petit écran : le dessin défile jusqu'à l'élément de l'étape
-  function kamera(ids) { if (!RAHMEN || RAHMEN.scrollWidth <= RAHMEN.clientWidth + 2) return; const pk = (ids || []).map((i) => P.get(i)).filter(Boolean); if (!pk.length) return; const x = pk.reduce((a, p) => a + p.x, 0) / pk.length; RAHMEN.scrollTo({ left: (x / W) * RAHMEN.scrollWidth - RAHMEN.clientWidth / 2, behavior: RUHE ? "auto" : "smooth" }); }
-  function starten(titel, schritte) { LAUF = { titel, schritte }; lz = 0; auto = true; zugPos = null; UI.dataset.spielt = "1"; schrittZeigen(); }
-  function beenden() { LAUF = null; clearTimeout(timer); fxLeeren(); fokus(null); delete UI.dataset.spielt; zeichneWahl(); }
+  function kamera(ids) { if (!RAHMEN) return; const sc = RAHMEN.querySelector(".e2-bild"); if (!sc || sc.scrollWidth <= sc.clientWidth + 2) return; const pk = (ids || []).map((i) => P.get(i)).filter(Boolean); if (!pk.length) return; const x = pk.reduce((a, p) => a + p.x, 0) / pk.length; sc.scrollTo({ left: (x / W) * sc.scrollWidth - sc.clientWidth / 2, behavior: RUHE ? "auto" : "smooth" }); }
+  function starten(titel, schritte, ort) { innenZu(); LAUF = { titel, schritte, ja: {}, ort: ort || null }; lz = 0; auto = true; zugPos = null; schrittZeigen(); }
+  function beenden() { LAUF = null; clearTimeout(timer); fxLeeren(); fokus(null); zustandZeigen(null); zeichneWahl(); }
 
-  // ---------- surface : « Was willst du sehen? » ----------
-  let tab = "stoerung";
-  const LEGENDE = [["g-stunde", "Stunde"], ["g-zug", "Ablauf"], ["g-signal", "Signal"], ["g-blitz", "Störung"], ["g-karte", "Entscheidung"], ["g-hand", "Zwilling handelt"], ["g-puls", "Hier hakt es"], ["g-mint", "gemessen"], ["g-grau", "nicht gemessen"], ["g-punkt", "noch nicht programmiert"]];
+  // ---------- les Blickwinkel : un seul angle de vue à la fois ----------
+  const SYMBOL = { stunde: ["g-stunde", "Stunde"], zug: ["g-zug", "Ablauf"], signal: ["g-signal", "Signal"], blitz: ["g-blitz", "Störung"], karte: ["g-karte", "Entscheidung"], hand: ["g-hand", "Zwilling handelt"], puls: ["g-puls", "Hier hakt es"], mint: ["g-mint", "gemessen"], grau: ["g-grau", "nicht gemessen"], punkt: ["g-punkt", "noch nicht programmiert"] };
+  const BW = {
+    stunden: { t: "Stunden", titel: "Die Kette der Stunde", leg: ["stunde", "mint", "grau", "puls"], satz: () => { const k = A.kette(), lg = A.goldwert ? A.goldwert("Z-MON-04") : null; return `Jede Stunde fährt von „${A.glied(1).label}“ bis „${A.glied(7).label}“. ${lg ? lg.ziel : `${A.zahl(k.luecke)} Std. zu prüfen`} · es hakt bei „${A.glied(k.engpass).label}“.`; } },
+    stoerung: { t: "Störungen", titel: "Eine Störung trifft", leg: ["blitz", "signal", "karte", "hand", "zug", "punkt"], satz: () => "Wähle eine Störung. Du siehst, wo sie trifft, wer es erfährt und was der Zwilling vorschlägt. Er handelt erst nach deinem Ja." },
+    ablauf: { t: "Abläufe", titel: "Ein Ablauf fährt", leg: ["zug", "punkt"], satz: () => "Ein Ablauf ist ein Dossier: es fährt als Zug von Abteilung zu Abteilung, jede mit ihrer Frist." },
+    zwilling: { t: "Zwilling handelt", titel: "Der Zwilling handelt", leg: ["hand", "punkt"], satz: () => "Was der Zwilling selbst ausführen kann. Jeder Schritt braucht dein Ja; ein Ja für alle gibt es nicht." },
+    regelkreis: { t: "Regelkreis", titel: "Der Regelkreis", leg: ["signal", "blitz", "hand"], satz: () => "Messen, vergleichen, handeln, wieder messen: so hält der Zwilling die Kette am Ziel. Löse eine Störung aus und entscheide selbst." },
+  };
+  function blickwinkel(name) { if (!BW[name]) return; if (LAUF) { LAUF = null; clearTimeout(timer); fxLeeren(); fokus(null); zustandZeigen(null); } innenZu(); bw = name; Object.keys(BW).forEach((k) => SVG.classList.toggle(`bw-${k}`, k === name)); zeichneWahl(); }
   function oberflaeche() {
     const b = document.querySelector("#zs-buehne"); if (!b || b.querySelector(".es-ui")) return;
     UI = document.createElement("div"); UI.className = "es-ui"; b.appendChild(UI);
-    UI.addEventListener("click", (e) => {
-      const t = e.target.closest("button"); if (!t) return; e.stopPropagation(); const d = t.dataset;
-      if (d.tab) { tab = d.tab; return zeichneWahl(); }
-      if (d.ev) { const ev = A.stadt().konzept.ereignisse.find((x) => x.id === d.ev); return starten(`Störung · ${ev.t}`, stoerungSchritte(ev)); }
+    const klick = (e) => {
+      const t = e.target.closest("button"); if (!t) return; const d = t.dataset; if (d.k) return;   // data-k : la page ouvre le Fenster der App
+      e.stopPropagation();
+      if (d.bw) return blickwinkel(d.bw);
+      if (d.ev) { const ev = A.stadt().konzept.ereignisse.find((x) => x.id === d.ev); return starten(`Störung · ${ev.t}`, stoerungSchritte(ev), "bs.B"); }
       if (d.abl) { const a = A.ablaeufe().find((x) => x.id === d.abl); return starten("Ablauf", ablaufSchritte(a, true)); }
       if (d.kette) return starten("Der Zwilling handelt", ketteSchritte(d.kette, true));
       if (d.stunden !== undefined) return starten("Die Stunden", stundenSchritte());
+      if (d.rk !== undefined) return starten("Regelkreis", regelSchritte());
+      if (d.innen) return innen(d.innen);
+      if (d.innenZu !== undefined) return innenZu();
       if (d.sp === "zu") return beenden();
+      if (d.sp === "ja" || d.sp === "nein") { LAUF.ja[lz] = d.sp === "ja"; return schrittZeigen(); }
       if (d.sp === "weiter") { auto = false; lz = Math.min(LAUF.schritte.length - 1, lz + 1); return schrittZeigen(); }
-      if (d.sp === "zurueck") { auto = false; lz = Math.max(0, lz - 1); return schrittZeigen(); }
+      if (d.sp === "zurueck") { auto = false; lz = Math.max(0, lz - 1); delete LAUF.ja[lz]; return schrittZeigen(); }
       if (d.sp === "auto") { auto = !auto; return schrittZeigen(); }
       if (d.stadt !== undefined) return ganzeStadt(true);
-    });
-    ganzeStadt(false);
+    };
+    UI.addEventListener("click", klick); RAHMEN.addEventListener("click", (e) => {
+      const kn = e.target.closest(".e2n[data-k], [data-innen]"); if (kn && !kn.closest("button")) { e.stopPropagation(); return innen(kn.dataset.innen || kn.dataset.k); }   // un nœud : son schéma s'ouvre
+      klick(e); });
+    RAHMEN.addEventListener("keydown", (e) => { const kn = e.target.closest && e.target.closest(".e2n[data-k]"); if (kn && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); e.stopPropagation(); innen(kn.dataset.innen || kn.dataset.k); } if (e.key === "Escape" && INNEN) { e.stopPropagation(); innenZu(); } });
+    ganzeStadt(false); blickwinkel("stunden");
   }
   function zeichneWahl() {
-    if (!UI) return; const ev = A.stadt().konzept.ereignisse, K = A.ketten();
+    if (!UI) return; const ev = A.stadt().konzept.ereignisse, K = A.ketten(), B = BW[bw], k = A.kette();
     const name = (id) => { const i = schichtInfo(id); return (i && i.name) || id; };
-    const liste = tab === "stoerung" ? ev.map((x) => `<button data-ev="${esc(x.id)}">${esc(x.t)}</button>`).join("")
-      : tab === "ablauf" ? A.ablaeufe().map((a) => `<button data-abl="${esc(a.id)}">${esc(name(`abl.${a.id}`))}</button>`).join("")
-      : tab === "zwilling" ? K.map((x) => `<button data-kette="${esc(x.code)}">${esc(name(`kette.${x.code}`).replace(/^Kette · /, ""))}</button>`).join("")
-      : `<button data-stunden>Wie die Stunden fahren und wo es hakt</button>`;
-    const TABS = [["stoerung", "Eine Störung", `${ev.length}`], ["ablauf", "Ein Ablauf", `${A.ablaeufe().length}`], ["zwilling", "Der Zwilling handelt", `${K.length}`], ["stunden", "Die Stunden", ""]];
-    UI.innerHTML = `<div class="es-wahl" role="group" aria-label="Was willst du sehen?"><div class="es-kopf"><b>Was willst du sehen?</b><div class="es-tabs">${TABS.map(([k, t, n]) => `<button data-tab="${k}" aria-pressed="${tab === k}">${t}${n ? `<small>${n}</small>` : ""}</button>`).join("")}</div><button class="es-stadt" data-stadt>Ganze Stadt in 3D</button></div>
-<div class="es-liste">${liste}</div>
-<div class="es-leg">${LEGENDE.map(([c, t]) => `<span><i class="${c}"></i>${t}</span>`).join("")}</div></div>`;
+    const liste = bw === "stoerung" ? ev.map((x) => `<button data-ev="${esc(x.id)}"><i class="es-p blau"></i>${esc(x.t)}</button>`).join("")
+      : bw === "ablauf" ? A.ablaeufe().map((a) => `<button data-abl="${esc(a.id)}"><i class="es-p"></i>${esc(name(`abl.${a.id}`))}<small>${a.schritte.length}</small></button>`).join("")
+      : bw === "zwilling" ? K.map((x) => `<button data-kette="${esc(x.code)}"><i class="es-p gold"></i>${esc(name(`kette.${x.code}`).replace(/^Kette · /, ""))}<small>${x.schritte.length}</small></button>`).join("")
+      : bw === "regelkreis" ? `<button class="es-haupt" data-rk>Störung auslösen</button>` + [["rk.ziel", "Ziel"], ["rk.vergleich", "Vergleich"], ["rk.hebel", "Hebel"], ["rk.stoerung", "Störung"], ["rk.vorsteuerung", "Vorsteuerung"], ["rk.lernen", "Lernen"], ["rk.alarm", "Alarm"]].map(([id, t]) => `<button data-innen="${id}"><i class="es-p"></i>${t}</button>`).join("")
+      : `<button class="es-haupt" data-stunden>Abspielen: wie die Stunden fahren</button>` + [1, 2, 3, 4, 5, 6, 7].map((n) => { const g = A.glied(n), e = n === k.engpass; return `<button data-innen="g${n}"><i class="es-p ${n === 6 || !g.gemessen ? "" : e ? "rot" : "mint"}"></i>${n} · ${esc(g.label)}<small>${esc(std(g.stunden))}</small></button>`; }).join("");
+    UI.innerHTML = `<div class="es-wahl" role="group" aria-label="${esc(B.titel)}"><span class="es-lab">Blickwinkel</span><b>${esc(B.titel)}</b><p>${esc(B.satz())}</p>
+<div class="es-liste">${liste}</div><button class="es-stadt" data-stadt>Ganze Stadt in 3D</button></div>`;
+    const tabs = RAHMEN.querySelector(".es-bw"); if (tabs) tabs.innerHTML = Object.entries(BW).map(([key, v]) => `<button data-bw="${key}" aria-pressed="${bw === key}">${v.t}</button>`).join("");
+    const leg = RAHMEN.querySelector(".es-leg"); if (leg) leg.innerHTML = B.leg.map((s) => `<span><i class="${SYMBOL[s][0]}"></i>${SYMBOL[s][1]}</span>`).join("");
   }
   function zeichneSpiel() {
-    if (!UI || !LAUF) return; const st = LAUF.schritte[lz], n = LAUF.schritte.length;
-    UI.innerHTML = `<div class="es-spiel" role="group" aria-label="${esc(LAUF.titel)}" aria-live="polite"><div class="es-kopf"><span>${esc(LAUF.titel)} · ${lz + 1} / ${n}</span><button data-sp="zu" aria-label="Schließen">×</button></div>
-<b>${esc(st.titel)}</b><p>${esc(st.text)}</p>${st.gestrichelt ? `<p class="es-ng">noch nicht programmiert</p>` : ""}
-<div class="es-fort"><i style="width:${((lz + 1) / n) * 100}%"></i></div>
-<div class="es-knoepfe"><button data-sp="zurueck" ${lz === 0 ? "disabled" : ""}>Zurück</button><button data-sp="auto" aria-pressed="${auto}">${auto ? "Pause" : "Abspielen"}</button><button data-sp="weiter" class="haupt" ${lz === n - 1 ? "disabled" : ""}>Weiter</button></div></div>`;
+    if (!UI || !LAUF) return; const st = LAUF.schritte[lz], n = LAUF.schritte.length, wartet = st.ja && LAUF.ja[lz] === undefined, nein = st.jaVon != null && LAUF.ja[st.jaVon] === false;
+    UI.innerHTML = `<div class="es-spiel" role="group" aria-label="${esc(LAUF.titel)}" aria-live="polite"><div class="es-kopf"><span class="es-lab">${esc(LAUF.titel)} · ${lz + 1} / ${n}</span><button data-sp="zu" aria-label="Schließen">×</button></div>
+<div class="es-fort">${LAUF.schritte.map((s, i) => `<i class="${i < lz ? "war" : i === lz ? "ist" : ""}${s.ja ? " ja" : ""}"></i>`).join("")}</div>
+<b>${esc(st.titel)}</b><p>${esc(nein && st.textNein ? st.textNein : st.text)}</p>${st.gestrichelt ? `<p class="es-ng">noch nicht programmiert</p>` : ""}
+${st.ja && LAUF.ja[lz] === false ? `<p class="es-nein">Du hast Nein gesagt: der Zwilling führt diesen Schritt nicht aus.</p>` : ""}
+${wartet ? `<p class="es-frage">Soll der Zwilling das ausführen?</p><div class="es-knoepfe"><button data-sp="nein">Nein</button><button data-sp="ja" class="haupt">Ja</button></div>`
+      : `<div class="es-knoepfe"><button data-sp="zurueck" ${lz === 0 ? "disabled" : ""}>Zurück</button><button data-sp="auto" aria-pressed="${auto}">${auto ? "Pause" : "Abspielen"}</button><button data-sp="weiter" class="haupt" ${lz === n - 1 ? "disabled" : ""}>Weiter</button></div>`}</div>`;
   }
+
+  // ---------- le schéma d'un élément : le bâtiment au centre, ses liens réels autour ----------
+  const bezugVon = (id) => { const s = new Set(); for (const sch of Z.SCHICHTEN) if (sch.bezug) { try { (sch.bezug(id, CTX) || []).forEach((x) => s.add(x)); } catch (e) { /* */ } } s.delete(id); return [...s]; };
+  const kurz = (t, n) => (String(t).length > n ? `${String(t).slice(0, n - 1)}…` : String(t));
+  function innenZu() { if (INNEN) { INNEN.remove(); INNEN = null; } }
+  function innen(id) {
+    if (!RAHMEN || !id) return; clearTimeout(timer); auto = false; innenZu();
+    const i = schichtInfo(id) || { name: id, art: "" }, rel = bezugVon(id), GR = {};
+    rel.forEach((x) => { const ix = schichtInfo(x); if (!ix) return; const g = ix.gruppe || String(ix.art || "Weitere").split(" · ")[0]; (GR[g] = GR[g] || []).push([x, ix]); });
+    const gruppen = Object.entries(GR).sort((a, b) => b[1].length - a[1].length).slice(0, 6), p = /^prof\.(.+)$/.exec(id), farbe = p ? `var(--abt-${p[1]},#9AA7BC)` : /^g\d$/.test(id) ? "#3FE0B0" : /^rk\./.test(id) ? "#FFD27A" : "#9FEAFF";
+    const VW = 1200, VH = 700, cx = 600, cy = 400, a = 62, b = 31, h = 190; let fen = "";
+    for (let r = 0; r < 12; r += 1) for (let c = 0; c < 4; c += 1) { const ky = cy - 22 - r * 13.6, t = 0.1 + c * 0.22; if (hash(r, c, id.length + 3) < 0.6) fen += `<path d="M${(cx - a + t * a).toFixed(1)} ${(ky + t * b).toFixed(1)}l9.5 4.75v-8l-9.5 -4.75z" fill="#FFE9BE" fill-opacity="${(0.5 + hash(r, c, 8) * 0.5).toFixed(2)}"/>`; if (hash(r, c, id.length + 11) < 0.5) fen += `<path d="M${(cx + t * a).toFixed(1)} ${(ky + b - t * b).toFixed(1)}l9.5 -4.75v-8l-9.5 4.75z" fill="#EAF8FF" fill-opacity="${(0.3 + hash(r, c, 9) * 0.45).toFixed(2)}"/>`; }
+    let aussen = "";
+    gruppen.forEach(([gname, liste], gi) => { const links = gi % 2 === 0, reihe = Math.floor(gi / 2), x0 = links ? 28 : VW - 28 - 300, y0 = 96 + reihe * 196, zeigen = liste.slice(0, 4), ax = links ? x0 + 300 : x0, ay = y0 + 14, bx = cx + (links ? -a - 6 : a + 6), by = cy - 40 - (1 - reihe) * 44;
+      const d = `M${bx} ${by}C${(bx + ax) / 2} ${by} ${(bx + ax) / 2} ${ay} ${ax} ${ay}`;
+      aussen += `<path d="${d}" fill="none" stroke="${farbe}" stroke-opacity=".28" stroke-width="5" filter="url(#e2-weich)"/><path class="e2-i-linie" d="${d}" fill="none" stroke="${farbe}" stroke-opacity=".85" stroke-width="1.6" stroke-dasharray="4 7"/><circle cx="${ax}" cy="${ay}" r="4.5" fill="${farbe}"/>
+<text x="${x0 + (links ? 0 : 300)}" y="${y0 - 8}" text-anchor="${links ? "start" : "end"}" font-size="12" font-weight="700" letter-spacing="1.4" fill="#9FB6C6">${esc(kurz(gname, 30).toUpperCase())} · ${liste.length}</text>`;
+      zeigen.forEach(([x, ix], n) => { const y = y0 + n * 36, f = ix.lohn ? "#7D8590" : ix.zustand === "ok" ? "#3DDC97" : ix.zustand === "eng" ? "#FF5A4E" : ix.zustand === "zb" ? "#FFB547" : ix.programmiert === false ? "#8FA6BC" : "#CFE3EE";
+        aussen += `<g ${ix.lohn ? `class="e2n lohn" aria-disabled="true"` : `class="zs-lab e2n" data-k="${esc(x)}" tabindex="0" role="button" aria-label="${esc(ix.name || x)}"`}><rect class="e2-karte" x="${x0}" y="${y}" width="300" height="30" rx="9" fill="#0B1B27" fill-opacity=".96" stroke="${f}" stroke-opacity=".45" stroke-width="1.1"${ix.programmiert === false ? ` stroke-dasharray="4 3"` : ""}/><circle cx="${x0 + 15}" cy="${y + 15}" r="4.2" fill="${f}"/><text x="${x0 + 28}" y="${y + 19.5}" font-size="13" font-weight="600" fill="${ix.lohn ? "#8FA0AE" : "#F2F7FA"}">${esc(kurz(ix.name || x, 36))}</text></g>`; });
+      if (liste.length > zeigen.length) aussen += `<text x="${x0 + 28}" y="${y0 + zeigen.length * 36 + 14}" font-size="12" fill="#8FA6BC">+ ${liste.length - zeigen.length} weitere · im Fenster der App</text>`; });
+    const zeilen = []; { const w = String(i.satz || "").split(" "); let z = ""; w.forEach((x) => { if ((z + " " + x).length > 62) { zeilen.push(z); z = x; } else z = z ? `${z} ${x}` : x; }); if (z) zeilen.push(z); }
+    const fakt = (i.fakten || []).slice(0, 2).map(([k2, v]) => `${k2}: ${v}`);
+    INNEN = document.createElement("div"); INNEN.className = "e2-innen"; INNEN.setAttribute("role", "dialog"); INNEN.setAttribute("aria-label", i.name || id);
+    INNEN.innerHTML = `<div class="e2-i-kopf"><button data-innen-zu>← Zurück zur Stadt</button><button class="es-haupt" data-k="${esc(id)}">Fenster der App</button></div>
+<svg class="e2-i-svg" viewBox="0 0 ${VW} ${VH}" preserveAspectRatio="xMidYMid meet" role="group" aria-label="${esc(i.name || id)} und seine Verbindungen">${aussen}
+<ellipse cx="${cx}" cy="${cy + 4}" rx="150" ry="75" fill="${farbe}" fill-opacity=".08"/><ellipse cx="${cx}" cy="${cy + 4}" rx="104" ry="52" fill="none" stroke="${farbe}" stroke-opacity=".4" stroke-width="1.5"/><ellipse class="e2-i-ring" cx="${cx}" cy="${cy + 4}" rx="126" ry="63" fill="none" stroke="${farbe}" stroke-opacity=".25" stroke-width="1.5"/>
+<path d="M${cx - a} ${cy}L${cx} ${cy + b}V${cy + b - h}L${cx - a} ${cy - h}z" fill="#1E3A4E"/><path d="M${cx} ${cy + b}L${cx + a} ${cy}V${cy - h}L${cx} ${cy + b - h}z" fill="#14293A"/><path d="M${cx - a} ${cy - h}L${cx} ${cy - b - h}L${cx + a} ${cy - h}L${cx} ${cy + b - h}z" fill="#2F5870"/>${fen}
+<path d="M${cx - a} ${cy - h}L${cx} ${cy + b - h}L${cx + a} ${cy - h}L${cx} ${cy - b - h}z" fill="${farbe}" fill-opacity=".85"/><path d="M${cx - a} ${cy - h}L${cx} ${cy + b - h}L${cx + a} ${cy - h}" fill="none" stroke="${farbe}" stroke-width="2.4" filter="url(#e2-glut)"/>
+<text x="${cx}" y="${cy + 78}" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="1.6" fill="#9FB6C6">${esc(kurz(String(i.art || "").toUpperCase(), 60))}</text>
+<text x="${cx}" y="${cy + 108}" text-anchor="middle" font-size="26" font-weight="800" fill="#FFFFFF">${esc(kurz(i.name || id, 40))}</text>
+${zeilen.slice(0, 4).map((z, n) => `<text x="${cx}" y="${cy + 136 + n * 20}" text-anchor="middle" font-size="14" fill="#C9DAE4">${esc(n === 3 && zeilen.length > 4 ? `${z} …` : z)}</text>`).join("")}
+${fakt.map((z, n) => `<text x="${cx}" y="${cy + 136 + Math.min(4, zeilen.length) * 20 + 14 + n * 18}" text-anchor="middle" font-size="12" fill="#8FA6BC">${esc(kurz(z, 96))}</text>`).join("")}
+${gruppen.length ? "" : `<text x="${cx}" y="120" text-anchor="middle" font-size="14" fill="#8FA6BC">Für dieses Element sind hier keine weiteren Verbindungen hinterlegt.</text>`}</svg>`;
+    RAHMEN.appendChild(INNEN); schweben(INNEN); const zu = INNEN.querySelector("[data-innen-zu]"); if (zu) zu.focus({ preventScroll: true });
+  }
+
   // bascule : le dessin 2D (défaut) ↔ la ville entière en 3D
   function ganzeStadt(ganz) {
-    const rahmen = document.querySelector(".zw-buehne"); if (ganz) { if (LAUF) { LAUF = null; clearTimeout(timer); fxLeeren(); } fokus(null); if (UI) delete UI.dataset.spielt; }
+    const rahmen = document.querySelector(".zw-buehne"); if (ganz) { if (LAUF) { LAUF = null; clearTimeout(timer); fxLeeren(); } fokus(null); zustandZeigen(null); innenZu(); }
     if (!ganz && Z.rundgangAus) Z.rundgangAus();
     if (Z.gebaut()) Z.essenz(!ganz); if (rahmen) rahmen.dataset.essenz = ganz ? "0" : "1";
     if (ganz) { Z.zoom(1); if (Z.rundgang) Z.rundgang(); if (UI) UI.innerHTML = `<button class="es-zurueck" data-essenzAn>Zurück zum einfachen Bild</button>`; const b = UI && UI.querySelector("button"); if (b) b.addEventListener("click", (e) => { e.stopPropagation(); ganzeStadt(false); }); }
     else zeichneWahl();
+    window.dispatchEvent(new Event("resize"));
   }
   // le dessin s'installe dans la scène dès que les données sont là (avec ou sans WebGL)
   function einrichten(ctx) {
     A = ctx.A; CTX = ctx; const b = document.querySelector("#zs-buehne"); if (!b) return void setTimeout(() => einrichten(ctx), 60); if (b.querySelector(".e2-rahmen")) return;
-    RAHMEN = document.createElement("div"); RAHMEN.className = "e2-rahmen"; RAHMEN.innerHTML = `<div class="e2-bild"><canvas class="e2-stadt" aria-hidden="true"></canvas></div>`;
-    SVG = el("svg", { class: "e2-svg", viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: "xMidYMid meet", role: "group", "aria-label": "Der Zwilling als Stadt: die Kette der Stunde mit 7 Halten, 12 Abteilungen, der Zwilling und Baustelle B" }, RAHMEN.firstChild);
+    RAHMEN = document.createElement("div"); RAHMEN.className = "e2-rahmen"; RAHMEN.innerHTML = `<div class="e2-bild"><div class="e2-blatt"><canvas class="e2-stadt" aria-hidden="true"></canvas></div></div><div class="es-bw" role="group" aria-label="Blickwinkel"></div><div class="es-leg" aria-label="Zeichen"></div>`;
+    SVG = el("svg", { class: "e2-svg", viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: "xMidYMid slice", role: "group", "aria-label": "Der Zwilling als Stadt: die Kette der Stunde mit 7 Halten, 12 Abteilungen, der Zwilling und Baustelle B" }, RAHMEN.querySelector(".e2-blatt"));
     b.appendChild(RAHMEN); stadtMalen(RAHMEN.querySelector("canvas")); zeichnen(); oberflaeche(); requestAnimationFrame(schleife);
   }
 

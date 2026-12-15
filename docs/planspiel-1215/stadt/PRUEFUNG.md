@@ -891,15 +891,20 @@ Mesuré (couches du 15.12, 07:30) : 192 étiquettes visibles avec les 4 Ebenen p
 | `ber.*` « Leitung » et « Zwilling » | Bereiche « Wochenplan & Zentrale » et « Terrain » | Bereiche du code (MODUL_KARTE) ; le Terrain est un quartier à part (`ter`) |
 | ch. 8 | les grands groupes (références) | Vorbilder, nicht dargestellt — aucun nom ni logo de marque |
 | `A.gewicht` · poids d'un profil | une épaisseur de fil | lu par le même moteur (profilSollAusGesamt), mais sans valeur d'or au registre Z : affiché « nicht gelesen » |
-## 11. Vue d'ouverture en dessin 2D (V11)
+## 11. Vue d'ouverture en dessin 2D (V12)
 
 Contrôle séparé : `scripts/planspiel-1215/essenz-pruefen.cjs` (le présent banc bascule d'abord sur « Ganze Stadt in 3D », puis mesure la ville entière comme avant). Cette section est ajoutée à la main après le banc ; elle est à remettre si le banc est relancé.
 
+Cinq Blickwinkel (Stunden, Störungen, Abläufe, Zwilling handelt, Regelkreis), un seul à la fois. Chaque étape écrit l'état des éléments sous leur nœud ; les étapes où le Zwilling agit attendent « Ja » ou « Nein ». Un clic sur un élément ouvre son schéma (ses liens réels, tirés de `bezug()` des couches), d'où « Fenster der App » ouvre la fiche.
+
 | Contrôle | 390 | 1440 |
 |---|---|---|
-| Étapes jouées (8 Störungen, 53 Abläufe, 10 Handlungsketten, Stunden) | 491 | 491 |
+| Parcours joués (1 Stunden, 8 Störungen, 53 Abläufe, 10 Handlungsketten, 1 Regelkreis) | 73 | 73 |
+| Étapes jouées | 560 | 560 |
+| Réponses « Ja » données | 61 | 61 |
 | Erreurs console | 0 | 0 |
 | Débordement horizontal de la page | non | non |
-| Clic sur la halte 3 → fiche « Bahnhof 3 · Bestätigt » | oui | oui |
+| Schéma de la halte 3 : éléments liés affichés | 17 | 17 |
+| « Fenster der App » depuis le schéma → fiche « Bahnhof 3 · Bestätigt » | oui | oui |
 
-Non mesuré : fluidité sur machine réelle (rendu logiciel ici) — OUVERT, comme pour la ville 3D.
+Non mesuré : fluidité sur machine réelle (rendu logiciel ici) — OUVERT, comme pour la ville 3D. Le banc complet de la ville 3D n'a pas été relancé après la V12 (la V12 ne touche que la couche essenz et ses styles).
