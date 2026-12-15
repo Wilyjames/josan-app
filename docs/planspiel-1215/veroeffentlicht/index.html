@@ -218,124 +218,51 @@ button{font:inherit;color:inherit}
 .zw-svg>rect{pointer-events:none}
 </style>
 <style>
-/* Planspiel 1215 · « Die Stadt des Zwillings » — rendu ville. Couleurs d'élément = jetons --abt-* ; états = --z-*. Pas de px sauf 1px. */
-.st-svg{display:block;width:100%;height:auto;min-width:64rem;font-family:var(--tbd-font)}
-.st-svg>rect{pointer-events:none}
-.st-h0{stop-color:#233042}.st-h1{stop-color:#131A24}.st-h2{stop-color:#0B0F15}
-.st-svg text{fill:var(--zw-tx)}
-.st-pfeil{fill:var(--zw-gold)}.st-pfeil-blau{fill:var(--z-blau)}
-[data-k]{cursor:pointer}
-.st-svg [data-k]:focus{outline:none}
-.st-svg [data-k]:focus-visible{filter:drop-shadow(0 0 .4rem var(--zw-gold))}
-
-/* sols */
-.platte{stroke-width:1.2}
-.pl-rk{fill:color-mix(in oklab,var(--zw-gold) 9%,#171E28);stroke:color-mix(in oklab,var(--zw-gold) 40%,transparent)}
-.pl-kette{fill:#19202A;stroke:#2C3644}
-.pl-bed{fill:#171D26;stroke:#2A3340}
-.pl-netz{fill:#161C25;stroke:#2A3340}
-.reihe-t{font-size:1.05em;font-weight:800;letter-spacing:.14em;fill:var(--zw-gold)!important}
-.reihe-u{font-size:.95em;fill:var(--zw-tx2)!important}
-.strasse{fill:none;stroke:#252E3A;stroke-width:12;stroke-linecap:round}
-.baum ellipse{fill:#07090C;opacity:.5}.baum path{fill:#2E6A4D}
-.figur circle,.figur rect{fill:#F4F6F9}.figur.sakra circle,.figur.sakra rect{fill:#F2B632}
-
-/* bâtiments */
-.bl .ft{fill:#3A4554}.bl .fv{fill:#29313D}.bl .fl{fill:#1F2630}
-.bl .fe{fill:#FFD27A;opacity:.55}
-[style*="--c"] .bl .ft{fill:color-mix(in oklab,var(--c) 42%,#33404F)}
-[style*="--c"] .bl .fv{fill:color-mix(in oklab,var(--c) 22%,#252D38)}
-[style*="--c"] .bl .fl{fill:color-mix(in oklab,var(--c) 14%,#1C222B)}
-[style*="--c"] .bl .fe{fill:color-mix(in oklab,var(--c) 35%,#FFE3A3);opacity:.85}
-.bl.dach .ft{fill:var(--c,#6B7685)!important}.bl.dach .fv,.bl.dach .fl{fill:color-mix(in oklab,var(--c,#6B7685) 60%,#1B2027)!important}
-.bl.auto .ft,.bl.wagen .ft{fill:var(--c,#C9D2DE)!important}.bl.auto .fv,.bl.wagen .fv{fill:color-mix(in oklab,var(--c,#C9D2DE) 70%,#1B2027)!important}.bl.auto .fl,.bl.wagen .fl{fill:color-mix(in oklab,var(--c,#C9D2DE) 45%,#1B2027)!important}
-.bl.glas .ft,.bl.glas .fv,.bl.glas .fl{fill:color-mix(in oklab,var(--c,var(--zw-gold)) 40%,#BDEBFF)!important;opacity:.9}
-.bl.akz .ft,.bl.akz .fv,.bl.akz .fl{fill:var(--c,var(--zw-gold))!important}
-.bl.saeule .ft,.bl.saeule .fv,.bl.saeule .fl,.bl.mast .ft,.bl.mast .fv,.bl.mast .fl{fill:#C9D2DE!important}
-.bl.bahnsteig .ft{fill:#4A5463!important}.bl.bahnsteig .fv{fill:#333B47!important}
-.bl.gold .ft{fill:var(--zw-gold)!important}.bl.gold .fv{fill:color-mix(in oklab,var(--zw-gold) 60%,#2A2418)!important}.bl.gold .fl{fill:color-mix(in oklab,var(--zw-gold) 40%,#1E1A12)!important}.bl.gold .fe{fill:#FFF3D0}
-.bl.krone .ft,.bl.krone .fv,.bl.krone .fl{fill:var(--zw-gold)!important}
-.bl.sockel .ft{fill:#46505E!important}
-.bl.leer .ft,.bl.leer .fv,.bl.leer .fl{fill:transparent!important;stroke:var(--z-nm);stroke-dasharray:2 2}
-.turm .bl.glas .ft,.turm .bl.glas .fv,.turm .bl.glas .fl{fill:color-mix(in oklab,var(--zw-gold) 55%,#FFF4D6)!important}
-.turm{filter:drop-shadow(0 0 1.1rem color-mix(in oklab,var(--zw-gold) 55%,transparent))}
-.fahne{fill:var(--z-eng)}
-.grube .ft{fill:#5A4632!important}.grube .fv,.grube .fl{fill:#3E3022!important}
-.roh .ft{fill:#8C7B66!important}.roh .fv{fill:#6A5C4C!important}.roh .fl{fill:#564A3D!important}
-.kran line{stroke:#F2B632;stroke-width:2.5;stroke-linecap:round}.kran .seil{stroke-width:1;stroke:#C9C2B4}
-.st-svg g[data-k]:hover .bl .ft{filter:brightness(1.25)}
-
-/* anneaux d'état au sol */
-.ring{fill:color-mix(in oklab,var(--k) 12%,transparent);stroke:var(--k);stroke-width:2.6}
-.ring.z-ok{--k:var(--z-ok)}.ring.z-zb{--k:var(--z-zb)}.ring.z-eng{--k:var(--z-eng);stroke-width:3.4}
-.ring.z-nm{--k:var(--z-nm);stroke-dasharray:5 5;fill:none}
-.ring.z-gold{--k:var(--zw-gold);fill:color-mix(in oklab,var(--zw-gold) 10%,transparent);stroke-width:1.6;opacity:.8}
-.ring.z-fn{--k:var(--c,var(--z-nm));stroke-width:1.6;fill:color-mix(in oklab,var(--c,var(--z-nm)) 14%,transparent)}
-.marke circle{fill:var(--c);stroke:#0E131A;stroke-width:2.5}
-.marke text{font-size:1em;font-weight:800;fill:#0E131A!important}
-.marke.sig circle{stroke-width:2}
-
-/* chemin de fer */
-.gl .g-schotter{fill:none;stroke:#323B48;stroke-width:15;stroke-linecap:round;stroke-linejoin:round}
-.gl .g-schwelle{fill:none;stroke:#58616E;stroke-width:10;stroke-dasharray:2 5}
-.gl .g-schiene{fill:none;stroke:#9AA4B2;stroke-width:2.6;stroke-linejoin:round}
-.gl-haupt .g-schotter{stroke-width:19}
-.gl-haupt .g-schiene{stroke:var(--c);stroke-width:4.5;filter:drop-shadow(0 0 .4rem color-mix(in oklab,var(--c) 70%,transparent))}
-.gl-haupt.rot .g-schiene{stroke:var(--z-eng);stroke-width:6;filter:drop-shadow(0 0 .6rem color-mix(in oklab,var(--z-eng) 80%,transparent))}
-.gl-haupt.nm .g-schiene{stroke:var(--z-nm);stroke-dasharray:7 7;filter:none}
-.gl-bau .g-schiene{stroke:#C9C2B4;stroke-width:2.2}.gl-bau .g-schotter{stroke-width:10}
-.zug .bl .ft{fill:color-mix(in oklab,var(--c) 85%,#fff)!important}
-.zug{filter:drop-shadow(0 0 .35rem color-mix(in oklab,var(--c) 60%,transparent));pointer-events:none}
-.lohn{opacity:.42;cursor:default}
-.lohn .bl .ft{fill:#59616C!important}
-
-/* Regelkreis */
-.rk-weg{fill:none;stroke:var(--zw-gold);stroke-width:5;stroke-linecap:round;opacity:.85;filter:drop-shadow(0 0 .35rem color-mix(in oklab,var(--zw-gold) 60%,transparent))}
-.rk-pfeil{fill:none;stroke:#1A1408;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.rk-ist{fill:none;stroke:var(--zw-gold);stroke-width:2;stroke-dasharray:7 6;opacity:.75}
-.rk-ist.hebel{stroke-dasharray:1 0;stroke-width:2.6}
-.blau path{fill:none;stroke:var(--z-blau);stroke-width:2;stroke-dasharray:5 5}
-.blau .wolke{fill:color-mix(in oklab,var(--z-blau) 14%,#141B25);stroke-dasharray:4 4}
-.blau-t{font-size:1em;font-weight:800;fill:var(--z-blau)!important}
-
-/* textes */
-.lab{paint-order:stroke;stroke:#0E131A;stroke-width:3.5;stroke-linejoin:round}
-.lab.t{font-size:1.08em;font-weight:700}
-.lab.gold{fill:var(--zw-gold)!important;font-weight:800}
-.lab.zahl{font-size:1em;font-weight:600;fill:var(--zw-tx2)!important;font-variant-numeric:tabular-nums}
-.lab.klein{font-size:.9em;fill:var(--zw-tx2)!important}
-.lab.verlust{font-size:1.05em;font-weight:800;fill:var(--zw-tx2)!important}
-.lab.verlust.warn{fill:var(--z-zb)!important}.lab.verlust.rot{fill:var(--z-eng)!important;font-size:1.15em}
-.lab.fn-t{font-size:1em;font-weight:600}
-
-/* dépendances et Abläufe */
-.dep{fill:none;stroke:var(--c,var(--z-nm));stroke-width:2}
-.dep.nm{stroke:var(--z-nm);stroke-dasharray:3 4}
-.st-netz .dep{opacity:.12}.st-netz .dep-fn{opacity:0}
-.st-abh .dep{opacity:.85;filter:drop-shadow(0 0 .25rem var(--c,transparent))}.st-abh .dep-fn{opacity:.4}
-.abl{fill:none;stroke:var(--c,var(--z-nm));stroke-width:1.6;stroke-linecap:round}
-.st-netz .abl{opacity:.5;filter:drop-shadow(0 0 .15rem var(--c,transparent))}.st-abh .abl{opacity:.12}
-.abl:hover{opacity:1;stroke-width:3.2}
-.abl.lohn{stroke:var(--z-nm);stroke-dasharray:3 4}
-.dossier circle{fill:var(--k);stroke:#0E131A;stroke-width:2;filter:drop-shadow(0 0 .35rem var(--k))}
-.dossier.z-ok{--k:var(--z-ok)}.dossier.z-zb{--k:var(--z-zb)}.dossier.z-eng{--k:var(--z-eng)}
-.fn.ohne .ring{stroke-dasharray:3 3}
-
-/* focus : ce qui correspond reste allumé */
-.st-fokus g.aus,.st-fokus text.aus,.st-fokus .gl.aus{opacity:.14}
-.st-fokus .abl.aus{opacity:.04}.st-fokus .dep.aus{opacity:0}
-.st-fokus .abl.an{opacity:1;stroke-width:3}
-.st-fokus .dep.an{opacity:.95;stroke-width:2.6}
-.abl.gewaehlt{stroke-width:4.5!important;filter:drop-shadow(0 0 .4rem var(--c))}
-.st-fokus g.an .ring{stroke-width:4}
-@media (prefers-reduced-motion:no-preference){
- .puls .ring{animation:stPuls 1.6s ease-in-out infinite}
- @keyframes stPuls{0%,100%{filter:drop-shadow(0 0 0 transparent)}50%{filter:drop-shadow(0 0 .8rem var(--k,var(--zw-gold)))}}
-}
+/* Planspiel 1215 · Stadt 3D — scène, étiquettes, légende de la grammaire. Pas de px sauf 1px. */
+.zs-buehne{position:relative;height:clamp(30rem,74vh,54rem);border-radius:calc(var(--tbd-r-xl) - .25rem);overflow:hidden;background:#0C1118;touch-action:none}
+.zs-buehne .zs-gl{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.zs-labels{position:absolute;inset:0;cursor:grab}
+.zs-lab{font-family:var(--tbd-font);color:#EEF2F7;white-space:nowrap;text-align:center;line-height:1.15;pointer-events:auto;cursor:pointer;
+ font-size:calc(.78rem * var(--s,1));text-shadow:0 0 .25rem #0C1118,0 0 .5rem #0C1118,0 0 .75rem #0C1118;transition:opacity .2s}
+.zs-lab.t{font-weight:700}
+.zs-lab.gross{font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#E9C979;font-size:calc(.82rem * var(--s,1))}
+.zs-lab.zahl{font-weight:600;color:#AEB8C6;font-variant-numeric:tabular-nums}
+.zs-lab.klein{color:#AEB8C6;font-size:calc(.7rem * var(--s,1))}
+.zs-lab.rot{color:#FF6B60;font-weight:800}.zs-lab.warn{color:#FFB547;font-weight:700}.zs-lab.ok{color:#3DDC97}.zs-lab.blau{color:#7CC0FF;font-weight:700}
+.zs-lab.grau,.zs-lab.lohn{color:#8A94A3}.zs-lab.lohn{cursor:not-allowed}
+.zs-lab.pill{padding:.1rem .45rem;border-radius:62rem;background:rgba(14,19,26,.78);border:1px solid rgba(233,201,121,.45)}
+.zs-lab.aus{opacity:.12}
+.zs-blick{position:absolute;left:.75rem;right:.75rem;top:.75rem;z-index:3;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;pointer-events:none}
+.zs-satz{pointer-events:auto;padding:.5rem .875rem;border-radius:var(--tbd-r);background:rgba(14,19,26,.82);border:1px solid rgba(233,201,121,.4);color:#EEF2F7;font-size:var(--fs-md);font-weight:600;backdrop-filter:blur(.375rem)}
+.zs-satz b{color:#FF6B60}.zs-satz em{font-style:normal;color:#E9C979}
+.zs-zoom{position:absolute;right:.75rem;bottom:.75rem;z-index:3;display:flex;flex-direction:column;gap:.25rem}
+.zs-zoom button{min-width:2.75rem;min-height:2.75rem;border-radius:.625rem;border:1px solid rgba(233,201,121,.45);background:rgba(14,19,26,.82);color:#EEF2F7;font-weight:700;font-size:var(--fs-xs);cursor:pointer;padding:0 .625rem;text-align:left}
+.zs-zoom button[aria-pressed=true]{background:#E9C979;color:#1E1708}
+.zs-hilfe{position:absolute;left:.75rem;bottom:.75rem;z-index:3;font-size:var(--fs-xxs);color:#AEB8C6;background:rgba(14,19,26,.7);padding:.25rem .5rem;border-radius:.5rem;pointer-events:none}
+.zs-fehler{padding:2rem;color:#EEF2F7}
+/* légende de la grammaire */
+.zs-grammatik{display:grid;grid-template-columns:repeat(auto-fill,minmax(13rem,1fr));gap:.375rem .875rem;margin:0;padding:0;list-style:none;font-size:var(--fs-xs);color:var(--tbd-body)}
+.zs-grammatik li{display:flex;align-items:center;gap:.5rem}
+.zs-grammatik i{flex:none;width:1.5rem;height:.875rem;border-radius:.25rem;display:inline-block}
+.g-stunde{background:radial-gradient(circle,#FFE6A0 30%,#E9C979 60%,transparent 70%)}
+.g-zug{background:linear-gradient(90deg,#C9D2DE 0 30%,transparent 30% 35%,#C9D2DE 35% 65%,transparent 65% 70%,#C9D2DE 70%)}
+.g-signal{background:linear-gradient(0deg,transparent,#7CC0FF)}
+.g-blitz{background:linear-gradient(135deg,transparent 40%,#7CC0FF 40% 55%,transparent 55%)}
+.g-karte{background:#FFF4D6;border:1px solid #E9C979}
+.g-hand{background:#E9C979;border-radius:.5rem .5rem .25rem .25rem}
+.g-puls{background:#FF5A4E;box-shadow:0 0 .5rem #FF5A4E}
+.g-trans{background:#E9C979;opacity:.35}
+.g-punkt{border:.125rem dashed #8A94A3}
+.g-grau{background:#8A94A3}
+.g-schloss{background:conic-gradient(#C9D2DE 0 100%);border-radius:.375rem .375rem .125rem .125rem}
+.g-schalter{background:linear-gradient(90deg,#3DDC97 50%,#2A3340 50%);border-radius:62rem}
 </style>
 </head>
 <body>
 <main class="band"><div class="innen" id="app"></div></main>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/renderers/CSS2DRenderer.js"></script>
 <script>
 // ============================================================
 //  Planspiel 1215 · maquette — LE SEUL module d'adaptation des données.
@@ -345,13 +272,13 @@ button{font:inherit;color:inherit}
 //  Règle : ce module ne CALCULE aucun chiffre métier. Il ne fait que lire, trier et mettre en mots.
 // ============================================================
 window.PlanspielAdapter = (() => {
-  let D = null, R = null;
+  let D = null, R = null, ST = null;
   const zahl = (x) => (x == null ? null : Number(x).toLocaleString("de-DE", { maximumFractionDigits: 1 }));
   const std = (x) => (x == null ? "nicht gemessen" : `${zahl(x)} Std.`);
 
   async function laden() {
-    const [d, r] = await Promise.all([fetch("daten.json").then((x) => x.json()), fetch("element-motor.json").then((x) => x.json())]);
-    D = d; R = r; return true;
+    const [d, r, st] = await Promise.all([fetch("daten.json").then((x) => x.json()), fetch("element-motor.json").then((x) => x.json()), fetch("stadt.json").then((x) => x.json()).catch(() => null)]);
+    D = d; R = r; ST = st; return true;
   }
   const L = () => D.listen;
 
@@ -365,6 +292,7 @@ window.PlanspielAdapter = (() => {
   return {
     laden,
     welt: () => D.welt,
+    stadt: () => ST,
     std, zahl,
     korrektur: (n) => ({ n, stand: KORREKTUR[n], fertig: korrigiert(n), text: korrigiert(n) ? null : `wird korrigiert (Korrektur ${n})` }),
     motor: (id) => R.elemente[id] || null,
@@ -392,613 +320,395 @@ window.PlanspielAdapter = (() => {
 </script>
 <script>
 // ============================================================
-//  Planspiel 1215 · « Der Zwilling, lebendig » — UN schéma interactif du jumeau tel qu'il est programmé.
-//  4 lignes, de haut en bas, comme le code les sépare :
-//    A  Regelkreis  (Ziel → Vergleich → Zwilling → Hebel ; Ist remonte ; Beobachter et Störungen en bleu pointillé)
-//    B  Kette der Stunde  (7 Glieder, passé, heures qui fuient : stundenKette / wahrheit.js)
-//    C  Bedingungen  (8, avenir 28 jours, reliées à leur Glied par REGEL_GLIED)
-//    D  Josan-Netz  (17 Funktionen ; les 53 Abläufe dessinés comme trajets de fonction en fonction)
-//  Bascule Netz / Abhängigkeiten. Ligne du temps 16:00 → 17:00 (et Montag 05:40). Un clic allume tout ce qui correspond
-//  et dit quel écran existant s'ouvre (route + composant, lus dans element-motor.json).
-//  Ce module ne calcule AUCUN chiffre métier : il lit l'adaptateur. Pas de nom réel, « Std. », Lohn grisé sans lien.
+//  Planspiel 1215 · STADT 3D — le socle commun (three.js r128, OrbitControls, CSS2DRenderer).
+//  Trois quartiers (couches) s'y branchent : kern-quartier (Zwilling, organes, Katalog, Regler…), kette (Kette der
+//  Stunde, Bedingungen, Baustellen, Handlungsketten, profils), netz (Josan-Netz, Bereiche/modules, phases, Schalter).
+//  Contrat : docs/planspiel-1215/stadt/AGENTEN.md. Aucune donnée métier calculée ici : les couches lisent l'adaptateur.
+//  Repère : x = est (0..100), z = sud/vers le spectateur (0..64), y = hauteur. 1 unité ≈ 1 case de la ville.
 // ============================================================
-(() => {
-  const A = window.PlanspielAdapter;
+window.ZS = (() => {
+  const T = () => window.THREE;
   const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const r1 = (x) => Math.round(x * 10) / 10;
-  const ruhig = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const ruhig = () => !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
-  // ---------- Géométrie ----------
-  const W = 1440, H = 812;
-  const Y = { A: 100, B: 296, C: 470, D: 652 };
-  const GX = [262, 436, 610, 784, 958, 1132, 1306];
-  const BX = (i) => 262 + i * 149;
-  const FUNKTIONEN_REIHE = ["verwaltung", "steuer", "bilanz_eingang", "buchhaltung", "projekt_altlasten_steuer", "rechnungswesen", "ausschreibung_qm", "qm", "sicherung", "einsatzleitung", "fuhrpark_uebergabe", "lager_fuhrpark", "material_logistik", "rechnung_unterkunft", "tank_ln", "ln_ausgang", "personal_lohn"];
-  const FX = (i) => 196 + i * 72.4;
-  const RKX = { ziel: 300, vergleich: 520, zwilling: 760, hebel: 1010 };
-
-  const FNAME = { buchhaltung: "Buchhaltung", ln_ausgang: "LN-Ausgang", einsatzleitung: "Einsatzleitung", personal_lohn: "Personal & Lohn", verwaltung: "Verwaltung", steuer: "Steuer", lager_fuhrpark: "Lager & Fuhrpark", rechnung_unterkunft: "Rechnung Unterkunft", qm: "QM", rechnungswesen: "Rechnungswesen", sicherung: "Sicherung", tank_ln: "Tank-LN", bilanz_eingang: "Bilanz Eingang", material_logistik: "Material-Logistik", fuhrpark_uebergabe: "Fuhrpark-Übergabe", projekt_altlasten_steuer: "Projekt-Altlasten", ausschreibung_qm: "Ausschreibung QM" };
-  const BNAME = { person_regel: "Person in Regel", einweisung: "Eingewiesen", fahrzeug: "Fahrzeug & Fahrer", fahrt: "Fahrt", unterkunft: "Unterkunft", material: "Material", kraftstoff: "Kraftstoff", system: "System" };
-  // REGEL_GLIED (src/modules/zwillingRegler/q1Konzept/q1Konzept.js:42) appliqué aux règles de chaque Bedingung.
-  const REGEL_GLIED = { schicht_problem: 2, ma_nicht_planbar: 2, abwesenheit_offen: 2, pflicht_vor_einsatz: 2, nachweis_laeuft_ab: 2, unterkunft_fehlt: 2, fahrt_nach_planaenderung: 2, material_nicht_bereit: 2, fahrzeug_tuev_laeuft_ab: 2, fuehrerschein_laeuft_ab: 2, schicht_unbestaetigt: 3, konto_fehlt: 3, einweisung_fehlt: 4, ln_fehlt: 5, ln_abgelehnt: 5, lv_alarm: 7 };
-  const BED_GLIED = (b) => { if (b.key === "system") return 3; const s = [...new Set(b.regeln.map((r) => REGEL_GLIED[r]).filter(Boolean))]; return s.length ? s[0] : null; };
-  const RATT_KEY = { "1 Beauftragt": ["g1"], "2–3 Geplant / Bestätigt": ["g2", "g3"], "4 Durchgeführt": ["g4"], "5 Nachgewiesen": ["g5"], "6 Freigegeben": ["g6"], "7 Bilanz": ["g7"], "Person in Regel": ["bed.person_regel"], Eingewiesen: ["bed.einweisung"], "Fahrzeug & Fahrer": ["bed.fahrzeug"], Unterkunft: ["bed.unterkunft"], Material: ["bed.material"], Kraftstoff: ["bed.kraftstoff"] };
-  const ORGANE = [
-    { id: "org.sinne", t: "Sinne", s: "Kompass, Radar, LN-Prüfscore, Kraftstoff, LV-Wächter", an: true, w: -150 },
-    { id: "org.voraus", t: "Vorausschau", s: "Bedarfsprognose, Vorschau, Abdeckung der KW", an: true, w: -108 },
-    { id: "org.vorschlag", t: "Vorschläge", s: "Planungsassistent, Netz-Vorschläge, Besetzung, Vertretung", an: true, w: -66 },
-    { id: "org.stimme", t: "Stimme", s: "Josan, Lage, Mein Zwilling", an: true, w: -24 },
-    { id: "org.gedaechtnis", t: "Gedächtnis", s: "Erfahrung, Dossier, Bilanz", an: true, w: 40 },
-    { id: "org.sim", t: "Simulation", s: "Was wäre wenn, Durchspielen, Übungswelt — noch kein gemeinsamer Simulator (Anschluss 4)", an: false, w: 90 },
-    { id: "org.haende", t: "Hände", s: "Aufträge, Ketten, Netz-Stufen 0–3 — noch keine gemeinsame Hand (Anschluss 5)", an: false, w: 140 },
-  ];
-
-  // ---------- Modèle (lu une fois) ----------
-  let M = null;
-  function modell() {
-    if (M) return M;
-    const k = A.kette(), fn = A.funktionen(), ab = A.ablaeufe(), sig = A.signale(), bed = A.bedingungen(), prof = A.profile(), ratt = A.rattachement().tabelle;
-    const fIdx = Object.fromEntries(FUNKTIONEN_REIHE.map((f, i) => [f, i]));
-    const fAbt = Object.fromEntries(fn.map((f) => [f.id, f.abteilung]));
-    const sigJe = {}; sig.forEach((s) => { const f = s.funktion_id || "ohne"; (sigJe[f] = sigJe[f] || []).push(s); });
-    const ablZiel = {}; for (const [t, ids] of Object.entries(ratt)) for (const id of ids) ablZiel[id] = RATT_KEY[t] || [];
-    const abl = ab.map((a, i) => { const seq = []; a.schritte.forEach((s) => { if (seq[seq.length - 1] !== s.f) seq.push(s.f); }); return { id: a.id, i, seq, schritte: a.schritte.length, ziel: ablZiel[a.id] || [] }; });
-    const baustellen = k.projekte.map((p) => ({ id: "bs." + p.projekt.split(" ")[1], name: p.projekt, luecke: p.luecke, engpass: p.engpass, glieder: p.glieder }));
-    M = { k, fn, abl, sig, sigJe, bed, prof, fIdx, fAbt, baustellen };
-    return M;
+  // ---------- grammaire : couleurs nommées (lues dans les jetons CSS de la page) ----------
+  const css = (name, fallback) => { try { const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim(); return v || fallback; } catch { return fallback; } };
+  const FARBE = {};
+  function farben() {
+    const f = (n, d) => { FARBE[n] = new (T().Color)(css(`--${n}`, d)); };
+    f("z-ok", "#3DDC97"); f("z-zb", "#FFB547"); f("z-eng", "#FF5A4E"); f("z-nm", "#8A94A3"); f("z-blau", "#7CC0FF"); f("zw-gold", "#E9C979");
+    ["projektmanager", "chefin", "einsatzleiter", "verwaltung", "qm", "master", "lnb", "lohn", "statistiker", "fuhrpark", "fahrgemeinschaft", "unterkunft", "material", "kraftstoff", "teamleiter"].forEach((p) => f(`abt-${p}`, "#9AA7BC"));
   }
-  const farbe = (profil) => (profil ? `var(--abt-${profil})` : "var(--zw-ohne)");
+  const farbe = (name) => FARBE[name] || FARBE[`abt-${name}`] || new (T().Color)(name || "#9AA7BC");
 
-  // ---------- États (couleurs d'état : gedeckt / zu bestätigen / Engpass / nicht gemessen) ----------
-  const zustandGlied = (g, eng) => (!g.gemessen ? "nm" : g.nr === eng ? "eng" : g.verlust > 0 ? "zb" : "ok");
-  const zustandBed = (b) => (b.key === "system" ? "nm" : b.offen > 0 ? "zb" : "ok");
-  const ZTEXT = { ok: "gedeckt", zb: "zu bestätigen", eng: "Engpass", nm: "nicht gemessen" };
+  // ---------- registres ----------
+  const SCHICHTEN = [];          // { name, plaetze(ctx), bauen(ctx), bezug(id, ctx) → ids[], info(id, ctx) → {...}|null }
+  const PLATZ = new Map();       // id → THREE.Vector3 (point d'ancrage, pour relier les couches entre elles)
+  const OBJ = new Map();         // id → [Object3D] (tout ce qui porte cet id ; pour le clic et le focus)
+  const SZENARIEN = [];          // { id, titel, schritte:[{ t, text, licht:[ids], zustand:{id:z}, effekte:[{art, von, nach}] }] }
+  const TICKS = [];              // fonctions (dt, t) appelées à chaque image (sauf prefers-reduced-motion)
+  const schicht = (s) => SCHICHTEN.push(s);
+  const platz = (id, x, y, z) => { PLATZ.set(id, new (T().Vector3)(x, y, z)); };
+  const wo = (id) => PLATZ.get(id) || null;
+  const szenario = (s) => SZENARIEN.push(s);
+  const tick = (fn) => TICKS.push(fn);
 
-  // ---------- Relations : « tout ce qui correspond » ----------
-  function bezug(id) {
-    const m = modell(), s = new Set([id]);
-    const profilAlles = (p) => { m.k.glieder.filter((g) => g.profil === p).forEach((g) => s.add("g" + g.nr)); m.bed.filter((b) => b.profil === p).forEach((b) => s.add("bed." + b.key)); m.fn.filter((f) => f.abteilung === p).forEach((f) => s.add("fn." + f.id)); };
-    const fnAbl = (f) => m.abl.filter((a) => a.seq.includes(f)).forEach((a) => s.add("abl." + a.id));
-    if (/^g\d$/.test(id)) {
-      const nr = +id[1], g = m.k.glieder[nr - 1];
-      profilAlles(g.profil); s.add("prof." + g.profil);
-      m.bed.forEach((b) => { if (BED_GLIED(b) === nr) s.add("bed." + b.key); });
-      m.abl.forEach((a) => { if (a.ziel.includes(id)) { s.add("abl." + a.id); a.seq.forEach((f) => s.add("fn." + f)); } });
-      m.baustellen.forEach((b) => { const x = b.glieder.find((q) => q.nr === nr); if (x && x.verlust > 0) s.add(b.id); });
-      s.add("rk.vergleich"); if (nr === 7) s.add("rk.ist"); if (nr >= 4 && nr <= 6) s.add("rk.beobachter");
-    } else if (id.startsWith("bed.")) {
-      const b = m.bed.find((x) => "bed." + x.key === id), nr = BED_GLIED(b);
-      if (nr) s.add("g" + nr); s.add("prof." + b.profil); profilAlles(b.profil);
-      m.abl.forEach((a) => { if (a.ziel.includes(id)) { s.add("abl." + a.id); a.seq.forEach((f) => s.add("fn." + f)); } });
-      s.add("rk.stoerung");
-    } else if (id.startsWith("fn.")) {
-      const f = id.slice(3), p = m.fAbt[f]; if (p) { s.add("prof." + p); profilAlles(p); }
-      m.abl.forEach((a) => { if (a.seq.includes(f)) { s.add("abl." + a.id); a.seq.forEach((x) => s.add("fn." + x)); a.ziel.forEach((z) => s.add(z)); } });
-    } else if (id.startsWith("abl.")) {
-      const a = m.abl.find((x) => "abl." + x.id === id); a.seq.forEach((f) => { s.add("fn." + f); if (m.fAbt[f]) s.add("prof." + m.fAbt[f]); }); a.ziel.forEach((z) => s.add(z));
-    } else if (id.startsWith("bs.")) {
-      const b = m.baustellen.find((x) => x.id === id); b.glieder.forEach((q) => { if (q.verlust > 0) s.add("g" + q.nr); }); s.add("g1");
-    } else if (id.startsWith("prof.")) {
-      profilAlles(id.slice(5)); m.fn.filter((f) => f.abteilung === id.slice(5)).forEach((f) => fnAbl(f.id));
-    } else if (id === "rk.ziel") { ["rk.vergleich", "g1", "g2", "g3", "g4", "g5"].forEach((x) => s.add(x)); }
-    else if (id === "rk.vergleich") { ["rk.ziel", "rk.zwilling", "rk.ist", "rk.beobachter", "g1", "g2", "g3", "g4", "g5", "g6", "g7"].forEach((x) => s.add(x)); }
-    else if (id === "rk.zwilling") { ["rk.vergleich", "rk.hebel", ...ORGANE.map((o) => o.id)].forEach((x) => s.add(x)); }
-    else if (id === "rk.hebel") { ["rk.zwilling", "org.haende", "org.vorschlag"].forEach((x) => s.add(x)); m.abl.forEach((a) => s.add("abl." + a.id)); }
-    else if (id === "rk.beobachter") { ["rk.vergleich", "g4", "g5", "g6"].forEach((x) => s.add(x)); }
-    else if (id === "rk.stoerung") { m.bed.forEach((b) => s.add("bed." + b.key)); s.add("org.sinne"); }
-    else if (id.startsWith("org.")) { s.add("rk.zwilling"); }
-    else if (id === "sig.ohne") { /* allein */ }
-    return s;
+  // ---------- scène ----------
+  let scene, camera, renderer, labels, controls, root, raycaster, maus, host, uhr = 0, zielKamera = null, onPick = null, lodStufe = 1;
+  const MATS = [];
+
+  function mat(c, o = {}) {
+    const m = new (T().MeshStandardMaterial)({ color: c instanceof T().Color ? c : new (T().Color)(c), roughness: o.rau ?? 0.72, metalness: o.metall ?? 0.08, emissive: o.leucht ? (o.leucht instanceof T().Color ? o.leucht : new (T().Color)(o.leucht)) : new (T().Color)(0x000000), emissiveIntensity: o.leuchtStaerke ?? 0.9, transparent: !!o.transparent || o.deckkraft != null, opacity: o.deckkraft ?? 1 });
+    m.userData.basis = m.opacity; MATS.push(m); return m;
   }
-
-  // ---------- Rendu SVG ----------
-  function ablaufPfad(a) {
-    const m = modell(), y0 = Y.D + 14;
-    if (a.seq.length === 1) { const x = FX(m.fIdx[a.seq[0]]), r = 7 + (a.i % 4) * 2; return `M${r1(x - r)} ${y0} a${r} ${r + 4} 0 1 0 ${2 * r} 0`; }
-    let d = "";
-    for (let i = 1; i < a.seq.length; i += 1) {
-      const x1 = FX(m.fIdx[a.seq[i - 1]]), x2 = FX(m.fIdx[a.seq[i]]), dist = Math.abs(x2 - x1);
-      const h = Math.min(98, 12 + dist * 0.11 + (a.i % 6) * 3);
-      d += `${i === 1 ? `M${r1(x1)} ${y0}` : ""} C${r1(x1)} ${r1(y0 + h * 1.3)} ${r1(x2)} ${r1(y0 + h * 1.3)} ${r1(x2)} ${y0} `;
-    }
-    return d.trim();
+  function linienMat(c, o = {}) {
+    const M = o.gestrichelt ? T().LineDashedMaterial : T().LineBasicMaterial;
+    const m = new M({ color: c instanceof T().Color ? c : new (T().Color)(c), transparent: true, opacity: o.deckkraft ?? 0.95, dashSize: o.strich ?? 0.6, gapSize: o.luecke ?? 0.45 });
+    m.userData.basis = m.opacity; MATS.push(m); return m;
   }
-
-  function svg(S) {
-    const m = modell(), k = m.k, eng = k.engpass;
-    const licht = S.sel ? bezug(S.sel) : S.zeit ? new Set(S.zeit.licht) : null;
-    const an = (id) => (licht ? (licht.has(id) ? " an" : " aus") : "");
-    const puls = new Set(S.zeit ? S.zeit.licht : S.sel ? [S.sel] : []);
-    const ov = (S.zeit && S.zeit.zustand) || {};
-    const abh = S.ansicht === "abh";
-    let s = `<svg class="zw-svg${abh ? " zw-abh" : " zw-netz"}${licht ? " zw-fokus" : ""}" viewBox="0 0 ${W} ${H}" font-size="12" role="img" aria-label="Der Digitale Zwilling als Netz: oben der Regelkreis, darunter die Kette der Stunde mit 7 Gliedern, die 8 Bedingungen und das Netz der 17 Funktionen mit 53 Abläufen. Ein Klick zeigt alles, was dazugehört.">
-<defs>
- <radialGradient id="zwGlow" cx="50%" cy="10%" r="80%"><stop offset="0" class="zw-g0"/><stop offset="1" class="zw-g1"/></radialGradient>
- <pattern id="zwRaster" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" class="zw-raster"/></pattern>
- <marker id="zwPfeil" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="zw-pfeil"/></marker>
- <marker id="zwPfeilBlau" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="zw-pfeil-blau"/></marker>
-</defs>
-<rect width="${W}" height="${H}" rx="22" fill="url(#zwGlow)"/><rect width="${W}" height="${H}" rx="22" fill="url(#zwRaster)"/>`;
-
-    // — Titres des lignes
-    const titel = (y, t, u) => `<g class="zw-reihe"><text x="40" y="${y}" class="zw-reihe-t">${t}</text><text x="40" y="${y + 17}" class="zw-reihe-u">${u}</text><line x1="40" x2="${W - 40}" y1="${y + 28}" y2="${y + 28}" class="zw-reihe-l"/></g>`;
-    s += titel(30, "DER REGELKREIS", "Ziel · Vergleich · Zwilling · Hebel — er schlägt vor, ein Mensch sagt Ja");
-    s += titel(214, "DIE KETTE DER STUNDE", `vergangene Tage · ${esc(A.welt().kw)} · ${esc(A.welt().name)}`);
-    s += titel(398, "DIE BEDINGUNGEN", "nächste 28 Tage · offene Fälle halten ein Glied fest");
-    s += titel(542, "DAS NETZ", "17 Funktionen · 53 Abläufe als Wege von Funktion zu Funktion · Zahl im Punkt = Signale");
-
-    // ===== A · Regelkreis =====
-    const ya = Y.A;
-    s += `<path class="zw-rk-linie" d="M${RKX.ziel + 26} ${ya} H${RKX.vergleich - 26}" marker-end="url(#zwPfeil)"/>`;
-    s += `<path class="zw-rk-linie" d="M${RKX.vergleich + 26} ${ya} H${RKX.zwilling - 40}" marker-end="url(#zwPfeil)"/>`;
-    s += `<path class="zw-rk-linie" d="M${RKX.zwilling + 40} ${ya} H${RKX.hebel - 26}" marker-end="url(#zwPfeil)"/>`;
-    s += `<path class="zw-rk-linie zw-rk-ab${an("rk.hebel")}" d="M${RKX.hebel + 35} ${ya + 64} C${RKX.hebel + 35} ${ya + 100} ${RKX.hebel + 35} ${Y.B - 90} ${RKX.hebel + 35} ${Y.B - 34}" marker-end="url(#zwPfeil)"/><text class="zw-klein" x="${RKX.hebel + 44}" y="${ya + 110}">wirkt im Betrieb</text>`;
-    s += `<path class="zw-rk-ist${an("rk.ist")}" d="M${GX[6]} ${Y.B - 24} V${ya - 40} Q${GX[6]} ${ya - 48} ${GX[6] - 8} ${ya - 48} H${RKX.vergleich + 8} Q${RKX.vergleich} ${ya - 48} ${RKX.vergleich} ${ya - 40} V${ya - 26}" marker-end="url(#zwPfeil)"/><text class="zw-klein" x="${GX[6] - 10}" y="${ya - 54}" text-anchor="end">Ist kommt zurück (Bilanz)</text>`;
-    // Beobachter (bleu pointillé) et Störungen
-    s += `<g class="zw-blau${an("rk.beobachter")}" data-k="rk.beobachter" tabindex="0" role="button" aria-label="Beobachter"><path d="M${GX[4]} ${Y.B - 28} C${GX[4] - 60} ${ya + 110} ${RKX.vergleich + 160} ${ya + 70} ${RKX.vergleich + 18} ${ya + 22}" marker-end="url(#zwPfeilBlau)"/><text x="${GX[4] - 170}" y="${ya + 112}" class="zw-blau-t">Beobachter · „geschätzt“</text></g>`;
-    s += `<g class="zw-blau zw-stoer${an("rk.stoerung")}" data-k="rk.stoerung" tabindex="0" role="button" aria-label="Störungen"><rect x="${W - 228}" y="${ya - 22}" width="190" height="44" rx="10"/><text x="${W - 133}" y="${ya - 3}" text-anchor="middle" class="zw-blau-t">Störungen</text><text x="${W - 133}" y="${ya + 13}" text-anchor="middle" class="zw-klein">Krank · Panne · Nachweis läuft ab</text><path d="M${W - 133} ${ya + 24} C${W - 133} ${ya + 160} ${BX(3) + 40} ${Y.C - 130} ${BX(3) + 20} ${Y.C - 26}" marker-end="url(#zwPfeilBlau)"/></g>`;
-    // Knoten
-    const rkKnoten = (id, x, t, u, r = 22) => `<g class="zw-rk${an(id)}${puls.has(id) ? " puls" : ""}" data-k="${id}" tabindex="0" role="button" aria-label="${esc(t)}"><circle cx="${x}" cy="${ya}" r="${r}" class="zw-rk-k"/><text x="${x}" y="${ya + r + 18}" text-anchor="middle" class="zw-t">${t}</text><text x="${x}" y="${ya + r + 33}" text-anchor="middle" class="zw-klein">${u}</text></g>`;
-    s += rkKnoten("rk.ziel", RKX.ziel, "Ziel", "Soll · 6 Quellen");
-    s += rkKnoten("rk.vergleich", RKX.vergleich, "Vergleich", "Soll gegen Ist, je Glied");
-    s += rkKnoten("rk.hebel", RKX.hebel, "Hebel", "1535 Zeilen · 10 Ketten · Stufe 1");
-    // Zwilling + organes
-    const zx = RKX.zwilling;
-    s += `<g class="zw-zwilling${an("rk.zwilling")}${puls.has("rk.zwilling") ? " puls" : ""}" data-k="rk.zwilling" tabindex="0" role="button" aria-label="Der Zwilling"><circle cx="${zx}" cy="${ya}" r="54" class="zw-orbit"/><circle cx="${zx}" cy="${ya}" r="34" class="zw-kern"/><text x="${zx}" y="${ya + 5}" text-anchor="middle" class="zw-kern-t">Zwilling</text></g>`;
-    ORGANE.forEach((o) => {
-      const w = (o.w * Math.PI) / 180, ox = zx + Math.cos(w) * 54, oy = ya + Math.sin(w) * 54, lx = zx + Math.cos(w) * 76, ly = ya + Math.sin(w) * 72;
-      s += `<g class="zw-organ${o.an ? "" : " nein"}${an(o.id)}${puls.has(o.id) ? " puls" : ""}" data-k="${o.id}" tabindex="0" role="button" aria-label="${esc(o.t)}"><circle cx="${r1(ox)}" cy="${r1(oy)}" r="7"/><text x="${r1(lx)}" y="${r1(ly + 4)}" text-anchor="${Math.cos(w) > 0.3 ? "start" : Math.cos(w) < -0.3 ? "end" : "middle"}" class="zw-klein">${o.t}</text></g>`;
-    });
-
-    // ===== B · Kette der Stunde =====
-    const yb = Y.B;
-    // Baustellen (Übungswelt) → Glied 1
-    m.baustellen.forEach((b, i) => {
-      const by = yb - 46 + i * 46, z = ov[b.id] || (b.luecke > 0 ? "zb" : "ok");
-      s += `<path class="zw-bs-linie${an(b.id)}" d="M${132} ${by} C${190} ${by} ${200} ${yb} ${GX[0] - 26} ${yb}"/>`;
-      s += `<g class="zw-bs z-${z}${an(b.id)}${puls.has(b.id) ? " puls" : ""}" data-k="${b.id}" tabindex="0" role="button" aria-label="${esc(b.name)}"><rect x="${70}" y="${by - 15}" width="62" height="30" rx="8"/><text x="${101}" y="${by + 5}" text-anchor="middle" class="zw-bs-t">Bst. ${b.id.slice(3)}</text></g>`;
-    });
-    // segments colorés par profil + pertes
-    for (let i = 0; i < 6; i += 1) {
-      const g1 = k.glieder[i], g2 = k.glieder[i + 1], x1 = GX[i] + 26, x2 = GX[i + 1] - 26;
-      const gem = g2.gemessen, rot = gem && g2.nr === eng;
-      s += `<line x1="${x1}" x2="${x2}" y1="${yb}" y2="${yb}" class="zw-kette${gem ? "" : " nm"}${rot ? " rot" : ""}${an("g" + g2.nr)}" style="--c:${farbe(g1.profil)}"/>`;
-      const verl = gem ? (g2.verlust > 0 ? `−${A.zahl(g2.verlust)} Std.` : "kein Verlust") : "nicht gemessen";
-      const k13 = rot ? `<text x="${(x1 + x2) / 2}" y="${yb - 34}" text-anchor="middle" class="zw-klein">zu prüfen (Korrektur 13)</text>` : "";
-      s += `<text x="${(x1 + x2) / 2}" y="${yb - 14}" text-anchor="middle" class="zw-verlust${rot ? " rot" : gem && g2.verlust > 0 ? " warn" : ""}">${verl}</text>${k13}`;
-    }
-    k.glieder.forEach((g, i) => {
-      const x = GX[i], z = ov["g" + g.nr] || zustandGlied(g, eng), lohn = g.profil === "lohn", id = "g" + g.nr;
-      const form = z === "eng" ? `<rect x="${x - 22}" y="${yb - 22}" width="44" height="44" rx="6" class="zw-st"/>` : z === "zb" ? `<rect x="${x - 19}" y="${yb - 19}" width="38" height="38" rx="5" transform="rotate(45 ${x} ${yb})" class="zw-st"/>` : `<circle cx="${x}" cy="${yb}" r="22" class="zw-st"/>`;
-      const zahl = g.gemessen ? `${A.zahl(g.stunden)} Std.` : "nicht gemessen";
-      s += `<g class="zw-glied z-${z}${lohn ? " lohn" : ""}${an(id)}${puls.has(id) ? " puls" : ""}" ${lohn ? 'aria-disabled="true"' : `data-k="${id}" tabindex="0" role="button"`} aria-label="Glied ${g.nr} ${esc(g.label)}: ${zahl}" style="--c:${farbe(g.profil)}">
-${form}<circle cx="${x}" cy="${yb}" r="11" class="zw-st-in"/><text x="${x}" y="${yb + 4}" text-anchor="middle" class="zw-st-nr">${g.nr}</text>
-<text x="${x}" y="${yb + 44}" text-anchor="middle" class="zw-t">${esc(g.label)}</text><text x="${x}" y="${yb + 61}" text-anchor="middle" class="zw-zahl">${zahl}</text>
-<text x="${x}" y="${yb + 77}" text-anchor="middle" class="zw-klein">${lohn ? "Lohn · grau, ohne Link" : esc(A.profile()[g.profil] || "")}</text></g>`;
-    });
-
-    // ===== C · Bedingungen =====
-    const yc = Y.C;
-    s += `<line x1="${BX(0)}" x2="${BX(7)}" y1="${yc}" y2="${yc}" class="zw-bed-linie"/>`;
-    m.bed.forEach((b, i) => {
-      const x = BX(i), z = ov["bed." + b.key] || zustandBed(b), id = "bed." + b.key, nr = BED_GLIED(b);
-      // dépendance vers le Glied
-      if (nr) s += `<path class="zw-dep${an(id)}" data-dep="${id}" style="--c:${farbe(b.profil)}" d="M${x} ${yc - 20} C${x} ${yc - 110} ${GX[nr - 1]} ${yb + 160} ${GX[nr - 1]} ${yb + 86}" marker-end="url(#zwPfeil)"/>`;
-      else s += `<path class="zw-dep nm${an(id)}" data-dep="${id}" d="M${x} ${yc - 20} V${yc - 64}"/><text class="zw-klein zw-dep-t" x="${x}" y="${yc - 70}" text-anchor="middle">kein Glied zugeordnet</text>`;
-      const wert = b.key === "system" ? "keine Regel" : `${b.offen} ${b.key === "kraftstoff" ? "Fälle" : b.offen === 1 ? "Fall" : "Fälle"}`;
-      s += `<g class="zw-bed z-${z}${an(id)}${puls.has(id) ? " puls" : ""}" data-k="${id}" tabindex="0" role="button" aria-label="${esc(BNAME[b.key])}: ${wert}" style="--c:${farbe(b.profil)}"><circle cx="${x}" cy="${yc}" r="17" class="zw-st"/><circle cx="${x}" cy="${yc}" r="8" class="zw-st-in"/>
-<text x="${x}" y="${yc + 36}" text-anchor="middle" class="zw-t">${BNAME[b.key]}</text><text x="${x}" y="${yc + 52}" text-anchor="middle" class="zw-zahl">${wert}</text></g>`;
-    });
-
-    // ===== D · Netz =====
-    const yd = Y.D;
-    // dépendances Glied/Bedingung → Funktionen de leur Abteilung
-    const depFn = [];
-    k.glieder.forEach((g, i) => m.fn.filter((f) => f.abteilung === g.profil).forEach((f) => depFn.push(["g" + g.nr, f.id, GX[i], yb + 86, g.profil])));
-    m.bed.forEach((b, i) => m.fn.filter((f) => f.abteilung === b.profil).forEach((f) => depFn.push(["bed." + b.key, f.id, BX(i), yc + 60, b.profil])));
-    depFn.forEach(([von, f, x, y, p]) => { const fx = FX(m.fIdx[f]); const da = licht && licht.has(von) && licht.has("fn." + f) ? " an" : licht ? " aus" : ""; s += `<path class="zw-dep zw-dep-fn${da}" style="--c:${farbe(p)}" d="M${x} ${y} C${x} ${y + 60} ${fx} ${yd - 140} ${fx} ${yd - 18}"/>`; });
-    s += `<line x1="${FX(0) - 20}" x2="${FX(16) + 20}" y1="${yd}" y2="${yd}" class="zw-netz-linie"/>`;
-    // Abläufe (53 trajets)
-    m.abl.forEach((a) => {
-      const id = "abl." + a.id, p = m.fAbt[a.seq[0]], lohn = ["abl.monatsabschluss_lohn", "abl.vorschuss"].includes(id);
-      s += `<path class="zw-abl${lohn ? " lohn" : ""}${an(id)}${S.sel === id ? " gewaehlt" : ""}" data-k="${id}" data-abl="${a.id}" style="--c:${farbe(p)}" d="${ablaufPfad(a)}"><title>${esc(a.id.replace(/_/g, " "))}</title></path>`;
-    });
-    // dossiers en cours (Übungswelt) — points qui avancent sur leur Ablauf
-    const DOSSIERS = [["wochenplan_bestaetigung", "ok"], ["ln_anforderung", "zb"], ["fahrgemeinschaft_ausfall", "zb"], ["problem_baustelle", "ok"], ["abwesenheit_ersatz", "eng"]];
-    DOSSIERS.forEach(([aid, z], i) => {
-      const a = m.abl.find((x) => x.id === aid); if (!a) return;
-      const d = ablaufPfad(a), bew = ruhig() ? "" : `<animateMotion dur="${9 + i * 2}s" repeatCount="indefinite" path="${d}" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/>`;
-      s += `<g class="zw-dossier z-${z}${an("abl." + aid)}" data-k="abl.${aid}">${ruhig() ? `<circle r="5.5" cx="${FX(m.fIdx[a.seq[0]])}" cy="${yd + 14}"/>` : `<circle r="5.5">${bew}</circle>`}</g>`;
-    });
-    // Funktionen
-    FUNKTIONEN_REIHE.forEach((f, i) => {
-      const x = FX(i), p = m.fAbt[f], id = "fn." + f, lohn = f === "personal_lohn", n = (m.sigJe[f] || []).length;
-      s += `<g class="zw-fn${lohn ? " lohn" : ""}${p ? "" : " ohne"}${an(id)}${puls.has(id) ? " puls" : ""}" ${lohn ? 'aria-disabled="true"' : `data-k="${id}" tabindex="0" role="button"`} aria-label="Funktion ${esc(FNAME[f])}: ${n} Signale" data-signale="${n}" style="--c:${farbe(p)}">
-<circle cx="${x}" cy="${yd}" r="14" class="zw-st"/><text x="${x}" y="${yd + 4}" text-anchor="middle" class="zw-fn-n">${n || ""}</text>
-<text transform="translate(${x + 4} ${yd - 22}) rotate(-38)" class="zw-fn-t">${esc(FNAME[f])}${lohn ? " · ohne Link" : ""}</text></g>`;
-    });
-    const nOhne = (m.sigJe.ohne || []).length;
-    s += `<g class="zw-fn ohne${an("sig.ohne")}" data-k="sig.ohne" tabindex="0" role="button" aria-label="${nOhne} Signale ohne Funktion" data-signale="${nOhne}"><circle cx="${FX(0) - 74}" cy="${yd}" r="14" class="zw-st"/><text x="${FX(0) - 74}" y="${yd + 4}" text-anchor="middle" class="zw-fn-n">${nOhne}</text><text x="${FX(0) - 74}" y="${yd + 34}" text-anchor="middle" class="zw-klein">ohne</text><text x="${FX(0) - 74}" y="${yd + 48}" text-anchor="middle" class="zw-klein">Funktion</text></g>`;
-    s += `</svg>`;
-    return s;
+  // marque un objet (et ses enfants) avec l'id cliquable + le range dans OBJ
+  function kennung(obj, id, o = {}) {
+    if (!id) return obj;
+    obj.userData.k = id; if (o.lohn) obj.userData.lohn = true;
+    obj.traverse((c) => { c.userData.k = id; if (o.lohn) c.userData.lohn = true; });
+    if (!OBJ.has(id)) OBJ.set(id, []); OBJ.get(id).push(obj);
+    return obj;
   }
-
-  // ---------- Ligne du temps (Übungswelt, erfunden) ----------
-  const ZEITEN = {
-    nachmittag: { titel: "Montag 16:00 → 17:00", schritte: [
-      { t: "16:00", text: "Schichtende auf Baustelle A: 12 Std. warten auf die Meldung „durchgeführt“.", licht: ["bs.A", "g4", "fn.einsatzleitung"], zustand: { "bs.A": "zb" } },
-      { t: "16:06", text: "Die Meldung kommt. Die 12 Std. sind gedeckt.", licht: ["bs.A", "g4"], zustand: { "bs.A": "ok" } },
-      { t: "16:14", text: "Signal „LN fehlt“ → Funktion LN-Ausgang. Der Ablauf „LN-Anforderung“ beginnt.", licht: ["g5", "fn.ln_ausgang", "abl.ln_anforderung", "fn.tank_ln"] },
-      { t: "16:22", text: "Plan für morgen geändert: eine Fahrt fehlt. Die Bedingung „Fahrt“ hält Glied 2 fest.", licht: ["bed.fahrt", "g2", "abl.fahrgemeinschaft_ausfall", "fn.einsatzleitung", "fn.fuhrpark_uebergabe"] },
-      { t: "16:35", text: "Ein Nachweis läuft in 30 Tagen ab → Person in Regel, Funktion Verwaltung.", licht: ["rk.stoerung", "bed.person_regel", "fn.verwaltung", "abl.nachweis_ablauf", "g2"] },
-      { t: "16:41", text: "Engpass Glied 3: die Einsatzleitung bestätigt die Schichten von morgen.", licht: ["g3", "fn.einsatzleitung", "abl.wochenplan_bestaetigung", "prof.einsatzleiter"] },
-      { t: "16:50", text: "Der Zwilling schlägt vor (Stufe 1). Nichts startet allein: es wartet auf ein Ja.", licht: ["rk.zwilling", "org.vorschlag", "rk.hebel"] },
-      { t: "17:00", text: "Lauf des Zwillings: Vergleich Soll gegen Ist, die Lage ist neu.", licht: ["rk.vergleich", "rk.ziel", "g1", "g2", "g3", "g4", "g5"] },
-    ] },
-    montag: { titel: "Montag 05:40", schritte: [
-      { t: "05:40", text: "Eine Krankmeldung auf Baustelle B. Die Wirkung ist sofort da: Schicht, LN, Fahrt, Bett.", licht: ["rk.stoerung", "bs.B", "bed.person_regel", "g2", "g3", "g5", "bed.fahrt", "bed.unterkunft"], zustand: { "bs.B": "eng" } },
-      { t: "05:41", text: "Drei Ersatzleute werden vorgeschlagen. Bestätigte Schichten bleiben fest.", licht: ["rk.zwilling", "org.vorschlag", "abl.abwesenheit_ersatz", "fn.verwaltung"] },
-      { t: "05:43", text: "Eine einzige Karte erreicht die Einsatzleitung.", licht: ["fn.einsatzleitung", "prof.einsatzleiter", "abl.abwesenheit_ersatz"] },
-      { t: "05:44", text: "Alles zieht gleichzeitig nach: Plan, Fahrt, Unterkunft.", licht: ["g2", "bed.fahrt", "bed.unterkunft", "fn.fuhrpark_uebergabe", "fn.rechnung_unterkunft"] },
-      { t: "05:52", text: "Die Einsatzleitung sagt Ja. Baustelle B ist wieder gedeckt.", licht: ["bs.B", "g2", "g3"], zustand: { "bs.B": "ok" } },
-    ] },
-  };
-
-  window.PlanspielZwilling = { svg, bezug, modell, ZEITEN, ORGANE, FNAME, BNAME, BED_GLIED, ZTEXT, zustandGlied, zustandBed };
-})();
-</script>
-<script>
-// ============================================================
-//  Planspiel 1215 · « Die Stadt des Zwillings » — le même modèle que zwilling.js, dessiné comme une ville vue d'en haut.
-//  Ordre de profondeur = l'ordre du code : Regelkreis (place du Zwilling) → Kette der Stunde (chemin de fer, 7 gares)
-//  → Bedingungen (rue de la Versorgung, 8 bâtiments) → Netz (quartier des 17 Funktionen, 53 Abläufe en traînées).
-//  Remplace PlanspielZwilling.svg. Aucune donnée calculée ici.
-// ============================================================
-(() => {
-  const Z = window.PlanspielZwilling, A = window.PlanspielAdapter;
-  const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const r1 = (v) => Math.round(v * 10) / 10;
-  const ruhig = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  const SX = 21, KX = 8, SY = 17, ZH = 11, OX = 34, OY = 128;
-  const W = 1560, H = 812;
-  const pt = (x, y, z = 0) => [OX + x * SX + y * KX, OY + y * SY - z * ZH];
-  const P = (pts) => pts.map((p) => p.map(r1).join(",")).join(" ");
-  const pfad = (pts, z = 0) => "M" + pts.map((p) => pt(p[0], p[1], z).map(r1).join(" ")).join(" L");
-  let seed = 11; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
 
   // ---------- primitives ----------
-  function block(x, y, w, d, h, cls = "", fenster = true) {
-    const ft = [pt(x, y, h), pt(x + w, y, h), pt(x + w, y + d, h), pt(x, y + d, h)];
-    const fv = [pt(x, y + d, h), pt(x + w, y + d, h), pt(x + w, y + d, 0), pt(x, y + d, 0)];
-    const fs = [pt(x, y, h), pt(x, y + d, h), pt(x, y + d, 0), pt(x, y, 0)];
-    let fen = "";
-    if (fenster && h >= 1.3) for (let z = 0.45; z < h - 0.35; z += 0.62) for (let t = 0.22; t < w - 0.2; t += 0.46) {
-      if (rnd() < 0.4) continue; const [a, b] = pt(x + t, y + d, z + 0.3);
-      fen += `<rect class="fe" x="${r1(a)}" y="${r1(b)}" width="5" height="3.2"/>`;
-    }
-    return `<g class="bl ${cls}"><polygon class="fl" points="${P(fs)}"/><polygon class="fv" points="${P(fv)}"/><polygon class="ft" points="${P(ft)}"/>${fen}</g>`;
-  }
-  const platte = (x, y, w, d, cls) => `<polygon class="platte ${cls}" points="${P([pt(x, y), pt(x + w, y), pt(x + w, y + d), pt(x, y + d)])}"/>`;
-  const figur = (x, y, cls = "") => { const [px, py] = pt(x, y); return `<g class="figur ${cls}"><circle cx="${r1(px)}" cy="${r1(py - 11)}" r="2.4"/><rect x="${r1(px - 2.2)}" y="${r1(py - 8.5)}" width="4.4" height="8.5" rx="2"/></g>`; };
-  const baum = (x, y) => { const [px, py] = pt(x, y); return `<g class="baum"><ellipse cx="${r1(px)}" cy="${r1(py)}" rx="5" ry="2.2"/><path d="M${r1(px - 5)} ${r1(py - 1)} L${r1(px)} ${r1(py - 15)} L${r1(px + 5)} ${r1(py - 1)} Z"/></g>`; };
-  const kran = (x, y, h = 5.2) => { const f = pt(x, y), t = pt(x, y, h), a1 = pt(x - 2.1, y, h), a2 = pt(x + 0.9, y, h), h0 = pt(x - 1.6, y, h), hk = pt(x - 1.6, y, h - 2.2);
-    return `<g class="kran"><line x1="${r1(f[0])}" y1="${r1(f[1])}" x2="${r1(t[0])}" y2="${r1(t[1])}"/><line x1="${r1(a1[0])}" y1="${r1(a1[1])}" x2="${r1(a2[0])}" y2="${r1(a2[1])}"/><line class="seil" x1="${r1(h0[0])}" y1="${r1(h0[1])}" x2="${r1(hk[0])}" y2="${r1(hk[1])}"/></g>`; };
-  const gleis = (pts, cls = "", farbe = "") => { const d = pfad(pts); return `<g class="gl ${cls}"${farbe ? ` style="--c:${farbe}"` : ""}><path class="g-schotter" d="${d}"/><path class="g-schwelle" d="${d}"/><path class="g-schiene" d="${d}"/></g>`; };
-  // anneau d'état posé au sol (forme = convention de l'app : rond gedeckt, losange zu bestätigen, carré Engpass, pointillé nicht gemessen)
-  function ring(x, y, z, r = 1.7) {
-    const k = z === "zb" ? [pt(x - r, y), pt(x, y - r * 0.62), pt(x + r, y), pt(x, y + r * 0.62)] : z === "eng" ? [pt(x - r, y - r * 0.55), pt(x + r, y - r * 0.55), pt(x + r, y + r * 0.55), pt(x - r, y + r * 0.55)] : null;
-    if (k) return `<polygon class="ring z-${z}" points="${P(k)}"/>`;
-    const [cx, cy] = pt(x, y); return `<ellipse class="ring z-${z}" cx="${r1(cx)}" cy="${r1(cy)}" rx="${r1(r * SX + 4)}" ry="${r1(r * SY * 0.62)}"/>`;
-  }
-  const lab = (x, y, z, t, cls = "", anchor = "middle") => { const [px, py] = pt(x, y, z); return `<text class="lab ${cls}" x="${r1(px)}" y="${r1(py)}" text-anchor="${anchor}">${t}</text>`; };
-  const marke = (x, y, z, t, farbe, cls = "") => { const [px, py] = pt(x, y, z); return `<g class="marke ${cls}" style="--c:${farbe}"><circle cx="${r1(px)}" cy="${r1(py)}" r="10"/><text x="${r1(px)}" y="${r1(py + 4)}" text-anchor="middle">${t}</text></g>`; };
-
-  // ---------- bâtiments par sorte ----------
-  const BAU = {
-    halle: (x, y) => block(x - 1.2, y - 2.1, 2.4, 1.2, 2.1) + block(x - 1.35, y - 2.25, 2.7, 1.5, 0.35, "dach", false),
-    bank: (x, y) => block(x - 1.2, y - 2.1, 2.4, 1.2, 2) + block(x - 1.3, y - 2.2, 2.6, 1.4, 0.3, "dach", false) + [0, 1, 2].map((i) => block(x - 0.95 + i * 0.8, y - 0.85, 0.2, 0.2, 1.7, "saeule", false)).join(""),
-    amt: (x, y) => block(x - 1.4, y - 1, 2.8, 1.6, 2.2) + block(x - 0.4, y - 0.6, 0.8, 0.8, 3.2, "dach"),
-    pruef: (x, y) => block(x - 1.3, y - 1, 2.6, 1.6, 1.8) + block(x - 0.3, y - 0.5, 0.6, 0.6, 3.6, "akz", false),
-    depot: (x, y) => block(x - 1.6, y - 1.1, 3.2, 1.6, 1.3) + [0, 1, 2].map((i) => block(x - 1.4 + i * 1.05, y + 0.85, 0.8, 0.45, 0.45, "auto", false)).join(""),
-    bus: (x, y) => block(x - 1.9, y - 0.4, 1.7, 0.7, 0.9, "auto", false) + block(x + 0.2, y - 0.4, 1.7, 0.7, 0.9, "auto", false) + block(x - 2.1, y - 1.3, 4.2, 0.25, 1.5, "dach", false),
-    hotel: (x, y) => block(x - 1.1, y - 1.1, 2.2, 1.5, 3.6) + block(x - 1.25, y - 1.25, 2.5, 1.8, 0.45, "dach", false),
-    lager: (x, y) => block(x - 1.6, y - 1.1, 2.9, 1.7, 1.5) + block(x + 1.5, y - 0.6, 0.7, 0.7, 0.7, "auto", false) + block(x + 1.5, y + 0.3, 0.7, 0.5, 0.45, "auto", false),
-    tank: (x, y) => block(x - 1.4, y - 0.9, 2.8, 1.5, 0.3, "dach", false) + block(x - 1.2, y - 0.7, 0.3, 0.3, 1.3, "saeule", false) + block(x + 0.9, y - 0.7, 0.3, 0.3, 1.3, "saeule", false) + block(x - 0.4, y - 0.4, 0.8, 0.6, 0.9, "auto", false),
-    server: (x, y) => block(x - 1, y - 0.9, 2, 1.4, 2.6, "glas") + block(x - 1.1, y - 1, 2.2, 1.6, 0.3, "dach", false),
-    buero: (x, y, h) => block(x - 0.8, y - 0.7, 1.6, 1.2, h) + block(x - 0.9, y - 0.8, 1.8, 1.4, 0.25, "dach", false),
-  };
-  const BED_FORM = { person_regel: "amt", einweisung: "pruef", fahrzeug: "depot", fahrt: "bus", unterkunft: "hotel", material: "lager", kraftstoff: "tank", system: "server" };
-  const BED_HOEHE = { amt: 3.4, pruef: 3.8, depot: 1.5, bus: 1.7, hotel: 4.1, lager: 1.7, tank: 1.5, server: 3 };
-  const FUNKTIONEN_REIHE = ["verwaltung", "steuer", "bilanz_eingang", "buchhaltung", "projekt_altlasten_steuer", "rechnungswesen", "ausschreibung_qm", "qm", "sicherung", "einsatzleitung", "fuhrpark_uebergabe", "lager_fuhrpark", "material_logistik", "rechnung_unterkunft", "tank_ln", "ln_ausgang", "personal_lohn"];
-
-  // ---------- géométrie ----------
-  const Y = { A: 3.6, B: 12, C: 20.6, D: 29.2 };
-  const GXW = [8, 15.5, 23, 30.5, 38, 45.5, 53];
-  const BXW = (i) => 7.5 + i * 6.6;
-  const FXW = (i) => 3.2 + i * 3.1;
-  const RK = { ziel: 9, vergleich: 18, zwilling: 28, hebel: 39 };
-  const farbe = (p) => (p ? `var(--abt-${p})` : "var(--zw-ohne)");
-
-  function svg(S) {
-    const m = Z.modell(), k = m.k, eng = k.engpass;
-    const licht = S.sel ? Z.bezug(S.sel) : S.zeit ? new Set(S.zeit.licht) : null;
-    const an = (id) => (licht ? (licht.has(id) ? " an" : " aus") : "");
-    const puls = new Set(S.zeit ? S.zeit.licht : S.sel ? [S.sel] : []);
-    const ov = (S.zeit && S.zeit.zustand) || {};
-    const pu = (id) => (puls.has(id) ? " puls" : "");
-    const abh = S.ansicht === "abh";
-    const fIdx = Object.fromEntries(FUNKTIONEN_REIHE.map((f, i) => [f, i]));
-    seed = 11;
-    const boden = [], wege = [], bauten = [], luft = [], texte = [];
-
-    // ===== sols (quartiers) =====
-    boden.push(platte(0.4, 0.3, 54.5, 7.6, "pl-rk"), platte(-1.2, 8.6, 57.6, 6.6, "pl-kette"), platte(2.4, 16.6, 54.4, 6.6, "pl-bed"), platte(0, 24.4, 56, 7.6, "pl-netz"));
-    const reihe = (x, y, t, u) => { const [px, py] = pt(x, y); return `<g class="reihe"><text class="reihe-t" x="${r1(px)}" y="${r1(py)}">${t}</text><text class="reihe-u" x="${r1(px)}" y="${r1(py + 15)}">${u}</text></g>`; };
-    texte.push(reihe(0.8, 0.1, "DER REGELKREIS", "der Zwilling schlägt vor, ein Mensch sagt Ja"), reihe(-1.2, 8.4, "DIE KETTE DER STUNDE", `vergangene Tage · ${esc(A.welt().kw)} · ${esc(A.welt().name)}`), reihe(2.4, 16.4, "DIE BEDINGUNGEN", "nächste 28 Tage · offene Fälle halten ein Glied fest"), reihe(0, 24.2, "DAS NETZ", "17 Funktionen · 53 Abläufe · Höhe und Zahl = Signale"));
-    [[1.5, 6.6], [52.5, 1.2], [3.5, 15], [55.5, 14.6], [4, 22.6], [55.6, 22.4], [1, 31.2], [55, 31.4], [47.5, 1.4], [24.6, 6.8]].forEach(([x, y]) => bauten.push({ y, h: baum(x, y) }));
-
-    // ===== A · Regelkreis =====
-    const ya = Y.A, weg = ya + 1.6;
-    wege.push(`<path class="rk-weg" d="${pfad([[RK.ziel, weg], [RK.hebel + 1.2, weg]])}"/>`);
-    [[RK.ziel, RK.vergleich], [RK.vergleich, RK.zwilling], [RK.zwilling, RK.hebel]].forEach(([a, b]) => { const [px, py] = pt((a + b) / 2, weg); wege.push(`<path class="rk-pfeil" d="M${r1(px - 6)} ${r1(py - 5)} L${r1(px + 4)} ${r1(py)} L${r1(px - 6)} ${r1(py + 5)}"/>`); });
-    // Ist zurück (Bilanz → Vergleich) et Hebel → Betrieb
-    wege.push(`<path class="rk-ist${an("rk.ist")}" d="${pfad([[GXW[6], Y.B - 2.6], [GXW[6], 7.3], [RK.vergleich, 7.3], [RK.vergleich, weg + 0.6]])}"/>`);
-    texte.push(lab(GXW[6] - 0.4, 7.0, 0, "Ist kommt zurück (Bilanz)", "klein", "end"));
-    wege.push(`<path class="rk-ist hebel${an("rk.hebel")}" d="${pfad([[RK.hebel + 1.2, weg], [RK.hebel + 1.2, 6.2], [41.8, 6.2], [41.8, Y.B - 0.9]])}"/>`);
-    texte.push(lab(42.2, 8.2, 0, "wirkt im Betrieb", "klein", "start"));
-    const rkBau = (id, x, form, t, u) => {
-      bauten.push({ y: ya, h: `<g class="rk-bau${an(id)}${pu(id)}" data-k="${id}" tabindex="0" role="button" aria-label="${esc(t)}">${ring(x, ya + 0.1, "gold", 1.5)}${form}</g>` });
-      texte.push(`<g class="${an(id).trim()}" data-k="${id}">${lab(x, ya + 1.25, 0, t, "t")}${lab(x, ya + 2.05, 0, u, "klein")}</g>`);
-    };
-    rkBau("rk.ziel", RK.ziel, block(RK.ziel - 0.25, ya - 0.5, 0.18, 0.18, 3.2, "mast", false) + `<polygon class="fahne" points="${P([pt(RK.ziel - 0.1, ya - 0.45, 3.2), pt(RK.ziel + 1.3, ya - 0.45, 2.85), pt(RK.ziel - 0.1, ya - 0.45, 2.5)])}"/>` + block(RK.ziel - 0.9, ya - 0.7, 1.8, 1, 0.4, "gold", false), "Ziel", "Soll · 6 Quellen");
-    rkBau("rk.vergleich", RK.vergleich, block(RK.vergleich - 1.1, ya - 0.8, 2.2, 1.2, 1.9, "gold") + block(RK.vergleich - 0.3, ya - 0.5, 0.6, 0.6, 2.9, "gold", false), "Vergleich", "Soll gegen Ist, je Glied");
-    rkBau("rk.hebel", RK.hebel, block(RK.hebel - 1.2, ya - 0.8, 2.4, 1.3, 1.7, "gold") + block(RK.hebel - 0.9, ya - 0.6, 1.8, 0.9, 2.9, "glas") + block(RK.hebel - 1.05, ya - 0.7, 2.1, 1.1, 3.1, "dach", false), "Hebel", "1535 Zeilen · 10 Ketten · Stufe 1");
-    // Tour du Zwilling + 7 organes
-    const zx = RK.zwilling;
-    bauten.push({ y: ya + 0.01, h: `<g class="turm${an("rk.zwilling")}${pu("rk.zwilling")}" data-k="rk.zwilling" tabindex="0" role="button" aria-label="Der Zwilling">${ring(zx, ya + 0.1, "gold", 3.3)}${block(zx - 1.4, ya - 1, 2.8, 1.8, 1.4, "sockel")}${block(zx - 0.95, ya - 0.7, 1.9, 1.2, 6.2, "glas")}${block(zx - 1.1, ya - 0.8, 2.2, 1.4, 6.5, "krone", false)}${block(zx - 0.25, ya - 0.3, 0.5, 0.5, 7.6, "krone", false)}</g>` });
-    texte.push(`<g class="${an("rk.zwilling").trim()}" data-k="rk.zwilling">${lab(zx, ya + 1.25, 0, "Der Zwilling", "t gold")}</g>`);
-    Z.ORGANE.forEach((o, i) => {
-      const w = (o.w * Math.PI) / 180, ox = zx + Math.cos(w) * 3.4, oy = ya + 0.1 + Math.sin(w) * 1.9;
-      bauten.push({ y: oy, h: `<g class="organ${o.an ? "" : " nein"}${an(o.id)}${pu(o.id)}" data-k="${o.id}" tabindex="0" role="button" aria-label="${esc(o.t)}">${block(ox - 0.35, oy - 0.3, 0.7, 0.6, o.an ? 0.8 : 0.5, o.an ? "gold" : "leer", false)}</g>` });
-      const [lx, ly] = pt(ox, oy, 1.4); texte.push(`<text class="lab klein org${an(o.id)}" data-k="${o.id}" x="${r1(lx)}" y="${r1(ly)}" text-anchor="middle">${o.t}</text>`);
-    });
-    // Störungen : nuage bleu pointillé qui touche les Bedingungen
-    { const [cx, cy] = pt(49.5, 2.4, 5.4); const [tx, ty] = pt(BXW(3), Y.C - 1.4, 2);
-      luft.push(`<g class="blau stoer${an("rk.stoerung")}${pu("rk.stoerung")}" data-k="rk.stoerung" tabindex="0" role="button" aria-label="Störungen"><path class="wolke" d="M${r1(cx - 52)} ${r1(cy + 12)} q-4 -20 18 -20 q6 -16 26 -10 q14 -12 30 2 q20 -2 20 16 q6 12 -8 14 h-82 q-10 0 -4 -2z"/><text x="${r1(cx)}" y="${r1(cy + 2)}" text-anchor="middle" class="blau-t">Störungen</text><text x="${r1(cx)}" y="${r1(cy + 34)}" text-anchor="middle" class="lab klein">Krank · Panne · Nachweis läuft ab</text><path class="blitz" d="M${r1(cx - 10)} ${r1(cy + 40)} C${r1(cx - 40)} ${r1(cy + 140)} ${r1(tx + 60)} ${r1(ty - 120)} ${r1(tx)} ${r1(ty)}" marker-end="url(#stPfeilBlau)"/></g>`); }
-    // Beobachter : arc bleu en l'air, Glied 5 → Vergleich
-    { const [x1, y1] = pt(GXW[4], Y.B - 1.4, 3.5), [x2, y2] = pt(RK.vergleich + 0.8, ya, 3.4);
-      luft.push(`<g class="blau${an("rk.beobachter")}${pu("rk.beobachter")}" data-k="rk.beobachter" tabindex="0" role="button" aria-label="Beobachter"><path d="M${r1(x1)} ${r1(y1)} Q${r1((x1 + x2) / 2)} ${r1(Math.min(y1, y2) - 70)} ${r1(x2)} ${r1(y2)}" marker-end="url(#stPfeilBlau)"/><text x="${r1((x1 + x2) / 2 + 40)}" y="${r1(Math.min(y1, y2) - 28)}" class="blau-t">Beobachter · „geschätzt“</text></g>`); }
-
-    // ===== B · Kette der Stunde (chemin de fer) =====
-    const yb = Y.B;
-    m.baustellen.forEach((b, i) => {
-      const by = 9.6 + i * 2.2, z = ov[b.id] || (b.luecke > 0 ? "zb" : "ok");
-      wege.push(gleis([[2.8, by + 0.4], [4.6, by + 0.4], [GXW[0] - 2.4, yb]], "gl-bau"));
-      bauten.push({ y: by, h: `<g class="baustelle${an(b.id)}${pu(b.id)}" data-k="${b.id}" tabindex="0" role="button" aria-label="${esc(b.name)}">${ring(1.6, by + 0.3, z, 1.5)}${block(0.4, by - 0.3, 2.4, 1.3, 0.2, "grube", false)}${block(0.8, by - 0.1, 1, 0.8, 1 + i * 0.45, "roh", false)}${kran(2.2, by + 0.3, 4.6 + i * 0.3)}${figur(2.6, by + 1)}${figur(0.6, by + 1.1, i === 1 ? "sakra" : "")}</g>` });
-      texte.push(`<g class="${an(b.id).trim()}" data-k="${b.id}">${lab(-0.4, by + 0.6, 0, `Bst. ${b.id.slice(3)}`, "t", "end")}</g>`);
-    });
-    // voie principale, segments colorés
-    for (let i = 0; i < 6; i += 1) {
-      const g1 = k.glieder[i], g2 = k.glieder[i + 1], gem = g2.gemessen, rot = gem && g2.nr === eng;
-      wege.push(gleis([[GXW[i], yb], [GXW[i + 1], yb]], `gl-haupt${gem ? "" : " nm"}${rot ? " rot" : ""}${an("g" + g2.nr)}`, farbe(g1.profil)));
-      const mx = (GXW[i] + GXW[i + 1]) / 2, verl = gem ? (g2.verlust > 0 ? `−${A.zahl(g2.verlust)} Std.` : "kein Verlust") : "nicht gemessen";
-      texte.push(lab(mx, yb + 1.35, 0, verl, `verlust${rot ? " rot" : gem && g2.verlust > 0 ? " warn" : ""}`));
-      if (rot) texte.push(lab(mx, yb + 2.15, 0, "zu prüfen (Korrektur 13)", "klein"));
-    }
-    // trains (les heures qui avancent) sur les segments mesurés
-    if (!ruhig()) for (let i = 0; i < 5; i += 1) {
-      const g = k.glieder[i], [x0, y0] = pt(GXW[i] + 1.4, yb), [x1] = pt(GXW[i + 1] - 1.9, yb);
-      luft.push(`<g class="zug" style="--c:${farbe(g.profil)}"><g>${block(GXW[i] + 1.4 - 0.05, yb - 0.32, 1.5, 0.64, 0.75, "wagen", false)}${block(GXW[i] + 1.4 + 1.55, yb - 0.32, 1.1, 0.64, 0.75, "wagen", false)}<animateTransform attributeName="transform" type="translate" values="0 0;${r1(x1 - x0 - 2.6 * SX)} 0;0 0" dur="${7 + i * 1.3}s" repeatCount="indefinite"/></g></g>`);
-    }
-    // gares
-    k.glieder.forEach((g, i) => {
-      const x = GXW[i], z = ov["g" + g.nr] || Z.zustandGlied(g, eng), lohn = g.profil === "lohn", id = "g" + g.nr;
-      const zahl = g.gemessen ? `${A.zahl(g.stunden)} Std.` : "nicht gemessen";
-      bauten.push({ y: yb - 1, h: `<g class="gare z-${z}${lohn ? " lohn" : ""}${an(id)}${pu(id)}" ${lohn ? 'aria-disabled="true"' : `data-k="${id}" tabindex="0" role="button"`} aria-label="Glied ${g.nr} ${esc(g.label)}: ${zahl}" style="--c:${farbe(g.profil)}">${ring(x, yb, z, 2.3)}${block(x - 1.7, yb + 0.45, 3.4, 0.6, 0.2, "bahnsteig", false)}${lohn ? BAU.bank(x, yb) : BAU.halle(x, yb)}${marke(x, yb - 1.6, 3.4, g.nr, farbe(g.profil), "nr")}</g>` });
-      texte.push(`<g class="${an(id).trim()}${lohn ? " lohn" : ""}" ${lohn ? "" : `data-k="${id}"`}>${lab(x, yb + 2.6, 0, esc(g.label), "t")}${lab(x, yb + 3.45, 0, zahl, "zahl")}${lab(x, yb + 4.2, 0, lohn ? "Lohn · grau, ohne Link" : esc(A.profile()[g.profil] || ""), "klein")}</g>`);
-    });
-
-    // ===== C · Bedingungen =====
-    const yc = Y.C;
-    wege.push(`<path class="strasse" d="${pfad([[BXW(0) - 3, yc + 1.4], [BXW(7) + 2.5, yc + 1.4]])}"/>`);
-    m.bed.forEach((b, i) => {
-      const x = BXW(i), z = ov["bed." + b.key] || Z.zustandBed(b), id = "bed." + b.key, nr = Z.BED_GLIED(b), form = BED_FORM[b.key];
-      // dépendance → gare : arc en l'air (Abhängigkeiten) ; au sol en pointillé (Netz)
-      const [x1, y1] = pt(x, yc - 0.6, BED_HOEHE[form] + 0.4);
-      if (nr) { const [x2, y2] = pt(GXW[nr - 1], yb + 0.2, 3.2); luft.push(`<path class="dep${an(id)}" style="--c:${farbe(b.profil)}" d="M${r1(x1)} ${r1(y1)} Q${r1((x1 + x2) / 2)} ${r1(Math.min(y1, y2) - 40)} ${r1(x2)} ${r1(y2)}" marker-end="url(#stPfeil)"/>`); }
-      else luft.push(`<path class="dep nm${an(id)}" d="M${r1(x1)} ${r1(y1)} v-34"/><text class="lab klein dep-t${an(id)}" x="${r1(x1)}" y="${r1(y1 - 40)}" text-anchor="middle">kein Glied zugeordnet</text>`);
-      bauten.push({ y: yc - 1, h: `<g class="bed z-${z}${an(id)}${pu(id)}" data-k="${id}" tabindex="0" role="button" aria-label="${esc(Z.BNAME[b.key])}" style="--c:${farbe(b.profil)}">${ring(x, yc, z, 2.2)}${BAU[form](x, yc)}</g>` });
-      const wert = b.key === "system" ? "keine Regel" : `${b.offen} ${b.offen === 1 ? "Fall" : "Fälle"}`;
-      texte.push(`<g class="${an(id).trim()}" data-k="${id}">${lab(x, yc + 2.2, 0, Z.BNAME[b.key], "t")}${lab(x, yc + 3.05, 0, wert, "zahl")}</g>`);
-    });
-
-    // ===== D · Netz =====
-    const yd = Y.D, strasse = yd - 1.6;
-    wege.push(`<path class="strasse" d="${pfad([[0, strasse], [55, strasse]])}"/>`);
-    // dépendances Glied / Bedingung → Funktionen de la même Abteilung (en l'air)
-    const depFn = [];
-    k.glieder.forEach((g, i) => m.fn.filter((f) => f.abteilung === g.profil).forEach((f) => depFn.push(["g" + g.nr, f.id, GXW[i], yb + 0.4, 2.4, g.profil])));
-    m.bed.forEach((b, i) => m.fn.filter((f) => f.abteilung === b.profil).forEach((f) => depFn.push(["bed." + b.key, f.id, BXW(i), yc + 0.4, 1.4, b.profil])));
-    depFn.forEach(([von, f, x, y, z, p]) => {
-      const [x1, y1] = pt(x, y, z), [x2, y2] = pt(FXW(fIdx[f]), yd - 0.4, 2.2);
-      const da = licht ? (licht.has(von) && licht.has("fn." + f) ? " an" : " aus") : "";
-      luft.push(`<path class="dep dep-fn${da}" style="--c:${farbe(p)}" d="M${r1(x1)} ${r1(y1)} Q${r1((x1 + x2) / 2)} ${r1(Math.min(y1, y2) - 30)} ${r1(x2)} ${r1(y2)}"/>`);
-    });
-    // Abläufe : traînées lumineuses dans la rue derrière les immeubles
-    const ablD = (a) => {
-      if (a.seq.length === 1) { const x = FXW(fIdx[a.seq[0]]); return pfad([[x - 0.5, strasse], [x - 0.6, strasse - 1.1 - (a.i % 3) * 0.3], [x + 0.6, strasse - 1.1 - (a.i % 3) * 0.3], [x + 0.5, strasse]]); }
-      let d = "";
-      for (let i = 1; i < a.seq.length; i += 1) {
-        const xa = FXW(fIdx[a.seq[i - 1]]), xb = FXW(fIdx[a.seq[i]]), b = Math.min(4.2, 0.7 + Math.abs(xb - xa) * 0.09 + (a.i % 6) * 0.22);
-        const [p0, p1] = [pt(xa, strasse), pt(xb, strasse)], [c0, c1] = [pt(xa, strasse - b * 1.25), pt(xb, strasse - b * 1.25)];
-        d += `${i === 1 ? `M${r1(p0[0])} ${r1(p0[1])}` : ""} C${r1(c0[0])} ${r1(c0[1])} ${r1(c1[0])} ${r1(c1[1])} ${r1(p1[0])} ${r1(p1[1])} `;
+  // bâtiment : boîte posée au sol, toit coloré, fenêtres lumineuses ; options : farbe, dach, glas, gold, deckkraft (= geschätzt), gestrichelt (= nicht programmiert → arêtes pointillées, corps vide), grau
+  function haus(x, z, w, d, h, o = {}) {
+    const g = new (T().Group)();
+    const c = o.grau ? FARBE["z-nm"] : o.farbe ? farbe(o.farbe) : new (T().Color)("#3A4554");
+    if (o.gestrichelt) {
+      const kanten = new (T().EdgesGeometry)(new (T().BoxGeometry)(w, h, d));
+      const l = new (T().LineSegments)(kanten, linienMat(c, { gestrichelt: true, deckkraft: 0.9 })); l.computeLineDistances(); l.position.set(0, h / 2, 0); g.add(l);
+    } else {
+      const koerper = new (T().Mesh)(new (T().BoxGeometry)(w, h, d), mat(o.glas ? c.clone().lerp(new (T().Color)("#BDEBFF"), 0.5) : c.clone().multiplyScalar(o.gold ? 1 : 0.55), { deckkraft: o.deckkraft ?? (o.glas ? 0.85 : undefined), metall: o.gold ? 0.6 : 0.08, rau: o.gold ? 0.35 : 0.72, leucht: o.gold ? c.clone().multiplyScalar(0.25) : o.glas ? c.clone().multiplyScalar(0.18) : null }));
+      koerper.position.y = h / 2; koerper.castShadow = true; koerper.receiveShadow = true; g.add(koerper);
+      if (o.dach !== false) { const dach = new (T().Mesh)(new (T().BoxGeometry)(w * 1.04, Math.min(0.25, h * 0.12), d * 1.04), mat(c, { leucht: c.clone().multiplyScalar(0.35), deckkraft: o.deckkraft })); dach.position.y = h + 0.1; g.add(dach); }
+      if (o.fenster !== false && h > 1.2 && !o.glas) {
+        const fen = mat("#FFD27A", { leucht: "#FFC46B", leuchtStaerke: 1.2, deckkraft: o.deckkraft ?? 0.9 });
+        for (let yy = 0.55; yy < h - 0.35; yy += 0.62) for (let xx = -w / 2 + 0.3; xx < w / 2 - 0.2; xx += 0.48) {
+          if (Math.sin(xx * 12.9 + yy * 78.2 + x * 3.1 + z) > 0.35) continue;
+          const f = new (T().Mesh)(new (T().PlaneGeometry)(0.22, 0.26), fen); f.position.set(xx + 0.1, yy, d / 2 + 0.01); g.add(f);
+        }
       }
-      return d.trim();
-    };
-    m.abl.forEach((a) => {
-      const id = "abl." + a.id, lohn = ["abl.monatsabschluss_lohn", "abl.vorschuss"].includes(id);
-      wege.push(`<path class="abl${lohn ? " lohn" : ""}${an(id)}${S.sel === id ? " gewaehlt" : ""}" data-k="${id}" data-abl="${a.id}" style="--c:${farbe(m.fAbt[a.seq[0]])}" d="${ablD(a)}"><title>${esc(a.id.replace(/_/g, " "))}</title></path>`);
+    }
+    g.position.set(x, 0, z); return g;
+  }
+  const boden = (x, z, w, d, c = "#18202A", o = {}) => { const m = new (T().Mesh)(new (T().BoxGeometry)(w, 0.12, d), mat(c, { rau: 0.95, deckkraft: o.deckkraft })); m.position.set(x + w / 2, -0.06, z + d / 2); m.receiveShadow = true; return m; };
+  // voie : ballast + 2 rails lumineux le long d'une polyligne [[x,z],…] ; o.farbe, o.leucht, o.gestrichelt, o.grau
+  function gleis(pts, o = {}) {
+    const g = new (T().Group)(); const V = (p) => new (T().Vector3)(p[0], 0.05, p[1]);
+    const kurve = new (T().CurvePath)(); for (let i = 1; i < pts.length; i += 1) kurve.add(new (T().LineCurve3)(V(pts[i - 1]), V(pts[i])));
+    const c = o.grau ? FARBE["z-nm"] : farbe(o.farbe || "#9AA4B2");
+    for (let i = 1; i < pts.length; i += 1) {
+      const a = V(pts[i - 1]), b = V(pts[i]), len = a.distanceTo(b), mid = a.clone().add(b).multiplyScalar(0.5), ang = Math.atan2(b.x - a.x, b.z - a.z);
+      const schotter = new (T().Mesh)(new (T().BoxGeometry)(o.breit ?? 0.9, 0.08, len + 0.3), mat("#2E3742", { rau: 1 })); schotter.position.copy(mid); schotter.rotation.y = ang; g.add(schotter);
+    }
+    [-0.22, 0.22].forEach((off) => {
+      const p = []; const n = pts.length;
+      for (let i = 0; i < n; i += 1) { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(n - 1, i + 1)], dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz) || 1; p.push(new (T().Vector3)(pts[i][0] - (dz / l) * off, 0.14, pts[i][1] + (dx / l) * off)); }
+      const geo = new (T().BufferGeometry)().setFromPoints(p);
+      const l = new (T().Line)(geo, linienMat(c, { gestrichelt: o.gestrichelt, deckkraft: o.deckkraft ?? 1 })); if (o.gestrichelt) l.computeLineDistances(); g.add(l);
+      if (o.leucht && !o.gestrichelt) { const r = new (T().Mesh)(new (T().TubeGeometry)(new (T().CatmullRomCurve3)(p, false, "catmullrom", 0), Math.max(8, n * 4), 0.05, 5, false), mat(c, { leucht: c, leuchtStaerke: 1.4 })); g.add(r); }
     });
-    [["wochenplan_bestaetigung", "ok"], ["ln_anforderung", "zb"], ["fahrgemeinschaft_ausfall", "zb"], ["problem_baustelle", "ok"], ["abwesenheit_ersatz", "eng"]].forEach(([aid, z], i) => {
-      const a = m.abl.find((x) => x.id === aid); if (!a) return; const d = ablD(a);
-      luft.push(`<g class="dossier z-${z}${an("abl." + aid)}" data-k="abl.${aid}">${ruhig() ? `<circle r="5" cx="${r1(pt(FXW(fIdx[a.seq[0]]), strasse)[0])}" cy="${r1(pt(FXW(fIdx[a.seq[0]]), strasse)[1])}"/>` : `<circle r="5"><animateMotion dur="${9 + i * 2}s" repeatCount="indefinite" path="${d}"/></circle>`}</g>`);
-    });
-    // immeubles des Funktionen
-    FUNKTIONEN_REIHE.forEach((f, i) => {
-      const x = FXW(i), p = m.fAbt[f], id = "fn." + f, lohn = f === "personal_lohn", n = (m.sigJe[f] || []).length, h = 1.4 + n * 0.32;
-      bauten.push({ y: yd - 0.5, h: `<g class="fn${lohn ? " lohn" : ""}${p ? "" : " ohne"}${an(id)}${pu(id)}" ${lohn ? 'aria-disabled="true"' : `data-k="${id}" tabindex="0" role="button"`} aria-label="Funktion ${esc(Z.FNAME[f])}: ${n} Signale" data-signale="${n}" style="--c:${farbe(p)}">${ring(x, yd, "fn", 1.15)}${BAU.buero(x, yd, h)}${n ? marke(x, yd - 0.4, h + 1.3, n, farbe(p), "sig") : ""}</g>` });
-      const [lx, ly] = pt(x + 0.1, yd + 1.1);
-      texte.push(`<text class="lab fn-t${an(id)}${lohn ? " lohn" : ""}" ${lohn ? "" : `data-k="${id}"`} transform="translate(${r1(lx)} ${r1(ly)}) rotate(28)">${esc(Z.FNAME[f])}${lohn ? " · ohne Link" : ""}</text>`);
-    });
-    const nOhne = (m.sigJe.ohne || []).length;
-    bauten.push({ y: yd - 3, h: `<g class="fn ohne${an("sig.ohne")}" data-k="sig.ohne" tabindex="0" role="button" aria-label="${nOhne} Signale ohne Funktion" data-signale="${nOhne}">${block(-0.9, yd - 3.6, 0.2, 0.2, 3.2, "mast", false)}${marke(-0.8, yd - 3.5, 4.4, nOhne, "var(--zw-ohne)", "sig")}</g>` });
-    texte.push(`<g class="${an("sig.ohne").trim()}" data-k="sig.ohne">${lab(-0.8, yd - 2.5, 0, "Signale ohne", "klein")}${lab(-0.8, yd - 1.8, 0, "Funktion", "klein")}</g>`);
-
-    bauten.sort((a, b) => a.y - b.y);
-    return `<svg class="st-svg${abh ? " st-abh" : " st-netz"}${licht ? " st-fokus" : ""}" viewBox="0 0 ${W} ${H}" font-size="12" role="img" aria-label="Die Stadt des Zwillings: hinten der Regelkreis mit dem Turm des Zwillings, davor die Bahnlinie der Kette der Stunde mit 7 Bahnhöfen und 3 Baustellen, die Straße der 8 Bedingungen und das Viertel der 17 Funktionen mit 53 Abläufen. Ein Klick zeigt alles, was dazugehört.">
-<defs>
- <radialGradient id="stHimmel" cx="45%" cy="0%" r="95%"><stop offset="0" class="st-h0"/><stop offset=".55" class="st-h1"/><stop offset="1" class="st-h2"/></radialGradient>
- <marker id="stPfeil" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="st-pfeil"/></marker>
- <marker id="stPfeilBlau" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="st-pfeil-blau"/></marker>
-</defs>
-<rect class="st-grund" width="${W}" height="${H}" rx="22" fill="url(#stHimmel)"/>
-${boden.join("")}${wege.join("")}${bauten.map((b) => b.h).join("")}${luft.join("")}${texte.join("")}</svg>`;
+    g.userData.kurve = kurve; return g;
+  }
+  // anneau d'état au sol (forme = convention de l'app) : ok rond, zb losange, eng carré, nm rond pointillé gris
+  function ring(x, z, r, zustand, o = {}) {
+    const c = zustand === "gold" ? FARBE["zw-gold"] : FARBE[`z-${zustand}`] || farbe(o.farbe || "z-nm");
+    const seiten = zustand === "zb" ? 4 : zustand === "eng" ? 4 : 48, dreh = zustand === "eng" ? Math.PI / 4 : 0;
+    const geo = new (T().RingGeometry)(r * 0.86, r, seiten, 1, 0, Math.PI * 2); geo.rotateX(-Math.PI / 2); geo.rotateY(dreh);
+    const m = new (T().Mesh)(geo, mat(c, { leucht: c, leuchtStaerke: 1.1, deckkraft: zustand === "nm" ? 0.55 : 0.95 })); m.position.set(x, 0.07, z);
+    if (zustand === "eng" && !ruhig()) tick((dt, t) => { const s = 1 + 0.12 * Math.sin(t * 4); m.scale.set(s, 1, s); m.material.emissiveIntensity = 1 + 0.8 * Math.abs(Math.sin(t * 4)); });
+    return m;
+  }
+  // arc en l'air entre deux points (Vector3) ; o.farbe, o.hoehe, o.gestrichelt, o.deckkraft
+  function bogen(a, b, o = {}) {
+    const mid = a.clone().add(b).multiplyScalar(0.5); mid.y = Math.max(a.y, b.y) + (o.hoehe ?? a.distanceTo(b) * 0.3);
+    const kurve = new (T().QuadraticBezierCurve3)(a, mid, b);
+    const l = new (T().Line)(new (T().BufferGeometry)().setFromPoints(kurve.getPoints(40)), linienMat(farbe(o.farbe || "zw-gold"), { gestrichelt: o.gestrichelt, deckkraft: o.deckkraft ?? 0.85 }));
+    if (o.gestrichelt) l.computeLineDistances(); l.userData.kurve = kurve; return l;
+  }
+  // lumières qui circulent le long d'une courbe : o.anzahl, o.farbe, o.tempo, o.groesse — grammaire : doré = heures, montant = signal
+  function lichter(kurve, o = {}) {
+    const g = new (T().Group)(); const c = farbe(o.farbe || "zw-gold"); const n = o.anzahl ?? 8;
+    const m = mat(c, { leucht: c, leuchtStaerke: 2, deckkraft: o.deckkraft });
+    const kugeln = []; for (let i = 0; i < n; i += 1) { const k = new (T().Mesh)(new (T().SphereGeometry)(o.groesse ?? 0.14, 10, 8), m); g.add(k); kugeln.push(k); }
+    const setz = (t) => kugeln.forEach((k, i) => { const u = ((i / n) + t * (o.tempo ?? 0.05)) % 1; k.position.copy(kurve.getPointAt(u)); k.position.y += o.hebung ?? 0.25; });
+    setz(0); if (!ruhig()) tick((dt, t) => setz(t));
+    return g;
+  }
+  // train = un dossier : 2 à 3 wagons qui roulent sur la courbe ; o.farbe, o.tempo, o.start, o.zustand (ok/zb/eng)
+  function zug(kurve, o = {}) {
+    const g = new (T().Group)(); const c = farbe(o.farbe || "#C9D2DE");
+    const wagen = []; for (let i = 0; i < (o.wagen ?? 3); i += 1) { const w = new (T().Mesh)(new (T().BoxGeometry)(0.42, 0.36, 0.9), mat(c, { leucht: c.clone().multiplyScalar(0.25), metall: 0.3, rau: 0.4 })); w.castShadow = true; g.add(w); wagen.push(w); }
+    if (o.zustand) { const lamp = new (T().Mesh)(new (T().SphereGeometry)(0.13, 10, 8), mat(FARBE[`z-${o.zustand}`], { leucht: FARBE[`z-${o.zustand}`], leuchtStaerke: 2 })); wagen[0].add(lamp); lamp.position.y = 0.3; }
+    const len = kurve.getLength();
+    const setz = (t) => wagen.forEach((w, i) => { const u = (((o.start ?? 0) + t * (o.tempo ?? 0.04)) - (i * 1.0) / len + 10) % 1; const p = kurve.getPointAt(u), q = kurve.getPointAt(Math.min(0.999, u + 0.002)); w.position.set(p.x, 0.32, p.z); w.lookAt(q.x, 0.32, q.z); });
+    setz(0); if (!ruhig() && o.faehrt !== false) tick((dt, t) => setz(t));
+    return g;
+  }
+  // étiquette DOM (CSS2D) : cls = "t" (titre) | "zahl" | "klein" | "gross" ; lod = 1 toujours, 2..5 visible à partir de ce cran de zoom
+  function label(text, x, y, z, o = {}) {
+    const div = document.createElement("div"); div.className = `zs-lab ${o.cls || "t"}${o.lohn ? " lohn" : ""}`; div.innerHTML = text; if (o.k) div.dataset.k = o.k;
+    const L = new (T().CSS2DObject)(div); L.position.set(x, y, z); L.userData.lod = o.lod ?? 1; L.userData.labelK = o.k || null; return L;
+  }
+  const kugel = (x, y, z, r, c, o = {}) => { const m = new (T().Mesh)(new (T().SphereGeometry)(r, 16, 12), mat(farbe(c), { leucht: o.leucht === false ? null : farbe(c), leuchtStaerke: o.leuchtStaerke ?? 1.3, deckkraft: o.deckkraft })); m.position.set(x, y, z); return m; };
+  const mast = (x, z, h, c = "#C9D2DE") => { const m = new (T().Mesh)(new (T().CylinderGeometry)(0.06, 0.06, h, 6), mat(c)); m.position.set(x, h / 2, z); return m; };
+  const baum = (x, z) => { const g = new (T().Group)(); const s = new (T().Mesh)(new (T().ConeGeometry)(0.35, 1.1, 7), mat("#2E6A4D")); s.position.y = 0.7; g.add(s); g.position.set(x, 0, z); return g; };
+  const kran = (x, z, h = 4) => { const g = new (T().Group)(); const m = mat("#F2B632", { metall: 0.3 }); const t = new (T().Mesh)(new (T().BoxGeometry)(0.14, h, 0.14), m); t.position.y = h / 2; g.add(t); const a = new (T().Mesh)(new (T().BoxGeometry)(3, 0.12, 0.12), m); a.position.set(-0.9, h, 0); g.add(a); g.position.set(x, 0, z); return g; };
+  // éclair bleu (Störung) de a vers b (Vector3) : zigzag clignotant
+  function blitz(a, b) {
+    const pts = []; for (let i = 0; i <= 8; i += 1) { const p = a.clone().lerp(b, i / 8); if (i > 0 && i < 8) { p.x += (Math.random() - 0.5) * 0.8; p.z += (Math.random() - 0.5) * 0.8; } pts.push(p); }
+    const l = new (T().Line)(new (T().BufferGeometry)().setFromPoints(pts), linienMat(FARBE["z-blau"], { deckkraft: 1 }));
+    if (!ruhig()) tick((dt, t) => { l.material.opacity = (Math.sin(t * 9 + a.x) > 0.2 ? 1 : 0.15) * l.material.userData.basis; });
+    return l;
+  }
+  // carte qui vole (décision vers un profil) : un petit rectangle qui suit un arc de a vers b
+  function karte(a, b, o = {}) {
+    const g = new (T().Group)(); const arc = bogen(a, b, { farbe: "zw-gold", gestrichelt: true, deckkraft: 0.5, hoehe: o.hoehe ?? 4 }); g.add(arc);
+    const k = new (T().Mesh)(new (T().BoxGeometry)(0.7, 0.04, 0.48), mat("#FFF4D6", { leucht: "#FFE6A8", leuchtStaerke: 0.7 })); g.add(k);
+    const setz = (t) => { const u = ((t * 0.18 + (o.start ?? 0)) % 1); k.position.copy(arc.userData.kurve.getPointAt(u)); k.rotation.y = t * 2; };
+    setz(0.3); if (!ruhig()) tick((dt, t) => setz(t)); return g;
+  }
+  // main dorée (action faite par le Zwilling) : 4 doigts + paume, ou pointillée si non programmée
+  function hand(x, y, z, o = {}) {
+    const g = new (T().Group)(); const c = o.gestrichelt ? FARBE["z-nm"] : FARBE["zw-gold"];
+    const m = o.gestrichelt ? null : mat(c, { leucht: c, leuchtStaerke: 0.8, metall: 0.6, rau: 0.3 });
+    const teil = (w, h, d, px, py) => { if (o.gestrichelt) { const l = new (T().LineSegments)(new (T().EdgesGeometry)(new (T().BoxGeometry)(w, h, d)), linienMat(c, { gestrichelt: true })); l.computeLineDistances(); l.position.set(px, py, 0); g.add(l); } else { const b = new (T().Mesh)(new (T().BoxGeometry)(w, h, d), m); b.position.set(px, py, 0); g.add(b); } };
+    teil(0.6, 0.5, 0.18, 0, 0.25); [-0.22, -0.07, 0.08, 0.23].forEach((px, i) => teil(0.11, 0.42 - Math.abs(i - 1.5) * 0.05, 0.14, px, 0.7)); teil(0.12, 0.3, 0.14, -0.38, 0.35);
+    g.position.set(x, y, z); return g;
   }
 
-  Z.svg = svg;
+  // ---------- montage ----------
+  function aufbauen(el, ctx) {
+    host = el; const W = el.clientWidth, H = el.clientHeight;
+    farben();
+    scene = new (T().Scene)(); scene.background = new (T().Color)("#0C1118"); scene.fog = new (T().Fog)("#0C1118", 90, 190);
+    camera = new (T().PerspectiveCamera)(38, W / H, 0.5, 600);
+    renderer = new (T().WebGLRenderer)({ antialias: true, preserveDrawingBuffer: true }); renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); renderer.setSize(W, H);
+    renderer.shadowMap.enabled = true; el.appendChild(renderer.domElement); renderer.domElement.classList.add("zs-gl");
+    labels = new (T().CSS2DRenderer)(); labels.setSize(W, H); labels.domElement.className = "zs-labels"; el.appendChild(labels.domElement);
+    controls = new (T().OrbitControls)(camera, labels.domElement); controls.enableDamping = true; controls.maxPolarAngle = Math.PI * 0.46; controls.minDistance = 6; controls.maxDistance = 170; controls.target.set(50, 0, 30);
+    camera.position.set(50, 78, 112);
+    scene.add(new (T().HemisphereLight)("#BFD4FF", "#1A140C", 0.55));
+    const sonne = new (T().DirectionalLight)("#FFE9C4", 0.85); sonne.position.set(30, 80, 40); sonne.castShadow = true; sonne.shadow.mapSize.set(2048, 2048); Object.assign(sonne.shadow.camera, { left: -80, right: 80, top: 80, bottom: -80 }); sonne.target.position.set(50, 0, 30); scene.add(sonne, sonne.target);
+    root = new (T().Group)(); scene.add(root);
+    root.add(boden(-8, -8, 116, 82, "#121820"));
+    raycaster = new (T().Raycaster)(); maus = new (T().Vector2)();
+    for (const s of SCHICHTEN) if (s.plaetze) s.plaetze(ctx);
+    for (const s of SCHICHTEN) { const g = new (T().Group)(); g.name = s.name; try { s.bauen({ ...ctx, gruppe: g }); } catch (e) { console.error("Schicht", s.name, e); } root.add(g); }
+    labels.domElement.addEventListener("click", klick);
+    labels.domElement.addEventListener("pointermove", hover);
+    window.addEventListener("resize", groesse);
+    let last = performance.now();
+    const loop = (now) => {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now; uhr += dt;
+      if (zielKamera) { camera.position.lerp(zielKamera.pos, 0.08); controls.target.lerp(zielKamera.ziel, 0.08); if (camera.position.distanceTo(zielKamera.pos) < 0.05) zielKamera = null; }
+      for (const f of TICKS) f(dt, uhr);
+      controls.update(); lod(); renderer.render(scene, camera); labels.render(scene, camera);
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+  }
+  function groesse() { if (!host) return; const W = host.clientWidth, H = host.clientHeight; camera.aspect = W / H; camera.updateProjectionMatrix(); renderer.setSize(W, H); labels.setSize(W, H); }
+  // TOUT reste affiché (consigne de la propriétaire) : la hiérarchie se lit par la TAILLE. userData.lod = rang de l'étiquette
+  // (1 = nom de quartier, 2 = élément, 3 = chiffre, 4-5 = détail) ; la taille suit la distance de la caméra.
+  const RANG = { 1: 1.55, 2: 1.12, 3: 0.95, 4: 0.85, 5: 0.78 };
+  function lod() {
+    const d = camera.position.distanceTo(controls.target); lodStufe = d > 95 ? 1 : d > 60 ? 2 : d > 34 ? 3 : d > 18 ? 4 : 5;
+    const nah = Math.max(0.42, Math.min(1.7, 70 / d));
+    scene.traverse((o) => { if (o.isCSS2DObject) { const r = RANG[o.userData.lod || 2] || 1; o.element.style.setProperty("--s", (r * (r >= 1.5 ? Math.max(0.8, nah) : nah)).toFixed(3)); } });
+  }
+  function treffer(ev) {
+    const r = renderer.domElement.getBoundingClientRect(); maus.x = ((ev.clientX - r.left) / r.width) * 2 - 1; maus.y = -((ev.clientY - r.top) / r.height) * 2 + 1;
+    raycaster.setFromCamera(maus, camera); raycaster.params.Line = { threshold: 0.3 };
+    const hits = raycaster.intersectObjects(root.children, true).filter((h) => h.object.userData.k && h.object.visible);
+    return hits.length ? hits[0].object.userData : null;
+  }
+  function klick(ev) { const lab = ev.target.closest && ev.target.closest(".zs-lab[data-k]"); const ud = lab ? { k: lab.dataset.k } : treffer(ev); if (onPick) onPick(ud && !ud.lohn ? ud.k : null, ud && ud.lohn); }
+  function hover(ev) { const ud = treffer(ev); labels.domElement.style.cursor = ud ? (ud.lohn ? "not-allowed" : "pointer") : "grab"; }
+
+  // focus : ce qui correspond reste plein, le reste devient transparent
+  // Chaque objet hors focus reçoit une copie transparente de son matériau ; on rend l'original en sortant.
+  function fokusAus() {
+    if (!root) return;
+    root.traverse((o) => { if (o.material && o.userData.origMat) { o.material = o.userData.origMat; delete o.userData.origMat; } if (o.isCSS2DObject) o.element.classList.remove("aus"); });
+  }
+  function fokus(ids) {
+    fokusAus(); if (!ids || !root) return;
+    const an = new Set(ids);
+    root.traverse((o) => {
+      if (o.isCSS2DObject) { const k = o.userData.labelK; o.element.classList.toggle("aus", !k || !an.has(k)); return; }
+      if (!o.material || Array.isArray(o.material) || o === root.children[0]) return;
+      if (o.userData.k && an.has(o.userData.k)) return;
+      if (o.userData.immer) return;
+      o.userData.origMat = o.material; const c = o.material.clone(); c.transparent = true; c.opacity = Math.min(o.material.opacity, 0.09); o.material = c;
+    });
+  }
+  // caméra : cran 1..5 vers un point (Vector3) ou la ville entière
+  const ABSTAND = { 1: 128, 2: 78, 3: 46, 4: 26, 5: 14 };
+  function zoom(stufe, punkt) {
+    const ziel = punkt ? punkt.clone() : new (T().Vector3)(50, 0, 30); ziel.y = 0;
+    const dir = camera.position.clone().sub(controls.target).normalize(); if (dir.y < 0.35) { dir.y = 0.6; dir.normalize(); }
+    zielKamera = { pos: ziel.clone().add(dir.multiplyScalar(ABSTAND[stufe] || 78)), ziel };
+  }
+  // effets de scénario (grammaire) posés temporairement
+  let effektGruppe = null;
+  function effekte(liste) {
+    if (effektGruppe) { root.remove(effektGruppe); effektGruppe = null; }
+    if (!liste || !liste.length) return; effektGruppe = new (T().Group)(); root.add(effektGruppe);
+    const P = (id, h = 1) => { const p = wo(id); return p ? p.clone().setY((p.y || 0) + h) : null; };
+    liste.forEach((e) => {
+      const a = P(e.von, 2), b = P(e.nach, 1.5);
+      if (e.art === "blitz" && b) effektGruppe.add(blitz(a || b.clone().add(new (T().Vector3)(4, 14, -4)), b));
+      else if (e.art === "karte" && a && b) effektGruppe.add(karte(a, b));
+      else if (e.art === "signal" && a) { const top = P("zw.tuerme", 12) || new (T().Vector3)(50, 12, 8); effektGruppe.add(lichter(new (T().LineCurve3)(a, top), { farbe: "z-blau", anzahl: 5, tempo: 0.4, hebung: 0 })); }
+      else if (e.art === "hand" && b) effektGruppe.add(hand(b.x, b.y + 0.5, b.z, { gestrichelt: !!e.gestrichelt }));
+      else if (e.art === "stunden" && a && b) effektGruppe.add(lichter(new (T().LineCurve3)(a, b), { anzahl: 6, tempo: 0.3 }));
+    });
+  }
+
+  // bascule Netz / Abhängigkeiten : les objets portent userData.ebene = "netz" | "abh" (rien = toujours visible)
+  function ansicht(modus) { if (!root) return; root.traverse((o) => { const e = o.userData && o.userData.ebene; if (e === "abh") o.visible = modus === "abh"; }); }
+  const ebene = (obj, e) => { obj.userData.ebene = e; obj.traverse((c) => { c.userData.ebene = e; }); return obj; };
+  const kamera = () => ({ camera, controls });
+
+  return { ansicht, ebene, kamera, esc, ruhig, farbe, FARBE, schicht, platz, wo, szenario, tick, SCHICHTEN, SZENARIEN, OBJ, PLATZ,
+    mat, linienMat, kennung, haus, boden, gleis, ring, bogen, lichter, zug, label, kugel, mast, baum, kran, blitz, karte, hand,
+    aufbauen, fokus, fokusAus, zoom, effekte, pick: (fn) => { onPick = fn; }, stufe: () => lodStufe, V: (x, y, z) => new (T().Vector3)(x, y, z) };
 })();
 </script>
+
 <script>
-// Planspiel 1215 · la page : le schéma seul, sa bascule Netz / Abhängigkeiten, la ligne du temps et le panneau
-// « Alles, was dazugehört » (ce qui correspond + l'écran existant qui s'ouvre). Aucune donnée calculée ici.
+// Planspiel 1215 · Stadt 3D — la page : la phrase « d'un regard », les tuiles, les commandes (zoom 5 crans, vues, plans,
+// Netz / Abhängigkeiten), la grammaire, la ligne du temps (scénarios déclarés par les couches) et le panneau
+// « Alles, was dazugehört » (info des couches + registre élément → moteur → écran). Rien n'est calculé ici.
 (() => {
-  const A = window.PlanspielAdapter, Z = () => window.PlanspielZwilling;
-  const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const schoen = (id) => { const s = String(id).replace(/_/g, " "); return s.charAt(0).toUpperCase() + s.slice(1); };
-  const S = { ansicht: "netz", sel: null, zeitart: "nachmittag", schritt: -1, spielt: false };
+  const A = window.PlanspielAdapter, Z = window.ZS, esc = Z.esc;
+  const S = { sel: null, stufe: 1, sicht: null, plan: null, ansicht: "netz", szen: 0, schritt: -1, spielt: false };
   let app, timer = null;
+  const ctx = () => ({ A, S, ZS: Z });
 
-  // ---------- Noms ----------
-  function name(id) {
-    const z = Z(), m = z.modell();
-    if (/^g\d$/.test(id)) { const g = A.glied(+id[1]); return `${g.nr} · ${g.label}`; }
-    if (id.startsWith("bed.")) return z.BNAME[id.slice(4)];
-    if (id.startsWith("fn.")) return z.FNAME[id.slice(3)];
-    if (id.startsWith("abl.")) return schoen(id.slice(4));
-    if (id.startsWith("bs.")) return `Baustelle ${id.slice(3)} (erfunden)`;
-    if (id.startsWith("prof.")) return A.profile()[id.slice(5)];
-    if (id.startsWith("org.")) return (z.ORGANE.find((o) => o.id === id) || {}).t;
-    return { "rk.ziel": "Ziel", "rk.vergleich": "Vergleich", "rk.zwilling": "Der Zwilling", "rk.hebel": "Hebel", "rk.beobachter": "Beobachter", "rk.stoerung": "Störungen", "rk.ist": "Ist", "sig.ohne": "Signale ohne Funktion" }[id] || id;
+  const ZOOM = [[1, "Stadt", "Unternehmen · Monat"], [2, "Baustelle", "Projekt · Woche"], [3, "Gebäude", "Profil · Tag"], [4, "Zugfahrt", "Ablauf · Schritt"], [5, "Eine Stunde", "Schicht · Stunde"]];
+  const SICHT = [["sicht.leitstand", "Leitstand"], ["sicht.mein", "Mein Zwilling"], ["sicht.regler", "Regler"]];
+  const PLAN = [["plan.stunde", "Die Stunde"], ["plan.organisation", "Die Organisation"], ["plan.dinge", "Die Dinge"]];
+  const GRAMMATIK = [["g-stunde", "goldenes Licht = eine Stunde"], ["g-zug", "Zug = ein Vorgang"], ["g-signal", "Licht steigt zum Turm = ein Signal"], ["g-blitz", "blauer Blitz = eine Störung"],
+    ["g-karte", "fliegende Karte = Entscheidung an ein Profil"], ["g-hand", "goldene Hand = der Zwilling handelt selbst"], ["g-puls", "pulsierender Bahnhof = hier hakt es"],
+    ["g-trans", "durchsichtig = geschätzt"], ["g-punkt", "gestrichelt = im Konzept, noch nicht programmiert"], ["g-grau", "grau = nicht gemessen · Lohn ohne Link"], ["g-schloss", "Schloss = Schutz, nicht umkehrbar"], ["g-schalter", "Schalter = hinter einem Schlüssel"]];
+
+  // ---- relations : union de ce que chaque couche relie à l'id ----
+  function bezug(id) {
+    const s = new Set([id]);
+    for (const sch of Z.SCHICHTEN) if (sch.bezug) { try { (sch.bezug(id, ctx()) || []).forEach((x) => s.add(x)); } catch (e) { console.error(sch.name, e); } }
+    return s;
   }
-  const ART = [["Glieder der Kette", /^g\d$/], ["Bedingungen", /^bed\./], ["Abteilungen", /^prof\./], ["Funktionen", /^fn\./], ["Abläufe", /^abl\./], ["Baustellen", /^bs\./], ["Regelkreis", /^rk\./], ["Organe", /^org\./]];
-  const lohnId = (id) => ["g6", "fn.personal_lohn", "prof.lohn", "abl.monatsabschluss_lohn", "abl.vorschuss"].includes(id);
-  const chip = (id) => lohnId(id) ? `<span class="zw-chip lohn" title="Lohn bleibt außen">${esc(name(id))}</span>` : `<button class="zw-chip" data-k="${id}">${esc(name(id))}</button>`;
+  function info(id) { for (const sch of Z.SCHICHTEN) if (sch.info) { const r = sch.info(id, ctx()); if (r) return r; } return null; }
+  const name = (id) => { const i = info(id); return (i && i.name) || id; };
 
-  // ---------- Panneau ----------
-  function inhalt(id) {
-    const z = Z(), m = z.modell(), mo = A.motor(id) || {};
-    let art = "", zust = "", fakten = [];
-    if (/^g\d$/.test(id)) {
-      const g = A.glied(+id[1]), zs = z.zustandGlied(g, m.k.engpass); art = "Glied der Kette der Stunde"; zust = zs;
-      fakten.push(["Ist", g.gemessen ? `${A.zahl(g.stunden)} Std.` : "nicht gemessen"], ["Verlust zum Glied davor", g.gemessen ? `${A.zahl(g.verlust)} Std.` : "nicht gemessen"], ["Hält", A.profile()[g.profil]], ["Quelle", g.quelle || "nicht gelesen"]);
-      if (g.nr === m.k.engpass) fakten.push(["Hinweis", "Engpass der Woche · 61 Std. zu prüfen (Korrektur 13)"]);
-      const jp = m.baustellen.map((b) => { const q = b.glieder.find((x) => x.nr === g.nr); return q && q.verlust > 0 ? `${b.id.slice(3)}: ${A.zahl(q.verlust)} Std.` : null; }).filter(Boolean);
-      if (jp.length) fakten.push(["Verlust je Baustelle", jp.join(" · ")]);
-    } else if (id.startsWith("bed.")) {
-      const b = m.bed.find((x) => "bed." + x.key === id), nr = z.BED_GLIED(b); art = "Bedingung · nächste 28 Tage"; zust = z.zustandBed(b);
-      fakten.push(["Offen", b.key === "system" ? "keine Regel (nur unter q1_konzept)" : `${b.offen} ${b.key === "kraftstoff" ? "Fälle (nicht in Std.)" : "Fälle"}`], ["Gebundene Std.", b.stundenText || "nicht gemessen"], ["Hält fest", nr ? `Glied ${nr} · ${A.glied(nr).label}` : "kein Glied zugeordnet"], ["Regeln des Kompass", b.regeln.length ? b.regeln.map(schoen).join(" · ") : "keine"], ["Hält", A.profile()[b.profil]]);
-    } else if (id.startsWith("fn.")) {
-      const f = id.slice(3), sig = m.sigJe[f] || [], p = m.fAbt[f]; art = "Funktion im Netz";
-      fakten.push(["Abteilung", p ? A.profile()[p] : "ohne Abteilung (siehe Abweichungen)"], ["Signale, die hier ankommen", sig.length ? sig.map((x) => schoen(x.typ)).join(" · ") : "keine"], ["Abläufe, die hier durchgehen", String(m.abl.filter((a) => a.seq.includes(f)).length)]);
-    } else if (id.startsWith("abl.")) {
-      const a = m.abl.find((x) => "abl." + x.id === id), roh = A.ablaeufe().find((x) => x.id === a.id); art = "Ablauf · Weg von Funktion zu Funktion";
-      fakten.push(["Schritte", roh.schritte.map((s) => `${s.nr}. ${z.FNAME[s.f] || s.f} (${s.frist} Tag${s.frist === 1 ? "" : "e"})`).join(" → ")], ["Gehört zu", a.ziel.length ? a.ziel.map(name).join(" · ") : "noch nicht zugeordnet"], ["Zuordnung", "Vorschlag Konzept §5 — von der Inhaberin zu bestätigen"]);
-    } else if (id.startsWith("bs.")) {
-      const b = m.baustellen.find((x) => x.id === id); art = "Baustelle · Übungswelt (erfunden)"; zust = b.luecke > 0 ? "zb" : "ok";
-      fakten.push(["Lücke", `${A.zahl(b.luecke)} Std.`], ["Engpass", `Glied ${b.engpass}`], ["Verlust je Glied", b.glieder.filter((q) => q.verlust > 0).map((q) => `${q.nr}: ${A.zahl(q.verlust)}`).join(" · ") + " Std."]);
-    } else if (id.startsWith("prof.")) {
-      art = "Abteilung · Profil der App"; fakten.push(["Farbe", "eigene Farbe auf Kette, Bedingungen und Funktionen"]);
-    } else if (id.startsWith("org.")) {
-      const o = z.ORGANE.find((x) => x.id === id); art = o.an ? "Organ · verbunden" : "Organ · noch nicht verbunden (gestrichelt)"; fakten.push(["Enthält", o.s]);
-    } else if (id === "rk.hebel") { art = "Regelkreis"; fakten.push(["Katalog", "1535 Zeilen, je Profil verteilt"], ["Handlungsketten", A.ketten().map((k) => schoen(k.code)).join(" · ")], ["Netz", "Stufe 1: der Zwilling schlägt vor, ein Mensch sagt Ja"]); }
-    else if (id === "sig.ohne") { art = "Signale ohne Funktion"; fakten.push(["Typen", (m.sigJe.ohne || []).map((x) => schoen(x.typ)).join(" · ")]); }
-    else art = "Regelkreis";
-
-    const rel = [...z.bezug(id)].filter((x) => x !== id && x !== "rk.ist");
-    const gruppen = ART.map(([t, re]) => { const l = rel.filter((x) => re.test(x)); return l.length ? `<div class="zw-gruppe"><h4>${t} <span>${l.length}</span></h4><div class="zw-chips">${l.map(chip).join("")}</div></div>` : ""; }).join("");
-    const oeffnet = mo.lohn || !mo.schirm
-      ? `<div class="zw-oeffnet lohn"><b>${esc(mo.hinweis || "Kein Link.")}</b></div>`
-      : `<div class="zw-oeffnet"><span class="zw-label">Öffnet in der App</span><b>${esc(mo.schirm)}</b><code>${esc(mo.route)}</code><code>${esc(mo.komponente)}</code>${mo.rollen ? `<span class="zw-klein-h">für: ${esc(mo.rollen)}</span>` : ""}${mo.modul ? `<span class="zw-klein-h">Modul: ${esc(mo.modul)}</span>` : ""}</div>`;
-    return `<div class="zw-p-kopf"><div><span class="zw-label">${esc(art)}</span><h3>${esc(name(id))}</h3></div><button class="zw-zu" data-zu aria-label="Schließen">×</button></div>
-${zust ? `<span class="zw-pille z-${zust}">${z.ZTEXT[zust]}</span>` : ""}
-<dl class="zw-fakten">${fakten.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl>
+  function panel(id) {
+    const i = info(id) || { name: id, art: "" }, mo = A.motor(id) || i.motor || {};
+    const rel = [...bezug(id)].filter((x) => x !== id);
+    const gruppen = {}; rel.forEach((x) => { const g = (info(x) || {}).gruppe || "Weitere"; (gruppen[g] = gruppen[g] || []).push(x); });
+    const chip = (x) => { const ix = info(x) || {}; return ix.lohn ? `<span class="zw-chip lohn">${esc(ix.name || x)}</span>` : `<button class="zw-chip" data-k="${esc(x)}">${esc(ix.name || x)}</button>`; };
+    const oeffnet = mo.lohn || i.lohn ? `<div class="zw-oeffnet lohn"><b>Lohn bleibt außen: grau, ohne Link.</b></div>`
+      : mo.schirm ? `<div class="zw-oeffnet"><span class="zw-label">Öffnet in der App</span><b>${esc(mo.schirm)}</b>${mo.route ? `<code>${esc(mo.route)}</code>` : ""}${mo.komponente ? `<code>${esc(mo.komponente)}</code>` : ""}${mo.rollen ? `<span class="zw-klein-h">für: ${esc(mo.rollen)}</span>` : ""}</div>`
+      : `<div class="zw-oeffnet lohn"><b>Noch kein eigenes Fenster in der App.</b></div>`;
+    return `<div class="zw-p-kopf"><div><span class="zw-label">${esc(i.art || "")}</span><h3>${esc(i.name || id)}</h3></div><button class="zw-zu" data-zu aria-label="Schließen">×</button></div>
+${i.zustand ? `<span class="zw-pille z-${esc(i.zustand)}">${esc(i.zustandText || i.zustand)}</span>` : ""}
+${i.satz ? `<p class="zw-klein-h">${esc(i.satz)}</p>` : ""}
+<dl class="zw-fakten">${(i.fakten || []).map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl>
+${i.schluessel ? `<p class="zw-klein-h">Schlüssel: <code>${esc(i.schluessel)}</code></p>` : ""}
 ${oeffnet}
-<div class="zw-motor"><span class="zw-label">Rechnet</span><code>${esc(mo.datei || "—")}</code><span>${esc(mo.funktion || "")}</span></div>
-<div class="zw-dazu"><span class="zw-label">Alles, was dazugehört · leuchtet im Schema</span>${gruppen || '<p class="zw-klein-h">Nichts weiter.</p>'}</div>`;
+<div class="zw-motor"><span class="zw-label">Rechnet</span><code>${esc(mo.datei || i.datei || "—")}</code><span>${esc(mo.funktion || i.funktion || "")}</span></div>
+<div class="zw-dazu"><span class="zw-label">Alles, was dazugehört · leuchtet in der Stadt</span>${Object.entries(gruppen).map(([g, l]) => `<div class="zw-gruppe"><h4>${esc(g)} <span>${l.length}</span></h4><div class="zw-chips">${l.map(chip).join("")}</div></div>`).join("") || '<p class="zw-klein-h">Nichts weiter.</p>'}</div>`;
   }
 
-  // ---------- Ligne du temps ----------
-  function zeitZustand() {
-    if (S.schritt < 0) return null;
-    const sch = Z().ZEITEN[S.zeitart].schritte, zustand = {};
-    for (let i = 0; i <= S.schritt; i += 1) Object.assign(zustand, sch[i].zustand || {});
-    return { licht: sch[S.schritt].licht, zustand };
+  // ---- temps ----
+  const szen = () => Z.SZENARIEN[S.szen] || null;
+  function zeitAnwenden() {
+    const sz = szen(); if (!sz || S.schritt < 0) { Z.effekte(null); if (!S.sel) Z.fokus(null); return; }
+    const st = sz.schritte[S.schritt]; Z.fokus(st.licht || null); Z.effekte(st.effekte || []);
   }
   function Zeitleiste() {
-    const z = Z().ZEITEN[S.zeitart], n = z.schritte.length, akt = z.schritte[S.schritt];
-    return `<section class="zw-zeit" aria-label="Zeitleiste">
-<div class="zw-zeit-kopf"><div class="zw-seg" role="group" aria-label="Zeitraum">${Object.entries(Z().ZEITEN).map(([k, v]) => `<button data-zeitart="${k}" aria-pressed="${S.zeitart === k}">${esc(v.titel)}</button>`).join("")}</div>
+    const sz = szen(); if (!sz) return "";
+    const n = sz.schritte.length, akt = sz.schritte[S.schritt];
+    return `<section class="zw-zeit" aria-label="Zeitleiste"><div class="zw-zeit-kopf"><div class="zw-seg" role="group" aria-label="Ablauf">${Z.SZENARIEN.map((s, i) => `<button data-szen="${i}" aria-pressed="${S.szen === i}">${esc(s.titel)}</button>`).join("")}</div>
 <button class="zw-spiel" data-spiel aria-pressed="${S.spielt}">${S.spielt ? "Anhalten" : "Abspielen"}</button><span class="zw-erf">Übungswelt · erfunden</span></div>
-<div class="zw-spur"><input type="range" min="-1" max="${n - 1}" step="1" value="${S.schritt}" data-regler aria-label="Zeit" aria-valuetext="${akt ? akt.t : "jetzt"}">
-<div class="zw-ticks">${z.schritte.map((s, i) => `<button data-schritt="${i}" class="${i === S.schritt ? "an" : i < S.schritt ? "war" : ""}" style="left:${((i + 1) / n) * 100}%">${s.t}</button>`).join("")}</div></div>
-<p class="zw-zeit-text" aria-live="polite">${akt ? `<b>${akt.t}</b> ${esc(akt.text)}` : "Ziehen oder Abspielen: der Zwilling zeigt, was in dieser Stunde wo geschieht."}</p></section>`;
+<div class="zw-spur"><input type="range" min="-1" max="${n - 1}" step="1" value="${S.schritt}" data-regler aria-label="Zeit" aria-valuetext="${akt ? esc(akt.t) : "jetzt"}">
+<div class="zw-ticks">${sz.schritte.map((s, i) => `<button data-schritt="${i}" class="${i === S.schritt ? "an" : i < S.schritt ? "war" : ""}" style="left:${((i + 1) / n) * 100}%">${esc(s.t)}</button>`).join("")}</div></div>
+<p class="zw-zeit-text" aria-live="polite">${akt ? `<b>${esc(akt.t)}</b> ${esc(akt.text)}` : "Ziehen oder Abspielen: die Stadt zeigt, was wann wo geschieht."}</p></section>`;
   }
 
-  // ---------- Page ----------
-  function zeichne() {
-    const z = Z(), k = A.kette(), zt = zeitZustand();
-    const bedOffen = A.bedingungen().reduce((a, b) => a + (b.key === "kraftstoff" ? 0 : b.offen), 0);
-    const prof = Object.entries(A.profile());
-    app.innerHTML = `<div class="zw">
-<header class="zw-kopf"><div><span class="zw-label">Digitaler Zwilling · Planspiel</span><h1>Der Zwilling, lebendig</h1>
-<p>Alles, was der Zwilling heute kann, auf einem Netz. Ein Klick auf einen Punkt zeigt alles, was dazugehört, und welches Fenster der App sich öffnet.</p></div>
-<div class="zw-kz"><div><span>Lücke</span><b>${A.zahl(k.luecke)} Std.</b></div><div><span>Engpass</span><b>Glied ${k.engpass} · ${esc(A.glied(k.engpass).label)}</b></div><div><span>Bedingungen offen</span><b>${bedOffen} Fälle · Kraftstoff ${(A.bedingungen().find((b) => b.key === "kraftstoff") || {}).offen}</b></div></div></header>
-<div class="zw-steuer"><div class="zw-seg" role="group" aria-label="Ansicht"><button data-ansicht="netz" aria-pressed="${S.ansicht === "netz"}">Netz</button><button data-ansicht="abh" aria-pressed="${S.ansicht === "abh"}">Abhängigkeiten</button></div>
-<ul class="zw-legende" aria-label="Zustände"><li class="z-ok">gedeckt</li><li class="z-zb">zu bestätigen</li><li class="z-eng">Engpass</li><li class="z-nm">nicht gemessen</li><li class="z-blau">geschätzt / Störung</li></ul></div>
-<div class="zw-buehne"><div class="zw-scroll" tabindex="0" aria-label="Schema, seitlich verschiebbar">${z.svg({ ansicht: S.ansicht, sel: S.sel, zeit: zt })}</div><p class="zw-wisch">← seitlich wischen →</p></div>
-${Zeitleiste()}
-<section class="zw-abt" aria-label="Abteilungen"><span class="zw-label">Abteilungen · ein Klick zeigt ihren Teil</span><div class="zw-chips">${prof.map(([p, t]) => p === "lohn" ? `<span class="zw-chip lohn" style="--c:var(--abt-${p})">${esc(t)}</span>` : `<button class="zw-chip farbig${S.sel === "prof." + p ? " gewaehlt" : ""}" data-k="prof.${p}" style="--c:var(--abt-${p})">${esc(t)}</button>`).join("")}</div></section>
-<footer class="zw-fuss"><span>Zahlen: ${esc(A.welt().name)}, ${esc(A.welt().kw)}, gerechnet mit stundenKette.js · ketteSumme.</span><span>Im Code: ${A.zaehler().module ? A.zaehler().module.ist : 72} Module · ${A.schalter().gesamt} Schalter <em>(Konzept: 73 / 1017)</em></span><span>Lohn bleibt außen: grau, ohne Link. Personen werden gezählt, nie genannt.</span></footer>
-<aside class="zw-panel${S.sel ? " offen" : ""}" aria-live="polite" aria-label="Alles, was dazugehört">${S.sel ? inhalt(S.sel) : ""}</aside></div>`;
+  // ---- page ----
+  function satz() {
+    const k = A.kette(), g = A.glied(k.engpass), bed = A.bedingungen().reduce((a, b) => a + (b.key === "kraftstoff" ? 0 : b.offen), 0);
+    return `Diese Woche fehlen <b>${A.zahl(k.luecke)} Std.</b> · es hakt bei <em>${esc(g.label)}</em> · ${bed} offene Fälle halten Stunden fest`;
   }
+  function kopf() {
+    const k = A.kette(), g = A.glied(k.engpass), bed = A.bedingungen().reduce((a, b) => a + (b.key === "kraftstoff" ? 0 : b.offen), 0);
+    return `<header class="zw-kopf"><div><span class="zw-label">Digitaler Zwilling · Planspiel</span><h1>Die Stadt des Zwillings</h1>
+<p>Der ganze Zwilling, so wie er programmiert ist, als eine Stadt mit Bahn. Drehen, zoomen, anklicken: ein Klick zeigt alles, was dazugehört, und welches Fenster der App sich öffnet.</p></div>
+<div class="zw-kz"><div><span>Offene Stunden</span><b>${A.zahl(k.luecke)} Std.</b></div><div><span>Hier hakt es</span><b>${k.engpass} · ${esc(g.label)}</b></div><div><span>Offene Fälle</span><b>${bed}</b></div><div><span>Heute selbst erledigt</span><b class="zps-muted">nicht gemessen</b></div></div></header>`;
+  }
+  function steuer() {
+    return `<div class="zw-steuer"><div class="zw-seg" role="group" aria-label="Sicht">${SICHT.map(([k, t]) => `<button data-sicht="${k}" aria-pressed="${S.sicht === k}">${t}</button>`).join("")}</div>
+<div class="zw-seg" role="group" aria-label="Plan">${PLAN.map(([k, t]) => `<button data-plan="${k}" aria-pressed="${S.plan === k}">${t}</button>`).join("")}</div>
+<div class="zw-seg" role="group" aria-label="Ansicht"><button data-ansicht="netz" aria-pressed="${S.ansicht === "netz"}">Netz</button><button data-ansicht="abh" aria-pressed="${S.ansicht === "abh"}">Abhängigkeiten</button></div></div>`;
+  }
+  function zoomKnoepfe() { return ZOOM.map(([n, t, u]) => `<button data-zoom="${n}" aria-pressed="${S.stufe === n}" title="${u}">${n} · ${t}</button>`).join(""); }
 
+  function seite() {
+    app.innerHTML = `<div class="zw">${kopf()}${steuer()}
+<div class="zw-buehne"><div class="zs-buehne" id="zs-buehne"><div class="zs-blick"><span class="zs-satz">${satz()}</span></div><div class="zs-zoom" role="group" aria-label="Zoom">${zoomKnoepfe()}</div><span class="zs-hilfe">Ziehen: drehen · Rad oder zwei Finger: zoomen · Klick: alles, was dazugehört</span></div></div>
+<div id="zs-zeit">${Zeitleiste()}</div>
+<section class="zw-abt"><span class="zw-label">Die Sprache der Stadt</span><ul class="zs-grammatik">${GRAMMATIK.map(([c, t]) => `<li><i class="${c}"></i>${t}</li>`).join("")}</ul></section>
+<footer class="zw-fuss"><span>Zahlen: ${esc(A.welt().name)}, ${esc(A.welt().kw)}, gerechnet mit den echten Motoren.</span><span>Im Code: 72 Module · ${A.schalter().gesamt} Schalter <em>(Konzept: 73 / 1017)</em></span><span>Lohn bleibt außen: grau, ohne Link. Personen werden gezählt, nie genannt.</span></footer>
+<aside class="zw-panel" id="zs-panel" aria-live="polite" aria-label="Alles, was dazugehört"></aside></div>`;
+  }
+  function panelZeigen() { const p = app.querySelector("#zs-panel"); p.classList.toggle("offen", !!S.sel); p.innerHTML = S.sel ? panel(S.sel) : ""; }
+  function teilNeu() {
+    app.querySelector("#zs-zeit").innerHTML = Zeitleiste();
+    app.querySelectorAll("[data-zoom]").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.zoom === S.stufe)));
+    app.querySelectorAll("[data-sicht]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.sicht === S.sicht)));
+    app.querySelectorAll("[data-plan]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.plan === S.plan)));
+    app.querySelectorAll("[data-ansicht]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.ansicht === S.ansicht)));
+  }
+  function waehle(id, { kamera = true } = {}) {
+    S.sel = id; S.sicht = null; S.plan = null; S.schritt = -1; S.spielt = false; spielen(); Z.effekte(null);
+    if (id) { Z.fokus([...bezug(id)]); if (kamera && Z.wo(id)) { S.stufe = Math.max(S.stufe, 3); Z.zoom(S.stufe, Z.wo(id)); } } else Z.fokus(null);
+    panelZeigen(); teilNeu();
+  }
   function spielen() {
-    clearInterval(timer); timer = null;
-    if (!S.spielt) return;
-    timer = setInterval(() => { const n = Z().ZEITEN[S.zeitart].schritte.length; S.schritt = S.schritt + 1 >= n ? -1 : S.schritt + 1; if (S.schritt === -1) { S.spielt = false; spielen(); } zeichne(); }, 2600);
+    clearInterval(timer); timer = null; if (!S.spielt) return;
+    timer = setInterval(() => { const sz = szen(); if (!sz) return; S.schritt += 1; if (S.schritt >= sz.schritte.length) { S.schritt = -1; S.spielt = false; spielen(); } zeitAnwenden(); teilNeu(); }, 2800);
   }
-
   function klick(e) {
-    const t = e.target.closest("[data-k],[data-ansicht],[data-zeitart],[data-schritt],[data-spiel],[data-zu]");
-    if (!t || !app.contains(t)) return;
-    if (t.dataset.zu !== undefined) S.sel = null;
-    else if (t.dataset.ansicht) S.ansicht = t.dataset.ansicht;
-    else if (t.dataset.zeitart) { S.zeitart = t.dataset.zeitart; S.schritt = 0; S.sel = null; }
-    else if (t.dataset.schritt) { S.schritt = +t.dataset.schritt; S.sel = null; }
-    else if (t.dataset.spiel !== undefined) { S.spielt = !S.spielt; if (S.spielt) { S.sel = null; if (S.schritt < 0) S.schritt = 0; } spielen(); }
-    else if (t.dataset.k) { S.sel = S.sel === t.dataset.k ? null : t.dataset.k; if (S.sel) { S.spielt = false; spielen(); S.schritt = -1; } }
-    zeichne();
-    if (t.dataset.k && S.sel) { const f = app.querySelector(`svg [data-k="${CSS.escape(S.sel)}"]`); if (f && f.focus) f.focus({ preventScroll: true }); }
+    const t = e.target.closest("[data-k],[data-zoom],[data-sicht],[data-plan],[data-ansicht],[data-szen],[data-schritt],[data-spiel],[data-zu]");
+    if (!t || !app.contains(t) || t.closest(".zs-labels")) return;
+    if (t.dataset.zu !== undefined) return waehle(null);
+    if (t.dataset.k) return waehle(t.dataset.k);
+    if (t.dataset.zoom) { S.stufe = +t.dataset.zoom; Z.zoom(S.stufe, S.sel ? Z.wo(S.sel) : null); return teilNeu(); }
+    if (t.dataset.sicht || t.dataset.plan) { const k = t.dataset.sicht || t.dataset.plan, art = t.dataset.sicht ? "sicht" : "plan"; const neu = S[art] === k ? null : k; waehle(null); S[art] = neu; if (neu) { Z.fokus([...bezug(neu)]); S.sel = neu; panelZeigen(); } return teilNeu(); }
+    if (t.dataset.ansicht) { S.ansicht = t.dataset.ansicht; Z.ansicht(S.ansicht); return teilNeu(); }
+    if (t.dataset.szen) { waehle(null, { kamera: false }); S.szen = +t.dataset.szen; S.schritt = 0; zeitAnwenden(); return teilNeu(); }
+    if (t.dataset.schritt) { waehle(null, { kamera: false }); S.schritt = +t.dataset.schritt; zeitAnwenden(); return teilNeu(); }
+    if (t.dataset.spiel !== undefined) { if (S.sel) waehle(null, { kamera: false }); S.spielt = !S.spielt; if (S.spielt && S.schritt < 0) S.schritt = 0; zeitAnwenden(); spielen(); return teilNeu(); }
   }
 
   async function start() {
     app = document.getElementById("app");
-    await A.laden();
-    zeichne();
+    try {
+      await A.laden(); seite();
+      Z.pick((id, lohn) => { if (lohn) return; waehle(id && id !== S.sel ? id : null, { kamera: false }); });
+      Z.aufbauen(app.querySelector("#zs-buehne"), ctx()); Z.ansicht(S.ansicht); teilNeu();
+    } catch (e) { console.error(e); app.innerHTML = `<p class="zs-fehler">Die Stadt konnte nicht geladen werden: ${esc(e.message)}</p>`; }
     app.addEventListener("click", klick);
-    app.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.matches("g[data-k],path[data-k]")) { e.preventDefault(); klick(e); } if (e.key === "Escape" && S.sel) { S.sel = null; zeichne(); } });
-    app.addEventListener("input", (e) => { if (e.target.matches("[data-regler]")) { S.schritt = +e.target.value; S.sel = null; S.spielt = false; spielen(); zeichne(); const r = app.querySelector("[data-regler]"); if (r) r.focus(); } });
+    app.addEventListener("input", (e) => { if (e.target.matches("[data-regler]")) { waehle(null, { kamera: false }); S.schritt = +e.target.value; zeitAnwenden(); teilNeu(); const r = app.querySelector("[data-regler]"); if (r) r.focus(); } });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && S.sel) waehle(null, { kamera: false }); });
   }
   start();
 })();
