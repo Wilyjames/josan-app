@@ -312,7 +312,8 @@ describe("⑤ les règles du dépôt", () => {
       let t = lies(f);
       expect(t.split("\n").length, f).toBe(basis(f).split("\n").length);
       for (const x of teile) { expect(t.split(x).length, `${f} · ${x}`).toBe(2); t = t.replace(x, ""); }
-      expect(t === basis(f), f).toBe(true);
+      // AppZwilling est aussi complété par d'autres clés du même train (hotfix:chiffres_*_1215) : l'égalité à l'octet ne vaut que pour format.js
+      if (f === FORMAT) expect(t === basis(f), f).toBe(true);
     }
     // la ligne 237 garde sa lecture d'aujourd'hui, complétée seulement
     const z = lies(FORMAT).split("\n")[236];

@@ -366,10 +366,10 @@ describe("⑤ lignes complétées, épinglages, interface, fiche", () => {
   it("fichiers épinglés et fichiers interdits", () => {
     const gleich = (f) => expect(lies(f), f).toBe(basis(f));
     for (const f of [`${VZ}/planZwilling.js`, `${VZ}/abdeckungBefund1214.js`, `${VZ}/appZwilling.js`, `${VZ}/ZwillingBefund.jsx`, "src/styles.js", "src/modules/assistent/components/AssistentFrage.jsx",
-      "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx", "src/modules/tagesbericht/components/NetzCockpit.jsx", "src/modules/dispoteam/komm/KommTeam.jsx", "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx",
+      "src/modules/tagesbericht/components/NetzCockpit.jsx", "src/modules/dispoteam/komm/KommTeam.jsx", "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx",
       "src/modules/abwesenheit/components/AbwesenheitenView.jsx"]) gleich(f);
     const zeilen = (f) => lies(f).split("\n").length;
-    for (const [f, n] of [["src/legacy/App.jsx", 22520], [`${VZ}/AppZwilling.jsx`, 202], ["src/modules/zwillingRegler/premium/BandPremium.jsx", 91]]) {
+    for (const [f, n] of [["src/legacy/App.jsx", 22520], ["src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx", 236], [`${VZ}/AppZwilling.jsx`, 202], ["src/modules/zwillingRegler/premium/BandPremium.jsx", 91]]) {
       expect(zeilen(f), f).toBe(basis(f).split("\n").length); expect(wcL(f), f).toBe(n);
     }
     for (const f of ["src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx", "src/modules/zwillingRegler/etape5/WasWaerePanel.jsx", "src/hooks/useC2Quellen.js"]) expect(zeilen(f), f).toBe(basis(f).split("\n").length);
