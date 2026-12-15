@@ -30,7 +30,7 @@ begin
     return;
   end if;
   execute $w$alter function public.netz_motor_schutz(text, integer, text) rename to schutz_urteil_kern_1214$w$;
-  execute $w$create function public.netz_motor_schutz(p_ablauf text, p_nr int, p_signal text)
+  execute $w$create or replace function public.netz_motor_schutz(p_ablauf text, p_nr int, p_signal text)
 returns text
 language plpgsql
 stable
@@ -54,7 +54,7 @@ begin
   perform set_config(v_k, v_stempel || chr(2) || coalesce(v_r, chr(3)), true);
   return v_r;
 end;
-$$$w$;
+$$;$w$;
   execute $w$revoke all on function public.netz_motor_schutz(text, integer, text) from public, anon, authenticated$w$;
   execute $w$grant execute on function public.netz_motor_schutz(text, integer, text) to service_role$w$;
 end
