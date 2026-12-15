@@ -19,5 +19,5 @@ fs.writeFileSync(path.join(aus, "index.html"), h);
 const reg = JSON.parse(r("element-motor.json"));
 for (const f of fs.readdirSync(path.join(D, "stadt")).filter((f) => /^motor-.*\.json$/.test(f))) Object.assign(reg.elemente, JSON.parse(r("stadt/" + f)).elemente || {});
 fs.writeFileSync(path.join(aus, "element-motor.json"), JSON.stringify(reg));
-for (const f of ["daten.json", "stadt.json"]) fs.copyFileSync(path.join(D, f), path.join(aus, f));
+for (const f of ["daten.json", "stadt.json", "zahlen-register.json"]) fs.copyFileSync(path.join(D, f), path.join(aus, f));
 console.log("ok", path.relative(D, aus), h.length, "Schichten:", schichten.join(", ") || "keine", "· Register:", Object.keys(reg.elemente).length);

@@ -23,6 +23,12 @@
   function info(id) { for (const sch of Z.SCHICHTEN) if (sch.info) { const r = sch.info(id, ctx()); if (r) return r; } return null; }
   const name = (id) => { const i = info(id); return (i && i.name) || id; };
 
+  // chiffres du registre 1215 branchés sur l'élément (info().register, ou registre élément → moteur « register »)
+  function goldZahlen(id, i, mo) {
+    const ids = [...new Set([...(i.register || []), ...(mo.register || [])])]; if (!ids.length) return "";
+    const z = ids.map((r) => A.goldwert(r)).filter(Boolean); if (!z.length) return "";
+    return `<div class="zw-gold"><span class="zw-label">Zahlen im Register 1215</span>${z.map((g) => `<div><code>${esc(g.id)}</code> <b class="${g.richtig ? "" : "zps-muted"}">${esc(g.anzeige)}</b><small>${esc(g.schirm)} · ${esc(g.periode || "")}</small></div>`).join("")}</div>`;
+  }
   function panel(id) {
     const i = info(id) || { name: id, art: "" }, mo = A.motor(id) || i.motor || {};
     const rel = [...bezug(id)].filter((x) => x !== id);
@@ -35,6 +41,7 @@
 ${i.zustand ? `<span class="zw-pille z-${esc(i.zustand)}">${esc(i.zustandText || i.zustand)}</span>` : ""}
 ${i.satz ? `<p class="zw-klein-h">${esc(i.satz)}</p>` : ""}
 <dl class="zw-fakten">${(i.fakten || []).map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl>
+${goldZahlen(id, i, mo)}
 ${i.schluessel ? `<p class="zw-klein-h">Schlüssel: <code>${esc(i.schluessel)}</code></p>` : ""}
 ${oeffnet}
 <div class="zw-motor"><span class="zw-label">Rechnet</span><code>${esc(mo.datei || i.datei || "—")}</code><span>${esc(mo.funktion || i.funktion || "")}</span></div>

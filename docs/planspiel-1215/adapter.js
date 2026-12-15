@@ -6,13 +6,13 @@
 //  Règle : ce module ne CALCULE aucun chiffre métier. Il ne fait que lire, trier et mettre en mots.
 // ============================================================
 window.PlanspielAdapter = (() => {
-  let D = null, R = null, ST = null;
+  let D = null, R = null, ST = null, ZR = null;
   const zahl = (x) => (x == null ? null : Number(x).toLocaleString("de-DE", { maximumFractionDigits: 1 }));
   const std = (x) => (x == null ? "nicht gemessen" : `${zahl(x)} Std.`);
 
   async function laden() {
-    const [d, r, st] = await Promise.all([fetch("daten.json").then((x) => x.json()), fetch("element-motor.json").then((x) => x.json()), fetch("stadt.json").then((x) => x.json()).catch(() => null)]);
-    D = d; R = r; ST = st; return true;
+    const [d, r, st, zr] = await Promise.all([fetch("daten.json").then((x) => x.json()), fetch("element-motor.json").then((x) => x.json()), fetch("stadt.json").then((x) => x.json()).catch(() => null), fetch("zahlen-register.json").then((x) => x.json()).catch(() => null)]);
+    D = d; R = r; ST = st; ZR = zr; return true;
   }
   const L = () => D.listen;
 
@@ -27,6 +27,9 @@ window.PlanspielAdapter = (() => {
     laden,
     welt: () => D.welt,
     stadt: () => ST,
+    // Registre des chiffres (reprise/z-1215, docs/zahlen/REGISTER-1215.json) : valeur d'or si « richtig », sinon « wird korrigiert (Korrektur n) ».
+    goldwert: (rid) => { const z = ZR && ZR.zeilen.find((x) => x.id === rid); if (!z) return null; const n = (z.wartet_auf && z.wartet_auf.korrektur) || (z.korrekturen || [])[0];
+      return { id: z.id, schirm: z.schirm, komponente: z.komponente, motor: z.motor, periode: z.periode, welt: z.welt, richtig: z.stand === "richtig", anzeige: z.stand === "richtig" ? z.gold.anzeige : `wird korrigiert (Korrektur ${n})` }; },
     std, zahl,
     korrektur: (n) => ({ n, stand: KORREKTUR[n], fertig: korrigiert(n), text: korrigiert(n) ? null : `wird korrigiert (Korrektur ${n})` }),
     motor: (id) => R.elemente[id] || null,
