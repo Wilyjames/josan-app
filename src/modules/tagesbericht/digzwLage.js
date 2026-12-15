@@ -1,7 +1,7 @@
 // Z1 · HOTFIX 4 (13.12.2026) — les Lagen (fonctions PURES) de chaque onglet du « Digitaler Zwilling » (clé zwilling:digzw_premium_1213).
 // Rendues par components/DigZwLage.jsx avec le langage commun zwillingRegler/premium/Lage.jsx. Banc : __tests__/hotfix-digzw-1213.test.jsx.
 // Ce qui n'est pas lu est « nicht gemessen » (wert null), jamais 0.
-import { tonVon } from "../zwillingRegler/premium/ton.js"; import { hfTexteAn } from "../../lib/hotfixTexte1214.js"; import { cockpitZiel } from "../zwillingRegler/premium/kachelKnopf1214.jsx";
+import { tonVon } from "../zwillingRegler/premium/ton.js"; import { hfTexteAn } from "../../lib/hotfixTexte1214.js"; import { cockpitZiel } from "../zwillingRegler/premium/kachelKnopf1214.jsx"; import { teamStunden } from "../../lib/hotfixZahlen1215.js";   /* Z 15.12 hotfix:zahlen_1215 : « Stunden » sans heure saisie → nicht gemessen (AUS : hier) */
 
 const zahl = (n) => (n === null || n === undefined ? null : Number(n).toLocaleString("de-DE"));
 const prozent = (q) => (q === null || q === undefined || Number.isNaN(Number(q)) ? null : `${Math.round(Number(q) * 100)} %`);
@@ -75,7 +75,7 @@ export function kalenderLage({ gesamt = null, personen = 0, periode = "" }, gest
       { key: "erfasst", label: "erfasste Tage", wert: g ? zahl(g.erfasst) : null, ton: g ? "info" : null },
       { key: "offen", label: "offene Tage", wert: zahl(offen), ton: tonVon(offen) },
       { key: "ohneZeit", label: "ohne Zeit", wert: g ? zahl(g.ohneZeit) : null, ton: g ? tonVon(g.ohneZeit) : null },
-      { key: "stunden", label: "Stunden", wert: g ? stunden(g.stunden) : null },
+      { key: "stunden", label: "Stunden", wert: g ? teamStunden(g, stunden) : null },
     ],
     haupt: offen && gesten.stand ? { label: "Offene Berichte ansehen", onClick: gesten.stand, anker: "digzw.haupt" }
       : gesten.heute ? { label: "Zu heute", onClick: gesten.heute, anker: "digzw.haupt" } : null,

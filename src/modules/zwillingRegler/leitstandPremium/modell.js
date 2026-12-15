@@ -5,7 +5,7 @@
 // ============================================================
 import { dayDate, isoDay } from "../../../lib/dates.js";
 import { bedingungenMessen, bedingungsEinsaetze } from "../stundenKette.js";
-import { wahrheitAn } from "../kettePremium/wahrheit.js";
+import { wahrheitAn } from "../kettePremium/wahrheit.js"; import { zahlenAn } from "../../../lib/hotfixZahlen1215.js";   /* Z 15.12 hotfix:zahlen_1215 */
 import { katalogProfileFuerRegel } from "../stand.js";
 import { ketteVoll, anteileAusHistorie, sollJeGliederVoll, profilSollAusGesamt } from "../leitstand/kette.js";
 import { ausnahmen, zustandKacheln, ausnahmenDeckel } from "../leitstand/ausnahmen.js";
@@ -47,7 +47,7 @@ export function heldSatz(r) {
   const letzte = gem.length ? gem[gem.length - 1] : null;
   if (wahrheitAn() && letzte && letzte.offen > 0) {
     const ende = typeof letzte.ist === "number" ? letzte.ist : Math.max(0, (letzte.wirksam || 0) - letzte.offen);
-    return { art: eng ? "engpass" : "offen", basis, luecke: k.luecke, eng, offen: letzte.offen, anteil: basis > 0 ? Math.max(0, Math.min(1, ende / basis)) : null };
+    return { art: eng ? "engpass" : "offen", basis, luecke: k.luecke, eng, offen: letzte.offen, anteil: basis > 0 ? Math.max(0, Math.min(1, ende / basis)) : null, ...(zahlenAn() && "engpassLuecke" in k ? { nachSoll: true, unterSoll: k.engpassLuecke } : {}) };   /* Z 15.12 hotfix:zahlen_1215 : le goulot choisi par le Soll se dit « unter seinem Soll » aussi quand des heures sont offen (AUS : « verliert die meisten Stunden », faux) */
   }
   return { art: eng ? "engpass" : "ok", basis, luecke: k.luecke, eng, anteil: basis > 0 && k.luecke != null ? Math.max(0, 1 - k.luecke / basis) : null, ...("engpassLuecke" in k ? { nachSoll: true, unterSoll: k.engpassLuecke } : {}) };   // Q1 #47 : clé AN seulement
 }

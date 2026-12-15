@@ -14,7 +14,7 @@
 //  au caractère près. Jetons --tbd-* seulement.
 // ============================================================
 import { hfTexteAn } from "../../../lib/hotfixTexte1214.js";
-import { funktionsName } from "../../../lib/funktionen.js";
+import { funktionsName } from "../../../lib/funktionen.js"; import { zahlenAn } from "../../../lib/hotfixZahlen1215.js";   /* Z 15.12 hotfix:zahlen_1215 : les heures gardent leur décimale (AUS : arrondi d'hier) */
 
 const H = "html[data-hf-texte-1214]";
 const K = `${H} [data-anker="zwilling.leitstand.kette-reste"]`;
@@ -117,7 +117,7 @@ const NF1 = new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 });
 /** Un nombre lisible : entier dès 10 (« 3.016 »), une décimale en dessous (« 4,2 »). */
 export const zahlKlar = (x) => (x == null || !Number.isFinite(+x) ? "—" : Math.abs(+x) >= 10 ? NF0.format(+x) : NF1.format(Math.round(+x * 10) / 10));
 /** Des heures de travail en toutes lettres : « 1 Stunde », « 3.016 Stunden ». */
-export const stundenKlar = (x) => (x == null || !Number.isFinite(+x) ? "—" : `${zahlKlar(x)} ${zahlKlar(x) === "1" ? "Stunde" : "Stunden"}`);
+export const stundenKlar = (x) => { if (x == null || !Number.isFinite(+x)) return "—"; const z = zahlenAn() ? NF1.format(Math.round(+x * 10) / 10) : zahlKlar(x); return `${z} ${z === "1" ? "Stunde" : "Stunden"}`; };   /* Z 15.12 hotfix:zahlen_1215 : AN, « 107,2 Stunden » comme la Kette (pas « 107 ») */
 /** Une durée dans l'unité de sa ligne, en toutes lettres et arrondie : « 74 Tage », « 1 Tag », « 5,3 Stunden ». */
 export function dauerKlar(h, einheit) {
   if (h == null || !Number.isFinite(+h)) return "—";
