@@ -72,12 +72,12 @@
   ];
   // Phasen (inventar/7-ebenen-phasen.md C1–C7) : Ort auf dem Boulevard, Stand an | teil | nein
   const PHASEN = [
-    { id: "n1128", d: "28.11.", t: "Netz-Konzept V1", s: "Fünf Bausteine, Register der Signale, Routing, Motor 0–3, Steuerung, Zwilling.", stand: "an", ort: ["l", 38], k: "ablaufNetz.js" },
-    { id: "q3011", d: "30.11.", t: "Entscheidungen Q-A … Q-R", s: "Stufen 2/3 geöffnet, Modelle mit Ketten verschmolzen, wer sieht was (Q-V).", stand: "an", ort: ["l", 32] },
-    { id: "n1201", d: "01.12.", t: "Netz Etappen 4–8", s: "Motor, Stufen, Leitstand, Steuerung, Testmodus, Echtbetrieb, Verlauf.", stand: "an", ort: ["l", 26], k: "netz:motor_1201 · netz:leitstand_1201 · netz:steuerung_1201" },
-    { id: "n1202", d: "02.12.", t: "Netz im Echtbetrieb", s: "Stufe 3 für alle Abläufe, Lohn auf Stufe 1, Cockpit, Schutz-Klassen.", stand: "an", ort: ["l", 20], k: "netz:echt_alles_1202 · netz:schutz_erweitert_1202" },
-    { id: "n1203", d: "03.12.", t: "Lernen, Rejeu, Messung", s: "Das Netz lernt, Rejeu eines Reglers, Messung der Schritte, Was wäre wenn.", stand: "an", ort: ["l", 14], k: "zwilling:lernen_1203 · zwilling:messung_1203 · zwilling:was_waere_1203" },
-    { id: "n1204", d: "04.12.", t: "Lose T/G/S/P", s: "Katalog 1204, Fusion mit den Ketten, Eskalation, Signale einmal, Verteilung, Starter am Server.", stand: "an", ort: ["l", 8], k: "zwilling:eskalation_1204 · netz:antrag_art_1204 · netz:regel_server_1204" },
+    { id: "n1128", d: "28.11.", t: "Netz-Konzept V1", s: "Fünf Bausteine, Register der Signale, Routing, Motor 0–3, Steuerung, Zwilling.", stand: "an", ort: ["l", 32], k: "ablaufNetz.js" },
+    { id: "q3011", d: "30.11.", t: "Entscheidungen Q-A … Q-R", s: "Stufen 2/3 geöffnet, Modelle mit Ketten verschmolzen, wer sieht was (Q-V).", stand: "an", ort: ["l", 27] },
+    { id: "n1201", d: "01.12.", t: "Netz Etappen 4–8", s: "Motor, Stufen, Leitstand, Steuerung, Testmodus, Echtbetrieb, Verlauf.", stand: "an", ort: ["l", 22], k: "netz:motor_1201 · netz:leitstand_1201 · netz:steuerung_1201" },
+    { id: "n1202", d: "02.12.", t: "Netz im Echtbetrieb", s: "Stufe 3 für alle Abläufe, Lohn auf Stufe 1, Cockpit, Schutz-Klassen.", stand: "an", ort: ["l", 17], k: "netz:echt_alles_1202 · netz:schutz_erweitert_1202" },
+    { id: "n1203", d: "03.12.", t: "Lernen, Rejeu, Messung", s: "Das Netz lernt, Rejeu eines Reglers, Messung der Schritte, Was wäre wenn.", stand: "an", ort: ["l", 12], k: "zwilling:lernen_1203 · zwilling:messung_1203 · zwilling:was_waere_1203" },
+    { id: "n1204", d: "04.12.", t: "Lose T/G/S/P", s: "Katalog 1204, Fusion mit den Ketten, Eskalation, Signale einmal, Verteilung, Starter am Server.", stand: "an", ort: ["l", 7], k: "zwilling:eskalation_1204 · netz:antrag_art_1204 · netz:regel_server_1204" },
     { id: "n0508", d: "05.–08.12.", t: "Mein Zwilling, Profile", s: "Mein digitaler Zwilling, Empfang je Profil, Teile, Verteilung, Ende-Fakten.", stand: "an", ort: ["l", 2], k: "zwilling:mein_zwilling_1205 · netz:profil_empfang_1206 · netz:ende_fakten_1208" },
     { id: "k1213", d: "13.12.", t: "Konzept Zwilling + Auftrag Z1", s: "Das Konzept in 17 Kapiteln und die acht Umsetzungsschritte.", stand: "teil", ort: ["r", 2], k: "zwilling:katalog_verteilung_1213 …" },
     { id: "audit", d: "13.12.", t: "Audits A und B", s: "Audit A: 25 gemacht, 130 teilweise, 48 fehlen (217 Punkte). Audit B: 57 / 87 / 31 (180 Punkte).", stand: "teil", ort: ["r", 65] },
@@ -90,7 +90,7 @@
     { id: "p1214", d: "14.12.", t: "Konzept-Reste, Autopilot", s: "Kette im Leitstand, Wirkung vor dem Speichern, LV-Wächter, Autopilot je Bereich (nie Lohn).", stand: "teil", ort: ["f", 69], k: "zwilling:autopilot_1214 · concept:impakt_vor_speichern_1214" },
     { id: "k1215", d: "15.12.", t: "15 Korrekturen", s: "Die 15 Korrekturen des 15.12.: 6 korrigiert, die anderen teilweise, in Arbeit oder offen.", stand: "teil", ort: ["f", 62], k: "hotfix:*_1215" },
     { id: "planspiel", d: "15.12.", t: "Planspiel", s: "Diese Stadt: Planspiel 0/A/B/C/D, Schalter concept:planspiel_1215.", stand: "teil", ort: ["f", 9.5], k: "concept:planspiel_1215" },
-    { id: "spaeter", d: "später", t: "Am Horizont: noch nicht gebaut", s: "Ein Simulator für alles, eine Hand, eine Verteiltabelle, Wirkung eines Handgriffs gemessen, Optimieren: im Konzept, nicht programmiert.", stand: "nein", ort: ["h", 78] },
+    { id: "spaeter", d: "später", t: "Am Horizont: noch nicht gebaut", s: "Ein Simulator für alles, eine Hand, eine Verteiltabelle, Wirkung eines Handgriffs gemessen, Optimieren: im Konzept, nicht programmiert.", stand: "nein", ort: ["h", 44] },
   ];
   const SCHRITT_BEZUG = { 1: ["kat", "rk.hebel"], 2: ["zw.tuerme"], 3: ["g1", "g2", "g3", "g4", "g5", "g6", "g7"], 4: ["prof.chefin", "prof.einsatzleiter", "prof.verwaltung"], 5: [], 6: ["rk.beobachter"], 7: ["sicht.regler"], 8: [] };
   const KORR_TEXT = {
@@ -266,8 +266,8 @@
     // Boden des Viertels
     G.add(Z.boden(-1.5, 42.9, 107, 14.6, "#141B24"));
     const fpZeilen = [...N.gruppe.entries()].map(([g, ids]) => { const f = ids.every((x) => LOHN_ABL.has(x)) ? "z-nm" : farbeGruppe(A, g); return `<span style="color:${istHex(f)}">●</span> ${esc(g)} · ${ids.length}`; });
-    add(G, lab(`Josan-Netz<br><span style="font-size:.6em;letter-spacing:.03em;text-transform:none;color:#AEB8C6;font-weight:600">17 Funktionen · ${N.abl.size} Abläufe · ${[...N.abl.values()].reduce((s2, a) => s2 + a.a.schritte.length, 0)} Schritte<br>${N.sig.size} Signale · ${DR.length} Weichen · ${N.start.length} Starter<br><span style="color:#7CC0FF">● ${N.ev.length} Ereignisse (Kap. 13) schweben darüber</span></span>`, -3.6, 9.5, 44, { k: "netz", lod: 1, cls: "gross" }), null);
-    add(G, lab(`<b>Linien nach Glied / Bedingung</b><br><span style="font-weight:500;font-size:.86em;line-height:1.35;display:inline-grid;grid-template-columns:auto auto;column-gap:.9em;text-align:left">${fpZeilen.map((z) => `<span>${z}</span>`).join("")}</span><br><span style="font-size:.78em;color:#FFB547">Vorschlag, von der Inhaberin zu bestätigen</span>`, -4.2, 0.3, 52.6, { k: "netz.fahrplan", lod: 3, cls: "t" }), null);
+    add(G, lab(`Josan-Netz<br><span style="font-size:.6em;letter-spacing:.03em;text-transform:none;color:#AEB8C6;font-weight:600">17 Funktionen · ${N.abl.size} Abläufe · ${[...N.abl.values()].reduce((s2, a) => s2 + a.a.schritte.length, 0)} Schritte<br>${N.sig.size} Signale · ${DR.length} Weichen · ${N.start.length} Starter<br><span style="color:#7CC0FF">● ${N.ev.length} Ereignisse (Kap. 13) schweben darüber</span></span>`, -8, 5.6, 48.5, { k: "netz", lod: 1, cls: "gross" }), null);
+    add(G, lab(`<b>Linien nach Glied / Bedingung</b><br><span style="font-weight:500;font-size:.86em;line-height:1.35;display:inline-grid;grid-template-columns:auto auto;column-gap:.9em;text-align:left">${fpZeilen.map((z) => `<span>${z}</span>`).join("")}</span><br><span style="font-size:.78em;color:#FFB547">Vorschlag, von der Inhaberin zu bestätigen</span>`, -4.6, 0.3, 55.2, { k: "netz.fahrplan", lod: 3, cls: "t" }), null);
 
     // --- Bahnhöfe (Funktionen) ---
     let li = 0;
@@ -325,7 +325,7 @@
     }
 
     // --- Stellwerk (West) : Signale ohne Funktion, Lohn-Signale, 8 Starter auf ihren Spuren ---
-    add(G, lab(zeile("Starter des Servers", "8 Hebel · 4 Signale ohne Funktion · 4 Lohn"), 3.0, 0.2, 41.9, { k: "start.1", lod: 3, cls: "t" }), null);
+    add(G, lab(zeile("Starter des Servers", "8 Hebel · 4 Signale ohne Funktion · 4 Lohn"), 5.6, 0.2, 42.4, { k: "start.1", lod: 4, cls: "t" }), null);
     N.start.forEach((s) => {
       const x = starterX(s), z = N.spurZ.get(s.ablauf) ?? 50, beendet = s.wirkung === "beendet";
       const g = new (T().Group)();
@@ -493,7 +493,7 @@
     const lampIm = new (T().InstancedMesh)(new (T().SphereGeometry)(0.13, 8, 6), Z.mat("#FFF1D0", { leucht: "#FFE3A3", leuchtStaerke: 1.6 }), orte.length);
     const m4 = new (T().Matrix4)(); orte.forEach(([x, z], i) => { const ox = x < 0 ? -1.0 : x > 100 ? 1.0 : 0, oz = z < 0 ? -1.0 : z > 66 ? 1.0 : 0; m4.makeTranslation(x + ox, 0.8, z + oz); mastIm.setMatrixAt(i, m4); m4.makeTranslation(x + ox, 1.65, z + oz); lampIm.setMatrixAt(i, m4); });
     bg.add(mastIm, lampIm); add(G, bg, "boulevard");
-    add(G, lab("Boulevard der Phasen ↑", -13, 0.3, 44.5, { k: "boulevard", lod: 2, cls: "gross" }), null);
+    add(G, lab("Boulevard der Phasen ↑", -13, 0.3, 35.8, { k: "boulevard", lod: 2, cls: "gross" }), null);
 
     // Phasen-Bornen
     PHASEN.forEach((p, i) => {
@@ -505,8 +505,8 @@
         g.add(Z.kugel(x, 1.95, z, 0.2, farbe, { leuchtStaerke: p.stand === "an" ? 1.6 : 1.0 })); }
       add(G, g, id);
       const ly = p.ort[0] === "r" ? 2.6 : p.ort[0] === "l" ? 1.2 : p.ort[0] === "h" ? 0.4 : (i % 2 ? 4.4 : 2.5);
-      const lx = p.ort[0] === "l" ? x - 7 : x, lz = p.ort[0] === "h" ? z - 2.6 : z;
-      add(G, lab(zeile(`${esc(p.d)} ${p.ort[0] === "l" ? umbruch(p.t, 34) : "<br>" + umbruch(p.t, 18)}`, p.stand === "an" ? "gebaut" : p.stand === "teil" ? "teilweise" : "nicht programmiert"), lx, ly, lz, { k: id, lod: 2, cls: p.stand === "nein" ? "grau" : p.stand === "teil" ? "warn" : "t" }), null);
+      const lx = p.ort[0] === "l" ? x - 7 : p.ort[0] === "r" ? x + 3.8 : x, lz = p.ort[0] === "h" ? z - 2.6 : z;
+      add(G, lab(zeile(`${esc(p.d)} ${p.ort[0] === "l" ? umbruch(p.t, 34) : "<br>" + umbruch(p.t, 18)}`, p.stand === "an" ? "gebaut" : p.stand === "teil" ? "teilweise" : "nicht programmiert"), lx, ly, lz, { k: id, lod: p.ort[0] === "h" ? 3 : 2, cls: p.stand === "nein" ? "grau" : p.stand === "teil" ? "warn" : "t" }), null);
     });
     // 8 Umsetzungsschritte (rechte Seite)
     const schritte = (A.stadt() && A.stadt().konzept.schritte) || [];
@@ -547,7 +547,8 @@
       const balken = box(2.9, 0.3, 0.3, "#8C97A5", { metall: 0.5 }); balken.position.set(x, 3.05, z); balken.rotation.y = i % 2 ? Math.PI / 4 : -Math.PI / 4; g.add(balken);
       g.add(schloss(x, 3.55, z, 1.1));
       add(G, g, id);
-      add(G, lab(zeile(`Schutz ${i + 1}`, umbruch(schutz[i], 22)), x + (x < 50 ? -2.5 : 2.5), 6.4, z + (z < 30 ? -2 : 2), { k: id, lod: 3, cls: "pill" }), null);
+      const nord = z < 30;
+      add(G, lab(zeile(`Schutz ${i + 1}`, umbruch(schutz[i], 22)), x + (x < 50 ? -4 : 4), nord ? 0.3 : 6.4, z + (nord ? -3.5 : 2), { k: id, lod: nord ? 4 : 3, cls: "pill" }), null);
     });
   }
 

@@ -313,14 +313,6 @@
    "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
    "rollen": "Geschäftsführung, Administrator"
   },
-  "zeit.lernen": {
-   "datei": "src/modules/zwillingRegler/leitstand/lernen.js",
-   "funktion": "lernenMonat · prognoseKorrigiert (FAKTOR_MIN 0,5 · FAKTOR_MAX 1,5 · LERNEN_WOCHEN 4)",
-   "schirm": "Zwilling-Steuerung › Glieder › Fünfte Schleife · lernt jeden Monat",
-   "route": "/zwilling_regler",
-   "komponente": "src/modules/zwillingRegler/leitstand/ReglerF2b.jsx#GliederVoll",
-   "rollen": "Geschäftsführung, Administrator"
-  },
   "uw.kopie": {
    "datei": "src/modules/zwillingRegler/leitstand/simulator.js",
    "funktion": "simKopie · simulierenGemeinsam · simulierenQ6 (q6/simAbsicht.js#gemeinsamerSimulator)",

@@ -103,6 +103,16 @@
   ];
   W.forEach((w, i) => { w.id = `ww.${i + 1}`; });
 
+  // >>> AUTO — généré depuis inventar/inventar.json par le banc (wechsel-kandidaten.json) : interactions entre deux
+  // couches que les autres couches ne relient pas. [inventaire, groupe, von, [nach], was, Auslöser, status, Zeichen, Quelle]
+  const AUTO = [];
+  // <<< AUTO
+  const zeichenAus = (z) => (/Blitz/i.test(z) ? "blitz" : /Karte/i.test(z) ? "karte" : /Hand/i.test(z) ? "hand" : /Zug|Wagen/i.test(z) ? "zug" : /steigt|Signal|Turm/i.test(z) ? "signal" : /gold|Licht|Stunde/i.test(z) ? "stunde" : "linie");
+  AUTO.forEach(([inv, gruppe, von, nach, was, ausl, st, z, q]) => {
+    const kurz = String(was).replace(/\s+/g, " ").slice(0, 34) + (String(was).length > 34 ? " …" : "");
+    W.push({ id: `ww.${1000 + +inv.slice(2)}`, auto: true, inv, gruppe, name: kurz, von: [von], nach: nach.map((x) => [x]), art: zeichenAus(z || ""), code: st !== "P", grau: st === "G", was, ausl, datei: q, funktion: q });
+  });
+
   const ZEICHEN = { stunde: "goldenes Licht = Stunden", zug: "Zug = ein Vorgang", signal: "Licht steigt zum Turm = ein Signal", blitz: "blauer Blitz = eine Störung", karte: "fliegende Karte = Entscheidung an ein Profil", hand: "goldene Hand = der Zwilling handelt selbst", linie: "Bogen = Abhängigkeit" };
 
   // ---- Auflösung der Enden (zur Laufzeit) ----
@@ -154,7 +164,24 @@
     bauen(ctx) {
       aufloesen(ctx);
       const kopf = Z.wo("zw.tuerme") ? Z.wo("zw.tuerme").clone().setY((Z.wo("zw.tuerme").y || 0) + 12) : null;
+      // AUTO : toutes les courbes en deux LineSegments (pleines colorées / gestrichelt grises) ; le clic passe par l'étiquette
+      const voll = [], vollF = [], punkt = [];
+      const FARB = { blitz: "z-blau", signal: "z-blau", karte: "zw-gold", hand: "zw-gold", stunde: "zw-gold", zug: "#C9D2DE", linie: "#9FB3CC" };
+      for (const w of AKTIV.values()) if (w.auto) {
+        const a = P(w.vonId), pz = Z.wo(w.id); if (!a || !pz) continue;
+        const c = Z.farbe(FARB[w.art]);
+        w.nachIds.forEach((nid) => { const b = P(nid); if (!b) return; const m = a.clone().add(b).multiplyScalar(0.5); m.y = Math.max(a.y, b.y) + hoehe(a, b);
+          const k = new (T().QuadraticBezierCurve3)(a, m, b), pts = k.getPoints(14);
+          for (let i = 1; i < pts.length; i += 1) { const ziel = w.code && !w.grau ? voll : punkt; ziel.push(pts[i - 1], pts[i]); if (ziel === voll) vollF.push(c, c); } });
+        const o = new (T().Object3D)(); o.position.copy(pz);
+        o.add(Z.label(Z.esc(w.name), 0, 0.4, 0, { k: w.id, lod: 5, cls: w.code && !w.grau ? "klein" : "klein grau" }));
+        Z.kennung(o, w.id); Z.ebene(o, "abh"); ctx.gruppe.add(o);
+      }
+      if (voll.length) { const geo = new (T().BufferGeometry)().setFromPoints(voll); const col = []; vollF.forEach((c) => col.push(c.r, c.g, c.b)); geo.setAttribute("color", new (T().Float32BufferAttribute)(col, 3));
+        const l = new (T().LineSegments)(geo, new (T().LineBasicMaterial)({ vertexColors: true, transparent: true, opacity: 0.75 })); ctx.gruppe.add(Z.ebene(l, "abh")); }
+      if (punkt.length) { const l = new (T().LineSegments)(new (T().BufferGeometry)().setFromPoints(punkt), Z.linienMat(Z.farbe("z-nm"), { gestrichelt: true, deckkraft: 0.7 })); l.computeLineDistances(); ctx.gruppe.add(Z.ebene(l, "abh")); }
       for (const w of AKTIV.values()) {
+        if (w.auto) continue;
         const g = new (T().Group)(); const a = P(w.vonId); if (!a) continue;
         const grau = !w.code;
         w.nachIds.forEach((nid, k) => {
@@ -200,9 +227,9 @@
       const ziele = (w.nachIds || []).map(nm).join(", ") || "—";
       return {
         name: w.name, art: "Wechselwirkung zwischen Vierteln", gruppe: "Wechselwirkungen",
-        zustand: w.code ? "ok" : "nm", zustandText: w.code ? "im Code" : "im Konzept, noch nicht programmiert",
+        zustand: w.code && !w.grau ? "ok" : "nm", zustandText: w.grau ? "grau: Lohn oder nicht gemessen" : w.code ? "im Code" : "im Konzept, noch nicht programmiert", lohn: false,
         satz: `${nm(w.vonId)} → ${w.was} → ${ziele}, ${w.ausl}.`,
-        fakten: [["Von", nm(w.vonId) + viertel(w.vonId)], ["Nach", (w.nachIds || []).map((x) => nm(x) + viertel(x)).join(" · ") || "—"], ["Auslöser", w.ausl], ["Zeichen", w.code ? ZEICHEN[w.art] : "gestrichelt = im Konzept, noch nicht programmiert"], ["Inventar", w.inv]],
+        fakten: [...(w.gruppe ? [["Gruppe", w.gruppe]] : []), ["Von", nm(w.vonId) + viertel(w.vonId)], ["Nach", (w.nachIds || []).map((x) => nm(x) + viertel(x)).join(" · ") || "—"], ["Auslöser", w.ausl], ["Zeichen", w.code ? ZEICHEN[w.art] : "gestrichelt = im Konzept, noch nicht programmiert"], ["Inventar", w.inv]],
         datei: w.datei, funktion: w.funktion, register: [],
       };
     },

@@ -25,13 +25,13 @@
   // Rückblick et 28 jours sont dilatés, l'historique et la Vorschau comprimés (la Vorschau en logarithme jusqu'à 365 jours).
   const W_ENDE = 52.14;
   function X(w) {
-    if (w <= -4) return 2 + (Math.max(-12, w) + 12) * 1.75;
-    if (w <= 0) return 16 + (w + 4) * 6;
-    if (w <= 1) return 40 + w * 8;
-    if (w <= 5) return 48 + (w - 1) * 6;
-    return 72 + 26 * Math.log(1 + Math.min(W_ENDE, w) - 5) / Math.log(1 + W_ENDE - 5);
+    if (w <= -4) return 2 + (Math.max(-12, w) + 12) * 1.5;
+    if (w <= 0) return 14 + (w + 4) * 11;
+    if (w <= 1) return 58 + w * 10;
+    if (w <= 5) return 68 + (w - 1) * 5;
+    return 88 + 11 * Math.log(1 + Math.min(W_ENDE, w) - 5) / Math.log(1 + W_ENDE - 5);
   }
-  const YB = 16.9, ZB = -4.8;                 // le faisceau de l'Zeitband
+  const YB = 16.5, ZB = -7.0;                 // le faisceau de l'Zeitband
   const WOCHEN = [
     { id: "kw47", kw: "KW 47", w: -4, von: "16.11.", bis: "22.11.", art: "rb" },
     { id: "kw48", kw: "KW 48", w: -3, von: "23.11.", bis: "29.11.", art: "rb" },
@@ -69,7 +69,7 @@
     projekt: { y: 9.1, r: 2.7, grad: 96, tempo: 0.045, datei: "src/modules/zwillingRegler/leitstand/kette.js", funktion: "verlusteJeGlied (Kette je Baustelle) · projekte/sollLvGruppen1212.js#LV_GRUPPEN", zoom: 2 },
     unternehmen: { y: 12.1, r: 3.3, grad: 150, tempo: 0.018, datei: "src/modules/zwillingRegler/stundenKette.js", funktion: "ketteSumme (Gesamt-Soll der Kette)", zoom: 1 },
   };
-  const TURM = { x: 113.2, z: -1.6 };
+  const TURM = { x: 116.4, z: -3.2 };
 
   // Die 7 bestehenden Simulatoren (Inventar 6 : P6, Z10, K2, FG2, N4, N5, Z23) — Anschluss = Verbindung zum gemeinsamen Simulator
   const SIM = [
@@ -102,8 +102,9 @@
       fakten: [["Modus", "„training“ — annehmbar: nein"], ["Daten", "Beispieldaten (erfunden), Baustellen A–C"], ["Dazu", "Übung mit der Vorwoche (Fragen zur geschlossenen Woche)"]],
       beruehrt: ["bs.A", "bs.B", "bs.C", "g1", "g2", "g3", "g4", "g5", "luecke", "zeit.vorwoche"] },
   ];
-  const SX = 110.4, SZ0 = 11.5, SDZ = 6.4;     // Probebahnhof : stations à x 110.4, z 11.5 … 49.9
-  const HUB = { x: 110.6, z: 4.6 };
+  const SX = 115.4, SZ0 = 9.6, SDZ = 5.2;      // Probebahnhof : stations à x 115.4, z 9.6 … 40.8
+  const GX = 112.4;                            // voie d'essai
+  const HUB = { x: 115.6, z: 3.6 };
   const BAND = { ja: ["ok", "mit dem gemeinsamen Simulator verbunden"], teil: ["zb", "teilweise verbunden, rechnet noch selbst"], iso: ["nm", "isoliert, eigener Rechner"] };
 
   // ---------- helpers ----------
@@ -112,8 +113,10 @@
   const farbe = (c) => Z.farbe(c);
   const M = (c, o = {}) => Z.mat(typeof c === "string" ? farbe(c) : c, o);
   function box(w, h, d, c, o = {}) { return new (T().Mesh)(new (T().BoxGeometry)(w, h, d), M(c, o)); }
-  function linie(pts, c, o = {}) { const l = new (T().Line)(new (T().BufferGeometry)().setFromPoints(pts), Z.linienMat(farbe(c), o)); if (o.gestrichelt) l.computeLineDistances(); return l; }
-  function kanten(geo, c, o = {}) { const l = new (T().LineSegments)(new (T().EdgesGeometry)(geo), Z.linienMat(farbe(c), o)); if (o.gestrichelt) l.computeLineDistances(); return l; }
+  function lmat(c, o = {}) { const col = typeof c === "string" ? farbe(c) : c; const m = o.gestrichelt ? new (T().LineDashedMaterial)({ color: col, transparent: true, opacity: o.deckkraft ?? 0.95, dashSize: o.strich ?? 0.6, gapSize: o.luecke ?? 0.45 }) : new (T().LineBasicMaterial)({ color: col, transparent: true, opacity: o.deckkraft ?? 0.95 }); m.userData.basis = m.opacity; return m; }
+  function bogen(a, b, o = {}) { const mid = a.clone().add(b).multiplyScalar(0.5); mid.y = Math.max(a.y, b.y) + (o.hoehe ?? a.distanceTo(b) * 0.3); const k = new (T().QuadraticBezierCurve3)(a, mid, b); const l = new (T().Line)(new (T().BufferGeometry)().setFromPoints(k.getPoints(40)), lmat(o.farbe || "zw-gold", o)); if (o.gestrichelt) l.computeLineDistances(); return l; }
+  function linie(pts, c, o = {}) { const l = new (T().Line)(new (T().BufferGeometry)().setFromPoints(pts), lmat(c, o)); if (o.gestrichelt) l.computeLineDistances(); return l; }
+  function kanten(geo, c, o = {}) { const l = new (T().LineSegments)(new (T().EdgesGeometry)(geo), lmat(c, o)); if (o.gestrichelt) l.computeLineDistances(); return l; }
   const L = (gr, html, x, y, z, o) => { const l = Z.label(html, x, y, z, o); gr.add(l); return l; };
   const gold = (rid) => (A && A.goldwert ? A.goldwert(rid) : null);
   const periode = (rid) => { const g = gold(rid); return g ? g.periode : "nicht gelesen"; };
@@ -124,26 +127,26 @@
 
   // ---------- 1er passage : les points d'ancrage (dans le plan 2D : x ≤ 105, z ≥ −6) ----------
   function plaetze(ctx) {
+    const ZA = -5.8;   // ancres dans le plan 2D (z ≥ −6) ; le ruban 3D flotte à z −7
     A = ctx.A;
-    P("zeit.band", 50, YB, ZB);
-    P("zeit.historie", X(-8), YB, ZB);
-    P("zeit.rueckblick", X(-2), YB + 1.6, ZB);
-    WOCHEN.forEach((w) => P(`zeit.${w.id}`, (X(w.w) + X(w.w + 1)) / 2, YB + 0.8, ZB));
-    P("zeit.jetzt", X(0.033), YB + 2.2, ZB + 0.4);
-    P("zeit.frische", X(0.033) + 2.4, YB + 3.4, ZB + 0.5);
-    P("zeit.28", X(3), YB + 1.6, ZB);
-    P("zeit.vorschau", X(20), YB, ZB);
-    P("zeit.monat", X(MONATSENDE[1]), YB + 1.4, ZB);
-    P("zeit.regler", X(0.5), YB - 0.6, ZB + 1.0);
-    ZEITRAEUME.forEach(([k], i) => P(`zeit.${k}`, X(-0.5 + i), YB - 0.6, ZB + 1.0));
-    FENSTER.forEach((f, i) => P(`zeit.f.${f.id}`, X(f.w0), YB + 4.2 + i * 0.62, ZB - 1.2));
+    P("zeit.band", 50, YB, ZA);
+    P("zeit.historie", X(-8), YB, ZA);
+    P("zeit.rueckblick", X(-2), YB + 1.6, ZA);
+    WOCHEN.forEach((w) => P(`zeit.${w.id}`, (X(w.w) + X(w.w + 1)) / 2, YB + 0.8, ZA));
+    P("zeit.jetzt", X(0.033), YB + 2.2, ZA);
+    P("zeit.frische", X(0.033) + 2.4, YB + 3.4, ZA);
+    P("zeit.28", X(3), YB + 1.6, ZA);
+    P("zeit.vorschau", X(20), YB, ZA);
+    P("zeit.monat", X(MONATSENDE[1]), YB + 1.4, ZA);
+    P("zeit.regler", X(0.5), YB - 0.6, ZA);
+    ZEITRAEUME.forEach(([k], i) => P(`zeit.${k}`, X(-0.5 + i), YB - 0.6, ZA));
+    FENSTER.forEach((f, i) => P(`zeit.f.${f.id}`, X(f.w0), YB + 4.2 + i * 0.62, ZA));
     ["kw47", "kw48", "kw49", "kw50"].forEach((k, i) => P(`zeit.geist.${k}`, 17 + i * 20, 0.8, 22.9));
     // Takt-Turm (Ostrand) : ancres sur le bord du plan
-    ["schicht", "profil", "projekt", "unternehmen"].forEach((k, i) => P(`zeit.v.${k}`, 105, TAKT[k].y, -5.6 + i * 1.1));
-    P("zeit.lernen", 105, 15.2, -1.2);
-    P("uw.kopie", 105, 1.5, HUB.z);
-    P("uw.geste", 105, 1, 1.4);
-    SIM.forEach((s, i) => P(`uw.${s.n}`, 105, 1.2, SZ0 + i * SDZ));
+    ["schicht", "profil", "projekt", "unternehmen"].forEach((k, i) => P(`zeit.v.${k}`, 104, TAKT[k].y, -5.6 + i * 1.1));
+    P("uw.kopie", 104, 1.5, HUB.z);
+    P("uw.geste", 104, 1, 0.9);
+    SIM.forEach((s, i) => P(`uw.${s.n}`, 104, 1.2, SZ0 + i * SDZ));
   }
 
   // ---------- 2e passage : construction ----------
@@ -182,7 +185,7 @@
       } else if (wk.art === "jetzt") {
         gr.add(seg(x0, x1, "zw-gold", { leucht: farbe("zw-gold"), leuchtStaerke: 0.9 }));
         const w = box(x1 - x0 - 0.6, 1.15, 1.05, "zw-gold", { leucht: farbe("zw-gold"), leuchtStaerke: 0.55, metall: 0.5, rau: 0.35 }); w.position.set((x0 + x1) / 2, YB + 0.8, ZB); gr.add(w);
-        L(G, `<b>${wk.kw}</b>`, (x0 + x1) / 2 + 1.4, YB + 0.8, ZB + 0.6, { k: id, lod: 3, cls: "t" });
+        L(G, `<b>${wk.kw} · diese Woche</b>`, (x0 + x1) / 2 + 1.2, YB + 0.8, ZB + 0.6, { k: id, lod: 2, cls: "t" });
       } else {
         const op = [0.5, 0.42, 0.34, 0.27][wk.w - 1];
         gr.add(seg(x0, x1, "zw-gold", { deckkraft: op, leucht: farbe("zw-gold"), leuchtStaerke: 0.6 }));
@@ -198,7 +201,6 @@
     L(G, "<b>Rückblick · 4 Wochen</b><br><span class=\"klein\">nachgespielt · Geisterzüge auf der Kette</span>", X(-2), YB + 2.35, ZB, { k: "zeit.rueckblick", lod: 2, cls: "t" });
     klammer(X(1) + 0.2, X(5) - 0.2, YB + 1.55, "zw-gold", "zeit.28", { deckkraft: 0.7 });
     L(G, "<b>Nächste 28 Tage</b><br><span class=\"klein\">Vorausblick · geschätzt</span>", X(3), YB + 2.35, ZB, { k: "zeit.28", lod: 2, cls: "t" });
-    L(G, `<b>Diese Woche</b><br><span class="klein">${esc(A.welt().kw)} · ${esc(A.welt().von)}–${esc(A.welt().bis)}</span>`, X(0.5), YB + 3.2, ZB - 0.2, { k: "zeit.kw51", lod: 2, cls: "t" });
 
     // Vorschau bis 365 Tage : faisceau qui s'efface, une coche par semaine, les mois
     const vor = new (T().Group)();
@@ -209,7 +211,7 @@
     const ende = box(0.14, 1.6, 1.3, "zw-gold", { deckkraft: 0.6, leucht: farbe("zw-gold"), leuchtStaerke: 0.8 }); ende.position.set(X(W_ENDE), YB + 0.6, ZB); vor.add(ende);
     mk(vor, "zeit.vorschau");
     [["Feb", 7], ["Apr", 15.4], ["Jul", 28.4], ["Okt", 41.6]].forEach(([m, w]) => L(G, m, X(w), YB + 1.15, ZB + 0.3, { k: "zeit.vorschau", lod: 5, cls: "klein" }));
-    L(G, "<b>Vorschau bis 365 Tage</b><br><span class=\"klein\">Nachweise · TÜV · Führerschein · Material, die ablaufen</span>", X(24), YB + 2.35, ZB, { k: "zeit.vorschau", lod: 2, cls: "t" });
+    L(G, "<b>Vorschau bis 365 Tage</b><br><span class=\"klein\">Nachweise · TÜV · Führerschein</span>", X(20), YB + 2.35, ZB, { k: "zeit.vorschau", lod: 2, cls: "t" });
     L(G, "365 Tage", X(W_ENDE), YB + 1.75, ZB + 0.3, { k: "zeit.vorschau", lod: 4, cls: "zahl" });
 
     // Monatsabschluss : arches grises (Lohn-Monat, sans lien) avec cadenas
@@ -219,7 +221,7 @@
       g.add(schloss(x, YB + 1.25, ZB + 0.05, 0.85));
       mk(g, "zeit.monat", { lohn: true });
     });
-    L(G, "<b>Monatsabschluss</b><br><span class=\"lohn\">Lohn · grau, ohne Link</span>", X(MONATSENDE[1]), YB + 3.15, ZB + 0.2, { k: "zeit.monat", lod: 3, cls: "lohn", lohn: true });
+    L(G, "Monatsabschluss · <span class=\"lohn\">Lohn, ohne Link</span>", X(MONATSENDE[1]), YB - 1.0, ZB + 0.5, { k: "zeit.monat", lod: 3, cls: "lohn", lohn: true });
 
     // Jetzt : colonne de lumière dorée qui pulse
     const xj = X(0.033), jetzt = new (T().Group)();
@@ -247,9 +249,10 @@
     const knopf = box(0.9, 0.42, 0.5, "zw-gold", { leucht: farbe("zw-gold"), leuchtStaerke: 0.9, metall: 0.5 }); knopf.position.set(X(0.5), ry + 0.1, rz); mk(knopf, "zeit.woche");
     ZEITRAEUME.forEach(([k, t], i) => {
       const x = X(-0.5 + i); const n = Z.kugel(x, ry, rz, 0.17, i === 1 ? "zw-gold" : "#C9D2DE", { leuchtStaerke: 0.9 }); mk(n, `zeit.${k}`);
-      L(G, t, x, ry - 0.55, rz + 0.25, { k: `zeit.${k}`, lod: 3, cls: i === 1 ? "t" : "klein" });
+      if (i !== 1) L(G, t, x, ry - 0.55, rz + 0.25, { k: `zeit.${k}`, lod: 4, cls: "klein" });
     });
 
+    L(G, "Zeitregler des Leitstands", X(0.5), ry - 0.6, rz + 0.25, { k: "zeit.regler", lod: 3, cls: "t" });
     // Zeitfenster : sur quel intervalle chaque chiffre du registre est calculé
     FENSTER.forEach((f, i) => {
       const y = YB + 4.2 + i * 0.62, z = ZB - 1.2, g = new (T().Group)();
@@ -261,7 +264,7 @@
     L(G, "<b>Zeitfenster der Zahlen</b>", X(-12) + 1, YB + 4.2 + FENSTER.length * 0.62 + 0.5, ZB - 1.2, { k: "zeit.band", lod: 3, cls: "t" });
 
     mk(band, "zeit.band");
-    L(G, "Die Zeit", X(-12) + 1.5, YB + 3.4, ZB, { cls: "gross", lod: 1 });
+    L(G, "Die Zeit", X(3), YB + 4.6, ZB - 0.6, { cls: "gross", lod: 1 });
   }
 
   // cadenas : garde-fou
@@ -283,7 +286,7 @@
       const id = `zeit.geist.${k}`, g = new (T().Group)(), wagen = [];
       const mat = M("#DDE6F2", { deckkraft: 0.26 + i * 0.05, leucht: "#AFC3DD", leuchtStaerke: 0.7 });
       for (let j = 0; j < 3; j += 1) {
-        const w = new (T().Mesh)(wagenGeo, mat); const e = new (T().LineSegments)(kantenGeo, Z.linienMat(farbe("#E6EEF8"), { deckkraft: 0.55 + i * 0.08 })); w.add(e); g.add(w); wagen.push(w);
+        const w = new (T().Mesh)(wagenGeo, mat); const e = new (T().LineSegments)(kantenGeo, lmat("#E6EEF8", { deckkraft: 0.55 + i * 0.08 })); w.add(e); g.add(w); wagen.push(w);
       }
       const start = 0.04 + i * 0.235;
       const setz = (t) => wagen.forEach((w, j) => { const u = (((start + t * 0.012) - (j * 1.15) / len) % 1 + 1) % 1; const p = kurve.getPointAt(u), q = kurve.getPointAt(Math.min(0.999, u + 0.003)); w.position.set(p.x, p.y + 0.05 * Math.sin(t * 2 + i), p.z); w.lookAt(q.x, p.y, q.z); });
@@ -310,32 +313,16 @@
       mk(g, id);
       L(G, `<b>${esc(sp.t)} · ${esc(sp.takt)}</b><br><span class="grau">Totzeit ${esc(sp.warte)}</span>`, x - d.r - 2.6, d.y + 0.2, z + 0.6, { k: id, lod: 3, cls: "t" });
     });
-    // la cinquième boucle : lente, dorée ; cadran du facteur 0,5–1,5 ; carte « neuer Gesamt-Soll · Vorschlag »
-    const g = new (T().Group)(), yl = 15.2, rl = 4.0;
-    const ring = new (T().Mesh)(new (T().TorusGeometry)(rl, 0.1, 8, 72), M("zw-gold", { leucht: farbe("zw-gold"), leuchtStaerke: 0.7, metall: 0.6, rau: 0.3 })); ring.rotation.x = Math.PI / 2; ring.position.set(x, yl, z); g.add(ring);
-    const licht = Z.kugel(x + rl, yl, z, 0.22, "zw-gold", { leuchtStaerke: 2.6 }); g.add(licht);
-    if (!Z.ruhig()) Z.tick((dt, t) => { const a = t * 0.008 * Math.PI * 2; licht.position.set(x + Math.cos(a) * rl, yl, z + Math.sin(a) * rl); });
-    // cadran : demi-cercle 0,5 → 1,5 ; aiguille grise (Übungswelt : zu wenig Verlauf, nicht gelesen)
-    const dial = new (T().Group)(); dial.position.set(x, yl + 1.25, z + 0.3); dial.rotation.x = -0.35;
-    dial.add(new (T().Mesh)(new (T().RingGeometry)(0.7, 0.95, 32, 1, 0, Math.PI), M("#2A3340", { deckkraft: 0.9 })));
-    dial.add(new (T().Mesh)(new (T().RingGeometry)(0.95, 1.02, 32, 1, 0, Math.PI), M("zw-gold", { leucht: farbe("zw-gold"), leuchtStaerke: 0.8 })));
-    [0, 0.5, 1].forEach((f) => { const a = Math.PI * f, t = box(0.04, 0.26, 0.02, "zw-gold"); t.position.set(Math.cos(a) * 0.82, Math.sin(a) * 0.82, 0.02); t.rotation.z = a - Math.PI / 2; dial.add(t); });
-    const nadel = box(0.05, 0.78, 0.03, "z-nm", { deckkraft: 0.8 }); nadel.position.set(0, 0.39, 0.04); dial.add(nadel);
-    g.add(dial);
-    const karte = box(1.3, 0.05, 0.9, "#FFF4D6", { leucht: "#FFE6A8", leuchtStaerke: 0.6 }); karte.position.set(x - rl - 0.4, yl + 0.4, z + 1.2); karte.rotation.set(-0.9, 0.2, 0.1); g.add(karte);
-    g.add(schloss(x - rl + 0.35, yl + 0.55, z + 1.3, 0.75));
-    mk(g, "zeit.lernen");
-    L(G, `<b>Fünfte Schleife · lernt jeden Monat</b><br><span class="klein">Faktor ${C.fMin}–${C.fMax} · <span class="grau">nicht gelesen</span></span>`, x + 0.4, yl + 2.6, z + 0.3, { k: "zeit.lernen", lod: 2, cls: "t" });
-    L(G, "neuer Gesamt-Soll · nur Vorschlag", x - rl - 0.6, yl - 0.35, z + 1.4, { k: "zeit.lernen", lod: 4, cls: "warn" });
+    // la cinquième boucle (lernt jeden Monat) est dessinée par la couche Kern (rk.lernen) : ici seulement bezug().
   }
 
   // ===== Der Probebahnhof „Und wenn?“ (Ostrand) =====
   const STATION = (s) => ({ x: SX, z: SZ0 + (s.n - 1) * SDZ });
   function probebahnhof() {
     // voie d'essai, du simulateur commun jusqu'au dernier atelier
-    const gleis = Z.gleis([[107.7, HUB.z + 0.6], [107.7, SZ0 + 6 * SDZ + 2.4]], { farbe: "#C9D2DE" }); G.add(gleis);
-    G.add(Z.boden(106.6, 2.2, 6.4, 51.6, "#151B23"));
-    L(G, "Und wenn?", SX - 1.2, 9.2, 30, { cls: "gross", lod: 1 });
+    const gleis = Z.gleis([[GX, HUB.z + 0.6], [GX, SZ0 + 6 * SDZ + 2.4]], { farbe: "#C9D2DE" }); G.add(gleis);
+    G.add(Z.boden(111.2, 0.6, 7.6, SZ0 + 6 * SDZ + 3.6, "#151B23"));
+    L(G, "Und wenn?", SX + 0.4, 8.4, 19, { cls: "gross", lod: 1 });
     // le simulateur commun (Anschluss 4) : coupole de verre ; couronne pointillée = « eine Kopie der Minute », pas programmée
     const a4 = anschluss4(), hub = new (T().Group)();
     const kuppel = new (T().Mesh)(new (T().SphereGeometry)(1.7, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2), M("#BDEBFF", { deckkraft: 0.28, leucht: "#7FB8D8", leuchtStaerke: 0.35, metall: 0.2, rau: 0.15 })); kuppel.position.set(HUB.x, 0.1, HUB.z); hub.add(kuppel);
@@ -346,10 +333,10 @@
     mk(hub, "uw.kopie");
     L(G, `<b>Ein Simulator · Anschluss 4</b><br><span class="${a4 === "an" ? "ok" : "grau"}">${a4 === "an" ? "eine Kopie" : "gleiche Kopie: noch nicht programmiert"}</span>`, HUB.x - 0.6, 3.4, HUB.z, { k: "uw.kopie", lod: 2, cls: "t" });
     // la geste « Und wenn? » sur chaque bande de module : panneau au départ de la voie
-    const geste = new (T().Group)(); geste.add(Z.mast(107.7 - 1.0, 1.3, 1.6, "#8A94A3"));
-    const tafel = box(0.9, 0.5, 0.08, "zw-gold", { leucht: farbe("zw-gold"), leuchtStaerke: 0.7 }); tafel.position.set(107.7 - 1.0, 1.75, 1.3); geste.add(tafel);
+    const geste = new (T().Group)(); geste.add(Z.mast(GX - 1.0, 1.3, 1.6, "#8A94A3"));
+    const tafel = box(0.9, 0.5, 0.08, "zw-gold", { leucht: farbe("zw-gold"), leuchtStaerke: 0.7 }); tafel.position.set(GX - 1.0, 1.75, 1.3); geste.add(tafel);
     mk(geste, "uw.geste");
-    L(G, "Geste „Und wenn?“", 107.7 - 1.6, 2.5, 1.3, { k: "uw.geste", lod: 4, cls: "klein" });
+    L(G, "Geste „Und wenn?“", GX - 1.0, 2.5, 1.3, { k: "uw.geste", lod: 4, cls: "klein" });
 
     SIM.forEach((s) => {
       const { x, z } = STATION(s), id = `uw.${s.n}`, gr = new (T().Group)();
@@ -364,7 +351,7 @@
       gr.add(Z.mast(x + 1.65, z - 1.05, 2.4, "#8A94A3")); gr.add(Z.kugel(x + 1.65, 2.5, z - 1.05, 0.2, `z-${zst}`, { leuchtStaerke: zst === "nm" ? 0.5 : 1.8 }));
       mk(gr, id);
       // liaison au simulateur commun : pleine si verbunden, pointillée sinon (Anschluss 4)
-      const arc = Z.bogen(Z.V(x - 0.4, 2.0, z), Z.V(HUB.x, 1.9, HUB.z), { farbe: s.band === "ja" ? "zw-gold" : s.band === "teil" ? "z-zb" : "z-nm", gestrichelt: s.band !== "ja", hoehe: 1.2 + s.n * 0.35, deckkraft: s.band === "ja" ? 0.75 : 0.85 });
+      const arc = bogen(Z.V(x - 0.4, 2.0, z), Z.V(HUB.x, 1.9, HUB.z), { farbe: s.band === "ja" ? "zw-gold" : s.band === "teil" ? "z-zb" : "z-nm", gestrichelt: s.band !== "ja", hoehe: 1.2 + s.n * 0.35, deckkraft: s.band === "ja" ? 0.75 : 0.85 });
       mk(arc, id);
       L(G, `<b>${s.n} · ${esc(s.kurz)}</b>`, x - 0.2, 3.25, z, { k: id, lod: 2, cls: "t" });
       L(G, esc(BAND[s.band][1]), x - 0.2, 2.65, z + 0.2, { k: id, lod: 4, cls: zst === "ok" ? "ok" : zst === "zb" ? "warn" : "grau" });
@@ -382,8 +369,8 @@
       ziele.forEach(([k, p]) => {
         const cy = Math.max(1.2, p.y) + 1.8;
         const geist = new (T().Mesh)(kGeo, fill); geist.position.set(p.x, cy, p.z); g.add(geist);
-        const rahmen = new (T().LineSegments)(kEdge, Z.linienMat(farbe("#FFF4D6"), { gestrichelt: true, deckkraft: 0.95, strich: 0.35, luecke: 0.25 })); rahmen.computeLineDistances(); rahmen.position.copy(geist.position); g.add(rahmen);
-        g.add(Z.bogen(Z.V(x - 0.4, 2.2, z), Z.V(p.x, cy + 1.2, p.z), { farbe: "#FFF4D6", gestrichelt: true, deckkraft: 0.55, hoehe: 3 }));
+        const rahmen = new (T().LineSegments)(kEdge, lmat("#FFF4D6", { gestrichelt: true, deckkraft: 0.95, strich: 0.35, luecke: 0.25 })); rahmen.computeLineDistances(); rahmen.position.copy(geist.position); g.add(rahmen);
+        g.add(bogen(Z.V(x - 0.4, 2.2, z), Z.V(p.x, cy + 1.2, p.z), { farbe: "#FFF4D6", gestrichelt: true, deckkraft: 0.55, hoehe: 3 }));
       });
       Z.kennung(g, id); G.add(g);
       const l1 = Z.label(`<b>Geisterstadt · ${esc(s.kurz)}</b><br><span class="klein">${ziele.length} Elemente berührt · nichts wird neu gerechnet</span>`, x - 1.0, 4.6, z, { k: id, lod: 2, cls: "t pill" });
@@ -391,12 +378,19 @@
       GEIST.set(id, { g, labels });
     });
   }
+  // position réelle d'un objet 3D (le ruban est à z −7, l'ancre du plan à −5,8)
+  function OBJPOS(id) { const l = Z.OBJ.get(id); if (!l || !l.length) return Z.wo(id); const bb = new (T().Box3)().setFromObject(l[0]); return bb.isEmpty() ? Z.wo(id) : bb.getCenter(new (T().Vector3)()); }
   function geistSetzen(sel) {
     for (const [id, v] of GEIST) { const an = id === sel; v.g.visible = an; v.labels.forEach((l) => { l.visible = an; }); }
   }
   function syncHook() {
     const sync = () => setTimeout(() => geistSetzen(S && /^uw\.\d$/.test(S.sel || "") ? S.sel : null), 0);
-    document.addEventListener("click", sync, true);
+    document.addEventListener("click", (e) => {
+      const chip = e.target && e.target.closest && e.target.closest(".zw-chip[data-k]");
+      sync();
+      // un objet du ciel, ouvert depuis une puce : la caméra vise le point du sol derrière lui, pour qu'il soit au centre
+      if (chip) setTimeout(() => { const id = S && S.sel; if (!id || !IDS.has(id)) return; const p = OBJPOS(id); if (p && p.y > 8 && S.modus === "3d") Z.zoom(Math.max(3, S.stufe || 3), Z.V(p.x, 0, p.z - p.y * 1.04)); }, 0);
+    }, true);
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" || e.key === "Enter" || e.key === " ") sync(); }, true);
     Z.tick(() => { const w = S && /^uw\.\d$/.test(S.sel || "") ? S.sel : null; for (const [id, v] of GEIST) if (v.g.visible !== (id === w)) { geistSetzen(w); break; } });
   }
@@ -442,7 +436,6 @@
       const satzV = { schicht: `Die schnellste Schleife regelt eine Schicht Stunde um Stunde (Totzeit: ${sp.warte}): Ersatz, Nachfassen, Fahrzeug, Fahrgemeinschaft.`, profil: `Jedes Profil regelt sein Glied oder seine Bedingung Tag für Tag (Totzeit: ${sp.warte}) — „Mein Regelkreis“ mit seinen Aktionen.`, projekt: `Jede Baustelle wird Woche für Woche geregelt (Totzeit: ${sp.warte}): ihre Kette, ihre LV-Hülle, der Nachweis zur rechten Zeit.`, unternehmen: `Das Unternehmen regelt den Gesamt-Soll Monat für Monat (Totzeit: ${sp.warte}); weil die Glieder 6 und 7 nicht gemessen werden, ist dieser Takt noch nicht berechenbar.` }[m[1]];
       return { name: `${sp.t} · ${sp.takt}`, art: "Geschwindigkeit der Regelung", gruppe: "Vier Geschwindigkeiten", zustand: "zb", zustandText: "teilweise", satz: satzV, fakten: [["Takt", sp.takt], ["Totzeit", `${sp.warte} · nicht gemessen`], ["Hebel", sp.hebel], ["Zoom-Stufe", String(d.zoom)]], datei: d.datei, funktion: d.funktion };
     }
-    if (id === "zeit.lernen") return { name: "Fünfte Schleife · lernt jeden Monat", art: "langsame Lernschleife", gruppe: "Vier Geschwindigkeiten", zustand: "zb", zustandText: "nur Vorschlag", satz: `Einmal im Monat vergleicht der Zwilling seine Prognosen mit dem Ist der letzten ${C.lernWochen} Wochen, berechnet je Glied einen Korrekturfaktor zwischen ${C.fMin} und ${C.fMax} und schlägt einen neuen Gesamt-Soll vor — angewendet wird nie allein, sondern nur nach dem Ja der Leitung.`, fakten: [["Vergleich", `Prognose gegen Ist · ${C.lernWochen} Wochen`], ["Korrekturfaktor", `${C.fMin} bis ${C.fMax} (ab 2 Wochen)`], ["Neuer Gesamt-Soll", "Vorschlag · Ja der Leitung"], ["Übungswelt", "zu wenig Verlauf · nicht gelesen"]], schluessel: "zwilling:leitstand_voll_1213", datei: "src/modules/zwillingRegler/leitstand/lernen.js", funktion: "lernenMonat · prognoseKorrigiert (FAKTOR_MIN 0,5 · FAKTOR_MAX 1,5)" };
     if (id === "uw.kopie") { const a4 = anschluss4(); return { name: "Ein Simulator · Anschluss 4", art: "gemeinsamer Simulator", gruppe: "Und wenn?", zustand: a4 === "an" ? "ok" : "zb", zustandText: a4 === "an" ? "programmiert" : "teilweise", satz: "Der gemeinsame Simulator rechnet Ausfälle, Fahrgemeinschaft und neue Baustellen auf einer Kopie des Plans; dass alle sieben Simulatoren auf derselben Kopie der Minute rechnen, ist Konzept und noch nicht programmiert (gestrichelte Krone).", fakten: [["Verbunden", `${SIM.filter((s) => s.band === "ja").length} von 7`], ["Teilweise", `${SIM.filter((s) => s.band === "teil").length} von 7`], ["Isoliert", `${SIM.filter((s) => s.band === "iso").length} von 7`], ["Anschluss 4 (Konzept)", a4 === "an" ? "programmiert" : "nicht programmiert"], ["Nie", "kein Machbarkeits-Motor · keine Frage „Auftrag annehmen?“"]], schluessel: "zwilling:q6_konzept_1213", datei: "src/modules/zwillingRegler/leitstand/simulator.js", funktion: "simKopie · simulierenGemeinsam · simulierenQ6 (q6/simAbsicht.js#gemeinsamerSimulator)" }; }
     if (id === "uw.geste") return { name: "Geste „Und wenn?“", art: "Geste auf jedem Modul-Band", gruppe: "Und wenn?", zustand: "ok", zustandText: "programmiert", satz: "Auf dem Zwilling-Band jedes Moduls öffnet „Und wenn?“ den passenden Simulator direkt im Modul — gerechnet wird dort, die Stadt zeigt nur, was er berührt.", fakten: [["Wo", "Zwilling-Band · Was wäre wenn?"], ["Je Ansicht", "wasWaereJeAnsicht.js"]], schluessel: "zwilling:was_waere_ueberall_1213", datei: "src/modules/zwillingRegler/etape5/WasWaerePanel.jsx", funktion: "WasWaerePanel · wasWaereRechnen" };
     if ((m = /^uw\.(\d)$/.exec(id))) {
@@ -472,19 +465,19 @@
     const SICHT = {
       "sicht.leitstand": ["zeit.regler", "zeit.vorwoche", "zeit.woche", "zeit.naechste", "zeit.frische", "zeit.jetzt", "zeit.f.lage", "zeit.f.montag"],
       "sicht.mein": ["zeit.v.profil", "zeit.f.team"],
-      "sicht.regler": ["uw.kopie", ...SIM.map((s) => `uw.${s.n}`), "zeit.lernen", "zeit.rueckblick", "zeit.f.kette", "zeit.f.abl"],
-      "plan.stunde": ["zeit.band", "zeit.jetzt", "zeit.kw51", ...RB_IDS, ...GEIST_IDS, "zeit.v.schicht", "zeit.v.unternehmen", "zeit.lernen"],
+      "sicht.regler": ["uw.kopie", ...SIM.map((s) => `uw.${s.n}`), "rk.lernen", "zeit.rueckblick", "zeit.f.kette", "zeit.f.abl"],
+      "plan.stunde": ["zeit.band", "zeit.jetzt", "zeit.kw51", ...RB_IDS, ...GEIST_IDS, "zeit.v.schicht", "zeit.v.unternehmen", "rk.lernen"],
       "plan.organisation": ["zeit.v.profil", "zeit.v.projekt", "uw.6"],
       "plan.dinge": ["zeit.vorschau", "zeit.28", "uw.4"],
-      "rk.lernen": ["zeit.lernen", "zeit.v.unternehmen"],
+      "rk.lernen": ["zeit.v.unternehmen", "zeit.rueckblick", "zeit.historie"],
       "org.sim": ["uw.kopie", ...SIM.map((s) => `uw.${s.n}`)],
-      "rk.ziel": ["zeit.lernen", "zeit.historie"],
+      "rk.ziel": ["rk.lernen", "zeit.historie"],
       "bed.gleis": ["zeit.28"],
     };
     if (SICHT[id]) return SICHT[id];
     if (id === "zeit.band") return ["zeit.historie", "zeit.rueckblick", "zeit.kw51", "zeit.jetzt", "zeit.28", "zeit.vorschau", "zeit.monat", "zeit.regler", "zeit.frische"];
     if (id === "zeit.historie") return ["zeit.band", "rk.ziel", "zeit.rueckblick", "zeit.f.wirkung", "zeit.f.machbarkeit"];
-    if (id === "zeit.rueckblick") return [...RB_IDS, ...GEIST_IDS, "uw.5", "zeit.vorwoche", "zeit.f.abl", "zeit.lernen"];
+    if (id === "zeit.rueckblick") return [...RB_IDS, ...GEIST_IDS, "uw.5", "zeit.vorwoche", "zeit.f.abl", "rk.lernen"];
     if (RB_IDS.includes(id)) { const k = id.slice(5); return ["zeit.rueckblick", `zeit.geist.${k}`, "uw.5", ...(k === "kw50" ? ["zeit.vorwoche", "zeit.f.lage", "uw.7"] : []), ...KETTE]; }
     if (id === "zeit.kw51") return ["zeit.jetzt", "zeit.woche", "zeit.frische", "zeit.f.montag", "zeit.f.team", ...KETTE];
     if (VOR_IDS.includes(id)) return ["zeit.28", "bed.gleis", "zeit.naechste", ...(id === "zeit.kw52" ? ["zeit.f.voraus", "uw.2"] : []), ...(id === "zeit.kw53" ? ["zeit.f.ruhezeit", "zeit.monat"] : []), "g2", "g3"];
@@ -501,8 +494,7 @@
       voraus: ["zeit.kw52", "zeit.28", "uw.2", "bed.unterkunft", "bed.material", "bed.kraftstoff"], machbarkeit: ["bed.unterkunft", "bed.material", "prof.unterkunft", "prof.material", "zeit.historie"], ruhezeit: ["zeit.kw53", "bed.person_regel", "g2", "prof.einsatzleiter"],
     }[m[1]] || []);
     if ((m = /^zeit\.geist\.(kw\d+)$/.exec(id))) return [`zeit.${m[1]}`, "zeit.rueckblick", "uw.5", ...KETTE];
-    if ((m = /^zeit\.v\.([a-z]+)$/.exec(id))) return ({ schicht: ["zeit.v.profil", "uw.3", "kette.abwesenheit", "g3", "bs.A", "bs.B", "bs.C"], profil: ["zeit.v.schicht", "zeit.v.projekt", "sicht.mein", ...Object.keys((A.stadt() && A.stadt().profile) || {}).map((p) => `prof.${p}`)], projekt: ["zeit.v.profil", "zeit.v.unternehmen", "bs.A", "bs.B", "bs.C", "lv"], unternehmen: ["zeit.v.projekt", "zeit.lernen", "rk.ziel", "prof.chefin", "zeit.monat", "g7"] }[m[1]] || []);
-    if (id === "zeit.lernen") return ["rk.lernen", "rk.ziel", "prof.chefin", "zeit.v.unternehmen", "zeit.rueckblick", "zeit.28", "g1", "g2", "g3"];
+    if ((m = /^zeit\.v\.([a-z]+)$/.exec(id))) return ({ schicht: ["zeit.v.profil", "uw.3", "kette.abwesenheit", "g3", "bs.A", "bs.B", "bs.C"], profil: ["zeit.v.schicht", "zeit.v.projekt", "sicht.mein", ...Object.keys((A.stadt() && A.stadt().profile) || {}).map((p) => `prof.${p}`)], projekt: ["zeit.v.profil", "zeit.v.unternehmen", "bs.A", "bs.B", "bs.C", "lv"], unternehmen: ["zeit.v.projekt", "rk.lernen", "rk.ziel", "prof.chefin", "zeit.monat", "g7"] }[m[1]] || []);
     if (id === "uw.kopie") return [...SIM.map((s) => `uw.${s.n}`), "org.sim", "uw.geste", "zw.tuerme"];
     if (id === "uw.geste") return ["uw.kopie", "uw.1", "uw.6", ...SIM[0].module, ...SIM[5].module, ...SIM[3].module];
     if ((m = /^uw\.(\d)$/.exec(id))) { const s = SIM[+m[1] - 1]; return s ? ["uw.kopie", "org.sim", ...s.beruehrt, ...(s.module || [])] : []; }
@@ -522,7 +514,7 @@
     { t: "KW 49", text: "Dritte Woche (30.11.–06.12.): Ende November schließt die Lohnbuchhaltung den Monat — grau, ohne Link.", licht: [...RB("kw49"), "zeit.monat"], effekte: [{ art: "stunden", von: "zeit.kw49", nach: "g1" }] },
     { t: "KW 50", text: "Vierte Woche (07.–13.12.) = die Vorwoche des Zeitreglers: Übung mit der Vorwoche und „Woche nachspielen“ lesen genau diese Woche.", licht: [...RB("kw50"), "zeit.vorwoche", "zeit.regler", "uw.7"], effekte: [{ art: "stunden", von: "zeit.kw50", nach: "g1" }] },
     { t: "Vergleich", text: "„Einstellung testen“ legt den alten und den neuen Wert einer Stellschraube nebeneinander: vier Geisterzüge, Fall für Fall. Übernommen wird nur nach einem Ja.", licht: ["uw.5", "uw.kopie", "zeit.rueckblick", ...GEIST_IDS, ...RB_IDS, "g3", "g5"], effekte: [{ art: "signal", von: "uw.5" }] },
-    { t: "Monat", text: "Die fünfte Schleife vergleicht einmal im Monat Prognose und Ist, korrigiert je Glied mit einem Faktor zwischen 0,5 und 1,5 und schlägt einen neuen Gesamt-Soll vor — die Leitung entscheidet.", licht: ["zeit.lernen", "rk.lernen", "rk.ziel", "prof.chefin", "zeit.v.unternehmen", "zeit.rueckblick"], effekte: [{ art: "karte", von: "zeit.lernen", nach: "prof.chefin" }] },
+    { t: "Monat", text: "Die fünfte Schleife vergleicht einmal im Monat Prognose und Ist, korrigiert je Glied mit einem Faktor zwischen 0,5 und 1,5 und schlägt einen neuen Gesamt-Soll vor — die Leitung entscheidet.", licht: ["rk.lernen", "rk.ziel", "prof.chefin", "zeit.v.unternehmen", "zeit.rueckblick"], effekte: [{ art: "karte", von: "rk.lernen", nach: "prof.chefin" }] },
   ] });
 
   Z.schicht({ name: "zeit", plaetze, bauen, bezug, info });

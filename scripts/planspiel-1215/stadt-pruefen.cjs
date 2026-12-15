@@ -102,14 +102,14 @@ async function sammeln(page) {
     document.querySelectorAll(".zs-lab.lohn[data-k]").forEach((l) => lohnIds.add(l.dataset.k));
     const R = {};
     for (const id of ids) {
-      let info = null, von = null; const bez = new Set();
+      let info = null, von = null; const bez = new Set(), fremd = new Set();
       for (const s of Z.SCHICHTEN) {
         if (!info && s.info) { try { const r = s.info(id, ctx); if (r) { info = r; von = s.name; } } catch (e) { /* */ } }
-        if (s.bezug) { try { (s.bezug(id, ctx) || []).forEach((x) => bez.add(x)); } catch (e) { /* */ } }
+        if (s.bezug) { try { (s.bezug(id, ctx) || []).forEach((x) => { bez.add(x); if (s.name !== "wechsel") fremd.add(x); }); } catch (e) { /* */ } }
       }
       const i = info || {};
       const text = [i.name, i.art, i.gruppe, i.satz, i.zustandText, i.schluessel, i.datei, i.funktion, ...(i.fakten || []).flat(), labK[id] || ""].filter(Boolean).join(" | ");
-      R[id] = { schicht: von, name: i.name || null, satz: i.satz || null, text, bezug: [...bez].filter((x) => x !== id), klick: Z.OBJ.has(id) || !!labK[id], lohn: lohnIds.has(id) || !!i.lohn, register: i.register || [], zustand: i.zustand || null };
+      R[id] = { schicht: von, name: i.name || null, satz: i.satz || null, text, bezug: [...bez].filter((x) => x !== id), fremd: [...fremd].filter((x) => x !== id), klick: Z.OBJ.has(id) || !!labK[id], lohn: lohnIds.has(id) || !!i.lohn, register: i.register || [], zustand: i.zustand || null };
     }
     const lauf = (Z.SZENARIEN || []).map((s) => ({ id: s.id, titel: s.titel, schritte: s.schritte.map((x) => ({ t: x.t, text: x.text, licht: x.licht || [], effekte: x.effekte || [] })) }));
     const wechsel = (Z.WECHSEL || []).map((w) => ({ id: w.id, inv: w.inv, name: w.name, status: w.status, bei: w.bei || null, fehlt: w.fehlt || null, von: w.vonId, nach: w.nachIds }));
@@ -171,6 +171,7 @@ async function sammeln(page) {
     if (!wie) { for (const [k, v] of Object.entries(TABELLE)) if (e.name.includes(k)) { const da = v.filter((x) => R[x]); if (da.length) { wie = "table"; ids = da; break; } } }
     if (!wie) { const c = codes(e.name).flatMap((k) => letzte.get(k.toLowerCase()) || []); const asc = (e.name.match(/^([A-Z]{1,3}\d+[a-z]?) · /) || [])[1];
       if (asc) IDS.filter((id) => id.toLowerCase() === `as.${asc.toLowerCase()}` || norm(R[id].name).startsWith(asc.toLowerCase() + " ")).forEach((id) => c.push(id));
+      if (!c.length) codes(e.name).filter((k) => k.length >= 6 && k.includes("_")).forEach((k) => TXT.filter((x) => x.t.includes(k)).slice(0, 6).forEach((x) => c.push(x.id)));
       if (c.length) { wie = "code"; ids = [...new Set(c)]; } }
     if (!wie) { const t = textTreffer(e.name); if (t.length) { wie = "texte"; ids = t; } }
     EL.set(e.id, { e, wie, ids });
@@ -191,6 +192,20 @@ async function sammeln(page) {
     const fam = [...new Set([...w.von, ...w.nach].map((x) => FAMILIE_SCHICHT[((EL.get(x) || {}).e || {}).familie] || "?"))];
     WW.push({ w, wie, V, N, schicht: fam.length > 1 ? "wechsel" : fam[0], fehltEnde: [...w.von, ...w.nach].filter((x) => !(EL.get(x) || {}).wie) });
   }
+  // candidats pour la couche wechsel : interactions entre deux couches, que les AUTRES couches ne relient pas
+  const stark = (eid) => { const x = EL.get(eid); return x && x.wie && x.wie !== "texte" ? x.ids.filter((i) => R[i] && R[i].schicht !== "wechsel") : x && x.wie === "texte" ? x.ids.filter((i) => R[i] && R[i].schicht === FAMILIE_SCHICHT[x.e.familie]).slice(0, 1) : []; };
+  const fremdBez = (a, b) => (R[a] && R[a].fremd.includes(b)) || (R[b] && R[b].fremd.includes(a));
+  const KAND = [];
+  for (const x of WW) {
+    if (x.w.draht) continue;
+    const V = x.w.von.flatMap(stark), N = x.w.nach.flatMap(stark); if (!V.length || !N.length) continue;
+    const v = V[0], n = [...new Set(N.filter((b) => schichtVon(b) !== schichtVon(v)))].slice(0, 3); if (!n.length) continue;
+    if (n.every((b) => fremdBez(v, b))) continue;
+    let imLauf = false; for (const s of lauf) for (const st of s.schritte) { const l = new Set([...st.licht, ...st.effekte.flatMap((f) => [f.von, f.nach])]); if (l.has(v) && n.some((b) => l.has(b))) imLauf = true; }
+    if (imLauf) continue;
+    KAND.push({ i: x.w.id, g: x.w.gruppe, von: v, nach: n, was: x.w.was, aus: x.w.ausloeser, st: x.w.status, z: x.w.zeichnung, q: x.w.quelle });
+  }
+  fs.writeFileSync(path.join(AUS, "wechsel-kandidaten.json"), JSON.stringify(KAND, null, 1));
   const SZ = INV.szenarien.map((s) => { const w = woerter(s.name.replace(/^Propagation \d+ — /, "")); const st = w.map(stamm); const need = Math.max(1, Math.ceil(st.length * 0.6));
     const t = lauf.find((x) => { const h = norm(x.titel + " " + x.schritte.map((y) => y.text).join(" ")); return st.filter((k) => h.includes(k)).length >= need; }); return { s, ok: !!t, wo: t ? t.titel : null }; });
   const EB = INV.ebenen.map((x) => ({ x, ok: textTreffer(x.name).length > 0 || (x.id === "EB-01" && daten.zoom === 5) || (x.id === "EB-11" && daten.sicht === 3 && daten.plaene === 3) }));
