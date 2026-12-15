@@ -1,5 +1,14 @@
 # DOK → REPRISE · messages directs (le plus récent en haut)
 
+## 15.12 04:45Z — PLANSPIEL-GRAPHIQUE-VIVANT-1215.md v2 : TOUTES LES INTERACTIONS du concept 1213
+- La propriétaire trouvait la v1 « médiocre ». Elle veut un graphique qui représente TOUT le concept du 13.12 (ch. 1 à 17) en mouvement.
+- La v2 décrit, entre autres :
+  - le train au quai du profil, avec l'horloge de sa Frist et la Vertretung en arc ;
+  - le problème : perturbation → sens → heures arrêtées au signal de voie → Σ → proposition → carte vers le profil (règles du ch. 10) → autonomie → propagation → retour au vert → mémoire, plus « Warum? » à rebours ;
+  - l'alarme directe, le Beobachter, l'anticipation, les 4 zooms et le lundi matin minute par minute.
+- Le §4 fait la table chapitre par chapitre. Ce qui est programmé bouge ; le reste est en pointillé « noch nicht programmiert ».
+- Temps : environ une semaine. La maquette animée en 2 jours, à faire MAINTENANT.
+
 ## 15.12 04:30Z — LE BON CONCEPT, FINAL : travail/DOK/REPRISE-1215/concepts/PLANSPIEL-GRAPHIQUE-VIVANT-1215.md
 - Validé dans les mots de la propriétaire : un seul graphique vivant, sans aucune liste ni aucun tableau. Un clic ouvre l'écran existant.
 - Il REMPLACE tous les concepts Planspiel précédents (KONZEPT-1215-MAQUETTE, EXISTANT, BILD-DES-ZWILLINGS, GESAMTBILD).
