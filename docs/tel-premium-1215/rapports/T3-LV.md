@@ -1,4 +1,4 @@
-STATUT: PRÊT À FUSIONNER b21dcc9f1e
+STATUT: PRÊT À FUSIONNER 6ec124066a
 
 # T3-LV · faux 0 de la tuile LV-Hülle — rapport
 
@@ -48,3 +48,9 @@ incrusterait) : **137 assets** (≤ 140), **0 hôte de prod ni de staging** dans
 - Clé AN, le texte de R7 (« Prognose für N Projekte noch nicht gemessen ») est remplacé par le compte « x von y », qui le
   contient ; quand tout est mesuré, R7 ne s'applique pas.
 - Aucun projet actif : « nicht gemessen (kein aktives Projekt) » — « Alle Projekte bleiben … » y serait vide.
+
+## Reconstruction par le coordinateur TEL-PREMIUM
+- La session T3 ne pouvait pousser que sur reprise/tel-premium-t3-1215 : la branche propre reprise/telefon-premium-lv-1215 a été reconstruite depuis 8483d8f83e par cherry-pick des deux commits (code faf1b80fe4, rapport 9f97210c5e).
+- Le manifeste des clés (src/modules/zwillingRegler/messung/schalterManifest.json) n'était pas dans le commit de code : régénéré par `node scripts/messung-schalter-manifest.mjs` (commit 6ec124066a). `--pruefen` du manifeste et de `zwilling-fichen-index.mjs` : à jour.
+- Banc lv-huelle-gemessen-1215 relancé sur cette branche : UTC 13/13, Europe/Berlin 13/13.
+- À la fusion avec T1 (qui ajoute aussi une clé), relancer les deux scripts.
