@@ -51,6 +51,8 @@ beforeAll(async () => {
     V: await import("../../modules/zwillingRegler/verhalten/vorhersageZwilling.js"),
     P: await import("../../modules/zwillingRegler/etape4/profilRegelkreis.js"),
     S: await import("../../modules/zwillingRegler/raccord7/stimme.js"),
+    PI: await import("../../modules/zwillingRegler/q2rest/prognoseIst.js"),
+    PIK: (await import("../../modules/zwillingRegler/q2rest/PrognoseIstKarte.jsx")).default,
   };
 });
 afterAll(() => { vi.useRealTimers(); });
@@ -87,8 +89,17 @@ const F_LEER = { id: "f2", regel: "ma_nicht_planbar", titel: "Person nicht planb
 const F_4 = { id: "f2", regel: "ma_nicht_planbar", stunden: 4, titel: "Person nicht planbar (erfunden)" };
 const F_FREMD = { id: "f3", regel: "schicht_problem", stunden: 4, titel: "Andere Schicht (erfunden)" };
 
+// Z-11 : une semaine de 1.239 Std. (1239 × 60 min) et 7 Schichten de 7,5 Std. la semaine suivante : 52,5 Std.
+const SCHICHTEN_TAUSEND = [{ id: "t1", datum: "2026-12-16", status: "", net: 1239 * 60 }, ...[21, 22, 23, 24, 25, 26, 27].map((d) => ({ id: `t${d}`, datum: `2026-12-${d}`, status: "", net: 450 }))];
+// Z-12 : la photographie de la KW 50 (Mo 07.12.) : Bedarf 12 Schichten, 3 manquent ; l'Ist : Bedarf 13, 2 manquent ; KW 49 : Bedarf 1, gedeckt.
+const PI_ZEILEN = [
+  { art: "abdeckung", iso_jahr: 2026, kw: 50, genommen_am: "2026-11-30", montag: "2026-12-07", werte: { bedarf: 12, kapazitaet: 9, defizit: 3 } },
+  { art: "abdeckung", iso_jahr: 2026, kw: 49, genommen_am: "2026-11-23", montag: "2026-11-30", werte: { bedarf: 1, kapazitaet: 1, defizit: 0 } },
+];
+const PI_IST = (art, mo) => (art !== "abdeckung" ? null : mo === "2026-12-07" ? { bedarf: 13, kapazitaet: 11, defizit: 2 } : { bedarf: 1, kapazitaet: 1, defizit: 0 });
+
 function releve() {
-  const { L, F, Fokus, MZ, NurTitel, MA: Darst, kette, V, P, S } = M;
+  const { L, F, Fokus, MZ, NurTitel, MA: Darst, kette, V, P, S, PI, PIK } = M;
   const o = {};
   // Z-02, Z-03 · Übersicht
   o["uebersicht-ungelesen"] = JSON.stringify(L.uebersichtLage({ heute: P4, gesehen: new Set(), gesamt: G_MIX, periode: "Dezember 2026", ungedeckt: null, fristen: 3 }));
@@ -118,6 +129,10 @@ function releve() {
   // Z-08 · Vorhersage gegen Ist
   o["vorhersage"] = JSON.stringify(V.vorhersageIstBefund({ vorhersagen: [], weeks: SCHICHTEN, heute: HEUTE, festhalten: async () => {} }), (k, v) => (typeof v === "function" ? "fn" : v));
   o["vorhersage-sauber"] = JSON.stringify(V.vorhersageIstBefund({ vorhersagen: [], weeks: SCHICHTEN.filter((s) => s.status || s.datum > HEUTE), heute: HEUTE, festhalten: async () => {} }), (k, v) => (typeof v === "function" ? "fn" : v));
+  // Z-11 · Vorhersage, séparateur de milliers
+  o["vorhersage-tausend"] = JSON.stringify(V.vorhersageIstBefund({ vorhersagen: [], weeks: SCHICHTEN_TAUSEND, heute: HEUTE, festhalten: async () => {} }), (k, v) => (typeof v === "function" ? "fn" : v));
+  // Z-12 · Prognose gegen Ist, l'unité du Bedarf
+  o["prognose-ist"] = R(PIK, { v: PI.prognoseGegenIst({ zeilen: PI_ZEILEN, ist: PI_IST, heute: HEUTE }) });
   // Z-10 · Regelkreis
   o["regelkreis-teil"] = JSON.stringify(P.profilRegelkreis("einsatzleiter", { gelesen: true, aufgaben: [F_8, F_LEER], stumm: [] }));
   o["regelkreis-voll"] = JSON.stringify(P.profilRegelkreis("einsatzleiter", { gelesen: true, aufgaben: [F_8, F_4], stumm: [] }));
@@ -211,6 +226,19 @@ describe("② clé AN : les valeurs d'or", () => {
     expect(z.wer).toBe("40 Std. vorhergesagt");   // 1 × 8 gemessen + 4 × 8 geplant
     expect(z.was).toBe("8 Schichten, davon 3 vergangen ohne Status — nicht in den Stunden");
     expect(J("vorhersage-sauber").zeilen.find((x) => x.key === "f|2026-12-14").was).toBe("5 Schichten");
+  });
+  it("Z-11 · Vorhersage : « 1.239 Std. », séparateur de milliers allemand ; « 52,5 Std. » inchangé", () => {
+    const z = J("vorhersage-tausend").zeilen;
+    expect(z.find((x) => x.key === "f|2026-12-14").wer).toBe("1.239 Std. vorhergesagt");
+    expect(z.find((x) => x.key === "f|2026-12-14").was).toBe("1 Schicht");   // et plus « 1 Schichten »
+    expect(z.find((x) => x.key === "f|2026-12-21").wer).toBe("52,5 Std. vorhergesagt");
+  });
+  it("Z-12 · Prognose gegen Ist : « Lücke · Bedarf 12 Schichten », « Bedarf 1 Schicht »", () => {
+    const t = r["prognose-ist"].replace(/<style[\s\S]*?<\/style>/g, "").replace(/<[^>]+>/g, " ").replace(/\u00a0/g, " ");
+    expect(t).toMatch(/Lücke · Bedarf 12 Schichten/);
+    expect(t).toMatch(/Lücke · Bedarf 13 Schichten/);
+    expect(t).toMatch(/Bedarf 1 Schicht\b/);
+    expect(t).not.toMatch(/Bedarf \d+ (?!Schicht)/);
   });
   it("Z-09 · Stimme : une somme partielle n'est pas un total (null) ; complète : 12 Std., Anteil 75 %", () => {
     const t = J("stimme-teil");

@@ -6,7 +6,7 @@
 //  couleur (ZpStatus), une phrase allemande par semaine. Jetons de la maison (clair et sombre), de 390 à 2560 px.
 //  « keine Prognose gespeichert » / « Ist nicht gemessen » : dits tels quels, jamais un 0.
 // ============================================================
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { bedarfFuss } from "../../../lib/hotfixChiffresZwilling1215.js";   // REPRISE 15.12 hotfix:chiffres_zwilling_1215 (Z-12 ; AUS : « Bedarf N »)
 import { Zp, ZpKarte, ZpKopf, ZpAbschnitt, ZpStatus, ZpLeer, ZpFehler, ZpFuss } from "../premium/Teile.jsx";
 import { KEINE_PROGNOSE, IST_UNGEMESSEN, VERGLICHEN, summeSatz, PI_ARTEN } from "./prognoseIst.js";
 
@@ -46,8 +46,8 @@ const kurz = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || 
 const vz = (n) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : "±0");
 
 function wertAbdeckung(w) {
-  return w.defizit > 0 ? { wert: `−${w.defizit}`, ton: "gefahr", fuss: `${tt("Lücke")} · ${tt("Bedarf")} ${w.bedarf}` }
-    : { wert: tt("gedeckt"), ton: "ok", fuss: `${tt("Bedarf")} ${w.bedarf}` };
+  return w.defizit > 0 ? { wert: `−${w.defizit}`, ton: "gefahr", fuss: bedarfFuss(`${tt("Lücke")} · ${tt("Bedarf")} ${w.bedarf}`, w.bedarf) }
+    : { wert: tt("gedeckt"), ton: "ok", fuss: bedarfFuss(`${tt("Bedarf")} ${w.bedarf}`, w.bedarf) };
 }
 function wertAbwesenheit(w) {
   const s = (w && w.sicher) || { personen: 0, tage: 0 };

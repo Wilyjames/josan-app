@@ -102,8 +102,9 @@ export function maChip(alt, label, laedt) {
 export function vorhersageWas(alt, v) {
   return czWert(alt, () => {
     const o = Number(v && v.ohne) || 0;
-    if (o <= 0) return alt;
-    return `${alt}, davon ${zahlDe(o)} vergangen ohne Status — nicht in den Stunden`;
+    const basis = Number(v && v.schichten) === 1 ? "1 Schicht" : alt;   // « 1 Schichten » → « 1 Schicht »
+    if (o <= 0) return basis;
+    return `${basis}, davon ${zahlDe(o)} vergangen ohne Status — nicht in den Stunden`;
   });
 }
 
@@ -120,3 +121,19 @@ export function stundenVollstaendig(faelle, stundenFn, stundenRegeln) {
 }
 /** AN : une somme d'heures partielle n'est pas montrée comme un total (null → l'écran dit les Fälle) ; AUS : `alt`. */
 export function stundenOderNull(alt, vollstaendig) { return czWert(alt, () => (vollstaendig ? alt : null)); }
+
+// ------------------------------------------------------------ Z-11 · Vorhersage gegen Ist · séparateur de milliers
+/** Les heures d'une ligne : AUS « 1239 » (hier) ; AN « 1.239 » (allemand, une décimale au plus : « 1.239,5 »). */
+export function vorhersageZahl(alt, n) {
+  return czWert(alt, () => (Number.isFinite(Number(n)) ? Number(n).toLocaleString("de-DE", { maximumFractionDigits: 1 }) : alt));
+}
+
+// ------------------------------------------------------------ Z-12 · Prognose gegen Ist (Abdeckung) · l'unité du Bedarf
+/** Le pied de la tuile Abdeckung : AUS « Lücke · Bedarf 12 » ; AN « Lücke · Bedarf 12 Schichten » (le même mot que l'Abweichung). */
+export function bedarfFuss(alt, bedarf) {
+  return czWert(alt, () => {
+    const b = Number(bedarf);
+    if (typeof alt !== "string" || !Number.isFinite(b)) return alt;
+    return alt.replace(/[-\d.,]+$/, `${zahlDe(b)} ${b === 1 ? "Schicht" : "Schichten"}`);
+  });
+}

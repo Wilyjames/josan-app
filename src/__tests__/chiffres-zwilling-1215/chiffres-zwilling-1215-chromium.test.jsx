@@ -40,6 +40,13 @@ const SCHICHTEN = [
   ...[16, 17, 18, 19].map((d) => ({ id: `s${d}`, datum: `2026-12-${d}`, status: "", net: 480 })),
 ];
 
+const SCHICHTEN_TAUSEND = [{ id: "t1", datum: "2026-12-16", status: "", net: 1239 * 60 }];
+const PI_ZEILEN = [
+  { art: "abdeckung", iso_jahr: 2026, kw: 50, genommen_am: "2026-11-30", montag: "2026-12-07", werte: { bedarf: 12, kapazitaet: 9, defizit: 3 } },
+  { art: "abdeckung", iso_jahr: 2026, kw: 49, genommen_am: "2026-11-23", montag: "2026-11-30", werte: { bedarf: 1, kapazitaet: 1, defizit: 0 } },
+];
+const PI_IST = (art, mo) => (art !== "abdeckung" ? null : mo === "2026-12-07" ? { bedarf: 13, kapazitaet: 11, defizit: 2 } : { bedarf: 1, kapazitaet: 1, defizit: 0 });
+
 async function rendern(an) {
   const k = { ...PROD };
   if (an) k[KEY] = "an"; else delete k[KEY];
@@ -52,6 +59,8 @@ async function rendern(an) {
   const { ZwillingMaDarstellung } = await import("../../modules/zwillingMa/ZwillingMaAnsicht.jsx");
   const { ketteBauen } = await import("../../modules/zwillingMa/kette.js");
   const { VorhersageIstPanel } = await import("../../modules/zwillingRegler/verhalten/DiagnoseZwilling.jsx");
+  const PrognoseIstKarte = (await import("../../modules/zwillingRegler/q2rest/PrognoseIstKarte.jsx")).default;
+  const { prognoseGegenIst } = await import("../../modules/zwillingRegler/q2rest/prognoseIst.js");
   const fokus = (p) => h(Fokus, { heute: HEUTE, titel: "Mein digitaler Zwilling", satz: "", leerText: "", ...p });
   return {
     uebersicht: r(h(LageAus, { lage: L.uebersichtLage({ heute: P4, gesehen: new Set(), gesamt: G_MIX, periode: "Dezember 2026", ungedeckt: null, fristen: 3 }) })),
@@ -61,6 +70,8 @@ async function rendern(an) {
     offen: r(fokus({ daten: DATEN, netzLesen: async () => ({ schritte: [] }) })),
     ma: r(h(ZwillingMaDarstellung, { kette: ketteBauen({ ma: { id: "ma-x", name: "Person X (erfunden)" }, heute: HEUTE, sicht: "ma", quellen: {} }), sicht: "ma", titel: "Mein Stand" })),
     vorhersage: r(h(VorhersageIstPanel, { heute: HEUTE, quellen: { vorhersagen: [], weeks: SCHICHTEN } })),
+    tausend: r(h(VorhersageIstPanel, { heute: HEUTE, quellen: { vorhersagen: [], weeks: SCHICHTEN_TAUSEND } })),
+    prognose: r(h(PrognoseIstKarte, { v: prognoseGegenIst({ zeilen: PI_ZEILEN, ist: PI_IST, heute: HEUTE }) })),
   };
 }
 
@@ -95,9 +106,10 @@ async function bild(page, name) {
 
 const ERWARTET = {
   an: { uebersicht: [/Erfassungsquote · 53 von 176 Soll-Tagen/i, /in dieser Sitzung noch nicht geöffnet/], kalender: [/mindestens 279,25 Std\./], berichte: [/in dieser Sitzung nicht geöffnet/i],
-    ruhe: [/1 Schritt bleibt bei dir/, /1 Schritt wartet unten auf deine Entscheidung/, /\n1\s*Schritt\n/], offen: [/mind\. 1/], ma: [/bei dir: wird gelesen/], vorhersage: [/8 Schichten, davon 3 vergangen ohne Status — nicht in den Stunden/] },
+    ruhe: [/1 Schritt bleibt bei dir/, /1 Schritt wartet unten auf deine Entscheidung/, /\n1\s*Schritt\n/], offen: [/mind\. 1/], ma: [/bei dir: wird gelesen/], vorhersage: [/8 Schichten, davon 3 vergangen ohne Status — nicht in den Stunden/],
+    tausend: [/1\.239 Std\. vorhergesagt · 1 Schicht\b/], prognose: [/Lücke · Bedarf 12 Schichten/, /Bedarf 1 Schicht\b/] },
   aus: { uebersicht: [/noch ungelesen/], kalender: [/mindestens 279,3 Std\./], berichte: [/ungelesen/i],
-    ruhe: [/Heute keine eigenen Schritte oder Aufträge offen|Alles erledigt/, /Schritte/], offen: [/\n1\s*\nOffen/i], ma: [/0 bei dir/], vorhersage: [/8 Schichten/] },
+    ruhe: [/Heute keine eigenen Schritte oder Aufträge offen|Alles erledigt/, /Schritte/], offen: [/\n1\s*\nOffen/i], ma: [/0 bei dir/], vorhersage: [/8 Schichten/], tausend: [/1239 Std\. vorhergesagt/], prognose: [/Lücke · Bedarf 12(?! Schicht)/] },
 };
 
 describe("hotfix:chiffres_zwilling_1215 · Chromium (390 / 1440, clair / sombre, AN / AUS)", () => {
