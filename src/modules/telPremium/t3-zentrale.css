@@ -56,7 +56,8 @@
     line-height: var(--tp-lh-text);
     font-weight: var(--tp-fw-text);
   }
-  html[data-tel-premium] body:not(:has(.maapp)) .tb-modul :is(h2, h3) {
+  html[data-tel-premium] body:not(:has(.maapp)) .tb-modul :is(h2, h3),
+  html[data-tel-premium] body:not(:has(.maapp)) .tb-ablauf-kopf > h3 {
     scroll-margin-top: var(--tp-sticky-abstand);
     font-weight: var(--tp-fw-titel);
     line-height: var(--tp-lh-titel);
@@ -64,17 +65,18 @@
   }
   html[data-tel-premium] body:not(:has(.maapp)) .tb-modul h2 { font-size: var(--tp-fs-titel); }
   html[data-tel-premium] body:not(:has(.maapp)) .tb-modul h3,
-  html[data-tel-premium] body:not(:has(.maapp)) .tb-modul .tb-ablauf-titel { font-size: var(--tp-fs-untertitel); }
+  html[data-tel-premium] body:not(:has(.maapp)) .tb-ablauf-titel,
+  html[data-tel-premium] body:not(:has(.maapp)) .tb-ablauf-kopf > h3 { font-size: var(--tp-fs-untertitel); }
   html[data-tel-premium] body:not(:has(.maapp)) .tb-modul :is(b, strong) { font-weight: var(--tp-fw-titel); }
-  html[data-tel-premium] body:not(:has(.maapp)) .tb-modul .tb-hinweis,
-  html[data-tel-premium] body:not(:has(.maapp)) .tb-modul :is(.tb-mz-meta, .tb-kopf-unter, .tb-uebergabe-meta) {
+  html[data-tel-premium] body:not(:has(.maapp)) .tb-hinweis,
+  html[data-tel-premium] body:not(:has(.maapp)) :is(.tb-mz-meta, .tb-kopf-unter, .tb-uebergabe-meta) {
     font-size: var(--tp-fs-notiz);
     line-height: var(--tp-lh-notiz);
     letter-spacing: var(--tp-ls-notiz);
     color: var(--tp-leise);
     font-weight: var(--tp-fw-text);
   }
-  html[data-tel-premium] body:not(:has(.maapp)) .tb-modul .tb-ablauf {
+  html[data-tel-premium] body:not(:has(.maapp)) .tb-ablauf {
     gap: var(--tp-s3);
     padding: var(--tp-s4);
     border: 1px solid var(--tp-linie);
@@ -83,15 +85,16 @@
     background: var(--tp-flaeche);
     box-shadow: var(--tp-schatten);
   }
-  html[data-tel-premium] body:not(:has(.maapp)) .tb-modul .tb-ablauf-schritt {
+  html[data-tel-premium] body:not(:has(.maapp)) .tb-ablauf-schritt {
     padding: var(--tp-s3);
     border: 1px solid var(--tp-linie-leise);
     border-inline-start: 0.1875rem solid var(--tp-linie);
     border-radius: var(--tp-r);
     background: var(--tp-flaeche-2);
   }
-  html[data-tel-premium] body:not(:has(.maapp)) .tb-modul .tb-ablauf-schritt--erledigt { border-inline-start-color: var(--tp-gruen); }
-  html[data-tel-premium] body:not(:has(.maapp)) .tb-modul .tb-ablauf-name { font-weight: var(--tp-fw-mittel); }
+  html[data-tel-premium] body:not(:has(.maapp)) .tb-ablauf-schritt--erledigt { border-inline-start-color: var(--tp-gruen); }
+  html[data-tel-premium] body:not(:has(.maapp)) .tb-ablauf-name { font-weight: var(--tp-fw-mittel); font-size: var(--tp-fs-text); line-height: var(--tp-lh-text); color: var(--tp-tinte); }
+  html[data-tel-premium] body:not(:has(.maapp)) .tb-ablauf-schritt :is(b, strong) { font-weight: var(--tp-fw-mittel); }
   html[data-tel-premium] body:not(:has(.maapp)) .tb-modul .tb-feld-label {
     font-size: var(--tp-fs-notiz);
     color: var(--tp-tinte-2);
@@ -106,7 +109,7 @@
     font-size: max(1rem, var(--tp-fs-text)); /* 1rem : pas de zoom iOS au focus */
   }
   /* Boutons : pas pleine largeur sans raison, une seule action principale (or) par bloc */
-  html[data-tel-premium] body:not(:has(.maapp)) .tb-modul :is(.tb-knopf, .tb-knopf-prim) {
+  html[data-tel-premium] body:not(:has(.maapp)) :is(.tb-knopf, .tb-knopf-prim) {
     min-height: var(--tp-ziel);
     min-width: var(--tp-ziel);
     width: auto;
@@ -118,32 +121,32 @@
     white-space: normal;
     text-align: center;
   }
-  html[data-tel-premium] body:not(:has(.maapp)) .tb-modul .tb-knopf {
+  html[data-tel-premium] body:not(:has(.maapp)) .tb-knopf {
     border: 1px solid var(--tp-linie);
     background: var(--tp-flaeche);
     color: var(--tp-tinte);
     box-shadow: none;
   }
-  html[data-tel-premium] body:not(:has(.maapp)) .tb-modul .tb-knopf-prim {
+  html[data-tel-premium] body:not(:has(.maapp)) .tb-knopf-prim {
     border: 1px solid var(--tp-gold-text);
     background: var(--tp-gold-text);
     color: var(--tp-auf-gold);
     font-weight: var(--tp-fw-titel);
     box-shadow: var(--tp-schatten);
   }
-  html[data-tel-premium] body:not(:has(.maapp)) .tb-modul :is(.tb-dialog-aktionen, .tb-ablauf-aktion) {
+  html[data-tel-premium] body:not(:has(.maapp)) :is(.tb-dialog-aktionen, .tb-ablauf-aktion) {
     display: flex;
     flex-wrap: wrap;
     gap: var(--tp-s2);
     align-items: center;
   }
-  html[data-tel-premium] body:not(:has(.maapp)) .tb-modul button.tb-hinweis {
+  html[data-tel-premium] body:not(:has(.maapp)) button.tb-hinweis {
     min-height: var(--tp-ziel);
     color: var(--tp-gold-text);
     text-decoration: underline;
     text-underline-offset: 0.2em;
   }
-  html[data-tel-premium] body:not(:has(.maapp)) .tb-modul .tb-fehler { color: var(--tp-rot); font-size: var(--tp-fs-notiz); }
+  html[data-tel-premium] body:not(:has(.maapp)) .tb-fehler { color: var(--tp-rot); font-size: var(--tp-fs-notiz); }
 
   /* ---- 2 · ZWILLING-REGLER / ZWILLING-ZUSTAND (cartes zpl, zrg) ------------------------------ */
   html[data-tel-premium] body:not(:has(.maapp)) .zpl-karte {
@@ -169,6 +172,17 @@
     border-radius: var(--tp-r-pille);
     font-size: var(--tp-fs-text);
     font-weight: var(--tp-fw-mittel);
+  }
+  html[data-tel-premium] body:not(:has(.maapp)) :is(.zpl-knopf, .zrg-knopf, .zvr-knopf, .zes-knopf)[data-haupt] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-start;
+    justify-self: start;
+    border-color: var(--tp-gold-text);
+    background: var(--tp-gold-text);
+    color: var(--tp-auf-gold);
+    font-weight: var(--tp-fw-titel);
   }
   html[data-tel-premium] body:not(:has(.maapp)) :is(.zrg-chip, .zvr-chip, .z36-pille) {
     min-height: var(--tp-ziel);
@@ -352,7 +366,8 @@
     line-height: var(--tp-lh-text);
   }
   html[data-tel-premium] body:not(:has(.maapp)) :is([data-anker="todos"], .pfl-deckung) .kf-item :is(.kf-item-z, .kf-item-g) { font-size: var(--tp-fs-notiz); color: var(--tp-leise); }
-  html[data-tel-premium] body:not(:has(.maapp)) :is([data-anker="todos"], .pfl-deckung) .kf-chip { min-height: var(--tp-ziel); border-radius: var(--tp-r-pille); }
+  html[data-tel-premium] body:not(:has(.maapp)) :is([data-anker="todos"], .pfl-deckung) .kf-item-h { align-items: center; }
+  html[data-tel-premium] body:not(:has(.maapp)) :is([data-anker="todos"], .pfl-deckung) .kf-chip { border-radius: var(--tp-r-pille); font-weight: var(--tp-fw-mittel); font-size: var(--tp-fs-notiz); }
   html[data-tel-premium] body:not(:has(.maapp)) :is(.aufg-d-etikett, .aufg-d-grund, .empty-grund) { font-size: var(--tp-fs-notiz); color: var(--tp-leise); }
 
   /* ---- 8 · POSTFACH ET DATEIEN -------------------------------------------------------------- */
@@ -379,7 +394,7 @@
   }
 
   /* ---- 10 · FOCUS VISIBLE sur les écrans de T3 ------------------------------------------- */
-  html[data-tel-premium] body:not(:has(.maapp)) :is(.tb-modul, .zpl-karte, .ncenter, .nav-faden, .side, .mz-zeile, [data-anker="todos"], .pfl-deckung, .dka-block, .fsearch-bar, [data-anker="lage.cockpit-metier"], [data-anker="auditmappe.kennzahlen"]) :is(a, button, input, textarea, [tabindex]):focus-visible,
+  html[data-tel-premium] body:not(:has(.maapp)) :is(.tb-modul, .tb-ablauf, .zpl-karte, .ncenter, .nav-faden, .side, .mz-zeile, [data-anker="todos"], .pfl-deckung, .dka-block, .fsearch-bar, [data-anker="lage.cockpit-metier"], [data-anker="auditmappe.kennzahlen"]) :is(a, button, input, textarea, [tabindex]):focus-visible,
   html[data-tel-premium] body:not(:has(.maapp)) :is(.jd-knopf, .chat-fab):focus-visible {
     outline: var(--tp-fokus);
     outline-offset: var(--tp-fokus-abstand);
