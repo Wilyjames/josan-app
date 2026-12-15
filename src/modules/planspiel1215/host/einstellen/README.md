@@ -1,0 +1,48 @@
+# Planspiel 1215 · O5 Einstellen — pour l'hôte H1
+
+L'onglet « Einstellen » d'une fiche. Aspect de la maquette V23 (liste « Hier gestellt », « Heute in der App / Startwert »,
+−/+ ou boutons de choix, Probe, puis « Ja », « Eben eingestellt » avec « Zurücknehmen »). Crème et or.
+
+```jsx
+import Einstellen from "./einstellen/Einstellen.jsx";
+<Einstellen element={element} profil={profil} rechte={rechte} porten={porten} />
+```
+
+## Props
+
+| prop | forme | d'où |
+|---|---|---|
+| `element` | `{ id, name, einstellungen: [ligne…] }` ; une ligne = forme longue de `stadt/einstellungen-*.json` (`key, name, art, einheit, start, min, max, schritt, optionen, regeln, fenster`) ou forme courte de `window.ZS_STELL` (`k, n, art, e, s, min, max, st, opt, reg, fen`). Champ facultatif `heute` = la valeur lue aujourd'hui. | H1 : les lignes du relevé pour cet élément (`stFuer(id)` de la maquette) |
+| `profil` | `"master"`, `"chefin"`, `"teamleiter"`, … (drole) | H1 |
+| `rechte` | `{ sollRegeln, reglerRegeln, selbstDarf, netzLeitung }` — exactement ce que rend `rechteAus(quellen, profil)` (host/quellen.js) | H1 |
+| `porten` | voir ci-dessous ; tout est facultatif | H1 |
+| `offen` | facultatif : la clé ouverte au départ | H1 |
+
+## `porten`
+
+| clé | rôle |
+|---|---|
+| `quellen` | les lectures EXISTANTES pour la Probe, par geste : `{ soll: { soll, historie, gemessen }, selbst: { lesen }, fristen: { fristen }, vertretung: { matrix }, netz: { verlauf } }` (voir `gesten/README.md`) |
+| `jaOptionen` | facultatif, les ports des écrans par geste, passés tels quels à `geste.ja` : `{ soll: { porten }, selbst: { porten }, fristen: { porten }, vertretung: { setzen }, netz: { repo } }`. Absent : chaque geste prend son port d'aujourd'hui (`leitstandPorten()`, `selbstPorten()`, `reglerPorten()`, `vertretungSetzen`, `steuerungRepository`). |
+| `wert(key)` | facultatif : la valeur d'aujourd'hui d'une clé (sinon `ligne.heute`, sinon « nicht gelesen ») |
+| `eingabeAus(key, wert, quellen)` | facultatif : la saisie `{ id, eingabe }` de l'hôte (`host/gestenBruecke.js`) ; elle gagne sur la nôtre (`steuerung.js → eingabeAus`) |
+| `netzEntwurf` | le brouillon Netz (`{ werte, stufen }`, comme NetzSteuerung.jsx) pour « Simulieren » |
+| `nachher(key)` | appelé après un « Ja » ou un « Zurücknehmen » réussi : l'hôte relit tout (`appDatenLaden`) et repeint |
+
+## Ce que fait le composant
+
+- Chaque ligne passe par `zuordnen` (H2) : un geste existant, gris (Lohn, Glied 6, Machbarkeit, Lexoffice : bouton
+  désactivé, jamais cliquable) ou « in der App » (pas de saisie directe ici : on montre où le faire dans l'app).
+  Les Fristen du relevé (`frist.<art>.<element>`) vont au geste `fristen` (portée firma).
+- **Probe** : `geste.probe(eingabe, quellen)`. Rien n'est écrit, aucun port n'est appelé.
+- **Ja** : seulement après une Probe réussie de la même valeur, puis une confirmation (« Ja, in der App einstellen »).
+  Appelle `geste.ja(eingabe, { profil, rechte, …jaOptionen })` : la fonction existante, ses droits, son Verlauf.
+- **Zurücknehmen** : par le même geste, si l'écran d'aujourd'hui le permet : Soll d'un Glied (« zuruecksetzen »), Frist
+  (enlever), Vertretung et Selbstständigkeit (la valeur d'avant), Soll gesamt (la valeur d'avant). Netz : jamais.
+- **Netz** : Grund de 3 à 300 signes → « Simulieren » (Probe sans annonce) → « Übernehmen » (annonce puis anwenden).
+- **Droits** : `geste.darf(profil, rechte)` — Administrator ou Geschäftsführung ET le droit du geste (Selbstständigkeit :
+  Geschäftsführung seule). Sinon tout est gris et la raison est dite : « Das stellen nur die Geschäftsführung und der
+  Administrator ein. », « Dafür fehlt dir das Recht in der App. … », « Wie selbstständig der Zwilling arbeitet, stellt nur
+  die Geschäftsführung ein. ».
+
+Fichiers : `Einstellen.jsx` (affichage), `steuerung.js` (logique pure), `__tests__/einstellen-1215.test.jsx`.
