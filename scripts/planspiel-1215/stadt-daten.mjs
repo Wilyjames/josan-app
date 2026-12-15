@@ -6,6 +6,7 @@
 //    « im Code » vient des rapports de lecture du code (15.12) : an = programmiert, teil = in Teilen, nein = noch nicht.
 //    Anschlüsse et autonomie revérifiés dans le code par le dessinateur Kern (15.12) : zustand.js, simulator.js, eineHand.js, autopilot.
 import fs from "node:fs"; import path from "node:path";
+const ohneSoll = (t) => String(t == null ? "" : t).replace(/\bSoll\b/g, "Ziel");
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
 const D = path.join(ROOT, "docs/planspiel-1215");
 const { PROFIL_REGELKREISE } = await import(path.join(ROOT, "src/modules/zwillingRegler/etape4/profilRegelkreis.js"));
@@ -27,11 +28,12 @@ for (const [id, p] of Object.entries(PROFIL_REGELKREISE)) {
   const d = ZL.zieleDefinition(id), kap = ZL.HEBEL[id] || [];
   const ziele = [...(d ? d.ziele : []), ...((MZ.EXTRA_ZIELE[id] || []).map((z) => ({ ...z, extra: true })))].map((z) => {
     const k = `${id}:${z.id}`, mess = MZ.MESSUNG_ZIELE[k] || null, ohne = mess ? null : ZL.OHNE_QUELLE[k] || null, quelle = mess ? mess.text : ZL.QUELLE_ZIELE[k] || null;
-    const hebel = zielHebel(id, z.id, { profilHebel: kap, regeln: z.regeln }).map((x) => x.text);
+    // la faisabilité n'est jamais un geste du dessin ; « Soll » ne s'affiche pas (mot interdit) : « Ziel »
+    const hebel = [...new Set(zielHebel(id, z.id, { profilHebel: kap, regeln: z.regeln }).map((x) => x.text).filter((t) => !/Machbarkeit/i.test(t)).map(ohneSoll))];
     const messbar = !ohne && (z.regeln.length > 0 || !!quelle);
     return { id: z.id, text: z.text, regeln: z.regeln, messbar, quelle, ohneMessung: ohne, hebel, ohneHebel: hebel.length === 0, frist: ZL.SCHWELLEN[k] || MZ.MESSUNG_SCHWELLEN[k] || null, neu: !!z.extra };
   });
-  profile[id] = { rolle: p.rolle, glied: p.glied || null, glieder: p.glieder || null, bedingung: p.bedingung || null, last: last[id] || 0, ziele, hebel: kap.map((x) => x.text) };
+  profile[id] = { rolle: ohneSoll(p.rolle), glied: p.glied || null, glieder: p.glieder || null, bedingung: p.bedingung || null, last: last[id] || 0, ziele, hebel: [...new Set(kap.map((x) => x.text).filter((t) => !/Machbarkeit/i.test(t)).map(ohneSoll))] };
 }
 const bereiche = {}; L.module.forEach((m) => { (bereiche[m.bereich] = bereiche[m.bereich] || []).push({ view: m.view, modul: m.modul, satz: m.satz, simulator: m.simulator || null }); });
 

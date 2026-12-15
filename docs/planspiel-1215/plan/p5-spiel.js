@@ -274,7 +274,7 @@
     const i = String(kennung).indexOf(":"), art = i < 0 ? kennung : kennung.slice(0, i), id = i < 0 ? "" : kennung.slice(i + 1);
     try {
       if (art === "abl") return ablaufGeschichte(id); if (art === "kette") return ketteGeschichte(id); if (art === "ev") return stoerungGeschichte(id); if (art === "sig") return signalGeschichte(id);
-      if (art === "dr") return drahtGeschichte(id); if (art === "sz") return szenGeschichte(id); if (art === "warum" || art === "verlauf" || art === "undwenn") return gesteGeschichte(art, id);
+      if (art === "dr") return drahtGeschichte(id); if (art === "sz") return szenGeschichte(id); if (art === "warum" || art === "verlauf" || art === "undwenn") return /machbar/i.test(id) ? null : gesteGeschichte(art, id);   // la faisabilité ne se joue jamais
       if (art === "kreis") return kreisGeschichte(); if (art === "stunde") return stundeGeschichte(); if (art === "profil") return profilGeschichte(id); if (art === "ausfall") return ausfallGeschichte(id); if (art === "tour") return tourGeschichte();
     } catch (e) { console.error(e); }
     return null;

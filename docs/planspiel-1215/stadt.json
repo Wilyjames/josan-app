@@ -44,8 +44,7 @@
      "ohneMessung": null,
      "hebel": [
       "Wochenkontingent freigeben",
-      "Nachtrag erfassen",
-      "Machbarkeit prüfen"
+      "Nachtrag erfassen"
      ],
      "ohneHebel": false,
      "frist": null,
@@ -616,7 +615,7 @@
    ]
   },
   "projektmanager": {
-   "rolle": "Hält jedes Projekt im Vertrag: Soll, Ist, Nachtrag.",
+   "rolle": "Hält jedes Projekt im Vertrag: Ziel, Ist, Nachtrag.",
    "glied": "bestellt",
    "glieder": [
     "bestellt",
@@ -635,10 +634,8 @@
      "quelle": null,
      "ohneMessung": null,
      "hebel": [
-      "Soll je Funktion setzen",
-      "Machbarkeit prüfen und entscheiden",
-      "Nachtrag erfassen",
-      "Machbarkeit prüfen"
+      "Ziel je Funktion setzen",
+      "Nachtrag erfassen"
      ],
      "ohneHebel": false,
      "frist": null,
@@ -677,8 +674,7 @@
    "hebel": [
     "Nachtrag erfassen / einreichen",
     "Mehrleistung bestätigen",
-    "Machbarkeit prüfen und entscheiden",
-    "Soll je Funktion setzen"
+    "Ziel je Funktion setzen"
    ]
   },
   "kraftstoff": {
