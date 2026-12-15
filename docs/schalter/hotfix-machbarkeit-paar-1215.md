@@ -48,3 +48,40 @@
 - src/lib/zwilling/__tests__/creneau-commun-1215.test.js (Bank von AUTO-LN, Assertionen unverändert; hier nur der Schlüssel gesetzt): auf 7596edb5c0 3 von 3 rot, danach grün. Ohne Schlüssel bleibt sie rot — AUS ist heute.
 - Nachtrag: dieselbe Bank, 30 Tests; auf der Basis 9c9396ede7 rot: die 2 AN-Fälle (Material-Begründung, Singular), grün: die AUS-Pins und der echte „gebunden“-Fall. Aufnahmen: docs/captures/machbarkeit-paar-1215-b/ (echter Ablauf, „Machbarkeit prüfen“ geklickt).
 - UTC und Europe/Berlin. Aufnahmen: docs/captures/machbarkeit-paar-1215/ (Diese Woche prüfen, Machbarkeit, Abdeckung, Vorausblick; AUS/AN, 390/1440, hell/dunkel).
+
+## Nachtrag (REPRISE 15.12) — Bänke „à vérifier“ der Korrekturen 2 und 3 (R42, R43, R48)
+
+Bank: `src/__tests__/machbarkeit-paar-1215/verifier-1215.test.jsx` (fiktive Welt Musterstadt, Goldwerte von Hand, UTC und
+Europe/Berlin). Auf der Basis 2cfbe7e8a3 rot: 8 Fälle (Aufenthalt bis zum Anreisetag ×3, mit Ein-Nacht-Buchung, Bildschirm;
+Material: erneut übermittelte Zeile ×3) und der AUS-Abdruck (vorher leer); grün: die übrigen 7. Danach 16/16.
+
+AN ändert zusätzlich (nur unter diesem Schlüssel; AUS unverändert, aufs Byte — md5 der vollständigen `machbarkeit()`-
+Ergebnisse von 13 Fällen gegen die Basis):
+
+1. **Unterkunft — nur die Nächte einer Buchung.** Eine Buchung deckt die Nächte von der Anreise bis vor die Abreise, nach
+   der Regel des Hauses (`naechteDesDossiers` und `aufenthaltDaten`, unterkunft/planFreigabe.js und entscheidung.js): ein
+   `naechte` im Dossier gilt; sonst Nachtschicht = alle Tage, Tagschicht = Tage − 1. Nie mehr als das Fenster `von`–`bis`
+   des Dossiers (die Zählung von gestern bleibt die Obergrenze). Ein Aufenthalt, der am Anreisetag endet (Abreise am 12.),
+   deckt die Nacht des 12. nicht mehr. Keine Nacht gedeckt → „Für keine dieser Nächte gebucht“ (statt „nur für einen Teil“).
+   Eine zurückgenommene (stornierte) Buchung zählt nicht — war schon so, jetzt mit Bank.
+2. **Material — eine erneut übermittelte Zeile zählt einmal.** Gleiche Zeilen-Kennung (`id`) = dieselbe Zeile: einmal
+   gezählt, an der Stelle ihres ersten Auftretens, mit dem Stand der letzten Übermittlung. Zwei verschiedene Zeilen
+   (andere oder keine Kennung) bleiben zwei Bedarfe und werden addiert (2 + 2 bei Bestand 2 → 2 fehlen).
+
+3. **Eine Quelle für Etikett und Wirtschaft** (Nachtrag 2, nach Rückfrage der Koordination). Unter AN wählt
+   `unterkunftZeile` die Buchung nach denselben Nächten (`buchungDeckt`, gestützt auf `buchungsNaechte`) wie die Zeile
+   Nacht für Nacht. Eine Buchung ohne eine einzige Nacht im Auftrag heißt nicht mehr „gebucht“: das Etikett sagt
+   „nicht gebucht“ (die Unterkunft erscheint als bekannt aus früheren Einsätzen), die Wirtschaft behält den Preis und
+   setzt den Vorbehalt „Das Unterkunft-Angebot ist noch zu bestätigen.“ Nie mehr „gebucht“ neben „Für keine dieser
+   Nächte gebucht“.
+4. **R43 — ein Bett, zwei Namen.** Regel des Hauses: ein Dossier = ein Bett (Einzelzimmer ist Standard,
+   `zimmerTeilenPruefen`); ein doppelt belegtes Bett wird gesagt, nie verschwiegen (Regel 15, `bettKonflikte`). Unter AN
+   zählt ein Dossier (gleiche `id`) je Nacht ein Bett, auch wenn es zweimal mit verschiedenen Namen kommt; stornierte
+   bleiben draußen. Kapazität (`betten`) und nachgewiesene Zuordnung (`belegt`: ein Bett, genau ein Name) werden getrennt:
+   `zugeordnet` erscheint, wenn sie abweichen, `doppelt` nennt die Namen auf einem Bett. Eine Buchung ohne Namen ist
+   Kapazität, kein Bewohner (vorher stand dort der Name der Pension). Bildschirm: „2 Betten für 3 Personen ·
+   namentlich zugeordnet: 0 · ein Bett, mehrere Namen: Carla Muster, Dirk Muster“.
+
+Bank 2: dieselbe Datei, +7 Tests (R43 ×3, Etikett/Wirtschaft ×3, AUS-Abdruck der 3 neuen Fälle gegen f539c2d441).
+
+Rückweg: wie oben — Schlüssel auf AUS.

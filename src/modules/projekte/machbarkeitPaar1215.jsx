@@ -21,7 +21,7 @@ export function UkNaechte1215({ z }) {
       {n.map((x) => (
         <div key={x.iso} data-anker="machbarkeit.unterkunft-nacht">
           {anzeigeTag(x.iso)}: {x.gedeckt
-            ? <>{x.betten} {tt(x.betten === 1 ? "Bett" : "Betten")} {tt("für")} {x.benoetigt} {tt(x.benoetigt === 1 ? "Person" : "Personen")}{x.belegt.length ? ` (${x.belegt.join(", ")})` : ""}</>
+            ? <>{x.betten} {tt(x.betten === 1 ? "Bett" : "Betten")} {tt("für")} {x.benoetigt} {tt(x.benoetigt === 1 ? "Person" : "Personen")}{x.belegt.length ? ` (${x.belegt.join(", ")})` : ""}{x.zugeordnet != null ? ` · ${tt("namentlich zugeordnet")}: ${x.zugeordnet}` : ""}{x.doppelt ? x.doppelt.map((d) => ` · ${tt("ein Bett, mehrere Namen")}: ${d.join(", ")}`).join("") : ""}</>
             : <span className="kf-chip rot">{tt("nicht gebucht")}</span>}
         </div>))}
     </div>
