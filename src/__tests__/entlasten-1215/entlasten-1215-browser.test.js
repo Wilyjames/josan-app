@@ -54,13 +54,17 @@ async function oeffnen({ profil = "Geschäftsführung", view = "lage", breite = 
   await page.getByText(profil, { exact: true }).first().click({ timeout: 180000 });
   await page.waitForSelector(".side [data-view]", { state: "attached", timeout: 180000 });
   await page.waitForTimeout(2500);
+  // la semence du monde factice tourne sous l'acteur « Demo-Saat » : on attend qu'elle rende la main, on pose le prénom
+  // inventé, puis l'écran est rouvert — deux fois, la semence pouvant reprendre la main entre-temps
   // (chaînes : vitest réécrirait un import() écrit dans la fonction)
-  await page.waitForFunction('import("/src/lib/verlauf.js").then((m) => { const a = m.verlaufAkteur(); return !!a && !!a.name && a.name !== "Demo-Saat"; })', null, { timeout: 15000, polling: 500 }).catch(() => {});
-  await page.evaluate('import("/src/lib/verlauf.js").then((m) => { const a = m.verlaufAkteur() || {}; if (!a.name || a.name === "Demo-Saat") m.setVerlaufAkteur({ ...a, name: "Maren (erfunden)" }); })');
   const zuerst = view === "lage" ? "konto" : "lage";
-  for (const v of [zuerst, view]) {
-    await page.evaluate((x) => { const b = document.querySelector(`.side [data-view="${x}"]`); if (b) b.click(); window.scrollTo(0, 0); }, v);
-    await page.waitForTimeout(v === view ? 6000 : 1200);
+  for (let runde = 0; runde < 2; runde += 1) {
+    await page.waitForFunction('import("/src/lib/verlauf.js").then((m) => { const a = m.verlaufAkteur(); return !!a && !!a.name && a.name !== "Demo-Saat"; })', null, { timeout: 15000, polling: 500 }).catch(() => {});
+    await page.evaluate('import("/src/lib/verlauf.js").then((m) => { const a = m.verlaufAkteur() || {}; if (!a.name || a.name === "Demo-Saat") m.setVerlaufAkteur({ ...a, name: "Maren (erfunden)" }); })');
+    for (const v of [zuerst, view]) {
+      await page.evaluate((x) => { const b = document.querySelector(`.side [data-view="${x}"]`); if (b) b.click(); window.scrollTo(0, 0); }, v);
+      await page.waitForTimeout(v === view ? 5000 : 1200);
+    }
   }
   return { ctx, page };
 }
