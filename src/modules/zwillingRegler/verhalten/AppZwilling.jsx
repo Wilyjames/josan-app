@@ -35,7 +35,7 @@ import { bestaetigungRepository } from "../../bestaetigung/repository.js";
 import { wochenStatus } from "../../bestaetigung/logic.js";
 import { useMinutenTakt } from "../../bestaetigung/hooks.js";
 import { fristenStand } from "../leitstand/fristenWirken.js";
-import { planAblaufBefund, planAuffaelligBefund, naechsteWoche } from "./planZwilling.js"; import { einsatzRuhigAn, abdeckungRuhig, ablaufRuhig } from "../../../lib/hotfixEinsatzRuhig1215.js"; const abdeckungKurz = (d) => abdeckungRuhig(abdeckungBefund(d), d); const ablaufKurz = (d) => ablaufRuhig(planAblaufBefund(d));   // hotfix:einsatz_ruhig_1215 : les deux cartes au-dessus du Wochenplan en une ligne (AUS : les règles d'aujourd'hui)
+import { planAblaufBefund, planAuffaelligBefund, naechsteWoche } from "./planZwilling.js"; import { einsatzRuhigAn, abdeckungRuhig, ablaufRuhig } from "../../../lib/hotfixEinsatzRuhig1215.js"; const abdeckungKurz = (d) => abdeckungRuhig(abdeckungBefund(d), d); const ablaufKurz = (d) => ablaufRuhig(planAblaufBefund(d)); import { gewohnheitRuhigAn, gewohnheitRuhig } from "../../../lib/hotfixGewohnheitRuhig1215.js"; const gewohnheitKurz = (d) => gewohnheitRuhig(planAuffaelligBefund(d));   // hotfix:einsatz_ruhig_1215 : les deux cartes au-dessus du Wochenplan en une ligne (AUS : les règles d'aujourd'hui)
 
 const ein = (an) => (an === undefined ? modulVerhaltenAn() : !!an);
 const montagIso = (w) => { const d = w ? dayDate(w.monday, 0) : null; return d ? isoDay(d) : ""; };
@@ -113,7 +113,7 @@ function PlanAblaufInnen({ weeks, waehlen, heute, jetzt, waState, statusMap, fri
 function PlanAuffaelligInnen({ weeks, week }) {
   const daten = useMemo(() => ({ weeks: Array.isArray(weeks) ? weeks : null, week }), [weeks, week]);
   if (!week) return null;
-  return <ZwillingBefund an rechne={planAuffaelligBefund} daten={daten} ueber="Zwilling · Gewohnheit der Woche" anker="zwilling.plan-auffaellig" />;
+  return <ZwillingBefund an rechne={gewohnheitRuhigAn() ? gewohnheitKurz : planAuffaelligBefund} daten={daten} ueber="Zwilling · Gewohnheit der Woche" anker="zwilling.plan-auffaellig" />;
 }
 
 /** `abdeckung` : bancs et scènes (sinon calculée après le premier dessin). `waehlen(i)` : la semaine du plan (setWi).
