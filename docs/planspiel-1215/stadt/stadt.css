@@ -1,7 +1,7 @@
 /* Planspiel 1215 · Stadt 3D — scène, étiquettes, légende de la grammaire. Pas de px sauf 1px. */
 .zs-buehne{position:relative;height:clamp(30rem,74vh,54rem);border-radius:calc(var(--tbd-r-xl) - .25rem);overflow:hidden;background:#0C1118;touch-action:none}
 .zs-buehne .zs-gl{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
-.zs-labels{position:absolute;inset:0;cursor:grab}
+.zs-labels{position:absolute;inset:0;z-index:1;cursor:grab}
 .zs-lab{font-family:var(--tbd-font);color:#EEF2F7;white-space:nowrap;text-align:center;line-height:1.15;pointer-events:auto;cursor:pointer;
  font-size:calc(.78rem * var(--s,1));text-shadow:0 0 .25rem #0C1118,0 0 .5rem #0C1118,0 0 .75rem #0C1118;transition:opacity .2s}
 .zs-lab.t{font-weight:700}
@@ -13,7 +13,7 @@
 .zs-lab.pill{padding:.1rem .45rem;border-radius:62rem;background:rgba(14,19,26,.78);border:1px solid rgba(233,201,121,.45)}
 .zs-lab.aus{opacity:.12}
 .zs-blick{position:absolute;left:.75rem;right:.75rem;top:.75rem;z-index:3;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;pointer-events:none}
-.zs-satz{pointer-events:auto;padding:.5rem .875rem;border-radius:var(--tbd-r);background:rgba(14,19,26,.82);border:1px solid rgba(233,201,121,.4);color:#EEF2F7;font-size:var(--fs-md);font-weight:600;backdrop-filter:blur(.375rem)}
+.zs-satz{pointer-events:auto;padding:.5rem .875rem;border-radius:var(--tbd-r);background:rgba(14,19,26,.94);border:1px solid rgba(233,201,121,.4);color:#EEF2F7;font-size:var(--fs-md);font-weight:600;backdrop-filter:blur(.375rem)}
 .zs-satz b{color:#FF6B60}.zs-satz em{font-style:normal;color:#E9C979}
 .zs-zoom{position:absolute;right:.75rem;bottom:.75rem;z-index:3;display:flex;flex-direction:column;gap:.25rem}
 .zs-zoom button{min-width:2.75rem;min-height:2.75rem;border-radius:.625rem;border:1px solid rgba(233,201,121,.45);background:rgba(14,19,26,.82);color:#EEF2F7;font-weight:700;font-size:var(--fs-xs);cursor:pointer;padding:0 .625rem;text-align:left}

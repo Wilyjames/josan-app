@@ -1,11 +1,11 @@
 # Stadt 3D — banc « rien ne manque » (PRUEFUNG)
 
-Généré par `scripts/planspiel-1215/stadt-pruefen.cjs` le 2026-12-15 05:24 UTC. Base : `inventar/inventar.json` (914 éléments, 706 interactions dont 183 Drähte, 21 scénarios, 11 hiérarchies, 70 phases, 61 mots).
-Couches présentes : kern, kette, netz, wechsel (fichiers : schicht-kern.js, schicht-kette.js, schicht-netz.js, schicht-wechsel.js). Ids dans la ville : 1018 (cliquables : 1017).
+Généré par `scripts/planspiel-1215/stadt-pruefen.cjs` le 2026-12-15 05:33 UTC. Base : `inventar/inventar.json` (914 éléments, 706 interactions dont 183 Drähte, 21 scénarios, 11 hiérarchies, 70 phases, 61 mots).
+Couches présentes : kern, kette, netz, wechsel, zeit (fichiers : schicht-kern.js, schicht-kette.js, schicht-netz.js, schicht-wechsel.js, schicht-zeit.js). Ids dans la ville : 1065 (cliquables : 1064).
 
 ## Résumé
 
-**Éléments 617/914 · interactions 308/706 · scénarios 9/21 · hiérarchies 5/11 · phases 38/70 · mots obligatoires 21/30 · comptes 22/27 · erreurs console 0 · débordement OUI · plan 2D 2 ids absents · FPS 1440 0.7.**
+**Éléments 635/914 · interactions 316/706 · scénarios 9/21 · hiérarchies 5/11 · phases 39/70 · mots obligatoires 21/30 · comptes 26/27 · erreurs console 0 · débordement aucun · plan 2D 2 ids absents · FPS 1440 2.6.**
 
 Comment un élément est « trouvé » : (id) l'id d'inventaire est cité dans un info() ; (table) table de correspondance du banc ; (code) un code du nom (snake_case, Glied n, Korrektur n, code d'assistant) est le dernier segment d'un id ; (texte) les mots du nom se lisent dans un même info() ou une même étiquette. Une interaction est trouvée si ses deux bouts sont trouvés et reliés (bezug d'une couche, ou un même pas de scénario), ou si son id / son texte est dans une Wechselwirkung. « texte » est une preuve faible : à confirmer à l'œil.
 
@@ -14,15 +14,15 @@ Comment un élément est « trouvé » : (id) l'id d'inventaire est cité dans u
 | Contrôle | Attendu | Trouvé | État |
 |---|---|---|---|
 | Erreurs de console (5 pages) | 0 | 0 | OK |
-| Ids cliquables avec info().satz | 1017 | 1017 | OK |
-| Ids cliquables dans le registre (element-motor.json construit, 986 entrées) | 1017 | 977 | MANQUE |
-| Plan 2D : tous les ids placés | 1016 | 1016 (dont 25 paie sans lien) | OK |
-| Débordement horizontal 1440 dunkel | 0 | 1 : aside.zw-panel → 1856 | MANQUE |
-| Débordement horizontal 1440 hell | 0 | 1 : aside.zw-panel → 1856 | MANQUE |
+| Ids cliquables avec info().satz | 1064 | 1064 | OK |
+| Ids cliquables dans le registre (element-motor.json construit, 1090 entrées) | 1064 | 1064 | OK |
+| Plan 2D : tous les ids placés | 1063 | 1063 (dont 26 paie sans lien) | OK |
+| Débordement horizontal 1440 dunkel | 0 | 0 | OK |
+| Débordement horizontal 1440 hell | 0 | 0 | OK |
 | Débordement horizontal 390 hell | 0 | 0 | OK |
 | Débordement horizontal 390 dunkel | 0 | 0 | OK |
-| FPS moyen 1440 (après 6 s, sur 3 s, swiftshader logiciel) | ≥ 30 visé | 0.7 | LENT (rendu logiciel) |
-| Meshes et lignes dans la scène | < 3000 visé | 2922 | OK |
+| FPS moyen 1440 (après 6 s, sur 3 s, swiftshader logiciel) | ≥ 30 visé | 2.6 | LENT (rendu logiciel) |
+| Meshes et lignes dans la scène | < 3000 visé | 3138 | LOURD |
 | Clic sur une Wechselwirkung → panneau | ouvert | ww.1 ouvert | OK |
 
 ## 2. Comptes
@@ -30,18 +30,18 @@ Comment un élément est « trouvé » : (id) l'id d'inventaire est cité dans u
 | Élément | Attendu | Trouvé | État |
 |---|---|---|---|
 | Glieder g1…g7 | 7 | 7 | OK |
-| Bedingungen bed.* | 8 | 9 | MANQUE |
+| Bedingungen bed.* | 8 | 8 | OK |
 | Funktionen fn.* | 17 | 17 | OK |
 | Abläufe abl.* | 53 | 53 | OK |
-| Signale sig.* | 46 | 47 | MANQUE |
+| Signale sig.* | 46 | 46 | OK |
 | Starter start.* | 8 | 8 | OK |
 | Profile prof.* (15) | 15 | 15 | OK |
-| Module mod.* | 72 | 73 | MANQUE |
+| Module mod.* (+ mod.konzept) | 72 | 73 | MANQUE |
 | Bereiche ber.* | 9 | 9 | OK |
 | Katalog 1535 (kat) | 1535 | 1535 | OK |
 | Organe org.* | 7 | 7 | OK |
-| Anschlüsse | 7 | 0 | MANQUE |
-| Fähigkeiten | 12 | 0 | MANQUE |
+| Anschlüsse anschl.* | 7 | 7 | OK |
+| Fähigkeiten faehig.* | 12 | 12 | OK |
 | Assistenten as.* | 184 | 184 | OK |
 | Handlungsketten kette.* | 10 | 10 | OK |
 | Ereignisse ev.* | 8 | 8 | OK |
@@ -50,7 +50,7 @@ Comment un élément est « trouvé » : (id) l'id d'inventaire est cité dans u
 | Zoomstufen [data-zoom] | 5 | 5 | OK |
 | Sichten | 3 | 3 | OK |
 | Pläne | 3 | 3 | OK |
-| Ausnahmen aus.* | — | 75 | info |
+| Ausnahmen aus.<n> | — | 17 | info |
 | Verteilregeln kat.regel.* | 11 | 11 | OK |
 | Autonomie auto.* | 5 | 5 | OK |
 | Phasen phase.* | — | 19 | info |
@@ -61,20 +61,20 @@ Comment un élément est « trouvé » : (id) l'id d'inventaire est cité dans u
 
 | Famille · groupe | Attendu | Trouvé | id/table/code | texte | État |
 |---|---|---|---|---|---|
-| Regelkreis · Soll | 11 | 5 | 3 | 2 | MANQUE 6 |
+| Regelkreis · Soll | 11 | 5 | 4 | 1 | MANQUE 6 |
 | Regelkreis · Abweichung | 9 | 6 | 3 | 3 | MANQUE 3 |
-| Regelkreis · Ist | 5 | 1 | 0 | 1 | MANQUE 4 |
+| Regelkreis · Ist | 5 | 2 | 0 | 2 | MANQUE 3 |
 | Regelkreis · Regler | 2 | 2 | 2 | 0 | OK |
 | Regelkreis · Hebel | 6 | 2 | 2 | 0 | MANQUE 4 |
-| Regelkreis · Störungen | 17 | 11 | 6 | 5 | MANQUE 6 |
+| Regelkreis · Störungen | 17 | 11 | 7 | 4 | MANQUE 6 |
 | Regelkreis · Vorsteuerung | 7 | 3 | 0 | 3 | MANQUE 4 |
 | Regelkreis · Beobachter | 5 | 4 | 4 | 0 | MANQUE 1 |
 | Regelkreis · Totzeit | 5 | 3 | 3 | 0 | MANQUE 2 |
 | Regelkreis · Frische | 4 | 1 | 0 | 1 | MANQUE 3 |
-| Regelkreis · Fristen | 9 | 1 | 0 | 1 | MANQUE 8 |
+| Regelkreis · Fristen | 9 | 1 | 1 | 0 | MANQUE 8 |
 | Regelkreis · Soll-Rang | 8 | 6 | 2 | 4 | MANQUE 2 |
 | Regelkreis · Engpass | 3 | 1 | 1 | 0 | MANQUE 2 |
-| Regelkreis · Kacheln | 7 | 5 | 2 | 3 | MANQUE 2 |
+| Regelkreis · Kacheln | 7 | 6 | 2 | 4 | MANQUE 1 |
 | Kette der Stunde · Kette | 2 | 1 | 0 | 1 | MANQUE 1 |
 | Kette der Stunde · Glieder | 7 | 7 | 7 | 0 | OK |
 | Kette der Stunde · Teilstufen | 3 | 1 | 1 | 0 | MANQUE 2 |
@@ -82,14 +82,14 @@ Comment un élément est « trouvé » : (id) l'id d'inventaire est cité dans u
 | Kette der Stunde · Baustellen/Schichten | 8 | 0 | 0 | 0 | MANQUE 8 |
 | Kette der Stunde · Anzeigen | 3 | 2 | 1 | 1 | MANQUE 1 |
 | Kette der Stunde · Wochenplan | 4 | 1 | 0 | 1 | MANQUE 3 |
-| Bedingungen · Bedingungen | 15 | 9 | 8 | 1 | MANQUE 6 |
-| Ausnahmen/Optionen · File | 3 | 2 | 0 | 2 | MANQUE 1 |
+| Bedingungen · Bedingungen | 15 | 9 | 9 | 0 | MANQUE 6 |
+| Ausnahmen/Optionen · File | 3 | 2 | 1 | 1 | MANQUE 1 |
 | Ausnahmen/Optionen · Zuordnung | 2 | 2 | 2 | 0 | OK |
 | Ausnahmen/Optionen · Ausnahmen | 4 | 3 | 1 | 2 | MANQUE 1 |
 | Ausnahmen/Optionen · Optionen | 5 | 2 | 2 | 0 | MANQUE 3 |
 | Handlungsketten · Mechanik | 11 | 2 | 1 | 1 | MANQUE 9 |
 | Handlungsketten · Ketten | 14 | 10 | 7 | 3 | MANQUE 4 |
-| Handlungsketten · Schritte | 36 | 36 | 20 | 16 | OK |
+| Handlungsketten · Schritte | 36 | 36 | 34 | 2 | OK |
 | Josan-Netz · Struktur | 1 | 1 | 0 | 1 | OK |
 | Josan-Netz · Funktionen | 19 | 18 | 10 | 8 | MANQUE 1 |
 | Josan-Netz · Träger | 3 | 1 | 1 | 0 | MANQUE 2 |
@@ -97,46 +97,46 @@ Comment un élément est « trouvé » : (id) l'id d'inventaire est cité dans u
 | Josan-Netz · Signale | 60 | 49 | 48 | 1 | MANQUE 11 |
 | Josan-Netz · Drähte | 4 | 0 | 0 | 0 | MANQUE 4 |
 | Josan-Netz · Abläufe | 62 | 56 | 52 | 4 | MANQUE 6 |
-| Josan-Netz · Lebendes | 15 | 2 | 0 | 2 | MANQUE 13 |
-| Josan-Netz · Stufen | 7 | 1 | 1 | 0 | MANQUE 6 |
+| Josan-Netz · Lebendes | 15 | 3 | 1 | 2 | MANQUE 12 |
+| Josan-Netz · Stufen | 7 | 2 | 2 | 0 | MANQUE 5 |
 | Josan-Netz · Eskalation | 3 | 2 | 0 | 2 | MANQUE 1 |
 | Josan-Netz · Einstellungen | 12 | 3 | 1 | 2 | MANQUE 9 |
 | Josan-Netz · Blockaden | 3 | 3 | 1 | 2 | OK |
-| Josan-Netz · Motor 15 min | 9 | 0 | 0 | 0 | MANQUE 9 |
-| Josan-Netz · Rechnen | 15 | 2 | 0 | 2 | MANQUE 13 |
+| Josan-Netz · Motor 15 min | 9 | 1 | 1 | 0 | MANQUE 8 |
+| Josan-Netz · Rechnen | 15 | 3 | 0 | 3 | MANQUE 12 |
 | Josan-Netz · Bildschirme | 19 | 2 | 0 | 2 | MANQUE 17 |
 | Profile · Profile 15 | 15 | 15 | 4 | 11 | OK |
 | Profile · Profile Terrain | 4 | 4 | 1 | 3 | OK |
 | Profile · Zustände | 4 | 1 | 0 | 1 | MANQUE 3 |
-| Profile · Vertretung | 5 | 2 | 1 | 1 | MANQUE 3 |
+| Profile · Vertretung | 5 | 2 | 2 | 0 | MANQUE 3 |
 | Profile · Bildschirme | 5 | 1 | 0 | 1 | MANQUE 4 |
-| Profile · Ziele | 53 | 48 | 34 | 14 | MANQUE 5 |
+| Profile · Ziele | 53 | 48 | 35 | 13 | MANQUE 5 |
 | Katalog & Verteilung · Katalog | 7 | 3 | 1 | 2 | MANQUE 4 |
 | Katalog & Verteilung · Verteilung | 8 | 4 | 3 | 1 | MANQUE 4 |
 | Katalog & Verteilung · 11 Regeln | 11 | 7 | 0 | 7 | MANQUE 4 |
 | Autonomie · Stufen | 5 | 5 | 2 | 3 | OK |
-| Autonomie · Skala | 5 | 2 | 0 | 2 | MANQUE 3 |
-| Autonomie · Eine Hand | 2 | 0 | 0 | 0 | MANQUE 2 |
+| Autonomie · Skala | 5 | 3 | 2 | 1 | MANQUE 2 |
+| Autonomie · Eine Hand | 2 | 1 | 1 | 0 | MANQUE 1 |
 | Autonomie · Selbstständigkeit | 2 | 1 | 1 | 0 | MANQUE 1 |
-| Autonomie · Autopilot | 10 | 4 | 0 | 4 | MANQUE 6 |
+| Autonomie · Autopilot | 10 | 4 | 1 | 3 | MANQUE 6 |
 | Autonomie · Garde-fous | 3 | 0 | 0 | 0 | MANQUE 3 |
 | Autonomie · Josan | 1 | 0 | 0 | 0 | MANQUE 1 |
-| Regler · Seite | 6 | 2 | 0 | 2 | MANQUE 4 |
+| Regler · Seite | 6 | 3 | 0 | 3 | MANQUE 3 |
 | Regler · 10 Reiter | 10 | 6 | 2 | 4 | MANQUE 4 |
 | Regler · Stellschrauben | 3 | 0 | 0 | 0 | MANQUE 3 |
-| Regler · Simulation | 18 | 6 | 0 | 6 | MANQUE 12 |
+| Regler · Simulation | 18 | 10 | 1 | 9 | MANQUE 8 |
 | Organe/Anschlüsse/Assistenten · 7 Organe | 8 | 7 | 0 | 7 | MANQUE 1 |
 | Organe/Anschlüsse/Assistenten · Zeichen-Organe | 2 | 2 | 2 | 0 | OK |
-| Organe/Anschlüsse/Assistenten · 7 Anschlüsse | 7 | 5 | 1 | 4 | MANQUE 2 |
+| Organe/Anschlüsse/Assistenten · 7 Anschlüsse | 7 | 5 | 2 | 3 | MANQUE 2 |
 | Organe/Anschlüsse/Assistenten · Nicht verbunden | 5 | 1 | 0 | 1 | MANQUE 4 |
-| Organe/Anschlüsse/Assistenten · Gemeinsames | 1 | 0 | 0 | 0 | MANQUE 1 |
+| Organe/Anschlüsse/Assistenten · Gemeinsames | 1 | 1 | 1 | 0 | OK |
 | Module · Module | 11 | 4 | 1 | 3 | MANQUE 7 |
 | Module · 9 Bereiche | 9 | 9 | 9 | 0 | OK |
 | Module · 67 Verhalten | 67 | 67 | 66 | 1 | OK |
-| Schalter · Schalter | 6 | 3 | 0 | 3 | MANQUE 3 |
+| Schalter · Schalter | 6 | 4 | 1 | 3 | MANQUE 2 |
 | Ebenen/Dimensionen/Phasen · Planspiel-Rahmen | 17 | 3 | 1 | 2 | MANQUE 14 |
 | Ebenen/Dimensionen/Phasen · 12 Fähigkeiten | 12 | 7 | 0 | 7 | MANQUE 5 |
-| Ebenen/Dimensionen/Phasen · Zeit | 8 | 1 | 1 | 0 | MANQUE 7 |
+| Ebenen/Dimensionen/Phasen · Zeit | 8 | 4 | 1 | 3 | MANQUE 4 |
 | Ebenen/Dimensionen/Phasen · Objekte (Plan C) | 11 | 3 | 0 | 3 | MANQUE 8 |
 | Ebenen/Dimensionen/Phasen · Einheiten | 1 | 1 | 1 | 0 | OK |
 | Ebenen/Dimensionen/Phasen · Rechte | 1 | 0 | 0 | 0 | MANQUE 1 |
@@ -168,29 +168,29 @@ Comment un élément est « trouvé » : (id) l'id d'inventaire est cité dans u
 | Groupe | Attendu | Trouvé | État |
 |---|---|---|---|
 | Regelkreis: Soll-Abstieg | 15 | 7 | MANQUE 8 |
-| Regelkreis: Ist-Messung | 16 | 9 | MANQUE 7 |
-| Regelkreis: geschlossene Schleife (K ch. 2) | 7 | 2 | MANQUE 5 |
-| Störung → … → Profil (Krankmeldung) | 24 | 7 | MANQUE 17 |
-| Ereignisse (Kap. 13): wer wird gleichzeitig benachrichtigt | 17 | 9 | MANQUE 8 |
-| Vorsteuerung | 7 | 2 | MANQUE 5 |
-| Beobachter · Totzeit · Frische | 10 | 5 | MANQUE 5 |
-| Regelung (Schleife schließen) | 5 | 1 | MANQUE 4 |
+| Regelkreis: Ist-Messung | 16 | 10 | MANQUE 6 |
+| Regelkreis: geschlossene Schleife (K ch. 2) | 7 | 3 | MANQUE 4 |
+| Störung → … → Profil (Krankmeldung) | 24 | 8 | MANQUE 16 |
+| Ereignisse (Kap. 13): wer wird gleichzeitig benachrichtigt | 17 | 10 | MANQUE 7 |
+| Vorsteuerung | 7 | 1 | MANQUE 6 |
+| Beobachter · Totzeit · Frische | 10 | 6 | MANQUE 4 |
+| Regelung (Schleife schließen) | 5 | 2 | MANQUE 3 |
 | Fristen | 5 | 0 | MANQUE 5 |
-| Profil, Kacheln, Tempo, Lernen | 8 | 2 | MANQUE 6 |
+| Profil, Kacheln, Tempo, Lernen | 8 | 3 | MANQUE 5 |
 | Kette: Bedingungen, Ausnahmen, Module | 19 | 6 | MANQUE 13 |
-| Handlungsketten | 19 | 11 | MANQUE 8 |
+| Handlungsketten | 19 | 10 | MANQUE 9 |
 | Netz: Struktur | 17 | 1 | MANQUE 16 |
 | Netz: Starten (134 startet) | 11 | 1 | MANQUE 10 |
 | Netz: Melden, weitergeben, schließen | 9 | 0 | MANQUE 9 |
 | Netz: Eskalation | 8 | 3 | MANQUE 5 |
 | Netz: Steuern, sehen, messen, lernen | 29 | 3 | MANQUE 26 |
-| Katalog → Profile (Verteilung) | 28 | 10 | MANQUE 18 |
+| Katalog → Profile (Verteilung) | 28 | 11 | MANQUE 17 |
 | Abwesenheit → Vertretung / Träger | 6 | 1 | MANQUE 5 |
 | Profilschleife: Ziel → Regel → Fakt → Ist | 8 | 0 | MANQUE 8 |
 | Regler: Simulationen | 15 | 2 | MANQUE 13 |
 | Autonomie → wer handelt | 14 | 4 | MANQUE 10 |
-| Anschlüsse: Assistenten ↔ Schleife | 43 | 11 | MANQUE 32 |
-| Module (Kap. 6): Wechselwirkungen in den Vierteln | 24 | 16 | MANQUE 8 |
+| Anschlüsse: Assistenten ↔ Schleife | 43 | 12 | MANQUE 31 |
+| Module (Kap. 6): Wechselwirkungen in den Vierteln | 24 | 17 | MANQUE 7 |
 | Ein Klick verbindet (Planspiel) | 7 | 2 | MANQUE 5 |
 | Drähte (183) | 183 | 58 | MANQUE 125 |
 | Starter (8, Server ohne Browser) | 8 | 4 | MANQUE 4 |
@@ -234,7 +234,7 @@ Comment un élément est « trouvé » : (id) l'id d'inventaire est cité dans u
 | EB-09 Autopilot-Domänen | 1 | 1 | OK |
 | EB-10 Verteilungsebenen | 1 | 1 | OK |
 | EB-11 Ansichten / Pläne / Schirme / Reife | 1 | 1 | OK |
-| Phasen · chronologie | 11 | 8 | MANQUE 3 |
+| Phasen · chronologie | 11 | 9 | MANQUE 2 |
 | Phasen · umsetzung | 8 | 8 | OK |
 | Phasen · audit | 2 | 0 | MANQUE 2 |
 | Phasen · korrektur | 15 | 15 | OK |
@@ -311,7 +311,7 @@ Candidats : 57 · dessinés ici : 40 · déjà reliés par une autre couche (non
 
 ## 7. Manques, par couche (avec suggestion)
 
-### kern — 180 point(s)
+### kern — 164 point(s)
 
 - élément E-0003 « Soll je Bedingung (0 Std. blockiert erlaubt oder Wert der Leitung bedingung:<k>) » (Soll ; dessin prévu : Grüne Soll-Marke an jeder Schranke der Unterstation)
 - élément E-0004 « Soll je Profil (soll_h, budget_h) » (Soll ; dessin prévu : Goldener Faden vom Gleis-Soll zum Stellwerk des Profils)
@@ -325,7 +325,6 @@ Candidats : 57 · dessinés ici : 40 · déjà reliés par une autre couche (non
 - élément E-0021 « Ist (gemessen, nie eingetippt) » (Ist ; dessin prévu : Volles Licht auf dem Bahnsteig)
 - élément E-0022 « Weg einer Schicht je Glied: ja · offen · nein · null » (Ist ; dessin prévu : Ein Wagen mit 8 Lichtpunkten, den man verfolgen kann)
 - élément E-0023 « Messzustände: gemessen · noch nicht erfasst · nicht gemessen · nicht gelesen · ohne Quelle » (Ist ; dessin prévu : Voll / schraffiert orange / grau / grau gepunktet / transparent)
-- élément E-0024 « Historie zwilling_kette_woche (eine Zeile je geschlossene Woche, nie geschätzt) » (Ist ; dessin prévu : Rolle, die jede Woche ins Archiv neben dem Turm geht)
 - élément E-0029 « ZIEL_HEBEL (Hebel je Ziel) + ‚ohne Hebel wird kein Ziel gesetzt‘ » (Hebel ; dessin prévu : Hebel hängt am Ziel-Zifferblatt)
 - élément E-0030 « GLIED_VIEW (Hebel je Glied): 1 projekte · 2 plan · 3 unbest · 4 durchfuehrung · 5 ln · 6 l » (Hebel ; dessin prévu : Weiche von jeder Gare zum Modul-Viertel)
 - élément E-0031 « QUER-Wirkung je Domäne (hilft / belastet) » (Hebel ; dessin prévu : Grüne/rote Pfeile von der Option zu den Gares)
@@ -359,7 +358,6 @@ Candidats : 57 · dessinés ici : 40 · déjà reliés par une autre couche (non
 - élément E-0090 « Held-Satz: ‚„X“ liegt am weitesten unter seinem Soll: − n Std.‘ / ‚Die Kette hält: keine S » (Engpass ; dessin prévu : Großes Banner über der Linie)
 - élément E-0091 « Knappe Ressource zuerst geschützt (qualifizierte Sakra) » (Engpass ; dessin prévu : Gepunkteter Schutzschild)
 - élément E-0092 « Leitstand (‚Gesamter Regelkreis‘, Lage GF/Admin) » (Kacheln ; dessin prévu : Große Glasfront des Turms)
-- élément E-0098 « Zeitraum-Schieber: Vorwoche (nachgespielt) · Diese Woche (bis gestern) · Nächste Woche (Vo » (Kacheln ; dessin prévu : Drehscheibe links der Linie)
 - élément E-0146 « Kompass-Fakt / Fall {id, regel, text, sid, baustelle, tag, person, betroffen, anzahl, vera » (File ; dessin prévu : Fähnchen auf der Abfahrtstafel)
 - élément E-0151 « ausnahmenDeckel = max(beauftragt, geplant) — ‚höchstens die Stunden der Woche‘ » (Ausnahmen ; dessin prévu : Zeichen ≤ am Wagen)
 - élément E-0153 « Optionen: 2–3 echte Türen ; 1. = ‚Jetzt lösen‘ (Tür des Kompass) ; sonst ‚In die Aufgabenl » (Optionen ; dessin prévu : 2–3 Fahrkarten an jedem Wagen)
@@ -379,8 +377,6 @@ Candidats : 57 · dessinés ici : 40 · déjà reliés par une autre couche (non
 - élément E-0562 « Geschützter Fakt (Paie, Abwesenheit) → nur seine Titulare » (Verteilung ; dessin prévu : Versiegelte graue Karte)
 - élément E-0569 « Netz 0–3 → eine Skala: 0 Aus → 1 · 1 Vorschlagen → 2 · 2 Auto mit Einspruch → 4 · 3 Auto → » (Skala ; dessin prévu : Doppelte Legende 1–5 ↔ 0–3)
 - élément E-0572 « Verlauf nötig (28 T): Stufe 3 = ≥ 10 Ausführungen, ≤ 10 % korrigiert ; Stufe 4 = ≥ 30, ≤ 5 » (Skala ; dessin prévu : Treppe 1→4 an der Zeile)
-- élément E-0573 « zwilling_autonomie_messung (ausgefuehrt / korrigiert / fehler) » (Skala ; dessin prévu : volles Licht)
-- élément E-0574 « Eine Hand: HAND_NOETIG_SAMMEL = 3 (Etappe läuft auf dem gemeinsamen Ja) · HAND_NOETIG_ALLE » (Eine Hand ; dessin prévu : Goldene Hand)
 - élément E-0575 « Netz-Auto-Geste, deren Zeile nicht Stufe 4 ist → fällt auf ‚wartet auf Ja‘ zurück » (Eine Hand ; dessin prévu : Hand zieht sich zurück, Karte fliegt)
 - élément E-0576 « Selbstständigkeit 1–5 global / je Bereich (Start global 4, projekte 2 ; Lohn immer 1 ; 10  » (Selbstständigkeit ; dessin prévu : Großer Schieber am GF-Stellwerk)
 - élément E-0578 « Autopilot-Leser: ‚alles läuft von allein, außer der Lohn‘ — autopilot_stufe(d) ≥ 4 handelt » (Autopilot ; dessin prévu : Depotchef)
@@ -397,7 +393,6 @@ Candidats : 57 · dessinés ici : 40 · déjà reliés par une autre couche (non
 - élément E-0595 « Reiter Fristen (5 Arten × 3 Portées × 3 Einheiten ; Durchspielen vor Speichern) » (10 Reiter ; dessin prévu : Fenster im Regler-Turm)
 - élément E-0597 « Reiter Vergleich (6 Sorten, A / B nebeneinander, Urteil, Heute/A/B) » (10 Reiter ; dessin prévu : Fenster im Regler-Turm)
 - élément E-0598 « Reiter Selbstständigkeit (Verteilung auf 5 Stufen ; ‚Für Fachleute: jede Zeile einzeln‘) » (10 Reiter ; dessin prévu : Fenster im Regler-Turm)
-- élément E-0603 « ReglerKarte in Mein Zwilling (ganzes Büro) » (Seite ; dessin prévu : volles Licht)
 - élément E-0604 « SollZiele (Soll je Regelkreis: zugelassene Fälle, Startwert 0 ; 8 Bedingungen in Std./Woch » (Seite ; dessin prévu : volles Licht)
 - élément E-0605 « Erweitert (5 Netz-Karten: Signal-Regler, Kanal, Eskalation, Funktion, Schritt-Steuerung) » (Seite ; dessin prévu : volles Licht)
 - élément E-0607 « Refus in Klartext (55000 ‚Der Regler ist gerade ausgeschaltet.‘, 23P01, 42501, PT409, 0A00 » (Seite ; dessin prévu : volles Licht)
@@ -405,16 +400,12 @@ Candidats : 57 · dessinés ici : 40 · déjà reliés par une autre couche (non
 - élément E-0609 « ‚wirkt auf‘ (Pearson ≥ 0,5 auf ≥ 4 gemeinsamen Wochen, sonst ‚angenommen‘) — ‚hängt zusamm » (Stellschrauben ; dessin prévu : Kabel zu den nachgelagerten Gares, Dicke = Korrelation, transparent we)
 - élément E-0610 « Querwirkung gemessen (Übertragungsrate Glied g → j) » (Stellschrauben ; dessin prévu : volles Licht)
 - élément E-0612 « Simulationssorte: Personal fällt aus (‚drei Sipo krank‘) » (Simulation ; dessin prévu : Gleis im Probebahnhof)
-- élément E-0613 « Simulationssorte: Baustelle fällt aus » (Simulation ; dessin prévu : Gleis im Probebahnhof)
-- élément E-0614 « Simulationssorte: Büro fehlt (Vertretung) » (Simulation ; dessin prévu : Gleis im Probebahnhof)
 - élément E-0617 « Simulationssorte: Machbarkeit der Woche » (Simulation ; dessin prévu : Gleis im Probebahnhof)
 - élément E-0619 « Simulationssorte: Neue Baustelle (‚übernehmen‘ öffnet ‚Neues Projekt‘) » (Simulation ; dessin prévu : Gleis im Probebahnhof)
-- élément E-0620 « Simulationssorte: gemischt (simulierenGemischt) » (Simulation ; dessin prévu : Gleis im Probebahnhof)
 - élément E-0621 « Szenario (zwilling_szenario: speichern → Entwurf / Training → annehmen / übernehmen / verw » (Simulation ; dessin prévu : volles Licht)
 - élément E-0624 « Hebel-Rejeu (28 T) · Woche nachspielen » (Simulation ; dessin prévu : Geisterzüge)
 - élément E-0625 « Durchspielen: Zeitschieber zeichnet die Kette Woche für Woche neu (4 Wochen), alt vs neu » (Simulation ; dessin prévu : Zwei Geisterzüge)
 - élément E-0626 « Knopf der bestehenden Geste erscheint, wenn das Ergebnis passt (Frist einstellen, Vertretu » (Simulation ; dessin prévu : Knopf neben der Simulation)
-- élément E-0627 « Ein einziger Simulator auf der Kopie der Minute (Plan + Unterkunft + Fahrten + Fristen) ;  » (Simulation ; dessin prévu : Gepunktete große Maquette)
 - élément E-0628 « ‚Übernehmen‘ = exakt das Simulierte » (Simulation ; dessin prévu : Halb gepunktet)
 - élément E-0638 « ~90 Bausteine (Konzept, Familien) / 184 Zeilen (Inventar 6, jeder sichtbare Baustein) » (7 Organe ; dessin prévu : volles Licht)
 - élément E-0640 « Anschluss 2: Alle Sinne schreiben ein (Fakt trägt stunden, geschaetzt) » (7 Anschlüsse ; dessin prévu : Brücke voll + Teil gepunktet)
@@ -423,8 +414,7 @@ Candidats : 57 · dessinés ici : 40 · déjà reliés par une autre couche (non
 - élément E-0648 « Simulatoren abseits: Fachfragen Simulieren/Vergleichen, Planungsassistent Was wäre wenn/Ve » (Nicht verbunden ; dessin prévu : Kleine gepunktete Maquetten)
 - élément E-0649 « Publizierte Fakten außerhalb der Stunden der Kette: Plausibilität, FG-Probleme, Leerstand, » (Nicht verbunden ; dessin prévu : Graues Licht zum Turm)
 - élément E-0650 « Isolierte Assistenten in ihrem Modul (Klärung, Büro-Plausi, Vormonatsvergleich, LN-Optimie » (Nicht verbunden ; dessin prévu : Häuser mit gepunktetem Kabel)
-- élément E-0651 « Gemeinsame Speicher: state:ketten, state:lehren, state:dossiers, state:smart-bilanz, state » (Gemeinsames ; dessin prévu : Keller)
-- interaction I-0007 « Median der 4 besten von 12 Wochen (Rang 5) + ‚erreichbar‘ » (Regelkreis: Soll-Abstieg) — bout(s) introuvable(s) : E-0024
+- interaction I-0007 « Median der 4 besten von 12 Wochen (Rang 5) + ‚erreichbar‘ » (Regelkreis: Soll-Abstieg) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
 - interaction I-0011 « ‚alle Bedingungen in Ordnung‘ → 0 Std. blockiert erlaubt » (Regelkreis: Soll-Abstieg) — bout(s) introuvable(s) : E-0003
 - interaction I-0012 « Monat (Std.) → Projekt/Woche → Profil/Tag → Schicht/Stunde (‚wie viele Schichten » (Regelkreis: Soll-Abstieg) — bout(s) introuvable(s) : E-0005
 - interaction I-0013 « Ziel ohne Hebel wird abgelehnt (‚ohne Hebel wird kein Ziel gesetzt‘) » (Regelkreis: Soll-Abstieg) — bout(s) introuvable(s) : E-0029
@@ -433,9 +423,19 @@ Candidats : 57 · dessinés ici : 40 · déjà reliés par une autre couche (non
 - interaction I-0035 « Ereignisse der Module (Plan, Bestätigung, Durchführung, LN, Ist-Zeit, Dokumente, » (Regelkreis: geschlossene Schleife (K ch. 2)) — bout(s) introuvable(s) : E-0011, E-0021
 - interaction I-0038 « Abweichung jedes Profils steigt in Std. zur Gesamtabweichung » (Regelkreis: geschlossene Schleife (K ch. 2)) — bout(s) introuvable(s) : E-0004, E-0018
 - interaction I-0040 « Abwesenheit auf bestätigter Schicht → ‚noch unsicher‘ + Fakt Ausfall (gehasht, o » (Störung → … → Profil (Krankmeldung)) — bout(s) introuvable(s) : E-0038, E-0039
-- … et 60 de plus (voir pruefung.json)
+- interaction I-0041 « unqualifizierte Abwesenheit → ‚Abwesenheit ungeklärt‘ (geschützt) » (Störung → … → Profil (Krankmeldung)) — bout(s) introuvable(s) : E-0038
+- interaction I-0050 « nach Regel gruppiert, Stunden im Spiel » (Störung → … → Profil (Krankmeldung)) — bout(s) introuvable(s) : E-0146
+- interaction I-0051 « 2–3 Optionen, jede eine Katalogzeile » (Störung → … → Profil (Krankmeldung)) — bout(s) introuvable(s) : E-0153
+- interaction I-0052 « nach Wirkung auf die Schleife sortiert (Engpass ×2, Last −½) » (Störung → … → Profil (Krankmeldung)) — bout(s) introuvable(s) : E-0153, E-0156
+- interaction I-0054 « 3 Ersatzleute sortiert, bestätigte Schichten unberührt » (Störung → … → Profil (Krankmeldung)) — bout(s) introuvable(s) : E-0039
+- interaction I-0059 « Ereignis geht in die Historie (nie gelöscht) → Vorausblick-Fakten » (Störung → … → Profil (Krankmeldung)) — bout(s) introuvable(s) : E-0054
+- interaction I-0081 « schließt sich mit der Quelle oder wenn die Frist vorbei ist » (Vorsteuerung) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
+- interaction I-0083 « macht einen Fakt ‚dringend‘ (Sortierung) » (Vorsteuerung) — bout(s) introuvable(s) : E-0074
+- interaction I-0086 « Störung → Regler → Handlung, bevor das Ist abweicht » (Vorsteuerung) — bout(s) introuvable(s) : E-0038, E-0055
+- interaction I-0092 « echte Messung ersetzt die Schätzung » (Beobachter · Totzeit · Frische) — bout(s) introuvable(s) : E-0021
+- … et 44 de plus (voir pruefung.json)
 
-### kette — 73 point(s)
+### kette — 72 point(s)
 
 - élément E-0100 « KetteKopf (Fries mit Pfeilen oben im Leitstand, in Prod) » (Kette ; dessin prévu : Kopf der Linie im Turm)
 - élément E-0109 « LN-Fakten (Prüfscore, Postfach-Radar): warum Stunden nicht nachgewiesen sind » (Teilstufen ; dessin prévu : Zettel am Postamt)
@@ -488,7 +488,6 @@ Candidats : 57 · dessinés ici : 40 · déjà reliés par une autre couche (non
 - élément E-0537 « 15 Server-Messungen zwilling_messung_q_* (Ziele außerhalb der File: au_3t, vorschuss, scha » (Ziele ; dessin prévu : volles Licht)
 - interaction I-0016 « Stunden net/60 » (Regelkreis: Ist-Messung) — bout(s) introuvable(s) : E-0115
 - interaction I-0028 « erklärt offen/nein (Prüfscore, ln_fehlt), ohne das Ist zu ändern » (Regelkreis: Ist-Messung) — bout(s) introuvable(s) : E-0109
-- interaction I-0036 « Bilanz schließt die Schleife (Soll hält? Nachtrag? Korrektur der Folgewochen) » (Regelkreis: geschlossene Schleife (K ch. 2)) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
 - interaction I-0037 « ‚Nachtrag nötig‘ + Deckel Std./Woche für die nächsten Wochen (angezeigt, nicht g » (Regelkreis: geschlossene Schleife (K ch. 2)) — bout(s) introuvable(s) : E-0120
 - interaction I-0045 « blockiert die Schicht(en) » (Störung → … → Profil (Krankmeldung)) — bout(s) introuvable(s) : E-0139, E-0115
 - interaction I-0046 « geplante Stunden einmal gezählt → ‚blockiert n Std.‘ » (Störung → … → Profil (Krankmeldung)) — bout(s) introuvable(s) : E-0115
@@ -500,6 +499,7 @@ Candidats : 57 · dessinés ici : 40 · déjà reliés par une autre couche (non
 - interaction I-0142 « zugewiesene Etappe wird Aufgabe / Kompass-Fakt des Trägers (Art ‚antwort‘) → Mei » (Handlungsketten) — bout(s) introuvable(s) : E-0158
 - interaction I-0144 « nie eine Lohnfolge (Garde-fou ③) » (Handlungsketten) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
 - interaction I-0146 « Etappe 2: EL sichert die Schichten » (Handlungsketten) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
+- interaction I-0149 « konto_einladen löscht konto_fehlt ; planbar_pruefen → Person in Regel » (Handlungsketten) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
 - interaction I-0150 « Stichprobe, Lücken schließen (Datencenter), Nachweis-Paket ; Verwaltungsbedingun » (Handlungsketten) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
 - interaction I-0151 « Kette > 30 T ohne Bewegung gelistet, nur lesen » (Handlungsketten) — bout(s) introuvable(s) : E-0167
 - interaction I-0252 « Antrag (Urlaub, Vorschuss, Krank) → genehmigen/ablehnen → zurück an den MA » (Katalog → Profile (Verteilung)) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
@@ -507,12 +507,11 @@ Candidats : 57 · dessinés ici : 40 · déjà reliés par une autre couche (non
 - interaction I-0265 « 15 Server-Messungen → Ziele außerhalb der File ; Minimalgeste schließt eine Mess » (Profilschleife: Ziel → Regel → Fakt → Ist) — bout(s) introuvable(s) : E-0537, E-0536
 - interaction I-0268 « alle erreicht → ‚Alles erledigt — dein Glied hält.‘ (sonst nie) » (Profilschleife: Ziel → Regel → Fakt → Ist) — bout(s) introuvable(s) : E-0472
 - interaction I-0333 « Kette des MA → Band + Tiroir » (Anschlüsse: Assistenten ↔ Schleife) — bout(s) introuvable(s) : E-0483
-- compte « Bedingungen bed.* » : attendu 8, trouvé 9
 - scénario S-013 « Vertretung eines abwesenden Titulars » absent de ZS.SZENARIEN — suggestion : ZS.szenario({ titel: … })
 - scénario S-020 « Wochenplan ⟳ Zwilling » absent de ZS.SZENARIEN — suggestion : ZS.szenario({ titel: … })
 
 
-### netz — 157 point(s)
+### netz — 151 point(s)
 
 - élément E-0238 « Abteilungen (rollen-tragend): master, lnb, einsatzleiter, lohn, verwaltung, material, qm,  » (Funktionen ; dessin prévu : 9 Viertel + Brachland)
 - élément E-0239 « Titular (haupt) einer Funktion » (Träger ; dessin prévu : Silhouette auf dem Bahnsteig)
@@ -543,7 +542,6 @@ Candidats : 57 · dessinés ici : 40 · déjà reliés par une autre couche (non
 - élément E-0371 « Vorgang (vom Motor verfolgte Etappe) — offen / geschlossen (erledigt, fakt_da, signal_weg, » (Lebendes ; dessin prévu : volles Licht)
 - élément E-0372 « Aktion des Motors: starten / schliessen / weitergeben / erinnern — vorgeschlagen, wartet,  » (Lebendes ; dessin prévu : Goldene Hand bei ausgefuehrt)
 - élément E-0374 « Lage des Durchlaufs (Glocken, Dossiers, Kadenzen, D2-Fakten) — aus / nichts / neu » (Lebendes ; dessin prévu : volles Licht)
-- élément E-0375 « Uhr / Stand (letzter Lauf, Motiv, Zähler, an_seit, echt_seit) » (Lebendes ; dessin prévu : Uhr am Depot)
 - élément E-0376 « Glocke netz_motor (eine je Geste und Empfänger ; erlischt, wenn der Fakt weg ist) » (Lebendes ; dessin prévu : volles Licht)
 - élément E-0377 « Auftrag GF → Funktion (Frist, Quittung): offen → übernommen → erledigt » (Lebendes ; dessin prévu : Fliegende Karte mit Siegel GF)
 - élément E-0378 « Josan im Tagesbericht (Auftragsbuch → Zeilen am Abend vorgeschlagen) » (Lebendes ; dessin prévu : halb gefüllt)
@@ -555,7 +553,6 @@ Candidats : 57 · dessinés ici : 40 · déjà reliés par une autre couche (non
 - élément E-0385 « STUFE_FREIGEGEBEN = 1 (Kern/edge schlägt nur vor ; der Server-Motor ehrt 2/3) » (Stufen ; dessin prévu : volles Licht)
 - élément E-0386 « SCHUTZ (Kern): paie → 0 · person → 2 · geld → 1 · kunde → 1 · unumkehrbar → 1 » (Stufen ; dessin prévu : Schlösser an den Gleisen)
 - élément E-0388 « Schutz-Klassen (art, element → paie/plan/person/signatur/kunde/geld/unumkehrbar/frei + md5 » (Stufen ; dessin prévu : volles Licht)
-- élément E-0389 « Stufen-Entscheidungen: 30.11 Q-A (2/3 offen) · 02.12 echt_alles (Stufe 3 für alle, Lohn 1) » (Stufen ; dessin prévu : volles Licht)
 - élément E-0390 « Motor-Einstellungen: testmodus, einspruch_stunden 24, stufe_max 3, Stufen {erinnerung 1, v » (Stufen ; dessin prévu : Regler am Depot)
 - élément E-0392 « Geschützte Etappe (paie, geld, kunde …): nur Erinnerung und Leitung » (Eskalation ; dessin prévu : Stufen 2 und 4 zugemauert)
 - élément E-0394 « Signal-Schwelle (Wartezeit 0–168 Std. vor Autostart) » (Einstellungen ; dessin prévu : volles Licht)
@@ -572,7 +569,6 @@ Candidats : 57 · dessinés ici : 40 · déjà reliés par une autre couche (non
 - élément E-0411 « netz_motor_ausfuehren (Geste ausführen ; RELAIS zum Träger des Tages der nächsten Etappe) » (Motor 15 min ; dessin prévu : Goldene Hand übergibt den Stab)
 - élément E-0412 « netz_motor_stufe / netz_motor_schutz (effektive Stufe, Garde-fous Server) » (Motor 15 min ; dessin prévu : volles Licht)
 - élément E-0413 « netz_motor_fakt_da (true / false / null — nie bei null schließen) » (Motor 15 min ; dessin prévu : volles Licht)
-- élément E-0414 « netz_leitstand(p_stichtag) · netz_cockpit_teil · netz_zwilling_verlauf(28, ohne Namen) » (Motor 15 min ; dessin prévu : volles Licht)
 - élément E-0415 « Benachbarte Crons: zwilling-kette-woche-mahnen (6:23 Werktage), smart-dauerauftraege, tage » (Motor 15 min ; dessin prévu : Kleine Uhren am Depot)
 - élément E-0416 « 6 Gesten des Motors: Ablauf starten · automatische Gesten · Endbedingung beobachten · Rela » (Motor 15 min ; dessin prévu : Goldene Hände am Zug)
 - élément E-0417 « Migrationen Netz/Zwilling/Tagesbericht-G (~153, davon ~110 *_netz_*) » (Motor 15 min ; dessin prévu : volles Licht)
@@ -587,7 +583,6 @@ Candidats : 57 · dessinés ici : 40 · déjà reliés par une autre couche (non
 - élément E-0427 « simuliereSignal (datierte Kaskade, Tiefe 6, ausfall, unter, kapazitaet → zeitlinie, blocki » (Rechnen ; dessin prévu : Geisterzug mit Datum)
 - élément E-0428 « ausfallWirkung (fehlt die Funktion: blockierende Etappe je Ablauf + Anzahl dahinter) » (Rechnen ; dessin prévu : Linie erstarrt hinter dem Blitz)
 - élément E-0429 « ausfuehrendeKette (Ablauf → ausführende Kette) » (Rechnen ; dessin prévu : volles Licht)
-- élément E-0430 « reglerSimulation(Schnell) — 4 echte Wochen Lauf für Lauf (15 Min.) alt vs neu · ‚Einstellu » (Rechnen ; dessin prévu : Geisterschienen 4 Wochen)
 - élément E-0431 « Messung des Netzes (echte Dauer je Etappe/Funktion, Anteil pünktlich, Engpässe, automatisc » (Rechnen ; dessin prévu : Pulsierende Gare (Funktion))
 - élément E-0433 « NetzCockpit (Tagesberichte · Team): Wartet auf dich, Läuft gerade, Probleme ; ‚Lohn entsch » (Bildschirme ; dessin prévu : Haus/Schalter im Netz-Viertel)
 - élément E-0434 « CockpitFuenf ‚Einstellungen des Netzes‘ (5 Karten) » (Bildschirme ; dessin prévu : Haus/Schalter im Netz-Viertel)
@@ -615,7 +610,6 @@ Candidats : 57 · dessinés ici : 40 · déjà reliés par une autre couche (non
 - élément E-0738 « Was nicht existiert, erscheint nirgends (keine Rechnungsmahnung, keine externe Buchhaltung » (Module ; dessin prévu : volles Licht)
 - élément E-0739 « Schalter-Manifest: 1019 vom Code gelesene Schlüssel (PE nennt 1017) » (Schalter ; dessin prévu : Schalttafel im Keller des Turms ; Schicht ‚Schalter‘ (an = voller Punk)
 - élément E-0743 « Regel: jeder Schlüssel AUS = App von gestern, nur ‚an‘ schaltet ein ; keine Liste der in P » (Schalter ; dessin prévu : Kleiner Schalter an jedem Element (P(clé)))
-- élément E-0744 « concept:planspiel_1215 (AUS = App von heute, auf das Byte ; keine Migration, keine neue Se » (Schalter ; dessin prévu : gepunktet (Konzept, nicht programmiert))
 - interaction I-0129 « Satz Kap. 6 ‚fait‘ nur wenn alle Verhalten codiert + montiert + Schlüssel an, so » (Kette: Bedingungen, Ausnahmen, Module) — bout(s) introuvable(s) : E-0665
 - interaction I-0153 « gehört zu » (Netz: Struktur) — bout(s) introuvable(s) : E-0238
 - interaction I-0154 « trägt (KANTE.TRAEGT) » (Netz: Struktur) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
@@ -634,9 +628,14 @@ Candidats : 57 · dessinés ici : 40 · déjà reliés par une autre couche (non
 - interaction I-0172 « antrag_neu + Art → Starter Server » (Netz: Starten (134 startet)) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
 - interaction I-0173 « Ereignis D2 → startet (23) » (Netz: Starten (134 startet)) — bout(s) introuvable(s) : E-0299
 - interaction I-0174 « Kalender → startet (10), 1. Werktag » (Netz: Starten (134 startet)) — bout(s) introuvable(s) : E-0298
-- … et 37 de plus (voir pruefung.json)
+- interaction I-0176 « offene Etappe → Unter-Ablauf (U01–U17) ; Ende des Unter-Ablaufs → Mutter ‚erledi » (Netz: Starten (134 startet)) — bout(s) introuvable(s) : E-0361
+- interaction I-0178 « ein Ablauf je Objekt (nie zweimal derselbe) » (Netz: Starten (134 startet)) — bout(s) introuvable(s) : E-0423
+- interaction I-0180 « Stufe ≥ 2 nach Schwelle und Einspruch 24 Std. ; Stufe 3 sofort → Start durch den » (Netz: Starten (134 startet)) — bout(s) introuvable(s) : E-0369
+- interaction I-0181 « meldet R01–R41 → Etappe ablauf#n des Dossiers desselben Objekts » (Netz: Melden, weitergeben, schließen) — bout(s) introuvable(s) : E-0243, E-0361
+- interaction I-0182 « beobachteter Schluss (Stufe 3) » (Netz: Melden, weitergeben, schließen) — bout(s) introuvable(s) : E-0366, E-0371
+- … et 31 de plus (voir pruefung.json)
 
-### zeit — 80 point(s) (couche absente du build)
+### zeit — 76 point(s)
 
 - élément E-0745 « Planspiel = Reiter der Zwilling-Steuerung » (Planspiel-Rahmen ; dessin prévu : Rahmen des Bildes)
 - élément E-0747 « 3 Pläne eines Graphen: A ‚Die Stunde‘ (Kette + 8 Bedingungen + Regelkreis) · B ‚Die Organi » (Planspiel-Rahmen ; dessin prévu : 3 Ebenen übereinander)
@@ -658,10 +657,7 @@ Candidats : 57 · dessinés ici : 40 · déjà reliés par une autre couche (non
 - élément E-0772 « Fähigkeit 11: Lernen (‚Noch zu wenig Verlauf‘) » (12 Fähigkeiten ; dessin prévu : Stufe einer Leiter)
 - élément E-0773 « Fähigkeit 12: Antworten und ausbilden » (12 Fähigkeiten ; dessin prévu : Stufe einer Leiter)
 - élément E-0774 « Zeitfenster Jetzt (Minute: Netz-Motor, Fakten, Kette des Tages) » (Zeit ; dessin prévu : Stufe auf dem Zeitschieber unter der Karte)
-- élément E-0775 « Zeitfenster +4 Wochen (28 T: Vorausblick, Abdeckung KW, Bedingungen) » (Zeit ; dessin prévu : Stufe auf dem Zeitschieber unter der Karte)
 - élément E-0776 « Zeitfenster Vorschau 1–365 T (Bedarfsprognose, Wochenprognose Kraftstoff) » (Zeit ; dessin prévu : Stufe auf dem Zeitschieber unter der Karte)
-- élément E-0777 « Zeitfenster Rejeu der letzten 4 Wochen » (Zeit ; dessin prévu : Stufe auf dem Zeitschieber unter der Karte)
-- élément E-0778 « Zeitfenster Historie 12 Wochen (Soll Rang 5) » (Zeit ; dessin prévu : Stufe auf dem Zeitschieber unter der Karte)
 - élément E-0780 « Zeitfenster Verlauf / Faden des Objekts (‚was war bekannt, von wem, wann‘) » (Zeit ; dessin prévu : Stufe auf dem Zeitschieber unter der Karte)
 - élément E-0781 « Zeitfenster Montag 05:40 → 05:52 (Übungswelt, Schritt für Schritt) » (Zeit ; dessin prévu : Stufe auf dem Zeitschieber unter der Karte)
 - élément E-0782 « Objekt LV-Position — hängt an g1 » (Objekte (Plan C) ; dessin prévu : Kleines gezähltes Piktogramm)
@@ -682,7 +678,6 @@ Candidats : 57 · dessinés ici : 40 · déjà reliés par une autre couche (non
 - scénario S-021 « Kleine tägliche Flüsse » absent de ZS.SZENARIEN — suggestion : ZS.szenario({ titel: … })
 - phase PH-002 « 30.11 » (chronologie) — suggestion : borne phase.* / korr.* / schritt.* avec info()
 - phase PH-009 « 13.12 » (chronologie) — suggestion : borne phase.* / korr.* / schritt.* avec info()
-- phase PH-011 « 15.12 » (chronologie) — suggestion : borne phase.* / korr.* / schritt.* avec info()
 - phase PH-020 « Audit A » (audit) — suggestion : borne phase.* / korr.* / schritt.* avec info()
 - phase PH-021 « Audit B » (audit) — suggestion : borne phase.* / korr.* / schritt.* avec info()
 - phase PH-037 « Netz-Etappe 0 » (netz) — suggestion : borne phase.* / korr.* / schritt.* avec info()
@@ -720,7 +715,7 @@ Candidats : 57 · dessinés ici : 40 · déjà reliés par une autre couche (non
 - hiérarchie EB-08 « Teilstufen eines Glieds (Beispiel LN, Glied 5) » non lisible dans la ville
 
 
-### wechsel — 131 point(s)
+### wechsel — 128 point(s)
 
 - interaction I-0001 « setzt den Anteil (bestätigen / ersetzen) » (Regelkreis: Soll-Abstieg) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
 - interaction I-0010 « Soll × Glied 1 = Stunden ; Differenz = erlaubter Verlust » (Regelkreis: Soll-Abstieg) — bout(s) introuvable(s) : E-0004
@@ -728,7 +723,6 @@ Candidats : 57 · dessinés ici : 40 · déjà reliés par une autre couche (non
 - interaction I-0019 « LN akzeptiert/unterschrieben/abgeleitet → ja, sonst offen ; Etappen verteilen Gl » (Regelkreis: Ist-Messung) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
 - interaction I-0024 « offen = weder Verlust noch Ist (‚noch nicht erfasst‘) » (Regelkreis: Ist-Messung) — bout(s) introuvable(s) : E-0116, E-0023
 - interaction I-0025 « ungelesene Quelle → ‚nicht gemessen‘, nie 0 » (Regelkreis: Ist-Messung) — bout(s) introuvable(s) : E-0023, E-0138
-- interaction I-0026 « Zeile der geschlossenen Woche (ohne offen) — chefin/master » (Regelkreis: Ist-Messung) — bout(s) introuvable(s) : E-0024
 - interaction I-0027 « ketteSumme: Summe der Projekte ; Frische = älteste » (Regelkreis: Ist-Messung) — bout(s) introuvable(s) : E-0114, E-0092
 - interaction I-0039 « meldet sich krank in der App » (Störung → … → Profil (Krankmeldung)) — bout(s) introuvable(s) : E-0038
 - interaction I-0044 « sid / Baustelle+Tag / betroffen / Person » (Störung → … → Profil (Krankmeldung)) — bout(s) introuvable(s) : E-0146, E-0139
@@ -743,18 +737,17 @@ Candidats : 57 · dessinés ici : 40 · déjà reliés par une autre couche (non
 - interaction I-0071 « Schicht entdeckt » (Ereignisse (Kap. 13): wer wird gleichzeitig benachrichtigt) — bout(s) introuvable(s) : E-0039
 - interaction I-0074 « sofort direkt, mit Glocke » (Ereignisse (Kap. 13): wer wird gleichzeitig benachrichtigt) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
 - interaction I-0076 « Ablauf gestartet (Vom Ereignis gestartet) » (Ereignisse (Kap. 13): wer wird gleichzeitig benachrichtigt) — bout(s) introuvable(s) : E-0042
-- interaction I-0084 « Gesten (Erinnerungen, Abläufe) laufen selbst, Stufe 2–4 mit Einspruch → Spur » (Vorsteuerung) — bout(s) introuvable(s) : E-0578, E-0410, E-0574
+- interaction I-0082 « Horizont 28 T (1–90): künftige blockierte Stunden, bevor sie verloren sind » (Vorsteuerung) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
+- interaction I-0084 « Gesten (Erinnerungen, Abläufe) laufen selbst, Stufe 2–4 mit Einspruch → Spur » (Vorsteuerung) — bout(s) introuvable(s) : E-0578, E-0410
 - interaction I-0085 « Netz-Auto auf Zeile < 4 → ‚wartet auf Ja‘ » (Vorsteuerung) — bout(s) introuvable(s) : E-0575
 - interaction I-0087 « Median, P90, Wartende » (Beobachter · Totzeit · Frische) — bout(s) introuvable(s) : E-0115
 - interaction I-0095 « Lesung > 30 Min. oder stumme Quelle → ‚veraltet‘ / ‚Quelle antwortet nicht‘ » (Beobachter · Totzeit · Frische) — bout(s) introuvable(s) : E-0069, E-0481
 - interaction I-0098 « ‚Hebel starten‘ → läuft, Startlücke gemerkt » (Regelung (Schleife schließen)) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0100 « Ausführung gemessen (zwilling_eine_hand_messen) → Stufe darf steigen » (Regelung (Schleife schließen)) — bout(s) introuvable(s) : E-0158, E-0411, E-0573
 - interaction I-0102 « zwilling_frist_setzen (Portée Firma/Projekt/Profil) » (Fristen) — bout(s) introuvable(s) : E-0072
 - interaction I-0103 « wirksame Frist (präziseste Portée) für: Schritte der Abläufe, Vorwarnung, Ziele, » (Fristen) — bout(s) introuvable(s) : E-0072, E-0536
 - interaction I-0104 « ‚im Takt‘ vs verspätet » (Fristen) — bout(s) introuvable(s) : E-0073, E-0472
 - interaction I-0107 « Ziele erreicht/Abweichung, 3 Aktionen nach Stunden » (Profil, Kacheln, Tempo, Lernen) — bout(s) introuvable(s) : E-0481
 - interaction I-0108 « Gewicht je Profil (‚120 von 200 Std Lücke · KW 50‘) » (Profil, Kacheln, Tempo, Lernen) — bout(s) introuvable(s) : E-0138, E-0015
-- interaction I-0110 « Fenster ändert alles ; Bedingungen bleiben auf 28 T voraus (außer Vorwoche) » (Profil, Kacheln, Tempo, Lernen) — bout(s) introuvable(s) : E-0098, E-0092
 - interaction I-0112 « Karte ‚neues Soll vorgeschlagen‘ (nie allein angewendet) » (Profil, Kacheln, Tempo, Lernen) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
 - interaction I-0119 « blockiert_h → Gewicht des Bedingungs-Profils » (Kette: Bedingungen, Ausnahmen, Module) — bout(s) introuvable(s) : E-0015
 - interaction I-0120 « Klick öffnet die Ansicht des Moduls (onGehZu: plan, unbest, dokumente, unterkunf » (Kette: Bedingungen, Ausnahmen, Module) — bout(s) introuvable(s) : E-0153
@@ -764,7 +757,7 @@ Candidats : 57 · dessinés ici : 40 · déjà reliés par une autre couche (non
 - interaction I-0127 « ‚Was wäre wenn?‘ auf Kopie (heute / simuliert) » (Kette: Bedingungen, Ausnahmen, Module) — bout(s) introuvable(s) : E-0665
 - interaction I-0131 « hält alle Benachrichtigungen zurück (‚N stumm‘) » (Kette: Bedingungen, Ausnahmen, Module) — bout(s) introuvable(s) : E-0127
 - interaction I-0134 « öffnet ‚Ersatz vorbereiten‘ (Vorschau: Schritte, Wirkung, Rechte, Unumkehrbares  » (Handlungsketten) — bout(s) introuvable(s) : E-0038, E-0039
-- interaction I-0143 « Zeile ≥ 3: vom einzigen Ja gedeckt ; ≥ 4: allein → zwilling_autonomie_verlauf » (Handlungsketten) — bout(s) introuvable(s) : E-0574, E-0158
+- interaction I-0143 « Zeile ≥ 3: vom einzigen Ja gedeckt ; ≥ 4: allein → zwilling_autonomie_verlauf » (Handlungsketten) — bout(s) introuvable(s) : E-0158
 - interaction I-0156 « Abwesenheit (Fenster, Status, ‚Kann nicht‘) macht abwesend → Wechsel zur Vertret » (Netz: Struktur) — bout(s) introuvable(s) : E-0038, E-0239
 - interaction I-0157 « zwilling_verteil_profile → Träger des Netzes » (Netz: Struktur) — bout(s) introuvable(s) : E-0477
 - interaction I-0168 « Katalogzeile ankert Modell/Regel/Glocke/Ereignis → Empfängerprofile » (Netz: Struktur) — bout(s) introuvable(s) : E-0543, E-0243, E-0297
@@ -779,7 +772,7 @@ Candidats : 57 · dessinés ici : 40 · déjà reliés par une autre couche (non
 - interaction I-0205 « fliegende Karte ‚Wartet auf dich‘ → Annehmen / Verwerfen » (Netz: Steuern, sehen, messen, lernen) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
 - interaction I-0206 « Stufe 1 / Einspruch Stufe 2 → Ausführen / Ablehnen / Nicht mehr verfolgen » (Netz: Steuern, sehen, messen, lernen) — bout(s) introuvable(s) : E-0372
 - interaction I-0209 « offene Etappen des Netzes in die eine File kopiert → Kompass / Lage / Band » (Netz: Steuern, sehen, messen, lernen) — bout(s) introuvable(s) : E-0371
-- interaction I-0212 « vorbereitet bei Fälligkeit (15 Min.) → ‚wartet_auf_ja‘ → Konto Ja/Nein » (Netz: Steuern, sehen, messen, lernen) — bout(s) introuvable(s) : E-0574
+- interaction I-0212 « vorbereitet bei Fälligkeit (15 Min.) → ‚wartet_auf_ja‘ → Konto Ja/Nein » (Netz: Steuern, sehen, messen, lernen) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
 - interaction I-0216 « Vorschlag → annehmen → neue feste Aufgabe der Funktion » (Netz: Steuern, sehen, messen, lernen) — bout(s) introuvable(s) : E-0382
 - interaction I-0223 « Regelsignale speisen die Bedingungen (System ← keine) » (Netz: Steuern, sehen, messen, lernen) — bout(s) introuvable(s) : E-0243
 - interaction I-0224 « echter Ablauf vs Modell, ‚Warum?‘ → Ablauf-Kontrolle » (Netz: Steuern, sehen, messen, lernen) — bout(s) introuvable(s) : E-0369
@@ -795,7 +788,6 @@ Candidats : 57 · dessinés ici : 40 · déjà reliés par une autre couche (non
 - interaction I-0242 « Autoritätsentscheidungen (Urlaub, Krank, Vorschuss, Abzug, Kontingent, Strategie » (Katalog → Profile (Verteilung)) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
 - interaction I-0244 « System (Rechte, Konten, Daten, Einstellungen) → Admin » (Katalog → Profile (Verteilung)) — bout(s) introuvable(s) : E-0552
 - interaction I-0248 « MA/Sakra behalten ihre Akte ; Gemeldetes geht ans Büro » (Katalog → Profile (Verteilung)) — bout(s) introuvable(s) : E-0556
-- interaction I-0249 « Titular abwesend → Zeilen gehen zur Vertretung für den Zeitraum, dann zurück » (Katalog → Profile (Verteilung)) — bout(s) introuvable(s) : E-0557
 - interaction I-0250 « Kompass, Band, Meine Schritte, Abläufe-Motor entscheiden getrennt (parallel geze » (Katalog → Profile (Verteilung)) — bout(s) introuvable(s) : E-0558
 - interaction I-0253 « Delegation: ‚Fakt: Delegieren / Übernehmen‘ ; Aufgabe zuweisen » (Katalog → Profile (Verteilung)) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
 - interaction I-0254 « eine Benachrichtigung je Ereignis und Profil, gruppiert, erlischt allein, wenn d » (Katalog → Profile (Verteilung)) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
@@ -809,7 +801,7 @@ Candidats : 57 · dessinés ici : 40 · déjà reliés par une autre couche (non
 - interaction I-0267 « Aktion nennt ihre Katalogzeile → echte Geste des Moduls » (Profilschleife: Ziel → Regel → Fakt → Ist) — bout(s) introuvable(s) : E-0474
 - interaction I-0271 « annehmen: GENAU das Simulierte (PT409 wenn Basis geändert) » (Regler: Simulationen) — bout(s) introuvable(s) : E-0621, E-0072
 - interaction I-0276 « n Personen einer Funktion aus dem Plan → Geplant/Bestätigt vorher/nachher, Schic » (Regler: Simulationen) — bout(s) introuvable(s) : E-0612
-- interaction I-0277 « Stunden/Schichten entfernt, Personen frei, LV, Unterkunft, Fahrzeuge » (Regler: Simulationen) — bout(s) introuvable(s) : E-0613
+- interaction I-0277 « Stunden/Schichten entfernt, Personen frei, LV, Unterkunft, Fahrzeuge » (Regler: Simulationen) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
 - interaction I-0280 « 5 Netz-Karten wie sie sind » (Regler: Simulationen) — bout(s) introuvable(s) : E-0605, E-0396, E-0397, E-0398
 - interaction I-0282 « Zeitschieber zeichnet die Kette Woche für Woche (4 Wo.) alt vs neu » (Regler: Simulationen) — bout(s) introuvable(s) : E-0625
 - interaction I-0284 « der Zwilling meldet » (Autonomie → wer handelt) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
@@ -818,6 +810,7 @@ Candidats : 57 · dessinés ici : 40 · déjà reliés par une autre couche (non
 - interaction I-0290 « übersetzt 1/2/4/4 » (Autonomie → wer handelt) — bout(s) introuvable(s) : E-0384, E-0569
 - interaction I-0291 « Wahl 1–5 global/Bereich + ‚Ja, so einstellen‘ → alle Aktionszeilen außer Paie un » (Autonomie → wer handelt) — bout(s) introuvable(s) : E-0576
 - interaction I-0306 « unterkunft_fehlt (× 8 Std. geschätzt) → Bedingung Unterkunft » (Anschlüsse: Assistenten ↔ Schleife) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
+- interaction I-0308 « bestand_niedrig → Bedingung Material (Fälle) » (Anschlüsse: Assistenten ↔ Schleife) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
 - interaction I-0313 « lv_alarm → Glied 7 + Rang-Achse LV » (Anschlüsse: Assistenten ↔ Schleife) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
 - interaction I-0318 « Plan gesendet → sie rechnen neu (Invalidierung) » (Anschlüsse: Assistenten ↔ Schleife) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
 - interaction I-0319 « Unterkunft/FG sehen den VORGESCHLAGENEN Plan, bevor er geschrieben ist » (Anschlüsse: Assistenten ↔ Schleife) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
@@ -842,7 +835,9 @@ Candidats : 57 · dessinés ici : 40 · déjà reliés par une autre couche (non
 - interaction I-0610 « Ablauf speist dieses Glied / diese Bedingung » (Ablauf → Glied/Bedingung (Zuordnung P §5)) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
 - interaction I-0614 « Ablauf speist dieses Glied / diese Bedingung » (Ablauf → Glied/Bedingung (Zuordnung P §5)) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
 - interaction I-0616 « Ablauf speist dieses Glied / diese Bedingung » (Ablauf → Glied/Bedingung (Zuordnung P §5)) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- … et 11 de plus (voir pruefung.json)
+- interaction I-0618 « Ablauf speist dieses Glied / diese Bedingung » (Ablauf → Glied/Bedingung (Zuordnung P §5)) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
+- interaction I-0634 « Ablauf speist dieses Glied / diese Bedingung » (Ablauf → Glied/Bedingung (Zuordnung P §5)) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
+- … et 8 de plus (voir pruefung.json)
 
 ### toutes — 9 point(s)
 
@@ -855,12 +850,6 @@ Candidats : 57 · dessinés ici : 40 · déjà reliés par une autre couche (non
 - mot obligatoire « von der Inhaberin gewählt / Vorschlag ; alle Profile im Cockpit » introuvable (Katalog)
 - mot obligatoire « Lücke = beauftragt minus das letzte gemessene Glied; was noch nicht er » introuvable (Kette)
 - mot obligatoire « Lohn entscheidest immer du / Lohn bleibt immer bei dir. » introuvable (Netz, Selbstständigkeit)
-
-
-### ? — 2 point(s)
-
-- compte « Anschlüsse » : attendu 7, trouvé 0
-- compte « Fähigkeiten » : attendu 12, trouvé 0
 
 
 ## 8. Captures
