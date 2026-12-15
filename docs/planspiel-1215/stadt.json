@@ -1908,13 +1908,10 @@
   "ereignisse": [
    {
     "id": "krank",
-    "t": "Krankmeldung",
+    "t": "Ausfall (aus Krankmeldung)",
     "an": [
-     "einsatzleiter",
-     "lohn",
-     "fahrgemeinschaft",
-     "unterkunft",
-     "lnb"
+     "chefin",
+     "einsatzleiter"
     ],
     "bed": [
      "person_regel",
@@ -1926,7 +1923,10 @@
      3,
      5
     ],
-    "kette": "abwesenheit"
+    "kette": "abwesenheit",
+    "alarm": true,
+    "herkunft": "Die Krankmeldung selbst wird nie ein Ereignis (Gesundheit: die Tür lehnt sie ab). Der Server macht daraus das Ereignis „Ausfall“: Schicht ohne Besetzung, ohne Art und ohne Motiv. Melden darf es nur, wer den Plan führt (GF, Administrator, Einsatzleitung, Teamleitung).",
+    "quelle": "supabase/migrations/20261213731400_n3_krank_ausfall.sql:1-24 · 20261213110500_zwilling_ausfall.sql:119-150"
    },
    {
     "id": "planaenderung",
@@ -1947,16 +1947,17 @@
     "glieder": [
      2
     ],
-    "kette": null
+    "kette": null,
+    "herkunft": "Feste Liste ohne Katalogzeile. Die Planänderung benachrichtigt, startet aber keinen Ablauf.",
+    "quelle": "supabase/migrations/20261213170000_zwilling_concept_reste.sql:84-116 · 20261213661000_n3_ereignis_start.sql:79-90"
    },
    {
     "id": "auftrag",
     "t": "Neuer Auftrag",
     "an": [
-     "projektmanager",
-     "einsatzleiter",
-     "material",
-     "unterkunft"
+     "statistiker",
+     "fuhrpark",
+     "projektmanager"
     ],
     "bed": [
      "material",
@@ -1965,16 +1966,16 @@
     "glieder": [
      1
     ],
-    "kette": "neuerAuftrag"
+    "kette": "neuerAuftrag",
+    "herkunft": "Entsteht beim Anlegen eines Projekts. Empfänger aus der Katalogzeile allein.",
+    "quelle": "src/modules/zwillingZustand/n3Emittenten1213.js · supabase/migrations/20261213170000_zwilling_concept_reste.sql:84-116 · 20261213661000_n3_ereignis_start.sql:79-90"
    },
    {
     "id": "baustellenende",
     "t": "Baustellenende",
     "an": [
-     "material",
-     "unterkunft",
-     "lnb",
-     "projektmanager"
+     "einsatzleiter",
+     "fuhrpark"
     ],
     "bed": [
      "material",
@@ -1984,16 +1985,16 @@
      5,
      7
     ],
-    "kette": "baustellenende"
+    "kette": "baustellenende",
+    "herkunft": "Entsteht beim Archivieren einer Baustelle. Empfänger aus der Katalogzeile allein.",
+    "quelle": "src/modules/zwillingZustand/n3Emittenten1213.js · supabase/migrations/20261213170000_zwilling_concept_reste.sql:84-116 · 20261213661000_n3_ereignis_start.sql:79-90"
    },
    {
     "id": "aufnahme",
     "t": "Neue Person",
     "an": [
-     "verwaltung",
-     "material",
-     "qm",
-     "lohn"
+     "lohn",
+     "material"
     ],
     "bed": [
      "person_regel",
@@ -2002,15 +2003,15 @@
     "glieder": [
      2
     ],
-    "kette": "aufnahme"
+    "kette": "aufnahme",
+    "herkunft": "Entsteht beim Anlegen eines Mitarbeiters. Empfänger aus der Katalogzeile allein.",
+    "quelle": "src/modules/zwillingZustand/n3Emittenten1213.js · supabase/migrations/20261213170000_zwilling_concept_reste.sql:84-116 · 20261213661000_n3_ereignis_start.sql:79-90"
    },
    {
     "id": "ablauf",
-    "t": "Nachweis, TÜV oder Führerschein läuft ab",
+    "t": "Nachweis läuft ab",
     "an": [
-     "verwaltung",
-     "fuhrpark",
-     "einsatzleiter"
+     "verwaltung"
     ],
     "bed": [
      "person_regel",
@@ -2019,21 +2020,23 @@
     "glieder": [
      2
     ],
-    "kette": "erneuerung"
+    "kette": "erneuerung",
+    "herkunft": "Entsteht aus der Vorschau der Nachweise. TÜV und Führerschein sind keine Ereignisse, sondern Signale (an Fuhrpark und Materialwirtschaft).",
+    "quelle": "src/modules/zwillingZustand/n3Emittenten1213.js · supabase/migrations/20261213170000_zwilling_concept_reste.sql:84-116 · 20261213661000_n3_ereignis_start.sql:79-90"
    },
    {
     "id": "ln_abgelehnt",
     "t": "LN abgelehnt",
     "an": [
-     "lnb",
-     "qm",
-     "projektmanager"
+     "lnb"
     ],
     "bed": [],
     "glieder": [
      5
     ],
-    "kette": null
+    "kette": null,
+    "herkunft": "Empfänger aus der Katalogzeile allein. Es meldet Schritt 4 der LN-Anforderung.",
+    "quelle": "supabase/migrations/20261213730700_n4_zwilling_ereignis_n3_material.sql:32-34"
    },
    {
     "id": "unfall",
@@ -2050,7 +2053,9 @@
      4
     ],
     "kette": null,
-    "alarm": true
+    "alarm": true,
+    "herkunft": "Wird nie ein Ereignis (Gesundheit: die Tür lehnt es ab). Es kommt als Meldung (Glocke) an Verwaltung, Einsatzleitung, QM und Fuhrpark, als Alarm an die GF; der Draht S07 schlägt den Ablauf „Arbeitsunfall“ vor.",
+    "quelle": "src/modules/arbeitsunfall/logic.js:61-88 · src/modules/zwillingRegler/verhalten/alarmZwilling.js"
    }
   ],
   "autonomie": [

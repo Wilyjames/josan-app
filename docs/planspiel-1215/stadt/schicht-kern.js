@@ -256,7 +256,7 @@
       fakten: [["Anschlüsse", "7 Brücken: " + ANSCHLUSS.map((x) => `${x.nr} ${x.st === "an" ? "voll" : "teilweise"}`).join(" · ")], ["Fähigkeiten", "12 Lichter"], ["Assistenten", `${AS.length} in 7 Organen`], ["Motor", "Server-Lauf alle 15 Min."]],
       datei: "src/modules/zwillingZustand/zustand.js", funktion: "File auf dem Server (zwilling_fakten)" };
     if (id === "zw.kompass") return { name: "Kompass", art: "Zwillingsturm · im Browser", gruppe: "Zwilling", zustand: "ok", zustandText: "läuft im Browser",
-      satz: "Der Kompass rechnet im Browser jedes Profils: rund 36 Regeln lesen die Daten und legen die Entscheidungs-File an. Was er misst, schreibt er höchstens einmal pro Minute auf den Server.",
+      satz: "Der Kompass rechnet im Browser jedes Profils: 52 Regeln sind in der Produktion an (33 der Liste, 2 Schalter, 11 aus C2, 4 aus N3, 1 aus Q2, 1 Zeitbefund LN); sie lesen die Daten und legen die Entscheidungs-Liste an. Dazu kommen 2 Signale, die der Server selbst rechnet. Was er misst, schreibt er höchstens einmal pro Minute auf den Server.",
       fakten: [["Code", "src/lib/entscheidungen.js"], ["Schreibt", "zwilling_fakten_melden (≤ 1 pro Minute)"]], datei: "src/lib/entscheidungen.js", funktion: "entscheidungenFuer" };
     if (id === "zw.netz") return { name: "Netz", art: "Zwillingsturm · auf dem Server", gruppe: "Zwilling", zustand: "ok", zustandText: "läuft auf dem Server",
       satz: "Das Netz läuft auf dem Server: Signale starten Abläufe, Funktionen bekommen Schritte, Erinnerungen eskalieren. Der Motor dreht alle 15 Minuten eine Runde.",
