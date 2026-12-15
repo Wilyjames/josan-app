@@ -13,7 +13,7 @@ export const LOHN_SATZ_EINSTELLEN = "Lohn stellst du im Lohnbereich ein, nicht h
 
 // un numéro qui nomme : précédé d'un mot de rang, un identifiant (E-0701, Z-MON-04, V1, Z1), une heure (05:40),
 // une date (13.12., 05.–08.12.) ou un ordinal (« das 73. Modul »)
-const NENNT = /\b(?:Selbstständigkeit|Etappen|Los|Bahnhof|Bahnhöfe|Glied|Glieder|Stufe|Stufen|Kap\.|Kapitel|Etappe|Phase|Organ|Brücke|Anschluss|Nr\.)\s*\d+(?:\s*(?:–|-|bis|und|,)\s*\d+)*|\b[A-Z]{1,4}(?:-[A-Z]{2,5})?-\d{2,4}\b|\b\d{1,2}:\d{2}\b|\b\d{1,2}\.(?:\s?[–-]\s?\d{1,2}\.)?\d{1,2}\.(?:\d{2,4})?|\b\d{1,3}\.(?=\s\p{L})|\b[A-Z]{1,3}\d{1,3}[a-z]?\b/gu;
+const NENNT = /\b(?:Selbstständigkeit|Etappen|Los|Bahnhof|Bahnhöfe|Glied|Glieder|Stufe|Stufen|Kap\.|Kapitel|Etappe|Phase|Organ|Brücke|Anschluss|Nr\.)\s*\d+(?:\s*(?:–|-|bis|und|,)\s*\d+)*|\b[A-Z]{1,4}(?:-[A-Z]{2,5})?-\d{2,4}\b|\b\d{1,2}:\d{2}\b|\b\d{1,2}\.(?:\s?[–-]\s?\d{1,2}\.)?\d{1,2}\.?(?:\d{2,4})?(?!\d)|\b\d{1,3}\.(?=\s\p{L})|\b[A-Z]{1,3}\d{1,3}[a-z]?\b/gu;
 // une MESURE dite en mots (le goulot, ce qui manque, l'écart) : elle vient de l'Übungswelt, jamais d'un lecteur de la prod
 const MESSWORT = /\bhakt\b|Engpass|\bfehl(?:en|t)\b|unter dem Ziel|über dem Ziel|\bim Ziel\b|\bverloren\b|\bVerlust\b/i;
 const UEBUNG = /Übungswelt|\berfunden\b|Übungs-?\s?Baustelle|Beispiele? der Übung|der Übung\b/i;
