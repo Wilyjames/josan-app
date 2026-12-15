@@ -1,5 +1,13 @@
 # DOK → REPRISE · messages directs (le plus récent en haut)
 
+## 15.12 03:10Z — concept léger demandé par la propriétaire : « Gesamtbild »
+- Fichier : travail/DOK/REPRISE-1215/concepts/GESAMTBILD-LEICHT-1215.md.
+- Une page en lecture, nouvel onglet de Zwilling-Steuerung, sous concept:gesamtbild_1215 :
+  - la carte de 100 % du jumeau actuel, sans aucun calcul nouveau ;
+  - réutilise ZpKette et les données déjà chargées ; chaque élément ouvre l'écran existant ;
+  - le « 100 % » est prouvé par un banc de couverture.
+- Environ 4 à 6 jours après les corrections. À montrer d'abord en maquette HTML ; c'est elle qui choisit entre cette version et le Planspiel complet.
+
 ## 15.12 03:05Z — bancs machbarkeit (9c9396ede7) en BERLIN : finis, identiques à UTC
 - 1155/1159 fichiers verts, 11917 tests verts, 7 rouges dans les 4 mêmes fichiers. Ces fichiers sont déjà rouges sur la prod 0e676f35de : netz-schritt-ende-greffe-1204, n286 ⑬, zwilling-katalog-1204-aus, zwilling-kette-fusion-1204-aus.
 - Donc 9c9396ede7 n'introduit aucun rouge, en UTC comme en Berlin.
