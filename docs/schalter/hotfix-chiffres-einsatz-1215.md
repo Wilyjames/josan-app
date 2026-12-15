@@ -2,8 +2,8 @@
 
 **Clé** : `read_from["hotfix:chiffres_einsatz_1215"]` = "an" (AUS par défaut), client seulement, aucune migration.
 Rückweg : clé absente ou ≠ "an" → l'app d'aujourd'hui, à l'octet (banc
-`src/__tests__/chiffres-einsatz-1215/chiffres-einsatz-1215.test.jsx` ② : rendus et sorties comparés à la base cea39e9d30,
-valeurs éteintes : absente, « aus », « AN », « true », « », « ein »). Aucune donnée à reprendre, aucun stockage.
+`src/__tests__/chiffres-einsatz-1215/chiffres-einsatz-1215.test.jsx` ② : rendus et sorties comparés à la base
+68cdb3a561 (cea39e9d30 + hotfix:gewohnheit_ruhig_1215), valeurs éteintes : absente, « aus », « AN », « true », « », « ein »). Aucune donnée à reprendre, aucun stockage.
 
 **Pourquoi** (propriétaire, 15.12) : « pourquoi tous les chiffres sont faux ? … rassure-toi que tous les chiffres sont
 justes dans toute l'app concernant le jumeau numérique ». Audit de la zone Disposition / Wochenplan / Einsatzsteuerung :
@@ -26,6 +26,14 @@ chaque chiffre affiché recompté sur la prod (lecture seule) et par un contre-c
   les deux ;
 - Ablauf : « 1 Schritt offen » (et non « 1 Schritte offen ») ; « 24 Std. » au lieu de « 24 h » dans le détail ;
 - Was wäre wenn? : l'unité « Std. » au lieu de « h » ;
+- carte « Gewohnheit der Woche » (après `hotfix:gewohnheit_ruhig_1215`, en prod ; mesuré sur les données réelles du 15.12) :
+  « Std. » au lieu de « h » ; « Median » devient « üblich — der Wert in der Mitte der letzten N Wochen mit Stunden »
+  (c'est bien la valeur du milieu : 7,5 · 15 · 19,5 · 7,5 → 11,3 ; « Mittelwert » serait faux, 12,4) ; chaque
+  « üblich … » dit sa base (« üblich 11,3 Std. (aus 4 Wochen) », à côté de « +478 % ») ; « 30 nicht gemessen » est
+  séparé (« 14 Baustellen, 16 Personen », recompté du même plan avec les mêmes règles ; s'il ne retombe pas sur le
+  total, rien n'est séparé) dans la tuile, le texte du détail et la ligne compacte ; tuiles au singulier
+  (« 1 Baustelle auffällig ») ; sans la clé ruhig, l'en-tête dit chaque nombre comme elle (« 3 Hinweise in der Liste — … »).
+  Fichier : `src/modules/zwillingRegler/verhalten/gewohnheitChiffres1215.js`, appelé après `gewohnheitRuhig` ;
 - « Rechnung fehlt » (Punkte warten) : mesuré sur la semaine du jour (Berlin), plus sur la semaine ouverte à l'écran
   du témoin — deux appareils ne donnent plus deux comptes différents.
 
@@ -35,5 +43,4 @@ lignes complétées : `AppZwilling.jsx` l.38, 61, 107 ; `BandPremium.jsx` l.57 ;
 `bandReste.js` ; `lib/hotfixAbdeckung1214.js` (`wocheSicherZaehlen`). planZwilling.js, abdeckungBefund1214.js et
 appZwilling.js ne changent pas. App.jsx n'est pas touché (gelé par le banc einsatz_ruhig) : la pastille « x/y Leute bestätigt · … h » garde
 son « h », signalée seulement. Nombres de lignes épinglés gardés. Rien dans la paie.
-Hors clé, signalé seulement : la carte « Gewohnheit der Woche » (autre branche).
 Audit : /home/user/audit-chiffres/einsatz.md (hors dépôt).

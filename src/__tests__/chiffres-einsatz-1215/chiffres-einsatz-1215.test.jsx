@@ -27,7 +27,8 @@ const WURZEL = path.resolve(HIER, "../../..");
 const lies = (f) => fs.readFileSync(path.join(WURZEL, f), "utf8");
 const CE = "hotfix:chiffres_einsatz_1215";
 const RUHIG = "hotfix:einsatz_ruhig_1215";
-const BASIS_SHA = "cea39e9d30";
+const GW = "hotfix:gewohnheit_ruhig_1215";
+const BASIS_SHA = "68cdb3a561";   // la prod du 15.12 (cea39e9d30 + hotfix:gewohnheit_ruhig_1215)
 const basis = (rel) => execFileSync("git", ["show", `${BASIS_SHA}:${rel}`], { cwd: WURZEL, maxBuffer: 64 * 1024 * 1024 }).toString("utf8");
 const PROD = JSON.parse(fs.readFileSync(path.join(WURZEL, "src/__tests__/guten-tag-1215/fixtures/carte-prod-entlasten-aus-plus5.json"), "utf8"));
 const AUS_WERTE = [undefined, "aus", "AN", "true", "", "ein"];
@@ -78,11 +79,16 @@ const REAL = { stand: "gemessen", fehlend: [], wochen: [{ kw: 51, isoJahr: 2026,
   nachGrund: { anderweitig_eingeplant: 141, nachweis: 36, abwesend: 24 }, unsicherGrund: { verfuegbarkeit_nicht_erklaert: 439, schein_offen: 60 }, ohneRueckmeldung: personen(89) }] };
 const LUECKE = { stand: "gemessen", fehlend: [], wochen: [{ kw: 51, isoJahr: 2026, bedarf: 40, kapazitaet: 20, defizit: 20, defizitSicher: 12, unsicher: 8, funktionen: [{ funktion: "SI", defizit: 20 }], funktionenSicher: [{ funktion: "SI", code: "100 SiPo", defizit: 12 }], ton: "gefahr", nachGrund: { abwesend: 3 }, unsicherGrund: { verfuegbarkeit_nicht_erklaert: 8, schein_offen: 2 }, ohneRueckmeldung: personen(4) }] };
 const GUT = { stand: "gemessen", fehlend: [], wochen: [{ kw: 51, isoJahr: 2026, bedarf: 20, kapazitaet: 30, defizit: 0, defizitSicher: 0, unsicher: 0, funktionen: [], funktionenSicher: [], ton: "ok", nachGrund: {}, unsicherGrund: {} }] };
+// la carte Gewohnheit avec historique (inventé) : 4 semaines passées, puis KW 51
+const P = (n, id) => [`Person ${n} (erfunden)`, id];
+const HIST = ["2026-11-16", "2026-11-23", "2026-11-30", "2026-12-07"].map((mo) => woche(mo, [[1, NORD, [P("A", "m1"), P("B", "m2")]], [2, "Baustelle West (erfunden)", [P("E", "m5"), P("F", "m6"), P("G", "m7")]]]));
+const ZIEL = woche("2026-12-14", [[0, NORD, [P("A", "m1")]], [1, NORD, [P("A", "m1"), P("B", "m2")]], [2, NORD, [P("A", "m1")]], [3, NORD, [P("A", "m1")]], [4, NORD, [P("A", "m1"), P("D", "m4")]], [3, "Baustelle Süd (erfunden)", [P("B", "m2")]]]);
 const WELTEN = {
   real: { weeks: [KW51], week: KW51, abdeckung: REAL, heute: "2026-12-15", jetzt: "2026-12-15T13:30:00Z", waState: {}, statusMap: new Map(), fristen: null },
   luecke: { weeks: [KW51, KW52], week: KW51, abdeckung: LUECKE, heute: "2026-12-15", jetzt: "2026-12-15T13:30:00Z", waState: {}, statusMap: new Map(), fristen: null },
   gut: { weeks: [KW51, KW52], week: KW51, abdeckung: GUT, heute: "2026-12-15", jetzt: "2026-12-15T13:30:00Z", waState: {}, statusMap: new Map(), fristen: null },
   montag: { weeks: [KW51], week: KW51, abdeckung: REAL, heute: "2026-12-14", jetzt: "2026-12-14T08:00:00Z", waState: {}, statusMap: new Map(), fristen: null },
+  gewohnheit: { weeks: [...HIST, ZIEL], week: ZIEL, abdeckung: GUT, heute: "2026-12-15", jetzt: "2026-12-15T13:30:00Z", waState: {}, statusMap: new Map(), fristen: null },
   ungelesen: { weeks: null, week: null, abdeckung: { stand: "nicht_gemessen", wochen: [] }, heute: "2026-12-15", jetzt: "2026-12-15T13:30:00Z", waState: null, statusMap: null, fristen: null },
 };
 const waehlen = () => {};
@@ -114,15 +120,15 @@ describe("① la clé", () => {
 });
 
 describe("② AUS = la base cea39e9d30, à l'octet", () => {
-  it("PlanZwilling (5 mondes, ruhig AUS et AN)", async () => {
+  it("PlanZwilling (6 mondes ; einsatz_ruhig et gewohnheit_ruhig AUS et AN)", async () => {
     const appAlt = basisKopie(`${VZ}/AppZwilling.jsx`);
     const appNeu = path.join(WURZEL, `${VZ}/AppZwilling.jsx`);
-    for (const ruhig of [undefined, "an"]) for (const v of AUS_WERTE) for (const welt of Object.keys(WELTEN)) {
-      const k = karte(v, ruhig ? { [RUHIG]: ruhig } : {});
+    for (const ruhig of [undefined, "an"]) for (const gw of [undefined, "an"]) for (const v of AUS_WERTE) for (const welt of Object.keys(WELTEN)) {
+      const k = karte(v, { ...(ruhig ? { [RUHIG]: ruhig } : {}), ...(gw ? { [GW]: gw } : {}) });
       await lade(k); const alt = await planHtml(appAlt, welt);
       await lade(k); const neu = await planHtml(appNeu, welt);
       expect(alt.length, welt).toBeGreaterThan(200);
-      expect(neu, `${ruhig} · ${String(v)} · ${welt}`).toBe(alt);
+      expect(neu, `${ruhig} · ${gw} · ${String(v)} · ${welt}`).toBe(alt);
     }
   });
 
@@ -294,6 +300,47 @@ describe("③ AN : les valeurs en or (le cas réel du 15.12, données inventées
     expect(rechnungWoche(KW51, W, weekIndexForDate, new Date("2026-12-15T12:00:00Z"))).toBe(KW51);
     // la semaine du jour n'existe pas dans le plan : rien à mesurer (et pas la semaine ouverte)
     expect(rechnungWoche(KW49, [KW49, KW50], weekIndexForDate, new Date("2026-12-15T12:00:00Z"))).toBe(null);
+  });
+});
+
+describe("③b AN : la carte « Gewohnheit der Woche »", () => {
+  const app = () => path.join(WURZEL, `${VZ}/AppZwilling.jsx`);
+  const karteHtml = async (extra) => {
+    vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date(WELTEN.gewohnheit.jetzt));
+    try { await lade(karte("an", extra)); const html = await planHtml(app(), "gewohnheit"); const i = html.indexOf('data-anker="zwilling.plan-auffaellig"'); return text(html.slice(html.lastIndexOf("<section", i))); } finally { vi.useRealTimers(); }
+  };
+  // contre-calcul : Person A 5 × 7,5 = 37,5 Std. contre 7,5 (4 semaines) → +400 % ; Nord 7 Schichten = 52,5 contre 15 → +250 % ;
+  // West 3 × 7,5 = 22,5 chaque semaine, absente ; sans Gewohnheit : Süd (1 Baustelle), D (1 Person)
+  const GOLD = [
+    "Geplante Stunden je Baustelle und je Person gegen ihren üblichen Wert (der Wert in der Mitte der letzten 4 Wochen mit Stunden, höchstens 8). Auffällig: Baustelle ±50 % und mindestens 16 Std.; Person mindestens 50 % und 10 Std. über ihrem üblichen Wert. 2 ohne Gewohnheit (weniger als 4 Wochen mit Stunden) — nicht gemessen: 1 Baustelle, 1 Person.",
+    "1 Baustelle auffällig 1 Person über Gewohnheit 2 nicht gemessen (1 Baustelle, 1 Person)",
+    "Person +400 % Person A (erfunden) · 37,5 Std. geplant üblich 7,5 Std. (aus 4 Wochen) — weit über der eigenen Gewohnheit Warum? Üblich — der Wert in der Mitte der letzten 4 Wochen mit Stunden: 7,5 Std. (7,5 · 7,5 · 7,5 · 7,5 Std.). Diese Woche: 37,5 Std., 30 Std. mehr (+400 %). Schwelle: mindestens 50 % und 10 Std. über dem eigenen üblichen Wert.",
+    "Baustelle +250 % Baustelle Nord (erfunden) · 52,5 Std. geplant üblich 15 Std. (aus 4 Wochen) — deutlich mehr als gewohnt",
+    "Baustelle −100 % Baustelle West (erfunden) · keine Stunde geplant üblich 22,5 Std. (aus 4 Wochen) — diese Woche nicht im Plan",
+    "KW 51: 3 Hinweise in der Liste — 1 Person über ihrer Gewohnheit, 1 Baustelle auffällig, 1 übliche Baustelle diese Woche ohne Stunden",
+  ];
+  it("avec gewohnheit_ruhig : la ligne compacte, l'en-tête et le détail disent la même chose, en « Std. », sans « Median »", async () => {
+    const t = await karteHtml({ [RUHIG]: "an", [GW]: "an" });
+    expect(t.startsWith("Gewohnheit der Woche KW 51: 1 Person deutlich über ihrer üblichen Planung · 1 Baustelle auffällig dazu 1 übliche Baustelle diese Woche ohne Stunden · 2 ohne Gewohnheit (1 Baustelle, 1 Person) — nicht gemessen Liste zeigen Details")).toBe(true);
+    for (const g of GOLD) expect(t, g).toContain(g);
+    expect(t).not.toMatch(/Median|\d h\b|Mittelwert/);
+  });
+  it("sans gewohnheit_ruhig : le même détail, et l'en-tête dit chaque nombre (3 Hinweise, pas « 2 Abweichungen » + « Alle zeigen (3) »)", async () => {
+    const t = await karteHtml({ [RUHIG]: "an" });
+    for (const g of GOLD) expect(t, g).toContain(g);
+    expect(t).not.toMatch(/Median|\d h\b|Abweichungen von der Gewohnheit/);
+  });
+  it("clé AUS : la carte d'aujourd'hui (Median, h)", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date(WELTEN.gewohnheit.jetzt));
+    try { await lade(karte(undefined, { [RUHIG]: "an", [GW]: "an" })); const h0 = text(await planHtml(app(), "gewohnheit")); expect(h0).toContain("Median der letzten 4 Wochen mit Stunden: 7,5 h"); expect(h0).toContain("2 ohne Gewohnheit (nicht gemessen)"); } finally { vi.useRealTimers(); }
+  });
+  it("le recompte séparé retombe sur le total, sinon rien n'est séparé", async () => {
+    await lade(karte("an"));
+    const { ohneGewohnheitGetrennt, gewohnheitChiffres } = await import("../../modules/zwillingRegler/verhalten/gewohnheitChiffres1215.js");
+    expect(ohneGewohnheitGetrennt({ weeks: [...HIST, ZIEL], week: ZIEL })).toEqual({ baustellen: 1, personen: 1 });
+    const b = { titel: "KW 51: x", sub: "3 Baustellen oder Personen ohne Gewohnheit (weniger als 4 Wochen) — nicht gemessen.", zahlen: [{ n: 3, text: "nicht gemessen" }], zeilen: [] };
+    const r2 = gewohnheitChiffres(b, { weeks: [...HIST, ZIEL], week: ZIEL });
+    expect(r2.zahlen[0].text).toBe("nicht gemessen"); expect(r2.sub).toBe(b.sub);
   });
 });
 
