@@ -460,7 +460,7 @@ ${knoten("rk.alarm", Al.x, Al.y, { farbe: "#FF5A4E", name: "Alarm an die Geschä
     const klick = (e) => {
       const t = e.target.closest("button"); if (!t) return; const d = t.dataset; if (d.k) return;   // data-k : la page ouvre le Fenster der App
       e.stopPropagation();
-      if (d.bw) { stG = null; stK = null; stNeu = null; stOrt = null; stVerlauf = false; stNein = ""; return blickwinkel(d.bw); }
+      if (d.bw) { stT = null; stG = null; stK = null; stNeu = null; stOrt = null; stVerlauf = false; stNein = ""; stQ = ""; return blickwinkel(d.bw); }
       if (d.stellort) return stOeffnen(d.stellort);
       if (d.geste) { const nm = (schichtInfo(d.von) || {}).name || d.von; return starten(`${d.geste === "warum" ? "Warum?" : d.geste === "verlauf" ? "Verlauf" : "Und wenn?"} · ${nm}`, gesteSchritte(d.geste, d.von)); }
       if (bw === "einstellen" && stKlick(d)) return;
@@ -489,7 +489,7 @@ ${knoten("rk.alarm", Al.x, Al.y, { farbe: "#FF5A4E", name: "Alarm an die Geschä
       const mehr = e.target.closest(".e2-mehr"); if (mehr) { e.stopPropagation(); return innen(mehr.dataset.von, mehr.dataset.gruppe); }
       const qr = e.target.closest("g.e2-quer"); if (qr) { e.stopPropagation(); return querListe(+qr.dataset.qa, +qr.dataset.qb); }
       const bn = e.target.closest("g.e2-ber"); if (bn) { e.stopPropagation(); return alWahl(alBer === +bn.dataset.bn ? null : +bn.dataset.bn); }
-      const kn = e.target.closest(".e2n[data-k], [data-innen]"); if (kn && !kn.closest("button") && bw === "einstellen" && !INNEN && stFuer(kn.dataset.k || "").length) { e.stopPropagation(); return stOeffnen(kn.dataset.k); }
+      const kn = e.target.closest(".e2n[data-k], [data-innen]"); if (kn && !kn.closest("button") && bw === "einstellen" && !INNEN && (stFuer(kn.dataset.k || "").length || stHierher(kn.dataset.k || "").length)) { e.stopPropagation(); return stOeffnen(kn.dataset.k); }
       if (kn && !kn.closest("button")) { e.stopPropagation(); return innen(kn.dataset.innen || kn.dataset.k); }   // un nœud : son schéma s'ouvre
       klick(e); });
     RAHMEN.addEventListener("keydown", (e) => { const kn = e.target.closest && e.target.closest(".e2n[data-k]"); const qr = e.target.closest && e.target.closest("g.e2-quer"); if (qr && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); e.stopPropagation(); return querListe(+qr.dataset.qa, +qr.dataset.qb); } const mehr = e.target.closest && e.target.closest(".e2-mehr"); if (mehr && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); e.stopPropagation(); return innen(mehr.dataset.von, mehr.dataset.gruppe); }
@@ -498,110 +498,115 @@ ${knoten("rk.alarm", Al.x, Al.y, { farbe: "#FF5A4E", name: "Alarm an die Geschä
     ganzeStadt(false); blickwinkel("stunden");
   }
   // ---------- Einstellen : le dessin comme instrument de réglage ----------
-  // Chaque réglage vient de l'inventaire du moteur (inventar.json, ids E-…) : valeur de départ, bornes et règles réelles.
+  // Les réglages et les gestes viennent des relevés stadt/einstellungen-*.json (tirés des inventaires du moteur : valeur de départ, bornes,
+  // règles, refus, droits), fusionnés par scripts/planspiel-1215/stell-bauen.mjs dans window.ZS_STELL. Rien n'est inventé ici.
   // Dans la maquette, le « Motor der Übung » (Z.MOTOR) garde les valeurs réglées et le Verlauf ; en production, le même geste écrit dans le moteur nommé à chaque réglage.
-  const EINH = { std: "Std.", t: "Tage", wt: "Werktage", pz: "%", n: "" };
-  const F = (k, n, e, s, o) => Object.assign({ k: `frist:${k}`, g: "Fristen", n, e, s, min: 1, st: e === "std" ? 12 : 1, art: "zahl", code: `zwilling_frist · ${k} · Firma › Projekt › Profil`, regel: "Vor dem Speichern durchgespielt. Die genaueste Frist gewinnt: Profil vor Projekt vor Firma." }, o || {});
-  const SOLL_START = [null, 100, 100, 97, 97, 95, 95, 95];
-  const AUTO_NAME = [null, "Informieren", "Vorschlagen", "Nach Ja ausführen", "Selbst in Grenzen", "Lernt selbst"];
   let STELL = null;
   function stellKatalog() {
-    if (STELL) return STELL; const L = [], G = (n) => `g${n}`, gl = (n) => `Bahnhof ${n} · ${A.glied(n).label}`;
-    for (let n = 1; n <= 7; n += 1) L.push({ k: `soll:g${n}`, g: "Soll je Bahnhof", n: `Soll · ${gl(n)}`, e: "pz", s: SOLL_START[n], min: 0, max: 100, st: 1, art: n === 1 || n === 6 ? "sperre" : "zahl", ort: [G(n)], wirkt: n < 7 ? [G(n + 1)] : [], code: `zwilling_soll (glied:${n}) · zwilling_soll_setzen · Rang 1 „Von der Leitung festgelegt“`, inv: "E-0002 · E-0008 · E-0087",
-      regel: n === 1 ? "Schloss: Bahnhof 1 ist die Basis, immer 100 % der beauftragten Stunden." : n === 6 ? "Schloss: Lohn bleibt außen. Dieser Wert wird hier nicht gestellt." : "Gedeckelt: das Soll eines Bahnhofs liegt nie über dem des vorigen. Mit deinem Wert gilt Rang 1 der Soll-Treppe." });
-    L.push(F("abfahrt", "Dringlichkeit vor Schichtbeginn", "std", 72, { g: "Fristen · Stellschrauben der Bahnhöfe", ort: [G(2)], wirkt: [G(2), G(3)], inv: "E-0074 · E-0608" }),
-      F("plan_bestaetigt", "Plan vor Wochenbeginn bestätigt", "t", 2, { g: "Fristen · Stellschrauben der Bahnhöfe", ort: [G(2), G(3)], wirkt: [G(2), G(3), G(4)], inv: "E-0073 · E-0608" }),
-      F("abwesenheit_tag", "Abwesenheit am selben Tag qualifiziert", "t", 1, { g: "Fristen · Stellschrauben der Bahnhöfe", ort: [G(3), G(4)], wirkt: [G(2), G(3), G(4)], inv: "E-0073 · E-0608" }),
-      F("ln_3t", "LN spätestens nach der Woche versendet", "wt", 3, { g: "Fristen · Stellschrauben der Bahnhöfe", ort: [G(5), G(7)], wirkt: [G(5), G(7)], inv: "E-0073 · E-0608" }),
-      F("ruecklauf_2t", "Rücklauf geprüft", "wt", 2, { g: "Fristen · Stellschrauben der Bahnhöfe", ort: [G(5)], wirkt: [G(5), G(7)], inv: "E-0073 · E-0608" }),
-      F("vorschuss_2t", "Vorschüsse entschieden", "wt", 2, { g: "Fristen · Stellschrauben der Bahnhöfe", art: "sperre", ort: [G(6)], regel: "Schloss: Lohn und Geld bleiben außen. Diese Frist wird hier nicht gestellt.", inv: "E-0073 · E-0608" }),
-      F("entscheidung_2t", "Ziel-Frist · entscheidung_2t", "wt", 2, { inv: "E-0073" }), F("blockiert_2t", "Ziel-Frist · blockiert_2t", "t", 2, { inv: "E-0073" }), F("beleg_48h", "Ziel-Frist · beleg_48h", "std", 48, { inv: "E-0073" }), F("nk_5t", "Ziel-Frist · nk_5t", "wt", 5, { inv: "E-0073" }),
-      F("relance:erinnerung", "Netz · Erinnerung", "wt", 1, { max: 60, inv: "E-0075 · E-0391" }), F("relance:vertretung", "Netz · an die Vertretung", "wt", 2, { max: 60, inv: "E-0075 · E-0391" }), F("relance:leitung", "Netz · an die Leitung", "wt", 3, { max: 60, inv: "E-0075 · E-0391" }), F("relance:gf", "Netz · an die Geschäftsführung", "wt", 5, { max: 60, inv: "E-0075 · E-0391" }),
-      F("aufgabe_eskalation", "Aufgabe eskaliert nach", "std", 24, { inv: "E-0075" }), F("nachweis", "Vorwarnung · Nachweis", "t", 30, { inv: "E-0076" }), F("nachtrag", "Nachtrag", "t", 14, { inv: "E-0076" }), F("veraltet", "Messung veraltet nach", "std", 24, { ort: [1, 2, 3, 4, 5, 7].map(G), inv: "E-0076" }),
-      F("bedingung_vorlauf", "Vorlauf der Bedingungen", "t", 28, { max: 90, code: "bedingung_vorlauf (1–90)", inv: "E-0077" }),
-      { k: "frist:dokument", g: "Fristen", n: "Fristen aus Dokumenten (Nachweis, TÜV, Vertrag)", art: "sperre", regel: "Schloss: die Frist kommt aus dem Dokument und lässt sich nicht stellen. Stellbar ist nur der Vorlauf der Warnung.", inv: "E-0079" });
-    L.push({ k: "auto:global", g: "Selbstständigkeit", n: "Selbstständigkeit · alle Bereiche", art: "stufe", s: 4, min: 1, max: 5, code: "zwilling_selbststaendigkeit · zwilling_autonomie", inv: "E-0576 · E-0571 · E-0572", ort: ["zw.tuerme"], regel: "Höher als Stufe 2 nur mit gemessenem Verlauf der letzten 28 Tage. Geld höchstens Stufe 3. Lexoffice auf keiner Stufe automatisch." },
-      { k: "auto:projekte", g: "Selbstständigkeit", n: "Selbstständigkeit · Projekte", art: "stufe", s: 2, min: 1, max: 5, code: "zwilling_selbststaendigkeit (projekte)", inv: "E-0576", ort: ["prof.projektmanager"], regel: "Höher als Stufe 2 nur mit gemessenem Verlauf der letzten 28 Tage." },
-      { k: "auto:lohn", g: "Selbstständigkeit", n: "Selbstständigkeit · Lohn", art: "sperre", s: 1, regel: "Schloss: Lohn bleibt immer auf Stufe 1.", inv: "E-0571 · E-0588" });
-    [["netz", "Netz"], ["plan", "Planung"], ["terrain", "Terrain"], ["ln", "LN"], ["res", "Ressourcen"], ["verw", "Verwaltung"], ["komm", "Kommunikation"]].forEach(([c, t]) => L.push({ k: `autopilot:${c}`, g: "Selbstständigkeit · Autopilot", n: `Autopilot · ${t}`, art: "schalter", s: null, code: `autopilot:${c}_1214 · zwilling:autopilot_1214`, inv: "E-0578 … E-0586", ort: ["zw.tuerme"], regel: "An: ab Stufe 4 handelt der Zwilling selbst, mit Einspruch. Aus: er schlägt nur vor." }));
-    L.push({ k: "autopilot:geld", g: "Selbstständigkeit · Autopilot", n: "Autopilot · Geld und Lexoffice", art: "sperre", regel: "Schloss: bleibt aus. Lexoffice nie automatisch, auf keiner Stufe.", inv: "E-0583 · E-0589" });
-    L.push({ k: "netz:einspruch", g: "Netz und Motor", n: "Einspruch möglich während", e: "std", s: 24, min: 1, st: 1, art: "zahl", code: "Motor-Einstellungen · einspruch_stunden", inv: "E-0390" },
-      { k: "netz:stufe_max", g: "Netz und Motor", n: "Höchste Netz-Stufe", e: "n", s: 3, min: 0, max: 3, st: 1, art: "zahl", code: "Motor-Einstellungen · stufe_max", inv: "E-0390 · E-0384", regel: "0 Aus · 1 Vorschlagen · 2 Automatisch mit Einspruch · 3 Automatisch. Lohn bleibt außen." },
-      { k: "netz:aktionen", g: "Netz und Motor", n: "Aktionen je Lauf des Motors, höchstens", e: "n", s: 25, min: 1, st: 1, art: "zahl", code: "Motor-Einstellungen", inv: "E-0390" },
-      { k: "netz:glocken_lauf", g: "Netz und Motor", n: "Glocken je Lauf, höchstens", e: "n", s: 10, min: 0, st: 1, art: "zahl", code: "Motor-Einstellungen", inv: "E-0390" },
-      { k: "netz:glocken_person", g: "Netz und Motor", n: "Glocken je Person und Tag, höchstens", e: "n", s: 3, min: 0, st: 1, art: "zahl", code: "Motor-Einstellungen", inv: "E-0390" },
-      { k: "netz:signal_schwelle", g: "Netz und Motor", n: "Signal wartet vor dem Autostart", e: "std", s: null, min: 0, max: 168, st: 1, art: "zahl", code: "zwilling:signal_schwelle_1204", inv: "E-0394" },
-      { k: "netz:testmodus", g: "Netz und Motor", n: "Testmodus (alles nur simuliert)", art: "schalter", s: null, code: "netz:testmodus_1201", inv: "E-0401" },
-      { k: "netz:pause", g: "Netz und Motor", n: "Pause „fragt vorher“", art: "schalter", s: null, code: "netz:pause_fragt_1204", inv: "E-0402" });
-    [...(Z.PLATZ ? Z.PLATZ.keys() : [])].filter((id) => /^ver\.[a-z_]+\.[a-z_]+$/.test(id)).forEach((id) => { const [, von, an] = id.split("."), i = schichtInfo(id) || {}; L.push({ k: `ver:${von}:${an}`, el: id, g: "Vertretung", n: String(i.name || id).replace(/^Vertretung · /, ""), art: von === "lohn" || an === "lohn" ? "sperre" : "schalter", ja: "gesetzt", nein: "nicht gesetzt", s: false, code: "zwilling_vertretung · zwilling_vertreten_von", inv: "E-0475 · E-0476 · E-0557", ort: [`prof.${von}`, `prof.${an}`].filter((x) => P.has(x)), regel: von === "lohn" || an === "lohn" ? "Schloss: Lohn bleibt außen." : "Ist das Profil einen Tag ganz abwesend, gehen seine Zeilen an die Vertretung und danach zurück." }); });
-    for (let n = 1; n <= 11; n += 1) { const i = schichtInfo(`kat.regel.${n}`) || {}; L.push({ k: `verteil:${n}`, el: `kat.regel.${n}`, g: "Verteilung", n: `${i.name || `Verteilregel ${n}`}`, art: "sperre", regel: `${String(i.satz || "").split(". So entscheidet")[0]}. Gestellt wird sie im Fenster „Verteilung nach Katalog“, Zeile für Zeile; hier noch nicht stellbar.`, inv: "E-0547 … E-0557" }); }
-    L.push({ k: "schalter", el: "schalter.fiche", g: "Schalter", n: "Schalter des Codes", art: "sperre", regel: "Schloss: in der Übung wird kein Schlüssel geschaltet.", inv: "E-0739 … E-0743" });
-    STELL = L; return L;
+    if (STELL) return STELL;
+    STELL = (window.ZS_STELL || []).map((e) => { const ort = [...e.gl.map((n) => `g${n}`), ...e.pr.map((p) => `prof.${p}`)].filter((x) => P.has(x)), wirkt = e.wg.map((n) => `g${n}`).filter((x) => P.has(x) && !ort.includes(x));
+      return Object.assign({}, e, { ort, wirkt, el: schichtInfo(e.k) ? e.k : null }); });
+    return STELL;
   }
-  const MOTOR = (() => { let m = { w: {}, v: [] }; try { const r = JSON.parse(localStorage.getItem("planspiel-motor-1215") || "null"); if (r && r.w && Array.isArray(r.v)) m = r; } catch (e) { /* ohne Speicher */ } return m; })();
-  Z.MOTOR = MOTOR; const motorMerken = () => { try { localStorage.setItem("planspiel-motor-1215", JSON.stringify(MOTOR)); } catch (e) { /* ohne Speicher */ } };
-  const stWert = (s) => (Object.prototype.hasOwnProperty.call(MOTOR.w, s.k) ? MOTOR.w[s.k] : s.s);
-  const stText = (s, v) => (s.art === "schalter" || (s.art === "sperre" && typeof v === "boolean") ? (v == null ? "nicht gelesen" : v ? (s.ja || "an") : (s.nein || "aus")) : v == null ? (s.art === "sperre" ? "Schloss" : "nicht gelesen") : s.art === "stufe" || /^auto:/.test(s.k) ? `Stufe ${v} · ${AUTO_NAME[v]}` : `${A.zahl ? A.zahl(v) : v}${s.e && EINH[s.e] ? ` ${EINH[s.e]}` : ""}`);
-  const stFuer = (id) => stellKatalog().filter((s) => (s.ort || []).includes(id) || s.el === id);
-  let stG = null, stK = null, stNeu = null, stOrt = null, stNein = "", stVerlauf = false;
-  // les règles du moteur : ce qu'il refuse, ce qu'il entraîne
+  const MOTOR = (() => { let m = { w: {}, v: [] }; try { const r = JSON.parse(localStorage.getItem("planspiel-motor-1215b") || "null"); if (r && r.w && Array.isArray(r.v)) m = r; } catch (e) { /* ohne Speicher */ } return m; })();
+  Z.MOTOR = MOTOR; const motorMerken = () => { try { localStorage.setItem("planspiel-motor-1215b", JSON.stringify(MOTOR)); } catch (e) { /* ohne Speicher */ } };
+  let stT = null, stG = null, stK = null, stNeu = null, stOrt = null, stNein = "", stVerlauf = false, stRw = null, stRolle = "chefin", stQ = "", stMehr = false;
+  const stKey = (s) => (s.rw.length > 1 && stRw && stRw !== s.rw[0] ? `${s.k}@${stRw}` : s.k);
+  const stHat = (s) => Object.keys(MOTOR.w).some((k) => k === s.k || k.startsWith(`${s.k}@`));
+  const stWert = (s, key) => { const k = key || stKey(s); return Object.prototype.hasOwnProperty.call(MOTOR.w, k) ? MOTOR.w[k] : k === s.k ? s.s : null; };
+  const stSchritt = (s) => s.st || (s.e === "Std." && typeof s.s === "number" && s.s >= 24 ? 12 : 1);
+  function stText(s, v) {
+    if (s.art === "sperre") return v == null ? "Schloss" : `${typeof v === "number" ? A.zahl(v) : v}${s.e ? ` ${s.e}` : ""}`;
+    if (s.art === "geste") return "Geste";
+    if (v == null) return s.rw.length > 1 && stRw && stRw !== s.rw[0] ? "nicht eingestellt" : "nicht gelesen";
+    if (s.art === "schalter") return v === true || v === "an" ? "an" : v === false || v === "aus" ? "aus" : String(v);
+    if (s.art === "wahl" || s.art === "stufe") { const o = s.opt.find((x) => String(x.w) === String(v)); return o ? (s.art === "stufe" && String(o.n) !== String(o.w) ? `Stufe ${o.w} · ${o.n}` : o.n) : String(v); }
+    return `${typeof v === "number" ? A.zahl(v) : v}${s.e ? ` ${s.e}` : ""}`;
+  }
+  const stFuer = (id) => stellKatalog().filter((s) => s.ort.includes(id) || s.el === id);
+  const stHierher = (id) => stellKatalog().filter((s) => s.wirkt.includes(id));
+  const ROLLEN = ["chefin", "master", "teamleiter", "einsatzleiter"];
+  // les règles du moteur : ce qu'il refuse (texte de refus réel quand le relevé le donne)
+  const ablText = (s, re, sonst) => s.abl.find((t) => re.test(t)) || sonst;
   function stPruefen(s, v) {
-    if (s.art === "sperre") return s.regel;
-    if (s.art === "zahl" && ((s.min != null && v < s.min) || (s.max != null && v > s.max))) return `Erlaubt ist ${s.min != null ? s.min : "…"} bis ${s.max != null ? s.max : "…"}${s.e && EINH[s.e] ? ` ${EINH[s.e]}` : ""}.`;
-    const m = /^soll:g(\d)$/.exec(s.k); if (m && +m[1] > 1) { const vor = stellKatalog().find((x) => x.k === `soll:g${+m[1] - 1}`), w = stWert(vor); if (v > w) return `Gedeckelt: das Soll eines Bahnhofs liegt nie über dem des vorigen (Bahnhof ${+m[1] - 1}: ${w} %).`; }
-    if (s.art === "stufe" && v === 5) return "Stufe 5 gibt es noch nicht: sie gilt heute nur für drei Zeilen. Noch nicht programmiert.";
-    if (s.art === "stufe" && v > 2 && v > stWert(s)) return "Noch zu wenig gemessener Verlauf für diese Stufe. In der Übungswelt ist kein Verlauf gemessen.";
+    if (s.art === "sperre" || s.zu) return s.reg[0] || "Dieser Wert wird hier nicht gestellt.";
+    if (s.prog === false) return "Noch nicht programmiert: im Konzept vorgesehen, der Motor kennt diese Einstellung noch nicht.";
+    if (s.wer.length && !s.wer.includes(stRolle)) return ablText(s, /^Nur |nur die |nur der |darf/i, `Das stellt nur ein: ${s.wer.map(pname).join(", ")}.`);
+    if (s.art === "zahl" && typeof v === "number") { const unter = s.min != null && (s.mx ? v <= s.min : v < s.min), ueber = s.max != null && v > s.max; if (unter || ueber) return ablText(s, /gültig|zwischen|höchstens|mindestens|über 0/i, `Erlaubt ist ${s.mx ? "über " : ""}${s.min != null ? A.zahl(s.min) : "…"} bis ${s.max != null ? A.zahl(s.max) : "…"}${s.e ? ` ${s.e}` : ""}.`);
+      const m = /^soll\.glied\.(\d)$/.exec(s.k); if (m && +m[1] > 2) { const vor = stellKatalog().find((x) => x.k === `soll.glied.${+m[1] - 1}`), w = vor ? stWert(vor, vor.k) : null; if (typeof w === "number" && v > w) return `Gedeckelt: das Soll eines Bahnhofs liegt nie über dem des vorigen (Bahnhof ${+m[1] - 1}: ${A.zahl(w)} %).`; } }
+    if (s.art === "stufe") { const alt = stWert(s), hoch = ablText(s, /Verlauf/i, ""), fuenf = ablText(s, /Stufe 5|noch nicht/i, ""); if (+v === 5 && fuenf) return fuenf; if (+v > 2 && typeof alt === "number" && +v > alt && hoch) return hoch; }
     return "";
   }
-  function stFolgen(s, v) { const m = /^soll:g(\d)$/.exec(s.k), out = []; if (m) for (let n = +m[1] + 1; n <= 7; n += 1) { const x = stellKatalog().find((y) => y.k === `soll:g${n}`); if (x.art !== "sperre" && stWert(x) > v) out.push(x); } return out; }
+  function stFolgen(s, v) { const m = /^soll\.glied\.(\d)$/.exec(s.k), out = []; if (m && typeof v === "number") for (let n = +m[1] + 1; n <= 7; n += 1) { const x = stellKatalog().find((y) => y.k === `soll.glied.${n}`); if (x && x.art === "zahl" && !x.zu && typeof stWert(x, x.k) === "number" && stWert(x, x.k) > v) out.push(x); } return out; }
   function stBild(s, phase) {
     fxLeeren(); if (!s) { fokus(null); return zustandZeigen(null); }
-    const orte = (s.ort || []).filter((x) => P.has(x)), wirkt = (s.wirkt || []).filter((x) => P.has(x) && !orte.includes(x)), v = stNeu != null ? stNeu : stWert(s), K = {};
-    wirkt.forEach((x) => { K[x] = [phase === "gespeichert" ? "Wirkung · wird gemessen" : "wirkt hier · angenommen", "kommt"]; });
-    orte.forEach((x) => { K[x] = [phase === "gespeichert" ? `gespeichert · ${stText(s, v)}` : stText(s, v), phase === "gespeichert" ? "ok" : stNeu != null && stNeu !== stWert(s) ? "jetzt" : "blau"]; });
-    fokus(orte.length ? [...orte, ...wirkt, "zw.tuerme"] : null); zustandZeigen(orte.length ? K : null);
-    if (phase && orte.length) { orte.forEach((x) => { if (x !== "zw.tuerme") fxSignal(x); }); wirkt.forEach((x) => fxHand(x, { gestrichelt: phase !== "gespeichert" })); if (/^ver:/.test(s.k) && orte.length === 2) fxKarte(orte[1]); }
+    const v = stNeu != null ? stNeu : stWert(s), K = {}, geaendert = stNeu != null && stNeu !== stWert(s);
+    s.wirkt.forEach((x) => { K[x] = [phase === "gespeichert" ? "Wirkung · wird gemessen" : "wirkt hier · angenommen", "kommt"]; });
+    s.ort.forEach((x) => { K[x] = [s.art === "geste" ? (phase === "gespeichert" ? "ausgeführt (Übung)" : "Geste") : phase === "gespeichert" ? `gespeichert · ${stText(s, v)}` : stText(s, v), phase === "gespeichert" ? "ok" : geaendert ? "jetzt" : s.art === "sperre" || s.zu ? "kommt" : "blau"]; });
+    fokus(s.ort.length ? [...s.ort, ...s.wirkt, "zw.tuerme"] : ["zw.tuerme"]); zustandZeigen(s.ort.length ? K : { "zw.tuerme": [s.art === "geste" ? "Geste" : stText(s, v), geaendert ? "jetzt" : "blau"] });
+    if (phase) { (s.ort.length ? s.ort : []).forEach((x) => fxSignal(x)); s.wirkt.forEach((x) => fxHand(x, { gestrichelt: phase !== "gespeichert" })); if (!s.ort.length) fxHand("zw.tuerme", { gestrichelt: phase !== "gespeichert" }); if (s.pr.length > 1 && s.ort.length > 1) fxKarte(s.ort[s.ort.length - 1]); }
   }
-  function stSpeichern(s, v, warum) {
-    const vorher = stWert(s); if (v === vorher) return; MOTOR.w[s.k] = v; const mit = [];
-    stFolgen(s, v).forEach((x) => { mit.push([x.k, stWert(x)]); MOTOR.w[x.k] = v; });
-    MOTOR.v.unshift({ k: s.k, n: s.n, vorher, nachher: v, warum: String(warum || "").slice(0, 140), mit, nr: (MOTOR.v[0] ? MOTOR.v[0].nr : 0) + 1 }); motorMerken();
+  function stSpeichern(s, v, warum, geste) {
+    const key = stKey(s), vorher = stWert(s); if (!geste && v === vorher) return; const mit = [];
+    if (!geste) { MOTOR.w[key] = v; if (key === s.k) stFolgen(s, v).forEach((x) => { mit.push([x.k, stWert(x, x.k)]); MOTOR.w[x.k] = v; }); }
+    MOTOR.v.unshift({ k: s.k, key, n: s.n, rw: key === s.k ? null : stRw, vorher: geste ? null : vorher, nachher: geste ? "ausgeführt (Übung)" : v, warum: String(warum || "").slice(0, 140), wer: stRolle, mit, geste: !!geste, nr: (MOTOR.v[0] ? MOTOR.v[0].nr : 0) + 1 }); motorMerken();
   }
-  function stZurueck(nr) { const i = MOTOR.v.findIndex((x) => x.nr === nr); if (i !== 0) return; const e = MOTOR.v.shift(), s = stellKatalog().find((x) => x.k === e.k); const setz = (k, v) => { const x = stellKatalog().find((y) => y.k === k); if (x && v === x.s) delete MOTOR.w[k]; else MOTOR.w[k] = v; }; setz(e.k, e.vorher); (e.mit || []).forEach(([k, v]) => setz(k, v)); motorMerken(); return s; }
+  function stZurueck(nr) { if (!MOTOR.v[0] || MOTOR.v[0].nr !== nr) return; const e = MOTOR.v.shift(), L = stellKatalog(); const setz = (k, v) => { const x = L.find((y) => y.k === k.split("@")[0]); if (v == null || (x && k === x.k && v === x.s)) delete MOTOR.w[k]; else MOTOR.w[k] = v; }; if (!e.geste) { setz(e.key, e.vorher); (e.mit || []).forEach(([k, v]) => setz(k, v)); } motorMerken(); }
   function stPanel() {
-    const L = stellKatalog(), geaendert = (l) => l.filter((s) => Object.prototype.hasOwnProperty.call(MOTOR.w, s.k)).length, zeile = (s) => `<button data-st="${esc(s.k)}"><i class="es-p ${s.art === "sperre" ? "" : Object.prototype.hasOwnProperty.call(MOTOR.w, s.k) ? "gold" : "mint"}"></i>${esc(s.n)}<small>${esc(s.art === "sperre" ? "Schloss" : stText(s, stWert(s)))}</small></button>`;
-    if (stVerlauf) return `<button class="es-zur" data-sg="">← Alle Einstellungen</button><b class="es-al-t">Verlauf · ${MOTOR.v.length}</b>` + (MOTOR.v.length ? MOTOR.v.map((e, i) => { const s = L.find((x) => x.k === e.k) || { art: "zahl" }; return `<div class="es-st-v"><b>${esc(e.n)}</b><span>${esc(stText(s, e.vorher))} → ${esc(stText(s, e.nachher))}</span>${e.mit && e.mit.length ? `<span>${e.mit.length} weitere Bahnhöfe mitgedeckelt</span>` : ""}<span>Wer: du (Übung)${e.warum ? ` · Warum: ${esc(e.warum)}` : ""}</span>${i === 0 ? `<button data-stz="${e.nr}">Rückgängig</button>` : ""}</div>`; }).join("") : `<p class="es-leer">Noch nichts eingestellt.</p>`);
-    if (stK) { const s = L.find((x) => x.k === stK), heute = stWert(s), v = stNeu != null ? stNeu : heute, folgen = s.art === "sperre" ? [] : stFolgen(s, v), nm = (id) => (schichtInfo(id) || {}).name || id;
-      const regler = s.art === "sperre" ? `<p class="es-st-nein">${esc(s.regel)}</p>`
-        : s.art === "zahl" ? `<div class="es-st-r"><button data-sv="-1" aria-label="weniger">−</button><b>${esc(stText(s, v == null ? (s.min || 0) : v))}</b><button data-sv="1" aria-label="mehr">+</button></div>`
-        : s.art === "stufe" ? `<div class="es-st-s">${[1, 2, 3, 4, 5].map((n) => `<button data-sw="${n}" aria-pressed="${v === n}"><b>${n}</b>${AUTO_NAME[n]}</button>`).join("")}</div>`
-        : `<div class="es-st-s zwei"><button data-sw="1" aria-pressed="${v === true}">${esc(s.ja || "an")}</button><button data-sw="0" aria-pressed="${v === false}">${esc(s.nein || "aus")}</button></div>`;
-      return `<button class="es-zur" data-st="">← ${esc(stOrt ? nm(stOrt) : s.g)}</button><b class="es-al-t">${esc(s.n)}</b>
-<p class="es-al-z"><span>Heute im Motor<b>${esc(stText(s, heute))}</b></span><span>Startwert<b>${esc(s.s == null ? (s.art === "sperre" ? "—" : "nicht gelesen") : stText(s, s.s))}</b></span></p>${regler}
-${stNein ? `<p class="es-st-nein">Der Motor lehnt ab: ${esc(stNein)}</p>` : ""}${s.art !== "sperre" && s.regel ? `<p class="es-al-h">${esc(s.regel)}</p>` : ""}
-${(s.wirkt || []).length ? `<p class="es-al-h">Wirkt auf: ${esc(s.wirkt.map(nm).join(", "))} (angenommen, nicht gemessen).</p>` : ""}${folgen.length ? `<p class="es-al-h">Folge im Motor: ${esc(folgen.map((x) => x.n.replace(/^Soll · /, "")).join(", "))} ${folgen.length > 1 ? "werden" : "wird"} mitgedeckelt.</p>` : ""}
-<p class="es-al-h">Im Motor: ${esc(s.code || "—")}${s.inv ? ` · Inventar ${esc(s.inv)}` : ""}</p>
-${s.art === "sperre" ? "" : `<label class="es-suche"><span>Warum? (für den Verlauf)</span><input type="text" id="es-st-w" maxlength="140" autocomplete="off"></label><button data-sd>Durchspielen im Bild</button><button class="es-haupt" data-ss ${v === heute || v == null ? "disabled" : ""}>Speichern</button>${Object.prototype.hasOwnProperty.call(MOTOR.w, s.k) ? `<button data-sr>Zurück auf den Startwert</button>` : ""}`}${s.el ? `<button data-innen="${esc(s.el)}">Schema dieses Elements</button>` : ""}`; }
-    if (stOrt) { const l = stFuer(stOrt); return `<button class="es-zur" data-sg="">← Alle Einstellungen</button><b class="es-al-t">${esc((schichtInfo(stOrt) || {}).name || stOrt)} · ${l.length}</b>${l.length ? l.map(zeile).join("") : `<p class="es-leer">An diesem Element gibt es keine eigene Einstellung.</p>`}`; }
-    if (stG) { const l = L.filter((s) => s.g === stG); return `<button class="es-zur" data-sg="">← Alle Einstellungen</button><b class="es-al-t">${esc(stG)} · ${l.length}</b>${l.map(zeile).join("")}`; }
-    const gr = [...new Set(L.map((s) => s.g))];
-    return `<p class="es-al-z"><span><b>${L.length}</b> Einstellungen</span><span><b>${geaendert(L)}</b> von dir geändert</span><span>Übungswelt: was du stellst, gilt hier im Bild und im Verlauf. In der App schreibt derselbe Griff in den Motor.</span></p>` + gr.map((g) => { const l = L.filter((s) => s.g === g), n = geaendert(l), zu = l.every((s) => s.art === "sperre"); return `<button data-sg="${esc(g)}"><i class="es-p ${zu ? "" : n ? "gold" : "mint"}"></i>${esc(g)}<small>${l.length}${n ? ` · ${n} geändert` : zu ? " · Schloss" : ""}</small></button>`; }).join("") + `<button data-sverlauf><i class="es-p blau"></i>Verlauf<small>${MOTOR.v.length}</small></button>`;
+    const L = stellKatalog(), geaendert = (l) => l.filter(stHat).length, nm = (id) => (schichtInfo(id) || {}).name || id;
+    const punkt = (s) => (s.art === "sperre" || s.zu ? "" : s.prog === false ? "" : stHat(s) ? "gold" : s.art === "geste" ? "blau" : "mint");
+    const zeile = (s) => `<button data-st="${esc(s.k)}"><i class="es-p ${punkt(s)}"></i>${esc(s.n)}<small>${esc(s.art === "sperre" || s.zu ? "Schloss" : s.prog === false ? "Konzept" : s.art === "geste" ? "Geste" : stText(s, stWert(s, s.k)))}</small></button>`;
+    const rolle = `<div class="es-st-rolle" role="group" aria-label="Du stellst als"><span>Du stellst als</span>${ROLLEN.map((r) => `<button data-srolle="${r}" aria-pressed="${stRolle === r}">${esc(pname(r))}</button>`).join("")}</div>`;
+    if (stVerlauf) return `<button class="es-zur" data-sg="">← Alle Einstellungen</button><b class="es-al-t">Verlauf · ${MOTOR.v.length}</b>` + (MOTOR.v.length ? MOTOR.v.map((e, i) => { const s = L.find((x) => x.k === e.k) || { art: "zahl", opt: [], rw: [] }; return `<div class="es-st-v"><b>${esc(e.n)}${e.rw ? ` · ${esc(e.rw)}` : ""}</b><span>${e.geste ? "Geste ausgeführt (Übung)" : `${esc(stText(s, e.vorher))} → ${esc(stText(s, e.nachher))}`}</span>${e.mit && e.mit.length ? `<span>${e.mit.length} weitere Bahnhöfe mitgedeckelt</span>` : ""}<span>Wer: ${esc(pname(e.wer || "chefin"))} (Übung)${e.warum ? ` · Warum: ${esc(e.warum)}` : ""}</span>${i === 0 ? `<button data-stz="${e.nr}">Rückgängig</button>` : ""}</div>`; }).join("") : `<p class="es-leer">Noch nichts eingestellt.</p>`);
+    if (stK) { const s = L.find((x) => x.k === stK), zu = s.art === "sperre" || s.zu || s.prog === false, heute = stWert(s), v = stNeu != null ? stNeu : heute, folgen = zu ? [] : stFolgen(s, v), reg = stMehr ? s.reg : s.reg.slice(0, 3);
+      const regler = zu ? `<p class="es-st-nein">${esc(s.prog === false && !s.zu && s.art !== "sperre" ? "Noch nicht programmiert: im Konzept vorgesehen." : s.reg[0] || "Dieser Wert wird hier nicht gestellt.")}</p>`
+        : s.art === "zahl" ? `<div class="es-st-r"><button data-sv="-1" aria-label="weniger">−</button><b>${esc(v == null ? "—" : stText(s, v))}</b><button data-sv="1" aria-label="mehr">+</button></div>`
+        : s.art === "stufe" || s.art === "wahl" ? `<div class="es-st-s">${s.opt.map((o, n) => `<button data-sw="${n}" aria-pressed="${String(v) === String(o.w)}">${s.art === "stufe" ? `<b>${esc(o.w)}</b>` : ""}${esc(o.n)}</button>`).join("") || `<p class="es-leer">Die Auswahl kommt aus den Daten des Tages (in der Übung nicht gelesen).</p>`}</div>`
+        : s.art === "schalter" ? `<div class="es-st-s zwei"><button data-sw="an" aria-pressed="${v === true}">an</button><button data-sw="aus" aria-pressed="${v === false}">aus</button></div>` : "";
+      const kann = !zu && (s.art === "geste" || (v != null && v !== heute));
+      return `<button class="es-zur" data-st="">← ${esc(stOrt ? nm(stOrt) : stQ ? "Suche" : s.g)}</button><b class="es-al-t">${esc(s.n)}</b>${s.unsicher ? `<p class="es-al-h">Der Name ist in den Unterlagen nicht belegt (nur der Code).</p>` : ""}
+${s.rw.length > 1 && !zu ? `<div class="es-st-rolle" role="group" aria-label="Reichweite"><span>Reichweite</span>${s.rw.map((r) => `<button data-srw="${esc(r)}" aria-pressed="${(stRw || s.rw[0]) === r}">${esc(r)}</button>`).join("")}</div>` : ""}
+${s.art === "geste" ? "" : `<p class="es-al-z"><span>Heute im Motor<b>${esc(stText(s, heute))}</b></span><span>Startwert<b>${esc(s.s == null ? "—" : stText(s, s.s))}</b></span></p>`}${regler}
+${stNein ? `<p class="es-st-nein">Der Motor lehnt ab: ${esc(stNein)}</p>` : ""}${(zu ? s.reg.slice(1, stMehr ? 99 : 3) : reg).map((r) => `<p class="es-al-h">${esc(r)}</p>`).join("")}${s.reg.length > 3 ? `<button data-smehr>${stMehr ? "Weniger Regeln" : `Alle ${s.reg.length} Regeln`}</button>` : ""}
+${s.wirkt.length ? `<p class="es-al-h">Wirkt auf: ${esc(s.wirkt.map(nm).join(", "))} (angenommen, nicht gemessen).</p>` : ""}${folgen.length ? `<p class="es-al-h">Folge im Motor: ${esc(folgen.map((x) => x.n.replace(/^Soll · /, "")).join(", "))} ${folgen.length > 1 ? "werden" : "wird"} mitgedeckelt.</p>` : ""}${s.ein.length ? `<p class="es-al-h">Eingaben: ${esc(s.ein.join(", "))}</p>` : ""}
+<p class="es-al-h">${s.fen ? `In der App: ${esc(s.fen)}. ` : ""}${s.wer.length ? `Stellen darf: ${esc(s.wer.map(pname).join(", "))}. ` : ""}${s.prog === "teil" ? "Zum Teil programmiert. " : ""}${s.sch ? `Hinter dem Schalter ${esc(s.sch)}. ` : ""}</p><p class="es-al-h">Im Motor: ${esc(s.code || "—")}${s.inv.length ? ` · Inventar ${esc(s.inv.join(" · "))}` : ""}</p>
+${zu ? "" : `<label class="es-suche"><span>Warum? (für den Verlauf)</span><input type="text" id="es-st-w" maxlength="140" autocomplete="off"></label><button data-sd>Durchspielen im Bild</button><button class="es-haupt" data-ss ${kann ? "" : "disabled"}>${s.art === "geste" ? "Ausführen (Übung)" : "Speichern"}</button>${stHat(s) && Object.prototype.hasOwnProperty.call(MOTOR.w, stKey(s)) ? `<button data-sr>Zurück auf den Startwert</button>` : ""}`}${s.el ? `<button data-innen="${esc(s.el)}">Schema dieses Elements</button>` : ""}`; }
+    if (stOrt) { const l = stFuer(stOrt), h = stHierher(stOrt); return `<button class="es-zur" data-sg="">← Alle Einstellungen</button><b class="es-al-t">${esc(nm(stOrt))}</b>${l.length ? `<span class="es-lab">Hier gestellt · ${l.length}</span>${l.map(zeile).join("")}` : `<p class="es-leer">An diesem Element gibt es keine eigene Einstellung.</p>`}${h.length ? `<span class="es-lab">Wirkt hierher · ${h.length}</span>${h.map(zeile).join("")}` : ""}`; }
+    const such = `<label class="es-suche"><span>Suchen</span><input type="search" id="es-st-q" value="${esc(stQ)}" placeholder="in ${L.length} Einstellungen und Gesten" autocomplete="off"></label><div id="es-st-l">${stListe()}</div>`;
+    if (stG) return `<button class="es-zur" data-sg="${esc(stT || "")}" data-sebene="t">← ${esc(stT || "Alle Einstellungen")}</button><b class="es-al-t">${esc(stG)} · ${L.filter((s) => s.g === stG && s.t === stT).length}</b>${such}`;
+    if (stT) return `<button class="es-zur" data-sg="">← Alle Einstellungen</button><b class="es-al-t">${esc(stT)} · ${L.filter((s) => s.t === stT).length}</b>${such}`;
+    return `${rolle}<p class="es-al-z"><span><b>${L.length}</b> Einstellungen und Gesten</span><span><b>${geaendert(L)}</b> von dir geändert</span><span>Übungswelt: was du stellst, gilt hier im Bild und im Verlauf. In der App schreibt derselbe Griff in den Motor.</span></p>${such}<button data-sverlauf><i class="es-p blau"></i>Verlauf<small>${MOTOR.v.length}</small></button>`;
+  }
+  function stListe() {
+    const L = stellKatalog(), q = stQ.trim().toLowerCase(), geaendert = (l) => l.filter(stHat).length;
+    const punkt = (s) => (s.art === "sperre" || s.zu ? "" : s.prog === false ? "" : stHat(s) ? "gold" : s.art === "geste" ? "blau" : "mint");
+    const zeile = (s) => `<button data-st="${esc(s.k)}"><i class="es-p ${punkt(s)}"></i>${esc(s.n)}<small>${esc(s.art === "sperre" || s.zu ? "Schloss" : s.prog === false ? "Konzept" : s.art === "geste" ? "Geste" : stText(s, stWert(s, s.k)))}</small></button>`;
+    const pool = stG ? L.filter((s) => s.g === stG && s.t === stT) : stT ? L.filter((s) => s.t === stT) : L;
+    if (q.length >= 2) { const l = pool.filter((s) => `${s.n} ${s.g} ${s.k}`.toLowerCase().includes(q)); return l.length ? `<p class="es-leer">${l.length} Treffer${l.length > 60 ? " · die ersten 60" : ""}</p>${l.slice(0, 60).map(zeile).join("")}` : `<p class="es-leer">Keine Einstellung mit „${esc(stQ)}“.</p>`; }
+    if (stG) return pool.map(zeile).join("");
+    const zeig = (name, l, attr) => { const n = geaendert(l), zu = l.every((s) => s.art === "sperre" || s.zu); return `<button ${attr}><i class="es-p ${zu ? "" : n ? "gold" : "mint"}"></i>${esc(name)}<small>${l.length}${n ? ` · ${n} geändert` : zu ? " · Schloss" : ""}</small></button>`; };
+    if (stT) return [...new Set(pool.map((s) => s.g))].map((g) => zeig(g, pool.filter((s) => s.g === g), `data-sg="${esc(g)}"`)).join("");
+    return [...new Set(L.map((s) => s.t))].map((t) => zeig(t, L.filter((s) => s.t === t), `data-sthema="${esc(t)}"`)).join("");
   }
   function stKlick(d) {
     const L = stellKatalog(), s = stK ? L.find((x) => x.k === stK) : null; stNein = "";
-    if (d.sg !== undefined) { stG = d.sg || null; stK = null; stNeu = null; stOrt = null; stVerlauf = false; stBild(null); }
+    if (d.sthema !== undefined) { stT = d.sthema || null; stG = null; stK = null; stQ = ""; stBild(null); }
+    else if (d.sg !== undefined) { if (d.sebene === "t") { stG = null; } else if (d.sg === "") { stT = null; stG = null; } else stG = d.sg; stK = null; stNeu = null; stOrt = null; stVerlauf = false; stQ = ""; stBild(null); }
+    else if (d.srolle) { stRolle = d.srolle; }
+    else if (d.srw && s) { stRw = d.srw; stNeu = null; stBild(s); }
+    else if (d.smehr !== undefined) { stMehr = !stMehr; }
     else if (d.sverlauf !== undefined) { stVerlauf = true; stK = null; stBild(null); }
-    else if (d.stz) { const z = stZurueck(+d.stz); stBild(null); if (z) { stNeu = null; } }
-    else if (d.st !== undefined) { stK = d.st || null; stNeu = null; stBild(stK ? L.find((x) => x.k === stK) : null); }
-    else if (d.sv && s) { const basis = stNeu != null ? stNeu : stWert(s) == null ? (s.min || 0) - (+d.sv > 0 ? s.st || 1 : 0) : stWert(s), v = basis + +d.sv * (s.st || 1); stNein = stPruefen(s, v); if (!stNein) stNeu = v; stBild(s); }
-    else if (d.sw !== undefined && s) { const v = s.art === "schalter" ? d.sw === "1" : +d.sw; stNein = stPruefen(s, v); if (!stNein) stNeu = v; stBild(s); }
-    else if (d.sd !== undefined && s) { stBild(s, "spiel"); return true; }
-    else if (d.ss !== undefined && s && stNeu != null) { const w = UI.querySelector("#es-st-w"); stSpeichern(s, stNeu, w ? w.value : ""); stBild(s, "gespeichert"); stNeu = null; }
-    else if (d.sr !== undefined && s) { stNeu = s.s; if (s.s == null) { delete MOTOR.w[s.k]; motorMerken(); stNeu = null; } else { stSpeichern(s, s.s, "Zurück auf den Startwert"); stNeu = null; } stBild(s, "gespeichert"); }
+    else if (d.stz) { stZurueck(+d.stz); stNeu = null; stBild(null); }
+    else if (d.st !== undefined) { stK = d.st || null; stNeu = null; stMehr = false; const n = stK ? L.find((x) => x.k === stK) : null; stRw = n && n.rw.length > 1 ? n.rw[0] : null; stBild(n); }
+    else if (d.sv && s) { const alt = stNeu != null ? stNeu : stWert(s), st = stSchritt(s), v = typeof alt === "number" ? Math.round((alt + +d.sv * st) * 100) / 100 : +d.sv > 0 ? (s.mx ? (s.min || 0) + st : s.min != null ? s.min : st) : (s.min != null ? s.min : 0); stNein = stPruefen(s, v); if (!stNein) stNeu = v; stBild(s); }
+    else if (d.sw !== undefined && s) { const v = s.art === "schalter" ? d.sw === "an" : s.opt[+d.sw].w; stNein = stPruefen(s, v); if (!stNein) stNeu = v; stBild(s); }
+    else if (d.sd !== undefined && s) { stNein = s.art === "geste" ? stPruefen(s, null) : ""; stBild(s, "spiel"); if (!stNein) return true; }
+    else if (d.ss !== undefined && s) { const w = UI.querySelector("#es-st-w"), g = s.art === "geste"; stNein = stPruefen(s, g ? null : stNeu); if (!stNein && (g || stNeu != null)) { stSpeichern(s, stNeu, w ? w.value : "", g); stBild(s, "gespeichert"); stNeu = null; } }
+    else if (d.sr !== undefined && s) { stNein = stPruefen(s, s.s); if (!stNein) { const key = stKey(s), vorher = stWert(s); delete MOTOR.w[key]; MOTOR.v.unshift({ k: s.k, key, n: s.n, rw: key === s.k ? null : stRw, vorher, nachher: key === s.k ? s.s : null, warum: "Zurück auf den Startwert", wer: stRolle, mit: [], nr: (MOTOR.v[0] ? MOTOR.v[0].nr : 0) + 1 }); motorMerken(); stNeu = null; stBild(s, "gespeichert"); } }
     else return false;
     zeichneWahl(); return true;
   }
-  function stOeffnen(id) { blickwinkel("einstellen"); stG = null; stK = null; stNeu = null; stVerlauf = false; stOrt = id; const l = stFuer(id); if (l.length === 1) { stK = l[0].k; stBild(l[0]); } zeichneWahl(); }
+  function stOeffnen(id) { blickwinkel("einstellen"); stT = null; stG = null; stK = null; stNeu = null; stVerlauf = false; stQ = ""; stOrt = id; fokus([id, "zw.tuerme"]); zeichneWahl(); }
 
   function zeichneWahl() {
     if (!UI) return; const ev = A.stadt().konzept.ereignisse, K = A.ketten(), B = BW[bw], k = A.kette();
@@ -619,6 +624,7 @@ ${s.art === "sperre" ? "" : `<label class="es-suche"><span>Warum? (für den Verl
     UI.innerHTML = `<div class="es-wahl" role="group" aria-label="${esc(B.titel)}"><span class="es-lab">Blickwinkel</span><b>${esc(B.titel)}</b><p>${esc(B.satz())}</p>
 <div class="es-liste">${liste}</div></div>`;
     if (bw === "alles") allesPanel();
+    if (bw === "einstellen") { const q = UI.querySelector("#es-st-q"); if (q) q.addEventListener("input", (e) => { stQ = e.target.value; const l = UI.querySelector("#es-st-l"); if (l) l.innerHTML = stListe(); }); }
     const tabs = RAHMEN.querySelector(".es-bw"); if (tabs) tabs.innerHTML = Object.entries(BW).map(([key, v]) => `<button data-bw="${key}" aria-pressed="${bw === key}">${v.t}</button>`).join("");
     const leg = RAHMEN.querySelector(".es-leg"); if (leg) leg.innerHTML = B.leg.map((s) => `<span><i class="${SYMBOL[s][0]}"></i>${SYMBOL[s][1]}</span>`).join("");
   }
