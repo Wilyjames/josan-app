@@ -130,8 +130,8 @@ async function seed(db) {
 let db; let vor; let H; let V;
 const s = {};
 beforeAll(async () => {
-  db = await weltAufbauen();
-  vor = await weltAufbauen({ ohne: [MIG] });
+  db = await weltAufbauen({ ohne: ["20261214121100_netz_woerter_schnell.sql"] });
+  vor = await weltAufbauen({ ohne: [MIG, "20261214121100_netz_woerter_schnell.sql"] });
   H = helfer(db); V = helfer(vor);
   s.h = await seed(db); s.v = await seed(vor);
 }, 1_800_000);
