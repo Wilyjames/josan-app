@@ -559,6 +559,13 @@ describe("⑦ les ecouteurs globaux de l app sur le pointeur sont ceux qui ont e
       "modules/pwa/neue-version.js": ["click"],
       // Pose seulement cloche ouverte ; le geste refuse quand `.nbell-panel` est la.
       "modules/notifications/components/NotificationBell.jsx": ["pointerdown"],
+      // 15.12.2026 · PLANSPIEL 1215 (concept:planspiel_1215, AUS : le module n est même pas chargé, chunk paresseux) : la ville
+      // générée (docs/planspiel-1215/plan/p*.js et stadt/*.js → app-bauen.mjs). Ses écouteurs de pointeur sont posés sur SES
+      // nœuds (svg de la carte, calque des étiquettes 3D, feuille, visite, page de la ville), sauf UN : un `click` en capture
+      // sur document (stadt/schicht-zeit.js : syncHook) qui LIT la cible (.zw-chip) et recale la vue 3D — aucun preventDefault, aucun
+      // stopPropagation. preventDefault seulement sur le contextmenu du calque 3D et la molette / les flèches DANS la carte.
+      // Fond neutre relu.
+      "modules/planspiel1215/host/planspiel.gen.js": ["click", "click", "click", "click", "click", "click", "click", "click", "click", "click", "click", "contextmenu", "dblclick", "pointerdown", "pointerdown", "pointerdown", "pointerdown", "pointermove", "pointermove", "pointermove", "pointerup", "pointerup"],
       // Poses seulement pendant le glisser de la poignee de la mosaique.
       "legacy/App.jsx": ["mousemove", "mouseup", "touchend"],
       // 14.11.2026 · couloir RAPPELS, FEHLER 14 (K3-PRUEFER-G #36 6525197971) : la tour des

@@ -108,7 +108,7 @@ export function PlanspielBuehne({ profil, starten = null, laden = quellenLesen, 
 
 // Les onglets comme ceux de la Zwilling-Steuerung : du texte, l'actif souligné d'or (jetons de l'app, clair et sombre).
 const REIHE = { display: "flex", gap: "1.75rem", borderBottom: "1px solid var(--linie)", marginBottom: "1rem", overflowX: "auto" };
-const KNOPF = { background: "none", border: "none", borderBottomWidth: ".125rem", borderBottomStyle: "solid", borderBottomColor: "transparent", marginBottom: "-1px", padding: "0 0 .625rem", font: "inherit", fontSize: "var(--fs-lg, 1.0625rem)", cursor: "pointer", whiteSpace: "nowrap" };
+const KNOPF = { background: "none", border: "none", borderBottomWidth: ".125rem", borderBottomStyle: "solid", borderBottomColor: "transparent", marginBottom: "-.0625rem", padding: "0 0 .625rem", font: "inherit", fontSize: "var(--fs-lg, 1.0625rem)", cursor: "pointer", whiteSpace: "nowrap" };
 const AN = { ...KNOPF, color: "var(--tinte)", fontWeight: 700, borderBottomColor: "var(--akzent)" };
 const AUS = { ...KNOPF, color: "var(--tx-muted)", fontWeight: 500 };
 
@@ -117,9 +117,10 @@ const AUS = { ...KNOPF, color: "var(--tx-muted)", fontWeight: 500 };
 //  · l'or en TEXTE sur fond clair : --akzent-tx (l'or des fonds, --akzent, ne fait que 2,4 : 1 sur blanc) ;
 //  · « Der Weg der Stunde » sur la nuit : 4,1 → 4,9 : 1 ;
 //  · 390 : le titre entier, la carte d'accueil sur deux boutons côte à côte, les onglets de la fiche visibles, la fiche plus haute.
-export const FINITION_CSS = `.ps1215-tor .ps1215 .pl-in-app .pl-dran h4 em,.ps1215-tor .ps1215 .pl-in-app .pl-pille.wartet{color:var(--akzent-tx)}
+export const FINITION_CSS = `.ps1215-platz{display:block;min-width:0}
+.ps1215-tor .ps1215 .pl-in-app .pl-dran h4 em,.ps1215-tor .ps1215 .pl-in-app .pl-pille.wartet{color:var(--akzent-tx)}
 .ps1215-tor .ps1215 .pl-svg .t-boden{fill-opacity:.62}
-@media (max-width:30rem){.ps1215-tor .ps1215 .pl-in-app .pl-titel b{font-size:1.25rem}
+@media (max-width:30rem){.ps1215-tor .ps1215 .pl-in-app .pl-titel b{font-size:var(--fs-2xl)}
 .ps1215-tor .ps1215 .pl-in-app .pl-start{padding-right:1.25rem}
 .ps1215-tor .ps1215 .pl-in-app .pl-start>b{padding-right:1.75rem}
 .ps1215-tor .ps1215 .pl-in-app .pl-start .pl-kn{padding:0 .875rem}

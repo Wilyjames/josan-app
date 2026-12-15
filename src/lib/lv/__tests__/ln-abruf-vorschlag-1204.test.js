@@ -309,6 +309,8 @@ describe("⑧ D38 · coût : mémoïsé, < 1 s sur le plus gros projet du banc, 
     const { readFileSync } = await import("node:fs");
     const treffer = execSync("git grep -l lnAbrufTabelle -- src", { encoding: "utf8" }).trim().split("\n").filter(Boolean);
     expect(treffer.filter((f) => !/__tests__\//.test(f) && f !== "src/lib/lv/lnAbrufTabelle.js").sort()).toEqual([
+      "src/modules/planspiel1215/host/planspiel.gen.js",   // 15.12 · concept:planspiel_1215 : ne l'importe PAS — le CHEMIN figure comme texte dans le catalogue des fiches de la ville ; aucun calcul
+      "src/modules/planspiel1215/lesen/fiche.gen.json",    // 15.12 · même catalogue, côté lecteur O7 (données JSON) : le chemin en texte, aucun import
       "src/modules/projekte/components/AbrufVorschlaege.jsx",
       "src/modules/projekte/components/LvLosePanel.jsx",
       "src/modules/projekte/components/NachtragModellPanel.jsx",
@@ -317,7 +319,10 @@ describe("⑧ D38 · coût : mémoïsé, < 1 s sur le plus gros projet du banc, 
       "src/modules/zwillingRegler/q5t7/planLv.js",    // 13.12 · t7 Q5 l.341 (538ffdb7a6, zwilling:q5_t7_1213) : ne l'importe PAS — le nom figure dans l'en-tête (renvoi documentaire à ABRUF_TABELLE) ; aucun montant
     ]);
     const nutzer = execSync("git grep -l AbrufVorschlaege -- src", { encoding: "utf8" }).trim().split("\n").filter(Boolean)
-      .filter((f) => !/__tests__\//.test(f) && f !== "src/modules/projekte/components/AbrufVorschlaege.jsx").sort();
+      .filter((f) => !/__tests__\//.test(f) && f !== "src/modules/projekte/components/AbrufVorschlaege.jsx")
+      // 15.12 · concept:planspiel_1215 : le catalogue des fiches de la ville cite le NOM du composant en texte (planspiel.gen.js,
+      //  fiche.gen.json) ; aucun des deux ne l'importe ni ne le monte
+      .filter((f) => f !== "src/modules/planspiel1215/host/planspiel.gen.js" && f !== "src/modules/planspiel1215/lesen/fiche.gen.json").sort();
     expect(nutzer).toEqual(["src/modules/projekte/components/LvLosePanel.jsx", "src/modules/projekte/components/NachtragModellPanel.jsx"]);
     for (const f of nutzer) {
       const zeilen = readFileSync(f, "utf8").split("\n").filter((z) => z.includes("<AbrufVorschlaege"));

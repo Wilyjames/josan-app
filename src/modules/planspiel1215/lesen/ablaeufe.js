@@ -164,7 +164,7 @@ export function dranLesen(ketten, { heute, teileAn = true } = {}) {
     const fl = fristLage(deadline, heute);
     const basis = { ketteId: txt(k.id), ablaufId, name, nr: Number(z.nr), von: ss.length, schritt: txt(z.titel), stand: z.stand, frist: deadline, fristLage: fl };
     if (!wer.length) dran.push({ ...basis, profile: [], beiFunktion: txt(z.funktion_id) || txt(s && s.funktion_id) || null });
-    else for (const p of wer) { dran.push({ ...basis, profile: wer, profil: p }); jeProfil[p] = (jeProfil[p] || 0) + 1; }
+    else for (const p of wer) { dran.push({ ...basis, profile: wer, profil: p }); jeProfil[p] = (jeProfil[p] || 0) + 1; } // garde:null-ok compteur (x || 0) + 1, pas une donnée absente
     const n = idx >= 0 ? ss[idx + 1] : null;
     if (n) for (const p of schrittProfile(n, teileAn)) if (!wer.includes(p)) bald.push({ ...basis, profil: p, jetztBei: wer, weiter: { nr: Number(n.nr), schritt: txt(n.titel), frist: Number.isFinite(n.frist_werktage) ? n.frist_werktage : null } });
   }

@@ -49,7 +49,7 @@
 //  les noms techniques restent dans le tiroir « Für die Technik ».
 // ============================================================
 import RELEVE_ROH from "./fiche.gen.json";
-import { elementSaeubern, istUebung, verbotenSetzen, nameSaeubern, LOHN_SATZ_EINSTELLEN } from "./ficheSaeubern.js";
+import { elementSaeubern, istUebung, verbotenSetzen, nameSaeubern, LOHN_SATZ_EINSTELLEN } from "./hilfe/ficheSaeubern.js";
 import { REGEL_ANKER } from "../../zwillingRegler/anker.js";
 
 // garde à la lecture : le relevé passe une seconde fois par le nettoyage (aucun chiffre de la maquette, jamais)
@@ -264,7 +264,7 @@ function passiertProfil(Q, p, nicht) {
   if (bh.length) A.push({ titel: "Meine Bahnhöfe", eintraege: bh });
   const an = zeilenAn(Q.katalog, p);
   if (!an) nicht.push(`prof.${p}:zeilen`);
-  else { const nachArt = { aktion: 0, entscheidung: 0, meldung: 0 }; an.forEach((z) => { nachArt[z.art] = (nachArt[z.art] || 0) + 1; });
+  else { const nachArt = { aktion: 0, entscheidung: 0, meldung: 0 }; an.forEach((z) => { nachArt[z.art] = (nachArt[z.art] || 0) + 1; }); // garde:null-ok compteur (x || 0) + 1, pas une donnée absente
     A.push({ titel: "Was bei mir ankommt (Katalog)", wert: `${an.length} Zeilen`, anzahl: an.length, eintraege: Object.entries(nachArt).map(([k, v]) => ({ text: (ART_SATZ[k] || [k])[0], extra: String(v) })) }); }
   const sig = Object.entries(REGEL_ANKER).filter(([, a]) => { const z = Q.katalogNach && Q.katalogNach.get(a.id); return z && (z.v || []).some((x) => (x === "cockpit" ? "chefin" : x) === p); }).map(([r]) => r);
   if (Q.katalogNach) A.push({ titel: "Meine Signale", wert: `${sig.length}`, anzahl: sig.length, eintraege: sig.map((r) => ({ text: (Q.signalTexte && Q.signalTexte[r]) || NICHT_GELESEN, ziel: `sig.${r}` })) });

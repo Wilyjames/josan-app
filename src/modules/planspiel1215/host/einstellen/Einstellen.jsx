@@ -10,13 +10,13 @@ import { zeilenFuer, probeMachen, jaMachen, zuruecknehmen, wertText, schrittWert
 const F = Object.freeze({ creme: "#fbf6ea", creme2: "#f4ecd8", gold: "#b8913a", goldTief: "#8a6a22", tinte: "#3b3122", grau: "#9a9183", grauHell: "#e6e0d3", rot: "#9b3b2a", gruen: "#4c6b3a" });
 
 const S = {
-  box: { background: F.creme, color: F.tinte, border: `1px solid ${F.grauHell}`, borderRadius: "0.75rem", padding: "1rem", display: "grid", gap: "0.75rem", fontSize: "0.95rem" },
-  titel: { fontWeight: 700, fontSize: "1.05rem", margin: 0 },
-  hinweis: { color: F.goldTief, fontSize: "0.85rem", margin: 0 },
+  box: { background: F.creme, color: F.tinte, border: `1px solid ${F.grauHell}`, borderRadius: "0.75rem", padding: "1rem", display: "grid", gap: "0.75rem", fontSize: "var(--fs-lg)" },
+  titel: { fontWeight: 700, fontSize: "var(--fs-xl)", margin: 0 },
+  hinweis: { color: F.goldTief, fontSize: "var(--fs-md)", margin: 0 },
   zeile: { display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.5rem", width: "100%", textAlign: "left", background: F.creme2, color: F.tinte, border: `1px solid ${F.grauHell}`, borderRadius: "0.5rem", padding: "0.6rem 0.75rem", cursor: "pointer", font: "inherit" },
   zeileGrau: { background: F.grauHell, color: F.grau, cursor: "not-allowed" },
   punkt: (c) => ({ display: "inline-block", width: "0.6rem", height: "0.6rem", borderRadius: "50%", background: c, marginRight: "0.5rem", flex: "none" }),
-  klein: { fontSize: "0.8rem", color: F.grau },
+  klein: { fontSize: "var(--fs-md)", color: F.grau },
   zahlen: { display: "flex", gap: "1rem", flexWrap: "wrap" },
   knopf: { background: F.creme2, color: F.tinte, border: `1px solid ${F.gold}`, borderRadius: "0.5rem", padding: "0.5rem 0.9rem", cursor: "pointer", font: "inherit" },
   haupt: { background: F.gold, color: F.creme, border: `1px solid ${F.goldTief}`, borderRadius: "0.5rem", padding: "0.55rem 1rem", cursor: "pointer", font: "inherit", fontWeight: 700 },

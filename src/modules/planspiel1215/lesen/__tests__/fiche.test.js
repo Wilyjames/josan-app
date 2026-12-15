@@ -10,7 +10,7 @@ import MODELLE from "../../../tagesbericht/__tests__/fixtures/ablaeufe-prod-2026
 import MAQ from "./fixtures/maquette-v23-fiche.json";
 import VERBOTEN from "./fixtures/verboten-1215.json";
 import RELEVE from "../fiche.gen.json";
-import { hatMenge, istUebung, istMessung, satzSaeubern, faktSaeubern, nameSaeubern, NICHT_GELESEN as NG, LOHN_SATZ_EINSTELLEN } from "../ficheSaeubern.js";
+import { hatMenge, istUebung, istMessung, satzSaeubern, faktSaeubern, nameSaeubern, NICHT_GELESEN as NG, LOHN_SATZ_EINSTELLEN } from "../hilfe/ficheSaeubern.js";
 import * as E from "../../../../lib/entscheidungen.js";
 import { REGEL_ANKER } from "../../../zwillingRegler/anker.js";
 import { DROLE_LABEL, DISPO_ALLOW, DROLE_START } from "../../../../lib/roles.js";

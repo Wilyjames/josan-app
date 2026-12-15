@@ -28,6 +28,11 @@ export function lesenRegelkreisFaktisch(quellen = {}) {
   return { stand: FAKTISCH, eintraege, nichtGemessen: ["regelkreis"] };
 }
 
+import * as LA from "../../lesen/ablaeufe.js";
+import * as LS from "../../lesen/signale.js";
+import * as LR from "../../lesen/regelkreis.js";
+import * as LW from "../../lesen/wasWaere.js";
+import * as HOST from "../leser.js";
 export const LESER_FAKTISCH = Object.freeze({
   ablaeufe: lesenAblaeufeFaktisch,
   signale: lesenSignaleFaktisch,
@@ -42,14 +47,16 @@ export function leserWaehlen(module = {}) {
   for (const m of Object.values(module || {})) for (const [n, f] of Object.entries(NAMEN)) if (m && typeof m[f] === "function") echt[n] = m[f];
   return Object.freeze({ ...LESER_FAKTISCH, ...echt });
 }
-export const LESER_VUES = leserWaehlen(import.meta.glob("../../lesen/*.js", { eager: true }));
+// 15.12 (intégration H1) : O1–O4 fusionnés → imports directs des QUATRE lecteurs nommés dans NAMEN (plus de glob : il
+//  tirait aussi lesen/fiche.js et son fiche.gen.json de 1,3 Mo dans les écrans Regler et Leitstand, même clé AUS).
+export const LESER_VUES = leserWaehlen({ ablaeufe: LA, signale: LS, regelkreis: LR, wasWaere: LW });
 
 // L'hôte H1 (host/leser.js · alleLesen) donne à chaque vrai lecteur SES quellen (quellenFuer) ; pris s'il existe.
 export function hostWaehlen(module = {}) {
   for (const m of Object.values(module || {})) if (m && typeof m.alleLesen === "function") return m.alleLesen;
   return null;
 }
-const HOST_LESEN = hostWaehlen(import.meta.glob("../leser.js", { eager: true }));
+const HOST_LESEN = hostWaehlen({ host: HOST });
 
 /** Chaque lecteur ; un lecteur qui jette = tout « nicht gemessen » pour lui. Sans `leser` explicite et avec l'hôte H1 :
  *  host.alleLesen (chaque lecteur reçoit la forme de son en-tête) ; sinon chaque lecteur reçoit `quellen` tel quel. */

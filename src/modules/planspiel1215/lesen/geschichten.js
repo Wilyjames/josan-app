@@ -513,7 +513,7 @@ export function lesenGeschichten(quellen, { profil = null, heute = null } = {}) 
     const ms = meineSchritte(p), n = ms.reduce((s, x) => s + x.s.length, 0), nach = {};
     for (const a of modelle) for (let i = 1; i < a.schritte.length; i += 1) {
       const v = werVon(a.schritte[i - 1]), w = werVon(a.schritte[i]);
-      if (v.profile.includes(p)) for (const z of w.profile) if (z !== p && z !== LOHN) nach[z] = (nach[z] || 0) + 1;
+      if (v.profile.includes(p)) for (const z of w.profile) if (z !== p && z !== LOHN) nach[z] = (nach[z] || 0) + 1; // garde:null-ok compteur (x || 0) + 1, pas une donnée absente
     }
     const nl = Object.entries(nach).sort((x, y) => y[1] - x[1] || BUERO.indexOf(x[0]) - BUERO.indexOf(y[0]));
     out.push({ titel: du ? "Deine Abläufe" : "Seine Abläufe", text: ms.length ? `${du ? "Du trägst" : "Trägt"} ${n} ${n === 1 ? "Schritt" : "Schritte"} in ${ms.length} ${ms.length === 1 ? "Ablauf" : "Abläufen"}.${nl.length ? ` Die Dossiers gehen weiter an: ${kurz(nl.map(([z, k]) => `${pName(z)} (${k})`), 5)}.` : ""}` : `${du ? "Du trägst" : "Trägt"} keinen Schritt eines Ablaufs.`,

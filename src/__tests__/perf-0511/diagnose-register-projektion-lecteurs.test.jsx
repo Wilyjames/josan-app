@@ -1583,7 +1583,100 @@ const REQUIRE_NUTZUNG = {
 /** eval, Function : du code construit à l'exécution, que ni le build ni ce recensement ne lisent. Chacun avec sa raison. */
 const LAUFZEIT = {};
 /** Les chaînes et gabarits qui nomment diagnose/ ou un .json, hors des sources d'import : chacun avec sa raison. */
+const PLANSPIEL_PROVENANCE = "la ville générée du Planspiel (concept:planspiel_1215, chunk paresseux, clé AUS : jamais chargée) : citation de PROVENANCE dans ses données ou ses textes (fichier source d une fiche, d un registre, route citée) — du texte, jamais importé ; les .json que la ville lit sont embarqués (PL_DATEI), ses replis fetch de la page autonome ne servent pas dans l app";
 const PFADE = {
+  // 15.12.2026 (H1 intégration Planspiel 1215) — 45 citations de provenance du bundle généré planspiel.gen.js (app-bauen.mjs).
+  //  Régénérer le bundle peut changer ces extraits : relever à nouveau ce banc et repiquer la liste.
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"/diagnose\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"KATALOG-1213.json · Feld d\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"Konzept Kap. 17, stadt.json#konzept.schutz\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"P §5 ; listen.json#rattachement\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"Stand laut Inventar: P; laut Schicht Netz (stadt.json konzept.schritte): „nein“.\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"Stand laut Inventar: TEIL; laut Schicht Netz (stadt.json konzept.schritte): „an“.\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"Stand laut Inventar: TEIL; laut Schicht Netz (stadt.json konzept.schritte): „nein“.\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"Stand laut Inventar: TEIL; laut Schicht Netz (stadt.json konzept.schritte): „teil“.\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"daten.json\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"docs/ZWILLING-1213/KATALOG-1213.json\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"docs/planspiel-1215/stadt.json\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"docs/planspiel-1215/zahlen-register.json (periode)\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"docs/planspiel-1215/zahlen-register.json\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"element-motor.json\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"katalog-1213.json\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"katalogModelle-1204.gen.json\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"listen.json#rattachement (Konzept §5)\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"listen.json#rattachement ; P §5\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"netzKern.gen.json#register\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"netz_profil_verteilung_liste() · profilVerteilungV2.json / V3.json\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"signalRegister() · VORRAT_STANDARD (vorrat.js) · netzKern.gen.json#register\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"src/lib/zwilling/katalogModelle-1204.gen.json\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"src/lib/zwilling/katalogModelle.gen.json\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"src/lib/zwilling/netzKern.gen.json · netzBasis.js\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"src/lib/zwilling/netzKern.gen.json\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"src/modules/diagnose/clientFehler.js\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"src/modules/diagnose/components/DiagnoseView.jsx\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"src/modules/zwillingRegler/messung/schalterManifest.json\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"stadt.json#konzept.schritte, Audits A/B\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"stadt.json#konzept.schritte\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"stadt.json\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"zahlen-register.json\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"…\":\"Zug : Karte der Prod (karte-prod-1215.json, 01:45Z) + hotfix:machbarkeit_paar…\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"…e seule du 28.11 (ablaeufe-prod-20261128.json) — ids, fonctions et délais seulem…\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"…e seule du 28.11 (ablaeufe-prod-20261128.json, sha256 10d3afec5d5745ab6e93390132…\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"…e, localStorage zps-bestaetigt) · listen.json#rattachement…\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"…oeffne) · adapter.js (zugriff) · motor-*.json…\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"…quelle\":\"docs/ZWILLING-1213/KATALOG-1213.json (ohne Spalte fr) = Seed 2026121303…\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"…quelle\":\"docs/ZWILLING-1213/KATALOG-1213.json (seed de supabase/migrations/20261…\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"…src/lib/zwilling/katalogModelle-1204.gen.json\",\"funktion\":\"Vorlage · simuliereSi…\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/lesen/ablaeufe.js : \"src/modules/tagesbericht/profilVerteilungV2.json\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/lesen/fiche.js : \"fiche.gen.json\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/lesen/fiche.js : \"src/modules/tagesbericht/profilVerteilungV2.json\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/lesen/geschichten.js : \"src/modules/tagesbericht/profilVerteilungV2.json\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/lesen/regelkreis.js : \"src/lib/zwilling/draht-entscheidungen-20261128.json\"":
+    PLANSPIEL_PROVENANCE,
   // 13.12.2026 (Z1 F5b) — le registre des comportements du Zwilling nomme l'écran hôte de son panneau Diagnose.
   "src/modules/zwillingRegler/verhalten/register.js : \"src/modules/diagnose/components/DiagnoseView.jsx\"":
     "le chemin de l'écran hôte dans le registre des comportements (verhalten/register.js, champ montiert) : lu par les bancs et le script de liste, jamais importé ni chargé à l'exécution",

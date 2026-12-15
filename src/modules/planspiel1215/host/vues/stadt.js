@@ -4,8 +4,10 @@
 //  fusion, la ville apparaît sans changer une ligne. Pas de chunk nouveau (eager = import statique).
 //  La vue passe `blick` ("ausnahmen" | "einstellen") : la ville cadre sa caméra (Blick Leitstand / Blick Regler).
 // ============================================================
+import * as TOR from "../PlanspielTor.jsx";
 export function buehneWaehlen(module = {}) {
   for (const m of Object.values(module || {})) if (m && typeof m.PlanspielBuehne === "function") return m.PlanspielBuehne;
   return null;
 }
-export const PlanspielBuehne = buehneWaehlen(import.meta.glob("../PlanspielTor.jsx", { eager: true }));
+// 15.12 (intégration H1) : H1 fusionné → import direct (plus de glob).
+export const PlanspielBuehne = buehneWaehlen({ tor: TOR });

@@ -200,7 +200,7 @@ function platzLesen(p, { modelle, VI, glieder, bedingungen, laufend, regelkreise
         if (!ps.includes(p)) return;
         schritte += 1; abl.add(a.id);
         const folge = w[n + 1] || [];
-        for (const q of folge) if (q !== p && q !== "lohn") nach[q] = (nach[q] || 0) + 1;
+        for (const q of folge) if (q !== p && q !== "lohn") nach[q] = (nach[q] || 0) + 1; // garde:null-ok compteur (x || 0) + 1, pas une donnée absente
       });
     }
     ablaeufe = abl.size;
