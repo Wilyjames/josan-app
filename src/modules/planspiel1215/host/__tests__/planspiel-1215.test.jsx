@@ -142,15 +142,24 @@ describe("⑧ l'hôte : lectures existantes → ville, lecteurs, droits, gestes"
   });
   it("quellenLesen : chaque lecture échoue seule (null), jamais une valeur inventée", async () => {
     const { quellenLesen } = await import("../quellen.js");
-    const r = await quellenLesen({ a: async () => ({ x: 1 }), b: async () => { throw new Error("nein"); }, c: async () => ({ fehler: true }) });
-    expect(r).toEqual({ a: { x: 1 }, b: null, c: null });
+    const r = await quellenLesen({ profil: "einsatzleiter", leser: { a: async () => ({ x: 1 }), b: async () => { throw new Error("nein"); }, c: async () => ({ fehler: true }), p: async ({ profil }) => ({ profil }) }, schalter: ["k:an", "k:aus"], an: (k) => k === "k:an" });
+    expect(r.a).toEqual({ x: 1 }); expect(r.b).toBe(null); expect(r.c).toBe(null); expect(r.p).toEqual({ profil: "einsatzleiter" });
+    expect(r.schalter).toEqual({ "k:an": true, "k:aus": false }); expect(r.profilNamen.chefin).toBe("Geschäftsführung");
+    // les modèles des Abläufe : Leitung seulement, jamais appelés pour un autre profil
+    const { LESER } = await import("../quellen.js");
+    expect(LESER.modelle({ profil: "einsatzleiter" })).toBe(null);
   });
   it("les lecteurs : interface { stand, eintraege, nichtGemessen } ; un lecteur qui jette = nicht gemessen", async () => {
     const { alleLesen } = await import("../leser.js");
     const r = alleLesen({ meinZwilling: null }, { profil: "chefin", heute: "2026-12-15" }, { ok: () => ({ stand: "x", eintraege: [1], nichtGemessen: [] }), kaputt: () => { throw new Error("x"); } });
     expect(r.ok.eintraege).toEqual([1]); expect(r.kaputt).toEqual({ stand: "fehler", eintraege: [], nichtGemessen: ["kaputt"] });
     const f = alleLesen({ meinZwilling: null }, { profil: "chefin", heute: "2026-12-15" });
-    expect(f.ablaeufe.nichtGemessen).toContain("dran"); expect(f.signale.eintraege).toEqual([]);
+    expect(f.ablaeufe.nichtGemessen.map((x) => x.id || x)).toContain("dran"); expect(f.signale.eintraege).toEqual([]);
+    // O1 : « Du bist dran » d'abord des dossiers ; sinon la lecture de « Mein Zwilling » ; sinon null
+    const { schritteAusLesen } = await import("../PlanspielTor.jsx");
+    expect(schritteAusLesen({ eintraege: [{ art: "dran", name: "Ablauf X", nr: 2, von: 5, schritt: "Schritt Y", frist: "2026-12-16" }, { art: "ablauf", name: "Z" }], nichtGemessen: [] })).toEqual([{ name: "Ablauf X", nr: 2, anzahl: 5, titel: "Schritt Y", frist: "2026-12-16" }]);
+    expect(schritteAusLesen({ eintraege: [], nichtGemessen: [{ id: "dran" }] }, { schritte: [{ name: "A", nr: 1, anzahl: 2, titel: "T" }] })).toEqual([{ name: "A", nr: 1, anzahl: 2, titel: "T", frist: null }]);
+    expect(schritteAusLesen({ eintraege: [], nichtGemessen: [{ id: "dran" }] }, null)).toBe(null);
   });
   it("einstellen : clé → geste existant ; seuls GF/Admin avec le droit du serveur ; Lohn et Machbarkeit gris", async () => {
     const { eingabeAus, einstellenBauen } = await import("../gestenBruecke.js");

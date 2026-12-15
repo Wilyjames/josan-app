@@ -6,6 +6,7 @@
 //  À la fusion d'un lot O : remplacer son factice par `import { lesen<Nom> } from "../lesen/<nom>.js"` dans LESER_O.
 // ============================================================
 import { schritteAus } from "./quellen.js";
+import { lesenAblaeufe } from "../lesen/ablaeufe.js";   // O1 fusionné (15.12.)
 
 const FAKTISCH = "faktisch";
 
@@ -19,7 +20,7 @@ export const lesenRegelkreisFaktisch = () => ({ stand: FAKTISCH, eintraege: [], 
 export const lesenWasWaereFaktisch = () => ({ stand: FAKTISCH, eintraege: [], nichtGemessen: ["wasWaere"] });
 
 export const LESER_O = Object.freeze({
-  ablaeufe: lesenAblaeufeFaktisch,
+  ablaeufe: lesenAblaeufe,
   signale: lesenSignaleFaktisch,
   regelkreis: lesenRegelkreisFaktisch,
   wasWaere: lesenWasWaereFaktisch,

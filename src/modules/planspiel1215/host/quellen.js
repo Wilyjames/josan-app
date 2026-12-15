@@ -6,6 +6,10 @@
 //   · regler      : reglerPorten().lesen()          (zwillingRegler/etape7/stand.js · zwilling_regler_lesen)
 //   · selbst      : selbstPorten().lesen()          (zwillingRegler/selbst/selbst.js · zwilling_selbststaendigkeit_lesen)
 //   · meinZwilling: meinZwillingProfilLesen / meinZwillingLesen (la même lecture que « Mein Zwilling »)
+//   · dossiers    : ablaufGesten.liste()            (tagesbericht/ablaufRepository.js · state:ketten + koordination) — O1
+//   · modelle     : ablaufRepository.lesen()        (tagesbericht_ablaeufe_lesen, Leitung seulement : jamais appelé sinon) — O1
+//   · schalter    : schalterAn(clé) des clés que les lecteurs nomment (O1 : ABLAEUFE_SCHLUESSEL) — lecture locale
+//   · profilNamen : DROLE_LABEL (lib/roles.js) — lecture locale
 //  Les lecteurs purs (lesen/*.js, lots O1–O4) reçoivent cet objet tel quel.
 // ============================================================
 import { sollLesen } from "../../zwillingRegler/stundenKetteLaden.js";
@@ -15,6 +19,10 @@ import { tagesberichtRepository, istFehler } from "../../tagesbericht/repository
 import { schlangeSchirmeAn } from "../../zwillingRegler/q2/useSchlange.js";
 import { meinZwillingProfilLesen } from "../../zwillingRegler/q2/meinZwillingProfil.js";
 import { PLANSPIEL_LEITUNG } from "./schalter.js";
+import { ablaufGesten, ablaufRepository } from "../../tagesbericht/ablaufRepository.js";
+import { schalterAn } from "../../../lib/schalterKarte.js";
+import { DROLE_LABEL } from "../../../lib/roles.js";
+import { ABLAEUFE_SCHLUESSEL } from "../lesen/ablaeufe.js";
 
 const sicher = (f) => Promise.resolve().then(f).then((r) => (r && !r.fehler && !istFehler(r) ? r : null), () => null);
 
@@ -23,13 +31,20 @@ export const LESER = Object.freeze({
   regler: () => reglerPorten().lesen(),
   selbst: () => selbstPorten().lesen(),
   meinZwilling: () => (schlangeSchirmeAn() ? meinZwillingProfilLesen(tagesberichtRepository) : tagesberichtRepository.meinZwillingLesen()),
+  dossiers: () => ablaufGesten.liste(),
+  modelle: ({ profil } = {}) => (PLANSPIEL_LEITUNG.includes(profil) ? ablaufRepository.lesen() : null),
 });
+/** Les clés que les lecteurs demandent (lecture locale de la carte des clés, rien d'autre). */
+export const LESER_SCHALTER = Object.freeze([...ABLAEUFE_SCHLUESSEL]);
 
-/** Toutes les lectures en parallèle → { soll, regler, selbst, meinZwilling } (null = pas lu). */
-export async function quellenLesen(leser = LESER) {
+/** Toutes les lectures en parallèle → { soll, regler, selbst, meinZwilling, dossiers, modelle, schalter, profilNamen } (null = pas lu). */
+export async function quellenLesen({ profil = null, leser = LESER, schalter = LESER_SCHALTER, an = schalterAn } = {}) {
   const namen = Object.keys(leser);
-  const werte = await Promise.all(namen.map((n) => sicher(leser[n])));
-  return Object.fromEntries(namen.map((n, i) => [n, werte[i]]));
+  const werte = await Promise.all(namen.map((n) => sicher(() => leser[n]({ profil }))));
+  const aus = Object.fromEntries(namen.map((n, i) => [n, werte[i]]));
+  try { aus.schalter = Object.fromEntries(schalter.map((k) => [k, an(k) === true])); } catch { aus.schalter = null; }
+  aus.profilNamen = DROLE_LABEL;
+  return aus;
 }
 
 /**

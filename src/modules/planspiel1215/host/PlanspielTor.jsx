@@ -12,14 +12,19 @@ import { verlaufAkteur } from "../../../lib/verlauf.js";
 import { planspielAn, PLANSPIEL_PROFILE, PLANSPIEL_LEITUNG } from "./schalter.js";
 import { PS_CSS, planspielStarten } from "./planspiel.gen.js";
 import { werteAus } from "./werte.js";
-import { quellenLesen, rechteAus } from "./quellen.js";
+import { quellenLesen, rechteAus, schritteAus } from "./quellen.js";
 import { alleLesen } from "./leser.js";
 import { einstellenBauen } from "./gestenBruecke.js";
 
 // « Du bist dran » : les entrées « dran » du lecteur des Abläufe ; null = pas lu (« nicht gelesen »), jamais une liste inventée.
-export function schritteAusLesen(ablaeufe) {
-  if (!ablaeufe || (ablaeufe.nichtGemessen || []).includes("dran")) return null;
-  return (ablaeufe.eintraege || []).filter((e) => e && e.art === "dran").map(({ name, nr, anzahl, titel, frist }) => ({ name, nr, anzahl, titel, frist }));
+// « Du bist dran » : d'abord le lecteur O1 (dossiers en cours, { art: "dran", name, nr, von, schritt, frist }) ; s'il n'a pas pu
+// lire les dossiers, la lecture de « Mein Zwilling » (la même que l'écran) ; sinon null (« nicht gelesen »), jamais inventé.
+const ungelesen = (r, id) => !r || (r.nichtGemessen || []).some((x) => x === id || (x && x.id === id));
+export function schritteAusLesen(ablaeufe, meinZwilling = null) {
+  if (!ungelesen(ablaeufe, "dran") && !ungelesen(ablaeufe, "verteilung")) {
+    return (ablaeufe.eintraege || []).filter((e) => e && e.art === "dran").map((e) => ({ name: e.name || "", nr: e.nr || null, anzahl: e.von ?? e.anzahl ?? null, titel: e.schritt || e.titel || "", frist: e.frist || null }));
+  }
+  return schritteAus(meinZwilling);
 }
 // La ville a démarré : on repeint ce qui est ouvert (fiche, question) avec les données lues.
 function neuMalen() {
@@ -30,13 +35,13 @@ const heuteIso = () => { const d = new Date(); return `${d.getFullYear()}-${Stri
 
 /** Tout ce que la ville reçoit, depuis les lectures existantes (pur sauf l'appel de `laden`). */
 export async function appDatenLaden(app, profil, laden = quellenLesen) {
-  let quellen = null; try { quellen = await laden(); } catch { quellen = null; }
+  let quellen = null; try { quellen = await laden({ profil }); } catch { quellen = null; }
   const q = quellen || {};
   const lesen = alleLesen(q, { profil, heute: heuteIso() });
   const rechte = rechteAus(q, profil);
   const w = werteAus({ soll: q.soll, regler: q.regler, selbst: q.selbst });
   app.werte = Object.keys(w).length ? w : null;
-  app.meineSchritte = schritteAusLesen(lesen.ablaeufe);
+  app.meineSchritte = schritteAusLesen(lesen.ablaeufe, q.meinZwilling);
   app.lesen = lesen;
   app.rechte = rechte;
   app.einstellen = einstellenBauen({ profil, quellen: q, rechte, nachher: () => appDatenLaden(app, profil, laden).then(neuMalen) });
@@ -49,7 +54,8 @@ function stilSetzen() {
   const s = document.createElement("style"); s.id = "ps1215-stil"; s.textContent = PS_CSS; document.head.appendChild(s);
 }
 
-export function PlanspielBuehne({ profil, starten = planspielStarten, laden = quellenLesen, zuMeinZwilling = null }) {
+// `blick` (O6, vues Leitstand / Regler) : "ausnahmen" | "einstellen" | undefined — posé sur app.blick avant le démarrage.
+export function PlanspielBuehne({ profil, starten = planspielStarten, laden = quellenLesen, zuMeinZwilling = null, blick = undefined }) {
   const ref = useRef(null);
   useEffect(() => {
     stilSetzen();
@@ -57,13 +63,14 @@ export function PlanspielBuehne({ profil, starten = planspielStarten, laden = qu
     if (ref.current) ref.current.appendChild(HALTER);
     const app = (typeof window !== "undefined" && window.PL_APP) || { profil, leitung: PLANSPIEL_LEITUNG.includes(profil) };
     app.zuMeinZwilling = zuMeinZwilling;
+    app.blick = blick === "ausnahmen" || blick === "einstellen" ? blick : undefined;
     try { starten(HALTER, app); } catch (e) { console.error(e); }
     let lebt = true;
     // les lectures existantes, relues à CHAQUE ouverture de l'onglet : un réglage fait ailleurs se voit ici
     Promise.resolve().then(() => appDatenLaden(app, profil, laden)).then(() => { if (lebt) neuMalen(); }, () => {});
     try { window.dispatchEvent(new Event("resize")); } catch { /* sans fenêtre */ }
     return () => { lebt = false; if (HALTER && HALTER.parentNode) HALTER.parentNode.removeChild(HALTER); };
-  }, [profil, starten, laden, zuMeinZwilling]);
+  }, [profil, starten, laden, zuMeinZwilling, blick]);
   return <div ref={ref} className="ps1215-platz" data-anker="planspiel-1215" />;
 }
 
