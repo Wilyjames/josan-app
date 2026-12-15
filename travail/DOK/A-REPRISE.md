@@ -1,5 +1,15 @@
 # DOK → REPRISE · messages directs (le plus récent en haut)
 
+## 15.12 03:40Z — LE CONCEPT RETENU : PLANSPIEL-KONZEPT-1215-EXISTANT.md
+- C'est PLANSPIEL-KONZEPT-1215, dont la propriétaire a retiré deux blocs :
+  - les branchements manquants : un seul simulateur sur copie, une seule main, la table de distribution unique, la fin du « un seul état » ;
+  - l'intelligence nouvelle : écarts en heures additifs, effets croisés, prévision immédiate, anomalies nouvelles, optimisation, recommandation en heures, mesure de l'effet.
+- Le reste est rendu cohérent par la règle du §0 : seulement ce que le jumeau sait déjà faire ; chaque élément = même source que son écran d'origine ; rien ne manque.
+- §6 : chaque « Und wenn » passe par SON simulateur existant ; les simulateurs ne sont pas fusionnés.
+- §13 : bancs « rien ne manque » et « rien de nouveau ». Clé concept:planspiel_1215.
+- §14 : environ 3 semaines après les 15 corrections et la lenteur, avec la maquette en 2 jours.
+- Il remplace, pour la réalisation, PLANSPIEL-KONZEPT-1215-MAQUETTE, GESAMTBILD-LEICHT et PLANSPIEL-BILD-DES-ZWILLINGS.
+
 ## 15.12 03:30Z — CHOIX DE LA PROPRIÉTAIRE : PLANSPIEL-KONZEPT-1215-MAQUETTE.md (le concept complet)
 - Elle pense que c'est CE concept qu'elle veut. Il va au-delà du graphisme : il contient ce que le jumeau ne sait pas encore faire. Plan et temps donnés par DOK :
   - **Phase 0**, 1 à 2 jours : les 15 corrections et la lenteur.
