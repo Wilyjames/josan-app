@@ -1,0 +1,1107 @@
+From de8d1f22eca272ce71f582e4bf1a4dfa9dd9d30a Mon Sep 17 00:00:00 2001
+From: REPRISE <reprise@bus>
+Date: Tue, 15 Dec 2026 20:21:54 +0100
+Subject: [PATCH 1/7] =?UTF-8?q?Planspiel=201215=20=C2=B7=20H2=20Gestes=20:?=
+ =?UTF-8?q?=20un=20adaptateur=20par=20r=C3=A9glage,=20branch=C3=A9=20sur?=
+ =?UTF-8?q?=20le=20geste=20existant?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Chaque réglage de la maquette V23 (Einstellen : Probe, puis Ja) appelle la fonction front
+qu'appelle déjà l'écran d'aujourd'hui, avec les mêmes arguments : même RPC, mêmes droits,
+même Verlauf. Aucune fonction serveur neuve, aucune écriture directe, aucune migration.
+
+- Ziel der Stunden : leitstandPorten().sollSetzen → zwilling_leitstand_soll_setzen
+- Wie selbstständig : selbstPorten().setzen → zwilling_selbststaendigkeit_setzen (chefin seule)
+- Fristen : reglerPorten().fristSetzen → zwilling_frist_setzen
+- Vertretung : vertretungSetzen → zwilling_vertretung_setzen
+- Netz steuern : steuerungRepository.simulationMelden puis .anwenden
+  → netz_steuerung_simulation_melden, netz_steuerung_anwenden
+
+darf : Administrator ou Geschäftsführung ET droit lu chez le serveur. probe : fonctions
+pures existantes, rien n'est écrit. Lohn, Machbarkeit, Lexoffice : gris, sans adaptateur.
+Tableau GESTEN, zuordnen(clé de la maquette), README pour l'hôte H1. Bancs UTC et Berlin.
+---
+ src/modules/planspiel1215/gesten/README.md    | 30 ++++++
+ .../__tests__/gesten-fristen-1215.test.js     | 71 ++++++++++++++
+ .../gesten/__tests__/gesten-netz-1215.test.js | 85 ++++++++++++++++
+ .../__tests__/gesten-selbst-1215.test.js      | 71 ++++++++++++++
+ .../gesten/__tests__/gesten-soll-1215.test.js | 93 ++++++++++++++++++
+ .../__tests__/gesten-tabelle-1215.test.js     | 96 +++++++++++++++++++
+ .../__tests__/gesten-vertretung-1215.test.js  | 58 +++++++++++
+ src/modules/planspiel1215/gesten/fristen.js   | 77 +++++++++++++++
+ src/modules/planspiel1215/gesten/index.js     | 78 +++++++++++++++
+ .../planspiel1215/gesten/netzSteuerung.js     | 77 +++++++++++++++
+ src/modules/planspiel1215/gesten/rechte.js    | 24 +++++
+ src/modules/planspiel1215/gesten/selbst.js    | 59 ++++++++++++
+ src/modules/planspiel1215/gesten/soll.js      | 85 ++++++++++++++++
+ .../planspiel1215/gesten/vertretung.js        | 61 ++++++++++++
+ 14 files changed, 965 insertions(+)
+ create mode 100644 src/modules/planspiel1215/gesten/README.md
+ create mode 100644 src/modules/planspiel1215/gesten/__tests__/gesten-fristen-1215.test.js
+ create mode 100644 src/modules/planspiel1215/gesten/__tests__/gesten-netz-1215.test.js
+ create mode 100644 src/modules/planspiel1215/gesten/__tests__/gesten-selbst-1215.test.js
+ create mode 100644 src/modules/planspiel1215/gesten/__tests__/gesten-soll-1215.test.js
+ create mode 100644 src/modules/planspiel1215/gesten/__tests__/gesten-tabelle-1215.test.js
+ create mode 100644 src/modules/planspiel1215/gesten/__tests__/gesten-vertretung-1215.test.js
+ create mode 100644 src/modules/planspiel1215/gesten/fristen.js
+ create mode 100644 src/modules/planspiel1215/gesten/index.js
+ create mode 100644 src/modules/planspiel1215/gesten/netzSteuerung.js
+ create mode 100644 src/modules/planspiel1215/gesten/rechte.js
+ create mode 100644 src/modules/planspiel1215/gesten/selbst.js
+ create mode 100644 src/modules/planspiel1215/gesten/soll.js
+ create mode 100644 src/modules/planspiel1215/gesten/vertretung.js
+
+diff --git a/src/modules/planspiel1215/gesten/README.md b/src/modules/planspiel1215/gesten/README.md
+new file mode 100644
+index 0000000000..c334383406
+--- /dev/null
++++ b/src/modules/planspiel1215/gesten/README.md
+@@ -0,0 +1,30 @@
++# Planspiel 1215 · H2 Gesten — pour l'hôte H1
++
++Un réglage du Planspiel = un geste qui EXISTE déjà dans l'app. Aucune fonction serveur neuve, aucune écriture directe,
++aucune migration. Import : `import { GESTEN, GRAU, geste, zuordnen } from "../gesten/index.js"`.
++
++Chaque entrée de `GESTEN` a : `id`, `name` (allemand simple), `technisch`, `datei`, `funktion`, `rpc`, `verlauf`,
++`rechte` (`profile`, `recht`, `gelesenAus`, `server`), `maquette` (clés de la maquette V23), et trois fonctions :
++
++- `darf(profil, rechte)` : vrai seulement pour `master` ou `chefin` (Selbstständigkeit : `chefin` seule) ET `rechte[recht] === true`.
++  Sinon lecture seule (texte : `NUR_LESEN`).
++- `probe(eingabe, quellen)` : n'écrit rien, ne contacte pas le serveur. Rend `{ ok, geschrieben: false, satz, … }` ou `{ ok: false, nein }`.
++- `ja(eingabe, { profil, rechte, … })` : appelle la fonction existante avec les arguments de l'écran d'aujourd'hui.
++  Rend la réponse de la porte (`{ fehler, code }` en cas de refus) ; `neinText(r)` en donne le texte de l'écran.
++
++| id | name | fonction existante | RPC | droit (`rechte.…`, lu par l'hôte) | `quellen` de la Probe |
++|---|---|---|---|---|---|
++| `soll` | Ziel der Stunden | `leitstandPorten().sollSetzen` (zwillingRegler/leitstand/laden.js) | zwilling_leitstand_soll_setzen | `sollRegeln` = zwilling_soll_lesen → darf_regeln | `{ soll, historie, gemessen }` |
++| `selbst` | Wie selbstständig | `selbstPorten().setzen` (zwillingRegler/selbst/selbst.js) | zwilling_selbststaendigkeit_setzen | `selbstDarf` = zwilling_selbststaendigkeit_lesen → darf (chefin seule) | `{ lesen }` |
++| `fristen` | Fristen | `reglerPorten().fristSetzen` (zwillingRegler/etape7/stand.js) | zwilling_frist_setzen | `reglerRegeln` = zwilling_regler_lesen → darf_regeln | `{ fristen }` |
++| `vertretung` | Vertretung | `vertretungSetzen` (zwillingRegler/laden.js) | zwilling_vertretung_setzen | `reglerRegeln` = zwilling_regler_lesen → darf_regeln | `{ matrix }` |
++| `netz` | Netz steuern | `steuerungRepository.simulationMelden` puis `.anwenden` (tagesbericht/netzVorschlaege.js) | netz_steuerung_simulation_melden, netz_steuerung_anwenden | `netzLeitung` = AblaufVerwaltung `leitung` / NetzVorschlaege `darfEntscheiden` | `{ verlauf }` (steuerungRepository.verlauf(28)) |
++
++Netz : la Probe est la simulation du jumeau dans le navigateur, SANS annonce. `ja` exige la Probe du même brouillon
++(`ja(e, { …, verlauf, probe })`), puis fait les deux boutons de l'écran : annonce (simulation_id), puis « Übernehmen ».
++Le motif (`grund`, 3 à 300 signes) est obligatoire.
++
++Gris (`GRAU`, aucun adaptateur) : Lohn, Machbarkeit, Lexoffice ; aussi Glied 6 et la Vertretung de la Lohnbuchhaltung.
++`zuordnen(key)` donne pour une clé de la maquette `{ geste }`, `{ grau }` ou `null` (pas réglable ici).
++
++Bancs : `gesten/__tests__/` (UTC et Europe/Berlin).
+diff --git a/src/modules/planspiel1215/gesten/__tests__/gesten-fristen-1215.test.js b/src/modules/planspiel1215/gesten/__tests__/gesten-fristen-1215.test.js
+new file mode 100644
+index 0000000000..d7a7a69c71
+--- /dev/null
++++ b/src/modules/planspiel1215/gesten/__tests__/gesten-fristen-1215.test.js
+@@ -0,0 +1,71 @@
++// ============================================================
++//  Planspiel 1215 · H2 — banc du geste « Fristen » (fristen.js). Données inventées.
++//  reglerPorten (etape7/stand.js) est remplacée par un espion : la Probe n'écrit rien, « Ja » appelle fristSetzen avec
++//  les arguments de FristenTab.setzen (ReglerVoll.jsx), motif « Regler · Fristen » compris.
++// ============================================================
++import { describe, it, expect, vi, beforeEach } from "vitest";
++
++const { P } = vi.hoisted(() => ({ P: { fristSetzen: vi.fn(async () => ({ ok: true })), lesen: vi.fn() } }));
++vi.mock("../../../zwillingRegler/etape7/stand.js", () => ({ reglerPorten: vi.fn(() => P), refusText: (r) => `refus ${r && r.code}` }));
++
++import { reglerPorten } from "../../../zwillingRegler/etape7/stand.js";
++import * as fristen from "../fristen.js";
++
++const RECHTE = { reglerRegeln: true };
++const LISTE = [
++  { art: "schritt", element: "m1#2", portee: "firma", portee_ref: "", wert: 3, einheit: "werktage", aktiv: true },
++  { art: "schritt", element: "m1#2", portee: "profil", portee_ref: "verwaltung", wert: 2, einheit: "werktage", aktiv: true },
++];
++beforeEach(() => { P.fristSetzen.mockClear(); reglerPorten.mockClear(); });
++
++describe("fristen · darf", () => {
++  it("Leitung mit Recht : ja ; sonst nur lesen", () => {
++    expect(fristen.darf("chefin", RECHTE)).toBe(true);
++    expect(fristen.darf("master", RECHTE)).toBe(true);
++    expect(fristen.darf("teamleiter", RECHTE)).toBe(false);
++    expect(fristen.darf("verwaltung", RECHTE)).toBe(false);
++    expect(fristen.darf("master", { reglerRegeln: false })).toBe(false);
++  });
++});
++
++describe("fristen · probe schreibt nichts", () => {
++  it("Firma : 3 Werktage → 5 Werktage", () => {
++    const r = fristen.probe({ art: "schritt", element: "m1#2", portee: "firma", wert: 5, einheit: "werktage" }, { fristen: LISTE });
++    expect(r).toMatchObject({ ok: true, geschrieben: false });
++    expect(r.vorher.wert).toBe(3);
++    expect(r.nachher.wert).toBe(5);
++    expect(r.satz).toBe("Probe · nichts wird gespeichert: 3 Werktage → 5 Werktage");
++    expect(reglerPorten).not.toHaveBeenCalled();
++    expect(P.fristSetzen).not.toHaveBeenCalled();
++  });
++  it("die genaueste gewinnt : Profil vor Firma ; entfernen → wieder die Firma", () => {
++    expect(fristen.probe({ art: "schritt", element: "m1#2", portee: "profil", ref: "verwaltung", wert: 4 }, { fristen: LISTE }).nachher.wert).toBe(4);
++    const weg = fristen.probe({ art: "schritt", element: "m1#2", portee: "profil", ref: "verwaltung", wert: null }, { fristen: LISTE });
++    expect(weg.vorher.wert).toBe(2);
++    expect(weg.nachher.wert).toBe(3);
++  });
++  it("ungültig : abgelehnt (Element, Reichweite, Wert, Lohn)", () => {
++    expect(fristen.probe({ art: "schritt", element: "", wert: 3 }).nein).toBe("Zuerst ein Element wählen oder eingeben.");
++    expect(fristen.probe({ art: "schritt", element: "x", portee: "projekt", ref: "", wert: 3 }).nein).toBe("Zuerst Profil oder Projekt wählen.");
++    expect(fristen.probe({ art: "schritt", element: "x", wert: 0 }).nein).toBe("Bitte einen Wert über 0 eingeben.");
++    expect(fristen.probe({ art: "schritt", element: "x", wert: 4000 }).ok).toBe(false);
++    expect(fristen.probe({ art: "schritt", element: "lohn_monat", wert: 3 }).nein).toMatch(/Lohn bleibt außen/);
++    expect(P.fristSetzen).not.toHaveBeenCalled();
++  });
++});
++
++describe("fristen · ja ruft reglerPorten().fristSetzen wie FristenTab", () => {
++  it("speichern : dieselben Argumente, Grund « Regler · Fristen »", async () => {
++    await fristen.ja({ art: "schritt", element: " m1#2 ", portee: "firma", ref: "egal", wert: 5, einheit: "werktage" }, { profil: "chefin", rechte: RECHTE });
++    expect(reglerPorten).toHaveBeenCalledTimes(1);
++    expect(P.fristSetzen.mock.calls).toEqual([[{ art: "schritt", element: "m1#2", portee: "firma", ref: "", wert: 5, einheit: "werktage", grund: "Regler · Fristen" }]]);
++  });
++  it("entfernen : wert null ; Profil-Reichweite mit ref", async () => {
++    await fristen.ja({ art: "vorwarnung", element: "nachweis", portee: "profil", ref: " qm ", wert: null, einheit: "tage" }, { profil: "master", rechte: RECHTE });
++    expect(P.fristSetzen).toHaveBeenCalledWith({ art: "vorwarnung", element: "nachweis", portee: "profil", ref: "qm", wert: null, einheit: "tage", grund: "Regler · Fristen" });
++  });
++  it("ohne Recht : kein Aufruf", async () => {
++    expect(await fristen.ja({ art: "schritt", element: "m1#2", wert: 5 }, { profil: "einsatzleiter", rechte: RECHTE })).toMatchObject({ code: "42501", lokal: true });
++    expect(P.fristSetzen).not.toHaveBeenCalled();
++  });
++});
+diff --git a/src/modules/planspiel1215/gesten/__tests__/gesten-netz-1215.test.js b/src/modules/planspiel1215/gesten/__tests__/gesten-netz-1215.test.js
+new file mode 100644
+index 0000000000..7c3d4ade34
+--- /dev/null
++++ b/src/modules/planspiel1215/gesten/__tests__/gesten-netz-1215.test.js
+@@ -0,0 +1,85 @@
++// ============================================================
++//  Planspiel 1215 · H2 — banc du geste « Netz steuern » (netzSteuerung.js). Données inventées.
++//  steuerungRepository (tagesbericht/netzVorschlaege.js) est remplacé par des espions. La Probe = la simulation du jumeau
++//  (entwurfAuswerten + simuliereEinstellung, les vraies fonctions), SANS annonce. « Ja » = les deux boutons de
++//  NetzSteuerung.jsx : simulationMelden puis anwenden, avec les mêmes arguments ; jamais sans Probe du même brouillon.
++// ============================================================
++import { describe, it, expect, vi, beforeEach } from "vitest";
++
++const { REPO } = vi.hoisted(() => ({ REPO: {
++  verlauf: vi.fn(), versionen: vi.fn(), zurueck: vi.fn(), fortsetzen: vi.fn(),
++  simulationMelden: vi.fn(async () => ({ simulation_id: "sim-1", gueltig_bis: "2026-12-15T10:30:00Z" })),
++  anwenden: vi.fn(async () => ({ version: 8 })),
++} }));
++vi.mock("../../../tagesbericht/netzVorschlaege.js", () => ({ steuerungRepository: REPO }));
++
++import { STANDARD } from "../../../../lib/zwilling/reglerSimulation.js";
++import { entwurfAuswerten, ergebnisKurz } from "../../../tagesbericht/netzSteuerung.js";
++import * as netz from "../netzSteuerung.js";
++
++const STICHTAG = "2026-11-30";
++const VERLAUF = { format: 1, stichtag: STICHTAG, von: "2026-11-02", tage: 28, stand: "abc123", einstellungen: { version: 7, werte: { ...STANDARD, testmodus: false } }, stufen: [],
++  ablaeufe: [{ id: "arbeitsunfall", schritte: [{ nr: 1, funktion_id: "einsatzleitung", frist_werktage: 0 }, { nr: 2, funktion_id: "verwaltung", frist_werktage: 1 }] }],
++  schutz: { "ablauf:arbeitsunfall": null, "schritt:arbeitsunfall#1": null, "schritt:arbeitsunfall#2": null }, feiertage: [],
++  funktionen: [{ id: "einsatzleitung", ohne_traeger: [], ohne_vertretung: [] }, { id: "verwaltung", ohne_traeger: [], ohne_vertretung: [] }], gf_anzahl: 2, vorschlaege: [], vorgaenge: [], aktionen: [], dossiers: [] };
++const ENTWURF = { werte: {}, stufen: { "ablauf|arbeitsunfall|erinnern": 2 } };
++const GRUND = "Weniger Glocken (erfunden)";
++const RECHTE = { netzLeitung: true };
++const SCHREIBEN = ["simulationMelden", "anwenden", "zurueck", "fortsetzen"];
++beforeEach(() => { for (const f of Object.values(REPO)) f.mockClear(); });
++
++describe("netz · darf", () => {
++  it("Leitung des Netzes : Administrator und Geschäftsführung ; sonst nur lesen", () => {
++    expect(netz.darf("chefin", RECHTE)).toBe(true);
++    expect(netz.darf("master", RECHTE)).toBe(true);
++    expect(netz.darf("einsatzleiter", RECHTE)).toBe(false);
++    expect(netz.darf("chefin", { netzLeitung: false })).toBe(false);
++  });
++});
++
++describe("netz · probe schreibt nichts", () => {
++  it("vier Wochen nachgespielt, keine Meldung an den Server", () => {
++    const p = netz.probe({ entwurf: ENTWURF, grund: GRUND }, { verlauf: VERLAUF });
++    expect(p).toMatchObject({ ok: true, geschrieben: false });
++    expect(p.auswertung.p_stufen).toEqual([{ art: "ablauf", element: "arbeitsunfall", aktion: "erinnern", stufe: 2 }]);
++    expect(p.kurz).toEqual(ergebnisKurz(p.ergebnis));
++    expect(p.satz).toBe("Probe · nichts wird gespeichert: vier Wochen nachgespielt, 1 Änderung.");
++    for (const f of SCHREIBEN) expect(REPO[f]).not.toHaveBeenCalled();
++  });
++  it("ohne Grund, ohne Änderung, ohne Verlauf : abgelehnt", () => {
++    expect(netz.probe({ entwurf: ENTWURF, grund: "x" }, { verlauf: VERLAUF }).nein).toBe("Bitte einen Grund angeben (3–300 Zeichen).");
++    expect(netz.probe({ entwurf: { werte: {}, stufen: {} }, grund: GRUND }, { verlauf: VERLAUF }).ok).toBe(false);
++    expect(netz.probe({ entwurf: ENTWURF, grund: GRUND }, {}).ok).toBe(false);
++    for (const f of SCHREIBEN) expect(REPO[f]).not.toHaveBeenCalled();
++  });
++});
++
++describe("netz · ja : Simulieren melden, dann Übernehmen (NetzSteuerung.jsx)", () => {
++  it("dieselben Argumente wie simulieren() und uebernehmen()", async () => {
++    const p = netz.probe({ entwurf: ENTWURF, grund: GRUND }, { verlauf: VERLAUF });
++    const r = await netz.ja({ entwurf: ENTWURF, grund: `  ${GRUND} ` }, { profil: "chefin", rechte: RECHTE, verlauf: VERLAUF, probe: p });
++    expect(r).toEqual({ version: 8 });
++    const a = entwurfAuswerten(VERLAUF, ENTWURF);
++    expect(REPO.simulationMelden.mock.calls).toEqual([[{ werte: a.p_werte, stufen: a.p_stufen, version: 7, ergebnis: { ...ergebnisKurz(p.ergebnis), verlauf_stand: "abc123", verlauf_tage: 28 } }]]);
++    expect(REPO.anwenden.mock.calls).toEqual([[{ werte: a.p_werte, stufen: a.p_stufen, grund: GRUND, version: 7, simulation: "sim-1" }]]);
++  });
++  it("ohne Probe oder Entwurf seit der Probe geändert : « Erst simulieren. », kein Aufruf", async () => {
++    expect(await netz.ja({ entwurf: ENTWURF, grund: GRUND }, { profil: "chefin", rechte: RECHTE, verlauf: VERLAUF })).toMatchObject({ code: "55000", text: "Erst simulieren." });
++    const p = netz.probe({ entwurf: ENTWURF, grund: GRUND }, { verlauf: VERLAUF });
++    const anders = { werte: {}, stufen: { "ablauf|arbeitsunfall|erinnern": 1 } };
++    expect(await netz.ja({ entwurf: anders, grund: GRUND }, { profil: "chefin", rechte: RECHTE, verlauf: VERLAUF, probe: p })).toMatchObject({ code: "55000" });
++    for (const f of SCHREIBEN) expect(REPO[f]).not.toHaveBeenCalled();
++  });
++  it("Meldung abgelehnt : kein Übernehmen", async () => {
++    REPO.simulationMelden.mockResolvedValueOnce({ fehler: "nein", code: "42501" });
++    const p = netz.probe({ entwurf: ENTWURF, grund: GRUND }, { verlauf: VERLAUF });
++    const r = await netz.ja({ entwurf: ENTWURF, grund: GRUND }, { profil: "master", rechte: RECHTE, verlauf: VERLAUF, probe: p });
++    expect(r).toMatchObject({ code: "42501", schritt: "simulieren", text: "Nur die Geschäftsführung steuert das Netz." });
++    expect(REPO.anwenden).not.toHaveBeenCalled();
++  });
++  it("ohne Recht : kein Aufruf", async () => {
++    const p = netz.probe({ entwurf: ENTWURF, grund: GRUND }, { verlauf: VERLAUF });
++    expect(await netz.ja({ entwurf: ENTWURF, grund: GRUND }, { profil: "teamleiter", rechte: RECHTE, verlauf: VERLAUF, probe: p })).toMatchObject({ code: "42501", lokal: true });
++    for (const f of SCHREIBEN) expect(REPO[f]).not.toHaveBeenCalled();
++  });
++});
+diff --git a/src/modules/planspiel1215/gesten/__tests__/gesten-selbst-1215.test.js b/src/modules/planspiel1215/gesten/__tests__/gesten-selbst-1215.test.js
+new file mode 100644
+index 0000000000..80e5b58be6
+--- /dev/null
++++ b/src/modules/planspiel1215/gesten/__tests__/gesten-selbst-1215.test.js
+@@ -0,0 +1,71 @@
++// ============================================================
++//  Planspiel 1215 · H2 — banc du geste « Wie selbstständig » (selbst.js). Données inventées.
++//  LE DROIT SERVEUR GAGNE : zwilling_selbststaendigkeit_setzen n'accepte que la Geschäftsführung (chefin). L'Administrator
++//  voit, mais darf = false, même si on lui prêtait le droit.
++// ============================================================
++import { describe, it, expect, vi, beforeEach } from "vitest";
++
++const { P, S5 } = vi.hoisted(() => ({ P: { lesen: vi.fn(), setzen: vi.fn(async () => ({ bereich: "global", stufe: 3 })) }, S5: { an: false } }));
++vi.mock("../../../zwillingRegler/selbst/selbst.js", async (orig) => ({ ...(await orig()), selbstPorten: vi.fn(() => P) }));
++vi.mock("../../../zwillingRegler/stufe5/stand.js", () => ({ stufe5An: () => S5.an }));
++
++import { selbstPorten } from "../../../zwillingRegler/selbst/selbst.js";
++import * as selbst from "../selbst.js";
++
++const LESEN = { global: 4, darf: true, vorschau: [{ stufe: 3, allein: 120, nach_ja: 40, bleiben: 10, warum: { lohn: 10 } }, { stufe: 4, allein: 160, bleiben: 10, warum: { lohn: 10 } }], bereiche: [{ bereich: "projekte", stufe: 2 }] };
++beforeEach(() => { P.setzen.mockClear(); P.lesen.mockClear(); selbstPorten.mockClear(); S5.an = false; });
++
++describe("selbst · darf (der Server gewinnt : nur die Geschäftsführung)", () => {
++  it("Geschäftsführung mit darf des Servers : ja", () => expect(selbst.darf("chefin", { selbstDarf: true })).toBe(true));
++  it("Administrator : nein, auch wenn man ihm das Recht leiht", () => expect(selbst.darf("master", { selbstDarf: true })).toBe(false));
++  it("Geschäftsführung ohne darf des Servers : nein", () => {
++    expect(selbst.darf("chefin", { selbstDarf: false })).toBe(false);
++    expect(selbst.darf("chefin", {})).toBe(false);
++  });
++  it("andere Profile : nein", () => { for (const p of ["teamleiter", "lohn", "einsatzleiter", "qm"]) expect(selbst.darf(p, { selbstDarf: true })).toBe(false); });
++  it("ja als Administrator : kein Aufruf", async () => {
++    const r = await selbst.ja({ stufe: 3 }, { profil: "master", rechte: { selbstDarf: true }, lesen: LESEN });
++    expect(r).toMatchObject({ fehler: true, code: "42501", lokal: true, text: "Nur die Geschäftsführung stellt das ein." });
++    expect(P.setzen).not.toHaveBeenCalled();
++    expect(selbstPorten).not.toHaveBeenCalled();
++  });
++});
++
++describe("selbst · probe schreibt nichts", () => {
++  it("global Stufe 3 : die gelesene Vorschau, keine Porte", () => {
++    const r = selbst.probe({ stufe: 3 }, { lesen: LESEN });
++    expect(r).toMatchObject({ ok: true, geschrieben: false, vorher: 4, nachher: 3 });
++    expect(r.satz).toMatch(/^Probe · nichts wird gespeichert: überall → Stufe 3 · Ich mache es nach deinem Ja · 120 Aktionen laufen von allein/);
++    expect(selbstPorten).not.toHaveBeenCalled();
++    expect(P.setzen).not.toHaveBeenCalled();
++    expect(P.lesen).not.toHaveBeenCalled();
++  });
++  it("ein Bereich : vorher aus der Lesung ; null = « Wie überall »", () => {
++    expect(selbst.probe({ stufe: 3, bereich: "projekte" }, { lesen: LESEN })).toMatchObject({ ok: true, vorher: 2, nachher: 3 });
++    expect(selbst.probe({ stufe: null, bereich: "projekte" }, { lesen: LESEN }).satz).toMatch(/Wie überall/);
++  });
++  it("Lohn, Stufe 5 ohne Schalter, gleiche Stufe : abgelehnt", () => {
++    expect(selbst.probe({ stufe: 3, bereich: "lohn" }, { lesen: LESEN }).nein).toMatch(/Lohn/);
++    expect(selbst.probe({ stufe: 5 }, { lesen: LESEN }).nein).toBe("Stufe 5 ist noch nicht freigegeben.");
++    expect(selbst.probe({ stufe: 4 }, { lesen: LESEN }).nein).toBe("Diese Stufe gilt schon.");
++    expect(P.setzen).not.toHaveBeenCalled();
++  });
++});
++
++describe("selbst · ja ruft selbstPorten().setzen wie SelbstWahl.jsx", () => {
++  it("global : setzen({ stufe })", async () => {
++    await selbst.ja({ stufe: 3 }, { profil: "chefin", rechte: { selbstDarf: true }, lesen: LESEN });
++    expect(selbstPorten).toHaveBeenCalledTimes(1);
++    expect(P.setzen).toHaveBeenCalledTimes(1);
++    expect(P.setzen.mock.calls[0]).toEqual([{ stufe: 3 }]);
++  });
++  it("Bereich : setzen({ stufe, bereich }) ; « Wie überall » = stufe null", async () => {
++    await selbst.ja({ stufe: 3, bereich: "planung" }, { profil: "chefin", rechte: { selbstDarf: true } });
++    await selbst.ja({ stufe: null, bereich: "planung" }, { profil: "chefin", rechte: { selbstDarf: true } });
++    expect(P.setzen.mock.calls).toEqual([[{ stufe: 3, bereich: "planung" }], [{ stufe: null, bereich: "planung" }]]);
++  });
++  it("Lohn : kein Aufruf", async () => {
++    expect(await selbst.ja({ stufe: 2, bereich: "lohn" }, { profil: "chefin", rechte: { selbstDarf: true } })).toMatchObject({ code: "22023" });
++    expect(P.setzen).not.toHaveBeenCalled();
++  });
++});
+diff --git a/src/modules/planspiel1215/gesten/__tests__/gesten-soll-1215.test.js b/src/modules/planspiel1215/gesten/__tests__/gesten-soll-1215.test.js
+new file mode 100644
+index 0000000000..a54d5f6fcb
+--- /dev/null
++++ b/src/modules/planspiel1215/gesten/__tests__/gesten-soll-1215.test.js
+@@ -0,0 +1,93 @@
++// ============================================================
++//  Planspiel 1215 · H2 — banc du geste « Ziel der Stunden » (soll.js). Données inventées.
++//  La porte existante (leitstandPorten) est remplacée par un espion : on prouve que la Probe n'écrit rien et que « Ja »
++//  appelle sollSetzen avec les arguments exacts des écrans d'aujourd'hui (Leitstand, Einstellen, GliederPremium).
++// ============================================================
++import { describe, it, expect, vi, beforeEach } from "vitest";
++
++const { P, LOG } = vi.hoisted(() => ({ P: { sollSetzen: vi.fn(async () => ({ ok: true })) }, LOG: vi.fn() }));
++vi.mock("../../../zwillingRegler/leitstand/laden.js", () => ({
++  leitstandPorten: vi.fn(() => P),
++  refusText: (r) => `refus ${r && r.code}`,
++}));
++vi.mock("../../../../lib/verlauf.js", () => ({ logEreignis: LOG, verlaufAkteur: () => ({ name: "erfunden", drole: "chefin" }) }));
++
++import { leitstandPorten } from "../../../zwillingRegler/leitstand/laden.js";
++import * as soll from "../soll.js";
++
++const RECHTE = { sollRegeln: true };
++beforeEach(() => { P.sollSetzen.mockClear(); leitstandPorten.mockClear(); LOG.mockClear(); });
++
++describe("soll · darf", () => {
++  it("Administrator und Geschäftsführung mit Recht : ja", () => {
++    expect(soll.darf("chefin", RECHTE)).toBe(true);
++    expect(soll.darf("master", RECHTE)).toBe(true);
++  });
++  it("jedes andere Profil : nur lesen, auch mit Recht", () => {
++    for (const p of ["teamleiter", "einsatzleiter", "lohn", "verwaltung", "qm", "projektmanager", "", null, undefined]) expect(soll.darf(p, RECHTE)).toBe(false);
++  });
++  it("Leitung ohne das Recht des Servers : nur lesen", () => {
++    expect(soll.darf("chefin", { sollRegeln: false })).toBe(false);
++    expect(soll.darf("master", {})).toBe(false);
++    expect(soll.darf("chefin", null)).toBe(false);
++    expect(soll.darf("chefin", { sollRegeln: "true" })).toBe(false);
++  });
++});
++
++describe("soll · probe schreibt nichts", () => {
++  it("ein Glied ersetzen : Wirkung berechnet, keine Porte, kein Verlauf", () => {
++    const r = soll.probe({ ziel: "glied:3", geste: "ersetzen", wert: 0.8 }, { soll: [] });
++    expect(r.ok).toBe(true);
++    expect(r.geschrieben).toBe(false);
++    expect(r.glieder).toEqual([{ nr: 3, vorher: 0.97, nachher: 0.8, gedeckelt: null }]);
++    expect(r.satz).toMatch(/^Probe · nichts wird gespeichert/);
++    expect(leitstandPorten).not.toHaveBeenCalled();
++    expect(P.sollSetzen).not.toHaveBeenCalled();
++    expect(LOG).not.toHaveBeenCalled();
++  });
++  it("zurücksetzen : der abgeleitete Wert kommt wieder", () => {
++    const r = soll.probe({ ziel: "glied:4", geste: "zuruecksetzen" }, { soll: [{ ziel: "glied:4", wert: 0.5, einheit: "anteil", art: "ersetzt" }] });
++    expect(r.glieder).toEqual([{ nr: 4, vorher: 0.5, nachher: 0.97, gedeckelt: null }]);
++    expect(P.sollSetzen).not.toHaveBeenCalled();
++  });
++  it("Glied 1 und 6, ungültige Werte : abgelehnt, nichts berechnet", () => {
++    expect(soll.probe({ ziel: "glied:6", geste: "ersetzen", wert: 0.9 }).nein).toMatch(/Lohn bleibt außen/);
++    expect(soll.probe({ ziel: "glied:1", geste: "ersetzen", wert: 0.9 }).nein).toMatch(/Vertrag/);
++    expect(soll.probe({ ziel: "glied:3", geste: "ersetzen", wert: 0 }).ok).toBe(false);
++    expect(soll.probe({ ziel: "glied:3", geste: "ersetzen", wert: 1.2 }).ok).toBe(false);
++    expect(P.sollSetzen).not.toHaveBeenCalled();
++  });
++});
++
++describe("soll · ja ruft den bestehenden Geste", () => {
++  it("ersetzen : dieselben Argumente wie Einstellen.jsx / Leitstand.jsx", async () => {
++    const r = await soll.ja({ ziel: "glied:3", geste: "ersetzen", wert: 0.8, abgeleitet: { wert: 0.97, quelle: "start", label: "x" } }, { profil: "chefin", rechte: RECHTE });
++    expect(r).toEqual({ ok: true });
++    expect(leitstandPorten).toHaveBeenCalledTimes(1);
++    expect(P.sollSetzen).toHaveBeenCalledTimes(1);
++    expect(P.sollSetzen).toHaveBeenCalledWith({ ziel: "glied:3", geste: "ersetzen", wert: 0.8, einheit: "anteil", abgeleitet: { wert: 0.97, quelle: "start" } });
++  });
++  it("Gesamt-Ziel : dieselben Argumente wie GliederPremium (GesamtKarte)", async () => {
++    await soll.ja({ ziel: "gesamt", geste: "ersetzen", wert: 0.9, abgeleitet: null }, { profil: "master", rechte: RECHTE });
++    expect(P.sollSetzen).toHaveBeenCalledWith({ ziel: "gesamt", geste: "ersetzen", wert: 0.9, einheit: "anteil", abgeleitet: null });
++  });
++  it("zurücksetzen : wert null, einheit null (Leitstand.jsx)", async () => {
++    await soll.ja({ ziel: "glied:5", geste: "zuruecksetzen", wert: 0.4, abgeleitet: { wert: 0.95, quelle: "leitung" } }, { profil: "chefin", rechte: RECHTE });
++    expect(P.sollSetzen).toHaveBeenCalledWith({ ziel: "glied:5", geste: "zuruecksetzen", wert: null, einheit: null, abgeleitet: { wert: 0.95, quelle: "leitung" } });
++  });
++  it("eigene Porten (wie porten || leitstandPorten())", async () => {
++    const eigen = { sollSetzen: vi.fn(async () => ({ ok: 1 })) };
++    await soll.ja({ ziel: "glied:2", geste: "bestaetigen", wert: 1 }, { profil: "chefin", rechte: RECHTE, porten: eigen });
++    expect(eigen.sollSetzen).toHaveBeenCalledWith({ ziel: "glied:2", geste: "bestaetigen", wert: 1, einheit: "anteil", abgeleitet: null });
++    expect(leitstandPorten).not.toHaveBeenCalled();
++  });
++  it("ohne Recht : kein Aufruf, Antwort 42501", async () => {
++    const r = await soll.ja({ ziel: "glied:3", geste: "ersetzen", wert: 0.8 }, { profil: "teamleiter", rechte: RECHTE });
++    expect(r).toMatchObject({ fehler: true, code: "42501", lokal: true });
++    expect(await soll.ja({ ziel: "glied:3", geste: "ersetzen", wert: 0.8 }, { profil: "chefin", rechte: { sollRegeln: false } })).toMatchObject({ code: "42501" });
++    expect(P.sollSetzen).not.toHaveBeenCalled();
++  });
++  it("Refus des Servers : der Text des heutigen Bildschirms", () => {
++    expect(soll.neinText({ fehler: true, code: "23514" })).toBe("refus 23514");
++  });
++});
+diff --git a/src/modules/planspiel1215/gesten/__tests__/gesten-tabelle-1215.test.js b/src/modules/planspiel1215/gesten/__tests__/gesten-tabelle-1215.test.js
+new file mode 100644
+index 0000000000..f2ee17f8d2
+--- /dev/null
++++ b/src/modules/planspiel1215/gesten/__tests__/gesten-tabelle-1215.test.js
+@@ -0,0 +1,96 @@
++// ============================================================
++//  Planspiel 1215 · H2 — banc du tableau GESTEN (index.js) et des règles dures du dossier gesten/.
++//   · chaque réglage : nom allemand, nom technique, fichier et fonction EXISTANTS (le fichier exporte la fonction),
++//     RPC déjà présente dans une migration, droits (Leitung ; Selbstständigkeit : chefin seule) ;
++//   · aucun profil hors Administrator / Geschäftsführung ne règle ;
++//   · Lohn, Machbarkeit, Lexoffice : gris, sans adaptateur ;
++//   · le code de gesten/ n'appelle jamais la base (ni supabase, ni .rpc, ni .from) et n'ajoute aucune migration.
++// ============================================================
++import { describe, it, expect } from "vitest";
++import { readFileSync, readdirSync, existsSync } from "node:fs";
++import { join, dirname } from "node:path";
++import { fileURLToPath } from "node:url";
++import { GESTEN, GRAU, zuordnen, geste, LEITUNG } from "../index.js";
++
++const HIER = join(dirname(fileURLToPath(import.meta.url)), "..");
++const WURZEL = join(HIER, "..", "..", "..", "..");
++let SQL = null;
++const rpcBekannt = (n) => {
++  if (SQL === null) SQL = readdirSync(join(WURZEL, "supabase", "migrations")).filter((f) => f.endsWith(".sql")).map((f) => readFileSync(join(WURZEL, "supabase", "migrations", f), "utf8")).join("\n");
++  return SQL.includes(`function public.${n}(`);
++};
++const ALLE = ["master", "chefin", "teamleiter", "einsatzleiter", "statistiker", "kraftstoff", "fuhrpark", "verwaltung", "lohn", "material", "lnb", "projektmanager", "unterkunft", "fahrgemeinschaft", "qm"];
++
++describe("GESTEN · le tableau", () => {
++  it("fünf Gesten : Ziel, Selbstständigkeit, Fristen, Vertretung, Netz", () => {
++    expect(GESTEN.map((g) => g.id)).toEqual(["soll", "selbst", "fristen", "vertretung", "netz"]);
++    for (const g of GESTEN) {
++      expect(g.name).toMatch(/^[A-ZÄÖÜ][\wäöüß ]+$/);
++      expect(g.technisch.length).toBeGreaterThan(5);
++      for (const f of ["darf", "probe", "ja", "neinText"]) expect(typeof g[f]).toBe("function");
++      expect(g.rechte.profile.every((p) => LEITUNG.includes(p))).toBe(true);
++      expect(typeof g.rechte.recht).toBe("string");
++    }
++    expect(geste("selbst").rechte.profile).toEqual(["chefin"]);
++  });
++  it("Datei und Funktion existieren, die RPC steht schon in einer Migration", () => {
++    for (const g of GESTEN) {
++      const datei = join(WURZEL, g.datei);
++      expect(existsSync(datei), g.datei).toBe(true);
++      const text = readFileSync(datei, "utf8");
++      for (const teil of g.funktion.split(" + ")) {
++        const name = teil.replace(/\(\)/g, "").split(".")[0].trim();
++        expect(text, `${g.id}: ${name}`).toMatch(new RegExp(`export (async )?(function|const) ${name}\\b`));
++      }
++      for (const rpc of g.rpc) { expect(text, `${g.id}: ${rpc} im Front`).toContain(`"${rpc}"`); expect(rpcBekannt(rpc), rpc).toBe(true); }
++    }
++  });
++  it("niemand außer Administrator und Geschäftsführung stellt ein, auch mit allen Rechten", () => {
++    const alle = { sollRegeln: true, selbstDarf: true, reglerRegeln: true, netzLeitung: true };
++    for (const g of GESTEN) for (const p of ALLE) expect(g.darf(p, alle), `${g.id}/${p}`).toBe(g.rechte.profile.includes(p));
++    for (const g of GESTEN) for (const p of LEITUNG) expect(g.darf(p, {}), `${g.id}/${p} ohne Recht`).toBe(false);
++  });
++});
++
++describe("GRAU · Lohn, Machbarkeit, Lexoffice", () => {
++  it("grau, ohne Adapter", () => {
++    expect(GRAU.map((x) => x.id)).toEqual(["lohn", "machbarkeit", "lexoffice"]);
++    for (const x of GRAU) { expect(geste(x.id)).toBe(null); expect(x.darf).toBeUndefined(); expect(x.ja).toBeUndefined(); }
++  });
++  it("zuordnen : Maquette-Schlüssel → Geste oder grau", () => {
++    expect(zuordnen("soll.glied.3").geste.id).toBe("soll");
++    expect(zuordnen("selbst.bereich.planung").geste.id).toBe("selbst");
++    expect(zuordnen("frist.geste.speichern").geste.id).toBe("fristen");
++    expect(zuordnen("profil.qm.vertretung").geste.id).toBe("vertretung");
++    expect(zuordnen("netz.steuerung.uebernehmen").geste.id).toBe("netz");
++    expect(zuordnen("profil.lohn.vertretung").grau.id).toBe("lohn");
++    expect(zuordnen("selbst.lohn").grau.id).toBe("lohn");
++    expect(zuordnen("soll.glied.6").grau.id).toBe("lohn");
++    expect(zuordnen("soll.profilziel.lohn").grau.id).toBe("lohn");
++    expect(zuordnen("machbarkeit.pruefen").grau.id).toBe("machbarkeit");
++    expect(zuordnen("autopilot.domaene.geld").grau.id).toBe("lexoffice");
++    expect(zuordnen("soll.glied.1")).toBe(null);
++    expect(zuordnen("zeit.zoom")).toBe(null);
++  });
++});
++
++describe("gesten/ · règles dures", () => {
++  const dateien = readdirSync(HIER).filter((f) => f.endsWith(".js"));
++  it("kein Aufruf der Datenbank im Code von gesten/", () => {
++    expect(dateien.sort()).toEqual(["fristen.js", "index.js", "netzSteuerung.js", "rechte.js", "selbst.js", "soll.js", "vertretung.js"]);
++    for (const f of dateien) {
++      const t = readFileSync(join(HIER, f), "utf8").replace(/^\s*\/\/.*$/gm, "");
++      expect(t, f).not.toMatch(/supabase/);
++      expect(t, f).not.toMatch(/\.rpc\(|\.from\(|\.insert\(|\.update\(|\.upsert\(|\.delete\(|fetch\(/);
++      expect(t, f).not.toMatch(/from "react"|localStorage|sessionStorage/);
++    }
++  });
++  it("keine verbotenen Schlüssel, keine Lohn-Dateien", () => {
++    const verboten = ["notifications:kv", "verlauf:kv", "tagesbericht:datenschutz", "netz:testmodus_1201", "planung:arbzg_streng", "gf:profil_v2", "kvs:lohnsaetze", "rechte:gesundheit_lesen_katalog_1122"];
++    for (const f of dateien) {
++      const t = readFileSync(join(HIER, f), "utf8");
++      for (const k of verboten) expect(t, `${f}: ${k}`).not.toContain(k);
++      expect(t, f).not.toMatch(/from "[^"]*(lohn\.js|lohnsaetze\.js|\/lohn\/|lib\/lohn|AbwesenheitenView)/);
++    }
++  });
++});
+diff --git a/src/modules/planspiel1215/gesten/__tests__/gesten-vertretung-1215.test.js b/src/modules/planspiel1215/gesten/__tests__/gesten-vertretung-1215.test.js
+new file mode 100644
+index 0000000000..50195fd0a3
+--- /dev/null
++++ b/src/modules/planspiel1215/gesten/__tests__/gesten-vertretung-1215.test.js
+@@ -0,0 +1,58 @@
++// ============================================================
++//  Planspiel 1215 · H2 — banc du geste « Vertretung » (vertretung.js). Données inventées.
++//  vertretungSetzen (zwillingRegler/laden.js) est remplacée par un espion : la Probe n'écrit rien, « Ja » l'appelle comme
++//  VertretungElement.wahl (q6/Einstellen.jsx) : { profil, vertretung }, « keine » → null.
++// ============================================================
++import { describe, it, expect, vi, beforeEach } from "vitest";
++
++const { SETZEN } = vi.hoisted(() => ({ SETZEN: vi.fn(async () => ({ profil: "x", vertretung: "y" })) }));
++vi.mock("../../../zwillingRegler/laden.js", () => ({ vertretungSetzen: SETZEN, refusText: (r) => `refus ${r && r.code}` }));
++
++import * as vertretung from "../vertretung.js";
++
++const RECHTE = { reglerRegeln: true };
++const MATRIX = [{ profil: "teamleiter", vertretung: null, abwesend: true }, { profil: "kraftstoff", vertretung: "fuhrpark", abwesend: false }];
++beforeEach(() => { SETZEN.mockClear(); });
++
++describe("vertretung · darf", () => {
++  it("Leitung mit Recht : ja ; andere Profile oder ohne Recht : nein", () => {
++    expect(vertretung.darf("chefin", RECHTE)).toBe(true);
++    expect(vertretung.darf("master", RECHTE)).toBe(true);
++    expect(vertretung.darf("fuhrpark", RECHTE)).toBe(false);
++    expect(vertretung.darf("chefin", { reglerRegeln: false })).toBe(false);
++  });
++});
++
++describe("vertretung · probe schreibt nichts", () => {
++  it("heute abwesend : wer die Aufgaben bekäme", () => {
++    const r = vertretung.probe({ profil: "teamleiter", vertretung: "einsatzleiter" }, { matrix: MATRIX });
++    expect(r).toMatchObject({ ok: true, geschrieben: false, vorher: null, nachher: "einsatzleiter", vorschlag: "einsatzleiter" });
++    expect(r.satz).toBe("Probe · nichts wird gespeichert: Teamleiter · keine → Einsatzleitung · heute ist niemand da: Einsatzleitung bekommt die Aufgaben");
++    expect(SETZEN).not.toHaveBeenCalled();
++  });
++  it("nicht gelesen : gesagt, nie erfunden", () => {
++    expect(vertretung.probe({ profil: "qm", vertretung: "keine" }, {}).satz).toMatch(/nicht gelesen → keine/);
++  });
++  it("sich selbst, Lohnbuchhaltung, unbekannt : abgelehnt", () => {
++    expect(vertretung.probe({ profil: "qm", vertretung: "qm" }).ok).toBe(false);
++    expect(vertretung.probe({ profil: "chefin", vertretung: "lohn" }).nein).toMatch(/Lohn bleibt außen/);
++    expect(vertretung.probe({ profil: "lohn", vertretung: "chefin" }).nein).toMatch(/Lohn bleibt außen/);
++    expect(vertretung.probe({ profil: "niemand", vertretung: "qm" }).ok).toBe(false);
++    expect(SETZEN).not.toHaveBeenCalled();
++  });
++});
++
++describe("vertretung · ja ruft vertretungSetzen wie Einstellen.jsx", () => {
++  it("ein Profil : ein Argument { profil, vertretung }", async () => {
++    await vertretung.ja({ profil: "kraftstoff", vertretung: "verwaltung" }, { profil: "master", rechte: RECHTE });
++    expect(SETZEN.mock.calls).toEqual([[{ profil: "kraftstoff", vertretung: "verwaltung" }]]);
++  });
++  it("« keine » → null", async () => {
++    await vertretung.ja({ profil: "kraftstoff", vertretung: "keine" }, { profil: "chefin", rechte: RECHTE });
++    expect(SETZEN.mock.calls).toEqual([[{ profil: "kraftstoff", vertretung: null }]]);
++  });
++  it("ohne Recht : kein Aufruf", async () => {
++    expect(await vertretung.ja({ profil: "kraftstoff", vertretung: "keine" }, { profil: "teamleiter", rechte: RECHTE })).toMatchObject({ code: "42501" });
++    expect(SETZEN).not.toHaveBeenCalled();
++  });
++});
+diff --git a/src/modules/planspiel1215/gesten/fristen.js b/src/modules/planspiel1215/gesten/fristen.js
+new file mode 100644
+index 0000000000..e5b2e04560
+--- /dev/null
++++ b/src/modules/planspiel1215/gesten/fristen.js
+@@ -0,0 +1,77 @@
++// ============================================================
++//  Planspiel 1215 · H2 GESTEN — « Fristen » (une Frist : sorte, élément, portée, valeur, unité ; ou l'enlever).
++//  Geste existant : reglerPorten().fristSetzen (src/modules/zwillingRegler/etape7/stand.js)
++//    → RPC zwilling_frist_setzen, puis le Verlauf de l'app (logEreignis « zwilling_frist ») ; le serveur juge
++//      (zwilling_regler_leitung : 42501 ; valeur hors bornes : 22023).
++//  Écrans d'aujourd'hui : leitstand/ReglerVoll.jsx (FristenTab.setzen) et reglerPremium/FristenPremium.jsx — mêmes arguments,
++//  dont grund « Regler · Fristen ».
++//  Droit lu par l'hôte : zwilling_regler_lesen → darf_regeln = rechte.reglerRegeln.
++//  Probe : fristGefunden (leitstand/fristenWirken.js), la règle « la plus précise gagne », sur la liste lue + l'essai.
++// ============================================================
++import { reglerPorten, refusText } from "../../zwillingRegler/etape7/stand.js";
++import { fristGefunden } from "../../zwillingRegler/leitstand/fristenWirken.js";
++import { zielOhneHebelGrund } from "../../zwillingRegler/leitstand/ziele.js";
++import { darfRegeln, lokalNein } from "./rechte.js";
++
++export const ID = "fristen";
++export const RECHT = "reglerRegeln";
++export const ARTEN = Object.freeze(["objektiv", "schritt", "relance", "vorwarnung", "veraltet"]);
++export const PORTEES = Object.freeze(["firma", "projekt", "profil"]);
++export const EINHEITEN = Object.freeze(["werktage", "tage", "stunden"]);
++export const GRUND = "Regler · Fristen";   // le motif que l'écran d'aujourd'hui envoie
++
++export const darf = (profil, rechte) => darfRegeln(profil, rechte, RECHT);
++
++const norm = ({ art, element = "", portee = "firma", ref = "", wert = null, einheit = "werktage" } = {}) =>
++  ({ art, element: String(element || "").trim(), portee, ref: portee === "firma" ? "" : String(ref || "").trim(), wert, einheit });
++
++/** Les contrôles de FristenTab (dans le même ordre) ; "" si rien. wert null = enlever. */
++export function pruefen(eingabe = {}) {
++  const e = norm(eingabe);
++  if (/lohn|paie/i.test(e.element)) return "Lohn bleibt außen: hier wird nichts eingestellt.";
++  if (!ARTEN.includes(e.art) || !PORTEES.includes(e.portee) || !EINHEITEN.includes(e.einheit)) return "Diese Angabe ist nicht gültig — bitte die Auswahl prüfen.";
++  if (!/^[A-Za-z0-9_#:.-]{1,120}$/.test(e.element)) return "Zuerst ein Element wählen oder eingeben.";
++  if (e.portee !== "firma" && !e.ref) return "Zuerst Profil oder Projekt wählen.";
++  if (e.wert == null) return "";
++  const hebel = zielOhneHebelGrund(e.art, e.element);
++  if (hebel) return hebel;
++  const n = Number(e.wert);
++  return Number.isFinite(n) && n > 0 && n <= 3650 ? "" : "Bitte einen Wert über 0 eingeben.";
++}
++
++/** La liste après l'essai (même forme que zwilling_fristen_wirksam / zwilling_regler_lesen → fristen). */
++export function listeNach(liste, eingabe) {
++  const e = norm(eingabe);
++  const gleich = (f) => f && f.art === e.art && f.element === e.element && (f.portee || "firma") === e.portee && String(f.portee_ref || "") === e.ref;
++  const rest = (Array.isArray(liste) ? liste : []).filter((f) => !gleich(f));
++  return e.wert == null ? rest : [...rest, { art: e.art, element: e.element, portee: e.portee, portee_ref: e.ref, wert: Number(e.wert), einheit: e.einheit, aktiv: true, herkunft: "probe" }];
++}
++
++const EINHEIT_WORT = { werktage: "Werktage", tage: "Tage", stunden: "Std." };
++const fristText = (f) => (f ? `${String(f.wert).replace(".", ",")} ${EINHEIT_WORT[f.einheit] || f.einheit}` : "Standard der App");
++
++/**
++ * Probe : quelle Frist vaudrait là où elle s'applique, avant et après — rien n'est écrit.
++ * @param quellen { fristen: zwilling_regler_lesen().fristen (ou zwilling_fristen_wirksam().fristen) }
++ */
++export function probe(eingabe = {}, quellen = {}) {
++  const nein = pruefen(eingabe);
++  if (nein) return { ok: false, geschrieben: false, nein, satz: nein };
++  const e = norm(eingabe);
++  const liste = Array.isArray(quellen.fristen) ? quellen.fristen : [];
++  const ort = e.portee === "profil" ? { profil: e.ref } : e.portee === "projekt" ? { projekt: e.ref } : {};
++  const vorher = fristGefunden(e.art, e.element, ort, liste);
++  const nachher = fristGefunden(e.art, e.element, ort, listeNach(liste, e));
++  return { ok: true, geschrieben: false, vorher, nachher, satz: `Probe · nichts wird gespeichert: ${fristText(vorher)} → ${fristText(nachher)}` };
++}
++
++/** Ja : reglerPorten().fristSetzen, avec les arguments de FristenTab.setzen. */
++export async function ja(eingabe = {}, { profil, rechte, porten = null } = {}) {
++  if (!darf(profil, rechte)) return lokalNein("42501", "Nur die Leitung stellt Fristen ein.");
++  const nein = pruefen(eingabe);
++  if (nein) return lokalNein("22023", nein);
++  const e = norm(eingabe);
++  return (porten || reglerPorten()).fristSetzen({ art: e.art, element: e.element, portee: e.portee, ref: e.ref, wert: e.wert, einheit: e.einheit, grund: GRUND });
++}
++
++export const neinText = (r) => (r && r.lokal ? r.text : refusText(r));
+diff --git a/src/modules/planspiel1215/gesten/index.js b/src/modules/planspiel1215/gesten/index.js
+new file mode 100644
+index 0000000000..a9dd63e937
+--- /dev/null
++++ b/src/modules/planspiel1215/gesten/index.js
+@@ -0,0 +1,78 @@
++// ============================================================
++//  Planspiel 1215 · H2 GESTEN — le tableau des réglages pour l'hôte H1.
++//  Chaque réglage de la maquette V23 (onglet « Einstellen » : Probe, puis « Ja, so einstellen ») = un geste EXISTANT de l'app :
++//  même fonction front, même RPC, mêmes droits, même Verlauf. Aucune fonction serveur neuve, aucune écriture directe.
++//  Lohn, Machbarkeit et Lexoffice n'ont pas d'adaptateur : ils restent gris (GRAU).
++// ============================================================
++import * as soll from "./soll.js";
++import * as selbst from "./selbst.js";
++import * as fristen from "./fristen.js";
++import * as vertretung from "./vertretung.js";
++import * as netz from "./netzSteuerung.js";
++import { LEITUNG, NUR_LESEN } from "./rechte.js";
++
++export { LEITUNG, NUR_LESEN };
++
++export const GESTEN = Object.freeze([
++  Object.freeze({ id: soll.ID, name: "Ziel der Stunden", technisch: "zwilling_soll (gesamt · glied:2–7) · geste ersetzen / bestaetigen / zuruecksetzen",
++    datei: "src/modules/zwillingRegler/leitstand/laden.js", funktion: "leitstandPorten().sollSetzen", rpc: ["zwilling_leitstand_soll_setzen"],
++    verlauf: "logEreignis « zwilling_soll » (App) + Journal des Servers",
++    rechte: Object.freeze({ profile: LEITUNG, recht: soll.RECHT, gelesenAus: "zwilling_soll_lesen → darf_regeln", server: "zwilling_darf_regeln (42501)" }),
++    maquette: Object.freeze(["soll.gesamt", "soll.glied.2", "soll.glied.3", "soll.glied.4", "soll.glied.5", "soll.glied.7", "soll.geste.ersetzen", "soll.geste.bestaetigen", "soll.geste.zuruecksetzen", "soll.geste.enger", "soll.geste.einstellen_ziel", "soll.gesamt.setzen"]),
++    darf: soll.darf, probe: soll.probe, ja: soll.ja, neinText: soll.neinText }),
++  Object.freeze({ id: selbst.ID, name: "Wie selbstständig", technisch: "zwilling_selbststaendigkeit (global · Bereich) · Stufe 1–5",
++    datei: "src/modules/zwillingRegler/selbst/selbst.js", funktion: "selbstPorten().setzen", rpc: ["zwilling_selbststaendigkeit_setzen"],
++    verlauf: "zwilling_regler_verlauf (art autonomie), vom Server geschrieben",
++    rechte: Object.freeze({ profile: selbst.PROFILE, recht: selbst.RECHT, gelesenAus: "zwilling_selbststaendigkeit_lesen → darf", server: "zwilling_regler_leitung = 'chefin' (42501) — nur die Geschäftsführung" }),
++    maquette: Object.freeze(["selbst.global", "selbst.ja", "selbst.bereich.planung", "selbst.bereich.terrain", "selbst.bereich.leistung", "selbst.bereich.projekte", "selbst.bereich.geld", "selbst.bereich.ressourcen", "selbst.bereich.konformitaet", "selbst.bereich.kommunikation", "selbst.bereich.ablaeufe", "selbst.bereich.zentral"]),
++    darf: selbst.darf, probe: selbst.probe, ja: selbst.ja, neinText: selbst.neinText }),
++  Object.freeze({ id: fristen.ID, name: "Fristen", technisch: "zwilling_frist (art · element · portee · wert · einheit)",
++    datei: "src/modules/zwillingRegler/etape7/stand.js", funktion: "reglerPorten().fristSetzen", rpc: ["zwilling_frist_setzen"],
++    verlauf: "logEreignis « zwilling_frist » (App) + Journal des Servers",
++    rechte: Object.freeze({ profile: LEITUNG, recht: fristen.RECHT, gelesenAus: "zwilling_regler_lesen → darf_regeln", server: "zwilling_regler_leitung (42501)" }),
++    maquette: Object.freeze(["frist.geste.speichern", "frist.geste.entfernen", "frist.form.sorte", "frist.form.element", "frist.form.reichweite", "frist.form.profil", "frist.form.projekt", "frist.form.wert", "frist.form.einheit"]),
++    darf: fristen.darf, probe: fristen.probe, ja: fristen.ja, neinText: fristen.neinText }),
++  Object.freeze({ id: vertretung.ID, name: "Vertretung", technisch: "zwilling_vertretung (profil → vertretung)",
++    datei: "src/modules/zwillingRegler/laden.js", funktion: "vertretungSetzen", rpc: ["zwilling_vertretung_setzen"],
++    verlauf: "logEreignis « zwilling_vertretung » (App) + Journal des Servers",
++    rechte: Object.freeze({ profile: LEITUNG, recht: vertretung.RECHT, gelesenAus: "zwilling_regler_lesen → darf_regeln", server: "zwilling_darf_regeln (42501)" }),
++    maquette: Object.freeze(["profil.<profil>.vertretung", "profil.vertretung.alle_vorschlaege"]),
++    darf: vertretung.darf, probe: vertretung.probe, ja: vertretung.ja, neinText: vertretung.neinText }),
++  Object.freeze({ id: netz.ID, name: "Netz steuern", technisch: "netz_motor_einstellungen · Grund → Simulieren → Übernehmen",
++    datei: "src/modules/tagesbericht/netzVorschlaege.js", funktion: "steuerungRepository.simulationMelden + steuerungRepository.anwenden",
++    rpc: ["netz_steuerung_simulation_melden", "netz_steuerung_anwenden"],
++    verlauf: "neue Version mit Grund (netz_motor_einstellungen_verlauf), vom Server geschrieben",
++    rechte: Object.freeze({ profile: LEITUNG, recht: netz.RECHT, gelesenAus: "Leitung des Netzes (AblaufVerwaltung leitung / NetzVorschlaege darfEntscheiden)", server: "netz_steuerung_leitung → netz_motor_leitung (42501), netz_steuerung_an (55000)" }),
++    maquette: Object.freeze(["netz.steuerung.entwurf_grund", "netz.steuerung.simulieren", "netz.steuerung.uebernehmen"]),
++    darf: netz.darf, probe: netz.probe, ja: netz.ja, neinText: netz.neinText }),
++]);
++
++export const LOHN_SATZ = "Lohn bleibt außen: hier wird nichts eingestellt und nichts durchgespielt.";
++export const MACHBAR_SATZ = "Die Machbarkeit prüft und entscheidet ein Mensch in der App. Hier wird sie nicht durchgespielt.";
++export const LEXOFFICE_SATZ = "Lexoffice läuft nie automatisch: ein Mensch löst es in der App aus.";
++
++/** Gris : visibles, jamais réglables, jamais joués. Aucun adaptateur. */
++export const GRAU = Object.freeze([
++  Object.freeze({ id: "lohn", name: "Lohn", satz: LOHN_SATZ }),
++  Object.freeze({ id: "machbarkeit", name: "Machbarkeit", satz: MACHBAR_SATZ }),
++  Object.freeze({ id: "lexoffice", name: "Lexoffice", satz: LEXOFFICE_SATZ }),
++]);
++
++const NACH_ID = new Map(GESTEN.map((g) => [g.id, g]));
++export const geste = (id) => NACH_ID.get(id) || null;
++
++/**
++ * La clé d'un réglage de la maquette (stadt/einstellungen-*.json, `key`) → { geste } | { grau } | null (pas réglable ici).
++ * Lohn, Machbarkeit, Lexoffice et le maillon 6 restent gris ; le maillon 1 (contrat) n'est pas réglable.
++ */
++export function zuordnen(key) {
++  const k = String(key || "");
++  if (/lohn|paie/i.test(k)) return { grau: GRAU[0] };
++  if (/machbar/i.test(k)) return { grau: GRAU[1] };
++  if (/lexoffice|autopilot\.domaene\.geld/i.test(k)) return { grau: GRAU[2] };
++  if (k === "soll.glied.6") return { grau: GRAU[0] };   // Glied 6 : statut de la Freigabe, proche de la paie
++  if (k === "soll.glied.1") return null;                  // Glied 1 : vient du contrat, rien à régler
++  if (/^profil\.[a-z]+\.vertretung$/.test(k) || k === "profil.vertretung.alle_vorschlaege") return { geste: NACH_ID.get("vertretung") };
++  for (const g of GESTEN) if (g.maquette.includes(k)) return { geste: g };
++  return null;
++}
+diff --git a/src/modules/planspiel1215/gesten/netzSteuerung.js b/src/modules/planspiel1215/gesten/netzSteuerung.js
+new file mode 100644
+index 0000000000..13d1199969
+--- /dev/null
++++ b/src/modules/planspiel1215/gesten/netzSteuerung.js
+@@ -0,0 +1,77 @@
++// ============================================================
++//  Planspiel 1215 · H2 GESTEN — « Netz steuern » : Grund → Simulieren → Übernehmen (le cycle de NetzSteuerung.jsx).
++//  Gestes existants (src/modules/tagesbericht/netzVorschlaege.js, steuerungRepository) :
++//    · simulationMelden → RPC netz_steuerung_simulation_melden (annonce la simulation faite, rend simulation_id) ;
++//    · anwenden         → RPC netz_steuerung_anwenden (nouvelle version : qui, quand, pourquoi ; le serveur revérifie la
++//      simulation : 55000, le brouillon : PT409, la protection : 22023, la Leitung : 42501).
++//  Écran d'aujourd'hui : tagesbericht/components/NetzSteuerung.jsx (simulieren puis uebernehmen), mêmes arguments.
++//  Droit lu par l'hôte : la Leitung du Netz (AblaufVerwaltung `leitung` / NetzVorschlaege `darfEntscheiden`) = rechte.netzLeitung.
++//  PROBE = la simulation du jumeau dans le navigateur (entwurfAuswerten + simuliereEinstellung), SANS l'annoncer : rien n'est
++//  écrit. JA = ce que font les deux boutons de l'écran : l'annonce de la simulation, puis « Übernehmen » avec son id.
++// ============================================================
++import { steuerungRepository } from "../../tagesbericht/netzVorschlaege.js";
++import { istFehler } from "../../tagesbericht/repository.js";
++import { entwurfAuswerten, entwurfSchluessel, ergebnisKurz, steuerungFehler, GRUND_MIN, GRUND_MAX, STEUERUNG_TEXT } from "../../tagesbericht/netzSteuerung.js";
++import { simuliereEinstellung } from "../../../lib/zwilling/reglerSimulation.js";
++import { darfRegeln, lokalNein } from "./rechte.js";
++
++export const ID = "netz";
++export const RECHT = "netzLeitung";
++
++export const darf = (profil, rechte) => darfRegeln(profil, rechte, RECHT);
++
++/** La copie exacte de mitStand (NetzSteuerung.jsx, non exportée) : l'empreinte du verlauf simulé jointe au résumé. */
++export function mitStand(kurz, verlauf) {
++  return verlauf && typeof verlauf.stand === "string" ? { ...kurz, verlauf_stand: verlauf.stand, verlauf_tage: verlauf.tage ?? 28 } : kurz;
++}
++
++const grundOk = (g) => { const t = String(g || "").trim(); return t.length >= GRUND_MIN && t.length <= GRUND_MAX; };
++
++/** "" si le cycle peut partir ; sinon le refus (textes de l'écran). */
++export function pruefen({ entwurf, grund } = {}, verlauf = null) {
++  if (!verlauf || typeof verlauf !== "object") return STEUERUNG_TEXT.gelesen_nicht;
++  if (!grundOk(grund)) return STEUERUNG_TEXT.grund_fehlt;
++  const a = entwurfAuswerten(verlauf, entwurf);
++  return a.anzahl ? "" : "Keine Änderung im Entwurf.";
++}
++
++/**
++ * Probe : quatre semaines rejouées par le jumeau avec l'ancien et le nouveau réglage — rien n'est annoncé ni écrit.
++ * @param eingabe { entwurf: { werte, stufen } (leererEntwurf, funktionSetzen, globalSetzen), grund }
++ * @param quellen { verlauf: steuerungRepository.verlauf(28) }
++ * → { ok, geschrieben: false, auswertung, ergebnis, kurz, schluessel }
++ */
++export function probe(eingabe = {}, quellen = {}) {
++  const verlauf = quellen && quellen.verlauf;
++  const nein = pruefen(eingabe, verlauf);
++  if (nein) return { ok: false, geschrieben: false, nein, satz: nein };
++  const auswertung = entwurfAuswerten(verlauf, eingabe.entwurf);
++  const ergebnis = simuliereEinstellung(verlauf, auswertung.alt, auswertung.neu, { stichtag: verlauf.stichtag });
++  return { ok: true, geschrieben: false, auswertung, ergebnis, kurz: ergebnisKurz(ergebnis), schluessel: entwurfSchluessel(auswertung),
++    satz: `Probe · nichts wird gespeichert: vier Wochen nachgespielt, ${auswertung.anzahl} ${auswertung.anzahl === 1 ? "Änderung" : "Änderungen"}.` };
++}
++
++/**
++ * Ja : les deux gestes de l'écran, dans l'ordre. Exige la Probe du MÊME brouillon (sinon : « Erst simulieren. »).
++ * @param o { profil, rechte, verlauf, probe: le résultat de probe(), repo (défaut : steuerungRepository) }
++ * → la réponse de anwenden ({ version, … }) ou { fehler, code, schritt: "simulieren" | "uebernehmen", text }
++ */
++export async function ja(eingabe = {}, { profil, rechte, verlauf = null, probe: p = null, repo = steuerungRepository } = {}) {
++  if (!darf(profil, rechte)) return lokalNein("42501", STEUERUNG_TEXT.kein_recht);
++  const nein = pruefen(eingabe, verlauf);
++  if (nein) return lokalNein("22023", nein);
++  const auswertung = entwurfAuswerten(verlauf, eingabe.entwurf);
++  if (!p || !p.ok || p.schluessel !== entwurfSchluessel(auswertung)) return lokalNein("55000", "Erst simulieren.");
++  const version = verlauf.einstellungen ? verlauf.einstellungen.version : null;
++  let r;
++  try { r = await repo.simulationMelden({ werte: auswertung.p_werte, stufen: auswertung.p_stufen, version, ergebnis: mitStand(ergebnisKurz(p.ergebnis), verlauf) }); }
++  catch { r = { fehler: STEUERUNG_TEXT.nicht_gespeichert, code: null }; }
++  if (istFehler(r)) return { ...r, schritt: "simulieren", text: steuerungFehler(r).text };
++  const simulation = r && r.simulation_id ? r.simulation_id : null;
++  let a;
++  try { a = await repo.anwenden({ werte: auswertung.p_werte, stufen: auswertung.p_stufen, grund: String(eingabe.grund).trim(), version, simulation }); }
++  catch { a = { fehler: STEUERUNG_TEXT.nicht_gespeichert, code: null }; }
++  return istFehler(a) ? { ...a, schritt: "uebernehmen", text: steuerungFehler(a).text } : a;
++}
++
++export const neinText = (r) => (r && (r.lokal || r.text) ? r.text : steuerungFehler(r).text);
+diff --git a/src/modules/planspiel1215/gesten/rechte.js b/src/modules/planspiel1215/gesten/rechte.js
+new file mode 100644
+index 0000000000..9d7795c166
+--- /dev/null
++++ b/src/modules/planspiel1215/gesten/rechte.js
+@@ -0,0 +1,24 @@
++// ============================================================
++//  Planspiel 1215 · H2 GESTEN — qui RÈGLE (règle de la Chefin, 15.12.2026).
++//  Tous les profils VOIENT. Seuls l'Administrator (master) et la Geschäftsführung (chefin) RÈGLENT, et seulement s'ils ont
++//  AUSSI le droit du geste existant, lu par l'hôte dans la réponse du serveur (le droit serveur gagne toujours).
++//  PUR : ni React, ni réseau, ni horloge.
++// ============================================================
++
++/** Les deux profils qui règlent dans le Planspiel. */
++export const LEITUNG = Object.freeze(["master", "chefin"]);
++
++/** Le texte d'un profil qui n'est ni Administrator ni Geschäftsführung (lecture seule). */
++export const NUR_LESEN = "Das stellen nur die Geschäftsführung und der Administrator ein.";
++
++/**
++ * Vrai seulement si le profil est dans LEITUNG, dans `profile` (le geste peut être plus étroit, ex. chefin seule),
++ * et si le droit lu chez le serveur (`rechte[recht]`) vaut exactement true. Tout le reste : false (lecture seule).
++ */
++export function darfRegeln(profil, rechte, recht, profile = LEITUNG) {
++  if (typeof profil !== "string" || !LEITUNG.includes(profil) || !profile.includes(profil)) return false;
++  return !!rechte && typeof rechte === "object" && rechte[recht] === true;
++}
++
++/** La réponse d'un refus local (aucun appel n'est parti). Même forme que les portes de l'app : { fehler, code }. */
++export const lokalNein = (code, text) => ({ fehler: true, code, text, lokal: true });
+diff --git a/src/modules/planspiel1215/gesten/selbst.js b/src/modules/planspiel1215/gesten/selbst.js
+new file mode 100644
+index 0000000000..851b3c476e
+--- /dev/null
++++ b/src/modules/planspiel1215/gesten/selbst.js
+@@ -0,0 +1,59 @@
++// ============================================================
++//  Planspiel 1215 · H2 GESTEN — « Wie selbstständig arbeitet dein Zwilling? » (cran 1–5, global ou par Bereich).
++//  Geste existant : selbstPorten().setzen (src/modules/zwillingRegler/selbst/selbst.js)
++//    → RPC zwilling_selbststaendigkeit_setzen (p_stufe, p_domaene, p_grund) ; le serveur écrit lui-même le Verlauf
++//      (zwilling_regler_verlauf, art « autonomie ») et refuse tout profil qui n'est pas la Geschäftsführung (42501).
++//  Écran d'aujourd'hui : selbst/SelbstWahl.jsx (ja → setzen({ stufe }) ; bereichJa → setzen({ stufe, bereich })).
++//  Droit lu par l'hôte : zwilling_selbststaendigkeit_lesen → darf (true pour la Geschäftsführung seule) = rechte.selbstDarf.
++//  LE DROIT SERVEUR GAGNE : chefin seule. L'Administrator voit, mais ne règle pas.
++//  Lohn reste au cran 1 : jamais réglé ici. Probe : la Vorschau déjà lue (vorschauSatz), rien n'est écrit.
++// ============================================================
++import { selbstPorten, SELBST_BEREICHE, SELBST_STUFEN, SELBST_TEXT, vorschauSatz } from "../../zwillingRegler/selbst/selbst.js";
++import { stufe5An } from "../../zwillingRegler/stufe5/stand.js";
++import { darfRegeln, lokalNein } from "./rechte.js";
++
++export const ID = "selbst";
++export const RECHT = "selbstDarf";
++export const PROFILE = Object.freeze(["chefin"]);   // zwilling_selbststaendigkeit_setzen : zwilling_regler_leitung = 'chefin'
++
++export const darf = (profil, rechte) => darfRegeln(profil, rechte, RECHT, PROFILE);
++
++/** "" si le geste passerait les contrôles de l'écran ; sinon le texte du refus. */
++export function pruefen({ stufe, bereich = null } = {}, lesen = null) {
++  if (bereich === "lohn" || bereich === "paie") return "Lohn bleibt immer bei dir: immer Stufe 1.";
++  if (bereich != null && !SELBST_BEREICHE[bereich]) return "Diesen Bereich kennt die App nicht.";
++  if (bereich == null && stufe == null) return "Bitte eine Stufe wählen.";
++  if (stufe != null && !SELBST_STUFEN.some((s) => s.n === stufe)) return "Bitte eine Stufe von 1 bis 5 wählen.";
++  if (stufe === 5 && !stufe5An()) return "Stufe 5 ist noch nicht freigegeben.";
++  if (bereich == null && lesen && lesen.global === stufe) return "Diese Stufe gilt schon.";
++  return "";
++}
++
++/**
++ * Probe : l'aperçu que l'écran montre déjà avant le « Ja », sans rien écrire.
++ * @param quellen { lesen: la réponse de zwilling_selbststaendigkeit_lesen (global, vorschau[], bereiche[]) }
++ */
++export function probe(eingabe = {}, quellen = {}) {
++  const lesen = quellen && quellen.lesen && !quellen.lesen.fehler ? quellen.lesen : null;
++  const nein = pruefen(eingabe, lesen);
++  if (nein) return { ok: false, geschrieben: false, nein, satz: nein };
++  const { stufe, bereich = null } = eingabe;
++  const name = bereich ? SELBST_BEREICHE[bereich] : "überall";
++  const vorher = bereich ? ((lesen && Array.isArray(lesen.bereiche) ? lesen.bereiche.find((b) => b && b.bereich === bereich) : null) || {}).stufe ?? null : lesen ? lesen.global ?? null : null;
++  const vorschau = !bereich && lesen && Array.isArray(lesen.vorschau) ? lesen.vorschau.find((v) => v && v.stufe === stufe) || null : null;
++  const stufeText = stufe == null ? SELBST_TEXT.wieGlobal : `Stufe ${stufe} · ${SELBST_STUFEN.find((s) => s.n === stufe).satz}`;
++  const zahlen = vorschau ? vorschauSatz(vorschau) : "";
++  return { ok: true, geschrieben: false, bereich, vorher, nachher: stufe ?? null, vorschau,
++    satz: `Probe · nichts wird gespeichert: ${name} → ${stufeText}${zahlen ? ` · ${zahlen}` : bereich ? "" : " · Vorschau nicht gelesen"}` };
++}
++
++/** Ja : selbstPorten().setzen, avec les arguments de SelbstWahl.jsx (global : { stufe } ; Bereich : { stufe, bereich }). */
++export async function ja(eingabe = {}, { profil, rechte, porten = null, lesen = null } = {}) {
++  if (!darf(profil, rechte)) return lokalNein("42501", SELBST_TEXT.nurGf);
++  const nein = pruefen(eingabe, lesen);
++  if (nein) return lokalNein("22023", nein);
++  const P = porten || selbstPorten();
++  return eingabe.bereich ? P.setzen({ stufe: eingabe.stufe ?? null, bereich: eingabe.bereich }) : P.setzen({ stufe: eingabe.stufe });
++}
++
++export const neinText = (r) => (r && r.lokal ? r.text : "Nicht gespeichert — bitte erneut versuchen.");
+diff --git a/src/modules/planspiel1215/gesten/soll.js b/src/modules/planspiel1215/gesten/soll.js
+new file mode 100644
+index 0000000000..cfee570f7f
+--- /dev/null
++++ b/src/modules/planspiel1215/gesten/soll.js
+@@ -0,0 +1,85 @@
++// ============================================================
++//  Planspiel 1215 · H2 GESTEN — « Ziel der Stunden » (le Soll d'un maillon ou le Soll général).
++//  Geste existant : leitstandPorten().sollSetzen (src/modules/zwillingRegler/leitstand/laden.js)
++//    → RPC zwilling_leitstand_soll_setzen, puis le Verlauf de l'app (logEreignis « zwilling_soll ») ; le serveur juge
++//      (zwilling_darf_regeln : 42501 ; maillon non mesuré : 23514).
++//  Écrans d'aujourd'hui qui l'appellent avec les MÊMES arguments : Leitstand.jsx (geste), q6/Einstellen.jsx (ZielElement),
++//  reglerPremium/GliederPremium.jsx (GesamtKarte).
++//  Droit lu par l'hôte : zwilling_soll_lesen → darf_regeln (useLeitstandDaten → daten.soll.darf_regeln) = rechte.sollRegeln.
++//  Probe : sollJeGliederVoll (leitstand/kette.js), la même règle que le Leitstand, sur les lignes lues + l'essai. Rien n'est écrit.
++//  Maillon 1 (vient du contrat) et maillon 6 (statut de la Freigabe, proche de la paie) : jamais réglés ici.
++// ============================================================
++import { leitstandPorten, refusText } from "../../zwillingRegler/leitstand/laden.js";
++import { sollJeGliederVoll, anteileAusHistorie } from "../../zwillingRegler/leitstand/kette.js";
++import { darfRegeln, lokalNein, NUR_LESEN } from "./rechte.js";
++
++export const ID = "soll";
++export const RECHT = "sollRegeln";
++export const GESTEN_ARTEN = Object.freeze(["ersetzen", "bestaetigen", "zuruecksetzen"]);
++const ZIEL_RE = /^(gesamt|glied:[2-7])$/;
++const GESPERRT = Object.freeze({ "glied:1": "Das Ziel von Glied 1 kommt aus dem Vertrag: hier wird es nicht eingestellt.",
++  "glied:6": "Glied 6 liest nur den Status der Freigabe. Lohn bleibt außen: hier wird nichts eingestellt." });
++
++export const darf = (profil, rechte) => darfRegeln(profil, rechte, RECHT);
++
++const pz = (x) => `${String(Math.round(Number(x) * 1000) / 10).replace(".", ",")} %`;
++
++/** Ce que le geste refuserait avant tout appel (les mêmes contrôles que les écrans) ; "" si rien. */
++export function pruefen({ ziel, geste, wert = null } = {}) {
++  if (GESPERRT[ziel]) return GESPERRT[ziel];
++  if (!ZIEL_RE.test(String(ziel || ""))) return "Dieses Ziel kennt die App nicht.";
++  if (!GESTEN_ARTEN.includes(geste)) return "Diese Geste kennt die App nicht.";
++  if (geste === "zuruecksetzen") return ziel === "gesamt" ? "Das Gesamt-Ziel wird nur ersetzt." : "";
++  const n = Number(wert);
++  if (wert == null || !Number.isFinite(n) || n <= 0 || n > 1) return "Bitte einen Wert zwischen 0 und 100 % eingeben.";
++  return "";
++}
++
++/** Les lignes du serveur après le geste (essai) : même forme que zwilling_soll_lesen → soll. */
++export function zeilenNach(zeilen, { ziel, geste, wert = null }) {
++  const rest = (Array.isArray(zeilen) ? zeilen : []).filter((z) => z && z.ziel !== ziel);
++  if (geste === "zuruecksetzen") return rest;
++  return [...rest, { ziel, wert: Number(wert), einheit: "anteil", art: geste === "bestaetigen" ? "bestaetigt" : "ersetzt", stand: "Probe" }];
++}
++
++/**
++ * Probe : l'effet attendu, sans rien écrire.
++ * @param eingabe  { ziel: "gesamt" | "glied:2".."glied:7", geste, wert (part 0..1) }
++ * @param quellen  { soll: zwilling_soll_lesen().soll, historie: zwilling_kette_woche_lesen().zeilen, gemessen: [nr…] }
++ * → { ok, geschrieben: false, nein?, glieder: [{ nr, vorher, nachher, gedeckelt }], satz }
++ */
++export function probe(eingabe = {}, quellen = {}) {
++  const nein = pruefen(eingabe);
++  if (nein) return { ok: false, geschrieben: false, nein, glieder: [], satz: nein };
++  const zeilen = Array.isArray(quellen.soll) ? quellen.soll : [];
++  const anteile = anteileAusHistorie(Array.isArray(quellen.historie) ? quellen.historie : []);
++  const opt = Array.isArray(quellen.gemessen) ? { gemessen: new Set(quellen.gemessen) } : {};
++  const vor = sollJeGliederVoll(zeilen, anteile, opt);
++  const nach = sollJeGliederVoll(zeilenNach(zeilen, eingabe), anteile, opt);
++  const glieder = [];
++  for (let nr = 2; nr <= 7; nr += 1) {
++    const a = vor[nr] ? vor[nr].wert : null, b = nach[nr] ? nach[nr].wert : null;
++    if (a !== b) glieder.push({ nr, vorher: a, nachher: b, gedeckelt: nach[nr] && nach[nr].gedeckelt ? nach[nr].gedeckelt : null });
++  }
++  const satz = glieder.length
++    ? `Probe · nichts wird gespeichert: ${glieder.map((g) => `Glied ${g.nr} ${g.vorher == null ? "nicht gemessen" : pz(g.vorher)} → ${g.nachher == null ? "nicht gemessen" : pz(g.nachher)}`).join(" · ")}`
++    : "Probe · nichts wird gespeichert: das Ziel bleibt gleich.";
++  return { ok: true, geschrieben: false, glieder, satz };
++}
++
++/**
++ * Ja : le geste EXISTANT, avec les arguments des écrans d'aujourd'hui.
++ * @param eingabe  { ziel, geste, wert, abgeleitet: { wert, quelle } | null } (abgeleitet = le Soll affiché, comme l'écran)
++ * @param o        { profil, rechte, porten } — porten : comme les écrans (porten || leitstandPorten())
++ */
++export async function ja(eingabe = {}, { profil, rechte, porten = null } = {}) {
++  if (!darf(profil, rechte)) return lokalNein("42501", NUR_LESEN);
++  const nein = pruefen(eingabe);
++  if (nein) return lokalNein("22023", nein);
++  const { ziel, geste, wert = null, abgeleitet = null } = eingabe;
++  const w = geste === "zuruecksetzen" ? null : wert;
++  return (porten || leitstandPorten()).sollSetzen({ ziel, geste, wert: w, einheit: w == null ? null : "anteil", abgeleitet: abgeleitet ? { wert: abgeleitet.wert, quelle: abgeleitet.quelle } : null });
++}
++
++/** Le texte d'un refus du serveur (celui de l'écran d'aujourd'hui). */
++export const neinText = (r) => (r && r.lokal ? r.text : refusText(r));
+diff --git a/src/modules/planspiel1215/gesten/vertretung.js b/src/modules/planspiel1215/gesten/vertretung.js
+new file mode 100644
+index 0000000000..8505d03895
+--- /dev/null
++++ b/src/modules/planspiel1215/gesten/vertretung.js
+@@ -0,0 +1,61 @@
++// ============================================================
++//  Planspiel 1215 · H2 GESTEN — « Vertretung » (qui reprend un profil quand personne n'est là).
++//  Geste existant : vertretungSetzen (src/modules/zwillingRegler/laden.js)
++//    → RPC zwilling_vertretung_setzen, puis le Verlauf de l'app (logEreignis « zwilling_vertretung ») et la relecture de la
++//      file (verteilungNeuLesen) ; le serveur juge (zwilling_darf_regeln : 42501 ; profil inconnu : 22023).
++//  Écrans d'aujourd'hui : q6/Einstellen.jsx (VertretungElement.wahl), components/VerteilungRegler.jsx, eineSeite (TORE.vSetzen).
++//  Droit lu par l'hôte : zwilling_regler_lesen → darf_regeln = rechte.reglerRegeln.
++//  Probe : la matrice lue (zwilling_regler_lesen → matrix) + vorschlagFuer (vertretungVorschlag.js). Rien n'est écrit.
++//  Comme la maquette V23 : la Lohnbuchhaltung reste grise ici, ni réglée ni choisie comme Vertretung (Lohn bleibt außen).
++// ============================================================
++import { vertretungSetzen, refusText } from "../../zwillingRegler/laden.js";
++import { vorschlagFuer, VERTRETUNG_VORSCHLAG } from "../../zwillingRegler/vertretungVorschlag.js";
++import { DROLE_LABEL } from "../../../lib/roles.js";
++import { darfRegeln, lokalNein } from "./rechte.js";
++
++export const ID = "vertretung";
++export const RECHT = "reglerRegeln";
++
++export const darf = (profil, rechte) => darfRegeln(profil, rechte, RECHT);
++
++const name = (p) => DROLE_LABEL[p] || p;
++const ziel = (v) => (v == null || v === "" || v === "keine" ? null : v);
++
++/** "" si le choix passerait ; sinon le refus. eingabe : { profil, vertretung: profil | "keine" | null } */
++export function pruefen({ profil, vertretung = null } = {}) {
++  const v = ziel(vertretung);
++  if (!profil || !Object.prototype.hasOwnProperty.call(VERTRETUNG_VORSCHLAG, profil)) return "Dieses Profil kennt die App nicht.";
++  if (profil === "lohn") return "Lohn bleibt außen: hier wird nichts eingestellt und nichts durchgespielt.";
++  if (v == null) return "";
++  if (!Object.prototype.hasOwnProperty.call(VERTRETUNG_VORSCHLAG, v)) return "Dieses Profil kennt die App nicht.";
++  if (v === profil) return "Ein Profil vertritt sich nicht selbst.";
++  if (v === "lohn") return "Lohn bleibt außen: hier wird nichts eingestellt und nichts durchgespielt.";
++  return "";
++}
++
++/**
++ * Probe : qui reprendrait le profil, avant et après — rien n'est écrit.
++ * @param quellen { matrix: zwilling_regler_lesen().matrix ([{ profil, vertretung, abwesend }]) }
++ */
++export function probe(eingabe = {}, quellen = {}) {
++  const nein = pruefen(eingabe);
++  if (nein) return { ok: false, geschrieben: false, nein, satz: nein };
++  const zeile = (Array.isArray(quellen.matrix) ? quellen.matrix : []).find((m) => m && m.profil === eingabe.profil) || null;
++  const vorher = zeile ? zeile.vertretung || null : null;
++  const nachher = ziel(eingabe.vertretung);
++  const heute = zeile && zeile.abwesend
++    ? (nachher ? ` · heute ist niemand da: ${name(nachher)} bekommt die Aufgaben` : " · heute ist niemand da: die Aufgaben bleiben ohne Vertretung")
++    : "";
++  return { ok: true, geschrieben: false, vorher, nachher, gelesen: !!zeile, vorschlag: zeile ? vorschlagFuer(zeile) : null,
++    satz: `Probe · nichts wird gespeichert: ${name(eingabe.profil)} · ${zeile ? (vorher ? name(vorher) : "keine") : "nicht gelesen"} → ${nachher ? name(nachher) : "keine"}${heute}` };
++}
++
++/** Ja : vertretungSetzen, avec les arguments de VertretungElement.wahl (« keine » → null). */
++export async function ja(eingabe = {}, { profil, rechte, setzen = null } = {}) {
++  if (!darf(profil, rechte)) return lokalNein("42501", "Nur die Geschäftsführung oder der Administrator kann das festlegen.");
++  const nein = pruefen(eingabe);
++  if (nein) return lokalNein("22023", nein);
++  return (setzen || vertretungSetzen)({ profil: eingabe.profil, vertretung: ziel(eingabe.vertretung) });
++}
++
++export const neinText = (r) => (r && r.lokal ? r.text : refusText(r));
+-- 
+2.43.0
+

@@ -1,0 +1,64 @@
+From db140c70ba96e11d9c315be129fa311ffd33be2f Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 15 Dec 2026 20:27:39 +0100
+Subject: [PATCH 5/7] =?UTF-8?q?planspiel=201215=20=C2=B7=20H1=20h=C3=B4te?=
+ =?UTF-8?q?=20:=20tout=20sous=20host/=20(contrat=20commun)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Claude-Session: https://claude.ai/code/session_013TyqLEbc8JHvdQYEWMqdno
+---
+ src/modules/planspiel1215/{ => host}/PlanspielTor.jsx             | 0
+ .../planspiel1215/{ => host}/__tests__/browser/planspiel.html     | 0
+ .../planspiel1215/{ => host}/__tests__/browser/planspiel.jsx      | 0
+ .../{ => host}/__tests__/planspiel-1215-browser.test.js           | 0
+ .../planspiel1215/{ => host}/__tests__/planspiel-1215.test.jsx    | 0
+ src/modules/planspiel1215/{ => host}/planspiel.gen.js             | 0
+ src/modules/planspiel1215/{ => host}/schalter.js                  | 0
+ src/modules/planspiel1215/{ => host}/werte.js                     | 0
+ 8 files changed, 0 insertions(+), 0 deletions(-)
+ rename src/modules/planspiel1215/{ => host}/PlanspielTor.jsx (100%)
+ rename src/modules/planspiel1215/{ => host}/__tests__/browser/planspiel.html (100%)
+ rename src/modules/planspiel1215/{ => host}/__tests__/browser/planspiel.jsx (100%)
+ rename src/modules/planspiel1215/{ => host}/__tests__/planspiel-1215-browser.test.js (100%)
+ rename src/modules/planspiel1215/{ => host}/__tests__/planspiel-1215.test.jsx (100%)
+ rename src/modules/planspiel1215/{ => host}/planspiel.gen.js (100%)
+ rename src/modules/planspiel1215/{ => host}/schalter.js (100%)
+ rename src/modules/planspiel1215/{ => host}/werte.js (100%)
+
+diff --git a/src/modules/planspiel1215/PlanspielTor.jsx b/src/modules/planspiel1215/host/PlanspielTor.jsx
+similarity index 100%
+rename from src/modules/planspiel1215/PlanspielTor.jsx
+rename to src/modules/planspiel1215/host/PlanspielTor.jsx
+diff --git a/src/modules/planspiel1215/__tests__/browser/planspiel.html b/src/modules/planspiel1215/host/__tests__/browser/planspiel.html
+similarity index 100%
+rename from src/modules/planspiel1215/__tests__/browser/planspiel.html
+rename to src/modules/planspiel1215/host/__tests__/browser/planspiel.html
+diff --git a/src/modules/planspiel1215/__tests__/browser/planspiel.jsx b/src/modules/planspiel1215/host/__tests__/browser/planspiel.jsx
+similarity index 100%
+rename from src/modules/planspiel1215/__tests__/browser/planspiel.jsx
+rename to src/modules/planspiel1215/host/__tests__/browser/planspiel.jsx
+diff --git a/src/modules/planspiel1215/__tests__/planspiel-1215-browser.test.js b/src/modules/planspiel1215/host/__tests__/planspiel-1215-browser.test.js
+similarity index 100%
+rename from src/modules/planspiel1215/__tests__/planspiel-1215-browser.test.js
+rename to src/modules/planspiel1215/host/__tests__/planspiel-1215-browser.test.js
+diff --git a/src/modules/planspiel1215/__tests__/planspiel-1215.test.jsx b/src/modules/planspiel1215/host/__tests__/planspiel-1215.test.jsx
+similarity index 100%
+rename from src/modules/planspiel1215/__tests__/planspiel-1215.test.jsx
+rename to src/modules/planspiel1215/host/__tests__/planspiel-1215.test.jsx
+diff --git a/src/modules/planspiel1215/planspiel.gen.js b/src/modules/planspiel1215/host/planspiel.gen.js
+similarity index 100%
+rename from src/modules/planspiel1215/planspiel.gen.js
+rename to src/modules/planspiel1215/host/planspiel.gen.js
+diff --git a/src/modules/planspiel1215/schalter.js b/src/modules/planspiel1215/host/schalter.js
+similarity index 100%
+rename from src/modules/planspiel1215/schalter.js
+rename to src/modules/planspiel1215/host/schalter.js
+diff --git a/src/modules/planspiel1215/werte.js b/src/modules/planspiel1215/host/werte.js
+similarity index 100%
+rename from src/modules/planspiel1215/werte.js
+rename to src/modules/planspiel1215/host/werte.js
+-- 
+2.43.0
+

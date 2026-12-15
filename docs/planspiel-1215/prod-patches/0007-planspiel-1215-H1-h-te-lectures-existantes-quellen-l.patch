@@ -1,0 +1,536 @@
+From 1b8e80c6df2743ff52d79fbc2d8879a0be09380e Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 15 Dec 2026 20:36:44 +0100
+Subject: [PATCH 7/7] =?UTF-8?q?planspiel=201215=20=C2=B7=20H1=20h=C3=B4te?=
+ =?UTF-8?q?=20:=20lectures=20existantes=20(quellen),=20lecteurs=20O=20fact?=
+ =?UTF-8?q?ices,=20pont=20vers=20les=20gestes=20H2,=20Glied=206=20jamais?=
+ =?UTF-8?q?=20transmis?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Claude-Session: https://claude.ai/code/session_013TyqLEbc8JHvdQYEWMqdno
+---
+ docs/schalter/concept-planspiel-1215.md       | 20 ++++--
+ .../planspiel1215/host/PlanspielTor.jsx       | 55 +++++++++-------
+ .../host/__tests__/browser/planspiel.jsx      | 13 ++--
+ .../__tests__/planspiel-1215-browser.test.js  |  3 +
+ .../host/__tests__/planspiel-1215.test.jsx    | 55 ++++++++++++++++
+ .../planspiel1215/host/gestenBruecke.js       | 65 +++++++++++++++++++
+ src/modules/planspiel1215/host/leser.js       | 38 +++++++++++
+ .../planspiel1215/host/planspiel.gen.js       | 19 ++++--
+ src/modules/planspiel1215/host/quellen.js     | 55 ++++++++++++++++
+ src/modules/planspiel1215/host/werte.js       |  2 +-
+ 10 files changed, 286 insertions(+), 39 deletions(-)
+ create mode 100644 src/modules/planspiel1215/host/gestenBruecke.js
+ create mode 100644 src/modules/planspiel1215/host/leser.js
+ create mode 100644 src/modules/planspiel1215/host/quellen.js
+
+diff --git a/docs/schalter/concept-planspiel-1215.md b/docs/schalter/concept-planspiel-1215.md
+index d7ba0d11ae..2a2be4383c 100644
+--- a/docs/schalter/concept-planspiel-1215.md
++++ b/docs/schalter/concept-planspiel-1215.md
+@@ -16,17 +16,23 @@ et un compte sans profil du bureau gardent l'écran d'hier ; dans la Lage (`eing
+   essais : rien n'est écrit) ; les gestes réels passent par les écrans d'aujourd'hui et leurs droits serveur.
+ - Paie : grise, jamais simulée, jamais réglable. Machbarkeit : jamais jouée. Personnes comptées, jamais nommées.
+ - Les chiffres de la ville sont ceux de l'Übungswelt (« Baustelle A/B/C (erfunden) ») ; la structure (Abläufe, signaux,
+-  événements, Ziele, Hebel, clés) est celle de la production 68cdb3a561.
++  événements, Ziele, Hebel, clés) est celle de la production 6346443653.
+ 
+-**Technique** : `src/modules/planspiel1215/planspiel.gen.js` est GÉNÉRÉ depuis la maquette (branche
++**Technique** : `src/modules/planspiel1215/host/planspiel.gen.js` est GÉNÉRÉ depuis la maquette (branche
+ `reprise/planspiel-maquette-1215`, `node scripts/planspiel-1215/app-bauen.mjs <fichier>`). Importé statiquement par la porte
+ du module Tagesbericht, déjà chargé à la demande : aucun morceau neuf, rien dans public/. À l'import rien ne s'exécute ; la
+ ville démarre à l'ouverture de l'onglet (une fois par session), sans eval ni <script> (la CSP ne change pas), ses fichiers
+ embarqués (aucun fetch). Styles préfixés sous `.ps1215`, le cadre aux jetons de l'app (--flaeche, --tinte, --linie,
+ --akzent, --st-*), clair et sombre ; la scène garde sa nuit.
+ 
+-Fichiers : `src/modules/planspiel1215/schalter.js` (la clé, les profils), `PlanspielTor.jsx` (la porte, les onglets),
+-`planspiel.gen.js` (la ville) ; `src/modules/tagesbericht/index.js` (l'import ajouté sur la ligne 15, l'export de la ligne 19
+-enveloppé : aucun numéro de ligne ne bouge). Aucune ligne dans App.jsx ni AssistentFrage.jsx.
+-Bancs : `src/modules/planspiel1215/__tests__/planspiel-1215.test.jsx` (UTC et Europe/Berlin),
+-`planspiel-1215-browser.test.js` (Chromium, 390 / 1440, clair / sombre). Données inventées. Aucune donnée de paie.
++Fichiers (lot H1, `src/modules/planspiel1215/host/`) : `schalter.js` (la clé, les profils), `PlanspielTor.jsx` (la porte, les
++onglets, `appDatenLaden`), `quellen.js` (les lectures EXISTANTES : zwilling_soll_lesen, zwilling_regler_lesen,
++zwilling_selbststaendigkeit_lesen, la lecture de « Mein Zwilling » ; les droits du serveur pour les gestes), `werte.js` (valeurs de
++la Steuerung → ville ; jamais Glied 6), `leser.js` (les lecteurs purs O1–O4, factices tant qu'ils ne sont pas fusionnés),
++`gestenBruecke.js` (« Ja, in der App einstellen » = le geste existant du lot H2 `gesten/`, Geschäftsführung et Administrator
++avec le droit du serveur ; Netz : Probe seule à l'étape 1), `planspiel.gen.js` (la ville).
++Montage : `src/modules/tagesbericht/index.js` (l'import ajouté sur la ligne 15, l'export de la ligne 19 enveloppé : aucun
++numéro de ligne ne bouge). Ce fichier n'est pas épinglé ; montage accepté par REPRISE le 15.12. à la condition « clé AUS
++identique à l'octet », prouvée par le banc ① (même HTML que l'écran d'hier). Aucune ligne dans App.jsx ni AssistentFrage.jsx.
++Bancs : `src/modules/planspiel1215/host/__tests__/planspiel-1215.test.jsx` (UTC et Europe/Berlin),
++`planspiel-1215-browser.test.js` (Chromium, 390 / 1440, clair / sombre), `gesten/__tests__/` (H2). Données inventées. Aucune donnée de paie.
+diff --git a/src/modules/planspiel1215/host/PlanspielTor.jsx b/src/modules/planspiel1215/host/PlanspielTor.jsx
+index 0f5f55371e..6a8d165466 100644
+--- a/src/modules/planspiel1215/host/PlanspielTor.jsx
++++ b/src/modules/planspiel1215/host/PlanspielTor.jsx
+@@ -11,25 +11,37 @@ import { tt } from "../../../i18n.js";
+ import { verlaufAkteur } from "../../../lib/verlauf.js";
+ import { planspielAn, PLANSPIEL_PROFILE, PLANSPIEL_LEITUNG } from "./schalter.js";
+ import { PS_CSS, planspielStarten } from "./planspiel.gen.js";
+-import { tagesberichtRepository, istFehler } from "../../tagesbericht/repository.js";
+-import { schlangeSchirmeAn } from "../../zwillingRegler/q2/useSchlange.js";
+-import { meinZwillingProfilLesen } from "../../zwillingRegler/q2/meinZwillingProfil.js";
+-import { werteLesen as steuerungLesen } from "./werte.js";
++import { werteAus } from "./werte.js";
++import { quellenLesen, rechteAus } from "./quellen.js";
++import { alleLesen } from "./leser.js";
++import { einstellenBauen } from "./gestenBruecke.js";
+ 
+-// Les pas ouverts de la personne : LA MÊME lecture serveur que « Mein Zwilling » (filtrée au serveur, ses droits) ;
+-// en échec : null (« nicht gelesen »), jamais une liste inventée.
+-export async function meineSchritteLesen(repo = tagesberichtRepository) {
+-  try {
+-    const r = schlangeSchirmeAn() ? await meinZwillingProfilLesen(repo) : await repo.meinZwillingLesen();
+-    if (!r || istFehler(r) || r.schritte_gelesen === false || !Array.isArray(r.schritte)) return null;
+-    return r.schritte.map((z) => ({ name: z.name || "", nr: z.nr || null, anzahl: z.anzahl || null, titel: z.titel || "", frist: z.frist || null }));
+-  } catch { return null; }
++// « Du bist dran » : les entrées « dran » du lecteur des Abläufe ; null = pas lu (« nicht gelesen »), jamais une liste inventée.
++export function schritteAusLesen(ablaeufe) {
++  if (!ablaeufe || (ablaeufe.nichtGemessen || []).includes("dran")) return null;
++  return (ablaeufe.eintraege || []).filter((e) => e && e.art === "dran").map(({ name, nr, anzahl, titel, frist }) => ({ name, nr, anzahl, titel, frist }));
+ }
+ // La ville a démarré : on repeint ce qui est ouvert (fiche, question) avec les données lues.
+ function neuMalen() {
+   try { if (window.PL && window.PL.motor) window.PL.motor.liveSetzen(window.PL_APP && window.PL_APP.werte); } catch { /* ville pas prête */ }
+   try { const st = window.PL_SEITE && window.PL_SEITE.stand(); if (st && st.frage) window.PL_SEITE.frage(st.frage, true); } catch { /* ville pas prête */ }
+ }
++const heuteIso = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
++
++/** Tout ce que la ville reçoit, depuis les lectures existantes (pur sauf l'appel de `laden`). */
++export async function appDatenLaden(app, profil, laden = quellenLesen) {
++  let quellen = null; try { quellen = await laden(); } catch { quellen = null; }
++  const q = quellen || {};
++  const lesen = alleLesen(q, { profil, heute: heuteIso() });
++  const rechte = rechteAus(q, profil);
++  const w = werteAus({ soll: q.soll, regler: q.regler, selbst: q.selbst });
++  app.werte = Object.keys(w).length ? w : null;
++  app.meineSchritte = schritteAusLesen(lesen.ablaeufe);
++  app.lesen = lesen;
++  app.rechte = rechte;
++  app.einstellen = einstellenBauen({ profil, quellen: q, rechte, nachher: () => appDatenLaden(app, profil, laden).then(neuMalen) });
++  return app;
++}
+ 
+ let HALTER = null;
+ function stilSetzen() {
+@@ -37,7 +49,7 @@ function stilSetzen() {
+   const s = document.createElement("style"); s.id = "ps1215-stil"; s.textContent = PS_CSS; document.head.appendChild(s);
+ }
+ 
+-export function PlanspielBuehne({ profil, starten = planspielStarten, schritteLesen = meineSchritteLesen, werteLesen = steuerungLesen, zuMeinZwilling = null }) {
++export function PlanspielBuehne({ profil, starten = planspielStarten, laden = quellenLesen, zuMeinZwilling = null }) {
+   const ref = useRef(null);
+   useEffect(() => {
+     stilSetzen();
+@@ -47,12 +59,11 @@ export function PlanspielBuehne({ profil, starten = planspielStarten, schritteLe
+     app.zuMeinZwilling = zuMeinZwilling;
+     try { starten(HALTER, app); } catch (e) { console.error(e); }
+     let lebt = true;
+-    Promise.resolve().then(() => schritteLesen()).then((l) => { if (!lebt) return; app.meineSchritte = l; neuMalen(); }, () => { if (lebt) { app.meineSchritte = null; neuMalen(); } });
+-    // les valeurs de la Zwilling-Steuerung, relues à CHAQUE ouverture de l'onglet : un réglage fait là-bas se voit ici
+-    Promise.resolve().then(() => werteLesen()).then((w) => { if (!lebt) return; app.werte = w && Object.keys(w).length ? w : null; neuMalen(); }, () => {});
++    // les lectures existantes, relues à CHAQUE ouverture de l'onglet : un réglage fait ailleurs se voit ici
++    Promise.resolve().then(() => appDatenLaden(app, profil, laden)).then(() => { if (lebt) neuMalen(); }, () => {});
+     try { window.dispatchEvent(new Event("resize")); } catch { /* sans fenêtre */ }
+     return () => { lebt = false; if (HALTER && HALTER.parentNode) HALTER.parentNode.removeChild(HALTER); };
+-  }, [profil, starten, schritteLesen, werteLesen, zuMeinZwilling]);
++  }, [profil, starten, laden, zuMeinZwilling]);
+   return <div ref={ref} className="ps1215-platz" data-anker="planspiel-1215" />;
+ }
+ 
+@@ -62,7 +73,7 @@ const KNOPF = { background: "none", border: "none", borderBottomWidth: 2, border
+ const AN = { ...KNOPF, color: "var(--tinte)", fontWeight: 700, borderBottomColor: "var(--akzent)" };
+ const AUS = { ...KNOPF, color: "var(--tx-muted)", fontWeight: 500 };
+ 
+-function PlanspielReiter({ Inner, props, akteur, starten, schritteLesen, werteLesen }) {
++function PlanspielReiter({ Inner, props, akteur, starten, laden }) {
+   const [reiter, setReiter] = useState("zwilling");
+   const [zurueck] = useState(() => () => setReiter("zwilling"));
+   const profil = akteur && akteur.drole;
+@@ -73,17 +84,17 @@ function PlanspielReiter({ Inner, props, akteur, starten, schritteLesen, werteLe
+         <button type="button" role="tab" aria-selected={reiter === "zwilling"} style={reiter === "zwilling" ? AN : AUS} data-geste="planspiel-reiter-zwilling" onClick={() => setReiter("zwilling")}>{tt("Mein Zwilling")}</button>
+         <button type="button" role="tab" aria-selected={reiter === "planspiel"} style={reiter === "planspiel" ? AN : AUS} data-geste="planspiel-reiter-planspiel" onClick={() => setReiter("planspiel")}>{tt("Planspiel")}</button>
+       </div>
+-      {reiter === "planspiel" ? <PlanspielBuehne profil={profil} zuMeinZwilling={zurueck} {...(starten ? { starten } : {})} {...(schritteLesen ? { schritteLesen } : {})} {...(werteLesen ? { werteLesen } : {})} /> : <Inner {...props} />}
++      {reiter === "planspiel" ? <PlanspielBuehne profil={profil} zuMeinZwilling={zurueck} {...(starten ? { starten } : {})} {...(laden ? { laden } : {})} /> : <Inner {...props} />}
+     </div>
+   );
+ }
+ 
+-/** Enveloppe « Mein Zwilling ». `an`, `akteur`, `starten` : les portes des bancs. */
+-export function mitPlanspiel(Inner, { an = planspielAn, akteur = verlaufAkteur, starten = null, schritteLesen = null, werteLesen = null } = {}) {
++/** Enveloppe « Mein Zwilling ». `an`, `akteur`, `starten`, `laden` : les portes des bancs. */
++export function mitPlanspiel(Inner, { an = planspielAn, akteur = verlaufAkteur, starten = null, laden = null } = {}) {
+   function MeinZwillingMitPlanspiel(props) {
+     if (!an() || (props && props.eingebettet)) return <Inner {...props} />;
+     let a = null; try { a = akteur(); } catch { a = null; }
+-    return <PlanspielReiter Inner={Inner} props={props} akteur={a} starten={starten} schritteLesen={schritteLesen} werteLesen={werteLesen} />;
++    return <PlanspielReiter Inner={Inner} props={props} akteur={a} starten={starten} laden={laden} />;
+   }
+   return MeinZwillingMitPlanspiel;
+ }
+diff --git a/src/modules/planspiel1215/host/__tests__/browser/planspiel.jsx b/src/modules/planspiel1215/host/__tests__/browser/planspiel.jsx
+index 70ba553a4a..4438155544 100644
+--- a/src/modules/planspiel1215/host/__tests__/browser/planspiel.jsx
++++ b/src/modules/planspiel1215/host/__tests__/browser/planspiel.jsx
+@@ -19,8 +19,13 @@ const st = document.createElement("style"); st.textContent = css; document.head.
+ const Gestern = () => <section className="tb-modul tb-mz" data-anker="mein-zwilling"><h2>Mein digitaler Zwilling</h2><p className="tb-hinweis">Was heute über deine Funktionen bei dir liegt.</p></section>;
+ // les pas « lus » : inventés (?schritte=0 : aucun ; ?schritte=fehler : lecture en échec)
+ const SCHRITTE = [{ name: "Wochenplan-Bestätigung", nr: 2, anzahl: 5, titel: "Wochenplan senden", frist: "2026-12-16" }, { name: "Krankmeldung oder Absage", nr: 1, anzahl: 4, titel: "Ersatz vorschlagen", frist: "2026-12-15" }];
+-const schritteLesen = async () => (q.get("schritte") === "fehler" ? null : q.get("schritte") === "0" ? [] : SCHRITTE);
+-// les valeurs de la Steuerung : inventées (un Gesamt-Soll de 88 %)
+-const werteLesen = async () => ({ "soll.gesamt": 88 });
+-const Tor = mitPlanspiel(Gestern, { akteur: () => ({ name: "Person A", drole: q.get("p") || "einsatzleiter" }), schritteLesen, werteLesen });
++// les lectures existantes : inventées (Gesamt-Soll 88 %, Selbstständigkeit Stufe 2, les droits du serveur selon le profil)
++const PROFIL = q.get("p") || "einsatzleiter", LEITUNG = PROFIL === "chefin" || PROFIL === "master";
++const laden = async () => ({
++  soll: { soll: [{ ziel: "gesamt", wert: 0.88, einheit: "anteil" }], darf_regeln: LEITUNG },
++  regler: { fristen: [], matrix: [], darf_regeln: LEITUNG },
++  selbst: { global: 2, bereiche: [], darf: PROFIL === "chefin" },
++  meinZwilling: q.get("schritte") === "fehler" ? null : { schritte: q.get("schritte") === "0" ? [] : SCHRITTE },
++});
++const Tor = mitPlanspiel(Gestern, { akteur: () => ({ name: "Person A", drole: PROFIL }), laden });
+ createRoot(document.getElementById("root")).render(<div className="app-bg"><main className="content" data-szene="bereit" style={{ padding: 24 }}><Tor /></main></div>);
+diff --git a/src/modules/planspiel1215/host/__tests__/planspiel-1215-browser.test.js b/src/modules/planspiel1215/host/__tests__/planspiel-1215-browser.test.js
+index 7f2aab4978..a91681cf6b 100644
+--- a/src/modules/planspiel1215/host/__tests__/planspiel-1215-browser.test.js
++++ b/src/modules/planspiel1215/host/__tests__/planspiel-1215-browser.test.js
+@@ -70,6 +70,7 @@ describe("Planspiel 1215 · Chromium", () => {
+     const t = await page.locator(".ps1215 .pl-dran.echt").innerText();
+     expect(t).toContain("Deine offenen Schritte");
+     expect(t).toContain("Wochenplan senden"); expect(t).toContain("Schritt 2 von 5"); expect(t).toContain("Frist 16.12.");
++    expect(await page.evaluate(() => window.PL_APP.einstellen.darf("soll.gesamt"))).toBe(false);   // l'Einsatzleitung voit, ne règle pas
+     await page.locator('.ps1215 .pl-dran.echt [data-mz]').last().click();
+     await page.waitForSelector('[data-anker="mein-zwilling"]');
+     expect(await page.locator(".ps1215").count()).toBe(0);
+@@ -89,6 +90,8 @@ describe("Planspiel 1215 · Chromium", () => {
+     await planspiel(page);
+     expect(await page.evaluate(() => window.PL.motor.eins("soll.gesamt").s)).toBe(88);
+     expect(await page.evaluate(() => window.PL.motor.eins("soll.gesamt").live)).toBe(true);
++    // le pont vers les gestes : la Geschäftsführung avec le droit du serveur règle le Soll ; Lohn reste gris
++    expect(await page.evaluate(() => [window.PL_APP.einstellen.art("soll.gesamt"), window.PL_APP.einstellen.darf("soll.gesamt"), window.PL_APP.einstellen.art("soll.glied.6")])).toEqual(["geste", true, "grau"]);
+     await page.click(".ps1215 .pl-wk.voll"); await page.waitForTimeout(500);
+     const r = await page.evaluate(() => { const b = document.querySelector(".ps1215 .pl").getBoundingClientRect(); return { voll: document.querySelector(".ps1215 .pl").classList.contains("pl-voll"), w: b.width, h: b.height, W: innerWidth, H: innerHeight }; });
+     expect(r.voll).toBe(true); expect(Math.round(r.w)).toBe(r.W); expect(Math.round(r.h)).toBe(r.H);
+diff --git a/src/modules/planspiel1215/host/__tests__/planspiel-1215.test.jsx b/src/modules/planspiel1215/host/__tests__/planspiel-1215.test.jsx
+index 3a4c1e29cd..831abcfdc1 100644
+--- a/src/modules/planspiel1215/host/__tests__/planspiel-1215.test.jsx
++++ b/src/modules/planspiel1215/host/__tests__/planspiel-1215.test.jsx
+@@ -117,9 +117,64 @@ describe("⑦ les valeurs de la Zwilling-Steuerung", () => {
+     });
+     expect(w).toEqual({ "soll.gesamt": 92, "soll.glied.3": 97, "soll.bedingung.fahrt": 6, "frist.objektiv.ln_3t": 4, "frist.relance.netz:leitung": 2, "selbst.global": 3, "selbst.bereich.planung": 4 });
+     expect(werteAus({})).toEqual({});
++    // le Soll de paie (Glied 6) ne passe jamais vers la ville
++    expect(werteAus({ soll: { soll: [{ ziel: "glied:6", wert: 0.95, einheit: "anteil" }, { ziel: "glied:5", wert: 0.9, einheit: "anteil" }] } })).toEqual({ "soll.glied.5": 90 });
+     expect(werteAus({ selbst: { fehler: true, global: 5 } })).toEqual({});
+     const fehl = () => Promise.reject(new Error("aus"));
+     expect(await werteLesen({ soll: fehl, regler: async () => ({ fehler: true }), selbst: async () => null })).toEqual({});
+     expect(await werteLesen({ soll: async () => ({ soll: [{ ziel: "gesamt", wert: 0.9, einheit: "anteil" }] }), regler: fehl, selbst: fehl })).toEqual({ "soll.gesamt": 90 });
+   });
+ });
++
++describe("⑧ l'hôte : lectures existantes → ville, lecteurs, droits, gestes", () => {
++  it("appDatenLaden : valeurs, « Du bist dran », droits du serveur ; lecture en échec = rien d'inventé", async () => {
++    const { appDatenLaden } = await import("../PlanspielTor.jsx");
++    const app = {};
++    await appDatenLaden(app, "chefin", async () => ({ soll: { soll: [{ ziel: "gesamt", wert: 0.9, einheit: "anteil" }], darf_regeln: true }, regler: null, selbst: { global: 2, darf: true }, meinZwilling: { schritte: [{ name: "A", nr: 1, anzahl: 3, titel: "T", frist: null }] } }));
++    expect(app.werte).toEqual({ "soll.gesamt": 90, "selbst.global": 2 });
++    expect(app.meineSchritte).toEqual([{ name: "A", nr: 1, anzahl: 3, titel: "T", frist: null }]);
++    expect(app.rechte).toEqual({ sollRegeln: true, reglerRegeln: false, selbstDarf: true, netzLeitung: true });
++    expect(Object.keys(app.lesen).sort()).toEqual(["ablaeufe", "regelkreis", "signale", "wasWaere"]);
++    const leer = {};
++    await appDatenLaden(leer, "einsatzleiter", async () => { throw new Error("aus"); });
++    expect(leer.werte).toBe(null); expect(leer.meineSchritte).toBe(null);
++    expect(leer.rechte).toEqual({ sollRegeln: false, reglerRegeln: false, selbstDarf: false, netzLeitung: false });
++  });
++  it("quellenLesen : chaque lecture échoue seule (null), jamais une valeur inventée", async () => {
++    const { quellenLesen } = await import("../quellen.js");
++    const r = await quellenLesen({ a: async () => ({ x: 1 }), b: async () => { throw new Error("nein"); }, c: async () => ({ fehler: true }) });
++    expect(r).toEqual({ a: { x: 1 }, b: null, c: null });
++  });
++  it("les lecteurs : interface { stand, eintraege, nichtGemessen } ; un lecteur qui jette = nicht gemessen", async () => {
++    const { alleLesen } = await import("../leser.js");
++    const r = alleLesen({ meinZwilling: null }, { profil: "chefin", heute: "2026-12-15" }, { ok: () => ({ stand: "x", eintraege: [1], nichtGemessen: [] }), kaputt: () => { throw new Error("x"); } });
++    expect(r.ok.eintraege).toEqual([1]); expect(r.kaputt).toEqual({ stand: "fehler", eintraege: [], nichtGemessen: ["kaputt"] });
++    const f = alleLesen({ meinZwilling: null }, { profil: "chefin", heute: "2026-12-15" });
++    expect(f.ablaeufe.nichtGemessen).toContain("dran"); expect(f.signale.eintraege).toEqual([]);
++  });
++  it("einstellen : clé → geste existant ; seuls GF/Admin avec le droit du serveur ; Lohn et Machbarkeit gris", async () => {
++    const { eingabeAus, einstellenBauen } = await import("../gestenBruecke.js");
++    expect(eingabeAus("soll.glied.3", 97)).toEqual({ id: "soll", eingabe: { ziel: "glied:3", geste: "ersetzen", wert: 0.97, abgeleitet: null } });
++    expect(eingabeAus("selbst.bereich.planung", 3)).toEqual({ id: "selbst", eingabe: { stufe: 3, bereich: "planung" } });
++    expect(eingabeAus("frist.objektiv.ln_3t", 4, { regler: { fristen: [{ art: "objektiv", element: "ln_3t", portee: "firma", einheit: "tage" }] } }).eingabe).toEqual({ art: "objektiv", element: "ln_3t", portee: "firma", wert: 4, einheit: "tage" });
++    expect(eingabeAus("profil.disponent.vertretung", "einsatzleiter").id).toBe("vertretung");
++    expect(eingabeAus("planung.irgendwas", 1)).toBe(null);
++    const rechte = { sollRegeln: true, reglerRegeln: true, selbstDarf: true, netzLeitung: true };
++    const gf = einstellenBauen({ profil: "chefin", quellen: {}, rechte });
++    expect(gf.art("soll.gesamt")).toBe("geste"); expect(gf.darf("soll.gesamt")).toBe(true); expect(gf.darf("selbst.global")).toBe(true);
++    expect(gf.art("soll.glied.6")).toBe("grau"); expect(gf.art("machbarkeit.irgendwas")).toBe("grau"); expect(gf.art("lohn.satz")).toBe("grau");
++    expect(gf.darf("soll.glied.6")).toBe(false); expect(eingabeAus("soll.glied.6", 95)).toBe(null);
++    const admin = einstellenBauen({ profil: "master", quellen: {}, rechte: { ...rechte, selbstDarf: false } });
++    expect(admin.darf("soll.gesamt")).toBe(true); expect(admin.darf("selbst.global")).toBe(false);
++    for (const p of ["einsatzleiter", "disponent", "projektmanager"]) expect(einstellenBauen({ profil: p, quellen: {}, rechte }).darf("soll.gesamt")).toBe(false);
++    expect(einstellenBauen({ profil: "chefin", quellen: {}, rechte: { ...rechte, sollRegeln: false } }).darf("soll.gesamt")).toBe(false);
++    expect(gf.probe("soll.gesamt", 90).satz).toMatch(/^Probe · nichts wird gespeichert/);
++    // Ja : le geste reçoit l'entrée et le profil ; un refus du serveur donne son texte ; après un oui, l'hôte relit
++    let relu = 0, recu = null;
++    const faux = { darf: () => true, probe: () => ({ ok: true, satz: "p" }), ja: async (e, o) => { recu = { e, p: o.profil }; return e.wert > 0.95 ? { fehler: true, code: "42501" } : { ok: true }; }, neinText: () => "Nein vom Server." };
++    const t = einstellenBauen({ profil: "chefin", quellen: {}, rechte, nachher: async () => { relu += 1; }, gesten: () => faux });
++    expect(await t.ja("soll.gesamt", 90)).toEqual({ ok: true, satz: "In der App gespeichert." });
++    expect(recu).toEqual({ e: { ziel: "gesamt", geste: "ersetzen", wert: 0.9, abgeleitet: null }, p: "chefin" }); expect(relu).toBe(1);
++    expect(await t.ja("soll.gesamt", 99)).toEqual({ ok: false, satz: "Nein vom Server." }); expect(relu).toBe(1);
++  });
++});
+diff --git a/src/modules/planspiel1215/host/gestenBruecke.js b/src/modules/planspiel1215/host/gestenBruecke.js
+new file mode 100644
+index 0000000000..34dfd0b441
+--- /dev/null
++++ b/src/modules/planspiel1215/host/gestenBruecke.js
+@@ -0,0 +1,65 @@
++// ============================================================
++//  PLANSPIEL 1215 · H1 HÔTE — le pont entre « Einstellen » de la ville et les gestes EXISTANTS (lot H2, gesten/).
++//  Une clé de la ville + une valeur → l'entrée du geste. Probe : rien n'est écrit. Ja : le geste de l'app, avec ses droits.
++//  Seuls Geschäftsführung et Administrator règlent, ET seulement avec le droit lu chez le serveur (gesten/rechte.js).
++//  Une clé sans geste : la ville ne propose que l'essai (rien n'est enregistré). Lohn, Machbarkeit, Lexoffice : gris.
++// ============================================================
++import { geste as gesteVon, zuordnen } from "../gesten/index.js";
++
++/** Pur : (clé de la ville, valeur) → { id, eingabe } ou null (pas de geste pour cette clé). */
++export function eingabeAus(k, v, quellen = {}) {
++  const key = String(k || "");
++  let m;
++  if (key === "soll.gesamt" || (m = /^soll\.glied\.([2-57])$/.exec(key))) {   // jamais Glied 6 (paie), ni Glied 1 (contrat)
++    const n = Number(v);
++    return { id: "soll", eingabe: { ziel: m ? `glied:${m[1]}` : "gesamt", geste: "ersetzen", wert: Number.isFinite(n) ? Math.round(n * 10) / 1000 : null, abgeleitet: null } };
++  }
++  if (key === "selbst.global") return { id: "selbst", eingabe: { stufe: v == null ? null : Number(v) } };
++  if ((m = /^selbst\.bereich\.([a-z_]+)$/.exec(key))) return { id: "selbst", eingabe: { stufe: v == null || v === "" ? null : Number(v), bereich: m[1] } };
++  if ((m = /^frist\.(objektiv|schritt|relance|vorwarnung|veraltet)\.(.+)$/.exec(key))) {
++    const liste = quellen.regler && Array.isArray(quellen.regler.fristen) ? quellen.regler.fristen : [];
++    const da = liste.find((f) => f && f.art === m[1] && f.element === m[2] && (f.portee || "firma") === "firma");
++    return { id: "fristen", eingabe: { art: m[1], element: m[2], portee: "firma", wert: v == null ? null : Number(v), einheit: (da && da.einheit) || "werktage" } };
++  }
++  if ((m = /^profil\.([a-z]+)\.vertretung$/.exec(key))) return { id: "vertretung", eingabe: { profil: m[1], vertretung: v || null } };
++  return null;
++}
++
++/** Ce dont la Probe de chaque geste a besoin, pris dans les lectures déjà faites. */
++function probeQuellen(id, q) {
++  if (id === "soll") return { soll: q.soll && Array.isArray(q.soll.soll) ? q.soll.soll : [] };
++  if (id === "selbst") return { lesen: q.selbst || null };
++  if (id === "fristen") return { fristen: q.regler && Array.isArray(q.regler.fristen) ? q.regler.fristen : [] };
++  if (id === "vertretung") return { matrix: q.regler && Array.isArray(q.regler.matrix) ? q.regler.matrix : [] };
++  return {};
++}
++
++const ok = (r) => !!r && !r.fehler;
++
++/**
++ * Le pont donné à la ville (window.PL_APP.einstellen).
++ *  art(k)   → "geste" | "grau" | null
++ *  darf(k)  → vrai si ce profil peut enregistrer cette clé dans l'app
++ *  probe(k, v) → { ok, satz } (rien n'est écrit)
++ *  ja(k, v)    → Promise<{ ok, satz }> (le geste de l'app ; ensuite l'hôte relit)
++ */
++export function einstellenBauen({ profil, quellen = {}, rechte = {}, nachher = null, gesten = gesteVon, zuordnenFn = zuordnen } = {}) {
++  const q = quellen || {};
++  const fuer = (k, v) => { const z = zuordnenFn(k); if (!z || z.grau) return null; const e = eingabeAus(k, v, q); if (!e) return null; const g = gesten(e.id); return g ? { g, e } : null; };
++  return {
++    art(k) { const z = zuordnenFn(k); if (z && z.grau) return "grau"; return fuer(k, null) ? "geste" : null; },
++    darf(k) { const f = fuer(k, null); return !!f && f.g.darf(profil, rechte) === true; },
++    probe(k, v) {
++      const f = fuer(k, v); if (!f) return { ok: false, satz: "" };
++      try { const r = f.g.probe(f.e.eingabe, probeQuellen(f.e.id, q)); return { ok: !!(r && r.ok), satz: (r && (r.satz || r.nein)) || "" }; } catch { return { ok: false, satz: "Probe nicht möglich." }; }
++    },
++    async ja(k, v) {
++      const f = fuer(k, v); if (!f) return { ok: false, satz: "Das wird in der App eingestellt." };
++      let r = null;
++      try { r = await f.g.ja(f.e.eingabe, { profil, rechte, lesen: q.selbst || null }); } catch { r = { fehler: true }; }
++      if (!ok(r)) { let t = ""; try { t = f.g.neinText(r); } catch { t = ""; } return { ok: false, satz: t || "Nicht gespeichert — bitte erneut versuchen." }; }
++      try { if (nachher) await nachher(); } catch { /* la relecture peut échouer : le geste, lui, est fait */ }
++      return { ok: true, satz: "In der App gespeichert." };
++    },
++  };
++}
+diff --git a/src/modules/planspiel1215/host/leser.js b/src/modules/planspiel1215/host/leser.js
+new file mode 100644
+index 0000000000..ee53854c11
+--- /dev/null
++++ b/src/modules/planspiel1215/host/leser.js
+@@ -0,0 +1,38 @@
++// ============================================================
++//  PLANSPIEL 1215 · H1 HÔTE — les quatre lecteurs purs (lots O1–O4, lesen/*.js).
++//  Interface du contrat : lesen<Nom>(quellen, { profil, heute }) → { stand, eintraege, nichtGemessen }.
++//  Tant qu'un lecteur n'est pas fusionné, son FACTICE ci-dessous tient la place : il ne rend que ce que les lectures
++//  existantes donnent déjà (« Du bist dran » depuis « Mein Zwilling ») ; tout le reste est « nicht gemessen », jamais 0.
++//  À la fusion d'un lot O : remplacer son factice par `import { lesen<Nom> } from "../lesen/<nom>.js"` dans LESER_O.
++// ============================================================
++import { schritteAus } from "./quellen.js";
++
++const FAKTISCH = "faktisch";
++
++export function lesenAblaeufeFaktisch(quellen = {}, { profil = null } = {}) {
++  const l = schritteAus(quellen && quellen.meinZwilling);
++  if (l == null) return { stand: FAKTISCH, eintraege: [], nichtGemessen: ["dran"] };
++  return { stand: FAKTISCH, eintraege: l.map((s) => ({ art: "dran", profil, ...s })), nichtGemessen: ["ablaeufe"] };
++}
++export const lesenSignaleFaktisch = () => ({ stand: FAKTISCH, eintraege: [], nichtGemessen: ["signale", "ereignisse"] });
++export const lesenRegelkreisFaktisch = () => ({ stand: FAKTISCH, eintraege: [], nichtGemessen: ["regelkreis"] });
++export const lesenWasWaereFaktisch = () => ({ stand: FAKTISCH, eintraege: [], nichtGemessen: ["wasWaere"] });
++
++export const LESER_O = Object.freeze({
++  ablaeufe: lesenAblaeufeFaktisch,
++  signale: lesenSignaleFaktisch,
++  regelkreis: lesenRegelkreisFaktisch,
++  wasWaere: lesenWasWaereFaktisch,
++});
++
++/** Chaque lecteur sur les mêmes quellen ; un lecteur qui jette = tout « nicht gemessen » pour lui. */
++export function alleLesen(quellen, { profil, heute }, leser = LESER_O) {
++  const aus = {};
++  for (const [n, f] of Object.entries(leser)) {
++    try {
++      const r = f(quellen || {}, { profil, heute });
++      aus[n] = r && Array.isArray(r.eintraege) ? r : { stand: "fehler", eintraege: [], nichtGemessen: [n] };
++    } catch { aus[n] = { stand: "fehler", eintraege: [], nichtGemessen: [n] }; }
++  }
++  return aus;
++}
+diff --git a/src/modules/planspiel1215/host/planspiel.gen.js b/src/modules/planspiel1215/host/planspiel.gen.js
+index 04362d52b4..145720c238 100644
+--- a/src/modules/planspiel1215/host/planspiel.gen.js
++++ b/src/modules/planspiel1215/host/planspiel.gen.js
+@@ -15809,7 +15809,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
+   // ---------- 3 · Stellen ----------
+   const stListe = (id) => { const o = PL.ORT.get(id); return o ? M.fuer(id) : []; };
+   function regler(s) {
+-    const v = PROBE && PROBE.k === s.k ? PROBE.v : M.wert(s), ist = M.wert(s), offen = PROBE && PROBE.k === s.k, sperre = s.art === "sperre" || s.zu, np = s.prog === false, lesen = !sperre && !M.darfStellen();
++    const v = PROBE && PROBE.k === s.k ? PROBE.v : M.wert(s), ist = M.wert(s), offen = PROBE && PROBE.k === s.k, E = einst(), art = E ? E.art(s.k) : null, sperre = s.art === "sperre" || s.zu || art === "grau", np = s.prog === false, lesen = !sperre && (!M.darfStellen() || (art === "geste" && !E.darf(s.k)));
+     let c = "";
+     if (sperre) c = `<span class="pl-wertfest">${ic("schloss", 15)} ${esc(s.art === "geste" ? "wird hier nicht ausgeführt" : M.text(s, ist))}</span>`;
+     else if (lesen) c = `<span class="pl-wertfest lesen">${esc(s.art === "geste" ? "führt die Leitung aus" : ist == null && s.k === "soll.gesamt" ? "noch keins" : M.text(s, ist))}</span>`;   // tous voient ; seuls la Geschäftsführung et l'Administrator règlent
+@@ -15818,7 +15818,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
+     else if (s.art === "schalter") c = `<button class="pl-schalter${v === true ? " an" : ""}${offen ? " probe" : ""}" data-schalt="${esc(s.k)}" role="switch" aria-checked="${v === true}" aria-label="${esc(s.n)}"><i></i><span>${esc(v == null ? "nicht gelesen" : v === true ? "an" : "aus")}</span></button>`;
+     else if (s.art === "stufe" || s.art === "wahl") { const opt = s.opt.filter((x) => x.w !== ""); c = `<div class="pl-wahl${opt.length > 5 ? " viele" : ""}" role="radiogroup" aria-label="${esc(s.n)}">${opt.map((x) => { const zu = M.optSperre(x); return zu ? `<button role="radio" aria-checked="false" aria-disabled="true" class="zu" disabled title="${esc(zu)}">${ic("schloss", 13)} ${esc(PL.kurz(PL.klar(x.n), 28))}</button>` : `<button role="radio" aria-checked="${String(x.w) === String(v)}" class="${String(x.w) === String(v) ? (offen ? "an probe" : "an") : ""}" data-wahl="${esc(s.k)}" data-w="${esc(x.w)}">${esc(PL.kurz(PL.klar(x.n), 30))}</button>`; }).join("")}</div>`; }
+     else if (s.art === "geste") c = `<button class="pl-kn geste" data-geste="${esc(s.k)}">${ic("hand", 15)} Ausführen (Übung)</button>`;
+-    const hin = [s.prod ? `Stand Produktion ${PL.schluesselStand}${ist == null ? ": nicht gelesen" : ""}` : "", np ? "noch nicht gebaut" : "", schalterWort(s), !sperre && (s.fn || []).includes("personal_lohn") ? "Schritte der Lohnbuchhaltung bleiben immer bei dir" : "", sperre ? PL.kurz(PL.klar(s.reg[0] || ""), 130) : ""].filter(Boolean).join(" · ");
++    const hin = [E && !sperre && !lesen ? (art === "geste" ? "„Ja“ speichert in der App, mit ihren Rechten und ihrem Verlauf" : "hier nur zum Ausprobieren · eingestellt wird in der App") : "", s.prod ? `Stand Produktion ${PL.schluesselStand}${ist == null ? ": nicht gelesen" : ""}` : "", np ? "noch nicht gebaut" : "", schalterWort(s), !sperre && (s.fn || []).includes("personal_lohn") ? "Schritte der Lohnbuchhaltung bleiben immer bei dir" : "", sperre ? PL.kurz(PL.klar(s.reg[0] || ""), 130) : ""].filter(Boolean).join(" · ");
+     return `<div class="pl-st${sperre ? " fest" : ""}${lesen ? " lesen" : ""}${np ? " leer" : ""}${M.hat(s) ? " geaendert" : ""}" data-st="${esc(s.k)}"><div class="pl-st-k"><b>${esc(PL.klar(s.n))}</b>${M.hat(s) ? `<em class="neu">von dir eingestellt</em>` : ""}<button class="pl-info" data-stinfo="${esc(s.k)}" aria-label="Erklärung">i</button></div>${c}${hin ? `<p class="pl-st-h">${esc(hin)}</p>` : ""}${OFFEN.has(`si:${s.k}`) ? stInfo(s) : ""}${offen ? probeBlock(s) : ""}</div>`;
+   }
+   // « derrière une clé » : dit simplement (allumée, éteinte, non lue en production) ; les noms des clés sont dans le « i »
+@@ -15828,9 +15828,13 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
+   // l'essai : avant → après, le refus du moteur s'il y en a un, l'effet calculé par le vrai moteur
+   function probeBlock(s) {
+     const v = PROBE.v, nein = M.pruefen(s, v), vor = M.wert(s), T = [`<div class="pl-probe"><p class="pl-probe-k">Probe · nichts wird gespeichert</p><p class="pl-vn"><span>${esc(M.text(s, vor))}</span><i>→</i><b>${esc(M.text(s, v))}</b></p>`];
++    const E = einst(), art = E ? E.art(s.k) : null, ap = E && art === "geste" && !nein ? E.probe(s.k, v) : null;
+     if (nein) T.push(`<p class="pl-nein">${esc(nein)}</p>`);
+-    else { const w = wirkung(s, v); if (w) T.push(w); }
+-    T.push(`<div class="pl-probe-kn">${nein ? "" : knopf("Ja, so einstellen", { ja: s.k }, "haupt")}${knopf("Verwerfen", { nein: s.k }, "")}</div></div>`);
++    else { if (ap && ap.satz) T.push(`<p class="pl-satz klein">${esc(ap.satz)}</p>`); const w = wirkung(s, v); if (w) T.push(w); }
++    if (PROBE.server) T.push(`<p class="pl-nein">${esc(PROBE.server)}</p>`);
++    const jaKn = nein || (E && art !== "geste") || (ap && !ap.ok) ? "" : PROBE.laeuft ? `<button class="pl-kn haupt" disabled>Wird gespeichert …</button>` : knopf(E ? "Ja, in der App einstellen" : "Ja, so einstellen", { ja: s.k }, "haupt");
++    if (E && art !== "geste" && !nein) T.push(`<p class="pl-satz klein">Das stellst du in der App ein; hier wird es nur ausprobiert.</p>`);
++    T.push(`<div class="pl-probe-kn">${jaKn}${knopf("Verwerfen", { nein: s.k }, "")}</div></div>`);
+     return T.join("");
+   }
+   function wirkung(s, v) {
+@@ -15919,6 +15923,7 @@ ${technik([["Ausgelöst durch", PL.klarRoh(z.a)], ["Zuständig", PL.klarRoh(z.h)
+     K.probeZeilen(Object.fromEntries(orte.map((x) => [x, t])));
+   }
+   const probeAus = () => { PROBE = null; probeZeigen(); };
++  const einst = () => (window.PL_APP && window.PL_APP.einstellen) || null;   // dans l'app : le pont vers les gestes existants
+   function probeSetzen(s, v) { if (!M.darfStellen()) { PL.ruf("sagen", M.NUR_LEITUNG, "nein"); return; } PROBE = { k: s.k, v }; probeZeigen(); malen(); }
+   function klick(e) {
+     const t = e.target.closest("[data-zu],[data-haus],[data-reiter],[data-fach],[data-geh],[data-spiel],[data-pm],[data-schalt],[data-wahl],[data-geste],[data-ja],[data-nein],[data-stinfo],[data-frage]"); if (!t) return; const d = t.dataset;
+@@ -15934,7 +15939,11 @@ ${technik([["Ausgelöst durch", PL.klarRoh(z.a)], ["Zuständig", PL.klarRoh(z.h)
+     if (d.schalt) { const s = M.eins(d.schalt), v0 = PROBE && PROBE.k === s.k ? PROBE.v : M.wert(s); return probeSetzen(s, !(v0 === true)); }
+     if (d.wahl) { const s = M.eins(d.wahl), o = s.opt.find((x) => String(x.w) === d.w); return probeSetzen(s, o ? o.w : d.w); }
+     if (d.geste) { const s = M.eins(d.geste), nein = M.pruefen(s, null); if (nein) { PL.ruf("sagen", nein, "nein"); return; } M.speichern(s, null, "Geste im Bild", true); PL.ruf("sagen", `„${PL.klar(s.n)}“: ausgeführt in der Übung. In der App löst derselbe Knopf die echte Geste aus.`); return malen(); }
+-    if (d.ja) { const s = M.eins(d.ja); if (!PROBE || PROBE.k !== s.k) return; const v = PROBE.v, vor = M.wert(s); if (M.pruefen(s, v)) return; const e2 = M.speichern(s, v, "Im Bild eingestellt"); probeAus(); M.neu(); K.neuZeichnen(); if (e2) { s.orte.forEach((x) => K.marke(x, `${PL.kurz(PL.klar(s.n), 20)}: ${M.text(s, vor)} → ${M.text(s, v)}`)); PL.ruf("gespeichert", s, e2); } return malen(); }
++    if (d.ja) { const s = M.eins(d.ja); if (!PROBE || PROBE.k !== s.k) return; const v = PROBE.v, vor = M.wert(s); if (M.pruefen(s, v)) return;
++      const E = einst(); if (E) {   // dans l'app : le geste existant, puis l'hôte relit (la valeur vient du serveur)
++        if (E.art(s.k) !== "geste" || !E.darf(s.k) || PROBE.laeuft) return; const P = PROBE; P.laeuft = true; P.server = ""; malen();
++        Promise.resolve(E.ja(s.k, v)).then((r) => { P.laeuft = false; if (r && r.ok) { if (PROBE === P) probeAus(); s.orte.forEach((x) => K.marke(x, `${PL.kurz(PL.klar(s.n), 20)}: ${M.text(s, vor)} → ${M.text(s, v)}`)); PL.ruf("sagen", "In der App gespeichert.", "ok"); } else P.server = (r && r.satz) || "Nicht gespeichert."; malen(); }, () => { P.laeuft = false; P.server = "Nicht gespeichert — bitte erneut versuchen."; malen(); });
++        return; } const e2 = M.speichern(s, v, "Im Bild eingestellt"); probeAus(); M.neu(); K.neuZeichnen(); if (e2) { s.orte.forEach((x) => K.marke(x, `${PL.kurz(PL.klar(s.n), 20)}: ${M.text(s, vor)} → ${M.text(s, v)}`)); PL.ruf("gespeichert", s, e2); } return malen(); }
+     if (d.nein) { probeAus(); return malen(); }
+   }
+   // tirer le repère d'un réglage sur sa barre
+diff --git a/src/modules/planspiel1215/host/quellen.js b/src/modules/planspiel1215/host/quellen.js
+new file mode 100644
+index 0000000000..73379260fe
+--- /dev/null
++++ b/src/modules/planspiel1215/host/quellen.js
+@@ -0,0 +1,55 @@
++// ============================================================
++//  PLANSPIEL 1215 · H1 HÔTE — les lectures EXISTANTES, chargées une fois à l'ouverture de l'onglet.
++//  Rien de neuf côté serveur : les mêmes fonctions que les écrans d'aujourd'hui, avec leurs gardes (bureau, clés).
++//  Chaque lecture peut échouer seule : elle vaut alors null (« nicht gelesen »), jamais une valeur inventée.
++//   · soll        : sollLesen()                     (zwillingRegler/stundenKetteLaden.js · zwilling_soll_lesen)
++//   · regler      : reglerPorten().lesen()          (zwillingRegler/etape7/stand.js · zwilling_regler_lesen)
++//   · selbst      : selbstPorten().lesen()          (zwillingRegler/selbst/selbst.js · zwilling_selbststaendigkeit_lesen)
++//   · meinZwilling: meinZwillingProfilLesen / meinZwillingLesen (la même lecture que « Mein Zwilling »)
++//  Les lecteurs purs (lesen/*.js, lots O1–O4) reçoivent cet objet tel quel.
++// ============================================================
++import { sollLesen } from "../../zwillingRegler/stundenKetteLaden.js";
++import { reglerPorten } from "../../zwillingRegler/etape7/stand.js";
++import { selbstPorten } from "../../zwillingRegler/selbst/selbst.js";
++import { tagesberichtRepository, istFehler } from "../../tagesbericht/repository.js";
++import { schlangeSchirmeAn } from "../../zwillingRegler/q2/useSchlange.js";
++import { meinZwillingProfilLesen } from "../../zwillingRegler/q2/meinZwillingProfil.js";
++import { PLANSPIEL_LEITUNG } from "./schalter.js";
++
++const sicher = (f) => Promise.resolve().then(f).then((r) => (r && !r.fehler && !istFehler(r) ? r : null), () => null);
++
++export const LESER = Object.freeze({
++  soll: () => sollLesen(),
++  regler: () => reglerPorten().lesen(),
++  selbst: () => selbstPorten().lesen(),
++  meinZwilling: () => (schlangeSchirmeAn() ? meinZwillingProfilLesen(tagesberichtRepository) : tagesberichtRepository.meinZwillingLesen()),
++});
++
++/** Toutes les lectures en parallèle → { soll, regler, selbst, meinZwilling } (null = pas lu). */
++export async function quellenLesen(leser = LESER) {
++  const namen = Object.keys(leser);
++  const werte = await Promise.all(namen.map((n) => sicher(leser[n])));
++  return Object.fromEntries(namen.map((n, i) => [n, werte[i]]));
++}
++
++/**
++ * Les droits que le serveur a donnés dans ses réponses (le droit serveur gagne toujours) — pour les gestes H2.
++ * netzLeitung : la vue Netz-Steuerung n'est montée que pour la Leitung (AblaufVerwaltung leitung) ; le serveur
++ * rejuge (netz_motor_leitung). Ici : Geschäftsführung et Administrator seulement.
++ */
++export function rechteAus(quellen = {}, profil = null) {
++  const q = quellen || {};
++  return {
++    sollRegeln: !!(q.soll && q.soll.darf_regeln === true),
++    reglerRegeln: !!(q.regler && q.regler.darf_regeln === true),
++    selbstDarf: !!(q.selbst && q.selbst.darf === true),
++    netzLeitung: PLANSPIEL_LEITUNG.includes(profil),
++  };
++}
++
++/** Les pas ouverts de la personne (« Du bist dran ») ; null = pas lu. */
++export function schritteAus(meinZwilling) {
++  const r = meinZwilling;
++  if (!r || r.schritte_gelesen === false || !Array.isArray(r.schritte)) return null;
++  return r.schritte.map((z) => ({ name: z.name || "", nr: z.nr || null, anzahl: z.anzahl || null, titel: z.titel || "", frist: z.frist || null }));
++}
+diff --git a/src/modules/planspiel1215/host/werte.js b/src/modules/planspiel1215/host/werte.js
+index 92eb45b367..7ec2a4778f 100644
+--- a/src/modules/planspiel1215/host/werte.js
++++ b/src/modules/planspiel1215/host/werte.js
+@@ -22,7 +22,7 @@ export function werteAus({ soll = null, regler = null, selbst = null } = {}) {
+     const v = z.einheit === "anteil" ? prozent(z.wert) : zahl(z.wert);
+     if (v == null) continue;
+     if (z.ziel === "gesamt") w["soll.gesamt"] = v;
+-    else if (/^glied:[1-7]$/.test(z.ziel)) w[`soll.glied.${z.ziel.slice(6)}`] = v;
++    else if (/^glied:[1-57]$/.test(z.ziel)) w[`soll.glied.${z.ziel.slice(6)}`] = v;   // jamais glied:6 (statut de la Freigabe, proche de la paie)
+     else if (/^bedingung:[a-z_]+$/.test(z.ziel)) w[`soll.bedingung.${z.ziel.slice(10)}`] = v;
+   }
+   if (regler && Array.isArray(regler.fristen)) for (const f of regler.fristen) {
+-- 
+2.43.0
+

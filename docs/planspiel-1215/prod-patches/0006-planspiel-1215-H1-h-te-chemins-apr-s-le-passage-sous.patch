@@ -1,0 +1,147 @@
+From 16f54f2f856594d3c97c796b47fceeeb1b522255 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 15 Dec 2026 20:27:44 +0100
+Subject: [PATCH 6/7] =?UTF-8?q?planspiel=201215=20=C2=B7=20H1=20h=C3=B4te?=
+ =?UTF-8?q?=20:=20chemins=20apr=C3=A8s=20le=20passage=20sous=20host/?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Claude-Session: https://claude.ai/code/session_013TyqLEbc8JHvdQYEWMqdno
+---
+ src/modules/planspiel1215/host/PlanspielTor.jsx        | 10 +++++-----
+ .../planspiel1215/host/__tests__/browser/planspiel.jsx |  8 ++++----
+ .../host/__tests__/planspiel-1215-browser.test.js      |  4 ++--
+ .../host/__tests__/planspiel-1215.test.jsx             |  6 +++---
+ src/modules/planspiel1215/host/schalter.js             |  2 +-
+ src/modules/planspiel1215/host/werte.js                |  6 +++---
+ src/modules/tagesbericht/index.js                      |  2 +-
+ 7 files changed, 19 insertions(+), 19 deletions(-)
+
+diff --git a/src/modules/planspiel1215/host/PlanspielTor.jsx b/src/modules/planspiel1215/host/PlanspielTor.jsx
+index 90d9d1a697..0f5f55371e 100644
+--- a/src/modules/planspiel1215/host/PlanspielTor.jsx
++++ b/src/modules/planspiel1215/host/PlanspielTor.jsx
+@@ -7,13 +7,13 @@
+ //  fois par session ; ensuite son conteneur est rattaché ou détaché. Styles : préfixés sous .ps1215, posés une fois.
+ // ============================================================
+ import { useEffect, useRef, useState } from "react";
+-import { tt } from "../../i18n.js";
+-import { verlaufAkteur } from "../../lib/verlauf.js";
++import { tt } from "../../../i18n.js";
++import { verlaufAkteur } from "../../../lib/verlauf.js";
+ import { planspielAn, PLANSPIEL_PROFILE, PLANSPIEL_LEITUNG } from "./schalter.js";
+ import { PS_CSS, planspielStarten } from "./planspiel.gen.js";
+-import { tagesberichtRepository, istFehler } from "../tagesbericht/repository.js";
+-import { schlangeSchirmeAn } from "../zwillingRegler/q2/useSchlange.js";
+-import { meinZwillingProfilLesen } from "../zwillingRegler/q2/meinZwillingProfil.js";
++import { tagesberichtRepository, istFehler } from "../../tagesbericht/repository.js";
++import { schlangeSchirmeAn } from "../../zwillingRegler/q2/useSchlange.js";
++import { meinZwillingProfilLesen } from "../../zwillingRegler/q2/meinZwillingProfil.js";
+ import { werteLesen as steuerungLesen } from "./werte.js";
+ 
+ // Les pas ouverts de la personne : LA MÊME lecture serveur que « Mein Zwilling » (filtrée au serveur, ses droits) ;
+diff --git a/src/modules/planspiel1215/host/__tests__/browser/planspiel.jsx b/src/modules/planspiel1215/host/__tests__/browser/planspiel.jsx
+index 8eeb18c87a..70ba553a4a 100644
+--- a/src/modules/planspiel1215/host/__tests__/browser/planspiel.jsx
++++ b/src/modules/planspiel1215/host/__tests__/browser/planspiel.jsx
+@@ -4,10 +4,10 @@
+ //  ?an=1 : clé AN ; ?p=<profil> : le profil de la connexion ; ?dark=1 : sombre. DONNÉES INVENTÉES (l'Übungswelt de la ville).
+ // ============================================================
+ import { createRoot } from "react-dom/client";
+-import { css } from "../../../../styles.js";
+-import { setDemo } from "../../../../lib/storage.js";
+-import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
+-import { _readFromFuerBank } from "../../../../data/backendFlag.js";
++import { css } from "../../../../../styles.js";
++import { setDemo } from "../../../../../lib/storage.js";
++import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
++import { _readFromFuerBank } from "../../../../../data/backendFlag.js";
+ import { mitPlanspiel } from "../../PlanspielTor.jsx";
+ 
+ const q = new URLSearchParams(location.search);
+diff --git a/src/modules/planspiel1215/host/__tests__/planspiel-1215-browser.test.js b/src/modules/planspiel1215/host/__tests__/planspiel-1215-browser.test.js
+index 62cc7fd045..7f2aab4978 100644
+--- a/src/modules/planspiel1215/host/__tests__/planspiel-1215-browser.test.js
++++ b/src/modules/planspiel1215/host/__tests__/planspiel-1215-browser.test.js
+@@ -13,8 +13,8 @@ import fs from "node:fs";
+ import path from "node:path";
+ import { fileURLToPath } from "node:url";
+ 
+-const WURZEL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../..");
+-const SEITE = "/src/modules/planspiel1215/__tests__/browser/planspiel.html";
++const WURZEL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../../..");
++const SEITE = "/src/modules/planspiel1215/host/__tests__/browser/planspiel.html";
+ let server, browser, basis;
+ beforeAll(async () => {
+   server = await createServer({ root: WURZEL, configFile: path.join(WURZEL, "vite.config.js"), logLevel: "error", server: { port: 0, host: "127.0.0.1", hmr: false }, optimizeDeps: { noDiscovery: false } });
+diff --git a/src/modules/planspiel1215/host/__tests__/planspiel-1215.test.jsx b/src/modules/planspiel1215/host/__tests__/planspiel-1215.test.jsx
+index 89919b8e23..3a4c1e29cd 100644
+--- a/src/modules/planspiel1215/host/__tests__/planspiel-1215.test.jsx
++++ b/src/modules/planspiel1215/host/__tests__/planspiel-1215.test.jsx
+@@ -27,8 +27,8 @@ const KEY = "concept:planspiel_1215";
+ const Gestern = (p) => h("div", { "data-anker": "mein-zwilling", "data-e": p && p.eingebettet ? "ja" : "nein" }, "Mein digitaler Zwilling");
+ async function tor(karte, drole) {
+   vi.resetModules();
+-  (await import("../../../data/backendFlag.js"))._readFromFuerBank(karte);
+-  (await import("../../../lib/schalterKarte.js")).schalterLeserSetzen(() => karte);
++  (await import("../../../../data/backendFlag.js"))._readFromFuerBank(karte);
++  (await import("../../../../lib/schalterKarte.js")).schalterLeserSetzen(() => karte);
+   const { mitPlanspiel } = await import("../PlanspielTor.jsx");
+   return mitPlanspiel(Gestern, { akteur: () => (drole ? { name: "Person A", drole } : null), starten: () => {} });
+ }
+@@ -100,7 +100,7 @@ describe("⑤ le module généré", () => {
+ describe("⑥ profils et droits", () => {
+   it("15 profils du bureau ; régler : chefin et master", async () => {
+     const S = await import("../schalter.js");
+-    const { DROLE_ORDER } = await import("../../../lib/roles.js");
++    const { DROLE_ORDER } = await import("../../../../lib/roles.js");
+     expect([...S.PLANSPIEL_PROFILE].sort()).toEqual([...DROLE_ORDER, "master"].sort());
+     expect([...S.PLANSPIEL_LEITUNG]).toEqual(["chefin", "master"]);
+     expect(S.PLANSPIEL_SCHALTER).toBe(KEY);
+diff --git a/src/modules/planspiel1215/host/schalter.js b/src/modules/planspiel1215/host/schalter.js
+index 8bbf133b00..3056e01496 100644
+--- a/src/modules/planspiel1215/host/schalter.js
++++ b/src/modules/planspiel1215/host/schalter.js
+@@ -3,7 +3,7 @@
+ //  Clé absente ou ≠ "an" = AUS : « Mein Zwilling » d'hier, rien d'autre ne se monte, rien ne s'exécute.
+ //  Fiche : docs/schalter/concept-planspiel-1215.md.
+ // ============================================================
+-import { schalterAn } from "../../lib/schalterKarte.js";
++import { schalterAn } from "../../../lib/schalterKarte.js";
+ 
+ export const PLANSPIEL_SCHALTER = "concept:planspiel_1215";
+ // Les 15 profils du bureau (roles.js DROLE_ORDER + master) : chacun a son bâtiment dans la ville. Le Mitarbeiter : pas à l'étape 1.
+diff --git a/src/modules/planspiel1215/host/werte.js b/src/modules/planspiel1215/host/werte.js
+index 85d343ec37..92eb45b367 100644
+--- a/src/modules/planspiel1215/host/werte.js
++++ b/src/modules/planspiel1215/host/werte.js
+@@ -7,9 +7,9 @@
+ //   · zwilling_regler_lesen .fristen    → frist.<art>.<element> (portée « firma » seulement : la valeur du Betrieb)
+ //   · zwilling_selbststaendigkeit_lesen → selbst.global, selbst.bereich.<bereich>
+ // ============================================================
+-import { sollLesen } from "../zwillingRegler/stundenKetteLaden.js";
+-import { reglerPorten } from "../zwillingRegler/etape7/stand.js";
+-import { selbstPorten } from "../zwillingRegler/selbst/selbst.js";
++import { sollLesen } from "../../zwillingRegler/stundenKetteLaden.js";
++import { reglerPorten } from "../../zwillingRegler/etape7/stand.js";
++import { selbstPorten } from "../../zwillingRegler/selbst/selbst.js";
+ 
+ const zahl = (x) => (x == null || x === "" || !Number.isFinite(Number(x)) ? null : Number(x));
+ const prozent = (x) => { const n = zahl(x); return n == null ? null : Math.round(n * 1000) / 10; };
+diff --git a/src/modules/tagesbericht/index.js b/src/modules/tagesbericht/index.js
+index 50b7942a64..977e754ba0 100644
+--- a/src/modules/tagesbericht/index.js
++++ b/src/modules/tagesbericht/index.js
+@@ -12,7 +12,7 @@
+ import * as meinModul from "./components/MeinTagesbericht.jsx";
+ import * as teamModul from "./components/TagesberichteTeam.jsx";
+ import * as schalterModul from "./schalter.js";
+-import MeinZwillingSchirm from "./components/MeinZwilling.jsx"; import { mitGemeinsamerListe } from "../zwillingRegler/conceptReste/EinZustand.jsx"; import { mitPlanspiel } from "../planspiel1215/PlanspielTor.jsx";   // Z1 C-reste (13.12) R3 : zwilling:concept_reste_1213 (AUS : la vue d'hier) · Planspiel 1215 : concept:planspiel_1215 (AUS : la vue d'hier)
++import MeinZwillingSchirm from "./components/MeinZwilling.jsx"; import { mitGemeinsamerListe } from "../zwillingRegler/conceptReste/EinZustand.jsx"; import { mitPlanspiel } from "../planspiel1215/host/PlanspielTor.jsx";   // Z1 C-reste (13.12) R3 : zwilling:concept_reste_1213 (AUS : la vue d'hier) · Planspiel 1215 : concept:planspiel_1215 (AUS : la vue d'hier)
+ 
+ export const MeinTagesbericht = meinModul.MeinTagesbericht || meinModul.default;
+ export const TagesberichteTeam = teamModul.TagesberichteTeam || teamModul.default;
+-- 
+2.43.0
+
