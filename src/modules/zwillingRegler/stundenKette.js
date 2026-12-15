@@ -298,17 +298,17 @@ export function bedingungenMessen(faelle = [], einsaetze = []) {
     if (!b.regeln.length) return { key: b.key, label: b.label, profil: b.profil, faelle: null, stunden: null, einheit: null, gemessen: false };
     const eigene = (faelle || []).filter((f) => f && b.regeln.includes(f.regel) && !f.nichtGemessen);
     let stunden = 0, verbunden = 0;
-    const gezaehlt = new Set();
+    const gezaehlt = new Set(); const jeSchicht = {};
     for (const f of eigene) {
       const treffer = an ? geplant.filter((x) => faktTrifft(f, x, true)) : geplant.filter((x) => (f.sid && x.sid === String(f.sid))
         || (!f.sid && f.baustelle && f.tag && x.baustelle === f.baustelle && x.iso === String(f.tag).slice(0, 10)
           && (!f.person || txt(x.e.name) === txt(f.person))));
       if (treffer.length) verbunden += 1;
-      for (const x of treffer) if (!gezaehlt.has(x.e.id)) { gezaehlt.add(x.e.id); stunden += x.stunden; }   // une heure bloquée deux fois ne compte qu'une fois
+      for (const x of treffer) if (!gezaehlt.has(x.e.id)) { gezaehlt.add(x.e.id); stunden += x.stunden; jeSchicht[x.e.id] = x.stunden; }   // une heure bloquée deux fois ne compte qu'une fois
     }
     const faelleZahl = eigene.reduce((s, f) => s + (Number(f.anzahl) || 1), 0);
     return { key: b.key, label: b.label, profil: b.profil, faelle: faelleZahl,
-      stunden: bedingungInStunden(b, an) && verbunden ? R1(stunden) : null, einheit: bedingungInStunden(b, an) && verbunden ? "h" : "Fälle" };
+      stunden: bedingungInStunden(b, an) && verbunden ? R1(stunden) : null, einheit: bedingungInStunden(b, an) && verbunden ? "h" : "Fälle", ...(stundenEinmalAn() ? { schichten: jeSchicht } : {}) };
   });
 }
 
@@ -322,4 +322,4 @@ export function bedingungsEinsaetze(weeks = [], heute = "", opt = {}) {
   const ende = bis.toISOString().slice(0, 10);
   return wochenMessen(weeks, { ...opt, bis: ende }).einsaetze.filter((x) => x.iso >= heute && x.iso <= ende);
 }
-import { q1FristWirkt } from "./leitstand/fristenWirken.js";   // Z1 HF2 Q1 ② (zwilling:q1_konzept_1213) — import en bas
+import { stundenEinmalAn } from "./leitstand/stundenEinmalSchalter.js"; import { q1FristWirkt } from "./leitstand/fristenWirken.js";   // Z1 HF2 Q1 ② (zwilling:q1_konzept_1213) — import en bas

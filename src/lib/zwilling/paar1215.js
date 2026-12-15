@@ -252,6 +252,26 @@ export function unterkunftNaechte({ zeile, entscheidungen, baustelle, naechte, b
 //  → [{ name, menge, artikelId?, zeilen }] : une entrée par article (ou par nom inconnu), quantités additionnées ;
 //  une quantité non dite rend la somme non dite.
 // ------------------------------------------------------------
+// Le motif de la ligne Material (sous la clé) : la VRAIE cause. Le stock utilisable ne suffit pas → « 4 gebraucht, 2 frei —
+// 2 fehlen (je Nacht) » ; il suffirait, mais des sorties ailleurs le prennent → le motif « gebunden » d'aujourd'hui.
+const deZahl = (n) => String(Math.round(Number(n) * 100) / 100).replace(".", ",");
+export function materialGrund1215(positionen, gebundenText) {
+  const teile = [];
+  let bindung = false;
+  const kurz = (positionen || []).filter((p) => p && p.status === "gebunden" && Array.isArray(p.naechte));
+  for (const p of kurz) {
+    const fehlend = p.naechte.filter((n) => n && !n.reicht);
+    const nutzbar = Math.max(0, (Number(p.bestand) || 0) - (Number(p.defekt) || 0));
+    if (!fehlend.length || nutzbar >= p.menge) { bindung = true; continue; }
+    const frei = Math.max(0, Math.min(...fehlend.map((n) => n.frei)));
+    const fehlt = Math.max(...fehlend.map((n) => Math.max(0, p.menge - n.frei)));
+    const satz = `${deZahl(p.menge)} gebraucht, ${deZahl(frei)} frei — ${deZahl(fehlt)} ${fehlt === 1 ? "fehlt" : "fehlen"} (je Nacht)`;
+    teile.push(kurz.length > 1 ? `${p.name}: ${satz}` : satz);
+  }
+  if (bindung) teile.push(gebundenText);
+  return teile.join("; ") || gebundenText;
+}
+
 export function materialGruppieren(gefragt, inventar, normName, mengeZahl) {
   const g = new Map();
   for (const m of gefragt || []) {

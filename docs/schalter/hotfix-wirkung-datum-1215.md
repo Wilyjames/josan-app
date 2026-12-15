@@ -1,0 +1,27 @@
+# hotfix:wirkung_datum_1215 — « wirkt auf » joint par date (AUTO-TERRAIN, 15.12.2026)
+
+**Clé** : `read_from["hotfix:wirkung_datum_1215"] = "an"` — AUS par défaut. Clé client, sans migration.
+
+**Pourquoi.** Revue externe (bus `travail/DOK/REVUE-EXTERNE-LIMITES-JUMEAU-1215.md`, point 5) : `anteileAusHistorie`
+(leitstand/kette.js) rendait, par maillon, des parts SANS lundi ; `wirkungGemessen` (q6/wirkung.js) et les deux taux de
+transmission (`lernen.js#querwirkung`, `modellVoll.js#querWirkung`) alignaient deux maillons par la fin. Une semaine absente
+d'un côté décalait tout. Cas : Bestätigt S1–S5 = 75/90/75/90/75 %, Nachgewiesen S2–S6 = 35/60/35/60/35 % → annoncé r = +1 ;
+vrai sur S2–S5 : r = −1.
+
+## AN
+- Chaque série garde ses lundis (propriété `wochen` non énumérable : la forme `{ [nr]: [part…] }` ne change pas).
+- Deux maillons ne se comparent que sur leurs semaines COMMUNES ; le nombre de semaines est affiché ; sous 4 semaines
+  communes : « zu wenig Verlauf », rien n'est mesuré. Une série sans lundis ne compte pas.
+- Les mots (q6/WirktAuf.jsx, phrase du héros de GliederPremium) : « Hängt zusammen mit (gemessen) … (Gleichlauf r · n
+  gemeinsame Wochen) », « Verknüpft laut Modell (angenommen, nicht gemessen) » ; jamais « wirkt auf ». Ajout : « Ein
+  Zusammenhang, keine Wirkung: ob die Stellschraube wirkt, zeigt nur der Vergleich vorher/nachher. »
+- Le Soll déduit (`sollJeGliederVoll`, `gliederZiele`, `gesamtZiel` : une série par maillon) ne change pas.
+
+## AUS
+L'app d'aujourd'hui au caractère près (aucune date attachée, fonctions d'hier).
+
+## Écrans
+Regler › Glieder (GliederPremium, ReglerF2b, ReglerVoll) : la ligne « wirkt auf » d'une Stellschraube, les taux « +1 … ».
+
+## Bancs
+`src/modules/zwillingRegler/__tests__/wirkung-datum-1215.test.jsx` (le cas de la revue, UTC et Berlin).

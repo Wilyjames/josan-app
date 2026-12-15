@@ -13,7 +13,7 @@ passe `codiert: true` que s'il est ENTIÈREMENT codé, monté sur son écran, et
   Status, Namen, wer/wann geprüft. Logique pure `verhalten/speicherRueckweg.js`, lnState seulement (jamais AU ni paie).
   `codiert` devient vrai (getter sur la clé) : la phrase du Speicher passe de « geplant » à fait.
 - **plan_wirkung_vor_speichern — reste codiert: false.** L'effet du geste est en prod (zwilling:plan_wirkung_1213) mais la
-  cellule s'écrit à 400 ms : « vor dem Speichern » exige de retenir l'écriture du Wochenplan (décision produit).
+  cellule s'écrit à 400 ms : « vor dem Speichern » exige de retenir l'écriture du Wochenplan (décision produit). **Complément 15.12 (AUTO-LN, #202 l.34, GO DOK)** : sous la clé EXISTANTE `concept:impakt_vor_speichern_1214` (voie B, `vorSpeichern/WirkungVorab.jsx`, monté `App.jsx:10948`), l'entrée devient codiert (getter sur cette clé, lue dans `register.js` l.14 sans importer le .jsx), avec la phrase honnête « Wirkung vor dem Speichern beim Hinzufügen einer Person (+ Mitarbeiter); andere Änderungen zeigen ihre Wirkung erst nach dem Speichern ». Clé AUS : codiert faux et la phrase d'hier, au caractère près. Banc : `zwillingRegler/__tests__/vor-speichern-register-1215.test.js`.
 - **dokumentation_leitfaeden — reste codiert: false.** L'app ne tient aucun Leitfaden : rien à rattacher sans inventer.
 
 ## AUS

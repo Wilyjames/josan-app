@@ -121,7 +121,7 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
   };
   const gewListe = Object.entries(gewichte).map(([p, g]) => ({ p, ...g })).filter((g) => g.gewicht > 0).sort((a, b) => b.gewicht - a.gewicht);
   const bedOffen = bed.filter((b) => b.faelle > 0);
-  const bedRuhig = bed.filter((b) => !b.faelle);
+  const bedRuhig = bed.filter((b) => !b.faelle); const kopf = ketteKopfAn(); const gliedAuf = (g) => { const s = soll[g.nr]; return <><GliedDetail g={g} s={s} basis={basis} verl={verlusteJeGlied(g.nr, einsaetze, faelle, gemessen)} darf={darf} P={P} neu={neu} hist={daten && daten.historie ? daten.historie.zeilen : []} faelle={faelle} heute={heute} onGehZu={onGehZu} />{leitstandResteAn() ? <PremiumDrill g={g} daten={daten} faelle={faelle} heute={heute} von={r.fenster ? r.fenster.montag : ""} wahr={!!daten.wahr} jetzt={jetzt} onGehZu={onGehZu} /> : null}{ketteImLeitstandAn() ? <KetteImLeitstand g={g} daten={daten} faelle={faelle} heute={heute} einsaetze={einsaetze} gemessen={gemessen} /> : null}</>; };   /* hotfix:kette_kopf_1215 : le détail d'un maillon ouvert, le même en tête et dans la colonne */
 
   return (
     <Huelle>
@@ -135,7 +135,7 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
         zahl={h.anteil == null ? null : anteil(h.anteil)} zahlText={h.offen > 0 ? tt("nachgewiesen am Ende der Kette") : tt("bis zum Ende der Kette")}
         zahlFuss={`${tt("Stand")} ${tt(frischeText(f))}`} fussTon={f.stufe === "veraltet" ? "gefahr" : null}
         chips={q6An() ? <Zeitregler wert={zeitraum} heute={heute} zu={vorwocheZu(zeitraum, heute)} setzen={(k) => { setZeitraum(k); setOffen(null); }} />   /* Q6 15.6 : le curseur libre */
-          : <Filter label="Zeitraum" wert={zeitraum} setzen={(k) => { setZeitraum(k); setOffen(null); }} optionen={ZEITRAEUME.map((z) => [z.key, z.label])} />} /><WocheNachspielen zeitraum={zeitraum} heute={heute} daten={daten} kette={kette} zu={vorwocheZu(zeitraum, heute)} waehlen={(k) => { setZeitraum(k); setOffen(null); }} />
+          : <Filter label="Zeitraum" wert={zeitraum} setzen={(k) => { setZeitraum(k); setOffen(null); }} optionen={ZEITRAEUME.map((z) => [z.key, z.label])} />} /><WocheNachspielen zeitraum={zeitraum} heute={heute} daten={daten} kette={kette} zu={vorwocheZu(zeitraum, heute)} waehlen={(k) => { setZeitraum(k); setOffen(null); }} />{kopf ? <KetteKopf kette={kette} soll={soll} basis={basis} offen={offen} setOffen={setOffen} detail={gliedAuf} /> : null}
 
       <ul className="zpl-zahlen zls-kacheln" aria-label={tt("Zustand")}>
         {kacheln.map((k) => hfTexteAn() ? <Kennzahl key={k.key} anker={k.key} {...kachelWorte(k)} ton={k.wert == null && hotfixAnzeigeAn() ? null : k.ton === "gefahr" ? "gefahr" : k.ton === "ok" ? "ok" : null} ziel={kachelZiel(k, { kette, aus, bedOffen, onGehZu, oeffnen: setOffen })} /> : <Kennzahl key={k.key} anker={k.key} label={k.titel} ton={k.wert == null && hotfixAnzeigeAn() ? null : k.ton === "gefahr" ? "gefahr" : k.ton === "ok" ? "ok" : null}
@@ -147,8 +147,8 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
       {q6An() ? <ErsatzOptionenKarte ersatz={daten.ersatz} onGehZu={onGehZu} /> : null}{/* Q6 16.3 : trois remplaçants calculés par le serveur — AUS : rien */}
       {q6An() ? <FaktenVorausblickKarte vb={daten.vorausblick} /> : null}{/* Q6 16.6 : la prévision tirée des faits — AUS : rien */}
 
-      <div className="zls-raster">
-        <section className="zpl-karte zls-kette-karte" aria-label={tt("Die sieben Glieder")} data-anker="zwilling.leitstand.kette">
+      <div className="zls-raster"{...(kopf ? { "data-kopf": "" } : {})}>
+        {!kopf ? <section className="zpl-karte zls-kette-karte" aria-label={tt("Die sieben Glieder")} data-anker="zwilling.leitstand.kette">
           <Teil auge="Kette der Stunde" titel={tt("Jede beauftragte Stunde bis in die Bilanz")}
             rechts={<p className="zpl-legende" aria-hidden="true"><span><i className="zpl-b-ist" />{tt("Ist")}</span><span><i className="zpl-l-soll" />{tt("Soll")}</span></p>} />
           <ol className="zls-kette">
@@ -168,12 +168,12 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
                     <span className="zls-zahl"><b>{g.gemessen ? std(g.offen > 0 ? g.ist : g.wirksam) : "—"}</b>
                       <small>{!g.gemessen ? tt("nicht gemessen") : g.geschaetzt ? tt("geschätzt") : s && g.nr > 1 ? `${tt("Soll")} ${anteil(s.wert)}` : basis ? anteil(g.wirksam / basis) : ""}</small></span>
                   </button>
-                  {auf ? <GliedDetail g={g} s={s} basis={basis} verl={verlusteJeGlied(g.nr, einsaetze, faelle, gemessen)} darf={darf} P={P} neu={neu} hist={daten && daten.historie ? daten.historie.zeilen : []} faelle={faelle} heute={heute} onGehZu={onGehZu} /> : null}{auf && leitstandResteAn() ? <PremiumDrill g={g} daten={daten} faelle={faelle} heute={heute} von={r.fenster ? r.fenster.montag : ""} wahr={!!daten.wahr} jetzt={jetzt} onGehZu={onGehZu} /> : null}{auf && ketteImLeitstandAn() ? <KetteImLeitstand g={g} daten={daten} faelle={faelle} heute={heute} einsaetze={einsaetze} gemessen={gemessen} /> : null}
+                  {auf ? gliedAuf(g) : null}
                 </li>
               );
             })}
           </ol>
-        </section>
+        </section> : null}
 
         <section className="zpl-karte zls-aus-karte" aria-label={tt("Ausnahmen")} data-anker="zwilling.leitstand.ausnahmen">
           <Teil auge="Ausnahmen" titel={tt("Was Stunden kostet — und eine Handlung hat")} rechts={aus.length ? <Marke ton="gefahr-leise">{aus.length} {tt("offen")}</Marke> : null} />
@@ -233,4 +233,4 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
   );
 }
 import { RegelSchleife } from "../q1Konzept/RegelSchleife.jsx"; import { ketteResteAn } from "../ketteReste1214/schalter.js"; import KetteResteKarte, { WirkungZeilen } from "../ketteReste1214/KetteResteKarte.jsx";   // Q1 #3 (zwilling:q1_konzept_1213) · AUTO-LN groupe 2 (14.12, concept:leitstand_kette_reste_1214)
-import { leitstandResteAn } from "./resteSchalter.js"; import { PremiumDrill, PremiumSeite } from "../conceptReste/PremiumReste.jsx"; import { ketteImLeitstandAn } from "./ketteImLeitstand.js"; import { KetteImLeitstand } from "./KetteImLeitstand.jsx"; import { hfTexteAn } from "../../../lib/hotfixTexte1214.js"; import { KACHEL_CSS, kachelWorte, kachelZiel } from "../premium/kachelHf1214.jsx";
+import { leitstandResteAn } from "./resteSchalter.js"; import { PremiumDrill, PremiumSeite } from "../conceptReste/PremiumReste.jsx"; import { ketteImLeitstandAn } from "./ketteImLeitstand.js"; import { KetteImLeitstand } from "./KetteImLeitstand.jsx"; import { hfTexteAn } from "../../../lib/hotfixTexte1214.js"; import { KACHEL_CSS, kachelWorte, kachelZiel } from "../premium/kachelHf1214.jsx"; import { ketteKopfAn } from "./ketteKopf.js"; import { KetteKopf } from "./KetteKopf.jsx";
