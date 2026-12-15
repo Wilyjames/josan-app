@@ -405,23 +405,39 @@
 
   // ————————————————————————————————————————————— KarteSektion : la ville du Zwilling sur son réseau ferré
   const MONTAG_KARTE = [
-    { pulse: [[20.5, 18]], sel: "bs.B" },
-    { pulse: [[20.5, 18], [12.5, 11], [18, 25], [21.5, 24], [29, 8.6]], sel: "g3" },
-    { pulse: [[11, 9], [16.5, 5.5]], sel: "zug.z1" },
-    { pulse: [[11, 9]], sel: "abt.einsatzleiter" },
-    { pulse: [[14, 11], [18, 25], [21.5, 24], [29, 8.6], [32.5, 8.6]], sel: null },
-    { pulse: [[12.5, 11], [20.5, 18]], sel: "g3" },
+    { pulse: [[47.5, 10]], sel: "bs.B", licht: ["bs.B"] },
+    { pulse: [[47.5, 10], [17, 8], [28, 8], [37, 22.9], [31, 18.5], [40, 22]], sel: "g3", licht: ["bs.B", "g2", "g3", "g5", "abt.fahrgemeinschaft", "abt.unterkunft"] },
+    { pulse: [[21, 2], [12, 14]], sel: "zug.z1", licht: ["zug.z1", "abt.einsatzleiter", "abt.verwaltung"] },
+    { pulse: [[21, 2], [24, 17]], sel: "abt.einsatzleiter", licht: ["abt.einsatzleiter", "zw.turm", "rk.steuerung"] },
+    { pulse: [[17, 8], [37, 22.9], [31, 18.5], [45, 21], [34, 30]], sel: null, licht: ["g2", "abt.fahrgemeinschaft", "abt.unterkunft", "abt.lnb", "abt.lohn", "org.haende"] },
+    { pulse: [[28, 8], [24, 14]], sel: "g3", licht: ["g3", "rk.vergleich", "bs.B"] },
   ];
-  const SIM_KARTE = { frist: [[11, 9], [12.5, 11]], plan: [[11, 9], [8, 11], [18, 25]], abwesenheit: [[20.5, 18], [11, 9], [32.5, 8.6], [29, 8.6], [18, 25], [21.5, 24]],
-    baustelle: [[3, 8.6], [16.5, 5.5], [21.5, 24], [25, 24]], ketten: [[15, 24], [16.5, 5.5], [25, 24]], regler: [[3, 11], [8, 11], [12.5, 11], [20, 11], [29, 11]], uebung: [] };
+  const SIM_KARTE = {
+    frist: { pulse: [[21, 17], [28, 8]], licht: ["rk.ziel", "g3", "zug.z2"] },
+    plan: { pulse: [[21, 2], [17, 8], [37, 22.9]], licht: ["abt.einsatzleiter", "g2", "abt.fahrgemeinschaft", "org.sim"] },
+    abwesenheit: { pulse: [[47.5, 10], [21, 2], [34, 30], [45, 21], [37, 22.9], [31, 18.5]], licht: ["bs.B", "abt.einsatzleiter", "abt.lohn", "abt.lnb", "abt.fahrgemeinschaft", "abt.unterkunft", "g2", "g3", "zug.z1"] },
+    baustelle: { pulse: [[2, 14], [11, 14], [31, 18.5], [35, 14.5]], licht: ["abt.projektmanager", "abt.verwaltung", "abt.unterkunft", "abt.material", "g1", "zug.z6"] },
+    ketten: { pulse: [[31, 14], [11, 14], [35, 14.5]], licht: ["abt.fuhrpark", "abt.verwaltung", "abt.material", "q.ablaeufe"] },
+    regler: { pulse: [[21, 17], [24, 14], [27, 17], [24, 20]], licht: ["rk.ziel", "rk.vergleich", "rk.steuerung", "rk.hebel", "g2", "g3", "g4", "g5"] },
+    uebung: { pulse: [[24, 17]], licht: ["zw.turm", "org.sim"] },
+  };
   function kartenDetail(id) {
     const K = window.PlanspielKarte;
     if (!id) return null;
+    const oeffnet = (t) => `<p class="kt-oeffnet">Öffnet in der App: <b>${esc(t)}</b></p>`;
+    if (id.startsWith("q.")) { const q = K.QUARTIERE.find((x) => "q." + x.id === id); return `<h3><i class="kt-farbe" style="--c:${q.c}"></i>${esc(q.t)}</h3><p class="zps-muted">Ein Quartier der App. Die Häuser darin sind die Abteilungen, die hier arbeiten.</p>${oeffnet(q.schirm)}${woher("module")}`; }
+    if (id.startsWith("abl.")) { const a = id.slice(4), g = Object.entries(A.rattachement().tabelle).find(([, v]) => v.includes(a)); const m = A.ablaeufe().find((x) => x.id === a);
+      return `<h3>${esc(schoen(a))}</h3><p class="zps-muted">Ablauf · sitzt unter „${esc(g ? g[0] : "—")}“ (Vorschlag, von dir zu bestätigen)${SCHUTZ[a] ? " · " + esc(SCHUTZ[a]) : ""}</p>
+        <div class="zps-pfad">${m.schritte.map((st, i) => `${i ? '<span class="zps-pfeil">→</span>' : ""}<span class="zps-schritt"><b>${st.nr}. ${esc(schoen(st.f))}</b><span>${st.frist == null ? "—" : st.frist} Werktag${st.frist === 1 ? "" : "e"}</span></span>`).join("")}</div>${oeffnet("Abläufe · Mein Zwilling")}${woher("planB.ablauf")}`; }
+    if (id.startsWith("rk.")) { const r = K.RK.find((x) => x.id === id) || { t: "Die Schleife", s: "Ziel → Vergleich → Steuerung → Hebel → Unternehmen → Ist" }; return `<h3>${esc(r.t)}</h3><p class="zps-muted">${esc(r.s)}</p><p>Die Schleife des Zwillings: das Ziel wird mit dem Ist der Kette verglichen, die Steuerung wählt einen Hebel aus dem Katalog, der Hebel wirkt auf das Unternehmen, die Messung bringt das neue Ist zurück.</p>${oeffnet("Regler")}${woher("planA.kreis")}`; }
+    if (id.startsWith("org.")) { const o = K.ORGANE.find((x) => x.id === id); return `<h3>${esc(o.t)} ${o.an ? '<span class="zps-pille" data-ton="ok">verbunden</span>' : '<span class="zps-pille" data-ton="leer">noch nicht verbunden</span>'}</h3><p>${esc(o.s)}</p><p class="zps-klein">${esc(o.ra)}</p>${woher("organe.anschluesse")}`; }
+    if (id === "zw.turm") return `<h3>Der Zwilling</h3><p>Er sieht (Sinne), schaut voraus, schlägt vor, simuliert, handelt mit Stufe und Spur, erinnert sich und spricht. Optimieren kann er nicht — das ist nicht gebaut.</p>
+        <div class="kt-zeile"><span>Letzter Lauf</span><b>nicht gelesen</b></div><div class="kt-zeile"><span>Heute selbst ausgeführt</span><b>${esc(A.korrektur(12).text)}</b></div><div class="kt-zeile"><span>Ein einziger Zustand</span><b>noch nicht fertig</b></div>${oeffnet("Leitstand · Zwilling-Steuerung")}${woher("planA.kreis")}`;
     if (/^g\d$/.test(id)) { const nr = +id.slice(1); return nr === 6 ? `<h3>6. Freigegeben</h3><p class="zps-muted">Lohnbuchhaltung · nur der Fortschritt, nie ein Betrag, kein Link. Diese Woche: nicht gemessen.</p>` : GliedDetail(nr); }
     if (id.startsWith("abt.")) {
       const a = K.ABT.find((x) => "abt." + x.id === id); const b = a.bed ? A.bedingungen().find((x) => x.key === a.bed) : null;
       const ab = b ? (A.rattachement().tabelle[BED_GRUPPE[b.key]] || []) : [];
-      return `<h3><i class="kt-farbe" style="--c:${K.FARBE[a.id]}"></i>${esc(a.t)}</h3>
+      return `<h3><i class="kt-farbe" style="--c:${K.FARBE[a.id]}"></i>${esc(a.t)}</h3>${a.gesperrt ? "" : `<p class="kt-oeffnet">Öffnet in der App: <b>${esc(a.schirm)}</b></p>`}
         <div class="zps-frage"><span>Hält</span><p>${b ? `Bedingung „${esc(b.label)}“` : esc(a.halt)}</p></div>
         ${b ? `<div class="zps-frage"><span>Offen</span><p>${b.key === "system" ? "nicht gemessen" : `${b.offen} ${esc(b.einheit)} · erfunden`}</p></div>` : ""}
         <div class="zps-frage"><span>Einträge im Katalog</span><p>${A.katalog().ladungJeProfil[a.id] || 0}</p></div>
@@ -441,7 +457,9 @@
   function KarteSektion() {
     const K = window.PlanspielKarte;
     const mo = S.modus === "montag" && S.montag > 0 ? MONTAG_KARTE[S.montag - 1] : null;
-    const pulse = mo ? mo.pulse : S.modus === "undwenn" ? SIM_KARTE[S.sim] : [];
+    const sk = S.modus === "undwenn" ? SIM_KARTE[S.sim] : null;
+    const pulse = mo ? mo.pulse : sk ? sk.pulse : [];
+    const licht = mo ? mo.licht : sk ? sk.licht : S.sel ? [S.sel] : [];
     const sel = S.sel || (mo && mo.sel);
     let panel;
     if (S.modus === "undwenn") { const v = sims()[S.sim]; panel = `<span class="zps-plan">Und wenn …?</span><h3>${esc(v.t)}</h3><p class="zps-klein">Simulator: ${esc(v.sim)} · schreibt nichts</p>
@@ -459,14 +477,14 @@
     else { const b = A.glied(A.kette().engpass); panel = `<span class="zps-plan" style="color:var(--tbd-gefahr)">Bremst am stärksten</span><h3>„${esc(b.label)}“ — ${A.zahl(b.verlust)} Std.</h3>
         <p class="zps-muted">Zwischen „Geplant“ und „Bestätigt“ fehlen ${A.zahl(b.verlust)} Std. · ${esc(A.welt().kw)}. Zu prüfen, nicht verloren (Korrektur 13).</p>
         ${b.jeProjekt.map((p) => `<div class="kt-zeile"><span>${esc(p.projekt.replace(" (erfunden)", ""))}</span><b>${A.zahl(p.verlust)} Std.</b></div>`).join("")}
-        <button class="zps-knopf zps-klick" data-modus="undwenn">Und wenn …? durchspielen</button>
+        <button class="zps-knopf zps-klick" data-modus="undwenn">Und wenn …? durchspielen</button><button class="zps-knopf zps-klick" data-art="ghost" data-montag="weiter">Montagmorgen abspielen</button>
         <p class="zps-klein">Tippe auf ein Gebäude, einen Bahnhof oder einen Zug.</p>`; }
     const zeiten = MONTAG.map((m) => m[0]);
     return `<section class="kt" id="schema">
       <div class="kt-karte">
         <div class="kt-buehne">
-          <div class="kt-oben"><div class="kt-seg"><button class="zps-klick" data-karte="netz" aria-pressed="${S.karte !== "abh"}">Netz</button><button class="zps-klick" data-karte="abh" aria-pressed="${S.karte === "abh"}">Abhängigkeiten</button></div></div>
-          <div class="kt-scroll">${K.svg(A, { karte: S.karte, pulse })}</div>
+          <div class="kt-oben"><div class="kt-seg"><button class="zps-klick" data-modus="undwenn" aria-pressed="${S.modus === "undwenn"}">Und wenn …?</button></div><div class="kt-seg"><button class="zps-klick" data-karte="netz" aria-pressed="${S.karte !== "abh"}">Netz</button><button class="zps-klick" data-karte="abh" aria-pressed="${S.karte === "abh"}">Abhängigkeiten</button></div></div>
+          <div class="kt-scroll">${K.svg(A, { karte: S.karte, pulse, licht })}</div>
           <div class="kt-legende"><span><i data-ton="ok"></i>Abgedeckt</span><span><i data-ton="warn"></i>Zu bestätigen</span><span><i data-ton="gefahr"></i>Steht · bremst</span><span><i data-ton="leer"></i>Nicht gemessen</span></div>
           <div class="kt-welt">Übungswelt · erfunden</div>
         </div>
@@ -481,25 +499,17 @@
   }
 
   function PlanspielSchema() {
-    const w = A.welt(), z = A.zaehler();
+    const w = A.welt();
     const seg = (name, wert, label, aktiv) => `<button class="zps-klick" data-${name}="${wert}" aria-pressed="${aktiv}">${label}</button>`;
-    return `<div class="zps ${S.hell.length ? "zps-hell" : ""}">
-      <header class="zps-hero">
-        <div class="zps-kopf"><div class="zps-kopf-l">
-          <span class="zps-marke">Zwilling-Steuerung · Planspiel</span>
-          <h1>Das ganze Unternehmen als eine Schleife</h1>
-          <div class="zps-welt"><span class="zps-pille">${esc(w.name)}</span><span>${esc(w.kw)} · ${esc(w.von)}–${esc(w.bis)} · Stand ${esc(w.stand)} · ${esc(w.basis)}</span></div>
-        </div>
-        <div class="zps-steuer">
-          <div><div class="zps-label">Sicht</div><div class="zps-seg" role="group" aria-label="Sicht">${seg("sicht", "ausnahmen", "Ausnahmen", S.sicht === "ausnahmen")}${seg("sicht", "meinteil", "Mein Teil", S.sicht === "meinteil")}${seg("sicht", "regler", "Regler", S.sicht === "regler")}</div></div>
-          <div><div class="zps-label">Zoom</div><div class="zps-seg" role="group" aria-label="Zoom">${["unternehmen", "projekt", "profil", "schicht"].map((x) => seg("zoom", x, schoen(x), S.zoom === x)).join("")}</div></div>
-        </div></div>
-        ${KopfKacheln()}
-        ${Sichtzeile()}
-      </header>
-      <nav class="zps-nav" aria-label="Abschnitte">${[["schema", "Schema"], ["ablaeufe", "Abläufe"], ["undwenn", "Und wenn?"], ["faehigkeiten", "Fähigkeiten"], ["module", "Module"], ["nicht", "Nicht drin"]].map(([h, t]) => `<a href="#${h}">${t}</a>`).join("")}</nav>
-      ${KarteSektion()}${AblaeufeSicht()}${UndWenn()}${FaehigkeitenOrgane()}${ModuleVerteilung()}${NichtImPlanspiel()}
-      <p class="zps-fuss">Listen aus dem Code: ${z.katalog.ist} Katalog-Einträge · ${z.ablaeufe.ist} Abläufe · ${z.signale.ist} Signale · ${z.profile.ist} Profile · ${z.funktionen.ist} Funktionen · ${z.module.ist} Module · ${z.ketten.ist} Ketten · ${A.zahl(z.schalter.ist)} Schalter <span>(Konzept: ${z.module.konzept} Module / ${A.zahl(z.schalter.konzept)} Schalter)</span>.<br>Zahlen der Kette: gerechnet von stundenKette.js auf der Übungswelt (erfunden). Kein echter Name, kein Lohnbetrag.</p>
+    return `<div class="zps">
+      <header class="zps-kopf"><div class="zps-kopf-l"><span class="zps-marke">Zwilling-Steuerung · Planspiel</span><h1>Der Zwilling, lebendig</h1>
+        <div class="zps-welt"><span class="zps-pille">${esc(w.name)}</span><span>${esc(w.kw)} · Stand ${esc(w.stand)}</span></div></div>
+        <div class="zps-steuer"><div class="zps-seg" role="group" aria-label="Sicht">${seg("sicht", "ausnahmen", "Ausnahmen", S.sicht === "ausnahmen")}${seg("sicht", "meinteil", "Mein Teil", S.sicht === "meinteil")}${seg("sicht", "regler", "Regler", S.sicht === "regler")}</div>
+        <div class="zps-seg" role="group" aria-label="Zoom">${["unternehmen", "projekt", "profil", "schicht"].map((x) => seg("zoom", x, schoen(x), S.zoom === x)).join("")}</div></div></header>
+      ${KopfKacheln()}
+      ${S.sicht === "meinteil" ? `<div class="zps-chips">${Object.keys(A.profile()).map((p) => `<button class="zps-chip zps-klick" data-meinteil="${p}" ${S.profil === p ? 'data-ton="gold"' : ""}>${esc(pname(p))}</button>`).join("")}</div>` : ""}
+      ${KarteSektion()}
+      <p class="zps-fuss">Ein Bild, das lebt: jede Zahl kommt aus dem Zwilling (Übungswelt, erfunden), jedes Element öffnet sein Schirm in der App. Kein Name, kein Lohnbetrag.</p>
     </div>`;
   }
 
@@ -512,7 +522,7 @@
     const b = e.target.closest(".zps-klick"); if (!b) return;
     const d = b.dataset;
     if (d.ablauf && d.geh) { S.ablauf = d.ablauf; zeichne(); document.getElementById(d.geh)?.scrollIntoView({ behavior: "smooth" }); return; }
-    if (d.geh) { document.getElementById(d.geh === "plan-a" ? "schema" : d.geh)?.scrollIntoView({ behavior: "smooth" }); return; }
+    if (d.geh) { (document.getElementById(d.geh) || document.getElementById("schema"))?.scrollIntoView({ behavior: "smooth" }); return; }
     if (d.ebene) S.ebenen[d.ebene] = !S.ebenen[d.ebene];
     if (d.karte) S.karte = d.karte;
     if (d.schritt) { S.modus = "montag"; S.montag = +d.schritt; S.sel = null; zeichne(); return; }

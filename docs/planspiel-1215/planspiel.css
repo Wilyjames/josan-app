@@ -408,3 +408,57 @@
 .kt-mehr{display:flex;flex-direction:column;gap:var(--tbd-s3)}
 .kt-zeile{display:flex;justify-content:space-between;padding:.625rem .875rem;border:1px solid var(--tbd-line);border-radius:.75rem}
 .kt-farbe{display:inline-block;width:.875rem;height:.875rem;border-radius:.25rem;background:var(--c)}
+
+/* — V3 : le Zwilling vivant — quartiers, cœur, signaux — */
+:root{--bz-zwilling:#F3D27A;--bz-projekte:#E2A93B;--bz-planung:#1FB58F;--bz-terrain:#F28C28;--bz-ln:#FF7A59;--bz-geld:#F2C230;--bz-leitung:#E4572E;--bz-konform:#3FA7F5;--bz-ressourcen:#19B8C9;--bz-ablaeufe:#A066F0;--bz-komm:#D94FB0}
+.kt-svg{min-width:56rem}
+.platte{fill:color-mix(in oklab,var(--c) 13%,#1A2029);stroke:color-mix(in oklab,var(--c) 55%,transparent);stroke-width:1.2}
+.quartier{cursor:pointer}.quartier:hover .platte,.quartier.an .platte{fill:color-mix(in oklab,var(--c) 24%,#1A2029);stroke-width:2}
+.kern-platte{fill:color-mix(in oklab,var(--c) 10%,#1E242E);stroke:color-mix(in oklab,var(--c) 70%,transparent);stroke-width:1.6}
+.q-name{font-size:.9375rem;font-weight:800;fill:var(--c);opacity:.95;letter-spacing:.01em;paint-order:stroke;stroke:#12161C;stroke-width:4;pointer-events:none}
+.q-klein{font-size:.75rem}
+.baum ellipse{fill:#0C0F13;opacity:.5}.baum path{fill:#2F6B4E}
+.figur circle,.figur rect{fill:#F4F6F9}.figur.sakra circle,.figur.sakra rect{fill:#F2B632}
+.abt .akz .ft,.abt .akz .fl,.abt .akz .fr{fill:var(--c)}
+.gl-ring .g-schiene{stroke:var(--bz-zwilling);stroke-width:3;filter:drop-shadow(0 0 .3rem color-mix(in oklab,var(--bz-zwilling) 80%,transparent))}
+.gl-ring .g-schotter{stroke:#2C3440;stroke-width:.6875rem}
+.gl-depot .g-schiene{stroke:color-mix(in oklab,var(--bz-ablaeufe) 70%,#9AA4B2);stroke-width:2}
+.gl-depot .g-schotter{stroke-width:.5rem}
+.gl-rueck .g-schiene{stroke:#6F7885;stroke-dasharray:.25rem .5rem;filter:none}
+.wagen{cursor:pointer}.wagen rect{fill:color-mix(in oklab,var(--bz-ablaeufe) 75%,#fff);stroke:#12161C;stroke-width:1}
+.wagen:hover rect{fill:#fff}
+.depot.an .wagen rect{fill:#fff}
+.ist{fill:none;stroke:#3DDC97;stroke-width:1.4;stroke-dasharray:.125rem .5rem;opacity:.65}
+.signal{fill:none;stroke:var(--c);stroke-width:2;stroke-linecap:round;stroke-dasharray:.375rem 2.5rem;opacity:.9}
+@media (prefers-reduced-motion:no-preference){.ist{animation:ktFluss 2.4s linear infinite}.signal{animation:ktSignal 3.2s linear infinite}}
+@keyframes ktSignal{from{stroke-dashoffset:0}to{stroke-dashoffset:-2.875rem}}
+.organ{cursor:pointer}.organ .ft{fill:var(--bz-zwilling)}.organ .fl{fill:color-mix(in oklab,var(--bz-zwilling) 65%,#222932)}.organ .fr{fill:color-mix(in oklab,var(--bz-zwilling) 45%,#1B2027)}
+.organ-nein .ft,.organ-nein .fl,.organ-nein .fr{fill:#3A4250;stroke:#8A93A0;stroke-dasharray:.1875rem .1875rem;stroke-width:1}
+.ra{stroke:var(--bz-zwilling);stroke-width:1.6;opacity:.85}.ra-nein{stroke:#8A93A0;stroke-dasharray:.25rem .25rem;opacity:.8}
+.zustand{fill:none;stroke:var(--bz-zwilling);stroke-width:1.5;stroke-dasharray:.375rem .375rem;opacity:.7}
+.turm-z{cursor:pointer}
+.turm-z .sockel .ft{fill:#3A4250}.turm-z .glas .ft{fill:#FFF1C9}.turm-z .glas .fl{fill:color-mix(in oklab,var(--bz-zwilling) 55%,#2A2F38)}.turm-z .glas .fr{fill:color-mix(in oklab,var(--bz-zwilling) 35%,#20242C)}
+.turm-z .glas .fe{fill:#FFF6DA;opacity:.9}.turm-z .krone .ft{fill:var(--bz-zwilling)}.turm-z .krone .fl,.turm-z .krone .fr{fill:color-mix(in oklab,var(--bz-zwilling) 60%,#1B2027)}
+.turm-z .spitze .ft,.turm-z .spitze .fl,.turm-z .spitze .fr{fill:#FFF6DA}
+.turm-z{filter:drop-shadow(0 0 .75rem color-mix(in oklab,var(--bz-zwilling) 55%,transparent))}
+.rk{cursor:pointer}.rk circle{fill:var(--bz-zwilling);stroke:#12161C;stroke-width:2}.rk text{font-size:.75rem;font-weight:800;fill:#FFF1C9;paint-order:stroke;stroke:#12161C;stroke-width:3}
+.pin-zw{--c:var(--bz-zwilling)}.pin-zw .pin-box{fill:rgba(36,30,14,.92)}
+.pin-neutral .pin-s{fill:#C3CBD6}
+/* Fokus : ce qui est allumé ressort, le reste s'efface */
+.kt-fokus .abt:not(.an),.kt-fokus .baustelle:not(.an),.kt-fokus .gl-neben:not(.an),.kt-fokus .organ:not(.an),.kt-fokus .pin:not(.an),.kt-fokus .zug:not(.an){opacity:.32}
+.kt-fokus .an{opacity:1}
+.abt.an .ft{filter:brightness(1.35)}
+.pin.an .pin-box{stroke-width:2.6;fill:rgba(30,36,46,.97)}
+.gl-neben.an .g-schiene{stroke-width:5}
+.kt-oeffnet{font-size:var(--fs-sm);padding:.625rem .875rem;border-radius:.75rem;background:var(--tbd-bg);border:1px dashed var(--tbd-line)}
+.kt-oben{display:flex;gap:.5rem;flex-wrap:wrap}
+
+/* V3.1 : carte en pleine largeur, panneau dessous */
+.kt{grid-template-columns:minmax(0,1fr)!important}
+.kt-panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(18rem,100%),1fr));gap:var(--tbd-s3) var(--tbd-s5);align-items:start}
+.kt-panel>*{min-width:0}
+.kt-panel .kt-mehr{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(18rem,100%),1fr));gap:var(--tbd-s3) var(--tbd-s5)}
+.kt-panel h3,.kt-panel .zps-plan{grid-column:1/-1}
+.pin-t{font-size:.875rem}.pin-s{font-size:.75rem}
+.pin-neutral .pin-b{fill:var(--c)}
+.pin-warn .pin-b{fill:#F5B84A}.pin-ok .pin-b{fill:#3DDC97}
