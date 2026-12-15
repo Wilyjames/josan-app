@@ -14,7 +14,7 @@ import { heuteIso } from "../../lib/dates.js";
 import { adresseBauen, maAdresseBauen } from "../../lib/navigation/adresse.js";
 import { kontenAusCache, kontenMerken } from "../../lib/kontenCache.js";
 import { ketteBauen } from "./kette.js";
-import { useZwillingQuellen, maAusStamm } from "./quellen.js"; import { maKetteOhneLohnwort } from "./maWortfilter.js"; import { maZwillingSichtbarAn } from "./schalter.js";
+import { useZwillingQuellen, maAusStamm } from "./quellen.js"; import { maKetteOhneLohnwort } from "./maWortfilter.js"; import { maZwillingSichtbarAn } from "./schalter.js"; import { maLaedt, maChip } from "../../lib/hotfixChiffresZwilling1215.js";   // REPRISE 15.12 hotfix:chiffres_zwilling_1215 (Z-07 ; AUS : les pastilles d'hier)
 
 export const ZWMA_CSS = `
 .zwma{color:var(--tinte);min-width:0;max-width:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:12px;overflow-wrap:anywhere}
@@ -117,8 +117,8 @@ export function ZwillingMaDarstellung({ kette: roh, sicht = "ma", titel, satz, o
         {satz ? <p>{tt(satz)}</p> : null}
       </header>
       <ul className="zwma-chips" aria-label={tt("Überblick")}>
-        <li className={`zwma-chip ${z.beiDir ? "zwma-ton-orange" : ""}`}>{z.beiDir} {tt(sicht === "ma" ? "bei dir" : "beim Mitarbeiter")}</li>
-        <li className="zwma-chip">{z.beimBuero} {tt("beim Büro")}</li>
+        <li className={`zwma-chip ${z.beiDir ? "zwma-ton-orange" : ""}`}>{maChip(<>{z.beiDir} {tt(sicht === "ma" ? "bei dir" : "beim Mitarbeiter")}</>, tt(sicht === "ma" ? "bei dir" : "beim Mitarbeiter"), sicht === "ma" && kette !== roh ? maLaedt(roh) : 0)}</li>
+        <li className="zwma-chip">{maChip(<>{z.beimBuero} {tt("beim Büro")}</>, tt("beim Büro"), sicht === "ma" && kette !== roh ? maLaedt(roh) : 0)}</li>
         {z.blockiert ? <li className="zwma-chip zwma-ton-rot">{z.blockiert} {tt("blockiert")}</li> : null}
         {z.nichtLesbar.length ? <li className="zwma-chip zwma-ton-grau">{z.nichtLesbar.length} {tt("nicht lesbar")}</li> : null}
         {sicht === "buero" ? <li className={`zwma-chip ${z.rot ? "zwma-ton-rot" : z.orange ? "zwma-ton-orange" : "zwma-ton-gruen"}`}>{z.rot + z.orange} {tt("Kettenbrüche")}</li> : null}

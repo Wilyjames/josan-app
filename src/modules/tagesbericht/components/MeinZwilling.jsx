@@ -21,7 +21,7 @@ import { ERLEDIGT_LABEL, weitergebenText } from "../ablauf.js";
 import { tagesberichtRepository, istFehler } from "../repository.js";
 import { VORRAT_STANDARD } from "../vorrat.js";
 import { meinZwillingPremiumAn, meinProfilSchritteAn, meinFokusAn } from "../schalter.js"; import MeinZwillingFokus from "./MeinZwillingFokus.jsx";   // M3 hotfix 08.12 : sous zwilling:mein_fokus_1208 (AUS : jamais rendu) — import statique, même paquet
-import MeinZwillingPremium, { MeinZwillingPremiumHinweis } from "./MeinZwillingPremium.jsx";
+import MeinZwillingPremium, { MeinZwillingPremiumHinweis } from "./MeinZwillingPremium.jsx"; import { czAn } from "../../../lib/hotfixChiffresZwilling1215.js";   // REPRISE 15.12 hotfix:chiffres_zwilling_1215 (Z-05 ; AUS : rien de passé)
 import { viaText } from "../meinZwillingTag.js";
 import { schliessenKatalogAn } from "../../zwillingRegler/schliessen.js";   // Z1 (13.12) : zwilling:schliessen_katalog_1213
 import { verteilungAn } from "../../zwillingRegler/stand.js"; import { meineAblaeufeLesen } from "../../zwillingRegler/laden.js"; import { VerteilungKarte, LEITUNG } from "../../zwillingRegler/components/VerteilungRegler.jsx"; import { reglerAn } from "../../zwillingRegler/etape7/stand.js"; import { ReglerKarte } from "../../zwillingRegler/etape7/ReglerSeite.jsx";   // Z1 (13.12) : clé zwilling:katalog_verteilung_1213 (AUS : rien lu, rien rendu)   // M3-DF (08.12)   // hotfix 05.12 : rendu sous ui:mein_zwilling_premium_1205 (AUS : jamais rendu)
@@ -152,7 +152,7 @@ export default function MeinZwilling({ lesen = null, gesten = ablaufGesten, uebe
   if (meinFokusAn()) {   // M3 hotfix 08.12, clé zwilling:mein_fokus_1208 : toute la largeur, ce qui est listé est compté, cartes par Vorgang (AUS : la suite, à l'octet)
     return <MeinZwillingFokus daten={daten} fehlerKnoten={nichtGelesen} heute={heute} titel={titelMz} satz={satzMz} leerText={MZ_LEER} meldung={meldung} laeuft={laeuft}
       melden={melden} quittieren={quittieren} {...(daten && !istFehler(daten) ? { daten: { ...daten, signale: liste(daten.signale).map((g) => ({ ...g, text: signalText(g.typ) })) } } : {})}
-      {...(netzLesen ? { netzLesen } : {})} {...katProps} {...(nurTitel ? { zusatz: <>{katProps.zusatz || null}{nurTitel}</> } : {})} />;
+      {...(netzLesen ? { netzLesen } : {})} {...katProps} {...(nurTitel ? { zusatz: <>{katProps.zusatz || null}{nurTitel}</> } : {})} {...(nurTitel && czAn() ? { nurTitelAnzahl: daten.schritte_nur_titel.length } : {})} />;
   }
   if (premiumUeberallAn()) return <MeinZwillingD1Tor daten={daten} istFehler={istFehler} laden={laden} setLaeuft={setLaeuft} heute={heute} titel={titelMz} satz={satzMz} leerText={MZ_LEER} meldung={meldung} laeuft={laeuft} melden={melden} quittieren={quittieren} signalText={(g) => signalText(g.typ)} zusatz={katProps.zusatz || null} extra={mitTitel} {...(lesbarAn() && netzBlock ? { netzStand: leseStand(netzStand) } : {})} />;   // Z1 D1 : zwilling:premium_ueberall_1213 (hors Fokus, HOTFIX 2) — AUS : la suite, d'hier
   if (meinZwillingPremiumAn()) {   // hotfix 05.12, clé ui:mein_zwilling_premium_1205 : le rendu seul change (mêmes données, mêmes gestes)

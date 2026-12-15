@@ -23,7 +23,7 @@ import { liste, iso, kurz, BADGE, fokusEintraege, fokusZahlen, fokusGruppen } fr
 import { meineNetzSchritte, schrittErledigt, zwillingSchrittEndeAn } from "../zwillingSchrittEnde.js";
 import { breitAttr, breitStil } from "../bueroBreite.jsx";
 import { fokusPremiumAn } from "../schalter.js";   // Z1 HOTFIX 2 (13.12) : clé zwilling:fokus_premium_1213 (AUS : rien ne change)
-import { FokusStufen, FokusRuhe } from "./FokusPremium.jsx";
+import { FokusStufen, FokusRuhe } from "./FokusPremium.jsx"; import { offenWert, ruheTitel, ruheSatz } from "../../../lib/hotfixChiffresZwilling1215.js";   // REPRISE 15.12 hotfix:chiffres_zwilling_1215 (Z-05, Z-06 ; AUS : les valeurs d'hier)
 
 const SCHWERE = ["ueberfaellig", "heute", "woche", "spaeter", "ohne"];
 
@@ -126,7 +126,7 @@ function Fortschritt({ nr, anzahl }) {
  *  laeuft: boolean, melden: Function, quittieren: Function, netzLesen?: Function, netzErledigen?: Function, netzStart?: Array|null }} props */
 export default function MeinZwillingFokus({ daten = null, fehlerKnoten = null, heute = "", titel = "", satz = "", leerText = "", meldung = null,
   laeuft = false, melden = () => {}, quittieren = () => {}, netzLesen = meineNetzSchritte, netzErledigen = schrittErledigt, netzStart = null,
-  katalog = null, zusatz = null, katalogSchliessen = false, premium = undefined, katalogStand = null } = {}) {   // Z1 (13.12) : `katalog` (étapes adressées par le catalogue) et `zusatz` (réglage) — clé AUS : null, l'écran d'hier
+  katalog = null, zusatz = null, katalogSchliessen = false, premium = undefined, katalogStand = null, nurTitelAnzahl = 0 } = {}) {   // Z1 (13.12) : `katalog` (étapes adressées par le catalogue) et `zusatz` (réglage) — clé AUS : null, l'écran d'hier
   const netzAn = Array.isArray(netzStart) || zwillingSchrittEndeAn();
   const premiumAn = premium === undefined ? fokusPremiumAn() : premium === true;   // Z1 HOTFIX 2 : « Was bei dir liegt » premium
   // undefined : pas encore lu ; null : illisible ; sinon la liste
@@ -196,7 +196,7 @@ export default function MeinZwillingFokus({ daten = null, fehlerKnoten = null, h
       </div>
       {d && eintraege.length ? (
         <ul className="tb-mzf-zahlen" aria-label={tt("Überblick")} data-anker="mein-zwilling.zahlen">
-          <li className="tb-mzf-zahl" data-zahl="offen"><strong>{zahlen.offen}</strong><span>{tt("Offen")}</span></li>
+          <li className="tb-mzf-zahl" data-zahl="offen"><strong>{offenWert(zahlen.offen, netz == null || d.schritte_gelesen === false || katalogStand === "laedt" || katalogStand === "fehler")}</strong><span>{tt("Offen")}</span></li>
           <li className="tb-mzf-zahl" data-zahl="ueberfaellig" {...(zahlen.ueberfaellig ? { "data-ton": "gefahr" } : {})}><strong>{zahlen.ueberfaellig}</strong><span>{tt("Überfällig")}</span></li>
           <li className="tb-mzf-zahl" data-zahl="heute" {...(zahlen.heute ? { "data-ton": "warn" } : {})}><strong>{zahlen.heute}</strong><span>{tt("Heute fällig")}</span></li>
           <li className="tb-mzf-zahl" data-zahl="woche"><strong>{zahlen.woche}</strong><span>{tt("Diese Woche")}</span></li>
@@ -304,8 +304,8 @@ export default function MeinZwillingFokus({ daten = null, fehlerKnoten = null, h
       return wurzel(
         <>
           {hinweise}
-          <FokusRuhe anker={ohneFunktion ? "mein-zwilling.leer" : "mein-zwilling.ruhe"} titel={tt(ohneFunktion ? "Heute nichts für dich" : mzRuheTitel(MZF_RUHE_TITEL, gemeinsam))}
-            satz={tt(ohneFunktion ? leerText : mzRuheSatz(MZF_RUHE_SATZ, gemeinsam))} zusatz={quittiert ? <p className="tb-mzf-meta">{quittiert} {tt("Auftrag/Aufträge übernommen")}</p> : null} />
+          <FokusRuhe anker={ohneFunktion ? "mein-zwilling.leer" : "mein-zwilling.ruhe"} titel={tt(ruheTitel(ohneFunktion ? "Heute nichts für dich" : mzRuheTitel(MZF_RUHE_TITEL, gemeinsam), nurTitelAnzahl))}
+            satz={tt(ruheSatz(ohneFunktion ? leerText : mzRuheSatz(MZF_RUHE_SATZ, gemeinsam), nurTitelAnzahl))} zusatz={quittiert ? <p className="tb-mzf-meta">{quittiert} {tt("Auftrag/Aufträge übernommen")}</p> : null} />
           {neben}{vertretungLeer}
         </>,
         { "data-leer": "ja" },
@@ -314,9 +314,9 @@ export default function MeinZwillingFokus({ daten = null, fehlerKnoten = null, h
     return wurzel(
       <>
         {hinweise}
-        <section className="tb-mzf-ruhe" data-anker={ohneFunktion ? "mein-zwilling.leer" : "mein-zwilling.ruhe"} aria-label={tt(ohneFunktion ? "Heute nichts für dich" : mzRuheTitel(MZF_RUHE_TITEL, gemeinsam))}>
+        <section className="tb-mzf-ruhe" data-anker={ohneFunktion ? "mein-zwilling.leer" : "mein-zwilling.ruhe"} aria-label={tt(ruheTitel(ohneFunktion ? "Heute nichts für dich" : mzRuheTitel(MZF_RUHE_TITEL, gemeinsam), nurTitelAnzahl))}>
           <span className="tb-mzf-ruhe-ikon"><StartIcon name="kreishaken" groesse={30} /></span>
-          <div><h3>{tt(ohneFunktion ? "Heute nichts für dich" : mzRuheTitel(MZF_RUHE_TITEL, gemeinsam))}</h3><p>{tt(ohneFunktion ? leerText : mzRuheSatz(MZF_RUHE_SATZ, gemeinsam))}</p>
+          <div><h3>{tt(ruheTitel(ohneFunktion ? "Heute nichts für dich" : mzRuheTitel(MZF_RUHE_TITEL, gemeinsam), nurTitelAnzahl))}</h3><p>{tt(ruheSatz(ohneFunktion ? leerText : mzRuheSatz(MZF_RUHE_SATZ, gemeinsam), nurTitelAnzahl))}</p>
             {quittiert ? <p className="tb-mzf-meta">{quittiert} {tt("Auftrag/Aufträge übernommen")}</p> : null}</div>
         </section>
         {neben}{vertretungLeer}
