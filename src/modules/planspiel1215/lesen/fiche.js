@@ -20,6 +20,16 @@
 //    · dispoAllow    : DISPO_ALLOW de src/lib/roles.js (les écrans que chaque profil ouvre) ; un signal protégé va aux
 //                      profils qui ouvrent son écran cible (zielFuer), limité à nurFuer s'il existe.
 //    · profilNamen   : DROLE_LABEL de src/lib/roles.js.
+//  Pour la fiche d'un profil (audit H1 docs/planspiel-1215/audit/befund-profile.json, contrôlé contre le code) :
+//    · profilRegelkreise : PROFIL_REGELKREISE de src/modules/zwillingRegler/etape4/profilRegelkreis.js (rôle, objectifs Kap. 11).
+//    · hebel             : HEBEL de src/modules/zwillingRegler/leitstand/ziele.js (« Deine Hebel », avec la ligne du catalogue).
+//    · startAnsicht      : DROLE_START de src/lib/roles.js (vue de départ) ; ansichtNamen (facultatif) : { vue → libellé }.
+//    · kompassSchwerpunkt: KOMPASS_SCHWERPUNKT de src/lib/kompass.js (ce qui est en tête de la liste du profil).
+//    · woProfil          : WO_PROFIL de src/modules/tagesbericht/ablaufSicht.js (« Wo? » des pas du profil).
+//    · vertretungVorschlag: VERTRETUNG_VORSCHLAG de src/modules/zwillingRegler/vertretungVorschlag.js (la proposition).
+//    · vertretungGesetzt : (lecture vivante, facultative) { profil → profil remplaçant | null } : la Vertretung RÉGLÉE.
+//    · traeger           : (lecture vivante, facultative) { profil → [noms] } : « Getragen von », montré à la Leitung seule.
+//    · schalterStand     : (facultatif) { clé → true | false } lu en production ; absent → « Stand nicht gelesen ».
 //    · ablaufModelle : les 53 modèles des Abläufe tels que le serveur les tient (forme de
 //                      src/modules/tagesbericht/__tests__/fixtures/ablaeufe-prod-20261207-nach-v1.json :
 //                      { ablaeufe: [{ id, name, schritte: [{ nr, titel, profil?, teile?, funktion_id, frist_werktage }] }] }),
@@ -183,6 +193,56 @@ function bahnhofKreis(Q, n, nicht) {
   return { ziel, gemessen, abstand: gemessen === NICHT_GEMESSEN ? NICHT_GEMESSEN : null, werHandelt: b.halter.map((p) => nameProfil(Q, p) || NICHT_GELESEN).join(", "), schutz: null };
 }
 
+// les écrans propres d'un profil de bureau (code de la prod ; leur clé reste dans « Für die Technik »)
+export const EIGENE_ANSICHTEN = Object.freeze([
+  { name: "Mein Regelkreis", wo: "Lage", schalter: "zwilling:profil_regelkreis_1213", datei: "src/modules/zwillingRegler/etape4/profilRegelkreis.js" },
+  { name: "Mein Zwilling", wo: "Lage", schalter: null, datei: "src/modules/zwillingRegler/premium/GewichtPremium.jsx" },
+  { name: "Mein digitaler Zwilling", wo: "Menü", schalter: "zwilling:mein_zwilling_1205", datei: "src/modules/tagesbericht/components/MeinZwilling.jsx" },
+  { name: "Cockpit · Mein Teil des Netzes", wo: "Mein Tagesbericht", schalter: "netz:cockpit_alle_1204", datei: "src/modules/tagesbericht/cockpitAlle.js", nurLesen: true },
+]);
+export const LEITUNG = Object.freeze(["chefin", "master"]);
+const schalterWort = (Q, k) => (!k ? "in der App" : !Q.schalterStand || typeof Q.schalterStand[k] !== "boolean" ? "Stand nicht gelesen" : Q.schalterStand[k] ? "in der Produktion an" : "in der Produktion aus");
+// un pas de paie ou d'argent : titre seul, « Bleibt bei dir » (AutopilotNurTitel.jsx), jamais caché, jamais de geste
+const schrittKlasse = (s) => (s.klasse === "paie" || s.profil === "lohn" || s.funktion_id === "personal_lohn" ? "Lohn" : s.klasse === "geld" || s.schutz === "geld" ? "Geld" : null);
+function profilEigenes(Q, p, nicht, viewer) {
+  const A = [], rk = Q.profilRegelkreise && Q.profilRegelkreise[p], hb = Q.hebel && Q.hebel[p];
+  if (!Q.profilRegelkreise) nicht.push(`prof.${p}:ziele`);
+  else if (rk) A.push({ titel: "Meine Ziele", wert: `${(rk.ziele || []).length}`, anzahl: (rk.ziele || []).length, eintraege: (rk.ziele || []).map((z) => ({ text: z.text })) });
+  if (!Q.hebel) nicht.push(`prof.${p}:hebel`);
+  else if (hb) A.push({ titel: "Deine Hebel", wert: `${hb.length}`, anzahl: hb.length, eintraege: hb.map((h) => ({ text: h.text, ziel: h.katalog ? `kat:${h.katalog}` : null })) });
+  A.push({ titel: "Deine eigenen Fenster", anzahl: EIGENE_ANSICHTEN.length, eintraege: EIGENE_ANSICHTEN.map((a) => ({ text: a.name, extra: `${a.wo} · ${schalterWort(Q, a.schalter)}${a.nurLesen ? " · nur zum Lesen" : ""}` })) });
+  const ks = Q.kompassSchwerpunkt && Q.kompassSchwerpunkt[p];
+  if (!Q.kompassSchwerpunkt) nicht.push(`prof.${p}:kompass`);
+  else if (ks && ks.length) A.push({ titel: "Oben in deiner Liste (Kompass)", anzahl: ks.length, eintraege: ks.map((r) => ({ text: (Q.signalTexte && Q.signalTexte[r]) || NICHT_GELESEN, ziel: `sig.${r}` })) });
+  // la Vertretung réglée d'abord ; la proposition seulement à côté
+  const vg = Q.vertretungGesetzt, vv = Q.vertretungVorschlag && Q.vertretungVorschlag[p];
+  const gesetzt = !vg ? NICHT_GELESEN : vg[p] ? nameProfil(Q, vg[p]) || NICHT_GELESEN : "keine eingestellt";
+  if (!vg) nicht.push(`prof.${p}:vertretung`);
+  A.push({ titel: "Vertretung", wert: gesetzt, eintraege: [
+    ...(vg && vg[p] ? [{ text: nameProfil(Q, vg[p]) || NICHT_GELESEN, ziel: `prof.${vg[p]}`, extra: "eingestellt" }] : []),
+    ...(vv ? [{ text: nameProfil(Q, vv) || NICHT_GELESEN, ziel: `prof.${vv}`, extra: "Vorschlag der App" }] : []),
+  ], hinweis: "Einstellen kann nur die Geschäftsführung oder der Administrator." });
+  if (LEITUNG.includes(viewer)) {
+    const t = Q.traeger && Q.traeger[p];
+    A.push({ titel: "Getragen von", wert: !Q.traeger ? NICHT_GELESEN : Array.isArray(t) && t.length ? `${t.length}` : "niemand", eintraege: Array.isArray(t) ? t.map((n) => ({ text: String(n) })) : [] });
+  }
+  if (Q.modelle) {
+    const bleibt = [];
+    for (const a of Q.modelle) for (const s of a.schritte || []) if (schrittProfile(s).includes(p) && schrittKlasse(s)) bleibt.push({ text: s.titel, extra: `${a.name} · Schritt ${s.nr} von ${a.schritte.length} · ${schrittKlasse(s)}` });
+    if (bleibt.length) A.push({ titel: "Bleibt bei dir", wert: `${bleibt.length}`, anzahl: bleibt.length, hinweis: "Lohn und Geld laufen nicht automatisch. Bearbeite sie in ihrem Bereich.", eintraege: bleibt });
+  }
+  return A;
+}
+function passiertMitarbeiter() {
+  return [
+    { titel: "In der Mitarbeiter-App", eintraege: ["Heute", "Plan", "Stunden", "Team", "Tank", "Material"].map((t) => ({ text: t })) },
+    { titel: "Mein digitaler Zwilling (Karte auf „Heute“)", hinweis: "„Dein Stand“ für den Tag; „Als Nächstes“ öffnet das passende Fenster. Kein Betrag auf dieser Karte.",
+      eintraege: ["Schicht", "Fahrt", "Unterkunft", "Material", "Dokumente"].map((t) => ({ text: t, extra: "bereit · zu tun · bitte prüfen · dringend · noch nicht bekannt" })) },
+  ];
+}
+function passiertSakra() {
+  return [{ titel: "Eine Rolle, kein Profil", hinweis: "Sakra ist, wer in einer seiner Schichten die Funktion hat, die den Leistungsnachweis trägt. Er benutzt die Mitarbeiter-App.", eintraege: [{ text: "Mitarbeiter-App", ziel: "prof.mitarbeiter" }] }];
+}
 function passiertProfil(Q, p, nicht) {
   const A = [];
   const ps = profilSchritte(Q.modelle, p);
@@ -243,7 +303,7 @@ const PFAD = /\b(?:src|docs|supabase|scripts)\/\S+/;
 // les 4 signaux protégés (src/lib/entscheidungen.js#ZWILLING_GESCHUETZT) — repli si la lecture manque : jamais par le catalogue
 export const GESCHUETZT_STANDARD = Object.freeze(["lohn_ist_abweichung", "monat_nicht_abschliessbar", "lohn_abrechnung_ungesehen", "abwesenheit_offen"]);
 const ABLAUF_MOTOR = { datei: "src/modules/tagesbericht/profilVerteilungV2.json", funktion: "netz_profil_verteilung_lesen (profilVerteilungRepository.lesen)" };
-function elementFiche(Q, id, nicht) {
+function elementFiche(Q, id, nicht, viewer = null) {
   const roh = RELEVE.elemente[id];
   const e = roh && roh.motor && VERBOTEN_DATEI.test(roh.motor.datei || "") ? { ...roh, motor: { ...roh.motor, ...ABLAUF_MOTOR } } : roh;
   if (!e) return null;
@@ -261,9 +321,19 @@ function elementFiche(Q, id, nicht) {
     fakten: fakten.map(([k, v]) => [klar(k, Q), klar(v, Q)]),
     kreis: gn ? bahnhofKreis(Q, +gn[1], nicht) : null,
   };
+  if (m && m[1] === "prof" && nameProfil(Q, m[2])) {
+    const p = m[2], rk = Q.profilRegelkreise && Q.profilRegelkreise[p], st = Q.startAnsicht && Q.startAnsicht[p];
+    was.fakten = sicht([["Rolle", rk ? rk.rolle : null], ["Startet in", st ? (Q.ansichtNamen && Q.ansichtNamen[st]) || "seiner Fachansicht" : null],
+      ["Wo?", Q.woProfil ? Q.woProfil[p] || "kein eigener Ort: „Wo?“ steht beim Schritt" : null], ...was.fakten]);
+    if (st) technik.push(["Startansicht", st]);
+    for (const a of EIGENE_ANSICHTEN) technik.push([`Fenster „${a.name}“`, [a.schalter, a.datei].filter(Boolean).join(" · ")]);
+  }
   let abschnitte = [];
   if (m && m[1] === "abl") abschnitte = passiertAblauf(Q, m[2], nicht);   // un Ablauf de paie reste visible (ses pas en gris), jamais joué
   else if (m && m[1] === "sig") abschnitte = passiertSignal(Q, m[2], nicht);   // un signal de paie : qui le reçoit, jamais un montant
+  else if (id === "prof.mitarbeiter") abschnitte = passiertMitarbeiter();
+  else if (id === "prof.sakra") abschnitte = passiertSakra();
+  else if (m && m[1] === "prof" && nameProfil(Q, m[2])) abschnitte = [...(lohn ? [{ titel: "Sichtbar, nie gespielt", eintraege: [{ text: "Bahnhof 6 · Freigegeben" }, { text: "Selbstständigkeit: immer Stufe 1" }, { text: "Soll, Frist, Vertretung und Träger: stellt die Leitung in der App ein, nie hier" }] }] : []), ...passiertProfil(Q, m[2], nicht), ...profilEigenes(Q, m[2], nicht, viewer)];
   else if (lohn) abschnitte = [{ titel: "Sichtbar, nie gespielt", eintraege: [{ text: "Bahnhof 6 · Freigegeben" }, { text: "Selbstständigkeit: immer Stufe 1" }, { text: "Autopilot: keine Domäne für den Lohn" }] }];
   else if (m && m[1] === "prof") abschnitte = passiertProfil(Q, m[2], nicht);
   else if (gn) abschnitte = [{ titel: "Wer diesen Bahnhof hält", eintraege: BAHNHOF[+gn[1]].halter.map((p) => ({ text: nameProfil(Q, p) || NICHT_GELESEN, ziel: `prof.${p}`, extra: "hält ihn" })) }];
@@ -275,11 +345,11 @@ function elementFiche(Q, id, nicht) {
     reiter: {
       was,
       passiert: { abschnitte, verbunden, hinweis: abschnitte.length || verbunden.length ? null : "Für dieses Element ist nichts weiter hinterlegt." },
-      einstellen: lohn ? { schluessel: null, grund: "Hier wird nichts eingestellt: Lohn bleibt außen." } : { schluessel: { ort, element: id }, grund: e.ort ? null : "Eingestellt wird am Ort im Bild." },
+      einstellen: lohn ? { schluessel: null, grund: id === "prof.lohn" ? "Soll, Frist, Vertretung und Träger stellt die Leitung in der App ein, nie hier: Lohn bleibt außen." : "Hier wird nichts eingestellt: Lohn bleibt außen." } : { schluessel: { ort, element: id }, grund: e.ort ? null : "Eingestellt wird am Ort im Bild." },
       wasWaere: lohn ? { schluessel: null, grund: "Lohn wird nie durchgespielt." } : { schluessel: { ort, element: id }, grund: null },
     },
     technik,
-    quellen: ["fiche.gen.json", ...(m || gn ? ["profilNamen"] : []), ...(m && m[1] === "prof" ? ["ablaufModelle", "katalog", "signalTexte"] : []), ...(m && m[1] === "abl" ? ["ablaufModelle"] : []), ...(m && m[1] === "sig" ? ["signalTexte", "katalog", "geschuetzt", "dispoAllow"] : []), ...(gn ? ["soll", "kette"] : [])],
+    quellen: ["fiche.gen.json", ...(m || gn ? ["profilNamen"] : []), ...(m && m[1] === "prof" ? ["ablaufModelle", "katalog", "signalTexte", "profilRegelkreise", "hebel", "startAnsicht", "kompassSchwerpunkt", "woProfil", "vertretungVorschlag", "vertretungGesetzt", "traeger", "schalterStand"] : []), ...(m && m[1] === "abl" ? ["ablaufModelle"] : []), ...(m && m[1] === "sig" ? ["signalTexte", "katalog", "geschuetzt", "dispoAllow"] : []), ...(gn ? ["soll", "kette"] : [])],
   };
 }
 
@@ -301,10 +371,10 @@ export function lesenFiche(quellen, { profil = null, heute = null, element = nul
     if (z) eintraege = [zeileFiche(Q, z)];
     else nicht.push(`kat:${zeileId}`);
   } else if (element) {
-    const f = elementFiche(Q, element, nicht);
+    const f = elementFiche(Q, element, nicht, profil);
     if (f) eintraege = [f]; else nicht.push(String(element));
   } else {
-    eintraege = ELEMENT_IDS.map((id) => elementFiche(Q, id, nicht)).filter(Boolean);
+    eintraege = ELEMENT_IDS.map((id) => elementFiche(Q, id, nicht, profil)).filter(Boolean);
     if (Q.katalog) eintraege = eintraege.concat(Q.katalog.map((z) => zeileFiche(Q, z)));
   }
   if (profil) eintraege = eintraege.map((f) => ({ ...f, du: f.id === `prof.${profil}` }));

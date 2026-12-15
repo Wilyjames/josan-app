@@ -11,7 +11,12 @@ import MAQ from "./fixtures/maquette-v23-fiche.json";
 import RELEVE from "../fiche.gen.json";
 import * as E from "../../../../lib/entscheidungen.js";
 import { REGEL_ANKER } from "../../../zwillingRegler/anker.js";
-import { DROLE_LABEL, DISPO_ALLOW } from "../../../../lib/roles.js";
+import { DROLE_LABEL, DISPO_ALLOW, DROLE_START } from "../../../../lib/roles.js";
+import { PROFIL_REGELKREISE } from "../../../zwillingRegler/etape4/profilRegelkreis.js";
+import { HEBEL } from "../../../zwillingRegler/leitstand/ziele.js";
+import { KOMPASS_SCHWERPUNKT } from "../../../../lib/kompass.js";
+import { WO_PROFIL } from "../../../tagesbericht/ablaufSicht.js";
+import { VERTRETUNG_VORSCHLAG } from "../../../zwillingRegler/vertretungVorschlag.js";
 import { lesenFiche, ELEMENT_IDS, CODE, BAHNHOF, NICHT_GEMESSEN, NICHT_GELESEN, profilSchritte, zeilenAn, kanalVon, klar, GESCHUETZT_STANDARD } from "../fiche.js";
 
 const WURZEL = path.resolve(__dirname, "../../../../..");
@@ -20,7 +25,8 @@ const SIGNAL_REGELN = [];
 for (const v of Object.values(E)) if (Array.isArray(v) && v[0] && v[0].regel && v[0].text) SIGNAL_REGELN.push(...v);
 const SIGNAL_TEXTE = Object.fromEntries(SIGNAL_REGELN.map((r) => [r.regel, r.text]));
 
-const QUELLEN = { katalog: KATALOG, signalRegeln: SIGNAL_REGELN, geschuetzt: E.ZWILLING_GESCHUETZT, dispoAllow: DISPO_ALLOW, profilNamen: PROFIL_NAMEN, ablaufModelle: MODELLE, soll: { soll: [{ ziel: "gesamt", wert: 0.94, einheit: "anteil" }, { ziel: "glied:5", wert: 0.9, einheit: "anteil" }, { ziel: "glied:6", wert: 0.99, einheit: "anteil" }] } };
+const QUELLEN = { katalog: KATALOG, signalRegeln: SIGNAL_REGELN, geschuetzt: E.ZWILLING_GESCHUETZT, dispoAllow: DISPO_ALLOW, profilNamen: PROFIL_NAMEN,
+  profilRegelkreise: PROFIL_REGELKREISE, hebel: HEBEL, startAnsicht: DROLE_START, kompassSchwerpunkt: KOMPASS_SCHWERPUNKT, woProfil: WO_PROFIL, vertretungVorschlag: VERTRETUNG_VORSCHLAG, ablaufModelle: MODELLE, soll: { soll: [{ ziel: "gesamt", wert: 0.94, einheit: "anteil" }, { ziel: "glied:5", wert: 0.9, einheit: "anteil" }, { ziel: "glied:6", wert: 0.99, einheit: "anteil" }] } };
 const ALLE = lesenFiche(QUELLEN, { profil: "einsatzleiter", heute: "2026-12-15" });
 const NACH = new Map(ALLE.eintraege.map((f) => [f.id, f]));
 
@@ -123,6 +129,55 @@ describe("O7 · paie", () => {
     expect(abl.reiter.einstellen.schluessel.ort).toBe(RELEVE.elemente["abl.nachtrag"].heim);
     const z = KATALOG.find((r) => r.art === "aktion" && r.d === "planung");
     expect(NACH.get(`kat:${z.id}`).reiter.einstellen.schluessel).toEqual({ ort: "org.haende", zeile: z.id, bereich: "planung", art: "aktion" });
+  });
+});
+
+const abschnitt = (f, titel) => f.reiter.passiert.abschnitte.find((a) => a.titel === titel);
+describe("O7 · fiche du profil (audit H1 befund-profile.json, contre le code)", () => {
+  const BUERO = Object.keys(DROLE_LABEL);
+  it("rôle, objectifs, Hebel, vue de départ, « Wo? », Kompass : la source de la prod", () => {
+    for (const p of BUERO) {
+      const f = NACH.get(`prof.${p}`), fakt = Object.fromEntries(f.reiter.was.fakten);
+      expect(fakt.Rolle, p).toBe(PROFIL_REGELKREISE[p].rolle);
+      expect(abschnitt(f, "Meine Ziele").eintraege.map((x) => x.text), p).toEqual(PROFIL_REGELKREISE[p].ziele.map((z) => z.text));
+      if (HEBEL[p]) expect(abschnitt(f, "Deine Hebel").eintraege.map((x) => x.text), p).toEqual(HEBEL[p].map((h) => h.text));
+      expect(f.technik.find(([k]) => k === "Startansicht")[1], p).toBe(DROLE_START[p]);
+      expect(fakt["Wo?"], p).toBe(WO_PROFIL[p] || "kein eigener Ort: „Wo?“ steht beim Schritt");
+      if (KOMPASS_SCHWERPUNKT[p]) expect(abschnitt(f, "Oben in deiner Liste (Kompass)").anzahl, p).toBe(KOMPASS_SCHWERPUNKT[p].length);
+      expect(abschnitt(f, "Deine eigenen Fenster").eintraege.map((x) => x.text), p).toEqual(["Mein Regelkreis", "Mein Zwilling", "Mein digitaler Zwilling", "Cockpit · Mein Teil des Netzes"]);
+    }
+    expect(PROFIL_REGELKREISE.projektmanager.rolle).toMatch(/Soll/);
+    const ziele = BUERO.reduce((n, p) => n + PROFIL_REGELKREISE[p].ziele.length, 0);
+    expect(ziele).toBe(44);
+  });
+  it("écrans propres : état des clés lu, sinon « Stand nicht gelesen »", () => {
+    expect(abschnitt(NACH.get("prof.qm"), "Deine eigenen Fenster").eintraege[0].extra).toMatch(/Stand nicht gelesen/);
+    const f = lesenFiche({ ...QUELLEN, schalterStand: { "zwilling:profil_regelkreis_1213": true } }, { element: "prof.qm" }).eintraege[0];
+    expect(abschnitt(f, "Deine eigenen Fenster").eintraege[0].extra).toBe("Lage · in der Produktion an");
+  });
+  it("Vertretung : la réglée d'abord, la proposition à côté ; « Getragen von » pour la Leitung seule", () => {
+    expect(abschnitt(NACH.get("prof.qm"), "Vertretung").wert).toBe(NICHT_GELESEN);
+    const q = { ...QUELLEN, vertretungGesetzt: { qm: "verwaltung", lnb: null }, traeger: { qm: ["Konto A"] } };
+    const f = lesenFiche(q, { element: "prof.qm", profil: "chefin" }).eintraege[0], v = abschnitt(f, "Vertretung");
+    expect(v.wert).toBe("Verwaltung");
+    expect(v.eintraege[0]).toMatchObject({ ziel: "prof.verwaltung", extra: "eingestellt" });
+    expect(v.eintraege[1].extra).toBe("Vorschlag der App");
+    expect(abschnitt(f, "Getragen von").eintraege).toEqual([{ text: "Konto A" }]);
+    expect(abschnitt(lesenFiche(q, { element: "prof.lnb" }).eintraege[0], "Vertretung").wert).toBe("keine eingestellt");
+    expect(abschnitt(lesenFiche(q, { element: "prof.qm", profil: "qm" }).eintraege[0], "Getragen von")).toBeUndefined();
+  });
+  it("pas Lohn et Geld : titre seul, « Bleibt bei dir », jamais cachés, sans Frist", () => {
+    const b = abschnitt(NACH.get("prof.lohn"), "Bleibt bei dir");
+    expect(b.anzahl).toBeGreaterThan(0);
+    for (const x of b.eintraege) { expect(x.extra).toMatch(/Schritt \d+ von \d+ · (Lohn|Geld)$/); expect(x.extra).not.toMatch(/Frist/); }
+  });
+  it("Lohn : réglages « in der App », jamais ici ; Mitarbeiter et Sakra", () => {
+    const l = NACH.get("prof.lohn");
+    expect(l.reiter.einstellen.schluessel).toBeNull();
+    expect(l.reiter.einstellen.grund).toMatch(/in der App/);
+    expect(abschnitt(l, "Sichtbar, nie gespielt")).toBeTruthy();
+    expect(abschnitt(NACH.get("prof.mitarbeiter"), "Mein digitaler Zwilling (Karte auf „Heute“)").eintraege.map((x) => x.text)).toEqual(["Schicht", "Fahrt", "Unterkunft", "Material", "Dokumente"]);
+    expect(abschnitt(NACH.get("prof.sakra"), "Eine Rolle, kein Profil")).toBeTruthy();
   });
 });
 
