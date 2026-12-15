@@ -8,7 +8,7 @@
 //                                     si l'historique suffit ; sinon « zu wenig Verlauf » et RIEN de fragile n'est montré.
 //  Règle : une source non lue est dite « nicht gemessen », jamais lue comme zéro.
 // ============================================================
-import { reiheMessen, MINDEST_PUNKTE } from "../../../lib/assistent/anomalien.js";
+import { reiheMessen, MINDEST_PUNKTE } from "../../../lib/assistent/anomalien.js"; import { hfAbdeckungAn, wocheSicherZaehlen } from "../../../lib/hotfixAbdeckung1214.js";
 
 export const NICHT_GEMESSEN = "nicht_gemessen";
 export const ZU_WENIG_VERLAUF = "zu_wenig_verlauf";
@@ -23,7 +23,7 @@ export function abdeckung4Wochen(bedarf, wochen = 4) {
     const w = m.get(k);
     w.bedarf += Number(z.bedarf) || 0; w.kapazitaet += Number(z.kapazitaet) || 0; w.defizit += Number(z.defizit) || 0;
     if ((Number(z.defizit) || 0) > 0) w.funktionen.push({ funktion: z.funktionKurz || z.funktion, defizit: Number(z.defizit) });
-    w.unsicher += Array.isArray(z.unsicher) ? z.unsicher.length : Number(z.unsicher) || 0;
+    w.unsicher += Array.isArray(z.unsicher) ? z.unsicher.length : Number(z.unsicher) || 0; if (hfAbdeckungAn()) wocheSicherZaehlen(w, z);   // hotfix:abdeckung_1214 : le déficit SÛR, et les motifs
   }
   const liste = [...m.entries()].sort(([a], [b]) => (a < b ? -1 : 1)).slice(0, wochen).map(([, w]) => ({ ...w,
     funktionen: w.funktionen.sort((a, b) => b.defizit - a.defizit), ton: w.defizit > 0 ? "gefahr" : w.unsicher > 0 ? "warn" : "ok" }));

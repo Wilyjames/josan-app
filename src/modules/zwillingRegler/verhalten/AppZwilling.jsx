@@ -5,7 +5,7 @@
 //  Règles : appZwilling.js (plan, antr, bilanz), geldZwilling.js (finanzen), leitungZwilling.js (cockpit).
 //  Lectures : SEULEMENT les hooks existants des modules (même clé de cache que leurs écrans) ; aucune écriture.
 // ============================================================
-import { useMemo } from "react";
+import { useMemo, useSyncExternalStore } from "react";
 import { faul } from "../../../components/FaulerBildschirm.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { dayDate, isoDay, heuteIso } from "../../../lib/dates.js";
@@ -22,7 +22,7 @@ import { useBilanzWochen } from "../../smart/hooks.js";
 import { useSonstigeAntraege } from "../../antraege/hooks.js";
 import { antraegeFuer } from "../../antraege/logic.js";
 import { maPlanbar, funktionenWirksam } from "../../verwaltung/logic.js";
-import { abdeckung4Wochen, kwVon } from "../etape6/vorausblick.js";
+import { abdeckung4Wochen, kwVon } from "../etape6/vorausblick.js"; import { hfAbdeckungAn } from "../../../lib/hotfixAbdeckung1214.js"; import { medizinAbonnieren, medizinStand } from "../../verwaltung/medizinUrteil.js"; const keinAbo = () => () => {}; const nullTakt = () => 0;
 import { wochenMessen } from "../stundenKette.js";
 import { modulVerhaltenAn } from "./schalter.js";
 import { abdeckungBefund, antrBefund, verhindertBefund, ausfallZellen, ausfallBefund } from "./appZwilling.js";
@@ -46,12 +46,12 @@ const FinanzenWirtschaft = faul(() => import("./FinanzenWirtschaft.jsx"), { stil
 // ------------------------------------------------------------------------------------------------
 //  plan — « Abdeckung der nächsten Wochen »
 // ------------------------------------------------------------------------------------------------
-function PlanInnen({ weeks, sd, verf, antraege, qualis, vw, waehlen, abdeckung }) {
-  const quelle = useMemo(() => (abdeckung !== undefined ? null : () => abdeckung4Wochen(bedarfsprognose({
+function PlanInnen({ weeks, sd, verf, antraege, qualis, vw, waehlen, abdeckung }) { const hfAb = hfAbdeckungAn(); const medTakt = useSyncExternalStore(hfAb ? medizinAbonnieren : keinAbo, hfAb ? medizinStand : nullTakt, hfAb ? medizinStand : nullTakt); const vwOk = !hfAb || !(vw && (vw.laedt || vw.lesefehler));   // hotfix:abdeckung_1214 : la réponse du serveur médical refait la prévision ; un dossier non lu n'est pas « lu et vide »
+  const quelle = useMemo(() => (void medTakt, abdeckung !== undefined ? null : () => abdeckung4Wochen(bedarfsprognose({
     weeks: Array.isArray(weeks) ? weeks : null, sd: sd || null, verf: verf || null, antraege: Array.isArray(antraege) ? antraege : null,
-    schulungen: vw && Array.isArray(vw.schulungen) ? vw.schulungen : null, maDokumente: vw && Array.isArray(vw.maDokumente) ? vw.maDokumente : null,
-    dokumentTypen: vw && Array.isArray(vw.dokumentTypen) ? vw.dokumentTypen : null, qualis: Array.isArray(qualis) ? qualis : null, projekte: null, jetzt: new Date(),
-  }))), [abdeckung, weeks, sd, verf, antraege, qualis, vw]);
+    schulungen: vwOk && vw && Array.isArray(vw.schulungen) ? vw.schulungen : null, maDokumente: vwOk && vw && Array.isArray(vw.maDokumente) ? vw.maDokumente : null,
+    dokumentTypen: vwOk && vw && Array.isArray(vw.dokumentTypen) ? vw.dokumentTypen : null, qualis: Array.isArray(qualis) ? qualis : null, projekte: null, jetzt: new Date(),
+  }))), [abdeckung, weeks, sd, verf, antraege, qualis, vw, medTakt, vwOk]);
   const spaeter = useNachDemZeichnen(quelle);   // après le premier dessin du Wochenplan (R3.4 : la prévision ne retarde pas la grille)
   const wert = abdeckung !== undefined ? abdeckung : spaeter;
   const daten = useMemo(() => ({
