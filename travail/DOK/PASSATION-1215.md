@@ -28,7 +28,7 @@ Le dossier complet est `travail/DOK/REPRISE-COORDINATION-1215.md` (règles, éta
    - Les bancs de DOK étaient en cours en UTC (pas finis). REFAIS-LES en UTC et en Berlin, en parallèle (deux processus) : `travail/DOK/outils/poses-1215/bancs-mp.sh` (adapter le chemin du worktree).
    - Pose : `travail/DOK/outils/poses-1215/pose-mp.sh`, déjà écrit. Il fait staging → prod → clé. La carte avant est la dernière `carte-prod-zpkey*plus5.json`.
    - Captures AUTO-PLAN déjà relues OK : Woche AN, Machbarkeit AN/AUS, Abdeckung 390 sombre.
-2. **Lenteur ①** : migration AUTO `20261214121000_netz_schutz_einmal` (sha d10fb1ae18, branche z1/autopilot-1214 @afece10dad).
+2. **Lenteur ①** — ⚠ NE PAS POSER EN L'ÉTAT (AUTO, 02:20Z) : g6-inverse-gardes-1204 est rouge en UTC et en Berlin à cause de ①. Le noyau renommé schutz_urteil_kern_1214 reste après la chaîne d'inverses. À corriger d'abord chez AUTO (voir travail/AUTO/PASSATION-1215.md, branche z1/autopilot-1214 @222fdc730b). ② = 826c183dc5 « EN COURS — non livré ». Migration AUTO `20261214121000_netz_schutz_einmal` (sha d10fb1ae18, branche z1/autopilot-1214 @afece10dad).
    - Garde md5 06f428a26ac959fa6271d967346ac7b2 ; inverse dans supabase/rollback/.
    - Bancs : les 31 fichiers qui citent netz_motor_schutz, plus wortliste-schnell (`bancs-nse.sh`). AUTO dit 64/64 ; chez DOK c'était en cours.
    - Pose : `bash travail/DOK/outils/mig.sh staging supabase/migrations/20261214121000_netz_schutz_einmal.sql nse`, puis `production`.
