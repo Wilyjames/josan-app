@@ -1,0 +1,444 @@
+Quelle fehlt
+Mitteilungen — die Daten konnten nicht gelesen werden. Angezeigtes kann unvollständig sein.
+JOSAN
+COCKPIT
+Suchen …
+Ctrl K
+Tutorial
+Cockpit
+1
+Koordination
+Digitaler Zwilling
+Mein digitaler Zwilling
+Zwilling-Steuerung
+Mein Tagesbericht
+Disposition
+Kraftstoff
+Kommunikation
+8
+Lohn & Gehalt
+1
+Projekte
+Projektierung
+Leistungsnachweise
+3
+Controlling
+Qualitätsmanagement
+Personal
+Material
+Fuhrpark
+Unterkunft
+Fahrgemeinschaften
+Protokoll & Archiv
+Verwaltung & System
+4
+Mein Konto
+☑
+Nach Nutzung ordnen
+nicht gemessen
+MITARBEITER-ANSICHT
+›
+AB
+Arvid Brachfeld
+ES
+Enno Sandmark
+JF
+Joris Fernbach
+LT
+Linus Tannreich
+SM
+Sverre Morgental
+100 %
+Standard
+▾
+Abmelden
+Zwilling-Steuerung
+Ein Ziel, alle Stellschrauben — vorher auf den letzten vier Wochen durchgespielt.
+Ziele
+Glieder
+Fristen
+Szenarien
+Vergleich
+Selbstständigkeit
+Übersicht
+Dossier
+Einstellen
+Schwellen
+ÜBERSICHT
+Die ganze Einstellung auf einer Seite.
+Wer jedes Profil trägt, wer es vertritt, eigene Fristen, wie viele Katalogzeilen es bekommt und auf welcher Stufe.
+15
+Profile ohne Vertretung
+heute niemand abwesend
+Profile
+15
+15 Konten
+Heute abwesend
+0
+alle da
+Katalogzeilen
+3.116
+verteilt auf die Profile
+Eigene Fristen
+0
+je Profil eingestellt
+PROFILE
+Wer trägt, wer vertritt
+Alle
+15
+Heute abwesend
+0
+Ohne Vertretung
+15
+PROFIL
+GETRAGEN VON
+VERTRETUNG
+FRISTEN
+ZEILEN UND STUFEN
+Administrator
+Ohne Namen
+—
+0
+Stufe 1: 111 · Stufe 2: 106
+217 Zeilen
+Geschäftsführung
+Ohne Namen
+—
+0
+Stufe 1: 252 · Stufe 2: 99
+351 Zeilen
+Teamleiter
+Ohne Namen
+—
+0
+Stufe 1: 139 · Stufe 2: 107
+246 Zeilen
+Einsatzleitung
+Ohne Namen
+—
+0
+Stufe 1: 166 · Stufe 2: 174
+340 Zeilen
+Statistiker
+Ohne Namen
+—
+0
+Stufe 1: 36 · Stufe 2: 62
+98 Zeilen
+Kraftstoff
+Ohne Namen
+—
+0
+Stufe 1: 94 · Stufe 2: 82
+176 Zeilen
+Fuhrpark
+Ohne Namen
+—
+0
+Stufe 1: 69 · Stufe 2: 108
+177 Zeilen
+Verwaltung
+Ohne Namen
+—
+0
+Stufe 1: 80 · Stufe 2: 144
+224 Zeilen
+Lohnbuchhaltung
+Ohne Namen
+—
+0
+Stufe 1: 167 · Stufe 2: 99
+266 Zeilen
+Materialwirtschaft
+Ohne Namen
+—
+0
+Stufe 1: 80 · Stufe 2: 128
+208 Zeilen
+LN-Management
+Ohne Namen
+—
+0
+Stufe 1: 82 · Stufe 2: 105
+187 Zeilen
+Projektmanager
+Ohne Namen
+—
+0
+Stufe 1: 47 · Stufe 2: 99
+146 Zeilen
+Unterkunft
+Ohne Namen
+—
+0
+Stufe 1: 60 · Stufe 2: 98
+158 Zeilen
+Fahrgemeinschaft
+Ohne Namen
+—
+0
+Stufe 1: 50 · Stufe 2: 82
+132 Zeilen
+Qualitätsmanagement
+Ohne Namen
+—
+0
+Stufe 1: 85 · Stufe 2: 105
+190 Zeilen
+Ziele je Profil
+Startwerte Kap. 11, solange nichts festgelegt ist
+Administrator
+Bedingung: System
+Kein Konto ohne Personalakte, keine Dublette
+Quelle: Datencenter
+Soll: kein offener Fall · Startwert Kap. 11
+Keine wiederholten Fehler im Diagnose
+noch nicht messbar
+Soll: kein offener Fall · Startwert Kap. 11
+Jeder Schalter mit Fiche und Rückweg
+noch nicht messbar
+Soll: kein offener Fall · Startwert Kap. 11
+Geschäftsführung
+Regler des Gesamtziels
+Keine Entscheidung länger als 2 Werktage offen (Urlaub, Vorschuss, Sonderfälle)
+Quelle: Abwesenheiten, Entscheidungen, Durchführung
+Soll: kein offener Fall · Startwert Kap. 11
+LV-Hüllen im Takt des Baufortschritts verbraucht
+Quelle: Entscheidungen
+Soll: kein offener Fall · Startwert Kap. 11
+Alle Regelkreise grün oder mit laufender Aktion
+Quelle: Aufgaben
+Soll: kein offener Fall · Startwert Kap. 11
+Teamleiter
+Organisation
+Kein Ablaufschritt verspätet ohne Aktion
+Quelle: Entscheidungen
+Soll: kein offener Fall · Startwert Kap. 11
+Keine Aufgabe länger als 2 Tage blockiert
+Quelle: Aufgaben
+Soll: kein offener Fall · Startwert Kap. 11
+Tages- und Wochenziele abgeschlossen (erreicht / verfehlt)
+noch nicht messbar
+Soll: kein offener Fall · Startwert Kap. 11
+Einsatzleitung
+2. Geplant · 3. Bestätigt · 4. Durchgeführt
+0 unbesetzte Schichten
+Quelle: Einsatzsteuerung, Dokumente
+Soll: kein offener Fall · Startwert Kap. 11
+Plan zwei Tage vor Wochenbeginn bestätigt
+Quelle: Bestätigung
+Soll: kein offener Fall · Startwert Kap. 11
+Jede Abwesenheit am selben Tag qualifiziert
+Quelle: Abwesenheiten
+Soll: kein offener Fall · Startwert Kap. 11
+Keine Schicht ohne Einweisung oder gültigen Nachweis
+Quelle: Einsatzsteuerung, Dokumente
+Soll: kein offener Fall · Startwert Kap. 11
+Totzeit · Schicht → Durchführung festgestellt: nicht gemessen
+Statistiker
+7. Bilanz
+Wirtschaftlichkeit jeder aktiven Baustelle aktuell
+noch nicht messbar
+Soll: kein offener Fall · Startwert Kap. 11
+Jeder Befund mit Ergebnis abgeschlossen
+noch nicht messbar
+Soll: kein offener Fall · Startwert Kap. 11
+Kraftstoff
+Bedingung: Kraftstoff
+Jeder Tankbeleg binnen 48 Std. geprüft
+Quelle: Kraftstoff
+Soll: kein offener Fall · Startwert Kap. 11
+Jeder freigegebene Beleg an Lexoffice gesendet
+Quelle: Kraftstoff
+Soll: kein offener Fall · Startwert Kap. 11
+Keine Anfrage beim Büro blockiert
+Quelle: Entscheidungen
+Soll: kein offener Fall · Startwert Kap. 11
+Fuhrpark
+Bedingung: Fahrzeug und Fahrer
+0 geplante Fahrzeuge mit abgelaufenem TÜV
+Quelle: Fuhrpark · Wartung
+Soll: kein offener Fall · Startwert Kap. 11
+0 geplante Fahrer ohne gültigen Führerschein
+Quelle: Fuhrpark · Führerscheine
+Soll: kein offener Fall · Startwert Kap. 11
+Jeder Schaden und jeder Arbeitsunfall bearbeitet
+noch nicht messbar
+Soll: kein offener Fall · Startwert Kap. 11
+Verwaltung
+Bedingung: Person in Ordnung
+Kein Nachweis läuft vor einer geplanten Schicht ab
+Quelle: Dokumente
+Soll: kein offener Fall · Startwert Kap. 11
+Kein Mitarbeiter „nicht planbar“ wegen unvollständiger Akte
+Quelle: Dokumente
+Soll: kein offener Fall · Startwert Kap. 11
+Stammdaten vollständig für jede geplante Person
+Quelle: Datencenter
+Soll: kein offener Fall · Startwert Kap. 11
+Lohnbuchhaltung
+6. Freigegeben
+Monatsabschluss zum geplanten Datum
+Quelle: Lohn (Monatsstand)
+Soll: kein offener Fall · Startwert Kap. 11
+Keine Ist-Zeit am Wochenende ohne Freigabe
+Quelle: Lohn (Monatsstand)
+Soll: kein offener Fall · Startwert Kap. 11
+Keine fehlende AU nach 3 Tagen
+noch nicht messbar
+Soll: kein offener Fall · Startwert Kap. 11
+Vorschüsse binnen 2 Werktagen entschieden
+noch nicht messbar
+Soll: kein offener Fall · Startwert Kap. 11
+Materialwirtschaft
+Bedingung: Material
+Material vor jeder Schicht bereit
+Quelle: Material
+Soll: kein offener Fall · Startwert Kap. 11
+Rückgaben nach jedem Baustellenende, kein Mietmaterial verspätet
+Quelle: Material · Verfolgung
+Soll: kein offener Fall · Startwert Kap. 11
+LN-Management
+5. Nachgewiesen
+LN der Woche spätestens 3 Werktage danach versendet
+Quelle: Leistungsnachweise
+Soll: kein offener Fall · Startwert Kap. 11
+0 LN ohne Unterschrift oder Dokument
+Quelle: Leistungsnachweise
+Soll: kein offener Fall · Startwert Kap. 11
+Jeder Rücklauf binnen 2 Werktagen geprüft
+Quelle: Leistungsnachweise
+Soll: kein offener Fall · Startwert Kap. 11
+Totzeit · Schicht → Leistungsnachweis eingegangen: nicht gemessen
+Totzeit · Leistungsnachweis → geprüft: nicht gemessen
+Projektmanager
+1. Bestellt · 7. Bilanz
+Verbrauch jeder LV-Hülle ≤ Baufortschritt
+Quelle: Entscheidungen
+Soll: kein offener Fall · Startwert Kap. 11
+Nachtrag vor Erschöpfung einer Hülle eingereicht
+noch nicht messbar
+Soll: kein offener Fall · Startwert Kap. 11
+Keine Stunde außerhalb des LV ohne Nachtrag
+noch nicht messbar
+Soll: kein offener Fall · Startwert Kap. 11
+Unterkunft
+Bedingung: Unterkunft
+Keine entfernte Schicht ohne Entscheidung Unterkunft oder Tankgeld
+Quelle: Unterkunft
+Soll: kein offener Fall · Startwert Kap. 11
+Buchungen nach jeder Planänderung angepasst
+noch nicht messbar
+Soll: kein offener Fall · Startwert Kap. 11
+Keine bezahlte Unterkunft ohne Belegung
+noch nicht messbar
+Soll: kein offener Fall · Startwert Kap. 11
+Fahrgemeinschaft
+Bedingung: Fahrt
+Jede geplante Person mit bestätigter Fahrt, keine Gruppe ohne Fahrer
+Quelle: Fahrgemeinschaft
+Soll: kein offener Fall · Startwert Kap. 11
+Qualitätsmanagement
+Bedingung: Person eingewiesen
+Jede Nichtkonformität binnen 5 Werktagen bewertet
+Quelle: Audit · Abweichungen
+Soll: kein offener Fall · Startwert Kap. 11
+Keine Maßnahme verspätet
+Quelle: Audit · Abweichungen
+Soll: kein offener Fall · Startwert Kap. 11
+Wirksamkeit jeder abgeschlossenen Maßnahme geprüft
+Quelle: Audit · Abweichungen
+Soll: kein offener Fall · Startwert Kap. 11
+Keine Schicht ohne Einweisung
+Quelle: Einsatzsteuerung, Dokumente
+Soll: kein offener Fall · Startwert Kap. 11
+Profil einstellen
+Alles für ein Profil auf dieser Seite: wer es trägt, wer es vertritt, das Soll seiner Ziele und seine Stufen. Gespeichert wird erst mit dem Knopf.
+Administrator
+Geschäftsführung
+Teamleiter
+Einsatzleitung
+Statistiker
+Kraftstoff
+Fuhrpark
+Verwaltung
+Lohnbuchhaltung
+Materialwirtschaft
+LN-Management
+Projektmanager
+Unterkunft
+Fahrgemeinschaft
+Qualitätsmanagement
+Träger
+p-rolle-master@bank.test
+Hauptprofil
+Träger wählen
+Vertretung
+keine
+Vertretung wählen
+Ziele
+Noch kein Ablauf-Modell — sobald ein Ablauf läuft, erscheint hier sein Ziel.
+Das Soll gilt für das Ziel des Ablaufs, nicht nur für dieses Profil.
+Stufen
+217 Zeilen · Stufe 1: 111 · Stufe 2: 106
+Stufen einstellen
+Soll je Regelkreis
+Das Soll jedes Profilziels (Kapitel 11) und jeder Bedingung — auf dieser Seite. Ohne Eingabe gilt der Startwert: kein offener Fall, keine blockierte Stunde.
+Ziele der Profile
+Geschäftsführung
+Teamleiter
+Administrator
+Einsatzleitung
+Lohnbuchhaltung
+Verwaltung
+LN-Management
+Projektmanager
+Kraftstoff
+Fuhrpark
+Materialwirtschaft
+Unterkunft
+Fahrgemeinschaft
+Qualitätsmanagement
+Statistiker
+Keine Entscheidung länger als 2 Werktage offen (Urlaub, Vorschuss, Sonderfälle)
+Soll: kein offener Fall · Startwert Kap. 11
+Speichern
+LV-Hüllen im Takt des Baufortschritts verbraucht
+Soll: kein offener Fall · Startwert Kap. 11
+Speichern
+Alle Regelkreise grün oder mit laufender Aktion
+Soll: kein offener Fall · Startwert Kap. 11
+Speichern
+Bedingungen
+Person in Regel · Verwaltung
+Soll: keine blockierte Stunde · Startwert
+Speichern
+Person eingewiesen · Qualitätsmanagement
+Soll: keine blockierte Stunde · Startwert
+Speichern
+Fahrzeug und Fahrer · Fuhrpark
+Soll: keine blockierte Stunde · Startwert
+Speichern
+Fahrt · Fahrgemeinschaft
+Soll: keine blockierte Stunde · Startwert
+Speichern
+Unterkunft · Unterkunft
+Soll: keine blockierte Stunde · Startwert
+Speichern
+Material · Materialwirtschaft
+Soll: keine blockierte Stunde · Startwert
+Speichern
+Kraftstoff · Kraftstoff
+Soll: kein offener Fall · Startwert
+Speichern
+System · Administrator
+Soll: kein offener Fall · Startwert · noch nicht messbar
+Speichern
+Erweitert: Einstellungen des Netzes
+Erweitert öffnen
+Steuerung, Verbindungen, Höchstlast je Funktion, Kanal und Ruhezeiten, Pause — dieselben Einstellungen wie bisher im Netz-Cockpit, mit derselben Wirkung.
+JOSAN DENKT MIT
+Hier ist nichts zu entscheiden; in deiner Lage wartet etwas.
+4
+Lage öffnen
+⚠ STAGING · TEST

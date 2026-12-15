@@ -40,6 +40,7 @@ export const TEMPO_CSS = `
 ${H} .zpl>[data-anker="zwilling.kette.reste"]{gap:var(--tbd-s4);margin:0;padding:var(--tbd-s5);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-xl);background:var(--tbd-card);box-shadow:var(--tbd-schatten)}
 @container zpl (max-width:32.5rem){${H} .zpl>[data-anker="zwilling.kette.reste"]{padding:var(--tbd-s4)}}
 ${H} .zpl>[data-anker="zwilling.kette.reste"]>h3{font-size:var(--tbd-t-lg);font-weight:750;letter-spacing:-.01em;color:var(--tbd-ink)}
+${T} .zcp-trend>strong{font-size:var(--tbd-t-md);font-weight:700;line-height:1.3}
 ${T} .zcp-tz strong,${T} .zbo li strong{font-size:var(--tbd-t-md);font-weight:700;color:var(--tbd-ink)}
 ${T} .zcp-tz li[data-beobachter] strong{color:var(--tbd-ink)}
 ${T} .zcp-tz>li[data-beobachter]{border-color:var(--tbd-line-weich)}

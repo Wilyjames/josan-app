@@ -20,9 +20,9 @@ export function ZwStatus({ ton = "grau", text }) {
   return <span role="status" data-status={STAND[ton] ? ton : "grau"}><ZpStatus stand={stand}>{t(text)}</ZpStatus></span>;
 }
 
-export function ZwZahl({ wert, label, ton = null, gemessen = true, anker }) {
+export function ZwZahl({ wert, label, ton = null, gemessen = true, anker, ziel = undefined }) {
   const da = gemessen !== false && wert !== null && wert !== undefined && wert !== "";
-  return <ZpZahl label={t(label)} wert={da ? wert : null} ton={da && STAND[ton] ? STAND[ton] : undefined} anker={anker} />;
+  return <ZpZahl label={t(label)} wert={da ? wert : null} ton={da && STAND[ton] ? STAND[ton] : undefined} anker={anker} ziel={ziel} />;
 }
 
 export function ZwKnopf({ label, onClick, haupt = false, anker, disabled = false }) {
