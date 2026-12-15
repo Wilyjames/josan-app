@@ -11,7 +11,7 @@ import { diagnoseBefund } from "./diagnoseZwilling.js";
 import { vorhersageIstBefund, montagVon, tagPlus } from "./vorhersageZwilling.js";
 import ZwillingBefund from "./ZwillingBefund.jsx";
 import { verlaufAkteur } from "../../../lib/akteurKarte.js";
-import { berlinTag } from "../../../lib/dates.js";
+import { berlinTag } from "../../../lib/dates.js"; import { restAn } from "../../../lib/hotfixRest1215.js"; import { jetonKasse, periodeStand, periodeWert } from "../../../lib/hotfixPeriode1215.js";   /* REPRISE 15.12 hotfix:rest_1215 (R28, comme la correction 14) : AUS, rien */
 
 /** Les portes réelles (chargées seulement panneau allumé). */
 export const VORHERSAGE_TUEREN = Object.freeze({
@@ -38,24 +38,24 @@ export const VORHERSAGE_TUEREN = Object.freeze({
 /** Le second panneau : la Vorhersage figée contre l'Ist. `quellen` / `tueren` : scènes et bancs. */
 export function VorhersageIstPanel({ heute = undefined, quellen = null, tueren = VORHERSAGE_TUEREN, onStand = null }) {
   const tag = heute || berlinTag(new Date());
-  const [q, setQ] = useState(quellen);
+  const [q, setQ] = useState(quellen); const rest = restAn(); const [kasse] = useState(jetonKasse);   // hotfix:rest_1215 : le jeton de requête, par jour lu (AUS : jamais tiré)
   const [runde, setRunde] = useState(0);
   const [meldung, setMeldung] = useState("");
   useEffect(() => {
     if (quellen) return undefined;
-    let aus = false;
+    let aus = false; const j = rest ? kasse.ziehen(tag) : null;   // hotfix:rest_1215 : la lecture de CE jour
     Promise.all([tueren.vorhersagenLesen().catch(() => null), tueren.planLesen(tag).catch(() => null)])
-      .then(([vorhersagen, weeks]) => { if (!aus) setQ({ vorhersagen, weeks }); });
+      .then(([vorhersagen, weeks]) => { if (!aus && (!j || kasse.gilt(j, tag))) setQ(j ? periodeStand(j, { vorhersagen, weeks }) : { vorhersagen, weeks }); });   // R28 : une réponse d'un autre jour ou dépassée est ignorée ; AUS : la ligne d'hier
     return () => { aus = true; };
-  }, [quellen, tueren, tag, runde]);
-  const daten = useMemo(() => (q ? {
-    vorhersagen: q.vorhersagen, weeks: q.weeks, heute: tag,
+  }, [quellen, tueren, tag, runde, rest, kasse]); const qa = rest ? periodeWert(q, tag) : q;   // R28 : la valeur d'un autre jour n'est jamais montrée sous celui-ci — pendant la lecture, rien, comme à l'ouverture (AUS : q tel quel)
+  const daten = useMemo(() => (qa ? {
+    vorhersagen: qa.vorhersagen, weeks: qa.weeks, heute: tag,
     festhalten: async (eintraege) => {
       const r = await tueren.festhalten(eintraege);
       setMeldung(r && r.refus ? r.refus.text : "");
       if (!(r && r.refus)) setRunde((n) => n + 1);
     },
-  } : null), [q, tag, tueren]);
+  } : null), [qa, tag, tueren]);
   const stand = useMemo(() => { try { return daten ? vorhersageIstBefund(daten) : null; } catch { return null; } }, [daten]);
   useEffect(() => { if (typeof onStand === "function") onStand(stand); }, [stand, onStand]);
   if (!daten) return null;

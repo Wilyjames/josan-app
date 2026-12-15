@@ -14,7 +14,7 @@
 //  Rien n est bloque : un depassement se voit, il ne refuse rien.
 // ============================================================
 import { useEffect, useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { lesbarAn } from "../../../lib/hotfixLesbar1215.js";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { lesbarAn } from "../../../lib/hotfixLesbar1215.js"; import { restAn, abweichungRahmen, abweichungGrund, alarmKw, NICHT_GEMESSEN } from "../../../lib/hotfixRest1215.js";   /* REPRISE 15.12 hotfix:rest_1215 : l'Abweichung dit sa base, sa KW et son unité ; sans Schätzung complète « nicht gemessen » (AUS : hier) */
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { DAYS_S, dateLabel, revDate, heuteIso } from "../../../lib/dates.js";
@@ -70,7 +70,7 @@ export function Schaetzung({ s }) {
 // La defalque 416 ③ / 419 ④ (Schaetzung - Ausgezahlt), sous son propre libelle
 // (verdict C.rel-cet 20261107T122132Z-C_rel-cet-B_krest-8qwd). Le negatif se voit.
 export function RestSchaetzung({ z }) {
-  if (z.restSchaetzung == null) return <span className="kfv-leer">—</span>;
+  if (z.restSchaetzung == null) return <span className="kfv-leer">{restAn() ? <>{tt(NICHT_GEMESSEN)}<span className="kfv-quelle">{tt(abweichungGrund(z))}</span></> : "—"}</span>;   // hotfix:rest_1215 : pas de Schätzung complète → « nicht gemessen » et pourquoi (AUS : « — »)
   return <b className={"tnum" + (z.restSchaetzung < 0 ? " kfv-neg" : "")}>{euro(z.restSchaetzung)}</b>;
 }
 
@@ -201,7 +201,7 @@ export default function VerbrauchWoche({ lt, weeks = [], mitarbeiter = [], preis
                     <td><RestSchaetzung z={z} /></td>
                     <td><Rest z={z} /></td>
                     <td className="tnum">
-                      {z.abweichungPz == null ? "—" : `${z.abweichungPz > 0 ? "+" : ""}${zahl(z.abweichungPz)} %`}
+                      {z.abweichungPz == null ? (restAn() ? <span className="kfv-leer">{tt(NICHT_GEMESSEN)}<span className="kfv-quelle">{tt(abweichungGrund(z))}</span></span> : "—") : `${z.abweichungPz > 0 ? "+" : ""}${zahl(z.abweichungPz)} %`}{z.abweichungPz != null && restAn() && abweichungRahmen(z, w.tage[0]) ? <span className="kfv-quelle tnum" data-rest="abweichung-basis">{abweichungRahmen(z, w.tage[0])}</span> : null}
                       {z.ueberSchwelle && <span className="kfv-warn" data-anker="kraftstoff.verbrauch-ueber">⚠ {tt("über der Schwelle")}</span>}
                     </td>
                     {FAHRT_MOTIVE.map((m) => <td key={m.id} className="kfv-aus tnum">{z.ausserhalb[m.id] ? euro(z.ausserhalb[m.id]) : ""}</td>)}
@@ -262,7 +262,7 @@ export function VerbrauchAlarm({ lt, weeks = [], mitarbeiter = [], preisEurL = n
   return (
     <div className="kfv-alarm" role="status" data-anker="kraftstoff.verbrauch-alarm">
       ⚠ {alarme.length} {tt("Mitarbeiter über der Wochenschätzung:")}{" "}
-      {alarme.slice(0, 4).map((a) => `${a.name} (+${zahl(a.abweichungPz)} %)`).join(", ")}
+      {alarme.slice(0, 4).map((a) => `${a.name} (+${zahl(a.abweichungPz)} %${restAn() && alarmKw(sortiert, a.weekTag, wochenTage) ? ` · ${alarmKw(sortiert, a.weekTag, wochenTage)}` : ""})`).join(", ")}
       {alarme.length > 4 ? " …" : ""}
       {onOeffnen && <button type="button" className="linkbtn" onClick={onOeffnen}>→ {tt("Verbrauch")}</button>}
     </div>
