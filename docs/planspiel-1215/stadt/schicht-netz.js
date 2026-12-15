@@ -266,7 +266,7 @@
     // Boden des Viertels
     G.add(Z.boden(-1.5, 42.9, 107, 14.6, "#141B24"));
     const fpZeilen = [...N.gruppe.entries()].map(([g, ids]) => { const f = ids.every((x) => LOHN_ABL.has(x)) ? "z-nm" : farbeGruppe(A, g); return `<span style="color:${istHex(f)}">●</span> ${esc(g)} · ${ids.length}`; });
-    add(G, lab(`Josan-Netz<br><span style="font-size:.6em;letter-spacing:.03em;text-transform:none;color:#AEB8C6;font-weight:600">17 Funktionen · ${N.abl.size} Abläufe · ${[...N.abl.values()].reduce((s2, a) => s2 + a.a.schritte.length, 0)} Schritte<br>${N.sig.size} Signale · ${DR.length} Weichen · ${N.start.length} Starter<br><span style="color:#7CC0FF">● ${N.ev.length} Ereignisse (Kap. 13) schweben darüber</span></span>`, -8, 5.6, 48.5, { k: "netz", lod: 1, cls: "gross" }), null);
+    add(G, lab(`Josan-Netz<br><span style="font-size:.6em;letter-spacing:.03em;text-transform:none;color:#AEB8C6;font-weight:600">17 Funktionen · ${N.abl.size} Abläufe · ${[...N.abl.values()].reduce((s2, a) => s2 + a.a.schritte.length, 0)} Schritte<br>${N.sig.size} Signale · ${DR.length} Weichen · ${N.start.length} Starter<br><span style="color:#7CC0FF">● ${N.ev.length} Ereignisse (Kap. 13) schweben darüber</span></span>`, -1.5, 5.6, 48.5, { k: "netz", lod: 1, cls: "gross" }), null);
     add(G, lab(`<b>Linien nach Glied / Bedingung</b><br><span style="font-weight:500;font-size:.86em;line-height:1.35;display:inline-grid;grid-template-columns:auto auto;column-gap:.9em;text-align:left">${fpZeilen.map((z) => `<span>${z}</span>`).join("")}</span><br><span style="font-size:.78em;color:#FFB547">Vorschlag, von der Inhaberin zu bestätigen</span>`, -4.6, 0.3, 55.2, { k: "netz.fahrplan", lod: 3, cls: "t" }), null);
 
     // --- Bahnhöfe (Funktionen) ---
