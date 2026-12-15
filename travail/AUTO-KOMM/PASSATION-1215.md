@@ -49,7 +49,7 @@ Règle : « Alles erledigt » / « Nichts offen » / « Kein offener Schritt » 
 
 ## c. Où je me suis arrêté
 - Fichier : aucun en cours d'édition ; le code est complet dans c42684a020.
-- Hypothèse : le delta final (395 fichiers de bancs) est vert hors rouges de charge connus ; il tournait à la passation (lancé 03:16, deux process UTC ∥ Berlin) ; résultat : voir le commit suivant de ce fichier, sinon à relancer (d.1).
+- Delta final sur l'arbre de c42684a020 (= ce5534b662 + lesbar), deux process UTC ∥ Berlin : **395 fichiers verts, 4943 tests verts, 1 skipped, 0 rouge, en UTC ET en Berlin**. `vite build` vert (9,7 s). Le code est donc LIVRABLE tel quel ; seul le titre du commit dit encore « EN COURS » (posé avant de lire le delta).
 - Commande suivante, telle quelle (depuis le dépôt sur z1/auto-komm-1214) :
 ```
 git worktree add --detach ../lb ce5534b662 && cd ../lb && ln -s ../josan-app/node_modules node_modules && git cherry-pick c42684a020 || (git checkout --theirs src/modules/zwillingRegler/leitstand/fichenIndex.json && node scripts/zwilling-fichen-index.mjs && git add src/modules/zwillingRegler/leitstand/fichenIndex.json && GIT_EDITOR=true git -c user.name=Z1 -c user.email=z1@bus cherry-pick --continue)
@@ -57,8 +57,8 @@ git worktree add --detach ../lb ce5534b662 && cd ../lb && ln -s ../josan-app/nod
   (sur ce5534b662 il n'y a normalement pas de conflit). Puis `node scripts/zwilling-fichen-index.mjs --pruefen`.
 
 ## d. Ce qui reste, dans l'ordre
-1. Relancer le delta UTC ∥ Berlin (e.) sur ../lb, rejouer seuls les rouges (solo.sh), comparer à un worktree de base ; `npx vite build`.
-2. Si vert : amender le titre du commit dans ../lb (« hotfix:lesbar_1215 (part AUTO-KOMM) — … ») → un seul sha sur ce5534b662 ; le porter sur z1/auto-komm-1214 (cherry-pick + fichenIndex comme ci-dessus), push `git push origin z1/auto-komm-1214`.
+1. (FAIT à la passation : delta vert UTC+Berlin, build vert — à refaire seulement si la base bouge.)
+2. Amender le titre du commit dans ../lb (« hotfix:lesbar_1215 (part AUTO-KOMM) — … ») → un seul sha sur ce5534b662 ; le porter sur z1/auto-komm-1214 (cherry-pick + fichenIndex comme ci-dessus), push `git push origin z1/auto-komm-1214`.
 3. Répondre à DOK : sha, liste exacte des 22 fichiers (git show --stat), écrans corrigés et écrans vérifiés OK, rouge 12/20 → vert 20/20 UTC+Berlin, delta, la modification du banc partagé, la détection des Anträge sans lecture en plus.
 4. Rien à poser ni allumer : DOK décide.
 
