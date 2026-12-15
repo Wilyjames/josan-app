@@ -12,14 +12,16 @@
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { FAELLE, md5 } from "./_verteilung-aus-faelle.js";
 import { VERTEILUNG_SCHALTER } from "../zwillingVerteilung.js";
 
 const BASIS = JSON.parse(fs.readFileSync(path.join(process.cwd(), "src/modules/tagesbericht/__tests__/fixtures/zwilling-verteilung-1204-aus.json"), "utf8"));
 const KARTE_RE = /<div style="[^"]*" data-cockpit="verteilung">.*?Vorschlag lesen<\/button><\/div>/;
 
-describe("ZWILLING · Verteilung übernehmen — AUS", () => {
+describe("ZWILLING · Verteilung übernehmen — AUS", () => {   // FUSION (15.12, ordre DOK) : horloge FIGÉE au 04.12.2026 12:00Z — la liste du Motor se trie par âge relatif à « maintenant » ; depuis le 15.12 l'ordre change (rouge sans changement de corps) ; assertions inchangées
+  beforeAll(() => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-12-04T12:00:00Z")); });
+  afterAll(() => { vi.useRealTimers(); });
   it("① AUS : les 4 rendus d'hier à l'octet (md5 de la base ecb654f141), sous toutes les formes d'AUS", () => {
     expect(VERTEILUNG_SCHALTER).toBe("zwilling:verteilung_1204");
     expect(BASIS.basis).toBe("ecb654f141");
