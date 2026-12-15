@@ -71,7 +71,7 @@ function codes(name) {
 }
 
 // ---------------------------------------------------------------- navigateur
-async function seiteOeffnen(browser, { width, height, dunkel }) {
+async function seiteOeffnen(browser, { width, height, dunkel, zweiD }) {
   const ctx = await browser.newContext({ viewport: { width, height }, colorScheme: dunkel ? "dark" : "light", deviceScaleFactor: 1 });
   const page = await ctx.newPage(); page.setDefaultTimeout(180000); const fehler = [];
   page.on("console", (m) => { if (m.type() === "error") fehler.push(m.text()); });
@@ -81,6 +81,7 @@ async function seiteOeffnen(browser, { width, height, dunkel }) {
   await page.goto(`http://localhost:${PORT}/index.html`, { waitUntil: "load" });
   await page.waitForFunction(() => document.querySelector(".zw-kopf") || document.querySelector(".zs-fehler"), null, { timeout: 30000 });
   // V11 : la vue d'ouverture est le dessin 2D ; le banc mesure la ville entière, on y bascule donc d'abord
+  if (zweiD) { await page.waitForFunction(() => window.ZS && document.querySelector(".es-ui"), null, { timeout: 20000 }); return { ctx, page, fehler }; }
   try { await page.waitForFunction(() => window.ZS && window.ZS.ganzeStadt && document.querySelector(".es-ui"), null, { timeout: 20000 }); await page.evaluate(() => window.ZS.ganzeStadt(true)); await page.waitForTimeout(800); } catch (e) { /* pas de vue 2D : rien à basculer */ }
   return { ctx, page, fehler };
 }
@@ -90,6 +91,44 @@ async function ueberlauf(page) {
     const geklippt = (el) => { for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) { const o = getComputedStyle(p).overflowX; if (o !== "visible") return true; } return false; };
     for (const el of document.body.querySelectorAll("*")) { const r = el.getBoundingClientRect(); if (r.width && r.right > vw + 1 && getComputedStyle(el).visibility !== "hidden" && !geklippt(el)) raus.push(`${el.tagName.toLowerCase()}.${String(el.className).slice(0, 40)} → ${Math.round(r.right)}`); }
     return { vw, scroll: document.documentElement.scrollWidth, raus: raus.slice(0, 8), n: raus.length };
+  });
+}
+
+// la vue 2D, par ses boutons seulement : « Alles » (domaines → familles → éléments), le schéma de chaque élément et sa liste « Alle Verbindungen », les Szenarien joués
+async function zweiDSammeln(page) {
+  return page.evaluate(() => {
+    const q = (s, r) => (r || document).querySelector(s), qa = (s, r) => [...(r || document).querySelectorAll(s)];
+    const out = { wo: {}, lohn: [], offen: {}, links: {}, szen: [], familien: 0, bereiche: 0, zu: 0 };
+    q(".es-bw button[data-bw=alles]").click();
+    const nb = qa("#es-al-l button[data-bn]").length; out.bereiche = nb;
+    for (let b = 0; b < nb; b += 1) {
+      qa("#es-al-l button[data-bn]")[b].click(); const nf = qa("#es-al-l button[data-fam2]").length;
+      for (let f = 0; f < nf; f += 1) {
+        qa("#es-al-l button[data-fam2]")[f].click(); out.familien += 1;
+        qa("#es-al-l button[data-lohn]").forEach((x) => { out.lohn.push(x.dataset.lohn); out.wo[x.dataset.lohn] = [b, f]; });
+        const ids = qa("#es-al-l button[data-innen]").map((x) => x.dataset.innen);
+        for (const id of ids) {
+          out.wo[id] = [b, f]; const kn = qa("#es-al-l button[data-innen]").find((x) => x.dataset.innen === id); if (!kn) { out.offen[id] = false; continue; }
+          kn.click(); const bild = q(".e2-innen .e2-i-svg"); out.offen[id] = !!bild && !!q(".e2-innen button[data-k]");
+          const lk = q(".e2-innen button[data-links]");
+          if (lk) { lk.click(); out.links[id] = qa(".e2-liste .e2-l-rolle button").map((x) => x.dataset.innen || x.dataset.lohn).filter(Boolean); const z = q(".e2-liste .e2-i-kopf button"); if (z) z.click(); } else out.links[id] = [];
+          const zu = q(".e2-innen button[data-innen-zu]"); if (zu) zu.click(); if (!q(".e2-innen")) out.zu += 1;
+        }
+        q(".es-zur").click();
+      }
+      q(".es-zur").click();
+    }
+    // recherche : un mot donne des résultats et un résultat s'ouvre
+    { const s = q("#es-al-q"); s.value = "ersatz"; s.dispatchEvent(new Event("input", { bubbles: true })); out.suche = qa("#es-al-l button[data-innen]").length; s.value = ""; s.dispatchEvent(new Event("input", { bubbles: true })); }
+    q(".es-bw button[data-bw=szenario]").click();
+    const ns = qa(".es-liste button[data-szen2]").length;
+    for (let i = 0; i < ns; i += 1) {
+      const kn = qa(".es-liste button[data-szen2]")[i], id = kn.dataset.szen2, titel = kn.textContent; kn.click(); const schritte = [];
+      for (let k = 0; k < 80; k += 1) { schritte.push({ t: (q(".es-spiel") || {}).innerText || "", ids: qa(".es-spiel .es-bet button").map((x) => x.dataset.innen || x.dataset.lohn).filter(Boolean) }); const j = q(".es-spiel button[data-sp=ja]"); if (j) { j.click(); continue; } const w = q(".es-spiel button[data-sp=weiter]"); if (w && !w.disabled) w.click(); else break; }
+      out.szen.push({ id, titel, schritte }); const z = q(".es-spiel button[data-sp=zu]"); if (z) z.click();
+    }
+    out.tabs = qa(".es-bw button[data-bw]").map((x) => x.dataset.bw);
+    return out;
   });
 }
 
@@ -149,6 +188,9 @@ async function sammeln(page) {
     const key = `${w} ${dunkel ? "dunkel" : "hell"}`; ueb[key] = await ueberlauf(S.page);
     await cap(S.page, `stadt-${w}-${dunkel ? "dunkel" : "hell"}.png`); fehler.push(...S.fehler.map((f) => key + ": " + f)); await S.ctx.close();
   }
+  // --- la vue 2D (celle que la Chefin voit) : tout ce qui est listé dans « Alles », chaque schéma ouvert, chaque Szenario joué
+  const ZD = {};
+  for (const [w, h] of [[1440, 900], [390, 844]]) { const S = await seiteOeffnen(browser, { width: w, height: h, dunkel: true, zweiD: true }); await S.page.waitForTimeout(2500); ZD[w] = await zweiDSammeln(S.page); ZD[w].ueb = await ueberlauf(S.page); ZD[w].fehler = S.fehler.slice(); if (w === 1440) await cap(S.page, "zweid-1440.png"); await S.ctx.close(); }
   await browser.close(); server.close();
 
   // ---------------------------------------------------------------- évaluation
@@ -220,6 +262,26 @@ async function sammeln(page) {
   const PH = INV.phasen.map((p) => { const c = codes(p.name).concat(p.art === "umsetzung" ? [`schritt.${(p.name.match(/\d+/) || [])[0]}`] : []); const id = c.find((k) => R[k] || letzte.has(k)); return { p, ok: !!id || textTreffer(p.name + " " + p.text).length > 0, wo: id || null }; });
   const WO = INV.woerter.map((x) => { if (x.art !== "pflicht") return { x, ok: null }; const kern = norm(String(x.wort).split(/ ; | \(|—/)[0]).replace(/\bx von y\b|\bn\b/g, "").trim(); const st = kern.split(" ").filter((y) => y.length > 2).map(stamm); return { x, ok: st.length ? st.every((k) => ALLES.includes(k)) : null }; });
 
+  // ---- la même preuve, mais par la vue 2D : un élément compte s'il est listé dans « Alles » et que son schéma s'ouvre ; une interaction si le dessin 2D la montre
+  const zweiD = {};
+  for (const [w, z] of Object.entries(ZD)) {
+    const da = (id) => !!z.wo[id], auf = (id) => z.offen[id] === true || z.lohn.includes(id), L = (a, b) => (z.links[a] || []).includes(b);
+    const el2 = new Map(); for (const [k, x] of EL) el2.set(k, x.wie ? x.ids.filter((id) => da(id) && auf(id)) : []);
+    const ww2 = WW.map((x) => {
+      const V = x.w.von.flatMap((k) => el2.get(k) || []), N = x.w.nach.flatMap((k) => el2.get(k) || []);
+      if (TXT.some((t) => t.t.includes(x.w.id.toLowerCase()) && da(t.id) && auf(t.id))) return "id";
+      for (const a of V) for (const b of N) if (a === b || L(a, b) || L(b, a)) return "schéma";
+      for (const s of z.szen) for (const st of s.schritte) if (V.some((a) => st.ids.includes(a)) && N.some((b) => st.ids.includes(b))) return "szenario";
+      if (x.w.draht && IDS.some((id) => id.toLowerCase().endsWith("." + x.w.draht.toLowerCase()) && da(id) && auf(id))) return "code";
+      const t = textTreffer(x.w.was).filter((id) => da(id) && auf(id)); if (t.length && V.length + N.length > 0 && t.some((id) => V.includes(id) || N.includes(id) || id.startsWith("ww."))) return "texte";
+      return null; });
+    const sz2 = SZ.map((x) => { const st = woerter(x.s.name.replace(/^Propagation \d+ — /, "")).map(stamm), need = Math.max(1, Math.ceil(st.length * 0.6)); return z.szen.some((y) => st.filter((k) => norm(y.titel).includes(k)).length >= need || y.schritte.some((q) => st.length && st.every((k) => norm(q.t).includes(k)))); });
+    const fehltIds = IDS.filter((id) => !da(id)), nichtAuf = Object.keys(z.wo).filter((id) => !auf(id));
+    zweiD[w] = { el: [...el2.values()].filter((l) => l.length).length, elFehlt: [...EL.values()].filter((x) => !(el2.get(x.e.id) || []).length).map((x) => `${x.e.id} (${x.wie}: ${x.ids.slice(0, 3).join(", ")})`), ww: ww2.filter(Boolean).length, wwFehlt: WW.filter((x, i) => !ww2[i]).map((x) => `${x.w.id} (${x.wie})`), wie: ww2.reduce((o, k) => { if (k) o[k] = (o[k] || 0) + 1; return o; }, {}),
+      sz: sz2.filter(Boolean).length, gelistet: Object.keys(z.wo).length, lohn: z.lohn.length, geoeffnet: Object.values(z.offen).filter(Boolean).length, nichtAuf, zu: z.zu, fehltIds, familien: z.familien, bereiche: z.bereiche, suche: z.suche, szen: z.szen.length, fehler: z.fehler, ueb: z.ueb, tabs: z.tabs };
+  }
+  fs.writeFileSync(path.join(AUS, "zweid.json"), JSON.stringify(zweiD, null, 1));
+
   // comptes
   const zaehl = (re) => IDS.filter((id) => re.test(id)).length;
   const hat = (re, s) => TXT.some((x) => re.test(x.id) && x.t.includes(s));
@@ -258,6 +320,14 @@ async function sammeln(page) {
     `## Résumé`, ``,
     `**Éléments ${eOK}/${INV.elemente.length} · interactions ${wOK}/${INV.wechselwirkungen.length} · scénarios ${sOK}/${SZ.length} · hiérarchies ${ebOK}/${EB.length} · phases ${phOK}/${PH.length} · mots obligatoires ${woOK}/${woP.length} · comptes ${cOK}/${COUNTS.length} · erreurs console ${fehler.length} · débordement ${ubOK ? "aucun" : "OUI"} · plan 2D ${planFehlt.length ? planFehlt.length + " ids absents" : "complet"} · FPS 1440 ${fps.toFixed(1)}${gedrosselt ? " (animations coupées : < 30 img/s)" : ""}.**`, ``,
     `Comment un élément est « trouvé » : (id) l'id d'inventaire est cité dans un info() ; (table) table de correspondance du banc ; (code) un code du nom (snake_case, Glied n, Korrektur n, code d'assistant) est le dernier segment d'un id ; (texte) les mots du nom se lisent dans un même info() ou une même étiquette. Une interaction est trouvée si ses deux bouts sont trouvés et reliés (bezug d'une couche, ou un même pas de scénario), ou si son id / son texte est dans une Wechselwirkung. « texte » est une preuve faible : à confirmer à l'œil.`, ``);
+
+  zeilen.push(`## 0. La preuve par la vue 2D (celle que la Chefin voit)`, ``,
+    `Depuis la V16, la preuve d'inventaire porte sur le dessin 2D (décision REPRISE) : un élément compte s'il est listé dans « Alles » (domaine → famille) et que son schéma s'ouvre par un clic ; une interaction compte si le dessin 2D la montre (id cité dans un élément ouvrable, lien dans « Alle Verbindungen » d'un schéma, étape d'un Szenario joué, code du Draht, ou texte). Les éléments de paie sont listés, grisés, sans lien (règle).`, ``,
+    `| Mesure | ${Object.keys(zweiD).join(" | ")} | Attendu |`, `|---|${Object.keys(zweiD).map(() => "---|").join("")}---|`,
+    ...[["Éléments de l'inventaire atteints et ouvrables", (z) => z.el, INV.elemente.length], ["Interactions de l'inventaire montrées", (z) => z.ww, INV.wechselwirkungen.length], ["… dont par : " , (z) => Object.entries(z.wie).map(([k, v]) => `${k} ${v}`).join(" · "), "—"], ["Scénarios jouables (Blickwinkel « Szenarien »)", (z) => `${z.sz} (${z.szen} listés)`, SZ.length],
+      ["Ids listés dans « Alles »", (z) => `${z.gelistet} (${z.bereiche} domaines, ${z.familien} familles)`, IDS.length], ["Schémas ouverts par clic, puis refermés", (z) => `${z.geoeffnet} · refermés ${z.zu}`, "tous sauf paie"], ["Paie : listée, grisée, sans lien", (z) => z.lohn, "—"], ["Recherche « ersatz » : résultats", (z) => z.suche, "> 0"],
+      ["Erreurs de console", (z) => z.fehler.length, 0], ["Débordement horizontal", (z) => z.ueb.n, 0]].map(([n, f, s]) => `| ${n} | ${Object.values(zweiD).map(f).join(" | ")} | ${s} |`), ``);
+  for (const [w, z] of Object.entries(zweiD)) { if (z.elFehlt.length) zeilen.push(`Éléments non atteints en 2D (${w}) : ${z.elFehlt.slice(0, 40).join(" ; ")}`, ``); if (z.wwFehlt.length) zeilen.push(`Interactions non montrées en 2D (${w}) : ${z.wwFehlt.slice(0, 60).join(" ; ")}`, ``); if (z.fehltIds.length) zeilen.push(`Ids de la ville absents de « Alles » (${w}) : ${z.fehltIds.length} — ${z.fehltIds.slice(0, 40).join(", ")}`, ``); if (z.nichtAuf.length) zeilen.push(`Ids listés dont le schéma ne s'ouvre pas (${w}) : ${z.nichtAuf.slice(0, 40).join(", ")}`, ``); if (z.fehler.length) zeilen.push(`Erreurs (${w}) : ${z.fehler.slice(0, 5).map((f) => "`" + f.slice(0, 200).replace(/`/g, "'") + "`").join(" ; ")}`, ``); }
 
   zeilen.push(`## 1. Contrôles techniques`, ``, `| Contrôle | Attendu | Trouvé | État |`, `|---|---|---|---|`,
     `| Erreurs de console (5 pages) | 0 | ${fehler.length} | ${ok(!fehler.length)} |`,
@@ -332,5 +402,6 @@ async function sammeln(page) {
     fs.writeFileSync(ziel, zeilen.join("\n").replace(/\s+$/, "") + (p11 ? "\n" + p11 : "") + "\n"); }
   fs.writeFileSync(path.join(AUS, "pruefung.json"), JSON.stringify({ fps, fehler, ueb, COUNTS, elemente: [...EL.values()].map((x) => ({ id: x.e.id, wie: x.wie, ids: x.ids.slice(0, 5) })), ww: WW.map((x) => ({ id: x.w.id, wie: x.wie })), manq }, null, 1));
   console.log(`éléments ${eOK}/${INV.elemente.length} · interactions ${wOK}/${INV.wechselwirkungen.length} · scénarios ${sOK}/${SZ.length} · comptes ${cOK}/${COUNTS.length} · console ${fehler.length} · débordement ${ubOK ? "non" : "OUI"} · FPS ${fps.toFixed(1)} · ww dessinées ${gez.length}/${daten.wechsel.length}`);
+  for (const [w, z] of Object.entries(zweiD)) console.log(`2D ${w} : éléments ${z.el}/${INV.elemente.length} · interactions ${z.ww}/${INV.wechselwirkungen.length} (${JSON.stringify(z.wie)}) · scénarios ${z.sz}/${SZ.length} · listés ${z.gelistet}/${IDS.length} · ouverts ${z.geoeffnet} · paie ${z.lohn} · console ${z.fehler.length} · débordement ${z.ueb.n}`);
   console.log("PRUEFUNG.md écrit ; captures :", AUS);
 })().catch((e) => { console.error(e); server.close(); process.exit(1); });

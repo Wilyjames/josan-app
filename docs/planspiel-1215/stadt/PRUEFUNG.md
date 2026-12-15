@@ -1,11 +1,11 @@
 # Stadt 3D — banc « rien ne manque » (PRUEFUNG)
 
-Généré par `scripts/planspiel-1215/stadt-pruefen.cjs` le 2026-12-15 11:25 UTC. Base : `inventar/inventar.json` (914 éléments, 706 interactions dont 183 Drähte, 21 scénarios, 11 hiérarchies, 70 phases, 61 mots).
+Généré par `scripts/planspiel-1215/stadt-pruefen.cjs` le 2026-12-15 11:33 UTC. Base : `inventar/inventar.json` (914 éléments, 706 interactions dont 183 Drähte, 21 scénarios, 11 hiérarchies, 70 phases, 61 mots).
 Couches présentes : essenz, kern, kette, netz, verbindung, wechsel, zeit (fichiers : schicht-essenz.js, schicht-kern.js, schicht-kette.js, schicht-netz.js, schicht-verbindung.js, schicht-wechsel.js, schicht-zeit.js). Ids dans la ville : 1320 (cliquables : 1316).
 
 ## Résumé
 
-**Éléments 914/914 · interactions 706/706 · scénarios 21/21 · hiérarchies 11/11 · phases 70/70 · mots obligatoires 30/30 · comptes 27/27 · erreurs console 0 · débordement aucun · plan 2D complet · FPS 1440 5.1.**
+**Éléments 914/914 · interactions 706/706 · scénarios 21/21 · hiérarchies 11/11 · phases 70/70 · mots obligatoires 30/30 · comptes 27/27 · erreurs console 0 · débordement aucun · plan 2D complet · FPS 1440 4.8.**
 
 Comment un élément est « trouvé » : (id) l'id d'inventaire est cité dans un info() ; (table) table de correspondance du banc ; (code) un code du nom (snake_case, Glied n, Korrektur n, code d'assistant) est le dernier segment d'un id ; (texte) les mots du nom se lisent dans un même info() ou une même étiquette. Une interaction est trouvée si ses deux bouts sont trouvés et reliés (bezug d'une couche, ou un même pas de scénario), ou si son id / son texte est dans une Wechselwirkung. « texte » est une preuve faible : à confirmer à l'œil.
 
@@ -21,7 +21,7 @@ Comment un élément est « trouvé » : (id) l'id d'inventaire est cité dans u
 | Débordement horizontal 1440 hell | 0 | 0 | OK |
 | Débordement horizontal 390 hell | 0 | 0 | OK |
 | Débordement horizontal 390 dunkel | 0 | 0 | OK |
-| FPS moyen 1440 (après 6 s, sur 3 s, swiftshader logiciel) | ≥ 30 visé | 5.1 | LENT (rendu logiciel) |
+| FPS moyen 1440 (après 6 s, sur 3 s, swiftshader logiciel) | ≥ 30 visé | 4.8 | LENT (rendu logiciel) |
 | fps à mesurer sur machine réelle (GPU) — vérifié à l'intégration (décision REPRISE) ; ici, une animation fautive s'arrête seule, sans erreur | ≥ 30 à 1440 | à mesurer | OUVERT |
 | Meshes et lignes dans la scène | < 3000 visé | 2982 (? 1 · kern 745 · kette 935 · netz 972 · verbindung 1 · wechsel 90 · zeit 238) | OK |
 | ZS.STAT (fusion des maillages immobiles par kern.js) | — | {"vorher":2599,"meshes":2382,"zeichnungen":2983} | info |

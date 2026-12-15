@@ -384,6 +384,11 @@ ${knoten("rk.alarm", Al.x, Al.y, { farbe: "#FF5A4E", name: "Alarm an die Geschä
     else out.push({ titel: "Noch nicht zugeordnet", gestrichelt: true, text: `Stand im Code: ${STAND_TEXT[sg.stand] || sg.stand}. Das Signal kommt beim Zwilling an, aber es fliegt noch keine Karte.`, licht: ["zw.tuerme"], fx: () => fxHand("zw.tuerme", { gestrichelt: true }), zustand: { "zw.tuerme": ["wartet auf Zuordnung", "kommt"] } });
     return out;
   }
+  // un Szenario du concept (ZS.SZENARIEN) joué en 2D : chaque étape éclaire ce qui est sur le dessin et liste tout ce qui y participe
+  function szenSchritte(sz) {
+    return (sz.schritte || []).map((x) => { let alle = []; try { alle = [...new Set([...(x.licht || []), ...(x.effekte || []).flatMap((f) => (f ? [f.von, f.nach] : []))].filter((y) => y && schichtInfo(y)))]; } catch (e) { alle = []; } const eff = x.effekte || [];
+      return { titel: x.t || sz.titel, text: x.text || "", licht: alle.filter((id) => P.has(id)), alle, fx: () => eff.forEach((f) => { if (f && P.has(f.von) && P.has(f.nach)) fxSignal(f.von, f.nach); else if (f && P.has(f.von)) fxSignal(f.von); }) }; });
+  }
   // le Regelkreis joué pas à pas (textes réels des éléments rk.* du concept)
   function regelSchritte() {
     const s = (id) => { const i = schichtInfo(id); return (i && i.satz) || ""; }, k = A.kette(), lg = A.goldwert ? A.goldwert("Z-MON-04") : null, wert = lg ? lg.ziel : `${A.zahl(k.luecke)} Std. zu prüfen`;
@@ -430,6 +435,7 @@ ${knoten("rk.alarm", Al.x, Al.y, { farbe: "#FF5A4E", name: "Alarm an die Geschä
     zwilling: { t: "Zwilling handelt", titel: "Der Zwilling handelt", leg: ["hand", "punkt"], satz: () => "Was der Zwilling selbst ausführen kann. Jeder Schritt braucht dein Ja; ein Ja für alle gibt es nicht." },
     mein: { t: "Mein Zwilling", titel: "Mein Zwilling", leg: ["signal", "karte", "punkt"], satz: () => "Wähle ein Profil. Du siehst, welche Halten es hält, seine Ziele und die Hebel zu jedem Ziel." },
     signale: { t: "Signale", titel: "Ein Signal steigt", leg: ["signal", "karte", "grau", "punkt"], satz: () => "Jedes Signal steigt zum Zwilling. Er ordnet es einer Funktion zu; dann fliegt die Karte zur Abteilung." },
+    szenario: { t: "Szenarien", titel: "Ein Szenario durchspielen", leg: ["signal"], satz: () => `${(Z.SZENARIEN || []).length} Szenarien aus dem Konzept. Jeder Schritt zeigt, was beteiligt ist; jedes beteiligte Element lässt sich öffnen.` },
     alles: { t: "Alles", titel: "Der ganze Zwilling", leg: [], satz: () => { const F = familien(); return `${Object.values(F).reduce((a, l) => a + l.length, 0)} Elemente in ${Object.keys(F).length} Familien. Wähle einen Bereich: du siehst, womit er verbunden ist. Dann eine Familie, dann ein Element. Oder suche direkt.`; } },
     regelkreis: { t: "Regelkreis", titel: "Der Regelkreis", leg: ["signal", "blitz", "hand"], satz: () => "Messen, vergleichen, handeln, wieder messen: so hält der Zwilling die Kette am Ziel. Löse eine Störung aus und entscheide selbst." },
   };
@@ -447,6 +453,7 @@ ${knoten("rk.alarm", Al.x, Al.y, { farbe: "#FF5A4E", name: "Alarm an die Geschä
       if (d.stunden !== undefined) return starten("Die Stunden", stundenSchritte());
       if (d.rk !== undefined) return starten("Regelkreis", regelSchritte());
       if (d.prof) return starten("Mein Zwilling", profilSchritte(d.prof));
+      if (d.szen2) { const sz = (Z.SZENARIEN || []).find((x) => x.id === d.szen2); return sz ? starten(`Szenario · ${sz.titel}`, szenSchritte(sz)) : null; }
       if (d.sig) { const sg = A.signale()[+d.sig]; return starten("Signal", signalSchritte(sg)); }
       if (d.gruppe) return innen(d.von, d.gruppe);
       if (d.bn !== undefined) return alWahl(d.bn === "" ? null : +d.bn);
@@ -479,6 +486,7 @@ ${knoten("rk.alarm", Al.x, Al.y, { farbe: "#FF5A4E", name: "Alarm an die Geschä
       : bw === "zwilling" ? K.map((x) => `<button data-kette="${esc(x.code)}"><i class="es-p gold"></i>${esc(name(`kette.${x.code}`).replace(/^Kette · /, ""))}<small>${x.schritte.length}</small></button>`).join("")
       : bw === "mein" ? [...NORD, ...SUED].map(([p]) => (p === "lohn" ? `<button disabled><i class="es-p"></i>${esc(pname(p))}<small>ohne Link</small></button>` : `<button data-prof="${esc(p)}"><i class="es-p" style="background:var(--abt-${p},#9AA7BC)"></i>${esc(pname(p))}<small>${((A.stadt().profile[p] || {}).ziele || []).length} Ziele</small></button>`)).join("")
       : bw === "signale" ? A.signale().map((sg, n) => `<button data-sig="${n}"><i class="es-p ${sg.stand === "zugeordnet" ? "blau" : ""}"></i>${esc(name(`sig.${sg.typ}`))}${sg.stand === "zugeordnet" ? "" : `<small>${esc(sg.stand === "paie" ? "Lohn" : "offen")}</small>`}</button>`).join("")
+      : bw === "szenario" ? (Z.SZENARIEN || []).map((x) => `<button data-szen2="${esc(x.id)}"><i class="es-p blau"></i>${esc(x.titel)}<small>${(x.schritte || []).length}</small></button>`).join("")
       : bw === "alles" ? `<div id="es-al"></div>`
       : bw === "regelkreis" ? `<button class="es-haupt" data-rk>Störung auslösen</button>` + [["rk.ziel", "Ziel"], ["rk.vergleich", "Vergleich"], ["rk.hebel", "Hebel"], ["rk.stoerung", "Störung"], ["rk.vorsteuerung", "Vorsteuerung"], ["rk.lernen", "Lernen"], ["rk.alarm", "Alarm"]].map(([id, t]) => `<button data-innen="${id}"><i class="es-p"></i>${t}</button>`).join("")
       : `<button class="es-haupt" data-stunden>Abspielen: wie die Stunden fahren</button>` + [1, 2, 3, 4, 5, 6, 7].map((n) => { const g = A.glied(n), e = n === k.engpass; return `<button data-innen="g${n}"><i class="es-p ${n === 6 || !g.gemessen ? "" : e ? "rot" : "mint"}"></i>${n} · ${esc(g.label)}<small>${esc(std(g.stunden))}</small></button>`; }).join("");
@@ -490,7 +498,7 @@ ${knoten("rk.alarm", Al.x, Al.y, { farbe: "#FF5A4E", name: "Alarm an die Geschä
   }
   // le panneau « Alles » : domaines → familles → éléments, et une recherche dans tous les éléments
   const treffer = (l, q) => l.filter(([id, i]) => String(i.name || id).toLowerCase().includes(q));
-  const elKnopf = ([id, i]) => (i.lohn ? `<button disabled><i class="es-p"></i>${esc(i.name || id)}</button>` : `<button data-innen="${esc(id)}"><i class="es-p ${i.zustand === "ok" ? "mint" : i.zustand === "eng" ? "rot" : i.zustand === "zb" ? "gold" : ""}"></i>${esc(i.name || id)}${i.programmiert === false ? `<small>Konzept</small>` : ""}</button>`);
+  const elKnopf = ([id, i]) => (i.lohn ? `<button disabled data-lohn="${esc(id)}"><i class="es-p"></i>${esc(i.name || id)}</button>` : `<button data-innen="${esc(id)}"><i class="es-p ${i.zustand === "ok" ? "mint" : i.zustand === "eng" ? "rot" : i.zustand === "zb" ? "gold" : ""}"></i>${esc(i.name || id)}${i.programmiert === false ? `<small>Konzept</small>` : ""}</button>`);
   function allesListe() {
     const F = familien(), q = alSuche.trim().toLowerCase(), z = UI.querySelector("#es-al-l"); if (!z) return;
     if (alFam) { const l = q ? treffer(F[alFam] || [], q) : F[alFam] || []; z.innerHTML = l.length ? l.map(elKnopf).join("") : `<p class="es-leer">Kein Element mit „${esc(alSuche)}“.</p>`; return; }
@@ -511,6 +519,7 @@ ${knoten("rk.alarm", Al.x, Al.y, { farbe: "#FF5A4E", name: "Alarm an die Geschä
     UI.innerHTML = `<div class="es-spiel" role="group" aria-label="${esc(LAUF.titel)}" aria-live="polite"><div class="es-kopf"><span class="es-lab">${esc(LAUF.titel)} · ${lz + 1} / ${n}</span><button data-sp="zu" aria-label="Schließen">×</button></div>
 <div class="es-fort">${LAUF.schritte.map((s, i) => `<i class="${i < lz ? "war" : i === lz ? "ist" : ""}${s.ja ? " ja" : ""}"></i>`).join("")}</div>
 <b>${esc(st.titel)}</b><p>${esc(nein && st.textNein ? st.textNein : st.text)}</p>${st.gestrichelt ? `<p class="es-ng">noch nicht programmiert</p>` : ""}
+${st.alle && st.alle.length ? `<span class="es-lab">Beteiligt · ${st.alle.length}</span><div class="es-bet">${st.alle.map((id) => { const i = schichtInfo(id) || {}; return i.lohn ? `<button disabled data-lohn="${esc(id)}">${esc(i.name || id)}</button>` : `<button data-innen="${esc(id)}">${esc(i.name || id)}</button>`; }).join("")}</div>` : ""}
 ${st.ja && LAUF.ja[lz] === false ? `<p class="es-nein">Du hast Nein gesagt: der Zwilling führt diesen Schritt nicht aus.</p>` : ""}
 ${wartet ? `<p class="es-frage">Soll der Zwilling das ausführen?</p><div class="es-knoepfe"><button data-sp="nein">Nein</button><button data-sp="ja" class="haupt">Ja</button></div>`
       : `<div class="es-knoepfe"><button data-sp="zurueck" ${lz === 0 ? "disabled" : ""}>Zurück</button><button data-sp="auto" aria-pressed="${auto}">${auto ? "Pause" : "Abspielen"}</button><button data-sp="weiter" class="haupt" ${lz === n - 1 ? "disabled" : ""}>Weiter</button></div>`}</div>`;
@@ -565,7 +574,7 @@ ${wartet ? `<p class="es-frage">Soll der Zwilling das ausführen?</p><div class=
   function liste(titel, gruppen, zurueck) {
     innenZu(); clearTimeout(timer); const n = gruppen.reduce((a, g) => a + g[1].length, 0);
     INNEN = document.createElement("div"); INNEN.className = "e2-innen e2-liste"; INNEN.setAttribute("role", "dialog"); INNEN.setAttribute("aria-label", titel);
-    INNEN.innerHTML = `<div class="e2-i-kopf">${zurueck ? `<button data-innen="${esc(zurueck)}">← Zurück</button>` : `<button data-innen-zu>← Zurück</button>`}<b>${esc(titel)} · ${n}</b></div><div class="e2-l-rolle">${gruppen.map(([g, l]) => `<h4>${esc(g)} · ${l.length}</h4><div class="e2-l-gitter">${l.map(([id, i]) => (i.lohn ? `<button disabled><i class="es-p"></i>${esc(i.name || id)}</button>` : `<button data-innen="${esc(id)}" title="${esc(String(i.satz || "").slice(0, 180))}"><i class="es-p ${i.zustand === "ok" ? "mint" : i.zustand === "eng" ? "rot" : i.zustand === "zb" ? "gold" : ""}"></i>${esc(i.name || id)}${i.programmiert === false ? `<small>Konzept</small>` : ""}</button>`)).join("")}</div>`).join("")}</div>`;
+    INNEN.innerHTML = `<div class="e2-i-kopf">${zurueck ? `<button data-innen="${esc(zurueck)}">← Zurück</button>` : `<button data-innen-zu>← Zurück</button>`}<b>${esc(titel)} · ${n}</b></div><div class="e2-l-rolle">${gruppen.map(([g, l]) => `<h4>${esc(g)} · ${l.length}</h4><div class="e2-l-gitter">${l.map(([id, i]) => (i.lohn ? `<button disabled data-lohn="${esc(id)}"><i class="es-p"></i>${esc(i.name || id)}</button>` : `<button data-innen="${esc(id)}" title="${esc(String(i.satz || "").slice(0, 180))}"><i class="es-p ${i.zustand === "ok" ? "mint" : i.zustand === "eng" ? "rot" : i.zustand === "zb" ? "gold" : ""}"></i>${esc(i.name || id)}${i.programmiert === false ? `<small>Konzept</small>` : ""}</button>`)).join("")}</div>`).join("")}</div>`;
     RAHMEN.appendChild(INNEN); const b = INNEN.querySelector(".e2-i-kopf button"); if (b) b.focus({ preventScroll: true });
   }
   const alleLinks = (id) => { const GR = {}; bezugVon(id).forEach((x) => { const ix = schichtInfo(x); if (!ix) return; const g = ix.gruppe || String(ix.art || "Weitere").split(" · ")[0]; (GR[g] = GR[g] || []).push([x, ix]); }); return Object.entries(GR).sort((a, b) => b[1].length - a[1].length); };
