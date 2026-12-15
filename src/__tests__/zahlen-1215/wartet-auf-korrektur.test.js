@@ -95,9 +95,11 @@ describe("Korrektur 11 (reste) — les rapports dus distincts de la journée en 
 
 describe("Korrektur 12 — « 765 Katalogeinträge, heute 0 ausgeführt »", () => {
   it(`Z-REG-02 : ${gold("Z-REG-02").anzeige}`, async () => {
-    const t = await M.WARTET["Z-REG-02"]();
-    expect(t).toContain("765 Katalogeinträge");
-    expect(t).toMatch(/heute 0 ausgeführt/);
+    const { mitSpur, ohneSpur } = await M.WARTET["Z-REG-02"]();
+    expect(txt(mitSpur)).toContain("765 Katalogeinträge");
+    expect(txt(mitSpur)).toMatch(/heute 0 ausgeführt/);
+    expect(txt(ohneSpur), "sans trace : jamais un 0 inventé").toMatch(/heute: nicht gelesen/);
+    expect(txt(ohneSpur)).not.toMatch(/0 ausgeführt/);
   }, 120000);
 });
 

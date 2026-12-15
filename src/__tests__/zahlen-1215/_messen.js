@@ -15,7 +15,7 @@ import * as Z from "./welt.js";
 const KARTE_PROD = JSON.parse(fs.readFileSync(path.join(process.cwd(), "src/__tests__/zahlen-1215/karte-prod-1215.json"), "utf8")).karte;
 export const KARTEN = Object.freeze({
   prod: Object.freeze({ ...KARTE_PROD }),
-  train: Object.freeze({ ...KARTE_PROD, "hotfix:machbarkeit_paar_1215": "an", "hotfix:lesbar_1215": "an", "hotfix:regler_messung_1215": "an", "hotfix:zahlen_1215": "an", "hotfix:hebel_beleg_1215": "an", "hotfix:periode_jeton_1215": "an" }),
+  train: Object.freeze({ ...KARTE_PROD, "hotfix:machbarkeit_paar_1215": "an", "hotfix:lesbar_1215": "an", "hotfix:regler_messung_1215": "an", "hotfix:zahlen_1215": "an", "hotfix:hebel_beleg_1215": "an", "hotfix:periode_jeton_1215": "an", "hotfix:abdeckung_nenner_1215": "an", "hotfix:pruefen_statt_verlust_1215": "an", "hotfix:ruhe_wochengrenze_1215": "an" }),
 });
 
 /** Pose la carte des clés (les deux lecteurs de l'app : backendFlag et schalterKarte). */
@@ -281,7 +281,7 @@ export const WARTET = {
   "Z-KRA-01": async () => w10(Z.W10_OHNE_BETRAG),
   "Z-KRA-02": async () => w10(Z.W10_GEMISCHT),
   // correction 12 — « 765 Katalogeinträge, heute 0 ausgeführt »
-  "Z-REG-02": async () => { const { vorschauSatz } = await import("../../modules/zwillingRegler/selbst/selbst.js"); return vorschauSatz({ allein: 661, bleiben: 104, warum: { lohn: 14, projekte: 40, eigene: 50 } }); },
+  "Z-REG-02": async () => { const { vorschauSatz } = await import("../../modules/zwillingRegler/selbst/selbst.js"); const v = { allein: 661, bleiben: 104, warum: { lohn: 14, projekte: 40, eigene: 50 } }; return { mitSpur: vorschauSatz(v, { autopilot: true, automatisch_heute: 0 }), ohneSpur: vorschauSatz(v) }; }, // contrat K12 : vorschauSatz(v, heute) — sans trace, jamais « 0 ausgeführt »
   // correction 10 — « Hebel starten » : proposé, exécuté, vérifié ; aucun gain crédité sans preuve (R21)
   "Z-REG-05": async () => { const s = await regelkreis(50); const { schleifeTexte } = await import("../../modules/zwillingRegler/q1Konzept/RegelSchleife.jsx"); return { s, t: schleifeTexte(s) }; },
   // correction 13 — « 69 Std. zu prüfen », jamais une perte

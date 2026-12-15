@@ -2125,7 +2125,7 @@
      0
     ],
     "anzeige": "765 Katalogeinträge, heute 0 ausgeführt",
-    "rechnung": "661 + 104 = 765 ; heute keine Spur im Protokoll → 0 ausgeführt",
+    "rechnung": "661 + 104 = 765 ; Spur von heute gelesen (autopilot, automatisch_heute = 0) → 0 ausgeführt ; ohne Spur : „heute: nicht gelesen“, nie 0",
     "UTC": "765 Katalogeinträge, heute 0 ausgeführt",
     "Europe/Berlin": "765 Katalogeinträge, heute 0 ausgeführt"
    },
