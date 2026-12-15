@@ -1,6 +1,6 @@
 # Planspiel-Maquette — banc « rien ne manque » (PRUEFUNG)
 
-Généré par `scripts/planspiel-1215/stadt-pruefen.cjs` le 2026-12-15 12:40 UTC. Base : `inventar/inventar.json` (914 éléments, 706 interactions dont 183 Drähte, 21 scénarios, 11 hiérarchies, 70 phases, 61 mots).
+Généré par `scripts/planspiel-1215/stadt-pruefen.cjs` le 2026-12-15 12:44 UTC. Base : `inventar/inventar.json` (914 éléments, 706 interactions dont 183 Drähte, 21 scénarios, 11 hiérarchies, 70 phases, 61 mots).
 Couches présentes : essenz, kern, kette, netz, verbindung, wechsel, zeit (fichiers : schicht-essenz.js, schicht-kern.js, schicht-kette.js, schicht-netz.js, schicht-stell.js, schicht-verbindung.js, schicht-wechsel.js, schicht-zeit.js). Ids dans la ville : 1320 (cliquables : 1316).
 
 ## Résumé
@@ -25,6 +25,9 @@ Depuis la V16, la preuve d'inventaire porte sur le dessin 2D (décision REPRISE)
 | Schémas ouverts par clic, puis refermés | 1290 · refermés 1290 | 1290 · refermés 1290 | tous sauf paie |
 | Paie : listée, grisée, sans lien | 30 | 30 | — |
 | Recherche « ersatz » : résultats | 32 | 32 | > 0 |
+| Réglages et gestes (« Einstellen ») ouverts par clic | 1270 (15 thèmes, 77 groupes) | 1270 (15 thèmes, 77 groupes) | 1270 |
+| … réglés puis enregistrés · refusés par une règle · sous cadenas | 860 · 151 · 259 | 860 · 151 · 259 | somme = tous |
+| … annulés un par un (« Rückgängig ») ; reste dans le moteur de l'exercice | 860 ; reste 0 | 860 ; reste 0 | reste 0 |
 | Erreurs de console | 0 | 0 | 0 |
 | Débordement horizontal | 0 | 0 | 0 |
 
