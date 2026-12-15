@@ -1,6 +1,6 @@
 # Planspiel-Maquette — banc « rien ne manque » (PRUEFUNG)
 
-Généré par `scripts/planspiel-1215/stadt-pruefen.cjs` le 2026-12-15 12:44 UTC. Base : `inventar/inventar.json` (914 éléments, 706 interactions dont 183 Drähte, 21 scénarios, 11 hiérarchies, 70 phases, 61 mots).
+Généré par `scripts/planspiel-1215/stadt-pruefen.cjs` le 2026-12-15 12:47 UTC. Base : `inventar/inventar.json` (914 éléments, 706 interactions dont 183 Drähte, 21 scénarios, 11 hiérarchies, 70 phases, 61 mots).
 Couches présentes : essenz, kern, kette, netz, verbindung, wechsel, zeit (fichiers : schicht-essenz.js, schicht-kern.js, schicht-kette.js, schicht-netz.js, schicht-stell.js, schicht-verbindung.js, schicht-wechsel.js, schicht-zeit.js). Ids dans la ville : 1320 (cliquables : 1316).
 
 ## Résumé
@@ -936,3 +936,16 @@ Non mesuré : fluidité sur machine réelle (rendu logiciel ici) — OUVERT. Le 
 - Banc : voir §0. 2D 390 et 1440 : éléments 914/914 · interactions 706/706 (schéma 326 · id 331 · texte 35 · Szenario 14) · scénarios 21/21 · 1320 ids listés, 1290 schémas ouverts et refermés par clic, 30 éléments de paie grisés sans lien · console 0 · débordement 0.
 - `essenz-pruefen.cjs` : 130 déroulés, 695 étapes, 61 « Ja », 0 erreur, aux deux tailles.
 - OUVERT : fluidité sur une machine réelle, jamais mesurée ici (rendu logiciel).
+
+### V17 (15.12.) — le dessin devient un instrument de réglage
+
+Demande de la Chefin : le schéma ne doit pas être seulement une lecture, mais l'outil qui règle le jumeau ; tous les paramètres doivent être accessibles derrière le dessin.
+
+- **D'où viennent les réglages.** Trois agents ont relu en entier les inventaires de la nuit (`inventar/1…7`, `INVENTAR.md`, `inventar.json`, `motor-*.json`) et en ont tiré trois relevés : `stadt/einstellungen-1.json` (Regelkreis, Kette, Regler : 223), `-2.json` (Netz, Profile, Katalog, Selbstständigkeit : 761), `-3.json` (Organe, Module, Zeit, Schalter : 286). Le code n'a été ouvert que pour combler un trou précis (valeur de départ, borne, texte de refus). `scripts/planspiel-1215/stell-bauen.mjs` les fusionne dans `stadt/schicht-stell.js`. Les consignes et les opérations des premiers dessins sont résumées dans `stadt/VORARBEIT.md`.
+- **Blickwinkel « Einstellen ».** 1270 réglages et gestes, par thème → groupe → réglage, avec recherche. Un clic sur une gare, un service ou la tour montre ce qui s'y règle et ce qui agit dessus. Pour chaque réglage : valeur du moteur, valeur de départ, portée (Firma / Projekt / Profil), règles, qui a le droit, écran de l'app, nom dans le moteur, ids d'inventaire.
+- **Le moteur de l'exercice** (`ZS.MOTOR`) applique les règles relevées : bornes, droits par rôle (texte de refus réel), cadenas (paie, Lexoffice, valeurs fixes, concept non programmé), plafond du Soll d'une gare par la précédente, Netz : motif de 3 à 300 signes puis « Simulieren » puis « Übernehmen ». Chaque changement entre au Verlauf (vorher → nachher, qui, pourquoi) et s'annule.
+- **Limite dite à la Chefin.** Dans la maquette, un réglage change le moteur de l'exercice, pas l'application. Le concept v3 (règle D.4) disait « rien ne s'exécute dans le graphique » ; la Chefin demande maintenant que le réglage sur le schéma écrive dans le moteur : c'est une décision pour la production, signalée à REPRISE.
+- **Gestes « Warum? / Und wenn? / Verlauf »** sur chaque schéma d'élément, lus dans les couches des premières versions. Dans « Alles », le chiffre d'une ligne entre deux domaines ouvre les liens un par un.
+- **Banc (§0)**, 390 et 1440 : éléments 914/914 · interactions 706/706 · scénarios 21/21 · réglages 1270/1270 ouverts par clic (860 réglés, enregistrés puis annulés ; 151 refusés par une règle ; 259 sous cadenas ; reste 0 dans le moteur de l'exercice) · console 0 · débordement 0.
+- **Trous connus (non inventés).** Les noms allemands affichés des 53 Abläufe, 17 Funktionen, 251 étapes et 46 signaux ne sont pas dans le dépôt : la maquette montre le code, avec la mention « nicht belegt ». L'état réel des clés en production n'est pas lisible : « nicht gelesen ». La colonne « simuliert » n'est pas calculée dans l'Übungswelt.
+- OUVERT : fluidité sur une machine réelle ; Zeitregler (Vorwoche / Woche / nächste) pas encore branché sur des boutons en 2D.
