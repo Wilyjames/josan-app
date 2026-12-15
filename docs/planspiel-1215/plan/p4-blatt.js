@@ -20,7 +20,7 @@
   // « Für die Technik » : les noms exacts des clés, des tables et des fichiers — à part, fermé, jamais nécessaire pour comprendre
   const technik = (paare) => fach("technik", "Für die Technik", paare.length, `<div class="pl-tech"><p class="pl-hinweis">Die genauen Namen im Code. Zum Verstehen brauchst du sie nicht.</p>${dl(paare)}</div>`);
   const katZeile = (z) => `<div class="pl-kz"><b>${esc(PL.klar(z.e))}</b><span>${esc(PL.klar(z.b))}</span></div>`;
-  const katListe = (l, max) => `${l.slice(0, max || 6).map(katZeile).join("")}${l.length > (max || 6) ? `<p class="pl-hinweis">${l.length - (max || 6)} weitere Zeilen im Katalog.</p>` : ""}`;
+  const katListe = (l, max) => `${l.slice(0, max || 6).map(katZeile).join("")}${l.length > (max || 6) ? `<p class="pl-hinweis">${l.length - (max || 6)} weitere.</p>` : ""}`;
 
   // ---------- 1 · Was ist das? ----------
   function wasIst(id, i) {
@@ -123,7 +123,8 @@
     if (pr.bahnhoefe.length) T.push(fach("mz2", "Meine Bahnhöfe", pr.bahnhoefe.length, `<div class="pl-liste">${pr.bahnhoefe.map((n) => zeile(`g${n}`, k.glieder[n - 1].gemessen ? PL.std(k.glieder[n - 1].ist) : "nicht gemessen")).join("")}</div>`, true));
     T.push(fach("mz3", "Meine Schritte in den Abläufen", pr.schritte.length, pr.ablaeufe.length ? `<div class="pl-liste">${pr.ablaeufe.map((a) => ablaufZeile(a, `${pr.schritte.filter((s) => s.ablauf === a).length} Schritt(e)`)).join("")}</div>` : `<p class="pl-hinweis">Dieses Profil trägt keinen Schritt eines Ablaufs.</p>`));
     T.push(fach("mz4", "Meine Signale", pr.signale.length, pr.signale.length ? `<div class="pl-liste">${pr.signale.map((s) => `<button class="pl-z" data-spiel="sig:${esc(s.typ)}"><span>${esc(PL.signalName(s.typ))}</span><em>${esc(s.aufgabe ? PL.kurz(s.aufgabe, 24) : "Signal")}</em></button>`).join("")}</div>` : `<p class="pl-hinweis">Kein Signal ist diesem Profil zugeordnet.</p>`));
-    T.push(fach("mz5", "Mit dem Mitarbeiter", aus.vomMa.length, aus.vomMa.length ? `<p class="pl-satz klein">Das löst der Mitarbeiter aus, und es kommt bei ${esc(pr.name)} an:</p>${katListe(aus.vomMa, 7)}` : `<p class="pl-hinweis">Im Katalog steht keine Zeile, die der Mitarbeiter auslöst und die hier ankommt.</p>`));
+    T.push(fach("mz5", "Vom Mitarbeiter", aus.vomMa.length, aus.vomMa.length ? `<p class="pl-satz klein">Das schickt der Mitarbeiter aus seiner App, und es kommt bei ${esc(pr.name)} an:</p>${katListe(aus.vomMa, 12)}` : `<p class="pl-hinweis">In der App kommt keine Meldung des Mitarbeiters direkt bei ${esc(pr.name)} an.</p>`));
+    T.push(fach("mz5b", "An den Mitarbeiter", aus.anMa.length, aus.anMa.length ? `<p class="pl-satz klein">Das schickt ${esc(pr.name)} dem Mitarbeiter in seine App:</p>${katListe(aus.anMa, 12)}` : `<p class="pl-hinweis">${esc(pr.name)} schickt dem Mitarbeiter in der App nichts direkt.</p>`));
     // à qui ce profil passe ses dossiers (les pas qui se suivent dans les Abläufe)
     const nach = {}; A.ablaeufe().forEach((a) => { const w = PL.ablaufWeg(a); for (let n = 1; n < w.length; n += 1) if (w[n - 1].p === p && w[n].p && w[n].p !== p) nach[w[n].p] = (nach[w[n].p] || 0) + 1; });
     const nl = Object.entries(nach).sort((a, b) => b[1] - a[1]);

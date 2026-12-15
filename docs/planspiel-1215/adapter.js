@@ -22,7 +22,8 @@ window.PlanspielAdapter = (() => {
   // — Korrekturen : état des 15 corrections, tel que REPRISE-COORDINATION-1215 §5 le donne (base reprise/train-1215).
   const KORREKTUR = {
     1: "in Basis", 2: "in Basis", 3: "in Basis", 4: "in Prod", 5: "in Prod", 6: "in Prod",
-    7: "offen", 8: "teilweise", 9: "teilweise", 10: "offen", 11: "in Arbeit", 12: "teilweise", 13: "offen", 14: "offen", 15: "offen",
+    // 15.12. abends, Produktion 68cdb3a561 : 7, 8, 10, 13, 14, 15 geliefert, Schlüssel an (befund-regelkreis Nr. 34–35) ; 11 und 12 : Rest in hotfix:rest_1215, noch nicht an
+    7: "in Prod", 8: "in Prod", 9: "teilweise", 10: "in Prod", 11: "in Arbeit", 12: "teilweise", 13: "in Prod", 14: "in Prod", 15: "in Prod",
   };
   const PROFIL = { chefin: "Geschäftsführung", master: "Administrator", einsatzleiter: "Einsatzleitung", verwaltung: "Verwaltung", qm: "QM", lnb: "LN-Management",
     lohn: "Lohnbuchhaltung", projektmanager: "Projektmanager", statistiker: "Statistiker", fuhrpark: "Fuhrpark", fahrgemeinschaft: "Fahrgemeinschaft",

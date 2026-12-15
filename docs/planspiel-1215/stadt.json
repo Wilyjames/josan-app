@@ -9,6 +9,7 @@
    "last": 275,
    "ziele": [
     {
+     "id": "entscheidung_2t",
      "text": "Keine Entscheidung länger als 2 Werktage offen (Urlaub, Vorschuss, Sonderfälle)",
      "regeln": [
       "abwesenheit_offen",
@@ -16,47 +17,83 @@
       "lohn_abrechnung_ungesehen"
      ],
      "messbar": true,
+     "quelle": "Quelle: Entscheidungsliste und Anträge (Vorschuss: Status und Datum)",
+     "ohneMessung": null,
      "hebel": [
+      "Urlaubsantrag genehmigen / ablehnen",
+      "Vorschuss genehmigen / ablehnen",
       "Abwesenheit klären",
       "Ersatz einplanen"
      ],
-     "ohneHebel": false
+     "ohneHebel": false,
+     "frist": {
+      "art": "alter",
+      "wert": 2,
+      "einheit": "werktage"
+     },
+     "neu": false
     },
     {
+     "id": "lv_takt",
      "text": "LV-Hüllen im Takt des Baufortschritts verbraucht",
      "regeln": [
       "lv_alarm"
      ],
      "messbar": true,
+     "quelle": null,
+     "ohneMessung": null,
      "hebel": [
+      "Wochenkontingent freigeben",
       "Nachtrag erfassen",
       "Machbarkeit prüfen"
      ],
-     "ohneHebel": false
+     "ohneHebel": false,
+     "frist": null,
+     "neu": false
     },
     {
+     "id": "kreise_gruen",
      "text": "Alle Regelkreise grün oder mit laufender Aktion",
      "regeln": [
       "aufgabe_ueberfaellig",
       "aufgabe_blockiert"
      ],
      "messbar": true,
+     "quelle": null,
+     "ohneMessung": null,
      "hebel": [
+      "Planungs-Strategie wählen",
       "Aufgabe übernehmen",
       "Neu zuweisen",
       "Blockade lösen"
      ],
-     "ohneHebel": false
+     "ohneHebel": false,
+     "frist": null,
+     "neu": false
+    },
+    {
+     "id": "notenpunkte",
+     "text": "Jeder Notenpunkt aus Fakten binnen 2 Werktagen entschieden",
+     "regeln": [],
+     "messbar": true,
+     "quelle": "Quelle: Kraftstoff-Anfragen ohne Tankbeleg (ab 7 Tagen) und offene Notenvorschläge der Notation",
+     "ohneMessung": null,
+     "hebel": [],
+     "ohneHebel": true,
+     "frist": {
+      "art": "alter",
+      "wert": 2,
+      "einheit": "werktage"
+     },
+     "neu": true
     }
    ],
    "hebel": [
-    "Abwesenheit klären",
-    "Ersatz einplanen",
-    "Nachtrag erfassen",
-    "Machbarkeit prüfen",
-    "Aufgabe übernehmen",
-    "Neu zuweisen",
-    "Blockade lösen"
+    "Urlaubsantrag genehmigen / ablehnen",
+    "Vorschuss genehmigen / ablehnen",
+    "Wochenkontingent freigeben",
+    "Planungs-Strategie wählen",
+    "Abweichende Abrechnung „Gesehen“"
    ]
   },
   "teamleiter": {
@@ -67,40 +104,68 @@
    "last": 170,
    "ziele": [
     {
+     "id": "ablauf_frist",
      "text": "Kein Ablaufschritt verspätet ohne Aktion",
      "regeln": [
       "kette_schritt_wartet"
      ],
      "messbar": true,
-     "hebel": [],
-     "ohneHebel": true
+     "quelle": null,
+     "ohneMessung": null,
+     "hebel": [
+      "Aufgabe zuweisen",
+      "Fakt: Delegieren / Übernehmen"
+     ],
+     "ohneHebel": false,
+     "frist": null,
+     "neu": false
     },
     {
+     "id": "blockiert_2t",
      "text": "Keine Aufgabe länger als 2 Tage blockiert",
      "regeln": [
       "aufgabe_blockiert",
       "aufgabe_ueberfaellig"
      ],
      "messbar": true,
+     "quelle": null,
+     "ohneMessung": null,
      "hebel": [
+      "Aufgabe zuweisen",
+      "Abschließen (geprüft) / Unzureichend",
       "Blockade lösen",
-      "Neu zuweisen",
       "Aufgabe übernehmen"
      ],
-     "ohneHebel": false
+     "ohneHebel": false,
+     "frist": {
+      "art": "alter",
+      "wert": 2,
+      "einheit": "tage"
+     },
+     "neu": false
     },
     {
+     "id": "ziele_zu",
      "text": "Tages- und Wochenziele abgeschlossen (erreicht / verfehlt)",
      "regeln": [],
-     "messbar": false,
-     "hebel": [],
-     "ohneHebel": false
+     "messbar": true,
+     "quelle": "ziele",
+     "ohneMessung": null,
+     "hebel": [
+      "Ziel anlegen",
+      "Abschließen (geprüft) / Unzureichend"
+     ],
+     "ohneHebel": false,
+     "frist": null,
+     "neu": false
     }
    ],
    "hebel": [
-    "Blockade lösen",
-    "Neu zuweisen",
-    "Aufgabe übernehmen"
+    "Aufgabe zuweisen",
+    "Abschließen (geprüft) / Unzureichend",
+    "Fakt: Delegieren / Übernehmen",
+    "Ziel anlegen",
+    "Organisation akzeptieren"
    ]
   },
   "master": {
@@ -111,30 +176,78 @@
    "last": 141,
    "ziele": [
     {
+     "id": "konto_akte",
      "text": "Kein Konto ohne Personalakte, keine Dublette",
      "regeln": [
       "dokument_auffaelligkeit"
      ],
      "messbar": true,
-     "hebel": [],
-     "ohneHebel": true
+     "quelle": "konto_akte",
+     "ohneMessung": null,
+     "hebel": [
+      "Rechte und Rollen setzen"
+     ],
+     "ohneHebel": false,
+     "frist": null,
+     "neu": false
     },
     {
+     "id": "diagnose",
      "text": "Keine wiederholten Fehler im Diagnose",
      "regeln": [],
-     "messbar": false,
-     "hebel": [],
-     "ohneHebel": false
+     "messbar": true,
+     "quelle": "Quelle: Fehlerzähler der App (gleicher Fehler ≥ 2× in 7 Tagen)",
+     "ohneMessung": null,
+     "hebel": [
+      "Befund reparieren"
+     ],
+     "ohneHebel": false,
+     "frist": null,
+     "neu": false
     },
     {
+     "id": "schalter_fiche",
      "text": "Jeder Schalter mit Beschreibung und Rückweg",
      "regeln": [],
-     "messbar": false,
+     "messbar": true,
+     "quelle": "Quelle: Schalter-Verzeichnis der App (Beschreibung und Rückweg je Schalter)",
+     "ohneMessung": null,
      "hebel": [],
-     "ohneHebel": false
+     "ohneHebel": true,
+     "frist": null,
+     "neu": false
+    },
+    {
+     "id": "datenqualitaet",
+     "text": "Jede geplante Person mit Personen-ID im Plan",
+     "regeln": [],
+     "messbar": true,
+     "quelle": "Quelle: Wochenplan, nächste 28 Tage · Einheit: Planzeilen mit Namen ohne Personen-ID",
+     "ohneMessung": null,
+     "hebel": [],
+     "ohneHebel": true,
+     "frist": null,
+     "neu": true
+    },
+    {
+     "id": "lexoffice",
+     "text": "Jeder Tankbeleg in Lexoffice angekommen",
+     "regeln": [],
+     "messbar": true,
+     "quelle": "Quelle: Lexoffice-Übertragung der Tankbelege · Einheit: Belege (fehlgeschlagen, aufgegeben, über 24 Std. wartend)",
+     "ohneMessung": null,
+     "hebel": [],
+     "ohneHebel": true,
+     "frist": null,
+     "neu": true
     }
    ],
-   "hebel": []
+   "hebel": [
+    "Rechte und Rollen setzen",
+    "Aufgabe löschen (mit Grund)",
+    "Wiederherstellen aus dem Papierkorb",
+    "Planungs-Strategie wählen"
+   ]
   },
   "einsatzleiter": {
    "rolle": "Besetzt jede Schicht mit der richtigen Person am richtigen Ort.",
@@ -148,71 +261,113 @@
    "last": 264,
    "ziele": [
     {
+     "id": "unbesetzt",
      "text": "0 unbesetzte Schichten",
      "regeln": [
       "schicht_problem",
       "ma_nicht_planbar"
      ],
      "messbar": true,
+     "quelle": null,
+     "ohneMessung": null,
      "hebel": [
-      "Ersatz vorschlagen",
+      "Ersatz vorschlagen / Ersetzen",
       "Schicht umplanen",
       "Kunde informieren",
       "Akte vervollständigen",
       "Ersatz einplanen"
      ],
-     "ohneHebel": false
+     "ohneHebel": false,
+     "frist": null,
+     "neu": false
     },
     {
+     "id": "plan_bestaetigt",
      "text": "Plan zwei Tage vor Wochenbeginn bestätigt",
      "regeln": [
       "schicht_unbestaetigt"
      ],
      "messbar": true,
+     "quelle": null,
+     "ohneMessung": null,
      "hebel": [
+      "Plan senden",
       "Bestätigung nachfassen",
       "Ersatz vorschlagen"
      ],
-     "ohneHebel": false
+     "ohneHebel": false,
+     "frist": {
+      "art": "vor_woche",
+      "wert": 2,
+      "einheit": "tage"
+     },
+     "neu": false
     },
     {
+     "id": "abwesenheit_tag",
      "text": "Jede Abwesenheit am selben Tag qualifiziert",
      "regeln": [
       "abwesenheit_offen"
      ],
      "messbar": true,
+     "quelle": null,
+     "ohneMessung": null,
      "hebel": [
+      "Krankmeldung bestätigen / ablehnen",
+      "Anwesenheit qualifizieren",
       "Abwesenheit klären",
       "Ersatz einplanen"
      ],
-     "ohneHebel": false
+     "ohneHebel": false,
+     "frist": {
+      "art": "alter",
+      "wert": 1,
+      "einheit": "tage"
+     },
+     "neu": false
     },
     {
+     "id": "einweisung_nachweis",
      "text": "Keine Schicht ohne Einweisung oder gültigen Nachweis",
      "regeln": [
       "einweisung_fehlt",
       "pflicht_vor_einsatz"
      ],
      "messbar": true,
+     "quelle": null,
+     "ohneMessung": null,
      "hebel": [
+      "Ersatz vorschlagen / Ersetzen",
       "Einweisung festhalten",
-      "Person tauschen",
       "Nachweis erneuern"
      ],
-     "ohneHebel": false
+     "ohneHebel": false,
+     "frist": null,
+     "neu": false
+    },
+    {
+     "id": "notenpunkte",
+     "text": "Jeder Notenpunkt aus Fakten binnen 2 Werktagen entschieden",
+     "regeln": [],
+     "messbar": true,
+     "quelle": "Quelle: Kraftstoff-Anfragen ohne Tankbeleg (ab 7 Tagen) und offene Notenvorschläge der Notation",
+     "ohneMessung": null,
+     "hebel": [],
+     "ohneHebel": true,
+     "frist": {
+      "art": "alter",
+      "wert": 2,
+      "einheit": "werktage"
+     },
+     "neu": true
     }
    ],
    "hebel": [
-    "Ersatz vorschlagen",
-    "Schicht umplanen",
-    "Kunde informieren",
-    "Akte vervollständigen",
-    "Ersatz einplanen",
-    "Bestätigung nachfassen",
-    "Abwesenheit klären",
-    "Einweisung festhalten",
-    "Person tauschen",
-    "Nachweis erneuern"
+    "Ersatz vorschlagen / Ersetzen",
+    "Plan senden",
+    "Krankmeldung bestätigen / ablehnen",
+    "Anwesenheit qualifizieren",
+    "Kasten durchgeführt"
    ]
   },
   "lohn": {
@@ -223,39 +378,82 @@
    "last": 190,
    "ziele": [
     {
+     "id": "monatsabschluss",
      "text": "Monatsabschluss zum geplanten Datum",
      "regeln": [
       "monat_nicht_abschliessbar"
      ],
      "messbar": true,
-     "hebel": [],
-     "ohneHebel": true
+     "quelle": null,
+     "ohneMessung": null,
+     "hebel": [
+      "Ist-Zeit „Freigeben“",
+      "Monat schließen"
+     ],
+     "ohneHebel": false,
+     "frist": null,
+     "neu": false
     },
     {
+     "id": "ist_freigabe",
      "text": "Keine Ist-Zeit am Wochenende ohne Freigabe",
      "regeln": [
       "lohn_ist_abweichung"
      ],
      "messbar": true,
-     "hebel": [],
-     "ohneHebel": true
+     "quelle": null,
+     "ohneMessung": null,
+     "hebel": [
+      "Ist-Zeit „Freigeben“"
+     ],
+     "ohneHebel": false,
+     "frist": {
+      "art": "wochenende",
+      "wert": 0,
+      "einheit": "tage"
+     },
+     "neu": false
     },
     {
+     "id": "au_3t",
      "text": "Keine fehlende AU nach 3 Tagen",
      "regeln": [],
-     "messbar": false,
-     "hebel": [],
-     "ohneHebel": false
+     "messbar": true,
+     "quelle": "Quelle: Abwesenheiten (Krankmeldung ohne AU, ab 3 Tagen)",
+     "ohneMessung": null,
+     "hebel": [
+      "AU-Bescheinigung für den Mitarbeiter hochladen"
+     ],
+     "ohneHebel": false,
+     "frist": null,
+     "neu": false
     },
     {
+     "id": "vorschuss_2t",
      "text": "Vorschüsse binnen 2 Werktagen entschieden",
      "regeln": [],
-     "messbar": false,
-     "hebel": [],
-     "ohneHebel": false
+     "messbar": true,
+     "quelle": "Quelle: Anträge (Vorschuss: Status und Datum)",
+     "ohneMessung": null,
+     "hebel": [
+      "Vorschuss genehmigen / ablehnen",
+      "Genehmigten Vorschuss vom Lohn abziehen"
+     ],
+     "ohneHebel": false,
+     "frist": {
+      "art": "alter",
+      "wert": 2,
+      "einheit": "werktage"
+     },
+     "neu": false
     }
    ],
-   "hebel": []
+   "hebel": [
+    "Ist-Zeit „Freigeben“",
+    "Vorschuss genehmigen / ablehnen",
+    "Genehmigten Vorschuss vom Lohn abziehen",
+    "Urlaubskonto prüfen"
+   ]
   },
   "verwaltung": {
    "rolle": "Hält die Akten: Personen, Kunden, Baustellen, Nachweise.",
@@ -265,47 +463,76 @@
    "last": 148,
    "ziele": [
     {
+     "id": "nachweis_schicht",
      "text": "Kein Nachweis läuft vor einer geplanten Schicht ab",
      "regeln": [
       "nachweis_laeuft_ab",
       "pflicht_vor_einsatz"
      ],
      "messbar": true,
+     "quelle": null,
+     "ohneMessung": null,
      "hebel": [
       "Nachweis erneuern",
       "Einsatz prüfen",
       "Person tauschen"
      ],
-     "ohneHebel": false
+     "ohneHebel": false,
+     "frist": null,
+     "neu": false
     },
     {
+     "id": "nicht_planbar",
      "text": "Kein Mitarbeiter „nicht planbar“ wegen unvollständiger Akte",
      "regeln": [
       "ma_nicht_planbar"
      ],
      "messbar": true,
+     "quelle": null,
+     "ohneMessung": null,
      "hebel": [
-      "Akte vervollständigen",
+      "Nachweis erneuern",
+      "Mitarbeiter anlegen / ändern",
       "Ersatz einplanen"
      ],
-     "ohneHebel": false
+     "ohneHebel": false,
+     "frist": null,
+     "neu": false
     },
     {
+     "id": "stammdaten",
      "text": "Stammdaten vollständig für jede geplante Person",
      "regeln": [
       "dokument_auffaelligkeit"
      ],
      "messbar": true,
+     "quelle": "konto_akte",
+     "ohneMessung": null,
+     "hebel": [
+      "Mitarbeiter anlegen / ändern"
+     ],
+     "ohneHebel": false,
+     "frist": null,
+     "neu": false
+    },
+    {
+     "id": "unfall",
+     "text": "Jeder Arbeitsunfall im Verbandbuch bearbeitet",
+     "regeln": [],
+     "messbar": true,
+     "quelle": "Quelle: Verbandbuch (bearbeitet)",
+     "ohneMessung": null,
      "hebel": [],
-     "ohneHebel": true
+     "ohneHebel": true,
+     "frist": null,
+     "neu": true
     }
    ],
    "hebel": [
     "Nachweis erneuern",
-    "Einsatz prüfen",
-    "Person tauschen",
-    "Akte vervollständigen",
-    "Ersatz einplanen"
+    "Mitarbeiter anlegen / ändern",
+    "BG-Unfallanzeige erstattet",
+    "AU-Bescheinigung hochladen"
    ]
   },
   "lnb": {
@@ -316,19 +543,31 @@
    "last": 111,
    "ziele": [
     {
+     "id": "ln_3t",
      "text": "LN der Woche spätestens 3 Werktage danach versendet",
      "regeln": [
       "ln_fehlt",
       "ln_freigabe_ohne_empfaenger"
      ],
      "messbar": true,
+     "quelle": null,
+     "ohneMessung": null,
      "hebel": [
+      "LN freigeben",
+      "LN versenden (Vorschau, Senden)",
       "LN vorbereiten",
       "Sakra erinnern"
      ],
-     "ohneHebel": false
+     "ohneHebel": false,
+     "frist": {
+      "art": "nach_woche",
+      "wert": 3,
+      "einheit": "werktage"
+     },
+     "neu": false
     },
     {
+     "id": "ln_unterschrift",
      "text": "0 LN ohne Unterschrift oder Dokument",
      "regeln": [
       "ln_unterschrift_fehlt",
@@ -336,10 +575,18 @@
       "ln_zuordnung_abweichung"
      ],
      "messbar": true,
-     "hebel": [],
-     "ohneHebel": true
+     "quelle": null,
+     "ohneMessung": null,
+     "hebel": [
+      "Rücklauf prüfen / Korrektur anfordern",
+      "Nachweis-Vorlage wählen"
+     ],
+     "ohneHebel": false,
+     "frist": null,
+     "neu": false
     },
     {
+     "id": "ruecklauf_2t",
      "text": "Jeder Rücklauf binnen 2 Werktagen geprüft",
      "regeln": [
       "ln_ruecklauf_zu_pruefen",
@@ -347,16 +594,25 @@
       "ln_abgelehnt"
      ],
      "messbar": true,
+     "quelle": null,
+     "ohneMessung": null,
      "hebel": [
-      "Korrektur anfordern"
+      "Rücklauf prüfen / Korrektur anfordern"
      ],
-     "ohneHebel": false
+     "ohneHebel": false,
+     "frist": {
+      "art": "alter",
+      "wert": 2,
+      "einheit": "werktage"
+     },
+     "neu": false
     }
    ],
    "hebel": [
-    "LN vorbereiten",
-    "Sakra erinnern",
-    "Korrektur anfordern"
+    "LN freigeben",
+    "LN versenden (Vorschau, Senden)",
+    "Rücklauf prüfen / Korrektur anfordern",
+    "Nachweis-Vorlage wählen"
    ]
   },
   "projektmanager": {
@@ -370,35 +626,59 @@
    "last": 70,
    "ziele": [
     {
+     "id": "lv_verbrauch",
      "text": "Verbrauch jeder LV-Hülle ≤ Baufortschritt",
      "regeln": [
       "lv_alarm"
      ],
      "messbar": true,
+     "quelle": null,
+     "ohneMessung": null,
      "hebel": [
+      "Soll je Funktion setzen",
+      "Machbarkeit prüfen und entscheiden",
       "Nachtrag erfassen",
       "Machbarkeit prüfen"
      ],
-     "ohneHebel": false
+     "ohneHebel": false,
+     "frist": null,
+     "neu": false
     },
     {
+     "id": "nachtrag_frueh",
      "text": "Nachtrag vor Erschöpfung einer Hülle eingereicht",
      "regeln": [],
-     "messbar": false,
-     "hebel": [],
-     "ohneHebel": false
+     "messbar": true,
+     "quelle": "lv_erschoepft",
+     "ohneMessung": null,
+     "hebel": [
+      "Nachtrag erfassen / einreichen"
+     ],
+     "ohneHebel": false,
+     "frist": null,
+     "neu": false
     },
     {
+     "id": "ausser_lv",
      "text": "Keine Stunde außerhalb des LV ohne Nachtrag",
      "regeln": [],
-     "messbar": false,
-     "hebel": [],
-     "ohneHebel": false
+     "messbar": true,
+     "quelle": "Quelle: Wochenplan × LV-Soll × Nachträge",
+     "ohneMessung": null,
+     "hebel": [
+      "Mehrleistung bestätigen",
+      "Nachtrag erfassen / einreichen"
+     ],
+     "ohneHebel": false,
+     "frist": null,
+     "neu": false
     }
    ],
    "hebel": [
-    "Nachtrag erfassen",
-    "Machbarkeit prüfen"
+    "Nachtrag erfassen / einreichen",
+    "Mehrleistung bestätigen",
+    "Machbarkeit prüfen und entscheiden",
+    "Soll je Funktion setzen"
    ]
   },
   "kraftstoff": {
@@ -409,37 +689,65 @@
    "last": 100,
    "ziele": [
     {
+     "id": "beleg_48h",
      "text": "Jeder Tankbeleg binnen 48 Std. geprüft",
      "regeln": [
       "kraftstoff_offen"
      ],
      "messbar": true,
+     "quelle": null,
+     "ohneMessung": null,
      "hebel": [
+      "Tankbeleg prüfen",
+      "Zuordnung freigeben / verwerfen",
       "Anfrage entscheiden"
      ],
-     "ohneHebel": false
+     "ohneHebel": false,
+     "frist": {
+      "art": "alter",
+      "wert": 48,
+      "einheit": "stunden"
+     },
+     "neu": false
     },
     {
+     "id": "lexoffice",
      "text": "Jeder freigegebene Beleg an Lexoffice gesendet",
      "regeln": [
       "beleg_fehlt"
      ],
      "messbar": true,
-     "hebel": [],
-     "ohneHebel": true
+     "quelle": null,
+     "ohneMessung": null,
+     "hebel": [
+      "An Lexoffice senden"
+     ],
+     "ohneHebel": false,
+     "frist": null,
+     "neu": false
     },
     {
+     "id": "anfrage",
      "text": "Keine Anfrage beim Büro blockiert",
      "regeln": [
       "anforderung_ueberfaellig_kraftstoff"
      ],
      "messbar": true,
-     "hebel": [],
-     "ohneHebel": true
+     "quelle": null,
+     "ohneMessung": null,
+     "hebel": [
+      "Tankgeld-Anfrage entscheiden"
+     ],
+     "ohneHebel": false,
+     "frist": null,
+     "neu": false
     }
    ],
    "hebel": [
-    "Anfrage entscheiden"
+    "Tankbeleg prüfen",
+    "Tankgeld-Anfrage entscheiden",
+    "Zuordnung freigeben / verwerfen",
+    "An Lexoffice senden"
    ]
   },
   "fuhrpark": {
@@ -450,32 +758,60 @@
    "last": 101,
    "ziele": [
     {
+     "id": "tuev",
      "text": "0 geplante Fahrzeuge mit abgelaufenem TÜV",
      "regeln": [
       "fahrzeug_tuev_laeuft_ab"
      ],
      "messbar": true,
-     "hebel": [],
-     "ohneHebel": true
+     "quelle": null,
+     "ohneMessung": null,
+     "hebel": [
+      "TÜV-Termin für das Fahrzeug vereinbaren",
+      "Fahrzeug zuordnen / entziehen"
+     ],
+     "ohneHebel": false,
+     "frist": null,
+     "neu": false
     },
     {
+     "id": "fuehrerschein",
      "text": "0 geplante Fahrer ohne gültigen Führerschein",
      "regeln": [
       "fuehrerschein_laeuft_ab"
      ],
      "messbar": true,
-     "hebel": [],
-     "ohneHebel": true
+     "quelle": null,
+     "ohneMessung": null,
+     "hebel": [
+      "Erneuerung des Führerscheins anstoßen"
+     ],
+     "ohneHebel": false,
+     "frist": null,
+     "neu": false
     },
     {
+     "id": "schaden",
      "text": "Jeder Schaden und jeder Arbeitsunfall bearbeitet",
      "regeln": [],
-     "messbar": false,
-     "hebel": [],
-     "ohneHebel": false
+     "messbar": true,
+     "quelle": "Quelle: Schadensmeldungen (Status) und Verbandbuch (bearbeitet)",
+     "ohneMessung": null,
+     "hebel": [
+      "Schaden bearbeiten",
+      "Arbeitsunfall als bearbeitet markieren"
+     ],
+     "ohneHebel": false,
+     "frist": null,
+     "neu": false
     }
    ],
-   "hebel": []
+   "hebel": [
+    "Fahrzeug zuordnen / entziehen",
+    "Übergabe dokumentieren",
+    "Schaden bearbeiten",
+    "Arbeitsunfall als bearbeitet markieren"
+   ]
   },
   "material": {
    "rolle": "Bringt das richtige Material auf die Baustelle und holt es zurück.",
@@ -485,31 +821,60 @@
    "last": 132,
    "ziele": [
     {
+     "id": "bereit",
      "text": "Material vor jeder Schicht bereit",
      "regeln": [
       "material_nicht_bereit",
       "bestand_niedrig"
      ],
      "messbar": true,
+     "quelle": null,
+     "ohneMessung": null,
      "hebel": [
-      "Bereitstellung klären",
+      "Bereitstellung bestätigen",
+      "Nachbestellen prüfen",
       "Schicht verschieben"
      ],
-     "ohneHebel": false
+     "ohneHebel": false,
+     "frist": null,
+     "neu": false
     },
     {
-     "text": "Rückgaben nach jedem Baustellenende, kein Mietmaterial verspätet",
+     "id": "rueckgabe_ende",
+     "text": "Rückgaben nach jedem Baustellenende",
      "regeln": [
       "material_rueckgabe_ueberfaellig"
      ],
      "messbar": true,
-     "hebel": [],
-     "ohneHebel": true
+     "quelle": null,
+     "ohneMessung": null,
+     "hebel": [
+      "Rückgabe buchen"
+     ],
+     "ohneHebel": false,
+     "frist": null,
+     "neu": false
+    },
+    {
+     "id": "miete",
+     "text": "Kein Mietmaterial verspätet zurückgegeben",
+     "regeln": [],
+     "messbar": true,
+     "quelle": "Quelle: Mietmaterial (geplante Rückgabe)",
+     "ohneMessung": null,
+     "hebel": [
+      "Rückgabe buchen"
+     ],
+     "ohneHebel": false,
+     "frist": null,
+     "neu": false
     }
    ],
    "hebel": [
-    "Bereitstellung klären",
-    "Schicht verschieben"
+    "Bereitstellung bestätigen",
+    "Rückgabe buchen",
+    "Nachbestellen prüfen",
+    "Material einem Einsatz zuordnen"
    ]
   },
   "unterkunft": {
@@ -520,35 +885,59 @@
    "last": 82,
    "ziele": [
     {
+     "id": "entscheidung",
      "text": "Keine entfernte Schicht ohne Entscheidung Unterkunft oder Tankgeld",
      "regeln": [
       "unterkunft_fehlt"
      ],
      "messbar": true,
+     "quelle": null,
+     "ohneMessung": null,
      "hebel": [
-      "Unterkunft entscheiden",
-      "Tankgeld statt Bett"
+      "Entscheidung festhalten (Unterkunft oder Tankgeld)"
      ],
-     "ohneHebel": false
+     "ohneHebel": false,
+     "frist": null,
+     "neu": false
     },
     {
+     "id": "anpassung",
      "text": "Buchungen nach jeder Planänderung angepasst",
      "regeln": [],
-     "messbar": false,
-     "hebel": [],
-     "ohneHebel": false
+     "messbar": true,
+     "quelle": "Quelle: Planänderungen × „Belegung angepasst“",
+     "ohneMessung": null,
+     "hebel": [
+      "Belegung ändern"
+     ],
+     "ohneHebel": false,
+     "frist": {
+      "art": "alter",
+      "wert": 2,
+      "einheit": "werktage"
+     },
+     "neu": false
     },
     {
+     "id": "leer",
      "text": "Keine bezahlte Unterkunft ohne Belegung",
      "regeln": [],
-     "messbar": false,
-     "hebel": [],
-     "ohneHebel": false
+     "messbar": true,
+     "quelle": "Quelle: Verträge × Belegungen (letzte 28 Nächte)",
+     "ohneMessung": null,
+     "hebel": [
+      "Vertrag beenden / stornieren"
+     ],
+     "ohneHebel": false,
+     "frist": null,
+     "neu": false
     }
    ],
    "hebel": [
-    "Unterkunft entscheiden",
-    "Tankgeld statt Bett"
+    "Entscheidung festhalten (Unterkunft oder Tankgeld)",
+    "Belegung ändern",
+    "Vertrag beenden / stornieren",
+    "Parameter bearbeiten"
    ]
   },
   "fahrgemeinschaft": {
@@ -559,21 +948,41 @@
    "last": 56,
    "ziele": [
     {
-     "text": "Jede geplante Person mit bestätigter Fahrt, keine Gruppe ohne Fahrer",
+     "id": "fahrt_person",
+     "text": "Jede geplante Person mit bestätigter Fahrt",
+     "regeln": [],
+     "messbar": true,
+     "quelle": "Quelle: Antworten der Mitarbeiter-App („Ich komme“, „Kann nicht mitfahren“)",
+     "ohneMessung": null,
+     "hebel": [
+      "Vorschlag bestätigen (Fahrer, Fahrzeug, Treffpunkt)"
+     ],
+     "ohneHebel": false,
+     "frist": null,
+     "neu": false
+    },
+    {
+     "id": "gruppe_fahrer",
+     "text": "Keine Gruppe ohne Fahrer nach einer Änderung",
      "regeln": [
       "fahrt_nach_planaenderung"
      ],
      "messbar": true,
+     "quelle": null,
+     "ohneMessung": null,
      "hebel": [
-      "Gruppe neu bilden",
+      "Gruppe neu bilden nach Planänderung",
       "Plan prüfen"
      ],
-     "ohneHebel": false
+     "ohneHebel": false,
+     "frist": null,
+     "neu": false
     }
    ],
    "hebel": [
-    "Gruppe neu bilden",
-    "Plan prüfen"
+    "Vorschlag bestätigen (Fahrer, Fahrzeug, Treffpunkt)",
+    "Vorschlag ablehnen",
+    "Gruppe neu bilden nach Planänderung"
    ]
   },
   "qm": {
@@ -584,49 +993,96 @@
    "last": 114,
    "ziele": [
     {
+     "id": "nk_5t",
      "text": "Jede Nichtkonformität binnen 5 Werktagen bewertet",
      "regeln": [
       "nk_bewertung_offen"
      ],
      "messbar": true,
-     "hebel": [],
-     "ohneHebel": true
+     "quelle": null,
+     "ohneMessung": null,
+     "hebel": [
+      "Nichtkonformität bewerten"
+     ],
+     "ohneHebel": false,
+     "frist": {
+      "art": "alter",
+      "wert": 5,
+      "einheit": "werktage"
+     },
+     "neu": false
     },
     {
+     "id": "massnahme",
      "text": "Keine Maßnahme verspätet",
      "regeln": [
       "nk_frist_ueberschritten"
      ],
      "messbar": true,
-     "hebel": [],
-     "ohneHebel": true
+     "quelle": null,
+     "ohneMessung": null,
+     "hebel": [
+      "Abschließen (geprüft) / Unzureichend"
+     ],
+     "ohneHebel": false,
+     "frist": null,
+     "neu": false
     },
     {
+     "id": "wirksamkeit",
      "text": "Wirksamkeit jeder abgeschlossenen Maßnahme geprüft",
      "regeln": [
       "nk_wirksamkeit_offen"
      ],
      "messbar": true,
-     "hebel": [],
-     "ohneHebel": true
+     "quelle": null,
+     "ohneMessung": null,
+     "hebel": [
+      "Wirksamkeit prüfen"
+     ],
+     "ohneHebel": false,
+     "frist": null,
+     "neu": false
     },
     {
+     "id": "einweisung",
      "text": "Keine Schicht ohne Einweisung",
      "regeln": [
       "einweisung_fehlt",
       "kontrolle_offen"
      ],
      "messbar": true,
+     "quelle": null,
+     "ohneMessung": null,
      "hebel": [
+      "Einweisung Pflicht setzen",
+      "Kontrolle vervollständigen",
       "Einweisung festhalten",
       "Person tauschen"
      ],
-     "ohneHebel": false
+     "ohneHebel": false,
+     "frist": null,
+     "neu": false
+    },
+    {
+     "id": "unfall_ursache",
+     "text": "Ursache jedes Arbeitsunfalls bewertet",
+     "regeln": [],
+     "messbar": true,
+     "quelle": "Quelle: Nichtkonformitäten aus Arbeitsunfällen (Bewertung)",
+     "ohneMessung": null,
+     "hebel": [],
+     "ohneHebel": true,
+     "frist": null,
+     "neu": true
     }
    ],
    "hebel": [
-    "Einweisung festhalten",
-    "Person tauschen"
+    "Nichtkonformität bewerten",
+    "Wirksamkeit prüfen",
+    "Abschließen (geprüft) / Unzureichend",
+    "Kontrolle vervollständigen",
+    "Einweisung Pflicht setzen"
    ]
   },
   "statistiker": {
@@ -637,21 +1093,43 @@
    "last": 22,
    "ziele": [
     {
+     "id": "wirtschaft",
      "text": "Wirtschaftlichkeit jeder aktiven Baustelle aktuell",
      "regeln": [],
-     "messbar": false,
-     "hebel": [],
-     "ohneHebel": false
+     "messbar": true,
+     "quelle": "Quelle: aktive Projekte × „Wirtschaftlichkeit geprüft“",
+     "ohneMessung": null,
+     "hebel": [
+      "Befund anlegen und den Eigentümer benachrichtigen"
+     ],
+     "ohneHebel": false,
+     "frist": {
+      "art": "alter",
+      "wert": 7,
+      "einheit": "tage"
+     },
+     "neu": false
     },
     {
+     "id": "befund",
      "text": "Jeder Befund mit Ergebnis abgeschlossen",
      "regeln": [],
-     "messbar": false,
-     "hebel": [],
-     "ohneHebel": false
+     "messbar": true,
+     "quelle": "befunde",
+     "ohneMessung": null,
+     "hebel": [
+      "Befund abschließen"
+     ],
+     "ohneHebel": false,
+     "frist": null,
+     "neu": false
     }
    ],
-   "hebel": []
+   "hebel": [
+    "Befund abschließen",
+    "Pauschale setzen / entfernen",
+    "Rechnung bezahlt / offen markieren"
+   ]
   }
  },
  "extra": {

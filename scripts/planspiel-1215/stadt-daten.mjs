@@ -9,18 +9,26 @@ import fs from "node:fs"; import path from "node:path";
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
 const D = path.join(ROOT, "docs/planspiel-1215");
 const { PROFIL_REGELKREISE } = await import(path.join(ROOT, "src/modules/zwillingRegler/etape4/profilRegelkreis.js"));
-const { OPTION_ZEILE } = await import(path.join(ROOT, "src/modules/zwillingRegler/q1Konzept/aktoren.js"));
+// Ziele et Hebel : EXACTEMENT les fonctions de l'app (leitstand/ziele.js, q1Konzept/aktoren.js) — paires séparées, leviers du ch. 11,
+// leviers par objectif ; « gemessen » = une règle OU une source de mesure de l'app (QUELLE_ZIELE / QUELLEN_MESSEN), sauf OHNE_QUELLE.
+const ZL = await import(path.join(ROOT, "src/modules/zwillingRegler/leitstand/ziele.js"));
+const { zielHebel } = await import(path.join(ROOT, "src/modules/zwillingRegler/q1Konzept/aktoren.js"));
+// la clé zwilling:messung_alles_1213 est « an » en production : chaque objectif reçoit sa source, et 6 objectifs s'ajoutent (messung/ziele.js)
+const MZ = await import(path.join(ROOT, "src/modules/zwillingRegler/messung/ziele.js"));
 const KAT = JSON.parse(fs.readFileSync(path.join(ROOT, "docs/ZWILLING-1213/KATALOG-1213.json"), "utf8"));
 const L = JSON.parse(fs.readFileSync(path.join(D, "listen.json"), "utf8"));
 
 const last = {}; KAT.forEach((z) => (z.v || []).forEach((p) => { last[p] = (last[p] || 0) + 1; }));
 const profile = {};
 for (const [id, p] of Object.entries(PROFIL_REGELKREISE)) {
-  const ziele = p.ziele.map((z) => {
-    const hebel = [...new Set(z.regeln.flatMap((r) => Object.entries(OPTION_ZEILE[r] || {}).filter(([, zeile]) => zeile).map(([t]) => t)))];
-    return { text: z.text, regeln: z.regeln, messbar: z.regeln.length > 0, hebel, ohneHebel: z.regeln.length > 0 && hebel.length === 0 };
+  const d = ZL.zieleDefinition(id), kap = ZL.HEBEL[id] || [];
+  const ziele = [...(d ? d.ziele : []), ...((MZ.EXTRA_ZIELE[id] || []).map((z) => ({ ...z, extra: true })))].map((z) => {
+    const k = `${id}:${z.id}`, mess = MZ.MESSUNG_ZIELE[k] || null, ohne = mess ? null : ZL.OHNE_QUELLE[k] || null, quelle = mess ? mess.text : ZL.QUELLE_ZIELE[k] || null;
+    const hebel = zielHebel(id, z.id, { profilHebel: kap, regeln: z.regeln }).map((x) => x.text);
+    const messbar = !ohne && (z.regeln.length > 0 || !!quelle);
+    return { id: z.id, text: z.text, regeln: z.regeln, messbar, quelle, ohneMessung: ohne, hebel, ohneHebel: hebel.length === 0, frist: ZL.SCHWELLEN[k] || MZ.MESSUNG_SCHWELLEN[k] || null, neu: !!z.extra };
   });
-  profile[id] = { rolle: p.rolle, glied: p.glied || null, glieder: p.glieder || null, bedingung: p.bedingung || null, last: last[id] || 0, ziele, hebel: [...new Set(ziele.flatMap((z) => z.hebel))] };
+  profile[id] = { rolle: p.rolle, glied: p.glied || null, glieder: p.glieder || null, bedingung: p.bedingung || null, last: last[id] || 0, ziele, hebel: kap.map((x) => x.text) };
 }
 const bereiche = {}; L.module.forEach((m) => { (bereiche[m.bereich] = bereiche[m.bereich] || []).push({ view: m.view, modul: m.modul, satz: m.satz, simulator: m.simulator || null }); });
 

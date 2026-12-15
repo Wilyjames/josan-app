@@ -156,7 +156,7 @@ window.PL = (() => {
   // ---------- accès aux couches du relevé ----------
   const ROH = new Map(), BEZ = new Map();
   const schichten = () => Z.SCHICHTEN.filter((s) => s.name !== "essenz");
-  function roh(id) { if (ROH.has(id)) return ROH.get(id); let r = null; for (const s of schichten()) if (s.info) { try { r = s.info(id, CTX); } catch (e) { r = null; } if (r) break; } ROH.set(id, r); return r; }
+  function roh(id) { if (ROH.has(id)) return ROH.get(id); let r = null; for (const s of schichten()) if (s.info) { try { r = s.info(id, CTX); } catch (e) { r = null; } if (r) break; } if (r && window.PL_KORREKTUR) r = window.PL_KORREKTUR(id, r); ROH.set(id, r); return r; }
   function geste(fn, id) { for (const s of schichten()) if (s[fn]) { try { const r = s[fn](id, CTX); if (r && (!Array.isArray(r) || r.length)) return r; } catch (e) { /* une couche ne casse jamais la page */ } } return null; }
   function bezug(id) { if (BEZ.has(id)) return BEZ.get(id); const S = new Set(); for (const s of schichten()) if (s.bezug) { try { (s.bezug(id, CTX) || []).forEach((x) => { if (x && x !== id) S.add(x); }); } catch (e) { /* */ } } const l = [...S].filter((x) => gibt(x)); BEZ.set(id, l); return l; }
   const gibt = (id) => ORT.has(id) || !!roh(id);
@@ -243,7 +243,10 @@ window.PL = (() => {
   const KOMM = () => KAT.filter((z) => z.d === "kommunikation");
   // ce que le Mitarbeiter déclenche et qui arrive chez un profil ; ce qu'un profil reçoit en tout
   function austausch(p) {
-    const vomMa = KAT.filter((z) => hatH(z, "mitarbeiter") && (z.v || []).includes(p)), anMa = KAT.filter((z) => (z.v || []).includes("mitarbeiter") && hatH(z, p));
+    // relevé du code de l'app (stadt/mitarbeiter-app.json) : qui reçoit ce que le Mitarbeiter envoie, qui lui écrit — et non la colonne « v » du catalogue
+    const MA = GEN.mitarbeiter || { vom: [], an: [] };
+    const vomMa = MA.vom.filter((x) => x.an.includes(p)).map((x) => ({ e: x.e, b: x.kanal, folge: x.folge, quelle: x.quelle }));
+    const anMa = MA.an.filter((x) => x.von.includes(p)).map((x) => ({ e: x.e, b: x.kanal, inhalt: x.inhalt, quelle: x.quelle }));
     return { vomMa, anMa };
   }
 
