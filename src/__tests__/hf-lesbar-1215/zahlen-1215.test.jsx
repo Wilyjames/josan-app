@@ -3,8 +3,8 @@
 //  Les VRAIS composants rendus côté serveur sur le monde factice fixe ./zahlen-1215.welt.js, dont chaque valeur attendue est
 //  calculée à la main dans son en-tête :
 //   8 (R52) chaque pourcentage de la chaîne dit sa fenêtre (dates), sa base et le dernier maillon pris en compte — Lage
-//      (héros du Leitstand), Leitstand (Kette der Stunde im Detail), Kette (KettePremium), Ziele (KettenZielBand) ; le héros
-//      des Ziele et Mein Zwilling › Regler : banc Chromium zahlen-1215-chromium.test.js ;
+//      (héros du Leitstand), Leitstand (Kette der Stunde im Detail), Kette (KettePremium) ; le héros des Ziele et
+//      Mein Zwilling › Regler (ZielePremium, monté) : banc Chromium zahlen-1215-chromium.test.js ;
 //   9 (R54) Kraftstoff : « unbekannt » au lieu de 0,00 € ; sous-total connu, vrais zéros et montants manquants séparés ;
 //  12 (R56) Selbstständigkeit : « 765 Katalogeinträge, heute 0 ausgeführt (laut Protokoll) », les deux nombres calculés.
 //  Clé AUS (absente, « aus », autre valeur) : même HTML sous les trois formes, aucun mot ajouté.
@@ -26,7 +26,7 @@ const BASIS = {
 const LB = "hotfix:lesbar_1215";
 const AUS_FORMEN = [["absente", {}], ["« aus »", { [LB]: "aus" }], ["autre valeur", { [LB]: "AN" }]];
 const text = (html) => html.replace(/<style[\s\S]*?<\/style>/g, "").replace(/<br\/>/g, " ").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&quot;/g, "\"").replace(/&#x27;/g, "'").replace(/\s+/g, " ");
-const rahmen = (html) => [...html.matchAll(/<(?:span|small) data-lesbar="rahmen">([\s\S]*?)<\/(?:span|small)>/g)].map((m) => text(m[1]).trim().replace(/^· /, ""));
+const rahmen = (html) => [...html.matchAll(/<(?:span|small) data-lesbar="rahmen"[^>]*>([\s\S]*?)<\/(?:span|small)>/g)].map((m) => text(m[1]).trim().replace(/^· /, ""));
 
 // Les valeurs d'or (calculées à la main : voir l'en-tête de zahlen-1215.welt.js). Entre un nombre et « km » / « l » : l'espace
 // insécable (\u00a0) de la tuile d'hier (vorausO2.js).
@@ -154,10 +154,11 @@ describe("K8 (R52) · fenêtre, base et dernier maillon près de chaque pourcent
     expect(text(kette)).toMatch(/Angekommen 208 Std\. bis „Bestätigt“ · 92,9 % · 208 von 224 Std · KW 50–51 /);   // le lot 3, intact
     expect(rahmen(kette)).toEqual([GOLD.kette]);
   });
-  it("AN · Ziele (KettenZielBand) : le maillon 1 dit ses dates", async () => {
+  it("AN · Ziele (KettenZielBand) : le maillon 1 garde la ligne du lot 3 — le cadre est au-dessus, dans le héros (banc Chromium)", async () => {
     await uhr();
     const { ziele } = await welt({ [LB]: "an" });
-    expect(text(ziele)).toContain("aus Wochenplan · KW 50–51 · 07.12.–15.12.2026");
+    expect(text(ziele)).toContain("224 Std. aus Wochenplan · KW 50–51 Basis");   // à 390, une date de plus chevauchait le numéro du maillon
+    expect(rahmen(ziele)).toEqual([]);
   });
   it.each(AUS_FORMEN)("AUS (%s) : Lage, Leitstand, Kette, Ziele identiques à la clé absente, sans cadre", async (_n, k) => {
     await uhr();
