@@ -15,6 +15,13 @@
 //   · quellen.dossiers     = ablaufGesten.liste() de src/modules/tagesbericht/ablaufRepository.js
 //                            (state:ketten + state:koordination, folgeLage de ablauf.js) → { ketten: [{ kette, lage }] } ou { fehler }.
 //                            Pour « Du bist dran » / « Kommt bald zu dir ». Absent ou { fehler } : « nicht gelesen ».
+//   · quellen.meinZwilling = { profil: <rôle de la personne connectée>, antwort: meinZwillingProfilLesen(tagesberichtRepository) }
+//                            de src/modules/zwillingRegler/q2/meinZwillingProfil.js (RPC zwilling_mein_zwilling_profil_lesen, repli
+//                            tagesbericht_mein_zwilling_lesen). LA source de « Du bist dran » pour SON profil : la file servie au serveur
+//                            (paie / geld jamais dans `schritte` ; en titre seul dans `schritte_nur_titel` → « Bleibt bei dir »).
+//   · quellen.verteilungLesung = profilVerteilungRepository.lesen() de src/modules/tagesbericht/profilVerteilung.js
+//                            (RPC netz_profil_verteilung_lesen, Leitung) : `versionen` dit si une version après la v2 (v3) s'applique.
+//                            v3 appliquée + modelle lus → profils lus dans les Vorlagen ; v3 appliquée sans modelle → nicht gemessen.
 //   · quellen.profilNamen  = DROLE_LABEL de src/lib/roles.js (le nom allemand de chaque profil). Absent : le code du profil.
 //
 //  Règles (contrat docs/planspiel-1215/INTEGRATION.md, fond V23) :
@@ -64,7 +71,7 @@ function modelleKarte(quellen) {
  * traeger : "profil" (un profil), "teile" (parties parallèles), "funktion" (détenteur de la fonction ce jour-là).
  * Pure : ne lit que la v2 (et les modèles pour la fonction / la Frist, s'ils sont là).
  */
-export function ablaufModelle(v2, { teileAn = true, modelle = null } = {}) {
+export function ablaufModelle(v2, { teileAn = true, modelle = null, ausVorlagen = false } = {}) {
   const nein = new Map(liste(v2 && v2.nicht_anwendbar).map((x) => [`${txt(x.ablauf_id)}#${Number(x.nr)}`, x]));
   return liste(v2 && v2.ablaeufe).map((a) => {
     const roh = [];
@@ -81,11 +88,14 @@ export function ablaufModelle(v2, { teileAn = true, modelle = null } = {}) {
       roh.splice(i < 0 ? roh.length : i + 1, 0, { nr: null, titel: txt(n.titel), namen: [txt(n.titel)], profil: n.profil || null, teile: liste(n.teile).length ? n.teile : null, funktion_id: txt(n.funktion_id) || null, frist: Number.isFinite(n.frist_werktage) ? n.frist_werktage : null, quelle: "v2_neu" });
     }
     const srv = modelle ? modelle.get(txt(a.id)) || null : null;
-    const schritte = roh.map((s, i) => {
+    const schritte = roh.map((s0, i) => {
+      let s = s0;
       const nr = i + 1;
       const namen = s.namen || [s.titel];
       const m = srv ? srv.find((x) => istObj(x) && namen.includes(txt(x.titel))) || null : null;   // identité = un titre de la kennung (comme la v2)
       const k = m && s.kennung ? s.kennung.find((y) => y.t === txt(m.titel)) : null;
+      // une version plus récente que la v2 au serveur (v3) : profil / teile tels que les Vorlagen de la prod les donnent
+      if (ausVorlagen && m) s = { ...s, profil: txt(m.profil) || null, teile: liste(m.teile).length ? m.teile : null, grund: txt(m.profil) || liste(m.teile).length ? null : s.grund };
       const teile = s.teile && teileAn ? s.teile.map((t) => ({ profil: txt(t.profil), titel: txt(t.titel), frist: Number.isFinite(t.frist_werktage) ? t.frist_werktage : null })) : null;
       const traeger = teile ? "teile" : s.profil ? "profil" : "funktion";
       return {
@@ -170,14 +180,22 @@ export function lesenAblaeufe(quellen = {}, { profil = null, heute = null } = {}
   const p = txt(profil) || null;
   const pName = p ? nameVon(q, p) : null;
 
-  const verteilungAn = sch["netz:profil_verteilung_1207"] === true && sch["netz:profil_empfang_1206"] === true;
+  const schalterAn = sch["netz:profil_verteilung_1207"] === true && sch["netz:profil_empfang_1206"] === true;
   const teileAn = sch["netz:profil_teile_1206"] === true;
   const mk = modelleKarte(q);
-  const modelle = ablaufModelle(v2, { teileAn: verteilungAn ? teileAn : true, modelle: mk });
+  // une version appliquée APRÈS la v2 (v3, migration 20261208000700) : lue au serveur (profilVerteilungRepository.lesen, champ versionen)
+  const vl = q.verteilungLesung;
+  const v3 = istObj(vl) && !istFehler(vl) && Array.isArray(vl.versionen)
+    ? vl.versionen.some((x) => istObj(x) && x.gilt === true && x.art === "anwenden" && Number(x.version) >= 2) : null;
+  const ausVorlagen = v3 === true && !!mk;
+  const verteilungAn = schalterAn && !(v3 === true && !mk);
+  const modelle = ablaufModelle(v2, { teileAn: verteilungAn ? teileAn : true, modelle: mk, ausVorlagen });
+  if (v3 === null) nichtGemessen.push({ id: "v3", text: "Ob nach der Verteilung v2 eine spätere Verteilung übernommen wurde: nicht gelesen. Gezeigt wird die Verteilung v2." });
+  else if (v3 && !mk) nichtGemessen.push({ id: "v3", text: "Eine spätere Verteilung als v2 gilt, die Vorlagen sind aber nicht gelesen: wer welchen Schritt trägt, ist nicht gemessen." });
   const alleSchritte = modelle.reduce((s, a) => s + a.schritte.length, 0);
   const beiFunktion = modelle.flatMap((a) => a.schritte.filter((s) => s.traeger === "funktion").map((s) => ({ ablauf: a.id, nr: s.nr })));
 
-  if (!verteilungAn) {
+  if (!schalterAn) {
     const nl = ABLAEUFE_SCHLUESSEL.slice(0, 2).some((k) => sch[k] === null);
     nichtGemessen.push({ id: "verteilung", text: nl ? "Ob die Profil-Verteilung an ist, wurde nicht gelesen. Wer welchen Schritt trägt: nicht gemessen." : "Die Profil-Verteilung ist aus: die Schritte gehen an die Person, die die Funktion trägt. Wer welchen Schritt trägt: nicht gemessen." });
   } else if (sch["netz:profil_teile_1206"] !== true) {
@@ -189,8 +207,8 @@ export function lesenAblaeufe(quellen = {}, { profil = null, heute = null } = {}
   const d = q.dossiers;
   const dossiersGelesen = istObj(d) && !istFehler(d) && Array.isArray(d.ketten);
   const D = dossiersGelesen ? dranLesen(d.ketten, { heute, teileAn: verteilungAn ? teileAn : false }) : null;
-  if (!dossiersGelesen) nichtGemessen.push({ id: "dran", text: istFehler(d) ? `Laufende Abläufe: nicht gelesen (${txt(d.fehler)}).` : "Laufende Abläufe: nicht gelesen." });
-  else if (!istDatum(heute)) nichtGemessen.push({ id: "heute", text: "Das heutige Datum fehlt: ob eine Frist vorbei ist, ist nicht gemessen." });
+  const dossiersNicht = istFehler(d) ? `Laufende Abläufe: nicht gelesen (${txt(d.fehler)}).` : "Laufende Abläufe: nicht gelesen.";
+  if (!istDatum(heute)) nichtGemessen.push({ id: "heute", text: "Das heutige Datum fehlt: ob eine Frist vorbei ist, ist nicht gemessen." });
 
   const eintraege = [];
   let meine = null;
@@ -208,18 +226,59 @@ export function lesenAblaeufe(quellen = {}, { profil = null, heute = null } = {}
       schritte: a.schritte.map((s) => ({ ...s, text: `${s.teil ? "Dein Teil" : lohn ? "Schritt" : "Dein Schritt"} ${s.nr} von ${a.von}: ${s.titel}${s.mit.length ? ` (zusammen mit ${s.mit.map((x) => nameVon(q, x)).join(", ")})` : ""}${s.frist == null ? "" : s.frist === 0 ? " · Frist: heute" : ` · Frist: ${s.frist} ${s.frist === 1 ? "Werktag" : "Werktage"}`}` })) });
   }
 
-  let dranZahl = null, baldZahl = null;
-  if (p && D && verteilungAn) {
-    if (p === LOHN) {
-      nichtGemessen.push({ id: "dran_lohn", text: "Die Lohnbuchhaltung bleibt außen: der Zwilling zeigt ihre Schritte grau und spielt dort nie." });
+  const fristText = (fl, frist) => (fl === "ueberfaellig" ? ` · Frist vorbei (${datumKurz(frist)})` : fl === "heute" ? " · Frist: heute" : frist ? ` · Frist ${datumKurz(frist)}` : "");
+  const bleibt = (x) => ({ art: "bleibt", ketteId: x.ketteId, ablaufId: x.ablaufId, name: x.name, nr: x.nr, von: x.von, schritt: x.schritt, marke: x.marke, geschuetzt: true,
+    text: `Bleibt bei ${x.du ? "dir" : nameVon(q, p)}: ${x.name} · Schritt ${x.nr} von ${x.von}: ${x.schritt} · ${x.marke}` });
+  let dranZahl = null, baldZahl = null, dranQuelle = null;
+
+  // (1) la personne connectée regarde SON profil : la file servie par le serveur, comme « Mein digitaler Zwilling »
+  //     (meinZwillingProfilLesen → zwilling_mein_zwilling_profil_lesen ; paie / geld jamais dans `schritte`, en titre seul dans `schritte_nur_titel`)
+  const mz = istObj(q.meinZwilling) ? q.meinZwilling : null;
+  if (p && mz && txt(mz.profil) === p) {
+    const r = mz.antwort;
+    if (!istObj(r) || istFehler(r) || r.schritte_gelesen === false || !Array.isArray(r.schritte)) {
+      nichtGemessen.push({ id: "dran", text: istFehler(r) ? `Deine offenen Schritte: nicht gelesen (${txt(r.fehler)}).` : "Deine offenen Schritte: nicht gelesen." });
     } else {
-      const mD = D.dran.filter((x) => x.profil === p), mB = D.bald.filter((x) => x.profil === p);
-      dranZahl = mD.length; baldZahl = mB.length;
-      for (const x of mD) eintraege.push({ art: "dran", ketteId: x.ketteId, ablaufId: x.ablaufId, name: x.name, nr: x.nr, von: x.von, schritt: x.schritt, stand: x.stand, frist: x.frist, fristLage: x.fristLage,
-        mit: x.profile.filter((y) => y !== p),
-        text: `Du bist dran: ${x.name} · Schritt ${x.nr} von ${x.von}: ${x.schritt}${x.profile.length > 1 ? ` (zusammen mit ${x.profile.filter((y) => y !== p).map((y) => nameVon(q, y)).join(", ")})` : ""}${x.stand === "wartet" ? " · wartet auf die Weitergabe" : ""}${x.fristLage === "ueberfaellig" ? ` · Frist vorbei (${datumKurz(x.frist)})` : x.fristLage === "heute" ? " · Frist: heute" : x.frist ? ` · Frist ${datumKurz(x.frist)}` : ""}` });
+      dranQuelle = "mein_zwilling";
+      const mS = r.schritte.filter(istObj);
+      dranZahl = mS.length;
+      for (const z of mS) {
+        const frist = istDatum(txt(z.frist).slice(0, 10)) ? txt(z.frist).slice(0, 10) : null, fl = fristLage(frist, heute);
+        eintraege.push({ art: "dran", quelle: "mein_zwilling", ketteId: txt(z.kette_id) || null, ablaufId: txt(z.ablauf_id) || null, name: txt(z.name), nr: Number(z.nr) || null, von: Number(z.anzahl) || null,
+          schritt: txt(z.titel), frist, fristLage: fl, vertretung: z.vertretung === true, ueberFunktion: z.ueber_funktion === true,
+          text: `Du bist dran: ${txt(z.name)} · Schritt ${z.nr} von ${z.anzahl}: ${txt(z.titel)}${z.vertretung === true ? " · in Vertretung" : ""}${fristText(fl, frist)}` });
+      }
+      for (const z of liste(r.schritte_nur_titel).filter(istObj)) eintraege.push(bleibt({ ketteId: txt(z.kette_id) || null, ablaufId: txt(z.ablauf_id) || null, name: txt(z.name), nr: z.nr, von: z.anzahl, schritt: txt(z.titel || z.name), marke: z.klasse === "paie" ? "Lohn" : "Geld", du: true }));
+    }
+  }
+
+  const du = !!mz && txt(mz.profil) === p;   // la personne connectée regarde son propre profil
+  if (p && !D && dranQuelle !== "mein_zwilling") nichtGemessen.push({ id: "dran", text: dossiersNicht });
+  else if (p && !D) nichtGemessen.push({ id: "bald", text: `Was bald zu dir kommt: ${dossiersNicht.charAt(0).toLowerCase()}${dossiersNicht.slice(1)}` });
+
+  // (2) sinon (la Leitung regarde un profil, ou la file n'est pas fournie) : tous les dossiers en cours (ablaufGesten.liste)
+  if (p && D && verteilungAn) {
+    const mB = D.bald.filter((x) => x.profil === p);
+    if (!dranQuelle && p === LOHN) {
+      nichtGemessen.push({ id: "dran_lohn", text: "Die Lohnbuchhaltung bleibt außen: der Zwilling zeigt ihre Schritte grau und spielt dort nie." });
+    } else if (!dranQuelle) {
+      dranQuelle = "dossiers";
+      const schutz = (x) => { const a = modelle.find((y) => y.id === x.ablaufId), s = a && (a.schritte.find((y) => y.titelVarianten.includes(x.schritt)) || a.schritte.find((y) => y.nr === x.nr)); return !!(s && s.geschuetzt); };
+      const mD = D.dran.filter((x) => x.profil === p);
+      const offen = mD.filter((x) => !schutz(x));
+      dranZahl = offen.length;
+      for (const x of mD) {
+        if (schutz(x)) { eintraege.push(bleibt({ ...x, marke: "Lohn", du })); continue; }
+        eintraege.push({ art: "dran", quelle: "dossiers", ketteId: x.ketteId, ablaufId: x.ablaufId, name: x.name, nr: x.nr, von: x.von, schritt: x.schritt, stand: x.stand, frist: x.frist, fristLage: x.fristLage,
+          mit: x.profile.filter((y) => y !== p),
+          text: `${du ? "Du bist dran" : `${nameVon(q, p)} ist dran`}: ${x.name} · Schritt ${x.nr} von ${x.von}: ${x.schritt}${x.profile.length > 1 ? ` (zusammen mit ${x.profile.filter((y) => y !== p).map((y) => nameVon(q, y)).join(", ")})` : ""}${x.stand === "wartet" ? " · wartet auf die Weitergabe" : ""}${fristText(x.fristLage, x.frist)}` });
+      }
+      nichtGemessen.push({ id: "geld", text: "Geld-Schritte erkennt nur die eigene Liste (Mein Zwilling): hier sind sie nicht getrennt gezeigt." });
+    }
+    if (p !== LOHN) {
+      baldZahl = mB.length;
       for (const x of mB) eintraege.push({ art: "bald", ketteId: x.ketteId, ablaufId: x.ablaufId, name: x.name, nr: x.weiter.nr, von: x.von, schritt: x.weiter.schritt,
-        text: `Kommt bald zu dir: ${x.name} · jetzt Schritt ${x.nr} bei ${x.jetztBei.length ? x.jetztBei.map((y) => nameVon(q, y)).join(", ") : "der Funktion"}, danach du: ${x.weiter.schritt}` });
+        text: `${du ? "Kommt bald zu dir" : `Kommt bald zu ${nameVon(q, p)}`}: ${x.name} · jetzt Schritt ${x.nr} bei ${x.jetztBei.length ? x.jetztBei.map((y) => nameVon(q, y)).join(", ") : "der Funktion"}, danach ${du ? "du" : nameVon(q, p)}: ${x.weiter.schritt}` });
     }
   }
 
@@ -233,7 +292,8 @@ export function lesenAblaeufe(quellen = {}, { profil = null, heute = null } = {}
     profil: p, profilName: pName,
     meineSchritte: meine ? meine.schritte : null, meineAblaeufe: meine ? meine.ablaeufe.length : null,
     dossiers: D ? liste(d.ketten).length : null,
-    dran: dranZahl, bald: baldZahl,
+    dran: dranZahl, bald: baldZahl, dranQuelle, bleibt: eintraege.filter((e) => e.art === "bleibt").length,
+    v3Uebernommen: v3, ausVorlagen,
     dranJeProfil: D && verteilungAn ? D.jeProfil : null,
     modelleGelesen: !!mk,
   };

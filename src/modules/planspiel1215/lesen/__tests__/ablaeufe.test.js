@@ -173,29 +173,102 @@ describe("O1 · erfundene Daten", () => {
       const r = lesenAblaeufe(q, { profil: "teamleiter", heute: HEUTE });
       const d = r.eintraege.filter((e) => e.art === "dran");
       expect(r.stand.dran).toBe(1);
-      expect(d[0].text).toBe("Du bist dran: Test-Ablauf A · Schritt 1 von 3: Erfassen · Frist vorbei (14.12.)");
+      expect(d[0].text).toBe("Teamleiter ist dran: Test-Ablauf A · Schritt 1 von 3: Erfassen · Frist vorbei (14.12.)");
       expect(r.stand.dossiers).toBe(4);
     });
     it("Teile: nur der offene Teil ist dran (LN ja, Kraftstoff erledigt)", () => {
       expect(lesenAblaeufe(q, { profil: "lnb", heute: HEUTE }).stand.dran).toBe(1);
-      expect(lesenAblaeufe(q, { profil: "lnb", heute: HEUTE }).eintraege.find((e) => e.art === "dran").text).toBe("Du bist dran: Test-Ablauf A · Schritt 2 von 3: Prüfen · Frist: heute");
+      expect(lesenAblaeufe(q, { profil: "lnb", heute: HEUTE }).eintraege.find((e) => e.art === "dran").text).toBe("LN-Management ist dran: Test-Ablauf A · Schritt 2 von 3: Prüfen · Frist: heute");
       expect(lesenAblaeufe(q, { profil: "kraftstoff", heute: HEUTE }).stand.dran).toBe(0);
     });
     it("Kommt bald: der nächste Schritt gehört dem Profil", () => {
       const r = lesenAblaeufe(q, { profil: "kraftstoff", heute: HEUTE });
       expect(r.stand.bald).toBe(1);
-      expect(r.eintraege.find((e) => e.art === "bald").text).toBe("Kommt bald zu dir: Test-Ablauf A · jetzt Schritt 1 bei Teamleiter, danach du: Prüfen");
+      expect(r.eintraege.find((e) => e.art === "bald").text).toBe("Kommt bald zu Kraftstoff: Test-Ablauf A · jetzt Schritt 1 bei Teamleiter, danach Kraftstoff: Prüfen");
     });
     it("ein Schritt ohne Profil (Funktion) ist bei keinem Profil dran; abgebrochene Dossiers zählen nicht", () => {
       const D = dranLesen(dossiers.ketten, { heute: HEUTE });
       expect(D.dran.filter((x) => x.beiFunktion)).toHaveLength(1);
       expect(D.jeProfil).toEqual({ teamleiter: 1, lnb: 1 });
     });
+    it("die eigene Liste fehlerhaft gelesen: Rückfall auf die Dossiers, in der Du-Form", () => {
+      const r = lesenAblaeufe({ ...q, meinZwilling: { profil: "teamleiter", antwort: { fehler: "x", code: "500" } } }, { profil: "teamleiter", heute: HEUTE });
+      expect(r.stand.dranQuelle).toBe("dossiers");
+      expect(r.eintraege.find((e) => e.art === "dran").text).toBe("Du bist dran: Test-Ablauf A · Schritt 1 von 3: Erfassen · Frist vorbei (14.12.)");
+      expect(r.nichtGemessen.find((x) => x.id === "dran").text).toBe("Deine offenen Schritte: nicht gelesen (x).");
+    });
+    it("ein Lohn-Schritt in einem Dossier: „Bleibt bei …“, ohne Frist, nie „dran“", () => {
+      const ds = { ketten: [{ kette: kette("k9", [...S, { nr: 4, titel: "Abschließen", funktion_id: "f_eins", profil: "lohn" }, { nr: 5, titel: "Konto anlegen", profil: "master" }]),
+        lage: [{ nr: 1, stand: "erledigt" }, { nr: 2, stand: "erledigt" }, { nr: 3, stand: "offen", titel: "Stunden vermerken", aufgabe: { deadline: "2026-12-01" } }] }] };
+      // le pas 3 (garde Lohn) est porté ici, dans la copie du dossier, par la Verwaltung
+      ds.ketten[0].kette.kontext.folge.schritte[2] = { ...S[2], profil: "verwaltung" };
+      const r = lesenAblaeufe({ verteilung: ERFUNDEN, schalter: AN, dossiers: ds, profilNamen: NAMEN }, { profil: "verwaltung", heute: HEUTE });
+      expect(r.stand.dran).toBe(0);
+      expect(r.stand.bleibt).toBe(1);
+      expect(r.eintraege.find((e) => e.art === "bleibt").text).toBe("Bleibt bei Verwaltung: Test-Ablauf A · Schritt 3 von 5: Stunden vermerken · Lohn");
+    });
     it("Dossiers nicht gelesen ({ fehler }) → nichtGemessen, dran = null, nie 0", () => {
       const r = lesenAblaeufe({ ...q, dossiers: { fehler: "Abläufe konnten nicht geladen werden." } }, { profil: "teamleiter", heute: HEUTE });
       expect(r.stand.dran).toBe(null);
       expect(r.stand.dossiers).toBe(null);
       expect(r.nichtGemessen.find((x) => x.id === "dran").text).toBe("Laufende Abläufe: nicht gelesen (Abläufe konnten nicht geladen werden.).");
+    });
+  });
+  describe("„Du bist dran“ aus der eigenen Liste (meinZwillingProfilLesen)", () => {
+    const antwort = { schritte_gelesen: true,
+      schritte: [{ kette_id: "k1", ablauf_id: "a_test", name: "Test-Ablauf A", nr: 1, anzahl: 5, titel: "Erfassen", frist: "2026-12-16", vertretung: false },
+        { kette_id: "k7", ablauf_id: "a_test", name: "Test-Ablauf A", nr: 1, anzahl: 5, titel: "Erfassen", frist: null, vertretung: true, ueber_funktion: true }],
+      schritte_nur_titel: [{ name: "Test-Ablauf A", nr: 4, anzahl: 5, titel: "Abschließen", klasse: "paie" }, { name: "Test-Ablauf B", nr: 2, anzahl: 3, titel: "Auszahlen", klasse: "geld" }] };
+    const q = { verteilung: ERFUNDEN, schalter: AN, profilNamen: NAMEN, meinZwilling: { profil: "teamleiter", antwort } };
+    it("die Schritte der Liste, mit Frist und Vertretung; Lohn und Geld nur als Titel", () => {
+      const r = lesenAblaeufe(q, { profil: "teamleiter", heute: HEUTE });
+      expect(r.stand.dranQuelle).toBe("mein_zwilling");
+      expect(r.stand.dran).toBe(2);
+      expect(r.stand.bleibt).toBe(2);
+      expect(r.eintraege.filter((e) => e.art === "dran").map((e) => e.text)).toEqual([
+        "Du bist dran: Test-Ablauf A · Schritt 1 von 5: Erfassen · Frist 16.12.",
+        "Du bist dran: Test-Ablauf A · Schritt 1 von 5: Erfassen · in Vertretung"]);
+      expect(r.eintraege.filter((e) => e.art === "bleibt").map((e) => e.text)).toEqual([
+        "Bleibt bei dir: Test-Ablauf A · Schritt 4 von 5: Abschließen · Lohn",
+        "Bleibt bei dir: Test-Ablauf B · Schritt 2 von 3: Auszahlen · Geld"]);
+      expect(r.eintraege.filter((e) => e.art === "bleibt").every((e) => e.frist === undefined)).toBe(true);
+      expect(r.nichtGemessen.map((x) => x.id)).toContain("bald");
+    });
+    it("schritte_gelesen = false → nicht gelesen, nie eine leere Liste", () => {
+      const r = lesenAblaeufe({ ...q, meinZwilling: { profil: "teamleiter", antwort: { ...antwort, schritte_gelesen: false } } }, { profil: "teamleiter", heute: HEUTE });
+      expect(r.stand.dran).toBe(null);
+      expect(r.nichtGemessen.find((x) => x.id === "dran").text).toBe("Deine offenen Schritte: nicht gelesen.");
+    });
+    it("die Lohnbuchhaltung sieht ihre eigene Liste (wie in der App), ohne Lohn-Schritte darin", () => {
+      const r = lesenAblaeufe({ ...q, meinZwilling: { profil: "lohn", antwort: { schritte_gelesen: true, schritte: [], schritte_nur_titel: [antwort.schritte_nur_titel[0]] } } }, { profil: "lohn", heute: HEUTE });
+      expect(r.stand.dran).toBe(0);
+      expect(r.stand.bleibt).toBe(1);
+    });
+  });
+  describe("spätere Verteilung (v3) aus netz_profil_verteilung_lesen", () => {
+    const V = (versionen) => ({ versionen });
+    it("nur v2 gilt → v2, keine Notiz", () => {
+      const r = lesenAblaeufe({ schalter: AN, verteilungLesung: V([{ version: 1, art: "anwenden", gilt: true }]) }, { profil: "kraftstoff" });
+      expect(r.stand.v3Uebernommen).toBe(false);
+      expect(r.stand.meineSchritte).toBe(13);
+      expect(r.nichtGemessen.map((x) => x.id)).not.toContain("v3");
+    });
+    it("nicht gelesen → v2 gezeigt, mit Notiz", () => {
+      const r = lesenAblaeufe({ schalter: AN }, { profil: "kraftstoff" });
+      expect(r.stand.v3Uebernommen).toBe(null);
+      expect(r.stand.meineSchritte).toBe(13);
+      expect(r.nichtGemessen.map((x) => x.id)).toContain("v3");
+    });
+    it("v3 gilt, Vorlagen nicht gelesen → nicht gemessen, nie die Zahlen der v2", () => {
+      const r = lesenAblaeufe({ schalter: AN, verteilungLesung: V([{ version: 2, art: "anwenden", gilt: true }, { version: 1, art: "anwenden", gilt: true }]) }, { profil: "kraftstoff" });
+      expect(r.stand.meineSchritte).toBe(null);
+      expect(r.stand.kraftstoff).toBe(null);
+    });
+    it("v3 gilt, Vorlagen gelesen → Profile aus den Vorlagen der Prod", () => {
+      const vor = PROD.ablaeufe.map((a) => ({ id: a.id, schritte: a.schritte.map((s) => (a.id === "tank_kontrolle" && s.nr === 2 ? { ...s, teile: undefined, profil: "kraftstoff" } : s)) }));
+      const r = lesenAblaeufe({ schalter: AN, modelle: vor, verteilungLesung: V([{ version: 2, art: "anwenden", gilt: true }]) }, { profil: "fuhrpark" });
+      expect(r.stand.ausVorlagen).toBe(true);
+      expect(r.stand.meineSchritte).toBe(25);   // 26 en v2, moins tank_kontrolle#2 passé au seul Kraftstoff dans la Vorlage
     });
   });
   it("Überblick ohne Profil: alle Schritte mit ihrem Träger, Funktion ohne Namen", () => {
