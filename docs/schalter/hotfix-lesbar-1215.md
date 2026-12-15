@@ -29,15 +29,16 @@ appelé, le HTML d'aujourd'hui à l'octet (vérifié au banc `src/__tests__/hf-l
 | 8 (R52) | Zwilling › Ziele, héros (et Mein Zwilling › Regler › Ziele, même composant) | « 92,9 % · der Stunden ohne Verlust, bis „Bestätigt“ · 208 von 224 Std · KW 50–51 » | + « Zeitraum 07.12.–15.12.2026 · Basis 224 Std. beauftragt · gemessen bis „Bestätigt“ (Schritt 3 von 7) » (lundi de la semaine passée → aujourd'hui) |
 | 8 (R52) | Zwilling › Kette (KettePremium), « Angekommen » | « bis „Bestätigt“ · 92,9 % · 208 von 224 Std · KW 50–51 » | + la même ligne « Zeitraum … · Basis … · gemessen bis … (Schritt n von 7) » |
 | 8 (R52) | Leitstand › « Kette der Stunde im Detail » | « Zeitraum: KW 50–51 · 07.12.–15.12.2026 · Stand … » | + « · Basis 224 Std. beauftragt · gemessen bis „Bestätigt“ (Schritt 3 von 7) » |
-| 9 (R54) | Zwilling › Vorausblick, Kraftstoff-Prognose (une Fahrt au moins sans montant) | « 0,00 € » · « … · teilweise erfasst · 0 von 7 Fahrten mit Betrag » | « unbekannt » · « teilweise erfasst · 2 von 9 Fahrten mit Betrag · Teilsumme 21,50 € (1 Fahrt mit 0,00 €) · 7 Beträge fehlen · 170 km · 15 l » ; rien ne manque : la tuile d'hier |
+| 9 (R54) | Zwilling › Vorausblick, Kraftstoff-Prognose (une Fahrt au moins sans montant) | « 0,00 € » · « … · teilweise erfasst · 0 von 7 Fahrten mit Betrag » | « unbekannt » · « teilweise erfasst · 2 von 9 Fahrten mit Betrag · Teilsumme 21,50 € (1 Fahrt mit 0,00 €) · 7 Fahrten ohne Beträge · 170 km · 15 l » ; rien ne manque : la tuile d'hier |
 | 12 (R56) | Zwilling › Selbstständigkeit, aperçu | « 661 Aktionen dürfen von allein laufen (eingestellt) · 104 bleiben bei dir » | + « 765 Katalogeinträge, heute 0 ausgeführt (laut Protokoll) » — 765 : `aktionen` de l'aperçu du serveur (lignes « aktion » du catalogue) ; 0 : `automatisch_heute` de `netz_automatik_heute()` ; trace refusée ou illisible : « heute: nicht gelesen », jamais 0 |
+| 12 (R56, signalé par K10/14) | Leitstand › Lage, options d'une exception (« Jetzt lösen » …) | le clic écrit `zwilling_autonomie_melden(…, "ausgefuehrt" \| "korrigiert")` | le clic ouvre l'écran et n'écrit rien : un clic n'est pas une exécution (« Ausgeführt » seulement avec une trace ; le serveur n'a pas d'état « vorgeschlagen ») |
 
 ## Compléments REPRISE K8/9/12 (15.12, couloir k8912)
 
 Mêmes règles : affichage seul, outil pur `src/lib/lesbarZahlen1215.js` (`rahmenText`, `lageRahmen`, `fensterText`,
 `letztesGlied`, `kraftstoffUnbekannt`, `nullFahrten`, `katalogSatz`). Une lecture de plus, **sous la clé seulement** :
 `netz_automatik_heute()` (RPC existante, lecture seule, réservée à la Leitung — refus 42501 : « heute: nicht gelesen »),
-par `selbstPorten().heute` et `SelbstWahl`. AUS : la porte n'existe pas, rien n'est lu, HTML identique à la base (3 formes,
+par `selbstPorten().heute` et `SelbstWahl` ; `vorschauSatz(v, heute)` ajoute la même phrase quand la trace est donnée (registre Z, Z-REG-02). AUS : la porte n'existe pas, rien n'est lu, HTML identique à la base (3 formes,
 UTC et Berlin). Banc : `src/__tests__/hf-lesbar-1215/zahlen-1215.test.jsx` (monde factice fixe `zahlen-1215.welt.js`,
 valeurs d'or calculées à la main) et `zahlen-1215-chromium.test.js` (390 / 1440, clair / sombre ; captures
 `docs/captures/lesbar-zahlen-1215/`).

@@ -76,7 +76,7 @@ export function kraftstoffUnbekannt(w) {
   const teile = [
     teilweiseText(mit, n, ["Fahrt", "Fahrten"]),
     mit > 0 && zahl(w.eur) ? `Teilsumme ${euro(w.eur)}${nullen ? ` (${nullen} ${nullen === 1 ? "Fahrt" : "Fahrten"} mit ${euro(0)})` : ""}` : "",
-    `${offen} ${offen === 1 ? "Betrag fehlt" : "Beträge fehlen"}`,
+    `${offen} ${offen === 1 ? "Fahrt ohne Betrag" : "Fahrten ohne Beträge"}`,   // registre Z (Z-KRA-02) : « 7 Fahrten ohne »
     zahl(w.km) ? `${Math.round(Number(w.km)).toLocaleString("de-DE")}\u00a0km` : "",   // l'espace insécable de la tuile d'hier (vorausO2.js)
     zahl(w.liter) ? `${Math.round(Number(w.liter)).toLocaleString("de-DE")}\u00a0l` : "",
   ].filter(Boolean);

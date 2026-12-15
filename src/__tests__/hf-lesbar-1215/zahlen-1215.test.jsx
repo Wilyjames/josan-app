@@ -33,8 +33,8 @@ const rahmen = (html) => [...html.matchAll(/<(?:span|small) data-lesbar="rahmen"
 const GOLD = Object.freeze({
   lage: "Zeitraum 14.12.2026 · Basis 32 Std. beauftragt · gemessen bis „Nachgewiesen“ (Schritt 5 von 7)",
   kette: "Zeitraum 07.12.–15.12.2026 · Basis 224 Std. beauftragt · gemessen bis „Bestätigt“ (Schritt 3 von 7)",
-  kraftA: { wert: "unbekannt", fuss: "teilweise erfasst · 0 von 7 Fahrten mit Betrag · 7 Beträge fehlen · 70\u00a0km · 7\u00a0l" },
-  kraftB: { wert: "unbekannt", fuss: "teilweise erfasst · 2 von 9 Fahrten mit Betrag · Teilsumme 21,50 € (1 Fahrt mit 0,00 €) · 7 Beträge fehlen · 170\u00a0km · 15\u00a0l" },
+  kraftA: { wert: "unbekannt", fuss: "teilweise erfasst · 0 von 7 Fahrten mit Betrag · 7 Fahrten ohne Beträge · 70\u00a0km · 7\u00a0l" },
+  kraftB: { wert: "unbekannt", fuss: "teilweise erfasst · 2 von 9 Fahrten mit Betrag · Teilsumme 21,50 € (1 Fahrt mit 0,00 €) · 7 Fahrten ohne Beträge · 170\u00a0km · 15\u00a0l" },
   katalog: "765 Katalogeinträge, heute 0 ausgeführt (laut Protokoll)",
 });
 
@@ -104,7 +104,7 @@ describe("K8/9/12 · les outils purs (src/lib/lesbarZahlen1215.js)", () => {
     const Z = await import("../../lib/lesbarZahlen1215.js");
     expect(Z.kraftstoffUnbekannt({ fahrten: 7, offen: 7, eur: 0, nullen: 0, km: 70, liter: 7 })).toEqual({ ...GOLD.kraftA, ton: "warn" });
     expect(Z.kraftstoffUnbekannt({ fahrten: 9, offen: 7, eur: 21.5, nullen: 1, km: 170, liter: 15 })).toEqual({ ...GOLD.kraftB, ton: "warn" });
-    expect(Z.kraftstoffUnbekannt({ fahrten: 2, offen: 1, eur: 0, nullen: 1, km: 0, liter: 0 }).fuss).toBe("teilweise erfasst · 1 von 2 Fahrten mit Betrag · Teilsumme 0,00 € (1 Fahrt mit 0,00 €) · 1 Betrag fehlt · 0\u00a0km · 0\u00a0l");
+    expect(Z.kraftstoffUnbekannt({ fahrten: 2, offen: 1, eur: 0, nullen: 1, km: 0, liter: 0 }).fuss).toBe("teilweise erfasst · 1 von 2 Fahrten mit Betrag · Teilsumme 0,00 € (1 Fahrt mit 0,00 €) · 1 Fahrt ohne Betrag · 0\u00a0km · 0\u00a0l");
     expect(Z.kraftstoffUnbekannt({ fahrten: 2, offen: 0, eur: 21.5 })).toBe(null);
     expect(Z.kraftstoffUnbekannt({ fahrten: 2, offen: 2, eur: 0, preisFehlt: true })).toBe(null);
     expect(Z.nullFahrten([{ eur: 0 }, { eur: null }, { eur: 21.5 }, {}])).toBe(1);
@@ -213,6 +213,21 @@ describe("K12 (R56) · Selbstständigkeit : « 765 Katalogeinträge, heute 0 aus
       await karteSetzen({ ...BASIS, ...k });
       expect(Object.keys((await import(`${ZR}/selbst/selbst.js`)).selbstPorten(rpc)).sort()).toEqual(["lesen", "setzen"]);
     }
+  });
+  it("vorschauSatz(v, heute) : la phrase du registre Z (Z-REG-02) quand la trace est donnée ; sans trace, la phrase du lot 3", async () => {
+    const W = await import("./zahlen-1215.welt.js");
+    await karteSetzen({ ...BASIS, [LB]: "an" });
+    let S = await import(`${ZR}/selbst/selbst.js`);
+    const v = { allein: 661, bleiben: 104, warum: { lohn: 14, projekte: 40, eigene: 50 } };
+    expect(S.vorschauSatz(v, W.automatikHeute(0))).toBe(`661 Aktionen dürfen von allein laufen (eingestellt) · 104 bleiben bei dir: deine Zeilen, Projekte, Lohn · ${GOLD.katalog}`);
+    expect(S.vorschauSatz(v, null)).toMatch(/ · 765 Katalogeinträge, heute: nicht gelesen$/);
+    expect(S.vorschauSatz(v)).toBe("661 Aktionen dürfen von allein laufen (eingestellt) · 104 bleiben bei dir: deine Zeilen, Projekte, Lohn");
+    for (const [, k] of AUS_FORMEN) {
+      await karteSetzen({ ...BASIS, ...k });
+      S = await import(`${ZR}/selbst/selbst.js`);
+      expect(S.vorschauSatz(v, W.automatikHeute(0))).toBe("661 Aktionen laufen von allein · 104 bleiben bei dir: deine Zeilen, Projekte, Lohn");
+    }
+    vi.unstubAllGlobals();
   });
   it.each(AUS_FORMEN)("AUS (%s) : la Selbstständigkeit d'hier, même avec une trace donnée", async (_n, k) => {
     await uhr();

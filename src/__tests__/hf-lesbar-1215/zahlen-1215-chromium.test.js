@@ -37,8 +37,8 @@ const GOLD = Object.freeze({
   lage: "Zeitraum 14.12.2026 · Basis 32 Std. beauftragt · gemessen bis „Nachgewiesen“ (Schritt 5 von 7)",
   kette: "Zeitraum 07.12.–15.12.2026 · Basis 224 Std. beauftragt · gemessen bis „Bestätigt“ (Schritt 3 von 7)",
   reste: "· Basis 224 Std. beauftragt · gemessen bis „Bestätigt“ (Schritt 3 von 7)",
-  kraftA: "teilweise erfasst · 0 von 7 Fahrten mit Betrag · 7 Beträge fehlen · 70 km · 7 l",
-  kraftB: "teilweise erfasst · 2 von 9 Fahrten mit Betrag · Teilsumme 21,50 € (1 Fahrt mit 0,00 €) · 7 Beträge fehlen · 170 km · 15 l",
+  kraftA: "teilweise erfasst · 0 von 7 Fahrten mit Betrag · 7 Fahrten ohne Beträge · 70 km · 7 l",
+  kraftB: "teilweise erfasst · 2 von 9 Fahrten mit Betrag · Teilsumme 21,50 € (1 Fahrt mit 0,00 €) · 7 Fahrten ohne Beträge · 170 km · 15 l",
   katalog: "765 Katalogeinträge, heute 0 ausgeführt (laut Protokoll)",
 });
 const eng = (s) => String(s || "").replace(/\s+/g, " ").trim();
@@ -237,7 +237,7 @@ describe("K8/9/12 · hotfix:lesbar_1215 · Chromium (390 / 1440, clair / sombre)
         const m = await page.evaluate(MESSEN);
         await bild(page, `${name}-aus-${WIE(breite, dunkel)}`, sel);
         expect(m.neu, `${wo} ${name}`).toEqual([]);
-        expect(m.text, `${wo} ${name}`).not.toMatch(/Basis [\d.,]+ Std\. beauftragt|Katalogeinträge|unbekannt|Beträge fehlen/);
+        expect(m.text, `${wo} ${name}`).not.toMatch(/Basis [\d.,]+ Std\. beauftragt|Katalogeinträge|unbekannt|ohne Beträge/);
         if (name === "kraftstoff") expect(m.kacheln.map((k) => k.text)).toEqual(["KW 52 0,00 € 70 km · 7 l · 7 ohne Betrag", "KW 53 21,50 € 170 km · 15 l · 7 ohne Betrag"]);
         if (name === "selbst") expect(m.text).toContain("661 Aktionen laufen von allein");
         expect(m.doc[0], `${wo} ${name} : ②`).toBeLessThanOrEqual(m.doc[1]);
