@@ -151,6 +151,7 @@
     P("uw.kopie", 104, 1.5, HUB.z);
     P("uw.geste", 104, 1, 0.9);
     SIM.forEach((s, i) => P(`uw.${s.n}`, 104, 1.2, SZ0 + i * SDZ));
+    plaetzeV9();
   }
 
   // ---------- 2e passage : construction ----------
@@ -166,6 +167,7 @@
     probebahnhof();
     geisterstaedte();
     syncHook();
+    try { v9Bauen(); } catch (e) { console.error("zeit V9", e); }
   }
 
   // ===== Das Zeitband (Nordhimmel) =====
@@ -304,7 +306,7 @@
     const { x, z } = TURM;
     const sockel = box(2.6, 0.3, 2.6, "#2A3340", { metall: 0.3 }); sockel.position.set(x, 0.15, z); G.add(sockel);
     const mast = new (T().Mesh)(new (T().CylinderGeometry)(0.14, 0.2, 14.6, 10), M("#8A94A3", { metall: 0.6, rau: 0.4 })); mast.position.set(x, 7.3, z); G.add(mast);
-    L(G, "<b>Takt · vier Geschwindigkeiten</b>", x, 15.6, z, { k: "zeit.v.unternehmen", lod: 2, cls: "t pill" });
+    L(G, "<b>Takt · vier Geschwindigkeiten</b>", x, 15.6, z, { k: "zeit.achse", lod: 2, cls: "t pill" });
     Object.entries(TAKT).forEach(([key, d]) => {
       const id = `zeit.v.${key}`, sp = speed(key), g = new (T().Group)();
       const ring = new (T().Mesh)(new (T().TorusGeometry)(d.r, 0.08, 8, 64), M("#C9D2DE", { metall: 0.55, rau: 0.3, leucht: farbe("zw-gold"), leuchtStaerke: 0.12 })); ring.rotation.x = Math.PI / 2; ring.position.set(x, d.y, z); g.add(ring);
@@ -403,7 +405,7 @@
 
   // ---------- info ----------
   const RB_SATZ = "In der Übungswelt nicht nachgespielt: der Zug zeigt den Weg, nicht die Zahl.";
-  function info(id, ctx) {
+  function infoAlt(id, ctx) {
     A = ctx.A;
     if (!IDS.has(id)) return null;
     let m;
@@ -506,7 +508,7 @@
     if ((m = /^uw\.(\d)$/.exec(id))) { const s = SIM[+m[1] - 1]; return s ? ["uw.kopie", "org.sim", ...s.beruehrt, ...(s.module || [])] : []; }
     return [];
   }
-  function bezug(id, ctx) {
+  function bezugAlt(id, ctx) {
     A = ctx.A;
     if (/^uw\.\d$/.test(id)) geistSetzen(id); else if (!/^sicht\.|^plan\./.test(id)) geistSetzen(null);
     return da(bezugRoh(id));
@@ -523,5 +525,398 @@
     { t: "Monat", text: "Die fünfte Schleife vergleicht einmal im Monat Prognose und Ist, korrigiert je Glied mit einem Faktor zwischen 0,5 und 1,5 und schlägt einen neuen Gesamt-Soll vor — die Leitung entscheidet.", licht: ["rk.lernen", "rk.ziel", "prof.chefin", "zeit.v.unternehmen", "zeit.rueckblick"], effekte: [{ art: "karte", von: "rk.lernen", nach: "prof.chefin" }] },
   ] });
 
-  Z.schicht({ name: "zeit", plaetze, bauen, bezug, info });
+  // ==================================================================================================================
+  //  V9 (Agent D) — Konzept Kap. 12 (vier Geschwindigkeiten = vier Zooms, Soll-Pfeil, fünfte Schleife, Alarm),
+  //  Kap. 15 (drei Blicke + die Einstellung auf einer Seite), Kap. 16 (der Montagmorgen, minutengenau), §F (Zeitpunkt).
+  //  Dazu die Leiter der Etappen (Netz 0–8, Audits, Nachhol-Schichten, Planspiel 0–D, „später“) und fünf Szenarien
+  //  des Inventars (S-011, S-015, S-017, S-019, S-021). Nichts wird gerechnet: Listen aus dem Code zitiert, Zahlen aus dem
+  //  Adapter. Personen gezählt, nie genannt. Lohn grau, ohne Link.
+  // ==================================================================================================================
+  const TEMPO = ["unternehmen", "projekt", "profil", "schicht"];
+  // alte Zoom-Stufen → Geschwindigkeit (Entscheid der Reprise : Stadt = Unternehmen, Baustelle = Projekt, Gebäude = Profil,
+  // Zugfahrt und Stunde = Schicht)
+  const TEMPO_STUFEN = { unternehmen: [1], projekt: [2], profil: [3], schicht: [4, 5] };
+  // was jede Geschwindigkeit in der Stadt zeigt (Kap. 12) und wo ihr Rahmen liegt
+  const TEMPO_BILD = {
+    unternehmen: { was: "die ganze Stadt", ziel: () => Z.V(50, 0, 30), abstand: 128 },
+    projekt: { was: "die Linie einer Baustelle (Baustelle B, erfunden)", ziel: () => Z.V(48, 0, 22), abstand: 70 },
+    profil: { was: "ein Gebäude (Einsatzleitung)", ziel: () => Z.wo("prof.einsatzleiter") || Z.V(15, 0, 34.6), abstand: 24 },
+    schicht: { was: "ein Zug: die Schicht einer Stunde", ziel: () => Z.wo("bs.B") || Z.V(2.6, 0, 21.9), abstand: 13 },
+  };
+  // src/modules/zwillingRegler/vertretungVorschlag.js — VERTRETUNG_VORSCHLAG (Vorschlag, erst ein Geste der Leitung setzt ihn)
+  const VERTRETUNG = { master: "chefin", chefin: "teamleiter", teamleiter: "einsatzleiter", einsatzleiter: "teamleiter", statistiker: "projektmanager", kraftstoff: "fuhrpark", fuhrpark: "kraftstoff", verwaltung: "qm", lohn: "chefin", material: "fuhrpark", lnb: "projektmanager", projektmanager: "lnb", unterkunft: "fahrgemeinschaft", fahrgemeinschaft: "unterkunft", qm: "verwaltung" };
+  const PROFILE = () => Object.keys((A && A.stadt() && A.stadt().profile) || {});
+  const infoFremd = (id) => { for (const s of Z.SCHICHTEN) if (s.name !== "zeit" && s.info) { try { const r = s.info(id, { A, S, ZS: Z }); if (r) return r; } catch (e) { /* */ } } return null; };
+  const pname = (p) => ((infoFremd(`prof.${p}`) || {}).name || p);
+  // Stufe der Selbstständigkeit je Profil : nicht je Profil gespeichert, sondern je Katalogzeile (etape7/stand.js STUFEN,
+  // Grenze zwilling_autonomie_grenze) — die Stadt nennt die Startregel, keine erfundene Zahl
+  const stufeText = (p) => (p === "lohn" ? "Stufe 1 (Grenze Lohn)" : "Start 1–2, je Zeile");
+
+  // Die Leiter der Etappen (inventar/7-ebenen-phasen.md, Phasen PH-…) : [id, Name, Text, Status, Leiter, Schlüssel, Elemente]
+  const PHASEN = [
+    ["PH-002", "30.11", "Entscheidungen Q-A…Q-R (Stufen 2/3 offen, Fusion Modelle/Ketten, Q-V)", "OK", "netz", "—", []],
+    ["PH-037", "Netz-Etappe 0", "0 Kern (fertig)", "OK", "netz", "Schlüssel 1201–1208", []],
+    ["PH-038", "Netz-Etappe 1", "1 Signal-Register", "OK", "netz", "Schlüssel 1201–1208", []],
+    ["PH-039", "Netz-Etappe 2", "2 Verbindungen validiert", "OK", "netz", "Schlüssel 1201–1208", []],
+    ["PH-040", "Netz-Etappe 3", "3 einheitlicher Katalog", "OK", "netz", "Schlüssel 1201–1208", []],
+    ["PH-041", "Netz-Etappe 4", "4 Register/Routing Server", "OK", "netz", "Schlüssel 1201–1208", []],
+    ["PH-042", "Netz-Etappe 5", "5 Motor (beobachtetes Ende, Relais, Eskalation)", "OK", "netz", "Schlüssel 1201–1208", []],
+    ["PH-043", "Netz-Etappe 6", "6 Steuerung (Versionen, Simulation, Rückweg)", "OK", "netz", "Schlüssel 1201–1208", []],
+    ["PH-044", "Netz-Etappe 7", "7 Leitstand", "OK", "netz", "Schlüssel 1201–1208", []],
+    ["PH-045", "Netz-Etappe 8", "8 Zwilling (Einstellung testen, lernen)", "OK", "netz", "Schlüssel 1201–1208", []],
+    ["PH-009", "13.12", "Audits A/B (217 + 180 Punkte) + Gegen-Audits Q1–Q6 + Fixes", "TEIL", "q", "siehe Audits", []],
+    ["PH-020", "Audit A", "Kap. 1–8 + Auftrag: 25 FAIT · 130 PARTIEL · 48 MANQUE · 2 HP · 12 EC = 217 ; ‚der Zwilling misst und zeigt mehr, als er regelt‘", "TEIL", "q", "konzept-A-1213.md", []],
+    ["PH-021", "Audit B", "Kap. 9–17, Profile, Katalog: 57 FAIT · 87 PARTIEL · 31 MANQUE · 3 HP · 2 EC = 180 ; Prod: alle Schlüssel AN, aber vertretung/fakten/autonomie/frist/soll = 0 Zeilen", "TEIL", "q", "konzept-B-1213.md", []],
+    ["PH-051", "Nachhol-Schicht q1Konzept/", "Gegen-Audit Q1 (RegelSchleife, 4 MANQUE)", "OK", "q", "zwilling:q1_konzept_1213", []],
+    ["PH-052", "Nachhol-Schicht q2/, q2rest/", "Q2 Kap. 5–6 (Neue Baustelle, Frist-Rejeu, Vergleich)", "OK", "q", "zwilling:q2_konzept_1213, n3:q2_reste_1213, hotfix:neue_baustelle_paar_1215", []],
+    ["PH-054", "Nachhol-Schicht q5t7/", "Q5 Lot t7 (vier Geschwindigkeiten, Soll-Kaskade, Monatsschleife)", "OK", "q", "zwilling:q5_t7_1213", []],
+    ["PH-056", "Nachhol-Schicht r36/", "Anschlüsse 3 und 6", "OK", "q", "zwilling:raccord_36_1213, ort_im_rang, bilanz_gemessen", []],
+    ["PH-058", "Nachhol-Schicht leitstand/", "Korrekturen Audit B (Kap. 11–15)", "OK", "q", "zwilling:leitstand_voll_1213", []],
+    ["PH-059", "Nachhol-Schicht leitstandPremium/", "Leitstand premium + Kette oben", "OK", "q", "zwilling:leitstand_premium_1213, leitstand_reste_1214, hotfix:kette_kopf_1215", []],
+    ["PH-060", "Nachhol-Schicht kettePremium/, ketteReste1214/", "Kette premium, Reste", "OK", "q", "zwilling:kette_premium_1213, concept:leitstand_kette_reste_1214", []],
+    ["PH-061", "Nachhol-Schicht messung/", "‚jedes Ziel gemessen‘ + Manifest 1019 Schalter", "OK", "q", "zwilling:messung_alles_1213", []],
+    ["PH-062", "Nachhol-Schicht conceptReste/", "Lots C16 / C-reste", "OK", "q", "zwilling:concept_reste_1213, concept:faden_premium_1214", []],
+    ["PH-063", "Nachhol-Schicht verhalten/", "Fix 5 Audit A Pkt 7", "OK", "q", "zwilling:modul_verhalten_1213, concept:verhalten_rest_1214", []],
+    ["PH-066", "Nachhol-Schicht grenzenL7/", "Grenzen L7", "OK", "q", "zwilling:grenzen_l7_1213", []],
+    ["PH-069", "Nachhol-Schicht eineSeite/, eineSeiteRueckbau/, ablaeufeNeu/, cockpitFuenf/", "Regler auf einer Seite, Netz-Einstellungen", "OK", "q", "zwilling:regler_eine_seite_1213, eine_seite_rueckbau_1213, ablaeufe_neu_1214, cockpit_fuenf_offen_1214", []],
+    ["PH-046", "Planspiel 0", "15 Korrekturen + Langsamkeit", "TEIL", "planspiel", "—", ["E-0745"]],
+    ["PH-047", "Planspiel A", "Maquette mit der Inhaberin, Validierung Zuordnung Ablauf → Glied (Maquette V2.1 ‚Eisenbahnkarte‘ ; COUVERTURE 24 grün)", "TEIL", "planspiel", "—", ["E-0753", "E-0760", "E-0761"]],
+    ["PH-048", "Planspiel B", "Sockel: Schema, Zoom, 3 Pläne, Register Element → Motor, Bänke", "P", "planspiel", "—", ["E-0747", "E-0748", "E-0749", "E-0751", "I-0367"]],
+    ["PH-049", "Planspiel C", "Gegenwart, Und wenn, Fähigkeiten, Organe, Module, Profile, Telefon", "P", "planspiel", "—", ["E-0754", "E-0755", "E-0756", "E-0757", "E-0758", "E-0759"]],
+    ["PH-050", "Planspiel D", "Vergleich, Hell/Dunkel-Aufnahmen, Validierung, Schlüssel concept:planspiel_1215", "P", "planspiel", "concept:planspiel_1215", []],
+    ["PH-070", "später", "Zurückgestellt (P §15): einziger Simulator auf Kopie · eine Hand · einzige Verteiltabelle · Ende ‚ein Zustand‘ · Rückbau · Abweichungen in Std. addiert · Querwirkungen · Sofort-Prognose · neue Erkennung · Optimierung · Empfehlung in freigegebenen Std. · Wirkung jeder Geste gemessen", "P", "spaeter", "—", []],
+  ];
+  const PH_TEXT = { "E-0745": "Planspiel = Reiter der Zwilling-Steuerung", "E-0747": "3 Pläne eines Graphen: Die Stunde · Die Organisation · Die Dinge", "E-0748": "Umschalter „Netz / Abhängigkeiten“", "E-0749": "Ansicht „Abläufe“ (dasselbe Bild, gefiltert)", "E-0751": "Register „Element → Motor“ und Bänke „nichts fehlt“", "I-0367": "Klick auf ein Element → öffnet den Schirm, wo es lebt (und zurück)", "E-0753": "Geteilte Ressourcen: eine Person einmal pro Tag gezählt (Korrekturen 1–3)", "E-0754": "Telefon 390 / Büro 1440, hell und dunkel, Inter", "E-0755": "5 Fragen auf jedem Punkt: vorgesehen · gemacht · Belege · fehlt · wer", "E-0756": "Lebendes Baustellen-Dossier: Auftrag → Planung → Konstat → LN → Freigabe → Rechnung → Zahlung", "E-0757": "LN-Zustände: Entwurf, zu ergänzen, gesendet, zurück erhalten, unterschrieben, abgelehnt", "E-0758": "3 Lesarten des Postfachs: Zu bearbeiten · Nach Zeitraum · Abdeckung", "E-0759": "Kompass je Rolle: Sakra, LN-Manager, Einsatzleitung, Verwaltung/Fuhrpark, Geschäftsführung", "E-0760": "Nachweis-Paket (friert Baustelle + Zeitraum ein)", "E-0761": "Regeln des lebenden Unternehmens: eine Autorität je Fakt ; Unwissen sichtbar" };
+  const LEITER = { netz: { w: -2, kopf: "Netz-Etappen 0–8", dz: -0.8 }, q: { w: -0.3, kopf: "13.12 · Audits und Nachhol-Schichten", dz: -0.8 }, planspiel: { w: 0.75, kopf: "Planspiel 0 · A–D (ab 15.12.)", dz: -0.8 }, spaeter: { w: 9, kopf: "später", dz: -0.8 } };
+  const phId = (ph) => `zeit.ph.${ph.toLowerCase().replace("-", "")}`;
+  const PH_POS = new Map();
+  (() => { const n = {}; PHASEN.forEach((p) => { const L = LEITER[p[4]]; const i = (n[p[4]] = (n[p[4]] || 0) + 1) - 1; PH_POS.set(phId(p[0]), { x: X(L.w), y: YB - 1.5 - i * 0.56, z: ZB + L.dz, i, p }); }); })();
+
+  // Inventar-Ids, die meine Elemente tragen (für den Prüfstand und für die Inhaberin) — nur wo das Element wirklich da ist
+  const INV = {
+    "zeit.jetzt": ["E-0774 Zeitfenster Jetzt (Minute: Netz-Motor, Fakten, Kette des Tages)"],
+    "zeit.vorschau": ["E-0776 Zeitfenster Vorschau 1–365 T", "E-0787 Objekt Material / Artikel (Rückgabe, Ablauf)"],
+    "zeit.band": ["E-0780 Zeitfenster Verlauf / Faden des Objekts (Geste „Verlauf“ jedes Elements)"],
+    "zeit.montag": ["E-0781 Zeitfenster Montag 05:40 → 05:52 (Übungswelt, Schritt für Schritt)", "E-0786 Objekt Unterkunft / Bett (05:40 wird ein Bett frei)", "E-0767 Fähigkeit 6: Empfehlen (05:43 Option A, in freigegebenen Std. noch nicht)"],
+    "zeit.montag.ersatz": ["E-0784 Objekt Person (gezählt, nie benannt): drei mögliche Ersatzleute"],
+    "zeit.rueckblick": ["E-0771 Fähigkeit 10: Nachspielen und beweisen"],
+    "zeit.lernband": ["E-0772 Fähigkeit 11: Lernen („Noch zu wenig Verlauf“)"],
+    "zeit.28": ["E-0765 Fähigkeit 4: Vorhersehen (sofort: noch nicht programmiert)"],
+    "uw.7": ["E-0773 Fähigkeit 12: Antworten und ausbilden (Übungswelt)"],
+    "zeit.monat": ["E-0792 Objekt Monat — hängt an Glied 6 (Lohn, grau)"],
+    "zeit.f.voraus": ["E-0789 Objekt Tankbeleg / Karte (Wochenprognose Kraftstoff)"],
+    "uw.1": ["E-0790 Objekt Antrag (Abwesenheit, Urlaub) — Glied 2"],
+    "zeit.zoom.projekt": ["E-0782 Objekt LV-Position — hängt an Glied 1 (die LV-Hülle der Baustelle)"],
+    "matrix": ["E-0791 Objekt Konto / Rechte", "E-0794 Rechte: bestehende Rechte + RLS ; GF alles, EL Planung, jede Abteilung ihren Teil"],
+    "zeit.soll.1": ["E-0005 Soll-Kaskade Monat → Projekt/Woche → Profil/Tag → Schicht/Stunde"],
+    "zeit.v.unternehmen": ["E-0011 Strecke = Unternehmen (die ganze Stadt ist die Regelstrecke)"],
+    "zeit.quer": ["E-0031 QUER-Wirkung je Domäne (hilft / belastet)"],
+  };
+
+  // ---------- Plätze ----------
+  function plaetzeV9() {
+    const ZA = -5.8;
+    P("zeit.achse", 104, 15.6, -5.9);
+    [1, 2, 3].forEach((n) => P(`zeit.soll.${n}`, 104.6, TAKT[TEMPO[n - 1]].y - 1.5, -4.6));
+    P("zeit.lernband", 105, 2.0, -4.4);
+    P("zeit.zoom.unternehmen", 104.5, 0.3, 69);
+    P("zeit.zoom.projekt", 48, 0.3, 25.2);
+    P("zeit.zoom.profil", 12, 0.3, 37.9);
+    P("zeit.zoom.schicht", 2.6, 0.3, 24.4);
+    P("zeit.quer", 44, 5.5, 25.5);
+    P("zeit.montag", X(0.02), YB - 1.0, ZA);
+    P("zeit.montag.ersatz", 15, 0.6, 30.6);
+    P("matrix", 104.5, 0.4, 49.2);
+    ["chefin", "teamleiter", "master", "einsatzleiter", "lohn", "verwaltung", "lnb", "projektmanager", "kraftstoff", "fuhrpark", "material", "unterkunft", "fahrgemeinschaft", "qm", "statistiker"].forEach((p, i) => P(`matrix.${p}`, 104.5, 0.4, 50.6 + i * 1.18));
+    for (const [id, q] of PH_POS) P(id, q.x, q.y, ZA);
+    P("zeit.leiter", X(-2), YB - 1.2, ZA);
+  }
+
+  // ---------- Bau ----------
+  let MONTAG_G = null;
+  function v9Bauen() {
+    const { x: tx, z: tz } = TURM;
+    // (1) Kap. 12 · der Soll-Pfeil: jede Geschwindigkeit setzt das Soll der nächsten (q5t7/tempo.js#sollKaskade)
+    const pfeilMat = M("zw-gold", { leucht: farbe("zw-gold"), leuchtStaerke: 1.1, metall: 0.4 });
+    [1, 2, 3].forEach((n) => {
+      const oben = TAKT[TEMPO[n - 1]], unten = TAKT[TEMPO[n]], g = new (T().Group)(), px = tx - 4.1;
+      g.add(linie([Z.V(px, oben.y - 0.15, tz), Z.V(px, unten.y + 0.45, tz)], "zw-gold", { deckkraft: 0.95 }));
+      const kegel = new (T().Mesh)(new (T().ConeGeometry)(0.22, 0.45, 10), pfeilMat); kegel.rotation.x = Math.PI; kegel.position.set(px, unten.y + 0.3, tz); g.add(kegel);
+      mk(g, `zeit.soll.${n}`);
+      L(G, `Soll ↓ ${esc(speed(TEMPO[n - 1]).takt)} → ${esc(speed(TEMPO[n]).takt)}`, px - 2.2, (oben.y + unten.y) / 2, tz, { k: `zeit.soll.${n}`, lod: 4, cls: "klein" });
+    });
+    L(G, "Die Leitung setzt das Soll oben", tx - 4.1, 14.6, tz, { k: "zeit.soll.1", lod: 4, cls: "klein" });
+    // (2) Alarm direkt zur GF: gezeichnet von der Schicht Kern (rk.alarm) — hier nur das Schild am Turm, kein zweiter Strich
+    L(G, "Alarm direkt → Geschäftsführung (ohne Stufen)", tx - 0.8, 2.2, tz + 2.4, { k: "rk.alarm", lod: 4, cls: "rot" });
+    // (3) die fünfte Schleife (rk.lernen, Schicht Kern): ein goldenes Band vom Monats-Ring hinunter zum Ring um die Stadt
+    { const a = Z.V(tx - TAKT.unternehmen.r, TAKT.unternehmen.y, tz), b = Z.V(109.5, 0.3, 2.0);
+      const bg = bogen(a, b, { farbe: "zw-gold", hoehe: 1.5, deckkraft: 0.8 }); const g = new (T().Group)(); g.add(bg);
+      const k = new (T().QuadraticBezierCurve3)(a, (() => { const m = a.clone().add(b).multiplyScalar(0.5); m.y = Math.max(a.y, b.y) + 1.5; return m; })(), b);
+      g.add(Z.lichter(k, { anzahl: 3, farbe: "zw-gold", tempo: 0.02, hebung: 0 }));
+      mk(g, "zeit.lernband");
+      L(G, "einmal im Monat → fünfte Schleife", 109.8, 6.5, 0.5, { k: "zeit.lernband", lod: 4, cls: "klein" }); }
+    // (4) die vier Zoom-Rahmen in der Stadt: was jede Geschwindigkeit zeigt, ihr Rhythmus, ihre Totzeit
+    const ecken = (x0, z0, x1, z1, y, l) => { const pr = []; [[x0, z0, 1, 1], [x1, z0, -1, 1], [x0, z1, 1, -1], [x1, z1, -1, -1]].forEach(([x, z, sx, sz]) => { pr.push([Z.V(x, y, z), Z.V(x + sx * l, y, z)], [Z.V(x, y, z), Z.V(x, y, z + sz * l)]); }); return pr; };
+    const rahmen = (k, x0, z0, x1, z1, l, lx, lz) => { const sp = speed(k); const seg = segmente(ecken(x0, z0, x1, z1, 0.12, l), "zw-gold", { deckkraft: 0.85 }); mk(seg, `zeit.zoom.${k}`);
+      L(G, `<b>Zoom ${esc(sp.t)}</b> · ${esc(sp.takt)} <span class="grau">· Totzeit ${esc(sp.warte)}</span>`, lx, 0.6, lz, { k: `zeit.zoom.${k}`, lod: 3, cls: "klein" }); };
+    rahmen("unternehmen", -7.5, -7.5, 107.5, 72.5, 6, 98, 71.2);
+    { const b = Z.wo("bs.B") || Z.V(2.6, 0, 21.9); rahmen("projekt", b.x - 2.2, b.z - 2.8, 97.5, b.z + 3.0, 2.5, 48, b.z + 3.6); }
+    { const p = Z.wo("prof.einsatzleiter") || Z.V(15, 0, 34.6); rahmen("profil", p.x - 3.2, p.z - 3.2, p.x + 3.2, p.z + 3.2, 1.2, p.x, p.z + 3.8); }
+    { const b = Z.wo("bs.B") || Z.V(2.6, 0, 21.9); rahmen("schicht", b.x - 1.6, b.z - 1.6, b.x + 1.6, b.z + 1.6, 0.6, b.x + 0.2, b.z + 2.2); }
+    // (5) Kap. 15 · Regler: Querwirkungen vom Engpass zu den anderen Gliedern — gestrichelt (die Raten sind gemessen,
+    //     lernen.js#querwirkung ; die Wirkung einer Einstellung auf die anderen Glieder ist nicht durchgerechnet)
+    { let e = 3; try { e = A.kette().engpass || 3; } catch (err) { e = 3; }
+      const a0 = Z.wo(`g${e}`), paare = [];
+      const ziele = [`g${e + 1}`, `g${e + 2}`, "bed.unterkunft", "lv"].map((k) => Z.wo(k)).filter(Boolean);
+      if (a0) ziele.forEach((b0) => { const a = a0.clone().setY(2.6), b = b0.clone().setY((b0.y || 0) + 1.6), m = a.clone().add(b).multiplyScalar(0.5); m.y = Math.max(a.y, b.y) + 3.5; const pts = new (T().QuadraticBezierCurve3)(a, m, b).getPoints(24); for (let i = 1; i < pts.length; i += 1) paare.push([pts[i - 1], pts[i]]); });
+      if (paare.length) { const l = segmente(paare, "z-blau", { gestrichelt: true, deckkraft: 0.9 }); mk(l, "zeit.quer");
+        L(G, "Querwirkung · noch nicht programmiert", a0.x + 6, 6.2, a0.z + 3.2, { k: "zeit.quer", lod: 4, cls: "klein grau" }); } }
+    // (6) Kap. 15 · die Einstellung auf einer Seite: die Matrix (Regler › Übersicht), eine Zeile je Profil
+    { const gx = 113, z0 = 50.6, n = 15;
+      const brett = box(10.4, 0.16, n * 1.18 + 1.2, "#C9BFA6", { rau: 0.9, deckkraft: 0.45 }); brett.position.set(gx, 0.08, z0 + (n - 1) * 0.59); mk(brett, "matrix");
+      const platten = inst(new (T().BoxGeometry)(9.6, 0.12, 0.9), M("zw-gold", { deckkraft: 0.22, leucht: farbe("zw-gold"), leuchtStaerke: 0.25 }), Array.from({ length: n }, (_, i) => [gx, 0.22, z0 + i * 1.18])); mk(platten, "matrix");
+      L(G, "<b>Einstellung auf einer Seite</b><br><span class=\"klein\">Profil · Träger · Vertretung · Ziele · Stufe</span>", gx, 1.2, z0 - 1.6, { k: "matrix", lod: 2, cls: "t pill" });
+      ["chefin", "teamleiter", "master", "einsatzleiter", "lohn", "verwaltung", "lnb", "projektmanager", "kraftstoff", "fuhrpark", "material", "unterkunft", "fahrgemeinschaft", "qm", "statistiker"].forEach((p, i) => {
+        const pr = (A.stadt().profile || {})[p]; if (!pr) return;
+        L(G, `${esc(pname(p))} · ${pr.ziele.length} Ziele · Vertr. ${esc(pname(VERTRETUNG[p]))} · ${esc(stufeText(p))}`, gx, 0.45, z0 + i * 1.18, { k: `matrix.${p}`, lod: 5, cls: p === "lohn" ? "klein lohn" : "klein", lohn: p === "lohn" });
+      }); }
+    // (7) Kap. 16 · ▶ Montag auf dem Zeitband (Mo 14.12., 05:40) und die drei Geisterzüge am Bahnsteig der Einsatzleitung
+    { const xm = X(0.02), g = new (T().Group)();
+      const k = new (T().Mesh)(new (T().ConeGeometry)(0.42, 0.8, 3), M("zw-gold", { leucht: farbe("zw-gold"), leuchtStaerke: 1.4, metall: 0.4 })); k.rotation.z = -Math.PI / 2; k.position.set(xm, YB - 1.0, ZB + 1.9); g.add(k);
+      mk(g, "zeit.montag");
+      L(G, "<b>▶ Montag 05:40 → 05:52</b><br><span class=\"klein\">Übungswelt · erfunden</span>", xm + 2.6, YB - 1.0, ZB + 1.9, { k: "zeit.montag", lod: 3, cls: "t pill" }); }
+    { const p = Z.wo("prof.einsatzleiter") || Z.V(15, 0, 34.6), b = Z.wo("bs.B") || Z.V(2.6, 0, 21.9), g = new (T().Group)();
+      const pk = []; [0, 1, 2].forEach((r) => [0, 1].forEach((j) => pk.push([p.x - 1.6 + j * 1.05 + r * 0.25, 0.4, p.z + 3.9 + r * 0.85])));
+      const geo = new (T().BoxGeometry)(0.95, 0.42, 0.55); g.add(inst(geo, M("zw-gold", { deckkraft: 0.5, leucht: farbe("zw-gold"), leuchtStaerke: 0.5 }), pk));
+      const kp = []; const e = new (T().EdgesGeometry)(geo).attributes.position.array; pk.forEach(([x, y, z]) => { for (let i = 0; i < e.length; i += 6) kp.push([Z.V(e[i] + x, e[i + 1] + y, e[i + 2] + z), Z.V(e[i + 3] + x, e[i + 4] + y, e[i + 5] + z)]); });
+      g.add(segmente(kp, "#9A7426", { gestrichelt: true, deckkraft: 0.95, strich: 0.25, luecke: 0.18 }));
+      g.add(schloss(b.x + 1.3, 1.5, b.z - 0.9, 1.1)); g.add(schloss(b.x + 1.3, 1.5, b.z + 0.9, 1.1));
+      const l = Z.label("<b>3 mögliche Ersatzleute</b> · gezählt, nicht genannt<br><span class=\"klein\">bestätigte Schichten behalten ihr Schloss</span>", p.x + 5.2, 1.2, p.z + 4.8, { k: "zeit.montag.ersatz", lod: 2, cls: "t pill" }); G.add(l);
+      g.visible = false; l.visible = false; mk(g, "zeit.montag.ersatz"); MONTAG_G = g;
+      const sync = () => { const sz = S && Z.SZENARIEN[S.szen]; const an = !!(sz && sz.id === "montag" && (S.schritt === 2 || S.schritt === 3)); if (g.visible !== an) { g.visible = an; l.visible = an; } };
+      setInterval(sync, 400); }
+    // (8) Die Leiter der Etappen unter dem Zeitband (Stufe einer Leiter ; gestrichelt = Konzept, noch nicht programmiert)
+    { const voll = [], punkt = [], holme = [];
+      Object.entries(LEITER).forEach(([k, Lt]) => { const ps = [...PH_POS.values()].filter((q) => q.p[4] === k); if (!ps.length) return; const x = X(Lt.w), y0 = YB - 1.2, y1 = ps[ps.length - 1].y - 0.2, z = ZB + Lt.dz;
+        holme.push([Z.V(x - 0.45, y0, z), Z.V(x - 0.45, y1, z)], [Z.V(x + 0.45, y0, z), Z.V(x + 0.45, y1, z)]);
+        L(G, `<b>${esc(Lt.kopf)}</b>`, x, YB - 0.95, z - 0.2, { k: ps[0] ? [...PH_POS.keys()].find((id) => PH_POS.get(id) === ps[0]) : null, lod: 4, cls: "t" }); });
+      for (const [id, q] of PH_POS) { (q.p[3] === "P" ? punkt : voll).push(q); L(G, `${esc(q.p[1])}${q.p[3] === "P" ? " <span class=\"grau\">· geplant</span>" : q.p[3] === "TEIL" ? " <span class=\"warn\">· teilweise</span>" : ""}`, q.x + 0.75, q.y, q.z, { k: id, lod: 5, cls: "klein" }); }
+      const rGeo = new (T().BoxGeometry)(0.9, 0.09, 0.12);
+      if (voll.length) { const im = inst(rGeo, M("zw-gold", { leucht: farbe("zw-gold"), leuchtStaerke: 0.7, metall: 0.4 }), voll.map((q) => [q.x, q.y, q.z])); mk(im, "zeit.leiter"); }
+      if (punkt.length) { const pp = []; punkt.forEach((q) => pp.push([Z.V(q.x - 0.45, q.y, q.z), Z.V(q.x + 0.45, q.y, q.z)])); mk(segmente(pp, "#C9D2DE", { gestrichelt: true, deckkraft: 0.9, strich: 0.18, luecke: 0.12 }), "zeit.leiter"); }
+      if (holme.length) mk(segmente(holme, "#8A94A3", { deckkraft: 0.8 }), "zeit.leiter"); }
+  }
+
+  // ---------- Blicke (Kap. 15) : für die Knöpfe „Blick“ der Seite (Agent E) ----------
+  const wo3 = (id, dy = 0) => { const p = Z.wo(id); return p ? [p.x, (p.y || 0) + dy, p.z] : null; };
+  const kam = (ziel, abstand, hoehe = 0.62) => { const t = Array.isArray(ziel) ? ziel : [ziel.x, 0, ziel.z]; return { ziel: [t[0], 0, t[2]], pos: [t[0], abstand * hoehe, t[2] + abstand * 0.78] }; };
+  const KETTE_IDS = () => [1, 2, 3, 4, 5, 6, 7].map((n) => `g${n}`);
+  function leitstandLicht() {
+    // die Kette der Woche und ihr Engpass, die vier Kacheln, die Ausnahmen MIT Optionen (aus.n hat Optionen aus.n.k),
+    // geordnet wie im Code (ausnahmen.js: nach Stunden in Spiel) — eine Meldung ohne Aktion bekommt dort „In die Aufgabenliste“
+    let e = 3; try { e = A.kette().engpass || 3; } catch (err) { e = 3; }
+    const aus = [...Z.PLATZ.keys()].filter((k) => /^aus\.\d+$/.test(k) && Z.PLATZ.has(`${k}.1`));
+    return da(["sicht.leitstand", "zw.leitstand", ...KETTE_IDS(), `g${e}`, "luecke", "kachel.luecke", "kachel.engpass", "kachel.bedingungen", "kachel.ausnahmen", "kachel.selbst", "aus", ...aus, ...aus.flatMap((k) => [`${k}.1`, `${k}.2`, `${k}.3`]), "zeit.regler", "zeit.vorwoche", "zeit.woche", "zeit.naechste", "zeit.frische", "zeit.v.unternehmen", "zeit.zoom.projekt"]);
+  }
+  function meinLicht(p = "einsatzleiter") {
+    const pr = (A.stadt().profile || {})[p] || { ziele: [] };
+    const ziele = pr.ziele.map((_, i) => `ziel.${p}.${i + 1}`), hebel = (pr.hebel || []).slice(0, 3).map((_, i) => `hebel.${p}.${i + 1}`);
+    return da(["sicht.mein", `prof.${p}`, ...ziele, ...hebel, ...Object.keys(VERTRETUNG).filter((a) => a === p || VERTRETUNG[a] === p).map((a) => `ver.${a}.${VERTRETUNG[a]}`), `matrix.${p}`, "zeit.v.profil", "zeit.zoom.profil"]);
+  }
+  // Regler : man berührt ein Ziel (ein Glied gN, ein Profil-Ziel ziel.<p>.<n> oder rk.ziel) — alle Stellschrauben leuchten,
+  // dazu die Wirkung auf 4 Wochen (Durchspielen: Geisterzüge KW 47–50, „Einstellung testen“) und die Querwirkung gestrichelt
+  function reglerZiel(id = "g3") {
+    let m, out = [id, "sicht.regler", "zw.regler", "regler.ziele", "regler.glieder", "regler.fristen", "rk.ziel", "rk.hebel", "zeit.rueckblick", ...GEIST_IDS, "uw.5", "zeit.quer"];
+    if ((m = /^g(\d)$/.exec(id))) { const n = +m[1]; out.push(`soll.g${n}`, `totzeit.g${n}`, `frische.g${n}`, `luecke.g${n}`);
+      const halter = PROFILE().filter((p) => { const g = (A.stadt().profile[p] || {}).glieder || []; const gl = A.glied(n); return gl && g.includes(gl.key); });
+      halter.forEach((p) => (A.stadt().profile[p].hebel || []).forEach((_, i) => out.push(`hebel.${p}.${i + 1}`))); }
+    if ((m = /^ziel\.([a-z]+)\.(\d+)$/.exec(id))) { const p = m[1], pr = (A.stadt().profile || {})[p]; const z = pr && pr.ziele[+m[2] - 1];
+      if (z) z.hebel.forEach((h) => { const i = pr.hebel.indexOf(h); if (i >= 0) out.push(`hebel.${p}.${i + 1}`); }); out.push(`prof.${p}`); }
+    if (id === "rk.ziel") out.push(...KETTE_IDS().map((g) => `soll.${g}`), "zeit.soll.1", "zeit.soll.2", "zeit.soll.3", "rk.lernen");
+    return da(out);
+  }
+  const BLICKE = {
+    leitstand: { id: "sicht.leitstand", titel: "Leitstand", satz: "Die Kette der Woche und ihr Engpass, vier Zustände, dann wenige Ausnahmen, nach Stunden geordnet, jede mit ihren Profilen, zwei bis drei Optionen und einem Knopf.", kamera: () => kam([48, 0, 16], 58, 0.6), licht: leitstandLicht, oeffnen: { label: "Lage › Leitstand", route: "/lage" } },
+    mein: { id: "sicht.mein", titel: "Mein Zwilling", satz: "Die Kamera steht vor einem Gebäude: seine Ziele, ihr Gewicht, höchstens drei Aktionen.", kamera: (p = "einsatzleiter") => kam(Z.wo(`prof.${p}`) || Z.V(15, 0, 34.6), 22, 0.7), licht: meinLicht, oeffnen: { label: "Mein digitaler Zwilling", route: "/mein_zwilling" } },
+    regler: { id: "sicht.regler", titel: "Regler", satz: "Ein Ziel berühren: alle Stellschrauben leuchten, die Wirkung läuft vier Wochen zurück (Durchspielen), die Querwirkung ist gestrichelt.", kamera: () => kam([40, 0, 18], 44, 0.62), licht: reglerZiel, oeffnen: { label: "Zwilling-Steuerung › Ziele", route: "/zwilling_regler" } },
+    einstellung: { id: "matrix", titel: "Einstellung auf einer Seite", satz: "Im Zoom Unternehmen zeigt jedes Gebäude seinen Träger, seine Vertretung, seine Ziele und seine Stufe — gezählt, nie genannt.", kamera: () => kam([113, 0, 58], 30, 0.75), licht: () => da(["matrix", ...PROFILE().map((p) => `matrix.${p}`), ...PROFILE().map((p) => `prof.${p}`), "regler.uebersicht"]), oeffnen: { label: "Zwilling-Steuerung › Übersicht", route: "/zwilling_regler" } },
+  };
+  // die Zeile der Matrix für ein Gebäude (für den Hover im Zoom Unternehmen)
+  function matrixZeile(p) {
+    const pr = (A && A.stadt() && A.stadt().profile || {})[p]; if (!pr) return null;
+    return { profil: pname(p), traeger: "gezählt im Regler › Übersicht (Übungswelt: nicht gelesen)", vertretung: `${pname(VERTRETUNG[p])} (Vorschlag)`, ziele: pr.ziele.length, messbar: pr.ziele.filter((z) => z.messbar).length, stufe: stufeText(p), lohn: p === "lohn" };
+  }
+  const ZEITPUNKTE = {
+    vorwoche: { ids: () => da(["zeit.vorwoche", "zeit.kw50", "zeit.geist.kw50", "uw.7", "zeit.f.lage", ...KETTE_IDS()]), oeffnen: { label: "Leitstand › Übung mit der Vorwoche", route: "/lage" } },
+    rueckblick: { ids: () => da(["zeit.rueckblick", ...RB_IDS, ...GEIST_IDS, "uw.5", ...KETTE_IDS()]), oeffnen: { label: "Zwilling-Steuerung › Ziele › Frist durchspielen", route: "/zwilling_regler" } },
+    woche: { ids: () => da(["zeit.woche", "zeit.kw51", "zeit.jetzt", "zeit.f.montag", ...KETTE_IDS()]), oeffnen: { label: "Lage › Leitstand", route: "/lage" } },
+    naechste: { ids: () => da(["zeit.naechste", "zeit.kw52", "zeit.28", "zeit.f.voraus"]), oeffnen: { label: "Lage › Vorausblick", route: "/lage" } },
+    montag: { szenario: "montag" },
+  };
+  Z.BLICKE = BLICKE;
+  Z.TEMPO = TEMPO.map((k) => ({ id: `zeit.v.${k}`, rahmen: `zeit.zoom.${k}`, stufen: TEMPO_STUFEN[k], titel: () => `${speed(k).t} · ${speed(k).takt}`, totzeit: () => speed(k).warte, was: TEMPO_BILD[k].was, kamera: () => kam(TEMPO_BILD[k].ziel(), TEMPO_BILD[k].abstand, k === "unternehmen" ? 0.6 : 0.66) }));
+  Z.ZEITPUNKTE = ZEITPUNKTE;
+  Z.matrixZeile = matrixZeile;
+  Z.reglerZiel = (id) => { try { return reglerZiel(id); } catch (e) { return []; } };
+
+  // ---------- Szenarien ----------
+  const AW = (n) => `kette.abwesenheit.${n}`;
+  // Kap. 16 — genau die Tabelle des Konzepts (05:40 ×2, 05:41, 05:43, 05:44, 05:52). „Ledermuseum“ → Baustelle B (erfunden).
+  const MONTAG = [
+    { t: "05:40", text: "Ein Punkt im Viertel Terrain leuchtet: eine Person (gezählt, nicht genannt) meldet sich in der Mitarbeiter-App krank für die Baustelle B (erfunden). Ein Blitz der Störung, dann steigt ein Licht zum Turm.", licht: ["prof.mitarbeiter", "kat.dom.terrain", "bs.B", "stoer.krank", "ev.krank", "rk.stoerung", "zw.tuerme", "mod.abwesenheiten", "zeit.montag"], zustand: { "prof.mitarbeiter": "eng" }, effekte: [{ art: "blitz", nach: "prof.mitarbeiter" }, { art: "signal", von: "prof.mitarbeiter" }] },
+    { t: "05:40", text: "Die Wirkung: der Zug der Schicht wird rot vor „Bestätigt“, der LN-Wagen wird orange bei „Nachgewiesen“, die Linie der Fahrgemeinschaft blinkt, in der Unterkunft wird ein Bett frei, die Lohnbuchhaltung erhält die Abwesenheit (grau, ohne Link).", licht: ["bs.B", "g2", "g3", "luecke.g3", "g5", "bed.fahrt", "prof.fahrgemeinschaft", "mod.fahrgemeinschaft", "bed.unterkunft", "prof.unterkunft", "mod.unterkunft", "g6", "prof.lohn", "zeit.montag"], zustand: { g3: "eng", g5: "zb", "bed.fahrt": "zb", "bed.unterkunft": "zb" }, effekte: [{ art: "blitz", nach: "g3" }, { art: "blitz", nach: "g5" }, { art: "blitz", nach: "bed.fahrt" }, { art: "blitz", nach: "bed.unterkunft" }] },
+    { t: "05:41", text: "Drei Geisterzüge kommen am Bahnsteig der Einsatzleitung an: drei mögliche Ersatzleute (gezählt, nicht genannt). Die schon bestätigten Schichten behalten ihr Schloss.", licht: ["zeit.montag.ersatz", "prof.einsatzleiter", "kette.abwesenheit", "rk.vorsteuerung", "uw.3", "bs.B", "g2", "zeit.montag"], effekte: [{ art: "stunden", von: "rk.vorsteuerung", nach: "kette.abwesenheit" }, { art: "signal", von: "kette.abwesenheit" }] },
+    { t: "05:43", text: "Eine einzige Karte fliegt zur Einsatzleitung: Wirkung, Optionen nach Stunden geordnet, ein Knopf. Option A wird gewählt. (Im Code: eine Ausnahme mit zwei bis drei Optionen; die eine Karte ist Konzept.)", licht: ["prof.einsatzleiter", "zeit.montag.ersatz", "aus.1", "aus.1.1", "aus.1.2", "aus.1.3", "hebel.einsatzleiter.1", "zw.leitstand", "zeit.montag"], effekte: [{ art: "karte", von: "zw.tuerme", nach: "prof.einsatzleiter" }] },
+    { t: "05:44", text: "Alles bewegt sich zusammen, jeder Schritt erst nach dem Ja: der Plan, die Nachricht an den Ersatz, die Fahrgemeinschaft, die Unterkunft, der LN (nur angezeigt, nicht selbst nachgetragen: gestrichelt), die Lohnbuchhaltung (grau).", licht: ["kette.abwesenheit", AW(1), AW(2), AW(3), AW(5), "g2", "bed.fahrt", "prof.fahrgemeinschaft", "bed.unterkunft", "prof.unterkunft", "g5", "prof.lnb", "prof.lohn", "zeit.montag"], effekte: [{ art: "hand", nach: AW(1) }, { art: "karte", von: AW(2), nach: "bs.B" }, { art: "karte", von: AW(5), nach: "prof.fahrgemeinschaft" }, { art: "karte", von: AW(5), nach: "prof.unterkunft" }, { art: "hand", nach: "g5", gestrichelt: true }] },
+    { t: "05:52", text: "Der Ersatz bestätigt: ein Licht steigt. „Bestätigt“ wird bei der nächsten Messung wieder grün, das Ereignis geht ins Gedächtnis, und die fünfte Schleife nimmt die Woche für die nächsten Vorhersagen mit.", licht: ["g3", "g2", "bs.B", AW(2), "zw.leitstand", "kachel.engpass", "org.gedaechtnis", "rk.lernen", "zeit.lernband", "zeit.montag"], zustand: { g3: "ok" }, effekte: [{ art: "signal", von: AW(2) }, { art: "stunden", von: "g2", nach: "g3" }] },
+  ];
+  Z.szenario({ id: "montag", titel: "Montag 05:40 → 05:52 (Kap. 16)", schritte: MONTAG });
+  Z.szenario({ id: "blicke", titel: "Drei Blicke und die Einstellung", schritte: [
+    { t: "Leitstand", text: BLICKE.leitstand.satz, get licht() { try { return leitstandLicht(); } catch (e) { return []; } }, effekte: [] },
+    { t: "Mein Zwilling", text: BLICKE.mein.satz + " Beispiel: die Einsatzleitung.", get licht() { try { return meinLicht(); } catch (e) { return []; } }, effekte: [] },
+    { t: "Regler", text: BLICKE.regler.satz + " Beispiel: das Glied „Bestätigt“.", get licht() { try { return reglerZiel("g3"); } catch (e) { return []; } }, effekte: [{ art: "stunden", von: "zeit.kw47", nach: "g3" }] },
+    { t: "Einstellung", text: BLICKE.einstellung.satz, get licht() { try { return BLICKE.einstellung.licht(); } catch (e) { return []; } }, effekte: [] },
+  ] });
+  // Inventar-Szenarien
+  Z.szenario({ id: "s011", titel: "Variante ohne Verwaltung", schritte: [
+    { t: "Etappe 3", text: "Ohne Verwaltung bleibt alles bei Etappe 3 von „Arbeitsunfall“ stehen (Unfallanzeige an die BG, unumkehrbar); nichts dahinter startet. (S-011, Netz §12)", licht: ["abl.arbeitsunfall", "dossier.arbeitsunfall", "fn.verwaltung", "prof.verwaltung", "uw.6"], effekte: [{ art: "blitz", nach: "fn.verwaltung" }] },
+  ] });
+  Z.szenario({ id: "s015", titel: "Frist im Regler ändern (Nachweis-Vorwarnung 30 → 45 T)", schritte: [
+    { t: "Drehrad", text: "Im Regler wird die Vorwarnung für Nachweise von 30 auf 45 Tage gedreht (Firma, Projekt oder Profil: die genaueste Frist gewinnt).", licht: ["regler.fristen", "zeit.frische", "bed.person_regel", "kette.erneuerung_nachweis", "zeit.vorschau"], effekte: [] },
+    { t: "Durchspielen", text: "Frist durchspielen: 4 Wochen werden nachgespielt — Warnungen mehr oder weniger, die Kette Woche für Woche alt gegen neu (Geisterzüge KW 47–50).", licht: ["zeit.rueckblick", ...GEIST_IDS, ...RB_IDS, "uw.5", "g2", "g3"], effekte: [{ art: "stunden", von: "zeit.kw47", nach: "g2" }] },
+    { t: "Knopf", text: "Knopf „Frist einstellen“: erst jetzt gilt der neue Wert, mit Spur im Verlauf.", licht: ["regler.fristen", "regler.verlauf", "zeit.frische"], effekte: [{ art: "hand", nach: "regler.fristen", gestrichelt: false }] },
+  ] });
+  Z.szenario({ id: "s017", titel: "2. Testfall: neue Baustelle + 2 Ausfälle + Panne + fehlendes Bett (nur lesen, ohne Machbarkeits-Motor)", schritte: [
+    { t: "lesen", text: "Neue Baustelle, zwei Ausfälle, eine Panne, ein fehlendes Bett: der Vergleich im Regler liest sie nebeneinander. Gelesen, nicht entschieden — es gibt keinen Machbarkeits-Motor und keine Frage „Auftrag annehmen?“.", licht: ["uw.2", "uw.kopie", "ev.auftrag", "stoer.krank", "stoer.panne", "bed.unterkunft", "bed.fahrzeug", "g2", "zeit.kw52"], effekte: [{ art: "blitz", nach: "bed.fahrzeug" }, { art: "blitz", nach: "bed.unterkunft" }] },
+  ] });
+  Z.szenario({ id: "s019", titel: "Störung melden: Sperrpause entfällt", schritte: [
+    { t: "Geste", text: "Geste „Störung melden“ an einer Schicht: die Sperrpause entfällt.", licht: ["stoer.sperrpause", "rk.stoerung", "bs.A", "g2"], effekte: [{ art: "blitz", nach: "bs.A" }] },
+    { t: "gemeldet", text: "„Gemeldet — die zuständigen Profile sehen es jetzt in ihrer Liste.“ → Einsatzleitung, Projektmanager, Fahrgemeinschaft, Unterkunft, LN-Management.", licht: ["prof.einsatzleiter", "prof.projektmanager", "prof.fahrgemeinschaft", "prof.unterkunft", "prof.lnb", "stoer.sperrpause"], effekte: [{ art: "karte", von: "stoer.sperrpause", nach: "prof.einsatzleiter" }, { art: "karte", von: "stoer.sperrpause", nach: "prof.projektmanager" }] },
+  ] });
+  Z.szenario({ id: "s021", titel: "Kleine tägliche Flüsse", schritte: [
+    { t: "Fr 15:00", text: "Dauerauftrag „LN vorbereiten“ → „wartet auf Ja“.", licht: ["g5", "prof.lnb", "org.haende"], effekte: [{ art: "hand", nach: "g5" }] },
+    { t: "Mo 08:00", text: "Geplanter LN-Versand (im Code nicht gefunden: gestrichelt).", licht: ["g5", "prof.lnb"], effekte: [{ art: "hand", nach: "g5", gestrichelt: true }] },
+    { t: "3/7/14 T", text: "Erinnerung „AU fehlt“ (Stufe 4 im Konzept).", licht: ["prof.verwaltung", "bed.person_regel", "auto.4"], effekte: [{ art: "karte", von: "zw.tuerme", nach: "prof.verwaltung" }] },
+    { t: "60/30/7", text: "Schwellen TÜV; Beleg 3/7/14; Rückgabe Material 7 Tage.", licht: ["bed.fahrzeug", "bed.kraftstoff", "bed.material", "zeit.vorschau"], effekte: [] },
+    { t: "Fahrt", text: "Eine Person „Kann nicht mitfahren“ → die Fahrgemeinschaft bildet die Gruppe neu.", licht: ["prof.mitarbeiter", "mod.fahrgemeinschaft", "prof.fahrgemeinschaft", "bed.fahrt"], effekte: [{ art: "signal", von: "prof.mitarbeiter" }] },
+    { t: "Krank", text: "Krankmeldung → „AU-Bescheinigung hochladen“ (Verwaltung) → Lohn frei (grau, ohne Link).", licht: ["prof.mitarbeiter", "prof.verwaltung", "prof.lohn", "mod.abwesenheiten"], effekte: [{ art: "karte", von: "prof.mitarbeiter", nach: "prof.verwaltung" }] },
+  ] });
+
+  // ---------- info V9 ----------
+  const OEFF = (id) => { const mo = A && A.motor && A.motor(id); return mo && mo.schirm && mo.route && !mo.lohn ? { label: mo.schirm, route: mo.route } : null; };
+  function meta(id) {
+    let m;
+    if (/^zeit\.ph\./.test(id)) { const q = PH_POS.get(id); return { kapitel: [17], ebene: "umsetzung", programmiert: q && q.p[3] !== "P" }; }
+    if (/^zeit\.(soll\.\d|achse)$/.test(id)) return { kapitel: [12, 3], ebene: "kette", programmiert: true };
+    if (/^zeit\.(v|zoom)\./.test(id)) return { kapitel: [12], ebene: "kette", programmiert: true };
+    if (id === "zeit.lernband") return { kapitel: [12], ebene: "lernen", programmiert: true };
+    if (id === "zeit.quer") return { kapitel: [15, 3], ebene: "kette", programmiert: false };
+    if (/^matrix/.test(id)) return { kapitel: [15, 10, 14], ebene: "verteilung", programmiert: true };
+    if (/^zeit\.montag/.test(id)) return { kapitel: [16], ebene: "kette", programmiert: true };
+    if (id === "zeit.leiter") return { kapitel: [17], ebene: "umsetzung", programmiert: true };
+    if ((m = /^uw\.(\d)$/.exec(id))) return { kapitel: [13, 5, 7], ebene: "organe", programmiert: true };
+    if (id === "uw.kopie") return { kapitel: [13, 7], ebene: "organe", programmiert: anschluss4() === "an" };
+    if (id === "uw.geste") return { kapitel: [5], ebene: "organe", programmiert: true };
+    if (/^zeit\.(geist\.|rueckblick|kw4|kw50)/.test(id)) return { kapitel: [15, 5], ebene: "kette", programmiert: true };
+    if (/^zeit\.(regler|vorwoche|woche|naechste|jetzt|kw51)/.test(id)) return { kapitel: [15, 4], ebene: "fristen", programmiert: true };
+    return { kapitel: [4], ebene: "fristen", programmiert: true };
+  }
+  function infoNeu(id) {
+    let m;
+    const st = (t) => speed(t);
+    if (id === "zeit.achse") return { name: "Vier Geschwindigkeiten · Organisationsachse", art: "Takt-Turm (Kap. 12)", gruppe: "Vier Geschwindigkeiten", zustand: "zb", zustandText: "hinter einem Schlüssel", satz: "Dieselbe Schleife läuft in vier Geschwindigkeiten: Unternehmen (Monat), Projekt (Woche), Profil (Tag), Schicht (Stunde). Jede setzt das Soll der nächsten; die Leitung setzt das oberste. Die vier Zoom-Stufen der Stadt sind diese vier Geschwindigkeiten — die Organisationsachse von der Stadt bis zur Stunde.", fakten: [["Zooms", "Stadt = Unternehmen · Baustelle = Projekt · Gebäude = Profil · Zugfahrt und Stunde = Schicht"], ["Organisationsachse", "Unternehmen → Abteilung → Funktion → Ablauf → Schritt → Aufgabe / Signal (EB-02)"], ["Alarm", "Arbeitsunfall, Sicherheitsrisiko: direkt zur Geschäftsführung, ohne Stufen (rk.alarm)"], ["Fünfte Schleife", "einmal im Monat (rk.lernen)"]], schluessel: "zwilling:q5_t7_1213", datei: "src/modules/zwillingRegler/q5t7/tempo.js", funktion: "monatsTempo · sollKaskade · monatsLernen" };
+    if ((m = /^zeit\.soll\.(\d)$/.exec(id))) { const a = TEMPO[+m[1] - 1], b = TEMPO[+m[1]]; return { name: `Soll-Kaskade · ${st(a).t} → ${st(b).t}`, art: "Soll-Pfeil (Kap. 12)", gruppe: "Vier Geschwindigkeiten", zustand: "zb", zustandText: "hinter einem Schlüssel", satz: `Die Geschwindigkeit ${st(a).t} (${st(a).takt}) setzt das Soll der Geschwindigkeit ${st(b).t} (${st(b).takt}): der Soll fällt von Gleis zu Gleis. Jede Stufe sagt, wovon sie abgeleitet ist. Soll-Kaskade (Abstieg) und Abweichung (Aufstieg): die Abweichung steigt auf demselben Weg zurück.`, fakten: [["Abstieg", "Gesamt-Soll → Monat → Woche je Projekt → Tag je Glied und Profil → Stunde: wie viele Schichten bestätigt sein müssen"], ["Aufstieg", "Aktion → Profil → Projekt → Glied → Gesamtabweichung (EB-04)"], ["Herkunft eines Soll (6 Ränge)", "1 Leitung · 2 Vertrag · 3 Fristen · 4 Gesamt-Soll · 5 Historie · 6 Startwert (EB-05, soll.rang.1–6)"], ["Schlüssel", "zwilling:q5_t7_1213 (AUS: nichts)"], ["Bildschirm", "Leitstand › Monat · Soll-Kaskade · Monatsschleife"]], schluessel: "zwilling:q5_t7_1213", datei: "src/modules/zwillingRegler/q5t7/tempo.js", funktion: "sollKaskade (Zeile 336 des Konzepts)" }; }
+    if (id === "zeit.lernband") return { name: "Monat → fünfte Schleife", art: "Band zur langsamen Schleife (Kap. 12)", gruppe: "Vier Geschwindigkeiten", zustand: "zb", zustandText: "schlägt vor, entscheidet nicht", satz: `Einmal im Monat vergleicht der Zwilling seine Vorhersage mit dem Ist, korrigiert je Glied einen Faktor zwischen ${C.fMin} und ${C.fMax} und schlägt der Leitung einen neuen Gesamt-Soll vor. Die Schleife selbst ist der langsame Ring um die Stadt (Schicht Kern, rk.lernen); hier nur ihr Band vom Monats-Ring.`, fakten: [["Ring", "rk.lernen (Schicht Kern)"], ["Lernt aus", `${C.lernWochen} Wochen; unter 2 Wochen „Noch zu wenig Verlauf“`], ["Entscheidet", "die Leitung (Stufe 2)"]], schluessel: "zwilling:q5_t7_1213", datei: "src/modules/zwillingRegler/leitstand/lernen.js", funktion: "lernenMonat · q5t7/tempo.js#monatsLernen" };
+    if ((m = /^zeit\.zoom\.([a-z]+)$/.exec(id))) { const k = m[1], sp = st(k); return { name: `Zoom ${sp.t} · ${sp.takt}`, art: "Zoom-Stufe = Geschwindigkeit (Kap. 12)", gruppe: "Vier Geschwindigkeiten", zustand: "zb", zustandText: `Totzeit ${sp.warte}`, satz: `Zoom ${sp.t}: ${TEMPO_BILD[k].was}. Rhythmus: ${sp.takt}; Totzeit: ${sp.warte} (nicht gemessen). Hebel: ${sp.hebel}.`, fakten: [["Zeigt", TEMPO_BILD[k].was], ["Rhythmus", sp.takt], ["Totzeit", `${sp.warte} · nicht gemessen`], ["Alte Zoom-Stufen", TEMPO_STUFEN[k].join(" und ")], ...(k === "schicht" ? [["Teilstufen eines Glieds (Beispiel LN, Glied 5)", "vorbereitet · Büro · freigegeben · versendet · Korrektur / abgelehnt · unterschrieben · akzeptiert (EB-08)"]] : [])], datei: TAKT[k].datei, funktion: TAKT[k].funktion }; }
+    if (id === "zeit.quer") return { name: "Querwirkung auf die anderen Glieder", art: "Regler · Querwirkung (Kap. 15)", gruppe: "Regler", zustand: "nm", zustandText: "noch nicht programmiert", satz: "Was eine Stellschraube am Engpass auf die anderen Glieder, die Unterkunft und die LV-Hülle wirkt. Die Raten zwischen zwei Gliedern sind gemessen (nach Datum gepaart); die Wirkung einer Einstellung auf die anderen Glieder rechnet der Code nicht durch — darum gestrichelt.", fakten: [["Gemessen", "lernen.js#querwirkung (Raten, 6 Wochen)"], ["Fehlt", "Querwirkung einer Einstellung (P §15 „später“)"], ["Konzept", "Kap. 3 und Kap. 15"]], datei: "src/modules/zwillingRegler/leitstand/lernen.js", funktion: "querwirkung · querwirkungStunden (nur Raten)" };
+    if (id === "matrix") return { name: "Einstellung auf einer Seite", art: "Matrix der Profile (Kap. 15)", gruppe: "Blicke", zustand: "ok", zustandText: "programmiert", satz: "Eine Zeile je Profil: Träger (gezählt, nie genannt), Vertretung, Ziele, Stufe der Selbstständigkeit — höchstens drei Einstellungen je Profil. In der App: Zwilling-Steuerung › Übersicht und „Einstellen“.", fakten: [["Profile", String(PROFILE().length)], ["Vertretung", "Vorschlag des Codes, erst eine Geste der Leitung setzt ihn"], ["Autonomie: zwei Skalen übereinander", "Zwilling 1–5 ↔ Netz 0 Aus · 1 Vorschlagen · 2 Auto mit Einspruch · 3 Auto (EB-07)"], ["Portées der Fristen und Schalter", "Unternehmen · Projekt · Profil: die genaueste gewinnt (EB-06)"]], schluessel: "zwilling:regler_eine_seite_1213", datei: "src/modules/zwillingRegler/etape7/ReglerSeite.jsx", funktion: "Uebersicht · eineSeite/EineSeite.jsx · vertretungVorschlag.js#VERTRETUNG_VORSCHLAG" };
+    if ((m = /^matrix\.([a-z]+)$/.exec(id))) { const z = matrixZeile(m[1]); if (!z) return null; return { name: `Einstellung · ${z.profil}`, art: "Zeile der Matrix (Kap. 15)", gruppe: "Blicke", zustand: z.lohn ? "nm" : "ok", zustandText: z.lohn ? "Lohn · ohne Link" : "programmiert", lohn: z.lohn, satz: `${z.profil}: ${z.ziele} Ziele (${z.messbar} messbar), Vertretung ${z.vertretung}, Selbstständigkeit ${z.stufe}. Der Träger wird gezählt, nie genannt.`, fakten: [["Träger", z.traeger], ["Vertretung", z.vertretung], ["Ziele", `${z.ziele} (${z.messbar} messbar)`], ["Stufe", z.stufe]], datei: "src/modules/zwillingRegler/etape7/ReglerSeite.jsx", funktion: "Uebersicht (Träger, Vertretung, eigene Fristen, Stufen)" }; }
+    if (id === "zeit.montag") return { name: "▶ Montag 05:40 → 05:52", art: "Der Montagmorgen (Kap. 16)", gruppe: "Zeit", zustand: "ok", zustandText: "Übungswelt · erfunden", satz: "Der Knopf spielt den Montagmorgen Minute für Minute in der Übungswelt: Krankmeldung, Wirkung, drei Ersatzleute, eine Karte, alles zugleich, Bestätigung. Nichts wird in echt berührt.", fakten: [["05:40", "Krankmeldung · Wirkung"], ["05:41", "drei Ersatzleute"], ["05:43", "eine Karte (Konzept; im Code: Ausnahme mit Optionen)"], ["05:44", "alles zugleich, erst nach Ja"], ["05:52", "Bestätigung · grün · Gedächtnis"], ["Baustelle", "Baustelle B (erfunden)"]], datei: "src/lib/impakt.js", funktion: "abwesenheitsImpakt · lib/ketten/abwesenheit.js · verhalten/ersatzNachWirkung.js#ersatzFuerAusfall" };
+    if (id === "zeit.montag.ersatz") return { name: "Drei mögliche Ersatzleute", art: "Geisterzüge am Bahnsteig (Kap. 16, 05:41)", gruppe: "Montag", zustand: "zb", zustandText: "Vorschlag", satz: "Drei mögliche Ersatzleute (gezählt, nicht genannt) als durchsichtige Züge am Bahnsteig der Einsatzleitung. Die schon bestätigten Schichten behalten ihr Schloss. Nichts startet ohne Ja.", fakten: [["Ersatz", "höchstens 3 (impakt.js: ersatzKandidaten.slice(0, 3))"], ["Bestätigt", "bleibt fest (Schloss)"]], datei: "src/modules/zwillingRegler/verhalten/ersatzNachWirkung.js", funktion: "ersatzFuerAusfall · ersatzZeilen" };
+    if (id === "zeit.leiter") return { name: "Leiter der Etappen", art: "Umsetzung über die Zeit (Kap. 17)", gruppe: "Etappen", zustand: "zb", zustandText: "teilweise", satz: "Unter dem Zeitband hängen die Etappen als Leitern: Netz-Etappen 0–8, die Audits und Nachhol-Schichten vom 13.12., das Planspiel 0 bis D, und was auf „später“ verschoben ist. Gestrichelt = geplant, noch nicht programmiert.", fakten: [["Etappen", String(PHASEN.length)], ["Gestrichelt", String(PHASEN.filter((p) => p[3] === "P").length)]], datei: "docs/planspiel-1215/inventar/7-ebenen-phasen.md", funktion: "Phasen PH-…" };
+    if (/^zeit\.ph\./.test(id)) { const q = PH_POS.get(id); if (!q) return null; const [ph, name, text, status, , key, el] = q.p;
+      return { name: `${name}`, art: `Etappe · ${LEITER[q.p[4]].kopf}`, gruppe: "Etappen", zustand: status === "OK" ? "ok" : status === "TEIL" ? "zb" : "nm", zustandText: status === "OK" ? "fertig" : status === "TEIL" ? "teilweise" : "geplant, noch nicht programmiert", satz: `${name}: ${text}`, fakten: [["Inventar", ph], ["Schlüssel", key], ...el.map((e) => [e, PH_TEXT[e] || ""])], datei: "docs/planspiel-1215/inventar/7-ebenen-phasen.md", funktion: ph }; }
+    return null;
+  }
+  function info(id, ctx) {
+    A = ctx.A; if (ctx.S) S = ctx.S;
+    if (!IDS.has(id)) return null;
+    const i = infoNeu(id) || infoAlt(id, ctx); if (!i) return null;
+    const mt = meta(id), oe = mt.programmiert && !i.lohn ? OEFF(id) : null;
+    const inv = INV[id] || (/^matrix\./.test(id) ? [] : []);
+    return { ...i, ...mt, ...(oe ? { oeffnen: oe } : {}), fakten: [...(i.fakten || []), ...inv.map((t) => ["Inventar", t]), ...(mt.programmiert ? [] : [["Stand", "noch nicht programmiert"]])] };
+  }
+
+  // ---------- bezug V9 ----------
+  function bezugNeu(id) {
+    let m;
+    const PH_IDS = [...PH_POS.keys()];
+    if (id === "sicht.leitstand") return leitstandLicht();
+    if (id === "sicht.mein") return meinLicht();
+    if (id === "sicht.regler") return reglerZiel("g3");
+    if (id === "zeit.achse") return [...TEMPO.map((k) => `zeit.v.${k}`), ...TEMPO.map((k) => `zeit.zoom.${k}`), "zeit.soll.1", "zeit.soll.2", "zeit.soll.3", "zeit.lernband", "rk.lernen", "rk.alarm", "prof.chefin"];
+    if ((m = /^zeit\.soll\.(\d)$/.exec(id))) { const n = +m[1]; return [`zeit.v.${TEMPO[n - 1]}`, `zeit.v.${TEMPO[n]}`, `zeit.zoom.${TEMPO[n - 1]}`, `zeit.zoom.${TEMPO[n]}`, "rk.ziel", ...(n === 1 ? ["prof.chefin", "soll.rang.1", "soll.rang.4"] : n === 2 ? ["bs.A", "bs.B", "bs.C", "lv"] : ["prof.einsatzleiter", "g3", "soll.g3"]), ...[1, 2, 3, 4, 5, 6].map((r) => `soll.rang.${r}`)]; }
+    if (id === "zeit.lernband") return ["rk.lernen", "zeit.v.unternehmen", "rk.ziel", "prof.chefin", "zeit.rueckblick", "zeit.historie", "org.gedaechtnis"];
+    if ((m = /^zeit\.zoom\.([a-z]+)$/.exec(id))) return [`zeit.v.${m[1]}`, "zeit.achse", ...({ unternehmen: ["rk.lernen", "zw.tuerme", "zeit.soll.1", "prof.chefin"], projekt: ["bs.B", ...KETTE_IDS(), "lv", "zeit.soll.1", "zeit.soll.2"], profil: ["prof.einsatzleiter", "zeit.soll.2", "zeit.soll.3", "matrix.einsatzleiter"], schicht: ["bs.B", "kette.abwesenheit", "g2", "g3", "zeit.soll.3", "zeit.montag"] }[m[1]] || [])];
+    if (id === "zeit.quer") { let e = 3; try { e = A.kette().engpass || 3; } catch (err) { e = 3; } return [`g${e}`, `g${e + 1}`, `g${e + 2}`, "bed.unterkunft", "lv", "sicht.regler", "rk.hebel"]; }
+    if (id === "matrix") return [...PROFILE().map((p) => `matrix.${p}`), "regler.uebersicht", "regler.einstellen", "regler.autonomie", "sicht.regler", "zeit.zoom.unternehmen"];
+    if ((m = /^matrix\.([a-z]+)$/.exec(id))) return [`prof.${m[1]}`, `prof.${VERTRETUNG[m[1]]}`, `ver.${m[1]}.${VERTRETUNG[m[1]]}`, "matrix", "regler.uebersicht", ...(((A.stadt().profile || {})[m[1]] || { ziele: [] }).ziele.map((_, i) => `ziel.${m[1]}.${i + 1}`))];
+    if ((m = /^prof\.([a-z]+)$/.exec(id)) && VERTRETUNG[m[1]]) return [`matrix.${m[1]}`];
+    if (id === "zeit.montag") return [...new Set(MONTAG.flatMap((s) => s.licht))].filter((x) => x !== "zeit.montag");
+    if (id === "zeit.montag.ersatz") return ["zeit.montag", "prof.einsatzleiter", "kette.abwesenheit", "bs.B", "uw.3"];
+    if (id === "zeit.leiter") return PH_IDS;
+    if (/^zeit\.ph\./.test(id)) { const q = PH_POS.get(id); const k = q && q.p[4]; return [...PH_IDS.filter((x) => PH_POS.get(x).p[4] === k && x !== id), "zeit.leiter", ...(k === "netz" ? ["fn.einsatzleitung", "zw.netz"] : k === "q" ? ["zw.regler", "zw.leitstand"] : k === "planspiel" ? ["zeit.band"] : ["uw.kopie", "zeit.quer"])]; }
+    if (id === "rk.lernen") return ["zeit.lernband"];
+    if (id === "rk.alarm") return ["zeit.achse"];
+    if (id === "g3" || id === "kette.abwesenheit" || id === "bs.B") return ["zeit.montag"];
+    return [];
+  }
+  function bezug(id, ctx) {
+    A = ctx.A; if (ctx.S) S = ctx.S;
+    let r = []; try { r = bezugAlt(id, ctx); } catch (e) { r = []; }
+    let n = []; try { n = bezugNeu(id); } catch (e) { n = []; }
+    return da([...new Set([...r, ...n])]);
+  }
+
+  // ---------- Gesten (V9) ----------
+  function warum(id) {
+    let m;
+    if ((m = /^zeit\.soll\.(\d)$/.exec(id))) return da([id, ...[+m[1] - 1, +m[1] - 2].filter((n) => n >= 1).map((n) => `zeit.soll.${n}`), "rk.ziel", "soll.rang.1", "prof.chefin"]);
+    if ((m = /^zeit\.(v|zoom)\.([a-z]+)$/.exec(id))) { const i = TEMPO.indexOf(m[2]); return da([id, ...TEMPO.slice(0, i).reverse().map((k) => `zeit.v.${k}`), "rk.ziel", "prof.chefin"]); }
+    if (/^zeit\.montag/.test(id)) return da([id, "g3", "kette.abwesenheit", "bs.B", "prof.mitarbeiter", "stoer.krank"]);
+    if (id === "zeit.quer") return da([id, "g3", "rk.hebel", "rk.ziel"]);
+    if ((m = /^matrix\.([a-z]+)$/.exec(id))) return da([id, `prof.${m[1]}`, "regler.uebersicht", "prof.chefin"]);
+    if (/^zeit\.geist\./.test(id)) return da([id, "zeit.rueckblick", "uw.5", "regler.fristen"]);
+    return null;
+  }
+  function verlauf(id) {
+    if (/^zeit\.montag/.test(id)) return MONTAG.map((s) => ({ t: `Mo ${s.t}`, text: s.text, ids: s.licht }));
+    if (/^zeit\.ph\./.test(id) || id === "zeit.leiter") return PHASEN.map((p) => ({ t: p[1], text: p[2], ids: [phId(p[0])] }));
+    if (/^zeit\.(kw\d+|geist\.kw\d+|rueckblick)$/.test(id)) return WOCHEN.filter((w) => w.art === "rb" || w.art === "jetzt").map((w) => ({ t: w.kw, text: `${w.von}–${w.bis}`, ids: [`zeit.${w.id}`] }));
+    return null;
+  }
+  function undWenn(id) {
+    if (/^zeit\.montag/.test(id)) return { text: "Und wenn kein Ersatz kommt? Der Vergleich im Regler legt „heute“ und „Personal fällt aus“ nebeneinander.", ids: da(["uw.2", "g2", "g3", "bs.B", "prof.einsatzleiter"]), simulator: "uw.2" };
+    if (/^zeit\.(soll|v|zoom)\./.test(id) || id === "zeit.quer") return { text: "Und wenn das Soll enger wäre? „Einstellung testen“ spielt die letzten 4 Wochen mit dem neuen Wert nach.", ids: da(["uw.5", ...GEIST_IDS, "g3"]), simulator: "uw.5" };
+    if (/^matrix\./.test(id)) return { text: "Und wenn dieses Profil fehlt? „Was wäre, wenn?“ im Netz zeigt, welche Abläufe stehen bleiben und wer über die Vertretung übernimmt.", ids: da(["uw.6", id.replace("matrix.", "prof.")]), simulator: "uw.6" };
+    if (/^zeit\.(kw5[0-1]|vorwoche|rueckblick|geist\.)/.test(id)) return { text: "Und wenn die Vorwoche anders gelaufen wäre? Die Übungswelt spielt sie nach, ohne etwas zu übernehmen.", ids: da(["uw.7", "uw.5", "zeit.kw50"]), simulator: "uw.7" };
+    return null;
+  }
+  // innen : beim ersten Klick die „Innenansicht“ im Gruppen-Objekt der Seite (wird beim Zurück geleert)
+  function innen(id, gruppe) {
+    if (!gruppe || !gruppe.add) return;
+    let m;
+    try {
+      if ((m = /^zeit\.(v|zoom)\.([a-z]+)$/.exec(id))) { const d = TAKT[m[2]], sp = speed(m[2]);
+        const r = new (T().Mesh)(new (T().TorusGeometry)(d.r + 0.6, 0.05, 6, 48), M("zw-gold", { leucht: farbe("zw-gold"), leuchtStaerke: 1.6, deckkraft: 0.8 })); r.rotation.x = Math.PI / 2; r.position.set(TURM.x, d.y, TURM.z); gruppe.add(r);
+        gruppe.add(Z.label(`<b>${esc(sp.t)}</b> · Rhythmus ${esc(sp.takt)} · Totzeit ${esc(sp.warte)}<br><span class="klein">Hebel: ${esc(sp.hebel)}</span>`, TURM.x - 6, d.y + 0.8, TURM.z + 1, { cls: "t pill", lod: 2 })); return; }
+      if (/^zeit\.montag/.test(id)) { const y = YB - 2.4, z = ZB + 2.6, x0 = X(0.02) - 4; MONTAG.forEach((s, i) => { gruppe.add(Z.kugel(x0 + i * 1.7, y, z, 0.14, "zw-gold", { leuchtStaerke: 1.8 })); gruppe.add(Z.label(s.t, x0 + i * 1.7, y - 0.5, z, { cls: "zahl", lod: 3 })); }); return; }
+      if ((m = /^matrix\.([a-z]+)$/.exec(id))) { const p = Z.wo(`prof.${m[1]}`), z = matrixZeile(m[1]); if (!p || !z) return;
+        const b = box(4.2, 0.08, 1.4, "#2E3846", { leucht: farbe("zw-gold"), leuchtStaerke: 0.15, deckkraft: 0.9 }); b.position.set(p.x, 5.2, p.z); gruppe.add(b);
+        gruppe.add(Z.label(`<b>${esc(z.profil)}</b><br>Träger: gezählt · Vertretung ${esc(z.vertretung)}<br>${z.ziele} Ziele · ${esc(z.stufe)}`, p.x, 5.8, p.z, { cls: z.lohn ? "t lohn" : "t pill", lod: 2 })); return; }
+      if (id === "zeit.quer" || id === "sicht.regler") { GEIST_IDS.forEach((g, i) => { const p = Z.wo(g); if (p) gruppe.add(Z.label(`KW ${47 + i}`, p.x, 2.2, p.z, { cls: "zahl", lod: 3 })); }); }
+    } catch (e) { /* die Innenansicht ist ein Zusatz : nie ein Fehler */ }
+  }
+
+  Z.schicht({ name: "zeit", plaetze, bauen, bezug, info, warum, verlauf, undWenn, innen });
 })();

@@ -108,6 +108,94 @@
   const VERH_GAST = { projektierung_bedarf: "projekte", abwesenheit_ersatz: "unbest", aushang_vor_schicht: "unbest", listen_nach_stunden: "unbest", arbeitsunfall_gf_alarm: "gfcockpit", band_handeln: "lage" };
   const ABL_REG = ["Z-ABL-01", "Z-ABL-02", "Z-ABL-03", "Z-ABL-04", "Z-ABL-05", "Z-ABL-06", "Z-ABL-07", "Z-ABL-08", "Z-ABL-09"];
 
+  // ---------- Avenant V9 (Konzept vivant v3) : Kap. 6, 9, 13, 17 ----------
+  // Katalog je Domäne × Art (gezählt aus docs/ZWILLING-1213/KATALOG-1213.json, Felder d und art ; Summe = A.katalog().nachDomaene)
+  const KAT_DA = {"planung": {"entscheidung": 64, "aktion": 71, "meldung": 45}, "terrain": {"entscheidung": 31, "aktion": 63, "meldung": 67}, "ablaeufe": {"entscheidung": 71, "aktion": 130, "meldung": 14}, "leistung": {"entscheidung": 49, "aktion": 83, "meldung": 31}, "geld": {"entscheidung": 71, "aktion": 41, "meldung": 20}, "ressourcen": {"entscheidung": 43, "aktion": 72, "meldung": 47}, "konformitaet": {"entscheidung": 57, "aktion": 94, "meldung": 27}, "kommunikation": {"entscheidung": 47, "aktion": 162, "meldung": 22}, "zentral": {"entscheidung": 56, "aktion": 49, "meldung": 8}};
+  // Draht → Wechselwirkung des Inventars (inventar/inventar.json, Gruppe „Drähte (183)“)
+  const DRAHT_I = {"S01": "I-0372", "S02": "I-0562", "S03": "I-0374", "S04": "I-0375", "S05": "I-0556", "S06": "I-0377", "S07": "I-0378", "S08": "I-0555", "S09": "I-0557", "S10": "I-0558", "S11": "I-0382", "S12": "I-0560", "S13": "I-0384", "S14": "I-0385", "S15": "I-0386", "S16": "I-0387", "S17": "I-0561", "S18": "I-0389", "S20": "I-0390", "S21": "I-0391", "S22": "I-0392", "S23": "I-0393", "S24": "I-0394", "S25": "I-0395", "S26": "I-0396", "S27": "I-0397", "S28": "I-0398", "S29": "I-0399", "S30": "I-0400", "S31": "I-0401", "S32": "I-0402", "S40": "I-0403", "S41": "I-0404", "S42": "I-0405", "S43": "I-0406", "S44": "I-0407", "S45": "I-0408", "S46": "I-0409", "S47": "I-0410", "S48": "I-0411", "S49": "I-0412", "S50": "I-0413", "S51": "I-0414", "S52": "I-0415", "S53": "I-0416", "S96": "I-0417", "S54": "I-0418", "S55": "I-0419", "S56": "I-0420", "S57": "I-0421", "S58": "I-0422", "S59": "I-0423", "S60": "I-0424", "S61": "I-0425", "S62": "I-0426", "S97": "I-0427", "S63": "I-0428", "S64": "I-0429", "S65": "I-0430", "S66": "I-0431", "S67": "I-0432", "S68": "I-0433", "S69": "I-0434", "S70": "I-0435", "S80": "I-0436", "S81": "I-0437", "S82": "I-0438", "S83": "I-0439", "S84": "I-0440", "S85": "I-0441", "S86": "I-0442", "S87": "I-0443", "S88": "I-0444", "S90": "I-0445", "S91": "I-0446", "S92": "I-0447", "S93": "I-0448", "S95": "I-0449", "U01": "I-0450", "U02": "I-0451", "U03": "I-0452", "U04": "I-0453", "U05": "I-0454", "U06": "I-0455", "U07": "I-0456", "U08": "I-0457", "U09": "I-0458", "U10": "I-0459", "U11": "I-0460", "U12": "I-0461", "U13": "I-0462", "U14": "I-0463", "U15": "I-0464", "U16": "I-0465", "U17": "I-0466", "F01": "I-0467", "F02": "I-0468", "F03": "I-0469", "F04": "I-0470", "F05": "I-0471", "F06": "I-0472", "F07": "I-0473", "F08": "I-0474", "F09": "I-0475", "F10": "I-0476", "F11": "I-0477", "F12": "I-0478", "F13": "I-0479", "F14": "I-0480", "F15": "I-0481", "F16": "I-0482", "F17": "I-0483", "F18": "I-0484", "F19": "I-0485", "F20": "I-0486", "F21": "I-0487", "R01": "I-0488", "R02": "I-0489", "R03": "I-0490", "R04": "I-0491", "R05": "I-0492", "R06": "I-0493", "R07": "I-0494", "R08": "I-0495", "R09": "I-0496", "R10": "I-0497", "R11": "I-0498", "R12": "I-0499", "R13": "I-0500", "R14": "I-0501", "R15": "I-0502", "R16": "I-0503", "R17": "I-0504", "R18": "I-0505", "R19": "I-0506", "R20": "I-0507", "R21": "I-0508", "R22": "I-0509", "R23": "I-0510", "R24": "I-0511", "R25": "I-0512", "R26": "I-0513", "R27": "I-0514", "R28": "I-0515", "R29": "I-0516", "R30": "I-0517", "R31": "I-0518", "R32": "I-0519", "R33": "I-0520", "R34": "I-0521", "R35": "I-0522", "R36": "I-0523", "R37": "I-0524", "R38": "I-0525", "B01": "I-0526", "B02": "I-0527", "B03": "I-0528", "B04": "I-0529", "B05": "I-0559", "B06": "I-0531", "B07": "I-0532", "B08": "I-0533", "S98": "I-0534", "S99": "I-0535", "F22": "I-0536", "F23": "I-0537", "F24": "I-0538", "S100": "I-0539", "S101": "I-0540", "S102": "I-0541", "S103": "I-0542", "S104": "I-0543", "S105": "I-0544", "S106": "I-0545", "S107": "I-0546", "S108": "I-0547", "R39": "I-0548", "S109": "I-0549", "R40": "I-0550", "R41": "I-0551", "S110": "I-0552", "S111": "I-0553", "S112": "I-0554"};
+  // Konzept-Viertel (Kap. 9) → Domäne des Katalogs. „Wochenplan & Zentrale“ hat im Code keinen eigenen Bereich : Vorschlag = „Leitung“.
+  const BER_DOM = { "Planung": "planung", "Abläufe & Koordination": "ablaeufe", "LN & Projekte": "leistung", "Geld": "geld", "Ressourcen": "ressourcen", "Verwaltung & Konformität": "konformitaet", "Kommunikation & Smart": "kommunikation", "Leitung": "zentral" };
+  const DOM_NAME = { planung: "Planung", terrain: "Terrain (Mitarbeiter-App)", ablaeufe: "Abläufe & Koordination", leistung: "LN & Projekte", geld: "Geld", ressourcen: "Ressourcen", konformitaet: "Verwaltung & Konformität", kommunikation: "Kommunikation & Smart", zentral: "Wochenplan & Zentrale" };
+  // Das Viertel Terrain (Konzept Kap. 6, Tabelle „Terrain“) : 7 Module der Mitarbeiter-App, jeder Stand im Code nachgesehen.
+  const TERRAIN = [
+    { id: "ter.heute", t: "Heute · Mein Zwilling", satz: "Die Person sieht ihre eigene Kette: Schicht, Fahrt, Unterkunft, Material, Unterlagen zum Unterschreiben — und eine einzige nächste Handlung.", datei: "src/modules/maHeute/maKette.js", funktion: "maKette (Karte „Dein Stand“) · raccord7/MaZwilling.jsx (Leiste, nur lesend)", schl: "ma:zwilling_einfach_1213 · zwilling:raccord_7_1213", schirm: "Mitarbeiter-App › Heute", komp: "src/modules/maHeute/components/DeinStand.jsx", kat: ["maHeute", "zwillingMa", "ma", "maDesign2"] },
+    { id: "ter.einreichen", t: "Einreichen (krank, Urlaub, Unfall)", satz: "Nach dem Senden sieht die Person, wer entscheidet und was jetzt passiert; das Büro bekommt die Wirkung schon gemessen. Die Krankmeldung bekommt keinen Satz: Gesundheit bleibt außen.", datei: "src/modules/maTeamB1/wasPassiertJetzt.js", funktion: "wasPassiertJetzt (antragZiel · gesendetAnsicht.schritt) · VERHALTEN.abwesenheit_ersatz", schl: "ma:zwilling_einfach_1213", schirm: "Mitarbeiter-App › Für dich › Gesendet", komp: "src/modules/maTeamB1/gesendetGruppen.js", kat: ["ma-einreichen", "maTeamB1", "maTeamB2", "anforderungen"] },
+    { id: "ter.nachweise", t: "Profil · Nachweise", satz: "Vor dem Ablauf gewarnt, mit den Schichten, die die Person ohne neuen Nachweis verlieren würde.", datei: "src/modules/ma-profil/nachweisFolgen.js", funktion: "nachweisFolgen (dieselbe Regel wie vorschauFuerPerson)", schl: "ma:zwilling_einfach_1213", schirm: "Mitarbeiter-App › Profil", komp: "src/modules/ma-profil/ProfilMaquette.jsx", kat: ["ma-profil", "ma-design"] },
+    { id: "ter.tank", t: "Kraftstoff-Anfrage", satz: "„Nach deinem Plan“: die nächste Fahrt mit vorgeschlagenem Betrag; eine Abweichung wird nur begründet, wenn es eine gibt.", datei: "src/modules/maB3/TankPlanVorschlag.jsx", funktion: "TankPlanVorschlag (naechsteFahrt.js) — die Disposition bleibt Richterin", schl: "ma:zwilling_einfach_1213", schirm: "Mitarbeiter-App › Tank", komp: "src/modules/maB3/TankMa.jsx", kat: ["maB3"] },
+    { id: "ter.fg", t: "Fahrgemeinschaft", satz: "„Kann nicht mitfahren“ rechnet die Gruppe neu und sagt den anderen Bescheid; danach sieht die Person ihre neue Gruppe.", datei: "src/modules/fahrgemeinschaft/absageWeiter.js", funktion: "fgAbsagen (maDesign2/plan/Plan.jsx) → mitfahrtAbsagen → meldeTeilnehmer · VERHALTEN.fahrgemeinschaft_plan · neueFahrgemeinschaft", schl: "ma:zwilling_einfach_1213 · zwilling:modul_verhalten_1213", schirm: "Mitarbeiter-App › Plan · Fahrgemeinschaft", komp: "src/modules/maDesign2/plan/Plan.jsx", kat: ["mitteilungen"] },
+    { id: "ter.aushang", t: "Checkliste · Unterweisung · Aushang", satz: "Was nicht gelesen oder abgehakt ist, wird vor der Schicht eine rote Bedingung im Büro.", datei: "src/modules/zwillingRegler/verhalten/aushangVorSchicht.js", funktion: "VERHALTEN.aushang_vor_schicht · VERHALTEN.unterweisung_vor_schicht (personalZwilling.js)", schl: "zwilling:modul_verhalten_1213", schirm: "Bestätigung › Unbestätigt (Büro)", komp: "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx", kat: [] },
+    { id: "ter.unfall", t: "Arbeitsunfall · Bautagebuch", satz: "Ein Arbeitsunfall geht als Alarm direkt an die Geschäftsführung; eine gemeldete Behinderung geht ans Projekt (Mehrleistung, Nachtrag).", datei: "src/modules/zwillingRegler/verhalten/alarmZwilling.js", funktion: "VERHALTEN.arbeitsunfall_gf_alarm · projekte/behinderungKandidaten.js (n3:q2_reste_1213)", schl: "zwilling:modul_verhalten_1213 · n3:q2_reste_1213", schirm: "Cockpit der Geschäftsführung", komp: "src/modules/koordination/components/GfCockpit.jsx", route: "/gfcockpit", kat: ["arbeitsunfall", "bautagebuch"] },
+  ];
+  // Übungswelt W11 (scripts/planspiel-1215/zahlen.mjs, Kommentar der 3 Kästen) : Personen mit Schicht am Mo 14.12. und davon nicht bestätigt
+  const TER_WELT = [{ bs: "A", n: 15, offen: 6 }, { bs: "B", n: 9, offen: 0 }, { bs: "C", n: 9, offen: 2 }];
+  // Handlungsketten des Codes : wer trägt welchen Schritt (src/lib/ketten/*.js ; abwesenheit.js:163-165 mitTraeger fahrgemeinschaft)
+  const KETTE_TR = { neuer_auftrag: ["einsatzleiter", "projektmanager", "material", "unterkunft"], abwesenheit: ["einsatzleiter", "unterkunft", "fahrgemeinschaft", "teamleiter"], aufnahme: ["verwaltung", "master", "einsatzleiter"],
+    baustellenende: ["lnb", "material", "unterkunft", "verwaltung", "teamleiter"], ersatz_schichten: ["einsatzleiter", "verwaltung"], erneuerung_nachweis: ["verwaltung", "einsatzleiter"], erneuerung_tuev: ["fuhrpark", "einsatzleiter"],
+    erneuerung_fuehrerschein: ["fuhrpark", "einsatzleiter"], erneuerung_material: ["material", "einsatzleiter"], audit_probe: ["qm", "verwaltung"] };
+  // Ereignis → bestehende Ketten (Kap. 13 : „die 10 Ketten bewegen sich“)
+  const EV_KETTEN = { krank: ["abwesenheit"], planaenderung: [], auftrag: ["neuer_auftrag"], baustellenende: ["baustellenende"], aufnahme: ["aufnahme"], ablauf: ["erneuerung_nachweis", "erneuerung_tuev", "erneuerung_fuehrerschein", "ersatz_schichten"], ln_abgelehnt: [], unfall: [] };
+  // Zusätzlich im Konzept (Tabelle Kap. 13), nicht in stadt.json : Sakra bei „LN abgelehnt“
+  const EV_EXTRA = { ln_abgelehnt: ["sakra"] };
+  // Namen der Szenarien des Inventars (S-002 … S-009)
+  const EV_INV = { krank: ["S-002", "Propagation 1 — Krankmeldung"], planaenderung: ["S-003", "Propagation 2 — Planänderung"], auftrag: ["S-004", "Propagation 3 — Neuer Auftrag (bereits angenommen, nie ‚können wir ihn nehmen‘)"],
+    baustellenende: ["S-005", "Propagation 4 — Baustellenende"], aufnahme: ["S-006", "Propagation 5 — Aufnahme einer neuen Person"], ablauf: ["S-007", "Propagation 6 — Nachweis / TÜV / Führerschein läuft ab"],
+    ln_abgelehnt: ["S-008", "Propagation 7 — LN im Rücklauf abgelehnt"], unfall: ["S-009", "Propagation 8 — Arbeitsunfall (Alarm direkt oben bei der GF)"] };
+  // „Und wenn?“ : zwei Geister nebeneinander = zwei bestehende Simulatoren (Schicht zeit, uw.*), „übernehmen“ = das bestehende Schirm, das ausführt (Zuordnung: Vorschlag)
+  const EV_SIM = {
+    krank: { a: ["uw.3", "Ersatz-Simulation (Kette Abwesenheit)"], b: ["uw.2", "Vergleich: Personal fällt aus"], ueb: ["Wochenplan › Ersatz vorbereiten", "/plan"] },
+    planaenderung: { a: ["uw.1", "Was wäre wenn? · Variante A gegen B"], b: ["uw.4", "Fahrgemeinschaft · Szenarien A–D"], ueb: ["Wochenplan", "/plan"] },
+    auftrag: { a: ["uw.2", "Vergleich: neue Baustelle (zeigt Deckung, entscheidet nie)"], b: ["uw.1", "Was wäre wenn? · Wochenplan"], ueb: ["Projekte › Akte · Baustelle anlegen", "/projekte"] },
+    baustellenende: { a: ["uw.2", "Vergleich: Baustelle fällt aus"], b: ["uw.6", "Was wäre, wenn? · Netz (Ereignis)"], ueb: ["Projekte › Akte · Abschluss vorbereiten", "/projekte"] },
+    aufnahme: { a: ["uw.6", "Was wäre, wenn? · Netz (Ereignis)"], b: null, ueb: ["Verwaltung › Aufnahme starten", "/dokumente"] },
+    ablauf: { a: ["uw.6", "Was wäre, wenn? · Netz (Funktion fällt aus)"], b: ["uw.2", "Vergleich: Personal fällt aus"], ueb: ["Lage › Ketten · Vorschläge", "/lage"] },
+    ln_abgelehnt: { a: ["uw.5", "Einstellung testen (Rücklauf, LN 3 Tage)"], b: ["uw.6", "Was wäre, wenn? · Netz (Ereignis)"], ueb: ["Leistungsnachweise", "/ln"] },
+    unfall: { a: ["uw.6", "Was wäre, wenn? · Netz (Unfall am Dienstag)"], b: ["uw.2", "Vergleich: Personal fällt aus"], ueb: ["Lage › Störung melden", "/lage"] },
+  };
+  // Vorsteuerung (Kap. 2/13) : nur „Nachweis läuft ab“ startet heute VOR dem Ereignis (Kette erneuerung_*, Vorschlag 30 Tage vorher, Schlüssel smart.vorschau_kette)
+  const EV_VOR = { ablauf: true };
+  // Kap. 17 : die bestehende Basis (Konzept „Ce qui existe déjà“) — jede im Code nachgesehen
+  const BASIS = [
+    { n: 1, t: "53 Ablauf-Modelle", s: "Die 53 Modelle mit ihren Schritten, Fristen und Funktionen.", datei: "src/lib/zwilling/katalogModelle-1204.gen.json", bez: ["netz.fahrplan"] },
+    { n: 2, t: "~90 smarte Bausteine", s: "Rund 90 Bausteine (Konzept), 184 sichtbare Zeilen im Inventar: Josan-Assistent, Planungsassistent, Lohn-Prüfassistent, Netz …", datei: "docs/planspiel-1215/inventar/6-assistenten.md", bez: ["org.sinne", "org.haende"] },
+    { n: 3, t: "Echte Dauer je Schritt", s: "Die Messung des Netzes: echte Dauer je Etappe und Funktion, Anteil pünktlich, Engpässe.", datei: "src/modules/tagesbericht/netzMessung.js", bez: ["netz.rechnen"] },
+    { n: 4, t: "Rejeu der letzten 4 Wochen", s: "Ein Simulator spielt die letzten vier Wochen mit einem anderen Wert nach (Einstellung testen).", datei: "src/modules/tagesbericht/rejeuReglage.js", bez: ["uw.5"] },
+    { n: 5, t: "10 Handlungsketten", s: "Abwesenheit, Baustellenende, Neuer Auftrag, Aufnahme, Audit-Probe, Erneuerung Nachweis, TÜV, Führerschein, Material, Ersatz.", datei: "src/lib/ketten/repository.js#KETTEN_DEFINITIONEN", bez: ["kette.abwesenheit", "kette.neuer_auftrag", "kette.baustellenende", "kette.aufnahme"] },
+    { n: 6, t: "Soll je LV-Hülle (Offenbach)", s: "Das Soll je LV-Hülle der vier Offenbach-Projekte, in Prod seit dem 12.12.2026.", datei: "src/lib/zwilling/drahtLnOffenbach1208.js · Projekte › LV-Soll", bez: ["lv", "g1", "g7"] },
+  ];
+  // Kap. 17 « Limites » : ehrlich gestrichelt (Konzept „à construire“)
+  const GRENZEN = [
+    { n: 1, t: "Abweichungen in Stunden übersetzen", s: "Die App hat die Daten, die Übersetzung jeder Abweichung in Stunden ist noch zu bauen." },
+    { n: 2, t: "Querwirkungen zwischen Gliedern", s: "Wirkung eines Glieds auf die anderen: noch zu bauen (heute nur „hängt zusammen mit“)." },
+    { n: 3, t: "Vorhersage", s: "Vorhersehen ist nur teilweise da; es hängt von der Menge an Historie ab." },
+    { n: 4, t: "Ungewöhnliches erkennen", s: "Auffälliges erkennen: noch nicht programmiert." },
+    { n: 5, t: "Optimieren", s: "Bester Ersatz + Fahrt + Bett + Fahrzeug zusammen: noch nicht programmiert." },
+  ];
+  // Die Netz-Zentrale (West, außerhalb des Boulevards) : Motor 15 Min., Pult, Rechenwerk, Lernen, Schirme des Netzes
+  const ZENTRALE = {
+    "netz.motor": { t: "Motor des Netzes · alle 15 Min.", art: "Motor (pg_cron)", satz: "Alle 15 Minuten liest der Server die Lage, startet Abläufe, beobachtet Endbedingungen, schließt, gibt an den Träger des Tages der nächsten Etappe weiter, erinnert und eskaliert. Der Lichtpuls zieht dann einmal durchs Netz.", datei: "supabase/functions/netz-vorschlaege/index.ts · migr. 20261201001100", funktion: "netz_motor_ticken ⓐ–ⓖ · netz_motor_ausfuehren · netz_motor_stufe / _schutz · netz_motor_fakt_da", schl: "netz:motor_1201", kap: [7, 14], ebene: "ablaeufe",
+      fakten: [["6 Gesten", "Ablauf starten · automatische Gesten · Endbedingung beobachten · Relais weitergeben · erinnern und eskalieren · Ende erzeugt Signal"], ["Grenzen je Lauf", "25 Gesten, 10 Glocken, 3 Glocken je Person und Tag"], ["Nachbar-Crons", "Kette mahnen (6:23 Werktage), Daueraufträge, Tagesbericht-Erinnerung, Komm-Autopilot"], ["Fakt da?", "true / false / null — bei null wird nie geschlossen"], ["Migrationen", "~153, davon ~110 *_netz_*"]] },
+    "netz.pult": { t: "Pult: Stufen und Einstellungen", art: "Pult der Zentrale", satz: "Am Pult stellt die Leitung die Stufe je Verbindung (0 Aus · 1 Vorschlagen · 2 Auto mit Einspruch 24 Std. · 3 Automatisch), den Testmodus, die Pause „fragt vorher“ und die fünf Karten der Einstellungen. Schutz deckelt: Lohn 0, Person 2, Geld 1, Kunde 1, unumkehrbar 1.", datei: "src/lib/zwilling/verdrahtungKern.js · src/modules/tagesbericht/netzSteuerung.js", funktion: "stufeVon (Einstellung ↓ SCHUTZ ↓ STUFE_FREIGEGEBEN) · Steuerung: Entwurf → Simulieren 4 Wochen → Übernehmen → Versionen", schl: "netz:steuerung_1201 · netz:schutz_erweitert_1202", kap: [14, 15], ebene: "autonomie",
+      fakten: [["Stufen", "0 Aus · 1 Vorschlagen · 2 Auto mit Einspruch (24 Std.) · 3 Automatisch ; „alles auf Stufe 3 außer Lohn“"], ["STUFE_FREIGEGEBEN", "1 (der Kern schlägt nur vor ; der Server-Motor ehrt 2/3)"], ["Einstellungen", "Signal-Schwelle 0–168 Std. · Kanal (Glocke / Digest 7 Uhr / still) · Höchstlast je Funktion · Schritt-Steuerung · Mindest-Frist · Entlastung Einsatzleitung"], ["Testmodus", "alles simuliert, ohne Wirkung"]] },
+    "netz.rechnen": { t: "Rechenwerk des Netzes", art: "reine Funktionen", satz: "Die reinen Rechnungen des Netzes: prüfen (12 Befunde), verdrahten, Unterschied, Stufe, Reaktion auf einen Fakt (nie zwei Abläufe für dasselbe Objekt), Stand jedes Dossiers, datierte Kaskade, Ausfall einer Funktion, Messung der echten Dauern.", datei: "src/lib/zwilling/ablaufNetz.js · verdrahtungKern.js · netzLauf.js · netzMessung.js", funktion: "netzPruefen · verdrahten · verdrahtungDiff · stufeVon · reaktion · draehteMitEntscheidung · netzLauf · netzStand · simuliereSignal · ausfallWirkung · ausfuehrendeKette", kap: [7, 13], ebene: "ablaeufe",
+      fakten: [["simuliereSignal", "datierte Kaskade, Tiefe 6 → Zeitlinie, Blockaden, Kreise, Last, Ende"], ["ausfallWirkung", "fehlt die Funktion: blockierende Etappe je Ablauf + Anzahl dahinter"], ["Messung", "echte Dauer je Etappe, Anteil pünktlich, Engpässe (teilweise)"]] },
+    "netz.lernen": { t: "Archiv: das Netz lernt", art: "Lernen", satz: "Geschlossene Vorgänge ergeben echte Dauern; ab 5 Fällen schlägt das Netz eine Frist (Median), Eskalationsstufen oder eine verschiebbare Etappe als Entwurf vor — übernommen wird nur über die Steuerung, nie allein.", datei: "src/modules/tagesbericht/zwillingLernen.js", funktion: "Das Netz lernt (Median ≥ 5 Fälle) · Lern-Vorschlag G3 · Josan im Tagesbericht · Frist D5 · Auftrag GF → Funktion", schl: "zwilling:lernen_1203", kap: [12, 14], ebene: "lernen",
+      fakten: [["Auftrag GF → Funktion", "offen → übernommen → erledigt (Quittung)"], ["Aufgabe-Eskalation", "24 Std. ohne Antwort → Absender + GF (teilweise)"], ["Josan am Abend", "schlägt Zeilen vor, nie ohne Geste (teilweise)"]] },
+    "netz.schirme": { t: "Die Schirme des Netzes", art: "Schirme der App", satz: "Die bestehenden Schirme des Netzes: Cockpit (Wartet auf dich · Läuft gerade · Probleme), Leitstand, Vorschläge, Leitung, Verbindungen, Steuerung, Schutz, Regel-Test, Schritt erledigt, Meine Ablaufschritte, Ablaufverwaltung, Fristen, Druck.", datei: "src/modules/tagesbericht/components/", funktion: "NetzCockpit · CockpitFuenf · NetzLeitstand · NetzVorschlaege · NetzLeitung · NetzVerbindungen · NetzSteuerung · NetzSchutz* · NetzRegelTest · NetzSchrittErledigt · NetzQvLesen · MeineAblaufSchritte · AblaufVerwaltung · AblaeufeNeu · Fristen/LernVorschlaege/Signale · netzBerichtDruck", kap: [15], ebene: "ablaeufe",
+      fakten: [["Schirme", "17 (davon 3 teilweise: CockpitFünf, Leitstand, Ablaeufe neu)"], ["Lohn", "„Lohn entscheidest immer du“"]] },
+  };
+  // Inventar-Bezüge (Bank stadt-pruefen.cjs) : id → E-/I-Nummern
+  const INV_ID = {
+    netz: "E-0238 I-0153", "netz.fahrplan": "E-0361 E-0362 E-0363 E-0364 E-0365 E-0366 I-0161 I-0162 I-0164 I-0176 I-0185", "netz.abh": "E-0303 E-0304 E-0305 E-0306 I-0166",
+    "sig.licht": "E-0243 E-0244 E-0291 E-0292 E-0294 E-0295 E-0296 E-0297 E-0298 E-0299 E-0302 I-0158 I-0159 I-0163 I-0165 I-0170 I-0171 I-0174 I-0181 I-0186 I-0188",
+    "netz.motor": "E-0409 E-0410 E-0411 E-0412 E-0413 E-0415 E-0416 E-0417 E-0371 E-0372 E-0374 E-0376 I-0182 I-0184 I-0187 I-0196 I-0202",
+    "netz.pult": "E-0384 E-0385 E-0386 E-0388 E-0390 E-0394 E-0396 E-0397 E-0398 E-0400 E-0401 E-0402 E-0403 E-0404 I-0167 I-0199 I-0200 I-0201 I-0202 I-0204 I-0215 I-0297",
+    "netz.rechnen": "E-0419 E-0420 E-0421 E-0422 E-0423 E-0424 E-0425 E-0426 E-0427 E-0428 E-0429 E-0431 I-0178 I-0213 I-0217 I-0218 I-0219",
+    "netz.lernen": "E-0377 E-0378 E-0380 E-0381 E-0382 E-0383 I-0210 I-0211 I-0214 I-0215",
+    "netz.schirme": "E-0433 E-0434 E-0435 E-0436 E-0437 E-0438 E-0439 E-0440 E-0441 E-0442 E-0443 E-0444 E-0445 E-0447 E-0449 E-0450 E-0451 I-0208",
+    "lex.bruecke": "E-0738 E-0670", esk: "E-0392 I-0191 I-0194", "esk.2": "E-0240 I-0191", "esk.4": "E-0392 I-0194",
+  };
+  const INV_PRE = { fn: "E-0238 E-0239 E-0240 I-0154 I-0155 I-0210", abl: "E-0361 I-0161", dossier: "E-0369 E-0370 E-0371 E-0372 I-0180 I-0182 I-0183 I-0187", sig: "E-0243 E-0244", ber: "E-0662 E-0665 E-0666 I-0129 I-0368", mod: "E-0665 E-0666 I-0129", weiche: "E-0303 E-0304 I-0166", schalter: "E-0739 E-0743", ter: "E-0665 I-0368" };
+
   // ---------- Zustand der Schicht (in plaetze() aus dem Adapter gefüllt) ----------
   const N = { fn: new Map(), abl: new Map(), sig: new Map(), start: [], auf: [], mod: new Map(), ber: [], verh: new Map(), weiche: new Map(), ev: [], gruppe: new Map(), ablGruppe: new Map(), spurZ: new Map(), fnX: new Map(), ok: false };
   const istHex = (name) => "#" + Z.farbe(name).getHexString();
@@ -160,6 +248,9 @@
     const b = A.bedingungen().find((x) => `bed.${x.key}` === id); return b ? b.profil : "z-nm";
   }
   const verhDa = (v) => v && v.c === true;
+  const lampe = (m) => (m.schutz === "lohn" ? "z-nm" : m.ohneBand ? "z-blau" : satzStand(m) === "fait" ? "zw-gold" : "z-zb");
+  const katZeile = (A, dom) => { const k = A.katalog && A.katalog(); const n = dom && k && k.nachDomaene ? k.nachDomaene[dom] : null; const d = KAT_DA[dom];
+    return n == null ? "" : `<br><span style="color:#E9C979">${A.zahl(n)} Zeilen</span>${d ? ` · ${d.entscheidung} Entsch. · ${d.aktion} Akt. · ${d.meldung} Meld.` : ""}`; };
   const satzStand = (m) => { const l = VH.J[m.view] || []; return l.length && l.every((x) => verhDa(VH.V[x])) ? "fait" : "geplant"; };
 
   // ---------- kleine Bausteine ----------
@@ -217,7 +308,7 @@
       N.ev.forEach((e, i) => Z.platz(`ev.${e.id}`, 13 + i * 10.6, 8.6, 57.4));
       // Bereiche und Module
       bereichePlan().forEach((b) => { Z.platz(b.id, b.x0 + b.w / 2, 0, 58); b.mods.forEach((m) => Z.platz(`mod.${m.view}`, m.x, 0.8, m.z)); });
-      { const ex = bereichePlan().extra; if (ex) Z.platz("mod.konzept73", ex.x, 0.8, 59.15); }
+      { const ex = bereichePlan().extra; if (ex) Z.platz("mod.konzept", ex.x, 0.8, 59.15); }
       N.verh.forEach((v) => { const m = v.views[0] && N.mod.get(v.views[0]); const p = m && Z.wo(m.id); Z.platz(v.id, p ? p.x : 50, 1, p ? p.z + 0.8 : 60); });
       Z.platz("schalter.fiche", 40, 0.3, 65.6); Z.platz("schalter.ohneFiche", 96, 0.3, 65.6); Z.platz("schalter.ohneRueckweg", 99.6, 0.3, 65.6);
       PHASEN.forEach((p) => { const q = bOrt(p.ort); Z.platz(`phase.${p.id}`, q[0], 1, q[1]); });
@@ -226,16 +317,30 @@
       [[-6, -6], [106, -6], [106, 70], [-6, 70]].forEach((p, i) => Z.platz(`schutz.${i + 1}`, p[0], 1.5, p[1]));
       Z.platz("audit.a", 101.5, 0.3, 62); Z.platz("audit.b", 103.7, 0.3, 62);
       Z.platz("boulevard", 50, 0, 70); Z.platz("netz", 50, 0, 50); Z.platz("sig.licht", 50, 3, 43);
+      Z.platz("netz.fahrplan", -4.6, 0.3, 55.2); Z.platz("netz.abh", 50, 2, 50);
+      // V9 : Terrain (vorne, außerhalb des Boulevards), Lexoffice-Brücke, Zentrale (West), Basis und Grenzen (Kap. 17)
+      Z.platz("ter", TER.x0 + TER.w / 2, 0, TER.z0 + 3.5); TERRAIN.forEach((m, i) => Z.platz(m.id, terX(i), 0.8, TER.zHaus));
+      Z.platz("ter.punkte", 77, 0.3, 75.6); Z.platz("ter.licht", 79, 1, 75.6);
+      { const f = Z.wo("mod.fuel"); Z.platz("lex.bruecke", f ? f.x : 25, 0.4, 70); }
+      Object.keys(ZENTRALE).forEach((id) => { const p = ZORT[id]; Z.platz(id, p[0], 0.8, p[1]); });
+      BASIS.forEach((b) => Z.platz(`basis.${b.n}`, 74 + (b.n - 1) * 5, 0.5, -6));
+      GRENZEN.forEach((g) => Z.platz(`grenze.${g.n}`, 30 + (g.n - 1) * 6, 0.6, -9.2));
+      Z.platz("schritt.weg", 106, 0.3, 33); Z.platz("ev.simulator", 70, 6, 52);
       szenarien(A);
     },
 
     bauen(ctx) {
       const A = ctx.A, G = ctx.gruppe; lesen(A);
       netzBauen(A, G); bereicheBauen(A, G); boulevardBauen(A, G);
+      terrainBauen(A, G); lexBauen(A, G); ereignisBahnen(A, G); umsetzungBauen(A, G); zentraleBauen(A, G);
     },
 
-    bezug(id, ctx) { lesen(ctx.A); return bezug(id, ctx.A); },
-    info(id, ctx) { lesen(ctx.A); return info(id, ctx.A); },
+    bezug(id, ctx) { lesen(ctx.A); return bezug2(id, ctx.A); },
+    info(id, ctx) { lesen(ctx.A); return infoV9(id, ctx.A); },
+    warum(id, ctx) { try { lesen((ctx && ctx.A) || window.PlanspielAdapter); return warum(id, (ctx && ctx.A) || window.PlanspielAdapter); } catch (e) { return null; } },
+    verlauf(id, ctx) { try { lesen((ctx && ctx.A) || window.PlanspielAdapter); return verlauf(id, (ctx && ctx.A) || window.PlanspielAdapter); } catch (e) { return null; } },
+    undWenn(id, ctx) { try { lesen((ctx && ctx.A) || window.PlanspielAdapter); return undWenn(id, (ctx && ctx.A) || window.PlanspielAdapter); } catch (e) { return null; } },
+    innen(id, gruppe, ctx) { try { const A = (ctx && ctx.A) || window.PlanspielAdapter; lesen(A); return innen(id, gruppe, A); } catch (e) { console.warn("netz.innen", id, e); return false; } },
   });
 
   // ---------- Orte ----------
@@ -244,6 +349,9 @@
     const f = N.fn.get(s.funktion_id); const k = f.signale.indexOf(s.typ), n = f.signale.length;
     return [N.fnX.get(f.id) + (k - (n - 1) / 2) * 0.42, 43.25];
   }
+  const TER = { x0: 58, w: 41, z0: 72.6, d: 8.8, zHaus: 80.0 };
+  const terX = (i) => TER.x0 + 2.6 + i * 5.95;
+  const ZORT = { "netz.motor": [-13.6, 45.2], "netz.pult": [-16.6, 49.6], "netz.rechnen": [-11.0, 49.6], "netz.lernen": [-16.6, 54.4], "netz.schirme": [-11.0, 54.4] };
   function starterX(s) { const gleich = N.start.filter((x) => x.ablauf === s.ablauf); return 2.4 + gleich.indexOf(s) * 1.5; }
   function bOrt(o) { const [r, v] = o; return r === "h" ? [v, -6] : r === "r" ? [106, v] : r === "f" ? [v, 70] : [-6, v]; }
   let PLAN = null;
@@ -434,7 +542,12 @@
       const boden = Z.boden(b.x0 - 0.3, 57.95, b.w + 0.6, 6.1, "#1A222C"); add(G, boden, b.id);
       const kante = linie([[b.x0 - 0.3, 57.95], [b.x0 + b.w + 0.3, 57.95], [b.x0 + b.w + 0.3, 64.05], [b.x0 - 0.3, 64.05], [b.x0 - 0.3, 57.95]].map((p) => new (T().Vector3)(p[0], 0.04, p[1])), farbe, 0.75);
       add(G, kante, b.id);
-      add(G, lab(zeile(umbruch(b.name, 16), `${b.mods.length} ${b.mods.length === 1 ? "Modul" : "Module"}`), b.x0 + b.w / 2, 0.15, 64.75, { k: b.id, lod: 2, cls: "t" }), null);
+      add(G, lab(zeile(umbruch(b.name, 16), `${b.mods.length} ${b.mods.length === 1 ? "Modul" : "Module"}${katZeile(A, BER_DOM[b.name])}`), b.x0 + b.w / 2, 0.15, 64.75, { k: b.id, lod: 2, cls: "t" }), null);
+      // Kap. 6 : jede Modul-Lampe (eine InstancedMesh je Bereich) — gold = Satz „gemacht“, orange = „geplant“, grau = Lohn, blau = Zwilling-Ansicht
+      { const im = new (T().InstancedMesh)(new (T().SphereGeometry)(0.16, 10, 8), Z.mat("#FFFFFF", { leucht: "#9A8A60", leuchtStaerke: 1.0 }), b.mods.length); const m4 = new (T().Matrix4)();
+        b.mods.forEach((p, k) => { const m = N.mod.get(p.view); const h = 0.75 + m.verh.length * 0.32; m4.makeTranslation(p.x + p.w * 0.32, h + 0.32, p.z); im.setMatrixAt(k, m4); im.setColorAt(k, Z.farbe(lampe(m))); });
+        im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true;
+        Z.tick((dt, t) => { im.material.emissiveIntensity = 0.75 + 0.45 * Math.abs(Math.sin(t * 1.3 + bi)); }); add(G, im, b.id); }
       b.mods.forEach((p, k) => {
         const m = N.mod.get(p.view); const lohn = m.schutz === "lohn"; const id = m.id;
         const nVerh = m.verh.length; const h = 0.75 + nVerh * 0.32;
@@ -463,7 +576,7 @@
       });
     });
     // Der 73. Platz des Konzepts (gestrichelt)
-    const ex = plan.extra; if (ex) { const g = new (T().Group)(); const k = kanten(ex.w, 1.6, 1.5, "z-nm"); k.position.set(ex.x, 0.8, 59.15); g.add(k); add(G, g, "mod.konzept73"); add(G, lab("73. Modul · im Konzept, noch nicht im Code", ex.x, 2.3, 59.15, { k: "mod.konzept73", lod: 4, cls: "grau" }), null); }
+    const ex = plan.extra; if (ex) { const g = new (T().Group)(); const k = kanten(ex.w, 1.6, 1.5, "z-nm"); k.position.set(ex.x, 0.8, 59.15); g.add(k); add(G, g, "mod.konzept"); add(G, lab("73. Modul · im Konzept, noch nicht im Code", ex.x, 2.3, 59.15, { k: "mod.konzept", lod: 4, cls: "grau" }), null); }
 
     // --- 1019 Schalter als Lichter (958 mit Fiche, 61 ohne Fiche, 2 ohne Rückweg) ---
     const sc = A.schalter(); const reihen = 4, n = sc.gesamt, proReihe = Math.ceil(n / reihen), dx = 99.4 / proReihe;
@@ -553,6 +666,288 @@
   }
 
   // ======================================================================
+  //  V9 · Kap. 6 — DAS VIERTEL TERRAIN (Mitarbeiter-App) : Personen gezählt, nie genannt
+  // ======================================================================
+  function terrainBauen(A, G) {
+    const { x0, w, z0, d } = TER;
+    add(G, Z.boden(x0, z0, w, d, "#18211D"), "ter");
+    add(G, linie([[x0, z0], [x0 + w, z0], [x0 + w, z0 + d], [x0, z0 + d], [x0, z0]].map((p) => new (T().Vector3)(p[0], 0.05, p[1])), "zw-gold", 0.6), "ter");
+    add(G, lab(`Terrain · Mitarbeiter-App${katZeile(A, "terrain")}`, x0 + w / 2, 0.3, z0 + d + 1.2, { k: "ter", lod: 1, cls: "gross" }), null);
+    // 7 Modulhäuser mit Lampe (gold = programmiert)
+    const lamp = new (T().InstancedMesh)(new (T().SphereGeometry)(0.2, 10, 8), Z.mat(Z.farbe("zw-gold"), { leucht: Z.farbe("zw-gold"), leuchtStaerke: 1.3 }), TERRAIN.length); const m4 = new (T().Matrix4)();
+    TERRAIN.forEach((m, i) => {
+      const x = terX(i); add(G, haus2(x, TER.zHaus, 4.6, 1.3, 1.1, "verwaltung"), m.id);
+      m4.makeTranslation(x + 1.7, 1.55, TER.zHaus); lamp.setMatrixAt(i, m4);
+      add(G, lab(esc(m.t), x, 0.2, TER.zHaus + 1.05, { k: m.id, lod: 3, cls: "klein" }), null);
+    });
+    lamp.instanceMatrix.needsUpdate = true; Z.tick((dt, t) => { lamp.material.emissiveIntensity = 0.9 + 0.5 * Math.abs(Math.sin(t * 1.1)); }); add(G, lamp, "ter");
+    // Personen : ein Punkt je Person mit Schicht am Mo 14.12. (Übungswelt W11), grün = bestätigt, orange = noch nicht
+    const P = []; let bx = x0 + 3.2;
+    TER_WELT.forEach((b) => { for (let i = 0; i < b.n; i += 1) P.push({ bs: b.bs, x: bx + (i % 5) * 0.75, z: z0 + 1.6 + Math.floor(i / 5) * 0.75, offen: i >= b.n - b.offen }); bx += 12.5; });
+    const pim = new (T().InstancedMesh)(new (T().SphereGeometry)(0.17, 8, 6), Z.mat("#FFFFFF", { leucht: "#3A3A3A", leuchtStaerke: 1 }), P.length);
+    P.forEach((p, i) => { m4.makeTranslation(p.x, 0.25, p.z); pim.setMatrixAt(i, m4); pim.setColorAt(i, Z.farbe(p.offen ? "z-zb" : "z-ok")); });
+    pim.instanceMatrix.needsUpdate = true; if (pim.instanceColor) pim.instanceColor.needsUpdate = true; pim.frustumCulled = false; add(G, pim, "ter.punkte");
+    TER_WELT.forEach((b, i) => add(G, lab(zeile(`Baustelle ${b.bs} (erfunden)`, `${b.n} Personen${b.offen ? ` · ${b.offen} nicht bestätigt` : ""}`), x0 + 4.7 + i * 12.5, 0.2, z0 + 0.6, { k: "ter.punkte", lod: 4, cls: b.offen ? "warn" : "klein" }), null));
+    // Fahrgemeinschaften (Beispiel : je 3 Punkte) als feine Linien ; „Kann nicht mitfahren“ : ein Punkt wechselt die Gruppe, ein Licht steigt zum Turm
+    const fg = []; for (let i = 0; i + 2 < P.length; i += 3) { if (P[i].bs !== P[i + 2].bs) continue; fg.push(P[i].x, 0.27, P[i].z, P[i + 1].x, 0.27, P[i + 1].z, P[i + 1].x, 0.27, P[i + 1].z, P[i + 2].x, 0.27, P[i + 2].z); }
+    { const geo = new (T().BufferGeometry)(); geo.setAttribute("position", new (T().Float32BufferAttribute)(fg, 3)); const l = new (T().LineSegments)(geo, linMat("fahrgemeinschaft", 0.8)); add(G, l, "ter.fg"); }
+    const wer = P.findIndex((p) => p.bs === "B") + 4; const von = P[wer], nach = P[wer - 4 + 7] || P[wer];
+    const zw = Z.wo("zw.tuerme"); const turm = zw ? zw.clone().setY((zw.y || 0) + 14) : new (T().Vector3)(50, 14, 7);
+    const licht = Z.kugel(von.x, 0.6, von.z, 0.2, "z-blau", { leuchtStaerke: 2.4 }); licht.frustumCulled = false; add(G, licht, "ter.licht");
+    const a = new (T().Vector3)(von.x, 0.4, von.z), q = new (T().Vector3)();
+    const setz = (t) => { const u = (t % 12) / 12;
+      if (u < 0.35) { q.copy(a).lerp(turm, u / 0.35); q.y += Math.sin((u / 0.35) * Math.PI) * 8; licht.position.copy(q); licht.visible = true; } else licht.visible = false;
+      const v = u < 0.4 ? 0 : u < 0.6 ? (u - 0.4) / 0.2 : u < 0.9 ? 1 : 1 - (u - 0.9) / 0.1;
+      m4.makeTranslation(von.x + (nach.x + 0.4 - von.x) * v, 0.25 + Math.sin(v * Math.PI) * 0.8, von.z + (nach.z + 0.4 - von.z) * v); pim.setMatrixAt(wer, m4); pim.instanceMatrix.needsUpdate = true; };
+    setz(1); Z.tick((dt, t) => setz(t));
+    add(G, lab(zeile("„Kann nicht mitfahren“", "Licht steigt · Gruppe neu"), von.x, 2.2, von.z, { k: "ter.fg", lod: 3, cls: "blau" }), null);
+  }
+
+  // ======================================================================
+  //  V9 · Kap. 9 — die bewachte Brücke nach Lexoffice (nie automatisch)
+  // ======================================================================
+  function lexBauen(A, G) {
+    const f = Z.wo("mod.fuel"); const x = f ? f.x : 25, za = 64.3, zb = 75.2;
+    const g = new (T().Group)();
+    const pts = []; [-0.35, 0.35].forEach((o) => pts.push(new (T().Vector3)(x + o, 0.3, za), new (T().Vector3)(x + o, 0.3, zb)));
+    const rails = new (T().LineSegments)(new (T().BufferGeometry)().setFromPoints(pts), Z.linienMat(Z.farbe("z-nm"), { gestrichelt: true, deckkraft: 0.9, strich: 0.35, luecke: 0.25 })); rails.computeLineDistances(); g.add(rails);
+    [-0.6, 0.6].forEach((o) => { const p = box(0.18, 1.3, 0.18, "#6E7A88", { metall: 0.5 }); p.position.set(x + o, 0.65, 68.1); g.add(p); });
+    g.add(schloss(x, 1.55, 68.1, 1.0, "#FF8A80"));
+    const pad = kanten(2.4, 0.9, 1.6, "z-nm"); pad.position.set(x, 0.45, zb + 0.9); g.add(pad);
+    add(G, g, "lex.bruecke");
+    add(G, lab(zeile("Lexoffice", "nie automatisch · nur nach Freigabe"), x, 1.6, zb + 1.6, { k: "lex.bruecke", lod: 3, cls: "grau" }), null);
+  }
+
+  // ======================================================================
+  //  V9 · Kap. 13 — jedes Ereignis trifft seine Gebäude ; die 10 Ketten bewegen, der Rest gestrichelt
+  // ======================================================================
+  function evZiele(e) {
+    const ketten = EV_KETTEN[e.id] || []; const tr = new Set(ketten.flatMap((k) => KETTE_TR[k] || []));
+    const an = [...e.an, ...(EV_EXTRA[e.id] || [])];
+    const ablProf = new Set((EV_ABL[e.id] || []).flatMap((a) => (N.abl.get(a) ? N.abl.get(a).a.schritte.map((s) => N.fn.get(s.f) && N.fn.get(s.f).abteilung) : [])));
+    return an.map((p) => ({ p, kette: tr.has(p), alarm: !!(e.alarm && p === "chefin"), netz: ablProf.has(p), lohn: p === "lohn" }));
+  }
+  function evOrt(i) { return new (T().Vector3)(13 + i * 10.6, 8.6, 57.4); }
+  function arcPunkte(a, b, h, out) { const mid = a.clone().add(b).multiplyScalar(0.5); mid.y = Math.max(a.y, b.y) + h; const k = new (T().QuadraticBezierCurve3)(a, mid, b); const p = k.getPoints(18); for (let i = 1; i < p.length; i += 1) out.push(p[i - 1], p[i]); }
+  function ereignisBahnen(A, G) {
+    const sim = [];
+    const ziel = Z.wo("uw.kopie");
+    N.ev.forEach((e, i) => {
+      const a = evOrt(i); const voll = [], strich = [], rot = [];
+      evZiele(e).forEach((z) => { const p = Z.wo(`prof.${z.p}`); if (!p) return; const b = p.clone().setY((p.y || 0) + 2.2); arcPunkte(a, b, 3, z.alarm ? rot : z.kette ? voll : strich); });
+      if (voll.length) add(G, new (T().LineSegments)(new (T().BufferGeometry)().setFromPoints(voll), linMat("z-blau", 0.55)), `ev.${e.id}`);
+      if (rot.length) add(G, new (T().LineSegments)(new (T().BufferGeometry)().setFromPoints(rot), linMat("z-eng", 0.85)), `ev.${e.id}`);
+      if (strich.length) { const l = new (T().LineSegments)(new (T().BufferGeometry)().setFromPoints(strich), Z.linienMat(Z.farbe("z-nm"), { gestrichelt: true, deckkraft: 0.45, strich: 0.5, luecke: 0.4 })); l.computeLineDistances(); add(G, l, `ev.${e.id}`); }
+      if (ziel) sim.push(a.clone().setY(8.2), ziel.clone().setY(2.5));
+    });
+    if (sim.length) { const l = new (T().LineSegments)(new (T().BufferGeometry)().setFromPoints(sim), Z.linienMat(Z.farbe("zw-gold"), { gestrichelt: true, deckkraft: 0.28, strich: 0.6, luecke: 0.6 })); l.computeLineDistances(); add(G, l, "ev.simulator"); }
+  }
+
+  // ======================================================================
+  //  V9 · Kap. 17 — Weg der 8 Schritte, Basis, Grenzen
+  // ======================================================================
+  function umsetzungBauen(A, G) {
+    const schritte = (A.stadt() && A.stadt().konzept.schritte) || [];
+    const voll = [], strich = []; let vor = new (T().Vector3)(106, 0.12, -6);
+    schritte.forEach((s) => { const p = new (T().Vector3)(106, 0.12, 2 + s.nr * 7); (s.status === "an" ? voll : strich).push(vor.clone().setX(105.2), p.clone().setX(105.2)); vor = p; });
+    if (voll.length) add(G, new (T().LineSegments)(new (T().BufferGeometry)().setFromPoints(voll), linMat("z-ok", 0.95)), "schritt.weg");
+    if (strich.length) { const l = new (T().LineSegments)(new (T().BufferGeometry)().setFromPoints(strich), Z.linienMat(Z.farbe("z-zb"), { gestrichelt: true, deckkraft: 0.9, strich: 0.45, luecke: 0.35 })); l.computeLineDistances(); add(G, l, "schritt.weg"); }
+    add(G, lab(zeile("Weg der Umsetzung", "voll = gemacht · gestrichelt = offen"), 109.5, 0.3, 4.5, { k: "schritt.weg", lod: 3, cls: "t" }), null);
+    BASIS.forEach((b) => { const x = 74 + (b.n - 1) * 5; const s = box(1.3, 0.5, 0.9, "zw-gold", { leucht: 0.35, metall: 0.5 }); s.position.set(x, 0.25, -6); add(G, s, `basis.${b.n}`);
+      add(G, lab(umbruch(b.t, 14), x, 0.7, -7.6, { k: `basis.${b.n}`, lod: 4, cls: "klein" }), null); });
+    add(G, lab(zeile("Basis, die schon steht", "Kap. 17"), 86.5, 1.6, -9.6, { k: "basis.1", lod: 3, cls: "t" }), null);
+    GRENZEN.forEach((g) => { const x = 30 + (g.n - 1) * 6; const k = kanten(1.6, 1.2, 1.0, "z-nm"); k.position.set(x, 0.6, -9.2); add(G, k, `grenze.${g.n}`);
+      add(G, lab(umbruch(g.t, 16), x, 1.5, -9.2, { k: `grenze.${g.n}`, lod: 4, cls: "grau" }), null); });
+    add(G, lab(zeile("Grenzen", "noch zu bauen"), 42, 3.1, -9.2, { k: "grenze.1", lod: 3, cls: "grau" }), null);
+  }
+
+  // ======================================================================
+  //  Netz-Zentrale (West) : Motor 15 Min., Pult, Rechenwerk, Lernen, Schirme
+  // ======================================================================
+  function zentraleBauen(A, G) {
+    add(G, Z.boden(-19.4, 42.8, 11.2, 14.2, "#141B24"), "netz.schirme");
+    add(G, lab("Netz-Zentrale", -13.8, 0.3, 58.4, { k: "netz.motor", lod: 2, cls: "gross" }), null);
+    // Motor : Uhr mit Zeiger + Lichtpuls quer durch das Netz
+    { const g = new (T().Group)(); const [x, z] = ZORT["netz.motor"];
+      const ring = new (T().Mesh)(new (T().TorusGeometry)(1.0, 0.09, 8, 32), Z.mat(Z.farbe("zw-gold"), { leucht: Z.farbe("zw-gold"), leuchtStaerke: 1.2, metall: 0.5 })); ring.position.set(x, 1.4, z); g.add(ring);
+      const zeiger = box(0.08, 0.85, 0.06, "zw-gold", { leucht: 1 }); zeiger.geometry.translate(0, 0.42, 0); zeiger.position.set(x, 1.4, z + 0.02); g.add(zeiger);
+      const puls = new (T().Mesh)(new (T().BoxGeometry)(0.35, 0.06, 14), Z.mat(Z.farbe("zw-gold"), { leucht: Z.farbe("zw-gold"), leuchtStaerke: 2, deckkraft: 0.55 })); puls.position.set(-8, 0.25, 50); puls.frustumCulled = false; g.add(puls);
+      Z.tick((dt, t) => { zeiger.rotation.z = -t * 0.6; const u = (t % 20) / 20; puls.visible = u < 0.4; puls.position.x = -8 + (u / 0.4) * 112; });
+      add(G, g, "netz.motor"); }
+    { const [x, z] = ZORT["netz.pult"]; const g = new (T().Group)(); const p = box(2.6, 0.9, 1.4, "#3A4554"); p.position.set(x, 0.45, z); g.add(p);
+      [0, 1, 2, 3].forEach((n) => { const h = box(0.1, 0.55, 0.1, n === 0 ? "z-nm" : "zw-gold", { leucht: 0.5 }); h.position.set(x - 0.9 + n * 0.6, 1.15, z); h.rotation.z = 0.6 - n * 0.4; g.add(h); });
+      g.add(schloss(x + 1.05, 1.15, z + 0.5, 0.6)); add(G, g, "netz.pult"); }
+    { const [x, z] = ZORT["netz.rechnen"]; const r = box(2.2, 1.4, 1.4, "teamleiter", { leucht: 0.25 }); r.position.set(x, 0.7, z); add(G, r, "netz.rechnen"); }
+    { const [x, z] = ZORT["netz.lernen"]; const r = box(2.4, 1.6, 0.8, "#6B5B3E", { leucht: 0.12 }); r.position.set(x, 0.8, z); add(G, r, "netz.lernen"); }
+    { const [x, z] = ZORT["netz.schirme"]; const n = 17; const im = new (T().InstancedMesh)(new (T().BoxGeometry)(0.5, 0.36, 0.05), Z.mat("#BDEBFF", { leucht: "#5FA8D8", leuchtStaerke: 1.1 }), n); const m4 = new (T().Matrix4)();
+      for (let i = 0; i < n; i += 1) { m4.makeTranslation(x - 1.65 + (i % 6) * 0.62, 0.45 + Math.floor(i / 6) * 0.46, z); im.setMatrixAt(i, m4); } im.instanceMatrix.needsUpdate = true; add(G, im, "netz.schirme"); }
+    Object.entries(ZENTRALE).forEach(([id, d]) => { const [x, z] = ZORT[id]; add(G, lab(esc(d.t), x, id === "netz.motor" ? 2.7 : 2.0, z + 0.9, { k: id, lod: 3, cls: "t" }), null); });
+  }
+
+  // ======================================================================
+  //  V9 · Bezug, Info (Kapitel, Ebene, programmiert, öffnen), Warum, Verlauf, Und wenn, Innen
+  // ======================================================================
+  function bezug2(id, A) {
+    const [p, ...r] = id.split("."); const rest = r.join(".");
+    if (id === "ter") return uniq([...TERRAIN.map((m) => m.id), "kat.dom.terrain", "ter.punkte", "prof.mitarbeiter", "prof.sakra", "bs.A", "bs.B", "bs.C"]);
+    if (id === "ter.punkte") return uniq(["ter", "bs.A", "bs.B", "bs.C", "g2", "g3", "prof.mitarbeiter"]);
+    if (id === "ter.licht" || id === "ter.fg") return uniq(["ter.fg", "ter.licht", "ter.punkte", "zw.tuerme", "mod.fahrgemeinschaft", "verh.fahrgemeinschaft_plan", "prof.fahrgemeinschaft", "bed.fahrt", "abl.fahrgemeinschaft_ausfall", "prof.mitarbeiter"]);
+    if (p === "ter") { const m = TERRAIN.find((x) => x.id === id); if (m) return uniq(["ter", "prof.mitarbeiter", m.id === "ter.unfall" && "ev.unfall", m.id === "ter.unfall" && "prof.chefin", m.id === "ter.einreichen" && "ev.krank", m.id === "ter.nachweise" && "ev.ablauf", m.id === "ter.nachweise" && "bed.person_regel", m.id === "ter.aushang" && "bed.einweisung", m.id === "ter.tank" && "mod.fuel", m.id === "ter.fg" && "ter.licht"]); }
+    if (id === "lex.bruecke") return uniq(["mod.fuel", "verh.kraftstoff_plan", "prof.kraftstoff", "bed.kraftstoff", "schutz.1"]);
+    if (id === "ev.simulator") return uniq(["uw.kopie", ...N.ev.map((e) => `ev.${e.id}`), "anschl.4"]);
+    if (id === "schritt.weg") return uniq([1, 2, 3, 4, 5, 6, 7, 8].map((n) => `schritt.${n}`).concat(["phase.k1213"]));
+    if (p === "basis") { const b = BASIS.find((x) => x.n === +rest); if (b) return uniq([...b.bez, "phase.k1213"]); }
+    if (p === "grenze") return uniq(["phase.spaeter", ...[1, 2, 3, 4, 5].map((n) => `grenze.${n}`), "faehig.optimieren"]);
+    if (ZENTRALE[id]) return uniq({ "netz.motor": ["esk", "blk", "sig.licht", ...N.start.map((s) => s.id), ...ZUEGE.map((z) => `dossier.${z.abl}`)], "netz.pult": ["schutz.1", "schutz.2", "abl.monatsabschluss_lohn", "netz.abh", "sicht.regler"], "netz.rechnen": ["netz", "netz.fahrplan", "uw.6", "blk"], "netz.lernen": ["esk", "rk.lernen", "netz.pult"], "netz.schirme": ["netz", "blk", "esk", "netz.abh"] }[id]);
+    if (p === "ev") { const e = N.ev.find((x) => x.id === rest); if (e) return uniq([...bezug(id, A), ...(EV_KETTEN[e.id] || []).map((k) => `kette.${k}`), ...(EV_EXTRA[e.id] || []).map((x) => `prof.${x}`), "ev.simulator", EV_SIM[e.id].a[0], EV_SIM[e.id].b && EV_SIM[e.id].b[0]]); }
+    if (p === "ber") { const b = N.ber.find((x) => x.id === id); if (b) return uniq([...bezug(id, A), BER_DOM[b.name] && `kat.dom.${BER_DOM[b.name]}`, b.name === "Geld" && "lex.bruecke"]); }
+    if (id === "mod.fuel") return uniq([...bezug(id, A), "lex.bruecke", "ter.tank"]);
+    if (id === "mod.fahrgemeinschaft") return uniq([...bezug(id, A), "ter.fg"]);
+    if (p === "schritt") return uniq([...bezug(id, A), "schritt.weg"]);
+    if (id === "prof.mitarbeiter") return uniq([...bezug(id, A), "ter", "ter.punkte", ...TERRAIN.map((m) => m.id)]);
+    if (id === "uw.kopie") return ["ev.simulator"];
+    return bezug(id, A);
+  }
+  const INV_TXT = (id) => [...new Set(`${INV_ID[id] || ""} ${INV_PRE[id.split(".")[0]] || ""}`.split(" ").filter(Boolean))].join(" ");
+  const META = { fn: [[10], "ablaeufe"], abl: [[4, 10, 13], "ablaeufe"], dossier: [[4, 13], "ablaeufe"], sig: [[2, 13], "signale"], start: [[13, 14], "signale"], weiche: [[10], "verteilung"], auf: [[10], "verteilung"], esk: [[4], "fristen"], blk: [[15], "ablaeufe"],
+    ev: [[13, 2], "signale"], ber: [[6, 9], "module"], mod: [[6, 9], "module"], verh: [[6, 5], "module"], schalter: [[17], "umsetzung"], phase: [[17], "umsetzung"], schritt: [[17], "umsetzung"], korr: [[17], "umsetzung"], schutz: [[17], "umsetzung"], audit: [[17], "umsetzung"],
+    boulevard: [[17], "umsetzung"], basis: [[17], "umsetzung"], grenze: [[17], "umsetzung"], ter: [[6, 11], "module"], lex: [[9], "module"], netz: [[7, 10], "ablaeufe"] };
+  function programmiert(id, A, i) {
+    const [p, ...r] = id.split("."); const rest = r.join(".");
+    if (id === "mod.konzept" || p === "grenze" || id === "ev.simulator") return false;
+    if (p === "verh") { const v = N.verh.get(rest); return !v || v.c !== false; }
+    if (p === "phase") { const q = PHASEN.find((x) => x.id === rest); return !q || q.stand !== "nein"; }
+    if (p === "schritt" && rest !== "weg") { const s = ((A.stadt() && A.stadt().konzept.schritte) || []).find((x) => x.nr === +rest); return !s || s.status !== "nein"; }
+    return true;
+  }
+  function infoV9(id, A) {
+    let i = info(id, A) || infoNeu(id, A); if (!i) return null;
+    const p = id.split(".")[0]; const m = ZENTRALE[id] ? [ZENTRALE[id].kap, ZENTRALE[id].ebene] : id === "ev.simulator" ? [[13, 7], "signale"] : META[p];
+    const prog = i.programmiert ?? programmiert(id, A, i);
+    const out = { ...i }; if (m) { out.kapitel = out.kapitel || m[0]; out.ebene = out.ebene || m[1]; } out.programmiert = prog;
+    if (!out.oeffnen && prog && !out.lohn) { const r = A.motor && A.motor(id); if (r && r.route) out.oeffnen = { label: r.schirm || r.route, route: r.route }; }
+    const inv = INV_TXT(id); let fak = out.fakten ? [...out.fakten] : [];
+    if (p === "weiche") { const f = N.fn.get(id.slice(7)); if (f && f.draehte.length) fak.push(["Drähte (Inventar)", f.draehte.map((d) => `${d} ${DRAHT_I[d] || ""}`.trim()).join(" · ")]); }
+    if (p === "mod") { const mm = N.mod.get(id.slice(4)); if (mm && mm.schutz === "lohn") fak.push(["Lohn", "E-0663 · nur der Fortschritt, kein Betrag"]); if (mm && mm.simulator) fak.push(["Simulator", `${mm.simulator} (E-0664)`]); if (mm) fak.push(["Lampe", { "zw-gold": "gold: Satz gemacht", "z-zb": "orange: Satz geplant", "z-nm": "grau: Lohn", "z-blau": "blau: Ansicht des Zwillings" }[lampe(mm)]]); }
+    if (p === "ber" || id === "ter") { const b = N.ber.find((x) => x.id === id); const dom = id === "ter" ? "terrain" : b && BER_DOM[b.name]; const k = A.katalog && A.katalog(); const d = KAT_DA[dom];
+      if (dom && k && p === "ber") fak.push(["Katalog (Kap. 9)", `${DOM_NAME[dom]}: ${A.zahl(k.nachDomaene[dom])} Zeilen · ${d.entscheidung} Entscheidungen · ${d.aktion} Aktionen · ${d.meldung} Meldungen${dom === "zentral" ? " (Zuordnung zu „Leitung“: Vorschlag)" : ""}`]);
+      if (!dom && p === "ber") fak.push(["Katalog (Kap. 9)", "kein eigener Bereich im Katalog (Ansichten des Zwillings)"]);
+      const r = dom && A.motor && A.motor(`kat.dom.${dom}`); if (r && r.route && !out.oeffnen) out.oeffnen = { label: `${r.schirm} · ${DOM_NAME[dom]}`, route: r.route }; }
+    if (inv) fak.push(["Inventar", inv]);
+    if (!prog) { fak.push(["Stand", "noch nicht programmiert"]); delete out.oeffnen; }
+    out.fakten = fak; return out;
+  }
+  function infoNeu(id, A) {
+    const [p, ...r] = id.split("."); const rest = r.join(".");
+    const kat = A.katalog ? A.katalog() : null;
+    if (id === "ter") { const d = KAT_DA.terrain || {}; return { name: "Viertel Terrain (Mitarbeiter-App)", art: "Viertel (Kap. 6)", gruppe: "Terrain", zustand: "ok", zustandText: "7 Module, alle hinter Schlüsseln programmiert",
+      satz: "Das Viertel der Mitarbeiter-App, für sich. Jede Person ist ein Punkt: gezählt, nie genannt. Sie sieht ihre eigene Kette; was sie meldet, geht ins Büro.", fakten: [["Katalog (Domäne terrain)", `${kat ? A.zahl(kat.nachDomaene.terrain) : "nicht gelesen"} Zeilen · ${d.entscheidung} Entscheidungen · ${d.aktion} Aktionen · ${d.meldung} Meldungen`], ["Module", TERRAIN.map((m) => m.t).join(" · ")], ["Profile vor Ort", "Mitarbeiter, Sakra vor Ort (prof.mitarbeiter, prof.sakra — Schicht kette)"]], datei: "docs/ZWILLING-1213/KATALOG-1213.json", funktion: "Domäne terrain (Feld d)", schluessel: "ma:zwilling_einfach_1213", kapitel: [6, 9, 11] }; }
+    if (id === "ter.punkte") return { name: "Personen mit Schicht am Montag", art: "Punkte (gezählt, nie genannt)", gruppe: "Terrain", zustand: "zb", zustandText: TER_WELT.map((b) => `${b.bs}: ${b.n}${b.offen ? ` (${b.offen} offen)` : ""}`).join(" · "),
+      satz: "Ein Punkt je Person mit Schicht am Mo 14.12. in der Übungswelt (erfunden): grün = Schicht bestätigt, orange = noch nicht bestätigt. Niemand wird genannt.", fakten: [["Quelle", "Übungswelt W11 (scripts/planspiel-1215/zahlen.mjs: Kästen A, B, C)"], ["Klick auf eine Person", "ihre eigene Kette: Schicht, Fahrt, Unterkunft, Material, Unterlagen (Mitarbeiter-App › Heute)"]], datei: "src/modules/maHeute/maKette.js", funktion: "maKette — Wahrheit: nicht gelesen = „noch nicht bekannt“", kapitel: [6] };
+    if (id === "ter.licht") return { name: "„Kann nicht mitfahren“ — das Licht steigt", art: "Signal aus dem Terrain", gruppe: "Terrain", zustand: "ok", zustandText: "programmiert", satz: "Ein Punkt sagt in der App „Kann nicht mitfahren“: ein Licht steigt zum Zwilling, die Fahrgemeinschaft wird neu gerechnet, die übrigen Mitfahrer bekommen Bescheid.", fakten: [["Geste", "fgAbsagen (Grund Pflicht)"], ["Weiter", "mitfahrtAbsagen → meldeTeilnehmer ; VERHALTEN.fahrgemeinschaft_plan"]], datei: "src/modules/fahrgemeinschaft/repository.js", funktion: "mitfahrtAbsagen", kapitel: [6, 13], ebene: "signale" };
+    if (p === "ter") { const m = TERRAIN.find((x) => x.id === id); if (m) { const nm = kat && kat.nachModul ? m.kat.filter((k) => kat.nachModul[k] != null).map((k) => `${k} ${kat.nachModul[k]}`).join(" · ") : "";
+      return { name: `Terrain · ${m.t}`, art: "Modul der Mitarbeiter-App", gruppe: "Terrain", zustand: "ok", zustandText: "Lampe gold: programmiert (hinter Schlüssel)", satz: `Was der Zwilling hier tut: ${m.satz}`, schluessel: m.schl,
+        fakten: [["Schirm", m.schirm], nm && ["Katalog-Zeilen (Feld m)", nm], ["Datei", m.datei]].filter(Boolean), datei: m.datei, funktion: m.funktion, oeffnen: m.route ? { label: m.schirm, route: m.route } : undefined, kapitel: [6] }; } }
+    if (id === "lex.bruecke") return { name: "Brücke nach Lexoffice", art: "bewachte Brücke (Kap. 9)", gruppe: "Geld", zustand: "zb", zustandText: "nur nach Freigabe · nie automatisch",
+      satz: "Der einzige Weg der App nach außen: geprüfte Tankbelege gehen erst nach „An Lexoffice freigeben“ hinüber, zugeschnitten. Auf keiner Stufe automatisch. Was die App nicht tut (Mahnungen, externe Buchhaltung, Bestellungen), erscheint nirgends.",
+      fakten: [["Wache", "lexoffice_nie_automatisch = true (migr. 20261214160200)"], ["Freigabe", "LexofficeStatus.jsx · belegZuschnitt.js"], ["Gestrichelt", "außen, nicht Teil des Zwillings"]], datei: "src/modules/kraftstoff/geldAutopilot1214.js", funktion: "geldAutopilot · lexoffice_nie_automatisch", schluessel: "kraftstoff:lexoffice_status_1201", oeffnen: { label: "Kraftstoff › Lexoffice", route: "/fuel" }, kapitel: [9, 17] };
+    if (id === "ev.simulator") { const a4 = (((A.stadt() && A.stadt().konzept.anschluesse) || []).find((x) => x.nr === 4) || {}).status; return { name: "Ein Simulator für alle Ereignisse", art: "gemeinsamer Simulator (Anschluss 4)", gruppe: "Und wenn?", zustand: "nm", zustandText: `Anschluss 4: ${a4 === "an" ? "gemacht" : "teilweise"} — ein Simulator für alles: noch nicht programmiert`,
+      satz: "Die gestrichelten Fäden führen jedes Ereignis zum einen gemeinsamen Simulator des Konzepts. Heute rechnet jeder Simulator noch für sich; „Und wenn?“ öffnet den bestehenden.", fakten: [["Heute", "7 Simulatoren (uw.1 … uw.7)"]] }; }
+    if (id === "schritt.weg") { const s = (A.stadt() && A.stadt().konzept.schritte) || []; return { name: "Weg der 8 Umsetzungsschritte", art: "Weg um die Stadt (Kap. 17)", gruppe: "Umsetzungsschritte", zustand: "zb", zustandText: s.map((x) => `${x.nr}: ${x.status === "an" ? "gemacht" : x.status === "teil" ? "teilweise" : "offen"}`).join(" · "), satz: "Die 8 Schritte des Konzepts als Weg: voll, wo der Schritt gemacht ist, gestrichelt, wo er noch offen oder nur teilweise da ist.", fakten: [["Quelle", "stadt.json#konzept.schritte"]] }; }
+    if (p === "basis") { const b = BASIS.find((x) => x.n === +rest); if (b) return { name: `Basis: ${b.t}`, art: "bestehende Basis (Kap. 17)", gruppe: "Umsetzung", zustand: "ok", zustandText: "steht schon", satz: b.s, fakten: [["Quelle", b.datei]], datei: b.datei }; }
+    if (p === "grenze") { const g = GRENZEN.find((x) => x.n === +rest); if (g) return { name: `Grenze: ${g.t}`, art: "Grenze des Konzepts (Kap. 17)", gruppe: "Umsetzung", zustand: "nm", zustandText: "noch nicht programmiert", satz: g.s, fakten: [["Konzept", "Kap. 17 · Limites"]] }; }
+    if (ZENTRALE[id]) { const d = ZENTRALE[id]; return { name: d.t, art: d.art, gruppe: "Netz-Zentrale", zustand: "ok", zustandText: "programmiert", satz: d.satz, fakten: d.fakten, datei: d.datei, funktion: d.funktion, schluessel: d.schl, register: ABL_REG }; }
+    return null;
+  }
+  // ---------- Warum? (Effekt → Ursache → Wurzel) ----------
+  function warum(id, A) {
+    const [p, ...r] = id.split("."); const rest = r.join(".");
+    if (p === "dossier") { const z = ZUEGE.find((q) => q.abl === rest); if (!z) return null; const a = N.abl.get(rest);
+      return uniq([id, z.grund && `blk.grund.${z.grund}`, z.stand === "ueberfaellig" && "esk.1", `fn.${a.a.schritte[z.nr - 1].f}`, `abl.${rest}`, ...a.starter, ...a.regel.map((s) => `sig.${s}`), ...a.vor.map((x) => `abl.${x}`)]); }
+    if (p === "abl" && N.abl.has(rest)) { const a = N.abl.get(rest); return uniq([id, ...a.starter, ...a.regel.map((s) => `sig.${s}`), ...a.vor.map((x) => `abl.${x}`)]); }
+    if (p === "sig" && N.sig.has(rest)) { const s = N.sig.get(rest); return uniq([id, s.funktion_id && `fn.${s.funktion_id}`, ...A.bedingungen().filter((b) => b.regeln.includes(rest)).map((b) => `bed.${b.key}`)]); }
+    if (p === "ev" && N.ev.some((x) => x.id === rest)) return uniq([id, "rk.stoerung"]);
+    if (id === "ter.fg" || id === "ter.licht") return ["ter.fg", "ter.licht", "ter.punkte", "prof.mitarbeiter"];
+    if (p === "mod") { const m = N.mod.get(rest); if (m) return uniq([id, ...m.verh.filter((v) => !verhDa(VH.V[v])).map((v) => `verh.${v}`), m.ber]); }
+    if (p === "schritt" && SCHRITT_BEZUG[+rest]) return uniq([id, ...(SCHRITT_BEZUG[+rest] || []), "phase.k1213"]);
+    if (p === "korr" && KORR_BEZUG[+rest]) return uniq([id, ...(KORR_BEZUG[+rest] || [])]);
+    if (p === "fn" && N.fn.has(rest)) return uniq([id, N.fn.get(rest).abteilung && `prof.${N.fn.get(rest).abteilung}`]);
+    return MEIN.has(p) && infoV9(id, A) ? [id] : null;
+  }
+  const MEIN = new Set(["fn", "abl", "sig", "start", "weiche", "auf", "dossier", "esk", "blk", "ev", "ber", "mod", "verh", "schalter", "phase", "schritt", "korr", "schutz", "audit", "boulevard", "basis", "grenze", "ter", "lex", "netz"]);
+  // ---------- Verlauf (Faden des Objekts) ----------
+  function verlauf(id, A) {
+    const [p, ...r] = id.split("."); const rest = r.join(".");
+    if (p === "dossier" || p === "abl") { const a = N.abl.get(rest); if (!a) return null; const z = ZUEGE.find((q) => q.abl === rest);
+      return a.a.schritte.map((s, i) => ({ t: `Schritt ${i + 1}`, text: `${FN_NAME[s.f]} · Frist ${s.frist} WT${TITEL[rest] && TITEL[rest][1][i] ? ` · ${TITEL[rest][1][i]}` : ""}${z ? (i + 1 < z.nr ? " — erledigt" : i + 1 === z.nr ? ` — jetzt: ${z.text}` : " — folgt") : ""}`, ids: [`fn.${s.f}`, `abl.${rest}`] })); }
+    if (p === "ev") { const e = N.ev.find((x) => x.id === rest); if (!e) return null; const zl = evZiele(e);
+      return [{ t: "sofort", text: `${e.t}: gemeldet (Störung melden → zwilling_fakten).`, ids: [id, "rk.stoerung"] },
+        { t: "zugleich", text: `An ${zl.map((z) => (A.profile()[z.p] || z.p) + (z.alarm ? " (Alarm)" : z.kette ? " (Kette)" : z.netz ? " (nur Netz-Ablauf)" : " (noch nicht programmiert)")).join(", ")}.`, ids: zl.map((z) => `prof.${z.p}`) },
+        { t: "Kette", text: (EV_KETTEN[rest] || []).length ? `Bestehende Kette: ${(EV_KETTEN[rest] || []).join(", ")}.` : "Keine bestehende Kette: gestrichelt.", ids: (EV_KETTEN[rest] || []).map((k) => `kette.${k}`) },
+        { t: "Netz", text: `Abläufe: ${(EV_ABL[rest] || []).map(kurzAbl).join(", ") || "—"}.`, ids: (EV_ABL[rest] || []).map((x) => `abl.${x}`) }]; }
+    if (id === "ter.fg" || id === "ter.licht") return [
+      { t: "Beispiel · Mo 05:40", text: "Eine Person tippt „Kann nicht mitfahren“ und nennt den Grund (Pflicht).", ids: ["ter.punkte", "ter.fg"] },
+      { t: "sofort", text: "Die Absage geht ins Büro: die übrigen Mitfahrer werden benachrichtigt (meldeTeilnehmer).", ids: ["ter.licht", "prof.fahrgemeinschaft"] },
+      { t: "nächste Lesung", text: "Der Zwilling der Fahrgemeinschaft rechnet die Gruppe neu (14 Tage, bester Kompromiss der Kilometer).", ids: ["mod.fahrgemeinschaft", "verh.fahrgemeinschaft_plan"] },
+      { t: "danach", text: "Die Person sieht ihre neue Gruppe statt „Die Einsatzleitung organisiert neu“.", ids: ["ter.fg"] }];
+    if (p === "sig" && N.sig.has(rest)) return [{ t: "neu", text: "Das Signal entsteht an seinem Objekt (id <typ>:<objekt>).", ids: [id] }, { t: "in Arbeit", text: "Es steigt zum Zwilling und geht an den Träger des Tages seiner Aufgabe.", ids: [id, "zw.tuerme"] }, { t: "erledigt / verworfen", text: "Mit Motiv geschlossen.", ids: [id] }];
+    if (p === "schritt" && rest !== "weg") return [{ t: "13.12.", text: "Konzept: 8 Schritte.", ids: ["phase.k1213"] }, { t: "13.12.", text: "Audits A und B messen den Stand.", ids: ["audit.a", "audit.b"] }, { t: "15.12.", text: "15 Korrekturen.", ids: ["phase.k1215"] }];
+    return null;
+  }
+  // ---------- Und wenn? ----------
+  function undWenn(id, A) {
+    const [p, ...r] = id.split("."); const rest = r.join(".");
+    if (p === "ev") { const e = N.ev.find((x) => x.id === rest); const s = EV_SIM[rest]; if (!e || !s) return null;
+      return { text: `Und wenn „${e.t}“ eintritt? Zwei Geister nebeneinander: ${s.a[1]}${s.b ? ` und ${s.b[1]}` : " (ein zweiter Simulator fehlt: gestrichelt)"}. „Übernehmen“ öffnet das Schirm, das ausführt: ${s.ueb[0]}. Der eine gemeinsame Simulator ist noch nicht programmiert.`,
+        ids: [id, ...evZiele(e).map((z) => `prof.${z.p}`), ...(EV_ABL[rest] || []).map((x) => `abl.${x}`)], simulator: s.a[0], geister: [{ titel: s.a[1], simulator: s.a[0] }, s.b ? { titel: s.b[1], simulator: s.b[0] } : { titel: "zweiter Simulator", simulator: null, gestrichelt: true }],
+        uebernehmen: { label: s.ueb[0], route: s.ueb[1] }, gemeinsam: { id: "ev.simulator", programmiert: false } }; }
+    if (p === "dossier" || p === "abl" || p === "fn") { const ab = p === "fn" ? null : N.abl.get(rest); return { text: p === "fn" ? `Und wenn die Funktion ${FN_NAME[rest]} ausfällt? Das Netz zeigt, welche Abläufe stehen bleiben und wer über die Vertretung übernimmt.` : `Und wenn eine Funktion dieses Ablaufs ausfällt? Das Netz zeigt die blockierende Etappe und alles dahinter.`, ids: p === "fn" ? ablVon(rest) : ab ? ab.a.schritte.map((s) => `fn.${s.f}`) : [], simulator: "uw.6" }; }
+    if (id === "ter.fg" || id === "ter.licht") return { text: "Und wenn noch jemand absagt? Die Szenarien A–D der Fahrgemeinschaft spielen es durch; übernommen wird nur nach Ja.", ids: ["ter.fg", "mod.fahrgemeinschaft"], simulator: "uw.4", uebernehmen: { label: "Fahrgemeinschaft", route: "/fahrgemeinschaft" } };
+    if (p === "mod") { const m = N.mod.get(rest); if (m && m.simulator) return { text: `${m.simulator}.`, ids: [id], simulator: /Netz/.test(m.simulator) ? "uw.6" : "uw.1" }; }
+    return null;
+  }
+  // ---------- Innen (erster Klick : das Innenleben, in `gruppe` gebaut) ----------
+  function innen(id, gruppe, A) {
+    if (!gruppe) return false;
+    const [p, ...r] = id.split("."); const rest = r.join(".");
+    const L = (html, x, y, z, o) => { gruppe.add(lab(html, x, y, z, o)); };
+    if (p === "dossier") { const z = ZUEGE.find((q) => q.abl === rest); if (!z) return false; const a = N.abl.get(rest), zz = N.spurZ.get(rest);
+      a.a.schritte.forEach((s, i) => { const x = N.fnX.get(s.f) + (i % 2 ? 0.25 : -0.25), nr = i + 1;
+        if (nr < z.nr) { const k = box(0.32, 0.32, 0.32, "z-ok", { leucht: 0.6 }); k.position.set(x, 0.55, zz); gruppe.add(k); }
+        else if (nr === z.nr) { const uhr = new (T().Mesh)(new (T().TorusGeometry)(0.55, 0.06, 8, 28), Z.mat(Z.farbe(`z-${z.zustand}`), { leucht: Z.farbe(`z-${z.zustand}`), leuchtStaerke: 1.6 })); uhr.position.set(x, 1.0, zz); gruppe.add(uhr); gruppe.add(figur(x + 0.8, 0.1, zz, "zw-gold", { kopf: true }));
+          L(zeile(`Schritt ${nr} · ${esc(FN_NAME[s.f])}`, `Frist ${s.frist} WT · Träger des Tages: nicht gelesen · ${esc(z.text)}`), x, 2.2, zz, { k: id, lod: 2, cls: z.zustand === "ok" ? "t" : z.zustand === "zb" ? "warn" : "rot" }); }
+        else { const k = kanten(0.32, 0.32, 0.32, "z-nm"); k.position.set(x, 0.55, zz); gruppe.add(k); }
+        if (nr !== z.nr) L(`${nr}`, x, 0.95, zz, { k: `fn.${s.f}`, lod: 4, cls: nr < z.nr ? "ok" : "grau" }); });
+      const st = [...a.starter, ...a.regel.map((s) => `sig.${s}`)].map((x) => Z.wo(x)).filter(Boolean); const x0 = N.fnX.get(a.a.schritte[0].f);
+      st.forEach((q) => gruppe.add(bogen3(q.clone().setY(q.y + 0.2), new (T().Vector3)(x0, 0.4, zz), "z-ok", 1.2, 0.95)));
+      a.folge.forEach((b) => { const B = N.abl.get(b); gruppe.add(bogen3(new (T().Vector3)(N.fnX.get(a.a.schritte[a.a.schritte.length - 1].f), 0.4, zz), new (T().Vector3)(N.fnX.get(B.a.schritte[0].f), 0.4, N.spurZ.get(b)), "zw-gold", 1.8, 0.95)); });
+      return true; }
+    if (p === "ber" || id === "ter") {
+      const liste = id === "ter" ? TERRAIN.map((m, i) => ({ x: terX(i), z: TER.zHaus, h: 1.1, farbe: "zw-gold", t: m.t, satz: m.satz, k: m.id, n: "programmiert" })) : (() => { const b = bereichePlan().find((x) => x.id === id); if (!b) return []; return b.mods.map((q) => { const m = N.mod.get(q.view); const c = m.verh.filter((v) => verhDa(VH.V[v])).length; return { x: q.x, z: q.z, h: 0.75 + m.verh.length * 0.32, farbe: lampe(m), t: m.modul.split(" · ")[0], satz: m.satz || "Ansicht des Zwillings selbst", k: m.id, n: m.schutz === "lohn" ? "Lohn: nur der Fortschritt" : m.verh.length ? `${c} von ${m.verh.length} Verhalten programmiert` : "kein Verhalten registriert" }; }); })();
+      liste.forEach((m, i) => { const ring = new (T().Mesh)(new (T().TorusGeometry)(0.34, 0.05, 6, 20), Z.mat(Z.farbe(m.farbe), { leucht: Z.farbe(m.farbe), leuchtStaerke: 2 })); ring.rotation.x = Math.PI / 2; ring.position.set(m.x, m.h + 0.35, m.z); gruppe.add(ring);
+        L(`<b><span style="color:${istHex(m.farbe)}">●</span> ${esc(m.t)}</b><br><span style="font-weight:500;font-size:.82em">${umbruch(m.satz, 30)}</span><br><span style="font-size:.78em;opacity:.8">${esc(m.n)}</span>`, m.x, m.h + 1.4 + (i % 3) * 1.5, m.z, { k: m.k, lod: 3, cls: "t" }); });
+      return true; }
+    if (p === "ev") { const i = N.ev.findIndex((x) => x.id === rest); if (i < 0) return false; const e = N.ev[i], a = evOrt(i);
+      evZiele(e).forEach((z) => { const q = Z.wo(`prof.${z.p}`); if (!q) return; const b = q.clone().setY((q.y || 0) + 2.2);
+        if (z.kette || z.alarm) { const pts = []; arcPunkte(a, b, 3, pts); gruppe.add(new (T().LineSegments)(new (T().BufferGeometry)().setFromPoints(pts), linMat(z.alarm ? "z-eng" : "z-blau", 1))); } else { const pts = []; arcPunkte(a, b, 3, pts); const l = new (T().LineSegments)(new (T().BufferGeometry)().setFromPoints(pts), Z.linienMat(Z.farbe("z-nm"), { gestrichelt: true, deckkraft: 0.95 })); l.computeLineDistances(); gruppe.add(l); }
+        L(`${esc(A.profile()[z.p] || z.p)}<br><span style="font-size:.8em">${z.alarm ? "Alarm direkt" : z.kette ? "Kette bewegt sich" : z.netz ? "nur über Netz-Ablauf" : "noch nicht programmiert"}</span>`, b.x, b.y + 1.0, b.z, { k: `prof.${z.p}`, lod: 3, cls: z.lohn ? "lohn" : z.alarm ? "rot" : z.kette ? "blau" : "grau" }); });
+      // Vorsteuerung : blau gestrichelt zum Regler (nur „Nachweis läuft ab“ ist heute programmiert)
+      const rk = Z.wo("rk.vorsteuerung") || Z.wo("zw.tuerme"); if (rk) { const l = new (T().Line)(new (T().BufferGeometry)().setFromPoints([a, rk.clone().setY((rk.y || 0) + 3)]), EV_VOR[rest] ? linMat("z-blau", 1) : Z.linienMat(Z.farbe("z-blau"), { gestrichelt: true, deckkraft: 0.9 })); if (!EV_VOR[rest]) l.computeLineDistances(); gruppe.add(l);
+        L(EV_VOR[rest] ? "Vorsteuerung: Vorschlag 30 Tage vorher (programmiert)" : "Vorsteuerung: noch nicht programmiert", (a.x + rk.x) / 2, (a.y + rk.y) / 2 + 2, (a.z + rk.z) / 2, { k: "rk.vorsteuerung", lod: 3, cls: EV_VOR[rest] ? "blau" : "grau" }); }
+      // Und wenn? : zwei Geister nebeneinander, „übernehmen“, der gemeinsame Simulator gestrichelt
+      const s = EV_SIM[rest]; [s.a, s.b].forEach((g, k) => { const pos = a.clone().add(new (T().Vector3)(-1.4 + k * 2.8, 2.6, 0));
+        if (g) { const m = Z.kugel(pos.x, pos.y, pos.z, 0.6, "z-blau", { deckkraft: 0.3, leuchtStaerke: 0.6 }); gruppe.add(m); } else { const kk = kanten(1.0, 1.0, 1.0, "z-nm"); kk.position.copy(pos); gruppe.add(kk); }
+        L(`Geist ${k ? "B" : "A"}<br><span style="font-size:.8em">${esc(g ? g[1] : "zweiter Simulator: noch nicht programmiert")}</span>`, pos.x, pos.y + 1.0, pos.z, { k: g ? g[0] : "ev.simulator", lod: 3, cls: g ? "blau" : "grau" }); });
+      L(`übernehmen → ${esc(s.ueb[0])}`, a.x, a.y + 5.0, a.z, { k: id, lod: 2, cls: "pill" });
+      const uw = Z.wo("uw.kopie"); if (uw) { const l = new (T().Line)(new (T().BufferGeometry)().setFromPoints([a.clone().setY(a.y + 2.6), uw.clone().setY(3)]), Z.linienMat(Z.farbe("zw-gold"), { gestrichelt: true, deckkraft: 0.9 })); l.computeLineDistances(); gruppe.add(l); }
+      return true; }
+    if (p === "sig" && N.sig.has(rest)) { const q = Z.wo(id); const zw = Z.wo("zw.tuerme"); if (!q || !zw) return false; { const top = zw.clone().setY((zw.y || 0) + 14); gruppe.add(linie([q.clone(), top], "z-blau", 1)); [0.25, 0.5, 0.75].forEach((u) => { const k = q.clone().lerp(top, u); gruppe.add(Z.kugel(k.x, k.y, k.z, 0.16, "z-blau", { leuchtStaerke: 2 })); }); }
+      [...N.abl.values()].filter((a) => a.regel.includes(rest)).forEach((a) => { const x1 = N.fnX.get(a.a.schritte[0].f); gruppe.add(bogen3(q.clone(), new (T().Vector3)(x1, 0.4, N.spurZ.get(a.id)), "z-ok", 1.4, 1)); L(`startet ${esc(kurzAbl(a.id))}`, x1, 1.2, N.spurZ.get(a.id), { k: `abl.${a.id}`, lod: 3, cls: "ok" }); });
+      return true; }
+    return false;
+  }
+
+  // ======================================================================
   //  SZENARIEN
   // ======================================================================
   let SZ = false;
@@ -566,13 +961,15 @@
         const eff = [{ art: "blitz", nach: `ev.${e.id}` }, ...e.an.map((p) => ({ art: "karte", von: `ev.${e.id}`, nach: `prof.${p}` })), ...abl.slice(0, 2).map((a) => ({ art: "signal", von: a }))];
         if (e.alarm) eff.push({ art: "karte", von: `ev.${e.id}`, nach: "prof.chefin" });
         const an = e.an.map((p) => (A.profile()[p] || p)).join(", ");
-        return { t: `${i + 1} · ${e.t}`, text: `${e.t}${e.alarm ? " — Alarm direkt an die Geschäftsführung" : ""}: zugleich an ${an}${e.bed.length ? `; Bedingungen ${e.bed.join(", ")}` : ""}; Glied ${e.glieder.join(", ")}${abl.length ? `; startet ${(EV_ABL[e.id] || []).map(kurzAbl).join(", ")}` : ""}${e.kette ? ` (Kette ${e.kette})` : ""}.`, licht, effekte: eff };
+        const zl = evZiele(e), kz = zl.filter((z) => z.kette || z.alarm).map((z) => A.profile()[z.p] || z.p), gz = zl.filter((z) => !z.kette && !z.alarm).map((z) => A.profile()[z.p] || z.p);
+        (EV_KETTEN[e.id] || []).forEach((k) => licht.push(`kette.${k}`)); (EV_EXTRA[e.id] || []).forEach((x) => licht.push(`prof.${x}`));
+        return { t: `${i + 1} · ${e.t}`, text: `${EV_INV[e.id] ? EV_INV[e.id][0] + " · " + EV_INV[e.id][1] + ". " : ""}${kz.length ? `Die bestehende Kette bewegt: ${kz.join(", ")}. ` : "Keine bestehende Kette. "}${gz.length ? `Gestrichelt (noch nicht programmiert): ${gz.join(", ")}. ` : ""}${e.t}${e.alarm ? " — Alarm direkt an die Geschäftsführung" : ""}: zugleich an ${an}${e.bed.length ? `; Bedingungen ${e.bed.join(", ")}` : ""}; Glied ${e.glieder.join(", ")}${abl.length ? `; startet ${(EV_ABL[e.id] || []).map(kurzAbl).join(", ")}` : ""}${e.kette ? ` (Kette ${e.kette})` : ""}.`, licht, effekte: eff };
       }) });
     }
     const K = ["arbeitsunfall", "abwesenheit_ersatz", "nichtkonformitaet", "unterkunft", "fahrgemeinschaft_ausfall", "unterweisung_schulung", "prozess_verbesserung", "eingangsrechnung", "ust_bwa"];
     const a = (id) => `abl.${id}`, f = (id) => `fn.${id}`;
-    Z.szenario({ id: "netz.unfall", titel: "Arbeitsunfall-Kaskade", schritte: [
-      { t: "Di 01.12.", text: "Ein Arbeitsunfall wird gemeldet (Glocke, Draht S07). Der Ablauf „Arbeitsunfall“ startet; die Geschäftsführung bekommt den Alarm direkt.", licht: [a("arbeitsunfall"), "start.1", f("einsatzleitung"), "prof.chefin", "ev.unfall", "g4"], effekte: [{ art: "blitz", nach: f("einsatzleitung") }, { art: "karte", von: f("einsatzleitung"), nach: "prof.chefin" }] },
+    Z.szenario({ id: "netz.unfall", titel: "Kaskade Arbeitsunfall im Netz (schlimmster Fall)", schritte: [
+      { t: "Di 01.12.", text: "S-010 · Kaskade Arbeitsunfall im Netz (Prod-Probe 28.11, schlimmster Fall). Ein Arbeitsunfall wird gemeldet (Glocke, Draht S07). Der Ablauf „Arbeitsunfall“ startet; die Geschäftsführung bekommt den Alarm direkt.", licht: [a("arbeitsunfall"), "start.1", f("einsatzleitung"), "prof.chefin", "ev.unfall", "g4"], effekte: [{ art: "blitz", nach: f("einsatzleitung") }, { art: "karte", von: f("einsatzleitung"), nach: "prof.chefin" }] },
       { t: "Schritt 2", text: "Sicherung prüft den Unfallort (Frist 1 Werktag). Der Motor gibt an den Träger des Tages weiter.", licht: [a("arbeitsunfall"), f("sicherung"), "dossier.arbeitsunfall"], effekte: [{ art: "signal", von: f("sicherung") }] },
       { t: "Schritt 3", text: "Verwaltung: Unfallanzeige an die BG — nicht umkehrbar (Schloss). Ohne Verwaltung stoppt hier alles; nichts dahinter startet.", licht: [a("arbeitsunfall"), f("verwaltung"), "blk.grund.wartet_mensch", "blk.ablauf", "dossier.arbeitsunfall"], effekte: [{ art: "blitz", nach: f("verwaltung") }] },
       { t: "Schritt 4–5", text: "QM bewertet als Nichtkonformität (Unter-Ablauf U05); Personal & Lohn vermerkt die Ausfallzeit — grau, ohne Link.", licht: [a("arbeitsunfall"), f("qm"), f("personal_lohn"), a("nichtkonformitaet")], effekte: [{ art: "signal", von: f("qm") }] },
@@ -581,6 +978,18 @@
       { t: "M13 · M14", text: "Die Unterkunft erzeugt eine Eingangsrechnung, diese die monatliche Umsatzsteuer.", licht: [a("unterkunft"), a("eingangsrechnung"), a("ust_bwa"), f("buchhaltung"), "g7"], effekte: [{ art: "signal", von: a("eingangsrechnung") }] },
       { t: "09.02.2027", text: "Schlimmster Fall: 9 Abläufe, 40 Schritte nach den heutigen Vorlagen (Konzept: 39), Ende 09.02.2027. Last: Einsatzleitung 7, QM 7, Verwaltung 5, Buchhaltung 4.", licht: [...K.map(a), f("einsatzleitung"), f("qm"), f("verwaltung"), f("buchhaltung")], effekte: [] },
       { t: "ohne Verwaltung", text: "Dieselbe Kaskade ohne Verwaltung: alles stoppt bei Schritt 3 des Arbeitsunfalls. Das ist die Frage „was blockiert, auf welcher Ebene“.", licht: [a("arbeitsunfall"), f("verwaltung"), "blk", "blk.funktion", "blk.grund.kein_traeger"], effekte: [{ art: "blitz", nach: f("verwaltung") }] },
+    ] });
+    Z.szenario({ id: "netz.waswaere", titel: "‚Was wäre, wenn‘ des Netzes", schritte: [
+      { t: "Signal", text: "S-012 · Ein fiktives Signal (Unfall am Dienstag): simuliereSignal rechnet die datierte Kaskade in Werktagen — Abläufe, Etappen, Last je Funktion, Blockaden, Enddatum. Nichts wird ausgeführt.", licht: ["netz.rechnen", a("arbeitsunfall"), "ev.unfall", "uw.6"], effekte: [{ art: "blitz", nach: a("arbeitsunfall") }] },
+      { t: "Funktion fehlt", text: "Fehlende Funktion (Verwaltung zwei Wochen): ausfallWirkung zeigt je Ablauf die blockierende Etappe und wie viele dahinter warten.", licht: ["netz.rechnen", f("verwaltung"), "blk.funktion", "blk.grund.kein_traeger", "uw.6"], effekte: [{ art: "blitz", nach: f("verwaltung") }] },
+      { t: "Last", text: "Last (drei neue Aufträge): netzStand zeigt die Last je Funktion (offen, überfällig, wartet) und das Enddatum.", licht: ["netz.rechnen", a("neue_baustelle"), f("einsatzleitung"), f("qm"), "uw.6"], effekte: [{ art: "signal", von: a("neue_baustelle") }] },
+    ] });
+    Z.szenario({ id: "netz.eskalation", titel: "Eskalation einer verspäteten Etappe", schritte: [
+      { t: "J+1", text: "S-014 · Eskalation einer verspäteten Etappe (tank_beleg_fehlt#1, Frist 2 T). Ein Werktag nach der Frist: Erinnerung an den Träger des Tages von Tank & LN.", licht: ["esk", "esk.1", "dossier.tank_beleg_fehlt", a("tank_beleg_fehlt"), f("tank_ln"), "netz.motor"], effekte: [{ art: "signal", von: "dossier.tank_beleg_fehlt" }] },
+      { t: "J+2", text: "Vertretung: die anwesende Vertretung mit dem kleinsten Rang.", licht: ["esk", "esk.2", f("tank_ln"), "netz.motor"], effekte: [] },
+      { t: "J+3", text: "Leitung: Träger der verantwortlichen Funktion, sonst Einsatzleitung.", licht: ["esk", "esk.3", f("einsatzleitung"), "prof.einsatzleiter"], effekte: [{ art: "karte", von: "esk.3", nach: "prof.einsatzleiter" }] },
+      { t: "J+5", text: "Geschäftsführung.", licht: ["esk", "esk.4", "prof.chefin"], effekte: [{ art: "karte", von: "esk.4", nach: "prof.chefin" }] },
+      { t: "geschützt", text: "Auf einer Lohn- oder Geld-Etappe (#3): nur Erinnerung und Leitung; das Motiv wird immer genannt.", licht: ["esk", "esk.1", "esk.3", "schutz.1", "netz.pult"], effekte: [] },
     ] });
   }
 
@@ -605,7 +1014,7 @@
     if (p === "esk") return uniq(["esk", ...ESK.map((e) => `esk.${e.n}`), "fn.einsatzleitung", "prof.chefin", "dossier.tank_beleg_fehlt", "abl.tank_beleg_fehlt", "fn.tank_ln"]);
     if (p === "blk") { if (r[0] === "grund") return uniq(["blk", ...EBENEN.map((e) => `blk.${e[0]}`), ...ZUEGE.filter((z) => z.grund === r[1]).map((z) => `dossier.${z.abl}`)]); return uniq(["blk", ...EBENEN.map((e) => `blk.${e[0]}`), ...GRUENDE.map((g) => `blk.grund.${g[0]}`), ...ZUEGE.filter((z) => z.grund).map((z) => `dossier.${z.abl}`), "sicht.leitstand"]); }
     if (p === "ev") { const e = N.ev.find((x) => x.id === rest); if (e) return uniq([...e.an.map((x) => `prof.${x}`), ...e.bed.map((b) => `bed.${b}`), ...e.glieder.map((g) => `g${g}`), EV_KETTE[e.kette] && `kette.${EV_KETTE[e.kette]}`, ...(EV_ABL[rest] || []).map((x) => `abl.${x}`)]); }
-    if (p === "mod") { const m = N.mod.get(rest); if (m) { const ks = Object.entries(KORR_BEZUG).filter(([, l]) => l.includes(id)).map(([n]) => `korr.${n}`); return uniq([m.ber, ...m.verh.map((v) => `verh.${v}`), ...ks, "schritt.5"]); } if (rest === "konzept73") return ["ber.1", "phase.k1213"]; }
+    if (p === "mod") { const m = N.mod.get(rest); if (m) { const ks = Object.entries(KORR_BEZUG).filter(([, l]) => l.includes(id)).map(([n]) => `korr.${n}`); return uniq([m.ber, ...m.verh.map((v) => `verh.${v}`), ...ks, "schritt.5"]); } if (rest === "konzept") return ["ber.1", "phase.k1213"]; }
     if (p === "verh") { const v = N.verh.get(rest); if (v) return uniq([...v.views.map((x) => `mod.${x}`), "schritt.5", ...Object.entries(KORR_BEZUG).filter(([, l]) => l.includes(id)).map(([n]) => `korr.${n}`)]); }
     if (p === "ber") { const b = N.ber.find((x) => x.id === id); if (b) return uniq(b.mods.map((v) => `mod.${v}`)); }
     if (p === "schalter") return uniq(["schalter.fiche", "schalter.ohneFiche", "schalter.ohneRueckweg", "schutz.4", "prof.master"]);
@@ -651,7 +1060,7 @@
       case "p1214": return uniq(["mod.plan", "verh.plan_wirkung_vor_speichern", "verh.speicher_rueckgaengig", "mod.projekte", "mod.fuel"]);
       case "k1215": return uniq(Array.from({ length: 15 }, (_, i) => `korr.${i + 1}`));
       case "planspiel": return uniq(["boulevard", "netz", "ber.1"]);
-      case "spaeter": return uniq(["schritt.2", "schritt.8", "mod.konzept73", "verh.dokumentation_leitfaeden"]);
+      case "spaeter": return uniq(["schritt.2", "schritt.8", "mod.konzept", "verh.dokumentation_leitfaeden"]);
       default: return [];
     }
   }
@@ -709,7 +1118,7 @@
     if (p === "ev") { const e = N.ev.find((x) => x.id === rest); if (e) return { name: e.t, art: "Ereignis (Konzept Kap. 13)", gruppe: "Ereignisse", zustand: e.alarm ? "eng" : "blau", zustandText: e.alarm ? "Alarm direkt an die GF" : "eine Welle zugleich",
       satz: `${e.t}: der Zwilling benachrichtigt ${e.an.length} Profile zugleich (${e.an.map((x) => A.profile()[x] || x).join(", ")})${(EV_ABL[rest] || []).length ? ` und startet ${(EV_ABL[rest] || []).map(kurzAbl).join(", ")}` : ""}.`, fakten: fakt(["Glieder", e.glieder.join(", ")], e.bed.length && ["Bedingungen", e.bed.join(", ")], ["Kette", e.kette || "keine"]), datei: "src/modules/zwillingRegler/conceptReste/StoerungMelden.jsx", funktion: "ereignisMelden → zwilling_fakten" }; }
     if (p === "mod") {
-      if (rest === "konzept73") return { name: "Das 73. Modul des Konzepts", art: "Platz im Konzept", gruppe: "Module", zustand: "nm", zustandText: "im Konzept, noch nicht im Code", satz: "Im Konzept, noch nicht im Code. Es gilt der Code: 72 Module (MODUL_KARTE); das Konzept zählt 73; der Katalog nennt 77 Module, das Konzept 13.12 „82“.", fakten: [["Code", "72"], ["Konzept", "73"]] };
+      if (rest === "konzept") return { name: "Das 73. Modul des Konzepts", art: "Platz im Konzept", gruppe: "Module", zustand: "nm", zustandText: "im Konzept, noch nicht im Code", satz: "Im Konzept, noch nicht im Code. Es gilt der Code: 72 Module (MODUL_KARTE); das Konzept zählt 73; der Katalog nennt 77 Module, das Konzept 13.12 „82“.", fakten: [["Code", "72"], ["Konzept", "73"]] };
       const m = N.mod.get(rest); if (!m) return null; const lohn = m.schutz === "lohn"; const st = satzStand(m);
       const codiert = m.verh.filter((v) => VH.V[v].c === true).length;
       const reg = rest === "plan" ? ["Z-ABD-01", "Z-ABD-02", "Z-ABD-03", "Z-ABD-04", "Z-VO2-01", "Z-VO2-02", "Z-VO2-03"] : rest === "fuel" ? ["Z-KRA-01", "Z-KRA-02"] : rest === "tagesberichte_team" ? ["Z-TEAM-01", "Z-TEAM-02", "Z-TEAM-03", "Z-TEAM-04"] : rest === "lage" || rest === "cockpit" ? ["Z-ROB-14"] : undefined;

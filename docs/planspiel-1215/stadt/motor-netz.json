@@ -2836,7 +2836,7 @@
    "komponente": "src/legacy/App.jsx (Ansicht tagesbericht_stand) + src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx",
    "rollen": "nach den Rechten der App"
   },
-  "mod.konzept73": {
+  "mod.konzept": {
    "datei": "docs/planspiel-1215/ECARTS.md",
    "funktion": "Konzept 73 / Code 72 (zu klären)",
    "schirm": null,
@@ -3836,6 +3836,236 @@
    "schirm": null,
    "route": null,
    "komponente": null
+  },
+  "ter": {
+   "datei": "docs/ZWILLING-1213/KATALOG-1213.json",
+   "funktion": "Domäne terrain (Feld d) · Konzept Kap. 6 Terrain",
+   "schirm": "Mitarbeiter-App › Heute",
+   "route": null,
+   "komponente": "src/modules/zwillingRegler/raccord7/MaZwilling.jsx",
+   "rollen": "Mitarbeiter"
+  },
+  "ter.heute": {
+   "datei": "src/modules/maHeute/maKette.js",
+   "funktion": "maKette · raccord7/MaZwilling.jsx",
+   "schirm": "Mitarbeiter-App › Heute",
+   "route": null,
+   "komponente": "src/modules/maHeute/components/DeinStand.jsx",
+   "rollen": "Mitarbeiter (eigene Akte) · Büro nach Rechten"
+  },
+  "ter.einreichen": {
+   "datei": "src/modules/maTeamB1/wasPassiertJetzt.js",
+   "funktion": "wasPassiertJetzt · VERHALTEN.abwesenheit_ersatz",
+   "schirm": "Mitarbeiter-App › Für dich › Gesendet",
+   "route": null,
+   "komponente": "src/modules/maTeamB1/gesendetGruppen.js",
+   "rollen": "Mitarbeiter (eigene Akte) · Büro nach Rechten"
+  },
+  "ter.nachweise": {
+   "datei": "src/modules/ma-profil/nachweisFolgen.js",
+   "funktion": "nachweisFolgen",
+   "schirm": "Mitarbeiter-App › Profil",
+   "route": null,
+   "komponente": "src/modules/ma-profil/ProfilMaquette.jsx",
+   "rollen": "Mitarbeiter (eigene Akte) · Büro nach Rechten"
+  },
+  "ter.tank": {
+   "datei": "src/modules/maB3/TankPlanVorschlag.jsx",
+   "funktion": "TankPlanVorschlag (naechsteFahrt.js)",
+   "schirm": "Mitarbeiter-App › Tank",
+   "route": null,
+   "komponente": "src/modules/maB3/TankMa.jsx",
+   "rollen": "Mitarbeiter (eigene Akte) · Büro nach Rechten"
+  },
+  "ter.fg": {
+   "datei": "src/modules/fahrgemeinschaft/absageWeiter.js",
+   "funktion": "fgAbsagen → mitfahrtAbsagen → meldeTeilnehmer · VERHALTEN.fahrgemeinschaft_plan",
+   "schirm": "Mitarbeiter-App › Plan · Fahrgemeinschaft",
+   "route": null,
+   "komponente": "src/modules/maDesign2/plan/Plan.jsx",
+   "rollen": "Mitarbeiter (eigene Akte) · Büro nach Rechten"
+  },
+  "ter.aushang": {
+   "datei": "src/modules/zwillingRegler/verhalten/aushangVorSchicht.js",
+   "funktion": "VERHALTEN.aushang_vor_schicht · unterweisung_vor_schicht",
+   "schirm": "Bestätigung › Unbestätigt",
+   "route": "/unbest",
+   "komponente": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx",
+   "rollen": "Mitarbeiter (eigene Akte) · Büro nach Rechten"
+  },
+  "ter.unfall": {
+   "datei": "src/modules/zwillingRegler/verhalten/alarmZwilling.js",
+   "funktion": "VERHALTEN.arbeitsunfall_gf_alarm · projekte/behinderungKandidaten.js",
+   "schirm": "Cockpit der Geschäftsführung",
+   "route": "/gfcockpit",
+   "komponente": "src/modules/koordination/components/GfCockpit.jsx",
+   "rollen": "Mitarbeiter (eigene Akte) · Büro nach Rechten"
+  },
+  "ter.punkte": {
+   "datei": "scripts/planspiel-1215/zahlen.mjs",
+   "funktion": "Übungswelt W11: Kästen A 15 · B 9 · C 9 Personen (gezählt, nie genannt)",
+   "schirm": "Mitarbeiter-App › Heute",
+   "route": null,
+   "komponente": "src/modules/maHeute/components/DeinStand.jsx",
+   "rollen": "Mitarbeiter"
+  },
+  "ter.licht": {
+   "datei": "src/modules/fahrgemeinschaft/repository.js",
+   "funktion": "mitfahrtAbsagen → meldeTeilnehmer",
+   "schirm": "Fahrgemeinschaft",
+   "route": "/fahrgemeinschaft",
+   "komponente": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx",
+   "rollen": "Fahrgemeinschaft"
+  },
+  "lex.bruecke": {
+   "datei": "src/modules/kraftstoff/geldAutopilot1214.js",
+   "funktion": "lexoffice_nie_automatisch (migr. 20261214160200) · LexofficeStatus.jsx",
+   "schirm": "Kraftstoff › Lexoffice",
+   "route": "/fuel",
+   "komponente": "src/modules/kraftstoff/components/LexofficeStatus.jsx",
+   "rollen": "Kraftstoff"
+  },
+  "ev.simulator": {
+   "datei": "src/modules/zwillingRegler/leitstand/simulator.js",
+   "funktion": "Anschluss 4: ein Simulator für alles — noch nicht programmiert",
+   "schirm": null,
+   "route": null,
+   "komponente": null
+  },
+  "schritt.weg": {
+   "datei": "docs/planspiel-1215/stadt.json",
+   "funktion": "konzept.schritte (Weg der Umsetzung, Kap. 17)",
+   "schirm": null,
+   "route": null,
+   "komponente": null
+  },
+  "basis.1": {
+   "datei": "src/lib/zwilling/katalogModelle-1204.gen.json",
+   "funktion": "Basis (Konzept Kap. 17 · „Ce qui existe déjà“)",
+   "schirm": null,
+   "route": null,
+   "komponente": null
+  },
+  "basis.2": {
+   "datei": "docs/planspiel-1215/inventar/6-assistenten.md",
+   "funktion": "Basis (Konzept Kap. 17 · „Ce qui existe déjà“)",
+   "schirm": null,
+   "route": null,
+   "komponente": null
+  },
+  "basis.3": {
+   "datei": "src/modules/tagesbericht/netzMessung.js",
+   "funktion": "Basis (Konzept Kap. 17 · „Ce qui existe déjà“)",
+   "schirm": null,
+   "route": null,
+   "komponente": null
+  },
+  "basis.4": {
+   "datei": "src/modules/tagesbericht/rejeuReglage.js",
+   "funktion": "Basis (Konzept Kap. 17 · „Ce qui existe déjà“)",
+   "schirm": null,
+   "route": null,
+   "komponente": null
+  },
+  "basis.5": {
+   "datei": "src/lib/ketten/repository.js",
+   "funktion": "Basis (Konzept Kap. 17 · „Ce qui existe déjà“)",
+   "schirm": null,
+   "route": null,
+   "komponente": null
+  },
+  "basis.6": {
+   "datei": "src/lib/zwilling/drahtLnOffenbach1208.js",
+   "funktion": "Basis (Konzept Kap. 17 · „Ce qui existe déjà“)",
+   "schirm": null,
+   "route": null,
+   "komponente": null
+  },
+  "grenze.1": {
+   "datei": "docs/planspiel-1215/stadt/kapitel-C.md",
+   "funktion": "Grenze des Konzepts (Kap. 17) — noch nicht programmiert",
+   "schirm": null,
+   "route": null,
+   "komponente": null
+  },
+  "grenze.2": {
+   "datei": "docs/planspiel-1215/stadt/kapitel-C.md",
+   "funktion": "Grenze des Konzepts (Kap. 17) — noch nicht programmiert",
+   "schirm": null,
+   "route": null,
+   "komponente": null
+  },
+  "grenze.3": {
+   "datei": "docs/planspiel-1215/stadt/kapitel-C.md",
+   "funktion": "Grenze des Konzepts (Kap. 17) — noch nicht programmiert",
+   "schirm": null,
+   "route": null,
+   "komponente": null
+  },
+  "grenze.4": {
+   "datei": "docs/planspiel-1215/stadt/kapitel-C.md",
+   "funktion": "Grenze des Konzepts (Kap. 17) — noch nicht programmiert",
+   "schirm": null,
+   "route": null,
+   "komponente": null
+  },
+  "grenze.5": {
+   "datei": "docs/planspiel-1215/stadt/kapitel-C.md",
+   "funktion": "Grenze des Konzepts (Kap. 17) — noch nicht programmiert",
+   "schirm": null,
+   "route": null,
+   "komponente": null
+  },
+  "netz.motor": {
+   "datei": "supabase/functions/netz-vorschlaege/index.ts",
+   "funktion": "netz_motor_ticken (pg_cron 15 Min.) · netz_motor_ausfuehren",
+   "schirm": "Digitaler Zwilling › Netz-Cockpit",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/NetzCockpit.jsx",
+   "rollen": "Leitung",
+   "register": [
+    "Z-ABL-01",
+    "Z-ABL-02",
+    "Z-ABL-03",
+    "Z-ABL-04",
+    "Z-ABL-05",
+    "Z-ABL-06",
+    "Z-ABL-07",
+    "Z-ABL-08",
+    "Z-ABL-09"
+   ]
+  },
+  "netz.pult": {
+   "datei": "src/lib/zwilling/verdrahtungKern.js",
+   "funktion": "stufeVon · SCHUTZ · netzSteuerung",
+   "schirm": "Digitaler Zwilling › Einstellungen des Netzes",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/NetzSteuerung.jsx",
+   "rollen": "Leitung"
+  },
+  "netz.rechnen": {
+   "datei": "src/lib/zwilling/ablaufNetz.js",
+   "funktion": "netzPruefen · verdrahten · simuliereSignal · ausfallWirkung · netzStand",
+   "schirm": "Digitaler Zwilling › Netz-Cockpit",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/NetzCockpit.jsx",
+   "rollen": "Leitung"
+  },
+  "netz.lernen": {
+   "datei": "src/modules/tagesbericht/zwillingLernen.js",
+   "funktion": "Das Netz lernt (Median ≥ 5 Fälle) → Entwurf",
+   "schirm": "Digitaler Zwilling › Netz-Steuerung",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/NetzSteuerung.jsx",
+   "rollen": "Leitung"
+  },
+  "netz.schirme": {
+   "datei": "src/modules/tagesbericht/components/NetzCockpit.jsx",
+   "funktion": "17 Schirme des Netzes",
+   "schirm": "Digitaler Zwilling › Netz-Cockpit",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/NetzCockpit.jsx",
+   "rollen": "Leitung"
   }
  }
 }

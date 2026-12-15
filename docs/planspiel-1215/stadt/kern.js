@@ -4,6 +4,8 @@
 //  Stunde, Bedingungen, Baustellen, Handlungsketten, profils), netz (Josan-Netz, Bereiche/modules, phases, Schalter).
 //  Contrat : docs/planspiel-1215/stadt/AGENTEN.md. Aucune donnée métier calculée ici : les couches lisent l'adaptateur.
 //  Repère : x = est (0..100), z = sud/vers le spectateur (0..64), y = hauteur. 1 unité ≈ 1 case de la ville.
+//  Agent E (avenant V9) : thème jour/soir (seul le décor change), Ebenen (filtre par id), clic en deux temps (innen),
+//  menu clic droit / appui long, chemin « Warum? » (effet « rueck »), ville fantôme « Und wenn? » (geist), Blick (caméra).
 // ============================================================
 window.ZS = (() => {
   const T = () => window.THREE;
@@ -33,7 +35,8 @@ window.ZS = (() => {
   const tick = (fn) => TICKS.push(fn);
 
   // ---------- scène ----------
-  let scene, camera, renderer, labels, controls, root, raycaster, maus, host, uhr = 0, zielKamera = null, onPick = null, lodStufe = 1;
+  let scene, camera, renderer, labels, controls, root, raycaster, maus, host, uhr = 0, zielKamera = null, onPick = null, onMenu = null, lodStufe = 1, CTX = null, innenGruppe = null, geistGruppe = null, licht = null, tagModus = false;
+  const DEKOR = [];              // matériaux du décor (sol, ballast) : { m, nacht: Color } — seul le décor change entre jour et soir
   const MATS = [];
 
   function mat(c, o = {}) {
@@ -77,7 +80,8 @@ window.ZS = (() => {
     }
     g.position.set(x, 0, z); return g;
   }
-  const boden = (x, z, w, d, c = "#18202A", o = {}) => { const m = new (T().Mesh)(new (T().BoxGeometry)(w, 0.12, d), mat(c, { rau: 0.95, deckkraft: o.deckkraft })); m.position.set(x + w / 2, -0.06, z + d / 2); m.receiveShadow = true; return m; };
+  const dekor = (m) => { DEKOR.push({ m, nacht: m.color.clone() }); if (tagModus) dekorFaerben(m, true); return m; };
+  const boden = (x, z, w, d, c = "#18202A", o = {}) => { const m = new (T().Mesh)(new (T().BoxGeometry)(w, 0.12, d), dekor(mat(c, { rau: 0.95, deckkraft: o.deckkraft }))); m.position.set(x + w / 2, -0.06, z + d / 2); m.receiveShadow = true; return m; };
   // courbe polyligne robuste (getPoint / getPointAt toujours définis) : liste de Vector3
   function polylinie(punkte) {
     const C = new (T().Curve)(); const L = [0]; for (let i = 1; i < punkte.length; i += 1) L.push(L[i - 1] + punkte[i].distanceTo(punkte[i - 1]));
@@ -85,6 +89,7 @@ window.ZS = (() => {
     C.getPoint = (t, ziel = new (T().Vector3)()) => { const d = Math.max(0, Math.min(1, t)) * ges; let i = 1; while (i < L.length - 1 && L[i] < d) i += 1; const a = punkte[i - 1], b = punkte[i] || a, seg = (L[i] - L[i - 1]) || 1; return ziel.copy(a).lerp(b, (d - L[i - 1]) / seg); };
     C.getPointAt = C.getPoint; C.getLength = () => ges; return C;
   }
+  let SCHOTTER = null; // un seul matériau de ballast (décor), partagé
   // voie : ballast + 2 rails lumineux le long d'une polyligne [[x,z],…] ; o.farbe, o.leucht, o.gestrichelt, o.grau
   function gleis(pts, o = {}) {
     const g = new (T().Group)(); const V = (p) => new (T().Vector3)(p[0], 0.05, p[1]);
@@ -92,7 +97,7 @@ window.ZS = (() => {
     const c = o.grau ? FARBE["z-nm"] : farbe(o.farbe || "#9AA4B2");
     for (let i = 1; i < pts.length; i += 1) {
       const a = V(pts[i - 1]), b = V(pts[i]), len = a.distanceTo(b), mid = a.clone().add(b).multiplyScalar(0.5), ang = Math.atan2(b.x - a.x, b.z - a.z);
-      const schotter = new (T().Mesh)(new (T().BoxGeometry)(o.breit ?? 0.9, 0.08, len + 0.3), mat("#2E3742", { rau: 1 })); schotter.position.copy(mid); schotter.rotation.y = ang; g.add(schotter);
+      const schotter = new (T().Mesh)(new (T().BoxGeometry)(o.breit ?? 0.9, 0.08, len + 0.3), SCHOTTER || (SCHOTTER = dekor(mat("#2E3742", { rau: 1 })))); schotter.position.copy(mid); schotter.rotation.y = ang; g.add(schotter);
     }
     [-0.22, 0.22].forEach((off) => {
       const p = []; const n = pts.length;
@@ -172,7 +177,7 @@ window.ZS = (() => {
 
   // ---------- montage ----------
   function aufbauen(el, ctx) {
-    host = el; const W = el.clientWidth, H = el.clientHeight;
+    host = el; CTX = ctx; const W = el.clientWidth, H = el.clientHeight;
     farben();
     scene = new (T().Scene)(); scene.background = new (T().Color)("#0C1118"); scene.fog = new (T().Fog)("#0C1118", 90, 190);
     camera = new (T().PerspectiveCamera)(38, W / H, 0.5, 600);
@@ -181,17 +186,22 @@ window.ZS = (() => {
     labels = new (T().CSS2DRenderer)(); labels.setSize(W, H); labels.domElement.className = "zs-labels"; el.appendChild(labels.domElement);
     controls = new (T().OrbitControls)(camera, labels.domElement); controls.enableDamping = true; controls.maxPolarAngle = Math.PI * 0.46; controls.minDistance = 6; controls.maxDistance = 170; controls.target.set(50, 0, 30);
     camera.position.set(50, 78, 112);
-    scene.add(new (T().HemisphereLight)("#BFD4FF", "#1A140C", 0.55));
-    const sonne = new (T().DirectionalLight)("#FFE9C4", 0.85); sonne.position.set(30, 80, 40); sonne.castShadow = true; sonne.shadow.mapSize.set(2048, 2048); Object.assign(sonne.shadow.camera, { left: -80, right: 80, top: 80, bottom: -80 }); sonne.target.position.set(50, 0, 30); scene.add(sonne, sonne.target);
+    const himmel = new (T().HemisphereLight)("#BFD4FF", "#1A140C", 0.55); scene.add(himmel);
+    const sonne = new (T().DirectionalLight)("#FFE9C4", 0.85); licht = { himmel, sonne }; sonne.position.set(30, 80, 40); sonne.castShadow = true; sonne.shadow.mapSize.set(2048, 2048); Object.assign(sonne.shadow.camera, { left: -80, right: 80, top: 80, bottom: -80 }); sonne.target.position.set(50, 0, 30); scene.add(sonne, sonne.target);
     root = new (T().Group)(); scene.add(root);
     root.add(boden(-8, -8, 116, 82, "#121820"));
+    innenGruppe = new (T().Group)(); innenGruppe.name = "innen"; scene.add(innenGruppe);
+    geistGruppe = new (T().Group)(); geistGruppe.name = "geist"; scene.add(geistGruppe);
+    thema(tagModus);
     raycaster = new (T().Raycaster)(); maus = new (T().Vector2)();
     if (!PLATZ.size) for (const s of SCHICHTEN) if (s.plaetze) s.plaetze(ctx);
     for (const s of SCHICHTEN) { const g = new (T().Group)(); g.name = s.name; try { s.bauen({ ...ctx, gruppe: g }); } catch (e) { console.error("Schicht", s.name, e); } root.add(g); }
     verschmelzen();
     labels.domElement.addEventListener("click", klick);
-    labels.domElement.addEventListener("pointermove", hover);
-    labels.domElement.addEventListener("pointerdown", hover);
+    labels.domElement.addEventListener("pointermove", (ev) => { hover(ev); druckBewegt(ev); });
+    labels.domElement.addEventListener("pointerdown", (ev) => { hover(ev); druckStart(ev); });
+    ["pointerup", "pointercancel"].forEach((t) => labels.domElement.addEventListener(t, druckEnde));
+    labels.domElement.addEventListener("contextmenu", (ev) => { ev.preventDefault(); const ud = ziel(ev); if (onMenu) onMenu(ud && !ud.lohn ? ud.k : null, ev.clientX, ev.clientY); });
     labels.domElement.addEventListener("pointerleave", () => { if (onHover) onHover(null); });
     window.addEventListener("resize", groesse);
     let last = performance.now();
@@ -260,18 +270,37 @@ window.ZS = (() => {
   function lod() {
     const d = camera.position.distanceTo(controls.target); lodStufe = d > 95 ? 1 : d > 60 ? 2 : d > 34 ? 3 : d > 18 ? 4 : 5;
     const nah = Math.max(0.42, Math.min(1.7, 70 / d));
-    scene.traverse((o) => { if (o.isCSS2DObject) { const r = RANG[o.userData.lod || 2] || 1; o.element.style.setProperty("--s", (r * (r >= 1.5 ? Math.max(0.8, nah) : nah)).toFixed(3)); } });
+    scene.traverse((o) => { if (o.isCSS2DObject) { const r = RANG[o.userData.lod || 2] || 1; o.element.style.setProperty("--s", (r * (r >= 1.5 ? Math.max(0.8, nah) : nah)).toFixed(3));
+      const weg = !sichtbar(o) || (!!o.userData.labelK && ebeneAus(o.userData.labelK)); if (weg !== !!o.userData.weg) { o.userData.weg = weg; o.element.classList.toggle("eb-aus", weg); } } });
   }
   function treffer(ev) {
     const r = renderer.domElement.getBoundingClientRect(); maus.x = ((ev.clientX - r.left) / r.width) * 2 - 1; maus.y = -((ev.clientY - r.top) / r.height) * 2 + 1;
     raycaster.setFromCamera(maus, camera); raycaster.params.Line = { threshold: 0.3 };
-    const hits = raycaster.intersectObjects(root.children, true).filter((h) => h.object.userData.k && h.object.visible);
+    const hits = raycaster.intersectObjects([...root.children, innenGruppe], true).filter((h) => h.object.userData.k && sichtbar(h.object));
     return hits.length ? hits[0].object.userData : null;
   }
-  function klick(ev) { const lab = ev.target.closest && ev.target.closest(".zs-lab[data-k]"); const ud = lab ? { k: lab.dataset.k } : treffer(ev); if (onPick) onPick(ud && !ud.lohn ? ud.k : null, ud && ud.lohn); }
+  // visible = l'objet ET tous ses parents (le Raycaster r128 ne regarde pas la visibilité)
+  const sichtbar = (o) => { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true; };
+  const ziel = (ev) => { const lab = ev.target.closest && ev.target.closest(".zs-lab[data-k]"); return lab ? { k: lab.dataset.k, lohn: lab.classList.contains("lohn") } : treffer(ev); };
+  // geste : un glissé (rotation) n'est pas un clic ; un appui long au doigt (≈ 500 ms, sans bouger, un seul doigt) ouvre le menu
+  let druck = null, finger = 0, klickWeg = false;
+  function druckStart(ev) {
+    if (ev.pointerType === "touch") finger += 1;
+    clearTimeout(druck && druck.t); druck = { x: ev.clientX, y: ev.clientY, weit: false, t: null };
+    if (ev.pointerType === "touch" && finger === 1) druck.t = setTimeout(() => { if (!druck || druck.weit || finger !== 1) return; const ud = ziel(ev); klickWeg = true; if (onMenu) onMenu(ud && !ud.lohn ? ud.k : null, druck.x, druck.y); }, 500);
+    else if (druck) clearTimeout(druck.t);
+  }
+  function druckBewegt(ev) { if (druck && Math.hypot(ev.clientX - druck.x, ev.clientY - druck.y) > 8) { druck.weit = true; clearTimeout(druck.t); } }
+  function druckEnde(ev) { if (ev.pointerType === "touch") finger = Math.max(0, finger - 1); if (druck) clearTimeout(druck.t); }
+  function klick(ev) {
+    if (klickWeg) { klickWeg = false; return; }
+    if (druck && druck.weit) return;
+    const ud = ziel(ev); if (onPick) onPick(ud && !ud.lohn ? ud.k : null, !!(ud && ud.lohn), ev);
+  }
   let onHover = null;
   function hover(ev) {
-    const lab = ev.target.closest && ev.target.closest(".zs-lab[data-k]"); const ud = lab ? { k: lab.dataset.k, lohn: lab.classList.contains("lohn") } : treffer(ev);
+    if (ev.buttons && ev.pointerType !== "touch") return;
+    const ud = ziel(ev);
     labels.domElement.style.cursor = ud ? (ud.lohn ? "not-allowed" : "pointer") : "grab";
     if (onHover) onHover(ud ? ud.k : null, ev.clientX, ev.clientY, !!(ud && ud.lohn));
   }
@@ -293,12 +322,28 @@ window.ZS = (() => {
       o.userData.origMat = o.material; const c = o.material.clone(); c.transparent = true; c.opacity = Math.min(o.material.opacity, 0.09); o.material = c;
     });
   }
-  // caméra : cran 1..5 vers un point (Vector3) ou la ville entière
-  const ABSTAND = { 1: 128, 2: 78, 3: 46, 4: 26, 5: 14 };
-  function zoom(stufe, punkt) {
+  // caméra : les 4 vitesses (ch. 12) = 4 crans : 1 Unternehmen · Monat (toute la ville), 2 Projekt · Woche (une ligne),
+  // 3 Profil · Tag (un bâtiment), 4 Schicht · Stunde (un convoi). `abstand` force une distance (premier clic : ≈ 20).
+  const ABSTAND = { 1: 128, 2: 66, 3: 34, 4: 15 };
+  function zoom(stufe, punkt, abstand) {
+    if (!camera) return;
     const ziel = punkt ? punkt.clone() : new (T().Vector3)(50, 0, 30); ziel.y = 0;
     const dir = camera.position.clone().sub(controls.target).normalize(); if (dir.y < 0.35) { dir.y = 0.6; dir.normalize(); }
-    zielKamera = { pos: ziel.clone().add(dir.multiplyScalar(ABSTAND[stufe] || 78)), ziel };
+    zielKamera = { pos: ziel.clone().add(dir.multiplyScalar(abstand || ABSTAND[stufe] || 66)), ziel };
+  }
+  const vec = (v) => (!v ? null : v.isVector3 ? v.clone() : Array.isArray(v) ? new (T().Vector3)(v[0], v[1], v[2]) : new (T().Vector3)(v.x, v.y, v.z));
+  // vol de caméra vers pos (où est l'œil) / ziel (ce qu'il regarde) ; Vector3, [x,y,z] ou {x,y,z}
+  function fliegen(pos, zielP) { if (!camera || !pos || !zielP) return; zielKamera = { pos: vec(pos), ziel: vec(zielP) }; if (ruhig()) { camera.position.copy(zielKamera.pos); controls.target.copy(zielKamera.ziel); zielKamera = null; } }
+  const kameraJetzt = () => (camera ? { pos: camera.position.clone(), ziel: controls.target.clone() } : null);
+  // Blick (ch. 15) : une couche peut proposer { ids, kamera: { pos, ziel }, profil } via schicht.blick(name, ctx) ; sinon ces positions
+  const BLICK = {
+    leitstand: () => ({ kamera: { pos: [52, 42, 60], ziel: [52, 0, 21] }, profil: "Geschäftsführung" }),
+    mein: () => { const p = wo("prof.einsatzleiter") || new (T().Vector3)(30, 0, 36); return { kamera: { pos: [p.x + 4, 15, p.z + 17], ziel: [p.x, 1, p.z] }, profil: "Einsatzleitung", fokusId: "prof.einsatzleiter" }; },
+    regler: () => { const p = wo("zw.tuerme") || new (T().Vector3)(50, 0, 7); return { kamera: { pos: [p.x, 24, p.z + 30], ziel: [p.x, 4, p.z] }, profil: "Geschäftsführung" }; },
+  };
+  function blick(name) {
+    for (const s of SCHICHTEN) if (s.blick) { try { const r = s.blick(name, CTX); if (r) return r; } catch (e) { console.error("blick", s.name, e); } }
+    return BLICK[name] ? BLICK[name]() : null;
   }
   // effets de scénario (grammaire) posés temporairement
   let effektGruppe = null;
@@ -313,18 +358,68 @@ window.ZS = (() => {
       else if (e.art === "signal" && a) { const top = P("zw.tuerme", 12) || new (T().Vector3)(50, 12, 8); effektGruppe.add(lichter(new (T().LineCurve3)(a, top), { farbe: "z-blau", anzahl: 5, tempo: 0.4, hebung: 0 })); }
       else if (e.art === "hand" && b) effektGruppe.add(hand(b.x, b.y + 0.5, b.z, { gestrichelt: !!e.gestrichelt }));
       else if (e.art === "stunden" && a && b) effektGruppe.add(lichter(new (T().LineCurve3)(a, b), { anzahl: 6, tempo: 0.3 }));
+      else if (e.art === "rueck" && a && b) { effektGruppe.add(bogen(a, b, { farbe: "z-blau", hoehe: 2.5, deckkraft: 0.9 })); effektGruppe.add(lichter(new (T().QuadraticBezierCurve3)(a, a.clone().lerp(b, 0.5).setY(Math.max(a.y, b.y) + 2.5), b), { farbe: "z-blau", anzahl: 4, tempo: 0.5, hebung: 0 })); }
     });
   }
 
   // bascule Netz / Abhängigkeiten : les objets portent userData.ebene = "netz" | "abh" (rien = toujours visible)
-  function ansicht(modus) { if (!root) return; root.traverse((o) => { const e = o.userData && o.userData.ebene; if (e === "abh") o.visible = modus === "abh"; }); }
+  function ansicht(modus) { if (!root) return; root.traverse((o) => { const e = o.userData && o.userData.ebene; if (e === "abh") { if (o.userData.ebAus) o.userData.ebVis = modus === "abh"; else o.visible = modus === "abh"; } }); }
   const ebene = (obj, e) => { obj.userData.ebene = e; obj.traverse((c) => { c.userData.ebene = e; }); return obj; };
   const kamera = () => ({ camera, controls });
+
+  // ---------- Ebenen (§C) : filtre(k) → false = l'objet porteur de k est masqué, ses étiquettes aussi ; sans k = toujours visible ----------
+  let ebFilter = null; const ebCache = new Map();
+  const ebeneAus = (k) => { if (!ebFilter || !k) return false; if (!ebCache.has(k)) ebCache.set(k, !ebFilter(k)); return ebCache.get(k); };
+  function ebenen(fn) {
+    ebFilter = fn || null; ebCache.clear(); if (!root) return;
+    root.traverse((o) => {
+      const k = o.userData.k; if (!k || o.isCSS2DObject || (o.parent && o.parent.userData.k === k)) return;
+      const aus = ebeneAus(k);
+      if (aus && !o.userData.ebAus) { o.userData.ebAus = true; o.userData.ebVis = o.visible; o.visible = false; }
+      else if (!aus && o.userData.ebAus) { o.userData.ebAus = false; o.visible = o.userData.ebVis; }
+    });
+  }
+
+  // ---------- thème (§A) : jour = fond crème, sol clair ; soir = la ville sombre. Les éléments gardent leurs couleurs. ----------
+  const CREME = "#F4EFE6";
+  function dekorFaerben(m, tag) { const d = DEKOR.find((x) => x.m === m); if (!d) return; m.color.copy(tag ? d.nacht.clone().lerp(new (T().Color)(CREME), 0.8) : d.nacht); }
+  function thema(tag) {
+    tagModus = !!tag; if (!scene) return;
+    const bg = new (T().Color)(tag ? CREME : "#0C1118"); scene.background = bg; scene.fog.color = bg.clone();
+    DEKOR.forEach((d) => dekorFaerben(d.m, tagModus));
+    if (licht) { licht.himmel.color.set(tag ? "#FFFFFF" : "#BFD4FF"); licht.himmel.groundColor.set(tag ? "#C9BBA0" : "#1A140C"); licht.himmel.intensity = tag ? 0.85 : 0.55; licht.sonne.intensity = tag ? 0.75 : 0.85; }
+  }
+
+  // ---------- premier clic (§F) : la « vie intérieure » d'un élément, construite par sa couche dans un groupe vidé au retour ----------
+  function leeren(g) { if (!g) return; while (g.children.length) { const c = g.children[0]; g.remove(c); c.traverse((x) => { if (x.isCSS2DObject && x.element.parentNode) x.element.parentNode.removeChild(x.element); }); } }
+  function innen(id) {
+    leeren(innenGruppe); if (!id || !innenGruppe) return false;
+    let gebaut = false;
+    for (const s of SCHICHTEN) if (s.innen) { try { const vor = innenGruppe.children.length; s.innen(id, innenGruppe, CTX); if (innenGruppe.children.length > vor) gebaut = true; } catch (e) { console.error("innen", s.name, e); } }
+    const p = wo(id);
+    if (p) { const r = ring(p.x, p.z, 2.2, "gold"); r.position.y = 0.09; innenGruppe.add(r); }   // l'anneau doré : « ouvert »
+    innenGruppe.traverse((x) => { x.userData.immer = true; });
+    return gebaut;
+  }
+  // « Und wenn? » : copie fantôme transparente des objets touchés, posée un peu au-dessus de la vraie ville
+  function geist(ids) {
+    leeren(geistGruppe); if (!ids || !ids.length || !root) return 0;
+    const an = new Set(ids); const m = new (T().MeshBasicMaterial)({ color: FARBE["zw-gold"] || 0xE9C979, transparent: true, opacity: 0.22, depthWrite: false });
+    const kante = linienMat(FARBE["zw-gold"], { gestrichelt: true, deckkraft: 0.7 }); let n = 0;
+    root.updateMatrixWorld(true);
+    root.traverse((o) => {
+      if (n > 600 || !o.isMesh || !o.userData.k || !an.has(o.userData.k) || !sichtbar(o)) return;
+      const g = new (T().Mesh)(o.geometry, m); g.matrixAutoUpdate = false; g.matrix.copy(o.matrixWorld); g.matrix.premultiply(new (T().Matrix4)().makeTranslation(0, 1.2, 0)); geistGruppe.add(g); n += 1;
+      if (n < 120 && o.geometry.attributes.position.count < 400) { const l = new (T().LineSegments)(new (T().EdgesGeometry)(o.geometry, 30), kante); l.computeLineDistances(); l.matrixAutoUpdate = false; l.matrix.copy(g.matrix); geistGruppe.add(l); }
+    });
+    return n;
+  }
 
   // positions seulement (pour le plan 2D de secours, sans WebGL)
   function plaetzeSammeln(ctx) { if (PLATZ.size) return; for (const s of SCHICHTEN) if (s.plaetze) { try { s.plaetze(ctx); } catch (e) { console.error(s.name, e); } } }
   const plaetzeFertig = { an: false };
   return { STAT, plaetzeSammeln, polylinie, ansicht, ebene, kamera, esc, ruhig, farbe, FARBE, schicht, platz, wo, szenario, tick, SCHICHTEN, SZENARIEN, OBJ, PLATZ,
     mat, linienMat, kennung, haus, boden, gleis, ring, bogen, lichter, zug, label, kugel, mast, baum, kran, blitz, karte, hand,
-    aufbauen, fokus, fokusAus, zoom, effekte, pick: (fn) => { onPick = fn; }, hover: (fn) => { onHover = fn; }, fps: (fn) => { onFps = fn; }, gedrosselt: () => gedrosselt, webgl: () => { try { const c = document.createElement("canvas"); return !!(window.WebGLRenderingContext && (c.getContext("webgl") || c.getContext("experimental-webgl"))); } catch { return false; } }, stufe: () => lodStufe, V: (x, y, z) => new (T().Vector3)(x, y, z) };
+    aufbauen, fokus, fokusAus, zoom, effekte, pick: (fn) => { onPick = fn; }, menu: (fn) => { onMenu = fn; },
+    ebenen, ebeneAus, thema, innen, geist, fliegen, kameraJetzt, blick, BLICK, gebaut: () => !!root, hover: (fn) => { onHover = fn; }, fps: (fn) => { onFps = fn; }, gedrosselt: () => gedrosselt, webgl: () => { try { const c = document.createElement("canvas"); return !!(window.WebGLRenderingContext && (c.getContext("webgl") || c.getContext("experimental-webgl"))); } catch { return false; } }, stufe: () => lodStufe, V: (x, y, z) => new (T().Vector3)(x, y, z) };
 })();

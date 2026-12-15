@@ -393,6 +393,487 @@
    "route": "/zwilling_regler",
    "komponente": "src/modules/tutorial/TutorialHost.jsx → etape7/ReglerSeite.jsx",
    "rollen": "jedes Büro-Profil"
+  },
+  "zeit.achse": {
+   "datei": "src/modules/zwillingRegler/q5t7/tempo.js",
+   "funktion": "monatsTempo · sollKaskade · monatsLernen (Schlüssel zwilling:q5_t7_1213)",
+   "schirm": "Lage › Leitstand › Monat · Soll-Kaskade · Monatsschleife",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx",
+   "rollen": "Geschäftsführung, Administrator"
+  },
+  "zeit.soll.1": {
+   "datei": "src/modules/zwillingRegler/q5t7/tempo.js",
+   "funktion": "sollKaskade (Soll fällt Monat → Woche → Tag → Stunde)",
+   "schirm": "Lage › Leitstand › Monat · Soll-Kaskade · Monatsschleife",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx",
+   "rollen": "Geschäftsführung, Administrator"
+  },
+  "zeit.soll.2": {
+   "datei": "src/modules/zwillingRegler/q5t7/tempo.js",
+   "funktion": "sollKaskade (Soll fällt Monat → Woche → Tag → Stunde)",
+   "schirm": "Lage › Leitstand › Monat · Soll-Kaskade · Monatsschleife",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx",
+   "rollen": "Geschäftsführung, Administrator"
+  },
+  "zeit.soll.3": {
+   "datei": "src/modules/zwillingRegler/q5t7/tempo.js",
+   "funktion": "sollKaskade (Soll fällt Monat → Woche → Tag → Stunde)",
+   "schirm": "Lage › Leitstand › Monat · Soll-Kaskade · Monatsschleife",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx",
+   "rollen": "Geschäftsführung, Administrator"
+  },
+  "zeit.lernband": {
+   "datei": "src/modules/zwillingRegler/leitstand/lernen.js",
+   "funktion": "lernenMonat · q5t7/tempo.js#monatsLernen",
+   "schirm": "Lage › Leitstand › Monatsschleife",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx",
+   "rollen": "Geschäftsführung"
+  },
+  "zeit.zoom.unternehmen": {
+   "datei": "src/modules/zwillingRegler/stundenKette.js",
+   "funktion": "ketteSumme (Gesamt-Soll der Kette)",
+   "schirm": "Lage › Leitstand",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "Geschäftsführung, Administrator"
+  },
+  "zeit.zoom.projekt": {
+   "datei": "src/modules/zwillingRegler/leitstand/kette.js",
+   "funktion": "verlusteJeGlied (Kette je Baustelle) · projekte/sollLvGruppen1212.js#LV_GRUPPEN",
+   "schirm": "Wochenplan › ⟳ Zwilling je Baustelle",
+   "route": "/plan",
+   "komponente": "src/legacy/App.jsx (Wochenplan)",
+   "rollen": "Einsatzleitung, Leitung"
+  },
+  "zeit.zoom.profil": {
+   "datei": "src/modules/zwillingRegler/etape4/profilRegelkreis.js",
+   "funktion": "PROFIL_REGELKREISE (Mein Regelkreis)",
+   "schirm": "Lage › Mein Regelkreis",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/etape4/ProfilRegelkreis.jsx",
+   "rollen": "jedes Profil"
+  },
+  "zeit.zoom.schicht": {
+   "datei": "src/modules/zwillingRegler/verhalten/ersatzNachWirkung.js",
+   "funktion": "ersatzNachWirkung · ersatzFuerAusfall",
+   "schirm": "Lage › Leitstand › Ersatz nach Wirkung",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/q6/ErsatzOptionen.jsx",
+   "rollen": "Einsatzleitung, Geschäftsführung"
+  },
+  "zeit.quer": {
+   "datei": "src/modules/zwillingRegler/leitstand/lernen.js",
+   "funktion": "querwirkung · querwirkungStunden (nur Raten ; Querwirkung einer Einstellung: noch nicht programmiert)",
+   "schirm": null,
+   "route": null,
+   "komponente": null,
+   "rollen": null
+  },
+  "matrix": {
+   "datei": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+   "funktion": "Uebersicht · eineSeite/EineSeite.jsx · vertretungVorschlag.js#VERTRETUNG_VORSCHLAG",
+   "schirm": "Zwilling-Steuerung › Übersicht",
+   "route": "/zwilling_regler",
+   "komponente": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx#Uebersicht",
+   "rollen": "Geschäftsführung, Administrator"
+  },
+  "matrix.chefin": {
+   "datei": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+   "funktion": "Uebersicht · eineSeite/EineSeite.jsx · vertretungVorschlag.js#VERTRETUNG_VORSCHLAG",
+   "schirm": "Zwilling-Steuerung › Übersicht",
+   "route": "/zwilling_regler",
+   "komponente": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx#Uebersicht",
+   "rollen": "Geschäftsführung, Administrator"
+  },
+  "matrix.teamleiter": {
+   "datei": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+   "funktion": "Uebersicht · eineSeite/EineSeite.jsx · vertretungVorschlag.js#VERTRETUNG_VORSCHLAG",
+   "schirm": "Zwilling-Steuerung › Übersicht",
+   "route": "/zwilling_regler",
+   "komponente": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx#Uebersicht",
+   "rollen": "Geschäftsführung, Administrator"
+  },
+  "matrix.master": {
+   "datei": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+   "funktion": "Uebersicht · eineSeite/EineSeite.jsx · vertretungVorschlag.js#VERTRETUNG_VORSCHLAG",
+   "schirm": "Zwilling-Steuerung › Übersicht",
+   "route": "/zwilling_regler",
+   "komponente": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx#Uebersicht",
+   "rollen": "Geschäftsführung, Administrator"
+  },
+  "matrix.einsatzleiter": {
+   "datei": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+   "funktion": "Uebersicht · eineSeite/EineSeite.jsx · vertretungVorschlag.js#VERTRETUNG_VORSCHLAG",
+   "schirm": "Zwilling-Steuerung › Übersicht",
+   "route": "/zwilling_regler",
+   "komponente": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx#Uebersicht",
+   "rollen": "Geschäftsführung, Administrator"
+  },
+  "matrix.lohn": {
+   "datei": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+   "funktion": "Uebersicht · eineSeite/EineSeite.jsx · vertretungVorschlag.js#VERTRETUNG_VORSCHLAG",
+   "schirm": null,
+   "route": null,
+   "komponente": null,
+   "rollen": "Geschäftsführung, Administrator",
+   "lohn": true
+  },
+  "matrix.verwaltung": {
+   "datei": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+   "funktion": "Uebersicht · eineSeite/EineSeite.jsx · vertretungVorschlag.js#VERTRETUNG_VORSCHLAG",
+   "schirm": "Zwilling-Steuerung › Übersicht",
+   "route": "/zwilling_regler",
+   "komponente": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx#Uebersicht",
+   "rollen": "Geschäftsführung, Administrator"
+  },
+  "matrix.lnb": {
+   "datei": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+   "funktion": "Uebersicht · eineSeite/EineSeite.jsx · vertretungVorschlag.js#VERTRETUNG_VORSCHLAG",
+   "schirm": "Zwilling-Steuerung › Übersicht",
+   "route": "/zwilling_regler",
+   "komponente": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx#Uebersicht",
+   "rollen": "Geschäftsführung, Administrator"
+  },
+  "matrix.projektmanager": {
+   "datei": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+   "funktion": "Uebersicht · eineSeite/EineSeite.jsx · vertretungVorschlag.js#VERTRETUNG_VORSCHLAG",
+   "schirm": "Zwilling-Steuerung › Übersicht",
+   "route": "/zwilling_regler",
+   "komponente": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx#Uebersicht",
+   "rollen": "Geschäftsführung, Administrator"
+  },
+  "matrix.kraftstoff": {
+   "datei": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+   "funktion": "Uebersicht · eineSeite/EineSeite.jsx · vertretungVorschlag.js#VERTRETUNG_VORSCHLAG",
+   "schirm": "Zwilling-Steuerung › Übersicht",
+   "route": "/zwilling_regler",
+   "komponente": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx#Uebersicht",
+   "rollen": "Geschäftsführung, Administrator"
+  },
+  "matrix.fuhrpark": {
+   "datei": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+   "funktion": "Uebersicht · eineSeite/EineSeite.jsx · vertretungVorschlag.js#VERTRETUNG_VORSCHLAG",
+   "schirm": "Zwilling-Steuerung › Übersicht",
+   "route": "/zwilling_regler",
+   "komponente": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx#Uebersicht",
+   "rollen": "Geschäftsführung, Administrator"
+  },
+  "matrix.material": {
+   "datei": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+   "funktion": "Uebersicht · eineSeite/EineSeite.jsx · vertretungVorschlag.js#VERTRETUNG_VORSCHLAG",
+   "schirm": "Zwilling-Steuerung › Übersicht",
+   "route": "/zwilling_regler",
+   "komponente": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx#Uebersicht",
+   "rollen": "Geschäftsführung, Administrator"
+  },
+  "matrix.unterkunft": {
+   "datei": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+   "funktion": "Uebersicht · eineSeite/EineSeite.jsx · vertretungVorschlag.js#VERTRETUNG_VORSCHLAG",
+   "schirm": "Zwilling-Steuerung › Übersicht",
+   "route": "/zwilling_regler",
+   "komponente": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx#Uebersicht",
+   "rollen": "Geschäftsführung, Administrator"
+  },
+  "matrix.fahrgemeinschaft": {
+   "datei": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+   "funktion": "Uebersicht · eineSeite/EineSeite.jsx · vertretungVorschlag.js#VERTRETUNG_VORSCHLAG",
+   "schirm": "Zwilling-Steuerung › Übersicht",
+   "route": "/zwilling_regler",
+   "komponente": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx#Uebersicht",
+   "rollen": "Geschäftsführung, Administrator"
+  },
+  "matrix.qm": {
+   "datei": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+   "funktion": "Uebersicht · eineSeite/EineSeite.jsx · vertretungVorschlag.js#VERTRETUNG_VORSCHLAG",
+   "schirm": "Zwilling-Steuerung › Übersicht",
+   "route": "/zwilling_regler",
+   "komponente": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx#Uebersicht",
+   "rollen": "Geschäftsführung, Administrator"
+  },
+  "matrix.statistiker": {
+   "datei": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+   "funktion": "Uebersicht · eineSeite/EineSeite.jsx · vertretungVorschlag.js#VERTRETUNG_VORSCHLAG",
+   "schirm": "Zwilling-Steuerung › Übersicht",
+   "route": "/zwilling_regler",
+   "komponente": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx#Uebersicht",
+   "rollen": "Geschäftsführung, Administrator"
+  },
+  "zeit.montag": {
+   "datei": "src/modules/zwillingRegler/leitstand/uebungswelt.js",
+   "funktion": "uebungswelt · alsUebung (Modus „training“) · lib/impakt.js#abwesenheitsImpakt · lib/ketten/abwesenheit.js",
+   "schirm": "Tutorial › Übungswelt",
+   "route": "/zwilling_regler",
+   "komponente": "src/modules/tutorial/TutorialHost.jsx",
+   "rollen": "jedes Büro-Profil"
+  },
+  "zeit.montag.ersatz": {
+   "datei": "src/modules/zwillingRegler/verhalten/ersatzNachWirkung.js",
+   "funktion": "ersatzFuerAusfall · ersatzZeilen",
+   "schirm": "Wochenplan › Ersatz vorbereiten",
+   "route": "/plan",
+   "komponente": "src/modules/ketten/components/ErsatzKetteHost.jsx",
+   "rollen": "Einsatzleitung"
+  },
+  "zeit.leiter": {
+   "datei": "docs/planspiel-1215/inventar/7-ebenen-phasen.md",
+   "funktion": "Phasen PH-…",
+   "schirm": null,
+   "route": null,
+   "komponente": null,
+   "rollen": null
+  },
+  "zeit.ph.ph002": {
+   "datei": "docs/planspiel-1215/inventar/7-ebenen-phasen.md",
+   "funktion": "PH-002",
+   "schirm": null,
+   "route": null,
+   "komponente": null,
+   "rollen": null
+  },
+  "zeit.ph.ph037": {
+   "datei": "docs/planspiel-1215/inventar/7-ebenen-phasen.md",
+   "funktion": "PH-037",
+   "schirm": null,
+   "route": null,
+   "komponente": null,
+   "rollen": null
+  },
+  "zeit.ph.ph038": {
+   "datei": "docs/planspiel-1215/inventar/7-ebenen-phasen.md",
+   "funktion": "PH-038",
+   "schirm": null,
+   "route": null,
+   "komponente": null,
+   "rollen": null
+  },
+  "zeit.ph.ph039": {
+   "datei": "docs/planspiel-1215/inventar/7-ebenen-phasen.md",
+   "funktion": "PH-039",
+   "schirm": null,
+   "route": null,
+   "komponente": null,
+   "rollen": null
+  },
+  "zeit.ph.ph040": {
+   "datei": "docs/planspiel-1215/inventar/7-ebenen-phasen.md",
+   "funktion": "PH-040",
+   "schirm": null,
+   "route": null,
+   "komponente": null,
+   "rollen": null
+  },
+  "zeit.ph.ph041": {
+   "datei": "docs/planspiel-1215/inventar/7-ebenen-phasen.md",
+   "funktion": "PH-041",
+   "schirm": null,
+   "route": null,
+   "komponente": null,
+   "rollen": null
+  },
+  "zeit.ph.ph042": {
+   "datei": "docs/planspiel-1215/inventar/7-ebenen-phasen.md",
+   "funktion": "PH-042",
+   "schirm": null,
+   "route": null,
+   "komponente": null,
+   "rollen": null
+  },
+  "zeit.ph.ph043": {
+   "datei": "docs/planspiel-1215/inventar/7-ebenen-phasen.md",
+   "funktion": "PH-043",
+   "schirm": null,
+   "route": null,
+   "komponente": null,
+   "rollen": null
+  },
+  "zeit.ph.ph044": {
+   "datei": "docs/planspiel-1215/inventar/7-ebenen-phasen.md",
+   "funktion": "PH-044",
+   "schirm": null,
+   "route": null,
+   "komponente": null,
+   "rollen": null
+  },
+  "zeit.ph.ph045": {
+   "datei": "docs/planspiel-1215/inventar/7-ebenen-phasen.md",
+   "funktion": "PH-045",
+   "schirm": null,
+   "route": null,
+   "komponente": null,
+   "rollen": null
+  },
+  "zeit.ph.ph009": {
+   "datei": "docs/planspiel-1215/inventar/7-ebenen-phasen.md",
+   "funktion": "PH-009",
+   "schirm": null,
+   "route": null,
+   "komponente": null,
+   "rollen": null
+  },
+  "zeit.ph.ph020": {
+   "datei": "docs/planspiel-1215/inventar/7-ebenen-phasen.md",
+   "funktion": "PH-020",
+   "schirm": null,
+   "route": null,
+   "komponente": null,
+   "rollen": null
+  },
+  "zeit.ph.ph021": {
+   "datei": "docs/planspiel-1215/inventar/7-ebenen-phasen.md",
+   "funktion": "PH-021",
+   "schirm": null,
+   "route": null,
+   "komponente": null,
+   "rollen": null
+  },
+  "zeit.ph.ph051": {
+   "datei": "docs/planspiel-1215/inventar/7-ebenen-phasen.md",
+   "funktion": "PH-051",
+   "schirm": null,
+   "route": null,
+   "komponente": null,
+   "rollen": null
+  },
+  "zeit.ph.ph052": {
+   "datei": "docs/planspiel-1215/inventar/7-ebenen-phasen.md",
+   "funktion": "PH-052",
+   "schirm": null,
+   "route": null,
+   "komponente": null,
+   "rollen": null
+  },
+  "zeit.ph.ph054": {
+   "datei": "docs/planspiel-1215/inventar/7-ebenen-phasen.md",
+   "funktion": "PH-054",
+   "schirm": null,
+   "route": null,
+   "komponente": null,
+   "rollen": null
+  },
+  "zeit.ph.ph056": {
+   "datei": "docs/planspiel-1215/inventar/7-ebenen-phasen.md",
+   "funktion": "PH-056",
+   "schirm": null,
+   "route": null,
+   "komponente": null,
+   "rollen": null
+  },
+  "zeit.ph.ph058": {
+   "datei": "docs/planspiel-1215/inventar/7-ebenen-phasen.md",
+   "funktion": "PH-058",
+   "schirm": null,
+   "route": null,
+   "komponente": null,
+   "rollen": null
+  },
+  "zeit.ph.ph059": {
+   "datei": "docs/planspiel-1215/inventar/7-ebenen-phasen.md",
+   "funktion": "PH-059",
+   "schirm": null,
+   "route": null,
+   "komponente": null,
+   "rollen": null
+  },
+  "zeit.ph.ph060": {
+   "datei": "docs/planspiel-1215/inventar/7-ebenen-phasen.md",
+   "funktion": "PH-060",
+   "schirm": null,
+   "route": null,
+   "komponente": null,
+   "rollen": null
+  },
+  "zeit.ph.ph061": {
+   "datei": "docs/planspiel-1215/inventar/7-ebenen-phasen.md",
+   "funktion": "PH-061",
+   "schirm": null,
+   "route": null,
+   "komponente": null,
+   "rollen": null
+  },
+  "zeit.ph.ph062": {
+   "datei": "docs/planspiel-1215/inventar/7-ebenen-phasen.md",
+   "funktion": "PH-062",
+   "schirm": null,
+   "route": null,
+   "komponente": null,
+   "rollen": null
+  },
+  "zeit.ph.ph063": {
+   "datei": "docs/planspiel-1215/inventar/7-ebenen-phasen.md",
+   "funktion": "PH-063",
+   "schirm": null,
+   "route": null,
+   "komponente": null,
+   "rollen": null
+  },
+  "zeit.ph.ph066": {
+   "datei": "docs/planspiel-1215/inventar/7-ebenen-phasen.md",
+   "funktion": "PH-066",
+   "schirm": null,
+   "route": null,
+   "komponente": null,
+   "rollen": null
+  },
+  "zeit.ph.ph069": {
+   "datei": "docs/planspiel-1215/inventar/7-ebenen-phasen.md",
+   "funktion": "PH-069",
+   "schirm": null,
+   "route": null,
+   "komponente": null,
+   "rollen": null
+  },
+  "zeit.ph.ph046": {
+   "datei": "docs/planspiel-1215/inventar/7-ebenen-phasen.md",
+   "funktion": "PH-046",
+   "schirm": null,
+   "route": null,
+   "komponente": null,
+   "rollen": null
+  },
+  "zeit.ph.ph047": {
+   "datei": "docs/planspiel-1215/inventar/7-ebenen-phasen.md",
+   "funktion": "PH-047",
+   "schirm": null,
+   "route": null,
+   "komponente": null,
+   "rollen": null
+  },
+  "zeit.ph.ph048": {
+   "datei": "docs/planspiel-1215/inventar/7-ebenen-phasen.md",
+   "funktion": "PH-048",
+   "schirm": null,
+   "route": null,
+   "komponente": null,
+   "rollen": null
+  },
+  "zeit.ph.ph049": {
+   "datei": "docs/planspiel-1215/inventar/7-ebenen-phasen.md",
+   "funktion": "PH-049",
+   "schirm": null,
+   "route": null,
+   "komponente": null,
+   "rollen": null
+  },
+  "zeit.ph.ph050": {
+   "datei": "docs/planspiel-1215/inventar/7-ebenen-phasen.md",
+   "funktion": "PH-050",
+   "schirm": null,
+   "route": null,
+   "komponente": null,
+   "rollen": null
+  },
+  "zeit.ph.ph070": {
+   "datei": "docs/planspiel-1215/inventar/7-ebenen-phasen.md",
+   "funktion": "PH-070",
+   "schirm": null,
+   "route": null,
+   "komponente": null,
+   "rollen": null
   }
  }
 }

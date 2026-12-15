@@ -340,6 +340,10 @@
         satz: `${nm(w.vonId)} → ${w.was} → ${ziele}, ${w.ausl}.`,
         fakten: [...(w.gruppe ? [["Gruppe", w.gruppe]] : []), ["Von", nm(w.vonId) + viertel(w.vonId)], ["Nach", (w.nachIds || []).map((x) => nm(x) + viertel(x)).join(" · ") || "—"], ["Auslöser", w.ausl], ["Zeichen", w.code ? ZEICHEN[w.art] : "gestrichelt = im Konzept, noch nicht programmiert"], ["Inventar", w.inv]],
         datei: w.datei, funktion: w.funktion, register: [],
+        // V9 (Agent D) : Kapitel, Ebene, Stand — eine Wechselwirkung gehört zur Ausbreitung (Kap. 13) und zu ihrer Grammatik
+        kapitel: w.art === "karte" ? [13, 10] : w.art === "hand" ? [13, 14] : w.art === "blitz" ? [13, 2] : [13, 3],
+        ebene: { blitz: "signale", signal: "signale", karte: "verteilung", hand: "autonomie", zug: "ablaeufe", stunde: "kette", linie: "kette" }[w.art] || "kette",
+        programmiert: !!w.code && !w.grau,
       };
     },
   });
