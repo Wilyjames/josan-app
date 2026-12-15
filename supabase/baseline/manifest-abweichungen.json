@@ -5759,6 +5759,10 @@
       "funktion:zwilling_autonomie_stufen()",
       "index:zwilling_anker_katalog_idx",
       "koerper:zwilling_autonomie_stufen()"
+    ],
+    "20261214121000": [
+      "funktion:schutz_urteil_kern_1214(p_ablauf text, p_nr integer, p_signal text)",
+      "koerper:schutz_urteil_kern_1214(p_ablauf text, p_nr integer, p_signal text)"
     ]
   },
   "jamais": {
