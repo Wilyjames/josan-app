@@ -10,6 +10,7 @@ import { lesenAblaeufe } from "../lesen/ablaeufe.js";   // O1 fusionné (15.12.)
 import { lesenSignale } from "../lesen/signale.js";      // O2 fusionné (15.12.)
 import { lesenRegelkreis } from "../lesen/regelkreis.js"; // O3 fusionné (15.12.)
 import { lesenWasWaere } from "../lesen/wasWaere.js";     // O4 fusionné (15.12.)
+import { lesenLaeuft } from "../lesen/laeuft.js";         // O8 fusionné (15.12.) ; O7 (fiche.js) : chargé par import() à l'ouverture (fiche.gen.json 1,4 Mo)
 import { quellenFuer } from "./quellenLeser.js";
 
 const FAKTISCH = "faktisch";
@@ -28,12 +29,13 @@ export const LESER_O = Object.freeze({
   signale: lesenSignale,
   regelkreis: lesenRegelkreis,
   wasWaere: lesenWasWaere,
+  laeuft: lesenLaeuft,
 });
 
 /** Chaque lecteur sur SES quellen (quellenFuer) ; un lecteur qui jette = tout « nicht gemessen » pour lui. */
 export function alleLesen(quellen, { profil, heute, versuche = [] }, leser = LESER_O) {
   const q = quellen || {};
-  let je = {}; try { je = quellenFuer(q, { heute, karte: q.karte || null, versuche }); } catch { je = {}; }
+  let je = {}; try { je = quellenFuer(q, { heute, karte: q.karte || null, versuche, profil }); } catch { je = {}; }
   const aus = {};
   for (const [n, f] of Object.entries(leser)) {
     try {
@@ -42,4 +44,16 @@ export function alleLesen(quellen, { profil, heute, versuche = [] }, leser = LES
     } catch { aus[n] = { stand: "fehler", eintraege: [], nichtGemessen: [n] }; }
   }
   return aus;
+}
+
+/** O7 : la fiche d'un élément, sur demande (le module et son relevé arrivent par import() à l'ouverture de l'onglet). */
+export function ficheLeser(lesenFiche, quellen, { profil, heute }) {
+  let Q = null; try { Q = quellenFuer(quellen || {}, { heute, karte: (quellen && quellen.karte) || null, profil }).fiche; } catch { Q = null; }
+  const cache = new Map();
+  return (element) => {
+    if (!lesenFiche || !Q || !element) return null;
+    if (cache.has(element)) return cache.get(element);
+    let r = null; try { const x = lesenFiche(Q, { profil, heute, element }); r = x && Array.isArray(x.eintraege) && x.eintraege[0] ? { ...x.eintraege[0], nichtGemessen: x.nichtGemessen || [] } : null; } catch { r = null; }
+    cache.set(element, r); return r;
+  };
 }

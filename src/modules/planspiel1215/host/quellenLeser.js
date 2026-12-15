@@ -33,6 +33,14 @@ import { rechtOderStandard } from "../../../lib/rechteSpeicher.js";
 import { readFromKarte } from "../../../lib/schalterKarte.js";
 import V2 from "../../tagesbericht/profilVerteilungV2.json";
 import { dayDate, isoDay } from "../../../lib/dates.js";
+import { katalogLesen } from "../../zwillingRegler/laden.js";
+import { profilVerteilungRepository } from "../../tagesbericht/profilVerteilung.js";
+import { GLIEDER } from "../../zwillingRegler/stundenKette.js";
+import { SELBST_STUFEN } from "../../zwillingRegler/selbst/selbst.js";
+import { autopilotAn, autopilotStufe } from "../../../lib/autopilot/autopilot.js";
+import { ZWILLING_GESCHUETZT } from "../../../lib/entscheidungen.js";
+import { ablaufModelle } from "../lesen/ablaeufe.js";
+import { PLANSPIEL_PROFILE } from "./schalter.js";
 
 /** Les lectures (asynchrones) que les lecteurs O2–O4 ajoutent à celles de quellen.js. */
 export const LESER_PLUS = Object.freeze({
@@ -42,6 +50,8 @@ export const LESER_PLUS = Object.freeze({
   netzVerlauf: () => steuerungRepository.verlauf(28),
   verteilung: () => verteilungLesen().then(() => verteilungStand()),
   ereignisStarts: ({ profil }) => ereignisStartsLesen({ drole: profil || "" }),
+  katalog: () => katalogLesen(),                                   // O7, O8 : RPC zwilling_katalog_lesen
+  verteilungLesung: () => profilVerteilungRepository.lesen(),      // O1 : netz_profil_verteilung_lesen (v3 éventuelle)
 });
 
 const isoVonWoche = (w) => { const m = w && w.monday ? dayDate(w.monday, 0) : null; return m ? isoDay(m) : ""; };
@@ -60,7 +70,18 @@ const REGELN = Object.freeze({ ENTSCHEIDUNG_REGELN, SCHALTER_REGELN, C2_REGELN, 
 const arr = (x) => (Array.isArray(x) ? x : null);
 
 /** Pour chaque lecteur, ses quellen (forme de son en-tête). `q` = toutes les lectures faites ; `karte` = readFromKarte(). */
-export function quellenFuer(q = {}, { heute = "", karte = null, versuche = [] } = {}) {
+const REGEL_LISTE = () => [...ENTSCHEIDUNG_REGELN, ...SCHALTER_REGELN, ...C2_REGELN, ...N3_REGELN, ...Q2_REGELN];
+/** Les écrans de chaque profil : ansichtenVon (armé par setRollenSchalter(readFromKarte) au démarrage), jamais DISPO_ALLOW brut. */
+const ansichtenAlle = () => { const o = {}; for (const p of PLANSPIEL_PROFILE) { try { const l = ansichtenVon(p); o[p] = Array.isArray(l) ? l : l ? [...l] : []; } catch { o[p] = []; } } return o; };
+
+/** Les modèles des Abläufe pour les fiches : la v2 telle qu'appliquée (O1), seulement si les deux clés de la répartition sont « an ». */
+function modelleFuerFiche(q) {
+  const s = q.schalter || {};
+  if (s["netz:profil_verteilung_1207"] !== true || s["netz:profil_empfang_1206"] !== true) return null;
+  try { return { ablaeufe: ablaufModelle(V2, { teileAn: s["netz:profil_teile_1206"] === true, modelle: Array.isArray(q.modelle) ? q.modelle : null }) }; } catch { return null; }
+}
+
+export function quellenFuer(q = {}, { heute = "", karte = null, versuche = [], profil = null } = {}) {
   const d = q.leitstand || null;
   const v = ketteAus(d, heute);
   let sollOptionen = {};
@@ -68,13 +89,20 @@ export function quellenFuer(q = {}, { heute = "", karte = null, versuche = [] } 
   const eskal = q.eskalation && !q.eskalation.fehler ? q.eskalation : null;
   const draehte = arr(q.draehte) || (q.draehte && arr(q.draehte.zeilen)) || null;
   return {
-    ablaeufe: { verteilung: V2, schalter: q.schalter || null, dossiers: q.dossiers, modelle: q.modelle, profilNamen: DROLE_LABEL, meinZwilling: q.meinZwilling },
+    ablaeufe: { verteilung: V2, schalter: q.schalter || null, dossiers: q.dossiers, modelle: q.modelle, profilNamen: DROLE_LABEL,
+      meinZwilling: q.meinZwilling ? { profil, antwort: q.meinZwilling } : null, verteilungLesung: q.verteilungLesung || null },
     signale: { schalter: karte, verteilungStand: q.verteilung || null, katalogZeile, regelVon, zielFuer, ansichtenVon, rechtOderStandard, profilLabel: DROLE_LABEL, profilVerteilung: V2, ereignisStarts: q.ereignisStarts || null },
     regelkreis: { schalter: karte, soll: q.soll || (d && d.soll) || null, ketteWoche: d && d.historie ? arr(d.historie.zeilen) : null, kette: v ? v.kette : null, bedingungen: BEDINGUNGEN,
       selbst: q.selbst || null, selbstBereiche: SELBST_BEREICHE, fristenKatalog: (() => { try { return fristenKatalog(); } catch { return null; } })(), fristen: d ? arr(d.fristen) : null,
       eskalation: eskal, draehte, regeln: REGELN },
     wasWaere: { leitstand: d, gemessen: v ? [...v.gemessen] : null, sollOptionen, regler: q.regler || null, fristen: d && arr(d.fristen) ? { fristen: d.fristen } : null, selbst: q.selbst || null,
       netzVerlauf: q.netzVerlauf || null, versuche: Array.isArray(versuche) ? versuche : [], messung: d && d.messung ? d.messung : null },
+    fiche: { katalog: q.katalog && Array.isArray(q.katalog.zeilen) ? q.katalog.zeilen : null, signalRegeln: REGEL_LISTE(), geschuetzt: ZWILLING_GESCHUETZT, dispoAllow: ansichtenAlle(),
+      profilNamen: DROLE_LABEL, ablaufModelle: modelleFuerFiche(q), soll: q.soll ? { soll: (q.soll.soll || []).filter((z) => z && z.ziel !== "glied:6") } : null, kette: null },
+    // O8 : funktionAbteilung n'est PAS passé (décision REPRISE 15.12. : les 9 pas hors v2 = « Wer die Funktion heute trägt », sans profil)
+    laeuft: { liste: q.dossiers, modelle: Array.isArray(q.modelle) ? q.modelle : null, funktionAbteilung: null, verteilung: V2, glieder: GLIEDER, bedingungen: BEDINGUNGEN, stufen: SELBST_STUFEN,
+      autopilot: (() => { try { return { an: autopilotAn("netz"), stufe: autopilotStufe("netz") }; } catch { return null; } })(),
+      stufe5An: !!(karte && karte["zwilling:stufe5_1213"] === "an"), katalog: q.katalog || null },
   };
 }
 

@@ -13,7 +13,7 @@ import { planspielAn, PLANSPIEL_PROFILE, PLANSPIEL_LEITUNG } from "./schalter.js
 import { PS_CSS, planspielStarten } from "./planspiel.gen.js";
 import { werteAus } from "./werte.js";
 import { quellenLesen, rechteAus, schritteAus } from "./quellen.js";
-import { alleLesen } from "./leser.js";
+import { alleLesen, ficheLeser } from "./leser.js";
 import { einstellenBauen } from "./gestenBruecke.js";
 
 // « Du bist dran » : les entrées « dran » du lecteur des Abläufe ; null = pas lu (« nicht gelesen »), jamais une liste inventée.
@@ -44,6 +44,8 @@ export async function appDatenLaden(app, profil, laden = quellenLesen) {
   app.werte = Object.keys(w).length ? w : null;
   app.meineSchritte = schritteAusLesen(lesen.ablaeufe, q.meinZwilling);
   app.lesen = lesen;
+  let lesenFiche = null; try { ({ lesenFiche } = await import("../lesen/fiche.js")); } catch { lesenFiche = null; }   // O7 : un chunk à part (1,4 Mo)
+  app.fiche = ficheLeser(lesenFiche, q, { profil, heute });
   app.rechte = rechte;
   app.einstellen = einstellenBauen({ profil, quellen: q, rechte, nachher: () => appDatenLaden(app, profil, laden).then(neuMalen) });
   return app;
