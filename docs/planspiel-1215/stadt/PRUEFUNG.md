@@ -1,7 +1,7 @@
 # Stadt 3D — banc « rien ne manque » (PRUEFUNG)
 
-Généré par `scripts/planspiel-1215/stadt-pruefen.cjs` le 2026-12-15 06:34 UTC. Base : `inventar/inventar.json` (914 éléments, 706 interactions dont 183 Drähte, 21 scénarios, 11 hiérarchies, 70 phases, 61 mots).
-Couches présentes : kern, kette, netz, verbindung, wechsel, zeit (fichiers : schicht-kern.js, schicht-kette.js, schicht-netz.js, schicht-verbindung.js, schicht-wechsel.js, schicht-zeit.js). Ids dans la ville : 1320 (cliquables : 1316).
+Généré par `scripts/planspiel-1215/stadt-pruefen.cjs` le 2026-12-15 10:46 UTC. Base : `inventar/inventar.json` (914 éléments, 706 interactions dont 183 Drähte, 21 scénarios, 11 hiérarchies, 70 phases, 61 mots).
+Couches présentes : essenz, kern, kette, netz, verbindung, wechsel, zeit (fichiers : schicht-essenz.js, schicht-kern.js, schicht-kette.js, schicht-netz.js, schicht-verbindung.js, schicht-wechsel.js, schicht-zeit.js). Ids dans la ville : 1320 (cliquables : 1316).
 
 ## Résumé
 
@@ -891,3 +891,15 @@ Mesuré (couches du 15.12, 07:30) : 192 étiquettes visibles avec les 4 Ebenen p
 | `ber.*` « Leitung » et « Zwilling » | Bereiche « Wochenplan & Zentrale » et « Terrain » | Bereiche du code (MODUL_KARTE) ; le Terrain est un quartier à part (`ter`) |
 | ch. 8 | les grands groupes (références) | Vorbilder, nicht dargestellt — aucun nom ni logo de marque |
 | `A.gewicht` · poids d'un profil | une épaisseur de fil | lu par le même moteur (profilSollAusGesamt), mais sans valeur d'or au registre Z : affiché « nicht gelesen » |
+## 11. Vue d'ouverture en dessin 2D (V11)
+
+Contrôle séparé : `scripts/planspiel-1215/essenz-pruefen.cjs` (le présent banc bascule d'abord sur « Ganze Stadt in 3D », puis mesure la ville entière comme avant). Cette section est ajoutée à la main après le banc ; elle est à remettre si le banc est relancé.
+
+| Contrôle | 390 | 1440 |
+|---|---|---|
+| Étapes jouées (8 Störungen, 53 Abläufe, 10 Handlungsketten, Stunden) | 491 | 491 |
+| Erreurs console | 0 | 0 |
+| Débordement horizontal de la page | non | non |
+| Clic sur la halte 3 → fiche « Bahnhof 3 · Bestätigt » | oui | oui |
+
+Non mesuré : fluidité sur machine réelle (rendu logiciel ici) — OUVERT, comme pour la ville 3D.
