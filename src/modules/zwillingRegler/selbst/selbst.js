@@ -4,7 +4,7 @@
 //  maîtresse zwilling:autopilot_1214. AUS : la carte n'est jamais montée, rien n'est lu (autopilotMeisterAn).
 //  Concept §14 (niveaux 1–5), §15 (« une page, trois réglages au plus ») : un choix, un aperçu, un « Ja ».
 // ============================================================
-import { autopilotMeisterAn } from "../../../lib/autopilot/autopilot.js"; import { lesbarAn, AUTONOMIE_WORT } from "../../../lib/hotfixLesbar1215.js";
+import { autopilotMeisterAn } from "../../../lib/autopilot/autopilot.js"; import { lesbarAn, AUTONOMIE_WORT } from "../../../lib/hotfixLesbar1215.js"; import { katalogSatz } from "../../../lib/lesbarZahlen1215.js";
 
 export const selbstAn = () => autopilotMeisterAn();
 
@@ -42,13 +42,13 @@ export const SELBST_TEXT = Object.freeze({
 const GRUND = { lohn: "Lohn", projekte: "Projekte", eigene: "deine Zeilen", zeilen: "einzeln eingestellte Zeilen", bereich: "Bereiche", stufe: "deine Stufe" };
 
 /** « 661 Aktionen laufen von allein · 104 bleiben bei dir: Lohn, Projekte, deine Zeilen » — pur. */
-export function vorschauSatz(v) {
+export function vorschauSatz(v, heute = undefined) {   // hotfix:lesbar_1215 (K12, R56) : `heute` = la lecture de netz_automatik_heute() ; donnée, la phrase dit aussi « 765 Katalogeinträge, heute 0 ausgeführt »
   if (!v || typeof v !== "object" || !Number.isFinite(v.allein)) return "";
   const gruende = Object.entries(v.warum || {}).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]).map(([k]) => GRUND[k] || k);
   const allein = lesbarAn() ? `${v.allein} ${v.allein === 1 ? "Aktion darf" : "Aktionen dürfen"} von allein laufen (${AUTONOMIE_WORT.eingestellt})` : `${v.allein} ${v.allein === 1 ? "Aktion läuft" : "Aktionen laufen"} von allein`;
   const bleiben = v.bleiben ? ` · ${v.bleiben} ${v.bleiben === 1 ? "bleibt" : "bleiben"} bei dir${gruende.length ? `: ${gruende.join(", ")}` : ""}` : "";
   const ja = v.nach_ja ? ` · ${v.nach_ja} nach deinem Ja` : "";
-  return `${allein}${ja}${bleiben}`;
+  return `${allein}${ja}${bleiben}${lesbarAn() && heute !== undefined && katalogSatz(v, heute) ? ` · ${katalogSatz(v, heute)}` : ""}`;
 }
 
 async function echtesRpc(name, args) {
@@ -66,7 +66,7 @@ export function selbstPorten(rpc = echtesRpc) {
   };
   return {
     lesen: () => tor("zwilling_selbststaendigkeit_lesen", {}),
-    setzen: ({ stufe, bereich = null }) => tor("zwilling_selbststaendigkeit_setzen", { p_stufe: stufe, p_domaene: bereich, p_grund: null }),
+    setzen: ({ stufe, bereich = null }) => tor("zwilling_selbststaendigkeit_setzen", { p_stufe: stufe, p_domaene: bereich, p_grund: null }), ...(lesbarAn() ? { heute: () => tor("netz_automatik_heute", {}) } : {}),   // hotfix:lesbar_1215 (K12, R56) : la trace du jour, le compteur de la carte Autopilot (AUS : aucune porte)
   };
 }
 

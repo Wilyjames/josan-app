@@ -24,7 +24,7 @@ import { Zp, ZpStatus, ZpAktion } from "../premium/Teile.jsx";
 import { NF, std, anteil } from "../premium/zahlen.js";
 import { hotfixAnzeigeAn, satzEnde, zrHotfix, zeitraumHotfix, vorwocheZu, vorwocheSatz } from "../../../lib/hotfixAnzeige1214.js"; import { LEITSTAND_CSS } from "./stil.js";   // HOTFIX 14.12 ④
 import { leitstandRechnen, heldSatz } from "./modell.js";
-import { q6An } from "../q6/schalter.js"; import { lesbarAn, basisText, kwText, beauftragtQuelle } from "../../../lib/hotfixLesbar1215.js"; import { gewichtBasis } from "./lesbarHf1215.js";   // HOTFIX 15.12 hotfix:lesbar_1215 (AUS : rien)
+import { q6An } from "../q6/schalter.js"; import { lesbarAn, basisText, kwText, beauftragtQuelle } from "../../../lib/hotfixLesbar1215.js"; import { gewichtBasis } from "./lesbarHf1215.js"; import EntlastenFalte from "../../../components/EntlastenFalte.jsx"; import { leitstandDetailKurz } from "../../../lib/hotfixEntlasten1215.js"; import { lageRahmen } from "../../../lib/lesbarZahlen1215.js";   // HOTFIX 15.12 hotfix:lesbar_1215 (AUS : rien)
 import { faktenPrognose } from "../q6/prognose.js"; import { leitstandSchnellAn } from "../leitstand/schnell.js"; /* HOTFIX 14.12 hotfix:leitstand_schnell_1214 (AUS : rien) */
 import { FaktenPrognoseKarte } from "../q6/FaktenPrognose.jsx";
 import { BilanzSchluss } from "../q1Konzept/BilanzSchluss.jsx";   // Q1 #33
@@ -60,7 +60,7 @@ function GliedDetail({ g, s, basis, verl, darf, P, neu, hist = [], faelle = null
   const spalte = (titel, liste, leer) => (
     <div className="zls-spalte">
       <b>{tt(titel)}</b>
-      {liste && liste.length ? <ul>{liste.map((x) => [<li key={x.k}><span>{x.t}</span><b>− {std(x.h)}</b></li>, x.mehr ? <li key={`${x.k}:faden`}>{x.mehr}</li> : null])}</ul> : <p className="zpl-leise">{tt(leer)}</p>}
+      {liste && liste.length ? <ul>{liste.map((x) => [<li key={x.k}><span>{x.t}</span><b>{pw("− ")}{std(x.h)}</b></li>, x.mehr ? <li key={`${x.k}:faden`}>{x.mehr}</li> : null])}</ul> : <p className="zpl-leise">{tt(leer)}</p>}
     </div>
   );
   return (
@@ -68,9 +68,9 @@ function GliedDetail({ g, s, basis, verl, darf, P, neu, hist = [], faelle = null
       {!g.gemessen ? <p className="zpl-leise">{tt("Dieses Glied wird in diesem Zeitraum nicht gemessen — es zählt weder als Verlust noch als erfüllt.")}</p> : null}
       {g.gemessen && g.nr > 1 ? (
         <div className="zls-drei">
-          {spalte("Verlust je Projekt", (g.jeProjekt || []).slice(0, 5).map((p) => ({ k: p.projekt, t: p.projekt, h: p.verlust, ...(fadenPremiumAn() ? { mehr: <ProjektFaden projekt={p.projekt} faelle={faelle} heute={heute} onGehZu={onGehZu} /> } : {}) })), "Kein Verlust an diesem Glied.")}
-          {spalte("Verlust je Profil", verl ? verl.jeProfil.slice(0, 5).map((p) => ({ k: p.profil, t: profilName(p.profil), h: p.stunden })) : null, verl ? "Kein Verlust an diesem Glied." : "Keine Zuordnung je Schicht.")}
-          {spalte("Verlust je Ursache", verl ? verl.jeRegel.slice(0, 5).map((x) => ({ k: x.regel, t: tt(x.text), h: x.stunden })) : null, verl ? "Kein Verlust an diesem Glied." : "Keine Zuordnung je Schicht.")}
+          {spalte(pw("Verlust je Projekt"), (g.jeProjekt || []).slice(0, 5).map((p) => ({ k: p.projekt, t: p.projekt, h: p.verlust, ...(fadenPremiumAn() ? { mehr: <ProjektFaden projekt={p.projekt} faelle={faelle} heute={heute} onGehZu={onGehZu} /> } : {}) })), pw("Kein Verlust an diesem Glied."))}
+          {spalte(pw("Verlust je Profil"), verl ? verl.jeProfil.slice(0, 5).map((p) => ({ k: p.profil, t: profilName(p.profil), h: p.stunden })) : null, verl ? pw("Kein Verlust an diesem Glied.") : "Keine Zuordnung je Schicht.")}
+          {spalte(pw("Verlust je Ursache"), verl ? verl.jeRegel.slice(0, 5).map((x) => ({ k: x.regel, t: tt(x.text), h: x.stunden })) : null, verl ? pw("Kein Verlust an diesem Glied.") : "Keine Zuordnung je Schicht.")}
         </div>
       ) : null}
       {g.nr === 1 ? <p className="zpl-leise">{tt("Das Soll der beauftragten Stunden kommt aus dem Vertrag (LV-Hülle des Projekts), sonst aus dem Plan.")}</p> : null}
@@ -110,13 +110,13 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
   if (!r) return <Huelle><Leer ton="fehler" ikon="fehler" role="alert" titel={tt("Der Wochenplan ist nicht gelesen")} text={tt("Keine Zahl wird geschätzt, solange der Plan fehlt.")} aktion={<button type="button" className="zpl-knopf" onClick={neu}>{tt("Erneut lesen")}</button>} /></Huelle>;
 
   const { kette, bed, soll, aus, gewichte, kacheln, einsaetze, gemessen } = r;
-  const h = heldSatz(r);
+  const h = heldSatz(r); const ph = pruefenAn() ? heldPruefen(kette, { kw: kwText(r.fenster ? r.fenster.montag : null) }) : null;
   const basis = h.basis;
   const f = frische(daten.stand, jetzt);
   const ZR = vorwocheZu(zeitraum, heute) ? { satz: vorwocheSatz(heute) } : q6An() ? { satz: zeitraumSatz(zeitraum, ZEITRAEUME) } : zrHotfix(ZEITRAEUME.find((z) => z.key === zeitraum) || freiZeitraum(zeitraum, heute) || ZEITRAEUME[1]);
   const option = (a, o, i) => {
     const anker = REGEL_ANKER[a.regel];
-    if (anker && a.erste && a.erste.id != null) { try { P.autonomieMelden(anker.id, String(a.erste.id), i === 0 ? "ausgefuehrt" : "korrigiert"); } catch { /* la mesure n'empêche jamais le geste */ } }
+    if (anker && a.erste && a.erste.id != null && !lesbarAn()) { try { P.autonomieMelden(anker.id, String(a.erste.id), i === 0 ? "ausgefuehrt" : "korrigiert"); } catch { /* la mesure n'empêche jamais le geste */ } }
     if (onGehZu) onGehZu({ view: o.view, anker: o.anker || null });
   };
   const gewListe = Object.entries(gewichte).map(([p, g]) => ({ p, ...g })).filter((g) => g.gewicht > 0).sort((a, b) => b.gewicht - a.gewicht);
@@ -126,21 +126,21 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
   return (
     <Huelle>
       <Held auge={`${tt("Leitstand")} · ${tt("Gesamter Regelkreis")}`} anker="zwilling.leitstand.held"
-        satz={h.art === "engpass" && h.unterSoll != null ? <>„{tt(h.eng.label)}“ {tt("liegt am weitesten unter seinem Soll")}: {"\u2212\u00a0"}{hotfixAnzeigeAn() ? satzEnde(std(h.unterSoll)) : <>{std(h.unterSoll)}.</>}</>
+        satz={ph ? ph.satz : h.art === "engpass" && h.unterSoll != null ? <>„{tt(h.eng.label)}“ {tt("liegt am weitesten unter seinem Soll")}: {"\u2212\u00a0"}{hotfixAnzeigeAn() ? satzEnde(std(h.unterSoll)) : <>{std(h.unterSoll)}.</>}</>
           : h.art === "engpass" ? <>„{tt(h.eng.label)}“ {tt("verliert die meisten Stunden")}: − {hotfixAnzeigeAn() ? satzEnde(std(h.eng.verlust)) : <>{std(h.eng.verlust)}.</>}</>
           : h.art === "ok" && h.nachSoll ? tt("Kein Glied liegt unter seinem Soll.")
           : h.art === "ok" ? tt("Die Kette hält: keine Stunde geht verloren.")
             : h.art === "offen" ? tt("Bisher kein Verlust festgestellt — ein Teil ist noch nicht erfasst.") : tt("Noch keine beauftragte Stunde gemessen.")}
-        text={<>{tt(ZR.satz)} {basis != null ? <>{tt("Von")} <b>{std(basis)}</b> {tt("beauftragt")} {h.luecke > 0 ? <>{tt("erreichen")} <b>{std(h.luecke)}</b> {tt("das Ende der Kette nicht")}{h.offen > 0 ? <>; <b>{std(h.offen)}</b> {tt("sind noch nicht erfasst")}</> : null}.</> : h.offen > 0 ? <>{tt("sind")} <b>{std(h.offen)}</b> {tt("noch nicht erfasst — sie zählen weder als Verlust noch als angekommen.")}</> : tt("erreichen alle das Ende der Kette.")}</> : null}</>}
-        zahl={h.anteil == null ? null : anteil(h.anteil)} zahlText={h.offen > 0 ? tt("nachgewiesen am Ende der Kette") : tt("bis zum Ende der Kette")}
-        zahlFuss={lesbarAn() && h.anteil != null ? [basisText(h.anteil * basis, basis, kwText(r.fenster ? r.fenster.montag : null)), `${tt("Stand")} ${tt(frischeText(f))}`].filter(Boolean).join(" · ") : `${tt("Stand")} ${tt(frischeText(f))}`} fussTon={f.stufe === "veraltet" ? "gefahr" : null}
+        text={ph ? <>{tt(ZR.satz)} {ph.text}</> : <>{tt(ZR.satz)} {basis != null ? <>{tt("Von")} <b>{std(basis)}</b> {tt("beauftragt")} {h.luecke > 0 ? <>{tt("erreichen")} <b>{std(h.luecke)}</b> {tt("das Ende der Kette nicht")}{h.offen > 0 ? <>; <b>{std(h.offen)}</b> {tt("sind noch nicht erfasst")}</> : null}.</> : h.offen > 0 ? <>{tt("sind")} <b>{std(h.offen)}</b> {tt("noch nicht erfasst — sie zählen weder als Verlust noch als angekommen.")}</> : tt("erreichen alle das Ende der Kette.")}</> : null}</>}
+        zahl={ph ? ph.zahl : h.anteil == null ? null : anteil(h.anteil)} zahlText={ph ? ph.zahlText : h.offen > 0 ? tt("nachgewiesen am Ende der Kette") : tt("bis zum Ende der Kette")}
+        zahlFuss={ph ? [ph.fuss, `${tt("Stand")} ${tt(frischeText(f))}`].join(" · ") : lesbarAn() && h.anteil != null ? <>{[basisText(h.anteil * basis, basis, kwText(r.fenster ? r.fenster.montag : null)), `${tt("Stand")} ${tt(frischeText(f))}`].filter(Boolean).join(" · ")}{lageRahmen(r, basis) ? <small data-lesbar="rahmen" style={{ display: "block", maxWidth: "24rem" }}>{lageRahmen(r, basis)}</small> : null}</> : `${tt("Stand")} ${tt(frischeText(f))}`} fussTon={f.stufe === "veraltet" ? "gefahr" : null}
         chips={q6An() ? <Zeitregler wert={zeitraum} heute={heute} zu={vorwocheZu(zeitraum, heute)} setzen={(k) => { setZeitraum(k); setOffen(null); }} />   /* Q6 15.6 : le curseur libre */
           : <Filter label="Zeitraum" wert={zeitraum} setzen={(k) => { setZeitraum(k); setOffen(null); }} optionen={ZEITRAEUME.map((z) => [z.key, z.label])} />} /><WocheNachspielen zeitraum={zeitraum} heute={heute} daten={daten} kette={kette} zu={vorwocheZu(zeitraum, heute)} waehlen={(k) => { setZeitraum(k); setOffen(null); }} />{kopf ? <KetteKopf kette={kette} soll={soll} basis={basis} offen={offen} setOffen={setOffen} detail={gliedAuf} /> : null}
 
       <ul className="zpl-zahlen zls-kacheln" aria-label={tt("Zustand")}>
         {kacheln.map((k) => hfTexteAn() ? <Kennzahl key={k.key} anker={k.key} {...kachelWorte(k)} ton={k.wert == null && hotfixAnzeigeAn() ? null : k.ton === "gefahr" ? "gefahr" : k.ton === "ok" ? "ok" : null} ziel={kachelZiel(k, { kette, aus, bedOffen, onGehZu, oeffnen: setOffen })} /> : <Kennzahl key={k.key} anker={k.key} label={k.titel} ton={k.wert == null && hotfixAnzeigeAn() ? null : k.ton === "gefahr" ? "gefahr" : k.ton === "ok" ? "ok" : null}
           wert={k.wert == null ? (hotfixAnzeigeAn() ? "—" : tt("nicht gemessen")) : k.einheit ? std(k.wert) : tt(k.wert)} fuss={tt(k.wert == null && hotfixAnzeigeAn() ? "nicht gemessen" : k.unter)} />)}
-      </ul>
+      </ul><EntlastenFalte id="leitstand.detail" titel={tt("Leitstand im Detail")} kurz={leitstandDetailKurz({ ausnahmen: aus.length, blockaden: bedOffen.length, woche: kwText(r.fenster ? r.fenster.montag : null) })}>{/* hotfix:entlasten_1215 : sous la Kette et les tuiles, le reste replié sur une ligne (AUS : rien) */}
 
       {r.bilanz ? <BilanzSchluss bilanz={r.bilanz} /> : null}{/* Q1 #33 (zwilling:q1_konzept_1213) — AUS : rien */}{r.bilanz ? <RegelSchleife kette={kette} aus={aus} onGehZu={onGehZu} jetzt={jetzt} /> : null}{/* Q1 #3 : la boucle agit jusqu'à écart 0 — AUS : rien */}
       {q6An() ? <FaktenPrognoseKarte fp={schnell ? fpMemo : faktenPrognose(daten, faelle, heute)} option={option} onGehZu={onGehZu} /> : null}{/* Q6 (16.4 / 16.6) : du fait à la prévision — AUS : rien */}
@@ -158,7 +158,7 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
               const auf = offen === g.nr;
               return (
                 <li key={g.nr}>
-                  {g.nr > 1 && g.gemessen ? <span className="zls-drop" data-ton={eng ? "engpass" : g.verlust ? "verlust" : "null"}>{g.verlust ? `− ${std(g.verlust)}${eng ? ` · ${tt("Engpass")}` : ""}` : tt("ohne Verlust")}{g.offen > 0 ? ` · ${std(g.offen)} ${tt("noch nicht erfasst")}` : ""}</span> : g.nr > 1 ? <span className="zls-drop" data-ton="leer" /> : null}
+                  {g.nr > 1 && g.gemessen ? <span className="zls-drop" data-ton={eng ? "engpass" : g.verlust ? "verlust" : "null"}>{g.verlust ? `${pruefenAn() ? verlustText(g, std) : `− ${std(g.verlust)}`}${eng ? ` · ${tt("Engpass")}` : ""}` : tt(pw("ohne Verlust"))}{g.offen > 0 ? ` · ${std(g.offen)} ${tt("noch nicht erfasst")}` : ""}</span> : g.nr > 1 ? <span className="zls-drop" data-ton="leer" /> : null}
                   <button type="button" className="zls-glied" aria-expanded={auf} data-glied={g.key} {...(eng ? { "data-engpass": "" } : {})} {...(!g.gemessen ? { "data-leer": "" } : {})}
                     onClick={() => setOffen(auf ? null : g.nr)}>
                     <span className="zls-name"><span className="zls-nr" aria-hidden="true">{g.nr}</span><span><b>{tt(g.label)}</b><small>{profilName(g.profil)}</small></span></span>
@@ -207,7 +207,7 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
                   <li key={g.p} data-profil={g.p}>
                     <span className="zls-gew-kopf"><span>{profilName(g.p)}</span><b>{anteil(g.gewicht)}</b></span>{lesbarAn() ? <small data-lesbar="basis">{gewichtBasis(g, gewListe, r.fenster ? r.fenster.montag : null)}</small> : null}
                     <span className="zls-gew-balken" aria-hidden="true"><i style={{ width: `${Math.round(g.gewicht * 100)}%` }} /></span>
-                    <small>{[g.soll_h ? `${tt("Soll")} ${std(g.soll_h)}` : "", g.verlust_h ? `${tt("Verlust")} ${std(g.verlust_h)}${g.geschaetzt ? ` (${tt("geschätzt")})` : ""}` : "", g.blockiert_h ? `${tt("blockiert")} ${std(g.blockiert_h)}${g.blockiert_soll_quelle === "leitung" ? ` (${tt("erlaubt")} ${std(g.blockiert_soll_h)})` : ""}` : ""].filter(Boolean).join(" · ")}</small>
+                    <small>{[g.soll_h ? `${tt("Soll")} ${std(g.soll_h)}` : "", g.verlust_h ? `${tt(pw("Verlust"))} ${std(g.verlust_h)}${g.geschaetzt ? ` (${tt("geschätzt")})` : ""}` : "", g.blockiert_h ? `${tt("blockiert")} ${std(g.blockiert_h)}${g.blockiert_soll_quelle === "leitung" ? ` (${tt("erlaubt")} ${std(g.blockiert_soll_h)})` : ""}` : ""].filter(Boolean).join(" · ")}</small>
                   </li>
                 ))}
               </ul>
@@ -229,8 +229,8 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
           </section>
         </div>
       </div>{ketteResteAn() ? <KetteResteKarte onGehZu={hfTexteAn() ? onGehZu : undefined} daten={daten} faelle={faelle} heute={heute} jetzt={jetzt} kette={kette} soll={soll} /> : null}{/* AUTO-LN #15 #26 #30 #54 #24 : AUS → rien */}
-    {leitstandResteAn() ? <PremiumSeite onGehZu={hfTexteAn() ? onGehZu : undefined} daten={daten} heute={heute} von={r.fenster ? r.fenster.montag : ""} wahr={!!daten.wahr} jetzt={jetzt} /> : null}</Huelle>
+    {leitstandResteAn() ? <PremiumSeite onGehZu={hfTexteAn() ? onGehZu : undefined} daten={daten} heute={heute} von={r.fenster ? r.fenster.montag : ""} wahr={!!daten.wahr} jetzt={jetzt} /> : null}</EntlastenFalte></Huelle>
   );
 }
 import { RegelSchleife } from "../q1Konzept/RegelSchleife.jsx"; import { ketteResteAn } from "../ketteReste1214/schalter.js"; import KetteResteKarte, { WirkungZeilen } from "../ketteReste1214/KetteResteKarte.jsx";   // Q1 #3 (zwilling:q1_konzept_1213) · AUTO-LN groupe 2 (14.12, concept:leitstand_kette_reste_1214)
-import { leitstandResteAn } from "./resteSchalter.js"; import { PremiumDrill, PremiumSeite } from "../conceptReste/PremiumReste.jsx"; import { ketteImLeitstandAn } from "./ketteImLeitstand.js"; import { KetteImLeitstand } from "./KetteImLeitstand.jsx"; import { hfTexteAn } from "../../../lib/hotfixTexte1214.js"; import { KACHEL_CSS, kachelWorte, kachelZiel } from "../premium/kachelHf1214.jsx"; import { ketteKopfAn } from "./ketteKopf.js"; import { KetteKopf } from "./KetteKopf.jsx";
+import { leitstandResteAn } from "./resteSchalter.js"; import { PremiumDrill, PremiumSeite } from "../conceptReste/PremiumReste.jsx"; import { ketteImLeitstandAn } from "./ketteImLeitstand.js"; import { KetteImLeitstand } from "./KetteImLeitstand.jsx"; import { hfTexteAn } from "../../../lib/hotfixTexte1214.js"; import { KACHEL_CSS, kachelWorte, kachelZiel } from "../premium/kachelHf1214.jsx"; import { ketteKopfAn } from "./ketteKopf.js"; import { KetteKopf } from "./KetteKopf.jsx"; import { pruefenAn, pw, heldPruefen, verlustText } from "../../../lib/hotfixPruefenStattVerlust1215.js";

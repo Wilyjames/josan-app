@@ -1,0 +1,437 @@
+{
+ "fremd": [],
+ "zeilen": [
+  {
+   "name": "lage-390-clair.png",
+   "key": "lage",
+   "profil": "gf",
+   "view": "lage",
+   "titel": "Lage + accueil (Geschäftsführung)",
+   "full": true,
+   "breite": 390,
+   "dunkel": false,
+   "mass": {
+    "aus": {
+     "h": 16985,
+     "sw": 390,
+     "iw": 390,
+     "gruss": "",
+     "falten": 0
+    },
+    "an": {
+     "h": 4590,
+     "sw": 390,
+     "iw": 390,
+     "gruss": "Guten Tag, Maren",
+     "falten": 13
+    }
+   }
+  },
+  {
+   "name": "lage-390-sombre.png",
+   "key": "lage",
+   "profil": "gf",
+   "view": "lage",
+   "titel": "Lage + accueil (Geschäftsführung)",
+   "full": true,
+   "breite": 390,
+   "dunkel": true,
+   "mass": {
+    "aus": {
+     "h": 16939,
+     "sw": 390,
+     "iw": 390,
+     "gruss": "",
+     "falten": 0
+    },
+    "an": {
+     "h": 4673,
+     "sw": 390,
+     "iw": 390,
+     "gruss": "Guten Tag, Maren",
+     "falten": 13
+    }
+   }
+  },
+  {
+   "name": "lage-1440-clair.png",
+   "key": "lage",
+   "profil": "gf",
+   "view": "lage",
+   "titel": "Lage + accueil (Geschäftsführung)",
+   "full": true,
+   "breite": 1440,
+   "dunkel": false,
+   "mass": {
+    "aus": {
+     "h": 10449,
+     "sw": 1440,
+     "iw": 1440,
+     "gruss": "",
+     "falten": 0
+    },
+    "an": {
+     "h": 3026,
+     "sw": 1440,
+     "iw": 1440,
+     "gruss": "Guten Tag, Maren",
+     "falten": 13
+    }
+   }
+  },
+  {
+   "name": "lage-1440-sombre.png",
+   "key": "lage",
+   "profil": "gf",
+   "view": "lage",
+   "titel": "Lage + accueil (Geschäftsführung)",
+   "full": true,
+   "breite": 1440,
+   "dunkel": true,
+   "mass": {
+    "aus": {
+     "h": 10466,
+     "sw": 1440,
+     "iw": 1440,
+     "gruss": "",
+     "falten": 0
+    },
+    "an": {
+     "h": 3026,
+     "sw": 1440,
+     "iw": 1440,
+     "gruss": "Guten Tag, Maren",
+     "falten": 13
+    }
+   }
+  },
+  {
+   "name": "lage-2560-clair.png",
+   "key": "lage",
+   "profil": "gf",
+   "view": "lage",
+   "titel": "Lage + accueil (Geschäftsführung)",
+   "full": true,
+   "breite": 2560,
+   "dunkel": false,
+   "mass": {
+    "aus": {
+     "h": 9690,
+     "sw": 2560,
+     "iw": 2560,
+     "gruss": "",
+     "falten": 0
+    },
+    "an": {
+     "h": 2830,
+     "sw": 2560,
+     "iw": 2560,
+     "gruss": "Guten Tag, Maren",
+     "falten": 13
+    }
+   }
+  },
+  {
+   "name": "lage-2560-sombre.png",
+   "key": "lage",
+   "profil": "gf",
+   "view": "lage",
+   "titel": "Lage + accueil (Geschäftsführung)",
+   "full": true,
+   "breite": 2560,
+   "dunkel": true,
+   "mass": {
+    "aus": {
+     "h": 10253,
+     "sw": 2560,
+     "iw": 2560,
+     "gruss": "",
+     "falten": 0
+    },
+    "an": {
+     "h": 2895,
+     "sw": 2560,
+     "iw": 2560,
+     "gruss": "Guten Tag, Maren",
+     "falten": 13
+    }
+   }
+  },
+  {
+   "name": "wochenplan-390-clair.png",
+   "key": "wochenplan",
+   "profil": "el",
+   "view": "plan",
+   "titel": "Wochenplan (Einsatzleitung)",
+   "full": true,
+   "breite": 390,
+   "dunkel": false,
+   "mass": {
+    "aus": {
+     "h": 10345,
+     "sw": 390,
+     "iw": 390,
+     "gruss": "",
+     "falten": 0
+    },
+    "an": {
+     "h": 8831,
+     "sw": 390,
+     "iw": 390,
+     "gruss": "",
+     "falten": 13
+    }
+   }
+  },
+  {
+   "name": "wochenplan-390-sombre.png",
+   "key": "wochenplan",
+   "profil": "el",
+   "view": "plan",
+   "titel": "Wochenplan (Einsatzleitung)",
+   "full": true,
+   "breite": 390,
+   "dunkel": true,
+   "mass": {
+    "aus": {
+     "h": 10345,
+     "sw": 390,
+     "iw": 390,
+     "gruss": "",
+     "falten": 0
+    },
+    "an": {
+     "h": 8831,
+     "sw": 390,
+     "iw": 390,
+     "gruss": "",
+     "falten": 13
+    }
+   }
+  },
+  {
+   "name": "wochenplan-1440-clair.png",
+   "key": "wochenplan",
+   "profil": "el",
+   "view": "plan",
+   "titel": "Wochenplan (Einsatzleitung)",
+   "full": true,
+   "breite": 1440,
+   "dunkel": false,
+   "mass": {
+    "aus": {
+     "h": 8127,
+     "sw": 1440,
+     "iw": 1440,
+     "gruss": "",
+     "falten": 0
+    },
+    "an": {
+     "h": 6228,
+     "sw": 1440,
+     "iw": 1440,
+     "gruss": "",
+     "falten": 14
+    }
+   }
+  },
+  {
+   "name": "wochenplan-1440-sombre.png",
+   "key": "wochenplan",
+   "profil": "el",
+   "view": "plan",
+   "titel": "Wochenplan (Einsatzleitung)",
+   "full": true,
+   "breite": 1440,
+   "dunkel": true,
+   "mass": {
+    "aus": {
+     "h": 8127,
+     "sw": 1440,
+     "iw": 1440,
+     "gruss": "",
+     "falten": 0
+    },
+    "an": {
+     "h": 6228,
+     "sw": 1440,
+     "iw": 1440,
+     "gruss": "",
+     "falten": 14
+    }
+   }
+  },
+  {
+   "name": "wochenplan-2560-clair.png",
+   "key": "wochenplan",
+   "profil": "el",
+   "view": "plan",
+   "titel": "Wochenplan (Einsatzleitung)",
+   "full": true,
+   "breite": 2560,
+   "dunkel": false,
+   "mass": {
+    "aus": {
+     "h": 7669,
+     "sw": 2560,
+     "iw": 2560,
+     "gruss": "",
+     "falten": 0
+    },
+    "an": {
+     "h": 5855,
+     "sw": 2560,
+     "iw": 2560,
+     "gruss": "",
+     "falten": 14
+    }
+   }
+  },
+  {
+   "name": "wochenplan-2560-sombre.png",
+   "key": "wochenplan",
+   "profil": "el",
+   "view": "plan",
+   "titel": "Wochenplan (Einsatzleitung)",
+   "full": true,
+   "breite": 2560,
+   "dunkel": true,
+   "mass": {
+    "aus": {
+     "h": 7669,
+     "sw": 2560,
+     "iw": 2560,
+     "gruss": "",
+     "falten": 0
+    },
+    "an": {
+     "h": 5855,
+     "sw": 2560,
+     "iw": 2560,
+     "gruss": "",
+     "falten": 14
+    }
+   }
+  },
+  {
+   "name": "ma-390-clair.png",
+   "key": "ma",
+   "ma": true,
+   "titel": "Accueil du Mitarbeiter (téléphone)",
+   "full": false,
+   "breite": 390,
+   "dunkel": false,
+   "mass": {
+    "aus": {
+     "h": 844,
+     "sw": 390,
+     "iw": 390,
+     "gruss": "Di., 15.12.2026",
+     "falten": 0
+    },
+    "an": {
+     "h": 844,
+     "sw": 390,
+     "iw": 390,
+     "gruss": "Guten Tag, Linus · Di., 15.12.2026",
+     "falten": 0
+    }
+   }
+  },
+  {
+   "name": "ma-390-sombre.png",
+   "key": "ma",
+   "ma": true,
+   "titel": "Accueil du Mitarbeiter (téléphone)",
+   "full": false,
+   "breite": 390,
+   "dunkel": true,
+   "mass": {
+    "aus": {
+     "h": 844,
+     "sw": 390,
+     "iw": 390,
+     "gruss": "Di., 15.12.2026",
+     "falten": 0
+    },
+    "an": {
+     "h": 844,
+     "sw": 390,
+     "iw": 390,
+     "gruss": "Guten Tag, Linus · Di., 15.12.2026",
+     "falten": 0
+    }
+   }
+  },
+  {
+   "name": "ma-1440-clair.png",
+   "key": "ma",
+   "ma": true,
+   "titel": "Accueil du Mitarbeiter (téléphone)",
+   "full": false,
+   "breite": 1440,
+   "dunkel": false,
+   "mass": {
+    "aus": {
+     "h": 900,
+     "sw": 1440,
+     "iw": 1440,
+     "gruss": "Di., 15.12.2026",
+     "falten": 0
+    },
+    "an": {
+     "h": 900,
+     "sw": 1440,
+     "iw": 1440,
+     "gruss": "Guten Tag, Linus · Di., 15.12.2026",
+     "falten": 0
+    }
+   }
+  },
+  {
+   "name": "ma-1440-sombre.png",
+   "key": "ma",
+   "ma": true,
+   "titel": "Accueil du Mitarbeiter (téléphone)",
+   "full": false,
+   "breite": 1440,
+   "dunkel": true,
+   "mass": {
+    "aus": {
+     "h": 900,
+     "sw": 1440,
+     "iw": 1440,
+     "gruss": "Di., 15.12.2026",
+     "falten": 0
+    },
+    "an": {
+     "h": 900,
+     "sw": 1440,
+     "iw": 1440,
+     "gruss": "Guten Tag, Linus · Di., 15.12.2026",
+     "falten": 0
+    }
+   }
+  },
+  {
+   "name": "lage-falte-1440-clair",
+   "falte": "leitstand.detail",
+   "dunkel": false
+  },
+  {
+   "name": "lage-falte-1440-sombre",
+   "falte": "leitstand.detail",
+   "dunkel": true
+  },
+  {
+   "name": "wochenplan-falte-1440-clair",
+   "falte": "plan.qualitaet.planungsqualität",
+   "dunkel": false
+  },
+  {
+   "name": "wochenplan-falte-1440-sombre",
+   "falte": "plan.qualitaet.planungsqualität",
+   "dunkel": true
+  }
+ ]
+}

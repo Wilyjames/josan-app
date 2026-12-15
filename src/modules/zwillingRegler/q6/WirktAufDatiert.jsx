@@ -12,14 +12,17 @@ const name = (nr) => tt(GLIEDER[nr - 1] ? GLIEDER[nr - 1].label : String(nr));
 const wochen = (n) => `${n} ${tt(n === 1 ? "gemeinsame Woche" : "gemeinsame Wochen")}`;
 const eigene = (n) => `${n} ${tt(n === 1 ? "Woche Verlauf" : "Wochen Verlauf")}`;
 const KEIN_BEWEIS = "Ein Zusammenhang, keine Wirkung: ob die Stellschraube wirkt, zeigt nur der Vergleich vorher/nachher.";
+// REPRISE 15.12 (correction 4, R47) : une série constante sur les semaines communes n'est pas mesurée — elle est nommée.
+const flachText = (w) => (w && Array.isArray(w.flach) && w.flach.length
+  ? `${tt("nicht auswertbar, Verlauf gleichbleibend")}: ${w.flach.map((x) => `${name(x.nr)} (${wochen(x.n)})`).join(", ")}` : "");
 
 /** La même chose en une phrase (le « grund » du héros de GliederPremium). */
 export function wirkungSatzDatiert(w) {
   if (w.gemessen) {
     const mit = w.wirkt.slice(1);
-    return `${tt("Hängt zusammen mit (gemessen)")}: ${mit.length ? mit.map((x) => `${name(x.nr)} (${wochen(x.n)})`).join(", ") : tt("kein Glied danach läuft messbar mit")}`;
+    return `${tt("Hängt zusammen mit (gemessen)")}: ${mit.length ? mit.map((x) => `${name(x.nr)} (${wochen(x.n)})`).join(", ") : tt("kein Glied danach läuft messbar mit")}${flachText(w) ? ` · ${flachText(w)}` : ""}`;
   }
-  return `${tt("Verknüpft laut Modell (angenommen, nicht gemessen)")}: ${w.wirkt.map((x) => name(x.nr)).join(" → ")} · ${tt(w.grund === "flach" ? "der Verlauf ist zu gleichmäßig" : "zu wenig Verlauf")}`;
+  return `${tt("Verknüpft laut Modell (angenommen, nicht gemessen)")}: ${w.wirkt.map((x) => name(x.nr)).join(" → ")} · ${flachText(w) || tt(w.grund === "flach" ? "der Verlauf ist zu gleichmäßig" : "zu wenig Verlauf")}`;
 }
 
 /** `w` : le résultat de wirkungDatiert (datiert: true). */
@@ -33,6 +36,7 @@ export function WirktAufDatiert({ w }) {
           ? mit.map((x) => `${name(x.nr)} (${tt("Gleichlauf")} ${NF.format(x.r)} · ${wochen(x.n)})`).join(", ")
           : tt("kein Glied danach läuft messbar mit")}
         {zuWenig.length ? ` · ${tt("zu wenig Verlauf")}: ${zuWenig.join(", ")}` : ""}
+        {flachText(w) ? ` · ${flachText(w)}` : ""}
         {` · ${tt(KEIN_BEWEIS)}`}
       </small>
     );
@@ -40,7 +44,7 @@ export function WirktAufDatiert({ w }) {
   return (
     <small data-wirkung="angenommen" data-datiert="">
       {tt("Verknüpft laut Modell (angenommen, nicht gemessen)")}: {w.wirkt.map((x) => name(x.nr)).join(" → ")} · {w.grund === "flach"
-        ? tt("der Verlauf ist zu gleichmäßig, um einen Zusammenhang zu messen")
+        ? (flachText(w) || tt("der Verlauf ist zu gleichmäßig, um einen Zusammenhang zu messen"))
         : `${tt("zu wenig Verlauf")} (${w.nArt === "eigene" ? eigene(w.n || 0) : wochen(w.n || 0)}, ${tt("nötig")}: ${MIN_WOCHEN} ${tt("gemeinsame Wochen")})`}
     </small>
   );
