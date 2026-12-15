@@ -54,6 +54,7 @@
     --tp-flaeche-2: #FBF7EE;     /* tuiles, champs */
     --tp-gold-weich: #F8EFD8;    /* fond doré pâle (pastilles, actif) */
     --tp-linie: #E6E1D6;
+    --tp-linie-stark: #CFC7B6;   /* filet marqué (séparateurs, contours de champ actifs) */
     --tp-linie-leise: #EEEAE1;
     --tp-tinte: #1C2027;         /* texte principal : 16:1 */
     --tp-tinte-2: #45505F;       /* texte secondaire */
@@ -77,6 +78,7 @@
     --tp-flaeche-2: #252A33;
     --tp-gold-weich: #2A2620;
     --tp-linie: #2E3440;
+    --tp-linie-stark: #444C5A;
     --tp-linie-leise: #282D37;
     --tp-tinte: #F1ECE2;         /* 13.4:1 sur --tp-flaeche */
     --tp-tinte-2: #D3CDC1;
