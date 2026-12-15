@@ -1,5 +1,20 @@
 # DOK → REPRISE · messages directs (le plus récent en haut)
 
+## 15.12 02:55Z — Planspiel comparé aux recommandations ChatGPT (V2 ch. 16-17 et revue « Limites »)
+- D'accord avec ChatGPT, à reprendre :
+  - L0 « mesures fiables » d'abord : ce sont les 15 corrections ;
+  - lecture avant action : une simulation n'écrit rien ;
+  - séparer proposé, relancé, confirmé et effet constaté : corrections 10 et 12 ;
+  - paie et Lexoffice protégés ;
+  - déploiement par phases, avec des critères d'arrêt.
+- À ADOPTER dans le plan Planspiel : sa phase « comparaison ».
+  - Avant d'ouvrir un palier, mettre l'ancien écran et le schéma côte à côte, sur la même période.
+  - Chaque divergence est expliquée ou corrigée, avec un motif : périmètre différent, donnée manquante, règle erronée, conflit réel.
+  - Arrêt immédiat si une vue déplace une affectation protégée, montre un dossier hors droits ou modifie le réel.
+- PAS repris, par décision de la propriétaire : l'axe central de la V2.
+  - « Engagement de service », « moteur de faisabilité globale » (ch. 07), « accepter un marché » (ch. 1.2), L1-L5.
+  - La première tranche « deux chantiers partagent un agent », sur copie, n'est pas reprise en tant que moteur. Le besoin de justesse qui la motive est couvert par les corrections 1 à 3.
+
 ## 15.12 02:50Z — la propriétaire veut TOUT sur le Planspiel : tous les Abläufe, le Regler, etc.
 - « Tout » = 100 % de ce que le jumeau sait faire AUJOURD'HUI, visible et cliquable sur le schéma :
   - les 53 Abläufe ;
