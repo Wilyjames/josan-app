@@ -11,7 +11,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { FAELLE, md5, REGLER_SCHLUESSEL } from "./_funktion-regler-aus.js";
 
 const DATEI = path.join(process.cwd(), "src/modules/tagesbericht/__tests__/fixtures/zwilling-funktion-regler-1204-aus.json");
@@ -32,7 +32,9 @@ const AUS = [undefined, "aus", "AN", "true", ""];
 const mit = (w) => (w === undefined ? {} : { [REGLER_SCHLUESSEL]: w });
 const SSR = NAMEN.filter((n) => n !== "rein");
 
-describe("lot T7 — AUS à l'octet (rendu serveur, calculs purs)", () => {
+describe("lot T7 — AUS à l'octet (rendu serveur, calculs purs)", () => {   // FUSION (15.12, ordre DOK) : horloge FIGÉE au 04.12.2026 12:00Z (base 0f97a0f99a où les empreintes ont été prises) — « tab » changeait après minuit à Berlin ; assertions inchangées
+  beforeAll(() => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-12-04T12:00:00Z")); });
+  afterAll(() => { vi.useRealTimers(); });
   it("la base et les cas", () => {
     expect(BASIS.basis).toBe("0f97a0f99a");
     expect(BASIS.schluessel).toBe(REGLER_SCHLUESSEL);
