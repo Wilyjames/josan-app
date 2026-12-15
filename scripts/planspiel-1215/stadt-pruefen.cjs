@@ -299,7 +299,7 @@ async function sammeln(page) {
   for (const x of woP) if (!x.ok) push("toutes", `mot obligatoire « ${x.x.wort.slice(0, 70)} » introuvable (${x.x.wann})`);
   for (const [sch, l] of Object.entries(proSchicht(planFehlt))) push(sch, `ids sans place dans le plan 2D (ZS.platz manquant) : ${l.join(", ")}`);
   if (fehler.length) push("toutes", `${fehler.length} erreurs de console (voir §1)`);
-  for (const s of ["kern", "kette", "netz", "zeit", "wechsel", "toutes", "?"]) if (manq[s]) { const l = manq[s]; zeilen.push(`### ${s} — ${l.length} point(s)${daten.schichten.includes(s) || s === "toutes" || s === "?" ? "" : " (couche absente du build)"}`, ``, ...l.slice(0, 120).map((t) => `- ${t.replace(/\|/g, "/")}`), l.length > 120 ? `- … et ${l.length - 120} de plus (voir pruefung.json)` : "", ``); }
+  for (const s of ["kern", "kette", "netz", "zeit", "wechsel", "toutes", "?"]) if (manq[s]) { const l = [...manq[s].filter((t) => !/^(élément|interaction)/.test(t)), ...manq[s].filter((t) => /^(élément|interaction)/.test(t))]; zeilen.push(`### ${s} — ${l.length} point(s)${daten.schichten.includes(s) || s === "toutes" || s === "?" ? "" : " (couche absente du build)"}`, ``, ...l.slice(0, 120).map((t) => `- ${t.replace(/\|/g, "/")}`), l.length > 120 ? `- … et ${l.length - 120} de plus (voir pruefung.json)` : "", ``); }
   zeilen.push(`## 8. Captures`, ``, ...captures.map((c) => `- \`${c}\``), ``);
   fs.writeFileSync(path.join(D, "stadt/PRUEFUNG.md"), zeilen.join("\n"));
   fs.writeFileSync(path.join(AUS, "pruefung.json"), JSON.stringify({ fps, fehler, ueb, COUNTS, elemente: [...EL.values()].map((x) => ({ id: x.e.id, wie: x.wie, ids: x.ids.slice(0, 5) })), ww: WW.map((x) => ({ id: x.w.id, wie: x.wie })), manq }, null, 1));
