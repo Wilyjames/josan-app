@@ -7,6 +7,8 @@
 //  quellen attendues par les factices (celles que l'écran a déjà chargées, rien de neuf côté serveur) :
 //   · regler    : la réponse de reglerPorten().lesen() (zwilling_regler_lesen) — fristen, ziele, darf_regeln
 //   · leitstand : la réponse de useLeitstandDaten (leitstand/laden.js) — non lue par les factices (« nicht gemessen »)
+//   · karte     : readFromKarte() (lib/schalterKarte.js), pour les lecteurs qui lisent la carte des clés
+//  Avec l'hôte H1 fusionné, host/leser.js#alleLesen → quellenFuer donne à chaque vrai lecteur la forme qu'il attend.
 // ============================================================
 
 const FAKTISCH = "faktisch";
@@ -42,8 +44,20 @@ export function leserWaehlen(module = {}) {
 }
 export const LESER_VUES = leserWaehlen(import.meta.glob("../../lesen/*.js", { eager: true }));
 
-/** Chaque lecteur sur les mêmes quellen ; un lecteur qui jette = tout « nicht gemessen » pour lui. */
-export function vuesLesen(quellen, { profil = null, heute = null } = {}, leser = LESER_VUES) {
+// L'hôte H1 (host/leser.js · alleLesen) donne à chaque vrai lecteur SES quellen (quellenFuer) ; pris s'il existe.
+export function hostWaehlen(module = {}) {
+  for (const m of Object.values(module || {})) if (m && typeof m.alleLesen === "function") return m.alleLesen;
+  return null;
+}
+const HOST_LESEN = hostWaehlen(import.meta.glob("../leser.js", { eager: true }));
+
+/** Chaque lecteur ; un lecteur qui jette = tout « nicht gemessen » pour lui. Sans `leser` explicite et avec l'hôte H1 :
+ *  host.alleLesen (chaque lecteur reçoit la forme de son en-tête) ; sinon chaque lecteur reçoit `quellen` tel quel. */
+export function vuesLesen(quellen, { profil = null, heute = null } = {}, leser = undefined, host = HOST_LESEN) {
+  if (leser === undefined && host) {
+    try { return host(quellen || {}, { profil, heute }); } catch { /* repli : les lecteurs un par un */ }
+  }
+  leser = leser || LESER_VUES;
   const aus = {};
   for (const [n, f] of Object.entries(leser)) {
     try {
