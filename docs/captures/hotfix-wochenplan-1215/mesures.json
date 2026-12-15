@@ -1,0 +1,330 @@
+{
+ "wurzel": "josan-app",
+ "fremd": [],
+ "zeilen": [
+  {
+   "name": "plan-1440-clair",
+   "an": false,
+   "rem": 16,
+   "kontrast": {},
+   "planTopRem": 41.09,
+   "karten": 0,
+   "zwilling": [
+    "ABDECKUNG DER NÄCHSTEN WOCHEN KW 51: 14 Schichttage noch nicht besetzt 5 Personen haben ihre Verfügbarkeit noch nicht bestätigt KW 51 im Plan öffnen Details",
+    "UHRZEIT FEHLT 1 Schicht ohne vollständige Uhrzeit (Ende fehlt) — zählen 0 Std., auch im Lohn: bitte im Wochenplan ergänzen KW 51 · ab 01.12. KW 51 im Plan öffnen Details",
+    "ABLAUF DER NÄCHSTEN WOCHE KW 52: 1 Schicht ohne Person KW 52 im Plan öffnen Details",
+    "GEWOHNHEIT DER WOCHE Gewohnheit KW 51: nicht gemessen Details"
+   ],
+   "bergfeld": {
+    "etiketten": 19,
+    "resuemee": "",
+    "zahl": "",
+    "hoeheRem": 9.3
+   },
+   "hafenkante": {
+    "etiketten": 6,
+    "resuemee": "",
+    "zahl": "",
+    "hoeheRem": 6.58
+   },
+   "sw": 1440,
+   "iw": 1440,
+   "sprung": {
+    "nameOben": 93,
+    "klebtBis": 153,
+    "verdeckt": true
+   }
+  },
+  {
+   "name": "plan-1440-clair",
+   "an": true,
+   "rem": 16,
+   "kontrast": {
+    "resuemee": 5.85,
+    "details": 6.7,
+    "satz": 16.34,
+    "kontext": 5.78,
+    "aktion": 5.85,
+    "tagWas": 8.18
+   },
+   "planTopRem": 37.69,
+   "karten": 1,
+   "zwilling": [
+    "ABDECKUNG DER NÄCHSTEN WOCHEN KW 51: 14 Schichttage noch nicht besetzt 5 Personen haben ihre Verfügbarkeit noch nicht bestätigt KW 51 im Plan öffnen Details",
+    "UHRZEIT FEHLT 1 Schicht ohne vollständige Uhrzeit (Ende fehlt) — zählen 0 Std., auch im Lohn: bitte im Wochenplan ergänzen KW 51 · ab 01.12. KW 51 im Plan öffnen Details",
+    "ABLAUF DER NÄCHSTEN WOCHE KW 52: 1 Schicht ohne Person KW 52 im Plan öffnen Details",
+    "GEWOHNHEIT DER WOCHE Gewohnheit KW 51: nicht gemessen Details"
+   ],
+   "bergfeld": {
+    "etiketten": 0,
+    "resuemee": "⚠\n7 Hinweise zur 24-Std.-Abdeckung",
+    "zahl": "7",
+    "hoeheRem": 5.94
+   },
+   "hafenkante": {
+    "etiketten": 0,
+    "resuemee": "⚠\n1 Hinweis zur 24-Std.-Abdeckung",
+    "zahl": "1",
+    "hoeheRem": 5.94
+   },
+   "sw": 1440,
+   "iw": 1440,
+   "kontrastOffen": {
+    "resuemee": 5.85,
+    "details": 6.7,
+    "satz": 16.34,
+    "kontext": 5.78,
+    "aktion": 5.85,
+    "tagWas": 8.18
+   },
+   "sprung": {
+    "nameOben": 180,
+    "klebtBis": 161,
+    "verdeckt": false
+   }
+  },
+  {
+   "name": "plan-1440-sombre",
+   "an": false,
+   "rem": 16,
+   "kontrast": {},
+   "planTopRem": 41.09,
+   "karten": 0,
+   "zwilling": [
+    "ABDECKUNG DER NÄCHSTEN WOCHEN KW 51: 14 Schichttage noch nicht besetzt 5 Personen haben ihre Verfügbarkeit noch nicht bestätigt KW 51 im Plan öffnen Details",
+    "UHRZEIT FEHLT 1 Schicht ohne vollständige Uhrzeit (Ende fehlt) — zählen 0 Std., auch im Lohn: bitte im Wochenplan ergänzen KW 51 · ab 01.12. KW 51 im Plan öffnen Details",
+    "ABLAUF DER NÄCHSTEN WOCHE KW 52: 1 Schicht ohne Person KW 52 im Plan öffnen Details",
+    "GEWOHNHEIT DER WOCHE Gewohnheit KW 51: nicht gemessen Details"
+   ],
+   "bergfeld": {
+    "etiketten": 19,
+    "resuemee": "",
+    "zahl": "",
+    "hoeheRem": 9.3
+   },
+   "hafenkante": {
+    "etiketten": 6,
+    "resuemee": "",
+    "zahl": "",
+    "hoeheRem": 6.58
+   },
+   "sw": 1440,
+   "iw": 1440,
+   "sprung": {
+    "nameOben": 93,
+    "klebtBis": 153,
+    "verdeckt": true
+   }
+  },
+  {
+   "name": "plan-1440-sombre",
+   "an": true,
+   "rem": 16,
+   "kontrast": {
+    "resuemee": 8.37,
+    "details": 8.63,
+    "satz": 13.21,
+    "kontext": 6.34,
+    "aktion": 8.54,
+    "tagWas": 7.2
+   },
+   "planTopRem": 37.69,
+   "karten": 1,
+   "zwilling": [
+    "ABDECKUNG DER NÄCHSTEN WOCHEN KW 51: 14 Schichttage noch nicht besetzt 5 Personen haben ihre Verfügbarkeit noch nicht bestätigt KW 51 im Plan öffnen Details",
+    "UHRZEIT FEHLT 1 Schicht ohne vollständige Uhrzeit (Ende fehlt) — zählen 0 Std., auch im Lohn: bitte im Wochenplan ergänzen KW 51 · ab 01.12. KW 51 im Plan öffnen Details",
+    "ABLAUF DER NÄCHSTEN WOCHE KW 52: 1 Schicht ohne Person KW 52 im Plan öffnen Details",
+    "GEWOHNHEIT DER WOCHE Gewohnheit KW 51: nicht gemessen Details"
+   ],
+   "bergfeld": {
+    "etiketten": 0,
+    "resuemee": "⚠\n7 Hinweise zur 24-Std.-Abdeckung",
+    "zahl": "7",
+    "hoeheRem": 5.94
+   },
+   "hafenkante": {
+    "etiketten": 0,
+    "resuemee": "⚠\n1 Hinweis zur 24-Std.-Abdeckung",
+    "zahl": "1",
+    "hoeheRem": 5.94
+   },
+   "sw": 1440,
+   "iw": 1440,
+   "kontrastOffen": {
+    "resuemee": 8.37,
+    "details": 8.63,
+    "satz": 13.21,
+    "kontext": 6.34,
+    "aktion": 8.54,
+    "tagWas": 7.2
+   },
+   "sprung": {
+    "nameOben": 180,
+    "klebtBis": 161,
+    "verdeckt": false
+   }
+  },
+  {
+   "name": "plan-390-clair",
+   "an": false,
+   "rem": 16,
+   "kontrast": {},
+   "planTopRem": 69.57,
+   "karten": 0,
+   "zwilling": [
+    "KW 51: 14 Schichttage noch nicht besetzt KW 51 im Plan öffnen Details",
+    "1 Schicht ohne vollständige Uhrzeit (Ende fehlt) — zählen 0 Std., auch im Lohn: bitte im Wochenplan ergänzen KW 51 im Plan öffnen Details",
+    "KW 52: 1 Schicht ohne Person KW 52 im Plan öffnen Details",
+    "Gewohnheit KW 51: nicht gemessen Details"
+   ],
+   "bergfeld": {
+    "etiketten": 19,
+    "resuemee": "",
+    "zahl": "",
+    "hoeheRem": 43.44
+   },
+   "hafenkante": {
+    "etiketten": 6,
+    "resuemee": "",
+    "zahl": "",
+    "hoeheRem": 26.38
+   },
+   "sw": 390,
+   "iw": 390,
+   "sprung": {
+    "nameOben": 142,
+    "klebtBis": 189,
+    "verdeckt": true
+   }
+  },
+  {
+   "name": "plan-390-clair",
+   "an": true,
+   "rem": 16,
+   "kontrast": {
+    "resuemee": 5.85,
+    "details": 6.7,
+    "satz": 16.34,
+    "kontext": 5.78,
+    "aktion": 5.85,
+    "tagWas": 8.18
+   },
+   "planTopRem": 69.76,
+   "karten": 1,
+   "zwilling": [
+    "KW 51: 14 Schichttage noch nicht besetzt 5 Personen haben ihre Verfügbarkeit noch nicht bestätigt KW 51 im Plan öffnen Details",
+    "1 Schicht ohne vollständige Uhrzeit (Ende fehlt) — zählen 0 Std., auch im Lohn: bitte im Wochenplan ergänzen KW 51 · ab 01.12. KW 51 im Plan öffnen Details",
+    "KW 52: 1 Schicht ohne Person KW 52 im Plan öffnen Details",
+    "Gewohnheit KW 51: nicht gemessen Details"
+   ],
+   "bergfeld": {
+    "etiketten": 0,
+    "resuemee": "⚠\n7 Hinweise zur 24-Std.-Abdeckung",
+    "zahl": "7",
+    "hoeheRem": 22.94
+   },
+   "hafenkante": {
+    "etiketten": 0,
+    "resuemee": "⚠\n1 Hinweis zur 24-Std.-Abdeckung",
+    "zahl": "1",
+    "hoeheRem": 22.94
+   },
+   "sw": 390,
+   "iw": 390,
+   "kontrastOffen": {
+    "resuemee": 5.85,
+    "details": 6.7,
+    "satz": 16.34,
+    "kontext": 5.78,
+    "aktion": 5.85,
+    "tagWas": 8.18
+   },
+   "sprung": {
+    "nameOben": 207,
+    "klebtBis": 189,
+    "verdeckt": false
+   }
+  },
+  {
+   "name": "plan-390-sombre",
+   "an": false,
+   "rem": 16,
+   "kontrast": {},
+   "planTopRem": 69.57,
+   "karten": 0,
+   "zwilling": [
+    "KW 51: 14 Schichttage noch nicht besetzt KW 51 im Plan öffnen Details",
+    "1 Schicht ohne vollständige Uhrzeit (Ende fehlt) — zählen 0 Std., auch im Lohn: bitte im Wochenplan ergänzen KW 51 im Plan öffnen Details",
+    "KW 52: 1 Schicht ohne Person KW 52 im Plan öffnen Details",
+    "Gewohnheit KW 51: nicht gemessen Details"
+   ],
+   "bergfeld": {
+    "etiketten": 19,
+    "resuemee": "",
+    "zahl": "",
+    "hoeheRem": 43.44
+   },
+   "hafenkante": {
+    "etiketten": 6,
+    "resuemee": "",
+    "zahl": "",
+    "hoeheRem": 26.38
+   },
+   "sw": 390,
+   "iw": 390,
+   "sprung": {
+    "nameOben": 142,
+    "klebtBis": 189,
+    "verdeckt": true
+   }
+  },
+  {
+   "name": "plan-390-sombre",
+   "an": true,
+   "rem": 16,
+   "kontrast": {
+    "resuemee": 8.37,
+    "details": 8.63,
+    "satz": 13.21,
+    "kontext": 6.34,
+    "aktion": 8.54,
+    "tagWas": 7.2
+   },
+   "planTopRem": 69.76,
+   "karten": 1,
+   "zwilling": [
+    "KW 51: 14 Schichttage noch nicht besetzt 5 Personen haben ihre Verfügbarkeit noch nicht bestätigt KW 51 im Plan öffnen Details",
+    "1 Schicht ohne vollständige Uhrzeit (Ende fehlt) — zählen 0 Std., auch im Lohn: bitte im Wochenplan ergänzen KW 51 · ab 01.12. KW 51 im Plan öffnen Details",
+    "KW 52: 1 Schicht ohne Person KW 52 im Plan öffnen Details",
+    "Gewohnheit KW 51: nicht gemessen Details"
+   ],
+   "bergfeld": {
+    "etiketten": 0,
+    "resuemee": "⚠\n7 Hinweise zur 24-Std.-Abdeckung",
+    "zahl": "7",
+    "hoeheRem": 22.94
+   },
+   "hafenkante": {
+    "etiketten": 0,
+    "resuemee": "⚠\n1 Hinweis zur 24-Std.-Abdeckung",
+    "zahl": "1",
+    "hoeheRem": 22.94
+   },
+   "sw": 390,
+   "iw": 390,
+   "kontrastOffen": {
+    "resuemee": 8.37,
+    "details": 8.63,
+    "satz": 13.21,
+    "kontext": 6.34,
+    "aktion": 8.54,
+    "tagWas": 7.2
+   },
+   "sprung": {
+    "nameOben": 207,
+    "klebtBis": 189,
+    "verdeckt": false
+   }
+  }
+ ]
+}
