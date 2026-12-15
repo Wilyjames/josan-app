@@ -277,7 +277,7 @@
       <div class="zps-karte-kopf"><div><span class="zps-plan">Übungswelt · Kapitel 16</span><h2>Montagmorgen, Schritt für Schritt</h2></div>
       <p>Was der Zwilling wirklich tut, wird gespielt. Was er noch nicht tut, steht als „noch nicht programmiert“ da — nie vorgetäuscht.</p></div>
       <div class="zps-steuer"><button class="zps-knopf zps-klick" data-montag="weiter">${S.montag >= MONTAG.length ? "Nochmal von vorn" : S.montag === 0 ? "Abspielen" : "Nächster Schritt"}</button><span class="zps-klein">${Math.min(S.montag, MONTAG.length)} von ${MONTAG.length} Schritten · Baustelle B (erfunden)</span></div>
-      <div class="zps-zeit">${MONTAG.map(([z, t, ps], i) => `<div class="zps-zt" ${i < S.montag ? "data-an" : ""}><b>${z}</b><div><h3>${esc(t)}</h3><ul>${ps.map(([p, ja]) => `<li>${ja ? "" : '<span class="zps-pille" data-ton="leer">noch nicht programmiert</span> '}${esc(p)}</li>`).join("")}</ul></div></div>`).join("")}</div>
+      <div class="zps-zeit">${MONTAG.map(([z, t, ps], i) => `<div class="zps-zt" ${i < S.montag ? "data-an" : ""}><b>${z}</b><div><h3>${esc(t)}</h3><ul class="zps-mo">${ps.map(([p, ja]) => `<li ${ja ? "data-ja" : ""}>${ja ? "" : '<span class="zps-mo-nein">noch nicht programmiert</span>'}${esc(p)}</li>`).join("")}</ul></div></div>`).join("")}</div>
       ${woher("montag.schritte")}
     </section>`;
   }
@@ -312,7 +312,7 @@
     const max = lad[0][1];
     const offen = S.modulBereich || bereiche[0];
     return `<section class="zps-karte" id="module">
-      <div class="zps-karte-kopf"><div><span class="zps-plan">Module, Katalog, Verteilung</span><h2>${z.module.ist} Module · ${z.katalog.ist} Einträge · ${A.zahl(sch.gesamt)} Schalter</h2></div>
+      <div class="zps-karte-kopf"><div><span class="zps-plan">Module, Katalog, Verteilung</span><h2>${z.module.ist} Module · ${z.katalog.ist} Einträge · ${A.zahl(sch.gesamt)} Schalter</h2><span class="zps-klein">gezählt im Code · Konzept: ${z.module.konzept} / ${A.zahl(z.schalter.konzept)}</span></div>
       <p>Die Einträge des Katalogs sind die Hebel. Jeder trägt seine Profile. Die Verteilung wird so gezeigt, wie sie heute läuft: vier Wege nebeneinander, nicht verschmolzen.</p></div>
       <div class="zps-zeile4">
         <div class="zps-zahlbox"><b>${k.nachArt.entscheidung}</b><span>Entscheidungen</span></div><div class="zps-zahlbox"><b>${k.nachArt.aktion}</b><span>Aktionen</span></div>
@@ -368,7 +368,7 @@
       </header>
       <nav class="zps-nav" aria-label="Abschnitte">${[["plan-a", "Die Stunde"], ["plan-b", "Organisation"], ["plan-c", "Dinge"], ["ablaeufe", "Abläufe"], ["undwenn", "Und wenn?"], ["montag", "Montagmorgen"], ["faehigkeiten", "Fähigkeiten"], ["module", "Module"], ["nicht", "Nicht drin"]].map(([h, t]) => `<a href="#${h}">${t}</a>`).join("")}</nav>
       ${PlanA()}${PlanB()}${PlanC()}${AblaeufeSicht()}${UndWenn()}${MontagMorgen()}${FaehigkeitenOrgane()}${ModuleVerteilung()}${NichtImPlanspiel()}
-      <p class="zps-fuss">Listen aus dem Code: ${z.katalog.ist} Katalog-Einträge · ${z.ablaeufe.ist} Abläufe · ${z.signale.ist} Signale · ${z.profile.ist} Profile · ${z.funktionen.ist} Funktionen · ${z.module.ist} Module · ${z.ketten.ist} Ketten · ${A.zahl(z.schalter.ist)} Schalter.<br>Zahlen der Kette: gerechnet von stundenKette.js auf der Übungswelt (erfunden). Kein echter Name, kein Lohnbetrag.</p>
+      <p class="zps-fuss">Listen aus dem Code: ${z.katalog.ist} Katalog-Einträge · ${z.ablaeufe.ist} Abläufe · ${z.signale.ist} Signale · ${z.profile.ist} Profile · ${z.funktionen.ist} Funktionen · ${z.module.ist} Module · ${z.ketten.ist} Ketten · ${A.zahl(z.schalter.ist)} Schalter <span>(Konzept: ${z.module.konzept} Module / ${A.zahl(z.schalter.konzept)} Schalter)</span>.<br>Zahlen der Kette: gerechnet von stundenKette.js auf der Übungswelt (erfunden). Kein echter Name, kein Lohnbetrag.</p>
     </div>`;
   }
 
