@@ -163,6 +163,9 @@
 .pl-start b{display:block;font-size:1rem;font-weight:700;color:#F2F7FA}
 .pl-start p{margin:.25rem 0 .625rem;font-size:.875rem;line-height:1.5;color:#C9DAE6}
 .pl-start div{display:flex;gap:.5rem;flex-wrap:wrap}
+.pl-start-k{display:flex;align-items:center;gap:.375rem;margin:0 0 .375rem;font-size:.6875rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#9FEAFF}
+.pl-start-k i{display:inline-grid;place-items:center;font-style:normal}
+.pl-start .pl-kn svg{flex:none}
 .pl-start .pl-zu{position:absolute;top:.375rem;right:.375rem}
 
 /* ---------- le panneau : la fiche d'un objet, ou une des cinq questions ---------- */

@@ -48,6 +48,8 @@
       if (/machbar/i.test(`${e.k} ${e.n}`) && e.art !== "sperre") { e.zu = true; e.reg = [MACHBAR_SATZ, ...(e.reg || [])]; }
       // la production d'aujourd'hui (68cdb3a561, carte du 15.12.) : ce que le relevé disait autrement
       if (/^soll\.bedingung\.(?!zurueck)/.test(e.k) && e.art !== "sperre") { e.zu = true; e.reg = [BED_SOLL_SATZ, ...(e.reg || [])]; e.quelleApp = "supabase/migrations/20261213740200_zwilling_q1_soll_garde.sql:38"; }
+      // dans l'app : la valeur RÉELLE de la Zwilling-Steuerung (window.PL_APP.werte, lue au serveur) remplace celle du code
+      { const LV = window.PL_APP && window.PL_APP.werte; if (LV && Object.prototype.hasOwnProperty.call(LV, e.k) && LV[e.k] != null) { e.s = LV[e.k]; e.live = true; } }
       const kn = /^korr\.(\d+)$/.exec(e.k); if (kn && KORR_PROD[kn[1]]) { e.art = "sperre"; e.prog = true; e.s = true; e.reg = [`Geliefert und in der Produktion eingeschaltet (${KORR_PROD[kn[1]]}).`]; }
       const pk = PROD_SCHLUESSEL[e.k]; if (pk) { const z = (PL.schluessel(pk) || [])[0]; e.s = z && z.z ? z.z === "an" || z.z === "ein" : null; e.prod = pk; }
       return e; });
@@ -164,7 +166,9 @@
   }
   const gliedHebel = (n) => { if (!E) return null; try { return E.regelschleife.gliedHebel(n); } catch (e) { return null; } };
 
-  PL.motor = { MOTOR, echt: !!E, an: (fn) => HOERER.push(fn), katalog, fuer, eins, key, hat, wert, schritt, text, pruefen, optSperre, LOHN_SATZ, MACHBAR_SATZ, speichern, zurueck, allesZurueck, darfStellen, LEITUNG, NUR_LEITUNG,
+  // les valeurs réelles changent (un réglage fait dans la Steuerung) : on relit le catalogue et on repeint
+  function liveSetzen(w) { if (!window.PL_APP) return; window.PL_APP.werte = w || null; STELL = null; NACH_ORT = null; NACH_K = null; HOERER.forEach((f) => { try { f({ live: true }); } catch (e) { /* un écouteur */ } }); }
+  PL.motor = { liveSetzen, MOTOR, echt: !!E, an: (fn) => HOERER.push(fn), katalog, fuer, eins, key, hat, wert, schritt, text, pruefen, optSperre, LOHN_SATZ, MACHBAR_SATZ, speichern, zurueck, allesZurueck, darfStellen, LEITUNG, NUR_LEITUNG,
     rolle: (r) => { if (r) rolle = r; return rolle; }, ebene: (e) => { if (e !== undefined) ebene = e; return ebene; },
     start: () => { const ok = echtStarten(); KETTE = null; return ok; }, kette, ketteJetzt, neu: () => { KETTE = null; }, gewichte, sollZeilen, erkennen, ausloeser, ausfall, netz, draht, netzStufe,
     STUFEN, DU, BEREICHE, DOMAENEN, DOM_BEREICH, domStand, schleife, gliedHebel, selbstGlobal, selbstStufe, autopilotAn, stufe5An, version: () => (E ? E.version : null) };

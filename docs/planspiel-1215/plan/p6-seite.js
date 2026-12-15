@@ -15,7 +15,7 @@
   app.innerHTML = `<div class="pl${APP ? " pl-in-app" : ""}"><header class="pl-kopf">${APP ? `<div class="pl-titel"><small class="pl-eyebrow">Mein Zwilling · Planspiel</small><b>Dein Betrieb als Stadt</b><span class="pl-du"></span></div>` : `<div class="pl-marke"><i>Z</i></div>
 <div class="pl-titel"><b>Der Zwilling als Stadt</b><span>Oben denkt der Zwilling · am Fluss arbeitet das Büro · auf der Insel macht der Mitarbeiter die Stunde · die Bahn ist der Weg der Stunde</span></div>`}
 <div class="pl-werk">${APP ? "" : `<button class="pl-wk ich" data-auf="ich" aria-haspopup="dialog"></button>`}<button class="pl-wk finden" data-auf="finden" aria-haspopup="dialog" aria-label="Alles finden"></button>
-<span class="pl-wk-g"><button class="pl-wk rund" data-z="aus" aria-label="Kleiner">−</button><button class="pl-wk rund" data-z="ein" aria-label="Größer">+</button><button class="pl-wk breit" data-z="ganz">Ganze Stadt</button></span></div></header>
+<span class="pl-wk-g"><button class="pl-wk rund" data-z="aus" aria-label="Kleiner">−</button><button class="pl-wk rund" data-z="ein" aria-label="Größer">+</button><button class="pl-wk breit" data-z="ganz">Ganze Stadt</button></span>${APP ? `<button class="pl-wk voll" data-z="voll" aria-pressed="false" aria-label="Vollbild" title="Vollbild"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Vollbild</span></button>` : ""}</div></header>
 <main class="pl-buehne"><div class="pl-karte" id="pl-buehne"></div>
 <section class="pl-start" hidden></section>
 <details class="pl-zeichen"><summary>Zeichen</summary><ul></ul></details>
@@ -277,7 +277,17 @@
     decke.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.matches("input")) { const b = decke.querySelector(".pl-fund button.pl-z"); if (b) b.click(); } });
 
     // ---------- les gestes de la page ----------
-    $(".pl-werk").addEventListener("click", (e) => { const b = e.target.closest("[data-z],[data-auf]"); if (!b) return; if (b.dataset.auf) return deckeAuf(b.dataset.auf); if (b.dataset.z === "ganz") K.ganz(); else K.zoom(b.dataset.z === "ein" ? 1.45 : 1 / 1.45); });
+    // « Vollbild » (dans l'app) : la ville seule sur tout l'écran ; l'API plein écran si le navigateur la donne, sinon la page
+    // couvre la fenêtre. Échap ou le même bouton en sort.
+    const vollAn = () => wurzel.classList.contains("pl-voll");
+    const vollSetzen = (an) => { wurzel.classList.toggle("pl-voll", an); const vb = $(".pl-wk.voll"); if (vb) { vb.setAttribute("aria-pressed", String(an)); vb.querySelector("span").textContent = an ? "Vollbild beenden" : "Vollbild"; } setTimeout(() => einsatz(true), 60); };
+    const voll = async () => {
+      if (vollAn()) { try { if (document.fullscreenElement) await document.exitFullscreen(); } catch (e) { /* déjà sorti */ } return vollSetzen(false); }
+      vollSetzen(true); try { if (wurzel.requestFullscreen) await wurzel.requestFullscreen(); } catch (e) { /* refusé : la page couvre la fenêtre */ }
+    };
+    document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && vollAn()) vollSetzen(false); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && vollAn() && !document.fullscreenElement) { vollSetzen(false); } });
+    $(".pl-werk").addEventListener("click", (e) => { const b = e.target.closest("[data-z],[data-auf]"); if (!b) return; if (b.dataset.auf) return deckeAuf(b.dataset.auf); if (b.dataset.z === "voll") return voll(); if (b.dataset.z === "ganz") K.ganz(); else K.zoom(b.dataset.z === "ein" ? 1.45 : 1 / 1.45); });
     fragenEl.addEventListener("click", (e) => { const b = e.target.closest("[data-frage]"); if (b) frage(b.dataset.frage); });
     frageEl.addEventListener("click", (e) => {
       const t = e.target.closest("[data-fzu],[data-fach],[data-auf],[data-lauf],[data-zurueck],[data-alleszurueck],[data-stgeh]"), d = t ? t.dataset : {};
@@ -309,10 +319,12 @@
       if (S.aktiv() && !/^(INPUT|TEXTAREA)$/.test((e.target.tagName || "")) && !(e.target.closest && e.target.closest("[data-schiene]")) && S.taste(e)) e.preventDefault();
     });
     window.addEventListener("resize", () => { if (wurzel.isConnected) einsatz(); });
+    // dans l'app : « In „Mein Zwilling“ erledigen » ramène à l'écran d'hier, où le geste réel se fait
+    wurzel.addEventListener("click", (e) => { const t = e.target.closest && e.target.closest("[data-mz]"); if (t && APP && typeof APP.zuMeinZwilling === "function") { e.stopPropagation(); APP.zuMeinZwilling(); } }, true);
 
     // ---------- départ ----------
     kopfMalen(); fragenMalen(); markenSetzen(); seiteZeigen(true);
-    if (!merkLesen().start) { startEl.hidden = false; startEl.innerHTML = `<button class="pl-zu" data-zu="1" aria-label="Schließen">×</button><b>Dein Betrieb als Stadt</b><p>Tippe ein Gebäude an: die Stadt zeigt seine Verbindungen, und daneben steht, was dort passiert und was du einstellen kannst.</p><div><button class="pl-kn haupt" data-spiel="tour">${K.bild("spiel", 15)} Rundgang</button><button class="pl-kn" data-spiel="kreis">Der Regelkreis</button></div>`; }
+    if (!merkLesen().start) { startEl.hidden = false; startEl.innerHTML = `<button class="pl-zu" data-zu="1" aria-label="Schließen">×</button><span class="pl-start-k"><i>${K.bild("stadt", 14)}</i>Planspiel · So geht's</span><b>Dein Betrieb als Stadt</b><p>Tippe ein Gebäude an: die Stadt zeigt seine Verbindungen, und daneben steht, was dort passiert und was du einstellen kannst.</p><div><button class="pl-kn haupt" data-spiel="tour">${K.bild("spiel", 15)} Rundgang</button><button class="pl-kn" data-spiel="kreis">${K.bild("regler", 15)} Der Regelkreis</button></div>`; }
     window.PL_SEITE = { frage, oeffne, oeffneZeile, bezuegeVon, dauerStart, ich: (p) => { if (!APP && p && hat(p) && p !== "lohn") { ICH = p; M.rolle(p); kopfMalen(); } return ICH; }, stand: () => ({ frage: FRAGE, ich: ICH, karte: B.id(), zeile: B.zeile(), spielt: S.aktiv(), dauer: !!DAUER }) };
     window.PL_BEREIT = true;
   } catch (e) { console.error(e); app.textContent = `Fehler: ${e.message}`; }
