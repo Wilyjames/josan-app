@@ -8,10 +8,17 @@ import path from "node:path";
 import KATALOG from "../../../../../docs/ZWILLING-1213/KATALOG-1213.json";
 import MODELLE from "../../../tagesbericht/__tests__/fixtures/ablaeufe-prod-20261207-nach-v1.json";
 import MAQ from "./fixtures/maquette-v23-fiche.json";
+import VERBOTEN from "./fixtures/verboten-1215.json";
 import RELEVE from "../fiche.gen.json";
+import { hatMenge, istUebung, istMessung, satzSaeubern, faktSaeubern, nameSaeubern, NICHT_GELESEN as NG, LOHN_SATZ_EINSTELLEN } from "../ficheSaeubern.js";
 import * as E from "../../../../lib/entscheidungen.js";
 import { REGEL_ANKER } from "../../../zwillingRegler/anker.js";
-import { DROLE_LABEL, DISPO_ALLOW } from "../../../../lib/roles.js";
+import { DROLE_LABEL, DISPO_ALLOW, DROLE_START } from "../../../../lib/roles.js";
+import { PROFIL_REGELKREISE } from "../../../zwillingRegler/etape4/profilRegelkreis.js";
+import { HEBEL } from "../../../zwillingRegler/leitstand/ziele.js";
+import { KOMPASS_SCHWERPUNKT } from "../../../../lib/kompass.js";
+import { WO_PROFIL } from "../../../tagesbericht/ablaufSicht.js";
+import { VERTRETUNG_VORSCHLAG } from "../../../zwillingRegler/vertretungVorschlag.js";
 import { lesenFiche, ELEMENT_IDS, CODE, BAHNHOF, NICHT_GEMESSEN, NICHT_GELESEN, profilSchritte, zeilenAn, kanalVon, klar, GESCHUETZT_STANDARD } from "../fiche.js";
 
 const WURZEL = path.resolve(__dirname, "../../../../..");
@@ -20,7 +27,8 @@ const SIGNAL_REGELN = [];
 for (const v of Object.values(E)) if (Array.isArray(v) && v[0] && v[0].regel && v[0].text) SIGNAL_REGELN.push(...v);
 const SIGNAL_TEXTE = Object.fromEntries(SIGNAL_REGELN.map((r) => [r.regel, r.text]));
 
-const QUELLEN = { katalog: KATALOG, signalRegeln: SIGNAL_REGELN, geschuetzt: E.ZWILLING_GESCHUETZT, dispoAllow: DISPO_ALLOW, profilNamen: PROFIL_NAMEN, ablaufModelle: MODELLE, soll: { soll: [{ ziel: "gesamt", wert: 0.94, einheit: "anteil" }, { ziel: "glied:5", wert: 0.9, einheit: "anteil" }, { ziel: "glied:6", wert: 0.99, einheit: "anteil" }] } };
+const QUELLEN = { katalog: KATALOG, signalRegeln: SIGNAL_REGELN, geschuetzt: E.ZWILLING_GESCHUETZT, dispoAllow: DISPO_ALLOW, profilNamen: PROFIL_NAMEN,
+  profilRegelkreise: PROFIL_REGELKREISE, hebel: HEBEL, startAnsicht: DROLE_START, kompassSchwerpunkt: KOMPASS_SCHWERPUNKT, woProfil: WO_PROFIL, vertretungVorschlag: VERTRETUNG_VORSCHLAG, ablaufModelle: MODELLE, soll: { soll: [{ ziel: "gesamt", wert: 0.94, einheit: "anteil" }, { ziel: "glied:5", wert: 0.9, einheit: "anteil" }, { ziel: "glied:6", wert: 0.99, einheit: "anteil" }] } };
 const ALLE = lesenFiche(QUELLEN, { profil: "einsatzleiter", heute: "2026-12-15" });
 const NACH = new Map(ALLE.eintraege.map((f) => [f.id, f]));
 
@@ -101,6 +109,51 @@ describe("O7 · mots", () => {
   });
 });
 
+describe("O7 · aucun chiffre ni aucune phrase de l'Übungswelt (demande REPRISE/H1)", () => {
+  it("le relevé généré ne porte aucune quantité, aucune mesure, aucun « erfunden » dans nom, kurz, satz, fakten", () => {
+    const fehler = [];
+    for (const [id, e] of Object.entries(RELEVE.elemente)) {
+      if (e.nurRegister) continue;
+      for (const t of [e.name, e.kurz]) if (istUebung(t) || hatMenge(t) || istMessung(t)) fehler.push(`${id}: ${t}`);
+      if (istUebung(e.satz) || hatMenge(e.satz) || satzSaeubern(e.satz) !== e.satz) fehler.push(`${id}: ${e.satz}`);   // chaque phrase passe la règle
+      if (e.name && /^[A-Z]{1,3}\d{1,3}[a-z]?$/.test(e.name)) fehler.push(`${id}: nom = code ${e.name}`);
+      for (const [k, v] of e.fakten) if (istUebung(k) || istUebung(v) || hatMenge(v) || istMessung(v)) fehler.push(`${id}: ${k} = ${v}`);
+    }
+    expect(fehler.slice(0, 10)).toEqual([]);
+  });
+  it("aucune fiche ne montre un chiffre de la maquette (exemples nommés par H1)", () => {
+    const alles = ALLE.eintraege.map((f) => sichtbar(f).join(" | ")).join("\n");
+    for (const muster of ["211,5", "69 Std.", "Übungswelt", "erfunden", "rechnet ab · bleibt außen"]) expect(alles, muster).not.toContain(muster);
+    for (const f of ALLE.eintraege) if (f.lohn) expect(f.reiter.einstellen.grund, f.id).toBe(LOHN_SATZ_EINSTELLEN);
+  });
+  it("les 75 motifs « maquette ≠ prod » de H1 (audit/verboten-1215.json) et « Übungswelt » / « (erfunden) » : jamais rendus", () => {
+    expect(VERBOTEN.eintraege.length).toBe(75);
+    const muster = [...VERBOTEN.eintraege.map((e) => [e.id, new RegExp(e.muster)]), ["uebungswelt", /Übungswelt/], ["erfunden", /\(erfunden\)/]];
+    const fehler = [];
+    for (const f of ALLE.eintraege) for (const t of sichtbar(f)) for (const [id, re] of muster) if (re.test(t)) fehler.push(`${id} @ ${f.id}: ${t.slice(0, 120)}`);
+    for (const [id, e] of Object.entries(RELEVE.elemente)) for (const t of [e.name, e.kurz, e.satz, ...(e.fakten || []).map((x) => `${x[0]} ${x[1]}`)]) if (t) for (const [mid, re] of muster) if (re.test(t)) fehler.push(`${mid} @ relevé ${id}: ${String(t).slice(0, 120)}`);
+    expect(fehler.slice(0, 12)).toEqual([]);
+    expect(RELEVE.verboten.length).toBe(75);
+    expect(NACH.get("prof.kraftstoff").kurz).toBe(PROFIL_REGELKREISE.kraftstoff.rolle);
+    expect(Object.fromEntries(NACH.get("g3").reiter.was.fakten)["Stand der Messung"]).toBe(NG);
+  });
+  it("les règles du nettoyage", () => {
+    expect(satzSaeubern("Der Leitstand zeigt alles. Übungswelt: 69 Std. fehlen.")).toBe("Der Leitstand zeigt alles.");
+    expect(satzSaeubern("Ist 211,5 Std. fehlen. Hier hakt es.")).toBe("Hier hakt es.");
+    expect(satzSaeubern("Ist 211,5 Std.")).toBe("");
+    expect(satzSaeubern("Lohn bleibt immer auf Stufe 1.")).toBe("Lohn bleibt immer auf Stufe 1.");
+    expect(faktSaeubern(["Ist", "211,5 Std."])).toEqual(["Ist", NG]);
+    expect(faktSaeubern(["wo es hakt", "Bahnhof 3"])).toEqual(["wo es hakt", NG]);
+    expect(faktSaeubern(["Hält", "Bahnhof 2 und 3"])).toEqual(["Hält", "Bahnhof 2 und 3"]);
+    expect(nameSaeubern("Basis: 53 Ablauf-Modelle")).toBe("Basis: Ablauf-Modelle");
+    expect(nameSaeubern("Blockaden: 5 Ebenen, 4 Gründe")).toBe("Blockaden: Ebenen, Gründe");
+    expect(nameSaeubern("F1 · Was der Fuhrpark unnötig kostet")).toBe("Was der Fuhrpark unnötig kostet");
+    expect(nameSaeubern("Baustelle A (erfunden)")).toBe("Baustelle A");
+    expect(nameSaeubern("Bahnhof 4 · Durchgeführt")).toBe("Bahnhof 4 · Durchgeführt");
+    expect(NACH.get("abl.nachtrag").reiter.was.satz).toMatch(/^Ablauf „.+“: \d+ Schritte\./);
+  });
+});
+
 describe("O7 · paie", () => {
   it("la paie est grise, jamais réglable, jamais jouée, son Soll jamais affiché", () => {
     const lohn = ALLE.eintraege.filter((f) => f.lohn);
@@ -123,6 +176,56 @@ describe("O7 · paie", () => {
     expect(abl.reiter.einstellen.schluessel.ort).toBe(RELEVE.elemente["abl.nachtrag"].heim);
     const z = KATALOG.find((r) => r.art === "aktion" && r.d === "planung");
     expect(NACH.get(`kat:${z.id}`).reiter.einstellen.schluessel).toEqual({ ort: "org.haende", zeile: z.id, bereich: "planung", art: "aktion" });
+  });
+});
+
+const abschnitt = (f, titel) => f.reiter.passiert.abschnitte.find((a) => a.titel === titel);
+describe("O7 · fiche du profil (audit H1 befund-profile.json, contre le code)", () => {
+  const BUERO = Object.keys(DROLE_LABEL);
+  it("rôle, objectifs, Hebel, vue de départ, « Wo? », Kompass : la source de la prod", () => {
+    for (const p of BUERO) {
+      const f = NACH.get(`prof.${p}`), fakt = Object.fromEntries(f.reiter.was.fakten);
+      expect(fakt.Rolle, p).toBe(PROFIL_REGELKREISE[p].rolle);
+      expect(abschnitt(f, "Meine Ziele").eintraege.map((x) => x.text), p).toEqual(PROFIL_REGELKREISE[p].ziele.map((z) => z.text));
+      if (HEBEL[p]) expect(abschnitt(f, "Deine Hebel").eintraege.map((x) => x.text), p).toEqual(HEBEL[p].map((h) => h.text));
+      expect(f.technik.find(([k]) => k === "Startansicht")[1], p).toBe(DROLE_START[p]);
+      expect(fakt["Wo?"], p).toBe(WO_PROFIL[p] || "kein eigener Ort: „Wo?“ steht beim Schritt");
+      if (KOMPASS_SCHWERPUNKT[p]) expect(abschnitt(f, "Oben in deiner Liste (Kompass)").anzahl, p).toBe(KOMPASS_SCHWERPUNKT[p].length);
+      expect(abschnitt(f, "Deine eigenen Fenster").eintraege.map((x) => x.text), p).toEqual(["Mein Regelkreis", "Mein Zwilling", "Mein digitaler Zwilling", "Cockpit · Mein Teil des Netzes"]);
+    }
+    expect(PROFIL_REGELKREISE.projektmanager.rolle).toMatch(/Soll/);
+    const ziele = BUERO.reduce((n, p) => n + PROFIL_REGELKREISE[p].ziele.length, 0);
+    expect(ziele).toBe(44);
+  });
+  it("écrans propres : état des clés lu, sinon « Stand nicht gelesen »", () => {
+    expect(abschnitt(NACH.get("prof.qm"), "Deine eigenen Fenster").eintraege[0].extra).toMatch(/Stand nicht gelesen/);
+    const f = lesenFiche({ ...QUELLEN, schalterStand: { "zwilling:profil_regelkreis_1213": true } }, { element: "prof.qm" }).eintraege[0];
+    expect(abschnitt(f, "Deine eigenen Fenster").eintraege[0].extra).toBe("Lage · in der Produktion an");
+  });
+  it("Vertretung : la réglée d'abord, la proposition à côté ; « Getragen von » pour la Leitung seule", () => {
+    expect(abschnitt(NACH.get("prof.qm"), "Vertretung").wert).toBe(NICHT_GELESEN);
+    const q = { ...QUELLEN, vertretungGesetzt: { qm: "verwaltung", lnb: null }, traeger: { qm: ["Konto A"] } };
+    const f = lesenFiche(q, { element: "prof.qm", profil: "chefin" }).eintraege[0], v = abschnitt(f, "Vertretung");
+    expect(v.wert).toBe("Verwaltung");
+    expect(v.eintraege[0]).toMatchObject({ ziel: "prof.verwaltung", extra: "eingestellt" });
+    expect(v.eintraege[1].extra).toBe("Vorschlag der App");
+    expect(abschnitt(f, "Getragen von").eintraege).toEqual([{ text: "Konto A" }]);
+    expect(abschnitt(lesenFiche(q, { element: "prof.lnb" }).eintraege[0], "Vertretung").wert).toBe("keine eingestellt");
+    expect(abschnitt(lesenFiche(q, { element: "prof.qm", profil: "qm" }).eintraege[0], "Getragen von")).toBeUndefined();
+  });
+  it("pas Lohn et Geld : titre seul, « Bleibt bei dir », jamais cachés, sans Frist", () => {
+    const b = abschnitt(NACH.get("prof.lohn"), "Bleibt bei dir");
+    expect(b.anzahl).toBeGreaterThan(0);
+    for (const x of b.eintraege) { expect(x.extra).toMatch(/Schritt \d+ von \d+ · (Lohn|Geld)$/); expect(x.extra).not.toMatch(/Frist/); }
+  });
+  it("Lohn : réglages « in der App », jamais ici ; Mitarbeiter et Sakra", () => {
+    const l = NACH.get("prof.lohn");
+    expect(l.reiter.einstellen.schluessel).toBeNull();
+    expect(l.reiter.einstellen.grund).toBe("Lohn stellst du im Lohnbereich ein, nicht hier.");
+    expect(l.kurz).toBe("Lohn stellst du im Lohnbereich ein, nicht hier.");
+    expect(abschnitt(l, "Sichtbar, nie gespielt")).toBeTruthy();
+    expect(abschnitt(NACH.get("prof.mitarbeiter"), "Mein digitaler Zwilling (Karte auf „Heute“)").eintraege.map((x) => x.text)).toEqual(["Schicht", "Fahrt", "Unterkunft", "Material", "Dokumente"]);
+    expect(abschnitt(NACH.get("prof.sakra"), "Eine Rolle, kein Profil")).toBeTruthy();
   });
 });
 
