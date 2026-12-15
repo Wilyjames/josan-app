@@ -5,6 +5,7 @@ const r = (f) => fs.readFileSync(path.join(D, f), "utf8");
 let h = r("index.html");
 h = h.replace('<link rel="stylesheet" href="planspiel.css">', `<style>\n${r("planspiel.css")}</style>`)
  .replace('<script src="adapter.js"></script>', `<script>\n${r("adapter.js")}</script>`)
+ .replace('<script src="schema.js"></script>', `<script>\n${r("schema.js")}</script>`)
  .replace('<script src="komponenten.js"></script>', `<script>\n${r("komponenten.js")}</script>`);
 fs.mkdirSync(path.join(D, "veroeffentlicht"), { recursive: true });
 fs.writeFileSync(path.join(D, "veroeffentlicht/index.html"), h);

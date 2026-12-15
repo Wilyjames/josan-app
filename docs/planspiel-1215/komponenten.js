@@ -11,7 +11,7 @@
   const E = (x) => `<span class="zps-pille" data-ton="leer">${esc(x)}</span>`;
   const ERF = `<span class="zps-erf">erfunden</span>`;
 
-  const S = { sicht: "ausnahmen", zoom: "unternehmen", projekt: 0, profil: "einsatzleiter", glied: 3, bed: null, ablauf: "abwesenheit_ersatz",
+  const S = { modus: "jetzt", sel: null, ebenen: { orga: true, ablauf: true, dinge: false }, sicht: "ausnahmen", zoom: "unternehmen", projekt: 0, profil: "einsatzleiter", glied: 3, bed: null, ablauf: "abwesenheit_ersatz",
     sim: "abwesenheit", montag: 0, hell: [], bestaetigt: {}, modulBereich: null, netz: "netz" };
 
   // — Wo die Profile sitzen (Konzept §2, Tabellen Plan A) —
@@ -349,6 +349,60 @@
     if (S.sicht === "regler") return `<div class="zps-vorschlag"><b>Regler</b> — die Stellschrauben: Frist pro Schritt, Schwelle pro Glied, Autonomie-Stufe pro Eintrag (Herkunft z. B. „aus Fristen“). Personen, Lohn, Unterschriften, Kunde, Geld und Unumkehrbares bleiben höchstens auf Stufe 1. Lexoffice nie automatisch.</div>`;
     return `<div class="zps-vorschlag"><b>Ausnahmen</b> — was der Leitstand zeigt: nur Rotes und Oranges, jedes mit Grund, Verantwortlichem und Knopf. Der direkte Alarm (Arbeitsunfall, Sicherheit) steht immer oben, bei der Geschäftsführung.</div>`;
   }
+
+  // ————————————————————————————————————————————— SchemaSektion : le schéma vivant (cœur de la page)
+  let G = null;
+  const MONTAG_LICHT = [
+    { licht: ["n.signale", "d.2", "r.stoer"], badges: { "n.signale": "05:40 Krankmeldung" } },
+    { licht: ["n.signale", "g2", "g3", "b.fahrt", "b.unterkunft", "g5", "n.ketten"], badges: { g2: "Schicht offen", "b.fahrt": "Fahrt neu", "b.unterkunft": "Bett frei", g5: "LN: noch nicht programmiert" } },
+    { licht: ["a.1", "g2", "g3", "p.einsatzleiter"], badges: { "a.1": "3 Ersatz-Vorschläge" } },
+    { licht: ["r.steu", "p.einsatzleiter", "a.1"], badges: { "p.einsatzleiter": "Signal kommt an", "r.steu": "eine Karte: noch nicht" } },
+    { licht: ["n.ketten", "g2", "b.fahrt", "b.unterkunft", "g5", "g6"], badges: { "n.ketten": "Schritt für Schritt", g6: "Lohn: nur Fortschritt" } },
+    { licht: ["g3", "r.sum", "g7"], badges: { g3: "Ersatz bestätigt", "r.sum": "nächster Lauf (15 Min.)" } },
+  ];
+  const SIM_LICHT = {
+    frist: { licht: ["r.ziel", "r.sum", "a.1", "g3"], badges: { "r.ziel": "Frist 2 → 1 Werktag", "a.1": "verspätet 2 → 1" } },
+    plan: { licht: ["g2", "p.einsatzleiter", "b.fahrt", "b.unterkunft"], badges: { g2: "Wirkung vor Speichern", "b.fahrt": "Fahrten 3 → 4" } },
+    abwesenheit: { licht: ["g2", "g3", "p.einsatzleiter", "p.lohn", "p.lnb", "b.fahrt", "b.unterkunft", "a.1", "n.ketten"], badges: { g2: "272,5 → 264,5 Std.", "a.1": "Ersatz: 3 Personen", "p.lohn": "nur Fortschritt" } },
+    baustelle: { licht: ["g1", "b.person_regel", "b.unterkunft", "b.material", "a.0", "n.ketten"], badges: { g1: "Auftrag schon angenommen", "b.material": "4 gebraucht, 2 frei", "b.unterkunft": "Nacht für Nacht" } },
+    ketten: { licht: ["n.ketten", "n.signale", "a.8", "a.6", "b.fahrzeug", "b.person_regel"], badges: { "n.ketten": "TÜV · Führerschein · …" } },
+    regler: { licht: ["r.ziel", "r.sum", "r.steu", "g1", "g2", "g3", "g4", "g5"], badges: { "r.steu": "4 Wochen durchspielen" } },
+    uebung: { licht: Object.keys({}), badges: {} },
+  };
+  function knotenDetail(id) {
+    const n = G.N[id]; if (!n) return "";
+    if (n.art === "glied") return n.lohn ? `<div class="zps-detail"><h3>6. Freigegeben <span class="zps-pille" data-ton="leer">Lohn · kein Link</span></h3><p>Nur der Fortschritt wird gezeigt, nie ein Betrag. Diese Woche: nicht gemessen (Monat nicht abgeschlossen).</p>${woher("planA.glied")}</div>` : GliedDetail(n.nr);
+    if (n.art === "bed") return BedDetail(n.key);
+    if (n.art === "ablauf") return `<div class="zps-detail"><h3>${esc(n.gruppe)} <span class="zps-pille">${n.n} Abläufe · Vorschlag</span></h3><div class="zps-chips" style="grid-column:1/-1">${n.ids.map((a) => `<button class="zps-chip zps-klick" data-ablauf="${a}" data-geh="ablaeufe" ${SCHUTZ[a] ? 'data-ton="schutz"' : ""}>${esc(schoen(a))}${SCHUTZ[a] ? ` <i>${esc(SCHUTZ[a])}</i>` : ""}</button>`).join("")}</div><p class="zps-klein" style="grid-column:1/-1">Verspätung in Tagen und Schritten, nie in Stunden. Ein Klick öffnet den Weg des Ablaufs.</p>${woher("planB.ablauf")}</div>`;
+    if (n.art === "profil") { const p = n.id.slice(2); return `<div class="zps-detail"><h3>${esc(n.t)}</h3><div class="zps-frage"><span>Hält</span><p>${G.E.filter((k) => k.von === id).map((k) => esc(G.N[k.nach].t)).join(" · ")}</p></div><div class="zps-frage"><span>Einträge aus dem Katalog</span><p>${A.katalog().ladungJeProfil[p] || 0}</p></div><div class="zps-frage"><span>Ziel, Ist, Hebel</span><p>aus profilRegelkreis — in der Maquette nicht gerechnet</p></div>${woher("profilschleife")}</div>`; }
+    return `<div class="zps-detail"><h3>${esc(n.t)}</h3><p style="grid-column:1/-1">${esc(n.s || "")}${n.n != null && n.art === "ding" ? ` · ${n.n} (erfunden, gezählt)` : ""}</p>${woher(n.woher)}</div>`;
+  }
+  function SchemaSektion() {
+    if (!G) G = window.PlanspielSchemaBau(A);
+    const m = S.modus === "montag" && S.montag > 0 ? MONTAG_LICHT[S.montag - 1] : S.modus === "undwenn" ? SIM_LICHT[S.sim] : null;
+    const zs = { sel: S.sel, licht: m ? m.licht : S.hell.map((h) => h[0] === "g" ? h : h[0] === "b" ? "b." + h.slice(1) : "p." + h.slice(1)), badges: m ? m.badges : null, ebenen: S.ebenen };
+    const eb = (k, t) => `<button class="zps-klick" data-ebene="${k}" aria-pressed="${!!S.ebenen[k]}">${t}</button>`;
+    const mo = S.modus === "montag" && S.montag > 0 ? MONTAG[S.montag - 1] : null;
+    return `<section class="zps-karte zps-schema" id="schema">
+      <div class="zps-karte-kopf"><div><span class="zps-plan">Der Zwilling als ein Schema</span><h2>Wie alles zusammenhängt</h2></div>
+      <p>Oben die Schleife, in der Mitte die Kette der Stunde, darüber wer sie hält, darunter die Bedingungen, die Abläufe und das Netz. Tippe ein Element an: seine Verbindungen leuchten auf.</p></div>
+      <div class="zps-steuer">
+        <div class="zps-seg" role="group" aria-label="Ebenen">${eb("orga", "Organisation")}${eb("ablauf", "Abläufe und Netz")}${eb("dinge", "Dinge")}</div>
+        <div class="zps-seg" role="group" aria-label="Spielen">
+          <button class="zps-klick" data-modus="jetzt" aria-pressed="${S.modus === "jetzt"}">Jetzt</button>
+          <button class="zps-klick" data-modus="montag" aria-pressed="${S.modus === "montag"}">Montagmorgen</button>
+          <button class="zps-klick" data-modus="undwenn" aria-pressed="${S.modus === "undwenn"}">Und wenn …?</button></div>
+      </div>
+      ${S.modus === "undwenn" ? `<div class="zps-chips">${Object.entries(sims()).map(([k, v]) => `<button class="zps-chip zps-klick" data-sim="${k}" ${S.sim === k ? 'data-ton="gold"' : ""}>${esc(v.t)}</button>`).join("")}</div>` : ""}
+      <div class="ps-buehne"><div class="ps-scroll">${window.PlanspielSchemaSVG(A, G, zs)}</div></div>
+      ${S.modus === "montag" ? `<div class="ps-leiste"><button class="zps-knopf zps-klick" data-montag="weiter">${S.montag >= MONTAG.length ? "Nochmal" : S.montag === 0 ? "Abspielen" : "Nächster Schritt"}</button>
+        <div class="ps-leiste-t">${mo ? `<b>${mo[0]} · ${esc(mo[1])}</b><span>${mo[2].map(([p, ja]) => `${ja ? "✓ " : "◌ noch nicht programmiert: "}${esc(p)}`).join(" · ")}</span>` : "<b>Montag, 05:40, Übungswelt</b><span>Ein Sipo meldet sich krank. Spiele die sechs Schritte auf dem Schema ab.</span>"}</div>
+        <div class="ps-punkte">${MONTAG.map((_, i) => `<i ${i < S.montag ? "data-an" : ""}></i>`).join("")}</div></div>` : ""}
+      ${S.modus === "undwenn" ? `<div class="ps-leiste"><div class="ps-leiste-t"><b>${esc(sims()[S.sim].t)} → ${esc(sims()[S.sim].sim)}</b><span>Die Zahlen am Schema: heute → simuliert (erfunden), bis der Simulator angeschlossen ist. Eine Simulation schreibt nichts.</span></div><a class="zps-knopf" data-art="ghost" href="#undwenn">Tabelle</a></div>` : ""}
+      ${S.sel ? knotenDetail(S.sel) : `<p class="zps-klein">Lesehilfe: durchgezogen = verbunden · gestrichelt = nicht gemessen oder noch nicht gebaut · roter Pfeil = bremst am stärksten · Punkte unter den Abläufen = Dossiers (grün läuft, orange verspätet, rot steht).</p>`}
+    </section>`;
+  }
+
   function PlanspielSchema() {
     const w = A.welt(), z = A.zaehler();
     const seg = (name, wert, label, aktiv) => `<button class="zps-klick" data-${name}="${wert}" aria-pressed="${aktiv}">${label}</button>`;
@@ -366,8 +420,8 @@
         ${KopfKacheln()}
         ${Sichtzeile()}
       </header>
-      <nav class="zps-nav" aria-label="Abschnitte">${[["plan-a", "Die Stunde"], ["plan-b", "Organisation"], ["plan-c", "Dinge"], ["ablaeufe", "Abläufe"], ["undwenn", "Und wenn?"], ["montag", "Montagmorgen"], ["faehigkeiten", "Fähigkeiten"], ["module", "Module"], ["nicht", "Nicht drin"]].map(([h, t]) => `<a href="#${h}">${t}</a>`).join("")}</nav>
-      ${PlanA()}${PlanB()}${PlanC()}${AblaeufeSicht()}${UndWenn()}${MontagMorgen()}${FaehigkeitenOrgane()}${ModuleVerteilung()}${NichtImPlanspiel()}
+      <nav class="zps-nav" aria-label="Abschnitte">${[["schema", "Schema"], ["ablaeufe", "Abläufe"], ["undwenn", "Und wenn?"], ["faehigkeiten", "Fähigkeiten"], ["module", "Module"], ["nicht", "Nicht drin"]].map(([h, t]) => `<a href="#${h}">${t}</a>`).join("")}</nav>
+      ${SchemaSektion()}${AblaeufeSicht()}${UndWenn()}${FaehigkeitenOrgane()}${ModuleVerteilung()}${NichtImPlanspiel()}
       <p class="zps-fuss">Listen aus dem Code: ${z.katalog.ist} Katalog-Einträge · ${z.ablaeufe.ist} Abläufe · ${z.signale.ist} Signale · ${z.profile.ist} Profile · ${z.funktionen.ist} Funktionen · ${z.module.ist} Module · ${z.ketten.ist} Ketten · ${A.zahl(z.schalter.ist)} Schalter <span>(Konzept: ${z.module.konzept} Module / ${A.zahl(z.schalter.konzept)} Schalter)</span>.<br>Zahlen der Kette: gerechnet von stundenKette.js auf der Übungswelt (erfunden). Kein echter Name, kein Lohnbetrag.</p>
     </div>`;
   }
@@ -376,25 +430,32 @@
   const app = document.getElementById("app");
   function zeichne(scroll) { const y = window.scrollY; app.innerHTML = PlanspielSchema(); if (!scroll) window.scrollTo(0, y); }
   app.addEventListener("click", (e) => {
+    const kn = e.target.closest("[data-k]");
+    if (kn) { const id = kn.dataset.k; S.sel = S.sel === id ? null : id; if (S.modus !== "jetzt") S.modus = "jetzt"; zeichne(); return; }
     const b = e.target.closest(".zps-klick"); if (!b) return;
     const d = b.dataset;
-    if (d.geh) { document.getElementById(d.geh)?.scrollIntoView({ behavior: "smooth" }); return; }
+    if (d.ablauf && d.geh) { S.ablauf = d.ablauf; zeichne(); document.getElementById(d.geh)?.scrollIntoView({ behavior: "smooth" }); return; }
+    if (d.geh) { document.getElementById(d.geh === "plan-a" ? "schema" : d.geh)?.scrollIntoView({ behavior: "smooth" }); return; }
+    if (d.ebene) S.ebenen[d.ebene] = !S.ebenen[d.ebene];
+    if (d.modus) { S.modus = d.modus; S.sel = null; S.hell = []; if (d.modus === "montag") S.montag = 0; }
     if (d.sicht) { S.sicht = d.sicht; if (d.sicht === "meinteil") S.zoom = "profil"; }
     if (d.zoom) { S.zoom = d.zoom; if (d.zoom === "profil") S.sicht = "meinteil"; }
     if (d.glied) S.glied = +d.glied;
     if (d.bed) S.bed = S.bed === d.bed ? null : d.bed;
     if (d.projekt) S.projekt = +d.projekt;
     if (d.ablauf) S.ablauf = d.ablauf;
-    if (d.sim) S.sim = d.sim;
+    if (d.sim) { S.sim = d.sim; S.sel = null; }
     if (d.netz) S.netz = d.netz;
     if (d.bereich) S.modulBereich = d.bereich;
-    if (d.meinteil) { S.profil = d.meinteil; S.hell = ["p" + d.meinteil, ...Object.entries(GLIED_PROFIL).filter(([, v]) => v.includes(d.meinteil)).map(([k]) => "g" + k), ...A.bedingungen().filter((x) => x.profil === d.meinteil).map((x) => "b" + x.key)]; }
+    if (d.meinteil) { S.profil = d.meinteil; S.sel = null; S.modus = "jetzt"; S.hell = ["p" + d.meinteil, ...Object.entries(GLIED_PROFIL).filter(([, v]) => v.includes(d.meinteil)).map(([k]) => "g" + k), ...A.bedingungen().filter((x) => x.profil === d.meinteil).map((x) => "b" + x.key)]; }
     if (d.profil) S.hell = ["p" + d.profil];
     if (d.ding) { const i = +d.ding; S.ding = S.ding === i ? null : i; S.hell = S.ding == null ? [] : DINGE[i][3]; }
     if (d.bestaetige) { if (S.bestaetigt[d.bestaetige]) delete S.bestaetigt[d.bestaetige]; else S.bestaetigt[d.bestaetige] = true; try { localStorage.setItem("zps-bestaetigt", JSON.stringify(S.bestaetigt)); } catch {} }
+    if (d.montag) S.modus = "montag";
     if (d.montag) S.montag = S.montag >= MONTAG.length ? 0 : S.montag + 1;
     zeichne();
   });
+  app.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.closest("[data-k]")) { e.preventDefault(); e.target.closest("[data-k]").dispatchEvent(new MouseEvent("click", { bubbles: true })); } });
   try { S.bestaetigt = JSON.parse(localStorage.getItem("zps-bestaetigt") || "{}") || {}; } catch {}
   A.laden().then(() => zeichne(true)).catch((err) => { app.textContent = "Daten konnten nicht geladen werden: " + err.message; });
 })();
